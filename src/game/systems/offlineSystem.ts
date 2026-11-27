@@ -1,0 +1,332 @@
+import { ITEMS } from '../data/items';
+import { MONSTERS } from '../data/maps';
+import { CRAFTING_RECIPES, GATHERING_ACTIONS, SKILLS } from '../data/skills';
+import { GameState, OfflineReport, SkillId } from '../types';
+import { addItemToInventory, getItemCount, removeItemFromInventory } from './inventorySystem';
+import {
+  appendLog,
+  checkAndGrantAchievements,
+  checkAndGrantPets,
+  grantPlayerXp,
+  notifyQuestEvent,
+  syncUnlockedMaps,
+} from './questSystem';
+import { addMasteryXp, addSkillXp, getMasteryBonuses, getWeaponSkillId } from './skillSystem';
+import { computeDerivedStats } from './statsSystem';
+
+export const MAX_OFFLINE_SECONDS = 24 * 60 * 60; // 24 hours cap
+
+/**
+ * Statistical offline progress simulation (fast O(1) math, never runs 50k frame ticks).
+ * Prevents infinite death loops by calculating survival time and retreating safely if needed.
+ */
+export function calculateAndApplyOfflineProgress(
+  state: GameState,
+  elapsedSecondsRaw: number,
+  rng: () => number = Math.random
+): OfflineReport | null {
+  if (elapsedSecondsRaw < 10) return null; // Ignore trivial <10s reloads
+
+  const cappedAt24h = elapsedSecondsRaw > MAX_OFFLINE_SECONDS;
+  const durationSec = Math.min(MAX_OFFLINE_SECONDS, Math.floor(elapsedSecondsRaw));
+  const stats = computeDerivedStats(state);
+
+  const skillBefore: Record<string, number> = {};
+  (Object.keys(state.skills) as SkillId[]).forEach((k) => {
+    skillBefore[k] = state.skills[k].level;
+  });
+
+  const itemTotals: Record<string, number> = {};
+  const recordItem = (itemId: string, qty: number) => {
+    itemTotals[itemId] = (itemTotals[itemId] ?? 0) + qty;
+  };
+
+  let kills = 0;
+  let xpGained = 0;
+  let cultivationGained = 0;
+  let copperGained = 0;
+  let spiritStonesGained = 0;
+  let retreatedSafely = false;
+  let activitySummary = '静坐吐纳';
+
+  if (state.activity.type === 'cultivating' || state.activity.type === 'idle') {
+    const modeMult = state.activity.type === 'cultivating' ? 1.35 : 0.45;
+    activitySummary =
+      state.activity.type === 'cultivating' ? '闭关打坐修炼' : '闲暇调息（基础修为增长）';
+    cultivationGained = Math.floor(stats.cultivationRate * modeMult * durationSec);
+    state.cultivationXp += cultivationGained;
+
+    const iqXp = Math.floor(durationSec * 0.4 * stats.skillXpMult);
+    state.skills.internalQi = addSkillXp(state.skills.internalQi, iqXp).next;
+    if (state.stage === 'immortal') {
+      state.skills.qiBreathing = addSkillXp(state.skills.qiBreathing, iqXp).next;
+    }
+    state.currentHp = stats.maxHp;
+    state.currentQi = stats.maxQi;
+  } else if (state.activity.type === 'gathering') {
+    const currentActionId = state.activity.actionId;
+    const action = GATHERING_ACTIONS.find((a) => a.id === currentActionId);
+    if (action) {
+      activitySummary = `${SKILLS[action.skillId].name}：${action.name}`;
+      const masteryLvl = state.mastery[action.id]?.level ?? 1;
+      const mBonus = getMasteryBonuses(masteryLvl);
+      const effectiveDur = Math.max(0.8, action.durationSec / mBonus.speedMult);
+      const completions = Math.floor(durationSec / effectiveDur);
+
+      if (completions > 0) {
+        const avgQty = (action.outputQty[0] + action.outputQty[1]) / 2;
+        const totalOut = Math.max(
+          1,
+          Math.round(completions * avgQty * (1 + mBonus.doubleYieldChance))
+        );
+        addItemToInventory(state, action.outputItemId, totalOut);
+        recordItem(action.outputItemId, totalOut);
+        notifyQuestEvent(state, { type: 'gather', itemId: action.outputItemId, count: totalOut });
+
+        if (action.rareDrop) {
+          const rareCount = Math.floor(
+            completions * (action.rareDrop.chance + mBonus.rareDropBonus)
+          );
+          if (rareCount > 0) {
+            addItemToInventory(state, action.rareDrop.itemId, rareCount);
+            recordItem(action.rareDrop.itemId, rareCount);
+          }
+        }
+
+        const totalSkillXp = Math.floor(completions * action.xpGain * stats.skillXpMult);
+        state.skills[action.skillId] = addSkillXp(state.skills[action.skillId], totalSkillXp).next;
+        state.mastery[action.id] = addMasteryXp(
+          state.mastery[action.id],
+          completions * action.masteryXpGain
+        ).next;
+        state.statsTracker.totalGathered += completions;
+      }
+    }
+  } else if (state.activity.type === 'crafting') {
+    const currentRecipeId = state.activity.recipeId;
+    const recipe = CRAFTING_RECIPES.find((r) => r.id === currentRecipeId);
+    if (recipe) {
+      activitySummary = `${SKILLS[recipe.skillId].name}：制作${recipe.name}`;
+      const masteryLvl = state.mastery[recipe.id]?.level ?? 1;
+      const mBonus = getMasteryBonuses(masteryLvl);
+      const effectiveDur = Math.max(0.8, recipe.durationSec / mBonus.speedMult);
+      const maxByTime = Math.floor(durationSec / effectiveDur);
+
+      // Compute max craftable from ingredients (factoring material preservation)
+      const effectivePreserve = 1 - mBonus.preserveResourceChance;
+      let maxByMat = maxByTime;
+      for (const ing of recipe.ingredients) {
+        const owned = getItemCount(state, ing.itemId);
+        const perCraft = Math.max(0.5, ing.count * effectivePreserve);
+        maxByMat = Math.min(maxByMat, Math.floor(owned / perCraft));
+      }
+      const crafts = Math.max(0, Math.min(maxByTime, maxByMat));
+
+      if (crafts > 0) {
+        for (const ing of recipe.ingredients) {
+          const toConsume = Math.min(
+            getItemCount(state, ing.itemId),
+            Math.max(1, Math.round(crafts * ing.count * effectivePreserve))
+          );
+          removeItemFromInventory(state, ing.itemId, toConsume);
+        }
+        const totalOut = crafts * recipe.outputQty;
+        const outDef = ITEMS[recipe.outputItemId];
+        if (outDef?.stackable) {
+          addItemToInventory(state, recipe.outputItemId, totalOut);
+        } else {
+          // Cap non-stackable equipment batch generation to 12 pieces to avoid flooding bag; auto-sell excess
+          const keepCount = Math.min(12, totalOut);
+          addItemToInventory(state, recipe.outputItemId, keepCount, {
+            upgradeChance: mBonus.rarityUpgradeChance,
+            rng,
+          });
+          if (totalOut > keepCount && outDef) {
+            const extraCopper = (totalOut - keepCount) * outDef.sellPrice;
+            state.copper += extraCopper;
+            copperGained += extraCopper;
+          }
+        }
+        recordItem(recipe.outputItemId, totalOut);
+        notifyQuestEvent(state, {
+          type: 'craft',
+          skillId: recipe.skillId,
+          itemId: recipe.outputItemId,
+          count: crafts,
+        });
+
+        const totalSkillXp = Math.floor(crafts * recipe.xpGain * stats.skillXpMult);
+        state.skills[recipe.skillId] = addSkillXp(state.skills[recipe.skillId], totalSkillXp).next;
+        state.mastery[recipe.id] = addMasteryXp(
+          state.mastery[recipe.id],
+          crafts * recipe.masteryXpGain
+        ).next;
+        state.statsTracker.totalCrafted += crafts;
+      }
+    }
+  } else if (state.activity.type === 'combat') {
+    const monster = MONSTERS[state.activity.monsterId];
+    if (monster) {
+      activitySummary = `自动挂机讨伐：${monster.name}`;
+      const playerDps =
+        Math.max(1, stats.atk - monster.def * 0.65) *
+        stats.attackSpeed *
+        (1 + stats.critRate * (stats.critDmg - 1)) *
+        Math.max(0.6, stats.hitRate - monster.dodgeRate * 0.5);
+      const monsterDps =
+        Math.max(1, monster.atk - stats.def * 0.72) *
+        monster.attackSpeed *
+        Math.max(0.25, 1 - stats.dodgeRate);
+
+      const timeToKill = monster.hp / Math.max(1, playerDps) + 0.8;
+      const dmgPerKill = monsterDps * (timeToKill - 0.8);
+
+      // Estimate available healing pool from consumables
+      const healItems = state.inventory
+        .filter((i) => (ITEMS[i.itemId]?.consumeEffect?.healHp ?? 0) > 0)
+        .map((i) => ({ itemId: i.itemId, qty: i.quantity, heal: ITEMS[i.itemId].consumeEffect!.healHp! }));
+      const totalPotionHeal = healItems.reduce((s, h) => s + h.qty * h.heal, 0);
+
+      // Passive HP regen between fights + current HP
+      const passiveRegenPerKill = stats.maxHp * 0.04;
+      const netDmgPerKill = Math.max(0, dmgPerKill - passiveRegenPerKill);
+
+      const maxKillsByTime = Math.floor(durationSec / timeToKill);
+      let maxKillsBySurvival = maxKillsByTime;
+      const survPool = state.currentHp + totalPotionHeal;
+
+      if (netDmgPerKill > 0) {
+        maxKillsBySurvival = Math.floor(survPool / netDmgPerKill);
+        const dmgInElapsed = monsterDps * Math.min(durationSec, timeToKill);
+        if (maxKillsBySurvival < maxKillsByTime || dmgInElapsed >= survPool) {
+          retreatedSafely = true;
+        }
+      }
+
+      kills = Math.max(0, Math.min(maxKillsByTime, maxKillsBySurvival));
+
+      // Consume proportional healing items used
+      let healNeeded = Math.max(0, kills * netDmgPerKill - Math.max(0, state.currentHp - stats.maxHp * 0.3));
+      for (const h of healItems) {
+        if (healNeeded <= 0) break;
+        const used = Math.min(h.qty, Math.ceil(healNeeded / h.heal));
+        removeItemFromInventory(state, h.itemId, used);
+        healNeeded -= used * h.heal;
+      }
+
+      if (kills > 0) {
+        const avgCopper = (monster.copperReward[0] + monster.copperReward[1]) / 2;
+        copperGained = Math.round(kills * avgCopper);
+        xpGained = kills * monster.xpReward;
+        cultivationGained = kills * monster.cultivationReward;
+
+        state.copper += copperGained;
+        state.cultivationXp += cultivationGained;
+        grantPlayerXp(state, xpGained);
+        state.statsTracker.totalKills += kills;
+        state.codex.monsters[monster.id] = (state.codex.monsters[monster.id] ?? 0) + kills;
+
+        if (monster.spiritStoneChance) {
+          spiritStonesGained = Math.floor(kills * monster.spiritStoneChance);
+          state.spiritRoot.spiritStones += spiritStonesGained;
+        }
+
+        // Statistical drops
+        for (const d of monster.drops) {
+          const expectedProcs = Math.floor(kills * d.chance);
+          const fractional = kills * d.chance - expectedProcs;
+          const totalProcs = expectedProcs + (rng() < fractional ? 1 : 0);
+          if (totalProcs <= 0) continue;
+
+          const def = ITEMS[d.itemId];
+          if (!def) continue;
+          const avgQty = (d.minQty + d.maxQty) / 2;
+          const totalQty = Math.max(1, Math.round(totalProcs * avgQty));
+
+          if (def.stackable) {
+            addItemToInventory(state, d.itemId, totalQty);
+            recordItem(d.itemId, totalQty);
+          } else {
+            const keep = Math.min(6, totalQty);
+            addItemToInventory(state, d.itemId, keep, { rng });
+            recordItem(d.itemId, keep);
+            if (totalQty > keep) {
+              const autoSold = (totalQty - keep) * def.sellPrice;
+              state.copper += autoSold;
+              copperGained += autoSold;
+            }
+          }
+        }
+
+        // Combat skill XP
+        const weaponDef = state.equipment.weapon ? ITEMS[state.equipment.weapon.itemId] : undefined;
+        const wpnSkill = getWeaponSkillId(weaponDef?.weaponType);
+        const swings = Math.max(kills, Math.round(kills * (timeToKill - 0.8) * stats.attackSpeed));
+        const combatSkillXp = Math.floor(swings * (3 + monster.level * 0.6) * stats.skillXpMult);
+        state.skills[wpnSkill] = addSkillXp(state.skills[wpnSkill], combatSkillXp).next;
+        state.skills.defense = addSkillXp(state.skills.defense, Math.floor(combatSkillXp * 0.45)).next;
+        state.skills.internalQi = addSkillXp(state.skills.internalQi, Math.floor(combatSkillXp * 0.3)).next;
+
+        for (let k = 0; k < Math.min(kills, 25); k++) {
+          notifyQuestEvent(state, { type: 'kill', monsterId: monster.id, mapId: monster.mapId });
+        }
+      }
+
+      if (retreatedSafely) {
+        state.activity = { type: 'idle' };
+        state.currentMapId = 'novice_village';
+        state.currentHp = Math.max(1, Math.round(stats.maxHp * 0.4));
+      } else {
+        state.currentHp = stats.maxHp;
+      }
+    }
+  }
+
+  state.statsTracker.totalPlaySeconds += durationSec;
+  syncUnlockedMaps(state);
+  checkAndGrantPets(state);
+  checkAndGrantAchievements(state);
+
+  const skillChanges: OfflineReport['skillChanges'] = [];
+  (Object.keys(state.skills) as SkillId[]).forEach((k) => {
+    if (state.skills[k].level > (skillBefore[k] ?? 1)) {
+      skillChanges.push({
+        skillId: k,
+        fromLevel: skillBefore[k] ?? 1,
+        toLevel: state.skills[k].level,
+      });
+    }
+  });
+
+  const itemsGained = Object.entries(itemTotals).map(([itemId, count]) => ({ itemId, count }));
+  appendLog(
+    state,
+    'system',
+    `离线历练结算完成（${formatDuration(durationSec)}）：${activitySummary}。`,
+    'gold'
+  );
+
+  return {
+    durationSec,
+    cappedAt24h,
+    activitySummary,
+    kills,
+    xpGained,
+    cultivationGained,
+    copperGained,
+    spiritStonesGained,
+    itemsGained,
+    skillChanges,
+    retreatedSafely,
+  };
+}
+
+export function formatDuration(totalSec: number): string {
+  const s = Math.max(0, Math.floor(totalSec));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  if (h > 0) return `${h}小时${m}分`;
+  if (m > 0) return `${m}分${sec}秒`;
+  return `${sec}秒`;
+}

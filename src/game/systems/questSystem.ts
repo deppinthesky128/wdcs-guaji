@@ -1,0 +1,368 @@
+import { ITEMS } from '../data/items';
+import { MAPS, MONSTERS, NPCS } from '../data/maps';
+import { ACHIEVEMENTS, PETS, QUESTS, SECTS, TECHNIQUES } from '../data/techniques';
+import { CombatLogEntry, GameState, QuestDefinition } from '../types';
+import { addItemToInventory, createUid, getItemCount } from './inventorySystem';
+import { xpForPlayerLevel } from './skillSystem';
+import { computeDerivedStats, getUnlockedTechniqueSlots } from './statsSystem';
+
+export function appendLog(
+  state: GameState,
+  category: CombatLogEntry['category'],
+  message: string,
+  highlight?: CombatLogEntry['highlight']
+): void {
+  state.logs.unshift({
+    id: createUid('log'),
+    timestamp: Date.now(),
+    category,
+    message,
+    highlight,
+  });
+  if (state.logs.length > 80) {
+    state.logs.length = 80;
+  }
+}
+
+export function grantPlayerXp(state: GameState, amount: number): number {
+  if (amount <= 0) return 0;
+  state.xp += Math.floor(amount);
+  let levelsGained = 0;
+  while (state.xp >= xpForPlayerLevel(state.level)) {
+    state.xp -= xpForPlayerLevel(state.level);
+    state.level += 1;
+    state.unspentAttrPoints += 3;
+    levelsGained += 1;
+  }
+  if (levelsGained > 0) {
+    const stats = computeDerivedStats(state);
+    state.currentHp = stats.maxHp;
+    state.currentQi = stats.maxQi;
+    appendLog(
+      state,
+      'system',
+      `角色升级至 Lv.${state.level}！获得 ${levelsGained * 3} 点自由属性，气血真气已恢复。`,
+      'gold'
+    );
+  }
+  return levelsGained;
+}
+
+export function syncUnlockedMaps(state: GameState): void {
+  for (const map of Object.values(MAPS)) {
+    if (state.unlockedMaps.includes(map.id)) continue;
+    const cond = map.unlockCondition;
+    const realmOk = (cond.minRealmIndex ?? 0) <= state.realmIndex;
+    const bossOk = !cond.defeatBossId || state.defeatedBosses.includes(cond.defeatBossId);
+    const immortalOk = !cond.requireImmortal || state.stage === 'immortal';
+    if (realmOk && bossOk && immortalOk) {
+      state.unlockedMaps.push(map.id);
+      appendLog(state, 'system', `已解锁新区域：【${map.name}】！`, 'jade');
+    }
+  }
+}
+
+export function checkAndGrantAchievements(state: GameState): void {
+  const tryUnlock = (achId: string, cond: boolean) => {
+    if (!cond || state.achievements.includes(achId)) return;
+    const def = ACHIEVEMENTS.find((a) => a.id === achId);
+    if (!def) return;
+    state.achievements.push(achId);
+    state.copper += def.rewardCopper;
+    state.unspentAttrPoints += def.rewardAttrPoints;
+    appendLog(
+      state,
+      'system',
+      `达成成就【${def.title}】！奖励 ${def.rewardCopper} 铜钱与 ${def.rewardAttrPoints} 属性点。`,
+      'gold'
+    );
+  };
+
+  tryUnlock('ach_first_blood', state.statsTracker.totalKills >= 1);
+  tryUnlock('ach_hunter_50', state.statsTracker.totalKills >= 50);
+  tryUnlock('ach_craftsman', state.statsTracker.totalCrafted >= 10);
+  tryUnlock('ach_first_breakthrough', state.statsTracker.totalBreakthroughs >= 1);
+  tryUnlock('ach_bone_realm', state.realmIndex >= 4);
+  tryUnlock('ach_immortal_ascend', state.stage === 'immortal');
+}
+
+export function checkAndGrantPets(state: GameState): void {
+  const grantPet = (petId: string, cond: boolean) => {
+    if (!cond || state.pets.owned[petId]) return;
+    const def = PETS[petId];
+    if (!def) return;
+    state.pets.owned[petId] = { id: petId, level: 1, xp: 0, stageTier: 1 };
+    if (!state.codex.pets.includes(petId)) state.codex.pets.push(petId);
+    if (!state.pets.activePetId) state.pets.activePetId = petId;
+    appendLog(state, 'loot', `机缘已至！收服伙伴/灵兽【${def.name}】！`, 'rare');
+  };
+
+  const bambooKills = Object.entries(state.codex.monsters)
+    .filter(([mId]) => MONSTERS[mId]?.mapId === 'bamboo_forest')
+    .reduce((s, [, c]) => s + c, 0);
+
+  grantPet('pet_bamboo_hound', bambooKills >= 15);
+  grantPet('pet_iron_ape', state.defeatedBosses.includes('mine_guardian'));
+  grantPet('pet_flame_qilin', state.defeatedBosses.includes('crimson_demon_lord'));
+}
+
+export function getAvailableQuests(state: GameState): QuestDefinition[] {
+  return QUESTS.filter((q) => {
+    const entry = state.quests[q.id];
+    if (entry) return false;
+    if (q.prereqQuestId && state.quests[q.prereqQuestId]?.status !== 'claimed') {
+      return false;
+    }
+    if ((q.reqRealmIndex ?? 0) > state.realmIndex) return false;
+    return true;
+  });
+}
+
+export function acceptQuest(state: GameState, questId: string): boolean {
+  const def = QUESTS.find((q) => q.id === questId);
+  if (!def || state.quests[questId]) return false;
+  state.quests[questId] = {
+    questId,
+    status: 'active',
+    progress: def.objectives.map(() => 0),
+  };
+  syncQuestProgress(state);
+  appendLog(state, 'quest', `已接取任务：【${def.title}】`, 'jade');
+  return true;
+}
+
+export function notifyQuestEvent(
+  state: GameState,
+  event:
+    | { type: 'kill'; monsterId: string; mapId: string }
+    | { type: 'gather'; itemId: string; count: number }
+    | { type: 'craft'; skillId: string; itemId: string; count: number }
+    | { type: 'equip'; slot: string }
+    | { type: 'realm'; realmIndex: number }
+): void {
+  for (const q of QUESTS) {
+    const entry = state.quests[q.id];
+    if (!entry || entry.status !== 'active') continue;
+
+    q.objectives.forEach((obj, idx) => {
+      if (entry.progress[idx] >= obj.required) return;
+
+      if (event.type === 'kill') {
+        if (obj.type === 'kill') {
+          if (
+            obj.targetId === event.monsterId ||
+            (obj.targetId === 'any_bamboo' && event.mapId === 'bamboo_forest')
+          ) {
+            entry.progress[idx] = Math.min(obj.required, entry.progress[idx] + 1);
+          }
+        } else if (obj.type === 'boss' && obj.targetId === event.monsterId) {
+          entry.progress[idx] = Math.min(obj.required, entry.progress[idx] + 1);
+        }
+      } else if (event.type === 'gather' && obj.type === 'gather') {
+        if (obj.targetId === event.itemId) {
+          entry.progress[idx] = Math.min(obj.required, entry.progress[idx] + event.count);
+        }
+      } else if (event.type === 'craft' && obj.type === 'craft') {
+        if (
+          obj.targetId === event.itemId ||
+          (obj.targetId === 'any_forging' && event.skillId === 'forging')
+        ) {
+          entry.progress[idx] = Math.min(obj.required, entry.progress[idx] + event.count);
+        }
+      } else if (event.type === 'equip' && obj.type === 'equip') {
+        if (obj.targetId === event.slot) {
+          entry.progress[idx] = Math.min(obj.required, 1);
+        }
+      } else if (event.type === 'realm' && obj.type === 'realm') {
+        if (event.realmIndex >= Number(obj.targetId)) {
+          entry.progress[idx] = obj.required;
+        }
+      }
+    });
+
+    if (q.objectives.every((obj, idx) => entry.progress[idx] >= obj.required)) {
+      entry.status = 'completed';
+      appendLog(state, 'quest', `任务达成：【${q.title}】，可前往领取奖励！`, 'gold');
+    }
+  }
+}
+
+export function syncQuestProgress(state: GameState): void {
+  for (const q of QUESTS) {
+    const entry = state.quests[q.id];
+    if (!entry || entry.status !== 'active') continue;
+    q.objectives.forEach((obj, idx) => {
+      if (obj.type === 'equip' && obj.targetId === 'weapon' && state.equipment.weapon) {
+        entry.progress[idx] = obj.required;
+      }
+      if (obj.type === 'realm' && state.realmIndex >= Number(obj.targetId)) {
+        entry.progress[idx] = obj.required;
+      }
+      if (obj.type === 'boss' && state.defeatedBosses.includes(obj.targetId)) {
+        entry.progress[idx] = obj.required;
+      }
+      if (obj.type === 'gather' && getItemCount(state, obj.targetId) >= obj.required) {
+        entry.progress[idx] = Math.max(entry.progress[idx], obj.required);
+      }
+    });
+    if (q.objectives.every((obj, idx) => entry.progress[idx] >= obj.required)) {
+      entry.status = 'completed';
+    }
+  }
+}
+
+export function claimQuestReward(
+  state: GameState,
+  questId: string
+): { ok: boolean; reason?: string } {
+  const def = QUESTS.find((q) => q.id === questId);
+  const entry = state.quests[questId];
+  if (!def || !entry || entry.status !== 'completed') {
+    return { ok: false, reason: '任务尚未完成。' };
+  }
+
+  entry.status = 'claimed';
+  const r = def.rewards;
+  if (r.copper) state.copper += r.copper;
+  if (r.xp) grantPlayerXp(state, r.xp);
+  if (r.cultivationXp) state.cultivationXp += r.cultivationXp;
+  if (r.spiritStones) state.spiritRoot.spiritStones += r.spiritStones;
+  if (r.contribution && state.sect.sectId) state.sect.contribution += r.contribution;
+  if (r.items) {
+    for (const it of r.items) {
+      addItemToInventory(state, it.itemId, it.count);
+    }
+  }
+  if (r.techniqueId && !state.techniques[r.techniqueId] && TECHNIQUES[r.techniqueId]) {
+    const equippedCount = Object.values(state.techniques).filter((t) => t.equipped).length;
+    const maxSlots = getUnlockedTechniqueSlots(state.realmIndex);
+    state.techniques[r.techniqueId] = {
+      id: r.techniqueId,
+      level: 1,
+      proficiency: 0,
+      equipped: equippedCount < maxSlots,
+    };
+    if (!state.codex.techniques.includes(r.techniqueId)) {
+      state.codex.techniques.push(r.techniqueId);
+    }
+  }
+
+  appendLog(state, 'quest', `领取任务奖励：【${def.title}】完成！`, 'gold');
+
+  // Auto-offer next main quest if available
+  const nextAvailable = getAvailableQuests(state).filter((q) => q.type === 'main');
+  for (const nq of nextAvailable) {
+    acceptQuest(state, nq.id);
+  }
+  return { ok: true };
+}
+
+export function buyFromNpcShop(
+  state: GameState,
+  npcId: string,
+  itemId: string,
+  qty = 1
+): { ok: boolean; reason?: string } {
+  const npc = NPCS[npcId];
+  const entry = npc?.shopItems?.find((s) => s.itemId === itemId);
+  if (!npc || !entry) return { ok: false, reason: '商铺暂无此货物。' };
+
+  const totalCost = entry.price * Math.max(1, qty);
+  if (entry.currency === 'copper') {
+    if (state.copper < totalCost) return { ok: false, reason: '铜钱不足。' };
+    state.copper -= totalCost;
+  } else if (entry.currency === 'spiritStones') {
+    if (state.spiritRoot.spiritStones < totalCost) return { ok: false, reason: '灵石不足。' };
+    state.spiritRoot.spiritStones -= totalCost;
+  } else {
+    if (state.sect.contribution < totalCost) return { ok: false, reason: '宗门贡献不足。' };
+    state.sect.contribution -= totalCost;
+  }
+
+  addItemToInventory(state, itemId, qty);
+  appendLog(
+    state,
+    'system',
+    `从 ${npc.name} 处购入【${ITEMS[itemId]?.name ?? itemId}】×${qty}。`
+  );
+  return { ok: true };
+}
+
+export function restAtSafeZone(state: GameState): void {
+  const stats = computeDerivedStats(state);
+  state.currentHp = stats.maxHp;
+  state.currentQi = stats.maxQi;
+  appendLog(state, 'system', '在安全区调息静养片刻，气血与内力已完全恢复。', 'jade');
+}
+
+export function joinSect(state: GameState, sectId: string): { ok: boolean; reason?: string } {
+  const sect = SECTS[sectId];
+  if (!sect) return { ok: false, reason: '宗门不存在。' };
+  if (state.realmIndex < sect.reqRealmIndex) {
+    return { ok: false, reason: '当前境界未达入门要求。' };
+  }
+  if (sect.stage === 'immortal' && state.stage !== 'immortal') {
+    return { ok: false, reason: '唯破武入道觉醒灵根者，方可拜入仙门。' };
+  }
+
+  state.sect = {
+    sectId,
+    contribution: state.sect.sectId === sectId ? state.sect.contribution : 20,
+    dailyTasksDone: 0,
+  };
+  appendLog(state, 'system', `正式拜入【${sect.name}】，获赐初始宗门贡献 20 点！`, 'gold');
+  return { ok: true };
+}
+
+export function doSectContributionTask(state: GameState): { ok: boolean; reason?: string } {
+  if (!state.sect.sectId || !SECTS[state.sect.sectId]) {
+    return { ok: false, reason: '尚未加入任何宗门。' };
+  }
+  const costCopper = 60 + state.realmIndex * 25;
+  if (state.copper < costCopper) {
+    return { ok: false, reason: `筹办宗门杂务需要 ${costCopper} 铜钱。` };
+  }
+  state.copper -= costCopper;
+  const gain = 25 + state.realmIndex * 5;
+  state.sect.contribution += gain;
+  state.sect.dailyTasksDone += 1;
+  state.cultivationXp += 40 + state.realmIndex * 20;
+  appendLog(
+    state,
+    'system',
+    `完成【${SECTS[state.sect.sectId].name}】宗门差事，获得 ${gain} 点贡献与修为历练。`,
+    'jade'
+  );
+  return { ok: true };
+}
+
+export function buyFromSectShop(
+  state: GameState,
+  itemId: string
+): { ok: boolean; reason?: string } {
+  const sect = state.sect.sectId ? SECTS[state.sect.sectId] : undefined;
+  if (!sect) return { ok: false, reason: '尚未加入宗门。' };
+  const entry = sect.shopItems.find((s) => s.itemId === itemId);
+  if (!entry) return { ok: false, reason: '藏宝阁无此物品。' };
+
+  let rankIdx = 0;
+  sect.ranks.forEach((r, idx) => {
+    if (state.sect.contribution >= r.minContribution) rankIdx = idx;
+  });
+  if (rankIdx < entry.reqRank) {
+    return { ok: false, reason: `需晋升至【${sect.ranks[entry.reqRank].name}】方可兑换。` };
+  }
+  if (state.sect.contribution < entry.cost) {
+    return { ok: false, reason: '宗门贡献不足。' };
+  }
+
+  state.sect.contribution -= entry.cost;
+  addItemToInventory(state, itemId, 1);
+  appendLog(
+    state,
+    'loot',
+    `以 ${entry.cost} 贡献兑换【${ITEMS[itemId]?.name ?? itemId}】！`,
+    'gold'
+  );
+  return { ok: true };
+}

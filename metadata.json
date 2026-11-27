@@ -1,0 +1,8 @@
+{
+  "name": "武道长生录",
+  "description": "以中国武侠与东方修仙为背景的文字挂机 RPG。从凡人淬体开始，挂机历练、采集锻造、突破境界，最终破武入道觉醒五行灵根，踏入长生仙途。",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

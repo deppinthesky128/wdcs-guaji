@@ -1,0 +1,669 @@
+import React, { useState } from 'react';
+import { ITEMS, RARITY_META } from '../game/data/items';
+import { MONSTERS } from '../game/data/maps';
+import { getRealmByIndex } from '../game/data/realms';
+import { ACHIEVEMENTS, PETS, QUESTS, SECTS, TECHNIQUES } from '../game/data/techniques';
+import { exportSaveJson } from '../game/systems/saveSystem';
+import { getUnlockedTechniqueSlots } from '../game/systems/statsSystem';
+import { AutoSettings, GameState } from '../game/types';
+
+interface ProgressionViewsProps {
+  tab: 'techniques' | 'quests' | 'sect' | 'codex' | 'settings';
+  state: GameState;
+  onToggleTechnique: (id: string) => void;
+  onUpgradeTechnique: (id: string) => void;
+  onAcceptQuest: (id: string) => void;
+  onClaimQuest: (id: string) => void;
+  onJoinSect: (sectId: string) => void;
+  onDoSectTask: () => void;
+  onBuySectItem: (itemId: string) => void;
+  onSelectPet: (petId: string | null) => void;
+  onUpdateSettings: (patch: Partial<AutoSettings>) => void;
+  onManualSave: () => void;
+  onImportJson: (raw: string) => { ok: boolean; message: string };
+  onSimulateOfflineDemo: (seconds: number) => void;
+  onResetSave: () => void;
+}
+
+export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
+  tab,
+  state,
+  onToggleTechnique,
+  onUpgradeTechnique,
+  onAcceptQuest,
+  onClaimQuest,
+  onJoinSect,
+  onDoSectTask,
+  onBuySectItem,
+  onSelectPet,
+  onUpdateSettings,
+  onManualSave,
+  onImportJson,
+  onSimulateOfflineDemo,
+  onResetSave,
+}) => {
+  const [importText, setImportText] = useState('');
+  const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const [confirmReset, setConfirmReset] = useState(false);
+
+  if (tab === 'techniques') {
+    const maxSlots = getUnlockedTechniqueSlots(state.realmIndex);
+    const equippedCount = Object.values(state.techniques).filter((t) => t.equipped).length;
+    const allTechs = Object.values(TECHNIQUES);
+
+    return (
+      <div className="space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h1 className="font-serif-title text-2xl font-bold text-[#F5EFE3]">武学功法与神通</h1>
+            <p className="text-xs text-[#A8A090] mt-1">
+              装配外功、内功、轻功与五行仙法可同时获取被动加成并在战斗中自动施展主动绝技。
+            </p>
+          </div>
+          <div className="font-num text-xs text-[#E2C896]">
+            功法运转槽位：{equippedCount} / {maxSlots} · 可用修为：{Math.floor(state.cultivationXp)}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {allTechs.map((def) => {
+            const owned = state.techniques[def.id];
+            const rMeta = RARITY_META[def.rarity];
+            const upgradeCost = owned ? Math.floor(60 * Math.pow(owned.level, 1.55)) : 0;
+
+            return (
+              <div
+                key={def.id}
+                className={`p-4 rounded-xs border flex flex-col justify-between gap-3 ${
+                  owned?.equipped
+                    ? 'bg-[#1A2128] border-[#C9A96E]/60'
+                    : 'bg-[#151921] border-[#E8E2D5]/8'
+                }`}
+              >
+                <div className="space-y-1.5">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="font-serif-title text-base font-bold" style={{ color: rMeta.color }}>
+                      {def.name}
+                    </span>
+                    <span className="text-xs font-num text-[#A8A090]">
+                      {owned ? `第 ${owned.level} / ${def.maxLevel} 重` : '未习得'}
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#BDB5A5]">{def.description}</p>
+                  {def.activeSkill && (
+                    <div className="p-2.5 bg-[#12161E] rounded-xs text-xs space-y-0.5 border border-[#E8E2D5]/6">
+                      <div className="text-[#E2C896] font-semibold">
+                        主动绝技：{def.activeSkill.name}
+                        <span className="ml-2 font-num text-[11px] text-[#8E8677]">
+                          消耗 {def.activeSkill.qiCost} 内力 · CD {def.activeSkill.cooldownSec}s
+                        </span>
+                      </div>
+                      <div className="text-[#A8A090]">{def.activeSkill.description}</div>
+                    </div>
+                  )}
+                  <div className="text-[11px] text-[#787266]">来源：{def.unlockSource}</div>
+                </div>
+
+                {owned ? (
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => onToggleTechnique(def.id)}
+                      className={`flex-1 py-2 text-xs font-semibold rounded-xs cursor-pointer ${
+                        owned.equipped
+                          ? 'border border-[#C9A96E]/50 text-[#E2C896] hover:bg-[#C9A96E]/10'
+                          : 'bg-[#C9A96E] text-[#111317] hover:bg-[#D8BC87]'
+                      }`}
+                    >
+                      {owned.equipped ? '卸下功法' : '运转装配'}
+                    </button>
+                    <button
+                      type="button"
+                      disabled={owned.level >= def.maxLevel || state.cultivationXp < upgradeCost}
+                      onClick={() => onUpgradeTechnique(def.id)}
+                      className="flex-1 py-2 text-xs font-semibold bg-[#222834] hover:bg-[#4C9A7A] hover:text-[#0D1114] disabled:opacity-40 text-[#7EC8A7] rounded-xs cursor-pointer font-num"
+                    >
+                      {owned.level >= def.maxLevel ? '已圆满' : `参悟升级 (${upgradeCost}修为)`}
+                    </button>
+                  </div>
+                ) : (
+                  <div className="text-xs text-[#706A5F] py-1">
+                    获取对应秘籍后在【行囊仓库】研读习得。
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+
+  if (tab === 'quests') {
+    return (
+      <div className="space-y-6">
+        <div>
+          <h1 className="font-serif-title text-2xl font-bold text-[#F5EFE3]">江湖任务与破境历练</h1>
+          <p className="text-xs text-[#A8A090] mt-1">
+            主线任务串联起从新手村试剑、采矿锻造到最终破武入道的完整江湖脉络。
+          </p>
+        </div>
+
+        <div className="space-y-3">
+          {QUESTS.map((q) => {
+            const entry = state.quests[q.id];
+            const prereqMet =
+              !q.prereqQuestId || state.quests[q.prereqQuestId]?.status === 'claimed';
+            const typeLabel =
+              q.type === 'main'
+                ? '主线'
+                : q.type === 'breakthrough'
+                  ? '破境'
+                  : q.type === 'side'
+                    ? '支线'
+                    : '历练';
+
+            return (
+              <div
+                key={q.id}
+                className="p-4 bg-[#151921] border border-[#E8E2D5]/8 rounded-xs flex flex-col md:flex-row md:items-center justify-between gap-4"
+              >
+                <div className="space-y-1.5">
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-xs text-[#C9A96E] font-medium">[{typeLabel}]</span>
+                    <h2 className="font-serif-title text-base font-bold text-[#F5EFE3]">
+                      {q.title}
+                    </h2>
+                    {entry?.status === 'claimed' && (
+                      <span className="text-xs text-[#67B996]">已完成</span>
+                    )}
+                  </div>
+                  <p className="text-xs text-[#BDB5A5]">{q.description}</p>
+                  <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-num">
+                    {q.objectives.map((o, i) => {
+                      const cur = entry ? entry.progress[i] : 0;
+                      const done = cur >= o.required;
+                      return (
+                        <span
+                          key={o.targetId}
+                          className={done ? 'text-[#67B996]' : 'text-[#A8A090]'}
+                        >
+                          {o.targetName}：{cur} / {o.required}
+                        </span>
+                      );
+                    })}
+                  </div>
+                  <div className="text-[11px] text-[#8E8677]">
+                    奖励：
+                    {[
+                      q.rewards.copper ? `${q.rewards.copper} 铜钱` : null,
+                      q.rewards.xp ? `${q.rewards.xp} 经验` : null,
+                      q.rewards.cultivationXp ? `${q.rewards.cultivationXp} 修为` : null,
+                      q.rewards.spiritStones ? `${q.rewards.spiritStones} 灵石` : null,
+                      ...(q.rewards.items ?? []).map(
+                        (it) => `${ITEMS[it.itemId]?.name ?? it.itemId}×${it.count}`
+                      ),
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </div>
+                </div>
+
+                <div className="shrink-0">
+                  {entry?.status === 'completed' ? (
+                    <button
+                      type="button"
+                      onClick={() => onClaimQuest(q.id)}
+                      className="px-4 py-2 bg-[#4C9A7A] hover:bg-[#5DAE8C] text-[#0D1114] text-xs font-bold rounded-xs cursor-pointer whitespace-nowrap"
+                    >
+                      领取奖励
+                    </button>
+                  ) : entry?.status === 'active' ? (
+                    <span className="text-xs text-[#E2C896]">追踪进行中</span>
+                  ) : entry?.status === 'claimed' ? (
+                    <span className="text-xs text-[#67B996]">已领奖</span>
+                  ) : prereqMet ? (
+                    <button
+                      type="button"
+                      onClick={() => onAcceptQuest(q.id)}
+                      className="px-4 py-2 bg-[#C9A96E] hover:bg-[#D8BC87] text-[#111317] text-xs font-semibold rounded-xs cursor-pointer whitespace-nowrap"
+                    >
+                      接取任务
+                    </button>
+                  ) : (
+                    <span className="text-xs text-[#706A5F]">需先完成前置任务</span>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+
+  if (tab === 'sect') {
+    const mySect = state.sect.sectId ? SECTS[state.sect.sectId] : null;
+    let currentRankIdx = 0;
+    if (mySect) {
+      mySect.ranks.forEach((r, idx) => {
+        if (state.sect.contribution >= r.minContribution) currentRankIdx = idx;
+      });
+    }
+
+    return (
+      <div className="space-y-6">
+        <div>
+          <h1 className="font-serif-title text-2xl font-bold text-[#F5EFE3]">宗门与江湖势力</h1>
+          <p className="text-xs text-[#A8A090] mt-1">
+            拜入武林名门或修仙仙宗，获取宗门被动加持、完成门派事务并兑换珍稀秘籍与破境灵丹。
+          </p>
+        </div>
+
+        {mySect && (
+          <section className="p-5 bg-[#151921] border border-[#C9A96E]/30 rounded-xs space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div className="text-xs text-[#C9A96E]">
+                  已拜入宗门 · {mySect.alignment}
+                </div>
+                <h2 className="font-serif-title text-xl font-bold text-[#F5EFE3] mt-0.5">
+                  {mySect.name}
+                  <span className="ml-3 text-sm font-normal text-[#67B996]">
+                    职位：{mySect.ranks[currentRankIdx].name}
+                  </span>
+                </h2>
+                <div className="text-xs text-[#A8A090] mt-1 font-num">
+                  宗门贡献：{state.sect.contribution} · 职位加成倍率 ×
+                  {mySect.ranks[currentRankIdx].bonusMult}
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={onDoSectTask}
+                className="px-4 py-2 bg-[#C9A96E] hover:bg-[#D8BC87] text-[#111317] text-xs font-semibold rounded-xs cursor-pointer whitespace-nowrap"
+              >
+                筹办宗门事务（+{25 + state.realmIndex * 5} 贡献）
+              </button>
+            </div>
+
+            <div className="pt-3 border-t border-[#E8E2D5]/8 space-y-2">
+              <div className="text-xs font-semibold text-[#E2C896]">宗门藏宝阁</div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {mySect.shopItems.map((si) => {
+                  const def = ITEMS[si.itemId];
+                  if (!def) return null;
+                  const canBuy =
+                    currentRankIdx >= si.reqRank && state.sect.contribution >= si.cost;
+                  return (
+                    <div
+                      key={si.itemId}
+                      className="p-3 bg-[#1A1F29] border border-[#E8E2D5]/8 rounded-xs flex items-center justify-between gap-2"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-sm font-semibold text-[#F5EFE3] truncate">
+                          {def.name}
+                        </div>
+                        <div className="text-[11px] text-[#8E8677]">
+                          需 {mySect.ranks[si.reqRank].name}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        disabled={!canBuy}
+                        onClick={() => onBuySectItem(si.itemId)}
+                        className="px-3 py-1.5 text-xs bg-[#222834] hover:bg-[#C9A96E] hover:text-[#111317] disabled:opacity-40 text-[#E2C896] rounded-xs cursor-pointer font-num whitespace-nowrap"
+                      >
+                        {si.cost} 贡献
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+        )}
+
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {Object.values(SECTS).map((sect) => {
+            const isMember = state.sect.sectId === sect.id;
+            const realmOk = state.realmIndex >= sect.reqRealmIndex;
+            const stageOk = sect.stage !== 'immortal' || state.stage === 'immortal';
+            return (
+              <div
+                key={sect.id}
+                className="p-4 bg-[#151921] border border-[#E8E2D5]/8 rounded-xs flex flex-col justify-between gap-3"
+              >
+                <div className="space-y-1.5">
+                  <div className="flex items-baseline justify-between">
+                    <h3 className="font-serif-title text-lg font-bold text-[#E2C896]">
+                      {sect.name}
+                    </h3>
+                    <span className="text-xs text-[#A8A090]">{sect.alignment}</span>
+                  </div>
+                  <p className="text-xs text-[#BDB5A5]">{sect.description}</p>
+                  <div className="text-[11px] text-[#67B996]">
+                    门派加持：
+                    {[
+                      sect.passiveBonus.atkPct ? `攻击 +${Math.round(sect.passiveBonus.atkPct * 100)}%` : null,
+                      sect.passiveBonus.defPct ? `防御 +${Math.round(sect.passiveBonus.defPct * 100)}%` : null,
+                      sect.passiveBonus.cultivationPct
+                        ? `修炼效率 +${Math.round(sect.passiveBonus.cultivationPct * 100)}%`
+                        : null,
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </div>
+                  <div className="text-[11px] text-[#8E8677]">
+                    入门要求：{getRealmByIndex(sect.reqRealmIndex).fullName}
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  disabled={isMember || !realmOk || !stageOk}
+                  onClick={() => onJoinSect(sect.id)}
+                  className="w-full py-2 text-xs font-semibold bg-[#222834] hover:bg-[#C9A96E] hover:text-[#111317] disabled:opacity-40 text-[#E2C896] border border-[#C9A96E]/25 rounded-xs cursor-pointer"
+                >
+                  {isMember
+                    ? '当前所属宗门'
+                    : !stageOk
+                      ? '需破武入道后加入'
+                      : !realmOk
+                        ? '境界不足'
+                        : state.sect.sectId
+                          ? '改投此门派'
+                          : '拜入宗门'}
+                </button>
+              </div>
+            );
+          })}
+        </section>
+      </div>
+    );
+  }
+
+  if (tab === 'codex') {
+    const totalMonsters = Object.keys(MONSTERS).length;
+    const discoveredMonsters = Object.keys(state.codex.monsters).length;
+    const totalItems = Object.keys(ITEMS).length;
+    const discoveredItems = state.codex.items.length;
+
+    return (
+      <div className="space-y-6">
+        <div>
+          <h1 className="font-serif-title text-2xl font-bold text-[#F5EFE3]">灵兽伙伴与江湖图鉴</h1>
+          <p className="text-xs text-[#A8A090] mt-1">
+            收服江湖奇兽与修仙灵兽助战，记录百兽图鉴、器物收藏与江湖成就。
+          </p>
+        </div>
+
+        {/* Pets & Spirit Beasts */}
+        <section className="p-5 bg-[#151921] border border-[#C9A96E]/20 rounded-xs space-y-3">
+          <h2 className="font-serif-title text-base font-bold text-[#E2C896]">伙伴与灵兽</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            {Object.values(PETS).map((pet) => {
+              const owned = state.pets.owned[pet.id];
+              const isActive = state.pets.activePetId === pet.id;
+              return (
+                <div
+                  key={pet.id}
+                  className={`p-3.5 rounded-xs border space-y-2 ${
+                    isActive
+                      ? 'bg-[#1D232C] border-[#C9A96E]'
+                      : 'bg-[#191E28] border-[#E8E2D5]/8'
+                  }`}
+                >
+                  <div className="flex items-baseline justify-between">
+                    <span className="font-semibold text-sm text-[#F5EFE3]">{pet.name}</span>
+                    <span className="text-xs text-[#67B996]">
+                      {owned ? `Lv.${owned.level}` : '未结缘'}
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#A8A090]">{pet.description}</p>
+                  <div className="text-[11px] text-[#8E8677] font-num">
+                    攻 +{pet.baseBonuses.atk} · 血 +{pet.baseBonuses.maxHp} · 掉率 +
+                    {Math.round(pet.baseBonuses.dropRatePct * 100)}%
+                  </div>
+                  {owned ? (
+                    <button
+                      type="button"
+                      onClick={() => onSelectPet(isActive ? null : pet.id)}
+                      className="w-full py-1.5 text-xs bg-[#C9A96E] text-[#111317] font-semibold rounded-xs cursor-pointer"
+                    >
+                      {isActive ? '取消出战' : '携带出战'}
+                    </button>
+                  ) : (
+                    <div className="text-[11px] text-[#706A5F]">{pet.unlockSource}</div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Monster Bestiary */}
+        <section className="p-5 bg-[#151921] border border-[#E8E2D5]/8 rounded-xs space-y-3">
+          <div className="flex items-baseline justify-between">
+            <h2 className="font-serif-title text-base font-bold text-[#F5EFE3]">
+              怪物图鉴（{discoveredMonsters} / {totalMonsters}）
+            </h2>
+            <span className="text-xs text-[#A8A090] font-num">
+              物品图鉴：{discoveredItems} / {totalItems}
+            </span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 text-xs">
+            {Object.values(MONSTERS).map((m) => {
+              const kills = state.codex.monsters[m.id] ?? 0;
+              return (
+                <div
+                  key={m.id}
+                  className={`p-2.5 rounded-xs border ${
+                    kills > 0
+                      ? 'bg-[#1A1F29] border-[#C9A96E]/25 text-[#F5EFE3]'
+                      : 'bg-[#12151B] border-[#E8E2D5]/5 text-[#6B655B]'
+                  }`}
+                >
+                  <div className="font-semibold">{kills > 0 ? m.name : '???'}</div>
+                  <div className="font-num text-[11px] text-[#8E8677] mt-0.5">
+                    {kills > 0 ? `累计击杀 ${kills}` : `Lv.${m.level} 未遭遇`}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Achievements */}
+        <section className="p-5 bg-[#151921] border border-[#E8E2D5]/8 rounded-xs space-y-3">
+          <h2 className="font-serif-title text-base font-bold text-[#F5EFE3]">
+            江湖成就（{state.achievements.length} / {ACHIEVEMENTS.length}）
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {ACHIEVEMENTS.map((a) => {
+              const done = state.achievements.includes(a.id);
+              return (
+                <div
+                  key={a.id}
+                  className={`p-3 rounded-xs border flex items-center justify-between gap-3 ${
+                    done
+                      ? 'bg-[#18221D] border-[#4C9A7A]/40'
+                      : 'bg-[#191E28] border-[#E8E2D5]/6'
+                  }`}
+                >
+                  <div>
+                    <div className="text-sm font-semibold text-[#F5EFE3]">{a.title}</div>
+                    <div className="text-xs text-[#8E8677]">{a.conditionText}</div>
+                  </div>
+                  <span
+                    className={`text-xs font-semibold shrink-0 ${
+                      done ? 'text-[#67B996]' : 'text-[#706A5F]'
+                    }`}
+                  >
+                    {done ? '已达成' : `+${a.rewardAttrPoints}属性`}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  // SETTINGS & SAVE MANAGEMENT
+  const handleCopyExport = () => {
+    const json = exportSaveJson(state);
+    setImportText(json);
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(json).catch(() => {});
+    }
+    setStatusMsg('存档 JSON 已导出至下方文本框并尝试复制到剪贴板。');
+  };
+
+  const handleImportSubmit = () => {
+    const res = onImportJson(importText);
+    setStatusMsg(res.message);
+  };
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="font-serif-title text-2xl font-bold text-[#F5EFE3]">系统设置与本地存档</h1>
+        <p className="text-xs text-[#A8A090] mt-1">
+          游戏每 10 秒自动保存至本地浏览器，支持 JSON 存档导入导出与离线收益结算。
+        </p>
+      </div>
+
+      {/* Automation & Audio Preferences */}
+      <section className="p-5 bg-[#151921] border border-[#E8E2D5]/8 rounded-xs space-y-3 text-sm">
+        <h2 className="font-serif-title text-base font-bold text-[#E2C896]">挂机与音效设置</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <label className="flex items-center justify-between p-3 bg-[#1A1F29] rounded-xs cursor-pointer">
+            <span>古风音效反馈（快捷键 M）</span>
+            <input
+              type="checkbox"
+              checked={state.settings.soundEnabled}
+              onChange={(e) => onUpdateSettings({ soundEnabled: e.target.checked })}
+              className="accent-[#C9A96E]"
+            />
+          </label>
+          <label className="flex items-center justify-between p-3 bg-[#1A1F29] rounded-xs cursor-pointer">
+            <span>战斗自动释放武学绝技</span>
+            <input
+              type="checkbox"
+              checked={state.settings.autoCastSkills}
+              onChange={(e) => onUpdateSettings({ autoCastSkills: e.target.checked })}
+              className="accent-[#C9A96E]"
+            />
+          </label>
+          <label className="flex items-center justify-between p-3 bg-[#1A1F29] rounded-xs cursor-pointer">
+            <span>自动出售普通品质掉落装备</span>
+            <input
+              type="checkbox"
+              checked={state.settings.autoSellCommon}
+              onChange={(e) => onUpdateSettings({ autoSellCommon: e.target.checked })}
+              className="accent-[#C9A96E]"
+            />
+          </label>
+          <label className="flex items-center justify-between p-3 bg-[#1A1F29] rounded-xs cursor-pointer">
+            <span>稀有装备掉落日志提醒</span>
+            <input
+              type="checkbox"
+              checked={state.settings.rareDropAlert}
+              onChange={(e) => onUpdateSettings({ rareDropAlert: e.target.checked })}
+              className="accent-[#C9A96E]"
+            />
+          </label>
+        </div>
+      </section>
+
+      {/* Save / Export / Import */}
+      <section className="p-5 bg-[#151921] border border-[#C9A96E]/20 rounded-xs space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-serif-title text-base font-bold text-[#E2C896]">存档与离线结算</h2>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                onManualSave();
+                setStatusMsg('已立即保存当前游戏进度。');
+              }}
+              className="px-3.5 py-1.5 text-xs bg-[#C9A96E] text-[#111317] font-semibold rounded-xs cursor-pointer"
+            >
+              立即保存
+            </button>
+            <button
+              type="button"
+              onClick={handleCopyExport}
+              className="px-3.5 py-1.5 text-xs border border-[#C9A96E]/40 text-[#E2C896] rounded-xs cursor-pointer"
+            >
+              导出 JSON 存档
+            </button>
+            <button
+              type="button"
+              onClick={() => onSimulateOfflineDemo(3600)}
+              className="px-3.5 py-1.5 text-xs border border-[#4C9A7A]/50 text-[#7EC8A7] rounded-xs cursor-pointer"
+            >
+              体验 1 小时闭关速演
+            </button>
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <label htmlFor="save-json-area" className="block text-xs text-[#A8A090]">
+            JSON 存档导入 / 导出文本区
+          </label>
+          <textarea
+            id="save-json-area"
+            rows={5}
+            value={importText}
+            onChange={(e) => setImportText(e.target.value)}
+            placeholder="点击「导出 JSON 存档」获取备份，或粘贴已有 JSON 存档后点击导入..."
+            className="w-full p-3 bg-[#101319] border border-[#E8E2D5]/12 text-xs font-num text-[#D6CEBE] rounded-xs focus:border-[#C9A96E] focus:outline-none"
+          />
+          <div className="flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={handleImportSubmit}
+              className="px-4 py-2 text-xs bg-[#222834] hover:bg-[#4C9A7A] hover:text-[#0D1114] text-[#7EC8A7] border border-[#4C9A7A]/40 rounded-xs cursor-pointer"
+            >
+              导入存档数据
+            </button>
+            {!confirmReset ? (
+              <button
+                type="button"
+                onClick={() => setConfirmReset(true)}
+                className="text-xs text-[#C87E72] hover:underline cursor-pointer"
+              >
+                清除本地存档并重开
+              </button>
+            ) : (
+              <div className="flex items-center gap-2">
+                <span className="text-xs text-[#E07A68]">确认彻底清空？</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setConfirmReset(false);
+                    onResetSave();
+                  }}
+                  className="px-3 py-1 text-xs bg-[#B84A39] text-[#F5EFE3] rounded-xs cursor-pointer"
+                >
+                  确认清空
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmReset(false)}
+                  className="px-2.5 py-1 text-xs border border-[#E8E2D5]/15 text-[#A8A090] rounded-xs cursor-pointer"
+                >
+                  取消
+                </button>
+              </div>
+            )}
+          </div>
+          {statusMsg && <p className="text-xs text-[#67B996] pt-1">{statusMsg}</p>}
+        </div>
+      </section>
+    </div>
+  );
+};

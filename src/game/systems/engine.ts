@@ -1,0 +1,288 @@
+import { ITEMS, RARITY_META } from '../data/items';
+import { CRAFTING_RECIPES, GATHERING_ACTIONS, SKILLS } from '../data/skills';
+import { GameState } from '../types';
+import { tickCombat } from './combatSystem';
+import { addItemToInventory, getItemCount, removeItemFromInventory } from './inventorySystem';
+import { appendLog, checkAndGrantAchievements, notifyQuestEvent } from './questSystem';
+import { addMasteryXp, addSkillXp, getMasteryBonuses } from './skillSystem';
+import { computeDerivedStats } from './statsSystem';
+
+export interface TickEvents {
+  playerHit: boolean;
+  monsterHit: boolean;
+  killed: boolean;
+  gathered: boolean;
+  crafted: boolean;
+}
+
+export function startGatheringActivity(
+  state: GameState,
+  actionId: string
+): { ok: boolean; reason?: string } {
+  const action = GATHERING_ACTIONS.find((a) => a.id === actionId);
+  if (!action) return { ok: false, reason: '采集项目不存在。' };
+  const skillLvl = state.skills[action.skillId]?.level ?? 1;
+  if (skillLvl < action.reqLevel) {
+    return {
+      ok: false,
+      reason: `需要【${SKILLS[action.skillId].name}】达到 Lv.${action.reqLevel} 方可采集。`,
+    };
+  }
+  state.activity = {
+    type: 'gathering',
+    actionId: action.id,
+    skillId: action.skillId,
+    progressSec: 0,
+  };
+  appendLog(state, 'skill', `开始【${SKILLS[action.skillId].name}】：${action.name}。`);
+  return { ok: true };
+}
+
+export function startCraftingActivity(
+  state: GameState,
+  recipeId: string
+): { ok: boolean; reason?: string } {
+  const recipe = CRAFTING_RECIPES.find((r) => r.id === recipeId);
+  if (!recipe) return { ok: false, reason: '配方不存在。' };
+  const skillLvl = state.skills[recipe.skillId]?.level ?? 1;
+  if (skillLvl < recipe.reqLevel) {
+    return {
+      ok: false,
+      reason: `需要【${SKILLS[recipe.skillId].name}】达到 Lv.${recipe.reqLevel} 方可制作。`,
+    };
+  }
+  for (const ing of recipe.ingredients) {
+    if (getItemCount(state, ing.itemId) < ing.count) {
+      return {
+        ok: false,
+        reason: `材料不足：缺少【${ITEMS[ing.itemId]?.name ?? ing.itemId}】×${ing.count}。`,
+      };
+    }
+  }
+  state.activity = {
+    type: 'crafting',
+    recipeId: recipe.id,
+    skillId: recipe.skillId,
+    progressSec: 0,
+  };
+  appendLog(state, 'skill', `开炉【${SKILLS[recipe.skillId].name}】：制作 ${recipe.name}。`);
+  return { ok: true };
+}
+
+export function startCultivatingActivity(state: GameState): void {
+  state.activity = {
+    type: 'cultivating',
+    mode: state.stage === 'immortal' ? 'spiritAbsorption' : 'mortalMeditation',
+  };
+  appendLog(
+    state,
+    'realm',
+    state.stage === 'immortal'
+      ? '盘膝运转灵根，开始吸纳天地灵气闭关修炼。'
+      : '收敛心神，运转周天内功，开始打坐修炼。',
+    'jade'
+  );
+}
+
+export function stopActivity(state: GameState): void {
+  state.activity = { type: 'idle' };
+  state.combat.activeMonsterId = null;
+}
+
+/**
+ * Pure simulation tick (mutates a cloned draft or live state in place).
+ * Clamps dt to avoid tunneling spikes.
+ */
+export function tickGame(
+  state: GameState,
+  rawDt: number,
+  rng: () => number = Math.random
+): TickEvents {
+  const dt = Math.max(0, Math.min(rawDt, 1.0));
+  const events: TickEvents = {
+    playerHit: false,
+    monsterHit: false,
+    killed: false,
+    gathered: false,
+    crafted: false,
+  };
+  if (dt <= 0) return events;
+
+  state.statsTracker.totalPlaySeconds += dt;
+  const stats = computeDerivedStats(state);
+
+  // Out-of-combat passive regeneration
+  if (state.activity.type !== 'combat') {
+    state.currentHp = Math.min(stats.maxHp, state.currentHp + stats.maxHp * 0.06 * dt);
+    state.currentQi = Math.min(stats.maxQi, state.currentQi + stats.maxQi * 0.08 * dt);
+  }
+
+  if (state.activity.type === 'combat') {
+    const cRes = tickCombat(state, dt, rng);
+    events.playerHit = cRes.playerHit;
+    events.monsterHit = cRes.monsterHit;
+    events.killed = cRes.killed;
+    return events;
+  }
+
+  if (state.activity.type === 'cultivating') {
+    const rate = stats.cultivationRate * 1.35;
+    state.cultivationXp += rate * dt;
+
+    // Slowly train internalQi & qiBreathing while meditating
+    const iqGain = (1.6 + stats.attributes.comprehension * 0.08) * dt * stats.skillXpMult;
+    state.skills.internalQi = addSkillXp(state.skills.internalQi, iqGain).next;
+    if (state.stage === 'immortal') {
+      state.skills.qiBreathing = addSkillXp(state.skills.qiBreathing, iqGain * 1.2).next;
+      state.spiritRoot.spiritQi = Math.min(
+        state.spiritRoot.maxSpiritQi,
+        state.spiritRoot.spiritQi + 8 * dt
+      );
+    }
+    return events;
+  }
+
+  if (state.activity.type === 'gathering') {
+    const currentActionId = state.activity.actionId;
+    const action = GATHERING_ACTIONS.find((a) => a.id === currentActionId);
+    if (!action) {
+      state.activity = { type: 'idle' };
+      return events;
+    }
+    const masteryLvl = state.mastery[action.id]?.level ?? 1;
+    const mBonus = getMasteryBonuses(masteryLvl);
+    const effectiveDuration = Math.max(0.8, action.durationSec / mBonus.speedMult);
+    state.activity.progressSec += dt;
+
+    if (state.activity.progressSec >= effectiveDuration) {
+      state.activity.progressSec -= effectiveDuration;
+      events.gathered = true;
+
+      const baseQty = Math.floor(
+        action.outputQty[0] + rng() * (action.outputQty[1] - action.outputQty[0] + 1)
+      );
+      const isDouble = rng() < mBonus.doubleYieldChance;
+      const finalQty = isDouble ? baseQty * 2 : baseQty;
+
+      addItemToInventory(state, action.outputItemId, finalQty);
+      notifyQuestEvent(state, { type: 'gather', itemId: action.outputItemId, count: finalQty });
+
+      let rareMsg = '';
+      if (action.rareDrop && rng() < action.rareDrop.chance + mBonus.rareDropBonus) {
+        addItemToInventory(state, action.rareDrop.itemId, 1);
+        rareMsg = `，额外发现稀有材料【${ITEMS[action.rareDrop.itemId]?.name}】！`;
+      }
+
+      const xpGain = Math.round(action.xpGain * stats.skillXpMult);
+      const skRes = addSkillXp(state.skills[action.skillId], xpGain);
+      state.skills[action.skillId] = skRes.next;
+      const mRes = addMasteryXp(state.mastery[action.id], action.masteryXpGain);
+      state.mastery[action.id] = mRes.next;
+      state.statsTracker.totalGathered += 1;
+
+      appendLog(
+        state,
+        'skill',
+        `${action.name}完成：获得【${ITEMS[action.outputItemId]?.name}】×${finalQty}${isDouble ? '(双倍)' : ''}${rareMsg}`,
+        skRes.levelsGained > 0 ? 'gold' : undefined
+      );
+      if (skRes.levelsGained > 0) {
+        appendLog(
+          state,
+          'skill',
+          `【${SKILLS[action.skillId].name}】提升至 Lv.${skRes.next.level}！`,
+          'gold'
+        );
+      }
+    }
+    return events;
+  }
+
+  if (state.activity.type === 'crafting') {
+    const currentRecipeId = state.activity.recipeId;
+    const recipe = CRAFTING_RECIPES.find((r) => r.id === currentRecipeId);
+    if (!recipe) {
+      state.activity = { type: 'idle' };
+      return events;
+    }
+    // Check ingredients before ticking completion
+    for (const ing of recipe.ingredients) {
+      if (getItemCount(state, ing.itemId) < ing.count) {
+        appendLog(state, 'system', `材料耗尽，停止制作【${recipe.name}】。`);
+        state.activity = { type: 'idle' };
+        return events;
+      }
+    }
+
+    const masteryLvl = state.mastery[recipe.id]?.level ?? 1;
+    const mBonus = getMasteryBonuses(masteryLvl);
+    const effectiveDuration = Math.max(0.8, recipe.durationSec / mBonus.speedMult);
+    state.activity.progressSec += dt;
+
+    if (state.activity.progressSec >= effectiveDuration) {
+      state.activity.progressSec -= effectiveDuration;
+      events.crafted = true;
+
+      const preserved = rng() < mBonus.preserveResourceChance;
+      if (!preserved) {
+        for (const ing of recipe.ingredients) {
+          removeItemFromInventory(state, ing.itemId, ing.count);
+        }
+      }
+
+      const bonusQty =
+        ITEMS[recipe.outputItemId]?.stackable && rng() < mBonus.doubleYieldChance ? 1 : 0;
+      const outQty = recipe.outputQty + bonusQty;
+      const added = addItemToInventory(state, recipe.outputItemId, outQty, {
+        upgradeChance: mBonus.rarityUpgradeChance,
+        rng,
+      });
+
+      const xpGain = Math.round(recipe.xpGain * stats.skillXpMult);
+      const skRes = addSkillXp(state.skills[recipe.skillId], xpGain);
+      state.skills[recipe.skillId] = skRes.next;
+      const mRes = addMasteryXp(state.mastery[recipe.id], recipe.masteryXpGain);
+      state.mastery[recipe.id] = mRes.next;
+      state.statsTracker.totalCrafted += 1;
+
+      notifyQuestEvent(state, {
+        type: 'craft',
+        skillId: recipe.skillId,
+        itemId: recipe.outputItemId,
+        count: 1,
+      });
+      checkAndGrantAchievements(state);
+
+      const rarityPrefix =
+        added && ITEMS[recipe.outputItemId]?.category === 'equipment'
+          ? `[${RARITY_META[added.rarity].name}]`
+          : '';
+      appendLog(
+        state,
+        'loot',
+        `制作成功：获得 ${rarityPrefix}【${ITEMS[recipe.outputItemId]?.name}】×${outQty}${preserved ? '（精通省料）' : ''}！`,
+        added && ['fine', 'rare', 'epic', 'legendary'].includes(added.rarity) ? 'rare' : 'jade'
+      );
+      if (skRes.levelsGained > 0) {
+        appendLog(
+          state,
+          'skill',
+          `【${SKILLS[recipe.skillId].name}】提升至 Lv.${skRes.next.level}！`,
+          'gold'
+        );
+      }
+
+      // Auto-stop if materials for next craft are insufficient
+      const canContinue = recipe.ingredients.every(
+        (ing) => getItemCount(state, ing.itemId) >= ing.count
+      );
+      if (!canContinue) {
+        state.activity = { type: 'idle' };
+        appendLog(state, 'system', `材料已用尽，【${recipe.name}】制作队列完成。`);
+      }
+    }
+    return events;
+  }
+
+  return events;
+}
