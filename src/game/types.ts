@@ -561,7 +561,8 @@ export interface MapDefinition {
     | 'upper_provinces'
     | 'xiangu_ruins'
     | 'nine_heavens_borderland'
-    | 'original_imperial_city';
+    | 'original_imperial_city'
+    | 'exotic_realm';
   regionOrder?: number;
   regionTheme?: string;
   /** Macro world hierarchy path (e.g. ['九天十地', '边荒区域', '帝关']) */
@@ -1931,6 +1932,197 @@ export interface NineHeavensState {
   lastActionNote?: string;
 }
 
+// =========================================================================
+// Stage 10 (Volume 6): Exotic Realm · Immortal Royal Clans (异域·不朽王族)
+// Strictly Mod-scoped (modId: 'perfect_zhetian') — zero base-game leakage!
+// =========================================================================
+
+export type ExoticIdentityStatus =
+  | 'unknown'         // 未知身份
+  | 'temporary_pass'  // 临时通行身份
+  | 'suspected'       // 身份受到怀疑
+  | 'high_risk'       // 暴露风险提高
+  | 'exposed';        // 身份已经暴露
+
+export type ExoticApproachMode = 'stealth' | 'frontal';
+
+export type ExoticSocialTierId =
+  | 'ordinary_race'
+  | 'vassal_clan'
+  | 'ancient_royal'
+  | 'immortal_royal'
+  | 'imperial_clan'
+  | 'immortal_king';
+
+export type ExoticManifestationLayerId =
+  | 'ordinary_descendant'
+  | 'law_fragment'
+  | 'remnant_will'
+  | 'historical_reflection'
+  | 'true_sovereign';
+
+export interface SkyAbyssCrossingStepDef {
+  step: 1 | 2 | 3 | 4 | 5 | 6 | 7;
+  id: string;
+  title: string;
+  summary: string;
+  narrativeText: string;
+  requiredItems?: { itemId: string; count: number }[];
+  requiredPuzzles?: string[];
+  stabilityGain: number;
+  grantsPlotFlag: string;
+  modId: ModPackId;
+}
+
+export interface ExoticClanArchiveDef {
+  id: string;
+  name: string;
+  socialTier: ExoticSocialTierId;
+  socialTierLabel: string;
+  isOriginalExtension: boolean;
+  territoryMapId: string;
+  totemOrEmblem: string;
+  genealogyNote: string;
+  societyAndCulture: string;
+  historicalStance: string;
+  keyRelationNote: string;
+  /** Clearly separates royal bloodline descendants from true Immortal Kings */
+  notAnImmortalKingNote: string;
+  modId: ModPackId;
+}
+
+export interface ImmortalKingRevealStageDef {
+  stage: 1 | 2 | 3 | 4 | 5 | 6;
+  id: string;
+  kingId: 'anlan' | 'yutuo';
+  title: string;
+  sourceLabel: string;
+  manifestationLayer: ExoticManifestationLayerId;
+  manifestationLabel: string;
+  summary: string;
+  narrativeText: string;
+  requiredPlotFlags?: string[];
+  requiredMapUnlocked?: string;
+  grantsPlotFlag: string;
+  modId: ModPackId;
+}
+
+export interface ExoticArtifactSecretStageDef {
+  stage: 1 | 2 | 3 | 4 | 5 | 6 | 7;
+  id: string;
+  title: string;
+  sourceLabel: string;
+  isOriginalExtensionNote?: string;
+  summary: string;
+  narrativeText: string;
+  requiredPlotFlags?: string[];
+  requiredPuzzles?: string[];
+  grantsPlotFlag: string;
+  modId: ModPackId;
+}
+
+export interface ExoticDualRouteOpDef {
+  id: string;
+  chapterLabel: string;
+  name: string;
+  mapId: string;
+  description: string;
+  stealthSummary: string;
+  frontalSummary: string;
+  recommendedRealmIndex: number;
+  recommendedPower: number;
+  stealthAlertDelta: number;
+  frontalAlertDelta: number;
+  stealthFavoredStyles: CombatStyleId[];
+  frontalFavoredStyles: CombatStyleId[];
+  /** Restricted if alert >= maxAlertForStealth (frontal or alert reduction always stays open!) */
+  maxAlertForStealth: number;
+  rewards: {
+    exoticMarks: number;
+    cultivationXp: number;
+    items: { itemId: string; count: number }[];
+    plotFlag?: string;
+  };
+  modId: ModPackId;
+}
+
+export interface ExoticDualRouteRecord {
+  opId: string;
+  clears: number;
+  stealthClears: number;
+  frontalClears: number;
+  failures: number;
+  lastMode: ExoticApproachMode;
+  lastOutcome: 'success' | 'retreat';
+  lastRunAt: number;
+}
+
+export interface ExoticExchangeItemDef {
+  id: string;
+  name: string;
+  category: 'material' | 'stealth_tool' | 'supply' | 'technique_research' | 'title';
+  costMarks: number;
+  maxPurchases?: number;
+  description: string;
+  rewardItemId?: string;
+  rewardCount?: number;
+  rewardTechniqueId?: string;
+  rewardTitle?: string;
+  /** Strictly false: Volume 6 NEVER sells Immortal King full artifacts or Emperor inheritances */
+  isImmortalKingArtifact: false;
+  modId: ModPackId;
+}
+
+export interface ExoticRealmState {
+  enteredAt: number | null;
+  /** Chapter 1: 0..7 Sky Abyss crossing progress */
+  skyAbyssStep: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
+  /** 0..100 Sky Abyss passage stability (affects spatial pressure & crossing cost, never softlocks) */
+  channelStability: number;
+  /** True once step 7 completes — enables two-way travel between Nine Heavens and Exotic Realm */
+  stablePassageUnlocked: boolean;
+  /** Number of two-way Sky Abyss crossings completed */
+  crossingsCompleted: number;
+  /** Identity & Alert System */
+  identityStatus: ExoticIdentityStatus;
+  alertLevel: number; // 0..100
+  hasTemporaryPassSeal: boolean;
+  /** Exotic Marks currency (earned via explorations, vassal commissions, dual-route ops) */
+  exoticMarks: number;
+  totalMarksEarned: number;
+  /** 0..6 Anlan progressive identity reveal (strictly non-combat!) */
+  anlanRevealStage: 0 | 1 | 2 | 3 | 4 | 5 | 6;
+  /** 0..6 Yutuo progressive identity reveal (strictly non-combat!) */
+  yutuoRevealStage: 0 | 1 | 2 | 3 | 4 | 5 | 6;
+  /** Observed Immortal King imprints/murals/reflections (never challengeable!) */
+  observedKingImprints: string[];
+  /** Royal Ancestral Ruins explored sub-sites */
+  royalAncestralSitesExplored: string[];
+  /** Imperial Archive Outer explored dossiers (Core strictly sealed!) */
+  imperialArchiveDossiersExplored: string[];
+  /** Chapter 4: 0..7 Exotic Ancient Artifacts & Historical Secrets stages */
+  artifactSecretStage: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
+  /** Dual-route operation records */
+  opRecords: Record<string, ExoticDualRouteRecord>;
+  purchasedExchangeCounts: Record<string, number>;
+  /** Tracks Ten Fiends historical clues discovered in Exotic Realm (never unlocks Kunpeng Stage 5!) */
+  tenFiendExoticClues: string[];
+  /** Volume 7《异域·不朽之王与全面战争》prelude unlocked upon Volume 6 completion */
+  volume7PreludeUnlocked: boolean;
+  lastOpReport?: {
+    opId: string;
+    opName: string;
+    mode: ExoticApproachMode;
+    won: boolean;
+    alertDelta: number;
+    marksGained: number;
+    narrative: string;
+    safetyNote?: string;
+    timestamp: number;
+  };
+  lastActionNote?: string;
+}
+
 export interface ModInstallRecord {
   enabled: boolean;
   version: string;
@@ -1951,6 +2143,7 @@ export interface ModPackSaveBucket {
   virtualGodRealm?: VirtualGodRealmState;
   upperRealm?: UpperRealmState;
   nineHeavens?: NineHeavensState;
+  exoticRealm?: ExoticRealmState;
   modQuests: Record<string, QuestStateEntry>;
   pityCounters: Record<string, number>;
   modTalents?: Record<string, TalentProgress>;
@@ -2028,6 +2221,7 @@ export interface GameState {
   virtualGodRealm?: VirtualGodRealmState;
   upperRealm?: UpperRealmState;
   nineHeavens?: NineHeavensState;
+  exoticRealm?: ExoticRealmState;
   combatBuild: CombatBuildState;
   talents: TalentsState;
   beyondDaoBonuses: BeyondDaoBonuses;

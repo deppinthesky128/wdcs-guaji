@@ -9,6 +9,7 @@ import { getTalentStatBonuses } from './talentsSystem';
 import { getKunpengActiveBonuses, isBeihaiWaterMap } from './tenFiendsSystem';
 import { evaluateActiveUpperSynergies } from './upperRealmSystem';
 import { evaluateNineHeavensBonuses } from './nineHeavensSystem';
+import { evaluateExoticRealmBonuses } from './exoticRealmSystem';
 
 export const MIN_SINGLE_BASE_ATTRIBUTE = 1;
 export const MAX_SINGLE_BASE_ATTRIBUTE = 100_000_000;
@@ -385,6 +386,12 @@ export function computeDerivedStats(state: GameState): DerivedStats {
   if (nhBonus.atkPct > 0) atk = Math.round(atk * (1 + nhBonus.atkPct));
   if (nhBonus.defPct > 0) def = Math.round(def * (1 + nhBonus.defPct));
   if (nhBonus.maxHpPct > 0) maxHp = Math.round(maxHp * (1 + nhBonus.maxHpPct));
+
+  // 10d. Stage 10: Volume 6 Exotic Realm Cross-Border & Archive Bonuses (Mod-only)
+  const erBonus = evaluateExoticRealmBonuses(state);
+  if (erBonus.atkPct > 0) atk = Math.round(atk * (1 + erBonus.atkPct));
+  if (erBonus.defPct > 0) def = Math.round(def * (1 + erBonus.defPct));
+  if (erBonus.maxHpPct > 0) maxHp = Math.round(maxHp * (1 + erBonus.maxHpPct));
 
   if (styleElementDmgPct > 0) {
     for (const el of ELEMENTS) {

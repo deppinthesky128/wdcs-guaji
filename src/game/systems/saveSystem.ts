@@ -31,6 +31,11 @@ import {
   syncNineHeavensProgress,
 } from './nineHeavensSystem';
 import {
+  cloneExoticRealmState,
+  createInitialExoticRealmState,
+  syncExoticRealmProgress,
+} from './exoticRealmSystem';
+import {
   decryptSavePayload,
   encryptSavePayload,
   isEncryptedSaveToken,
@@ -118,6 +123,7 @@ export function createInitialGameState(playerName = '无名少侠', now = Date.n
     virtualGodRealm: createInitialVirtualGodRealmState(now),
     upperRealm: createInitialUpperRealmState(),
     nineHeavens: createInitialNineHeavensState(now),
+    exoticRealm: createInitialExoticRealmState(),
     combatBuild: createInitialCombatBuildState(),
     talents: createInitialTalentsState(),
     beyondDaoBonuses: {
@@ -440,6 +446,7 @@ function parsePlainSaveJson(raw: string): GameState | null {
       virtualGodRealm: cloneVirtualGodRealmState(data.virtualGodRealm),
       upperRealm: cloneUpperRealmState(data.upperRealm),
       nineHeavens: cloneNineHeavensState(data.nineHeavens),
+      exoticRealm: cloneExoticRealmState(data.exoticRealm),
       combatBuild: data.combatBuild
         ? {
             ...fallback.combatBuild,
@@ -505,6 +512,7 @@ function parsePlainSaveJson(raw: string): GameState | null {
       syncAllWorldLore(merged);
       syncTenFiendsProgress(merged);
       syncNineHeavensProgress(merged);
+      syncExoticRealmProgress(merged);
     } else {
       syncUnlockedMaps(merged);
     }

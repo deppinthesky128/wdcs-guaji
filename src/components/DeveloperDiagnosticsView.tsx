@@ -41,6 +41,7 @@ export type SandboxActionType =
   | 'simulate_volume3_ready'
   | 'simulate_volume4_ready'
   | 'simulate_volume5_ready'
+  | 'simulate_volume6_ready'
   | 'grant_test_resources'
   | 'sync_all';
 
@@ -826,6 +827,20 @@ export const DeveloperDiagnosticsView: React.FC<DeveloperDiagnosticsViewProps> =
                 </div>
                 <div className="text-[11px] text-[#9A9386] mt-1">
                   打通第四卷仙古核心前置、开启第五卷九天星图、发放边荒阵线材料与渡劫战力配置，支持直测遗民/帝关/战役/原始帝城六阶段
+                </div>
+              </button>
+
+              <button
+                type="button"
+                data-testid="sandbox-vol6-ready-btn"
+                onClick={() => onSandboxAction('simulate_volume6_ready')}
+                className="p-3 text-left bg-[#1A1F29] hover:bg-[#222836] border border-purple-500/55 rounded-xs cursor-pointer"
+              >
+                <div className="text-xs font-bold text-purple-300">
+                  3E. 模拟第六卷《异域·不朽王族》就绪
+                </div>
+                <div className="text-[11px] text-[#9A9386] mt-1">
+                  打通第五卷帝关与原始帝城前置、开启天渊跨界与异域边境物资（稳固盘/敛息符/界壁残晶），支持直测七步天渊/黑砂集/双路线/安澜与俞陀观史
                 </div>
               </button>
 

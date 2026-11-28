@@ -10,6 +10,7 @@ import {
   VOLUME5_ALL_MAP_CHAIN,
   VOLUME5_BORDERLAND_CHAIN,
   VOLUME5_ORIGINAL_IMPERIAL_CITY_MAP_ID,
+  VOLUME6_MAP_CHAIN,
 } from '../game/data/explorationData';
 import { isOriginalImperialCityDiscovered } from '../game/systems/nineHeavensSystem';
 import { MAPS, MONSTERS, NPCS } from '../game/data/maps';
@@ -177,6 +178,7 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
   const exp = ensureExplorationState(state);
   const tenFiends = ensureTenFiendsState(state);
   const nowMs = Date.now();
+  const startsInVol6 = Boolean(initialMapId && VOLUME6_MAP_CHAIN.includes(initialMapId));
   const startsInVol5 = Boolean(initialMapId && VOLUME5_ALL_MAP_CHAIN.includes(initialMapId));
   const startsInXiangu = Boolean(
     initialMapId && VOLUME4_XIANGU_RUINS_CHAIN.includes(initialMapId)
@@ -189,19 +191,21 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
   );
   const startsInVol2 = Boolean(initialMapId && VOLUME2_MAP_CHAIN.includes(initialMapId));
   const [subTab, setSubTab] = useState<
-    'vol1' | 'vol2' | 'vol3' | 'vol4' | 'xiangu' | 'vol5' | 'ten_fiends' | 'journal'
+    'vol1' | 'vol2' | 'vol3' | 'vol4' | 'xiangu' | 'vol5' | 'vol6' | 'ten_fiends' | 'journal'
   >(
-    startsInVol5
-      ? 'vol5'
-      : startsInXiangu
-        ? 'xiangu'
-        : startsInVol4
-          ? 'vol4'
-          : startsInVol3
-            ? 'vol3'
-            : startsInVol2
-              ? 'vol2'
-              : 'vol1'
+    startsInVol6
+      ? 'vol6'
+      : startsInVol5
+        ? 'vol5'
+        : startsInXiangu
+          ? 'xiangu'
+          : startsInVol4
+            ? 'vol4'
+            : startsInVol3
+              ? 'vol3'
+              : startsInVol2
+                ? 'vol2'
+                : 'vol1'
   );
   const [selectedMapId, setSelectedMapId] = useState<string>(
     initialMapId &&
@@ -210,7 +214,8 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
         VOLUME3_EIGHT_REGIONS_CHAIN.includes(initialMapId) ||
         VOLUME4_PROVINCE_CHAIN.includes(initialMapId) ||
         VOLUME4_XIANGU_RUINS_CHAIN.includes(initialMapId) ||
-        VOLUME5_ALL_MAP_CHAIN.includes(initialMapId))
+        VOLUME5_ALL_MAP_CHAIN.includes(initialMapId) ||
+        VOLUME6_MAP_CHAIN.includes(initialMapId))
       ? initialMapId
       : VOLUME1_MAP_CHAIN[0]
   );
@@ -223,17 +228,19 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
     : VOLUME5_BORDERLAND_CHAIN;
 
   const activeChain =
-    subTab === 'vol5'
-      ? visibleVol5Chain
-      : subTab === 'xiangu'
-        ? VOLUME4_XIANGU_RUINS_CHAIN
-        : subTab === 'vol4'
-          ? VOLUME4_PROVINCE_CHAIN
-          : subTab === 'vol3'
-            ? VOLUME3_EIGHT_REGIONS_CHAIN
-            : subTab === 'vol2'
-              ? VOLUME2_MAP_CHAIN
-              : VOLUME1_MAP_CHAIN;
+    subTab === 'vol6'
+      ? VOLUME6_MAP_CHAIN
+      : subTab === 'vol5'
+        ? visibleVol5Chain
+        : subTab === 'xiangu'
+          ? VOLUME4_XIANGU_RUINS_CHAIN
+          : subTab === 'vol4'
+            ? VOLUME4_PROVINCE_CHAIN
+            : subTab === 'vol3'
+              ? VOLUME3_EIGHT_REGIONS_CHAIN
+              : subTab === 'vol2'
+                ? VOLUME2_MAP_CHAIN
+                : VOLUME1_MAP_CHAIN;
   const effectiveSelectedMapId = activeChain.includes(selectedMapId)
     ? selectedMapId
     : activeChain[0];
@@ -520,6 +527,22 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
             }`}
           >
             第五卷《九天帝关》
+          </button>
+          <button
+            type="button"
+            data-testid="exploration-tab-vol6"
+            onClick={() => {
+              setSubTab('vol6');
+              setSelectedMapId(VOLUME6_MAP_CHAIN[0]);
+              setActivePuzzleId(null);
+            }}
+            className={`px-3 py-1.5 text-xs rounded-xs border transition-colors cursor-pointer ${
+              subTab === 'vol6'
+                ? 'bg-purple-700 text-[#F5EFE3] font-semibold border-purple-400'
+                : 'bg-[#151921] text-purple-300 border-purple-500/35 hover:text-[#F5EFE3]'
+            }`}
+          >
+            第六卷《异域王族》
           </button>
           <button
             type="button"

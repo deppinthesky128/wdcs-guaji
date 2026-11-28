@@ -36,6 +36,7 @@ import { syncUnlockedEras } from './timelineUnlockSystem';
 import { cloneVirtualGodRealmState, syncVirtualGodZones } from './virtualGodRealmSystem';
 import { cloneUpperRealmState, syncUpperRealmProgress } from './upperRealmSystem';
 import { cloneNineHeavensState, syncNineHeavensProgress } from './nineHeavensSystem';
+import { cloneExoticRealmState, syncExoticRealmProgress } from './exoticRealmSystem';
 
 export function createInitialWorldLoreState(): WorldLoreState {
   return {
@@ -80,7 +81,7 @@ export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPa
   const bucket: ModPackSaveBucket = {
     modId,
     modVersion: MOD_PACKS[modId].version,
-    schemaVersion: 3,
+    schemaVersion: 4,
     savedAt: Date.now(),
     updatedAt: Date.now(),
     lore: JSON.parse(JSON.stringify(state.lore ?? createInitialWorldLoreState())),
@@ -89,6 +90,7 @@ export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPa
     virtualGodRealm: cloneVirtualGodRealmState(state.virtualGodRealm),
     upperRealm: cloneUpperRealmState(state.upperRealm),
     nineHeavens: cloneNineHeavensState(state.nineHeavens),
+    exoticRealm: cloneExoticRealmState(state.exoticRealm),
     modQuests,
     pityCounters: { ...(state.pityCounters ?? {}) },
     modTalents,
@@ -115,6 +117,7 @@ export function syncAllWorldLore(state: GameState): void {
   syncVirtualGodZones(state);
   syncUpperRealmProgress(state);
   syncNineHeavensProgress(state);
+  syncExoticRealmProgress(state);
   syncUnlockedMaps(state);
   syncQuestProgress(state);
   snapshotModSaveBucket(state, 'perfect_zhetian');
@@ -238,6 +241,9 @@ export function toggleModPack(
     }
     if (bucket.nineHeavens) {
       state.nineHeavens = cloneNineHeavensState(bucket.nineHeavens);
+    }
+    if (bucket.exoticRealm) {
+      state.exoticRealm = cloneExoticRealmState(bucket.exoticRealm);
     }
     state.pityCounters = { ...(state.pityCounters ?? {}), ...(bucket.pityCounters ?? {}) };
     for (const [qid, qp] of Object.entries(bucket.modQuests ?? {})) {

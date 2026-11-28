@@ -18,6 +18,11 @@ import {
   BORDERLAND_WAR_CAMPAIGNS,
   IMPERIAL_PASS_SHOP_ITEMS,
 } from '../data/nineHeavensSystemsData';
+import {
+  EXOTIC_DUAL_ROUTE_OPS,
+  EXOTIC_EXCHANGE_ITEMS,
+  SKY_ABYSS_CROSSING_STEPS,
+} from '../data/exoticRealmSystemsData';
 import { DropEntry, GameState, ItemDefinition, MonsterDefinition } from '../types';
 import { getDisplayItem, getDisplayMap, getDisplayMonster, isModEnabled } from './modSystem';
 
@@ -235,6 +240,11 @@ export function auditMaterialSupplyChain(state: GameState): MaterialSupplyAuditE
         recordUsage(reqItem.itemId, `古代阵线修复:${form.name}`);
       }
     }
+    for (const step of SKY_ABYSS_CROSSING_STEPS) {
+      for (const reqItem of step.requiredItems ?? []) {
+        recordUsage(reqItem.itemId, `跨越天渊:${step.title}`);
+      }
+    }
   }
 
   // Build real source index
@@ -331,6 +341,16 @@ export function auditMaterialSupplyChain(state: GameState): MaterialSupplyAuditE
     for (const camp of BORDERLAND_WAR_CAMPAIGNS) {
       for (const it of camp.rewards.items) {
         addSource(it.itemId, `边荒防御战役:${camp.name}`);
+      }
+    }
+    for (const sh of EXOTIC_EXCHANGE_ITEMS) {
+      if (sh.rewardItemId) {
+        addSource(sh.rewardItemId, `黑砂集异域印记兑换:${sh.name}`);
+      }
+    }
+    for (const op of EXOTIC_DUAL_ROUTE_OPS) {
+      for (const it of op.rewards.items) {
+        addSource(it.itemId, `异域双路线行动:${op.name}`);
       }
     }
   }

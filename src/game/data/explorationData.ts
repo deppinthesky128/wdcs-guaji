@@ -23,6 +23,11 @@ import {
   VOLUME5_ORIGINAL_IMPERIAL_CITY_MAP_ID,
   VOLUME5_PUZZLES,
 } from './nineHeavensWorldData';
+import {
+  VOLUME6_MAP_CHAIN,
+  VOLUME6_NODES,
+  VOLUME6_PUZZLES,
+} from './exoticRealmWorldData';
 
 /**
  * 第一卷《石村与大荒》完整探索地图链路与 6 大类公平可解谜题数据
@@ -49,6 +54,7 @@ export {
   VOLUME5_BORDERLAND_CHAIN,
   VOLUME5_ORIGINAL_IMPERIAL_CITY_MAP_ID,
   VOLUME5_ALL_MAP_CHAIN,
+  VOLUME6_MAP_CHAIN,
 };
 
 export const ALL_EXPLORATION_MAP_CHAINS: string[] = [
@@ -57,6 +63,7 @@ export const ALL_EXPLORATION_MAP_CHAINS: string[] = [
   ...VOLUME3_EIGHT_REGIONS_CHAIN,
   ...VOLUME4_ALL_MAP_CHAIN,
   ...VOLUME5_ALL_MAP_CHAIN,
+  ...VOLUME6_MAP_CHAIN,
 ];
 
 export const EXPLORATION_PUZZLES: Record<string, PuzzleDefinition> = {
@@ -575,6 +582,7 @@ export const EXPLORATION_PUZZLES: Record<string, PuzzleDefinition> = {
   ...VOLUME3_EIGHT_REGIONS_PUZZLES,
   ...VOLUME4_PUZZLES,
   ...VOLUME5_PUZZLES,
+  ...VOLUME6_PUZZLES,
 };
 
 export const EXPLORATION_NODES: ExplorationNodeDefinition[] = [
@@ -1317,6 +1325,7 @@ export const EXPLORATION_NODES: ExplorationNodeDefinition[] = [
   ...VOLUME3_EIGHT_REGIONS_NODES,
   ...VOLUME4_NODES,
   ...VOLUME5_NODES,
+  ...VOLUME6_NODES,
 ];
 
 export const EXPLORATION_NODE_MAP: Record<string, ExplorationNodeDefinition> = Object.fromEntries(

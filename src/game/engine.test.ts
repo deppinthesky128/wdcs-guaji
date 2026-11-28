@@ -95,6 +95,52 @@ import {
   visitImperialPassZone,
 } from './systems/nineHeavensSystem';
 import {
+  ANLAN_REVEAL_STAGES,
+  EXOTIC_ARTIFACT_SECRET_STAGES,
+  EXOTIC_CLAN_ARCHIVES,
+  EXOTIC_DUAL_ROUTE_OPS,
+  EXOTIC_EXCHANGE_ITEMS,
+  EXOTIC_IDENTITY_META,
+  EXOTIC_MANIFESTATION_LAYERS,
+  EXOTIC_SOCIAL_HIERARCHY,
+  IMPERIAL_ARCHIVE_OUTER_DOSSIERS,
+  ROYAL_ANCESTRAL_SITES,
+  SKY_ABYSS_CROSSING_STEPS,
+  YUTUO_REVEAL_STAGES,
+} from './data/exoticRealmSystemsData';
+import {
+  VOLUME6_GATHERING_ACTIONS,
+  VOLUME6_ITEMS,
+  VOLUME6_LEGEND_CHARACTERS,
+  VOLUME6_MAP_CHAIN,
+  VOLUME6_MAPS,
+  VOLUME6_MONSTERS,
+  VOLUME6_NPCS,
+  VOLUME6_PUZZLES,
+  VOLUME6_QUESTS,
+  VOLUME6_RECIPES,
+  VOLUME6_TECHNIQUES,
+} from './data/exoticRealmWorldData';
+import {
+  advanceExoticArtifactSecretStage,
+  advanceImmortalKingReveal,
+  advanceSkyAbyssStep,
+  checkExoticRealmEntry,
+  enterExoticRealmPrelude,
+  evaluateExoticRealmBonuses,
+  exploreImperialArchiveOuter,
+  exploreRoyalAncestralSite,
+  getIdentityStatusFromAlert,
+  getSkyAbyssMetrics,
+  getVolume6CompletionChecklist,
+  observeImmortalKingImprint,
+  purchaseExoticExchangeItem,
+  reduceExoticAlert,
+  runExoticDualRouteOperation,
+  stabilizeSkyAbyssChannel,
+  travelAcrossSkyAbyss,
+} from './systems/exoticRealmSystem';
+import {
   claimQuestReward,
   notifyQuestEvent,
   resolveQuestDestination,
@@ -3722,7 +3768,7 @@ test('Stage 9 Test 51: Gathering Lv.999 Cap, WDCS1 Save Encryption Tamper Reject
   // 4. Architecture Spec Manifest compliance (ID preserved, manifest metadata complete)
   const manifest = MOD_PACKS.perfect_zhetian;
   assert.equal(manifest.id, 'perfect_zhetian', 'Existing Mod ID must never be changed');
-  assert.equal(manifest.version, '5.0.0');
+  assert.ok(Number(manifest.version.split('.')[0]) >= 5, 'Mod version must be >= 5.0.0');
   assert.ok(manifest.minBaseGameVersion.length > 0);
   assert.ok(manifest.saveSchemaVersion >= 3);
   assert.ok(manifest.entryModule.length > 0);
@@ -4169,4 +4215,609 @@ test('Stage 9 Test 60: Mod OFF Equipment/State Isolation, Mod ON Lossless Restor
     assert.equal(rep.unreachableMaterialCount, 0);
   }
 });
+
+// =========================================================================
+// Stage 10 (Volume 6: 《异域·不朽王族》) Automated Integration Tests (61–72)
+// =========================================================================
+
+function prepareVolume6ReadyState(name = '跨渊探秘者') {
+  const state = prepareVolume5ReadyState(name);
+  state.realmIndex = 23;
+  state.copper = 120_000_000;
+  state.cultivationXp = 1_500_000_000;
+  state.baseAttributes = {
+    strength: 4_500_000,
+    constitution: 4_500_000,
+    agility: 3_800_000,
+    boneRoot: 3_500_000,
+    comprehension: 3_000_000,
+  };
+  enterNineHeavens(state, 1000);
+  state.lore.plotFlags.push(
+    'flag_v5_imperial_pass_permit',
+    'flag_v5_oic_route_found',
+    'flag_v5_exotic_history_clue',
+    'flag_v6_exotic_realm_unlocked'
+  );
+  qualifyForImperialPass(state);
+  syncAllWorldLore(state);
+  return state;
+}
+
+function completeSkyAbyssAllSevenSteps(state: ReturnType<typeof createInitialGameState>) {
+  const ent = enterExoticRealmPrelude(state, 2000);
+  assert.equal(ent.ok, true, ent.message);
+  addItemToInventory(state, 'mat_v6_barrier_crystal', 6);
+  addItemToInventory(state, 'item_v6_channel_stabilizer', 2);
+  addItemToInventory(state, 'item_v6_disguise_talisman', 2);
+
+  // Steps 1 -> 3
+  assert.equal(advanceSkyAbyssStep(state).step, 1);
+  assert.equal(advanceSkyAbyssStep(state).step, 2);
+  assert.equal(advanceSkyAbyssStep(state).step, 3);
+
+  // Step 4 MUST block until Sky Abyss Seal multi-stage puzzle is solved!
+  const blocked4 = advanceSkyAbyssStep(state);
+  assert.equal(blocked4.ok, false, 'Step 4 must require solving puz_v6_sky_abyss_seal');
+
+  const p1 = submitPuzzleAttempt(state, 'puz_v6_sky_abyss_seal', ['sa_micro_rift']);
+  assert.equal(p1.ok, true, p1.message);
+  const p2 = submitPuzzleAttempt(state, 'puz_v6_sky_abyss_seal', ['sa_anchor', 'sa_crystal', 'sa_conceal']);
+  assert.equal(p2.ok, true, p2.message);
+  assert.equal(p2.solved, true);
+
+  assert.equal(advanceSkyAbyssStep(state).step, 4);
+  assert.equal(advanceSkyAbyssStep(state).step, 5);
+  assert.equal(advanceSkyAbyssStep(state).step, 6);
+  const step7 = advanceSkyAbyssStep(state);
+  assert.equal(step7.ok, true, step7.message);
+  assert.equal(step7.step, 7);
+  assert.equal(step7.unlockedExoticBorder, true);
+}
+
+test('Stage 10 Test 61: Volume 6 Manifest v6.0.0, Strict Mod-Only Isolation (Zero Vanilla Leakage) & Five-Volume Compatibility', () => {
+  // 1. Mod Manifest compliance (modId preserved, version 6.0.0, saveSchemaVersion 4)
+  const manifest = MOD_PACKS.perfect_zhetian;
+  assert.equal(manifest.id, 'perfect_zhetian', 'Existing modId must never change');
+  assert.equal(manifest.version, '6.0.0');
+  assert.equal(manifest.saveSchemaVersion, 4);
+
+  // 2. Every Volume 6 entity MUST carry modId: 'perfect_zhetian'
+  assert.equal(VOLUME6_MAP_CHAIN.length, 8);
+  for (const m of Object.values(VOLUME6_MAPS)) {
+    assert.equal(m.modId, 'perfect_zhetian', `Map ${m.id} must be Mod-scoped`);
+  }
+  for (const it of Object.values(VOLUME6_ITEMS)) {
+    assert.equal(it.modId, 'perfect_zhetian', `Item ${it.id} must be Mod-scoped`);
+  }
+  for (const mob of Object.values(VOLUME6_MONSTERS)) {
+    assert.equal(mob.modId, 'perfect_zhetian', `Monster ${mob.id} must be Mod-scoped`);
+  }
+  for (const npc of Object.values(VOLUME6_NPCS)) {
+    assert.equal(npc.modId, 'perfect_zhetian', `NPC ${npc.id} must be Mod-scoped`);
+  }
+  for (const tech of Object.values(VOLUME6_TECHNIQUES)) {
+    assert.equal(tech.modId, 'perfect_zhetian', `Technique ${tech.id} must be Mod-scoped`);
+  }
+  for (const q of VOLUME6_QUESTS) {
+    assert.equal(q.modId, 'perfect_zhetian', `Quest ${q.id} must be Mod-scoped`);
+  }
+
+  // 3. Vanilla mode (Mod OFF) sees ZERO Volume 6 maps, monsters, items, quests, or techniques
+  const vanilla = createInitialGameState('纯净原版测试者');
+  assert.equal(isModEnabled(vanilla, 'perfect_zhetian'), false);
+  assert.equal(getVisibleMaps(vanilla).some((m) => m.id.startsWith('v6_')), false);
+  assert.equal(getVisibleItems(vanilla).some((i) => i.id.includes('_v6_')), false);
+  assert.equal(getVisibleQuests(vanilla).some((q) => q.id.startsWith('q_v6_')), false);
+  assert.equal(getVisibleTechniques(vanilla).some((t) => t.id.startsWith('tech_v6_')), false);
+  for (const mId of VOLUME6_MAP_CHAIN) {
+    assert.equal(getVisibleMonsters(vanilla, mId).length, 0);
+  }
+});
+
+test('Stage 10 Test 62: Chapter 1 Crossing the Sky Abyss (7-Step Gate, Mechanics, Channel Stabilization & Two-Way Travel Preserving Vol 1–5)', () => {
+  // Entry gate blocks vanilla or under-progressed players
+  const fresh = createInitialGameState('未入天渊者');
+  assert.equal(checkExoticRealmEntry(fresh).eligible, false);
+  assert.equal(enterExoticRealmPrelude(fresh).ok, false);
+
+  const state = prepareVolume6ReadyState('天渊横渡者');
+  const vol1To5UnlockedBefore = [...state.unlockedMaps];
+  assert.equal(checkExoticRealmEntry(state).eligible, true);
+
+  // Two-way travel MUST fail before 7-step Sky Abyss crossing finishes
+  enterExoticRealmPrelude(state, 1500);
+  assert.equal(state.unlockedMaps.includes('v6_sky_abyss_rift'), true);
+  assert.equal(state.unlockedMaps.includes('v6_exotic_border_wastes'), false, 'Cannot enter Exotic Border by single click');
+  assert.equal(travelAcrossSkyAbyss(state, 'exotic_border').ok, false);
+
+  // Complete all 7 steps sequentially (including multi-stage puzzle & material consumption)
+  completeSkyAbyssAllSevenSteps(state);
+  assert.equal(state.exoticRealm!.stablePassageUnlocked, true);
+  assert.equal(state.exoticRealm!.hasTemporaryPassSeal, true);
+  assert.equal(state.exoticRealm!.identityStatus, 'temporary_pass');
+  assert.equal(state.exoticRealm!.channelStability, 100);
+
+  // Verify Sky Abyss environmental metrics & stabilization
+  state.exoticRealm!.channelStability = 55;
+  const lowMetrics = getSkyAbyssMetrics(state);
+  assert.equal(lowMetrics.spatialInstability, 45);
+  assert.ok(lowMetrics.lawPressurePct > 10 && lowMetrics.auraInterferencePct > 10);
+  addItemToInventory(state, 'item_v6_channel_stabilizer', 1);
+  const stab = stabilizeSkyAbyssChannel(state);
+  assert.equal(stab.ok, true);
+  assert.ok(stab.channelStability > 55);
+
+  // Two-way travel between Exotic Realm and Nine Heavens works cleanly & preserves ALL Vol 1-5 maps!
+  const goExotic = travelAcrossSkyAbyss(state, 'exotic_border');
+  assert.equal(goExotic.ok, true);
+  assert.equal(state.currentMapId, 'v6_exotic_border_wastes');
+  const goBack = travelAcrossSkyAbyss(state, 'nine_heavens');
+  assert.equal(goBack.ok, true);
+  assert.equal(state.currentMapId, 'v5_imperial_pass_citadel');
+  for (const prevMapId of vol1To5UnlockedBefore) {
+    assert.equal(
+      state.unlockedMaps.includes(prevMapId),
+      true,
+      `Crossing Sky Abyss must NEVER lose previous volume map ${prevMapId}`
+    );
+  }
+
+  // Zero-softlock emergency free crossing even at 0 copper!
+  state.copper = 0;
+  const freeReturn = travelAcrossSkyAbyss(state, 'vassal_settlement');
+  assert.equal(freeReturn.ok, true, 'Two-way travel must never softlock at 0 copper');
+  assert.equal(freeReturn.costPaid, 0);
+  assert.equal(state.currentMapId, 'v6_vassal_settlement');
+});
+
+test('Stage 10 Test 63: Chapter 2 Exotic Border Ecology, 8 Maps, Vassal Settlement 6 NPC Types, Original Labels & Ancient Battlefield Puzzle', () => {
+  // 1. Vassal Settlement is a genuine SAFE hub with all 6 distinct functional NPC roles
+  const hub = VOLUME6_MAPS.v6_vassal_settlement;
+  assert.equal(hub.type, 'safe');
+  assert.equal(hub.zoneType, 'safe');
+  const hubNpcs = Object.values(VOLUME6_NPCS).filter((n) => n.mapId === 'v6_vassal_settlement');
+  assert.equal(hubNpcs.length, 6, 'Black Sand Market must have all 6 NPC categories');
+  const roles = hubNpcs.map((n) => n.role).join(' ');
+  for (const requiredRole of ['商人', '资源NPC', '任务NPC', '历史知情者', '普通居民', '特殊人物']) {
+    assert.ok(roles.includes(requiredRole), `Vassal Settlement must include NPC role ${requiredRole}`);
+  }
+
+  // 2. All original NPCs, original clans, and original Legend characters are explicitly tagged [游戏原创扩展]
+  for (const npc of Object.values(VOLUME6_NPCS)) {
+    assert.ok(npc.name.includes('[游戏原创扩展]'), `Original NPC ${npc.id} must carry [游戏原创扩展] tag`);
+  }
+  for (const ch of VOLUME6_LEGEND_CHARACTERS) {
+    assert.ok(ch.trueName.includes('[游戏原创扩展]'), `Original legend ${ch.id} must carry [游戏原创扩展] tag`);
+  }
+  const origClans = EXOTIC_CLAN_ARCHIVES.filter((c) => c.isOriginalExtension);
+  assert.ok(origClans.length >= 2);
+  for (const clan of origClans) {
+    assert.ok(clan.name.includes('[游戏原创扩展]'), `Original clan ${clan.id} must carry [游戏原创扩展] tag`);
+  }
+
+  // 3. Multi-stage Ancient Battlefield puzzle works fairly and grants battlefield truth flag
+  const state = prepareVolume6ReadyState('遗战原考据者');
+  completeSkyAbyssAllSevenSteps(state);
+  const bf1 = submitPuzzleAttempt(state, 'puz_v6_battlefield_history', ['bf_spear_mark', 'bf_pot_scorch']);
+  assert.equal(bf1.ok, true, bf1.message);
+  const bf2 = submitPuzzleAttempt(state, 'puz_v6_battlefield_history', ['bf_seq_war', 'bf_seq_law', 'bf_seq_archive']);
+  assert.equal(bf2.ok, true, bf2.message);
+  assert.equal(bf2.solved, true);
+  assert.equal(state.lore.plotFlags.includes('flag_v6_battlefield_puzzle_solved'), true);
+});
+
+test('Stage 10 Test 64: Chapter 3 Six-Tier Social Hierarchy, Five-Layer Manifestation, Royal Ancestral Ruins (Ten Fiend Clue Only) & Imperial Core Lock', () => {
+  // 1. Strict 6-tier social hierarchy & 5-layer strength manifestation
+  assert.equal(EXOTIC_SOCIAL_HIERARCHY.length, 6);
+  assert.equal(EXOTIC_MANIFESTATION_LAYERS.length, 5);
+  const challengeableLayers = EXOTIC_MANIFESTATION_LAYERS.filter((l) => l.challengeableInVol6);
+  assert.equal(challengeableLayers.length, 1);
+  assert.equal(challengeableLayers[0].id, 'ordinary_descendant', 'Only ordinary descendants are challengeable in Vol 6');
+
+  const state = prepareVolume6ReadyState('王族谱录学者');
+  completeSkyAbyssAllSevenSteps(state);
+
+  // 2. Royal Ancestral Ruins locked until Royal Outer Domain qualified
+  assert.equal(exploreRoyalAncestralSite(state, 'anc_altar').ok, false);
+  const qualifyOp = runExoticDualRouteOperation(state, 'op_v6_royal_domain_infiltration', 'stealth');
+  assert.equal(qualifyOp.won, true, qualifyOp.message);
+  assert.equal(state.unlockedMaps.includes('v6_royal_ancestral_ruins'), true);
+
+  // Explore all 3 Royal Ancestral sites -> records Ten Fiend clue WITHOUT unlocking Kunpeng Stage 5!
+  const altarRes = exploreRoyalAncestralSite(state, 'anc_altar');
+  assert.equal(altarRes.ok, true);
+  assert.equal(altarRes.tenFiendClueRecorded, 'exotic_clue_ten_fiends_war_echo');
+  assert.equal(state.tenFiends.entries.kunpeng.stage < 5, true, 'Ten Fiend clue must NEVER unlock Kunpeng Stage 5');
+  assert.equal(exploreRoyalAncestralSite(state, 'anc_murals').ok, true);
+  assert.equal(exploreRoyalAncestralSite(state, 'anc_genealogy_stele').ok, true);
+  assert.equal(state.unlockedMaps.includes('v6_imperial_archive_outer'), true);
+
+  // 3. Imperial Archive Outer strictly enforces Imperial Core Locked!
+  for (const d of IMPERIAL_ARCHIVE_OUTER_DOSSIERS) {
+    const res = exploreImperialArchiveOuter(state, d.id);
+    assert.equal(res.ok, true, res.message);
+    assert.equal(res.imperialCoreLocked, true, 'Imperial Core must remain strictly locked in Volume 6');
+  }
+});
+
+test('Stage 10 Test 65: Identity & Alert 5-State Lifecycle, Non-Softlock Alert Reduction, Safe Retreat & Stealth/Frontal Dual-Route Compatibility Across All 5 Styles', () => {
+  // 1. All 5 Identity states map deterministically
+  assert.equal(Object.keys(EXOTIC_IDENTITY_META).length, 5);
+  assert.equal(getIdentityStatusFromAlert(0, false), 'unknown');
+  assert.equal(getIdentityStatusFromAlert(10, true), 'temporary_pass');
+  assert.equal(getIdentityStatusFromAlert(35, true), 'suspected');
+  assert.equal(getIdentityStatusFromAlert(65, true), 'high_risk');
+  assert.equal(getIdentityStatusFromAlert(85, true), 'exposed');
+
+  // 2. Underpowered character retreats safely to Vassal Settlement with zero softlock
+  const weak = prepareVolume6ReadyState('异域试探者');
+  completeSkyAbyssAllSevenSteps(weak);
+  weak.realmIndex = 20;
+  weak.baseAttributes = { strength: 50, constitution: 50, agility: 50, boneRoot: 50, comprehension: 50 };
+  const failOp = runExoticDualRouteOperation(weak, 'op_v6_border_patrol_bypass', 'frontal');
+  assert.equal(failOp.ok, true);
+  assert.equal(failOp.won, false, 'Underpowered player should retreat cleanly');
+  assert.equal(weak.currentMapId, 'v6_vassal_settlement');
+  assert.ok(weak.currentHp > 0);
+  assert.equal(weak.exoticRealm!.stablePassageUnlocked, true);
+
+  // 3. High alert restricts stealth op, while Frontal + all 3 Alert-Reduction methods stay open!
+  const state = prepareVolume6ReadyState('双路线行者');
+  completeSkyAbyssAllSevenSteps(state);
+  state.exoticRealm!.alertLevel = 88;
+  state.exoticRealm!.identityStatus = 'exposed';
+  const blockedStealth = runExoticDualRouteOperation(state, 'op_v6_border_patrol_bypass', 'stealth');
+  assert.equal(blockedStealth.ok, false, 'Exposed alert must restrict stealth ops');
+
+  // Frontal route STILL works even when exposed!
+  const frontalWhileExposed = runExoticDualRouteOperation(state, 'op_v6_border_patrol_bypass', 'frontal');
+  assert.equal(frontalWhileExposed.ok, true);
+  assert.equal(frontalWhileExposed.won, true);
+
+  // Reduce alert via all 3 recovery channels -> stealth opens again cleanly
+  assert.equal(reduceExoticAlert(state, 'retreat_sky_abyss').ok, true);
+  assert.equal(reduceExoticAlert(state, 'hide_vassal_settlement').ok, true);
+  const commRes = reduceExoticAlert(state, 'vassal_commission');
+  assert.equal(commRes.ok, true);
+  assert.ok(commRes.alertLevel <= 25, 'Alert reduction must restore low-alert state');
+
+  // 4. All 5 Combat Styles (sword/blade/body/agility/five_elements) can clear BOTH Stealth & Frontal routes!
+  const styles = ['sword', 'blade', 'body', 'agility', 'five_elements'] as const;
+  for (const style of styles) {
+    setActiveCombatStyle(state, style);
+    state.exoticRealm!.alertLevel = 10;
+    const stRes = runExoticDualRouteOperation(state, 'op_v6_vein_resource_raid', 'stealth');
+    assert.equal(stRes.won, true, `Combat style ${style} must clear Stealth route`);
+    const frRes = runExoticDualRouteOperation(state, 'op_v6_vein_resource_raid', 'frontal');
+    assert.equal(frRes.won, true, `Combat style ${style} must clear Frontal route`);
+  }
+});
+
+test('Stage 10 Test 66: Anlan & Yutuo 6-Stage Progressive Reveals & Strict Non-Combat Supreme Pressure Guard (Zero Challenge/Attack/Farm)', () => {
+  // 1. ZERO Anlan or Yutuo monsters in Volume 6 combat roster!
+  for (const mob of Object.values(VOLUME6_MONSTERS)) {
+    assert.equal(
+      mob.name.includes('安澜') || mob.name.includes('俞陀') || mob.id.includes('anlan') || mob.id.includes('yutuo'),
+      false,
+      `Volume 6 monster ${mob.id} must NEVER be Anlan or Yutuo`
+    );
+  }
+  assert.equal(ANLAN_REVEAL_STAGES.length, 6);
+  assert.equal(YUTUO_REVEAL_STAGES.length, 6);
+
+  const state = prepareVolume6ReadyState('双王观史者');
+  completeSkyAbyssAllSevenSteps(state);
+
+  // 2. Anlan & Yutuo Stage 1 succeeds after border reached; Stage 2 blocks until vassal lore collected
+  assert.equal(advanceImmortalKingReveal(state, 'anlan').stage, 1);
+  assert.equal(advanceImmortalKingReveal(state, 'yutuo').stage, 1);
+  assert.equal(advanceImmortalKingReveal(state, 'anlan').ok, false, 'Stage 2 must require vassal lore');
+
+  // Feed sequential exploration flags and progress 2 -> 6 for both Anlan & Yutuo
+  state.lore.plotFlags.push(
+    'flag_v6_vassal_lore_collected',
+    'flag_v6_royal_mural_viewed',
+    'flag_v6_battlefield_puzzle_solved',
+    'flag_v6_imperial_statue_observed'
+  );
+  for (let s = 2; s <= 6; s++) {
+    const aRes = advanceImmortalKingReveal(state, 'anlan');
+    assert.equal(aRes.ok, true, aRes.message);
+    assert.equal(aRes.stage, s);
+    assert.equal(aRes.challengeable, false);
+
+    const yRes = advanceImmortalKingReveal(state, 'yutuo');
+    assert.equal(yRes.ok, true, yRes.message);
+    assert.equal(yRes.stage, s);
+    assert.equal(yRes.challengeable, false);
+  }
+  assert.equal(state.exoticRealm!.anlanRevealStage, 6);
+  assert.equal(state.exoticRealm!.yutuoRevealStage, 6);
+
+  // 3. Observe-Only Supreme Pressure strictly forbids combat panel, challenge, attack, and farming!
+  for (const king of ['anlan', 'yutuo'] as const) {
+    const obs = observeImmortalKingImprint(state, king);
+    assert.equal(obs.ok, true);
+    assert.equal(obs.challengeable, false);
+    assert.equal(obs.attackable, false);
+    assert.equal(obs.farmable, false);
+    assert.equal(obs.showCombatPanel, false);
+    assert.equal(obs.lockedUntilVolume7, true);
+    assert.ok(obs.pressureEncounter);
+    assert.equal(obs.pressureEncounter!.targetTier, 6);
+  }
+});
+
+test('Stage 10 Test 67: Chapter 4 Exotic Ancient Artifacts & Secrets (7 Stages), Volume 7 Prelude, Exchange Shop Boundary & 10/10 Checklist', () => {
+  assert.equal(EXOTIC_ARTIFACT_SECRET_STAGES.length, 7);
+  // Every Exchange Shop item strictly forbids Immortal King artifacts!
+  for (const item of EXOTIC_EXCHANGE_ITEMS) {
+    assert.equal(item.isImmortalKingArtifact, false);
+    assert.equal(
+      item.name.includes('安澜之矛') || item.name.includes('不朽盾') || item.name.includes('炼仙壶'),
+      false,
+      `Exchange shop item ${item.id} must NEVER sell Immortal King artifacts`
+    );
+  }
+
+  const state = prepareVolume6ReadyState('古器秘史终测者');
+  completeSkyAbyssAllSevenSteps(state);
+
+  // Complete battlefield puzzle, royal outer, royal ancestral sites, imperial outer dossiers & dual-route ops
+  submitPuzzleAttempt(state, 'puz_v6_battlefield_history', ['bf_spear_mark', 'bf_pot_scorch']);
+  submitPuzzleAttempt(state, 'puz_v6_battlefield_history', ['bf_seq_war', 'bf_seq_law', 'bf_seq_archive']);
+  state.lore.plotFlags.push('flag_v6_vassal_lore_collected');
+  runExoticDualRouteOperation(state, 'op_v6_border_patrol_bypass', 'stealth');
+  runExoticDualRouteOperation(state, 'op_v6_royal_domain_infiltration', 'frontal');
+  exploreRoyalAncestralSite(state, 'anc_altar');
+  exploreRoyalAncestralSite(state, 'anc_murals');
+  exploreRoyalAncestralSite(state, 'anc_genealogy_stele');
+  exploreImperialArchiveOuter(state, 'imp_statue_hall');
+  exploreImperialArchiveOuter(state, 'imp_weapon_traces');
+  exploreImperialArchiveOuter(state, 'imp_origin_seals');
+
+  // Stages 1 -> 4
+  for (let s = 1; s <= 4; s++) {
+    const r = advanceExoticArtifactSecretStage(state);
+    assert.equal(r.ok, true, r.message);
+    assert.equal(r.stage, s);
+  }
+
+  // Stage 5 MUST require solving multi-stage Imperial Archive stele puzzle
+  assert.equal(advanceExoticArtifactSecretStage(state).ok, false, 'Stage 5 must require puz_v6_imperial_archive_stele');
+  assert.equal(submitPuzzleAttempt(state, 'puz_v6_imperial_archive_stele', ['ia_observe_only']).ok, true);
+  assert.equal(
+    submitPuzzleAttempt(state, 'puz_v6_imperial_archive_stele', ['ia_s1', 'ia_s2', 'ia_s3', 'ia_s4']).ok,
+    true
+  );
+  const st3 = submitPuzzleAttempt(state, 'puz_v6_imperial_archive_stele', ['ia_doc_weapons', 'ia_doc_origin']);
+  assert.equal(st3.solved, true);
+  assert.equal(advanceExoticArtifactSecretStage(state).stage, 5);
+  assert.equal(advanceExoticArtifactSecretStage(state).stage, 6);
+
+  // Stage 7 MUST require confirming both Anlan & Yutuo 6-stage reveals!
+  assert.equal(advanceExoticArtifactSecretStage(state).ok, false, 'Stage 7 must require Anlan & Yutuo confirmed');
+  for (let s = 1; s <= 6; s++) {
+    advanceImmortalKingReveal(state, 'anlan');
+    advanceImmortalKingReveal(state, 'yutuo');
+  }
+  const s7 = advanceExoticArtifactSecretStage(state);
+  assert.equal(s7.ok, true, s7.message);
+  assert.equal(s7.stage, 7);
+  assert.equal(s7.volume7PreludeUnlocked, true);
+  assert.equal(state.exoticRealm!.volume7PreludeUnlocked, true);
+  assert.equal(state.lore.plotFlags.includes('flag_v7_exotic_war_prelude'), true);
+
+  // Purchase regular Volume 6 technique from Exotic Exchange Shop cleanly
+  const buyTech = purchaseExoticExchangeItem(state, 'ex_shop_tech_rift_step');
+  assert.equal(buyTech.ok, true, buyTech.message);
+  assert.ok(state.techniques['tech_v6_spatial_rift_step']);
+
+  // Verify 10/10 Volume 6 completion checklist!
+  const checklist = getVolume6CompletionChecklist(state);
+  assert.equal(checklist.totalCount, 10);
+  assert.equal(checklist.completedCount, 10, `Unfinished checklist items: ${checklist.items.filter((i) => !i.done).map((i) => i.id).join(', ')}`);
+  assert.equal(checklist.allDone, true);
+});
+
+test('Stage 10 Test 68: Volume 6 Seven Core Materials (>=2 Sources Each), Moderate Gathering/Crafting ReqLevels & Lv.999 Gathering Cap Intact', () => {
+  assert.equal(MAX_GATHERING_SKILL_LEVEL, 999);
+  assert.equal(VOLUME6_GATHERING_ACTIONS.length, 7);
+  assert.equal(VOLUME6_RECIPES.length, 6);
+
+  // Never force max life skills to progress Volume 6 crafting/gathering
+  for (const act of VOLUME6_GATHERING_ACTIONS) {
+    assert.ok(act.reqLevel <= 55, `Gathering action ${act.id} reqLevel should stay moderate (<=55)`);
+  }
+  for (const rec of VOLUME6_RECIPES) {
+    assert.ok(rec.reqLevel <= 50, `Recipe ${rec.id} reqLevel should stay moderate (<=50)`);
+  }
+
+  // All 7 core Exotic materials have >= 2 reliable sources in supply audit
+  const state = prepareVolume6ReadyState('异域采炼师');
+  const supply = auditMaterialSupplyChain(state);
+  const coreVol6Materials = [
+    'mat_v6_exotic_xuan_gold',
+    'mat_v6_barrier_crystal',
+    'mat_v6_battlefield_blood_crystal',
+    'mat_v6_royal_crest_fragment',
+    'mat_v6_exotic_spirit_herb',
+    'mat_v6_ancient_law_crystal',
+    'mat_v6_weapon_remnant',
+  ];
+  for (const matId of coreVol6Materials) {
+    const entry = supply.find((s) => s.itemId === matId);
+    assert.ok(entry, `Core material ${matId} must appear in supply chain audit`);
+    assert.equal(entry!.status, 'ok', `Core material ${matId} must have >=2 sources`);
+    assert.ok(entry!.sources.length >= 2, `Core material ${matId} sources: ${entry!.sources.join(', ')}`);
+  }
+});
+
+test('Stage 10 Test 69: Growth System Invariants — 458 Strictly Passive Mod Talents, Kunpeng 1–4 Intact & Stage 5 / Other 9 Ten Fiends Sealed', () => {
+  const state = prepareVolume6ReadyState('体系守恒者');
+  assert.equal(TALENT_LIST.length, 458, 'All 458 Mod talents (414 core + 44 chain) must remain intact');
+
+  // All 458 talents (301 base + 157 Mod) NEVER enter combat techniques, skill bar, or have cooldowns
+  const techIds = new Set(Object.keys(TECHNIQUES));
+  const vanillaState = createInitialGameState('原版神通校验');
+  const vanillaVisibleTalents = getVisibleTalents(vanillaState);
+  assert.equal(vanillaVisibleTalents.length, 301, 'Vanilla sees only 301 base talents, zero Mod talents');
+  assert.equal(TALENT_LIST.filter((t) => t.modId === 'perfect_zhetian').length, 157);
+  for (const t of TALENT_LIST) {
+    if (t.id.startsWith('tal_mod_')) {
+      assert.equal(t.modId, 'perfect_zhetian', `Mod talent ${t.id} must be scoped to perfect_zhetian`);
+    }
+    assert.equal(techIds.has(t.id), false);
+    assert.equal('activeSkill' in t, false);
+    assert.equal('cooldownSec' in t, false);
+  }
+
+  // Kunpeng Stage 5 stays strictly sealed; other 9 Ten Fiends stay locked even after Volume 6!
+  state.realmIndex = 29;
+  state.tenFiends.entries.kunpeng.stage = 4;
+  assert.equal(checkKunpengNextStage(state).canAdvance, false, 'Kunpeng Stage 5 must stay sealed in Vol 6');
+  const otherNine = TEN_FIEND_LIST.filter((f) => f.id !== 'kunpeng');
+  assert.equal(otherNine.length, 9);
+  for (const f of otherNine) {
+    assert.equal(f.openInCurrentVolume, false, `Ten Fiend ${f.id} must remain locked in Volume 6`);
+  }
+});
+
+test('Stage 10 Test 70: Volume 6 Balance & Integrity Audits — 0 Power Cliffs (Smooth Vol 5 -> Vol 6), 0 Unreachable Materials, 0 Graph Cycles & Pity Intact', () => {
+  const state = prepareVolume6ReadyState('数值审计官');
+
+  // 1. Power curve audit across ALL maps including all 21 Volume 6 monsters
+  const powerAudit = auditCombatPowerCurve(state);
+  const cliffs = powerAudit.filter((e) => e.status === 'cliff');
+  assert.equal(cliffs.length, 0, `Zero power cliffs allowed, found: ${cliffs.map((c) => c.monsterId).join(', ')}`);
+
+  const v6Entries = powerAudit.filter((e) => VOLUME6_MAP_CHAIN.includes(e.mapId));
+  assert.equal(v6Entries.length, 21, 'All 21 Volume 6 monsters across 7 adventure/trial maps must be audited');
+  const v6Warnings = v6Entries.filter((e) => e.status !== 'ok');
+  assert.equal(v6Warnings.length, 0, `All Volume 6 monsters must audit ok, got: ${v6Warnings.map((w) => `${w.monsterId}:${w.status}:${w.ratioToMapBaseline}`).join(', ')}`);
+
+  // Smooth step-up from Vol 5 Map 7 normal to Vol 6 Map 1 normal
+  const v5Top = powerAudit.find((e) => e.monsterId === 'mob_v5_oic_dust_sentinel')!;
+  const v6First = powerAudit.find((e) => e.monsterId === 'mob_v6_sa_void_wisp')!;
+  const stepRatio = v6First.estimatedPower / v5Top.estimatedPower;
+  assert.ok(stepRatio >= 1.02 && stepRatio <= 1.35, `Vol5->Vol6 power transition should be smooth (got ${stepRatio.toFixed(2)}x)`);
+
+  // 2. Supply chain audit: 0 unreachable materials
+  const supply = auditMaterialSupplyChain(state);
+  const unreachable = supply.filter((s) => s.status === 'unreachable_error');
+  assert.equal(unreachable.length, 0, `Zero unreachable materials allowed, got: ${unreachable.map((u) => u.itemId).join(', ')}`);
+
+  // 3. Exploration dependency graph audit: 0 cycles, 0 unreachable main nodes, 0 missing puzzles
+  const graph = auditExplorationGraph(state);
+  assert.equal(graph.hasCycles, false, `Graph cycles: ${graph.cyclePaths.join('; ')}`);
+  assert.equal(graph.unreachableMainNodes.length, 0, `Unreachable main nodes: ${graph.unreachableMainNodes.join(', ')}`);
+  assert.equal(graph.missingPuzzleRefs.length, 0);
+
+  // 4. Pity system still guarantees drop on Volume 6 monsters
+  const v6Mob = MONSTERS['boss_v6_bw_outpost_commander'];
+  const drop = v6Mob.drops[1]; // weapon remnant (0.95)
+  let gotPity = false;
+  for (let i = 0; i < 12; i++) {
+    const roll = rollDropWithPity(state, v6Mob, drop, 1, () => 0.999999);
+    if (roll.dropped && roll.pityTriggered) {
+      gotPity = true;
+      break;
+    }
+  }
+  assert.equal(gotPity, true, 'Deterministic pity must protect Volume 6 monster drops');
+});
+
+test('Stage 10 Test 71: Mod OFF/ON Lossless Hot-Toggle, Mod Gear Stat Exclusion, WDCS1 Save Crypto Roundtrip & Legacy Save Migration (No exoticRealm)', () => {
+  const state = prepareVolume6ReadyState('加密兼容测试者');
+  completeSkyAbyssAllSevenSteps(state);
+  runExoticDualRouteOperation(state, 'op_v6_border_patrol_bypass', 'stealth');
+  state.currentMapId = 'v6_exotic_border_wastes';
+
+  // Equip Volume 6 Mod weapon -> boosts ATK while Mod ON
+  addItemToInventory(state, 'eq_v6_exotic_xuan_blade', 1, { rarityOverride: 'immortal' });
+  const bladeInv = state.inventory.find((it) => it.itemId === 'eq_v6_exotic_xuan_blade');
+  assert.ok(bladeInv);
+  equipInventoryItem(state, bladeInv!.uid);
+  const statsOn = computeDerivedStats(state);
+  const marksBefore = state.exoticRealm!.exoticMarks;
+  assert.ok(marksBefore > 0);
+  assert.ok(evaluateExoticRealmBonuses(state).atkPct > 0);
+
+  // 1. WDCS1 encrypted export/import preserves 100% of Volume 6 state and rejects tampering!
+  const encrypted = exportSaveJson(state);
+  assert.equal(isEncryptedSaveToken(encrypted), true);
+  const impOk = importEncryptedSave(encrypted);
+  assert.equal(impOk.ok, true);
+  if (!impOk.ok) assert.fail('Encrypted roundtrip should succeed');
+  assert.equal(impOk.state.exoticRealm!.skyAbyssStep, 7);
+  assert.equal(impOk.state.exoticRealm!.exoticMarks, marksBefore);
+  assert.equal(impOk.state.exoticRealm!.stablePassageUnlocked, true);
+
+  const tampered = encrypted.slice(0, -4) + 'AAAA';
+  assert.equal(importEncryptedSave(tampered).ok, false, 'Tampered WDCS1 save must be rejected');
+
+  // 2. Mod OFF -> evacuates V6 map, hides all V6 maps, zeroes V6 bonuses, EXCLUDES V6 gear stats WITHOUT deleting gear!
+  toggleModPack(state, 'perfect_zhetian', false);
+  assert.equal(state.currentMapId, 'novice_village');
+  assert.equal(getVisibleMaps(state).some((m) => VOLUME6_MAP_CHAIN.includes(m.id)), false);
+  assert.equal(evaluateExoticRealmBonuses(state).atkPct, 0);
+  assert.equal(state.equipment.weapon?.itemId, 'eq_v6_exotic_xuan_blade', 'Mod OFF must NEVER delete Mod gear');
+  const statsOff = computeDerivedStats(state);
+  assert.ok(statsOff.atk < statsOn.atk, 'Mod OFF must exclude Mod weapon & V6 bonuses from stats');
+
+  // 3. Mod ON -> restores EVERY Volume 6 field & stats 100% losslessly!
+  toggleModPack(state, 'perfect_zhetian', true);
+  assert.equal(state.exoticRealm!.skyAbyssStep, 7);
+  assert.equal(state.exoticRealm!.stablePassageUnlocked, true);
+  assert.equal(state.exoticRealm!.exoticMarks, marksBefore);
+  assert.equal(state.modSaves?.perfect_zhetian?.schemaVersion, 4);
+  assert.equal(computeDerivedStats(state).atk, statsOn.atk, 'Mod ON must restore 100% of Mod gear & V6 stats');
+
+  // 4. Legacy Volume 5 save (without exoticRealm field) migrates cleanly without resetting any data!
+  const legacyObj = exportPlainSaveForMigrationTest(state);
+  delete legacyObj.exoticRealm;
+  const migrated = parseSaveJson(JSON.stringify(legacyObj));
+  assert.ok(migrated && migrated.exoticRealm);
+  assert.equal(migrated.exoticRealm.skyAbyssStep, 0);
+  assert.equal(migrated.nineHeavens!.imperialPassQualified, true);
+  assert.equal(migrated.copper, state.copper);
+  assert.equal(migrated.realmIndex, state.realmIndex);
+});
+
+test('Stage 10 Test 72: 24h/72h Offline Idle Safety on Volume 6 Maps & Sandbox Isolation', () => {
+  const formal = prepareVolume6ReadyState('长时安全测试者');
+  completeSkyAbyssAllSevenSteps(formal);
+  formal.currentMapId = 'v6_exotic_border_wastes';
+
+  // 1. Sandbox clone mutations MUST NEVER contaminate formal save!
+  const sandbox = cloneStateForSandbox(formal);
+  sandbox.exoticRealm!.exoticMarks += 99999;
+  sandbox.exoticRealm!.alertLevel = 100;
+  sandbox.copper += 888_888_888;
+  assert.notEqual(formal.exoticRealm!.exoticMarks, sandbox.exoticRealm!.exoticMarks);
+  assert.equal(formal.exoticRealm!.alertLevel, 0);
+  assert.notEqual(formal.copper, sandbox.copper);
+
+  // 2. 24h offline cultivation never skips Sky Abyss / Anlan / Yutuo / Artifact Secret stages or exploration nodes
+  const nodesBefore = formal.exploration!.completedNodes.length;
+  const anlanBefore = formal.exoticRealm!.anlanRevealStage;
+  const secretBefore = formal.exoticRealm!.artifactSecretStage;
+  startCultivatingActivity(formal);
+  const off24 = calculateAndApplyOfflineProgress(formal, 86400, fixedRng);
+  assert.ok(off24);
+  assert.equal(formal.exploration!.completedNodes.length, nodesBefore);
+  assert.equal(formal.exoticRealm!.anlanRevealStage, anlanBefore);
+  assert.equal(formal.exoticRealm!.artifactSecretStage, secretBefore);
+
+  // 3. 72h 5-Archetype Idle Simulation stays numerically healthy with 0 unreachable materials
+  const reports72 = runAllArchetypeSimulations(formal, 'multi_72h');
+  assert.equal(reports72.length, 5);
+  for (const rep of reports72) {
+    assert.equal(rep.numericHealthy, true);
+    assert.equal(rep.offlineSkippedExploration, false);
+    assert.equal(rep.unreachableMaterialCount, 0);
+  }
+});
+
 
