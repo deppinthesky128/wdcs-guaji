@@ -5,6 +5,7 @@ import { getRealmByIndex } from '../game/data/realms';
 import { WORLD_ERA_MAP } from '../game/data/worldLore';
 import { formatCompactCn } from '../game/format';
 import { getMapAppearingCharacters } from '../game/systems/characterAppearanceSystem';
+import { checkBossAvailability } from '../game/systems/combatSystem';
 import { getMapClues } from '../game/systems/historicalClueSystem';
 import { VOLUME1_MAP_CHAIN } from '../game/data/explorationData';
 import {
@@ -38,6 +39,8 @@ interface WorldMapViewProps {
   onStartGather: (actionId: string) => void;
   onExploreClue: (clueId: string) => void;
   onInteractCharacter: (characterId: string) => void;
+  onStartCharacterVisitQuest?: (characterId: string) => void;
+  onClaimCharacterVisitQuest?: (characterId: string) => void;
   onOpenExploration?: (mapId: string) => void;
   onNpcExplorationAction?: (
     npcId: string,
@@ -68,6 +71,8 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
   onGoToQuest,
   onExploreClue,
   onInteractCharacter,
+  onStartCharacterVisitQuest,
+  onClaimCharacterVisitQuest,
   onOpenExploration,
   onNpcExplorationAction,
   onStartTimedExploration,
@@ -695,11 +700,98 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
               )}
             </div>
           ) : (
-            /* Adventure Zone Monster List */
-            <div className="space-y-3 pt-2 border-t border-[#E8E2D5]/8">
+            /* Adventure Zone NPCs (e.g. npc_gw_herb_elder) + Monster List */
+            <div className="space-y-4 pt-2 border-t border-[#E8E2D5]/8">
+              {npcs.length > 0 && (
+                <div className="space-y-2.5 pb-4 border-b border-[#E8E2D5]/8">
+                  <div className="text-xs font-semibold text-[#67B996] tracking-wider">
+                    野外驻守人物与交付点
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {npcs.map((npc) => {
+                      const npcActions = pzModEnabled ? getNpcExplorationActions(state, npc.id) : [];
+                      return (
+                        <div
+                          key={npc.id}
+                          data-testid={`adventure-npc-${npc.id}`}
+                          className="p-3.5 bg-[#18201E] border border-[#4C9A7A]/35 rounded-xs space-y-2"
+                        >
+                          <div className="flex items-baseline justify-between gap-2">
+                            <span className="font-serif-title text-sm font-bold text-[#E2C896]">
+                              {npc.name}
+                            </span>
+                            <span className="text-[11px] text-[#7EC8A7]">{npc.role}</span>
+                          </div>
+                          <p className="text-xs text-[#D6CEBE] leading-relaxed">「{npc.greeting}」</p>
+                          {npcDialogueReply && npcDialogueReply.npcId === npc.id && (
+                            <div
+                              className={`p-2 rounded-xs border text-[11px] ${
+                                npcDialogueReply.ok
+                                  ? 'bg-[#15241E] border-[#4C9A7A]/45 text-[#B4E3CD]'
+                                  : 'bg-[#241717] border-[#B84A39]/45 text-[#E8A095]'
+                              }`}
+                            >
+                              {npcDialogueReply.text}
+                            </div>
+                          )}
+                          {npcActions.length > 0 && (
+                            <div className="space-y-2 pt-1">
+                              {npcActions.map((act) => (
+                                <div
+                                  key={act.key}
+                                  className="p-2.5 bg-[#141920] border border-[#C9A96E]/25 rounded-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                                >
+                                  <div className="space-y-0.5">
+                                    <div className="text-xs font-semibold text-[#F5EFE3]">
+                                      {act.title}
+                                    </div>
+                                    <div className="text-[11px] text-[#A8A090]">
+                                      {act.disabled && act.disabledReason
+                                        ? `条件未齐：${act.disabledReason}`
+                                        : act.description}
+                                    </div>
+                                  </div>
+                                  <button
+                                    type="button"
+                                    disabled={act.disabled}
+                                    onClick={() => {
+                                      if (state.currentMapId !== selectedMap.id) {
+                                        onTravelMap(selectedMap.id);
+                                      }
+                                      const res = onNpcExplorationAction?.(
+                                        npc.id,
+                                        act.nodeId,
+                                        act.kind as 'grant_item' | 'complete_dialogue' | 'handin_items'
+                                      );
+                                      if (res) {
+                                        setNpcDialogueReply({
+                                          npcId: npc.id,
+                                          npcName: npc.name,
+                                          text: res.dialogueText ?? res.message,
+                                          ok: res.ok,
+                                        });
+                                      }
+                                    }}
+                                    className="px-3 py-1.5 text-xs font-semibold bg-[#C9A96E] hover:bg-[#D8BC87] disabled:bg-[#232833] disabled:text-[#6E685D] text-[#111317] rounded-xs cursor-pointer whitespace-nowrap shrink-0"
+                                  >
+                                    {act.buttonLabel}
+                                  </button>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-semibold text-[#E2C896] tracking-wider">
-                  区域怪物分布（点击即可开始自动挂机或挑战首领）
+                  {selectedMap.isEndgameBossMap
+                    ? `首领专属禁区 · ${selectedMap.bossRealmTierLabel ?? '高阶首领'}（按顺序逐一破关）`
+                    : '区域怪物分布（点击即可开始自动挂机或挑战首领）'}
                 </h3>
                 <span className="text-xs text-[#A8A090]">
                   我的战力：<strong className="font-num text-[#E2C896]">{formatCompactCn(stats.combatPower)}</strong>
@@ -710,7 +802,9 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                 {monsters.map((mob) => {
                   const tierLabel =
                     mob.tier === 'boss'
-                      ? '首领'
+                      ? mob.isSpecialBoss
+                        ? '特殊首领'
+                        : '首领'
                       : mob.tier === 'elite'
                         ? '精英'
                         : mob.tier === 'treasure'
@@ -725,17 +819,27 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                           ? 'text-[#D3A6D8]'
                           : 'text-[#A8A090]';
                   const kills = state.codex.monsters[mob.id] ?? 0;
+                  const avail = checkBossAvailability(state, mob);
 
                   return (
                     <div
                       key={mob.id}
-                      className="p-3.5 bg-[#1A1F29] border border-[#E8E2D5]/8 rounded-xs flex flex-col justify-between gap-3"
+                      className={`p-3.5 rounded-xs border flex flex-col justify-between gap-3 ${
+                        !avail.available
+                          ? 'bg-[#14171F] border-[#E8E2D5]/6 opacity-80'
+                          : 'bg-[#1A1F29] border-[#E8E2D5]/8'
+                      }`}
                     >
                       <div>
                         <div className="flex items-baseline justify-between gap-2">
-                          <div className="flex items-baseline gap-2">
+                          <div className="flex flex-wrap items-baseline gap-2">
                             <span className="text-sm font-bold text-[#F5EFE3]">{mob.name}</span>
                             <span className={`text-xs font-medium ${tierColor}`}>{tierLabel}</span>
+                            {mob.bossRealmLabel && (
+                              <span className="text-[10px] px-1.5 py-0.5 bg-[#26171A] border border-[#B84A39]/40 text-[#E08A7C] rounded-xs">
+                                {mob.bossRealmLabel}
+                              </span>
+                            )}
                           </div>
                           <span className="font-num text-xs text-[#A8A090]">Lv.{mob.level}</span>
                         </div>
@@ -745,7 +849,23 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                           <span>攻 {formatCompactCn(mob.atk)}</span>
                           <span>防 {formatCompactCn(mob.def)}</span>
                           <span>已击杀 {kills}</span>
+                          {mob.respawnSec && mob.respawnSec >= 60 && (
+                            <span className="text-[#E2C896]">
+                              刷新 {Math.round(mob.respawnSec / 60)}分
+                            </span>
+                          )}
                         </div>
+                        {state.devModeUnlocked &&
+                          (mob.ignoreDefRate || mob.ignoreDodgeRate || mob.critDmgReduction) && (
+                            <div
+                              data-testid={`dev-hidden-stats-${mob.id}`}
+                              className="mt-1 text-[11px] font-num text-[#D3A6D8]"
+                            >
+                              [开发透视] 无视防 {((mob.ignoreDefRate ?? 0) * 100).toFixed(0)}% · 无视闪{' '}
+                              {((mob.ignoreDodgeRate ?? 0) * 100).toFixed(0)}% · 暴伤减免{' '}
+                              {((mob.critDmgReduction ?? 0) * 100).toFixed(0)}%
+                            </div>
+                          )}
                         <div className="mt-1.5 text-[11px] text-[#8E8677]">
                           主要掉落：
                           {mob.drops
@@ -753,19 +873,29 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                             .map((d) => getDisplayItem(state, d.itemId)?.name ?? d.itemId)
                             .join('、')}
                         </div>
+                        {!avail.available && avail.reason && (
+                          <div className="mt-1.5 text-[11px] text-[#E07A68]">{avail.reason}</div>
+                        )}
                       </div>
 
                       <div className="flex items-center gap-2">
                         <button
                           type="button"
-                          onClick={() => onStartCombat(selectedMap.id, mob.id, true)}
-                          className={`flex-1 py-2 text-xs font-semibold rounded-xs transition-colors cursor-pointer ${
+                          disabled={!avail.available}
+                          onClick={() => onStartCombat(selectedMap.id, mob.id, mob.tier !== 'boss' || !mob.respawnSec)}
+                          className={`flex-1 py-2 text-xs font-semibold rounded-xs transition-colors cursor-pointer disabled:bg-[#232833] disabled:text-[#6E685D] disabled:cursor-not-allowed ${
                             mob.tier === 'boss'
                               ? 'bg-[#B84A39] hover:bg-[#CC5A48] text-[#F5EFE3]'
                               : 'bg-[#C9A96E] hover:bg-[#D8BC87] text-[#111317]'
                           }`}
                         >
-                          {mob.tier === 'boss' ? '挑战首领（自动连战）' : '开始自动挂机'}
+                          {!avail.available
+                            ? avail.respawnRemainingSec
+                              ? `重生冷却中 (${formatCountdownMmSs(avail.respawnRemainingSec)})`
+                              : '前置首领未破'
+                            : mob.tier === 'boss'
+                              ? '挑战首领'
+                              : '开始自动挂机'}
                         </button>
                       </div>
                     </div>
@@ -775,29 +905,38 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
             </div>
           )}
 
-          {/* Map-Level Historical Clues & Mystery Foreshadowing */}
+          {/* Map-Level Historical Clues & Interactive Legend Character Visits */}
           {isUnlocked && (mapClues.length > 0 || mapCharacters.length > 0) && (
-            <div className="pt-4 border-t border-[#E8E2D5]/10 space-y-3">
+            <div className="pt-4 border-t border-[#E8E2D5]/10 space-y-4">
               {mapClues.length > 0 && (
                 <div className="space-y-2">
                   <div className="text-xs font-semibold text-[#D3A6D8] tracking-wider">
-                    区域异象与历史伏笔
+                    区域异象与历史伏笔（抵达本地图实地交互勘察可获随机机缘）
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                    {mapClues.map(({ clue, discovered, canExplore }) => (
+                    {mapClues.map(({ clue, discovered, accepted, canExplore }) => (
                       <div
                         key={clue.id}
-                        className="p-3 bg-[#181B24] border border-[#D3A6D8]/25 rounded-xs flex flex-col justify-between gap-2"
+                        data-testid={`map-clue-${clue.id}`}
+                        className={`p-3 rounded-xs border flex flex-col justify-between gap-2 ${
+                          accepted && !discovered
+                            ? 'bg-[#211C29] border-[#D3A6D8]/60'
+                            : 'bg-[#181B24] border-[#D3A6D8]/25'
+                        }`}
                       >
                         <div>
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-xs font-bold text-[#F5EFE3]">{clue.title}</span>
                             <span
-                              className={`text-[11px] ${
-                                discovered ? 'text-[#67B996]' : 'text-[#E2C896]'
+                              className={`text-[11px] font-semibold ${
+                                discovered
+                                  ? 'text-[#67B996]'
+                                  : accepted
+                                    ? 'text-[#D3A6D8]'
+                                    : 'text-[#E2C896]'
                               }`}
                             >
-                              {discovered ? '已勘破' : '可探索'}
+                              {discovered ? '已勘破' : accepted ? '已接取·待实地交互' : '可实地勘察'}
                             </span>
                           </div>
                           <p className="text-[11px] text-[#A8A090] mt-1 leading-relaxed">
@@ -808,11 +947,16 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                           <button
                             type="button"
                             disabled={!canExplore}
-                            onClick={() => onExploreClue(clue.id)}
-                            className="self-start px-3 py-1 text-[11px] font-semibold rounded-xs bg-[#C9A96E] hover:bg-[#D8BC87] disabled:bg-[#232833] disabled:text-[#6E685D] text-[#111317] cursor-pointer whitespace-nowrap"
+                            onClick={() => {
+                              if (state.currentMapId !== selectedMap.id) {
+                                onTravelMap(selectedMap.id);
+                              }
+                              onExploreClue(clue.id);
+                            }}
+                            className="self-start px-3 py-1.5 text-[11px] font-semibold rounded-xs bg-[#C9A96E] hover:bg-[#D8BC87] disabled:bg-[#232833] disabled:text-[#6E685D] text-[#111317] cursor-pointer whitespace-nowrap"
                           >
                             {canExplore
-                              ? '探查此处异象'
+                              ? '实地勘察异象（触发随机机缘）'
                               : `需 ${getRealmByIndex(clue.minRealmIndex).majorName}`}
                           </button>
                         ) : clue.pressureCharacterId ? (
@@ -833,24 +977,103 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
               {mapCharacters.length > 0 && (
                 <div className="space-y-2">
                   <div className="text-xs font-semibold text-[#C9A96E] tracking-wider">
-                    此地可感应之古史人物与传闻
+                    此地现身之古史人物（实地拜访可触发对应境界讨伐支线）
                   </div>
-                  <div className="flex flex-wrap gap-2">
-                    {mapCharacters.map(({ profile, powerGap }) => (
-                      <button
-                        key={profile.definition.id}
-                        type="button"
-                        onClick={() => onInteractCharacter(profile.definition.id)}
-                        className={`px-3 py-1.5 text-xs rounded-xs border transition-colors cursor-pointer ${
-                          powerGap.suppressed
-                            ? 'bg-[#221518] border-[#B84A39]/50 text-[#E08A7C] hover:bg-[#B84A39] hover:text-[#F5EFE3]'
-                            : 'bg-[#1A1F29] border-[#C9A96E]/35 text-[#E2C896] hover:bg-[#C9A96E] hover:text-[#111317]'
-                        }`}
-                      >
-                        {profile.stageContent.displayName}
-                        {powerGap.suppressed && ' · 威压不可探'}
-                      </button>
-                    ))}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                    {mapCharacters.map(({ profile, powerGap, isPrimaryHere }) => {
+                      const charId = profile.definition.id;
+                      const sideQ = state.lore.characterSideQuests?.[charId];
+                      const readyToClaim =
+                        sideQ && sideQ.status !== 'claimed' && sideQ.currentKills >= sideQ.requiredKills;
+                      return (
+                        <div
+                          key={charId}
+                          data-testid={`map-legend-char-${charId}`}
+                          className={`p-3 rounded-xs border space-y-2 ${
+                            powerGap.suppressed
+                              ? 'bg-[#221518] border-[#B84A39]/50'
+                              : 'bg-[#1A1F29] border-[#C9A96E]/35'
+                          }`}
+                        >
+                          <div className="flex items-baseline justify-between gap-2">
+                            <span className="text-xs font-bold text-[#F5EFE3]">
+                              {profile.stageContent.displayName}
+                            </span>
+                            <span className="text-[11px] text-[#C9A96E]">
+                              {powerGap.suppressed ? '威压不可探' : profile.stageContent.title}
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-[#A8A090] leading-relaxed">
+                            {profile.stageContent.summary}
+                          </p>
+                          {sideQ && (
+                            <div className="p-2 bg-[#131720] border border-[#C9A96E]/25 rounded-xs text-[11px] space-y-1">
+                              <div className="flex justify-between font-semibold text-[#E2C896]">
+                                <span>{sideQ.title}</span>
+                                <span className="font-num">
+                                  {sideQ.status === 'claimed'
+                                    ? '已交付'
+                                    : `${sideQ.currentKills}/${sideQ.requiredKills}`}
+                                </span>
+                              </div>
+                              <div className="text-[#A8A090]">{sideQ.description}</div>
+                            </div>
+                          )}
+                          <div className="flex flex-wrap gap-2">
+                            <button
+                              type="button"
+                              onClick={() => onInteractCharacter(charId)}
+                              className={`px-2.5 py-1 text-[11px] font-semibold rounded-xs border cursor-pointer ${
+                                powerGap.suppressed
+                                  ? 'bg-[#2A181B] border-[#B84A39]/50 text-[#E08A7C]'
+                                  : 'bg-[#1E2532] border-[#C9A96E]/40 text-[#E2C896] hover:bg-[#C9A96E] hover:text-[#111317]'
+                              }`}
+                            >
+                              {powerGap.suppressed ? '神识远探' : '对话感应'}
+                            </button>
+                            {isPrimaryHere && !powerGap.suppressed && !sideQ && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  if (state.currentMapId !== selectedMap.id) {
+                                    onTravelMap(selectedMap.id);
+                                  }
+                                  onStartCharacterVisitQuest?.(charId);
+                                }}
+                                className="px-2.5 py-1 text-[11px] font-semibold rounded-xs bg-[#C9A96E] hover:bg-[#D8BC87] text-[#111317] cursor-pointer"
+                              >
+                                拜访接取试炼支线
+                              </button>
+                            )}
+                            {sideQ && sideQ.status === 'active' && !readyToClaim && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  onStartCombat(sideQ.targetMapId, sideQ.targetMonsterId, true)
+                                }
+                                className="px-2.5 py-1 text-[11px] font-semibold rounded-xs bg-[#B84A39] hover:bg-[#CC5A48] text-[#F5EFE3] cursor-pointer"
+                              >
+                                前往讨伐【{sideQ.targetMonsterName}】
+                              </button>
+                            )}
+                            {readyToClaim && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  if (state.currentMapId !== selectedMap.id) {
+                                    onTravelMap(selectedMap.id);
+                                  }
+                                  onClaimCharacterVisitQuest?.(charId);
+                                }}
+                                className="px-2.5 py-1 text-[11px] font-semibold rounded-xs bg-[#4C9A7A] hover:bg-[#5DAE8C] text-[#0D1114] cursor-pointer"
+                              >
+                                交付支线领奖
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               )}

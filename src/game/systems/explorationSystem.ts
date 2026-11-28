@@ -970,6 +970,9 @@ export function investigateExplorationNode(
       };
     }
     if (node.targetNpcId) {
+      if (node.id === 'node_gw_side_herb_valley' && state.currentMapId === node.mapId) {
+        return finalizeNodeCompletion(state, node);
+      }
       const npcName = NPCS[node.targetNpcId]?.name ?? node.targetNpcId;
       const mapName = getDisplayMap(state, node.mapId).name;
       return {

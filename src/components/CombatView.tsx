@@ -9,6 +9,8 @@ import {
   ensureCombatBuildState,
   getActiveSkillsForStrategy,
 } from '../game/systems/combatBuildSystem';
+import { checkBossAvailability } from '../game/systems/combatSystem';
+import { formatCountdownMmSs } from '../game/systems/explorationSystem';
 import {
   getDisplayItem,
   getDisplayMap,
@@ -283,6 +285,19 @@ export const CombatView: React.FC<CombatViewProps> = ({
                   <span>经验 +{formatCompactCn(activeMob.xpReward)}</span>
                   <span>修为 +{formatCompactCn(activeMob.cultivationReward)}</span>
                 </div>
+                {state.devModeUnlocked &&
+                  (activeMob.ignoreDefRate ||
+                    activeMob.ignoreDodgeRate ||
+                    activeMob.critDmgReduction) && (
+                    <div
+                      data-testid="active-mob-dev-hidden-stats"
+                      className="text-[11px] font-num text-[#D3A6D8]"
+                    >
+                      [开发透视] 无视防 {((activeMob.ignoreDefRate ?? 0) * 100).toFixed(0)}% · 无视闪{' '}
+                      {((activeMob.ignoreDodgeRate ?? 0) * 100).toFixed(0)}% · 暴伤减免{' '}
+                      {((activeMob.critDmgReduction ?? 0) * 100).toFixed(0)}%
+                    </div>
+                  )}
               </>
             ) : (
               <div className="py-8 text-center space-y-2">
@@ -706,18 +721,21 @@ export const CombatView: React.FC<CombatViewProps> = ({
           {mapMonsters.map((mob) => {
             const isTarget =
               state.activity.type === 'combat' && state.activity.monsterId === mob.id;
+            const avail = checkBossAvailability(state, mob);
             return (
               <div
                 key={mob.id}
                 className={`p-3.5 rounded-xs border flex flex-col justify-between gap-2.5 ${
                   isTarget
                     ? 'bg-[#211A1A] border-[#B84A39]'
-                    : 'bg-[#1A1F29] border-[#E8E2D5]/8'
+                    : !avail.available
+                      ? 'bg-[#14171F] border-[#E8E2D5]/6 opacity-80'
+                      : 'bg-[#1A1F29] border-[#E8E2D5]/8'
                 }`}
               >
                 <div>
                   <div className="flex items-baseline justify-between gap-2">
-                    <div className="flex items-baseline gap-2 min-w-0">
+                    <div className="flex flex-wrap items-baseline gap-1.5 min-w-0">
                       <span className="text-sm font-bold text-[#F5EFE3] truncate">{mob.name}</span>
                       <span
                         className={`text-[11px] font-medium shrink-0 ${
@@ -731,24 +749,49 @@ export const CombatView: React.FC<CombatViewProps> = ({
                         }`}
                       >
                         {mob.tier === 'boss'
-                          ? '首领'
+                          ? mob.isSpecialBoss
+                            ? '特殊首领'
+                            : '首领'
                           : mob.tier === 'elite'
                             ? '精英'
                             : mob.tier === 'treasure'
                               ? '珍宝'
                               : '普通'}
                       </span>
+                      {mob.bossRealmLabel && (
+                        <span className="text-[10px] px-1 py-0.2 bg-[#26171A] border border-[#B84A39]/40 text-[#E08A7C] rounded-xs">
+                          {mob.bossRealmLabel}
+                        </span>
+                      )}
                     </div>
                     <span className="font-num text-xs text-[#A8A090] shrink-0">Lv.{mob.level}</span>
                   </div>
                   <div className="text-[11px] text-[#8E8677] mt-1 font-num">
                     HP {formatCompactCn(mob.hp)} · 攻 {formatCompactCn(mob.atk)} · 防 {formatCompactCn(mob.def)}
+                    {mob.respawnSec && mob.respawnSec >= 60 && (
+                      <span className="ml-1.5 text-[#E2C896]">刷新 {Math.round(mob.respawnSec / 60)}分</span>
+                    )}
                   </div>
+                  {state.devModeUnlocked &&
+                    (mob.ignoreDefRate || mob.ignoreDodgeRate || mob.critDmgReduction) && (
+                      <div
+                        data-testid={`combat-dev-hidden-${mob.id}`}
+                        className="text-[10px] font-num text-[#D3A6D8] mt-1"
+                      >
+                        [开发] 穿防 {((mob.ignoreDefRate ?? 0) * 100).toFixed(0)}% · 破闪{' '}
+                        {((mob.ignoreDodgeRate ?? 0) * 100).toFixed(0)}% · 减暴伤{' '}
+                        {((mob.critDmgReduction ?? 0) * 100).toFixed(0)}%
+                      </div>
+                    )}
                   <div className="text-[11px] text-[#A8A090] mt-1">
-                    掉落：{mob.drops.map((d) => getDisplayItem(state, d.itemId)?.name).join(' / ')}
+                    掉落：{mob.drops.slice(0, 4).map((d) => getDisplayItem(state, d.itemId)?.name).join(' / ')}
                   </div>
+                  {!avail.available && avail.reason && (
+                    <div className="text-[11px] text-[#E07A68] mt-1">{avail.reason}</div>
+                  )}
                   {(() => {
                     const pityBadges = mob.drops
+                      .filter((d) => !d.noPity)
                       .map((d) => {
                         const key = getDropPityKey(mob.id, d.itemId);
                         const cnt = state.pityCounters?.[key] ?? 0;
@@ -767,14 +810,25 @@ export const CombatView: React.FC<CombatViewProps> = ({
                 </div>
                 <button
                   type="button"
-                  onClick={() => onStartCombat(currentMap.id, mob.id, true)}
-                  className={`w-full py-2 text-xs font-semibold rounded-xs transition-colors cursor-pointer ${
+                  disabled={!avail.available}
+                  onClick={() =>
+                    onStartCombat(currentMap.id, mob.id, mob.tier !== 'boss' || !mob.respawnSec)
+                  }
+                  className={`w-full py-2 text-xs font-semibold rounded-xs transition-colors cursor-pointer disabled:bg-[#232833] disabled:text-[#6E685D] disabled:cursor-not-allowed ${
                     isTarget
                       ? 'bg-[#B84A39] text-[#F5EFE3]'
                       : 'bg-[#232936] hover:bg-[#C9A96E] hover:text-[#111317] text-[#E2C896]'
                   }`}
                 >
-                  {isTarget ? '正在挂机讨伐中' : mob.tier === 'boss' ? '挑战首领' : '挂机讨伐'}
+                  {isTarget
+                    ? '正在挂机讨伐中'
+                    : !avail.available
+                      ? avail.respawnRemainingSec
+                        ? `冷却中 (${formatCountdownMmSs(avail.respawnRemainingSec)})`
+                        : '需击败前置首领'
+                      : mob.tier === 'boss'
+                        ? '挑战首领'
+                        : '挂机讨伐'}
                 </button>
               </div>
             );

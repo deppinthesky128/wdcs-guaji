@@ -31,7 +31,7 @@ interface EquipmentInventoryViewProps {
   onEquip: (uid: string) => void;
   onUnequip: (slot: EquipmentSlot) => void;
   onAutoEquipBest: () => void;
-  onUseItem: (uid: string) => void;
+  onUseItem: (uid: string, qty?: number) => void;
   onSellItem: (uid: string, qty: number) => void;
   onDismantleItem: (uid: string) => void;
   onToggleLock: (uid: string) => void;
@@ -531,13 +531,47 @@ export const EquipmentInventoryView: React.FC<EquipmentInventoryViewProps> = ({
                     )}
 
                     {def.consumeEffect && (
-                      <button
-                        type="button"
-                        onClick={() => onUseItem(selectedItem.uid)}
-                        className="w-full py-2 text-xs font-semibold bg-[#4C9A7A] hover:bg-[#5DAE8C] text-[#0D1114] rounded-xs cursor-pointer"
-                      >
-                        {def.category === 'manual' ? '研读秘籍' : '立即使用'}
-                      </button>
+                      def.category === 'manual' ? (
+                        <button
+                          type="button"
+                          onClick={() => onUseItem(selectedItem.uid, 1)}
+                          className="w-full py-2 text-xs font-semibold bg-[#4C9A7A] hover:bg-[#5DAE8C] text-[#0D1114] rounded-xs cursor-pointer"
+                        >
+                          研读秘籍
+                        </button>
+                      ) : (
+                        <div className="space-y-1.5">
+                          <button
+                            type="button"
+                            onClick={() => onUseItem(selectedItem.uid, 1)}
+                            className="w-full py-2 text-xs font-semibold bg-[#4C9A7A] hover:bg-[#5DAE8C] text-[#0D1114] rounded-xs cursor-pointer"
+                          >
+                            立即使用 ×1
+                          </button>
+                          {selectedItem.quantity > 1 && (
+                            <div className="grid grid-cols-2 gap-1.5">
+                              <button
+                                type="button"
+                                data-testid="btn-batch-use-10"
+                                onClick={() =>
+                                  onUseItem(selectedItem.uid, Math.min(10, selectedItem.quantity))
+                                }
+                                className="py-1.5 text-xs font-semibold bg-[#20322B] hover:bg-[#4C9A7A] text-[#7EC8A7] hover:text-[#0D1114] border border-[#4C9A7A]/45 rounded-xs cursor-pointer font-num"
+                              >
+                                使用 ×{Math.min(10, selectedItem.quantity)}
+                              </button>
+                              <button
+                                type="button"
+                                data-testid="btn-batch-use-all"
+                                onClick={() => onUseItem(selectedItem.uid, selectedItem.quantity)}
+                                className="py-1.5 text-xs font-semibold bg-[#20322B] hover:bg-[#4C9A7A] text-[#7EC8A7] hover:text-[#0D1114] border border-[#4C9A7A]/45 rounded-xs cursor-pointer font-num"
+                              >
+                                全部使用 (×{selectedItem.quantity})
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      )
                     )}
 
                     {def.category === 'equipment' && (

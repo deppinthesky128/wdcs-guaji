@@ -2,9 +2,10 @@ import { ITEMS, RARITY_META } from '../data/items';
 import { MAPS, MONSTERS } from '../data/maps';
 import { ELEMENT_LABELS } from '../data/realms';
 import { PETS, TECHNIQUES } from '../data/techniques';
+import { TALENTS } from '../data/talentsData';
 import { formatCompactCn } from '../format';
 import { GameState, MonsterDefinition, MonsterTier } from '../types';
-import { syncAllWorldLore } from './characterAppearanceSystem';
+import { recordCharacterSideQuestKill, syncAllWorldLore } from './characterAppearanceSystem';
 import {
   applyCombatPreset,
   ensureCombatBuildState,
@@ -33,7 +34,59 @@ import {
 } from './questSystem';
 import { addSkillXp, getWeaponSkillId } from './skillSystem';
 import { computeDerivedStats } from './statsSystem';
+import { advanceTalentsComprehensionOnKill, grantTalentFromDrop } from './talentsSystem';
 import { getKunpengActiveBonuses, syncTenFiendsProgress } from './tenFiendsSystem';
+
+function formatRespawnShort(seconds: number): string {
+  const s = Math.max(0, Math.ceil(seconds));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const rem = s % 60;
+  if (h > 0) return `${h}小时${m}分`;
+  if (m > 0) return `${m}分${rem}秒`;
+  return `${rem}秒`;
+}
+
+export function checkBossAvailability(
+  state: GameState,
+  monster: MonsterDefinition,
+  now = Date.now()
+): { available: boolean; reason?: string; respawnRemainingSec?: number } {
+  if (monster.modId && !isModEnabled(state, monster.modId)) {
+    return { available: false, reason: '该敌人属于未启用的 Mod 扩展包。' };
+  }
+  if (monster.prereqBossId && !state.defeatedBosses.includes(monster.prereqBossId)) {
+    const prevName =
+      getDisplayMonster(state, monster.prereqBossId)?.name ??
+      MONSTERS[monster.prereqBossId]?.name ??
+      monster.prereqBossId;
+    return {
+      available: false,
+      reason: `需先击败前置守关首领【${prevName}】方可挑战此尊强敌！`,
+    };
+  }
+  if (monster.prereqBossIds && monster.prereqBossIds.length > 0) {
+    const missing = monster.prereqBossIds.filter((id) => !state.defeatedBosses.includes(id));
+    if (missing.length > 0) {
+      const nextName =
+        getDisplayMonster(state, missing[0])?.name ?? MONSTERS[missing[0]]?.name ?? missing[0];
+      return {
+        available: false,
+        reason: `尚有 ${missing.length} 尊前置守关首领未伏诛（下一尊：【${nextName}】）！`,
+      };
+    }
+  }
+  const respawnAt = state.bossRespawns?.[monster.id] ?? 0;
+  if (respawnAt > now) {
+    const remSec = Math.ceil((respawnAt - now) / 1000);
+    return {
+      available: false,
+      respawnRemainingSec: remSec,
+      reason: `【${getDisplayMonster(state, monster.id)?.name ?? monster.name}】正在重生冷却中，剩余 ${formatRespawnShort(remSec)}。`,
+    };
+  }
+  return { available: true };
+}
 
 export function startCombatActivity(
   state: GameState,
@@ -49,6 +102,10 @@ export function startCombatActivity(
   }
   if (!state.unlockedMaps.includes(mapId)) {
     return { ok: false, reason: '尚未解锁该冒险地图。' };
+  }
+  const avail = checkBossAvailability(state, monster);
+  if (!avail.available) {
+    return { ok: false, reason: avail.reason ?? '当前无法挑战该目标。' };
   }
 
   state.currentMapId = mapId;
@@ -127,21 +184,23 @@ function pickNextMonsterInMap(
   baseMonsterId: string,
   tier: MonsterTier,
   rng: () => number
-): MonsterDefinition {
+): MonsterDefinition | null {
   const cb = ensureCombatBuildState(state);
+  const visible = getVisibleMonsters(state, mapId).filter((m) => checkBossAvailability(state, m).available);
   if (cb.strategy.targetPriority !== 'normal_first' || cb.strategy.autoChallengeBoss) {
-    const visible = getVisibleMonsters(state, mapId);
     const picked = pickStrategyTargetMonster(state, visible, rng);
     if (picked) return picked;
   }
   // Chance to encounter treasure monster while auto-grinding normal mobs
   if (tier === 'normal' && rng() < 0.05) {
-    const treasure = Object.values(MONSTERS).find(
-      (m) => m.mapId === mapId && m.tier === 'treasure' && (!m.modId || isModEnabled(state, m.modId))
-    );
+    const treasure = visible.find((m) => m.tier === 'treasure');
     if (treasure) return treasure;
   }
-  return MONSTERS[baseMonsterId] ?? Object.values(MONSTERS)[0];
+  const baseMob = MONSTERS[baseMonsterId];
+  if (baseMob && checkBossAvailability(state, baseMob).available) {
+    return baseMob;
+  }
+  return visible.find((m) => m.tier === 'normal') ?? visible[0] ?? null;
 }
 
 export function tickCombat(
@@ -174,6 +233,12 @@ export function tickCombat(
         state.activity.targetTier,
         rng
       );
+      if (!nextMob) {
+        state.activity = { type: 'idle' };
+        state.combat.activeMonsterId = null;
+        appendLog(state, 'combat', '当前区域目标已进入重生冷却，已自动暂停挂机。', 'gold');
+        return result;
+      }
       state.combat.activeMonsterId = nextMob.id;
       state.combat.monsterHp = nextMob.hp;
       state.combat.monsterMaxHp = nextMob.hp;
@@ -305,9 +370,11 @@ export function tickCombat(
           ? Math.min(0.9, stats.critRate + stats.spellCrit * 0.6)
           : stats.critRate;
       const isCrit = rng() < effectiveCritRate;
+      const critReduction = Math.max(0, Math.min(0.95, monster.critDmgReduction ?? 0));
+      const effectiveCritMult = 1 + Math.max(0, stats.critDmg - 1) * (1 - critReduction);
       let finalDmg = Math.max(
         1,
-        Math.round(baseMitigated * variance * elCalc.multiplier * (isCrit ? stats.critDmg : 1))
+        Math.round(baseMitigated * variance * elCalc.multiplier * (isCrit ? effectiveCritMult : 1))
       );
 
       // Combo follow-up strike (Sword / Agility / Kunpeng)
@@ -379,7 +446,12 @@ export function tickCombat(
     result.monsterHit = true;
     state.combat.lastMonsterHitAt = Date.now();
 
-    const dodgeChance = Math.max(0.03, Math.min(0.75, stats.dodgeRate - (monster.hitRate - 0.85) * 0.5));
+    const ignoreDodge = Math.max(0, Math.min(0.95, monster.ignoreDodgeRate ?? 0));
+    const effectivePlayerDodge = Math.max(0, stats.dodgeRate * (1 - ignoreDodge));
+    const dodgeChance = Math.max(
+      0.03,
+      Math.min(0.75, effectivePlayerDodge - (monster.hitRate - 0.85) * 0.5)
+    );
     if (rng() < dodgeChance) {
       const { next: nextFoot } = addSkillXp(state.skills.footwork, Math.round(6 * stats.skillXpMult));
       state.skills.footwork = nextFoot;
@@ -406,7 +478,9 @@ export function tickCombat(
       }
     } else {
       const resRatio = monster.element ? Math.min(0.45, stats.elementRes[monster.element] ?? 0) : 0;
-      const rawMonsterDmg = Math.max(1, monster.atk - stats.def * 0.72);
+      const ignoreDef = Math.max(0, Math.min(0.95, monster.ignoreDefRate ?? 0));
+      const effectivePlayerDef = Math.max(0, stats.def * (1 - ignoreDef));
+      const rawMonsterDmg = Math.max(1, monster.atk - effectivePlayerDef * 0.72);
       const totalMitigation = Math.min(
         0.78,
         resRatio + stats.dmgReduction + stats.waterAdaptBonus * 0.4
@@ -485,6 +559,26 @@ function handleMonsterDefeated(
     appendLog(state, 'realm', `首胜首领【${monster.name}】！破境试炼记录已铭刻。`, 'gold');
   }
 
+  if (monster.bossCategory) {
+    if (!state.bossCategoryKills) {
+      state.bossCategoryKills = {
+        xianzun: 0,
+        xianwang: 0,
+        quasidi: 0,
+        xiandi: 0,
+        jidao: 0,
+        beyond_jidao: 0,
+      };
+    }
+    state.bossCategoryKills[monster.bossCategory] =
+      (state.bossCategoryKills[monster.bossCategory] ?? 0) + 1;
+  }
+
+  if (monster.respawnSec && monster.respawnSec > 0) {
+    if (!state.bossRespawns) state.bossRespawns = {};
+    state.bossRespawns[monster.id] = Date.now() + monster.respawnSec * 1000;
+  }
+
   let spiritStoneDrop = 0;
   if (monster.spiritStoneChance && rng() < monster.spiritStoneChance) {
     spiritStoneDrop = monster.tier === 'boss' ? 3 : 1;
@@ -533,6 +627,31 @@ function handleMonsterDefeated(
     }
   }
 
+  // Special Boss rare talent drops (reduced 50x per Stage 7 rarity discipline)
+  if (monster.talentDrops && monster.talentDrops.length > 0) {
+    for (const td of monster.talentDrops) {
+      const tDef = TALENTS[td.talentId];
+      if (!tDef) continue;
+      if (tDef.modId && !isModEnabled(state, tDef.modId)) continue;
+      const effChance = Math.min(1, (td.chance / 50) * dropRateBonus);
+      if (rng() < effChance) {
+        const granted = grantTalentFromDrop(state, td.talentId);
+        if (granted.granted) {
+          appendLog(state, 'realm', `逆天机缘！击败【${monster.name}】领悟绝世神通：${granted.message ?? td.talentId}`, 'rare');
+        }
+      }
+    }
+  }
+
+  // Advance passive talent comprehension from combat kills
+  const talentUps = advanceTalentsComprehensionOnKill(
+    state,
+    monster.tier === 'boss' || monster.tier === 'elite'
+  );
+  for (const msg of talentUps) {
+    appendLog(state, 'realm', msg, 'rare');
+  }
+
   grantPlayerXp(state, monster.xpReward);
 
   const lootSummary = droppedLabels.length > 0 ? `，掉落：${droppedLabels.join('、')}` : '';
@@ -545,6 +664,7 @@ function handleMonsterDefeated(
   );
 
   notifyQuestEvent(state, { type: 'kill', monsterId: monster.id, mapId: monster.mapId });
+  recordCharacterSideQuestKill(state, monster.id, monster.mapId);
   if (isModEnabled(state, 'perfect_zhetian')) {
     syncAllWorldLore(state);
     const tfEvents = syncTenFiendsProgress(state);
@@ -556,7 +676,22 @@ function handleMonsterDefeated(
 
   // Decide whether to continue grinding
   if (state.activity.type === 'combat' && state.activity.autoContinue) {
-    state.combat.respawnTimer = 0.8;
+    const isSelectedTimedTarget =
+      monster.respawnSec &&
+      monster.respawnSec >= 60 &&
+      (state.activity.monsterId === monster.id || MAPS[monster.mapId]?.isEndgameBossMap);
+    if (isSelectedTimedTarget) {
+      state.activity = { type: 'idle' };
+      state.combat.activeMonsterId = null;
+      appendLog(
+        state,
+        'combat',
+        `【${monster.name}】已伏诛，进入重生冷却（${formatRespawnShort(monster.respawnSec!)}），已自动结束本轮讨伐。`,
+        'gold'
+      );
+    } else {
+      state.combat.respawnTimer = 0.8;
+    }
   } else {
     state.activity = { type: 'idle' };
     state.combat.activeMonsterId = null;

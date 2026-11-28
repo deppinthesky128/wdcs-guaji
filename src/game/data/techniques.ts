@@ -14,7 +14,7 @@ export const TECHNIQUES: Record<string, TechniqueDefinition> = {
     category: 'internal',
     stage: 'mortal',
     rarity: 'common',
-    maxLevel: 20,
+    maxLevel: 100,
     description: '江湖最基础的导引呼吸心法，虽朴实无华，却能稳步滋养丹田真气与气血。',
     passivePerLevel: {
       maxHp: 14,
@@ -29,7 +29,7 @@ export const TECHNIQUES: Record<string, TechniqueDefinition> = {
     category: 'external',
     stage: 'mortal',
     rarity: 'common',
-    maxLevel: 20,
+    maxLevel: 100,
     description: '民间流传甚广的基础武学，招式舒展刚劲，可催动内力发出猛击。',
     passivePerLevel: {
       atk: 3,
@@ -52,7 +52,7 @@ export const TECHNIQUES: Record<string, TechniqueDefinition> = {
     rarity: 'uncommon',
     weaponType: 'sword',
     element: 'wood',
-    maxLevel: 25,
+    maxLevel: 100,
     description: '清风镇名家剑法，剑势如风拂垂柳，连绵迅捷。',
     passivePerLevel: {
       atk: 6.5,
@@ -76,7 +76,7 @@ export const TECHNIQUES: Record<string, TechniqueDefinition> = {
     stage: 'mortal',
     rarity: 'fine',
     element: 'earth',
-    maxLevel: 25,
+    maxLevel: 100,
     description: '以铁砂淬炼掌骨的刚猛掌法，攻守兼备，拍击如巨石坠地。',
     passivePerLevel: {
       atk: 7,
@@ -101,7 +101,7 @@ export const TECHNIQUES: Record<string, TechniqueDefinition> = {
     stage: 'mortal',
     rarity: 'fine',
     element: 'water',
-    maxLevel: 20,
+    maxLevel: 100,
     description: '上乘江湖轻功，左脚踩右脚借力腾空，身形飘忽难测。',
     passivePerLevel: {
       dodgeRate: 0.008,
@@ -117,7 +117,7 @@ export const TECHNIQUES: Record<string, TechniqueDefinition> = {
     stage: 'mortal',
     rarity: 'rare',
     element: 'fire',
-    maxLevel: 30,
+    maxLevel: 100,
     description: '至阳至刚的顶级武道内功，真气炽烈如火，兼能疗愈自身暗伤。',
     passivePerLevel: {
       atk: 12,
@@ -143,7 +143,7 @@ export const TECHNIQUES: Record<string, TechniqueDefinition> = {
     category: 'fiveElement',
     stage: 'immortal',
     rarity: 'epic',
-    maxLevel: 40,
+    maxLevel: 100,
     description: '修仙界正统五行大道心法，引天地灵气循环相生，法术威能倍增。',
     passivePerLevel: {
       atk: 32,
@@ -171,7 +171,7 @@ export const TECHNIQUES: Record<string, TechniqueDefinition> = {
     stage: 'immortal',
     rarity: 'immortal',
     element: 'water',
-    maxLevel: 50,
+    maxLevel: 100,
     description: '北海鲲鹏巢传下的无上太古十凶宝术，阴阳相济，极速无双，一击可裂苍穹。',
     passivePerLevel: {
       atk: 650,
@@ -199,7 +199,7 @@ export const TECHNIQUES: Record<string, TechniqueDefinition> = {
     stage: 'immortal',
     rarity: 'primordial',
     element: 'wood',
-    maxLevel: 60,
+    maxLevel: 100,
     description: '石村焦黑古柳传下的无上仙王秘法，生机浩瀚如渊，万千秩序神链洞穿诸天。',
     passivePerLevel: {
       atk: 24000,
@@ -228,7 +228,7 @@ export const TECHNIQUES: Record<string, TechniqueDefinition> = {
     stage: 'immortal',
     rarity: 'primordial',
     element: 'metal',
-    maxLevel: 60,
+    maxLevel: 100,
     description: '紫山无始大帝遗留的人族至高帝经，仙路尽头谁为峰，一见无始道成空。',
     passivePerLevel: {
       atk: 1200000,
@@ -256,7 +256,7 @@ export const TECHNIQUES: Record<string, TechniqueDefinition> = {
     stage: 'immortal',
     rarity: 'primordial',
     element: 'fire',
-    maxLevel: 60,
+    maxLevel: 100,
     description: '荒古禁地狠人大帝以一介凡体逆天创出的无双帝法，蜕变混沌体，吞纳诸天万道。',
     passivePerLevel: {
       atk: 2600000,
@@ -285,7 +285,7 @@ export const TECHNIQUES: Record<string, TechniqueDefinition> = {
     stage: 'immortal',
     rarity: 'primordial',
     element: 'earth',
-    maxLevel: 60,
+    maxLevel: 100,
     description: '横跨乱古与遮天双纪元的轮回大道秘法，由荒天帝与渡劫天尊因果交织而成。',
     passivePerLevel: {
       atk: 5500000,

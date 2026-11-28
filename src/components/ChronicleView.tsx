@@ -15,7 +15,9 @@ import { CharacterCodexGroup, GameState } from '../game/types';
 
 interface ChronicleViewProps {
   state: GameState;
+  onAcceptClue: (clueId: string) => void;
   onExploreClue: (clueId: string) => void;
+  onNavigateToMap: (mapId: string) => void;
   onInteractCharacter: (characterId: string) => void;
   onCompleteProjection: (characterId: string) => void;
   onClaimInheritance: (characterId: string) => void;
@@ -33,7 +35,9 @@ const GROUP_ORDER: CharacterCodexGroup[] = [
 
 export const ChronicleView: React.FC<ChronicleViewProps> = ({
   state,
+  onAcceptClue,
   onExploreClue,
+  onNavigateToMap,
   onInteractCharacter,
   onCompleteProjection,
   onClaimInheritance,
@@ -242,8 +246,32 @@ export const ChronicleView: React.FC<ChronicleViewProps> = ({
                           )}
                         </div>
 
+                        {/* Active Character Visit Side-Quest Progress */}
+                        {state.lore.characterSideQuests?.[char.id] && (
+                          <div className="p-2.5 bg-[#181D26] border border-[#C9A96E]/25 rounded-xs text-[11px] flex items-center justify-between gap-2">
+                            <span className="text-[#E2C896]">
+                              拜访支线：{state.lore.characterSideQuests[char.id].title}
+                            </span>
+                            <span className="font-num text-[#67B996]">
+                              {state.lore.characterSideQuests[char.id].status === 'claimed'
+                                ? '已圆满交付'
+                                : `击杀 ${state.lore.characterSideQuests[char.id].currentKills}/${state.lore.characterSideQuests[char.id].requiredKills}`}
+                            </span>
+                          </div>
+                        )}
+
                         {/* Action Bar */}
                         <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E8E2D5]/6">
+                          {primaryMap && state.unlockedMaps.includes(primaryMap.id) && !gap.suppressed && (
+                            <button
+                              type="button"
+                              onClick={() => onNavigateToMap(primaryMap.id)}
+                              className="px-3 py-1.5 text-xs font-semibold rounded-xs bg-[#C9A96E] hover:bg-[#D8BC87] text-[#111317] cursor-pointer whitespace-nowrap"
+                            >
+                              前往【{primaryMap.name}】实地拜访
+                            </button>
+                          )}
+
                           <button
                             type="button"
                             onClick={() => onInteractCharacter(char.id)}
@@ -253,7 +281,7 @@ export const ChronicleView: React.FC<ChronicleViewProps> = ({
                                 : 'bg-[#1D232E] hover:bg-[#C9A96E] text-[#E2C896] hover:text-[#111317] border-[#C9A96E]/40'
                             }`}
                           >
-                            {gap.suppressed ? '神识远探（高危威压）' : '拜访 / 感应气机'}
+                            {gap.suppressed ? '神识远探（高危威压）' : '远距感应气机'}
                           </button>
 
                           {profile.projectionAvailable && (
@@ -301,7 +329,7 @@ export const ChronicleView: React.FC<ChronicleViewProps> = ({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            {visibleClues.map(({ clue, discovered, canExplore }) => {
+            {visibleClues.map(({ clue, discovered, accepted, canExplore }) => {
               const mapDef = MAPS[clue.mapId];
               const reqRealm = getRealmByIndex(clue.minRealmIndex);
               return (
@@ -310,7 +338,9 @@ export const ChronicleView: React.FC<ChronicleViewProps> = ({
                   className={`p-4 rounded-xs border flex flex-col justify-between gap-3 ${
                     discovered
                       ? 'bg-[#151C1A] border-[#4C9A7A]/35'
-                      : 'bg-[#151921] border-[#C9A96E]/25'
+                      : accepted
+                        ? 'bg-[#1D1824] border-[#D3A6D8]/45'
+                        : 'bg-[#151921] border-[#C9A96E]/25'
                   }`}
                 >
                   <div className="space-y-2">
@@ -327,10 +357,14 @@ export const ChronicleView: React.FC<ChronicleViewProps> = ({
                       </div>
                       <span
                         className={`text-[11px] font-semibold shrink-0 ${
-                          discovered ? 'text-[#67B996]' : 'text-[#E2C896]'
+                          discovered
+                            ? 'text-[#67B996]'
+                            : accepted
+                              ? 'text-[#D3A6D8]'
+                              : 'text-[#E2C896]'
                         }`}
                       >
-                        {discovered ? '已勘破' : '待探查'}
+                        {discovered ? '已勘破' : accepted ? '已接取·待前往' : '待接取探查'}
                       </span>
                     </div>
 
@@ -341,17 +375,27 @@ export const ChronicleView: React.FC<ChronicleViewProps> = ({
 
                   <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#E8E2D5]/8">
                     <span className="font-num text-[11px] text-[#67B996]">
-                      感悟奖励：修为 +{formatCompactCn(clue.rewardCultivationXp)}
+                      奖励：修为 +{formatCompactCn(clue.rewardCultivationXp)} + 随机机缘
                     </span>
                     {!discovered ? (
-                      <button
-                        type="button"
-                        disabled={!canExplore}
-                        onClick={() => onExploreClue(clue.id)}
-                        className="px-3.5 py-1.5 text-xs font-semibold rounded-xs bg-[#C9A96E] hover:bg-[#D8BC87] disabled:bg-[#232833] disabled:text-[#6E685D] text-[#111317] cursor-pointer whitespace-nowrap"
-                      >
-                        {canExplore ? '立即勘查异象' : `需 ${reqRealm.majorName}`}
-                      </button>
+                      accepted ? (
+                        <button
+                          type="button"
+                          onClick={() => onNavigateToMap(clue.mapId)}
+                          className="px-3.5 py-1.5 text-xs font-semibold rounded-xs bg-[#D3A6D8] hover:bg-[#E1B9E6] text-[#111317] cursor-pointer whitespace-nowrap"
+                        >
+                          前往【{mapDef?.name ?? '地图'}】勘察
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled={!canExplore}
+                          onClick={() => onAcceptClue(clue.id)}
+                          className="px-3.5 py-1.5 text-xs font-semibold rounded-xs bg-[#C9A96E] hover:bg-[#D8BC87] disabled:bg-[#232833] disabled:text-[#6E685D] text-[#111317] cursor-pointer whitespace-nowrap"
+                        >
+                          {canExplore ? '接取异象探查' : `需 ${reqRealm.majorName}`}
+                        </button>
+                      )
                     ) : clue.pressureCharacterId ? (
                       <button
                         type="button"

@@ -2,10 +2,31 @@ import { MasteryProgress, SkillId, SkillProgress } from '../types';
 
 export const MAX_SKILL_LEVEL = 99;
 export const MAX_MASTERY_LEVEL = 99;
+export const IMMORTAL_BRANCH_TRAIN_HOURS = 240;
+export const IMMORTAL_BRANCH_TRAIN_SECONDS = IMMORTAL_BRANCH_TRAIN_HOURS * 3600;
 
 export function xpForSkillLevel(level: number): number {
   if (level <= 1) return 60;
   return Math.floor(60 * Math.pow(level, 1.48) + level * 25);
+}
+
+/**
+ * Total cumulative XP required to go from Lv.1 (0 xp) to Lv.99 (MAX_SKILL_LEVEL).
+ */
+export function getTotalSkillXpToMax(): number {
+  let total = 0;
+  for (let lvl = 1; lvl < MAX_SKILL_LEVEL; lvl++) {
+    total += xpForSkillLevel(lvl);
+  }
+  return total;
+}
+
+/**
+ * Exact XP/sec calibrated so idle training 灵气吐纳 or 五行修炼 from Lv.1 to Lv.99
+ * takes precisely 240 hours (864,000 seconds) at 1x speed.
+ */
+export function getImmortalBranchXpPerSec(): number {
+  return getTotalSkillXpToMax() / IMMORTAL_BRANCH_TRAIN_SECONDS;
 }
 
 export function xpForMasteryLevel(level: number): number {
@@ -35,7 +56,11 @@ export function addSkillXp(
       break;
     }
   }
-  return { next: { level, xp: Math.floor(xp) }, levelsGained };
+  if (level >= MAX_SKILL_LEVEL) {
+    xp = 0;
+  }
+  const cleanXp = Math.round(xp * 10000) / 10000;
+  return { next: { level, xp: cleanXp }, levelsGained };
 }
 
 export function addMasteryXp(

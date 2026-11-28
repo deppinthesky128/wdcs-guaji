@@ -22,6 +22,7 @@ interface CultivationViewProps {
   state: GameState;
   stats: DerivedStats;
   onStartCultivate: () => void;
+  onStartImmortalBranchTrain: (mode: 'qiBreathingTrain' | 'fiveElementsTrain') => void;
   onStopCultivate: () => void;
   onAttemptBreakthrough: () => void;
   onRefineRoot: (el: ElementType) => void;
@@ -32,6 +33,7 @@ export const CultivationView: React.FC<CultivationViewProps> = ({
   state,
   stats,
   onStartCultivate,
+  onStartImmortalBranchTrain,
   onStopCultivate,
   onAttemptBreakthrough,
   onRefineRoot,
@@ -205,6 +207,117 @@ export const CultivationView: React.FC<CultivationViewProps> = ({
             </div>
           </div>
         )}
+      </section>
+
+      {/* Stage 7: 240h Dedicated Idle Training for 灵气吐纳 & 五行修炼 */}
+      <section
+        data-testid="immortal-branch-training-panel"
+        className="p-5 bg-[#151921] border border-[#4C9A7A]/25 rounded-xs space-y-3"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+          <div>
+            <h2 className="font-serif-title text-base font-bold text-[#7EC8A7]">
+              仙道专修挂机 · 灵气吐纳 &amp; 五行修炼
+            </h2>
+            <p className="text-xs text-[#A8A090] mt-0.5">
+              专为破境【仙帝】全技能 Lv.99 设计的长期沉淀挂机：1× 速从 Lv.1 挂至 Lv.99 满级需耗时 240 小时（离线同等结算）。
+            </p>
+          </div>
+          {state.stage !== 'immortal' && (
+            <span className="text-[11px] text-[#E07A68] shrink-0">需破武入道后解锁</span>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {(
+            [
+              {
+                mode: 'qiBreathingTrain' as const,
+                skillId: 'qiBreathing' as const,
+                title: '灵气吐纳专修',
+                desc: '引周天灵气入体洗涤灵脉，稳步提升【灵气吐纳】等级并兼得修为。',
+              },
+              {
+                mode: 'fiveElementsTrain' as const,
+                skillId: 'fiveElements' as const,
+                title: '五行修炼专修',
+                desc: '轮转金木水火土相生大道，稳步提升【五行修炼】等级并滋养灵根。',
+              },
+            ] as const
+          ).map((item) => {
+            const prog = state.skills[item.skillId];
+            const isActive =
+              state.activity.type === 'cultivating' && state.activity.mode === item.mode;
+            return (
+              <div
+                key={item.mode}
+                className={`p-3.5 rounded-xs border flex flex-col justify-between gap-3 ${
+                  isActive
+                    ? 'bg-[#172420] border-[#4C9A7A]'
+                    : 'bg-[#191E28] border-[#E8E2D5]/8'
+                }`}
+              >
+                <div className="space-y-1">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="text-sm font-bold text-[#F5EFE3]">{item.title}</span>
+                    <span className="font-num text-xs text-[#E2C896]">
+                      Lv.{prog?.level ?? 1} / 99
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#A8A090]">{item.desc}</p>
+                </div>
+                <button
+                  type="button"
+                  disabled={state.stage !== 'immortal'}
+                  data-testid={`btn-${item.mode}`}
+                  onClick={() =>
+                    isActive ? onStopCultivate() : onStartImmortalBranchTrain(item.mode)
+                  }
+                  className={`w-full py-2 text-xs font-semibold rounded-xs cursor-pointer disabled:bg-[#232833] disabled:text-[#6E685D] ${
+                    isActive
+                      ? 'border border-[#4C9A7A] text-[#7EC8A7] hover:bg-[#4C9A7A]/15'
+                      : 'bg-[#4C9A7A] hover:bg-[#5DAE8C] text-[#0D1114]'
+                  }`}
+                >
+                  {isActive ? '专修进行中（点击停止）' : `开启${item.title}挂机（240h满级）`}
+                </button>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Beyond-Dao Permanent Cap-Ignoring Pill Bonuses */}
+        {state.beyondDaoBonuses &&
+          Object.values(state.beyondDaoBonuses).some((v) => v > 0) && (
+            <div className="pt-3 border-t border-[#E8E2D5]/8 space-y-1.5">
+              <div className="text-xs font-semibold text-[#FFD700]">
+                【祭道之上】永久无视上限丹药加成
+              </div>
+              <div className="flex flex-wrap gap-2 text-[11px] font-num text-[#E2C896]">
+                {state.beyondDaoBonuses.atkPct > 0 && (
+                  <span>攻击 +{(state.beyondDaoBonuses.atkPct * 100).toFixed(0)}%</span>
+                )}
+                {state.beyondDaoBonuses.defPct > 0 && (
+                  <span>防御 +{(state.beyondDaoBonuses.defPct * 100).toFixed(0)}%</span>
+                )}
+                {state.beyondDaoBonuses.maxHpPct > 0 && (
+                  <span>气血 +{(state.beyondDaoBonuses.maxHpPct * 100).toFixed(0)}%</span>
+                )}
+                {state.beyondDaoBonuses.maxQiPct > 0 && (
+                  <span>灵力 +{(state.beyondDaoBonuses.maxQiPct * 100).toFixed(0)}%</span>
+                )}
+                {state.beyondDaoBonuses.critDmgPct > 0 && (
+                  <span>暴伤 +{(state.beyondDaoBonuses.critDmgPct * 100).toFixed(0)}%</span>
+                )}
+                {state.beyondDaoBonuses.hitRatePct > 0 && (
+                  <span>命中 +{(state.beyondDaoBonuses.hitRatePct * 100).toFixed(0)}%</span>
+                )}
+                {state.beyondDaoBonuses.dodgeRatePct > 0 && (
+                  <span>闪避 +{(state.beyondDaoBonuses.dodgeRatePct * 100).toFixed(0)}%</span>
+                )}
+              </div>
+            </div>
+          )}
       </section>
 
       {/* Five Elements Spirit Root Architecture (Active in Immortal / Previewed in Mortal) */}

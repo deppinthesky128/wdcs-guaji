@@ -176,6 +176,11 @@ const PERFECT_ZHETIAN_MONSTER_OVERRIDES: Record<
     title: '仙帝终极试炼·独断万古',
     description: '黑暗动乱最深处源头的一缕仙帝级黑暗元神投影！战力远超准仙帝数倍，唯有集齐至高传承与仙帝丹引方可迎战！',
   },
+  beyond_dao_2: {
+    name: '诡异源主·无始',
+    title: '祭道之上（BOSS专属） · 第 2 席 [10000×]',
+    description: '盘踞于祭道之上源海的诡异源主「无始」，必须先斩太溟方可迎战，陨落后需 60 分钟重聚。',
+  },
 };
 
 const PERFECT_ZHETIAN_ITEM_OVERRIDES: Record<

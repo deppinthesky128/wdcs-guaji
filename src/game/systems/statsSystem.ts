@@ -5,6 +5,7 @@ import { PETS, SECTS, TECHNIQUES } from '../data/techniques';
 import { BaseAttributes, CombatStyleId, DerivedStats, ElementType, GameState } from '../types';
 import { getSpiritRootCultivationBonus, getSpiritRootElementBonus } from './elementSystem';
 import { isTechniqueActive } from './modSystem';
+import { getTalentStatBonuses } from './talentsSystem';
 import { getKunpengActiveBonuses, isBeihaiWaterMap } from './tenFiendsSystem';
 
 export const MIN_SINGLE_BASE_ATTRIBUTE = 1;
@@ -288,7 +289,7 @@ export function computeDerivedStats(state: GameState): DerivedStats {
   let atk = Math.round(10 + state.level * 2.5 + attrs.strength * 2.4 + bonusAtk);
   let def = Math.round(3 + state.level * 1.2 + attrs.constitution * 1.45 + bonusDef);
   let maxHp = Math.round(90 + state.level * 14 + attrs.constitution * 14 + bonusHp);
-  const maxQi = Math.round(40 + state.level * 5 + attrs.boneRoot * 5 + bonusQi);
+  let maxQi = Math.round(40 + state.level * 5 + attrs.boneRoot * 5 + bonusQi);
 
   // 6. Sect Passives
   if (state.sect.sectId && SECTS[state.sect.sectId]) {
@@ -368,9 +369,9 @@ export function computeDerivedStats(state: GameState): DerivedStats {
     }
   }
 
-  const critRate = Math.min(0.85, bonusCritRate + attrs.comprehension * 0.002 + attrs.agility * 0.0015);
-  const dodgeRate = Math.min(0.72, bonusDodgeRate + attrs.agility * 0.003);
-  const hitRate = Math.min(0.99, bonusHitRate + attrs.agility * 0.0015);
+  const baseCritRate = Math.min(0.85, bonusCritRate + attrs.comprehension * 0.002 + attrs.agility * 0.0015);
+  const baseDodgeRate = Math.min(0.72, bonusDodgeRate + attrs.agility * 0.003);
+  const baseHitRate = Math.min(0.99, bonusHitRate + attrs.agility * 0.0015);
   const attackSpeed = Math.min(3.2, Number((bonusAttackSpeed + attrs.agility * 0.006).toFixed(2)));
   const clampedComboRate = Math.min(0.65, Number(comboRate.toFixed(3)));
   const clampedArmorPen = Math.min(0.65, Number(armorPen.toFixed(3)));
@@ -382,14 +383,52 @@ export function computeDerivedStats(state: GameState): DerivedStats {
   const finalQiRegen = Number((qiRegen + attrs.boneRoot * 0.12).toFixed(2));
   const finalMoveSpeed = Math.round(moveSpeed + attrs.agility * 0.35 + footLvl * 0.8);
 
-  const cultivationRate = Number(
+  let cultivationRate = Number(
     ((3.5 + attrs.boneRoot * 0.45 + attrs.comprehension * 0.25) * cultivationMult * rootCultBonus).toFixed(2)
   );
-  const skillXpMult = Number((1 + attrs.comprehension * 0.025).toFixed(3));
-  const spiritSense =
+  let skillXpMult = Number((1 + attrs.comprehension * 0.025).toFixed(3));
+  let spiritSense =
     state.stage === 'immortal'
       ? Math.round(attrs.comprehension * 4 + attrs.boneRoot * 3 + (state.realmIndex - 12) * 120)
       : 0;
+
+  // 11. Stage 7: Talent & Divine Abilities multipliers (R → UEX)
+  const tb = getTalentStatBonuses(state);
+  if (tb.atkPct > 0) atk = Math.round(atk * (1 + tb.atkPct));
+  if (tb.defPct > 0) def = Math.round(def * (1 + tb.defPct));
+  if (tb.maxHpPct > 0) maxHp = Math.round(maxHp * (1 + tb.maxHpPct));
+  if (tb.maxQiPct > 0) maxQi = Math.round(maxQi * (1 + tb.maxQiPct));
+  let critDmg = Number((bonusCritDmg * (1 + tb.critDmgPct)).toFixed(2));
+  let hitRate =
+    tb.hitRatePct > 0
+      ? Number((baseHitRate * (1 + tb.hitRatePct)).toFixed(4))
+      : baseHitRate;
+  let dodgeRate =
+    tb.dodgeRatePct > 0
+      ? Math.min(0.92, Number((baseDodgeRate * (1 + tb.dodgeRatePct)).toFixed(4)))
+      : baseDodgeRate;
+  const critRate = Math.min(0.95, Number((baseCritRate + tb.critRateFlat).toFixed(4)));
+  if (tb.cultivationRatePct > 0) {
+    cultivationRate = Number((cultivationRate * (1 + tb.cultivationRatePct)).toFixed(2));
+  }
+  if (tb.skillXpMultPct > 0) {
+    skillXpMult = Number((skillXpMult * (1 + tb.skillXpMultPct)).toFixed(3));
+  }
+  if (tb.spiritSensePct > 0 && spiritSense > 0) {
+    spiritSense = Math.round(spiritSense * (1 + tb.spiritSensePct));
+  }
+
+  // 12. Stage 7: 7种【祭道之上】境界丹药 — 无视规则与上限永久 +1% / 颗
+  const bd = state.beyondDaoBonuses;
+  if (bd) {
+    if (bd.atkPct > 0) atk = Math.round(atk * (1 + bd.atkPct));
+    if (bd.defPct > 0) def = Math.round(def * (1 + bd.defPct));
+    if (bd.maxHpPct > 0) maxHp = Math.round(maxHp * (1 + bd.maxHpPct));
+    if (bd.maxQiPct > 0) maxQi = Math.round(maxQi * (1 + bd.maxQiPct));
+    if (bd.critDmgPct > 0) critDmg = Number((critDmg * (1 + bd.critDmgPct)).toFixed(2));
+    if (bd.hitRatePct > 0) hitRate = Number((hitRate * (1 + bd.hitRatePct)).toFixed(4));
+    if (bd.dodgeRatePct > 0) dodgeRate = Number((dodgeRate * (1 + bd.dodgeRatePct)).toFixed(4));
+  }
 
   const totalElDmg = ELEMENTS.reduce((sum, el) => sum + elementDmg[el], 0);
   const styleSynergyPower = Math.round(
@@ -422,7 +461,7 @@ export function computeDerivedStats(state: GameState): DerivedStats {
     atk,
     def,
     critRate,
-    critDmg: Number(bonusCritDmg.toFixed(2)),
+    critDmg,
     hitRate,
     dodgeRate,
     attackSpeed,

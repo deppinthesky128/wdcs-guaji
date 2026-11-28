@@ -14,6 +14,8 @@ import {
   isTechniqueActive,
   MOD_PACK_LIST,
 } from '../game/systems/modSystem';
+import { formatCompactCn } from '../game/format';
+import { getTechniqueUpgradeCost } from '../game/systems/realmSystem';
 import { exportSaveJson } from '../game/systems/saveSystem';
 import { getUnlockedTechniqueSlots } from '../game/systems/statsSystem';
 import { AutoSettings, GameState, ModPackId } from '../game/types';
@@ -82,7 +84,7 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
             </p>
           </div>
           <div className="font-num text-xs text-[#E2C896]">
-            功法运转槽位：{equippedCount} / {maxSlots} · 可用修为：{Math.floor(state.cultivationXp)}
+            功法运转槽位：{equippedCount} / {maxSlots} · 可用修为：{formatCompactCn(Math.floor(state.cultivationXp))}
           </div>
         </div>
 
@@ -90,7 +92,7 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
           {allTechs.map((def) => {
             const owned = state.techniques[def.id];
             const rMeta = RARITY_META[def.rarity];
-            const upgradeCost = owned ? Math.floor(60 * Math.pow(owned.level, 1.55)) : 0;
+            const upgradeCost = owned ? getTechniqueUpgradeCost(owned.level) : 0;
 
             return (
               <div
@@ -144,7 +146,9 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
                       onClick={() => onUpgradeTechnique(def.id)}
                       className="flex-1 py-2 text-xs font-semibold bg-[#222834] hover:bg-[#4C9A7A] hover:text-[#0D1114] disabled:opacity-40 text-[#7EC8A7] rounded-xs cursor-pointer font-num"
                     >
-                      {owned.level >= def.maxLevel ? '已圆满' : `参悟升级 (${upgradeCost}修为)`}
+                      {owned.level >= def.maxLevel
+                        ? '已圆满'
+                        : `参悟升级 (${formatCompactCn(upgradeCost)}修为)`}
                     </button>
                   </div>
                 ) : (

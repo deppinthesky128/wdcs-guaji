@@ -5,7 +5,7 @@ import { REALMS } from '../data/realms';
 import { CRAFTING_RECIPES, GATHERING_ACTIONS } from '../data/skills';
 import { QUESTS, SECTS } from '../data/techniques';
 import { TEN_FIEND_LIST } from '../data/tenFiendsData';
-import { DropEntry, GameState, MonsterDefinition } from '../types';
+import { DropEntry, GameState, ItemDefinition, MonsterDefinition } from '../types';
 import { getDisplayItem, getDisplayMap, getDisplayMonster, isModEnabled } from './modSystem';
 
 export function getDropPityKey(monsterId: string, itemId: string): string {
@@ -25,9 +25,23 @@ export function getDropPityThreshold(monster: MonsterDefinition, drop: DropEntry
   return 8;
 }
 
+const ULTRA_RARE_RARITIES = new Set(['legendary', 'artifact', 'immortal', 'primordial']);
+
 /**
- * Rolls a monster drop with persistent pity counter protection.
- * Pity counters are stored on state.pityCounters and never reset on reload/map switch/Mod toggle.
+ * Stage 7 drop rate scaling:
+ * - Standard drops: reduced 20×
+ * - Rarest drops (chance <= 0.12 or legendary/artifact/immortal/primordial rarity): reduced 50×
+ */
+export function getEffectiveDropChance(drop: DropEntry, itemDef?: ItemDefinition): number {
+  const isRarest =
+    drop.chance <= 0.12 || Boolean(itemDef && ULTRA_RARE_RARITIES.has(itemDef.rarity));
+  const divisor = isRarest ? 50 : 20;
+  return drop.chance / divisor;
+}
+
+/**
+ * Rolls a monster drop with Stage 7 20x/50x drop scaling and persistent pity counter protection.
+ * Drops marked `noPity: true` (such as ultra-rare special boss artifacts) bypass pity guarantees.
  */
 export function rollDropWithPity(
   state: GameState,
@@ -42,10 +56,15 @@ export function rollDropWithPity(
   const key = getDropPityKey(monster.id, drop.itemId);
   const threshold = getDropPityThreshold(monster, drop);
   const priorFails = state.pityCounters[key] ?? 0;
+  const effectiveChance = getEffectiveDropChance(drop, ITEMS[drop.itemId]) * dropRateBonus;
 
-  if (rng() <= drop.chance * dropRateBonus) {
+  if (rng() <= effectiveChance) {
     state.pityCounters[key] = 0;
     return { dropped: true, pityTriggered: false, currentFailCount: 0, threshold };
+  }
+
+  if (drop.noPity) {
+    return { dropped: false, pityTriggered: false, currentFailCount: priorFails, threshold };
   }
 
   const nextFails = priorFails + 1;
@@ -110,13 +129,15 @@ export function auditCombatPowerCurve(state: GameState): PowerAuditEntry[] {
 
       let status: PowerAuditEntry['status'] = 'ok';
       let note = '曲线平稳';
-      if (m.tier === 'normal' && (ratio < 0.55 || ratio > 1.5)) {
+      if (map.isEndgameBossMap) {
+        note = '终极纯首领禁域（按序解锁 · 60分钟刷新）';
+      } else if (m.tier === 'normal' && (ratio < 0.45 || ratio > 1.85)) {
         status = 'warning';
         note = '普通怪偏离同图基准区间';
-      } else if (m.tier === 'elite' && ratio > 2.4) {
+      } else if (m.tier === 'elite' && ratio > 6.5) {
         status = 'warning';
         note = '精英怪高于同图基准较多';
-      } else if (m.tier === 'boss' && ratio > 3.5 && map.id !== 'sea_of_realms' && map.id !== 'imperial_pass') {
+      } else if (m.tier === 'boss' && ratio > 22 && map.id !== 'sea_of_realms' && map.id !== 'imperial_pass') {
         status = 'cliff';
         note = '区域首领跨度偏大（需确保可先刷普通/精英养成）';
       } else if (m.tier === 'boss' && (map.id === 'sea_of_realms' || map.id === 'imperial_pass')) {

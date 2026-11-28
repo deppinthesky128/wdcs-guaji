@@ -6,7 +6,12 @@ import { tickExplorationTimers } from './explorationSystem';
 import { addItemToInventory, getItemCount, removeItemFromInventory } from './inventorySystem';
 import { isModEnabled } from './modSystem';
 import { appendLog, checkAndGrantAchievements, notifyQuestEvent } from './questSystem';
-import { addMasteryXp, addSkillXp, getMasteryBonuses } from './skillSystem';
+import {
+  addMasteryXp,
+  addSkillXp,
+  getImmortalBranchXpPerSec,
+  getMasteryBonuses,
+} from './skillSystem';
 import { computeDerivedStats } from './statsSystem';
 
 export interface TickEvents {
@@ -99,6 +104,24 @@ export function startCultivatingActivity(state: GameState): void {
   );
 }
 
+export function startImmortalBranchTraining(
+  state: GameState,
+  mode: 'qiBreathingTrain' | 'fiveElementsTrain'
+): { ok: boolean; reason?: string } {
+  if (state.stage !== 'immortal') {
+    return { ok: false, reason: '需先破武入道踏入修仙阶段，方可挂机修炼仙道秘法。' };
+  }
+  state.activity = { type: 'cultivating', mode };
+  const label = mode === 'qiBreathingTrain' ? '灵气吐纳' : '五行修炼';
+  appendLog(
+    state,
+    'realm',
+    `进入仙道专修闭关：【${label}】（1×速从 Lv.1 沉淀至 Lv.99 满级需耗时约 240 小时）。`,
+    'jade'
+  );
+  return { ok: true };
+}
+
 export function stopActivity(state: GameState): void {
   state.activity = { type: 'idle' };
   state.combat.activeMonsterId = null;
@@ -182,6 +205,28 @@ export function tickGame(
   }
 
   if (state.activity.type === 'cultivating') {
+    if (state.activity.mode === 'qiBreathingTrain' || state.activity.mode === 'fiveElementsTrain') {
+      const targetSkill = state.activity.mode === 'qiBreathingTrain' ? 'qiBreathing' : 'fiveElements';
+      state.cultivationXp += stats.cultivationRate * 0.65 * dt;
+      // Exact 240h Lv.1 -> Lv.99 rate at 1x speed (not inflated by skillXpMult)
+      const branchXp = getImmortalBranchXpPerSec() * dt;
+      const skRes = addSkillXp(state.skills[targetSkill], branchXp);
+      state.skills[targetSkill] = skRes.next;
+      if (skRes.levelsGained > 0) {
+        appendLog(
+          state,
+          'skill',
+          `仙道专修精进！【${SKILLS[targetSkill].name}】提升至 Lv.${skRes.next.level}！`,
+          'gold'
+        );
+      }
+      state.spiritRoot.spiritQi = Math.min(
+        state.spiritRoot.maxSpiritQi,
+        state.spiritRoot.spiritQi + 10 * dt
+      );
+      return events;
+    }
+
     const rate = stats.cultivationRate * 1.35;
     state.cultivationXp += rate * dt;
 

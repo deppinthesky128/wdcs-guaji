@@ -23,17 +23,20 @@ import {
   attemptRealmBreakthrough,
   checkBreakthroughRequirements,
   getAttributeAllocateIncrements,
+  getTechniqueUpgradeCost,
   MAX_SINGLE_BASE_ATTRIBUTE,
   MAX_UNSPENT_ATTR_POINTS,
   resolveItemAcquisition,
   sanitizePlayerAttributes,
+  useConsumableItem,
 } from './systems/realmSystem';
-import { startCombatActivity } from './systems/combatSystem';
+import { checkBossAvailability, startCombatActivity } from './systems/combatSystem';
 import {
   advanceGame,
   startCraftingActivity,
   startCultivatingActivity,
   startGatheringActivity,
+  startImmortalBranchTraining,
   tickGame,
 } from './systems/engine';
 import { calculateAndApplyOfflineProgress, MAX_OFFLINE_SECONDS } from './systems/offlineSystem';
@@ -51,14 +54,22 @@ import { HISTORICAL_CLUES, WORLD_ERAS } from './data/worldLore';
 import { formatCompactCn } from './format';
 import {
   claimCharacterInheritance,
+  claimCharacterVisitQuest,
   completeCharacterProjection,
   getMapAppearingCharacters,
   interactWithCharacter,
+  recordCharacterSideQuestKill,
+  startCharacterVisitQuest,
   syncAllWorldLore,
   toggleModPack,
 } from './systems/characterAppearanceSystem';
 import { getVisibleCodexCharacters } from './systems/characterRevealSystem';
-import { discoverHistoricalClue, getMapClues } from './systems/historicalClueSystem';
+import {
+  acceptHistoricalClue,
+  discoverHistoricalClue,
+  getMapClues,
+  investigateAcceptedClueOnMap,
+} from './systems/historicalClueSystem';
 import {
   getDisplayItem,
   getDisplayMap,
@@ -97,8 +108,33 @@ import {
   auditExplorationGraph,
   auditMaterialSupplyChain,
   getDropPityKey,
+  getEffectiveDropChance,
   rollDropWithPity,
 } from './systems/pityAndSupplySystem';
+import {
+  COPPER_COFFIN_RESPAWN_SEC,
+  ENDGAME_BOSS_RESPAWN_SEC,
+  ENDGAME_MAPS,
+  ENDGAME_MONSTERS,
+  ENDGAME_TIER_BOSS_IDS,
+} from './data/endgameBossData';
+import { TAHUA_CHAIN_IDS, TALENT_LIST, TALENT_TIER_ORDER, TALENTS } from './data/talentsData';
+import { TECHNIQUES } from './data/techniques';
+import {
+  canUnlockTalent,
+  comprehendTalent,
+  countOwnedTalentsByTier,
+  getTalentStatBonuses,
+  getVisibleTalents,
+  grantTalentFromDrop,
+  toggleTalentActive,
+  unlockTalent,
+} from './systems/talentsSystem';
+import {
+  getImmortalBranchXpPerSec,
+  getTotalSkillXpToMax,
+  IMMORTAL_BRANCH_TRAIN_SECONDS,
+} from './systems/skillSystem';
 import {
   cloneStateForSandbox,
   redeemCdkCode,
@@ -1832,6 +1868,366 @@ test('Stage 6 Offline Boundary, Long-Term Idle Simulator (5 Archetypes x 8h/24h/
   assert.ok(migrated.tenFiends && migrated.tenFiends.entries.kunpeng);
   assert.ok(migrated.combatBuild && migrated.combatBuild.activeStyleId === 'sword');
 });
+
+test('Stage 7 Interactive Exploration: npc_gw_herb_elder hand-in, Historical Clue accept -> on-map fortune, Legend Character visit -> kill quest -> claim', () => {
+  const state = createInitialGameState('大荒探秘侠', 1000);
+  toggleModPack(state, 'perfect_zhetian', true);
+  state.stage = 'immortal';
+  state.spiritRoot.awakened = true;
+  state.realmIndex = 19; // 炼虚期
+  state.lore.plotFlags.push('flag_v1_stone_village_core', 'flag_v1_great_wilderness_core');
+  syncAllWorldLore(state);
+  syncUnlockedMaps(state);
+
+  // 1. npc_gw_herb_elder exists on great_wilderness and completes node_gw_side_herb_valley
+  state.currentMapId = 'great_wilderness';
+  state.exploration!.completedNodes.push('node_gw_enter_trail');
+  const herbActions = getNpcExplorationActions(state, 'npc_gw_herb_elder');
+  assert.ok(herbActions.some((n) => n.nodeId === 'node_gw_side_herb_valley'));
+  addItemToInventory(state, 'herb_baiduan_elixir', 3);
+  const handinRes = interactNpcForExploration(
+    state,
+    'npc_gw_herb_elder',
+    'node_gw_side_herb_valley',
+    'handin_items'
+  );
+  assert.equal(handinRes.ok, true, handinRes.message);
+  assert.ok(state.exploration!.completedNodes.includes('node_gw_side_herb_valley'));
+
+  // 2. Historical Clue: accept -> wrong map rejected -> correct map investigates & grants random fortune
+  state.lore.discoveredClues.push('clue_stone_village_willow', 'clue_baiduan_ten_vicious');
+  state.lore.plotFlags.push('flag_v1_baiduan_cleared');
+  if (!state.lore.unlockedEras.includes('luan_gu_three_thousand')) {
+    state.lore.unlockedEras.push('luan_gu_three_thousand');
+  }
+  syncAllWorldLore(state);
+  if (!state.unlockedMaps.includes('three_thousand_provinces')) {
+    state.unlockedMaps.push('three_thousand_provinces');
+  }
+  const clue = HISTORICAL_CLUES.find((c) => c.id === 'clue_xiangu_war_stele')!;
+  assert.ok(clue);
+  const acceptRes = acceptHistoricalClue(state, clue.id);
+  assert.equal(acceptRes.ok, true, acceptRes.reason ?? acceptRes.message);
+  assert.ok(state.lore.acceptedClues?.includes(clue.id));
+
+  state.currentMapId = 'novice_village';
+  const wrongMapRes = investigateAcceptedClueOnMap(state, clue.id, () => 0.1);
+  assert.equal(wrongMapRes.ok, false, 'Clue must require visiting its target map');
+
+  state.currentMapId = clue.mapId;
+  const beforeStr = state.baseAttributes.strength;
+  const rightMapRes = investigateAcceptedClueOnMap(state, clue.id, () => 0.1);
+  assert.equal(rightMapRes.ok, true, rightMapRes.reason ?? rightMapRes.fortune?.label);
+  assert.ok(rightMapRes.fortune, 'On-map clue investigation must grant a random fortune');
+  assert.ok(state.lore.discoveredClues.includes(clue.id));
+  assert.ok(state.baseAttributes.strength >= beforeStr);
+
+  // 3. Legend Character on-map visit -> generated kill side quest -> kill tracking -> claim reward
+  state.lore.discoveredClues.push('clue_baiduan_ten_vicious');
+  syncAllWorldLore(state);
+  state.currentMapId = 'novice_village';
+  const wrongCharVisit = startCharacterVisitQuest(state, 'char_huo_linger');
+  assert.equal(wrongCharVisit.ok, false, 'Visiting character must require standing on their map');
+
+  state.currentMapId = 'great_wilderness';
+  const startQuestRes = startCharacterVisitQuest(state, 'char_huo_linger');
+  assert.equal(startQuestRes.ok, true, startQuestRes.message);
+  assert.ok(startQuestRes.quest);
+  const sq = startQuestRes.quest!;
+  assert.equal(sq.status, 'active');
+  assert.ok(sq.requiredKills >= 5);
+
+  // Claiming before kills complete must fail
+  assert.equal(claimCharacterVisitQuest(state, 'char_huo_linger').ok, false);
+
+  // Simulate killing required monsters
+  for (let i = 0; i < sq.requiredKills; i += 1) {
+    recordCharacterSideQuestKill(state, sq.targetMonsterId, sq.targetMapId);
+  }
+  assert.equal(state.lore.characterSideQuests?.['char_huo_linger']?.status, 'completed');
+
+  const xpBefore = state.cultivationXp;
+  const claimRes = claimCharacterVisitQuest(state, 'char_huo_linger');
+  assert.equal(claimRes.ok, true, claimRes.message);
+  assert.equal(state.lore.characterSideQuests?.['char_huo_linger']?.status, 'claimed');
+  assert.ok(state.cultivationXp > xpBefore);
+});
+
+test('Stage 7 Talents (天赋神通) 9 Tiers R->UEX, 13-Step 他化自在 Evolution (+1000% Unique), Vanilla Isolation & Mod Hot-Toggle', () => {
+  const state = createInitialGameState('荒天帝传人', 1000);
+
+  // All 9 tiers exist in catalog
+  for (const tier of TALENT_TIER_ORDER) {
+    assert.ok(
+      TALENT_LIST.some((t) => t.tier === tier),
+      `Missing talent tier ${tier}`
+    );
+  }
+
+  // Vanilla (Mod OFF) hides Mod talents cleanly & still provides >=10 EX+++ and >=1 UEX
+  const vanillaTalents = getVisibleTalents(state);
+  assert.equal(vanillaTalents.some((t) => t.modId === 'perfect_zhetian'), false);
+  assert.ok(vanillaTalents.filter((t) => t.tier === 'EX+++').length >= 10);
+  assert.ok(vanillaTalents.filter((t) => t.tier === 'UEX').length >= 1);
+
+  // Enable Mod and walk all 13 steps of 他化自在 chain
+  toggleModPack(state, 'perfect_zhetian', true);
+  assert.equal(TAHUA_CHAIN_IDS.length, 13, '他化自在 chain must have 13 steps');
+  state.stage = 'immortal';
+  state.spiritRoot.awakened = true;
+  state.realmIndex = 29;
+  state.cultivationXp = 1e24;
+
+  const baseStatsBefore = computeDerivedStats(state);
+
+  for (let i = 0; i < TAHUA_CHAIN_IDS.length; i += 1) {
+    const id = TAHUA_CHAIN_IDS[i];
+    const check = canUnlockTalent(state, id);
+    assert.equal(check.canUnlock, true, `Step #${i + 1} (${id}) should unlock: ${check.reasons.join('; ')}`);
+    const res = unlockTalent(state, id);
+    assert.equal(res.ok, true, res.message);
+    // Comprehend to 100% so next step can unlock
+    while ((state.talents.entries[id]?.comprehension ?? 0) < 100) {
+      const compRes = comprehendTalent(state, id, 25);
+      assert.equal(compRes.ok, true, compRes.message);
+    }
+  }
+
+  const finalId = TAHUA_CHAIN_IDS[TAHUA_CHAIN_IDS.length - 1];
+  const finalDef = TALENTS[finalId];
+  assert.equal(finalDef.tier, 'UEX');
+  assert.equal(finalDef.unique, true);
+  assert.equal(finalDef.bonuses.atkPct, 10);
+  assert.equal(finalDef.bonuses.maxHpPct, 10);
+  assert.equal(finalDef.bonuses.defPct, 10);
+  assert.equal(finalDef.bonuses.maxQiPct, 10);
+  assert.equal(finalDef.bonuses.hitRatePct, 10);
+  assert.equal(finalDef.bonuses.critDmgPct, 10);
+  assert.equal(finalDef.bonuses.skillXpMultPct, 10);
+  assert.equal(finalDef.bonuses.cultivationRatePct, 10);
+  assert.equal(finalDef.bonuses.spiritSensePct, 10);
+
+  // Cannot duplicate unique UEX talent via unlock or drop
+  assert.equal(unlockTalent(state, finalId).ok, false);
+  assert.equal(grantTalentFromDrop(state, finalId).granted, false);
+
+  // Bonuses apply massively to derived stats
+  const agg = getTalentStatBonuses(state);
+  assert.ok(agg.atkPct >= 10);
+  assert.ok(agg.maxHpPct >= 10);
+  const boostedStats = computeDerivedStats(state);
+  assert.ok(boostedStats.atk > baseStatsBefore.atk * 10);
+  assert.ok(boostedStats.maxHp > baseStatsBefore.maxHp * 10);
+
+  // Toggle active off/on works
+  const offRes = toggleTalentActive(state, finalId);
+  assert.equal(offRes.ok, true);
+  assert.equal(offRes.active, false);
+  toggleTalentActive(state, finalId);
+
+  // Mod hot-toggle OFF suspends Mod talent bonuses cleanly & ON restores losslessly
+  toggleModPack(state, 'perfect_zhetian', false);
+  const vanillaAgg = getTalentStatBonuses(state);
+  assert.equal(vanillaAgg.atkPct, 0);
+  toggleModPack(state, 'perfect_zhetian', true);
+  assert.equal(state.talents.entries[finalId]?.unlocked, true);
+  assert.ok(getTalentStatBonuses(state).atkPct >= 10);
+});
+
+test('Stage 7 Endgame 6 Boss Maps (60 Sequential + 12 Mod Special Bosses), Respawns, Hidden Stats, 20x/50x Drop Reduction & Beyond-Dao +1% Batch Pills', () => {
+  const state = createInitialGameState('祭道试炼者', 1000);
+  toggleModPack(state, 'perfect_zhetian', true);
+  state.stage = 'immortal';
+  state.spiritRoot.awakened = true;
+  state.realmIndex = 29; // 仙帝
+  syncAllWorldLore(state);
+  syncUnlockedMaps(state);
+
+  // 1. 6 Endgame Boss-only maps + 60 sequential bosses + 12 Mod special bosses
+  assert.equal(Object.keys(ENDGAME_MAPS).length, 6);
+  const seqCount =
+    ENDGAME_TIER_BOSS_IDS.xianzun.length +
+    ENDGAME_TIER_BOSS_IDS.xianwang.length +
+    ENDGAME_TIER_BOSS_IDS.quasidi.length +
+    ENDGAME_TIER_BOSS_IDS.xiandi.length +
+    ENDGAME_TIER_BOSS_IDS.jidao.length +
+    ENDGAME_TIER_BOSS_IDS.beyond_jidao.length;
+  assert.equal(seqCount, 60);
+  const modSpecials = Object.values(ENDGAME_MONSTERS).filter((m) => m.modId === 'perfect_zhetian');
+  assert.equal(modSpecials.length, 12);
+
+  // 2. Sequential lock & respawn timers (60m = 3600s, Copper Coffin Lord = 360m = 21600s)
+  const firstXz = ENDGAME_TIER_BOSS_IDS.xianzun[0];
+  const secondXz = ENDGAME_TIER_BOSS_IDS.xianzun[1];
+  assert.equal(MONSTERS[firstXz].respawnSec, ENDGAME_BOSS_RESPAWN_SEC);
+  assert.equal(MONSTERS['special_boss_copper_coffin_lord'].respawnSec, COPPER_COFFIN_RESPAWN_SEC);
+
+  assert.equal(checkBossAvailability(state, MONSTERS[firstXz]).available, true);
+  assert.equal(checkBossAvailability(state, MONSTERS[secondXz]).available, false, 'Boss #2 must lock behind Boss #1');
+
+  state.defeatedBosses.push(firstXz);
+  assert.equal(checkBossAvailability(state, MONSTERS[secondXz]).available, true);
+
+  // Active respawn cooldown blocks re-engagement
+  state.bossRespawns[firstXz] = Date.now() + 3600 * 1000;
+  const cdCheck = checkBossAvailability(state, MONSTERS[firstXz]);
+  assert.equal(cdCheck.available, false);
+  assert.ok((cdCheck.respawnRemainingSec ?? 0) > 3500);
+
+  // 3. Regular monster rebalance & hidden combat stats
+  assert.equal(MONSTERS['wild_rabbit'].hp, 55, 'Starter wild_rabbit must stay gentle');
+  assert.equal(MONSTERS['bandit_chief'].respawnSec, 600);
+  assert.ok((MONSTERS[firstXz].ignoreDefRate ?? 0) > 0);
+  assert.ok((MONSTERS[firstXz].ignoreDodgeRate ?? 0) > 0);
+  assert.ok((MONSTERS[firstXz].critDmgReduction ?? 0) > 0);
+
+  // 4. Drop rate reduction (20x normal, 50x rare/equipment/boss)
+  const normalDrop = getEffectiveDropChance({ itemId: 'ore_copper', chance: 0.4, minQty: 1, maxQty: 1 }, ITEMS['ore_copper']);
+  assert.ok(Math.abs(normalDrop - 0.4 / 20) < 1e-9);
+  const rareDrop = getEffectiveDropChance(
+    { itemId: 'eq_mod_three_era_copper_coffin', chance: 0.05, minQty: 1, maxQty: 1, noPity: true },
+    ITEMS['eq_mod_three_era_copper_coffin']
+  );
+  assert.ok(Math.abs(rareDrop - 0.05 / 50) < 1e-9);
+
+  // 5. 7 Beyond-Dao permanent +1% cap-ignoring pills + batch usage (x10 / all remaining)
+  const beforeStats = computeDerivedStats(state);
+  addItemToInventory(state, 'pill_beyond_atk', 15);
+  const stack = state.inventory.find((i) => i.itemId === 'pill_beyond_atk')!;
+  const batchRes = useConsumableItem(state, stack.uid, 10);
+  assert.equal(batchRes.ok, true, batchRes.message);
+  assert.ok(batchRes.message.includes('10'));
+  assert.equal(getItemCount(state, 'pill_beyond_atk'), 5);
+  assert.ok(Math.abs((state.beyondDaoBonuses?.atkPct ?? 0) - 0.1) < 1e-9);
+
+  const restRes = useConsumableItem(state, stack.uid, 999);
+  assert.equal(restRes.ok, true, restRes.message);
+  assert.ok(restRes.message.includes('5'));
+  assert.equal(getItemCount(state, 'pill_beyond_atk'), 0);
+  assert.ok(Math.abs((state.beyondDaoBonuses?.atkPct ?? 0) - 0.15) < 1e-9);
+
+  const afterStats = computeDerivedStats(state);
+  assert.ok(afterStats.atk >= Math.floor(beforeStats.atk * 1.14));
+});
+
+test('Stage 7 Technique 100-Level Escalation, Exact 240h Qi/Five-Elements Training, Gathering-Woven Realms & Immortal Emperor Full Gates', () => {
+  const state = createInitialGameState('登仙问道者', 1000);
+
+  // 1. All techniques maxLevel === 100 and Lv.50/60/70/80/90 cost multipliers scale sharply
+  for (const tech of Object.values(TECHNIQUES)) {
+    assert.equal(tech.maxLevel, 100, `Technique ${tech.id} must have maxLevel 100`);
+  }
+  const c49 = getTechniqueUpgradeCost(49);
+  const c50 = getTechniqueUpgradeCost(50);
+  const c60 = getTechniqueUpgradeCost(60);
+  const c70 = getTechniqueUpgradeCost(70);
+  const c80 = getTechniqueUpgradeCost(80);
+  const c90 = getTechniqueUpgradeCost(90);
+  assert.ok(c50 >= c49 * 15, 'Lv.50 should jump by 20x tier multiplier');
+  assert.ok(c60 > c50 * 2);
+  assert.ok(c70 > c60 * 2);
+  assert.ok(c80 > c70 * 2);
+  assert.ok(c90 > c80 * 2);
+
+  // 2. Exact 240-hour (864,000s) Lv.1 -> Lv.99 calibration for qiBreathing & fiveElements
+  assert.equal(IMMORTAL_BRANCH_TRAIN_SECONDS, 240 * 3600);
+  const totalXpTo99 = getTotalSkillXpToMax();
+  const ratePerSec = getImmortalBranchXpPerSec();
+  assert.ok(Math.abs(ratePerSec * IMMORTAL_BRANCH_TRAIN_SECONDS - totalXpTo99) < 1e-6);
+
+  state.stage = 'immortal';
+  state.spiritRoot.awakened = true;
+  state.realmIndex = 13;
+  // Reset qiBreathing to Lv.1 0 XP and verify online + offline reach exact 240h pace
+  state.skills.qiBreathing = { level: 1, xp: 0 };
+  startImmortalBranchTraining(state, 'qiBreathingTrain');
+  assert.equal(state.activity.type, 'cultivating');
+  assert.equal(state.activity.mode, 'qiBreathingTrain');
+
+  // 10 offline chunks of 24h (= 240h total) should reach Lv.99 cleanly at 1x speed
+  for (let d = 0; d < 10; d += 1) {
+    calculateAndApplyOfflineProgress(state, 86400, fixedRng);
+  }
+  assert.equal(state.skills.qiBreathing.level, 99, '10 x 24h = 240h offline must hit Lv.99');
+
+  // 3. Gathering woven across realms (requiredSkills up to Lv.98) & exclusive materials up to 99,999
+  const hasHighGatheringReq = REALMS.some(
+    (r) => (r.breakthroughReq.requiredSkills?.mining ?? 0) >= 90
+  );
+  assert.equal(hasHighGatheringReq, true, 'High realms must require progressive gathering skills');
+
+  const emperorRealm = REALMS[29];
+  assert.equal(emperorRealm.fullName, '仙帝');
+  const emperorPillRecipe = CRAFTING_RECIPES.find((r) => r.outputItemId === 'pill_immortal_emperor')!;
+  assert.ok(emperorPillRecipe, 'Immortal Emperor breakthrough pill recipe must exist');
+  assert.ok(
+    emperorPillRecipe.ingredients.some((it) => it.count >= 99999),
+    'Immortal Emperor breakthrough pill recipe must require 99,999 exclusive endgame material'
+  );
+
+  // 4. Immortal Emperor (realmIndex 28 -> 29) full gates block until ALL requirements met
+  state.realmIndex = 28; // 准仙帝
+  state.cultivationXp = emperorRealm.breakthroughReq.cultivationXp * 2;
+  state.baseAttributes = {
+    strength: 2e7,
+    agility: 2e7,
+    constitution: 2e7,
+    boneRoot: 2e7,
+    comprehension: 2e7,
+  };
+  for (const reqItem of emperorRealm.breakthroughReq.requiredItems ?? []) {
+    addItemToInventory(state, reqItem.itemId, reqItem.count);
+  }
+  if (emperorRealm.breakthroughReq.trialBossId) {
+    state.defeatedBosses.push(emperorRealm.breakthroughReq.trialBossId);
+  }
+
+  // Should fail before skills Lv.99, talents, and 99,999 boss kills
+  const blockedCheck = checkBreakthroughRequirements(state);
+  assert.equal(blockedCheck.canBreakthrough, false);
+  assert.ok(blockedCheck.checks.some((c) => !c.met && c.label.includes('EX+++')));
+  assert.ok(blockedCheck.checks.some((c) => !c.met && c.label.includes('UEX')));
+  assert.ok(blockedCheck.checks.some((c) => !c.met && c.label.includes('仙尊')));
+
+  // Satisfy all 15 skills Lv.99
+  for (const skId of Object.keys(state.skills)) {
+    state.skills[skId as keyof typeof state.skills].level = 99;
+  }
+  // Satisfy >=10 EX+++ and >=1 UEX (using vanilla talents — Mod stays OFF!)
+  const vanillaEx3 = TALENT_LIST.filter((t) => !t.modId && t.tier === 'EX+++').slice(0, 10);
+  for (const t of vanillaEx3) {
+    unlockTalent(state, t.id);
+    state.talents.entries[t.id].comprehension = 100;
+  }
+  const vanillaUex = TALENT_LIST.find((t) => !t.modId && t.tier === 'UEX')!;
+  unlockTalent(state, vanillaUex.id);
+  assert.equal(countOwnedTalentsByTier(state, 'EX+++'), 10);
+  assert.equal(countOwnedTalentsByTier(state, 'UEX'), 1);
+
+  // Satisfy 99,999 boss kills per tier
+  state.bossCategoryKills = {
+    xianzun: 99999,
+    xianwang: 99999,
+    quasidi: 99999,
+    xiandi: 0,
+    jidao: 0,
+    beyond_jidao: 0,
+  };
+
+  const readyCheck = checkBreakthroughRequirements(state);
+  assert.equal(
+    readyCheck.canBreakthrough,
+    true,
+    `Immortal Emperor should now be ready, unmet: ${readyCheck.checks
+      .filter((c) => !c.met)
+      .map((c) => `${c.label}:${c.detail}`)
+      .join(', ')}`
+  );
+  const btRes = attemptRealmBreakthrough(state);
+  assert.equal(btRes.ok, true, btRes.reason);
+  assert.equal(state.realmIndex, 29);
+});
+
 
 
 

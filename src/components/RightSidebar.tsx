@@ -66,10 +66,18 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
       activityProgressPct = Math.min(100, (activity.progressSec / dur) * 100);
     }
   } else if (activity.type === 'cultivating') {
-    activityTitle = state.stage === 'immortal' ? '灵气吐纳闭关' : '内功打坐修炼';
-    activityDetail = `修为增速 +${formatCompactCn(stats.cultivationRate * 1.35 * currentSpeed)} / 秒${
-      currentSpeed > 1 ? `（${currentSpeed}X）` : ''
-    }`;
+    if (activity.mode === 'qiBreathingTrain') {
+      activityTitle = '仙道专修 · 灵气吐纳';
+      activityDetail = `Lv.${state.skills.qiBreathing?.level ?? 1}/99 · 240h满级沉淀`;
+    } else if (activity.mode === 'fiveElementsTrain') {
+      activityTitle = '仙道专修 · 五行修炼';
+      activityDetail = `Lv.${state.skills.fiveElements?.level ?? 1}/99 · 240h满级沉淀`;
+    } else {
+      activityTitle = state.stage === 'immortal' ? '灵气吐纳闭关' : '内功打坐修炼';
+      activityDetail = `修为增速 +${formatCompactCn(stats.cultivationRate * 1.35 * currentSpeed)} / 秒${
+        currentSpeed > 1 ? `（${currentSpeed}X）` : ''
+      }`;
+    }
   }
 
   return (

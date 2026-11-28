@@ -4,7 +4,7 @@ import { ELEMENT_LABELS, getRealmByIndex, REALMS, ROOT_QUALITY_META } from '../d
 import { CRAFTING_RECIPES, GATHERING_ACTIONS, SKILLS } from '../data/skills';
 import { SECTS, TECHNIQUES } from '../data/techniques';
 import { formatCompactCn } from '../format';
-import { BaseAttributes, ElementType, GameState, SkillId } from '../types';
+import { BaseAttributes, BossCategory, ElementType, GameState, SkillId } from '../types';
 import { syncAllWorldLore } from './characterAppearanceSystem';
 import { ensureCombatBuildState } from './combatBuildSystem';
 import { rollSpiritRoots, upgradeSpiritRootQuality } from './elementSystem';
@@ -31,6 +31,48 @@ import {
   sanitizePlayerAttributes,
   VALID_BASE_ATTRIBUTES,
 } from './statsSystem';
+import { countOwnedTalentsByTier } from './talentsSystem';
+
+const BOSS_CATEGORY_LABELS: Record<BossCategory, string> = {
+  xianzun: '仙尊级首领',
+  xianwang: '仙王级首领',
+  quasidi: '准仙帝级首领',
+  xiandi: '仙帝级首领',
+  jidao: '祭道境首领',
+  beyond_jidao: '祭道之上首领',
+};
+
+const ALL_GATHERING_SKILLS: SkillId[] = [
+  'mining',
+  'woodcutting',
+  'herbalism',
+  'hunting',
+  'fishing',
+];
+
+const ALL_COMBAT_AND_IMMORTAL_SKILLS: SkillId[] = [
+  'swordsmanship',
+  'fistcraft',
+  'bladecraft',
+  'footwork',
+  'internalQi',
+  'defense',
+  'qiBreathing',
+  'fiveElements',
+  'pillRefining',
+  'artifactForging',
+];
+
+export function getTechniqueUpgradeCost(level: number): number {
+  const base = Math.floor(60 * Math.pow(level, 1.55));
+  let mult = 1;
+  if (level >= 90) mult = 320;
+  else if (level >= 80) mult = 160;
+  else if (level >= 70) mult = 80;
+  else if (level >= 60) mult = 40;
+  else if (level >= 50) mult = 20;
+  return Math.floor(base * mult);
+}
 
 export {
   getAttributeAllocateIncrements,
@@ -233,6 +275,85 @@ export function checkBreakthroughRequirements(state: GameState): BreakthroughChe
     if (!bossMet) reasons.push(`需先击败试炼首领「${req.trialBossName ?? req.trialBossId}」`);
   }
 
+  if (req.requiredSkills) {
+    for (const [skId, reqLvl] of Object.entries(req.requiredSkills) as [SkillId, number][]) {
+      if (!reqLvl) continue;
+      const curLvl = state.skills[skId]?.level ?? 1;
+      const skMet = curLvl >= reqLvl;
+      const skName = SKILLS[skId]?.name ?? skId;
+      checks.push({
+        label: `生活/技艺：${skName}`,
+        met: skMet,
+        detail: `Lv.${curLvl} / Lv.${reqLvl}`,
+      });
+      if (!skMet) reasons.push(`【${skName}】需达到 Lv.${reqLvl}`);
+    }
+  }
+
+  if (req.requireAllGatheringMax) {
+    const maxed = ALL_GATHERING_SKILLS.filter((id) => (state.skills[id]?.level ?? 1) >= 99).length;
+    const met = maxed === ALL_GATHERING_SKILLS.length;
+    checks.push({
+      label: '五大采集技能满级',
+      met,
+      detail: `${maxed} / ${ALL_GATHERING_SKILLS.length} 项达 Lv.99`,
+    });
+    if (!met) reasons.push('需将采矿、伐木、采药、狩猎、垂钓全部修炼至 Lv.99');
+  }
+
+  if (req.requireAllCombatAndImmortalSkillsMax) {
+    const maxed = ALL_COMBAT_AND_IMMORTAL_SKILLS.filter(
+      (id) => (state.skills[id]?.level ?? 1) >= 99
+    ).length;
+    const met = maxed === ALL_COMBAT_AND_IMMORTAL_SKILLS.length;
+    checks.push({
+      label: '战斗与仙道技能全满级',
+      met,
+      detail: `${maxed} / ${ALL_COMBAT_AND_IMMORTAL_SKILLS.length} 项达 Lv.99`,
+    });
+    if (!met) reasons.push('需将全部战斗技能与仙道技能修炼至 Lv.99');
+  }
+
+  if (req.minEx3Talents) {
+    const owned = countOwnedTalentsByTier(state, 'EX+++');
+    const met = owned >= req.minEx3Talents;
+    checks.push({
+      label: '天赋神通：EX+++ 级',
+      met,
+      detail: `${owned} / ${req.minEx3Talents} 门`,
+    });
+    if (!met) reasons.push(`需至少领悟 ${req.minEx3Talents} 门 EX+++ 级天赋神通`);
+  }
+
+  if (req.minUexTalents) {
+    const owned = countOwnedTalentsByTier(state, 'UEX');
+    const met = owned >= req.minUexTalents;
+    checks.push({
+      label: '天赋神通：UEX 绝世级',
+      met,
+      detail: `${owned} / ${req.minUexTalents} 门`,
+    });
+    if (!met) reasons.push(`需至少领悟 ${req.minUexTalents} 门 UEX 级无上神通`);
+  }
+
+  if (req.requiredBossCategoryKills) {
+    for (const [cat, reqCnt] of Object.entries(req.requiredBossCategoryKills) as [
+      BossCategory,
+      number,
+    ][]) {
+      if (!reqCnt) continue;
+      const cur = state.bossCategoryKills?.[cat] ?? 0;
+      const met = cur >= reqCnt;
+      const label = BOSS_CATEGORY_LABELS[cat] ?? cat;
+      checks.push({
+        label: `诛灭${label}`,
+        met,
+        detail: `${formatCompactCn(cur)} / ${formatCompactCn(reqCnt)}`,
+      });
+      if (!met) reasons.push(`需累计击败 ${formatCompactCn(reqCnt)} 次${label}`);
+    }
+  }
+
   return {
     canBreakthrough: reasons.length === 0,
     isMaxRealm: false,
@@ -400,7 +521,8 @@ export function allocateAttributePoint(
 
 export function useConsumableItem(
   state: GameState,
-  uid: string
+  uid: string,
+  qty = 1
 ): { ok: boolean; message: string } {
   const entry = state.inventory.find((i) => i.uid === uid);
   if (!entry) return { ok: false, message: '未找到该物品。' };
@@ -440,34 +562,70 @@ export function useConsumableItem(
     return { ok: true, message: `习得【${techName}】！` };
   }
 
-  let msgParts: string[] = [];
+  const safeQty = Math.max(
+    1,
+    Math.min(entry.quantity, Math.floor(Number.isFinite(qty) ? qty : 1))
+  );
+
+  const msgParts: string[] = [];
+  if (eff.beyondDaoBonus) {
+    if (!state.beyondDaoBonuses) {
+      state.beyondDaoBonuses = {
+        atkPct: 0,
+        defPct: 0,
+        maxHpPct: 0,
+        maxQiPct: 0,
+        critDmgPct: 0,
+        hitRatePct: 0,
+        dodgeRatePct: 0,
+      };
+    }
+    const bonusLabels: Record<NonNullable<typeof eff.beyondDaoBonus>, string> = {
+      atkPct: '永久攻击力',
+      defPct: '永久防御力',
+      maxHpPct: '永久气血上限',
+      maxQiPct: '永久灵力上限',
+      critDmgPct: '永久暴击伤害',
+      hitRatePct: '永久命中率',
+      dodgeRatePct: '永久闪避率',
+    };
+    state.beyondDaoBonuses[eff.beyondDaoBonus] = Number(
+      ((state.beyondDaoBonuses[eff.beyondDaoBonus] ?? 0) + 0.01 * safeQty).toFixed(4)
+    );
+    msgParts.push(`【祭道之上·无视上限】${bonusLabels[eff.beyondDaoBonus]} +${safeQty}%`);
+  }
   if (eff.healHp) {
-    state.currentHp = Math.min(stats.maxHp, state.currentHp + eff.healHp);
-    msgParts.push(`气血 +${eff.healHp}`);
+    const totalHealHp = eff.healHp * safeQty;
+    state.currentHp = Math.min(stats.maxHp, state.currentHp + totalHealHp);
+    msgParts.push(`气血 +${formatCompactCn(totalHealHp)}`);
   }
   if (eff.healQi) {
-    state.currentQi = Math.min(stats.maxQi, state.currentQi + eff.healQi);
-    msgParts.push(`内力 +${eff.healQi}`);
+    const totalHealQi = eff.healQi * safeQty;
+    state.currentQi = Math.min(stats.maxQi, state.currentQi + totalHealQi);
+    msgParts.push(`内力 +${formatCompactCn(totalHealQi)}`);
   }
   if (eff.cultivationXp) {
-    state.cultivationXp += eff.cultivationXp;
-    msgParts.push(`修为 +${eff.cultivationXp}`);
+    const totalCult = eff.cultivationXp * safeQty;
+    state.cultivationXp += totalCult;
+    msgParts.push(`修为 +${formatCompactCn(totalCult)}`);
   }
   if (eff.spiritStones) {
-    state.spiritRoot.spiritStones += eff.spiritStones;
-    msgParts.push(`灵石 +${eff.spiritStones}`);
+    const totalStones = eff.spiritStones * safeQty;
+    state.spiritRoot.spiritStones += totalStones;
+    msgParts.push(`灵石 +${formatCompactCn(totalStones)}`);
   }
   if (eff.combatBuff) {
     const cb = ensureCombatBuildState(state);
     const b = eff.combatBuff;
+    const addedSec = b.durationSec * safeQty;
     const existing = cb.activeBuffs.find((x) => x.id === b.id);
     if (existing) {
-      existing.remainingSec = b.durationSec;
+      existing.remainingSec += addedSec;
     } else {
       cb.activeBuffs.push({
         id: b.id,
         name: b.name,
-        remainingSec: b.durationSec,
+        remainingSec: addedSec,
         atkPct: b.atkPct,
         defPct: b.defPct,
         critRate: b.critRate,
@@ -475,12 +633,18 @@ export function useConsumableItem(
         elementDmgPct: b.elementDmgPct,
       });
     }
-    msgParts.push(`战斗增益【${b.name}】(${b.durationSec}秒)`);
+    msgParts.push(`战斗增益【${b.name}】(+${addedSec}秒)`);
   }
 
-  removeItemFromInventory(state, def.id, 1);
-  const summary = `使用【${def.name}】：${msgParts.join('，')}`;
-  appendLog(state, 'system', summary, 'jade');
+  removeItemFromInventory(state, def.id, safeQty);
+  if (eff.beyondDaoBonus) {
+    const nextStats = computeDerivedStats(state);
+    state.currentHp = Math.min(nextStats.maxHp, Math.max(state.currentHp, Math.round(nextStats.maxHp * 0.5)));
+    state.currentQi = Math.min(nextStats.maxQi, Math.max(state.currentQi, Math.round(nextStats.maxQi * 0.5)));
+  }
+  const qtySuffix = safeQty > 1 ? ` ×${safeQty}` : '';
+  const summary = `使用【${def.name}${qtySuffix}】：${msgParts.join('，')}`;
+  appendLog(state, 'system', summary, eff.beyondDaoBonus ? 'rare' : 'jade');
   return { ok: true, message: summary };
 }
 
@@ -529,9 +693,12 @@ export function upgradeTechniqueLevel(
   if (!tp || !def) return { ok: false, reason: '功法不存在。' };
   if (tp.level >= def.maxLevel) return { ok: false, reason: '此功法已修至圆满。' };
 
-  const costCult = Math.floor(60 * Math.pow(tp.level, 1.55));
+  const costCult = getTechniqueUpgradeCost(tp.level);
   if (state.cultivationXp < costCult) {
-    return { ok: false, reason: `需要消耗 ${costCult} 点修为方可突破功法重数。` };
+    return {
+      ok: false,
+      reason: `需要消耗 ${formatCompactCn(costCult)} 点修为方可突破功法重数。`,
+    };
   }
 
   state.cultivationXp -= costCult;

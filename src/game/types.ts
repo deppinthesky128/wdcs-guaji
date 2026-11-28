@@ -129,12 +129,83 @@ export interface SpiritRootState {
   spiritStones: number;
 }
 
+export type BossCategory =
+  | 'xianzun'
+  | 'xianwang'
+  | 'quasidi'
+  | 'xiandi'
+  | 'jidao'
+  | 'beyond_jidao';
+
+export type TalentTier = 'R' | 'SR' | 'SSR' | 'UR' | 'EX' | 'EX+' | 'EX++' | 'EX+++' | 'UEX';
+
+export interface TalentBonuses {
+  atkPct?: number;             // e.g. 10 = +1000%
+  maxHpPct?: number;
+  hitRatePct?: number;
+  skillXpMultPct?: number;
+  defPct?: number;
+  maxQiPct?: number;
+  critDmgPct?: number;
+  cultivationRatePct?: number;
+  spiritSensePct?: number;
+  dodgeRatePct?: number;
+  critRateFlat?: number;
+}
+
+export interface TalentDefinition {
+  id: string;
+  name: string;
+  tier: TalentTier;
+  description: string;
+  effectSummary: string;
+  unique?: boolean;
+  chainGroup?: string;
+  chainOrder?: number;
+  prereqTalentId?: string;
+  prereqComprehension?: number; // 0..100 required on prereq talent
+  minRealmIndex?: number;
+  unlockSource: string;
+  obtainMode: 'chain_unlock' | 'boss_drop' | 'realm_unlock';
+  dropBossId?: string;
+  bonuses: TalentBonuses;
+  modId?: ModPackId;
+}
+
+export interface TalentProgress {
+  id: string;
+  unlocked: boolean;
+  active: boolean;
+  comprehension: number; // 0..100
+  unlockedAt: number;
+}
+
+export interface TalentsState {
+  entries: Record<string, TalentProgress>;
+}
+
+export interface BeyondDaoBonuses {
+  atkPct: number;
+  defPct: number;
+  maxHpPct: number;
+  maxQiPct: number;
+  critDmgPct: number;
+  hitRatePct: number;
+  dodgeRatePct: number;
+}
+
 export interface RealmBreakthroughReq {
   cultivationXp: number;
   minAttrSum?: number;
   minInternalQiLevel?: number;
   minPlayerLevel?: number;
   requiredItems?: { itemId: string; count: number }[];
+  requiredSkills?: Partial<Record<SkillId, number>>;
+  requireAllGatheringMax?: boolean;
+  requireAllCombatAndImmortalSkillsMax?: boolean;
+  minEx3Talents?: number;
+  minUexTalents?: number;
+  requiredBossCategoryKills?: Partial<Record<BossCategory, number>>;
   trialBossId?: string;
   trialBossName?: string;
 }
@@ -266,6 +337,8 @@ export interface ItemDefinition {
     spiritStones?: number;
     permanentAttr?: Partial<BaseAttributes>;
     unlockTechniqueId?: string;
+    /** Stage 7: 7种【祭道之上】境界丹药 — 每颗无视规则/上限永久提升对应属性 +1% */
+    beyondDaoBonus?: keyof BeyondDaoBonuses;
     /** Temporary combat buff granted by buff pills */
     combatBuff?: {
       id: string;
@@ -350,6 +423,13 @@ export interface MonsterDrop {
   chance: number;
   minQty: number;
   maxQty: number;
+  noPity?: boolean;
+}
+
+export interface MonsterTalentDrop {
+  talentId: string;
+  chance: number;
+  noPity?: boolean;
 }
 
 export type DropEntry = MonsterDrop;
@@ -367,12 +447,25 @@ export interface MonsterDefinition {
   attackSpeed: number;
   hitRate: number;
   dodgeRate: number;
+  /** Hidden combat stats — active in combat, visible ONLY in devModeUnlocked */
+  ignoreDefRate?: number;
+  ignoreDodgeRate?: number;
+  critDmgReduction?: number;
+  /** Fixed respawn cooldown in seconds (e.g. 60 elite, 600 boss, 3600 endgame boss, 21600 copper coffin lord) */
+  respawnSec?: number;
+  /** Strict sequential boss unlock prerequisites */
+  prereqBossId?: string;
+  prereqBossIds?: string[];
+  bossCategory?: BossCategory;
+  bossRealmLabel?: string;
+  isSpecialBoss?: boolean;
   element?: ElementType;
   xpReward: number;
   cultivationReward: number;
   copperReward: [number, number];
   spiritStoneChance?: number;
   drops: MonsterDrop[];
+  talentDrops?: MonsterTalentDrop[];
   description: string;
   subAreaName?: string;
   modId?: ModPackId;
@@ -437,6 +530,8 @@ export interface MapDefinition {
   };
   gatheringIds?: string[];
   specialResources: string[];
+  isEndgameBossMap?: boolean;
+  bossRealmTierLabel?: string;
 }
 
 export type TechniqueCategory = 'external' | 'internal' | 'movement' | 'fiveElement' | 'spell';
@@ -593,7 +688,7 @@ export type ActiveActivity =
     }
   | {
       type: 'cultivating';
-      mode: 'mortalMeditation' | 'spiritAbsorption';
+      mode: 'mortalMeditation' | 'spiritAbsorption' | 'qiBreathingTrain' | 'fiveElementsTrain';
     };
 
 export interface CombatRuntimeState {
@@ -750,9 +845,28 @@ export interface WorldEraDefinition {
   unlockGate: EncounterGate;
 }
 
+export interface CharacterSideQuestEntry {
+  id: string;
+  characterId: string;
+  title: string;
+  description: string;
+  targetMapId: string;
+  targetMonsterId: string;
+  targetMonsterName: string;
+  requiredKills: number;
+  currentKills: number;
+  rewardCopper: number;
+  rewardCultivationXp: number;
+  rewardSpiritStones: number;
+  rewardAttrPoints: number;
+  status: 'active' | 'completed' | 'claimed';
+}
+
 export interface WorldLoreState {
   unlockedEras: WorldEraId[];
   discoveredClues: string[];
+  acceptedClues?: string[];
+  characterSideQuests?: Record<string, CharacterSideQuestEntry>;
   plotFlags: string[];
   characterStages: Record<string, CharacterRevealStage>;
   completedProjections: string[];
@@ -1030,6 +1144,8 @@ export interface ModPackSaveBucket {
   tenFiends?: TenFiendsState;
   modQuests: Record<string, QuestStateEntry>;
   pityCounters: Record<string, number>;
+  modTalents?: Record<string, TalentProgress>;
+  modBossRespawns?: Record<string, number>;
   lastActiveMapId?: string;
   updatedAt?: number;
   savedAt?: number;
@@ -1101,6 +1217,10 @@ export interface GameState {
   exploration: ExplorationState;
   tenFiends: TenFiendsState;
   combatBuild: CombatBuildState;
+  talents: TalentsState;
+  beyondDaoBonuses: BeyondDaoBonuses;
+  bossRespawns: Record<string, number>;
+  bossCategoryKills: Record<BossCategory, number>;
   pityCounters: Record<string, number>;
   modConfig: ModConfigState;
   modSaves: Partial<Record<ModPackId, ModPackSaveBucket>>;

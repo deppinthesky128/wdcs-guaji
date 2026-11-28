@@ -2,9 +2,11 @@ import { ITEMS } from '../data/items';
 import { MAPS, MONSTERS } from '../data/maps';
 import { CRAFTING_RECIPES, GATHERING_ACTIONS, SKILLS } from '../data/skills';
 import { GameState, OfflineReport, SkillId } from '../types';
-import { addItemToInventory, getItemCount, removeItemFromInventory } from './inventorySystem';
+import { recordCharacterSideQuestKill } from './characterAppearanceSystem';
 import { tickExplorationTimers } from './explorationSystem';
+import { addItemToInventory, getItemCount, removeItemFromInventory } from './inventorySystem';
 import { isModEnabled } from './modSystem';
+import { getEffectiveDropChance } from './pityAndSupplySystem';
 import {
   appendLog,
   checkAndGrantAchievements,
@@ -13,7 +15,13 @@ import {
   notifyQuestEvent,
   syncUnlockedMaps,
 } from './questSystem';
-import { addMasteryXp, addSkillXp, getMasteryBonuses, getWeaponSkillId } from './skillSystem';
+import {
+  addMasteryXp,
+  addSkillXp,
+  getImmortalBranchXpPerSec,
+  getMasteryBonuses,
+  getWeaponSkillId,
+} from './skillSystem';
 import { computeDerivedStats } from './statsSystem';
 
 export const MAX_OFFLINE_SECONDS = 24 * 60 * 60; // 24 hours cap
@@ -52,16 +60,31 @@ export function calculateAndApplyOfflineProgress(
   let activitySummary = '静坐吐纳';
 
   if (state.activity.type === 'cultivating' || state.activity.type === 'idle') {
-    const modeMult = state.activity.type === 'cultivating' ? 1.35 : 0.45;
-    activitySummary =
-      state.activity.type === 'cultivating' ? '闭关打坐修炼' : '闲暇调息（基础修为增长）';
-    cultivationGained = Math.floor(stats.cultivationRate * modeMult * durationSec);
-    state.cultivationXp += cultivationGained;
+    if (
+      state.activity.type === 'cultivating' &&
+      (state.activity.mode === 'qiBreathingTrain' || state.activity.mode === 'fiveElementsTrain')
+    ) {
+      const targetSkill =
+        state.activity.mode === 'qiBreathingTrain' ? 'qiBreathing' : 'fiveElements';
+      activitySummary = `仙道专修：${SKILLS[targetSkill].name}（240h精通）`;
+      cultivationGained = Math.floor(stats.cultivationRate * 0.65 * durationSec);
+      state.cultivationXp += cultivationGained;
+      state.skills[targetSkill] = addSkillXp(
+        state.skills[targetSkill],
+        getImmortalBranchXpPerSec() * durationSec
+      ).next;
+    } else {
+      const modeMult = state.activity.type === 'cultivating' ? 1.35 : 0.45;
+      activitySummary =
+        state.activity.type === 'cultivating' ? '闭关打坐修炼' : '闲暇调息（基础修为增长）';
+      cultivationGained = Math.floor(stats.cultivationRate * modeMult * durationSec);
+      state.cultivationXp += cultivationGained;
 
-    const iqXp = Math.floor(durationSec * 0.4 * stats.skillXpMult);
-    state.skills.internalQi = addSkillXp(state.skills.internalQi, iqXp).next;
-    if (state.stage === 'immortal') {
-      state.skills.qiBreathing = addSkillXp(state.skills.qiBreathing, iqXp).next;
+      const iqXp = Math.floor(durationSec * 0.4 * stats.skillXpMult);
+      state.skills.internalQi = addSkillXp(state.skills.internalQi, iqXp).next;
+      if (state.stage === 'immortal') {
+        state.skills.qiBreathing = addSkillXp(state.skills.qiBreathing, iqXp).next;
+      }
     }
     state.currentHp = stats.maxHp;
     state.currentQi = stats.maxQi;
@@ -176,6 +199,8 @@ export function calculateAndApplyOfflineProgress(
     ) {
       activitySummary = `自动挂机讨伐：${monster.name}`;
       const effectiveMonsterDef = Math.max(0, monster.def * (1 - stats.armorPen));
+      const critReduction = Math.max(0, Math.min(0.95, monster.critDmgReduction ?? 0));
+      const effectiveCritBonus = Math.max(0, stats.critDmg - 1) * (1 - critReduction);
       const styleOffenseMult =
         (1 + stats.comboRate * 0.55) *
         (1 + stats.executeDmg * 0.3) *
@@ -183,18 +208,28 @@ export function calculateAndApplyOfflineProgress(
       const playerDps =
         (Math.max(1, stats.atk - effectiveMonsterDef * 0.65) + stats.swordQiDmg * 0.4) *
         stats.attackSpeed *
-        (1 + stats.critRate * (stats.critDmg - 1)) *
+        (1 + stats.critRate * effectiveCritBonus) *
         Math.max(0.6, stats.hitRate - monster.dodgeRate * 0.5) *
         styleOffenseMult;
+      const effPlayerDef = Math.max(
+        0,
+        stats.def * (1 - Math.max(0, Math.min(0.95, monster.ignoreDefRate ?? 0)))
+      );
+      const effPlayerDodge = Math.max(
+        0,
+        stats.dodgeRate * (1 - Math.max(0, Math.min(0.95, monster.ignoreDodgeRate ?? 0)))
+      );
       const monsterDps =
-        Math.max(1, monster.atk - stats.def * 0.72) *
+        Math.max(1, monster.atk - effPlayerDef * 0.72) *
         (1 - stats.dmgReduction) *
         monster.attackSpeed *
-        Math.max(0.25, 1 - stats.dodgeRate);
+        Math.max(0.25, 1 - effPlayerDodge);
 
       const effectivePlayerDps = playerDps + stats.counterDmg * monster.attackSpeed * 0.35;
-      const timeToKill = monster.hp / Math.max(1, effectivePlayerDps) + 0.8;
-      const dmgPerKill = monsterDps * (timeToKill - 0.8);
+      const respawnGap = monster.respawnSec ? Math.max(0.8, monster.respawnSec) : 0.8;
+      const fightDuration = monster.hp / Math.max(1, effectivePlayerDps);
+      const timeToKill = fightDuration + respawnGap;
+      const dmgPerKill = monsterDps * fightDuration;
 
       // Estimate available healing pool from consumables
       const healItems = state.inventory
@@ -241,20 +276,36 @@ export function calculateAndApplyOfflineProgress(
         state.statsTracker.totalKills += kills;
         state.codex.monsters[monster.id] = (state.codex.monsters[monster.id] ?? 0) + kills;
 
+        if (monster.bossCategory) {
+          if (!state.bossCategoryKills) {
+            state.bossCategoryKills = {
+              xianzun: 0,
+              xianwang: 0,
+              quasidi: 0,
+              xiandi: 0,
+              jidao: 0,
+              beyond_jidao: 0,
+            };
+          }
+          state.bossCategoryKills[monster.bossCategory] =
+            (state.bossCategoryKills[monster.bossCategory] ?? 0) + kills;
+        }
+
         if (monster.spiritStoneChance) {
           spiritStonesGained = Math.floor(kills * monster.spiritStoneChance);
           state.spiritRoot.spiritStones += spiritStonesGained;
         }
 
-        // Statistical drops
+        // Statistical drops (with Stage 7 drop rate reduction)
         for (const d of monster.drops) {
-          const expectedProcs = Math.floor(kills * d.chance);
-          const fractional = kills * d.chance - expectedProcs;
+          const def = ITEMS[d.itemId];
+          if (!def) continue;
+          const effChance = getEffectiveDropChance(d, def);
+          const expectedProcs = Math.floor(kills * effChance);
+          const fractional = kills * effChance - expectedProcs;
           const totalProcs = expectedProcs + (rng() < fractional ? 1 : 0);
           if (totalProcs <= 0) continue;
 
-          const def = ITEMS[d.itemId];
-          if (!def) continue;
           const avgQty = (d.minQty + d.maxQty) / 2;
           const totalQty = Math.max(1, Math.round(totalProcs * avgQty));
 
@@ -276,12 +327,13 @@ export function calculateAndApplyOfflineProgress(
         // Combat skill XP
         const weaponDef = state.equipment.weapon ? ITEMS[state.equipment.weapon.itemId] : undefined;
         const wpnSkill = getWeaponSkillId(weaponDef?.weaponType);
-        const swings = Math.max(kills, Math.round(kills * (timeToKill - 0.8) * stats.attackSpeed));
+        const swings = Math.max(kills, Math.round(kills * fightDuration * stats.attackSpeed));
         const combatSkillXp = Math.floor(swings * (3 + monster.level * 0.6) * stats.skillXpMult);
         state.skills[wpnSkill] = addSkillXp(state.skills[wpnSkill], combatSkillXp).next;
         state.skills.defense = addSkillXp(state.skills.defense, Math.floor(combatSkillXp * 0.45)).next;
         state.skills.internalQi = addSkillXp(state.skills.internalQi, Math.floor(combatSkillXp * 0.3)).next;
 
+        recordCharacterSideQuestKill(state, monster.id, monster.mapId, kills);
         for (let k = 0; k < Math.min(kills, 25); k++) {
           notifyQuestEvent(state, { type: 'kill', monsterId: monster.id, mapId: monster.mapId });
         }

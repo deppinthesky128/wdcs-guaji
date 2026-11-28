@@ -11,6 +11,7 @@ import { addItemToInventory, createUid } from './inventorySystem';
 import { createDefaultEnabledMods, isModEnabled, MOD_PACKS } from './modSystem';
 import { acceptQuest, appendLog, syncUnlockedMaps } from './questSystem';
 import { computeDerivedStats, sanitizePlayerAttributes } from './statsSystem';
+import { cloneTalentsState, createInitialTalentsState } from './talentsSystem';
 import {
   cloneTenFiendsState,
   createInitialTenFiendsState,
@@ -94,6 +95,25 @@ export function createInitialGameState(playerName = '无名少侠', now = Date.n
     exploration: createInitialExplorationState(),
     tenFiends: createInitialTenFiendsState(),
     combatBuild: createInitialCombatBuildState(),
+    talents: createInitialTalentsState(),
+    beyondDaoBonuses: {
+      atkPct: 0,
+      defPct: 0,
+      maxHpPct: 0,
+      maxQiPct: 0,
+      critDmgPct: 0,
+      hitRatePct: 0,
+      dodgeRatePct: 0,
+    },
+    bossRespawns: {},
+    bossCategoryKills: {
+      xianzun: 0,
+      xianwang: 0,
+      quasidi: 0,
+      xiandi: 0,
+      jidao: 0,
+      beyond_jidao: 0,
+    },
     pityCounters: {},
     modConfig: {
       installedMods: {
@@ -299,11 +319,13 @@ export function parseSaveJson(raw: string): GameState | null {
             ? data.lore.unlockedEras
             : fallback.lore.unlockedEras,
         discoveredClues: Array.isArray(data.lore?.discoveredClues) ? data.lore.discoveredClues : [],
+        acceptedClues: Array.isArray(data.lore?.acceptedClues) ? data.lore.acceptedClues : [],
         plotFlags: Array.isArray(data.lore?.plotFlags) ? data.lore.plotFlags : [],
         characterStages: {
           ...fallback.lore.characterStages,
           ...(data.lore?.characterStages ?? {}),
         },
+        characterSideQuests: { ...(data.lore?.characterSideQuests ?? {}) },
         completedProjections: Array.isArray(data.lore?.completedProjections)
           ? data.lore.completedProjections
           : [],
@@ -364,6 +386,16 @@ export function parseSaveJson(raw: string): GameState | null {
             activeTitle: data.combatBuild.activeTitle ?? null,
           }
         : createInitialCombatBuildState(),
+      talents: cloneTalentsState(data.talents),
+      beyondDaoBonuses: {
+        ...fallback.beyondDaoBonuses,
+        ...(data.beyondDaoBonuses ?? {}),
+      },
+      bossRespawns: { ...(data.bossRespawns ?? {}) },
+      bossCategoryKills: {
+        ...fallback.bossCategoryKills,
+        ...(data.bossCategoryKills ?? {}),
+      },
       pityCounters: { ...(data.pityCounters ?? {}) },
       modConfig: {
         installedMods: {

@@ -1216,7 +1216,7 @@ export const VOLUME2_TECHNIQUES: Record<string, TechniqueDefinition> = {
     stage: 'immortal',
     rarity: 'immortal',
     element: 'water',
-    maxLevel: 12,
+    maxLevel: 100,
     description: '领悟鲲鹏传承三阶后解锁的极速身法秘术，腾空折返如电光掠海，将极速身法直接转化为连击突袭。',
     passivePerLevel: {
       atk: 650,
@@ -1242,7 +1242,7 @@ export const VOLUME2_TECHNIQUES: Record<string, TechniqueDefinition> = {
     stage: 'immortal',
     rarity: 'immortal',
     element: 'water',
-    maxLevel: 12,
+    maxLevel: 100,
     description: '鲲鹏宝术入门衍生的双相秘诀，左手太阴寒潮、右手太阳金焰，兼顾身法流与五行法术流爆发。',
     passivePerLevel: {
       atk: 820,

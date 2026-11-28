@@ -23,6 +23,7 @@ import { OverviewCharacterView } from './components/OverviewCharacterView';
 import { ProgressionViews } from './components/ProgressionViews';
 import { RightSidebar } from './components/RightSidebar';
 import { SkillsCraftingView } from './components/SkillsCraftingView';
+import { TalentsView } from './components/TalentsView';
 import { TitleScreen } from './components/TitleScreen';
 import { WorldMapView } from './components/WorldMapView';
 import { EXPLORATION_NODES, EXPLORATION_PUZZLES } from './game/data/explorationData';
@@ -37,8 +38,10 @@ import {
 } from './game/systems/cdkAndDiagnosticsSystem';
 import {
   claimCharacterInheritance,
+  claimCharacterVisitQuest,
   completeCharacterProjection,
   interactWithCharacter,
+  startCharacterVisitQuest,
   syncAllWorldLore,
   toggleModPack,
 } from './game/systems/characterAppearanceSystem';
@@ -69,12 +72,14 @@ import {
   startCraftingActivity,
   startCultivatingActivity,
   startGatheringActivity,
+  startImmortalBranchTraining,
   stopActivity,
 } from './game/systems/engine';
 import {
+  acceptHistoricalClue,
   AuraPressureEncounter,
-  discoverHistoricalClue,
   getAvailableVisibleClues,
+  investigateAcceptedClueOnMap,
 } from './game/systems/historicalClueSystem';
 import {
   addItemToInventory,
@@ -119,6 +124,11 @@ import {
   saveGameToStorage,
 } from './game/systems/saveSystem';
 import { computeDerivedStats } from './game/systems/statsSystem';
+import {
+  comprehendTalent,
+  toggleTalentActive,
+  unlockTalent,
+} from './game/systems/talentsSystem';
 import { advanceKunpengStage, syncTenFiendsProgress } from './game/systems/tenFiendsSystem';
 import {
   AutoCombatStrategy,
@@ -142,6 +152,7 @@ type NavTab =
   | 'exploration'
   | 'combat'
   | 'cultivation'
+  | 'talents'
   | 'chronicle'
   | 'skills'
   | 'crafting'
@@ -160,6 +171,7 @@ const NAV_ITEMS: { id: NavTab; label: string; shortLabel: string }[] = [
   { id: 'exploration', label: '古迹探索', shortLabel: '探索' },
   { id: 'combat', label: '挂机战斗', shortLabel: '战斗' },
   { id: 'cultivation', label: '境界修炼', shortLabel: '修炼' },
+  { id: 'talents', label: '天赋神通', shortLabel: '神通' },
   { id: 'chronicle', label: '古史人物', shortLabel: '古史' },
   { id: 'skills', label: '生活采集', shortLabel: '采集' },
   { id: 'crafting', label: '工坊制作', shortLabel: '制作' },
@@ -419,6 +431,15 @@ export default function App() {
     soundEngine.playClick();
   };
 
+  const handleStartImmortalBranchTrain = (mode: 'qiBreathingTrain' | 'fiveElementsTrain') => {
+    mutateGame((d) => {
+      const res = startImmortalBranchTraining(d, mode);
+      if (!res.ok && res.reason) showToast(res.reason);
+      else showToast(mode === 'qiBreathingTrain' ? '已开启【灵气吐纳】240h 专修挂机！' : '已开启【五行修炼】240h 专修挂机！');
+    });
+    soundEngine.playClick();
+  };
+
   const handleStopActivity = () => {
     mutateGame((d) => stopActivity(d));
     soundEngine.playClick();
@@ -462,9 +483,9 @@ export default function App() {
     soundEngine.playClick();
   };
 
-  const handleUseItem = (uid: string) => {
+  const handleUseItem = (uid: string, qty = 1) => {
     mutateGame((d) => {
-      const res = useConsumableItem(d, uid);
+      const res = useConsumableItem(d, uid, qty);
       showToast(res.message);
     });
     soundEngine.playClick();
@@ -653,10 +674,25 @@ export default function App() {
     });
   };
 
+  const handleAcceptClue = (clueId: string) => {
+    setGameState((prev) => {
+      const next = structuredClone(prev);
+      const res = acceptHistoricalClue(next, clueId);
+      if (!res.ok) {
+        if (res.reason) showToast(res.reason);
+        return prev;
+      }
+      if (res.message) showToast(res.message);
+      persistIfFormal(next);
+      return next;
+    });
+    soundEngine.playClick();
+  };
+
   const handleExploreClue = (clueId: string) => {
     setGameState((prev) => {
       const next = structuredClone(prev);
-      const res = discoverHistoricalClue(next, clueId);
+      const res = investigateAcceptedClueOnMap(next, clueId);
       if (!res.ok) {
         if (res.reason) showToast(res.reason);
         return prev;
@@ -664,7 +700,8 @@ export default function App() {
       if (res.pressureEncounter) {
         setAuraPressure(res.pressureEncounter);
       } else if (res.clue) {
-        showToast(`勘破历史伏笔【${res.clue.title}】，修为感悟提升！`);
+        const fortunePart = res.fortune ? ` · 随机机缘【${res.fortune.label}】：${res.fortune.detail}` : '';
+        showToast(`勘破异象【${res.clue.title}】${fortunePart}`);
       }
       persistIfFormal(next);
       return next;
@@ -685,6 +722,75 @@ export default function App() {
       return next;
     });
     soundEngine.playClick();
+  };
+
+  const handleStartCharacterVisitQuest = (characterId: string) => {
+    setGameState((prev) => {
+      const next = structuredClone(prev);
+      const res = startCharacterVisitQuest(next, characterId);
+      showToast(res.message);
+      if (res.ok) {
+        persistIfFormal(next);
+        return next;
+      }
+      return prev;
+    });
+    soundEngine.playClick();
+  };
+
+  const handleClaimCharacterVisitQuest = (characterId: string) => {
+    setGameState((prev) => {
+      const next = structuredClone(prev);
+      const res = claimCharacterVisitQuest(next, characterId);
+      showToast(res.message);
+      if (res.ok) {
+        soundEngine.playBreakthrough();
+        persistIfFormal(next);
+        return next;
+      }
+      return prev;
+    });
+  };
+
+  const handleNavigateToMap = (mapId: string) => {
+    handleTravelMap(mapId);
+    setActiveTab('map');
+  };
+
+  const handleUnlockTalent = (talentId: string) => {
+    setGameState((prev) => {
+      const next = structuredClone(prev);
+      const res = unlockTalent(next, talentId);
+      showToast(res.message);
+      if (!res.ok) return prev;
+      soundEngine.playBreakthrough();
+      persistIfFormal(next);
+      return next;
+    });
+  };
+
+  const handleToggleTalent = (talentId: string) => {
+    setGameState((prev) => {
+      const next = structuredClone(prev);
+      const res = toggleTalentActive(next, talentId);
+      showToast(res.message);
+      if (!res.ok) return prev;
+      persistIfFormal(next);
+      return next;
+    });
+    soundEngine.playClick();
+  };
+
+  const handleComprehendTalent = (talentId: string) => {
+    setGameState((prev) => {
+      const next = structuredClone(prev);
+      const res = comprehendTalent(next, talentId);
+      showToast(res.message);
+      if (!res.ok) return prev;
+      soundEngine.playClick();
+      persistIfFormal(next);
+      return next;
+    });
   };
 
   const handleCompleteProjection = (characterId: string) => {
@@ -1292,6 +1398,8 @@ export default function App() {
             onStartGather={handleStartGather}
             onExploreClue={handleExploreClue}
             onInteractCharacter={handleInteractCharacter}
+            onStartCharacterVisitQuest={handleStartCharacterVisitQuest}
+            onClaimCharacterVisitQuest={handleClaimCharacterVisitQuest}
             onOpenExploration={(mapId) => {
               setPreferredExplorationMapId(mapId);
               setActiveTab('exploration');
@@ -1355,6 +1463,7 @@ export default function App() {
             state={gameState}
             stats={stats}
             onStartCultivate={handleStartCultivate}
+            onStartImmortalBranchTrain={handleStartImmortalBranchTrain}
             onStopCultivate={handleStopActivity}
             onAttemptBreakthrough={handleBreakthrough}
             onRefineRoot={(el: ElementType) => {
@@ -1368,10 +1477,21 @@ export default function App() {
           />
         )}
 
+        {activeTab === 'talents' && (
+          <TalentsView
+            state={gameState}
+            onUnlockTalent={handleUnlockTalent}
+            onToggleTalent={handleToggleTalent}
+            onComprehendTalent={handleComprehendTalent}
+          />
+        )}
+
         {activeTab === 'chronicle' && pzModEnabled && (
           <ChronicleView
             state={gameState}
+            onAcceptClue={handleAcceptClue}
             onExploreClue={handleExploreClue}
+            onNavigateToMap={handleNavigateToMap}
             onInteractCharacter={handleInteractCharacter}
             onCompleteProjection={handleCompleteProjection}
             onClaimInheritance={handleClaimInheritance}

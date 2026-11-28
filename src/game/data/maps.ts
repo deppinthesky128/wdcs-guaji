@@ -1,5 +1,6 @@
 import { MapDefinition, MonsterDefinition, NpcDefinition } from '../types';
 import { VOLUME2_MAPS, VOLUME2_MONSTERS, VOLUME2_NPCS } from './volume2Data';
+import { ENDGAME_MAPS, ENDGAME_MONSTERS } from './endgameBossData';
 
 export const TITLE_BG_IMAGE = '/src/assets/images/title_bg_1795761139417.jpg';
 export const BAMBOO_BG_IMAGE = '/src/assets/images/map_bamboo_forest_1795761139688.jpg';
@@ -324,6 +325,7 @@ export const MAPS: Record<string, MapDefinition> = {
     specialRuleSummary: '禁区终极域：仙王至仙帝终极试炼之所，危机四伏但产出至高帝道本源。',
   },
   ...VOLUME2_MAPS,
+  ...ENDGAME_MAPS,
 };
 
 export const MAP_LIST: MapDefinition[] = Object.values(MAPS);
@@ -456,10 +458,19 @@ export const NPCS: Record<string, NpcDefinition> = {
     services: ['quest'],
     modId: 'perfect_zhetian',
   },
+  npc_gw_herb_elder: {
+    id: 'npc_gw_herb_elder',
+    name: '药谷隐老',
+    role: '赤血药谷守护老者',
+    mapId: 'great_wilderness',
+    greeting: '瀑布后的赤血药谷隐于大荒灵脉之中，若携三株赤血宝药前来，老夫可助你催动灵泉炼丹！',
+    services: ['quest', 'heal'],
+    modId: 'perfect_zhetian',
+  },
   ...VOLUME2_NPCS,
 };
 
-export const MONSTERS: Record<string, MonsterDefinition> = {
+const RAW_REGULAR_MONSTERS: Record<string, MonsterDefinition> = {
   // ===== 青竹山林 =====
   wild_rabbit: {
     id: 'wild_rabbit',
@@ -1610,6 +1621,75 @@ export const MONSTERS: Record<string, MonsterDefinition> = {
     description: '无尽仙海终极古域凝聚的一缕仙帝级道劫投影！战力远超准仙帝数倍，唯有集齐至高底蕴与仙帝丹引方可迎战！',
   },
   ...VOLUME2_MONSTERS,
+};
+
+function applyStage7RegularMonsterBalance(
+  raw: Record<string, MonsterDefinition>
+): Record<string, MonsterDefinition> {
+  const result: Record<string, MonsterDefinition> = {};
+  for (const [id, m] of Object.entries(raw)) {
+    // Keep starter wild_rabbit gentle so Lv.1 bamboo-sword onboarding wins smoothly
+    if (id === 'wild_rabbit') {
+      result[id] = {
+        ...m,
+        hp: 55,
+        atk: 8,
+        def: 2,
+        ignoreDefRate: 0.02,
+        ignoreDodgeRate: 0.02,
+        critDmgReduction: 0.02,
+      };
+      continue;
+    }
+
+    const mult = m.tier === 'boss' ? 10 : m.tier === 'elite' ? 5 : 2;
+    const lvlFactor = Math.min(1, Math.max(0, m.level / 400));
+    const respawnSec =
+      m.respawnSec ??
+      (m.tier === 'boss' ? 600 : m.tier === 'elite' ? 60 : undefined);
+
+    const ignoreDefRate =
+      m.ignoreDefRate ??
+      Number(
+        (
+          (m.tier === 'boss' ? 0.12 : m.tier === 'elite' ? 0.08 : 0.04) +
+          lvlFactor * (m.tier === 'boss' ? 0.26 : m.tier === 'elite' ? 0.2 : 0.14)
+        ).toFixed(2)
+      );
+    const ignoreDodgeRate =
+      m.ignoreDodgeRate ??
+      Number(
+        (
+          (m.tier === 'boss' ? 0.1 : m.tier === 'elite' ? 0.07 : 0.03) +
+          lvlFactor * (m.tier === 'boss' ? 0.24 : m.tier === 'elite' ? 0.18 : 0.12)
+        ).toFixed(2)
+      );
+    const critDmgReduction =
+      m.critDmgReduction ??
+      Number(
+        (
+          (m.tier === 'boss' ? 0.12 : m.tier === 'elite' ? 0.08 : 0.04) +
+          lvlFactor * (m.tier === 'boss' ? 0.25 : m.tier === 'elite' ? 0.18 : 0.12)
+        ).toFixed(2)
+      );
+
+    result[id] = {
+      ...m,
+      hp: Math.round(m.hp * mult),
+      atk: Math.round(m.atk * mult),
+      def: Math.round(m.def * mult),
+      respawnSec,
+      ignoreDefRate,
+      ignoreDodgeRate,
+      critDmgReduction,
+    };
+  }
+  return result;
+}
+
+export const MONSTERS: Record<string, MonsterDefinition> = {
+  ...applyStage7RegularMonsterBalance(RAW_REGULAR_MONSTERS),
+  ...ENDGAME_MONSTERS,
 };
 
 export function getMapMonsters(mapId: string): MonsterDefinition[] {

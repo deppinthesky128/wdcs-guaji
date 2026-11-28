@@ -117,6 +117,7 @@ export const REALMS: RealmDefinition[] = [
       minAttrSum: 42,
       minInternalQiLevel: 5,
       requiredItems: [{ itemId: 'pill_body_temper', count: 1 }],
+      requiredSkills: { mining: 5, herbalism: 5 },
     },
     bonuses: {
       hp: 130,
@@ -171,6 +172,7 @@ export const REALMS: RealmDefinition[] = [
       minAttrSum: 70,
       minInternalQiLevel: 12,
       requiredItems: [{ itemId: 'pill_bone_marrow', count: 1 }],
+      requiredSkills: { woodcutting: 10, hunting: 10 },
     },
     bonuses: {
       hp: 400,
@@ -225,6 +227,7 @@ export const REALMS: RealmDefinition[] = [
       minAttrSum: 110,
       minInternalQiLevel: 22,
       requiredItems: [{ itemId: 'pill_meridian_open', count: 2 }],
+      requiredSkills: { fishing: 15, mining: 15 },
     },
     bonuses: {
       hp: 950,
@@ -280,6 +283,7 @@ export const REALMS: RealmDefinition[] = [
       minAttrSum: 165,
       minInternalQiLevel: 35,
       requiredItems: [{ itemId: 'pill_xiantian', count: 2 }],
+      requiredSkills: { herbalism: 20, woodcutting: 20 },
     },
     bonuses: {
       hp: 2200,
@@ -332,6 +336,7 @@ export const REALMS: RealmDefinition[] = [
       minAttrSum: 240,
       minInternalQiLevel: 50,
       requiredItems: [{ itemId: 'pill_heaven_mortal', count: 1 }],
+      requiredSkills: { hunting: 25, fishing: 25 },
     },
     bonuses: {
       hp: 5000,
@@ -435,6 +440,7 @@ export const REALMS: RealmDefinition[] = [
     breakthroughReq: {
       cultivationXp: 1200000,
       requiredItems: [{ itemId: 'pill_golden_core', count: 1 }],
+      requiredSkills: { mining: 30, herbalism: 30 },
     },
     bonuses: {
       hp: 32000,
@@ -479,6 +485,7 @@ export const REALMS: RealmDefinition[] = [
     description: '碎丹成婴，神魂不灭，纵横万里修仙界。',
     breakthroughReq: {
       cultivationXp: 8000000,
+      requiredSkills: { woodcutting: 36, hunting: 36, fishing: 36 },
     },
     bonuses: {
       hp: 120000,
@@ -528,6 +535,7 @@ export const REALMS: RealmDefinition[] = [
     breakthroughReq: {
       cultivationXp: 75000000,
       requiredItems: [{ itemId: 'pill_void_refine', count: 1 }],
+      requiredSkills: { mining: 45, herbalism: 45 },
     },
     bonuses: {
       hp: 580000,
@@ -577,6 +585,7 @@ export const REALMS: RealmDefinition[] = [
     breakthroughReq: {
       cultivationXp: 780000000,
       requiredItems: [{ itemId: 'pill_mahayana', count: 1 }],
+      requiredSkills: { woodcutting: 55, hunting: 55, fishing: 55 },
     },
     bonuses: {
       hp: 3200000,
@@ -627,6 +636,7 @@ export const REALMS: RealmDefinition[] = [
     breakthroughReq: {
       cultivationXp: 15000000000, // 5.77x of 渡劫
       requiredItems: [{ itemId: 'pill_true_immortal', count: 1 }],
+      requiredSkills: { mining: 65, herbalism: 65, fishing: 65 },
       trialBossId: 'exotic_supreme_projection',
       trialBossName: '域外天尊投影',
     },
@@ -675,6 +685,7 @@ export const REALMS: RealmDefinition[] = [
     breakthroughReq: {
       cultivationXp: 630000000000, // 7.0x of 金仙
       requiredItems: [{ itemId: 'pill_taiyi_immortal', count: 1 }],
+      requiredSkills: { woodcutting: 75, hunting: 75, mining: 75 },
       trialBossId: 'anlan_projection',
       trialBossName: '天外古王虚影',
     },
@@ -724,6 +735,7 @@ export const REALMS: RealmDefinition[] = [
     breakthroughReq: {
       cultivationXp: 45360000000000, // 9.0x of 大罗金仙
       requiredItems: [{ itemId: 'pill_immortal_venerable', count: 1 }],
+      requiredSkills: { mining: 85, woodcutting: 85, herbalism: 85, hunting: 85, fishing: 85 },
       trialBossId: 'forbidden_zone_shadow',
       trialBossName: '绝域至尊投影',
     },
@@ -736,6 +748,7 @@ export const REALMS: RealmDefinition[] = [
       cultivationMult: 5500000.0,
       extraRingSlots: 6,
       techniqueSlots: 14,
+      unlockMaps: ['endgame_xianzun_domain'],
     },
   },
   {
@@ -749,6 +762,7 @@ export const REALMS: RealmDefinition[] = [
     breakthroughReq: {
       cultivationXp: 544320000000000, // 12.0x of 仙尊
       requiredItems: [{ itemId: 'pill_immortal_king', count: 1 }],
+      requiredSkills: { mining: 90, woodcutting: 90, herbalism: 90, hunting: 90, fishing: 90 },
       trialBossId: 'sea_king_remnant',
       trialBossName: '仙海巨头·暗渊仙王',
     },
@@ -761,6 +775,7 @@ export const REALMS: RealmDefinition[] = [
       cultivationMult: 40000000.0,
       extraRingSlots: 6,
       techniqueSlots: 14,
+      unlockMaps: ['endgame_xianwang_domain'],
     },
   },
   {
@@ -774,6 +789,7 @@ export const REALMS: RealmDefinition[] = [
     breakthroughReq: {
       cultivationXp: 8164800000000000, // 15.0x of 仙王
       requiredItems: [{ itemId: 'pill_quasi_emperor', count: 1 }],
+      requiredSkills: { mining: 95, woodcutting: 95, herbalism: 95, hunting: 95, fishing: 95 },
       trialBossId: 'dark_quasi_emperor_echo',
       trialBossName: '终极古域·黑暗准仙帝投影',
     },
@@ -786,6 +802,7 @@ export const REALMS: RealmDefinition[] = [
       cultivationMult: 360000000.0,
       extraRingSlots: 6,
       techniqueSlots: 15,
+      unlockMaps: ['endgame_quasidi_domain'],
     },
   },
   {
@@ -799,6 +816,15 @@ export const REALMS: RealmDefinition[] = [
     breakthroughReq: {
       cultivationXp: 1000000000000000000, // 122.48x of 准仙帝 (> 100x gap!)
       requiredItems: [{ itemId: 'pill_immortal_emperor', count: 1 }],
+      requireAllGatheringMax: true,
+      requireAllCombatAndImmortalSkillsMax: true,
+      minEx3Talents: 10,
+      minUexTalents: 1,
+      requiredBossCategoryKills: {
+        xianzun: 99999,
+        xianwang: 99999,
+        quasidi: 99999,
+      },
       trialBossId: 'corpse_emperor_remnant',
       trialBossName: '太初道劫·无上仙帝投影',
     },
@@ -811,6 +837,7 @@ export const REALMS: RealmDefinition[] = [
       cultivationMult: 50000000000.0,
       extraRingSlots: 6,
       techniqueSlots: 16,
+      unlockMaps: ['endgame_xiandi_domain'],
     },
   },
 ];

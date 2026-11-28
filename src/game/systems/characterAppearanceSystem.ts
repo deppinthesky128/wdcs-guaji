@@ -1,9 +1,19 @@
 import { ITEMS } from '../data/items';
 import { MAPS, MONSTERS } from '../data/maps';
 import { CRAFTING_RECIPES, GATHERING_ACTIONS } from '../data/skills';
+import { TALENTS } from '../data/talentsData';
 import { QUESTS, TECHNIQUES } from '../data/techniques';
 import { LEGEND_CHARACTERS, LEGEND_CHARACTER_MAP } from '../data/worldLore';
-import { GameState, ModPackId, ModPackSaveBucket, QuestStateEntry, WorldLoreState } from '../types';
+import { formatCompactCn } from '../format';
+import {
+  CharacterSideQuestEntry,
+  GameState,
+  ModPackId,
+  ModPackSaveBucket,
+  QuestStateEntry,
+  TalentProgress,
+  WorldLoreState,
+} from '../types';
 import {
   getCharacterRevealStage,
   getStageContentForLevel,
@@ -15,11 +25,12 @@ import { evaluateEncounterGate } from './encounterConditionSystem';
 import { createInitialExplorationState } from './explorationSystem';
 import { AuraPressureEncounter, discoverHistoricalClue } from './historicalClueSystem';
 import { addItemToInventory } from './inventorySystem';
-import { createDefaultEnabledMods, isModEnabled, MOD_PACKS } from './modSystem';
+import { createDefaultEnabledMods, getDisplayMap, getDisplayMonster, isModEnabled, MOD_PACKS } from './modSystem';
 import { grantPlotFlag, syncPlotMilestones } from './plotProgressSystem';
 import { evaluatePowerGap, PowerGapEvaluation } from './powerTierSystem';
 import { acceptQuest, appendLog, syncQuestProgress, syncUnlockedMaps } from './questSystem';
-import { computeDerivedStats, getUnlockedTechniqueSlots } from './statsSystem';
+import { computeDerivedStats, getUnlockedTechniqueSlots, grantUnspentAttrPoints } from './statsSystem';
+import { ensureTalentsState } from './talentsSystem';
 import { cloneTenFiendsState, syncTenFiendsProgress } from './tenFiendsSystem';
 import { syncUnlockedEras } from './timelineUnlockSystem';
 
@@ -27,10 +38,12 @@ export function createInitialWorldLoreState(): WorldLoreState {
   return {
     unlockedEras: ['mortal_jianghu'],
     discoveredClues: [],
+    acceptedClues: [],
     plotFlags: [],
     characterStages: {
       char_lin_chief: 4,
     },
+    characterSideQuests: {},
     completedProjections: [],
     claimedInheritances: [],
     triggeredPressureEvents: [],
@@ -48,6 +61,19 @@ export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPa
       modQuests[qid] = JSON.parse(JSON.stringify(qp));
     }
   }
+  const modTalents: Record<string, TalentProgress> = {};
+  ensureTalentsState(state);
+  for (const [tid, tp] of Object.entries(state.talents.entries)) {
+    if (TALENTS[tid]?.modId === modId) {
+      modTalents[tid] = { ...tp };
+    }
+  }
+  const modBossRespawns: Record<string, number> = {};
+  for (const [mid, until] of Object.entries(state.bossRespawns ?? {})) {
+    if (MONSTERS[mid]?.modId === modId) {
+      modBossRespawns[mid] = until;
+    }
+  }
   const bucket: ModPackSaveBucket = {
     modId,
     modVersion: MOD_PACKS[modId].version,
@@ -59,6 +85,8 @@ export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPa
     tenFiends: cloneTenFiendsState(state.tenFiends),
     modQuests,
     pityCounters: { ...(state.pityCounters ?? {}) },
+    modTalents,
+    modBossRespawns,
     lastActiveMapId: state.currentMapId,
   };
   if (!state.modSaves) state.modSaves = {};
@@ -196,6 +224,15 @@ export function toggleModPack(
     state.pityCounters = { ...(state.pityCounters ?? {}), ...(bucket.pityCounters ?? {}) };
     for (const [qid, qp] of Object.entries(bucket.modQuests ?? {})) {
       state.quests[qid] = JSON.parse(JSON.stringify(qp));
+    }
+    if (bucket.modTalents) {
+      ensureTalentsState(state);
+      for (const [tid, tp] of Object.entries(bucket.modTalents)) {
+        state.talents.entries[tid] = { ...tp };
+      }
+    }
+    if (bucket.modBossRespawns) {
+      state.bossRespawns = { ...(state.bossRespawns ?? {}), ...bucket.modBossRespawns };
     }
   } else if (!state.exploration) {
     state.exploration = createInitialExplorationState();
@@ -452,4 +489,181 @@ export function claimCharacterInheritance(
 
 export function getTotalLegendCount(): number {
   return LEGEND_CHARACTERS.length;
+}
+
+/**
+ * Stage 7: Visiting a revealed Legend Character on their map generates an interactive
+ * monster-hunting side quest tied to the map/realm.
+ */
+export function startCharacterVisitQuest(
+  state: GameState,
+  characterId: string,
+  rng: () => number = Math.random
+): { ok: boolean; message: string; quest?: CharacterSideQuestEntry; redirectMapId?: string } {
+  if (!isModEnabled(state, 'perfect_zhetian')) {
+    return { ok: false, message: '请先在设置中启用《完美世界 × 遮天》Mod 扩展包。' };
+  }
+  const char = LEGEND_CHARACTER_MAP[characterId];
+  if (!char) return { ok: false, message: '未找到此古史人物。' };
+  const stage = getCharacterRevealStage(state, characterId);
+  if (stage === 0) return { ok: false, message: '尚未结缘，无法拜访此人。' };
+
+  if (state.currentMapId !== char.primaryMapId) {
+    const targetMapName = getDisplayMap(state, char.primaryMapId).name;
+    return {
+      ok: false,
+      redirectMapId: char.primaryMapId,
+      message: `请先前往【${targetMapName}】地图实地拜访该人物，方可接取其委托支线！`,
+    };
+  }
+
+  const gap = evaluatePowerGap(state, char.powerTier);
+  if (gap.suppressed) {
+    return {
+      ok: false,
+      message: '对方境界威压深不可测，当前尚不足以承接其试炼委托，请提升境界后再来拜访。',
+    };
+  }
+
+  if (!state.lore.characterSideQuests) state.lore.characterSideQuests = {};
+  const existing = state.lore.characterSideQuests[characterId];
+  if (existing && (existing.status === 'active' || existing.status === 'completed')) {
+    return {
+      ok: true,
+      quest: existing,
+      message: `已接取支线【${existing.title}】，当前击杀进度 ${existing.currentKills}/${existing.requiredKills}。`,
+    };
+  }
+  if (existing && existing.status === 'claimed') {
+    return {
+      ok: false,
+      quest: existing,
+      message: `你已完成【${existing.title}】并领取过该人物的拜访赠礼。`,
+    };
+  }
+
+  // Pick a realm-appropriate monster on primaryMapId or related/unlocked adventure maps
+  const candidateMaps = [
+    char.primaryMapId,
+    ...char.relatedMapIds,
+    ...state.unlockedMaps,
+  ].filter((mId, idx, arr) => arr.indexOf(mId) === idx && MAPS[mId]?.type === 'adventure');
+
+  let chosenMonster = Object.values(MONSTERS).find(
+    (m) =>
+      m.mapId === char.primaryMapId &&
+      m.tier === 'normal' &&
+      (!m.modId || isModEnabled(state, m.modId))
+  );
+  if (!chosenMonster) {
+    for (const mId of candidateMaps) {
+      const m = Object.values(MONSTERS).find(
+        (mob) =>
+          mob.mapId === mId &&
+          mob.tier === 'normal' &&
+          (!mob.modId || isModEnabled(state, mob.modId))
+      );
+      if (m) {
+        chosenMonster = m;
+        break;
+      }
+    }
+  }
+  if (!chosenMonster) {
+    chosenMonster = MONSTERS.wild_rabbit;
+  }
+
+  const stageContent = getStageContentForLevel(char, stage);
+  const displayName = stageContent?.displayName ?? char.trueName;
+  const mobName = getDisplayMonster(state, chosenMonster.id)?.name ?? chosenMonster.name;
+  const mapName = getDisplayMap(state, chosenMonster.mapId).name;
+  const requiredKills = 5 + Math.floor(rng() * 6); // 5..10 kills
+  const tierFactor = Math.max(1, state.realmIndex + 1);
+
+  const quest: CharacterSideQuestEntry = {
+    id: `csq_${characterId}`,
+    characterId,
+    title: `${displayName}的试炼委托`,
+    description: `${displayName}托付你前往【${mapName}】，清剿 ${requiredKills} 只【${mobName}】以磨砺杀伐道心，完成后返回交付领奖。`,
+    targetMapId: chosenMonster.mapId,
+    targetMonsterId: chosenMonster.id,
+    targetMonsterName: mobName,
+    requiredKills,
+    currentKills: 0,
+    rewardCopper: Math.floor(1200 * tierFactor * 1.4),
+    rewardCultivationXp: Math.floor(3500 * Math.pow(1.45, Math.min(tierFactor, 20))),
+    rewardSpiritStones: Math.max(5, tierFactor * 3),
+    rewardAttrPoints: Math.max(2, Math.floor(tierFactor * 0.6)),
+    status: 'active',
+  };
+
+  state.lore.characterSideQuests[characterId] = quest;
+  const msg = `拜访【${displayName}】触发人物支线【${quest.title}】：需前往【${mapName}】击败 ${requiredKills} 只【${mobName}】！`;
+  appendLog(state, 'quest', msg, 'gold');
+  return { ok: true, message: msg, quest };
+}
+
+export function recordCharacterSideQuestKill(
+  state: GameState,
+  monsterId: string,
+  mapId: string,
+  count = 1
+): void {
+  const quests = state.lore?.characterSideQuests;
+  if (!quests || count <= 0) return;
+  for (const q of Object.values(quests)) {
+    if (q.status !== 'active') continue;
+    if (q.targetMonsterId === monsterId || (q.targetMonsterId === '*' && q.targetMapId === mapId)) {
+      const prev = q.currentKills;
+      q.currentKills = Math.min(q.requiredKills, q.currentKills + count);
+      if (q.currentKills >= q.requiredKills) {
+        q.status = 'completed';
+      }
+      if (prev < q.requiredKills && q.currentKills >= q.requiredKills) {
+        const char = LEGEND_CHARACTER_MAP[q.characterId];
+        const mapName = char ? getDisplayMap(state, char.primaryMapId).name : '对应地图';
+        appendLog(
+          state,
+          'quest',
+          `人物支线【${q.title}】击杀目标已达成（${q.currentKills}/${q.requiredKills}）！请前往【${mapName}】交付领奖。`,
+          'gold'
+        );
+      }
+    }
+  }
+}
+
+export function claimCharacterVisitQuest(
+  state: GameState,
+  characterId: string
+): { ok: boolean; message: string } {
+  const quests = state.lore?.characterSideQuests;
+  const q = quests?.[characterId];
+  if (!q) return { ok: false, message: '尚未接取该人物的拜访支线。' };
+  if (q.status === 'claimed') return { ok: false, message: '该人物支线奖励已经领取。' };
+  if (q.currentKills < q.requiredKills) {
+    return {
+      ok: false,
+      message: `击杀进度尚未完成：需击败【${q.targetMonsterName}】（${q.currentKills}/${q.requiredKills}）。`,
+    };
+  }
+  const char = LEGEND_CHARACTER_MAP[characterId];
+  if (char && state.currentMapId !== char.primaryMapId) {
+    const mapName = getDisplayMap(state, char.primaryMapId).name;
+    return {
+      ok: false,
+      message: `请返回【${mapName}】地图向该人物交付支线并领取奖励！`,
+    };
+  }
+
+  q.status = 'claimed';
+  state.copper += q.rewardCopper;
+  state.cultivationXp += q.rewardCultivationXp;
+  state.spiritRoot.spiritStones += q.rewardSpiritStones;
+  if (q.rewardAttrPoints > 0) {
+    grantUnspentAttrPoints(state, q.rewardAttrPoints);
+  }
+  const msg = `完成人物支线【${q.title}】！获得铜钱 +${formatCompactCn(q.rewardCopper)}、修为 +${formatCompactCn(q.rewardCultivationXp)}、灵石 +${q.rewardSpiritStones}、属性点 +${q.rewardAttrPoints}！`;
+  appendLog(state, 'quest', msg, 'rare');
+  return { ok: true, message: msg };
 }
