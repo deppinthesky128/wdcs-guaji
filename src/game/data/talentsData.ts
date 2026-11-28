@@ -1,4 +1,5 @@
 import type { TalentDefinition, TalentTier } from '../types';
+import { EXPANDED_TALENTS } from './talentsCatalogExpanded';
 
 export const TALENT_TIER_ORDER: TalentTier[] = [
   'R',
@@ -73,18 +74,18 @@ export const TALENT_TIER_META: Record<
 };
 
 /**
- * Full Talent & Divine Abilities Catalog (R → UEX).
+ * Full Talent & Divine Abilities Catalog (414 uniquely named talents across R → UEX):
+ *   R: 100 | SR: 80 | SSR: 60 | UR: 50 | EX: 40 | EX+: 30 | EX++: 20 | EX+++: 30 | UEX: 4
  *
- * Includes:
- * 1) Base Vanilla Xianxia Talents (no modId, zero crossover IP keywords — guarantees
- *    Immortal Emperor >=10 EX+++ & >=1 UEX requirement is achievable even with Mod OFF).
- * 2) 《完美世界 × 遮天》 Mod Signature 13-Step `他化自在` Progression Chain + 8 Special Boss
- *    Drops (`屠天秘术`, `葬土始源`, `吞天魔功`, `不灭天功`, `无始经`, `无始钟`, `轮回天功`, `花粉路`)
- *    + extra Mod lore talents.
+ * Design Invariant:
+ * - Zero talent strictly above SR (SSR, UR, EX, EX+, EX++, EX+++, UEX) can be unlocked directly by realm alone.
+ * - Every talent above SR (and signature story SR talents like 柳神宝术) requires real gameplay
+ *   achievements: full map exploration + hidden opportunities, puzzles, historical clues, boss defeats,
+ *   skill mastery, or technique mastery.
  */
 export const TALENTS: Record<string, TalentDefinition> = {
   // =========================================================================
-  // PART A: 《完美世界 × 遮天》MOD — 13阶核心进阶链（上苍之手 → 他化自在大法-独断万古版）
+  // PART A: 《完美世界 × 遮天》MOD — 13阶核心进阶链（绑定对应剧情线探索、隐藏机缘与解谜）
   // =========================================================================
   tal_mod_hand_of_heaven: {
     id: 'tal_mod_hand_of_heaven',
@@ -93,8 +94,11 @@ export const TALENTS: Record<string, TalentDefinition> = {
     chainGroup: 'tahua_chain',
     chainOrder: 1,
     minRealmIndex: 10,
-    obtainMode: 'chain_unlock',
-    unlockSource: '武圣境起可于天赋神通界面引动太古骨文觉醒（他化自在链 第 1 阶）',
+    obtainMode: 'exploration_unlock',
+    unlockSource: '完成【古迹探索】序章「赤焰山脉·古铜器残片异象」勘察后觉醒（他化自在链 第 1 阶）',
+    unlockGate: {
+      requiredExplorationNodes: ['node_v1_prologue_relic'],
+    },
     description: '至尊骨孕育的初阶攻伐神通，祭出如苍穹倾覆，一掌镇压万钧煞气。',
     effectSummary: 'ATK +18% · DEF +12% · 命中率 +8%',
     bonuses: { atkPct: 0.18, defPct: 0.12, hitRatePct: 0.08 },
@@ -109,8 +113,13 @@ export const TALENTS: Record<string, TalentDefinition> = {
     prereqTalentId: 'tal_mod_hand_of_heaven',
     prereqComprehension: 60,
     minRealmIndex: 13,
-    obtainMode: 'chain_unlock',
-    unlockSource: '需「上苍之手」感悟达 60% 且达筑基期（他化自在链 第 2 阶）',
+    obtainMode: 'exploration_unlock',
+    unlockSource:
+      '必须完成【古迹探索】第2站「石村」所有探索、隐藏机缘（含夜半焦柳光雨）与古石祭坛解谜，且「上苍之手」感悟≥60%后解锁（他化自在链 第 2 阶）',
+    unlockGate: {
+      requiredMapAllExploration: ['stone_village'],
+      requiredPuzzles: ['puz_sv_altar_pillars', 'puz_sv_hidden_willow_rain'],
+    },
     description: '古柳新生枝条蕴含的秩序神链，生机与伐戮并存，垂落万千青霞护体。',
     effectSummary: 'HP +35% · DEF +30% · 基础修炼速率 +25% · 灵力上限 +25%',
     bonuses: { maxHpPct: 0.35, defPct: 0.3, cultivationRatePct: 0.25, maxQiPct: 0.25 },
@@ -125,8 +134,13 @@ export const TALENTS: Record<string, TalentDefinition> = {
     prereqTalentId: 'tal_mod_willow_art',
     prereqComprehension: 65,
     minRealmIndex: 16,
-    obtainMode: 'chain_unlock',
-    unlockSource: '需「柳神宝术」感悟达 65% 且达化神期（他化自在链 第 3 阶）',
+    obtainMode: 'exploration_unlock',
+    unlockSource:
+      '完成【古迹探索】第5站「北海鲲鹏巢外海」全部探索与隐藏宝库解谜，且「柳神宝术」感悟≥65%后解锁（他化自在链 第 3 阶）',
+    unlockGate: {
+      requiredMapAllExploration: ['kunpeng_nest'],
+      requiredPuzzles: ['puz_kp_yinyang_array', 'puz_kp_hidden_vault_seal'],
+    },
     description: '太古十凶鲲鹏无上极速与阴阳双相宝术，化鲲潜渊、振鹏裂空，攻伐迅疾无双。',
     effectSummary: 'ATK +65% · 暴击伤害 +45% · 命中率 +25% · 技能经验倍率 +35%',
     bonuses: { atkPct: 0.65, critDmgPct: 0.45, hitRatePct: 0.25, skillXpMultPct: 0.35 },
@@ -141,8 +155,13 @@ export const TALENTS: Record<string, TalentDefinition> = {
     prereqTalentId: 'tal_mod_kunpeng_art',
     prereqComprehension: 70,
     minRealmIndex: 18,
-    obtainMode: 'chain_unlock',
-    unlockSource: '需「鲲鹏宝术」感悟达 70% 且达合体期（他化自在链 第 4 阶）',
+    obtainMode: 'exploration_unlock',
+    unlockSource:
+      '完成【古迹探索】第3站「大荒深处」全部探索、隐藏十凶残碑解谜，且「鲲鹏宝术」感悟≥70%后解锁（他化自在链 第 4 阶）',
+    unlockGate: {
+      requiredMapAllExploration: ['great_wilderness'],
+      requiredPuzzles: ['puz_gw_ancient_stele', 'puz_gw_baiduan_key', 'puz_gw_hidden_ten_fiends'],
+    },
     description: '执掌诸天劫雷的无上雷道宝术，引九霄天罚洗礼肉身与神识，破尽一切邪妄。',
     effectSummary: 'ATK +110% · 暴击伤害 +80% · 神识强度 +70% · 基础修炼速率 +55%',
     bonuses: { atkPct: 1.1, critDmgPct: 0.8, spiritSensePct: 0.7, cultivationRatePct: 0.55 },
@@ -157,8 +176,13 @@ export const TALENTS: Record<string, TalentDefinition> = {
     prereqTalentId: 'tal_mod_thunder_emperor_art',
     prereqComprehension: 75,
     minRealmIndex: 20,
-    obtainMode: 'chain_unlock',
-    unlockSource: '需「雷帝宝术」感悟达 75% 且达渡劫期（他化自在链 第 5 阶）',
+    obtainMode: 'exploration_unlock',
+    unlockSource:
+      '完成【古迹探索】第4站「百断山秘境」全部探索与五行封印/古镜隐藏解谜，且「雷帝宝术」感悟≥75%后解锁（他化自在链 第 5 阶）',
+    unlockGate: {
+      requiredMapAllExploration: ['baiduan_mountain'],
+      requiredPuzzles: ['puz_bd_five_elements_seal', 'puz_bd_ancient_stele_align', 'puz_bd_hidden_mirror_echo'],
+    },
     description: '十凶之首真龙一脉散手与逆鳞大道，龙威震慑万域，肉身气血与攻击倍增。',
     effectSummary: 'ATK +180% · HP +160% · DEF +140% · 暴击伤害 +110%',
     bonuses: { atkPct: 1.8, maxHpPct: 1.6, defPct: 1.4, critDmgPct: 1.1 },
@@ -173,8 +197,12 @@ export const TALENTS: Record<string, TalentDefinition> = {
     prereqTalentId: 'tal_mod_true_dragon_art',
     prereqComprehension: 75,
     minRealmIndex: 22,
-    obtainMode: 'chain_unlock',
-    unlockSource: '需「真龙宝术」感悟达 75% 且达真仙境（他化自在链 第 6 阶）',
+    obtainMode: 'exploration_unlock',
+    unlockSource:
+      '完成第二卷「北海外围」与「鲲鹏巢外围」全部探索与隐藏机缘，且「真龙宝术」感悟≥75%后解锁（他化自在链 第 6 阶）',
+    unlockGate: {
+      requiredMapAllExploration: ['beihai_outer', 'kunpeng_outer_nest'],
+    },
     description: '瑞兽麒麟所承仙古圣道，踏步生莲，祥瑞加身，大幅催升修为吸纳与技能领悟。',
     effectSummary: 'HP +220% · 灵力上限 +220% · 基础修炼速率 +160% · 技能经验倍率 +140%',
     bonuses: { maxHpPct: 2.2, maxQiPct: 2.2, cultivationRatePct: 1.6, skillXpMultPct: 1.4 },
@@ -189,8 +217,13 @@ export const TALENTS: Record<string, TalentDefinition> = {
     prereqTalentId: 'tal_mod_qilin_art',
     prereqComprehension: 80,
     minRealmIndex: 23,
-    obtainMode: 'chain_unlock',
-    unlockSource: '需「麒麟宝术」感悟达 80% 且达金仙境（他化自在链 第 7 阶）',
+    obtainMode: 'exploration_unlock',
+    unlockSource:
+      '完成第二卷「鲲鹏外殿」全探索并勘破「百断山十凶残纹」与「仙古纪元断代碑文」古史线索，且「麒麟宝术」感悟≥80%后解锁（他化自在链 第 7 阶）',
+    unlockGate: {
+      requiredMapAllExploration: ['kunpeng_outer_hall'],
+      requiredClues: ['clue_baiduan_ten_vicious', 'clue_xiangu_war_stele'],
+    },
     description: '摒弃外借仙种之法，以自身肉壳为道种、开启人体无穷门户，万劫不磨。',
     effectSummary: 'ATK +240% · DEF +260% · HP +280% · 神识强度 +180%',
     bonuses: { atkPct: 2.4, defPct: 2.6, maxHpPct: 2.8, spiritSensePct: 1.8 },
@@ -205,8 +238,13 @@ export const TALENTS: Record<string, TalentDefinition> = {
     prereqTalentId: 'tal_mod_body_as_seed',
     prereqComprehension: 80,
     minRealmIndex: 24,
-    obtainMode: 'chain_unlock',
-    unlockSource: '需「以身为种」感悟达 80% 且达太乙金仙境（他化自在链 第 8 阶）',
+    obtainMode: 'exploration_unlock',
+    unlockSource:
+      '完成第二卷「鲲鹏核心区域」全探索与传承古碑解谜，且「以身为种」感悟≥80%后解锁（他化自在链 第 8 阶）',
+    unlockGate: {
+      requiredMapAllExploration: ['kunpeng_core_zone'],
+      requiredPuzzles: ['puz_v2_kpc_inheritance_stele'],
+    },
     description: '乱古炼体至高古经，锤炼不朽元神与金刚仙骨，肉身成帝之基。',
     effectSummary: 'HP +320% · DEF +320% · 灵力上限 +240% · 命中率 +120%',
     bonuses: { maxHpPct: 3.2, defPct: 3.2, maxQiPct: 2.4, hitRatePct: 1.2 },
@@ -221,8 +259,14 @@ export const TALENTS: Record<string, TalentDefinition> = {
     prereqTalentId: 'tal_mod_immortal_scripture',
     prereqComprehension: 85,
     minRealmIndex: 25,
-    obtainMode: 'chain_unlock',
-    unlockSource: '需「不灭经」感悟达 85% 且达大罗金仙境（他化自在链 第 9 阶）',
+    obtainMode: 'exploration_unlock',
+    unlockSource:
+      '完成「鲲鹏试炼秘殿」全探索、十凶鲲鹏传承达 3 阶并勘破「帝关边荒战矛」线索，且「不灭经」感悟≥85%后解锁（他化自在链 第 9 阶）',
+    unlockGate: {
+      requiredMapAllExploration: ['kunpeng_trial_sanctum'],
+      requiredKunpengStage: 3,
+      requiredClues: ['clue_imperial_pass_spear'],
+    },
     description: '九叶剑草绝世杀伐剑诀，一株草斩尽日月星辰，剑意贯穿诸天星域。',
     effectSummary: 'ATK +420% · 暴击伤害 +320% · 命中率 +200% · 神识强度 +240%',
     bonuses: { atkPct: 4.2, critDmgPct: 3.2, hitRatePct: 2.0, spiritSensePct: 2.4 },
@@ -237,8 +281,13 @@ export const TALENTS: Record<string, TalentDefinition> = {
     prereqTalentId: 'tal_mod_grass_sword_art',
     prereqComprehension: 85,
     minRealmIndex: 26,
-    obtainMode: 'chain_unlock',
-    unlockSource: '需「草灭剑诀」感悟达 85% 且达仙尊境（他化自在链 第 10 阶）',
+    obtainMode: 'exploration_unlock',
+    unlockSource:
+      '勘破「紫山帝钟回响」与「界海堤坝脚印」古史线索、击败「安澜投影」与「苍帝」，且「草灭剑诀」感悟≥85%后解锁（他化自在链 第 10 阶）',
+    unlockGate: {
+      requiredClues: ['clue_purple_mountain_bell', 'clue_sea_dam_footprints'],
+      requiredDefeatedBosses: ['anlan_projection', 'special_boss_cangdi'],
+    },
     description: '叩响时光长河之古钟，凝滞敌手纪元寿元，加速自身万载苦修一瞬悟道。',
     effectSummary: '基础修炼速率 +380% · 技能经验倍率 +350% · DEF +360% · 灵力上限 +380%',
     bonuses: { cultivationRatePct: 3.8, skillXpMultPct: 3.5, defPct: 3.6, maxQiPct: 3.8 },
@@ -253,8 +302,14 @@ export const TALENTS: Record<string, TalentDefinition> = {
     prereqTalentId: 'tal_mod_bell_of_time',
     prereqComprehension: 90,
     minRealmIndex: 27,
-    obtainMode: 'chain_unlock',
-    unlockSource: '需「岁月之钟」感悟达 90% 且达仙王境（他化自在链 第 11 阶）',
+    obtainMode: 'exploration_unlock',
+    unlockSource:
+      '贯通石村全探索、勘破「石村焦柳异象」与「终极古地」古史线索并击败「鸿帝」「羽帝」，且「岁月之钟」感悟≥90%后解锁（他化自在链 第 11 阶）',
+    unlockGate: {
+      requiredMapAllExploration: ['stone_village'],
+      requiredClues: ['clue_stone_village_willow', 'clue_ultimate_ancient_land'],
+      requiredDefeatedBosses: ['special_boss_hongdi', 'special_boss_yudi'],
+    },
     description: '祖祭灵演化诸天轮回之极道帝法，涅槃重生、万法不侵，撑开一方古界生灭。',
     effectSummary: 'ATK +560% · HP +600% · DEF +560% · 基础修炼速率 +480% · 神识强度 +480%',
     bonuses: {
@@ -275,8 +330,18 @@ export const TALENTS: Record<string, TalentDefinition> = {
     prereqTalentId: 'tal_mod_willow_method',
     prereqComprehension: 95,
     minRealmIndex: 28,
-    obtainMode: 'chain_unlock',
-    unlockSource: '需「柳神法」感悟达 95% 且达准仙帝境（他化自在链 第 12 阶）',
+    obtainMode: 'exploration_unlock',
+    unlockSource:
+      '斩灭界海黑暗四巨头（苍帝、鸿帝、羽帝、灭世老人）、十凶鲲鹏传承达 4 阶，且「柳神法」感悟≥95%后解锁（他化自在链 第 12 阶）',
+    unlockGate: {
+      requiredDefeatedBosses: [
+        'special_boss_cangdi',
+        'special_boss_hongdi',
+        'special_boss_yudi',
+        'special_boss_mieshi',
+      ],
+      requiredKunpengStage: 4,
+    },
     description: '初具雏形的无上帝法，可化古今强敌、借岁月留影助战，已隐隐触及时间长河因果。',
     effectSummary: 'ATK +720% · HP +720% · DEF +700% · 暴击伤害 +600% · 灵力上限 +650% · 命中率 +500%',
     bonuses: {
@@ -299,8 +364,14 @@ export const TALENTS: Record<string, TalentDefinition> = {
     prereqTalentId: 'tal_mod_tahua_quasi',
     prereqComprehension: 100,
     minRealmIndex: 28,
-    obtainMode: 'chain_unlock',
-    unlockSource: '需「他化自在大法-准帝版」感悟圆满（100%）且达准仙帝境觉醒（唯一，不可重复获取）',
+    obtainMode: 'exploration_unlock',
+    unlockSource:
+      '击败终极古地「尸骸仙帝」、完成鲲鹏核心区与试炼秘殿全探索并勘破「终极古地」古史，且「他化自在大法-准帝版」感悟 100% 后觉醒（唯一，不可重复获取）',
+    unlockGate: {
+      requiredDefeatedBosses: ['special_boss_corpse_emperor'],
+      requiredClues: ['clue_ultimate_ancient_land'],
+      requiredMapAllExploration: ['kunpeng_core_zone', 'kunpeng_trial_sanctum'],
+    },
     description:
       '《完美世界》中荒天帝石昊修炼并最终完善的无上帝法，能够化万物、化岁月、化强者，突破时空与因果限制，堪称玄幻界最强神通。（唯一，不可重复获取，仙帝 / 祭道级底牌）他化万古，召 4 尊自身投影，古今同伐，可借时光重聚肉身。',
     effectSummary:
@@ -320,7 +391,7 @@ export const TALENTS: Record<string, TalentDefinition> = {
   },
 
   // =========================================================================
-  // PART B: 《完美世界 × 遮天》MOD — 仙帝秘境特殊 BOSS 掉落 EX+++ & UEX 神通
+  // PART B: 《完美世界 × 遮天》MOD — 仙帝秘境特殊 BOSS 掉落与古史探索 EX+++ & UEX 神通
   // =========================================================================
   tal_mod_tutian_secret: {
     id: 'tal_mod_tutian_secret',
@@ -432,14 +503,17 @@ export const TALENTS: Record<string, TalentDefinition> = {
     modId: 'perfect_zhetian',
   },
 
-  // Additional Mod EX+++ lore talents so Mod players also have rich EX+++ choices
+  // Extra Mod EX+++ lore talents — strictly exploration/clue/boss gated (zero realm-only unlocks!)
   tal_mod_six_reincarnation_fist: {
     id: 'tal_mod_six_reincarnation_fist',
     name: '六道轮回天功',
     tier: 'EX+++',
-    minRealmIndex: 27,
-    obtainMode: 'realm_unlock',
-    unlockSource: '达仙王境且感悟太古战意觉醒',
+    obtainMode: 'exploration_unlock',
+    unlockSource: '勘破「轮回印记残碑」与「仙古纪元断代碑文」线索并击败黑暗准仙帝「苍帝」后解锁',
+    unlockGate: {
+      requiredClues: ['clue_duande_reincarnation_seal', 'clue_xiangu_war_stele'],
+      requiredDefeatedBosses: ['special_boss_cangdi'],
+    },
     description: '融合六种极道宝术的盖世拳印，六道齐转可碾碎仙王法身。',
     effectSummary: 'ATK +580% · 暴击伤害 +500% · 命中率 +400%',
     bonuses: { atkPct: 5.8, critDmgPct: 5.0, hitRatePct: 4.0 },
@@ -449,9 +523,13 @@ export const TALENTS: Record<string, TalentDefinition> = {
     id: 'tal_mod_phoenix_nirvana',
     name: '真凰不死涅槃术',
     tier: 'EX+++',
-    minRealmIndex: 27,
-    obtainMode: 'realm_unlock',
-    unlockSource: '达仙王境领悟十凶涅槃大道觉醒',
+    obtainMode: 'exploration_unlock',
+    unlockSource: '完成「鲲鹏核心区域」全探索与隐藏机缘、十凶传承达 3 阶并击败「鸿帝」后解锁',
+    unlockGate: {
+      requiredMapAllExploration: ['kunpeng_core_zone'],
+      requiredKunpengStage: 3,
+      requiredDefeatedBosses: ['special_boss_hongdi'],
+    },
     description: '真凰浴火重生的无上长生神通，气血越盛战意愈狂。',
     effectSummary: 'HP +620% · DEF +540% · 基础修炼速率 +460%',
     bonuses: { maxHpPct: 6.2, defPct: 5.4, cultivationRatePct: 4.6 },
@@ -461,9 +539,13 @@ export const TALENTS: Record<string, TalentDefinition> = {
     id: 'tal_mod_xingtian_battle_soul',
     name: '天角蚁极力神通',
     tier: 'EX+++',
-    minRealmIndex: 28,
-    obtainMode: 'realm_unlock',
-    unlockSource: '达准仙帝境领悟极致肉身力道觉醒',
+    obtainMode: 'exploration_unlock',
+    unlockSource: '通关「鲲鹏试炼秘殿」全探索与终极悟道解谜，并击败「灭世老人」后解锁',
+    unlockGate: {
+      requiredMapAllExploration: ['kunpeng_trial_sanctum'],
+      requiredPuzzles: ['puz_v2_kpt_final_comprehension'],
+      requiredDefeatedBosses: ['special_boss_mieshi'],
+    },
     description: '十凶天角蚁一脉的纯力极境，举手投足崩裂星河。',
     effectSummary: 'ATK +640% · DEF +580% · HP +560%',
     bonuses: { atkPct: 6.4, defPct: 5.8, maxHpPct: 5.6 },
@@ -471,7 +553,7 @@ export const TALENTS: Record<string, TalentDefinition> = {
   },
 
   // =========================================================================
-  // PART C: 基础游戏原版天赋神通（R → UEX，无任何跨作品敏感词，保障纯净模式闭环）
+  // PART C: 基础游戏原版核心天赋神通（R/SR 可境界领悟，SSR 及以上全部绑定实战/技能/功法试炼）
   // =========================================================================
   tal_base_sword_heart: {
     id: 'tal_base_sword_heart',
@@ -499,9 +581,12 @@ export const TALENTS: Record<string, TalentDefinition> = {
     id: 'tal_base_five_el_spirit',
     name: '五行通灵道体',
     tier: 'SSR',
-    minRealmIndex: 13,
-    obtainMode: 'realm_unlock',
-    unlockSource: '筑基期觉醒',
+    obtainMode: 'challenge_unlock',
+    unlockSource: '击败【云雾灵脉】首领「云雾蛟龙」且「五行修炼」技能达 Lv.15 后解锁',
+    unlockGate: {
+      requiredDefeatedBosses: ['mist_jade_dragon'],
+      requiredSkills: { fiveElements: 15 },
+    },
     description: '金木水火土五行灵气自发环绕周身，吐纳修炼与法力池大幅扩张。',
     effectSummary: '灵力上限 +60% · 基础修炼速率 +55% · 神识强度 +45%',
     bonuses: { maxQiPct: 0.6, cultivationRatePct: 0.55, spiritSensePct: 0.45 },
@@ -510,9 +595,13 @@ export const TALENTS: Record<string, TalentDefinition> = {
     id: 'tal_base_astral_eye',
     name: '太虚破妄神瞳',
     tier: 'UR',
-    minRealmIndex: 17,
-    obtainMode: 'realm_unlock',
-    unlockSource: '炼虚期觉醒',
+    obtainMode: 'challenge_unlock',
+    unlockSource: '击败高阶古墟首领「九州古战残灵」、身法达 Lv.40 且 2 门功法达 30 重后解锁',
+    unlockGate: {
+      requiredDefeatedBosses: ['xiangu_war_remnant'],
+      requiredSkills: { footwork: 40 },
+      requiredTechniqueLevel: { minLevel: 30, count: 2 },
+    },
     description: '一眼洞穿虚空阵纹与敌手破绽，攻伐精准致命。',
     effectSummary: 'ATK +105% · 暴击伤害 +85% · 命中率 +65% · 神识强度 +80%',
     bonuses: { atkPct: 1.05, critDmgPct: 0.85, hitRatePct: 0.65, spiritSensePct: 0.8 },
@@ -521,9 +610,13 @@ export const TALENTS: Record<string, TalentDefinition> = {
     id: 'tal_base_star_river_body',
     name: '周天星辰法身',
     tier: 'EX',
-    minRealmIndex: 20,
-    obtainMode: 'realm_unlock',
-    unlockSource: '渡劫期觉醒',
+    obtainMode: 'challenge_unlock',
+    unlockSource: '击败「天外古王虚影」、炼体与引气达 Lv.55 且 3 门功法达 45 重后解锁',
+    unlockGate: {
+      requiredDefeatedBosses: ['anlan_projection'],
+      requiredSkills: { defense: 55, qiBreathing: 55 },
+      requiredTechniqueLevel: { minLevel: 45, count: 3 },
+    },
     description: '引三百六十五颗主星之力淬炼法身，攻防一体、气吞星海。',
     effectSummary: 'ATK +170% · DEF +160% · HP +175% · 灵力上限 +140%',
     bonuses: { atkPct: 1.7, defPct: 1.6, maxHpPct: 1.75, maxQiPct: 1.4 },
@@ -532,9 +625,12 @@ export const TALENTS: Record<string, TalentDefinition> = {
     id: 'tal_base_chaos_embryo',
     name: '鸿蒙混沌道胎',
     tier: 'EX+',
-    minRealmIndex: 23,
-    obtainMode: 'realm_unlock',
-    unlockSource: '金仙境觉醒',
+    obtainMode: 'challenge_unlock',
+    unlockSource: '击败「古星禁区黑影」与「诡异仙尊·第一尊」且丹道达 Lv.70 后解锁',
+    unlockGate: {
+      requiredDefeatedBosses: ['forbidden_zone_shadow', 'end_xianzun_1'],
+      requiredSkills: { alchemy: 70 },
+    },
     description: '胸腹蕴养一缕鸿蒙清气，万法亲和，修炼与悟道一日千里。',
     effectSummary: 'ATK +250% · HP +260% · 基础修炼速率 +220% · 技能经验倍率 +200%',
     bonuses: { atkPct: 2.5, maxHpPct: 2.6, cultivationRatePct: 2.2, skillXpMultPct: 2.0 },
@@ -543,22 +639,28 @@ export const TALENTS: Record<string, TalentDefinition> = {
     id: 'tal_base_sky_sever_intent',
     name: '斩道裂穹剑意',
     tier: 'EX++',
-    minRealmIndex: 25,
-    obtainMode: 'realm_unlock',
-    unlockSource: '大罗金仙境觉醒',
+    obtainMode: 'challenge_unlock',
+    unlockSource: '击败「无尽星海残王」与「诡异仙王·第一尊」且剑术达 Lv.80 后解锁',
+    unlockGate: {
+      requiredDefeatedBosses: ['sea_king_remnant', 'end_xianwang_1'],
+      requiredSkills: { swordsmanship: 80 },
+    },
     description: '斩断枷锁与法则束缚的极道剑意，破防凌厉无匹。',
     effectSummary: 'ATK +400% · 暴击伤害 +340% · 命中率 +220% · 神识强度 +260%',
     bonuses: { atkPct: 4.0, critDmgPct: 3.4, hitRatePct: 2.2, spiritSensePct: 2.6 },
   },
 
-  // 10 原版 EX+++ 神通（确保纯净模式也可凑齐 10 个 EX+++ 突破仙帝！）
+  // 10 原版核心 EX+++ 神通（全部绑定高阶诡异首领战果与技能/功法试炼，纯净模式可独立闭环达成仙帝前置）
   tal_base_ex3_taiyi_sword: {
     id: 'tal_base_ex3_taiyi_sword',
     name: '太乙诛邪御剑典',
     tier: 'EX+++',
-    minRealmIndex: 26,
-    obtainMode: 'realm_unlock',
-    unlockSource: '达仙尊境觉醒',
+    obtainMode: 'challenge_unlock',
+    unlockSource: '击败「诡异仙尊·第一尊」至「第三尊」且剑术达 Lv.85 后解锁',
+    unlockGate: {
+      requiredDefeatedBosses: ['end_xianzun_1', 'end_xianzun_3'],
+      requiredSkills: { swordsmanship: 85 },
+    },
     description: '以仙尊道果化生万千飞剑，剑光纵横九天十地。',
     effectSummary: 'ATK +520% · 暴击伤害 +420% · 命中率 +360%',
     bonuses: { atkPct: 5.2, critDmgPct: 4.2, hitRatePct: 3.6 },
@@ -567,9 +669,12 @@ export const TALENTS: Record<string, TalentDefinition> = {
     id: 'tal_base_ex3_xuanhuang_aegis',
     name: '玄黄母气镇世诀',
     tier: 'EX+++',
-    minRealmIndex: 26,
-    obtainMode: 'realm_unlock',
-    unlockSource: '达仙尊境觉醒',
+    obtainMode: 'challenge_unlock',
+    unlockSource: '击败「诡异仙尊·第五尊」且锻造与炼体达 Lv.85 后解锁',
+    unlockGate: {
+      requiredDefeatedBosses: ['end_xianzun_5'],
+      requiredSkills: { forging: 85, defense: 85 },
+    },
     description: '垂落玄黄母气瀑布护体，万法难伤其分毫。',
     effectSummary: 'DEF +560% · HP +580% · 灵力上限 +420%',
     bonuses: { defPct: 5.6, maxHpPct: 5.8, maxQiPct: 4.2 },
@@ -578,9 +683,12 @@ export const TALENTS: Record<string, TalentDefinition> = {
     id: 'tal_base_ex3_nine_heavens_thunder',
     name: '九霄紫薇神雷律',
     tier: 'EX+++',
-    minRealmIndex: 26,
-    obtainMode: 'realm_unlock',
-    unlockSource: '达仙尊境觉醒',
+    obtainMode: 'challenge_unlock',
+    unlockSource: '击败「诡异仙尊·第七尊」与「天外古王虚影」且引气达 Lv.85 后解锁',
+    unlockGate: {
+      requiredDefeatedBosses: ['end_xianzun_7', 'anlan_projection'],
+      requiredSkills: { qiBreathing: 85 },
+    },
     description: '代天行罚、号令紫薇天雷，涤荡诸天诡异煞气。',
     effectSummary: 'ATK +540% · 神识强度 +480% · 暴击伤害 +440%',
     bonuses: { atkPct: 5.4, spiritSensePct: 4.8, critDmgPct: 4.4 },
@@ -589,9 +697,12 @@ export const TALENTS: Record<string, TalentDefinition> = {
     id: 'tal_base_ex3_yin_yang_furnace',
     name: '阴阳造化熔天炉',
     tier: 'EX+++',
-    minRealmIndex: 27,
-    obtainMode: 'realm_unlock',
-    unlockSource: '达仙王境觉醒',
+    obtainMode: 'challenge_unlock',
+    unlockSource: '击败「诡异仙尊·第十尊」且炼丹与五行吐纳达 Lv.88 后解锁',
+    unlockGate: {
+      requiredDefeatedBosses: ['end_xianzun_10'],
+      requiredSkills: { alchemy: 88, fiveElements: 88 },
+    },
     description: '以天地为炉、阴阳为炭，炼化敌手攻势反哺自身修为。',
     effectSummary: 'HP +580% · 灵力上限 +560% · 基础修炼速率 +480%',
     bonuses: { maxHpPct: 5.8, maxQiPct: 5.6, cultivationRatePct: 4.8 },
@@ -600,9 +711,12 @@ export const TALENTS: Record<string, TalentDefinition> = {
     id: 'tal_base_ex3_void_dominion',
     name: '太虚空间真解',
     tier: 'EX+++',
-    minRealmIndex: 27,
-    obtainMode: 'realm_unlock',
-    unlockSource: '达仙王境觉醒',
+    obtainMode: 'challenge_unlock',
+    unlockSource: '击败「诡异仙王·第三尊」且身法达 Lv.90 后解锁',
+    unlockGate: {
+      requiredDefeatedBosses: ['end_xianwang_3'],
+      requiredSkills: { footwork: 90 },
+    },
     description: '缩地成寸、咫尺天涯，以空间法则折叠杀机。',
     effectSummary: '命中率 +480% · 闪避率 +180% · ATK +550%',
     bonuses: { hitRatePct: 4.8, dodgeRatePct: 1.8, atkPct: 5.5 },
@@ -611,9 +725,12 @@ export const TALENTS: Record<string, TalentDefinition> = {
     id: 'tal_base_ex3_five_virtues_cycle',
     name: '五行大衍归藏录',
     tier: 'EX+++',
-    minRealmIndex: 27,
-    obtainMode: 'realm_unlock',
-    unlockSource: '达仙王境觉醒',
+    obtainMode: 'challenge_unlock',
+    unlockSource: '击败「诡异仙王·第六尊」且采矿/采药/伐木均达 Lv.88 后解锁',
+    unlockGate: {
+      requiredDefeatedBosses: ['end_xianwang_6'],
+      requiredSkills: { mining: 88, herbalism: 88, woodcutting: 88 },
+    },
     description: '五行相生永动不绝，令技艺熟练与功法参悟暴涨。',
     effectSummary: '技能经验倍率 +520% · 基础修炼速率 +500% · 灵力上限 +540%',
     bonuses: { skillXpMultPct: 5.2, cultivationRatePct: 5.0, maxQiPct: 5.4 },
@@ -622,9 +739,12 @@ export const TALENTS: Record<string, TalentDefinition> = {
     id: 'tal_base_ex3_primordial_soul',
     name: '太素元神不朽篇',
     tier: 'EX+++',
-    minRealmIndex: 28,
-    obtainMode: 'realm_unlock',
-    unlockSource: '达准仙帝境觉醒',
+    obtainMode: 'challenge_unlock',
+    unlockSource: '击败「诡异仙王·第十尊」且引气与五行达 Lv.92 后解锁',
+    unlockGate: {
+      requiredDefeatedBosses: ['end_xianwang_10'],
+      requiredSkills: { qiBreathing: 92, fiveElements: 92 },
+    },
     description: '元神寄托虚空大道，一念覆盖星海，神识镇压万邪。',
     effectSummary: '神识强度 +640% · 灵力上限 +600% · DEF +560%',
     bonuses: { spiritSensePct: 6.4, maxQiPct: 6.0, defPct: 5.6 },
@@ -633,9 +753,12 @@ export const TALENTS: Record<string, TalentDefinition> = {
     id: 'tal_base_ex3_blood_ocean_body',
     name: '万劫不磨圣血经',
     tier: 'EX+++',
-    minRealmIndex: 28,
-    obtainMode: 'realm_unlock',
-    unlockSource: '达准仙帝境觉醒',
+    obtainMode: 'challenge_unlock',
+    unlockSource: '击败「诡异准仙帝·第三尊」与「暗渊准帝回影」且炼体达 Lv.95 后解锁',
+    unlockGate: {
+      requiredDefeatedBosses: ['end_quasidi_3', 'dark_quasi_emperor_echo'],
+      requiredSkills: { defense: 95 },
+    },
     description: '滴血重生、气血如汪洋沸腾，强横体魄硬撼道祖神威。',
     effectSummary: 'HP +660% · DEF +620% · ATK +540%',
     bonuses: { maxHpPct: 6.6, defPct: 6.2, atkPct: 5.4 },
@@ -644,9 +767,12 @@ export const TALENTS: Record<string, TalentDefinition> = {
     id: 'tal_base_ex3_time_sands',
     name: '光阴长河定世书',
     tier: 'EX+++',
-    minRealmIndex: 28,
-    obtainMode: 'realm_unlock',
-    unlockSource: '达准仙帝境觉醒',
+    obtainMode: 'challenge_unlock',
+    unlockSource: '击败「诡异准仙帝·第七尊」且至少 3 门功法修至 80 重后解锁',
+    unlockGate: {
+      requiredDefeatedBosses: ['end_quasidi_7'],
+      requiredTechniqueLevel: { minLevel: 80, count: 3 },
+    },
     description: '借光阴流速凝练道果，刹那芳华抵得上凡俗万载苦修。',
     effectSummary: '基础修炼速率 +620% · 技能经验倍率 +580% · 暴击伤害 +500%',
     bonuses: { cultivationRatePct: 6.2, skillXpMultPct: 5.8, critDmgPct: 5.0 },
@@ -655,15 +781,18 @@ export const TALENTS: Record<string, TalentDefinition> = {
     id: 'tal_base_ex3_myriad_dao_blade',
     name: '万道归一斩天诀',
     tier: 'EX+++',
-    minRealmIndex: 28,
-    obtainMode: 'realm_unlock',
-    unlockSource: '达准仙帝境觉醒',
+    obtainMode: 'challenge_unlock',
+    unlockSource: '击败「诡异准仙帝·第十尊」且剑术与刀法达 Lv.95 后解锁',
+    unlockGate: {
+      requiredDefeatedBosses: ['end_quasidi_10'],
+      requiredSkills: { swordsmanship: 95, bladecraft: 95 },
+    },
     description: '融汇三千大道于一锋，所向披靡，破尽准仙帝之壁垒。',
     effectSummary: 'ATK +660% · 暴击伤害 +580% · 命中率 +520%',
     bonuses: { atkPct: 6.6, critDmgPct: 5.8, hitRatePct: 5.2 },
   },
 
-  // 1 原版 UEX 神通（确保纯净模式也可凑齐 1 个 UEX 突破仙帝！）
+  // 原版核心 UEX 神通（绑定终极试炼 + 前置圆满，绝非直接境界觉醒）
   tal_base_uex_primordial_origin: {
     id: 'tal_base_uex_primordial_origin',
     name: '太初万道归元诀',
@@ -671,9 +800,14 @@ export const TALENTS: Record<string, TalentDefinition> = {
     unique: true,
     prereqTalentId: 'tal_base_ex3_myriad_dao_blade',
     prereqComprehension: 100,
-    minRealmIndex: 28,
-    obtainMode: 'chain_unlock',
-    unlockSource: '需「万道归一斩天诀」感悟圆满（100%）且达准仙帝境觉醒（唯一，不可重复获取）',
+    obtainMode: 'challenge_unlock',
+    unlockSource:
+      '击败「诡异准仙帝·第十尊」与「枯寂古帝残影」、累计斩灭 100 名准仙帝级首领，且「万道归一斩天诀」感悟 100% 后觉醒（唯一，不可重复获取）',
+    unlockGate: {
+      requiredDefeatedBosses: ['end_quasidi_10', 'corpse_emperor_remnant'],
+      requiredBossCategoryKills: { quasidi: 100 },
+      requiredTechniqueLevel: { minLevel: 80, count: 4 },
+    },
     description:
       '立足太初未分之境，执掌万道归元与时空本源的无上神通，演化四象化身同伐诸敌，乃原版修仙体系登临仙帝之终极底牌。',
     effectSummary:
@@ -690,6 +824,11 @@ export const TALENTS: Record<string, TalentDefinition> = {
       spiritSensePct: 9.5,
     },
   },
+
+  // =========================================================================
+  // PART D: 全九阶扩充神通库（补足至 R:100 / SR:80 / SSR:60 / UR:50 / EX:40 / EX+:30 / EX++:20 / EX+++:30 / UEX:4）
+  // =========================================================================
+  ...EXPANDED_TALENTS,
 };
 
 export const TALENT_LIST: TalentDefinition[] = Object.values(TALENTS);
@@ -699,4 +838,5 @@ export const TAHUA_CHAIN_IDS: string[] = TALENT_LIST.filter(
 )
   .sort((a, b) => (a.chainOrder ?? 0) - (b.chainOrder ?? 0))
   .map((t) => t.id);
+
 

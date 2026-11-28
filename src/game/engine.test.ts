@@ -826,6 +826,7 @@ test('vanilla default mode keeps Perfect World & Zhetian Mod Pack OFF with zero 
       const r = getDisplayRealm(state, idx);
       return `${r.fullName} ${r.description} ${r.breakthroughReq.trialBossName ?? ''}`;
     }),
+    ...getVisibleTalents(state).map((t) => `${t.name} ${t.description} ${t.unlockSource}`),
   ].join('\n');
 
   for (const kw of forbiddenKeywords) {
@@ -1953,24 +1954,105 @@ test('Stage 7 Interactive Exploration: npc_gw_herb_elder hand-in, Historical Clu
   assert.ok(state.cultivationXp > xpBefore);
 });
 
-test('Stage 7 Talents (天赋神通) 9 Tiers R->UEX, 13-Step 他化自在 Evolution (+1000% Unique), Vanilla Isolation & Mod Hot-Toggle', () => {
+test('Stage 7 Talents (天赋神通) 414 Catalog Counts, Zero Realm-Only >SR, 柳神宝术 Stone Village Gate, 13-Step 他化自在 Evolution & Mod Hot-Toggle', () => {
   const state = createInitialGameState('荒天帝传人', 1000);
 
-  // All 9 tiers exist in catalog
+  // 1. Exact target counts across all 9 tiers (Total = 414) + zero duplicate names
+  const expectedCounts: Record<string, number> = {
+    R: 100,
+    SR: 80,
+    SSR: 60,
+    UR: 50,
+    EX: 40,
+    'EX+': 30,
+    'EX++': 20,
+    'EX+++': 30,
+    UEX: 4,
+  };
   for (const tier of TALENT_TIER_ORDER) {
-    assert.ok(
-      TALENT_LIST.some((t) => t.tier === tier),
-      `Missing talent tier ${tier}`
+    const actual = TALENT_LIST.filter((t) => t.tier === tier).length;
+    assert.equal(
+      actual,
+      expectedCounts[tier],
+      `Tier ${tier} must have exactly ${expectedCounts[tier]} talents (got ${actual})`
     );
   }
+  assert.equal(TALENT_LIST.length, 414);
+  const uniqueNames = new Set(TALENT_LIST.map((t) => t.name));
+  assert.equal(uniqueNames.size, TALENT_LIST.length, 'Every talent must have a distinct name');
 
-  // Vanilla (Mod OFF) hides Mod talents cleanly & still provides >=10 EX+++ and >=1 UEX
+  // 2. Strict Invariant: NO talent strictly above SR may use realm_unlock or lack a real gameplay unlockGate / boss_drop
+  const aboveSrTiers = new Set(['SSR', 'UR', 'EX', 'EX+', 'EX++', 'EX+++', 'UEX']);
+  for (const t of TALENT_LIST) {
+    if (!aboveSrTiers.has(t.tier)) continue;
+    assert.notEqual(
+      t.obtainMode,
+      'realm_unlock',
+      `Talent ${t.id} (${t.tier} ${t.name}) strictly above SR must NOT be realm_unlock`
+    );
+    if (t.obtainMode !== 'boss_drop') {
+      const g = t.unlockGate;
+      const hasRealGate = Boolean(
+        g &&
+          ((g.requiredMapAllExploration?.length ?? 0) > 0 ||
+            (g.requiredExplorationNodes?.length ?? 0) > 0 ||
+            (g.requiredPuzzles?.length ?? 0) > 0 ||
+            (g.requiredClues?.length ?? 0) > 0 ||
+            (g.requiredPlotFlags?.length ?? 0) > 0 ||
+            (g.requiredDefeatedBosses?.length ?? 0) > 0 ||
+            (g.requiredMonsterKills?.length ?? 0) > 0 ||
+            Object.keys(g.requiredBossCategoryKills ?? {}).length > 0 ||
+            Object.keys(g.requiredSkills ?? {}).length > 0 ||
+            (g.requiredQuests?.length ?? 0) > 0 ||
+            g.requiredKunpengStage !== undefined ||
+            (g.requiredUnlockedMaps?.length ?? 0) > 0 ||
+            g.requiredTechniqueLevel !== undefined)
+      );
+      assert.equal(
+        hasRealGate,
+        true,
+        `Talent ${t.id} (${t.tier} ${t.name}) strictly above SR must have a concrete unlockGate`
+      );
+    }
+  }
+
+  // 2b. Referential Integrity Audit across ALL 414 talents: every referenced skill, boss, monster, node, puzzle, clue, map must exist
+  const validNodeIds = new Set(EXPLORATION_NODES.map((n) => n.id));
+  const validClueIds = new Set(HISTORICAL_CLUES.map((c) => c.id));
+  const validMapIds = new Set(MAP_LIST.map((m) => m.id));
+  for (const t of TALENT_LIST) {
+    const g = t.unlockGate;
+    if (!g) continue;
+    for (const sk of Object.keys(g.requiredSkills ?? {})) {
+      assert.ok(SKILLS[sk as keyof typeof SKILLS], `Invalid skill "${sk}" on talent ${t.id}`);
+    }
+    for (const bId of g.requiredDefeatedBosses ?? []) {
+      assert.ok(MONSTERS[bId], `Invalid boss "${bId}" on talent ${t.id}`);
+    }
+    for (const req of g.requiredMonsterKills ?? []) {
+      assert.ok(MONSTERS[req.monsterId], `Invalid monster "${req.monsterId}" on talent ${t.id}`);
+    }
+    for (const nId of g.requiredExplorationNodes ?? []) {
+      assert.ok(validNodeIds.has(nId), `Invalid node "${nId}" on talent ${t.id}`);
+    }
+    for (const pId of g.requiredPuzzles ?? []) {
+      assert.ok(EXPLORATION_PUZZLES[pId], `Invalid puzzle "${pId}" on talent ${t.id}`);
+    }
+    for (const cId of g.requiredClues ?? []) {
+      assert.ok(validClueIds.has(cId), `Invalid clue "${cId}" on talent ${t.id}`);
+    }
+    for (const mapId of [...(g.requiredMapAllExploration ?? []), ...(g.requiredUnlockedMaps ?? [])]) {
+      assert.ok(validMapIds.has(mapId), `Invalid map "${mapId}" on talent ${t.id}`);
+    }
+  }
+
+  // 3. Vanilla (Mod OFF) hides Mod talents cleanly & still provides >=10 EX+++ and >=1 UEX
   const vanillaTalents = getVisibleTalents(state);
   assert.equal(vanillaTalents.some((t) => t.modId === 'perfect_zhetian'), false);
   assert.ok(vanillaTalents.filter((t) => t.tier === 'EX+++').length >= 10);
   assert.ok(vanillaTalents.filter((t) => t.tier === 'UEX').length >= 1);
 
-  // Enable Mod and walk all 13 steps of 他化自在 chain
+  // 4. Enable Mod and test strict Stone Village full-exploration + hidden gate on 柳神宝术 (SR)
   toggleModPack(state, 'perfect_zhetian', true);
   assert.equal(TAHUA_CHAIN_IDS.length, 13, '他化自在 chain must have 13 steps');
   state.stage = 'immortal';
@@ -1978,15 +2060,101 @@ test('Stage 7 Talents (天赋神通) 9 Tiers R->UEX, 13-Step 他化自在 Evolut
   state.realmIndex = 29;
   state.cultivationXp = 1e24;
 
+  // Step #1 上苍之手 requires Prologue exploration node first
+  assert.equal(
+    canUnlockTalent(state, 'tal_mod_hand_of_heaven').canUnlock,
+    false,
+    '上苍之手 must stay locked before Prologue relic exploration'
+  );
+  state.exploration!.completedNodes.push('node_v1_prologue_relic');
+  assert.equal(unlockTalent(state, 'tal_mod_hand_of_heaven').ok, true);
+  while ((state.talents.entries['tal_mod_hand_of_heaven']?.comprehension ?? 0) < 100) {
+    comprehendTalent(state, 'tal_mod_hand_of_heaven', 25);
+  }
+
+  // Step #2 柳神宝术 (SR) MUST remain locked until ALL stone_village exploration & hidden nodes + puzzles are complete!
+  const willowBeforeSv = canUnlockTalent(state, 'tal_mod_willow_art');
+  assert.equal(willowBeforeSv.canUnlock, false, '柳神宝术 must be blocked before Stone Village full exploration');
+  assert.ok(willowBeforeSv.checks.some((c) => !c.met && c.label.includes('石村')));
+
+  // Complete all non-hidden nodes on stone_village only -> STILL blocked because hidden node node_sv_hidden_dew is missing!
+  const svNodes = EXPLORATION_NODES.filter(
+    (n) => n.mapId === 'stone_village' && n.category !== 'repeatable'
+  );
+  for (const n of svNodes) {
+    if (n.id === 'node_sv_hidden_dew') continue;
+    if (!state.exploration!.completedNodes.includes(n.id)) {
+      state.exploration!.completedNodes.push(n.id);
+    }
+  }
+  state.exploration!.puzzles['puz_sv_altar_pillars'] = {
+    puzzleId: 'puz_sv_altar_pillars',
+    solved: true,
+    currentStage: 1,
+    attempts: 1,
+    hintsUnlocked: 0,
+    perfectClear: true,
+  };
+  assert.equal(
+    canUnlockTalent(state, 'tal_mod_willow_art').canUnlock,
+    false,
+    '柳神宝术 must remain locked if Stone Village hidden opportunity (node_sv_hidden_dew) is incomplete'
+  );
+
+  // Now complete Stone Village hidden opportunity & puzzle -> 柳神宝术 unlocks!
+  state.exploration!.completedNodes.push('node_sv_hidden_dew');
+  state.exploration!.puzzles['puz_sv_hidden_willow_rain'] = {
+    puzzleId: 'puz_sv_hidden_willow_rain',
+    solved: true,
+    currentStage: 2,
+    attempts: 1,
+    hintsUnlocked: 0,
+    perfectClear: true,
+  };
+  assert.equal(canUnlockTalent(state, 'tal_mod_willow_art').canUnlock, true);
+
+  // 5. Satisfy remaining Volume 1 + Volume 2 explorations, puzzles, clues, Kunpeng Stage 4, and Dark Bosses to walk steps #2..#13
+  for (const n of EXPLORATION_NODES) {
+    if (n.category !== 'repeatable' && !state.exploration!.completedNodes.includes(n.id)) {
+      state.exploration!.completedNodes.push(n.id);
+    }
+  }
+  for (const p of Object.values(EXPLORATION_PUZZLES)) {
+    state.exploration!.puzzles[p.id] = {
+      puzzleId: p.id,
+      solved: true,
+      currentStage: p.stages?.length ?? 1,
+      attempts: 1,
+      hintsUnlocked: 0,
+      perfectClear: true,
+    };
+  }
+  for (const c of HISTORICAL_CLUES) {
+    if (!state.lore.discoveredClues.includes(c.id)) {
+      state.lore.discoveredClues.push(c.id);
+    }
+  }
+  state.tenFiends!.qualified = true;
+  state.tenFiends!.entries.kunpeng.stage = 4;
+  for (const bId of [
+    'anlan_projection',
+    'special_boss_cangdi',
+    'special_boss_hongdi',
+    'special_boss_yudi',
+    'special_boss_mieshi',
+    'special_boss_corpse_emperor',
+  ]) {
+    if (!state.defeatedBosses.includes(bId)) state.defeatedBosses.push(bId);
+  }
+
   const baseStatsBefore = computeDerivedStats(state);
 
-  for (let i = 0; i < TAHUA_CHAIN_IDS.length; i += 1) {
+  for (let i = 1; i < TAHUA_CHAIN_IDS.length; i += 1) {
     const id = TAHUA_CHAIN_IDS[i];
     const check = canUnlockTalent(state, id);
     assert.equal(check.canUnlock, true, `Step #${i + 1} (${id}) should unlock: ${check.reasons.join('; ')}`);
     const res = unlockTalent(state, id);
     assert.equal(res.ok, true, res.message);
-    // Comprehend to 100% so next step can unlock
     while ((state.talents.entries[id]?.comprehension ?? 0) < 100) {
       const compRes = comprehendTalent(state, id, 25);
       assert.equal(compRes.ok, true, compRes.message);
@@ -2189,22 +2357,25 @@ test('Stage 7 Technique 100-Level Escalation, Exact 240h Qi/Five-Elements Traini
   assert.ok(blockedCheck.checks.some((c) => !c.met && c.label.includes('UEX')));
   assert.ok(blockedCheck.checks.some((c) => !c.met && c.label.includes('仙尊')));
 
-  // Satisfy all 15 skills Lv.99
+  // Satisfy all 15 skills Lv.99 + boss kills + 4 techniques Lv.90 to unlock vanilla EX+++ & UEX challenge gates
   for (const skId of Object.keys(state.skills)) {
     state.skills[skId as keyof typeof state.skills].level = 99;
   }
-  // Satisfy >=10 EX+++ and >=1 UEX (using vanilla talents — Mod stays OFF!)
-  const vanillaEx3 = TALENT_LIST.filter((t) => !t.modId && t.tier === 'EX+++').slice(0, 10);
-  for (const t of vanillaEx3) {
-    unlockTalent(state, t.id);
-    state.talents.entries[t.id].comprehension = 100;
+  for (const bId of [
+    'anlan_projection',
+    'dark_quasi_emperor_echo',
+    'corpse_emperor_remnant',
+    ...ENDGAME_TIER_BOSS_IDS.xianzun,
+    ...ENDGAME_TIER_BOSS_IDS.xianwang,
+    ...ENDGAME_TIER_BOSS_IDS.quasidi,
+  ]) {
+    if (!state.defeatedBosses.includes(bId)) state.defeatedBosses.push(bId);
   }
-  const vanillaUex = TALENT_LIST.find((t) => !t.modId && t.tier === 'UEX')!;
-  unlockTalent(state, vanillaUex.id);
-  assert.equal(countOwnedTalentsByTier(state, 'EX+++'), 10);
-  assert.equal(countOwnedTalentsByTier(state, 'UEX'), 1);
-
-  // Satisfy 99,999 boss kills per tier
+  const sampleTechIds = Object.keys(TECHNIQUES).slice(0, 5);
+  for (const tid of sampleTechIds) {
+    state.techniques[tid] = { id: tid, level: 90, proficiency: 0, equipped: false };
+  }
+  // Satisfy 99,999 boss kills per tier (also satisfies UEX quasidi: 100 boss category gate)
   state.bossCategoryKills = {
     xianzun: 99999,
     xianwang: 99999,
@@ -2213,6 +2384,19 @@ test('Stage 7 Technique 100-Level Escalation, Exact 240h Qi/Five-Elements Traini
     jidao: 0,
     beyond_jidao: 0,
   };
+
+  // Satisfy >=10 EX+++ and >=1 UEX (using vanilla talents — Mod stays OFF!)
+  const vanillaEx3 = TALENT_LIST.filter((t) => !t.modId && t.tier === 'EX+++').slice(0, 10);
+  for (const t of vanillaEx3) {
+    const u = unlockTalent(state, t.id);
+    assert.equal(u.ok, true, `Failed to unlock vanilla EX+++ ${t.id}: ${u.message}`);
+    state.talents.entries[t.id].comprehension = 100;
+  }
+  const vanillaUex = TALENTS['tal_base_uex_primordial_origin'];
+  const uUex = unlockTalent(state, vanillaUex.id);
+  assert.equal(uUex.ok, true, `Failed to unlock vanilla UEX: ${uUex.message}`);
+  assert.equal(countOwnedTalentsByTier(state, 'EX+++'), 10);
+  assert.equal(countOwnedTalentsByTier(state, 'UEX'), 1);
 
   const readyCheck = checkBreakthroughRequirements(state);
   assert.equal(

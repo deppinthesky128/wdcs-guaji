@@ -153,6 +153,22 @@ export interface TalentBonuses {
   critRateFlat?: number;
 }
 
+export interface TalentUnlockGate {
+  requiredMapAllExploration?: string[];
+  requiredExplorationNodes?: string[];
+  requiredPuzzles?: string[];
+  requiredClues?: string[];
+  requiredPlotFlags?: string[];
+  requiredDefeatedBosses?: string[];
+  requiredMonsterKills?: { monsterId: string; count: number }[];
+  requiredBossCategoryKills?: Partial<Record<BossCategory, number>>;
+  requiredSkills?: Partial<Record<SkillId, number>>;
+  requiredQuests?: string[];
+  requiredKunpengStage?: number;
+  requiredUnlockedMaps?: string[];
+  requiredTechniqueLevel?: { minLevel: number; count?: number };
+}
+
 export interface TalentDefinition {
   id: string;
   name: string;
@@ -166,8 +182,14 @@ export interface TalentDefinition {
   prereqComprehension?: number; // 0..100 required on prereq talent
   minRealmIndex?: number;
   unlockSource: string;
-  obtainMode: 'chain_unlock' | 'boss_drop' | 'realm_unlock';
+  obtainMode:
+    | 'chain_unlock'
+    | 'boss_drop'
+    | 'realm_unlock'
+    | 'exploration_unlock'
+    | 'challenge_unlock';
   dropBossId?: string;
+  unlockGate?: TalentUnlockGate;
   bonuses: TalentBonuses;
   modId?: ModPackId;
 }

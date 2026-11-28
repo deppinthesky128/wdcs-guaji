@@ -24,6 +24,10 @@ interface TalentsViewProps {
   onComprehendTalent: (talentId: string) => void;
 }
 
+type StatusFilter = 'all' | 'unlockable' | 'owned' | 'active';
+
+const PAGE_SIZE = 24;
+
 const TIER_COLORS: Record<TalentTier, string> = {
   R: '#A8A29E',
   SR: '#67B996',
@@ -59,27 +63,89 @@ export const TalentsView: React.FC<TalentsViewProps> = ({
   onComprehendTalent,
 }) => {
   const [selectedTier, setSelectedTier] = useState<'all' | TalentTier>('all');
-  const [onlyOwned, setOnlyOwned] = useState(false);
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [page, setPage] = useState(1);
 
   const pzModEnabled = isModEnabled(state, 'perfect_zhetian');
   const entries = state.talents?.entries ?? {};
   const visibleTalents = useMemo(() => getVisibleTalents(state), [state]);
   const aggBonuses = useMemo(() => getTalentStatBonuses(state), [state]);
 
+  const checkById = useMemo(() => {
+    const map = new Map<string, ReturnType<typeof canUnlockTalent>>();
+    for (const t of visibleTalents) {
+      map.set(t.id, canUnlockTalent(state, t.id));
+    }
+    return map;
+  }, [state, visibleTalents]);
+
+  const tierCounts = useMemo(() => {
+    const counts: Record<TalentTier, number> = {
+      R: 0,
+      SR: 0,
+      SSR: 0,
+      UR: 0,
+      EX: 0,
+      'EX+': 0,
+      'EX++': 0,
+      'EX+++': 0,
+      UEX: 0,
+    };
+    for (const t of visibleTalents) {
+      counts[t.tier] += 1;
+    }
+    return counts;
+  }, [visibleTalents]);
+
   const ownedCount = visibleTalents.filter((t) => Boolean(entries[t.id]?.unlocked)).length;
   const activeCount = visibleTalents.filter(
     (t) => Boolean(entries[t.id]?.unlocked && entries[t.id]?.active)
   ).length;
+  const unlockableCount = visibleTalents.filter(
+    (t) => !entries[t.id]?.unlocked && Boolean(checkById.get(t.id)?.canUnlock)
+  ).length;
   const ex3Owned = countOwnedTalentsByTier(state, 'EX+++');
   const uexOwned = countOwnedTalentsByTier(state, 'UEX');
 
-  const filtered = visibleTalents.filter((t) => {
-    if (selectedTier !== 'all' && t.tier !== selectedTier) return false;
-    if (onlyOwned && !entries[t.id]?.unlocked) return false;
-    return true;
-  });
+  const trimmedQuery = searchQuery.trim().toLowerCase();
+
+  const filtered = useMemo(() => {
+    return visibleTalents.filter((t) => {
+      if (selectedTier !== 'all' && t.tier !== selectedTier) return false;
+      const prog = entries[t.id];
+      const owned = Boolean(prog?.unlocked);
+      if (statusFilter === 'owned' && !owned) return false;
+      if (statusFilter === 'active' && !(owned && prog?.active)) return false;
+      if (statusFilter === 'unlockable' && (owned || !checkById.get(t.id)?.canUnlock)) return false;
+      if (trimmedQuery) {
+        const hay = `${t.name} ${t.description} ${t.unlockSource} ${t.effectSummary}`.toLowerCase();
+        if (!hay.includes(trimmedQuery)) return false;
+      }
+      return true;
+    });
+  }, [visibleTalents, selectedTier, statusFilter, trimmedQuery, entries, checkById]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const pageItems = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
 
   const aggTags = formatBonusTags(aggBonuses);
+
+  const handleTierChange = (tier: 'all' | TalentTier) => {
+    setSelectedTier(tier);
+    setPage(1);
+  };
+
+  const handleStatusChange = (next: StatusFilter) => {
+    setStatusFilter(next);
+    setPage(1);
+  };
+
+  const handleSearchChange = (val: string) => {
+    setSearchQuery(val);
+    setPage(1);
+  };
 
   return (
     <div className="space-y-6">
@@ -89,7 +155,7 @@ export const TalentsView: React.FC<TalentsViewProps> = ({
             天赋神通 · 九阶无上道法
           </h1>
           <p className="text-xs text-[#A8A090] mt-1">
-            品阶由低至高分为 R → SR → SSR → UR → EX → EX+ → EX++ → EX+++ → UEX。觉醒并催动后可全面增幅战力、修速与神识，亦为证道【仙帝】之必备底蕴。
+            品阶由低至高分为 R → SR → SSR → UR → EX → EX+ → EX++ → EX+++ → UEX。凡高于 SR 阶之绝世宝术与无上帝经皆不可仅凭境界直接觉醒，须完成对应古迹探索、隐藏机缘、古史解谜或强敌试炼方可领悟。
           </p>
         </div>
         <div className="text-xs text-[#A8A090] font-num shrink-0 text-left sm:text-right">
@@ -117,7 +183,7 @@ export const TalentsView: React.FC<TalentsViewProps> = ({
         </div>
         {aggTags.length === 0 ? (
           <div className="text-xs text-[#787266]">
-            尚未催动任何天赋神通，请先觉醒下方 R 阶起手神通以开启长生演化之路。
+            尚未催动任何天赋神通，请先觉醒下方 R 阶起手神通或完成古迹探索开启长生演化之路。
           </div>
         ) : (
           <div className="flex flex-wrap gap-2 text-xs font-num">
@@ -142,10 +208,10 @@ export const TalentsView: React.FC<TalentsViewProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h2 className="font-serif-title text-base font-bold text-[#FFD700]">
-                《他化自在大法》十三阶演化路径 · 独断万古底牌
+                《他化自在大法》十三阶演化路径 · 古史探索传承链
               </h2>
               <p className="text-[11px] text-[#BDB5A5] mt-0.5">
-                从「上苍之手(R)」起步，历经十三阶演化蜕变，最终成就唯一无上帝法「他化自在大法-独断万古版(UEX)」（全九维 +1000%）。
+                自赤焰山脉序章「上苍之手(R)」起步，经石村全探索与隐藏机缘觉醒「柳神宝术(SR)」，贯通大荒、百断山、北海鲲鹏巢与界海终极古地，终成唯一无上帝法「他化自在大法-独断万古版(UEX)」。
               </p>
             </div>
             <span className="font-num text-xs text-[#FFD700] shrink-0">
@@ -160,7 +226,7 @@ export const TalentsView: React.FC<TalentsViewProps> = ({
               if (!def) return null;
               const prog = entries[id];
               const owned = Boolean(prog?.unlocked);
-              const check = canUnlockTalent(state, id);
+              const check = checkById.get(id) ?? canUnlockTalent(state, id);
               const color = TIER_COLORS[def.tier];
               return (
                 <div
@@ -170,7 +236,7 @@ export const TalentsView: React.FC<TalentsViewProps> = ({
                       ? 'bg-[#1D2621] border-[#4C9A7A]/55'
                       : check.canUnlock
                         ? 'bg-[#242016] border-[#FFD700]/55'
-                        : 'bg-[#13161D] border-[#E8E2D5]/8 opacity-75'
+                        : 'bg-[#13161D] border-[#E8E2D5]/8 opacity-80'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1 font-num">
@@ -196,7 +262,7 @@ export const TalentsView: React.FC<TalentsViewProps> = ({
                         立即演化
                       </button>
                     ) : (
-                      <span className="text-[#787266]">未达条件</span>
+                      <span className="text-[#787266]">待探索解锁</span>
                     )}
                   </div>
                 </div>
@@ -206,12 +272,12 @@ export const TalentsView: React.FC<TalentsViewProps> = ({
         </section>
       )}
 
-      {/* Tier Filter Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E8E2D5]/10 pb-3">
+      {/* Tier Filter, Search & Status Filter Bar */}
+      <div className="space-y-3 border-b border-[#E8E2D5]/10 pb-3">
         <div className="flex flex-wrap gap-1.5">
           <button
             type="button"
-            onClick={() => setSelectedTier('all')}
+            onClick={() => handleTierChange('all')}
             className={`px-3 py-1.5 text-xs rounded-xs border cursor-pointer transition-colors ${
               selectedTier === 'all'
                 ? 'bg-[#C9A96E] text-[#111317] border-[#C9A96E] font-semibold'
@@ -221,7 +287,7 @@ export const TalentsView: React.FC<TalentsViewProps> = ({
             全部 ({visibleTalents.length})
           </button>
           {TALENT_TIER_ORDER.map((tier) => {
-            const count = visibleTalents.filter((t) => t.tier === tier).length;
+            const count = tierCounts[tier];
             const color = TIER_COLORS[tier];
             const active = selectedTier === tier;
             return (
@@ -229,7 +295,7 @@ export const TalentsView: React.FC<TalentsViewProps> = ({
                 key={tier}
                 type="button"
                 data-testid={`talent-tier-${tier}`}
-                onClick={() => setSelectedTier(tier)}
+                onClick={() => handleTierChange(tier)}
                 className={`px-2.5 py-1.5 text-xs font-num rounded-xs border cursor-pointer transition-colors ${
                   active
                     ? 'bg-[#202634] font-bold'
@@ -246,192 +312,302 @@ export const TalentsView: React.FC<TalentsViewProps> = ({
           })}
         </div>
 
-        <label className="flex items-center gap-1.5 text-xs text-[#BDB5A5] cursor-pointer">
-          <input
-            type="checkbox"
-            checked={onlyOwned}
-            onChange={(e) => setOnlyOwned(e.target.checked)}
-            className="accent-[#C9A96E]"
-          />
-          仅显示已觉醒
-        </label>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {(
+              [
+                { id: 'all', label: `全部状态 (${filtered.length})` },
+                { id: 'unlockable', label: `可立即觉醒 (${unlockableCount})` },
+                { id: 'owned', label: `已觉醒 (${ownedCount})` },
+                { id: 'active', label: `催动中 (${activeCount})` },
+              ] as Array<{ id: StatusFilter; label: string }>
+            ).map((btn) => (
+              <button
+                key={btn.id}
+                type="button"
+                data-testid={`talent-status-${btn.id}`}
+                onClick={() => handleStatusChange(btn.id)}
+                className={`px-2.5 py-1 text-xs rounded-xs border cursor-pointer transition-colors ${
+                  statusFilter === btn.id
+                    ? 'bg-[#252C3B] text-[#E2C896] border-[#C9A96E]/60 font-semibold'
+                    : 'bg-[#13171F] text-[#9E9788] border-[#E8E2D5]/10 hover:text-[#E8E2D5]'
+                }`}
+              >
+                {btn.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <input
+              type="text"
+              data-testid="talent-search-input"
+              value={searchQuery}
+              onChange={(e) => handleSearchChange(e.target.value)}
+              placeholder="搜索神通名、探索地图或解锁条件..."
+              className="w-full sm:w-64 px-2.5 py-1.5 text-xs bg-[#11151C] border border-[#E8E2D5]/15 focus:border-[#C9A96E] rounded-xs text-[#F5EFE3] placeholder:text-[#6E685D] outline-none"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => handleSearchChange('')}
+                className="px-2 py-1.5 text-xs bg-[#1A202B] text-[#BDB5A5] hover:text-[#F5EFE3] border border-[#E8E2D5]/10 rounded-xs cursor-pointer"
+              >
+                清空
+              </button>
+            )}
+          </div>
+        </div>
       </div>
 
-      {/* Talents Catalog Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-        {filtered.map((talent) => {
-          const prog = entries[talent.id];
-          const owned = Boolean(prog?.unlocked);
-          const meta = TALENT_TIER_META[talent.tier];
-          const color = TIER_COLORS[talent.tier];
-          const check = canUnlockTalent(state, talent.id);
-          const bonusTags = formatBonusTags(talent.bonuses);
-          const prereqDef = talent.prereqTalentId ? TALENTS[talent.prereqTalentId] : undefined;
-          const bossName = talent.dropBossId
-            ? (getDisplayMonster(state, talent.dropBossId)?.name ??
-              MONSTERS[talent.dropBossId]?.name ??
-              talent.dropBossId)
-            : undefined;
-          const tierIdx = TALENT_TIER_ORDER.indexOf(talent.tier);
-          const compreCost = Math.max(500, Math.floor(800 * Math.pow(3.2, Math.max(0, tierIdx))));
-          const effScale =
-            talent.tier === 'UEX'
-              ? 1
-              : owned
-                ? 0.6 + 0.4 * Math.min(1, Math.max(0, (prog?.comprehension ?? 0) / 100))
-                : 1;
+      {/* Talents Catalog Grid (Paginated) */}
+      {pageItems.length === 0 ? (
+        <div className="p-8 text-center bg-[#151921] border border-[#E8E2D5]/10 rounded-xs text-xs text-[#8E8677]">
+          当前筛选条件下未找到匹配的天赋神通。
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          {pageItems.map((talent) => {
+            const prog = entries[talent.id];
+            const owned = Boolean(prog?.unlocked);
+            const meta = TALENT_TIER_META[talent.tier];
+            const color = TIER_COLORS[talent.tier];
+            const check = checkById.get(talent.id) ?? canUnlockTalent(state, talent.id);
+            const bonusTags = formatBonusTags(talent.bonuses);
+            const prereqDef = talent.prereqTalentId ? TALENTS[talent.prereqTalentId] : undefined;
+            const bossName = talent.dropBossId
+              ? (getDisplayMonster(state, talent.dropBossId)?.name ??
+                MONSTERS[talent.dropBossId]?.name ??
+                talent.dropBossId)
+              : undefined;
+            const tierIdx = TALENT_TIER_ORDER.indexOf(talent.tier);
+            const compreCost = Math.max(500, Math.floor(800 * Math.pow(3.2, Math.max(0, tierIdx))));
+            const effScale =
+              talent.tier === 'UEX'
+                ? 1
+                : owned
+                  ? 0.6 + 0.4 * Math.min(1, Math.max(0, (prog?.comprehension ?? 0) / 100))
+                  : 1;
 
-          return (
-            <div
-              key={talent.id}
-              data-testid={`talent-card-${talent.id}`}
-              className={`p-4 rounded-xs border flex flex-col justify-between gap-3 ${
-                owned && prog?.active
-                  ? 'bg-[#18211E] border-[#4C9A7A]/50'
-                  : owned
-                    ? 'bg-[#171B24] border-[#C9A96E]/35'
-                    : 'bg-[#151921] border-[#E8E2D5]/10'
-              }`}
-            >
-              <div className="space-y-2">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span
-                        className="px-1.5 py-0.5 text-[11px] font-num font-bold rounded-xs border"
-                        style={{
-                          color,
-                          borderColor: `${color}66`,
-                          backgroundColor: `${color}18`,
-                        }}
-                      >
-                        {talent.tier}
-                      </span>
-                      <h3 className="font-serif-title text-base font-bold text-[#F5EFE3]">
-                        {talent.name}
-                      </h3>
-                      {talent.unique && (
-                        <span className="text-[10px] px-1.5 py-0.5 bg-[#FFD700]/15 border border-[#FFD700]/45 text-[#FFD700] rounded-xs">
-                          唯一不可重复
+            return (
+              <div
+                key={talent.id}
+                data-testid={`talent-card-${talent.id}`}
+                className={`p-4 rounded-xs border flex flex-col justify-between gap-3 ${
+                  owned && prog?.active
+                    ? 'bg-[#18211E] border-[#4C9A7A]/50'
+                    : owned
+                      ? 'bg-[#171B24] border-[#C9A96E]/35'
+                      : check.canUnlock
+                        ? 'bg-[#1B1A16] border-[#C9A96E]/45'
+                        : 'bg-[#151921] border-[#E8E2D5]/10'
+                }`}
+              >
+                <div className="space-y-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className="px-1.5 py-0.5 text-[11px] font-num font-bold rounded-xs border"
+                          style={{
+                            color,
+                            borderColor: `${color}66`,
+                            backgroundColor: `${color}18`,
+                          }}
+                        >
+                          {talent.tier}
                         </span>
+                        <h3 className="font-serif-title text-base font-bold text-[#F5EFE3]">
+                          {talent.name}
+                        </h3>
+                        {talent.unique && (
+                          <span className="text-[10px] px-1.5 py-0.5 bg-[#FFD700]/15 border border-[#FFD700]/45 text-[#FFD700] rounded-xs">
+                            唯一不可重复
+                          </span>
+                        )}
+                      </div>
+                      <div className="text-[11px] text-[#8E8677] mt-0.5">
+                        品阶：{meta.label}
+                        {talent.minRealmIndex !== undefined &&
+                          ` · 需求境界：${getRealmByIndex(talent.minRealmIndex).fullName}`}
+                        {prereqDef &&
+                          ` · 前置：${prereqDef.name}（感悟≥${talent.prereqComprehension ?? 100}%）`}
+                      </div>
+                    </div>
+                    {owned && prog && (
+                      <span className="font-num text-xs text-[#67B996] shrink-0">
+                        感悟 {Math.floor(prog.comprehension)}%
+                      </span>
+                    )}
+                  </div>
+
+                  <p className="text-xs text-[#D6CEBE] leading-relaxed">{talent.description}</p>
+                  <div className="text-[11px] text-[#E2C896]/90 bg-[#11151C] border border-[#C9A96E]/15 px-2.5 py-1.5 rounded-xs">
+                    {talent.effectSummary}
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5 text-[11px] font-num">
+                    {bonusTags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2 py-0.5 bg-[#11151C] border border-[#E8E2D5]/10 text-[#E2C896] rounded-xs"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                    {owned && talent.tier !== 'UEX' && (
+                      <span className="px-2 py-0.5 bg-[#13221C] border border-[#4C9A7A]/35 text-[#7EC8A7] rounded-xs">
+                        当前发挥 {(effScale * 100).toFixed(0)}%
+                      </span>
+                    )}
+                  </div>
+
+                  {!owned && (
+                    <div className="text-[11px] text-[#A8A090] pt-1.5 border-t border-[#E8E2D5]/6 space-y-1.5">
+                      {talent.obtainMode === 'boss_drop' ? (
+                        <div className="text-[#E07A68]">
+                          专属掉落神通：击败【{bossName ?? talent.unlockSource}】概率领悟
+                        </div>
+                      ) : (
+                        <div>获取途径：{talent.unlockSource}</div>
+                      )}
+                      {check.checks.length > 0 && (
+                        <div className="space-y-1 bg-[#11151C] border border-[#E8E2D5]/8 rounded-xs p-2">
+                          {check.checks.map((item, idx) => (
+                            <div
+                              key={`${talent.id}-chk-${idx}`}
+                              className="flex items-center justify-between gap-2 text-[11px]"
+                            >
+                              <span
+                                className={item.met ? 'text-[#67B996]' : 'text-[#D0B49F]'}
+                              >
+                                {item.met ? '✓' : '✗'} {item.label}
+                              </span>
+                              <span
+                                className={`font-num shrink-0 ${
+                                  item.met ? 'text-[#67B996]' : 'text-[#E07A68]'
+                                }`}
+                              >
+                                {item.detail}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
                       )}
                     </div>
-                    <div className="text-[11px] text-[#8E8677] mt-0.5">
-                      品阶：{meta.label}
-                      {talent.minRealmIndex !== undefined &&
-                        ` · 需求境界：${getRealmByIndex(talent.minRealmIndex).fullName}`}
-                      {prereqDef &&
-                        ` · 前置：${prereqDef.name}（感悟≥${talent.prereqComprehension ?? 100}%）`}
-                    </div>
-                  </div>
-                  {owned && prog && (
-                    <span className="font-num text-xs text-[#67B996] shrink-0">
-                      感悟 {Math.floor(prog.comprehension)}%
-                    </span>
                   )}
-                </div>
 
-                <p className="text-xs text-[#D6CEBE] leading-relaxed">{talent.description}</p>
-                <div className="text-[11px] text-[#E2C896]/90 bg-[#11151C] border border-[#C9A96E]/15 px-2.5 py-1.5 rounded-xs">
-                  {talent.effectSummary}
-                </div>
-
-                <div className="flex flex-wrap gap-1.5 text-[11px] font-num">
-                  {bonusTags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2 py-0.5 bg-[#11151C] border border-[#E8E2D5]/10 text-[#E2C896] rounded-xs"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                  {owned && talent.tier !== 'UEX' && (
-                    <span className="px-2 py-0.5 bg-[#13221C] border border-[#4C9A7A]/35 text-[#7EC8A7] rounded-xs">
-                      当前发挥 {(effScale * 100).toFixed(0)}%
-                    </span>
-                  )}
-                </div>
-
-                {!owned && (
-                  <div className="text-[11px] text-[#A8A090] pt-1 border-t border-[#E8E2D5]/6">
-                    {talent.obtainMode === 'boss_drop' ? (
-                      <span className="text-[#E07A68]">
-                        专属掉落神通：击败【{bossName ?? talent.unlockSource}】有极低概率领悟
-                      </span>
-                    ) : (
-                      <span>获取途径：{talent.unlockSource}</span>
-                    )}
-                    {!check.canUnlock && check.reasons.length > 0 && talent.obtainMode !== 'boss_drop' && (
-                      <div className="text-[#E07A68] mt-0.5">
-                        未满足：{check.reasons.join('；')}
+                  {owned && prog && prog.comprehension < 100 && (
+                    <div className="space-y-1 pt-1 border-t border-[#E8E2D5]/6">
+                      <div className="flex justify-between text-[11px] font-num text-[#8E8677]">
+                        <span>神通感悟度（战斗击杀亦可缓慢增长）</span>
+                        <span>{Math.floor(prog.comprehension)}% / 100%</span>
                       </div>
-                    )}
-                  </div>
-                )}
-
-                {owned && prog && prog.comprehension < 100 && (
-                  <div className="space-y-1 pt-1 border-t border-[#E8E2D5]/6">
-                    <div className="flex justify-between text-[11px] font-num text-[#8E8677]">
-                      <span>神通感悟度（战斗击杀亦可缓慢增长）</span>
-                      <span>{Math.floor(prog.comprehension)}% / 100%</span>
+                      <div className="h-1.5 bg-[#0F1218] rounded-xs overflow-hidden">
+                        <div
+                          className="h-full bg-[#C9A96E]"
+                          style={{
+                            width: `${Math.min(100, Math.max(0, prog.comprehension))}%`,
+                          }}
+                        />
+                      </div>
                     </div>
-                    <div className="h-1.5 bg-[#0F1218] rounded-xs overflow-hidden">
-                      <div
-                        className="h-full bg-[#C9A96E]"
-                        style={{
-                          width: `${Math.min(100, Math.max(0, prog.comprehension))}%`,
-                        }}
-                      />
-                    </div>
-                  </div>
-                )}
-              </div>
+                  )}
+                </div>
 
-              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E8E2D5]/6">
-                {!owned ? (
-                  talent.obtainMode === 'boss_drop' ? (
-                    <span className="text-xs text-[#8E8677]">仅由高阶首领掉落领悟</span>
-                  ) : (
-                    <button
-                      type="button"
-                      disabled={!check.canUnlock}
-                      onClick={() => onUnlockTalent(talent.id)}
-                      className="px-3.5 py-1.5 text-xs font-semibold rounded-xs bg-[#C9A96E] hover:bg-[#D8BC87] disabled:bg-[#232833] disabled:text-[#6E685D] text-[#111317] cursor-pointer whitespace-nowrap"
-                    >
-                      觉醒领悟
-                    </button>
-                  )
-                ) : (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => onToggleTalent(talent.id)}
-                      className={`px-3 py-1.5 text-xs font-semibold rounded-xs border cursor-pointer whitespace-nowrap ${
-                        prog?.active
-                          ? 'bg-[#4C9A7A] text-[#0D1114] border-[#4C9A7A]'
-                          : 'bg-[#1D232E] text-[#E2C896] border-[#C9A96E]/40 hover:bg-[#C9A96E] hover:text-[#111317]'
-                      }`}
-                    >
-                      {prog?.active ? '催动中（点击收敛）' : '催动生效'}
-                    </button>
-                    {prog && prog.comprehension < 100 ? (
+                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E8E2D5]/6">
+                  {!owned ? (
+                    talent.obtainMode === 'boss_drop' ? (
+                      <span className="text-xs text-[#8E8677]">仅由高阶首领掉落领悟</span>
+                    ) : (
                       <button
                         type="button"
-                        onClick={() => onComprehendTalent(talent.id)}
-                        className="px-3 py-1.5 text-xs font-semibold rounded-xs bg-[#222836] hover:bg-[#C9A96E] hover:text-[#111317] text-[#E2C896] border border-[#C9A96E]/35 cursor-pointer whitespace-nowrap"
+                        disabled={!check.canUnlock}
+                        onClick={() => onUnlockTalent(talent.id)}
+                        className="px-3.5 py-1.5 text-xs font-semibold rounded-xs bg-[#C9A96E] hover:bg-[#D8BC87] disabled:bg-[#232833] disabled:text-[#6E685D] text-[#111317] cursor-pointer whitespace-nowrap"
                       >
-                        参悟 +20%（{formatCompactCn(compreCost)} 修为）
+                        觉醒领悟
                       </button>
-                    ) : (
-                      <span className="text-xs text-[#67B996] font-semibold">感悟已臻圆满</span>
-                    )}
-                  </>
-                )}
+                    )
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => onToggleTalent(talent.id)}
+                        className={`px-3 py-1.5 text-xs font-semibold rounded-xs border cursor-pointer whitespace-nowrap ${
+                          prog?.active
+                            ? 'bg-[#4C9A7A] text-[#0D1114] border-[#4C9A7A]'
+                            : 'bg-[#1D232E] text-[#E2C896] border-[#C9A96E]/40 hover:bg-[#C9A96E] hover:text-[#111317]'
+                        }`}
+                      >
+                        {prog?.active ? '催动中（点击收敛）' : '催动生效'}
+                      </button>
+                      {prog && prog.comprehension < 100 ? (
+                        <button
+                          type="button"
+                          onClick={() => onComprehendTalent(talent.id)}
+                          className="px-3 py-1.5 text-xs font-semibold rounded-xs bg-[#222836] hover:bg-[#C9A96E] hover:text-[#111317] text-[#E2C896] border border-[#C9A96E]/35 cursor-pointer whitespace-nowrap"
+                        >
+                          参悟 +20%（{formatCompactCn(compreCost)} 修为）
+                        </button>
+                      ) : (
+                        <span className="text-xs text-[#67B996] font-semibold">感悟已臻圆满</span>
+                      )}
+                    </>
+                  )}
+                </div>
               </div>
-            </div>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Pagination Bar */}
+      {totalPages > 1 && (
+        <div
+          data-testid="talent-pagination"
+          className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E8E2D5]/10 text-xs text-[#A8A090]"
+        >
+          <span className="font-num">
+            第 {safePage} / {totalPages} 页 · 共 {filtered.length} 门神通
+          </span>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              disabled={safePage <= 1}
+              onClick={() => setPage(1)}
+              className="px-2.5 py-1 bg-[#151921] border border-[#E8E2D5]/15 rounded-xs disabled:opacity-40 hover:border-[#C9A96E] cursor-pointer"
+            >
+              首页
+            </button>
+            <button
+              type="button"
+              disabled={safePage <= 1}
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              className="px-2.5 py-1 bg-[#151921] border border-[#E8E2D5]/15 rounded-xs disabled:opacity-40 hover:border-[#C9A96E] cursor-pointer"
+            >
+              上一页
+            </button>
+            <button
+              type="button"
+              disabled={safePage >= totalPages}
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              className="px-2.5 py-1 bg-[#151921] border border-[#E8E2D5]/15 rounded-xs disabled:opacity-40 hover:border-[#C9A96E] cursor-pointer"
+            >
+              下一页
+            </button>
+            <button
+              type="button"
+              disabled={safePage >= totalPages}
+              onClick={() => setPage(totalPages)}
+              className="px-2.5 py-1 bg-[#151921] border border-[#E8E2D5]/15 rounded-xs disabled:opacity-40 hover:border-[#C9A96E] cursor-pointer"
+            >
+              末页
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
+

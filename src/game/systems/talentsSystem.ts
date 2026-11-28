@@ -1,14 +1,41 @@
+import { EXPLORATION_NODES, EXPLORATION_PUZZLES } from '../data/explorationData';
+import { MAPS, MONSTERS } from '../data/maps';
 import { getRealmByIndex } from '../data/realms';
+import { SKILLS } from '../data/skills';
 import { TALENT_LIST, TALENT_TIER_META, TALENTS } from '../data/talentsData';
+import { QUESTS } from '../data/techniques';
+import { HISTORICAL_CLUE_MAP } from '../data/worldLore';
+import { formatCompactCn } from '../format';
 import type {
+  BossCategory,
   GameState,
+  SkillId,
   TalentBonuses,
   TalentDefinition,
   TalentProgress,
   TalentsState,
   TalentTier,
 } from '../types';
-import { isModEnabled } from './modSystem';
+import { getDisplayMap, getDisplayMonster, isModEnabled } from './modSystem';
+
+export interface TalentRequirementCheckItem {
+  label: string;
+  met: boolean;
+  detail: string;
+}
+
+const BOSS_CATEGORY_LABELS: Record<BossCategory, string> = {
+  xianzun: '仙尊级首领',
+  xianwang: '仙王级首领',
+  quasidi: '准仙帝级首领',
+  xiandi: '仙帝级首领',
+  jidao: '祭道始祖级首领',
+  beyond_jidao: '祭道之上首领',
+};
+
+const NODE_BY_ID = new Map(EXPLORATION_NODES.map((n) => [n.id, n]));
+const PUZZLE_BY_ID = new Map(Object.values(EXPLORATION_PUZZLES).map((p) => [p.id, p]));
+const QUEST_BY_ID = new Map(QUESTS.map((q) => [q.id, q]));
 
 export function createInitialTalentsState(): TalentsState {
   return { entries: {} };
@@ -47,39 +74,236 @@ export function getTalentProgress(state: GameState, talentId: string): TalentPro
   return state.talents.entries[talentId] ?? null;
 }
 
+/**
+ * Checks whether ALL non-repeatable exploration nodes (main + side + hidden)
+ * on a given map have been completed.
+ */
+export function isMapAllExplorationComplete(
+  state: GameState,
+  mapId: string
+): { done: number; total: number; complete: boolean } {
+  const nodes = EXPLORATION_NODES.filter(
+    (n) =>
+      n.mapId === mapId &&
+      n.category !== 'repeatable' &&
+      (!n.modId || isModEnabled(state, n.modId))
+  );
+  const completed = state.exploration?.completedNodes ?? [];
+  const done = nodes.filter((n) => completed.includes(n.id)).length;
+  const total = nodes.length;
+  return { done, total, complete: total > 0 && done >= total };
+}
+
 export function canUnlockTalent(
   state: GameState,
   talentId: string
-): { canUnlock: boolean; reasons: string[] } {
+): { canUnlock: boolean; reasons: string[]; checks: TalentRequirementCheckItem[] } {
   ensureTalentsState(state);
   const def = TALENTS[talentId];
-  if (!def) return { canUnlock: false, reasons: ['未找到该天赋神通'] };
+  if (!def) return { canUnlock: false, reasons: ['未找到该天赋神通'], checks: [] };
   if (!isTalentVisible(state, def)) {
-    return { canUnlock: false, reasons: ['所属扩展 Mod 未启用'] };
+    return { canUnlock: false, reasons: ['所属扩展 Mod 未启用'], checks: [] };
   }
   if (state.talents.entries[talentId]?.unlocked) {
-    return { canUnlock: false, reasons: ['已觉醒此神通（不可重复获取）'] };
+    return { canUnlock: false, reasons: ['已觉醒此神通（不可重复获取）'], checks: [] };
   }
   if (def.obtainMode === 'boss_drop') {
-    return { canUnlock: false, reasons: [`仅限击败特定强敌掉落：${def.unlockSource}`] };
+    const bossName = def.dropBossId
+      ? (getDisplayMonster(state, def.dropBossId)?.name ?? MONSTERS[def.dropBossId]?.name ?? def.dropBossId)
+      : def.unlockSource;
+    return {
+      canUnlock: false,
+      reasons: [`仅限击败特定强敌掉落：${def.unlockSource}`],
+      checks: [
+        {
+          label: `首领专属掉落`,
+          met: false,
+          detail: `击败【${bossName}】概率领悟`,
+        },
+      ],
+    };
   }
+
   const reasons: string[] = [];
-  if (def.minRealmIndex !== undefined && state.realmIndex < def.minRealmIndex) {
-    reasons.push(`需达到【${getRealmByIndex(def.minRealmIndex).fullName}】`);
+  const checks: TalentRequirementCheckItem[] = [];
+
+  if (def.minRealmIndex !== undefined) {
+    const reqRealm = getRealmByIndex(def.minRealmIndex).fullName;
+    const met = state.realmIndex >= def.minRealmIndex;
+    checks.push({
+      label: `境界要求`,
+      met,
+      detail: met ? `已达【${reqRealm}】` : `需达【${reqRealm}】`,
+    });
+    if (!met) reasons.push(`需达到【${reqRealm}】`);
   }
+
   if (def.prereqTalentId) {
     const preDef = TALENTS[def.prereqTalentId];
+    const preName = preDef?.name ?? def.prereqTalentId;
     const preProg = state.talents.entries[def.prereqTalentId];
     const reqComp = def.prereqComprehension ?? 100;
+    const curComp = preProg?.unlocked ? Math.floor(preProg.comprehension) : 0;
+    const met = Boolean(preProg?.unlocked && preProg.comprehension >= reqComp);
+    checks.push({
+      label: `前置神通【${preName}】`,
+      met,
+      detail: preProg?.unlocked ? `感悟 ${curComp}% / ${reqComp}%` : `尚未觉醒（需感悟≥${reqComp}%）`,
+    });
     if (!preProg?.unlocked) {
-      reasons.push(`需先觉醒前置神通【${preDef?.name ?? def.prereqTalentId}】`);
+      reasons.push(`需先觉醒前置神通【${preName}】`);
     } else if (preProg.comprehension < reqComp) {
-      reasons.push(
-        `需【${preDef?.name ?? def.prereqTalentId}】感悟度达 ${reqComp}%（当前 ${Math.floor(preProg.comprehension)}%）`
-      );
+      reasons.push(`需【${preName}】感悟度达 ${reqComp}%（当前 ${curComp}%）`);
     }
   }
-  return { canUnlock: reasons.length === 0, reasons };
+
+  const gate = def.unlockGate;
+  if (gate) {
+    for (const mapId of gate.requiredMapAllExploration ?? []) {
+      const mapName = getDisplayMap(state, mapId)?.name ?? MAPS[mapId]?.name ?? mapId;
+      const prog = isMapAllExplorationComplete(state, mapId);
+      checks.push({
+        label: `【${mapName}】全探索与隐藏机缘`,
+        met: prog.complete,
+        detail: `${prog.done}/${prog.total}`,
+      });
+      if (!prog.complete) {
+        reasons.push(`需完成【${mapName}】全部探索与隐藏机缘（${prog.done}/${prog.total}）`);
+      }
+    }
+
+    for (const nodeId of gate.requiredExplorationNodes ?? []) {
+      const node = NODE_BY_ID.get(nodeId);
+      const label = node ? `完成探索【${node.title}】` : `完成探索节点 ${nodeId}`;
+      const met = Boolean(state.exploration?.completedNodes?.includes(nodeId));
+      checks.push({ label, met, detail: met ? '已完成' : '未完成' });
+      if (!met) reasons.push(`需${label}`);
+    }
+
+    for (const puzId of gate.requiredPuzzles ?? []) {
+      const puz = PUZZLE_BY_ID.get(puzId);
+      const label = puz ? `解谜【${puz.title}】` : `古迹解谜 ${puzId}`;
+      const met = Boolean(state.exploration?.puzzles?.[puzId]?.solved);
+      checks.push({ label, met, detail: met ? '已破解' : '未破解' });
+      if (!met) reasons.push(`需完成${label}`);
+    }
+
+    for (const clueId of gate.requiredClues ?? []) {
+      const clue = HISTORICAL_CLUE_MAP[clueId];
+      const label = clue ? `古史勘察【${clue.title}】` : `古史线索 ${clueId}`;
+      const met = Boolean(state.lore?.discoveredClues?.includes(clueId));
+      checks.push({ label, met, detail: met ? '已勘破' : '未勘破' });
+      if (!met) reasons.push(`需完成${label}`);
+    }
+
+    for (const flag of gate.requiredPlotFlags ?? []) {
+      const met = Boolean(state.lore?.plotFlags?.includes(flag));
+      checks.push({ label: `剧情里程碑`, met, detail: met ? '已达成' : '未达成' });
+      if (!met) reasons.push('需完成对应剧情节点推进');
+    }
+
+    for (const bossId of gate.requiredDefeatedBosses ?? []) {
+      const bossName =
+        getDisplayMonster(state, bossId)?.name ?? MONSTERS[bossId]?.name ?? bossId;
+      const met = state.defeatedBosses.includes(bossId);
+      checks.push({
+        label: `击败强敌【${bossName}】`,
+        met,
+        detail: met ? '已击败' : '未击败',
+      });
+      if (!met) reasons.push(`需击败【${bossName}】`);
+    }
+
+    for (const req of gate.requiredMonsterKills ?? []) {
+      const { monsterId: mobId, count: reqCount } = req;
+      if (!reqCount) continue;
+      const mobName =
+        getDisplayMonster(state, mobId)?.name ?? MONSTERS[mobId]?.name ?? mobId;
+      const cur = state.codex?.monsters?.[mobId] ?? 0;
+      const met = cur >= reqCount;
+      checks.push({
+        label: `斩灭【${mobName}】`,
+        met,
+        detail: `${formatCompactCn(cur)} / ${formatCompactCn(reqCount)}`,
+      });
+      if (!met) reasons.push(`需累计击败【${mobName}】×${reqCount}（当前 ${cur}）`);
+    }
+
+    for (const [cat, reqCount] of Object.entries(gate.requiredBossCategoryKills ?? {})) {
+      if (!reqCount) continue;
+      const bCat = cat as BossCategory;
+      const cur = state.bossCategoryKills?.[bCat] ?? 0;
+      const met = cur >= reqCount;
+      const catLabel = BOSS_CATEGORY_LABELS[bCat] ?? bCat;
+      checks.push({
+        label: `斩灭${catLabel}`,
+        met,
+        detail: `${formatCompactCn(cur)} / ${formatCompactCn(reqCount)}`,
+      });
+      if (!met) reasons.push(`需累计斩灭${catLabel}×${reqCount}（当前 ${cur}）`);
+    }
+
+    for (const [skKey, reqLv] of Object.entries(gate.requiredSkills ?? {})) {
+      if (!reqLv) continue;
+      const skId = skKey as SkillId;
+      const skDef = SKILLS[skId];
+      const curLv = state.skills?.[skId]?.level ?? 0;
+      const met = curLv >= reqLv;
+      const skName = skDef?.name ?? skId;
+      checks.push({
+        label: `技能【${skName}】`,
+        met,
+        detail: `Lv.${curLv} / Lv.${reqLv}`,
+      });
+      if (!met) reasons.push(`需【${skName}】达 Lv.${reqLv}（当前 Lv.${curLv}）`);
+    }
+
+    for (const questId of gate.requiredQuests ?? []) {
+      const q = QUEST_BY_ID.get(questId);
+      const qProg = state.quests?.[questId];
+      const met = Boolean(qProg && (qProg.status === 'completed' || qProg.status === 'claimed'));
+      const label = q ? `完成任务【${q.title}】` : `完成任务 ${questId}`;
+      checks.push({ label, met, detail: met ? '已完成' : '未完成' });
+      if (!met) reasons.push(`需${label}`);
+    }
+
+    if (gate.requiredKunpengStage !== undefined) {
+      const curStage = state.tenFiends?.entries?.kunpeng?.stage ?? 0;
+      const met = curStage >= gate.requiredKunpengStage;
+      checks.push({
+        label: `十凶鲲鹏传承阶段`,
+        met,
+        detail: `${curStage} 阶 / ${gate.requiredKunpengStage} 阶`,
+      });
+      if (!met) reasons.push(`需十凶鲲鹏传承达 ${gate.requiredKunpengStage} 阶（当前 ${curStage} 阶）`);
+    }
+
+    for (const mapId of gate.requiredUnlockedMaps ?? []) {
+      const mapName = getDisplayMap(state, mapId)?.name ?? MAPS[mapId]?.name ?? mapId;
+      const met = state.unlockedMaps.includes(mapId);
+      checks.push({
+        label: `踏足区域【${mapName}】`,
+        met,
+        detail: met ? '已解锁' : '未解锁',
+      });
+      if (!met) reasons.push(`需解锁地图【${mapName}】`);
+    }
+
+    if (gate.requiredTechniqueLevel) {
+      const minLevel = gate.requiredTechniqueLevel.minLevel;
+      const count = gate.requiredTechniqueLevel.count ?? 1;
+      const metCount = Object.values(state.techniques).filter((tp) => tp.level >= minLevel).length;
+      const met = metCount >= count;
+      checks.push({
+        label: `${count} 门功法达 ${minLevel} 重`,
+        met,
+        detail: `${metCount} / ${count} 门`,
+      });
+      if (!met) reasons.push(`需至少 ${count} 门功法修至 ${minLevel} 重（当前 ${metCount} 门）`);
+    }
+  }
+
+  return { canUnlock: reasons.length === 0, reasons, checks };
 }
 
 export function unlockTalent(
