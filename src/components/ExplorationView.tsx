@@ -12,6 +12,10 @@ import {
   VOLUME5_ORIGINAL_IMPERIAL_CITY_MAP_ID,
   VOLUME6_MAP_CHAIN,
   VOLUME7_MAP_CHAIN,
+  VOLUME8_ALL_MAP_CHAIN,
+  VOLUME8_BURIAL_MAP_CHAIN,
+  VOLUME8_IMMORTAL_MAP_CHAIN,
+  VOLUME8_LONGEVITY_ROAD_MAP_ID,
 } from '../game/data/explorationData';
 import { isOriginalImperialCityDiscovered } from '../game/systems/nineHeavensSystem';
 import { MAPS, MONSTERS, NPCS } from '../game/data/maps';
@@ -179,6 +183,14 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
   const exp = ensureExplorationState(state);
   const tenFiends = ensureTenFiendsState(state);
   const nowMs = Date.now();
+  const startsInVol8Burial = Boolean(
+    initialMapId && VOLUME8_BURIAL_MAP_CHAIN.includes(initialMapId)
+  );
+  const startsInVol8Immortal = Boolean(
+    initialMapId &&
+      (VOLUME8_IMMORTAL_MAP_CHAIN.includes(initialMapId) ||
+        initialMapId === VOLUME8_LONGEVITY_ROAD_MAP_ID)
+  );
   const startsInVol7 = Boolean(initialMapId && VOLUME7_MAP_CHAIN.includes(initialMapId));
   const startsInVol6 = Boolean(initialMapId && VOLUME6_MAP_CHAIN.includes(initialMapId));
   const startsInVol5 = Boolean(initialMapId && VOLUME5_ALL_MAP_CHAIN.includes(initialMapId));
@@ -193,23 +205,38 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
   );
   const startsInVol2 = Boolean(initialMapId && VOLUME2_MAP_CHAIN.includes(initialMapId));
   const [subTab, setSubTab] = useState<
-    'vol1' | 'vol2' | 'vol3' | 'vol4' | 'xiangu' | 'vol5' | 'vol6' | 'vol7' | 'ten_fiends' | 'journal'
+    | 'vol1'
+    | 'vol2'
+    | 'vol3'
+    | 'vol4'
+    | 'xiangu'
+    | 'vol5'
+    | 'vol6'
+    | 'vol7'
+    | 'vol8_immortal'
+    | 'vol8_burial'
+    | 'ten_fiends'
+    | 'journal'
   >(
-    startsInVol7
-      ? 'vol7'
-      : startsInVol6
-        ? 'vol6'
-        : startsInVol5
-          ? 'vol5'
-          : startsInXiangu
-            ? 'xiangu'
-            : startsInVol4
-              ? 'vol4'
-              : startsInVol3
-                ? 'vol3'
-                : startsInVol2
-                  ? 'vol2'
-                  : 'vol1'
+    startsInVol8Burial
+      ? 'vol8_burial'
+      : startsInVol8Immortal
+        ? 'vol8_immortal'
+        : startsInVol7
+          ? 'vol7'
+          : startsInVol6
+            ? 'vol6'
+            : startsInVol5
+              ? 'vol5'
+              : startsInXiangu
+                ? 'xiangu'
+                : startsInVol4
+                  ? 'vol4'
+                  : startsInVol3
+                    ? 'vol3'
+                    : startsInVol2
+                      ? 'vol2'
+                      : 'vol1'
   );
   const [selectedMapId, setSelectedMapId] = useState<string>(
     initialMapId &&
@@ -220,7 +247,8 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
         VOLUME4_XIANGU_RUINS_CHAIN.includes(initialMapId) ||
         VOLUME5_ALL_MAP_CHAIN.includes(initialMapId) ||
         VOLUME6_MAP_CHAIN.includes(initialMapId) ||
-        VOLUME7_MAP_CHAIN.includes(initialMapId))
+        VOLUME7_MAP_CHAIN.includes(initialMapId) ||
+        VOLUME8_ALL_MAP_CHAIN.includes(initialMapId))
       ? initialMapId
       : VOLUME1_MAP_CHAIN[0]
   );
@@ -232,22 +260,32 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
     ? [...VOLUME5_BORDERLAND_CHAIN, VOLUME5_ORIGINAL_IMPERIAL_CITY_MAP_ID]
     : VOLUME5_BORDERLAND_CHAIN;
 
+  const visibleVol8ImmortalChain =
+    state.immortalDomain?.longevityRoadUnlocked ||
+    state.unlockedMaps.includes(VOLUME8_LONGEVITY_ROAD_MAP_ID)
+      ? [...VOLUME8_IMMORTAL_MAP_CHAIN, VOLUME8_LONGEVITY_ROAD_MAP_ID]
+      : VOLUME8_IMMORTAL_MAP_CHAIN;
+
   const activeChain =
-    subTab === 'vol7'
-      ? VOLUME7_MAP_CHAIN
-      : subTab === 'vol6'
-        ? VOLUME6_MAP_CHAIN
-        : subTab === 'vol5'
-          ? visibleVol5Chain
-          : subTab === 'xiangu'
-            ? VOLUME4_XIANGU_RUINS_CHAIN
-            : subTab === 'vol4'
-              ? VOLUME4_PROVINCE_CHAIN
-              : subTab === 'vol3'
-                ? VOLUME3_EIGHT_REGIONS_CHAIN
-                : subTab === 'vol2'
-                  ? VOLUME2_MAP_CHAIN
-                  : VOLUME1_MAP_CHAIN;
+    subTab === 'vol8_burial'
+      ? VOLUME8_BURIAL_MAP_CHAIN
+      : subTab === 'vol8_immortal'
+        ? visibleVol8ImmortalChain
+        : subTab === 'vol7'
+          ? VOLUME7_MAP_CHAIN
+          : subTab === 'vol6'
+            ? VOLUME6_MAP_CHAIN
+            : subTab === 'vol5'
+              ? visibleVol5Chain
+              : subTab === 'xiangu'
+                ? VOLUME4_XIANGU_RUINS_CHAIN
+                : subTab === 'vol4'
+                  ? VOLUME4_PROVINCE_CHAIN
+                  : subTab === 'vol3'
+                    ? VOLUME3_EIGHT_REGIONS_CHAIN
+                    : subTab === 'vol2'
+                      ? VOLUME2_MAP_CHAIN
+                      : VOLUME1_MAP_CHAIN;
   const effectiveSelectedMapId = activeChain.includes(selectedMapId)
     ? selectedMapId
     : activeChain[0];
@@ -419,42 +457,50 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
       <div className="space-y-3">
         <div>
           <div className="text-[11px] text-[#C9A96E] tracking-[0.2em]">
-            {subTab === 'vol7'
-              ? '第七卷大规模边荒战争 · 八大战区探索与四座公平三阶提示解谜（前线大营 → 战后遗迹群）'
-              : subTab === 'vol6'
-                ? '第六卷异域潜入与调查 · 天渊跨界与王族外围七大战区'
-                : subTab === 'vol5'
-                  ? '第五卷九天十地 · 边荒帝关前奏与原始帝城六阶段调查'
-                  : subTab === 'xiangu'
-                    ? '第四卷高潮探索 · 仙古遗地四层结构（外围遗迹 → 古代战场 → 传承区域 → 核心遗迹）'
-                    : subTab === 'vol4'
-                      ? '第四卷上界风云 · 三千道州正式开放地图（接引古殿 · 七大道州 · 天神书院外山）'
-                      : subTab === 'vol3'
-                        ? '第三卷世界探索 · 下界八域（荒·火·石·沧·青·雷·魔·玄）'
-                        : subTab === 'vol2'
-                          ? '第二卷深度探索 · 北海五层秘境与三关传承试炼'
-                          : subTab === 'ten_fiends'
-                            ? '太古十凶长期传承体系 · 鲲鹏五阶成长与九凶古史伏笔'
-                            : '第一卷剧情链 · 探索与公平解谜体系'}
+            {subTab === 'vol8_burial'
+              ? '第八卷独立葬土世界 · 墨色暗金八大秘境探索与古葬/万物土/轮回/记忆公平三阶提示解谜'
+              : subTab === 'vol8_immortal'
+                ? '第八卷仙域长生纪元 · 仙域八区与双线交汇长生古路前段（仙古石碑 / 仙王道纹 / 传送阵 / 双界星印解谜）'
+                : subTab === 'vol7'
+                  ? '第七卷大规模边荒战争 · 八大战区探索与四座公平三阶提示解谜（前线大营 → 战后遗迹群）'
+                  : subTab === 'vol6'
+                    ? '第六卷异域潜入与调查 · 天渊跨界与王族外围七大战区'
+                    : subTab === 'vol5'
+                      ? '第五卷九天十地 · 边荒帝关前奏与原始帝城六阶段调查'
+                      : subTab === 'xiangu'
+                        ? '第四卷高潮探索 · 仙古遗地四层结构（外围遗迹 → 古代战场 → 传承区域 → 核心遗迹）'
+                        : subTab === 'vol4'
+                          ? '第四卷上界风云 · 三千道州正式开放地图（接引古殿 · 七大道州 · 天神书院外山）'
+                          : subTab === 'vol3'
+                            ? '第三卷世界探索 · 下界八域（荒·火·石·沧·青·雷·魔·玄）'
+                            : subTab === 'vol2'
+                              ? '第二卷深度探索 · 北海五层秘境与三关传承试炼'
+                              : subTab === 'ten_fiends'
+                                ? '太古十凶长期传承体系 · 鲲鹏五阶成长与九凶古史伏笔'
+                                : '第一卷剧情链 · 探索与公平解谜体系'}
           </div>
           <h1 className="font-serif-title text-2xl font-bold text-[#F5EFE3] mt-1">
-            {subTab === 'vol7'
-              ? '古迹探索 · 第七卷《边荒烽火》'
-              : subTab === 'vol6'
-                ? '古迹探索 · 第六卷《异域王族》'
-                : subTab === 'vol5'
-                  ? '古迹探索 · 第五卷《九天帝关》'
-                  : subTab === 'xiangu'
-                    ? '古迹探索 · 仙古遗地（四层）'
-                    : subTab === 'vol4'
-                      ? '古迹探索 · 第四卷《三千道州》'
-                      : subTab === 'vol3'
-                        ? '古迹探索 · 第三卷《下界八域》'
-                        : subTab === 'vol2'
-                          ? '古迹探索 · 第二卷《北海鲲鹏巢》'
-                          : subTab === 'ten_fiends'
-                            ? '太古十凶传承殿'
-                            : '古迹探索 · 第一卷《石村与大荒》'}
+            {subTab === 'vol8_burial'
+              ? '古迹探索 · 第八卷《葬土世界》'
+              : subTab === 'vol8_immortal'
+                ? '古迹探索 · 第八卷《仙域与长生古路》'
+                : subTab === 'vol7'
+                  ? '古迹探索 · 第七卷《边荒烽火》'
+                  : subTab === 'vol6'
+                    ? '古迹探索 · 第六卷《异域王族》'
+                    : subTab === 'vol5'
+                      ? '古迹探索 · 第五卷《九天帝关》'
+                      : subTab === 'xiangu'
+                        ? '古迹探索 · 仙古遗地（四层）'
+                        : subTab === 'vol4'
+                          ? '古迹探索 · 第四卷《三千道州》'
+                          : subTab === 'vol3'
+                            ? '古迹探索 · 第三卷《下界八域》'
+                            : subTab === 'vol2'
+                              ? '古迹探索 · 第二卷《北海鲲鹏巢》'
+                              : subTab === 'ten_fiends'
+                                ? '太古十凶传承殿'
+                                : '古迹探索 · 第一卷《石村与大荒》'}
           </h1>
           <p className="text-xs text-[#A8A090] mt-1">{currentMainGoalSummary}</p>
         </div>
@@ -587,6 +633,38 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
             }`}
           >
             第七卷《边荒烽火》
+          </button>
+          <button
+            type="button"
+            data-testid="exploration-tab-vol8-immortal"
+            onClick={() => {
+              setSubTab('vol8_immortal');
+              setSelectedMapId(visibleVol8ImmortalChain[0]);
+              setActivePuzzleId(null);
+            }}
+            className={`px-3 py-1.5 text-xs rounded-xs border transition-colors cursor-pointer ${
+              subTab === 'vol8_immortal'
+                ? 'bg-cyan-600 text-[#07131B] font-semibold border-cyan-300'
+                : 'bg-[#101922] text-cyan-200 border-cyan-400/35 hover:text-[#F5EFE3]'
+            }`}
+          >
+            第八卷《仙域与古路》
+          </button>
+          <button
+            type="button"
+            data-testid="exploration-tab-vol8-burial"
+            onClick={() => {
+              setSubTab('vol8_burial');
+              setSelectedMapId(VOLUME8_BURIAL_MAP_CHAIN[0]);
+              setActivePuzzleId(null);
+            }}
+            className={`px-3 py-1.5 text-xs rounded-xs border transition-colors cursor-pointer ${
+              subTab === 'vol8_burial'
+                ? 'bg-amber-700 text-[#FAF3E0] font-semibold border-amber-400'
+                : 'bg-[#15110C] text-amber-300 border-amber-700/45 hover:text-[#F5EFE3]'
+            }`}
+          >
+            第八卷《葬土世界》
           </button>
           <button
             type="button"

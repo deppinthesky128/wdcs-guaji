@@ -38,6 +38,7 @@ import { cloneUpperRealmState, syncUpperRealmProgress } from './upperRealmSystem
 import { cloneNineHeavensState, syncNineHeavensProgress } from './nineHeavensSystem';
 import { cloneExoticRealmState, syncExoticRealmProgress } from './exoticRealmSystem';
 import { cloneBorderWarState, syncBorderWarProgress } from './borderWarSystem';
+import { cloneImmortalDomainState, syncImmortalDomainProgress } from './immortalDomainSystem';
 
 export function createInitialWorldLoreState(): WorldLoreState {
   return {
@@ -82,7 +83,7 @@ export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPa
   const bucket: ModPackSaveBucket = {
     modId,
     modVersion: MOD_PACKS[modId].version,
-    schemaVersion: 5,
+    schemaVersion: 6,
     savedAt: Date.now(),
     updatedAt: Date.now(),
     lore: JSON.parse(JSON.stringify(state.lore ?? createInitialWorldLoreState())),
@@ -93,6 +94,7 @@ export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPa
     nineHeavens: cloneNineHeavensState(state.nineHeavens),
     exoticRealm: cloneExoticRealmState(state.exoticRealm),
     borderWar: cloneBorderWarState(state.borderWar),
+    immortalDomain: cloneImmortalDomainState(state.immortalDomain),
     modQuests,
     pityCounters: { ...(state.pityCounters ?? {}) },
     modTalents,
@@ -121,6 +123,7 @@ export function syncAllWorldLore(state: GameState): void {
   syncNineHeavensProgress(state);
   syncExoticRealmProgress(state);
   syncBorderWarProgress(state);
+  syncImmortalDomainProgress(state);
   syncUnlockedMaps(state);
   syncQuestProgress(state);
   snapshotModSaveBucket(state, 'perfect_zhetian');
@@ -250,6 +253,9 @@ export function toggleModPack(
     }
     if (bucket.borderWar) {
       state.borderWar = cloneBorderWarState(bucket.borderWar);
+    }
+    if (bucket.immortalDomain) {
+      state.immortalDomain = cloneImmortalDomainState(bucket.immortalDomain);
     }
     state.pityCounters = { ...(state.pityCounters ?? {}), ...(bucket.pityCounters ?? {}) };
     for (const [qid, qp] of Object.entries(bucket.modQuests ?? {})) {

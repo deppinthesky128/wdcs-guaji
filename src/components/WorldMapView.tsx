@@ -15,6 +15,7 @@ import {
   VOLUME5_ALL_MAP_CHAIN,
   VOLUME6_MAP_CHAIN,
   VOLUME7_MAP_CHAIN,
+  VOLUME8_ALL_MAP_CHAIN,
 } from '../game/data/explorationData';
 import {
   formatCountdownMmSs,
@@ -149,14 +150,21 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     VOLUME4_ALL_MAP_CHAIN.includes(selectedMap.id) ||
     VOLUME5_ALL_MAP_CHAIN.includes(selectedMap.id) ||
     VOLUME6_MAP_CHAIN.includes(selectedMap.id) ||
-    VOLUME7_MAP_CHAIN.includes(selectedMap.id);
+    VOLUME7_MAP_CHAIN.includes(selectedMap.id) ||
+    VOLUME8_ALL_MAP_CHAIN.includes(selectedMap.id);
   const v1Summary =
     pzModEnabled && isExplorationChainMap
       ? getMapExplorationStatus(state, selectedMap.id)
       : null;
 
   const safeMaps = visibleMaps.filter(
-    (m) => m.type === 'safe' && m.regionGroup !== 'exotic_realm' && m.regionGroup !== 'border_war'
+    (m) =>
+      m.type === 'safe' &&
+      m.regionGroup !== 'exotic_realm' &&
+      m.regionGroup !== 'border_war' &&
+      m.regionGroup !== 'immortal_domain' &&
+      m.regionGroup !== 'burial_ground' &&
+      m.regionGroup !== 'longevity_road'
   );
   const eightRegionsMaps = visibleMaps.filter((m) => m.regionGroup === 'eight_regions');
   const upperRealmMaps = visibleMaps.filter(
@@ -167,6 +175,9 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
   );
   const exoticRealmMaps = visibleMaps.filter((m) => m.regionGroup === 'exotic_realm');
   const borderWarMaps = visibleMaps.filter((m) => m.regionGroup === 'border_war');
+  const immortalDomainMaps = visibleMaps.filter((m) => m.regionGroup === 'immortal_domain');
+  const burialGroundMaps = visibleMaps.filter((m) => m.regionGroup === 'burial_ground');
+  const longevityRoadMaps = visibleMaps.filter((m) => m.regionGroup === 'longevity_road');
   const adventureMaps = visibleMaps.filter(
     (m) =>
       m.type === 'adventure' &&
@@ -176,7 +187,10 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       m.regionGroup !== 'nine_heavens_borderland' &&
       m.regionGroup !== 'original_imperial_city' &&
       m.regionGroup !== 'exotic_realm' &&
-      m.regionGroup !== 'border_war'
+      m.regionGroup !== 'border_war' &&
+      m.regionGroup !== 'immortal_domain' &&
+      m.regionGroup !== 'burial_ground' &&
+      m.regionGroup !== 'longevity_road'
   );
 
   return (
@@ -542,6 +556,168 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                       {m.regionTheme}
                     </div>
                   )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Volume 8 Immortal Domain Grouped Atlas (Mod Only — Luminous Gold/Cyan) */}
+      {immortalDomainMaps.length > 0 && (
+        <div
+          data-testid="worldmap-immortal-domain-group"
+          className="p-4 bg-[#0F1922] border border-cyan-400/35 rounded-xs space-y-2.5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xs font-semibold text-cyan-200 tracking-wider">
+              第八卷 · 仙域长生纪元（古老仙城安全枢纽 · 八大仙域区域）
+            </h2>
+            <span className="text-[11px] font-num text-[#8E8677]">
+              已解锁 {immortalDomainMaps.filter((m) => state.unlockedMaps.includes(m.id)).length} /{' '}
+              {immortalDomainMaps.length} 区域
+            </span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+            {immortalDomainMaps.map((m) => {
+              const unlocked = state.unlockedMaps.includes(m.id);
+              const active = selectedMapId === m.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedMapId(m.id);
+                    setActiveNpcId(null);
+                    if (unlocked) onTravelMap(m.id);
+                  }}
+                  className={`px-3 py-2 text-xs rounded-xs border text-left transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-cyan-600 text-[#07131B] border-cyan-300 font-semibold'
+                      : unlocked
+                        ? 'bg-[#152330] text-[#E8E2D5] border-cyan-400/25 hover:border-cyan-400/60'
+                        : 'bg-[#0C1219] text-[#6B655B] border-[#E8E2D5]/6'
+                  }`}
+                >
+                  <div className="truncate flex items-center gap-1">
+                    <span className="truncate">{m.name}</span>
+                    {m.type === 'safe' && (
+                      <span className="text-[10px] px-1 rounded bg-emerald-900/70 text-emerald-200 shrink-0">
+                        安全仙城
+                      </span>
+                    )}
+                    {!unlocked && <span className="shrink-0">(未解锁)</span>}
+                  </div>
+                  {m.regionTheme && (
+                    <div
+                      className={`text-[10px] truncate mt-0.5 ${
+                        active ? 'text-[#0B2230]' : 'text-[#8E8677]'
+                      }`}
+                    >
+                      {m.regionTheme}
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Volume 8 Burial Ground Grouped Atlas (Mod Only — Ancient Ink & Dark Gold) */}
+      {burialGroundMaps.length > 0 && (
+        <div
+          data-testid="worldmap-burial-ground-group"
+          className="p-4 bg-[#110E0B] border border-amber-700/45 rounded-xs space-y-2.5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xs font-semibold text-amber-200 tracking-wider">
+              第八卷 · 独立葬土世界（葬族聚落安全枢纽 · 墨色暗金八大秘境）
+            </h2>
+            <span className="text-[11px] font-num text-[#8E8677]">
+              已解锁 {burialGroundMaps.filter((m) => state.unlockedMaps.includes(m.id)).length} /{' '}
+              {burialGroundMaps.length} 秘境
+            </span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+            {burialGroundMaps.map((m) => {
+              const unlocked = state.unlockedMaps.includes(m.id);
+              const active = selectedMapId === m.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedMapId(m.id);
+                    setActiveNpcId(null);
+                    if (unlocked) onTravelMap(m.id);
+                  }}
+                  className={`px-3 py-2 text-xs rounded-xs border text-left transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-amber-700 text-[#FAF3E0] border-amber-400 font-semibold'
+                      : unlocked
+                        ? 'bg-[#19140E] text-amber-100 border-amber-700/35 hover:border-amber-500/65'
+                        : 'bg-[#0E0C0A] text-[#6B655B] border-[#E8E2D5]/6'
+                  }`}
+                >
+                  <div className="truncate flex items-center gap-1">
+                    <span className="truncate">{m.name}</span>
+                    {m.type === 'safe' && (
+                      <span className="text-[10px] px-1 rounded bg-amber-900/75 text-amber-200 shrink-0">
+                        葬族聚落
+                      </span>
+                    )}
+                    {!unlocked && <span className="shrink-0">(未解锁)</span>}
+                  </div>
+                  {m.regionTheme && (
+                    <div
+                      className={`text-[10px] truncate mt-0.5 ${
+                        active ? 'text-amber-100' : 'text-[#8E8677]'
+                      }`}
+                    >
+                      {m.regionTheme}
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Volume 8 Longevity Ancient Road Front Section (Hidden Dual-Line Convergence Map) */}
+      {longevityRoadMaps.length > 0 && (
+        <div
+          data-testid="worldmap-longevity-road-group"
+          className="p-4 bg-gradient-to-r from-[#0F1A22] to-[#1A140D] border border-[#C9A96E]/50 rounded-xs space-y-2.5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xs font-semibold text-[#E2C896] tracking-wider">
+              第八卷 · 双线交汇隐藏古路（长生古路·前段 · 完整界海与终极古地保持封印）
+            </h2>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {longevityRoadMaps.map((m) => {
+              const unlocked = state.unlockedMaps.includes(m.id);
+              const active = selectedMapId === m.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedMapId(m.id);
+                    setActiveNpcId(null);
+                    if (unlocked) onTravelMap(m.id);
+                  }}
+                  className={`px-3.5 py-2 text-xs rounded-xs border text-left transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-[#C9A96E] text-[#111317] border-[#E2C896] font-semibold'
+                      : unlocked
+                        ? 'bg-[#1D222B] text-[#F5EFE3] border-[#C9A96E]/35 hover:border-[#C9A96E]/70'
+                        : 'bg-[#12151B] text-[#6B655B] border-[#E8E2D5]/6'
+                  }`}
+                >
+                  {m.name} {!unlocked && '(未解锁)'}
                 </button>
               );
             })}

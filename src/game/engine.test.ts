@@ -191,6 +191,58 @@ import {
   syncBorderWarProgress,
 } from './systems/borderWarSystem';
 import {
+  BURIAL_IMPRINTS,
+  IMMORTAL_ARTIFACTS,
+  IMMORTAL_CHAPTERS,
+  IMMORTAL_DOMAIN_SHOP,
+  IMMORTAL_DOMAIN_TRIALS,
+  IMMORTAL_FACTIONS,
+  IMMORTAL_LAWS,
+  LONGEVITY_ROAD_STAGES,
+  VOLUME8_HISTORICAL_ARCHIVES,
+  VOLUME8_SOVEREIGN_PROJECTIONS,
+} from './data/immortalDomainSystemsData';
+import {
+  VOLUME8_ALL_MAP_CHAIN,
+  VOLUME8_BURIAL_MAP_CHAIN,
+  VOLUME8_CLUES,
+  VOLUME8_GATHERING_ACTIONS,
+  VOLUME8_IMMORTAL_MAP_CHAIN,
+  VOLUME8_ITEMS,
+  VOLUME8_LEGEND_CHARACTERS,
+  VOLUME8_LONGEVITY_ROAD_MAP_ID,
+  VOLUME8_MAPS,
+  VOLUME8_MONSTERS,
+  VOLUME8_NODES,
+  VOLUME8_NPCS,
+  VOLUME8_PUZZLES,
+  VOLUME8_QUESTS,
+  VOLUME8_RECIPES,
+  VOLUME8_TECHNIQUES,
+} from './data/immortalDomainWorldData';
+import {
+  advanceImmortalArtifactStage,
+  advanceImmortalChapter,
+  advanceLongevityRoadStage,
+  advanceVolume8HistoricalArchive,
+  checkImmortalDomainEntry,
+  checkLongevityRoadUnlock,
+  enterBurialGroundBranch,
+  enterImmortalDomain,
+  evaluateImmortalDomainBonuses,
+  getVolume8CompletionChecklist,
+  MAX_ACTIVE_BURIAL_IMPRINTS,
+  observeImmortalKingProjection,
+  performImmortalFactionCommission,
+  purchaseImmortalDomainShopItem,
+  runImmortalDomainTrial,
+  runVolume8Diagnostics,
+  studyImmortalLaw,
+  syncImmortalDomainProgress,
+  unlockLongevityRoad,
+  unlockOrToggleBurialImprint,
+} from './systems/immortalDomainSystem';
+import {
   claimQuestReward,
   notifyQuestEvent,
   resolveQuestDestination,
@@ -259,7 +311,9 @@ import {
   auditCombatPowerCurve,
   auditExplorationGraph,
   auditMaterialSupplyChain,
+  estimateMonsterPower,
   getDropPityKey,
+  getDropPityThreshold,
   getEffectiveDropChance,
   rollDropWithPity,
 } from './systems/pityAndSupplySystem';
@@ -308,7 +362,7 @@ import {
   KUNPENG_INHERITOR_TITLE,
   syncTenFiendsProgress,
 } from './systems/tenFiendsSystem';
-import { TEN_FIEND_LIST } from './data/tenFiendsData';
+import { TEN_FIEND_LIST, TEN_FIENDS } from './data/tenFiendsData';
 import {
   applyCombatPreset,
   deleteCombatPreset,
@@ -4925,11 +4979,11 @@ function prepareVolume7ReadyState(name = '边荒铁血守将'): GameState {
 }
 
 test('Stage 11 Test 73: Volume 7 Manifest v7.0.0 / Schema v5, Strict Mod-Only Isolation (Zero Vanilla Leakage) & Vol 1–6 Compatibility', () => {
-  // 1. Mod Manifest compliance (modId preserved, version 7.0.0, saveSchemaVersion 5)
+  // 1. Mod Manifest compliance (modId preserved, version >= 7.0.0, saveSchemaVersion >= 5)
   const manifest = MOD_PACKS.perfect_zhetian;
   assert.equal(manifest.id, 'perfect_zhetian', 'Existing modId must never change');
-  assert.equal(manifest.version, '7.0.0');
-  assert.equal(manifest.saveSchemaVersion, 5);
+  assert.ok(Number(manifest.version.split('.')[0]) >= 7);
+  assert.ok(manifest.saveSchemaVersion >= 5);
 
   // 2. Every Volume 7 entity MUST carry modId: 'perfect_zhetian'
   assert.equal(VOLUME7_MAP_CHAIN.length, 8);
@@ -5766,12 +5820,12 @@ test('Stage 11 Test 91: Mod OFF/ON Lossless Hot-Toggle, Mod Gear Stat Exclusion,
   const statsOff = computeDerivedStats(state);
   assert.ok(statsOff.atk < statsOn.atk, 'Mod OFF must exclude Mod weapon & V7 war bonuses');
 
-  // 3. Mod ON -> restores EVERY Volume 7 field & stats 100% losslessly with schemaVersion 5!
+  // 3. Mod ON -> restores EVERY Volume 7 field & stats 100% losslessly with schemaVersion >= 5!
   toggleModPack(state, 'perfect_zhetian', true);
   assert.equal(state.borderWar!.anlanTrueIdentityConfirmed, true);
   assert.equal(state.borderWar!.resources.warMerit, meritBefore);
   assert.equal(state.borderWar!.repairedFormations.includes('wf_citadel_beacon_array'), true);
-  assert.equal(state.modSaves?.perfect_zhetian?.schemaVersion, 5);
+  assert.ok((state.modSaves?.perfect_zhetian?.schemaVersion ?? 0) >= 5);
   assert.equal(computeDerivedStats(state).atk, statsOn.atk, 'Mod ON must restore 100% of V7 gear & bonuses');
 
   // 4. Legacy Volume 6 save (without borderWar field) migrates cleanly without losing Vol 1–6 progress!
@@ -5822,6 +5876,951 @@ test('Stage 11 Test 92: 24h/72h Offline Idle Safety on Volume 7 Battlefields & S
     assert.equal(rep.unreachableMaterialCount, 0);
   }
 });
+
+// =========================================================================
+// Stage 12 (Volume 8: 《仙域·葬土与长生古路》) Automated Tests (Tests 93–118)
+// =========================================================================
+
+function prepareVolume8ReadyState(name = '仙域求道者'): GameState {
+  const state = prepareVolume7ReadyState(name);
+  enterBorderWar(state, 5000);
+  state.realmIndex = 25;
+  state.copper = 900_000_000;
+  state.cultivationXp = 15_000_000_000;
+  state.baseAttributes = {
+    strength: 75_000_000,
+    constitution: 75_000_000,
+    agility: 65_000_000,
+    boneRoot: 58_000_000,
+    comprehension: 55_000_000,
+  };
+  state.skills.mining.level = 68;
+  state.skills.herbalism.level = 68;
+  state.skills.hunting.level = 68;
+  state.skills.fishing.level = 68;
+  state.skills.forging.level = 62;
+  state.skills.alchemy.level = 62;
+  state.skills.pillRefining.level = 62;
+  state.skills.artifactForging.level = 62;
+  if (!state.lore.plotFlags.includes('flag_v7_campaign_completed')) {
+    state.lore.plotFlags.push('flag_v7_campaign_completed');
+  }
+  if (!state.lore.plotFlags.includes('flag_v8_sea_of_realms_prelude')) {
+    state.lore.plotFlags.push('flag_v8_sea_of_realms_prelude');
+  }
+  if (state.borderWar) {
+    state.borderWar.volume8PreludeUnlocked = true;
+  }
+  const st = computeDerivedStats(state);
+  state.currentHp = st.maxHp;
+  state.currentQi = st.maxQi;
+  return state;
+}
+
+function grantVolume8FullMaterials(state: GameState, qty = 25): void {
+  const ids = [
+    'mat_v8_immortal_spirit_jade',
+    'mat_v8_ancient_immortal_gold',
+    'mat_v8_immortal_herb_dew',
+    'mat_v8_law_crystal_shard',
+    'mat_v8_artifact_fragment',
+    'mat_v8_myriad_earth',
+    'mat_v8_burial_crystal',
+    'mat_v8_life_death_crystal',
+    'mat_v8_samsara_fragment',
+    'mat_v8_burial_bone_jade',
+    'mat_v8_burial_essence',
+    'mat_v8_memory_dust_crystal',
+    'item_v8_array_teleporter_core',
+    'item_v8_burial_lantern',
+    'item_v8_longevity_relic_stele',
+  ];
+  for (const id of ids) addItemToInventory(state, id, qty);
+}
+
+function unlockBurialBranchForTest(state: GameState, now = 12000): { ok: boolean; message: string } {
+  if (!state.immortalDomain?.enteredAt) {
+    enterImmortalDomain(state, now - 2000);
+  }
+  state.immortalDomain!.immortalQiAdaptation = Math.max(state.immortalDomain!.immortalQiAdaptation, 45);
+  if (state.immortalDomain!.currentChapter < 2) {
+    advanceImmortalChapter(state, now - 1000);
+  }
+  if (!state.lore.plotFlags.includes('flag_v8_burial_clue_found')) {
+    state.lore.plotFlags.push('flag_v8_burial_clue_found');
+  }
+  return enterBurialGroundBranch(state, now);
+}
+
+test('Stage 12 Test 93: Volume 8 Manifest v8.0.0 / Schema v6, Strict Mod-Only Isolation (Zero Vanilla Leakage) & Vol 1–7 Compatibility', () => {
+  const manifest = MOD_PACKS.perfect_zhetian;
+  assert.equal(manifest.id, 'perfect_zhetian');
+  assert.equal(manifest.version, '8.0.0');
+  assert.equal(manifest.saveSchemaVersion, 6);
+
+  // Every Volume 8 entity MUST be strictly scoped to modId: 'perfect_zhetian'
+  assert.equal(VOLUME8_IMMORTAL_MAP_CHAIN.length, 8);
+  assert.equal(VOLUME8_BURIAL_MAP_CHAIN.length, 8);
+  assert.equal(VOLUME8_ALL_MAP_CHAIN.length, 17);
+  for (const m of Object.values(VOLUME8_MAPS)) assert.equal(m.modId, 'perfect_zhetian');
+  for (const it of Object.values(VOLUME8_ITEMS)) assert.equal(it.modId, 'perfect_zhetian');
+  for (const mob of Object.values(VOLUME8_MONSTERS)) assert.equal(mob.modId, 'perfect_zhetian');
+  for (const npc of Object.values(VOLUME8_NPCS)) assert.equal(npc.modId, 'perfect_zhetian');
+  for (const q of VOLUME8_QUESTS) assert.equal(q.modId, 'perfect_zhetian');
+  for (const t of Object.values(VOLUME8_TECHNIQUES)) assert.equal(t.modId, 'perfect_zhetian');
+  for (const g of VOLUME8_GATHERING_ACTIONS) assert.equal(g.modId, 'perfect_zhetian');
+  for (const r of VOLUME8_RECIPES) assert.equal(r.modId, 'perfect_zhetian');
+  for (const p of Object.values(VOLUME8_PUZZLES)) assert.equal(p.modId, 'perfect_zhetian');
+  for (const n of VOLUME8_NODES) assert.equal(n.modId, 'perfect_zhetian');
+  assert.equal(VOLUME8_CLUES.length, 8);
+  assert.equal(VOLUME8_LEGEND_CHARACTERS.length, 3);
+
+  // Vanilla game has ZERO leakage of Volume 8 maps, items, monsters, NPCs, quests, techniques, or bonuses!
+  const vanilla = createInitialGameState('纯净原版验证者', 1000);
+  assert.equal(isModEnabled(vanilla, 'perfect_zhetian'), false);
+  assert.equal(getVisibleMaps(vanilla).some((m) => VOLUME8_ALL_MAP_CHAIN.includes(m.id)), false);
+  assert.equal(getVisibleItems(vanilla).some((i) => Boolean(VOLUME8_ITEMS[i.id])), false);
+  assert.equal(getVisibleMonsters(vanilla).some((m) => Boolean(VOLUME8_MONSTERS[m.id])), false);
+  assert.equal(getVisibleNpcs(vanilla).some((n) => Boolean(VOLUME8_NPCS[n.id])), false);
+  assert.equal(getVisibleQuests(vanilla).some((q) => VOLUME8_QUESTS.some((vq) => vq.id === q.id)), false);
+  assert.equal(getVisibleTechniques(vanilla).some((t) => Boolean(VOLUME8_TECHNIQUES[t.id])), false);
+  const vBonus = evaluateImmortalDomainBonuses(vanilla);
+  assert.equal(vBonus.atkPct, 0);
+  assert.equal(vBonus.defPct, 0);
+  assert.equal(vBonus.hpPct, 0);
+  assert.equal(vBonus.cultivationPct, 0);
+
+  // Volumes 1–7 stable map IDs remain completely intact
+  for (const preserved of [
+    'stone_village',
+    'kunpeng_trial_sanctum',
+    'region_huang',
+    'upper_ascension_gate',
+    'v5_xiangu_remnants_valley',
+    VOLUME6_MAP_CHAIN[0],
+    VOLUME7_MAP_CHAIN[0],
+  ]) {
+    assert.ok(MAPS[preserved], `Prior volume map ${preserved} must remain intact`);
+  }
+});
+
+test('Stage 12 Test 94: Volume 8 Entry Prerequisite Enforcement (Vanilla & Incomplete Vol 7 Blocked; Completed Vol 7 Passes)', () => {
+  const vanilla = createInitialGameState('原版阻拦测试', 1000);
+  vanilla.realmIndex = 25;
+  assert.equal(checkImmortalDomainEntry(vanilla).eligible, false);
+  assert.equal(enterImmortalDomain(vanilla).ok, false);
+
+  // Mod ON + Realm 22+ but missing Vol 7 completion flag -> still blocked!
+  const incomplete = createInitialGameState('未完七卷测试', 1000);
+  toggleModPack(incomplete, 'perfect_zhetian', true);
+  incomplete.realmIndex = 23;
+  assert.equal(checkImmortalDomainEntry(incomplete).eligible, false);
+  assert.equal(enterImmortalDomain(incomplete).ok, false);
+
+  // Full Vol 7 completion -> passes cleanly and unlocks Chapter 1 Immortal Domain maps
+  const ready = prepareVolume8ReadyState('仙域准入者');
+  assert.equal(checkImmortalDomainEntry(ready).eligible, true);
+  const res = enterImmortalDomain(ready, 9000);
+  assert.equal(res.ok, true, res.message);
+  assert.equal(ready.immortalDomain!.enteredAt, 9000);
+  assert.equal(ready.immortalDomain!.currentChapter, 1);
+  assert.ok(ready.unlockedMaps.includes('v8_id_reception_land'));
+  assert.ok(ready.unlockedMaps.includes('v8_id_ancient_city'));
+  assert.ok(ready.quests['q_v8_main_1_immortal_reception']);
+});
+
+test('Stage 12 Test 95: Immortal Domain 8-Map Architecture & Ancient Immortal City Safe Hub with All 8 Original NPC Roles', () => {
+  const state = prepareVolume8ReadyState('仙城访客');
+  enterImmortalDomain(state);
+
+  assert.equal(VOLUME8_IMMORTAL_MAP_CHAIN.length, 8);
+  for (const id of VOLUME8_IMMORTAL_MAP_CHAIN) {
+    assert.equal(VOLUME8_MAPS[id].regionGroup, 'immortal_domain');
+  }
+  const city = VOLUME8_MAPS['v8_id_ancient_city'];
+  assert.equal(city.type, 'safe');
+  const cityNpcs = Object.values(VOLUME8_NPCS).filter((n) => n.mapId === 'v8_id_ancient_city');
+  assert.equal(cityNpcs.length, 8, 'Ancient Immortal City must have all 8 NPC roles');
+
+  const expectedRoles = ['仙城守卫', '商人', '仙药商', '炼器师', '阵法师', '历史研究者', '仙道导师', '任务发布者'];
+  for (const roleKeyword of expectedRoles) {
+    assert.ok(
+      cityNpcs.some((n) => n.role.includes(roleKeyword)),
+      `Ancient Immortal City missing required NPC role: ${roleKeyword}`
+    );
+  }
+  for (const npc of cityNpcs) {
+    assert.ok(npc.name.includes('[游戏原创扩展]'), `Original NPC ${npc.id} must be explicitly tagged`);
+  }
+});
+
+test('Stage 12 Test 96: Independent Burial Ground 8-Map Worldview & Burial Settlement Safe Hub with All 6 Original NPC Roles', () => {
+  const state = prepareVolume8ReadyState('葬土行者');
+  enterImmortalDomain(state);
+
+  // Burial Ground maps are completely disjoint from Immortal Domain maps
+  const immortalSet = new Set(VOLUME8_IMMORTAL_MAP_CHAIN);
+  assert.equal(VOLUME8_BURIAL_MAP_CHAIN.length, 8);
+  for (const id of VOLUME8_BURIAL_MAP_CHAIN) {
+    assert.equal(immortalSet.has(id), false, `Burial map ${id} must be independent from Immortal Domain`);
+    assert.equal(VOLUME8_MAPS[id].regionGroup, 'burial_ground');
+  }
+
+  // Opening Burial Ground branch requires Chapter 2 / Xiangu burial clue first
+  assert.equal(enterBurialGroundBranch(state).ok, false, 'Burial branch should gate on Chapter 2 / Xiangu clue');
+
+  // After Chapter 2 + Xiangu burial clue -> unlocks starting burial maps + Burial Settlement + quest 2
+  const bRes = unlockBurialBranchForTest(state, 12000);
+  assert.equal(bRes.ok, true, bRes.message);
+  assert.equal(state.immortalDomain!.burialEnteredAt, 12000);
+  assert.ok(state.unlockedMaps.includes('v8_bg_outer_wastes'));
+  assert.ok(state.unlockedMaps.includes('v8_bg_burial_settlement'));
+  assert.ok(state.quests['q_v8_main_2_burial_myriad_earth']);
+
+  const settlement = VOLUME8_MAPS['v8_bg_burial_settlement'];
+  assert.equal(settlement.type, 'safe');
+  const burialNpcs = Object.values(VOLUME8_NPCS).filter((n) => n.mapId === 'v8_bg_burial_settlement');
+  assert.equal(burialNpcs.length, 6, 'Burial Settlement must have all 6 NPC roles');
+  const expectedBurialRoles = ['葬族引路者', '古葬研究者', '材料商人', '轮回记忆守护者', '特殊葬士', '古老遗迹守护者'];
+  for (const rk of expectedBurialRoles) {
+    assert.ok(
+      burialNpcs.some((n) => n.role.includes(rk)),
+      `Burial Settlement missing required NPC role: ${rk}`
+    );
+  }
+  for (const npc of burialNpcs) {
+    assert.ok(npc.name.includes('[游戏原创扩展]'), `Original burial NPC ${npc.id} must be tagged`);
+  }
+});
+
+test('Stage 12 Test 97: 7 Independent Burial Ground Resources Including 万物土 (Non-Generic Worldview Roles & >= 2 Sources Each)', () => {
+  const state = prepareVolume8ReadyState('万物土勘探者');
+  unlockBurialBranchForTest(state);
+
+  const burialResourceIds = [
+    'mat_v8_myriad_earth',
+    'mat_v8_burial_crystal',
+    'mat_v8_life_death_crystal',
+    'mat_v8_samsara_fragment',
+    'mat_v8_burial_bone_jade',
+    'mat_v8_burial_essence',
+    'mat_v8_memory_dust_crystal',
+  ];
+  assert.equal(burialResourceIds.length, 7);
+
+  // 万物土 must carry its authentic worldview purpose (温养仙器 / 生死轮回 / 非普通矿石)
+  const myriad = VOLUME8_ITEMS['mat_v8_myriad_earth'];
+  assert.ok(myriad);
+  assert.equal(myriad.name, '万物土');
+  assert.ok(
+    myriad.description.includes('温养') || myriad.description.includes('仙器'),
+    '万物土 must describe authentic artifact-nurturing / worldview role'
+  );
+  // Verify 万物土 is actually required in Stage 3 (温养) of ALL 3 Immortal Artifacts!
+  for (const art of IMMORTAL_ARTIFACTS) {
+    const nurtureStage = art.stages.find((s) => s.stage === 3)!;
+    assert.equal(nurtureStage.stageLabel, '温养');
+    assert.ok(
+      nurtureStage.requiredItems.some((r) => r.itemId === 'mat_v8_myriad_earth'),
+      `Artifact ${art.id} Stage 3 (温养) must use 万物土`
+    );
+  }
+
+  // All 7 burial resources must have >= 2 reliable sources in supply chain audit
+  const supply = auditMaterialSupplyChain(state);
+  for (const resId of burialResourceIds) {
+    const row = supply.find((s) => s.itemId === resId);
+    assert.ok(row, `Burial resource ${resId} must be tracked in material supply audit`);
+    assert.ok(
+      row.sources.length >= 2,
+      `Burial resource ${resId} must have >= 2 acquisition channels (got ${row.sources.length})`
+    );
+  }
+});
+
+test('Stage 12 Test 98: 5-Chapter Progression (IMMORTAL_CHAPTERS 1->5) & Progressive Map Unlocks Without Softlocks', () => {
+  const state = prepareVolume8ReadyState('五章推进者');
+  assert.equal(IMMORTAL_CHAPTERS.length, 5);
+  enterImmortalDomain(state);
+  assert.equal(state.immortalDomain!.currentChapter, 1);
+
+  // Chapter 1 -> 2 requires reception trial or adaptation >= 40
+  assert.equal(advanceImmortalChapter(state).ok, false, 'Chapter 1->2 enforces reception adaptation gate');
+  assert.equal(runImmortalDomainTrial(state, 'trial_v8_id_reception_test').won, true);
+  const ch2 = advanceImmortalChapter(state);
+  assert.equal(ch2.ok, true, ch2.message);
+  assert.equal(state.immortalDomain!.currentChapter, 2);
+  assert.ok(state.unlockedMaps.includes('v8_id_xiangu_relics'));
+  assert.ok(state.unlockedMaps.includes('v8_id_ruined_king_dao_field'));
+
+  // Chapter 2 -> 3 (requires Xiangu trial or burial clue -> auto-opens Burial Ground branch!)
+  assert.equal(runImmortalDomainTrial(state, 'trial_v8_id_xiangu_layers').won, true);
+  const ch3 = advanceImmortalChapter(state);
+  assert.equal(ch3.ok, true, ch3.message);
+  assert.equal(state.immortalDomain!.currentChapter, 3);
+  assert.ok(state.immortalDomain!.burialEnteredAt !== null);
+  assert.ok(state.unlockedMaps.includes('v8_bg_myriad_earth_vein'));
+  assert.ok(state.unlockedMaps.includes('v8_bg_burial_settlement'));
+
+  // Chapter 3 -> 4 (requires Samsara trial or burial imprint)
+  assert.equal(runImmortalDomainTrial(state, 'trial_v8_bg_samsara_trial').won, true);
+  const ch4 = advanceImmortalChapter(state);
+  assert.equal(ch4.ok, true, ch4.message);
+  assert.equal(state.immortalDomain!.currentChapter, 4);
+  assert.ok(state.unlockedMaps.includes('v8_bg_samsara_realm'));
+  assert.ok(state.unlockedMaps.includes('v8_id_longevity_palace_outer'));
+
+  // Chapter 4 -> 5 blocked until Longevity Road dual-line convergence is satisfied!
+  const ch5Blocked = advanceImmortalChapter(state);
+  assert.equal(ch5Blocked.ok, false, 'Chapter 5 must enforce dual-line convergence gate');
+});
+
+test('Stage 12 Test 99: Six Immortal Dao Laws (Lv.0–5) Strictly Passive Comprehension & Never Stuffed Into Combat Skill Bar', () => {
+  const state = prepareVolume8ReadyState('法则参悟者');
+  enterImmortalDomain(state);
+  grantVolume8FullMaterials(state, 40);
+
+  assert.equal(IMMORTAL_LAWS.length, 6);
+  const expectedLawIds = ['time', 'space', 'life', 'destruction', 'life_death', 'five_elements'] as const;
+  for (const id of expectedLawIds) {
+    const def = IMMORTAL_LAWS.find((l) => l.id === id);
+    assert.ok(def, `Missing Immortal Law: ${id}`);
+    assert.equal(def.isActiveCombatSkill, false, `Law ${id} MUST be strictly passive`);
+  }
+
+  const statsBefore = computeDerivedStats(state);
+  const skillOrderBefore = state.combatBuild.strategy.skillOrder.map((s) => s.techniqueId);
+
+  // Study all 6 laws up to Lv.2
+  for (const id of expectedLawIds) {
+    assert.equal(studyImmortalLaw(state, id).ok, true);
+    assert.equal(studyImmortalLaw(state, id).ok, true);
+    assert.equal(state.immortalDomain!.lawLevels[id], 2);
+  }
+
+  const statsAfter = computeDerivedStats(state);
+  assert.ok(statsAfter.atk > statsBefore.atk, 'Immortal Laws must raise ATK');
+  assert.ok(statsAfter.def > statsBefore.def, 'Immortal Laws must raise DEF');
+  assert.ok(statsAfter.maxHp > statsBefore.maxHp, 'Immortal Laws must raise Max HP');
+  assert.ok(statsAfter.cultivationRate > statsBefore.cultivationRate, 'Immortal Laws must raise cultivation speed');
+
+  // Verify ZERO law IDs leaked into combatBuild skillOrder!
+  const skillOrderAfter = state.combatBuild.strategy.skillOrder.map((s) => s.techniqueId);
+  assert.deepEqual(skillOrderAfter, skillOrderBefore);
+  for (const law of IMMORTAL_LAWS) {
+    assert.equal(skillOrderAfter.includes(law.id), false);
+  }
+});
+
+test('Stage 12 Test 100: Four Burial Life-Death Imprints — Explicit Positive Bonuses AND Negative Trade-Offs, Max 2 Active Limit & Reversible Toggle', () => {
+  const state = prepareVolume8ReadyState('生死印记测试者');
+  unlockBurialBranchForTest(state);
+  grantVolume8FullMaterials(state, 20);
+
+  assert.equal(BURIAL_IMPRINTS.length, 4);
+  assert.equal(MAX_ACTIVE_BURIAL_IMPRINTS, 2);
+
+  for (const imp of BURIAL_IMPRINTS) {
+    assert.ok(imp.positiveEffects.defPct > 0 || imp.positiveEffects.lifeDeathResistPct > 0);
+    assert.ok(
+      imp.negativeTradeoff.atkPenaltyPct > 0 ||
+        imp.negativeTradeoff.immortalQiPenaltyPct > 0 ||
+        imp.negativeTradeoff.qiCostIncreasePct > 0,
+      `Burial imprint ${imp.id} MUST have an explicit negative trade-off`
+    );
+    assert.ok(imp.unlocksMemoryTitle.length > 0 && imp.unlocksMemoryText.length > 0);
+  }
+
+  const baseStats = computeDerivedStats(state);
+  // Unlock & activate imprint 1 (imprint_ten_thousand_earth: def+, atkPenalty > 0, immortalQiPenalty > 0)
+  const r1 = unlockOrToggleBurialImprint(state, 'imprint_ten_thousand_earth');
+  assert.equal(r1.ok, true, r1.message);
+  assert.equal(r1.active, true);
+  assert.ok(state.immortalDomain!.unlockedBurialImprints.includes('imprint_ten_thousand_earth'));
+
+  const bonus1 = evaluateImmortalDomainBonuses(state);
+  assert.ok(bonus1.defPct > 0, 'Active Burial Imprint must grant positive DEF bonus');
+  assert.ok(bonus1.lifeDeathResistPct > 0, 'Active Burial Imprint must grant positive life-death resist');
+  assert.ok(bonus1.atkPct < 0, 'Active Burial Imprint without laws/artifacts must visibly apply negative ATK trade-off');
+  assert.ok(bonus1.cultivationPct < 0, 'Active Burial Imprint must apply negative immortal Qi trade-off');
+
+  const statsWithImprint = computeDerivedStats(state);
+  assert.ok(statsWithImprint.def > baseStats.def, 'Derived DEF should rise from Burial Imprint');
+  assert.ok(statsWithImprint.atk < baseStats.atk, 'Derived ATK should reflect negative trade-off');
+
+  // Unlock & activate imprint 2 -> active count = 2
+  const r2 = unlockOrToggleBurialImprint(state, 'imprint_samsara_echo');
+  assert.equal(r2.ok, true);
+  assert.equal(state.immortalDomain!.activeBurialImprints.length, 2);
+
+  // Unlock imprint 3 -> unlocked succeeds, but activating a 3rd simultaneously is prevented (max 2)!
+  const r3 = unlockOrToggleBurialImprint(state, 'imprint_ancient_slumber');
+  assert.equal(r3.ok, true);
+  assert.ok(state.immortalDomain!.unlockedBurialImprints.includes('imprint_ancient_slumber'));
+  assert.equal(state.immortalDomain!.activeBurialImprints.length, 2, 'Never allow > 2 active Burial Imprints');
+  const r3ActivateBlocked = unlockOrToggleBurialImprint(state, 'imprint_ancient_slumber');
+  assert.equal(r3ActivateBlocked.ok, false, 'Activating 3rd Burial Imprint must be blocked while 2 are active');
+
+  // Deactivate both -> reversible cleanly back to base ATK!
+  assert.equal(unlockOrToggleBurialImprint(state, 'imprint_ten_thousand_earth').active, false);
+  assert.equal(unlockOrToggleBurialImprint(state, 'imprint_samsara_echo').active, false);
+  assert.equal(computeDerivedStats(state).atk, baseStats.atk);
+});
+
+test('Stage 12 Test 101: Three Immortal Artifacts 5-Stage Growth (修复->认主->温养[万物土]->法则共鸣->特殊觉醒) & Strictly Non-Top-King-Weapon', () => {
+  const state = prepareVolume8ReadyState('仙器修补师');
+  unlockBurialBranchForTest(state);
+  grantVolume8FullMaterials(state, 40);
+
+  assert.equal(IMMORTAL_ARTIFACTS.length, 3);
+  for (const art of IMMORTAL_ARTIFACTS) {
+    assert.equal(art.isTopImmortalKingWeapon, false, `Artifact ${art.id} must NOT be a top Immortal King weapon`);
+    assert.deepEqual(
+      art.stages.map((s) => s.stageLabel),
+      ['修复', '认主', '温养', '法则共鸣', '特殊觉醒']
+    );
+  }
+
+  // Raise laws so Stage 4 & 5 law resonance requirements are met
+  for (const law of IMMORTAL_LAWS) {
+    for (let i = 0; i < 3; i += 1) studyImmortalLaw(state, law.id);
+  }
+
+  const statsBefore = computeDerivedStats(state);
+  for (const art of IMMORTAL_ARTIFACTS) {
+    for (let st = 1; st <= 5; st += 1) {
+      const res = advanceImmortalArtifactStage(state, art.id);
+      assert.equal(res.ok, true, `${art.id} stage ${st} failed: ${res.message}`);
+      assert.equal(res.newStage, st);
+    }
+    assert.equal(state.immortalDomain!.artifactStages[art.id], 5);
+  }
+  const statsAfter = computeDerivedStats(state);
+  assert.ok(statsAfter.combatPower > statsBefore.combatPower, '5-stage artifact growth must noticeably raise combatPower');
+});
+
+test('Stage 12 Test 102: Dual-Line Convergence Gate for Longevity Ancient Road (Blocked by Single-Line; Unlocks When Both Lines Complete)', () => {
+  const state = prepareVolume8ReadyState('双线合璧验证者');
+  unlockBurialBranchForTest(state);
+  grantVolume8FullMaterials(state, 30);
+
+  // 1. Initially blocked (neither line complete)
+  assert.equal(checkLongevityRoadUnlock(state).eligible, false);
+  assert.equal(unlockLongevityRoad(state).ok, false);
+
+  // 2. Immortal Domain core ONLY (no Burial Ground core) -> STILL blocked!
+  state.immortalDomain!.clearedTrials['trial_v8_id_xiangu_layers'] = 1;
+  state.immortalDomain!.clearedTrials['trial_v8_id_king_field_survive'] = 1;
+  studyImmortalLaw(state, 'time');
+  studyImmortalLaw(state, 'space');
+  studyImmortalLaw(state, 'life');
+  advanceImmortalArtifactStage(state, 'art_v8_azure_lotus_lamp');
+  unlockOrToggleBurialImprint(state, 'imprint_ten_thousand_earth');
+  assert.equal(checkLongevityRoadUnlock(state).eligible, false, 'Immortal Domain alone must NOT unlock Longevity Road');
+  assert.equal(unlockLongevityRoad(state).ok, false);
+
+  // 3. Complete Burial Ground core too -> dual-line convergence succeeds and unlocks hidden map!
+  state.immortalDomain!.clearedTrials['trial_v8_bg_myriad_vein'] = 1;
+  state.immortalDomain!.clearedTrials['trial_v8_bg_samsara_trial'] = 1;
+  assert.equal(checkLongevityRoadUnlock(state).eligible, true);
+  const res = unlockLongevityRoad(state);
+  assert.equal(res.ok, true, res.message);
+  assert.equal(state.immortalDomain!.longevityRoadUnlocked, true);
+  assert.ok(state.unlockedMaps.includes(VOLUME8_LONGEVITY_ROAD_MAP_ID));
+  assert.ok(state.quests['q_v8_main_3_longevity_road']);
+});
+
+test('Stage 12 Test 103: Longevity Ancient Road Front-Section 5 Stages, Preliminary Sea of Realms Coords & Hard Seal on Full Sea/Ultimate Land', () => {
+  const state = prepareVolume8ReadyState('长生古路先锋');
+  unlockBurialBranchForTest(state);
+  grantVolume8FullMaterials(state, 40);
+
+  state.immortalDomain!.clearedTrials['trial_v8_id_xiangu_layers'] = 1;
+  state.immortalDomain!.clearedTrials['trial_v8_id_king_field_survive'] = 1;
+  state.immortalDomain!.clearedTrials['trial_v8_bg_myriad_vein'] = 1;
+  state.immortalDomain!.clearedTrials['trial_v8_bg_samsara_trial'] = 1;
+  for (const law of IMMORTAL_LAWS) {
+    studyImmortalLaw(state, law.id);
+    studyImmortalLaw(state, law.id);
+  }
+  advanceImmortalArtifactStage(state, 'art_v8_azure_lotus_lamp');
+  unlockOrToggleBurialImprint(state, 'imprint_ten_thousand_earth');
+  assert.equal(unlockLongevityRoad(state).ok, true);
+
+  assert.equal(LONGEVITY_ROAD_STAGES.length, 5);
+  for (let s = 1; s <= 5; s += 1) {
+    const res = advanceLongevityRoadStage(state);
+    assert.equal(res.ok, true, `Stage ${s} failed: ${res.message}`);
+    assert.equal(res.stage, s);
+    assert.equal(res.fullSeaOfRealmsSealed, true);
+    assert.equal(res.ultimateAncientLandSealed, true);
+  }
+
+  assert.equal(state.immortalDomain!.longevityRoadStage, 5);
+  assert.equal(state.immortalDomain!.seaOfRealmsCoordsDiscovered, true);
+  assert.ok(state.lore.plotFlags.includes('flag_v9_sea_of_realms_coords'));
+  assert.equal(state.immortalDomain!.fullSeaOfRealmsSealed, true);
+  assert.equal(state.immortalDomain!.ultimateAncientLandSealed, true);
+  assert.equal(VOLUME8_MAPS[VOLUME8_LONGEVITY_ROAD_MAP_ID].regionGroup, 'longevity_road');
+});
+
+test('Stage 12 Test 104: Immortal King & Burial King Non-Challengeable Boundary (Zero True Sovereign Monsters + Tier 6 AuraPressure Projections)', () => {
+  const state = prepareVolume8ReadyState('威压边界验证者');
+  unlockBurialBranchForTest(state);
+
+  // 1. ZERO true Immortal King / Burial King / Quasi-Emperor / Corpse Emperor monsters in VOLUME8_MONSTERS
+  const forbiddenNames = ['真仙王', '葬王真身', '准仙帝', '尸骸仙帝', '荒天帝', '安澜真身', '俞陀真身'];
+  for (const mob of Object.values(VOLUME8_MONSTERS)) {
+    for (const term of forbiddenNames) {
+      assert.equal(mob.name.includes(term), false, `Forbidden sovereign monster leaked: ${mob.id} (${mob.name})`);
+    }
+  }
+
+  // 2. Both Volume 8 projections strictly enforce non-challengeable, non-attackable, non-farmable contract
+  const projIds = ['v8_ruined_dao_king_echo', 'v8_burial_king_remnant_echo'] as const;
+  assert.equal(Object.keys(VOLUME8_SOVEREIGN_PROJECTIONS).length, 2);
+  for (const pid of projIds) {
+    const def = VOLUME8_SOVEREIGN_PROJECTIONS[pid];
+    assert.equal(def.challengeable, false);
+    assert.equal(def.attackable, false);
+    assert.equal(def.farmable, false);
+    assert.equal(def.showCombatPanel, false);
+    assert.equal(def.isTrueSovereign, false);
+    assert.equal(def.dropsTopKingWeapon, false);
+
+    const obs = observeImmortalKingProjection(state, pid);
+    assert.equal(obs.ok, true, obs.message);
+    assert.equal(obs.challengeable, false);
+    assert.equal(obs.attackable, false);
+    assert.equal(obs.farmable, false);
+    assert.equal(obs.showCombatPanel, false);
+    assert.equal(obs.dropsTopKingWeapon, false);
+    assert.ok(obs.pressureEncounter, `Projection ${pid} must trigger Tier 6 AuraPressureEncounter`);
+    assert.equal(obs.pressureEncounter!.targetTier, 6);
+    assert.ok(state.immortalDomain!.observedProjections.includes(pid));
+  }
+});
+
+test('Stage 12 Test 105: Historical Character Archives — Shi Hao Mainline Protection, Meng Tianzheng Guidance & Cao Yusheng Reincarnation Foreshadowing', () => {
+  const state = prepareVolume8ReadyState('古史记录官');
+  unlockBurialBranchForTest(state);
+
+  assert.equal(VOLUME8_HISTORICAL_ARCHIVES.length, 5);
+  const shihao = VOLUME8_HISTORICAL_ARCHIVES.find((a) => a.id === 'arch_v8_shihao');
+  const meng = VOLUME8_HISTORICAL_ARCHIVES.find((a) => a.id === 'arch_v8_mengtianzheng');
+  const cao = VOLUME8_HISTORICAL_ARCHIVES.find((a) => a.id === 'arch_v8_caoyusheng');
+  assert.ok(shihao && meng && cao);
+  assert.ok(shihao!.canonBoundaryNote.includes('替代') || shihao!.canonBoundaryNote.includes('独立'));
+  assert.ok(meng!.canonBoundaryNote.includes('严禁提前揭露') || meng!.canonBoundaryNote.includes('引路'));
+  assert.ok(cao!.canonBoundaryNote.includes('轮回') || cao!.canonBoundaryNote.includes('伏笔'));
+
+  // Advance all 5 archives across all 3 stages
+  for (const arch of VOLUME8_HISTORICAL_ARCHIVES) {
+    for (let st = 1; st <= arch.stages.length; st += 1) {
+      const r = advanceVolume8HistoricalArchive(state, arch.id);
+      assert.equal(r.ok, true, `${arch.id} stage ${st}: ${r.message}`);
+      assert.equal(r.stage, st);
+    }
+    assert.equal(state.immortalDomain!.archiveStages[arch.id], arch.stages.length);
+  }
+});
+
+test('Stage 12 Test 106: Faction Reputation, 10-Min Anti-Exploit Diminishing Commission Cycle & Exchange Shop Boundary', () => {
+  const state = prepareVolume8ReadyState('势力执事');
+  unlockBurialBranchForTest(state);
+
+  assert.equal(IMMORTAL_FACTIONS.length, 3);
+  const now = 100_000;
+  // First 3 commissions: 100% reward factor; 4th drops to 75%; 7th drops to 50%; 11th drops to 25%
+  const c1 = performImmortalFactionCommission(state, 'fac_v8_ancient_city_alliance', now);
+  assert.equal(c1.ok, true);
+  assert.equal(c1.diminishingFactor, 1);
+  for (let i = 0; i < 2; i += 1) {
+    performImmortalFactionCommission(state, 'fac_v8_medicine_peak_sect', now + 1000);
+  }
+  const c4 = performImmortalFactionCommission(state, 'fac_v8_burial_guide_clan', now + 2000);
+  assert.equal(c4.diminishingFactor, 0.75);
+  for (let i = 0; i < 3; i += 1) {
+    performImmortalFactionCommission(state, 'fac_v8_ancient_city_alliance', now + 3000);
+  }
+  const c8 = performImmortalFactionCommission(state, 'fac_v8_ancient_city_alliance', now + 4000);
+  assert.equal(c8.diminishingFactor, 0.5);
+
+  // After 10+ minutes, cycle resets back to 1.0!
+  const cReset = performImmortalFactionCommission(state, 'fac_v8_ancient_city_alliance', now + 11 * 60 * 1000);
+  assert.equal(cReset.diminishingFactor, 1);
+
+  // Exchange shop enforces 0 top Immortal King weapons and purchase caps
+  assert.equal(IMMORTAL_DOMAIN_SHOP.length, 8);
+  for (const sh of IMMORTAL_DOMAIN_SHOP) {
+    assert.equal(sh.isTopImmortalKingWeapon, false);
+  }
+  state.immortalDomain!.immortalTokens = 2000;
+  state.immortalDomain!.burialTokens = 2000;
+  const techShop = IMMORTAL_DOMAIN_SHOP.find((s) => s.rewardTechniqueId === 'tech_v8_immortal_law_sword')!;
+  assert.ok(techShop);
+  assert.equal(purchaseImmortalDomainShopItem(state, techShop.id).ok, true);
+  assert.ok(state.techniques['tech_v8_immortal_law_sword']);
+  // Buying again exceeds maxPurchases=1 -> blocked!
+  assert.equal(purchaseImmortalDomainShopItem(state, techShop.id).ok, false);
+});
+
+test('Stage 12 Test 107: All 5 Combat Styles Clearing Immortal Domain, Burial Ground & Longevity Road Trials', () => {
+  const styles = ['sword', 'blade', 'body', 'agility', 'five_elements'] as const;
+  for (const styleId of styles) {
+    const state = prepareVolume8ReadyState(`流派试炼-${styleId}`);
+    unlockBurialBranchForTest(state);
+    grantVolume8FullMaterials(state, 30);
+    setActiveCombatStyle(state, styleId);
+
+    assert.equal(runImmortalDomainTrial(state, 'trial_v8_id_xiangu_layers').won, true);
+    assert.equal(runImmortalDomainTrial(state, 'trial_v8_id_king_field_survive').won, true);
+    assert.equal(runImmortalDomainTrial(state, 'trial_v8_bg_myriad_vein').won, true);
+    assert.equal(runImmortalDomainTrial(state, 'trial_v8_bg_samsara_trial').won, true);
+
+    for (const law of IMMORTAL_LAWS) studyImmortalLaw(state, law.id);
+    advanceImmortalArtifactStage(state, 'art_v8_azure_lotus_lamp');
+    unlockOrToggleBurialImprint(state, 'imprint_ten_thousand_earth');
+    assert.equal(unlockLongevityRoad(state).ok, true);
+
+    const lrRes = runImmortalDomainTrial(state, 'trial_v8_road_front_guardian');
+    assert.equal(lrRes.ok && lrRes.won, true, `${styleId} failed Longevity Road trial: ${lrRes.message}`);
+  }
+});
+
+test('Stage 12 Test 108: Safe Failure Recovery on Underpowered Trials (Safe Hub Retreat, HP >= 60%, Zero Unique Item Loss)', () => {
+  const state = prepareVolume8ReadyState('弱战安全撤退测试');
+  unlockBurialBranchForTest(state);
+  // Deliberately underpower player well below trial threshold
+  state.realmIndex = 22;
+  state.baseAttributes = { strength: 500, constitution: 500, agility: 500, boneRoot: 500, comprehension: 500 };
+  addItemToInventory(state, 'item_v8_longevity_relic_stele', 1);
+  const st = computeDerivedStats(state);
+  state.currentHp = Math.round(st.maxHp * 0.25);
+
+  const idFail = runImmortalDomainTrial(state, 'trial_v8_id_king_field_survive');
+  assert.equal(idFail.ok, true);
+  assert.equal(idFail.won, false);
+  assert.equal(state.currentMapId, 'v8_id_ancient_city');
+  assert.ok(state.currentHp >= Math.round(st.maxHp * 0.6));
+  assert.equal(getItemCount(state, 'item_v8_longevity_relic_stele'), 1, 'Unique relic must NEVER be lost on failure');
+
+  state.currentHp = Math.round(st.maxHp * 0.2);
+  const bgFail = runImmortalDomainTrial(state, 'trial_v8_bg_samsara_trial');
+  assert.equal(bgFail.ok, true);
+  assert.equal(bgFail.won, false);
+  assert.equal(state.currentMapId, 'v8_bg_burial_settlement');
+  assert.ok(state.currentHp >= Math.round(st.maxHp * 0.6));
+  assert.equal(getItemCount(state, 'item_v8_longevity_relic_stele'), 1);
+});
+
+test('Stage 12 Test 109: All 8 Fair 3-Tier-Hint Volume 8 Puzzles Solve Cleanly With Non-Destructive Retry', () => {
+  const state = prepareVolume8ReadyState('八谜破译者');
+  unlockBurialBranchForTest(state);
+
+  const puzzleIds = Object.keys(VOLUME8_PUZZLES);
+  assert.equal(puzzleIds.length, 8, 'Volume 8 must define all 8 fair puzzles');
+
+  for (const pid of puzzleIds) {
+    const puz = VOLUME8_PUZZLES[pid];
+    assert.equal(puz.hints.length, 3, `Puzzle ${pid} must have 3 progressive fairness hints`);
+    // Unlock all 3 progressive hints
+    assert.equal(revealPuzzleHint(state, pid, 1).ok, true);
+    assert.equal(revealPuzzleHint(state, pid, 2).ok, true);
+    assert.equal(revealPuzzleHint(state, pid, 3).ok, true);
+
+    // Wrong attempt must NEVER lock or break puzzle
+    const wrongRes = submitPuzzleAttempt(state, pid, ['nonexistent_wrong_opt']);
+    assert.equal(wrongRes.solved, false);
+
+    // Solve every stage cleanly with the puzzle's true solution
+    for (const stg of puz.stages) {
+      const solRes = submitPuzzleAttempt(state, pid, stg.solution);
+      assert.equal(solRes.ok, true, `Puzzle ${pid} failed stage ${stg.prompt}: ${solRes.message}`);
+    }
+    assert.equal(state.exploration!.puzzles[pid]?.solved, true, `Puzzle ${pid} must be marked solved`);
+  }
+});
+
+test('Stage 12 Test 110: Combat Power Curve Audit (0 Cliffs Across All Monsters, All 45 Vol 8 Monsters OK & Smooth Vol 7->Vol 8 Transition)', () => {
+  const state = prepareVolume8ReadyState('战力审计员');
+  unlockBurialBranchForTest(state);
+
+  const audit = auditCombatPowerCurve(state);
+  const cliffs = audit.filter((a) => a.status === 'cliff');
+  assert.equal(cliffs.length, 0, `Detected combat power cliffs: ${JSON.stringify(cliffs)}`);
+
+  const v8Rows = audit.filter((a) => VOLUME8_ALL_MAP_CHAIN.includes(a.mapId));
+  assert.equal(v8Rows.length, 45, '15 Volume 8 combat maps × 3 tiers = 45 monsters');
+  assert.equal(v8Rows.filter((a) => a.status !== 'ok').length, 0, 'Every Volume 8 monster must be status ok');
+
+  // Verify smooth transition from Volume 7 top normal to Volume 8 entry normal (~1.10x, both post-balance)
+  const v7TopNormal = estimateMonsterPower(MONSTERS['mob_v7_pw_lingering_shade']);
+  const v8EntryNormal = estimateMonsterPower(MONSTERS['mob_v8_rl_cloud_crane']);
+  const stepRatio = v8EntryNormal / v7TopNormal;
+  assert.ok(stepRatio >= 1.0 && stepRatio <= 1.35, `Vol7->Vol8 step ratio ${stepRatio.toFixed(2)} must be smooth`);
+});
+
+test('Stage 12 Test 111: Material Supply Chain Audit (0 Unreachable Across All Audited Items) & Exploration Graph Audit (0 Cycles / 0 Unreachable Main Nodes)', () => {
+  const state = prepareVolume8ReadyState('防卡关审计员');
+  unlockBurialBranchForTest(state);
+
+  const supply = auditMaterialSupplyChain(state);
+  const unreachable = supply.filter((s) => s.status === 'unreachable_error');
+  assert.equal(
+    unreachable.length,
+    0,
+    `Unreachable materials detected: ${unreachable.map((u) => u.itemId).join(', ')}`
+  );
+
+  // All 12 core Volume 8 Immortal + Burial materials must have >= 2 reliable sources
+  const coreV8Mats = [
+    'mat_v8_immortal_spirit_jade',
+    'mat_v8_ancient_immortal_gold',
+    'mat_v8_immortal_herb_dew',
+    'mat_v8_law_crystal_shard',
+    'mat_v8_artifact_fragment',
+    'mat_v8_myriad_earth',
+    'mat_v8_burial_crystal',
+    'mat_v8_life_death_crystal',
+    'mat_v8_samsara_fragment',
+    'mat_v8_burial_bone_jade',
+    'mat_v8_burial_essence',
+    'mat_v8_memory_dust_crystal',
+  ];
+  for (const id of coreV8Mats) {
+    const entry = supply.find((s) => s.itemId === id);
+    assert.ok(entry, `Core V8 material ${id} missing from supply audit`);
+    assert.ok(entry.sources.length >= 2, `Core V8 material ${id} needs >= 2 sources (got ${entry.sources.length})`);
+  }
+
+  const graph = auditExplorationGraph(state);
+  assert.equal(graph.hasCycles, false, `Cycles found: ${graph.cyclePaths.join(', ')}`);
+  assert.equal(graph.unreachableMainNodes.length, 0);
+  assert.equal(graph.missingPuzzleRefs.length, 0);
+});
+
+test('Stage 12 Test 112: Existing 4/6/8 Drop Pity Deterministically Triggers on Volume 8 Immortal & Burial Elites', () => {
+  const state = prepareVolume8ReadyState('保底验证者');
+  unlockBurialBranchForTest(state);
+
+  const testElites = [
+    VOLUME8_MONSTERS['elite_v8_rl_gate_automaton'],
+    VOLUME8_MONSTERS['elite_v8_me_soil_colossus'],
+  ];
+  for (const elite of testElites) {
+    assert.ok(elite && elite.tier === 'elite');
+    const drop = elite.drops.find((d) => d.chance < 0.999)!;
+    assert.ok(drop);
+    assert.equal(getDropPityThreshold(elite, drop), 4);
+    let triggered = false;
+    for (let k = 1; k <= 4; k += 1) {
+      const r = rollDropWithPity(state, elite, drop, 1, () => 0.999999);
+      if (k < 4) assert.equal(r.dropped, false);
+      else {
+        assert.equal(r.dropped, true);
+        assert.equal(r.pityTriggered, true);
+        triggered = true;
+      }
+    }
+    assert.equal(triggered, true);
+  }
+});
+
+test('Stage 12 Test 113: Growth Invariants — 458 Passive Talents, Kunpeng Stage 5 & 9 Ten Fiends Sealed, Lv.999 Gathering Cap & Untouched REALMS', () => {
+  const tAudit = auditTalentsIntegrity();
+  assert.equal(tAudit.totalTalents, 458);
+  assert.equal(tAudit.ok, true);
+
+  assert.equal(MAX_GATHERING_SKILL_LEVEL, 999);
+  assert.equal(REALMS.length, 30);
+  assert.ok(REALMS[22].fullName.includes('真仙'));
+  assert.ok(REALMS[29].fullName.includes('仙帝'));
+
+  // Kunpeng Stage 5 stays futureLocked & other 9 Ten Fiends stay locked
+  const kunpeng = TEN_FIENDS.kunpeng;
+  assert.equal(kunpeng.stages[4].futureLocked, true);
+  const lockedNine = TEN_FIEND_LIST.filter((f) => f.id !== 'kunpeng');
+  assert.equal(lockedNine.length, 9);
+  for (const f of lockedNine) {
+    assert.equal(f.openInCurrentVolume, false, `${f.id} must remain sealed`);
+  }
+
+  // Stage 11 Anlan/Yutuo true vs projection separation preserved
+  assert.equal(IMMORTAL_KING_TRUE_PROFILES.anlan.challengeable, false);
+  assert.equal(IMMORTAL_KING_TRUE_PROFILES.yutuo.challengeable, false);
+});
+
+test('Stage 12 Test 114: All 10 Volume 8 Diagnostics (8.1–8.10) PASS & 10/10 Completion Checklist', () => {
+  const state = prepareVolume8ReadyState('全通诊断测试者');
+  unlockBurialBranchForTest(state);
+  grantVolume8FullMaterials(state, 50);
+
+  // Fulfill every checklist milestone cleanly
+  for (const law of IMMORTAL_LAWS) {
+    studyImmortalLaw(state, law.id);
+    studyImmortalLaw(state, law.id);
+  }
+  unlockOrToggleBurialImprint(state, 'imprint_ten_thousand_earth');
+  unlockOrToggleBurialImprint(state, 'imprint_samsara_echo');
+  advanceImmortalArtifactStage(state, 'art_v8_azure_lotus_lamp');
+  advanceImmortalArtifactStage(state, 'art_v8_azure_lotus_lamp');
+  advanceImmortalArtifactStage(state, 'art_v8_azure_lotus_lamp');
+  assert.equal(runImmortalDomainTrial(state, 'trial_v8_id_xiangu_layers').won, true);
+  assert.equal(runImmortalDomainTrial(state, 'trial_v8_id_king_field_survive').won, true);
+  assert.equal(runImmortalDomainTrial(state, 'trial_v8_bg_myriad_vein').won, true);
+  assert.equal(runImmortalDomainTrial(state, 'trial_v8_bg_samsara_trial').won, true);
+  assert.equal(unlockLongevityRoad(state).ok, true);
+  for (let s = 0; s < 5; s += 1) advanceLongevityRoadStage(state);
+  observeImmortalKingProjection(state, 'v8_ruined_dao_king_echo');
+  observeImmortalKingProjection(state, 'v8_burial_king_remnant_echo');
+  advanceVolume8HistoricalArchive(state, 'arch_v8_shihao');
+  advanceVolume8HistoricalArchive(state, 'arch_v8_mengtianzheng');
+  advanceVolume8HistoricalArchive(state, 'arch_v8_caoyusheng');
+  performImmortalFactionCommission(state, 'fac_v8_ancient_city_alliance');
+
+  const diags = runVolume8Diagnostics(state);
+  assert.equal(diags.length, 10);
+  for (const d of diags) {
+    assert.equal(d.status, 'pass', `Diagnostic ${d.code} (${d.label}) failed: ${d.detail}`);
+  }
+
+  const checklist = getVolume8CompletionChecklist(state);
+  assert.equal(checklist.totalCount, 10);
+  assert.equal(checklist.completedCount, 10, JSON.stringify(checklist.items));
+  assert.equal(checklist.allDone, true);
+});
+
+test('Stage 12 Test 115: Mod OFF/ON Lossless Hot-Toggle, Volume 8 Gear Stat Exclusion (Without Deletion) & Bucket schemaVersion 6', () => {
+  const state = prepareVolume8ReadyState('热切换验证者');
+  unlockBurialBranchForTest(state);
+  grantVolume8FullMaterials(state, 30);
+
+  studyImmortalLaw(state, 'time');
+  studyImmortalLaw(state, 'destruction');
+  advanceImmortalArtifactStage(state, 'art_v8_azure_lotus_lamp');
+  assert.equal(unlockOrToggleBurialImprint(state, 'imprint_samsara_echo').active, true);
+
+  // Equip both Volume 8 Mod weapons/armor
+  addItemToInventory(state, 'eq_v8_immortal_cloud_sword', 1);
+  addItemToInventory(state, 'eq_v8_burial_bone_robe', 1);
+  const sw = state.inventory.find((i) => i.itemId === 'eq_v8_immortal_cloud_sword')!;
+  const rb = state.inventory.find((i) => i.itemId === 'eq_v8_burial_bone_robe')!;
+  equipInventoryItem(state, sw.uid);
+  equipInventoryItem(state, rb.uid);
+  state.currentMapId = 'v8_bg_burial_settlement';
+
+  const statsOn = computeDerivedStats(state);
+
+  // Mod OFF -> evacuates V8 map, zeroes V8 bonuses, excludes V8 gear stats WITHOUT deleting them!
+  toggleModPack(state, 'perfect_zhetian', false);
+  assert.equal(state.currentMapId, 'novice_village');
+  assert.equal(getVisibleMaps(state).some((m) => VOLUME8_ALL_MAP_CHAIN.includes(m.id)), false);
+  assert.equal(evaluateImmortalDomainBonuses(state).atkPct, 0);
+  assert.equal(state.equipment.weapon?.itemId, 'eq_v8_immortal_cloud_sword');
+  assert.equal(state.equipment.top?.itemId, 'eq_v8_burial_bone_robe');
+  const statsOff = computeDerivedStats(state);
+  assert.ok(statsOff.atk < statsOn.atk && statsOff.def < statsOn.def);
+
+  // Mod ON -> 100% lossless restore with bucket schemaVersion === 6!
+  toggleModPack(state, 'perfect_zhetian', true);
+  assert.equal(state.modSaves?.perfect_zhetian?.schemaVersion, 6);
+  assert.equal(state.immortalDomain!.lawLevels.time, 1);
+  assert.equal(state.immortalDomain!.artifactStages['art_v8_azure_lotus_lamp'], 1);
+  assert.ok(state.immortalDomain!.activeBurialImprints.includes('imprint_samsara_echo'));
+  assert.equal(computeDerivedStats(state).atk, statsOn.atk);
+  assert.equal(computeDerivedStats(state).def, statsOn.def);
+});
+
+test('Stage 12 Test 116: WDCS1 Encrypted Save Roundtrip, Tamper Rejection & Legacy Volume 7 Save Migration', () => {
+  const state = prepareVolume8ReadyState('加密存档测试者');
+  unlockBurialBranchForTest(state);
+  grantVolume8FullMaterials(state, 20);
+  studyImmortalLaw(state, 'life_death');
+  advanceImmortalArtifactStage(state, 'art_v8_burial_jade_mirror');
+  observeImmortalKingProjection(state, 'v8_ruined_dao_king_echo');
+
+  const token = exportSaveJson(state);
+  assert.equal(isEncryptedSaveToken(token), true);
+  const imp = importEncryptedSave(token);
+  assert.equal(imp.ok, true);
+  if (imp.ok) {
+    assert.equal(imp.state.immortalDomain!.lawLevels.life_death, 1);
+    assert.equal(imp.state.immortalDomain!.artifactStages['art_v8_burial_jade_mirror'], 1);
+    assert.ok(imp.state.immortalDomain!.observedProjections.includes('v8_ruined_dao_king_echo'));
+    assert.equal(imp.state.immortalDomain!.fullSeaOfRealmsSealed, true);
+  }
+
+  // Tamper rejection
+  assert.equal(importEncryptedSave(token.slice(0, -5) + 'XXXXX').ok, false);
+
+  // Legacy Volume 7 save without immortalDomain migrates cleanly preserving all Volumes 1–7 state
+  const legacyObj = exportPlainSaveForMigrationTest(state);
+  delete legacyObj.immortalDomain;
+  const migrated = parseSaveJson(JSON.stringify(legacyObj));
+  assert.ok(migrated && migrated.immortalDomain);
+  assert.equal(migrated.immortalDomain.enteredAt, null);
+  assert.equal(migrated.immortalDomain.fullSeaOfRealmsSealed, true);
+  assert.equal(migrated.borderWar!.enteredAt !== null, true);
+  assert.equal(migrated.exoticRealm!.stablePassageUnlocked, true);
+  assert.equal(migrated.copper, state.copper);
+});
+
+test('Stage 12 Test 117: 24h & 72h Offline Idle Safety on Volume 8 Maps (Never Auto-Completes Exploration, Puzzles, Projections or Longevity Road)', () => {
+  const state = prepareVolume8ReadyState('离线安全验证者');
+  unlockBurialBranchForTest(state);
+  state.currentMapId = 'v8_id_elixir_mountains';
+
+  const chBefore = state.immortalDomain!.currentChapter;
+  const projBefore = state.immortalDomain!.observedProjections.length;
+  const roadBefore = state.immortalDomain!.longevityRoadStage;
+  const nodesBefore = state.exploration!.completedNodes.length;
+  const puzzlesBefore = Object.values(state.exploration!.puzzles).filter((p) => p.solved).length;
+
+  startCultivatingActivity(state);
+  const off24 = calculateAndApplyOfflineProgress(state, 86400, fixedRng);
+  assert.ok(off24);
+  assert.equal(state.immortalDomain!.currentChapter, chBefore);
+  assert.equal(state.immortalDomain!.observedProjections.length, projBefore);
+  assert.equal(state.immortalDomain!.longevityRoadStage, roadBefore);
+  assert.equal(state.exploration!.completedNodes.length, nodesBefore);
+  assert.equal(Object.values(state.exploration!.puzzles).filter((p) => p.solved).length, puzzlesBefore);
+
+  // 72h 5-archetype idle simulation stays numerically healthy with 0 unreachable materials
+  const reports72 = runAllArchetypeSimulations(state, 'multi_72h');
+  assert.equal(reports72.length, 5);
+  for (const rep of reports72) {
+    assert.equal(rep.numericHealthy, true);
+    assert.equal(rep.offlineSkippedExploration, false);
+    assert.equal(rep.unreachableMaterialCount, 0);
+  }
+});
+
+test('Stage 12 Test 118: Sandbox Isolation & Dual-Bucket Architecture Integrity (borderWar + immortalDomain Strictly Separated)', () => {
+  const formal = prepareVolume8ReadyState('沙盒隔离验证者');
+  unlockBurialBranchForTest(formal);
+
+  const sandbox = cloneStateForSandbox(formal);
+  sandbox.immortalDomain!.immortalTokens += 99999;
+  sandbox.immortalDomain!.lawLevels.time = 5;
+  sandbox.immortalDomain!.longevityRoadUnlocked = true;
+  sandbox.copper += 888_888_888;
+
+  assert.notEqual(formal.immortalDomain!.immortalTokens, sandbox.immortalDomain!.immortalTokens);
+  assert.equal(formal.immortalDomain!.lawLevels.time, 0);
+  assert.equal(formal.immortalDomain!.longevityRoadUnlocked, false);
+  assert.notEqual(formal.copper, sandbox.copper);
+
+  // Both borderWar (Vol 7) and immortalDomain (Vol 8) coexist independently in Mod bucket
+  syncImmortalDomainProgress(formal);
+  syncAllWorldLore(formal);
+  const bucket = formal.modSaves?.perfect_zhetian;
+  assert.ok(bucket && bucket.borderWar && bucket.immortalDomain);
+  assert.equal(bucket.schemaVersion, 6);
+  assert.equal(bucket.immortalDomain.fullSeaOfRealmsSealed, true);
+  assert.equal(bucket.immortalDomain.ultimateAncientLandSealed, true);
+});
+
 
 
 

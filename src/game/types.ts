@@ -563,7 +563,10 @@ export interface MapDefinition {
     | 'nine_heavens_borderland'
     | 'original_imperial_city'
     | 'exotic_realm'
-    | 'border_war';
+    | 'border_war'
+    | 'immortal_domain'
+    | 'burial_ground'
+    | 'longevity_road';
   regionOrder?: number;
   regionTheme?: string;
   /** Macro world hierarchy path (e.g. ['九天十地', '边荒区域', '帝关']) */
@@ -2447,6 +2450,250 @@ export interface BorderWarState {
   lastActionNote?: string;
 }
 
+// =========================================================================
+// Volume 8: Immortal Domain, Burial Ground & Longevity Ancient Road Types
+// 100% Mod-Scoped (modId: 'perfect_zhetian')
+// =========================================================================
+
+export type ImmortalLawId =
+  | 'time'
+  | 'space'
+  | 'life'
+  | 'destruction'
+  | 'life_death'
+  | 'five_elements';
+
+export type BurialImprintId =
+  | 'imprint_ten_thousand_earth'
+  | 'imprint_samsara_echo'
+  | 'imprint_ancient_slumber'
+  | 'imprint_nirvana_ash';
+
+export type ImmortalArtifactStage = 0 | 1 | 2 | 3 | 4 | 5;
+
+export type ImmortalChapterId = 1 | 2 | 3 | 4 | 5;
+
+export type ImmortalFactionId =
+  | 'fac_v8_ancient_city_alliance'
+  | 'fac_v8_medicine_peak_sect'
+  | 'fac_v8_burial_guide_clan';
+
+export interface ImmortalLawDef {
+  id: ImmortalLawId;
+  name: string;
+  domainBranch: 'immortal_domain' | 'burial_ground' | 'dual';
+  summary: string;
+  maxLevel: 5;
+  costItemId: string;
+  baseCostQty: number;
+  cultivationPctPerLevel: number;
+  atkPctPerLevel: number;
+  defPctPerLevel: number;
+  hpPctPerLevel: number;
+  adaptationMapIds: string[];
+  unlocksTechniqueId?: string;
+  isActiveCombatSkill: false;
+  modId: ModPackId;
+}
+
+export interface BurialImprintDef {
+  id: BurialImprintId;
+  name: string;
+  storyTag: WarStoryTag;
+  originNote: string;
+  unlockRequirementText: string;
+  requiredItemId: string;
+  requiredItemQty: number;
+  /** Positive growth bonuses */
+  positiveEffects: {
+    lifeDeathResistPct: number;
+    soulStabilityPct: number;
+    hpRegenPct: number;
+    defPct: number;
+    burialAdaptationBonus: number;
+    summary: string;
+  };
+  /** Explicit negative trade-off so Burial Imprints never unconditionally dominate all systems */
+  negativeTradeoff: {
+    atkPenaltyPct: number;
+    immortalQiPenaltyPct: number;
+    qiCostIncreasePct: number;
+    summary: string;
+  };
+  unlocksMemoryTitle: string;
+  unlocksMemoryText: string;
+  modId: ModPackId;
+}
+
+export interface ImmortalArtifactDef {
+  id: string;
+  name: string;
+  storyTag: WarStoryTag;
+  artifactType: 'immortal_relic' | 'burial_relic' | 'dual_relic';
+  description: string;
+  isTopImmortalKingWeapon: false;
+  stages: {
+    stage: 1 | 2 | 3 | 4 | 5;
+    stageLabel: '修复' | '认主' | '温养' | '法则共鸣' | '特殊觉醒';
+    requiredItems: { itemId: string; count: number }[];
+    requiredLawId?: ImmortalLawId;
+    requiredLawLevel?: number;
+    narrative: string;
+    bonuses: {
+      atkPct: number;
+      defPct: number;
+      hpPct: number;
+      cultivationPct: number;
+    };
+  }[];
+  modId: ModPackId;
+}
+
+export interface ImmortalDomainChapterDef {
+  chapter: ImmortalChapterId;
+  title: string;
+  subtitle: string;
+  themeBranch: 'immortal_domain' | 'burial_ground' | 'dual';
+  summary: string;
+  narrativeText: string;
+  unlocksMaps: string[];
+  grantsPlotFlag: string;
+  modId: ModPackId;
+}
+
+export interface ImmortalFactionDef {
+  id: ImmortalFactionId;
+  name: string;
+  realmSide: 'immortal_domain' | 'burial_ground';
+  storyTag: WarStoryTag;
+  leaderTitle: string;
+  summary: string;
+  commissionLabel: string;
+  commissionRewardRep: number;
+  commissionRewardTokens: number;
+  commissionRewardItemId: string;
+  modId: ModPackId;
+}
+
+export interface ImmortalDomainShopItemDef {
+  id: string;
+  name: string;
+  costCurrency: 'immortalTokens' | 'burialTokens';
+  costAmount: number;
+  maxPurchases?: number;
+  description: string;
+  rewardItemId?: string;
+  rewardItemCount?: number;
+  rewardTechniqueId?: string;
+  rewardTitle?: string;
+  isTopImmortalKingWeapon: false;
+  modId: ModPackId;
+}
+
+export interface ImmortalTrialDef {
+  id: string;
+  name: string;
+  branch: 'immortal_domain' | 'burial_ground' | 'longevity_road';
+  mapId: string;
+  storyTag: WarStoryTag;
+  description: string;
+  recommendedRealmIndex: number;
+  recommendedPower: number;
+  favoredStyles: CombatStyleId[];
+  favoredLawId?: ImmortalLawId;
+  rewards: {
+    immortalTokens?: number;
+    burialTokens?: number;
+    cultivationXp: number;
+    items: { itemId: string; count: number }[];
+    plotFlag?: string;
+  };
+  modId: ModPackId;
+}
+
+export interface Volume8SovereignProjectionDef {
+  id: 'v8_ruined_dao_king_echo' | 'v8_burial_king_remnant_echo';
+  sovereignName: string;
+  trueSovereignId: string;
+  projectionBadge: string;
+  locationMapId: string;
+  storyTag: WarStoryTag;
+  narrativeLines: string[];
+  canonBoundaryNote: string;
+  /** Strictly non-challengeable true sovereign contract */
+  challengeable: false;
+  attackable: false;
+  farmable: false;
+  showCombatPanel: false;
+  isTrueSovereign: false;
+  dropsTopKingWeapon: false;
+  grantsPlotFlag: string;
+  rewardLawId: ImmortalLawId;
+  modId: ModPackId;
+}
+
+export interface Volume8HistoricalArchiveDef {
+  id: string;
+  characterId: string;
+  displayName: string;
+  roleTitle: string;
+  storyTag: WarStoryTag;
+  summary: string;
+  canonBoundaryNote: string;
+  stages: {
+    stage: 1 | 2 | 3;
+    title: string;
+    dialogue: string;
+    grantsPlotFlag: string;
+    rewardXp: number;
+    rewardTokens: number;
+  }[];
+  modId: ModPackId;
+}
+
+export interface LongevityRoadStageDef {
+  stage: 1 | 2 | 3 | 4 | 5;
+  id: string;
+  title: string;
+  summary: string;
+  narrativeText: string;
+  requiredItems: { itemId: string; count: number }[];
+  requiredLawTotalLevel: number;
+  grantsPlotFlag: string;
+  rewardXp: number;
+  modId: ModPackId;
+}
+
+export interface ImmortalDomainState {
+  enteredAt: number | null;
+  burialEnteredAt: number | null;
+  currentChapter: ImmortalChapterId;
+  completedChapters: ImmortalChapterId[];
+  immortalQiAdaptation: number; // 0..100
+  burialAuraAdaptation: number; // 0..100
+  immortalTokens: number;
+  burialTokens: number;
+  factionReputation: Record<ImmortalFactionId, number>;
+  commissionCycleCount: number;
+  lastCommissionCycleResetAt: number;
+  lawLevels: Record<ImmortalLawId, number>;
+  unlockedBurialImprints: BurialImprintId[];
+  activeBurialImprints: BurialImprintId[]; // Max 2 active at once
+  artifactStages: Record<string, ImmortalArtifactStage>;
+  clearedTrials: Record<string, number>;
+  observedProjections: string[];
+  archiveStages: Record<string, number>;
+  longevityRoadUnlocked: boolean;
+  longevityRoadStage: number; // 0..5 (front section ONLY)
+  seaOfRealmsCoordsDiscovered: boolean;
+  fullSeaOfRealmsSealed: true;
+  ultimateAncientLandSealed: true;
+  purchasedShopCounts: Record<string, number>;
+  claimedMilestoneIds: string[];
+  chronicleLogs: { id: string; branch: 'immortal' | 'burial' | 'road' | 'canon'; text: string; timestamp: number }[];
+  lastActionNote?: string;
+}
+
 export interface ModInstallRecord {
   enabled: boolean;
   version: string;
@@ -2469,6 +2716,7 @@ export interface ModPackSaveBucket {
   nineHeavens?: NineHeavensState;
   exoticRealm?: ExoticRealmState;
   borderWar?: BorderWarState;
+  immortalDomain?: ImmortalDomainState;
   modQuests: Record<string, QuestStateEntry>;
   pityCounters: Record<string, number>;
   modTalents?: Record<string, TalentProgress>;
@@ -2548,6 +2796,7 @@ export interface GameState {
   nineHeavens?: NineHeavensState;
   exoticRealm?: ExoticRealmState;
   borderWar?: BorderWarState;
+  immortalDomain?: ImmortalDomainState;
   combatBuild: CombatBuildState;
   talents: TalentsState;
   beyondDaoBonuses: BeyondDaoBonuses;

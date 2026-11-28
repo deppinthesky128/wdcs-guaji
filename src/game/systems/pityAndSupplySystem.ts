@@ -29,6 +29,15 @@ import {
   WAR_FRONT_FORMATIONS,
   WAR_MISSIONS,
 } from '../data/warCampaignData';
+import {
+  BURIAL_IMPRINTS,
+  IMMORTAL_ARTIFACTS,
+  IMMORTAL_DOMAIN_SHOP,
+  IMMORTAL_DOMAIN_TRIALS,
+  IMMORTAL_FACTIONS,
+  IMMORTAL_LAWS,
+  LONGEVITY_ROAD_STAGES,
+} from '../data/immortalDomainSystemsData';
 import { DropEntry, GameState, ItemDefinition, MonsterDefinition } from '../types';
 import { getDisplayItem, getDisplayMap, getDisplayMonster, isModEnabled } from './modSystem';
 
@@ -256,6 +265,24 @@ export function auditMaterialSupplyChain(state: GameState): MaterialSupplyAuditE
         recordUsage(reqItem.itemId, `边荒防御大阵:${wf.name}`);
       }
     }
+    for (const law of IMMORTAL_LAWS) {
+      recordUsage(law.costItemId, `仙道法则参悟:${law.name}`);
+    }
+    for (const imp of BURIAL_IMPRINTS) {
+      recordUsage(imp.requiredItemId, `葬土生死印记:${imp.name}`);
+    }
+    for (const art of IMMORTAL_ARTIFACTS) {
+      for (const st of art.stages) {
+        for (const reqItem of st.requiredItems) {
+          recordUsage(reqItem.itemId, `仙器阶段(${st.stageLabel}):${art.name}`);
+        }
+      }
+    }
+    for (const st of LONGEVITY_ROAD_STAGES) {
+      for (const reqItem of st.requiredItems) {
+        recordUsage(reqItem.itemId, `长生古路前段:${st.title}`);
+      }
+    }
   }
 
   // Build real source index
@@ -377,6 +404,19 @@ export function auditMaterialSupplyChain(state: GameState): MaterialSupplyAuditE
     for (const tr of Object.values(IMMORTAL_KING_WAR_IMPRINT_TRIALS)) {
       for (const it of tr.rewards.items) {
         addSource(it.itemId, `历史投影试炼:${tr.name}`);
+      }
+    }
+    for (const sh of IMMORTAL_DOMAIN_SHOP) {
+      if (sh.rewardItemId) {
+        addSource(sh.rewardItemId, `仙域葬土令牌兑换:${sh.name}`);
+      }
+    }
+    for (const fac of IMMORTAL_FACTIONS) {
+      addSource(fac.commissionRewardItemId, `仙域葬土势力委托:${fac.name}`);
+    }
+    for (const tr of IMMORTAL_DOMAIN_TRIALS) {
+      for (const it of tr.rewards.items) {
+        addSource(it.itemId, `第八卷试炼:${tr.name}`);
       }
     }
   }

@@ -10,6 +10,7 @@ import { VOLUME4_MAPS, VOLUME4_MONSTERS, VOLUME4_NPCS } from './upperRealmWorldD
 import { VOLUME5_MAPS, VOLUME5_MONSTERS, VOLUME5_NPCS } from './nineHeavensWorldData';
 import { VOLUME6_MAPS, VOLUME6_MONSTERS, VOLUME6_NPCS } from './exoticRealmWorldData';
 import { VOLUME7_MAPS, VOLUME7_MONSTERS, VOLUME7_NPCS } from './battlefieldData';
+import { VOLUME8_MAPS, VOLUME8_MONSTERS, VOLUME8_NPCS } from './immortalDomainWorldData';
 
 export const TITLE_BG_IMAGE = '/src/assets/images/title_bg_1795761139417.jpg';
 export const BAMBOO_BG_IMAGE = '/src/assets/images/map_bamboo_forest_1795761139688.jpg';
@@ -339,6 +340,7 @@ export const MAPS: Record<string, MapDefinition> = {
   ...VOLUME5_MAPS,
   ...VOLUME6_MAPS,
   ...VOLUME7_MAPS,
+  ...VOLUME8_MAPS,
   ...ENDGAME_MAPS,
 };
 
@@ -487,6 +489,7 @@ export const NPCS: Record<string, NpcDefinition> = {
   ...VOLUME5_NPCS,
   ...VOLUME6_NPCS,
   ...VOLUME7_NPCS,
+  ...VOLUME8_NPCS,
 };
 
 const RAW_REGULAR_MONSTERS: Record<string, MonsterDefinition> = {
@@ -1675,6 +1678,7 @@ const RAW_REGULAR_MONSTERS: Record<string, MonsterDefinition> = {
   ...VOLUME5_MONSTERS,
   ...VOLUME6_MONSTERS,
   ...VOLUME7_MONSTERS,
+  ...VOLUME8_MONSTERS,
 };
 
 function applyStage7RegularMonsterBalance(

@@ -33,6 +33,14 @@ import {
   VOLUME7_NODES,
   VOLUME7_PUZZLES,
 } from './battlefieldData';
+import {
+  VOLUME8_ALL_MAP_CHAIN,
+  VOLUME8_BURIAL_MAP_CHAIN,
+  VOLUME8_IMMORTAL_MAP_CHAIN,
+  VOLUME8_LONGEVITY_ROAD_MAP_ID,
+  VOLUME8_NODES,
+  VOLUME8_PUZZLES,
+} from './immortalDomainWorldData';
 
 /**
  * 第一卷《石村与大荒》完整探索地图链路与 6 大类公平可解谜题数据
@@ -61,6 +69,10 @@ export {
   VOLUME5_ALL_MAP_CHAIN,
   VOLUME6_MAP_CHAIN,
   VOLUME7_MAP_CHAIN,
+  VOLUME8_IMMORTAL_MAP_CHAIN,
+  VOLUME8_BURIAL_MAP_CHAIN,
+  VOLUME8_LONGEVITY_ROAD_MAP_ID,
+  VOLUME8_ALL_MAP_CHAIN,
 };
 
 export const ALL_EXPLORATION_MAP_CHAINS: string[] = [
@@ -71,6 +83,7 @@ export const ALL_EXPLORATION_MAP_CHAINS: string[] = [
   ...VOLUME5_ALL_MAP_CHAIN,
   ...VOLUME6_MAP_CHAIN,
   ...VOLUME7_MAP_CHAIN,
+  ...VOLUME8_ALL_MAP_CHAIN,
 ];
 
 export const EXPLORATION_PUZZLES: Record<string, PuzzleDefinition> = {
@@ -591,6 +604,7 @@ export const EXPLORATION_PUZZLES: Record<string, PuzzleDefinition> = {
   ...VOLUME5_PUZZLES,
   ...VOLUME6_PUZZLES,
   ...VOLUME7_PUZZLES,
+  ...VOLUME8_PUZZLES,
 };
 
 export const EXPLORATION_NODES: ExplorationNodeDefinition[] = [
@@ -1335,6 +1349,7 @@ export const EXPLORATION_NODES: ExplorationNodeDefinition[] = [
   ...VOLUME5_NODES,
   ...VOLUME6_NODES,
   ...VOLUME7_NODES,
+  ...VOLUME8_NODES,
 ];
 
 export const EXPLORATION_NODE_MAP: Record<string, ExplorationNodeDefinition> = Object.fromEntries(

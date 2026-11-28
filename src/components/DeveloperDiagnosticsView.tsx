@@ -33,6 +33,7 @@ import {
 } from '../game/systems/pityAndSupplySystem';
 import { auditTalentsIntegrity } from '../game/systems/talentsSystem';
 import { runVolume7WarDiagnostics } from '../game/systems/borderWarSystem';
+import { runVolume8Diagnostics } from '../game/systems/immortalDomainSystem';
 import { GameState } from '../game/types';
 
 export type SandboxActionType =
@@ -44,6 +45,7 @@ export type SandboxActionType =
   | 'simulate_volume5_ready'
   | 'simulate_volume6_ready'
   | 'simulate_volume7_ready'
+  | 'simulate_volume8_ready'
   | 'grant_test_resources'
   | 'sync_all';
 
@@ -89,6 +91,7 @@ export const DeveloperDiagnosticsView: React.FC<DeveloperDiagnosticsViewProps> =
   );
   const talentAudit = useMemo(() => auditTalentsIntegrity(), []);
   const warDiagnostics = useMemo(() => runVolume7WarDiagnostics(state), [state]);
+  const v8Diagnostics = useMemo(() => runVolume8Diagnostics(state), [state]);
 
   const unreachableMaterials = supplyAudit.filter((s) => s.status === 'unreachable_error');
   const integrityFails = integrityChecks.filter((c) => c.status === 'fail');
@@ -346,6 +349,47 @@ export const DeveloperDiagnosticsView: React.FC<DeveloperDiagnosticsViewProps> =
                   key={chk.code}
                   data-testid={`war-diag-${chk.code}`}
                   className="p-3 bg-[#1E171A] rounded-xs border border-red-500/20 flex items-start justify-between gap-2 text-xs"
+                >
+                  <div>
+                    <div className="font-semibold text-[#F5EFE3]">
+                      [{chk.code}] {chk.label}
+                    </div>
+                    <div className="text-[11px] text-[#A8A090] font-num mt-0.5">{chk.detail}</div>
+                  </div>
+                  <span
+                    className={`px-2 py-0.5 text-[11px] font-bold rounded-xs uppercase shrink-0 ${
+                      chk.status === 'pass'
+                        ? 'bg-[#4C9A7A]/18 text-[#7EC8A7]'
+                        : chk.status === 'warn'
+                          ? 'bg-[#C9A96E]/18 text-[#E2C896]'
+                          : 'bg-[#B84A39]/25 text-[#E88A7C]'
+                    }`}
+                  >
+                    {chk.status}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section
+            data-testid="vol8-diagnostics"
+            className="p-5 bg-[#101821] border border-cyan-400/35 rounded-xs space-y-3"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-serif-title text-base font-bold text-cyan-200">
+                第八卷《仙域·葬土与长生古路》专项诊断（8.1–8.10 · 共 {v8Diagnostics.length} 项）
+              </h2>
+              <span className="text-xs font-num text-emerald-300">
+                通过 {v8Diagnostics.filter((w) => w.status === 'pass').length} / {v8Diagnostics.length}
+              </span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+              {v8Diagnostics.map((chk) => (
+                <div
+                  key={chk.code}
+                  data-testid={`v8-diag-${chk.code}`}
+                  className="p-3 bg-[#14202B] rounded-xs border border-cyan-400/20 flex items-start justify-between gap-2 text-xs"
                 >
                   <div>
                     <div className="font-semibold text-[#F5EFE3]">
@@ -899,6 +943,20 @@ export const DeveloperDiagnosticsView: React.FC<DeveloperDiagnosticsViewProps> =
                 </div>
                 <div className="text-[11px] text-[#9A9386] mt-1">
                   打通第六卷天渊跨界与七阶段起源线索、开启第七卷边荒战局（前线大营/八大战区/战争补给与修阵印/战力达标），支持直测六章战役/罪州火灵儿/安澜与俞陀本尊威压及独立投影试炼
+                </div>
+              </button>
+
+              <button
+                type="button"
+                data-testid="sandbox-vol8-ready-btn"
+                onClick={() => onSandboxAction('simulate_volume8_ready')}
+                className="p-3 text-left bg-[#101C26] hover:bg-[#172836] border border-cyan-400/60 rounded-xs cursor-pointer"
+              >
+                <div className="text-xs font-bold text-cyan-200">
+                  3G. 模拟第八卷《仙域·葬土与长生古路》就绪
+                </div>
+                <div className="text-[11px] text-[#9A9386] mt-1">
+                  打通第七卷前置、开启第八卷仙域（8图）与葬土物资（万物土等7奇材/法则结晶/仙令葬令），支持直测九大页签/六大法则/四大正负印记/三大五阶仙器/长生古路前段与仙王葬王远观威压
                 </div>
               </button>
 

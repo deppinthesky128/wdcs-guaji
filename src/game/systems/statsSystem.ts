@@ -11,6 +11,7 @@ import { evaluateActiveUpperSynergies } from './upperRealmSystem';
 import { evaluateNineHeavensBonuses } from './nineHeavensSystem';
 import { evaluateExoticRealmBonuses } from './exoticRealmSystem';
 import { evaluateBorderWarBonuses } from './borderWarSystem';
+import { evaluateImmortalDomainBonuses } from './immortalDomainSystem';
 
 export const MIN_SINGLE_BASE_ATTRIBUTE = 1;
 export const MAX_SINGLE_BASE_ATTRIBUTE = 100_000_000;
@@ -399,6 +400,15 @@ export function computeDerivedStats(state: GameState): DerivedStats {
   if (bwBonus.atkPct > 0) atk = Math.round(atk * (1 + bwBonus.atkPct));
   if (bwBonus.defPct > 0) def = Math.round(def * (1 + bwBonus.defPct));
   if (bwBonus.maxHpPct > 0) maxHp = Math.round(maxHp * (1 + bwBonus.maxHpPct));
+
+  // 10f. Stage 12: Volume 8 Immortal Domain Laws, Artifacts & Burial Imprints (Mod-only, supports negative trade-offs)
+  const idBonus = evaluateImmortalDomainBonuses(state);
+  if (idBonus.atkPct !== 0) atk = Math.round(atk * Math.max(0.5, 1 + idBonus.atkPct));
+  if (idBonus.defPct !== 0) def = Math.round(def * Math.max(0.5, 1 + idBonus.defPct));
+  if (idBonus.hpPct !== 0) maxHp = Math.round(maxHp * Math.max(0.5, 1 + idBonus.hpPct));
+  if (idBonus.cultivationPct !== 0) {
+    cultivationMult *= Math.max(0.5, 1 + idBonus.cultivationPct);
+  }
 
   if (styleElementDmgPct > 0) {
     for (const el of ELEMENTS) {

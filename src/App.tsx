@@ -29,6 +29,7 @@ import { UpperRealmView } from './components/UpperRealmView';
 import { NineHeavensView } from './components/NineHeavensView';
 import { ExoticRealmView } from './components/ExoticRealmView';
 import { BorderWarView } from './components/BorderWarView';
+import { ImmortalDomainView } from './components/ImmortalDomainView';
 import { VirtualGodRealmView } from './components/VirtualGodRealmView';
 import { WorldMapView } from './components/WorldMapView';
 import { EXPLORATION_NODES, EXPLORATION_PUZZLES } from './game/data/explorationData';
@@ -207,16 +208,35 @@ import {
   syncBorderWarProgress,
 } from './game/systems/borderWarSystem';
 import {
+  advanceImmortalArtifactStage,
+  advanceImmortalChapter,
+  advanceLongevityRoadStage,
+  advanceVolume8HistoricalArchive,
+  enterBurialGroundBranch,
+  enterImmortalDomain,
+  observeImmortalKingProjection,
+  performImmortalFactionCommission,
+  purchaseImmortalDomainShopItem,
+  runImmortalDomainTrial,
+  studyImmortalLaw,
+  syncImmortalDomainProgress,
+  unlockLongevityRoad,
+  unlockOrToggleBurialImprint,
+} from './game/systems/immortalDomainSystem';
+import {
   AutoCombatStrategy,
   AutoSettings,
   BaseAttributes,
   BorderlandTacticId,
+  BurialImprintId,
   CombatStyleId,
   ElementType,
   EquipmentSlot,
   ExoticApproachMode,
   GameSpeed,
   GameState,
+  ImmortalFactionId,
+  ImmortalLawId,
   ItemRarity,
   ModPackId,
   OfflineReport,
@@ -235,6 +255,7 @@ type NavTab =
   | 'nineHeavens'
   | 'exoticRealm'
   | 'borderWar'
+  | 'immortalDomain'
   | 'combat'
   | 'cultivation'
   | 'talents'
@@ -259,6 +280,7 @@ const NAV_ITEMS: { id: NavTab; label: string; shortLabel: string }[] = [
   { id: 'nineHeavens', label: '九天帝关', shortLabel: '帝关' },
   { id: 'exoticRealm', label: '异域王族', shortLabel: '异域' },
   { id: 'borderWar', label: '边荒战局', shortLabel: '战局' },
+  { id: 'immortalDomain', label: '仙域葬土', shortLabel: '仙域' },
   { id: 'combat', label: '挂机战斗', shortLabel: '战斗' },
   { id: 'cultivation', label: '境界修炼', shortLabel: '修炼' },
   { id: 'talents', label: '天赋神通', shortLabel: '神通' },
@@ -929,7 +951,8 @@ export default function App() {
         activeTab === 'upperRealm' ||
         activeTab === 'nineHeavens' ||
         activeTab === 'exoticRealm' ||
-        activeTab === 'borderWar')
+        activeTab === 'borderWar' ||
+        activeTab === 'immortalDomain')
     ) {
       setActiveTab('settings');
     }
@@ -1686,6 +1709,99 @@ export default function App() {
         next.currentHp = derivedReady.maxHp;
         next.currentQi = derivedReady.maxQi;
         showToast('沙盒：第七卷《异域·边荒烽火与不朽王影》前线大营、战争物资与仙王级外围战力已全部就绪！');
+      } else if (action === 'simulate_volume8_ready') {
+        if (!isModEnabled(next, 'perfect_zhetian')) {
+          toggleModPack(next, 'perfect_zhetian', true);
+        }
+        next.stage = 'immortal';
+        next.spiritRoot.awakened = true;
+        next.realmIndex = Math.max(next.realmIndex, 25);
+        next.copper = Math.max(next.copper, 800_000_000);
+        next.cultivationXp = Math.max(next.cultivationXp, 12_000_000_000);
+        next.baseAttributes = {
+          strength: Math.max(next.baseAttributes.strength, 65_000_000),
+          constitution: Math.max(next.baseAttributes.constitution, 65_000_000),
+          agility: Math.max(next.baseAttributes.agility, 55_000_000),
+          boneRoot: Math.max(next.baseAttributes.boneRoot, 50_000_000),
+          comprehension: Math.max(next.baseAttributes.comprehension, 48_000_000),
+        };
+        next.skills.mining.level = Math.max(next.skills.mining.level, 66);
+        next.skills.herbalism.level = Math.max(next.skills.herbalism.level, 66);
+        next.skills.hunting.level = Math.max(next.skills.hunting.level, 66);
+        next.skills.fishing.level = Math.max(next.skills.fishing.level, 66);
+        next.skills.forging.level = Math.max(next.skills.forging.level, 60);
+        next.skills.alchemy.level = Math.max(next.skills.alchemy.level, 60);
+        next.skills.pillRefining.level = Math.max(next.skills.pillRefining.level, 60);
+        next.skills.artifactForging.level = Math.max(next.skills.artifactForging.level, 60);
+        for (const f of [
+          'flag_v1_kunpeng_qualified',
+          'flag_v2_kunpeng_trial_cleared',
+          'flag_v2_ten_fiends_qualified',
+          'flag_r3_xuan_cleared',
+          'flag_v3_eight_regions_cleared',
+          'flag_v4_upper_realm_entered',
+          'flag_v4_xiangu_l1_cleared',
+          'flag_v4_xiangu_l2_cleared',
+          'flag_v4_xiangu_l3_cleared',
+          'flag_v4_xiangu_l4_cleared',
+          'flag_v5_entered',
+          'flag_v5_imperial_pass_permit',
+          'flag_v5_oic_route_found',
+          'flag_v5_exotic_history_clue',
+          'flag_v6_exotic_realm_unlocked',
+          'flag_v6_exotic_border_reached',
+          'flag_v6_royal_ancestral_surveyed',
+          'flag_v6_imperial_archive_surveyed',
+          'flag_v6_artifact_secret_stage7',
+          'flag_v7_exotic_war_prelude',
+          'flag_v7_campaign_completed',
+          'flag_v8_sea_of_realms_prelude',
+        ]) {
+          if (!next.lore.plotFlags.includes(f)) next.lore.plotFlags.push(f);
+        }
+        enterUpperRealm(next);
+        enterNineHeavens(next);
+        qualifyForImperialPass(next);
+        enterExoticRealmPrelude(next);
+        if (next.exoticRealm) {
+          next.exoticRealm.skyAbyssStep = 7;
+          next.exoticRealm.stablePassageUnlocked = true;
+          next.exoticRealm.artifactSecretStage = 7;
+          next.exoticRealm.volume7PreludeUnlocked = true;
+        }
+        enterBorderWar(next);
+        enterImmortalDomain(next);
+        if (next.immortalDomain) {
+          next.immortalDomain.immortalTokens = Math.max(next.immortalDomain.immortalTokens, 450);
+          next.immortalDomain.burialTokens = Math.max(next.immortalDomain.burialTokens, 450);
+        }
+        // Grant Volume 8 Immortal Domain & Burial Ground resources for full 9-tab sandbox testing
+        addItemToInventory(next, 'mat_v8_immortal_spirit_jade', 20);
+        addItemToInventory(next, 'mat_v8_ancient_immortal_gold', 20);
+        addItemToInventory(next, 'mat_v8_immortal_herb_dew', 20);
+        addItemToInventory(next, 'mat_v8_law_crystal_shard', 25);
+        addItemToInventory(next, 'mat_v8_artifact_fragment', 20);
+        addItemToInventory(next, 'mat_v8_myriad_earth', 20);
+        addItemToInventory(next, 'mat_v8_burial_crystal', 20);
+        addItemToInventory(next, 'mat_v8_life_death_crystal', 20);
+        addItemToInventory(next, 'mat_v8_samsara_fragment', 20);
+        addItemToInventory(next, 'mat_v8_burial_bone_jade', 20);
+        addItemToInventory(next, 'mat_v8_burial_essence', 20);
+        addItemToInventory(next, 'mat_v8_memory_dust_crystal', 20);
+        addItemToInventory(next, 'item_v8_array_teleporter_core', 4);
+        addItemToInventory(next, 'item_v8_burial_lantern', 4);
+        addItemToInventory(next, 'item_v8_longevity_relic_stele', 2);
+        addItemToInventory(next, 'pill_v8_immortal_qi_harmonizer', 4);
+        syncAllWorldLore(next);
+        syncNineHeavensProgress(next);
+        syncExoticRealmProgress(next);
+        syncBorderWarProgress(next);
+        syncImmortalDomainProgress(next);
+        syncUnlockedMaps(next);
+        const derivedReady = computeDerivedStats(next);
+        next.currentHp = derivedReady.maxHp;
+        next.currentQi = derivedReady.maxQi;
+        showToast('沙盒：第八卷《仙域·葬土与长生古路》仙域/葬土物资、仙令葬令与高阶战力已全部就绪！');
       } else if (action === 'grant_test_resources') {
         next.copper += 500000;
         next.spiritRoot.spiritStones += 500;
@@ -1702,8 +1818,9 @@ export default function App() {
         syncNineHeavensProgress(next);
         syncExoticRealmProgress(next);
         syncBorderWarProgress(next);
+        syncImmortalDomainProgress(next);
         syncUnlockedMaps(next);
-        showToast('沙盒：已完成古史、十凶传承、边荒战局与地图状态同步。');
+        showToast('沙盒：已完成古史、十凶传承、边荒战局、仙域葬土与地图状态同步。');
       }
       return next;
     });
@@ -1719,7 +1836,8 @@ export default function App() {
       item.id === 'upperRealm' ||
       item.id === 'nineHeavens' ||
       item.id === 'exoticRealm' ||
-      item.id === 'borderWar'
+      item.id === 'borderWar' ||
+      item.id === 'immortalDomain'
     ) {
       return pzModEnabled;
     }
@@ -2318,6 +2436,101 @@ export default function App() {
             onBuyWarShop={(shopItemId: string) =>
               mutateGame((d) => {
                 const res = purchaseWarExchangeItem(d, shopItemId);
+                showToast(res.message);
+              })
+            }
+            onTravelMap={(mapId) => {
+              handleTravelMap(mapId);
+              setActiveTab('map');
+            }}
+            onOpenExplorationMap={(mapId) => {
+              setPreferredExplorationMapId(mapId);
+              setActiveTab('exploration');
+            }}
+          />
+        )}
+
+        {activeTab === 'immortalDomain' && pzModEnabled && (
+          <ImmortalDomainView
+            state={gameState}
+            onEnterImmortalDomain={() =>
+              mutateGame((d) => {
+                const res = enterImmortalDomain(d);
+                showToast(res.message);
+              })
+            }
+            onEnterBurialBranch={() =>
+              mutateGame((d) => {
+                const res = enterBurialGroundBranch(d);
+                showToast(res.message);
+              })
+            }
+            onAdvanceChapter={() =>
+              mutateGame((d) => {
+                const res = advanceImmortalChapter(d);
+                showToast(res.message);
+              })
+            }
+            onStudyLaw={(lawId: ImmortalLawId) =>
+              mutateGame((d) => {
+                const res = studyImmortalLaw(d, lawId);
+                showToast(res.message);
+              })
+            }
+            onToggleBurialImprint={(imprintId: BurialImprintId) =>
+              mutateGame((d) => {
+                const res = unlockOrToggleBurialImprint(d, imprintId);
+                showToast(res.message);
+              })
+            }
+            onAdvanceArtifact={(artifactId: string) =>
+              mutateGame((d) => {
+                const res = advanceImmortalArtifactStage(d, artifactId);
+                showToast(res.message);
+              })
+            }
+            onPerformCommission={(factionId: ImmortalFactionId) =>
+              mutateGame((d) => {
+                const res = performImmortalFactionCommission(d, factionId);
+                showToast(res.message);
+              })
+            }
+            onBuyShopItem={(shopItemId: string) =>
+              mutateGame((d) => {
+                const res = purchaseImmortalDomainShopItem(d, shopItemId);
+                showToast(res.message);
+              })
+            }
+            onRunTrial={(trialId: string) =>
+              mutateGame((d) => {
+                const res = runImmortalDomainTrial(d, trialId);
+                showToast(res.message);
+              })
+            }
+            onObserveProjection={(projectionId) => {
+              const next = structuredClone(latestStateRef.current);
+              const res = observeImmortalKingProjection(next, projectionId);
+              setGameState(next);
+              persistIfFormal(next);
+              showToast(res.message);
+              if (res.pressureEncounter) setAuraPressure(res.pressureEncounter);
+              soundEngine.playClick();
+            }}
+            onAdvanceArchive={(archiveId: string) =>
+              mutateGame((d) => {
+                const res = advanceVolume8HistoricalArchive(d, archiveId);
+                showToast(res.message);
+              })
+            }
+            onUnlockLongevityRoad={() =>
+              mutateGame((d) => {
+                const res = unlockLongevityRoad(d);
+                showToast(res.message);
+              })
+            }
+            onAdvanceLongevityRoad={() =>
+              mutateGame((d) => {
+                const res = advanceLongevityRoadStage(d);
                 showToast(res.message);
               })
             }
