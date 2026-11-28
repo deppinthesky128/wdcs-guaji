@@ -11,6 +11,7 @@ import {
   VOLUME5_BORDERLAND_CHAIN,
   VOLUME5_ORIGINAL_IMPERIAL_CITY_MAP_ID,
   VOLUME6_MAP_CHAIN,
+  VOLUME7_MAP_CHAIN,
 } from '../game/data/explorationData';
 import { isOriginalImperialCityDiscovered } from '../game/systems/nineHeavensSystem';
 import { MAPS, MONSTERS, NPCS } from '../game/data/maps';
@@ -178,6 +179,7 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
   const exp = ensureExplorationState(state);
   const tenFiends = ensureTenFiendsState(state);
   const nowMs = Date.now();
+  const startsInVol7 = Boolean(initialMapId && VOLUME7_MAP_CHAIN.includes(initialMapId));
   const startsInVol6 = Boolean(initialMapId && VOLUME6_MAP_CHAIN.includes(initialMapId));
   const startsInVol5 = Boolean(initialMapId && VOLUME5_ALL_MAP_CHAIN.includes(initialMapId));
   const startsInXiangu = Boolean(
@@ -191,21 +193,23 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
   );
   const startsInVol2 = Boolean(initialMapId && VOLUME2_MAP_CHAIN.includes(initialMapId));
   const [subTab, setSubTab] = useState<
-    'vol1' | 'vol2' | 'vol3' | 'vol4' | 'xiangu' | 'vol5' | 'vol6' | 'ten_fiends' | 'journal'
+    'vol1' | 'vol2' | 'vol3' | 'vol4' | 'xiangu' | 'vol5' | 'vol6' | 'vol7' | 'ten_fiends' | 'journal'
   >(
-    startsInVol6
-      ? 'vol6'
-      : startsInVol5
-        ? 'vol5'
-        : startsInXiangu
-          ? 'xiangu'
-          : startsInVol4
-            ? 'vol4'
-            : startsInVol3
-              ? 'vol3'
-              : startsInVol2
-                ? 'vol2'
-                : 'vol1'
+    startsInVol7
+      ? 'vol7'
+      : startsInVol6
+        ? 'vol6'
+        : startsInVol5
+          ? 'vol5'
+          : startsInXiangu
+            ? 'xiangu'
+            : startsInVol4
+              ? 'vol4'
+              : startsInVol3
+                ? 'vol3'
+                : startsInVol2
+                  ? 'vol2'
+                  : 'vol1'
   );
   const [selectedMapId, setSelectedMapId] = useState<string>(
     initialMapId &&
@@ -215,7 +219,8 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
         VOLUME4_PROVINCE_CHAIN.includes(initialMapId) ||
         VOLUME4_XIANGU_RUINS_CHAIN.includes(initialMapId) ||
         VOLUME5_ALL_MAP_CHAIN.includes(initialMapId) ||
-        VOLUME6_MAP_CHAIN.includes(initialMapId))
+        VOLUME6_MAP_CHAIN.includes(initialMapId) ||
+        VOLUME7_MAP_CHAIN.includes(initialMapId))
       ? initialMapId
       : VOLUME1_MAP_CHAIN[0]
   );
@@ -228,19 +233,21 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
     : VOLUME5_BORDERLAND_CHAIN;
 
   const activeChain =
-    subTab === 'vol6'
-      ? VOLUME6_MAP_CHAIN
-      : subTab === 'vol5'
-        ? visibleVol5Chain
-        : subTab === 'xiangu'
-          ? VOLUME4_XIANGU_RUINS_CHAIN
-          : subTab === 'vol4'
-            ? VOLUME4_PROVINCE_CHAIN
-            : subTab === 'vol3'
-              ? VOLUME3_EIGHT_REGIONS_CHAIN
-              : subTab === 'vol2'
-                ? VOLUME2_MAP_CHAIN
-                : VOLUME1_MAP_CHAIN;
+    subTab === 'vol7'
+      ? VOLUME7_MAP_CHAIN
+      : subTab === 'vol6'
+        ? VOLUME6_MAP_CHAIN
+        : subTab === 'vol5'
+          ? visibleVol5Chain
+          : subTab === 'xiangu'
+            ? VOLUME4_XIANGU_RUINS_CHAIN
+            : subTab === 'vol4'
+              ? VOLUME4_PROVINCE_CHAIN
+              : subTab === 'vol3'
+                ? VOLUME3_EIGHT_REGIONS_CHAIN
+                : subTab === 'vol2'
+                  ? VOLUME2_MAP_CHAIN
+                  : VOLUME1_MAP_CHAIN;
   const effectiveSelectedMapId = activeChain.includes(selectedMapId)
     ? selectedMapId
     : activeChain[0];
@@ -352,8 +359,17 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
   const currentMainGoalSummary = useMemo(() => {
     const nextPending = mapSummaries.find((s) => s.mainDone < s.mainTotal);
     if (!nextPending) {
+      if (subTab === 'vol7') {
+        return '第七卷《异域·边荒烽火与不朽王影》八大战区古迹与解谜已全部贯通！可前往左侧【边荒战局】查看战史终章与下一卷线索。';
+      }
+      if (subTab === 'vol6') {
+        return '第六卷《异域·不朽王族》七大战区主线已全部贯通！可前往【边荒战局】开启第七卷大规模战争篇。';
+      }
+      if (subTab === 'vol5') {
+        return '第五卷《九天十地·边荒帝关前奏》主线已全部贯通！可前往【异域王族】跨越天渊进入第六卷。';
+      }
       if (subTab === 'xiangu') {
-        return '仙古遗地四层核心探索已全部贯通！九天十地伏笔已归档，静候未来高阶纪元篇章。';
+        return '仙古遗地四层核心探索已全部贯通！九天十地伏笔已归档，可前往第五卷【九天帝关】。';
       }
       if (subTab === 'vol4') {
         return '第四卷《三千道州》九大正式道州与书院外山主线已全部贯通！可切至【仙古遗地（四层）】或【三千道州】主界面深化书院与势力历练。';
@@ -403,30 +419,42 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
       <div className="space-y-3">
         <div>
           <div className="text-[11px] text-[#C9A96E] tracking-[0.2em]">
-            {subTab === 'xiangu'
-              ? '第四卷高潮探索 · 仙古遗地四层结构（外围遗迹 → 古代战场 → 传承区域 → 核心遗迹）'
-              : subTab === 'vol4'
-                ? '第四卷上界风云 · 三千道州正式开放地图（接引古殿 · 七大道州 · 天神书院外山）'
-                : subTab === 'vol3'
-                  ? '第三卷世界探索 · 下界八域（荒·火·石·沧·青·雷·魔·玄）'
-                  : subTab === 'vol2'
-                    ? '第二卷深度探索 · 北海五层秘境与三关传承试炼'
-                    : subTab === 'ten_fiends'
-                      ? '太古十凶长期传承体系 · 鲲鹏五阶成长与九凶古史伏笔'
-                      : '第一卷剧情链 · 探索与公平解谜体系'}
+            {subTab === 'vol7'
+              ? '第七卷大规模边荒战争 · 八大战区探索与四座公平三阶提示解谜（前线大营 → 战后遗迹群）'
+              : subTab === 'vol6'
+                ? '第六卷异域潜入与调查 · 天渊跨界与王族外围七大战区'
+                : subTab === 'vol5'
+                  ? '第五卷九天十地 · 边荒帝关前奏与原始帝城六阶段调查'
+                  : subTab === 'xiangu'
+                    ? '第四卷高潮探索 · 仙古遗地四层结构（外围遗迹 → 古代战场 → 传承区域 → 核心遗迹）'
+                    : subTab === 'vol4'
+                      ? '第四卷上界风云 · 三千道州正式开放地图（接引古殿 · 七大道州 · 天神书院外山）'
+                      : subTab === 'vol3'
+                        ? '第三卷世界探索 · 下界八域（荒·火·石·沧·青·雷·魔·玄）'
+                        : subTab === 'vol2'
+                          ? '第二卷深度探索 · 北海五层秘境与三关传承试炼'
+                          : subTab === 'ten_fiends'
+                            ? '太古十凶长期传承体系 · 鲲鹏五阶成长与九凶古史伏笔'
+                            : '第一卷剧情链 · 探索与公平解谜体系'}
           </div>
           <h1 className="font-serif-title text-2xl font-bold text-[#F5EFE3] mt-1">
-            {subTab === 'xiangu'
-              ? '古迹探索 · 仙古遗地（四层）'
-              : subTab === 'vol4'
-                ? '古迹探索 · 第四卷《三千道州》'
-                : subTab === 'vol3'
-                  ? '古迹探索 · 第三卷《下界八域》'
-                  : subTab === 'vol2'
-                    ? '古迹探索 · 第二卷《北海鲲鹏巢》'
-                    : subTab === 'ten_fiends'
-                      ? '太古十凶传承殿'
-                      : '古迹探索 · 第一卷《石村与大荒》'}
+            {subTab === 'vol7'
+              ? '古迹探索 · 第七卷《边荒烽火》'
+              : subTab === 'vol6'
+                ? '古迹探索 · 第六卷《异域王族》'
+                : subTab === 'vol5'
+                  ? '古迹探索 · 第五卷《九天帝关》'
+                  : subTab === 'xiangu'
+                    ? '古迹探索 · 仙古遗地（四层）'
+                    : subTab === 'vol4'
+                      ? '古迹探索 · 第四卷《三千道州》'
+                      : subTab === 'vol3'
+                        ? '古迹探索 · 第三卷《下界八域》'
+                        : subTab === 'vol2'
+                          ? '古迹探索 · 第二卷《北海鲲鹏巢》'
+                          : subTab === 'ten_fiends'
+                            ? '太古十凶传承殿'
+                            : '古迹探索 · 第一卷《石村与大荒》'}
           </h1>
           <p className="text-xs text-[#A8A090] mt-1">{currentMainGoalSummary}</p>
         </div>
@@ -543,6 +571,22 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
             }`}
           >
             第六卷《异域王族》
+          </button>
+          <button
+            type="button"
+            data-testid="exploration-tab-vol7"
+            onClick={() => {
+              setSubTab('vol7');
+              setSelectedMapId(VOLUME7_MAP_CHAIN[0]);
+              setActivePuzzleId(null);
+            }}
+            className={`px-3 py-1.5 text-xs rounded-xs border transition-colors cursor-pointer ${
+              subTab === 'vol7'
+                ? 'bg-red-700 text-[#F5EFE3] font-semibold border-red-400'
+                : 'bg-[#151921] text-red-300 border-red-500/40 hover:text-[#F5EFE3]'
+            }`}
+          >
+            第七卷《边荒烽火》
           </button>
           <button
             type="button"
@@ -837,15 +881,21 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
           <section className="p-4 bg-[#151921] border border-[#C9A96E]/20 rounded-xs space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-serif-title text-sm font-bold text-[#E2C896]">
-                {subTab === 'xiangu'
-                  ? '仙古遗地四层递进路线（外围遗迹 → 古代战场 → 传承区域 → 核心遗迹，严守九天十地伏笔边界）'
-                  : subTab === 'vol4'
-                    ? '第四卷《三千道州》九大核心站路线（接引古殿 → 七大道州 → 天神书院外山，原创道州均标注提示）'
-                    : subTab === 'vol3'
-                      ? '第三卷《下界八域》八大古域路线（逐域开放、自由重返，已重复清理区域自动启防刷收益递减）'
-                      : subTab === 'vol2'
-                        ? '第二卷《北海鲲鹏巢》五层探索路线（需先通关第一卷获取初步探索资格并达炼虚期）'
-                        : '第一卷探索路线树（主线必需 A 类决定区域推进，B/C 支线隐藏绝不卡关）'}
+                {subTab === 'vol7'
+                  ? '第七卷《异域·边荒烽火与不朽王影》八大战区路线（前线大营 → 防御阵线 → 界壁裂域 → 补给通道 → 古战场深处 → 前沿据点 → 罪州烽火 → 战后遗迹群）'
+                  : subTab === 'vol6'
+                    ? '第六卷《异域·不朽王族》七大战区路线（天渊跨界 → 黑砂集安全聚落 → 王族外围与祖地遗迹 → 帝族历史封存区外围）'
+                    : subTab === 'vol5'
+                      ? '第五卷《九天十地·边荒帝关前奏》星图路线（九天外域 → 遗民谷 → 古战线 → 帝关正门 → 原始帝城）'
+                      : subTab === 'xiangu'
+                        ? '仙古遗地四层递进路线（外围遗迹 → 古代战场 → 传承区域 → 核心遗迹，严守九天十地伏笔边界）'
+                        : subTab === 'vol4'
+                          ? '第四卷《三千道州》九大核心站路线（接引古殿 → 七大道州 → 天神书院外山，原创道州均标注提示）'
+                          : subTab === 'vol3'
+                            ? '第三卷《下界八域》八大古域路线（逐域开放、自由重返，已重复清理区域自动启防刷收益递减）'
+                            : subTab === 'vol2'
+                              ? '第二卷《北海鲲鹏巢》五层探索路线（需先通关第一卷获取初步探索资格并达炼虚期）'
+                              : '第一卷探索路线树（主线必需 A 类决定区域推进，B/C 支线隐藏绝不卡关）'}
               </h2>
               <span className="text-[11px] text-[#8E8677] font-num">
                 已完成节点：{exp.completedNodes.length} · 剧情标记：{state.lore.plotFlags.length}
@@ -856,7 +906,7 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
               className={`grid grid-cols-1 sm:grid-cols-2 ${
                 subTab === 'vol4'
                   ? 'lg:grid-cols-3'
-                  : subTab === 'vol3' || subTab === 'xiangu'
+                  : subTab === 'vol3' || subTab === 'xiangu' || subTab === 'vol6' || subTab === 'vol7'
                     ? 'lg:grid-cols-4'
                     : 'lg:grid-cols-5'
               } gap-2.5`}

@@ -32,6 +32,7 @@ import {
   auditMaterialSupplyChain,
 } from '../game/systems/pityAndSupplySystem';
 import { auditTalentsIntegrity } from '../game/systems/talentsSystem';
+import { runVolume7WarDiagnostics } from '../game/systems/borderWarSystem';
 import { GameState } from '../game/types';
 
 export type SandboxActionType =
@@ -42,6 +43,7 @@ export type SandboxActionType =
   | 'simulate_volume4_ready'
   | 'simulate_volume5_ready'
   | 'simulate_volume6_ready'
+  | 'simulate_volume7_ready'
   | 'grant_test_resources'
   | 'sync_all';
 
@@ -86,6 +88,7 @@ export const DeveloperDiagnosticsView: React.FC<DeveloperDiagnosticsViewProps> =
     [state]
   );
   const talentAudit = useMemo(() => auditTalentsIntegrity(), []);
+  const warDiagnostics = useMemo(() => runVolume7WarDiagnostics(state), [state]);
 
   const unreachableMaterials = supplyAudit.filter((s) => s.status === 'unreachable_error');
   const integrityFails = integrityChecks.filter((c) => c.status === 'fail');
@@ -308,6 +311,47 @@ export const DeveloperDiagnosticsView: React.FC<DeveloperDiagnosticsViewProps> =
                   <div>
                     <div className="font-semibold text-[#F5EFE3]">{chk.label}</div>
                     <div className="text-[11px] text-[#9A9386] font-num mt-0.5">{chk.detail}</div>
+                  </div>
+                  <span
+                    className={`px-2 py-0.5 text-[11px] font-bold rounded-xs uppercase shrink-0 ${
+                      chk.status === 'pass'
+                        ? 'bg-[#4C9A7A]/18 text-[#7EC8A7]'
+                        : chk.status === 'warn'
+                          ? 'bg-[#C9A96E]/18 text-[#E2C896]'
+                          : 'bg-[#B84A39]/25 text-[#E88A7C]'
+                    }`}
+                  >
+                    {chk.status}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section
+            data-testid="vol7-war-diagnostics"
+            className="p-5 bg-[#191417] border border-red-500/30 rounded-xs space-y-3"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-serif-title text-base font-bold text-red-200">
+                第七卷《边荒烽火与不朽王影》战争专项诊断（7.1–7.10 · 共 {warDiagnostics.length} 项）
+              </h2>
+              <span className="text-xs font-num text-emerald-300">
+                通过 {warDiagnostics.filter((w) => w.status === 'pass').length} / {warDiagnostics.length}
+              </span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+              {warDiagnostics.map((chk) => (
+                <div
+                  key={chk.code}
+                  data-testid={`war-diag-${chk.code}`}
+                  className="p-3 bg-[#1E171A] rounded-xs border border-red-500/20 flex items-start justify-between gap-2 text-xs"
+                >
+                  <div>
+                    <div className="font-semibold text-[#F5EFE3]">
+                      [{chk.code}] {chk.label}
+                    </div>
+                    <div className="text-[11px] text-[#A8A090] font-num mt-0.5">{chk.detail}</div>
                   </div>
                   <span
                     className={`px-2 py-0.5 text-[11px] font-bold rounded-xs uppercase shrink-0 ${
@@ -841,6 +885,20 @@ export const DeveloperDiagnosticsView: React.FC<DeveloperDiagnosticsViewProps> =
                 </div>
                 <div className="text-[11px] text-[#9A9386] mt-1">
                   打通第五卷帝关与原始帝城前置、开启天渊跨界与异域边境物资（稳固盘/敛息符/界壁残晶），支持直测七步天渊/黑砂集/双路线/安澜与俞陀观史
+                </div>
+              </button>
+
+              <button
+                type="button"
+                data-testid="sandbox-vol7-ready-btn"
+                onClick={() => onSandboxAction('simulate_volume7_ready')}
+                className="p-3 text-left bg-[#1E1618] hover:bg-[#2A1D20] border border-red-500/60 rounded-xs cursor-pointer"
+              >
+                <div className="text-xs font-bold text-red-300">
+                  3F. 模拟第七卷《异域·边荒烽火与不朽王影》就绪
+                </div>
+                <div className="text-[11px] text-[#9A9386] mt-1">
+                  打通第六卷天渊跨界与七阶段起源线索、开启第七卷边荒战局（前线大营/八大战区/战争补给与修阵印/战力达标），支持直测六章战役/罪州火灵儿/安澜与俞陀本尊威压及独立投影试炼
                 </div>
               </button>
 

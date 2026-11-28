@@ -14,6 +14,7 @@ import {
   VOLUME4_ALL_MAP_CHAIN,
   VOLUME5_ALL_MAP_CHAIN,
   VOLUME6_MAP_CHAIN,
+  VOLUME7_MAP_CHAIN,
 } from '../game/data/explorationData';
 import {
   formatCountdownMmSs,
@@ -147,13 +148,16 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     VOLUME3_EIGHT_REGIONS_CHAIN.includes(selectedMap.id) ||
     VOLUME4_ALL_MAP_CHAIN.includes(selectedMap.id) ||
     VOLUME5_ALL_MAP_CHAIN.includes(selectedMap.id) ||
-    VOLUME6_MAP_CHAIN.includes(selectedMap.id);
+    VOLUME6_MAP_CHAIN.includes(selectedMap.id) ||
+    VOLUME7_MAP_CHAIN.includes(selectedMap.id);
   const v1Summary =
     pzModEnabled && isExplorationChainMap
       ? getMapExplorationStatus(state, selectedMap.id)
       : null;
 
-  const safeMaps = visibleMaps.filter((m) => m.type === 'safe' && m.regionGroup !== 'exotic_realm');
+  const safeMaps = visibleMaps.filter(
+    (m) => m.type === 'safe' && m.regionGroup !== 'exotic_realm' && m.regionGroup !== 'border_war'
+  );
   const eightRegionsMaps = visibleMaps.filter((m) => m.regionGroup === 'eight_regions');
   const upperRealmMaps = visibleMaps.filter(
     (m) => m.regionGroup === 'upper_provinces' || m.regionGroup === 'xiangu_ruins'
@@ -162,6 +166,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     (m) => m.regionGroup === 'nine_heavens_borderland' || m.regionGroup === 'original_imperial_city'
   );
   const exoticRealmMaps = visibleMaps.filter((m) => m.regionGroup === 'exotic_realm');
+  const borderWarMaps = visibleMaps.filter((m) => m.regionGroup === 'border_war');
   const adventureMaps = visibleMaps.filter(
     (m) =>
       m.type === 'adventure' &&
@@ -170,7 +175,8 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       m.regionGroup !== 'xiangu_ruins' &&
       m.regionGroup !== 'nine_heavens_borderland' &&
       m.regionGroup !== 'original_imperial_city' &&
-      m.regionGroup !== 'exotic_realm'
+      m.regionGroup !== 'exotic_realm' &&
+      m.regionGroup !== 'border_war'
   );
 
   return (
@@ -482,6 +488,67 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
         </div>
       )}
 
+      {/* Volume 7 Border War · Battlefield Frontlines Grouped Atlas (Mod Only) */}
+      {borderWarMaps.length > 0 && (
+        <div
+          data-testid="worldmap-border-war-group"
+          className="p-4 bg-[#1B1314] border border-red-500/40 rounded-xs space-y-2.5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xs font-semibold text-red-200 tracking-wider">
+              第七卷 · 异域边荒烽火与不朽王影（前线大营安全据点 · 八大边荒战争战区）
+            </h2>
+            <span className="text-[11px] font-num text-[#8E8677]">
+              已解锁 {borderWarMaps.filter((m) => state.unlockedMaps.includes(m.id)).length} /{' '}
+              {borderWarMaps.length} 战区
+            </span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+            {borderWarMaps.map((m) => {
+              const unlocked = state.unlockedMaps.includes(m.id);
+              const active = selectedMapId === m.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedMapId(m.id);
+                    setActiveNpcId(null);
+                    if (unlocked) onTravelMap(m.id);
+                  }}
+                  className={`px-3 py-2 text-xs rounded-xs border text-left transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-red-700 text-[#F5EFE3] border-red-400 font-semibold'
+                      : unlocked
+                        ? 'bg-[#24181A] text-[#E8E2D5] border-red-400/20 hover:border-red-400/60'
+                        : 'bg-[#151011] text-[#6B655B] border-[#E8E2D5]/6'
+                  }`}
+                >
+                  <div className="truncate flex items-center gap-1">
+                    <span className="truncate">{m.name}</span>
+                    {m.type === 'safe' && (
+                      <span className="text-[10px] px-1 rounded bg-emerald-900/70 text-emerald-200 shrink-0">
+                        安全大营
+                      </span>
+                    )}
+                    {!unlocked && <span className="shrink-0">(未解锁)</span>}
+                  </div>
+                  {m.regionTheme && (
+                    <div
+                      className={`text-[10px] truncate mt-0.5 ${
+                        active ? 'text-red-100' : 'text-[#8E8677]'
+                      }`}
+                    >
+                      {m.regionTheme}
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {/* Selected Map Banner + Details */}
       <section className="relative overflow-hidden border border-[#C9A96E]/20 rounded-xs bg-[#151921]">
         {selectedMap.backdropImage && (
@@ -560,11 +627,19 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
             {v1Summary && onOpenExploration && (
               <div className="mt-2 p-3 bg-[#181E28] border border-[#C9A96E]/30 rounded-xs flex flex-wrap items-center justify-between gap-2">
                 <div className="text-xs font-num text-[#D6CEBE]">
-                  {VOLUME3_EIGHT_REGIONS_CHAIN.includes(selectedMap.id)
-                    ? '第三卷下界八域探索'
-                    : VOLUME2_MAP_CHAIN.includes(selectedMap.id)
-                      ? '第二卷北海鲲鹏巢探索'
-                      : '第一卷古迹探索'}
+                  {VOLUME7_MAP_CHAIN.includes(selectedMap.id)
+                    ? '第七卷边荒烽火战区探索'
+                    : VOLUME6_MAP_CHAIN.includes(selectedMap.id)
+                      ? '第六卷异域王族探索'
+                      : VOLUME5_ALL_MAP_CHAIN.includes(selectedMap.id)
+                        ? '第五卷九天帝关探索'
+                        : VOLUME4_ALL_MAP_CHAIN.includes(selectedMap.id)
+                          ? '第四卷三千道州探索'
+                          : VOLUME3_EIGHT_REGIONS_CHAIN.includes(selectedMap.id)
+                            ? '第三卷下界八域探索'
+                            : VOLUME2_MAP_CHAIN.includes(selectedMap.id)
+                              ? '第二卷北海鲲鹏巢探索'
+                              : '第一卷古迹探索'}
                   ：<strong className="text-[#E2C896]">{v1Summary.statusLabel}</strong> · 主线{' '}
                   {v1Summary.mainDone}/{v1Summary.mainTotal} · 谜题 {v1Summary.puzzlesSolved}/
                   {v1Summary.puzzlesTotal}

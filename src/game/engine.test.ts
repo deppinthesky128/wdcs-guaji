@@ -141,6 +141,56 @@ import {
   travelAcrossSkyAbyss,
 } from './systems/exoticRealmSystem';
 import {
+  IMMORTAL_KING_TRUE_PROFILES,
+  IMMORTAL_KING_WAR_IMPRINT_TRIALS,
+  SIN_PROVINCE_EVENTS,
+  WAR_CHAPTERS,
+  WAR_CRISIS_EVENTS,
+  WAR_EXCHANGE_SHOP,
+  WAR_FRONT_FORMATIONS,
+  WAR_LEGEND_ARCS,
+  WAR_MISSIONS,
+  WAR_STATUS_META,
+} from './data/warCampaignData';
+import {
+  VOLUME7_GATHERING_ACTIONS,
+  VOLUME7_ITEMS,
+  VOLUME7_LEGEND_CHARACTERS,
+  VOLUME7_MAP_CHAIN,
+  VOLUME7_MAPS,
+  VOLUME7_MONSTERS,
+  VOLUME7_NPCS,
+  VOLUME7_PUZZLES,
+  VOLUME7_QUESTS,
+  VOLUME7_RECIPES,
+  VOLUME7_TECHNIQUES,
+} from './data/battlefieldData';
+import {
+  adjustWarMorale,
+  computeBattlefieldStatus,
+  getMoraleModifiers,
+  grantWarMeritAndContribution,
+  MIN_WAR_MORALE,
+} from './systems/warResourceSystems';
+import {
+  advanceSinProvinceEvent,
+  advanceWarChapter,
+  advanceWarLegendArc,
+  checkBorderWarEntry,
+  confirmImmortalKingTrueIdentity,
+  enterBorderWar,
+  evaluateBorderWarBonuses,
+  executeWarMission,
+  getVolume7CompletionChecklist,
+  performWarRecoveryAction,
+  purchaseWarExchangeItem,
+  repairWarFormation,
+  respondToWarCrisis,
+  runImmortalKingImprintTrial,
+  runVolume7WarDiagnostics,
+  syncBorderWarProgress,
+} from './systems/borderWarSystem';
+import {
   claimQuestReward,
   notifyQuestEvent,
   resolveQuestDestination,
@@ -148,9 +198,10 @@ import {
 } from './systems/questSystem';
 import { REALMS } from './data/realms';
 import { CRAFTING_RECIPES, GATHERING_ACTIONS, SKILLS } from './data/skills';
-import { MONSTERS } from './data/maps';
+import { MAPS, MONSTERS } from './data/maps';
 import { HISTORICAL_CLUES, WORLD_ERAS } from './data/worldLore';
 import { formatCompactCn } from './format';
+import { GameState } from './types';
 import {
   claimCharacterInheritance,
   claimCharacterVisitQuest,
@@ -177,6 +228,7 @@ import {
   getVisibleItems,
   getVisibleMaps,
   getVisibleMonsters,
+  getVisibleNpcs,
   getVisibleQuests,
   getVisibleTechniques,
   isModEnabled,
@@ -4275,12 +4327,12 @@ function completeSkyAbyssAllSevenSteps(state: ReturnType<typeof createInitialGam
   assert.equal(step7.unlockedExoticBorder, true);
 }
 
-test('Stage 10 Test 61: Volume 6 Manifest v6.0.0, Strict Mod-Only Isolation (Zero Vanilla Leakage) & Five-Volume Compatibility', () => {
-  // 1. Mod Manifest compliance (modId preserved, version 6.0.0, saveSchemaVersion 4)
+test('Stage 10 Test 61: Volume 6 Manifest v6.0.0+, Strict Mod-Only Isolation (Zero Vanilla Leakage) & Five-Volume Compatibility', () => {
+  // 1. Mod Manifest compliance (modId preserved, version >= 6.0.0, saveSchemaVersion >= 4)
   const manifest = MOD_PACKS.perfect_zhetian;
   assert.equal(manifest.id, 'perfect_zhetian', 'Existing modId must never change');
-  assert.equal(manifest.version, '6.0.0');
-  assert.equal(manifest.saveSchemaVersion, 4);
+  assert.ok(Number(manifest.version.split('.')[0]) >= 6, `Expected manifest major >= 6, got ${manifest.version}`);
+  assert.ok(manifest.saveSchemaVersion >= 4);
 
   // 2. Every Volume 6 entity MUST carry modId: 'perfect_zhetian'
   assert.equal(VOLUME6_MAP_CHAIN.length, 8);
@@ -4771,7 +4823,7 @@ test('Stage 10 Test 71: Mod OFF/ON Lossless Hot-Toggle, Mod Gear Stat Exclusion,
   assert.equal(state.exoticRealm!.skyAbyssStep, 7);
   assert.equal(state.exoticRealm!.stablePassageUnlocked, true);
   assert.equal(state.exoticRealm!.exoticMarks, marksBefore);
-  assert.equal(state.modSaves?.perfect_zhetian?.schemaVersion, 4);
+  assert.ok((state.modSaves?.perfect_zhetian?.schemaVersion ?? 0) >= 4);
   assert.equal(computeDerivedStats(state).atk, statsOn.atk, 'Mod ON must restore 100% of Mod gear & V6 stats');
 
   // 4. Legacy Volume 5 save (without exoticRealm field) migrates cleanly without resetting any data!
@@ -4819,5 +4871,957 @@ test('Stage 10 Test 72: 24h/72h Offline Idle Safety on Volume 6 Maps & Sandbox I
     assert.equal(rep.unreachableMaterialCount, 0);
   }
 });
+
+// =========================================================================
+// STAGE 11: VOLUME 7 — EXOTIC BORDER WAR & IMMORTAL KING SHADOWS (TESTS 73–92)
+// Covers ALL 30 Checklist Items in Section 十六
+// =========================================================================
+
+function prepareVolume7ReadyState(name = '边荒铁血守将'): GameState {
+  const state = prepareVolume6ReadyState(name);
+  completeSkyAbyssAllSevenSteps(state);
+  state.realmIndex = 24;
+  state.copper = 300_000_000;
+  state.cultivationXp = 3_000_000_000;
+  state.baseAttributes = {
+    strength: 12_000_000,
+    constitution: 12_000_000,
+    agility: 10_000_000,
+    boneRoot: 9_000_000,
+    comprehension: 8_000_000,
+  };
+  state.skills.mining.level = 60;
+  state.skills.herbalism.level = 60;
+  state.skills.hunting.level = 60;
+  state.skills.fishing.level = 60;
+  state.skills.forging.level = 55;
+  state.skills.alchemy.level = 55;
+  state.skills.pillRefining.level = 55;
+  state.skills.artifactForging.level = 55;
+  for (const flag of [
+    'flag_v6_exotic_border_reached',
+    'flag_v6_royal_ancestral_surveyed',
+    'flag_v6_imperial_archive_surveyed',
+    'flag_v6_artifact_secret_stage7',
+    'flag_v7_exotic_war_prelude',
+  ]) {
+    if (!state.lore.plotFlags.includes(flag)) state.lore.plotFlags.push(flag);
+  }
+  state.exoticRealm!.artifactSecretStage = 7;
+  state.exoticRealm!.volume7PreludeUnlocked = true;
+  addItemToInventory(state, 'mat_v7_war_ration_pack', 15);
+  addItemToInventory(state, 'mat_v7_frontline_array_core', 15);
+  addItemToInventory(state, 'mat_v7_blood_oath_sigil', 15);
+  addItemToInventory(state, 'mat_v7_exotic_cipher_scroll', 12);
+  addItemToInventory(state, 'mat_v7_barrier_mending_jade', 12);
+  addItemToInventory(state, 'mat_v7_war_relic_shard', 12);
+  addItemToInventory(state, 'item_v7_formation_repair_seal', 5);
+  addItemToInventory(state, 'item_v7_convoy_ward_banner', 5);
+  addItemToInventory(state, 'pill_v7_morale_vigor_pill', 5);
+  const derived = computeDerivedStats(state);
+  state.currentHp = derived.maxHp;
+  state.currentQi = derived.maxQi;
+  return state;
+}
+
+test('Stage 11 Test 73: Volume 7 Manifest v7.0.0 / Schema v5, Strict Mod-Only Isolation (Zero Vanilla Leakage) & Vol 1–6 Compatibility', () => {
+  // 1. Mod Manifest compliance (modId preserved, version 7.0.0, saveSchemaVersion 5)
+  const manifest = MOD_PACKS.perfect_zhetian;
+  assert.equal(manifest.id, 'perfect_zhetian', 'Existing modId must never change');
+  assert.equal(manifest.version, '7.0.0');
+  assert.equal(manifest.saveSchemaVersion, 5);
+
+  // 2. Every Volume 7 entity MUST carry modId: 'perfect_zhetian'
+  assert.equal(VOLUME7_MAP_CHAIN.length, 8);
+  for (const m of Object.values(VOLUME7_MAPS)) {
+    assert.equal(m.modId, 'perfect_zhetian', `Map ${m.id} must be Mod-scoped`);
+  }
+  for (const it of Object.values(VOLUME7_ITEMS)) {
+    assert.equal(it.modId, 'perfect_zhetian', `Item ${it.id} must be Mod-scoped`);
+  }
+  for (const mob of Object.values(VOLUME7_MONSTERS)) {
+    assert.equal(mob.modId, 'perfect_zhetian', `Monster ${mob.id} must be Mod-scoped`);
+  }
+  for (const npc of Object.values(VOLUME7_NPCS)) {
+    assert.equal(npc.modId, 'perfect_zhetian', `NPC ${npc.id} must be Mod-scoped`);
+  }
+  for (const tech of Object.values(VOLUME7_TECHNIQUES)) {
+    assert.equal(tech.modId, 'perfect_zhetian', `Technique ${tech.id} must be Mod-scoped`);
+  }
+  for (const q of VOLUME7_QUESTS) {
+    assert.equal(q.modId, 'perfect_zhetian', `Quest ${q.id} must be Mod-scoped`);
+  }
+  for (const g of VOLUME7_GATHERING_ACTIONS) {
+    assert.equal(g.modId, 'perfect_zhetian', `Gather ${g.id} must be Mod-scoped`);
+  }
+  for (const r of VOLUME7_RECIPES) {
+    assert.equal(r.modId, 'perfect_zhetian', `Recipe ${r.id} must be Mod-scoped`);
+  }
+
+  // 3. Vanilla mode MUST have ZERO Volume 7 maps, monsters, NPCs, quests, or bonuses!
+  const vanilla = createInitialGameState('纯净原版测试者');
+  assert.equal(isModEnabled(vanilla, 'perfect_zhetian'), false);
+  assert.equal(getVisibleMaps(vanilla).some((m) => VOLUME7_MAP_CHAIN.includes(m.id)), false);
+  for (const mapId of VOLUME7_MAP_CHAIN) {
+    assert.equal(getVisibleMonsters(vanilla, mapId).length, 0);
+    assert.equal(getVisibleNpcs(vanilla, mapId).length, 0);
+  }
+  assert.equal(getVisibleQuests(vanilla).some((q) => q.id.startsWith('q_v7_')), false);
+  const vanillaBonus = evaluateBorderWarBonuses(vanilla);
+  assert.equal(vanillaBonus.atkPct, 0);
+  assert.equal(vanillaBonus.defPct, 0);
+
+  // 4. Volumes 1–6 stable IDs preserved unchanged
+  assert.ok(MAPS['stone_village']);
+  assert.ok(MAPS['kunpeng_core_zone']);
+  assert.ok(MAPS['region_huang']);
+  assert.ok(MAPS['prov_fire_state']);
+  assert.ok(MAPS['v5_xiangu_remnants_valley']);
+  assert.ok(MAPS['v6_sky_abyss_rift']);
+  assert.ok(MAPS['v7_imperial_frontline_camp']);
+});
+
+test('Stage 11 Test 74: Volume 7 Entry Prerequisite Enforcement & Initial Frontline Unlock', () => {
+  // 1. Vanilla blocked
+  const vanilla = createInitialGameState('无Mod玩家');
+  assert.equal(checkBorderWarEntry(vanilla).eligible, false);
+  assert.equal(enterBorderWar(vanilla).ok, false);
+
+  // 2. Volume 6 incomplete blocked (missing flag_v7_exotic_war_prelude / Sky Abyss)
+  const vol6Early = prepareVolume6ReadyState('未通第六卷者');
+  const gateEarly = checkBorderWarEntry(vol6Early);
+  assert.equal(gateEarly.eligible, false);
+  assert.ok(
+    gateEarly.checks.filter((c) => !c.met).length >= 2,
+    'Must report missing Sky Abyss and Vol 6 prelude'
+  );
+
+  // 3. Volume 6 complete passes entry & unlocks Frontline Camp + Border Defense Line
+  const ready = prepareVolume7ReadyState('战局开启者');
+  assert.equal(checkBorderWarEntry(ready).eligible, true);
+  const entered = enterBorderWar(ready);
+  assert.equal(entered.ok, true, entered.message);
+  assert.ok(ready.borderWar!.enteredAt);
+  assert.equal(ready.borderWar!.currentChapter, 1);
+  assert.ok(ready.unlockedMaps.includes('v7_imperial_frontline_camp'));
+  assert.ok(ready.unlockedMaps.includes('v7_border_defense_line'));
+  assert.ok(ready.lore.plotFlags.includes('flag_v7_entered'));
+  assert.ok(ready.borderWar!.warLogs.length >= 1);
+});
+
+test('Stage 11 Test 75: Six-Chapter Campaign Progression, Progressive Map Unlocks & One-Time Milestone Duplicate Protection', () => {
+  const state = prepareVolume7ReadyState('六章战史统帅');
+  assert.equal(WAR_CHAPTERS.length, 6);
+  assert.equal(enterBorderWar(state).ok, true);
+
+  // Chapter 1 requires 2 ch1 missions + 1 repaired formation
+  assert.equal(advanceWarChapter(state).ok, false, 'Cannot skip Chapter 1 before meeting goals');
+  assert.equal(executeWarMission(state, 'wm_ch1_recon_front', 'rear_infiltration').ok, true);
+  assert.equal(executeWarMission(state, 'wm_ch1_barrier_check', 'frontal_breakthrough').ok, true);
+  assert.equal(repairWarFormation(state, 'wf_citadel_beacon_array').ok, true);
+  const ch1Done = advanceWarChapter(state);
+  assert.equal(ch1Done.ok, true, ch1Done.message);
+  assert.equal(state.borderWar!.currentChapter, 2);
+  assert.ok(state.borderWar!.completedChapters.includes(1));
+  assert.ok(state.borderWar!.claimedMilestoneIds.includes('v7_chapter_2_start'));
+  assert.ok(state.unlockedMaps.includes('v7_barrier_breach_zone'));
+  assert.ok(state.unlockedMaps.includes('v7_supply_convoy_corridor'));
+  assert.ok(state.unlockedMaps.includes('v7_deep_ancient_battlefield'));
+
+  // Chapter 2 requires escort + purge + rescue + 2 formations
+  assert.equal(executeWarMission(state, 'wm_ch2_escort_convoy', 'frontal_breakthrough').ok, true);
+  assert.equal(executeWarMission(state, 'wm_ch2_purge_raiders', 'frontal_breakthrough').ok, true);
+  assert.equal(executeWarMission(state, 'wm_ch2_rescue_garrison', 'ancient_formation').ok, true);
+  assert.equal(repairWarFormation(state, 'wf_iron_bastion_wall').ok, true);
+  const ch2Done = advanceWarChapter(state);
+  assert.equal(ch2Done.ok, true, ch2Done.message);
+  assert.equal(state.borderWar!.currentChapter, 3);
+  assert.ok(state.unlockedMaps.includes('v7_exotic_forward_front'));
+
+  // Chapter 3 requires hold bastion + breakthrough + 1 crisis choice + 3 formations
+  assert.equal(executeWarMission(state, 'wm_ch3_hold_bastion', 'frontal_breakthrough').ok, true);
+  assert.equal(executeWarMission(state, 'wm_ch3_breakthrough_exotic_camp', 'rear_infiltration').ok, true);
+  assert.equal(respondToWarCrisis(state, 'crisis_east_convoy_ambush', 'save_convoy').ok, true);
+  assert.equal(repairWarFormation(state, 'wf_barrier_seal_pillar').ok, true);
+  const ch3Done = advanceWarChapter(state);
+  assert.equal(ch3Done.ok, true, ch3Done.message);
+  assert.equal(state.borderWar!.currentChapter, 4);
+  assert.ok(state.unlockedMaps.includes('v7_sin_province_crisis_front'));
+
+  // Chapter 4 requires Sin Province 4 events + evacuation mission
+  for (let i = 0; i < SIN_PROVINCE_EVENTS.length; i += 1) {
+    assert.equal(advanceSinProvinceEvent(state).ok, true);
+  }
+  assert.equal(executeWarMission(state, 'wm_ch4_sin_province_evac', 'ancient_formation').ok, true);
+  const ch4Done = advanceWarChapter(state);
+  assert.equal(ch4Done.ok, true, ch4Done.message);
+  assert.equal(state.borderWar!.currentChapter, 5);
+
+  // Chapter 5 requires Anlan & Yutuo true identity confirms + both imprint trials
+  assert.equal(confirmImmortalKingTrueIdentity(state, 'anlan').ok, true);
+  assert.equal(confirmImmortalKingTrueIdentity(state, 'yutuo').ok, true);
+  assert.equal(runImmortalKingImprintTrial(state, 'anlan_war_imprint', 'pressure_survival').ok, true);
+  assert.equal(runImmortalKingImprintTrial(state, 'yutuo_war_imprint', 'array_resistance').ok, true);
+  const ch5Done = advanceWarChapter(state);
+  assert.equal(ch5Done.ok, true, ch5Done.message);
+  assert.equal(state.borderWar!.currentChapter, 6);
+  assert.ok(state.unlockedMaps.includes('v7_post_war_relic_expanse'));
+
+  // Chapter 6 requires post-war relic survey + 4 formations
+  assert.equal(executeWarMission(state, 'wm_ch6_post_war_relic_survey', 'npc_alliance').ok, true);
+  assert.equal(repairWarFormation(state, 'wf_convoy_ward_chain').ok, true);
+  const ch6Done = advanceWarChapter(state);
+  assert.equal(ch6Done.ok, true, ch6Done.message);
+  assert.equal(state.borderWar!.completedChapters.length, 6);
+  assert.equal(state.borderWar!.volume8PreludeUnlocked, true);
+  assert.ok(state.lore.plotFlags.includes('flag_v8_sea_of_realms_prelude'));
+  assert.ok(state.borderWar!.claimedMilestoneIds.includes('v7_chapter_6_finale'));
+
+  // Duplicate milestone claim MUST NOT award extra merit or duplicate entries
+  const meritAfterCh6 = state.borderWar!.resources.warMerit;
+  const milestonesBefore = state.borderWar!.claimedMilestoneIds.length;
+  advanceWarChapter(state);
+  assert.equal(state.borderWar!.resources.warMerit, meritAfterCh6);
+  assert.equal(state.borderWar!.claimedMilestoneIds.length, milestonesBefore);
+});
+
+test('Stage 11 Test 76: Eight Distinct Battlefield Maps, Safe Command Camp, 10 Original NPCs & Moderate Gather/Craft ReqLevels', () => {
+  const v5Set = new Set(VOLUME5_ALL_MAP_CHAIN);
+  const v6Set = new Set(VOLUME6_MAP_CHAIN);
+  assert.equal(VOLUME7_MAP_CHAIN.length, 8);
+  for (const mapId of VOLUME7_MAP_CHAIN) {
+    assert.equal(v5Set.has(mapId), false, `V7 map ${mapId} must not reuse V5 ID`);
+    assert.equal(v6Set.has(mapId), false, `V7 map ${mapId} must not reuse V6 ID`);
+    assert.equal(VOLUME7_MAPS[mapId].regionGroup, 'border_war');
+    assert.ok((VOLUME7_MAPS[mapId].subAreas?.length ?? 0) >= 3, `Map ${mapId} must have rich subAreas`);
+  }
+
+  // Safe command camp
+  const camp = VOLUME7_MAPS['v7_imperial_frontline_camp'];
+  assert.equal(camp.type, 'safe');
+  assert.equal(camp.zoneType, 'safe');
+
+  // 10 Original NPCs all tagged [游戏原创扩展]
+  const v7Npcs = Object.values(VOLUME7_NPCS);
+  assert.equal(v7Npcs.length, 10);
+  for (const npc of v7Npcs) {
+    assert.ok(
+      npc.name.includes('[游戏原创扩展]') || npc.role.includes('[游戏原创扩展]'),
+      `V7 NPC ${npc.id} must be tagged [游戏原创扩展]`
+    );
+  }
+
+  // Moderate gathering & crafting thresholds (no high-level softlock wall!)
+  assert.equal(VOLUME7_GATHERING_ACTIONS.length, 6);
+  for (const g of VOLUME7_GATHERING_ACTIONS) {
+    assert.ok(g.reqLevel <= 60, `V7 gather ${g.id} reqLevel ${g.reqLevel} must stay reasonable`);
+  }
+  assert.equal(VOLUME7_RECIPES.length, 6);
+  for (const r of VOLUME7_RECIPES) {
+    assert.ok(r.reqLevel <= 55, `V7 recipe ${r.id} reqLevel ${r.reqLevel} must stay reasonable`);
+  }
+});
+
+test('Stage 11 Test 77: Dynamic Six-State Battlefield Status Reacting to Live Pressure, Morale, Formations & Campaign Progress', () => {
+  const state = prepareVolume7ReadyState('动态战局推演者');
+  enterBorderWar(state);
+  const bw = state.borderWar!;
+
+  // 1. critical: very high pressure OR low morale OR severely damaged formations
+  bw.enemyPressure = 86;
+  bw.morale = 40;
+  bw.formationIntegrity = 50;
+  assert.equal(computeBattlefieldStatus(bw), 'critical');
+
+  // 2. fierce: high pressure (65..81)
+  bw.enemyPressure = 72;
+  bw.morale = 60;
+  bw.formationIntegrity = 65;
+  assert.equal(computeBattlefieldStatus(bw), 'fierce');
+
+  // 3. skirmish: medium pressure (48..64)
+  bw.enemyPressure = 54;
+  bw.morale = 64;
+  bw.formationIntegrity = 65;
+  assert.equal(computeBattlefieldStatus(bw), 'skirmish');
+
+  // 4. alert: moderate pressure (30..47)
+  bw.enemyPressure = 36;
+  bw.morale = 65;
+  bw.formationIntegrity = 65;
+  assert.equal(computeBattlefieldStatus(bw), 'alert');
+
+  // 5. calm: low pressure (< 30) before Ch6 completion
+  bw.enemyPressure = 20;
+  bw.morale = 78;
+  bw.formationIntegrity = 80;
+  bw.completedChapters = [1, 2];
+  assert.equal(computeBattlefieldStatus(bw), 'calm');
+
+  // 6. stabilized: Ch6 completed + low pressure + high morale + strong formations
+  bw.currentChapter = 6;
+  bw.completedChapters = [1, 2, 3, 4, 5, 6];
+  bw.enemyPressure = 18;
+  bw.morale = 85;
+  bw.formationIntegrity = 85;
+  assert.equal(computeBattlefieldStatus(bw), 'stabilized');
+
+  // All 6 statuses have UI metadata
+  for (const st of ['calm', 'alert', 'skirmish', 'fierce', 'critical', 'stabilized'] as const) {
+    assert.ok(WAR_STATUS_META[st].label.length > 0);
+  }
+});
+
+test('Stage 11 Test 78: Bounded Morale System (15..100), Combat Modifiers & All 3 Zero-Softlock Recovery Actions', () => {
+  const state = prepareVolume7ReadyState('军心整肃官');
+  enterBorderWar(state);
+  const bw = state.borderWar!;
+
+  // Morale floor clamping (NEVER drops below MIN_WAR_MORALE = 15, NEVER softlocks!)
+  adjustWarMorale(bw, -999);
+  assert.equal(bw.morale, MIN_WAR_MORALE);
+  const lowMod = getMoraleModifiers(bw.morale);
+  assert.ok(
+    lowMod.npcPerformanceMult < 1.0 && lowMod.npcPerformanceMult >= 0.85,
+    'Low morale debuff must stay bounded'
+  );
+  assert.ok(lowMod.difficultyFactor > 1.0 && lowMod.difficultyFactor <= 1.15);
+
+  // Morale ceiling clamping (<= 100)
+  adjustWarMorale(bw, 999);
+  assert.equal(bw.morale, 100);
+  const highMod = getMoraleModifiers(bw.morale);
+  assert.ok(highMod.npcPerformanceMult > 1.05 && highMod.rewardMult > 1.05);
+
+  // Drop morale & supplies to verify ALL 3 recovery actions restore smoothly
+  bw.morale = 25;
+  bw.enemyPressure = 70;
+  bw.resources.warSupplies = 40;
+
+  const r1 = performWarRecoveryAction(state, 'rally_garrison');
+  assert.equal(r1.ok, true, r1.message);
+  assert.ok(bw.morale > 25, 'Rally garrison must boost morale');
+
+  const r2 = performWarRecoveryAction(state, 'emergency_supplies');
+  assert.equal(r2.ok, true, r2.message);
+  assert.ok(bw.resources.warSupplies >= 40, 'Emergency supplies must replenish war supplies');
+
+  const r3 = performWarRecoveryAction(state, 'field_triage');
+  assert.equal(r3.ok, true, r3.message);
+  assert.ok(bw.garrisonStrength > 4200, 'Field triage must replenish garrison strength');
+});
+
+test('Stage 11 Test 79: Six Independent War Resources & Merit/Contribution Exchange Shop (Zero Immortal King Artifacts)', () => {
+  const state = prepareVolume7ReadyState('军功兑换官');
+  enterBorderWar(state);
+  const bw = state.borderWar!;
+
+  // All 6 independent war resources present
+  for (const key of [
+    'warSupplies',
+    'formationMaterials',
+    'specialSigils',
+    'warIntel',
+    'garrisonContribution',
+    'warMerit',
+  ] as const) {
+    assert.equal(typeof bw.resources[key], 'number');
+  }
+
+  // Strictly ZERO Immortal King Artifacts in War Shop
+  assert.equal(WAR_EXCHANGE_SHOP.length, 10);
+  for (const s of WAR_EXCHANGE_SHOP) {
+    assert.equal(s.isImmortalKingArtifact, false, `Shop item ${s.id} must NOT be Immortal King artifact`);
+    assert.equal(s.name.includes('安澜之矛'), false);
+    assert.equal(s.name.includes('不朽盾'), false);
+    assert.equal(s.name.includes('炼仙壶'), false);
+  }
+
+  // Grant enough merit & contribution and buy resource, material, technique, and title
+  bw.resources.warMerit = 2000;
+  bw.resources.garrisonContribution = 2000;
+
+  const supBefore = bw.resources.warSupplies;
+  assert.equal(purchaseWarExchangeItem(state, 'wshop_war_supplies').ok, true);
+  assert.ok(bw.resources.warSupplies > supBefore);
+
+  const techRes = purchaseWarExchangeItem(state, 'wshop_tech_fire_sword');
+  assert.equal(techRes.ok, true, techRes.message);
+  assert.ok(state.techniques['tech_v7_border_fire_sword']);
+  // Max purchase limit enforced (1)
+  assert.equal(purchaseWarExchangeItem(state, 'wshop_tech_fire_sword').ok, false);
+
+  const titleRes = purchaseWarExchangeItem(state, 'wshop_title_beacon');
+  assert.equal(titleRes.ok, true, titleRes.message);
+  assert.ok(state.combatBuild?.unlockedTitles.includes('边荒烽火见证者'));
+});
+
+test('Stage 11 Test 80: Escort Supply Convoy Mission & War Logistics Accounting', () => {
+  const state = prepareVolume7ReadyState('护粮先锋');
+  enterBorderWar(state);
+  // Advance to Chapter 2
+  executeWarMission(state, 'wm_ch1_recon_front', 'rear_infiltration');
+  executeWarMission(state, 'wm_ch1_barrier_check', 'frontal_breakthrough');
+  repairWarFormation(state, 'wf_citadel_beacon_array');
+  advanceWarChapter(state);
+
+  const suppliesBefore = state.borderWar!.resources.warSupplies;
+  const convoysBefore = state.borderWar!.convoysDelivered;
+  const res = executeWarMission(state, 'wm_ch2_escort_convoy', 'ancient_formation');
+  assert.equal(res.ok, true, res.message);
+  assert.equal(res.won, true);
+  assert.equal(state.borderWar!.convoysDelivered, convoysBefore + 1);
+  assert.ok(state.borderWar!.resources.warSupplies > suppliesBefore, 'Escort convoy must net positive warSupplies');
+});
+
+test('Stage 11 Test 81: All Five Frontline Defensive Formations Repair, Integrity Rise & Pressure Relief', () => {
+  const state = prepareVolume7ReadyState('边荒阵道大师');
+  enterBorderWar(state);
+  state.borderWar!.resources.formationMaterials = 200;
+  state.borderWar!.resources.specialSigils = 50;
+  state.borderWar!.enemyPressure = 75;
+  assert.equal(WAR_FRONT_FORMATIONS.length, 5);
+
+  const initIntegrity = state.borderWar!.formationIntegrity;
+  const initPressure = state.borderWar!.enemyPressure;
+  for (const form of WAR_FRONT_FORMATIONS) {
+    const res = repairWarFormation(state, form.id);
+    assert.equal(res.ok, true, `Formation ${form.id} repair failed: ${res.message}`);
+    // Duplicate repair safely blocked
+    assert.equal(repairWarFormation(state, form.id).ok, false);
+  }
+  assert.equal(state.borderWar!.repairedFormations.length, 5);
+  assert.ok(state.borderWar!.formationIntegrity > initIntegrity);
+  assert.ok(state.borderWar!.enemyPressure < initPressure);
+  assert.ok(evaluateBorderWarBonuses(state).defPct > 0);
+});
+
+test('Stage 11 Test 82: Multi-Wave Defense, NPC Rescue & Complete 8-Category War Mission Matrix', () => {
+  const state = prepareVolume7ReadyState('八类战务统管');
+  enterBorderWar(state);
+
+  // Verify ALL 8 required categories exist in WAR_MISSIONS
+  const categories = new Set(WAR_MISSIONS.map((m) => m.category));
+  for (const reqCat of [
+    'recon',
+    'escort_supply',
+    'formation_repair',
+    'enemy_purge',
+    'rescue_wounded',
+    'hold_line',
+    'breakthrough',
+    'post_war_survey',
+  ] as const) {
+    assert.ok(categories.has(reqCat), `Missing war mission category: ${reqCat}`);
+  }
+
+  // Unlock up to Chapter 3 and verify rescue + multi-wave defense counters
+  executeWarMission(state, 'wm_ch1_recon_front', 'rear_infiltration');
+  executeWarMission(state, 'wm_ch1_barrier_check', 'frontal_breakthrough');
+  repairWarFormation(state, 'wf_citadel_beacon_array');
+  advanceWarChapter(state);
+
+  const rescueRes = executeWarMission(state, 'wm_ch2_rescue_garrison', 'frontal_breakthrough');
+  assert.equal(rescueRes.ok, true);
+  assert.ok(state.borderWar!.rescuedNpcCount >= 4, 'Rescue mission must increment rescuedNpcCount');
+
+  executeWarMission(state, 'wm_ch2_escort_convoy', 'frontal_breakthrough');
+  executeWarMission(state, 'wm_ch2_purge_raiders', 'frontal_breakthrough');
+  repairWarFormation(state, 'wf_iron_bastion_wall');
+  advanceWarChapter(state);
+
+  const defenseRes = executeWarMission(state, 'wm_ch3_hold_bastion', 'frontal_breakthrough');
+  assert.equal(defenseRes.ok, true);
+  assert.ok(state.borderWar!.defenseWavesCleared >= 3, 'Multi-wave defense must increment defenseWavesCleared (3 waves)');
+});
+
+test('Stage 11 Test 83: Safe Failure Recovery on Underpowered War Mission (Retreats to Safe Camp, Preserves >=60% HP, Refunds Half Supplies & Protects Mainline Items)', () => {
+  const state = prepareVolume7ReadyState('战败防卡关测试者');
+  enterBorderWar(state);
+  // Deliberately weaken realm, gear & attributes well below 85M mission requirement
+  state.realmIndex = 10;
+  state.equipment = {};
+  state.baseAttributes = {
+    strength: 200,
+    constitution: 200,
+    agility: 200,
+    boneRoot: 200,
+    comprehension: 200,
+  };
+  state.currentMapId = 'v7_border_defense_line';
+  // Give a unique mainline item that MUST NOT be deleted on defeat
+  addItemToInventory(state, 'item_v7_formation_repair_seal', 1);
+  const sealsBefore = getItemCount(state, 'item_v7_formation_repair_seal');
+  const suppliesBefore = state.borderWar!.resources.warSupplies;
+
+  const res = executeWarMission(state, 'wm_ch1_barrier_check', 'frontal_breakthrough');
+  assert.equal(res.ok, true);
+  assert.equal(res.won, false, 'Severely underpowered character must lose safely');
+  assert.equal(state.currentMapId, 'v7_imperial_frontline_camp', 'Must safely retreat to Frontline Camp');
+  const derived = computeDerivedStats(state);
+  assert.ok(state.currentHp >= derived.maxHp * 0.59, 'Must preserve >= 60% HP on safe retreat');
+  assert.equal(getItemCount(state, 'item_v7_formation_repair_seal'), sealsBefore, 'Must NEVER deduct unique items');
+  assert.ok(
+    state.borderWar!.resources.warSupplies > suppliesBefore - 20,
+    'Must refund half of tactical supply cost on defeat'
+  );
+  assert.ok(state.borderWar!.morale >= MIN_WAR_MORALE, 'Morale must remain above non-softlock floor');
+});
+
+test('Stage 11 Test 84: All 5 Combat Styles Clearing All 4 Tactical Approaches (A/B/C/D) & Chapter 3 Non-Forced Concurrent Crisis Choice', () => {
+  const styles: ('sword' | 'blade' | 'body' | 'agility' | 'five_elements')[] = [
+    'sword',
+    'blade',
+    'body',
+    'agility',
+    'five_elements',
+  ];
+  const approaches: (
+    | 'frontal_breakthrough'
+    | 'rear_infiltration'
+    | 'ancient_formation'
+    | 'npc_alliance'
+  )[] = ['frontal_breakthrough', 'rear_infiltration', 'ancient_formation', 'npc_alliance'];
+
+  for (const style of styles) {
+    const state = prepareVolume7ReadyState(`流派_${style}`);
+    enterBorderWar(state);
+    setActiveCombatStyle(state, style);
+    for (const approach of approaches) {
+      state.borderWar!.resources.warSupplies = 200;
+      const res = executeWarMission(state, 'wm_ch1_recon_front', approach);
+      assert.equal(res.ok, true, `Style ${style} Approach ${approach} failed: ${res.message}`);
+      assert.equal(res.won, true, `Style ${style} Approach ${approach} should win with V7 power`);
+    }
+  }
+
+  // Chapter 3 concurrent crisis events: choosing 1 crisis suffices to advance Ch3 (NOT forced to do all 3 simultaneously!)
+  const crisisState = prepareVolume7ReadyState('并发危机抉择者');
+  enterBorderWar(crisisState);
+  executeWarMission(crisisState, 'wm_ch1_recon_front', 'frontal_breakthrough');
+  executeWarMission(crisisState, 'wm_ch1_barrier_check', 'frontal_breakthrough');
+  repairWarFormation(crisisState, 'wf_citadel_beacon_array');
+  advanceWarChapter(crisisState);
+  executeWarMission(crisisState, 'wm_ch2_escort_convoy', 'frontal_breakthrough');
+  executeWarMission(crisisState, 'wm_ch2_purge_raiders', 'frontal_breakthrough');
+  executeWarMission(crisisState, 'wm_ch2_rescue_garrison', 'frontal_breakthrough');
+  repairWarFormation(crisisState, 'wf_iron_bastion_wall');
+  advanceWarChapter(crisisState);
+
+  assert.equal(WAR_CRISIS_EVENTS.length, 3);
+  const chosen = respondToWarCrisis(crisisState, 'crisis_barrier_rift_surge', 'reinforce_seal');
+  assert.equal(chosen.ok, true, chosen.message);
+  // Duplicate response to same crisis blocked
+  assert.equal(respondToWarCrisis(crisisState, 'crisis_barrier_rift_surge', 'evacuate_outpost').ok, false);
+  // Even with only 1 of 3 crises chosen, Ch3 can complete cleanly once combat/formation goals are met
+  executeWarMission(crisisState, 'wm_ch3_hold_bastion', 'frontal_breakthrough');
+  executeWarMission(crisisState, 'wm_ch3_breakthrough_exotic_camp', 'rear_infiltration');
+  repairWarFormation(crisisState, 'wf_barrier_seal_pillar');
+  assert.equal(advanceWarChapter(crisisState).ok, true, 'Choosing 1 crisis must suffice without forcing all 3');
+});
+
+test('Stage 11 Test 85: Anlan & Yutuo Formal Volume 7 True Identity Reveal & Strict Non-Challengeable/Non-Combat Guard', () => {
+  // 1. Static true sovereign contract
+  for (const key of ['anlan', 'yutuo'] as const) {
+    const prof = IMMORTAL_KING_TRUE_PROFILES[key];
+    assert.equal(prof.trueCharacterId, key === 'anlan' ? 'char_anlan' : 'char_yutuo');
+    assert.equal(prof.challengeable, false);
+    assert.equal(prof.attackable, false);
+    assert.equal(prof.farmable, false);
+    assert.equal(prof.showCombatPanel, false);
+  }
+
+  // 2. ZERO Anlan or Yutuo monsters in VOLUME7_MONSTERS
+  for (const mob of Object.values(VOLUME7_MONSTERS)) {
+    assert.equal(mob.id.includes('anlan') || mob.id.includes('yutuo'), false);
+    assert.equal(mob.name.includes('安澜') || mob.name.includes('俞陀'), false);
+  }
+
+  // 3. Formal Volume 7 true identity confirm triggers Tier-6 supreme AuraPressureEncounter
+  const state = prepareVolume7ReadyState('王影见证者');
+  enterBorderWar(state);
+  const anlanRes = confirmImmortalKingTrueIdentity(state, 'anlan');
+  assert.equal(anlanRes.ok, true, anlanRes.message);
+  assert.equal(state.borderWar!.anlanTrueIdentityConfirmed, true);
+  assert.ok(anlanRes.pressureEncounter);
+  assert.equal(anlanRes.pressureEncounter!.targetTier, 6);
+  assert.equal(anlanRes.pressureEncounter!.characterId, 'char_anlan');
+  assert.ok((state.lore.characterStages['char_anlan'] ?? 0) >= 3);
+
+  const yutuoRes = confirmImmortalKingTrueIdentity(state, 'yutuo');
+  assert.equal(yutuoRes.ok, true, yutuoRes.message);
+  assert.equal(state.borderWar!.yutuoTrueIdentityConfirmed, true);
+  assert.ok(yutuoRes.pressureEncounter);
+  assert.equal(yutuoRes.pressureEncounter!.targetTier, 6);
+  assert.equal(yutuoRes.pressureEncounter!.characterId, 'char_yutuo');
+  assert.ok((state.lore.characterStages['char_yutuo'] ?? 0) >= 3);
+});
+
+test('Stage 11 Test 86: Independent Historical War Imprint Trials (Strictly Separated IDs, All 6 Survival/Retreat/Defense Modes, Zero King Artifacts)', () => {
+  // 1. Strict separation from true sovereign IDs
+  const anlanImp = IMMORTAL_KING_WAR_IMPRINT_TRIALS.anlan_war_imprint;
+  const yutuoImp = IMMORTAL_KING_WAR_IMPRINT_TRIALS.yutuo_war_imprint;
+  assert.notEqual(anlanImp.imprintId, IMMORTAL_KING_TRUE_PROFILES.anlan.trueCharacterId);
+  assert.notEqual(yutuoImp.imprintId, IMMORTAL_KING_TRUE_PROFILES.yutuo.trueCharacterId);
+  for (const imp of [anlanImp, yutuoImp]) {
+    assert.equal(imp.isIncompleteHistoricalProjection, true);
+    assert.equal(imp.isTrueSovereign, false);
+    assert.equal(imp.dropsCompleteKingArtifact, false);
+  }
+
+  // 2. All 6 required non-kill modes playable & passable
+  const state = prepareVolume7ReadyState('投影演练者');
+  enterBorderWar(state);
+  const anlanModes = ['pressure_survival', 'staged_retreat', 'hold_frontline'] as const;
+  const yutuoModes = ['array_resistance', 'timed_defense', 'protect_npcs'] as const;
+
+  for (const mode of anlanModes) {
+    const r = runImmortalKingImprintTrial(state, 'anlan_war_imprint', mode);
+    assert.equal(r.ok, true, r.message);
+    assert.equal(r.survived, true, `Anlan imprint mode ${mode} must survive`);
+  }
+  for (const mode of yutuoModes) {
+    const r = runImmortalKingImprintTrial(state, 'yutuo_war_imprint', mode);
+    assert.equal(r.ok, true, r.message);
+    assert.equal(r.survived, true, `Yutuo imprint mode ${mode} must survive`);
+  }
+  assert.equal(state.borderWar!.imprintModesCleared['anlan_war_imprint'].length, 3);
+  assert.equal(state.borderWar!.imprintModesCleared['yutuo_war_imprint'].length, 3);
+
+  // 3. Underpowered character safely retreats from imprint trial without death/item loss
+  const weak = prepareVolume7ReadyState('低战力撤退者');
+  enterBorderWar(weak);
+  weak.realmIndex = 10;
+  weak.equipment = {};
+  weak.baseAttributes = { strength: 200, constitution: 200, agility: 200, boneRoot: 200, comprehension: 200 };
+  const weakRes = runImmortalKingImprintTrial(weak, 'anlan_war_imprint', 'pressure_survival');
+  assert.equal(weakRes.ok, true);
+  assert.equal(weakRes.survived, false);
+  assert.equal(weak.currentMapId, 'v7_imperial_frontline_camp');
+  assert.ok(weak.currentHp >= computeDerivedStats(weak).maxHp * 0.54);
+});
+
+test('Stage 11 Test 87: Chapter 4 Sin Province & Huo Linger Historical Chain, Canon Protection & All 5 Legend Arcs (Shi Hao / Huo Linger / Cao Yusheng / Meng Tianzheng / Original Squad)', () => {
+  // 1. Canon protection notes on every Sin Province event
+  assert.equal(SIN_PROVINCE_EVENTS.length, 4);
+  for (const evt of SIN_PROVINCE_EVENTS) {
+    assert.ok(evt.canonBoundaryNote.length > 0, `Sin Province event ${evt.id} must document canon boundary`);
+  }
+
+  // 2. Story tags cover canon_confirmed, game_supplement, and original_extension
+  const allStoryTags = new Set([
+    ...WAR_LEGEND_ARCS.map((a) => a.storyTag),
+    ...WAR_CRISIS_EVENTS.map((c) => c.storyTag),
+    ...SIN_PROVINCE_EVENTS.map((e) => e.storyTag),
+  ]);
+  assert.ok(allStoryTags.has('canon_confirmed'));
+  assert.ok(allStoryTags.has('game_supplement'));
+  assert.ok(allStoryTags.has('original_extension'));
+
+  // 3. Advance all 4 Sin Province events + all 5 Legend Arcs (3 stages each)
+  const state = prepareVolume7ReadyState('罪州史录见证者');
+  enterBorderWar(state);
+  for (let i = 0; i < 4; i += 1) {
+    const r = advanceSinProvinceEvent(state);
+    assert.equal(r.ok, true, r.message);
+    assert.equal(r.preservesCanonDestiny, true);
+    assert.equal(r.replacesShiHao, false);
+  }
+  assert.equal(state.borderWar!.sinProvinceStep, 4);
+  assert.ok(state.borderWar!.huoLingerClueStage >= 3);
+  // Calling past step 4 stays idempotently capped at step 4 without granting duplicate merit!
+  const meritAtStep4 = state.borderWar!.resources.warMerit;
+  const repeatRes = advanceSinProvinceEvent(state);
+  assert.equal(repeatRes.step, 4);
+  assert.equal(state.borderWar!.sinProvinceStep, 4);
+  assert.equal(state.borderWar!.resources.warMerit, meritAtStep4);
+
+  assert.equal(WAR_LEGEND_ARCS.length, 5);
+  for (const arc of WAR_LEGEND_ARCS) {
+    for (let stg = 1; stg <= arc.stages.length; stg += 1) {
+      const r = advanceWarLegendArc(state, arc.id);
+      assert.equal(r.ok, true, `Arc ${arc.id} stage ${stg} failed: ${r.message}`);
+    }
+    assert.equal(state.borderWar!.legendArcStages[arc.id], arc.stages.length);
+  }
+  // Cao Yusheng Duan De foreshadowing recorded without spoiling full Zhetian reveal
+  assert.ok(state.borderWar!.caoYushengClueStage >= 3);
+  assert.ok(state.lore.plotFlags.includes('flag_v7_cao_clue_3'));
+  assert.ok(state.lore.plotFlags.includes('flag_v7_huolinger_clue_3'));
+  // Original legend characters explicitly tagged
+  assert.equal(VOLUME7_LEGEND_CHARACTERS.length, 3);
+  for (const lc of VOLUME7_LEGEND_CHARACTERS) {
+    assert.ok(lc.trueName.includes('[游戏原创扩展]'));
+  }
+});
+
+test('Stage 11 Test 88: War Merit Anti-Exploit Diminishing Returns & All 4 Volume 7 Fair 3-Tier-Hint Puzzles', () => {
+  const state = prepareVolume7ReadyState('防刷与解谜测试者');
+  enterBorderWar(state);
+  const bw = state.borderWar!;
+
+  // 1. Anti-exploit diminishing returns on repeatable merit grants within 10-min cycle
+  const gains: number[] = [];
+  const factors: number[] = [];
+  for (let i = 0; i < 16; i += 1) {
+    const res = grantWarMeritAndContribution(bw, 100, 100, 'repeatable');
+    gains.push(res.meritGained);
+    factors.push(res.diminishingFactor);
+  }
+  assert.equal(factors[0], 1.0, 'First clear has full 1.0 diminishing factor');
+  assert.ok(factors[15] <= 0.25, `Repeated clear #16 factor (${factors[15]}) must diminish sharply`);
+  assert.ok(gains[15] < gains[0], `Repeated clear #16 (${gains[15]}) must diminish below #1 (${gains[0]})`);
+  assert.ok(gains[15] >= 15, 'Diminishing returns must still allow bounded non-zero progress');
+
+  // One-time milestone reward bypasses diminishing returns (factor === 1.0)
+  const msGrant = grantWarMeritAndContribution(bw, 200, 200, 'milestone');
+  assert.equal(msGrant.diminishingFactor, 1.0);
+  assert.ok(msGrant.meritGained >= 200);
+
+  // 2. All 4 Volume 7 Fair Puzzles have 3 hints and solve cleanly
+  const v7Puzzles = Object.values(VOLUME7_PUZZLES);
+  assert.equal(v7Puzzles.length, 4);
+  for (const puz of v7Puzzles) {
+    assert.equal(puz.hints.length, 3);
+    assert.ok(puz.hints.every((h) => h.length > 0));
+    const hintRes = revealPuzzleHint(state, puz.id, 1);
+    assert.equal(hintRes.ok, true);
+    for (const stg of puz.stages) {
+      const sub = submitPuzzleAttempt(state, puz.id, stg.solution);
+      assert.equal(sub.ok, true, `Puzzle ${puz.id} stage failed: ${sub.message}`);
+    }
+    assert.equal(state.exploration!.puzzles[puz.id].solved, true);
+  }
+});
+
+test('Stage 11 Test 89: Volume 7 Balance, Supply, Graph, Pity & All 10 Developer Diagnostics Audits (7.1–7.10)', () => {
+  const state = prepareVolume7ReadyState('全链路审计官');
+  enterBorderWar(state);
+
+  // 1. Combat power curve audit: 0 cliffs across ALL monsters & all 21 V7 monsters OK
+  const powerRows = auditCombatPowerCurve(state);
+  const cliffs = powerRows.filter((r) => r.status === 'cliff');
+  assert.equal(cliffs.length, 0, `Detected power cliffs: ${JSON.stringify(cliffs)}`);
+  const v7Rows = powerRows.filter((r) => VOLUME7_MAP_CHAIN.includes(r.mapId));
+  assert.equal(v7Rows.length, 21);
+  for (const r of v7Rows) {
+    assert.equal(r.status, 'ok', `V7 monster ${r.monsterId} power curve status=${r.status}`);
+  }
+  const v6MaxPower = Math.max(
+    ...powerRows.filter((r) => VOLUME6_MAP_CHAIN.includes(r.mapId)).map((r) => r.estimatedPower)
+  );
+  const v7MinPower = Math.min(...v7Rows.map((r) => r.estimatedPower));
+  assert.ok(v7MinPower <= v6MaxPower * 2.5, 'Smooth power transition from Vol 6 to Vol 7');
+
+  // 2. Material supply chain audit: 0 unreachable materials & all 6 core V7 war materials >= 2 sources
+  const supplyAudit = auditMaterialSupplyChain(state);
+  const unreachable = supplyAudit.filter((s) => s.status === 'unreachable_error');
+  assert.equal(unreachable.length, 0, `Unreachable materials: ${JSON.stringify(unreachable)}`);
+  const coreV7Materials = [
+    'mat_v7_war_ration_pack',
+    'mat_v7_frontline_array_core',
+    'mat_v7_blood_oath_sigil',
+    'mat_v7_exotic_cipher_scroll',
+    'mat_v7_barrier_mending_jade',
+    'mat_v7_war_relic_shard',
+  ];
+  for (const matId of coreV7Materials) {
+    const row = supplyAudit.find((s) => s.itemId === matId);
+    assert.ok(row, `Core V7 material ${matId} must appear in supply audit`);
+    assert.ok(row!.sources.length >= 2, `Core V7 material ${matId} must have >= 2 sources`);
+  }
+
+  // 3. Exploration dependency graph audit: 0 cycles
+  const graphAudit = auditExplorationGraph(state);
+  assert.equal(graphAudit.hasCycles, false);
+  assert.equal(graphAudit.unreachableMainNodes.length, 0);
+
+  // 4. Existing 4/6/8 Drop Pity deterministically protects Volume 7 elite monsters!
+  const v7Elite = MONSTERS['elite_v7_dl_ram_captain'];
+  assert.ok(v7Elite);
+  const drop = v7Elite.drops[0]; // mat_v7_frontline_array_core (0.92)
+  let gotPity = false;
+  for (let i = 0; i < 8; i += 1) {
+    const roll = rollDropWithPity(state, v7Elite, drop, 1, () => 0.999999);
+    if (roll.dropped && roll.pityTriggered) {
+      gotPity = true;
+      break;
+    }
+  }
+  assert.equal(gotPity, true, 'Elite pity must guarantee Volume 7 material drop even with worst RNG');
+
+  // 5. All 10 Developer Diagnostics Audits (7.1–7.10) pass!
+  const diag = runVolume7WarDiagnostics(state);
+  assert.equal(diag.length, 10);
+  for (const chk of diag) {
+    assert.equal(chk.status, 'pass', `Diagnostic ${chk.code} (${chk.label}) failed: ${chk.detail}`);
+  }
+});
+
+test('Stage 11 Test 90: Growth System Invariants (458 Strictly Passive Talents, Kunpeng Stage 5 Sealed, Lv.999 Gathering Cap) & 10/10 Completion Checklist', () => {
+  // 1. 458 talents remain strictly passive permanent stat bonuses (0 in combat skill bar/cooldowns)
+  const talentAudit = auditTalentsIntegrity();
+  assert.equal(talentAudit.totalTalents, 458);
+  assert.equal(talentAudit.ok, true);
+  for (const t of Object.values(TALENTS)) {
+    assert.equal((t as unknown as Record<string, unknown>).cooldownSec, undefined);
+    assert.equal((t as unknown as Record<string, unknown>).activeSkillId, undefined);
+  }
+  // Confirm zero talents appear in combat skill rules
+  const state = prepareVolume7ReadyState('成长约束核验者');
+  enterBorderWar(state);
+  const talentIds = new Set(Object.keys(TALENTS));
+  for (const rule of state.combatBuild?.strategy.skillOrder ?? []) {
+    assert.equal(talentIds.has(rule.techniqueId), false, 'Passive talents must NEVER enter combat skill bar');
+  }
+
+  // 2. Gathering skill cap stays Lv.999
+  assert.equal(MAX_GATHERING_SKILL_LEVEL, 999);
+
+  // 3. Kunpeng Stages 1–4 intact, Stage 5 sealed, other 9 Ten Fiends locked
+  if (state.tenFiends) {
+    state.tenFiends.qualified = true;
+    state.tenFiends.entries.kunpeng.stage = 4;
+    const stage5Try = advanceKunpengStage(state);
+    assert.equal(stage5Try.ok, false, 'Kunpeng Stage 5 must stay sealed in Volume 7');
+    assert.equal(state.tenFiends.entries.kunpeng.stage, 4);
+    for (const [id, entry] of Object.entries(state.tenFiends.entries)) {
+      if (id !== 'kunpeng') {
+        assert.equal((entry as { stage: number }).stage, 0, `Ten Fiend ${id} must stay locked in Volume 7`);
+      }
+    }
+  }
+
+  // 4. Complete full Volume 7 loop and verify 10/10 Completion Checklist
+  executeWarMission(state, 'wm_ch1_recon_front', 'rear_infiltration');
+  executeWarMission(state, 'wm_ch1_barrier_check', 'frontal_breakthrough');
+  repairWarFormation(state, 'wf_citadel_beacon_array');
+  advanceWarChapter(state);
+  executeWarMission(state, 'wm_ch2_escort_convoy', 'frontal_breakthrough');
+  executeWarMission(state, 'wm_ch2_purge_raiders', 'frontal_breakthrough');
+  executeWarMission(state, 'wm_ch2_rescue_garrison', 'ancient_formation');
+  repairWarFormation(state, 'wf_iron_bastion_wall');
+  advanceWarChapter(state);
+  executeWarMission(state, 'wm_ch3_hold_bastion', 'frontal_breakthrough');
+  executeWarMission(state, 'wm_ch3_breakthrough_exotic_camp', 'rear_infiltration');
+  respondToWarCrisis(state, 'crisis_east_convoy_ambush', 'save_convoy');
+  repairWarFormation(state, 'wf_barrier_seal_pillar');
+  advanceWarChapter(state);
+  for (let i = 0; i < 4; i += 1) advanceSinProvinceEvent(state);
+  executeWarMission(state, 'wm_ch4_sin_province_evac', 'ancient_formation');
+  advanceWarChapter(state);
+  confirmImmortalKingTrueIdentity(state, 'anlan');
+  confirmImmortalKingTrueIdentity(state, 'yutuo');
+  runImmortalKingImprintTrial(state, 'anlan_war_imprint', 'pressure_survival');
+  runImmortalKingImprintTrial(state, 'yutuo_war_imprint', 'array_resistance');
+  advanceWarChapter(state);
+  advanceWarLegendArc(state, 'arc_shihao_war');
+  advanceWarLegendArc(state, 'arc_caoyusheng_war');
+  advanceWarLegendArc(state, 'arc_mengtianzheng_war');
+  executeWarMission(state, 'wm_ch6_post_war_relic_survey', 'npc_alliance');
+  repairWarFormation(state, 'wf_convoy_ward_chain');
+  advanceWarChapter(state);
+
+  const checklist = getVolume7CompletionChecklist(state);
+  assert.equal(checklist.totalCount, 10);
+  assert.equal(checklist.allDone, true);
+  for (const item of checklist.items) {
+    assert.equal(item.done, true, `Checklist item ${item.id} (${item.label}) must be done`);
+  }
+});
+
+test('Stage 11 Test 91: Mod OFF/ON Lossless Hot-Toggle, Mod Gear Stat Exclusion, WDCS1 Save Crypto Roundtrip & Legacy Vol 6 Save Migration', () => {
+  const state = prepareVolume7ReadyState('热切换加密测试者');
+  enterBorderWar(state);
+  executeWarMission(state, 'wm_ch1_recon_front', 'frontal_breakthrough');
+  repairWarFormation(state, 'wf_citadel_beacon_array');
+  confirmImmortalKingTrueIdentity(state, 'anlan');
+  addItemToInventory(state, 'eq_v7_garrison_breaker_blade', 1, { rarityOverride: 'immortal' });
+  const bladeInv = state.inventory.find((it) => it.itemId === 'eq_v7_garrison_breaker_blade');
+  assert.ok(bladeInv, 'Volume 7 blade must be in inventory');
+  equipInventoryItem(state, bladeInv!.uid);
+  state.currentMapId = 'v7_border_defense_line';
+
+  const statsOn = computeDerivedStats(state);
+  const meritBefore = state.borderWar!.resources.warMerit;
+
+  // 1. WDCS1 encrypted export/import roundtrip + tamper rejection
+  const encrypted = exportSaveJson(state);
+  assert.equal(isEncryptedSaveToken(encrypted), true);
+  const impOk = importEncryptedSave(encrypted);
+  assert.equal(impOk.ok, true);
+  assert.equal(impOk.state.borderWar!.anlanTrueIdentityConfirmed, true);
+  assert.equal(impOk.state.borderWar!.resources.warMerit, meritBefore);
+  assert.equal(impOk.state.borderWar!.repairedFormations.includes('wf_citadel_beacon_array'), true);
+
+  const tampered = encrypted.slice(0, -4) + 'ZZZZ';
+  assert.equal(importEncryptedSave(tampered).ok, false, 'Tampered WDCS1 save must be rejected');
+
+  // 2. Mod OFF -> evacuates V7 map, hides all V7 maps, zeroes V7 bonuses, EXCLUDES V7 weapon stats WITHOUT deleting weapon!
+  toggleModPack(state, 'perfect_zhetian', false);
+  assert.equal(state.currentMapId, 'novice_village');
+  assert.equal(getVisibleMaps(state).some((m) => VOLUME7_MAP_CHAIN.includes(m.id)), false);
+  assert.equal(evaluateBorderWarBonuses(state).atkPct, 0);
+  assert.equal(state.equipment.weapon?.itemId, 'eq_v7_garrison_breaker_blade', 'Mod OFF must NEVER delete Mod gear');
+  const statsOff = computeDerivedStats(state);
+  assert.ok(statsOff.atk < statsOn.atk, 'Mod OFF must exclude Mod weapon & V7 war bonuses');
+
+  // 3. Mod ON -> restores EVERY Volume 7 field & stats 100% losslessly with schemaVersion 5!
+  toggleModPack(state, 'perfect_zhetian', true);
+  assert.equal(state.borderWar!.anlanTrueIdentityConfirmed, true);
+  assert.equal(state.borderWar!.resources.warMerit, meritBefore);
+  assert.equal(state.borderWar!.repairedFormations.includes('wf_citadel_beacon_array'), true);
+  assert.equal(state.modSaves?.perfect_zhetian?.schemaVersion, 5);
+  assert.equal(computeDerivedStats(state).atk, statsOn.atk, 'Mod ON must restore 100% of V7 gear & bonuses');
+
+  // 4. Legacy Volume 6 save (without borderWar field) migrates cleanly without losing Vol 1–6 progress!
+  const legacyObj = exportPlainSaveForMigrationTest(state);
+  delete legacyObj.borderWar;
+  const migrated = parseSaveJson(JSON.stringify(legacyObj));
+  assert.ok(migrated && migrated.borderWar);
+  assert.equal(migrated.borderWar.enteredAt, null);
+  assert.equal(migrated.exoticRealm!.stablePassageUnlocked, true);
+  assert.equal(migrated.copper, state.copper);
+  assert.equal(migrated.realmIndex, state.realmIndex);
+});
+
+test('Stage 11 Test 92: 24h/72h Offline Idle Safety on Volume 7 Battlefields & Sandbox Isolation', () => {
+  const formal = prepareVolume7ReadyState('长时离线战区测试者');
+  enterBorderWar(formal);
+  formal.currentMapId = 'v7_border_defense_line';
+
+  // 1. Sandbox clone mutations MUST NEVER contaminate formal save!
+  const sandbox = cloneStateForSandbox(formal);
+  sandbox.borderWar!.resources.warMerit += 99999;
+  sandbox.borderWar!.morale = 15;
+  sandbox.borderWar!.anlanTrueIdentityConfirmed = true;
+  sandbox.copper += 777_777_777;
+  assert.notEqual(formal.borderWar!.resources.warMerit, sandbox.borderWar!.resources.warMerit);
+  assert.equal(formal.borderWar!.anlanTrueIdentityConfirmed, false);
+  assert.notEqual(formal.copper, sandbox.copper);
+
+  // 2. 24h offline cultivation NEVER auto-advances war chapters, Sin Province events, or Anlan/Yutuo reveals!
+  const chapterBefore = formal.borderWar!.currentChapter;
+  const sinBefore = formal.borderWar!.sinProvinceStep;
+  const anlanBefore = formal.borderWar!.anlanTrueIdentityConfirmed;
+  const nodesBefore = formal.exploration!.completedNodes.length;
+  startCultivatingActivity(formal);
+  const off24 = calculateAndApplyOfflineProgress(formal, 86400, fixedRng);
+  assert.ok(off24);
+  assert.equal(formal.borderWar!.currentChapter, chapterBefore);
+  assert.equal(formal.borderWar!.sinProvinceStep, sinBefore);
+  assert.equal(formal.borderWar!.anlanTrueIdentityConfirmed, anlanBefore);
+  assert.equal(formal.exploration!.completedNodes.length, nodesBefore);
+
+  // 3. 72h 5-Archetype Idle Simulation stays numerically healthy with 0 unreachable materials
+  const reports72 = runAllArchetypeSimulations(formal, 'multi_72h');
+  assert.equal(reports72.length, 5);
+  for (const rep of reports72) {
+    assert.equal(rep.numericHealthy, true);
+    assert.equal(rep.offlineSkippedExploration, false);
+    assert.equal(rep.unreachableMaterialCount, 0);
+  }
+});
+
 
 

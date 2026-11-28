@@ -28,6 +28,11 @@ import {
   VOLUME6_NODES,
   VOLUME6_PUZZLES,
 } from './exoticRealmWorldData';
+import {
+  VOLUME7_MAP_CHAIN,
+  VOLUME7_NODES,
+  VOLUME7_PUZZLES,
+} from './battlefieldData';
 
 /**
  * 第一卷《石村与大荒》完整探索地图链路与 6 大类公平可解谜题数据
@@ -55,6 +60,7 @@ export {
   VOLUME5_ORIGINAL_IMPERIAL_CITY_MAP_ID,
   VOLUME5_ALL_MAP_CHAIN,
   VOLUME6_MAP_CHAIN,
+  VOLUME7_MAP_CHAIN,
 };
 
 export const ALL_EXPLORATION_MAP_CHAINS: string[] = [
@@ -64,6 +70,7 @@ export const ALL_EXPLORATION_MAP_CHAINS: string[] = [
   ...VOLUME4_ALL_MAP_CHAIN,
   ...VOLUME5_ALL_MAP_CHAIN,
   ...VOLUME6_MAP_CHAIN,
+  ...VOLUME7_MAP_CHAIN,
 ];
 
 export const EXPLORATION_PUZZLES: Record<string, PuzzleDefinition> = {
@@ -583,6 +590,7 @@ export const EXPLORATION_PUZZLES: Record<string, PuzzleDefinition> = {
   ...VOLUME4_PUZZLES,
   ...VOLUME5_PUZZLES,
   ...VOLUME6_PUZZLES,
+  ...VOLUME7_PUZZLES,
 };
 
 export const EXPLORATION_NODES: ExplorationNodeDefinition[] = [
@@ -1326,6 +1334,7 @@ export const EXPLORATION_NODES: ExplorationNodeDefinition[] = [
   ...VOLUME4_NODES,
   ...VOLUME5_NODES,
   ...VOLUME6_NODES,
+  ...VOLUME7_NODES,
 ];
 
 export const EXPLORATION_NODE_MAP: Record<string, ExplorationNodeDefinition> = Object.fromEntries(

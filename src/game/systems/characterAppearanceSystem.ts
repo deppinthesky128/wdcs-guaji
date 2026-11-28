@@ -37,6 +37,7 @@ import { cloneVirtualGodRealmState, syncVirtualGodZones } from './virtualGodReal
 import { cloneUpperRealmState, syncUpperRealmProgress } from './upperRealmSystem';
 import { cloneNineHeavensState, syncNineHeavensProgress } from './nineHeavensSystem';
 import { cloneExoticRealmState, syncExoticRealmProgress } from './exoticRealmSystem';
+import { cloneBorderWarState, syncBorderWarProgress } from './borderWarSystem';
 
 export function createInitialWorldLoreState(): WorldLoreState {
   return {
@@ -81,7 +82,7 @@ export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPa
   const bucket: ModPackSaveBucket = {
     modId,
     modVersion: MOD_PACKS[modId].version,
-    schemaVersion: 4,
+    schemaVersion: 5,
     savedAt: Date.now(),
     updatedAt: Date.now(),
     lore: JSON.parse(JSON.stringify(state.lore ?? createInitialWorldLoreState())),
@@ -91,6 +92,7 @@ export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPa
     upperRealm: cloneUpperRealmState(state.upperRealm),
     nineHeavens: cloneNineHeavensState(state.nineHeavens),
     exoticRealm: cloneExoticRealmState(state.exoticRealm),
+    borderWar: cloneBorderWarState(state.borderWar),
     modQuests,
     pityCounters: { ...(state.pityCounters ?? {}) },
     modTalents,
@@ -118,6 +120,7 @@ export function syncAllWorldLore(state: GameState): void {
   syncUpperRealmProgress(state);
   syncNineHeavensProgress(state);
   syncExoticRealmProgress(state);
+  syncBorderWarProgress(state);
   syncUnlockedMaps(state);
   syncQuestProgress(state);
   snapshotModSaveBucket(state, 'perfect_zhetian');
@@ -244,6 +247,9 @@ export function toggleModPack(
     }
     if (bucket.exoticRealm) {
       state.exoticRealm = cloneExoticRealmState(bucket.exoticRealm);
+    }
+    if (bucket.borderWar) {
+      state.borderWar = cloneBorderWarState(bucket.borderWar);
     }
     state.pityCounters = { ...(state.pityCounters ?? {}), ...(bucket.pityCounters ?? {}) };
     for (const [qid, qp] of Object.entries(bucket.modQuests ?? {})) {

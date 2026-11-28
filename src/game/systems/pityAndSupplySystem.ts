@@ -23,6 +23,12 @@ import {
   EXOTIC_EXCHANGE_ITEMS,
   SKY_ABYSS_CROSSING_STEPS,
 } from '../data/exoticRealmSystemsData';
+import {
+  IMMORTAL_KING_WAR_IMPRINT_TRIALS,
+  WAR_EXCHANGE_SHOP,
+  WAR_FRONT_FORMATIONS,
+  WAR_MISSIONS,
+} from '../data/warCampaignData';
 import { DropEntry, GameState, ItemDefinition, MonsterDefinition } from '../types';
 import { getDisplayItem, getDisplayMap, getDisplayMonster, isModEnabled } from './modSystem';
 
@@ -245,6 +251,11 @@ export function auditMaterialSupplyChain(state: GameState): MaterialSupplyAuditE
         recordUsage(reqItem.itemId, `跨越天渊:${step.title}`);
       }
     }
+    for (const wf of WAR_FRONT_FORMATIONS) {
+      for (const reqItem of wf.requiredItems) {
+        recordUsage(reqItem.itemId, `边荒防御大阵:${wf.name}`);
+      }
+    }
   }
 
   // Build real source index
@@ -351,6 +362,21 @@ export function auditMaterialSupplyChain(state: GameState): MaterialSupplyAuditE
     for (const op of EXOTIC_DUAL_ROUTE_OPS) {
       for (const it of op.rewards.items) {
         addSource(it.itemId, `异域双路线行动:${op.name}`);
+      }
+    }
+    for (const sh of WAR_EXCHANGE_SHOP) {
+      if (sh.rewardItemId) {
+        addSource(sh.rewardItemId, `前线大营战功兑换:${sh.name}`);
+      }
+    }
+    for (const wm of WAR_MISSIONS) {
+      for (const it of wm.rewards.items) {
+        addSource(it.itemId, `边荒战争任务:${wm.name}`);
+      }
+    }
+    for (const tr of Object.values(IMMORTAL_KING_WAR_IMPRINT_TRIALS)) {
+      for (const it of tr.rewards.items) {
+        addSource(it.itemId, `历史投影试炼:${tr.name}`);
       }
     }
   }

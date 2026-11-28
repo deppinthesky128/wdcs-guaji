@@ -562,7 +562,8 @@ export interface MapDefinition {
     | 'xiangu_ruins'
     | 'nine_heavens_borderland'
     | 'original_imperial_city'
-    | 'exotic_realm';
+    | 'exotic_realm'
+    | 'border_war';
   regionOrder?: number;
   regionTheme?: string;
   /** Macro world hierarchy path (e.g. ['九天十地', '边荒区域', '帝关']) */
@@ -2123,6 +2124,329 @@ export interface ExoticRealmState {
   lastActionNote?: string;
 }
 
+// =========================================================================
+// Stage 11 (Volume 7): Exotic Realm · Borderland Beacon & Immortal King Shadows
+// (《异域·边荒烽火与不朽王影》) — Strictly Mod-scoped (modId: 'perfect_zhetian')
+// =========================================================================
+
+export type WarBattlefieldStatus =
+  | 'calm'       // 平静
+  | 'alert'      // 警戒
+  | 'skirmish'   // 冲突
+  | 'fierce'     // 激战
+  | 'critical'   // 危急
+  | 'stabilized';// 暂时稳定
+
+export type WarMissionCategory =
+  | 'recon'            // 1. 情报侦查
+  | 'escort_supply'    // 2. 物资运输
+  | 'formation_repair' // 3. 防御阵法
+  | 'enemy_purge'      // 4. 敌军清剿
+  | 'rescue_wounded'   // 5. 伤员营救
+  | 'hold_line'        // 6. 阵地防守
+  | 'breakthrough'     // 7. 战场突破
+  | 'post_war_survey'; // 8. 战后调查
+
+export type WarTacticalApproach =
+  | 'frontal_breakthrough' // A. 直接正面突破
+  | 'rear_infiltration'    // B. 潜入敌方后方
+  | 'ancient_formation'    // C. 修复古代阵法
+  | 'npc_alliance';        // D. 营救/联手当地NPC获得协助
+
+export type WarChapterId = 1 | 2 | 3 | 4 | 5 | 6;
+
+export type WarStoryTag = 'canon_confirmed' | 'game_supplement' | 'original_extension';
+
+export interface WarResources {
+  warSupplies: number;          // 战场补给
+  formationMaterials: number;   // 阵法修复材料
+  specialSigils: number;        // 特殊符印
+  warIntel: number;             // 战争情报
+  garrisonContribution: number; // 守军贡献
+  warMerit: number;             // 战场功勋
+}
+
+export interface WarChapterDef {
+  chapter: WarChapterId;
+  id: string;
+  title: string;
+  subtitle: string;
+  storyTag: WarStoryTag;
+  summary: string;
+  narrativeText: string;
+  unlocksMaps: string[];
+  requiredMissionsMin?: number;
+  requiredPlotFlags?: string[];
+  requiredSinProvinceSteps?: number;
+  requiredKingsRevealed?: boolean;
+  grantsPlotFlag: string;
+  modId: ModPackId;
+}
+
+export interface WarApproachOptionDef {
+  approach: WarTacticalApproach;
+  code: 'A' | 'B' | 'C' | 'D';
+  label: string;
+  description: string;
+  favoredStyles: CombatStyleId[];
+  supplyCost: number;
+  sigilCost: number;
+  intelCost: number;
+  meritMult: number;
+  moraleDelta: number;
+  pressureDelta: number;
+}
+
+export interface WarMissionDef {
+  id: string;
+  chapter: WarChapterId;
+  category: WarMissionCategory;
+  categoryLabel: string;
+  name: string;
+  mapId: string;
+  storyTag: WarStoryTag;
+  description: string;
+  recommendedRealmIndex: number;
+  recommendedPower: number;
+  waves?: number;
+  npcsToRescue?: number;
+  /** Which approaches are supported (at least 3–4 per mission) */
+  approaches: WarApproachOptionDef[];
+  /** Optional prerequisite mission ID (zero cycles!) */
+  prereqMissionId?: string;
+  rewards: {
+    warMerit: number;
+    garrisonContribution: number;
+    warSupplies?: number;
+    formationMaterials?: number;
+    specialSigils?: number;
+    warIntel?: number;
+    cultivationXp: number;
+    items: { itemId: string; count: number }[];
+    plotFlag?: string;
+  };
+  modId: ModPackId;
+}
+
+export interface WarFormationDef {
+  id: string;
+  name: string;
+  mapId: string;
+  description: string;
+  integrityGain: number;
+  pressureRelief: number;
+  moraleGain: number;
+  requiredWarFormationMaterials: number;
+  requiredItems: { itemId: string; count: number }[];
+  recommendedSkillId: SkillId;
+  recommendedSkillLevel: number;
+  rewardMerit: number;
+  rewardContribution: number;
+  grantsPlotFlag: string;
+  modId: ModPackId;
+}
+
+export interface WarCrisisEventDef {
+  id: string;
+  chapter: WarChapterId;
+  title: string;
+  mapId: string;
+  storyTag: WarStoryTag;
+  summary: string;
+  choices: {
+    id: string;
+    label: string;
+    resultText: string;
+    moraleDelta: number;
+    supplyDelta: number;
+    pressureDelta: number;
+    meritGain: number;
+    intelGain: number;
+  }[];
+  modId: ModPackId;
+}
+
+export interface SinProvinceEventDef {
+  step: 1 | 2 | 3 | 4;
+  id: string;
+  title: string;
+  storyTag: WarStoryTag;
+  summary: string;
+  narrativeText: string;
+  /** Explicitly documents that player supports outer front without replacing Shi Hao or altering canon fate */
+  canonBoundaryNote: string;
+  requiredPlotFlags?: string[];
+  grantsPlotFlag: string;
+  rewardMerit: number;
+  rewardIntel: number;
+  modId: ModPackId;
+}
+
+export interface WarLegendArcDef {
+  id: string;
+  characterId: string;
+  displayName: string;
+  roleTitle: string;
+  storyTag: WarStoryTag;
+  storyTagLabel: string;
+  summary: string;
+  canonBoundaryNote: string;
+  stages: {
+    stage: 1 | 2 | 3;
+    title: string;
+    dialogue: string;
+    grantsPlotFlag: string;
+    rewardXp: number;
+    rewardIntel: number;
+  }[];
+  modId: ModPackId;
+}
+
+export interface ImmortalKingTrueProfileDef {
+  kingKey: 'anlan' | 'yutuo';
+  /** Canonical true character ID — strictly separated from imprint trial IDs! */
+  trueCharacterId: 'char_anlan' | 'char_yutuo';
+  name: string;
+  title: string;
+  realmLabel: string;
+  signatureArtifacts: string[];
+  storyTag: 'canon_confirmed';
+  volume7SceneTitle: string;
+  volume7Narrative: string[];
+  canonBoundaryNote: string;
+  challengeable: false;
+  attackable: false;
+  farmable: false;
+  showCombatPanel: false;
+  modId: ModPackId;
+}
+
+export interface ImmortalKingWarImprintTrialDef {
+  /** Strictly separated from char_anlan / char_yutuo! */
+  imprintId: 'anlan_war_imprint' | 'yutuo_war_imprint';
+  linkedKingKey: 'anlan' | 'yutuo';
+  name: string;
+  manifestationBadge: string;
+  isIncompleteHistoricalProjection: true;
+  isTrueSovereign: false;
+  dropsCompleteKingArtifact: false;
+  trialModes: {
+    id: 'pressure_survival' | 'array_resistance' | 'staged_retreat' | 'timed_defense' | 'protect_npcs' | 'hold_frontline';
+    label: string;
+    description: string;
+    favoredStyles: CombatStyleId[];
+    recommendedPower: number;
+    wavesToSurvive: number;
+  }[];
+  rewards: {
+    warMerit: number;
+    garrisonContribution: number;
+    warIntel: number;
+    cultivationXp: number;
+    items: { itemId: string; count: number }[];
+    grantsPlotFlag: string;
+  };
+  modId: ModPackId;
+}
+
+export interface WarExchangeItemDef {
+  id: string;
+  name: string;
+  category: 'war_material' | 'supply' | 'sigil' | 'technique' | 'title';
+  costCurrency: 'warMerit' | 'garrisonContribution';
+  costAmount: number;
+  maxPurchases?: number;
+  description: string;
+  rewardItemId?: string;
+  rewardCount?: number;
+  rewardWarSupplies?: number;
+  rewardFormationMaterials?: number;
+  rewardSpecialSigils?: number;
+  rewardTechniqueId?: string;
+  rewardTitle?: string;
+  /** Strictly false: Volume 7 NEVER sells or drops complete Immortal King artifacts */
+  isImmortalKingArtifact: false;
+  modId: ModPackId;
+}
+
+export interface WarMissionRecord {
+  missionId: string;
+  attempts: number;
+  clears: number;
+  failures: number;
+  bestRating: 'S' | 'A' | 'B' | 'C';
+  approachesUsed: WarTacticalApproach[];
+  firstClearRewardClaimed: boolean;
+  lastStyleId: CombatStyleId;
+  lastOutcome: 'victory' | 'retreat';
+  lastRunAt: number;
+}
+
+export interface WarLogEntry {
+  id: string;
+  timestamp: number;
+  chapter: WarChapterId;
+  kind: 'campaign' | 'mission' | 'morale' | 'formation' | 'crisis' | 'canon' | 'imprint';
+  text: string;
+}
+
+export interface BorderWarState {
+  enteredAt: number | null;
+  currentChapter: WarChapterId;
+  completedChapters: WarChapterId[];
+  battlefieldStatus: WarBattlefieldStatus;
+  /** 0..100 frontline stability & troop metrics */
+  garrisonStrength: number; // e.g., 1000..10000 active garrison troops
+  formationIntegrity: number; // 0..100
+  morale: number; // 15..100 (bounded so it never drops infinitely!)
+  enemyPressure: number; // 0..100
+  frontlineStability: number; // 0..100
+  resources: WarResources;
+  totalMeritEarned: number;
+  totalContributionEarned: number;
+  /** Anti-exploit diminishing-returns cycle tracker for repeatable war missions */
+  meritCycleCounter: number;
+  lastMeritCycleResetAt: number;
+  repairedFormations: string[];
+  missionRecords: Record<string, WarMissionRecord>;
+  resolvedCrises: Record<string, string>; // crisisId -> choiceId
+  sinProvinceStep: 0 | 1 | 2 | 3 | 4;
+  huoLingerClueStage: 0 | 1 | 2 | 3;
+  caoYushengClueStage: 0 | 1 | 2 | 3;
+  legendArcStages: Record<string, number>; // arcId -> 0..3
+  /** Formal Volume 7 true sovereign identity confirmation (strictly non-combat!) */
+  anlanTrueIdentityConfirmed: boolean;
+  yutuoTrueIdentityConfirmed: boolean;
+  /** Imprint trial clear records (strictly separate from true sovereigns!) */
+  imprintTrialClears: Record<string, number>; // imprintId -> clears
+  imprintModesCleared: Record<string, string[]>; // imprintId -> modeIds[]
+  /** Rescued NPCs & convoy tallies */
+  rescuedNpcCount: number;
+  convoysDelivered: number;
+  defenseWavesCleared: number;
+  /** Tracks claimed one-time chapter/milestone rewards to prevent duplicate claim exploits */
+  claimedMilestoneIds: string[];
+  purchasedWarShopCounts: Record<string, number>;
+  /** Next volume (Volume 8 Sea of Realms / Deeper Immortal History) prelude unlocked */
+  volume8PreludeUnlocked: boolean;
+  warLogs: WarLogEntry[];
+  lastMissionReport?: {
+    missionId: string;
+    missionName: string;
+    approach: WarTacticalApproach;
+    styleId: CombatStyleId;
+    won: boolean;
+    rating: 'S' | 'A' | 'B' | 'C';
+    meritGained: number;
+    contributionGained: number;
+    moraleDelta: number;
+    narrative: string;
+    safetyNote?: string;
+    timestamp: number;
+  };
+  lastActionNote?: string;
+}
+
 export interface ModInstallRecord {
   enabled: boolean;
   version: string;
@@ -2144,6 +2468,7 @@ export interface ModPackSaveBucket {
   upperRealm?: UpperRealmState;
   nineHeavens?: NineHeavensState;
   exoticRealm?: ExoticRealmState;
+  borderWar?: BorderWarState;
   modQuests: Record<string, QuestStateEntry>;
   pityCounters: Record<string, number>;
   modTalents?: Record<string, TalentProgress>;
@@ -2222,6 +2547,7 @@ export interface GameState {
   upperRealm?: UpperRealmState;
   nineHeavens?: NineHeavensState;
   exoticRealm?: ExoticRealmState;
+  borderWar?: BorderWarState;
   combatBuild: CombatBuildState;
   talents: TalentsState;
   beyondDaoBonuses: BeyondDaoBonuses;

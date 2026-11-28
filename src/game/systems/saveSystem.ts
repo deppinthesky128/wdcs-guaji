@@ -36,6 +36,11 @@ import {
   syncExoticRealmProgress,
 } from './exoticRealmSystem';
 import {
+  cloneBorderWarState,
+  createInitialBorderWarState,
+  syncBorderWarProgress,
+} from './borderWarSystem';
+import {
   decryptSavePayload,
   encryptSavePayload,
   isEncryptedSaveToken,
@@ -124,6 +129,7 @@ export function createInitialGameState(playerName = '无名少侠', now = Date.n
     upperRealm: createInitialUpperRealmState(),
     nineHeavens: createInitialNineHeavensState(now),
     exoticRealm: createInitialExoticRealmState(),
+    borderWar: createInitialBorderWarState(now),
     combatBuild: createInitialCombatBuildState(),
     talents: createInitialTalentsState(),
     beyondDaoBonuses: {
@@ -447,6 +453,7 @@ function parsePlainSaveJson(raw: string): GameState | null {
       upperRealm: cloneUpperRealmState(data.upperRealm),
       nineHeavens: cloneNineHeavensState(data.nineHeavens),
       exoticRealm: cloneExoticRealmState(data.exoticRealm),
+      borderWar: cloneBorderWarState(data.borderWar),
       combatBuild: data.combatBuild
         ? {
             ...fallback.combatBuild,
@@ -513,6 +520,7 @@ function parsePlainSaveJson(raw: string): GameState | null {
       syncTenFiendsProgress(merged);
       syncNineHeavensProgress(merged);
       syncExoticRealmProgress(merged);
+      syncBorderWarProgress(merged);
     } else {
       syncUnlockedMaps(merged);
     }

@@ -28,6 +28,7 @@ import { TitleScreen } from './components/TitleScreen';
 import { UpperRealmView } from './components/UpperRealmView';
 import { NineHeavensView } from './components/NineHeavensView';
 import { ExoticRealmView } from './components/ExoticRealmView';
+import { BorderWarView } from './components/BorderWarView';
 import { VirtualGodRealmView } from './components/VirtualGodRealmView';
 import { WorldMapView } from './components/WorldMapView';
 import { EXPLORATION_NODES, EXPLORATION_PUZZLES } from './game/data/explorationData';
@@ -192,6 +193,20 @@ import {
   travelAcrossSkyAbyss,
 } from './game/systems/exoticRealmSystem';
 import {
+  advanceSinProvinceEvent,
+  advanceWarChapter,
+  advanceWarLegendArc,
+  confirmImmortalKingTrueIdentity,
+  enterBorderWar,
+  executeWarMission,
+  performWarRecoveryAction,
+  purchaseWarExchangeItem,
+  repairWarFormation,
+  respondToWarCrisis,
+  runImmortalKingImprintTrial,
+  syncBorderWarProgress,
+} from './game/systems/borderWarSystem';
+import {
   AutoCombatStrategy,
   AutoSettings,
   BaseAttributes,
@@ -208,6 +223,7 @@ import {
   RemnantClanActionId,
   SkillId,
   SkillRuleEntry,
+  WarTacticalApproach,
 } from './game/types';
 
 type NavTab =
@@ -218,6 +234,7 @@ type NavTab =
   | 'upperRealm'
   | 'nineHeavens'
   | 'exoticRealm'
+  | 'borderWar'
   | 'combat'
   | 'cultivation'
   | 'talents'
@@ -241,6 +258,7 @@ const NAV_ITEMS: { id: NavTab; label: string; shortLabel: string }[] = [
   { id: 'upperRealm', label: '三千道州', shortLabel: '道州' },
   { id: 'nineHeavens', label: '九天帝关', shortLabel: '帝关' },
   { id: 'exoticRealm', label: '异域王族', shortLabel: '异域' },
+  { id: 'borderWar', label: '边荒战局', shortLabel: '战局' },
   { id: 'combat', label: '挂机战斗', shortLabel: '战斗' },
   { id: 'cultivation', label: '境界修炼', shortLabel: '修炼' },
   { id: 'talents', label: '天赋神通', shortLabel: '神通' },
@@ -910,7 +928,8 @@ export default function App() {
         activeTab === 'virtualGodRealm' ||
         activeTab === 'upperRealm' ||
         activeTab === 'nineHeavens' ||
-        activeTab === 'exoticRealm')
+        activeTab === 'exoticRealm' ||
+        activeTab === 'borderWar')
     ) {
       setActiveTab('settings');
     }
@@ -1590,6 +1609,83 @@ export default function App() {
         next.currentHp = derivedReady.maxHp;
         next.currentQi = derivedReady.maxQi;
         showToast('沙盒：第六卷《异域·不朽王族》跨越天渊、异域材料与真仙战力已全部就绪！');
+      } else if (action === 'simulate_volume7_ready') {
+        if (!isModEnabled(next, 'perfect_zhetian')) {
+          toggleModPack(next, 'perfect_zhetian', true);
+        }
+        next.stage = 'immortal';
+        next.spiritRoot.awakened = true;
+        next.realmIndex = Math.max(next.realmIndex, 24);
+        next.copper = Math.max(next.copper, 300_000_000);
+        next.cultivationXp = Math.max(next.cultivationXp, 3_000_000_000);
+        next.baseAttributes = {
+          strength: Math.max(next.baseAttributes.strength, 12_000_000),
+          constitution: Math.max(next.baseAttributes.constitution, 12_000_000),
+          agility: Math.max(next.baseAttributes.agility, 10_000_000),
+          boneRoot: Math.max(next.baseAttributes.boneRoot, 9_000_000),
+          comprehension: Math.max(next.baseAttributes.comprehension, 8_000_000),
+        };
+        next.skills.mining.level = Math.max(next.skills.mining.level, 60);
+        next.skills.herbalism.level = Math.max(next.skills.herbalism.level, 60);
+        next.skills.hunting.level = Math.max(next.skills.hunting.level, 60);
+        next.skills.fishing.level = Math.max(next.skills.fishing.level, 60);
+        next.skills.forging.level = Math.max(next.skills.forging.level, 55);
+        next.skills.alchemy.level = Math.max(next.skills.alchemy.level, 55);
+        next.skills.pillRefining.level = Math.max(next.skills.pillRefining.level, 55);
+        next.skills.artifactForging.level = Math.max(next.skills.artifactForging.level, 55);
+        for (const f of [
+          'flag_v1_kunpeng_qualified',
+          'flag_v2_kunpeng_trial_cleared',
+          'flag_v2_ten_fiends_qualified',
+          'flag_r3_xuan_cleared',
+          'flag_v3_eight_regions_cleared',
+          'flag_v4_upper_realm_entered',
+          'flag_v4_xiangu_l1_cleared',
+          'flag_v4_xiangu_l2_cleared',
+          'flag_v4_xiangu_l3_cleared',
+          'flag_v4_xiangu_l4_cleared',
+          'flag_v5_entered',
+          'flag_v5_imperial_pass_permit',
+          'flag_v5_oic_route_found',
+          'flag_v5_exotic_history_clue',
+          'flag_v6_exotic_realm_unlocked',
+          'flag_v6_exotic_border_reached',
+          'flag_v6_royal_ancestral_surveyed',
+          'flag_v6_imperial_archive_surveyed',
+          'flag_v6_artifact_secret_stage7',
+          'flag_v7_exotic_war_prelude',
+        ]) {
+          if (!next.lore.plotFlags.includes(f)) next.lore.plotFlags.push(f);
+        }
+        enterUpperRealm(next);
+        enterNineHeavens(next);
+        qualifyForImperialPass(next);
+        enterExoticRealmPrelude(next);
+        if (next.exoticRealm) {
+          next.exoticRealm.skyAbyssStep = 7;
+          next.exoticRealm.stablePassageUnlocked = true;
+          next.exoticRealm.artifactSecretStage = 7;
+          next.exoticRealm.volume7PreludeUnlocked = true;
+        }
+        enterBorderWar(next);
+        addItemToInventory(next, 'mat_v7_war_ration_pack', 12);
+        addItemToInventory(next, 'mat_v7_frontline_array_core', 12);
+        addItemToInventory(next, 'mat_v7_blood_oath_sigil', 12);
+        addItemToInventory(next, 'mat_v7_exotic_cipher_scroll', 10);
+        addItemToInventory(next, 'mat_v7_barrier_mending_jade', 10);
+        addItemToInventory(next, 'mat_v7_war_relic_shard', 10);
+        addItemToInventory(next, 'item_v7_formation_repair_seal', 4);
+        addItemToInventory(next, 'item_v7_convoy_ward_banner', 4);
+        addItemToInventory(next, 'pill_v7_morale_vigor_pill', 4);
+        syncAllWorldLore(next);
+        syncNineHeavensProgress(next);
+        syncExoticRealmProgress(next);
+        syncBorderWarProgress(next);
+        syncUnlockedMaps(next);
+        const derivedReady = computeDerivedStats(next);
+        next.currentHp = derivedReady.maxHp;
+        next.currentQi = derivedReady.maxQi;
+        showToast('沙盒：第七卷《异域·边荒烽火与不朽王影》前线大营、战争物资与仙王级外围战力已全部就绪！');
       } else if (action === 'grant_test_resources') {
         next.copper += 500000;
         next.spiritRoot.spiritStones += 500;
@@ -1605,8 +1701,9 @@ export default function App() {
         syncTenFiendsProgress(next);
         syncNineHeavensProgress(next);
         syncExoticRealmProgress(next);
+        syncBorderWarProgress(next);
         syncUnlockedMaps(next);
-        showToast('沙盒：已完成古史、十凶传承与地图状态同步。');
+        showToast('沙盒：已完成古史、十凶传承、边荒战局与地图状态同步。');
       }
       return next;
     });
@@ -1621,7 +1718,8 @@ export default function App() {
       item.id === 'virtualGodRealm' ||
       item.id === 'upperRealm' ||
       item.id === 'nineHeavens' ||
-      item.id === 'exoticRealm'
+      item.id === 'exoticRealm' ||
+      item.id === 'borderWar'
     ) {
       return pzModEnabled;
     }
@@ -2148,6 +2246,89 @@ export default function App() {
                 showToast(res.message);
               })
             }
+          />
+        )}
+
+        {activeTab === 'borderWar' && pzModEnabled && (
+          <BorderWarView
+            state={gameState}
+            onEnterBorderWar={() =>
+              mutateGame((d) => {
+                const res = enterBorderWar(d);
+                showToast(res.message);
+              })
+            }
+            onAdvanceChapter={() =>
+              mutateGame((d) => {
+                const res = advanceWarChapter(d);
+                showToast(res.message);
+              })
+            }
+            onExecuteMission={(missionId: string, approach: WarTacticalApproach) =>
+              mutateGame((d) => {
+                const res = executeWarMission(d, missionId, approach);
+                showToast(res.message);
+              })
+            }
+            onRecoveryAction={(action) =>
+              mutateGame((d) => {
+                const res = performWarRecoveryAction(d, action);
+                showToast(res.message);
+              })
+            }
+            onRepairFormation={(formationId: string) =>
+              mutateGame((d) => {
+                const res = repairWarFormation(d, formationId);
+                showToast(res.message);
+              })
+            }
+            onRespondCrisis={(crisisId: string, choiceId: string) =>
+              mutateGame((d) => {
+                const res = respondToWarCrisis(d, crisisId, choiceId);
+                showToast(res.message);
+              })
+            }
+            onAdvanceSinProvince={() =>
+              mutateGame((d) => {
+                const res = advanceSinProvinceEvent(d);
+                showToast(res.message);
+              })
+            }
+            onAdvanceLegendArc={(arcId: string) =>
+              mutateGame((d) => {
+                const res = advanceWarLegendArc(d, arcId);
+                showToast(res.message);
+              })
+            }
+            onConfirmKingIdentity={(king: 'anlan' | 'yutuo') => {
+              const next = structuredClone(latestStateRef.current);
+              const res = confirmImmortalKingTrueIdentity(next, king);
+              setGameState(next);
+              persistIfFormal(next);
+              showToast(res.message);
+              if (res.pressureEncounter) setAuraPressure(res.pressureEncounter);
+              soundEngine.playClick();
+            }}
+            onRunImprintTrial={(imprintId, modeId) =>
+              mutateGame((d) => {
+                const res = runImmortalKingImprintTrial(d, imprintId, modeId);
+                showToast(res.message);
+              })
+            }
+            onBuyWarShop={(shopItemId: string) =>
+              mutateGame((d) => {
+                const res = purchaseWarExchangeItem(d, shopItemId);
+                showToast(res.message);
+              })
+            }
+            onTravelMap={(mapId) => {
+              handleTravelMap(mapId);
+              setActiveTab('map');
+            }}
+            onOpenExplorationMap={(mapId) => {
+              setPreferredExplorationMapId(mapId);
+              setActiveTab('exploration');
+            }}
           />
         )}
 

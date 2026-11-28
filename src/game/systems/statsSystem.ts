@@ -10,6 +10,7 @@ import { getKunpengActiveBonuses, isBeihaiWaterMap } from './tenFiendsSystem';
 import { evaluateActiveUpperSynergies } from './upperRealmSystem';
 import { evaluateNineHeavensBonuses } from './nineHeavensSystem';
 import { evaluateExoticRealmBonuses } from './exoticRealmSystem';
+import { evaluateBorderWarBonuses } from './borderWarSystem';
 
 export const MIN_SINGLE_BASE_ATTRIBUTE = 1;
 export const MAX_SINGLE_BASE_ATTRIBUTE = 100_000_000;
@@ -392,6 +393,12 @@ export function computeDerivedStats(state: GameState): DerivedStats {
   if (erBonus.atkPct > 0) atk = Math.round(atk * (1 + erBonus.atkPct));
   if (erBonus.defPct > 0) def = Math.round(def * (1 + erBonus.defPct));
   if (erBonus.maxHpPct > 0) maxHp = Math.round(maxHp * (1 + erBonus.maxHpPct));
+
+  // 10e. Stage 11: Volume 7 Border War Frontline & Campaign Bonuses (Mod-only)
+  const bwBonus = evaluateBorderWarBonuses(state);
+  if (bwBonus.atkPct > 0) atk = Math.round(atk * (1 + bwBonus.atkPct));
+  if (bwBonus.defPct > 0) def = Math.round(def * (1 + bwBonus.defPct));
+  if (bwBonus.maxHpPct > 0) maxHp = Math.round(maxHp * (1 + bwBonus.maxHpPct));
 
   if (styleElementDmgPct > 0) {
     for (const el of ELEMENTS) {
