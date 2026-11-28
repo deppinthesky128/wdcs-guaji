@@ -17,6 +17,22 @@ import {
   createInitialTenFiendsState,
   syncTenFiendsProgress,
 } from './tenFiendsSystem';
+import {
+  cloneVirtualGodRealmState,
+  createInitialVirtualGodRealmState,
+} from './virtualGodRealmSystem';
+import {
+  cloneUpperRealmState,
+  createInitialUpperRealmState,
+} from './upperRealmSystem';
+import {
+  decryptSavePayload,
+  encryptSavePayload,
+  isEncryptedSaveToken,
+  SAVE_CIPHER_PREFIX,
+} from './saveCrypto';
+
+export { SAVE_CIPHER_PREFIX, isEncryptedSaveToken };
 
 export const SAVE_STORAGE_KEY = 'wudao_changshenglu_save_v1';
 export const CURRENT_SAVE_VERSION = 2;
@@ -94,6 +110,8 @@ export function createInitialGameState(playerName = '无名少侠', now = Date.n
     lore: createInitialWorldLoreState(),
     exploration: createInitialExplorationState(),
     tenFiends: createInitialTenFiendsState(),
+    virtualGodRealm: createInitialVirtualGodRealmState(now),
+    upperRealm: createInitialUpperRealmState(),
     combatBuild: createInitialCombatBuildState(),
     talents: createInitialTalentsState(),
     beyondDaoBonuses: {
@@ -207,7 +225,7 @@ export function saveGameToStorage(state: GameState): boolean {
         lastResult: 'ok',
       },
     };
-    localStorage.setItem(SAVE_STORAGE_KEY, JSON.stringify(toSave));
+    localStorage.setItem(SAVE_STORAGE_KEY, encryptSavePayload(JSON.stringify(toSave)));
     state.lastSavedAt = now;
     state.autoSaveMeta = toSave.autoSaveMeta;
     return true;
@@ -235,10 +253,10 @@ export function loadGameFromStorage(): { state: GameState; elapsedSec: number } 
     if (!parsed) return null;
     const now = Date.now();
     const elapsedSec = Math.max(0, (now - (parsed.lastSavedAt || now)) / 1000);
-    // Persist updated lastSavedAt immediately so offline rewards cannot be settled twice on rapid reload
+    // Persist updated lastSavedAt immediately (in encrypted WDCS1 format) so offline rewards cannot be settled twice on rapid reload
     parsed.lastSavedAt = now;
     try {
-      localStorage.setItem(SAVE_STORAGE_KEY, JSON.stringify(parsed));
+      localStorage.setItem(SAVE_STORAGE_KEY, encryptSavePayload(JSON.stringify(parsed)));
     } catch {
       // ignore write error
     }
@@ -256,14 +274,65 @@ export function clearSavedGame(): void {
   }
 }
 
-export function exportSaveJson(state: GameState): string {
+/**
+ * Exports the game state as a tamper-evident encrypted WDCS1 save token.
+ * Any modification to the token breaks HMAC-SHA256 verification on import.
+ */
+export function exportEncryptedSave(state: GameState): string {
   if (isModEnabled(state, 'perfect_zhetian')) {
     snapshotModSaveBucket(state, 'perfect_zhetian');
   }
-  return JSON.stringify({ ...state, version: CURRENT_SAVE_VERSION, lastSavedAt: Date.now() }, null, 2);
+  const plainJson = JSON.stringify({
+    ...state,
+    version: CURRENT_SAVE_VERSION,
+    lastSavedAt: Date.now(),
+  });
+  return encryptSavePayload(plainJson);
 }
 
+/**
+ * Primary export function (returns authenticated encrypted WDCS1 token).
+ */
+export function exportSaveJson(state: GameState): string {
+  return exportEncryptedSave(state);
+}
+
+/**
+ * Strictly imports an encrypted WDCS1 save token from user input.
+ * Rejects plaintext JSON and any tampered/corrupted ciphertext.
+ */
+export function importEncryptedSave(
+  raw: string
+): { ok: true; state: GameState } | { ok: false; reason: string } {
+  const dec = decryptSavePayload(raw);
+  if (!dec.ok) {
+    return dec;
+  }
+  const parsed = parsePlainSaveJson(dec.plainJson);
+  if (!parsed) {
+    return { ok: false, reason: '存档结构校验失败，缺少必要字段，拒绝导入。' };
+  }
+  return { ok: true, state: parsed };
+}
+
+/**
+ * Parses either an authenticated WDCS1 encrypted save token OR a legacy plaintext JSON
+ * (used for internal migration of pre-encryption localStorage saves and compatibility tests).
+ * Note: Any tampered WDCS1 token is strictly rejected (returns null).
+ */
 export function parseSaveJson(raw: string): GameState | null {
+  if (typeof raw !== 'string') return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  if (isEncryptedSaveToken(trimmed)) {
+    const dec = decryptSavePayload(trimmed);
+    if (!dec.ok) return null;
+    return parsePlainSaveJson(dec.plainJson);
+  }
+  return parsePlainSaveJson(trimmed);
+}
+
+function parsePlainSaveJson(raw: string): GameState | null {
   try {
     const data = JSON.parse(raw);
     if (
@@ -362,6 +431,8 @@ export function parseSaveJson(raw: string): GameState | null {
           : undefined,
       },
       tenFiends: cloneTenFiendsState(data.tenFiends),
+      virtualGodRealm: cloneVirtualGodRealmState(data.virtualGodRealm),
+      upperRealm: cloneUpperRealmState(data.upperRealm),
       combatBuild: data.combatBuild
         ? {
             ...fallback.combatBuild,

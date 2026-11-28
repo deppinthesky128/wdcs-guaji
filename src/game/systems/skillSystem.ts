@@ -1,9 +1,49 @@
 import { MasteryProgress, SkillId, SkillProgress } from '../types';
 
 export const MAX_SKILL_LEVEL = 99;
+export const MAX_GATHERING_SKILL_LEVEL = 999;
 export const MAX_MASTERY_LEVEL = 99;
 export const IMMORTAL_BRANCH_TRAIN_HOURS = 240;
 export const IMMORTAL_BRANCH_TRAIN_SECONDS = IMMORTAL_BRANCH_TRAIN_HOURS * 3600;
+
+export const GATHERING_SKILL_IDS: readonly SkillId[] = [
+  'mining',
+  'woodcutting',
+  'herbalism',
+  'hunting',
+  'fishing',
+];
+
+export function isGatheringSkill(skillId?: SkillId): boolean {
+  return Boolean(skillId && GATHERING_SKILL_IDS.includes(skillId));
+}
+
+export function getMaxSkillLevel(skillId?: SkillId): number {
+  return isGatheringSkill(skillId) ? MAX_GATHERING_SKILL_LEVEL : MAX_SKILL_LEVEL;
+}
+
+export interface GatheringSkillBonuses {
+  /** Additional multiplier on gathering output (e.g. 0.5 = +50% output, up to +200% at Lv.999) */
+  yieldBonusPct: number;
+  /** Additional gathering speed multiplier (up to +50% speed at Lv.999) */
+  speedBonusPct: number;
+  /** Additional rare drop chance bonus (up to +30% at Lv.999) */
+  rareDropBonusPct: number;
+}
+
+/**
+ * Progressive passive bonuses granted by life gathering skills (Lv.1 -> Lv.999)
+ * so leveling past Lv.99 continues to meaningfully boost gathering output and speed.
+ */
+export function getGatheringSkillBonuses(level: number): GatheringSkillBonuses {
+  const clamped = Math.max(1, Math.min(MAX_GATHERING_SKILL_LEVEL, Math.floor(level)));
+  const effLevels = clamped - 1;
+  return {
+    yieldBonusPct: Math.min(2.0, Math.round(effLevels * 0.002 * 1000) / 1000),
+    speedBonusPct: Math.min(0.5, Math.round(effLevels * 0.0005 * 10000) / 10000),
+    rareDropBonusPct: Math.min(0.3, Math.round(effLevels * 0.0003 * 10000) / 10000),
+  };
+}
 
 export function xpForSkillLevel(level: number): number {
   if (level <= 1) return 60;
@@ -40,13 +80,15 @@ export function xpForPlayerLevel(level: number): number {
 
 export function addSkillXp(
   current: SkillProgress,
-  amount: number
+  amount: number,
+  skillId?: SkillId
 ): { next: SkillProgress; levelsGained: number } {
+  const maxLvl = getMaxSkillLevel(skillId);
   let level = current.level;
   let xp = current.xp + Math.max(0, amount);
   let levelsGained = 0;
 
-  while (level < MAX_SKILL_LEVEL) {
+  while (level < maxLvl) {
     const req = xpForSkillLevel(level);
     if (xp >= req) {
       xp -= req;
@@ -56,7 +98,8 @@ export function addSkillXp(
       break;
     }
   }
-  if (level >= MAX_SKILL_LEVEL) {
+  if (level >= maxLvl) {
+    level = maxLvl;
     xp = 0;
   }
   const cleanXp = Math.round(xp * 10000) / 10000;

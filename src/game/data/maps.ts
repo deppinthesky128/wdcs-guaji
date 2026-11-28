@@ -1,6 +1,12 @@
 import { MapDefinition, MonsterDefinition, NpcDefinition } from '../types';
 import { VOLUME2_MAPS, VOLUME2_MONSTERS, VOLUME2_NPCS } from './volume2Data';
 import { ENDGAME_MAPS, ENDGAME_MONSTERS } from './endgameBossData';
+import {
+  VOLUME3_EIGHT_REGIONS_MAPS,
+  VOLUME3_EIGHT_REGIONS_MONSTERS,
+  VOLUME3_EIGHT_REGIONS_NPCS,
+} from './eightRegionsData';
+import { VOLUME4_MAPS, VOLUME4_MONSTERS, VOLUME4_NPCS } from './upperRealmWorldData';
 
 export const TITLE_BG_IMAGE = '/src/assets/images/title_bg_1795761139417.jpg';
 export const BAMBOO_BG_IMAGE = '/src/assets/images/map_bamboo_forest_1795761139688.jpg';
@@ -325,6 +331,8 @@ export const MAPS: Record<string, MapDefinition> = {
     specialRuleSummary: '禁区终极域：仙王至仙帝终极试炼之所，危机四伏但产出至高帝道本源。',
   },
   ...VOLUME2_MAPS,
+  ...VOLUME3_EIGHT_REGIONS_MAPS,
+  ...VOLUME4_MAPS,
   ...ENDGAME_MAPS,
 };
 
@@ -468,6 +476,8 @@ export const NPCS: Record<string, NpcDefinition> = {
     modId: 'perfect_zhetian',
   },
   ...VOLUME2_NPCS,
+  ...VOLUME3_EIGHT_REGIONS_NPCS,
+  ...VOLUME4_NPCS,
 };
 
 const RAW_REGULAR_MONSTERS: Record<string, MonsterDefinition> = {
@@ -779,6 +789,7 @@ const RAW_REGULAR_MONSTERS: Record<string, MonsterDefinition> = {
       { itemId: 'ore_silver', chance: 0.95, minQty: 2, maxQty: 4 },
       { itemId: 'pill_bone_marrow', chance: 0.75, minQty: 1, maxQty: 2 },
       { itemId: 'eq_silver_sword', chance: 0.4, minQty: 1, maxQty: 1 },
+      { itemId: 'eq_beast_hide_belt', chance: 0.25, minQty: 1, maxQty: 1 },
     ],
     description: '上古匠师铸造的玄铁战傀，镇守矿洞最深处。',
   },
@@ -804,6 +815,9 @@ const RAW_REGULAR_MONSTERS: Record<string, MonsterDefinition> = {
       { itemId: 'ore_silver', chance: 0.65, minQty: 1, maxQty: 3 },
       { itemId: 'herb_ginseng', chance: 0.45, minQty: 1, maxQty: 2 },
       { itemId: 'eq_cloud_boots', chance: 0.14, minQty: 1, maxQty: 1 },
+      { itemId: 'eq_steel_war_helmet', chance: 0.14, minQty: 1, maxQty: 1 },
+      { itemId: 'eq_jade_dew_earring', chance: 0.14, minQty: 1, maxQty: 1 },
+      { itemId: 'eq_spirit_rhino_eyewear', chance: 0.12, minQty: 1, maxQty: 1 },
     ],
     description: '吞吐山石浊气的妖化凶狼，爪锋可裂石。',
   },
@@ -828,6 +842,8 @@ const RAW_REGULAR_MONSTERS: Record<string, MonsterDefinition> = {
       { itemId: 'pill_meridian_open', chance: 0.85, minQty: 1, maxQty: 2 },
       { itemId: 'eq_xuan_iron_blade', chance: 0.35, minQty: 1, maxQty: 1 },
       { itemId: 'eq_xuan_iron_armor', chance: 0.35, minQty: 1, maxQty: 1 },
+      { itemId: 'eq_rock_breaker_gloves', chance: 0.28, minQty: 1, maxQty: 1 },
+      { itemId: 'eq_steel_battle_pants', chance: 0.28, minQty: 1, maxQty: 1 },
     ],
     description: '凝聚乱石谷百年地煞而成的岩魔霸主，撼地裂空。',
   },
@@ -856,6 +872,10 @@ const RAW_REGULAR_MONSTERS: Record<string, MonsterDefinition> = {
       { itemId: 'ore_xuan_iron', chance: 0.55, minQty: 1, maxQty: 2 },
       { itemId: 'eq_flame_ring', chance: 0.12, minQty: 1, maxQty: 1 },
       { itemId: 'eq_crimson_shoulder', chance: 0.1, minQty: 1, maxQty: 1 },
+      { itemId: 'eq_xuan_iron_helmet', chance: 0.12, minQty: 1, maxQty: 1 },
+      { itemId: 'eq_crimson_flame_earring', chance: 0.12, minQty: 1, maxQty: 1 },
+      { itemId: 'eq_insight_xuan_eyewear', chance: 0.11, minQty: 1, maxQty: 1 },
+      { itemId: 'eq_mountain_guard_belt', chance: 0.11, minQty: 1, maxQty: 1 },
     ],
     description: '浴火而生的赤红妖兽，吐息炙热，体内凝有火行妖核。',
   },
@@ -884,6 +904,8 @@ const RAW_REGULAR_MONSTERS: Record<string, MonsterDefinition> = {
       { itemId: 'pill_spirit_awaken', chance: 0.65, minQty: 1, maxQty: 1 },
       { itemId: 'pill_foundation', chance: 0.35, minQty: 1, maxQty: 1 },
       { itemId: 'eq_crimson_spirit_sword', chance: 0.45, minQty: 1, maxQty: 1 },
+      { itemId: 'eq_xuan_iron_gloves', chance: 0.28, minQty: 1, maxQty: 1 },
+      { itemId: 'eq_xuan_cloud_pants', chance: 0.28, minQty: 1, maxQty: 1 },
       { itemId: 'manual_crimson_qi', chance: 0.4, minQty: 1, maxQty: 1 },
     ],
     description: '雄踞赤焰山巅的半步妖丹霸主，斩杀此獠便证明武者已达凡俗极巅！',
@@ -911,6 +933,8 @@ const RAW_REGULAR_MONSTERS: Record<string, MonsterDefinition> = {
       { itemId: 'ore_spirit_jade', chance: 0.55, minQty: 1, maxQty: 2 },
       { itemId: 'pill_foundation', chance: 0.15, minQty: 1, maxQty: 1 },
       { itemId: 'eq_five_element_spirit_sword', chance: 0.08, minQty: 1, maxQty: 1 },
+      { itemId: 'eq_spirit_jade_crown', chance: 0.12, minQty: 1, maxQty: 1 },
+      { itemId: 'eq_azure_spirit_earring', chance: 0.12, minQty: 1, maxQty: 1 },
     ],
     description: '吸纳百年山林灵雾化形的草木灵怪，畏金行锋锐之术。',
   },
@@ -938,6 +962,7 @@ const RAW_REGULAR_MONSTERS: Record<string, MonsterDefinition> = {
       { itemId: 'pill_nascent_elixir', chance: 0.45, minQty: 1, maxQty: 1 },
       { itemId: 'pill_golden_core', chance: 0.25, minQty: 1, maxQty: 1 },
       { itemId: 'eq_five_element_spirit_sword', chance: 0.35, minQty: 1, maxQty: 1 },
+      { itemId: 'eq_dragon_grasp_gloves', chance: 0.24, minQty: 1, maxQty: 1 },
     ],
     description: '栖息于灵雾云海之上的水行真蛟，挥爪间风雨雷动。',
   },
@@ -1089,6 +1114,9 @@ const RAW_REGULAR_MONSTERS: Record<string, MonsterDefinition> = {
     drops: [
       { itemId: 'mat_primordial_blood', chance: 0.65, minQty: 1, maxQty: 2 },
       { itemId: 'ore_spirit_jade', chance: 0.7, minQty: 1, maxQty: 3 },
+      { itemId: 'eq_void_pupil_eyewear', chance: 0.12, minQty: 1, maxQty: 1 },
+      { itemId: 'eq_five_element_belt', chance: 0.12, minQty: 1, maxQty: 1 },
+      { itemId: 'eq_spirit_wind_pants', chance: 0.12, minQty: 1, maxQty: 1 },
     ],
     description: '身具洪荒神禽血脉的青鳞巨雕，翅羽如铁，盘旋于古原山脉。',
   },
@@ -1370,6 +1398,9 @@ const RAW_REGULAR_MONSTERS: Record<string, MonsterDefinition> = {
       { itemId: 'mat_xiangu_essence', chance: 0.75, minQty: 1, maxQty: 2 },
       { itemId: 'ore_immortal_gold', chance: 0.7, minQty: 2, maxQty: 4 },
       { itemId: 'pill_mahayana', chance: 0.25, minQty: 1, maxQty: 1 },
+      { itemId: 'eq_taixu_star_helmet', chance: 0.14, minQty: 1, maxQty: 1 },
+      { itemId: 'eq_immortal_gold_earring', chance: 0.14, minQty: 1, maxQty: 1 },
+      { itemId: 'eq_sky_eye_eyewear', chance: 0.12, minQty: 1, maxQty: 1 },
     ],
     description: '镇守九州仙墟遗迹的古老道傀，浑身铭刻上古阵纹。',
   },
@@ -1395,6 +1426,7 @@ const RAW_REGULAR_MONSTERS: Record<string, MonsterDefinition> = {
       { itemId: 'mat_xiangu_essence', chance: 1.0, minQty: 2, maxQty: 4 },
       { itemId: 'pill_tribulation', chance: 0.5, minQty: 1, maxQty: 1 },
       { itemId: 'eq_immortal_gold_sword', chance: 0.2, minQty: 1, maxQty: 1 },
+      { itemId: 'eq_star_shatter_gloves', chance: 0.22, minQty: 1, maxQty: 1 },
     ],
     description: '上古仙战中陨落的无上战魂，唯渡劫圆满者方可正面迎击。',
   },
@@ -1421,6 +1453,8 @@ const RAW_REGULAR_MONSTERS: Record<string, MonsterDefinition> = {
       { itemId: 'mat_exotic_blood', chance: 0.7, minQty: 1, maxQty: 2 },
       { itemId: 'ore_immortal_gold', chance: 0.85, minQty: 2, maxQty: 5 },
       { itemId: 'pill_golden_immortal', chance: 0.15, minQty: 1, maxQty: 1 },
+      { itemId: 'eq_taixu_sea_belt', chance: 0.14, minQty: 1, maxQty: 1 },
+      { itemId: 'eq_immortal_star_pants', chance: 0.14, minQty: 1, maxQty: 1 },
     ],
     description: '跨界攻打天穹雄关的域外魔族精锐，杀伐凌厉无匹。',
   },
@@ -1495,6 +1529,8 @@ const RAW_REGULAR_MONSTERS: Record<string, MonsterDefinition> = {
       { itemId: 'mat_dark_origin', chance: 0.65, minQty: 1, maxQty: 2 },
       { itemId: 'herb_immortal_medicine', chance: 0.9, minQty: 3, maxQty: 5 },
       { itemId: 'pill_daluo_immortal', chance: 0.2, minQty: 1, maxQty: 1 },
+      { itemId: 'eq_golden_immortal_crown', chance: 0.12, minQty: 1, maxQty: 1 },
+      { itemId: 'eq_venerable_dao_earring', chance: 0.12, minQty: 1, maxQty: 1 },
     ],
     description: '沉眠古星渊深处的远古皇者投影，周身缭绕星辰杀气。',
   },
@@ -1519,6 +1555,7 @@ const RAW_REGULAR_MONSTERS: Record<string, MonsterDefinition> = {
     drops: [
       { itemId: 'mat_dark_origin', chance: 1.0, minQty: 2, maxQty: 4 },
       { itemId: 'pill_immortal_venerable', chance: 0.5, minQty: 1, maxQty: 1 },
+      { itemId: 'eq_eternal_mirror_eyewear', chance: 0.16, minQty: 1, maxQty: 1 },
     ],
     description: '自绝域深渊逸散的一缕太古至尊道念投影，极其凶险。',
   },
@@ -1545,6 +1582,8 @@ const RAW_REGULAR_MONSTERS: Record<string, MonsterDefinition> = {
       { itemId: 'mat_dark_origin', chance: 0.75, minQty: 1, maxQty: 3 },
       { itemId: 'ore_immortal_gold', chance: 0.9, minQty: 3, maxQty: 6 },
       { itemId: 'eq_emperor_dao_blade', chance: 0.08, minQty: 1, maxQty: 1 },
+      { itemId: 'eq_immortal_king_gauntlets', chance: 0.1, minQty: 1, maxQty: 1 },
+      { itemId: 'eq_hunyuan_emperor_belt', chance: 0.1, minQty: 1, maxQty: 1 },
     ],
     description: '侵染无尽仙海黑雾的堕落古修，挥手间浪涛崩碎洞天。',
   },
@@ -1569,6 +1608,7 @@ const RAW_REGULAR_MONSTERS: Record<string, MonsterDefinition> = {
     drops: [
       { itemId: 'mat_dark_origin', chance: 1.0, minQty: 4, maxQty: 7 },
       { itemId: 'pill_immortal_king', chance: 0.5, minQty: 1, maxQty: 1 },
+      { itemId: 'eq_sky_tread_immortal_pants', chance: 0.18, minQty: 1, maxQty: 1 },
     ],
     description: '迷失于无尽仙海黑暗潮汐的古代仙王巨头，一击便可湮灭大千世界。',
   },
@@ -1621,6 +1661,8 @@ const RAW_REGULAR_MONSTERS: Record<string, MonsterDefinition> = {
     description: '无尽仙海终极古域凝聚的一缕仙帝级道劫投影！战力远超准仙帝数倍，唯有集齐至高底蕴与仙帝丹引方可迎战！',
   },
   ...VOLUME2_MONSTERS,
+  ...VOLUME3_EIGHT_REGIONS_MONSTERS,
+  ...VOLUME4_MONSTERS,
 };
 
 function applyStage7RegularMonsterBalance(

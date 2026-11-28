@@ -7,7 +7,12 @@ import { formatCompactCn } from '../game/format';
 import { getMapAppearingCharacters } from '../game/systems/characterAppearanceSystem';
 import { checkBossAvailability } from '../game/systems/combatSystem';
 import { getMapClues } from '../game/systems/historicalClueSystem';
-import { VOLUME1_MAP_CHAIN } from '../game/data/explorationData';
+import {
+  VOLUME1_MAP_CHAIN,
+  VOLUME2_MAP_CHAIN,
+  VOLUME3_EIGHT_REGIONS_CHAIN,
+  VOLUME4_ALL_MAP_CHAIN,
+} from '../game/data/explorationData';
 import {
   formatCountdownMmSs,
   getMapExplorationStatus,
@@ -106,6 +111,15 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       if (!pzModEnabled) return true;
       if (state.unlockedMaps.includes(m.id)) return true;
       if (VOLUME1_MAP_CHAIN.includes(m.id)) return true;
+      if (VOLUME2_MAP_CHAIN.includes(m.id) && state.lore.plotFlags.includes('flag_v1_kunpeng_qualified')) {
+        return true;
+      }
+      if (
+        VOLUME3_EIGHT_REGIONS_CHAIN.includes(m.id) &&
+        (state.lore.plotFlags.includes('flag_v2_kunpeng_trial_cleared') || state.tenFiends?.qualified)
+      ) {
+        return true;
+      }
       const reqEra = m.unlockCondition.requiredEraId ?? m.eraId;
       if (!reqEra || reqEra === 'mortal_jianghu') return true;
       return state.lore.unlockedEras.includes(reqEra);
@@ -125,13 +139,28 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
   const mapClues = pzModEnabled ? getMapClues(state, selectedMap.id) : [];
   const mapCharacters = pzModEnabled ? getMapAppearingCharacters(state, selectedMap.id) : [];
   const activeNpc = npcs.find((n) => n.id === activeNpcId) ?? npcs[0] ?? null;
+  const isExplorationChainMap =
+    VOLUME1_MAP_CHAIN.includes(selectedMap.id) ||
+    VOLUME2_MAP_CHAIN.includes(selectedMap.id) ||
+    VOLUME3_EIGHT_REGIONS_CHAIN.includes(selectedMap.id) ||
+    VOLUME4_ALL_MAP_CHAIN.includes(selectedMap.id);
   const v1Summary =
-    pzModEnabled && VOLUME1_MAP_CHAIN.includes(selectedMap.id)
+    pzModEnabled && isExplorationChainMap
       ? getMapExplorationStatus(state, selectedMap.id)
       : null;
 
   const safeMaps = visibleMaps.filter((m) => m.type === 'safe');
-  const adventureMaps = visibleMaps.filter((m) => m.type === 'adventure');
+  const eightRegionsMaps = visibleMaps.filter((m) => m.regionGroup === 'eight_regions');
+  const upperRealmMaps = visibleMaps.filter(
+    (m) => m.regionGroup === 'upper_provinces' || m.regionGroup === 'xiangu_ruins'
+  );
+  const adventureMaps = visibleMaps.filter(
+    (m) =>
+      m.type === 'adventure' &&
+      m.regionGroup !== 'eight_regions' &&
+      m.regionGroup !== 'upper_provinces' &&
+      m.regionGroup !== 'xiangu_ruins'
+  );
 
   return (
     <div className="space-y-6">
@@ -215,6 +244,117 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
         </div>
       </div>
 
+      {/* Volume 3 Lower Realm Eight Regions Grouped Atlas (Mod Only) */}
+      {eightRegionsMaps.length > 0 && (
+        <div
+          data-testid="worldmap-eight-regions-group"
+          className="p-4 bg-[#151921] border border-[#C9A96E]/25 rounded-xs space-y-2.5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xs font-semibold text-[#E2C896] tracking-wider">
+              第三卷 · 下界八域（荒·火·石·沧·青·雷·魔·玄 · 可自由往返）
+            </h2>
+            <span className="text-[11px] font-num text-[#8E8677]">
+              已解锁 {eightRegionsMaps.filter((m) => state.unlockedMaps.includes(m.id)).length} /{' '}
+              {eightRegionsMaps.length} 域
+            </span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            {eightRegionsMaps.map((m) => {
+              const unlocked = state.unlockedMaps.includes(m.id);
+              const active = selectedMapId === m.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedMapId(m.id);
+                    setActiveNpcId(null);
+                    if (unlocked) onTravelMap(m.id);
+                  }}
+                  className={`px-3 py-2 text-xs rounded-xs border text-left transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-[#C9A96E] text-[#111317] border-[#C9A96E] font-semibold'
+                      : unlocked
+                        ? 'bg-[#1A1F29] text-[#E8E2D5] border-[#E8E2D5]/12 hover:border-[#C9A96E]/55'
+                        : 'bg-[#12151B] text-[#6B655B] border-[#E8E2D5]/6'
+                  }`}
+                >
+                  <div className="truncate">
+                    {m.name} {!unlocked && '(未解锁)'}
+                  </div>
+                  {m.regionTheme && (
+                    <div
+                      className={`text-[10px] truncate mt-0.5 ${
+                        active ? 'text-[#2B2214]' : 'text-[#8E8677]'
+                      }`}
+                    >
+                      {m.regionTheme}
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Volume 4 Three Thousand Dao Provinces & Xiangu Ruins Grouped Atlas (Mod Only) */}
+      {upperRealmMaps.length > 0 && (
+        <div
+          data-testid="worldmap-upper-realm-group"
+          className="p-4 bg-[#151921] border border-[#9E7AC4]/35 rounded-xs space-y-2.5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xs font-semibold text-[#D8B4FE] tracking-wider">
+              第四卷 · 上界三千道州与仙古四层遗地（可自由往返）
+            </h2>
+            <span className="text-[11px] font-num text-[#8E8677]">
+              已解锁 {upperRealmMaps.filter((m) => state.unlockedMaps.includes(m.id)).length} /{' '}
+              {upperRealmMaps.length} 域
+            </span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+            {upperRealmMaps.map((m) => {
+              const unlocked = state.unlockedMaps.includes(m.id);
+              const active = selectedMapId === m.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedMapId(m.id);
+                    setActiveNpcId(null);
+                    if (unlocked) onTravelMap(m.id);
+                  }}
+                  className={`px-3 py-2 text-xs rounded-xs border text-left transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-[#9E7AC4] text-[#111317] border-[#9E7AC4] font-semibold'
+                      : unlocked
+                        ? 'bg-[#1A1F29] text-[#E8E2D5] border-[#E8E2D5]/12 hover:border-[#9E7AC4]/60'
+                        : 'bg-[#12151B] text-[#6B655B] border-[#E8E2D5]/6'
+                  }`}
+                >
+                  <div className="truncate">
+                    {m.name} {!unlocked && '(未解锁)'}
+                  </div>
+                  {m.regionTheme && (
+                    <div
+                      className={`text-[10px] truncate mt-0.5 ${
+                        active ? 'text-[#1D1229]' : 'text-[#8E8677]'
+                      }`}
+                    >
+                      {m.isOriginalProvince ? '[原创] ' : ''}
+                      {m.regionTheme}
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {/* Selected Map Banner + Details */}
       <section className="relative overflow-hidden border border-[#C9A96E]/20 rounded-xs bg-[#151921]">
         {selectedMap.backdropImage && (
@@ -293,8 +433,14 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
             {v1Summary && onOpenExploration && (
               <div className="mt-2 p-3 bg-[#181E28] border border-[#C9A96E]/30 rounded-xs flex flex-wrap items-center justify-between gap-2">
                 <div className="text-xs font-num text-[#D6CEBE]">
-                  第一卷古迹探索：<strong className="text-[#E2C896]">{v1Summary.statusLabel}</strong> ·
-                  主线 {v1Summary.mainDone}/{v1Summary.mainTotal} · 谜题 {v1Summary.puzzlesSolved}/{v1Summary.puzzlesTotal}
+                  {VOLUME3_EIGHT_REGIONS_CHAIN.includes(selectedMap.id)
+                    ? '第三卷下界八域探索'
+                    : VOLUME2_MAP_CHAIN.includes(selectedMap.id)
+                      ? '第二卷北海鲲鹏巢探索'
+                      : '第一卷古迹探索'}
+                  ：<strong className="text-[#E2C896]">{v1Summary.statusLabel}</strong> · 主线{' '}
+                  {v1Summary.mainDone}/{v1Summary.mainTotal} · 谜题 {v1Summary.puzzlesSolved}/
+                  {v1Summary.puzzlesTotal}
                 </div>
                 <button
                   type="button"

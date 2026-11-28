@@ -16,7 +16,7 @@ import {
 } from '../game/systems/modSystem';
 import { formatCompactCn } from '../game/format';
 import { getTechniqueUpgradeCost } from '../game/systems/realmSystem';
-import { exportSaveJson } from '../game/systems/saveSystem';
+import { exportEncryptedSave } from '../game/systems/saveSystem';
 import { getUnlockedTechniqueSlots } from '../game/systems/statsSystem';
 import { AutoSettings, GameState, ModPackId } from '../game/types';
 
@@ -62,7 +62,7 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
   onResetSave,
 }) => {
   const [importText, setImportText] = useState('');
-  const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const [statusMsg, setStatusMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const [cdkInput, setCdkInput] = useState('');
   const [cdkFeedback, setCdkFeedback] = useState<{ ok: boolean; text: string } | null>(null);
@@ -553,17 +553,20 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
 
   // SETTINGS & SAVE MANAGEMENT
   const handleCopyExport = () => {
-    const json = exportSaveJson(state);
-    setImportText(json);
+    const token = exportEncryptedSave(state);
+    setImportText(token);
     if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(json).catch(() => {});
+      navigator.clipboard.writeText(token).catch(() => {});
     }
-    setStatusMsg('存档 JSON 已导出至下方文本框并尝试复制到剪贴板。');
+    setStatusMsg({
+      ok: true,
+      text: '加密存档码（WDCS1 防篡改格式）已导出至下方文本框并尝试复制到剪贴板。',
+    });
   };
 
   const handleImportSubmit = () => {
     const res = onImportJson(importText);
-    setStatusMsg(res.message);
+    setStatusMsg({ ok: res.ok, text: res.message });
   };
 
   return (
@@ -760,7 +763,7 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
               type="button"
               onClick={() => {
                 onManualSave();
-                setStatusMsg('已立即保存当前游戏进度。');
+                setStatusMsg({ ok: true, text: '已立即加密保存当前游戏进度。' });
               }}
               className="px-3.5 py-1.5 text-xs bg-[#C9A96E] text-[#111317] font-semibold rounded-xs cursor-pointer"
             >
@@ -771,7 +774,7 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
               onClick={handleCopyExport}
               className="px-3.5 py-1.5 text-xs border border-[#C9A96E]/40 text-[#E2C896] rounded-xs cursor-pointer"
             >
-              导出 JSON 存档
+              导出加密存档
             </button>
             <button
               type="button"
@@ -785,15 +788,15 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
 
         <div className="space-y-2">
           <label htmlFor="save-json-area" className="block text-xs text-[#A8A090]">
-            JSON 存档导入 / 导出文本区
+            加密存档导入 / 导出文本区（WDCS1 加密校验 · 防篡改）
           </label>
           <textarea
             id="save-json-area"
             rows={5}
             value={importText}
             onChange={(e) => setImportText(e.target.value)}
-            placeholder="点击「导出 JSON 存档」获取备份，或粘贴已有 JSON 存档后点击导入..."
-            className="w-full p-3 bg-[#101319] border border-[#E8E2D5]/12 text-xs font-num text-[#D6CEBE] rounded-xs focus:border-[#C9A96E] focus:outline-none"
+            placeholder="点击「导出加密存档」生成防篡改密文（WDCS1. 开头），或粘贴本游戏导出的加密存档码后点击导入..."
+            className="w-full p-3 bg-[#101319] border border-[#E8E2D5]/12 text-xs font-num text-[#D6CEBE] rounded-xs focus:border-[#C9A96E] focus:outline-none break-all"
           />
           <div className="flex items-center justify-between gap-3">
             <button
@@ -801,7 +804,7 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
               onClick={handleImportSubmit}
               className="px-4 py-2 text-xs bg-[#222834] hover:bg-[#4C9A7A] hover:text-[#0D1114] text-[#7EC8A7] border border-[#4C9A7A]/40 rounded-xs cursor-pointer"
             >
-              导入存档数据
+              导入加密存档
             </button>
             {!confirmReset ? (
               <button
@@ -834,7 +837,14 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
               </div>
             )}
           </div>
-          {statusMsg && <p className="text-xs text-[#67B996] pt-1">{statusMsg}</p>}
+          {statusMsg && (
+            <p
+              data-testid="save-import-status"
+              className={`text-xs pt-1 ${statusMsg.ok ? 'text-[#67B996]' : 'text-[#E89B8E]'}`}
+            >
+              {statusMsg.text}
+            </p>
+          )}
         </div>
       </section>
     </div>

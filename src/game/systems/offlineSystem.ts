@@ -18,6 +18,7 @@ import {
 import {
   addMasteryXp,
   addSkillXp,
+  getGatheringSkillBonuses,
   getImmortalBranchXpPerSec,
   getMasteryBonuses,
   getWeaponSkillId,
@@ -71,7 +72,8 @@ export function calculateAndApplyOfflineProgress(
       state.cultivationXp += cultivationGained;
       state.skills[targetSkill] = addSkillXp(
         state.skills[targetSkill],
-        getImmortalBranchXpPerSec() * durationSec
+        getImmortalBranchXpPerSec() * durationSec,
+        targetSkill
       ).next;
     } else {
       const modeMult = state.activity.type === 'cultivating' ? 1.35 : 0.45;
@@ -81,9 +83,9 @@ export function calculateAndApplyOfflineProgress(
       state.cultivationXp += cultivationGained;
 
       const iqXp = Math.floor(durationSec * 0.4 * stats.skillXpMult);
-      state.skills.internalQi = addSkillXp(state.skills.internalQi, iqXp).next;
+      state.skills.internalQi = addSkillXp(state.skills.internalQi, iqXp, 'internalQi').next;
       if (state.stage === 'immortal') {
-        state.skills.qiBreathing = addSkillXp(state.skills.qiBreathing, iqXp).next;
+        state.skills.qiBreathing = addSkillXp(state.skills.qiBreathing, iqXp, 'qiBreathing').next;
       }
     }
     state.currentHp = stats.maxHp;
@@ -95,14 +97,20 @@ export function calculateAndApplyOfflineProgress(
       activitySummary = `${SKILLS[action.skillId].name}：${action.name}`;
       const masteryLvl = state.mastery[action.id]?.level ?? 1;
       const mBonus = getMasteryBonuses(masteryLvl);
-      const effectiveDur = Math.max(0.8, action.durationSec / mBonus.speedMult);
+      const gBonus = getGatheringSkillBonuses(state.skills[action.skillId]?.level ?? 1);
+      const effectiveDur = Math.max(
+        0.6,
+        action.durationSec / (mBonus.speedMult * (1 + gBonus.speedBonusPct))
+      );
       const completions = Math.floor(durationSec / effectiveDur);
 
       if (completions > 0) {
         const avgQty = (action.outputQty[0] + action.outputQty[1]) / 2;
         const totalOut = Math.max(
           1,
-          Math.round(completions * avgQty * (1 + mBonus.doubleYieldChance))
+          Math.round(
+            completions * avgQty * (1 + gBonus.yieldBonusPct) * (1 + mBonus.doubleYieldChance)
+          )
         );
         addItemToInventory(state, action.outputItemId, totalOut);
         recordItem(action.outputItemId, totalOut);
@@ -110,7 +118,7 @@ export function calculateAndApplyOfflineProgress(
 
         if (action.rareDrop) {
           const rareCount = Math.floor(
-            completions * (action.rareDrop.chance + mBonus.rareDropBonus)
+            completions * (action.rareDrop.chance + mBonus.rareDropBonus + gBonus.rareDropBonusPct)
           );
           if (rareCount > 0) {
             addItemToInventory(state, action.rareDrop.itemId, rareCount);
@@ -119,7 +127,11 @@ export function calculateAndApplyOfflineProgress(
         }
 
         const totalSkillXp = Math.floor(completions * action.xpGain * stats.skillXpMult);
-        state.skills[action.skillId] = addSkillXp(state.skills[action.skillId], totalSkillXp).next;
+        state.skills[action.skillId] = addSkillXp(
+          state.skills[action.skillId],
+          totalSkillXp,
+          action.skillId
+        ).next;
         state.mastery[action.id] = addMasteryXp(
           state.mastery[action.id],
           completions * action.masteryXpGain
@@ -181,7 +193,11 @@ export function calculateAndApplyOfflineProgress(
         });
 
         const totalSkillXp = Math.floor(crafts * recipe.xpGain * stats.skillXpMult);
-        state.skills[recipe.skillId] = addSkillXp(state.skills[recipe.skillId], totalSkillXp).next;
+        state.skills[recipe.skillId] = addSkillXp(
+          state.skills[recipe.skillId],
+          totalSkillXp,
+          recipe.skillId
+        ).next;
         state.mastery[recipe.id] = addMasteryXp(
           state.mastery[recipe.id],
           crafts * recipe.masteryXpGain

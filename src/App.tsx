@@ -25,6 +25,8 @@ import { RightSidebar } from './components/RightSidebar';
 import { SkillsCraftingView } from './components/SkillsCraftingView';
 import { TalentsView } from './components/TalentsView';
 import { TitleScreen } from './components/TitleScreen';
+import { UpperRealmView } from './components/UpperRealmView';
+import { VirtualGodRealmView } from './components/VirtualGodRealmView';
 import { WorldMapView } from './components/WorldMapView';
 import { EXPLORATION_NODES, EXPLORATION_PUZZLES } from './game/data/explorationData';
 import { getRealmByIndex } from './game/data/realms';
@@ -119,8 +121,8 @@ import {
   clearSavedGame,
   createInitialGameState,
   hasSavedGame,
+  importEncryptedSave,
   loadGameFromStorage,
-  parseSaveJson,
   saveGameToStorage,
 } from './game/systems/saveSystem';
 import { computeDerivedStats } from './game/systems/statsSystem';
@@ -130,6 +132,33 @@ import {
   unlockTalent,
 } from './game/systems/talentsSystem';
 import { advanceKunpengStage, syncTenFiendsProgress } from './game/systems/tenFiendsSystem';
+import {
+  challengeGeniusRival,
+  challengeRealmRecordProjection,
+  enterVirtualGodRealm,
+  leaveRealmRecordProjection,
+  purchaseVirtualGodShopItem,
+  restVirtualGodSpirit,
+  runKunpengStyleSynergyDrill,
+  runVirtualGodTrial,
+} from './game/systems/virtualGodRealmSystem';
+import {
+  advanceSkyHornAntTrial,
+  challengeAcademyRanking,
+  completeAcademyQuest,
+  completeFactionCommission,
+  enrollCelestialAcademy,
+  enterUpperRealm,
+  makeFactionDiplomaticChoice,
+  purchaseAcademyShopItem,
+  purchaseFactionShopItem,
+  recordCaoYushengClue,
+  runGeniusCompetitionEvent,
+  selectAcademyMentor,
+  syncUpperRealmProgress,
+  triggerYuechanQingyiInteraction,
+  visitAcademyZone,
+} from './game/systems/upperRealmSystem';
 import {
   AutoCombatStrategy,
   AutoSettings,
@@ -150,6 +179,8 @@ type NavTab =
   | 'home'
   | 'map'
   | 'exploration'
+  | 'virtualGodRealm'
+  | 'upperRealm'
   | 'combat'
   | 'cultivation'
   | 'talents'
@@ -169,6 +200,8 @@ const NAV_ITEMS: { id: NavTab; label: string; shortLabel: string }[] = [
   { id: 'home', label: '角色总览', shortLabel: '角色' },
   { id: 'map', label: '世界地图', shortLabel: '地图' },
   { id: 'exploration', label: '古迹探索', shortLabel: '探索' },
+  { id: 'virtualGodRealm', label: '虚神界', shortLabel: '虚神' },
+  { id: 'upperRealm', label: '三千道州', shortLabel: '道州' },
   { id: 'combat', label: '挂机战斗', shortLabel: '战斗' },
   { id: 'cultivation', label: '境界修炼', shortLabel: '修炼' },
   { id: 'talents', label: '天赋神通', shortLabel: '神通' },
@@ -655,13 +688,13 @@ export default function App() {
   };
 
   const handleImportJson = (raw: string): { ok: boolean; message: string } => {
-    const parsed = parseSaveJson(raw);
-    if (!parsed) {
-      return { ok: false, message: '存档 JSON 格式无效，请检查内容是否完整。' };
+    const res = importEncryptedSave(raw);
+    if (!res.ok) {
+      return { ok: false, message: res.reason };
     }
-    persistIfFormal(parsed);
-    setGameState(parsed);
-    return { ok: true, message: `成功导入存档：【${parsed.playerName}】！` };
+    persistIfFormal(res.state);
+    setGameState(res.state);
+    return { ok: true, message: `成功导入加密存档：【${res.state.playerName}】！` };
   };
 
   const handleSimulateOfflineDemo = (seconds: number) => {
@@ -831,7 +864,13 @@ export default function App() {
       persistIfFormal(next);
       return next;
     });
-    if (!enabled && (activeTab === 'chronicle' || activeTab === 'exploration')) {
+    if (
+      !enabled &&
+      (activeTab === 'chronicle' ||
+        activeTab === 'exploration' ||
+        activeTab === 'virtualGodRealm' ||
+        activeTab === 'upperRealm')
+    ) {
       setActiveTab('settings');
     }
     soundEngine.playClick();
@@ -930,6 +969,93 @@ export default function App() {
     persistIfFormal(next);
     showToast(res.message);
     if (res.ok) soundEngine.playBreakthrough();
+    else soundEngine.playClick();
+    return res;
+  };
+
+  const handleEnterVirtualGodRealm = () => {
+    const next = structuredClone(latestStateRef.current);
+    const res = enterVirtualGodRealm(next);
+    setGameState(next);
+    persistIfFormal(next);
+    showToast(res.message);
+    if (res.ok) soundEngine.playBreakthrough();
+    else soundEngine.playClick();
+    return res;
+  };
+
+  const handleRestVirtualGodSpirit = () => {
+    const next = structuredClone(latestStateRef.current);
+    const res = restVirtualGodSpirit(next);
+    setGameState(next);
+    persistIfFormal(next);
+    showToast(res.message);
+    soundEngine.playClick();
+    return res;
+  };
+
+  const handleRunVirtualGodTrial = (trialId: string, puzzleAnswerId?: string) => {
+    const next = structuredClone(latestStateRef.current);
+    const res = runVirtualGodTrial(next, trialId, { puzzleAnswerId });
+    setGameState(next);
+    persistIfFormal(next);
+    showToast(res.message);
+    if (res.won) soundEngine.playBreakthrough();
+    else soundEngine.playClick();
+    return res;
+  };
+
+  const handleChallengeGeniusRival = (rivalId: string) => {
+    const next = structuredClone(latestStateRef.current);
+    const res = challengeGeniusRival(next, rivalId);
+    setGameState(next);
+    persistIfFormal(next);
+    showToast(res.message);
+    if (res.won) soundEngine.playBreakthrough();
+    else soundEngine.playClick();
+    return res;
+  };
+
+  const handleLeaveRealmRecord = () => {
+    const next = structuredClone(latestStateRef.current);
+    const res = leaveRealmRecordProjection(next);
+    setGameState(next);
+    persistIfFormal(next);
+    showToast(res.message);
+    if (res.ok) soundEngine.playBreakthrough();
+    else soundEngine.playClick();
+    return res;
+  };
+
+  const handleChallengeRealmRecord = (targetRealmIndex: number) => {
+    const next = structuredClone(latestStateRef.current);
+    const res = challengeRealmRecordProjection(next, targetRealmIndex);
+    setGameState(next);
+    persistIfFormal(next);
+    showToast(res.message);
+    if (res.won) soundEngine.playBreakthrough();
+    else soundEngine.playClick();
+    return res;
+  };
+
+  const handleRunKunpengDrill = (styleId: CombatStyleId) => {
+    const next = structuredClone(latestStateRef.current);
+    const res = runKunpengStyleSynergyDrill(next, styleId);
+    setGameState(next);
+    persistIfFormal(next);
+    showToast(res.message);
+    if (res.ok) soundEngine.playBreakthrough();
+    else soundEngine.playClick();
+    return res;
+  };
+
+  const handlePurchaseVgrShopItem = (shopItemId: string, targetTalentId?: string) => {
+    const next = structuredClone(latestStateRef.current);
+    const res = purchaseVirtualGodShopItem(next, shopItemId, targetTalentId);
+    setGameState(next);
+    persistIfFormal(next);
+    showToast(res.message);
+    if (res.ok) soundEngine.playCraft();
     else soundEngine.playClick();
     return res;
   };
@@ -1185,6 +1311,128 @@ export default function App() {
         next.currentHp = derivedReady.maxHp;
         next.currentQi = derivedReady.maxQi;
         showToast('沙盒：第二卷《北海鲲鹏巢》五层秘境、身法试炼与十凶传承殿已就绪！');
+      } else if (action === 'simulate_volume3_ready') {
+        toggleModPack(next, 'perfect_zhetian', true);
+        next.stage = 'immortal';
+        next.spiritRoot.awakened = true;
+        if (next.realmIndex < 20) next.realmIndex = 20;
+        next.skills.footwork.level = Math.max(35, next.skills.footwork.level);
+        const v3Flags = [
+          'flag_v1_kunpeng_qualified',
+          'flag_v2_bh_entered',
+          'flag_v2_beihai_outer_cleared',
+          'flag_v2_outer_nest_cleared',
+          'flag_v2_outer_hall_cleared',
+          'flag_v2_core_qualified',
+          'flag_v2_kunpeng_trial_cleared',
+          'flag_v2_ten_fiends_qualified',
+        ];
+        for (const fl of v3Flags) {
+          if (!next.lore.plotFlags.includes(fl)) next.lore.plotFlags.push(fl);
+        }
+        for (const cId of ['clue_stone_village_willow', 'clue_baiduan_ten_vicious']) {
+          if (!next.lore.discoveredClues.includes(cId)) next.lore.discoveredClues.push(cId);
+        }
+        addItemToInventory(next, 'item_kunpeng_inheritance_mark', 1);
+        for (const mId of ['kunpeng_trial_sanctum', 'region_huang']) {
+          if (!next.unlockedMaps.includes(mId)) next.unlockedMaps.push(mId);
+        }
+        for (const node of EXPLORATION_NODES) {
+          if (
+            node.category === 'main' &&
+            node.mapId === 'kunpeng_trial_sanctum' &&
+            !next.exploration!.completedNodes.includes(node.id)
+          ) {
+            next.exploration!.completedNodes.push(node.id);
+          }
+        }
+        syncAllWorldLore(next);
+        syncTenFiendsProgress(next);
+        if (next.tenFiends && next.tenFiends.entries.kunpeng.stage < 3) {
+          next.tenFiends.entries.kunpeng.stage = 3;
+        }
+        enterVirtualGodRealm(next);
+        syncUnlockedMaps(next);
+        const derivedReady = computeDerivedStats(next);
+        next.currentHp = derivedReady.maxHp;
+        next.currentQi = derivedReady.maxQi;
+        showToast('沙盒：第三卷《虚神界与下界八域》准入条件与荒域入口已全部就绪！');
+      } else if (action === 'simulate_volume4_ready') {
+        toggleModPack(next, 'perfect_zhetian', true);
+        next.stage = 'immortal';
+        next.spiritRoot.awakened = true;
+        if (next.realmIndex < 21) next.realmIndex = 21;
+        next.baseAttributes.strength = Math.max(next.baseAttributes.strength, 18000);
+        next.baseAttributes.constitution = Math.max(next.baseAttributes.constitution, 18000);
+        next.baseAttributes.agility = Math.max(next.baseAttributes.agility, 16000);
+        next.baseAttributes.boneRoot = Math.max(next.baseAttributes.boneRoot, 16000);
+        next.baseAttributes.comprehension = Math.max(next.baseAttributes.comprehension, 16000);
+        next.skills.mining.level = Math.max(76, next.skills.mining.level);
+        next.skills.herbalism.level = Math.max(76, next.skills.herbalism.level);
+        next.skills.hunting.level = Math.max(76, next.skills.hunting.level);
+        next.skills.fishing.level = Math.max(76, next.skills.fishing.level);
+        const v4PrepFlags = [
+          'flag_v1_kunpeng_qualified',
+          'flag_v2_kunpeng_trial_cleared',
+          'flag_v2_ten_fiends_qualified',
+          'flag_r3_xuan_cleared',
+          'flag_v3_eight_regions_cleared',
+          'flag_v4_upper_realm_entered',
+          'flag_v4_gate_cleared',
+          'flag_v4_prov_fire_cleared',
+          'flag_v4_prov_stone_cleared',
+          'flag_v4_prov_herb_cleared',
+          'flag_v4_prov_clan_cleared',
+          'flag_v4_prov_beast_cleared',
+          'flag_v4_prov_battle_cleared',
+          'flag_v4_prov_sin_cleared',
+          'flag_v4_academy_outer_cleared',
+        ];
+        for (const fl of v4PrepFlags) {
+          if (!next.lore.plotFlags.includes(fl)) next.lore.plotFlags.push(fl);
+        }
+        for (const cId of [
+          'clue_stone_village_willow',
+          'clue_baiduan_ten_vicious',
+          'clue_v4_gate_map',
+          'clue_v4_fire_yuechan_qingyi',
+          'clue_v4_clan_cao_reincarnation',
+          'clue_v4_beast_sky_ant',
+        ]) {
+          if (!next.lore.discoveredClues.includes(cId)) next.lore.discoveredClues.push(cId);
+        }
+        if (next.tenFiends) {
+          next.tenFiends.qualified = true;
+          next.tenFiends.entries.kunpeng.stage = Math.max(
+            next.tenFiends.entries.kunpeng.stage,
+            3
+          ) as 0 | 1 | 2 | 3 | 4 | 5;
+        }
+        enterVirtualGodRealm(next);
+        if (next.virtualGodRealm && next.virtualGodRealm.clearedTrials.length < 2) {
+          next.virtualGodRealm.clearedTrials = ['vgr_t_init_1', 'vgr_t_stele_1'];
+        }
+        enterUpperRealm(next);
+        // Mark 16 Vol4 nodes complete so Celestial Academy admission can be tested immediately
+        let addedNodes = 0;
+        for (const node of EXPLORATION_NODES) {
+          if (node.id.startsWith('node_v4_') && addedNodes < 16) {
+            if (!next.exploration!.completedNodes.includes(node.id)) {
+              next.exploration!.completedNodes.push(node.id);
+            }
+            addedNodes += 1;
+          }
+        }
+        addItemToInventory(next, 'mat_v4_fire_divine_crystal', 4);
+        addItemToInventory(next, 'mat_v4_academy_dao_ink', 4);
+        addItemToInventory(next, 'mat_upper_affix_crystal', 4);
+        syncAllWorldLore(next);
+        syncUpperRealmProgress(next);
+        syncUnlockedMaps(next);
+        const derivedReady = computeDerivedStats(next);
+        next.currentHp = derivedReady.maxHp;
+        next.currentQi = derivedReady.maxQi;
+        showToast('沙盒：第四卷《三千道州·上界风云》道州星图、仙古遗地与天神书院考核已全部就绪！');
       } else if (action === 'grant_test_resources') {
         next.copper += 500000;
         next.spiritRoot.spiritStones += 500;
@@ -1208,7 +1456,14 @@ export default function App() {
 
   const pzModEnabled = isModEnabled(gameState, 'perfect_zhetian');
   const visibleNavItems = NAV_ITEMS.filter((item) => {
-    if (item.id === 'chronicle' || item.id === 'exploration') return pzModEnabled;
+    if (
+      item.id === 'chronicle' ||
+      item.id === 'exploration' ||
+      item.id === 'virtualGodRealm' ||
+      item.id === 'upperRealm'
+    ) {
+      return pzModEnabled;
+    }
     if (item.id === 'dev') return Boolean(gameState.devModeUnlocked);
     return true;
   });
@@ -1438,6 +1693,122 @@ export default function App() {
               setPreferredSkillId(skillId);
               setActiveTab('skills');
             }}
+          />
+        )}
+
+        {activeTab === 'virtualGodRealm' && pzModEnabled && (
+          <VirtualGodRealmView
+            state={gameState}
+            onEnterVirtualGodRealm={handleEnterVirtualGodRealm}
+            onRestSpirit={handleRestVirtualGodSpirit}
+            onRunTrial={handleRunVirtualGodTrial}
+            onChallengeRival={handleChallengeGeniusRival}
+            onLeaveRealmRecord={handleLeaveRealmRecord}
+            onChallengeRealmRecord={handleChallengeRealmRecord}
+            onRunKunpengDrill={handleRunKunpengDrill}
+            onPurchaseShopItem={handlePurchaseVgrShopItem}
+            onNavigateToExploration={() => {
+              setPreferredExplorationMapId('region_huang');
+              setActiveTab('exploration');
+            }}
+          />
+        )}
+
+        {activeTab === 'upperRealm' && pzModEnabled && (
+          <UpperRealmView
+            state={gameState}
+            onEnterUpperRealm={() =>
+              mutateGame((d) => {
+                const res = enterUpperRealm(d);
+                showToast(res.message);
+              })
+            }
+            onTravelMap={(mapId) => {
+              handleTravelMap(mapId);
+              setActiveTab('map');
+            }}
+            onOpenExplorationMap={(mapId) => {
+              setPreferredExplorationMapId(mapId);
+              setActiveTab('exploration');
+            }}
+            onEnrollAcademy={() =>
+              mutateGame((d) => {
+                const res = enrollCelestialAcademy(d);
+                showToast(res.message);
+              })
+            }
+            onSelectMentor={(mentorId) =>
+              mutateGame((d) => {
+                const res = selectAcademyMentor(d, mentorId);
+                showToast(res.message);
+              })
+            }
+            onVisitAcademyZone={(zoneId) =>
+              mutateGame((d) => {
+                const res = visitAcademyZone(d, zoneId);
+                showToast(res.message);
+              })
+            }
+            onCompleteAcademyQuest={(questId) =>
+              mutateGame((d) => {
+                const res = completeAcademyQuest(d, questId);
+                showToast(res.message);
+              })
+            }
+            onBuyAcademyShop={(shopId) =>
+              mutateGame((d) => {
+                const res = purchaseAcademyShopItem(d, shopId);
+                showToast(res.message);
+              })
+            }
+            onChallengeAcademyRank={() =>
+              mutateGame((d) => {
+                const res = challengeAcademyRanking(d);
+                showToast(res.message);
+              })
+            }
+            onCompleteCommission={(commissionId) =>
+              mutateGame((d) => {
+                const res = completeFactionCommission(d, commissionId);
+                showToast(res.message);
+              })
+            }
+            onMakeDiplomaticChoice={(choiceId, optionId) =>
+              mutateGame((d) => {
+                const res = makeFactionDiplomaticChoice(d, choiceId, optionId);
+                showToast(res.message);
+              })
+            }
+            onBuyFactionShop={(shopId) =>
+              mutateGame((d) => {
+                const res = purchaseFactionShopItem(d, shopId);
+                showToast(res.message);
+              })
+            }
+            onRunCompetition={(eventId, answerOptionId) =>
+              mutateGame((d) => {
+                const res = runGeniusCompetitionEvent(d, eventId, answerOptionId);
+                showToast(res.message);
+              })
+            }
+            onYuechanQingyiAction={(stance) =>
+              mutateGame((d) => {
+                const res = triggerYuechanQingyiInteraction(d, stance);
+                showToast(res.message);
+              })
+            }
+            onAdvanceSkyHornAnt={() =>
+              mutateGame((d) => {
+                const res = advanceSkyHornAntTrial(d);
+                showToast(res.message);
+              })
+            }
+            onRecordCaoClue={(clueId) =>
+              mutateGame((d) => {
+                const res = recordCaoYushengClue(d, clueId);
+                showToast(res.message);
+              })
+            }
           />
         )}
 

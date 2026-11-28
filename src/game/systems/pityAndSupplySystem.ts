@@ -5,6 +5,14 @@ import { REALMS } from '../data/realms';
 import { CRAFTING_RECIPES, GATHERING_ACTIONS } from '../data/skills';
 import { QUESTS, SECTS } from '../data/techniques';
 import { TEN_FIEND_LIST } from '../data/tenFiendsData';
+import { VIRTUAL_GOD_SHOP_ITEMS, VIRTUAL_GOD_TRIALS } from '../data/virtualGodRealmData';
+import {
+  ACADEMY_QUESTS,
+  ACADEMY_SHOP_ITEMS,
+  GENIUS_COMPETITION_EVENTS,
+  UPPER_FACTION_COMMISSIONS,
+  UPPER_FACTION_SHOP_ITEMS,
+} from '../data/upperRealmSystemsData';
 import { DropEntry, GameState, ItemDefinition, MonsterDefinition } from '../types';
 import { getDisplayItem, getDisplayMap, getDisplayMonster, isModEnabled } from './modSystem';
 
@@ -268,6 +276,41 @@ export function auditMaterialSupplyChain(state: GameState): MaterialSupplyAuditE
           node.npcDialogue.grantItemBeforeComplete.itemId,
           `NPC剧情对话:${node.title}`
         );
+      }
+    }
+    for (const tr of VIRTUAL_GOD_TRIALS) {
+      for (const it of tr.rewards.items ?? []) {
+        addSource(it.itemId, `虚神界试炼:${tr.name}`);
+      }
+    }
+    for (const sh of VIRTUAL_GOD_SHOP_ITEMS) {
+      if (sh.rewardItemId) {
+        addSource(sh.rewardItemId, `虚神界兑换殿:${sh.name}`);
+      }
+    }
+    for (const sh of ACADEMY_SHOP_ITEMS) {
+      if (sh.rewardItemId) {
+        addSource(sh.rewardItemId, `天神书院藏经阁:${sh.name}`);
+      }
+    }
+    for (const aq of ACADEMY_QUESTS) {
+      for (const it of aq.rewardItems ?? []) {
+        addSource(it.itemId, `天神书院任务:${aq.title}`);
+      }
+    }
+    for (const sh of UPPER_FACTION_SHOP_ITEMS) {
+      if (sh.rewardItemId) {
+        addSource(sh.rewardItemId, `三千道州势力兑换:${sh.name}`);
+      }
+    }
+    for (const comm of UPPER_FACTION_COMMISSIONS) {
+      for (const it of comm.rewardItems ?? []) {
+        addSource(it.itemId, `道统势力委托:${comm.title}`);
+      }
+    }
+    for (const ev of GENIUS_COMPETITION_EVENTS) {
+      for (const it of ev.rewards.items ?? []) {
+        addSource(it.itemId, `三千州天才竞争:${ev.name}`);
       }
     }
   }

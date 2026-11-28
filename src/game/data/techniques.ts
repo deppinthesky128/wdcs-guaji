@@ -6,6 +6,8 @@ import {
   TechniqueDefinition,
 } from '../types';
 import { VOLUME2_QUESTS, VOLUME2_TECHNIQUES } from './volume2Data';
+import { VOLUME3_EIGHT_REGIONS_QUESTS } from './eightRegionsData';
+import { VOLUME4_QUESTS, VOLUME4_TECHNIQUES } from './upperRealmWorldData';
 
 export const TECHNIQUES: Record<string, TechniqueDefinition> = {
   tech_basic_qi: {
@@ -308,6 +310,7 @@ export const TECHNIQUES: Record<string, TechniqueDefinition> = {
     modId: 'perfect_zhetian',
   },
   ...VOLUME2_TECHNIQUES,
+  ...VOLUME4_TECHNIQUES,
 };
 
 export const QUESTS: QuestDefinition[] = [
@@ -535,6 +538,8 @@ export const QUESTS: QuestDefinition[] = [
     modId: 'perfect_zhetian',
   },
   ...VOLUME2_QUESTS,
+  ...VOLUME3_EIGHT_REGIONS_QUESTS,
+  ...Object.values(VOLUME4_QUESTS),
 ];
 
 export const SECTS: Record<string, SectDefinition> = {

@@ -8,7 +8,9 @@ import {
   getVisibleRecipes,
 } from '../game/systems/modSystem';
 import {
+  getGatheringSkillBonuses,
   getMasteryBonuses,
+  MAX_GATHERING_SKILL_LEVEL,
   xpForMasteryLevel,
   xpForSkillLevel,
 } from '../game/systems/skillSystem';
@@ -69,8 +71,12 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
   if (mode === 'skills') {
     const activeSkillDef = SKILLS[selectedGatherSkill];
     const activeSkillProg = state.skills[selectedGatherSkill];
+    const isMaxGatherLvl = activeSkillProg.level >= MAX_GATHERING_SKILL_LEVEL;
     const reqXp = xpForSkillLevel(activeSkillProg.level);
-    const xpPct = Math.min(100, (activeSkillProg.xp / Math.max(1, reqXp)) * 100);
+    const xpPct = isMaxGatherLvl
+      ? 100
+      : Math.min(100, (activeSkillProg.xp / Math.max(1, reqXp)) * 100);
+    const gBonus = getGatheringSkillBonuses(activeSkillProg.level);
     const actions = getVisibleGatheringActions(state).filter(
       (a) => a.skillId === selectedGatherSkill
     );
@@ -80,7 +86,7 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
         <div>
           <h1 className="font-serif-title text-2xl font-bold text-[#F5EFE3]">生活采集与技能精通</h1>
           <p className="text-xs text-[#A8A090] mt-1">
-            采集矿石、木材、草药与食材以支撑锻造与炼药循环；提升单项精通可解锁提速、双倍产出与珍稀掉落。
+            采集矿石、木材、草药与食材以支撑锻造与炼药循环；生活采集技能上限已开放至 Lv.{MAX_GATHERING_SKILL_LEVEL}，等级越高产出倍率、采集速度与珍稀掉落率越强。
           </p>
         </div>
 
@@ -101,7 +107,7 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
                     : 'bg-[#151921] text-[#D6CEBE] border-[#E8E2D5]/10 hover:border-[#C9A96E]/50'
                 }`}
               >
-                {sk.name} <span className="font-num ml-1">Lv.{prog.level}</span>
+                {sk.name} <span className="font-num ml-1">Lv.{prog.level}/{MAX_GATHERING_SKILL_LEVEL}</span>
               </button>
             );
           })}
@@ -110,15 +116,23 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
         {/* Active Gathering Skill Overview & Actions */}
         <section className="p-5 bg-[#151921] border border-[#C9A96E]/20 rounded-xs space-y-5">
           <div className="space-y-2">
-            <div className="flex items-baseline justify-between">
-              <h2 className="font-serif-title text-lg font-bold text-[#E2C896]">
-                {activeSkillDef.name} · Lv.{activeSkillProg.level}
+            <div className="flex items-baseline justify-between gap-2 flex-wrap">
+              <h2
+                data-testid="gathering-skill-level-heading"
+                className="font-serif-title text-lg font-bold text-[#E2C896]"
+              >
+                {activeSkillDef.name} · Lv.{activeSkillProg.level} / {MAX_GATHERING_SKILL_LEVEL}
               </h2>
               <span className="font-num text-xs text-[#A8A090]">
-                XP {activeSkillProg.xp} / {reqXp}
+                {isMaxGatherLvl ? '已臻 Lv.999 登峰造极' : `XP ${Math.floor(activeSkillProg.xp)} / ${reqXp}`}
               </span>
             </div>
             <p className="text-xs text-[#A8A090]">{activeSkillDef.description}</p>
+            <div className="flex flex-wrap gap-3 text-[11px] font-num text-[#67B996]">
+              <span>等级产出加成 +{(gBonus.yieldBonusPct * 100).toFixed(1)}%</span>
+              <span>等级采集提速 +{(gBonus.speedBonusPct * 100).toFixed(1)}%</span>
+              <span>等级珍材掉率 +{(gBonus.rareDropBonusPct * 100).toFixed(1)}%</span>
+            </div>
             <div className="h-1.5 bg-[#101319] rounded-xs overflow-hidden">
               <div
                 className="h-full bg-[#C9A96E] transition-transform duration-200 origin-left"
@@ -133,7 +147,10 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
               const mastery = state.mastery[act.id] ?? { level: 1, xp: 0 };
               const mReq = xpForMasteryLevel(mastery.level);
               const mBonus = getMasteryBonuses(mastery.level);
-              const effDur = Math.max(0.8, act.durationSec / mBonus.speedMult);
+              const effDur = Math.max(
+                0.6,
+                act.durationSec / (mBonus.speedMult * (1 + gBonus.speedBonusPct))
+              );
               const isRunning =
                 state.activity.type === 'gathering' && state.activity.actionId === act.id;
               const runPct =

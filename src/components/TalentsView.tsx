@@ -2,7 +2,8 @@ import React, { useMemo, useState } from 'react';
 import { MONSTERS } from '../game/data/maps';
 import { getRealmByIndex } from '../game/data/realms';
 import {
-  TAHUA_CHAIN_IDS,
+  MOD_TALENT_CHAINS_META,
+  TALENT_CHAIN_IDS_MAP,
   TALENT_TIER_META,
   TALENT_TIER_ORDER,
   TALENTS,
@@ -66,6 +67,8 @@ export const TalentsView: React.FC<TalentsViewProps> = ({
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [page, setPage] = useState(1);
+  const [selectedChainId, setSelectedChainId] = useState<string>('yuanshi_chain');
+  const [filterBySelectedChain, setFilterBySelectedChain] = useState<boolean>(false);
 
   const pzModEnabled = isModEnabled(state, 'perfect_zhetian');
   const entries = state.talents?.entries ?? {};
@@ -110,8 +113,15 @@ export const TalentsView: React.FC<TalentsViewProps> = ({
 
   const trimmedQuery = searchQuery.trim().toLowerCase();
 
+  const activeChainMeta =
+    MOD_TALENT_CHAINS_META.find((c) => c.id === selectedChainId) ?? MOD_TALENT_CHAINS_META[0];
+  const activeChainIds = TALENT_CHAIN_IDS_MAP[activeChainMeta.id] ?? [];
+
   const filtered = useMemo(() => {
     return visibleTalents.filter((t) => {
+      if (pzModEnabled && filterBySelectedChain && t.chainGroup !== activeChainMeta.id) {
+        return false;
+      }
       if (selectedTier !== 'all' && t.tier !== selectedTier) return false;
       const prog = entries[t.id];
       const owned = Boolean(prog?.unlocked);
@@ -124,7 +134,17 @@ export const TalentsView: React.FC<TalentsViewProps> = ({
       }
       return true;
     });
-  }, [visibleTalents, selectedTier, statusFilter, trimmedQuery, entries, checkById]);
+  }, [
+    visibleTalents,
+    pzModEnabled,
+    filterBySelectedChain,
+    activeChainMeta.id,
+    selectedTier,
+    statusFilter,
+    trimmedQuery,
+    entries,
+    checkById,
+  ]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
@@ -164,8 +184,8 @@ export const TalentsView: React.FC<TalentsViewProps> = ({
             催动中 <strong className="text-[#67B996]">{activeCount}</strong> 门
           </div>
           <div className="mt-0.5">
-            EX+++ <strong className="text-[#FF7875]">{ex3Owned}/10</strong> · UEX{' '}
-            <strong className="text-[#FFD700]">{uexOwned}/1</strong>
+            EX+++ <strong className="text-[#FF7875]">{ex3Owned}/{tierCounts['EX+++']}</strong> · UEX{' '}
+            <strong className="text-[#FFD700]">{uexOwned}/{tierCounts.UEX}</strong>
           </div>
         </div>
       </div>
@@ -199,29 +219,102 @@ export const TalentsView: React.FC<TalentsViewProps> = ({
         )}
       </section>
 
-      {/* Mod Exclusive: 13-Step 他化自在大法 Evolution Chain Tracker */}
+      {/* Mod Exclusive: 5 Major Talent Evolution Chains Tracker */}
       {pzModEnabled && (
         <section
           data-testid="tahua-evolution-chain"
-          className="p-4 bg-[#17151D] border border-[#FFD700]/30 rounded-xs space-y-3"
+          className="p-4 bg-[#17151D] border border-[#C9A96E]/35 rounded-xs space-y-3.5"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
             <div>
-              <h2 className="font-serif-title text-base font-bold text-[#FFD700]">
-                《他化自在大法》十三阶演化路径 · 古史探索传承链
+              <h2 className="font-serif-title text-base font-bold text-[#E2C896]">
+                太古五大神通演化主线 · 古史探索传承链
               </h2>
-              <p className="text-[11px] text-[#BDB5A5] mt-0.5">
-                自赤焰山脉序章「上苍之手(R)」起步，经石村全探索与隐藏机缘觉醒「柳神宝术(SR)」，贯通大荒、百断山、北海鲲鹏巢与界海终极古地，终成唯一无上帝法「他化自在大法-独断万古版(UEX)」。
+              <p className="text-[11px] text-[#A8A090] mt-0.5">
+                包含他化自在（13阶）与新增四大十一阶体系：原始真解、不灭肉身道、太古剑诀与六道轮回天功。每条线路皆有独立定位、终极特性与克制关系。
               </p>
             </div>
-            <span className="font-num text-xs text-[#FFD700] shrink-0">
-              演化进度 {TAHUA_CHAIN_IDS.filter((id) => Boolean(entries[id]?.unlocked)).length} /{' '}
-              {TAHUA_CHAIN_IDS.length}
-            </span>
+            <button
+              type="button"
+              data-testid="chain-filter-toggle"
+              onClick={() => {
+                setFilterBySelectedChain((prev) => !prev);
+                setPage(1);
+              }}
+              className={`px-3 py-1.5 text-xs rounded-xs border cursor-pointer whitespace-nowrap self-start lg:self-auto ${
+                filterBySelectedChain
+                  ? 'bg-[#C9A96E] text-[#111317] border-[#C9A96E] font-semibold'
+                  : 'bg-[#1D222E] text-[#E2C896] border-[#C9A96E]/40 hover:border-[#C9A96E]'
+              }`}
+            >
+              {filterBySelectedChain ? '已筛选：仅看当前演化链（点击还原）' : '下方列表仅看当前演化链'}
+            </button>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-7 gap-2">
-            {TAHUA_CHAIN_IDS.map((id, idx) => {
+          {/* 5-Chain Selector Tabs */}
+          <div className="flex flex-wrap gap-1.5">
+            {MOD_TALENT_CHAINS_META.map((chain) => {
+              const ids = TALENT_CHAIN_IDS_MAP[chain.id] ?? [];
+              const done = ids.filter((id) => Boolean(entries[id]?.unlocked)).length;
+              const isSelected = activeChainMeta.id === chain.id;
+              return (
+                <button
+                  key={chain.id}
+                  type="button"
+                  data-testid={`chain-tab-${chain.id}`}
+                  onClick={() => {
+                    setSelectedChainId(chain.id);
+                    setPage(1);
+                  }}
+                  className={`px-3 py-1.5 text-xs rounded-xs border transition-colors cursor-pointer whitespace-nowrap ${
+                    isSelected
+                      ? 'bg-[#23202E] font-bold text-[#F5EFE3]'
+                      : 'bg-[#13161E] text-[#A8A090] border-[#E8E2D5]/10 hover:text-[#F5EFE3]'
+                  }`}
+                  style={{
+                    borderColor: isSelected ? chain.accentColor : undefined,
+                  }}
+                >
+                  <span style={{ color: isSelected ? chain.accentColor : undefined }}>
+                    {chain.shortName}
+                  </span>
+                  <span className="font-num ml-1.5 text-[11px] opacity-80">
+                    {done}/{ids.length}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Active Chain Header & Positioning / Counter Metadata */}
+          <div className="p-3 bg-[#12141C] border border-[#E8E2D5]/10 rounded-xs space-y-1.5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <h3
+                  data-testid="active-chain-title"
+                  className="font-serif-title text-sm font-bold"
+                  style={{ color: activeChainMeta.accentColor }}
+                >
+                  {activeChainMeta.name}
+                </h3>
+                <span className="text-[11px] px-2 py-0.5 bg-[#1B1F2A] border border-[#E8E2D5]/10 text-[#D6CEBE] rounded-xs">
+                  {activeChainMeta.positioning}
+                </span>
+              </div>
+              <span className="font-num text-xs shrink-0" style={{ color: activeChainMeta.accentColor }}>
+                演化进度 {activeChainIds.filter((id) => Boolean(entries[id]?.unlocked)).length} /{' '}
+                {activeChainIds.length}
+              </span>
+            </div>
+            <p className="text-[11px] text-[#BDB5A5] leading-relaxed">{activeChainMeta.description}</p>
+            <div className="text-[11px] text-[#E2C896]/90 leading-relaxed">
+              {activeChainMeta.ultimateNote}
+            </div>
+            <div className="text-[11px] text-[#8E8677]">{activeChainMeta.counterNote}</div>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2">
+            {activeChainIds.map((id, idx) => {
               const def = TALENTS[id];
               if (!def) return null;
               const prog = entries[id];
@@ -236,7 +329,7 @@ export const TalentsView: React.FC<TalentsViewProps> = ({
                       ? 'bg-[#1D2621] border-[#4C9A7A]/55'
                       : check.canUnlock
                         ? 'bg-[#242016] border-[#FFD700]/55'
-                        : 'bg-[#13161D] border-[#E8E2D5]/8 opacity-80'
+                        : 'bg-[#13161D] border-[#E8E2D5]/8 opacity-85'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1 font-num">

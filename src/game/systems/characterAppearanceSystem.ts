@@ -33,6 +33,8 @@ import { computeDerivedStats, getUnlockedTechniqueSlots, grantUnspentAttrPoints 
 import { ensureTalentsState } from './talentsSystem';
 import { cloneTenFiendsState, syncTenFiendsProgress } from './tenFiendsSystem';
 import { syncUnlockedEras } from './timelineUnlockSystem';
+import { cloneVirtualGodRealmState, syncVirtualGodZones } from './virtualGodRealmSystem';
+import { cloneUpperRealmState, syncUpperRealmProgress } from './upperRealmSystem';
 
 export function createInitialWorldLoreState(): WorldLoreState {
   return {
@@ -83,6 +85,8 @@ export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPa
     lore: JSON.parse(JSON.stringify(state.lore ?? createInitialWorldLoreState())),
     exploration: JSON.parse(JSON.stringify(state.exploration ?? createInitialExplorationState())),
     tenFiends: cloneTenFiendsState(state.tenFiends),
+    virtualGodRealm: cloneVirtualGodRealmState(state.virtualGodRealm),
+    upperRealm: cloneUpperRealmState(state.upperRealm),
     modQuests,
     pityCounters: { ...(state.pityCounters ?? {}) },
     modTalents,
@@ -106,6 +110,8 @@ export function syncAllWorldLore(state: GameState): void {
   syncUnlockedEras(state);
   syncCharacterReveals(state);
   syncTenFiendsProgress(state);
+  syncVirtualGodZones(state);
+  syncUpperRealmProgress(state);
   syncUnlockedMaps(state);
   syncQuestProgress(state);
   snapshotModSaveBucket(state, 'perfect_zhetian');
@@ -220,6 +226,12 @@ export function toggleModPack(
     state.exploration = JSON.parse(JSON.stringify(bucket.exploration));
     if (bucket.tenFiends) {
       state.tenFiends = cloneTenFiendsState(bucket.tenFiends);
+    }
+    if (bucket.virtualGodRealm) {
+      state.virtualGodRealm = cloneVirtualGodRealmState(bucket.virtualGodRealm);
+    }
+    if (bucket.upperRealm) {
+      state.upperRealm = cloneUpperRealmState(bucket.upperRealm);
     }
     state.pityCounters = { ...(state.pityCounters ?? {}), ...(bucket.pityCounters ?? {}) };
     for (const [qid, qp] of Object.entries(bucket.modQuests ?? {})) {

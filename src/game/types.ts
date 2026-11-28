@@ -554,6 +554,13 @@ export interface MapDefinition {
   specialResources: string[];
   isEndgameBossMap?: boolean;
   bossRealmTierLabel?: string;
+  regionGroup?: 'volume1' | 'volume2' | 'eight_regions' | 'upper_provinces' | 'xiangu_ruins';
+  regionOrder?: number;
+  regionTheme?: string;
+  /** Optional explicit tag for original game provinces/extensions to distinguish from canon locations */
+  isOriginalProvince?: boolean;
+  /** Major Upper Realm faction IDs influencing this map */
+  factionIds?: string[];
 }
 
 export type TechniqueCategory = 'external' | 'internal' | 'movement' | 'fiveElement' | 'spell';
@@ -616,6 +623,7 @@ export interface QuestDefinition {
   prereqQuestId?: string;
   reqRealmIndex?: number;
   modId?: ModPackId;
+  isOriginalExtension?: boolean;
   objectives: QuestObjective[];
   rewards: {
     copper?: number;
@@ -1007,6 +1015,7 @@ export interface ExplorationNodeDefinition {
     plotFlags?: string[];
     clueIds?: string[];
   };
+  isOriginalExtension?: boolean;
   modId?: ModPackId;
 }
 
@@ -1147,6 +1156,521 @@ export interface TenFiendsState {
   entries: Record<TenFiendId, TenFiendProgressEntry>;
 }
 
+// =========================================================================
+// Stage 7 (Volume 3): Virtual God Realm (虚神界) & Lower Realm Eight Regions
+// =========================================================================
+
+export type VirtualGodZoneId =
+  | 'vgr_initial_trial'
+  | 'vgr_ancient_steles'
+  | 'vgr_ferocious_beasts'
+  | 'vgr_genius_arena'
+  | 'vgr_ancient_ruins'
+  | 'vgr_deep_sanctum'
+  | 'vgr_hidden_void';
+
+export type VirtualGodTrialType =
+  | 'basic_combat'
+  | 'gauntlet'
+  | 'survival'
+  | 'agility'
+  | 'puzzle'
+  | 'comprehensive';
+
+export type VirtualGodLeaderboardCategory =
+  | 'highest_zone'
+  | 'fastest_clear'
+  | 'least_damage'
+  | 'win_streak'
+  | 'special_puzzles'
+  | 'style_score';
+
+export interface VirtualGodZoneDef {
+  id: VirtualGodZoneId;
+  order: number;
+  name: string;
+  subtitle: string;
+  description: string;
+  minRealmIndex: number;
+  requiredClearedZones?: VirtualGodZoneId[];
+  requiredClearedTrials?: string[];
+  requiredPlotFlags?: string[];
+  requiredSolvedRuins?: number;
+  recommendedPower: number;
+  accentColor: string;
+  modId: ModPackId;
+}
+
+export interface VirtualGodTrialDef {
+  id: string;
+  zoneId: VirtualGodZoneId;
+  name: string;
+  type: VirtualGodTrialType;
+  standardizedStats: boolean;
+  fatigueCost: number;
+  minRealmIndex: number;
+  recommendedPower: number;
+  description: string;
+  mechanicSummary: string;
+  waves?: number;
+  targetSurviveTurns?: number;
+  enemyName: string;
+  enemyTitle: string;
+  enemyHp: number;
+  enemyAtk: number;
+  enemyDef: number;
+  enemySpeed: number;
+  enemyDodge: number;
+  favoredStyles?: CombatStyleId[];
+  kunpengSynergyBonus?: boolean;
+  puzzleQuestion?: {
+    prompt: string;
+    options: { id: string; label: string; detail: string }[];
+    correctId: string;
+    hint: string;
+  };
+  rewards: {
+    vgrPoints: number;
+    firstClearPoints: number;
+    cultivationXp: number;
+    items?: { itemId: string; count: number }[];
+    title?: string;
+    plotFlag?: string;
+  };
+  modId: ModPackId;
+}
+
+export interface VirtualGodGeniusRival {
+  id: string;
+  name: string;
+  title: string;
+  eraTag: string;
+  zoneId: VirtualGodZoneId;
+  styleId: CombatStyleId;
+  powerRating: number;
+  hp: number;
+  atk: number;
+  def: number;
+  attackSpeed: number;
+  dodgeRate: number;
+  critRate: number;
+  traits: string[];
+  weaknessHint: string;
+  counterStyles: CombatStyleId[];
+  signatureMove: string;
+  loreNote: string;
+  rewardPoints: number;
+  firstClearTitle?: string;
+  modId: ModPackId;
+}
+
+export interface VirtualGodShopItem {
+  id: string;
+  name: string;
+  category: 'title' | 'comprehension' | 'material' | 'fragment' | 'clue';
+  costPoints: number;
+  maxPurchases?: number;
+  description: string;
+  rewardItemId?: string;
+  rewardCount?: number;
+  rewardTitle?: string;
+  comprehensionBoostPct?: number;
+  rewardPlotFlag?: string;
+  modId: ModPackId;
+}
+
+export interface VirtualGodCombatRating {
+  efficiencyScore: number;
+  survivalScore: number;
+  skillScore: number;
+  resourceScore: number;
+  styleSynergyScore: number;
+  totalScore: number;
+  grade: 'S+' | 'S' | 'A' | 'B' | 'C';
+  breakdownNote: string;
+}
+
+export interface VirtualGodTrialRecord {
+  trialId: string;
+  clearedAt: number;
+  bestTimeSec: number;
+  lowestRemainingHpPct: number;
+  highestRemainingHpPct: number;
+  leastDamageTaken: number;
+  bestScore: number;
+  bestGrade: VirtualGodCombatRating['grade'];
+  styleUsed: CombatStyleId;
+  skillLoadout: string[];
+  attempts: number;
+  clears: number;
+}
+
+export interface VirtualGodRealmProjectionRecord {
+  recordId: string;
+  realmIndex: number;
+  realmName: string;
+  recordedAt: number;
+  playerName: string;
+  styleId: CombatStyleId;
+  combatPower: number;
+  hp: number;
+  atk: number;
+  def: number;
+  attackSpeed: number;
+  dodgeRate: number;
+  critRate: number;
+  activeSkillIds: string[];
+  ratingScore: number;
+  timesChallenged: number;
+  beatenBySelf: boolean;
+}
+
+export interface VirtualGodKunpengDrillRecord {
+  styleId: CombatStyleId;
+  bestScore: number;
+  synergyBonusPct: number;
+  clearedAt: number;
+}
+
+export interface VirtualGodRealmState {
+  enteredAt: number | null;
+  points: number;
+  totalPointsEarned: number;
+  fatigue: number;
+  maxFatigue: number;
+  lastFatigueUpdateAt: number;
+  currentStreak: number;
+  bestStreak: number;
+  unlockedZones: VirtualGodZoneId[];
+  clearedTrials: string[];
+  trialRecords: Record<string, VirtualGodTrialRecord>;
+  defeatedRivals: string[];
+  solvedRuins: string[];
+  /** Enforces strictly ONE personal record projection per realmIndex */
+  realmRecords: Record<number, VirtualGodRealmProjectionRecord>;
+  brokenRecordIds: string[];
+  purchasedShopCounts: Record<string, number>;
+  specialAchievements: string[];
+  kunpengSynergyDrills: Partial<Record<CombatStyleId, VirtualGodKunpengDrillRecord>>;
+  /** Diminishing return counter for repeated clears of Lower Realm Eight Regions */
+  regionalClearCounts: Record<string, { count: number; lastClearedAt: number }>;
+  lastTrialSummary?: {
+    trialId: string;
+    trialName: string;
+    won: boolean;
+    timeSec: number;
+    remainingHpPct: number;
+    rating: VirtualGodCombatRating;
+    pointsGained: number;
+    narrative: string;
+    timestamp: number;
+  };
+}
+
+// =========================================================================
+// Stage 8 (Volume 4): Three Thousand Dao Provinces (三千道州·上界风云)
+// =========================================================================
+
+export type UpperFactionType =
+  | 'ancient_lineage'    // 古老道统
+  | 'immortal_clan'      // 长生世家
+  | 'xiangu_heritage'    // 仙古传承
+  | 'cultivation_sect'   // 修炼宗门
+  | 'academy'            // 学院
+  | 'yaozu_alliance'     // 妖族势力
+  | 'hidden_order'       // 特殊隐世势力
+  | 'merchant_guild';    // 商会与资源组织
+
+export type FactionStandingTier =
+  | 'hostile'      // 敌对 (< -200)
+  | 'wary'         // 戒备 (-200 .. -1)
+  | 'neutral'      // 中立 (0 .. 199)
+  | 'friendly'     // 友善 (200 .. 499)
+  | 'trusted'      // 信赖 (500 .. 999)
+  | 'honored';     // 客卿 / 尊崇 (>= 1000)
+
+export type InterFactionRelationType =
+  | 'alliance'
+  | 'rivalry'
+  | 'trade'
+  | 'hostile'
+  | 'ancient_grudge'
+  | 'resource_contest'
+  | 'historical_bond';
+
+export interface UpperProvinceMistEntry {
+  id: string;
+  name: string;
+  epithet: string;
+  rumorSummary: string;
+  historicalNote: string;
+  plannedTheme: string;
+  modId: ModPackId;
+}
+
+export interface AcademyZoneDef {
+  id: string;
+  order: number;
+  name: string;
+  subtitle: string;
+  description: string;
+  reqRankIndex: number;
+  dailyFocusLabel: string;
+  cultivationBonusPct: number;
+  rewardContribution: number;
+  rewardCultivationXp: number;
+  modId: ModPackId;
+}
+
+export interface AcademyMentorDef {
+  id: string;
+  name: string;
+  title: string;
+  styleId: CombatStyleId;
+  specialty: string;
+  philosophy: string;
+  bonusSummary: string;
+  recommendedTechniqueIds: string[];
+  passives: {
+    atkPct?: number;
+    defPct?: number;
+    maxHpPct?: number;
+    critRate?: number;
+    dodgeRate?: number;
+    armorPen?: number;
+    elementDmgPct?: number;
+    cultivationPct?: number;
+  };
+  modId: ModPackId;
+}
+
+export interface AcademyQuestDef {
+  id: string;
+  title: string;
+  category: 'daily_study' | 'trial' | 'exploration' | 'hidden';
+  description: string;
+  reqRankIndex: number;
+  reqKills?: { monsterId: string; count: number };
+  reqItems?: { itemId: string; count: number; consume?: boolean }[];
+  reqNodes?: string[];
+  reqCompetitionWins?: number;
+  rewardContribution: number;
+  rewardEvaluation: number;
+  rewardCultivationXp: number;
+  rewardItems?: { itemId: string; count: number }[];
+  rewardPlotFlag?: string;
+  repeatable?: boolean;
+  modId: ModPackId;
+}
+
+export interface AcademyShopItem {
+  id: string;
+  name: string;
+  category: 'technique' | 'material' | 'comprehension' | 'equipment' | 'clue';
+  costContribution: number;
+  reqRankIndex: number;
+  maxPurchases?: number;
+  description: string;
+  rewardItemId?: string;
+  rewardCount?: number;
+  rewardTechniqueId?: string;
+  comprehensionBoostPct?: number;
+  rewardPlotFlag?: string;
+  modId: ModPackId;
+}
+
+export interface UpperFactionCommissionDef {
+  id: string;
+  factionId: string;
+  title: string;
+  description: string;
+  reqItems?: { itemId: string; count: number; consume?: boolean }[];
+  reqKills?: { monsterId: string; count: number };
+  rewardReputation: number;
+  rewardContribution: number;
+  rewardCopper: number;
+  rewardCultivationXp: number;
+  rewardItems?: { itemId: string; count: number }[];
+  /** Optional diplomatic ripple (mild, never softlocks main story) */
+  rippleEffects?: { factionId: string; reputationDelta: number }[];
+  modId: ModPackId;
+}
+
+export interface UpperFactionShopItem {
+  id: string;
+  factionId: string;
+  name: string;
+  reqStanding: FactionStandingTier;
+  costContribution: number;
+  maxPurchases?: number;
+  description: string;
+  rewardItemId?: string;
+  rewardCount?: number;
+  rewardTechniqueId?: string;
+  rewardMapPermitId?: string;
+  modId: ModPackId;
+}
+
+export interface FactionDiplomaticChoiceDef {
+  id: string;
+  title: string;
+  summary: string;
+  involvedFactionIds: string[];
+  options: {
+    id: string;
+    label: string;
+    detail: string;
+    reputationChanges: Record<string, number>;
+    rewardContribution?: number;
+    rewardPlotFlag?: string;
+    nonSoftlockNote: string;
+  }[];
+  modId: ModPackId;
+}
+
+export interface FactionRelationEdge {
+  fromId: string;
+  toId: string;
+  relation: InterFactionRelationType;
+  label: string;
+  loreNote: string;
+}
+
+export interface UpperFactionDef {
+  id: string;
+  name: string;
+  type: UpperFactionType;
+  typeLabel: string;
+  tierLabel: string;
+  primaryMapId: string;
+  coreCharacters: string[];
+  specialtyResources: string[];
+  exclusiveTechniqueId?: string;
+  exclusiveItemId?: string;
+  description: string;
+  alternativeRouteNote: string;
+  initialReputation: number;
+  modId: ModPackId;
+}
+
+export type GeniusCompetitionType =
+  | 'solo_duel'
+  | 'secret_realm_speedrun'
+  | 'timed_gathering'
+  | 'array_puzzle'
+  | 'survival'
+  | 'boss_hunt'
+  | 'comprehensive_eval';
+
+export interface GeniusCompetitionEventDef {
+  id: string;
+  name: string;
+  type: GeniusCompetitionType;
+  typeLabel: string;
+  provinceName: string;
+  hostFactionId: string;
+  minRealmIndex: number;
+  recommendedPower: number;
+  description: string;
+  mechanicSummary: string;
+  rivalName: string;
+  rivalLineage: string;
+  rivalStyleId: CombatStyleId;
+  rivalPower: number;
+  favoredStyles: CombatStyleId[];
+  puzzlePrompt?: {
+    question: string;
+    options: { id: string; label: string; detail: string }[];
+    correctId: string;
+    hint: string;
+  };
+  rewards: {
+    scorePoints: number;
+    factionId: string;
+    factionReputation: number;
+    cultivationXp: number;
+    items?: { itemId: string; count: number }[];
+    title?: string;
+    plotFlag?: string;
+    comprehensionBoostPct?: number;
+  };
+  modId: ModPackId;
+}
+
+export interface UpperStyleSynergyDef {
+  id: string;
+  styleId: CombatStyleId;
+  name: string;
+  comboLabel: string;
+  description: string;
+  requirementText: string;
+  bossCounterNote: string;
+  minKunpengStage?: number;
+  requiredElementOrTechHint: string;
+  bonuses: {
+    atkPct?: number;
+    defPct?: number;
+    maxHpPct?: number;
+    critRate?: number;
+    dodgeRate?: number;
+    armorPen?: number;
+    counterDmg?: number;
+    elementDmgPct?: number;
+    attackSpeed?: number;
+  };
+  modId: ModPackId;
+}
+
+export interface UpperFactionProgress {
+  reputation: number;
+  contribution: number;
+  commissionsCompleted: number;
+  purchasedShopCounts: Record<string, number>;
+  grantedMapPermits: string[];
+  trialCleared: boolean;
+}
+
+export interface UpperAcademyState {
+  admitted: boolean;
+  admittedAt: number | null;
+  rankIndex: number; // 0..4
+  contribution: number;
+  evaluationScore: number;
+  selectedMentorId: string | null;
+  visitedZones: string[];
+  completedQuests: string[];
+  questRunCounts: Record<string, number>;
+  purchasedShopCounts: Record<string, number>;
+  trialRank: number; // starts 100, descends toward 1
+  bestTrialScore: number;
+}
+
+export interface GeniusCompetitionRecord {
+  eventId: string;
+  bestScore: number;
+  bestRank: number;
+  clears: number;
+  bestStyleId: CombatStyleId;
+  lastClearedAt: number;
+}
+
+export interface UpperRealmState {
+  enteredAt: number | null;
+  discoveredProvinces: string[];
+  academy: UpperAcademyState;
+  factions: Record<string, UpperFactionProgress>;
+  diplomaticChoicesMade: Record<string, string>;
+  competitionPoints: number;
+  competitionRecords: Record<string, GeniusCompetitionRecord>;
+  /** Tracks Moon-Chan & Qing-Yi main/sub-body dual storyline resonance (0..100) */
+  yuechanQingyiResonance: number;
+  /** Tracks Cao Yusheng reincarnation clues accumulated in Upper Realm */
+  caoYushengReincarnationClues: string[];
+  /** Tracks Little Sky-Horn Ant bloodline trial stage (0..3) */
+  skyHornAntTrialStage: number;
+  lastActionNote?: string;
+}
+
 export interface ModInstallRecord {
   enabled: boolean;
   version: string;
@@ -1164,6 +1688,8 @@ export interface ModPackSaveBucket {
   lore: WorldLoreState;
   exploration: ExplorationState;
   tenFiends?: TenFiendsState;
+  virtualGodRealm?: VirtualGodRealmState;
+  upperRealm?: UpperRealmState;
   modQuests: Record<string, QuestStateEntry>;
   pityCounters: Record<string, number>;
   modTalents?: Record<string, TalentProgress>;
@@ -1238,6 +1764,8 @@ export interface GameState {
   lore: WorldLoreState;
   exploration: ExplorationState;
   tenFiends: TenFiendsState;
+  virtualGodRealm?: VirtualGodRealmState;
+  upperRealm?: UpperRealmState;
   combatBuild: CombatBuildState;
   talents: TalentsState;
   beyondDaoBonuses: BeyondDaoBonuses;

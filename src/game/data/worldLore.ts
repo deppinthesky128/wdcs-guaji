@@ -4,6 +4,8 @@ import {
   WorldEraDefinition,
   WorldEraId,
 } from '../types';
+import { VOLUME3_EIGHT_REGIONS_CLUES } from './eightRegionsData';
+import { VOLUME4_CLUES, VOLUME4_LEGEND_CHARACTERS } from './upperRealmWorldData';
 
 export const WORLD_ERAS: WorldEraDefinition[] = [
   {
@@ -324,6 +326,8 @@ export const HISTORICAL_CLUES: HistoricalClueDefinition[] = [
     grantsPlotFlag: 'flag_reached_ultimate_land',
     rewardCultivationXp: 25000000000000,
   },
+  ...VOLUME3_EIGHT_REGIONS_CLUES,
+  ...VOLUME4_CLUES,
 ];
 
 export const HISTORICAL_CLUE_MAP: Record<string, HistoricalClueDefinition> = Object.fromEntries(
@@ -418,7 +422,18 @@ export const LEGEND_CHARACTERS: LegendCharacterDefinition[] = [
     powerTier: 2,
     firstAppearStage: 1,
     primaryMapId: 'great_wilderness',
-    relatedMapIds: ['great_wilderness', 'baiduan_mountain', 'three_thousand_provinces', 'imperial_pass', 'sea_of_realms'],
+    relatedMapIds: [
+      'great_wilderness',
+      'baiduan_mountain',
+      'region_huang',
+      'region_huo',
+      'region_shi',
+      'region_lei',
+      'region_xuan',
+      'three_thousand_provinces',
+      'imperial_pass',
+      'sea_of_realms',
+    ],
     auraPressureScene: {
       locationLabel: '时间长河尽头 · 独断万古之影',
       lines: [
@@ -521,7 +536,7 @@ export const LEGEND_CHARACTERS: LegendCharacterDefinition[] = [
     powerTier: 2,
     firstAppearStage: 1,
     primaryMapId: 'baiduan_mountain',
-    relatedMapIds: ['baiduan_mountain', 'three_thousand_provinces', 'imperial_pass'],
+    relatedMapIds: ['baiduan_mountain', 'region_huang', 'region_shi', 'region_xuan', 'three_thousand_provinces', 'imperial_pass'],
     stages: [
       {
         stage: 1,
@@ -563,7 +578,7 @@ export const LEGEND_CHARACTERS: LegendCharacterDefinition[] = [
     powerTier: 2,
     firstAppearStage: 2,
     primaryMapId: 'great_wilderness',
-    relatedMapIds: ['great_wilderness', 'baiduan_mountain', 'three_thousand_provinces'],
+    relatedMapIds: ['great_wilderness', 'baiduan_mountain', 'region_huo', 'region_xuan', 'three_thousand_provinces'],
     stages: [
       {
         stage: 2,
@@ -595,7 +610,7 @@ export const LEGEND_CHARACTERS: LegendCharacterDefinition[] = [
     powerTier: 2,
     firstAppearStage: 2,
     primaryMapId: 'baiduan_mountain',
-    relatedMapIds: ['baiduan_mountain', 'three_thousand_provinces'],
+    relatedMapIds: ['baiduan_mountain', 'region_cang', 'region_xuan', 'three_thousand_provinces'],
     stages: [
       {
         stage: 2,
@@ -631,7 +646,7 @@ export const LEGEND_CHARACTERS: LegendCharacterDefinition[] = [
     powerTier: 3,
     firstAppearStage: 2,
     primaryMapId: 'three_thousand_provinces',
-    relatedMapIds: ['three_thousand_provinces'],
+    relatedMapIds: ['region_qing', 'region_xuan', 'three_thousand_provinces'],
     stages: [
       {
         stage: 2,
@@ -727,7 +742,7 @@ export const LEGEND_CHARACTERS: LegendCharacterDefinition[] = [
     powerTier: 3,
     firstAppearStage: 1,
     primaryMapId: 'three_thousand_provinces',
-    relatedMapIds: ['stone_valley', 'three_thousand_provinces', 'imperial_pass'],
+    relatedMapIds: ['stone_valley', 'region_mo', 'three_thousand_provinces', 'imperial_pass'],
     stages: [
       {
         stage: 1,
@@ -1438,6 +1453,7 @@ export const LEGEND_CHARACTERS: LegendCharacterDefinition[] = [
       },
     ],
   },
+  ...VOLUME4_LEGEND_CHARACTERS,
 ];
 
 export const LEGEND_CHARACTER_MAP: Record<string, LegendCharacterDefinition> = Object.fromEntries(

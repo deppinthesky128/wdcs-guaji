@@ -1,5 +1,11 @@
 import { CraftingRecipe, GatheringAction, SkillDefinition, SkillId } from '../types';
+import { STANDARD_6SLOT_RECIPES } from './standardGearData';
 import { VOLUME2_GATHERING_ACTIONS, VOLUME2_RECIPES } from './volume2Data';
+import {
+  VOLUME3_EIGHT_REGIONS_GATHERING,
+  VOLUME3_EIGHT_REGIONS_RECIPES,
+} from './eightRegionsData';
+import { VOLUME4_GATHERING, VOLUME4_RECIPES } from './upperRealmWorldData';
 
 export const SKILLS: Record<SkillId, SkillDefinition> = {
   // 战斗技能
@@ -606,6 +612,8 @@ export const GATHERING_ACTIONS: GatheringAction[] = [
     modId: 'perfect_zhetian',
   },
   ...VOLUME2_GATHERING_ACTIONS,
+  ...VOLUME3_EIGHT_REGIONS_GATHERING,
+  ...Object.values(VOLUME4_GATHERING),
 ];
 
 export const CRAFTING_RECIPES: CraftingRecipe[] = [
@@ -1402,5 +1410,8 @@ export const CRAFTING_RECIPES: CraftingRecipe[] = [
     categoryLabel: '秘境钥匙合成',
     modId: 'perfect_zhetian',
   },
+  ...STANDARD_6SLOT_RECIPES,
   ...VOLUME2_RECIPES,
+  ...VOLUME3_EIGHT_REGIONS_RECIPES,
+  ...VOLUME4_RECIPES,
 ];

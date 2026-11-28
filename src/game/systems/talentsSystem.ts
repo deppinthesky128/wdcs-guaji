@@ -383,6 +383,13 @@ export function toggleTalentActive(
  * Spend cultivation XP to comprehend/deepen an owned talent (0..100%).
  * Required to climb the 13-step 他化自在 chain cleanly.
  */
+function hasActiveVisibleTalent(state: GameState, talentId: string): boolean {
+  const entry = state.talents?.entries?.[talentId];
+  if (!entry?.unlocked || !entry.active) return false;
+  const def = TALENTS[talentId];
+  return Boolean(def && isTalentVisible(state, def));
+}
+
 export function comprehendTalent(
   state: GameState,
   talentId: string,
@@ -402,12 +409,16 @@ export function comprehendTalent(
   if (state.cultivationXp < xpCost) {
     return { ok: false, message: `参悟需要修为 ${xpCost.toLocaleString()}，当前不足` };
   }
+  const doubleGain = hasActiveVisibleTalent(state, 'tal_ys_11_wandao_tonggui') ? 2 : 1;
   state.cultivationXp -= xpCost;
-  entry.comprehension = Math.min(100, Math.round((entry.comprehension + amountPct) * 10) / 10);
+  entry.comprehension = Math.min(
+    100,
+    Math.round((entry.comprehension + amountPct * doubleGain) * 10) / 10
+  );
   return {
     ok: true,
     comprehension: entry.comprehension,
-    message: `参悟【${def.name}】感悟度提升至 ${Math.floor(entry.comprehension)}%`,
+    message: `参悟【${def.name}】感悟度提升至 ${Math.floor(entry.comprehension)}%${doubleGain > 1 ? '（真解无界·感悟翻倍）' : ''}`,
   };
 }
 
@@ -420,7 +431,8 @@ export function advanceTalentsComprehensionOnKill(
 ): string[] {
   ensureTalentsState(state);
   const messages: string[] = [];
-  const mult = isBossOrElite ? 2.0 : 1.0;
+  const doubleGain = hasActiveVisibleTalent(state, 'tal_ys_11_wandao_tonggui') ? 2 : 1;
+  const mult = (isBossOrElite ? 2.0 : 1.0) * doubleGain;
   for (const [id, entry] of Object.entries(state.talents.entries)) {
     if (!entry.unlocked || !entry.active || entry.comprehension >= 100) continue;
     const def = TALENTS[id];
@@ -438,6 +450,7 @@ export function advanceTalentsComprehensionOnKill(
  * Aggregate multiplicative/percentage bonuses from all active visible talents.
  * Note: UEX talents grant full listed bonuses immediately (100% power);
  * lower tiers scale from 60% (at 0% comprehension) to 100% (at 100% comprehension).
+ * When 原始真解・终极篇 is active, all other active talents receive a passive +12% amplification layer.
  */
 export function getTalentStatBonuses(state: GameState): Required<TalentBonuses> {
   ensureTalentsState(state);
@@ -455,11 +468,16 @@ export function getTalentStatBonuses(state: GameState): Required<TalentBonuses> 
     critRateFlat: 0,
   };
 
+  const hasYuanshiUltimate = hasActiveVisibleTalent(state, 'tal_ys_10_zhongjipian');
+
   for (const [id, entry] of Object.entries(state.talents.entries)) {
     if (!entry.unlocked || !entry.active) continue;
     const def = TALENTS[id];
     if (!def || !isTalentVisible(state, def)) continue;
-    const scale = def.tier === 'UEX' ? 1 : 0.6 + 0.4 * Math.min(1, Math.max(0, entry.comprehension / 100));
+    const baseScale =
+      def.tier === 'UEX' ? 1 : 0.6 + 0.4 * Math.min(1, Math.max(0, entry.comprehension / 100));
+    const ampMult = hasYuanshiUltimate && id !== 'tal_ys_10_zhongjipian' ? 1.12 : 1;
+    const scale = baseScale * ampMult;
     const b = def.bonuses;
     total.atkPct += (b.atkPct ?? 0) * scale;
     total.maxHpPct += (b.maxHpPct ?? 0) * scale;
@@ -487,3 +505,125 @@ export function countOwnedTalentsByTier(state: GameState, tier: TalentTier): num
   }
   return count;
 }
+
+export interface TalentsIntegrityAuditResult {
+  totalTalents: number;
+  circularPrereqPaths: string[];
+  brokenRefs: string[];
+  aboveSrRealmOnlyCount: number;
+  bonusDimensionCounts: {
+    offense: number;
+    defense: number;
+    agility: number;
+    cultivation: number;
+  };
+  ok: boolean;
+}
+
+/**
+ * Audits all 414 talents for circular dependencies, broken node/puzzle/boss/prereq references,
+ * non-realm-only gating above SR, and balanced stat/style coverage.
+ */
+export function auditTalentsIntegrity(): TalentsIntegrityAuditResult {
+  const circularPrereqPaths: string[] = [];
+  const brokenRefs: string[] = [];
+  let aboveSrRealmOnlyCount = 0;
+  const bonusDimensionCounts = { offense: 0, defense: 0, agility: 0, cultivation: 0 };
+
+  const visiting = new Set<string>();
+  const visited = new Set<string>();
+
+  const dfs = (id: string, stack: string[]) => {
+    if (visiting.has(id)) {
+      circularPrereqPaths.push([...stack, id].join(' -> '));
+      return;
+    }
+    if (visited.has(id)) return;
+    visiting.add(id);
+    const def = TALENTS[id];
+    if (def?.prereqTalentId) {
+      if (!TALENTS[def.prereqTalentId]) {
+        brokenRefs.push(`${id}:missing_prereq:${def.prereqTalentId}`);
+      } else {
+        dfs(def.prereqTalentId, [...stack, id]);
+      }
+    }
+    visiting.delete(id);
+    visited.add(id);
+  };
+
+  const aboveSrTiers = new Set<TalentTier>(['SSR', 'UR', 'EX', 'EX+', 'EX++', 'EX+++', 'UEX']);
+
+  for (const t of TALENT_LIST) {
+    dfs(t.id, []);
+
+    if (t.dropBossId && !MONSTERS[t.dropBossId]) {
+      brokenRefs.push(`${t.id}:missing_dropBoss:${t.dropBossId}`);
+    }
+    const g = t.unlockGate;
+    if (g) {
+      for (const nId of g.requiredExplorationNodes ?? []) {
+        if (!NODE_BY_ID.has(nId)) brokenRefs.push(`${t.id}:missing_node:${nId}`);
+      }
+      for (const pId of g.requiredPuzzles ?? []) {
+        if (!PUZZLE_BY_ID.has(pId)) brokenRefs.push(`${t.id}:missing_puzzle:${pId}`);
+      }
+      for (const bId of g.requiredDefeatedBosses ?? []) {
+        if (!MONSTERS[bId]) brokenRefs.push(`${t.id}:missing_boss:${bId}`);
+      }
+      for (const mId of g.requiredMapAllExploration ?? []) {
+        if (!MAPS[mId]) brokenRefs.push(`${t.id}:missing_map:${mId}`);
+      }
+    }
+
+    if (aboveSrTiers.has(t.tier) && t.obtainMode !== 'boss_drop') {
+      const hasNonRealmGate = Boolean(
+        t.prereqTalentId ||
+          (g &&
+            ((g.requiredMapAllExploration?.length ?? 0) > 0 ||
+              (g.requiredExplorationNodes?.length ?? 0) > 0 ||
+              (g.requiredPuzzles?.length ?? 0) > 0 ||
+              (g.requiredClues?.length ?? 0) > 0 ||
+              (g.requiredPlotFlags?.length ?? 0) > 0 ||
+              (g.requiredDefeatedBosses?.length ?? 0) > 0 ||
+              (g.requiredMonsterKills?.length ?? 0) > 0 ||
+              Object.keys(g.requiredBossCategoryKills ?? {}).length > 0 ||
+              Object.keys(g.requiredSkills ?? {}).length > 0 ||
+              (g.requiredQuests?.length ?? 0) > 0 ||
+              g.requiredKunpengStage !== undefined ||
+              (g.requiredUnlockedMaps?.length ?? 0) > 0 ||
+              Boolean(g.requiredTechniqueLevel)))
+      );
+      if (!hasNonRealmGate) {
+        aboveSrRealmOnlyCount += 1;
+      }
+    }
+
+    const b = t.bonuses;
+    if ((b.atkPct ?? 0) > 0 || (b.critDmgPct ?? 0) > 0 || (b.critRateFlat ?? 0) > 0) {
+      bonusDimensionCounts.offense += 1;
+    }
+    if ((b.defPct ?? 0) > 0 || (b.maxHpPct ?? 0) > 0) {
+      bonusDimensionCounts.defense += 1;
+    }
+    if ((b.dodgeRatePct ?? 0) > 0 || (b.hitRatePct ?? 0) > 0) {
+      bonusDimensionCounts.agility += 1;
+    }
+    if ((b.cultivationRatePct ?? 0) > 0 || (b.skillXpMultPct ?? 0) > 0 || (b.spiritSensePct ?? 0) > 0) {
+      bonusDimensionCounts.cultivation += 1;
+    }
+  }
+
+  return {
+    totalTalents: TALENT_LIST.length,
+    circularPrereqPaths,
+    brokenRefs,
+    aboveSrRealmOnlyCount,
+    bonusDimensionCounts,
+    ok:
+      circularPrereqPaths.length === 0 &&
+      brokenRefs.length === 0 &&
+      aboveSrRealmOnlyCount === 0,
+  };
+}
+

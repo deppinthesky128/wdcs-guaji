@@ -9,6 +9,7 @@ import { appendLog, checkAndGrantAchievements, notifyQuestEvent } from './questS
 import {
   addMasteryXp,
   addSkillXp,
+  getGatheringSkillBonuses,
   getImmortalBranchXpPerSec,
   getMasteryBonuses,
 } from './skillSystem';
@@ -210,7 +211,7 @@ export function tickGame(
       state.cultivationXp += stats.cultivationRate * 0.65 * dt;
       // Exact 240h Lv.1 -> Lv.99 rate at 1x speed (not inflated by skillXpMult)
       const branchXp = getImmortalBranchXpPerSec() * dt;
-      const skRes = addSkillXp(state.skills[targetSkill], branchXp);
+      const skRes = addSkillXp(state.skills[targetSkill], branchXp, targetSkill);
       state.skills[targetSkill] = skRes.next;
       if (skRes.levelsGained > 0) {
         appendLog(
@@ -232,9 +233,9 @@ export function tickGame(
 
     // Slowly train internalQi & qiBreathing while meditating
     const iqGain = (1.6 + stats.attributes.comprehension * 0.08) * dt * stats.skillXpMult;
-    state.skills.internalQi = addSkillXp(state.skills.internalQi, iqGain).next;
+    state.skills.internalQi = addSkillXp(state.skills.internalQi, iqGain, 'internalQi').next;
     if (state.stage === 'immortal') {
-      state.skills.qiBreathing = addSkillXp(state.skills.qiBreathing, iqGain * 1.2).next;
+      state.skills.qiBreathing = addSkillXp(state.skills.qiBreathing, iqGain * 1.2, 'qiBreathing').next;
       state.spiritRoot.spiritQi = Math.min(
         state.spiritRoot.maxSpiritQi,
         state.spiritRoot.spiritQi + 8 * dt
@@ -252,7 +253,11 @@ export function tickGame(
     }
     const masteryLvl = state.mastery[action.id]?.level ?? 1;
     const mBonus = getMasteryBonuses(masteryLvl);
-    const effectiveDuration = Math.max(0.8, action.durationSec / mBonus.speedMult);
+    const gBonus = getGatheringSkillBonuses(state.skills[action.skillId]?.level ?? 1);
+    const effectiveDuration = Math.max(
+      0.6,
+      action.durationSec / (mBonus.speedMult * (1 + gBonus.speedBonusPct))
+    );
     state.activity.progressSec += dt;
 
     if (state.activity.progressSec >= effectiveDuration) {
@@ -262,20 +267,24 @@ export function tickGame(
       const baseQty = Math.floor(
         action.outputQty[0] + rng() * (action.outputQty[1] - action.outputQty[0] + 1)
       );
+      const scaledQty = Math.max(1, Math.round(baseQty * (1 + gBonus.yieldBonusPct)));
       const isDouble = rng() < mBonus.doubleYieldChance;
-      const finalQty = isDouble ? baseQty * 2 : baseQty;
+      const finalQty = isDouble ? scaledQty * 2 : scaledQty;
 
       addItemToInventory(state, action.outputItemId, finalQty);
       notifyQuestEvent(state, { type: 'gather', itemId: action.outputItemId, count: finalQty });
 
       let rareMsg = '';
-      if (action.rareDrop && rng() < action.rareDrop.chance + mBonus.rareDropBonus) {
+      if (
+        action.rareDrop &&
+        rng() < action.rareDrop.chance + mBonus.rareDropBonus + gBonus.rareDropBonusPct
+      ) {
         addItemToInventory(state, action.rareDrop.itemId, 1);
         rareMsg = `，额外发现稀有材料【${ITEMS[action.rareDrop.itemId]?.name}】！`;
       }
 
       const xpGain = Math.round(action.xpGain * stats.skillXpMult);
-      const skRes = addSkillXp(state.skills[action.skillId], xpGain);
+      const skRes = addSkillXp(state.skills[action.skillId], xpGain, action.skillId);
       state.skills[action.skillId] = skRes.next;
       const mRes = addMasteryXp(state.mastery[action.id], action.masteryXpGain);
       state.mastery[action.id] = mRes.next;
@@ -340,7 +349,7 @@ export function tickGame(
       });
 
       const xpGain = Math.round(recipe.xpGain * stats.skillXpMult);
-      const skRes = addSkillXp(state.skills[recipe.skillId], xpGain);
+      const skRes = addSkillXp(state.skills[recipe.skillId], xpGain, recipe.skillId);
       state.skills[recipe.skillId] = skRes.next;
       const mRes = addMasteryXp(state.mastery[recipe.id], recipe.masteryXpGain);
       state.mastery[recipe.id] = mRes.next;

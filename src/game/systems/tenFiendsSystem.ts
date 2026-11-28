@@ -376,6 +376,7 @@ export function isBeihaiWaterMap(mapId: string): boolean {
     mapId === 'kunpeng_outer_nest' ||
     mapId === 'kunpeng_outer_hall' ||
     mapId === 'kunpeng_core_zone' ||
-    mapId === 'kunpeng_trial_sanctum'
+    mapId === 'kunpeng_trial_sanctum' ||
+    mapId === 'region_cang'
   );
 }

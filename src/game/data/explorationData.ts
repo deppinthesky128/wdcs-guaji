@@ -4,6 +4,18 @@ import {
   VOLUME2_MAP_CHAIN,
   VOLUME2_PUZZLES,
 } from './volume2Data';
+import {
+  VOLUME3_EIGHT_REGIONS_CHAIN,
+  VOLUME3_EIGHT_REGIONS_NODES,
+  VOLUME3_EIGHT_REGIONS_PUZZLES,
+} from './eightRegionsData';
+import {
+  VOLUME4_ALL_MAP_CHAIN,
+  VOLUME4_NODES,
+  VOLUME4_PROVINCE_CHAIN,
+  VOLUME4_PUZZLES,
+  VOLUME4_XIANGU_RUINS_CHAIN,
+} from './upperRealmWorldData';
 
 /**
  * 第一卷《石村与大荒》完整探索地图链路与 6 大类公平可解谜题数据
@@ -21,11 +33,19 @@ export const VOLUME1_MAP_CHAIN: string[] = [
   'kunpeng_nest',
 ];
 
-export { VOLUME2_MAP_CHAIN };
+export {
+  VOLUME2_MAP_CHAIN,
+  VOLUME3_EIGHT_REGIONS_CHAIN,
+  VOLUME4_PROVINCE_CHAIN,
+  VOLUME4_XIANGU_RUINS_CHAIN,
+  VOLUME4_ALL_MAP_CHAIN,
+};
 
 export const ALL_EXPLORATION_MAP_CHAINS: string[] = [
   ...VOLUME1_MAP_CHAIN,
   ...VOLUME2_MAP_CHAIN,
+  ...VOLUME3_EIGHT_REGIONS_CHAIN,
+  ...VOLUME4_ALL_MAP_CHAIN,
 ];
 
 export const EXPLORATION_PUZZLES: Record<string, PuzzleDefinition> = {
@@ -541,6 +561,8 @@ export const EXPLORATION_PUZZLES: Record<string, PuzzleDefinition> = {
     modId: 'perfect_zhetian',
   },
   ...VOLUME2_PUZZLES,
+  ...VOLUME3_EIGHT_REGIONS_PUZZLES,
+  ...VOLUME4_PUZZLES,
 };
 
 export const EXPLORATION_NODES: ExplorationNodeDefinition[] = [
@@ -1280,6 +1302,8 @@ export const EXPLORATION_NODES: ExplorationNodeDefinition[] = [
     modId: 'perfect_zhetian',
   },
   ...VOLUME2_EXPLORATION_NODES,
+  ...VOLUME3_EIGHT_REGIONS_NODES,
+  ...VOLUME4_NODES,
 ];
 
 export const EXPLORATION_NODE_MAP: Record<string, ExplorationNodeDefinition> = Object.fromEntries(

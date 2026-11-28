@@ -4,6 +4,9 @@ import {
   getMapExplorationNodes,
   VOLUME1_MAP_CHAIN,
   VOLUME2_MAP_CHAIN,
+  VOLUME3_EIGHT_REGIONS_CHAIN,
+  VOLUME4_PROVINCE_CHAIN,
+  VOLUME4_XIANGU_RUINS_CHAIN,
 } from '../game/data/explorationData';
 import { MAPS, MONSTERS, NPCS } from '../game/data/maps';
 import { getRealmByIndex } from '../game/data/realms';
@@ -26,6 +29,7 @@ import {
   ensureTenFiendsState,
   getKunpengActiveBonuses,
 } from '../game/systems/tenFiendsSystem';
+import { getRegionalDiminishingMultiplier } from '../game/systems/virtualGodRealmSystem';
 import {
   ExplorationActionType,
   ExplorationCategory,
@@ -169,13 +173,36 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
   const exp = ensureExplorationState(state);
   const tenFiends = ensureTenFiendsState(state);
   const nowMs = Date.now();
+  const startsInXiangu = Boolean(
+    initialMapId && VOLUME4_XIANGU_RUINS_CHAIN.includes(initialMapId)
+  );
+  const startsInVol4 = Boolean(
+    initialMapId && VOLUME4_PROVINCE_CHAIN.includes(initialMapId)
+  );
+  const startsInVol3 = Boolean(
+    initialMapId && VOLUME3_EIGHT_REGIONS_CHAIN.includes(initialMapId)
+  );
   const startsInVol2 = Boolean(initialMapId && VOLUME2_MAP_CHAIN.includes(initialMapId));
-  const [subTab, setSubTab] = useState<'vol1' | 'vol2' | 'ten_fiends' | 'journal'>(
-    startsInVol2 ? 'vol2' : 'vol1'
+  const [subTab, setSubTab] = useState<
+    'vol1' | 'vol2' | 'vol3' | 'vol4' | 'xiangu' | 'ten_fiends' | 'journal'
+  >(
+    startsInXiangu
+      ? 'xiangu'
+      : startsInVol4
+        ? 'vol4'
+        : startsInVol3
+          ? 'vol3'
+          : startsInVol2
+            ? 'vol2'
+            : 'vol1'
   );
   const [selectedMapId, setSelectedMapId] = useState<string>(
     initialMapId &&
-      (VOLUME1_MAP_CHAIN.includes(initialMapId) || VOLUME2_MAP_CHAIN.includes(initialMapId))
+      (VOLUME1_MAP_CHAIN.includes(initialMapId) ||
+        VOLUME2_MAP_CHAIN.includes(initialMapId) ||
+        VOLUME3_EIGHT_REGIONS_CHAIN.includes(initialMapId) ||
+        VOLUME4_PROVINCE_CHAIN.includes(initialMapId) ||
+        VOLUME4_XIANGU_RUINS_CHAIN.includes(initialMapId))
       ? initialMapId
       : VOLUME1_MAP_CHAIN[0]
   );
@@ -183,7 +210,16 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
   const [selectedOptionIds, setSelectedOptionIds] = useState<string[]>([]);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
 
-  const activeChain = subTab === 'vol2' ? VOLUME2_MAP_CHAIN : VOLUME1_MAP_CHAIN;
+  const activeChain =
+    subTab === 'xiangu'
+      ? VOLUME4_XIANGU_RUINS_CHAIN
+      : subTab === 'vol4'
+        ? VOLUME4_PROVINCE_CHAIN
+        : subTab === 'vol3'
+          ? VOLUME3_EIGHT_REGIONS_CHAIN
+          : subTab === 'vol2'
+            ? VOLUME2_MAP_CHAIN
+            : VOLUME1_MAP_CHAIN;
   const effectiveSelectedMapId = activeChain.includes(selectedMapId)
     ? selectedMapId
     : activeChain[0];
@@ -295,8 +331,17 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
   const currentMainGoalSummary = useMemo(() => {
     const nextPending = mapSummaries.find((s) => s.mainDone < s.mainTotal);
     if (!nextPending) {
+      if (subTab === 'xiangu') {
+        return '仙古遗地四层核心探索已全部贯通！九天十地伏笔已归档，静候未来高阶纪元篇章。';
+      }
+      if (subTab === 'vol4') {
+        return '第四卷《三千道州》九大正式道州与书院外山主线已全部贯通！可切至【仙古遗地（四层）】或【三千道州】主界面深化书院与势力历练。';
+      }
+      if (subTab === 'vol3') {
+        return '第三卷《下界八域》八大古域主线已全部贯通！可前往【三千道州】开启第四卷上界风云篇。';
+      }
       return subTab === 'vol2'
-        ? '第二卷《北海鲲鹏巢》五层秘境主线已全部贯通！可前往【十凶传承殿】持续参悟鲲鹏成长阶位。'
+        ? '第二卷《北海鲲鹏巢》五层秘境主线已全部贯通！可切换至【第三卷《下界八域》】或左侧【虚神界】开启八域风云篇。'
         : '第一卷《石村与大荒》主线已全部贯通！可切换至【第二卷《北海鲲鹏巢》】开启深度探索。';
     }
     return `当前主线进度：【${nextPending.mapName}】（${nextPending.mainDone}/${nextPending.mainTotal}）· 待完成：${nextPending.missingMainItems[0] ?? '推进区域探索'}`;
@@ -334,21 +379,33 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div className="space-y-3">
         <div>
           <div className="text-[11px] text-[#C9A96E] tracking-[0.2em]">
-            {subTab === 'vol2'
-              ? '第二卷深度探索 · 北海五层秘境与三关传承试炼'
-              : subTab === 'ten_fiends'
-                ? '太古十凶长期传承体系 · 鲲鹏五阶成长与九凶古史伏笔'
-                : '第一卷剧情链 · 探索与公平解谜体系'}
+            {subTab === 'xiangu'
+              ? '第四卷高潮探索 · 仙古遗地四层结构（外围遗迹 → 古代战场 → 传承区域 → 核心遗迹）'
+              : subTab === 'vol4'
+                ? '第四卷上界风云 · 三千道州正式开放地图（接引古殿 · 七大道州 · 天神书院外山）'
+                : subTab === 'vol3'
+                  ? '第三卷世界探索 · 下界八域（荒·火·石·沧·青·雷·魔·玄）'
+                  : subTab === 'vol2'
+                    ? '第二卷深度探索 · 北海五层秘境与三关传承试炼'
+                    : subTab === 'ten_fiends'
+                      ? '太古十凶长期传承体系 · 鲲鹏五阶成长与九凶古史伏笔'
+                      : '第一卷剧情链 · 探索与公平解谜体系'}
           </div>
           <h1 className="font-serif-title text-2xl font-bold text-[#F5EFE3] mt-1">
-            {subTab === 'vol2'
-              ? '古迹探索 · 第二卷《北海鲲鹏巢》'
-              : subTab === 'ten_fiends'
-                ? '太古十凶传承殿'
-                : '古迹探索 · 第一卷《石村与大荒》'}
+            {subTab === 'xiangu'
+              ? '古迹探索 · 仙古遗地（四层）'
+              : subTab === 'vol4'
+                ? '古迹探索 · 第四卷《三千道州》'
+                : subTab === 'vol3'
+                  ? '古迹探索 · 第三卷《下界八域》'
+                  : subTab === 'vol2'
+                    ? '古迹探索 · 第二卷《北海鲲鹏巢》'
+                    : subTab === 'ten_fiends'
+                      ? '太古十凶传承殿'
+                      : '古迹探索 · 第一卷《石村与大荒》'}
           </h1>
           <p className="text-xs text-[#A8A090] mt-1">{currentMainGoalSummary}</p>
         </div>
@@ -385,6 +442,54 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
             }`}
           >
             第二卷《北海鲲鹏巢》
+          </button>
+          <button
+            type="button"
+            data-testid="exploration-tab-vol3"
+            onClick={() => {
+              setSubTab('vol3');
+              setSelectedMapId(VOLUME3_EIGHT_REGIONS_CHAIN[0]);
+              setActivePuzzleId(null);
+            }}
+            className={`px-3 py-1.5 text-xs rounded-xs border transition-colors cursor-pointer ${
+              subTab === 'vol3'
+                ? 'bg-[#C9A96E] text-[#111317] font-semibold border-[#C9A96E]'
+                : 'bg-[#151921] text-[#A8A090] border-[#E8E2D5]/12 hover:text-[#F5EFE3]'
+            }`}
+          >
+            第三卷《下界八域》
+          </button>
+          <button
+            type="button"
+            data-testid="exploration-tab-vol4"
+            onClick={() => {
+              setSubTab('vol4');
+              setSelectedMapId(VOLUME4_PROVINCE_CHAIN[0]);
+              setActivePuzzleId(null);
+            }}
+            className={`px-3 py-1.5 text-xs rounded-xs border transition-colors cursor-pointer ${
+              subTab === 'vol4'
+                ? 'bg-[#C9A96E] text-[#111317] font-semibold border-[#C9A96E]'
+                : 'bg-[#151921] text-[#A8A090] border-[#E8E2D5]/12 hover:text-[#F5EFE3]'
+            }`}
+          >
+            第四卷《三千道州》
+          </button>
+          <button
+            type="button"
+            data-testid="exploration-tab-xiangu"
+            onClick={() => {
+              setSubTab('xiangu');
+              setSelectedMapId(VOLUME4_XIANGU_RUINS_CHAIN[0]);
+              setActivePuzzleId(null);
+            }}
+            className={`px-3 py-1.5 text-xs rounded-xs border transition-colors cursor-pointer ${
+              subTab === 'xiangu'
+                ? 'bg-[#9E7AC4] text-[#111317] font-semibold border-[#9E7AC4]'
+                : 'bg-[#151921] text-[#C8A6F0] border-[#9E7AC4]/35 hover:text-[#F5EFE3]'
+            }`}
+          >
+            仙古遗地（四层）
           </button>
           <button
             type="button"
@@ -679,19 +784,39 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
           <section className="p-4 bg-[#151921] border border-[#C9A96E]/20 rounded-xs space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-serif-title text-sm font-bold text-[#E2C896]">
-                {subTab === 'vol2'
-                  ? '第二卷《北海鲲鹏巢》五层探索路线（需先通关第一卷获取初步探索资格并达炼虚期）'
-                  : '第一卷探索路线树（主线必需 A 类决定区域推进，B/C 支线隐藏绝不卡关）'}
+                {subTab === 'xiangu'
+                  ? '仙古遗地四层递进路线（外围遗迹 → 古代战场 → 传承区域 → 核心遗迹，严守九天十地伏笔边界）'
+                  : subTab === 'vol4'
+                    ? '第四卷《三千道州》九大核心站路线（接引古殿 → 七大道州 → 天神书院外山，原创道州均标注提示）'
+                    : subTab === 'vol3'
+                      ? '第三卷《下界八域》八大古域路线（逐域开放、自由重返，已重复清理区域自动启防刷收益递减）'
+                      : subTab === 'vol2'
+                        ? '第二卷《北海鲲鹏巢》五层探索路线（需先通关第一卷获取初步探索资格并达炼虚期）'
+                        : '第一卷探索路线树（主线必需 A 类决定区域推进，B/C 支线隐藏绝不卡关）'}
               </h2>
               <span className="text-[11px] text-[#8E8677] font-num">
                 已完成节点：{exp.completedNodes.length} · 剧情标记：{state.lore.plotFlags.length}
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+            <div
+              className={`grid grid-cols-1 sm:grid-cols-2 ${
+                subTab === 'vol4'
+                  ? 'lg:grid-cols-3'
+                  : subTab === 'vol3' || subTab === 'xiangu'
+                    ? 'lg:grid-cols-4'
+                    : 'lg:grid-cols-5'
+              } gap-2.5`}
+            >
               {mapSummaries.map((sum, idx) => {
                 const isSelected = sum.mapId === effectiveSelectedMapId;
                 const unlocked = state.unlockedMaps.includes(sum.mapId);
+                const compactCardTitle =
+                  subTab === 'xiangu'
+                    ? sum.mapName.replace(/^仙古遗地·/, '')
+                    : subTab === 'vol4'
+                      ? sum.mapName.replace(/^三千道州·/, '')
+                      : sum.mapName;
                 return (
                   <button
                     key={sum.mapId}
@@ -706,15 +831,17 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                     }`}
                   >
                     <div className="flex items-center justify-between gap-1 text-[10px]">
-                      <span className="font-num text-[#8E8677]">第 {idx + 1} 站</span>
+                      <span className="font-num text-[#8E8677]">
+                        {subTab === 'xiangu' ? `第 ${idx + 1} 层` : `第 ${idx + 1} 站`}
+                      </span>
                       <span
                         className={`px-1.5 py-0.5 rounded-xs border text-[10px] ${getStatusBadgeStyle(sum.statusCode)}`}
                       >
                         {sum.statusLabel}
                       </span>
                     </div>
-                    <div className="text-sm font-bold text-[#F5EFE3] truncate">
-                      {sum.mapName}
+                    <div className="text-sm font-bold text-[#F5EFE3] truncate" title={sum.mapName}>
+                      {compactCardTitle}
                     </div>
                     <div className="flex items-center justify-between text-[11px] font-num text-[#A8A090]">
                       <span>主线 {sum.mainDone}/{sum.mainTotal}</span>
@@ -742,6 +869,11 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                   >
                     {activeSummary.statusLabel}
                   </span>
+                  {VOLUME3_EIGHT_REGIONS_CHAIN.includes(effectiveSelectedMapId) && (
+                    <span className="px-2 py-0.5 text-[11px] rounded-xs bg-[#182127] text-[#8AB8F5] border border-[#5B8FD6]/35 font-num">
+                      {getRegionalDiminishingMultiplier(state, effectiveSelectedMapId).label}
+                    </span>
+                  )}
                 </div>
                 <p className="text-xs text-[#BDB5A5] leading-relaxed">{activeMap.description}</p>
                 {activeMap.specialRuleSummary && (
@@ -1249,11 +1381,21 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                               <div className="flex items-start justify-between gap-2">
                                 <div className="space-y-0.5">
                                   <div className="text-sm font-bold text-[#F5EFE3]">{node.title}</div>
-                                  {node.actionType && (
-                                    <span className="inline-block text-[10px] px-1.5 py-0.5 rounded-xs bg-[#222834] text-[#BDB5A5] border border-[#E8E2D5]/10">
-                                      {ACTION_TYPE_LABELS[node.actionType]}
-                                    </span>
-                                  )}
+                                  <div className="flex flex-wrap items-center gap-1.5">
+                                    {node.actionType && (
+                                      <span className="inline-block text-[10px] px-1.5 py-0.5 rounded-xs bg-[#222834] text-[#BDB5A5] border border-[#E8E2D5]/10">
+                                        {ACTION_TYPE_LABELS[node.actionType]}
+                                      </span>
+                                    )}
+                                    {node.isOriginalExtension && (
+                                      <span
+                                        data-testid="original-extension-badge"
+                                        className="inline-block text-[10px] px-1.5 py-0.5 rounded-xs bg-[#1C2722] text-[#7EC8A7] border border-[#4C9A7A]/35"
+                                      >
+                                        [游戏原创扩展]
+                                      </span>
+                                    )}
+                                  </div>
                                 </div>
                                 {done && !node.repeatable ? (
                                   <span className="text-[11px] text-[#7EC8A7] shrink-0">已完成</span>

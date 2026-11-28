@@ -161,6 +161,98 @@ import {
 } from './systems/combatBuildSystem';
 import { runAllArchetypeSimulations } from './systems/idleSimulatorSystem';
 import { KUNPENG_AGILITY_TRIAL_WAVES } from './data/volume2Data';
+import { STANDARD_6SLOT_ITEMS, STANDARD_6SLOT_RECIPES } from './data/standardGearData';
+import {
+  VIRTUAL_GOD_GENIUS_RIVALS,
+  VIRTUAL_GOD_SHOP_ITEMS,
+  VIRTUAL_GOD_TRIALS,
+  VIRTUAL_GOD_ZONES,
+} from './data/virtualGodRealmData';
+import {
+  VOLUME3_EIGHT_REGIONS_CHAIN,
+  VOLUME3_EIGHT_REGIONS_CLUES,
+  VOLUME3_EIGHT_REGIONS_GATHERING,
+  VOLUME3_EIGHT_REGIONS_MAPS,
+  VOLUME3_EIGHT_REGIONS_MONSTERS,
+  VOLUME3_EIGHT_REGIONS_NODES,
+  VOLUME3_EIGHT_REGIONS_NPCS,
+  VOLUME3_EIGHT_REGIONS_PUZZLES,
+  VOLUME3_EIGHT_REGIONS_QUESTS,
+  VOLUME3_EIGHT_REGIONS_RECIPES,
+} from './data/eightRegionsData';
+import { auditTalentsIntegrity } from './systems/talentsSystem';
+import {
+  buildSpiritualProjectionStats,
+  challengeGeniusRival,
+  challengeRealmRecordProjection,
+  checkVirtualGodEntry,
+  enterVirtualGodRealm,
+  getRegionalDiminishingMultiplier,
+  getVirtualGodLeaderboards,
+  leaveRealmRecordProjection,
+  purchaseVirtualGodShopItem,
+  recordRegionalClear,
+  restVirtualGodSpirit,
+  runKunpengStyleSynergyDrill,
+  runVirtualGodTrial,
+} from './systems/virtualGodRealmSystem';
+import {
+  UPPER_REALM_MIST_PROVINCES,
+  VOLUME4_ALL_MAP_CHAIN,
+  VOLUME4_CLUES,
+  VOLUME4_GATHERING,
+  VOLUME4_ITEMS,
+  VOLUME4_LEGEND_CHARACTERS,
+  VOLUME4_MAPS,
+  VOLUME4_MONSTERS,
+  VOLUME4_NODES,
+  VOLUME4_NPCS,
+  VOLUME4_PROVINCE_BLUEPRINTS,
+  VOLUME4_PROVINCE_CHAIN,
+  VOLUME4_PUZZLES,
+  VOLUME4_QUESTS,
+  VOLUME4_RECIPES,
+  VOLUME4_TECHNIQUES,
+  VOLUME4_XIANGU_BLUEPRINTS,
+  VOLUME4_XIANGU_RUINS_CHAIN,
+} from './data/upperRealmWorldData';
+import {
+  ACADEMY_MENTORS,
+  ACADEMY_QUESTS,
+  ACADEMY_RANKS,
+  ACADEMY_SHOP_ITEMS,
+  ACADEMY_ZONES,
+  GENIUS_COMPETITION_EVENTS,
+  UPPER_DIPLOMATIC_CHOICES,
+  UPPER_FACTION_COMMISSIONS,
+  UPPER_FACTION_RELATIONS,
+  UPPER_FACTION_SHOP_ITEMS,
+  UPPER_FACTIONS,
+  UPPER_STYLE_SYNERGIES,
+} from './data/upperRealmSystemsData';
+import {
+  advanceSkyHornAntTrial,
+  challengeAcademyRanking,
+  checkAcademyAdmission,
+  checkUpperRealmEntry,
+  completeAcademyQuest,
+  completeFactionCommission,
+  enrollCelestialAcademy,
+  enterUpperRealm,
+  evaluateActiveUpperSynergies,
+  getFactionStandingTier,
+  getUpperRealmMapSummary,
+  makeFactionDiplomaticChoice,
+  purchaseAcademyShopItem,
+  purchaseFactionShopItem,
+  recordCaoYushengClue,
+  runGeniusCompetitionEvent,
+  selectAcademyMentor,
+  syncUpperRealmProgress,
+  triggerYuechanQingyiInteraction,
+  visitAcademyZone,
+} from './systems/upperRealmSystem';
+import { UpperFactionType } from './types';
 
 const fixedRng = () => 0.25;
 
@@ -2412,7 +2504,1053 @@ test('Stage 7 Technique 100-Level Escalation, Exact 240h Qi/Five-Elements Traini
   assert.equal(state.realmIndex, 29);
 });
 
+test('Stage 7 Standard 6-Slot Equipment Ladder (helmet/earring/eyewear/gloves/belt/bottom): crafting, monster drops, supply chain & zero vanilla IP leakage', () => {
+  const sixSlots = ['helmet', 'earring', 'eyewear', 'gloves', 'belt', 'bottom'] as const;
+  const vanillaState = createInitialGameState('装备锻造师', 1000);
+  assert.equal(isModEnabled(vanillaState, 'perfect_zhetian'), false);
 
+  // 1. Verify >= 5 progressive vanilla pieces per slot in ITEMS + matching workshop crafting recipes
+  for (const slot of sixSlots) {
+    const slotItems = Object.values(ITEMS).filter(
+      (it) => it.category === 'equipment' && it.slot === slot && !it.modId
+    );
+    assert.ok(
+      slotItems.length >= 6,
+      `Slot ${slot} should have at least 6 vanilla equipment pieces (found ${slotItems.length})`
+    );
+    const slotRecipes = CRAFTING_RECIPES.filter((r) => {
+      const out = ITEMS[r.outputItemId];
+      return out && out.slot === slot && !r.modId;
+    });
+    assert.ok(
+      slotRecipes.length >= 5,
+      `Slot ${slot} should have at least 5 vanilla workshop recipes (found ${slotRecipes.length})`
+    );
+    // Verify monster drop coverage across realms for this slot
+    const dropMonsters = Object.values(MONSTERS).filter(
+      (m) => !m.modId && m.drops.some((d) => ITEMS[d.itemId]?.slot === slot)
+    );
+    assert.ok(
+      dropMonsters.length >= 2,
+      `Slot ${slot} should drop from at least 2 vanilla monsters (found ${dropMonsters.length})`
+    );
+  }
 
+  // 2. Verify all 30 new standard gear items and 34 recipes are strictly vanilla (no modId, no crossover IP leakage)
+  assert.equal(Object.keys(STANDARD_6SLOT_ITEMS).length, 30);
+  assert.equal(STANDARD_6SLOT_RECIPES.length, 34);
+  const ipTerms = ['石昊', '柳神', '鲲鹏', '荒天帝', '叶凡', '虚神界', '十凶', '安澜'];
+  for (const it of Object.values(STANDARD_6SLOT_ITEMS)) {
+    assert.equal(it.modId, undefined);
+    for (const term of ipTerms) {
+      assert.equal(it.name.includes(term), false, `Standard gear ${it.id} leaked IP term ${term}`);
+    }
+  }
 
+  // 3. Verify 0 unreachable materials in Vanilla mode
+  const vanillaSupply = auditMaterialSupplyChain(vanillaState);
+  const vanillaErrors = vanillaSupply.filter((r) => r.status === 'unreachable_error');
+  assert.equal(
+    vanillaErrors.length,
+    0,
+    `Vanilla unreachable materials: ${vanillaErrors.map((e) => e.itemId).join(', ')}`
+  );
 
+  // 4. Verify crafting a newly added 6-slot recipe succeeds end-to-end
+  vanillaState.skills.forging.level = 30;
+  vanillaState.skills.artifactForging.level = 45;
+  const sampleRecipe = STANDARD_6SLOT_RECIPES[0];
+  for (const ing of sampleRecipe.ingredients) {
+    addItemToInventory(vanillaState, ing.itemId, ing.count);
+  }
+  const craftStart = startCraftingActivity(vanillaState, sampleRecipe.id);
+  assert.equal(craftStart.ok, true, craftStart.reason);
+});
+
+test('Stage 7 Virtual God Realm (虚神界): entry gate, 7 zones, 6 trial mechanics, standardized projection, failure safety & permanent records', () => {
+  const state = createInitialGameState('虚神试炼者', 1000);
+  toggleModPack(state, 'perfect_zhetian', true);
+  state.stage = 'immortal';
+  state.spiritRoot.awakened = true;
+  state.realmIndex = 15; // Below 18 -> entry gate must reject
+
+  const lockedGate = checkVirtualGodEntry(state);
+  assert.equal(lockedGate.eligible, false);
+  assert.equal(enterVirtualGodRealm(state).ok, false);
+
+  // Fulfill Vol1 + Vol2 + Kunpeng qualification + Realm >= 20 + clues
+  state.realmIndex = 20;
+  state.lore.plotFlags.push('flag_v1_kunpeng_qualified', 'flag_v2_kunpeng_trial_cleared');
+  state.lore.discoveredClues.push('clue_stone_village_willow', 'clue_baiduan_ten_vicious');
+  state.tenFiends!.qualified = true;
+  state.tenFiends!.entries.kunpeng.stage = 3;
+  state.baseAttributes = {
+    strength: 3200,
+    agility: 3200,
+    constitution: 3200,
+    boneRoot: 3200,
+    comprehension: 3200,
+  };
+
+  assert.equal(checkVirtualGodEntry(state).eligible, true);
+  assert.equal(enterVirtualGodRealm(state, 5000).ok, true);
+  assert.equal(state.virtualGodRealm!.enteredAt, 5000);
+  assert.equal(VIRTUAL_GOD_ZONES.length, 7);
+
+  // Verify standardized fair stats normalize raw stats while retaining build depth
+  const stdProj = buildSpiritualProjectionStats(state, true);
+  const rawProj = buildSpiritualProjectionStats(state, false);
+  assert.ok(stdProj.hp > 0 && rawProj.hp > 0);
+  assert.notEqual(stdProj.hp, rawProj.hp);
+
+  // Failure safety: snapshot real gear, inventory count, copper & quest progress; fail a puzzle & weak combat -> ZERO loss!
+  addItemToInventory(state, 'eq_spirit_jade_crown', 1);
+  const helmetUid = state.inventory.find((i) => i.itemId === 'eq_spirit_jade_crown')!.uid;
+  equipInventoryItem(state, helmetUid);
+  const copperBefore = state.copper;
+  const invLenBefore = state.inventory.length;
+  const equippedHelmetBefore = state.equipment.helmet?.uid;
+
+  // Test all 6 distinct trial mechanics exist across VIRTUAL_GOD_TRIALS
+  const trialTypes = new Set(VIRTUAL_GOD_TRIALS.map((t) => t.type));
+  for (const expectedType of [
+    'basic_combat',
+    'gauntlet',
+    'survival',
+    'agility',
+    'puzzle',
+    'comprehensive',
+  ] as const) {
+    assert.ok(trialTypes.has(expectedType), `Missing VGR trial type: ${expectedType}`);
+  }
+
+  // Run Zone 1 basic_combat -> unlocks Zone 2
+  const t1 = runVirtualGodTrial(state, 'vgr_trial_basic_stone', { now: 10000 });
+  assert.equal(t1.ok, true);
+  assert.equal(t1.won, true);
+  assert.ok(t1.rating && t1.rating.totalScore > 0);
+  assert.ok(state.virtualGodRealm!.unlockedZones.includes('vgr_ancient_steles'));
+
+  // Run Zone 2 puzzle: wrong answer fails safely with ZERO real loss, right answer succeeds & unlocks Zone 3
+  const puzFail = runVirtualGodTrial(state, 'vgr_trial_stele_puzzle', {
+    puzzleAnswerId: 'opt_a',
+    now: 11000,
+  });
+  assert.equal(puzFail.ok, true);
+  assert.equal(puzFail.won, false);
+  assert.equal(state.copper, copperBefore);
+  assert.equal(state.inventory.length, invLenBefore + 1); // +1 item_vgr_stele_fragment from t1 first clear
+  assert.equal(state.equipment.helmet?.uid, equippedHelmetBefore);
+
+  const puzWin = runVirtualGodTrial(state, 'vgr_trial_stele_puzzle', {
+    puzzleAnswerId: 'opt_b',
+    now: 12000,
+  });
+  assert.equal(puzWin.ok, true);
+  assert.equal(puzWin.won, true);
+  assert.ok(state.virtualGodRealm!.unlockedZones.includes('vgr_ferocious_beasts'));
+
+  // Rest spirit recovers fatigue
+  const fatBeforeRest = state.virtualGodRealm!.fatigue;
+  assert.ok(fatBeforeRest > 0);
+  assert.equal(restVirtualGodSpirit(state, 13000).ok, true);
+  assert.ok(state.virtualGodRealm!.fatigue < fatBeforeRest);
+
+  // Progress through gauntlet -> survival -> agility -> puzzle ruin -> comprehensive -> hidden void
+  const tGauntlet = runVirtualGodTrial(state, 'vgr_trial_beast_gauntlet', { now: 14000 });
+  assert.equal(tGauntlet.won, true, tGauntlet.message);
+  assert.ok(state.virtualGodRealm!.unlockedZones.includes('vgr_genius_arena'));
+
+  restVirtualGodSpirit(state, 15000);
+  const tSurvive = runVirtualGodTrial(state, 'vgr_trial_survival_storm', { now: 16000 });
+  assert.equal(tSurvive.won, true, tSurvive.message);
+  assert.ok(state.virtualGodRealm!.unlockedZones.includes('vgr_ancient_ruins'));
+
+  restVirtualGodSpirit(state, 17000);
+  setActiveCombatStyle(state, 'agility');
+  const tAgility = runVirtualGodTrial(state, 'vgr_trial_kunpeng_wings', { now: 18000 });
+  assert.equal(tAgility.won, true, tAgility.message);
+
+  const ruinPuz = VIRTUAL_GOD_TRIALS.find((t) => t.id === 'vgr_trial_ruin_array')!;
+  const tRuin = runVirtualGodTrial(state, 'vgr_trial_ruin_array', {
+    puzzleAnswerId: ruinPuz.puzzleQuestion!.correctId,
+    now: 19000,
+  });
+  assert.equal(tRuin.won, true, tRuin.message);
+  assert.ok(state.virtualGodRealm!.unlockedZones.includes('vgr_deep_sanctum'));
+
+  restVirtualGodSpirit(state, 20000);
+  const tComp = runVirtualGodTrial(state, 'vgr_trial_comprehensive_apex', { now: 21000 });
+  assert.equal(tComp.won, true, tComp.message);
+
+  // Unlock hidden void zone via shop clue purchase
+  state.virtualGodRealm!.points += 2000;
+  const clueBuy = purchaseVirtualGodShopItem(state, 'vgr_shop_hidden_void_clue');
+  assert.equal(clueBuy.ok, true, clueBuy.message);
+  assert.ok(state.virtualGodRealm!.unlockedZones.includes('vgr_hidden_void'));
+  assert.equal(state.virtualGodRealm!.unlockedZones.length, 7);
+});
+
+test('Stage 7 Virtual God Realm: once-per-realm projection record, 6 genius rivals, 6-category leaderboards & ethical exchange shop', () => {
+  const state = createInitialGameState('破极天骄', 1000);
+  toggleModPack(state, 'perfect_zhetian', true);
+  state.stage = 'immortal';
+  state.spiritRoot.awakened = true;
+  state.realmIndex = 20;
+  state.lore.plotFlags.push('flag_v1_kunpeng_qualified', 'flag_v2_kunpeng_trial_cleared');
+  state.lore.discoveredClues.push('clue_stone_village_willow', 'clue_baiduan_ten_vicious');
+  state.tenFiends!.qualified = true;
+  state.tenFiends!.entries.kunpeng.stage = 3;
+  state.baseAttributes = {
+    strength: 3800,
+    agility: 3800,
+    constitution: 3800,
+    boneRoot: 3800,
+    comprehension: 3800,
+  };
+  enterVirtualGodRealm(state, 1000);
+  state.virtualGodRealm!.unlockedZones = VIRTUAL_GOD_ZONES.map((z) => z.id);
+
+  // 1. Strictly ONE personal record projection per realmIndex
+  const rec1 = leaveRealmRecordProjection(state, 2000);
+  assert.equal(rec1.ok, true);
+  assert.ok(rec1.record);
+  const recDup = leaveRealmRecordProjection(state, 3000);
+  assert.equal(recDup.ok, false, 'Must reject second personal record projection at same realmIndex');
+
+  // Advance realm -> can leave a second record for realm 21
+  state.realmIndex = 21;
+  const rec2 = leaveRealmRecordProjection(state, 4000);
+  assert.equal(rec2.ok, true);
+  assert.equal(Object.keys(state.virtualGodRealm!.realmRecords).length, 2);
+
+  // Challenge saved realm 20 projection
+  const chalRec = challengeRealmRecordProjection(state, 20, 5000);
+  assert.equal(chalRec.ok, true);
+  assert.equal(state.virtualGodRealm!.realmRecords[20].timesChallenged, 1);
+
+  // 2. Genius Rivals with counter-style tactical bonus
+  assert.equal(VIRTUAL_GOD_GENIUS_RIVALS.length, 6);
+  const firstRival = VIRTUAL_GOD_GENIUS_RIVALS[0];
+  setActiveCombatStyle(state, firstRival.counterStyles[0]);
+  const rivalRes = challengeGeniusRival(state, firstRival.id, 6000);
+  assert.equal(rivalRes.ok, true);
+  assert.equal(rivalRes.won, true, rivalRes.message);
+  assert.ok(rivalRes.message.includes('+18%'));
+  assert.ok(state.virtualGodRealm!.defeatedRivals.includes(firstRival.id));
+
+  // 3. Six-category breakable leaderboards
+  const boards = getVirtualGodLeaderboards(state);
+  assert.equal(boards.length, 6);
+
+  // 4. Exchange Shop: strictly NEVER bypasses locked talent gates; ONLY boosts owned talent comprehension
+  state.virtualGodRealm!.points += 5000;
+  const compShop = VIRTUAL_GOD_SHOP_ITEMS.find((s) => s.category === 'comprehension')!;
+  assert.ok(compShop);
+  const lockedTalentRes = purchaseVirtualGodShopItem(state, compShop.id, 'tal_mod_willow_art');
+  assert.equal(lockedTalentRes.ok, false, 'Shop must refuse to boost a locked talent');
+
+  // Unlock an R-tier talent cleanly -> shop comprehension boost succeeds!
+  const starterR = TALENT_LIST.find((t) => !t.modId && t.tier === 'R' && t.obtainMode === 'realm_unlock')!;
+  assert.equal(unlockTalent(state, starterR.id).ok, true);
+  const beforeComp = state.talents.entries[starterR.id].comprehension;
+  const boostRes = purchaseVirtualGodShopItem(state, compShop.id, starterR.id);
+  assert.equal(boostRes.ok, true, boostRes.message);
+  assert.ok(state.talents.entries[starterR.id].comprehension > beforeComp);
+});
+
+test('Stage 7 Lower Realm Eight Regions (下界八域): full 8-region database, [游戏原创扩展] tags, unique resources, puzzles, chain progression & diminishing returns', () => {
+  assert.equal(VOLUME3_EIGHT_REGIONS_CHAIN.length, 8);
+  assert.equal(Object.keys(VOLUME3_EIGHT_REGIONS_MAPS).length, 8);
+  assert.equal(Object.keys(VOLUME3_EIGHT_REGIONS_NPCS).length, 16);
+  assert.equal(Object.keys(VOLUME3_EIGHT_REGIONS_MONSTERS).length, 24);
+  assert.equal(VOLUME3_EIGHT_REGIONS_GATHERING.length, 8);
+  assert.equal(VOLUME3_EIGHT_REGIONS_RECIPES.length, 8);
+  assert.equal(Object.keys(VOLUME3_EIGHT_REGIONS_PUZZLES).length, 16);
+  assert.equal(VOLUME3_EIGHT_REGIONS_NODES.length, 80);
+  assert.equal(VOLUME3_EIGHT_REGIONS_QUESTS.length, 16);
+  assert.equal(VOLUME3_EIGHT_REGIONS_CLUES.length, 8);
+
+  // Validate per-region contract: Safe/Adv/Secret sub-areas, 5 main, 3 side tagged isOriginalExtension, 2 hidden, 2 puzzles, 3 mobs (normal/elite/boss)
+  for (const mapId of VOLUME3_EIGHT_REGIONS_CHAIN) {
+    const mapDef = VOLUME3_EIGHT_REGIONS_MAPS[mapId];
+    assert.ok(mapDef);
+    assert.equal(mapDef.modId, 'perfect_zhetian');
+    assert.equal(mapDef.regionGroup, 'eight_regions');
+    assert.equal(mapDef.subAreas?.length, 3);
+
+    const nodes = VOLUME3_EIGHT_REGIONS_NODES.filter((n) => n.mapId === mapId);
+    const mains = nodes.filter((n) => n.category === 'main');
+    const sides = nodes.filter((n) => n.category === 'side');
+    const hiddens = nodes.filter((n) => n.category === 'hidden');
+    assert.equal(mains.length, 5, `${mapId} must have 5 main nodes`);
+    assert.equal(sides.length, 3, `${mapId} must have 3 side nodes`);
+    assert.equal(hiddens.length, 2, `${mapId} must have 2 hidden nodes`);
+    assert.ok(
+      sides.every((s) => s.isOriginalExtension === true),
+      `${mapId} original side nodes must be explicitly tagged isOriginalExtension=true`
+    );
+
+    const regionMobs = Object.values(VOLUME3_EIGHT_REGIONS_MONSTERS).filter((m) => m.mapId === mapId);
+    assert.equal(regionMobs.filter((m) => m.tier === 'normal').length, 1);
+    assert.equal(regionMobs.filter((m) => m.tier === 'elite').length, 1);
+    assert.equal(regionMobs.filter((m) => m.tier === 'boss').length, 1);
+  }
+
+  // Verify exploration chain transition Vol2 tail -> region_huang -> region_huo -> ... -> region_xuan
+  const state = createInitialGameState('八域行者', 1000);
+  toggleModPack(state, 'perfect_zhetian', true);
+  assert.equal(getMapExplorationStatus(state, 'kunpeng_trial_sanctum').nextMapId, 'region_huang');
+  assert.equal(getMapExplorationStatus(state, 'region_huang').nextMapId, 'region_huo');
+  assert.equal(getMapExplorationStatus(state, 'region_mo').nextMapId, 'region_xuan');
+  assert.equal(getMapExplorationStatus(state, 'region_xuan').nextMapId, 'upper_ascension_gate');
+
+  // Verify diminishing returns on repeated regional clears (1.0 -> 0.6 -> 0.35 -> 0.2, resets after 24h)
+  const t0 = 1_750_000_000_000;
+  assert.equal(getRegionalDiminishingMultiplier(state, 'region_huang', t0).multiplier, 1.0);
+  assert.equal(recordRegionalClear(state, 'region_huang', t0).multiplierApplied, 1.0);
+  assert.equal(getRegionalDiminishingMultiplier(state, 'region_huang', t0 + 1000).multiplier, 0.6);
+  assert.equal(recordRegionalClear(state, 'region_huang', t0 + 1000).multiplierApplied, 0.6);
+  assert.equal(getRegionalDiminishingMultiplier(state, 'region_huang', t0 + 2000).multiplier, 0.35);
+  assert.equal(recordRegionalClear(state, 'region_huang', t0 + 2000).multiplierApplied, 0.35);
+  assert.equal(getRegionalDiminishingMultiplier(state, 'region_huang', t0 + 3000).multiplier, 0.2);
+  // 24h later -> resets to 1.0
+  assert.equal(
+    getRegionalDiminishingMultiplier(state, 'region_huang', t0 + 25 * 3600 * 1000).multiplier,
+    1.0
+  );
+});
+
+test('Stage 7 Integrity Audits: 414 Talents Audit, Kunpeng 1-4 Synergy + Stage 5 Seal, Full Supply/Graph Audit, Mod Hot-Toggle & Legacy Save', () => {
+  // 1. Talents Integrity Audit (414 talents, 0 cycles, 0 broken refs, 0 above-SR realm-only unlocks)
+  const talentAudit = auditTalentsIntegrity();
+  assert.equal(talentAudit.totalTalents, 414);
+  assert.equal(talentAudit.ok, true, JSON.stringify(talentAudit));
+  assert.equal(talentAudit.circularPrereqPaths.length, 0);
+  assert.equal(talentAudit.brokenRefs.length, 0);
+  assert.equal(talentAudit.aboveSrRealmOnlyCount, 0);
+
+  // 2. Kunpeng Stages 1-4 x 5 Combat Styles Synergy Drill + Stage 5 strictly sealed
+  const state = createInitialGameState('全栈审计者', 1000);
+  toggleModPack(state, 'perfect_zhetian', true);
+  state.stage = 'immortal';
+  state.spiritRoot.awakened = true;
+  state.realmIndex = 20;
+  state.lore.plotFlags.push('flag_v1_kunpeng_qualified', 'flag_v2_kunpeng_trial_cleared');
+  state.lore.discoveredClues.push('clue_stone_village_willow', 'clue_baiduan_ten_vicious');
+  state.tenFiends!.qualified = true;
+  state.tenFiends!.entries.kunpeng.stage = 4;
+  enterVirtualGodRealm(state, 1000);
+
+  for (const styleId of ['sword', 'blade', 'body', 'agility', 'five_elements'] as const) {
+    const drill = runKunpengStyleSynergyDrill(state, styleId, 2000);
+    assert.equal(drill.ok, true, drill.message);
+    assert.ok((drill.synergyBonusPct ?? 0) > 20);
+  }
+  state.realmIndex = 29;
+  assert.equal(checkKunpengNextStage(state).canAdvance, false, 'Kunpeng Stage 5 must stay sealed');
+
+  // 3. Full Supply-Chain & Exploration Graph Audit with Mod ON (includes Vol1 + Vol2 + Vol3 + 6-slot gear + VGR)
+  const supplyModOn = auditMaterialSupplyChain(state);
+  const unreachableModOn = supplyModOn.filter((e) => e.status === 'unreachable_error');
+  assert.equal(
+    unreachableModOn.length,
+    0,
+    `Mod ON unreachable materials: ${unreachableModOn.map((u) => u.itemId).join(', ')}`
+  );
+  const graphAudit = auditExplorationGraph(state);
+  assert.equal(graphAudit.hasCycles, false);
+  assert.equal((graphAudit.recipeCycles ?? []).length, 0);
+  assert.equal(graphAudit.unreachableMainNodes.length, 0);
+  assert.equal(graphAudit.missingPuzzleRefs.length, 0);
+
+  // 4. Mod Hot-Toggle OFF -> ON preserves VirtualGodRealm progress losslessly & hides Eight Regions when OFF
+  state.currentMapId = 'region_huang';
+  state.virtualGodRealm!.points = 888;
+  toggleModPack(state, 'perfect_zhetian', false);
+  assert.equal(state.currentMapId, 'novice_village', 'Must evacuate Eight Regions map on Mod OFF');
+  assert.equal(getVisibleMaps(state).some((m) => m.id === 'region_huang'), false);
+
+  toggleModPack(state, 'perfect_zhetian', true);
+  assert.equal(state.virtualGodRealm!.points, 888, 'VGR points must survive Mod OFF -> ON');
+  assert.equal(Object.keys(state.virtualGodRealm!.kunpengSynergyDrills).length, 5);
+  assert.equal(getVisibleMaps(state).some((m) => m.id === 'region_huang'), true);
+
+  // 5. Legacy Save Migration (without virtualGodRealm field) + Offline 24h boundary never completes VGR trials/exploration
+  const rawSave = JSON.parse(exportSaveJson(state));
+  delete rawSave.virtualGodRealm;
+  const migrated = parseSaveJson(JSON.stringify(rawSave));
+  assert.ok(migrated && migrated.virtualGodRealm);
+  assert.equal(migrated.virtualGodRealm.maxFatigue, 100);
+
+  const clearedBeforeOffline = migrated.virtualGodRealm.clearedTrials.length;
+  startCultivatingActivity(migrated);
+  calculateAndApplyOfflineProgress(migrated, 86400, fixedRng);
+  assert.equal(migrated.virtualGodRealm.clearedTrials.length, clearedBeforeOffline);
+  assert.equal(migrated.exploration.completedNodes.length, 0);
+});
+
+// =========================================================================
+// Stage 8 Automated Integration Tests (Tests 41–50): Volume 4《三千道州·上界风云》
+// =========================================================================
+
+function prepareVolume4EnteredState(name = '上界道子') {
+  const state = createInitialGameState(name, 1000);
+  toggleModPack(state, 'perfect_zhetian', true);
+  state.stage = 'immortal';
+  state.spiritRoot.awakened = true;
+  state.realmIndex = 20; // 大乘期·初期
+  state.copper = 50_000_000;
+  state.cultivationXp = 50_000_000;
+  state.baseAttributes = {
+    strength: 9500,
+    agility: 9500,
+    constitution: 9500,
+    boneRoot: 9500,
+    comprehension: 9500,
+  };
+  state.lore.plotFlags.push(
+    'flag_v1_kunpeng_qualified',
+    'flag_v2_kunpeng_trial_cleared',
+    'flag_v2_ten_fiends_qualified',
+    'flag_r3_xuan_cleared',
+    'flag_v3_eight_regions_cleared'
+  );
+  state.tenFiends!.qualified = true;
+  state.tenFiends!.entries.kunpeng.stage = 3;
+  state.virtualGodRealm!.enteredAt = 1000;
+  state.virtualGodRealm!.clearedTrials = ['vgr_trial_arena_1', 'vgr_trial_beast_gauntlet'];
+  state.defeatedBosses.push('boss_r3_xuan_lord');
+  syncAllWorldLore(state);
+  syncUnlockedMaps(state);
+  return state;
+}
+
+test('Stage 8 Test 41: Volume 4 Entry Gate enforces Mod, Realm>=19, Eight Regions clear, Kunpeng mark & VGR trials', () => {
+  const state = createInitialGameState('跨界修士', 1000);
+
+  // 1. Mod OFF -> blocked
+  assert.equal(checkUpperRealmEntry(state).eligible, false);
+  assert.equal(enterUpperRealm(state).ok, false);
+
+  // 2. Enable Mod only -> still blocked by realm, Eight Regions, Kunpeng, VGR
+  toggleModPack(state, 'perfect_zhetian', true);
+  assert.equal(checkUpperRealmEntry(state).eligible, false);
+
+  // 3. Realm 18 -> blocked; Realm 19 alone without flags -> still blocked
+  state.stage = 'immortal';
+  state.spiritRoot.awakened = true;
+  state.realmIndex = 18;
+  assert.equal(checkUpperRealmEntry(state).eligible, false);
+  state.realmIndex = 19;
+  assert.equal(checkUpperRealmEntry(state).eligible, false);
+
+  // 4. Add Kunpeng + Eight Regions clear, still missing VGR trials -> blocked
+  state.tenFiends!.qualified = true;
+  state.tenFiends!.entries.kunpeng.stage = 2;
+  state.lore.plotFlags.push('flag_r3_xuan_cleared');
+  assert.equal(checkUpperRealmEntry(state).eligible, false);
+
+  // 5. Add 2 VGR trials -> ALL 5 conditions met -> enters Upper Realm cleanly!
+  state.virtualGodRealm!.enteredAt = 1000;
+  state.virtualGodRealm!.clearedTrials = ['vgr_trial_arena_1', 'vgr_trial_beast_gauntlet'];
+  const checkOk = checkUpperRealmEntry(state);
+  assert.equal(checkOk.eligible, true);
+  assert.equal(checkOk.checks.length, 5);
+
+  const res = enterUpperRealm(state);
+  assert.equal(res.ok, true, res.message);
+  assert.ok(state.upperRealm!.enteredAt);
+  assert.ok(state.lore.plotFlags.includes('flag_v4_upper_realm_entered'));
+  assert.ok(state.lore.unlockedEras.includes('luan_gu_three_thousand'));
+  assert.ok(state.unlockedMaps.includes('upper_ascension_gate'));
+  assert.ok(state.upperRealm!.discoveredProvinces.includes('upper_ascension_gate'));
+});
+
+test('Stage 8 Test 42: Three Thousand Dao Provinces Scale — 13 formal maps + 8 mist provinces, original tags, 130 nodes, 26 puzzles & regional resources', () => {
+  // 1. Structural scale checks
+  assert.equal(VOLUME4_PROVINCE_CHAIN.length, 9);
+  assert.equal(VOLUME4_XIANGU_RUINS_CHAIN.length, 4);
+  assert.equal(VOLUME4_ALL_MAP_CHAIN.length, 13);
+  assert.equal(Object.keys(VOLUME4_MAPS).length, 13);
+  assert.equal(UPPER_REALM_MIST_PROVINCES.length, 8);
+  assert.equal(Object.keys(VOLUME4_NPCS).length, 26);
+  assert.equal(Object.keys(VOLUME4_MONSTERS).length, 39);
+  assert.equal(Object.keys(VOLUME4_GATHERING).length, 13);
+  assert.equal(Object.keys(VOLUME4_RECIPES).length, 15);
+  assert.equal(Object.keys(VOLUME4_PUZZLES).length, 26);
+  assert.equal(VOLUME4_NODES.length, 130);
+  assert.equal(Object.keys(VOLUME4_QUESTS).length, 13);
+  assert.equal(VOLUME4_CLUES.length, 13);
+  assert.equal(Object.keys(VOLUME4_TECHNIQUES).length, 5);
+
+  // 2. Original provinces explicitly tagged isOriginalProvince: true
+  const originalProvinces = VOLUME4_PROVINCE_BLUEPRINTS.filter((bp) => bp.isOriginalProvince);
+  assert.ok(originalProvinces.length >= 3, 'Must explicitly tag original provinces with isOriginalProvince: true');
+  for (const bp of originalProvinces) {
+    assert.equal(VOLUME4_MAPS[bp.id].isOriginalProvince, true);
+  }
+
+  // 3. Every formal map has 4 subAreas, 5 main + 3 side + 2 hidden = 10 nodes, 3 mobs (normal/elite/boss), unique resource & recipe
+  for (const mapId of VOLUME4_ALL_MAP_CHAIN) {
+    const mapDef = VOLUME4_MAPS[mapId];
+    assert.ok(mapDef);
+    assert.equal(mapDef.modId, 'perfect_zhetian');
+    assert.equal(mapDef.subAreas?.length, 4, `${mapId} must have 4 subAreas`);
+    const nodes = VOLUME4_NODES.filter((n) => n.mapId === mapId);
+    assert.equal(nodes.filter((n) => n.category === 'main').length, 5);
+    assert.equal(nodes.filter((n) => n.category === 'side').length, 3);
+    assert.equal(nodes.filter((n) => n.category === 'hidden').length, 2);
+    const mobs = Object.values(VOLUME4_MONSTERS).filter((m) => m.mapId === mapId);
+    assert.equal(mobs.filter((m) => m.tier === 'normal').length, 1);
+    assert.equal(mobs.filter((m) => m.tier === 'elite').length, 1);
+    assert.equal(mobs.filter((m) => m.tier === 'boss').length, 1);
+  }
+
+  // 4. Playable progression on upper_ascension_gate -> puzzle solving -> unlocks prov_fire_state automatically
+  const state = prepareVolume4EnteredState('接引先锋');
+  assert.equal(enterUpperRealm(state).ok, true);
+  state.currentMapId = 'upper_ascension_gate';
+  const gateNodes = VOLUME4_NODES.filter((n) => n.mapId === 'upper_ascension_gate' && n.category === 'main');
+  assert.equal(gateNodes.length, 5);
+
+  // Node 1: NPC dialogue
+  assert.equal(interactNpcForExploration(state, 'npc_v4_gate_envoy', gateNodes[0].id, 'complete_dialogue').ok, true);
+  // Node 2: Normal mob kills
+  state.codex.monsters['mob_v4_gate_wraith'] = 5;
+  assert.equal(investigateExplorationNode(state, gateNodes[1].id).ok, true);
+  // Node 3: Puzzle 1
+  assert.equal(submitPuzzleAttempt(state, 'puz_v4_gate_calibrate', ['c2']).solved, false);
+  assert.equal(submitPuzzleAttempt(state, 'puz_v4_gate_calibrate', ['c1']).solved, true);
+  assert.ok(state.exploration!.completedNodes.includes(gateNodes[2].id));
+  // Node 4: Puzzle 2
+  assert.equal(submitPuzzleAttempt(state, 'puz_v4_gate_portal', ['p1']).solved, true);
+  // Node 5: Boss clear -> grants flag_v4_gate_cleared -> unlocks prov_fire_state immediately!
+  state.defeatedBosses.push('boss_v4_gate_warden');
+  state.codex.monsters['boss_v4_gate_warden'] = 1;
+  assert.equal(investigateExplorationNode(state, gateNodes[4].id).ok, true);
+  assert.ok(state.lore.plotFlags.includes('flag_v4_gate_cleared'));
+  assert.ok(state.unlockedMaps.includes('prov_fire_state'), 'Completing gate boss must immediately unlock Fire Province');
+
+  // 5. Regional resource gathering + crafting works smoothly
+  state.skills.mining.level = 70;
+  state.skills.forging.level = 70;
+  state.skills.artifactForging.level = 70;
+  assert.equal(startGatheringActivity(state, 'gather_v4_ascension_crystal').ok, true);
+  addItemToInventory(state, 'mat_v4_ascension_crystal', 6);
+  addItemToInventory(state, 'mat_upper_affix_crystal', 3);
+  assert.equal(startCraftingActivity(state, 'craft_v4_gate_cloak').ok, true);
+  assert.ok(VOLUME4_ITEMS['mat_v4_ascension_crystal']);
+});
+
+test('Stage 8 Test 43: Celestial Deity Academy (天神书院) — 5-condition admission, 5 switchable mentors, 10 zones, 8 quests, shop & ranking', () => {
+  const state = prepareVolume4EnteredState('书院学子');
+  enterUpperRealm(state);
+
+  assert.equal(ACADEMY_RANKS.length, 5);
+  assert.equal(ACADEMY_ZONES.length, 10);
+  assert.equal(ACADEMY_MENTORS.length, 5);
+  assert.equal(ACADEMY_QUESTS.length, 8);
+  assert.equal(ACADEMY_SHOP_ITEMS.length, 8);
+
+  // 1. Admission rejected before meeting 5 comprehensive conditions
+  assert.equal(checkAcademyAdmission(state).eligible, false);
+  assert.equal(enrollCelestialAcademy(state).ok, false);
+
+  // 2. Satisfy all 5 comprehensive admission conditions
+  state.lore.plotFlags.push('flag_v4_prov_sin_cleared');
+  state.realmIndex = 20;
+  for (let i = 0; i < 15; i += 1) {
+    state.exploration!.completedNodes.push(VOLUME4_NODES[i].id);
+  }
+  state.upperRealm!.competitionRecords['comp_v4_1'] = {
+    eventId: 'comp_v4_1',
+    bestScore: 950,
+    bestRank: 1,
+    clears: 1,
+    bestStyleId: 'sword',
+    lastClearedAt: 2000,
+  };
+  state.upperRealm!.competitionRecords['comp_v4_2'] = {
+    eventId: 'comp_v4_2',
+    bestScore: 910,
+    bestRank: 2,
+    clears: 1,
+    bestStyleId: 'agility',
+    lastClearedAt: 2000,
+  };
+  triggerYuechanQingyiInteraction(state, 'respect_both');
+  recordCaoYushengClue(state, 'cao_third_killing_array');
+
+  const admCheck = checkAcademyAdmission(state);
+  assert.equal(admCheck.eligible, true, JSON.stringify(admCheck.checks));
+  assert.equal(enrollCelestialAcademy(state).ok, true);
+  assert.equal(state.upperRealm!.academy.admitted, true);
+  assert.ok(state.combatBuild!.unlockedTitles.includes('天神书院学子'));
+
+  // 3. Switch freely across all 5 mentors without locking combat style; verify stats reflect mentor passives
+  const statsNoMentor = computeDerivedStats(state);
+  for (const mentor of ACADEMY_MENTORS) {
+    const res = selectAcademyMentor(state, mentor.id);
+    assert.equal(res.ok, true, res.message);
+    assert.equal(state.upperRealm!.academy.selectedMentorId, mentor.id);
+  }
+  const statsWithMentor = computeDerivedStats(state);
+  assert.notEqual(statsWithMentor.combatPower, statsNoMentor.combatPower);
+
+  // 4. Visit rank-0 zones, reject rank-4 zone before promotion, then promote and visit all 10 zones
+  assert.equal(visitAcademyZone(state, 'acad_gate').ok, true);
+  assert.equal(visitAcademyZone(state, 'acad_outer_court').ok, true);
+  assert.equal(visitAcademyZone(state, 'acad_core_inheritance').ok, false, 'Rank 4 zone must require top Academy rank');
+
+  state.upperRealm!.academy.contribution = 4000;
+  state.upperRealm!.academy.evaluationScore = 1200;
+  syncUpperRealmProgress(state);
+  assert.equal(state.upperRealm!.academy.rankIndex, 4);
+
+  for (const z of ACADEMY_ZONES) {
+    assert.equal(visitAcademyZone(state, z.id).ok, true, `Must be able to visit ${z.id} at rank 4`);
+  }
+  assert.equal(state.upperRealm!.academy.visitedZones.length, 10);
+  assert.ok(state.lore.plotFlags.includes('flag_v4_academy_elder_quarter_visited'));
+  assert.ok(state.lore.plotFlags.includes('flag_v4_academy_core_stele_visited'));
+
+  // 5. Academy quest completion & Scriptorium shop purchase & Star Trial ranking
+  const firstQuest = ACADEMY_QUESTS[0];
+  if (firstQuest.reqKills) {
+    state.codex.monsters[firstQuest.reqKills.monsterId] = firstQuest.reqKills.count;
+  }
+  if (firstQuest.reqItems) {
+    for (const req of firstQuest.reqItems) addItemToInventory(state, req.itemId, req.count);
+  }
+  assert.equal(completeAcademyQuest(state, firstQuest.id).ok, true);
+
+  const techShopItem = ACADEMY_SHOP_ITEMS.find((s) => s.rewardTechniqueId)!;
+  assert.ok(techShopItem);
+  assert.equal(purchaseAcademyShopItem(state, techShopItem.id).ok, true);
+  assert.ok(state.techniques[techShopItem.rewardTechniqueId!]);
+
+  const rankRes = challengeAcademyRanking(state);
+  assert.equal(rankRes.ok, true);
+  assert.ok(rankRes.newRank < 100 && rankRes.score > 0);
+});
+
+test('Stage 8 Test 44: 8 Major Factions (all 8 types), 16 Commissions, 16 Shop Items, Diplomatic Graph & Zero Softlock Guarantee', () => {
+  const state = prepareVolume4EnteredState('万州纵横客');
+  enterUpperRealm(state);
+
+  // 1. Verify all 8 required faction types are covered
+  assert.equal(UPPER_FACTIONS.length, 8);
+  const expectedTypes: UpperFactionType[] = [
+    'ancient_lineage',
+    'immortal_clan',
+    'xiangu_heritage',
+    'cultivation_sect',
+    'academy',
+    'yaozu_alliance',
+    'hidden_order',
+    'merchant_guild',
+  ];
+  const actualTypes = new Set(UPPER_FACTIONS.map((f) => f.type));
+  for (const ft of expectedTypes) {
+    assert.ok(actualTypes.has(ft), `Missing required faction type: ${ft}`);
+  }
+  assert.equal(UPPER_FACTION_COMMISSIONS.length, 16);
+  assert.equal(UPPER_FACTION_SHOP_ITEMS.length, 16);
+  assert.equal(UPPER_FACTION_RELATIONS.length, 10);
+  assert.equal(UPPER_DIPLOMATIC_CHOICES.length, 4);
+
+  // 2. Complete commission -> boosts reputation, contribution & standing tier
+  const firstComm = UPPER_FACTION_COMMISSIONS[0];
+  if (firstComm.reqKills) state.codex.monsters[firstComm.reqKills.monsterId] = firstComm.reqKills.count;
+  if (firstComm.reqItems) {
+    for (const req of firstComm.reqItems) addItemToInventory(state, req.itemId, req.count);
+  }
+  const repBefore = state.upperRealm!.factions[firstComm.factionId].reputation;
+  assert.equal(completeFactionCommission(state, firstComm.id).ok, true);
+  assert.ok(state.upperRealm!.factions[firstComm.factionId].reputation > repBefore);
+
+  // 3. Faction shop requires standing + contribution; grants map permit & technique cleanly
+  const permitShop = UPPER_FACTION_SHOP_ITEMS.find((s) => s.rewardMapPermitId)!;
+  const techShop = UPPER_FACTION_SHOP_ITEMS.find((s) => s.rewardTechniqueId)!;
+  assert.ok(permitShop && techShop);
+  state.upperRealm!.factions[permitShop.factionId].reputation = 1200;
+  state.upperRealm!.factions[permitShop.factionId].contribution = 2000;
+  assert.equal(getFactionStandingTier(1200), 'honored');
+  assert.equal(purchaseFactionShopItem(state, permitShop.id).ok, true);
+  assert.ok(
+    state.upperRealm!.factions[permitShop.factionId].grantedMapPermits.includes(permitShop.rewardMapPermitId!)
+  );
+
+  state.upperRealm!.factions[techShop.factionId].reputation = 1200;
+  state.upperRealm!.factions[techShop.factionId].contribution = 2000;
+  assert.equal(purchaseFactionShopItem(state, techShop.id).ok, true);
+  assert.ok(state.techniques[techShop.rewardTechniqueId!]);
+
+  // 4. All 4 diplomatic choices execute cleanly, prevent duplicate voting, clamp reputation >= -350, and NEVER softlock main story
+  for (const ch of UPPER_DIPLOMATIC_CHOICES) {
+    const opt = ch.options[0];
+    assert.ok(opt.nonSoftlockNote.length > 0);
+    assert.equal(makeFactionDiplomaticChoice(state, ch.id, opt.id).ok, true);
+    assert.equal(makeFactionDiplomaticChoice(state, ch.id, opt.id).ok, false, 'Choice cannot be triggered twice');
+  }
+  for (const prog of Object.values(state.upperRealm!.factions)) {
+    assert.ok(prog.reputation >= -350, 'Hostile faction standing must stay bounded and recoverable');
+  }
+  // Even after all diplomatic shifts, main story maps still unlock purely via gameplay flags
+  state.lore.plotFlags.push('flag_v4_gate_cleared');
+  syncUpperRealmProgress(state);
+  assert.ok(state.unlockedMaps.includes('prov_fire_state'));
+});
+
+test('Stage 8 Test 45: 4-Layer Xiangu Ruins Progressive Unlock, Multistage Core Mechanism & Strict Narrative Boundary', () => {
+  const state = prepareVolume4EnteredState('仙古探秘者');
+  state.realmIndex = 21; // 渡劫期
+  enterUpperRealm(state);
+
+  // 1. Before clearing Sin Province, all 4 Xiangu layers MUST stay locked
+  for (const xgId of VOLUME4_XIANGU_RUINS_CHAIN) {
+    assert.equal(state.unlockedMaps.includes(xgId), false, `${xgId} must start locked`);
+  }
+
+  // 2. Progressive unlock Layer 1 -> Layer 2 -> Layer 3 -> Layer 4
+  state.lore.plotFlags.push('flag_v4_prov_sin_cleared');
+  syncUpperRealmProgress(state);
+  assert.equal(state.unlockedMaps.includes('xiangu_layer1_outer'), true);
+  assert.equal(state.unlockedMaps.includes('xiangu_layer2_battlefield'), false);
+
+  state.lore.plotFlags.push('flag_v4_xiangu_l1_cleared');
+  syncUpperRealmProgress(state);
+  assert.equal(state.unlockedMaps.includes('xiangu_layer2_battlefield'), true);
+  assert.equal(state.unlockedMaps.includes('xiangu_layer3_inheritance'), false);
+
+  state.lore.plotFlags.push('flag_v4_xiangu_l2_cleared');
+  syncUpperRealmProgress(state);
+  assert.equal(state.unlockedMaps.includes('xiangu_layer3_inheritance'), true);
+  assert.equal(state.unlockedMaps.includes('xiangu_layer4_core'), false);
+
+  // 2b. Solve 3-stage multistage array puzzle on xiangu_layer3_inheritance
+  state.currentMapId = 'xiangu_layer3_inheritance';
+  const xg3Main = VOLUME4_NODES.filter((n) => n.mapId === 'xiangu_layer3_inheritance' && n.category === 'main');
+  state.exploration!.completedNodes.push(xg3Main[0].id, xg3Main[1].id);
+  assert.equal(submitPuzzleAttempt(state, 'puz_v4_xg3_multistage_array', ['yy_sun', 'yy_moon']).stageAdvanced, true);
+  assert.equal(submitPuzzleAttempt(state, 'puz_v4_xg3_multistage_array', ['el_wood', 'el_fire', 'el_earth']).stageAdvanced, true);
+  assert.equal(submitPuzzleAttempt(state, 'puz_v4_xg3_multistage_array', ['dao_open']).solved, true);
+  assert.ok(state.exploration!.completedNodes.includes(xg3Main[2].id));
+
+  state.lore.plotFlags.push('flag_v4_xiangu_l3_cleared');
+  syncUpperRealmProgress(state);
+  assert.equal(state.unlockedMaps.includes('xiangu_layer4_core'), true);
+
+  // 3. Solve 2-stage multistage mechanism puzzle on xiangu_layer4_core
+  state.currentMapId = 'xiangu_layer4_core';
+  const xg4Main = VOLUME4_NODES.filter((n) => n.mapId === 'xiangu_layer4_core' && n.category === 'main');
+  assert.equal(xg4Main.length, 5);
+  state.exploration!.completedNodes.push(xg4Main[0].id, xg4Main[1].id);
+  const s1 = submitPuzzleAttempt(state, 'puz_v4_xg4_core_mechanism', ['cm1']);
+  assert.equal(s1.stageAdvanced, true);
+  assert.equal(s1.solved, false);
+  const s2 = submitPuzzleAttempt(state, 'puz_v4_xg4_core_mechanism', ['l_out', 'l_war', 'l_inh']);
+  assert.equal(s2.solved, true);
+  assert.ok(state.exploration!.completedNodes.includes(xg4Main[2].id));
+
+  // 4. Seal-respect puzzle + final boss complete Volume 4 WITHOUT unlocking Nine Heavens / Exotic Realm / Immortal King wars!
+  assert.equal(submitPuzzleAttempt(state, 'puz_v4_xg4_seal_respect', ['sr2']).solved, false);
+  assert.equal(submitPuzzleAttempt(state, 'puz_v4_xg4_seal_respect', ['sr1']).solved, true);
+  state.defeatedBosses.push('boss_v4_xg4_core_guardian');
+  state.codex.monsters['boss_v4_xg4_core_guardian'] = 1;
+  assert.equal(investigateExplorationNode(state, xg4Main[4].id).ok, true);
+
+  const summary = getUpperRealmMapSummary(state);
+  assert.equal(summary.totalFormalMaps, 13);
+  assert.equal(summary.xianguClearedLayers, 4);
+  assert.equal(
+    state.lore.unlockedEras.every(
+      (e) => e === 'mortal_jianghu' || e === 'luan_gu_wilderness' || e === 'luan_gu_three_thousand'
+    ),
+    true,
+    'Later eras (Sea of Realms / Zhetian / Endgame) must stay strictly sealed in Vol 4'
+  );
+});
+
+test('Stage 8 Test 46: Genius Competition — all 7 distinct event types work cleanly without granting top-tier UEX/EX talents directly', () => {
+  const state = prepareVolume4EnteredState('三千州天骄');
+  state.realmIndex = 22;
+  state.skills.mining.level = 80;
+  state.skills.herbalism.level = 80;
+  state.skills.hunting.level = 80;
+  state.baseAttributes = {
+    strength: 28000,
+    agility: 28000,
+    constitution: 28000,
+    boneRoot: 28000,
+    comprehension: 28000,
+  };
+  enterUpperRealm(state);
+
+  assert.equal(GENIUS_COMPETITION_EVENTS.length, 7);
+  const expectedModes = new Set([
+    'solo_duel',
+    'secret_realm_speedrun',
+    'timed_gathering',
+    'array_puzzle',
+    'survival',
+    'boss_hunt',
+    'comprehensive_eval',
+  ]);
+  for (const ev of GENIUS_COMPETITION_EVENTS) {
+    assert.ok(expectedModes.has(ev.type), `Unexpected mode ${ev.type}`);
+    expectedModes.delete(ev.type);
+  }
+  assert.equal(expectedModes.size, 0, 'All 7 competition event types must be represented');
+
+  const highTierTalentsBefore =
+    countOwnedTalentsByTier(state, 'UEX') +
+    countOwnedTalentsByTier(state, 'EX+++') +
+    countOwnedTalentsByTier(state, 'EX++');
+
+  for (const ev of GENIUS_COMPETITION_EVENTS) {
+    setActiveCombatStyle(state, ev.favoredStyles[0]);
+    if (ev.type === 'array_puzzle' && ev.puzzlePrompt) {
+      const wrongOpt = ev.puzzlePrompt.options.find((o) => o.id !== ev.puzzlePrompt!.correctId)!;
+      const failRes = runGeniusCompetitionEvent(state, ev.id, wrongOpt.id);
+      assert.equal(failRes.ok, true);
+      assert.equal(failRes.won, false, 'Wrong array puzzle answer must fail');
+      const winRes = runGeniusCompetitionEvent(state, ev.id, ev.puzzlePrompt.correctId);
+      assert.equal(winRes.won, true, winRes.message);
+    } else {
+      const winRes = runGeniusCompetitionEvent(state, ev.id);
+      assert.equal(winRes.ok, true);
+      assert.equal(winRes.won, true, `${ev.id}: ${winRes.message}`);
+    }
+  }
+
+  assert.equal(Object.keys(state.upperRealm!.competitionRecords).length, 7);
+  assert.ok(state.upperRealm!.competitionPoints > 1000);
+  const highTierTalentsAfter =
+    countOwnedTalentsByTier(state, 'UEX') +
+    countOwnedTalentsByTier(state, 'EX+++') +
+    countOwnedTalentsByTier(state, 'EX++');
+  assert.equal(
+    highTierTalentsAfter,
+    highTierTalentsBefore,
+    'Genius competition must never directly unlock UEX/EX++/EX+++ top-tier talents'
+  );
+});
+
+test('Stage 8 Test 47: Upper Realm Character Arcs (Sky-Horn Ant, Yuechan/Qingyi, Cao Yusheng) & Strict Anti-Spoiler Seals', () => {
+  const state = prepareVolume4EnteredState('古史记录者');
+  state.realmIndex = 21;
+  state.baseAttributes = {
+    strength: 26000,
+    agility: 26000,
+    constitution: 26000,
+    boneRoot: 26000,
+    comprehension: 26000,
+  };
+  enterUpperRealm(state);
+
+  // 1. Sky-Horn Ant (小天角蚁) registered in Legend Characters & 3-stage strength trial works end-to-end
+  assert.ok(VOLUME4_LEGEND_CHARACTERS.some((c) => c.id === 'char_sky_horn_ant'));
+  assert.equal(advanceSkyHornAntTrial(state).stage, 1);
+  assert.equal(advanceSkyHornAntTrial(state).stage, 2);
+  const s3 = advanceSkyHornAntTrial(state);
+  assert.equal(s3.ok, true);
+  assert.equal(s3.stage, 3);
+  assert.ok(state.techniques['tech_v4_sky_ant_force_body']);
+  assert.ok(state.combatBuild!.unlockedTitles.includes('十凶力道同袍'));
+
+  // 2. Yuechan & Qingyi dual-body resonance
+  assert.equal(triggerYuechanQingyiInteraction(state, 'visit_qingyi').ok, true);
+  assert.equal(triggerYuechanQingyiInteraction(state, 'consult_yuechan').ok, true);
+  assert.equal(triggerYuechanQingyiInteraction(state, 'respect_both').ok, true);
+  assert.equal(state.upperRealm!.yuechanQingyiResonance, 85);
+  assert.ok(state.lore.plotFlags.includes('flag_v4_yuechan_qingyi_dual_met'));
+
+  // 3. Cao Yusheng reincarnation clues (3 clues archived without exposing full end-of-series truth)
+  assert.equal(recordCaoYushengClue(state, 'cao_third_killing_array').ok, true);
+  assert.equal(recordCaoYushengClue(state, 'cao_sin_province_carving').ok, true);
+  assert.equal(recordCaoYushengClue(state, 'cao_xiangu_reincarnation_echo').ok, true);
+  assert.equal(state.upperRealm!.caoYushengReincarnationClues.length, 3);
+  assert.ok(state.lore.plotFlags.includes('flag_v4_cao_reincarnation_deepened'));
+
+  // 4. Strict Anti-Spoiler Discipline in Volume 4 (only up to luan_gu_three_thousand unlocked)
+  syncAllWorldLore(state);
+  const visibleCodex = getVisibleCodexCharacters(state);
+  const skyAntEntry = visibleCodex.find((c) => c.definition.id === 'char_sky_horn_ant');
+  assert.ok(skyAntEntry && skyAntEntry.currentStage >= 1, 'Sky-Horn Ant must appear in Codex once in Upper Realm');
+  const mengEntry = visibleCodex.find((c) => c.definition.id === 'char_meng_tianzheng');
+  assert.ok(!mengEntry || mengEntry.currentStage <= 2, 'Meng Tianzheng true peak identity must remain veiled in Vol 4');
+  const anlanEntry = visibleCodex.find((c) => c.definition.id === 'char_anlan');
+  assert.equal(anlanEntry, undefined, 'Exotic Immortal King Anlan must stay hidden in Vol 4');
+  const yeFanEntry = visibleCodex.find((c) => c.definition.id === 'char_ye_fan');
+  assert.equal(yeFanEntry, undefined, 'Zhetian protagonists must stay hidden in Vol 4');
+
+  // 5. Kunpeng Stage 5 remains sealed
+  state.tenFiends!.entries.kunpeng.stage = 4;
+  state.realmIndex = 29;
+  assert.equal(checkKunpengNextStage(state).canAdvance, false);
+});
+
+test('Stage 8 Test 48: 5 High-Tier Combat Synergies wire into statsSystem & all 5 Combat Styles can clear Volume 4 Bosses', () => {
+  assert.equal(UPPER_STYLE_SYNERGIES.length, 5);
+  const state = prepareVolume4EnteredState('五道宗师');
+  state.realmIndex = 22; // 渡劫期·中期
+  enterUpperRealm(state);
+  state.tenFiends!.entries.kunpeng.stage = 3;
+  // Learn all 5 Volume 4 style techniques and equip an Upper Realm level kit
+  for (const tid of Object.keys(VOLUME4_TECHNIQUES)) {
+    state.techniques[tid] = { id: tid, level: 30, proficiency: 0, equipped: true };
+  }
+  state.baseAttributes = {
+    strength: 38000,
+    agility: 38000,
+    constitution: 38000,
+    boneRoot: 38000,
+    comprehension: 38000,
+  };
+
+  const styles = ['sword', 'body', 'five_elements', 'blade', 'agility'] as const;
+  const expectedSynIds: Record<(typeof styles)[number], string> = {
+    sword: 'syn_sword_kunpeng',
+    body: 'syn_body_ten_fiends',
+    five_elements: 'syn_five_elements_yinyang',
+    blade: 'syn_blade_armor_break',
+    agility: 'syn_agility_counter',
+  };
+
+  for (const styleId of styles) {
+    setActiveCombatStyle(state, styleId);
+    const syn = evaluateActiveUpperSynergies(state);
+    assert.ok(
+      syn.activeSynergies.some((s) => s.id === expectedSynIds[styleId]),
+      `Style ${styleId} must activate synergy ${expectedSynIds[styleId]}`
+    );
+
+    const stats = computeDerivedStats(state);
+    assert.ok(stats.combatPower > 10_000_000, `${styleId} stats must scale robustly for Vol 4`);
+
+    // Simulate real combat against Volume 4 boss (boss_v4_gate_warden) for each of the 5 styles
+    const sim = cloneStateForSandbox(state);
+    sim.currentMapId = 'upper_ascension_gate';
+    const startRes = startCombatActivity(sim, 'upper_ascension_gate', 'boss_v4_gate_warden');
+    assert.equal(startRes.ok, true, `${styleId} startCombat failed: ${startRes.reason}`);
+    let defeated = false;
+    for (let t = 0; t < 300; t += 1) {
+      tickGame(sim, 0.5, fixedRng);
+      if (sim.defeatedBosses.includes('boss_v4_gate_warden')) {
+        defeated = true;
+        break;
+      }
+    }
+    assert.equal(defeated, true, `Combat style [${styleId}] must be able to defeat Vol 4 boss cleanly`);
+  }
+});
+
+test('Stage 8 Test 49: Balance & Integrity Audits — Power Curve (0 cliffs, smooth Vol3->Vol4), Supply Chain (0 unreachable), Graph (0 cycles) & Pity', () => {
+  const state = prepareVolume4EnteredState('数值审计官');
+  enterUpperRealm(state);
+
+  // 1. Power Curve Audit: 0 cliffs AND Vol4 first normal mob < Vol3 final boss
+  const curveAudit = auditCombatPowerCurve(state);
+  const cliffs = curveAudit.filter((c) => c.status === 'cliff');
+  assert.equal(
+    cliffs.length,
+    0,
+    `Power curve cliffs detected: ${cliffs.map((c) => `${c.mapId}:${c.note}`).join(' | ')}`
+  );
+  const vol3FinalBoss = MONSTERS['boss_r3_xuan_lord'];
+  const vol4FirstNormal = MONSTERS['mob_v4_gate_wraith'];
+  assert.ok(vol3FinalBoss && vol4FirstNormal);
+  assert.ok(
+    vol4FirstNormal.hp < vol3FinalBoss.hp,
+    `Vol4 first normal mob HP (${vol4FirstNormal.hp}) must be smoothly below Vol3 final boss HP (${vol3FinalBoss.hp})`
+  );
+
+  // 2. Material Supply Chain Audit: 0 unreachable_error across all base + Vol1-4 + Academy + Faction items
+  const supplyAudit = auditMaterialSupplyChain(state);
+  const unreachable = supplyAudit.filter((e) => e.status === 'unreachable_error');
+  assert.equal(
+    unreachable.length,
+    0,
+    `Unreachable items found: ${unreachable.map((u) => u.itemId).join(', ')}`
+  );
+
+  // 3. Exploration Graph Audit: 0 cycles, 0 recipe cycles, 0 unreachable mains, 0 missing puzzle refs
+  const graphAudit = auditExplorationGraph(state);
+  assert.equal(graphAudit.hasCycles, false);
+  assert.equal((graphAudit.recipeCycles ?? []).length, 0);
+  assert.equal(graphAudit.unreachableMainNodes.length, 0);
+  assert.equal(graphAudit.missingPuzzleRefs.length, 0);
+
+  // 4. Deterministic drop pity works for Vol4 boss loot
+  const vol4Boss = MONSTERS['boss_v4_gate_warden'];
+  const vol4Drop = vol4Boss.drops.find((d) => d.chance < 0.99)!;
+  assert.ok(vol4Drop);
+  const pityKey = getDropPityKey(vol4Boss.id, vol4Drop.itemId);
+  state.pityCounters[pityKey] = 0;
+  let guaranteed = false;
+  for (let i = 0; i < 60; i += 1) {
+    const res = rollDropWithPity(state, vol4Boss, vol4Drop, 1, () => 0.9999);
+    if (res.pityTriggered) {
+      guaranteed = true;
+      break;
+    }
+  }
+  assert.equal(guaranteed, true, 'Vol4 drop pity must trigger deterministically');
+});
+
+test('Stage 8 Test 50: Mod Bucket Isolation (OFF/ON lossless), Legacy Save Migration & 24h/72h Offline Safety on Volume 4', () => {
+  const state = prepareVolume4EnteredState('兼容测试者');
+  enterUpperRealm(state);
+  state.currentMapId = 'upper_ascension_gate';
+  state.upperRealm!.academy.admitted = true;
+  state.upperRealm!.academy.contribution = 999;
+  state.upperRealm!.academy.selectedMentorId = ACADEMY_MENTORS[0].id;
+  state.upperRealm!.competitionPoints = 777;
+  state.upperRealm!.yuechanQingyiResonance = 60;
+  state.upperRealm!.skyHornAntTrialStage = 2;
+  state.upperRealm!.factions['fac_butian'].reputation = 650;
+  state.upperRealm!.factions['fac_butian'].contribution = 450;
+
+  // 1. Mod OFF -> evacuates Upper Realm map, hides all Vol4 maps & zeroes Upper Realm synergies
+  toggleModPack(state, 'perfect_zhetian', false);
+  assert.equal(state.currentMapId, 'novice_village', 'Mod OFF must evacuate Vol 4 map safely');
+  assert.equal(getVisibleMaps(state).some((m) => VOLUME4_ALL_MAP_CHAIN.includes(m.id)), false);
+  assert.equal(evaluateActiveUpperSynergies(state).activeSynergies.length, 0);
+  assert.equal(evaluateActiveUpperSynergies(state).atkPct, 0);
+
+  // 2. Mod ON -> restores EVERY Upper Realm field 100% losslessly from Mod bucket
+  toggleModPack(state, 'perfect_zhetian', true);
+  assert.equal(state.upperRealm!.academy.admitted, true);
+  assert.equal(state.upperRealm!.academy.contribution, 999);
+  assert.equal(state.upperRealm!.academy.selectedMentorId, ACADEMY_MENTORS[0].id);
+  assert.equal(state.upperRealm!.competitionPoints, 777);
+  assert.equal(state.upperRealm!.yuechanQingyiResonance, 60);
+  assert.equal(state.upperRealm!.skyHornAntTrialStage, 2);
+  assert.equal(state.upperRealm!.factions['fac_butian'].reputation, 650);
+  assert.equal(getVisibleMaps(state).some((m) => m.id === 'upper_ascension_gate'), true);
+
+  // 3. Legacy save without `upperRealm` field parses & migrates cleanly without crashing
+  const rawSave = JSON.parse(exportSaveJson(state));
+  delete rawSave.upperRealm;
+  const migrated = parseSaveJson(JSON.stringify(rawSave));
+  assert.ok(migrated && migrated.upperRealm);
+  assert.equal(Object.keys(migrated.upperRealm.factions).length, 8);
+  assert.equal(migrated.upperRealm.academy.admitted, false);
+
+  // 4. 24h Offline & 72h Long-Term Idle Simulation safety on Volume 4 (never skips exploration/puzzles)
+  const nodesBefore = state.exploration!.completedNodes.length;
+  startCultivatingActivity(state);
+  const off24 = calculateAndApplyOfflineProgress(state, 86400, fixedRng);
+  assert.ok(off24);
+  assert.equal(state.exploration!.completedNodes.length, nodesBefore);
+
+  const reports72 = runAllArchetypeSimulations(state, 'multi_72h');
+  assert.equal(reports72.length, 5);
+  for (const rep of reports72) {
+    assert.equal(rep.numericHealthy, true);
+    assert.equal(rep.offlineSkippedExploration, false);
+    assert.equal(rep.unreachableMaterialCount, 0);
+  }
+});

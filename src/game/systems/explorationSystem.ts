@@ -5,6 +5,9 @@ import {
   getMapExplorationNodes,
   VOLUME1_MAP_CHAIN,
   VOLUME2_MAP_CHAIN,
+  VOLUME3_EIGHT_REGIONS_CHAIN,
+  VOLUME4_PROVINCE_CHAIN,
+  VOLUME4_XIANGU_RUINS_CHAIN,
 } from '../data/explorationData';
 import { MAPS, MONSTERS, NPCS } from '../data/maps';
 import { KUNPENG_AGILITY_TRIAL_WAVES } from '../data/volume2Data';
@@ -27,6 +30,8 @@ import { grantPlotFlag } from './plotProgressSystem';
 import { appendLog, notifyQuestEvent, syncUnlockedMaps } from './questSystem';
 import { computeDerivedStats } from './statsSystem';
 import { syncTenFiendsProgress } from './tenFiendsSystem';
+import { syncUpperRealmProgress } from './upperRealmSystem';
+import { recordRegionalClear } from './virtualGodRealmSystem';
 
 export function createInitialExplorationState(): ExplorationState {
   return {
@@ -273,12 +278,30 @@ export function getMapExplorationStatus(
 
   const v1Idx = VOLUME1_MAP_CHAIN.indexOf(mapId);
   const v2Idx = VOLUME2_MAP_CHAIN.indexOf(mapId);
+  const v3Idx = VOLUME3_EIGHT_REGIONS_CHAIN.indexOf(mapId);
+  const v4ProvIdx = VOLUME4_PROVINCE_CHAIN.indexOf(mapId);
+  const v4XianguIdx = VOLUME4_XIANGU_RUINS_CHAIN.indexOf(mapId);
   let nextMapId: string | undefined;
   if (v1Idx >= 0) {
     nextMapId =
       v1Idx + 1 < VOLUME1_MAP_CHAIN.length ? VOLUME1_MAP_CHAIN[v1Idx + 1] : VOLUME2_MAP_CHAIN[0];
-  } else if (v2Idx >= 0 && v2Idx + 1 < VOLUME2_MAP_CHAIN.length) {
-    nextMapId = VOLUME2_MAP_CHAIN[v2Idx + 1];
+  } else if (v2Idx >= 0) {
+    nextMapId =
+      v2Idx + 1 < VOLUME2_MAP_CHAIN.length
+        ? VOLUME2_MAP_CHAIN[v2Idx + 1]
+        : VOLUME3_EIGHT_REGIONS_CHAIN[0];
+  } else if (v3Idx >= 0) {
+    nextMapId =
+      v3Idx + 1 < VOLUME3_EIGHT_REGIONS_CHAIN.length
+        ? VOLUME3_EIGHT_REGIONS_CHAIN[v3Idx + 1]
+        : VOLUME4_PROVINCE_CHAIN[0];
+  } else if (v4ProvIdx >= 0) {
+    nextMapId =
+      v4ProvIdx + 1 < VOLUME4_PROVINCE_CHAIN.length
+        ? VOLUME4_PROVINCE_CHAIN[v4ProvIdx + 1]
+        : VOLUME4_XIANGU_RUINS_CHAIN[0];
+  } else if (v4XianguIdx >= 0 && v4XianguIdx + 1 < VOLUME4_XIANGU_RUINS_CHAIN.length) {
+    nextMapId = VOLUME4_XIANGU_RUINS_CHAIN[v4XianguIdx + 1];
   }
 
   return {
@@ -383,12 +406,17 @@ function finalizeNodeCompletion(
     exp.secretRealmProgress[node.mapId] = Math.min(100, cur + (node.category === 'main' ? 20 : 10));
   }
 
+  if (VOLUME3_EIGHT_REGIONS_CHAIN.includes(node.mapId) && node.category === 'main' && node.actionType === 'combat_clear') {
+    recordRegionalClear(state, node.mapId);
+  }
+
   notifyQuestEvent(state, { type: 'explore', nodeId: node.id });
   const tfEvents = syncTenFiendsProgress(state);
   for (const ev of tfEvents) {
     appendLog(state, 'realm', ev, 'rare');
   }
   syncUnlockedMaps(state);
+  syncUpperRealmProgress(state);
 
   const msg = `探索完成【${node.title}】！${rewardParts.length > 0 ? `获得：${rewardParts.join('、')}` : ''}`;
   appendLog(state, 'quest', msg, node.category === 'hidden' ? 'rare' : 'jade');

@@ -7,6 +7,7 @@ import { getSpiritRootCultivationBonus, getSpiritRootElementBonus } from './elem
 import { isTechniqueActive } from './modSystem';
 import { getTalentStatBonuses } from './talentsSystem';
 import { getKunpengActiveBonuses, isBeihaiWaterMap } from './tenFiendsSystem';
+import { evaluateActiveUpperSynergies } from './upperRealmSystem';
 
 export const MIN_SINGLE_BASE_ATTRIBUTE = 1;
 export const MAX_SINGLE_BASE_ATTRIBUTE = 100_000_000;
@@ -362,6 +363,19 @@ export function computeDerivedStats(state: GameState): DerivedStats {
     }
   }
   const waterAdaptBonus = isBeihaiWaterMap(state.currentMapId) ? kpBonus.waterAdaptBonus : 0;
+
+  // 10b. Stage 8: High-Tier Combat Style Synergies & Celestial Academy Mentor Passives (Mod-only)
+  const upperSyn = evaluateActiveUpperSynergies(state);
+  if (upperSyn.atkPct > 0) atk = Math.round(atk * (1 + upperSyn.atkPct));
+  if (upperSyn.defPct > 0) def = Math.round(def * (1 + upperSyn.defPct));
+  if (upperSyn.maxHpPct > 0) maxHp = Math.round(maxHp * (1 + upperSyn.maxHpPct));
+  if (upperSyn.critRate > 0) bonusCritRate += upperSyn.critRate;
+  if (upperSyn.dodgeRate > 0) bonusDodgeRate += upperSyn.dodgeRate;
+  if (upperSyn.armorPen > 0) armorPen += upperSyn.armorPen;
+  if (upperSyn.counterDmg > 0) counterDmg += upperSyn.counterDmg;
+  if (upperSyn.elementDmgPct > 0) styleElementDmgPct += upperSyn.elementDmgPct;
+  if (upperSyn.attackSpeed > 0) bonusAttackSpeed += upperSyn.attackSpeed;
+  if (upperSyn.cultivationPct > 0) cultivationMult *= 1 + upperSyn.cultivationPct;
 
   if (styleElementDmgPct > 0) {
     for (const el of ELEMENTS) {

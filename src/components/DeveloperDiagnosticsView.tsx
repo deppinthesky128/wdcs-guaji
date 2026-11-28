@@ -4,6 +4,7 @@ import {
   EXPLORATION_PUZZLES,
   VOLUME1_MAP_CHAIN,
   VOLUME2_MAP_CHAIN,
+  VOLUME3_EIGHT_REGIONS_CHAIN,
 } from '../game/data/explorationData';
 import { MAP_LIST, MAPS } from '../game/data/maps';
 import { getRealmByIndex } from '../game/data/realms';
@@ -30,12 +31,15 @@ import {
   auditExplorationGraph,
   auditMaterialSupplyChain,
 } from '../game/systems/pityAndSupplySystem';
+import { auditTalentsIntegrity } from '../game/systems/talentsSystem';
 import { GameState } from '../game/types';
 
 export type SandboxActionType =
   | 'jump_immortal_prologue'
   | 'simulate_volume1_clear'
   | 'simulate_volume2_ready'
+  | 'simulate_volume3_ready'
+  | 'simulate_volume4_ready'
   | 'grant_test_resources'
   | 'sync_all';
 
@@ -75,6 +79,11 @@ export const DeveloperDiagnosticsView: React.FC<DeveloperDiagnosticsViewProps> =
     () => VOLUME2_MAP_CHAIN.map((id) => getMapExplorationStatus(state, id)),
     [state]
   );
+  const v3Statuses = useMemo(
+    () => VOLUME3_EIGHT_REGIONS_CHAIN.map((id) => getMapExplorationStatus(state, id)),
+    [state]
+  );
+  const talentAudit = useMemo(() => auditTalentsIntegrity(), []);
 
   const unreachableMaterials = supplyAudit.filter((s) => s.status === 'unreachable_error');
   const integrityFails = integrityChecks.filter((c) => c.status === 'fail');
@@ -327,6 +336,12 @@ export const DeveloperDiagnosticsView: React.FC<DeveloperDiagnosticsViewProps> =
               <div>已完成/领奖任务：{Object.values(state.quests).filter((q) => q.status === 'claimed' || q.status === 'completed').length} 项</div>
               <div>已兑换 CDK：{state.redeemedCdks?.join(', ') || '无'}</div>
               <div>自动存档次数：{state.autoSaveMeta?.saveCount ?? 0} · 上次离线：{state.offlineMeta?.lastDurationSec ?? 0}s</div>
+              <div>
+                天赋神通自检：{talentAudit.totalTalents} 门 · 异常 {talentAudit.brokenRefs.length + talentAudit.circularPrereqPaths.length + talentAudit.aboveSrRealmOnlyCount} 项（{talentAudit.ok ? 'PASS' : 'WARN'}）
+              </div>
+              <div>
+                虚神界：积分 {state.virtualGodRealm?.points ?? 0} · 已通试炼 {state.virtualGodRealm?.clearedTrials.length ?? 0} 场 · 已破碑 {state.virtualGodRealm?.brokenRecordIds.length ?? 0}/6
+              </div>
             </section>
 
             <section className="p-5 bg-[#151921] border border-[#E8E2D5]/8 rounded-xs space-y-2">
@@ -507,6 +522,28 @@ export const DeveloperDiagnosticsView: React.FC<DeveloperDiagnosticsViewProps> =
                 </div>
                 <div className="flex flex-wrap gap-3 text-[11px]">
                   <span className="text-[#7EC8A7]">状态：{s.statusLabel}</span>
+                  <span>A主线 {s.mainDone}/{s.mainTotal}</span>
+                  <span>B支线 {s.sideDone}/{s.sideTotal}</span>
+                  <span>C隐藏 {s.hiddenDone}/{s.hiddenTotal}</span>
+                  <span>谜题 {s.puzzlesSolved}/{s.puzzlesTotal}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="space-y-2 pt-2 border-t border-[#E8E2D5]/8">
+            <div className="text-xs font-bold text-[#8AB8F5]">第三卷《下界八域》八大古域</div>
+            {v3Statuses.map((s) => (
+              <div
+                key={s.mapId}
+                className="p-3 bg-[#1A1F29] border border-[#5B8FD6]/20 rounded-xs flex flex-wrap items-center justify-between gap-2 text-xs font-num"
+              >
+                <div>
+                  <span className="font-bold text-[#F5EFE3]">{s.mapName}</span>
+                  <span className="text-[#8E8677] ml-2">({s.mapId})</span>
+                </div>
+                <div className="flex flex-wrap gap-3 text-[11px]">
+                  <span className="text-[#8AB8F5]">状态：{s.statusLabel}</span>
                   <span>A主线 {s.mainDone}/{s.mainTotal}</span>
                   <span>B支线 {s.sideDone}/{s.sideTotal}</span>
                   <span>C隐藏 {s.hiddenDone}/{s.hiddenTotal}</span>
@@ -746,6 +783,34 @@ export const DeveloperDiagnosticsView: React.FC<DeveloperDiagnosticsViewProps> =
                 </div>
                 <div className="text-[11px] text-[#9A9386] mt-1">
                   贯通第一卷、提升至合体期、解锁北海五层地图、发放流派特化装备与增益丹以直测身法试炼与十凶殿
+                </div>
+              </button>
+
+              <button
+                type="button"
+                data-testid="sandbox-vol3-ready-btn"
+                onClick={() => onSandboxAction('simulate_volume3_ready')}
+                className="p-3 text-left bg-[#1A1F29] hover:bg-[#222836] border border-[#5B8FD6]/45 rounded-xs cursor-pointer"
+              >
+                <div className="text-xs font-bold text-[#8AB8F5]">
+                  3B. 模拟第三卷《虚神界与下界八域》就绪
+                </div>
+                <div className="text-[11px] text-[#9A9386] mt-1">
+                  完成鲲鹏传承试炼、开启虚神界准入与下界八域荒域起点、穿齐六部位标准装备并付与鲲鹏三阶
+                </div>
+              </button>
+
+              <button
+                type="button"
+                data-testid="sandbox-vol4-ready-btn"
+                onClick={() => onSandboxAction('simulate_volume4_ready')}
+                className="p-3 text-left bg-[#1A1F29] hover:bg-[#222836] border border-[#C9A96E]/55 rounded-xs cursor-pointer"
+              >
+                <div className="text-xs font-bold text-[#F2D59B]">
+                  3C. 模拟第四卷《三千道州·上界风云》就绪
+                </div>
+                <div className="text-[11px] text-[#9A9386] mt-1">
+                  打通下界八域与虚神界前置、升至大乘期、进入三千道州并开放火州/罪州/书院外山/仙古第一层与书院入院直测
                 </div>
               </button>
 

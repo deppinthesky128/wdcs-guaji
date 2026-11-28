@@ -1,6 +1,10 @@
 import { ItemDefinition, ItemRarity, EquipmentSlot } from '../types';
 import { VOLUME2_ITEMS } from './volume2Data';
 import { ENDGAME_ITEMS } from './endgameBossData';
+import { STANDARD_6SLOT_ITEMS } from './standardGearData';
+import { VIRTUAL_GOD_ITEMS } from './virtualGodRealmData';
+import { VOLUME3_EIGHT_REGIONS_ITEMS } from './eightRegionsData';
+import { VOLUME4_ITEMS } from './upperRealmWorldData';
 
 export const RARITY_META: Record<
   ItemRarity,
@@ -1495,6 +1499,10 @@ export const ITEMS: Record<string, ItemDefinition> = {
     stackable: true,
     sourceHint: '采药 Lv.98 / 诡异道祖黑域首领掉落',
   },
+  ...STANDARD_6SLOT_ITEMS,
+  ...VIRTUAL_GOD_ITEMS,
+  ...VOLUME3_EIGHT_REGIONS_ITEMS,
+  ...VOLUME4_ITEMS,
   ...VOLUME2_ITEMS,
   ...ENDGAME_ITEMS,
 };
