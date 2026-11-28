@@ -16,6 +16,7 @@ import {
   VOLUME6_MAP_CHAIN,
   VOLUME7_MAP_CHAIN,
   VOLUME8_ALL_MAP_CHAIN,
+  VOLUME9_MAP_CHAIN,
 } from '../game/data/explorationData';
 import {
   formatCountdownMmSs,
@@ -151,7 +152,8 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     VOLUME5_ALL_MAP_CHAIN.includes(selectedMap.id) ||
     VOLUME6_MAP_CHAIN.includes(selectedMap.id) ||
     VOLUME7_MAP_CHAIN.includes(selectedMap.id) ||
-    VOLUME8_ALL_MAP_CHAIN.includes(selectedMap.id);
+    VOLUME8_ALL_MAP_CHAIN.includes(selectedMap.id) ||
+    VOLUME9_MAP_CHAIN.includes(selectedMap.id);
   const v1Summary =
     pzModEnabled && isExplorationChainMap
       ? getMapExplorationStatus(state, selectedMap.id)
@@ -164,7 +166,8 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       m.regionGroup !== 'border_war' &&
       m.regionGroup !== 'immortal_domain' &&
       m.regionGroup !== 'burial_ground' &&
-      m.regionGroup !== 'longevity_road'
+      m.regionGroup !== 'longevity_road' &&
+      m.regionGroup !== 'sea_of_realms'
   );
   const eightRegionsMaps = visibleMaps.filter((m) => m.regionGroup === 'eight_regions');
   const upperRealmMaps = visibleMaps.filter(
@@ -178,6 +181,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
   const immortalDomainMaps = visibleMaps.filter((m) => m.regionGroup === 'immortal_domain');
   const burialGroundMaps = visibleMaps.filter((m) => m.regionGroup === 'burial_ground');
   const longevityRoadMaps = visibleMaps.filter((m) => m.regionGroup === 'longevity_road');
+  const seaOfRealmsMaps = visibleMaps.filter((m) => m.regionGroup === 'sea_of_realms');
   const adventureMaps = visibleMaps.filter(
     (m) =>
       m.type === 'adventure' &&
@@ -190,7 +194,8 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       m.regionGroup !== 'border_war' &&
       m.regionGroup !== 'immortal_domain' &&
       m.regionGroup !== 'burial_ground' &&
-      m.regionGroup !== 'longevity_road'
+      m.regionGroup !== 'longevity_road' &&
+      m.regionGroup !== 'sea_of_realms'
   );
 
   return (
@@ -718,6 +723,67 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                   }`}
                 >
                   {m.name} {!unlocked && '(未解锁)'}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Volume 9 Sea of Realms Grouped Atlas (Mod Only — Deep Starlight & Abyssal Cyan) */}
+      {seaOfRealmsMaps.length > 0 && (
+        <div
+          data-testid="worldmap-sea-of-realms-group"
+          className="p-4 bg-gradient-to-br from-[#09131E] via-[#0C1D2B] to-[#121629] border border-cyan-500/45 rounded-xs space-y-2.5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xs font-semibold text-cyan-200 tracking-wider">
+              第九卷 · 界海万界沉浮（筹备港 / 初始航道 / 六大破碎世界 / 接引古殿 / 黑潮海域 / 堤坝前沿远眺域）
+            </h2>
+            <span className="text-[11px] font-num text-cyan-300/80">
+              已解锁 {seaOfRealmsMaps.filter((m) => state.unlockedMaps.includes(m.id)).length} /{' '}
+              {seaOfRealmsMaps.length} 海域
+            </span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+            {seaOfRealmsMaps.map((m) => {
+              const unlocked = state.unlockedMaps.includes(m.id);
+              const active = selectedMapId === m.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedMapId(m.id);
+                    setActiveNpcId(null);
+                    if (unlocked) onTravelMap(m.id);
+                  }}
+                  className={`px-3 py-2 text-xs rounded-xs border text-left transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-cyan-500 text-[#06131C] border-cyan-200 font-semibold'
+                      : unlocked
+                        ? 'bg-[#102334] text-[#E8E2D5] border-cyan-400/30 hover:border-cyan-300/70'
+                        : 'bg-[#0A1018] text-[#6B655B] border-[#E8E2D5]/6'
+                  }`}
+                >
+                  <div className="truncate flex items-center gap-1">
+                    <span className="truncate">{m.name}</span>
+                    {m.type === 'safe' && (
+                      <span className="text-[10px] px-1 rounded bg-emerald-900/70 text-emerald-200 shrink-0">
+                        安全渡口
+                      </span>
+                    )}
+                    {!unlocked && <span className="shrink-0">(未解锁)</span>}
+                  </div>
+                  {m.regionTheme && (
+                    <div
+                      className={`text-[10px] truncate mt-0.5 ${
+                        active ? 'text-[#082030]' : 'text-[#8E8677]'
+                      }`}
+                    >
+                      {m.regionTheme}
+                    </div>
+                  )}
                 </button>
               );
             })}

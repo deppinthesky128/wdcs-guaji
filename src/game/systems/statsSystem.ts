@@ -12,6 +12,7 @@ import { evaluateNineHeavensBonuses } from './nineHeavensSystem';
 import { evaluateExoticRealmBonuses } from './exoticRealmSystem';
 import { evaluateBorderWarBonuses } from './borderWarSystem';
 import { evaluateImmortalDomainBonuses } from './immortalDomainSystem';
+import { evaluateSeaOfRealmsBonuses } from './seaVoyageSystem';
 
 export const MIN_SINGLE_BASE_ATTRIBUTE = 1;
 export const MAX_SINGLE_BASE_ATTRIBUTE = 100_000_000;
@@ -408,6 +409,15 @@ export function computeDerivedStats(state: GameState): DerivedStats {
   if (idBonus.hpPct !== 0) maxHp = Math.round(maxHp * Math.max(0.5, 1 + idBonus.hpPct));
   if (idBonus.cultivationPct !== 0) {
     cultivationMult *= Math.max(0.5, 1 + idBonus.cultivationPct);
+  }
+
+  // 10g. Stage 13: Volume 9 Sea of Realms Boat, Guiding Palaces, Fragments & Erosion Trade-offs (Mod-only)
+  const seaBonus = evaluateSeaOfRealmsBonuses(state);
+  if (seaBonus.atkPct !== 0) atk = Math.round(atk * Math.max(0.5, 1 + seaBonus.atkPct));
+  if (seaBonus.defPct !== 0) def = Math.round(def * Math.max(0.5, 1 + seaBonus.defPct));
+  if (seaBonus.hpPct !== 0) maxHp = Math.round(maxHp * Math.max(0.5, 1 + seaBonus.hpPct));
+  if (seaBonus.cultivationPct !== 0) {
+    cultivationMult *= Math.max(0.5, 1 + seaBonus.cultivationPct);
   }
 
   if (styleElementDmgPct > 0) {

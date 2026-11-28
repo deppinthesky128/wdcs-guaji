@@ -243,6 +243,68 @@ import {
   unlockOrToggleBurialImprint,
 } from './systems/immortalDomainSystem';
 import {
+  DAM_STORM_STAGES,
+  DARK_EROSION_RESEARCH_STAGES,
+  GUIDING_PALACES,
+  SEA_CHAPTERS,
+  SEA_ROUTE_NODES,
+  SEA_SHOP_ITEMS,
+  SEA_SOVEREIGN_BOUNDARIES,
+  SEA_TRIALS,
+  SEA_VOYAGE_EVENTS,
+  SEA_VOYAGER_ARCHIVES,
+  WORLD_FRAGMENT_ANOMALIES,
+} from './data/seaOfRealmsSystemsData';
+import {
+  VOLUME9_CLUES,
+  VOLUME9_GATHERING_ACTIONS,
+  VOLUME9_ITEMS,
+  VOLUME9_LEGEND_CHARACTERS,
+  VOLUME9_MAP_CHAIN,
+  VOLUME9_MAPS,
+  VOLUME9_MONSTERS,
+  VOLUME9_NODES,
+  VOLUME9_NPCS,
+  VOLUME9_PUZZLES,
+  VOLUME9_QUESTS,
+  VOLUME9_RECIPES,
+  VOLUME9_TECHNIQUES,
+} from './data/seaOfRealmsWorldData';
+import {
+  advanceDarkResearchStage,
+  applyDarkErosion,
+  DARK_PURIFY_METHODS,
+  getDarkErosionResistance,
+  getDarkErosionTier,
+  purifyDarkErosion,
+} from './systems/darkErosionSystem';
+import {
+  evaluateOldSystemRevitalization,
+  getRealmSeaCapabilities,
+  interactFragmentAnomaly,
+} from './systems/worldLawAnomalySystem';
+import {
+  advanceSeaArchive,
+  advanceSeaChapter,
+  BOAT_UPGRADE_TIERS,
+  checkSeaOfRealmsEntry,
+  craftOrUpgradeVoyageBoat,
+  enterSeaOfRealms,
+  evaluateSeaOfRealmsBonuses,
+  fastTravelStabilizedRoute,
+  getVolume9CompletionChecklist,
+  isSeaRouteGraphAcyclic,
+  observeSeaSovereignBoundary,
+  prepareAndEmbarkVoyage,
+  purchaseSeaShopItem,
+  repairGuidingPalace,
+  repairVoyageBoat,
+  runDamStormOuterEvent,
+  runSeaTrial,
+  runVolume9Diagnostics,
+  syncSeaOfRealmsProgress,
+} from './systems/seaVoyageSystem';
+import {
   claimQuestReward,
   notifyQuestEvent,
   resolveQuestDestination,
@@ -5955,8 +6017,8 @@ function unlockBurialBranchForTest(state: GameState, now = 12000): { ok: boolean
 test('Stage 12 Test 93: Volume 8 Manifest v8.0.0 / Schema v6, Strict Mod-Only Isolation (Zero Vanilla Leakage) & Vol 1–7 Compatibility', () => {
   const manifest = MOD_PACKS.perfect_zhetian;
   assert.equal(manifest.id, 'perfect_zhetian');
-  assert.equal(manifest.version, '8.0.0');
-  assert.equal(manifest.saveSchemaVersion, 6);
+  assert.ok(Number(manifest.version.split('.')[0]) >= 8);
+  assert.ok(manifest.saveSchemaVersion >= 6);
 
   // Every Volume 8 entity MUST be strictly scoped to modId: 'perfect_zhetian'
   assert.equal(VOLUME8_IMMORTAL_MAP_CHAIN.length, 8);
@@ -6722,9 +6784,9 @@ test('Stage 12 Test 115: Mod OFF/ON Lossless Hot-Toggle, Volume 8 Gear Stat Excl
   const statsOff = computeDerivedStats(state);
   assert.ok(statsOff.atk < statsOn.atk && statsOff.def < statsOn.def);
 
-  // Mod ON -> 100% lossless restore with bucket schemaVersion === 6!
+  // Mod ON -> 100% lossless restore with bucket schemaVersion >= 6!
   toggleModPack(state, 'perfect_zhetian', true);
-  assert.equal(state.modSaves?.perfect_zhetian?.schemaVersion, 6);
+  assert.ok((state.modSaves?.perfect_zhetian?.schemaVersion ?? 0) >= 6);
   assert.equal(state.immortalDomain!.lawLevels.time, 1);
   assert.equal(state.immortalDomain!.artifactStages['art_v8_azure_lotus_lamp'], 1);
   assert.ok(state.immortalDomain!.activeBurialImprints.includes('imprint_samsara_echo'));
@@ -6816,10 +6878,852 @@ test('Stage 12 Test 118: Sandbox Isolation & Dual-Bucket Architecture Integrity 
   syncAllWorldLore(formal);
   const bucket = formal.modSaves?.perfect_zhetian;
   assert.ok(bucket && bucket.borderWar && bucket.immortalDomain);
-  assert.equal(bucket.schemaVersion, 6);
+  assert.ok(bucket.schemaVersion >= 6);
   assert.equal(bucket.immortalDomain.fullSeaOfRealmsSealed, true);
   assert.equal(bucket.immortalDomain.ultimateAncientLandSealed, true);
 });
+
+// =========================================================================
+// STAGE 13 (VOLUME 9): 《界海·万界沉浮》 35 Automated Integration Tests (119–153)
+// =========================================================================
+
+function prepareVolume9ReadyState(name = '界海远航者') {
+  const state = createInitialGameState(name);
+  toggleModPack(state, 'perfect_zhetian', true);
+  state.stage = 'immortal';
+  state.realmIndex = 27; // 仙王境：解锁全界海层级与堤坝前沿外围权限
+  state.level = 260;
+  state.copper = 50_000_000;
+  state.spiritRoot.awakened = true;
+  state.spiritRoot.spiritStones = 500_000;
+  state.cultivationXp = 500_000_000_000;
+  state.baseAttributes = {
+    strength: 65_000_000,
+    constitution: 65_000_000,
+    agility: 65_000_000,
+    boneRoot: 65_000_000,
+    comprehension: 65_000_000,
+  };
+  for (const skId of [
+    'mining',
+    'woodcutting',
+    'herbalism',
+    'hunting',
+    'fishing',
+    'cooking',
+    'forging',
+    'alchemy',
+    'pillRefining',
+    'artifactForging',
+  ] as const) {
+    state.skills[skId].level = 80;
+  }
+  state.lore.plotFlags.push('flag_v8_immortal_entered', 'flag_v9_sea_of_realms_coords');
+  enterImmortalDomain(state);
+  state.immortalDomain!.longevityRoadUnlocked = true;
+  state.immortalDomain!.longevityRoadStage = 5;
+  state.immortalDomain!.seaOfRealmsCoordsDiscovered = true;
+  state.immortalDomain!.lawLevels.time = 3;
+  state.immortalDomain!.lawLevels.space = 3;
+  state.immortalDomain!.lawLevels.life_death = 3;
+  state.immortalDomain!.unlockedBurialImprints.push('imprint_ten_thousand_earth');
+  state.immortalDomain!.activeBurialImprints.push('imprint_ten_thousand_earth');
+  const enterRes = enterSeaOfRealms(state);
+  assert.equal(enterRes.ok, true);
+  state.seaOfRealms!.voyageMarks = 1000;
+  const stats = computeDerivedStats(state);
+  state.currentHp = stats.maxHp;
+  state.currentQi = stats.maxQi;
+  return state;
+}
+
+function grantVolume9FullMaterials(state: GameState, qty = 30) {
+  for (const id of [
+    'mat_v9_sunken_gold',
+    'mat_v9_time_shard',
+    'mat_v9_space_shard',
+    'mat_v9_dark_crystal',
+    'mat_v9_world_origin_shard',
+    'mat_v9_palace_remnant',
+    'mat_v9_voyager_relic',
+    'mat_v9_ancient_law_crystal',
+    'item_v9_boat_repair_kit',
+    'item_v9_palace_anchor_seal',
+    'food_v9_voyage_ration',
+    'food_v9_law_adapt_feast',
+    'pill_v9_dark_purify_pill',
+    'pill_v9_time_ward_pill',
+    'ore_xuan_iron',
+    'wood_ironwood',
+    'mat_spirit_carp',
+    'mat_raw_meat',
+    'herb_ginseng',
+    'herb_immortal_medicine',
+    'ore_immortal_gold',
+  ]) {
+    addItemToInventory(state, id, qty);
+  }
+}
+
+test('Stage 13 Test 119: Volume 9 Manifest v9.0.0 / Schema v7, Strict Mod-Only Isolation & Zero Vanilla Leakage', () => {
+  const manifest = MOD_PACKS.perfect_zhetian;
+  assert.equal(manifest.id, 'perfect_zhetian');
+  assert.equal(manifest.version, '9.0.0');
+  assert.equal(manifest.saveSchemaVersion, 7);
+
+  assert.equal(VOLUME9_MAP_CHAIN.length, 11);
+  assert.equal(Object.keys(VOLUME9_MAPS).length, 11);
+  assert.equal(Object.keys(VOLUME9_ITEMS).length, 16);
+  assert.equal(Object.keys(VOLUME9_MONSTERS).length, 30);
+  assert.equal(Object.keys(VOLUME9_NPCS).length, 6);
+  assert.equal(VOLUME9_GATHERING_ACTIONS.length, 10);
+  assert.equal(VOLUME9_RECIPES.length, 10);
+  assert.equal(Object.keys(VOLUME9_TECHNIQUES).length, 2);
+  assert.equal(VOLUME9_QUESTS.length, 3);
+  assert.equal(Object.keys(VOLUME9_PUZZLES).length, 8);
+  assert.equal(VOLUME9_NODES.length, 11);
+  assert.equal(VOLUME9_CLUES.length, 8);
+  assert.equal(VOLUME9_LEGEND_CHARACTERS.length, 3);
+
+  for (const m of Object.values(VOLUME9_MAPS)) assert.equal(m.modId, 'perfect_zhetian');
+  for (const it of Object.values(VOLUME9_ITEMS)) assert.equal(it.modId, 'perfect_zhetian');
+  for (const mob of Object.values(VOLUME9_MONSTERS)) assert.equal(mob.modId, 'perfect_zhetian');
+  for (const npc of Object.values(VOLUME9_NPCS)) assert.equal(npc.modId, 'perfect_zhetian');
+  for (const q of VOLUME9_QUESTS) assert.equal(q.modId, 'perfect_zhetian');
+  for (const t of Object.values(VOLUME9_TECHNIQUES)) {
+    assert.equal(t.modId, 'perfect_zhetian');
+    assert.equal(t.maxLevel, 100);
+  }
+  for (const g of VOLUME9_GATHERING_ACTIONS) assert.equal(g.modId, 'perfect_zhetian');
+  for (const r of VOLUME9_RECIPES) assert.equal(r.modId, 'perfect_zhetian');
+  for (const p of Object.values(VOLUME9_PUZZLES)) assert.equal(p.modId, 'perfect_zhetian');
+  for (const n of VOLUME9_NODES) assert.equal(n.modId, 'perfect_zhetian');
+});
+
+test('Stage 13 Test 120: Lossless Migration from Legacy Volume 8 Save (Schema v6, No seaOfRealms Field)', () => {
+  const legacyV8 = prepareVolume8ReadyState('八卷老存档继承者');
+  const rawObj = JSON.parse(JSON.stringify(legacyV8));
+  delete rawObj.seaOfRealms;
+  if (rawObj.modSaves?.perfect_zhetian) {
+    rawObj.modSaves.perfect_zhetian.schemaVersion = 6;
+    delete rawObj.modSaves.perfect_zhetian.seaOfRealms;
+  }
+
+  const migrated = parseSaveJson(JSON.stringify(rawObj));
+  assert.ok(migrated);
+  assert.ok(migrated!.seaOfRealms);
+  assert.equal(migrated!.seaOfRealms!.damFarSideSealed, true);
+  assert.equal(migrated!.seaOfRealms!.ultimateAncientLandSealed, true);
+  assert.equal(migrated!.seaOfRealms!.aboveHeavensSealed, true);
+  assert.equal(migrated!.seaOfRealms!.corpseEmperorIdentityLocked, true);
+  assert.equal(migrated!.immortalDomain!.enteredAt, legacyV8.immortalDomain!.enteredAt);
+  assert.equal(migrated!.playerName, '八卷老存档继承者');
+});
+
+test('Stage 13 Test 121: Vanilla Mode (Mod OFF) Zero Sea of Realms Leakage Across Maps, NPCs, Gathering, Recipes & Bonuses', () => {
+  const vanilla = createInitialGameState('纯净原版侠客');
+  assert.equal(isModEnabled(vanilla, 'perfect_zhetian'), false);
+  assert.equal(getVisibleMaps(vanilla).some((m) => VOLUME9_MAP_CHAIN.includes(m.id)), false);
+  assert.equal(getVisibleNpcs(vanilla, 'v9_sea_harbor_prep').length, 0);
+  assert.equal(
+    GATHERING_ACTIONS.filter((g) => !g.modId || isModEnabled(vanilla, g.modId)).some((g) => g.id.startsWith('gather_v9_')),
+    false
+  );
+  assert.equal(
+    CRAFTING_RECIPES.filter((r) => !r.modId || isModEnabled(vanilla, r.modId)).some((r) => r.id.startsWith('rec_v9_')),
+    false
+  );
+  const bonuses = evaluateSeaOfRealmsBonuses(vanilla);
+  assert.equal(bonuses.atkPct, 0);
+  assert.equal(bonuses.defPct, 0);
+  assert.equal(bonuses.hpPct, 0);
+  assert.equal(checkSeaOfRealmsEntry(vanilla).eligible, false);
+});
+
+test('Stage 13 Test 122: Sea of Realms Entry Gate (Mod + 金仙 Realm + Vol 8 Preliminary Coords)', () => {
+  const s = createInitialGameState('门槛校验者');
+  assert.equal(checkSeaOfRealmsEntry(s).eligible, false);
+  toggleModPack(s, 'perfect_zhetian', true);
+  s.realmIndex = 22; // 真仙 — still blocked
+  s.lore.plotFlags.push('flag_v9_sea_of_realms_coords');
+  assert.equal(checkSeaOfRealmsEntry(s).eligible, false);
+  s.realmIndex = 23; // 金仙 — now eligible!
+  assert.equal(checkSeaOfRealmsEntry(s).eligible, true);
+  const res = enterSeaOfRealms(s);
+  assert.equal(res.ok, true);
+  assert.ok(s.unlockedMaps.includes('v9_sea_harbor_prep'));
+  assert.ok(s.unlockedMaps.includes('v9_sea_initial_channel'));
+  assert.ok(s.quests['q_v9_main_1_first_voyage']);
+});
+
+test('Stage 13 Test 123: Principle 1 — Realm Breakthroughs Unlock Monotonic Mechanical Sea Capabilities Without Duplicating REALMS', () => {
+  assert.equal(REALMS.length, 30); // Never duplicated!
+  const p22 = getRealmSeaCapabilities(22);
+  const p23 = getRealmSeaCapabilities(23);
+  const p24 = getRealmSeaCapabilities(24);
+  const p25 = getRealmSeaCapabilities(25);
+  const p26 = getRealmSeaCapabilities(26);
+  const p27 = getRealmSeaCapabilities(27);
+
+  assert.equal(p22.canEnterSeaOfRealms, false);
+  assert.equal(p23.canEnterSeaOfRealms, true);
+  assert.equal(p23.maxVoyageLayer, 'shallow');
+  assert.equal(p24.maxVoyageLayer, 'mid');
+  assert.equal(p25.maxVoyageLayer, 'deep');
+  assert.equal(p26.canSurveyDamFrontier, false);
+  assert.equal(p27.maxVoyageLayer, 'dam_frontier');
+  assert.equal(p27.canSurveyDamFrontier, true);
+  assert.ok(p23.timeAnomalyToleration < p24.timeAnomalyToleration);
+  assert.ok(p24.darkResistBasePct < p26.darkResistBasePct);
+  assert.ok(p26.stabilityDiscountPct < p27.stabilityDiscountPct);
+});
+
+test('Stage 13 Test 124: Voyage Boat Facility Crafting, 5-Tier Upgrade, Non-Equipment-Slot Invariant & Repair Modes', () => {
+  const state = prepareVolume9ReadyState('造舟测试者');
+  grantVolume9FullMaterials(state, 30);
+
+  for (let lv = 1; lv <= 5; lv++) {
+    const res = craftOrUpgradeVoyageBoat(state);
+    assert.equal(res.ok, true);
+    assert.equal(res.level, lv);
+    assert.equal(state.seaOfRealms!.boat.isEquipmentSlotItem, false);
+    assert.equal(state.seaOfRealms!.boat.voyageRange, lv);
+  }
+  assert.equal(craftOrUpgradeVoyageBoat(state).ok, false); // Already Lv.5
+  assert.equal(Object.values(state.equipment).some((e) => e?.itemId.includes('boat')), false);
+
+  // Repair via kit and harbor copper
+  state.seaOfRealms!.boat.stability = 50;
+  assert.equal(repairVoyageBoat(state, 'kit').ok, true);
+  assert.equal(state.seaOfRealms!.boat.stability, state.seaOfRealms!.boat.maxStability);
+
+  state.seaOfRealms!.boat.stability = 60;
+  assert.equal(repairVoyageBoat(state, 'harbor_copper').ok, true);
+  assert.equal(state.seaOfRealms!.boat.stability, state.seaOfRealms!.boat.maxStability);
+});
+
+test('Stage 13 Test 125: Connected 11-Node Sea Route DAG (Acyclic, Range/Connectivity Gated, Auto-Discovers Outgoing Routes)', () => {
+  assert.equal(SEA_ROUTE_NODES.length, 11);
+  assert.equal(isSeaRouteGraphAcyclic(), true);
+
+  const state = prepareVolume9ReadyState('航路拓扑者');
+  grantVolume9FullMaterials(state, 30);
+  // Without boat -> cannot embark
+  assert.equal(prepareAndEmbarkVoyage(state, 'route_v9_channel').ok, false);
+
+  craftOrUpgradeVoyageBoat(state); // Lv.1
+  // Trying deep route at Lv.1 -> rejected by boat range
+  assert.equal(prepareAndEmbarkVoyage(state, 'route_v9_guiding_palace').ok, false);
+
+  // Embark initial channel -> succeeds and discovers 3 shallow fragments
+  const r1 = prepareAndEmbarkVoyage(state, 'route_v9_channel');
+  assert.equal(r1.ok, true);
+  assert.equal(state.seaOfRealms!.routes['route_v9_channel'].anchorStabilized, true);
+  assert.equal(state.seaOfRealms!.routes['route_v9_frag_time'].status, 'discovered');
+  assert.equal(state.seaOfRealms!.routes['route_v9_frag_floating'].status, 'discovered');
+  assert.equal(state.seaOfRealms!.routes['route_v9_frag_withered'].status, 'discovered');
+});
+
+test('Stage 13 Test 126: Repeatable Stabilized Route Fast-Travel (Zero Stability Cost, Zero Puzzle Repeat)', () => {
+  const state = prepareVolume9ReadyState('锚点快传者');
+  grantVolume9FullMaterials(state, 30);
+  craftOrUpgradeVoyageBoat(state);
+  craftOrUpgradeVoyageBoat(state);
+
+  // Unstabilized route rejected
+  assert.equal(fastTravelStabilizedRoute(state, 'route_v9_frag_time').ok, false);
+
+  // Embark channel (stabilized on first cross) -> fast travel back & forth costs 0 stability
+  prepareAndEmbarkVoyage(state, 'route_v9_channel');
+  const stabBefore = state.seaOfRealms!.boat.stability;
+  assert.equal(fastTravelStabilizedRoute(state, 'route_v9_harbor').ok, true);
+  assert.equal(state.currentMapId, 'v9_sea_harbor_prep');
+  assert.equal(fastTravelStabilizedRoute(state, 'route_v9_channel').ok, true);
+  assert.equal(state.currentMapId, 'v9_sea_initial_channel');
+  assert.equal(state.seaOfRealms!.boat.stability, stabBefore);
+});
+
+test('Stage 13 Test 127: Persistent Non-Farmable Voyage Events (Never Double-Grants on Repeated Embark/Reload)', () => {
+  const state = prepareVolume9ReadyState('持久事件校验者');
+  grantVolume9FullMaterials(state, 30);
+  craftOrUpgradeVoyageBoat(state);
+  craftOrUpgradeVoyageBoat(state);
+
+  const triggeredBefore = state.seaOfRealms!.triggeredEventIds.length;
+  const r1 = prepareAndEmbarkVoyage(state, 'route_v9_channel');
+  assert.ok(r1.eventTriggeredId);
+  assert.equal(state.seaOfRealms!.triggeredEventIds.length, triggeredBefore + 1);
+  const firstEventId = r1.eventTriggeredId!;
+
+  // Trigger remaining shallow events (total 3 shallow events), then 4th embark triggers NONE!
+  prepareAndEmbarkVoyage(state, 'route_v9_frag_time');
+  prepareAndEmbarkVoyage(state, 'route_v9_frag_floating');
+  const countAfter3 = state.seaOfRealms!.triggeredEventIds.length;
+  const r4 = prepareAndEmbarkVoyage(state, 'route_v9_channel');
+  assert.equal(r4.eventTriggeredId, undefined);
+  assert.equal(state.seaOfRealms!.triggeredEventIds.length, countAfter3);
+  assert.equal(
+    state.seaOfRealms!.triggeredEventIds.filter((id) => id === firstEventId).length,
+    1
+  );
+});
+
+test('Stage 13 Test 128: Fragment 1 (Time Loop) — 3 Localized Eras, Anti-Infinite-Farm & Never Mutates Real Save Time', () => {
+  const state = prepareVolume9ReadyState('岁月回环者');
+  const createdBefore = state.createdAt;
+  const savedBefore = state.lastSavedAt;
+  const playBefore = state.statsTracker.totalPlaySeconds;
+
+  const r1 = interactFragmentAnomaly(state, 'frag_time_loop', 'era_ancient');
+  assert.equal(r1.ok, true);
+  assert.equal(r1.rewardGranted, true);
+  // Repeating same era yields ZERO reward!
+  const r1Dup = interactFragmentAnomaly(state, 'frag_time_loop', 'era_ancient');
+  assert.equal(r1Dup.ok, true);
+  assert.equal(r1Dup.rewardGranted, false);
+
+  assert.equal(interactFragmentAnomaly(state, 'frag_time_loop', 'era_fracture').rewardGranted, true);
+  const r3 = interactFragmentAnomaly(state, 'frag_time_loop', 'era_ruin');
+  assert.equal(r3.completedNow, true);
+  assert.ok(state.seaOfRealms!.fragmentState.completedFragments.includes('frag_time_loop'));
+
+  // Real time invariants untouched
+  assert.equal(state.createdAt, createdBefore);
+  assert.equal(state.lastSavedAt, savedBefore);
+  assert.equal(state.statsTracker.totalPlaySeconds, playBefore);
+});
+
+test('Stage 13 Test 129: Fragment 2 (Floating Isles) — 3 Spatial Anchors Calibration & Agility/Old-Gear Synergy', () => {
+  const state = prepareVolume9ReadyState('浮陆校准者');
+  grantVolume9FullMaterials(state, 10);
+  craftOrUpgradeVoyageBoat(state);
+  state.combatBuild.activeStyleId = 'agility';
+
+  assert.equal(interactFragmentAnomaly(state, 'frag_floating_isles', 'calibrate_anchor').ok, true);
+  assert.equal(interactFragmentAnomaly(state, 'frag_floating_isles', 'calibrate_anchor').ok, true);
+  const r3 = interactFragmentAnomaly(state, 'frag_floating_isles', 'calibrate_anchor');
+  assert.equal(r3.completedNow, true);
+  assert.equal(state.seaOfRealms!.fragmentState.floatingAnchorsCalibrated, 3);
+  assert.equal(interactFragmentAnomaly(state, 'frag_floating_isles', 'calibrate_anchor').rewardGranted, false);
+});
+
+test('Stage 13 Test 130: Fragment 3 (Withered Law) — All 5 Combat Styles Self-Consistent Adaptation', () => {
+  for (const styleId of ['sword', 'blade', 'body', 'agility', 'five_elements'] as const) {
+    const state = prepareVolume9ReadyState(`枯法_${styleId}`);
+    state.combatBuild.activeStyleId = styleId;
+    const res = interactFragmentAnomaly(state, 'frag_withered_law', 'adapt_style');
+    assert.equal(res.ok, true);
+    assert.equal(res.completedNow, true);
+    assert.equal(state.seaOfRealms!.fragmentState.witheredLawStyleAdapted, styleId);
+  }
+});
+
+test('Stage 13 Test 131: Fragment 4 (Myriad Garden) — Instant 3-Phase Life Cycle (Zero Multi-Hour Real Waiting)', () => {
+  const state = prepareVolume9ReadyState('万灵园丁');
+  const r1 = interactFragmentAnomaly(state, 'frag_myriad_garden', 'cycle_harvest');
+  assert.equal(r1.ok, true);
+  assert.equal(state.seaOfRealms!.fragmentState.myriadGardenPhase, 'bloom');
+  const r2 = interactFragmentAnomaly(state, 'frag_myriad_garden', 'cycle_harvest');
+  assert.equal(r2.ok, true);
+  assert.equal(state.seaOfRealms!.fragmentState.myriadGardenPhase, 'wither');
+  const r3 = interactFragmentAnomaly(state, 'frag_myriad_garden', 'cycle_harvest');
+  assert.equal(r3.completedNow, true);
+  assert.equal(state.seaOfRealms!.fragmentState.myriadGardenHarvestedPhases.length, 3);
+});
+
+test('Stage 13 Test 132: Fragment 5 (Mirror Ruins) — Dual-Side Inversion Puzzle Order (Flip -> Clue -> Flip Back -> Open)', () => {
+  const state = prepareVolume9ReadyState('镜海探秘者');
+  // Out-of-order attempts cleanly blocked with guidance
+  assert.equal(interactFragmentAnomaly(state, 'frag_mirror_ruins', 'inspect_mirror_clue').ok, false);
+  assert.equal(interactFragmentAnomaly(state, 'frag_mirror_ruins', 'open_real_seal').ok, false);
+
+  // Correct order
+  assert.equal(interactFragmentAnomaly(state, 'frag_mirror_ruins', 'flip_mirror').ok, true);
+  assert.equal(state.seaOfRealms!.fragmentState.mirrorRealmFlipped, true);
+  assert.equal(interactFragmentAnomaly(state, 'frag_mirror_ruins', 'inspect_mirror_clue').ok, true);
+  assert.equal(state.seaOfRealms!.fragmentState.mirrorClueFound, true);
+  assert.equal(interactFragmentAnomaly(state, 'frag_mirror_ruins', 'open_real_seal').ok, false); // still flipped
+  assert.equal(interactFragmentAnomaly(state, 'frag_mirror_ruins', 'flip_mirror').ok, true);
+  const done = interactFragmentAnomaly(state, 'frag_mirror_ruins', 'open_real_seal');
+  assert.equal(done.ok, true);
+  assert.equal(done.completedNow, true);
+  assert.equal(state.seaOfRealms!.fragmentState.mirrorSealOpened, true);
+});
+
+test('Stage 13 Test 133: Fragment 6 (Oblivion Battlefield) — 3 Historical Battle Echoes Survey & Mild Erosion', () => {
+  const state = prepareVolume9ReadyState('寂灭勘察者');
+  for (let i = 1; i <= 3; i++) {
+    const res = interactFragmentAnomaly(state, 'frag_oblivion_battlefield', 'survey_echo');
+    assert.equal(res.ok, true);
+    if (i === 3) assert.equal(res.completedNow, true);
+  }
+  assert.equal(state.seaOfRealms!.fragmentState.oblivionEchoesSurveyed, 3);
+  assert.ok(state.seaOfRealms!.darkErosion > 0);
+});
+
+test('Stage 13 Test 134: Strict Local Law Isolation Across All 6 Fragments (Zero Global Clock/Offline/Other-Map Mutation)', () => {
+  const state = prepareVolume9ReadyState('隔离审计者');
+  grantVolume9FullMaterials(state, 20);
+  craftOrUpgradeVoyageBoat(state);
+  const snapCreated = state.createdAt;
+  const snapOffline = JSON.stringify(state.offlineMeta);
+  const snapAutoSave = JSON.stringify(state.autoSaveMeta);
+
+  interactFragmentAnomaly(state, 'frag_time_loop', 'era_ancient');
+  interactFragmentAnomaly(state, 'frag_floating_isles', 'calibrate_anchor');
+  interactFragmentAnomaly(state, 'frag_withered_law', 'adapt_style');
+  interactFragmentAnomaly(state, 'frag_myriad_garden', 'cycle_harvest');
+  interactFragmentAnomaly(state, 'frag_mirror_ruins', 'flip_mirror');
+  interactFragmentAnomaly(state, 'frag_oblivion_battlefield', 'survey_echo');
+
+  assert.equal(state.createdAt, snapCreated);
+  assert.equal(JSON.stringify(state.offlineMeta), snapOffline);
+  assert.equal(JSON.stringify(state.autoSaveMeta), snapAutoSave);
+});
+
+test('Stage 13 Test 135: Four Ancient Guiding Palaces Restoration Stabilizes Connected Cross-Sea Routes & Grants Title', () => {
+  const state = prepareVolume9ReadyState('古殿修阵者');
+  grantVolume9FullMaterials(state, 30);
+
+  for (const pal of GUIDING_PALACES) {
+    const res = repairGuidingPalace(state, pal.id);
+    assert.equal(res.ok, true, `Palace ${pal.id} should repair cleanly: ${res.message}`);
+    for (const rId of pal.stabilizesRouteIds) {
+      assert.equal(state.seaOfRealms!.routes[rId].anchorStabilized, true);
+    }
+  }
+  assert.equal(state.seaOfRealms!.repairedPalaces.length, 4);
+  assert.ok(state.combatBuild.unlockedTitles.includes('接引古殿修复者'));
+});
+
+test('Stage 13 Test 136: Dark Erosion 5-Tier Classification & Multi-Source Resistance Breakdown', () => {
+  assert.equal(getDarkErosionTier(0), 'stable');
+  assert.equal(getDarkErosionTier(25), 'mild');
+  assert.equal(getDarkErosionTier(45), 'moderate');
+  assert.equal(getDarkErosionTier(65), 'severe');
+  assert.equal(getDarkErosionTier(85), 'critical');
+
+  const state = prepareVolume9ReadyState('暗抗测试者');
+  grantVolume9FullMaterials(state, 30);
+  const rBefore = getDarkErosionResistance(state);
+  craftOrUpgradeVoyageBoat(state);
+  craftOrUpgradeVoyageBoat(state);
+  const rAfter = getDarkErosionResistance(state);
+  assert.ok(rAfter.totalResistPct > rBefore.totalResistPct);
+  assert.ok(rAfter.realmBonus > 0 && rAfter.boatWardBonus > 0 && rAfter.immortalLawBonus > 0 && rAfter.burialImprintBonus > 0);
+});
+
+test('Stage 13 Test 137: All 7 Reliable Dark Erosion Purification Channels Work Without Single Rare-Item Lock', () => {
+  assert.equal(DARK_PURIFY_METHODS.length, 7);
+  const state = prepareVolume9ReadyState('七法净暗者');
+  grantVolume9FullMaterials(state, 20);
+  craftOrUpgradeVoyageBoat(state);
+
+  for (const method of [
+    'purify_pill',
+    'array_formation',
+    'immortal_law',
+    'life_resource',
+    'burial_imprint',
+    'safe_anchor',
+    'harbor_npc',
+  ] as const) {
+    state.seaOfRealms!.darkErosion = 60;
+    const res = purifyDarkErosion(state, method);
+    assert.equal(res.ok, true, `Purify method ${method} must succeed: ${res.message}`);
+    assert.ok(res.reducedBy > 0);
+    assert.ok(res.remainingErosion < 60);
+  }
+});
+
+test('Stage 13 Test 138: Dark Erosion Critical (>=80) Automatic Safe Retreat (Zero Permanent Damage & Zero Unique Item Loss)', () => {
+  const state = prepareVolume9ReadyState('临界撤离测试者');
+  grantVolume9FullMaterials(state, 10);
+  addItemToInventory(state, 'eq_v9_sea_navigator_blade', 1);
+  const bladeBefore = getItemCount(state, 'eq_v9_sea_navigator_blade');
+  const strBefore = state.baseAttributes.strength;
+  state.currentMapId = 'v9_dark_tide_waters';
+  state.seaOfRealms!.currentRouteNodeId = 'route_v9_dark_waters';
+  state.seaOfRealms!.darkErosion = 76;
+  const stats = computeDerivedStats(state);
+  state.currentHp = 100; // Very low HP before retreat
+
+  const res = applyDarkErosion(state, 40, '高危暗潮爆发', Date.now(), stats.maxHp);
+  assert.equal(res.safeRetreatTriggered, true);
+  assert.equal(state.currentMapId, 'v9_sea_harbor_prep');
+  assert.equal(state.seaOfRealms!.currentRouteNodeId, 'route_v9_harbor');
+  assert.equal(state.seaOfRealms!.darkErosion, 35);
+  assert.ok(state.seaOfRealms!.totalSafeRetreats >= 1);
+  assert.ok(state.currentHp >= Math.floor(stats.maxHp * 0.65));
+  assert.equal(state.baseAttributes.strength, strBefore);
+  assert.equal(getItemCount(state, 'eq_v9_sea_navigator_blade'), bladeBefore);
+});
+
+test('Stage 13 Test 139: Five-Stage Dark Erosion Research (Defense & Study ONLY — Never Grants Dark Emperor Power)', () => {
+  const state = prepareVolume9ReadyState('暗潮研究学者');
+  grantVolume9FullMaterials(state, 40);
+  state.seaOfRealms!.maxErosionExperienced = 50;
+
+  for (let st = 1; st <= 5; st++) {
+    const res = advanceDarkResearchStage(state);
+    assert.equal(res.ok, true);
+    assert.equal(res.stage, st);
+    assert.equal(res.grantsDarkEmperorPower, false);
+  }
+  assert.equal(DARK_EROSION_RESEARCH_STAGES.every((s) => s.grantsDarkEmperorPower === false), true);
+});
+
+test('Stage 13 Test 140: Existing 4/6/8 Drop Pity Deterministically Triggers on Volume 9 Dark Waters Elites', () => {
+  const state = prepareVolume9ReadyState('暗晶保底测试者');
+  const elite = MONSTERS['elite_v9_dt_corrupted_leviathan'];
+  assert.ok(elite && elite.tier === 'elite');
+  const drop = elite.drops.find((d) => d.chance < 0.999)!;
+  assert.ok(drop);
+  assert.equal(getDropPityThreshold(elite, drop), 4);
+  let dropped = false;
+  for (let k = 1; k <= 4; k++) {
+    const res = rollDropWithPity(state, elite, drop, 1, () => 0.999999);
+    if (k < 4) assert.equal(res.dropped, false);
+    else {
+      assert.equal(res.dropped, true);
+      assert.equal(res.pityTriggered, true);
+      dropped = true;
+    }
+  }
+  assert.equal(dropped, true, 'Elite drop pity (4 kills) must guarantee drop');
+});
+
+test('Stage 13 Test 141: Sovereign Boundary Lock — 0 True Immortal King/Quasi-Emperor/Corpse Emperor Monsters, 0 Emperor Shop Weapons & Tier 6 AuraPressure', () => {
+  for (const mob of Object.values(VOLUME9_MONSTERS)) {
+    assert.equal(mob.name.includes('尸骸仙帝'), false);
+    assert.equal(mob.name.includes('准仙帝'), false);
+    assert.equal(mob.name.includes('真仙王'), false);
+  }
+  for (const sh of SEA_SHOP_ITEMS) {
+    assert.equal(sh.isTopKingWeapon, false);
+    assert.equal(sh.isEmperorWeapon, false);
+  }
+  const state = prepareVolume9ReadyState('至高边界远观者');
+  for (const bId of ['v9_fallen_king_ruin', 'v9_dam_footprints_echo', 'v9_dark_origin_sealed_omen'] as const) {
+    const def = SEA_SOVEREIGN_BOUNDARIES[bId];
+    assert.equal(def.challengeable, false);
+    assert.equal(def.attackable, false);
+    assert.equal(def.farmable, false);
+    assert.equal(def.showCombatPanel, false);
+    assert.equal(def.dropsEmperorWeapon, false);
+    assert.equal(def.revealsCorpseEmperorIdentity, false);
+    const res = observeSeaSovereignBoundary(state, bId);
+    assert.equal(res.challengeable, false);
+    assert.equal(res.revealsCorpseEmperorIdentity, false);
+    assert.equal(res.pressureEncounter.targetTier, 6);
+  }
+  assert.equal(state.seaOfRealms!.observedBoundaries.length, 3);
+});
+
+test('Stage 13 Test 142: Dam Frontier Overlook & 3-Stage Forbidden Dark Law Storm Protocol With Hard Seals 100% Intact', () => {
+  const state = prepareVolume9ReadyState('堤坝观测者');
+  grantVolume9FullMaterials(state, 50);
+  for (let i = 0; i < 5; i++) craftOrUpgradeVoyageBoat(state);
+  state.seaOfRealms!.maxErosionExperienced = 50;
+  for (let i = 0; i < 4; i++) advanceDarkResearchStage(state);
+
+  assert.equal(DAM_STORM_STAGES.length, 3);
+  for (let st = 1; st <= 3; st++) {
+    const res = runDamStormOuterEvent(state);
+    assert.equal(res.ok, true);
+    assert.equal(res.stage, st);
+    assert.equal(res.damFarSideSealed, true);
+    assert.equal(res.ultimateAncientLandSealed, true);
+    assert.equal(res.aboveHeavensSealed, true);
+    assert.equal(res.corpseEmperorIdentityLocked, true);
+  }
+  assert.equal(state.seaOfRealms!.damOverlookSurveyed, true);
+  assert.equal(state.seaOfRealms!.damFarSideCoordsFound, true);
+  assert.ok(state.lore.plotFlags.includes('flag_v10_dam_far_side_coords'));
+  assert.equal(state.seaOfRealms!.damFarSideSealed, true);
+});
+
+test('Stage 13 Test 143: Principle 5 — Old-System Revitalization (6/6 Categories Active & Vanilla Low-Tier Materials Used in Volume 9 Recipes)', () => {
+  const state = prepareVolume9ReadyState('旧系统反哺者');
+  grantVolume9FullMaterials(state, 10);
+  addItemToInventory(state, 'eq_v9_law_ward_cloak', 1);
+  const cloak = state.inventory.find((i) => i.itemId === 'eq_v9_law_ward_cloak')!;
+  equipInventoryItem(state, cloak.uid);
+
+  const report = evaluateOldSystemRevitalization(state);
+  assert.equal(report.totalCategories, 6);
+  assert.ok(report.activeCount >= 5);
+  assert.ok(report.voyageStabilityBonus > 0);
+  assert.ok(report.erosionResistBonusPct > 0);
+  assert.ok(report.anomalyPowerBonusPct > 0);
+
+  // Verify real vanilla items are actively consumed in Volume 9 recipes
+  const recipeIngredients = new Set(VOLUME9_RECIPES.flatMap((r) => r.ingredients.map((i) => i.itemId)));
+  for (const vanillaId of [
+    'mat_spirit_carp',
+    'mat_raw_meat',
+    'herb_ginseng',
+    'herb_immortal_medicine',
+    'ore_xuan_iron',
+    'wood_ironwood',
+    'ore_immortal_gold',
+  ]) {
+    assert.ok(recipeIngredients.has(vanillaId), `Volume 9 recipes must revitalize vanilla item ${vanillaId}`);
+  }
+});
+
+test('Stage 13 Test 144: All 5 Combat Styles (Sword/Blade/Body/Agility/Five-Elements) Clear Sea of Realms Combat Trials', () => {
+  for (const styleId of ['sword', 'blade', 'body', 'agility', 'five_elements'] as const) {
+    const state = prepareVolume9ReadyState(`试炼_${styleId}`);
+    state.combatBuild.activeStyleId = styleId;
+    for (const tr of SEA_TRIALS) {
+      const res = runSeaTrial(state, tr.id);
+      assert.equal(res.ok, true);
+      assert.equal(res.won, true, `Style ${styleId} must be able to clear ${tr.id}`);
+    }
+  }
+});
+
+test('Stage 13 Test 145: Underpowered Sea Trial Defeat Triggers Safe Harbor Retreat (HP >= 65% & Zero Unique Item Loss)', () => {
+  const state = prepareVolume9ReadyState('低战安全撤退者');
+  state.realmIndex = 20;
+  state.baseAttributes = { strength: 50, constitution: 50, agility: 50, boneRoot: 50, comprehension: 50 };
+  addItemToInventory(state, 'eq_v9_sea_navigator_blade', 1);
+  state.currentMapId = 'v9_dam_frontier_overlook';
+  const stats = computeDerivedStats(state);
+  state.currentHp = 10;
+
+  const res = runSeaTrial(state, 'trial_v9_dam_outer_sentry');
+  assert.equal(res.ok, true);
+  assert.equal(res.won, false);
+  assert.equal(res.safeRetreat, true);
+  assert.equal(state.currentMapId, 'v9_sea_harbor_prep');
+  assert.ok(state.currentHp >= Math.floor(stats.maxHp * 0.65));
+  assert.equal(getItemCount(state, 'eq_v9_sea_navigator_blade'), 1);
+});
+
+test('Stage 13 Test 146: All 8 Fair 3-Tier-Hint Volume 9 Puzzles Solve Cleanly With Non-Destructive Retry', () => {
+  const state = prepareVolume9ReadyState('解谜测试者');
+  assert.equal(Object.keys(VOLUME9_PUZZLES).length, 8);
+  for (const puz of Object.values(VOLUME9_PUZZLES)) {
+    assert.equal(puz.hints.length, 3);
+    assert.equal(revealPuzzleHint(state, puz.id, 1).ok, true);
+    assert.equal(revealPuzzleHint(state, puz.id, 2).ok, true);
+    assert.equal(revealPuzzleHint(state, puz.id, 3).ok, true);
+    // First submit wrong answer -> non-destructive
+    const wrong = submitPuzzleAttempt(state, puz.id, ['__wrong__']);
+    assert.equal(wrong.solved, false);
+    // Solve all stages cleanly
+    for (const st of puz.stages) {
+      const ans = submitPuzzleAttempt(state, puz.id, st.solution);
+      assert.equal(ans.ok, true, `Puzzle ${puz.id} stage should solve cleanly`);
+    }
+    assert.equal(state.exploration.puzzles[puz.id]?.solved, true);
+  }
+});
+
+test('Stage 13 Test 147: Global Combat Power Curve (0 Cliffs, Smooth Vol 8->9 Step), Supply Chain (0 Unreachable) & Exploration Graph (0 Cycles)', () => {
+  const state = prepareVolume9ReadyState('全局审计者');
+  const powerAudit = auditCombatPowerCurve(state);
+  const cliffs = powerAudit.filter((e) => e.status === 'cliff');
+  assert.equal(cliffs.length, 0, `Expected 0 power cliffs globally, found: ${cliffs.map((c) => c.monsterId).join(', ')}`);
+
+  const v9Entries = powerAudit.filter((e) => VOLUME9_MAP_CHAIN.includes(e.mapId));
+  assert.equal(v9Entries.length, 30);
+  assert.ok(v9Entries.every((e) => e.status === 'ok'));
+
+  const v8TopNormal = estimateMonsterPower(MONSTERS['mob_v8_lr_road_wisp']);
+  const v9EntryNormal = estimateMonsterPower(MONSTERS['mob_v9_ic_tide_serpent']);
+  const stepRatio = v9EntryNormal / v8TopNormal;
+  assert.ok(stepRatio >= 1.0 && stepRatio <= 1.35, `Vol8->Vol9 step ratio ${stepRatio.toFixed(2)} must be smooth`);
+
+  const supplyAudit = auditMaterialSupplyChain(state);
+  const unreachable = supplyAudit.filter((s) => s.status === 'unreachable_error');
+  assert.equal(unreachable.length, 0, `Unreachable items: ${unreachable.map((u) => u.itemId).join(', ')}`);
+
+  const graphAudit = auditExplorationGraph(state);
+  assert.equal(graphAudit.hasCycles, false);
+  assert.equal(graphAudit.unreachableMainNodes.length, 0);
+  assert.equal(graphAudit.missingPuzzleRefs.length, 0);
+});
+
+test('Stage 13 Test 148: All 12 Volume 9 Diagnostics (9.1–9.12) PASS, 10/10 Completion Checklist, 6 Chapters, 5 Archives & Exchange Shop', () => {
+  const state = prepareVolume9ReadyState('全满贯测试者');
+  grantVolume9FullMaterials(state, 60);
+  addItemToInventory(state, 'eq_v9_law_ward_cloak', 1);
+  equipInventoryItem(state, state.inventory.find((i) => i.itemId === 'eq_v9_law_ward_cloak')!.uid);
+
+  // Boat Lv.5
+  for (let i = 0; i < 5; i++) craftOrUpgradeVoyageBoat(state);
+  // First voyage
+  prepareAndEmbarkVoyage(state, 'route_v9_channel');
+  // Complete all 6 fragments
+  interactFragmentAnomaly(state, 'frag_time_loop', 'era_ancient');
+  interactFragmentAnomaly(state, 'frag_time_loop', 'era_fracture');
+  interactFragmentAnomaly(state, 'frag_time_loop', 'era_ruin');
+  for (let i = 0; i < 3; i++) interactFragmentAnomaly(state, 'frag_floating_isles', 'calibrate_anchor');
+  interactFragmentAnomaly(state, 'frag_withered_law', 'adapt_style');
+  for (let i = 0; i < 3; i++) interactFragmentAnomaly(state, 'frag_myriad_garden', 'cycle_harvest');
+  interactFragmentAnomaly(state, 'frag_mirror_ruins', 'flip_mirror');
+  interactFragmentAnomaly(state, 'frag_mirror_ruins', 'inspect_mirror_clue');
+  interactFragmentAnomaly(state, 'frag_mirror_ruins', 'flip_mirror');
+  interactFragmentAnomaly(state, 'frag_mirror_ruins', 'open_real_seal');
+  for (let i = 0; i < 3; i++) interactFragmentAnomaly(state, 'frag_oblivion_battlefield', 'survey_echo');
+
+  // Repair all 4 Guiding Palaces
+  for (const pal of GUIDING_PALACES) repairGuidingPalace(state, pal.id);
+  // Dark research 5/5
+  state.seaOfRealms!.maxErosionExperienced = 50;
+  for (let i = 0; i < 5; i++) advanceDarkResearchStage(state);
+  // Advance Chapters 2 -> 6
+  while (state.seaOfRealms!.currentChapter < 6) {
+    assert.equal(advanceSeaChapter(state).ok, true);
+  }
+  assert.equal(SEA_CHAPTERS.length, 6);
+  // Clear 4+ trials
+  for (const tr of SEA_TRIALS.slice(0, 4)) runSeaTrial(state, tr.id);
+  // Observe all 3 boundaries & run 3 Dam Storm stages
+  observeSeaSovereignBoundary(state, 'v9_fallen_king_ruin');
+  observeSeaSovereignBoundary(state, 'v9_dam_footprints_echo');
+  observeSeaSovereignBoundary(state, 'v9_dark_origin_sealed_omen');
+  for (let i = 0; i < 3; i++) runDamStormOuterEvent(state);
+  // Archives & Shop
+  for (const arch of SEA_VOYAGER_ARCHIVES) assert.equal(advanceSeaArchive(state, arch.id).ok, true);
+  assert.equal(purchaseSeaShopItem(state, 'v9shop_tech_sea_breaker').ok, true);
+  assert.ok(state.techniques['tech_v9_sea_breaker_art']);
+
+  const checklist = getVolume9CompletionChecklist(state);
+  assert.equal(checklist.completedCount, 10);
+  assert.equal(checklist.allDone, true);
+
+  syncAllWorldLore(state);
+  const diags = runVolume9Diagnostics(state);
+  assert.equal(diags.length, 12);
+  for (const d of diags) {
+    assert.equal(d.status, 'pass', `Diagnostic ${d.code} failed: ${d.detail}`);
+  }
+});
+
+test('Stage 13 Test 149: Long-Term Growth Invariants — 458 Strictly Passive Talents, Lv.999 Gathering Cap & Kunpeng/Ten Fiends Seals', () => {
+  const audit = auditTalentsIntegrity();
+  assert.equal(audit.totalTalents, 458);
+  assert.equal(audit.ok, true);
+  assert.equal(MAX_GATHERING_SKILL_LEVEL, 999);
+  assert.equal(REALMS.length, 30);
+});
+
+test('Stage 13 Test 150: WDCS1 Encrypted Save Export/Import Roundtrip, Tamper Rejection & Full Volume 9 State Preservation', () => {
+  const state = prepareVolume9ReadyState('加密归档者');
+  grantVolume9FullMaterials(state, 30);
+  craftOrUpgradeVoyageBoat(state);
+  craftOrUpgradeVoyageBoat(state);
+  prepareAndEmbarkVoyage(state, 'route_v9_channel');
+  repairGuidingPalace(state, 'palace_v9_azure_beacon');
+  interactFragmentAnomaly(state, 'frag_withered_law', 'adapt_style');
+
+  const token = exportSaveJson(state);
+  assert.equal(isEncryptedSaveToken(token), true);
+  const loaded = importEncryptedSave(token);
+  assert.equal(loaded.ok, true);
+  assert.equal(loaded.state!.seaOfRealms!.boat.level, 2);
+  assert.ok(loaded.state!.seaOfRealms!.repairedPalaces.includes('palace_v9_azure_beacon'));
+  assert.ok(loaded.state!.seaOfRealms!.fragmentState.completedFragments.includes('frag_withered_law'));
+  assert.equal(loaded.state!.seaOfRealms!.damFarSideSealed, true);
+  assert.equal(loaded.state!.seaOfRealms!.corpseEmperorIdentityLocked, true);
+
+  // Tamper rejection
+  const tampered = token.slice(0, -4) + 'XXXX';
+  assert.equal(importEncryptedSave(tampered).ok, false);
+});
+
+test('Stage 13 Test 151: Mod Hot-Toggle OFF/ON Lossless Restore (Schema v7) & Volume 9 Gear Stat Exclusion Without Deletion', () => {
+  const state = prepareVolume9ReadyState('九卷热切换者');
+  grantVolume9FullMaterials(state, 30);
+  craftOrUpgradeVoyageBoat(state);
+  prepareAndEmbarkVoyage(state, 'route_v9_channel');
+  addItemToInventory(state, 'eq_v9_sea_navigator_blade', 1);
+  addItemToInventory(state, 'eq_v9_law_ward_cloak', 1);
+  equipInventoryItem(state, state.inventory.find((i) => i.itemId === 'eq_v9_sea_navigator_blade')!.uid);
+  equipInventoryItem(state, state.inventory.find((i) => i.itemId === 'eq_v9_law_ward_cloak')!.uid);
+  state.currentMapId = 'v9_sea_initial_channel';
+  const statsOn = computeDerivedStats(state);
+
+  // Mod OFF -> evacuates safely, zeros Sea bonuses, excludes Mod gear stats WITHOUT deleting gear!
+  toggleModPack(state, 'perfect_zhetian', false);
+  assert.equal(VOLUME9_MAP_CHAIN.includes(state.currentMapId), false);
+  assert.equal(evaluateSeaOfRealmsBonuses(state).atkPct, 0);
+  assert.equal(state.equipment.weapon?.itemId, 'eq_v9_sea_navigator_blade');
+  assert.equal(state.equipment.cloak?.itemId, 'eq_v9_law_ward_cloak');
+  const statsOff = computeDerivedStats(state);
+  assert.ok(statsOff.atk < statsOn.atk && statsOff.def < statsOn.def);
+
+  // Mod ON -> 100% lossless restore with bucket schemaVersion === 7!
+  toggleModPack(state, 'perfect_zhetian', true);
+  assert.equal(state.modSaves?.perfect_zhetian?.schemaVersion, 7);
+  assert.equal(state.seaOfRealms!.boat.level, 1);
+  assert.equal(state.seaOfRealms!.routes['route_v9_channel'].anchorStabilized, true);
+  assert.equal(computeDerivedStats(state).atk, statsOn.atk);
+});
+
+test('Stage 13 Test 152: 24h Offline Cap, Offline Voyage Boundary Safety & 72h 5-Archetype Idle Pressure Simulation', () => {
+  const state = prepareVolume9ReadyState('离线航渡边界者');
+  state.currentMapId = 'v9_sea_initial_channel';
+  state.activity = {
+    type: 'combat',
+    mapId: 'v9_sea_initial_channel',
+    monsterId: 'mob_v9_ic_tide_serpent',
+    targetTier: 'normal',
+    autoContinue: true,
+  };
+
+  const report = calculateAndApplyOfflineProgress(state, 48 * 3600, () => 0.5);
+  assert.ok(report);
+  assert.equal(report!.cappedAt24h, true);
+  assert.equal(report!.durationSec, 24 * 3600);
+  // Offline MUST NEVER auto-complete first voyage, Guiding Palaces, Dam Storm, or Dam Frontier survey!
+  assert.equal(state.seaOfRealms!.routes['route_v9_channel'].exploredCount, 0);
+  assert.equal(state.seaOfRealms!.repairedPalaces.length, 0);
+  assert.equal(state.seaOfRealms!.damStormTelemetryStage, 0);
+  assert.equal(state.seaOfRealms!.damOverlookSurveyed, false);
+
+  // 72h 5-archetype idle pressure simulation stays crash-free & non-NaN
+  const simReports = runAllArchetypeSimulations(state, 'multi_72h');
+  assert.equal(simReports.length, 5);
+  for (const r of simReports) {
+    assert.equal(r.numericHealthy, true);
+    assert.equal(r.offlineSkippedExploration, false);
+    assert.equal(r.unreachableMaterialCount, 0);
+  }
+});
+
+test('Stage 13 Test 153: Auto-Save / Offline Settlement Deduplication Guard & Sandbox Isolation Integrity', () => {
+  const formal = prepareVolume9ReadyState('沙盒与去重测试者');
+  formal.offlineMeta.lastSettledAt = 1_700_000_000_000;
+  formal.autoSaveMeta.saveCount = 1;
+
+  // Trivial <10s elapsed reload produces null (prevents duplicate offline settlement!)
+  assert.equal(calculateAndApplyOfflineProgress(formal, 5, () => 0.5), null);
+
+  // Sandbox clone isolation
+  const sandbox = cloneStateForSandbox(formal);
+  sandbox.seaOfRealms!.voyageMarks += 99_999;
+  sandbox.seaOfRealms!.darkErosion = 75;
+  sandbox.seaOfRealms!.repairedPalaces.push('palace_v9_azure_beacon');
+  sandbox.copper += 999_999_999;
+
+  assert.notEqual(formal.seaOfRealms!.voyageMarks, sandbox.seaOfRealms!.voyageMarks);
+  assert.equal(formal.seaOfRealms!.darkErosion, 0);
+  assert.equal(formal.seaOfRealms!.repairedPalaces.length, 0);
+
+  // Bucket holds Vol 7 + Vol 8 + Vol 9 independently at Schema v7
+  syncSeaOfRealmsProgress(formal);
+  syncAllWorldLore(formal);
+  const bucket = formal.modSaves?.perfect_zhetian;
+  assert.ok(bucket && bucket.borderWar && bucket.immortalDomain && bucket.seaOfRealms);
+  assert.equal(bucket.schemaVersion, 7);
+  assert.equal(bucket.seaOfRealms.damFarSideSealed, true);
+});
+
 
 
 

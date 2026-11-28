@@ -566,7 +566,8 @@ export interface MapDefinition {
     | 'border_war'
     | 'immortal_domain'
     | 'burial_ground'
-    | 'longevity_road';
+    | 'longevity_road'
+    | 'sea_of_realms';
   regionOrder?: number;
   regionTheme?: string;
   /** Macro world hierarchy path (e.g. ['九天十地', '边荒区域', '帝关']) */
@@ -2694,6 +2695,296 @@ export interface ImmortalDomainState {
   lastActionNote?: string;
 }
 
+// =========================================================================
+// Stage 13 (Volume 9): 《界海·万界沉浮》 — Sea of Realms, Voyages,
+// Broken World Fragments, Law Anomalies, Dark Erosion & Dam Frontier
+// (100% Mod-Scoped: modId: 'perfect_zhetian')
+// =========================================================================
+
+export type SeaChapterId = 1 | 2 | 3 | 4 | 5 | 6;
+
+export type SeaRouteLayer = 'prep' | 'shallow' | 'mid' | 'deep' | 'dam_frontier';
+
+export type SeaRouteStatus =
+  | 'unknown'
+  | 'discovered'
+  | 'explored'
+  | 'stabilized'
+  | 'high_risk';
+
+export type SeaFragmentId =
+  | 'frag_time_loop'
+  | 'frag_floating_isles'
+  | 'frag_withered_law'
+  | 'frag_myriad_garden'
+  | 'frag_mirror_ruins'
+  | 'frag_oblivion_battlefield';
+
+export type DarkErosionTier = 'stable' | 'mild' | 'moderate' | 'severe' | 'critical';
+
+export type SeaStoryTag = '原著确认事件' | '游戏补充视角' | '游戏原创扩展';
+
+export type DarkPurifyMethod =
+  | 'purify_pill'
+  | 'array_formation'
+  | 'immortal_law'
+  | 'life_resource'
+  | 'burial_imprint'
+  | 'safe_anchor'
+  | 'harbor_npc';
+
+export interface SeaVoyageBoatState {
+  crafted: boolean;
+  /** Strictly an exploration vessel facility, NOT a standard equipment-slot item */
+  isEquipmentSlotItem: false;
+  level: number; // 0..5
+  stability: number; // 0..maxStability
+  maxStability: number;
+  spatialAdapt: number; // 0..100
+  darkWard: number; // 0..100
+  storageCap: number;
+  arrayInscriptionLevel: number; // 0..5
+  voyageRange: number; // 1..5 (prep=1, shallow=2, mid=3, deep=4, dam_frontier=5)
+  recordedCoords: string[];
+}
+
+export interface SeaVoyagePrepOptions {
+  useVoyageRation: boolean;
+  usePurifyPill: boolean;
+  useArrayStabilize: boolean;
+  assistantId: 'none' | 'harbor_navigator' | 'meng_echo' | 'burial_guide';
+}
+
+export interface SeaRouteNodeDef {
+  id: string;
+  coordId: string;
+  mapId: string;
+  name: string;
+  storyTag: SeaStoryTag;
+  layer: SeaRouteLayer;
+  worldType: 'harbor' | 'channel' | 'fragment' | 'guiding_palace' | 'dark_waters' | 'dam_frontier';
+  fragmentId?: SeaFragmentId;
+  environmentLaw: string;
+  dangerLevel: number;
+  requiredRealmIndex: number;
+  requiredBoatRange: number;
+  entryFrom: string[];
+  exitsTo: string[];
+  voyageStabilityCost: number;
+  baseErosionGain: number;
+  resourceIds: string[];
+  historySnippet: string;
+  defaultHighRisk?: boolean;
+  modId: ModPackId;
+}
+
+export interface SeaVoyageEventDef {
+  id: string;
+  title: string;
+  storyTag: SeaStoryTag;
+  eventType:
+    | 'spatial_turbulence'
+    | 'time_tide'
+    | 'sea_beast'
+    | 'drifting_ruin'
+    | 'world_entrance'
+    | 'guiding_palace'
+    | 'dark_aura'
+    | 'ancient_relic';
+  layer: SeaRouteLayer;
+  narrative: string;
+  stabilityDelta: number;
+  erosionDelta: number;
+  rewardMarks: number;
+  rewardItemId: string;
+  rewardItemCount: number;
+  grantsClueNote: string;
+  modId: ModPackId;
+}
+
+export interface WorldFragmentAnomalyDef {
+  id: SeaFragmentId;
+  mapId: string;
+  name: string;
+  storyTag: SeaStoryTag;
+  themeTitle: string;
+  anomalyRuleSummary: string;
+  localScopeNote: string;
+  affectedSystems: string[];
+  styleAdaptationNotes: Record<CombatStyleId, string>;
+  oldSystemSynergyHint: string;
+  rewardItemId: string;
+  grantsPlotFlag: string;
+  modId: ModPackId;
+}
+
+export interface GuidingPalaceDef {
+  id: string;
+  name: string;
+  storyTag: SeaStoryTag;
+  routeNodeId: string;
+  initialCondition: 'damaged_array' | 'dark_tainted' | 'cracked_anchor' | 'deep_sealed';
+  summary: string;
+  historyRecord: string;
+  requiredItems: { itemId: string; count: number }[];
+  requiredMinSkillLevel: { skillId: SkillId; level: number };
+  darkPurifyNeeded: boolean;
+  stabilizesRouteIds: string[];
+  grantsPlotFlag: string;
+  rewardMarks: number;
+  modId: ModPackId;
+}
+
+export interface DarkErosionResearchStageDef {
+  stage: 1 | 2 | 3 | 4 | 5;
+  id: string;
+  title: string;
+  summary: string;
+  requiredItems: { itemId: string; count: number }[];
+  requiredMinErosionExperienced: number;
+  darkResistBonusPct: number;
+  grantsDarkEmperorPower: false;
+  grantsPlotFlag: string;
+  modId: ModPackId;
+}
+
+export interface SeaVoyagerArchiveDef {
+  id: string;
+  title: string;
+  storyTag: SeaStoryTag;
+  eraNote: string;
+  summary: string;
+  canonBoundaryNote: string;
+  stages: {
+    stage: 1 | 2 | 3;
+    heading: string;
+    recordText: string;
+    grantsPlotFlag: string;
+    rewardMarks: number;
+    rewardXp: number;
+  }[];
+  modId: ModPackId;
+}
+
+export interface SeaSovereignBoundaryDef {
+  id: 'v9_fallen_king_ruin' | 'v9_dam_footprints_echo' | 'v9_dark_origin_sealed_omen';
+  sovereignLabel: string;
+  storyTag: SeaStoryTag;
+  locationMapId: string;
+  badge: string;
+  narrativeLines: string[];
+  canonBoundaryNote: string;
+  challengeable: false;
+  attackable: false;
+  farmable: false;
+  showCombatPanel: false;
+  dropsEmperorWeapon: false;
+  revealsCorpseEmperorIdentity: false;
+  grantsPlotFlag: string;
+  modId: ModPackId;
+}
+
+export interface SeaTrialDef {
+  id: string;
+  name: string;
+  storyTag: SeaStoryTag;
+  mapId: string;
+  routeNodeId: string;
+  category: 'sea_beast' | 'dark_creature' | 'king_ruin_guardian' | 'historical_projection';
+  description: string;
+  recommendedRealmIndex: number;
+  recommendedPower: number;
+  erosionRisk: number;
+  favoredStyles: CombatStyleId[];
+  rewards: {
+    voyageMarks: number;
+    cultivationXp: number;
+    items: { itemId: string; count: number }[];
+    plotFlag?: string;
+  };
+  modId: ModPackId;
+}
+
+export interface SeaShopItemDef {
+  id: string;
+  name: string;
+  storyTag: SeaStoryTag;
+  costMarks: number;
+  maxPurchases?: number;
+  description: string;
+  rewardItemId?: string;
+  rewardItemCount?: number;
+  rewardTechniqueId?: string;
+  rewardTitle?: string;
+  isTopKingWeapon: false;
+  isEmperorWeapon: false;
+  modId: ModPackId;
+}
+
+export interface SeaChapterDef {
+  chapter: SeaChapterId;
+  title: string;
+  subtitle: string;
+  storyTag: SeaStoryTag;
+  summary: string;
+  narrativeText: string;
+  unlocksRouteIds: string[];
+  grantsPlotFlag: string;
+  modId: ModPackId;
+}
+
+export interface SeaRouteRuntimeEntry {
+  status: SeaRouteStatus;
+  discoveredAt: number | null;
+  exploredCount: number;
+  anchorStabilized: boolean;
+}
+
+export interface SeaFragmentRuntimeState {
+  timeLoopEra: 'ancient' | 'fracture' | 'ruin';
+  timeLoopVisitedEras: ('ancient' | 'fracture' | 'ruin')[];
+  floatingAnchorsCalibrated: number; // 0..3
+  witheredLawStyleAdapted: CombatStyleId | null;
+  myriadGardenPhase: 'sprout' | 'bloom' | 'wither';
+  myriadGardenHarvestedPhases: ('sprout' | 'bloom' | 'wither')[];
+  mirrorRealmFlipped: boolean;
+  mirrorClueFound: boolean;
+  mirrorSealOpened: boolean;
+  oblivionEchoesSurveyed: number; // 0..3
+  completedFragments: SeaFragmentId[];
+}
+
+export interface SeaOfRealmsState {
+  enteredAt: number | null;
+  currentChapter: SeaChapterId;
+  completedChapters: SeaChapterId[];
+  currentRouteNodeId: string;
+  voyageMarks: number;
+  boat: SeaVoyageBoatState;
+  routes: Record<string, SeaRouteRuntimeEntry>;
+  triggeredEventIds: string[];
+  fragmentState: SeaFragmentRuntimeState;
+  repairedPalaces: string[];
+  darkErosion: number; // 0..100
+  maxErosionExperienced: number;
+  darkResearchStage: number; // 0..5
+  totalSafeRetreats: number;
+  damOverlookSurveyed: boolean;
+  damStormTelemetryStage: number; // 0..3
+  damFarSideCoordsFound: boolean;
+  // Hard seal invariants for Volume 9
+  damFarSideSealed: true;
+  ultimateAncientLandSealed: true;
+  aboveHeavensSealed: true;
+  corpseEmperorIdentityLocked: true;
+  observedBoundaries: string[];
+  archiveStages: Record<string, number>;
+  clearedTrials: Record<string, number>;
+  purchasedShopCounts: Record<string, number>;
+  voyageLogs: { id: string; tag: 'voyage' | 'fragment' | 'palace' | 'erosion' | 'dam'; text: string; timestamp: number }[];
+  lastActionNote?: string;
+}
+
 export interface ModInstallRecord {
   enabled: boolean;
   version: string;
@@ -2717,6 +3008,7 @@ export interface ModPackSaveBucket {
   exoticRealm?: ExoticRealmState;
   borderWar?: BorderWarState;
   immortalDomain?: ImmortalDomainState;
+  seaOfRealms?: SeaOfRealmsState;
   modQuests: Record<string, QuestStateEntry>;
   pityCounters: Record<string, number>;
   modTalents?: Record<string, TalentProgress>;
@@ -2797,6 +3089,7 @@ export interface GameState {
   exoticRealm?: ExoticRealmState;
   borderWar?: BorderWarState;
   immortalDomain?: ImmortalDomainState;
+  seaOfRealms?: SeaOfRealmsState;
   combatBuild: CombatBuildState;
   talents: TalentsState;
   beyondDaoBonuses: BeyondDaoBonuses;

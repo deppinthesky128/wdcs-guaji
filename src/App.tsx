@@ -30,6 +30,7 @@ import { NineHeavensView } from './components/NineHeavensView';
 import { ExoticRealmView } from './components/ExoticRealmView';
 import { BorderWarView } from './components/BorderWarView';
 import { ImmortalDomainView } from './components/ImmortalDomainView';
+import { SeaOfRealmsView } from './components/SeaOfRealmsView';
 import { VirtualGodRealmView } from './components/VirtualGodRealmView';
 import { WorldMapView } from './components/WorldMapView';
 import { EXPLORATION_NODES, EXPLORATION_PUZZLES } from './game/data/explorationData';
@@ -224,12 +225,33 @@ import {
   unlockOrToggleBurialImprint,
 } from './game/systems/immortalDomainSystem';
 import {
+  advanceDarkResearchStage,
+  purifyDarkErosion,
+} from './game/systems/darkErosionSystem';
+import { interactFragmentAnomaly } from './game/systems/worldLawAnomalySystem';
+import {
+  advanceSeaArchive,
+  advanceSeaChapter,
+  craftOrUpgradeVoyageBoat,
+  enterSeaOfRealms,
+  fastTravelStabilizedRoute,
+  observeSeaSovereignBoundary,
+  prepareAndEmbarkVoyage,
+  purchaseSeaShopItem,
+  repairGuidingPalace,
+  repairVoyageBoat,
+  runDamStormOuterEvent,
+  runSeaTrial,
+  syncSeaOfRealmsProgress,
+} from './game/systems/seaVoyageSystem';
+import {
   AutoCombatStrategy,
   AutoSettings,
   BaseAttributes,
   BorderlandTacticId,
   BurialImprintId,
   CombatStyleId,
+  DarkPurifyMethod,
   ElementType,
   EquipmentSlot,
   ExoticApproachMode,
@@ -241,6 +263,8 @@ import {
   ModPackId,
   OfflineReport,
   RemnantClanActionId,
+  SeaFragmentId,
+  SeaVoyagePrepOptions,
   SkillId,
   SkillRuleEntry,
   WarTacticalApproach,
@@ -256,6 +280,7 @@ type NavTab =
   | 'exoticRealm'
   | 'borderWar'
   | 'immortalDomain'
+  | 'seaOfRealms'
   | 'combat'
   | 'cultivation'
   | 'talents'
@@ -281,6 +306,7 @@ const NAV_ITEMS: { id: NavTab; label: string; shortLabel: string }[] = [
   { id: 'exoticRealm', label: '异域王族', shortLabel: '异域' },
   { id: 'borderWar', label: '边荒战局', shortLabel: '战局' },
   { id: 'immortalDomain', label: '仙域葬土', shortLabel: '仙域' },
+  { id: 'seaOfRealms', label: '界海沉浮', shortLabel: '界海' },
   { id: 'combat', label: '挂机战斗', shortLabel: '战斗' },
   { id: 'cultivation', label: '境界修炼', shortLabel: '修炼' },
   { id: 'talents', label: '天赋神通', shortLabel: '神通' },
@@ -952,7 +978,8 @@ export default function App() {
         activeTab === 'nineHeavens' ||
         activeTab === 'exoticRealm' ||
         activeTab === 'borderWar' ||
-        activeTab === 'immortalDomain')
+        activeTab === 'immortalDomain' ||
+        activeTab === 'seaOfRealms')
     ) {
       setActiveTab('settings');
     }
@@ -1802,6 +1829,76 @@ export default function App() {
         next.currentHp = derivedReady.maxHp;
         next.currentQi = derivedReady.maxQi;
         showToast('沙盒：第八卷《仙域·葬土与长生古路》仙域/葬土物资、仙令葬令与高阶战力已全部就绪！');
+      } else if (action === 'simulate_volume9_ready') {
+        toggleModPack(next, 'perfect_zhetian', true);
+        next.stage = 'immortal';
+        next.realmIndex = Math.max(next.realmIndex, 27); // 仙王境：解锁全部界海航渡与堤坝外围权限
+        next.level = Math.max(next.level, 260);
+        next.copper = Math.max(next.copper, 50000000);
+        next.spiritRoot.awakened = true;
+        next.spiritRoot.spiritStones = Math.max(next.spiritRoot.spiritStones, 500000);
+        next.cultivationXp = Math.max(next.cultivationXp, 500000000000);
+        next.baseAttributes = {
+          strength: Math.max(next.baseAttributes.strength, 65000000),
+          constitution: Math.max(next.baseAttributes.constitution, 65000000),
+          agility: Math.max(next.baseAttributes.agility, 65000000),
+          boneRoot: Math.max(next.baseAttributes.boneRoot, 65000000),
+          comprehension: Math.max(next.baseAttributes.comprehension, 65000000),
+        };
+        // Elevate old gathering & crafting skills so Old-System Revitalization & Guiding Palaces work cleanly
+        for (const skId of ['mining', 'woodcutting', 'herbalism', 'hunting', 'fishing', 'cooking', 'forging', 'alchemy', 'pillRefining', 'artifactForging'] as SkillId[]) {
+          if (next.skills[skId]) {
+            next.skills[skId].level = Math.max(next.skills[skId].level, 75);
+          }
+        }
+        for (const fl of ['flag_v8_immortal_entered', 'flag_v9_sea_of_realms_coords']) {
+          if (!next.lore.plotFlags.includes(fl)) next.lore.plotFlags.push(fl);
+        }
+        enterImmortalDomain(next);
+        if (next.immortalDomain) {
+          next.immortalDomain.longevityRoadUnlocked = true;
+          next.immortalDomain.longevityRoadStage = 5;
+          next.immortalDomain.seaOfRealmsCoordsDiscovered = true;
+          next.immortalDomain.lawLevels.time = Math.max(next.immortalDomain.lawLevels.time, 3);
+          next.immortalDomain.lawLevels.space = Math.max(next.immortalDomain.lawLevels.space, 3);
+          next.immortalDomain.lawLevels.life_death = Math.max(next.immortalDomain.lawLevels.life_death, 3);
+          if (!next.immortalDomain.unlockedBurialImprints.includes('imprint_ten_thousand_earth')) {
+            next.immortalDomain.unlockedBurialImprints.push('imprint_ten_thousand_earth');
+          }
+        }
+        enterSeaOfRealms(next);
+        if (next.seaOfRealms) {
+          next.seaOfRealms.voyageMarks = Math.max(next.seaOfRealms.voyageMarks, 800);
+          next.seaOfRealms.maxErosionExperienced = Math.max(next.seaOfRealms.maxErosionExperienced, 45);
+          next.seaOfRealms.darkErosion = Math.max(next.seaOfRealms.darkErosion, 28);
+        }
+        // Grant Volume 9 core resources, craft supplies, and old-system ingredients
+        addItemToInventory(next, 'mat_v9_sunken_gold', 25);
+        addItemToInventory(next, 'mat_v9_time_shard', 25);
+        addItemToInventory(next, 'mat_v9_space_shard', 25);
+        addItemToInventory(next, 'mat_v9_dark_crystal', 25);
+        addItemToInventory(next, 'mat_v9_world_origin_shard', 25);
+        addItemToInventory(next, 'mat_v9_palace_remnant', 25);
+        addItemToInventory(next, 'mat_v9_voyager_relic', 25);
+        addItemToInventory(next, 'mat_v9_ancient_law_crystal', 25);
+        addItemToInventory(next, 'item_v9_boat_repair_kit', 8);
+        addItemToInventory(next, 'item_v9_palace_anchor_seal', 6);
+        addItemToInventory(next, 'food_v9_voyage_ration', 8);
+        addItemToInventory(next, 'food_v9_law_adapt_feast', 6);
+        addItemToInventory(next, 'pill_v9_dark_purify_pill', 8);
+        addItemToInventory(next, 'pill_v9_time_ward_pill', 6);
+        addItemToInventory(next, 'ore_xuan_iron', 20);
+        addItemToInventory(next, 'wood_ironwood', 20);
+        addItemToInventory(next, 'mat_spirit_carp', 12);
+        addItemToInventory(next, 'herb_immortal_medicine', 12);
+        syncAllWorldLore(next);
+        syncImmortalDomainProgress(next);
+        syncSeaOfRealmsProgress(next);
+        syncUnlockedMaps(next);
+        const derivedV9 = computeDerivedStats(next);
+        next.currentHp = derivedV9.maxHp;
+        next.currentQi = derivedV9.maxQi;
+        showToast('沙盒：第九卷《界海·万界沉浮》仙王境权限、筹备港、八大界海材料、古殿阵印与净心补给已全部就绪！');
       } else if (action === 'grant_test_resources') {
         next.copper += 500000;
         next.spiritRoot.spiritStones += 500;
@@ -1819,8 +1916,9 @@ export default function App() {
         syncExoticRealmProgress(next);
         syncBorderWarProgress(next);
         syncImmortalDomainProgress(next);
+        syncSeaOfRealmsProgress(next);
         syncUnlockedMaps(next);
-        showToast('沙盒：已完成古史、十凶传承、边荒战局、仙域葬土与地图状态同步。');
+        showToast('沙盒：已完成古史、十凶传承、边荒战局、仙域葬土、界海沉浮与地图状态同步。');
       }
       return next;
     });
@@ -1837,7 +1935,8 @@ export default function App() {
       item.id === 'nineHeavens' ||
       item.id === 'exoticRealm' ||
       item.id === 'borderWar' ||
-      item.id === 'immortalDomain'
+      item.id === 'immortalDomain' ||
+      item.id === 'seaOfRealms'
     ) {
       return pzModEnabled;
     }
@@ -2531,6 +2630,113 @@ export default function App() {
             onAdvanceLongevityRoad={() =>
               mutateGame((d) => {
                 const res = advanceLongevityRoadStage(d);
+                showToast(res.message);
+              })
+            }
+            onTravelMap={(mapId) => {
+              handleTravelMap(mapId);
+              setActiveTab('map');
+            }}
+            onOpenExplorationMap={(mapId) => {
+              setPreferredExplorationMapId(mapId);
+              setActiveTab('exploration');
+            }}
+          />
+        )}
+
+        {activeTab === 'seaOfRealms' && pzModEnabled && (
+          <SeaOfRealmsView
+            state={gameState}
+            onEnterSeaOfRealms={() =>
+              mutateGame((d) => {
+                const res = enterSeaOfRealms(d);
+                showToast(res.message);
+              })
+            }
+            onAdvanceChapter={() =>
+              mutateGame((d) => {
+                const res = advanceSeaChapter(d);
+                showToast(res.message);
+              })
+            }
+            onCraftOrUpgradeBoat={() =>
+              mutateGame((d) => {
+                const res = craftOrUpgradeVoyageBoat(d);
+                showToast(res.message);
+              })
+            }
+            onRepairBoat={(mode) =>
+              mutateGame((d) => {
+                const res = repairVoyageBoat(d, mode);
+                showToast(res.message);
+              })
+            }
+            onEmbarkVoyage={(targetRouteId: string, prep: SeaVoyagePrepOptions) =>
+              mutateGame((d) => {
+                const res = prepareAndEmbarkVoyage(d, targetRouteId, prep);
+                showToast(res.message);
+              })
+            }
+            onFastTravelRoute={(targetRouteId: string) =>
+              mutateGame((d) => {
+                const res = fastTravelStabilizedRoute(d, targetRouteId);
+                showToast(res.message);
+              })
+            }
+            onInteractFragment={(fragmentId: SeaFragmentId, action: string) =>
+              mutateGame((d) => {
+                const res = interactFragmentAnomaly(d, fragmentId, action);
+                showToast(res.message);
+              })
+            }
+            onPurifyDarkErosion={(method: DarkPurifyMethod) =>
+              mutateGame((d) => {
+                const res = purifyDarkErosion(d, method);
+                showToast(res.message);
+              })
+            }
+            onAdvanceDarkResearch={() =>
+              mutateGame((d) => {
+                const res = advanceDarkResearchStage(d);
+                showToast(res.message);
+              })
+            }
+            onRepairGuidingPalace={(palaceId: string) =>
+              mutateGame((d) => {
+                const res = repairGuidingPalace(d, palaceId);
+                showToast(res.message);
+              })
+            }
+            onRunSeaTrial={(trialId: string) =>
+              mutateGame((d) => {
+                const res = runSeaTrial(d, trialId);
+                showToast(res.message);
+              })
+            }
+            onObserveBoundary={(boundaryId) => {
+              const next = structuredClone(latestStateRef.current);
+              const res = observeSeaSovereignBoundary(next, boundaryId);
+              setGameState(next);
+              persistIfFormal(next);
+              showToast(res.message);
+              if (res.pressureEncounter) setAuraPressure(res.pressureEncounter);
+              soundEngine.playClick();
+            }}
+            onRunDamStorm={() =>
+              mutateGame((d) => {
+                const res = runDamStormOuterEvent(d);
+                showToast(res.message);
+              })
+            }
+            onAdvanceArchive={(archiveId: string) =>
+              mutateGame((d) => {
+                const res = advanceSeaArchive(d, archiveId);
+                showToast(res.message);
+              })
+            }
+            onBuyShopItem={(shopItemId: string) =>
+              mutateGame((d) => {
+                const res = purchaseSeaShopItem(d, shopItemId);
                 showToast(res.message);
               })
             }

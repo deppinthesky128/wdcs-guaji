@@ -10,6 +10,7 @@ import { VOLUME5_GATHERING_ACTIONS, VOLUME5_RECIPES } from './nineHeavensWorldDa
 import { VOLUME6_GATHERING_ACTIONS, VOLUME6_RECIPES } from './exoticRealmWorldData';
 import { VOLUME7_GATHERING_ACTIONS, VOLUME7_RECIPES } from './battlefieldData';
 import { VOLUME8_GATHERING_ACTIONS, VOLUME8_RECIPES } from './immortalDomainWorldData';
+import { VOLUME9_GATHERING_ACTIONS, VOLUME9_RECIPES } from './seaOfRealmsWorldData';
 
 export const SKILLS: Record<SkillId, SkillDefinition> = {
   // 战斗技能
@@ -622,6 +623,7 @@ export const GATHERING_ACTIONS: GatheringAction[] = [
   ...VOLUME6_GATHERING_ACTIONS,
   ...VOLUME7_GATHERING_ACTIONS,
   ...VOLUME8_GATHERING_ACTIONS,
+  ...VOLUME9_GATHERING_ACTIONS,
 ];
 
 export const CRAFTING_RECIPES: CraftingRecipe[] = [
@@ -1426,4 +1428,5 @@ export const CRAFTING_RECIPES: CraftingRecipe[] = [
   ...VOLUME6_RECIPES,
   ...VOLUME7_RECIPES,
   ...VOLUME8_RECIPES,
+  ...VOLUME9_RECIPES,
 ];

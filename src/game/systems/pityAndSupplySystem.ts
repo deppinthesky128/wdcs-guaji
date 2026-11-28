@@ -38,6 +38,14 @@ import {
   IMMORTAL_LAWS,
   LONGEVITY_ROAD_STAGES,
 } from '../data/immortalDomainSystemsData';
+import {
+  DARK_EROSION_RESEARCH_STAGES,
+  GUIDING_PALACES,
+  SEA_SHOP_ITEMS,
+  SEA_TRIALS,
+  SEA_VOYAGE_EVENTS,
+} from '../data/seaOfRealmsSystemsData';
+import { BOAT_UPGRADE_TIERS } from './seaVoyageSystem';
 import { DropEntry, GameState, ItemDefinition, MonsterDefinition } from '../types';
 import { getDisplayItem, getDisplayMap, getDisplayMonster, isModEnabled } from './modSystem';
 
@@ -283,6 +291,21 @@ export function auditMaterialSupplyChain(state: GameState): MaterialSupplyAuditE
         recordUsage(reqItem.itemId, `长生古路前段:${st.title}`);
       }
     }
+    for (const tier of BOAT_UPGRADE_TIERS) {
+      for (const reqItem of tier.requiredItems) {
+        recordUsage(reqItem.itemId, `界海渡舟升级:${tier.title}`);
+      }
+    }
+    for (const pal of GUIDING_PALACES) {
+      for (const reqItem of pal.requiredItems) {
+        recordUsage(reqItem.itemId, `接引古殿修复:${pal.name}`);
+      }
+    }
+    for (const res of DARK_EROSION_RESEARCH_STAGES) {
+      for (const reqItem of res.requiredItems) {
+        recordUsage(reqItem.itemId, `黑暗侵蚀防护研究:${res.title}`);
+      }
+    }
   }
 
   // Build real source index
@@ -418,6 +441,19 @@ export function auditMaterialSupplyChain(state: GameState): MaterialSupplyAuditE
       for (const it of tr.rewards.items) {
         addSource(it.itemId, `第八卷试炼:${tr.name}`);
       }
+    }
+    for (const sh of SEA_SHOP_ITEMS) {
+      if (sh.rewardItemId) {
+        addSource(sh.rewardItemId, `界海远航印记兑换:${sh.name}`);
+      }
+    }
+    for (const tr of SEA_TRIALS) {
+      for (const it of tr.rewards.items) {
+        addSource(it.itemId, `第九卷界海试炼:${tr.name}`);
+      }
+    }
+    for (const ev of SEA_VOYAGE_EVENTS) {
+      addSource(ev.rewardItemId, `界海航渡事件:${ev.title}`);
     }
   }
 
