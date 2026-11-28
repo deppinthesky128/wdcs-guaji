@@ -12,6 +12,7 @@ import {
   VOLUME2_MAP_CHAIN,
   VOLUME3_EIGHT_REGIONS_CHAIN,
   VOLUME4_ALL_MAP_CHAIN,
+  VOLUME5_ALL_MAP_CHAIN,
 } from '../game/data/explorationData';
 import {
   formatCountdownMmSs,
@@ -143,7 +144,8 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     VOLUME1_MAP_CHAIN.includes(selectedMap.id) ||
     VOLUME2_MAP_CHAIN.includes(selectedMap.id) ||
     VOLUME3_EIGHT_REGIONS_CHAIN.includes(selectedMap.id) ||
-    VOLUME4_ALL_MAP_CHAIN.includes(selectedMap.id);
+    VOLUME4_ALL_MAP_CHAIN.includes(selectedMap.id) ||
+    VOLUME5_ALL_MAP_CHAIN.includes(selectedMap.id);
   const v1Summary =
     pzModEnabled && isExplorationChainMap
       ? getMapExplorationStatus(state, selectedMap.id)
@@ -154,12 +156,17 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
   const upperRealmMaps = visibleMaps.filter(
     (m) => m.regionGroup === 'upper_provinces' || m.regionGroup === 'xiangu_ruins'
   );
+  const nineHeavensMaps = visibleMaps.filter(
+    (m) => m.regionGroup === 'nine_heavens_borderland' || m.regionGroup === 'original_imperial_city'
+  );
   const adventureMaps = visibleMaps.filter(
     (m) =>
       m.type === 'adventure' &&
       m.regionGroup !== 'eight_regions' &&
       m.regionGroup !== 'upper_provinces' &&
-      m.regionGroup !== 'xiangu_ruins'
+      m.regionGroup !== 'xiangu_ruins' &&
+      m.regionGroup !== 'nine_heavens_borderland' &&
+      m.regionGroup !== 'original_imperial_city'
   );
 
   return (
@@ -345,6 +352,61 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                       }`}
                     >
                       {m.isOriginalProvince ? '[原创] ' : ''}
+                      {m.regionTheme}
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Volume 5 Nine Heavens & Ten Earths · Borderland Imperial Pass Prelude Grouped Atlas (Mod Only) */}
+      {nineHeavensMaps.length > 0 && (
+        <div
+          data-testid="worldmap-nine-heavens-group"
+          className="p-4 bg-[#151921] border border-[#B84A39]/40 rounded-xs space-y-2.5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xs font-semibold text-[#F0A496] tracking-wider">
+              第五卷 · 九天十地与边荒帝关前奏（三千道州属十地 · 帝关与原始帝城严格分立）
+            </h2>
+            <span className="text-[11px] font-num text-[#8E8677]">
+              已解锁 {nineHeavensMaps.filter((m) => state.unlockedMaps.includes(m.id)).length} /{' '}
+              {nineHeavensMaps.length} 域
+            </span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+            {nineHeavensMaps.map((m) => {
+              const unlocked = state.unlockedMaps.includes(m.id);
+              const active = selectedMapId === m.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedMapId(m.id);
+                    setActiveNpcId(null);
+                    if (unlocked) onTravelMap(m.id);
+                  }}
+                  className={`px-3 py-2 text-xs rounded-xs border text-left transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-[#B84A39] text-[#F5EFE3] border-[#B84A39] font-semibold'
+                      : unlocked
+                        ? 'bg-[#1A1F29] text-[#E8E2D5] border-[#E8E2D5]/12 hover:border-[#B84A39]/60'
+                        : 'bg-[#12151B] text-[#6B655B] border-[#E8E2D5]/6'
+                  }`}
+                >
+                  <div className="truncate">
+                    {m.name} {!unlocked && '(未解锁)'}
+                  </div>
+                  {m.regionTheme && (
+                    <div
+                      className={`text-[10px] truncate mt-0.5 ${
+                        active ? 'text-[#F8D8D2]' : 'text-[#8E8677]'
+                      }`}
+                    >
                       {m.regionTheme}
                     </div>
                   )}

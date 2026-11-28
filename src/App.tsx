@@ -26,6 +26,7 @@ import { SkillsCraftingView } from './components/SkillsCraftingView';
 import { TalentsView } from './components/TalentsView';
 import { TitleScreen } from './components/TitleScreen';
 import { UpperRealmView } from './components/UpperRealmView';
+import { NineHeavensView } from './components/NineHeavensView';
 import { VirtualGodRealmView } from './components/VirtualGodRealmView';
 import { WorldMapView } from './components/WorldMapView';
 import { EXPLORATION_NODES, EXPLORATION_PUZZLES } from './game/data/explorationData';
@@ -160,9 +161,25 @@ import {
   visitAcademyZone,
 } from './game/systems/upperRealmSystem';
 import {
+  advanceOriginalImperialCityStage,
+  chooseRemnantStanceDialogue,
+  enterNineHeavens,
+  interactMengTianzhengGuidance,
+  interactShiHaoBorderland,
+  performRemnantClanAction,
+  probeVolume5ExoticKing,
+  purchaseImperialPassShopItem,
+  qualifyForImperialPass,
+  repairAncientFormation,
+  runBorderlandCampaign,
+  syncNineHeavensProgress,
+  visitImperialPassZone,
+} from './game/systems/nineHeavensSystem';
+import {
   AutoCombatStrategy,
   AutoSettings,
   BaseAttributes,
+  BorderlandTacticId,
   CombatStyleId,
   ElementType,
   EquipmentSlot,
@@ -171,6 +188,7 @@ import {
   ItemRarity,
   ModPackId,
   OfflineReport,
+  RemnantClanActionId,
   SkillId,
   SkillRuleEntry,
 } from './game/types';
@@ -181,6 +199,7 @@ type NavTab =
   | 'exploration'
   | 'virtualGodRealm'
   | 'upperRealm'
+  | 'nineHeavens'
   | 'combat'
   | 'cultivation'
   | 'talents'
@@ -202,6 +221,7 @@ const NAV_ITEMS: { id: NavTab; label: string; shortLabel: string }[] = [
   { id: 'exploration', label: '古迹探索', shortLabel: '探索' },
   { id: 'virtualGodRealm', label: '虚神界', shortLabel: '虚神' },
   { id: 'upperRealm', label: '三千道州', shortLabel: '道州' },
+  { id: 'nineHeavens', label: '九天帝关', shortLabel: '帝关' },
   { id: 'combat', label: '挂机战斗', shortLabel: '战斗' },
   { id: 'cultivation', label: '境界修炼', shortLabel: '修炼' },
   { id: 'talents', label: '天赋神通', shortLabel: '神通' },
@@ -869,7 +889,8 @@ export default function App() {
       (activeTab === 'chronicle' ||
         activeTab === 'exploration' ||
         activeTab === 'virtualGodRealm' ||
-        activeTab === 'upperRealm')
+        activeTab === 'upperRealm' ||
+        activeTab === 'nineHeavens')
     ) {
       setActiveTab('settings');
     }
@@ -1433,6 +1454,52 @@ export default function App() {
         next.currentHp = derivedReady.maxHp;
         next.currentQi = derivedReady.maxQi;
         showToast('沙盒：第四卷《三千道州·上界风云》道州星图、仙古遗地与天神书院考核已全部就绪！');
+      } else if (action === 'simulate_volume5_ready') {
+        if (!isModEnabled(next, 'perfect_zhetian')) {
+          toggleModPack(next, 'perfect_zhetian', true);
+        }
+        next.stage = 'immortal';
+        next.spiritRoot.awakened = true;
+        next.realmIndex = Math.max(next.realmIndex, 22);
+        next.copper = Math.max(next.copper, 50_000_000);
+        next.cultivationXp = Math.max(next.cultivationXp, 500_000_000);
+        next.baseAttributes = {
+          strength: Math.max(next.baseAttributes.strength, 1_800_000),
+          constitution: Math.max(next.baseAttributes.constitution, 1_800_000),
+          agility: Math.max(next.baseAttributes.agility, 1_500_000),
+          boneRoot: Math.max(next.baseAttributes.boneRoot, 1_500_000),
+          comprehension: Math.max(next.baseAttributes.comprehension, 1_200_000),
+        };
+        for (const f of [
+          'flag_v1_kunpeng_qualified',
+          'flag_v2_kunpeng_trial_cleared',
+          'flag_v2_ten_fiends_qualified',
+          'flag_r3_xuan_cleared',
+          'flag_v3_eight_regions_cleared',
+          'flag_v4_upper_realm_entered',
+          'flag_v4_xiangu_l1_cleared',
+          'flag_v4_xiangu_l2_cleared',
+          'flag_v4_xiangu_l3_cleared',
+          'flag_v4_xiangu_l4_cleared',
+        ]) {
+          if (!next.lore.plotFlags.includes(f)) next.lore.plotFlags.push(f);
+        }
+        enterUpperRealm(next);
+        enterNineHeavens(next);
+        addItemToInventory(next, 'mat_v5_battlefield_metal', 10);
+        addItemToInventory(next, 'mat_v5_broken_immortal_gold', 6);
+        addItemToInventory(next, 'mat_v5_ancient_beast_bone', 10);
+        addItemToInventory(next, 'mat_v5_war_supply', 10);
+        addItemToInventory(next, 'mat_v5_array_rune_stone', 12);
+        addItemToInventory(next, 'mat_v5_ancient_herb', 10);
+        addItemToInventory(next, 'item_v5_array_repair_kit', 2);
+        syncAllWorldLore(next);
+        syncNineHeavensProgress(next);
+        syncUnlockedMaps(next);
+        const derivedReady = computeDerivedStats(next);
+        next.currentHp = derivedReady.maxHp;
+        next.currentQi = derivedReady.maxQi;
+        showToast('沙盒：第五卷《九天十地·边荒帝关前奏》星图、遗民谷、古代阵线材料与渡劫战力已全部就绪！');
       } else if (action === 'grant_test_resources') {
         next.copper += 500000;
         next.spiritRoot.spiritStones += 500;
@@ -1446,6 +1513,7 @@ export default function App() {
       } else if (action === 'sync_all') {
         syncAllWorldLore(next);
         syncTenFiendsProgress(next);
+        syncNineHeavensProgress(next);
         syncUnlockedMaps(next);
         showToast('沙盒：已完成古史、十凶传承与地图状态同步。');
       }
@@ -1460,7 +1528,8 @@ export default function App() {
       item.id === 'chronicle' ||
       item.id === 'exploration' ||
       item.id === 'virtualGodRealm' ||
-      item.id === 'upperRealm'
+      item.id === 'upperRealm' ||
+      item.id === 'nineHeavens'
     ) {
       return pzModEnabled;
     }
@@ -1809,6 +1878,95 @@ export default function App() {
                 showToast(res.message);
               })
             }
+          />
+        )}
+
+        {activeTab === 'nineHeavens' && pzModEnabled && (
+          <NineHeavensView
+            state={gameState}
+            onEnterNineHeavens={() =>
+              mutateGame((d) => {
+                const res = enterNineHeavens(d);
+                showToast(res.message);
+              })
+            }
+            onTravelMap={(mapId) => {
+              handleTravelMap(mapId);
+              setActiveTab('map');
+            }}
+            onOpenExplorationMap={(mapId) => {
+              setPreferredExplorationMapId(mapId);
+              setActiveTab('exploration');
+            }}
+            onRemnantAction={(clanId: string, actionId: RemnantClanActionId) =>
+              mutateGame((d) => {
+                const res = performRemnantClanAction(d, clanId, actionId);
+                showToast(res.message);
+              })
+            }
+            onRemnantDialogue={(clanId: string, choiceId: string) =>
+              mutateGame((d) => {
+                const res = chooseRemnantStanceDialogue(d, clanId, choiceId);
+                showToast(res.message);
+              })
+            }
+            onRepairFormation={(formationId: string) =>
+              mutateGame((d) => {
+                const res = repairAncientFormation(d, formationId);
+                showToast(res.message);
+              })
+            }
+            onQualifyImperialPass={() =>
+              mutateGame((d) => {
+                const res = qualifyForImperialPass(d);
+                showToast(res.message);
+              })
+            }
+            onVisitCitadelZone={(zoneId: string) =>
+              mutateGame((d) => {
+                const res = visitImperialPassZone(d, zoneId);
+                showToast(res.message);
+              })
+            }
+            onBuyImperialShop={(shopItemId: string) =>
+              mutateGame((d) => {
+                const res = purchaseImperialPassShopItem(d, shopItemId);
+                showToast(res.message);
+              })
+            }
+            onRunCampaign={(campaignId: string, tactic: BorderlandTacticId) =>
+              mutateGame((d) => {
+                const res = runBorderlandCampaign(d, campaignId, tactic);
+                showToast(res.message);
+              })
+            }
+            onAdvanceOicStage={() =>
+              mutateGame((d) => {
+                const res = advanceOriginalImperialCityStage(d);
+                showToast(res.message);
+              })
+            }
+            onInteractMeng={() =>
+              mutateGame((d) => {
+                const res = interactMengTianzhengGuidance(d);
+                showToast(res.message);
+              })
+            }
+            onInteractShiHao={() =>
+              mutateGame((d) => {
+                const res = interactShiHaoBorderland(d);
+                showToast(res.message);
+              })
+            }
+            onProbeExoticKing={(king: 'anlan' | 'yutuo') => {
+              const next = structuredClone(latestStateRef.current);
+              const res = probeVolume5ExoticKing(next, king);
+              setGameState(next);
+              persistIfFormal(next);
+              showToast(res.message);
+              if (res.pressureEncounter) setAuraPressure(res.pressureEncounter);
+              soundEngine.playClick();
+            }}
           />
         )}
 

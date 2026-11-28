@@ -40,7 +40,60 @@ import {
   tickGame,
 } from './systems/engine';
 import { calculateAndApplyOfflineProgress, MAX_OFFLINE_SECONDS } from './systems/offlineSystem';
-import { createInitialGameState, exportSaveJson, parseSaveJson } from './systems/saveSystem';
+import {
+  createInitialGameState,
+  exportSaveJson,
+  importEncryptedSave,
+  isEncryptedSaveToken,
+  parseSaveJson,
+} from './systems/saveSystem';
+import { decryptSavePayload } from './systems/saveCrypto';
+import {
+  addSkillXp,
+  getGatheringSkillBonuses,
+  MAX_GATHERING_SKILL_LEVEL,
+} from './systems/skillSystem';
+import { EXTRA_CHAIN_TALENTS } from './data/talentChainsData';
+import {
+  ANCIENT_FRONTLINE_FORMATIONS,
+  BORDERLAND_WAR_CAMPAIGNS,
+  IMPERIAL_PASS_SHOP_ITEMS,
+  IMPERIAL_PASS_ZONES,
+  NINE_HEAVENS_ATLAS_BRANCHES,
+  ORIGINAL_IMPERIAL_CITY_STAGES,
+  SEVEN_KINGS_OLD_CITIES_ARCHIVE,
+  XIANGU_REMNANT_CLANS,
+} from './data/nineHeavensSystemsData';
+import {
+  VOLUME5_ALL_MAP_CHAIN,
+  VOLUME5_BORDERLAND_CHAIN,
+  VOLUME5_LEGEND_CHARACTERS,
+  VOLUME5_MAPS,
+  VOLUME5_MONSTERS,
+  VOLUME5_NPCS,
+  VOLUME5_ORIGINAL_IMPERIAL_CITY_MAP_ID,
+} from './data/nineHeavensWorldData';
+import {
+  advanceOriginalImperialCityStage,
+  checkNineHeavensEntry,
+  chooseRemnantStanceDialogue,
+  enterNineHeavens,
+  evaluateNineHeavensBonuses,
+  getNineHeavensAtlasSummary,
+  getRepairedFormationsDefenseBonus,
+  getVolume5CompletionChecklist,
+  grantImperialContribution,
+  interactMengTianzhengGuidance,
+  interactShiHaoBorderland,
+  isOriginalImperialCityDiscovered,
+  performRemnantClanAction,
+  probeVolume5ExoticKing,
+  purchaseImperialPassShopItem,
+  qualifyForImperialPass,
+  repairAncientFormation,
+  runBorderlandCampaign,
+  visitImperialPassZone,
+} from './systems/nineHeavensSystem';
 import {
   claimQuestReward,
   notifyQuestEvent,
@@ -81,6 +134,7 @@ import {
   getVisibleQuests,
   getVisibleTechniques,
   isModEnabled,
+  MOD_PACKS,
 } from './systems/modSystem';
 import { evaluatePowerGap } from './systems/powerTierSystem';
 import { getVisibleEras } from './systems/timelineUnlockSystem';
@@ -118,7 +172,16 @@ import {
   ENDGAME_MONSTERS,
   ENDGAME_TIER_BOSS_IDS,
 } from './data/endgameBossData';
-import { TAHUA_CHAIN_IDS, TALENT_LIST, TALENT_TIER_ORDER, TALENTS } from './data/talentsData';
+import {
+  BUMIE_CHAIN_IDS,
+  HUANGWU_SWORD_CHAIN_IDS,
+  LIUDAO_CHAIN_IDS,
+  TAHUA_CHAIN_IDS,
+  TALENT_LIST,
+  TALENT_TIER_ORDER,
+  TALENTS,
+  YUANSHI_CHAIN_IDS,
+} from './data/talentsData';
 import { TECHNIQUES } from './data/techniques';
 import {
   canUnlockTalent,
@@ -255,6 +318,16 @@ import {
 import { UpperFactionType } from './types';
 
 const fixedRng = () => 0.25;
+
+function exportPlainSaveForMigrationTest(state: ReturnType<typeof createInitialGameState>): any {
+  const token = exportSaveJson(state);
+  assert.equal(isEncryptedSaveToken(token), true, 'exportSaveJson must return encrypted WDCS1 token');
+  const dec = decryptSavePayload(token);
+  if (!dec.ok) {
+    assert.fail(`Encrypted WDCS1 token failed to decrypt: ${dec.reason}`);
+  }
+  return JSON.parse(dec.plainJson);
+}
 
 test('initial state boots in mortal stage with starter items and quests', () => {
   const state = createInitialGameState('林轩', 1000);
@@ -853,7 +926,7 @@ test('progressive era unlock gates Zhetian behind Chaotic Ancient, advances 5-st
   assert.ok(duanFinal?.stageContent.displayName.includes('渡劫天尊'));
 
   // Backward compatibility: legacy save without `lore` parses and initializes cleanly
-  const legacyRaw = JSON.parse(exportSaveJson(state));
+  const legacyRaw = exportPlainSaveForMigrationTest(state);
   delete legacyRaw.lore;
   const migrated = parseSaveJson(JSON.stringify(legacyRaw));
   assert.ok(migrated);
@@ -986,7 +1059,7 @@ test('legacy save migration auto-enables Mod Pack only for saves with prior lore
   // 1. Legacy save with lore progress -> auto-enables perfect_zhetian
   const withLore = createInitialGameState('旧日古史者', 1000);
   withLore.lore.discoveredClues.push('clue_novice_sword_scar');
-  const rawWithLore = JSON.parse(exportSaveJson(withLore));
+  const rawWithLore = exportPlainSaveForMigrationTest(withLore);
   delete rawWithLore.settings.enabledMods;
   const parsedWithLore = parseSaveJson(JSON.stringify(rawWithLore));
   assert.ok(parsedWithLore);
@@ -994,7 +1067,7 @@ test('legacy save migration auto-enables Mod Pack only for saves with prior lore
 
   // 2. Clean legacy save without lore progress -> defaults to pure vanilla (false)
   const cleanLegacy = createInitialGameState('旧日凡人', 1000);
-  const rawClean = JSON.parse(exportSaveJson(cleanLegacy));
+  const rawClean = exportPlainSaveForMigrationTest(cleanLegacy);
   delete rawClean.settings.enabledMods;
   const parsedClean = parseSaveJson(JSON.stringify(rawClean));
   assert.ok(parsedClean);
@@ -1953,7 +2026,7 @@ test('Stage 6 Offline Boundary, Long-Term Idle Simulator (5 Archetypes x 8h/24h/
   assert.equal(getVisibleMaps(state).some((m) => m.id === 'beihai_outer'), true);
 
   // 5. Legacy save without tenFiends / combatBuild parses cleanly without crashing
-  const rawSave = JSON.parse(exportSaveJson(state));
+  const rawSave = exportPlainSaveForMigrationTest(state);
   delete rawSave.tenFiends;
   delete rawSave.combatBuild;
   const migrated = parseSaveJson(JSON.stringify(rawSave));
@@ -2049,8 +2122,10 @@ test('Stage 7 Interactive Exploration: npc_gw_herb_elder hand-in, Historical Clu
 test('Stage 7 Talents (天赋神通) 414 Catalog Counts, Zero Realm-Only >SR, 柳神宝术 Stone Village Gate, 13-Step 他化自在 Evolution & Mod Hot-Toggle', () => {
   const state = createInitialGameState('荒天帝传人', 1000);
 
-  // 1. Exact target counts across all 9 tiers (Total = 414) + zero duplicate names
-  const expectedCounts: Record<string, number> = {
+  // 1. Exact target counts across core 9-tier catalog (414) + 4 new 11-tier Mod chains (44) = 458 total + zero duplicate names
+  const extraChainIdSet = new Set(Object.keys(EXTRA_CHAIN_TALENTS));
+  const coreTalents = TALENT_LIST.filter((t) => !extraChainIdSet.has(t.id));
+  const expectedCoreCounts: Record<string, number> = {
     R: 100,
     SR: 80,
     SSR: 60,
@@ -2062,14 +2137,16 @@ test('Stage 7 Talents (天赋神通) 414 Catalog Counts, Zero Realm-Only >SR, �
     UEX: 4,
   };
   for (const tier of TALENT_TIER_ORDER) {
-    const actual = TALENT_LIST.filter((t) => t.tier === tier).length;
+    const actualCore = coreTalents.filter((t) => t.tier === tier).length;
     assert.equal(
-      actual,
-      expectedCounts[tier],
-      `Tier ${tier} must have exactly ${expectedCounts[tier]} talents (got ${actual})`
+      actualCore,
+      expectedCoreCounts[tier],
+      `Core tier ${tier} must have exactly ${expectedCoreCounts[tier]} talents (got ${actualCore})`
     );
   }
-  assert.equal(TALENT_LIST.length, 414);
+  assert.equal(coreTalents.length, 414, 'Core 9-tier talent catalog must preserve exact 414 entries');
+  assert.equal(Object.keys(EXTRA_CHAIN_TALENTS).length, 44, '4 new 11-tier Mod chains must contribute 44 entries');
+  assert.equal(TALENT_LIST.length, 458);
   const uniqueNames = new Set(TALENT_LIST.map((t) => t.name));
   assert.equal(uniqueNames.size, TALENT_LIST.length, 'Every talent must have a distinct name');
 
@@ -2822,9 +2899,9 @@ test('Stage 7 Lower Realm Eight Regions (下界八域): full 8-region database, 
 });
 
 test('Stage 7 Integrity Audits: 414 Talents Audit, Kunpeng 1-4 Synergy + Stage 5 Seal, Full Supply/Graph Audit, Mod Hot-Toggle & Legacy Save', () => {
-  // 1. Talents Integrity Audit (414 talents, 0 cycles, 0 broken refs, 0 above-SR realm-only unlocks)
+  // 1. Talents Integrity Audit (414 core + 44 chain = 458 talents, 0 cycles, 0 broken refs, 0 above-SR realm-only unlocks)
   const talentAudit = auditTalentsIntegrity();
-  assert.equal(talentAudit.totalTalents, 414);
+  assert.equal(talentAudit.totalTalents, 458);
   assert.equal(talentAudit.ok, true, JSON.stringify(talentAudit));
   assert.equal(talentAudit.circularPrereqPaths.length, 0);
   assert.equal(talentAudit.brokenRefs.length, 0);
@@ -2877,7 +2954,7 @@ test('Stage 7 Integrity Audits: 414 Talents Audit, Kunpeng 1-4 Synergy + Stage 5
   assert.equal(getVisibleMaps(state).some((m) => m.id === 'region_huang'), true);
 
   // 5. Legacy Save Migration (without virtualGodRealm field) + Offline 24h boundary never completes VGR trials/exploration
-  const rawSave = JSON.parse(exportSaveJson(state));
+  const rawSave = exportPlainSaveForMigrationTest(state);
   delete rawSave.virtualGodRealm;
   const migrated = parseSaveJson(JSON.stringify(rawSave));
   assert.ok(migrated && migrated.virtualGodRealm);
@@ -3532,7 +3609,7 @@ test('Stage 8 Test 50: Mod Bucket Isolation (OFF/ON lossless), Legacy Save Migra
   assert.equal(getVisibleMaps(state).some((m) => m.id === 'upper_ascension_gate'), true);
 
   // 3. Legacy save without `upperRealm` field parses & migrates cleanly without crashing
-  const rawSave = JSON.parse(exportSaveJson(state));
+  const rawSave = exportPlainSaveForMigrationTest(state);
   delete rawSave.upperRealm;
   const migrated = parseSaveJson(JSON.stringify(rawSave));
   assert.ok(migrated && migrated.upperRealm);
@@ -3554,3 +3631,542 @@ test('Stage 8 Test 50: Mod Bucket Isolation (OFF/ON lossless), Legacy Save Migra
     assert.equal(rep.unreachableMaterialCount, 0);
   }
 });
+
+// =========================================================================
+// Stage 9 Automated Acceptance Tests (Tests 51–60):
+// Volume 5《九天十地·边荒帝关前奏》+ Gathering 999 + WDCS1 Crypto + Mod Spec
+// =========================================================================
+
+function prepareVolume5ReadyState(name = '九天行者') {
+  const state = createInitialGameState(name, 1000);
+  toggleModPack(state, 'perfect_zhetian', true);
+  state.stage = 'immortal';
+  state.spiritRoot.awakened = true;
+  state.realmIndex = 22; // 渡劫期·初期
+  state.copper = 80_000_000;
+  state.cultivationXp = 800_000_000;
+  state.baseAttributes = {
+    strength: 3_500_000,
+    constitution: 3_500_000,
+    agility: 3_000_000,
+    boneRoot: 3_000_000,
+    comprehension: 2_500_000,
+  };
+  state.lore.plotFlags.push(
+    'flag_v1_kunpeng_qualified',
+    'flag_v2_kunpeng_trial_cleared',
+    'flag_v2_ten_fiends_qualified',
+    'flag_r3_xuan_cleared',
+    'flag_v3_eight_regions_cleared',
+    'flag_v4_upper_realm_entered',
+    'flag_v4_xiangu_l1_cleared',
+    'flag_v4_xiangu_l2_cleared',
+    'flag_v4_xiangu_l3_cleared',
+    'flag_v4_xiangu_l4_cleared'
+  );
+  state.tenFiends!.qualified = true;
+  state.tenFiends!.entries.kunpeng.stage = 4;
+  enterUpperRealm(state);
+  syncAllWorldLore(state);
+  const stats = computeDerivedStats(state);
+  state.currentHp = stats.maxHp;
+  state.currentQi = stats.maxQi;
+  return state;
+}
+
+test('Stage 9 Test 51: Gathering Lv.999 Cap, WDCS1 Save Encryption Tamper Rejection, 4 New 11-Tier Mod Talent Chains & Manifest Compliance', () => {
+  // 1. Gathering skills reach Lv.999 with progressive bonuses, non-gathering stays at Lv.99
+  assert.equal(MAX_GATHERING_SKILL_LEVEL, 999);
+  const miningRes = addSkillXp({ level: 1, xp: 0 }, 1e15, 'mining');
+  assert.equal(miningRes.next.level, 999, 'Gathering skill must level up cleanly to Lv.999');
+  const swordRes = addSkillXp({ level: 1, xp: 0 }, 1e15, 'swordsmanship');
+  assert.equal(swordRes.next.level, 99, 'Combat skill must stay capped at Lv.99');
+  const b99 = getGatheringSkillBonuses(99);
+  const b999 = getGatheringSkillBonuses(999);
+  assert.ok(b999.yieldBonusPct > b99.yieldBonusPct && b999.yieldBonusPct >= 1.9);
+  assert.ok(b999.speedBonusPct > b99.speedBonusPct);
+  assert.ok(b999.rareDropBonusPct > b99.rareDropBonusPct);
+
+  // 2. Encrypted WDCS1 Save Export/Import & Tamper Rejection
+  const st = createInitialGameState('密文守护者', 1000);
+  st.copper = 123456;
+  const token = exportSaveJson(st);
+  assert.equal(isEncryptedSaveToken(token), true);
+  assert.equal(token.includes('123456'), false, 'Numeric values must not appear in plaintext');
+  const impOk = importEncryptedSave(token);
+  assert.equal(impOk.ok, true);
+  if (impOk.ok) {
+    assert.equal(impOk.state.copper, 123456);
+  }
+  // Tamper 1 character -> must reject!
+  const mid = Math.floor(token.length / 2);
+  const flipped = token[mid] === 'A' ? 'B' : 'A';
+  const tampered = token.slice(0, mid) + flipped + token.slice(mid + 1);
+  assert.equal(importEncryptedSave(tampered).ok, false, 'Tampered WDCS1 save must be rejected');
+  assert.equal(importEncryptedSave(JSON.stringify(st)).ok, false, 'Plaintext JSON import must be rejected');
+
+  // 3. 4 New 11-Tier Talent Chains (all Mod-scoped, 11 steps each)
+  assert.equal(YUANSHI_CHAIN_IDS.length, 11);
+  assert.equal(BUMIE_CHAIN_IDS.length, 11);
+  assert.equal(HUANGWU_SWORD_CHAIN_IDS.length, 11);
+  assert.equal(LIUDAO_CHAIN_IDS.length, 11);
+  for (const id of [
+    ...YUANSHI_CHAIN_IDS,
+    ...BUMIE_CHAIN_IDS,
+    ...HUANGWU_SWORD_CHAIN_IDS,
+    ...LIUDAO_CHAIN_IDS,
+  ]) {
+    assert.equal(TALENTS[id]?.modId, 'perfect_zhetian', `Chain talent ${id} must belong to Mod`);
+  }
+
+  // 4. Architecture Spec Manifest compliance (ID preserved, manifest metadata complete)
+  const manifest = MOD_PACKS.perfect_zhetian;
+  assert.equal(manifest.id, 'perfect_zhetian', 'Existing Mod ID must never be changed');
+  assert.equal(manifest.version, '5.0.0');
+  assert.ok(manifest.minBaseGameVersion.length > 0);
+  assert.ok(manifest.saveSchemaVersion >= 3);
+  assert.ok(manifest.entryModule.length > 0);
+  assert.ok(Array.isArray(manifest.dependencies));
+  assert.equal(typeof manifest.loadOrder, 'number');
+});
+
+test('Stage 9 Test 52: Nine Heavens & Ten Earths Map Hierarchy, Three Thousand Provinces Migration & Imperial Pass vs Original Imperial City Independence', () => {
+  const state = prepareVolume5ReadyState('星图校对者');
+  // Preserve all Volume 4 Three Thousand Provinces map IDs intact before & after entering Vol 5
+  const vol4Before = [...VOLUME4_ALL_MAP_CHAIN];
+  const enterRes = enterNineHeavens(state, 2000);
+  assert.equal(enterRes.ok, true, enterRes.message);
+
+  // 1. Macro world hierarchy has 7 branches; Three Thousand Dao Provinces is part of Nine Heavens & Ten Earths
+  assert.equal(NINE_HEAVENS_ATLAS_BRANCHES.length, 7);
+  const atlas = getNineHeavensAtlasSummary(state);
+  const ttpBranch = atlas.find((b) => b.id === 'three_thousand_provinces');
+  assert.ok(ttpBranch, 'Three Thousand Provinces must be nested inside Nine Heavens & Ten Earths');
+  for (const mId of vol4Before) {
+    assert.ok(ttpBranch!.linkedMapIds.includes(mId), `Vol 4 map ${mId} must stay linked without migration breakage`);
+  }
+
+  // 2. Unopened Nine Heavens / Ten Earths branches display as mist coordinates (not prematurely opened)
+  const nhMist = atlas.find((b) => b.id === 'nine_heavens_mist');
+  const teMist = atlas.find((b) => b.id === 'ten_earths_mist');
+  assert.equal(nhMist?.status, 'mist');
+  assert.equal(teMist?.status, 'mist');
+  assert.ok((nhMist?.mistCoordinates?.length ?? 0) >= 3);
+
+  // 3. Strict distinction: Imperial Pass, Original Imperial City, Seven Kings Old Cities, Borderland Battlefield
+  assert.notEqual('v5_imperial_pass_citadel', VOLUME5_ORIGINAL_IMPERIAL_CITY_MAP_ID);
+  assert.notEqual('v5_imperial_pass_citadel', 'v5_ancient_battlefield');
+  assert.equal(
+    VOLUME5_MAPS['v5_imperial_pass_citadel'].subAreas?.some((s) => s.name.includes('原始帝城')),
+    false,
+    'Original Imperial City must NOT be a sub-area of Imperial Pass'
+  );
+  assert.ok(SEVEN_KINGS_OLD_CITIES_ARCHIVE.length >= 1);
+  // Original Imperial City stays hidden initially!
+  assert.equal(isOriginalImperialCityDiscovered(state), false);
+  assert.equal(
+    getVisibleMaps(state).some((m) => m.id === VOLUME5_ORIGINAL_IMPERIAL_CITY_MAP_ID),
+    false,
+    'Original Imperial City map must remain hidden in initial map menus'
+  );
+});
+
+test('Stage 9 Test 53: Xiangu Remnant Clans Non-Softlock Stance Dialogue & 4-Stage Progressive Sin-Blood Truth Reveal', () => {
+  const state = prepareVolume5ReadyState('古史求真者');
+  enterNineHeavens(state, 2000);
+
+  // Initially only Stage 1 rumor (never reveals full truth on entry!)
+  assert.equal(state.nineHeavens!.sinBloodTruthStage, 1);
+  assert.equal(XIANGU_REMNANT_CLANS.length, 4);
+  for (const clan of XIANGU_REMNANT_CLANS) {
+    assert.equal(clan.isOriginalExtension, true);
+    assert.ok(clan.name.includes('[游戏原创扩展]'));
+  }
+
+  // Hostile clan initially rejects deep heritage
+  assert.equal(state.nineHeavens!.remnantClans['clan_sinblood_flame'].attitude, 'hostile');
+  const prematureHeritage = performRemnantClanAction(state, 'clan_sinblood_flame', 'restore_heritage');
+  assert.equal(prematureHeritage.ok, false, 'Hostile clan must refuse heritage before trust is earned');
+
+  // Wrong/skeptical dialogue choice lowers trust slightly but NEVER locks mainline!
+  const wrongChoice = chooseRemnantStanceDialogue(state, 'clan_sinblood_flame', 'sf_prejudice');
+  assert.equal(wrongChoice.ok, true);
+  assert.equal(state.nineHeavens!.remnantClans['clan_sinblood_flame'].trust, 0);
+
+  // Recover trust via sincerity dialogue + actions -> reaches friendly & reconciles
+  assert.equal(chooseRemnantStanceDialogue(state, 'clan_sinblood_flame', 'sf_honor').ok, true);
+  assert.equal(state.nineHeavens!.remnantClans['clan_sinblood_flame'].reconciledAfterMistake, true);
+  assert.equal(performRemnantClanAction(state, 'clan_sinblood_flame', 'locate_settlement').ok, true);
+  assert.equal(performRemnantClanAction(state, 'clan_sinblood_flame', 'investigate_buried_history').ok, true);
+  assert.equal(performRemnantClanAction(state, 'clan_sinblood_flame', 'recover_genealogy').ok, true);
+  assert.equal(performRemnantClanAction(state, 'clan_sinblood_flame', 'repair_altar').ok, true);
+  assert.equal(performRemnantClanAction(state, 'clan_sinblood_flame', 'decipher_stele').ok, true);
+  assert.equal(performRemnantClanAction(state, 'clan_sinblood_flame', 'restore_heritage').ok, true);
+
+  // Advance second & third clans to step Sin-Blood truth cleanly through Stages 2 -> 3 -> 4
+  assert.equal(performRemnantClanAction(state, 'clan_bronze_scribe', 'decipher_stele').ok, true);
+  assert.ok(state.nineHeavens!.sinBloodTruthStage >= 2, 'Should reach Sin-Blood Stage 2 after steles');
+  assert.equal(performRemnantClanAction(state, 'clan_bronze_scribe', 'recover_genealogy').ok, true);
+  assert.ok(state.nineHeavens!.sinBloodTruthStage >= 3, 'Should reach Sin-Blood Stage 3 after genealogies');
+  assert.equal(performRemnantClanAction(state, 'clan_stone_warden', 'recover_genealogy').ok, true);
+  assert.equal(performRemnantClanAction(state, 'clan_stone_warden', 'repair_altar').ok, true);
+  assert.equal(state.nineHeavens!.sinBloodTruthStage, 4, 'Should unlock full Sin-Blood Stage 4 truth');
+  assert.ok(state.lore.plotFlags.includes('flag_v5_seven_kings_truth_known'));
+});
+
+test('Stage 9 Test 54: Ancient Frontline Formations Repair, Imperial Pass 8 Zones / 7 NPCs, Contribution Anti-Exploit & Shop Boundary', () => {
+  const state = prepareVolume5ReadyState('阵法统领');
+  enterNineHeavens(state, 2000);
+
+  // Supply Volume 5 materials and repair all 5 Ancient Frontline formations (without needing Lv.99 skills!)
+  addItemToInventory(state, 'mat_v5_array_rune_stone', 20);
+  addItemToInventory(state, 'mat_v5_battlefield_metal', 10);
+  addItemToInventory(state, 'mat_v5_ancient_herb', 10);
+  addItemToInventory(state, 'mat_v5_broken_immortal_gold', 10);
+  addItemToInventory(state, 'mat_v5_ancient_beast_bone', 10);
+  addItemToInventory(state, 'mat_v5_war_supply', 10);
+  addItemToInventory(state, 'item_v5_array_repair_kit', 2);
+
+  assert.equal(ANCIENT_FRONTLINE_FORMATIONS.length, 5);
+  for (const form of ANCIENT_FRONTLINE_FORMATIONS) {
+    const r = repairAncientFormation(state, form.id, 3000);
+    assert.equal(r.ok, true, r.message);
+  }
+  assert.ok(getRepairedFormationsDefenseBonus(state) >= 0.4, 'Repaired formations must grant defense bonus');
+
+  // Qualify for Imperial Pass Citadel
+  const qual = qualifyForImperialPass(state);
+  assert.equal(qual.ok, true, qual.message);
+  assert.equal(state.nineHeavens!.imperialPassQualified, true);
+  assert.ok(state.unlockedMaps.includes('v5_imperial_pass_citadel'));
+
+  // Verify 7 functional NPCs on Imperial Pass Citadel & 8 Citadel Zones
+  const dgNpcs = Object.values(VOLUME5_NPCS).filter((n) => n.mapId === 'v5_imperial_pass_citadel');
+  assert.equal(dgNpcs.length, 7, 'Imperial Pass Citadel must host all 7 functional NPCs');
+  assert.equal(IMPERIAL_PASS_ZONES.length, 8, 'Imperial Pass Citadel must define all 8 zones');
+  for (const z of IMPERIAL_PASS_ZONES) {
+    assert.equal(visitImperialPassZone(state, z.id, 4000).ok, true);
+  }
+  assert.equal(state.nineHeavens!.imperialPassExplorationPct, 100);
+  assert.equal(
+    state.nineHeavens!.originalImperialCityExplorationPct,
+    0,
+    'Exploring Imperial Pass must NOT affect Original Imperial City exploration progress'
+  );
+
+  // Anti-exploit check: rapid repeatable contribution decays progressively
+  const g1 = grantImperialContribution(state, 100, 'repeatable', 5000);
+  for (let i = 0; i < 12; i++) {
+    grantImperialContribution(state, 100, 'repeatable', 5000 + i * 100);
+  }
+  const gLate = grantImperialContribution(state, 100, 'repeatable', 7000);
+  assert.ok(gLate < g1, `Rapid repeatable contribution must decay (first=${g1}, late=${gLate})`);
+
+  // Imperial Pass shop boundary: ZERO Emperor-tier items, normal purchase works cleanly
+  for (const sh of IMPERIAL_PASS_SHOP_ITEMS) {
+    assert.equal(sh.isEmperorTier, false, `Shop item ${sh.id} must NOT be Emperor-tier`);
+  }
+  const buyTech = purchaseImperialPassShopItem(state, 'dg_shop_spear_fragment');
+  assert.equal(buyTech.ok, true, buyTech.message);
+  assert.ok(state.techniques['tech_v5_borderland_spear_art']);
+});
+
+test('Stage 9 Test 55: 8 Solo Borderland Defense Campaigns, Safe Failure Recovery & 5 Combat Styles Compatibility', () => {
+  // 1. Failure safety test with intentionally underpowered Realm 20 entrant (~2.55M vs 38M campaign)
+  const weakState = prepareVolume5ReadyState('试探新兵');
+  weakState.realmIndex = 20;
+  weakState.baseAttributes = { strength: 50, constitution: 50, agility: 50, boneRoot: 50, comprehension: 50 };
+  enterNineHeavens(weakState, 1000);
+  weakState.lore.plotFlags.push('flag_v5_imperial_pass_permit');
+  qualifyForImperialPass(weakState);
+  const failRes = runBorderlandCampaign(weakState, 'camp_scout_pursuit', 'assault', 2000);
+  assert.equal(failRes.ok, true);
+  assert.equal(failRes.won, false, 'Underpowered character should retreat cleanly');
+  assert.ok(failRes.failureSafetyNote && failRes.failureSafetyNote.length > 0);
+  assert.ok(weakState.currentHp > 0, 'Retreat must restore safe HP');
+  assert.equal(weakState.nineHeavens!.imperialPassQualified, true, 'Failure must never revoke progress/softlock');
+
+  // 2. All 8 campaign types are strictly prelude skirmishes (zero Anlan/Yutuo) and clearable across all 5 styles
+  assert.equal(BORDERLAND_WAR_CAMPAIGNS.length, 8);
+  const strongState = prepareVolume5ReadyState('边荒战神');
+  enterNineHeavens(strongState, 1000);
+  strongState.lore.plotFlags.push('flag_v5_imperial_pass_permit');
+  qualifyForImperialPass(strongState);
+
+  const styles = ['sword', 'blade', 'body', 'agility', 'five_elements'] as const;
+  for (let i = 0; i < BORDERLAND_WAR_CAMPAIGNS.length; i++) {
+    const camp = BORDERLAND_WAR_CAMPAIGNS[i];
+    assert.equal(camp.isPreludeSkirmishOnly, true);
+    assert.equal(camp.enemySquadName.includes('安澜') || camp.enemySquadName.includes('俞陀'), false);
+    const style = styles[i % styles.length];
+    setActiveCombatStyle(strongState, style);
+    const res = runBorderlandCampaign(strongState, camp.id, camp.favoredTactic, 3000 + i * 1000);
+    assert.equal(res.ok, true, res.message);
+    assert.equal(res.won, true, `Style ${style} must be able to clear campaign ${camp.id}`);
+    assert.ok(res.contributionGained > 0);
+  }
+
+  // Also test all 5 Combat Styles directly against the final campaign to prove universal viability
+  for (const style of styles) {
+    setActiveCombatStyle(strongState, style);
+    const res = runBorderlandCampaign(strongState, 'camp_wall_patrol', 'maneuver', 20000);
+    assert.equal(res.won, true, `Combat style ${style} must clear Borderland Defense Campaign`);
+  }
+});
+
+test('Stage 9 Test 56: Original Imperial City 6-Stage Hidden Discovery Chain, Multi-Stage Puzzle & Volume 6 Gateway', () => {
+  const state = prepareVolume5ReadyState('旧城寻路人');
+  enterNineHeavens(state, 1000);
+  assert.equal(ORIGINAL_IMPERIAL_CITY_STAGES.length, 6);
+  assert.equal(isOriginalImperialCityDiscovered(state), false);
+
+  // Cannot skip directly to Stage 1 before visiting Imperial Pass ancient steles
+  assert.equal(advanceOriginalImperialCityStage(state).ok, false);
+
+  // Stage 1: Imperial Pass ancient stele record
+  state.lore.plotFlags.push('flag_v5_imperial_pass_permit');
+  qualifyForImperialPass(state);
+  visitImperialPassZone(state, 'dg_ancient_steles', 2000);
+  const s1 = advanceOriginalImperialCityStage(state);
+  assert.equal(s1.ok, true, s1.message);
+  assert.equal(s1.stage, 1);
+
+  // Stage 2: Remnant genealogies & Sin-Blood Stage >= 3
+  state.nineHeavens!.sinBloodTruthStage = 3;
+  const s2 = advanceOriginalImperialCityStage(state);
+  assert.equal(s2.ok, true, s2.message);
+  assert.equal(s2.stage, 2);
+
+  // Stage 3: Ancient battlefield weapons & runes puzzle
+  const abPuz = submitPuzzleAttempt(state, 'puz_v5_ab_history_stitch', ['ab_seven_halberd', 'ab_oic_stone']);
+  assert.equal(abPuz.solved, true, abPuz.message);
+  const s3 = advanceOriginalImperialCityStage(state);
+  assert.equal(s3.ok, true, s3.message);
+  assert.equal(s3.stage, 3);
+
+  // Stage 4: Broken desert map via campaign or ruin survey
+  const campRes = runBorderlandCampaign(state, 'camp_ruin_survey', 'formation', 3000);
+  assert.equal(campRes.won, true);
+  const s4 = advanceOriginalImperialCityStage(state);
+  assert.equal(s4.ok, true, s4.message);
+  assert.equal(s4.stage, 4);
+  assert.equal(isOriginalImperialCityDiscovered(state), false, 'Map stays hidden until Stage 5 multi-stage puzzle');
+
+  // Stage 5: Solve 3-stage formation puzzle -> unlocks standalone Original Imperial City Ruins map!
+  assert.equal(submitPuzzleAttempt(state, 'puz_v5_oic_route_multistage', ['oic_sep_west']).stageAdvanced, true);
+  assert.equal(
+    submitPuzzleAttempt(state, 'puz_v5_oic_route_multistage', ['seq_remnant', 'seq_kings', 'seq_oic']).stageAdvanced,
+    true
+  );
+  assert.equal(
+    submitPuzzleAttempt(state, 'puz_v5_oic_route_multistage', ['key_stele', 'key_map']).solved,
+    true
+  );
+  const s5 = advanceOriginalImperialCityStage(state);
+  assert.equal(s5.ok, true, s5.message);
+  assert.equal(s5.stage, 5);
+  assert.equal(s5.unlockedMapId, VOLUME5_ORIGINAL_IMPERIAL_CITY_MAP_ID);
+  assert.equal(isOriginalImperialCityDiscovered(state), true);
+  assert.equal(
+    getVisibleMaps(state).some((m) => m.id === VOLUME5_ORIGINAL_IMPERIAL_CITY_MAP_ID),
+    true,
+    'Standalone Original Imperial City map must become visible at Stage 5'
+  );
+
+  // Stage 6: Read Seven Kings stele inside Original Imperial City -> unlocks Volume 6 gateway
+  state.lore.plotFlags.push('flag_v5_oic_core_stele_read');
+  const s6 = advanceOriginalImperialCityStage(state);
+  assert.equal(s6.ok, true, s6.message);
+  assert.equal(s6.stage, 6);
+  assert.equal(state.nineHeavens!.originalImperialCityExplorationPct, 100);
+  assert.equal(state.nineHeavens!.volume6GatewayUnlocked, true);
+  assert.ok(state.lore.plotFlags.includes('flag_v6_exotic_realm_unlocked'));
+
+  const checklist = getVolume5CompletionChecklist(state);
+  assert.ok(checklist.completedCount >= 8, `Checklist should track Volume 5 completion (${checklist.completedCount}/10)`);
+});
+
+test('Stage 9 Test 57: Anlan & Yutuo Anti-Early-Unlock Lock, Meng Tianzheng Non-Spoiler Timeline, Shi Hao Canon Protection & Original Character Tags', () => {
+  const state = prepareVolume5ReadyState('历史守卫者');
+  enterNineHeavens(state, 1000);
+  state.lore.plotFlags.push('flag_v5_imperial_pass_permit');
+  qualifyForImperialPass(state);
+
+  // 1. ZERO Volume 5 monsters may be Anlan or Yutuo
+  for (const mob of Object.values(VOLUME5_MONSTERS)) {
+    assert.equal(mob.name.includes('安澜') || mob.name.includes('俞陀'), false, `V5 monster ${mob.id} must NOT be Anlan/Yutuo`);
+  }
+
+  // 2. Probing Anlan or Yutuo in Volume 5 ALWAYS triggers non-combat aura pressure & stays locked until Vol 6
+  const pAnlan = probeVolume5ExoticKing(state, 'anlan');
+  assert.equal(pAnlan.ok, true);
+  assert.equal(pAnlan.challengeable, false);
+  assert.equal(pAnlan.lockedUntilVolume6, true);
+  assert.ok(pAnlan.pressureEncounter && pAnlan.pressureEncounter.lines.length >= 3);
+
+  const pYutuo = probeVolume5ExoticKing(state, 'yutuo');
+  assert.equal(pYutuo.ok, true);
+  assert.equal(pYutuo.challengeable, false);
+  assert.equal(pYutuo.lockedUntilVolume6, true);
+  assert.ok(state.lore.plotFlags.includes('flag_v5_exotic_history_clue'));
+
+  // 3. Meng Tianzheng timeline guidance (3 steps, no final fate / ultimate form spoiler)
+  for (let i = 1; i <= 3; i++) {
+    const r = interactMengTianzhengGuidance(state);
+    assert.equal(r.ok, true, r.message);
+    assert.equal(r.stage, i);
+    assert.equal(r.message.includes('战死') || r.message.includes('堕落'), false);
+  }
+
+  // 4. Shi Hao cooperative interactions (never replaces canon story)
+  for (let i = 1; i <= 3; i++) {
+    const r = interactShiHaoBorderland(state);
+    assert.equal(r.ok, true, r.message);
+    assert.equal(r.stage, i);
+    assert.equal(r.replacesCanonStory, false);
+  }
+
+  // 5. All Volume 5 original Legend Characters explicitly marked [游戏原创扩展]
+  assert.equal(VOLUME5_LEGEND_CHARACTERS.length, 3);
+  for (const ch of VOLUME5_LEGEND_CHARACTERS) {
+    assert.ok(ch.trueName.includes('[游戏原创扩展]'), `Original character ${ch.id} must be labeled [游戏原创扩展]`);
+  }
+});
+
+test('Stage 9 Test 58: 414+44 Talents Strictly Passive Permanent Bonuses (Zero Combat Skill Bar) & Kunpeng Stage 5 Seal', () => {
+  const state = prepareVolume5ReadyState('神通守护者');
+  // 1. Verify NO talent ID exists in combat active techniques or skillOrder
+  const combatTechIds = new Set(Object.keys(TECHNIQUES));
+  for (const t of TALENT_LIST) {
+    assert.equal(combatTechIds.has(t.id), false, `Talent ${t.id} must NEVER enter active combat techniques`);
+    assert.equal('activeSkill' in t, false, `Talent ${t.id} must NOT have an activeSkill or cooldown`);
+  }
+  const skillOrderIds = new Set(state.combatBuild.strategy.skillOrder.map((s) => s.techniqueId));
+  for (const t of TALENT_LIST) {
+    assert.equal(skillOrderIds.has(t.id), false, `Talent ${t.id} must NEVER appear in auto-combat skillOrder`);
+  }
+
+  // Unlock a passive talent -> permanently boosts stats without equipping in combat bar
+  const beforeAtk = computeDerivedStats(state).atk;
+  state.exploration.completedNodes.push('node_v1_prologue_relic');
+  const unl = unlockTalent(state, 'tal_mod_hand_of_heaven');
+  assert.equal(unl.ok, true, unl.message);
+  assert.ok(computeDerivedStats(state).atk > beforeAtk, 'Passive talent must boost derived ATK directly');
+
+  // 2. Kunpeng Stage 5 stays strictly sealed even at Realm 29 + Volume 5 completion
+  state.realmIndex = 29;
+  state.tenFiends.entries.kunpeng.stage = 4;
+  assert.equal(checkKunpengNextStage(state).canAdvance, false, 'Kunpeng Stage 5 must remain strictly sealed in Volume 5');
+});
+
+test('Stage 9 Test 59: Volume 5 Balance & Integrity Audits — 0 Power Cliffs, 0 Unreachable Materials, 0 Graph Cycles', () => {
+  const state = prepareVolume5ReadyState('全卷审计官');
+  enterNineHeavens(state, 1000);
+
+  // 1. Power curve audit across all maps including Volume 5 (0 cliffs, all 21 V5 monsters OK)
+  const powerAudit = auditCombatPowerCurve(state);
+  const cliffs = powerAudit.filter((p) => p.status === 'cliff');
+  assert.equal(cliffs.length, 0, `Found combat power cliffs: ${cliffs.map((c) => c.monsterId).join(', ')}`);
+  const v5Mobs = powerAudit.filter((p) => p.mapId.startsWith('v5_'));
+  assert.equal(v5Mobs.length, 21, 'All 21 Volume 5 monsters must be audited');
+  for (const entry of v5Mobs) {
+    assert.equal(entry.status, 'ok', `V5 monster ${entry.monsterId} power ratio=${entry.ratioToMapBaseline} should be ok`);
+  }
+
+  // 2. Material supply-chain audit (0 unreachable materials, all 6 V5 materials have >=2 sources!)
+  const supplyAudit = auditMaterialSupplyChain(state);
+  const unreachable = supplyAudit.filter((s) => s.status === 'unreachable_error');
+  assert.equal(unreachable.length, 0, `Unreachable materials: ${unreachable.map((u) => u.itemId).join(', ')}`);
+  for (const v5Mat of [
+    'mat_v5_battlefield_metal',
+    'mat_v5_broken_immortal_gold',
+    'mat_v5_ancient_beast_bone',
+    'mat_v5_war_supply',
+    'mat_v5_array_rune_stone',
+    'mat_v5_ancient_herb',
+  ]) {
+    const entry = supplyAudit.find((s) => s.itemId === v5Mat);
+    assert.ok(entry && entry.hasAlternativeChannel, `V5 material ${v5Mat} must have >=2 acquisition channels`);
+  }
+
+  // 3. Exploration & recipe graph audit (0 cycles, 0 unreachable main nodes, 0 missing puzzle refs)
+  const graphAudit = auditExplorationGraph(state);
+  assert.equal(graphAudit.hasCycles, false);
+  assert.equal((graphAudit.recipeCycles ?? []).length, 0);
+  assert.equal(graphAudit.unreachableMainNodes.length, 0);
+  assert.equal(graphAudit.missingPuzzleRefs.length, 0);
+});
+
+test('Stage 9 Test 60: Mod OFF Equipment/State Isolation, Mod ON Lossless Restore, Legacy Save Migration & 24h/72h Offline Safety on Volume 5', () => {
+  const state = prepareVolume5ReadyState('双界兼容测试者');
+  enterNineHeavens(state, 1000);
+  state.lore.plotFlags.push('flag_v5_imperial_pass_permit');
+  qualifyForImperialPass(state);
+  visitImperialPassZone(state, 'dg_ancient_steles', 2000);
+  runBorderlandCampaign(state, 'camp_wall_patrol', 'maneuver', 3000);
+  state.currentMapId = 'v5_imperial_pass_citadel';
+
+  // Equip a Mod-exclusive Volume 5 weapon -> boosts ATK when Mod ON
+  addItemToInventory(state, 'eq_v5_repaired_ancient_halberd', 1, { rarityOverride: 'immortal' });
+  const halberdInv = state.inventory.find((it) => it.itemId === 'eq_v5_repaired_ancient_halberd');
+  assert.ok(halberdInv);
+  equipInventoryItem(state, halberdInv!.uid);
+  const statsWithModOn = computeDerivedStats(state);
+  const contribBefore = state.nineHeavens!.imperialContribution;
+  assert.ok(contribBefore > 0);
+
+  // 1. Mod OFF -> evacuates V5 map, hides all V5 maps, zeroes V5 bonuses, EXCLUDES Mod gear from stats WITHOUT deleting gear!
+  toggleModPack(state, 'perfect_zhetian', false);
+  assert.equal(state.currentMapId, 'novice_village', 'Mod OFF must evacuate V5 map to safe base map');
+  assert.equal(
+    getVisibleMaps(state).some((m) => VOLUME5_ALL_MAP_CHAIN.includes(m.id)),
+    false,
+    'Mod OFF must hide all Volume 5 maps'
+  );
+  assert.equal(evaluateNineHeavensBonuses(state).atkPct, 0);
+  assert.equal(
+    state.equipment.weapon?.itemId,
+    'eq_v5_repaired_ancient_halberd',
+    'Architecture Spec Rule V: Mod OFF must NEVER delete equipped Mod gear'
+  );
+  const statsWithModOff = computeDerivedStats(state);
+  assert.ok(
+    statsWithModOff.atk < statsWithModOn.atk,
+    'Architecture Spec Rule V: Equipped Mod gear stats must be excluded while Mod is OFF'
+  );
+
+  // 2. Mod ON -> restores EVERY Volume 5 field & equipped Mod gear stats 100% losslessly!
+  toggleModPack(state, 'perfect_zhetian', true);
+  assert.equal(state.nineHeavens!.imperialPassQualified, true);
+  assert.equal(state.nineHeavens!.imperialContribution, contribBefore);
+  assert.equal(state.nineHeavens!.visitedCitadelZones.includes('dg_ancient_steles'), true);
+  assert.equal(state.nineHeavens!.campaignRecords['camp_wall_patrol']?.clears, 1);
+  assert.equal(computeDerivedStats(state).atk, statsWithModOn.atk, 'Mod gear & V5 stats must restore 100%');
+
+  // 3. Legacy save without `nineHeavens` field migrates cleanly without resetting any data
+  const legacyRaw = exportPlainSaveForMigrationTest(state);
+  delete legacyRaw.nineHeavens;
+  const migrated = parseSaveJson(JSON.stringify(legacyRaw));
+  assert.ok(migrated && migrated.nineHeavens);
+  assert.equal(Object.keys(migrated.nineHeavens.remnantClans).length, 4);
+  assert.equal(migrated.copper, state.copper);
+  assert.equal(migrated.realmIndex, state.realmIndex);
+
+  // 4. 24h Offline & 72h 5-Archetype Idle Safety (never skips V5 exploration/puzzles/campaigns/OIC)
+  const oicStageBefore = state.nineHeavens!.originalImperialCityStage;
+  const nodesBefore = state.exploration!.completedNodes.length;
+  startCultivatingActivity(state);
+  const off24 = calculateAndApplyOfflineProgress(state, 86400, fixedRng);
+  assert.ok(off24);
+  assert.equal(state.exploration!.completedNodes.length, nodesBefore);
+  assert.equal(state.nineHeavens!.originalImperialCityStage, oicStageBefore);
+
+  const reports72 = runAllArchetypeSimulations(state, 'multi_72h');
+  assert.equal(reports72.length, 5);
+  for (const rep of reports72) {
+    assert.equal(rep.numericHealthy, true);
+    assert.equal(rep.offlineSkippedExploration, false);
+    assert.equal(rep.unreachableMaterialCount, 0);
+  }
+});
+

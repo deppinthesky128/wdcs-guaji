@@ -5,6 +5,7 @@ import { STANDARD_6SLOT_ITEMS } from './standardGearData';
 import { VIRTUAL_GOD_ITEMS } from './virtualGodRealmData';
 import { VOLUME3_EIGHT_REGIONS_ITEMS } from './eightRegionsData';
 import { VOLUME4_ITEMS } from './upperRealmWorldData';
+import { VOLUME5_ITEMS } from './nineHeavensWorldData';
 
 export const RARITY_META: Record<
   ItemRarity,
@@ -1503,6 +1504,7 @@ export const ITEMS: Record<string, ItemDefinition> = {
   ...VIRTUAL_GOD_ITEMS,
   ...VOLUME3_EIGHT_REGIONS_ITEMS,
   ...VOLUME4_ITEMS,
+  ...VOLUME5_ITEMS,
   ...VOLUME2_ITEMS,
   ...ENDGAME_ITEMS,
 };

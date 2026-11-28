@@ -554,9 +554,20 @@ export interface MapDefinition {
   specialResources: string[];
   isEndgameBossMap?: boolean;
   bossRealmTierLabel?: string;
-  regionGroup?: 'volume1' | 'volume2' | 'eight_regions' | 'upper_provinces' | 'xiangu_ruins';
+  regionGroup?:
+    | 'volume1'
+    | 'volume2'
+    | 'eight_regions'
+    | 'upper_provinces'
+    | 'xiangu_ruins'
+    | 'nine_heavens_borderland'
+    | 'original_imperial_city';
   regionOrder?: number;
   regionTheme?: string;
+  /** Macro world hierarchy path (e.g. ['九天十地', '边荒区域', '帝关']) */
+  worldHierarchyPath?: string[];
+  /** Hidden maps (like Original Imperial City Ruins) remain invisible until discovered */
+  hiddenUntilDiscovered?: boolean;
   /** Optional explicit tag for original game provinces/extensions to distinguish from canon locations */
   isOriginalProvince?: boolean;
   /** Major Upper Realm faction IDs influencing this map */
@@ -1671,6 +1682,255 @@ export interface UpperRealmState {
   lastActionNote?: string;
 }
 
+// =========================================================================
+// Stage 9 (Volume 5): Nine Heavens & Ten Earths · Borderland Imperial Pass Prelude
+// (九天十地·边荒帝关前奏 — 全部归属于 perfect_zhetian 独立 Mod)
+// =========================================================================
+
+export type NineHeavensAtlasBranchId =
+  | 'three_thousand_provinces'
+  | 'nine_heavens_mist'
+  | 'ten_earths_mist'
+  | 'xiangu_remnants'
+  | 'borderland'
+  | 'imperial_pass'
+  | 'original_imperial_city';
+
+export interface NineHeavensAtlasBranchDef {
+  id: NineHeavensAtlasBranchId;
+  order: number;
+  name: string;
+  subtitle: string;
+  status: 'open' | 'mist' | 'hidden_until_discovered';
+  description: string;
+  historicalNote: string;
+  linkedMapIds: string[];
+  mistCoordinates?: { id: string; name: string; statusLabel: string; loreNote: string }[];
+  modId: ModPackId;
+}
+
+export type RemnantClanAttitude = 'hostile' | 'wary' | 'neutral' | 'friendly' | 'trusted';
+
+export type RemnantClanActionId =
+  | 'locate_settlement'
+  | 'investigate_buried_history'
+  | 'recover_genealogy'
+  | 'repair_altar'
+  | 'decipher_stele'
+  | 'restore_heritage';
+
+export interface XianguRemnantClanDef {
+  id: string;
+  name: string;
+  isOriginalExtension: boolean;
+  initialAttitude: RemnantClanAttitude;
+  initialTrust: number; // 0..100
+  settlementName: string;
+  settlementMapId: string;
+  ruinSiteName: string;
+  genealogyTitle: string;
+  historicalMemory: string;
+  exclusiveTechniqueHint: string;
+  bloodlineHeritage: string;
+  specialRelations: string[];
+  description: string;
+  stanceDialoguePrompt: string;
+  stanceChoices: {
+    id: string;
+    label: string;
+    detail: string;
+    trustDelta: number;
+    replyLine: string;
+    nonSoftlockNote: string;
+  }[];
+  sinBloodClueContribution: number; // which Sin-Blood stage this clan helps unlock (1..4)
+  modId: ModPackId;
+}
+
+export interface XianguRemnantClanProgress {
+  clanId: string;
+  trust: number; // 0..100
+  attitude: RemnantClanAttitude;
+  completedActions: RemnantClanActionId[];
+  genealogyRecovered: boolean;
+  altarRepaired: boolean;
+  steleDeciphered: boolean;
+  heritageRestored: boolean;
+  dialogueChoicesHistory: string[];
+  reconciledAfterMistake?: boolean;
+}
+
+export interface AncientFrontlineFormationDef {
+  id: string;
+  name: string;
+  category: 'defense' | 'seal' | 'teleport' | 'warning' | 'boundary';
+  categoryLabel: string;
+  mapId: string;
+  description: string;
+  requiredItems: { itemId: string; count: number }[];
+  /** Soft skill reference: lowers material cost when reached, never hard-locks mainline at Lv.99 */
+  recommendedSkillId: SkillId;
+  recommendedSkillLevel: number;
+  requiredClueHint: string;
+  requiredPlotFlags?: string[];
+  rewardContribution: number;
+  rewardCultivationXp: number;
+  defenseBonusPct: number; // boosts Solo Borderland Defense Campaigns
+  rewardPlotFlag: string;
+  modId: ModPackId;
+}
+
+export interface ImperialPassZoneDef {
+  id: string;
+  order: number;
+  name: string;
+  subtitle: string;
+  roleLabel: string;
+  description: string;
+  npcIds: string[];
+  rewardContribution: number;
+  rewardCultivationXp: number;
+  grantsPlotFlag?: string;
+  /** Strategic observation zone can sense distant Exotic Kings (never challengeable!) */
+  sensesExoticKings?: boolean;
+  modId: ModPackId;
+}
+
+export interface ImperialPassShopItem {
+  id: string;
+  name: string;
+  category: 'supply' | 'material' | 'technique_fragment' | 'investigation' | 'forging_material' | 'title';
+  costContribution: number;
+  maxPurchases?: number;
+  description: string;
+  rewardItemId?: string;
+  rewardCount?: number;
+  rewardTechniqueId?: string;
+  rewardTitle?: string;
+  rewardPlotFlag?: string;
+  /** Guard flag proving shop never sells Emperor-tier/top inheritances */
+  isEmperorTier: false;
+  modId: ModPackId;
+}
+
+export type BorderlandCampaignType =
+  | 'wall_patrol'
+  | 'outer_recon'
+  | 'skirmish_clear'
+  | 'supply_escort'
+  | 'array_repair'
+  | 'wounded_rescue'
+  | 'ruin_survey'
+  | 'scout_pursuit';
+
+export type BorderlandTacticId = 'assault' | 'fortify' | 'maneuver' | 'formation';
+
+export interface BorderlandCampaignDef {
+  id: string;
+  type: BorderlandCampaignType;
+  typeLabel: string;
+  name: string;
+  description: string;
+  objectiveSummary: string;
+  alliedSquadName: string;
+  enemySquadName: string;
+  /** Guaranteed strictly prelude/skirmish enemies — NEVER Anlan/Yutuo */
+  isPreludeSkirmishOnly: true;
+  recommendedRealmIndex: number;
+  recommendedPower: number;
+  maxRounds: number;
+  waves: number;
+  favoredStyles: CombatStyleId[];
+  favoredTactic: BorderlandTacticId;
+  rewards: {
+    contribution: number;
+    garrisonSupply: number;
+    npcEvaluation: number;
+    cultivationXp: number;
+    items: { itemId: string; count: number }[];
+    plotFlag?: string;
+    unlockClueId?: string;
+  };
+  modId: ModPackId;
+}
+
+export interface BorderlandCampaignRecord {
+  campaignId: string;
+  attempts: number;
+  clears: number;
+  failures: number;
+  bestRoundsUsed: number;
+  bestStyleId: CombatStyleId;
+  lastRunAt: number;
+  lastOutcome: 'victory' | 'retreat';
+}
+
+export interface OriginalImperialCityStageDef {
+  stage: 1 | 2 | 3 | 4 | 5 | 6;
+  id: string;
+  title: string;
+  sourceLabel: string;
+  summary: string;
+  narrativeText: string;
+  requiredPlotFlags?: string[];
+  requiredPuzzles?: string[];
+  requiredSinBloodStage?: number;
+  grantsPlotFlag: string;
+  modId: ModPackId;
+}
+
+export interface NineHeavensState {
+  enteredAt: number | null;
+  /** Formal Imperial Pass qualification unlocked via Borderland prelude */
+  imperialPassQualified: boolean;
+  /** 0..4 progressive Sin-Blood & Seven Borderland Kings history stage */
+  sinBloodTruthStage: 0 | 1 | 2 | 3 | 4;
+  /** Xiangu Remnant Clans state */
+  remnantClans: Record<string, XianguRemnantClanProgress>;
+  /** Repaired Ancient Frontline formations */
+  repairedFormations: string[];
+  /** Visited Imperial Pass Citadel zones */
+  visitedCitadelZones: string[];
+  /** Imperial Pass Contribution currency & anti-exploit tracking */
+  imperialContribution: number;
+  totalContributionEarned: number;
+  garrisonSupplyReserve: number;
+  npcEvaluationScore: number;
+  /** Tracks rapid repeatable cycle count for diminishing-return anti-exploit guard */
+  contributionCycleCounter: number;
+  lastContributionResetAt: number;
+  purchasedShopCounts: Record<string, number>;
+  /** Solo Borderland Defense Campaign records */
+  campaignRecords: Record<string, BorderlandCampaignRecord>;
+  lastCampaignReport?: {
+    campaignId: string;
+    campaignName: string;
+    won: boolean;
+    tacticUsed: BorderlandTacticId;
+    styleUsed: CombatStyleId;
+    roundsUsed: number;
+    contributionGained: number;
+    narrative: string;
+    failureSafetyNote?: string;
+    timestamp: number;
+  };
+  /** 0..6 Hidden Original Imperial City discovery progress (map stays hidden until stage >= 5) */
+  originalImperialCityStage: 0 | 1 | 2 | 3 | 4 | 5 | 6;
+  /** Independent exploration percentage (0..100) for Original Imperial City Ruins (separate from Imperial Pass!) */
+  originalImperialCityExplorationPct: number;
+  /** Independent exploration percentage (0..100) for Imperial Pass Citadel */
+  imperialPassExplorationPct: number;
+  /** Meng Tianzheng mentorship & Body-as-Seed guidance steps completed (0..3, no spoiler of final fate) */
+  mengTianzhengGuidanceStage: number;
+  /** Shi Hao cooperative interactions completed (0..3, never replaces canon storyline) */
+  shiHaoInteractionStage: number;
+  /** Distant Exotic King (Anlan/Yutuo) aura-pressure vision records observed (strictly non-combat) */
+  observedExoticKingVisions: string[];
+  /** Volume 6《异域·不朽王族》gateway unlocked upon Volume 5 completion */
+  volume6GatewayUnlocked: boolean;
+  lastActionNote?: string;
+}
+
 export interface ModInstallRecord {
   enabled: boolean;
   version: string;
@@ -1690,6 +1950,7 @@ export interface ModPackSaveBucket {
   tenFiends?: TenFiendsState;
   virtualGodRealm?: VirtualGodRealmState;
   upperRealm?: UpperRealmState;
+  nineHeavens?: NineHeavensState;
   modQuests: Record<string, QuestStateEntry>;
   pityCounters: Record<string, number>;
   modTalents?: Record<string, TalentProgress>;
@@ -1766,6 +2027,7 @@ export interface GameState {
   tenFiends: TenFiendsState;
   virtualGodRealm?: VirtualGodRealmState;
   upperRealm?: UpperRealmState;
+  nineHeavens?: NineHeavensState;
   combatBuild: CombatBuildState;
   talents: TalentsState;
   beyondDaoBonuses: BeyondDaoBonuses;

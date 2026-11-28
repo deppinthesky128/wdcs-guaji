@@ -13,6 +13,11 @@ import {
   UPPER_FACTION_COMMISSIONS,
   UPPER_FACTION_SHOP_ITEMS,
 } from '../data/upperRealmSystemsData';
+import {
+  ANCIENT_FRONTLINE_FORMATIONS,
+  BORDERLAND_WAR_CAMPAIGNS,
+  IMPERIAL_PASS_SHOP_ITEMS,
+} from '../data/nineHeavensSystemsData';
 import { DropEntry, GameState, ItemDefinition, MonsterDefinition } from '../types';
 import { getDisplayItem, getDisplayMap, getDisplayMonster, isModEnabled } from './modSystem';
 
@@ -225,6 +230,11 @@ export function auditMaterialSupplyChain(state: GameState): MaterialSupplyAuditE
         }
       }
     }
+    for (const form of ANCIENT_FRONTLINE_FORMATIONS) {
+      for (const reqItem of form.requiredItems) {
+        recordUsage(reqItem.itemId, `古代阵线修复:${form.name}`);
+      }
+    }
   }
 
   // Build real source index
@@ -311,6 +321,16 @@ export function auditMaterialSupplyChain(state: GameState): MaterialSupplyAuditE
     for (const ev of GENIUS_COMPETITION_EVENTS) {
       for (const it of ev.rewards.items ?? []) {
         addSource(it.itemId, `三千州天才竞争:${ev.name}`);
+      }
+    }
+    for (const sh of IMPERIAL_PASS_SHOP_ITEMS) {
+      if (sh.rewardItemId) {
+        addSource(sh.rewardItemId, `帝关贡献兑换:${sh.name}`);
+      }
+    }
+    for (const camp of BORDERLAND_WAR_CAMPAIGNS) {
+      for (const it of camp.rewards.items) {
+        addSource(it.itemId, `边荒防御战役:${camp.name}`);
       }
     }
   }

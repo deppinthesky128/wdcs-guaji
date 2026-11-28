@@ -35,6 +35,7 @@ import { cloneTenFiendsState, syncTenFiendsProgress } from './tenFiendsSystem';
 import { syncUnlockedEras } from './timelineUnlockSystem';
 import { cloneVirtualGodRealmState, syncVirtualGodZones } from './virtualGodRealmSystem';
 import { cloneUpperRealmState, syncUpperRealmProgress } from './upperRealmSystem';
+import { cloneNineHeavensState, syncNineHeavensProgress } from './nineHeavensSystem';
 
 export function createInitialWorldLoreState(): WorldLoreState {
   return {
@@ -79,7 +80,7 @@ export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPa
   const bucket: ModPackSaveBucket = {
     modId,
     modVersion: MOD_PACKS[modId].version,
-    schemaVersion: 2,
+    schemaVersion: 3,
     savedAt: Date.now(),
     updatedAt: Date.now(),
     lore: JSON.parse(JSON.stringify(state.lore ?? createInitialWorldLoreState())),
@@ -87,6 +88,7 @@ export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPa
     tenFiends: cloneTenFiendsState(state.tenFiends),
     virtualGodRealm: cloneVirtualGodRealmState(state.virtualGodRealm),
     upperRealm: cloneUpperRealmState(state.upperRealm),
+    nineHeavens: cloneNineHeavensState(state.nineHeavens),
     modQuests,
     pityCounters: { ...(state.pityCounters ?? {}) },
     modTalents,
@@ -112,6 +114,7 @@ export function syncAllWorldLore(state: GameState): void {
   syncTenFiendsProgress(state);
   syncVirtualGodZones(state);
   syncUpperRealmProgress(state);
+  syncNineHeavensProgress(state);
   syncUnlockedMaps(state);
   syncQuestProgress(state);
   snapshotModSaveBucket(state, 'perfect_zhetian');
@@ -232,6 +235,9 @@ export function toggleModPack(
     }
     if (bucket.upperRealm) {
       state.upperRealm = cloneUpperRealmState(bucket.upperRealm);
+    }
+    if (bucket.nineHeavens) {
+      state.nineHeavens = cloneNineHeavensState(bucket.nineHeavens);
     }
     state.pityCounters = { ...(state.pityCounters ?? {}), ...(bucket.pityCounters ?? {}) };
     for (const [qid, qp] of Object.entries(bucket.modQuests ?? {})) {

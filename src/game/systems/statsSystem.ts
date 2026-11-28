@@ -4,10 +4,11 @@ import { ELEMENTS, getRealmByIndex } from '../data/realms';
 import { PETS, SECTS, TECHNIQUES } from '../data/techniques';
 import { BaseAttributes, CombatStyleId, DerivedStats, ElementType, GameState } from '../types';
 import { getSpiritRootCultivationBonus, getSpiritRootElementBonus } from './elementSystem';
-import { isTechniqueActive } from './modSystem';
+import { isModEnabled, isTechniqueActive } from './modSystem';
 import { getTalentStatBonuses } from './talentsSystem';
 import { getKunpengActiveBonuses, isBeihaiWaterMap } from './tenFiendsSystem';
 import { evaluateActiveUpperSynergies } from './upperRealmSystem';
+import { evaluateNineHeavensBonuses } from './nineHeavensSystem';
 
 export const MIN_SINGLE_BASE_ATTRIBUTE = 1;
 export const MAX_SINGLE_BASE_ATTRIBUTE = 100_000_000;
@@ -139,10 +140,12 @@ export function computeDerivedStats(state: GameState): DerivedStats {
   };
 
   // 1. Equipment base stats (scaled by rarity + enhance) & random affixes
+  //    Architecture Spec Rule V: When Mod is OFF, exclude Mod-exclusive equipment from active stats without deleting it.
   for (const eq of Object.values(state.equipment)) {
     if (!eq) continue;
     const def = ITEMS[eq.itemId];
     if (!def?.baseStats) continue;
+    if (def.modId && !isModEnabled(state, def.modId)) continue;
 
     const rarityMult = RARITY_META[eq.rarity]?.statMult ?? 1;
     const enhMult = 1 + (eq.enhanceLevel ?? 0) * 0.1;
@@ -376,6 +379,12 @@ export function computeDerivedStats(state: GameState): DerivedStats {
   if (upperSyn.elementDmgPct > 0) styleElementDmgPct += upperSyn.elementDmgPct;
   if (upperSyn.attackSpeed > 0) bonusAttackSpeed += upperSyn.attackSpeed;
   if (upperSyn.cultivationPct > 0) cultivationMult *= 1 + upperSyn.cultivationPct;
+
+  // 10c. Stage 9: Volume 5 Nine Heavens & Borderland Frontline Bonuses (Mod-only)
+  const nhBonus = evaluateNineHeavensBonuses(state);
+  if (nhBonus.atkPct > 0) atk = Math.round(atk * (1 + nhBonus.atkPct));
+  if (nhBonus.defPct > 0) def = Math.round(def * (1 + nhBonus.defPct));
+  if (nhBonus.maxHpPct > 0) maxHp = Math.round(maxHp * (1 + nhBonus.maxHpPct));
 
   if (styleElementDmgPct > 0) {
     for (const el of ELEMENTS) {

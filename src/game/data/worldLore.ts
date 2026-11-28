@@ -6,6 +6,7 @@ import {
 } from '../types';
 import { VOLUME3_EIGHT_REGIONS_CLUES } from './eightRegionsData';
 import { VOLUME4_CLUES, VOLUME4_LEGEND_CHARACTERS } from './upperRealmWorldData';
+import { VOLUME5_CLUES, VOLUME5_LEGEND_CHARACTERS } from './nineHeavensWorldData';
 
 export const WORLD_ERAS: WorldEraDefinition[] = [
   {
@@ -328,6 +329,7 @@ export const HISTORICAL_CLUES: HistoricalClueDefinition[] = [
   },
   ...VOLUME3_EIGHT_REGIONS_CLUES,
   ...VOLUME4_CLUES,
+  ...VOLUME5_CLUES,
 ];
 
 export const HISTORICAL_CLUE_MAP: Record<string, HistoricalClueDefinition> = Object.fromEntries(
@@ -1454,6 +1456,7 @@ export const LEGEND_CHARACTERS: LegendCharacterDefinition[] = [
     ],
   },
   ...VOLUME4_LEGEND_CHARACTERS,
+  ...VOLUME5_LEGEND_CHARACTERS,
 ];
 
 export const LEGEND_CHARACTER_MAP: Record<string, LegendCharacterDefinition> = Object.fromEntries(

@@ -21,10 +21,16 @@ export interface ModPackDefinition {
   id: ModPackId;
   name: string;
   version: string;
+  minBaseGameVersion: string;
+  saveSchemaVersion: number;
+  entryModule: string;
+  dependencies: string[];
+  loadOrder: number;
   author: string;
   badge: string;
   summary: string;
   highlights: string[];
+  changelog: string;
   compatibilityNote: string;
 }
 
@@ -32,19 +38,27 @@ export const MOD_PACKS: Record<ModPackId, ModPackDefinition> = {
   perfect_zhetian: {
     id: 'perfect_zhetian',
     name: '《完美世界 × 遮天》纪元古史扩展包',
-    version: '4.0.0',
+    version: '5.0.0',
+    minBaseGameVersion: '2.0.0',
+    saveSchemaVersion: 3,
+    entryModule: 'perfect-world-zhetian',
+    dependencies: [],
+    loadOrder: 100,
     author: '官方联动扩展 Mod',
-    badge: '四卷史诗联动',
+    badge: '五卷史诗联动',
     summary:
-      '为《武道长生录》注入独立双纪元世界观：第一卷《石村与大荒》、第二卷《北海鲲鹏巢》、第三卷《虚神界·八域风云》及第四卷《三千道州·上界风云》（天神书院、八大势力、仙古四层遗地与五大流派高阶协同）。',
+      '为《武道长生录》注入独立双纪元世界观：第一卷《石村与大荒》、第二卷《北海鲲鹏巢》、第三卷《虚神界·八域风云》、第四卷《三千道州·上界风云》与第五卷《九天十地·边荒帝关前奏》（仙古遗民、罪血古史、边荒古代阵线、帝关核心据点、单人边荒防御战役与原始帝城六阶段隐藏线）。',
     highlights: [
-      '第四卷【三千道州·上界风云】：13 张正式地图（接引古殿、7 大道州、天神书院外山、仙古四层遗地）+ 8 大迷雾道州扩展架构',
-      '【天神书院】多维入院考核、10 大书院区域、5 位自由切换流派导师、藏经阁与试炼榜单',
-      '【道统势力与天才竞争】：8 大道统势力声望外交（绝不锁死主线）+ 7 类三千州天骄赛事 + 五大流派高阶协同',
-      '支持独立 Mod 存档分桶与无损热切换：关闭时不删任何 Mod 道具与进度，重开即刻完整恢复',
+      '第五卷【九天十地·边荒帝关前奏】：校正九天十地宏观星图层级（三千道州归属十地，帝关/原始帝城/七王旧城/古战场严格分立）',
+      '【仙古遗民与罪血古史】：4 支遗民部族、族谱祭坛碑文修复、防卡关立场对话与 4 阶段渐进罪血真相揭示',
+      '【帝关据点与单人防御战役】：8 大帝关区域、7 位职能 NPC、防刷机制贡献体系、5 大古代阵线修复与 8 类单人边荒防御战役',
+      '【原始帝城六阶段隐藏线】：初始隐藏，经古碑/族谱/古战场/残图/多阶星轨阵纹解谜后独立开启原始帝城外围遗迹，开启第六卷前奏',
+      '【独立 Mod 存档分桶与无损热切换】：关闭时排除 Mod 装备/神通/地图/加成而不删任何数据，重开 100% 完整恢复',
     ],
+    changelog:
+      'v5.0.0：新增第五卷《九天十地·边荒帝关前奏》、完整 Manifest 规范与 Mod 专属装备离线隔离规则，保留 1–4 卷全部存档与 ID 零破坏兼容。',
     compatibilityNote:
-      '支持随时热切换，基础存档与 Mod 存档完全分离存储；关闭后自动回退纯净原版并清理正在进行的 Mod 活动计时器，再次启用即可 100% 恢复原有四卷全部进度。',
+      '支持随时热切换，基础存档与 Mod 存档完全分离存储；关闭后自动回退纯净原版并排除 Mod 专属装备与加成，再次启用即可 100% 恢复原有五卷全部进度。',
   },
 };
 
@@ -296,10 +310,21 @@ const PERFECT_ZHETIAN_REALM_OVERRIDES: Record<
   },
 };
 
+function isHiddenMapRevealed(state: GameState, m: MapDefinition): boolean {
+  if (!m.hiddenUntilDiscovered) return true;
+  if (state.unlockedMaps.includes(m.id)) return true;
+  const reqFlags = m.unlockCondition.requiredPlotFlags ?? [];
+  if (reqFlags.length > 0 && reqFlags.every((f) => state.lore?.plotFlags?.includes(f))) {
+    return true;
+  }
+  return false;
+}
+
 export function isMapVisibleInCurrentMode(state: GameState, mapId: string): boolean {
   const m = MAPS[mapId];
   if (!m) return false;
-  return !m.modId || isModEnabled(state, m.modId);
+  if (m.modId && !isModEnabled(state, m.modId)) return false;
+  return isHiddenMapRevealed(state, m);
 }
 
 export function isItemVisibleInCurrentMode(state: GameState, itemId: string): boolean {
@@ -310,7 +335,7 @@ export function isItemVisibleInCurrentMode(state: GameState, itemId: string): bo
 
 export function getVisibleMaps(state: GameState): MapDefinition[] {
   return Object.values(MAPS)
-    .filter((m) => !m.modId || isModEnabled(state, m.modId))
+    .filter((m) => (!m.modId || isModEnabled(state, m.modId)) && isHiddenMapRevealed(state, m))
     .map((m) => getDisplayMap(state, m.id));
 }
 

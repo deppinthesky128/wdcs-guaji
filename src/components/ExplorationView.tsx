@@ -7,7 +7,11 @@ import {
   VOLUME3_EIGHT_REGIONS_CHAIN,
   VOLUME4_PROVINCE_CHAIN,
   VOLUME4_XIANGU_RUINS_CHAIN,
+  VOLUME5_ALL_MAP_CHAIN,
+  VOLUME5_BORDERLAND_CHAIN,
+  VOLUME5_ORIGINAL_IMPERIAL_CITY_MAP_ID,
 } from '../game/data/explorationData';
+import { isOriginalImperialCityDiscovered } from '../game/systems/nineHeavensSystem';
 import { MAPS, MONSTERS, NPCS } from '../game/data/maps';
 import { getRealmByIndex } from '../game/data/realms';
 import { TEN_FIEND_LIST, TEN_FIENDS } from '../game/data/tenFiendsData';
@@ -173,6 +177,7 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
   const exp = ensureExplorationState(state);
   const tenFiends = ensureTenFiendsState(state);
   const nowMs = Date.now();
+  const startsInVol5 = Boolean(initialMapId && VOLUME5_ALL_MAP_CHAIN.includes(initialMapId));
   const startsInXiangu = Boolean(
     initialMapId && VOLUME4_XIANGU_RUINS_CHAIN.includes(initialMapId)
   );
@@ -184,17 +189,19 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
   );
   const startsInVol2 = Boolean(initialMapId && VOLUME2_MAP_CHAIN.includes(initialMapId));
   const [subTab, setSubTab] = useState<
-    'vol1' | 'vol2' | 'vol3' | 'vol4' | 'xiangu' | 'ten_fiends' | 'journal'
+    'vol1' | 'vol2' | 'vol3' | 'vol4' | 'xiangu' | 'vol5' | 'ten_fiends' | 'journal'
   >(
-    startsInXiangu
-      ? 'xiangu'
-      : startsInVol4
-        ? 'vol4'
-        : startsInVol3
-          ? 'vol3'
-          : startsInVol2
-            ? 'vol2'
-            : 'vol1'
+    startsInVol5
+      ? 'vol5'
+      : startsInXiangu
+        ? 'xiangu'
+        : startsInVol4
+          ? 'vol4'
+          : startsInVol3
+            ? 'vol3'
+            : startsInVol2
+              ? 'vol2'
+              : 'vol1'
   );
   const [selectedMapId, setSelectedMapId] = useState<string>(
     initialMapId &&
@@ -202,7 +209,8 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
         VOLUME2_MAP_CHAIN.includes(initialMapId) ||
         VOLUME3_EIGHT_REGIONS_CHAIN.includes(initialMapId) ||
         VOLUME4_PROVINCE_CHAIN.includes(initialMapId) ||
-        VOLUME4_XIANGU_RUINS_CHAIN.includes(initialMapId))
+        VOLUME4_XIANGU_RUINS_CHAIN.includes(initialMapId) ||
+        VOLUME5_ALL_MAP_CHAIN.includes(initialMapId))
       ? initialMapId
       : VOLUME1_MAP_CHAIN[0]
   );
@@ -210,16 +218,22 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
   const [selectedOptionIds, setSelectedOptionIds] = useState<string[]>([]);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
 
+  const visibleVol5Chain = isOriginalImperialCityDiscovered(state)
+    ? [...VOLUME5_BORDERLAND_CHAIN, VOLUME5_ORIGINAL_IMPERIAL_CITY_MAP_ID]
+    : VOLUME5_BORDERLAND_CHAIN;
+
   const activeChain =
-    subTab === 'xiangu'
-      ? VOLUME4_XIANGU_RUINS_CHAIN
-      : subTab === 'vol4'
-        ? VOLUME4_PROVINCE_CHAIN
-        : subTab === 'vol3'
-          ? VOLUME3_EIGHT_REGIONS_CHAIN
-          : subTab === 'vol2'
-            ? VOLUME2_MAP_CHAIN
-            : VOLUME1_MAP_CHAIN;
+    subTab === 'vol5'
+      ? visibleVol5Chain
+      : subTab === 'xiangu'
+        ? VOLUME4_XIANGU_RUINS_CHAIN
+        : subTab === 'vol4'
+          ? VOLUME4_PROVINCE_CHAIN
+          : subTab === 'vol3'
+            ? VOLUME3_EIGHT_REGIONS_CHAIN
+            : subTab === 'vol2'
+              ? VOLUME2_MAP_CHAIN
+              : VOLUME1_MAP_CHAIN;
   const effectiveSelectedMapId = activeChain.includes(selectedMapId)
     ? selectedMapId
     : activeChain[0];
@@ -490,6 +504,22 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
             }`}
           >
             仙古遗地（四层）
+          </button>
+          <button
+            type="button"
+            data-testid="exploration-tab-vol5"
+            onClick={() => {
+              setSubTab('vol5');
+              setSelectedMapId(VOLUME5_BORDERLAND_CHAIN[0]);
+              setActivePuzzleId(null);
+            }}
+            className={`px-3 py-1.5 text-xs rounded-xs border transition-colors cursor-pointer ${
+              subTab === 'vol5'
+                ? 'bg-[#B84A39] text-[#F5EFE3] font-semibold border-[#B84A39]'
+                : 'bg-[#151921] text-[#F0A496] border-[#B84A39]/35 hover:text-[#F5EFE3]'
+            }`}
+          >
+            第五卷《九天帝关》
           </button>
           <button
             type="button"

@@ -8,6 +8,7 @@ import {
 import { VOLUME2_QUESTS, VOLUME2_TECHNIQUES } from './volume2Data';
 import { VOLUME3_EIGHT_REGIONS_QUESTS } from './eightRegionsData';
 import { VOLUME4_QUESTS, VOLUME4_TECHNIQUES } from './upperRealmWorldData';
+import { VOLUME5_QUESTS, VOLUME5_TECHNIQUES } from './nineHeavensWorldData';
 
 export const TECHNIQUES: Record<string, TechniqueDefinition> = {
   tech_basic_qi: {
@@ -311,6 +312,7 @@ export const TECHNIQUES: Record<string, TechniqueDefinition> = {
   },
   ...VOLUME2_TECHNIQUES,
   ...VOLUME4_TECHNIQUES,
+  ...VOLUME5_TECHNIQUES,
 };
 
 export const QUESTS: QuestDefinition[] = [
@@ -540,6 +542,7 @@ export const QUESTS: QuestDefinition[] = [
   ...VOLUME2_QUESTS,
   ...VOLUME3_EIGHT_REGIONS_QUESTS,
   ...Object.values(VOLUME4_QUESTS),
+  ...VOLUME5_QUESTS,
 ];
 
 export const SECTS: Record<string, SectDefinition> = {
