@@ -4,32 +4,89 @@
  */
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ChronicleView } from './components/ChronicleView';
 import { CombatView } from './components/CombatView';
 import { CultivationView } from './components/CultivationView';
+import {
+  DeveloperDiagnosticsView,
+  SandboxActionType,
+} from './components/DeveloperDiagnosticsView';
 import { EquipmentInventoryView } from './components/EquipmentInventoryView';
-import { BreakthroughModal, OfflineReportModal, PauseModal } from './components/Modals';
+import { ExplorationView } from './components/ExplorationView';
+import {
+  AuraPressureModal,
+  BreakthroughModal,
+  OfflineReportModal,
+  PauseModal,
+} from './components/Modals';
 import { OverviewCharacterView } from './components/OverviewCharacterView';
 import { ProgressionViews } from './components/ProgressionViews';
 import { RightSidebar } from './components/RightSidebar';
 import { SkillsCraftingView } from './components/SkillsCraftingView';
 import { TitleScreen } from './components/TitleScreen';
 import { WorldMapView } from './components/WorldMapView';
+import { EXPLORATION_NODES, EXPLORATION_PUZZLES } from './game/data/explorationData';
 import { getRealmByIndex } from './game/data/realms';
+import { formatCompactCn } from './game/format';
 import { soundEngine } from './game/sound';
+import {
+  cloneStateForSandbox,
+  redeemCdkCode,
+  restoreSandboxBackup,
+  saveSandboxBackup,
+} from './game/systems/cdkAndDiagnosticsSystem';
+import {
+  claimCharacterInheritance,
+  completeCharacterProjection,
+  interactWithCharacter,
+  syncAllWorldLore,
+  toggleModPack,
+} from './game/systems/characterAppearanceSystem';
+import {
+  applyCombatPreset,
+  deleteCombatPreset,
+  reorderSkillRule,
+  saveCombatPreset,
+  setActiveCombatStyle,
+  updateAutoCombatStrategy,
+  updateSkillRule,
+} from './game/systems/combatBuildSystem';
+import {
+  interactNpcForExploration,
+  investigateExplorationNode,
+  revealPuzzleHint,
+  startKunpengAgilityTrial,
+  startTimedExploration,
+  submitKunpengAgilityWave,
+  submitPuzzleAttempt,
+  tickExplorationTimers,
+  triggerSecretRealmEncounter,
+} from './game/systems/explorationSystem';
 import { startCombatActivity } from './game/systems/combatSystem';
 import {
+  advanceGame,
+  GAME_SPEED_OPTIONS,
   startCraftingActivity,
   startCultivatingActivity,
   startGatheringActivity,
   stopActivity,
-  tickGame,
 } from './game/systems/engine';
 import {
-  batchSellUnlockedCommonEquipment,
+  AuraPressureEncounter,
+  discoverHistoricalClue,
+  getAvailableVisibleClues,
+} from './game/systems/historicalClueSystem';
+import {
+  addItemToInventory,
+  autoEquipBestGear,
+  batchDismantleUnlockedEquipment,
+  batchSellUnlockedEquipment,
+  dismantleEquipmentItem,
   equipInventoryItem,
   sellInventoryItem,
   unequipSlot,
 } from './game/systems/inventorySystem';
+import { isModEnabled } from './game/systems/modSystem';
 import { calculateAndApplyOfflineProgress } from './game/systems/offlineSystem';
 import {
   acceptQuest,
@@ -40,12 +97,15 @@ import {
   doSectContributionTask,
   joinSect,
   notifyQuestEvent,
+  resolveQuestDestination,
   restAtSafeZone,
+  syncUnlockedMaps,
 } from './game/systems/questSystem';
 import {
   allocateAttributePoint,
   attemptRealmBreakthrough,
   refineSpiritRoot,
+  resolveItemAcquisition,
   toggleTechniqueEquip,
   upgradeTechniqueLevel,
   useConsumableItem,
@@ -59,20 +119,30 @@ import {
   saveGameToStorage,
 } from './game/systems/saveSystem';
 import { computeDerivedStats } from './game/systems/statsSystem';
+import { advanceKunpengStage, syncTenFiendsProgress } from './game/systems/tenFiendsSystem';
 import {
+  AutoCombatStrategy,
   AutoSettings,
   BaseAttributes,
+  CombatStyleId,
   ElementType,
   EquipmentSlot,
+  GameSpeed,
   GameState,
+  ItemRarity,
+  ModPackId,
   OfflineReport,
+  SkillId,
+  SkillRuleEntry,
 } from './game/types';
 
 type NavTab =
   | 'home'
   | 'map'
+  | 'exploration'
   | 'combat'
   | 'cultivation'
+  | 'chronicle'
   | 'skills'
   | 'crafting'
   | 'equipment'
@@ -81,13 +151,16 @@ type NavTab =
   | 'quests'
   | 'sect'
   | 'codex'
-  | 'settings';
+  | 'settings'
+  | 'dev';
 
 const NAV_ITEMS: { id: NavTab; label: string; shortLabel: string }[] = [
   { id: 'home', label: '角色总览', shortLabel: '角色' },
   { id: 'map', label: '世界地图', shortLabel: '地图' },
+  { id: 'exploration', label: '古迹探索', shortLabel: '探索' },
   { id: 'combat', label: '挂机战斗', shortLabel: '战斗' },
   { id: 'cultivation', label: '境界修炼', shortLabel: '修炼' },
+  { id: 'chronicle', label: '古史人物', shortLabel: '古史' },
   { id: 'skills', label: '生活采集', shortLabel: '采集' },
   { id: 'crafting', label: '工坊制作', shortLabel: '制作' },
   { id: 'equipment', label: '角色装备', shortLabel: '装备' },
@@ -96,7 +169,8 @@ const NAV_ITEMS: { id: NavTab; label: string; shortLabel: string }[] = [
   { id: 'quests', label: '江湖任务', shortLabel: '任务' },
   { id: 'sect', label: '宗门势力', shortLabel: '宗门' },
   { id: 'codex', label: '灵兽图鉴', shortLabel: '图鉴' },
-  { id: 'settings', label: '系统存档', shortLabel: '设置' },
+  { id: 'settings', label: '系统设置', shortLabel: '设置' },
+  { id: 'dev', label: '开发诊断', shortLabel: '诊断' },
 ];
 
 type ShellScreen = 'title' | 'playing' | 'paused';
@@ -110,10 +184,19 @@ export default function App() {
 
   const [shellState, setShellState] = useState<ShellScreen>(autostart ? 'playing' : 'title');
   const [activeTab, setActiveTab] = useState<NavTab>('home');
+  const [preferredSkillId, setPreferredSkillId] = useState<SkillId | null>(null);
+  const [preferredNpcId, setPreferredNpcId] = useState<string | null>(null);
+  const [preferredExplorationMapId, setPreferredExplorationMapId] = useState<string | undefined>(
+    undefined
+  );
+  const [isSandboxMode, setIsSandboxMode] = useState(false);
+  const isSandboxRef = useRef(false);
+  isSandboxRef.current = isSandboxMode;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileLogOpen, setMobileLogOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [offlineReport, setOfflineReport] = useState<OfflineReport | null>(null);
+  const [auraPressure, setAuraPressure] = useState<AuraPressureEncounter | null>(null);
   const [breakthroughInfo, setBreakthroughInfo] = useState<{
     realmName: string;
     awakenedImmortal: boolean;
@@ -129,6 +212,12 @@ export default function App() {
 
   const pendingOfflineSecRef = useRef<number>(initialLoaded?.elapsedSec ?? 0);
   const saveExists = hasSavedGame() || Boolean(initialLoaded);
+
+  const persistIfFormal = useCallback((st: GameState) => {
+    if (!isSandboxRef.current) {
+      saveGameToStorage(st);
+    }
+  }, []);
 
   // Sync body dataset state for accessibility & verification
   useEffect(() => {
@@ -188,7 +277,8 @@ export default function App() {
 
       setGameState((prev) => {
         const next = structuredClone(prev);
-        const ev = tickGame(next, dt);
+        const speed = next.settings.gameSpeed ?? 1;
+        const ev = advanceGame(next, dt, speed);
         if (ev.killed) soundEngine.playKill();
         else if (ev.playerHit) soundEngine.playHit();
         else if (ev.crafted) soundEngine.playCraft();
@@ -207,18 +297,18 @@ export default function App() {
   useEffect(() => {
     if (shellState !== 'playing') return;
     const saveInterval = window.setInterval(() => {
-      saveGameToStorage(latestStateRef.current);
+      persistIfFormal(latestStateRef.current);
     }, 10000);
 
     const onBeforeUnload = () => {
-      saveGameToStorage(latestStateRef.current);
+      persistIfFormal(latestStateRef.current);
     };
     window.addEventListener('beforeunload', onBeforeUnload);
     return () => {
       window.clearInterval(saveInterval);
       window.removeEventListener('beforeunload', onBeforeUnload);
     };
-  }, [shellState]);
+  }, [shellState, persistIfFormal]);
 
   // Keyboard shortcuts: Esc Pause/Resume, M Mute toggle
   useEffect(() => {
@@ -279,10 +369,13 @@ export default function App() {
 
   // Gameplay action callbacks
   const handleAllocateAttr = (attr: keyof BaseAttributes, amount: number) => {
+    let allocated = false;
     mutateGame((d) => {
-      allocateAttributePoint(d, attr, amount);
+      allocated = allocateAttributePoint(d, attr, amount);
     });
-    soundEngine.playClick();
+    if (allocated) {
+      soundEngine.playClick();
+    }
   };
 
   const handleTravelMap = (mapId: string) => {
@@ -344,7 +437,7 @@ export default function App() {
         realmName: res.newRealmName ?? getRealmByIndex(next.realmIndex).fullName,
         awakenedImmortal: res.awakenedImmortal,
       });
-      saveGameToStorage(next);
+      persistIfFormal(next);
       return next;
     });
   };
@@ -393,12 +486,73 @@ export default function App() {
     });
   };
 
-  const handleBatchSellCommon = () => {
+  const handleAutoEquipBest = () => {
     mutateGame((d) => {
-      const res = batchSellUnlockedCommonEquipment(d);
-      if (res.soldCount === 0) showToast('没有可批量出售的未锁定普通装备');
-      else showToast(`批量出售 ${res.soldCount} 件普通装备，获得 ${res.copperGained} 铜钱`);
+      const res = autoEquipBestGear(d);
+      if (res.changedCount === 0) {
+        showToast('当前穿戴已是属性收益最高配置，无需更换。');
+        return;
+      }
+      for (const slot of res.equippedSlots) {
+        notifyQuestEvent(d, { type: 'equip', slot });
+      }
+      const delta = res.powerAfter - res.powerBefore;
+      const deltaStr = delta >= 0 ? `战力 +${delta}` : `综合收益已优化`;
+      const msg = `一键配装完成：替换 ${res.changedCount} 件装备（${deltaStr}）。`;
+      appendLog(d, 'system', msg, 'gold');
+      showToast(msg);
+      persistIfFormal(d);
     });
+    soundEngine.playCraft();
+  };
+
+  const handleDismantleItem = (uid: string) => {
+    mutateGame((d) => {
+      const res = dismantleEquipmentItem(d, uid);
+      if (!res.ok) {
+        showToast(res.reason ?? '无法分解');
+        return;
+      }
+      const matText = res.materialsGained.map((m) => `${m.name}×${m.quantity}`).join('、');
+      const skillName = d.stage === 'immortal' ? '炼器' : '锻造';
+      const msg = `分解成功：获得 ${matText}，${skillName}经验 +${res.xpGained}。`;
+      appendLog(d, 'skill', msg, 'jade');
+      showToast(msg);
+      persistIfFormal(d);
+    });
+    soundEngine.playCraft();
+  };
+
+  const handleBatchDismantleEquipment = (maxRarity: ItemRarity | 'all') => {
+    mutateGame((d) => {
+      const res = batchDismantleUnlockedEquipment(d, maxRarity);
+      if (res.dismantledCount === 0) {
+        showToast('当前范围内没有可分解的未锁定装备。');
+        return;
+      }
+      const matText = res.materialsGained.map((m) => `${m.name}×${m.quantity}`).join('、');
+      const skillName = d.stage === 'immortal' ? '炼器' : '锻造';
+      const msg = `一键分解 ${res.dismantledCount} 件装备：获得 ${matText}，${skillName}经验 +${res.xpGained}。`;
+      appendLog(d, 'skill', msg, 'jade');
+      showToast(msg);
+      persistIfFormal(d);
+    });
+    soundEngine.playCraft();
+  };
+
+  const handleBatchSellEquipment = (maxRarity: ItemRarity | 'all') => {
+    mutateGame((d) => {
+      const res = batchSellUnlockedEquipment(d, maxRarity);
+      if (res.soldCount === 0) {
+        showToast('当前范围内没有可出售的未锁定装备。');
+        return;
+      }
+      const msg = `一键出售 ${res.soldCount} 件装备，获得 ${res.copperGained.toLocaleString()} 铜钱。`;
+      appendLog(d, 'loot', msg, 'gold');
+      showToast(msg);
+      persistIfFormal(d);
+    });
+    soundEngine.playClick();
   };
 
   const handleBuyShopItem = (npcId: string, itemId: string, qty: number) => {
@@ -425,10 +579,58 @@ export default function App() {
     soundEngine.playBreakthrough();
   };
 
+  const handleGoToQuest = (questId: string) => {
+    const dest = resolveQuestDestination(gameState, questId);
+    if (!dest) return;
+    if (dest.mapId && !dest.mapLocked && gameState.unlockedMaps.includes(dest.mapId)) {
+      mutateGame((d) => {
+        d.currentMapId = dest.mapId!;
+      });
+    }
+    setActiveTab(dest.tab as NavTab);
+    soundEngine.playClick();
+    if (dest.toast) {
+      showToast(dest.toast);
+    }
+  };
+
+  const handleGoToItemSource = (itemId: string) => {
+    const route = resolveItemAcquisition(gameState, itemId);
+    if (route.skillId) {
+      setPreferredSkillId(route.skillId);
+    }
+    if (route.mapId && !route.mapLocked && gameState.unlockedMaps.includes(route.mapId)) {
+      mutateGame((d) => {
+        d.currentMapId = route.mapId!;
+      });
+    }
+    setActiveTab(route.tab as NavTab);
+    soundEngine.playClick();
+    if (route.toast) {
+      showToast(route.toast);
+    }
+  };
+
   const handleUpdateSettings = (patch: Partial<AutoSettings>) => {
     mutateGame((d) => {
       d.settings = { ...d.settings, ...patch };
     });
+  };
+
+  const currentSpeed: GameSpeed = gameState.settings.gameSpeed ?? 1;
+
+  const handleChangeSpeed = (speed: GameSpeed) => {
+    mutateGame((d) => {
+      d.settings.gameSpeed = speed;
+      persistIfFormal(d);
+    });
+    soundEngine.playClick();
+  };
+
+  const handleCycleSpeed = () => {
+    const idx = GAME_SPEED_OPTIONS.indexOf(currentSpeed);
+    const nextSpeed = GAME_SPEED_OPTIONS[(idx + 1) % GAME_SPEED_OPTIONS.length];
+    handleChangeSpeed(nextSpeed);
   };
 
   const handleImportJson = (raw: string): { ok: boolean; message: string } => {
@@ -436,7 +638,7 @@ export default function App() {
     if (!parsed) {
       return { ok: false, message: '存档 JSON 格式无效，请检查内容是否完整。' };
     }
-    saveGameToStorage(parsed);
+    persistIfFormal(parsed);
     setGameState(parsed);
     return { ok: true, message: `成功导入存档：【${parsed.playerName}】！` };
   };
@@ -446,14 +648,471 @@ export default function App() {
       const next = structuredClone(prev);
       const report = calculateAndApplyOfflineProgress(next, seconds);
       if (report) setOfflineReport(report);
-      saveGameToStorage(next);
+      persistIfFormal(next);
       return next;
     });
   };
 
+  const handleExploreClue = (clueId: string) => {
+    setGameState((prev) => {
+      const next = structuredClone(prev);
+      const res = discoverHistoricalClue(next, clueId);
+      if (!res.ok) {
+        if (res.reason) showToast(res.reason);
+        return prev;
+      }
+      if (res.pressureEncounter) {
+        setAuraPressure(res.pressureEncounter);
+      } else if (res.clue) {
+        showToast(`勘破历史伏笔【${res.clue.title}】，修为感悟提升！`);
+      }
+      persistIfFormal(next);
+      return next;
+    });
+    soundEngine.playClick();
+  };
+
+  const handleInteractCharacter = (characterId: string) => {
+    setGameState((prev) => {
+      const next = structuredClone(prev);
+      const res = interactWithCharacter(next, characterId);
+      if (res.pressureEncounter) {
+        setAuraPressure(res.pressureEncounter);
+      } else {
+        showToast(`${res.title}：${res.message}`);
+      }
+      persistIfFormal(next);
+      return next;
+    });
+    soundEngine.playClick();
+  };
+
+  const handleCompleteProjection = (characterId: string) => {
+    setGameState((prev) => {
+      const next = structuredClone(prev);
+      const res = completeCharacterProjection(next, characterId);
+      if (!res.ok) {
+        showToast(res.reason ?? '尚未满足投影试炼条件');
+        return prev;
+      }
+      soundEngine.playBreakthrough();
+      if (res.message) showToast(res.message);
+      persistIfFormal(next);
+      return next;
+    });
+  };
+
+  const handleClaimInheritance = (characterId: string) => {
+    setGameState((prev) => {
+      const next = structuredClone(prev);
+      const res = claimCharacterInheritance(next, characterId);
+      if (!res.ok) {
+        showToast(res.reason ?? '传承条件尚未圆满');
+        return prev;
+      }
+      soundEngine.playBreakthrough();
+      if (res.message) showToast(res.message);
+      persistIfFormal(next);
+      return next;
+    });
+  };
+
+  const handleToggleModPack = (modId: ModPackId, enabled: boolean) => {
+    setGameState((prev) => {
+      const next = structuredClone(prev);
+      const res = toggleModPack(next, modId, enabled);
+      showToast(res.message);
+      persistIfFormal(next);
+      return next;
+    });
+    if (!enabled && (activeTab === 'chronicle' || activeTab === 'exploration')) {
+      setActiveTab('settings');
+    }
+    soundEngine.playClick();
+  };
+
+  const handleInvestigateNode = (nodeId: string) => {
+    const next = structuredClone(latestStateRef.current);
+    const res = investigateExplorationNode(next, nodeId);
+    setGameState(next);
+    persistIfFormal(next);
+    showToast(res.message);
+    soundEngine.playClick();
+    return res;
+  };
+
+  const handleNpcExplorationAction = (
+    npcId: string,
+    nodeId: string,
+    kind: 'grant_item' | 'complete_dialogue' | 'handin_items'
+  ) => {
+    const next = structuredClone(latestStateRef.current);
+    const res = interactNpcForExploration(next, npcId, nodeId, kind);
+    setGameState(next);
+    persistIfFormal(next);
+    showToast(res.message);
+    if (res.ok) soundEngine.playBreakthrough();
+    else soundEngine.playClick();
+    return res;
+  };
+
+  const handleStartTimedExploration = (nodeId: string) => {
+    const next = structuredClone(latestStateRef.current);
+    const res = startTimedExploration(next, nodeId);
+    setGameState(next);
+    persistIfFormal(next);
+    showToast(res.message);
+    soundEngine.playClick();
+    return res;
+  };
+
+  const handleSubmitPuzzle = (puzzleId: string, selectedIds: string[]) => {
+    const next = structuredClone(latestStateRef.current);
+    const res = submitPuzzleAttempt(next, puzzleId, selectedIds);
+    setGameState(next);
+    persistIfFormal(next);
+    if (res.solved) soundEngine.playBreakthrough();
+    else soundEngine.playClick();
+    showToast(res.message);
+    return res;
+  };
+
+  const handleRevealPuzzleHint = (puzzleId: string, tier: 1 | 2 | 3) => {
+    const next = structuredClone(latestStateRef.current);
+    const res = revealPuzzleHint(next, puzzleId, tier);
+    setGameState(next);
+    persistIfFormal(next);
+    soundEngine.playClick();
+    return res;
+  };
+
+  const handleSecretRealmEncounter = (mapId: string) => {
+    const next = structuredClone(latestStateRef.current);
+    const res = triggerSecretRealmEncounter(next, mapId);
+    setGameState(next);
+    persistIfFormal(next);
+    showToast(res.message);
+    soundEngine.playGather();
+    return res;
+  };
+
+  const handleStartAgilityTrial = () => {
+    const next = structuredClone(latestStateRef.current);
+    const res = startKunpengAgilityTrial(next);
+    setGameState(next);
+    persistIfFormal(next);
+    showToast(res.message);
+    soundEngine.playClick();
+    return res;
+  };
+
+  const handleSubmitAgilityWave = (optionId: string) => {
+    const next = structuredClone(latestStateRef.current);
+    const res = submitKunpengAgilityWave(next, optionId);
+    setGameState(next);
+    persistIfFormal(next);
+    showToast(res.message);
+    if (res.cleared) soundEngine.playBreakthrough();
+    else soundEngine.playClick();
+    return res;
+  };
+
+  const handleAdvanceKunpengStage = () => {
+    const next = structuredClone(latestStateRef.current);
+    const res = advanceKunpengStage(next);
+    setGameState(next);
+    persistIfFormal(next);
+    showToast(res.message);
+    if (res.ok) soundEngine.playBreakthrough();
+    else soundEngine.playClick();
+    return res;
+  };
+
+  const handleSelectCombatStyle = (styleId: CombatStyleId) => {
+    mutateGame((d) => {
+      const res = setActiveCombatStyle(d, styleId);
+      showToast(res.message);
+      persistIfFormal(d);
+    });
+    soundEngine.playClick();
+  };
+
+  const handleUpdateCombatStrategy = (patch: Partial<AutoCombatStrategy>) => {
+    mutateGame((d) => {
+      updateAutoCombatStrategy(d, patch);
+      persistIfFormal(d);
+    });
+  };
+
+  const handleReorderSkillRule = (techniqueId: string, direction: 'up' | 'down') => {
+    mutateGame((d) => {
+      reorderSkillRule(d, techniqueId, direction);
+      persistIfFormal(d);
+    });
+    soundEngine.playClick();
+  };
+
+  const handleUpdateSkillRule = (
+    techniqueId: string,
+    patch: Partial<Pick<SkillRuleEntry, 'enabled' | 'condition'>>
+  ) => {
+    mutateGame((d) => {
+      updateSkillRule(d, techniqueId, patch);
+      persistIfFormal(d);
+    });
+  };
+
+  const handleSaveCombatPreset = (name: string) => {
+    mutateGame((d) => {
+      const res = saveCombatPreset(d, name);
+      showToast(res.message);
+      persistIfFormal(d);
+    });
+    soundEngine.playCraft();
+  };
+
+  const handleApplyCombatPreset = (presetId: string) => {
+    mutateGame((d) => {
+      const res = applyCombatPreset(d, presetId);
+      showToast(res.message);
+      persistIfFormal(d);
+    });
+    soundEngine.playClick();
+  };
+
+  const handleDeleteCombatPreset = (presetId: string) => {
+    mutateGame((d) => {
+      const res = deleteCombatPreset(d, presetId);
+      showToast(res.message);
+      persistIfFormal(d);
+    });
+    soundEngine.playClick();
+  };
+
+  const handleRedeemCdk = (rawCode: string): { ok: boolean; message: string } => {
+    const next = structuredClone(latestStateRef.current);
+    const res = redeemCdkCode(next, rawCode);
+    if (res.ok) {
+      setGameState(next);
+      persistIfFormal(next);
+      soundEngine.playBreakthrough();
+      showToast(res.message);
+    } else {
+      showToast(res.message);
+    }
+    return { ok: res.ok, message: res.message };
+  };
+
+  const handleEnterSandbox = () => {
+    if (isSandboxMode) return;
+    saveSandboxBackup(latestStateRef.current);
+    const sandboxClone = cloneStateForSandbox(latestStateRef.current);
+    setIsSandboxMode(true);
+    setGameState(sandboxClone);
+    showToast('已进入隔离调试沙盒：正式存档已安全备份，沙盒内任何操作均不会覆盖正式存档。');
+    soundEngine.playClick();
+  };
+
+  const handleExitSandbox = () => {
+    const restored = restoreSandboxBackup();
+    setIsSandboxMode(false);
+    if (restored) {
+      setGameState(restored);
+      showToast('已退出沙盒并无损恢复正式存档！');
+    } else {
+      showToast('已退出沙盒模式。');
+    }
+    soundEngine.playClick();
+  };
+
+  const handleSandboxAction = (action: SandboxActionType) => {
+    if (!isSandboxMode) {
+      showToast('请先点击「进入隔离调试沙盒」后再执行调试操作。');
+      return;
+    }
+    setGameState((prev) => {
+      const next = cloneStateForSandbox(prev);
+      if (action === 'jump_immortal_prologue') {
+        toggleModPack(next, 'perfect_zhetian', true);
+        next.stage = 'immortal';
+        next.spiritRoot.awakened = true;
+        if (next.realmIndex < 13) next.realmIndex = 13;
+        if (!next.unlockedMaps.includes('crimson_mountain')) {
+          next.unlockedMaps.push('crimson_mountain');
+        }
+        syncAllWorldLore(next);
+        syncUnlockedMaps(next);
+        showToast('沙盒：已跳转至炼气期并开启《完美世界 × 遮天》第一卷序章。');
+      } else if (action === 'simulate_volume1_clear') {
+        toggleModPack(next, 'perfect_zhetian', true);
+        next.stage = 'immortal';
+        next.spiritRoot.awakened = true;
+        if (next.realmIndex < 18) next.realmIndex = 18;
+        next.defeatedBosses.push(
+          'void_spirit_sovereign',
+          'baiduan_stone_ape',
+          'baiduan_ancient_beast',
+          'kunpeng_trial_avatar',
+          'kunpeng_remnant'
+        );
+        next.codex.monsters['wilderness_horn_wolf'] = Math.max(
+          3,
+          next.codex.monsters['wilderness_horn_wolf'] ?? 0
+        );
+        next.codex.monsters['wilderness_scaled_boar'] = Math.max(
+          3,
+          next.codex.monsters['wilderness_scaled_boar'] ?? 0
+        );
+        next.codex.monsters['baiduan_silver_roc'] = Math.max(
+          3,
+          next.codex.monsters['baiduan_silver_roc'] ?? 0
+        );
+        next.codex.monsters['baiduan_ancient_beast'] = Math.max(
+          2,
+          next.codex.monsters['baiduan_ancient_beast'] ?? 0
+        );
+        next.codex.monsters['kunpeng_sea_serpent'] = Math.max(
+          3,
+          next.codex.monsters['kunpeng_sea_serpent'] ?? 0
+        );
+        next.codex.monsters['kunpeng_rune_warden'] = Math.max(
+          1,
+          next.codex.monsters['kunpeng_rune_warden'] ?? 0
+        );
+        for (const puz of Object.values(EXPLORATION_PUZZLES)) {
+          const linked = EXPLORATION_NODES.find((n) => n.puzzleId === puz.id);
+          if (linked && linked.category === 'hidden') continue;
+          for (const st of puz.stages) {
+            submitPuzzleAttempt(next, puz.id, st.solution);
+          }
+        }
+        for (const node of EXPLORATION_NODES) {
+          if (node.category !== 'main') continue;
+          if (!next.unlockedMaps.includes(node.mapId)) {
+            next.unlockedMaps.push(node.mapId);
+          }
+          next.currentMapId = node.mapId;
+          if (node.actionType === 'npc_item_ritual' && node.npcDialogue?.grantItemBeforeComplete) {
+            interactNpcForExploration(
+              next,
+              node.npcDialogue.grantItemBeforeComplete.giverNpcId,
+              node.id,
+              'grant_item'
+            );
+          }
+          if (
+            (node.actionType === 'npc_dialogue' || node.actionType === 'npc_item_ritual') &&
+            node.targetNpcId
+          ) {
+            interactNpcForExploration(next, node.targetNpcId, node.id, 'complete_dialogue');
+          } else if (node.actionType === 'timed_observation') {
+            startTimedExploration(next, node.id);
+            tickExplorationTimers(next, (node.observationDurationSec ?? 600) + 1);
+          } else {
+            investigateExplorationNode(next, node.id);
+          }
+        }
+        syncAllWorldLore(next);
+        syncUnlockedMaps(next);
+        showToast('沙盒：已模拟贯通第一卷全部主线探索与鲲鹏巢初步资格。');
+      } else if (action === 'simulate_volume2_ready') {
+        toggleModPack(next, 'perfect_zhetian', true);
+        next.stage = 'immortal';
+        next.spiritRoot.awakened = true;
+        if (next.realmIndex < 19) next.realmIndex = 19;
+        next.skills.footwork.level = Math.max(30, next.skills.footwork.level);
+        const flagsToAdd = [
+          'flag_v1_kunpeng_qualified',
+          'flag_v2_bh_entered',
+          'flag_v2_beihai_outer_cleared',
+          'flag_v2_outer_nest_cleared',
+          'flag_v2_outer_hall_cleared',
+          'flag_v2_core_qualified',
+          'flag_ten_fiend_rumor_true_dragon',
+          'flag_ten_fiend_rumor_phoenix',
+          'flag_ten_fiend_rumor_sword_grass',
+        ];
+        for (const fl of flagsToAdd) {
+          if (!next.lore.plotFlags.includes(fl)) next.lore.plotFlags.push(fl);
+        }
+        const v2Maps = [
+          'beihai_outer',
+          'kunpeng_outer_nest',
+          'kunpeng_outer_hall',
+          'kunpeng_core_zone',
+          'kunpeng_trial_sanctum',
+        ];
+        for (const mId of v2Maps) {
+          if (!next.unlockedMaps.includes(mId)) next.unlockedMaps.push(mId);
+        }
+        if (!next.defeatedBosses.includes('kpc_kunpeng_echo')) {
+          next.defeatedBosses.push('kpc_kunpeng_echo');
+        }
+        addItemToInventory(next, 'eq_qingfeng_jade_pendant', 1, { rarityOverride: 'rare' });
+        addItemToInventory(next, 'eq_gale_feather_boots', 1, { rarityOverride: 'epic' });
+        addItemToInventory(next, 'eq_kunpeng_wind_cloak', 1, { rarityOverride: 'legendary' });
+        addItemToInventory(next, 'pill_kunpeng_gale', 5);
+        addItemToInventory(next, 'pill_sword_focus', 5);
+        addItemToInventory(next, 'item_kunpeng_feather', 12);
+        addItemToInventory(next, 'mat_kunpeng_essence', 12);
+        addItemToInventory(next, 'mat_beihai_coral', 12);
+        addItemToInventory(next, 'mat_yin_sea_pearl', 12);
+        for (const node of EXPLORATION_NODES) {
+          if (
+            node.category === 'main' &&
+            [
+              'crimson_mountain',
+              'stone_village',
+              'great_wilderness',
+              'baiduan_mountain',
+              'kunpeng_nest',
+            ].includes(node.mapId) &&
+            !next.exploration!.completedNodes.includes(node.id)
+          ) {
+            next.exploration!.completedNodes.push(node.id);
+          }
+        }
+        syncAllWorldLore(next);
+        syncTenFiendsProgress(next);
+        syncUnlockedMaps(next);
+        const derivedReady = computeDerivedStats(next);
+        next.currentHp = derivedReady.maxHp;
+        next.currentQi = derivedReady.maxQi;
+        showToast('沙盒：第二卷《北海鲲鹏巢》五层秘境、身法试炼与十凶传承殿已就绪！');
+      } else if (action === 'grant_test_resources') {
+        next.copper += 500000;
+        next.spiritRoot.spiritStones += 500;
+        next.cultivationXp += 1000000;
+        addItemToInventory(next, 'mat_wilderness_bone', 10);
+        addItemToInventory(next, 'herb_baiduan_elixir', 10);
+        addItemToInventory(next, 'item_baiduan_token', 2);
+        addItemToInventory(next, 'item_kunpeng_feather', 8);
+        addItemToInventory(next, 'mat_kunpeng_essence', 6);
+        showToast('沙盒：已发放调试铜钱、灵石、修为与第一、二卷材料。');
+      } else if (action === 'sync_all') {
+        syncAllWorldLore(next);
+        syncTenFiendsProgress(next);
+        syncUnlockedMaps(next);
+        showToast('沙盒：已完成古史、十凶传承与地图状态同步。');
+      }
+      return next;
+    });
+    soundEngine.playClick();
+  };
+
+  const pzModEnabled = isModEnabled(gameState, 'perfect_zhetian');
+  const visibleNavItems = NAV_ITEMS.filter((item) => {
+    if (item.id === 'chronicle' || item.id === 'exploration') return pzModEnabled;
+    if (item.id === 'dev') return Boolean(gameState.devModeUnlocked);
+    return true;
+  });
+
   const completedQuestCount = Object.values(gameState.quests).filter(
     (q) => q.status === 'completed'
   ).length;
+  const explorableClueCount = pzModEnabled
+    ? getAvailableVisibleClues(gameState).filter((c) => c.canExplore).length
+    : 0;
 
   return (
     <div className="min-h-screen lg:h-screen w-full bg-[#0C0E12] text-[#ECE6D9] ink-grain flex flex-col lg:grid lg:grid-cols-[216px_1fr_312px] lg:overflow-hidden">
@@ -464,14 +1123,26 @@ export default function App() {
             {gameState.playerName} · {currentRealm.majorName}
           </div>
           <div className="font-num text-[11px] text-[#A8A090]">
-            HP {Math.round(gameState.currentHp)}/{stats.maxHp} · 铜 {gameState.copper}
+            HP {formatCompactCn(Math.round(gameState.currentHp))}/{formatCompactCn(stats.maxHp)} · 铜 {formatCompactCn(gameState.copper)}
           </div>
         </div>
         <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
+            onClick={handleCycleSpeed}
+            aria-label={`切换游戏倍速，当前 ${currentSpeed}X`}
+            className={`font-num px-2 py-1.5 text-xs border rounded-xs whitespace-nowrap cursor-pointer ${
+              currentSpeed > 1
+                ? 'bg-[#C9A96E] text-[#111317] border-[#C9A96E] font-semibold'
+                : 'border-[#C9A96E]/35 text-[#E2C896]'
+            }`}
+          >
+            {currentSpeed}X
+          </button>
+          <button
+            type="button"
             onClick={() => setMobileLogOpen((v) => !v)}
-            className="px-2.5 py-1.5 text-xs border border-[#E8E2D5]/15 text-[#D6CEBE] rounded-xs"
+            className="px-2.5 py-1.5 text-xs border border-[#E8E2D5]/15 text-[#D6CEBE] rounded-xs whitespace-nowrap"
           >
             战报
           </button>
@@ -479,7 +1150,7 @@ export default function App() {
             type="button"
             onClick={() => setShellState('paused')}
             aria-label="暂停菜单"
-            className="px-2.5 py-1.5 text-xs border border-[#C9A96E]/35 text-[#E2C896] rounded-xs"
+            className="px-2.5 py-1.5 text-xs border border-[#C9A96E]/35 text-[#E2C896] rounded-xs whitespace-nowrap"
           >
             暂停
           </button>
@@ -497,19 +1168,26 @@ export default function App() {
           </div>
           <div className="text-[11px] text-[#8E8677] mt-0.5">
             {gameState.stage === 'immortal' ? '五行修仙界' : '凡人武侠界'} ·{' '}
-            <span className="font-num">战力 {stats.combatPower}</span>
+            <span className="font-num">战力 {formatCompactCn(stats.combatPower)}</span>
           </div>
+          {gameState.combatBuild?.activeTitle && (
+            <div className="text-[11px] text-[#7EC8A7] mt-1 truncate">
+              称号：{gameState.combatBuild.activeTitle}
+            </div>
+          )}
         </div>
 
         <div className="flex-1 py-2 px-2 space-y-0.5">
-          {NAV_ITEMS.map((item) => {
+          {visibleNavItems.map((item) => {
             const active = activeTab === item.id;
             const badgeText =
               item.id === 'quests' && completedQuestCount > 0
                 ? `${completedQuestCount}`
-                : item.id === 'home' && gameState.unspentAttrPoints > 0
-                  ? `+${gameState.unspentAttrPoints}`
-                  : null;
+                : item.id === 'chronicle' && explorableClueCount > 0
+                  ? `${explorableClueCount}`
+                  : item.id === 'home' && gameState.unspentAttrPoints > 0
+                    ? `+${formatCompactCn(gameState.unspentAttrPoints)}`
+                    : null;
 
             return (
               <button
@@ -560,6 +1238,21 @@ export default function App() {
 
       {/* Center Primary Workspace */}
       <main className="flex-1 min-w-0 lg:h-full lg:overflow-y-auto px-4 sm:px-6 lg:px-8 py-5 pb-20 lg:pb-8">
+        {isSandboxMode && (
+          <div className="mb-4 px-4 py-2.5 bg-[#2A191B] border border-[#B84A39]/60 text-xs text-[#F3B5AB] rounded-xs flex flex-wrap items-center justify-between gap-2">
+            <span>
+              <strong>开发沙盒隔离模式已开启</strong> · 所有调试操作仅在内存生效，绝不会覆盖正式存档。
+            </span>
+            <button
+              type="button"
+              onClick={handleExitSandbox}
+              className="px-3 py-1 bg-[#B84A39] hover:bg-[#CA5947] text-[#F5EFE3] font-semibold rounded-xs cursor-pointer"
+            >
+              退出沙盒并恢复正式存档
+            </button>
+          </div>
+        )}
+
         {toast && (
           <div
             role="status"
@@ -577,6 +1270,7 @@ export default function App() {
             onNavigate={(t) => setActiveTab(t as NavTab)}
             onStartCultivate={handleStartCultivate}
             onClaimQuest={handleClaimQuest}
+            onGoToQuest={handleGoToQuest}
           />
         )}
 
@@ -584,6 +1278,7 @@ export default function App() {
           <WorldMapView
             state={gameState}
             stats={stats}
+            preferredNpcId={preferredNpcId}
             onTravelMap={handleTravelMap}
             onStartCombat={handleStartCombat}
             onBuyShopItem={handleBuyShopItem}
@@ -593,7 +1288,48 @@ export default function App() {
             }}
             onAcceptQuest={handleAcceptQuest}
             onClaimQuest={handleClaimQuest}
+            onGoToQuest={handleGoToQuest}
             onStartGather={handleStartGather}
+            onExploreClue={handleExploreClue}
+            onInteractCharacter={handleInteractCharacter}
+            onOpenExploration={(mapId) => {
+              setPreferredExplorationMapId(mapId);
+              setActiveTab('exploration');
+            }}
+            onNpcExplorationAction={handleNpcExplorationAction}
+            onStartTimedExploration={handleStartTimedExploration}
+          />
+        )}
+
+        {activeTab === 'exploration' && pzModEnabled && (
+          <ExplorationView
+            state={gameState}
+            initialMapId={preferredExplorationMapId}
+            onInvestigateNode={handleInvestigateNode}
+            onStartTimedExploration={handleStartTimedExploration}
+            onSubmitPuzzle={handleSubmitPuzzle}
+            onRevealPuzzleHint={handleRevealPuzzleHint}
+            onSecretRealmEncounter={handleSecretRealmEncounter}
+            onStartAgilityTrial={handleStartAgilityTrial}
+            onSubmitAgilityWave={handleSubmitAgilityWave}
+            onAdvanceKunpengStage={handleAdvanceKunpengStage}
+            onNavigateToCombat={(mapId, monsterId) => {
+              handleTravelMap(mapId);
+              if (monsterId) {
+                handleStartCombat(mapId, monsterId, monsterId !== 'sparring_young_shihao');
+              } else {
+                setActiveTab('combat');
+              }
+            }}
+            onNavigateToMap={(mapId, npcId) => {
+              handleTravelMap(mapId);
+              setPreferredNpcId(npcId ?? null);
+              setActiveTab('map');
+            }}
+            onNavigateToSkill={(skillId) => {
+              setPreferredSkillId(skillId);
+              setActiveTab('skills');
+            }}
           />
         )}
 
@@ -604,6 +1340,13 @@ export default function App() {
             onStartCombat={handleStartCombat}
             onStopCombat={handleStopActivity}
             onUpdateSettings={handleUpdateSettings}
+            onSelectCombatStyle={handleSelectCombatStyle}
+            onUpdateCombatStrategy={handleUpdateCombatStrategy}
+            onReorderSkillRule={handleReorderSkillRule}
+            onUpdateSkillRule={handleUpdateSkillRule}
+            onSaveCombatPreset={handleSaveCombatPreset}
+            onApplyCombatPreset={handleApplyCombatPreset}
+            onDeleteCombatPreset={handleDeleteCombatPreset}
           />
         )}
 
@@ -621,6 +1364,17 @@ export default function App() {
                 else showToast('灵根温养提纯成功！');
               });
             }}
+            onGoToItemSource={handleGoToItemSource}
+          />
+        )}
+
+        {activeTab === 'chronicle' && pzModEnabled && (
+          <ChronicleView
+            state={gameState}
+            onExploreClue={handleExploreClue}
+            onInteractCharacter={handleInteractCharacter}
+            onCompleteProjection={handleCompleteProjection}
+            onClaimInheritance={handleClaimInheritance}
           />
         )}
 
@@ -628,9 +1382,11 @@ export default function App() {
           <SkillsCraftingView
             mode={activeTab}
             state={gameState}
+            preferredSkillId={preferredSkillId}
             onStartGather={handleStartGather}
             onStartCraft={handleStartCraft}
             onStopActivity={handleStopActivity}
+            onGoToItemSource={handleGoToItemSource}
           />
         )}
 
@@ -640,10 +1396,13 @@ export default function App() {
             state={gameState}
             onEquip={handleEquip}
             onUnequip={handleUnequip}
+            onAutoEquipBest={handleAutoEquipBest}
             onUseItem={handleUseItem}
             onSellItem={handleSellItem}
+            onDismantleItem={handleDismantleItem}
             onToggleLock={handleToggleLock}
-            onBatchSellCommon={handleBatchSellCommon}
+            onBatchSellEquipment={handleBatchSellEquipment}
+            onBatchDismantleEquipment={handleBatchDismantleEquipment}
           />
         )}
 
@@ -669,6 +1428,7 @@ export default function App() {
             }}
             onAcceptQuest={handleAcceptQuest}
             onClaimQuest={handleClaimQuest}
+            onGoToQuest={handleGoToQuest}
             onJoinSect={(sectId) => {
               mutateGame((d) => {
                 const res = joinSect(d, sectId);
@@ -696,16 +1456,38 @@ export default function App() {
               });
             }}
             onUpdateSettings={handleUpdateSettings}
-            onManualSave={() => saveGameToStorage(gameState)}
+            onToggleModPack={handleToggleModPack}
+            onRedeemCdk={handleRedeemCdk}
+            onManualSave={() => {
+              if (isSandboxMode) {
+                showToast('当前处于隔离沙盒模式，已阻止覆盖正式存档。');
+                return;
+              }
+              saveGameToStorage(gameState);
+            }}
             onImportJson={handleImportJson}
             onSimulateOfflineDemo={handleSimulateOfflineDemo}
             onResetSave={() => {
+              if (isSandboxMode) {
+                handleExitSandbox();
+                return;
+              }
               clearSavedGame();
               const fresh = createInitialGameState('无名少侠');
               setGameState(fresh);
               saveGameToStorage(fresh);
               setShellState('title');
             }}
+          />
+        )}
+
+        {activeTab === 'dev' && gameState.devModeUnlocked && (
+          <DeveloperDiagnosticsView
+            state={gameState}
+            isSandboxMode={isSandboxMode}
+            onEnterSandbox={handleEnterSandbox}
+            onExitSandbox={handleExitSandbox}
+            onSandboxAction={handleSandboxAction}
           />
         )}
       </main>
@@ -721,6 +1503,7 @@ export default function App() {
             showToast('气血与内力已回复满值。');
           }}
           onNavigate={(t) => setActiveTab(t as NavTab)}
+          onChangeSpeed={handleChangeSpeed}
         />
       </div>
 
@@ -748,6 +1531,7 @@ export default function App() {
                   setActiveTab(t as NavTab);
                   setMobileLogOpen(false);
                 }}
+                onChangeSpeed={handleChangeSpeed}
               />
             </div>
           </div>
@@ -769,7 +1553,7 @@ export default function App() {
               </button>
             </div>
             <div className="grid grid-cols-3 gap-2">
-              {NAV_ITEMS.map((item) => (
+              {visibleNavItems.map((item) => (
                 <button
                   key={item.id}
                   type="button"
@@ -843,6 +1627,13 @@ export default function App() {
         />
       )}
 
+      {auraPressure && (
+        <AuraPressureModal
+          encounter={auraPressure}
+          onClose={() => setAuraPressure(null)}
+        />
+      )}
+
       {shellState === 'paused' && (
         <PauseModal
           combatPower={stats.combatPower}
@@ -850,7 +1641,7 @@ export default function App() {
           totalKills={gameState.statsTracker.totalKills}
           onResume={() => setShellState('playing')}
           onReturnTitle={() => {
-            saveGameToStorage(gameState);
+            persistIfFormal(gameState);
             setShellState('title');
           }}
         />

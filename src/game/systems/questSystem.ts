@@ -1,10 +1,13 @@
+import { EXPLORATION_NODE_MAP } from '../data/explorationData';
 import { ITEMS } from '../data/items';
 import { MAPS, MONSTERS, NPCS } from '../data/maps';
 import { ACHIEVEMENTS, PETS, QUESTS, SECTS, TECHNIQUES } from '../data/techniques';
 import { CombatLogEntry, GameState, QuestDefinition } from '../types';
 import { addItemToInventory, createUid, getItemCount } from './inventorySystem';
+import { getDisplayMap, isModEnabled } from './modSystem';
+import { grantPlotFlag } from './plotProgressSystem';
 import { xpForPlayerLevel } from './skillSystem';
-import { computeDerivedStats, getUnlockedTechniqueSlots } from './statsSystem';
+import { computeDerivedStats, getUnlockedTechniqueSlots, grantUnspentAttrPoints } from './statsSystem';
 
 export function appendLog(
   state: GameState,
@@ -31,7 +34,7 @@ export function grantPlayerXp(state: GameState, amount: number): number {
   while (state.xp >= xpForPlayerLevel(state.level)) {
     state.xp -= xpForPlayerLevel(state.level);
     state.level += 1;
-    state.unspentAttrPoints += 3;
+    grantUnspentAttrPoints(state, 3);
     levelsGained += 1;
   }
   if (levelsGained > 0) {
@@ -49,15 +52,44 @@ export function grantPlayerXp(state: GameState, amount: number): number {
 }
 
 export function syncUnlockedMaps(state: GameState): void {
+  const modActive = isModEnabled(state, 'perfect_zhetian');
+  const completedNodes = state.exploration?.completedNodes ?? [];
+  const plotFlags = state.lore?.plotFlags ?? [];
+
   for (const map of Object.values(MAPS)) {
+    if (map.modId && !modActive) continue;
     if (state.unlockedMaps.includes(map.id)) continue;
     const cond = map.unlockCondition;
     const realmOk = (cond.minRealmIndex ?? 0) <= state.realmIndex;
     const bossOk = !cond.defeatBossId || state.defeatedBosses.includes(cond.defeatBossId);
     const immortalOk = !cond.requireImmortal || state.stage === 'immortal';
-    if (realmOk && bossOk && immortalOk) {
+    const eraOk =
+      !modActive ||
+      !cond.requiredEraId ||
+      (state.lore?.unlockedEras ?? ['mortal_jianghu']).includes(cond.requiredEraId);
+    const flagsOk =
+      !modActive ||
+      !cond.requiredPlotFlags ||
+      cond.requiredPlotFlags.every((f) => plotFlags.includes(f));
+
+    let explorationOk = true;
+    if (modActive && cond.requiredExplorationMapId) {
+      const reqMapId = cond.requiredExplorationMapId;
+      const reqMainNodes = Object.values(EXPLORATION_NODE_MAP).filter(
+        (n) => n.mapId === reqMapId && n.category === 'main'
+      );
+      if (reqMainNodes.length > 0) {
+        explorationOk = reqMainNodes.every((n) => completedNodes.includes(n.id));
+      }
+    }
+
+    if (realmOk && bossOk && immortalOk && eraOk && flagsOk && explorationOk) {
       state.unlockedMaps.push(map.id);
-      appendLog(state, 'system', `已解锁新区域：【${map.name}】！`, 'jade');
+      if (state.exploration && !state.exploration.discoveredMaps.includes(map.id)) {
+        state.exploration.discoveredMaps.push(map.id);
+      }
+      const displayMap = getDisplayMap(state, map.id);
+      appendLog(state, 'system', `已解锁新区域：【${displayMap.name}】！`, 'jade');
     }
   }
 }
@@ -69,7 +101,7 @@ export function checkAndGrantAchievements(state: GameState): void {
     if (!def) return;
     state.achievements.push(achId);
     state.copper += def.rewardCopper;
-    state.unspentAttrPoints += def.rewardAttrPoints;
+    grantUnspentAttrPoints(state, def.rewardAttrPoints);
     appendLog(
       state,
       'system',
@@ -108,6 +140,7 @@ export function checkAndGrantPets(state: GameState): void {
 
 export function getAvailableQuests(state: GameState): QuestDefinition[] {
   return QUESTS.filter((q) => {
+    if (q.modId && !isModEnabled(state, q.modId)) return false;
     const entry = state.quests[q.id];
     if (entry) return false;
     if (q.prereqQuestId && state.quests[q.prereqQuestId]?.status !== 'claimed') {
@@ -121,6 +154,7 @@ export function getAvailableQuests(state: GameState): QuestDefinition[] {
 export function acceptQuest(state: GameState, questId: string): boolean {
   const def = QUESTS.find((q) => q.id === questId);
   if (!def || state.quests[questId]) return false;
+  if (def.modId && !isModEnabled(state, def.modId)) return false;
   state.quests[questId] = {
     questId,
     status: 'active',
@@ -139,8 +173,11 @@ export function notifyQuestEvent(
     | { type: 'craft'; skillId: string; itemId: string; count: number }
     | { type: 'equip'; slot: string }
     | { type: 'realm'; realmIndex: number }
+    | { type: 'explore'; nodeId: string }
+    | { type: 'puzzle'; puzzleId: string }
 ): void {
   for (const q of QUESTS) {
+    if (q.modId && !isModEnabled(state, q.modId)) continue;
     const entry = state.quests[q.id];
     if (!entry || entry.status !== 'active') continue;
 
@@ -177,6 +214,14 @@ export function notifyQuestEvent(
         if (event.realmIndex >= Number(obj.targetId)) {
           entry.progress[idx] = obj.required;
         }
+      } else if (event.type === 'explore' && obj.type === 'explore') {
+        if (obj.targetId === event.nodeId) {
+          entry.progress[idx] = obj.required;
+        }
+      } else if (event.type === 'puzzle' && obj.type === 'puzzle') {
+        if (obj.targetId === event.puzzleId) {
+          entry.progress[idx] = obj.required;
+        }
       }
     });
 
@@ -188,7 +233,10 @@ export function notifyQuestEvent(
 }
 
 export function syncQuestProgress(state: GameState): void {
+  const completedNodes = state.exploration?.completedNodes ?? [];
+  const puzzles = state.exploration?.puzzles ?? {};
   for (const q of QUESTS) {
+    if (q.modId && !isModEnabled(state, q.modId)) continue;
     const entry = state.quests[q.id];
     if (!entry || entry.status !== 'active') continue;
     q.objectives.forEach((obj, idx) => {
@@ -203,6 +251,12 @@ export function syncQuestProgress(state: GameState): void {
       }
       if (obj.type === 'gather' && getItemCount(state, obj.targetId) >= obj.required) {
         entry.progress[idx] = Math.max(entry.progress[idx], obj.required);
+      }
+      if (obj.type === 'explore' && completedNodes.includes(obj.targetId)) {
+        entry.progress[idx] = obj.required;
+      }
+      if (obj.type === 'puzzle' && puzzles[obj.targetId]?.solved) {
+        entry.progress[idx] = obj.required;
       }
     });
     if (q.objectives.every((obj, idx) => entry.progress[idx] >= obj.required)) {
@@ -233,6 +287,11 @@ export function claimQuestReward(
       addItemToInventory(state, it.itemId, it.count);
     }
   }
+  if (r.plotFlags) {
+    for (const flag of r.plotFlags) {
+      grantPlotFlag(state, flag);
+    }
+  }
   if (r.techniqueId && !state.techniques[r.techniqueId] && TECHNIQUES[r.techniqueId]) {
     const equippedCount = Object.values(state.techniques).filter((t) => t.equipped).length;
     const maxSlots = getUnlockedTechniqueSlots(state.realmIndex);
@@ -248,6 +307,7 @@ export function claimQuestReward(
   }
 
   appendLog(state, 'quest', `领取任务奖励：【${def.title}】完成！`, 'gold');
+  syncUnlockedMaps(state);
 
   // Auto-offer next main quest if available
   const nextAvailable = getAvailableQuests(state).filter((q) => q.type === 'main');
@@ -255,6 +315,70 @@ export function claimQuestReward(
     acceptQuest(state, nq.id);
   }
   return { ok: true };
+}
+
+export interface QuestDestination {
+  tab: 'equipment' | 'combat' | 'skills' | 'crafting' | 'cultivation' | 'map' | 'exploration';
+  mapId?: string;
+  mapLocked?: boolean;
+  label: string;
+  toast?: string;
+}
+
+export function resolveQuestDestination(
+  state: GameState,
+  questId: string
+): QuestDestination | null {
+  const def = QUESTS.find((q) => q.id === questId);
+  if (!def || def.objectives.length === 0) return null;
+
+  const entry = state.quests[questId];
+  const nextIdx = def.objectives.findIndex(
+    (obj, idx) => (entry?.progress[idx] ?? 0) < obj.required
+  );
+  const obj = def.objectives[nextIdx >= 0 ? nextIdx : 0];
+
+  switch (obj.type) {
+    case 'equip':
+      return { tab: 'equipment', label: '角色装备' };
+    case 'gather':
+      return { tab: 'skills', label: '生活采集' };
+    case 'craft':
+      return { tab: 'crafting', label: '工坊制作' };
+    case 'realm':
+      return { tab: 'cultivation', label: '境界修炼' };
+    case 'explore':
+    case 'puzzle':
+      return { tab: 'exploration', label: '古迹探索' };
+    case 'kill':
+    case 'boss': {
+      const targetMapId =
+        obj.targetId === 'any_bamboo'
+          ? 'bamboo_forest'
+          : MONSTERS[obj.targetId]?.mapId;
+      const targetMap = targetMapId ? getDisplayMap(state, targetMapId) : undefined;
+
+      if (targetMapId && state.unlockedMaps.includes(targetMapId)) {
+        return {
+          tab: 'combat',
+          mapId: targetMapId,
+          mapLocked: false,
+          label: targetMap ? `挂机战斗 · ${targetMap.name}` : '挂机战斗',
+        };
+      }
+      return {
+        tab: 'map',
+        mapId: targetMapId,
+        mapLocked: true,
+        label: '世界地图',
+        toast: targetMap
+          ? `目标区域【${targetMap.name}】尚未解锁，请先提升境界后再前往挑战。`
+          : '请前往世界地图查看目标区域解锁条件。',
+      };
+    }
+    default:
+      return { tab: 'combat', label: '挂机战斗' };
+  }
 }
 
 export function buyFromNpcShop(

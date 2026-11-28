@@ -2,9 +2,27 @@ import { ITEMS, RARITY_META } from '../data/items';
 import { MAPS, MONSTERS } from '../data/maps';
 import { ELEMENT_LABELS } from '../data/realms';
 import { PETS, TECHNIQUES } from '../data/techniques';
+import { formatCompactCn } from '../format';
 import { GameState, MonsterDefinition, MonsterTier } from '../types';
+import { syncAllWorldLore } from './characterAppearanceSystem';
+import {
+  applyCombatPreset,
+  ensureCombatBuildState,
+  pickStrategyTargetMonster,
+  selectAutoCombatSkill,
+  tickCombatBuffs,
+  tryAutoConsumeBuffPill,
+} from './combatBuildSystem';
 import { getElementCombatMultiplier } from './elementSystem';
 import { addItemToInventory, removeItemFromInventory } from './inventorySystem';
+import {
+  getDisplayItem,
+  getDisplayMap,
+  getDisplayMonster,
+  getVisibleMonsters,
+  isModEnabled,
+} from './modSystem';
+import { rollDropWithPity } from './pityAndSupplySystem';
 import {
   appendLog,
   checkAndGrantAchievements,
@@ -15,6 +33,7 @@ import {
 } from './questSystem';
 import { addSkillXp, getWeaponSkillId } from './skillSystem';
 import { computeDerivedStats } from './statsSystem';
+import { getKunpengActiveBonuses, syncTenFiendsProgress } from './tenFiendsSystem';
 
 export function startCombatActivity(
   state: GameState,
@@ -25,6 +44,9 @@ export function startCombatActivity(
   const map = MAPS[mapId];
   const monster = MONSTERS[monsterId];
   if (!map || !monster) return { ok: false, reason: '目标区域或怪物不存在。' };
+  if ((map.modId && !isModEnabled(state, map.modId)) || (monster.modId && !isModEnabled(state, monster.modId))) {
+    return { ok: false, reason: '该区域或敌人属于未启用的 Mod 扩展包。' };
+  }
   if (!state.unlockedMaps.includes(mapId)) {
     return { ok: false, reason: '尚未解锁该冒险地图。' };
   }
@@ -44,16 +66,30 @@ export function startCombatActivity(
   state.combat.monsterAttackTimer = 0;
   state.combat.respawnTimer = 0;
 
+  // Auto-switch preset on boss if configured
+  const cb = ensureCombatBuildState(state);
+  if (monster.tier === 'boss' && cb.strategy.autoSwitchPresetOnBoss && cb.strategy.bossPresetId) {
+    if (cb.activePresetId !== cb.strategy.bossPresetId) {
+      const sw = applyCombatPreset(state, cb.strategy.bossPresetId);
+      if (sw.ok) {
+        appendLog(state, 'combat', `遭遇首领，自动切换预设：${sw.message}`, 'gold');
+      }
+    }
+  }
+
+  const displayMap = getDisplayMap(state, mapId);
+  const displayMonster = getDisplayMonster(state, monsterId) ?? monster;
   appendLog(
     state,
     'combat',
-    `进入【${map.name}】，迎战 ${monster.name}（Lv.${monster.level}）！`
+    `进入【${displayMap.name}】，迎战 ${displayMonster.name}（Lv.${monster.level}）！`
   );
   return { ok: true };
 }
 
 function tryAutoHeal(state: GameState, maxHp: number, maxQi: number): boolean {
-  if (state.currentHp / maxHp > state.settings.autoEatThreshold) return false;
+  const threshold = state.combatBuild?.strategy?.healThreshold ?? state.settings.autoEatThreshold;
+  if (state.currentHp / maxHp > threshold) return false;
 
   const preferred = state.settings.autoPotionItemId;
   let candidate =
@@ -86,15 +122,22 @@ function tryAutoHeal(state: GameState, maxHp: number, maxQi: number): boolean {
 }
 
 function pickNextMonsterInMap(
+  state: GameState,
   mapId: string,
   baseMonsterId: string,
   tier: MonsterTier,
   rng: () => number
 ): MonsterDefinition {
+  const cb = ensureCombatBuildState(state);
+  if (cb.strategy.targetPriority !== 'normal_first' || cb.strategy.autoChallengeBoss) {
+    const visible = getVisibleMonsters(state, mapId);
+    const picked = pickStrategyTargetMonster(state, visible, rng);
+    if (picked) return picked;
+  }
   // Chance to encounter treasure monster while auto-grinding normal mobs
   if (tier === 'normal' && rng() < 0.05) {
     const treasure = Object.values(MONSTERS).find(
-      (m) => m.mapId === mapId && m.tier === 'treasure'
+      (m) => m.mapId === mapId && m.tier === 'treasure' && (!m.modId || isModEnabled(state, m.modId))
     );
     if (treasure) return treasure;
   }
@@ -109,6 +152,7 @@ export function tickCombat(
   const result = { playerHit: false, monsterHit: false, killed: false };
   if (state.activity.type !== 'combat') return result;
 
+  tickCombatBuffs(state, dt);
   const stats = computeDerivedStats(state);
 
   // Tick skill cooldowns
@@ -116,14 +160,15 @@ export function tickCombat(
     state.combat.skillCooldowns[key] = Math.max(0, state.combat.skillCooldowns[key] - dt);
   }
 
-  // Passive Qi regen in battle
-  state.currentQi = Math.min(stats.maxQi, state.currentQi + (2.5 + stats.attributes.boneRoot * 0.12) * dt);
+  // Passive Qi regen in battle (includes Five Elements & gear qiRegen)
+  state.currentQi = Math.min(stats.maxQi, state.currentQi + stats.qiRegen * dt);
 
   // Waiting for respawn
   if (state.combat.respawnTimer > 0) {
     state.combat.respawnTimer -= dt;
     if (state.combat.respawnTimer <= 0) {
       const nextMob = pickNextMonsterInMap(
+        state,
         state.activity.mapId,
         state.activity.monsterId,
         state.activity.targetTier,
@@ -142,10 +187,18 @@ export function tickCombat(
     return result;
   }
 
-  const monster = state.combat.activeMonsterId ? MONSTERS[state.combat.activeMonsterId] : undefined;
+  const monster = state.combat.activeMonsterId
+    ? getDisplayMonster(state, state.combat.activeMonsterId)
+    : undefined;
   if (!monster) {
     state.combat.respawnTimer = 0.5;
     return result;
+  }
+
+  // Auto-consume buff pills if configured
+  const buffMsg = tryAutoConsumeBuffPill(state, monster.tier);
+  if (buffMsg) {
+    appendLog(state, 'combat', buffMsg, 'gold');
   }
 
   // Player Attack Tick
@@ -156,32 +209,38 @@ export function tickCombat(
     result.playerHit = true;
     state.combat.lastPlayerHitAt = Date.now();
 
-    // Check active technique cast
+    // Check active technique cast via Stage 6 strategy priority & conditions
     let skillUsed: {
+      id: string;
       name: string;
       dmgMult: number;
       element?: MonsterDefinition['element'];
       healRatio?: number;
+      isSpell?: boolean;
     } | null = null;
 
-    if (state.settings.autoCastSkills) {
-      for (const tp of Object.values(state.techniques)) {
-        if (!tp.equipped) continue;
-        const tDef = TECHNIQUES[tp.id];
-        if (!tDef?.activeSkill) continue;
-        const cd = state.combat.skillCooldowns[tp.id] ?? 0;
-        if (cd <= 0 && state.currentQi >= tDef.activeSkill.qiCost) {
-          state.currentQi -= tDef.activeSkill.qiCost;
-          state.combat.skillCooldowns[tp.id] = tDef.activeSkill.cooldownSec;
-          tp.proficiency += 4;
-          skillUsed = {
-            name: tDef.activeSkill.name,
-            dmgMult: tDef.activeSkill.dmgMultiplier * (1 + (tp.level - 1) * 0.04),
-            element: tDef.activeSkill.element,
-            healRatio: tDef.activeSkill.healRatio,
-          };
-          break;
-        }
+    const chosenSkillId = selectAutoCombatSkill(state, stats, monster);
+    if (chosenSkillId) {
+      const tp = state.techniques[chosenSkillId];
+      const tDef = TECHNIQUES[chosenSkillId];
+      if (tp && tDef?.activeSkill) {
+        state.currentQi -= tDef.activeSkill.qiCost;
+        state.combat.skillCooldowns[tp.id] = tDef.activeSkill.cooldownSec;
+        tp.proficiency += 4;
+        const kpBonus = getKunpengActiveBonuses(state);
+        const isKunpengSkill =
+          tp.id === 'tech_kunpeng_swift_step' ||
+          tp.id === 'tech_kunpeng_yinyang_wing' ||
+          tp.id === 'tech_kunpeng_art';
+        const kpMult = isKunpengSkill ? 1 + kpBonus.kunpengSkillMult : 1;
+        skillUsed = {
+          id: tp.id,
+          name: tDef.activeSkill.name,
+          dmgMult: tDef.activeSkill.dmgMultiplier * (1 + (tp.level - 1) * 0.04) * kpMult,
+          element: tDef.activeSkill.element,
+          healRatio: tDef.activeSkill.healRatio,
+          isSpell: tDef.category === 'spell' || tDef.category === 'fiveElement',
+        };
       }
     }
 
@@ -196,17 +255,81 @@ export function tickCombat(
       const elCalc = getElementCombatMultiplier(attackElement, monster.element);
       const elementFlat = attackElement ? stats.elementDmg[attackElement] ?? 0 : 0;
 
-      const rawAtk = (stats.atk + elementFlat * 0.65) * (skillUsed?.dmgMult ?? 1.0);
-      const mitigation = Math.max(1, rawAtk - monster.def * 0.65);
+      // Style-specific offensive calculations
+      const styleId = stats.activeStyleId;
+      const effectiveDefFactor = Math.max(0.15, 1 - stats.armorPen);
+      const elementPenFactor = styleId === 'five_elements' ? Math.max(0.1, 1 - stats.elementPen) : 1;
+
+      const physicalPart = Math.max(1, stats.atk * (skillUsed?.dmgMult ?? 1.0) - monster.def * 0.65 * effectiveDefFactor);
+      const elementalPart = Math.max(
+        0,
+        elementFlat * (styleId === 'five_elements' ? 1.15 : 0.65) * (skillUsed?.dmgMult ?? 1.0) -
+          monster.def * 0.15 * elementPenFactor
+      );
+      let baseMitigated = physicalPart + elementalPart;
+
+      // Sword style: swordQiDmg bonus
+      if (stats.swordQiDmg > 0 && (styleId === 'sword' || weaponDef?.weaponType === 'sword')) {
+        baseMitigated += stats.swordQiDmg * (skillUsed ? 1.45 : 1.0);
+      }
+
+      // Blade style: execute bonus when enemy HP <= 35%
+      const enemyHpRatio =
+        state.combat.monsterMaxHp > 0 ? state.combat.monsterHp / state.combat.monsterMaxHp : 1;
+      let executeTriggered = false;
+      if (stats.executeDmg > 0 && enemyHpRatio <= 0.35) {
+        baseMitigated *= 1 + stats.executeDmg;
+        executeTriggered = true;
+      }
+
+      // Body style: low-HP tenacity burst
+      if (styleId === 'body' && stats.maxHp > 0 && state.currentHp / stats.maxHp <= 0.5) {
+        baseMitigated *= 1.18;
+      }
+
+      // Kunpeng / Beihai water adaptation bonus
+      if (stats.waterAdaptBonus > 0) {
+        baseMitigated *= 1 + stats.waterAdaptBonus;
+      }
+
+      // Five elements chain resonance on element overcome
+      let resonanceTag = '';
+      if (styleId === 'five_elements' && elCalc.relation === 'overcome') {
+        baseMitigated *= 1.18;
+        resonanceTag = '·五行连携';
+      }
+
       const variance = 0.92 + rng() * 0.16;
-      const isCrit = rng() < stats.critRate;
-      const finalDmg = Math.max(
+      const effectiveCritRate =
+        skillUsed?.isSpell || styleId === 'five_elements'
+          ? Math.min(0.9, stats.critRate + stats.spellCrit * 0.6)
+          : stats.critRate;
+      const isCrit = rng() < effectiveCritRate;
+      let finalDmg = Math.max(
         1,
-        Math.round(mitigation * variance * elCalc.multiplier * (isCrit ? stats.critDmg : 1))
+        Math.round(baseMitigated * variance * elCalc.multiplier * (isCrit ? stats.critDmg : 1))
       );
 
+      // Combo follow-up strike (Sword / Agility / Kunpeng)
+      let comboTriggered = false;
+      if (stats.comboRate > 0 && rng() < stats.comboRate) {
+        comboTriggered = true;
+        const comboBonus = Math.max(
+          1,
+          Math.round(finalDmg * (styleId === 'sword' || stats.kunpengStage >= 4 ? 0.48 : 0.35))
+        );
+        finalDmg += comboBonus;
+      }
+
       state.combat.monsterHp = Math.max(0, state.combat.monsterHp - finalDmg);
-      state.combat.lastDamageText = isCrit ? `暴击 -${finalDmg}` : `-${finalDmg}`;
+      const tags: string[] = [];
+      if (isCrit) tags.push('暴击');
+      if (comboTriggered) tags.push('连击');
+      if (executeTriggered) tags.push('斩杀');
+      state.combat.lastDamageText =
+        tags.length > 0
+          ? `${tags.join('·')} -${formatCompactCn(finalDmg)}`
+          : `-${formatCompactCn(finalDmg)}`;
 
       if (skillUsed?.healRatio) {
         const healAmt = Math.round(stats.maxHp * skillUsed.healRatio);
@@ -215,14 +338,14 @@ export function tickCombat(
 
       const elTag =
         elCalc.relation === 'overcome' && attackElement
-          ? `（${ELEMENT_LABELS[attackElement].name}克制）`
+          ? `（${ELEMENT_LABELS[attackElement].name}克制${resonanceTag}）`
           : '';
       const moveLabel = skillUsed ? `施展【${skillUsed.name}】` : '挥招攻击';
       appendLog(
         state,
         'combat',
-        `你${moveLabel}命中 ${monster.name}${elTag}，造成 ${finalDmg} 点${isCrit ? '暴击' : ''}伤害。`,
-        isCrit ? 'cinnabar' : undefined
+        `你${moveLabel}命中 ${monster.name}${elTag}，造成 ${formatCompactCn(finalDmg)} 点${tags.length > 0 ? tags.join('/') : ''}伤害。`,
+        isCrit || executeTriggered ? 'cinnabar' : comboTriggered ? 'gold' : undefined
       );
 
       // Combat weapon & footwork skill XP
@@ -256,15 +379,39 @@ export function tickCombat(
     result.monsterHit = true;
     state.combat.lastMonsterHitAt = Date.now();
 
-    const dodgeChance = Math.max(0.03, Math.min(0.65, stats.dodgeRate - (monster.hitRate - 0.85) * 0.5));
+    const dodgeChance = Math.max(0.03, Math.min(0.75, stats.dodgeRate - (monster.hitRate - 0.85) * 0.5));
     if (rng() < dodgeChance) {
       const { next: nextFoot } = addSkillXp(state.skills.footwork, Math.round(6 * stats.skillXpMult));
       state.skills.footwork = nextFoot;
-      appendLog(state, 'combat', `你身形微晃，灵巧闪避了 ${monster.name} 的反击！`);
+      // Agility style & Kunpeng Stage >= 2 dodge counter-strike
+      const kpBonus = getKunpengActiveBonuses(state);
+      if (kpBonus.hasDodgeCounter || stats.activeStyleId === 'agility') {
+        const counterMult = kpBonus.hasDodgeCounter ? 0.85 : 0.45;
+        const counterHit = Math.max(1, Math.round(Math.max(1, stats.atk - monster.def * 0.45) * counterMult));
+        state.combat.monsterHp = Math.max(0, state.combat.monsterHp - counterHit);
+        const label = kpBonus.hasDodgeCounter ? '鲲鹏极速反掠' : '身法掠影反击';
+        appendLog(
+          state,
+          'combat',
+          `你灵巧闪避 ${monster.name} 攻击并触发【${label}】，反击造成 ${formatCompactCn(counterHit)} 伤害！`,
+          'jade'
+        );
+        if (state.combat.monsterHp <= 0) {
+          result.killed = true;
+          handleMonsterDefeated(state, monster, rng);
+          return result;
+        }
+      } else {
+        appendLog(state, 'combat', `你身形微晃，灵巧闪避了 ${monster.name} 的反击！`);
+      }
     } else {
       const resRatio = monster.element ? Math.min(0.45, stats.elementRes[monster.element] ?? 0) : 0;
       const rawMonsterDmg = Math.max(1, monster.atk - stats.def * 0.72);
-      const dmg = Math.max(1, Math.round(rawMonsterDmg * (1 - resRatio) * (0.9 + rng() * 0.2)));
+      const totalMitigation = Math.min(
+        0.78,
+        resRatio + stats.dmgReduction + stats.waterAdaptBonus * 0.4
+      );
+      const dmg = Math.max(1, Math.round(rawMonsterDmg * (1 - totalMitigation) * (0.9 + rng() * 0.2)));
       state.currentHp = Math.max(0, state.currentHp - dmg);
 
       const { next: nextDef } = addSkillXp(
@@ -274,6 +421,26 @@ export function tickCombat(
       state.skills.defense = nextDef;
 
       appendLog(state, 'combat', `${monster.name} 反击命中，你受到 ${dmg} 点伤害。`);
+
+      // Body style & counterDmg retaliation on taking hit
+      if (state.currentHp > 0 && stats.counterDmg > 0) {
+        const retal = Math.max(
+          1,
+          Math.round((stats.def * 0.9 + stats.atk * 0.35) * stats.counterDmg)
+        );
+        state.combat.monsterHp = Math.max(0, state.combat.monsterHp - retal);
+        appendLog(
+          state,
+          'combat',
+          `触发【金刚反震】，震伤 ${monster.name} ${formatCompactCn(retal)} 点气血！`,
+          'gold'
+        );
+        if (state.combat.monsterHp <= 0) {
+          result.killed = true;
+          handleMonsterDefeated(state, monster, rng);
+          return result;
+        }
+      }
 
       // Try Auto-Heal
       tryAutoHeal(state, stats.maxHp, stats.maxQi);
@@ -333,9 +500,10 @@ function handleMonsterDefeated(
 
   const droppedLabels: string[] = [];
   for (const d of monster.drops) {
-    if (rng() <= d.chance * dropRateBonus) {
+    const rollRes = rollDropWithPity(state, monster, d, dropRateBonus, rng);
+    if (rollRes.dropped) {
       const qty = Math.floor(d.minQty + rng() * (d.maxQty - d.minQty + 1));
-      const itemDef = ITEMS[d.itemId];
+      const itemDef = getDisplayItem(state, d.itemId);
       if (!itemDef) continue;
 
       if (
@@ -353,13 +521,14 @@ function handleMonsterDefeated(
         rng,
       });
       const rName = added && itemDef.category === 'equipment' ? `[${RARITY_META[added.rarity].name}]` : '';
-      droppedLabels.push(`${rName}${itemDef.name}×${qty}`);
+      const pityTag = rollRes.pityTriggered ? '(保底)' : '';
+      droppedLabels.push(`${rName}${itemDef.name}×${qty}${pityTag}`);
       if (
         state.settings.rareDropAlert &&
         added &&
         ['rare', 'epic', 'legendary', 'artifact', 'immortal', 'primordial'].includes(added.rarity)
       ) {
-        appendLog(state, 'loot', `稀有掉落！获得 ${rName}${itemDef.name}！`, 'rare');
+        appendLog(state, 'loot', `稀有掉落！获得 ${rName}${itemDef.name}${pityTag}！`, 'rare');
       }
     }
   }
@@ -371,11 +540,16 @@ function handleMonsterDefeated(
   appendLog(
     state,
     'loot',
-    `击败 ${monster.name}！经验 +${monster.xpReward}、修为 +${monster.cultivationReward}、铜钱 +${copper}${stoneStr}${lootSummary}`,
+    `击败 ${monster.name}！经验 +${formatCompactCn(monster.xpReward)}、修为 +${formatCompactCn(monster.cultivationReward)}、铜钱 +${formatCompactCn(copper)}${stoneStr}${lootSummary}`,
     monster.tier === 'boss' || monster.tier === 'treasure' ? 'gold' : undefined
   );
 
   notifyQuestEvent(state, { type: 'kill', monsterId: monster.id, mapId: monster.mapId });
+  if (isModEnabled(state, 'perfect_zhetian')) {
+    syncAllWorldLore(state);
+    const tfEvents = syncTenFiendsProgress(state);
+    for (const ev of tfEvents) appendLog(state, 'realm', ev, 'rare');
+  }
   syncUnlockedMaps(state);
   checkAndGrantPets(state);
   checkAndGrantAchievements(state);

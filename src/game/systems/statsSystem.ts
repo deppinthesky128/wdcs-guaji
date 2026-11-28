@@ -1,18 +1,100 @@
+import { COMBAT_STYLES } from '../data/combatStylesData';
 import { ITEMS, RARITY_META } from '../data/items';
 import { ELEMENTS, getRealmByIndex } from '../data/realms';
 import { PETS, SECTS, TECHNIQUES } from '../data/techniques';
-import { BaseAttributes, DerivedStats, ElementType, GameState } from '../types';
+import { BaseAttributes, CombatStyleId, DerivedStats, ElementType, GameState } from '../types';
 import { getSpiritRootCultivationBonus, getSpiritRootElementBonus } from './elementSystem';
+import { isTechniqueActive } from './modSystem';
+import { getKunpengActiveBonuses, isBeihaiWaterMap } from './tenFiendsSystem';
+
+export const MIN_SINGLE_BASE_ATTRIBUTE = 1;
+export const MAX_SINGLE_BASE_ATTRIBUTE = 100_000_000;
+export const MAX_UNSPENT_ATTR_POINTS = 100_000_000;
+
+export const VALID_BASE_ATTRIBUTES: readonly (keyof BaseAttributes)[] = [
+  'strength',
+  'constitution',
+  'agility',
+  'boneRoot',
+  'comprehension',
+];
+
+/**
+ * Returns the quick-allocation increments to display for each base attribute:
+ * - Always shows +1 (disabled when < 1)
+ * - >= 5: +5
+ * - > 1,000: +100
+ * - > 10,000: +1,000
+ * - > 100,000: +10,000
+ */
+export function getAttributeAllocateIncrements(unspentAttrPoints: number): number[] {
+  const safePoints =
+    typeof unspentAttrPoints === 'number' && Number.isFinite(unspentAttrPoints)
+      ? Math.max(0, Math.floor(unspentAttrPoints))
+      : 0;
+  const increments: number[] = [1];
+  if (safePoints >= 5) increments.push(5);
+  if (safePoints > 1000) increments.push(100);
+  if (safePoints > 10000) increments.push(1000);
+  if (safePoints > 100000) increments.push(10000);
+  return increments;
+}
+
+export function clampSafeAttributeValue(value: unknown, fallback = 5): number {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return fallback;
+  const floored = Math.floor(value);
+  if (floored < MIN_SINGLE_BASE_ATTRIBUTE) return MIN_SINGLE_BASE_ATTRIBUTE;
+  if (floored > MAX_SINGLE_BASE_ATTRIBUTE) return MAX_SINGLE_BASE_ATTRIBUTE;
+  return floored;
+}
+
+export function clampSafeUnspentPoints(value: unknown): number {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return 0;
+  const floored = Math.floor(value);
+  if (floored < 0) return 0;
+  if (floored > MAX_UNSPENT_ATTR_POINTS) return MAX_UNSPENT_ATTR_POINTS;
+  return floored;
+}
+
+export function sanitizePlayerAttributes(state: GameState): void {
+  state.unspentAttrPoints = clampSafeUnspentPoints(state.unspentAttrPoints);
+  if (!state.baseAttributes || typeof state.baseAttributes !== 'object') {
+    state.baseAttributes = {
+      strength: 5,
+      constitution: 5,
+      agility: 5,
+      boneRoot: 5,
+      comprehension: 5,
+    };
+    return;
+  }
+  for (const key of VALID_BASE_ATTRIBUTES) {
+    state.baseAttributes[key] = clampSafeAttributeValue(state.baseAttributes[key], 5);
+  }
+}
+
+export function grantUnspentAttrPoints(state: GameState, delta: number): number {
+  const current = clampSafeUnspentPoints(state.unspentAttrPoints);
+  if (typeof delta !== 'number' || !Number.isFinite(delta) || delta <= 0) {
+    state.unspentAttrPoints = current;
+    return 0;
+  }
+  const safeDelta = Math.floor(delta);
+  const next = Math.min(MAX_UNSPENT_ATTR_POINTS, current + safeDelta);
+  const actualGranted = Math.max(0, next - current);
+  state.unspentAttrPoints = next;
+  return actualGranted;
+}
 
 export function computeDerivedStats(state: GameState): DerivedStats {
   const realm = getRealmByIndex(state.realmIndex);
 
   const attrs: BaseAttributes = {
-    strength: state.baseAttributes.strength,
-    constitution: state.baseAttributes.constitution,
-    agility: state.baseAttributes.agility,
-    boneRoot: state.baseAttributes.boneRoot,
-    comprehension: state.baseAttributes.comprehension,
+    strength: clampSafeAttributeValue(state.baseAttributes.strength, 5),
+    constitution: clampSafeAttributeValue(state.baseAttributes.constitution, 5),
+    agility: clampSafeAttributeValue(state.baseAttributes.agility, 5),
+    boneRoot: clampSafeAttributeValue(state.baseAttributes.boneRoot, 5),
+    comprehension: clampSafeAttributeValue(state.baseAttributes.comprehension, 5),
   };
 
   let bonusHp = realm.bonuses.hp;
@@ -25,6 +107,19 @@ export function computeDerivedStats(state: GameState): DerivedStats {
   let bonusDodgeRate = 0.04;
   let bonusAttackSpeed = 0.85;
   let cultivationMult = realm.bonuses.cultivationMult;
+
+  // Stage 6 combat build & style specialized stats
+  let swordQiDmg = 0;
+  let comboRate = 0;
+  let armorPen = 0;
+  let executeDmg = 0;
+  let dmgReduction = 0;
+  let counterDmg = 0;
+  let moveSpeed = 100;
+  let qiRegen = 2.5;
+  let spellCrit = 0;
+  let elementPen = 0;
+  let styleElementDmgPct = 0;
 
   const elementDmg: Record<ElementType, number> = {
     metal: 0,
@@ -67,6 +162,16 @@ export function computeDerivedStats(state: GameState): DerivedStats {
     if (bs.element && bs.elementDmg) {
       elementDmg[bs.element] += Math.round(bs.elementDmg * mult);
     }
+    if (bs.swordQiDmg) swordQiDmg += Math.round(bs.swordQiDmg * mult);
+    if (bs.comboRate) comboRate += bs.comboRate;
+    if (bs.armorPen) armorPen += bs.armorPen;
+    if (bs.executeDmg) executeDmg += bs.executeDmg;
+    if (bs.dmgReduction) dmgReduction += bs.dmgReduction;
+    if (bs.counterDmg) counterDmg += bs.counterDmg;
+    if (bs.moveSpeed) moveSpeed += Math.round(bs.moveSpeed * (1 + (eq.enhanceLevel ?? 0) * 0.04));
+    if (bs.qiRegen) qiRegen += bs.qiRegen;
+    if (bs.spellCrit) spellCrit += bs.spellCrit;
+    if (bs.elementPen) elementPen += bs.elementPen;
 
     if (eq.affixes) {
       for (const af of eq.affixes) {
@@ -93,6 +198,16 @@ export function computeDerivedStats(state: GameState): DerivedStats {
           case 'waterRes': elementRes.water += af.value; break;
           case 'fireRes': elementRes.fire += af.value; break;
           case 'earthRes': elementRes.earth += af.value; break;
+          case 'swordQiDmg': swordQiDmg += af.value; break;
+          case 'comboRate': comboRate += af.value; break;
+          case 'armorPen': armorPen += af.value; break;
+          case 'executeDmg': executeDmg += af.value; break;
+          case 'dmgReduction': dmgReduction += af.value; break;
+          case 'counterDmg': counterDmg += af.value; break;
+          case 'moveSpeed': moveSpeed += af.value; break;
+          case 'qiRegen': qiRegen += af.value; break;
+          case 'spellCrit': spellCrit += af.value; break;
+          case 'elementPen': elementPen += af.value; break;
         }
       }
     }
@@ -139,6 +254,7 @@ export function computeDerivedStats(state: GameState): DerivedStats {
   // 3. Equipped Martial Arts & Techniques
   for (const tp of Object.values(state.techniques)) {
     if (!tp.equipped) continue;
+    if (!isTechniqueActive(state, tp.id)) continue;
     const def = TECHNIQUES[tp.id];
     if (!def) continue;
     const p = def.passivePerLevel;
@@ -200,10 +316,71 @@ export function computeDerivedStats(state: GameState): DerivedStats {
     }
   }
 
-  const critRate = Math.min(0.75, bonusCritRate + attrs.comprehension * 0.002 + attrs.agility * 0.0015);
-  const dodgeRate = Math.min(0.6, bonusDodgeRate + attrs.agility * 0.003);
+  // 8. Active Combat Style Passives (Stage 6)
+  const activeStyleId: CombatStyleId = state.combatBuild?.activeStyleId ?? 'sword';
+  const styleDef = COMBAT_STYLES[activeStyleId] ?? COMBAT_STYLES.sword;
+  const sp = styleDef.passives;
+  if (sp.atkPct) atk = Math.round(atk * (1 + sp.atkPct));
+  if (sp.defPct) def = Math.round(def * (1 + sp.defPct));
+  if (sp.maxHpPct) maxHp = Math.round(maxHp * (1 + sp.maxHpPct));
+  if (sp.critRate) bonusCritRate += sp.critRate;
+  if (sp.critDmg) bonusCritDmg += sp.critDmg;
+  if (sp.dodgeRate) bonusDodgeRate += sp.dodgeRate;
+  if (sp.attackSpeed) bonusAttackSpeed += sp.attackSpeed;
+  if (sp.swordQiDmg) swordQiDmg += sp.swordQiDmg;
+  if (sp.comboRate) comboRate += sp.comboRate;
+  if (sp.armorPen) armorPen += sp.armorPen;
+  if (sp.executeDmg) executeDmg += sp.executeDmg;
+  if (sp.dmgReduction) dmgReduction += sp.dmgReduction;
+  if (sp.counterDmg) counterDmg += sp.counterDmg;
+  if (sp.moveSpeed) moveSpeed += sp.moveSpeed;
+  if (sp.qiRegen) qiRegen += sp.qiRegen;
+  if (sp.spellCrit) spellCrit += sp.spellCrit;
+  if (sp.elementPen) elementPen += sp.elementPen;
+  if (sp.elementDmgPct) styleElementDmgPct += sp.elementDmgPct;
+
+  // 9. Active Combat Buff Pills (Stage 6)
+  for (const buff of state.combatBuild?.activeBuffs ?? []) {
+    if (buff.remainingSec <= 0) continue;
+    if (buff.atkPct) atk = Math.round(atk * (1 + buff.atkPct));
+    if (buff.defPct) def = Math.round(def * (1 + buff.defPct));
+    if (buff.critRate) bonusCritRate += buff.critRate;
+    if (buff.dodgeRate) bonusDodgeRate += buff.dodgeRate;
+    if (buff.elementDmgPct) styleElementDmgPct += buff.elementDmgPct;
+  }
+
+  // 10. Ten Fiends · Kunpeng Inheritance Bonuses (Stage 6)
+  const kpBonus = getKunpengActiveBonuses(state);
+  if (kpBonus.stage > 0) {
+    bonusDodgeRate += kpBonus.dodgeRate;
+    bonusAttackSpeed += kpBonus.attackSpeed;
+    moveSpeed += kpBonus.moveSpeed;
+    comboRate += kpBonus.comboRate;
+    if (kpBonus.agilityToAtkRatio > 0) {
+      atk += Math.round(attrs.agility * 2.4 * kpBonus.agilityToAtkRatio + atk * kpBonus.agilityToAtkRatio * 0.28);
+    }
+  }
+  const waterAdaptBonus = isBeihaiWaterMap(state.currentMapId) ? kpBonus.waterAdaptBonus : 0;
+
+  if (styleElementDmgPct > 0) {
+    for (const el of ELEMENTS) {
+      elementDmg[el] = Math.round(elementDmg[el] * (1 + styleElementDmgPct));
+    }
+  }
+
+  const critRate = Math.min(0.85, bonusCritRate + attrs.comprehension * 0.002 + attrs.agility * 0.0015);
+  const dodgeRate = Math.min(0.72, bonusDodgeRate + attrs.agility * 0.003);
   const hitRate = Math.min(0.99, bonusHitRate + attrs.agility * 0.0015);
-  const attackSpeed = Math.min(2.6, Number((bonusAttackSpeed + attrs.agility * 0.006).toFixed(2)));
+  const attackSpeed = Math.min(3.2, Number((bonusAttackSpeed + attrs.agility * 0.006).toFixed(2)));
+  const clampedComboRate = Math.min(0.65, Number(comboRate.toFixed(3)));
+  const clampedArmorPen = Math.min(0.65, Number(armorPen.toFixed(3)));
+  const clampedExecuteDmg = Math.min(0.9, Number(executeDmg.toFixed(3)));
+  const clampedDmgReduction = Math.min(0.55, Number(dmgReduction.toFixed(3)));
+  const clampedCounterDmg = Math.min(1.2, Number(counterDmg.toFixed(3)));
+  const clampedSpellCrit = Math.min(0.75, Number((spellCrit + attrs.comprehension * 0.0015).toFixed(3)));
+  const clampedElementPen = Math.min(0.65, Number(elementPen.toFixed(3)));
+  const finalQiRegen = Number((qiRegen + attrs.boneRoot * 0.12).toFixed(2));
+  const finalMoveSpeed = Math.round(moveSpeed + attrs.agility * 0.35 + footLvl * 0.8);
 
   const cultivationRate = Number(
     ((3.5 + attrs.boneRoot * 0.45 + attrs.comprehension * 0.25) * cultivationMult * rootCultBonus).toFixed(2)
@@ -215,6 +392,17 @@ export function computeDerivedStats(state: GameState): DerivedStats {
       : 0;
 
   const totalElDmg = ELEMENTS.reduce((sum, el) => sum + elementDmg[el], 0);
+  const styleSynergyPower = Math.round(
+    swordQiDmg * 2.2 +
+      clampedComboRate * 420 +
+      clampedArmorPen * 380 +
+      clampedExecuteDmg * 260 +
+      clampedDmgReduction * 480 +
+      clampedCounterDmg * 320 +
+      clampedSpellCrit * 320 +
+      clampedElementPen * 380 +
+      (finalMoveSpeed - 100) * 1.5
+  );
   const combatPower = Math.round(
     atk * 3.2 +
       def * 2.4 +
@@ -224,7 +412,8 @@ export function computeDerivedStats(state: GameState): DerivedStats {
       critRate * 250 +
       dodgeRate * 200 +
       attackSpeed * 60 +
-      spiritSense * 1.5
+      spiritSense * 1.5 +
+      styleSynergyPower
   );
 
   return {
@@ -244,6 +433,19 @@ export function computeDerivedStats(state: GameState): DerivedStats {
     combatPower,
     spiritSense,
     attributes: attrs,
+    swordQiDmg,
+    comboRate: clampedComboRate,
+    armorPen: clampedArmorPen,
+    executeDmg: clampedExecuteDmg,
+    dmgReduction: clampedDmgReduction,
+    counterDmg: clampedCounterDmg,
+    moveSpeed: finalMoveSpeed,
+    qiRegen: finalQiRegen,
+    spellCrit: clampedSpellCrit,
+    elementPen: clampedElementPen,
+    waterAdaptBonus,
+    activeStyleId,
+    kunpengStage: kpBonus.stage,
   };
 }
 

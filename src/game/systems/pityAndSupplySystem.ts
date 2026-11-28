@@ -1,0 +1,396 @@
+import { EXPLORATION_NODES, EXPLORATION_PUZZLES } from '../data/explorationData';
+import { ITEMS } from '../data/items';
+import { MAPS, MONSTERS, NPCS } from '../data/maps';
+import { REALMS } from '../data/realms';
+import { CRAFTING_RECIPES, GATHERING_ACTIONS } from '../data/skills';
+import { QUESTS, SECTS } from '../data/techniques';
+import { TEN_FIEND_LIST } from '../data/tenFiendsData';
+import { DropEntry, GameState, MonsterDefinition } from '../types';
+import { getDisplayItem, getDisplayMap, getDisplayMonster, isModEnabled } from './modSystem';
+
+export function getDropPityKey(monsterId: string, itemId: string): string {
+  return `${monsterId}:${itemId}`;
+}
+
+/**
+ * Deterministic drop pity thresholds (anti-softlock guarantee):
+ * - Elite drops: 4 kills guaranteed
+ * - Boss / rare drops (chance <= 0.35): 6 kills guaranteed
+ * - Standard drops (< 100%): 8 kills guaranteed
+ */
+export function getDropPityThreshold(monster: MonsterDefinition, drop: DropEntry): number {
+  if (drop.chance >= 0.999) return 1;
+  if (monster.tier === 'elite') return 4;
+  if (monster.tier === 'boss' || drop.chance <= 0.35) return 6;
+  return 8;
+}
+
+/**
+ * Rolls a monster drop with persistent pity counter protection.
+ * Pity counters are stored on state.pityCounters and never reset on reload/map switch/Mod toggle.
+ */
+export function rollDropWithPity(
+  state: GameState,
+  monster: MonsterDefinition,
+  drop: DropEntry,
+  dropRateBonus: number,
+  rng: () => number
+): { dropped: boolean; pityTriggered: boolean; currentFailCount: number; threshold: number } {
+  if (!state.pityCounters) {
+    state.pityCounters = {};
+  }
+  const key = getDropPityKey(monster.id, drop.itemId);
+  const threshold = getDropPityThreshold(monster, drop);
+  const priorFails = state.pityCounters[key] ?? 0;
+
+  if (rng() <= drop.chance * dropRateBonus) {
+    state.pityCounters[key] = 0;
+    return { dropped: true, pityTriggered: false, currentFailCount: 0, threshold };
+  }
+
+  const nextFails = priorFails + 1;
+  if (nextFails >= threshold) {
+    state.pityCounters[key] = 0;
+    return { dropped: true, pityTriggered: true, currentFailCount: 0, threshold };
+  }
+
+  state.pityCounters[key] = nextFails;
+  return { dropped: false, pityTriggered: false, currentFailCount: nextFails, threshold };
+}
+
+/**
+ * Estimates combat power score for a monster using the same scale as player combatPower.
+ */
+export function estimateMonsterPower(monster: MonsterDefinition): number {
+  return Math.round(
+    monster.atk * 4.2 +
+      monster.def * 3.1 +
+      monster.hp * 0.16 +
+      monster.attackSpeed * 120
+  );
+}
+
+export interface PowerAuditEntry {
+  mapId: string;
+  mapName: string;
+  recommendedPower: number;
+  monsterId: string;
+  monsterName: string;
+  tier: MonsterDefinition['tier'];
+  estimatedPower: number;
+  ratioToMapBaseline: number;
+  status: 'ok' | 'warning' | 'cliff';
+  note: string;
+}
+
+export function auditCombatPowerCurve(state: GameState): PowerAuditEntry[] {
+  const entries: PowerAuditEntry[] = [];
+  const modActive = isModEnabled(state, 'perfect_zhetian');
+
+  for (const map of Object.values(MAPS)) {
+    if (map.modId && !modActive) continue;
+    if (map.type === 'safe') continue;
+    const mobs = Object.values(MONSTERS).filter(
+      (m) => m.mapId === map.id && (!m.modId || modActive)
+    );
+    if (mobs.length === 0) continue;
+
+    // Compare monsters against the map's normal/median baseline
+    const normalMobs = mobs.filter((m) => m.tier === 'normal');
+    const baseline =
+      normalMobs.length > 0
+        ? normalMobs.reduce((s, m) => s + estimateMonsterPower(m), 0) / normalMobs.length
+        : Math.max(1, estimateMonsterPower(mobs[0]));
+
+    const dMap = getDisplayMap(state, map.id);
+    for (const m of mobs) {
+      const dm = getDisplayMonster(state, m.id) ?? m;
+      const pwr = estimateMonsterPower(m);
+      const ratio = Number((pwr / Math.max(1, baseline)).toFixed(2));
+
+      let status: PowerAuditEntry['status'] = 'ok';
+      let note = '曲线平稳';
+      if (m.tier === 'normal' && (ratio < 0.55 || ratio > 1.5)) {
+        status = 'warning';
+        note = '普通怪偏离同图基准区间';
+      } else if (m.tier === 'elite' && ratio > 2.4) {
+        status = 'warning';
+        note = '精英怪高于同图基准较多';
+      } else if (m.tier === 'boss' && ratio > 3.5 && map.id !== 'sea_of_realms' && map.id !== 'imperial_pass') {
+        status = 'cliff';
+        note = '区域首领跨度偏大（需确保可先刷普通/精英养成）';
+      } else if (m.tier === 'boss' && (map.id === 'sea_of_realms' || map.id === 'imperial_pass')) {
+        note = '高阶多境界终极试炼图（真仙→仙帝阶梯首领）';
+      }
+
+      entries.push({
+        mapId: map.id,
+        mapName: dMap.name,
+        recommendedPower: map.recommendedPower,
+        monsterId: m.id,
+        monsterName: dm.name,
+        tier: m.tier,
+        estimatedPower: pwr,
+        ratioToMapBaseline: ratio,
+        status,
+        note,
+      });
+    }
+  }
+
+  return entries;
+}
+
+export interface MaterialSupplyAuditEntry {
+  itemId: string;
+  itemName: string;
+  usedBy: string[];
+  sources: string[];
+  hasAlternativeChannel: boolean;
+  status: 'ok' | 'single_source' | 'unreachable_error';
+}
+
+/**
+ * Verifies every item required by realms, crafting recipes, or quests has >=1 real source.
+ * Unreachable materials are flagged as 'unreachable_error' (red alert in diagnostics).
+ */
+export function auditMaterialSupplyChain(state: GameState): MaterialSupplyAuditEntry[] {
+  const modActive = isModEnabled(state, 'perfect_zhetian');
+  const usages = new Map<string, Set<string>>();
+
+  const recordUsage = (itemId: string, label: string) => {
+    if (!usages.has(itemId)) usages.set(itemId, new Set());
+    usages.get(itemId)!.add(label);
+  };
+
+  for (const r of REALMS) {
+    for (const reqItem of r.breakthroughReq.requiredItems ?? []) {
+      recordUsage(reqItem.itemId, `境界突破:${r.fullName}`);
+    }
+  }
+  for (const rec of CRAFTING_RECIPES) {
+    if (rec.modId && !modActive) continue;
+    for (const ing of rec.ingredients) {
+      recordUsage(ing.itemId, `工坊配方:${rec.name}`);
+    }
+  }
+  for (const q of QUESTS) {
+    if (q.modId && !modActive) continue;
+    for (const obj of q.objectives) {
+      if (obj.type === 'gather') {
+        recordUsage(obj.targetId, `任务需求:${q.title}`);
+      }
+    }
+  }
+  if (modActive) {
+    for (const node of EXPLORATION_NODES) {
+      for (const reqItem of node.requiredItems ?? []) {
+        recordUsage(reqItem.itemId, `古迹探索:${node.title}`);
+      }
+    }
+    for (const fiend of TEN_FIEND_LIST) {
+      for (const st of fiend.stages) {
+        if (st.futureLocked) continue;
+        for (const reqItem of st.requiredItems ?? []) {
+          recordUsage(reqItem.itemId, `十凶传承:${fiend.name}·${st.name}`);
+        }
+      }
+    }
+  }
+
+  // Build real source index
+  const sourceIndex = new Map<string, Set<string>>();
+  const addSource = (itemId: string, src: string) => {
+    if (!sourceIndex.has(itemId)) sourceIndex.set(itemId, new Set());
+    sourceIndex.get(itemId)!.add(src);
+  };
+
+  for (const act of GATHERING_ACTIONS) {
+    if (act.modId && !modActive) continue;
+    addSource(act.outputItemId, `采集:${act.name}`);
+    if (act.rareDrop) addSource(act.rareDrop.itemId, `采集稀有:${act.name}`);
+  }
+  for (const rec of CRAFTING_RECIPES) {
+    if (rec.modId && !modActive) continue;
+    addSource(rec.outputItemId, `制作合成:${rec.name}`);
+  }
+  for (const m of Object.values(MONSTERS)) {
+    if (m.modId && !modActive) continue;
+    const dm = getDisplayMonster(state, m.id) ?? m;
+    for (const d of m.drops) {
+      addSource(d.itemId, `怪物掉落(含保底):${dm.name}`);
+    }
+  }
+  for (const npc of Object.values(NPCS)) {
+    if (npc.modId && !modActive) continue;
+    for (const sh of npc.shopItems ?? []) {
+      addSource(sh.itemId, `NPC商店/兑换:${npc.name}`);
+    }
+  }
+  for (const sect of Object.values(SECTS)) {
+    for (const sh of sect.shopItems) {
+      addSource(sh.itemId, `宗门兑换:${sect.name}`);
+    }
+  }
+  if (modActive) {
+    for (const puz of Object.values(EXPLORATION_PUZZLES)) {
+      for (const it of puz.rewards.items ?? []) {
+        addSource(it.itemId, `解谜奖励:${puz.title}`);
+      }
+    }
+    for (const node of EXPLORATION_NODES) {
+      for (const it of node.rewards.items ?? []) {
+        addSource(it.itemId, `探索事件:${node.title}`);
+      }
+      if (node.npcDialogue?.grantItemBeforeComplete) {
+        addSource(
+          node.npcDialogue.grantItemBeforeComplete.itemId,
+          `NPC剧情对话:${node.title}`
+        );
+      }
+    }
+  }
+
+  const results: MaterialSupplyAuditEntry[] = [];
+  for (const [itemId, usedSet] of usages.entries()) {
+    const def = getDisplayItem(state, itemId) ?? ITEMS[itemId];
+    if (!def) continue;
+    if (def.modId && !modActive) continue;
+    const sources = Array.from(sourceIndex.get(itemId) ?? []);
+    const status: MaterialSupplyAuditEntry['status'] =
+      sources.length === 0
+        ? 'unreachable_error'
+        : sources.length === 1
+          ? 'single_source'
+          : 'ok';
+    results.push({
+      itemId,
+      itemName: def.name,
+      usedBy: Array.from(usedSet),
+      sources,
+      hasAlternativeChannel: sources.length >= 2,
+      status,
+    });
+  }
+
+  return results.sort((a, b) => {
+    const order = { unreachable_error: 0, single_source: 1, ok: 2 };
+    return order[a.status] - order[b.status];
+  });
+}
+
+export interface ExplorationGraphAuditResult {
+  hasCycles: boolean;
+  cyclePaths: string[];
+  recipeCycles?: string[];
+  unreachableMainNodes: string[];
+  missingPuzzleRefs: string[];
+  totalNodes: number;
+  totalPuzzles: number;
+}
+
+/**
+ * Checks exploration node prerequisites and map prereqMapIds for circular dependencies
+ * or broken references.
+ */
+export function auditExplorationGraph(state: GameState): ExplorationGraphAuditResult {
+  const modActive = isModEnabled(state, 'perfect_zhetian');
+  const nodes = EXPLORATION_NODES.filter((n) => !n.modId || modActive);
+  const nodeMap = new Map(nodes.map((n) => [n.id, n]));
+
+  const visiting = new Set<string>();
+  const visited = new Set<string>();
+  const cyclePaths: string[] = [];
+
+  const dfsNode = (id: string, stack: string[]) => {
+    if (visiting.has(id)) {
+      cyclePaths.push([...stack, id].join(' -> '));
+      return;
+    }
+    if (visited.has(id)) return;
+    visiting.add(id);
+    const node = nodeMap.get(id);
+    for (const dep of node?.requiredNodes ?? []) {
+      if (nodeMap.has(dep)) dfsNode(dep, [...stack, id]);
+    }
+    visiting.delete(id);
+    visited.add(id);
+  };
+
+  for (const n of nodes) dfsNode(n.id, []);
+
+  // Also check map prereqMapIds for cycles
+  const mapVisiting = new Set<string>();
+  const mapVisited = new Set<string>();
+  const dfsMap = (mapId: string, stack: string[]) => {
+    if (mapVisiting.has(mapId)) {
+      cyclePaths.push(`MAP:${[...stack, mapId].join(' -> ')}`);
+      return;
+    }
+    if (mapVisited.has(mapId)) return;
+    mapVisiting.add(mapId);
+    for (const dep of MAPS[mapId]?.prereqMapIds ?? []) {
+      if (MAPS[dep]) dfsMap(dep, [...stack, mapId]);
+    }
+    mapVisiting.delete(mapId);
+    mapVisited.add(mapId);
+  };
+  for (const m of Object.values(MAPS)) dfsMap(m.id, []);
+
+  const unreachableMainNodes: string[] = [];
+  const missingPuzzleRefs: string[] = [];
+
+  for (const n of nodes) {
+    if (n.puzzleId && !EXPLORATION_PUZZLES[n.puzzleId]) {
+      missingPuzzleRefs.push(`${n.id}:${n.puzzleId}`);
+    }
+    if (n.category === 'main') {
+      for (const dep of n.requiredNodes ?? []) {
+        const depNode = nodeMap.get(dep);
+        if (!depNode || depNode.category !== 'main') {
+          unreachableMainNodes.push(`${n.id} 依赖非主线或缺失节点 ${dep}`);
+        }
+      }
+    }
+  }
+
+  // Check crafting recipe item graph for circular dependencies (A needs B, B needs A)
+  const recipeEdges = new Map<string, string[]>();
+  for (const rec of CRAFTING_RECIPES) {
+    if (rec.modId && !modActive) continue;
+    const list = recipeEdges.get(rec.outputItemId) ?? [];
+    for (const ing of rec.ingredients) {
+      if (!list.includes(ing.itemId)) list.push(ing.itemId);
+    }
+    recipeEdges.set(rec.outputItemId, list);
+  }
+  const recVisiting = new Set<string>();
+  const recVisited = new Set<string>();
+  const recipeCycles: string[] = [];
+  const dfsRecipe = (itemId: string, stack: string[]) => {
+    if (recVisiting.has(itemId)) {
+      const cyc = `RECIPE:${[...stack, itemId].join(' -> ')}`;
+      recipeCycles.push(cyc);
+      cyclePaths.push(cyc);
+      return;
+    }
+    if (recVisited.has(itemId)) return;
+    recVisiting.add(itemId);
+    for (const dep of recipeEdges.get(itemId) ?? []) {
+      if (recipeEdges.has(dep)) dfsRecipe(dep, [...stack, itemId]);
+    }
+    recVisiting.delete(itemId);
+    recVisited.add(itemId);
+  };
+  for (const outId of recipeEdges.keys()) dfsRecipe(outId, []);
+
+  return {
+    hasCycles: cyclePaths.length > 0,
+    cyclePaths,
+    recipeCycles,
+    unreachableMainNodes,
+    missingPuzzleRefs,
+    totalNodes: nodes.length,
+    totalPuzzles: Object.values(EXPLORATION_PUZZLES).filter((p) => !p.modId || modActive).length,
+  };
+}

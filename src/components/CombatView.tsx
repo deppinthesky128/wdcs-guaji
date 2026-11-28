@@ -1,9 +1,41 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { COMBAT_STYLE_LIST, COMBAT_STYLES } from '../game/data/combatStylesData';
 import { ITEMS } from '../game/data/items';
-import { getMapMonsters, MAP_LIST, MAPS, MONSTERS } from '../game/data/maps';
+import { MONSTERS } from '../game/data/maps';
 import { ELEMENT_LABELS } from '../game/data/realms';
 import { TECHNIQUES } from '../game/data/techniques';
-import { AutoSettings, DerivedStats, GameState } from '../game/types';
+import { formatCompactCn } from '../game/format';
+import {
+  ensureCombatBuildState,
+  getActiveSkillsForStrategy,
+} from '../game/systems/combatBuildSystem';
+import {
+  getDisplayItem,
+  getDisplayMap,
+  getDisplayMonster,
+  getVisibleMaps,
+  getVisibleMonsters,
+  isTechniqueActive,
+} from '../game/systems/modSystem';
+import { getDropPityKey, getDropPityThreshold } from '../game/systems/pityAndSupplySystem';
+import {
+  AutoCombatStrategy,
+  AutoSettings,
+  CombatStyleId,
+  DerivedStats,
+  GameState,
+  SkillCastCondition,
+  SkillRuleEntry,
+  TargetPriority,
+} from '../game/types';
+
+const CAST_CONDITION_LABELS: Record<SkillCastCondition, string> = {
+  always: '冷却完毕即放',
+  boss_or_elite: '仅精英/首领',
+  enemy_low_hp: '敌方残血(≤35%)',
+  player_low_hp: '自身气血≤60%',
+  qi_above_50: '真气≥50%才放',
+};
 
 interface CombatViewProps {
   state: GameState;
@@ -11,6 +43,16 @@ interface CombatViewProps {
   onStartCombat: (mapId: string, monsterId: string, autoContinue: boolean) => void;
   onStopCombat: () => void;
   onUpdateSettings: (patch: Partial<AutoSettings>) => void;
+  onSelectCombatStyle: (styleId: CombatStyleId) => void;
+  onUpdateCombatStrategy: (patch: Partial<AutoCombatStrategy>) => void;
+  onReorderSkillRule: (techniqueId: string, direction: 'up' | 'down') => void;
+  onUpdateSkillRule: (
+    techniqueId: string,
+    patch: Partial<Pick<SkillRuleEntry, 'enabled' | 'condition'>>
+  ) => void;
+  onSaveCombatPreset: (name: string) => void;
+  onApplyCombatPreset: (presetId: string) => void;
+  onDeleteCombatPreset: (presetId: string) => void;
 }
 
 export const CombatView: React.FC<CombatViewProps> = ({
@@ -19,27 +61,54 @@ export const CombatView: React.FC<CombatViewProps> = ({
   onStartCombat,
   onStopCombat,
   onUpdateSettings,
+  onSelectCombatStyle,
+  onUpdateCombatStrategy,
+  onReorderSkillRule,
+  onUpdateSkillRule,
+  onSaveCombatPreset,
+  onApplyCombatPreset,
+  onDeleteCombatPreset,
 }) => {
-  const adventureMaps = MAP_LIST.filter(
-    (m) => m.type === 'adventure' && state.unlockedMaps.includes(m.id)
-  );
+  const adventureMaps = getVisibleMaps(state)
+    .filter((m) => state.unlockedMaps.includes(m.id) && getVisibleMonsters(state, m.id).length > 0)
+    .map((m) => getDisplayMap(state, m.id));
   const defaultMapId =
     state.activity.type === 'combat'
       ? state.activity.mapId
-      : MAPS[state.currentMapId]?.type === 'adventure'
+      : adventureMaps.some((m) => m.id === state.currentMapId)
         ? state.currentMapId
         : adventureMaps[0]?.id ?? 'bamboo_forest';
 
   const [selectedMapId, setSelectedMapId] = useState(defaultMapId);
-  const currentMap = MAPS[selectedMapId] ?? MAPS.bamboo_forest;
-  const mapMonsters = getMapMonsters(currentMap.id);
+  const [presetNameInput, setPresetNameInput] = useState('');
+  const [showStrategyDrawer, setShowStrategyDrawer] = useState(true);
+
+  const combatBuild = ensureCombatBuildState(state);
+  const activeStyle = COMBAT_STYLES[combatBuild.activeStyleId];
+  const skillRules = getActiveSkillsForStrategy(state);
+
+  useEffect(() => {
+    if (state.activity.type === 'combat') {
+      setSelectedMapId(state.activity.mapId);
+    } else if (adventureMaps.some((m) => m.id === state.currentMapId)) {
+      setSelectedMapId(state.currentMapId);
+    }
+  }, [state.activity, state.currentMapId]);
+
+  const safeSelectedMapId = adventureMaps.some((m) => m.id === selectedMapId)
+    ? selectedMapId
+    : adventureMaps[0]?.id ?? 'bamboo_forest';
+  const currentMap = getDisplayMap(state, safeSelectedMapId);
+  const mapMonsters = getVisibleMonsters(state, currentMap.id).map(
+    (mob) => getDisplayMonster(state, mob.id) ?? mob
+  );
 
   const isFighting = state.activity.type === 'combat';
   const activeMob =
     isFighting && state.combat.activeMonsterId
-      ? MONSTERS[state.combat.activeMonsterId]
+      ? getDisplayMonster(state, state.combat.activeMonsterId) ?? MONSTERS[state.combat.activeMonsterId]
       : isFighting && state.activity.type === 'combat'
-        ? MONSTERS[state.activity.monsterId]
+        ? getDisplayMonster(state, state.activity.monsterId) ?? MONSTERS[state.activity.monsterId]
         : null;
 
   const playerInterval = Math.max(0.35, 1 / Math.max(0.3, stats.attackSpeed));
@@ -62,7 +131,7 @@ export const CombatView: React.FC<CombatViewProps> = ({
     (i) => (ITEMS[i.itemId]?.consumeEffect?.healHp ?? 0) > 0
   );
   const equippedActiveSkills = Object.values(state.techniques)
-    .filter((t) => t.equipped && TECHNIQUES[t.id]?.activeSkill)
+    .filter((t) => t.equipped && isTechniqueActive(state, t.id) && TECHNIQUES[t.id]?.activeSkill)
     .map((t) => ({ progress: t, def: TECHNIQUES[t.id] }));
 
   return (
@@ -95,7 +164,7 @@ export const CombatView: React.FC<CombatViewProps> = ({
                 {state.playerName}
               </span>
               <span className="font-num text-xs text-[#E2C896]">
-                战力 {stats.combatPower}
+                战力 {formatCompactCn(stats.combatPower)}
               </span>
             </div>
 
@@ -103,7 +172,7 @@ export const CombatView: React.FC<CombatViewProps> = ({
               <div className="flex justify-between text-xs mb-1">
                 <span className="text-[#C87E72]">气血</span>
                 <span className="font-num">
-                  {Math.round(state.currentHp)} / {stats.maxHp}
+                  {formatCompactCn(Math.round(state.currentHp))} / {formatCompactCn(stats.maxHp)}
                 </span>
               </div>
               <div className="h-2.5 bg-[#0F1218] rounded-xs overflow-hidden">
@@ -128,11 +197,21 @@ export const CombatView: React.FC<CombatViewProps> = ({
             </div>
 
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#A8A090] font-num pt-1">
-              <span>攻 {stats.atk}</span>
-              <span>防 {stats.def}</span>
+              <span>攻 {formatCompactCn(stats.atk)}</span>
+              <span>防 {formatCompactCn(stats.def)}</span>
               <span>暴 {(stats.critRate * 100).toFixed(0)}%</span>
               <span>闪 {(stats.dodgeRate * 100).toFixed(0)}%</span>
+              <span className="text-[#E2C896]">{activeStyle.name}</span>
             </div>
+            {combatBuild.activeBuffs.length > 0 && (
+              <div className="flex flex-wrap gap-2 pt-1 text-[11px] font-num text-[#7EC8A7]">
+                {combatBuild.activeBuffs.map((b) => (
+                  <span key={b.id} className="px-1.5 py-0.5 bg-[#4C9A7A]/15 border border-[#4C9A7A]/35 rounded-xs">
+                    {b.name} {Math.ceil(b.remainingSec)}s
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Monster Side */}
@@ -174,7 +253,7 @@ export const CombatView: React.FC<CombatViewProps> = ({
                       {state.combat.respawnTimer > 0 ? '搜寻下一目标中...' : '敌方气血'}
                     </span>
                     <span className="font-num">
-                      {Math.round(state.combat.monsterHp)} / {activeMob.hp}
+                      {formatCompactCn(Math.round(state.combat.monsterHp))} / {formatCompactCn(activeMob.hp)}
                     </span>
                   </div>
                   <div className="h-2.5 bg-[#0F1218] rounded-xs overflow-hidden">
@@ -199,10 +278,10 @@ export const CombatView: React.FC<CombatViewProps> = ({
                 </div>
 
                 <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#A8A090] font-num pt-1">
-                  <span>攻 {activeMob.atk}</span>
-                  <span>防 {activeMob.def}</span>
-                  <span>经验 +{activeMob.xpReward}</span>
-                  <span>修为 +{activeMob.cultivationReward}</span>
+                  <span>攻 {formatCompactCn(activeMob.atk)}</span>
+                  <span>防 {formatCompactCn(activeMob.def)}</span>
+                  <span>经验 +{formatCompactCn(activeMob.xpReward)}</span>
+                  <span>修为 +{formatCompactCn(activeMob.cultivationReward)}</span>
                 </div>
               </>
             ) : (
@@ -272,6 +351,338 @@ export const CombatView: React.FC<CombatViewProps> = ({
         </div>
       </section>
 
+      {/* Stage 6: Combat Styles, Presets & Auto-Combat Strategy Workbench */}
+      <section
+        data-testid="combat-style-strategy-panel"
+        className="p-5 bg-[#151921] border border-[#C9A96E]/25 rounded-xs space-y-4"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-serif-title text-base font-bold text-[#E2C896]">
+              战斗流派与自动策略体系 · 当前：{activeStyle.name}
+            </h2>
+            <p className="text-[11px] text-[#9A9386] mt-0.5">
+              五大流派各有独立机制、优势与克制短板，可自由组合技能优先级、目标策略与多套方案预设。
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowStrategyDrawer((v) => !v)}
+            className="px-3 py-1 text-xs border border-[#E8E2D5]/15 text-[#BDB5A5] hover:text-[#F5EFE3] rounded-xs cursor-pointer"
+          >
+            {showStrategyDrawer ? '收起策略配置' : '展开策略配置'}
+          </button>
+        </div>
+
+        {/* Five Combat Styles Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          {COMBAT_STYLE_LIST.map((st) => {
+            const isSelected = combatBuild.activeStyleId === st.id;
+            return (
+              <button
+                key={st.id}
+                type="button"
+                data-testid={`combat-style-${st.id}`}
+                onClick={() => onSelectCombatStyle(st.id)}
+                className={`p-3 rounded-xs border text-left transition-colors cursor-pointer space-y-1.5 ${
+                  isSelected
+                    ? 'bg-[#202634] border-[#C9A96E]'
+                    : 'bg-[#191E28] border-[#E8E2D5]/10 hover:border-[#C9A96E]/45'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-1">
+                  <span className="text-sm font-bold text-[#F5EFE3]">{st.name}</span>
+                  {isSelected && (
+                    <span className="text-[10px] font-semibold text-[#E2C896]">当前启用</span>
+                  )}
+                </div>
+                <div className="text-[11px] text-[#E2C896]">{st.subtitle}</div>
+                <div className="text-[11px] text-[#7EC8A7] leading-snug">优：{st.advantageScenarios}</div>
+                <div className="text-[11px] text-[#C8867A] leading-snug">短：{st.weaknessScenarios}</div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Live Style Telemetry Strip */}
+        <div className="px-3.5 py-2.5 bg-[#12161E] border border-[#E8E2D5]/8 rounded-xs flex flex-wrap gap-x-5 gap-y-1 text-xs font-num text-[#D6CEBE]">
+          <span>连击 {(stats.comboRate * 100).toFixed(0)}%</span>
+          <span>剑气 +{formatCompactCn(stats.swordQiDmg)}</span>
+          <span>破甲 {(stats.armorPen * 100).toFixed(0)}%</span>
+          <span>斩杀 +{(stats.executeDmg * 100).toFixed(0)}%</span>
+          <span>减伤 {(stats.dmgReduction * 100).toFixed(0)}%</span>
+          <span>反击 +{(stats.counterDmg * 100).toFixed(0)}%</span>
+          <span>移速 {stats.moveSpeed.toFixed(0)}</span>
+          <span>法穿 {(stats.elementPen * 100).toFixed(0)}%</span>
+          <span>法暴 {(stats.spellCrit * 100).toFixed(0)}%</span>
+          <span>回蓝 +{stats.qiRegen.toFixed(1)}/s</span>
+          {stats.waterAdaptBonus > 0 && (
+            <span className="text-[#7EC8A7]">
+              北海水域增幅 +{(stats.waterAdaptBonus * 100).toFixed(0)}%
+            </span>
+          )}
+        </div>
+
+        {showStrategyDrawer && (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-1">
+            {/* Left: Skill Priority & Conditions */}
+            <div className="p-4 bg-[#191E28] border border-[#E8E2D5]/8 rounded-xs space-y-3">
+              <div className="flex items-center justify-between">
+                <h3 className="text-xs font-bold text-[#F5EFE3]">主动技能释放顺序与条件</h3>
+                <span className="text-[11px] text-[#8E8677]">按从上到下优先级施放</span>
+              </div>
+
+              {skillRules.length === 0 ? (
+                <div className="text-xs text-[#706A5F] py-3">
+                  当前未装配带主动招式的功法，请前往【武学功法】装配后配置优先级。
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  {skillRules.map((rule, idx) => {
+                    const def = TECHNIQUES[rule.techniqueId];
+                    if (!def?.activeSkill) return null;
+                    return (
+                      <div
+                        key={rule.techniqueId}
+                        className="p-2.5 bg-[#141820] border border-[#E8E2D5]/10 rounded-xs flex flex-wrap items-center justify-between gap-2 text-xs"
+                      >
+                        <div className="flex items-center gap-2 min-w-0">
+                          <input
+                            type="checkbox"
+                            checked={rule.enabled}
+                            onChange={(e) =>
+                              onUpdateSkillRule(rule.techniqueId, { enabled: e.target.checked })
+                            }
+                            className="accent-[#C9A96E]"
+                          />
+                          <span className="font-num text-[#8E8677]">#{idx + 1}</span>
+                          <span className="font-semibold text-[#E2C896] truncate">
+                            {def.activeSkill.name}
+                          </span>
+                          <span className="text-[10px] font-num text-[#787266]">
+                            耗气{def.activeSkill.qiCost}
+                          </span>
+                        </div>
+
+                        <div className="flex items-center gap-1.5">
+                          <select
+                            value={rule.condition}
+                            onChange={(e) =>
+                              onUpdateSkillRule(rule.techniqueId, {
+                                condition: e.target.value as SkillCastCondition,
+                              })
+                            }
+                            aria-label={`${def.activeSkill.name}释放条件`}
+                            className="bg-[#1A1F29] border border-[#E8E2D5]/15 px-2 py-1 rounded-xs text-[11px] text-[#F5EFE3]"
+                          >
+                            {(Object.keys(CAST_CONDITION_LABELS) as SkillCastCondition[]).map(
+                              (cond) => (
+                                <option key={cond} value={cond}>
+                                  {CAST_CONDITION_LABELS[cond]}
+                                </option>
+                              )
+                            )}
+                          </select>
+                          <button
+                            type="button"
+                            disabled={idx === 0}
+                            onClick={() => onReorderSkillRule(rule.techniqueId, 'up')}
+                            className="px-1.5 py-1 text-[11px] border border-[#E8E2D5]/15 text-[#BDB5A5] disabled:opacity-30 rounded-xs cursor-pointer"
+                          >
+                            ↑
+                          </button>
+                          <button
+                            type="button"
+                            disabled={idx === skillRules.length - 1}
+                            onClick={() => onReorderSkillRule(rule.techniqueId, 'down')}
+                            className="px-1.5 py-1 text-[11px] border border-[#E8E2D5]/15 text-[#BDB5A5] disabled:opacity-30 rounded-xs cursor-pointer"
+                          >
+                            ↓
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* Right: Strategy Parameters & Build Presets */}
+            <div className="space-y-3">
+              <div className="p-4 bg-[#191E28] border border-[#E8E2D5]/8 rounded-xs space-y-3 text-xs">
+                <h3 className="font-bold text-[#F5EFE3]">自动战斗策略参数</h3>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label className="space-y-1">
+                    <div className="flex justify-between text-[11px] text-[#A8A090]">
+                      <span>自动回血阈值</span>
+                      <span className="font-num text-[#E2C896]">
+                        {Math.round(combatBuild.strategy.healThreshold * 100)}%
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min={20}
+                      max={85}
+                      step={5}
+                      value={Math.round(combatBuild.strategy.healThreshold * 100)}
+                      onChange={(e) =>
+                        onUpdateCombatStrategy({ healThreshold: Number(e.target.value) / 100 })
+                      }
+                      className="w-full accent-[#C9A96E]"
+                    />
+                  </label>
+
+                  <label className="space-y-1">
+                    <div className="flex justify-between text-[11px] text-[#A8A090]">
+                      <span>低真气停放技能</span>
+                      <span className="font-num text-[#E2C896]">
+                        {Math.round(combatBuild.strategy.stopSkillBelowQiPct * 100)}%
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min={0}
+                      max={60}
+                      step={5}
+                      value={Math.round(combatBuild.strategy.stopSkillBelowQiPct * 100)}
+                      onChange={(e) =>
+                        onUpdateCombatStrategy({
+                          stopSkillBelowQiPct: Number(e.target.value) / 100,
+                        })
+                      }
+                      className="w-full accent-[#C9A96E]"
+                    />
+                  </label>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-4 pt-1">
+                  <label className="flex items-center gap-1.5 text-[#D6CEBE]">
+                    <span>目标优先</span>
+                    <select
+                      value={combatBuild.strategy.targetPriority}
+                      onChange={(e) =>
+                        onUpdateCombatStrategy({
+                          targetPriority: e.target.value as TargetPriority,
+                        })
+                      }
+                      className="bg-[#141820] border border-[#E8E2D5]/15 px-2 py-1 rounded-xs text-[11px] text-[#F5EFE3]"
+                    >
+                      <option value="normal_first">普通怪优先</option>
+                      <option value="elite_first">精英怪优先</option>
+                      <option value="boss_first">首领优先</option>
+                    </select>
+                  </label>
+
+                  <label className="flex items-center gap-1.5 text-[#D6CEBE] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={combatBuild.strategy.autoChallengeBoss}
+                      onChange={(e) =>
+                        onUpdateCombatStrategy({ autoChallengeBoss: e.target.checked })
+                      }
+                      className="accent-[#C9A96E]"
+                    />
+                    自动挑战首领
+                  </label>
+
+                  <label className="flex items-center gap-1.5 text-[#D6CEBE] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={combatBuild.strategy.autoUseBuffPills}
+                      onChange={(e) =>
+                        onUpdateCombatStrategy({ autoUseBuffPills: e.target.checked })
+                      }
+                      className="accent-[#C9A96E]"
+                    />
+                    自动服增益丹
+                  </label>
+
+                  <label className="flex items-center gap-1.5 text-[#D6CEBE] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={combatBuild.strategy.autoSwitchPresetOnBoss}
+                      onChange={(e) =>
+                        onUpdateCombatStrategy({ autoSwitchPresetOnBoss: e.target.checked })
+                      }
+                      className="accent-[#C9A96E]"
+                    />
+                    首领战自动切方案
+                  </label>
+                </div>
+              </div>
+
+              {/* Build Presets Manager */}
+              <div className="p-4 bg-[#191E28] border border-[#E8E2D5]/8 rounded-xs space-y-2.5 text-xs">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-bold text-[#F5EFE3]">
+                    流派配装方案预设（{combatBuild.presets.length}/12）
+                  </h3>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="text"
+                      value={presetNameInput}
+                      onChange={(e) => setPresetNameInput(e.target.value)}
+                      placeholder="新方案名称..."
+                      className="w-28 px-2 py-1 bg-[#12161E] border border-[#E8E2D5]/15 rounded-xs text-[11px] text-[#F5EFE3]"
+                    />
+                    <button
+                      type="button"
+                      data-testid="save-combat-preset-btn"
+                      onClick={() => {
+                        onSaveCombatPreset(presetNameInput);
+                        setPresetNameInput('');
+                      }}
+                      className="px-2.5 py-1 bg-[#C9A96E] hover:bg-[#D8BC87] text-[#111317] font-semibold rounded-xs cursor-pointer whitespace-nowrap"
+                    >
+                      保存当前
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  {combatBuild.presets.map((p) => {
+                    const isActive = combatBuild.activePresetId === p.id;
+                    const isCustom = p.id.startsWith('preset_custom_');
+                    return (
+                      <div
+                        key={p.id}
+                        className={`flex items-center border rounded-xs overflow-hidden ${
+                          isActive
+                            ? 'border-[#C9A96E] bg-[#C9A96E]/15'
+                            : 'border-[#E8E2D5]/12 bg-[#141820]'
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => onApplyCombatPreset(p.id)}
+                          className="px-2.5 py-1 text-[11px] text-[#F5EFE3] hover:text-[#E2C896] cursor-pointer"
+                        >
+                          {p.name}
+                          <span className="ml-1 text-[10px] text-[#8E8677]">
+                            ({COMBAT_STYLES[p.styleId]?.name})
+                          </span>
+                        </button>
+                        {isCustom && (
+                          <button
+                            type="button"
+                            onClick={() => onDeleteCombatPreset(p.id)}
+                            aria-label={`删除方案 ${p.name}`}
+                            className="px-1.5 py-1 text-[11px] text-[#C87E72] hover:bg-[#B84A39]/25 cursor-pointer border-l border-[#E8E2D5]/10"
+                          >
+                            ×
+                          </button>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </section>
+
       {/* Map & Monster Quick Selector */}
       <section className="p-5 bg-[#151921] border border-[#E8E2D5]/8 rounded-xs space-y-4">
         <div className="flex flex-wrap items-center gap-2 border-b border-[#E8E2D5]/8 pb-3">
@@ -331,11 +742,28 @@ export const CombatView: React.FC<CombatViewProps> = ({
                     <span className="font-num text-xs text-[#A8A090] shrink-0">Lv.{mob.level}</span>
                   </div>
                   <div className="text-[11px] text-[#8E8677] mt-1 font-num">
-                    HP {mob.hp} · 攻 {mob.atk} · 防 {mob.def}
+                    HP {formatCompactCn(mob.hp)} · 攻 {formatCompactCn(mob.atk)} · 防 {formatCompactCn(mob.def)}
                   </div>
                   <div className="text-[11px] text-[#A8A090] mt-1">
-                    掉落：{mob.drops.map((d) => ITEMS[d.itemId]?.name).join(' / ')}
+                    掉落：{mob.drops.map((d) => getDisplayItem(state, d.itemId)?.name).join(' / ')}
                   </div>
+                  {(() => {
+                    const pityBadges = mob.drops
+                      .map((d) => {
+                        const key = getDropPityKey(mob.id, d.itemId);
+                        const cnt = state.pityCounters?.[key] ?? 0;
+                        if (cnt <= 0) return null;
+                        const th = getDropPityThreshold(mob, d);
+                        return `${getDisplayItem(state, d.itemId)?.name ?? d.itemId} 保底 ${cnt}/${th}`;
+                      })
+                      .filter(Boolean);
+                    if (pityBadges.length === 0) return null;
+                    return (
+                      <div className="text-[11px] text-[#7EC8A7] mt-1 font-num">
+                        {pityBadges.join(' · ')}
+                      </div>
+                    );
+                  })()}
                 </div>
                 <button
                   type="button"

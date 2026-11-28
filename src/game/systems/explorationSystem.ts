@@ -1,0 +1,1419 @@
+import {
+  EXPLORATION_NODE_MAP,
+  EXPLORATION_NODES,
+  EXPLORATION_PUZZLES,
+  getMapExplorationNodes,
+  VOLUME1_MAP_CHAIN,
+  VOLUME2_MAP_CHAIN,
+} from '../data/explorationData';
+import { MAPS, MONSTERS, NPCS } from '../data/maps';
+import { KUNPENG_AGILITY_TRIAL_WAVES } from '../data/volume2Data';
+import {
+  ExplorationNodeDefinition,
+  ExplorationState,
+  GameState,
+  MapExplorationStatusCode,
+  PuzzleDefinition,
+  PuzzleProgressEntry,
+  SkillId,
+} from '../types';
+import {
+  addItemToInventory,
+  getItemCount,
+  removeItemFromInventory,
+} from './inventorySystem';
+import { getDisplayItem, getDisplayMap, getDisplayMonster, isModEnabled } from './modSystem';
+import { grantPlotFlag } from './plotProgressSystem';
+import { appendLog, notifyQuestEvent, syncUnlockedMaps } from './questSystem';
+import { computeDerivedStats } from './statsSystem';
+import { syncTenFiendsProgress } from './tenFiendsSystem';
+
+export function createInitialExplorationState(): ExplorationState {
+  return {
+    discoveredMaps: ['crimson_mountain'],
+    completedNodes: [],
+    puzzles: {},
+    collectedClueNotes: [],
+    secretRealmProgress: {},
+    secretRealmEncounters: {},
+    activeTimers: {},
+    activeRepeatableRuns: {},
+    repeatableCooldowns: {},
+    npcDialogueTokens: [],
+  };
+}
+
+export function ensureExplorationState(state: GameState): ExplorationState {
+  if (!state.exploration) {
+    state.exploration = createInitialExplorationState();
+  }
+  if (!state.exploration.activeTimers) state.exploration.activeTimers = {};
+  if (!state.exploration.activeRepeatableRuns) state.exploration.activeRepeatableRuns = {};
+  if (!state.exploration.repeatableCooldowns) state.exploration.repeatableCooldowns = {};
+  if (!state.exploration.npcDialogueTokens) state.exploration.npcDialogueTokens = [];
+  return state.exploration;
+}
+
+export function formatCountdownMmSs(seconds: number): string {
+  const s = Math.max(0, Math.ceil(seconds));
+  const m = Math.floor(s / 60);
+  const rem = s % 60;
+  return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+}
+
+export function getPuzzleProgress(state: GameState, puzzleId: string): PuzzleProgressEntry {
+  const exp = ensureExplorationState(state);
+  if (!exp.puzzles[puzzleId]) {
+    exp.puzzles[puzzleId] = {
+      puzzleId,
+      solved: false,
+      currentStage: 0,
+      attempts: 0,
+      hintsUnlocked: 0,
+      perfectClear: false,
+    };
+  }
+  return exp.puzzles[puzzleId];
+}
+
+/**
+ * Checks whether ALL A-class (main) AND B-class (side) exploration nodes on `mapId` are completed.
+ * Used as the strict entry gate for C-class hidden encounters on that map.
+ */
+export function isMapABComplete(state: GameState, mapId: string): boolean {
+  const exp = ensureExplorationState(state);
+  const abNodes = getMapExplorationNodes(mapId).filter(
+    (n) => n.category === 'main' || n.category === 'side'
+  );
+  if (abNodes.length === 0) return true;
+  return abNodes.every((n) => exp.completedNodes.includes(n.id));
+}
+
+/**
+ * Checks whether a C-class hidden node's entry should be revealed to the player.
+ * Rule:
+ * 1) Current map's A + B exploration nodes MUST ALL be completed first.
+ * 2) If linked to a previous map's hidden node (`requiredHiddenChainNodeId`), that prior hidden node MUST also be completed.
+ */
+export function isHiddenNodeRevealed(
+  state: GameState,
+  node: ExplorationNodeDefinition
+): { revealed: boolean; lockReason?: string } {
+  if (node.category !== 'hidden') return { revealed: true };
+  const exp = ensureExplorationState(state);
+  if (exp.completedNodes.includes(node.id)) return { revealed: true };
+
+  if (node.requireMapABComplete !== false && !isMapABComplete(state, node.mapId)) {
+    const mapName = getDisplayMap(state, node.mapId).name;
+    return {
+      revealed: false,
+      lockReason: `需先完成【${mapName}】全部 A 类主线与 B 类支线探索，方可感应本区隐藏机缘入口`,
+    };
+  }
+  if (node.requiredHiddenChainNodeId && !exp.completedNodes.includes(node.requiredHiddenChainNodeId)) {
+    const prevNode = EXPLORATION_NODE_MAP[node.requiredHiddenChainNodeId];
+    return {
+      revealed: false,
+      lockReason: `隐藏链联动未触发：需先完成前置隐藏奇遇【${prevNode?.title ?? node.requiredHiddenChainNodeId}】`,
+    };
+  }
+  return { revealed: true };
+}
+
+export function isNodePrereqMet(
+  state: GameState,
+  node: ExplorationNodeDefinition,
+  options?: { ignoreItemsAndKills?: boolean; ignoreOnMap?: boolean }
+): { ok: boolean; missingReasons: string[] } {
+  const exp = ensureExplorationState(state);
+  const missingReasons: string[] = [];
+
+  if (node.category === 'hidden') {
+    const rev = isHiddenNodeRevealed(state, node);
+    if (!rev.revealed && rev.lockReason) {
+      missingReasons.push(rev.lockReason);
+    }
+  }
+
+  if (node.minRealmIndex && state.realmIndex < node.minRealmIndex) {
+    missingReasons.push(`需要境界序号 ≥ ${node.minRealmIndex}`);
+  }
+  for (const flag of node.requiredFlags ?? []) {
+    if (!(state.lore?.plotFlags ?? []).includes(flag)) {
+      missingReasons.push(`尚未达成前置剧情标记：${flag}`);
+    }
+  }
+  for (const depId of node.requiredNodes ?? []) {
+    if (!exp.completedNodes.includes(depId)) {
+      const depDef = EXPLORATION_NODE_MAP[depId];
+      missingReasons.push(`需先完成前置探索：【${depDef?.title ?? depId}】`);
+    }
+  }
+
+  if (!options?.ignoreItemsAndKills) {
+    // Non-repeatable kill gates check codex / defeatedBosses
+    if (node.requiredKills && !node.repeatable) {
+      const kills = state.codex.monsters[node.requiredKills.monsterId] ?? 0;
+      const bossCleared =
+        node.requiredKills.count === 1 &&
+        state.defeatedBosses.includes(node.requiredKills.monsterId);
+      const effectiveKills = bossCleared ? Math.max(kills, 1) : kills;
+      if (effectiveKills < node.requiredKills.count) {
+        const mobName =
+          getDisplayMonster(state, node.requiredKills.monsterId)?.name ??
+          MONSTERS[node.requiredKills.monsterId]?.name ??
+          node.requiredKills.monsterId;
+        missingReasons.push(
+          `需击败【${mobName}】（进度 ${effectiveKills}/${node.requiredKills.count}）`
+        );
+      }
+    }
+
+    for (const reqIt of node.requiredItems ?? []) {
+      const owned = getItemCount(state, reqIt.itemId);
+      if (owned < reqIt.count) {
+        const itemName = getDisplayItem(state, reqIt.itemId)?.name ?? reqIt.itemId;
+        missingReasons.push(`缺少道具【${itemName}】（${owned}/${reqIt.count}）`);
+      }
+    }
+  }
+
+  if (!options?.ignoreOnMap && node.requireOnMap && state.currentMapId !== node.mapId) {
+    const mapName = getDisplayMap(state, node.mapId).name;
+    missingReasons.push(`请先切换并前往地图【${mapName}】`);
+  }
+
+  return { ok: missingReasons.length === 0, missingReasons };
+}
+
+export function isMapMainExplorationComplete(state: GameState, mapId: string): boolean {
+  const exp = ensureExplorationState(state);
+  const mainNodes = getMapExplorationNodes(mapId).filter((n) => n.category === 'main');
+  if (mainNodes.length === 0) return true;
+  return mainNodes.every((n) => exp.completedNodes.includes(n.id));
+}
+
+export interface MapExplorationSummary {
+  mapId: string;
+  mapName: string;
+  zoneType: string;
+  statusCode: MapExplorationStatusCode;
+  statusLabel: string;
+  mainDone: number;
+  mainTotal: number;
+  sideDone: number;
+  sideTotal: number;
+  hiddenDone: number;
+  hiddenTotal: number;
+  repeatableTotal: number;
+  puzzlesSolved: number;
+  puzzlesTotal: number;
+  secretRealmProgress: number;
+  missingMainItems: string[];
+  abComplete: boolean;
+  nextMapId?: string;
+}
+
+const STATUS_LABELS: Record<MapExplorationStatusCode, string> = {
+  undiscovered: '尚未发现',
+  discovered: '已发现',
+  exploring: '正在探索',
+  missing_clues: '核心线索未齐',
+  missing_events: '核心事件未完成',
+  main_completed: '已完成主线探索',
+  fully_explored: '完全探索',
+  hidden_pending: '隐藏内容待发现',
+};
+
+export function getMapExplorationStatus(
+  state: GameState,
+  mapId: string
+): MapExplorationSummary {
+  const exp = ensureExplorationState(state);
+  const dMap = getDisplayMap(state, mapId);
+  const nodes = getMapExplorationNodes(mapId);
+  const mainNodes = nodes.filter((n) => n.category === 'main');
+  const sideNodes = nodes.filter((n) => n.category === 'side');
+  const hiddenNodes = nodes.filter((n) => n.category === 'hidden');
+  const repeatableNodes = nodes.filter((n) => n.category === 'repeatable');
+
+  const mainDone = mainNodes.filter((n) => exp.completedNodes.includes(n.id)).length;
+  const sideDone = sideNodes.filter((n) => exp.completedNodes.includes(n.id)).length;
+  const hiddenDone = hiddenNodes.filter((n) => exp.completedNodes.includes(n.id)).length;
+
+  const mapPuzzles = Object.values(EXPLORATION_PUZZLES).filter((p) => p.mapId === mapId);
+  const puzzlesSolved = mapPuzzles.filter((p) => exp.puzzles[p.id]?.solved).length;
+
+  const missingMainItems = mainNodes
+    .filter((n) => !exp.completedNodes.includes(n.id))
+    .map((n) => n.title);
+
+  const isUnlockedOrDiscovered =
+    state.unlockedMaps.includes(mapId) || exp.discoveredMaps.includes(mapId);
+
+  let statusCode: MapExplorationStatusCode = 'undiscovered';
+  if (!isUnlockedOrDiscovered) {
+    statusCode = 'undiscovered';
+  } else if (mainNodes.length > 0 && mainDone === mainNodes.length) {
+    if (hiddenNodes.length > 0 && hiddenDone < hiddenNodes.length) {
+      statusCode = 'hidden_pending';
+    } else if (sideDone === sideNodes.length && hiddenDone === hiddenNodes.length) {
+      statusCode = 'fully_explored';
+    } else {
+      statusCode = 'main_completed';
+    }
+  } else if (mainDone === 0 && sideDone === 0 && hiddenDone === 0) {
+    statusCode = 'discovered';
+  } else {
+    const hasUnsolvedMainPuzzle = mainNodes.some(
+      (n) => n.puzzleId && !exp.puzzles[n.puzzleId]?.solved
+    );
+    statusCode = hasUnsolvedMainPuzzle ? 'missing_clues' : 'missing_events';
+  }
+
+  const v1Idx = VOLUME1_MAP_CHAIN.indexOf(mapId);
+  const v2Idx = VOLUME2_MAP_CHAIN.indexOf(mapId);
+  let nextMapId: string | undefined;
+  if (v1Idx >= 0) {
+    nextMapId =
+      v1Idx + 1 < VOLUME1_MAP_CHAIN.length ? VOLUME1_MAP_CHAIN[v1Idx + 1] : VOLUME2_MAP_CHAIN[0];
+  } else if (v2Idx >= 0 && v2Idx + 1 < VOLUME2_MAP_CHAIN.length) {
+    nextMapId = VOLUME2_MAP_CHAIN[v2Idx + 1];
+  }
+
+  return {
+    mapId,
+    mapName: dMap.name,
+    zoneType: dMap.zoneType ?? dMap.type,
+    statusCode,
+    statusLabel: STATUS_LABELS[statusCode],
+    mainDone,
+    mainTotal: mainNodes.length,
+    sideDone,
+    sideTotal: sideNodes.length,
+    hiddenDone,
+    hiddenTotal: hiddenNodes.length,
+    repeatableTotal: repeatableNodes.length,
+    puzzlesSolved,
+    puzzlesTotal: mapPuzzles.length,
+    secretRealmProgress: exp.secretRealmProgress[mapId] ?? 0,
+    missingMainItems,
+    abComplete: mainDone === mainNodes.length && sideDone === sideNodes.length,
+    nextMapId,
+  };
+}
+
+function grantExplorationRewards(
+  state: GameState,
+  rewards: ExplorationNodeDefinition['rewards']
+): string[] {
+  const parts: string[] = [];
+  if (rewards.copper) {
+    state.copper += rewards.copper;
+    parts.push(`铜钱 +${rewards.copper}`);
+  }
+  if (rewards.spiritStones) {
+    state.spiritRoot.spiritStones += rewards.spiritStones;
+    parts.push(`灵石 +${rewards.spiritStones}`);
+  }
+  if (rewards.cultivationXp) {
+    state.cultivationXp += rewards.cultivationXp;
+    parts.push(`修为 +${rewards.cultivationXp}`);
+  }
+  for (const it of rewards.items ?? []) {
+    addItemToInventory(state, it.itemId, it.count);
+    const dItem = getDisplayItem(state, it.itemId);
+    parts.push(`${dItem?.name ?? it.itemId}×${it.count}`);
+  }
+  for (const flag of rewards.plotFlags ?? []) {
+    grantPlotFlag(state, flag);
+  }
+  return parts;
+}
+
+function consumeRequiredItemsIfNeeded(
+  state: GameState,
+  node: ExplorationNodeDefinition
+): { ok: boolean; missingText?: string } {
+  for (const req of node.requiredItems ?? []) {
+    const owned = getItemCount(state, req.itemId);
+    if (owned < req.count) {
+      const name = getDisplayItem(state, req.itemId)?.name ?? req.itemId;
+      return { ok: false, missingText: `缺少道具【${name}】（${owned}/${req.count}）` };
+    }
+  }
+  for (const req of node.requiredItems ?? []) {
+    if (req.consume) {
+      removeItemFromInventory(state, req.itemId, req.count);
+    }
+  }
+  return { ok: true };
+}
+
+function finalizeNodeCompletion(
+  state: GameState,
+  node: ExplorationNodeDefinition,
+  options?: { skipItemConsume?: boolean }
+): { ok: boolean; message: string } {
+  const exp = ensureExplorationState(state);
+  const alreadyDone = exp.completedNodes.includes(node.id);
+  if (alreadyDone && !node.repeatable) {
+    return { ok: false, message: '该探索事件已完成，记录已收入探索日志。' };
+  }
+
+  if (!options?.skipItemConsume) {
+    const consumeRes = consumeRequiredItemsIfNeeded(state, node);
+    if (!consumeRes.ok) {
+      return { ok: false, message: consumeRes.missingText ?? '道具不足。' };
+    }
+  }
+
+  if (!alreadyDone) {
+    exp.completedNodes.push(node.id);
+  }
+  if (!exp.discoveredMaps.includes(node.mapId)) {
+    exp.discoveredMaps.push(node.mapId);
+  }
+
+  const rewardParts = grantExplorationRewards(state, node.rewards);
+
+  const mapDef = MAPS[node.mapId];
+  if (mapDef && (mapDef.zoneType === 'secret_realm' || mapDef.zoneType === 'historical_trial')) {
+    const cur = exp.secretRealmProgress[node.mapId] ?? 0;
+    exp.secretRealmProgress[node.mapId] = Math.min(100, cur + (node.category === 'main' ? 20 : 10));
+  }
+
+  notifyQuestEvent(state, { type: 'explore', nodeId: node.id });
+  const tfEvents = syncTenFiendsProgress(state);
+  for (const ev of tfEvents) {
+    appendLog(state, 'realm', ev, 'rare');
+  }
+  syncUnlockedMaps(state);
+
+  const msg = `探索完成【${node.title}】！${rewardParts.length > 0 ? `获得：${rewardParts.join('、')}` : ''}`;
+  appendLog(state, 'quest', msg, node.category === 'hidden' ? 'rare' : 'jade');
+  return { ok: true, message: msg };
+}
+
+// =========================================================================
+// NPC Dialogue & Landmark Interaction Actions (WorldMapView Integration)
+// =========================================================================
+
+export interface NpcExplorationActionItem {
+  key: string;
+  nodeId: string;
+  kind: 'grant_item' | 'complete_dialogue' | 'start_timer' | 'sparring_combat' | 'handin_items' | 'open_puzzle';
+  title: string;
+  buttonLabel: string;
+  description: string;
+  disabled?: boolean;
+  disabledReason?: string;
+  monsterId?: string;
+  puzzleId?: string;
+  timerRemainingSec?: number;
+  timerDurationSec?: number;
+}
+
+export function getNpcExplorationActions(
+  state: GameState,
+  npcId: string
+): NpcExplorationActionItem[] {
+  if (!isModEnabled(state, 'perfect_zhetian')) return [];
+  const exp = ensureExplorationState(state);
+  const actions: NpcExplorationActionItem[] = [];
+
+  for (const node of EXPLORATION_NODES) {
+    const done = exp.completedNodes.includes(node.id);
+    if (done) continue;
+
+    // 1. Prerequisite item-granting NPC dialogue (e.g., 老族长赠予「古柳祭香·清露」)
+    const grantCfg = node.npcDialogue?.grantItemBeforeComplete;
+    if (grantCfg && grantCfg.giverNpcId === npcId) {
+      const basePre = isNodePrereqMet(state, node, {
+        ignoreItemsAndKills: true,
+        ignoreOnMap: true,
+      });
+      const alreadyHas = getItemCount(state, grantCfg.itemId) >= grantCfg.count;
+      if (basePre.ok && !alreadyHas) {
+        actions.push({
+          key: `grant_${node.id}`,
+          nodeId: node.id,
+          kind: 'grant_item',
+          title: `古迹筹备 · ${node.title}`,
+          buttonLabel: grantCfg.giverButtonLabel,
+          description: grantCfg.giverDialogue,
+        });
+      }
+    }
+
+    if (node.targetNpcId !== npcId) continue;
+
+    // Check hidden reveal gate first
+    if (node.category === 'hidden') {
+      const rev = isHiddenNodeRevealed(state, node);
+      if (!rev.revealed) continue;
+    }
+
+    const basePre = isNodePrereqMet(state, node, {
+      ignoreItemsAndKills: true,
+      ignoreOnMap: true,
+    });
+    if (!basePre.ok) continue;
+
+    if (node.actionType === 'npc_dialogue' || node.actionType === 'npc_item_ritual') {
+      const fullPre = isNodePrereqMet(state, node, { ignoreOnMap: true });
+      actions.push({
+        key: `dlg_${node.id}`,
+        nodeId: node.id,
+        kind: 'complete_dialogue',
+        title: node.title,
+        buttonLabel: node.npcDialogue?.buttonLabel ?? '触发剧情对话',
+        description: node.npcDialogue?.speakerLine ?? node.summary,
+        disabled: !fullPre.ok,
+        disabledReason: fullPre.missingReasons[0],
+      });
+    } else if (node.actionType === 'gather_handin') {
+      const fullPre = isNodePrereqMet(state, node, { ignoreOnMap: true });
+      actions.push({
+        key: `handin_${node.id}`,
+        nodeId: node.id,
+        kind: 'handin_items',
+        title: node.title,
+        buttonLabel: node.npcDialogue?.buttonLabel ?? '交付收集道具',
+        description: fullPre.ok
+          ? (node.npcDialogue?.speakerLine ?? node.summary)
+          : node.summary,
+        disabled: !fullPre.ok,
+        disabledReason: fullPre.missingReasons[0],
+      });
+    } else if (node.actionType === 'timed_observation') {
+      const activeTimer = exp.activeTimers?.[node.id];
+      const dur = node.observationDurationSec ?? 600;
+      const rem = activeTimer ? Math.max(0, activeTimer.durationSec - activeTimer.elapsedSec) : dur;
+      actions.push({
+        key: `timer_${node.id}`,
+        nodeId: node.id,
+        kind: 'start_timer',
+        title: node.title,
+        buttonLabel: activeTimer
+          ? `观摩进行中（剩余 ${formatCountdownMmSs(rem)}）`
+          : `开始洗礼观摩（需 ${Math.round(dur / 60)} 分钟，到期自动完成）`,
+        description: node.summary,
+        disabled: Boolean(activeTimer),
+        timerRemainingSec: activeTimer ? rem : undefined,
+        timerDurationSec: dur,
+      });
+    } else if (node.actionType === 'sparring_combat' && node.requiredKills) {
+      const mobId = node.requiredKills.monsterId;
+      const defeated =
+        (state.codex.monsters[mobId] ?? 0) >= node.requiredKills.count ||
+        state.defeatedBosses.includes(mobId);
+      actions.push({
+        key: `spar_${node.id}`,
+        nodeId: node.id,
+        kind: defeated ? 'complete_dialogue' : 'sparring_combat',
+        title: node.title,
+        buttonLabel: defeated
+          ? '切磋胜出 · 领取少年石昊赠礼'
+          : '发起演武切磋（极难 · 战力超赤焰妖王十倍）',
+        description: defeated
+          ? '你已在演武切磋中击败少年石昊，可向其领取支线奖励！'
+          : node.summary,
+        monsterId: mobId,
+      });
+    } else if (node.puzzleId) {
+      actions.push({
+        key: `puz_${node.id}`,
+        nodeId: node.id,
+        kind: 'open_puzzle',
+        title: node.title,
+        buttonLabel: '展开隐藏古印解谜',
+        description: node.summary,
+        puzzleId: node.puzzleId,
+      });
+    }
+  }
+
+  return actions;
+}
+
+export function interactNpcForExploration(
+  state: GameState,
+  npcId: string,
+  nodeId: string,
+  kind: 'grant_item' | 'complete_dialogue' | 'handin_items'
+): { ok: boolean; message: string; dialogueText?: string } {
+  if (!isModEnabled(state, 'perfect_zhetian')) {
+    return { ok: false, message: '请先启用《完美世界 × 遮天》Mod 扩展包。' };
+  }
+  const node = EXPLORATION_NODE_MAP[nodeId];
+  const npc = NPCS[npcId];
+  if (!node || !npc) return { ok: false, message: '目标节点或 NPC 不存在。' };
+
+  if (!state.unlockedMaps.includes(npc.mapId)) {
+    return { ok: false, message: '尚未解锁该 NPC 所在地图。' };
+  }
+  // Ensure player has switched to the map
+  if (state.currentMapId !== npc.mapId) {
+    const mapName = getDisplayMap(state, npc.mapId).name;
+    return { ok: false, message: `请先在世界舆图中切换至【${mapName}】再与【${npc.name}】对话。` };
+  }
+
+  const exp = ensureExplorationState(state);
+
+  if (kind === 'grant_item') {
+    const grantCfg = node.npcDialogue?.grantItemBeforeComplete;
+    if (!grantCfg || grantCfg.giverNpcId !== npcId) {
+      return { ok: false, message: '该 NPC 暂无可领取的特殊调查道具。' };
+    }
+    const basePre = isNodePrereqMet(state, node, { ignoreItemsAndKills: true });
+    if (!basePre.ok) {
+      return { ok: false, message: basePre.missingReasons[0] ?? '前置条件尚未满足。' };
+    }
+    if (getItemCount(state, grantCfg.itemId) >= grantCfg.count) {
+      const itemName = getDisplayItem(state, grantCfg.itemId)?.name ?? grantCfg.itemId;
+      return { ok: false, message: `行囊中已有【${itemName}】，请前往目标地点触发特殊对话。` };
+    }
+    addItemToInventory(state, grantCfg.itemId, grantCfg.count);
+    const token = `granted:${node.id}:${grantCfg.itemId}`;
+    if (!exp.npcDialogueTokens!.includes(token)) {
+      exp.npcDialogueTokens!.push(token);
+    }
+    const itemName = getDisplayItem(state, grantCfg.itemId)?.name ?? grantCfg.itemId;
+    const msg = `与【${npc.name}】对话获得特殊道具：【${itemName}】×${grantCfg.count}！`;
+    appendLog(state, 'quest', msg, 'gold');
+    return { ok: true, message: msg, dialogueText: grantCfg.giverDialogue };
+  }
+
+  // complete_dialogue / handin_items
+  if (node.targetNpcId !== npcId) {
+    return { ok: false, message: '请前往对应的目标人物处触发对话。' };
+  }
+  const pre = isNodePrereqMet(state, node);
+  if (!pre.ok) {
+    return { ok: false, message: pre.missingReasons[0] ?? '尚未满足完成条件。' };
+  }
+  const fin = finalizeNodeCompletion(state, node);
+  if (!fin.ok) return fin;
+  return {
+    ok: true,
+    message: fin.message,
+    dialogueText: node.npcDialogue?.speakerLine ?? node.narrative,
+  };
+}
+
+// =========================================================================
+// Timed Observation / Ritual System (e.g. 10-min 青铜药鼎洗礼观摩)
+// =========================================================================
+
+export function startTimedExploration(
+  state: GameState,
+  nodeId: string,
+  now = Date.now()
+): { ok: boolean; message: string; durationSec?: number } {
+  if (!isModEnabled(state, 'perfect_zhetian')) {
+    return { ok: false, message: '请先启用《完美世界 × 遮天》Mod 扩展包。' };
+  }
+  const node = EXPLORATION_NODE_MAP[nodeId];
+  if (!node || !node.observationDurationSec) {
+    return { ok: false, message: '该探索节点不支持计时观摩。' };
+  }
+  const exp = ensureExplorationState(state);
+  if (exp.completedNodes.includes(nodeId)) {
+    return { ok: false, message: '该观摩任务已经完成。' };
+  }
+  if (exp.activeTimers![nodeId]) {
+    const t = exp.activeTimers![nodeId];
+    const rem = Math.max(0, t.durationSec - t.elapsedSec);
+    return {
+      ok: false,
+      message: `【${node.title}】正在进行中，剩余 ${formatCountdownMmSs(rem)}，到期后将自动完成。`,
+    };
+  }
+
+  const pre = isNodePrereqMet(state, node);
+  if (!pre.ok) {
+    return { ok: false, message: pre.missingReasons[0] ?? '前置条件未满足。' };
+  }
+
+  // Consume required items upfront so player cannot double-spend them mid-ritual
+  const consumeRes = consumeRequiredItemsIfNeeded(state, node);
+  if (!consumeRes.ok) {
+    return { ok: false, message: consumeRes.missingText ?? '所需材料不足。' };
+  }
+
+  exp.activeTimers![nodeId] = {
+    nodeId,
+    startedAt: now,
+    durationSec: node.observationDurationSec,
+    elapsedSec: 0,
+  };
+
+  const mins = Math.round(node.observationDurationSec / 60);
+  const msg = `已开始【${node.title}】，需静心耗时 ${mins} 分钟，结束后将自动完成并发放奖励！`;
+  appendLog(state, 'quest', msg, 'jade');
+  return { ok: true, message: msg, durationSec: node.observationDurationSec };
+}
+
+/**
+ * Advances all active timed exploration rituals (called from tickGame & offline settlement).
+ * Auto-completes any ritual whose elapsedSec >= durationSec!
+ */
+export function tickExplorationTimers(state: GameState, dt: number): string[] {
+  if (!isModEnabled(state, 'perfect_zhetian') || dt <= 0) return [];
+  const exp = ensureExplorationState(state);
+  const timers = exp.activeTimers ?? {};
+  const completedIds: string[] = [];
+
+  for (const [nodeId, entry] of Object.entries(timers)) {
+    const node = EXPLORATION_NODE_MAP[nodeId];
+    if (!node || exp.completedNodes.includes(nodeId)) {
+      delete timers[nodeId];
+      continue;
+    }
+    entry.elapsedSec += dt;
+    if (entry.elapsedSec >= entry.durationSec) {
+      delete timers[nodeId];
+      // Items were already consumed when starting the timed ritual
+      const fin = finalizeNodeCompletion(state, node, { skipItemConsume: true });
+      if (fin.ok) {
+        completedIds.push(nodeId);
+      }
+    }
+  }
+  return completedIds;
+}
+
+// =========================================================================
+// Repeatable Patrol System (Fresh Kill Target + 30~60 Min Cooldown)
+// =========================================================================
+
+export interface RepeatableStatusInfo {
+  phase: 'locked' | 'cooldown' | 'ready' | 'in_progress' | 'claimable';
+  cooldownRemainingSec: number;
+  currentRoundKills: number;
+  requiredKills: number;
+  monsterId?: string;
+  monsterName?: string;
+  lockReason?: string;
+}
+
+export function getRepeatableNodeStatus(
+  state: GameState,
+  nodeId: string,
+  now = Date.now()
+): RepeatableStatusInfo {
+  const node = EXPLORATION_NODE_MAP[nodeId];
+  if (!node) {
+    return { phase: 'locked', cooldownRemainingSec: 0, currentRoundKills: 0, requiredKills: 0 };
+  }
+  const exp = ensureExplorationState(state);
+  const pre = isNodePrereqMet(state, node, { ignoreItemsAndKills: true, ignoreOnMap: true });
+  const monsterId = node.requiredKills?.monsterId;
+  const requiredKills = node.requiredKills?.count ?? 0;
+  const monsterName = monsterId
+    ? (getDisplayMonster(state, monsterId)?.name ?? MONSTERS[monsterId]?.name ?? monsterId)
+    : undefined;
+
+  if (!pre.ok) {
+    return {
+      phase: 'locked',
+      cooldownRemainingSec: 0,
+      currentRoundKills: 0,
+      requiredKills,
+      monsterId,
+      monsterName,
+      lockReason: pre.missingReasons[0],
+    };
+  }
+
+  const activeRun = exp.activeRepeatableRuns?.[nodeId];
+  if (activeRun) {
+    const nowKills = state.codex.monsters[activeRun.monsterId] ?? 0;
+    const gained = Math.max(0, nowKills - activeRun.startKills);
+    return {
+      phase: gained >= activeRun.requiredKills ? 'claimable' : 'in_progress',
+      cooldownRemainingSec: 0,
+      currentRoundKills: Math.min(activeRun.requiredKills, gained),
+      requiredKills: activeRun.requiredKills,
+      monsterId: activeRun.monsterId,
+      monsterName,
+    };
+  }
+
+  const cdEnd = exp.repeatableCooldowns?.[nodeId] ?? 0;
+  if (cdEnd > now) {
+    return {
+      phase: 'cooldown',
+      cooldownRemainingSec: Math.ceil((cdEnd - now) / 1000),
+      currentRoundKills: 0,
+      requiredKills,
+      monsterId,
+      monsterName,
+    };
+  }
+
+  return {
+    phase: 'ready',
+    cooldownRemainingSec: 0,
+    currentRoundKills: 0,
+    requiredKills,
+    monsterId,
+    monsterName,
+  };
+}
+
+export function startRepeatablePatrol(
+  state: GameState,
+  nodeId: string,
+  now = Date.now()
+): { ok: boolean; message: string } {
+  if (!isModEnabled(state, 'perfect_zhetian')) {
+    return { ok: false, message: '请先启用 Mod 扩展包。' };
+  }
+  const node = EXPLORATION_NODE_MAP[nodeId];
+  if (!node || !node.repeatable || !node.requiredKills) {
+    return { ok: false, message: '该节点不支持可重复巡查任务。' };
+  }
+  const status = getRepeatableNodeStatus(state, nodeId, now);
+  if (status.phase === 'locked') {
+    return { ok: false, message: status.lockReason ?? '前置条件未满足。' };
+  }
+  if (status.phase === 'cooldown') {
+    return {
+      ok: false,
+      message: `【${node.title}】冷却中，还需等待 ${formatCountdownMmSs(status.cooldownRemainingSec)}。`,
+    };
+  }
+  if (status.phase === 'in_progress' || status.phase === 'claimable') {
+    return {
+      ok: false,
+      message: `本轮巡查已接取（击杀进度 ${status.currentRoundKills}/${status.requiredKills}）。`,
+    };
+  }
+
+  const exp = ensureExplorationState(state);
+  const startKills = state.codex.monsters[node.requiredKills.monsterId] ?? 0;
+  exp.activeRepeatableRuns![nodeId] = {
+    nodeId,
+    monsterId: node.requiredKills.monsterId,
+    startKills,
+    requiredKills: node.requiredKills.count,
+    startedAt: now,
+  };
+
+  const msg = `已接取【${node.title}】：请前往击败 ${node.requiredKills.count} 只【${status.monsterName}】后交付领奖！`;
+  appendLog(state, 'quest', msg, 'jade');
+  return { ok: true, message: msg };
+}
+
+export function claimRepeatablePatrol(
+  state: GameState,
+  nodeId: string,
+  now = Date.now()
+): { ok: boolean; message: string } {
+  if (!isModEnabled(state, 'perfect_zhetian')) {
+    return { ok: false, message: '请先启用 Mod 扩展包。' };
+  }
+  const node = EXPLORATION_NODE_MAP[nodeId];
+  if (!node || !node.repeatable) return { ok: false, message: '节点不存在。' };
+  const status = getRepeatableNodeStatus(state, nodeId, now);
+  if (status.phase === 'cooldown') {
+    return {
+      ok: false,
+      message: `【${node.title}】正在冷却中，剩余 ${formatCountdownMmSs(status.cooldownRemainingSec)}。`,
+    };
+  }
+  if (status.phase === 'ready') {
+    return { ok: false, message: '请先接取本轮巡查任务，再前往击杀目标怪物！' };
+  }
+  if (status.phase !== 'claimable') {
+    return {
+      ok: false,
+      message: `击杀进度不足：需击败【${status.monsterName}】（${status.currentRoundKills}/${status.requiredKills}）。`,
+    };
+  }
+
+  const exp = ensureExplorationState(state);
+  delete exp.activeRepeatableRuns![nodeId];
+  const cdSec = node.cooldownSec ?? 1800;
+  exp.repeatableCooldowns![nodeId] = now + cdSec * 1000;
+
+  const fin = finalizeNodeCompletion(state, node);
+  if (!fin.ok) return fin;
+  const mins = Math.round(cdSec / 60);
+  return {
+    ok: true,
+    message: `${fin.message}（下次可接取冷却：${mins} 分钟）`,
+  };
+}
+
+// =========================================================================
+// Unified Node Action Dispatcher (No More Shallow Blind One-Clicks!)
+// =========================================================================
+
+export interface InvestigateNodeResult {
+  ok: boolean;
+  message: string;
+  needsPuzzleId?: string;
+  redirectToMapId?: string;
+  redirectNpcId?: string;
+  redirectCombat?: { mapId: string; monsterId: string };
+  redirectSkillId?: SkillId;
+}
+
+export function investigateExplorationNode(
+  state: GameState,
+  nodeId: string,
+  now = Date.now()
+): InvestigateNodeResult {
+  if (!isModEnabled(state, 'perfect_zhetian')) {
+    return { ok: false, message: '请先在系统设置中启用《完美世界 × 遮天》Mod 扩展包。' };
+  }
+  const node = EXPLORATION_NODE_MAP[nodeId];
+  if (!node) return { ok: false, message: '未找到该探索节点。' };
+
+  const exp = ensureExplorationState(state);
+  const alreadyDone = exp.completedNodes.includes(nodeId);
+  if (alreadyDone && !node.repeatable) {
+    return { ok: false, message: '该探索事件已完成，记录已收入探索日志。' };
+  }
+
+  // 1. Repeatable patrol flow (accept -> defeat monsters -> claim -> 30~60m cooldown)
+  if (node.actionType === 'repeatable_patrol' || node.repeatable) {
+    const rStatus = getRepeatableNodeStatus(state, nodeId, now);
+    if (rStatus.phase === 'locked') {
+      return { ok: false, message: rStatus.lockReason ?? '前置条件未满足。' };
+    }
+    if (rStatus.phase === 'cooldown') {
+      return {
+        ok: false,
+        message: `【${node.title}】冷却中，剩余 ${formatCountdownMmSs(rStatus.cooldownRemainingSec)}。`,
+      };
+    }
+    if (rStatus.phase === 'ready') {
+      return startRepeatablePatrol(state, nodeId, now);
+    }
+    if (rStatus.phase === 'in_progress') {
+      return {
+        ok: false,
+        redirectCombat: rStatus.monsterId
+          ? { mapId: node.mapId, monsterId: rStatus.monsterId }
+          : undefined,
+        message: `巡查进行中：请前往击败【${rStatus.monsterName}】（${rStatus.currentRoundKills}/${rStatus.requiredKills}）。`,
+      };
+    }
+    return claimRepeatablePatrol(state, nodeId, now);
+  }
+
+  // 2. Hidden node reveal gate (must complete all A + B on map + prior hidden chain!)
+  if (node.category === 'hidden') {
+    const rev = isHiddenNodeRevealed(state, node);
+    if (!rev.revealed) {
+      return { ok: false, message: rev.lockReason ?? '尚未满足隐藏机缘显现条件。' };
+    }
+  }
+
+  // 3. NPC Dialogue & Special Item Ritual nodes MUST be completed on the map by talking to NPC!
+  if (node.actionType === 'npc_dialogue' || node.actionType === 'npc_item_ritual') {
+    const basePre = isNodePrereqMet(state, node, { ignoreItemsAndKills: true, ignoreOnMap: true });
+    if (!basePre.ok) {
+      return { ok: false, message: basePre.missingReasons[0] ?? '前置条件尚未满足。' };
+    }
+    const grantCfg = node.npcDialogue?.grantItemBeforeComplete;
+    const needsGrantFirst =
+      grantCfg && getItemCount(state, grantCfg.itemId) < grantCfg.count;
+    const npcId = needsGrantFirst ? grantCfg.giverNpcId : node.targetNpcId;
+    const npcName = npcId ? (NPCS[npcId]?.name ?? npcId) : '对应人物';
+    const mapName = getDisplayMap(state, node.mapId).name;
+    return {
+      ok: false,
+      redirectToMapId: node.mapId,
+      redirectNpcId: npcId,
+      message: needsGrantFirst
+        ? `请切换至【${mapName}】地图，与【${npcName}】对话领取特殊调查道具！`
+        : `请切换至【${mapName}】地图，点击【${npcName}】触发剧情对话完成本探索！`,
+    };
+  }
+
+  // 4. Sparring Combat node (e.g. 少年石昊 10x boss power)
+  if (node.actionType === 'sparring_combat' && node.requiredKills) {
+    const basePre = isNodePrereqMet(state, node, { ignoreItemsAndKills: true, ignoreOnMap: true });
+    if (!basePre.ok) {
+      return { ok: false, message: basePre.missingReasons[0] ?? '前置条件尚未满足。' };
+    }
+    const killPre = isNodePrereqMet(state, node, { ignoreOnMap: true });
+    if (!killPre.ok) {
+      return {
+        ok: false,
+        redirectToMapId: node.mapId,
+        redirectNpcId: node.targetNpcId,
+        redirectCombat: { mapId: node.mapId, monsterId: node.requiredKills.monsterId },
+        message: `${killPre.missingReasons[0]}，请前往【${getDisplayMap(state, node.mapId).name}】找到对手迎战！`,
+      };
+    }
+    return finalizeNodeCompletion(state, node);
+  }
+
+  // 5. Gather & Hand-in node (e.g. 石林虎整备猎具)
+  if (node.actionType === 'gather_handin') {
+    const basePre = isNodePrereqMet(state, node, { ignoreItemsAndKills: true, ignoreOnMap: true });
+    if (!basePre.ok) {
+      return { ok: false, message: basePre.missingReasons[0] ?? '前置条件尚未满足。' };
+    }
+    const itemPre = isNodePrereqMet(state, node, { ignoreOnMap: true });
+    if (!itemPre.ok) {
+      return {
+        ok: false,
+        redirectSkillId: node.suggestedSkillId,
+        message: `${itemPre.missingReasons[0]}，请先前往【生活采集】收集所需材料！`,
+      };
+    }
+    if (node.targetNpcId) {
+      const npcName = NPCS[node.targetNpcId]?.name ?? node.targetNpcId;
+      const mapName = getDisplayMap(state, node.mapId).name;
+      return {
+        ok: false,
+        redirectToMapId: node.mapId,
+        redirectNpcId: node.targetNpcId,
+        message: `材料已集齐！请前往【${mapName}】交付给【${npcName}】完成支线！`,
+      };
+    }
+    return finalizeNodeCompletion(state, node);
+  }
+
+  // 6. Timed Observation Ritual node (e.g. 10-min 青铜药鼎洗礼观摩)
+  if (node.actionType === 'timed_observation' && node.observationDurationSec) {
+    const activeTimer = exp.activeTimers?.[nodeId];
+    if (activeTimer) {
+      const rem = Math.max(0, activeTimer.durationSec - activeTimer.elapsedSec);
+      return {
+        ok: false,
+        message: `【${node.title}】观摩进行中，剩余 ${formatCountdownMmSs(rem)}，结束后自动完成！`,
+      };
+    }
+    if (node.requireOnMap && state.currentMapId !== node.mapId) {
+      const mapName = getDisplayMap(state, node.mapId).name;
+      return {
+        ok: false,
+        redirectToMapId: node.mapId,
+        redirectNpcId: node.targetNpcId,
+        message: `请先前往【${mapName}】地图访问目标地点开启计时观摩！`,
+      };
+    }
+    return startTimedExploration(state, nodeId, now);
+  }
+
+  // 7. Standard prerequisite / combat / item / puzzle check
+  const prereq = isNodePrereqMet(state, node);
+  if (!prereq.ok) {
+    if (node.requiredKills) {
+      return {
+        ok: false,
+        redirectCombat: { mapId: node.mapId, monsterId: node.requiredKills.monsterId },
+        message: prereq.missingReasons[0] ?? '尚未满足前置条件。',
+      };
+    }
+    return { ok: false, message: prereq.missingReasons[0] ?? '前置条件尚未满足。' };
+  }
+
+  if (node.puzzleId) {
+    const puz = EXPLORATION_PUZZLES[node.puzzleId];
+    const prog = getPuzzleProgress(state, node.puzzleId);
+    if (puz) {
+      for (const note of puz.clueNotes) {
+        if (!exp.collectedClueNotes.includes(note)) {
+          exp.collectedClueNotes.push(note);
+        }
+      }
+    }
+    if (!prog.solved) {
+      return {
+        ok: false,
+        needsPuzzleId: node.puzzleId,
+        message: `已搜集相关线索！请先在下方解开谜题【${puz?.title ?? node.puzzleId}】以完成此节点。`,
+      };
+    }
+  }
+
+  return finalizeNodeCompletion(state, node);
+}
+
+/**
+ * Unlocks a progressive hint tier (1 -> 2 -> 3) for a puzzle.
+ * Using hints ONLY disables the optional perfect-clear copper bonus; never blocks main progression.
+ */
+export function revealPuzzleHint(
+  state: GameState,
+  puzzleId: string,
+  tier: 1 | 2 | 3
+): { ok: boolean; hintText?: string; message: string } {
+  const puz = EXPLORATION_PUZZLES[puzzleId];
+  if (!puz) return { ok: false, message: '谜题不存在。' };
+  const prog = getPuzzleProgress(state, puzzleId);
+  if (tier > prog.hintsUnlocked) {
+    prog.hintsUnlocked = tier;
+  }
+  const hintText = puz.hints[tier - 1];
+  return { ok: true, hintText, message: `已开启第 ${tier} 级提示。` };
+}
+
+function checkStageSolution(
+  mode: PuzzleDefinition['stages'][number]['mode'],
+  selectedIds: string[],
+  solution: string[]
+): boolean {
+  if (selectedIds.length !== solution.length) return false;
+  if (mode === 'sequence') {
+    return solution.every((id, idx) => selectedIds[idx] === id);
+  }
+  const a = [...selectedIds].sort();
+  const b = [...solution].sort();
+  return a.every((v, idx) => v === b[idx]);
+}
+
+/**
+ * Submits an attempt for the current stage of a puzzle.
+ * - Retry-safe: wrong attempts NEVER destroy mechanisms or lock progression.
+ * - Enforces linked node's hidden/item/kill prerequisites before solving hidden puzzles.
+ */
+export function submitPuzzleAttempt(
+  state: GameState,
+  puzzleId: string,
+  selectedIds: string[]
+): {
+  ok: boolean;
+  solved: boolean;
+  stageAdvanced: boolean;
+  perfectClear: boolean;
+  message: string;
+} {
+  if (!isModEnabled(state, 'perfect_zhetian')) {
+    return {
+      ok: false,
+      solved: false,
+      stageAdvanced: false,
+      perfectClear: false,
+      message: '请先启用 Mod 扩展包。',
+    };
+  }
+  const puz = EXPLORATION_PUZZLES[puzzleId];
+  if (!puz) {
+    return { ok: false, solved: false, stageAdvanced: false, perfectClear: false, message: '谜题不存在。' };
+  }
+
+  const linkedNode = EXPLORATION_NODES.find((n) => n.puzzleId === puzzleId);
+  if (linkedNode && linkedNode.category === 'hidden') {
+    const pre = isNodePrereqMet(state, linkedNode, { ignoreOnMap: true });
+    if (!pre.ok) {
+      return {
+        ok: false,
+        solved: false,
+        stageAdvanced: false,
+        perfectClear: false,
+        message: pre.missingReasons[0] ?? '尚未满足隐藏谜题的前置条件。',
+      };
+    }
+  }
+
+  const exp = ensureExplorationState(state);
+  for (const note of puz.clueNotes) {
+    if (!exp.collectedClueNotes.includes(note)) {
+      exp.collectedClueNotes.push(note);
+    }
+  }
+
+  const prog = getPuzzleProgress(state, puzzleId);
+  if (prog.solved) {
+    return {
+      ok: true,
+      solved: true,
+      stageAdvanced: false,
+      perfectClear: prog.perfectClear,
+      message: '该谜题已经破解，无需重复作答。',
+    };
+  }
+
+  const stageIdx = Math.min(prog.currentStage, puz.stages.length - 1);
+  const stage = puz.stages[stageIdx];
+  prog.attempts += 1;
+
+  const correct = checkStageSolution(stage.mode, selectedIds, stage.solution);
+  if (!correct) {
+    return {
+      ok: false,
+      solved: false,
+      stageAdvanced: false,
+      perfectClear: false,
+      message: '古纹轻轻震颤后复归原位（机关完好无损）。请结合线索记录或开启分级提示后重新尝试！',
+    };
+  }
+
+  // Stage succeeded
+  if (stageIdx + 1 < puz.stages.length) {
+    prog.currentStage = stageIdx + 1;
+    const msg = `【${puz.title}】第 ${stageIdx + 1}/${puz.stages.length} 阶段破解成功！已开启下一阶段阵局。`;
+    appendLog(state, 'quest', msg, 'jade');
+    return {
+      ok: true,
+      solved: false,
+      stageAdvanced: true,
+      perfectClear: false,
+      message: msg,
+    };
+  }
+
+  // Final stage solved!
+  prog.solved = true;
+  prog.currentStage = puz.stages.length;
+  prog.perfectClear = prog.hintsUnlocked === 0;
+
+  const rewardParts = grantExplorationRewards(state, puz.rewards);
+  if (prog.perfectClear && puz.rewards.perfectBonusCopper) {
+    state.copper += puz.rewards.perfectBonusCopper;
+    rewardParts.push(`无提示完美解谜额外铜钱 +${puz.rewards.perfectBonusCopper}`);
+  }
+
+  notifyQuestEvent(state, { type: 'puzzle', puzzleId });
+
+  // Auto-complete linked exploration node if its prereqs are met
+  if (linkedNode && !exp.completedNodes.includes(linkedNode.id)) {
+    const pre = isNodePrereqMet(state, linkedNode, { ignoreOnMap: true });
+    if (pre.ok) {
+      finalizeNodeCompletion(state, linkedNode);
+    }
+  }
+
+  const tfEvents = syncTenFiendsProgress(state);
+  for (const ev of tfEvents) {
+    appendLog(state, 'realm', ev, 'rare');
+  }
+  syncUnlockedMaps(state);
+
+  const msg = `成功破解【${puz.title}】${prog.perfectClear ? '（无提示完美解谜！）' : ''}！${rewardParts.length > 0 ? `获得：${rewardParts.join('、')}` : ''}`;
+  appendLog(state, 'quest', msg, 'gold');
+
+  return {
+    ok: true,
+    solved: true,
+    stageAdvanced: false,
+    perfectClear: prog.perfectClear,
+    message: msg,
+  };
+}
+
+/**
+ * Repeatable Secret Realm / Trial Encounter action for baiduan_mountain & kunpeng_nest.
+ * Now protected by a 30-minute cooldown (1800s) after each encounter to prevent infinite click farming.
+ */
+export function triggerSecretRealmEncounter(
+  state: GameState,
+  mapId: string,
+  rng: () => number = Math.random,
+  now = Date.now()
+): { ok: boolean; title: string; message: string; progress: number; cooldownRemainingSec?: number } {
+  if (!isModEnabled(state, 'perfect_zhetian')) {
+    return { ok: false, title: '未启用扩展', message: '请先启用 Mod 扩展包。', progress: 0 };
+  }
+  if (!state.unlockedMaps.includes(mapId)) {
+    return { ok: false, title: '区域未解锁', message: '请先解锁该秘境后再展开探索。', progress: 0 };
+  }
+  const exp = ensureExplorationState(state);
+  const cdKey = `secret_realm:${mapId}`;
+  const cdEnd = exp.repeatableCooldowns?.[cdKey] ?? 0;
+  if (cdEnd > now) {
+    const rem = Math.ceil((cdEnd - now) / 1000);
+    return {
+      ok: false,
+      title: '秘境冷却中',
+      message: `秘境灵机尚未恢复，请等待 ${formatCountdownMmSs(rem)} 后再探查。`,
+      progress: exp.secretRealmProgress[mapId] ?? 0,
+      cooldownRemainingSec: rem,
+    };
+  }
+
+  const prev = exp.secretRealmProgress[mapId] ?? 0;
+  const gain = 15;
+  const next = Math.min(100, prev + gain);
+  exp.secretRealmProgress[mapId] = next;
+  exp.secretRealmEncounters[mapId] = (exp.secretRealmEncounters[mapId] ?? 0) + 1;
+  exp.repeatableCooldowns![cdKey] = now + 1800 * 1000; // 30-min cooldown
+
+  const roll = rng();
+  if (mapId === 'baiduan_mountain') {
+    if (roll < 0.4) {
+      addItemToInventory(state, 'herb_baiduan_elixir', 2);
+      state.cultivationXp += 180000;
+      const msg = '在断山古药园深处采得【赤血宝药】×2，修为 +18万！（30分钟冷却）';
+      appendLog(state, 'loot', `【百断山机缘】${msg}`, 'jade');
+      return { ok: true, title: '古药园遗株', message: msg, progress: next };
+    }
+    if (roll < 0.75) {
+      addItemToInventory(state, 'ore_immortal_gold', 1);
+      state.copper += 28000;
+      const msg = '于残破洞府掘出【九天仙金】×1 与 28,000 铜钱！（30分钟冷却）';
+      appendLog(state, 'loot', `【百断山机缘】${msg}`, 'gold');
+      return { ok: true, title: '残殿仙金矿脉', message: msg, progress: next };
+    }
+    addItemToInventory(state, 'herb_immortal_medicine', 1);
+    state.spiritRoot.spiritStones += 35;
+    const msg = '偶遇下界天骄切磋遗落的古匣，获得【不死药碎叶】×1 与灵石 +35！（30分钟冷却）';
+    appendLog(state, 'loot', `【百断山奇遇】${msg}`, 'rare');
+    return { ok: true, title: '天骄遗匣奇遇', message: msg, progress: next };
+  }
+
+  // kunpeng_nest & Volume 2 Kunpeng layers
+  if (
+    mapId === 'kunpeng_outer_nest' ||
+    mapId === 'kunpeng_outer_hall' ||
+    mapId === 'kunpeng_core_zone' ||
+    mapId === 'kunpeng_trial_sanctum'
+  ) {
+    if (roll < 0.5) {
+      addItemToInventory(state, 'mat_kunpeng_essence', 2);
+      state.cultivationXp += 1600000;
+      const msg = '在鲲鹏古阵潮汐缝隙收取【鲲鹏源晶】×2、修为 +160万！（30分钟冷却）';
+      appendLog(state, 'loot', `【北海鲲鹏巢奇遇】${msg}`, 'rare');
+      return { ok: true, title: '鲲鹏源晶脉动', message: msg, progress: next };
+    }
+    addItemToInventory(state, 'item_kunpeng_feather', 2);
+    addItemToInventory(state, 'pill_kunpeng_gale', 1);
+    state.copper += 150000;
+    const msg = '于太古羽台拾获【鲲鹏残羽】×2、【扶摇极速丹】×1、铜钱 +150,000！（30分钟冷却）';
+    appendLog(state, 'loot', `【北海鲲鹏巢奇遇】${msg}`, 'gold');
+    return { ok: true, title: '黑金羽台馈赠', message: msg, progress: next };
+  }
+
+  // kunpeng_nest
+  addItemToInventory(state, 'item_kunpeng_feather', 1);
+  state.cultivationXp += 650000;
+  state.copper += 60000;
+  const msg = '在北海阴阳潮汐间拾获【鲲鹏残羽】×1、铜钱 +60,000、修为 +65万！（30分钟冷却）';
+  appendLog(state, 'loot', `【鲲鹏巢探索】${msg}`, 'rare');
+  return { ok: true, title: '阴阳潮汐残羽', message: msg, progress: next };
+}
+
+// =========================================================================
+// Volume 2 Layer 5 Part 1: Kunpeng Agility & Evasion 5-Wave Tactical Trial
+// =========================================================================
+
+export function startKunpengAgilityTrial(state: GameState): { ok: boolean; message: string } {
+  if (!isModEnabled(state, 'perfect_zhetian')) {
+    return { ok: false, message: '请先启用《完美世界 × 遮天》Mod 扩展包。' };
+  }
+  const flags = new Set(state.lore?.plotFlags ?? []);
+  if (!flags.has('flag_v2_core_qualified')) {
+    return { ok: false, message: '需先完成第四层【鲲鹏巢核心区域】并赢得传承试炼资格。' };
+  }
+  const exp = ensureExplorationState(state);
+  if (exp.completedNodes.includes('node_v2_kpt_trial_1_agility')) {
+    return { ok: false, message: '第一关「身法试炼」已经通关！' };
+  }
+
+  const stats = computeDerivedStats(state);
+  const agilityBonus = stats.activeStyleId === 'agility' ? 15 : 0;
+  const startIntegrity = Math.min(
+    120,
+    100 + agilityBonus + Math.round((stats.dodgeRate - 0.1) * 40)
+  );
+
+  exp.kunpengAgilityTrial = {
+    started: true,
+    currentWave: 0,
+    integrity: Math.max(85, startIntegrity),
+    cleared: false,
+    attempts: (exp.kunpengAgilityTrial?.attempts ?? 0) + 1,
+    lastLog: '已踏上九万里身法道台！请审慎观察每重风浪前兆，择机闪避反掠。',
+  };
+
+  return {
+    ok: true,
+    message: `身法试炼开启（初始道台稳定度 ${exp.kunpengAgilityTrial.integrity}），准备迎接第 1/5 重风浪！`,
+  };
+}
+
+export function submitKunpengAgilityWave(
+  state: GameState,
+  optionId: string
+): { ok: boolean; cleared: boolean; failed: boolean; message: string } {
+  if (!isModEnabled(state, 'perfect_zhetian')) {
+    return { ok: false, cleared: false, failed: false, message: '请先启用 Mod 扩展包。' };
+  }
+  const exp = ensureExplorationState(state);
+  if (!exp.kunpengAgilityTrial || !exp.kunpengAgilityTrial.started) {
+    const startRes = startKunpengAgilityTrial(state);
+    if (!startRes.ok) {
+      return { ok: false, cleared: false, failed: false, message: startRes.message };
+    }
+  }
+
+  const trial = exp.kunpengAgilityTrial!;
+  if (trial.cleared) {
+    return { ok: true, cleared: true, failed: false, message: '第一关「身法试炼」已经通关！' };
+  }
+
+  const wave = KUNPENG_AGILITY_TRIAL_WAVES[trial.currentWave];
+  if (!wave) {
+    return { ok: false, cleared: false, failed: false, message: '试炼波次异常，请重新开启。' };
+  }
+  const opt = wave.options.find((o) => o.id === optionId);
+  if (!opt) {
+    return { ok: false, cleared: false, failed: false, message: '无效的应对动作。' };
+  }
+
+  const stats = computeDerivedStats(state);
+  // Dodge, moveSpeed & agility style soften non-optimal chip damage without letting brute force ignore mechanics
+  const evasionMitigation = Math.min(
+    0.45,
+    stats.dodgeRate * 0.65 +
+      Math.max(0, stats.moveSpeed - 100) * 0.004 +
+      (stats.activeStyleId === 'agility' ? 0.14 : 0)
+  );
+
+  let dmg = 0;
+  let note = '';
+  if (opt.isOptimal) {
+    dmg = 0;
+    note = `【${wave.title}】身法妙至毫巅！你以「${opt.label}」零伤破阵！`;
+  } else if (opt.isSafeFallback) {
+    dmg = Math.max(8, Math.round(24 * (1 - evasionMitigation)));
+    note = `【${wave.title}】你选择「${opt.label}」勉强稳住身形，道台稳定度 -${dmg}。`;
+  } else {
+    dmg = Math.max(32, Math.round(52 * (1 - evasionMitigation * 0.5)));
+    note = `【${wave.title}】应对失策！「${opt.label}」遭风浪重创，道台稳定度 -${dmg}！`;
+  }
+
+  trial.integrity = Math.max(0, trial.integrity - dmg);
+  trial.lastLog = note;
+
+  if (trial.integrity <= 0) {
+    trial.started = false;
+    trial.currentWave = 0;
+    const failMsg = `${note} 道台稳定度耗尽，已安全送回起点（可随时无损重试，建议切换身法流或佩戴高闪避/移速装备）。`;
+    appendLog(state, 'quest', failMsg, 'cinnabar');
+    return { ok: false, cleared: false, failed: true, message: failMsg };
+  }
+
+  // Advance wave
+  if (trial.currentWave + 1 < KUNPENG_AGILITY_TRIAL_WAVES.length) {
+    trial.currentWave += 1;
+    return {
+      ok: true,
+      cleared: false,
+      failed: false,
+      message: `${note}（剩余稳定度 ${trial.integrity}，进入第 ${trial.currentWave + 1}/5 重）`,
+    };
+  }
+
+  // Cleared all 5 waves!
+  trial.cleared = true;
+  trial.started = false;
+  grantPlotFlag(state, 'flag_v2_trial1_agility_cleared');
+  const node = EXPLORATION_NODE_MAP['node_v2_kpt_trial_1_agility'];
+  if (node && !exp.completedNodes.includes(node.id)) {
+    finalizeNodeCompletion(state, node);
+  }
+  const winMsg = `${note} 恭喜完美闯过五重风浪，正式通过第一关【身法试炼】！第二关「力量试炼」已开启！`;
+  appendLog(state, 'realm', winMsg, 'gold');
+  return { ok: true, cleared: true, failed: false, message: winMsg };
+}

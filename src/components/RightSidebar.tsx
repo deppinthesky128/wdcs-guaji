@@ -1,9 +1,11 @@
 import React from 'react';
-import { MAPS, MONSTERS } from '../game/data/maps';
 import { getRealmByIndex } from '../game/data/realms';
 import { CRAFTING_RECIPES, GATHERING_ACTIONS, SKILLS } from '../game/data/skills';
+import { formatCompactCn } from '../game/format';
+import { GAME_SPEED_OPTIONS } from '../game/systems/engine';
+import { getDisplayMap, getDisplayMonster } from '../game/systems/modSystem';
 import { getMasteryBonuses } from '../game/systems/skillSystem';
-import { DerivedStats, GameState } from '../game/types';
+import { DerivedStats, GameSpeed, GameState } from '../game/types';
 
 interface RightSidebarProps {
   state: GameState;
@@ -11,6 +13,7 @@ interface RightSidebarProps {
   onStopActivity: () => void;
   onQuickRest: () => void;
   onNavigate: (tab: string) => void;
+  onChangeSpeed: (speed: GameSpeed) => void;
 }
 
 export const RightSidebar: React.FC<RightSidebarProps> = ({
@@ -19,7 +22,9 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
   onStopActivity,
   onQuickRest,
   onNavigate,
+  onChangeSpeed,
 }) => {
+  const currentSpeed: GameSpeed = state.settings.gameSpeed ?? 1;
   const realm = getRealmByIndex(state.realmIndex);
   const hpPct = Math.max(0, Math.min(100, (state.currentHp / Math.max(1, stats.maxHp)) * 100));
   const qiPct = Math.max(0, Math.min(100, (state.currentQi / Math.max(1, stats.maxQi)) * 100));
@@ -30,11 +35,11 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
 
   const activity = state.activity;
   if (activity.type === 'combat') {
-    const mob = MONSTERS[state.combat.activeMonsterId ?? activity.monsterId];
-    const map = MAPS[activity.mapId];
+    const mob = getDisplayMonster(state, state.combat.activeMonsterId ?? activity.monsterId);
+    const map = getDisplayMap(state, activity.mapId);
     activityTitle = `自动战斗 · ${map?.name ?? ''}`;
     activityDetail = mob
-      ? `激战 ${mob.name}（HP ${Math.round(state.combat.monsterHp)}/${mob.hp}）`
+      ? `激战 ${mob.name}（HP ${formatCompactCn(Math.round(state.combat.monsterHp))}/${formatCompactCn(mob.hp)}）`
       : '搜寻敌人中...';
     if (mob) {
       activityProgressPct = Math.max(
@@ -62,7 +67,9 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
     }
   } else if (activity.type === 'cultivating') {
     activityTitle = state.stage === 'immortal' ? '灵气吐纳闭关' : '内功打坐修炼';
-    activityDetail = `修为增速 +${(stats.cultivationRate * 1.35).toFixed(1)} / 秒`;
+    activityDetail = `修为增速 +${formatCompactCn(stats.cultivationRate * 1.35 * currentSpeed)} / 秒${
+      currentSpeed > 1 ? `（${currentSpeed}X）` : ''
+    }`;
   }
 
   return (
@@ -83,7 +90,7 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
           <div className="text-right">
             <div className="text-[11px] text-[#8E8677]">综合战力</div>
             <div className="font-num text-base font-semibold text-[#E2C896]">
-              {stats.combatPower.toLocaleString()}
+              {formatCompactCn(stats.combatPower)}
             </div>
           </div>
         </div>
@@ -94,7 +101,7 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
             <div className="flex justify-between text-xs mb-1">
               <span className="text-[#C87E72]">气血 HP</span>
               <span className="font-num text-[#ECE6D9]">
-                {Math.round(state.currentHp)} / {stats.maxHp}
+                {formatCompactCn(Math.round(state.currentHp))} / {formatCompactCn(stats.maxHp)}
               </span>
             </div>
             <div className="h-2 w-full bg-[#1E222B] overflow-hidden rounded-xs">
@@ -111,7 +118,7 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
                 {state.stage === 'immortal' ? '灵力 Qi' : '内力 Qi'}
               </span>
               <span className="font-num text-[#ECE6D9]">
-                {Math.round(state.currentQi)} / {stats.maxQi}
+                {formatCompactCn(Math.round(state.currentQi))} / {formatCompactCn(stats.maxQi)}
               </span>
             </div>
             <div className="h-2 w-full bg-[#1E222B] overflow-hidden rounded-xs">
@@ -128,29 +135,55 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
           <div>
             <span className="text-[#8E8677]">铜钱 </span>
             <span className="font-num text-[#E2C896] font-semibold">
-              {state.copper.toLocaleString()}
+              {formatCompactCn(state.copper)}
             </span>
           </div>
           {state.stage === 'immortal' || state.spiritRoot.spiritStones > 0 ? (
             <div>
               <span className="text-[#8E8677]">灵石 </span>
               <span className="font-num text-[#67B996] font-semibold">
-                {state.spiritRoot.spiritStones.toLocaleString()}
+                {formatCompactCn(state.spiritRoot.spiritStones)}
               </span>
             </div>
           ) : (
             <div>
               <span className="text-[#8E8677]">修为 </span>
               <span className="font-num text-[#67B996] font-semibold">
-                {Math.floor(state.cultivationXp).toLocaleString()}
+                {formatCompactCn(Math.floor(state.cultivationXp))}
               </span>
             </div>
           )}
         </div>
       </div>
 
-      {/* Current Active Idle State */}
+      {/* Current Active Idle State & Speed Control */}
       <div className="p-4 border-b border-[#E8E2D5]/8 space-y-2.5 bg-[#141820]">
+        <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#E8E2D5]/6">
+          <span className="text-[11px] text-[#8E8677] tracking-wider whitespace-nowrap">
+            游戏倍速
+          </span>
+          <div role="group" aria-label="游戏倍速" className="grid grid-cols-4 gap-1">
+            {GAME_SPEED_OPTIONS.map((spd) => {
+              const active = currentSpeed === spd;
+              return (
+                <button
+                  key={spd}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => onChangeSpeed(spd)}
+                  className={`font-num px-2 py-0.5 text-[11px] rounded-xs border transition-colors cursor-pointer whitespace-nowrap ${
+                    active
+                      ? 'bg-[#C9A96E] text-[#111317] border-[#C9A96E] font-semibold'
+                      : 'bg-[#101319] text-[#A8A090] border-[#E8E2D5]/12 hover:text-[#F5EFE3] hover:border-[#C9A96E]/40'
+                  }`}
+                >
+                  {spd}X
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         <div className="flex items-center justify-between gap-2">
           <span className="text-xs font-medium text-[#C9A96E]">{activityTitle}</span>
           <div className="flex items-center gap-2">

@@ -2,7 +2,9 @@ import { ITEMS, RARITY_META } from '../data/items';
 import { CRAFTING_RECIPES, GATHERING_ACTIONS, SKILLS } from '../data/skills';
 import { GameState } from '../types';
 import { tickCombat } from './combatSystem';
+import { tickExplorationTimers } from './explorationSystem';
 import { addItemToInventory, getItemCount, removeItemFromInventory } from './inventorySystem';
+import { isModEnabled } from './modSystem';
 import { appendLog, checkAndGrantAchievements, notifyQuestEvent } from './questSystem';
 import { addMasteryXp, addSkillXp, getMasteryBonuses } from './skillSystem';
 import { computeDerivedStats } from './statsSystem';
@@ -21,6 +23,9 @@ export function startGatheringActivity(
 ): { ok: boolean; reason?: string } {
   const action = GATHERING_ACTIONS.find((a) => a.id === actionId);
   if (!action) return { ok: false, reason: '采集项目不存在。' };
+  if (action.modId && !isModEnabled(state, action.modId)) {
+    return { ok: false, reason: '该采集点属于未启用的 Mod 扩展包。' };
+  }
   const skillLvl = state.skills[action.skillId]?.level ?? 1;
   if (skillLvl < action.reqLevel) {
     return {
@@ -44,11 +49,21 @@ export function startCraftingActivity(
 ): { ok: boolean; reason?: string } {
   const recipe = CRAFTING_RECIPES.find((r) => r.id === recipeId);
   if (!recipe) return { ok: false, reason: '配方不存在。' };
+  if (recipe.modId && !isModEnabled(state, recipe.modId)) {
+    return { ok: false, reason: '该配方属于未启用的 Mod 扩展包。' };
+  }
+  const skillDef = SKILLS[recipe.skillId];
+  if (skillDef?.stage === 'immortal' && state.stage !== 'immortal') {
+    return {
+      ok: false,
+      reason: '需先破武入道踏入修仙阶段，方可动用灵火进行仙道炼制。',
+    };
+  }
   const skillLvl = state.skills[recipe.skillId]?.level ?? 1;
   if (skillLvl < recipe.reqLevel) {
     return {
       ok: false,
-      reason: `需要【${SKILLS[recipe.skillId].name}】达到 Lv.${recipe.reqLevel} 方可制作。`,
+      reason: `需要【${skillDef.name}】达到 Lv.${recipe.reqLevel} 方可制作。`,
     };
   }
   for (const ing of recipe.ingredients) {
@@ -89,6 +104,46 @@ export function stopActivity(state: GameState): void {
   state.combat.activeMonsterId = null;
 }
 
+export const GAME_SPEED_OPTIONS = [1, 2, 5, 10] as const;
+
+/**
+ * Advances the simulation at 1X / 2X / 5X / 10X speed by subdividing into
+ * accurate <= 0.2s sub-steps so high-speed combat, gathering, crafting, and
+ * cooldowns never skip actions or tunnel.
+ */
+export function advanceGame(
+  state: GameState,
+  rawDt: number,
+  speedMultiplier = 1,
+  rng: () => number = Math.random
+): TickEvents {
+  const clampedRealDt = Math.max(0, Math.min(rawDt, 0.5));
+  const safeSpeed = Math.max(1, Math.min(10, speedMultiplier));
+  let remaining = clampedRealDt * safeSpeed;
+  const maxStep = 0.2;
+
+  const agg: TickEvents = {
+    playerHit: false,
+    monsterHit: false,
+    killed: false,
+    gathered: false,
+    crafted: false,
+  };
+
+  while (remaining > 0.0001) {
+    const step = Math.min(remaining, maxStep);
+    remaining -= step;
+    const ev = tickGame(state, step, rng);
+    if (ev.playerHit) agg.playerHit = true;
+    if (ev.monsterHit) agg.monsterHit = true;
+    if (ev.killed) agg.killed = true;
+    if (ev.gathered) agg.gathered = true;
+    if (ev.crafted) agg.crafted = true;
+  }
+
+  return agg;
+}
+
 /**
  * Pure simulation tick (mutates a cloned draft or live state in place).
  * Clamps dt to avoid tunneling spikes.
@@ -109,6 +164,7 @@ export function tickGame(
   if (dt <= 0) return events;
 
   state.statsTracker.totalPlaySeconds += dt;
+  tickExplorationTimers(state, dt);
   const stats = computeDerivedStats(state);
 
   // Out-of-combat passive regeneration

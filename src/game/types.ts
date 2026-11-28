@@ -99,6 +99,20 @@ export interface DerivedStats {
   combatPower: number;
   spiritSense: number;   // 神识 (修仙阶段生效)
   attributes: BaseAttributes;
+  // Stage 6: Combat Style & Build Derived Metrics
+  swordQiDmg: number;      // 剑修：剑气附加伤害
+  comboRate: number;       // 剑修/身法：连击概率 (0..0.65)
+  armorPen: number;        // 刀修：破甲比例 (0..0.6)
+  executeDmg: number;      // 刀修：斩杀增伤比例 (敌方HP<35%)
+  dmgReduction: number;    // 肉身：伤害减免 (0..0.55)
+  counterDmg: number;      // 肉身：受击反击系数
+  moveSpeed: number;       // 身法：身法移动/先手速度
+  qiRegen: number;         // 五行：每秒灵气/内力恢复
+  spellCrit: number;       // 五行：法术暴击率加成
+  elementPen: number;      // 五行：属性穿透 (0..0.55)
+  waterAdaptBonus: number; // 鲲鹏传承：水域/北海适应加成
+  activeStyleId: CombatStyleId;
+  kunpengStage: TenFiendStage;
 }
 
 export interface SpiritRootEntry {
@@ -172,7 +186,18 @@ export interface EquipmentAffix {
     | 'woodRes'
     | 'waterRes'
     | 'fireRes'
-    | 'earthRes';
+    | 'earthRes'
+    // Stage 6: Style-specific affixes
+    | 'swordQiDmg'
+    | 'comboRate'
+    | 'armorPen'
+    | 'executeDmg'
+    | 'dmgReduction'
+    | 'counterDmg'
+    | 'moveSpeed'
+    | 'qiRegen'
+    | 'spellCrit'
+    | 'elementPen';
   value: number;
   label: string;
 }
@@ -219,7 +244,20 @@ export interface ItemDefinition {
     comprehension?: number;
     element?: ElementType;
     elementDmg?: number;
+    // Stage 6: Style-specific innate stats on special build equipment
+    swordQiDmg?: number;
+    comboRate?: number;
+    armorPen?: number;
+    executeDmg?: number;
+    dmgReduction?: number;
+    counterDmg?: number;
+    moveSpeed?: number;
+    qiRegen?: number;
+    spellCrit?: number;
+    elementPen?: number;
   };
+  /** Optional combat style affinity highlight for build-defining items */
+  styleAffinity?: CombatStyleId;
   // Consumable fields
   consumeEffect?: {
     healHp?: number;
@@ -228,8 +266,20 @@ export interface ItemDefinition {
     spiritStones?: number;
     permanentAttr?: Partial<BaseAttributes>;
     unlockTechniqueId?: string;
+    /** Temporary combat buff granted by buff pills */
+    combatBuff?: {
+      id: string;
+      name: string;
+      durationSec: number;
+      atkPct?: number;
+      defPct?: number;
+      critRate?: number;
+      dodgeRate?: number;
+      elementDmgPct?: number;
+    };
   };
   sourceHint: string;
+  modId?: ModPackId;
 }
 
 export interface InventoryItem {
@@ -274,6 +324,7 @@ export interface GatheringAction {
   outputItemId: string;
   outputQty: [number, number];
   rareDrop?: { itemId: string; chance: number };
+  modId?: ModPackId;
 }
 
 export interface CraftingRecipe {
@@ -289,6 +340,7 @@ export interface CraftingRecipe {
   outputItemId: string;
   outputQty: number;
   categoryLabel: string;
+  modId?: ModPackId;
 }
 
 export type MonsterTier = 'normal' | 'elite' | 'boss' | 'treasure';
@@ -299,6 +351,8 @@ export interface MonsterDrop {
   minQty: number;
   maxQty: number;
 }
+
+export type DropEntry = MonsterDrop;
 
 export interface MonsterDefinition {
   id: string;
@@ -320,6 +374,8 @@ export interface MonsterDefinition {
   spiritStoneChance?: number;
   drops: MonsterDrop[];
   description: string;
+  subAreaName?: string;
+  modId?: ModPackId;
 }
 
 export interface NpcShopItem {
@@ -336,12 +392,28 @@ export interface NpcDefinition {
   greeting: string;
   services: ('quest' | 'shop' | 'heal' | 'teach' | 'immortal')[];
   shopItems?: NpcShopItem[];
+  modId?: ModPackId;
+}
+
+export type MapZoneType =
+  | 'safe'
+  | 'adventure'
+  | 'secret_realm'
+  | 'historical_trial'
+  | 'forbidden_zone';
+
+export interface MapSubArea {
+  id: string;
+  name: string;
+  dangerHint: string;
+  summary: string;
 }
 
 export interface MapDefinition {
   id: string;
   name: string;
   type: 'safe' | 'adventure';
+  zoneType?: MapZoneType;
   stage: GameStage;
   dangerLevel: number;
   recommendedRealmIndex: number;
@@ -349,11 +421,19 @@ export interface MapDefinition {
   description: string;
   flavorText: string;
   backdropImage?: string;
+  eraId?: WorldEraId;
+  modId?: ModPackId;
+  prereqMapIds?: string[];
+  specialRuleSummary?: string;
+  subAreas?: MapSubArea[];
   unlockCondition: {
     minRealmIndex?: number;
     defeatBossId?: string;
     completeQuestId?: string;
     requireImmortal?: boolean;
+    requiredEraId?: WorldEraId;
+    requiredExplorationMapId?: string;
+    requiredPlotFlags?: string[];
   };
   gatheringIds?: string[];
   specialResources: string[];
@@ -391,6 +471,7 @@ export interface TechniqueDefinition {
     description: string;
   };
   unlockSource: string;
+  modId?: ModPackId;
 }
 
 export interface TechniqueProgress {
@@ -403,7 +484,7 @@ export interface TechniqueProgress {
 export type QuestType = 'main' | 'side' | 'daily' | 'breakthrough' | 'sect';
 
 export interface QuestObjective {
-  type: 'kill' | 'gather' | 'craft' | 'equip' | 'realm' | 'talk' | 'boss';
+  type: 'kill' | 'gather' | 'craft' | 'equip' | 'realm' | 'talk' | 'boss' | 'explore' | 'puzzle';
   targetId: string;
   targetName: string;
   required: number;
@@ -417,6 +498,7 @@ export interface QuestDefinition {
   description: string;
   prereqQuestId?: string;
   reqRealmIndex?: number;
+  modId?: ModPackId;
   objectives: QuestObjective[];
   rewards: {
     copper?: number;
@@ -426,6 +508,7 @@ export interface QuestDefinition {
     contribution?: number;
     items?: { itemId: string; count: number }[];
     techniqueId?: string;
+    plotFlags?: string[];
   };
 }
 
@@ -549,7 +632,13 @@ export interface OfflineReport {
   itemsGained: { itemId: string; count: number }[];
   skillChanges: { skillId: SkillId; fromLevel: number; toLevel: number }[];
   retreatedSafely: boolean;
+  /** Clarifies that exploration, puzzles, dialogues & trials are preserved for online play */
+  offlineBoundaryNote?: string;
 }
+
+export type GameSpeed = 1 | 2 | 5 | 10;
+
+export type ModPackId = 'perfect_zhetian';
 
 export interface AutoSettings {
   autoEatThreshold: number;   // 0..0.9 (e.g. 0.5)
@@ -558,9 +647,409 @@ export interface AutoSettings {
   autoSellCommon: boolean;
   rareDropAlert: boolean;
   soundEnabled: boolean;
+  gameSpeed: GameSpeed;
+  enabledMods: Record<ModPackId, boolean>;
+}
+
+export type WorldEraId =
+  | 'mortal_jianghu'
+  | 'luan_gu_wilderness'
+  | 'luan_gu_three_thousand'
+  | 'luan_gu_sea_of_realms'
+  | 'zhetian_beidou'
+  | 'zhetian_endgame';
+
+export type PowerTier = 1 | 2 | 3 | 4 | 5 | 6;
+
+export type CharacterRevealStage = 0 | 1 | 2 | 3 | 4 | 5;
+
+export type CharacterCodexGroup = 'known' | 'rumor' | 'mystery' | 'historical' | 'unknown_supreme';
+
+export interface EncounterGate {
+  minRealmIndex?: number;
+  requiredEraId?: WorldEraId;
+  requiredMaps?: string[];
+  requiredClues?: string[];
+  requiredBosses?: string[];
+  requiredPlotFlags?: string[];
+  requiredItems?: { itemId: string; count: number }[];
+  minCluesTotal?: number;
+}
+
+export interface CharacterStageContent {
+  stage: Exclude<CharacterRevealStage, 0>;
+  displayName: string;
+  title: string;
+  appearanceForm: string;
+  powerDisplay: string;
+  summary: string;
+  codexGroup: CharacterCodexGroup;
+  unlockGate: EncounterGate;
+}
+
+export interface LegendCharacterDefinition {
+  id: string;
+  trueName: string;
+  worldLine: 'mortal' | 'perfect_world' | 'zhetian' | 'cross_era';
+  eraId: WorldEraId;
+  powerTier: PowerTier;
+  firstAppearStage: Exclude<CharacterRevealStage, 0>;
+  primaryMapId: string;
+  relatedMapIds: string[];
+  /** Custom atmospheric text shown when a weak player senses this figure */
+  auraPressureScene?: {
+    locationLabel: string;
+    lines: string[];
+    rewardClueId?: string;
+  };
+  /** Optional projection trial monster or narrative trial */
+  projectionTrial?: {
+    title: string;
+    description: string;
+    minRealmIndex: number;
+    trialBossId?: string;
+    rewardCultivationXp: number;
+    rewardSpiritStones?: number;
+    rewardPlotFlag: string;
+  };
+  /** Full inheritance unlocked at stage 4/5 once all dual conditions pass */
+  inheritance?: {
+    title: string;
+    description: string;
+    techniqueId?: string;
+    rewardItemId?: string;
+    rewardCultivationXp?: number;
+    unlockGate: EncounterGate;
+  };
+  stages: CharacterStageContent[];
+}
+
+export interface HistoricalClueDefinition {
+  id: string;
+  title: string;
+  mapId: string;
+  eraId: WorldEraId;
+  minRealmIndex: number;
+  shortHint: string;
+  discoveryText: string;
+  relatedCharacterIds: string[];
+  grantsPlotFlag?: string;
+  rewardCultivationXp: number;
+  /** If true, inspecting while underpowered triggers overwhelming aura-pressure retreat */
+  pressureCharacterId?: string;
+}
+
+export interface WorldEraDefinition {
+  id: WorldEraId;
+  order: number;
+  name: string;
+  worldSystemName: string;
+  subtitle: string;
+  description: string;
+  veiledHint: string;
+  unlockGate: EncounterGate;
+}
+
+export interface WorldLoreState {
+  unlockedEras: WorldEraId[];
+  discoveredClues: string[];
+  plotFlags: string[];
+  characterStages: Record<string, CharacterRevealStage>;
+  completedProjections: string[];
+  claimedInheritances: string[];
+  triggeredPressureEvents: string[];
+}
+
+export type ExplorationCategory = 'main' | 'side' | 'hidden' | 'repeatable';
+
+export type MapExplorationStatusCode =
+  | 'undiscovered'
+  | 'discovered'
+  | 'exploring'
+  | 'missing_clues'
+  | 'missing_events'
+  | 'main_completed'
+  | 'fully_explored'
+  | 'hidden_pending';
+
+export type PuzzleType =
+  | 'stele'
+  | 'array'
+  | 'mechanism'
+  | 'combine'
+  | 'environment'
+  | 'multistage';
+
+export interface PuzzleStageConfig {
+  title?: string;
+  prompt: string;
+  mode: 'select' | 'sequence' | 'elements' | 'combine';
+  options: { id: string; label: string; detail?: string }[];
+  solution: string[];
+  requiredItems?: { itemId: string; count: number }[];
+}
+
+export interface PuzzleDefinition {
+  id: string;
+  title: string;
+  mapId: string;
+  nodeId?: string;
+  type: PuzzleType;
+  category: ExplorationCategory;
+  description: string;
+  clueNotes: string[];
+  /** Three progressive fairness hints: 1=direction, 2=rule, 3=specific answer guide */
+  hints: [string, string, string];
+  stages: PuzzleStageConfig[];
+  rewards: {
+    cultivationXp?: number;
+    copper?: number;
+    spiritStones?: number;
+    items?: { itemId: string; count: number }[];
+    plotFlags?: string[];
+    clueIds?: string[];
+    perfectBonusCopper?: number;
+  };
+  modId?: ModPackId;
+}
+
+export type ExplorationActionType =
+  | 'npc_dialogue'
+  | 'npc_item_ritual'
+  | 'sparring_combat'
+  | 'gather_handin'
+  | 'timed_observation'
+  | 'puzzle_trial'
+  | 'combat_clear'
+  | 'repeatable_patrol';
+
+export interface ExplorationNpcDialogueConfig {
+  buttonLabel: string;
+  speakerLine: string;
+  replyLine: string;
+  /** Optional prerequisite NPC interaction that hands over a special investigation item first */
+  grantItemBeforeComplete?: {
+    giverNpcId: string;
+    giverButtonLabel: string;
+    giverDialogue: string;
+    itemId: string;
+    count: number;
+  };
+}
+
+export interface ExplorationNodeDefinition {
+  id: string;
+  mapId: string;
+  subAreaId?: string;
+  title: string;
+  category: ExplorationCategory;
+  actionType?: ExplorationActionType;
+  summary: string;
+  narrative: string;
+  requiredNodes?: string[];
+  minRealmIndex?: number;
+  requiredFlags?: string[];
+  requiredKills?: { monsterId: string; count: number };
+  requiredItems?: { itemId: string; count: number; consume?: boolean }[];
+  suggestedSkillId?: SkillId;
+  requireOnMap?: boolean;
+  targetNpcId?: string;
+  npcDialogue?: ExplorationNpcDialogueConfig;
+  observationDurationSec?: number;
+  cooldownSec?: number;
+  /** C-class hidden gate: entry only appears after ALL A+B nodes on this map are completed */
+  requireMapABComplete?: boolean;
+  /** Cross-map hidden chain gate: requires prior map's hidden node to be completed first */
+  requiredHiddenChainNodeId?: string;
+  puzzleId?: string;
+  repeatable?: boolean;
+  rewards: {
+    cultivationXp?: number;
+    copper?: number;
+    spiritStones?: number;
+    items?: { itemId: string; count: number }[];
+    plotFlags?: string[];
+    clueIds?: string[];
+  };
+  modId?: ModPackId;
+}
+
+export interface PuzzleProgressEntry {
+  puzzleId: string;
+  solved: boolean;
+  currentStage: number;
+  attempts: number;
+  hintsUnlocked: 0 | 1 | 2 | 3;
+  perfectClear: boolean;
+}
+
+export interface ExplorationTimerEntry {
+  nodeId: string;
+  startedAt: number;
+  durationSec: number;
+  elapsedSec: number;
+}
+
+export interface RepeatableRunEntry {
+  nodeId: string;
+  monsterId: string;
+  startKills: number;
+  requiredKills: number;
+  startedAt: number;
+}
+
+export interface AgilityTrialRuntimeState {
+  started: boolean;
+  currentWave: number; // 0..4
+  integrity: number;   // 0..100
+  cleared: boolean;
+  attempts: number;
+  lastLog?: string;
+}
+
+export interface ExplorationState {
+  discoveredMaps: string[];
+  completedNodes: string[];
+  puzzles: Record<string, PuzzleProgressEntry>;
+  collectedClueNotes: string[];
+  secretRealmProgress: Record<string, number>;
+  secretRealmEncounters: Record<string, number>;
+  activeTimers?: Record<string, ExplorationTimerEntry>;
+  activeRepeatableRuns?: Record<string, RepeatableRunEntry>;
+  repeatableCooldowns?: Record<string, number>;
+  npcDialogueTokens?: string[];
+  /** Volume 2 Kunpeng Agility/Evasion Trial interactive state */
+  kunpengAgilityTrial?: AgilityTrialRuntimeState;
+}
+
+// =========================================================================
+// Stage 6: Combat Styles, Build Presets, Auto-Combat Strategy & Ten Fiends
+// =========================================================================
+
+export type CombatStyleId = 'sword' | 'blade' | 'body' | 'agility' | 'five_elements';
+
+export type SkillCastCondition =
+  | 'always'
+  | 'boss_or_elite'
+  | 'enemy_low_hp'
+  | 'player_low_hp'
+  | 'qi_above_50';
+
+export interface SkillRuleEntry {
+  techniqueId: string;
+  enabled: boolean;
+  condition: SkillCastCondition;
+}
+
+export type TargetPriority = 'normal_first' | 'elite_first' | 'boss_first';
+
+export interface AutoCombatStrategy {
+  skillOrder: SkillRuleEntry[];
+  healThreshold: number;        // 0.2..0.85
+  stopSkillBelowQiPct: number;  // 0..0.6
+  targetPriority: TargetPriority;
+  autoChallengeBoss: boolean;
+  autoUseBuffPills: boolean;
+  autoSwitchPresetOnBoss: boolean;
+  bossPresetId?: string;
+}
+
+export interface CombatBuildPreset {
+  id: string;
+  name: string;
+  styleId: CombatStyleId;
+  weaponItemId?: string;
+  equippedTechniqueIds: string[];
+  strategy: AutoCombatStrategy;
+}
+
+export interface ActiveCombatBuff {
+  id: string;
+  name: string;
+  remainingSec: number;
+  atkPct?: number;
+  defPct?: number;
+  critRate?: number;
+  dodgeRate?: number;
+  elementDmgPct?: number;
+}
+
+export interface CombatBuildState {
+  activeStyleId: CombatStyleId;
+  strategy: AutoCombatStrategy;
+  presets: CombatBuildPreset[];
+  activePresetId: string | null;
+  activeBuffs: ActiveCombatBuff[];
+  unlockedTitles: string[];
+  activeTitle: string | null;
+}
+
+export type TenFiendId =
+  | 'kunpeng'
+  | 'true_dragon'
+  | 'immortal_phoenix'
+  | 'qilin'
+  | 'thunder_emperor'
+  | 'nine_leaf_sword_grass'
+  | 'sky_horn_ant'
+  | 'nine_nether_ao'
+  | 'beating_god_stone'
+  | 'celestial_mantis';
+
+export type TenFiendStage = 0 | 1 | 2 | 3 | 4 | 5;
+
+export interface TenFiendProgressEntry {
+  id: TenFiendId;
+  stage: TenFiendStage;
+  rumorDiscovered: boolean;
+  discoveredClues: string[];
+  masteryTrialCleared?: boolean;
+}
+
+export interface TenFiendsState {
+  qualified: boolean;
+  entries: Record<TenFiendId, TenFiendProgressEntry>;
+}
+
+export interface ModInstallRecord {
+  enabled: boolean;
+  version: string;
+  lastToggledAt?: number;
+}
+
+export interface ModConfigState {
+  installedMods: Record<ModPackId, ModInstallRecord>;
+}
+
+export interface ModPackSaveBucket {
+  modId: ModPackId;
+  modVersion: string;
+  schemaVersion: number;
+  lore: WorldLoreState;
+  exploration: ExplorationState;
+  tenFiends?: TenFiendsState;
+  modQuests: Record<string, QuestStateEntry>;
+  pityCounters: Record<string, number>;
+  lastActiveMapId?: string;
+  updatedAt?: number;
+  savedAt?: number;
+}
+
+export interface OfflineSettlementMeta {
+  lastSettledAt: number | null;
+  lastDurationSec: number;
+  totalSettlements?: number;
+  lastActivitySummary?: string;
+}
+
+export interface AutoSaveMeta {
+  lastAutoSavedAt: number | null;
+  saveCount: number;
+  lastResult: 'ok' | 'error' | 'sandbox';
 }
 
 export interface GameState {
+  saveId: string;
   version: number;
   createdAt: number;
   lastSavedAt: number;
@@ -608,6 +1097,17 @@ export interface GameState {
     totalBreakthroughs: number;
     totalPlaySeconds: number;
   };
+  lore: WorldLoreState;
+  exploration: ExplorationState;
+  tenFiends: TenFiendsState;
+  combatBuild: CombatBuildState;
+  pityCounters: Record<string, number>;
+  modConfig: ModConfigState;
+  modSaves: Partial<Record<ModPackId, ModPackSaveBucket>>;
+  redeemedCdks: string[];
+  devModeUnlocked: boolean;
+  offlineMeta: OfflineSettlementMeta;
+  autoSaveMeta: AutoSaveMeta;
   activity: ActiveActivity;
   combat: CombatRuntimeState;
   settings: AutoSettings;

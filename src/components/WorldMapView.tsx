@@ -1,43 +1,132 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ITEMS } from '../game/data/items';
-import { getMapMonsters, getMapNpcs, MAP_LIST, MAPS } from '../game/data/maps';
+import { MAP_LIST } from '../game/data/maps';
 import { getRealmByIndex } from '../game/data/realms';
-import { QUESTS } from '../game/data/techniques';
-import { DerivedStats, GameState } from '../game/types';
+import { WORLD_ERA_MAP } from '../game/data/worldLore';
+import { formatCompactCn } from '../game/format';
+import { getMapAppearingCharacters } from '../game/systems/characterAppearanceSystem';
+import { getMapClues } from '../game/systems/historicalClueSystem';
+import { VOLUME1_MAP_CHAIN } from '../game/data/explorationData';
+import {
+  formatCountdownMmSs,
+  getMapExplorationStatus,
+  getNpcExplorationActions,
+} from '../game/systems/explorationSystem';
+import {
+  getDisplayItem,
+  getDisplayMap,
+  getDisplayMonster,
+  getVisibleMaps,
+  getVisibleMonsters,
+  getVisibleNpcs,
+  getVisibleQuests,
+  isModEnabled,
+} from '../game/systems/modSystem';
+import { DerivedStats, GameState, MapZoneType } from '../game/types';
 
 interface WorldMapViewProps {
   state: GameState;
   stats: DerivedStats;
+  preferredNpcId?: string | null;
   onTravelMap: (mapId: string) => void;
   onStartCombat: (mapId: string, monsterId: string, autoContinue: boolean) => void;
   onBuyShopItem: (npcId: string, itemId: string, qty: number) => void;
   onRestSafeZone: () => void;
   onAcceptQuest: (questId: string) => void;
   onClaimQuest: (questId: string) => void;
+  onGoToQuest: (questId: string) => void;
   onStartGather: (actionId: string) => void;
+  onExploreClue: (clueId: string) => void;
+  onInteractCharacter: (characterId: string) => void;
+  onOpenExploration?: (mapId: string) => void;
+  onNpcExplorationAction?: (
+    npcId: string,
+    nodeId: string,
+    kind: 'grant_item' | 'complete_dialogue' | 'handin_items'
+  ) => { ok: boolean; message: string; dialogueText?: string };
+  onStartTimedExploration?: (nodeId: string) => { ok: boolean; message: string };
 }
+
+const ZONE_TYPE_LABELS: Record<MapZoneType, string> = {
+  safe: '安全休整区',
+  adventure: '探索冒险区',
+  secret_realm: '独立秘境区',
+  historical_trial: '古史试炼区',
+  forbidden_zone: '荒古禁区',
+};
 
 export const WorldMapView: React.FC<WorldMapViewProps> = ({
   state,
   stats,
+  preferredNpcId,
   onTravelMap,
   onStartCombat,
   onBuyShopItem,
   onRestSafeZone,
   onAcceptQuest,
   onClaimQuest,
+  onGoToQuest,
+  onExploreClue,
+  onInteractCharacter,
+  onOpenExploration,
+  onNpcExplorationAction,
+  onStartTimedExploration,
 }) => {
   const [selectedMapId, setSelectedMapId] = useState<string>(state.currentMapId);
-  const [activeNpcId, setActiveNpcId] = useState<string | null>(null);
+  const [activeNpcId, setActiveNpcId] = useState<string | null>(preferredNpcId ?? null);
+  const [npcDialogueReply, setNpcDialogueReply] = useState<{
+    npcId: string;
+    npcName: string;
+    text: string;
+    ok: boolean;
+  } | null>(null);
 
-  const selectedMap = MAPS[selectedMapId] ?? MAPS.novice_village;
+  useEffect(() => {
+    setSelectedMapId(state.currentMapId);
+  }, [state.currentMapId]);
+
+  useEffect(() => {
+    if (preferredNpcId) {
+      setActiveNpcId(preferredNpcId);
+      setNpcDialogueReply(null);
+    }
+  }, [preferredNpcId]);
+
+  const pzModEnabled = isModEnabled(state, 'perfect_zhetian');
+
+  const modeAllowedMaps = getVisibleMaps(state);
+  // When Mod is ON, conceal future-era maps until their era unlocks; in vanilla show all base maps
+  const visibleMaps = modeAllowedMaps
+    .filter((m) => {
+      if (!pzModEnabled) return true;
+      if (state.unlockedMaps.includes(m.id)) return true;
+      if (VOLUME1_MAP_CHAIN.includes(m.id)) return true;
+      const reqEra = m.unlockCondition.requiredEraId ?? m.eraId;
+      if (!reqEra || reqEra === 'mortal_jianghu') return true;
+      return state.lore.unlockedEras.includes(reqEra);
+    })
+    .map((m) => getDisplayMap(state, m.id));
+
+  const safeMapId = modeAllowedMaps.some((m) => m.id === selectedMapId)
+    ? selectedMapId
+    : 'novice_village';
+  const selectedMap = getDisplayMap(state, safeMapId);
   const isUnlocked = state.unlockedMaps.includes(selectedMap.id);
-  const npcs = getMapNpcs(selectedMap.id);
-  const monsters = getMapMonsters(selectedMap.id);
+  const npcs = getVisibleNpcs(state, selectedMap.id);
+  const monsters = getVisibleMonsters(state, selectedMap.id).map(
+    (mob) => getDisplayMonster(state, mob.id) ?? mob
+  );
+  const visibleQuests = getVisibleQuests(state);
+  const mapClues = pzModEnabled ? getMapClues(state, selectedMap.id) : [];
+  const mapCharacters = pzModEnabled ? getMapAppearingCharacters(state, selectedMap.id) : [];
   const activeNpc = npcs.find((n) => n.id === activeNpcId) ?? npcs[0] ?? null;
+  const v1Summary =
+    pzModEnabled && VOLUME1_MAP_CHAIN.includes(selectedMap.id)
+      ? getMapExplorationStatus(state, selectedMap.id)
+      : null;
 
-  const safeMaps = MAP_LIST.filter((m) => m.type === 'safe');
-  const adventureMaps = MAP_LIST.filter((m) => m.type === 'adventure');
+  const safeMaps = visibleMaps.filter((m) => m.type === 'safe');
+  const adventureMaps = visibleMaps.filter((m) => m.type === 'adventure');
 
   return (
     <div className="space-y-6">
@@ -49,7 +138,10 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
           </p>
         </div>
         <div className="text-xs text-[#A8A090]">
-          已解锁区域 <strong className="font-num text-[#E2C896]">{state.unlockedMaps.length}</strong> / {MAP_LIST.length}
+          已探明区域 <strong className="font-num text-[#E2C896]">{state.unlockedMaps.length}</strong> / {visibleMaps.length}
+          {visibleMaps.length < MAP_LIST.length && (
+            <span className="ml-1.5 text-[#787266]">（更远纪元界域尚隐于迷雾中）</span>
+          )}
         </div>
       </div>
 
@@ -144,7 +236,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                   {selectedMap.recommendedPower > 0 && (
                     <>
                       <span aria-hidden="true"> · </span>
-                      推荐战力：<span className="font-num">{selectedMap.recommendedPower}</span>
+                      推荐战力：<span className="font-num">{formatCompactCn(selectedMap.recommendedPower)}</span>
                     </>
                   )}
                 </div>
@@ -167,40 +259,96 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
 
         <div className="p-5 space-y-5">
           <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="px-2 py-0.5 rounded-xs bg-[#202632] text-[#E2C896] border border-[#C9A96E]/25">
+                {ZONE_TYPE_LABELS[(selectedMap.zoneType ?? selectedMap.type) as MapZoneType] ?? '区域'}
+              </span>
+              {selectedMap.specialRuleSummary && (
+                <span className="text-[#7EC8A7]">{selectedMap.specialRuleSummary}</span>
+              )}
+            </div>
             <p className="text-sm text-[#D6CEBE]">{selectedMap.description}</p>
             <p className="text-xs text-[#8E8677] italic">{selectedMap.flavorText}</p>
             <div className="text-xs text-[#A8A090] pt-1">
               特色产出：{selectedMap.specialResources.join(' · ')}
             </div>
+            {selectedMap.subAreas && selectedMap.subAreas.length > 0 && (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2">
+                {selectedMap.subAreas.map((sub) => (
+                  <div
+                    key={sub.id}
+                    className="px-2.5 py-2 bg-[#1A1F29] border border-[#E8E2D5]/8 rounded-xs"
+                  >
+                    <div className="text-xs font-semibold text-[#E2C896]">{sub.name}</div>
+                    <div className="text-[11px] text-[#8E8677]">{sub.summary}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+            {v1Summary && onOpenExploration && (
+              <div className="mt-2 p-3 bg-[#181E28] border border-[#C9A96E]/30 rounded-xs flex flex-wrap items-center justify-between gap-2">
+                <div className="text-xs font-num text-[#D6CEBE]">
+                  第一卷古迹探索：<strong className="text-[#E2C896]">{v1Summary.statusLabel}</strong> ·
+                  主线 {v1Summary.mainDone}/{v1Summary.mainTotal} · 谜题 {v1Summary.puzzlesSolved}/{v1Summary.puzzlesTotal}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onOpenExploration(selectedMap.id)}
+                  className="px-3 py-1.5 text-xs font-semibold bg-[#C9A96E] hover:bg-[#D8BC87] text-[#111317] rounded-xs cursor-pointer"
+                >
+                  前往古迹探索
+                </button>
+              </div>
+            )}
           </div>
 
           {!isUnlocked ? (
             <div className="p-4 bg-[#1C1717] border border-[#B84A39]/35 rounded-xs text-sm text-[#E08A7C]">
               此区域尚未解锁。解锁要求：
-              {selectedMap.unlockCondition.requireImmortal
-                ? '需完成「破武入道」，觉醒五行灵根踏入炼气期。'
-                : `境界达到【${getRealmByIndex(selectedMap.unlockCondition.minRealmIndex ?? 0).fullName}】。`}
+              {pzModEnabled &&
+              selectedMap.unlockCondition.requiredEraId &&
+              !state.lore.unlockedEras.includes(selectedMap.unlockCondition.requiredEraId)
+                ? `需先开启纪元【${WORLD_ERA_MAP[selectedMap.unlockCondition.requiredEraId]?.name}】并达到【${getRealmByIndex(selectedMap.unlockCondition.minRealmIndex ?? 0).fullName}】。`
+                : selectedMap.unlockCondition.requireImmortal && state.stage !== 'immortal'
+                  ? '需完成「破武入道」，觉醒五行灵根踏入炼气期。'
+                  : `境界达到【${getRealmByIndex(selectedMap.unlockCondition.minRealmIndex ?? 0).fullName}】。`}
             </div>
           ) : selectedMap.type === 'safe' ? (
-            /* Safe Zone NPCs & Shop Interface */
-            <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-5 pt-2 border-t border-[#E8E2D5]/8">
+            /* Safe Zone NPCs, Landmark Interactions & Shop Interface */
+            <div className="space-y-5 pt-2 border-t border-[#E8E2D5]/8">
+            <div className="grid grid-cols-1 lg:grid-cols-[236px_1fr] gap-5">
               <div className="space-y-2">
-                <div className="text-xs text-[#8E8677] font-medium">区域人物</div>
-                {npcs.map((npc) => (
-                  <button
-                    key={npc.id}
-                    type="button"
-                    onClick={() => setActiveNpcId(npc.id)}
-                    className={`w-full text-left px-3.5 py-2.5 rounded-xs border transition-colors cursor-pointer ${
-                      activeNpc?.id === npc.id
-                        ? 'bg-[#1E242E] border-[#C9A96E]/60 text-[#F5EFE3]'
-                        : 'bg-[#181C24] border-[#E8E2D5]/6 text-[#A8A090] hover:text-[#F5EFE3]'
-                    }`}
-                  >
-                    <div className="text-sm font-semibold">{npc.name}</div>
-                    <div className="text-[11px] text-[#8E8677]">{npc.role}</div>
-                  </button>
-                ))}
+                <div className="text-xs text-[#8E8677] font-medium">区域人物与古迹地标</div>
+                {npcs.map((npc) => {
+                  const npcActions = pzModEnabled ? getNpcExplorationActions(state, npc.id) : [];
+                  return (
+                    <button
+                      key={npc.id}
+                      type="button"
+                      onClick={() => {
+                        setActiveNpcId(npc.id);
+                        setNpcDialogueReply(null);
+                      }}
+                      className={`w-full text-left px-3.5 py-2.5 rounded-xs border transition-colors cursor-pointer ${
+                        activeNpc?.id === npc.id
+                          ? 'bg-[#1E242E] border-[#C9A96E]/60 text-[#F5EFE3]'
+                          : 'bg-[#181C24] border-[#E8E2D5]/6 text-[#A8A090] hover:text-[#F5EFE3]'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-sm font-semibold">{npc.name}</span>
+                        {npcActions.length > 0 && (
+                          <span className="px-1.5 py-0.5 text-[10px] font-semibold bg-[#C9A96E]/20 text-[#E2C896] border border-[#C9A96E]/40 rounded-xs shrink-0">
+                            {npcActions.some((a) => a.timerRemainingSec !== undefined)
+                              ? '观摩中'
+                              : `剧情×${npcActions.length}`}
+                          </span>
+                        )}
+                      </div>
+                      <div className="text-[11px] text-[#8E8677]">{npc.role}</div>
+                    </button>
+                  );
+                })}
               </div>
 
               {activeNpc && (
@@ -226,13 +374,165 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                     <p className="text-sm text-[#D6CEBE] mt-2 leading-relaxed">
                       「{activeNpc.greeting}」
                     </p>
+                    {npcDialogueReply && npcDialogueReply.npcId === activeNpc.id && (
+                      <div
+                        className={`mt-3 p-3 rounded-xs border text-xs leading-relaxed ${
+                          npcDialogueReply.ok
+                            ? 'bg-[#172220] border-[#4C9A7A]/45 text-[#B4E3CD]'
+                            : 'bg-[#221717] border-[#B84A39]/45 text-[#E8A095]'
+                        }`}
+                      >
+                        <div className="font-semibold text-[#E2C896] mb-1">
+                          {npcDialogueReply.npcName} 回应：
+                        </div>
+                        <div>{npcDialogueReply.text}</div>
+                      </div>
+                    )}
                   </div>
 
+                  {/* NPC Exploration Story Dialogues, Timed Rituals, Gather Hand-ins & Sparring */}
+                  {(() => {
+                    const npcActions = pzModEnabled
+                      ? getNpcExplorationActions(state, activeNpc.id)
+                      : [];
+                    if (npcActions.length === 0) return null;
+                    return (
+                      <div className="space-y-2.5">
+                        <div className="text-xs font-semibold text-[#E2C896] tracking-wider">
+                          古迹剧情与特殊交互
+                        </div>
+                        {npcActions.map((act) => {
+                          const isTimerActive =
+                            act.kind === 'start_timer' &&
+                            act.timerRemainingSec !== undefined &&
+                            act.timerDurationSec;
+                          const timerPct = isTimerActive
+                            ? Math.min(
+                                100,
+                                Math.max(
+                                  0,
+                                  ((act.timerDurationSec! - act.timerRemainingSec!) /
+                                    Math.max(1, act.timerDurationSec!)) *
+                                    100
+                                )
+                              )
+                            : 0;
+                          return (
+                            <div
+                              key={act.key}
+                              className="p-3.5 bg-[#191F2A] border border-[#C9A96E]/35 rounded-xs space-y-2.5"
+                            >
+                              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div className="space-y-1">
+                                  <div className="text-sm font-bold text-[#F5EFE3]">
+                                    {act.title}
+                                  </div>
+                                  <p className="text-xs text-[#BDB5A5] leading-relaxed">
+                                    {act.description}
+                                  </p>
+                                  {act.disabled && act.disabledReason && !isTimerActive && (
+                                    <div className="text-[11px] text-[#E07A68]">
+                                      条件未齐：{act.disabledReason}
+                                    </div>
+                                  )}
+                                </div>
+                                <div className="shrink-0">
+                                  {act.kind === 'sparring_combat' && act.monsterId ? (
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        onStartCombat(selectedMap.id, act.monsterId!, false)
+                                      }
+                                      className="px-3.5 py-2 bg-[#B84A39] hover:bg-[#CA5947] text-[#F5EFE3] text-xs font-semibold rounded-xs cursor-pointer whitespace-nowrap"
+                                    >
+                                      {act.buttonLabel}
+                                    </button>
+                                  ) : act.kind === 'start_timer' ? (
+                                    <button
+                                      type="button"
+                                      disabled={act.disabled}
+                                      onClick={() => {
+                                        if (state.currentMapId !== selectedMap.id) {
+                                          onTravelMap(selectedMap.id);
+                                        }
+                                        const res = onStartTimedExploration?.(act.nodeId);
+                                        if (res) {
+                                          setNpcDialogueReply({
+                                            npcId: activeNpc.id,
+                                            npcName: activeNpc.name,
+                                            text: res.message,
+                                            ok: res.ok,
+                                          });
+                                        }
+                                      }}
+                                      className="px-3.5 py-2 bg-[#4C9A7A] hover:bg-[#5DAE8C] disabled:bg-[#232934] disabled:text-[#8E8677] text-[#0D1114] text-xs font-semibold rounded-xs cursor-pointer whitespace-nowrap"
+                                    >
+                                      {act.buttonLabel}
+                                    </button>
+                                  ) : act.kind === 'open_puzzle' ? (
+                                    <button
+                                      type="button"
+                                      onClick={() => onOpenExploration?.(selectedMap.id)}
+                                      className="px-3.5 py-2 bg-[#9E7AC4] hover:bg-[#B08ED6] text-[#111317] text-xs font-semibold rounded-xs cursor-pointer whitespace-nowrap"
+                                    >
+                                      {act.buttonLabel}
+                                    </button>
+                                  ) : (
+                                    <button
+                                      type="button"
+                                      disabled={act.disabled}
+                                      onClick={() => {
+                                        if (state.currentMapId !== selectedMap.id) {
+                                          onTravelMap(selectedMap.id);
+                                        }
+                                        const res = onNpcExplorationAction?.(
+                                          activeNpc.id,
+                                          act.nodeId,
+                                          act.kind as 'grant_item' | 'complete_dialogue' | 'handin_items'
+                                        );
+                                        if (res) {
+                                          setNpcDialogueReply({
+                                            npcId: activeNpc.id,
+                                            npcName: activeNpc.name,
+                                            text: res.dialogueText ?? res.message,
+                                            ok: res.ok,
+                                          });
+                                        }
+                                      }}
+                                      className="px-3.5 py-2 bg-[#C9A96E] hover:bg-[#D8BC87] disabled:bg-[#242934] disabled:text-[#6E685D] text-[#111317] text-xs font-semibold rounded-xs cursor-pointer whitespace-nowrap"
+                                    >
+                                      {act.buttonLabel}
+                                    </button>
+                                  )}
+                                </div>
+                              </div>
+
+                              {isTimerActive && (
+                                <div className="space-y-1">
+                                  <div className="flex justify-between text-[11px] font-num text-[#7EC8A7]">
+                                    <span>洗礼观摩进行中（可自由进行其他活动，到期自动完成）</span>
+                                    <span>剩余 {formatCountdownMmSs(act.timerRemainingSec!)}</span>
+                                  </div>
+                                  <div className="h-1.5 bg-[#0F1218] rounded-xs overflow-hidden">
+                                    <div
+                                      className="h-full bg-[#4C9A7A] transition-all"
+                                      style={{ width: `${timerPct}%` }}
+                                    />
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    );
+                  })()}
+
                   {/* NPC Related Quests */}
-                  {QUESTS.filter((q) => q.giverNpcId === activeNpc.id).length > 0 && (
+                  {visibleQuests.filter((q) => q.giverNpcId === activeNpc.id).length > 0 && (
                     <div className="space-y-2">
                       <div className="text-xs font-semibold text-[#C9A96E]">相关任务</div>
-                      {QUESTS.filter((q) => q.giverNpcId === activeNpc.id).map((q) => {
+                      {visibleQuests.filter((q) => q.giverNpcId === activeNpc.id).map((q) => {
                         const qState = state.quests[q.id];
                         const prereqMet =
                           !q.prereqQuestId || state.quests[q.prereqQuestId]?.status === 'claimed';
@@ -266,7 +566,17 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                               ) : qState.status === 'claimed' ? (
                                 <span className="text-xs text-[#67B996]">已完成</span>
                               ) : (
-                                <span className="text-xs text-[#A8A090]">进行中</span>
+                                <div className="flex flex-col items-start sm:items-end gap-1">
+                                  <span className="text-xs text-[#E2C896]">追踪进行中</span>
+                                  <button
+                                    type="button"
+                                    onClick={() => onGoToQuest(q.id)}
+                                    aria-label={`前往：${q.title}`}
+                                    className="px-3.5 py-1 bg-[#1D2430] hover:bg-[#C9A96E] text-[#E2C896] hover:text-[#111317] border border-[#C9A96E]/50 text-xs font-semibold rounded-xs transition-colors cursor-pointer whitespace-nowrap"
+                                  >
+                                    前往
+                                  </button>
+                                </div>
                               )}
                             </div>
                           </div>
@@ -286,7 +596,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         {activeNpc.shopItems.map((si) => {
-                          const def = ITEMS[si.itemId];
+                          const def = getDisplayItem(state, si.itemId) ?? ITEMS[si.itemId];
                           if (!def) return null;
                           const canAfford = state.copper >= si.price;
                           return (
@@ -319,6 +629,71 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                 </div>
               )}
             </div>
+
+              {/* Safe Zone Outer Patrol / Sparring Encounters (e.g. Stone Village wolf patrol & Young Shi Hao duel) */}
+              {monsters.length > 0 && (
+                <div className="pt-4 border-t border-[#E8E2D5]/8 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-xs font-semibold text-[#E2C896] tracking-wider">
+                      村外巡逻与演武切磋目标
+                    </h3>
+                    <span className="text-xs text-[#A8A090]">
+                      我的战力：<strong className="font-num text-[#E2C896]">{formatCompactCn(stats.combatPower)}</strong>
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {monsters.map((mob) => {
+                      const kills = state.codex.monsters[mob.id] ?? 0;
+                      const isBoss = mob.tier === 'boss';
+                      return (
+                        <div
+                          key={mob.id}
+                          className={`p-3.5 rounded-xs border flex flex-col justify-between gap-2.5 ${
+                            isBoss
+                              ? 'bg-[#21181B] border-[#B84A39]/40'
+                              : 'bg-[#1A1F29] border-[#E8E2D5]/8'
+                          }`}
+                        >
+                          <div>
+                            <div className="flex items-baseline justify-between gap-2">
+                              <div className="flex items-baseline gap-2">
+                                <span className="text-sm font-bold text-[#F5EFE3]">{mob.name}</span>
+                                <span
+                                  className={`text-xs font-medium ${
+                                    isBoss ? 'text-[#E07A68]' : 'text-[#7EC8A7]'
+                                  }`}
+                                >
+                                  {isBoss ? '十倍极难切磋' : '村外巡查'}
+                                </span>
+                              </div>
+                              <span className="font-num text-xs text-[#A8A090]">Lv.{mob.level}</span>
+                            </div>
+                            <p className="text-xs text-[#9A9386] mt-1">{mob.description}</p>
+                            <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-[#BDB5A5] font-num">
+                              <span>HP {formatCompactCn(mob.hp)}</span>
+                              <span>攻 {formatCompactCn(mob.atk)}</span>
+                              <span>防 {formatCompactCn(mob.def)}</span>
+                              <span>已胜 {kills}</span>
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => onStartCombat(selectedMap.id, mob.id, !isBoss)}
+                            className={`w-full py-2 text-xs font-semibold rounded-xs transition-colors cursor-pointer ${
+                              isBoss
+                                ? 'bg-[#B84A39] hover:bg-[#CC5A48] text-[#F5EFE3]'
+                                : 'bg-[#C9A96E] hover:bg-[#D8BC87] text-[#111317]'
+                            }`}
+                          >
+                            {isBoss ? '发起演武切磋' : '开始村外巡查讨伐'}
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
           ) : (
             /* Adventure Zone Monster List */
             <div className="space-y-3 pt-2 border-t border-[#E8E2D5]/8">
@@ -327,7 +702,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                   区域怪物分布（点击即可开始自动挂机或挑战首领）
                 </h3>
                 <span className="text-xs text-[#A8A090]">
-                  我的战力：<strong className="font-num text-[#E2C896]">{stats.combatPower}</strong>
+                  我的战力：<strong className="font-num text-[#E2C896]">{formatCompactCn(stats.combatPower)}</strong>
                 </span>
               </div>
 
@@ -366,16 +741,16 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                         </div>
                         <p className="text-xs text-[#8E8677] mt-1">{mob.description}</p>
                         <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-[#BDB5A5] font-num">
-                          <span>HP {mob.hp}</span>
-                          <span>攻 {mob.atk}</span>
-                          <span>防 {mob.def}</span>
+                          <span>HP {formatCompactCn(mob.hp)}</span>
+                          <span>攻 {formatCompactCn(mob.atk)}</span>
+                          <span>防 {formatCompactCn(mob.def)}</span>
                           <span>已击杀 {kills}</span>
                         </div>
                         <div className="mt-1.5 text-[11px] text-[#8E8677]">
                           主要掉落：
                           {mob.drops
                             .slice(0, 3)
-                            .map((d) => ITEMS[d.itemId]?.name ?? d.itemId)
+                            .map((d) => getDisplayItem(state, d.itemId)?.name ?? d.itemId)
                             .join('、')}
                         </div>
                       </div>
@@ -397,6 +772,88 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                   );
                 })}
               </div>
+            </div>
+          )}
+
+          {/* Map-Level Historical Clues & Mystery Foreshadowing */}
+          {isUnlocked && (mapClues.length > 0 || mapCharacters.length > 0) && (
+            <div className="pt-4 border-t border-[#E8E2D5]/10 space-y-3">
+              {mapClues.length > 0 && (
+                <div className="space-y-2">
+                  <div className="text-xs font-semibold text-[#D3A6D8] tracking-wider">
+                    区域异象与历史伏笔
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                    {mapClues.map(({ clue, discovered, canExplore }) => (
+                      <div
+                        key={clue.id}
+                        className="p-3 bg-[#181B24] border border-[#D3A6D8]/25 rounded-xs flex flex-col justify-between gap-2"
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-bold text-[#F5EFE3]">{clue.title}</span>
+                            <span
+                              className={`text-[11px] ${
+                                discovered ? 'text-[#67B996]' : 'text-[#E2C896]'
+                              }`}
+                            >
+                              {discovered ? '已勘破' : '可探索'}
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-[#A8A090] mt-1 leading-relaxed">
+                            {discovered ? clue.discoveryText : clue.shortHint}
+                          </p>
+                        </div>
+                        {!discovered ? (
+                          <button
+                            type="button"
+                            disabled={!canExplore}
+                            onClick={() => onExploreClue(clue.id)}
+                            className="self-start px-3 py-1 text-[11px] font-semibold rounded-xs bg-[#C9A96E] hover:bg-[#D8BC87] disabled:bg-[#232833] disabled:text-[#6E685D] text-[#111317] cursor-pointer whitespace-nowrap"
+                          >
+                            {canExplore
+                              ? '探查此处异象'
+                              : `需 ${getRealmByIndex(clue.minRealmIndex).majorName}`}
+                          </button>
+                        ) : clue.pressureCharacterId ? (
+                          <button
+                            type="button"
+                            onClick={() => onExploreClue(clue.id)}
+                            className="self-start px-3 py-1 text-[11px] border border-[#B84A39]/45 text-[#E08A7C] hover:bg-[#B84A39]/15 rounded-xs cursor-pointer whitespace-nowrap"
+                          >
+                            再度感应深处气息
+                          </button>
+                        ) : null}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {mapCharacters.length > 0 && (
+                <div className="space-y-2">
+                  <div className="text-xs font-semibold text-[#C9A96E] tracking-wider">
+                    此地可感应之古史人物与传闻
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {mapCharacters.map(({ profile, powerGap }) => (
+                      <button
+                        key={profile.definition.id}
+                        type="button"
+                        onClick={() => onInteractCharacter(profile.definition.id)}
+                        className={`px-3 py-1.5 text-xs rounded-xs border transition-colors cursor-pointer ${
+                          powerGap.suppressed
+                            ? 'bg-[#221518] border-[#B84A39]/50 text-[#E08A7C] hover:bg-[#B84A39] hover:text-[#F5EFE3]'
+                            : 'bg-[#1A1F29] border-[#C9A96E]/35 text-[#E2C896] hover:bg-[#C9A96E] hover:text-[#111317]'
+                        }`}
+                      >
+                        {profile.stageContent.displayName}
+                        {powerGap.suppressed && ' · 威压不可探'}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </div>

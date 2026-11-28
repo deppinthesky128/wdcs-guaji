@@ -9,8 +9,13 @@ import {
   ROOT_COUNT_META,
   ROOT_QUALITY_META,
 } from '../game/data/realms';
+import { formatCompactCn } from '../game/format';
 import { getSpiritRootCultivationBonus } from '../game/systems/elementSystem';
-import { checkBreakthroughRequirements } from '../game/systems/realmSystem';
+import { getDisplayRealm } from '../game/systems/modSystem';
+import {
+  checkBreakthroughRequirements,
+  resolveItemAcquisition,
+} from '../game/systems/realmSystem';
 import { DerivedStats, ElementType, GameState } from '../game/types';
 
 interface CultivationViewProps {
@@ -20,6 +25,7 @@ interface CultivationViewProps {
   onStopCultivate: () => void;
   onAttemptBreakthrough: () => void;
   onRefineRoot: (el: ElementType) => void;
+  onGoToItemSource: (itemId: string) => void;
 }
 
 export const CultivationView: React.FC<CultivationViewProps> = ({
@@ -29,9 +35,13 @@ export const CultivationView: React.FC<CultivationViewProps> = ({
   onStopCultivate,
   onAttemptBreakthrough,
   onRefineRoot,
+  onGoToItemSource,
 }) => {
-  const currentRealm = getRealmByIndex(state.realmIndex);
-  const nextRealm = REALMS[state.realmIndex + 1];
+  const currentRealm = getDisplayRealm(state, state.realmIndex);
+  const nextRealm =
+    state.realmIndex + 1 < REALMS.length
+      ? getDisplayRealm(state, state.realmIndex + 1)
+      : undefined;
   const check = checkBreakthroughRequirements(state);
   const isCultivating = state.activity.type === 'cultivating';
 
@@ -49,7 +59,7 @@ export const CultivationView: React.FC<CultivationViewProps> = ({
           </p>
         </div>
         <div className="text-xs text-[#67B996] font-num">
-          当前修炼速度：{stats.cultivationRate.toFixed(1)} 修为/秒（闭关 ×1.35）
+          当前修炼速度：{formatCompactCn(stats.cultivationRate)} 修为/秒（闭关 ×1.35）
         </div>
       </div>
 
@@ -104,8 +114,8 @@ export const CultivationView: React.FC<CultivationViewProps> = ({
             <div className="flex justify-between text-xs">
               <span className="text-[#A8A090]">境界修为积累</span>
               <span className="font-num text-[#67B996]">
-                {Math.floor(state.cultivationXp).toLocaleString()} /{' '}
-                {nextRealm.breakthroughReq.cultivationXp.toLocaleString()} ({cultPct.toFixed(1)}%)
+                {formatCompactCn(Math.floor(state.cultivationXp))} /{' '}
+                {formatCompactCn(nextRealm.breakthroughReq.cultivationXp)} ({cultPct.toFixed(1)}%)
               </span>
             </div>
             <div className="h-2.5 bg-[#101319] rounded-xs overflow-hidden">
@@ -125,21 +135,40 @@ export const CultivationView: React.FC<CultivationViewProps> = ({
                 突破至【{nextRealm.fullName}】所需条件
               </h3>
               <ul className="space-y-1.5 text-xs">
-                {check.checks.map((c) => (
-                  <li
-                    key={c.label}
-                    className="flex items-center justify-between py-1 border-b border-[#E8E2D5]/5"
-                  >
-                    <span className="text-[#D6CEBE]">{c.label}</span>
-                    <span
-                      className={`font-num font-medium ${
-                        c.met ? 'text-[#67B996]' : 'text-[#E07A68]'
-                      }`}
+                {check.checks.map((c) => {
+                  const route = c.itemId ? resolveItemAcquisition(state, c.itemId) : null;
+                  return (
+                    <li
+                      key={c.label}
+                      className="flex flex-wrap items-center justify-between gap-2 py-1 border-b border-[#E8E2D5]/5"
                     >
-                      {c.met ? '已达成' : '未达标'} · {c.detail}
-                    </span>
-                  </li>
-                ))}
+                      <span className="text-[#D6CEBE]">{c.label}</span>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <span
+                          className={`font-num font-medium ${
+                            c.met ? 'text-[#67B996]' : 'text-[#E07A68]'
+                          }`}
+                        >
+                          {c.met ? '已达成' : '未达标'} · {c.detail}
+                        </span>
+                        {c.itemId && route && (
+                          <button
+                            type="button"
+                            onClick={() => onGoToItemSource(c.itemId!)}
+                            aria-label={`${c.label}：${route.label}`}
+                            className={`px-2 py-0.5 text-[11px] font-medium rounded-xs border transition-colors cursor-pointer whitespace-nowrap ${
+                              c.met
+                                ? 'bg-[#171C24] text-[#A8A090] border-[#E8E2D5]/15 hover:text-[#E2C896] hover:border-[#C9A96E]/45'
+                                : 'bg-[#1D2430] text-[#E2C896] border-[#C9A96E]/55 hover:bg-[#C9A96E] hover:text-[#111317]'
+                            }`}
+                          >
+                            {route.label}
+                          </button>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
 
@@ -147,15 +176,15 @@ export const CultivationView: React.FC<CultivationViewProps> = ({
               <h3 className="text-xs font-semibold text-[#C9A96E]">破境后永久增益与解锁</h3>
               <div className="text-xs text-[#BDB5A5] space-y-1.5 leading-relaxed">
                 <div className="font-num">
-                  气血 +{nextRealm.bonuses.hp - currentRealm.bonuses.hp} · 攻击 +
-                  {nextRealm.bonuses.atk - currentRealm.bonuses.atk} · 防御 +
-                  {nextRealm.bonuses.def - currentRealm.bonuses.def}
+                  气血 +{formatCompactCn(nextRealm.bonuses.hp - currentRealm.bonuses.hp)} · 攻击 +
+                  {formatCompactCn(nextRealm.bonuses.atk - currentRealm.bonuses.atk)} · 防御 +
+                  {formatCompactCn(nextRealm.bonuses.def - currentRealm.bonuses.def)}
                 </div>
                 <div>
-                  赐予自由属性点：<strong className="font-num text-[#E2C896]">+{nextRealm.bonuses.attrPoints}</strong>
+                  赐予自由属性点：<strong className="font-num text-[#E2C896]">+{formatCompactCn(nextRealm.bonuses.attrPoints)}</strong>
                 </div>
                 <div>
-                  修炼效率倍率提升至 <strong className="font-num text-[#67B996]">×{nextRealm.bonuses.cultivationMult}</strong>
+                  修炼效率倍率提升至 <strong className="font-num text-[#67B996]">×{formatCompactCn(nextRealm.bonuses.cultivationMult)}</strong>
                 </div>
                 {(nextRealm.bonuses.extraRingSlots ?? 2) > (currentRealm.bonuses.extraRingSlots ?? 2) && (
                   <div className="text-[#E2C896]">
@@ -272,8 +301,8 @@ export const CultivationView: React.FC<CultivationViewProps> = ({
                 }`}
               >
                 <div className="font-semibold">{r.fullName}</div>
-                <div className="text-[10px] mt-0.5 opacity-80">
-                  {r.stage === 'immortal' ? '修仙境界' : '武侠境界'} · 倍率 ×{r.bonuses.cultivationMult}
+                <div className="text-[10px] mt-0.5 opacity-80 font-num">
+                  {r.stage === 'immortal' ? '修仙境界' : '武侠境界'} · 倍率 ×{formatCompactCn(r.bonuses.cultivationMult)}
                 </div>
               </div>
             );

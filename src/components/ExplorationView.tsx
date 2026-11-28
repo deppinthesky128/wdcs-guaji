@@ -1,0 +1,1586 @@
+import React, { useMemo, useState } from 'react';
+import {
+  EXPLORATION_PUZZLES,
+  getMapExplorationNodes,
+  VOLUME1_MAP_CHAIN,
+  VOLUME2_MAP_CHAIN,
+} from '../game/data/explorationData';
+import { MAPS, MONSTERS, NPCS } from '../game/data/maps';
+import { getRealmByIndex } from '../game/data/realms';
+import { TEN_FIEND_LIST, TEN_FIENDS } from '../game/data/tenFiendsData';
+import { KUNPENG_AGILITY_TRIAL_WAVES } from '../game/data/volume2Data';
+import {
+  ensureExplorationState,
+  formatCountdownMmSs,
+  getMapExplorationStatus,
+  getPuzzleProgress,
+  getRepeatableNodeStatus,
+  InvestigateNodeResult,
+  isHiddenNodeRevealed,
+  isNodePrereqMet,
+} from '../game/systems/explorationSystem';
+import { getItemCount } from '../game/systems/inventorySystem';
+import { getDisplayItem, getDisplayMap, getDisplayMonster } from '../game/systems/modSystem';
+import {
+  checkKunpengNextStage,
+  ensureTenFiendsState,
+  getKunpengActiveBonuses,
+} from '../game/systems/tenFiendsSystem';
+import {
+  ExplorationActionType,
+  ExplorationCategory,
+  GameState,
+  MapExplorationStatusCode,
+  MapZoneType,
+  PuzzleDefinition,
+  SkillId,
+} from '../game/types';
+
+interface ExplorationViewProps {
+  state: GameState;
+  initialMapId?: string;
+  onInvestigateNode: (nodeId: string) => InvestigateNodeResult;
+  onStartTimedExploration: (nodeId: string) => { ok: boolean; message: string };
+  onSubmitPuzzle: (
+    puzzleId: string,
+    selectedIds: string[]
+  ) => { ok: boolean; solved: boolean; stageAdvanced: boolean; perfectClear: boolean; message: string };
+  onRevealPuzzleHint: (
+    puzzleId: string,
+    tier: 1 | 2 | 3
+  ) => { ok: boolean; hintText?: string; message: string };
+  onSecretRealmEncounter: (
+    mapId: string
+  ) => { ok: boolean; title: string; message: string; progress: number; cooldownRemainingSec?: number };
+  onStartAgilityTrial: () => { ok: boolean; message: string };
+  onSubmitAgilityWave: (
+    optionId: string
+  ) => { ok: boolean; cleared: boolean; failed: boolean; message: string };
+  onAdvanceKunpengStage: () => { ok: boolean; message: string };
+  onNavigateToCombat: (mapId: string, monsterId?: string) => void;
+  onNavigateToMap: (mapId: string, npcId?: string) => void;
+  onNavigateToSkill: (skillId: SkillId) => void;
+}
+
+const ACTION_TYPE_LABELS: Record<ExplorationActionType, string> = {
+  npc_dialogue: 'NPC实地对话',
+  npc_item_ritual: '特殊道具剧情',
+  sparring_combat: '十倍极难切磋',
+  gather_handin: '采集与交付',
+  timed_observation: '限时静心观摩',
+  puzzle_trial: '古迹公平解谜',
+  combat_clear: '区域讨伐历练',
+  repeatable_patrol: '巡查讨伐·冷却',
+};
+
+const ZONE_LABELS: Record<MapZoneType, string> = {
+  safe: '安全休整区',
+  adventure: '探索冒险区',
+  secret_realm: '限时/独立秘境',
+  historical_trial: '古史高阶试炼区',
+  forbidden_zone: '荒古生命禁区',
+};
+
+const PUZZLE_TYPE_LABELS: Record<PuzzleDefinition['type'], string> = {
+  stele: '碑文铭文解谜',
+  array: '古阵五行解谜',
+  mechanism: '机关序列解谜',
+  combine: '线索道具组合',
+  environment: '环境感应共鸣',
+  multistage: '多阶段古禁解谜',
+};
+
+const CATEGORY_META: {
+  id: ExplorationCategory;
+  badge: string;
+  label: string;
+  note: string;
+  borderClass: string;
+  badgeClass: string;
+}[] = [
+  {
+    id: 'main',
+    badge: 'A 类 · 主线必需',
+    label: '主线核心探索',
+    note: '推进至下一区域与第一卷剧情的必需节点',
+    borderClass: 'border-[#C9A96E]/35',
+    badgeClass: 'text-[#E2C896] bg-[#C9A96E]/15',
+  },
+  {
+    id: 'side',
+    badge: 'B 类 · 支线可选',
+    label: '支线见闻与补给',
+    note: '提供额外修为、线索与补给，跳过绝不卡主线',
+    borderClass: 'border-[#4C9A7A]/30',
+    badgeClass: 'text-[#7EC8A7] bg-[#4C9A7A]/15',
+  },
+  {
+    id: 'hidden',
+    badge: 'C 类 · 隐藏机缘',
+    label: '隐藏遗迹与彩蛋',
+    note: '探索深处方可见到的隐藏古史碎片与稀有机缘',
+    borderClass: 'border-[#9E7AC4]/35',
+    badgeClass: 'text-[#C8A6F0] bg-[#9E7AC4]/15',
+  },
+  {
+    id: 'repeatable',
+    badge: 'D 类 · 可重复',
+    label: '可重复奇遇与补给',
+    note: '可多次探查以稳步获取稀缺材料与修为',
+    borderClass: 'border-[#5B8FD6]/30',
+    badgeClass: 'text-[#8AB8F5] bg-[#5B8FD6]/15',
+  },
+];
+
+function getStatusBadgeStyle(code: MapExplorationStatusCode): string {
+  switch (code) {
+    case 'fully_explored':
+      return 'text-[#7EC8A7] bg-[#4C9A7A]/18 border-[#4C9A7A]/40';
+    case 'main_completed':
+      return 'text-[#E2C896] bg-[#C9A96E]/18 border-[#C9A96E]/40';
+    case 'hidden_pending':
+      return 'text-[#C8A6F0] bg-[#9E7AC4]/18 border-[#9E7AC4]/40';
+    case 'missing_clues':
+    case 'missing_events':
+    case 'exploring':
+      return 'text-[#E8B86B] bg-[#C9A96E]/10 border-[#C9A96E]/25';
+    case 'discovered':
+      return 'text-[#BDB5A5] bg-[#202632] border-[#E8E2D5]/12';
+    default:
+      return 'text-[#6E685D] bg-[#13161D] border-[#E8E2D5]/6';
+  }
+}
+
+export const ExplorationView: React.FC<ExplorationViewProps> = ({
+  state,
+  initialMapId,
+  onInvestigateNode,
+  onStartTimedExploration,
+  onSubmitPuzzle,
+  onRevealPuzzleHint,
+  onSecretRealmEncounter,
+  onStartAgilityTrial,
+  onSubmitAgilityWave,
+  onAdvanceKunpengStage,
+  onNavigateToCombat,
+  onNavigateToMap,
+  onNavigateToSkill,
+}) => {
+  const exp = ensureExplorationState(state);
+  const tenFiends = ensureTenFiendsState(state);
+  const nowMs = Date.now();
+  const startsInVol2 = Boolean(initialMapId && VOLUME2_MAP_CHAIN.includes(initialMapId));
+  const [subTab, setSubTab] = useState<'vol1' | 'vol2' | 'ten_fiends' | 'journal'>(
+    startsInVol2 ? 'vol2' : 'vol1'
+  );
+  const [selectedMapId, setSelectedMapId] = useState<string>(
+    initialMapId &&
+      (VOLUME1_MAP_CHAIN.includes(initialMapId) || VOLUME2_MAP_CHAIN.includes(initialMapId))
+      ? initialMapId
+      : VOLUME1_MAP_CHAIN[0]
+  );
+  const [activePuzzleId, setActivePuzzleId] = useState<string | null>(null);
+  const [selectedOptionIds, setSelectedOptionIds] = useState<string[]>([]);
+  const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
+
+  const activeChain = subTab === 'vol2' ? VOLUME2_MAP_CHAIN : VOLUME1_MAP_CHAIN;
+  const effectiveSelectedMapId = activeChain.includes(selectedMapId)
+    ? selectedMapId
+    : activeChain[0];
+
+  const mapSummaries = useMemo(
+    () => activeChain.map((mapId) => getMapExplorationStatus(state, mapId)),
+    [state, activeChain]
+  );
+
+  const activeSummary =
+    mapSummaries.find((s) => s.mapId === effectiveSelectedMapId) ?? mapSummaries[0];
+  const activeMap = getDisplayMap(state, effectiveSelectedMapId);
+  const activeNodes = useMemo(
+    () => getMapExplorationNodes(effectiveSelectedMapId),
+    [effectiveSelectedMapId]
+  );
+  const isMapUnlocked = state.unlockedMaps.includes(effectiveSelectedMapId);
+
+  const activePuzzle: PuzzleDefinition | undefined = activePuzzleId
+    ? EXPLORATION_PUZZLES[activePuzzleId]
+    : undefined;
+  const activePuzzleProg = activePuzzle
+    ? getPuzzleProgress(state, activePuzzle.id)
+    : undefined;
+  const activeStage =
+    activePuzzle && activePuzzleProg && !activePuzzleProg.solved
+      ? activePuzzle.stages[Math.min(activePuzzleProg.currentStage, activePuzzle.stages.length - 1)]
+      : undefined;
+
+  const handleSelectMap = (mapId: string) => {
+    setSelectedMapId(mapId);
+    setActivePuzzleId(null);
+    setSelectedOptionIds([]);
+    setFeedback(null);
+  };
+
+  const handleOpenPuzzle = (puzzleId: string) => {
+    setActivePuzzleId(puzzleId);
+    setSelectedOptionIds([]);
+    setFeedback(null);
+  };
+
+  const handleNodeAction = (nodeId: string, puzzleId?: string) => {
+    const res = onInvestigateNode(nodeId);
+    setFeedback({ ok: res.ok, text: res.message });
+    if (res.needsPuzzleId) {
+      setActivePuzzleId(res.needsPuzzleId);
+      setSelectedOptionIds([]);
+      return;
+    }
+    if (res.redirectToMapId) {
+      onNavigateToMap(res.redirectToMapId, res.redirectNpcId);
+      return;
+    }
+    if (res.redirectCombat) {
+      onNavigateToCombat(res.redirectCombat.mapId, res.redirectCombat.monsterId);
+      return;
+    }
+    if (res.redirectSkillId) {
+      onNavigateToSkill(res.redirectSkillId);
+      return;
+    }
+    if (puzzleId && !res.ok && EXPLORATION_PUZZLES[puzzleId]) {
+      setActivePuzzleId(puzzleId);
+      setSelectedOptionIds([]);
+    }
+  };
+
+  const handleToggleOption = (optId: string) => {
+    if (!activeStage) return;
+    if (activeStage.mode === 'select') {
+      setSelectedOptionIds([optId]);
+      return;
+    }
+    if (activeStage.mode === 'sequence') {
+      if (selectedOptionIds.includes(optId)) {
+        setSelectedOptionIds((prev) => prev.filter((id) => id !== optId));
+      } else {
+        setSelectedOptionIds((prev) => [...prev, optId]);
+      }
+      return;
+    }
+    // elements / combine: multi-toggle
+    setSelectedOptionIds((prev) =>
+      prev.includes(optId) ? prev.filter((id) => id !== optId) : [...prev, optId]
+    );
+  };
+
+  const handlePuzzleSubmit = () => {
+    if (!activePuzzle) return;
+    const res = onSubmitPuzzle(activePuzzle.id, selectedOptionIds);
+    setFeedback({ ok: res.ok, text: res.message });
+    if (res.stageAdvanced || res.solved) {
+      setSelectedOptionIds([]);
+    }
+  };
+
+  const handleHintClick = (tier: 1 | 2 | 3) => {
+    if (!activePuzzle) return;
+    const res = onRevealPuzzleHint(activePuzzle.id, tier);
+    setFeedback({ ok: res.ok, text: res.message });
+  };
+
+  const handleRealmEncounter = () => {
+    const res = onSecretRealmEncounter(effectiveSelectedMapId);
+    setFeedback({ ok: res.ok, text: `【${res.title}】${res.message}` });
+  };
+
+  const currentMainGoalSummary = useMemo(() => {
+    const nextPending = mapSummaries.find((s) => s.mainDone < s.mainTotal);
+    if (!nextPending) {
+      return subTab === 'vol2'
+        ? '第二卷《北海鲲鹏巢》五层秘境主线已全部贯通！可前往【十凶传承殿】持续参悟鲲鹏成长阶位。'
+        : '第一卷《石村与大荒》主线已全部贯通！可切换至【第二卷《北海鲲鹏巢》】开启深度探索。';
+    }
+    return `当前主线进度：【${nextPending.mapName}】（${nextPending.mainDone}/${nextPending.mainTotal}）· 待完成：${nextPending.missingMainItems[0] ?? '推进区域探索'}`;
+  }, [mapSummaries, subTab]);
+
+  const activePityRows = useMemo(() => {
+    return Object.entries(state.pityCounters ?? {})
+      .filter(([, count]) => count > 0)
+      .map(([key, count]) => {
+        const [monsterId, itemId] = key.split(':');
+        const mob = getDisplayMonster(state, monsterId);
+        const item = getDisplayItem(state, itemId);
+        const rawMob = MONSTERS[monsterId];
+        const drop = rawMob?.drops.find((d) => d.itemId === itemId);
+        const threshold =
+          !rawMob || !drop
+            ? 8
+            : drop.chance >= 0.999
+              ? 1
+              : rawMob.tier === 'elite'
+                ? 4
+                : rawMob.tier === 'boss' || drop.chance <= 0.35
+                  ? 6
+                  : 8;
+        return {
+          key,
+          monsterName: mob?.name ?? monsterId,
+          itemName: item?.name ?? itemId,
+          count,
+          threshold,
+        };
+      });
+  }, [state]);
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <div className="text-[11px] text-[#C9A96E] tracking-[0.2em]">
+            {subTab === 'vol2'
+              ? '第二卷深度探索 · 北海五层秘境与三关传承试炼'
+              : subTab === 'ten_fiends'
+                ? '太古十凶长期传承体系 · 鲲鹏五阶成长与九凶古史伏笔'
+                : '第一卷剧情链 · 探索与公平解谜体系'}
+          </div>
+          <h1 className="font-serif-title text-2xl font-bold text-[#F5EFE3] mt-1">
+            {subTab === 'vol2'
+              ? '古迹探索 · 第二卷《北海鲲鹏巢》'
+              : subTab === 'ten_fiends'
+                ? '太古十凶传承殿'
+                : '古迹探索 · 第一卷《石村与大荒》'}
+          </h1>
+          <p className="text-xs text-[#A8A090] mt-1">{currentMainGoalSummary}</p>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5 shrink-0">
+          <button
+            type="button"
+            data-testid="exploration-tab-vol1"
+            onClick={() => {
+              setSubTab('vol1');
+              setSelectedMapId(VOLUME1_MAP_CHAIN[0]);
+              setActivePuzzleId(null);
+            }}
+            className={`px-3 py-1.5 text-xs rounded-xs border transition-colors cursor-pointer ${
+              subTab === 'vol1'
+                ? 'bg-[#C9A96E] text-[#111317] font-semibold border-[#C9A96E]'
+                : 'bg-[#151921] text-[#A8A090] border-[#E8E2D5]/12 hover:text-[#F5EFE3]'
+            }`}
+          >
+            第一卷《石村与大荒》
+          </button>
+          <button
+            type="button"
+            data-testid="exploration-tab-vol2"
+            onClick={() => {
+              setSubTab('vol2');
+              setSelectedMapId(VOLUME2_MAP_CHAIN[0]);
+              setActivePuzzleId(null);
+            }}
+            className={`px-3 py-1.5 text-xs rounded-xs border transition-colors cursor-pointer ${
+              subTab === 'vol2'
+                ? 'bg-[#C9A96E] text-[#111317] font-semibold border-[#C9A96E]'
+                : 'bg-[#151921] text-[#A8A090] border-[#E8E2D5]/12 hover:text-[#F5EFE3]'
+            }`}
+          >
+            第二卷《北海鲲鹏巢》
+          </button>
+          <button
+            type="button"
+            data-testid="exploration-tab-ten-fiends"
+            onClick={() => setSubTab('ten_fiends')}
+            className={`px-3 py-1.5 text-xs rounded-xs border transition-colors cursor-pointer ${
+              subTab === 'ten_fiends'
+                ? 'bg-[#C9A96E] text-[#111317] font-semibold border-[#C9A96E]'
+                : 'bg-[#151921] text-[#A8A090] border-[#E8E2D5]/12 hover:text-[#F5EFE3]'
+            }`}
+          >
+            十凶传承殿
+          </button>
+          <button
+            type="button"
+            onClick={() => setSubTab('journal')}
+            className={`px-3 py-1.5 text-xs rounded-xs border transition-colors cursor-pointer ${
+              subTab === 'journal'
+                ? 'bg-[#C9A96E] text-[#111317] font-semibold border-[#C9A96E]'
+                : 'bg-[#151921] text-[#A8A090] border-[#E8E2D5]/12 hover:text-[#F5EFE3]'
+            }`}
+          >
+            探索日志（{exp.collectedClueNotes.length}）
+          </button>
+        </div>
+      </div>
+
+      {/* Feedback Banner */}
+      {feedback && (
+        <div
+          className={`px-4 py-2.5 rounded-xs border text-xs leading-relaxed ${
+            feedback.ok
+              ? 'bg-[#4C9A7A]/12 border-[#4C9A7A]/40 text-[#9AD9BC]'
+              : 'bg-[#B84A39]/12 border-[#B84A39]/40 text-[#E89B8E]'
+          }`}
+        >
+          {feedback.text}
+        </div>
+      )}
+
+      {subTab === 'journal' ? (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          {/* Collected Clue Notes */}
+          <section className="p-5 bg-[#151921] border border-[#E8E2D5]/8 rounded-xs space-y-3">
+            <h2 className="font-serif-title text-base font-bold text-[#F5EFE3]">
+              已收录古迹线索笔记（{exp.collectedClueNotes.length}）
+            </h2>
+            {exp.collectedClueNotes.length === 0 ? (
+              <p className="text-xs text-[#787266] py-4">
+                暂未收集线索笔记。请在「剧情探索与解谜」中展开调查或查看古迹谜题，系统会自动收录所有关键文字线索。
+              </p>
+            ) : (
+              <ul className="space-y-2">
+                {exp.collectedClueNotes.map((note, idx) => (
+                  <li
+                    key={`${note}-${idx}`}
+                    className="p-3 bg-[#1A1F29] border-l-2 border-[#C9A96E]/60 rounded-xs text-xs text-[#D6CEBE] leading-relaxed"
+                  >
+                    <span className="font-num text-[#C9A96E] mr-2">#{idx + 1}</span>
+                    {note}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          {/* Puzzle Records & Drop Pity */}
+          <div className="space-y-5">
+            <section className="p-5 bg-[#151921] border border-[#E8E2D5]/8 rounded-xs space-y-3">
+              <h2 className="font-serif-title text-base font-bold text-[#F5EFE3]">
+                解谜档案与完美记录
+              </h2>
+              <div className="space-y-2">
+                {Object.values(EXPLORATION_PUZZLES).map((puz) => {
+                  const prog = exp.puzzles[puz.id];
+                  const solved = Boolean(prog?.solved);
+                  return (
+                    <div
+                      key={puz.id}
+                      className="p-3 bg-[#1A1F29] border border-[#E8E2D5]/8 rounded-xs flex items-center justify-between gap-2 text-xs"
+                    >
+                      <div>
+                        <div className="font-semibold text-[#F5EFE3]">{puz.title}</div>
+                        <div className="text-[11px] text-[#8E8677] mt-0.5">
+                          {PUZZLE_TYPE_LABELS[puz.type]} · 所属：{getDisplayMap(state, puz.mapId).name}
+                        </div>
+                      </div>
+                      <div className="text-right font-num shrink-0">
+                        {solved ? (
+                          <span className="text-[#7EC8A7]">
+                            已破解{prog?.perfectClear ? ' · 无提示完美' : ''}
+                          </span>
+                        ) : (
+                          <span className="text-[#8E8677]">
+                            未破解（尝试 {prog?.attempts ?? 0} 次）
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+
+            <section className="p-5 bg-[#151921] border border-[#E8E2D5]/8 rounded-xs space-y-3">
+              <h2 className="font-serif-title text-base font-bold text-[#F5EFE3]">
+                掉落保底追踪（永不重置）
+              </h2>
+              <p className="text-[11px] text-[#8E8677]">
+                精英怪 4 次必出、首领/稀有掉落 6 次必出、普通掉落 8 次必出；保底进度随存档持久保存。
+              </p>
+              {activePityRows.length === 0 ? (
+                <p className="text-xs text-[#706A5F] py-2">当前暂无累计中的未命中保底记录。</p>
+              ) : (
+                <div className="space-y-1.5">
+                  {activePityRows.map((row) => (
+                    <div
+                      key={row.key}
+                      className="flex items-center justify-between text-xs px-3 py-2 bg-[#1A1F29] rounded-xs"
+                    >
+                      <span className="text-[#D6CEBE]">
+                        {row.monsterName} → <span className="text-[#E2C896]">{row.itemName}</span>
+                      </span>
+                      <span className="font-num text-[#7EC8A7]">
+                        保底 {row.count}/{row.threshold}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+          </div>
+        </div>
+      ) : subTab === 'ten_fiends' ? (
+        (() => {
+          const kpEntry = tenFiends.entries.kunpeng;
+          const kpDef = TEN_FIENDS.kunpeng;
+          const kpBonuses = getKunpengActiveBonuses(state);
+          const kpNext = checkKunpengNextStage(state);
+          const veiledFiends = TEN_FIEND_LIST.filter((f) => f.id !== 'kunpeng');
+
+          return (
+            <div data-testid="ten-fiends-hall" className="space-y-6">
+              {/* Kunpeng Main 5-Stage Growth Inheritance */}
+              <section className="p-5 bg-[#151921] border border-[#C9A96E]/35 rounded-xs space-y-4">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[#E8E2D5]/10 pb-3">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h2 className="font-serif-title text-xl font-bold text-[#E2C896]">
+                        {kpDef.name} · {kpDef.epithet}
+                      </h2>
+                      <span className="font-num text-xs text-[#7EC8A7] border border-[#4C9A7A]/40 px-2 py-0.5 rounded-xs">
+                        当前阶位：第 {kpEntry.stage} / 5 阶
+                      </span>
+                      {state.combatBuild?.activeTitle && (
+                        <span className="text-xs text-[#E2C896] border border-[#C9A96E]/40 px-2 py-0.5 rounded-xs">
+                          称号：{state.combatBuild.activeTitle}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-[#BDB5A5] mt-1">{kpDef.rumorSummary}</p>
+                  </div>
+
+                  <div className="shrink-0">
+                    <button
+                      type="button"
+                      data-testid="advance-kunpeng-stage-btn"
+                      disabled={!kpNext.canAdvance}
+                      onClick={() => {
+                        const res = onAdvanceKunpengStage();
+                        setFeedback({ ok: res.ok, text: res.message });
+                      }}
+                      className="px-4 py-2 text-xs font-semibold bg-[#C9A96E] hover:bg-[#D8BC87] disabled:bg-[#242934] disabled:text-[#6E685D] text-[#111317] rounded-xs cursor-pointer"
+                    >
+                      {kpNext.canAdvance && kpNext.nextStageSpec
+                        ? `参悟进阶：第 ${kpNext.nextStageSpec.stage} 阶「${kpNext.nextStageSpec.name}」`
+                        : kpNext.reason ?? '暂未满足进阶条件'}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Active Kunpeng Bonuses Strip */}
+                <div className="p-3 bg-[#11151C] border border-[#E8E2D5]/8 rounded-xs flex flex-wrap gap-x-5 gap-y-1 text-xs font-num text-[#7EC8A7]">
+                  <span className="text-[#A8A090] font-sans">当前生效加持：</span>
+                  <span>闪避 +{(kpBonuses.dodgeRate * 100).toFixed(0)}%</span>
+                  <span>攻速 +{(kpBonuses.attackSpeed * 100).toFixed(0)}%</span>
+                  <span>移速 +{kpBonuses.moveSpeed.toFixed(0)}</span>
+                  <span>连击 +{(kpBonuses.comboRate * 100).toFixed(0)}%</span>
+                  <span>北海水域战力 +{(kpBonuses.waterAdaptBonus * 100).toFixed(0)}%</span>
+                  <span>身法转攻击 {(kpBonuses.agilityToAtkRatio * 100).toFixed(0)}%</span>
+                  <span>闪避反掠：{kpBonuses.hasDodgeCounter ? '已开启' : '二阶解锁'}</span>
+                </div>
+
+                {/* 5 Growth Stages Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-5 gap-2.5">
+                  {kpDef.stages.map((st) => {
+                    const reached = kpEntry.stage >= st.stage;
+                    const isNext = kpEntry.stage + 1 === st.stage;
+                    return (
+                      <div
+                        key={st.stage}
+                        className={`p-3 rounded-xs border space-y-1.5 text-xs ${
+                          st.futureLocked
+                            ? 'bg-[#12151C] border-dashed border-[#9E7AC4]/40 opacity-80'
+                            : reached
+                              ? 'bg-[#182220] border-[#4C9A7A]/50'
+                              : isNext
+                                ? 'bg-[#1D222D] border-[#C9A96E]/55'
+                                : 'bg-[#141820] border-[#E8E2D5]/8 opacity-75'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between font-num">
+                          <span className="font-bold text-[#F5EFE3]">
+                            {st.stage}阶 · {st.name}
+                          </span>
+                          <span
+                            className={
+                              st.futureLocked
+                                ? 'text-[#C8A6F0] text-[10px]'
+                                : reached
+                                  ? 'text-[#7EC8A7] text-[10px]'
+                                  : 'text-[#8E8677] text-[10px]'
+                            }
+                          >
+                            {st.futureLocked ? '仙域预留' : reached ? '已达' : '未达'}
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-[#BDB5A5] leading-relaxed">
+                          {st.effectSummary}
+                        </p>
+                        <div className="text-[11px] text-[#E2C896] pt-1 border-t border-[#E8E2D5]/8">
+                          {st.requirementText}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+
+              {/* Other 9 Veiled Ten Fiends (Rumors / Stele Traces Only) */}
+              <section className="p-5 bg-[#151921] border border-[#E8E2D5]/8 rounded-xs space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="font-serif-title text-base font-bold text-[#F5EFE3]">
+                    太古其余九凶 · 古史残闻图谱（仅传闻与残碑线索，绝不提前解锁）
+                  </h2>
+                  <span className="font-num text-xs text-[#8E8677]">
+                    已收录传闻：{veiledFiends.filter((f) => tenFiends.entries[f.id]?.rumorDiscovered).length} / 9
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  {veiledFiends.map((fiend) => {
+                    const entry = tenFiends.entries[fiend.id];
+                    const known = Boolean(entry?.rumorDiscovered);
+                    return (
+                      <div
+                        key={fiend.id}
+                        className={`p-3.5 rounded-xs border space-y-1.5 ${
+                          known
+                            ? 'bg-[#191E29] border-[#9E7AC4]/35'
+                            : 'bg-[#12151B] border-[#E8E2D5]/8 opacity-70'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-serif-title text-sm font-bold text-[#F5EFE3]">
+                            {known ? fiend.name : fiend.veiledName}
+                          </span>
+                          <span className="text-[10px] text-[#C8A6F0]">
+                            {known ? '传闻已录' : '深藏古史'}
+                          </span>
+                        </div>
+                        <div className="text-[11px] text-[#E2C896]">
+                          {known ? fiend.epithet : fiend.domain}
+                        </div>
+                        <p className="text-[11px] text-[#A8A090] leading-relaxed">
+                          {known ? fiend.rumorSummary : fiend.steleTraceHint}
+                        </p>
+                        <div className="text-[10px] text-[#787266] pt-1">
+                          状态：第 0 阶（待后续纪元高阶篇章开放传承）
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            </div>
+          );
+        })()
+      ) : (
+        <>
+          {/* World Exploration Progress Tree */}
+          <section className="p-4 bg-[#151921] border border-[#C9A96E]/20 rounded-xs space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-serif-title text-sm font-bold text-[#E2C896]">
+                {subTab === 'vol2'
+                  ? '第二卷《北海鲲鹏巢》五层探索路线（需先通关第一卷获取初步探索资格并达炼虚期）'
+                  : '第一卷探索路线树（主线必需 A 类决定区域推进，B/C 支线隐藏绝不卡关）'}
+              </h2>
+              <span className="text-[11px] text-[#8E8677] font-num">
+                已完成节点：{exp.completedNodes.length} · 剧情标记：{state.lore.plotFlags.length}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+              {mapSummaries.map((sum, idx) => {
+                const isSelected = sum.mapId === effectiveSelectedMapId;
+                const unlocked = state.unlockedMaps.includes(sum.mapId);
+                return (
+                  <button
+                    key={sum.mapId}
+                    type="button"
+                    onClick={() => handleSelectMap(sum.mapId)}
+                    className={`p-3 rounded-xs border text-left transition-colors cursor-pointer space-y-1.5 ${
+                      isSelected
+                        ? 'bg-[#1F2531] border-[#C9A96E]'
+                        : unlocked
+                          ? 'bg-[#191E28] border-[#E8E2D5]/10 hover:border-[#C9A96E]/45'
+                          : 'bg-[#12151B] border-[#E8E2D5]/6 opacity-75 hover:opacity-100'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-1 text-[10px]">
+                      <span className="font-num text-[#8E8677]">第 {idx + 1} 站</span>
+                      <span
+                        className={`px-1.5 py-0.5 rounded-xs border text-[10px] ${getStatusBadgeStyle(sum.statusCode)}`}
+                      >
+                        {sum.statusLabel}
+                      </span>
+                    </div>
+                    <div className="text-sm font-bold text-[#F5EFE3] truncate">
+                      {sum.mapName}
+                    </div>
+                    <div className="flex items-center justify-between text-[11px] font-num text-[#A8A090]">
+                      <span>主线 {sum.mainDone}/{sum.mainTotal}</span>
+                      <span>谜题 {sum.puzzlesSolved}/{sum.puzzlesTotal}</span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* Selected Map Overview + Secret Realm Panel */}
+          <section className="p-5 bg-[#151921] border border-[#E8E2D5]/8 rounded-xs space-y-4">
+            <div className="flex flex-col md:flex-row md:items-start justify-between gap-3">
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="font-serif-title text-xl font-bold text-[#F5EFE3]">
+                    {activeMap.name}
+                  </h2>
+                  <span className="px-2 py-0.5 text-[11px] rounded-xs bg-[#202632] text-[#E2C896] border border-[#C9A96E]/25">
+                    {ZONE_LABELS[(activeMap.zoneType ?? 'adventure') as MapZoneType] ?? '探索区域'}
+                  </span>
+                  <span
+                    className={`px-2 py-0.5 text-[11px] rounded-xs border ${getStatusBadgeStyle(activeSummary.statusCode)}`}
+                  >
+                    {activeSummary.statusLabel}
+                  </span>
+                </div>
+                <p className="text-xs text-[#BDB5A5] leading-relaxed">{activeMap.description}</p>
+                {activeMap.specialRuleSummary && (
+                  <p className="text-[11px] text-[#7EC8A7]">
+                    区域机制：{activeMap.specialRuleSummary}
+                  </p>
+                )}
+              </div>
+
+              <div className="flex flex-wrap gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => onNavigateToMap(effectiveSelectedMapId)}
+                  className="px-3 py-1.5 text-xs border border-[#E8E2D5]/15 text-[#D6CEBE] hover:border-[#C9A96E] rounded-xs cursor-pointer"
+                >
+                  查看地图详情
+                </button>
+                {activeMap.type !== 'safe' && isMapUnlocked && (
+                  <button
+                    type="button"
+                    onClick={() => onNavigateToCombat(effectiveSelectedMapId)}
+                    className="px-3 py-1.5 text-xs bg-[#C9A96E] hover:bg-[#D8BC87] text-[#111317] font-semibold rounded-xs cursor-pointer"
+                  >
+                    前往本区历练战斗
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Sub-areas */}
+            {activeMap.subAreas && activeMap.subAreas.length > 0 && (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-[#E8E2D5]/8">
+                {activeMap.subAreas.map((sub) => (
+                  <div
+                    key={sub.id}
+                    className="p-2.5 bg-[#1A1F29] border border-[#E8E2D5]/8 rounded-xs"
+                  >
+                    <div className="text-xs font-semibold text-[#E2C896]">{sub.name}</div>
+                    <div className="text-[11px] text-[#8E8677] mt-0.5">{sub.summary}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Unlock warning if locked */}
+            {!isMapUnlocked && (
+              <div className="p-3 bg-[#B84A39]/12 border border-[#B84A39]/35 rounded-xs text-xs text-[#E89B8E] space-y-1">
+                <div className="font-semibold">当前区域尚未解锁</div>
+                <div>
+                  需达到境界：{getRealmByIndex(activeMap.unlockCondition.minRealmIndex ?? 0).fullName}
+                  {activeMap.unlockCondition.requiredExplorationMapId
+                    ? `，并完成【${getDisplayMap(state, activeMap.unlockCondition.requiredExplorationMapId).name}】的全部 A 类主线探索`
+                    : ''}
+                  。
+                </div>
+              </div>
+            )}
+
+            {/* Missing main checklist */}
+            {activeSummary.missingMainItems.length > 0 && (
+              <div className="p-3 bg-[#1A1F29] border border-[#C9A96E]/25 rounded-xs text-xs">
+                <span className="text-[#E2C896] font-semibold">本图推进待完成主线：</span>
+                <span className="text-[#D6CEBE]">
+                  {activeSummary.missingMainItems.join(' → ')}
+                </span>
+              </div>
+            )}
+
+            {/* Secret Realm / Historical Trial Special Progress Panel */}
+            {(MAPS[effectiveSelectedMapId]?.zoneType === 'secret_realm' ||
+              MAPS[effectiveSelectedMapId]?.zoneType === 'historical_trial') && (() => {
+                const srCdEnd = exp.repeatableCooldowns?.[`secret_realm:${effectiveSelectedMapId}`] ?? 0;
+                const srCdRem = srCdEnd > nowMs ? Math.ceil((srCdEnd - nowMs) / 1000) : 0;
+                return (
+                  <div className="p-4 bg-[#181D27] border border-[#9E7AC4]/35 rounded-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="space-y-1.5 flex-1">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-semibold text-[#C8A6F0]">
+                          秘境独立探索度（可反复探查 · 每次 30 分钟冷却）
+                        </span>
+                        <span className="font-num text-[#E2C896]">
+                          {activeSummary.secretRealmProgress}%
+                        </span>
+                      </div>
+                      <div className="h-2 bg-[#101319] rounded-xs overflow-hidden">
+                        <div
+                          className="h-full bg-[#9E7AC4] transition-all"
+                          style={{ width: `${Math.min(100, activeSummary.secretRealmProgress)}%` }}
+                        />
+                      </div>
+                      <div className="text-[11px] text-[#8E8677] font-num">
+                        已触发秘境奇遇：{exp.secretRealmEncounters[effectiveSelectedMapId] ?? 0} 次
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={!isMapUnlocked || srCdRem > 0}
+                      onClick={handleRealmEncounter}
+                      className="px-4 py-2 text-xs font-semibold bg-[#9E7AC4] hover:bg-[#B08ED6] disabled:bg-[#242934] disabled:text-[#6E685D] text-[#111317] rounded-xs transition-colors cursor-pointer shrink-0 font-num"
+                    >
+                      {srCdRem > 0
+                        ? `冷却中 ${formatCountdownMmSs(srCdRem)}`
+                        : '探索秘境机缘（30分钟冷却）'}
+                    </button>
+                  </div>
+                );
+              })()}
+          </section>
+
+          {/* Volume 2 Layer 5 Part 1: Interactive 5-Wave Kunpeng Agility Trial Workbench */}
+          {effectiveSelectedMapId === 'kunpeng_trial_sanctum' && (() => {
+            const trial = exp.kunpengAgilityTrial;
+            const cleared =
+              Boolean(trial?.cleared) ||
+              exp.completedNodes.includes('node_v2_kpt_trial_1_agility');
+            const wave =
+              trial?.started && !cleared
+                ? KUNPENG_AGILITY_TRIAL_WAVES[trial.currentWave]
+                : undefined;
+
+            return (
+              <section
+                data-testid="agility-trial-workbench"
+                className="p-5 bg-[#171C26] border border-[#4C9A7A]/45 rounded-xs space-y-4"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div className="text-[11px] text-[#7EC8A7]">
+                      第一关独立机制 · 身法闪避与出手时机试炼（非单纯数值碾压）
+                    </div>
+                    <h3 className="font-serif-title text-lg font-bold text-[#F5EFE3] mt-0.5">
+                      九万里道台 · 扶摇五重风浪互动台
+                    </h3>
+                  </div>
+                  {!cleared && !trial?.started && (
+                    <button
+                      type="button"
+                      data-testid="start-agility-trial-btn"
+                      disabled={!isMapUnlocked}
+                      onClick={() => {
+                        const res = onStartAgilityTrial();
+                        setFeedback({ ok: res.ok, text: res.message });
+                      }}
+                      className="px-4 py-2 text-xs font-semibold bg-[#4C9A7A] hover:bg-[#5DAE8C] disabled:bg-[#242934] disabled:text-[#6E685D] text-[#0D1114] rounded-xs cursor-pointer"
+                    >
+                      {trial?.attempts ? '重新登台挑战（无损重试）' : '登台开启身法试炼'}
+                    </button>
+                  )}
+                </div>
+
+                {cleared ? (
+                  <div className="p-3.5 bg-[#4C9A7A]/15 border border-[#4C9A7A]/40 rounded-xs text-xs text-[#9AD9BC]">
+                    第一关「身法试炼」已圆满通过！请继续挑战第二关力量试炼（鲲鹏阴阳镇殿神将）与第三关传承理解终试。
+                  </div>
+                ) : wave && trial ? (
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between text-xs font-num">
+                      <span className="text-[#E2C896] font-semibold">
+                        当前波次：{wave.title}（{trial.currentWave + 1} / {KUNPENG_AGILITY_TRIAL_WAVES.length}）
+                      </span>
+                      <span className="text-[#7EC8A7]">道台稳定度：{trial.integrity}</span>
+                    </div>
+                    <div className="h-2 bg-[#101319] rounded-xs overflow-hidden">
+                      <div
+                        className="h-full bg-[#4C9A7A] transition-all"
+                        style={{ width: `${Math.min(100, trial.integrity)}%` }}
+                      />
+                    </div>
+                    <p className="text-xs text-[#F5EFE3] bg-[#12161E] p-3 border border-[#C9A96E]/25 rounded-xs leading-relaxed">
+                      {wave.telegraph}
+                    </p>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                      {wave.options.map((opt) => (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          data-testid={`agility-wave-opt-${opt.id}`}
+                          onClick={() => {
+                            const res = onSubmitAgilityWave(opt.id);
+                            setFeedback({ ok: res.ok, text: res.message });
+                          }}
+                          className="p-3 bg-[#1D2330] hover:bg-[#262E3F] border border-[#E8E2D5]/15 hover:border-[#C9A96E] rounded-xs text-left cursor-pointer space-y-1"
+                        >
+                          <div className="text-xs font-bold text-[#E2C896]">{opt.label}</div>
+                          <div className="text-[11px] text-[#BDB5A5]">{opt.detail}</div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <p className="text-xs text-[#A8A090]">
+                    点击右侧「登台开启身法试炼」，依据五重暗流与罡风前兆择机应对。切换【身法流】或穿戴高闪避/移速装备可显著增强容错与初始稳定度。
+                  </p>
+                )}
+                {trial?.lastLog && (
+                  <div className="text-[11px] text-[#9A9386] border-t border-[#E8E2D5]/8 pt-2">
+                    最近试炼记录：{trial.lastLog}
+                  </div>
+                )}
+              </section>
+            );
+          })()}
+
+          {/* Interactive Puzzle Workbench (when active) */}
+          {activePuzzle && activePuzzleProg && (
+            <section
+              data-testid="puzzle-workbench"
+              className="p-5 bg-[#171C26] border border-[#C9A96E]/45 rounded-xs space-y-4"
+            >
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                    <span className="px-2 py-0.5 bg-[#C9A96E]/20 text-[#E2C896] rounded-xs">
+                      {PUZZLE_TYPE_LABELS[activePuzzle.type]}
+                    </span>
+                    <span className="font-num text-[#8E8677]">
+                      阶段：{Math.min(activePuzzleProg.currentStage + (activePuzzleProg.solved ? 0 : 1), activePuzzle.stages.length)} / {activePuzzle.stages.length}
+                    </span>
+                    <span className="font-num text-[#8E8677]">
+                      尝试次数：{activePuzzleProg.attempts}
+                    </span>
+                  </div>
+                  <h3 className="font-serif-title text-lg font-bold text-[#F5EFE3] mt-1">
+                    {activePuzzle.title}
+                  </h3>
+                  <p className="text-xs text-[#BDB5A5] mt-1 leading-relaxed">
+                    {activePuzzle.description}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setActivePuzzleId(null)}
+                  className="px-2.5 py-1 text-xs border border-[#E8E2D5]/15 text-[#A8A090] hover:text-[#F5EFE3] rounded-xs cursor-pointer"
+                >
+                  收起谜题
+                </button>
+              </div>
+
+              {/* Clue Notes */}
+              <div className="p-3 bg-[#11151C] border border-[#E8E2D5]/8 rounded-xs space-y-1.5">
+                <div className="text-[11px] font-semibold text-[#C9A96E]">
+                  现场线索与古纹提示（已自动收入探索日志）
+                </div>
+                {activePuzzle.clueNotes.map((note, idx) => (
+                  <div key={idx} className="text-xs text-[#D6CEBE] leading-relaxed">
+                    · {note}
+                  </div>
+                ))}
+              </div>
+
+              {activePuzzleProg.solved ? (
+                <div className="p-4 bg-[#4C9A7A]/12 border border-[#4C9A7A]/40 rounded-xs text-xs text-[#9AD9BC]">
+                  此古迹谜题已彻底破解{activePuzzleProg.perfectClear ? '（无提示完美解谜）' : ''}！机关禁制已平稳开启。
+                </div>
+              ) : (
+                activeStage && (
+                  <div className="space-y-4">
+                    <div className="text-xs font-semibold text-[#F5EFE3]">
+                      {activeStage.prompt}
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {activeStage.options.map((opt) => {
+                        const seqIndex = selectedOptionIds.indexOf(opt.id);
+                        const isPicked = seqIndex >= 0;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => handleToggleOption(opt.id)}
+                            className={`p-3 rounded-xs border text-left transition-colors cursor-pointer ${
+                              isPicked
+                                ? 'bg-[#C9A96E]/18 border-[#C9A96E] text-[#F5EFE3]'
+                                : 'bg-[#1D2330] border-[#E8E2D5]/10 text-[#D6CEBE] hover:border-[#C9A96E]/50'
+                            }`}
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-xs font-semibold">{opt.label}</span>
+                              {isPicked && (
+                                <span className="font-num text-[11px] px-1.5 py-0.5 bg-[#C9A96E] text-[#111317] font-bold rounded-xs">
+                                  {activeStage.mode === 'sequence' ? `第${seqIndex + 1}步` : '已选'}
+                                </span>
+                              )}
+                            </div>
+                            {opt.detail && (
+                              <div className="text-[11px] text-[#9A9386] mt-1">{opt.detail}</div>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={handlePuzzleSubmit}
+                          disabled={selectedOptionIds.length === 0}
+                          className="px-4 py-2 text-xs font-semibold bg-[#C9A96E] hover:bg-[#D8BC87] disabled:bg-[#242934] disabled:text-[#6E685D] text-[#111317] rounded-xs cursor-pointer"
+                        >
+                          提交解法
+                        </button>
+                        {selectedOptionIds.length > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => setSelectedOptionIds([])}
+                            className="px-3 py-2 text-xs border border-[#E8E2D5]/15 text-[#A8A090] hover:text-[#F5EFE3] rounded-xs cursor-pointer"
+                          >
+                            重置选择
+                          </button>
+                        )}
+                      </div>
+                      <span className="text-[11px] text-[#8E8677]">
+                        容错保障：答错绝不毁坏机关，可无限次安全重试。
+                      </span>
+                    </div>
+
+                    {/* 3-Tier Progressive Hint System */}
+                    <div className="p-3.5 bg-[#12161E] border border-[#E8E2D5]/8 rounded-xs space-y-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-xs font-semibold text-[#D6CEBE]">
+                          三级渐进提示（仅影响无提示完美额外铜钱奖励，绝不卡主线）
+                        </span>
+                        <div className="flex gap-1.5">
+                          {([1, 2, 3] as const).map((tier) => {
+                            const unlocked = activePuzzleProg.hintsUnlocked >= tier;
+                            const canUnlock = tier === 1 || activePuzzleProg.hintsUnlocked >= tier - 1;
+                            return (
+                              <button
+                                key={tier}
+                                type="button"
+                                disabled={!canUnlock && !unlocked}
+                                onClick={() => handleHintClick(tier)}
+                                className={`px-2.5 py-1 text-[11px] rounded-xs border cursor-pointer transition-colors ${
+                                  unlocked
+                                    ? 'bg-[#4C9A7A]/18 border-[#4C9A7A]/45 text-[#7EC8A7]'
+                                    : canUnlock
+                                      ? 'bg-[#1D2330] border-[#C9A96E]/35 text-[#E2C896] hover:bg-[#C9A96E]/15'
+                                      : 'bg-[#151921] border-[#E8E2D5]/8 text-[#635E55] cursor-not-allowed'
+                                }`}
+                              >
+                                {tier === 1
+                                  ? '一级方向提示'
+                                  : tier === 2
+                                    ? '二级规则提示'
+                                    : '三级解法提示'}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {activePuzzleProg.hintsUnlocked > 0 && (
+                        <div className="space-y-1.5 pt-1">
+                          {activePuzzle.hints
+                            .slice(0, activePuzzleProg.hintsUnlocked)
+                            .map((h, i) => (
+                              <div
+                                key={i}
+                                className="text-xs text-[#E2C896] bg-[#1A1F29] px-3 py-2 rounded-xs"
+                              >
+                                <strong className="mr-1.5">提示 {i + 1}：</strong>
+                                {h}
+                              </div>
+                            ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )
+              )}
+            </section>
+          )}
+
+          {/* Exploration Nodes Grouped by A / B / C / D */}
+          <div className="space-y-5">
+            {CATEGORY_META.map((cat) => {
+              const catNodes = activeNodes.filter((n) => n.category === cat.id);
+              if (catNodes.length === 0) return null;
+
+              // Strict A+B Gate + Cross-Map Chain Concealment for C-class hidden nodes
+              const hiddenSplit =
+                cat.id === 'hidden'
+                  ? catNodes.reduce<{
+                      revealed: typeof catNodes;
+                      sealed: { node: (typeof catNodes)[number]; reason: string }[];
+                    }>(
+                      (acc, n) => {
+                        const rev = isHiddenNodeRevealed(state, n);
+                        if (rev.revealed) acc.revealed.push(n);
+                        else acc.sealed.push({ node: n, reason: rev.lockReason ?? '尚未满足隐藏条件' });
+                        return acc;
+                      },
+                      { revealed: [], sealed: [] }
+                    )
+                  : null;
+
+              const renderNodes = hiddenSplit ? hiddenSplit.revealed : catNodes;
+
+              return (
+                <section
+                  key={cat.id}
+                  data-testid={`exploration-category-${cat.id}`}
+                  className={`p-4 bg-[#151921] border ${cat.borderClass} rounded-xs space-y-3`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className={`px-2 py-0.5 text-[11px] rounded-xs font-semibold ${cat.badgeClass}`}>
+                        {cat.badge}
+                      </span>
+                      <h3 className="font-serif-title text-base font-bold text-[#F5EFE3]">
+                        {cat.label}
+                      </h3>
+                    </div>
+                    <span className="text-[11px] text-[#8E8677]">
+                      {cat.id === 'hidden'
+                        ? '需先完成本区全部 A 类主线与 B 类支线方可感应入口，且跨图隐藏一环扣一环'
+                        : cat.note}
+                    </span>
+                  </div>
+
+                  {/* Concealed Mystery Banner if all C-class hidden entries are still locked */}
+                  {hiddenSplit && hiddenSplit.revealed.length === 0 ? (
+                    <div
+                      data-testid="hidden-locked-veil"
+                      className="p-4 bg-[#12151E] border border-dashed border-[#9E7AC4]/40 rounded-xs space-y-2"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-sm font-serif-title font-bold text-[#C8A6F0]">
+                          ？？？（隐藏机缘入口尚隐于迷雾之中）
+                        </span>
+                        <span className="font-num text-[11px] text-[#A8A090]">
+                          A类主线 {activeSummary.mainDone}/{activeSummary.mainTotal} · B类支线 {activeSummary.sideDone}/{activeSummary.sideTotal}
+                        </span>
+                      </div>
+                      <p className="text-xs text-[#9A9386] leading-relaxed">
+                        {hiddenSplit.sealed[0]?.reason ??
+                          '需完成本区全部 A 类主线与 B 类支线探索，方可感应隐藏古迹入口。'}
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {renderNodes.map((node) => {
+                        const done = exp.completedNodes.includes(node.id);
+                        const basePrereq = isNodePrereqMet(state, node, {
+                          ignoreItemsAndKills: true,
+                          ignoreOnMap: true,
+                        });
+                        const fullPrereq = isNodePrereqMet(state, node, { ignoreOnMap: true });
+                        const linkedPuzzle = node.puzzleId
+                          ? EXPLORATION_PUZZLES[node.puzzleId]
+                          : undefined;
+                        const puzzleSolved = node.puzzleId
+                          ? Boolean(exp.puzzles[node.puzzleId]?.solved)
+                          : false;
+
+                        const activeTimer = exp.activeTimers?.[node.id];
+                        const timerRem = activeTimer
+                          ? Math.max(0, activeTimer.durationSec - activeTimer.elapsedSec)
+                          : 0;
+                        const timerPct = activeTimer
+                          ? Math.min(100, (activeTimer.elapsedSec / Math.max(1, activeTimer.durationSec)) * 100)
+                          : 0;
+
+                        const rStatus =
+                          node.actionType === 'repeatable_patrol' || node.repeatable
+                            ? getRepeatableNodeStatus(state, node.id, nowMs)
+                            : null;
+
+                        const grantCfg = node.npcDialogue?.grantItemBeforeComplete;
+                        const hasGrantItem = grantCfg
+                          ? getItemCount(state, grantCfg.itemId) >= grantCfg.count
+                          : true;
+                        const targetNpcName = node.targetNpcId
+                          ? (NPCS[node.targetNpcId]?.name ?? node.targetNpcId)
+                          : undefined;
+                        const giverNpcName = grantCfg
+                          ? (NPCS[grantCfg.giverNpcId]?.name ?? grantCfg.giverNpcId)
+                          : undefined;
+
+                        const sparMobId =
+                          node.actionType === 'sparring_combat'
+                            ? node.requiredKills?.monsterId
+                            : undefined;
+                        const sparDefeated = sparMobId
+                          ? (state.codex.monsters[sparMobId] ?? 0) >=
+                              (node.requiredKills?.count ?? 1) ||
+                            state.defeatedBosses.includes(sparMobId)
+                          : false;
+
+                        return (
+                          <div
+                            key={node.id}
+                            data-testid={`exploration-node-${node.id}`}
+                            className={`p-3.5 rounded-xs border flex flex-col justify-between gap-3 ${
+                              done && !node.repeatable
+                                ? 'bg-[#171E23] border-[#4C9A7A]/35'
+                                : basePrereq.ok
+                                  ? 'bg-[#1A1F29] border-[#E8E2D5]/10'
+                                  : 'bg-[#13161D] border-[#E8E2D5]/6 opacity-75'
+                            }`}
+                          >
+                            <div className="space-y-2">
+                              <div className="flex items-start justify-between gap-2">
+                                <div className="space-y-0.5">
+                                  <div className="text-sm font-bold text-[#F5EFE3]">{node.title}</div>
+                                  {node.actionType && (
+                                    <span className="inline-block text-[10px] px-1.5 py-0.5 rounded-xs bg-[#222834] text-[#BDB5A5] border border-[#E8E2D5]/10">
+                                      {ACTION_TYPE_LABELS[node.actionType]}
+                                    </span>
+                                  )}
+                                </div>
+                                {done && !node.repeatable ? (
+                                  <span className="text-[11px] text-[#7EC8A7] shrink-0">已完成</span>
+                                ) : activeTimer ? (
+                                  <span className="text-[11px] font-num text-[#7EC8A7] shrink-0">
+                                    观摩中 {formatCountdownMmSs(timerRem)}
+                                  </span>
+                                ) : linkedPuzzle ? (
+                                  <span className="text-[11px] text-[#E2C896] shrink-0">
+                                    {puzzleSolved ? '谜题已解' : '含多阶解谜'}
+                                  </span>
+                                ) : null}
+                              </div>
+
+                              <p className="text-xs text-[#BDB5A5] leading-relaxed">
+                                {done && !node.repeatable ? node.narrative : node.summary}
+                              </p>
+
+                              {/* Interactive gameplay step progress details */}
+                              {!done && node.actionType === 'npc_item_ritual' && grantCfg && (
+                                <div className="text-[11px] p-2 bg-[#141923] border border-[#C9A96E]/25 rounded-xs text-[#E2C896] space-y-0.5">
+                                  {!hasGrantItem ? (
+                                    <div>
+                                      步骤 1/2：前往【{activeMap.name}】与【{giverNpcName}】对话，请领特殊道具【{getDisplayItem(state, grantCfg.itemId)?.name ?? grantCfg.itemId}】
+                                    </div>
+                                  ) : (
+                                    <div className="text-[#7EC8A7]">
+                                      步骤 2/2：已获【{getDisplayItem(state, grantCfg.itemId)?.name ?? grantCfg.itemId}】，前往【{activeMap.name}】点击【{targetNpcName}】触发特殊对话！
+                                    </div>
+                                  )}
+                                </div>
+                              )}
+
+                              {!done && node.actionType === 'npc_dialogue' && targetNpcName && (
+                                <div className="text-[11px] text-[#E2C896]">
+                                  完成方式：切换至【{activeMap.name}】地图，点击【{targetNpcName}】进行对话。
+                                </div>
+                              )}
+
+                              {!done && node.actionType === 'sparring_combat' && (
+                                <div className="text-[11px] p-2 bg-[#221618] border border-[#B84A39]/40 rounded-xs text-[#F0A498]">
+                                  {sparDefeated
+                                    ? '已击败少年石昊！可前往石村或直接领取切磋赠礼。'
+                                    : '极难切磋警告：对手实力远超同阶首领十倍以上（HP 28万 / 攻 9,200 / 防 5,000），需战胜利后方可完成！'}
+                                </div>
+                              )}
+
+                              {!done && node.requiredItems && node.requiredItems.length > 0 && node.actionType !== 'npc_item_ritual' && (
+                                <div className="flex flex-wrap gap-1.5 text-[11px] font-num">
+                                  {node.requiredItems.map((req) => {
+                                    const owned = getItemCount(state, req.itemId);
+                                    const enough = owned >= req.count;
+                                    const name = getDisplayItem(state, req.itemId)?.name ?? req.itemId;
+                                    return (
+                                      <span
+                                        key={req.itemId}
+                                        className={`px-2 py-0.5 rounded-xs border ${
+                                          enough
+                                            ? 'bg-[#4C9A7A]/15 border-[#4C9A7A]/40 text-[#7EC8A7]'
+                                            : 'bg-[#201A17] border-[#C9A96E]/30 text-[#E2C896]'
+                                        }`}
+                                      >
+                                        {name} {owned}/{req.count}
+                                      </span>
+                                    );
+                                  })}
+                                </div>
+                              )}
+
+                              {!done && activeTimer && (
+                                <div className="space-y-1 p-2 bg-[#131C1B] border border-[#4C9A7A]/35 rounded-xs">
+                                  <div className="flex justify-between text-[11px] font-num text-[#7EC8A7]">
+                                    <span>洗礼观摩倒计时（到期自动完成）</span>
+                                    <span>剩余 {formatCountdownMmSs(timerRem)}</span>
+                                  </div>
+                                  <div className="h-1.5 bg-[#0F1218] rounded-xs overflow-hidden">
+                                    <div
+                                      className="h-full bg-[#4C9A7A] transition-all"
+                                      style={{ width: `${timerPct}%` }}
+                                    />
+                                  </div>
+                                </div>
+                              )}
+
+                              {rStatus && (
+                                <div className="text-[11px] font-num p-2 bg-[#141A24] border border-[#5B8FD6]/30 rounded-xs text-[#A9C9F5]">
+                                  {rStatus.phase === 'cooldown' ? (
+                                    <span>
+                                      本轮已完成 · 冷却倒计时：{formatCountdownMmSs(rStatus.cooldownRemainingSec)}
+                                    </span>
+                                  ) : rStatus.phase === 'in_progress' ? (
+                                    <span>
+                                      巡查进行中：需击败【{rStatus.monsterName}】 {rStatus.currentRoundKills}/{rStatus.requiredKills}
+                                    </span>
+                                  ) : rStatus.phase === 'claimable' ? (
+                                    <span className="text-[#7EC8A7]">
+                                      本轮讨伐已达标（{rStatus.currentRoundKills}/{rStatus.requiredKills}），可交付领奖！
+                                    </span>
+                                  ) : rStatus.phase === 'ready' ? (
+                                    <span>
+                                      目标：接取后击败 {rStatus.requiredKills} 只【{rStatus.monsterName}】（完成后冷却 {Math.round((node.cooldownSec ?? 1800) / 60)} 分钟）
+                                    </span>
+                                  ) : (
+                                    <span className="text-[#E07A68]">{rStatus.lockReason}</span>
+                                  )}
+                                </div>
+                              )}
+
+                              {!basePrereq.ok && !done && (
+                                <div className="text-[11px] text-[#E07A68]">
+                                  前置未满足：{basePrereq.missingReasons[0]}
+                                </div>
+                              )}
+                              {basePrereq.ok && !fullPrereq.ok && !done && node.actionType === 'combat_clear' && (
+                                <div className="text-[11px] text-[#E2C896]">
+                                  进度提示：{fullPrereq.missingReasons[0]}
+                                </div>
+                              )}
+
+                              {/* Reward preview */}
+                              <div className="text-[11px] text-[#8E8677] font-num">
+                                奖励：
+                                {[
+                                  node.rewards.copper ? `铜钱+${node.rewards.copper}` : '',
+                                  node.rewards.cultivationXp
+                                    ? `修为+${node.rewards.cultivationXp}`
+                                    : '',
+                                  node.rewards.spiritStones
+                                    ? `灵石+${node.rewards.spiritStones}`
+                                    : '',
+                                  ...(node.rewards.items ?? []).map(
+                                    (it) =>
+                                      `${getDisplayItem(state, it.itemId)?.name ?? it.itemId}×${it.count}`
+                                  ),
+                                ]
+                                  .filter(Boolean)
+                                  .join(' · ') || '剧情推进'}
+                              </div>
+                            </div>
+
+                            {/* Action Buttons tailored to each gameplay type */}
+                            <div className="flex flex-wrap items-center justify-end gap-2">
+                              {linkedPuzzle && (
+                                <button
+                                  type="button"
+                                  disabled={!fullPrereq.ok && !done}
+                                  onClick={() => handleOpenPuzzle(linkedPuzzle.id)}
+                                  className="px-3 py-1.5 text-xs border border-[#C9A96E]/45 text-[#E2C896] hover:bg-[#C9A96E]/15 disabled:opacity-40 rounded-xs cursor-pointer"
+                                >
+                                  {puzzleSolved ? '查看谜题记录' : '展开古迹解谜'}
+                                </button>
+                              )}
+
+                              {!done && (node.actionType === 'npc_dialogue' || node.actionType === 'npc_item_ritual') && (
+                                <button
+                                  type="button"
+                                  disabled={!basePrereq.ok || !isMapUnlocked}
+                                  onClick={() => {
+                                    const targetNpc =
+                                      node.actionType === 'npc_item_ritual' && grantCfg && !hasGrantItem
+                                        ? grantCfg.giverNpcId
+                                        : node.targetNpcId;
+                                    onNavigateToMap(node.mapId, targetNpc);
+                                  }}
+                                  className="px-3.5 py-1.5 text-xs font-semibold bg-[#C9A96E] hover:bg-[#D8BC87] disabled:bg-[#242934] disabled:text-[#6E685D] text-[#111317] rounded-xs cursor-pointer"
+                                >
+                                  {node.actionType === 'npc_item_ritual' && !hasGrantItem
+                                    ? `前往找【${giverNpcName}】领道具`
+                                    : `前往【${activeMap.name}】与【${targetNpcName}】对话`}
+                                </button>
+                              )}
+
+                              {!done && node.actionType === 'sparring_combat' && (
+                                <>
+                                  {!sparDefeated ? (
+                                    <>
+                                      <button
+                                        type="button"
+                                        disabled={!basePrereq.ok || !isMapUnlocked}
+                                        onClick={() => onNavigateToMap(node.mapId, node.targetNpcId)}
+                                        className="px-3 py-1.5 text-xs border border-[#C9A96E]/40 text-[#E2C896] hover:bg-[#C9A96E]/15 disabled:opacity-40 rounded-xs cursor-pointer"
+                                      >
+                                        前往地图寻访
+                                      </button>
+                                      <button
+                                        type="button"
+                                        disabled={!basePrereq.ok || !isMapUnlocked}
+                                        onClick={() =>
+                                          onNavigateToCombat(node.mapId, node.requiredKills?.monsterId)
+                                        }
+                                        className="px-3.5 py-1.5 text-xs font-semibold bg-[#B84A39] hover:bg-[#CA5947] disabled:bg-[#242934] disabled:text-[#6E685D] text-[#F5EFE3] rounded-xs cursor-pointer"
+                                      >
+                                        发起演武切磋
+                                      </button>
+                                    </>
+                                  ) : (
+                                    <button
+                                      type="button"
+                                      onClick={() => handleNodeAction(node.id)}
+                                      className="px-3.5 py-1.5 text-xs font-semibold bg-[#4C9A7A] hover:bg-[#5DAE8C] text-[#0D1114] rounded-xs cursor-pointer"
+                                    >
+                                      切磋胜出 · 领取奖励
+                                    </button>
+                                  )}
+                                </>
+                              )}
+
+                              {!done && node.actionType === 'gather_handin' && (
+                                <>
+                                  {!fullPrereq.ok ? (
+                                    <button
+                                      type="button"
+                                      disabled={!basePrereq.ok}
+                                      onClick={() =>
+                                        onNavigateToSkill(node.suggestedSkillId ?? 'woodcutting')
+                                      }
+                                      className="px-3.5 py-1.5 text-xs font-semibold bg-[#C9A96E] hover:bg-[#D8BC87] disabled:bg-[#242934] disabled:text-[#6E685D] text-[#111317] rounded-xs cursor-pointer"
+                                    >
+                                      前往生活采集材料
+                                    </button>
+                                  ) : (
+                                    <button
+                                      type="button"
+                                      onClick={() => onNavigateToMap(node.mapId, node.targetNpcId)}
+                                      className="px-3.5 py-1.5 text-xs font-semibold bg-[#4C9A7A] hover:bg-[#5DAE8C] text-[#0D1114] rounded-xs cursor-pointer"
+                                    >
+                                      材料已齐 · 前往交付给【{targetNpcName}】
+                                    </button>
+                                  )}
+                                </>
+                              )}
+
+                              {!done && node.actionType === 'timed_observation' && (
+                                <button
+                                  type="button"
+                                  disabled={!fullPrereq.ok || !isMapUnlocked || Boolean(activeTimer)}
+                                  onClick={() => {
+                                    if (node.targetNpcId && state.currentMapId !== node.mapId) {
+                                      onNavigateToMap(node.mapId, node.targetNpcId);
+                                    } else {
+                                      const res = onStartTimedExploration(node.id);
+                                      setFeedback({ ok: res.ok, text: res.message });
+                                    }
+                                  }}
+                                  className="px-3.5 py-1.5 text-xs font-semibold bg-[#4C9A7A] hover:bg-[#5DAE8C] disabled:bg-[#242934] disabled:text-[#6E685D] text-[#0D1114] rounded-xs cursor-pointer font-num"
+                                >
+                                  {activeTimer
+                                    ? `观摩中 ${formatCountdownMmSs(timerRem)}`
+                                    : node.targetNpcId
+                                      ? `前往【${targetNpcName}】开启观摩（${Math.round((node.observationDurationSec ?? 600) / 60)}分钟）`
+                                      : `开启静心观摩（${Math.round((node.observationDurationSec ?? 600) / 60)}分钟）`}
+                                </button>
+                              )}
+
+                              {rStatus && (
+                                <button
+                                  type="button"
+                                  disabled={
+                                    !isMapUnlocked ||
+                                    rStatus.phase === 'locked' ||
+                                    rStatus.phase === 'cooldown'
+                                  }
+                                  onClick={() => handleNodeAction(node.id)}
+                                  className={`px-3.5 py-1.5 text-xs font-semibold rounded-xs cursor-pointer font-num ${
+                                    rStatus.phase === 'claimable'
+                                      ? 'bg-[#4C9A7A] hover:bg-[#5DAE8C] text-[#0D1114]'
+                                      : rStatus.phase === 'in_progress'
+                                        ? 'bg-[#B84A39] hover:bg-[#CA5947] text-[#F5EFE3]'
+                                        : 'bg-[#C9A96E] hover:bg-[#D8BC87] disabled:bg-[#242934] disabled:text-[#6E685D] text-[#111317]'
+                                  }`}
+                                >
+                                  {rStatus.phase === 'cooldown'
+                                    ? `冷却中 ${formatCountdownMmSs(rStatus.cooldownRemainingSec)}`
+                                    : rStatus.phase === 'in_progress'
+                                      ? `前往讨伐（${rStatus.currentRoundKills}/${rStatus.requiredKills}）`
+                                      : rStatus.phase === 'claimable'
+                                        ? '交付本轮巡查领奖'
+                                        : '接取本轮巡查'}
+                                </button>
+                              )}
+
+                              {!done &&
+                                !rStatus &&
+                                node.actionType !== 'npc_dialogue' &&
+                                node.actionType !== 'npc_item_ritual' &&
+                                node.actionType !== 'sparring_combat' &&
+                                node.actionType !== 'gather_handin' &&
+                                node.actionType !== 'timed_observation' && (
+                                  <button
+                                    type="button"
+                                    disabled={!basePrereq.ok || !isMapUnlocked}
+                                    onClick={() => handleNodeAction(node.id, node.puzzleId)}
+                                    className="px-3.5 py-1.5 text-xs font-semibold bg-[#C9A96E] hover:bg-[#D8BC87] disabled:bg-[#242934] disabled:text-[#6E685D] text-[#111317] rounded-xs cursor-pointer"
+                                  >
+                                    {!fullPrereq.ok && node.requiredKills
+                                      ? '前往历练讨伐'
+                                      : linkedPuzzle && !puzzleSolved
+                                        ? '搜集线索并解谜'
+                                        : '核验并完成探索'}
+                                  </button>
+                                )}
+                            </div>
+                          </div>
+                        );
+                      })}
+
+                      {/* Any remaining sealed hidden chain nodes */}
+                      {hiddenSplit &&
+                        hiddenSplit.sealed.map(({ node, reason }) => (
+                          <div
+                            key={node.id}
+                            className="p-3.5 rounded-xs border border-dashed border-[#9E7AC4]/35 bg-[#12151E] flex flex-col justify-center gap-1.5"
+                          >
+                            <div className="text-sm font-serif-title font-bold text-[#C8A6F0]">
+                              ？？？ · 隐藏链未启封
+                            </div>
+                            <div className="text-xs text-[#9A9386]">{reason}</div>
+                          </div>
+                        ))}
+                    </div>
+                  )}
+                </section>
+              );
+            })}
+          </div>
+        </>
+      )}
+    </div>
+  );
+};

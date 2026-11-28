@@ -1,23 +1,160 @@
 import { ITEMS } from '../data/items';
+import { MAPS, MONSTERS, NPCS } from '../data/maps';
 import { ELEMENT_LABELS, getRealmByIndex, REALMS, ROOT_QUALITY_META } from '../data/realms';
-import { TECHNIQUES } from '../data/techniques';
-import { BaseAttributes, ElementType, GameState } from '../types';
+import { CRAFTING_RECIPES, GATHERING_ACTIONS, SKILLS } from '../data/skills';
+import { SECTS, TECHNIQUES } from '../data/techniques';
+import { formatCompactCn } from '../format';
+import { BaseAttributes, ElementType, GameState, SkillId } from '../types';
+import { syncAllWorldLore } from './characterAppearanceSystem';
+import { ensureCombatBuildState } from './combatBuildSystem';
 import { rollSpiritRoots, upgradeSpiritRootQuality } from './elementSystem';
 import { getItemCount, removeItemFromInventory } from './inventorySystem';
+import {
+  getDisplayItem,
+  getDisplayMap,
+  getDisplayRealm,
+  isModEnabled,
+} from './modSystem';
 import {
   appendLog,
   checkAndGrantAchievements,
   notifyQuestEvent,
   syncUnlockedMaps,
 } from './questSystem';
-import { computeDerivedStats, getUnlockedTechniqueSlots } from './statsSystem';
+import {
+  computeDerivedStats,
+  getAttributeAllocateIncrements,
+  getUnlockedTechniqueSlots,
+  grantUnspentAttrPoints,
+  MAX_SINGLE_BASE_ATTRIBUTE,
+  MAX_UNSPENT_ATTR_POINTS,
+  sanitizePlayerAttributes,
+  VALID_BASE_ATTRIBUTES,
+} from './statsSystem';
+
+export {
+  getAttributeAllocateIncrements,
+  MAX_SINGLE_BASE_ATTRIBUTE,
+  MAX_UNSPENT_ATTR_POINTS,
+  sanitizePlayerAttributes,
+};
+
+export interface BreakthroughCheckItem {
+  label: string;
+  met: boolean;
+  detail: string;
+  itemId?: string;
+}
 
 export interface BreakthroughCheckResult {
   canBreakthrough: boolean;
   isMaxRealm: boolean;
   nextRealmName: string;
   reasons: string[];
-  checks: { label: string; met: boolean; detail: string }[];
+  checks: BreakthroughCheckItem[];
+}
+
+export interface ItemAcquisitionRoute {
+  tab: 'skills' | 'crafting' | 'combat' | 'sect' | 'map';
+  skillId?: SkillId;
+  mapId?: string;
+  mapLocked?: boolean;
+  label: string;
+  toast?: string;
+}
+
+export function resolveItemAcquisition(
+  state: GameState,
+  itemId: string
+): ItemAcquisitionRoute {
+  const itemDef = getDisplayItem(state, itemId);
+  const itemName = itemDef?.name ?? itemId;
+
+  // 1. Direct gathering action (e.g., 止血草 -> 生活采集·采药)
+  const gatherAct = GATHERING_ACTIONS.find((a) => a.outputItemId === itemId);
+  if (gatherAct) {
+    const skName = SKILLS[gatherAct.skillId]?.name ?? '采集';
+    return {
+      tab: 'skills',
+      skillId: gatherAct.skillId,
+      label: `前往${skName}`,
+    };
+  }
+
+  // 2. Direct crafting / alchemy / immortal refining recipe
+  const craftRec = CRAFTING_RECIPES.find((r) => r.outputItemId === itemId);
+  if (craftRec) {
+    const skDef = SKILLS[craftRec.skillId];
+    const skName = skDef?.name ?? '制作';
+    if (skDef?.stage === 'immortal' && state.stage !== 'immortal') {
+      return {
+        tab: 'crafting',
+        skillId: craftRec.skillId,
+        label: `前往${skName}`,
+        toast: `破武入道踏入修仙阶段后，可在【${skName}】开炉炼制【${itemName}】。`,
+      };
+    }
+    return {
+      tab: 'crafting',
+      skillId: craftRec.skillId,
+      label: `前往${skName}`,
+    };
+  }
+
+  // 3. Monster drops on an unlocked adventure map
+  const droppingMobs = Object.values(MONSTERS).filter((m) =>
+    m.drops.some((d) => d.itemId === itemId)
+  );
+  const unlockedMob = droppingMobs.find((m) => state.unlockedMaps.includes(m.mapId));
+  if (unlockedMob) {
+    const mapName = getDisplayMap(state, unlockedMob.mapId)?.name ?? '冒险区域';
+    return {
+      tab: 'combat',
+      mapId: unlockedMob.mapId,
+      mapLocked: false,
+      label: `前往${mapName}`,
+    };
+  }
+
+  // 4. Sect shop exchange
+  const sectMatch = Object.values(SECTS).find((s) =>
+    s.shopItems.some((si) => si.itemId === itemId)
+  );
+  if (sectMatch) {
+    return {
+      tab: 'sect',
+      label: '前往宗门',
+      toast: `【${itemName}】可在宗门【${sectMatch.name}】藏宝阁兑换获取。`,
+    };
+  }
+
+  // 5. NPC shop in an unlocked safe zone
+  const npcMatch = Object.values(NPCS).find(
+    (n) =>
+      n.shopItems?.some((si) => si.itemId === itemId) &&
+      state.unlockedMaps.includes(n.mapId)
+  );
+  if (npcMatch) {
+    const mapName = getDisplayMap(state, npcMatch.mapId)?.name ?? '城镇商铺';
+    return {
+      tab: 'map',
+      mapId: npcMatch.mapId,
+      label: `前往${mapName}`,
+    };
+  }
+
+  // 6. Locked monster drop fallback -> guide to World Map
+  const fallbackMob = droppingMobs[0];
+  const fallbackMap = fallbackMob ? getDisplayMap(state, fallbackMob.mapId) : undefined;
+  return {
+    tab: 'map',
+    mapId: fallbackMob?.mapId,
+    mapLocked: true,
+    label: '查看获取',
+    toast: fallbackMap
+      ? `【${itemName}】产自【${fallbackMap.name}】，需先解锁该区域后前往获取。`
+      : `请查看【${itemName}】的产出途径：${itemDef?.sourceHint ?? '探索历练'}`,
+  };
 }
 
 export function checkBreakthroughRequirements(state: GameState): BreakthroughCheckResult {
@@ -31,16 +168,16 @@ export function checkBreakthroughRequirements(state: GameState): BreakthroughChe
     };
   }
 
-  const nextRealm = REALMS[state.realmIndex + 1];
+  const nextRealm = getDisplayRealm(state, state.realmIndex + 1);
   const req = nextRealm.breakthroughReq;
-  const checks: { label: string; met: boolean; detail: string }[] = [];
+  const checks: BreakthroughCheckItem[] = [];
   const reasons: string[] = [];
 
   const xpMet = state.cultivationXp >= req.cultivationXp;
   checks.push({
     label: '境界修为',
     met: xpMet,
-    detail: `${Math.floor(state.cultivationXp)} / ${req.cultivationXp}`,
+    detail: `${formatCompactCn(Math.floor(state.cultivationXp))} / ${formatCompactCn(req.cultivationXp)}`,
   });
   if (!xpMet) reasons.push('修为积累尚未圆满');
 
@@ -75,11 +212,12 @@ export function checkBreakthroughRequirements(state: GameState): BreakthroughChe
     for (const itemReq of req.requiredItems) {
       const owned = getItemCount(state, itemReq.itemId);
       const itemMet = owned >= itemReq.count;
-      const itemName = ITEMS[itemReq.itemId]?.name ?? itemReq.itemId;
+      const itemName = getDisplayItem(state, itemReq.itemId)?.name ?? itemReq.itemId;
       checks.push({
         label: `突破灵材：${itemName}`,
         met: itemMet,
         detail: `${owned} / ${itemReq.count}`,
+        itemId: itemReq.itemId,
       });
       if (!itemMet) reasons.push(`缺少 ${itemName} ×${itemReq.count}`);
     }
@@ -129,7 +267,7 @@ export function attemptRealmBreakthrough(
   }
 
   state.realmIndex += 1;
-  state.unspentAttrPoints += nextRealm.bonuses.attrPoints;
+  grantUnspentAttrPoints(state, nextRealm.bonuses.attrPoints);
   state.statsTracker.totalBreakthroughs += 1;
 
   let awakenedImmortal = false;
@@ -178,6 +316,9 @@ export function attemptRealmBreakthrough(
   state.currentHp = stats.maxHp;
   state.currentQi = stats.maxQi;
 
+  if (isModEnabled(state, 'perfect_zhetian')) {
+    syncAllWorldLore(state);
+  }
   syncUnlockedMaps(state);
   notifyQuestEvent(state, { type: 'realm', realmIndex: state.realmIndex });
   checkAndGrantAchievements(state);
@@ -190,12 +331,70 @@ export function allocateAttributePoint(
   attr: keyof BaseAttributes,
   amount = 1
 ): boolean {
-  const spend = Math.min(state.unspentAttrPoints, Math.max(1, amount));
-  if (spend <= 0) return false;
-  state.unspentAttrPoints -= spend;
-  state.baseAttributes[attr] += spend;
+  // 1. Validate attribute key against explicit whitelist (prevents prototype pollution / invalid keys)
+  if (
+    typeof attr !== 'string' ||
+    !VALID_BASE_ATTRIBUTES.includes(attr) ||
+    !Object.prototype.hasOwnProperty.call(state.baseAttributes, attr)
+  ) {
+    return false;
+  }
+
+  // 2. Reject non-finite, non-integer, zero, negative, or unsafe-integer amounts
+  if (
+    typeof amount !== 'number' ||
+    !Number.isFinite(amount) ||
+    !Number.isInteger(amount) ||
+    amount <= 0 ||
+    !Number.isSafeInteger(amount)
+  ) {
+    return false;
+  }
+
+  // 3. Sanitize current attribute & unspent point state against NaN/Infinity/negative/overflow tampering
+  sanitizePlayerAttributes(state);
+
+  const safeUnspent = state.unspentAttrPoints;
+  const currentVal = state.baseAttributes[attr];
+
+  // 4. Atomic check: never allow spending more than currently available points
+  if (safeUnspent < amount) {
+    return false;
+  }
+
+  // 5. Overflow protection: cap single attribute at MAX_SINGLE_BASE_ATTRIBUTE without wasting unspent points
+  const remainingCapacity = MAX_SINGLE_BASE_ATTRIBUTE - currentVal;
+  if (remainingCapacity <= 0) {
+    return false;
+  }
+
+  const spend = Math.min(amount, remainingCapacity, safeUnspent);
+  if (spend <= 0 || !Number.isSafeInteger(spend)) {
+    return false;
+  }
+
+  const nextUnspent = safeUnspent - spend;
+  const nextVal = currentVal + spend;
+
+  // 6. Strict conservation & bounds invariant check (prevents duplication or negative underflow)
+  if (
+    !Number.isSafeInteger(nextUnspent) ||
+    !Number.isSafeInteger(nextVal) ||
+    nextUnspent < 0 ||
+    nextVal > MAX_SINGLE_BASE_ATTRIBUTE ||
+    nextUnspent + nextVal !== safeUnspent + currentVal
+  ) {
+    return false;
+  }
+
+  state.unspentAttrPoints = nextUnspent;
+  state.baseAttributes[attr] = nextVal;
+
   const stats = computeDerivedStats(state);
-  state.currentHp = Math.min(stats.maxHp, state.currentHp + (attr === 'constitution' ? spend * 14 : 0));
+  const hpGain = attr === 'constitution' ? spend * 14 : 0;
+  if (Number.isFinite(hpGain) && hpGain > 0) {
+    state.currentHp = Math.min(stats.maxHp, state.currentHp + hpGain);
+  }
   return true;
 }
 
@@ -258,11 +457,48 @@ export function useConsumableItem(
     state.spiritRoot.spiritStones += eff.spiritStones;
     msgParts.push(`灵石 +${eff.spiritStones}`);
   }
+  if (eff.combatBuff) {
+    const cb = ensureCombatBuildState(state);
+    const b = eff.combatBuff;
+    const existing = cb.activeBuffs.find((x) => x.id === b.id);
+    if (existing) {
+      existing.remainingSec = b.durationSec;
+    } else {
+      cb.activeBuffs.push({
+        id: b.id,
+        name: b.name,
+        remainingSec: b.durationSec,
+        atkPct: b.atkPct,
+        defPct: b.defPct,
+        critRate: b.critRate,
+        dodgeRate: b.dodgeRate,
+        elementDmgPct: b.elementDmgPct,
+      });
+    }
+    msgParts.push(`战斗增益【${b.name}】(${b.durationSec}秒)`);
+  }
 
   removeItemFromInventory(state, def.id, 1);
   const summary = `使用【${def.name}】：${msgParts.join('，')}`;
   appendLog(state, 'system', summary, 'jade');
   return { ok: true, message: summary };
+}
+
+export function unlockTechnique(state: GameState, techId: string): boolean {
+  if (!TECHNIQUES[techId]) return false;
+  if (state.techniques[techId]) return false;
+  const maxSlots = getUnlockedTechniqueSlots(state.realmIndex);
+  const equippedCount = Object.values(state.techniques).filter((t) => t.equipped).length;
+  state.techniques[techId] = {
+    id: techId,
+    level: 1,
+    proficiency: 0,
+    equipped: equippedCount < maxSlots,
+  };
+  if (!state.codex.techniques.includes(techId)) {
+    state.codex.techniques.push(techId);
+  }
+  return true;
 }
 
 export function toggleTechniqueEquip(

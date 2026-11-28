@@ -1,12 +1,15 @@
-import { EXTRA_RING_SLOTS, ITEMS, RARITY_META } from '../data/items';
+import { COMBAT_STYLES } from '../data/combatStylesData';
+import { EXTRA_RING_SLOTS, INITIAL_15_SLOTS, ITEMS, RARITY_META } from '../data/items';
 import {
+  CombatStyleId,
   EquipmentAffix,
   EquipmentSlot,
   GameState,
   InventoryItem,
   ItemRarity,
 } from '../types';
-import { getUnlockedRingCount } from './statsSystem';
+import { addSkillXp } from './skillSystem';
+import { computeDerivedStats, getUnlockedRingCount } from './statsSystem';
 
 let uidSeq = 1;
 export function createUid(prefix = 'it'): string {
@@ -36,6 +39,17 @@ const AFFIX_POOL: {
   { stat: 'waterDmg', label: '水行伤害', base: 6 },
   { stat: 'fireDmg', label: '火行伤害', base: 6 },
   { stat: 'earthDmg', label: '土行伤害', base: 6 },
+  // Stage 6 combat style specialized affixes
+  { stat: 'swordQiDmg', label: '剑气伤害', base: 8 },
+  { stat: 'comboRate', label: '连击率', base: 0.02, isPct: true },
+  { stat: 'armorPen', label: '破甲穿透', base: 0.025, isPct: true },
+  { stat: 'executeDmg', label: '残血斩杀', base: 0.03, isPct: true },
+  { stat: 'dmgReduction', label: '伤害减免', base: 0.015, isPct: true },
+  { stat: 'counterDmg', label: '反击伤害', base: 0.03, isPct: true },
+  { stat: 'moveSpeed', label: '身法移速', base: 4 },
+  { stat: 'qiRegen', label: '灵气恢复', base: 1.5 },
+  { stat: 'spellCrit', label: '法术暴击', base: 0.02, isPct: true },
+  { stat: 'elementPen', label: '属性穿透', base: 0.025, isPct: true },
 ];
 
 const RARITY_LADDER: ItemRarity[] = [
@@ -153,6 +167,8 @@ export function getItemCount(state: GameState, itemId: string): number {
     .reduce((sum, i) => sum + i.quantity, 0);
 }
 
+export const countItemInInventory = getItemCount;
+
 export function removeItemFromInventory(
   state: GameState,
   itemId: string,
@@ -253,7 +269,36 @@ export function sellInventoryItem(
   return { ok: true, copperGained: totalCopper };
 }
 
-export function batchSellUnlockedCommonEquipment(state: GameState): {
+export function isRarityWithinCeiling(
+  rarity: ItemRarity,
+  maxRarity: ItemRarity | 'all'
+): boolean {
+  if (maxRarity === 'all') return true;
+  const idx = RARITY_LADDER.indexOf(rarity);
+  const maxIdx = RARITY_LADDER.indexOf(maxRarity);
+  if (idx < 0 || maxIdx < 0) return false;
+  return idx <= maxIdx;
+}
+
+export function countMatchingUnlockedEquipment(
+  state: GameState,
+  maxRarity: ItemRarity | 'all' = 'all'
+): number {
+  let count = 0;
+  for (const entry of state.inventory) {
+    const def = ITEMS[entry.itemId];
+    if (!def || def.category !== 'equipment') continue;
+    if (entry.locked) continue;
+    if (!isRarityWithinCeiling(entry.rarity, maxRarity)) continue;
+    count += 1;
+  }
+  return count;
+}
+
+export function batchSellUnlockedEquipment(
+  state: GameState,
+  maxRarity: ItemRarity | 'all' = 'all'
+): {
   soldCount: number;
   copperGained: number;
 } {
@@ -263,11 +308,375 @@ export function batchSellUnlockedCommonEquipment(state: GameState): {
     const entry = state.inventory[i];
     const def = ITEMS[entry.itemId];
     if (!def || def.category !== 'equipment') continue;
-    if (entry.locked || entry.rarity !== 'common') continue;
-    copperGained += def.sellPrice;
+    if (entry.locked) continue;
+    if (!isRarityWithinCeiling(entry.rarity, maxRarity)) continue;
+    const rarityMult = RARITY_META[entry.rarity]?.statMult ?? 1;
+    const unitPrice = Math.max(1, Math.round(def.sellPrice * rarityMult));
+    copperGained += unitPrice;
     soldCount += 1;
     state.inventory.splice(i, 1);
   }
   state.copper += copperGained;
   return { soldCount, copperGained };
+}
+
+export function batchSellUnlockedCommonEquipment(state: GameState): {
+  soldCount: number;
+  copperGained: number;
+} {
+  return batchSellUnlockedEquipment(state, 'common');
+}
+
+const LEATHER_CLOTH_SLOTS = new Set<EquipmentSlot>([
+  'top',
+  'bottom',
+  'shoes',
+  'belt',
+  'cloak',
+  'shoulder',
+  'helmet',
+]);
+
+export function getDismantleYield(
+  item: InventoryItem
+): { materials: { itemId: string; quantity: number }[]; xp: number } {
+  const def = ITEMS[item.itemId];
+  if (!def || def.category !== 'equipment') {
+    return { materials: [], xp: 0 };
+  }
+
+  const rarityIdx = Math.max(0, RARITY_LADDER.indexOf(item.rarity));
+  const reqRealm = def.reqRealmIndex ?? 0;
+  const qtyBase = Math.max(1, 1 + Math.floor((rarityIdx + 1) / 2));
+  const materials: { itemId: string; quantity: number }[] = [];
+
+  if (reqRealm >= 13 || rarityIdx >= 7) {
+    materials.push({ itemId: 'ore_spirit_jade', quantity: Math.max(1, qtyBase - 1) });
+    materials.push({ itemId: 'ore_xuan_iron', quantity: qtyBase });
+  } else if (reqRealm >= 6 || rarityIdx >= 4) {
+    materials.push({ itemId: 'ore_xuan_iron', quantity: qtyBase });
+    if (reqRealm >= 7 || rarityIdx >= 5) {
+      materials.push({ itemId: 'mat_demon_core', quantity: 1 });
+    }
+  } else if (reqRealm >= 3 || rarityIdx >= 2) {
+    materials.push({ itemId: 'ore_silver', quantity: qtyBase });
+    if (def.slot && LEATHER_CLOTH_SLOTS.has(def.slot)) {
+      materials.push({ itemId: 'mat_beast_hide', quantity: Math.max(1, qtyBase - 1) });
+    }
+  } else if (reqRealm >= 1 || rarityIdx >= 1) {
+    const primary =
+      def.slot && LEATHER_CLOTH_SLOTS.has(def.slot) ? 'mat_beast_hide' : 'ore_iron';
+    materials.push({ itemId: primary, quantity: qtyBase });
+  } else {
+    if (item.itemId === 'eq_bamboo_sword') {
+      materials.push({ itemId: 'wood_bamboo', quantity: qtyBase + 1 });
+    } else if (def.slot && LEATHER_CLOTH_SLOTS.has(def.slot)) {
+      materials.push({ itemId: 'mat_beast_hide', quantity: qtyBase });
+    } else {
+      materials.push({ itemId: 'ore_copper', quantity: qtyBase });
+    }
+  }
+
+  const xp = Math.max(4, (rarityIdx + 1) * 5 + reqRealm * 3);
+  return { materials, xp };
+}
+
+export function dismantleEquipmentItem(
+  state: GameState,
+  uid: string
+): {
+  ok: boolean;
+  materialsGained: { itemId: string; name: string; quantity: number }[];
+  xpGained: number;
+  reason?: string;
+} {
+  const idx = state.inventory.findIndex((i) => i.uid === uid);
+  if (idx === -1) return { ok: false, materialsGained: [], xpGained: 0, reason: '物品不存在。' };
+  const entry = state.inventory[idx];
+  if (entry.locked) {
+    return { ok: false, materialsGained: [], xpGained: 0, reason: '物品已锁定，请先解锁。' };
+  }
+  const def = ITEMS[entry.itemId];
+  if (!def || def.category !== 'equipment') {
+    return { ok: false, materialsGained: [], xpGained: 0, reason: '只有装备可以分解。' };
+  }
+
+  const { materials, xp } = getDismantleYield(entry);
+  state.inventory.splice(idx, 1);
+
+  const gained: { itemId: string; name: string; quantity: number }[] = [];
+  for (const m of materials) {
+    addItemToInventory(state, m.itemId, m.quantity);
+    gained.push({
+      itemId: m.itemId,
+      name: ITEMS[m.itemId]?.name ?? m.itemId,
+      quantity: m.quantity,
+    });
+  }
+
+  const skillKey = state.stage === 'immortal' ? 'artifactForging' : 'forging';
+  if (state.skills[skillKey]) {
+    const res = addSkillXp(state.skills[skillKey], xp);
+    state.skills[skillKey] = res.next;
+  }
+
+  return { ok: true, materialsGained: gained, xpGained: xp };
+}
+
+export function batchDismantleUnlockedEquipment(
+  state: GameState,
+  maxRarity: ItemRarity | 'all' = 'all'
+): {
+  dismantledCount: number;
+  materialsGained: { itemId: string; name: string; quantity: number }[];
+  xpGained: number;
+} {
+  let dismantledCount = 0;
+  let xpGained = 0;
+  const matTotals = new Map<string, number>();
+
+  for (let i = state.inventory.length - 1; i >= 0; i--) {
+    const entry = state.inventory[i];
+    const def = ITEMS[entry.itemId];
+    if (!def || def.category !== 'equipment') continue;
+    if (entry.locked) continue;
+    if (!isRarityWithinCeiling(entry.rarity, maxRarity)) continue;
+
+    const { materials, xp } = getDismantleYield(entry);
+    state.inventory.splice(i, 1);
+    dismantledCount += 1;
+    xpGained += xp;
+
+    for (const m of materials) {
+      matTotals.set(m.itemId, (matTotals.get(m.itemId) ?? 0) + m.quantity);
+    }
+  }
+
+  const materialsGained: { itemId: string; name: string; quantity: number }[] = [];
+  for (const [itemId, quantity] of matTotals.entries()) {
+    addItemToInventory(state, itemId, quantity);
+    materialsGained.push({
+      itemId,
+      name: ITEMS[itemId]?.name ?? itemId,
+      quantity,
+    });
+  }
+
+  if (xpGained > 0) {
+    const skillKey = state.stage === 'immortal' ? 'artifactForging' : 'forging';
+    if (state.skills[skillKey]) {
+      const res = addSkillXp(state.skills[skillKey], xpGained);
+      state.skills[skillKey] = res.next;
+    }
+  }
+
+  return { dismantledCount, materialsGained, xpGained };
+}
+
+function evaluateStateBenefit(state: GameState, styleId?: CombatStyleId): number {
+  const effectiveStyle: CombatStyleId = styleId ?? state.combatBuild?.activeStyleId ?? 'sword';
+  const w = (COMBAT_STYLES[effectiveStyle] ?? COMBAT_STYLES.sword).equipWeights;
+  const d = computeDerivedStats(state);
+  const totalEl =
+    d.elementDmg.metal +
+    d.elementDmg.wood +
+    d.elementDmg.water +
+    d.elementDmg.fire +
+    d.elementDmg.earth;
+
+  return (
+    d.atk * w.atk +
+    d.def * w.def +
+    d.maxHp * w.maxHp +
+    d.critRate * w.critRate +
+    d.dodgeRate * w.dodgeRate +
+    d.attackSpeed * w.attackSpeed +
+    totalEl * w.elementDmg +
+    d.swordQiDmg * w.swordQiDmg +
+    d.comboRate * w.comboRate +
+    d.armorPen * w.armorPen +
+    d.executeDmg * w.executeDmg +
+    d.dmgReduction * w.dmgReduction +
+    d.counterDmg * w.counterDmg +
+    d.moveSpeed * w.moveSpeed +
+    d.qiRegen * w.qiRegen +
+    d.spellCrit * w.spellCrit +
+    d.elementPen * w.elementPen +
+    d.cultivationRate * 4 +
+    d.critDmg * 20
+  );
+}
+
+export function evaluateEquipmentMarginalScore(
+  state: GameState,
+  item: InventoryItem,
+  targetSlot?: EquipmentSlot,
+  styleId?: CombatStyleId
+): number {
+  const def = ITEMS[item.itemId];
+  if (!def || def.category !== 'equipment' || !def.slot) return 0;
+  const slot = targetSlot ?? def.slot;
+  const effectiveStyle: CombatStyleId = styleId ?? state.combatBuild?.activeStyleId ?? 'sword';
+
+  const emptyEq = { ...state.equipment };
+  delete emptyEq[slot];
+  const baseScore = evaluateStateBenefit({ ...state, equipment: emptyEq }, effectiveStyle);
+  const withScore = evaluateStateBenefit(
+    {
+      ...state,
+      equipment: { ...emptyEq, [slot]: item },
+    },
+    effectiveStyle
+  );
+
+  // Build-affinity bonus preserves special low/mid-tier style-defining pieces
+  let affinityBonus = 0;
+  if (def.styleAffinity === effectiveStyle) {
+    affinityBonus += Math.max(120, Math.abs(withScore - baseScore) * 0.18);
+  }
+  if (def.weaponType && COMBAT_STYLES[effectiveStyle]?.coreWeapons.includes(def.weaponType)) {
+    affinityBonus += 45;
+  }
+
+  return Number((withScore - baseScore + affinityBonus).toFixed(2));
+}
+
+export function autoEquipBestGear(
+  state: GameState,
+  styleId?: CombatStyleId
+): {
+  changedCount: number;
+  powerBefore: number;
+  powerAfter: number;
+  equippedSlots: EquipmentSlot[];
+} {
+  const effectiveStyle: CombatStyleId = styleId ?? state.combatBuild?.activeStyleId ?? 'sword';
+  const powerBefore = computeDerivedStats(state).combatPower;
+  const equippedSlots: EquipmentSlot[] = [];
+  let changedCount = 0;
+
+  // 1. Optimize all 13 non-ring equipment slots (weapon first for weapon-skill synergy)
+  const nonRingSlots = INITIAL_15_SLOTS.filter((s) => !s.startsWith('ring'));
+
+  for (const slot of nonRingSlots) {
+    const current = state.equipment[slot];
+    const currentScore = current
+      ? evaluateEquipmentMarginalScore(state, current, slot, effectiveStyle)
+      : -Infinity;
+
+    let bestItem: InventoryItem | null = null;
+    let bestScore = currentScore;
+
+    for (const invItem of state.inventory) {
+      const def = ITEMS[invItem.itemId];
+      if (!def || def.category !== 'equipment' || def.slot !== slot) continue;
+      if ((def.reqRealmIndex ?? 0) > state.realmIndex) continue;
+
+      const score = evaluateEquipmentMarginalScore(state, invItem, slot, effectiveStyle);
+      if (score > bestScore + 0.01) {
+        bestScore = score;
+        bestItem = invItem;
+      }
+    }
+
+    if (bestItem) {
+      const idx = state.inventory.findIndex((i) => i.uid === bestItem!.uid);
+      if (idx !== -1) {
+        state.inventory.splice(idx, 1);
+        if (current) {
+          state.inventory.push(current);
+        }
+        state.equipment[slot] = bestItem;
+        changedCount += 1;
+        equippedSlots.push(slot);
+      }
+    }
+  }
+
+  // 2. Optimize all unlocked ring slots collectively (any ring fits any unlocked ring slot)
+  const unlockedRingCount = getUnlockedRingCount(state.realmIndex);
+  const allRingSlots: EquipmentSlot[] = ['ring1', 'ring2', ...EXTRA_RING_SLOTS];
+  const unlockedRingSlots = allRingSlots.slice(0, unlockedRingCount);
+
+  const currentlyEquippedRings: InventoryItem[] = [];
+  const equippedRingUids = new Set<string>();
+  for (const slot of unlockedRingSlots) {
+    const eq = state.equipment[slot];
+    if (eq) {
+      currentlyEquippedRings.push(eq);
+      equippedRingUids.add(eq.uid);
+    }
+  }
+
+  const eligibleBagRings = state.inventory.filter((item) => {
+    const def = ITEMS[item.itemId];
+    return (
+      def &&
+      def.category === 'equipment' &&
+      def.slot?.startsWith('ring') &&
+      (def.reqRealmIndex ?? 0) <= state.realmIndex
+    );
+  });
+
+  const ringPool = [...currentlyEquippedRings, ...eligibleBagRings];
+  if (ringPool.length > 0) {
+    // Score each ring cleanly against an empty ring1 slot
+    const eqNoRings = { ...state.equipment };
+    for (const rs of unlockedRingSlots) {
+      delete eqNoRings[rs];
+    }
+    const baseRingState: GameState = { ...state, equipment: eqNoRings };
+
+    const scoredRings = ringPool
+      .map((item) => ({
+        item,
+        wasEquipped: equippedRingUids.has(item.uid),
+        score: evaluateEquipmentMarginalScore(baseRingState, item, 'ring1', effectiveStyle),
+      }))
+      .sort((a, b) => {
+        if (Math.abs(b.score - a.score) > 0.01) return b.score - a.score;
+        // Prefer keeping already-equipped ring on ties
+        return Number(b.wasEquipped) - Number(a.wasEquipped);
+      });
+
+    const chosen = scoredRings.slice(0, unlockedRingCount).map((s) => s.item);
+    const chosenUids = new Set(chosen.map((c) => c.uid));
+
+    const hasDifference =
+      chosen.length !== currentlyEquippedRings.length ||
+      chosen.some((c) => !equippedRingUids.has(c.uid));
+
+    if (hasDifference) {
+      // Return replaced rings to inventory
+      for (const oldRing of currentlyEquippedRings) {
+        if (!chosenUids.has(oldRing.uid)) {
+          state.inventory.push(oldRing);
+        }
+      }
+      // Remove newly equipped rings from inventory
+      for (const newRing of chosen) {
+        if (!equippedRingUids.has(newRing.uid)) {
+          const idx = state.inventory.findIndex((i) => i.uid === newRing.uid);
+          if (idx !== -1) state.inventory.splice(idx, 1);
+          changedCount += 1;
+        }
+      }
+      // Assign chosen rings into unlocked ring slots
+      for (let i = 0; i < unlockedRingSlots.length; i++) {
+        const slot = unlockedRingSlots[i];
+        const prevUid = state.equipment[slot]?.uid;
+        if (chosen[i]) {
+          state.equipment[slot] = chosen[i];
+          if (chosen[i].uid !== prevUid) {
+            equippedSlots.push(slot);
+          }
+        } else {
+          delete state.equipment[slot];
+        }
+      }
+    }
+  }
+
+  const powerAfter = computeDerivedStats(state).combatPower;
+  return { changedCount, powerBefore, powerAfter, equippedSlots };
 }

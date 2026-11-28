@@ -2,6 +2,8 @@ import React from 'react';
 import { ITEMS } from '../game/data/items';
 import { ELEMENT_LABELS, ROOT_QUALITY_META } from '../game/data/realms';
 import { SKILLS } from '../game/data/skills';
+import { formatCompactCn } from '../game/format';
+import { AuraPressureEncounter } from '../game/systems/historicalClueSystem';
 import { formatDuration } from '../game/systems/offlineSystem';
 import { OfflineReport, SpiritRootEntry } from '../game/types';
 
@@ -36,19 +38,19 @@ export const OfflineReportModal: React.FC<{
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-num text-center">
         <div className="p-2.5 bg-[#1A1F29] rounded-xs">
           <div className="text-[11px] text-[#8E8677]">击杀数</div>
-          <div className="text-base font-bold text-[#F5EFE3]">{report.kills}</div>
+          <div className="text-base font-bold text-[#F5EFE3]">{formatCompactCn(report.kills)}</div>
         </div>
         <div className="p-2.5 bg-[#1A1F29] rounded-xs">
           <div className="text-[11px] text-[#8E8677]">角色经验</div>
-          <div className="text-base font-bold text-[#E2C896]">+{report.xpGained}</div>
+          <div className="text-base font-bold text-[#E2C896]">+{formatCompactCn(report.xpGained)}</div>
         </div>
         <div className="p-2.5 bg-[#1A1F29] rounded-xs">
           <div className="text-[11px] text-[#8E8677]">境界修为</div>
-          <div className="text-base font-bold text-[#67B996]">+{report.cultivationGained}</div>
+          <div className="text-base font-bold text-[#67B996]">+{formatCompactCn(report.cultivationGained)}</div>
         </div>
         <div className="p-2.5 bg-[#1A1F29] rounded-xs">
           <div className="text-[11px] text-[#8E8677]">铜钱收益</div>
-          <div className="text-base font-bold text-[#E2C896]">+{report.copperGained}</div>
+          <div className="text-base font-bold text-[#E2C896]">+{formatCompactCn(report.copperGained)}</div>
         </div>
       </div>
 
@@ -75,6 +77,12 @@ export const OfflineReportModal: React.FC<{
               </span>
             ))}
           </div>
+        </div>
+      )}
+
+      {report.offlineBoundaryNote && (
+        <div className="p-2.5 bg-[#12161E] border border-[#4C9A7A]/30 rounded-xs text-[11px] text-[#9AD9BC] leading-relaxed">
+          {report.offlineBoundaryNote}
         </div>
       )}
 
@@ -139,6 +147,59 @@ export const BreakthroughModal: React.FC<{
   </div>
 );
 
+export const AuraPressureModal: React.FC<{
+  encounter: AuraPressureEncounter;
+  onClose: () => void;
+}> = ({ encounter, onClose }) => (
+  <div
+    className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-label="未知强者威压遭遇"
+  >
+    <div className="w-full max-w-lg bg-[#120F12] border border-[#B84A39]/65 rounded-xs p-6 space-y-4">
+      <div className="border-b border-[#B84A39]/30 pb-3 space-y-1">
+        <div className="text-[11px] tracking-widest text-[#E07A68] font-semibold">
+          {encounter.locationLabel}
+        </div>
+        <h2 className="font-serif-title text-xl font-bold text-[#F5EFE3]">
+          {encounter.warningHeadline}
+        </h2>
+      </div>
+
+      <div className="space-y-2.5 text-sm text-[#D6CEBE] leading-relaxed">
+        {encounter.lines.map((line, i) => (
+          <p
+            key={i}
+            className={
+              line.includes('无法探查') || line.includes('境界差距过大')
+                ? 'text-[#E07A68] font-semibold'
+                : i === encounter.lines.length - 1
+                  ? 'text-[#E2C896] pt-1'
+                  : ''
+            }
+          >
+            {line}
+          </p>
+        ))}
+      </div>
+
+      <div className="p-3 bg-[#1A1416] border border-[#B84A39]/30 rounded-xs flex items-center justify-between text-xs text-[#A8A090]">
+        <span>目标生命位格：？？？</span>
+        <span className="text-[#E07A68] font-semibold">状态：境界差距过大，禁止交锋</span>
+      </div>
+
+      <button
+        type="button"
+        onClick={onClose}
+        className="w-full py-2.5 bg-[#B84A39] hover:bg-[#CC5A48] text-[#F5EFE3] font-semibold text-sm rounded-xs cursor-pointer"
+      >
+        稳住神识，暂时退去
+      </button>
+    </div>
+  </div>
+);
+
 export const PauseModal: React.FC<{
   onResume: () => void;
   onReturnTitle: () => void;
@@ -165,11 +226,11 @@ export const PauseModal: React.FC<{
         </div>
         <div className="p-2.5 bg-[#1A1F29] rounded-xs">
           <div className="text-[#8E8677] text-[10px]">战力</div>
-          <div className="text-[#F5EFE3] font-semibold mt-0.5">{combatPower}</div>
+          <div className="text-[#F5EFE3] font-semibold mt-0.5">{formatCompactCn(combatPower)}</div>
         </div>
         <div className="p-2.5 bg-[#1A1F29] rounded-xs">
           <div className="text-[#8E8677] text-[10px]">累计击杀</div>
-          <div className="text-[#F5EFE3] font-semibold mt-0.5">{totalKills}</div>
+          <div className="text-[#F5EFE3] font-semibold mt-0.5">{formatCompactCn(totalKills)}</div>
         </div>
       </div>
 

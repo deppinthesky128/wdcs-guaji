@@ -1,11 +1,24 @@
 import { SKILL_LIST } from '../data/skills';
 import { GameState, SkillId, SkillProgress } from '../types';
-import { addItemToInventory } from './inventorySystem';
-import { acceptQuest, appendLog } from './questSystem';
-import { computeDerivedStats } from './statsSystem';
+import {
+  createInitialWorldLoreState,
+  snapshotModSaveBucket,
+  syncAllWorldLore,
+} from './characterAppearanceSystem';
+import { createInitialCombatBuildState, ensureCombatBuildState } from './combatBuildSystem';
+import { createInitialExplorationState } from './explorationSystem';
+import { addItemToInventory, createUid } from './inventorySystem';
+import { createDefaultEnabledMods, isModEnabled, MOD_PACKS } from './modSystem';
+import { acceptQuest, appendLog, syncUnlockedMaps } from './questSystem';
+import { computeDerivedStats, sanitizePlayerAttributes } from './statsSystem';
+import {
+  cloneTenFiendsState,
+  createInitialTenFiendsState,
+  syncTenFiendsProgress,
+} from './tenFiendsSystem';
 
 export const SAVE_STORAGE_KEY = 'wudao_changshenglu_save_v1';
-export const CURRENT_SAVE_VERSION = 1;
+export const CURRENT_SAVE_VERSION = 2;
 
 export function createInitialGameState(playerName = '无名少侠', now = Date.now()): GameState {
   const skills = {} as Record<SkillId, SkillProgress>;
@@ -14,6 +27,7 @@ export function createInitialGameState(playerName = '无名少侠', now = Date.n
   }
 
   const state: GameState = {
+    saveId: createUid('save'),
     version: CURRENT_SAVE_VERSION,
     createdAt: now,
     lastSavedAt: now,
@@ -76,6 +90,33 @@ export function createInitialGameState(playerName = '无名少侠', now = Date.n
       totalBreakthroughs: 0,
       totalPlaySeconds: 0,
     },
+    lore: createInitialWorldLoreState(),
+    exploration: createInitialExplorationState(),
+    tenFiends: createInitialTenFiendsState(),
+    combatBuild: createInitialCombatBuildState(),
+    pityCounters: {},
+    modConfig: {
+      installedMods: {
+        perfect_zhetian: {
+          enabled: false,
+          version: MOD_PACKS.perfect_zhetian.version,
+          lastToggledAt: now,
+        },
+      },
+    },
+    modSaves: {},
+    redeemedCdks: [],
+    devModeUnlocked: false,
+    offlineMeta: {
+      lastSettledAt: 0,
+      lastDurationSec: 0,
+      lastActivitySummary: '尚未触发离线结算',
+    },
+    autoSaveMeta: {
+      lastAutoSavedAt: now,
+      saveCount: 0,
+      lastResult: 'ok',
+    },
     activity: { type: 'idle' },
     combat: {
       activeMonsterId: null,
@@ -99,6 +140,8 @@ export function createInitialGameState(playerName = '无名少侠', now = Date.n
       autoSellCommon: false,
       rareDropAlert: true,
       soundEnabled: true,
+      gameSpeed: 1,
+      enabledMods: createDefaultEnabledMods(),
     },
     logs: [],
   };
@@ -129,13 +172,29 @@ export function createInitialGameState(playerName = '无名少侠', now = Date.n
 
 export function saveGameToStorage(state: GameState): boolean {
   try {
+    const now = Date.now();
+    if (isModEnabled(state, 'perfect_zhetian')) {
+      snapshotModSaveBucket(state, 'perfect_zhetian');
+    }
+    const nextSaveCount = (state.autoSaveMeta?.saveCount ?? 0) + 1;
     const toSave: GameState = {
       ...state,
-      lastSavedAt: Date.now(),
+      version: CURRENT_SAVE_VERSION,
+      lastSavedAt: now,
+      autoSaveMeta: {
+        lastAutoSavedAt: now,
+        saveCount: nextSaveCount,
+        lastResult: 'ok',
+      },
     };
     localStorage.setItem(SAVE_STORAGE_KEY, JSON.stringify(toSave));
+    state.lastSavedAt = now;
+    state.autoSaveMeta = toSave.autoSaveMeta;
     return true;
   } catch {
+    if (state.autoSaveMeta) {
+      state.autoSaveMeta.lastResult = 'error';
+    }
     return false;
   }
 }
@@ -154,9 +213,15 @@ export function loadGameFromStorage(): { state: GameState; elapsedSec: number } 
     if (!raw) return null;
     const parsed = parseSaveJson(raw);
     if (!parsed) return null;
-    const elapsedSec = Math.max(0, (Date.now() - (parsed.lastSavedAt || Date.now())) / 1000);
-    // Update lastSavedAt immediately so offline rewards cannot be claimed twice on rapid refresh
-    parsed.lastSavedAt = Date.now();
+    const now = Date.now();
+    const elapsedSec = Math.max(0, (now - (parsed.lastSavedAt || now)) / 1000);
+    // Persist updated lastSavedAt immediately so offline rewards cannot be settled twice on rapid reload
+    parsed.lastSavedAt = now;
+    try {
+      localStorage.setItem(SAVE_STORAGE_KEY, JSON.stringify(parsed));
+    } catch {
+      // ignore write error
+    }
     return { state: parsed, elapsedSec };
   } catch {
     return null;
@@ -172,7 +237,10 @@ export function clearSavedGame(): void {
 }
 
 export function exportSaveJson(state: GameState): string {
-  return JSON.stringify({ ...state, lastSavedAt: Date.now() }, null, 2);
+  if (isModEnabled(state, 'perfect_zhetian')) {
+    snapshotModSaveBucket(state, 'perfect_zhetian');
+  }
+  return JSON.stringify({ ...state, version: CURRENT_SAVE_VERSION, lastSavedAt: Date.now() }, null, 2);
 }
 
 export function parseSaveJson(raw: string): GameState | null {
@@ -189,23 +257,149 @@ export function parseSaveJson(raw: string): GameState | null {
       return null;
     }
 
-    // Merge with fresh defaults to ensure forward compatibility with newly added skills/fields
+    // Merge with fresh defaults to ensure forward compatibility with v1 -> v2 & future Mod versions
     const fallback = createInitialGameState(data.playerName);
+    const hasLegacyLoreProgress = Boolean(
+      (Array.isArray(data.lore?.discoveredClues) && data.lore.discoveredClues.length > 0) ||
+        (Array.isArray(data.lore?.unlockedEras) && data.lore.unlockedEras.length > 1) ||
+        (Array.isArray(data.lore?.claimedInheritances) && data.lore.claimedInheritances.length > 0)
+    );
+    const mergedEnabledMods = {
+      ...createDefaultEnabledMods(),
+      ...(hasLegacyLoreProgress && !data.settings?.enabledMods ? { perfect_zhetian: true } : {}),
+      ...(data.settings?.enabledMods ?? {}),
+    };
+
     const merged: GameState = {
       ...fallback,
       ...data,
+      saveId: typeof data.saveId === 'string' && data.saveId ? data.saveId : fallback.saveId,
+      version: CURRENT_SAVE_VERSION,
       baseAttributes: { ...fallback.baseAttributes, ...data.baseAttributes },
       spiritRoot: { ...fallback.spiritRoot, ...data.spiritRoot },
       skills: { ...fallback.skills, ...data.skills },
-      settings: { ...fallback.settings, ...data.settings },
+      settings: {
+        ...fallback.settings,
+        ...data.settings,
+        gameSpeed: ([1, 2, 5, 10].includes(data.settings?.gameSpeed)
+          ? data.settings.gameSpeed
+          : 1) as 1 | 2 | 5 | 10,
+        enabledMods: mergedEnabledMods,
+      },
       statsTracker: { ...fallback.statsTracker, ...data.statsTracker },
       combat: { ...fallback.combat, ...data.combat },
       codex: { ...fallback.codex, ...data.codex },
       sect: { ...fallback.sect, ...data.sect },
       pets: { ...fallback.pets, ...data.pets },
+      lore: {
+        ...fallback.lore,
+        ...(data.lore ?? {}),
+        unlockedEras:
+          Array.isArray(data.lore?.unlockedEras) && data.lore.unlockedEras.length > 0
+            ? data.lore.unlockedEras
+            : fallback.lore.unlockedEras,
+        discoveredClues: Array.isArray(data.lore?.discoveredClues) ? data.lore.discoveredClues : [],
+        plotFlags: Array.isArray(data.lore?.plotFlags) ? data.lore.plotFlags : [],
+        characterStages: {
+          ...fallback.lore.characterStages,
+          ...(data.lore?.characterStages ?? {}),
+        },
+        completedProjections: Array.isArray(data.lore?.completedProjections)
+          ? data.lore.completedProjections
+          : [],
+        claimedInheritances: Array.isArray(data.lore?.claimedInheritances)
+          ? data.lore.claimedInheritances
+          : [],
+        triggeredPressureEvents: Array.isArray(data.lore?.triggeredPressureEvents)
+          ? data.lore.triggeredPressureEvents
+          : [],
+      },
+      exploration: {
+        ...fallback.exploration,
+        ...(data.exploration ?? {}),
+        discoveredMaps: Array.isArray(data.exploration?.discoveredMaps)
+          ? data.exploration.discoveredMaps
+          : fallback.exploration.discoveredMaps,
+        completedNodes: Array.isArray(data.exploration?.completedNodes)
+          ? data.exploration.completedNodes
+          : [],
+        puzzles: { ...(data.exploration?.puzzles ?? {}) },
+        collectedClueNotes: Array.isArray(data.exploration?.collectedClueNotes)
+          ? data.exploration.collectedClueNotes
+          : [],
+        secretRealmProgress: { ...(data.exploration?.secretRealmProgress ?? {}) },
+        secretRealmEncounters: { ...(data.exploration?.secretRealmEncounters ?? {}) },
+        activeTimers: { ...(data.exploration?.activeTimers ?? {}) },
+        activeRepeatableRuns: { ...(data.exploration?.activeRepeatableRuns ?? {}) },
+        repeatableCooldowns: { ...(data.exploration?.repeatableCooldowns ?? {}) },
+        npcDialogueTokens: Array.isArray(data.exploration?.npcDialogueTokens)
+          ? data.exploration.npcDialogueTokens
+          : [],
+        kunpengAgilityTrial: data.exploration?.kunpengAgilityTrial
+          ? { ...data.exploration.kunpengAgilityTrial }
+          : undefined,
+      },
+      tenFiends: cloneTenFiendsState(data.tenFiends),
+      combatBuild: data.combatBuild
+        ? {
+            ...fallback.combatBuild,
+            ...data.combatBuild,
+            strategy: {
+              ...fallback.combatBuild.strategy,
+              ...(data.combatBuild.strategy ?? {}),
+              skillOrder: Array.isArray(data.combatBuild.strategy?.skillOrder)
+                ? data.combatBuild.strategy.skillOrder
+                : fallback.combatBuild.strategy.skillOrder,
+            },
+            presets:
+              Array.isArray(data.combatBuild.presets) && data.combatBuild.presets.length > 0
+                ? data.combatBuild.presets
+                : fallback.combatBuild.presets,
+            activeBuffs: Array.isArray(data.combatBuild.activeBuffs)
+              ? data.combatBuild.activeBuffs
+              : [],
+            unlockedTitles: Array.isArray(data.combatBuild.unlockedTitles)
+              ? data.combatBuild.unlockedTitles
+              : [],
+            activeTitle: data.combatBuild.activeTitle ?? null,
+          }
+        : createInitialCombatBuildState(),
+      pityCounters: { ...(data.pityCounters ?? {}) },
+      modConfig: {
+        installedMods: {
+          perfect_zhetian: {
+            enabled: Boolean(mergedEnabledMods.perfect_zhetian),
+            version: MOD_PACKS.perfect_zhetian.version,
+            lastToggledAt:
+              data.modConfig?.installedMods?.perfect_zhetian?.lastToggledAt ?? Date.now(),
+          },
+        },
+      },
+      modSaves: { ...(data.modSaves ?? {}) },
+      redeemedCdks: Array.isArray(data.redeemedCdks) ? data.redeemedCdks : [],
+      devModeUnlocked: Boolean(data.devModeUnlocked),
+      offlineMeta: {
+        ...fallback.offlineMeta,
+        ...(data.offlineMeta ?? {}),
+      },
+      autoSaveMeta: {
+        ...fallback.autoSaveMeta,
+        ...(data.autoSaveMeta ?? {}),
+      },
     };
+
+    sanitizePlayerAttributes(merged);
+    ensureCombatBuildState(merged);
+
+    if (isModEnabled(merged, 'perfect_zhetian')) {
+      syncAllWorldLore(merged);
+      syncTenFiendsProgress(merged);
+    } else {
+      syncUnlockedMaps(merged);
+    }
     return merged;
   } catch {
     return null;
   }
 }
+

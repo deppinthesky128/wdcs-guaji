@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { COMBAT_STYLES } from '../game/data/combatStylesData';
 import {
   EXTRA_RING_SLOTS,
   INITIAL_15_SLOTS,
@@ -7,18 +8,35 @@ import {
   SLOT_LABELS,
 } from '../game/data/items';
 import { getRealmByIndex } from '../game/data/realms';
+import {
+  countMatchingUnlockedEquipment,
+  evaluateEquipmentMarginalScore,
+  getDismantleYield,
+} from '../game/systems/inventorySystem';
+import { getDisplayItem, isItemVisibleInCurrentMode } from '../game/systems/modSystem';
 import { getUnlockedRingCount } from '../game/systems/statsSystem';
-import { EquipmentSlot, GameState, InventoryItem, ItemCategory } from '../game/types';
+import {
+  EquipmentSlot,
+  GameState,
+  InventoryItem,
+  ItemCategory,
+  ItemRarity,
+} from '../game/types';
+
+export type BatchEquipmentRarityScope = 'all' | 'common' | 'uncommon' | 'fine' | 'rare';
 
 interface EquipmentInventoryViewProps {
   mode: 'equipment' | 'inventory';
   state: GameState;
   onEquip: (uid: string) => void;
   onUnequip: (slot: EquipmentSlot) => void;
+  onAutoEquipBest: () => void;
   onUseItem: (uid: string) => void;
   onSellItem: (uid: string, qty: number) => void;
+  onDismantleItem: (uid: string) => void;
   onToggleLock: (uid: string) => void;
-  onBatchSellCommon: () => void;
+  onBatchSellEquipment: (maxRarity: ItemRarity | 'all') => void;
+  onBatchDismantleEquipment: (maxRarity: ItemRarity | 'all') => void;
 }
 
 const CATEGORY_FILTERS: { id: 'all' | ItemCategory; label: string }[] = [
@@ -39,14 +57,18 @@ export const EquipmentInventoryView: React.FC<EquipmentInventoryViewProps> = ({
   state,
   onEquip,
   onUnequip,
+  onAutoEquipBest,
   onUseItem,
   onSellItem,
+  onDismantleItem,
   onToggleLock,
-  onBatchSellCommon,
+  onBatchSellEquipment,
+  onBatchDismantleEquipment,
 }) => {
   const [search, setSearch] = useState('');
   const [catFilter, setCatFilter] = useState<'all' | ItemCategory>('all');
   const [sortBy, setSortBy] = useState<'rarity' | 'price' | 'qty'>('rarity');
+  const [batchScope, setBatchScope] = useState<BatchEquipmentRarityScope>('all');
   const [selectedUid, setSelectedUid] = useState<string | null>(null);
 
   const unlockedRings = getUnlockedRingCount(state.realmIndex);
@@ -68,7 +90,8 @@ export const EquipmentInventoryView: React.FC<EquipmentInventoryViewProps> = ({
     const q = search.trim().toLowerCase();
     return [...state.inventory]
       .filter((entry) => {
-        const def = ITEMS[entry.itemId];
+        if (!isItemVisibleInCurrentMode(state, entry.itemId)) return false;
+        const def = getDisplayItem(state, entry.itemId);
         if (!def) return false;
         if (mode === 'equipment' && def.category !== 'equipment') return false;
         if (mode === 'inventory' && catFilter !== 'all' && def.category !== catFilter) return false;
@@ -93,20 +116,43 @@ export const EquipmentInventoryView: React.FC<EquipmentInventoryViewProps> = ({
   const selectedItem: InventoryItem | undefined =
     state.inventory.find((i) => i.uid === selectedUid) ?? filteredItems[0];
 
+  const matchingBatchCount = useMemo(
+    () => countMatchingUnlockedEquipment(state, batchScope),
+    [state, batchScope]
+  );
+
   if (mode === 'equipment') {
-    const bagEquipments = state.inventory.filter((i) => ITEMS[i.itemId]?.category === 'equipment');
+    const bagEquipments = state.inventory.filter(
+      (i) =>
+        isItemVisibleInCurrentMode(state, i.itemId) && ITEMS[i.itemId]?.category === 'equipment'
+    );
+    const eligibleBagEquipCount = bagEquipments.filter(
+      (i) => (ITEMS[i.itemId]?.reqRealmIndex ?? 0) <= state.realmIndex
+    ).length;
 
     return (
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <h1 className="font-serif-title text-2xl font-bold text-[#F5EFE3]">角色装备（15 部位 + 灵戒扩展）</h1>
+            <h1 className="font-serif-title text-2xl font-bold text-[#F5EFE3]">
+              角色装备（15 部位 + 灵戒扩展）
+            </h1>
             <p className="text-xs text-[#A8A090] mt-1">
               初始开放 15 处装备部位；随境界突破逐步开启至多 6 枚戒孔，词条与五行属性均可叠加。
             </p>
           </div>
-          <div className="text-xs text-[#E2C896] font-num">
-            已开启戒孔：{unlockedRings} / 6
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <span className="text-xs text-[#A8A090] font-num">
+              已开启戒孔：<strong className="text-[#E2C896]">{unlockedRings} / 6</strong>
+            </span>
+            <button
+              type="button"
+              disabled={eligibleBagEquipCount === 0}
+              onClick={onAutoEquipBest}
+              className="px-4 py-2 text-xs font-semibold bg-[#C9A96E] hover:bg-[#D8BC87] disabled:bg-[#242934] disabled:text-[#6E685D] text-[#111317] rounded-xs transition-colors cursor-pointer whitespace-nowrap"
+            >
+              按【{COMBAT_STYLES[state.combatBuild?.activeStyleId ?? 'sword'].name}】一键配装
+            </button>
           </div>
         </div>
 
@@ -117,7 +163,7 @@ export const EquipmentInventoryView: React.FC<EquipmentInventoryViewProps> = ({
             const ringIdx = slot.startsWith('ring') ? Number(slot.replace('ring', '')) : 0;
             const lockedSlot = isExtraRing && ringIdx > unlockedRings;
             const equipped = state.equipment[slot];
-            const def = equipped ? ITEMS[equipped.itemId] : undefined;
+            const def = equipped ? getDisplayItem(state, equipped.itemId) : undefined;
             const rMeta = equipped ? RARITY_META[equipped.rarity] : undefined;
 
             return (
@@ -147,8 +193,15 @@ export const EquipmentInventoryView: React.FC<EquipmentInventoryViewProps> = ({
                 {equipped && def ? (
                   <>
                     <div>
-                      <div className="text-sm font-bold" style={{ color: rMeta?.color }}>
-                        {def.name}
+                      <div className="flex flex-wrap items-baseline gap-1.5">
+                        <span className="text-sm font-bold" style={{ color: rMeta?.color }}>
+                          {def.name}
+                        </span>
+                        {def.styleAffinity && COMBAT_STYLES[def.styleAffinity] && (
+                          <span className="text-[10px] text-[#E2C896] border border-[#C9A96E]/35 px-1 py-0.2 rounded-xs">
+                            {COMBAT_STYLES[def.styleAffinity].name}特化
+                          </span>
+                        )}
                       </div>
                       <div className="text-[11px] text-[#BDB5A5] font-num mt-1">
                         {formatBaseStatsSummary(def, equipped.rarity)}
@@ -183,15 +236,15 @@ export const EquipmentInventoryView: React.FC<EquipmentInventoryViewProps> = ({
 
         {/* Equipable Items in Bag */}
         <section className="p-5 bg-[#151921] border border-[#E8E2D5]/8 rounded-xs space-y-3">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-serif-title text-base font-bold text-[#F5EFE3]">
               行囊待穿戴装备（{bagEquipments.length}）
             </h2>
             {bagEquipments.length > 0 && (
               <button
                 type="button"
-                onClick={onBatchSellCommon}
-                className="text-xs text-[#A8A090] hover:text-[#E2C896] cursor-pointer"
+                onClick={() => onBatchSellEquipment('common')}
+                className="text-xs text-[#A8A090] hover:text-[#E2C896] cursor-pointer whitespace-nowrap"
               >
                 一键出售未锁定普通装备
               </button>
@@ -205,23 +258,32 @@ export const EquipmentInventoryView: React.FC<EquipmentInventoryViewProps> = ({
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {bagEquipments.map((item) => {
-                const def = ITEMS[item.itemId];
+                const def = getDisplayItem(state, item.itemId);
                 if (!def) return null;
                 const rMeta = RARITY_META[item.rarity];
                 const realmReq = def.reqRealmIndex ?? 0;
                 const canEquip = state.realmIndex >= realmReq;
+                const benefitScore = Math.round(evaluateEquipmentMarginalScore(state, item));
                 return (
                   <div
                     key={item.uid}
                     className="p-3.5 bg-[#1A1F29] border border-[#E8E2D5]/8 rounded-xs flex items-start justify-between gap-3"
                   >
                     <div className="min-w-0 space-y-1">
-                      <div className="flex items-baseline gap-2">
+                      <div className="flex flex-wrap items-baseline gap-2">
                         <span className="text-sm font-bold" style={{ color: rMeta.color }}>
                           {def.name}
                         </span>
+                        {def.styleAffinity && COMBAT_STYLES[def.styleAffinity] && (
+                          <span className="text-[10px] text-[#E2C896] border border-[#C9A96E]/35 px-1 rounded-xs">
+                            {COMBAT_STYLES[def.styleAffinity].name}特化
+                          </span>
+                        )}
                         <span className="text-[11px] text-[#8E8677]">
                           {def.slot ? SLOT_LABELS[def.slot] : ''} · {rMeta.name}
+                        </span>
+                        <span className="font-num text-[11px] text-[#E2C896]">
+                          流派收益 +{benefitScore}
                         </span>
                       </div>
                       <div className="text-[11px] text-[#BDB5A5] font-num">
@@ -269,20 +331,57 @@ export const EquipmentInventoryView: React.FC<EquipmentInventoryViewProps> = ({
   // INVENTORY WAREHOUSE MODE
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-        <div>
-          <h1 className="font-serif-title text-2xl font-bold text-[#F5EFE3]">行囊与储物仓库</h1>
-          <p className="text-xs text-[#A8A090] mt-1">
-            支持分类筛选、关键词检索、排序、锁定防误售、使用丹药秘籍及批量处理。
-          </p>
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h1 className="font-serif-title text-2xl font-bold text-[#F5EFE3]">行囊与储物仓库</h1>
+            <p className="text-xs text-[#A8A090] mt-1">
+              支持分类筛选、关键词检索、锁定防误操作、一键分解回收锻造材料与一键出售装备。
+            </p>
+          </div>
         </div>
-        <button
-          type="button"
-          onClick={onBatchSellCommon}
-          className="px-3.5 py-2 text-xs border border-[#C9A96E]/35 text-[#E2C896] hover:bg-[#C9A96E]/10 rounded-xs cursor-pointer whitespace-nowrap"
-        >
-          批量出售未锁定普通装备
-        </button>
+
+        {/* Batch Equipment Actions Bar */}
+        <div className="p-3 bg-[#151921] border border-[#C9A96E]/20 rounded-xs flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex items-center gap-2 text-xs">
+            <label htmlFor="batch-equip-scope" className="text-[#A8A090] whitespace-nowrap">
+              批量装备范围
+            </label>
+            <select
+              id="batch-equip-scope"
+              value={batchScope}
+              onChange={(e) => setBatchScope(e.target.value as BatchEquipmentRarityScope)}
+              aria-label="批量装备品质范围"
+              className="px-2.5 py-1.5 bg-[#101319] border border-[#E8E2D5]/15 text-xs text-[#F5EFE3] rounded-xs"
+            >
+              <option value="all">全部未锁定装备</option>
+              <option value="common">仅普通装备</option>
+              <option value="uncommon">优秀及以下</option>
+              <option value="fine">精良及以下</option>
+              <option value="rare">稀有及以下</option>
+            </select>
+            <span className="text-[11px] text-[#787266] hidden sm:inline">（已锁定装备受保护）</span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              disabled={matchingBatchCount === 0}
+              onClick={() => onBatchDismantleEquipment(batchScope)}
+              className="px-3.5 py-1.5 text-xs font-medium border border-[#4C9A7A]/50 bg-[#4C9A7A]/12 text-[#7EC8A7] hover:bg-[#4C9A7A]/22 disabled:opacity-40 disabled:cursor-not-allowed rounded-xs transition-colors cursor-pointer whitespace-nowrap font-num"
+            >
+              一键分解装备（{matchingBatchCount}）
+            </button>
+            <button
+              type="button"
+              disabled={matchingBatchCount === 0}
+              onClick={() => onBatchSellEquipment(batchScope)}
+              className="px-3.5 py-1.5 text-xs font-medium border border-[#C9A96E]/45 bg-[#C9A96E]/10 text-[#E2C896] hover:bg-[#C9A96E]/20 disabled:opacity-40 disabled:cursor-not-allowed rounded-xs transition-colors cursor-pointer whitespace-nowrap font-num"
+            >
+              一键出售装备（{matchingBatchCount}）
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* Filter & Search Toolbar */}
@@ -333,7 +432,7 @@ export const EquipmentInventoryView: React.FC<EquipmentInventoryViewProps> = ({
             <div className="p-8 text-center text-xs text-[#706A5F]">当前筛选下暂无物品。</div>
           ) : (
             filteredItems.map((entry) => {
-              const def = ITEMS[entry.itemId];
+              const def = getDisplayItem(state, entry.itemId);
               if (!def) return null;
               const rMeta = RARITY_META[entry.rarity];
               const isSelected = selectedItem?.uid === entry.uid;
@@ -372,9 +471,9 @@ export const EquipmentInventoryView: React.FC<EquipmentInventoryViewProps> = ({
 
         {/* Item Detail Inspector */}
         <div className="p-4 bg-[#151921] border border-[#C9A96E]/20 rounded-xs space-y-4 sticky top-4">
-          {selectedItem && ITEMS[selectedItem.itemId] ? (
+          {selectedItem && getDisplayItem(state, selectedItem.itemId) ? (
             (() => {
-              const def = ITEMS[selectedItem.itemId];
+              const def = getDisplayItem(state, selectedItem.itemId)!;
               const rMeta = RARITY_META[selectedItem.rarity];
               const unitVal = Math.max(1, Math.round(def.sellPrice * rMeta.statMult));
               return (
@@ -407,6 +506,17 @@ export const EquipmentInventoryView: React.FC<EquipmentInventoryViewProps> = ({
                     <div className="font-num">
                       持有数量：{selectedItem.quantity} · 单价：{unitVal} 铜钱
                     </div>
+                    {def.category === 'equipment' && (() => {
+                      const y = getDismantleYield(selectedItem);
+                      const matSummary = y.materials
+                        .map((m) => `${getDisplayItem(state, m.itemId)?.name ?? m.itemId} ×${m.quantity}`)
+                        .join('、');
+                      return (
+                        <div className="text-[#7EC8A7] font-num">
+                          分解产出：{matSummary} · {state.stage === 'immortal' ? '炼器' : '锻造'}经验 +{y.xp}
+                        </div>
+                      );
+                    })()}
                   </div>
 
                   <div className="space-y-2 pt-1">
@@ -427,6 +537,17 @@ export const EquipmentInventoryView: React.FC<EquipmentInventoryViewProps> = ({
                         className="w-full py-2 text-xs font-semibold bg-[#4C9A7A] hover:bg-[#5DAE8C] text-[#0D1114] rounded-xs cursor-pointer"
                       >
                         {def.category === 'manual' ? '研读秘籍' : '立即使用'}
+                      </button>
+                    )}
+
+                    {def.category === 'equipment' && (
+                      <button
+                        type="button"
+                        disabled={selectedItem.locked}
+                        onClick={() => onDismantleItem(selectedItem.uid)}
+                        className="w-full py-1.5 text-xs border border-[#4C9A7A]/45 text-[#7EC8A7] hover:bg-[#4C9A7A]/15 disabled:opacity-35 rounded-xs cursor-pointer"
+                      >
+                        分解此装备
                       </button>
                     )}
 
@@ -489,5 +610,15 @@ function formatBaseStatsSummary(
   if (bs.agility) parts.push(`敏 +${Math.round(bs.agility * m)}`);
   if (bs.boneRoot) parts.push(`根 +${Math.round(bs.boneRoot * m)}`);
   if (bs.comprehension) parts.push(`悟 +${Math.round(bs.comprehension * m)}`);
+  if (bs.comboRate) parts.push(`连击 +${(bs.comboRate * 100).toFixed(0)}%`);
+  if (bs.swordQiDmg) parts.push(`剑气 +${Math.round(bs.swordQiDmg * m)}`);
+  if (bs.armorPen) parts.push(`破甲 +${(bs.armorPen * 100).toFixed(0)}%`);
+  if (bs.executeDmg) parts.push(`斩杀 +${(bs.executeDmg * 100).toFixed(0)}%`);
+  if (bs.dmgReduction) parts.push(`减伤 +${(bs.dmgReduction * 100).toFixed(0)}%`);
+  if (bs.counterDmg) parts.push(`反击 +${Math.round(bs.counterDmg * m)}`);
+  if (bs.moveSpeed) parts.push(`移速 +${(bs.moveSpeed * 100).toFixed(0)}%`);
+  if (bs.elementPen) parts.push(`法穿 +${(bs.elementPen * 100).toFixed(0)}%`);
+  if (bs.spellCrit) parts.push(`法暴 +${(bs.spellCrit * 100).toFixed(0)}%`);
+  if (bs.qiRegen) parts.push(`回蓝 +${bs.qiRegen}/s`);
   return parts.join(' · ');
 }

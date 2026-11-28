@@ -1,7 +1,12 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ITEMS } from '../game/data/items';
 import { CRAFTING_RECIPES, GATHERING_ACTIONS, SKILL_LIST, SKILLS } from '../game/data/skills';
 import { getItemCount } from '../game/systems/inventorySystem';
+import {
+  getDisplayItem,
+  getVisibleGatheringActions,
+  getVisibleRecipes,
+} from '../game/systems/modSystem';
 import {
   getMasteryBonuses,
   xpForMasteryLevel,
@@ -12,20 +17,30 @@ import { GameState, SkillId } from '../game/types';
 interface SkillsCraftingViewProps {
   mode: 'skills' | 'crafting';
   state: GameState;
+  preferredSkillId?: SkillId | null;
   onStartGather: (actionId: string) => void;
   onStartCraft: (recipeId: string) => void;
   onStopActivity: () => void;
+  onGoToItemSource?: (itemId: string) => void;
 }
 
 export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
   mode,
   state,
+  preferredSkillId,
   onStartGather,
   onStartCraft,
   onStopActivity,
+  onGoToItemSource,
 }) => {
   const gatherSkillIds: SkillId[] = ['mining', 'woodcutting', 'herbalism', 'hunting', 'fishing'];
-  const craftSkillIds: SkillId[] = ['forging', 'alchemy', 'cooking'];
+  const craftSkillIds: SkillId[] = [
+    'forging',
+    'alchemy',
+    'cooking',
+    'pillRefining',
+    'artifactForging',
+  ];
   const combatSkillIds: SkillId[] = [
     'swordsmanship',
     'bladecraft',
@@ -35,15 +50,30 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
     'defense',
   ];
 
-  const [selectedGatherSkill, setSelectedGatherSkill] = useState<SkillId>('mining');
-  const [selectedCraftSkill, setSelectedCraftSkill] = useState<SkillId>('forging');
+  const [selectedGatherSkill, setSelectedGatherSkill] = useState<SkillId>(() =>
+    preferredSkillId && gatherSkillIds.includes(preferredSkillId) ? preferredSkillId : 'mining'
+  );
+  const [selectedCraftSkill, setSelectedCraftSkill] = useState<SkillId>(() =>
+    preferredSkillId && craftSkillIds.includes(preferredSkillId) ? preferredSkillId : 'forging'
+  );
+
+  useEffect(() => {
+    if (!preferredSkillId) return;
+    if (gatherSkillIds.includes(preferredSkillId)) {
+      setSelectedGatherSkill(preferredSkillId);
+    } else if (craftSkillIds.includes(preferredSkillId)) {
+      setSelectedCraftSkill(preferredSkillId);
+    }
+  }, [preferredSkillId]);
 
   if (mode === 'skills') {
     const activeSkillDef = SKILLS[selectedGatherSkill];
     const activeSkillProg = state.skills[selectedGatherSkill];
     const reqXp = xpForSkillLevel(activeSkillProg.level);
     const xpPct = Math.min(100, (activeSkillProg.xp / Math.max(1, reqXp)) * 100);
-    const actions = GATHERING_ACTIONS.filter((a) => a.skillId === selectedGatherSkill);
+    const actions = getVisibleGatheringActions(state).filter(
+      (a) => a.skillId === selectedGatherSkill
+    );
 
     return (
       <div className="space-y-6">
@@ -110,7 +140,7 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
                 state.activity.type === 'gathering' && state.activity.actionId === act.id
                   ? Math.min(100, (state.activity.progressSec / effDur) * 100)
                   : 0;
-              const outItem = ITEMS[act.outputItemId];
+              const outItem = getDisplayItem(state, act.outputItemId) ?? ITEMS[act.outputItemId];
               const owned = getItemCount(state, act.outputItemId);
 
               return (
@@ -212,26 +242,30 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
     );
   }
 
-  // CRAFTING MODE (Forging / Alchemy / Cooking)
+  // CRAFTING MODE (Forging / Alchemy / Cooking / Immortal Pill Refining & Artifact Forging)
   const craftSkillDef = SKILLS[selectedCraftSkill];
-  const craftSkillProg = state.skills[selectedCraftSkill];
+  const craftSkillProg = state.skills[selectedCraftSkill] ?? { level: 1, xp: 0 };
   const craftReqXp = xpForSkillLevel(craftSkillProg.level);
-  const recipes = CRAFTING_RECIPES.filter((r) => r.skillId === selectedCraftSkill);
+  const stageLocked = craftSkillDef.stage === 'immortal' && state.stage !== 'immortal';
+  const recipes = getVisibleRecipes(state).filter((r) => r.skillId === selectedCraftSkill);
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-serif-title text-2xl font-bold text-[#F5EFE3]">百工坊：锻造、炼药与烹饪</h1>
+        <h1 className="font-serif-title text-2xl font-bold text-[#F5EFE3]">
+          百工坊：锻造、炼药与仙道炼制
+        </h1>
         <p className="text-xs text-[#A8A090] mt-1">
-          消耗采集与打怪所得材料打造神兵防具、炼制破境灵丹与回血佳肴。高精通可触发省料与品质跃升。
+          消耗采集与打怪所得材料打造神兵防具、炼制破境灵丹与回血佳肴。点击红色缺少材料可直达获取途径。
         </p>
       </div>
 
       <div className="flex flex-wrap gap-2">
         {craftSkillIds.map((sid) => {
           const sk = SKILLS[sid];
-          const prog = state.skills[sid];
+          const prog = state.skills[sid] ?? { level: 1, xp: 0 };
           const active = selectedCraftSkill === sid;
+          const lockedImmortal = sk.stage === 'immortal' && state.stage !== 'immortal';
           return (
             <button
               key={sid}
@@ -240,17 +274,24 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
               className={`px-4 py-2 text-xs rounded-xs border transition-colors cursor-pointer whitespace-nowrap ${
                 active
                   ? 'bg-[#C9A96E] text-[#111317] border-[#C9A96E] font-semibold'
-                  : 'bg-[#151921] text-[#D6CEBE] border-[#E8E2D5]/10 hover:border-[#C9A96E]/50'
+                  : lockedImmortal
+                    ? 'bg-[#131720] text-[#8E8677] border-[#E8E2D5]/8 hover:border-[#C9A96E]/40'
+                    : 'bg-[#151921] text-[#D6CEBE] border-[#E8E2D5]/10 hover:border-[#C9A96E]/50'
               }`}
             >
-              {sk.name} <span className="font-num ml-1">Lv.{prog.level}</span>
+              {sk.name}
+              {lockedImmortal ? (
+                <span className="ml-1 text-[10px] opacity-80">· 仙道</span>
+              ) : (
+                <span className="font-num ml-1">Lv.{prog.level}</span>
+              )}
             </button>
           );
         })}
       </div>
 
       <section className="p-5 bg-[#151921] border border-[#C9A96E]/20 rounded-xs space-y-4">
-        <div className="flex items-baseline justify-between">
+        <div className="flex items-baseline justify-between gap-2 flex-wrap">
           <div>
             <h2 className="font-serif-title text-lg font-bold text-[#E2C896]">
               {craftSkillDef.name} · Lv.{craftSkillProg.level}
@@ -261,6 +302,12 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
             XP {craftSkillProg.xp} / {craftReqXp}
           </span>
         </div>
+
+        {stageLocked && (
+          <div className="px-3.5 py-2.5 bg-[#1A1D26] border border-[#C9A96E]/25 rounded-xs text-xs text-[#E2C896]">
+            此工坊属于修仙阶段技艺，需突破至【炼气期·一层】破武入道后方可开炉炼制（下方可提前查阅配方与所需灵材）。
+          </div>
+        )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {recipes.map((rec) => {
@@ -302,12 +349,27 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
                     {rec.ingredients.map((ing) => {
                       const have = getItemCount(state, ing.itemId);
                       const ok = have >= ing.count;
+                      const ingItem = getDisplayItem(state, ing.itemId) ?? ITEMS[ing.itemId];
+                      if (!ok && onGoToItemSource) {
+                        return (
+                          <button
+                            key={ing.itemId}
+                            type="button"
+                            onClick={() => onGoToItemSource(ing.itemId)}
+                            title={`点击前往获取 · ${ingItem?.sourceHint ?? ''}`}
+                            className="font-num text-[#E07A68] hover:text-[#F2A090] underline decoration-[#E07A68]/50 underline-offset-2 cursor-pointer"
+                          >
+                            {ingItem?.name ?? ing.itemId} {have}/{ing.count}
+                          </button>
+                        );
+                      }
                       return (
                         <span
                           key={ing.itemId}
+                          title={ingItem?.sourceHint}
                           className={`font-num ${ok ? 'text-[#67B996]' : 'text-[#E07A68]'}`}
                         >
-                          {ITEMS[ing.itemId]?.name ?? ing.itemId} {have}/{ing.count}
+                          {ingItem?.name ?? ing.itemId} {have}/{ing.count}
                         </span>
                       );
                     })}
@@ -315,7 +377,7 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
 
                   <div className="text-[11px] text-[#A8A090] font-num">
                     精通 Lv.{mastery.level} · 省料 {Math.round(mBonus.preserveResourceChance * 100)}%
-                    {rec.skillId === 'forging' &&
+                    {(rec.skillId === 'forging' || rec.skillId === 'artifactForging') &&
                       ` · 品质跃升 ${Math.round(mBonus.rarityUpgradeChance * 100)}%`}
                   </div>
                 </div>
@@ -340,15 +402,17 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
                   ) : (
                     <button
                       type="button"
-                      disabled={!levelOk || !matsOk}
+                      disabled={stageLocked || !levelOk || !matsOk}
                       onClick={() => onStartCraft(rec.id)}
                       className="w-full py-2 text-xs font-semibold bg-[#C9A96E] hover:bg-[#D8BC87] disabled:bg-[#242934] disabled:text-[#6E685D] text-[#111317] rounded-xs transition-colors cursor-pointer"
                     >
-                      {!levelOk
-                        ? `需 ${craftSkillDef.name} Lv.${rec.reqLevel}`
-                        : !matsOk
-                          ? '材料不足'
-                          : '开始连续制作'}
+                      {stageLocked
+                        ? '破武入道后解锁'
+                        : !levelOk
+                          ? `需 ${craftSkillDef.name} Lv.${rec.reqLevel}`
+                          : !matsOk
+                            ? '材料不足'
+                            : '开始连续制作'}
                     </button>
                   )}
                 </div>

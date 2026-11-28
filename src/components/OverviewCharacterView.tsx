@@ -1,7 +1,12 @@
 import React from 'react';
-import { MAPS } from '../game/data/maps';
-import { ELEMENT_LABELS, ELEMENTS, getRealmByIndex } from '../game/data/realms';
+import { ELEMENT_LABELS, ELEMENTS } from '../game/data/realms';
 import { QUESTS } from '../game/data/techniques';
+import { formatCompactCn } from '../game/format';
+import { getDisplayMap, getDisplayRealm } from '../game/systems/modSystem';
+import {
+  getAttributeAllocateIncrements,
+  MAX_SINGLE_BASE_ATTRIBUTE,
+} from '../game/systems/realmSystem';
 import { xpForPlayerLevel } from '../game/systems/skillSystem';
 import { BaseAttributes, DerivedStats, GameState } from '../game/types';
 
@@ -12,6 +17,7 @@ interface OverviewCharacterViewProps {
   onNavigate: (tab: string) => void;
   onStartCultivate: () => void;
   onClaimQuest: (questId: string) => void;
+  onGoToQuest: (questId: string) => void;
 }
 
 const ATTR_META: {
@@ -59,11 +65,12 @@ export const OverviewCharacterView: React.FC<OverviewCharacterViewProps> = ({
   onNavigate,
   onStartCultivate,
   onClaimQuest,
+  onGoToQuest,
 }) => {
-  const realm = getRealmByIndex(state.realmIndex);
+  const realm = getDisplayRealm(state, state.realmIndex);
   const nextXp = xpForPlayerLevel(state.level);
   const xpPct = Math.min(100, (state.xp / Math.max(1, nextXp)) * 100);
-  const currentMap = MAPS[state.currentMapId];
+  const currentMap = getDisplayMap(state, state.currentMapId);
 
   const activeMainQuests = QUESTS.filter(
     (q) => state.quests[q.id]?.status === 'active' || state.quests[q.id]?.status === 'completed'
@@ -148,7 +155,7 @@ export const OverviewCharacterView: React.FC<OverviewCharacterViewProps> = ({
                   className="p-3 bg-[#1A1F29] border border-[#E8E2D5]/6 rounded-xs flex flex-col justify-between gap-2"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-start justify-between gap-2">
                       <span className="text-sm font-semibold text-[#F5EFE3]">{q.title}</span>
                       {isDone ? (
                         <button
@@ -159,7 +166,17 @@ export const OverviewCharacterView: React.FC<OverviewCharacterViewProps> = ({
                           立即领奖
                         </button>
                       ) : (
-                        <span className="text-xs font-medium text-[#A8A090]">进行中</span>
+                        <div className="flex flex-col items-end gap-1 shrink-0">
+                          <span className="text-[11px] font-medium text-[#E2C896]">追踪进行中</span>
+                          <button
+                            type="button"
+                            onClick={() => onGoToQuest(q.id)}
+                            aria-label={`前往：${q.title}`}
+                            className="px-2.5 py-0.5 bg-[#1D2430] hover:bg-[#C9A96E] text-[#E2C896] hover:text-[#111317] border border-[#C9A96E]/50 text-[11px] font-semibold rounded-xs transition-colors cursor-pointer whitespace-nowrap"
+                          >
+                            前往
+                          </button>
+                        </div>
                       )}
                     </div>
                     <p className="text-xs text-[#A8A090] mt-1">{q.description}</p>
@@ -182,10 +199,13 @@ export const OverviewCharacterView: React.FC<OverviewCharacterViewProps> = ({
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 items-stretch">
         {/* Base Attributes Allocation */}
         <section className="p-5 bg-[#151921] border border-[#E8E2D5]/8 rounded-xs flex flex-col justify-between space-y-4">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <h2 className="font-serif-title text-base font-bold text-[#F5EFE3]">先天基础属性</h2>
-            <span className="text-xs text-[#E2C896]">
-              可用属性点：<strong className="font-num text-sm">{state.unspentAttrPoints}</strong>
+            <span className="text-xs text-[#E2C896] whitespace-nowrap">
+              可用属性点：
+              <strong className="font-num text-sm">
+                {Math.max(0, Math.floor(state.unspentAttrPoints || 0)).toLocaleString()}
+              </strong>
             </span>
           </div>
 
@@ -194,16 +214,26 @@ export const OverviewCharacterView: React.FC<OverviewCharacterViewProps> = ({
               const baseVal = state.baseAttributes[a.key];
               const totalVal = stats.attributes[a.key];
               const extra = totalVal - baseVal;
+              const isCapped = baseVal >= MAX_SINGLE_BASE_ATTRIBUTE;
+              const increments = getAttributeAllocateIncrements(state.unspentAttrPoints);
               return (
-                <div key={a.key} className="py-3 flex items-center justify-between gap-3">
+                <div
+                  key={a.key}
+                  className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
+                >
                   <div className="min-w-0">
-                    <div className="flex items-baseline gap-2">
+                    <div className="flex flex-wrap items-baseline gap-2">
                       <span className="text-sm font-semibold text-[#F5EFE3]">{a.name}</span>
-                      <span className="font-num text-sm text-[#E2C896]">{totalVal}</span>
+                      <span className="font-num text-sm text-[#E2C896]">
+                        {totalVal.toLocaleString()}
+                      </span>
                       {extra > 0 && (
                         <span className="font-num text-xs text-[#67B996]">
-                          (基础 {baseVal} +{extra})
+                          (基础 {baseVal.toLocaleString()} +{extra.toLocaleString()})
                         </span>
+                      )}
+                      {isCapped && (
+                        <span className="text-[11px] font-medium text-[#E07A68]">已达上限</span>
                       )}
                     </div>
                     <div className="text-xs text-[#8E8677] mt-0.5">
@@ -211,26 +241,22 @@ export const OverviewCharacterView: React.FC<OverviewCharacterViewProps> = ({
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <button
-                      type="button"
-                      disabled={state.unspentAttrPoints < 1}
-                      onClick={() => onAllocateAttr(a.key, 1)}
-                      aria-label={`增加1点${a.name}`}
-                      className="px-2.5 py-1.5 text-xs bg-[#1E232D] hover:bg-[#C9A96E] hover:text-[#111317] disabled:opacity-35 disabled:hover:bg-[#1E232D] disabled:hover:text-[#A8A090] text-[#E2C896] border border-[#C9A96E]/30 rounded-xs transition-colors cursor-pointer"
-                    >
-                      +1
-                    </button>
-                    {state.unspentAttrPoints >= 5 && (
-                      <button
-                        type="button"
-                        onClick={() => onAllocateAttr(a.key, 5)}
-                        aria-label={`增加5点${a.name}`}
-                        className="px-2 py-1.5 text-xs bg-[#1E232D] hover:bg-[#C9A96E] hover:text-[#111317] text-[#E2C896] border border-[#C9A96E]/30 rounded-xs transition-colors cursor-pointer"
-                      >
-                        +5
-                      </button>
-                    )}
+                  <div className="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
+                    {increments.map((step) => {
+                      const canSpend = !isCapped && state.unspentAttrPoints >= step;
+                      return (
+                        <button
+                          key={step}
+                          type="button"
+                          disabled={!canSpend}
+                          onClick={() => onAllocateAttr(a.key, step)}
+                          aria-label={`增加${step}点${a.name}`}
+                          className="px-2.5 py-1.5 text-xs font-num bg-[#1E232D] hover:bg-[#C9A96E] hover:text-[#111317] disabled:opacity-35 disabled:hover:bg-[#1E232D] disabled:hover:text-[#A8A090] text-[#E2C896] border border-[#C9A96E]/30 rounded-xs transition-colors cursor-pointer whitespace-nowrap"
+                        >
+                          +{step}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
               );
@@ -242,12 +268,12 @@ export const OverviewCharacterView: React.FC<OverviewCharacterViewProps> = ({
         <section className="p-5 bg-[#151921] border border-[#E8E2D5]/8 rounded-xs space-y-4">
           <h2 className="font-serif-title text-base font-bold text-[#F5EFE3]">战斗与修炼面板</h2>
           <div className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
-            <StatRow label="攻击力 ATK" value={stats.atk.toLocaleString()} accent="text-[#E2C896]" />
-            <StatRow label="防御力 DEF" value={stats.def.toLocaleString()} />
-            <StatRow label="气血上限 HP" value={stats.maxHp.toLocaleString()} accent="text-[#E07A68]" />
+            <StatRow label="攻击力 ATK" value={formatCompactCn(stats.atk)} accent="text-[#E2C896]" />
+            <StatRow label="防御力 DEF" value={formatCompactCn(stats.def)} />
+            <StatRow label="气血上限 HP" value={formatCompactCn(stats.maxHp)} accent="text-[#E07A68]" />
             <StatRow
               label={state.stage === 'immortal' ? '灵力上限' : '内力上限'}
-              value={stats.maxQi.toLocaleString()}
+              value={formatCompactCn(stats.maxQi)}
               accent="text-[#67B996]"
             />
             <StatRow label="暴击率" value={`${(stats.critRate * 100).toFixed(1)}%`} />
@@ -255,11 +281,11 @@ export const OverviewCharacterView: React.FC<OverviewCharacterViewProps> = ({
             <StatRow label="命中率" value={`${(stats.hitRate * 100).toFixed(1)}%`} />
             <StatRow label="闪避率" value={`${(stats.dodgeRate * 100).toFixed(1)}%`} />
             <StatRow label="攻击速度" value={`${stats.attackSpeed.toFixed(2)} 次/秒`} />
-            <StatRow label="基础修炼速率" value={`${stats.cultivationRate.toFixed(1)} /秒`} accent="text-[#67B996]" />
+            <StatRow label="基础修炼速率" value={`${formatCompactCn(stats.cultivationRate)} /秒`} accent="text-[#67B996]" />
             <StatRow label="技能经验倍率" value={`×${stats.skillXpMult.toFixed(2)}`} />
             <StatRow
               label="神识强度"
-              value={state.stage === 'immortal' ? String(stats.spiritSense) : '破武入道解锁'}
+              value={state.stage === 'immortal' ? formatCompactCn(stats.spiritSense) : '破武入道解锁'}
             />
           </div>
 

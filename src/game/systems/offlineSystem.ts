@@ -1,8 +1,10 @@
 import { ITEMS } from '../data/items';
-import { MONSTERS } from '../data/maps';
+import { MAPS, MONSTERS } from '../data/maps';
 import { CRAFTING_RECIPES, GATHERING_ACTIONS, SKILLS } from '../data/skills';
 import { GameState, OfflineReport, SkillId } from '../types';
 import { addItemToInventory, getItemCount, removeItemFromInventory } from './inventorySystem';
+import { tickExplorationTimers } from './explorationSystem';
+import { isModEnabled } from './modSystem';
 import {
   appendLog,
   checkAndGrantAchievements,
@@ -66,7 +68,7 @@ export function calculateAndApplyOfflineProgress(
   } else if (state.activity.type === 'gathering') {
     const currentActionId = state.activity.actionId;
     const action = GATHERING_ACTIONS.find((a) => a.id === currentActionId);
-    if (action) {
+    if (action && (!action.modId || isModEnabled(state, action.modId))) {
       activitySummary = `${SKILLS[action.skillId].name}：${action.name}`;
       const masteryLvl = state.mastery[action.id]?.level ?? 1;
       const mBonus = getMasteryBonuses(masteryLvl);
@@ -105,7 +107,7 @@ export function calculateAndApplyOfflineProgress(
   } else if (state.activity.type === 'crafting') {
     const currentRecipeId = state.activity.recipeId;
     const recipe = CRAFTING_RECIPES.find((r) => r.id === currentRecipeId);
-    if (recipe) {
+    if (recipe && (!recipe.modId || isModEnabled(state, recipe.modId))) {
       activitySummary = `${SKILLS[recipe.skillId].name}：制作${recipe.name}`;
       const masteryLvl = state.mastery[recipe.id]?.level ?? 1;
       const mBonus = getMasteryBonuses(masteryLvl);
@@ -166,19 +168,32 @@ export function calculateAndApplyOfflineProgress(
     }
   } else if (state.activity.type === 'combat') {
     const monster = MONSTERS[state.activity.monsterId];
-    if (monster) {
+    const mapDef = MAPS[state.activity.mapId];
+    if (
+      monster &&
+      (!monster.modId || isModEnabled(state, monster.modId)) &&
+      (!mapDef?.modId || isModEnabled(state, mapDef.modId))
+    ) {
       activitySummary = `自动挂机讨伐：${monster.name}`;
+      const effectiveMonsterDef = Math.max(0, monster.def * (1 - stats.armorPen));
+      const styleOffenseMult =
+        (1 + stats.comboRate * 0.55) *
+        (1 + stats.executeDmg * 0.3) *
+        (1 + stats.waterAdaptBonus);
       const playerDps =
-        Math.max(1, stats.atk - monster.def * 0.65) *
+        (Math.max(1, stats.atk - effectiveMonsterDef * 0.65) + stats.swordQiDmg * 0.4) *
         stats.attackSpeed *
         (1 + stats.critRate * (stats.critDmg - 1)) *
-        Math.max(0.6, stats.hitRate - monster.dodgeRate * 0.5);
+        Math.max(0.6, stats.hitRate - monster.dodgeRate * 0.5) *
+        styleOffenseMult;
       const monsterDps =
         Math.max(1, monster.atk - stats.def * 0.72) *
+        (1 - stats.dmgReduction) *
         monster.attackSpeed *
         Math.max(0.25, 1 - stats.dodgeRate);
 
-      const timeToKill = monster.hp / Math.max(1, playerDps) + 0.8;
+      const effectivePlayerDps = playerDps + stats.counterDmg * monster.attackSpeed * 0.35;
+      const timeToKill = monster.hp / Math.max(1, effectivePlayerDps) + 0.8;
       const dmgPerKill = monsterDps * (timeToKill - 0.8);
 
       // Estimate available healing pool from consumables
@@ -283,6 +298,7 @@ export function calculateAndApplyOfflineProgress(
   }
 
   state.statsTracker.totalPlaySeconds += durationSec;
+  tickExplorationTimers(state, durationSec);
   syncUnlockedMaps(state);
   checkAndGrantPets(state);
   checkAndGrantAchievements(state);
@@ -299,6 +315,11 @@ export function calculateAndApplyOfflineProgress(
   });
 
   const itemsGained = Object.entries(itemTotals).map(([itemId, count]) => ({ itemId, count }));
+  state.offlineMeta = {
+    lastSettledAt: Date.now(),
+    lastDurationSec: durationSec,
+    lastActivitySummary: activitySummary,
+  };
   appendLog(
     state,
     'system',
@@ -318,6 +339,8 @@ export function calculateAndApplyOfflineProgress(
     itemsGained,
     skillChanges,
     retreatedSafely,
+    offlineBoundaryNote:
+      '离线仅结算已解锁区域的战斗、采集、制作、打坐与技能经验；新地图探索、核心谜题、古迹调查、NPC剧情对话与传承试炼均完整保留供在线亲历。',
   };
 }
 

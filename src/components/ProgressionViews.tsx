@@ -2,10 +2,21 @@ import React, { useState } from 'react';
 import { ITEMS, RARITY_META } from '../game/data/items';
 import { MONSTERS } from '../game/data/maps';
 import { getRealmByIndex } from '../game/data/realms';
-import { ACHIEVEMENTS, PETS, QUESTS, SECTS, TECHNIQUES } from '../game/data/techniques';
+import { ACHIEVEMENTS, PETS, QUESTS, SECTS } from '../game/data/techniques';
+import {
+  getDisplayItem,
+  getDisplayMonster,
+  getVisibleItems,
+  getVisibleMonsters,
+  getVisibleQuests,
+  getVisibleTechniques,
+  isModEnabled,
+  isTechniqueActive,
+  MOD_PACK_LIST,
+} from '../game/systems/modSystem';
 import { exportSaveJson } from '../game/systems/saveSystem';
 import { getUnlockedTechniqueSlots } from '../game/systems/statsSystem';
-import { AutoSettings, GameState } from '../game/types';
+import { AutoSettings, GameState, ModPackId } from '../game/types';
 
 interface ProgressionViewsProps {
   tab: 'techniques' | 'quests' | 'sect' | 'codex' | 'settings';
@@ -14,11 +25,14 @@ interface ProgressionViewsProps {
   onUpgradeTechnique: (id: string) => void;
   onAcceptQuest: (id: string) => void;
   onClaimQuest: (id: string) => void;
+  onGoToQuest: (id: string) => void;
   onJoinSect: (sectId: string) => void;
   onDoSectTask: () => void;
   onBuySectItem: (itemId: string) => void;
   onSelectPet: (petId: string | null) => void;
   onUpdateSettings: (patch: Partial<AutoSettings>) => void;
+  onToggleModPack: (modId: ModPackId, enabled: boolean) => void;
+  onRedeemCdk: (code: string) => { ok: boolean; message: string };
   onManualSave: () => void;
   onImportJson: (raw: string) => { ok: boolean; message: string };
   onSimulateOfflineDemo: (seconds: number) => void;
@@ -32,11 +46,14 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
   onUpgradeTechnique,
   onAcceptQuest,
   onClaimQuest,
+  onGoToQuest,
   onJoinSect,
   onDoSectTask,
   onBuySectItem,
   onSelectPet,
   onUpdateSettings,
+  onToggleModPack,
+  onRedeemCdk,
   onManualSave,
   onImportJson,
   onSimulateOfflineDemo,
@@ -45,11 +62,15 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
   const [importText, setImportText] = useState('');
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [cdkInput, setCdkInput] = useState('');
+  const [cdkFeedback, setCdkFeedback] = useState<{ ok: boolean; text: string } | null>(null);
 
   if (tab === 'techniques') {
     const maxSlots = getUnlockedTechniqueSlots(state.realmIndex);
-    const equippedCount = Object.values(state.techniques).filter((t) => t.equipped).length;
-    const allTechs = Object.values(TECHNIQUES);
+    const equippedCount = Object.values(state.techniques).filter(
+      (t) => t.equipped && isTechniqueActive(state, t.id)
+    ).length;
+    const allTechs = getVisibleTechniques(state);
 
     return (
       <div className="space-y-6">
@@ -150,7 +171,7 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
         </div>
 
         <div className="space-y-3">
-          {QUESTS.map((q) => {
+          {getVisibleQuests(state).map((q) => {
             const entry = state.quests[q.id];
             const prereqMet =
               !q.prereqQuestId || state.quests[q.prereqQuestId]?.status === 'claimed';
@@ -201,7 +222,7 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
                       q.rewards.cultivationXp ? `${q.rewards.cultivationXp} 修为` : null,
                       q.rewards.spiritStones ? `${q.rewards.spiritStones} 灵石` : null,
                       ...(q.rewards.items ?? []).map(
-                        (it) => `${ITEMS[it.itemId]?.name ?? it.itemId}×${it.count}`
+                        (it) => `${getDisplayItem(state, it.itemId)?.name ?? it.itemId}×${it.count}`
                       ),
                     ]
                       .filter(Boolean)
@@ -219,7 +240,17 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
                       领取奖励
                     </button>
                   ) : entry?.status === 'active' ? (
-                    <span className="text-xs text-[#E2C896]">追踪进行中</span>
+                    <div className="flex flex-col items-start md:items-end gap-1.5">
+                      <span className="text-xs text-[#E2C896]">追踪进行中</span>
+                      <button
+                        type="button"
+                        onClick={() => onGoToQuest(q.id)}
+                        aria-label={`前往：${q.title}`}
+                        className="px-4 py-1.5 bg-[#1D2430] hover:bg-[#C9A96E] text-[#E2C896] hover:text-[#111317] border border-[#C9A96E]/50 text-xs font-semibold rounded-xs transition-colors cursor-pointer whitespace-nowrap"
+                      >
+                        前往
+                      </button>
+                    </div>
                   ) : entry?.status === 'claimed' ? (
                     <span className="text-xs text-[#67B996]">已领奖</span>
                   ) : prereqMet ? (
@@ -291,7 +322,7 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
               <div className="text-xs font-semibold text-[#E2C896]">宗门藏宝阁</div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {mySect.shopItems.map((si) => {
-                  const def = ITEMS[si.itemId];
+                  const def = getDisplayItem(state, si.itemId);
                   if (!def) return null;
                   const canBuy =
                     currentRankIdx >= si.reqRank && state.sect.contribution >= si.cost;
@@ -384,10 +415,14 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
   }
 
   if (tab === 'codex') {
-    const totalMonsters = Object.keys(MONSTERS).length;
-    const discoveredMonsters = Object.keys(state.codex.monsters).length;
-    const totalItems = Object.keys(ITEMS).length;
-    const discoveredItems = state.codex.items.length;
+    const visibleMonsters = getVisibleMonsters(state);
+    const visibleItems = getVisibleItems(state);
+    const totalMonsters = visibleMonsters.length;
+    const discoveredMonsters = visibleMonsters.filter(
+      (m) => (state.codex.monsters[m.id] ?? 0) > 0
+    ).length;
+    const totalItems = visibleItems.length;
+    const discoveredItems = visibleItems.filter((it) => state.codex.items.includes(it.id)).length;
 
     return (
       <div className="space-y-6">
@@ -453,7 +488,8 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
             </span>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 text-xs">
-            {Object.values(MONSTERS).map((m) => {
+            {visibleMonsters.map((m) => {
+              const displayMob = getDisplayMonster(state, m.id) ?? m;
               const kills = state.codex.monsters[m.id] ?? 0;
               return (
                 <div
@@ -464,9 +500,9 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
                       : 'bg-[#12151B] border-[#E8E2D5]/5 text-[#6B655B]'
                   }`}
                 >
-                  <div className="font-semibold">{kills > 0 ? m.name : '???'}</div>
+                  <div className="font-semibold">{kills > 0 ? displayMob.name : '???'}</div>
                   <div className="font-num text-[11px] text-[#8E8677] mt-0.5">
-                    {kills > 0 ? `累计击杀 ${kills}` : `Lv.${m.level} 未遭遇`}
+                    {kills > 0 ? `累计击杀 ${kills}` : `Lv.${displayMob.level} 未遭遇`}
                   </div>
                 </div>
               );
@@ -531,9 +567,142 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
       <div>
         <h1 className="font-serif-title text-2xl font-bold text-[#F5EFE3]">系统设置与本地存档</h1>
         <p className="text-xs text-[#A8A090] mt-1">
-          游戏每 10 秒自动保存至本地浏览器，支持 JSON 存档导入导出与离线收益结算。
+          自由管理可选 Mod 扩展包、挂机偏好与本地存档，游戏每 10 秒自动保存至本地浏览器。
         </p>
       </div>
+
+      {/* Mod Packs Manager */}
+      <section className="p-5 bg-[#151921] border border-[#C9A96E]/30 rounded-xs space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 className="font-serif-title text-base font-bold text-[#E2C896]">
+              Mod 扩展包管理
+            </h2>
+            <p className="text-xs text-[#A8A090] mt-0.5">
+              本游戏默认为纯粹原版《武道长生录》体验，可随时按需启停主题联动扩展包，存档完全兼容。
+            </p>
+          </div>
+          <span className="text-[11px] text-[#787266] whitespace-nowrap">
+            热切换即时生效 · 不损坏存档
+          </span>
+        </div>
+
+        <div className="space-y-3">
+          {MOD_PACK_LIST.map((mod) => {
+            const enabled = isModEnabled(state, mod.id);
+            return (
+              <div
+                key={mod.id}
+                className={`p-4 rounded-xs border space-y-3 transition-colors ${
+                  enabled
+                    ? 'bg-[#1B212A] border-[#C9A96E]/55'
+                    : 'bg-[#181C24] border-[#E8E2D5]/10'
+                }`}
+              >
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="font-serif-title text-base font-bold text-[#F5EFE3]">
+                        {mod.name}
+                      </h3>
+                      <span className="text-[11px] font-num text-[#8E8677]">{mod.version}</span>
+                      <span
+                        className={`text-[11px] font-semibold ${
+                          enabled ? 'text-[#67B996]' : 'text-[#8E8677]'
+                        }`}
+                      >
+                        {enabled ? '· 已启用' : '· 未启用'}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#BDB5A5] leading-relaxed">{mod.summary}</p>
+                  </div>
+
+                  <button
+                    type="button"
+                    aria-pressed={enabled}
+                    onClick={() => onToggleModPack(mod.id, !enabled)}
+                    className={`px-4 py-2 text-xs font-semibold rounded-xs border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                      enabled
+                        ? 'bg-[#22191B] border-[#B84A39]/55 text-[#E08A7C] hover:bg-[#B84A39] hover:text-[#F5EFE3]'
+                        : 'bg-[#C9A96E] border-[#C9A96E] text-[#111317] hover:bg-[#D8BC87]'
+                    }`}
+                  >
+                    {enabled ? '停用 Mod 包' : '启用 Mod 包'}
+                  </button>
+                </div>
+
+                <ul className="space-y-1 text-xs text-[#A8A090] pl-4 list-disc">
+                  {mod.highlights.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+
+                <div className="pt-2 border-t border-[#E8E2D5]/8 text-[11px] text-[#7E786B]">
+                  兼容性说明：{mod.compatibilityNote}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* CDK Redemption Panel */}
+      <section className="p-5 bg-[#151921] border border-[#C9A96E]/25 rounded-xs space-y-3">
+        <div>
+          <h2 className="font-serif-title text-base font-bold text-[#E2C896]">礼包与 CDK 兑换</h2>
+          <p className="text-xs text-[#A8A090] mt-0.5">
+            输入江湖礼包码领取开荒补给（单存档限领一次）。常用公开码：
+            <span className="font-num text-[#D6CEBE] ml-1">WUDAO2026 · CHANGSHENG · JIANXIA888</span>
+          </p>
+        </div>
+
+        <div className="flex flex-col sm:flex-row gap-2">
+          <input
+            type="text"
+            value={cdkInput}
+            onChange={(e) => setCdkInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                const res = onRedeemCdk(cdkInput);
+                setCdkFeedback({ ok: res.ok, text: res.message });
+                if (res.ok) setCdkInput('');
+              }
+            }}
+            placeholder="请输入 CDK 兑换码..."
+            aria-label="CDK 兑换码输入"
+            className="flex-1 px-3.5 py-2 bg-[#101319] border border-[#E8E2D5]/15 focus:border-[#C9A96E] focus:outline-none text-xs text-[#F5EFE3] rounded-xs"
+          />
+          <button
+            type="button"
+            onClick={() => {
+              const res = onRedeemCdk(cdkInput);
+              setCdkFeedback({ ok: res.ok, text: res.message });
+              if (res.ok) setCdkInput('');
+            }}
+            className="px-4 py-2 text-xs font-semibold bg-[#C9A96E] hover:bg-[#D8BC87] text-[#111317] rounded-xs cursor-pointer whitespace-nowrap"
+          >
+            立即兑换
+          </button>
+        </div>
+
+        {cdkFeedback && (
+          <div
+            className={`text-xs px-3 py-2 rounded-xs border ${
+              cdkFeedback.ok
+                ? 'bg-[#4C9A7A]/12 border-[#4C9A7A]/40 text-[#9AD9BC]'
+                : 'bg-[#B84A39]/12 border-[#B84A39]/40 text-[#E89B8E]'
+            }`}
+          >
+            {cdkFeedback.text}
+          </div>
+        )}
+
+        {state.redeemedCdks && state.redeemedCdks.length > 0 && (
+          <div className="text-[11px] text-[#8E8677] font-num">
+            已兑换记录：{state.redeemedCdks.join(' · ')}
+          </div>
+        )}
+      </section>
 
       {/* Automation & Audio Preferences */}
       <section className="p-5 bg-[#151921] border border-[#E8E2D5]/8 rounded-xs space-y-3 text-sm">
