@@ -92,15 +92,37 @@
   - 新增 `formatObservationDuration()`，低于 60 秒按 `X秒` 显示。
   - 对于无 `targetNpcId` 但带 `requireOnMap` 的节点，若目标地图已解锁且前置已齐，`handleInvestigateNode` 与 `handleStartTimedExploration` 自动切图并完成/开启观摩；`investigateExplorationNode` 不再对已达标击杀的节点重复重定向至战斗。
 
+### 10. 【交互阻塞】古史人物拜访支线《交付支线领奖》跨图与状态同步竞态修复（`玄机散人` 等 35 位人物）
+
+- **用户实机反馈示例**：`玄机散人 · 灵界接引者` 的试炼委托（10/10）点击 `交付支线领奖` 无法领奖。
+- **全库排查结果**：全项目有 35 位古史人物同时配置了 `primaryMapId` 与跨区域的 `relatedMapIds`（例如 `玄机散人` 主驻地为 `qingfeng_town` 清风镇，同时出现在 `crimson_mountain` 赤焰山；`石昊`、`火灵儿`、`叶凡`、`孟天正` 等同理）。
+- **根因**：
+  1. 在 `WorldMapView.tsx` 点击 `交付支线领奖` 时原代码调用 `onTravelMap(selectedMap.id)`（而非 `profile.definition.primaryMapId`），导致在赤焰山等关联地图点击时仍停留在关联地图，被 `claimCharacterVisitQuest()` 因 `currentMapId !== primaryMapId` 拦截。
+  2. `App.tsx` 中 `handleClaimCharacterVisitQuest`、`handleStartCharacterVisitQuest`、`handleExploreClue`、`handleNpcExplorationAction` 原先在 React 异步状态更新器内执行或读取了未同步更新的 `latestStateRef.current`，导致同次点击切图后立即交任务时仍读到旧地图坐标。
+- **修复**：
+  - `WorldMapView.tsx` 交付按钮改为指向 `profile.definition.primaryMapId`（处于关联地图时文案清晰提示 `前往【主驻地】交付领奖`）。
+  - `App.tsx` 统一改为基于 `latestStateRef.current` 的原子同步变更并自动切至已解锁目标地图（覆盖全部古史人物接取/交付、历史线索勘察与 NPC 探索交互）。
+
+### 11. 九天星图《已开放的三千道州（十地之一）》显示英文原始地图 ID
+
+- **文件**：`src/game/systems/nineHeavensSystem.ts`
+- **根因**：`getNineHeavensAtlasSummary()` 仅从 `VOLUME5_MAPS[id]` 查找地图名称，导致属于第四卷的 13 张地图（`upper_ascension_gate` ~ `xiangu_layer4_core`）回退显示为原始英文 ID。已同步排查其余所有卷视图，仅此一处存在跨卷局部表查找。
+- **修复**：改用全局 `getDisplayMap(state, id).name`，全部 13 张地图正常显示对应中文名称。
+
+### 12. 境界修炼《破境试炼：击败首领》增加一键前往挑战/地图入口按钮
+
+- **文件**：`src/game/systems/realmSystem.ts`、`src/components/CultivationView.tsx`、`src/App.tsx`
+- **修复**：扩展 `BreakthroughCheckItem` 携带 `bossId / bossMapId / bossMapName / bossMapUnlocked`；在 `CultivationView.tsx` 全部 13 处未击败的破境试炼首领条目右侧新增按钮：目标地图已解锁时点击直接切换地图并开启首领战斗（如 `前往【北斗古星渊】挑战首领`），未解锁时跳转世界地图并提示前置解锁区域。
+
 ---
 
 ## 二、全量数据与流程完整性审计结果
 
 | 审查维度 | 覆盖规模 | 发现问题 | 修复后剩余错误 |
 |---|---:|---:|---:|
-| 世界地图注册表与 `prereqMapIds` 可达性 | 112 张地图 | 1 类引擎缺陷 + 1 处顺序隐患 | **0** |
+| 世界地图注册表与 `prereqMapIds` 可达性 | 112 张地图 | 1 类引擎缺陷 + 1 处顺序隐患 + 1 处星图命名 | **0** |
 | 探索节点全流程运行时与 UI 按钮模拟 | 357 / 357 节点 | 5 处无效怪物 ID + 15 处无 NPC 采集交付阻塞 + 1 处技能引导错误 | **0** |
-| 任务生命周期闭环（目标事件 → 完成 → 领奖 → 导航目标） | 61 / 61 任务 | 1 处 Vol 9 派发拼写 + 越级接取漏洞 | **0** |
+| 任务/古史人物支线生命周期闭环 | 61 条任务 + 45 位古史人物 | 1 处 Vol 9 派发拼写 + 越级接取 + 跨图交付竞态 | **0** |
 | 多阶段谜题与选项/答案/奖励完整性 | 98 / 98 谜题 | 0 | **0** |
 | NPC 归属地图与商店物品引用 | 118 位 NPC | 8 处八域商店无效物品 ID | **0** |
 | 怪物归属地图与掉落表 | 362 种怪物 | 0 | **0** |
@@ -124,9 +146,9 @@
 | 验收项目 | 执行命令 / 环境 | 结果 |
 |---|---|---|
 | TypeScript 全量类型检查 | `npm run lint` (`tsc --noEmit`) | **PASS（0 错误）** |
-| Vite 生产构建 | `npm run build` (`vite build`) | **PASS（1,753 模块，2.03s）** |
-| 自动化集成与回归测试 | `npm test`（含新增 8 项 Stage 15 回归测试 Tests 191–198） | **198 / 198 PASS（0 fail，0 skip）** |
-| 第十五阶段全流程 Chrome E2E | 真实 Google Chrome + Playwright（生产 `dist/`，含 `支线：分神药园遗株` UI 实点完成、原版零泄漏、新手主线、Lv.1 任务门禁、WDCS1 加密存档、Vol 3–10 视图与热切换保图） | **15 / 15 PASS（0 console error，0 page error）** |
+| Vite 生产构建 | `npm run build` (`vite build`) | **PASS（1,753 模块，1.88s）** |
+| 自动化集成与回归测试 | `npm test`（含新增 9 项 Stage 15 回归测试 Tests 191–199） | **199 / 199 PASS（0 fail，0 skip）** |
+| 第十五阶段全流程 Chrome E2E | 真实 Google Chrome + Playwright（生产 `dist/`，含 `分神药园遗株`、九天星图中文名、破境首领直跳、玄机散人支线、原版零泄漏、新手主线、Lv.1 任务门禁、WDCS1 加密存档、Vol 3–10 视图与热切换保图） | **18 / 18 PASS（0 console error，0 page error）** |
 | 第十四阶段终极古地 Chrome E2E 回归 | 真实 Google Chrome + Playwright（生产 `dist/`，9 大子页签 + 15/15 诊断 + 沙盒隔离） | **20 / 20 PASS（0 console error，0 page error）** |
 | 跨卷连续存档与老玩家存档兼容回归 | `Stage 15 Test 197`（老存档无损保留 + Vol 1–10 WDCS1 往返 + Mod 热切换） | **PASS** |
 
@@ -141,11 +163,13 @@
 - [x] 修复高卷任务越级接取与过早自动派发问题。
 - [x] 修复 Mod 热切换停用再启用时的 Mod 地图丢失问题。
 - [x] 修复 `支线：分神药园遗株` 等 15 个无指定 NPC `gather_handin` 节点 UI 无法交付的问题及短时观摩时长/切图流程。
-- [x] 全部 357 个探索节点运行时与 UI 入口闭环验证通过。
-- [x] 全部 61 条任务完成、领奖与导航目标验证通过。
-- [x] 原有 190 项集成测试保留，新增 8 项 Stage 15 审查回归测试，总计 198 / 198 PASS。
+- [x] 修复古史人物拜访支线（`玄机散人` 等）《交付支线领奖》跨图与状态同步无法领奖的问题。
+- [x] 修复九天星图第四卷地图列表显示英文 ID 的问题。
+- [x] 为境界修炼未击败的破境试炼首领新增一键前往对应地图挑战按钮。
+- [x] 全部 357 个探索节点、61 条任务、全古史人物支线闭环验证通过。
+- [x] 原有 190 项集成测试保留，新增 9 项 Stage 15 审查回归测试，总计 199 / 199 PASS。
 - [x] 正式 TypeScript 检查（`npm run lint`）通过。
 - [x] Vite 生产构建（`npm run build`）通过。
-- [x] 真实 Chrome Playwright 全流程 E2E（15/15 + 20/20）全部通过。
+- [x] 真实 Chrome Playwright 全流程 E2E（18/18 + 20/20）全部通过。
 - [x] 真实玩家跨卷存档与老存档兼容回归通过。
 - [x] 修复检查点推送并合并至 GitHub `main`。

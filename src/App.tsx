@@ -35,7 +35,9 @@ import { UltimateAncientLandView } from './components/UltimateAncientLandView';
 import { VirtualGodRealmView } from './components/VirtualGodRealmView';
 import { WorldMapView } from './components/WorldMapView';
 import { EXPLORATION_NODE_MAP, EXPLORATION_NODES, EXPLORATION_PUZZLES } from './game/data/explorationData';
+import { MONSTERS, NPCS } from './game/data/maps';
 import { getRealmByIndex } from './game/data/realms';
+import { HISTORICAL_CLUE_MAP, LEGEND_CHARACTER_MAP } from './game/data/worldLore';
 import { formatCompactCn } from './game/format';
 import { soundEngine } from './game/sound';
 import {
@@ -100,7 +102,7 @@ import {
   sellInventoryItem,
   unequipSlot,
 } from './game/systems/inventorySystem';
-import { isModEnabled } from './game/systems/modSystem';
+import { getDisplayMap, isModEnabled } from './game/systems/modSystem';
 import { calculateAndApplyOfflineProgress } from './game/systems/offlineSystem';
 import {
   acceptQuest,
@@ -794,6 +796,23 @@ export default function App() {
     }
   };
 
+  const handleGoToTrialBoss = (bossId: string, mapId?: string) => {
+    const targetMapId = mapId ?? MONSTERS[bossId]?.mapId;
+    if (!targetMapId) {
+      showToast('未找到试炼首领对应的挑战地图。');
+      return;
+    }
+    if (gameState.unlockedMaps.includes(targetMapId)) {
+      handleStartCombat(targetMapId, bossId, false);
+      return;
+    }
+    setActiveTab('map');
+    soundEngine.playClick();
+    const mapName = getDisplayMap(gameState, targetMapId).name;
+    const bossName = MONSTERS[bossId]?.name ?? bossId;
+    showToast(`需先解锁区域【${mapName}】，方可前往挑战试炼首领【${bossName}】。`);
+  };
+
   const handleUpdateSettings = (patch: Partial<AutoSettings>) => {
     mutateGame((d) => {
       d.settings = { ...d.settings, ...patch };
@@ -852,66 +871,75 @@ export default function App() {
   };
 
   const handleExploreClue = (clueId: string) => {
-    setGameState((prev) => {
-      const next = structuredClone(prev);
-      const res = investigateAcceptedClueOnMap(next, clueId);
-      if (!res.ok) {
-        if (res.reason) showToast(res.reason);
-        return prev;
-      }
-      if (res.pressureEncounter) {
-        setAuraPressure(res.pressureEncounter);
-      } else if (res.clue) {
-        const fortunePart = res.fortune ? ` · 随机机缘【${res.fortune.label}】：${res.fortune.detail}` : '';
-        showToast(`勘破异象【${res.clue.title}】${fortunePart}`);
-      }
-      persistIfFormal(next);
-      return next;
-    });
+    const next = structuredClone(latestStateRef.current);
+    const clue = HISTORICAL_CLUE_MAP[clueId];
+    if (clue && next.unlockedMaps.includes(clue.mapId) && next.currentMapId !== clue.mapId) {
+      next.currentMapId = clue.mapId;
+    }
+    const res = investigateAcceptedClueOnMap(next, clueId);
+    if (!res.ok) {
+      if (res.reason) showToast(res.reason);
+      soundEngine.playClick();
+      return;
+    }
+    if (res.pressureEncounter) {
+      setAuraPressure(res.pressureEncounter);
+    } else if (res.clue) {
+      const fortunePart = res.fortune ? ` · 随机机缘【${res.fortune.label}】：${res.fortune.detail}` : '';
+      showToast(`勘破异象【${res.clue.title}】${fortunePart}`);
+    }
+    latestStateRef.current = next;
+    setGameState(next);
+    persistIfFormal(next);
     soundEngine.playClick();
   };
 
   const handleInteractCharacter = (characterId: string) => {
-    setGameState((prev) => {
-      const next = structuredClone(prev);
-      const res = interactWithCharacter(next, characterId);
-      if (res.pressureEncounter) {
-        setAuraPressure(res.pressureEncounter);
-      } else {
-        showToast(`${res.title}：${res.message}`);
-      }
-      persistIfFormal(next);
-      return next;
-    });
+    const next = structuredClone(latestStateRef.current);
+    const res = interactWithCharacter(next, characterId);
+    if (res.pressureEncounter) {
+      setAuraPressure(res.pressureEncounter);
+    } else {
+      showToast(`${res.title}：${res.message}`);
+    }
+    latestStateRef.current = next;
+    setGameState(next);
+    persistIfFormal(next);
     soundEngine.playClick();
   };
 
   const handleStartCharacterVisitQuest = (characterId: string) => {
-    setGameState((prev) => {
-      const next = structuredClone(prev);
-      const res = startCharacterVisitQuest(next, characterId);
-      showToast(res.message);
-      if (res.ok) {
-        persistIfFormal(next);
-        return next;
-      }
-      return prev;
-    });
+    const next = structuredClone(latestStateRef.current);
+    const char = LEGEND_CHARACTER_MAP[characterId];
+    if (char && next.unlockedMaps.includes(char.primaryMapId) && next.currentMapId !== char.primaryMapId) {
+      next.currentMapId = char.primaryMapId;
+    }
+    const res = startCharacterVisitQuest(next, characterId);
+    showToast(res.message);
+    if (res.ok) {
+      latestStateRef.current = next;
+      setGameState(next);
+      persistIfFormal(next);
+    }
     soundEngine.playClick();
   };
 
   const handleClaimCharacterVisitQuest = (characterId: string) => {
-    setGameState((prev) => {
-      const next = structuredClone(prev);
-      const res = claimCharacterVisitQuest(next, characterId);
-      showToast(res.message);
-      if (res.ok) {
-        soundEngine.playBreakthrough();
-        persistIfFormal(next);
-        return next;
-      }
-      return prev;
-    });
+    const next = structuredClone(latestStateRef.current);
+    const char = LEGEND_CHARACTER_MAP[characterId];
+    if (char && next.unlockedMaps.includes(char.primaryMapId) && next.currentMapId !== char.primaryMapId) {
+      next.currentMapId = char.primaryMapId;
+    }
+    const res = claimCharacterVisitQuest(next, characterId);
+    showToast(res.message);
+    if (res.ok) {
+      latestStateRef.current = next;
+      setGameState(next);
+      soundEngine.playBreakthrough();
+      persistIfFormal(next);
+    } else {
+      soundEngine.playClick();
+    }
   };
 
   const handleNavigateToMap = (mapId: string) => {
@@ -1025,6 +1053,7 @@ export default function App() {
       next.currentMapId = node.mapId;
     }
     const res = investigateExplorationNode(next, nodeId);
+    latestStateRef.current = next;
     setGameState(next);
     persistIfFormal(next);
     showToast(res.message);
@@ -1038,7 +1067,12 @@ export default function App() {
     kind: 'grant_item' | 'complete_dialogue' | 'handin_items'
   ) => {
     const next = structuredClone(latestStateRef.current);
+    const npc = NPCS[npcId];
+    if (npc && next.unlockedMaps.includes(npc.mapId) && next.currentMapId !== npc.mapId) {
+      next.currentMapId = npc.mapId;
+    }
     const res = interactNpcForExploration(next, npcId, nodeId, kind);
+    latestStateRef.current = next;
     setGameState(next);
     persistIfFormal(next);
     showToast(res.message);
@@ -1052,7 +1086,6 @@ export default function App() {
     const node = EXPLORATION_NODE_MAP[nodeId];
     if (
       node &&
-      !node.targetNpcId &&
       node.requireOnMap &&
       next.unlockedMaps.includes(node.mapId) &&
       next.currentMapId !== node.mapId &&
@@ -1061,6 +1094,7 @@ export default function App() {
       next.currentMapId = node.mapId;
     }
     const res = startTimedExploration(next, nodeId);
+    latestStateRef.current = next;
     setGameState(next);
     persistIfFormal(next);
     showToast(res.message);
@@ -3062,6 +3096,7 @@ export default function App() {
               });
             }}
             onGoToItemSource={handleGoToItemSource}
+            onGoToTrialBoss={handleGoToTrialBoss}
           />
         )}
 

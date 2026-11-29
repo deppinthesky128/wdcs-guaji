@@ -1834,14 +1834,17 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                               <button
                                 type="button"
                                 onClick={() => {
-                                  if (state.currentMapId !== selectedMap.id) {
-                                    onTravelMap(selectedMap.id);
+                                  const targetMapId = profile.definition.primaryMapId;
+                                  if (state.currentMapId !== targetMapId) {
+                                    onTravelMap(targetMapId);
                                   }
                                   onClaimCharacterVisitQuest?.(charId);
                                 }}
                                 className="px-2.5 py-1 text-[11px] font-semibold rounded-xs bg-[#4C9A7A] hover:bg-[#5DAE8C] text-[#0D1114] cursor-pointer"
                               >
-                                交付支线领奖
+                                {isPrimaryHere
+                                  ? '交付支线领奖'
+                                  : `前往【${getDisplayMap(state, profile.definition.primaryMapId).name}】交付领奖`}
                               </button>
                             )}
                           </div>

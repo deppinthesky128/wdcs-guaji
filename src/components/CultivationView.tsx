@@ -27,6 +27,7 @@ interface CultivationViewProps {
   onAttemptBreakthrough: () => void;
   onRefineRoot: (el: ElementType) => void;
   onGoToItemSource: (itemId: string) => void;
+  onGoToTrialBoss: (bossId: string, mapId?: string) => void;
 }
 
 export const CultivationView: React.FC<CultivationViewProps> = ({
@@ -38,6 +39,7 @@ export const CultivationView: React.FC<CultivationViewProps> = ({
   onAttemptBreakthrough,
   onRefineRoot,
   onGoToItemSource,
+  onGoToTrialBoss,
 }) => {
   const currentRealm = getDisplayRealm(state, state.realmIndex);
   const nextRealm =
@@ -165,6 +167,20 @@ export const CultivationView: React.FC<CultivationViewProps> = ({
                             }`}
                           >
                             {route.label}
+                          </button>
+                        )}
+                        {!c.met && c.bossId && (
+                          <button
+                            type="button"
+                            onClick={() => onGoToTrialBoss(c.bossId!, c.bossMapId)}
+                            aria-label={`${c.label}：前往挑战`}
+                            className="px-2 py-0.5 text-[11px] font-medium rounded-xs border bg-[#2A181B] text-[#F0A498] border-[#B84A39]/60 hover:bg-[#B84A39] hover:text-[#F5EFE3] transition-colors cursor-pointer whitespace-nowrap"
+                          >
+                            {c.bossMapUnlocked && c.bossMapName
+                              ? `前往【${c.bossMapName}】挑战首领`
+                              : c.bossMapName
+                                ? `查看【${c.bossMapName}】解锁条件`
+                                : '前往挑战首领'}
                           </button>
                         )}
                       </div>

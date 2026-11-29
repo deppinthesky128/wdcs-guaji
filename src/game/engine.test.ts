@@ -375,7 +375,7 @@ import {
 import { REALMS } from './data/realms';
 import { CRAFTING_RECIPES, GATHERING_ACTIONS, SKILLS } from './data/skills';
 import { MAPS, MONSTERS, NPCS } from './data/maps';
-import { HISTORICAL_CLUES, WORLD_ERAS } from './data/worldLore';
+import { HISTORICAL_CLUES, LEGEND_CHARACTERS, WORLD_ERAS } from './data/worldLore';
 import { formatCompactCn } from './format';
 import { GameState } from './types';
 import {
@@ -9152,6 +9152,99 @@ test('Stage 15 Test 198: All 34 gather_handin Nodes (Including node_bd_side_medi
   assert.equal(formatObservationDuration(180), '3分钟');
   assert.equal(formatObservationDuration(600), '10分钟');
 });
+
+test('Stage 15 Test 199: Nine Heavens Atlas Chinese Map Names, Breakthrough Trial Boss Navigation Metadata & All Legend Character Visit Quests Claim Cleanly', () => {
+  // 1. Nine Heavens Atlas branches must resolve localized Chinese map names (never raw IDs like upper_ascension_gate)
+  const nhState = createInitialGameState('九天星图校验');
+  toggleModPack(nhState, 'perfect_zhetian', true);
+  nhState.realmIndex = 24;
+  nhState.stage = 'immortal';
+  nhState.spiritRoot.awakened = true;
+  const branches = getNineHeavensAtlasSummary(nhState);
+  const ttp = branches.find((b) => b.id === 'three_thousand_provinces');
+  assert.ok(ttp && ttp.maps.length >= 13);
+  for (const m of ttp.maps) {
+    assert.notEqual(m.name, m.id, `Nine Heavens atlas map ${m.id} leaked raw ID instead of Chinese name`);
+    assert.equal(/[a-z0-9_]{5,}/.test(m.name), false, `Nine Heavens atlas map ${m.id} name looks unlocalized: ${m.name}`);
+  }
+
+  // 2. Every realm with trialBossId exposes bossId, bossMapId, bossMapName & bossMapUnlocked in checkBreakthroughRequirements
+  const bossRealms = REALMS.filter((r) => Boolean(r.breakthroughReq.trialBossId));
+  assert.ok(bossRealms.length >= 13);
+  for (const nextRealm of bossRealms) {
+    const rIdx = nextRealm.index - 1;
+    const bossState = createInitialGameState(`破境试炼-${nextRealm.id}`);
+    toggleModPack(bossState, 'perfect_zhetian', true);
+    bossState.realmIndex = rIdx;
+    bossState.stage = rIdx >= 13 ? 'immortal' : 'mortal';
+    bossState.spiritRoot.awakened = rIdx >= 13;
+    const bossId = nextRealm.breakthroughReq.trialBossId!;
+    const expectedMapId = MONSTERS[bossId]?.mapId;
+    assert.ok(expectedMapId && MAPS[expectedMapId], `Trial boss ${bossId} missing valid mapId`);
+
+    const lockedCheck = checkBreakthroughRequirements(bossState);
+    const lockedBossItem = lockedCheck.checks.find((c) => c.bossId === bossId);
+    assert.ok(lockedBossItem, `Breakthrough check missing bossId for ${nextRealm.fullName}`);
+    assert.equal(lockedBossItem.met, false);
+    assert.equal(lockedBossItem.bossMapId, expectedMapId);
+    assert.ok(lockedBossItem.bossMapName && lockedBossItem.bossMapName !== expectedMapId);
+
+    bossState.unlockedMaps.push(expectedMapId);
+    const unlockedCheck = checkBreakthroughRequirements(bossState);
+    const unlockedBossItem = unlockedCheck.checks.find((c) => c.bossId === bossId);
+    assert.equal(unlockedBossItem?.bossMapUnlocked, true);
+  }
+
+  // 3. All Legend Characters (specifically 玄机散人 char_xuanji_daoist & all revealed characters) start, kill & claim cleanly
+  const xjState = createInitialGameState('玄机支线校验');
+  toggleModPack(xjState, 'perfect_zhetian', true);
+  xjState.realmIndex = 13;
+  xjState.stage = 'immortal';
+  xjState.spiritRoot.awakened = true;
+  xjState.unlockedMaps.push('qingfeng_town', 'crimson_mountain');
+  xjState.currentMapId = 'qingfeng_town';
+  syncAllWorldLore(xjState);
+  const startXj = startCharacterVisitQuest(xjState, 'char_xuanji_daoist');
+  assert.equal(startXj.ok, true, startXj.message);
+  const sq = xjState.lore.characterSideQuests!['char_xuanji_daoist'];
+  assert.ok(sq && sq.status === 'active');
+  // Simulate completing 10 kills on crimson_mountain (where currentMapId changes to crimson_mountain!)
+  xjState.currentMapId = sq.targetMapId;
+  recordCharacterSideQuestKill(xjState, sq.targetMonsterId, sq.targetMapId, sq.requiredKills);
+  assert.equal(sq.status, 'completed');
+  // Returning to primaryMapId allows claiming cleanly
+  xjState.currentMapId = 'qingfeng_town';
+  const claimXj = claimCharacterVisitQuest(xjState, 'char_xuanji_daoist');
+  assert.equal(claimXj.ok, true, claimXj.message);
+  assert.equal(sq.status, 'claimed');
+
+  // Verify ALL legend characters with valid primaryMapId complete their visit quest lifecycle
+  for (const ch of LEGEND_CHARACTERS) {
+    const chState = createInitialGameState(`人物支线-${ch.id}`);
+    toggleModPack(chState, 'perfect_zhetian', true);
+    chState.realmIndex = 30;
+    chState.stage = 'immortal';
+    chState.spiritRoot.awakened = true;
+    for (const mid of Object.keys(MAPS)) chState.unlockedMaps.push(mid);
+    chState.currentMapId = ch.primaryMapId;
+    chState.lore.unlockedEras.push('luan_gu_wilderness', 'luan_gu_three_thousand', 'luan_gu_sea_of_realms', 'zhetian_beidou');
+    for (const c of HISTORICAL_CLUES) chState.lore.discoveredClues.push(c.id);
+    for (const mId of Object.keys(MONSTERS)) chState.defeatedBosses.push(mId);
+    syncAllWorldLore(chState);
+    if ((chState.lore.characterStages[ch.id] ?? 0) === 0) {
+      chState.lore.characterStages[ch.id] = ch.firstAppearStage || 1;
+    }
+    const sRes = startCharacterVisitQuest(chState, ch.id);
+    assert.equal(sRes.ok, true, `${ch.id} startCharacterVisitQuest failed: ${sRes.message}`);
+    const qEntry = chState.lore.characterSideQuests![ch.id];
+    recordCharacterSideQuestKill(chState, qEntry.targetMonsterId, qEntry.targetMapId, qEntry.requiredKills);
+    assert.equal(qEntry.status, 'completed');
+    const cRes = claimCharacterVisitQuest(chState, ch.id);
+    assert.equal(cRes.ok, true, `${ch.id} claimCharacterVisitQuest failed: ${cRes.message}`);
+    assert.equal(qEntry.status, 'claimed');
+  }
+});
+
 
 
 

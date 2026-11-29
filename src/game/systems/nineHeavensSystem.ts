@@ -33,7 +33,7 @@ import {
   getItemCount,
   removeItemFromInventory,
 } from './inventorySystem';
-import { isModEnabled } from './modSystem';
+import { getDisplayMap, isModEnabled } from './modSystem';
 import { grantPlotFlag } from './plotProgressSystem';
 import { acceptQuest, appendLog, syncUnlockedMaps } from './questSystem';
 import { computeDerivedStats } from './statsSystem';
@@ -1373,7 +1373,7 @@ export function getNineHeavensAtlasSummary(state: GameState) {
       .filter((id) => visible && (id !== VOLUME5_ORIGINAL_IMPERIAL_CITY_MAP_ID || oicDiscovered))
       .map((id) => ({
         id,
-        name: VOLUME5_MAPS[id]?.name ?? id,
+        name: getDisplayMap(state, id).name,
         unlocked: state.unlockedMaps.includes(id),
       }));
     return {

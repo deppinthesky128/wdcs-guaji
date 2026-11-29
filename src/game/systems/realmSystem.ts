@@ -86,6 +86,10 @@ export interface BreakthroughCheckItem {
   met: boolean;
   detail: string;
   itemId?: string;
+  bossId?: string;
+  bossMapId?: string;
+  bossMapName?: string;
+  bossMapUnlocked?: boolean;
 }
 
 export interface BreakthroughCheckResult {
@@ -267,10 +271,17 @@ export function checkBreakthroughRequirements(state: GameState): BreakthroughChe
 
   if (req.trialBossId) {
     const bossMet = state.defeatedBosses.includes(req.trialBossId);
+    const bossMapId = MONSTERS[req.trialBossId]?.mapId;
+    const bossMapName = bossMapId ? getDisplayMap(state, bossMapId).name : undefined;
+    const bossMapUnlocked = bossMapId ? state.unlockedMaps.includes(bossMapId) : false;
     checks.push({
       label: `破境试炼：击败${req.trialBossName ?? req.trialBossId}`,
       met: bossMet,
       detail: bossMet ? '已通过试炼' : '尚未击败',
+      bossId: req.trialBossId,
+      bossMapId,
+      bossMapName,
+      bossMapUnlocked,
     });
     if (!bossMet) reasons.push(`需先击败试炼首领「${req.trialBossName ?? req.trialBossId}」`);
   }
