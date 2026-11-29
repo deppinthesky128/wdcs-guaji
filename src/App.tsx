@@ -31,6 +31,7 @@ import { ExoticRealmView } from './components/ExoticRealmView';
 import { BorderWarView } from './components/BorderWarView';
 import { ImmortalDomainView } from './components/ImmortalDomainView';
 import { SeaOfRealmsView } from './components/SeaOfRealmsView';
+import { UltimateAncientLandView } from './components/UltimateAncientLandView';
 import { VirtualGodRealmView } from './components/VirtualGodRealmView';
 import { WorldMapView } from './components/WorldMapView';
 import { EXPLORATION_NODES, EXPLORATION_PUZZLES } from './game/data/explorationData';
@@ -245,12 +246,32 @@ import {
   syncSeaOfRealmsProgress,
 } from './game/systems/seaVoyageSystem';
 import {
+  advanceCorpseEmperorReveal,
+  advanceDarkOriginBranch,
+  advanceQuasiArchive,
+  advanceUltimateLandLayer,
+  advanceVol10Chapter,
+  advanceYuanshiUltimateStage,
+  enterVolume10Prelude,
+  executeDamCrossingStep,
+  exploreDarkLandZone,
+  investigateCorpseSite,
+  observeAboveHeavensChannel,
+  purchaseVol10ShopItem,
+  repairDeepGuidingPalace,
+  runVol10Trial,
+  syncUltimateAncientLandProgress,
+  travelBetweenDamSides,
+  triggerImmortalEmperorEcho,
+} from './game/systems/ultimateAncientLandSystem';
+import {
   AutoCombatStrategy,
   AutoSettings,
   BaseAttributes,
   BorderlandTacticId,
   BurialImprintId,
   CombatStyleId,
+  DarkOriginBranchId,
   DarkPurifyMethod,
   ElementType,
   EquipmentSlot,
@@ -281,6 +302,7 @@ type NavTab =
   | 'borderWar'
   | 'immortalDomain'
   | 'seaOfRealms'
+  | 'ultimateAncientLand'
   | 'combat'
   | 'cultivation'
   | 'talents'
@@ -307,6 +329,7 @@ const NAV_ITEMS: { id: NavTab; label: string; shortLabel: string }[] = [
   { id: 'borderWar', label: '边荒战局', shortLabel: '战局' },
   { id: 'immortalDomain', label: '仙域葬土', shortLabel: '仙域' },
   { id: 'seaOfRealms', label: '界海沉浮', shortLabel: '界海' },
+  { id: 'ultimateAncientLand', label: '终极古地', shortLabel: '古地' },
   { id: 'combat', label: '挂机战斗', shortLabel: '战斗' },
   { id: 'cultivation', label: '境界修炼', shortLabel: '修炼' },
   { id: 'talents', label: '天赋神通', shortLabel: '神通' },
@@ -979,7 +1002,8 @@ export default function App() {
         activeTab === 'exoticRealm' ||
         activeTab === 'borderWar' ||
         activeTab === 'immortalDomain' ||
-        activeTab === 'seaOfRealms')
+        activeTab === 'seaOfRealms' ||
+        activeTab === 'ultimateAncientLand')
     ) {
       setActiveTab('settings');
     }
@@ -1899,6 +1923,103 @@ export default function App() {
         next.currentHp = derivedV9.maxHp;
         next.currentQi = derivedV9.maxQi;
         showToast('沙盒：第九卷《界海·万界沉浮》仙王境权限、筹备港、八大界海材料、古殿阵印与净心补给已全部就绪！');
+      } else if (action === 'simulate_volume10_ready') {
+        toggleModPack(next, 'perfect_zhetian', true);
+        next.stage = 'immortal';
+        next.realmIndex = Math.max(next.realmIndex, 27); // 仙王境：不强制立刻晋升准仙帝，优先深化七维仙王适应力
+        next.level = Math.max(next.level, 300);
+        next.copper = Math.max(next.copper, 120000000);
+        next.spiritRoot.awakened = true;
+        next.spiritRoot.spiritStones = Math.max(next.spiritRoot.spiritStones, 1200000);
+        next.cultivationXp = Math.max(next.cultivationXp, 5000000000000);
+        next.baseAttributes = {
+          strength: Math.max(next.baseAttributes.strength, 95000000),
+          constitution: Math.max(next.baseAttributes.constitution, 95000000),
+          agility: Math.max(next.baseAttributes.agility, 95000000),
+          boneRoot: Math.max(next.baseAttributes.boneRoot, 95000000),
+          comprehension: Math.max(next.baseAttributes.comprehension, 95000000),
+        };
+        for (const skId of ['mining', 'woodcutting', 'herbalism', 'hunting', 'fishing', 'cooking', 'forging', 'alchemy', 'pillRefining', 'artifactForging'] as SkillId[]) {
+          if (next.skills[skId]) {
+            next.skills[skId].level = Math.max(next.skills[skId].level, 80);
+          }
+        }
+        for (const fl of ['flag_v8_immortal_entered', 'flag_v9_sea_of_realms_coords', 'flag_v9_dam_overlook_done']) {
+          if (!next.lore.plotFlags.includes(fl)) next.lore.plotFlags.push(fl);
+        }
+        enterImmortalDomain(next);
+        if (next.immortalDomain) {
+          next.immortalDomain.longevityRoadUnlocked = true;
+          next.immortalDomain.longevityRoadStage = 5;
+          next.immortalDomain.seaOfRealmsCoordsDiscovered = true;
+          next.immortalDomain.lawLevels.time = Math.max(next.immortalDomain.lawLevels.time, 4);
+          next.immortalDomain.lawLevels.space = Math.max(next.immortalDomain.lawLevels.space, 4);
+          next.immortalDomain.lawLevels.life_death = Math.max(next.immortalDomain.lawLevels.life_death, 4);
+          if (!next.immortalDomain.unlockedBurialImprints.includes('imprint_ten_thousand_earth')) {
+            next.immortalDomain.unlockedBurialImprints.push('imprint_ten_thousand_earth');
+          }
+        }
+        enterSeaOfRealms(next);
+        if (next.seaOfRealms) {
+          next.seaOfRealms.boat.crafted = true;
+          next.seaOfRealms.boat.level = Math.max(next.seaOfRealms.boat.level, 3);
+          next.seaOfRealms.boat.maxStability = Math.max(next.seaOfRealms.boat.maxStability, 180);
+          next.seaOfRealms.boat.stability = Math.max(next.seaOfRealms.boat.stability, 180);
+          next.seaOfRealms.boat.spatialAdapt = Math.max(next.seaOfRealms.boat.spatialAdapt, 85);
+          next.seaOfRealms.boat.darkWard = Math.max(next.seaOfRealms.boat.darkWard, 85);
+          next.seaOfRealms.boat.voyageRange = Math.max(next.seaOfRealms.boat.voyageRange, 5);
+          for (const pId of ['palace_v9_azure_beacon', 'palace_v9_myriad_crossroad', 'palace_v9_dark_tainted_hall', 'palace_v9_frontier_watch']) {
+            if (!next.seaOfRealms.repairedPalaces.includes(pId)) {
+              next.seaOfRealms.repairedPalaces.push(pId);
+            }
+          }
+          for (const rId of ['route_v9_harbor', 'route_v9_channel', 'route_v9_guiding_palace', 'route_v9_dam_frontier']) {
+            if (next.seaOfRealms.routes[rId]) {
+              next.seaOfRealms.routes[rId].status = 'stabilized';
+              next.seaOfRealms.routes[rId].anchorStabilized = true;
+            }
+          }
+          next.seaOfRealms.darkResearchStage = Math.max(next.seaOfRealms.darkResearchStage, 3);
+          next.seaOfRealms.damOverlookSurveyed = true;
+          next.seaOfRealms.damFarSideCoordsFound = true;
+          next.seaOfRealms.darkErosion = 12;
+          next.seaOfRealms.maxErosionExperienced = Math.max(next.seaOfRealms.maxErosionExperienced, 55);
+          next.seaOfRealms.voyageMarks = Math.max(next.seaOfRealms.voyageMarks, 1200);
+        }
+        enterVolume10Prelude(next);
+        if (next.ultimateAncientLand) {
+          next.ultimateAncientLand.ancientSeals = Math.max(next.ultimateAncientLand.ancientSeals, 1200);
+        }
+        // Grant Volume 10 core materials, craft tools, purification supplies & old-system materials
+        addItemToInventory(next, 'mat_v10_ultimate_gold', 30);
+        addItemToInventory(next, 'mat_v10_seal_array_mat', 30);
+        addItemToInventory(next, 'mat_v10_ancient_corpse_shard', 30);
+        addItemToInventory(next, 'mat_v10_dark_origin_sample', 30);
+        addItemToInventory(next, 'mat_v10_palace_core_shard', 30);
+        addItemToInventory(next, 'mat_v10_time_law_shard', 30);
+        addItemToInventory(next, 'mat_v10_origin_bone_shard', 30);
+        addItemToInventory(next, 'mat_v10_emperor_rune_crystal', 30);
+        addItemToInventory(next, 'item_v10_anchor_array_plate', 15);
+        addItemToInventory(next, 'item_v10_corpse_relic_analyzer', 10);
+        addItemToInventory(next, 'food_v10_dam_soul_broth', 15);
+        addItemToInventory(next, 'food_v10_dark_resist_feast', 10);
+        addItemToInventory(next, 'pill_v10_soul_ward_elixir', 15);
+        addItemToInventory(next, 'pill_v10_law_calm_pill', 10);
+        addItemToInventory(next, 'pill_v9_dark_purify_pill', 10);
+        addItemToInventory(next, 'food_v9_voyage_ration', 10);
+        addItemToInventory(next, 'ore_xuan_iron', 25);
+        addItemToInventory(next, 'wood_ironwood', 25);
+        addItemToInventory(next, 'ore_immortal_gold', 25);
+        addItemToInventory(next, 'herb_immortal_medicine', 20);
+        syncAllWorldLore(next);
+        syncImmortalDomainProgress(next);
+        syncSeaOfRealmsProgress(next);
+        syncUltimateAncientLandProgress(next);
+        syncUnlockedMaps(next);
+        const derivedV10 = computeDerivedStats(next);
+        next.currentHp = derivedV10.maxHp;
+        next.currentQi = derivedV10.maxQi;
+        showToast('沙盒：第十卷《堤坝彼岸·终极古地》跨坝前置、八大核心材料、阵盘、解析仪与镇魂补给已全部就绪！');
       } else if (action === 'grant_test_resources') {
         next.copper += 500000;
         next.spiritRoot.spiritStones += 500;
@@ -1917,8 +2038,9 @@ export default function App() {
         syncBorderWarProgress(next);
         syncImmortalDomainProgress(next);
         syncSeaOfRealmsProgress(next);
+        syncUltimateAncientLandProgress(next);
         syncUnlockedMaps(next);
-        showToast('沙盒：已完成古史、十凶传承、边荒战局、仙域葬土、界海沉浮与地图状态同步。');
+        showToast('沙盒：已完成古史、十凶传承、边荒战局、仙域葬土、界海沉浮、终极古地与地图状态同步。');
       }
       return next;
     });
@@ -1936,7 +2058,8 @@ export default function App() {
       item.id === 'exoticRealm' ||
       item.id === 'borderWar' ||
       item.id === 'immortalDomain' ||
-      item.id === 'seaOfRealms'
+      item.id === 'seaOfRealms' ||
+      item.id === 'ultimateAncientLand'
     ) {
       return pzModEnabled;
     }
@@ -2737,6 +2860,133 @@ export default function App() {
             onBuyShopItem={(shopItemId: string) =>
               mutateGame((d) => {
                 const res = purchaseSeaShopItem(d, shopItemId);
+                showToast(res.message);
+              })
+            }
+            onTravelMap={(mapId) => {
+              handleTravelMap(mapId);
+              setActiveTab('map');
+            }}
+            onOpenExplorationMap={(mapId) => {
+              setPreferredExplorationMapId(mapId);
+              setActiveTab('exploration');
+            }}
+          />
+        )}
+
+        {activeTab === 'ultimateAncientLand' && pzModEnabled && (
+          <UltimateAncientLandView
+            state={gameState}
+            onEnterPrelude={() =>
+              mutateGame((d) => {
+                const res = enterVolume10Prelude(d);
+                showToast(res.message);
+              })
+            }
+            onExecuteDamStep={(prep) =>
+              mutateGame((d) => {
+                const res = executeDamCrossingStep(d, {
+                  useBoostItem: prep.useAnchorPlate || prep.useRation,
+                });
+                showToast(res.message);
+              })
+            }
+            onTravelDamSide={(target) =>
+              mutateGame((d) => {
+                const res = travelBetweenDamSides(d, target);
+                showToast(res.message);
+              })
+            }
+            onAdvanceChapter={() =>
+              mutateGame((d) => {
+                const res = advanceVol10Chapter(d);
+                showToast(res.message);
+              })
+            }
+            onInvestigateCorpse={(siteId) =>
+              mutateGame((d) => {
+                const res = investigateCorpseSite(d, siteId);
+                showToast(res.message);
+              })
+            }
+            onExploreDarkZone={(zoneId, useArrayStabilize) =>
+              mutateGame((d) => {
+                const res = exploreDarkLandZone(d, zoneId, useArrayStabilize);
+                showToast(res.message);
+              })
+            }
+            onPurifyDarkErosion={(method: DarkPurifyMethod) =>
+              mutateGame((d) => {
+                const res = purifyDarkErosion(d, method);
+                showToast(res.message);
+              })
+            }
+            onRepairDeepPalace={(palaceId) =>
+              mutateGame((d) => {
+                const res = repairDeepGuidingPalace(d, palaceId);
+                showToast(res.message);
+              })
+            }
+            onAdvanceUalLayer={() =>
+              mutateGame((d) => {
+                const res = advanceUltimateLandLayer(d);
+                showToast(res.message);
+              })
+            }
+            onAdvanceYuanshiStage={() =>
+              mutateGame((d) => {
+                const res = advanceYuanshiUltimateStage(d);
+                showToast(res.message);
+              })
+            }
+            onAdvanceDarkOrigin={(branchId: DarkOriginBranchId) =>
+              mutateGame((d) => {
+                const res = advanceDarkOriginBranch(d, branchId);
+                showToast(res.message);
+              })
+            }
+            onAdvanceCorpseEmperorReveal={() => {
+              const next = structuredClone(latestStateRef.current);
+              const res = advanceCorpseEmperorReveal(next);
+              setGameState(next);
+              persistIfFormal(next);
+              showToast(res.message);
+              if (res.pressureEncounter) setAuraPressure(res.pressureEncounter);
+              soundEngine.playClick();
+            }}
+            onTriggerEmperorEcho={(echoId) => {
+              const next = structuredClone(latestStateRef.current);
+              const res = triggerImmortalEmperorEcho(next, echoId);
+              setGameState(next);
+              persistIfFormal(next);
+              showToast(res.message);
+              if (res.pressureEncounter) setAuraPressure(res.pressureEncounter);
+              soundEngine.playClick();
+            }}
+            onAdvanceQuasiArchive={(archiveId) =>
+              mutateGame((d) => {
+                const res = advanceQuasiArchive(d, archiveId);
+                showToast(res.message);
+              })
+            }
+            onObserveAboveHeavens={() => {
+              const next = structuredClone(latestStateRef.current);
+              const res = observeAboveHeavensChannel(next);
+              setGameState(next);
+              persistIfFormal(next);
+              showToast(res.message);
+              if (res.pressureEncounter) setAuraPressure(res.pressureEncounter);
+              soundEngine.playClick();
+            }}
+            onRunTrial={(trialId) =>
+              mutateGame((d) => {
+                const res = runVol10Trial(d, trialId);
+                showToast(res.message);
+              })
+            }
+            onBuyShopItem={(shopItemId) =>
+              mutateGame((d) => {
+                const res = purchaseVol10ShopItem(d, shopItemId);
                 showToast(res.message);
               })
             }

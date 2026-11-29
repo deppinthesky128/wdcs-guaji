@@ -17,6 +17,7 @@ import {
   VOLUME7_MAP_CHAIN,
   VOLUME8_ALL_MAP_CHAIN,
   VOLUME9_MAP_CHAIN,
+  VOLUME10_ALL_MAP_CHAIN,
 } from '../game/data/explorationData';
 import {
   formatCountdownMmSs,
@@ -153,7 +154,8 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     VOLUME6_MAP_CHAIN.includes(selectedMap.id) ||
     VOLUME7_MAP_CHAIN.includes(selectedMap.id) ||
     VOLUME8_ALL_MAP_CHAIN.includes(selectedMap.id) ||
-    VOLUME9_MAP_CHAIN.includes(selectedMap.id);
+    VOLUME9_MAP_CHAIN.includes(selectedMap.id) ||
+    VOLUME10_ALL_MAP_CHAIN.includes(selectedMap.id);
   const v1Summary =
     pzModEnabled && isExplorationChainMap
       ? getMapExplorationStatus(state, selectedMap.id)
@@ -167,7 +169,10 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       m.regionGroup !== 'immortal_domain' &&
       m.regionGroup !== 'burial_ground' &&
       m.regionGroup !== 'longevity_road' &&
-      m.regionGroup !== 'sea_of_realms'
+      m.regionGroup !== 'sea_of_realms' &&
+      m.regionGroup !== 'dam_beyond' &&
+      m.regionGroup !== 'dark_land' &&
+      m.regionGroup !== 'ultimate_ancient_land'
   );
   const eightRegionsMaps = visibleMaps.filter((m) => m.regionGroup === 'eight_regions');
   const upperRealmMaps = visibleMaps.filter(
@@ -182,6 +187,9 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
   const burialGroundMaps = visibleMaps.filter((m) => m.regionGroup === 'burial_ground');
   const longevityRoadMaps = visibleMaps.filter((m) => m.regionGroup === 'longevity_road');
   const seaOfRealmsMaps = visibleMaps.filter((m) => m.regionGroup === 'sea_of_realms');
+  const damBeyondMaps = visibleMaps.filter((m) => m.regionGroup === 'dam_beyond');
+  const darkLandMaps = visibleMaps.filter((m) => m.regionGroup === 'dark_land');
+  const ultimateAncientLandMaps = visibleMaps.filter((m) => m.regionGroup === 'ultimate_ancient_land');
   const adventureMaps = visibleMaps.filter(
     (m) =>
       m.type === 'adventure' &&
@@ -195,7 +203,10 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       m.regionGroup !== 'immortal_domain' &&
       m.regionGroup !== 'burial_ground' &&
       m.regionGroup !== 'longevity_road' &&
-      m.regionGroup !== 'sea_of_realms'
+      m.regionGroup !== 'sea_of_realms' &&
+      m.regionGroup !== 'dam_beyond' &&
+      m.regionGroup !== 'dark_land' &&
+      m.regionGroup !== 'ultimate_ancient_land'
   );
 
   return (
@@ -779,6 +790,179 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                     <div
                       className={`text-[10px] truncate mt-0.5 ${
                         active ? 'text-[#082030]' : 'text-[#8E8677]'
+                      }`}
+                    >
+                      {m.regionTheme}
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Volume 10 Dam Beyond Grouped Atlas (Mod Only — Ash-Gray Ancient Dam Stone) */}
+      {damBeyondMaps.length > 0 && (
+        <div
+          data-testid="worldmap-dam-beyond-group"
+          className="p-4 bg-gradient-to-br from-[#161514] via-[#1D1B19] to-[#141413] border border-stone-500/55 rounded-xs space-y-2.5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xs font-semibold text-stone-200 tracking-wider">
+              第十卷 · 堤坝彼岸（登陆锚点营 / 古老尸骸带 / 古兵器残骸区 / 残暴暗潮边缘 / 万古刻痕遗址）
+            </h2>
+            <span className="text-[11px] font-num text-stone-300/80">
+              已解锁 {damBeyondMaps.filter((m) => state.unlockedMaps.includes(m.id)).length} /{' '}
+              {damBeyondMaps.length} 区域
+            </span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+            {damBeyondMaps.map((m) => {
+              const unlocked = state.unlockedMaps.includes(m.id);
+              const active = selectedMapId === m.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedMapId(m.id);
+                    setActiveNpcId(null);
+                    if (unlocked) onTravelMap(m.id);
+                  }}
+                  className={`px-3 py-2 text-xs rounded-xs border text-left transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-stone-300 text-[#11100E] border-amber-300 font-semibold'
+                      : unlocked
+                        ? 'bg-[#22201D] text-[#E8E2D5] border-stone-500/40 hover:border-amber-300/60'
+                        : 'bg-[#11100F] text-[#6B655B] border-[#E8E2D5]/6'
+                  }`}
+                >
+                  <div className="truncate flex items-center gap-1">
+                    <span className="truncate">{m.name}</span>
+                    {m.type === 'safe' && (
+                      <span className="text-[10px] px-1 rounded bg-emerald-900/70 text-emerald-200 shrink-0">
+                        安全锚点
+                      </span>
+                    )}
+                    {!unlocked && <span className="shrink-0">(未解锁)</span>}
+                  </div>
+                  {m.regionTheme && (
+                    <div
+                      className={`text-[10px] truncate mt-0.5 ${
+                        active ? 'text-[#292524]' : 'text-[#8E8677]'
+                      }`}
+                    >
+                      {m.regionTheme}
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Volume 10 Dark Land Grouped Atlas (Mod Only — Black-Gold & Dusk Crimson) */}
+      {darkLandMaps.length > 0 && (
+        <div
+          data-testid="worldmap-dark-land-group"
+          className="p-4 bg-gradient-to-br from-[#171110] via-[#1C1413] to-[#120F0E] border border-amber-800/55 rounded-xs space-y-2.5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xs font-semibold text-amber-200 tracking-wider">
+              第十卷 · 黑暗之地（外围荒原 / 黑暗古战场 / 法则裂谷 / 深层接引古殿群）
+            </h2>
+            <span className="text-[11px] font-num text-amber-300/80">
+              已解锁 {darkLandMaps.filter((m) => state.unlockedMaps.includes(m.id)).length} /{' '}
+              {darkLandMaps.length} 区域
+            </span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            {darkLandMaps.map((m) => {
+              const unlocked = state.unlockedMaps.includes(m.id);
+              const active = selectedMapId === m.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedMapId(m.id);
+                    setActiveNpcId(null);
+                    if (unlocked) onTravelMap(m.id);
+                  }}
+                  className={`px-3 py-2 text-xs rounded-xs border text-left transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-amber-600 text-[#140E0C] border-amber-200 font-semibold'
+                      : unlocked
+                        ? 'bg-[#241A17] text-[#E8E2D5] border-amber-700/40 hover:border-amber-400/70'
+                        : 'bg-[#120D0C] text-[#6B655B] border-[#E8E2D5]/6'
+                  }`}
+                >
+                  <div className="truncate flex items-center gap-1">
+                    <span className="truncate">{m.name}</span>
+                    {!unlocked && <span className="shrink-0">(未解锁)</span>}
+                  </div>
+                  {m.regionTheme && (
+                    <div
+                      className={`text-[10px] truncate mt-0.5 ${
+                        active ? 'text-[#2C1A12]' : 'text-[#8E8677]'
+                      }`}
+                    >
+                      {m.regionTheme}
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Volume 10 Ultimate Ancient Land Grouped Atlas (Mod Only — Stark Pale-Ink Stone) */}
+      {ultimateAncientLandMaps.length > 0 && (
+        <div
+          data-testid="worldmap-ultimate-ancient-land-group"
+          className="p-4 bg-gradient-to-br from-[#121316] via-[#191B20] to-[#0E0F12] border border-zinc-500/55 rounded-xs space-y-2.5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xs font-semibold text-zinc-100 tracking-wider">
+              第十卷 · 终极古地（外围石山 / 古史碑林 / 终极黑暗屏障[非刷怪] / 上苍通道远眺台[严封]）
+            </h2>
+            <span className="text-[11px] font-num text-zinc-300/80">
+              已解锁 {ultimateAncientLandMaps.filter((m) => state.unlockedMaps.includes(m.id)).length} /{' '}
+              {ultimateAncientLandMaps.length} 区域
+            </span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            {ultimateAncientLandMaps.map((m) => {
+              const unlocked = state.unlockedMaps.includes(m.id);
+              const active = selectedMapId === m.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedMapId(m.id);
+                    setActiveNpcId(null);
+                    if (unlocked) onTravelMap(m.id);
+                  }}
+                  className={`px-3 py-2 text-xs rounded-xs border text-left transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-zinc-200 text-[#0F1013] border-white font-semibold'
+                      : unlocked
+                        ? 'bg-[#1E2026] text-[#E8E2D5] border-zinc-500/40 hover:border-zinc-300/70'
+                        : 'bg-[#0F1013] text-[#6B655B] border-[#E8E2D5]/6'
+                  }`}
+                >
+                  <div className="truncate flex items-center gap-1">
+                    <span className="truncate">{m.name}</span>
+                    {!unlocked && <span className="shrink-0">(未解锁)</span>}
+                  </div>
+                  {m.regionTheme && (
+                    <div
+                      className={`text-[10px] truncate mt-0.5 ${
+                        active ? 'text-[#27272A]' : 'text-[#8E8677]'
                       }`}
                     >
                       {m.regionTheme}

@@ -35,6 +35,7 @@ import { auditTalentsIntegrity } from '../game/systems/talentsSystem';
 import { runVolume7WarDiagnostics } from '../game/systems/borderWarSystem';
 import { runVolume8Diagnostics } from '../game/systems/immortalDomainSystem';
 import { runVolume9Diagnostics } from '../game/systems/seaVoyageSystem';
+import { runVolume10Diagnostics } from '../game/systems/ultimateAncientLandSystem';
 import { GameState } from '../game/types';
 
 export type SandboxActionType =
@@ -48,6 +49,7 @@ export type SandboxActionType =
   | 'simulate_volume7_ready'
   | 'simulate_volume8_ready'
   | 'simulate_volume9_ready'
+  | 'simulate_volume10_ready'
   | 'grant_test_resources'
   | 'sync_all';
 
@@ -95,6 +97,7 @@ export const DeveloperDiagnosticsView: React.FC<DeveloperDiagnosticsViewProps> =
   const warDiagnostics = useMemo(() => runVolume7WarDiagnostics(state), [state]);
   const v8Diagnostics = useMemo(() => runVolume8Diagnostics(state), [state]);
   const v9Diagnostics = useMemo(() => runVolume9Diagnostics(state), [state]);
+  const v10Diagnostics = useMemo(() => runVolume10Diagnostics(state), [state]);
 
   const unreachableMaterials = supplyAudit.filter((s) => s.status === 'unreachable_error');
   const integrityFails = integrityChecks.filter((c) => c.status === 'fail');
@@ -434,6 +437,47 @@ export const DeveloperDiagnosticsView: React.FC<DeveloperDiagnosticsViewProps> =
                   key={chk.code}
                   data-testid={`v9-diag-${chk.code}`}
                   className="p-3 bg-[#102030] rounded-xs border border-cyan-500/25 flex items-start justify-between gap-2 text-xs"
+                >
+                  <div>
+                    <div className="font-semibold text-[#F5EFE3]">
+                      [{chk.code}] {chk.label}
+                    </div>
+                    <div className="text-[11px] text-[#A8A090] font-num mt-0.5">{chk.detail}</div>
+                  </div>
+                  <span
+                    className={`px-2 py-0.5 text-[11px] font-bold rounded-xs uppercase shrink-0 ${
+                      chk.status === 'pass'
+                        ? 'bg-[#4C9A7A]/18 text-[#7EC8A7]'
+                        : chk.status === 'warn'
+                          ? 'bg-[#C9A96E]/18 text-[#E2C896]'
+                          : 'bg-[#B84A39]/25 text-[#E88A7C]'
+                    }`}
+                  >
+                    {chk.status}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section
+            data-testid="vol10-diagnostics"
+            className="p-5 bg-[#121110] border border-stone-600/60 rounded-xs space-y-3"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-serif-title text-base font-bold text-stone-100">
+                第十卷《堤坝彼岸·终极古地》专项诊断（10.1–10.15 · 共 {v10Diagnostics.length} 项）
+              </h2>
+              <span className="text-xs font-num text-emerald-300">
+                通过 {v10Diagnostics.filter((w) => w.status === 'pass').length} / {v10Diagnostics.length}
+              </span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+              {v10Diagnostics.map((chk) => (
+                <div
+                  key={chk.code}
+                  data-testid={`v10-diag-${chk.code}`}
+                  className="p-3 bg-[#1A1816] rounded-xs border border-stone-700/60 flex items-start justify-between gap-2 text-xs"
                 >
                   <div>
                     <div className="font-semibold text-[#F5EFE3]">
@@ -1015,6 +1059,20 @@ export const DeveloperDiagnosticsView: React.FC<DeveloperDiagnosticsViewProps> =
                 </div>
                 <div className="text-[11px] text-[#9A9386] mt-1">
                   突破仙王境（开启全界海层级权限）、完成第八卷长生古路取得界海初标、发放八大界海核心材料/渡舟修补套件/古殿稳固印/灵鱼羹/净心丹与旧采集工坊技能，直测九大界海页签/六大世界碎片/四大接引古殿/七渠道净暗与堤坝前沿封印
+                </div>
+              </button>
+
+              <button
+                type="button"
+                data-testid="sandbox-vol10-ready-btn"
+                onClick={() => onSandboxAction('simulate_volume10_ready')}
+                className="p-3 text-left bg-[#161513] hover:bg-[#211E1B] border border-stone-500/70 rounded-xs cursor-pointer"
+              >
+                <div className="text-xs font-bold text-stone-100">
+                  3J. 模拟第十卷《堤坝彼岸·终极古地》就绪
+                </div>
+                <div className="text-[11px] text-[#9A9386] mt-1">
+                  补齐第九卷前置（仙王境/渡舟 Lv.3/4 古殿/暗研 3 阶/望坝观测）、发放第十卷八大核心材料/阵盘/解析仪/镇魂丹膳与生活技能 Lv.80，直测九大终极古地页签/七步跨坝/尸骸带/黑暗之地/四重深层古殿/原始真解/尸骸仙帝六阶揭秘与上苍远眺封印
                 </div>
               </button>
 

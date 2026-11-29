@@ -51,6 +51,11 @@ import {
   syncSeaOfRealmsProgress,
 } from './seaVoyageSystem';
 import {
+  cloneUltimateAncientLandState,
+  createInitialUltimateAncientLandState,
+  syncUltimateAncientLandProgress,
+} from './ultimateAncientLandSystem';
+import {
   decryptSavePayload,
   encryptSavePayload,
   isEncryptedSaveToken,
@@ -142,6 +147,7 @@ export function createInitialGameState(playerName = '无名少侠', now = Date.n
     borderWar: createInitialBorderWarState(now),
     immortalDomain: createInitialImmortalDomainState(now),
     seaOfRealms: createInitialSeaOfRealmsState(),
+    ultimateAncientLand: createInitialUltimateAncientLandState(),
     combatBuild: createInitialCombatBuildState(),
     talents: createInitialTalentsState(),
     beyondDaoBonuses: {
@@ -468,6 +474,7 @@ function parsePlainSaveJson(raw: string): GameState | null {
       borderWar: cloneBorderWarState(data.borderWar),
       immortalDomain: cloneImmortalDomainState(data.immortalDomain),
       seaOfRealms: cloneSeaOfRealmsState(data.seaOfRealms),
+      ultimateAncientLand: cloneUltimateAncientLandState(data.ultimateAncientLand),
       combatBuild: data.combatBuild
         ? {
             ...fallback.combatBuild,
@@ -537,6 +544,7 @@ function parsePlainSaveJson(raw: string): GameState | null {
       syncBorderWarProgress(merged);
       syncImmortalDomainProgress(merged);
       syncSeaOfRealmsProgress(merged);
+      syncUltimateAncientLandProgress(merged);
     } else {
       syncUnlockedMaps(merged);
     }

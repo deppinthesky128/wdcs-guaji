@@ -567,7 +567,10 @@ export interface MapDefinition {
     | 'immortal_domain'
     | 'burial_ground'
     | 'longevity_road'
-    | 'sea_of_realms';
+    | 'sea_of_realms'
+    | 'dam_beyond'
+    | 'dark_land'
+    | 'ultimate_ancient_land';
   regionOrder?: number;
   regionTheme?: string;
   /** Macro world hierarchy path (e.g. ['九天十地', '边荒区域', '帝关']) */
@@ -2985,6 +2988,289 @@ export interface SeaOfRealmsState {
   lastActionNote?: string;
 }
 
+// =========================================================================
+// Stage 14 (Volume 10): 《堤坝彼岸·终极古地》 — Dam Crossing (7 Steps),
+// Ancient Corpse Belt, Dark Land, Deep Guiding Palaces, Ultimate Ancient Land,
+// Yuanshi Zhenjie Ultimate Clues, Dark Origin Research, Corpse Emperor Reveal
+// (Non-Challengeable!), Immortal Emperor Historical Echo & Above Heavens Seal
+// (100% Mod-Scoped: modId: 'perfect_zhetian')
+// =========================================================================
+
+export type Vol10ChapterId = 1 | 2 | 3 | 4 | 5 | 6 | 7;
+
+export type Vol10StoryTag = '原著确认事件' | '游戏补充视角' | '游戏原创扩展';
+
+export type DarkOriginBranchId =
+  | 'matter_structure'
+  | 'dark_law'
+  | 'erosion_source'
+  | 'soul_interference'
+  | 'emperor_law_trace'
+  | 'dark_barrier';
+
+export interface Vol10ChapterDef {
+  chapter: Vol10ChapterId;
+  title: string;
+  subtitle: string;
+  storyTag: Vol10StoryTag;
+  summary: string;
+  narrativeText: string;
+  unlocksMaps: string[];
+  grantsPlotFlag: string;
+  modId: ModPackId;
+}
+
+export interface DamCrossingStepDef {
+  step: 1 | 2 | 3 | 4 | 5 | 6 | 7;
+  id: string;
+  title: string;
+  summary: string;
+  narrativeText: string;
+  recommendedSkillId: SkillId;
+  recommendedSkillLevel: number;
+  optionalBoostItemId: string;
+  erosionPressure: number;
+  stabilityWear: number;
+  grantsPlotFlag: string;
+  modId: ModPackId;
+}
+
+export interface AncientCorpseSiteDef {
+  id: string;
+  mapId: string;
+  name: string;
+  storyTag: Vol10StoryTag;
+  /** Unidentified ancient sovereigns stay strictly labeled as 未知强者 */
+  recordedIdentityLabel: string;
+  eraNote: string;
+  summary: string;
+  weaponFragmentNote: string;
+  grantsCompleteKingWeapon: false;
+  rewardItemId: string;
+  rewardItemCount: number;
+  rewardSeals: number;
+  erosionRisk: number;
+  grantsPlotFlag: string;
+  modId: ModPackId;
+}
+
+export interface DarkLandZoneRuleDef {
+  id: string;
+  mapId: string;
+  name: string;
+  storyTag: Vol10StoryTag;
+  darkDensityLabel: string;
+  darkDensityLevel: 1 | 2 | 3 | 4 | 5 | 6;
+  baseErosionGain: number;
+  arrayStabilizable: boolean;
+  environmentRuleSummary: string;
+  specialDiscoverySummary: string;
+  rewardItemId: string;
+  rewardSeals: number;
+  /** Anti-infinite-erosion-farm cap per zone survey cycle */
+  maxRewardedSurveysPerCycle: number;
+  modId: ModPackId;
+}
+
+export interface DeepGuidingPalaceDef {
+  id: string;
+  tier: 'outer' | 'middle' | 'deep' | 'terminus';
+  tierLabel: string;
+  name: string;
+  storyTag: Vol10StoryTag;
+  hazardType: 'spatial_shift' | 'time_anomaly' | 'memory_interference' | 'dark_taint';
+  hazardLabel: string;
+  hazardCounterNote: string;
+  prereqPalaceId?: string;
+  requiredItems: { itemId: string; count: number }[];
+  requiredSkill: { skillId: SkillId; level: number };
+  /** Guaranteed NEVER to randomly teleport player to an unreturnable map */
+  preventsUnreturnableTeleport: true;
+  unlocksMaps: string[];
+  grantsPlotFlag: string;
+  rewardSeals: number;
+  modId: ModPackId;
+}
+
+export interface UltimateLandLayerDef {
+  layer: 1 | 2 | 3 | 4 | 5;
+  id: string;
+  name: string;
+  mapId: string;
+  storyTag: Vol10StoryTag;
+  ordinaryIdleGrindingAllowed: boolean;
+  summary: string;
+  narrativeText: string;
+  requiredPalacesMin: number;
+  requiredDarkOriginTotalMin: number;
+  grantsPlotFlag: string;
+  modId: ModPackId;
+}
+
+export interface YuanshiUltimateStageDef {
+  stage: 1 | 2 | 3 | 4 | 5;
+  id: string;
+  title: string;
+  summary: string;
+  narrativeText: string;
+  requiredItems: { itemId: string; count: number }[];
+  passiveComprehensionBonusPct: number;
+  /** Strictly preserves 458 talents as permanent passive */
+  addsActiveSkillToBar: false;
+  grantsPlotFlag: string;
+  modId: ModPackId;
+}
+
+export interface DarkOriginBranchDef {
+  id: DarkOriginBranchId;
+  name: string;
+  summary: string;
+  maxLevel: number; // 3
+  requiredItemId: string;
+  requiredItemCountPerLevel: number;
+  darkResistBonusPerLevel: number;
+  soulStabilityBonusPerLevel: number;
+  /** Strictly false: NEVER grants Immortal Emperor power directly */
+  grantsEmperorPower: false;
+  modId: ModPackId;
+}
+
+export interface CorpseEmperorRevealStageDef {
+  stage: 1 | 2 | 3 | 4 | 5 | 6;
+  id: string;
+  displayLabel: string;
+  identityRevealed: boolean;
+  summary: string;
+  narrativeText: string;
+  requiredLayerMin: number;
+  requiredDarkOriginTotalMin: number;
+  /** Hard canon locks on Corpse Emperor true form */
+  challengeable: false;
+  attackable: false;
+  farmable: false;
+  showCombatPanel: false;
+  dropsEmperorArtifact: false;
+  grantsPlotFlag: string;
+  modId: ModPackId;
+}
+
+export interface DarkQuasiEmperorArchiveDef {
+  id: string;
+  maskedTitle: string;
+  storyTag: Vol10StoryTag;
+  /** Locked figures remain strictly masked as 未知准仙帝级存在 */
+  identityLocked: boolean;
+  canonProtectionNote: string;
+  summary: string;
+  stages: {
+    stage: 1 | 2 | 3;
+    heading: string;
+    recordText: string;
+    grantsPlotFlag: string;
+    rewardSeals: number;
+    rewardXp: number;
+  }[];
+  modId: ModPackId;
+}
+
+export interface ImmortalEmperorEchoDef {
+  id: string;
+  title: string;
+  storyTag: Vol10StoryTag;
+  themeLabel: string;
+  summary: string;
+  narrativeLines: string[];
+  playerRoleNote: string;
+  /** Strictly non-combat historical event; NEVER replaces Shi Hao */
+  isCombatBossFight: false;
+  replacesShiHaoFinalBattle: false;
+  requiredLayerMin: number;
+  rewardSeals: number;
+  rewardXp: number;
+  grantsPlotFlag: string;
+  modId: ModPackId;
+}
+
+export interface Vol10TrialDef {
+  id: string;
+  name: string;
+  storyTag: Vol10StoryTag;
+  mapId: string;
+  description: string;
+  recommendedRealmIndex: number;
+  recommendedPower: number;
+  erosionRisk: number;
+  favoredStyles: CombatStyleId[];
+  rewards: {
+    ancientSeals: number;
+    cultivationXp: number;
+    items: { itemId: string; count: number }[];
+    plotFlag?: string;
+  };
+  modId: ModPackId;
+}
+
+export interface Vol10ShopItemDef {
+  id: string;
+  name: string;
+  storyTag: Vol10StoryTag;
+  costSeals: number;
+  maxPurchases?: number;
+  description: string;
+  rewardItemId?: string;
+  rewardItemCount?: number;
+  rewardTechniqueId?: string;
+  rewardTitle?: string;
+  isImmortalEmperorArtifact: false;
+  isTopKingWeapon: false;
+  modId: ModPackId;
+}
+
+export interface UltimateAncientLandState {
+  enteredAt: number | null;
+  currentChapter: Vol10ChapterId;
+  completedChapters: Vol10ChapterId[];
+  /** Ancient Seals (古地印记) currency for Volume 10 */
+  ancientSeals: number;
+  /** 0..7 Dam Crossing interactive steps completed */
+  damCrossingStep: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
+  damCrossingFailures: number;
+  damBeyondAnchorStabilized: boolean;
+  roundTripsCompleted: number;
+  /** Investigated Ancient Corpse & Weapon Remnant sites */
+  investigatedCorpseSites: string[];
+  recoveredWeaponFragments: number;
+  /** Dark Land zone survey counts (anti-infinite-erosion-farm bounded) */
+  darkLandZoneSurveys: Record<string, number>;
+  stabilizedDarkZones: string[];
+  /** Repaired Deep Guiding Palaces (outer/middle/deep/terminus) */
+  repairedDeepPalaces: string[];
+  /** 0..5 Ultimate Ancient Land layer progress */
+  ultimateLandLayer: 0 | 1 | 2 | 3 | 4 | 5;
+  /** 0..5 Yuanshi Zhenjie Ultimate Clue Study progress */
+  yuanshiUltimateStage: 0 | 1 | 2 | 3 | 4 | 5;
+  /** 6 High-Tier Dark Origin Research branches (each 0..3) */
+  darkOriginBranches: Record<DarkOriginBranchId, number>;
+  /** 0..6 Progressive Corpse Emperor Identity Reveal (stage >= 5 reveals identity; NEVER challengeable!) */
+  corpseEmperorRevealStage: 0 | 1 | 2 | 3 | 4 | 5 | 6;
+  /** Triggered IMMORTAL_EMPEROR_HISTORICAL_ECHO event IDs */
+  triggeredEmperorEchoIds: string[];
+  /** Locked Quasi-Emperor / Canon character archive progress */
+  quasiArchiveStages: Record<string, number>;
+  /** Above Heavens channel overlook state (strictly SEALED in Volume 10!) */
+  aboveHeavensChannelObserved: boolean;
+  aboveHeavensCoordsFound: boolean;
+  /** Hard seal invariants for Volume 10 */
+  aboveHeavensSealed: true;
+  corpseEmperorTrueFormChallengeable: false;
+  ultimateCoreDeepSealed: true;
+  playerReplacesShiHaoFinalBattle: false;
+  clearedTrials: Record<string, number>;
+  purchasedShopCounts: Record<string, number>;
+  chronicleLogs: { id: string; tag: 'dam' | 'corpse' | 'dark_land' | 'palace' | 'ual' | 'echo'; text: string; timestamp: number }[];
+  lastActionNote?: string;
+}
+
 export interface ModInstallRecord {
   enabled: boolean;
   version: string;
@@ -3009,6 +3295,7 @@ export interface ModPackSaveBucket {
   borderWar?: BorderWarState;
   immortalDomain?: ImmortalDomainState;
   seaOfRealms?: SeaOfRealmsState;
+  ultimateAncientLand?: UltimateAncientLandState;
   modQuests: Record<string, QuestStateEntry>;
   pityCounters: Record<string, number>;
   modTalents?: Record<string, TalentProgress>;
@@ -3090,6 +3377,7 @@ export interface GameState {
   borderWar?: BorderWarState;
   immortalDomain?: ImmortalDomainState;
   seaOfRealms?: SeaOfRealmsState;
+  ultimateAncientLand?: UltimateAncientLandState;
   combatBuild: CombatBuildState;
   talents: TalentsState;
   beyondDaoBonuses: BeyondDaoBonuses;

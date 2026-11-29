@@ -46,6 +46,14 @@ import {
   VOLUME9_NODES,
   VOLUME9_PUZZLES,
 } from './seaOfRealmsWorldData';
+import {
+  VOLUME10_ALL_MAP_CHAIN,
+  VOLUME10_DAM_MAP_CHAIN,
+  VOLUME10_DARK_MAP_CHAIN,
+  VOLUME10_NODES,
+  VOLUME10_PUZZLES,
+  VOLUME10_UAL_MAP_CHAIN,
+} from './ultimateAncientLandWorldData';
 
 /**
  * 第一卷《石村与大荒》完整探索地图链路与 6 大类公平可解谜题数据
@@ -79,6 +87,10 @@ export {
   VOLUME8_LONGEVITY_ROAD_MAP_ID,
   VOLUME8_ALL_MAP_CHAIN,
   VOLUME9_MAP_CHAIN,
+  VOLUME10_DAM_MAP_CHAIN,
+  VOLUME10_DARK_MAP_CHAIN,
+  VOLUME10_UAL_MAP_CHAIN,
+  VOLUME10_ALL_MAP_CHAIN,
 };
 
 export const ALL_EXPLORATION_MAP_CHAINS: string[] = [
@@ -91,6 +103,7 @@ export const ALL_EXPLORATION_MAP_CHAINS: string[] = [
   ...VOLUME7_MAP_CHAIN,
   ...VOLUME8_ALL_MAP_CHAIN,
   ...VOLUME9_MAP_CHAIN,
+  ...VOLUME10_ALL_MAP_CHAIN,
 ];
 
 export const EXPLORATION_PUZZLES: Record<string, PuzzleDefinition> = {
@@ -613,6 +626,7 @@ export const EXPLORATION_PUZZLES: Record<string, PuzzleDefinition> = {
   ...VOLUME7_PUZZLES,
   ...VOLUME8_PUZZLES,
   ...VOLUME9_PUZZLES,
+  ...VOLUME10_PUZZLES,
 };
 
 export const EXPLORATION_NODES: ExplorationNodeDefinition[] = [
@@ -1359,6 +1373,7 @@ export const EXPLORATION_NODES: ExplorationNodeDefinition[] = [
   ...VOLUME7_NODES,
   ...VOLUME8_NODES,
   ...VOLUME9_NODES,
+  ...VOLUME10_NODES,
 ];
 
 export const EXPLORATION_NODE_MAP: Record<string, ExplorationNodeDefinition> = Object.fromEntries(

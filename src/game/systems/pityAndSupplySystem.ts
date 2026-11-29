@@ -45,6 +45,15 @@ import {
   SEA_TRIALS,
   SEA_VOYAGE_EVENTS,
 } from '../data/seaOfRealmsSystemsData';
+import {
+  ANCIENT_CORPSE_SITES,
+  DARK_LAND_ZONE_RULES,
+  DARK_ORIGIN_BRANCHES,
+  DEEP_GUIDING_PALACES,
+  VOL10_SHOP_ITEMS,
+  VOL10_TRIALS,
+  YUANSHI_ULTIMATE_STAGES,
+} from '../data/ultimateAncientLandSystemsData';
 import { BOAT_UPGRADE_TIERS } from './seaVoyageSystem';
 import { DropEntry, GameState, ItemDefinition, MonsterDefinition } from '../types';
 import { getDisplayItem, getDisplayMap, getDisplayMonster, isModEnabled } from './modSystem';
@@ -306,6 +315,19 @@ export function auditMaterialSupplyChain(state: GameState): MaterialSupplyAuditE
         recordUsage(reqItem.itemId, `黑暗侵蚀防护研究:${res.title}`);
       }
     }
+    for (const dpal of DEEP_GUIDING_PALACES) {
+      for (const reqItem of dpal.requiredItems) {
+        recordUsage(reqItem.itemId, `深层接引古殿修复:${dpal.name}`);
+      }
+    }
+    for (const ys of YUANSHI_ULTIMATE_STAGES) {
+      for (const reqItem of ys.requiredItems) {
+        recordUsage(reqItem.itemId, `原始真解终极篇参悟:${ys.title}`);
+      }
+    }
+    for (const dob of DARK_ORIGIN_BRANCHES) {
+      recordUsage(dob.requiredItemId, `黑暗本源研究:${dob.name}`);
+    }
   }
 
   // Build real source index
@@ -454,6 +476,22 @@ export function auditMaterialSupplyChain(state: GameState): MaterialSupplyAuditE
     }
     for (const ev of SEA_VOYAGE_EVENTS) {
       addSource(ev.rewardItemId, `界海航渡事件:${ev.title}`);
+    }
+    for (const sh of VOL10_SHOP_ITEMS) {
+      if (sh.rewardItemId) {
+        addSource(sh.rewardItemId, `彼岸印记兑换:${sh.name}`);
+      }
+    }
+    for (const tr of VOL10_TRIALS) {
+      for (const it of tr.rewards.items) {
+        addSource(it.itemId, `第十卷彼岸试炼:${tr.name}`);
+      }
+    }
+    for (const cs of ANCIENT_CORPSE_SITES) {
+      addSource(cs.rewardItemId, `古代尸骸带调查:${cs.name}`);
+    }
+    for (const dz of DARK_LAND_ZONE_RULES) {
+      addSource(dz.rewardItemId, `黑暗之地勘测:${dz.name}`);
     }
   }
 

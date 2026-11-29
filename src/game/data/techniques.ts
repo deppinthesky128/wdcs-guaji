@@ -13,6 +13,7 @@ import { VOLUME6_QUESTS, VOLUME6_TECHNIQUES } from './exoticRealmWorldData';
 import { VOLUME7_QUESTS, VOLUME7_TECHNIQUES } from './battlefieldData';
 import { VOLUME8_QUESTS, VOLUME8_TECHNIQUES } from './immortalDomainWorldData';
 import { VOLUME9_QUESTS, VOLUME9_TECHNIQUES } from './seaOfRealmsWorldData';
+import { VOLUME10_QUESTS, VOLUME10_TECHNIQUES } from './ultimateAncientLandWorldData';
 
 export const TECHNIQUES: Record<string, TechniqueDefinition> = {
   tech_basic_qi: {
@@ -321,6 +322,7 @@ export const TECHNIQUES: Record<string, TechniqueDefinition> = {
   ...VOLUME7_TECHNIQUES,
   ...VOLUME8_TECHNIQUES,
   ...VOLUME9_TECHNIQUES,
+  ...VOLUME10_TECHNIQUES,
 };
 
 export const QUESTS: QuestDefinition[] = [
@@ -555,6 +557,7 @@ export const QUESTS: QuestDefinition[] = [
   ...VOLUME7_QUESTS,
   ...VOLUME8_QUESTS,
   ...VOLUME9_QUESTS,
+  ...VOLUME10_QUESTS,
 ];
 
 export const SECTS: Record<string, SectDefinition> = {

@@ -13,6 +13,7 @@ import { evaluateExoticRealmBonuses } from './exoticRealmSystem';
 import { evaluateBorderWarBonuses } from './borderWarSystem';
 import { evaluateImmortalDomainBonuses } from './immortalDomainSystem';
 import { evaluateSeaOfRealmsBonuses } from './seaVoyageSystem';
+import { evaluateUltimateAncientLandBonuses } from './ultimateAncientLandSystem';
 
 export const MIN_SINGLE_BASE_ATTRIBUTE = 1;
 export const MAX_SINGLE_BASE_ATTRIBUTE = 100_000_000;
@@ -418,6 +419,15 @@ export function computeDerivedStats(state: GameState): DerivedStats {
   if (seaBonus.hpPct !== 0) maxHp = Math.round(maxHp * Math.max(0.5, 1 + seaBonus.hpPct));
   if (seaBonus.cultivationPct !== 0) {
     cultivationMult *= Math.max(0.5, 1 + seaBonus.cultivationPct);
+  }
+
+  // 10h. Stage 14: Volume 10 Dam Beyond, Deep Guiding Palaces, Yuanshi Zhenjie & Dark Origin Bonuses (Mod-only)
+  const ualBonus = evaluateUltimateAncientLandBonuses(state);
+  if (ualBonus.atkPct !== 0) atk = Math.round(atk * Math.max(0.5, 1 + ualBonus.atkPct));
+  if (ualBonus.defPct !== 0) def = Math.round(def * Math.max(0.5, 1 + ualBonus.defPct));
+  if (ualBonus.hpPct !== 0) maxHp = Math.round(maxHp * Math.max(0.5, 1 + ualBonus.hpPct));
+  if (ualBonus.cultivationPct !== 0) {
+    cultivationMult *= Math.max(0.5, 1 + ualBonus.cultivationPct);
   }
 
   if (styleElementDmgPct > 0) {

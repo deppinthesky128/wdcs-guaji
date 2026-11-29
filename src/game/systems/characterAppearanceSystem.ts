@@ -40,6 +40,10 @@ import { cloneExoticRealmState, syncExoticRealmProgress } from './exoticRealmSys
 import { cloneBorderWarState, syncBorderWarProgress } from './borderWarSystem';
 import { cloneImmortalDomainState, syncImmortalDomainProgress } from './immortalDomainSystem';
 import { cloneSeaOfRealmsState, syncSeaOfRealmsProgress } from './seaVoyageSystem';
+import {
+  cloneUltimateAncientLandState,
+  syncUltimateAncientLandProgress,
+} from './ultimateAncientLandSystem';
 
 export function createInitialWorldLoreState(): WorldLoreState {
   return {
@@ -84,7 +88,7 @@ export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPa
   const bucket: ModPackSaveBucket = {
     modId,
     modVersion: MOD_PACKS[modId].version,
-    schemaVersion: 7,
+    schemaVersion: 8,
     savedAt: Date.now(),
     updatedAt: Date.now(),
     lore: JSON.parse(JSON.stringify(state.lore ?? createInitialWorldLoreState())),
@@ -97,6 +101,7 @@ export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPa
     borderWar: cloneBorderWarState(state.borderWar),
     immortalDomain: cloneImmortalDomainState(state.immortalDomain),
     seaOfRealms: cloneSeaOfRealmsState(state.seaOfRealms),
+    ultimateAncientLand: cloneUltimateAncientLandState(state.ultimateAncientLand),
     modQuests,
     pityCounters: { ...(state.pityCounters ?? {}) },
     modTalents,
@@ -127,6 +132,7 @@ export function syncAllWorldLore(state: GameState): void {
   syncBorderWarProgress(state);
   syncImmortalDomainProgress(state);
   syncSeaOfRealmsProgress(state);
+  syncUltimateAncientLandProgress(state);
   syncUnlockedMaps(state);
   syncQuestProgress(state);
   snapshotModSaveBucket(state, 'perfect_zhetian');
@@ -262,6 +268,9 @@ export function toggleModPack(
     }
     if (bucket.seaOfRealms) {
       state.seaOfRealms = cloneSeaOfRealmsState(bucket.seaOfRealms);
+    }
+    if (bucket.ultimateAncientLand) {
+      state.ultimateAncientLand = cloneUltimateAncientLandState(bucket.ultimateAncientLand);
     }
     state.pityCounters = { ...(state.pityCounters ?? {}), ...(bucket.pityCounters ?? {}) };
     for (const [qid, qp] of Object.entries(bucket.modQuests ?? {})) {

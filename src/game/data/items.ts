@@ -10,6 +10,7 @@ import { VOLUME6_ITEMS } from './exoticRealmWorldData';
 import { VOLUME7_ITEMS } from './battlefieldData';
 import { VOLUME8_ITEMS } from './immortalDomainWorldData';
 import { VOLUME9_ITEMS } from './seaOfRealmsWorldData';
+import { VOLUME10_ITEMS } from './ultimateAncientLandWorldData';
 
 export const RARITY_META: Record<
   ItemRarity,
@@ -1513,6 +1514,7 @@ export const ITEMS: Record<string, ItemDefinition> = {
   ...VOLUME7_ITEMS,
   ...VOLUME8_ITEMS,
   ...VOLUME9_ITEMS,
+  ...VOLUME10_ITEMS,
   ...VOLUME2_ITEMS,
   ...ENDGAME_ITEMS,
 };

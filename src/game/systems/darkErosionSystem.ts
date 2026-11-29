@@ -277,10 +277,21 @@ export function getDarkErosionResistance(state: GameState): DarkErosionResistanc
   const burialImprintBonus = Math.min(0.08, activeBurialCount * 0.04);
   const alchemyLv = Math.max(state.skills?.alchemy?.level ?? 1, state.skills?.pillRefining?.level ?? 1);
   const alchemySkillBonus = Math.min(0.06, Math.floor(alchemyLv / 20) * 0.012);
+  const vol10DarkOriginTotal = Object.values(state.ultimateAncientLand?.darkOriginBranches ?? {}).reduce(
+    (s, lv) => s + lv,
+    0
+  );
+  const vol10DarkOriginBonus = Math.min(0.08, vol10DarkOriginTotal * 0.006);
 
   const totalResistPct = Math.min(
     0.78,
-    realmBonus + boatWardBonus + researchBonus + immortalLawBonus + burialImprintBonus + alchemySkillBonus
+    realmBonus +
+      boatWardBonus +
+      researchBonus +
+      immortalLawBonus +
+      burialImprintBonus +
+      alchemySkillBonus +
+      vol10DarkOriginBonus
   );
 
   return {
@@ -482,18 +493,25 @@ export function purifyDarkErosion(
 
   let costDesc = '';
   if (method === 'purify_pill') {
-    if (getItemCount(state, 'pill_v9_dark_purify_pill') < 1) {
+    if (getItemCount(state, 'pill_v9_dark_purify_pill') >= 1) {
+      removeItemFromInventory(state, 'pill_v9_dark_purify_pill', 1);
+      costDesc = '消耗 清明祛暗净心丹 ×1';
+    } else if (getItemCount(state, 'pill_v10_soul_ward_elixir') >= 1) {
+      removeItemFromInventory(state, 'pill_v10_soul_ward_elixir', 1);
+      costDesc = '消耗 彼岸镇魂护神丹 ×1';
+    } else if (getItemCount(state, 'pill_v10_law_calm_pill') >= 1) {
+      removeItemFromInventory(state, 'pill_v10_law_calm_pill', 1);
+      costDesc = '消耗 古地平法清灵丹 ×1';
+    } else {
       return {
         ok: false,
         method,
         reducedBy: 0,
         remainingErosion: sea.darkErosion,
         tier: getDarkErosionTier(sea.darkErosion),
-        message: '背包中缺少【清明祛暗净心丹 ×1】，可改用其他 6 种净化渠道或在工坊炼制。',
+        message: '背包中缺少【清明祛暗净心丹 / 彼岸镇魂护神丹 / 古地平法清灵丹 ×1】，可改用其他 6 种净化渠道或在工坊炼制。',
       };
     }
-    removeItemFromInventory(state, 'pill_v9_dark_purify_pill', 1);
-    costDesc = '消耗 清明祛暗净心丹 ×1';
   } else if (method === 'array_formation') {
     if (!sea.boat.crafted) {
       return {
@@ -522,7 +540,13 @@ export function purifyDarkErosion(
     }
     costDesc = '运转仙道法则清辉';
   } else if (method === 'life_resource') {
-    if (getItemCount(state, 'food_v9_law_adapt_feast') >= 1) {
+    if (getItemCount(state, 'food_v10_dark_resist_feast') >= 1) {
+      removeItemFromInventory(state, 'food_v10_dark_resist_feast', 1);
+      costDesc = '食用 黑暗之地镇魄仙宴 ×1';
+    } else if (getItemCount(state, 'food_v10_dam_soul_broth') >= 1) {
+      removeItemFromInventory(state, 'food_v10_dam_soul_broth', 1);
+      costDesc = '食用 堤坝镇魂灵鱼汤 ×1';
+    } else if (getItemCount(state, 'food_v9_law_adapt_feast') >= 1) {
       removeItemFromInventory(state, 'food_v9_law_adapt_feast', 1);
       costDesc = '食用 法则适应宝膳 ×1';
     } else if (getItemCount(state, 'food_v9_voyage_ration') >= 1) {
@@ -541,7 +565,7 @@ export function purifyDarkErosion(
         reducedBy: 0,
         remainingErosion: sea.darkErosion,
         tier: getDarkErosionTier(sea.darkErosion),
-        message: '需持有 法则适应宝膳 / 界海定心灵鱼羹 / 不死药碎叶 ×1 或 人参 ×2。',
+        message: '需持有 彼岸/界海灵膳 / 不死药碎叶 ×1 或 人参 ×2。',
       };
     }
   } else if (method === 'burial_imprint') {

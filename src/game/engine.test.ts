@@ -305,6 +305,64 @@ import {
   syncSeaOfRealmsProgress,
 } from './systems/seaVoyageSystem';
 import {
+  ANCIENT_CORPSE_SITES,
+  CORPSE_EMPEROR_REVEAL_STAGES,
+  DAM_CROSSING_STEPS,
+  DARK_LAND_ZONE_RULES,
+  DARK_ORIGIN_BRANCHES,
+  DARK_QUASI_EMPEROR_ARCHIVES,
+  DEEP_GUIDING_PALACES,
+  IMMORTAL_EMPEROR_HISTORICAL_ECHO,
+  ULTIMATE_LAND_LAYERS,
+  VOL10_CHAPTERS,
+  VOL10_SHOP_ITEMS,
+  VOL10_TRIALS,
+  YUANSHI_ULTIMATE_STAGES,
+} from './data/ultimateAncientLandSystemsData';
+import {
+  VOLUME10_ALL_MAP_CHAIN,
+  VOLUME10_CLUES,
+  VOLUME10_DAM_MAP_CHAIN,
+  VOLUME10_DARK_MAP_CHAIN,
+  VOLUME10_GATHERING_ACTIONS,
+  VOLUME10_ITEMS,
+  VOLUME10_LEGEND_CHARACTERS,
+  VOLUME10_MAPS,
+  VOLUME10_MONSTERS,
+  VOLUME10_NODES,
+  VOLUME10_NPCS,
+  VOLUME10_PUZZLES,
+  VOLUME10_QUESTS,
+  VOLUME10_RECIPES,
+  VOLUME10_TECHNIQUES,
+  VOLUME10_UAL_MAP_CHAIN,
+} from './data/ultimateAncientLandWorldData';
+import {
+  advanceCorpseEmperorReveal,
+  advanceDarkOriginBranch,
+  advanceQuasiArchive,
+  advanceUltimateLandLayer,
+  advanceVol10Chapter,
+  advanceYuanshiUltimateStage,
+  checkDamCrossingEligibility,
+  enterVolume10Prelude,
+  evaluateUltimateAncientLandBonuses,
+  executeDamCrossingStep,
+  exploreDarkLandZone,
+  getPostDamRealmCapabilities,
+  getTotalDarkOriginLevel,
+  getVolume10CompletionChecklist,
+  investigateCorpseSite,
+  observeAboveHeavensChannel,
+  purchaseVol10ShopItem,
+  repairDeepGuidingPalace,
+  runVol10Trial,
+  runVolume10Diagnostics,
+  syncUltimateAncientLandProgress,
+  travelBetweenDamSides,
+  triggerImmortalEmperorEcho,
+} from './systems/ultimateAncientLandSystem';
+import {
   claimQuestReward,
   notifyQuestEvent,
   resolveQuestDestination,
@@ -339,11 +397,13 @@ import {
   getDisplayMap,
   getDisplayMonster,
   getDisplayRealm,
+  getVisibleGatheringActions,
   getVisibleItems,
   getVisibleMaps,
   getVisibleMonsters,
   getVisibleNpcs,
   getVisibleQuests,
+  getVisibleRecipes,
   getVisibleTechniques,
   isModEnabled,
   MOD_PACKS,
@@ -6965,11 +7025,11 @@ function grantVolume9FullMaterials(state: GameState, qty = 30) {
   }
 }
 
-test('Stage 13 Test 119: Volume 9 Manifest v9.0.0 / Schema v7, Strict Mod-Only Isolation & Zero Vanilla Leakage', () => {
+test('Stage 13 Test 119: Volume 9 Manifest v9+ / Schema v7+, Strict Mod-Only Isolation & Zero Vanilla Leakage', () => {
   const manifest = MOD_PACKS.perfect_zhetian;
   assert.equal(manifest.id, 'perfect_zhetian');
-  assert.equal(manifest.version, '9.0.0');
-  assert.equal(manifest.saveSchemaVersion, 7);
+  assert.ok(parseInt(manifest.version.split('.')[0], 10) >= 9);
+  assert.ok(manifest.saveSchemaVersion >= 7);
 
   assert.equal(VOLUME9_MAP_CHAIN.length, 11);
   assert.equal(Object.keys(VOLUME9_MAPS).length, 11);
@@ -7657,9 +7717,9 @@ test('Stage 13 Test 151: Mod Hot-Toggle OFF/ON Lossless Restore (Schema v7) & Vo
   const statsOff = computeDerivedStats(state);
   assert.ok(statsOff.atk < statsOn.atk && statsOff.def < statsOn.def);
 
-  // Mod ON -> 100% lossless restore with bucket schemaVersion === 7!
+  // Mod ON -> 100% lossless restore with bucket schemaVersion >= 7!
   toggleModPack(state, 'perfect_zhetian', true);
-  assert.equal(state.modSaves?.perfect_zhetian?.schemaVersion, 7);
+  assert.ok((state.modSaves?.perfect_zhetian?.schemaVersion ?? 0) >= 7);
   assert.equal(state.seaOfRealms!.boat.level, 1);
   assert.equal(state.seaOfRealms!.routes['route_v9_channel'].anchorStabilized, true);
   assert.equal(computeDerivedStats(state).atk, statsOn.atk);
@@ -7715,14 +7775,880 @@ test('Stage 13 Test 153: Auto-Save / Offline Settlement Deduplication Guard & Sa
   assert.equal(formal.seaOfRealms!.darkErosion, 0);
   assert.equal(formal.seaOfRealms!.repairedPalaces.length, 0);
 
-  // Bucket holds Vol 7 + Vol 8 + Vol 9 independently at Schema v7
+  // Bucket holds Vol 7 + Vol 8 + Vol 9 independently at Schema v7+
   syncSeaOfRealmsProgress(formal);
   syncAllWorldLore(formal);
   const bucket = formal.modSaves?.perfect_zhetian;
   assert.ok(bucket && bucket.borderWar && bucket.immortalDomain && bucket.seaOfRealms);
-  assert.equal(bucket.schemaVersion, 7);
+  assert.ok(bucket.schemaVersion >= 7);
   assert.equal(bucket.seaOfRealms.damFarSideSealed, true);
 });
+
+// =========================================================================
+// STAGE 14 (VOLUME 10): 《堤坝彼岸·终极古地》 — 37 Automated Integration Tests (154–190)
+// =========================================================================
+
+function grantVolume10FullMaterials(state: GameState, qty = 35): void {
+  const mats = [
+    'mat_v10_ultimate_gold',
+    'mat_v10_seal_array_mat',
+    'mat_v10_ancient_corpse_shard',
+    'mat_v10_dark_origin_sample',
+    'mat_v10_palace_core_shard',
+    'mat_v10_time_law_shard',
+    'mat_v10_origin_bone_shard',
+    'mat_v10_emperor_rune_crystal',
+    'item_v10_anchor_array_plate',
+    'item_v10_corpse_relic_analyzer',
+    'food_v10_dam_soul_broth',
+    'food_v10_dark_resist_feast',
+    'pill_v10_soul_ward_elixir',
+    'pill_v10_law_calm_pill',
+    'pill_v9_dark_purify_pill',
+    'food_v9_voyage_ration',
+    'ore_xuan_iron',
+    'wood_ironwood',
+    'ore_immortal_gold',
+    'herb_immortal_medicine',
+    'herb_ginseng',
+  ];
+  for (const id of mats) {
+    addItemToInventory(state, id, qty);
+  }
+}
+
+function prepareVolume10ReadyState(name = '彼岸破雾者'): GameState {
+  const state = prepareVolume9ReadyState(name);
+  state.realmIndex = 27; // 仙王境（不强制立刻晋升准仙帝）
+  state.level = 300;
+  state.copper = 150_000_000;
+  state.baseAttributes = {
+    strength: 95_000_000,
+    constitution: 95_000_000,
+    agility: 95_000_000,
+    boneRoot: 95_000_000,
+    comprehension: 95_000_000,
+  };
+  for (const skId of [
+    'mining',
+    'woodcutting',
+    'herbalism',
+    'hunting',
+    'fishing',
+    'cooking',
+    'forging',
+    'alchemy',
+    'pillRefining',
+    'artifactForging',
+  ] as const) {
+    state.skills[skId].level = 85;
+  }
+  state.immortalDomain!.lawLevels.time = 4;
+  state.immortalDomain!.lawLevels.space = 4;
+  state.immortalDomain!.lawLevels.life_death = 4;
+  state.seaOfRealms!.boat.crafted = true;
+  state.seaOfRealms!.boat.level = 3;
+  state.seaOfRealms!.boat.maxStability = 180;
+  state.seaOfRealms!.boat.stability = 180;
+  state.seaOfRealms!.boat.spatialAdapt = 85;
+  state.seaOfRealms!.boat.darkWard = 85;
+  state.seaOfRealms!.boat.voyageRange = 5;
+  for (const pId of [
+    'palace_v9_azure_beacon',
+    'palace_v9_myriad_crossroad',
+    'palace_v9_dark_tainted_hall',
+    'palace_v9_frontier_watch',
+  ]) {
+    if (!state.seaOfRealms!.repairedPalaces.includes(pId)) {
+      state.seaOfRealms!.repairedPalaces.push(pId);
+    }
+  }
+  for (const rId of [
+    'route_v9_harbor',
+    'route_v9_channel',
+    'route_v9_guiding_palace',
+    'route_v9_dam_frontier',
+  ]) {
+    state.seaOfRealms!.routes[rId].status = 'stabilized';
+    state.seaOfRealms!.routes[rId].anchorStabilized = true;
+  }
+  state.seaOfRealms!.darkResearchStage = 3;
+  state.seaOfRealms!.damOverlookSurveyed = true;
+  state.seaOfRealms!.damFarSideCoordsFound = true;
+  state.seaOfRealms!.darkErosion = 10;
+  state.seaOfRealms!.maxErosionExperienced = 55;
+  if (!state.lore.plotFlags.includes('flag_v9_dam_overlook_done')) {
+    state.lore.plotFlags.push('flag_v9_dam_overlook_done');
+  }
+  const entered = enterVolume10Prelude(state);
+  assert.equal(entered.ok, true, entered.message);
+  grantVolume10FullMaterials(state, 40);
+  return state;
+}
+
+function completeAll7DamCrossingSteps(state: GameState): void {
+  for (let i = 1; i <= 7; i += 1) {
+    state.seaOfRealms!.darkErosion = Math.min(state.seaOfRealms!.darkErosion, 10);
+    state.seaOfRealms!.boat.stability = Math.max(state.seaOfRealms!.boat.stability, 150);
+    const res = executeDamCrossingStep(state, { useBoostItem: true });
+    assert.equal(res.ok, true, `step ${i}: ${res.message}`);
+    assert.equal(res.succeeded, true, `step ${i}: ${res.message}`);
+  }
+  assert.equal(state.ultimateAncientLand!.damCrossingStep, 7);
+  assert.equal(state.ultimateAncientLand!.damBeyondAnchorStabilized, true);
+}
+
+test('Stage 14 Test 154: Volume 10 Manifest v10.0.0 / Schema v8, Strict Mod-Only Isolation & Zero Vanilla Leakage', () => {
+  const manifest = MOD_PACKS.perfect_zhetian;
+  assert.equal(manifest.id, 'perfect_zhetian');
+  assert.equal(manifest.version, '10.0.0');
+  assert.equal(manifest.saveSchemaVersion, 8);
+
+  assert.equal(VOLUME10_DAM_MAP_CHAIN.length, 5);
+  assert.equal(VOLUME10_DARK_MAP_CHAIN.length, 4);
+  assert.equal(VOLUME10_UAL_MAP_CHAIN.length, 4);
+  assert.equal(VOLUME10_ALL_MAP_CHAIN.length, 13);
+  assert.equal(Object.keys(VOLUME10_MAPS).length, 13);
+  assert.equal(Object.keys(VOLUME10_ITEMS).length, 16);
+  assert.equal(Object.keys(VOLUME10_MONSTERS).length, 30);
+  assert.equal(Object.keys(VOLUME10_NPCS).length, 6);
+  assert.equal(VOLUME10_GATHERING_ACTIONS.length, 10);
+  assert.equal(VOLUME10_RECIPES.length, 10);
+  assert.equal(Object.keys(VOLUME10_TECHNIQUES).length, 2);
+  assert.equal(VOLUME10_QUESTS.length, 3);
+  assert.equal(Object.keys(VOLUME10_PUZZLES).length, 8);
+  assert.equal(VOLUME10_NODES.length, 13);
+  assert.equal(VOLUME10_CLUES.length, 8);
+  assert.equal(VOLUME10_LEGEND_CHARACTERS.length, 3);
+
+  for (const m of Object.values(VOLUME10_MAPS)) assert.equal(m.modId, 'perfect_zhetian');
+  for (const it of Object.values(VOLUME10_ITEMS)) assert.equal(it.modId, 'perfect_zhetian');
+  for (const mob of Object.values(VOLUME10_MONSTERS)) assert.equal(mob.modId, 'perfect_zhetian');
+  for (const npc of Object.values(VOLUME10_NPCS)) assert.equal(npc.modId, 'perfect_zhetian');
+  for (const q of VOLUME10_QUESTS) assert.equal(q.modId, 'perfect_zhetian');
+  for (const t of Object.values(VOLUME10_TECHNIQUES)) {
+    assert.equal(t.modId, 'perfect_zhetian');
+    assert.equal(t.maxLevel, 100);
+  }
+  for (const g of VOLUME10_GATHERING_ACTIONS) assert.equal(g.modId, 'perfect_zhetian');
+  for (const r of VOLUME10_RECIPES) assert.equal(r.modId, 'perfect_zhetian');
+  for (const p of Object.values(VOLUME10_PUZZLES)) assert.equal(p.modId, 'perfect_zhetian');
+  for (const n of VOLUME10_NODES) assert.equal(n.modId, 'perfect_zhetian');
+
+  // Strict zero vanilla leakage when Mod is OFF
+  const vanilla = createInitialGameState('纯净测试者');
+  assert.equal(isModEnabled(vanilla, 'perfect_zhetian'), false);
+  assert.equal(getVisibleMaps(vanilla).some((m) => VOLUME10_ALL_MAP_CHAIN.includes(m.id)), false);
+  assert.equal(getVisibleMonsters(vanilla).some((m) => Boolean(VOLUME10_MONSTERS[m.id])), false);
+  assert.equal(getVisibleItems(vanilla).some((i) => Boolean(VOLUME10_ITEMS[i.id])), false);
+  assert.equal(getVisibleNpcs(vanilla).some((n) => Boolean(VOLUME10_NPCS[n.id])), false);
+  assert.equal(getVisibleQuests(vanilla).some((q) => VOLUME10_QUESTS.some((vq) => vq.id === q.id)), false);
+  assert.equal(getVisibleGatheringActions(vanilla).some((g) => VOLUME10_GATHERING_ACTIONS.some((vg) => vg.id === g.id)), false);
+  assert.equal(getVisibleRecipes(vanilla).some((r) => VOLUME10_RECIPES.some((vr) => vr.id === r.id)), false);
+  assert.equal(getVisibleTechniques(vanilla).some((t) => Boolean(VOLUME10_TECHNIQUES[t.id])), false);
+  assert.equal(enterVolume10Prelude(vanilla).ok, false);
+});
+
+test('Stage 14 Test 155: Lossless Migration From Volume 9 Save (Schema v7 -> v8) Preserving Volumes 1–9 Data', () => {
+  const legacy = prepareVolume9ReadyState('九卷迁移老档');
+  legacy.seaOfRealms!.voyageMarks = 777;
+  legacy.seaOfRealms!.damOverlookSurveyed = true;
+  // Simulate pre-Vol-10 JSON without ultimateAncientLand field
+  const rawObj = JSON.parse(JSON.stringify(legacy));
+  delete rawObj.ultimateAncientLand;
+  if (rawObj.modSaves?.perfect_zhetian) {
+    rawObj.modSaves.perfect_zhetian.schemaVersion = 7;
+    delete rawObj.modSaves.perfect_zhetian.ultimateAncientLand;
+  }
+
+  const migrated = parseSaveJson(JSON.stringify(rawObj));
+  assert.ok(migrated);
+  assert.equal(migrated!.seaOfRealms!.voyageMarks, 777);
+  assert.equal(migrated!.seaOfRealms!.damOverlookSurveyed, true);
+  assert.ok(migrated!.ultimateAncientLand);
+  assert.equal(migrated!.ultimateAncientLand!.damCrossingStep, 0);
+  assert.equal(migrated!.ultimateAncientLand!.aboveHeavensSealed, true);
+  assert.equal(migrated!.ultimateAncientLand!.corpseEmperorTrueFormChallengeable, false);
+  assert.equal(migrated!.modSaves?.perfect_zhetian?.schemaVersion, 8);
+});
+
+test('Stage 14 Test 156: Dam Crossing Eligibility Gate Rejects Unprepared Players & Explains Missing Requirements', () => {
+  const state = createInitialGameState('未备渡坝者');
+  toggleModPack(state, 'perfect_zhetian', true);
+  const gate = checkDamCrossingEligibility(state);
+  assert.equal(gate.eligible, false);
+  assert.ok(gate.reasons.length >= 4);
+  assert.equal(enterVolume10Prelude(state).ok, false);
+});
+
+test('Stage 14 Test 157: Seven-Step Dam Crossing Full Flow Unlocks Stabilized Dam-Beyond Anchor & Maps', () => {
+  const state = prepareVolume10ReadyState('七步渡坝者');
+  assert.equal(DAM_CROSSING_STEPS.length, 7);
+  completeAll7DamCrossingSteps(state);
+  assert.equal(state.unlockedMaps.includes('v10_dam_landing_anchor'), true);
+  assert.equal(state.lore.plotFlags.includes('flag_v10_dam_step_7_anchored'), true);
+});
+
+test('Stage 14 Test 158: Dam Crossing Failure Triggers Safe Harbor Recovery With Zero Unique Item Loss & Intact Boat', () => {
+  const state = prepareVolume10ReadyState('跨坝遇险者');
+  addItemToInventory(state, 'item_kunpeng_jade_slip', 1);
+  const boatBefore = state.seaOfRealms!.boat.level;
+  const completedNodesBefore = state.exploration.completedNodes.length;
+
+  const failRes = executeDamCrossingStep(state, { simulateUnprepared: true });
+  assert.equal(failRes.ok, true);
+  assert.equal(failRes.succeeded, false);
+  assert.equal(failRes.safeRecoveryTriggered, true);
+  assert.equal(state.currentMapId, 'v9_sea_harbor_prep');
+  assert.equal(state.ultimateAncientLand!.damCrossingFailures, 1);
+  // Zero unique item loss, boat remains intact, exploration untouched!
+  assert.equal(getItemCount(state, 'item_kunpeng_jade_slip'), 1);
+  assert.equal(state.seaOfRealms!.boat.crafted, true);
+  assert.equal(state.seaOfRealms!.boat.level, boatBefore);
+  assert.equal(state.exploration.completedNodes.length, completedNodesBefore);
+  assert.ok(state.currentHp > 0);
+});
+
+test('Stage 14 Test 159: Stabilized Dam-Beyond Anchor Enables Repeatable Bidirectional Roundtrip Travel', () => {
+  const state = prepareVolume10ReadyState('双向锚点往返者');
+  assert.equal(travelBetweenDamSides(state, 'dam_beyond').ok, false); // locked before anchor stabilized
+  completeAll7DamCrossingSteps(state);
+
+  const toHarbor = travelBetweenDamSides(state, 'harbor');
+  assert.equal(toHarbor.ok, true);
+  assert.equal(toHarbor.mapId, 'v9_sea_harbor_prep');
+  assert.equal(state.currentMapId, 'v9_sea_harbor_prep');
+
+  const toDam = travelBetweenDamSides(state, 'dam_beyond');
+  assert.equal(toDam.ok, true);
+  assert.equal(toDam.mapId, 'v10_dam_landing_anchor');
+  assert.equal(state.currentMapId, 'v10_dam_landing_anchor');
+  assert.equal(state.ultimateAncientLand!.roundTripsCompleted, 2);
+});
+
+test('Stage 14 Test 160: Five Dam-Beyond Maps & Five Ancient Corpse Sites Enforce Unknown-Identity Policy & 0 Complete King Weapons', () => {
+  const state = prepareVolume10ReadyState('古骸考证者');
+  completeAll7DamCrossingSteps(state);
+  assert.equal(ANCIENT_CORPSE_SITES.length, 5);
+
+  for (const site of ANCIENT_CORPSE_SITES) {
+    assert.equal(site.grantsCompleteKingWeapon, false);
+    assert.ok(site.recordedIdentityLabel.includes('未知'));
+    const r = investigateCorpseSite(state, site.id);
+    assert.equal(r.ok, true, `${site.id}: ${r.message}`);
+    assert.equal(r.grantsCompleteKingWeapon, false);
+  }
+  assert.equal(state.ultimateAncientLand!.investigatedCorpseSites.length, 5);
+  assert.ok(state.ultimateAncientLand!.recoveredWeaponFragments >= 5);
+  // Duplicate site survey prevented cleanly
+  assert.equal(investigateCorpseSite(state, ANCIENT_CORPSE_SITES[0].id).ok, false);
+});
+
+test('Stage 14 Test 161: Six Dark Land Zone Rules Enforce Non-Uniform Density Tiers, Array Stabilization & Anti-Infinite-Erosion-Farm Cap', () => {
+  const state = prepareVolume10ReadyState('黑暗之地勘测者');
+  completeAll7DamCrossingSteps(state);
+  assert.equal(DARK_LAND_ZONE_RULES.length, 6);
+
+  const uniqueDensities = new Set(DARK_LAND_ZONE_RULES.map((z) => z.darkDensityLevel));
+  assert.equal(uniqueDensities.size, 6);
+
+  const firstZone = DARK_LAND_ZONE_RULES[0];
+  for (let i = 0; i < firstZone.maxRewardedSurveysPerCycle; i += 1) {
+    state.seaOfRealms!.darkErosion = 5;
+    const r = exploreDarkLandZone(state, firstZone.id, true);
+    assert.equal(r.ok, true, `survey ${i + 1}: ${r.message}`);
+    assert.equal(r.rewardGranted, true);
+  }
+  // Exceeding cap triggers anti-infinite-erosion-farm cap cleanly (zero extra reward exploitation)
+  const over = exploreDarkLandZone(state, firstZone.id, true);
+  assert.equal(over.rewardGranted, false);
+  assert.equal(state.ultimateAncientLand!.stabilizedDarkZones.includes(firstZone.id), true);
+});
+
+test('Stage 14 Test 162: Volume 10 Pills/Foods Integrate With 7-Channel Dark Erosion Purification & Dark Origin Resistance', () => {
+  const state = prepareVolume10ReadyState('净暗炼丹者');
+  completeAll7DamCrossingSteps(state);
+  const resBefore = getDarkErosionResistance(state).totalResistPct;
+
+  advanceDarkOriginBranch(state, 'matter_structure');
+  advanceDarkOriginBranch(state, 'dark_law');
+  const resAfter = getDarkErosionResistance(state).totalResistPct;
+  assert.ok(resAfter >= resBefore);
+  assert.ok(resAfter <= 0.78);
+
+  // Remove Vol 9 pill/food to prove Vol 10 fallback pills & foods work directly in purifyDarkErosion!
+  state.inventory = state.inventory.filter(
+    (it) =>
+      it.itemId !== 'pill_v9_dark_purify_pill' &&
+      it.itemId !== 'food_v9_law_adapt_feast' &&
+      it.itemId !== 'food_v9_voyage_ration'
+  );
+  state.seaOfRealms!.darkErosion = 65;
+  const p1 = purifyDarkErosion(state, 'purify_pill');
+  assert.equal(p1.ok, true, p1.message);
+  assert.ok(p1.remainingErosion < 65);
+
+  state.seaOfRealms!.darkErosion = 50;
+  const p2 = purifyDarkErosion(state, 'life_resource');
+  assert.equal(p2.ok, true, p2.message);
+  assert.ok(p2.remainingErosion < 50);
+});
+
+test('Stage 14 Test 163: Six High-Tier Dark Origin Research Branches Strictly Forbid Granting Immortal Emperor Dark Power', () => {
+  const state = prepareVolume10ReadyState('黑暗本源研究者');
+  completeAll7DamCrossingSteps(state);
+  assert.equal(DARK_ORIGIN_BRANCHES.length, 6);
+
+  for (const br of DARK_ORIGIN_BRANCHES) {
+    assert.equal(br.grantsEmperorPower, false);
+    for (let lv = 1; lv <= br.maxLevel; lv += 1) {
+      const r = advanceDarkOriginBranch(state, br.id);
+      assert.equal(r.ok, true, `${br.id} lv ${lv}: ${r.message}`);
+      assert.equal(r.level, lv);
+      assert.equal(r.grantsEmperorPower, false);
+    }
+    assert.equal(advanceDarkOriginBranch(state, br.id).ok, false);
+  }
+  assert.equal(getTotalDarkOriginLevel(state.ultimateAncientLand!), 18);
+});
+
+test('Stage 14 Test 164: Four Deep Guiding Palaces Require Ordered Progression (Outer->Middle->Deep->Terminus) & Zero Unreturnable Teleports', () => {
+  const state = prepareVolume10ReadyState('深层古殿修复师');
+  completeAll7DamCrossingSteps(state);
+  assert.equal(DEEP_GUIDING_PALACES.length, 4);
+
+  // Attempting Terminus before Outer MUST fail!
+  const skipRes = repairDeepGuidingPalace(state, DEEP_GUIDING_PALACES[3].id);
+  assert.equal(skipRes.ok, false);
+  assert.equal(skipRes.preventsUnreturnableTeleport, true);
+
+  for (const pal of DEEP_GUIDING_PALACES) {
+    assert.equal(pal.preventsUnreturnableTeleport, true);
+    const r = repairDeepGuidingPalace(state, pal.id);
+    assert.equal(r.ok, true, `${pal.id}: ${r.message}`);
+    assert.equal(r.preventsUnreturnableTeleport, true);
+  }
+  assert.equal(state.ultimateAncientLand!.repairedDeepPalaces.length, 4);
+});
+
+test('Stage 14 Test 165: Five Ultimate Ancient Land Layers Progress Cleanly & Layers 4–5 Have ZERO Ordinary Grinding Monsters', () => {
+  const state = prepareVolume10ReadyState('终极古地踏勘者');
+  completeAll7DamCrossingSteps(state);
+  for (const pal of DEEP_GUIDING_PALACES) repairDeepGuidingPalace(state, pal.id);
+  for (const br of DARK_ORIGIN_BRANCHES) {
+    for (let lv = 0; lv < 3; lv += 1) advanceDarkOriginBranch(state, br.id);
+  }
+
+  assert.equal(ULTIMATE_LAND_LAYERS.length, 5);
+  for (let l = 1; l <= 5; l += 1) {
+    const r = advanceUltimateLandLayer(state);
+    assert.equal(r.ok, true, `layer ${l}: ${r.message}`);
+    assert.equal(r.layer, l);
+  }
+  assert.equal(state.ultimateAncientLand!.ultimateLandLayer, 5);
+
+  // Hard rule: Layers 4 & 5 forbid ordinary idle grinding monsters!
+  assert.equal(ULTIMATE_LAND_LAYERS[3].ordinaryIdleGrindingAllowed, false);
+  assert.equal(ULTIMATE_LAND_LAYERS[4].ordinaryIdleGrindingAllowed, false);
+  const layer4Mobs = Object.values(MONSTERS).filter((m) => m.mapId === 'v10_ual_dark_barrier');
+  const layer5Mobs = Object.values(MONSTERS).filter((m) => m.mapId === 'v10_ual_above_heavens_overlook');
+  assert.equal(layer4Mobs.length, 0);
+  assert.equal(layer5Mobs.length, 0);
+});
+
+test('Stage 14 Test 166: Six-Stage Corpse Emperor Progressive Identity Reveal (Stages 1–4 Masked -> Stage 5 Confirmed -> Stage 6 Tragedy) & True Form 100% Non-Challengeable', () => {
+  const state = prepareVolume10ReadyState('帝史考证人');
+  completeAll7DamCrossingSteps(state);
+  for (const pal of DEEP_GUIDING_PALACES) repairDeepGuidingPalace(state, pal.id);
+  for (const br of DARK_ORIGIN_BRANCHES) {
+    for (let lv = 0; lv < 3; lv += 1) advanceDarkOriginBranch(state, br.id);
+  }
+  for (let l = 1; l <= 5; l += 1) advanceUltimateLandLayer(state);
+
+  assert.equal(CORPSE_EMPEROR_REVEAL_STAGES.length, 6);
+  for (let st = 1; st <= 6; st += 1) {
+    const def = CORPSE_EMPEROR_REVEAL_STAGES[st - 1];
+    assert.equal(def.challengeable, false);
+    assert.equal(def.attackable, false);
+    assert.equal(def.farmable, false);
+    assert.equal(def.showCombatPanel, false);
+    assert.equal(def.dropsEmperorArtifact, false);
+
+    const r = advanceCorpseEmperorReveal(state);
+    assert.equal(r.ok, true, `stage ${st}: ${r.message}`);
+    assert.equal(r.stage, st);
+    assert.equal(r.challengeable, false);
+    assert.equal(r.identityRevealed, st >= 5);
+    assert.ok(r.pressureEncounter);
+    assert.equal(r.pressureEncounter!.targetTier, 6);
+  }
+  assert.equal(state.ultimateAncientLand!.corpseEmperorRevealStage, 6);
+  assert.equal(state.ultimateAncientLand!.corpseEmperorTrueFormChallengeable, false);
+});
+
+test('Stage 14 Test 167: Locked Dark Quasi-Emperor Archives & Canon Protection (Shi Hao / Liu Shen / Meng Tianzheng / Cao Yusheng)', () => {
+  const state = prepareVolume10ReadyState('古史守秘者');
+  completeAll7DamCrossingSteps(state);
+  assert.equal(DARK_QUASI_EMPEROR_ARCHIVES.length, 3);
+
+  const lockedQuasi = DARK_QUASI_EMPEROR_ARCHIVES.filter((a) => a.identityLocked);
+  assert.ok(lockedQuasi.length >= 1);
+  for (const arch of DARK_QUASI_EMPEROR_ARCHIVES) {
+    for (let s = 1; s <= arch.stages.length; s += 1) {
+      const r = advanceQuasiArchive(state, arch.id);
+      assert.equal(r.ok, true, `${arch.id} stage ${s}: ${r.message}`);
+      assert.equal(r.stage, s);
+    }
+    assert.equal(advanceQuasiArchive(state, arch.id).ok, false);
+  }
+});
+
+test('Stage 14 Test 168: Six IMMORTAL_EMPEROR_HISTORICAL_ECHO Events Are Strictly Non-Combat & NEVER Replace Shi Hao Final Battle', () => {
+  const state = prepareVolume10ReadyState('古史映照观礼者');
+  completeAll7DamCrossingSteps(state);
+  for (const pal of DEEP_GUIDING_PALACES) repairDeepGuidingPalace(state, pal.id);
+  for (const br of DARK_ORIGIN_BRANCHES) {
+    for (let lv = 0; lv < 3; lv += 1) advanceDarkOriginBranch(state, br.id);
+  }
+  for (let l = 1; l <= 5; l += 1) advanceUltimateLandLayer(state);
+
+  assert.equal(IMMORTAL_EMPEROR_HISTORICAL_ECHO.length, 6);
+  for (const echo of IMMORTAL_EMPEROR_HISTORICAL_ECHO) {
+    assert.equal(echo.isCombatBossFight, false);
+    assert.equal(echo.replacesShiHaoFinalBattle, false);
+    const r = triggerImmortalEmperorEcho(state, echo.id);
+    assert.equal(r.ok, true, `${echo.id}: ${r.message}`);
+    assert.equal(r.isCombatBossFight, false);
+    assert.equal(r.replacesShiHaoFinalBattle, false);
+    assert.ok(r.pressureEncounter);
+  }
+  assert.equal(state.ultimateAncientLand!.triggeredEmperorEchoIds.length, 6);
+  assert.equal(state.ultimateAncientLand!.playerReplacesShiHaoFinalBattle, false);
+});
+
+test('Stage 14 Test 169: Five-Stage Yuanshi Zhenjie Ultimate Clue Study Preserves 458 Passive Talents & Adds 0 Active Skills', () => {
+  const state = prepareVolume10ReadyState('原始真解参悟者');
+  completeAll7DamCrossingSteps(state);
+  assert.equal(YUANSHI_ULTIMATE_STAGES.length, 5);
+
+  const skillBarBefore = state.combatBuild.strategy.skillOrder.length;
+  for (let st = 1; st <= 5; st += 1) {
+    const r = advanceYuanshiUltimateStage(state);
+    assert.equal(r.ok, true, `yuanshi ${st}: ${r.message}`);
+    assert.equal(r.stage, st);
+    assert.equal(r.addsActiveSkillToBar, false);
+  }
+  assert.equal(state.ultimateAncientLand!.yuanshiUltimateStage, 5);
+  assert.equal(state.combatBuild.strategy.skillOrder.length, skillBarBefore);
+
+  // Verify 458 talents remain strictly permanent passive with zero duplicate stat stacking
+  const audit = auditTalentsIntegrity();
+  assert.equal(audit.totalTalents, 458);
+  assert.equal(audit.ok, true);
+  assert.ok(TALENTS['tal_ys_01_banxue_guwen'] && TALENTS['tal_ys_11_wandao_tonggui']);
+});
+
+test('Stage 14 Test 170: Post-Dam 7-Dimensional Immortal King Capabilities Deepen Without Forcing Quasi-Emperor Ascension', () => {
+  const state = prepareVolume10ReadyState('仙王深潜者');
+  assert.equal(state.realmIndex, 27); // 仙王境
+  const before = getPostDamRealmCapabilities(state);
+  assert.equal(before.forcesQuasiEmperorAscension, false);
+
+  completeAll7DamCrossingSteps(state);
+  for (const pal of DEEP_GUIDING_PALACES) repairDeepGuidingPalace(state, pal.id);
+  for (const br of DARK_ORIGIN_BRANCHES) {
+    for (let lv = 0; lv < 3; lv += 1) advanceDarkOriginBranch(state, br.id);
+  }
+  for (let l = 1; l <= 5; l += 1) advanceUltimateLandLayer(state);
+  for (let st = 1; st <= 5; st += 1) advanceYuanshiUltimateStage(state);
+
+  const after = getPostDamRealmCapabilities(state);
+  assert.equal(state.realmIndex, 27); // Still 仙王境 — never forced!
+  assert.equal(after.forcesQuasiEmperorAscension, false);
+  assert.ok(after.damLawBearingPct > before.damLawBearingPct);
+  assert.ok(after.ultimateDarkResistPct > before.ultimateDarkResistPct);
+  assert.ok(after.emperorAuraSenseLevel > before.emperorAuraSenseLevel);
+  assert.ok(after.soulStabilityScore > before.soulStabilityScore);
+  assert.ok(after.highTimeEndurancePct > before.highTimeEndurancePct);
+  assert.ok(after.originBoneComprehensionPct > before.originBoneComprehensionPct);
+  assert.ok(after.worldOriginPerceptionPct > before.worldOriginPerceptionPct);
+});
+
+test('Stage 14 Test 171: Above Heavens Channel Overlook Archives Vol 11 Coords While Enforcing 100% Hard Seal', () => {
+  const state = prepareVolume10ReadyState('上苍远眺者');
+  completeAll7DamCrossingSteps(state);
+  for (const pal of DEEP_GUIDING_PALACES) repairDeepGuidingPalace(state, pal.id);
+  for (const br of DARK_ORIGIN_BRANCHES) {
+    for (let lv = 0; lv < 3; lv += 1) advanceDarkOriginBranch(state, br.id);
+  }
+  for (let l = 1; l <= 5; l += 1) advanceUltimateLandLayer(state);
+  for (let st = 1; st <= 6; st += 1) advanceCorpseEmperorReveal(state);
+
+  const res = observeAboveHeavensChannel(state);
+  assert.equal(res.ok, true, res.message);
+  assert.equal(res.aboveHeavensCoordsFound, true);
+  assert.equal(res.aboveHeavensSealed, true);
+  assert.ok(res.pressureEncounter);
+  assert.equal(state.lore.plotFlags.includes('flag_v11_above_heavens_coords'), true);
+  assert.equal(state.ultimateAncientLand!.aboveHeavensSealed, true);
+  assert.equal(state.ultimateAncientLand!.ultimateCoreDeepSealed, true);
+});
+
+test('Stage 14 Test 172: Principle 5 — Old-System Revitalization (Lv.999 Gathering, Cooking/Forging/ArtifactForging/Alchemy Using Vanilla Materials)', () => {
+  assert.equal(MAX_GATHERING_SKILL_LEVEL, 999);
+  const anchorPlate = VOLUME10_RECIPES.find((r) => r.id === 'rec_v10_anchor_array_plate');
+  const analyzer = VOLUME10_RECIPES.find((r) => r.id === 'rec_v10_corpse_relic_analyzer');
+  const soulWard = VOLUME10_RECIPES.find((r) => r.id === 'rec_v10_soul_ward_elixir');
+  const soulBroth = VOLUME10_RECIPES.find((r) => r.id === 'rec_v10_dam_soul_broth');
+  assert.ok(anchorPlate && analyzer && soulWard && soulBroth);
+
+  // Verify old vanilla materials are genuinely required in Volume 10 recipes!
+  assert.ok(anchorPlate!.ingredients.some((i) => i.itemId === 'ore_xuan_iron'));
+  assert.ok(anchorPlate!.ingredients.some((i) => i.itemId === 'wood_ironwood'));
+  assert.ok(analyzer!.ingredients.some((i) => i.itemId === 'ore_immortal_gold'));
+  assert.ok(soulWard!.ingredients.some((i) => i.itemId === 'herb_immortal_medicine'));
+  assert.ok(soulBroth!.ingredients.some((i) => i.itemId === 'mat_spirit_carp'));
+
+  // Crafting skills span cooking, forging, artifactForging, alchemy, pillRefining
+  const skillsUsed = new Set(VOLUME10_RECIPES.map((r) => r.skillId));
+  assert.ok(skillsUsed.has('cooking'));
+  assert.ok(skillsUsed.has('forging'));
+  assert.ok(skillsUsed.has('artifactForging'));
+  assert.ok(skillsUsed.has('pillRefining') || skillsUsed.has('alchemy'));
+});
+
+test('Stage 14 Test 173: All 5 Combat Styles (Sword/Blade/Body/Agility/Five-Elements) Clear Volume 10 Outer Trials', () => {
+  const styles = ['sword', 'blade', 'body', 'agility', 'five_elements'] as const;
+  assert.equal(VOL10_TRIALS.length, 6);
+  for (const styleId of styles) {
+    const state = prepareVolume10ReadyState(`流派-${styleId}`);
+    completeAll7DamCrossingSteps(state);
+    setActiveCombatStyle(state, styleId);
+    const res = runVol10Trial(state, VOL10_TRIALS[0].id);
+    assert.equal(res.ok, true, `${styleId}: ${res.message}`);
+    assert.equal(res.won, true, `${styleId}: ${res.message}`);
+  }
+});
+
+test('Stage 14 Test 174: Underpowered Volume 10 Trial Defeat Triggers Safe Anchor Retreat (Zero Unique Item Loss & HP Preserved)', () => {
+  const state = prepareVolume10ReadyState('战力不足试炼者');
+  completeAll7DamCrossingSteps(state);
+  addItemToInventory(state, 'item_kunpeng_jade_slip', 1);
+  // Deliberately reduce stats far below trial recommendedPower
+  state.baseAttributes = { strength: 10, constitution: 10, agility: 10, boneRoot: 10, comprehension: 10 };
+  state.realmIndex = 13;
+
+  const res = runVol10Trial(state, VOL10_TRIALS[5].id);
+  assert.equal(res.ok, true);
+  assert.equal(res.won, false);
+  assert.equal(state.currentMapId, 'v10_dam_landing_anchor');
+  assert.equal(getItemCount(state, 'item_kunpeng_jade_slip'), 1);
+  assert.ok(state.currentHp > 0);
+});
+
+test('Stage 14 Test 175: All 8 Fair 3-Tier-Hint Volume 10 Puzzles Solve Cleanly With Non-Destructive Wrong-Attempt Retry', () => {
+  const state = prepareVolume10ReadyState('彼岸解谜者');
+  completeAll7DamCrossingSteps(state);
+  const puzzles = Object.values(VOLUME10_PUZZLES);
+  assert.equal(puzzles.length, 8);
+
+  for (const puz of puzzles) {
+    assert.equal(puz.hints.length, 3, `${puz.id} must have 3-tier hints`);
+    // Hint tier 1–3 reveal works cleanly
+    assert.equal(revealPuzzleHint(state, puz.id, 1).ok, true);
+    // Wrong answer never locks puzzle
+    const wrong = submitPuzzleAttempt(state, puz.id, ['__wrong_opt__']);
+    assert.equal(wrong.solved, false);
+    // Solve all stages
+    for (const st of puz.stages) {
+      const okRes = submitPuzzleAttempt(state, puz.id, st.solution);
+      assert.equal(okRes.ok, true, `${puz.id}: ${okRes.message}`);
+    }
+    assert.equal(state.exploration.puzzles[puz.id]?.solved, true);
+  }
+});
+
+test('Stage 14 Test 176: Volume 10 Shop Enforces 0 Immortal Emperor Artifacts, 0 Top King Weapons & Strict Purchase Limits', () => {
+  const state = prepareVolume10ReadyState('古印兑换者');
+  completeAll7DamCrossingSteps(state);
+  state.ultimateAncientLand!.ancientSeals = 5000;
+  assert.equal(VOL10_SHOP_ITEMS.length, 8);
+
+  for (const sh of VOL10_SHOP_ITEMS) {
+    assert.equal(sh.isImmortalEmperorArtifact, false);
+    assert.equal(sh.isTopKingWeapon, false);
+  }
+  const titleShop = VOL10_SHOP_ITEMS.find((s) => s.rewardTitle);
+  assert.ok(titleShop);
+  const firstBuy = purchaseVol10ShopItem(state, titleShop!.id);
+  assert.equal(firstBuy.ok, true, firstBuy.message);
+  // Limited item (maxPurchases: 1) blocks second buy
+  const secondBuy = purchaseVol10ShopItem(state, titleShop!.id);
+  assert.equal(secondBuy.ok, false);
+});
+
+test('Stage 14 Test 177: Volume 10 Seven-Chapter Progression & All 13 Exploration Nodes Graph Integrity', () => {
+  const state = prepareVolume10ReadyState('十卷章节推演者');
+  completeAll7DamCrossingSteps(state);
+  for (const site of ANCIENT_CORPSE_SITES) investigateCorpseSite(state, site.id);
+  for (const z of DARK_LAND_ZONE_RULES.slice(0, 4)) {
+    state.seaOfRealms!.darkErosion = 5;
+    exploreDarkLandZone(state, z.id, true);
+  }
+  for (const pal of DEEP_GUIDING_PALACES) repairDeepGuidingPalace(state, pal.id);
+  for (const br of DARK_ORIGIN_BRANCHES) {
+    for (let lv = 0; lv < 3; lv += 1) advanceDarkOriginBranch(state, br.id);
+  }
+  for (let l = 1; l <= 5; l += 1) advanceUltimateLandLayer(state);
+  for (let st = 1; st <= 5; st += 1) advanceYuanshiUltimateStage(state);
+  for (let st = 1; st <= 6; st += 1) advanceCorpseEmperorReveal(state);
+  for (const echo of IMMORTAL_EMPEROR_HISTORICAL_ECHO.slice(0, 4)) triggerImmortalEmperorEcho(state, echo.id);
+  observeAboveHeavensChannel(state);
+
+  assert.equal(VOL10_CHAPTERS.length, 7);
+  // Advance any remaining chapters cleanly up to Chapter 7
+  while (state.ultimateAncientLand!.currentChapter < 7) {
+    const r = advanceVol10Chapter(state);
+    assert.equal(r.ok, true, r.message);
+  }
+  assert.equal(state.ultimateAncientLand!.currentChapter, 7);
+  assert.equal(advanceVol10Chapter(state).ok, false);
+
+  // Completion checklist reaches 10/10
+  const cl = getVolume10CompletionChecklist(state);
+  assert.equal(cl.totalCount, 10);
+  assert.equal(cl.completedCount, 10);
+  assert.equal(cl.allDone, true);
+});
+
+test('Stage 14 Test 178: Existing 4/6/8 Drop Pity Deterministically Triggers on Volume 10 Elites & Bosses', () => {
+  const state = prepareVolume10ReadyState('保底验证者');
+  const elite = MONSTERS['elite_v10_do_dusk_knight'];
+  assert.ok(elite && elite.tier === 'elite');
+  const drop = elite.drops[0];
+  let triggered = false;
+  for (let i = 0; i < 4; i += 1) {
+    const res = rollDropWithPity(state, elite, drop, 1, () => 0.999999);
+    if (res.pityTriggered) triggered = true;
+  }
+  assert.equal(triggered, true);
+});
+
+test('Stage 14 Test 179: Global Combat Power Curve (0 Cliffs, 0 Warnings, Smooth Vol 9->10 ~1.11x Step), Supply Chain (0 Unreachable) & Exploration Graph (0 Cycles)', () => {
+  const state = prepareVolume10ReadyState('全局审计者');
+  const curve = auditCombatPowerCurve(state);
+  const cliffs = curve.filter((e) => e.status === 'cliff');
+  const warnings = curve.filter((e) => e.status === 'warning');
+  assert.equal(cliffs.length, 0, `Cliffs: ${cliffs.map((c) => c.monsterId).join(', ')}`);
+  assert.equal(warnings.length, 0, `Warnings: ${warnings.map((w) => w.monsterId).join(', ')}`);
+
+  // Smooth transition Vol 9 top normal -> Vol 10 entry normal (~1.11x)
+  const v9Top = MONSTERS['mob_v9_df_storm_shard'];
+  const v10Entry = MONSTERS['mob_v10_cb_ash_wisp'];
+  assert.ok(v9Top && v10Entry);
+  const stepRatio = estimateMonsterPower(v10Entry) / estimateMonsterPower(v9Top);
+  assert.ok(stepRatio >= 1.05 && stepRatio <= 1.25, `Vol9->10 step ratio ${stepRatio} out of smooth band`);
+
+  const supply = auditMaterialSupplyChain(state);
+  const unreachable = supply.filter((s) => s.status === 'unreachable_error');
+  assert.equal(unreachable.length, 0, `Unreachable: ${unreachable.map((u) => u.itemId).join(', ')}`);
+
+  const graph = auditExplorationGraph(state);
+  assert.equal(graph.hasCycles, false);
+  assert.equal(graph.missingPuzzleRefs.length, 0);
+  assert.equal(graph.unreachableMainNodes.length, 0);
+});
+
+test('Stage 14 Test 180: All 15 Volume 10 Developer Diagnostics (10.1–10.15) Report 15/15 PASS', () => {
+  const state = prepareVolume10ReadyState('十五项诊断验证者');
+  const diags = runVolume10Diagnostics(state);
+  assert.equal(diags.length, 15);
+  for (const chk of diags) {
+    assert.equal(chk.status, 'pass', `[${chk.code}] ${chk.label} -> ${chk.status}: ${chk.detail}`);
+  }
+});
+
+test('Stage 14 Test 181: Volume 10 Passive Bonuses Properly Scale Derived Stats When Mod ON & Zero Out When Mod OFF', () => {
+  const state = prepareVolume10ReadyState('属性联动者');
+  const baseBonus = evaluateUltimateAncientLandBonuses(state);
+  assert.equal(baseBonus.atkPct, 0);
+
+  completeAll7DamCrossingSteps(state);
+  for (const pal of DEEP_GUIDING_PALACES) repairDeepGuidingPalace(state, pal.id);
+  for (let st = 1; st <= 3; st += 1) advanceYuanshiUltimateStage(state);
+  const activeBonus = evaluateUltimateAncientLandBonuses(state);
+  assert.ok(activeBonus.atkPct > 0 && activeBonus.defPct > 0 && activeBonus.hpPct > 0 && activeBonus.cultivationPct > 0);
+});
+
+test('Stage 14 Test 182: Volume 10 Monsters Contain ZERO True Immortal Emperors, Corpse Emperor or True Quasi-Emperors', () => {
+  for (const mob of Object.values(VOLUME10_MONSTERS)) {
+    assert.equal(mob.name.includes('尸骸仙帝'), false);
+    assert.equal(mob.name.includes('准仙帝'), false);
+    assert.equal(mob.name.includes('仙帝本尊'), false);
+    assert.equal(mob.name.includes('石昊'), false);
+    assert.equal(mob.name.includes('柳神'), false);
+  }
+});
+
+test('Stage 14 Test 183: Volume 10 Techniques All Satisfy Global maxLevel === 100 & Mod Scope Invariant', () => {
+  for (const tech of Object.values(TECHNIQUES)) {
+    assert.equal(tech.maxLevel, 100, `${tech.id} maxLevel must be 100`);
+  }
+  assert.ok(TECHNIQUES['tech_v10_dam_warden_art']);
+  assert.ok(TECHNIQUES['tech_v10_origin_stele_sutra']);
+});
+
+test('Stage 14 Test 184: Volume 10 World Map Region Groups Strictly Separated (dam_beyond / dark_land / ultimate_ancient_land)', () => {
+  const damMaps = Object.values(VOLUME10_MAPS).filter((m) => m.regionGroup === 'dam_beyond');
+  const darkMaps = Object.values(VOLUME10_MAPS).filter((m) => m.regionGroup === 'dark_land');
+  const ualMaps = Object.values(VOLUME10_MAPS).filter((m) => m.regionGroup === 'ultimate_ancient_land');
+  assert.equal(damMaps.length, 5);
+  assert.equal(darkMaps.length, 4);
+  assert.equal(ualMaps.length, 4);
+  // Zero overlap with Volume 9 maps
+  for (const id of VOLUME10_ALL_MAP_CHAIN) {
+    assert.equal(VOLUME9_MAP_CHAIN.includes(id), false);
+  }
+});
+
+test('Stage 14 Test 185: Volume 10 Safe Anchor Camp Has 6 Functional NPCs Covering Quests, Shops & Healing', () => {
+  const npcs = Object.values(VOLUME10_NPCS);
+  assert.equal(npcs.length, 6);
+  for (const npc of npcs) {
+    assert.equal(npc.mapId, 'v10_dam_landing_anchor');
+  }
+  assert.ok(npcs.some((n) => n.services.includes('quest')));
+  assert.ok(npcs.some((n) => n.services.includes('heal')));
+  assert.ok(npcs.filter((n) => n.services.includes('shop')).length >= 4);
+});
+
+test('Stage 14 Test 186: Volume 10 Three Mainline Quests Link Strictly to Valid Exploration Nodes & Monsters', () => {
+  assert.equal(VOLUME10_QUESTS.length, 3);
+  const nodeIds = new Set(VOLUME10_NODES.map((n) => n.id));
+  for (const q of VOLUME10_QUESTS) {
+    for (const obj of q.objectives) {
+      if (obj.type === 'explore') assert.ok(nodeIds.has(obj.targetId), `missing node ${obj.targetId}`);
+      if (obj.type === 'kill') assert.ok(MONSTERS[obj.targetId], `missing mob ${obj.targetId}`);
+    }
+  }
+});
+
+test('Stage 14 Test 187: WDCS1 Encrypted Save Export/Import Roundtrip, Tamper Rejection & Full Volume 10 State Preservation', () => {
+  const state = prepareVolume10ReadyState('加密存档十卷测试者');
+  completeAll7DamCrossingSteps(state);
+  investigateCorpseSite(state, ANCIENT_CORPSE_SITES[0].id);
+  exploreDarkLandZone(state, DARK_LAND_ZONE_RULES[0].id, true);
+  repairDeepGuidingPalace(state, DEEP_GUIDING_PALACES[0].id);
+  advanceYuanshiUltimateStage(state);
+  advanceDarkOriginBranch(state, 'matter_structure');
+
+  const token = exportSaveJson(state);
+  assert.equal(isEncryptedSaveToken(token), true);
+
+  // Tampering with ciphertext MUST be rejected!
+  const tampered = token.slice(0, -4) + (token.endsWith('AAAA') ? 'BBBB' : 'AAAA');
+  const bad = importEncryptedSave(tampered);
+  assert.equal(bad.ok, false);
+
+  // Clean decrypt preserves 100% of Volume 10 state & hard seals!
+  const good = importEncryptedSave(token);
+  assert.equal(good.ok, true);
+  if (good.ok) {
+    const ual = good.state.ultimateAncientLand!;
+    assert.equal(ual.damCrossingStep, 7);
+    assert.equal(ual.damBeyondAnchorStabilized, true);
+    assert.equal(ual.investigatedCorpseSites.length, 1);
+    assert.equal(ual.repairedDeepPalaces.length, 1);
+    assert.equal(ual.yuanshiUltimateStage, 1);
+    assert.equal(ual.darkOriginBranches.matter_structure, 1);
+    assert.equal(ual.aboveHeavensSealed, true);
+    assert.equal(ual.corpseEmperorTrueFormChallengeable, false);
+  }
+});
+
+test('Stage 14 Test 188: Mod Hot-Toggle OFF/ON Lossless Restore (Schema v8) & Volume 10 Gear Stat Exclusion Without Deletion', () => {
+  const state = prepareVolume10ReadyState('十卷热切换者');
+  completeAll7DamCrossingSteps(state);
+  repairDeepGuidingPalace(state, DEEP_GUIDING_PALACES[0].id);
+  addItemToInventory(state, 'eq_v10_dam_warden_sword', 1);
+  addItemToInventory(state, 'eq_v10_ancient_stele_robe', 1);
+  equipInventoryItem(state, state.inventory.find((i) => i.itemId === 'eq_v10_dam_warden_sword')!.uid);
+  equipInventoryItem(state, state.inventory.find((i) => i.itemId === 'eq_v10_ancient_stele_robe')!.uid);
+  state.currentMapId = 'v10_dam_landing_anchor';
+  const statsOn = computeDerivedStats(state);
+
+  // Mod OFF -> evacuates cleanly, zeros Vol 10 bonuses, excludes Vol 10 gear stats WITHOUT deleting gear!
+  toggleModPack(state, 'perfect_zhetian', false);
+  assert.equal(VOLUME10_ALL_MAP_CHAIN.includes(state.currentMapId), false);
+  assert.equal(evaluateUltimateAncientLandBonuses(state).atkPct, 0);
+  assert.equal(state.equipment.weapon?.itemId, 'eq_v10_dam_warden_sword');
+  assert.equal(state.equipment.top?.itemId, 'eq_v10_ancient_stele_robe');
+  const statsOff = computeDerivedStats(state);
+  assert.ok(statsOff.atk < statsOn.atk && statsOff.def < statsOn.def);
+
+  // Mod ON -> 100% lossless restore with bucket schemaVersion === 8!
+  toggleModPack(state, 'perfect_zhetian', true);
+  assert.equal(state.modSaves?.perfect_zhetian?.schemaVersion, 8);
+  assert.equal(state.ultimateAncientLand!.damCrossingStep, 7);
+  assert.equal(state.ultimateAncientLand!.damBeyondAnchorStabilized, true);
+  assert.equal(state.ultimateAncientLand!.repairedDeepPalaces.length, 1);
+  assert.equal(computeDerivedStats(state).atk, statsOn.atk);
+});
+
+test('Stage 14 Test 189: 24h Offline Cap, Offline Volume 10 Boundary Safety & 72h 5-Archetype Idle Pressure Simulation', () => {
+  const state = prepareVolume10ReadyState('十卷离线边界者');
+  completeAll7DamCrossingSteps(state);
+  state.currentMapId = 'v10_dam_corpse_belt';
+  state.activity = {
+    type: 'combat',
+    mapId: 'v10_dam_corpse_belt',
+    monsterId: 'mob_v10_cb_ash_wisp',
+    targetTier: 'normal',
+    autoContinue: true,
+  };
+
+  const report = calculateAndApplyOfflineProgress(state, 48 * 3600, () => 0.5);
+  assert.ok(report);
+  assert.equal(report!.cappedAt24h, true);
+  assert.equal(report!.durationSec, 24 * 3600);
+  // Offline MUST NEVER auto-complete Deep Palaces, UAL layers, Corpse Emperor reveal, or Above Heavens overlook!
+  assert.equal(state.ultimateAncientLand!.repairedDeepPalaces.length, 0);
+  assert.equal(state.ultimateAncientLand!.ultimateLandLayer, 0);
+  assert.equal(state.ultimateAncientLand!.corpseEmperorRevealStage, 0);
+  assert.equal(state.ultimateAncientLand!.aboveHeavensChannelObserved, false);
+
+  const simReports = runAllArchetypeSimulations(state, 'multi_72h');
+  assert.equal(simReports.length, 5);
+  for (const r of simReports) {
+    assert.equal(r.numericHealthy, true);
+    assert.equal(r.offlineSkippedExploration, false);
+    assert.equal(r.unreachableMaterialCount, 0);
+  }
+});
+
+test('Stage 14 Test 190: Sandbox Isolation Integrity & Multi-Volume Bucket Coexistence (Vol 1–10 at Schema v8)', () => {
+  const formal = prepareVolume10ReadyState('十卷沙盒隔离者');
+  const sandbox = cloneStateForSandbox(formal);
+  sandbox.ultimateAncientLand!.ancientSeals += 88_888;
+  sandbox.ultimateAncientLand!.ultimateLandLayer = 5;
+  sandbox.ultimateAncientLand!.corpseEmperorRevealStage = 6;
+  sandbox.ultimateAncientLand!.aboveHeavensCoordsFound = true;
+
+  assert.notEqual(formal.ultimateAncientLand!.ancientSeals, sandbox.ultimateAncientLand!.ancientSeals);
+  assert.equal(formal.ultimateAncientLand!.ultimateLandLayer, 0);
+  assert.equal(formal.ultimateAncientLand!.corpseEmperorRevealStage, 0);
+  assert.equal(formal.ultimateAncientLand!.aboveHeavensCoordsFound, false);
+
+  syncUltimateAncientLandProgress(formal);
+  syncAllWorldLore(formal);
+  const bucket = formal.modSaves?.perfect_zhetian;
+  assert.ok(bucket && bucket.borderWar && bucket.immortalDomain && bucket.seaOfRealms && bucket.ultimateAncientLand);
+  assert.equal(bucket.schemaVersion, 8);
+  assert.equal(bucket.ultimateAncientLand.aboveHeavensSealed, true);
+  assert.equal(bucket.ultimateAncientLand.corpseEmperorTrueFormChallengeable, false);
+  assert.equal(bucket.ultimateAncientLand.playerReplacesShiHaoFinalBattle, false);
+});
+
 
 
 

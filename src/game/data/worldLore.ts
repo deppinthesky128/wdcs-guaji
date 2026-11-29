@@ -11,6 +11,7 @@ import { VOLUME6_CLUES, VOLUME6_LEGEND_CHARACTERS } from './exoticRealmWorldData
 import { VOLUME7_CLUES, VOLUME7_LEGEND_CHARACTERS } from './battlefieldData';
 import { VOLUME8_CLUES, VOLUME8_LEGEND_CHARACTERS } from './immortalDomainWorldData';
 import { VOLUME9_CLUES, VOLUME9_LEGEND_CHARACTERS } from './seaOfRealmsWorldData';
+import { VOLUME10_CLUES, VOLUME10_LEGEND_CHARACTERS } from './ultimateAncientLandWorldData';
 
 export const WORLD_ERAS: WorldEraDefinition[] = [
   {
@@ -338,6 +339,7 @@ export const HISTORICAL_CLUES: HistoricalClueDefinition[] = [
   ...VOLUME7_CLUES,
   ...VOLUME8_CLUES,
   ...VOLUME9_CLUES,
+  ...VOLUME10_CLUES,
 ];
 
 export const HISTORICAL_CLUE_MAP: Record<string, HistoricalClueDefinition> = Object.fromEntries(
@@ -1469,6 +1471,7 @@ export const LEGEND_CHARACTERS: LegendCharacterDefinition[] = [
   ...VOLUME7_LEGEND_CHARACTERS,
   ...VOLUME8_LEGEND_CHARACTERS,
   ...VOLUME9_LEGEND_CHARACTERS,
+  ...VOLUME10_LEGEND_CHARACTERS,
 ];
 
 export const LEGEND_CHARACTER_MAP: Record<string, LegendCharacterDefinition> = Object.fromEntries(
