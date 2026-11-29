@@ -31,7 +31,18 @@ export const OfflineReportModal: React.FC<{
 
       {report.retreatedSafely && (
         <div className="p-2.5 bg-[#231919] border border-[#B84A39]/40 text-xs text-[#E08A7C] rounded-xs">
-          战斗途中气血与伤药耗尽，角色已自动安全撤回新手村休整，避免无谓重伤。
+          {report.retreatReason ??
+            '战斗途中气血与伤药耗尽，角色已自动安全撤回新手村休整，避免无谓重伤。'}
+        </div>
+      )}
+
+      {report.v11CorruptionSummary && (
+        <div className="p-2.5 bg-[#191E28] border border-[#C9A96E]/30 text-xs text-[#E2C896] rounded-xs font-num">
+          上苍侵蚀结算：{report.v11CorruptionSummary.start.toFixed(1)} →{' '}
+          {report.v11CorruptionSummary.end.toFixed(1)}（{report.v11CorruptionSummary.tierLabel}）
+          {report.v11CorruptionSummary.triggeredCriticalRetreat
+            ? ' · 已触及 80 临界线并安全撤回白玉锚界台'
+            : ''}
         </div>
       )}
 

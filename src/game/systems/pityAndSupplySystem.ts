@@ -54,6 +54,14 @@ import {
   VOL10_TRIALS,
   YUANSHI_ULTIMATE_STAGES,
 } from '../data/ultimateAncientLandSystemsData';
+import {
+  V11_PURIFY_METHODS,
+  V11_REGION_PURIFICATIONS,
+  V11_SEAL_STAGES,
+  V11_SHOP_ITEMS,
+  V11_SOURCE_NODES,
+  V11_SOURCE_REFINEMENT_PATHS,
+} from '../data/aboveHeavensSystemsData';
 import { BOAT_UPGRADE_TIERS } from './seaVoyageSystem';
 import { DropEntry, GameState, ItemDefinition, MonsterDefinition } from '../types';
 import { getDisplayItem, getDisplayMap, getDisplayMonster, isModEnabled } from './modSystem';
@@ -181,6 +189,12 @@ export function auditCombatPowerCurve(state: GameState): PowerAuditEntry[] {
       let note = '曲线平稳';
       if (map.isEndgameBossMap) {
         note = '终极纯首领禁域（按序解锁 · 60分钟刷新）';
+      } else if (map.regionGroup === 'above_heavens') {
+        note = m.v11PowerAnchor?.hiddenChallenge
+          ? '第十一卷独立隐藏极限挑战（5000T · 不卡主线）'
+          : m.tier === 'boss'
+            ? '第十一卷多阶段局部封印首领（独立锚定曲线）'
+            : '第十一卷上苍独立锚定曲线（5T–280T）';
       } else if (m.tier === 'normal' && (ratio < 0.45 || ratio > 1.85)) {
         status = 'warning';
         note = '普通怪偏离同图基准区间';
@@ -327,6 +341,22 @@ export function auditMaterialSupplyChain(state: GameState): MaterialSupplyAuditE
     }
     for (const dob of DARK_ORIGIN_BRANCHES) {
       recordUsage(dob.requiredItemId, `黑暗本源研究:${dob.name}`);
+    }
+    for (const rp of V11_REGION_PURIFICATIONS) {
+      recordUsage(rp.costItemId, `第十一卷区域净化:${rp.regionName}`);
+    }
+    for (const sr of V11_SOURCE_REFINEMENT_PATHS) {
+      recordUsage(sr.costItemId, `第十一卷源质淬炼:${sr.name}`);
+    }
+    for (const st of V11_SEAL_STAGES) {
+      for (const reqItem of st.costItems) {
+        recordUsage(reqItem.itemId, `第十一卷局部封印:${st.title}`);
+      }
+    }
+    for (const pm of V11_PURIFY_METHODS) {
+      for (const reqItem of pm.costItems) {
+        recordUsage(reqItem.itemId, `第十一卷侵蚀净化:${pm.name}`);
+      }
     }
   }
 
@@ -492,6 +522,12 @@ export function auditMaterialSupplyChain(state: GameState): MaterialSupplyAuditE
     }
     for (const dz of DARK_LAND_ZONE_RULES) {
       addSource(dz.rewardItemId, `黑暗之地勘测:${dz.name}`);
+    }
+    for (const sh of V11_SHOP_ITEMS) {
+      addSource(sh.rewardItemId, `第十一卷上苍源质兑换:${sh.name}`);
+    }
+    for (const sn of V11_SOURCE_NODES) {
+      addSource(sn.rewardItemId, `第十一卷源质节点:${sn.title}`);
     }
   }
 

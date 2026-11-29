@@ -1318,6 +1318,12 @@ export const UltimateAncientLandView: React.FC<UltimateAncientLandViewProps> = (
                 ✓ 已安全封存第十一卷前瞻坐标（`flag_v11_above_heavens_coords`）：{checklist.nextVolumeLabel}
               </div>
             )}
+
+            {state.aboveHeavens?.enteredAt && (
+              <div className="rounded-lg border border-[#C9A96E]/45 bg-[#191E28] px-3 py-2 text-xs text-[#E2C896]">
+                提示：第十卷终极古地本卷档案保持严格封印状态；第十一卷独立外沿通道已在左侧导航「上苍之上」开启，可前往白玉锚界台推进封源主线。
+              </div>
+            )}
           </div>
 
           {/* Volume 10 Chronicle Log */}

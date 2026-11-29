@@ -56,6 +56,11 @@ import {
   syncUltimateAncientLandProgress,
 } from './ultimateAncientLandSystem';
 import {
+  cloneAboveHeavensState,
+  CURRENT_MOD_SCHEMA_VERSION,
+  migrateGameStateModSchema,
+} from './modSaveMigration';
+import {
   decryptSavePayload,
   encryptSavePayload,
   isEncryptedSaveToken,
@@ -174,6 +179,7 @@ export function createInitialGameState(playerName = '无名少侠', now = Date.n
         perfect_zhetian: {
           enabled: false,
           version: MOD_PACKS.perfect_zhetian.version,
+          schemaVersion: CURRENT_MOD_SCHEMA_VERSION,
           lastToggledAt: now,
         },
       },
@@ -468,6 +474,9 @@ function parsePlainSaveJson(raw: string): GameState | null {
       immortalDomain: cloneImmortalDomainState(data.immortalDomain),
       seaOfRealms: cloneSeaOfRealmsState(data.seaOfRealms),
       ultimateAncientLand: cloneUltimateAncientLandState(data.ultimateAncientLand),
+      aboveHeavens: mergedEnabledMods.perfect_zhetian
+        ? cloneAboveHeavensState(data.aboveHeavens)
+        : undefined,
       combatBuild: data.combatBuild
         ? {
             ...fallback.combatBuild,
@@ -508,6 +517,9 @@ function parsePlainSaveJson(raw: string): GameState | null {
           perfect_zhetian: {
             enabled: Boolean(mergedEnabledMods.perfect_zhetian),
             version: MOD_PACKS.perfect_zhetian.version,
+            schemaVersion:
+              data.modConfig?.installedMods?.perfect_zhetian?.schemaVersion ??
+              CURRENT_MOD_SCHEMA_VERSION,
             lastToggledAt:
               data.modConfig?.installedMods?.perfect_zhetian?.lastToggledAt ?? Date.now(),
           },
@@ -526,8 +538,12 @@ function parsePlainSaveJson(raw: string): GameState | null {
       },
     };
 
+    // Decision 3A: Reset ephemeral multi-phase Boss runtime state on fresh load to prevent mid-invulnerability lock
+    merged.combat.bossPhaseState = undefined;
+
     sanitizePlayerAttributes(merged);
     ensureCombatBuildState(merged);
+    migrateGameStateModSchema(merged);
 
     if (isModEnabled(merged, 'perfect_zhetian')) {
       syncAllWorldLore(merged);

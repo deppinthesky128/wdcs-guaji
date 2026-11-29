@@ -36,6 +36,7 @@ import { runVolume7WarDiagnostics } from '../game/systems/borderWarSystem';
 import { runVolume8Diagnostics } from '../game/systems/immortalDomainSystem';
 import { runVolume9Diagnostics } from '../game/systems/seaVoyageSystem';
 import { runVolume10Diagnostics } from '../game/systems/ultimateAncientLandSystem';
+import { runVolume11Diagnostics } from '../game/systems/aboveHeavensSystem';
 import { GameState } from '../game/types';
 
 export type SandboxActionType =
@@ -50,6 +51,7 @@ export type SandboxActionType =
   | 'simulate_volume8_ready'
   | 'simulate_volume9_ready'
   | 'simulate_volume10_ready'
+  | 'simulate_volume11_ready'
   | 'grant_test_resources'
   | 'sync_all';
 
@@ -98,6 +100,7 @@ export const DeveloperDiagnosticsView: React.FC<DeveloperDiagnosticsViewProps> =
   const v8Diagnostics = useMemo(() => runVolume8Diagnostics(state), [state]);
   const v9Diagnostics = useMemo(() => runVolume9Diagnostics(state), [state]);
   const v10Diagnostics = useMemo(() => runVolume10Diagnostics(state), [state]);
+  const v11Diagnostics = useMemo(() => runVolume11Diagnostics(state), [state]);
 
   const unreachableMaterials = supplyAudit.filter((s) => s.status === 'unreachable_error');
   const integrityFails = integrityChecks.filter((c) => c.status === 'fail');
@@ -495,6 +498,43 @@ export const DeveloperDiagnosticsView: React.FC<DeveloperDiagnosticsViewProps> =
                     }`}
                   >
                     {chk.status}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section
+            data-testid="vol11-diagnostics"
+            className="p-5 bg-[#151921] border border-[#C9A96E]/45 rounded-xs space-y-3"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-serif-title text-base font-bold text-[#E2C896]">
+                第十一卷《上苍之上·诡异源头》专项诊断（共 {v11Diagnostics.length} 项）
+              </h2>
+              <span className="text-xs font-num text-[#67B996]">
+                通过 {v11Diagnostics.filter((w) => w.passed).length} / {v11Diagnostics.length}
+              </span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+              {v11Diagnostics.map((chk) => (
+                <div
+                  key={chk.id}
+                  data-testid={`v11-diag-${chk.id}`}
+                  className="p-3 bg-[#191E28] rounded-xs border border-[#E8E2D5]/10 flex items-start justify-between gap-2 text-xs"
+                >
+                  <div>
+                    <div className="font-semibold text-[#F5EFE3]">{chk.label}</div>
+                    <div className="text-[11px] text-[#A8A090] font-num mt-0.5">{chk.detail}</div>
+                  </div>
+                  <span
+                    className={`px-2 py-0.5 text-[11px] font-bold rounded-xs uppercase shrink-0 ${
+                      chk.passed
+                        ? 'bg-[#4C9A7A]/18 text-[#7EC8A7]'
+                        : 'bg-[#B84A39]/25 text-[#E88A7C]'
+                    }`}
+                  >
+                    {chk.passed ? 'pass' : 'fail'}
                   </span>
                 </div>
               ))}
@@ -1073,6 +1113,20 @@ export const DeveloperDiagnosticsView: React.FC<DeveloperDiagnosticsViewProps> =
                 </div>
                 <div className="text-[11px] text-[#9A9386] mt-1">
                   补齐第九卷前置（仙王境/渡舟 Lv.3/4 古殿/暗研 3 阶/望坝观测）、发放第十卷八大核心材料/阵盘/解析仪/镇魂丹膳与生活技能 Lv.80，直测九大终极古地页签/七步跨坝/尸骸带/黑暗之地/四重深层古殿/原始真解/尸骸仙帝六阶揭秘与上苍远眺封印
+                </div>
+              </button>
+
+              <button
+                type="button"
+                data-testid="sandbox-vol11-ready-btn"
+                onClick={() => onSandboxAction('simulate_volume11_ready')}
+                className="p-3 text-left bg-[#151921] hover:bg-[#1E2430] border border-[#C9A96E]/65 rounded-xs cursor-pointer"
+              >
+                <div className="text-xs font-bold text-[#E2C896]">
+                  3K. 模拟第十一卷《上苍之上·诡异源头》就绪
+                </div>
+                <div className="text-[11px] text-[#9A9386] mt-1">
+                  启用 Mod、置仙王境并授予 V10 坐标标记、开启白玉锚界台、按样本 A 锚点配置测试战力并发放全部 V11 材料/清源净心露/破诡装备，直测侵蚀机制、九域净化、源质淬炼、隐藏无始无终之隙与四阶段首领战
                 </div>
               </button>
 

@@ -13,6 +13,7 @@ import { VOLUME7_MAPS, VOLUME7_MONSTERS, VOLUME7_NPCS } from './battlefieldData'
 import { VOLUME8_MAPS, VOLUME8_MONSTERS, VOLUME8_NPCS } from './immortalDomainWorldData';
 import { VOLUME9_MAPS, VOLUME9_MONSTERS, VOLUME9_NPCS } from './seaOfRealmsWorldData';
 import { VOLUME10_MAPS, VOLUME10_MONSTERS, VOLUME10_NPCS } from './ultimateAncientLandWorldData';
+import { VOLUME11_MAPS, VOLUME11_MONSTERS, VOLUME11_NPCS } from './aboveHeavensWorldData';
 
 export const TITLE_BG_IMAGE = '/src/assets/images/title_bg_1795761139417.jpg';
 export const BAMBOO_BG_IMAGE = '/src/assets/images/map_bamboo_forest_1795761139688.jpg';
@@ -345,6 +346,7 @@ export const MAPS: Record<string, MapDefinition> = {
   ...VOLUME8_MAPS,
   ...VOLUME9_MAPS,
   ...VOLUME10_MAPS,
+  ...VOLUME11_MAPS,
   ...ENDGAME_MAPS,
 };
 
@@ -496,6 +498,7 @@ export const NPCS: Record<string, NpcDefinition> = {
   ...VOLUME8_NPCS,
   ...VOLUME9_NPCS,
   ...VOLUME10_NPCS,
+  ...VOLUME11_NPCS,
 };
 
 const RAW_REGULAR_MONSTERS: Record<string, MonsterDefinition> = {
@@ -1831,6 +1834,7 @@ export const MONSTERS: Record<string, MonsterDefinition> = {
   ...BALANCED_REGULAR_MONSTERS,
   ...buildTrialNormalMonstersForEliteOnlyMaps(BALANCED_REGULAR_MONSTERS),
   ...ENDGAME_MONSTERS,
+  ...VOLUME11_MONSTERS,
 };
 
 export function getMapMonsters(mapId: string): MonsterDefinition[] {

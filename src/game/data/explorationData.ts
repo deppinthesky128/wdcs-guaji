@@ -54,6 +54,12 @@ import {
   VOLUME10_PUZZLES,
   VOLUME10_UAL_MAP_CHAIN,
 } from './ultimateAncientLandWorldData';
+import {
+  VOLUME11_ALL_MAP_CHAIN,
+  VOLUME11_MAIN_MAP_CHAIN,
+  VOLUME11_NODES,
+  VOLUME11_PUZZLES,
+} from './aboveHeavensWorldData';
 
 /**
  * 第一卷《石村与大荒》完整探索地图链路与 6 大类公平可解谜题数据
@@ -91,6 +97,8 @@ export {
   VOLUME10_DARK_MAP_CHAIN,
   VOLUME10_UAL_MAP_CHAIN,
   VOLUME10_ALL_MAP_CHAIN,
+  VOLUME11_MAIN_MAP_CHAIN,
+  VOLUME11_ALL_MAP_CHAIN,
 };
 
 export const ALL_EXPLORATION_MAP_CHAINS: string[] = [
@@ -104,6 +112,7 @@ export const ALL_EXPLORATION_MAP_CHAINS: string[] = [
   ...VOLUME8_ALL_MAP_CHAIN,
   ...VOLUME9_MAP_CHAIN,
   ...VOLUME10_ALL_MAP_CHAIN,
+  ...VOLUME11_ALL_MAP_CHAIN,
 ];
 
 export const EXPLORATION_PUZZLES: Record<string, PuzzleDefinition> = {
@@ -627,6 +636,7 @@ export const EXPLORATION_PUZZLES: Record<string, PuzzleDefinition> = {
   ...VOLUME8_PUZZLES,
   ...VOLUME9_PUZZLES,
   ...VOLUME10_PUZZLES,
+  ...VOLUME11_PUZZLES,
 };
 
 export const EXPLORATION_NODES: ExplorationNodeDefinition[] = [
@@ -1374,6 +1384,7 @@ export const EXPLORATION_NODES: ExplorationNodeDefinition[] = [
   ...VOLUME8_NODES,
   ...VOLUME9_NODES,
   ...VOLUME10_NODES,
+  ...VOLUME11_NODES,
 ];
 
 export const EXPLORATION_NODE_MAP: Record<string, ExplorationNodeDefinition> = Object.fromEntries(

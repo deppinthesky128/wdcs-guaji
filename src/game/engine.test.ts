@@ -34,6 +34,7 @@ import {
 } from './systems/realmSystem';
 import {
   checkBossAvailability,
+  resolveCombatDefeatRetreatTarget,
   startCombatActivity,
   stopActivityIfLeavingCombatMap,
 } from './systems/combatSystem';
@@ -43,6 +44,7 @@ import {
   startCultivatingActivity,
   startGatheringActivity,
   startImmortalBranchTraining,
+  stopActivity,
   tickGame,
 } from './systems/engine';
 import { calculateAndApplyOfflineProgress, MAX_OFFLINE_SECONDS } from './systems/offlineSystem';
@@ -59,6 +61,7 @@ import { decryptSavePayload } from './systems/saveCrypto';
 import {
   addSkillXp,
   getGatheringSkillBonuses,
+  getMasteryBonuses,
   MAX_GATHERING_SKILL_LEVEL,
 } from './systems/skillSystem';
 import { EXTRA_CHAIN_TALENTS } from './data/talentChainsData';
@@ -345,6 +348,65 @@ import {
   VOLUME10_TECHNIQUES,
   VOLUME10_UAL_MAP_CHAIN,
 } from './data/ultimateAncientLandWorldData';
+import {
+  V11_CORRUPTION_CRITICAL_THRESHOLD,
+  V11_CORRUPTION_RESIST_CAP,
+  V11_CORRUPTION_RETREAT_RETAINED,
+  V11_FINAL_BOSS_ID,
+  V11_HIDDEN_BOSS_ID,
+  V11_HIDDEN_GAP_MAP_ID,
+  V11_REGION_PURIFICATIONS,
+  V11_SAFE_HUB_MAP_ID,
+  V11_SAMPLE_A_ANCHOR,
+  V11_SEAL_STAGES,
+  V11_SHOP_ITEMS,
+  V11_SOURCE_NODES,
+  V11_SOURCE_REFINEMENT_PATHS,
+} from './data/aboveHeavensSystemsData';
+import {
+  VOLUME11_ALL_MAP_CHAIN,
+  VOLUME11_GATHERING_ACTIONS,
+  VOLUME11_ITEMS,
+  VOLUME11_MAIN_MAP_CHAIN,
+  VOLUME11_MAPS,
+  VOLUME11_MONSTERS,
+  VOLUME11_NODES,
+  VOLUME11_PUZZLES,
+  VOLUME11_QUESTS,
+  VOLUME11_RECIPES,
+} from './data/aboveHeavensWorldData';
+import {
+  advanceV11SealStage,
+  checkAboveHeavensEntryEligibility,
+  discoverV11SourceNode,
+  enterAboveHeavens,
+  evaluateAboveHeavensBonuses,
+  getVolume11CompletionChecklist,
+  purchaseV11ShopItem,
+  purifyV11Region,
+  refineV11Source,
+  runVolume11Diagnostics,
+} from './systems/aboveHeavensSystem';
+import {
+  computeTimeToCriticalRetreat,
+  computeV11CorruptionRatePerSec,
+  getV11CorruptionResistance,
+  purifyV11Corruption,
+  settleV11CorruptionExposure,
+} from './systems/v11CorruptionSystem';
+import { grantPlotFlag } from './systems/plotProgressSystem';
+import {
+  applyDamageWithPhaseLocks,
+  initBossPhaseRuntimeState,
+  isMultiPhaseMonster,
+  simulateOfflineMultiPhaseBossEncounter,
+  tickBossPhaseTimers,
+} from './systems/bossPhaseEngine';
+import { evaluateV11PowerReadiness } from './systems/v11PowerAuditSystem';
+import {
+  CURRENT_MOD_SCHEMA_VERSION,
+  migrateGameStateModSchema,
+} from './systems/modSaveMigration';
 import {
   advanceCorpseEmperorReveal,
   advanceDarkOriginBranch,
@@ -7926,8 +7988,8 @@ function completeAll7DamCrossingSteps(state: GameState): void {
 test('Stage 14 Test 154: Volume 10 Manifest v10.0.0 / Schema v8, Strict Mod-Only Isolation & Zero Vanilla Leakage', () => {
   const manifest = MOD_PACKS.perfect_zhetian;
   assert.equal(manifest.id, 'perfect_zhetian');
-  assert.equal(manifest.version, '10.0.0');
-  assert.equal(manifest.saveSchemaVersion, 8);
+  assert.ok(Number(manifest.version.split('.')[0]) >= 10);
+  assert.ok(manifest.saveSchemaVersion >= 8);
 
   assert.equal(VOLUME10_DAM_MAP_CHAIN.length, 5);
   assert.equal(VOLUME10_DARK_MAP_CHAIN.length, 4);
@@ -7994,7 +8056,7 @@ test('Stage 14 Test 155: Lossless Migration From Volume 9 Save (Schema v7 -> v8)
   assert.equal(migrated!.ultimateAncientLand!.damCrossingStep, 0);
   assert.equal(migrated!.ultimateAncientLand!.aboveHeavensSealed, true);
   assert.equal(migrated!.ultimateAncientLand!.corpseEmperorTrueFormChallengeable, false);
-  assert.equal(migrated!.modSaves?.perfect_zhetian?.schemaVersion, 8);
+  assert.ok((migrated!.modSaves?.perfect_zhetian?.schemaVersion ?? 0) >= 8);
 });
 
 test('Stage 14 Test 156: Dam Crossing Eligibility Gate Rejects Unprepared Players & Explains Missing Requirements', () => {
@@ -8611,9 +8673,9 @@ test('Stage 14 Test 188: Mod Hot-Toggle OFF/ON Lossless Restore (Schema v8) & Vo
   const statsOff = computeDerivedStats(state);
   assert.ok(statsOff.atk < statsOn.atk && statsOff.def < statsOn.def);
 
-  // Mod ON -> 100% lossless restore with bucket schemaVersion === 8!
+  // Mod ON -> 100% lossless restore with bucket schemaVersion >= 8!
   toggleModPack(state, 'perfect_zhetian', true);
-  assert.equal(state.modSaves?.perfect_zhetian?.schemaVersion, 8);
+  assert.ok((state.modSaves?.perfect_zhetian?.schemaVersion ?? 0) >= 8);
   assert.equal(state.ultimateAncientLand!.damCrossingStep, 7);
   assert.equal(state.ultimateAncientLand!.damBeyondAnchorStabilized, true);
   assert.equal(state.ultimateAncientLand!.repairedDeepPalaces.length, 1);
@@ -8668,7 +8730,7 @@ test('Stage 14 Test 190: Sandbox Isolation Integrity & Multi-Volume Bucket Coexi
   syncAllWorldLore(formal);
   const bucket = formal.modSaves?.perfect_zhetian;
   assert.ok(bucket && bucket.borderWar && bucket.immortalDomain && bucket.seaOfRealms && bucket.ultimateAncientLand);
-  assert.equal(bucket.schemaVersion, 8);
+  assert.ok(bucket.schemaVersion >= 8);
   assert.equal(bucket.ultimateAncientLand.aboveHeavensSealed, true);
   assert.equal(bucket.ultimateAncientLand.corpseEmperorTrueFormChallengeable, false);
   assert.equal(bucket.ultimateAncientLand.playerReplacesShiHaoFinalBattle, false);
@@ -8850,7 +8912,7 @@ test('Stage 15 Test 192: Map Prerequisite Chain Enforcement, Vanilla Mod-OFF Ind
 });
 
 test('Stage 15 Test 193: All 357 Exploration Nodes Complete Cleanly Through Real Runtime Handlers (Including Fixed Vol 10 Combat Nodes)', () => {
-  assert.equal(EXPLORATION_NODES.length, 357);
+  assert.equal(EXPLORATION_NODES.length, 362);
   for (const node of EXPLORATION_NODES) {
     const state = createInitialGameState(`节点闭环-${node.id}`);
     toggleModPack(state, 'perfect_zhetian', true);
@@ -8930,7 +8992,7 @@ test('Stage 15 Test 193: All 357 Exploration Nodes Complete Cleanly Through Real
 });
 
 test('Stage 15 Test 194: All 61 Registered Quests Progress, Complete, Claim Rewards & Resolve Valid Destinations', () => {
-  assert.equal(QUESTS.length, 61);
+  assert.equal(QUESTS.length, 63);
   for (const quest of QUESTS) {
     const state = createInitialGameState(`任务闭环-${quest.id}`);
     toggleModPack(state, 'perfect_zhetian', true);
@@ -8950,6 +9012,11 @@ test('Stage 15 Test 194: All 61 Registered Quests Progress, Complete, Claim Rewa
     assert.ok(dest, `Quest ${quest.id} must resolve a valid destination`);
 
     for (const objective of quest.objectives) {
+      if (objective.type === 'plot_flag') {
+        grantPlotFlag(state, objective.targetId);
+        syncQuestProgress(state);
+        continue;
+      }
       let event:
         | { type: 'kill'; monsterId: string; mapId: string }
         | { type: 'gather'; itemId: string; count: number }
@@ -9947,11 +10014,930 @@ test('Stage 16 Test 207: 附录3 渐进式古迹探索突破门槛（仅Mod生�
   }
 });
 
+// =========================================================================
+// Stage 17 (Volume 11: 《上苍之上·诡异源头》) Automated Tests (Tests 208–214)
+// =========================================================================
 
+function prepareVolume11ReadyState(name = '上苍封源者'): GameState {
+  const state = createInitialGameState(name, 2000);
+  toggleModPack(state, 'perfect_zhetian', true);
+  state.stage = 'immortal';
+  state.realmIndex = 27; // 仙王境
+  state.level = 320;
+  state.spiritRoot.awakened = true;
+  state.spiritRoot.spiritStones = 5_000_000;
+  state.copper = 500_000_000;
+  state.cultivationXp = 1e13;
+  state.baseAttributes = {
+    strength: 140_000_000,
+    constitution: 140_000_000,
+    agility: 140_000_000,
+    boneRoot: 140_000_000,
+    comprehension: 140_000_000,
+  };
+  for (const sk of Object.values(state.skills)) {
+    sk.level = Math.max(sk.level, 95);
+  }
+  for (const fl of [
+    'flag_v8_immortal_entered',
+    'flag_v9_sea_of_realms_coords',
+    'flag_v9_dam_overlook_done',
+    'flag_v11_above_heavens_coords',
+  ]) {
+    if (!state.lore.plotFlags.includes(fl)) state.lore.plotFlags.push(fl);
+  }
+  const derived = computeDerivedStats(state);
+  state.currentHp = derived.maxHp;
+  state.currentQi = derived.maxQi;
+  return state;
+}
 
+test('Stage 17 Test 208: Schema 8->9 Explicit Migration, WDCS1 Roundtrip, V9/V10 aboveHeavensSealed Preservation & bossPhaseState Load Reset', () => {
+  assert.equal(CURRENT_MOD_SCHEMA_VERSION, 9);
+  assert.equal(MOD_PACKS.perfect_zhetian.version, '11.0.0');
+  assert.equal(MOD_PACKS.perfect_zhetian.saveSchemaVersion, 9);
 
+  // Build a simulated Schema v8 save with V9 & V10 sealed flags + active bossPhaseState
+  const v8State = prepareVolume11ReadyState('旧档升级测试');
+  enterSeaOfRealms(v8State);
+  enterVolume10Prelude(v8State);
+  assert.equal(v8State.seaOfRealms!.aboveHeavensSealed, true);
+  assert.equal(v8State.ultimateAncientLand!.aboveHeavensSealed, true);
+  v8State.modConfig.installedMods.perfect_zhetian.schemaVersion = 8;
+  delete v8State.aboveHeavens;
+  if (v8State.modSaves?.perfect_zhetian) {
+    v8State.modSaves.perfect_zhetian.schemaVersion = 8;
+    delete v8State.modSaves.perfect_zhetian.aboveHeavens;
+  }
+  v8State.combat.bossPhaseState = initBossPhaseRuntimeState(MONSTERS[V11_FINAL_BOSS_ID]);
 
+  // 1) Explicit migration upgrades 8 -> 9 while strictly keeping V9/V10 aboveHeavensSealed === true
+  const rawV8 = JSON.stringify(v8State);
+  const parsed = parseSaveJson(rawV8);
+  assert.ok(parsed, 'v8 save must parse cleanly');
+  assert.equal(parsed!.modConfig.installedMods.perfect_zhetian.schemaVersion, 9);
+  assert.ok(parsed!.aboveHeavens, 'active Mod state must receive default aboveHeavens on 8->9 migration');
+  assert.equal(parsed!.aboveHeavens!.canonUltimateTrueBodiesUntouched, true);
+  assert.equal(parsed!.seaOfRealms!.aboveHeavensSealed, true, 'V9 aboveHeavensSealed MUST remain true');
+  assert.equal(parsed!.ultimateAncientLand!.aboveHeavensSealed, true, 'V10 aboveHeavensSealed MUST remain true');
+  assert.equal(parsed!.combat.bossPhaseState, undefined, 'Fresh save load MUST reset combat.bossPhaseState');
 
+  // 2) Dormant bucket migration (Mod OFF with schema v8 bucket -> upgraded to 9)
+  const dormant = prepareVolume11ReadyState('休眠分桶测试');
+  toggleModPack(dormant, 'perfect_zhetian', false);
+  dormant.modSaves!.perfect_zhetian!.schemaVersion = 8;
+  delete dormant.modSaves!.perfect_zhetian!.aboveHeavens;
+  migrateGameStateModSchema(dormant);
+  assert.equal(dormant.modSaves!.perfect_zhetian!.schemaVersion, 9);
+  assert.ok(dormant.modSaves!.perfect_zhetian!.aboveHeavens);
 
+  // 3) WDCS1 encrypted export/import roundtrip preserves V11 state losslessly
+  const entered = prepareVolume11ReadyState('加密往返测试');
+  assert.equal(enterAboveHeavens(entered, 5000).ok, true);
+  entered.aboveHeavens!.v11SourceEssence = 777;
+  entered.aboveHeavens!.v11Corruption = 33.5;
+  const token = exportSaveJson(entered);
+  assert.equal(isEncryptedSaveToken(token), true);
+  const imported = importEncryptedSave(token);
+  assert.equal(imported.ok, true);
+  assert.equal(imported.state.aboveHeavens!.enteredAt, 5000);
+  assert.equal(imported.state.aboveHeavens!.v11SourceEssence, 777);
+  assert.equal(imported.state.aboveHeavens!.v11Corruption, 33.5);
+  assert.equal(imported.state.combat.bossPhaseState, undefined);
+});
 
+test('Stage 17 Test 209: Volume 11 Strict Mod Isolation, Hot-Toggle OFF/ON Lossless Restore & Zero Vanilla Leakage', () => {
+  const vanilla = createInitialGameState('纯净原版V11核验', 1000);
+  assert.equal(isModEnabled(vanilla, 'perfect_zhetian'), false);
+  assert.equal(getVisibleMaps(vanilla).some((m) => VOLUME11_ALL_MAP_CHAIN.includes(m.id)), false);
+  assert.equal(getVisibleItems(vanilla).some((i) => Boolean(VOLUME11_ITEMS[i.id])), false);
+  assert.equal(getVisibleMonsters(vanilla).some((m) => Boolean(VOLUME11_MONSTERS[m.id])), false);
+  assert.equal(getVisibleQuests(vanilla).some((q) => VOLUME11_QUESTS.some((vq) => vq.id === q.id)), false);
+  const vBonus = evaluateAboveHeavensBonuses(vanilla);
+  assert.equal(vBonus.atkPct, 0);
+  assert.equal(vBonus.weirdDmgBonus, 0);
+  assert.equal(vBonus.v11CorruptionResist, 0);
 
+  // Enable, enter V11, acquire V11 refinement & gear, move to V11 map
+  const state = prepareVolume11ReadyState('V11热切换测试');
+  assert.equal(enterAboveHeavens(state, 9000).ok, true);
+  state.aboveHeavens!.v11SourceEssence = 900;
+  addItemToInventory(state, 'mat_v11_pure_jade_ash', 10);
+  assert.equal(refineV11Source(state, 'dao_heart_tempering').ok, true);
+  addItemToInventory(state, 'eq_v11_seal_origin_sword', 1);
+  const sword = state.inventory.find((i) => i.itemId === 'eq_v11_seal_origin_sword')!;
+  equipInventoryItem(state, sword.uid);
+  state.currentMapId = 'v11_outer_mist_border';
+
+  const statsOn = computeDerivedStats(state);
+  assert.ok((statsOn.v11WeirdDmgBonus ?? 0) > 0);
+  assert.ok((statsOn.v11CorruptionResist ?? 0) > 0);
+
+  // Toggle Mod OFF -> cleans aboveHeavens, evacuates V11 map, zeroes bonuses, keeps gear un-deleted
+  toggleModPack(state, 'perfect_zhetian', false);
+  assert.equal(state.aboveHeavens, undefined);
+  assert.equal(state.currentMapId, 'novice_village');
+  assert.equal(state.equipment.weapon?.itemId, 'eq_v11_seal_origin_sword');
+  const statsOff = computeDerivedStats(state);
+  assert.equal(statsOff.v11WeirdDmgBonus ?? 0, 0);
+  assert.equal(statsOff.v11CorruptionResist ?? 0, 0);
+  assert.ok(statsOff.atk < statsOn.atk);
+
+  // Toggle Mod ON -> restores 100% of V11 state and bonuses
+  toggleModPack(state, 'perfect_zhetian', true);
+  assert.equal(state.aboveHeavens!.enteredAt, 9000);
+  assert.equal(state.aboveHeavens!.v11SourceRefinement.dao_heart_tempering, 1);
+  assert.equal(state.modSaves?.perfect_zhetian?.schemaVersion, 9);
+  const statsRestored = computeDerivedStats(state);
+  assert.equal(statsRestored.atk, statsOn.atk);
+  assert.equal(statsRestored.v11CorruptionResist, statsOn.v11CorruptionResist);
+});
+
+test('Stage 17 Test 210: V11 Monster Calibration Exactness (Zero Stage7 2x/5x/10x Inflation) & Full Mod Tagging', () => {
+  assert.equal(VOLUME11_MAIN_MAP_CHAIN.length, 10);
+  assert.equal(VOLUME11_ALL_MAP_CHAIN.length, 11);
+
+  // Exact HP checks proving VOLUME11_MONSTERS bypassed applyStage7RegularMonsterBalance
+  assert.equal(MONSTERS.v11_mob_mist_puppet.hp, 5e12);
+  assert.equal(MONSTERS.v11_mob_reflection_echo.hp, 280e12);
+  assert.equal(MONSTERS.v11_boss_ashen_ferryman.hp, 85e12);
+  assert.equal(MONSTERS.v11_boss_mirror_warden.hp, 220e12);
+  assert.equal(MONSTERS.v11_boss_corridor_herald.hp, 460e12);
+  assert.equal(MONSTERS[V11_FINAL_BOSS_ID].hp, 1000e12);
+  assert.equal(MONSTERS[V11_HIDDEN_BOSS_ID].hp, 5000e12);
+
+  // Multi-phase Boss phase counts
+  assert.equal(MONSTERS.v11_boss_ashen_ferryman.phases?.length, 2);
+  assert.equal(MONSTERS.v11_boss_mirror_warden.phases?.length, 3);
+  assert.equal(MONSTERS.v11_boss_corridor_herald.phases?.length, 3);
+  assert.equal(MONSTERS[V11_FINAL_BOSS_ID].phases?.length, 4);
+  assert.equal(MONSTERS[V11_HIDDEN_BOSS_ID].phases?.length, 4);
+
+  // Strict modId tagging on all V11 entities
+  for (const m of Object.values(VOLUME11_MAPS)) assert.equal(m.modId, 'perfect_zhetian');
+  for (const it of Object.values(VOLUME11_ITEMS)) assert.equal(it.modId, 'perfect_zhetian');
+  for (const mob of Object.values(VOLUME11_MONSTERS)) assert.equal(mob.modId, 'perfect_zhetian');
+  for (const g of VOLUME11_GATHERING_ACTIONS) assert.equal(g.modId, 'perfect_zhetian');
+  for (const r of VOLUME11_RECIPES) assert.equal(r.modId, 'perfect_zhetian');
+  for (const p of Object.values(VOLUME11_PUZZLES)) assert.equal(p.modId, 'perfect_zhetian');
+  for (const n of VOLUME11_NODES) assert.equal(n.modId, 'perfect_zhetian');
+  for (const q of VOLUME11_QUESTS) assert.equal(q.modId, 'perfect_zhetian');
+});
+
+test('Stage 17 Test 211: Unified Online & Offline v11Corruption Engine (Formula, 50% Cap, Safe Retreat at 80->68, Clock Rollback & 3 Purifications)', () => {
+  const state = prepareVolume11ReadyState('上苍侵蚀测试');
+  assert.equal(enterAboveHeavens(state).ok, true);
+
+  // 1) 50% resist cap enforcement even with maxed refinement + high resist gear
+  for (const path of V11_SOURCE_REFINEMENT_PATHS) {
+    state.aboveHeavens!.v11SourceRefinement[path.id] = path.maxLevel;
+  }
+  assert.equal(
+    getV11CorruptionResistance(state),
+    V11_CORRUPTION_RESIST_CAP,
+    'V11 corruption resistance MUST hard-cap at 50%'
+  );
+
+  // Reset refinement to 0 for exact formula verification: ΔC = (elapsedSec / 60) * R * (1 - A) * M
+  for (const path of V11_SOURCE_REFINEMENT_PATHS) {
+    state.aboveHeavens!.v11SourceRefinement[path.id] = 0;
+  }
+  state.currentMapId = 'v11_outer_mist_border'; // base rate R = 0.6/min, unpurified M = 1.0, A = 0
+  state.aboveHeavens!.v11Corruption = 0;
+  const exp10m = settleV11CorruptionExposure(state, 600, 'v11_outer_mist_border');
+  assert.equal(exp10m.triggeredCriticalRetreat, false);
+  assert.ok(Math.abs(state.aboveHeavens!.v11Corruption - 6.0) < 0.001, '10m * 0.6/min = 6.0');
+
+  // 2) Negative elapsedSec clock rollback safety (zero NaN, zero corruption change)
+  const negExp = settleV11CorruptionExposure(state, -300, 'v11_outer_mist_border');
+  assert.equal(negExp.appliedDelta, 0);
+  assert.ok(Math.abs(state.aboveHeavens!.v11Corruption - 6.0) < 0.001);
+
+  // 3) Offline hazard map gathering hits 80 threshold -> truly runs gathering path, truncates at exact t_retreat & retreats safely to White-Jade Hub retaining 68
+  state.aboveHeavens!.v11Corruption = 74;
+  addItemToInventory(state, 'mat_v11_seal_core_shard', 3);
+  autoEquipBestGear(state);
+  const equippedWeaponBefore = state.equipment.weapon?.itemId;
+  assert.ok(equippedWeaponBefore, 'Player must have an equipped weapon before retreat test');
+  const attrBeforeRetreat = { ...state.baseAttributes };
+  const realmBeforeRetreat = state.realmIndex;
+  const ashBeforeGather = getItemCount(state, 'mat_v11_pure_jade_ash');
+  const totalGatheredBefore = state.statsTracker.totalGathered;
+
+  const ratePerSec = computeV11CorruptionRatePerSec(state, 'v11_outer_mist_border');
+  const ttr = computeTimeToCriticalRetreat(74, ratePerSec);
+  assert.ok(Math.abs(ttr - 600) < 1, `Expected 600s to reach 80 from 74 at 0.6/min, got ${ttr}`);
+
+  const gatherStart = startGatheringActivity(state, 'gather_v11_pure_jade_ash');
+  assert.equal(gatherStart.ok, true, `gather_v11_pure_jade_ash must start cleanly: ${gatherStart.reason}`);
+  assert.equal(state.activity.type, 'gathering', 'Activity MUST be gathering before offline settlement');
+  assert.equal(
+    state.activity.type === 'gathering' ? state.activity.actionId : '',
+    'gather_v11_pure_jade_ash'
+  );
+
+  // Compute exact expected truncated completions for 600s vs uncapped 3600s
+  const gatherAction = VOLUME11_GATHERING_ACTIONS.find((a) => a.id === 'gather_v11_pure_jade_ash')!;
+  const mBonus = getMasteryBonuses(state.mastery[gatherAction.id]?.level ?? 1);
+  const gBonus = getGatheringSkillBonuses(state.skills[gatherAction.skillId]?.level ?? 1);
+  const effDur = Math.max(0.6, gatherAction.durationSec / (mBonus.speedMult * (1 + gBonus.speedBonusPct)));
+  const expectedTruncatedCompletions = Math.floor(600 / effDur);
+  const uncapped3600Completions = Math.floor(3600 / effDur);
+  assert.ok(expectedTruncatedCompletions > 0 && expectedTruncatedCompletions < uncapped3600Completions);
+
+  const offReport = calculateAndApplyOfflineProgress(state, 3600, () => 0.5);
+  assert.ok(offReport);
+  assert.ok(
+    offReport!.activitySummary.includes(gatherAction.name),
+    `Expected gathering path summary, got: ${offReport!.activitySummary}`
+  );
+  assert.equal(offReport!.cultivationGained, 0, 'Gathering path must not fall back to idle cultivation');
+  const gatheredCompletions = state.statsTracker.totalGathered - totalGatheredBefore;
+  assert.equal(
+    gatheredCompletions,
+    expectedTruncatedCompletions,
+    `Offline gathering must settle ONLY pre-retreat completions (${expectedTruncatedCompletions}), not 3600s (${uncapped3600Completions})`
+  );
+  assert.ok(
+    getItemCount(state, 'mat_v11_pure_jade_ash') > ashBeforeGather,
+    'Pre-retreat gathered materials must be granted'
+  );
+  assert.equal(offReport!.retreatedSafely, true);
+  assert.equal(offReport!.retreatMapName, MAPS[V11_SAFE_HUB_MAP_ID].name);
+  assert.equal(state.currentMapId, V11_SAFE_HUB_MAP_ID);
+  assert.equal(state.activity.type, 'idle');
+  assert.equal(state.aboveHeavens!.v11Corruption, V11_CORRUPTION_RETREAT_RETAINED);
+  assert.equal(getItemCount(state, 'mat_v11_seal_core_shard'), 3, 'Safe retreat must lose ZERO materials');
+  assert.equal(
+    state.equipment.weapon?.itemId,
+    equippedWeaponBefore,
+    'Safe retreat must lose ZERO equipped gear'
+  );
+  assert.deepEqual(state.baseAttributes, attrBeforeRetreat, 'Safe retreat must preserve permanent attributes');
+  assert.equal(state.realmIndex, realmBeforeRetreat, 'Safe retreat must preserve realm & save data');
+  assert.equal(offReport!.v11CorruptionSummary?.triggeredCriticalRetreat, true);
+
+  // 4) Safe hub passive recovery + all 3 purification methods
+  const beforeHub = state.aboveHeavens!.v11Corruption;
+  settleV11CorruptionExposure(state, 120, V11_SAFE_HUB_MAP_ID); // 2 min * 3/min = -6
+  assert.ok(state.aboveHeavens!.v11Corruption < beforeHub);
+
+  // Method 1: sanctuary_meditation (-22 in hub)
+  const p1 = purifyV11Corruption(state, 'sanctuary_meditation');
+  assert.equal(p1.ok, true);
+  assert.ok(state.aboveHeavens!.v11Corruption <= beforeHub - 22);
+
+  // Method 2: source_dew_elixir (-40 anywhere)
+  state.aboveHeavens!.v11Corruption = 55;
+  addItemToInventory(state, 'pill_v11_clear_source_dew', 1);
+  const p2 = purifyV11Corruption(state, 'source_dew_elixir');
+  assert.equal(p2.ok, true);
+  assert.equal(state.aboveHeavens!.v11Corruption, 15);
+
+  // Method 3: seal_lantern_ritual (clear to 0 in hub)
+  state.aboveHeavens!.v11Corruption = 65;
+  state.aboveHeavens!.v11SourceEssence = 100;
+  addItemToInventory(state, 'mat_v11_pure_jade_ash', 5);
+  const p3 = purifyV11Corruption(state, 'seal_lantern_ritual');
+  assert.equal(p3.ok, true);
+  assert.equal(state.aboveHeavens!.v11Corruption, 0);
+});
+
+test('Stage 17 Test 212: Unified Online & Offline Multi-Phase Boss Engine (Phase Lock, Shield, Invulnerability, Skill Burst & Offline Encounter)', () => {
+  const finalBoss = MONSTERS[V11_FINAL_BOSS_ID];
+  assert.equal(isMultiPhaseMonster(finalBoss), true);
+
+  // 1) Phase HP threshold lock prevents 1-hit skipping straight from Phase 1 to 0 HP
+  const phaseState = initBossPhaseRuntimeState(finalBoss);
+  const lockRes = applyDamageWithPhaseLocks(finalBoss, phaseState, finalBoss.hp, finalBoss.hp * 10);
+  assert.ok(lockRes.enteredPhase, 'Massive 1-hit damage must trigger next phase transition');
+  assert.equal(phaseState.currentPhaseIndex, 2, 'Massive 1-hit damage must stop at Phase 2 threshold lock');
+  assert.ok(lockRes.nextMonsterHp > 0 && lockRes.nextMonsterHp <= finalBoss.hp * 0.75 + 1);
+  assert.ok(phaseState.invulnerableRemainingSec > 0, 'Phase transition should engage invulnerability window');
+
+  // 2) Invulnerability window blocks incoming damage completely
+  const blockedRes = applyDamageWithPhaseLocks(finalBoss, phaseState, lockRes.nextMonsterHp, 1e14);
+  assert.equal(blockedRes.blockedByInvulnerable, true);
+  assert.equal(blockedRes.nextMonsterHp, lockRes.nextMonsterHp);
+
+  // 3) Advance timers past invulnerability + verify Boss active skill triggers
+  const tickRes = tickBossPhaseTimers(finalBoss, phaseState, 20);
+  assert.equal(phaseState.invulnerableRemainingSec, 0);
+  assert.ok(tickRes.triggeredSkill, 'Boss phase active skill should fire once cooldown elapses');
+
+  // 4) Shield absorbs damage before Boss HP drops
+  if (phaseState.shieldHp > 0) {
+    const shieldBefore = phaseState.shieldHp;
+    const shieldHit = applyDamageWithPhaseLocks(finalBoss, phaseState, lockRes.nextMonsterHp, shieldBefore * 0.5);
+    assert.ok(shieldHit.shieldDamageDealt > 0);
+    assert.equal(shieldHit.nextMonsterHp, lockRes.nextMonsterHp, 'HP must not drop while shield absorbs full hit');
+  }
+
+  // 5) Unified offline multi-phase Boss encounter: strong player defeats 4-phase final boss cleanly
+  const strongState = prepareVolume11ReadyState('离线四阶段斩首者');
+  assert.equal(enterAboveHeavens(strongState).ok, true);
+  strongState.realmIndex = 29;
+  strongState.unlockedMaps.push('v11_reflection_seal_domain');
+  strongState.currentMapId = 'v11_reflection_seal_domain';
+  strongState.baseAttributes = {
+    strength: 100_000_000,
+    constitution: 100_000_000,
+    agility: 100_000_000,
+    boneRoot: 100_000_000,
+    comprehension: 100_000_000,
+  };
+  strongState.beyondDaoBonuses = {
+    atkPct: 2500,
+    defPct: 2500,
+    maxHpPct: 2500,
+    maxQiPct: 2500,
+    critDmgPct: 4,
+    hitRatePct: 0.5,
+    dodgeRatePct: 0.5,
+  };
+  for (const path of V11_SOURCE_REFINEMENT_PATHS) {
+    strongState.aboveHeavens!.v11SourceRefinement[path.id] = path.maxLevel;
+  }
+  const strongStats = computeDerivedStats(strongState);
+  strongState.currentHp = strongStats.maxHp;
+  const offlineSim = simulateOfflineMultiPhaseBossEncounter(strongState, finalBoss, strongStats, 600);
+  assert.equal(offlineSim.won, true, 'Well-prepared player must defeat 4-phase Boss via shared engine');
+  assert.equal(offlineSim.phasesTriggered, 4);
+
+  // 6) Offline session integration on multi-phase Boss grants onDefeatPlotFlags & records victory
+  strongState.aboveHeavens!.v11Corruption = 0;
+  strongState.currentHp = strongStats.maxHp;
+  startCombatActivity(strongState, 'v11_reflection_seal_domain', V11_FINAL_BOSS_ID, false);
+  const offBossReport = calculateAndApplyOfflineProgress(strongState, 600, () => 0.5);
+  assert.ok(offBossReport);
+  assert.equal(offBossReport!.kills, 1);
+  assert.ok(strongState.defeatedBosses.includes(V11_FINAL_BOSS_ID));
+  assert.ok(strongState.lore.plotFlags.includes('flag_v11_boss_source_reflection_sealed'));
+});
+
+test('Stage 17 Test 213: Full V11 Progression Loop (Entry Gate -> 9 Purifications -> 5 Refinements -> 9 Nodes & Hidden Gap -> 5 Local Seals & Canon Boundary)', () => {
+  // 1) Entry gate blocks without V10 coords flag
+  const blocked = createInitialGameState('无坐标阻拦测试');
+  toggleModPack(blocked, 'perfect_zhetian', true);
+  blocked.stage = 'immortal';
+  blocked.realmIndex = 27;
+  assert.equal(checkAboveHeavensEntryEligibility(blocked).eligible, false);
+  assert.equal(enterAboveHeavens(blocked).ok, false);
+
+  // 2) Eligible player enters V11 cleanly
+  const state = prepareVolume11ReadyState('十一卷全通关者');
+  assert.equal(checkAboveHeavensEntryEligibility(state).eligible, true);
+  assert.equal(enterAboveHeavens(state, 10_000).ok, true);
+  assert.ok(state.unlockedMaps.includes(V11_SAFE_HUB_MAP_ID));
+  assert.ok(state.unlockedMaps.includes('v11_outer_mist_border'));
+  assert.ok(state.quests['q_v11_main_1_above_heavens_entry']);
+
+  // Seed V11 materials & essence for full loop verification
+  for (const matId of [
+    'mat_v11_pure_jade_ash',
+    'mat_v11_sky_gold_grain',
+    'mat_v11_weird_mist_crystal',
+    'mat_v11_origin_rune_plate',
+    'mat_v11_seal_core_shard',
+  ]) {
+    addItemToInventory(state, matId, 500);
+  }
+  state.aboveHeavens!.v11SourceEssence = 50_000;
+
+  // 3) Purify all 9 hazard regions 0% -> 100% (progressively unlocking all 9 hazard maps)
+  for (const reg of V11_REGION_PURIFICATIONS) {
+    for (let step = 0; step < 4; step += 1) {
+      const r = purifyV11Region(state, reg.mapId);
+      assert.equal(r.ok, true, `Purify ${reg.mapId} step ${step + 1} failed: ${r.message}`);
+    }
+    assert.equal(state.aboveHeavens!.v11RegionPurification[reg.mapId], 100);
+    assert.ok(state.lore.plotFlags.includes(reg.grantsPlotFlagAt100));
+  }
+  for (const mapId of VOLUME11_MAIN_MAP_CHAIN) {
+    assert.ok(state.unlockedMaps.includes(mapId), `Main V11 map ${mapId} must be unlocked`);
+  }
+
+  // 4) Refine all 5 paths up to Lv.3 (total Lv.15)
+  for (const path of V11_SOURCE_REFINEMENT_PATHS) {
+    for (let lv = 1; lv <= 3; lv += 1) {
+      assert.equal(refineV11Source(state, path.id).ok, true);
+    }
+    assert.equal(state.aboveHeavens!.v11SourceRefinement[path.id], 3);
+  }
+
+  // 5) Discover all 9 source nodes -> automatically unlocks hidden gap map v11_gap_beginningless!
+  assert.equal(state.unlockedMaps.includes(V11_HIDDEN_GAP_MAP_ID), false);
+  for (const node of V11_SOURCE_NODES) {
+    const nr = discoverV11SourceNode(state, node.id);
+    assert.equal(nr.ok, true, `Discover node ${node.id} failed: ${nr.message}`);
+  }
+  assert.equal(state.aboveHeavens!.v11DiscoveredSourceNodes.length, 9);
+  assert.ok(state.unlockedMaps.includes(V11_HIDDEN_GAP_MAP_ID));
+
+  // 6) Complete all 5 local seal stages (after defeating required original bosses)
+  for (const bossId of [
+    'v11_boss_ashen_ferryman',
+    'v11_boss_mirror_warden',
+    'v11_boss_corridor_herald',
+    V11_FINAL_BOSS_ID,
+  ]) {
+    if (!state.defeatedBosses.includes(bossId)) state.defeatedBosses.push(bossId);
+  }
+  for (let stage = 1; stage <= V11_SEAL_STAGES.length; stage += 1) {
+    const sr = advanceV11SealStage(state, stage);
+    assert.equal(sr.ok, true, `Seal stage ${stage} failed: ${sr.message}`);
+  }
+  assert.equal(state.aboveHeavens!.v11CompletedSealStages.length, 5);
+  assert.equal(state.aboveHeavens!.canonUltimateTrueBodiesUntouched, true);
+  assert.ok(state.lore.plotFlags.includes('flag_v11_seal_stage_5_complete'));
+
+  // 7) Shop purchase respects maxPurchases cap
+  const bladeShop = V11_SHOP_ITEMS.find((s) => s.id === 'v11_shop_seal_blade')!;
+  assert.equal(purchaseV11ShopItem(state, bladeShop.id).ok, true);
+  assert.equal(purchaseV11ShopItem(state, bladeShop.id).ok, false, 'Max-purchase shop item must block second buy');
+
+  // 8) Checklist confirms all 6 mainline milestones done even without clearing optional hidden gap
+  const checklist = getVolume11CompletionChecklist(state);
+  const mainItems = checklist.filter((c) => c.id !== 'v11_hidden_gap');
+  assert.equal(mainItems.every((c) => c.done), true);
+  assert.equal(checklist.find((c) => c.id === 'v11_hidden_gap')?.done, false, 'Hidden gap stays optional');
+});
+
+test('Stage 17 Test 214: Read-Only V11 Power Readiness (Sample A), Full V1–V11 Supply/Curve/Graph Audits & V11 Diagnostics Pass', () => {
+  const state = prepareVolume11ReadyState('V11全量审计官');
+  assert.equal(enterAboveHeavens(state).ok, true);
+
+  // 1) Read-only evaluateV11PowerReadiness mutates ZERO state
+  const snapshotBefore = JSON.stringify(state);
+  const finalReport = evaluateV11PowerReadiness(state, { monsterId: V11_FINAL_BOSS_ID });
+  const hiddenReport = evaluateV11PowerReadiness(state, { monsterId: V11_HIDDEN_BOSS_ID });
+  const mapReport = evaluateV11PowerReadiness(state, { mapId: 'v11_outer_mist_border' });
+  assert.equal(JSON.stringify(state), snapshotBefore, 'evaluateV11PowerReadiness MUST be strictly read-only');
+  assert.equal(finalReport.isHiddenChallenge, false);
+  assert.equal(hiddenReport.isHiddenChallenge, true);
+  assert.ok(mapReport.recommendedPower >= V11_SAMPLE_A_ANCHOR.combatPower * 0.5);
+
+  // 2) Full V1-V11 combat power curve has ZERO cliffs (including V11 volume-scoped policy)
+  const curve = auditCombatPowerCurve(state);
+  const cliffs = curve.filter((r) => r.status === 'cliff');
+  assert.equal(cliffs.length, 0, `Detected power cliffs: ${JSON.stringify(cliffs)}`);
+
+  // 3) Full V1-V11 material supply chain has ZERO unreachable materials & all 5 V11 core materials >= 2 sources
+  const supply = auditMaterialSupplyChain(state);
+  const unreachable = supply.filter((s) => s.status === 'unreachable_error');
+  assert.equal(unreachable.length, 0, `Unreachable materials: ${JSON.stringify(unreachable)}`);
+  for (const matId of [
+    'mat_v11_pure_jade_ash',
+    'mat_v11_sky_gold_grain',
+    'mat_v11_weird_mist_crystal',
+    'mat_v11_origin_rune_plate',
+    'mat_v11_seal_core_shard',
+  ]) {
+    const row = supply.find((s) => s.itemId === matId);
+    assert.ok(row, `V11 material ${matId} missing from supply audit`);
+    assert.ok(row!.sources.length >= 2, `V11 material ${matId} must have >= 2 sources`);
+  }
+
+  // 4) Exploration graph stays acyclic with 0 unreachable main nodes
+  const graph = auditExplorationGraph(state);
+  assert.equal(graph.hasCycles, false);
+  assert.equal(graph.unreachableMainNodes.length, 0);
+
+  // 5) Volume 11 Developer Diagnostics all PASS
+  const v11Diags = runVolume11Diagnostics(state);
+  assert.ok(v11Diags.length >= 6);
+  for (const chk of v11Diags) {
+    assert.equal(chk.passed, true, `V11 diagnostic ${chk.id} (${chk.label}) failed: ${chk.detail}`);
+  }
+});
+
+// =========================================================================
+// Stage 17 V11-R1 Core Correctness & Safety Regression Tests (Tests 215–217)
+// =========================================================================
+
+test('Stage 17 V11-R1 Test 215: Online & Offline V11 Corruption Critical Retreat Truncation & Exact-80 Boundary Coverage', () => {
+  // 1) Offline gathering critical retreat truncation (verifies exact t_retreat cut & zero loss)
+  const gatherState = prepareVolume11ReadyState('离线采集截断测试');
+  assert.equal(enterAboveHeavens(gatherState).ok, true);
+  gatherState.currentMapId = 'v11_outer_mist_border';
+  gatherState.aboveHeavens!.v11Corruption = 77; // R = 0.6/min => 0.01/s => t_retreat = 300s
+  addItemToInventory(gatherState, 'mat_v11_origin_rune_plate', 5);
+  const gStart = startGatheringActivity(gatherState, 'gather_v11_pure_jade_ash');
+  assert.equal(gStart.ok, true);
+  assert.equal(gatherState.activity.type, 'gathering');
+
+  const gRate = computeV11CorruptionRatePerSec(gatherState, 'v11_outer_mist_border');
+  const gTtr = computeTimeToCriticalRetreat(77, gRate);
+  assert.ok(Math.abs(gTtr - 300) < 0.001);
+
+  const gAction = VOLUME11_GATHERING_ACTIONS.find((a) => a.id === 'gather_v11_pure_jade_ash')!;
+  const gEffDur = Math.max(
+    0.6,
+    gAction.durationSec /
+      (getMasteryBonuses(1).speedMult * (1 + getGatheringSkillBonuses(gatherState.skills.mining.level).speedBonusPct))
+  );
+  const expected300Comp = Math.floor(300 / gEffDur);
+  const expected3600Comp = Math.floor(3600 / gEffDur);
+
+  const gReport = calculateAndApplyOfflineProgress(gatherState, 3600, () => 0.5);
+  assert.ok(gReport);
+  assert.equal(gatherState.statsTracker.totalGathered, expected300Comp);
+  assert.ok(gatherState.statsTracker.totalGathered < expected3600Comp);
+  assert.equal(gReport!.retreatedSafely, true);
+  assert.equal(gReport!.v11CorruptionSummary?.triggeredCriticalRetreat, true);
+  assert.equal(gatherState.currentMapId, V11_SAFE_HUB_MAP_ID);
+  assert.equal(gatherState.aboveHeavens!.v11Corruption, V11_CORRUPTION_RETREAT_RETAINED);
+  assert.equal(getItemCount(gatherState, 'mat_v11_origin_rune_plate'), 5);
+
+  // 2) Offline regular V11 combat critical retreat truncation (kills capped to t_retreat window)
+  const combatShort = prepareVolume11ReadyState('离线常规战截断对比A');
+  const combatLong = prepareVolume11ReadyState('离线常规战截断对比B');
+  for (const st of [combatShort, combatLong]) {
+    assert.equal(enterAboveHeavens(st).ok, true);
+    st.currentMapId = 'v11_outer_mist_border';
+    // Equip realistic Immortal King Sample-A combat scale (zero V11 corruptionResist so A=0 and t_retreat=600s)
+    st.beyondDaoBonuses = {
+      atkPct: 40,
+      defPct: 40,
+      maxHpPct: 40,
+      maxQiPct: 40,
+      critDmgPct: 1,
+      hitRatePct: 0.2,
+      dodgeRatePct: 0.2,
+    };
+    const cStats = computeDerivedStats(st);
+    st.currentHp = cStats.maxHp;
+    st.currentQi = cStats.maxQi;
+    addItemToInventory(st, 'mat_v11_seal_core_shard', 4);
+    const startRes = startCombatActivity(st, 'v11_outer_mist_border', 'v11_mob_mist_puppet', true);
+    assert.equal(startRes.ok, true);
+    assert.equal(st.activity.type, 'combat');
+  }
+  // combatShort starts at 74 -> t_retreat = 600s; combatLong starts at 0 -> stays safe across 3600s (0 + 36 = 36 < 80)
+  combatShort.aboveHeavens!.v11Corruption = 74;
+  combatLong.aboveHeavens!.v11Corruption = 0;
+
+  const repShort = calculateAndApplyOfflineProgress(combatShort, 3600, () => 0.5);
+  const repLong = calculateAndApplyOfflineProgress(combatLong, 3600, () => 0.5);
+  assert.ok(repShort && repLong);
+  assert.ok(repShort!.kills > 0, 'Must record valid pre-retreat kills during 600s window');
+  assert.ok(
+    repShort!.kills < repLong!.kills,
+    `Truncated kills (${repShort!.kills}) MUST be strictly less than full 3600s kills (${repLong!.kills})`
+  );
+  assert.equal(repShort!.retreatedSafely, true);
+  assert.equal(repShort!.v11CorruptionSummary?.triggeredCriticalRetreat, true);
+  assert.equal(combatShort.currentMapId, V11_SAFE_HUB_MAP_ID);
+  assert.equal(combatShort.aboveHeavens!.v11Corruption, V11_CORRUPTION_RETREAT_RETAINED);
+  assert.equal(getItemCount(combatShort, 'mat_v11_seal_core_shard'), 4);
+  assert.equal(repLong!.retreatedSafely, false);
+  assert.equal(combatLong.currentMapId, 'v11_outer_mist_border');
+
+  // 3) Offline multi-phase Boss critical retreat triggered by corruption hitting 80
+  const bossCorrState = prepareVolume11ReadyState('离线多阶首领侵蚀撤退');
+  assert.equal(enterAboveHeavens(bossCorrState).ok, true);
+  bossCorrState.unlockedMaps.push('v11_ashen_blood_river');
+  bossCorrState.currentMapId = 'v11_ashen_blood_river';
+  bossCorrState.aboveHeavens!.v11Corruption = 78.5; // Ambient + phase/skill corruption pushes >= 80 rapidly
+  const bStart = startCombatActivity(bossCorrState, 'v11_ashen_blood_river', 'v11_boss_ashen_ferryman', false);
+  assert.equal(bStart.ok, true);
+  assert.equal(bossCorrState.activity.type, 'combat');
+  const bReport = calculateAndApplyOfflineProgress(bossCorrState, 600, () => 0.5);
+  assert.ok(bReport);
+  assert.equal(bReport!.kills, 0);
+  assert.equal(bReport!.retreatedSafely, true);
+  assert.equal(bReport!.v11CorruptionSummary?.triggeredCriticalRetreat, true);
+  assert.equal(bReport!.retreatMapName, MAPS[V11_SAFE_HUB_MAP_ID].name);
+  assert.equal(bossCorrState.currentMapId, V11_SAFE_HUB_MAP_ID);
+  assert.equal(bossCorrState.aboveHeavens!.v11Corruption, V11_CORRUPTION_RETREAT_RETAINED);
+  assert.equal(bossCorrState.combat.bossPhaseState, undefined);
+
+  // 4) Online corruption reaching 80 via real tickGame/advanceGame triggers safe retreat
+  const onlineState = prepareVolume11ReadyState('在线侵蚀撤退测试');
+  assert.equal(enterAboveHeavens(onlineState).ok, true);
+  onlineState.currentMapId = 'v11_outer_mist_border';
+  onlineState.aboveHeavens!.v11Corruption = 79.5; // 50s at 0.01/s to reach 80
+  assert.equal(startGatheringActivity(onlineState, 'gather_v11_pure_jade_ash').ok, true);
+
+  // 5) Below 80 (< 80) MUST NOT retreat prematurely (online & offline)
+  for (let i = 0; i < 40; i += 1) {
+    tickGame(onlineState, 1.0, () => 0.5); // +40s => 79.9 < 80
+  }
+  assert.equal(onlineState.currentMapId, 'v11_outer_mist_border', 'Online below 80 must NOT retreat');
+  assert.equal(onlineState.activity.type, 'gathering');
+  assert.ok(onlineState.aboveHeavens!.v11Corruption < 80 && onlineState.aboveHeavens!.v11Corruption > 79.8);
+
+  // Cross 80 online -> immediate safe retreat to V11 hub & retained 68 on the exact trigger tick
+  for (let i = 0; i < 15; i += 1) {
+    tickGame(onlineState, 1.0, () => 0.5);
+    if ((onlineState.currentMapId as string) === V11_SAFE_HUB_MAP_ID) break;
+  }
+  assert.equal(onlineState.currentMapId, V11_SAFE_HUB_MAP_ID);
+  assert.equal(onlineState.activity.type, 'idle');
+  assert.equal(onlineState.aboveHeavens!.v11Corruption, V11_CORRUPTION_RETREAT_RETAINED);
+  assert.equal(onlineState.aboveHeavens!.v11CorruptionSafeRetreats, 1);
+
+  // Offline below 80 stays on map without retreating
+  const belowOff = prepareVolume11ReadyState('离线未达80测试');
+  assert.equal(enterAboveHeavens(belowOff).ok, true);
+  belowOff.currentMapId = 'v11_outer_mist_border';
+  belowOff.aboveHeavens!.v11Corruption = 74;
+  assert.equal(startGatheringActivity(belowOff, 'gather_v11_pure_jade_ash').ok, true);
+  const belowRep = calculateAndApplyOfflineProgress(belowOff, 500, () => 0.5); // 74 + 5 = 79 < 80
+  assert.ok(belowRep);
+  assert.equal(belowRep!.retreatedSafely, false);
+  assert.equal(belowRep!.v11CorruptionSummary?.triggeredCriticalRetreat, false);
+  assert.equal(belowOff.currentMapId, 'v11_outer_mist_border');
+  assert.equal(belowOff.activity.type, 'gathering');
+  assert.ok(Math.abs(belowOff.aboveHeavens!.v11Corruption - 79) < 0.001);
+
+  // 6) Exact boundary at 80 (both offline 600s from 74 and online IEEE-754 boundary 79.99 + 1.0s)
+  const exactOff = prepareVolume11ReadyState('离线刚好80边界');
+  assert.equal(enterAboveHeavens(exactOff).ok, true);
+  exactOff.currentMapId = 'v11_outer_mist_border';
+  exactOff.aboveHeavens!.v11Corruption = 74;
+  assert.equal(startGatheringActivity(exactOff, 'gather_v11_pure_jade_ash').ok, true);
+  const exactOffRep = calculateAndApplyOfflineProgress(exactOff, 600, () => 0.5);
+  assert.ok(exactOffRep);
+  assert.equal(exactOffRep!.retreatedSafely, true);
+  assert.equal(exactOffRep!.v11CorruptionSummary?.triggeredCriticalRetreat, true);
+  assert.equal(exactOff.currentMapId, V11_SAFE_HUB_MAP_ID);
+  assert.equal(exactOff.aboveHeavens!.v11Corruption, V11_CORRUPTION_RETREAT_RETAINED);
+  assert.equal(exactOff.statsTracker.totalGathered, Math.floor(600 / gEffDur));
+
+  const exactOnline = prepareVolume11ReadyState('在线刚好80浮点边界');
+  assert.equal(enterAboveHeavens(exactOnline).ok, true);
+  exactOnline.currentMapId = 'v11_outer_mist_border';
+  exactOnline.aboveHeavens!.v11Corruption = 79.99; // 80 - 79.99 = 0.010000000000005116 in IEEE-754!
+  assert.equal(startGatheringActivity(exactOnline, 'gather_v11_pure_jade_ash').ok, true);
+  tickGame(exactOnline, 1.0, () => 0.5); // +0.01 => exact 80.00 boundary
+  assert.equal(exactOnline.currentMapId, V11_SAFE_HUB_MAP_ID, 'Exact 80.00 floating-point boundary MUST retreat');
+  assert.equal(exactOnline.activity.type, 'idle');
+  assert.equal(exactOnline.aboveHeavens!.v11Corruption, V11_CORRUPTION_RETREAT_RETAINED);
+});
+
+test('Stage 17 V11-R1 Test 216: Boss Combat stopActivity Cleanup Across Phases 1-4, Fresh Re-entry Init, Normal Combat Preservation & Victory Integrity', () => {
+  const finalBoss = MONSTERS[V11_FINAL_BOSS_ID];
+  assert.equal(finalBoss.phases?.length, 4);
+
+  const driveFinalBossToPhase = (targetPhase: 1 | 2 | 3 | 4): GameState => {
+    const st = prepareVolume11ReadyState(`阶段${targetPhase}退出测试`);
+    assert.equal(enterAboveHeavens(st).ok, true);
+    st.unlockedMaps.push('v11_reflection_seal_domain');
+    st.currentMapId = 'v11_reflection_seal_domain';
+    assert.equal(startCombatActivity(st, 'v11_reflection_seal_domain', V11_FINAL_BOSS_ID, false).ok, true);
+    assert.ok(st.combat.bossPhaseState);
+    assert.equal(st.combat.bossPhaseState!.currentPhaseIndex, 1);
+
+    // Step boss through phases sequentially using real bossPhaseEngine APIs
+    while (st.combat.bossPhaseState!.currentPhaseIndex < targetPhase) {
+      if (st.combat.bossPhaseState!.invulnerableRemainingSec > 0) {
+        tickBossPhaseTimers(finalBoss, st.combat.bossPhaseState!, st.combat.bossPhaseState!.invulnerableRemainingSec + 0.1);
+      }
+      const res = applyDamageWithPhaseLocks(finalBoss, st.combat.bossPhaseState!, st.combat.monsterHp, finalBoss.hp * 2);
+      st.combat.monsterHp = res.nextMonsterHp;
+    }
+    assert.equal(st.combat.bossPhaseState!.currentPhaseIndex, targetPhase);
+    return st;
+  };
+
+  // 1-4) Manual stopActivity in Phase 1, Phase 2, Phase 3, and Phase 4 clears ALL boss phase residue
+  for (const ph of [1, 2, 3, 4] as const) {
+    const st = driveFinalBossToPhase(ph);
+    if (ph >= 2) {
+      assert.ok(st.combat.bossPhaseState!.shieldHp > 0, `Phase ${ph} must have active shield before stop`);
+      assert.ok(
+        st.combat.bossPhaseState!.invulnerableRemainingSec > 0,
+        `Phase ${ph} must have invulnerability timer before stop`
+      );
+    }
+    stopActivity(st);
+    assert.equal(st.activity.type, 'idle');
+    assert.equal(st.combat.activeMonsterId, null);
+    assert.equal(st.combat.bossPhaseState, undefined, `Phase ${ph} stopActivity MUST clear bossPhaseState`);
+    assert.equal(st.combat.monsterHp, 0, `Phase ${ph} stopActivity MUST clear monsterHp`);
+    assert.equal(st.combat.monsterMaxHp, 0, `Phase ${ph} stopActivity MUST clear monsterMaxHp`);
+    assert.equal(st.combat.respawnTimer, 0);
+  }
+
+  // 5) Re-entering the same Boss after Phase 4 manual exit cleanly initializes from Phase 1
+  const reentryState = driveFinalBossToPhase(4);
+  stopActivity(reentryState);
+  assert.equal(reentryState.combat.bossPhaseState, undefined);
+  assert.equal(
+    startCombatActivity(reentryState, 'v11_reflection_seal_domain', V11_FINAL_BOSS_ID, false).ok,
+    true
+  );
+  const refreshedPhase = (reentryState as GameState).combat.bossPhaseState;
+  assert.ok(refreshedPhase);
+  assert.equal(refreshedPhase!.currentPhaseIndex, 1);
+  assert.deepEqual(refreshedPhase!.triggeredPhaseIndices, [1]);
+  assert.equal(reentryState.combat.monsterHp, finalBoss.hp);
+  assert.equal(refreshedPhase!.shieldHp, 0);
+  assert.equal(refreshedPhase!.invulnerableRemainingSec, 0);
+
+  // Switching directly from Boss Phase 2 to cultivating/gathering also clears bossPhaseState
+  const switchState = driveFinalBossToPhase(2);
+  startCultivatingActivity(switchState);
+  assert.equal(switchState.activity.type, 'cultivating');
+  assert.equal(switchState.combat.bossPhaseState, undefined);
+  assert.equal(switchState.combat.activeMonsterId, null);
+
+  // 6) Stopping normal combat MUST NOT wipe unrelated combat telemetry (sessionKills/Xp/Copper/skillCooldowns/lastDamageText)
+  const normalState = prepareVolume11ReadyState('普通战斗停止测试');
+  assert.equal(enterAboveHeavens(normalState).ok, true);
+  assert.equal(startCombatActivity(normalState, 'v11_outer_mist_border', 'v11_mob_mist_puppet', true).ok, true);
+  normalState.combat.sessionKills = 12;
+  normalState.combat.sessionXp = 480_000;
+  normalState.combat.sessionCopper = 99_999;
+  normalState.combat.skillCooldowns = { tech_sword_qi: 4.5 };
+  normalState.combat.lastDamageText = '暴击 -1.2兆';
+  stopActivity(normalState);
+  assert.equal(normalState.activity.type, 'idle');
+  assert.equal(normalState.combat.activeMonsterId, null);
+  assert.equal(normalState.combat.bossPhaseState, undefined);
+  assert.equal(normalState.combat.sessionKills, 12, 'Normal combat stop must preserve sessionKills');
+  assert.equal(normalState.combat.sessionXp, 480_000, 'Normal combat stop must preserve sessionXp');
+  assert.equal(normalState.combat.sessionCopper, 99_999, 'Normal combat stop must preserve sessionCopper');
+  assert.equal(normalState.combat.skillCooldowns.tech_sword_qi, 4.5, 'Normal combat stop must preserve skillCooldowns');
+  assert.equal(normalState.combat.lastDamageText, '暴击 -1.2兆', 'Normal combat stop must preserve lastDamageText');
+
+  // 7) Map-leave & save-load reset rules remain intact, and online Boss victory still grants quest & drops
+  const leaveState = driveFinalBossToPhase(3);
+  assert.equal(stopActivityIfLeavingCombatMap(leaveState, V11_SAFE_HUB_MAP_ID), true);
+  assert.equal(leaveState.combat.bossPhaseState, undefined);
+
+  const winState = prepareVolume11ReadyState('首领胜利回归测试');
+  assert.equal(enterAboveHeavens(winState).ok, true);
+  winState.realmIndex = 29;
+  winState.unlockedMaps.push('v11_reflection_seal_domain');
+  winState.currentMapId = 'v11_reflection_seal_domain';
+  winState.beyondDaoBonuses = {
+    atkPct: 2500,
+    defPct: 2500,
+    maxHpPct: 2500,
+    maxQiPct: 2500,
+    critDmgPct: 4,
+    hitRatePct: 0.5,
+    dodgeRatePct: 0.5,
+  };
+  for (const path of V11_SOURCE_REFINEMENT_PATHS) {
+    winState.aboveHeavens!.v11SourceRefinement[path.id] = path.maxLevel;
+  }
+  const winStats = computeDerivedStats(winState);
+  winState.currentHp = winStats.maxHp;
+  const shardsBefore = getItemCount(winState, 'mat_v11_seal_core_shard');
+  assert.equal(startCombatActivity(winState, 'v11_reflection_seal_domain', V11_FINAL_BOSS_ID, false).ok, true);
+  let defeated = false;
+  for (let i = 0; i < 400; i += 1) {
+    const ev = advanceGame(winState, 0.2, 1, () => 0.5);
+    if (ev.killed) {
+      defeated = true;
+      break;
+    }
+  }
+  assert.equal(defeated, true, 'Boss victory must still complete cleanly online');
+  assert.equal(winState.combat.bossPhaseState, undefined);
+  assert.ok(winState.defeatedBosses.includes(V11_FINAL_BOSS_ID));
+  assert.ok(winState.lore.plotFlags.includes('flag_v11_boss_source_reflection_sealed'));
+  assert.ok(getItemCount(winState, 'mat_v11_seal_core_shard') > shardsBefore, 'Boss drops must be awarded');
+});
+
+test('Stage 17 V11-R1 Test 217: Unified Combat Defeat Safe Retreat Destination (V11 Normal/Regional/Final/Hidden/Offline vs V1-V8 & V10 Legacy + Fallback Guard)', () => {
+  const createFragileV11State = (name: string, mapId: string): GameState => {
+    const st = prepareVolume11ReadyState(name);
+    assert.equal(enterAboveHeavens(st).ok, true);
+    if (!st.unlockedMaps.includes(mapId)) st.unlockedMaps.push(mapId);
+    st.currentMapId = mapId;
+    st.aboveHeavens!.v11Corruption = 0;
+    // Strip healing items & weaken stats so monster cleanly defeats player via HP=0 before corruption ever reaches 80
+    st.inventory = [];
+    st.baseAttributes = { strength: 1, constitution: 1, agility: 1, boneRoot: 1, comprehension: 1 };
+    st.realmIndex = 0;
+    st.level = 1;
+    st.currentHp = 10;
+    return st;
+  };
+
+  const runUntilOnlineDefeat = (st: GameState, maxSteps = 200): void => {
+    for (let i = 0; i < maxSteps; i += 1) {
+      if (st.activity.type !== 'combat') break;
+      tickGame(st, 0.5, () => 0.99); // rng=0.99 prevents player dodge so enemy hit lands deterministically
+    }
+  };
+
+  // 1) V11 normal monster online defeat -> returns to v11_above_sanctuary_anchor
+  const v11Norm = createFragileV11State('V11普怪战败', 'v11_outer_mist_border');
+  assert.equal(startCombatActivity(v11Norm, 'v11_outer_mist_border', 'v11_mob_mist_puppet', true).ok, true);
+  runUntilOnlineDefeat(v11Norm);
+  assert.equal(v11Norm.activity.type, 'idle');
+  assert.equal(v11Norm.currentMapId, V11_SAFE_HUB_MAP_ID);
+  assert.equal(v11Norm.combat.bossPhaseState, undefined);
+  assert.ok(v11Norm.aboveHeavens!.v11Corruption < 10, 'Must be HP defeat, not corruption retreat');
+
+  // 2) V11 regional Boss online defeat (both Boss active skill path & basic attack path) -> v11_above_sanctuary_anchor
+  const v11RegSkill = createFragileV11State('V11区域首领技能战败', 'v11_ashen_blood_river');
+  assert.equal(startCombatActivity(v11RegSkill, 'v11_ashen_blood_river', 'v11_boss_ashen_ferryman', false).ok, true);
+  // Set Boss skill cooldown to 0.1s so the Boss active skill delivers the lethal blow (combatSystem.ts:339 path)
+  v11RegSkill.combat.bossPhaseState!.bossSkillCooldowns.ferry_ash_oar = 0.05;
+  v11RegSkill.combat.monsterAttackTimer = -10;
+  tickGame(v11RegSkill, 0.2, () => 0.99);
+  assert.equal(v11RegSkill.activity.type, 'idle');
+  assert.equal(v11RegSkill.currentMapId, V11_SAFE_HUB_MAP_ID);
+  assert.equal(v11RegSkill.combat.bossPhaseState, undefined);
+
+  const v11RegBasic = createFragileV11State('V11区域首领普攻战败', 'v11_ashen_blood_river');
+  assert.equal(startCombatActivity(v11RegBasic, 'v11_ashen_blood_river', 'v11_boss_ashen_ferryman', false).ok, true);
+  v11RegBasic.combat.bossPhaseState!.bossSkillCooldowns.ferry_ash_oar = 999;
+  runUntilOnlineDefeat(v11RegBasic);
+  assert.equal(v11RegBasic.activity.type, 'idle');
+  assert.equal(v11RegBasic.currentMapId, V11_SAFE_HUB_MAP_ID);
+
+  // 3) V11 final Boss online defeat -> v11_above_sanctuary_anchor
+  const v11Final = createFragileV11State('V11终章首领战败', 'v11_reflection_seal_domain');
+  assert.equal(startCombatActivity(v11Final, 'v11_reflection_seal_domain', V11_FINAL_BOSS_ID, false).ok, true);
+  runUntilOnlineDefeat(v11Final);
+  assert.equal(v11Final.activity.type, 'idle');
+  assert.equal(v11Final.currentMapId, V11_SAFE_HUB_MAP_ID);
+  assert.equal(v11Final.combat.bossPhaseState, undefined);
+
+  // 4) V11 hidden map Boss online defeat -> v11_above_sanctuary_anchor
+  const v11Hidden = createFragileV11State('V11隐藏图战败', V11_HIDDEN_GAP_MAP_ID);
+  assert.equal(startCombatActivity(v11Hidden, V11_HIDDEN_GAP_MAP_ID, V11_HIDDEN_BOSS_ID, false).ok, true);
+  runUntilOnlineDefeat(v11Hidden);
+  assert.equal(v11Hidden.activity.type, 'idle');
+  assert.equal(v11Hidden.currentMapId, V11_SAFE_HUB_MAP_ID);
+  assert.equal(v11Hidden.combat.bossPhaseState, undefined);
+
+  // 5) V11 offline combat HP defeat (both regular V11 mob & multi-phase V11 Boss) -> v11_above_sanctuary_anchor
+  const v11OffMob = createFragileV11State('V11离线普怪战败', 'v11_reflection_seal_domain');
+  assert.equal(startCombatActivity(v11OffMob, 'v11_reflection_seal_domain', 'v11_mob_reflection_echo', true).ok, true);
+  const offMobRep = calculateAndApplyOfflineProgress(v11OffMob, 3600, () => 0.5);
+  assert.ok(offMobRep);
+  assert.equal(offMobRep!.kills, 0);
+  assert.equal(offMobRep!.retreatedSafely, true);
+  assert.equal(offMobRep!.retreatMapName, MAPS[V11_SAFE_HUB_MAP_ID].name);
+  assert.equal(offMobRep!.v11CorruptionSummary?.triggeredCriticalRetreat, false, 'Early HP defeat must not fabricate corruption retreat');
+  assert.equal(v11OffMob.currentMapId, V11_SAFE_HUB_MAP_ID);
+  assert.equal(v11OffMob.activity.type, 'idle');
+
+  const v11OffBoss = createFragileV11State('V11离线首领战败', 'v11_reflection_seal_domain');
+  assert.equal(startCombatActivity(v11OffBoss, 'v11_reflection_seal_domain', V11_FINAL_BOSS_ID, false).ok, true);
+  const offBossRep = calculateAndApplyOfflineProgress(v11OffBoss, 600, () => 0.5);
+  assert.ok(offBossRep);
+  assert.equal(offBossRep!.kills, 0);
+  assert.equal(offBossRep!.retreatedSafely, true);
+  assert.equal(offBossRep!.retreatMapName, MAPS[V11_SAFE_HUB_MAP_ID].name);
+  assert.equal(offBossRep!.v11CorruptionSummary?.triggeredCriticalRetreat, false);
+  assert.equal(v11OffBoss.currentMapId, V11_SAFE_HUB_MAP_ID);
+  assert.equal(v11OffBoss.activity.type, 'idle');
+
+  // 6) V10 combat defeat MUST keep legacy novice_village retreat (online & offline)
+  const v10Mob = Object.values(MONSTERS).find(
+    (m) => MAPS[m.mapId]?.regionGroup === 'ultimate_ancient_land' && m.tier === 'normal'
+  );
+  assert.ok(v10Mob, 'Must find a registered V10 normal monster');
+  const v10Online = createFragileV11State('V10在线战败回归', v10Mob!.mapId);
+  assert.equal(startCombatActivity(v10Online, v10Mob!.mapId, v10Mob!.id, true).ok, true);
+  runUntilOnlineDefeat(v10Online);
+  assert.equal(v10Online.currentMapId, 'novice_village', 'V10 online defeat MUST still retreat to novice_village');
+
+  const v10Offline = createFragileV11State('V10离线战败回归', v10Mob!.mapId);
+  assert.equal(startCombatActivity(v10Offline, v10Mob!.mapId, v10Mob!.id, true).ok, true);
+  const v10OffRep = calculateAndApplyOfflineProgress(v10Offline, 600, () => 0.5);
+  assert.ok(v10OffRep && v10OffRep.retreatedSafely);
+  assert.equal(v10Offline.currentMapId, 'novice_village', 'V10 offline defeat MUST still retreat to novice_village');
+
+  // 7) V1-V8 combat defeat MUST keep legacy novice_village retreat (online & offline)
+  const v1Mob = Object.values(MONSTERS).find((m) => m.mapId === 'bamboo_forest' && m.tier === 'normal');
+  assert.ok(v1Mob, 'Must find a registered V1 bamboo_forest monster');
+  const v1State = createInitialGameState('V1战败回归', 5000);
+  v1State.inventory = [];
+  v1State.currentHp = 1;
+  assert.equal(startCombatActivity(v1State, v1Mob!.mapId, v1Mob!.id, true).ok, true);
+  runUntilOnlineDefeat(v1State);
+  assert.equal(v1State.currentMapId, 'novice_village', 'V1 defeat MUST still retreat to novice_village');
+
+  const v8Mob = Object.values(MONSTERS).find(
+    (m) => MAPS[m.mapId]?.regionGroup === 'immortal_domain' && m.tier === 'normal'
+  );
+  assert.ok(v8Mob, 'Must find a registered V8 immortal_domain monster');
+  const v8Online = createFragileV11State('V8在线战败回归', v8Mob!.mapId);
+  assert.equal(startCombatActivity(v8Online, v8Mob!.mapId, v8Mob!.id, true).ok, true);
+  runUntilOnlineDefeat(v8Online);
+  assert.equal(v8Online.currentMapId, 'novice_village', 'V8 online defeat MUST still retreat to novice_village');
+
+  const v8Offline = createFragileV11State('V8离线战败回归', v8Mob!.mapId);
+  assert.equal(startCombatActivity(v8Offline, v8Mob!.mapId, v8Mob!.id, true).ok, true);
+  const v8OffRep = calculateAndApplyOfflineProgress(v8Offline, 600, () => 0.5);
+  assert.ok(v8OffRep && v8OffRep.retreatedSafely);
+  assert.equal(v8Offline.currentMapId, 'novice_village', 'V8 offline defeat MUST still retreat to novice_village');
+
+  // 8) Fallback guard when V11 safe hub is unavailable: never returns an unregistered mapId
+  const mapsWithoutV11Hub = { ...MAPS };
+  delete mapsWithoutV11Hub[V11_SAFE_HUB_MAP_ID];
+  const fallbackRes = resolveCombatDefeatRetreatTarget(v11Norm, 'v11_outer_mist_border', mapsWithoutV11Hub);
+  assert.equal(fallbackRes.mapId, 'novice_village');
+  assert.equal(fallbackRes.isV11SafeHub, false);
+  assert.ok(Boolean(mapsWithoutV11Hub[fallbackRes.mapId]), 'Fallback mapId MUST exist in map registry');
+});

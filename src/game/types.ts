@@ -113,6 +113,10 @@ export interface DerivedStats {
   waterAdaptBonus: number; // 鲲鹏传承：水域/北海适应加成
   activeStyleId: CombatStyleId;
   kunpengStage: TenFiendStage;
+  // Volume 11: Above Heavens isolated combat metrics (0 / 1 when Mod OFF or outside V11)
+  v11CorruptionResist: number;     // 0..0.50 cap
+  v11WeirdDmgBonus: number;        // extra damage multiplier vs V11 weird entities
+  v11CorruptionPenaltyMult: number;// 1.0 when clear, decreases at higher corruption tiers
 }
 
 export interface SpiritRootEntry {
@@ -351,6 +355,12 @@ export interface ItemDefinition {
   };
   /** Optional combat style affinity highlight for build-defining items */
   styleAffinity?: CombatStyleId;
+  /** Volume 11 isolated gear bonuses (never pollutes global AFFIX_POOL for vanilla/V1-V10) */
+  v11Bonuses?: {
+    corruptionResist?: number;   // e.g. 0.06 (+6% resist, total capped at 50%)
+    weirdDmgPct?: number;        // e.g. 0.12 (+12% damage vs V11 weird entities)
+    sourceAffinityPct?: number;  // e.g. 0.08 (+8% source refinement / essence gain)
+  };
   // Consumable fields
   consumeEffect?: {
     healHp?: number;
@@ -456,6 +466,56 @@ export interface MonsterTalentDrop {
 
 export type DropEntry = MonsterDrop;
 
+export interface BossSkillDefinition {
+  id: string;
+  name: string;
+  cooldownSec: number;
+  dmgMultiplier: number;
+  corruptionGain?: number;
+  ignoreDefBonus?: number;
+  narrative: string;
+}
+
+export interface BossPhaseDefinition {
+  phaseIndex: number;
+  name: string;
+  /** Phase triggers when HP% drops to or below this ratio (1.0 for initial phase, e.g. 0.7 / 0.4 / 0.15) */
+  hpThresholdPct: number;
+  /** Clamps incoming hit to threshold so high-burst hits cannot skip phase mechanics */
+  lockHpAtThreshold?: boolean;
+  atkMult?: number;
+  defMult?: number;
+  dmgReductionBonus?: number;
+  attackSpeedMult?: number;
+  /** Shield spawned on entering this phase, as ratio of monster maxHp */
+  shieldHpRatio?: number;
+  /** Temporary invulnerability window in seconds upon entering this phase */
+  invulnerableSec?: number;
+  /** Direct v11Corruption burst applied upon phase transition */
+  onEnterCorruptionGain?: number;
+  onEnterNarrative?: string;
+  skills?: BossSkillDefinition[];
+}
+
+export interface BossPhaseRuntimeState {
+  monsterId: string;
+  currentPhaseIndex: number;
+  currentPhaseName: string;
+  triggeredPhaseIndices: number[];
+  shieldHp: number;
+  shieldMaxHp: number;
+  invulnerableRemainingSec: number;
+  bossSkillCooldowns: Record<string, number>;
+  lastPhaseBanner?: string;
+  lastBossSkillText?: string;
+}
+
+export interface V11PowerAnchor {
+  recommended: number;
+  warning: number;
+  hiddenChallenge?: boolean;
+}
+
 export interface MonsterDefinition {
   id: string;
   name: string;
@@ -491,6 +551,14 @@ export interface MonsterDefinition {
   description: string;
   subAreaName?: string;
   modId?: ModPackId;
+  /** Multi-phase Boss mechanics (shared by online combatSystem & offline offlineSystem) */
+  phases?: BossPhaseDefinition[];
+  /** Optional plot flags automatically granted on defeat */
+  onDefeatPlotFlags?: string[];
+  /** Marks Volume 11 weird-origin enemies affected by V11 weirdDmgBonus & independent curve */
+  isV11WeirdEntity?: boolean;
+  /** Read-only V11 power readiness anchor (never alters combat damage) */
+  v11PowerAnchor?: V11PowerAnchor;
 }
 
 export interface NpcShopItem {
@@ -570,7 +638,8 @@ export interface MapDefinition {
     | 'sea_of_realms'
     | 'dam_beyond'
     | 'dark_land'
-    | 'ultimate_ancient_land';
+    | 'ultimate_ancient_land'
+    | 'above_heavens';
   regionOrder?: number;
   regionTheme?: string;
   /** Macro world hierarchy path (e.g. ['九天十地', '边荒区域', '帝关']) */
@@ -581,6 +650,14 @@ export interface MapDefinition {
   isOriginalProvince?: boolean;
   /** Major Upper Realm faction IDs influencing this map */
   factionIds?: string[];
+  /** Volume 11 corruption rate R (points per minute, 0.5..5.0; 0 or undefined for safe/non-V11) */
+  v11CorruptionRatePerMin?: number;
+  /** Volume 11 base environmental multiplier M (default 1.0) */
+  v11EnvMult?: number;
+  /** Marks V11 safe hub where v11Corruption safely recedes & retreats land */
+  v11SafeHub?: boolean;
+  /** Volume 11 read-only power anchor */
+  v11PowerAnchor?: V11PowerAnchor;
 }
 
 export type TechniqueCategory = 'external' | 'internal' | 'movement' | 'fiveElement' | 'spell';
@@ -628,7 +705,7 @@ export interface TechniqueProgress {
 export type QuestType = 'main' | 'side' | 'daily' | 'breakthrough' | 'sect';
 
 export interface QuestObjective {
-  type: 'kill' | 'gather' | 'craft' | 'equip' | 'realm' | 'talk' | 'boss' | 'explore' | 'puzzle';
+  type: 'kill' | 'gather' | 'craft' | 'equip' | 'realm' | 'talk' | 'boss' | 'explore' | 'puzzle' | 'plot_flag';
   targetId: string;
   targetName: string;
   required: number;
@@ -755,6 +832,8 @@ export interface CombatRuntimeState {
   sessionKills: number;
   sessionXp: number;
   sessionCopper: number;
+  /** Active multi-phase Boss runtime state (undefined for single-phase / V1-V10 monsters) */
+  bossPhaseState?: BossPhaseRuntimeState;
 }
 
 export interface CombatLogEntry {
@@ -777,6 +856,16 @@ export interface OfflineReport {
   itemsGained: { itemId: string; count: number }[];
   skillChanges: { skillId: SkillId; fromLevel: number; toLevel: number }[];
   retreatedSafely: boolean;
+  /** Specific reason & destination when safely retreating (e.g. V11 corruption critical retreat) */
+  retreatReason?: string;
+  retreatMapName?: string;
+  /** Optional Volume 11 corruption delta summary */
+  v11CorruptionSummary?: {
+    start: number;
+    end: number;
+    tierLabel: string;
+    triggeredCriticalRetreat: boolean;
+  };
   /** Clarifies that exploration, puzzles, dialogues & trials are preserved for online play */
   offlineBoundaryNote?: string;
 }
@@ -3275,11 +3364,59 @@ export interface UltimateAncientLandState {
 export interface ModInstallRecord {
   enabled: boolean;
   version: string;
+  schemaVersion?: number;
   lastToggledAt?: number;
 }
 
 export interface ModConfigState {
   installedMods: Record<ModPackId, ModInstallRecord>;
+}
+
+export type V11CorruptionTierId = 'clear' | 'mild' | 'tainted' | 'deep' | 'imbalanced';
+
+export type V11SourceRefinementId =
+  | 'dao_heart_tempering'
+  | 'source_vein_forging'
+  | 'weird_bane_comprehension'
+  | 'origin_barrier_array'
+  | 'seal_inscription_mastery';
+
+export type V11PurifyMethodId =
+  | 'sanctuary_meditation'
+  | 'source_dew_elixir'
+  | 'seal_lantern_ritual';
+
+export interface AboveHeavensLogEntry {
+  id: string;
+  timestamp: number;
+  category: 'portal' | 'corruption' | 'refinement' | 'purification' | 'node' | 'seal' | 'combat';
+  message: string;
+}
+
+export interface AboveHeavensState {
+  enteredAt: number | null;
+  currentChapter: number;
+  completedChapters: number[];
+  /** Independent Volume 11 corruption meter (0..100, critical safe retreat at 80) */
+  v11Corruption: number;
+  v11CorruptionSafeRetreats: number;
+  lastCorruptionSettledAt: number | null;
+  /** Source refinement path levels (5 paths, each 0..10) */
+  v11SourceRefinement: Record<V11SourceRefinementId, number>;
+  /** Region purification progress per V11 mapId (0..100) */
+  v11RegionPurification: Record<string, number>;
+  /** Discovered Volume 11 source anomaly / lore nodes */
+  v11DiscoveredSourceNodes: string[];
+  /** Completed local seal stages (1..5, culminating in sealing 源头映照之灵) */
+  v11CompletedSealStages: number[];
+  /** Dedicated V11 currency earned via purification, nodes & V11 combat */
+  v11SourceEssence: number;
+  v11PurchasedShopCounts: Record<string, number>;
+  v11ClearedHiddenGap: boolean;
+  /** Canon boundary invariant: V11 only performs local sealing; never challenges/kills/rewrites canon ultimate true bodies */
+  canonUltimateTrueBodiesUntouched: true;
+  lastActionNote: string;
+  logs: AboveHeavensLogEntry[];
 }
 
 export interface ModPackSaveBucket {
@@ -3297,6 +3434,7 @@ export interface ModPackSaveBucket {
   immortalDomain?: ImmortalDomainState;
   seaOfRealms?: SeaOfRealmsState;
   ultimateAncientLand?: UltimateAncientLandState;
+  aboveHeavens?: AboveHeavensState;
   modQuests: Record<string, QuestStateEntry>;
   pityCounters: Record<string, number>;
   modTalents?: Record<string, TalentProgress>;
@@ -3380,6 +3518,7 @@ export interface GameState {
   immortalDomain?: ImmortalDomainState;
   seaOfRealms?: SeaOfRealmsState;
   ultimateAncientLand?: UltimateAncientLandState;
+  aboveHeavens?: AboveHeavensState;
   combatBuild: CombatBuildState;
   talents: TalentsState;
   beyondDaoBonuses: BeyondDaoBonuses;

@@ -1,10 +1,11 @@
+import { V11_SAFE_HUB_MAP_ID } from '../data/aboveHeavensSystemsData';
 import { ITEMS } from '../data/items';
 import { MAPS, MONSTERS } from '../data/maps';
 import { CRAFTING_RECIPES, GATHERING_ACTIONS, SKILLS } from '../data/skills';
 import { TALENTS } from '../data/talentsData';
 import { GameState, OfflineReport, SkillId } from '../types';
 import { recordCharacterSideQuestKill, syncAllWorldLore } from './characterAppearanceSystem';
-import { checkBossAvailability } from './combatSystem';
+import { checkBossAvailability, resolveCombatDefeatRetreatTarget } from './combatSystem';
 import { tickExplorationTimers } from './explorationSystem';
 import { addItemToInventory, getItemCount, removeItemFromInventory } from './inventorySystem';
 import { isModEnabled } from './modSystem';
@@ -35,6 +36,19 @@ import { computeDerivedStats } from './statsSystem';
 import { advanceTalentsComprehensionOnKill, grantTalentFromDrop } from './talentsSystem';
 import { syncTenFiendsProgress } from './tenFiendsSystem';
 import { refreshVirtualGodFatigue } from './virtualGodRealmSystem';
+import { recordV11CombatVictory } from './aboveHeavensSystem';
+import {
+  isMultiPhaseMonster,
+  simulateOfflineMultiPhaseBossEncounter,
+} from './bossPhaseEngine';
+import { grantPlotFlag } from './plotProgressSystem';
+import {
+  computeTimeToCriticalRetreat,
+  computeV11CorruptionRatePerSec,
+  isV11HazardMap,
+  isV11Map,
+  settleV11CorruptionExposure,
+} from './v11CorruptionSystem';
 
 export const MAX_OFFLINE_SECONDS = 24 * 60 * 60; // 24 hours cap
 
@@ -69,7 +83,14 @@ export function calculateAndApplyOfflineProgress(
   let copperGained = 0;
   let spiritStonesGained = 0;
   let retreatedSafely = false;
+  let retreatReason: string | undefined;
+  let retreatMapName: string | undefined;
+  let v11CorruptionSummary: OfflineReport['v11CorruptionSummary'];
   let activitySummary = '静坐吐纳';
+
+  const v11StartCorruption = state.aboveHeavens?.v11Corruption ?? 0;
+  const modActiveV11 = isModEnabled(state, 'perfect_zhetian') && Boolean(state.aboveHeavens?.enteredAt);
+  const onV11SafeHub = modActiveV11 && isV11Map(state.currentMapId) && !isV11HazardMap(state.currentMapId);
 
   if (state.activity.type === 'cultivating' || state.activity.type === 'idle') {
     if (
@@ -101,11 +122,56 @@ export function calculateAndApplyOfflineProgress(
     }
     state.currentHp = stats.maxHp;
     state.currentQi = stats.maxQi;
+    if (onV11SafeHub) {
+      const rec = settleV11CorruptionExposure(state, durationSec, state.currentMapId);
+      v11CorruptionSummary = {
+        start: rec.startCorruption,
+        end: rec.endCorruption,
+        tierLabel: rec.tierLabel,
+        triggeredCriticalRetreat: false,
+      };
+    } else if (modActiveV11 && isV11HazardMap(state.currentMapId)) {
+      const exp = settleV11CorruptionExposure(state, durationSec, state.currentMapId, {
+        sourceLabel: '离线静修滞留上苍外域',
+      });
+      v11CorruptionSummary = {
+        start: exp.startCorruption,
+        end: exp.endCorruption,
+        tierLabel: exp.tierLabel,
+        triggeredCriticalRetreat: exp.triggeredCriticalRetreat,
+      };
+      if (exp.triggeredCriticalRetreat) {
+        retreatedSafely = true;
+        retreatReason = exp.retreatMessage;
+        retreatMapName = '上苍·白玉锚界台';
+      }
+    }
   } else if (state.activity.type === 'gathering') {
     const currentActionId = state.activity.actionId;
     const action = GATHERING_ACTIONS.find((a) => a.id === currentActionId);
     if (action && (!action.modId || isModEnabled(state, action.modId))) {
       activitySummary = `${SKILLS[action.skillId].name}：${action.name}`;
+      let effectiveGatherSec = durationSec;
+      const gatherMapId = action.reqMapId ?? state.currentMapId;
+      if (modActiveV11 && isV11HazardMap(gatherMapId)) {
+        const ratePerSec = computeV11CorruptionRatePerSec(state, gatherMapId);
+        const timeToRetreat = computeTimeToCriticalRetreat(v11StartCorruption, ratePerSec);
+        effectiveGatherSec = Math.max(0, Math.min(durationSec, Math.floor(timeToRetreat + 1e-9)));
+        const exp = settleV11CorruptionExposure(state, durationSec, gatherMapId, {
+          sourceLabel: `离线采集·${action.name}`,
+        });
+        v11CorruptionSummary = {
+          start: exp.startCorruption,
+          end: exp.endCorruption,
+          tierLabel: exp.tierLabel,
+          triggeredCriticalRetreat: exp.triggeredCriticalRetreat,
+        };
+        if (exp.triggeredCriticalRetreat) {
+          retreatedSafely = true;
+          retreatReason = exp.retreatMessage;
+          retreatMapName = MAPS[V11_SAFE_HUB_MAP_ID]?.name ?? '上苍·白玉锚界台';
+        }
+      }
       const masteryLvl = state.mastery[action.id]?.level ?? 1;
       const mBonus = getMasteryBonuses(masteryLvl);
       const gBonus = getGatheringSkillBonuses(state.skills[action.skillId]?.level ?? 1);
@@ -113,7 +179,7 @@ export function calculateAndApplyOfflineProgress(
         0.6,
         action.durationSec / (mBonus.speedMult * (1 + gBonus.speedBonusPct))
       );
-      const completions = Math.floor(durationSec / effectiveDur);
+      const completions = Math.floor(effectiveGatherSec / effectiveDur);
 
       if (completions > 0) {
         const avgQty = (action.outputQty[0] + action.outputQty[1]) / 2;
@@ -236,77 +302,153 @@ export function calculateAndApplyOfflineProgress(
       bossCheck.available
     ) {
       activitySummary = `自动挂机讨伐：${monster.name}`;
-      const effectiveMonsterDef = Math.max(0, monster.def * (1 - stats.armorPen));
-      const critReduction = Math.max(0, Math.min(0.95, monster.critDmgReduction ?? 0));
-      const effectiveCritBonus = Math.max(0, stats.critDmg - 1) * (1 - critReduction);
-      const styleOffenseMult =
-        (1 + stats.comboRate * 0.55) *
-        (1 + stats.executeDmg * 0.3) *
-        (1 + stats.waterAdaptBonus);
-      const playerDps =
-        (Math.max(1, stats.atk - effectiveMonsterDef * 0.65) + stats.swordQiDmg * 0.4) *
-        stats.attackSpeed *
-        (1 + stats.critRate * effectiveCritBonus) *
-        Math.max(0.6, stats.hitRate - monster.dodgeRate * 0.5) *
-        styleOffenseMult;
-      const effPlayerDef = Math.max(
-        0,
-        stats.def * (1 - Math.max(0, Math.min(0.95, monster.ignoreDefRate ?? 0)))
-      );
-      const effPlayerDodge = Math.max(
-        0,
-        stats.dodgeRate * (1 - Math.max(0, Math.min(0.95, monster.ignoreDodgeRate ?? 0)))
-      );
-      const monsterDps =
-        Math.max(1, monster.atk - effPlayerDef * 0.72) *
-        (1 - stats.dmgReduction) *
-        monster.attackSpeed *
-        Math.max(0.25, 1 - effPlayerDodge);
-
-      const effectivePlayerDps = playerDps + stats.counterDmg * monster.attackSpeed * 0.35;
-      const respawnGap = monster.respawnSec ? Math.max(0.8, monster.respawnSec) : 0.8;
-      const fightDuration = monster.hp / Math.max(1, effectivePlayerDps);
-      const timeToKill = fightDuration + respawnGap;
-      const dmgPerKill = monsterDps * fightDuration;
-
-      // Estimate available healing pool from consumables
-      const healItems = state.inventory
-        .filter((i) => (ITEMS[i.itemId]?.consumeEffect?.healHp ?? 0) > 0)
-        .map((i) => ({ itemId: i.itemId, qty: i.quantity, heal: ITEMS[i.itemId].consumeEffect!.healHp! }));
-      const totalPotionHeal = healItems.reduce((s, h) => s + h.qty * h.heal, 0);
-
-      // Passive HP regen between fights + current HP
-      const passiveRegenPerKill = stats.maxHp * 0.04;
-      const netDmgPerKill = Math.max(0, dmgPerKill - passiveRegenPerKill);
-
-      const isSingleClearTarget =
+      let fightDuration = 1;
+      let isSingleClearTarget =
         combatActivity.autoContinue === false ||
         Boolean(monster.respawnSec && monster.respawnSec >= 60);
-      const maxKillsByTime = isSingleClearTarget
-        ? durationSec >= fightDuration
-          ? 1
-          : 0
-        : Math.floor(durationSec / timeToKill);
-      let maxKillsBySurvival = maxKillsByTime;
-      const survPool = state.currentHp + totalPotionHeal;
+      let retreatedByV11Corruption = false;
 
-      if (netDmgPerKill > 0) {
-        maxKillsBySurvival = Math.floor(survPool / netDmgPerKill);
-        const dmgInElapsed = monsterDps * Math.min(durationSec, isSingleClearTarget ? fightDuration : timeToKill);
-        if (maxKillsBySurvival < maxKillsByTime || (maxKillsByTime === 0 && dmgInElapsed >= survPool)) {
+      if (isMultiPhaseMonster(monster)) {
+        // Shared Online/Offline Full Multi-Phase Boss Simulation (Decision Q2 & 6A)
+        isSingleClearTarget = true;
+        const sim = simulateOfflineMultiPhaseBossEncounter(state, monster, stats, durationSec);
+        fightDuration = Math.max(1, sim.elapsedSec);
+        if (sim.won) {
+          kills = 1;
+          activitySummary = `离线多阶段首领讨伐胜利：${monster.name}（历经 ${sim.phasesTriggered} 阶段）`;
+        } else if (sim.retreatedByCorruption) {
+          kills = 0;
           retreatedSafely = true;
+          retreatedByV11Corruption = true;
+          retreatReason = sim.retreatMessage;
+          retreatMapName = MAPS[V11_SAFE_HUB_MAP_ID]?.name ?? '上苍·白玉锚界台';
+        } else {
+          kills = 0;
+          retreatedSafely = true;
+          const retreatTarget = resolveCombatDefeatRetreatTarget(state, combatActivity.mapId);
+          retreatReason = `离线挑战多阶段首领【${monster.name}】未能击破防线，已自动安全撤回【${retreatTarget.mapName}】休整。`;
+          retreatMapName = retreatTarget.mapName;
         }
-      }
+        if (modActiveV11 && isV11Map(combatActivity.mapId)) {
+          const endCorr = state.aboveHeavens?.v11Corruption ?? v11StartCorruption;
+          v11CorruptionSummary = {
+            start: v11StartCorruption,
+            end: endCorr,
+            tierLabel: endCorr >= 80 ? '失衡' : endCorr >= 60 ? '深染' : endCorr >= 40 ? '侵染' : endCorr >= 20 ? '微染' : '清明',
+            triggeredCriticalRetreat: retreatedByV11Corruption,
+          };
+        }
+      } else {
+        let effectiveCombatSec = durationSec;
+        if (modActiveV11 && isV11HazardMap(combatActivity.mapId)) {
+          const ratePerSec = computeV11CorruptionRatePerSec(state, combatActivity.mapId);
+          const timeToRetreat = computeTimeToCriticalRetreat(v11StartCorruption, ratePerSec);
+          effectiveCombatSec = Math.max(0, Math.min(durationSec, Math.floor(timeToRetreat + 1e-9)));
+        }
 
-      kills = Math.max(0, Math.min(maxKillsByTime, maxKillsBySurvival));
+        const v11WeirdMult = monster.isV11WeirdEntity ? 1 + (stats.v11WeirdDmgBonus ?? 0) : 1;
+        const v11CorruptMult = monster.isV11WeirdEntity ? (stats.v11CorruptionPenaltyMult ?? 1) : 1;
+        const effectiveMonsterDef = Math.max(0, monster.def * (1 - stats.armorPen));
+        const critReduction = Math.max(0, Math.min(0.95, monster.critDmgReduction ?? 0));
+        const effectiveCritBonus = Math.max(0, stats.critDmg - 1) * (1 - critReduction);
+        const styleOffenseMult =
+          (1 + stats.comboRate * 0.55) *
+          (1 + stats.executeDmg * 0.3) *
+          (1 + stats.waterAdaptBonus);
+        const playerDps =
+          (Math.max(1, stats.atk * v11CorruptMult - effectiveMonsterDef * 0.65) + stats.swordQiDmg * 0.4) *
+          v11WeirdMult *
+          stats.attackSpeed *
+          (1 + stats.critRate * effectiveCritBonus) *
+          Math.max(0.6, stats.hitRate - monster.dodgeRate * 0.5) *
+          styleOffenseMult;
+        const effPlayerDef = Math.max(
+          0,
+          stats.def * (1 - Math.max(0, Math.min(0.95, monster.ignoreDefRate ?? 0)))
+        );
+        const effPlayerDodge = Math.max(
+          0,
+          stats.dodgeRate * (1 - Math.max(0, Math.min(0.95, monster.ignoreDodgeRate ?? 0)))
+        );
+        const monsterDps =
+          Math.max(1, monster.atk - effPlayerDef * 0.72) *
+          (1 - stats.dmgReduction) *
+          monster.attackSpeed *
+          Math.max(0.25, 1 - effPlayerDodge);
 
-      // Consume proportional healing items used
-      let healNeeded = Math.max(0, kills * netDmgPerKill - Math.max(0, state.currentHp - stats.maxHp * 0.3));
-      for (const h of healItems) {
-        if (healNeeded <= 0) break;
-        const used = Math.min(h.qty, Math.ceil(healNeeded / h.heal));
-        removeItemFromInventory(state, h.itemId, used);
-        healNeeded -= used * h.heal;
+        const effectivePlayerDps = playerDps + stats.counterDmg * monster.attackSpeed * 0.35;
+        const respawnGap = monster.respawnSec ? Math.max(0.8, monster.respawnSec) : 0.8;
+        fightDuration = monster.hp / Math.max(1, effectivePlayerDps);
+        const timeToKill = fightDuration + respawnGap;
+        const dmgPerKill = monsterDps * fightDuration;
+
+        // Estimate available healing pool from consumables
+        const healItems = state.inventory
+          .filter((i) => (ITEMS[i.itemId]?.consumeEffect?.healHp ?? 0) > 0)
+          .map((i) => ({ itemId: i.itemId, qty: i.quantity, heal: ITEMS[i.itemId].consumeEffect!.healHp! }));
+        const totalPotionHeal = healItems.reduce((s, h) => s + h.qty * h.heal, 0);
+
+        // Passive HP regen between fights + current HP
+        const passiveRegenPerKill = stats.maxHp * 0.04;
+        const netDmgPerKill = Math.max(0, dmgPerKill - passiveRegenPerKill);
+
+        const maxKillsByTime = isSingleClearTarget
+          ? effectiveCombatSec >= fightDuration
+            ? 1
+            : 0
+          : Math.floor(effectiveCombatSec / timeToKill);
+        let maxKillsBySurvival = maxKillsByTime;
+        const survPool = state.currentHp + totalPotionHeal;
+
+        if (netDmgPerKill > 0) {
+          maxKillsBySurvival = Math.floor(survPool / netDmgPerKill);
+          const dmgInElapsed =
+            monsterDps * Math.min(effectiveCombatSec, isSingleClearTarget ? fightDuration : timeToKill);
+          if (maxKillsBySurvival < maxKillsByTime || (maxKillsByTime === 0 && dmgInElapsed >= survPool)) {
+            retreatedSafely = true;
+          }
+        }
+
+        kills = Math.max(0, Math.min(maxKillsByTime, maxKillsBySurvival));
+
+        // Consume proportional healing items used
+        let healNeeded = Math.max(0, kills * netDmgPerKill - Math.max(0, state.currentHp - stats.maxHp * 0.3));
+        for (const h of healItems) {
+          if (healNeeded <= 0) break;
+          const used = Math.min(h.qty, Math.ceil(healNeeded / h.heal));
+          removeItemFromInventory(state, h.itemId, used);
+          healNeeded -= used * h.heal;
+        }
+
+        let actualExposureSec = durationSec;
+        if (retreatedSafely && netDmgPerKill > 0) {
+          const remainingSurvPool = Math.max(0, survPool - kills * netDmgPerKill);
+          const partialFightSec =
+            monsterDps > 0 ? Math.min(fightDuration, remainingSurvPool / monsterDps) : 0;
+          actualExposureSec = Math.max(
+            0,
+            Math.min(effectiveCombatSec, kills * timeToKill + partialFightSec)
+          );
+        }
+
+        // Apply V11 ambient corruption exposure after computing truncated kills
+        if (modActiveV11 && isV11HazardMap(combatActivity.mapId)) {
+          const exp = settleV11CorruptionExposure(state, actualExposureSec, combatActivity.mapId, {
+            sourceLabel: `离线挂机·${monster.name}`,
+          });
+          v11CorruptionSummary = {
+            start: exp.startCorruption,
+            end: exp.endCorruption,
+            tierLabel: exp.tierLabel,
+            triggeredCriticalRetreat: exp.triggeredCriticalRetreat,
+          };
+          if (exp.triggeredCriticalRetreat) {
+            retreatedSafely = true;
+            retreatedByV11Corruption = true;
+            retreatReason = exp.retreatMessage;
+            retreatMapName = MAPS[V11_SAFE_HUB_MAP_ID]?.name ?? '上苍·白玉锚界台';
+          }
+        }
       }
 
       if (kills > 0) {
@@ -324,6 +466,14 @@ export function calculateAndApplyOfflineProgress(
         if (monster.tier === 'boss' && !state.defeatedBosses.includes(monster.id)) {
           state.defeatedBosses.push(monster.id);
           appendLog(state, 'realm', `离线首胜首领【${monster.name}】！破境试炼记录已铭刻。`, 'gold');
+        }
+        if (monster.onDefeatPlotFlags && monster.onDefeatPlotFlags.length > 0) {
+          for (const fl of monster.onDefeatPlotFlags) {
+            grantPlotFlag(state, fl);
+          }
+        }
+        if (monster.isV11WeirdEntity) {
+          recordV11CombatVictory(state, monster.id, kills);
         }
 
         if (monster.respawnSec && monster.respawnSec > 0) {
@@ -449,18 +599,33 @@ export function calculateAndApplyOfflineProgress(
       if (retreatedSafely) {
         state.activity = { type: 'idle' };
         state.combat.activeMonsterId = null;
-        state.currentMapId = 'novice_village';
-        state.currentHp = Math.max(1, Math.round(stats.maxHp * 0.4));
+        state.combat.bossPhaseState = undefined;
+        if (!retreatedByV11Corruption) {
+          const retreatTarget = resolveCombatDefeatRetreatTarget(state, combatActivity.mapId);
+          if (retreatTarget.isV11SafeHub && !state.unlockedMaps.includes(retreatTarget.mapId)) {
+            state.unlockedMaps.push(retreatTarget.mapId);
+          }
+          state.currentMapId = retreatTarget.mapId;
+          retreatMapName = retreatMapName ?? retreatTarget.mapName;
+          retreatReason =
+            retreatReason ??
+            `离线迎战【${monster.name}】气血耗尽，已自动安全撤回【${retreatTarget.mapName}】休整。`;
+          state.currentHp = Math.max(1, Math.round(stats.maxHp * 0.4));
+        } else {
+          state.currentHp = stats.maxHp;
+        }
       } else {
         state.currentHp = stats.maxHp;
         if (kills > 0 && isSingleClearTarget) {
           state.activity = { type: 'idle' };
           state.combat.activeMonsterId = null;
+          state.combat.bossPhaseState = undefined;
         }
       }
     } else {
       state.activity = { type: 'idle' };
       state.combat.activeMonsterId = null;
+      state.combat.bossPhaseState = undefined;
       activitySummary = monster
         ? `目标【${monster.name}】处于锁定或冷却状态，已自动转为静坐调息`
         : '原战斗目标已失效，已自动转为静坐调息';
@@ -516,8 +681,11 @@ export function calculateAndApplyOfflineProgress(
     itemsGained,
     skillChanges,
     retreatedSafely,
+    retreatReason,
+    retreatMapName,
+    v11CorruptionSummary,
     offlineBoundaryNote:
-      '离线仅结算已解锁区域的战斗、采集、制作、打坐与技能经验；新地图探索、核心谜题、古迹调查、NPC剧情对话与传承试炼均完整保留供在线亲历。',
+      '离线仅结算已解锁区域的战斗（含上苍多阶段首领与侵蚀安全撤离）、采集、制作、打坐与技能经验；新地图探索、核心谜题、古迹调查、NPC剧情对话与传承试炼均完整保留供在线亲历。',
   };
 }
 

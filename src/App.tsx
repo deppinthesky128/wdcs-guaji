@@ -32,6 +32,7 @@ import { BorderWarView } from './components/BorderWarView';
 import { ImmortalDomainView } from './components/ImmortalDomainView';
 import { SeaOfRealmsView } from './components/SeaOfRealmsView';
 import { UltimateAncientLandView } from './components/UltimateAncientLandView';
+import { AboveHeavensView } from './components/AboveHeavensView';
 import { VirtualGodRealmView } from './components/VirtualGodRealmView';
 import { WorldMapView } from './components/WorldMapView';
 import { EXPLORATION_NODE_MAP, EXPLORATION_NODES, EXPLORATION_PUZZLES } from './game/data/explorationData';
@@ -271,6 +272,15 @@ import {
   triggerImmortalEmperorEcho,
 } from './game/systems/ultimateAncientLandSystem';
 import {
+  advanceV11SealStage,
+  discoverV11SourceNode,
+  enterAboveHeavens,
+  purchaseV11ShopItem,
+  purifyV11Region,
+  refineV11Source,
+} from './game/systems/aboveHeavensSystem';
+import { purifyV11Corruption } from './game/systems/v11CorruptionSystem';
+import {
   AutoCombatStrategy,
   AutoSettings,
   BaseAttributes,
@@ -294,6 +304,8 @@ import {
   SeaVoyagePrepOptions,
   SkillId,
   SkillRuleEntry,
+  V11PurifyMethodId,
+  V11SourceRefinementId,
   WarTacticalApproach,
 } from './game/types';
 
@@ -309,6 +321,7 @@ type NavTab =
   | 'immortalDomain'
   | 'seaOfRealms'
   | 'ultimateAncientLand'
+  | 'aboveHeavens'
   | 'combat'
   | 'cultivation'
   | 'talents'
@@ -324,6 +337,20 @@ type NavTab =
   | 'settings'
   | 'dev';
 
+const MOD_ONLY_TABS: ReadonlySet<NavTab> = new Set<NavTab>([
+  'chronicle',
+  'exploration',
+  'virtualGodRealm',
+  'upperRealm',
+  'nineHeavens',
+  'exoticRealm',
+  'borderWar',
+  'immortalDomain',
+  'seaOfRealms',
+  'ultimateAncientLand',
+  'aboveHeavens',
+]);
+
 const NAV_ITEMS: { id: NavTab; label: string; shortLabel: string }[] = [
   { id: 'home', label: '角色总览', shortLabel: '角色' },
   { id: 'map', label: '世界地图', shortLabel: '地图' },
@@ -336,6 +363,7 @@ const NAV_ITEMS: { id: NavTab; label: string; shortLabel: string }[] = [
   { id: 'immortalDomain', label: '仙域葬土', shortLabel: '仙域' },
   { id: 'seaOfRealms', label: '界海沉浮', shortLabel: '界海' },
   { id: 'ultimateAncientLand', label: '终极古地', shortLabel: '古地' },
+  { id: 'aboveHeavens', label: '上苍之上', shortLabel: '上苍' },
   { id: 'combat', label: '挂机战斗', shortLabel: '战斗' },
   { id: 'cultivation', label: '境界修炼', shortLabel: '修炼' },
   { id: 'talents', label: '天赋神通', shortLabel: '神通' },
@@ -504,7 +532,7 @@ export default function App() {
         hiddenAtRef.current = Date.now();
         persistIfFormal(latestStateRef.current);
       } else if (hiddenAtRef.current !== null) {
-        const elapsedSec = Math.floor((Date.now() - hiddenAtRef.current) / 1000);
+        const elapsedSec = Math.max(0, Math.floor((Date.now() - hiddenAtRef.current) / 1000));
         hiddenAtRef.current = null;
         if (elapsedSec >= 10) {
           setGameState((prev) => {
@@ -704,7 +732,7 @@ export default function App() {
     mutateGame((d) => {
       const res = sellInventoryItem(d, uid, qty);
       if (!res.ok) showToast(res.reason ?? '无法出售');
-      else showToast(`出售成功，获得 ${res.copperGained} 铜钱`);
+      else showToast(`出售成功，获得 ${formatCompactCn(res.copperGained)} 铜钱`);
     });
     soundEngine.playClick();
   };
@@ -727,7 +755,7 @@ export default function App() {
         notifyQuestEvent(d, { type: 'equip', slot });
       }
       const delta = res.powerAfter - res.powerBefore;
-      const deltaStr = delta >= 0 ? `战力 +${delta}` : `综合收益已优化`;
+      const deltaStr = delta >= 0 ? `战力 +${formatCompactCn(delta)}` : `综合收益已优化`;
       const msg = `一键配装完成：替换 ${res.changedCount} 件装备（${deltaStr}）。`;
       appendLog(d, 'system', msg, 'gold');
       showToast(msg);
@@ -777,7 +805,7 @@ export default function App() {
         showToast('当前范围内没有可出售的未锁定装备。');
         return;
       }
-      const msg = `一键出售 ${res.soldCount} 件装备，获得 ${res.copperGained.toLocaleString()} 铜钱。`;
+      const msg = `一键出售 ${res.soldCount} 件装备，获得 ${formatCompactCn(res.copperGained)} 铜钱。`;
       appendLog(d, 'loot', msg, 'gold');
       showToast(msg);
       persistIfFormal(d);
@@ -896,19 +924,7 @@ export default function App() {
     latestStateRef.current = res.state;
     persistIfFormal(res.state);
     setGameState(res.state);
-    if (
-      !isModEnabled(res.state, 'perfect_zhetian') &&
-      (activeTab === 'chronicle' ||
-        activeTab === 'exploration' ||
-        activeTab === 'virtualGodRealm' ||
-        activeTab === 'upperRealm' ||
-        activeTab === 'nineHeavens' ||
-        activeTab === 'exoticRealm' ||
-        activeTab === 'borderWar' ||
-        activeTab === 'immortalDomain' ||
-        activeTab === 'seaOfRealms' ||
-        activeTab === 'ultimateAncientLand')
-    ) {
+    if (!isModEnabled(res.state, 'perfect_zhetian') && MOD_ONLY_TABS.has(activeTab)) {
       setActiveTab('home');
     }
     return { ok: true, message: `成功导入加密存档：【${res.state.playerName}】！` };
@@ -1101,19 +1117,7 @@ export default function App() {
       persistIfFormal(next);
       return next;
     });
-    if (
-      !enabled &&
-      (activeTab === 'chronicle' ||
-        activeTab === 'exploration' ||
-        activeTab === 'virtualGodRealm' ||
-        activeTab === 'upperRealm' ||
-        activeTab === 'nineHeavens' ||
-        activeTab === 'exoticRealm' ||
-        activeTab === 'borderWar' ||
-        activeTab === 'immortalDomain' ||
-        activeTab === 'seaOfRealms' ||
-        activeTab === 'ultimateAncientLand')
-    ) {
+    if (!enabled && MOD_ONLY_TABS.has(activeTab)) {
       setActiveTab('settings');
     }
     soundEngine.playClick();
@@ -2180,6 +2184,55 @@ export default function App() {
         next.currentHp = derivedV10.maxHp;
         next.currentQi = derivedV10.maxQi;
         showToast('沙盒：第十卷《堤坝彼岸·终极古地》跨坝前置、八大核心材料、阵盘、解析仪与镇魂补给已全部就绪！');
+      } else if (action === 'simulate_volume11_ready') {
+        toggleModPack(next, 'perfect_zhetian', true);
+        next.stage = 'immortal';
+        next.realmIndex = Math.max(next.realmIndex, 27); // 仙王境
+        next.level = Math.max(next.level, 320);
+        next.copper = Math.max(next.copper, 500000000);
+        next.spiritRoot.awakened = true;
+        next.spiritRoot.spiritStones = Math.max(next.spiritRoot.spiritStones, 5000000);
+        next.cultivationXp = Math.max(next.cultivationXp, 1e13);
+        next.baseAttributes = {
+          strength: Math.max(next.baseAttributes.strength, 140000000),
+          constitution: Math.max(next.baseAttributes.constitution, 140000000),
+          agility: Math.max(next.baseAttributes.agility, 140000000),
+          boneRoot: Math.max(next.baseAttributes.boneRoot, 140000000),
+          comprehension: Math.max(next.baseAttributes.comprehension, 140000000),
+        };
+        for (const skId of ['mining', 'woodcutting', 'herbalism', 'hunting', 'fishing', 'cooking', 'forging', 'alchemy', 'pillRefining', 'artifactForging'] as SkillId[]) {
+          if (next.skills[skId]) {
+            next.skills[skId].level = Math.max(next.skills[skId].level, 95);
+          }
+        }
+        for (const fl of [
+          'flag_v8_immortal_entered',
+          'flag_v9_sea_of_realms_coords',
+          'flag_v9_dam_overlook_done',
+          'flag_v11_above_heavens_coords',
+        ]) {
+          if (!next.lore.plotFlags.includes(fl)) next.lore.plotFlags.push(fl);
+        }
+        enterAboveHeavens(next);
+        if (next.aboveHeavens) {
+          next.aboveHeavens.v11SourceEssence = Math.max(next.aboveHeavens.v11SourceEssence, 1500);
+        }
+        addItemToInventory(next, 'mat_v11_pure_jade_ash', 40);
+        addItemToInventory(next, 'mat_v11_sky_gold_grain', 40);
+        addItemToInventory(next, 'mat_v11_weird_mist_crystal', 40);
+        addItemToInventory(next, 'mat_v11_origin_rune_plate', 40);
+        addItemToInventory(next, 'mat_v11_seal_core_shard', 30);
+        addItemToInventory(next, 'pill_v11_clear_source_dew', 20);
+        addItemToInventory(next, 'food_v11_jade_hearth_broth', 20);
+        addItemToInventory(next, 'eq_v11_jade_source_crown', 1);
+        addItemToInventory(next, 'eq_v11_pure_source_robe', 1);
+        addItemToInventory(next, 'eq_v11_seal_origin_sword', 1);
+        syncAllWorldLore(next);
+        syncUnlockedMaps(next);
+        const derivedV11 = computeDerivedStats(next);
+        next.currentHp = derivedV11.maxHp;
+        next.currentQi = derivedV11.maxQi;
+        showToast('沙盒：第十一卷《上苍之上·诡异源头》白玉锚界台、仙王样本 A 战力、全套上苍材料与破诡装备已就绪！');
       } else if (action === 'grant_test_resources') {
         next.copper += 500000;
         next.spiritRoot.spiritStones += 500;
@@ -2209,18 +2262,7 @@ export default function App() {
 
   const pzModEnabled = isModEnabled(gameState, 'perfect_zhetian');
   const visibleNavItems = NAV_ITEMS.filter((item) => {
-    if (
-      item.id === 'chronicle' ||
-      item.id === 'exploration' ||
-      item.id === 'virtualGodRealm' ||
-      item.id === 'upperRealm' ||
-      item.id === 'nineHeavens' ||
-      item.id === 'exoticRealm' ||
-      item.id === 'borderWar' ||
-      item.id === 'immortalDomain' ||
-      item.id === 'seaOfRealms' ||
-      item.id === 'ultimateAncientLand'
-    ) {
+    if (MOD_ONLY_TABS.has(item.id)) {
       return pzModEnabled;
     }
     if (item.id === 'dev') return Boolean(gameState.devModeUnlocked);
@@ -3158,6 +3200,76 @@ export default function App() {
             onOpenExplorationMap={(mapId) => {
               setPreferredExplorationMapId(mapId);
               setActiveTab('exploration');
+            }}
+          />
+        )}
+
+        {activeTab === 'aboveHeavens' && pzModEnabled && (
+          <AboveHeavensView
+            state={gameState}
+            onEnterAboveHeavens={() => {
+              mutateGame((d) => {
+                const res = enterAboveHeavens(d);
+                persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playBreakthrough();
+            }}
+            onPurifyCorruption={(methodId: V11PurifyMethodId) => {
+              mutateGame((d) => {
+                const res = purifyV11Corruption(d, methodId);
+                persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playClick();
+            }}
+            onPurifyRegion={(mapId: string) => {
+              mutateGame((d) => {
+                const res = purifyV11Region(d, mapId);
+                persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playCraft();
+            }}
+            onRefineSource={(pathId: V11SourceRefinementId) => {
+              mutateGame((d) => {
+                const res = refineV11Source(d, pathId);
+                persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playCraft();
+            }}
+            onDiscoverNode={(nodeId: string) => {
+              mutateGame((d) => {
+                const res = discoverV11SourceNode(d, nodeId);
+                persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playClick();
+            }}
+            onAdvanceSeal={() => {
+              mutateGame((d) => {
+                const nextStage = (d.aboveHeavens?.v11CompletedSealStages.length ?? 0) + 1;
+                const res = advanceV11SealStage(d, nextStage);
+                persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playBreakthrough();
+            }}
+            onBuyShopItem={(shopItemId: string) => {
+              mutateGame((d) => {
+                const res = purchaseV11ShopItem(d, shopItemId);
+                persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playClick();
+            }}
+            onTravelMap={(mapId: string) => {
+              handleTravelMap(mapId);
+              setActiveTab('map');
+            }}
+            onStartBossCombat={(mapId: string, monsterId: string) => {
+              handleStartCombat(mapId, monsterId, false);
             }}
           />
         )}

@@ -310,6 +310,9 @@ export function syncQuestProgress(state: GameState): void {
       if (obj.type === 'puzzle' && puzzles[obj.targetId]?.solved) {
         entry.progress[idx] = obj.required;
       }
+      if (obj.type === 'plot_flag' && (state.lore?.plotFlags ?? []).includes(obj.targetId)) {
+        entry.progress[idx] = obj.required;
+      }
     });
     if (q.objectives.every((obj, idx) => entry.progress[idx] >= obj.required)) {
       entry.status = 'completed';
@@ -376,7 +379,7 @@ export function claimQuestReward(
 }
 
 export interface QuestDestination {
-  tab: 'equipment' | 'combat' | 'skills' | 'crafting' | 'cultivation' | 'map' | 'exploration';
+  tab: 'equipment' | 'combat' | 'skills' | 'crafting' | 'cultivation' | 'map' | 'exploration' | 'aboveHeavens';
   mapId?: string;
   mapLocked?: boolean;
   label: string;
@@ -408,6 +411,10 @@ export function resolveQuestDestination(
     case 'explore':
     case 'puzzle':
       return { tab: 'exploration', label: '古迹探索' };
+    case 'plot_flag':
+      return def.id.startsWith('q_v11_')
+        ? { tab: 'aboveHeavens', label: '上苍之上' }
+        : { tab: 'exploration', label: '古迹探索' };
     case 'kill':
     case 'boss': {
       const targetMapId =

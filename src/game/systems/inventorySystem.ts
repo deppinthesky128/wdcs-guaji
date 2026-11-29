@@ -1,5 +1,6 @@
 import { COMBAT_STYLES } from '../data/combatStylesData';
 import { EXTRA_RING_SLOTS, INITIAL_15_SLOTS, ITEMS, RARITY_META } from '../data/items';
+import { MAPS } from '../data/maps';
 import {
   CombatStyleId,
   EquipmentAffix,
@@ -350,7 +351,10 @@ export function getDismantleYield(
   const qtyBase = Math.max(1, 1 + Math.floor((rarityIdx + 1) / 2));
   const materials: { itemId: string; quantity: number }[] = [];
 
-  if (reqRealm >= 13 || rarityIdx >= 7) {
+  if (item.itemId.startsWith('eq_v11_')) {
+    materials.push({ itemId: 'mat_v11_sky_gold_grain', quantity: Math.max(2, qtyBase) });
+    materials.push({ itemId: 'mat_v11_origin_rune_plate', quantity: Math.max(1, qtyBase - 1) });
+  } else if (reqRealm >= 13 || rarityIdx >= 7) {
     materials.push({ itemId: 'ore_spirit_jade', quantity: Math.max(1, qtyBase - 1) });
     materials.push({ itemId: 'ore_xuan_iron', quantity: qtyBase });
   } else if (reqRealm >= 6 || rarityIdx >= 4) {
@@ -536,6 +540,13 @@ export function evaluateEquipmentMarginalScore(
   }
   if (def.weaponType && COMBAT_STYLES[effectiveStyle]?.coreWeapons.includes(def.weaponType)) {
     affinityBonus += 45;
+  }
+  if (def.v11Bonuses && MAPS[state.currentMapId]?.regionGroup === 'above_heavens') {
+    const v11Weight =
+      (def.v11Bonuses.corruptionResist ?? 0) * 1.2 +
+      (def.v11Bonuses.weirdDmgPct ?? 0) * 1.0 +
+      (def.v11Bonuses.sourceAffinityPct ?? 0) * 0.6;
+    affinityBonus += Math.max(200, Math.abs(withScore - baseScore) * v11Weight);
   }
 
   return Number((withScore - baseScore + affinityBonus).toFixed(2));

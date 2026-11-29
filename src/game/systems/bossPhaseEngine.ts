@@ -1,0 +1,395 @@
+import { ITEMS } from '../data/items';
+import {
+  BossPhaseDefinition,
+  BossPhaseRuntimeState,
+  BossSkillDefinition,
+  DerivedStats,
+  GameState,
+  MonsterDefinition,
+} from '../types';
+import {
+  applyV11CorruptionBurst,
+  computeV11CorruptionRatePerSec,
+  settleV11CorruptionExposure,
+} from './v11CorruptionSystem';
+
+/**
+ * Shared Deterministic Multi-Phase Boss Engine (Online + Offline Unified Core)
+ * - Online combatSystem.ts drives this engine at 10Hz ticks.
+ * - Offline offlineSystem.ts drives simulateOfflineMultiPhaseBossEncounter using the EXACT
+ *   same phase lock, shield absorption, invulnerability window, Boss skill rotation,
+ *   V11 weirdDmgBonus, and v11Corruption 80-threshold safe retreat logic!
+ */
+
+export function isMultiPhaseMonster(monster: MonsterDefinition | undefined | null): boolean {
+  return Boolean(monster && Array.isArray(monster.phases) && monster.phases.length > 0);
+}
+
+export function getSortedPhases(monster: MonsterDefinition): BossPhaseDefinition[] {
+  if (!monster.phases || monster.phases.length === 0) return [];
+  return [...monster.phases].sort((a, b) => a.phaseIndex - b.phaseIndex);
+}
+
+export function initBossPhaseRuntimeState(monster: MonsterDefinition): BossPhaseRuntimeState {
+  const sorted = getSortedPhases(monster);
+  const first = sorted[0];
+  const initialCooldowns: Record<string, number> = {};
+  for (const sk of first?.skills ?? []) {
+    initialCooldowns[sk.id] = sk.cooldownSec * 0.5;
+  }
+  return {
+    monsterId: monster.id,
+    currentPhaseIndex: first?.phaseIndex ?? 1,
+    currentPhaseName: first?.name ?? '阶段一',
+    triggeredPhaseIndices: first ? [first.phaseIndex] : [1],
+    shieldHp: first?.shieldHpRatio ? Math.round(monster.hp * first.shieldHpRatio) : 0,
+    shieldMaxHp: first?.shieldHpRatio ? Math.round(monster.hp * first.shieldHpRatio) : 0,
+    invulnerableRemainingSec: first?.invulnerableSec ?? 0,
+    bossSkillCooldowns: initialCooldowns,
+    lastPhaseBanner: first?.onEnterNarrative,
+  };
+}
+
+export function getActiveBossPhaseDef(
+  monster: MonsterDefinition,
+  runtime?: BossPhaseRuntimeState
+): BossPhaseDefinition | null {
+  const sorted = getSortedPhases(monster);
+  if (sorted.length === 0) return null;
+  if (!runtime) return sorted[0];
+  return sorted.find((p) => p.phaseIndex === runtime.currentPhaseIndex) ?? sorted[0];
+}
+
+export function getEffectiveBossStats(
+  monster: MonsterDefinition,
+  runtime?: BossPhaseRuntimeState
+): {
+  atk: number;
+  def: number;
+  attackSpeed: number;
+  dmgReductionBonus: number;
+  ignoreDefRate: number;
+} {
+  const phase = getActiveBossPhaseDef(monster, runtime);
+  return {
+    atk: monster.atk * (phase?.atkMult ?? 1),
+    def: monster.def * (phase?.defMult ?? 1),
+    attackSpeed: monster.attackSpeed * (phase?.attackSpeedMult ?? 1),
+    dmgReductionBonus: Math.max(0, Math.min(0.65, phase?.dmgReductionBonus ?? 0)),
+    ignoreDefRate: monster.ignoreDefRate ?? 0,
+  };
+}
+
+export interface PhaseDamageResult {
+  nextMonsterHp: number;
+  hpDamageDealt: number;
+  shieldDamageDealt: number;
+  blockedByInvulnerable: boolean;
+  enteredPhase?: BossPhaseDefinition;
+  phaseNarrative?: string;
+  phaseCorruptionBurst: number;
+}
+
+/**
+ * Applies incoming player damage to a multi-phase Boss with:
+ * 1. Invulnerability check (blocks damage while invulnerableRemainingSec > 0)
+ * 2. Phase dmgReductionBonus
+ * 3. Shield absorption before HP
+ * 4. Sequential HP threshold lock (high-burst hits clamp to next phase HP% so phase mechanics cannot be skipped)
+ */
+export function applyDamageWithPhaseLocks(
+  monster: MonsterDefinition,
+  runtime: BossPhaseRuntimeState,
+  currentHp: number,
+  rawDamage: number
+): PhaseDamageResult {
+  if (runtime.invulnerableRemainingSec > 0) {
+    return {
+      nextMonsterHp: currentHp,
+      hpDamageDealt: 0,
+      shieldDamageDealt: 0,
+      blockedByInvulnerable: true,
+      phaseCorruptionBurst: 0,
+    };
+  }
+
+  const phase = getActiveBossPhaseDef(monster, runtime);
+  const dmgAfterPhaseRes = Math.max(1, Math.round(rawDamage * (1 - (phase?.dmgReductionBonus ?? 0))));
+  let remaining = dmgAfterPhaseRes;
+  let shieldDamageDealt = 0;
+
+  if (runtime.shieldHp > 0) {
+    shieldDamageDealt = Math.min(runtime.shieldHp, remaining);
+    runtime.shieldHp = Math.max(0, runtime.shieldHp - shieldDamageDealt);
+    remaining -= shieldDamageDealt;
+  }
+
+  if (remaining <= 0) {
+    return {
+      nextMonsterHp: currentHp,
+      hpDamageDealt: 0,
+      shieldDamageDealt,
+      blockedByInvulnerable: false,
+      phaseCorruptionBurst: 0,
+    };
+  }
+
+  // Find the next untriggered phase threshold below current HP
+  const sorted = getSortedPhases(monster);
+  const nextPhase = sorted.find(
+    (p) => !runtime.triggeredPhaseIndices.includes(p.phaseIndex) && p.hpThresholdPct < 1.0
+  );
+
+  let nextHp = Math.max(0, currentHp - remaining);
+  let enteredPhase: BossPhaseDefinition | undefined;
+  let phaseCorruptionBurst = 0;
+
+  if (nextPhase) {
+    const thresholdHp = Math.max(1, Math.floor(monster.hp * nextPhase.hpThresholdPct));
+    if (nextHp <= thresholdHp) {
+      if (nextPhase.lockHpAtThreshold !== false) {
+        nextHp = thresholdHp;
+      }
+      runtime.triggeredPhaseIndices.push(nextPhase.phaseIndex);
+      runtime.currentPhaseIndex = nextPhase.phaseIndex;
+      runtime.currentPhaseName = nextPhase.name;
+      const newShield = nextPhase.shieldHpRatio ? Math.round(monster.hp * nextPhase.shieldHpRatio) : 0;
+      runtime.shieldHp = newShield;
+      runtime.shieldMaxHp = newShield;
+      runtime.invulnerableRemainingSec = nextPhase.invulnerableSec ?? 0;
+      for (const sk of nextPhase.skills ?? []) {
+        runtime.bossSkillCooldowns[sk.id] = sk.cooldownSec * 0.6;
+      }
+      if (nextPhase.onEnterNarrative) {
+        runtime.lastPhaseBanner = nextPhase.onEnterNarrative;
+      }
+      enteredPhase = nextPhase;
+      phaseCorruptionBurst = nextPhase.onEnterCorruptionGain ?? 0;
+    }
+  }
+
+  const hpDamageDealt = Math.max(0, currentHp - nextHp);
+  return {
+    nextMonsterHp: nextHp,
+    hpDamageDealt,
+    shieldDamageDealt,
+    blockedByInvulnerable: false,
+    enteredPhase,
+    phaseNarrative: enteredPhase?.onEnterNarrative,
+    phaseCorruptionBurst,
+  };
+}
+
+export interface BossSkillTickResult {
+  triggeredSkill?: BossSkillDefinition;
+}
+
+/**
+ * Advances invulnerability timer & Boss active skill cooldowns by dt seconds.
+ * Returns at most one ready Boss skill per tick for deterministic resolution.
+ */
+export function tickBossPhaseTimers(
+  monster: MonsterDefinition,
+  runtime: BossPhaseRuntimeState,
+  dt: number
+): BossSkillTickResult {
+  if (runtime.invulnerableRemainingSec > 0) {
+    runtime.invulnerableRemainingSec = Math.max(0, runtime.invulnerableRemainingSec - dt);
+  }
+  const phase = getActiveBossPhaseDef(monster, runtime);
+  const skills = phase?.skills ?? [];
+  let triggeredSkill: BossSkillDefinition | undefined;
+
+  for (const sk of skills) {
+    const prev = runtime.bossSkillCooldowns[sk.id] ?? sk.cooldownSec;
+    const next = Math.max(0, prev - dt);
+    if (!triggeredSkill && next <= 0 && runtime.invulnerableRemainingSec <= 0) {
+      triggeredSkill = sk;
+      runtime.bossSkillCooldowns[sk.id] = sk.cooldownSec;
+      runtime.lastBossSkillText = `${sk.name}：${sk.narrative}`;
+    } else {
+      runtime.bossSkillCooldowns[sk.id] = next;
+    }
+  }
+
+  return { triggeredSkill };
+}
+
+export interface OfflineMultiPhaseResult {
+  won: boolean;
+  retreatedByHp: boolean;
+  retreatedByCorruption: boolean;
+  elapsedSec: number;
+  phasesTriggered: number;
+  healingItemsConsumed: number;
+  retreatMessage?: string;
+}
+
+/**
+ * Deterministic Offline Multi-Phase Boss Simulator (Decision Q2: shared full multi-phase logic!).
+ * Simulates a complete single encounter against a multi-phase Boss using discrete 0.5s steps
+ * (capped at 1800s max encounter time so offline settlement always runs in < 10ms)
+ * while applying identical phase locks, shields, invulnerability windows, Boss skills,
+ * V11 weirdDmgBonus, auto-heal consumption, and v11Corruption 80-threshold safe retreat!
+ */
+export function simulateOfflineMultiPhaseBossEncounter(
+  state: GameState,
+  monster: MonsterDefinition,
+  stats: DerivedStats,
+  maxDurationSec: number,
+  now = Date.now()
+): OfflineMultiPhaseResult {
+  const runtime = initBossPhaseRuntimeState(monster);
+  let monsterHp = monster.hp;
+  let playerHp = Math.max(1, state.currentHp);
+  let playerAtkTimer = 0;
+  let bossAtkTimer = 0;
+  let elapsed = 0;
+  let healingItemsConsumed = 0;
+
+  const stepSec = 0.5;
+  const simCapSec = Math.min(Math.max(1, maxDurationSec), 1800);
+  const playerInterval = Math.max(0.35, 1 / Math.max(0.3, stats.attackSpeed));
+  const v11WeirdMult = monster.isV11WeirdEntity ? 1 + (stats.v11WeirdDmgBonus ?? 0) : 1;
+  const v11CorruptPenalty = monster.isV11WeirdEntity ? (stats.v11CorruptionPenaltyMult ?? 1) : 1;
+  const expectedCritMult = 1 + stats.critRate * (Math.max(1.1, stats.critDmg * (1 - (monster.critDmgReduction ?? 0))) - 1);
+  const expectedComboMult = 1 + stats.comboRate * 0.65;
+  const mapRatePerSec = computeV11CorruptionRatePerSec(state, monster.mapId);
+
+  const tryAutoHeal = (): boolean => {
+    const threshold = state.combatBuild?.strategy?.healThreshold ?? state.settings.autoEatThreshold ?? 0.5;
+    if (playerHp > stats.maxHp * threshold) return false;
+    const healItem = state.inventory.find(
+      (i) => i.quantity > 0 && (ITEMS[i.itemId]?.consumeEffect?.healHp ?? 0) > 0
+    );
+    if (!healItem) return false;
+    const healAmt = ITEMS[healItem.itemId]?.consumeEffect?.healHp ?? 0;
+    if (healAmt <= 0) return false;
+    healItem.quantity -= 1;
+    if (healItem.quantity <= 0) {
+      const idx = state.inventory.indexOf(healItem);
+      if (idx >= 0) state.inventory.splice(idx, 1);
+    }
+    playerHp = Math.min(stats.maxHp, playerHp + healAmt);
+    healingItemsConsumed += 1;
+    return true;
+  };
+
+  while (elapsed < simCapSec && monsterHp > 0 && playerHp > 0) {
+    const dt = Math.min(stepSec, simCapSec - elapsed);
+    elapsed += dt;
+
+    // 1. Ambient V11 corruption exposure during encounter
+    if (mapRatePerSec > 0) {
+      const expRes = settleV11CorruptionExposure(state, dt, monster.mapId, {
+        now,
+        sourceLabel: `离线激战·${monster.name}`,
+      });
+      if (expRes.triggeredCriticalRetreat) {
+        return {
+          won: false,
+          retreatedByHp: false,
+          retreatedByCorruption: true,
+          elapsedSec: elapsed,
+          phasesTriggered: runtime.triggeredPhaseIndices.length,
+          healingItemsConsumed,
+          retreatMessage: expRes.retreatMessage,
+        };
+      }
+    }
+
+    // 2. Tick Boss invulnerability & active skills
+    const effStats = getEffectiveBossStats(monster, runtime);
+    const skillTick = tickBossPhaseTimers(monster, runtime, dt);
+    if (skillTick.triggeredSkill) {
+      const sk = skillTick.triggeredSkill;
+      const effPlayerDef = stats.def * (1 - Math.min(0.75, effStats.ignoreDefRate + (sk.ignoreDefBonus ?? 0)));
+      const rawBossDmg = Math.max(1, (effStats.atk * sk.dmgMultiplier - effPlayerDef * 0.5) * (1 - stats.dmgReduction));
+      playerHp = Math.max(0, playerHp - Math.round(rawBossDmg));
+      if (sk.corruptionGain && sk.corruptionGain > 0) {
+        const burst = applyV11CorruptionBurst(state, sk.corruptionGain, `${monster.name}·${sk.name}`, now);
+        if (burst.triggeredCriticalRetreat) {
+          return {
+            won: false,
+            retreatedByHp: false,
+            retreatedByCorruption: true,
+            elapsedSec: elapsed,
+            phasesTriggered: runtime.triggeredPhaseIndices.length,
+            healingItemsConsumed,
+            retreatMessage: burst.retreatMessage,
+          };
+        }
+      }
+      tryAutoHeal();
+      if (playerHp <= 0) break;
+    }
+
+    // 3. Player attack step (expected deterministic DPS over interval)
+    playerAtkTimer += dt;
+    while (playerAtkTimer >= playerInterval && monsterHp > 0) {
+      playerAtkTimer -= playerInterval;
+      const effBossDef = effStats.def * (1 - stats.armorPen);
+      const baseHit = Math.max(1, stats.atk * v11CorruptPenalty - effBossDef * 0.55);
+      const executeMult = monsterHp <= monster.hp * 0.35 ? 1 + stats.executeDmg : 1;
+      const hitDmg = Math.round(baseHit * expectedCritMult * expectedComboMult * executeMult * v11WeirdMult);
+      const dmgRes = applyDamageWithPhaseLocks(monster, runtime, monsterHp, hitDmg);
+      monsterHp = dmgRes.nextMonsterHp;
+
+      if (dmgRes.phaseCorruptionBurst > 0) {
+        const burst = applyV11CorruptionBurst(
+          state,
+          dmgRes.phaseCorruptionBurst,
+          `${monster.name}·${dmgRes.enteredPhase?.name ?? '阶段转换'}`,
+          now
+        );
+        if (burst.triggeredCriticalRetreat) {
+          return {
+            won: false,
+            retreatedByHp: false,
+            retreatedByCorruption: true,
+            elapsedSec: elapsed,
+            phasesTriggered: runtime.triggeredPhaseIndices.length,
+            healingItemsConsumed,
+            retreatMessage: burst.retreatMessage,
+          };
+        }
+      }
+    }
+
+    if (monsterHp <= 0) break;
+
+    // 4. Boss basic attack step
+    const bossInterval = Math.max(0.45, 1 / Math.max(0.3, effStats.attackSpeed));
+    bossAtkTimer += dt;
+    while (bossAtkTimer >= bossInterval && playerHp > 0) {
+      bossAtkTimer -= bossInterval;
+      const effDodge = Math.max(0, stats.dodgeRate * (1 - (monster.ignoreDodgeRate ?? 0)));
+      const hitProb = Math.max(0.15, Math.min(1, monster.hitRate - effDodge));
+      const effPlayerDef = stats.def * (1 - effStats.ignoreDefRate);
+      const dmgPerHit = Math.max(1, (effStats.atk - effPlayerDef * 0.5) * (1 - stats.dmgReduction) * hitProb);
+      playerHp = Math.max(0, playerHp - Math.round(dmgPerHit));
+      tryAutoHeal();
+    }
+  }
+
+  state.currentHp = Math.max(1, playerHp);
+  if (monsterHp <= 0) {
+    return {
+      won: true,
+      retreatedByHp: false,
+      retreatedByCorruption: false,
+      elapsedSec: elapsed,
+      phasesTriggered: runtime.triggeredPhaseIndices.length,
+      healingItemsConsumed,
+    };
+  }
+
+  return {
+    won: false,
+    retreatedByHp: true,
+    retreatedByCorruption: false,
+    elapsedSec: elapsed,
+    phasesTriggered: runtime.triggeredPhaseIndices.length,
+    healingItemsConsumed,
+  };
+}

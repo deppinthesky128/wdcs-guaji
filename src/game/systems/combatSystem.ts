@@ -1,10 +1,11 @@
+import { V11_SAFE_HUB_MAP_ID } from '../data/aboveHeavensSystemsData';
 import { ITEMS, RARITY_META } from '../data/items';
 import { MAPS, MONSTERS } from '../data/maps';
 import { ELEMENT_LABELS } from '../data/realms';
 import { PETS, TECHNIQUES } from '../data/techniques';
 import { TALENTS } from '../data/talentsData';
 import { formatCompactCn } from '../format';
-import { GameState, MonsterDefinition, MonsterTier } from '../types';
+import { GameState, MapDefinition, MonsterDefinition, MonsterTier } from '../types';
 import { recordCharacterSideQuestKill, syncAllWorldLore } from './characterAppearanceSystem';
 import {
   applyCombatPreset,
@@ -36,6 +37,16 @@ import { addSkillXp, getWeaponSkillId } from './skillSystem';
 import { computeDerivedStats } from './statsSystem';
 import { advanceTalentsComprehensionOnKill, grantTalentFromDrop } from './talentsSystem';
 import { getKunpengActiveBonuses, syncTenFiendsProgress } from './tenFiendsSystem';
+import { recordV11CombatVictory } from './aboveHeavensSystem';
+import {
+  applyDamageWithPhaseLocks,
+  getEffectiveBossStats,
+  initBossPhaseRuntimeState,
+  isMultiPhaseMonster,
+  tickBossPhaseTimers,
+} from './bossPhaseEngine';
+import { grantPlotFlag } from './plotProgressSystem';
+import { applyV11CorruptionBurst } from './v11CorruptionSystem';
 
 function formatRespawnShort(seconds: number): string {
   const s = Math.max(0, Math.ceil(seconds));
@@ -88,11 +99,68 @@ export function checkBossAvailability(
   return { available: true };
 }
 
+export interface CombatDefeatRetreatTarget {
+  mapId: string;
+  mapName: string;
+  isV11SafeHub: boolean;
+}
+
+/**
+ * Unified safe retreat destination on HP-exhaustion combat defeat (shared by online & offline).
+ * - V11 maps (Mod enabled & registered V11 safe hub): returns `v11_above_sanctuary_anchor`.
+ * - V1-V10 & vanilla maps: strictly preserves legacy retreat destination (`novice_village`).
+ * - Fallback guard: never returns an unregistered mapId if the V11 hub is unavailable.
+ */
+export function resolveCombatDefeatRetreatTarget(
+  state: GameState,
+  sourceMapId?: string,
+  mapRegistry: Record<string, MapDefinition> = MAPS
+): CombatDefeatRetreatTarget {
+  const effectiveMapId =
+    sourceMapId ??
+    (state.activity.type === 'combat' ? state.activity.mapId : state.currentMapId);
+  const sourceMap = effectiveMapId ? mapRegistry[effectiveMapId] : undefined;
+  const isSourceV11 = sourceMap?.regionGroup === 'above_heavens';
+  const v11Hub = mapRegistry[V11_SAFE_HUB_MAP_ID];
+
+  if (
+    isModEnabled(state, 'perfect_zhetian') &&
+    isSourceV11 &&
+    v11Hub &&
+    v11Hub.v11SafeHub &&
+    v11Hub.regionGroup === 'above_heavens'
+  ) {
+    return {
+      mapId: v11Hub.id,
+      mapName: v11Hub.name,
+      isV11SafeHub: true,
+    };
+  }
+
+  const fallbackMap = mapRegistry.novice_village;
+  if (fallbackMap) {
+    return {
+      mapId: fallbackMap.id,
+      mapName: fallbackMap.name,
+      isV11SafeHub: false,
+    };
+  }
+
+  const firstSafe =
+    Object.values(mapRegistry).find((m) => m.type === 'safe') ?? Object.values(mapRegistry)[0];
+  return {
+    mapId: firstSafe ? firstSafe.id : 'novice_village',
+    mapName: firstSafe ? firstSafe.name : '青溪新手村',
+    isV11SafeHub: false,
+  };
+}
+
 export function stopActivityIfLeavingCombatMap(state: GameState, nextMapId: string): boolean {
   if (state.activity.type === 'combat' && state.activity.mapId !== nextMapId) {
     state.activity = { type: 'idle' };
     state.combat.activeMonsterId = null;
     state.combat.respawnTimer = 0;
+    state.combat.bossPhaseState = undefined;
     return true;
   }
   return false;
@@ -132,6 +200,9 @@ export function startCombatActivity(
   state.combat.playerAttackTimer = 0;
   state.combat.monsterAttackTimer = 0;
   state.combat.respawnTimer = 0;
+  state.combat.bossPhaseState = isMultiPhaseMonster(monster)
+    ? initBossPhaseRuntimeState(monster)
+    : undefined;
 
   // Auto-switch preset on boss if configured
   const cb = ensureCombatBuildState(state);
@@ -184,7 +255,7 @@ function tryAutoHeal(state: GameState, maxHp: number, maxQi: number): boolean {
   removeItemFromInventory(state, def.id, 1);
   if (eff.healHp) state.currentHp = Math.min(maxHp, state.currentHp + eff.healHp);
   if (eff.healQi) state.currentQi = Math.min(maxQi, state.currentQi + eff.healQi);
-  appendLog(state, 'combat', `自动服用【${def.name}】，气血恢复 +${eff.healHp ?? 0}。`, 'jade');
+  appendLog(state, 'combat', `自动服用【${def.name}】，气血恢复 +${formatCompactCn(eff.healHp ?? 0)}。`, 'jade');
   return true;
 }
 
@@ -246,6 +317,7 @@ export function tickCombat(
       if (!nextMob) {
         state.activity = { type: 'idle' };
         state.combat.activeMonsterId = null;
+        state.combat.bossPhaseState = undefined;
         appendLog(state, 'combat', '当前区域目标已进入重生冷却，已自动暂停挂机。', 'gold');
         return result;
       }
@@ -255,6 +327,9 @@ export function tickCombat(
       state.combat.playerAttackTimer = 0;
       state.combat.monsterAttackTimer = 0;
       state.combat.lastDamageText = '';
+      state.combat.bossPhaseState = isMultiPhaseMonster(nextMob)
+        ? initBossPhaseRuntimeState(nextMob)
+        : undefined;
       if (nextMob.tier === 'treasure') {
         appendLog(state, 'combat', `奇遇！遭遇珍宝怪物【${nextMob.name}】！`, 'rare');
       }
@@ -268,6 +343,71 @@ export function tickCombat(
   if (!monster) {
     state.combat.respawnTimer = 0.5;
     return result;
+  }
+
+  // Ensure multi-phase Boss runtime state & tick phase timers/skills
+  const isMultiPhase = isMultiPhaseMonster(monster);
+  if (isMultiPhase) {
+    if (!state.combat.bossPhaseState || state.combat.bossPhaseState.monsterId !== monster.id) {
+      state.combat.bossPhaseState = initBossPhaseRuntimeState(monster);
+    }
+  } else if (state.combat.bossPhaseState) {
+    state.combat.bossPhaseState = undefined;
+  }
+
+  const effBossStats = isMultiPhase
+    ? getEffectiveBossStats(monster, state.combat.bossPhaseState)
+    : {
+        atk: monster.atk,
+        def: monster.def,
+        attackSpeed: monster.attackSpeed,
+        dmgReductionBonus: 0,
+        ignoreDefRate: monster.ignoreDefRate ?? 0,
+      };
+
+  if (isMultiPhase && state.combat.bossPhaseState) {
+    const skillTick = tickBossPhaseTimers(monster, state.combat.bossPhaseState, dt);
+    if (skillTick.triggeredSkill) {
+      const sk = skillTick.triggeredSkill;
+      result.monsterHit = true;
+      state.combat.lastMonsterHitAt = Date.now();
+      const ignoreDef = Math.max(0, Math.min(0.95, effBossStats.ignoreDefRate + (sk.ignoreDefBonus ?? 0)));
+      const effectivePlayerDef = Math.max(0, stats.def * (1 - ignoreDef));
+      const rawSkDmg = Math.max(1, effBossStats.atk * sk.dmgMultiplier - effectivePlayerDef * 0.65);
+      const skDmg = Math.max(1, Math.round(rawSkDmg * (1 - stats.dmgReduction)));
+      state.currentHp = Math.max(0, state.currentHp - skDmg);
+      appendLog(
+        state,
+        'combat',
+        `【首领绝学·${sk.name}】${sk.narrative} 你承受 ${formatCompactCn(skDmg)} 点伤害！`,
+        'cinnabar'
+      );
+      if (sk.corruptionGain && sk.corruptionGain > 0) {
+        const burst = applyV11CorruptionBurst(state, sk.corruptionGain, `${monster.name}·${sk.name}`);
+        if (burst.triggeredCriticalRetreat) {
+          return result;
+        }
+      }
+      tryAutoHeal(state, stats.maxHp, stats.maxQi);
+      if (state.currentHp <= 0) {
+        const retreatTarget = resolveCombatDefeatRetreatTarget(state, state.activity.mapId);
+        state.currentHp = Math.max(1, Math.round(stats.maxHp * 0.35));
+        state.activity = { type: 'idle' };
+        state.combat.activeMonsterId = null;
+        state.combat.bossPhaseState = undefined;
+        if (retreatTarget.isV11SafeHub && !state.unlockedMaps.includes(retreatTarget.mapId)) {
+          state.unlockedMaps.push(retreatTarget.mapId);
+        }
+        state.currentMapId = retreatTarget.mapId;
+        appendLog(
+          state,
+          'combat',
+          `你不敌 ${monster.name}【${sk.name}】重伤败退，已安全撤回【${retreatTarget.mapName}】休整！`,
+          'cinnabar'
+        );
+        return result;
+      }
+    }
   }
 
   // Auto-consume buff pills if configured
@@ -335,17 +475,22 @@ export function tickCombat(
       const effectiveDefFactor = Math.max(0.15, 1 - stats.armorPen);
       const elementPenFactor = styleId === 'five_elements' ? Math.max(0.1, 1 - stats.elementPen) : 1;
 
-      const physicalPart = Math.max(1, stats.atk * (skillUsed?.dmgMult ?? 1.0) - monster.def * 0.65 * effectiveDefFactor);
+      const v11WeirdMult = monster.isV11WeirdEntity ? 1 + (stats.v11WeirdDmgBonus ?? 0) : 1;
+      const v11CorruptMult = monster.isV11WeirdEntity ? (stats.v11CorruptionPenaltyMult ?? 1) : 1;
+      const physicalPart = Math.max(
+        1,
+        stats.atk * v11CorruptMult * (skillUsed?.dmgMult ?? 1.0) - effBossStats.def * 0.65 * effectiveDefFactor
+      );
       const elementalPart = Math.max(
         0,
         elementFlat * (styleId === 'five_elements' ? 1.15 : 0.65) * (skillUsed?.dmgMult ?? 1.0) -
-          monster.def * 0.15 * elementPenFactor
+          effBossStats.def * 0.15 * elementPenFactor
       );
-      let baseMitigated = physicalPart + elementalPart;
+      let baseMitigated = (physicalPart + elementalPart) * v11WeirdMult;
 
       // Sword style: swordQiDmg bonus
       if (stats.swordQiDmg > 0 && (styleId === 'sword' || weaponDef?.weaponType === 'sword')) {
-        baseMitigated += stats.swordQiDmg * (skillUsed ? 1.45 : 1.0);
+        baseMitigated += stats.swordQiDmg * (skillUsed ? 1.45 : 1.0) * v11WeirdMult;
       }
 
       // Blade style: execute bonus when enemy HP <= 35%
@@ -398,32 +543,87 @@ export function tickCombat(
         finalDmg += comboBonus;
       }
 
-      state.combat.monsterHp = Math.max(0, state.combat.monsterHp - finalDmg);
       const tags: string[] = [];
       if (isCrit) tags.push('暴击');
       if (comboTriggered) tags.push('连击');
       if (executeTriggered) tags.push('斩杀');
-      state.combat.lastDamageText =
-        tags.length > 0
-          ? `${tags.join('·')} -${formatCompactCn(finalDmg)}`
-          : `-${formatCompactCn(finalDmg)}`;
+
+      if (isMultiPhase && state.combat.bossPhaseState) {
+        const pRes = applyDamageWithPhaseLocks(
+          monster,
+          state.combat.bossPhaseState,
+          state.combat.monsterHp,
+          finalDmg
+        );
+        state.combat.monsterHp = pRes.nextMonsterHp;
+        if (pRes.blockedByInvulnerable) {
+          state.combat.lastDamageText = '法则无敌';
+          appendLog(
+            state,
+            'combat',
+            `${monster.name} 处于阶段法则无敌状态，本次攻击未能穿透！`,
+            'gold'
+          );
+        } else {
+          const totalDealt = pRes.hpDamageDealt + pRes.shieldDamageDealt;
+          const shieldTag = pRes.shieldDamageDealt > 0 ? `（破盾 ${formatCompactCn(pRes.shieldDamageDealt)}）` : '';
+          state.combat.lastDamageText =
+            tags.length > 0
+              ? `${tags.join('·')} -${formatCompactCn(totalDealt)}`
+              : `-${formatCompactCn(totalDealt)}`;
+          const elTag =
+            elCalc.relation === 'overcome' && attackElement
+              ? `（${ELEMENT_LABELS[attackElement].name}克制${resonanceTag}）`
+              : '';
+          const moveLabel = skillUsed ? `施展【${skillUsed.name}】` : '挥招攻击';
+          appendLog(
+            state,
+            'combat',
+            `你${moveLabel}命中 ${monster.name}${elTag}，造成 ${formatCompactCn(totalDealt)} 点${tags.length > 0 ? tags.join('/') : ''}伤害${shieldTag}。`,
+            isCrit || executeTriggered ? 'cinnabar' : comboTriggered ? 'gold' : undefined
+          );
+          if (pRes.enteredPhase) {
+            appendLog(
+              state,
+              'combat',
+              pRes.phaseNarrative ?? `【首领换阶】${monster.name} 进入 ${pRes.enteredPhase.name}！`,
+              'cinnabar'
+            );
+            if (pRes.phaseCorruptionBurst > 0) {
+              const burst = applyV11CorruptionBurst(
+                state,
+                pRes.phaseCorruptionBurst,
+                `${monster.name}·${pRes.enteredPhase.name}`
+              );
+              if (burst.triggeredCriticalRetreat) {
+                return result;
+              }
+            }
+          }
+        }
+      } else {
+        state.combat.monsterHp = Math.max(0, state.combat.monsterHp - finalDmg);
+        state.combat.lastDamageText =
+          tags.length > 0
+            ? `${tags.join('·')} -${formatCompactCn(finalDmg)}`
+            : `-${formatCompactCn(finalDmg)}`;
+        const elTag =
+          elCalc.relation === 'overcome' && attackElement
+            ? `（${ELEMENT_LABELS[attackElement].name}克制${resonanceTag}）`
+            : '';
+        const moveLabel = skillUsed ? `施展【${skillUsed.name}】` : '挥招攻击';
+        appendLog(
+          state,
+          'combat',
+          `你${moveLabel}命中 ${monster.name}${elTag}，造成 ${formatCompactCn(finalDmg)} 点${tags.length > 0 ? tags.join('/') : ''}伤害。`,
+          isCrit || executeTriggered ? 'cinnabar' : comboTriggered ? 'gold' : undefined
+        );
+      }
 
       if (skillUsed?.healRatio) {
         const healAmt = Math.round(stats.maxHp * skillUsed.healRatio);
         state.currentHp = Math.min(stats.maxHp, state.currentHp + healAmt);
       }
-
-      const elTag =
-        elCalc.relation === 'overcome' && attackElement
-          ? `（${ELEMENT_LABELS[attackElement].name}克制${resonanceTag}）`
-          : '';
-      const moveLabel = skillUsed ? `施展【${skillUsed.name}】` : '挥招攻击';
-      appendLog(
-        state,
-        'combat',
-        `你${moveLabel}命中 ${monster.name}${elTag}，造成 ${formatCompactCn(finalDmg)} 点${tags.length > 0 ? tags.join('/') : ''}伤害。`,
-        isCrit || executeTriggered ? 'cinnabar' : comboTriggered ? 'gold' : undefined
-      );
 
       // Combat weapon & footwork skill XP
       const weaponSkill = getWeaponSkillId(weaponDef?.weaponType);
@@ -450,7 +650,7 @@ export function tickCombat(
 
   // Monster Attack Tick
   state.combat.monsterAttackTimer += dt;
-  const monsterInterval = Math.max(0.5, 1 / Math.max(0.3, monster.attackSpeed));
+  const monsterInterval = Math.max(0.5, 1 / Math.max(0.3, effBossStats.attackSpeed));
   if (state.combat.monsterAttackTimer >= monsterInterval) {
     state.combat.monsterAttackTimer -= monsterInterval;
     result.monsterHit = true;
@@ -469,8 +669,17 @@ export function tickCombat(
       const kpBonus = getKunpengActiveBonuses(state);
       if (kpBonus.hasDodgeCounter || stats.activeStyleId === 'agility') {
         const counterMult = kpBonus.hasDodgeCounter ? 0.85 : 0.45;
-        const counterHit = Math.max(1, Math.round(Math.max(1, stats.atk - monster.def * 0.45) * counterMult));
-        state.combat.monsterHp = Math.max(0, state.combat.monsterHp - counterHit);
+        const counterHit = Math.max(1, Math.round(Math.max(1, stats.atk - effBossStats.def * 0.45) * counterMult));
+        if (isMultiPhase && state.combat.bossPhaseState) {
+          const cRes = applyDamageWithPhaseLocks(monster, state.combat.bossPhaseState, state.combat.monsterHp, counterHit);
+          state.combat.monsterHp = cRes.nextMonsterHp;
+          if (cRes.phaseCorruptionBurst > 0) {
+            const burst = applyV11CorruptionBurst(state, cRes.phaseCorruptionBurst, `${monster.name}·换阶`);
+            if (burst.triggeredCriticalRetreat) return result;
+          }
+        } else {
+          state.combat.monsterHp = Math.max(0, state.combat.monsterHp - counterHit);
+        }
         const label = kpBonus.hasDodgeCounter ? '鲲鹏极速反掠' : '身法掠影反击';
         appendLog(
           state,
@@ -488,9 +697,9 @@ export function tickCombat(
       }
     } else {
       const resRatio = monster.element ? Math.min(0.45, stats.elementRes[monster.element] ?? 0) : 0;
-      const ignoreDef = Math.max(0, Math.min(0.95, monster.ignoreDefRate ?? 0));
+      const ignoreDef = Math.max(0, Math.min(0.95, effBossStats.ignoreDefRate));
       const effectivePlayerDef = Math.max(0, stats.def * (1 - ignoreDef));
-      const rawMonsterDmg = Math.max(1, monster.atk - effectivePlayerDef * 0.72);
+      const rawMonsterDmg = Math.max(1, effBossStats.atk - effectivePlayerDef * 0.72);
       const totalMitigation = Math.min(
         0.78,
         resRatio + stats.dmgReduction + stats.waterAdaptBonus * 0.4
@@ -504,7 +713,7 @@ export function tickCombat(
       );
       state.skills.defense = nextDef;
 
-      appendLog(state, 'combat', `${monster.name} 反击命中，你受到 ${dmg} 点伤害。`);
+      appendLog(state, 'combat', `${monster.name} 反击命中，你受到 ${formatCompactCn(dmg)} 点伤害。`);
 
       // Body style & counterDmg retaliation on taking hit
       if (state.currentHp > 0 && stats.counterDmg > 0) {
@@ -512,7 +721,16 @@ export function tickCombat(
           1,
           Math.round((stats.def * 0.9 + stats.atk * 0.35) * stats.counterDmg)
         );
-        state.combat.monsterHp = Math.max(0, state.combat.monsterHp - retal);
+        if (isMultiPhase && state.combat.bossPhaseState) {
+          const rRes = applyDamageWithPhaseLocks(monster, state.combat.bossPhaseState, state.combat.monsterHp, retal);
+          state.combat.monsterHp = rRes.nextMonsterHp;
+          if (rRes.phaseCorruptionBurst > 0) {
+            const burst = applyV11CorruptionBurst(state, rRes.phaseCorruptionBurst, `${monster.name}·换阶`);
+            if (burst.triggeredCriticalRetreat) return result;
+          }
+        } else {
+          state.combat.monsterHp = Math.max(0, state.combat.monsterHp - retal);
+        }
         appendLog(
           state,
           'combat',
@@ -529,16 +747,21 @@ export function tickCombat(
       // Try Auto-Heal
       tryAutoHeal(state, stats.maxHp, stats.maxQi);
 
-      // Defeat -> Safe Retreat to Novice Village (no infinite death loop)
+      // Defeat -> Safe Retreat (V11 -> White-Jade Safe Hub, V1-V10 -> Novice Village)
       if (state.currentHp <= 0) {
+        const retreatTarget = resolveCombatDefeatRetreatTarget(state, state.activity.mapId);
         state.currentHp = Math.max(1, Math.round(stats.maxHp * 0.35));
         state.activity = { type: 'idle' };
         state.combat.activeMonsterId = null;
-        state.currentMapId = 'novice_village';
+        state.combat.bossPhaseState = undefined;
+        if (retreatTarget.isV11SafeHub && !state.unlockedMaps.includes(retreatTarget.mapId)) {
+          state.unlockedMaps.push(retreatTarget.mapId);
+        }
+        state.currentMapId = retreatTarget.mapId;
         appendLog(
           state,
           'combat',
-          `你不敌 ${monster.name} 重伤败退，已自动撤回【青溪新手村】休整！请强化装备或补充回血丹药后再战。`,
+          `你不敌 ${monster.name} 重伤败退，已自动撤回【${retreatTarget.mapName}】休整！请强化装备或补充回血丹药后再战。`,
           'cinnabar'
         );
       }
@@ -673,6 +896,15 @@ function handleMonsterDefeated(
     monster.tier === 'boss' || monster.tier === 'treasure' ? 'gold' : undefined
   );
 
+  state.combat.bossPhaseState = undefined;
+  if (monster.onDefeatPlotFlags && monster.onDefeatPlotFlags.length > 0) {
+    for (const fl of monster.onDefeatPlotFlags) {
+      grantPlotFlag(state, fl);
+    }
+  }
+  if (monster.isV11WeirdEntity) {
+    recordV11CombatVictory(state, monster.id, 1);
+  }
   notifyQuestEvent(state, { type: 'kill', monsterId: monster.id, mapId: monster.mapId });
   recordCharacterSideQuestKill(state, monster.id, monster.mapId);
   if (isModEnabled(state, 'perfect_zhetian')) {

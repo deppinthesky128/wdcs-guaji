@@ -19,6 +19,15 @@ import {
   getVisibleMonsters,
   isTechniqueActive,
 } from '../game/systems/modSystem';
+import {
+  V11_CORRUPTION_CRITICAL_THRESHOLD,
+  V11_CORRUPTION_RESIST_CAP,
+} from '../game/data/aboveHeavensSystemsData';
+import {
+  getV11CorruptionResistance,
+  getV11CorruptionTierInfo,
+  isV11Map,
+} from '../game/systems/v11CorruptionSystem';
 import { getDropPityKey, getDropPityThreshold } from '../game/systems/pityAndSupplySystem';
 import {
   AutoCombatStrategy,
@@ -249,6 +258,60 @@ export const CombatView: React.FC<CombatViewProps> = ({
                   </span>
                 </div>
 
+                {state.combat.bossPhaseState && (
+                  <div
+                    data-testid="boss-phase-hud"
+                    className="p-2.5 bg-[#141822] border border-[#C9A96E]/30 rounded-xs space-y-1.5 text-xs"
+                  >
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <span className="font-semibold text-[#E2C896]">
+                        阶段 {state.combat.bossPhaseState.currentPhaseIndex} /{' '}
+                        {activeMob.phases?.length ?? 1} ·{' '}
+                        {state.combat.bossPhaseState.currentPhaseName}
+                      </span>
+                      {state.combat.bossPhaseState.invulnerableRemainingSec > 0 && (
+                        <span className="font-num text-[11px] text-[#E07A68] font-semibold">
+                          法则无敌 {state.combat.bossPhaseState.invulnerableRemainingSec.toFixed(1)}s
+                        </span>
+                      )}
+                    </div>
+                    {state.combat.bossPhaseState.shieldMaxHp > 0 &&
+                      state.combat.bossPhaseState.shieldHp > 0 && (
+                        <div>
+                          <div className="flex justify-between text-[11px] text-[#9AC6E8] mb-0.5">
+                            <span>源质护盾</span>
+                            <span className="font-num">
+                              {formatCompactCn(Math.round(state.combat.bossPhaseState.shieldHp))} /{' '}
+                              {formatCompactCn(Math.round(state.combat.bossPhaseState.shieldMaxHp))}
+                            </span>
+                          </div>
+                          <div className="h-1.5 bg-[#0F1218] rounded-xs overflow-hidden">
+                            <div
+                              className="h-full bg-[#5B8FD6] transition-transform duration-150 origin-left"
+                              style={{
+                                transform: `scaleX(${Math.max(
+                                  0,
+                                  Math.min(
+                                    1,
+                                    state.combat.bossPhaseState.shieldHp /
+                                      Math.max(1, state.combat.bossPhaseState.shieldMaxHp)
+                                  )
+                                )})`,
+                              }}
+                            />
+                          </div>
+                        </div>
+                      )}
+                    {(state.combat.bossPhaseState.lastPhaseBanner ||
+                      state.combat.bossPhaseState.lastBossSkillText) && (
+                      <div className="text-[11px] text-[#D6CEBE] truncate">
+                        {state.combat.bossPhaseState.lastBossSkillText ??
+                          state.combat.bossPhaseState.lastPhaseBanner}
+                      </div>
+                    )}
+                  </div>
+                )}
+
                 <div>
                   <div className="flex justify-between text-xs mb-1">
                     <span className="text-[#E07A68]">
@@ -309,6 +372,47 @@ export const CombatView: React.FC<CombatViewProps> = ({
             )}
           </div>
         </div>
+
+        {/* Volume 11 Live Corruption Telemetry Strip (only on V11 maps) */}
+        {isV11Map(state.currentMapId) && state.aboveHeavens?.enteredAt && (() => {
+          const v11Corr = state.aboveHeavens.v11Corruption;
+          const v11Tier = getV11CorruptionTierInfo(v11Corr);
+          const v11Resist = getV11CorruptionResistance(state);
+          return (
+            <div
+              data-testid="combat-v11-corruption-strip"
+              className="p-3 bg-[#191E28] border border-[#C9A96E]/25 rounded-xs space-y-1.5 text-xs"
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span className="font-semibold text-[#E2C896]">上苍侵蚀实时监测</span>
+                  <span className={`font-num font-bold ${v11Tier.colorClass}`}>
+                    {v11Corr.toFixed(1)} / 100 · {v11Tier.label}
+                  </span>
+                  <span className="font-num text-[11px] text-[#8E8677]">
+                    抗蚀 {(v11Resist * 100).toFixed(1)}% / {(V11_CORRUPTION_RESIST_CAP * 100).toFixed(0)}%
+                  </span>
+                </div>
+                <span className="font-num text-[11px] text-[#E07A68]">
+                  临界撤离线 {V11_CORRUPTION_CRITICAL_THRESHOLD}
+                </span>
+              </div>
+              <div className="relative h-1.5 bg-[#0F1218] rounded-xs overflow-hidden">
+                <div
+                  className="h-full transition-all"
+                  style={{
+                    width: `${Math.min(100, Math.max(0, v11Corr))}%`,
+                    backgroundColor: v11Corr >= 60 ? '#E07A68' : v11Corr >= 40 ? '#E0A96D' : '#67B996',
+                  }}
+                />
+                <div
+                  className="absolute top-0 bottom-0 w-0.5 bg-[#F5EFE3]/80"
+                  style={{ left: `${V11_CORRUPTION_CRITICAL_THRESHOLD}%` }}
+                />
+              </div>
+            </div>
+          );
+        })()}
 
         {/* Active Skills Cooldown Strip & Combat Automation Controls */}
         <div className="pt-3 border-t border-[#E8E2D5]/8 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs">

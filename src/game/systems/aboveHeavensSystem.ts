@@ -1,0 +1,649 @@
+import {
+  V11_CORRUPTION_CRITICAL_THRESHOLD,
+  V11_FINAL_BOSS_ID,
+  V11_HIDDEN_BOSS_ID,
+  V11_HIDDEN_GAP_MAP_ID,
+  V11_REGION_PURIFICATIONS,
+  V11_SAFE_HUB_MAP_ID,
+  V11_SEAL_STAGES,
+  V11_SHOP_ITEMS,
+  V11_SOURCE_NODES,
+  V11_SOURCE_REFINEMENT_PATHS,
+} from '../data/aboveHeavensSystemsData';
+import { VOLUME11_MAIN_MAP_CHAIN, VOLUME11_MAPS } from '../data/aboveHeavensWorldData';
+import { ITEMS } from '../data/items';
+import { MONSTERS } from '../data/maps';
+import {
+  AboveHeavensLogEntry,
+  AboveHeavensState,
+  GameState,
+  V11SourceRefinementId,
+} from '../types';
+import { addItemToInventory, getItemCount, removeItemFromInventory } from './inventorySystem';
+import { cloneAboveHeavensState, createDefaultAboveHeavensState } from './modSaveMigration';
+import { isModEnabled } from './modSystem';
+import { grantPlotFlag } from './plotProgressSystem';
+import { acceptQuest, appendLog, syncQuestProgress, syncUnlockedMaps } from './questSystem';
+import {
+  getV11CorruptionResistance,
+  getV11CorruptionTierInfo,
+  isV11HazardMap,
+} from './v11CorruptionSystem';
+
+export { cloneAboveHeavensState, createDefaultAboveHeavensState };
+
+export function ensureAboveHeavensState(state: GameState): AboveHeavensState {
+  if (!state.aboveHeavens) {
+    state.aboveHeavens = createDefaultAboveHeavensState();
+  }
+  return state.aboveHeavens;
+}
+
+function pushV11Log(
+  state: GameState,
+  category: AboveHeavensLogEntry['category'],
+  message: string,
+  now = Date.now(),
+  highlight: 'gold' | 'jade' | 'rare' | 'cinnabar' = 'jade'
+): void {
+  const ah = ensureAboveHeavensState(state);
+  ah.lastActionNote = message;
+  ah.logs.unshift({
+    id: `v11_${now}_${Math.random().toString(36).slice(2, 6)}`,
+    timestamp: now,
+    category,
+    message,
+  });
+  if (ah.logs.length > 60) ah.logs.length = 60;
+  appendLog(state, 'system', message, highlight);
+}
+
+export interface AboveHeavensEntryEligibility {
+  eligible: boolean;
+  modEnabled: boolean;
+  realmOk: boolean;
+  coordsFlagOk: boolean;
+  reason?: string;
+}
+
+/**
+ * Volume 11 Entry Gate:
+ * - Requires Mod enabled (perfect_zhetian)
+ * - Requires Immortal King realm (realmIndex >= 27)
+ * - Requires V10 coordinate handoff flag (flag_v11_above_heavens_coords)
+ * - Strictly NEVER mutates V9/V10 aboveHeavensSealed === true historical flags!
+ */
+export function checkAboveHeavensEntryEligibility(state: GameState): AboveHeavensEntryEligibility {
+  const modEnabled = isModEnabled(state, 'perfect_zhetian');
+  const realmOk = state.realmIndex >= 27 && state.stage === 'immortal';
+  const coordsFlagOk = (state.lore?.plotFlags ?? []).includes('flag_v11_above_heavens_coords');
+
+  if (!modEnabled) {
+    return { eligible: false, modEnabled, realmOk, coordsFlagOk, reason: '请先在扩展管理中启用《完美遮天》Mod。' };
+  }
+  if (!realmOk) {
+    return { eligible: false, modEnabled, realmOk, coordsFlagOk, reason: '踏入上苍之上外沿通道需达到【仙王境】（第 28 境 / 索引 27）。' };
+  }
+  if (!coordsFlagOk) {
+    return {
+      eligible: false,
+      modEnabled,
+      realmOk,
+      coordsFlagOk,
+      reason: '需先在第十卷【终极古地】封存上苍通道坐标（flag_v11_above_heavens_coords）。',
+    };
+  }
+  return { eligible: true, modEnabled, realmOk, coordsFlagOk };
+}
+
+export function enterAboveHeavens(
+  state: GameState,
+  now = Date.now()
+): { ok: boolean; message: string } {
+  const check = checkAboveHeavensEntryEligibility(state);
+  if (!check.eligible) {
+    return { ok: false, message: check.reason ?? '尚未满足第十一卷开启条件。' };
+  }
+
+  const ah = ensureAboveHeavensState(state);
+  if (!ah.enteredAt) {
+    ah.enteredAt = now;
+    ah.currentChapter = 1;
+    ah.lastCorruptionSettledAt = now;
+    ah.v11SourceEssence += 60;
+    addItemToInventory(state, 'pill_v11_clear_source_dew', 2);
+  }
+
+  grantPlotFlag(state, 'flag_v11_entered_above_heavens');
+  for (const mapId of [V11_SAFE_HUB_MAP_ID, 'v11_outer_mist_border']) {
+    if (!state.unlockedMaps.includes(mapId)) {
+      state.unlockedMaps.push(mapId);
+    }
+    if (state.exploration && !state.exploration.discoveredMaps.includes(mapId)) {
+      state.exploration.discoveredMaps.push(mapId);
+    }
+  }
+
+  if (!state.quests.q_v11_main_1_above_heavens_entry) {
+    acceptQuest(state, 'q_v11_main_1_above_heavens_entry', { bypassPrereqs: true });
+  }
+
+  syncUnlockedMaps(state);
+  syncQuestProgress(state);
+
+  const msg =
+    '【第十一卷·上苍之上开启】循终极古地封存坐标，你稳步踏上【上苍·白玉锚界台】并点亮镇源古灯，获赠清源净心露 ×2 与 60 上苍源质！';
+  pushV11Log(state, 'portal', msg, now, 'gold');
+  return { ok: true, message: msg };
+}
+
+export function refineV11Source(
+  state: GameState,
+  pathId: V11SourceRefinementId,
+  now = Date.now()
+): { ok: boolean; level: number; message: string } {
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens?.enteredAt) {
+    return { ok: false, level: 0, message: '请先开启第十一卷【上苍之上】通道。' };
+  }
+  const ah = state.aboveHeavens;
+  const def = V11_SOURCE_REFINEMENT_PATHS.find((p) => p.id === pathId);
+  if (!def) {
+    return { ok: false, level: 0, message: '未知的源质淬炼路线。' };
+  }
+
+  const currentLv = ah.v11SourceRefinement[pathId] ?? 0;
+  if (currentLv >= def.maxLevel) {
+    return { ok: false, level: currentLv, message: `【${def.name}】已淬炼至圆满（Lv.${def.maxLevel}）。` };
+  }
+
+  const nextLv = currentLv + 1;
+  const essenceCost = def.costEssencePerLevel * nextLv;
+  const itemCost = def.costPerLevel;
+
+  if (ah.v11SourceEssence < essenceCost) {
+    return {
+      ok: false,
+      level: currentLv,
+      message: `上苍源质不足（需 ${essenceCost}，当前 ${ah.v11SourceEssence}）。`,
+    };
+  }
+  const have = getItemCount(state, def.costItemId);
+  if (have < itemCost) {
+    return {
+      ok: false,
+      level: currentLv,
+      message: `缺少【${ITEMS[def.costItemId]?.name ?? def.costItemId}】（${have}/${itemCost}）。`,
+    };
+  }
+
+  ah.v11SourceEssence -= essenceCost;
+  removeItemFromInventory(state, def.costItemId, itemCost);
+  ah.v11SourceRefinement[pathId] = nextLv;
+
+  const msg = `【源质淬炼】${def.name} 提升至 Lv.${nextLv}/${def.maxLevel}，上苍抗蚀与破诡真意显著精进！`;
+  pushV11Log(state, 'refinement', msg, now, 'jade');
+  return { ok: true, level: nextLv, message: msg };
+}
+
+export function purifyV11Region(
+  state: GameState,
+  mapId: string,
+  now = Date.now()
+): { ok: boolean; progress: number; unlockedMapId?: string; message: string } {
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens?.enteredAt) {
+    return { ok: false, progress: 0, message: '请先开启第十一卷【上苍之上】通道。' };
+  }
+  const ah = state.aboveHeavens;
+  const def = V11_REGION_PURIFICATIONS.find((r) => r.mapId === mapId);
+  if (!def) {
+    return { ok: false, progress: 0, message: '该区域不属于九域净化序列。' };
+  }
+  if (!state.unlockedMaps.includes(mapId)) {
+    return { ok: false, progress: 0, message: `【${def.regionName}】尚未解锁，请先净化前置区域。` };
+  }
+
+  const current = ah.v11RegionPurification[mapId] ?? 0;
+  if (current >= 100) {
+    return { ok: false, progress: 100, message: `【${def.regionName}】已完成 100% 区域净化。` };
+  }
+
+  const have = getItemCount(state, def.costItemId);
+  if (have < def.costPerStep) {
+    return {
+      ok: false,
+      progress: current,
+      message: `缺少【${ITEMS[def.costItemId]?.name ?? def.costItemId}】（${have}/${def.costPerStep}）。`,
+    };
+  }
+
+  removeItemFromInventory(state, def.costItemId, def.costPerStep);
+  const nextProgress = Math.min(100, current + def.stepGain);
+  ah.v11RegionPurification[mapId] = nextProgress;
+  ah.v11SourceEssence += def.rewardEssencePerStep;
+
+  let unlockedMapId: string | undefined;
+  if (nextProgress >= 100) {
+    grantPlotFlag(state, def.grantsPlotFlagAt100);
+    if (def.unlocksNextMapId && !state.unlockedMaps.includes(def.unlocksNextMapId)) {
+      state.unlockedMaps.push(def.unlocksNextMapId);
+      if (state.exploration && !state.exploration.discoveredMaps.includes(def.unlocksNextMapId)) {
+        state.exploration.discoveredMaps.push(def.unlocksNextMapId);
+      }
+      unlockedMapId = def.unlocksNextMapId;
+    }
+    syncUnlockedMaps(state);
+    syncQuestProgress(state);
+  }
+
+  const nextName = unlockedMapId ? VOLUME11_MAPS[unlockedMapId]?.name ?? unlockedMapId : '';
+  const msg =
+    nextProgress >= 100
+      ? `【区域净化圆满】${def.regionName} 净化至 100%（环境系数 M 下降 45%，+${def.rewardEssencePerStep} 源质）` +
+        (unlockedMapId ? `，已打通下一域【${nextName}】！` : '！')
+      : `【区域净化】${def.regionName} 进度提升至 ${nextProgress}%（+${def.rewardEssencePerStep} 上苍源质）。`;
+  pushV11Log(state, 'purification', msg, now, nextProgress >= 100 ? 'gold' : 'jade');
+  return { ok: true, progress: nextProgress, unlockedMapId, message: msg };
+}
+
+export function discoverV11SourceNode(
+  state: GameState,
+  nodeId: string,
+  now = Date.now()
+): { ok: boolean; unlockedHiddenGap?: boolean; message: string } {
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens?.enteredAt) {
+    return { ok: false, message: '请先开启第十一卷【上苍之上】通道。' };
+  }
+  const ah = state.aboveHeavens;
+  const def = V11_SOURCE_NODES.find((n) => n.id === nodeId);
+  if (!def) {
+    return { ok: false, message: '未知的源质节点。' };
+  }
+  if (ah.v11DiscoveredSourceNodes.includes(nodeId)) {
+    return { ok: false, message: `源质节点【${def.title}】已勘察完毕。` };
+  }
+  if (!state.unlockedMaps.includes(def.mapId)) {
+    return { ok: false, message: `请先解锁【${VOLUME11_MAPS[def.mapId]?.name ?? def.mapId}】。` };
+  }
+  const purPct = ah.v11RegionPurification[def.mapId] ?? 0;
+  if (purPct < def.requiredPurificationMin) {
+    return {
+      ok: false,
+      message: `需先将【${VOLUME11_MAPS[def.mapId]?.name ?? def.mapId}】净化至 ${def.requiredPurificationMin}%（当前 ${purPct}%）。`,
+    };
+  }
+
+  ah.v11DiscoveredSourceNodes.push(nodeId);
+  ah.v11SourceEssence += def.rewardEssence;
+  addItemToInventory(state, def.rewardItemId, def.rewardItemCount);
+  grantPlotFlag(state, def.grantsPlotFlag);
+
+  let unlockedHiddenGap = false;
+  const flags = state.lore?.plotFlags ?? [];
+  if (
+    flags.includes('flag_v11_gap_clue_1') &&
+    flags.includes('flag_v11_gap_clue_2') &&
+    flags.includes('flag_v11_gap_clue_3')
+  ) {
+    if (!state.unlockedMaps.includes(V11_HIDDEN_GAP_MAP_ID)) {
+      state.unlockedMaps.push(V11_HIDDEN_GAP_MAP_ID);
+      if (state.exploration && !state.exploration.discoveredMaps.includes(V11_HIDDEN_GAP_MAP_ID)) {
+        state.exploration.discoveredMaps.push(V11_HIDDEN_GAP_MAP_ID);
+      }
+      unlockedHiddenGap = true;
+    }
+  }
+
+  syncUnlockedMaps(state);
+  syncQuestProgress(state);
+
+  const msg =
+    `【源质节点勘察】发现【${def.title}】！获 +${def.rewardEssence} 上苍源质与【${ITEMS[def.rewardItemId]?.name ?? def.rewardItemId}】×${def.rewardItemCount}。` +
+    (unlockedHiddenGap ? ' 三枚时空偏移坐标合鸣，隐藏极限挑战区【无始无终之隙】已显现！' : '');
+  pushV11Log(state, 'node', msg, now, unlockedHiddenGap ? 'rare' : 'gold');
+  return { ok: true, unlockedHiddenGap, message: msg };
+}
+
+export function advanceV11SealStage(
+  state: GameState,
+  stage: number,
+  now = Date.now()
+): { ok: boolean; message: string } {
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens?.enteredAt) {
+    return { ok: false, message: '请先开启第十一卷【上苍之上】通道。' };
+  }
+  const ah = state.aboveHeavens;
+  const def = V11_SEAL_STAGES.find((s) => s.stage === stage);
+  if (!def) {
+    return { ok: false, message: '未知的局部封印阶段。' };
+  }
+  if (ah.v11CompletedSealStages.includes(stage)) {
+    return { ok: false, message: `【${def.title}】已完成。` };
+  }
+  const expectedNext = ah.v11CompletedSealStages.length + 1;
+  if (stage !== expectedNext) {
+    return { ok: false, message: `封源大阵须循序推进，请先完成第 ${expectedNext} 重局部封印。` };
+  }
+
+  const purifiedCount = V11_REGION_PURIFICATIONS.filter(
+    (r) => (ah.v11RegionPurification[r.mapId] ?? 0) >= 100
+  ).length;
+  if (purifiedCount < def.requiredPurifiedRegionsMin) {
+    return {
+      ok: false,
+      message: `需至少完成 ${def.requiredPurifiedRegionsMin} 处上苍区域 100% 净化（当前 ${purifiedCount}/9）。`,
+    };
+  }
+  if (ah.v11DiscoveredSourceNodes.length < def.requiredNodesMin) {
+    return {
+      ok: false,
+      message: `需至少勘察 ${def.requiredNodesMin} 处上苍源质节点（当前 ${ah.v11DiscoveredSourceNodes.length}/9）。`,
+    };
+  }
+  if (def.requiredDefeatedBossId && !state.defeatedBosses.includes(def.requiredDefeatedBossId)) {
+    const bossName = MONSTERS[def.requiredDefeatedBossId]?.name ?? def.requiredDefeatedBossId;
+    return {
+      ok: false,
+      message: `需先击败多阶段首领【${bossName}】方可推进此重局部封印。`,
+    };
+  }
+  for (const req of def.costItems) {
+    const have = getItemCount(state, req.itemId);
+    if (have < req.count) {
+      return {
+        ok: false,
+        message: `缺少封源材料【${ITEMS[req.itemId]?.name ?? req.itemId}】（${have}/${req.count}）。`,
+      };
+    }
+  }
+
+  for (const req of def.costItems) {
+    removeItemFromInventory(state, req.itemId, req.count);
+  }
+  ah.v11CompletedSealStages.push(stage);
+  ah.v11SourceEssence += def.rewardEssence;
+  ah.currentChapter = Math.max(ah.currentChapter, stage);
+  if (!ah.completedChapters.includes(stage)) {
+    ah.completedChapters.push(stage);
+  }
+  // Explicitly preserve canon boundary invariant
+  ah.canonUltimateTrueBodiesUntouched = true;
+  grantPlotFlag(state, def.grantsPlotFlag);
+  syncUnlockedMaps(state);
+  syncQuestProgress(state);
+
+  const msg = `${def.narrative}（获 +${def.rewardEssence} 上苍源质）`;
+  pushV11Log(state, 'seal', msg, now, 'gold');
+  return { ok: true, message: msg };
+}
+
+export function purchaseV11ShopItem(
+  state: GameState,
+  shopItemId: string,
+  now = Date.now()
+): { ok: boolean; message: string } {
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens?.enteredAt) {
+    return { ok: false, message: '请先开启第十一卷【上苍之上】通道。' };
+  }
+  const ah = state.aboveHeavens;
+  const def = V11_SHOP_ITEMS.find((i) => i.id === shopItemId);
+  if (!def) {
+    return { ok: false, message: '未找到该上苍兑换项。' };
+  }
+  const bought = ah.v11PurchasedShopCounts[shopItemId] ?? 0;
+  if (def.maxPurchases !== undefined && bought >= def.maxPurchases) {
+    return { ok: false, message: `【${def.name}】已达限购次数（${bought}/${def.maxPurchases}）。` };
+  }
+  if (ah.v11SourceEssence < def.costEssence) {
+    return {
+      ok: false,
+      message: `上苍源质不足（需 ${def.costEssence}，当前 ${ah.v11SourceEssence}）。`,
+    };
+  }
+
+  ah.v11SourceEssence -= def.costEssence;
+  ah.v11PurchasedShopCounts[shopItemId] = bought + 1;
+  addItemToInventory(state, def.rewardItemId, def.rewardCount);
+
+  const msg = `【上苍兑换】消耗 ${def.costEssence} 源质兑换【${def.name}】！`;
+  pushV11Log(state, 'portal', msg, now, 'gold');
+  return { ok: true, message: msg };
+}
+
+export function recordV11CombatVictory(
+  state: GameState,
+  monsterId: string,
+  kills = 1,
+  now = Date.now()
+): void {
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens?.enteredAt) return;
+  const monster = MONSTERS[monsterId];
+  if (!monster || !monster.isV11WeirdEntity) return;
+  const ah = state.aboveHeavens;
+  const perKillEssence = monster.tier === 'boss' ? 60 : monster.tier === 'elite' ? 18 : 8;
+  ah.v11SourceEssence += perKillEssence * Math.max(1, Math.floor(kills));
+
+  if (monsterId === V11_HIDDEN_BOSS_ID && !ah.v11ClearedHiddenGap) {
+    ah.v11ClearedHiddenGap = true;
+    pushV11Log(
+      state,
+      'seal',
+      '【隐藏极限达成】你成功击溃 5000T 隐藏首领【无始无终·源隙古影】，留名无始无终之隙！',
+      now,
+      'rare'
+    );
+  }
+}
+
+export interface AboveHeavensPassiveBonuses {
+  atkPct: number;
+  defPct: number;
+  hpPct: number;
+  weirdDmgBonus: number;
+  v11CorruptionResist: number;
+  v11CorruptionPenaltyMult: number;
+}
+
+/**
+ * Evaluates Volume 11 combat & anti-corruption bonuses.
+ * STRICT ISOLATION: 100% zeroed (penaltyMult = 1.0) when Mod OFF or V11 not entered.
+ */
+export function evaluateAboveHeavensBonuses(state: GameState): AboveHeavensPassiveBonuses {
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens?.enteredAt) {
+    return {
+      atkPct: 0,
+      defPct: 0,
+      hpPct: 0,
+      weirdDmgBonus: 0,
+      v11CorruptionResist: 0,
+      v11CorruptionPenaltyMult: 1.0,
+    };
+  }
+
+  const ah = state.aboveHeavens;
+  let atkPct = 0;
+  let defPct = 0;
+  let hpPct = 0;
+  let weirdDmgBonus = 0;
+
+  for (const path of V11_SOURCE_REFINEMENT_PATHS) {
+    const lv = Math.max(0, Math.min(path.maxLevel, ah.v11SourceRefinement[path.id] ?? 0));
+    if (lv <= 0) continue;
+    atkPct += lv * path.atkPctPerLv;
+    defPct += lv * path.defPctPerLv;
+    hpPct += lv * path.hpPctPerLv;
+    weirdDmgBonus += lv * path.weirdDmgPctPerLv;
+  }
+
+  const sealCount = Math.min(5, ah.v11CompletedSealStages.length);
+  atkPct += sealCount * 0.03;
+  defPct += sealCount * 0.03;
+  hpPct += sealCount * 0.04;
+  weirdDmgBonus += sealCount * 0.04;
+
+  for (const eq of Object.values(state.equipment)) {
+    if (!eq) continue;
+    const def = ITEMS[eq.itemId];
+    if (!def?.v11Bonuses) continue;
+    if (def.modId && !isModEnabled(state, def.modId)) continue;
+    if (def.v11Bonuses.weirdDmgPct) weirdDmgBonus += def.v11Bonuses.weirdDmgPct;
+    if (def.v11Bonuses.sourceAffinityPct) {
+      atkPct += def.v11Bonuses.sourceAffinityPct * 0.5;
+      defPct += def.v11Bonuses.sourceAffinityPct * 0.5;
+    }
+  }
+
+  const v11CorruptionResist = getV11CorruptionResistance(state);
+  const v11CorruptionPenaltyMult = isV11HazardMap(state.currentMapId)
+    ? getV11CorruptionTierInfo(ah.v11Corruption).combatMult
+    : 1.0;
+
+  return {
+    atkPct: Number(atkPct.toFixed(4)),
+    defPct: Number(defPct.toFixed(4)),
+    hpPct: Number(hpPct.toFixed(4)),
+    weirdDmgBonus: Number(weirdDmgBonus.toFixed(4)),
+    v11CorruptionResist,
+    v11CorruptionPenaltyMult,
+  };
+}
+
+export interface Volume11ChecklistItem {
+  id: string;
+  label: string;
+  done: boolean;
+  detail: string;
+}
+
+export function getVolume11CompletionChecklist(state: GameState): Volume11ChecklistItem[] {
+  const ah = state.aboveHeavens;
+  const purifiedCount = V11_REGION_PURIFICATIONS.filter(
+    (r) => (ah?.v11RegionPurification[r.mapId] ?? 0) >= 100
+  ).length;
+  const totalRefLv = V11_SOURCE_REFINEMENT_PATHS.reduce(
+    (s, p) => s + (ah?.v11SourceRefinement[p.id] ?? 0),
+    0
+  );
+  const nodesDone = ah?.v11DiscoveredSourceNodes.length ?? 0;
+  const sealsDone = ah?.v11CompletedSealStages.length ?? 0;
+
+  return [
+    {
+      id: 'v11_entry',
+      label: '开启白玉锚界台（第十一卷入口）',
+      done: Boolean(ah?.enteredAt),
+      detail: ah?.enteredAt ? '已开启' : '待达成仙王境 + V10 上苍坐标',
+    },
+    {
+      id: 'v11_purify_9',
+      label: '完成九域区域净化（9/9）',
+      done: purifiedCount >= 9,
+      detail: `${purifiedCount} / 9 域已 100% 净化`,
+    },
+    {
+      id: 'v11_nodes_9',
+      label: '勘察九大上苍源质节点',
+      done: nodesDone >= 9,
+      detail: `${nodesDone} / 9 处已勘察`,
+    },
+    {
+      id: 'v11_refinement',
+      label: '源质淬炼累计达到 Lv.15',
+      done: totalRefLv >= 15,
+      detail: `当前总淬炼 Lv.${totalRefLv} / 50`,
+    },
+    {
+      id: 'v11_final_boss',
+      label: '击退原创终局首领【源头映照之灵】',
+      done: state.defeatedBosses.includes(V11_FINAL_BOSS_ID),
+      detail: state.defeatedBosses.includes(V11_FINAL_BOSS_ID) ? '已镇压' : '4 阶段 · 1000T HP',
+    },
+    {
+      id: 'v11_seal_5',
+      label: '完成五重局部封源终章（5/5）',
+      done: sealsDone >= 5,
+      detail: `${sealsDone} / 5 重已完成`,
+    },
+    {
+      id: 'v11_hidden_gap',
+      label: '【可选隐藏】挑战【无始无终·源隙古影】（5000T）',
+      done: Boolean(ah?.v11ClearedHiddenGap),
+      detail: ah?.v11ClearedHiddenGap ? '已达成极限荣誉' : '独立挑战，不卡主线',
+    },
+  ];
+}
+
+export interface Volume11DiagnosticCheck {
+  id: string;
+  label: string;
+  passed: boolean;
+  detail: string;
+}
+
+export function runVolume11Diagnostics(state: GameState): Volume11DiagnosticCheck[] {
+  const modOn = isModEnabled(state, 'perfect_zhetian');
+  const ah = state.aboveHeavens;
+  const mainMapsRegistered = VOLUME11_MAIN_MAP_CHAIN.every((id) => Boolean(VOLUME11_MAPS[id]));
+  const hiddenMapRegistered = Boolean(VOLUME11_MAPS[V11_HIDDEN_GAP_MAP_ID]);
+  const finalBoss = MONSTERS[V11_FINAL_BOSS_ID];
+  const hiddenBoss = MONSTERS[V11_HIDDEN_BOSS_ID];
+  const mistPuppet = MONSTERS.v11_mob_mist_puppet;
+  const reflectionEcho = MONSTERS.v11_mob_reflection_echo;
+  const v9SealedPreserved = !state.seaOfRealms || state.seaOfRealms.aboveHeavensSealed === true;
+  const v10SealedPreserved =
+    !state.ultimateAncientLand || state.ultimateAncientLand.aboveHeavensSealed === true;
+  const resist = getV11CorruptionResistance(state);
+
+  return [
+    {
+      id: 'v11_diag_maps',
+      label: 'V11 地图链完整性（10 主图 + 1 隐藏图）',
+      passed: mainMapsRegistered && hiddenMapRegistered,
+      detail: `${VOLUME11_MAIN_MAP_CHAIN.length} 主图 + 1 隐藏图已注册`,
+    },
+    {
+      id: 'v11_diag_monster_scale',
+      label: 'V11 数值锚定（未受 2x/5x/10x 膨胀）',
+      passed:
+        mistPuppet?.hp === 5e12 &&
+        reflectionEcho?.hp === 280e12 &&
+        finalBoss?.hp === 1000e12 &&
+        hiddenBoss?.hp === 5000e12,
+      detail: `雾傀=${(mistPuppet?.hp ?? 0) / 1e12}T · 畸灵=${(reflectionEcho?.hp ?? 0) / 1e12}T · 终局=${(finalBoss?.hp ?? 0) / 1e12}T · 隐藏=${(hiddenBoss?.hp ?? 0) / 1e12}T`,
+    },
+    {
+      id: 'v11_diag_phases',
+      label: '多阶段首领阶段定义（4 位多阶段 Boss）',
+      passed:
+        (MONSTERS.v11_boss_ashen_ferryman?.phases?.length ?? 0) === 2 &&
+        (MONSTERS.v11_boss_mirror_warden?.phases?.length ?? 0) === 3 &&
+        (MONSTERS.v11_boss_corridor_herald?.phases?.length ?? 0) === 3 &&
+        (finalBoss?.phases?.length ?? 0) === 4 &&
+        (hiddenBoss?.phases?.length ?? 0) === 4,
+      detail: '摆渡灵(2) / 镜狱使(3) / 守望者(3) / 映照之灵(4) / 源隙古影(4)',
+    },
+    {
+      id: 'v11_diag_seal_invariants',
+      label: 'V9/V10 历史封印不变量（aboveHeavensSealed === true）',
+      passed: v9SealedPreserved && v10SealedPreserved,
+      detail: `V9=${String(v9SealedPreserved)} · V10=${String(v10SealedPreserved)}`,
+    },
+    {
+      id: 'v11_diag_canon_boundary',
+      label: '原著红线守护（局部封印原创首领，不触至高真身）',
+      passed: !ah || ah.canonUltimateTrueBodiesUntouched === true,
+      detail: 'canonUltimateTrueBodiesUntouched === true',
+    },
+    {
+      id: 'v11_diag_corruption_cap',
+      label: '上苍侵蚀抗性封顶（<= 50%）与临界线 80',
+      passed: resist <= 0.5 && V11_CORRUPTION_CRITICAL_THRESHOLD === 80,
+      detail: `当前抗蚀 ${(resist * 100).toFixed(1)}% / 50.0% · 临界线 80`,
+    },
+    {
+      id: 'v11_diag_mod_isolation',
+      label: 'Mod 隔离状态',
+      passed: modOn ? Boolean(ah) : evaluateAboveHeavensBonuses(state).atkPct === 0,
+      detail: modOn ? `Mod 已启用（Schema v${state.modConfig.installedMods.perfect_zhetian?.schemaVersion ?? '?'}）` : 'Mod 关闭，V11 增益全归零',
+    },
+  ];
+}

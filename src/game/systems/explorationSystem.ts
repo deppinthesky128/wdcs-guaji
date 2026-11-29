@@ -16,6 +16,7 @@ import {
   VOLUME8_IMMORTAL_MAP_CHAIN,
   VOLUME9_MAP_CHAIN,
   VOLUME10_ALL_MAP_CHAIN,
+  VOLUME11_ALL_MAP_CHAIN,
 } from '../data/explorationData';
 import { MAPS, MONSTERS, NPCS } from '../data/maps';
 import { KUNPENG_AGILITY_TRIAL_WAVES } from '../data/volume2Data';
@@ -315,6 +316,7 @@ export function getMapExplorationStatus(
     VOLUME8_ALL_MAP_CHAIN,
     VOLUME9_MAP_CHAIN,
     VOLUME10_ALL_MAP_CHAIN,
+    VOLUME11_ALL_MAP_CHAIN,
   ];
   let nextMapId: string | undefined;
   for (let cIdx = 0; cIdx < orderedChains.length; cIdx += 1) {
@@ -1412,6 +1414,17 @@ export function triggerSecretRealmEncounter(
     const msg = '于太古羽台拾获【鲲鹏残羽】×2、【扶摇极速丹】×1、铜钱 +150,000！（30分钟冷却）';
     appendLog(state, 'loot', `【北海鲲鹏巢奇遇】${msg}`, 'gold');
     return { ok: true, title: '黑金羽台馈赠', message: msg, progress: next };
+  }
+
+  // Volume 11 Above Heavens
+  if (VOLUME11_ALL_MAP_CHAIN.includes(mapId)) {
+    const pick = roll < 0.5 ? 'mat_v11_pure_jade_ash' : 'mat_v11_sky_gold_grain';
+    addItemToInventory(state, pick, 2);
+    state.cultivationXp += 1.2e15;
+    const itemName = getDisplayItem(state, pick)?.name ?? pick;
+    const msg = `在上苍外沿残阵间拾获【${itemName}】×2、修为 +1200兆！（30分钟冷却）`;
+    appendLog(state, 'loot', `【上苍外沿奇遇】${msg}`, 'rare');
+    return { ok: true, title: '白玉净火遗蕴', message: msg, progress: next };
   }
 
   // Volume 10 Ultimate Ancient Land

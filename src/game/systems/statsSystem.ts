@@ -14,6 +14,7 @@ import { evaluateBorderWarBonuses } from './borderWarSystem';
 import { evaluateImmortalDomainBonuses } from './immortalDomainSystem';
 import { evaluateSeaOfRealmsBonuses } from './seaVoyageSystem';
 import { evaluateUltimateAncientLandBonuses } from './ultimateAncientLandSystem';
+import { evaluateAboveHeavensBonuses } from './aboveHeavensSystem';
 
 export const MIN_SINGLE_BASE_ATTRIBUTE = 1;
 export const MAX_SINGLE_BASE_ATTRIBUTE = 100_000_000;
@@ -430,6 +431,12 @@ export function computeDerivedStats(state: GameState): DerivedStats {
     cultivationMult *= Math.max(0.5, 1 + ualBonus.cultivationPct);
   }
 
+  // 10i. Volume 11: Above Heavens Source Refinement, Local Seal & V11 Gear Bonuses (100% zeroed when Mod OFF)
+  const v11Bonus = evaluateAboveHeavensBonuses(state);
+  if (v11Bonus.atkPct !== 0) atk = Math.round(atk * Math.max(0.5, 1 + v11Bonus.atkPct));
+  if (v11Bonus.defPct !== 0) def = Math.round(def * Math.max(0.5, 1 + v11Bonus.defPct));
+  if (v11Bonus.hpPct !== 0) maxHp = Math.round(maxHp * Math.max(0.5, 1 + v11Bonus.hpPct));
+
   if (styleElementDmgPct > 0) {
     for (const el of ELEMENTS) {
       elementDmg[el] = Math.round(elementDmg[el] * (1 + styleElementDmgPct));
@@ -552,6 +559,9 @@ export function computeDerivedStats(state: GameState): DerivedStats {
     waterAdaptBonus,
     activeStyleId,
     kunpengStage: kpBonus.stage,
+    v11CorruptionResist: v11Bonus.v11CorruptionResist,
+    v11WeirdDmgBonus: v11Bonus.weirdDmgBonus,
+    v11CorruptionPenaltyMult: v11Bonus.v11CorruptionPenaltyMult,
   };
 }
 

@@ -51,6 +51,11 @@ import {
   cloneUltimateAncientLandState,
   syncUltimateAncientLandProgress,
 } from './ultimateAncientLandSystem';
+import {
+  cloneAboveHeavensState,
+  CURRENT_MOD_SCHEMA_VERSION,
+  migrateModSaveBucket,
+} from './modSaveMigration';
 
 export function createInitialWorldLoreState(): WorldLoreState {
   return {
@@ -103,7 +108,7 @@ export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPa
   const bucket: ModPackSaveBucket = {
     modId,
     modVersion: MOD_PACKS[modId].version,
-    schemaVersion: 8,
+    schemaVersion: CURRENT_MOD_SCHEMA_VERSION,
     savedAt: Date.now(),
     updatedAt: Date.now(),
     lore: JSON.parse(JSON.stringify(state.lore ?? createInitialWorldLoreState())),
@@ -117,6 +122,7 @@ export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPa
     immortalDomain: cloneImmortalDomainState(state.immortalDomain),
     seaOfRealms: cloneSeaOfRealmsState(state.seaOfRealms),
     ultimateAncientLand: cloneUltimateAncientLandState(state.ultimateAncientLand),
+    aboveHeavens: state.aboveHeavens ? cloneAboveHeavensState(state.aboveHeavens) : undefined,
     modQuests,
     pityCounters: modPityCounters,
     modTalents,
@@ -200,8 +206,10 @@ export function toggleModPack(
     state.modConfig.installedMods[modId] = {
       enabled: false,
       version: def.version,
+      schemaVersion: CURRENT_MOD_SCHEMA_VERSION,
       lastToggledAt: Date.now(),
     };
+    delete state.aboveHeavens;
 
     // 3. Sanitize Mod-only active map / quests / pityCounters / combat / gathering / crafting timers
     const curMap = MAPS[state.currentMapId];
@@ -235,6 +243,7 @@ export function toggleModPack(
         state.combat.playerAttackTimer = 0;
         state.combat.monsterAttackTimer = 0;
         state.combat.respawnTimer = 0;
+        state.combat.bossPhaseState = undefined;
         stoppedModActivity = true;
       }
     } else if (state.activity.type === 'gathering') {
@@ -270,11 +279,14 @@ export function toggleModPack(
   state.modConfig.installedMods[modId] = {
     enabled: true,
     version: def.version,
+    schemaVersion: CURRENT_MOD_SCHEMA_VERSION,
     lastToggledAt: Date.now(),
   };
 
-  const bucket = state.modSaves[modId];
+  const rawBucket = state.modSaves[modId];
+  const bucket = rawBucket ? migrateModSaveBucket(rawBucket) : undefined;
   if (bucket) {
+    state.modSaves[modId] = bucket;
     state.lore = JSON.parse(JSON.stringify(bucket.lore));
     state.exploration = JSON.parse(JSON.stringify(bucket.exploration));
     if (bucket.tenFiends) {
@@ -304,6 +316,7 @@ export function toggleModPack(
     if (bucket.ultimateAncientLand) {
       state.ultimateAncientLand = cloneUltimateAncientLandState(bucket.ultimateAncientLand);
     }
+    state.aboveHeavens = cloneAboveHeavensState(bucket.aboveHeavens);
     if (!state.pityCounters) state.pityCounters = {};
     for (const [key, count] of Object.entries(bucket.pityCounters ?? {})) {
       const monsterId = key.split(':')[0];
@@ -330,8 +343,11 @@ export function toggleModPack(
         }
       }
     }
-  } else if (!state.exploration) {
-    state.exploration = createInitialExplorationState();
+  } else {
+    if (!state.exploration) {
+      state.exploration = createInitialExplorationState();
+    }
+    state.aboveHeavens = cloneAboveHeavensState(state.aboveHeavens);
   }
 
   // Auto-accept Prologue quest once if not already accepted/claimed

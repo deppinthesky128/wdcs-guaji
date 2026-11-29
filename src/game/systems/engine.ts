@@ -1,6 +1,8 @@
 import { ITEMS, RARITY_META } from '../data/items';
+import { MONSTERS } from '../data/maps';
 import { CRAFTING_RECIPES, GATHERING_ACTIONS, SKILLS } from '../data/skills';
 import { GameState } from '../types';
+import { isMultiPhaseMonster } from './bossPhaseEngine';
 import { tickCombat } from './combatSystem';
 import { tickExplorationTimers } from './explorationSystem';
 import { addItemToInventory, getItemCount, removeItemFromInventory } from './inventorySystem';
@@ -14,6 +16,7 @@ import {
   getMasteryBonuses,
 } from './skillSystem';
 import { computeDerivedStats } from './statsSystem';
+import { isV11Map, settleV11CorruptionExposure } from './v11CorruptionSystem';
 
 export interface TickEvents {
   playerHit: boolean;
@@ -21,6 +24,24 @@ export interface TickEvents {
   killed: boolean;
   gathered: boolean;
   crafted: boolean;
+}
+
+function isActiveBossCombat(state: GameState): boolean {
+  if (state.combat.bossPhaseState) return true;
+  if (state.activity.type !== 'combat') return false;
+  if (state.activity.targetTier === 'boss') return true;
+  const monId = state.combat.activeMonsterId ?? state.activity.monsterId;
+  const mon = monId ? MONSTERS[monId] : undefined;
+  return Boolean(mon && (mon.tier === 'boss' || isMultiPhaseMonster(mon)));
+}
+
+function clearBossCombatPhaseResidue(state: GameState): void {
+  if (isActiveBossCombat(state)) {
+    state.combat.bossPhaseState = undefined;
+    state.combat.monsterHp = 0;
+    state.combat.monsterMaxHp = 0;
+    state.combat.respawnTimer = 0;
+  }
 }
 
 export function startGatheringActivity(
@@ -38,6 +59,10 @@ export function startGatheringActivity(
       ok: false,
       reason: `需要【${SKILLS[action.skillId].name}】达到 Lv.${action.reqLevel} 方可采集。`,
     };
+  }
+  if (state.activity.type === 'combat' || state.combat.bossPhaseState) {
+    clearBossCombatPhaseResidue(state);
+    state.combat.activeMonsterId = null;
   }
   state.activity = {
     type: 'gathering',
@@ -80,6 +105,10 @@ export function startCraftingActivity(
       };
     }
   }
+  if (state.activity.type === 'combat' || state.combat.bossPhaseState) {
+    clearBossCombatPhaseResidue(state);
+    state.combat.activeMonsterId = null;
+  }
   state.activity = {
     type: 'crafting',
     recipeId: recipe.id,
@@ -91,6 +120,10 @@ export function startCraftingActivity(
 }
 
 export function startCultivatingActivity(state: GameState): void {
+  if (state.activity.type === 'combat' || state.combat.bossPhaseState) {
+    clearBossCombatPhaseResidue(state);
+    state.combat.activeMonsterId = null;
+  }
   state.activity = {
     type: 'cultivating',
     mode: state.stage === 'immortal' ? 'spiritAbsorption' : 'mortalMeditation',
@@ -112,6 +145,10 @@ export function startImmortalBranchTraining(
   if (state.stage !== 'immortal') {
     return { ok: false, reason: '需先破武入道踏入修仙阶段，方可挂机修炼仙道秘法。' };
   }
+  if (state.activity.type === 'combat' || state.combat.bossPhaseState) {
+    clearBossCombatPhaseResidue(state);
+    state.combat.activeMonsterId = null;
+  }
   state.activity = { type: 'cultivating', mode };
   const label = mode === 'qiBreathingTrain' ? '灵气吐纳' : '五行修炼';
   appendLog(
@@ -124,8 +161,15 @@ export function startImmortalBranchTraining(
 }
 
 export function stopActivity(state: GameState): void {
+  const wasBossCombat = isActiveBossCombat(state);
   state.activity = { type: 'idle' };
   state.combat.activeMonsterId = null;
+  if (wasBossCombat) {
+    state.combat.bossPhaseState = undefined;
+    state.combat.monsterHp = 0;
+    state.combat.monsterMaxHp = 0;
+    state.combat.respawnTimer = 0;
+  }
 }
 
 export const GAME_SPEED_OPTIONS = [1, 2, 5, 10] as const;
@@ -189,6 +233,15 @@ export function tickGame(
 
   state.statsTracker.totalPlaySeconds += dt;
   tickExplorationTimers(state, dt);
+
+  // Volume 11: Unified deterministic corruption exposure (T = simulation dt * gameSpeed)
+  if (isModEnabled(state, 'perfect_zhetian') && isV11Map(state.currentMapId)) {
+    const expRes = settleV11CorruptionExposure(state, dt, state.currentMapId);
+    if (expRes.triggeredCriticalRetreat) {
+      return events;
+    }
+  }
+
   const stats = computeDerivedStats(state);
 
   // Out-of-combat passive regeneration

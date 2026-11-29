@@ -19,6 +19,7 @@ import {
   VOLUME9_MAP_CHAIN,
   VOLUME10_ALL_MAP_CHAIN,
 } from '../game/data/explorationData';
+import { VOLUME11_ALL_MAP_CHAIN } from '../game/data/aboveHeavensWorldData';
 import {
   formatCountdownMmSs,
   getMapExplorationStatus,
@@ -156,7 +157,8 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     VOLUME7_MAP_CHAIN.includes(selectedMap.id) ||
     VOLUME8_ALL_MAP_CHAIN.includes(selectedMap.id) ||
     VOLUME9_MAP_CHAIN.includes(selectedMap.id) ||
-    VOLUME10_ALL_MAP_CHAIN.includes(selectedMap.id);
+    VOLUME10_ALL_MAP_CHAIN.includes(selectedMap.id) ||
+    VOLUME11_ALL_MAP_CHAIN.includes(selectedMap.id);
   const v1Summary =
     pzModEnabled && isExplorationChainMap
       ? getMapExplorationStatus(state, selectedMap.id)
@@ -173,7 +175,8 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       m.regionGroup !== 'sea_of_realms' &&
       m.regionGroup !== 'dam_beyond' &&
       m.regionGroup !== 'dark_land' &&
-      m.regionGroup !== 'ultimate_ancient_land'
+      m.regionGroup !== 'ultimate_ancient_land' &&
+      m.regionGroup !== 'above_heavens'
   );
   const eightRegionsMaps = visibleMaps.filter((m) => m.regionGroup === 'eight_regions');
   const upperRealmMaps = visibleMaps.filter(
@@ -191,6 +194,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
   const damBeyondMaps = visibleMaps.filter((m) => m.regionGroup === 'dam_beyond');
   const darkLandMaps = visibleMaps.filter((m) => m.regionGroup === 'dark_land');
   const ultimateAncientLandMaps = visibleMaps.filter((m) => m.regionGroup === 'ultimate_ancient_land');
+  const aboveHeavensMaps = visibleMaps.filter((m) => m.regionGroup === 'above_heavens');
   const adventureMaps = visibleMaps.filter(
     (m) =>
       m.type === 'adventure' &&
@@ -207,7 +211,8 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       m.regionGroup !== 'sea_of_realms' &&
       m.regionGroup !== 'dam_beyond' &&
       m.regionGroup !== 'dark_land' &&
-      m.regionGroup !== 'ultimate_ancient_land'
+      m.regionGroup !== 'ultimate_ancient_land' &&
+      m.regionGroup !== 'above_heavens'
   );
 
   return (
@@ -976,6 +981,65 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
         </div>
       )}
 
+      {/* Volume 11 Above Heavens Grouped Atlas (Mod Only) */}
+      {aboveHeavensMaps.length > 0 && (
+        <div
+          data-testid="worldmap-above-heavens-group"
+          className="p-4 bg-[#151921] border border-[#C9A96E]/45 rounded-xs space-y-2.5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xs font-semibold text-[#E2C896] tracking-wider">
+              第十一卷 · 上苍之上（白玉锚界台安全港 · 九大侵蚀异域 · 隐藏无始无终之隙）
+            </h2>
+            <span className="text-[11px] font-num text-[#A8A090]">
+              已解锁 {aboveHeavensMaps.filter((m) => state.unlockedMaps.includes(m.id)).length} /{' '}
+              {aboveHeavensMaps.length} 区域
+            </span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+            {aboveHeavensMaps.map((m) => {
+              const unlocked = state.unlockedMaps.includes(m.id);
+              const active = selectedMapId === m.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedMapId(m.id);
+                    setActiveNpcId(null);
+                    if (unlocked) onTravelMap(m.id);
+                  }}
+                  className={`px-3 py-2 text-xs rounded-xs border text-left transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-[#C9A96E] text-[#111317] border-[#C9A96E] font-semibold'
+                      : unlocked
+                        ? 'bg-[#191E28] text-[#E8E2D5] border-[#C9A96E]/30 hover:border-[#C9A96E]/70'
+                        : 'bg-[#101319] text-[#6B655B] border-[#E8E2D5]/6'
+                  }`}
+                >
+                  <div className="truncate flex items-center gap-1">
+                    <span className="truncate">{m.name}</span>
+                    {m.type === 'safe' && (
+                      <span className="text-[10px] text-[#67B996] shrink-0">· 安全</span>
+                    )}
+                    {!unlocked && <span className="shrink-0">(未解锁)</span>}
+                  </div>
+                  {m.regionTheme && (
+                    <div
+                      className={`text-[10px] truncate mt-0.5 ${
+                        active ? 'text-[#231D12]' : 'text-[#8E8677]'
+                      }`}
+                    >
+                      {m.regionTheme}
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {/* Selected Map Banner + Details */}
       <section className="relative overflow-hidden border border-[#C9A96E]/20 rounded-xs bg-[#151921]">
         {selectedMap.backdropImage && (
@@ -1378,7 +1442,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-semibold text-[#C9A96E]">商铺货架</span>
                         <span className="font-num text-xs text-[#E2C896]">
-                          当前铜钱：{state.copper.toLocaleString()}
+                          当前铜钱：{formatCompactCn(state.copper)}
                         </span>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
