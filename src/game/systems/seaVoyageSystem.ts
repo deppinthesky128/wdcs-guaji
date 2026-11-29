@@ -38,11 +38,12 @@ import {
   ensureSeaOfRealmsState,
   getDarkErosionTierInfo,
 } from './darkErosionSystem';
+import { stopActivityIfLeavingCombatMap } from './combatSystem';
 import { AuraPressureEncounter } from './historicalClueSystem';
 import { addItemToInventory, getItemCount, removeItemFromInventory } from './inventorySystem';
 import { isModEnabled } from './modSystem';
 import { grantPlotFlag } from './plotProgressSystem';
-import { acceptQuest, appendLog, syncUnlockedMaps } from './questSystem';
+import { acceptQuest, appendLog, syncQuestProgress, syncUnlockedMaps } from './questSystem';
 import { computeDerivedStats } from './statsSystem';
 import {
   evaluateOldSystemRevitalization,
@@ -161,6 +162,9 @@ function unlockV9MapSafely(state: GameState, mapId: string): void {
   if (!state.unlockedMaps.includes(mapId)) {
     state.unlockedMaps.push(mapId);
   }
+  if (state.exploration && !state.exploration.discoveredMaps.includes(mapId)) {
+    state.exploration.discoveredMaps.push(mapId);
+  }
 }
 
 function grantTitleIfNew(state: GameState, title: string): void {
@@ -224,8 +228,9 @@ export function enterSeaOfRealms(
   unlockV9MapSafely(state, 'v9_sea_initial_channel');
   grantPlotFlag(state, 'flag_v9_ch1_harbor_ready');
   if (!sea.completedChapters.includes(1)) sea.completedChapters.push(1);
-  acceptQuest(state, 'q_v9_main_1_first_voyage');
+  acceptQuest(state, 'q_v9_main_1_first_voyage', { bypassPrereqs: true });
   syncUnlockedMaps(state);
+  syncQuestProgress(state);
 
   const msg = '【第九卷 · 界海万界沉浮开启】你循长生古路尽头星标抵达【远航渡口筹备港】，造舟坞、航路星图与旧系统补给体系全面就绪！';
   sea.lastActionNote = msg;
@@ -386,9 +391,10 @@ export function advanceSeaChapter(
     unlockV9MapSafely(state, node.mapId);
   }
 
-  if (nextCh === 4) acceptQuest(state, 'q_v9_main_2_guiding_palace');
-  if (nextCh === 6) acceptQuest(state, 'q_v9_main_3_dam_overlook');
+  if (nextCh === 4) acceptQuest(state, 'q_v9_main_2_guiding_palace', { bypassPrereqs: true });
+  if (nextCh === 6) acceptQuest(state, 'q_v9_main_3_dam_overlook', { bypassPrereqs: true });
   syncUnlockedMaps(state);
+  syncQuestProgress(state);
 
   const msg = `【第九卷第 ${nextCh} 章 · ${chDef.title}】${chDef.narrativeText}`;
   sea.lastActionNote = msg;
@@ -471,19 +477,20 @@ export function prepareAndEmbarkVoyage(
     };
   }
 
-  // Apply voyage prep items & old-system revitalization
+  // Apply voyage prep items & old-system revitalization (verify stability BEFORE consuming items!)
   const oldSynergy = evaluateOldSystemRevitalization(state);
   let stabilityDiscount = caps.stabilityDiscountPct;
   let erosionDiscount = oldSynergy.erosionResistBonusPct;
   const prepNotes: string[] = [];
 
-  if (prep.useVoyageRation && getItemCount(state, 'food_v9_voyage_ration') >= 1) {
-    removeItemFromInventory(state, 'food_v9_voyage_ration', 1);
+  const canUseRation = Boolean(prep.useVoyageRation && getItemCount(state, 'food_v9_voyage_ration') >= 1);
+  const canUsePurifyPill = Boolean(prep.usePurifyPill && getItemCount(state, 'pill_v9_dark_purify_pill') >= 1);
+
+  if (canUseRation) {
     stabilityDiscount += 0.25;
     prepNotes.push('携【界海定心灵鱼羹】稳度损耗 -25%');
   }
-  if (prep.usePurifyPill && getItemCount(state, 'pill_v9_dark_purify_pill') >= 1) {
-    removeItemFromInventory(state, 'pill_v9_dark_purify_pill', 1);
+  if (canUsePurifyPill) {
     erosionDiscount += 0.35;
     prepNotes.push('服【清明祛暗净心丹】侵蚀增幅 -35%');
   }
@@ -509,10 +516,19 @@ export function prepareAndEmbarkVoyage(
     };
   }
 
+  // Only consume prep consumables once embarkation is guaranteed to succeed
+  if (canUseRation) {
+    removeItemFromInventory(state, 'food_v9_voyage_ration', 1);
+  }
+  if (canUsePurifyPill) {
+    removeItemFromInventory(state, 'pill_v9_dark_purify_pill', 1);
+  }
+
   // Execute voyage
   sea.boat.stability = Math.max(0, sea.boat.stability - effectiveStabilityCost);
   sea.currentRouteNodeId = targetRouteId;
   unlockV9MapSafely(state, target.mapId);
+  stopActivityIfLeavingCombatMap(state, target.mapId);
   state.currentMapId = target.mapId;
 
   const rt = sea.routes[targetRouteId];
@@ -592,6 +608,7 @@ export function prepareAndEmbarkVoyage(
   appendSeaVoyageLog(sea, 'voyage', msg, now);
   appendLog(state, 'realm', msg, 'gold');
   syncUnlockedMaps(state);
+  syncQuestProgress(state);
 
   return {
     ok: true,
@@ -623,6 +640,7 @@ export function fastTravelStabilizedRoute(
 
   sea.currentRouteNodeId = targetRouteId;
   unlockV9MapSafely(state, target.mapId);
+  stopActivityIfLeavingCombatMap(state, target.mapId);
   state.currentMapId = target.mapId;
   const msg = `【稳定锚点跃迁】已无损快速抵达【${target.name}】（${target.coordId}，无需重复解谜或消耗渡舟稳度）。`;
   sea.lastActionNote = msg;
@@ -712,6 +730,8 @@ export function repairGuidingPalace(
   sea.lastActionNote = msg;
   appendSeaVoyageLog(sea, 'palace', msg, now);
   appendLog(state, 'realm', msg, 'rare');
+  syncUnlockedMaps(state);
+  syncQuestProgress(state);
   return {
     ok: true,
     palaceId,
@@ -759,6 +779,7 @@ export function runSeaTrial(
   if (!won) {
     // Safe defeat retreat: back to Harbor, HP >= 65%, ZERO unique item loss!
     sea.currentRouteNodeId = 'route_v9_harbor';
+    stopActivityIfLeavingCombatMap(state, 'v9_sea_harbor_prep');
     state.currentMapId = 'v9_sea_harbor_prep';
     state.currentHp = Math.max(state.currentHp, Math.floor(stats.maxHp * 0.65));
     sea.totalSafeRetreats += 1;
@@ -779,6 +800,7 @@ export function runSeaTrial(
     grantPlotFlag(state, trial.rewards.plotFlag);
   }
   const erosionRes = applyDarkErosion(state, trial.erosionRisk, trial.name, now, stats.maxHp);
+  syncQuestProgress(state);
 
   const msg = `【界海试炼捷报 · ${trial.name}】以「${activeStyle}」流派清剿成功！获远航印记 +${trial.rewards.voyageMarks}，黑暗侵蚀 +${erosionRes.appliedGain}。`;
   sea.lastActionNote = msg;
@@ -933,13 +955,38 @@ export function runDamStormOuterEvent(
   const erosionRes = applyDarkErosion(state, stageDef.erosionGain, `堤坝前沿·${stageDef.title}`, now, stats.maxHp);
 
   if (stageDef.stage === 3) {
+    // Backfill intermediate chapters 2..5 so plot flags, routes, maps, and chapter quests stay consistent
+    for (const ch of SEA_CHAPTERS) {
+      if (ch.chapter >= 2 && ch.chapter <= 5) {
+        if (!sea.completedChapters.includes(ch.chapter)) sea.completedChapters.push(ch.chapter);
+        grantPlotFlag(state, ch.grantsPlotFlag);
+        for (const rId of ch.unlocksRouteIds) {
+          const node = SEA_ROUTE_NODES.find((n) => n.id === rId);
+          if (!node) continue;
+          const rt = sea.routes[rId];
+          if (rt && rt.status === 'unknown') {
+            rt.status = node.defaultHighRisk ? 'high_risk' : 'discovered';
+            rt.discoveredAt = now;
+          }
+          unlockV9MapSafely(state, node.mapId);
+        }
+      }
+    }
+    if (!state.quests['q_v9_main_2_guiding_palace']) {
+      acceptQuest(state, 'q_v9_main_2_guiding_palace', { bypassPrereqs: true });
+    }
+    if (!state.quests['q_v9_main_3_dam_overlook']) {
+      acceptQuest(state, 'q_v9_main_3_dam_overlook', { bypassPrereqs: true });
+    }
     sea.damFarSideCoordsFound = true;
     grantPlotFlag(state, 'flag_v10_dam_far_side_coords');
     grantPlotFlag(state, 'flag_v9_ch6_dam_overlooked');
     if (!sea.completedChapters.includes(6)) sea.completedChapters.push(6);
     sea.currentChapter = 6;
     grantTitleIfNew(state, '堤坝远眺见证者');
+    syncUnlockedMaps(state);
   }
+  syncQuestProgress(state);
 
   const msg =
     `【堤坝前沿风暴观测 ${stageDef.stage}/3 · ${stageDef.title}】${stageDef.summary}` +
@@ -1037,6 +1084,7 @@ export function purchaseSeaShopItem(
   sea.lastActionNote = msg;
   appendSeaVoyageLog(sea, 'voyage', msg, now);
   appendLog(state, 'system', msg, 'jade');
+  syncQuestProgress(state);
   return { ok: true, message: msg };
 }
 

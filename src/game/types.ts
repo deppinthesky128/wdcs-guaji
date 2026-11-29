@@ -1373,7 +1373,7 @@ export interface VirtualGodRealmState {
   specialAchievements: string[];
   kunpengSynergyDrills: Partial<Record<CombatStyleId, VirtualGodKunpengDrillRecord>>;
   /** Diminishing return counter for repeated clears of Lower Realm Eight Regions */
-  regionalClearCounts: Record<string, { count: number; lastClearedAt: number }>;
+  regionalClearCounts: Record<string, { count: number; lastClearedAt: number; windowStartAt?: number }>;
   lastTrialSummary?: {
     trialId: string;
     trialName: string;
@@ -3242,6 +3242,7 @@ export interface UltimateAncientLandState {
   recoveredWeaponFragments: number;
   /** Dark Land zone survey counts (anti-infinite-erosion-farm bounded) */
   darkLandZoneSurveys: Record<string, number>;
+  lastDarkSurveyResetAt?: number;
   stabilizedDarkZones: string[];
   /** Repaired Deep Guiding Palaces (outer/middle/deep/terminus) */
   repairedDeepPalaces: string[];

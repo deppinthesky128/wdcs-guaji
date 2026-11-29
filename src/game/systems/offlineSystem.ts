@@ -1,18 +1,26 @@
 import { ITEMS } from '../data/items';
 import { MAPS, MONSTERS } from '../data/maps';
 import { CRAFTING_RECIPES, GATHERING_ACTIONS, SKILLS } from '../data/skills';
+import { TALENTS } from '../data/talentsData';
 import { GameState, OfflineReport, SkillId } from '../types';
-import { recordCharacterSideQuestKill } from './characterAppearanceSystem';
+import { recordCharacterSideQuestKill, syncAllWorldLore } from './characterAppearanceSystem';
+import { checkBossAvailability } from './combatSystem';
 import { tickExplorationTimers } from './explorationSystem';
 import { addItemToInventory, getItemCount, removeItemFromInventory } from './inventorySystem';
 import { isModEnabled } from './modSystem';
-import { getEffectiveDropChance } from './pityAndSupplySystem';
+import {
+  getDropPityKey,
+  getDropPityThreshold,
+  getEffectiveDropChance,
+} from './pityAndSupplySystem';
 import {
   appendLog,
+  autoOfferMainQuests,
   checkAndGrantAchievements,
   checkAndGrantPets,
   grantPlayerXp,
   notifyQuestEvent,
+  syncQuestProgress,
   syncUnlockedMaps,
 } from './questSystem';
 import {
@@ -24,6 +32,9 @@ import {
   getWeaponSkillId,
 } from './skillSystem';
 import { computeDerivedStats } from './statsSystem';
+import { advanceTalentsComprehensionOnKill, grantTalentFromDrop } from './talentsSystem';
+import { syncTenFiendsProgress } from './tenFiendsSystem';
+import { refreshVirtualGodFatigue } from './virtualGodRealmSystem';
 
 export const MAX_OFFLINE_SECONDS = 24 * 60 * 60; // 24 hours cap
 
@@ -123,6 +134,11 @@ export function calculateAndApplyOfflineProgress(
           if (rareCount > 0) {
             addItemToInventory(state, action.rareDrop.itemId, rareCount);
             recordItem(action.rareDrop.itemId, rareCount);
+            notifyQuestEvent(state, {
+              type: 'gather',
+              itemId: action.rareDrop.itemId,
+              count: rareCount,
+            });
           }
         }
 
@@ -206,12 +222,18 @@ export function calculateAndApplyOfflineProgress(
       }
     }
   } else if (state.activity.type === 'combat') {
-    const monster = MONSTERS[state.activity.monsterId];
-    const mapDef = MAPS[state.activity.mapId];
+    const combatActivity = state.activity;
+    const monster = MONSTERS[combatActivity.monsterId];
+    const mapDef = MAPS[combatActivity.mapId];
+    const mapUnlocked = Boolean(mapDef && state.unlockedMaps.includes(combatActivity.mapId));
+    const bossCheck = monster ? checkBossAvailability(state, monster) : { available: false };
+
     if (
       monster &&
+      mapUnlocked &&
       (!monster.modId || isModEnabled(state, monster.modId)) &&
-      (!mapDef?.modId || isModEnabled(state, mapDef.modId))
+      (!mapDef?.modId || isModEnabled(state, mapDef.modId)) &&
+      bossCheck.available
     ) {
       activitySummary = `自动挂机讨伐：${monster.name}`;
       const effectiveMonsterDef = Math.max(0, monster.def * (1 - stats.armorPen));
@@ -257,14 +279,21 @@ export function calculateAndApplyOfflineProgress(
       const passiveRegenPerKill = stats.maxHp * 0.04;
       const netDmgPerKill = Math.max(0, dmgPerKill - passiveRegenPerKill);
 
-      const maxKillsByTime = Math.floor(durationSec / timeToKill);
+      const isSingleClearTarget =
+        combatActivity.autoContinue === false ||
+        Boolean(monster.respawnSec && monster.respawnSec >= 60);
+      const maxKillsByTime = isSingleClearTarget
+        ? durationSec >= fightDuration
+          ? 1
+          : 0
+        : Math.floor(durationSec / timeToKill);
       let maxKillsBySurvival = maxKillsByTime;
       const survPool = state.currentHp + totalPotionHeal;
 
       if (netDmgPerKill > 0) {
         maxKillsBySurvival = Math.floor(survPool / netDmgPerKill);
-        const dmgInElapsed = monsterDps * Math.min(durationSec, timeToKill);
-        if (maxKillsBySurvival < maxKillsByTime || dmgInElapsed >= survPool) {
+        const dmgInElapsed = monsterDps * Math.min(durationSec, isSingleClearTarget ? fightDuration : timeToKill);
+        if (maxKillsBySurvival < maxKillsByTime || (maxKillsByTime === 0 && dmgInElapsed >= survPool)) {
           retreatedSafely = true;
         }
       }
@@ -292,6 +321,16 @@ export function calculateAndApplyOfflineProgress(
         state.statsTracker.totalKills += kills;
         state.codex.monsters[monster.id] = (state.codex.monsters[monster.id] ?? 0) + kills;
 
+        if (monster.tier === 'boss' && !state.defeatedBosses.includes(monster.id)) {
+          state.defeatedBosses.push(monster.id);
+          appendLog(state, 'realm', `离线首胜首领【${monster.name}】！破境试炼记录已铭刻。`, 'gold');
+        }
+
+        if (monster.respawnSec && monster.respawnSec > 0) {
+          if (!state.bossRespawns) state.bossRespawns = {};
+          state.bossRespawns[monster.id] = Date.now() + monster.respawnSec * 1000;
+        }
+
         if (monster.bossCategory) {
           if (!state.bossCategoryKills) {
             state.bossCategoryKills = {
@@ -312,14 +351,31 @@ export function calculateAndApplyOfflineProgress(
           state.spiritRoot.spiritStones += spiritStonesGained;
         }
 
-        // Statistical drops (with Stage 7 drop rate reduction)
+        // Statistical drops with Stage 7 drop rate scaling + persistent pity guarantee (unless noPity)
+        if (!state.pityCounters) state.pityCounters = {};
         for (const d of monster.drops) {
           const def = ITEMS[d.itemId];
           if (!def) continue;
           const effChance = getEffectiveDropChance(d, def);
           const expectedProcs = Math.floor(kills * effChance);
           const fractional = kills * effChance - expectedProcs;
-          const totalProcs = expectedProcs + (rng() < fractional ? 1 : 0);
+          const statProcs = expectedProcs + (rng() < fractional ? 1 : 0);
+
+          let totalProcs = statProcs;
+          if (!d.noPity) {
+            const pityKey = getDropPityKey(monster.id, d.itemId);
+            const threshold = getDropPityThreshold(monster, d);
+            const priorFails = state.pityCounters[pityKey] ?? 0;
+            const pityProcs = Math.floor((priorFails + kills) / threshold);
+            totalProcs = Math.max(statProcs, pityProcs);
+            if (totalProcs > 0) {
+              state.pityCounters[pityKey] =
+                statProcs > pityProcs ? 0 : (priorFails + kills) % threshold;
+            } else {
+              state.pityCounters[pityKey] = priorFails + kills;
+            }
+          }
+
           if (totalProcs <= 0) continue;
 
           const avgQty = (d.minQty + d.maxQty) / 2;
@@ -340,6 +396,38 @@ export function calculateAndApplyOfflineProgress(
           }
         }
 
+        // Offline rare boss talent drops (parity with online 50x rarity scaling)
+        if (monster.talentDrops && monster.talentDrops.length > 0) {
+          for (const td of monster.talentDrops) {
+            const tDef = TALENTS[td.talentId];
+            if (!tDef) continue;
+            if (tDef.modId && !isModEnabled(state, tDef.modId)) continue;
+            const perKillChance = Math.min(1, td.chance / 50);
+            const aggregateChance = 1 - Math.pow(1 - perKillChance, kills);
+            if (rng() < aggregateChance) {
+              const granted = grantTalentFromDrop(state, td.talentId);
+              if (granted.granted) {
+                appendLog(
+                  state,
+                  'realm',
+                  `离线机缘！击败【${monster.name}】领悟绝世神通：${granted.message ?? td.talentId}`,
+                  'rare'
+                );
+              }
+            }
+          }
+        }
+
+        // Offline passive talent comprehension advancement
+        const talentUps = advanceTalentsComprehensionOnKill(
+          state,
+          monster.tier === 'boss' || monster.tier === 'elite',
+          kills
+        );
+        for (const msg of talentUps) {
+          appendLog(state, 'realm', msg, 'rare');
+        }
+
         // Combat skill XP
         const weaponDef = state.equipment.weapon ? ITEMS[state.equipment.weapon.itemId] : undefined;
         const wpnSkill = getWeaponSkillId(weaponDef?.weaponType);
@@ -350,24 +438,45 @@ export function calculateAndApplyOfflineProgress(
         state.skills.internalQi = addSkillXp(state.skills.internalQi, Math.floor(combatSkillXp * 0.3)).next;
 
         recordCharacterSideQuestKill(state, monster.id, monster.mapId, kills);
-        for (let k = 0; k < Math.min(kills, 25); k++) {
-          notifyQuestEvent(state, { type: 'kill', monsterId: monster.id, mapId: monster.mapId });
-        }
+        notifyQuestEvent(state, {
+          type: 'kill',
+          monsterId: monster.id,
+          mapId: monster.mapId,
+          count: kills,
+        });
       }
 
       if (retreatedSafely) {
         state.activity = { type: 'idle' };
+        state.combat.activeMonsterId = null;
         state.currentMapId = 'novice_village';
         state.currentHp = Math.max(1, Math.round(stats.maxHp * 0.4));
       } else {
         state.currentHp = stats.maxHp;
+        if (kills > 0 && isSingleClearTarget) {
+          state.activity = { type: 'idle' };
+          state.combat.activeMonsterId = null;
+        }
       }
+    } else {
+      state.activity = { type: 'idle' };
+      state.combat.activeMonsterId = null;
+      activitySummary = monster
+        ? `目标【${monster.name}】处于锁定或冷却状态，已自动转为静坐调息`
+        : '原战斗目标已失效，已自动转为静坐调息';
     }
   }
 
   state.statsTracker.totalPlaySeconds += durationSec;
   tickExplorationTimers(state, durationSec);
   syncUnlockedMaps(state);
+  syncQuestProgress(state);
+  autoOfferMainQuests(state);
+  if (isModEnabled(state, 'perfect_zhetian')) {
+    syncAllWorldLore(state);
+    syncTenFiendsProgress(state);
+    refreshVirtualGodFatigue(state);
+  }
   checkAndGrantPets(state);
   checkAndGrantAchievements(state);
 

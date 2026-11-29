@@ -71,7 +71,7 @@ type V10Tab =
 export interface UltimateAncientLandViewProps {
   state: GameState;
   onEnterPrelude: () => void;
-  onExecuteDamStep: (prep: { useRation: boolean; useAnchorPlate: boolean }) => void;
+  onExecuteDamStep: (prep: { useBoostItem: boolean }) => void;
   onTravelDamSide: (target: 'harbor' | 'dam_beyond') => void;
   onAdvanceChapter: () => void;
   onInvestigateCorpse: (siteId: string) => void;
@@ -152,8 +152,7 @@ export const UltimateAncientLandView: React.FC<UltimateAncientLandViewProps> = (
   onOpenExplorationMap,
 }) => {
   const [activeTab, setActiveTab] = useState<V10Tab>('damBeyond');
-  const [useRation, setUseRation] = useState(true);
-  const [useAnchorPlate, setUseAnchorPlate] = useState(true);
+  const [useBoostItem, setUseBoostItem] = useState(true);
   const [useDarkArray, setUseDarkArray] = useState(true);
 
   const ual = ensureUltimateAncientLandState(state);
@@ -359,36 +358,42 @@ export const UltimateAncientLandView: React.FC<UltimateAncientLandViewProps> = (
                 })}
               </div>
 
-              {nextDamStep && (
-                <div className="space-y-2 rounded-lg border border-stone-800 bg-stone-900/70 p-3">
-                  <div className="flex flex-wrap gap-3 text-xs text-stone-300">
-                    <label className="flex items-center gap-1.5 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={useRation}
-                        onChange={(e) => setUseRation(e.target.checked)}
-                      />
-                      <span>使用堤坝镇魂灵鱼汤 / 界海鱼羹（降蚀）</span>
-                    </label>
-                    <label className="flex items-center gap-1.5 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={useAnchorPlate}
-                        onChange={(e) => setUseAnchorPlate(e.target.checked)}
-                      />
-                      <span>启用彼岸定锚阵盘（稳固跨坝）</span>
-                    </label>
+              {nextDamStep && (() => {
+                const boostItemName =
+                  ITEMS[nextDamStep.optionalBoostItemId]?.name ?? nextDamStep.optionalBoostItemId;
+                const boostCount = getItemCount(state, nextDamStep.optionalBoostItemId);
+                return (
+                  <div className="space-y-2 rounded-lg border border-stone-800 bg-stone-900/70 p-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-300">
+                      <label className="flex items-center gap-1.5 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={useBoostItem}
+                          onChange={(e) => setUseBoostItem(e.target.checked)}
+                        />
+                        <span>
+                          携行本步辅助稳固物：【{boostItemName}】×1（消耗以提升准备度 +30 并降蚀）
+                        </span>
+                      </label>
+                      <span
+                        className={`text-[11px] font-num ${
+                          boostCount > 0 ? 'text-emerald-300' : 'text-amber-300'
+                        }`}
+                      >
+                        当前持有：{boostCount}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      data-testid="v10-dam-step-btn"
+                      onClick={() => onExecuteDamStep({ useBoostItem })}
+                      className="w-full rounded-lg border border-amber-700/70 bg-amber-950/60 px-3 py-2 text-xs font-semibold text-amber-100 hover:bg-amber-900/60 transition"
+                    >
+                      执行跨坝第 {nextDamStep.step}/7 步：{nextDamStep.title}
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    data-testid="v10-dam-step-btn"
-                    onClick={() => onExecuteDamStep({ useRation, useAnchorPlate })}
-                    className="w-full rounded-lg border border-amber-700/70 bg-amber-950/60 px-3 py-2 text-xs font-semibold text-amber-100 hover:bg-amber-900/60 transition"
-                  >
-                    执行跨坝第 {nextDamStep.step}/7 步：{nextDamStep.title}
-                  </button>
-                </div>
-              )}
+                );
+              })()}
 
               {/* Stabilized Anchor Roundtrip */}
               <div className="rounded-lg border border-stone-800 bg-stone-900/60 p-3 space-y-2">

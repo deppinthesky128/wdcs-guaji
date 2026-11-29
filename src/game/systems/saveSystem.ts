@@ -247,28 +247,21 @@ export function createInitialGameState(playerName = '无名少侠', now = Date.n
 export function saveGameToStorage(state: GameState): boolean {
   try {
     const now = Date.now();
-    if (isModEnabled(state, 'perfect_zhetian')) {
-      snapshotModSaveBucket(state, 'perfect_zhetian');
-    }
     const nextSaveCount = (state.autoSaveMeta?.saveCount ?? 0) + 1;
-    const toSave: GameState = {
-      ...state,
-      version: CURRENT_SAVE_VERSION,
-      lastSavedAt: now,
-      autoSaveMeta: {
-        lastAutoSavedAt: now,
-        saveCount: nextSaveCount,
-        lastResult: 'ok',
-      },
+    const toSave: GameState = structuredClone(state);
+    if (isModEnabled(toSave, 'perfect_zhetian')) {
+      snapshotModSaveBucket(toSave, 'perfect_zhetian');
+    }
+    toSave.version = CURRENT_SAVE_VERSION;
+    toSave.lastSavedAt = now;
+    toSave.autoSaveMeta = {
+      lastAutoSavedAt: now,
+      saveCount: nextSaveCount,
+      lastResult: 'ok',
     };
     localStorage.setItem(SAVE_STORAGE_KEY, encryptSavePayload(JSON.stringify(toSave)));
-    state.lastSavedAt = now;
-    state.autoSaveMeta = toSave.autoSaveMeta;
     return true;
   } catch {
-    if (state.autoSaveMeta) {
-      state.autoSaveMeta.lastResult = 'error';
-    }
     return false;
   }
 }

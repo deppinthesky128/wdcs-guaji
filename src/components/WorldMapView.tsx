@@ -34,6 +34,7 @@ import {
   getVisibleQuests,
   isModEnabled,
 } from '../game/systems/modSystem';
+import { canAcceptQuest } from '../game/systems/questSystem';
 import { DerivedStats, GameState, MapZoneType } from '../game/types';
 
 interface WorldMapViewProps {
@@ -1316,6 +1317,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                         const prereqMet =
                           !q.prereqQuestId || state.quests[q.prereqQuestId]?.status === 'claimed';
                         if (!prereqMet && !qState) return null;
+                        const canAccept = !qState ? canAcceptQuest(state, q.id) : false;
                         return (
                           <div
                             key={q.id}
@@ -1327,13 +1329,19 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                             </div>
                             <div className="shrink-0">
                               {!qState ? (
-                                <button
-                                  type="button"
-                                  onClick={() => onAcceptQuest(q.id)}
-                                  className="px-3.5 py-1.5 bg-[#C9A96E] text-[#111317] text-xs font-semibold rounded-xs cursor-pointer whitespace-nowrap"
-                                >
-                                  接取任务
-                                </button>
+                                canAccept ? (
+                                  <button
+                                    type="button"
+                                    onClick={() => onAcceptQuest(q.id)}
+                                    className="px-3.5 py-1.5 bg-[#C9A96E] text-[#111317] text-xs font-semibold rounded-xs cursor-pointer whitespace-nowrap"
+                                  >
+                                    接取任务
+                                  </button>
+                                ) : (
+                                  <span className="text-xs text-[#706A5F]">
+                                    尚未满足前置条件
+                                  </span>
+                                )
                               ) : qState.status === 'completed' ? (
                                 <button
                                   type="button"

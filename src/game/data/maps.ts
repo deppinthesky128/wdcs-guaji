@@ -1507,9 +1507,9 @@ const RAW_REGULAR_MONSTERS: Record<string, MonsterDefinition> = {
     tier: 'boss',
     mapId: 'imperial_pass',
     level: 260,
-    hp: 1300000000,
-    atk: 31000000,
-    def: 17000000,
+    hp: 2600000000,
+    atk: 62000000,
+    def: 34000000,
     attackSpeed: 1.15,
     hitRate: 0.99,
     dodgeRate: 0.2,
@@ -1532,9 +1532,9 @@ const RAW_REGULAR_MONSTERS: Record<string, MonsterDefinition> = {
     tier: 'elite',
     mapId: 'zhetian_forbidden_zones',
     level: 280,
-    hp: 18000000000,
-    atk: 420000000,
-    def: 230000000,
+    hp: 90000000000,
+    atk: 2200000000,
+    def: 1200000000,
     attackSpeed: 1.12,
     hitRate: 0.99,
     dodgeRate: 0.18,
@@ -1559,9 +1559,9 @@ const RAW_REGULAR_MONSTERS: Record<string, MonsterDefinition> = {
     tier: 'boss',
     mapId: 'zhetian_forbidden_zones',
     level: 310,
-    hp: 72000000000,
-    atk: 1680000000,
-    def: 910000000,
+    hp: 450000000000,
+    atk: 11000000000,
+    def: 6000000000,
     attackSpeed: 1.16,
     hitRate: 0.99,
     dodgeRate: 0.2,
@@ -1585,9 +1585,9 @@ const RAW_REGULAR_MONSTERS: Record<string, MonsterDefinition> = {
     tier: 'elite',
     mapId: 'sea_of_realms',
     level: 300,
-    hp: 16000000000,
-    atk: 380000000,
-    def: 210000000,
+    hp: 1200000000000,
+    atk: 28000000000,
+    def: 15000000000,
     attackSpeed: 1.12,
     hitRate: 0.98,
     dodgeRate: 0.18,
@@ -1612,9 +1612,12 @@ const RAW_REGULAR_MONSTERS: Record<string, MonsterDefinition> = {
     tier: 'boss',
     mapId: 'sea_of_realms',
     level: 340,
-    hp: 680000000000,
-    atk: 15200000000,
-    def: 8200000000,
+    hp: 8500000000000,
+    atk: 105000000000,
+    def: 24000000000,
+    ignoreDefRate: 0.35,
+    ignoreDodgeRate: 0.35,
+    critDmgReduction: 0.45,
     attackSpeed: 1.18,
     hitRate: 0.99,
     dodgeRate: 0.22,
@@ -1637,9 +1640,12 @@ const RAW_REGULAR_MONSTERS: Record<string, MonsterDefinition> = {
     tier: 'boss',
     mapId: 'sea_of_realms',
     level: 380,
-    hp: 8600000000000,
-    atk: 188000000000,
-    def: 102000000000,
+    hp: 100000000000000,
+    atk: 1150000000000,
+    def: 280000000000,
+    ignoreDefRate: 0.4,
+    ignoreDodgeRate: 0.4,
+    critDmgReduction: 0.5,
     attackSpeed: 1.22,
     hitRate: 0.99,
     dodgeRate: 0.24,
@@ -1661,9 +1667,12 @@ const RAW_REGULAR_MONSTERS: Record<string, MonsterDefinition> = {
     tier: 'boss',
     mapId: 'sea_of_realms',
     level: 450,
-    hp: 175000000000000,
-    atk: 2950000000000,
-    def: 1620000000000,
+    hp: 1650000000000000,
+    atk: 20000000000000,
+    def: 6500000000000,
+    ignoreDefRate: 0.45,
+    ignoreDodgeRate: 0.45,
+    critDmgReduction: 0.55,
     attackSpeed: 1.28,
     hitRate: 0.99,
     dodgeRate: 0.26,
@@ -1753,8 +1762,74 @@ function applyStage7RegularMonsterBalance(
   return result;
 }
 
+function buildTrialNormalMonstersForEliteOnlyMaps(
+  balanced: Record<string, MonsterDefinition>
+): Record<string, MonsterDefinition> {
+  const trialSpecs: { id: string; mapId: string; baseEliteId: string; name: string }[] = [
+    {
+      id: 'trial_three_thousand_provinces',
+      mapId: 'three_thousand_provinces',
+      baseEliteId: 'xiangu_stone_warden',
+      name: '仙墟试炼·残灵道傀',
+    },
+    {
+      id: 'trial_imperial_pass',
+      mapId: 'imperial_pass',
+      baseEliteId: 'exotic_warlord',
+      name: '边关试炼·域外斥候',
+    },
+    {
+      id: 'trial_zhetian_forbidden_zones',
+      mapId: 'zhetian_forbidden_zones',
+      baseEliteId: 'purple_mountain_ancient_king',
+      name: '星渊试炼·古皇道兵',
+    },
+    {
+      id: 'trial_sea_of_realms',
+      mapId: 'sea_of_realms',
+      baseEliteId: 'sea_dark_creature',
+      name: '仙海试炼·暗潮残灵',
+    },
+  ];
+  const extras: Record<string, MonsterDefinition> = {};
+  for (const spec of trialSpecs) {
+    const elite = balanced[spec.baseEliteId];
+    if (!elite) continue;
+    extras[spec.id] = {
+      id: spec.id,
+      name: spec.name,
+      tier: 'normal',
+      mapId: spec.mapId,
+      level: Math.max(1, elite.level - 5),
+      hp: Math.max(1, Math.round(elite.hp / 2)),
+      atk: Math.max(1, Math.round(elite.atk / 2)),
+      def: Math.max(1, Math.round(elite.def / 2)),
+      attackSpeed: elite.attackSpeed,
+      hitRate: elite.hitRate,
+      dodgeRate: Math.max(0.05, Number((elite.dodgeRate * 0.85).toFixed(2))),
+      ignoreDefRate: Math.max(0.02, Number(((elite.ignoreDefRate ?? 0.08) * 0.7).toFixed(2))),
+      ignoreDodgeRate: Math.max(0.02, Number(((elite.ignoreDodgeRate ?? 0.07) * 0.7).toFixed(2))),
+      critDmgReduction: Math.max(0.02, Number(((elite.critDmgReduction ?? 0.08) * 0.7).toFixed(2))),
+      element: elite.element,
+      xpReward: Math.max(1, Math.round(elite.xpReward * 0.5)),
+      cultivationReward: Math.max(1, Math.round(elite.cultivationReward * 0.5)),
+      copperReward: [
+        Math.max(1, Math.round(elite.copperReward[0] * 0.4)),
+        Math.max(1, Math.round(elite.copperReward[1] * 0.4)),
+      ],
+      drops: [],
+      description: '专供古史人物拜访试炼的常规磨砺目标（战力约为同区精英之半，不掉落额外战利品，正常产出经验与修为）。',
+      modId: elite.modId,
+    };
+  }
+  return extras;
+}
+
+const BALANCED_REGULAR_MONSTERS = applyStage7RegularMonsterBalance(RAW_REGULAR_MONSTERS);
+
 export const MONSTERS: Record<string, MonsterDefinition> = {
-  ...applyStage7RegularMonsterBalance(RAW_REGULAR_MONSTERS),
+  ...BALANCED_REGULAR_MONSTERS,
+  ...buildTrialNormalMonstersForEliteOnlyMaps(BALANCED_REGULAR_MONSTERS),
   ...ENDGAME_MONSTERS,
 };
 

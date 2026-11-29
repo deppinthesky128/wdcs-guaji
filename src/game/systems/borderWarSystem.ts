@@ -25,6 +25,7 @@ import {
   WarTacticalApproach,
 } from '../types';
 import { ensureCombatBuildState } from './combatBuildSystem';
+import { stopActivityIfLeavingCombatMap } from './combatSystem';
 import { AuraPressureEncounter } from './historicalClueSystem';
 import {
   addItemToInventory,
@@ -33,7 +34,7 @@ import {
 } from './inventorySystem';
 import { isModEnabled } from './modSystem';
 import { grantPlotFlag } from './plotProgressSystem';
-import { acceptQuest, appendLog, syncUnlockedMaps } from './questSystem';
+import { acceptQuest, appendLog, syncQuestProgress, syncUnlockedMaps } from './questSystem';
 import { computeDerivedStats } from './statsSystem';
 import {
   adjustWarMorale,
@@ -246,7 +247,7 @@ export function enterBorderWar(
   }
 
   if (!state.quests['q_v7_main_1_frontline_call']) {
-    acceptQuest(state, 'q_v7_main_1_frontline_call');
+    acceptQuest(state, 'q_v7_main_1_frontline_call', { bypassPrereqs: true });
   }
 
   bw.frontlineStability = computeFrontlineStability(bw);
@@ -258,6 +259,7 @@ export function enterBorderWar(
   appendWarLog(bw, 'campaign', msg, now);
   appendLog(state, 'realm', msg, 'rare');
   syncUnlockedMaps(state);
+  syncQuestProgress(state);
   return { ok: true, message: msg };
 }
 
@@ -327,6 +329,7 @@ export function advanceWarChapter(
     bw.lastActionNote = msg;
     appendWarLog(bw, 'campaign', msg, now);
     appendLog(state, 'realm', msg, 'rare');
+    syncQuestProgress(state);
     return { ok: true, chapter: 6, message: msg, volume8PreludeUnlocked: true };
   }
 
@@ -387,6 +390,7 @@ export function advanceWarChapter(
   bw.frontlineStability = computeFrontlineStability(bw);
   bw.battlefieldStatus = computeBattlefieldStatus(bw);
   syncUnlockedMaps(state);
+  syncQuestProgress(state);
 
   const msg = `战役推进至【${nextDef.title} · ${nextDef.subtitle}】！${nextDef.narrativeText}`;
   bw.lastActionNote = msg;
@@ -448,6 +452,19 @@ export function executeWarMission(
       contributionGained: 0,
       moraleDelta: 0,
       message: '未找到对应的边荒战争任务。',
+    };
+  }
+  if (mission.prereqMissionId && (bw.missionRecords[mission.prereqMissionId]?.clears ?? 0) < 1) {
+    const prereqName =
+      WAR_MISSIONS.find((m) => m.id === mission.prereqMissionId)?.name ?? mission.prereqMissionId;
+    return {
+      ok: false,
+      won: false,
+      rating: 'C',
+      meritGained: 0,
+      contributionGained: 0,
+      moraleDelta: 0,
+      message: `执行【${mission.name}】需先完成前置战争任务【${prereqName}】。`,
     };
   }
 
@@ -517,6 +534,7 @@ export function executeWarMission(
   if (!won) {
     // SAFE FAILURE RECOVERY: Never deletes unique mainline items, restores HP >= 60%, retreats to Frontline Camp!
     state.currentHp = Math.max(Math.round(stats.maxHp * 0.6), Math.min(stats.maxHp, state.currentHp));
+    stopActivityIfLeavingCombatMap(state, 'v7_imperial_frontline_camp');
     state.currentMapId = 'v7_imperial_frontline_camp';
     // Refund half of tactical supplies on safe retreat so player isn't resource-starved
     bw.resources.warSupplies += Math.ceil(approachDef.supplyCost * 0.5);
@@ -665,6 +683,7 @@ export function executeWarMission(
   bw.lastActionNote = msg;
   appendWarLog(bw, 'mission', msg, now);
   appendLog(state, 'combat', msg, 'gold');
+  syncQuestProgress(state);
 
   return {
     ok: true,
@@ -808,6 +827,7 @@ export function repairWarFormation(
   bw.lastActionNote = msg;
   appendWarLog(bw, 'formation', msg, now);
   appendLog(state, 'skill', msg, 'gold');
+  syncQuestProgress(state);
   return { ok: true, formationIntegrity: bw.formationIntegrity, message: msg };
 }
 
@@ -904,6 +924,7 @@ export function advanceSinProvinceEvent(
   bw.lastActionNote = msg;
   appendWarLog(bw, 'canon', msg, now);
   appendLog(state, 'realm', msg, 'rare');
+  syncQuestProgress(state);
   return { ok: true, step: nextNum, message: msg, preservesCanonDestiny: true, replacesShiHao: false };
 }
 
@@ -948,6 +969,7 @@ export function advanceWarLegendArc(
   bw.lastActionNote = msg;
   appendWarLog(bw, 'canon', msg, now);
   appendLog(state, 'quest', msg, 'gold');
+  syncQuestProgress(state);
   return { ok: true, stage: nextStage.stage, message: msg, preservesCanonDestiny: true };
 }
 
@@ -1039,6 +1061,7 @@ export function confirmImmortalKingTrueIdentity(
   bw.lastActionNote = msg;
   appendWarLog(bw, 'canon', msg, now);
   appendLog(state, 'system', msg, 'cinnabar');
+  syncQuestProgress(state);
 
   return {
     ok: true,
@@ -1107,6 +1130,7 @@ export function runImmortalKingImprintTrial(
 
   if (!survived) {
     state.currentHp = Math.max(Math.round(stats.maxHp * 0.55), Math.min(stats.maxHp, state.currentHp));
+    stopActivityIfLeavingCombatMap(state, 'v7_imperial_frontline_camp');
     state.currentMapId = 'v7_imperial_frontline_camp';
     const msg = `【独立历史投影试炼 · ${trial.name}】「${mode.label}」威压过甚，已借避煞阵盘安全脱身回营！请修补古阵或提升战备后再行演练。`;
     bw.lastActionNote = msg;
@@ -1155,6 +1179,7 @@ export function runImmortalKingImprintTrial(
   bw.lastActionNote = msg;
   appendWarLog(bw, 'imprint', msg, now);
   appendLog(state, 'realm', msg, 'gold');
+  syncQuestProgress(state);
 
   return {
     ok: true,
@@ -1221,6 +1246,7 @@ export function purchaseWarExchangeItem(
   const msg = `消耗 ${item.costAmount} ${currencyLabel}，成功兑换【${item.name}】！`;
   bw.lastActionNote = msg;
   appendLog(state, 'loot', msg, 'gold');
+  syncQuestProgress(state);
   return { ok: true, message: msg };
 }
 

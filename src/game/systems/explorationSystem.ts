@@ -8,9 +8,18 @@ import {
   VOLUME3_EIGHT_REGIONS_CHAIN,
   VOLUME4_PROVINCE_CHAIN,
   VOLUME4_XIANGU_RUINS_CHAIN,
+  VOLUME5_ALL_MAP_CHAIN,
+  VOLUME6_MAP_CHAIN,
+  VOLUME7_MAP_CHAIN,
+  VOLUME8_ALL_MAP_CHAIN,
+  VOLUME8_BURIAL_MAP_CHAIN,
+  VOLUME8_IMMORTAL_MAP_CHAIN,
+  VOLUME9_MAP_CHAIN,
+  VOLUME10_ALL_MAP_CHAIN,
 } from '../data/explorationData';
 import { MAPS, MONSTERS, NPCS } from '../data/maps';
 import { KUNPENG_AGILITY_TRIAL_WAVES } from '../data/volume2Data';
+import { HISTORICAL_CLUE_MAP } from '../data/worldLore';
 import {
   ExplorationNodeDefinition,
   ExplorationState,
@@ -20,6 +29,7 @@ import {
   PuzzleProgressEntry,
   SkillId,
 } from '../types';
+import { syncAllWorldLore } from './characterAppearanceSystem';
 import {
   addItemToInventory,
   getItemCount,
@@ -264,7 +274,19 @@ export function getMapExplorationStatus(
   let statusCode: MapExplorationStatusCode = 'undiscovered';
   if (!isUnlockedOrDiscovered) {
     statusCode = 'undiscovered';
-  } else if (mainNodes.length > 0 && mainDone === mainNodes.length) {
+  } else if (mainNodes.length === 0) {
+    if (sideNodes.length === 0 && hiddenNodes.length === 0) {
+      statusCode = 'discovered';
+    } else if (hiddenNodes.length > 0 && hiddenDone < hiddenNodes.length && sideDone === sideNodes.length) {
+      statusCode = 'hidden_pending';
+    } else if (sideDone === sideNodes.length && hiddenDone === hiddenNodes.length) {
+      statusCode = 'fully_explored';
+    } else if (sideDone === 0 && hiddenDone === 0) {
+      statusCode = 'discovered';
+    } else {
+      statusCode = 'exploring';
+    }
+  } else if (mainDone === mainNodes.length) {
     if (hiddenNodes.length > 0 && hiddenDone < hiddenNodes.length) {
       statusCode = 'hidden_pending';
     } else if (sideDone === sideNodes.length && hiddenDone === hiddenNodes.length) {
@@ -281,32 +303,31 @@ export function getMapExplorationStatus(
     statusCode = hasUnsolvedMainPuzzle ? 'missing_clues' : 'missing_events';
   }
 
-  const v1Idx = VOLUME1_MAP_CHAIN.indexOf(mapId);
-  const v2Idx = VOLUME2_MAP_CHAIN.indexOf(mapId);
-  const v3Idx = VOLUME3_EIGHT_REGIONS_CHAIN.indexOf(mapId);
-  const v4ProvIdx = VOLUME4_PROVINCE_CHAIN.indexOf(mapId);
-  const v4XianguIdx = VOLUME4_XIANGU_RUINS_CHAIN.indexOf(mapId);
+  const orderedChains: string[][] = [
+    VOLUME1_MAP_CHAIN,
+    VOLUME2_MAP_CHAIN,
+    VOLUME3_EIGHT_REGIONS_CHAIN,
+    VOLUME4_PROVINCE_CHAIN,
+    VOLUME4_XIANGU_RUINS_CHAIN,
+    VOLUME5_ALL_MAP_CHAIN,
+    VOLUME6_MAP_CHAIN,
+    VOLUME7_MAP_CHAIN,
+    VOLUME8_ALL_MAP_CHAIN,
+    VOLUME9_MAP_CHAIN,
+    VOLUME10_ALL_MAP_CHAIN,
+  ];
   let nextMapId: string | undefined;
-  if (v1Idx >= 0) {
-    nextMapId =
-      v1Idx + 1 < VOLUME1_MAP_CHAIN.length ? VOLUME1_MAP_CHAIN[v1Idx + 1] : VOLUME2_MAP_CHAIN[0];
-  } else if (v2Idx >= 0) {
-    nextMapId =
-      v2Idx + 1 < VOLUME2_MAP_CHAIN.length
-        ? VOLUME2_MAP_CHAIN[v2Idx + 1]
-        : VOLUME3_EIGHT_REGIONS_CHAIN[0];
-  } else if (v3Idx >= 0) {
-    nextMapId =
-      v3Idx + 1 < VOLUME3_EIGHT_REGIONS_CHAIN.length
-        ? VOLUME3_EIGHT_REGIONS_CHAIN[v3Idx + 1]
-        : VOLUME4_PROVINCE_CHAIN[0];
-  } else if (v4ProvIdx >= 0) {
-    nextMapId =
-      v4ProvIdx + 1 < VOLUME4_PROVINCE_CHAIN.length
-        ? VOLUME4_PROVINCE_CHAIN[v4ProvIdx + 1]
-        : VOLUME4_XIANGU_RUINS_CHAIN[0];
-  } else if (v4XianguIdx >= 0 && v4XianguIdx + 1 < VOLUME4_XIANGU_RUINS_CHAIN.length) {
-    nextMapId = VOLUME4_XIANGU_RUINS_CHAIN[v4XianguIdx + 1];
+  for (let cIdx = 0; cIdx < orderedChains.length; cIdx += 1) {
+    const chain = orderedChains[cIdx];
+    const mIdx = chain.indexOf(mapId);
+    if (mIdx >= 0) {
+      if (mIdx + 1 < chain.length) {
+        nextMapId = chain[mIdx + 1];
+      } else if (cIdx + 1 < orderedChains.length) {
+        nextMapId = orderedChains[cIdx + 1][0];
+      }
+      break;
+    }
   }
 
   return {
@@ -355,6 +376,16 @@ function grantExplorationRewards(
   }
   for (const flag of rewards.plotFlags ?? []) {
     grantPlotFlag(state, flag);
+  }
+  for (const clueId of rewards.clueIds ?? []) {
+    if (!state.lore.discoveredClues.includes(clueId)) {
+      state.lore.discoveredClues.push(clueId);
+      const clueDef = HISTORICAL_CLUE_MAP[clueId];
+      if (clueDef?.grantsPlotFlag) {
+        grantPlotFlag(state, clueDef.grantsPlotFlag);
+      }
+      parts.push(`线索【${clueDef?.title ?? clueId}】`);
+    }
   }
   return parts;
 }
@@ -407,8 +438,19 @@ function finalizeNodeCompletion(
 
   const mapDef = MAPS[node.mapId];
   if (mapDef && (mapDef.zoneType === 'secret_realm' || mapDef.zoneType === 'historical_trial')) {
+    const nonRepeatableNodes = getMapExplorationNodes(node.mapId).filter(
+      (n) => !n.repeatable && n.category !== 'repeatable'
+    );
+    const doneNonRep = nonRepeatableNodes.filter((n) => exp.completedNodes.includes(n.id)).length;
+    const normalizedPct =
+      nonRepeatableNodes.length > 0
+        ? Math.min(100, Math.round((doneNonRep / nonRepeatableNodes.length) * 100))
+        : 100;
     const cur = exp.secretRealmProgress[node.mapId] ?? 0;
-    exp.secretRealmProgress[node.mapId] = Math.min(100, cur + (node.category === 'main' ? 20 : 10));
+    exp.secretRealmProgress[node.mapId] = Math.min(
+      100,
+      Math.max(normalizedPct, cur + (node.category === 'main' ? 20 : 10))
+    );
   }
 
   if (VOLUME3_EIGHT_REGIONS_CHAIN.includes(node.mapId) && node.category === 'main' && node.actionType === 'combat_clear') {
@@ -422,6 +464,9 @@ function finalizeNodeCompletion(
   }
   syncUnlockedMaps(state);
   syncUpperRealmProgress(state);
+  if (isModEnabled(state, 'perfect_zhetian')) {
+    syncAllWorldLore(state);
+  }
 
   const msg = `探索完成【${node.title}】！${rewardParts.length > 0 ? `获得：${rewardParts.join('、')}` : ''}`;
   appendLog(state, 'quest', msg, node.category === 'hidden' ? 'rare' : 'jade');
@@ -867,13 +912,14 @@ export function claimRepeatablePatrol(
     };
   }
 
+  const fin = finalizeNodeCompletion(state, node);
+  if (!fin.ok) return fin;
+
   const exp = ensureExplorationState(state);
   delete exp.activeRepeatableRuns![nodeId];
   const cdSec = node.cooldownSec ?? 1800;
   exp.repeatableCooldowns![nodeId] = now + cdSec * 1000;
 
-  const fin = finalizeNodeCompletion(state, node);
-  if (!fin.ok) return fin;
   const mins = Math.round(cdSec / 60);
   return {
     ok: true,
@@ -1148,16 +1194,52 @@ export function submitPuzzleAttempt(
   }
 
   const linkedNode = EXPLORATION_NODES.find((n) => n.puzzleId === puzzleId);
-  if (linkedNode && linkedNode.category === 'hidden') {
-    const pre = isNodePrereqMet(state, linkedNode, { ignoreOnMap: true });
-    if (!pre.ok) {
-      return {
-        ok: false,
-        solved: false,
-        stageAdvanced: false,
-        perfectClear: false,
-        message: pre.missingReasons[0] ?? '尚未满足隐藏谜题的前置条件。',
-      };
+  if (linkedNode) {
+    if (linkedNode.category === 'hidden') {
+      const pre = isNodePrereqMet(state, linkedNode, { ignoreOnMap: true });
+      if (!pre.ok) {
+        return {
+          ok: false,
+          solved: false,
+          stageAdvanced: false,
+          perfectClear: false,
+          message: pre.missingReasons[0] ?? '尚未满足隐藏谜题的前置条件。',
+        };
+      }
+    } else {
+      if (linkedNode.minRealmIndex && state.realmIndex < linkedNode.minRealmIndex) {
+        return {
+          ok: false,
+          solved: false,
+          stageAdvanced: false,
+          perfectClear: false,
+          message: `需要境界序号 ≥ ${linkedNode.minRealmIndex} 方可破解此谜题。`,
+        };
+      }
+      for (const flag of linkedNode.requiredFlags ?? []) {
+        if (!(state.lore?.plotFlags ?? []).includes(flag)) {
+          return {
+            ok: false,
+            solved: false,
+            stageAdvanced: false,
+            perfectClear: false,
+            message: `尚未达成前置剧情标记：${flag}`,
+          };
+        }
+      }
+      for (const reqIt of linkedNode.requiredItems ?? []) {
+        const owned = getItemCount(state, reqIt.itemId);
+        if (owned < reqIt.count) {
+          const itemName = getDisplayItem(state, reqIt.itemId)?.name ?? reqIt.itemId;
+          return {
+            ok: false,
+            solved: false,
+            stageAdvanced: false,
+            perfectClear: false,
+            message: `缺少道具【${itemName}】（${owned}/${reqIt.count}）`,
+          };
+        }
+      }
     }
   }
 
@@ -1234,6 +1316,9 @@ export function submitPuzzleAttempt(
     appendLog(state, 'realm', ev, 'rare');
   }
   syncUnlockedMaps(state);
+  if (isModEnabled(state, 'perfect_zhetian')) {
+    syncAllWorldLore(state);
+  }
 
   const msg = `成功破解【${puz.title}】${prog.perfectClear ? '（无提示完美解谜！）' : ''}！${rewardParts.length > 0 ? `获得：${rewardParts.join('、')}` : ''}`;
   appendLog(state, 'quest', msg, 'gold');
@@ -1327,6 +1412,94 @@ export function triggerSecretRealmEncounter(
     const msg = '于太古羽台拾获【鲲鹏残羽】×2、【扶摇极速丹】×1、铜钱 +150,000！（30分钟冷却）';
     appendLog(state, 'loot', `【北海鲲鹏巢奇遇】${msg}`, 'gold');
     return { ok: true, title: '黑金羽台馈赠', message: msg, progress: next };
+  }
+
+  // Volume 10 Ultimate Ancient Land
+  if (VOLUME10_ALL_MAP_CHAIN.includes(mapId)) {
+    const pick = roll < 0.5 ? 'mat_v10_dam_stone_anchor' : 'mat_v10_origin_stone_shard';
+    addItemToInventory(state, pick, 2);
+    state.cultivationXp += 680000000;
+    const itemName = getDisplayItem(state, pick)?.name ?? pick;
+    const msg = `在终极古地外缘残碑间收获【${itemName}】×2、修为 +6.8亿！（30分钟冷却）`;
+    appendLog(state, 'loot', `【终极古地奇遇】${msg}`, 'rare');
+    return { ok: true, title: '堤坝彼岸残痕', message: msg, progress: next };
+  }
+
+  // Volume 9 Sea of Realms
+  if (VOLUME9_MAP_CHAIN.includes(mapId)) {
+    const pick = roll < 0.5 ? 'mat_v9_sea_boundary_crystal' : 'mat_v9_star_compass_shard';
+    addItemToInventory(state, pick, 2);
+    state.cultivationXp += 420000000;
+    const itemName = getDisplayItem(state, pick)?.name ?? pick;
+    const msg = `于界海残界浪涛中打捞【${itemName}】×2、修为 +4.2亿！（30分钟冷却）`;
+    appendLog(state, 'loot', `【界海秘境奇遇】${msg}`, 'rare');
+    return { ok: true, title: '残界星澜遗珍', message: msg, progress: next };
+  }
+
+  // Volume 8 Burial Ground
+  if (VOLUME8_BURIAL_MAP_CHAIN.includes(mapId)) {
+    const pick = roll < 0.5 ? 'mat_v8_myriad_earth' : 'mat_v8_burial_bone_jade';
+    addItemToInventory(state, pick, 2);
+    state.cultivationXp += 260000000;
+    const itemName = getDisplayItem(state, pick)?.name ?? pick;
+    const msg = `在古葬秘境墨金矿脉拾得【${itemName}】×2、修为 +2.6亿！（30分钟冷却）`;
+    appendLog(state, 'loot', `【葬土秘境奇遇】${msg}`, 'rare');
+    return { ok: true, title: '葬土枯荣遗珍', message: msg, progress: next };
+  }
+
+  // Volume 8 Immortal Domain & Longevity Road
+  if (VOLUME8_IMMORTAL_MAP_CHAIN.includes(mapId) || VOLUME8_ALL_MAP_CHAIN.includes(mapId)) {
+    const pick = roll < 0.5 ? 'mat_v8_immortal_spirit_jade' : 'mat_v8_ancient_immortal_gold';
+    addItemToInventory(state, pick, 2);
+    state.cultivationXp += 260000000;
+    const itemName = getDisplayItem(state, pick)?.name ?? pick;
+    const msg = `于仙域古殿青金光雨中收取【${itemName}】×2、修为 +2.6亿！（30分钟冷却）`;
+    appendLog(state, 'loot', `【仙域秘境奇遇】${msg}`, 'rare');
+    return { ok: true, title: '青金仙辉馈赠', message: msg, progress: next };
+  }
+
+  // Volume 7 Border War
+  if (VOLUME7_MAP_CHAIN.includes(mapId)) {
+    const pick = roll < 0.5 ? 'mat_v7_war_relic_shard' : 'mat_v7_barrier_mending_jade';
+    addItemToInventory(state, pick, 2);
+    state.cultivationXp += 150000000;
+    const itemName = getDisplayItem(state, pick)?.name ?? pick;
+    const msg = `在边荒战壕遗迹回收【${itemName}】×2、修为 +1.5亿！（30分钟冷却）`;
+    appendLog(state, 'loot', `【边荒大战奇遇】${msg}`, 'gold');
+    return { ok: true, title: '边荒战阵遗物', message: msg, progress: next };
+  }
+
+  // Volume 6 Exotic Realm
+  if (VOLUME6_MAP_CHAIN.includes(mapId)) {
+    const pick = roll < 0.5 ? 'mat_v6_exotic_dark_gold' : 'mat_v6_law_fragment';
+    addItemToInventory(state, pick, 2);
+    state.cultivationXp += 95000000;
+    const itemName = getDisplayItem(state, pick)?.name ?? pick;
+    const msg = `于异域古迹暗纹缝隙取得【${itemName}】×2、修为 +9500万！（30分钟冷却）`;
+    appendLog(state, 'loot', `【异域秘境奇遇】${msg}`, 'rare');
+    return { ok: true, title: '异域古道暗金', message: msg, progress: next };
+  }
+
+  // Volume 5 Nine Heavens Borderland
+  if (VOLUME5_ALL_MAP_CHAIN.includes(mapId)) {
+    const pick = roll < 0.5 ? 'mat_v5_imperial_pass_iron' : 'mat_v5_border_blood_jade';
+    addItemToInventory(state, pick, 2);
+    state.cultivationXp += 42000000;
+    const itemName = getDisplayItem(state, pick)?.name ?? pick;
+    const msg = `在帝关边荒古垒寻获【${itemName}】×2、修为 +4200万！（30分钟冷却）`;
+    appendLog(state, 'loot', `【九天十地奇遇】${msg}`, 'gold');
+    return { ok: true, title: '帝关古垒遗晶', message: msg, progress: next };
+  }
+
+  // Volume 4 Three Thousand Provinces & Xiangu Ruins
+  if (VOLUME4_PROVINCE_CHAIN.includes(mapId) || VOLUME4_XIANGU_RUINS_CHAIN.includes(mapId)) {
+    const pick = roll < 0.5 ? 'mat_xiangu_essence' : 'mat_void_star_sand';
+    addItemToInventory(state, pick, 2);
+    state.cultivationXp += 14000000;
+    const itemName = getDisplayItem(state, pick)?.name ?? pick;
+    const msg = `于三千道州仙古遗地采获【${itemName}】×2、修为 +1400万！（30分钟冷却）`;
+    appendLog(state, 'loot', `【三千道州奇遇】${msg}`, 'jade');
+    return { ok: true, title: '仙古道韵残晶', message: msg, progress: next };
   }
 
   // kunpeng_nest

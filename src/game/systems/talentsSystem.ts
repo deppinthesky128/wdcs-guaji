@@ -427,12 +427,14 @@ export function comprehendTalent(
  */
 export function advanceTalentsComprehensionOnKill(
   state: GameState,
-  isBossOrElite: boolean
+  isBossOrElite: boolean,
+  kills = 1
 ): string[] {
   ensureTalentsState(state);
+  const killCount = Math.max(1, Math.floor(kills));
   const messages: string[] = [];
   const doubleGain = hasActiveVisibleTalent(state, 'tal_ys_11_wandao_tonggui') ? 2 : 1;
-  const mult = (isBossOrElite ? 2.0 : 1.0) * doubleGain;
+  const mult = (isBossOrElite ? 2.0 : 1.0) * doubleGain * killCount;
   for (const [id, entry] of Object.entries(state.talents.entries)) {
     if (!entry.unlocked || !entry.active || entry.comprehension >= 100) continue;
     const def = TALENTS[id];

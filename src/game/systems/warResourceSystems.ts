@@ -112,7 +112,10 @@ export function grantWarMeritAndContribution(
 ): { meritGained: number; contributionGained: number; diminishingFactor: number } {
   let factor = 1.0;
   if (kind === 'repeatable') {
-    if (now - bw.lastMeritCycleResetAt >= WAR_MERIT_CYCLE_WINDOW_MS) {
+    if (
+      now < bw.lastMeritCycleResetAt ||
+      now - bw.lastMeritCycleResetAt >= WAR_MERIT_CYCLE_WINDOW_MS
+    ) {
       bw.meritCycleCounter = 0;
       bw.lastMeritCycleResetAt = now;
     }

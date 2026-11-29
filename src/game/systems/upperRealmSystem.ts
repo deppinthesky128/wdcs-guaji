@@ -35,7 +35,7 @@ import {
 } from './inventorySystem';
 import { isModEnabled } from './modSystem';
 import { grantPlotFlag } from './plotProgressSystem';
-import { appendLog } from './questSystem';
+import { appendLog, syncQuestProgress } from './questSystem';
 import { computeDerivedStats } from './statsSystem';
 import { ensureTalentsState } from './talentsSystem';
 
@@ -292,6 +292,7 @@ export function enterUpperRealm(state: GameState): { ok: boolean; message: strin
   }
 
   syncUpperRealmProgress(state);
+  syncQuestProgress(state);
   ur.lastActionNote = '已通过跨界古通道踏入【三千道州·上界接引古殿】，第四卷正式开启！';
   appendLog(state, 'quest', '【第四卷开启】穿越太玄天门跨界古路，你正式踏入浩瀚无垠的「三千道州」！', 'gold');
   return { ok: true, message: ur.lastActionNote };
@@ -427,6 +428,7 @@ export function enrollCelestialAcademy(state: GameState): { ok: boolean; message
     ur.factions.fac_celestial_academy.contribution += 150;
   }
   syncUpperRealmProgress(state);
+  syncQuestProgress(state);
   ur.lastActionNote = '正式拜入【天神书院】！获赐入门贡献 +150 与称号「天神书院学子」，可自由择师不锁流派。';
   appendLog(state, 'quest', '【天神书院】经多维综合考核通过，你正式成为天神书院学子！', 'gold');
   return { ok: true, message: ur.lastActionNote };
@@ -481,12 +483,17 @@ export function visitAcademyZone(
       grantPlotFlag(state, 'flag_v4_academy_core_stele_visited');
     }
     syncUpperRealmProgress(state);
+    syncQuestProgress(state);
     ur.lastActionNote = `首次踏访【${zone.name}】：${zone.dailyFocusLabel}！书院贡献 +${zone.rewardContribution}，修为 +${zone.rewardCultivationXp.toLocaleString()}。`;
     appendLog(state, 'quest', `【天神书院】${ur.lastActionNote}`, 'jade');
     return { ok: true, message: ur.lastActionNote };
   }
 
-  // Repeat study grants steady modest study gain
+  // Repeat study grants steady modest study gain up to anti-farm cap
+  if (ur.academy.contribution >= 2000) {
+    ur.lastActionNote = `在【${zone.name}】温故知新：常规研习贡献已达上限（2000），请通过书院任务与天骄试炼获取更多贡献。`;
+    return { ok: true, message: ur.lastActionNote };
+  }
   const repeatContrib = Math.max(15, Math.round(zone.rewardContribution * 0.25));
   const repeatXp = Math.round(zone.rewardCultivationXp * 0.2);
   ur.academy.contribution += repeatContrib;
@@ -559,6 +566,7 @@ export function completeAcademyQuest(
     grantPlotFlag(state, quest.rewardPlotFlag);
   }
   syncUpperRealmProgress(state);
+  syncQuestProgress(state);
   ur.lastActionNote = `完成书院任务【${quest.title}】！贡献 +${quest.rewardContribution}，评估 +${quest.rewardEvaluation}。`;
   appendLog(state, 'quest', `【天神书院】${ur.lastActionNote}`, 'gold');
   return { ok: true, message: ur.lastActionNote };
@@ -601,6 +609,7 @@ export function purchaseAcademyShopItem(
 
   ur.lastActionNote = `于天神书院藏经阁兑换【${item.name}】成功！`;
   appendLog(state, 'loot', `【天神书院】${ur.lastActionNote}`, 'gold');
+  syncQuestProgress(state);
   return { ok: true, message: ur.lastActionNote };
 }
 
@@ -625,15 +634,19 @@ export function challengeAcademyRanking(
   const improved = computedRank < ur.academy.trialRank;
   ur.academy.trialRank = Math.min(ur.academy.trialRank, computedRank);
   ur.academy.bestTrialScore = Math.max(ur.academy.bestTrialScore, rawScore);
-  ur.academy.contribution += improved ? 120 : 40;
-  ur.academy.evaluationScore += improved ? 90 : 25;
+  const contribAward = improved ? 120 : ur.academy.contribution >= 2000 ? 0 : 40;
+  const evalAward = improved ? 90 : ur.academy.contribution >= 2000 ? 0 : 25;
+  ur.academy.contribution += contribAward;
+  ur.academy.evaluationScore += evalAward;
   if (ur.academy.trialRank <= 10) {
     grantTitleIfNew(state, '天神书院十强天骄');
   }
   syncUpperRealmProgress(state);
   const msg = improved
     ? `星辰试炼台斩获 ${rawScore} 分！你的书院试炼排名跃升至第 ${ur.academy.trialRank} 名！`
-    : `星辰试炼台录得 ${rawScore} 分（当前最佳排名第 ${ur.academy.trialRank} 名），获贡献 +40。`;
+    : contribAward > 0
+      ? `星辰试炼台录得 ${rawScore} 分（当前最佳排名第 ${ur.academy.trialRank} 名），获贡献 +${contribAward}。`
+      : `星辰试炼台录得 ${rawScore} 分（当前最佳排名第 ${ur.academy.trialRank} 名；未破纪录且常规演武贡献已达上限）。`;
   ur.lastActionNote = msg;
   appendLog(state, 'combat', `【天神书院试炼场】${msg}`, improved ? 'gold' : 'jade');
   return { ok: true, newRank: ur.academy.trialRank, score: rawScore, message: msg };
@@ -699,6 +712,7 @@ export function completeFactionCommission(
   const facName = UPPER_FACTIONS.find((f) => f.id === comm.factionId)?.name ?? comm.factionId;
   ur.lastActionNote = `完成【${facName}】委托「${comm.title}」：声望 +${comm.rewardReputation}，贡献 +${comm.rewardContribution}！`;
   appendLog(state, 'quest', `【三千道州势力】${ur.lastActionNote}`, 'jade');
+  syncQuestProgress(state);
   return { ok: true, message: ur.lastActionNote };
 }
 
@@ -734,6 +748,7 @@ export function makeFactionDiplomaticChoice(
   }
   ur.lastActionNote = `外交抉择【${choice.title}】：选定「${opt.label}」。（${opt.nonSoftlockNote}）`;
   appendLog(state, 'quest', `【道统外交】${ur.lastActionNote}`, 'gold');
+  syncQuestProgress(state);
   return { ok: true, message: ur.lastActionNote };
 }
 
@@ -741,7 +756,13 @@ export function purchaseFactionShopItem(
   state: GameState,
   shopId: string
 ): { ok: boolean; message: string } {
+  if (!isModEnabled(state, 'perfect_zhetian')) {
+    return { ok: false, message: '扩展 Mod 未开启。' };
+  }
   const ur = ensureUpperRealmState(state);
+  if (!ur.enteredAt) {
+    return { ok: false, message: '需先踏入三千道州方可兑换势力珍品。' };
+  }
   const item = UPPER_FACTION_SHOP_ITEMS.find((s) => s.id === shopId);
   if (!item) return { ok: false, message: '未找到势力商店兑换项。' };
   const prog = ur.factions[item.factionId];
@@ -777,6 +798,7 @@ export function purchaseFactionShopItem(
 
   ur.lastActionNote = `成功兑换势力珍品【${item.name}】！`;
   appendLog(state, 'loot', `【势力珍宝阁】${ur.lastActionNote}`, 'gold');
+  syncQuestProgress(state);
   return { ok: true, message: ur.lastActionNote };
 }
 
@@ -904,6 +926,7 @@ export function runGeniusCompetitionEvent(
     ur.academy.contribution += firstClear ? 80 : 20;
   }
   syncUpperRealmProgress(state);
+  syncQuestProgress(state);
 
   ur.lastActionNote = `【${ev.name}】力压「${ev.rivalName}」夺得第 ${rank} 名（${score} 分）！积分 +${pointsGain}${firstClear && ev.rewards.title ? `，获称号「${ev.rewards.title}」` : ''}。`;
   appendLog(state, 'combat', `【三千州天才竞争】${ur.lastActionNote}`, 'gold');
@@ -1026,6 +1049,11 @@ export function triggerYuechanQingyiInteraction(
   const ur = ensureUpperRealmState(state);
   if (!ur.enteredAt) return { ok: false, message: '需先踏入三千道州。' };
 
+  if (ur.yuechanQingyiResonance >= 100) {
+    ur.lastActionNote = '【月婵 × 清漪双身脉络】双身共鸣已达 100% 圆满，无需重复领取奖励。';
+    return { ok: true, message: ur.lastActionNote };
+  }
+
   const gain = stance === 'respect_both' ? 35 : 25;
   ur.yuechanQingyiResonance = Math.min(100, ur.yuechanQingyiResonance + gain);
   state.cultivationXp += 650000;
@@ -1042,6 +1070,7 @@ export function triggerYuechanQingyiInteraction(
         : '补天问禅·拜会主身月婵';
   ur.lastActionNote = `【月婵 × 清漪双身脉络】${label}，主次身共鸣度提升至 ${ur.yuechanQingyiResonance}%。`;
   appendLog(state, 'quest', ur.lastActionNote, 'jade');
+  syncQuestProgress(state);
   return { ok: true, message: ur.lastActionNote };
 }
 
@@ -1089,6 +1118,7 @@ export function advanceSkyHornAntTrial(
 
   ur.lastActionNote = `通过【小天角蚁 · 力之极境试炼（第 ${nextStage}/3 阶）】！${nextStage === 3 ? '领悟《太古神山·天角力之战体》并获称号「十凶力道同袍」！' : '小天角蚁对你大加赞赏。'}`;
   appendLog(state, 'quest', ur.lastActionNote, 'gold');
+  syncQuestProgress(state);
   return { ok: true, stage: nextStage, message: ur.lastActionNote };
 }
 

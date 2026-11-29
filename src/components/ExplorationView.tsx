@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   EXPLORATION_PUZZLES,
   getMapExplorationNodes,
@@ -269,6 +269,49 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
   const [selectedOptionIds, setSelectedOptionIds] = useState<string[]>([]);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
 
+  useEffect(() => {
+    if (!initialMapId) return;
+    if (VOLUME10_ALL_MAP_CHAIN.includes(initialMapId)) {
+      setSubTab('vol10');
+      setSelectedMapId(initialMapId);
+    } else if (VOLUME9_MAP_CHAIN.includes(initialMapId)) {
+      setSubTab('vol9');
+      setSelectedMapId(initialMapId);
+    } else if (VOLUME8_BURIAL_MAP_CHAIN.includes(initialMapId)) {
+      setSubTab('vol8_burial');
+      setSelectedMapId(initialMapId);
+    } else if (VOLUME8_ALL_MAP_CHAIN.includes(initialMapId)) {
+      setSubTab('vol8_immortal');
+      setSelectedMapId(initialMapId);
+    } else if (VOLUME7_MAP_CHAIN.includes(initialMapId)) {
+      setSubTab('vol7');
+      setSelectedMapId(initialMapId);
+    } else if (VOLUME6_MAP_CHAIN.includes(initialMapId)) {
+      setSubTab('vol6');
+      setSelectedMapId(initialMapId);
+    } else if (VOLUME5_ALL_MAP_CHAIN.includes(initialMapId)) {
+      setSubTab('vol5');
+      setSelectedMapId(initialMapId);
+    } else if (VOLUME4_XIANGU_RUINS_CHAIN.includes(initialMapId)) {
+      setSubTab('xiangu');
+      setSelectedMapId(initialMapId);
+    } else if (VOLUME4_PROVINCE_CHAIN.includes(initialMapId)) {
+      setSubTab('vol4');
+      setSelectedMapId(initialMapId);
+    } else if (VOLUME3_EIGHT_REGIONS_CHAIN.includes(initialMapId)) {
+      setSubTab('vol3');
+      setSelectedMapId(initialMapId);
+    } else if (VOLUME2_MAP_CHAIN.includes(initialMapId)) {
+      setSubTab('vol2');
+      setSelectedMapId(initialMapId);
+    } else if (VOLUME1_MAP_CHAIN.includes(initialMapId)) {
+      setSubTab('vol1');
+      setSelectedMapId(initialMapId);
+    }
+    setActivePuzzleId(null);
+    setSelectedOptionIds([]);
+  }, [initialMapId]);
+
   const visibleVol5Chain = isOriginalImperialCityDiscovered(state)
     ? [...VOLUME5_BORDERLAND_CHAIN, VOLUME5_ORIGINAL_IMPERIAL_CITY_MAP_ID]
     : VOLUME5_BORDERLAND_CHAIN;
@@ -345,7 +388,7 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
     setFeedback(null);
   };
 
-  const handleNodeAction = (nodeId: string, puzzleId?: string) => {
+  const handleNodeAction = (nodeId: string, _puzzleId?: string) => {
     const res = onInvestigateNode(nodeId);
     setFeedback({ ok: res.ok, text: res.message });
     if (res.needsPuzzleId) {
@@ -364,10 +407,6 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
     if (res.redirectSkillId) {
       onNavigateToSkill(res.redirectSkillId);
       return;
-    }
-    if (puzzleId && !res.ok && EXPLORATION_PUZZLES[puzzleId]) {
-      setActivePuzzleId(puzzleId);
-      setSelectedOptionIds([]);
     }
   };
 
@@ -414,6 +453,18 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
   const currentMainGoalSummary = useMemo(() => {
     const nextPending = mapSummaries.find((s) => s.mainDone < s.mainTotal);
     if (!nextPending) {
+      if (subTab === 'vol10') {
+        return '第十卷《堤坝彼岸·终极古地》十三处域外禁区古迹与解谜已全部贯通！可前往【终极古地】总览查看十卷收束档案与上苍远眺记录。';
+      }
+      if (subTab === 'vol9') {
+        return '第九卷《界海·万界沉浮》十大海域古迹与接引古殿已全部贯通！可前往【终极古地】筹备七步跨越界海堤坝。';
+      }
+      if (subTab === 'vol8_burial') {
+        return '第八卷《独立葬土世界》八大葬土秘境主线已全部贯通！可前往【仙域葬土】推进长生古路双线交汇。';
+      }
+      if (subTab === 'vol8_immortal') {
+        return '第八卷《仙域长生纪元》主线古迹已全部贯通！可前往【界海沉浮】筹备渡舟开启第九卷界海远航。';
+      }
       if (subTab === 'vol7') {
         return '第七卷《异域·边荒烽火与不朽王影》八大战区古迹与解谜已全部贯通！可前往左侧【边荒战局】查看战史终章与下一卷线索。';
       }
@@ -1016,21 +1067,29 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
           <section className="p-4 bg-[#151921] border border-[#C9A96E]/20 rounded-xs space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-serif-title text-sm font-bold text-[#E2C896]">
-                {subTab === 'vol7'
-                  ? '第七卷《异域·边荒烽火与不朽王影》八大战区路线（前线大营 → 防御阵线 → 界壁裂域 → 补给通道 → 古战场深处 → 前沿据点 → 罪州烽火 → 战后遗迹群）'
-                  : subTab === 'vol6'
-                    ? '第六卷《异域·不朽王族》七大战区路线（天渊跨界 → 黑砂集安全聚落 → 王族外围与祖地遗迹 → 帝族历史封存区外围）'
-                    : subTab === 'vol5'
-                      ? '第五卷《九天十地·边荒帝关前奏》星图路线（九天外域 → 遗民谷 → 古战线 → 帝关正门 → 原始帝城）'
-                      : subTab === 'xiangu'
-                        ? '仙古遗地四层递进路线（外围遗迹 → 古代战场 → 传承区域 → 核心遗迹，严守九天十地伏笔边界）'
-                        : subTab === 'vol4'
-                          ? '第四卷《三千道州》九大核心站路线（接引古殿 → 七大道州 → 天神书院外山，原创道州均标注提示）'
-                          : subTab === 'vol3'
-                            ? '第三卷《下界八域》八大古域路线（逐域开放、自由重返，已重复清理区域自动启防刷收益递减）'
-                            : subTab === 'vol2'
-                              ? '第二卷《北海鲲鹏巢》五层探索路线（需先通关第一卷获取初步探索资格并达炼虚期）'
-                              : '第一卷探索路线树（主线必需 A 类决定区域推进，B/C 支线隐藏绝不卡关）'}
+                {subTab === 'vol10'
+                  ? '第十卷《堤坝彼岸·终极古地》十三处域外路线（堤坝彼岸五区 → 黑暗之地四域 → 终极古地四境 · 上苍通道保持严封）'
+                  : subTab === 'vol9'
+                    ? '第九卷《界海·万界沉浮》十大海域路线（筹备港 → 初始航道 → 六大破碎世界 → 接引古殿 → 黑潮海域 → 堤坝前沿）'
+                    : subTab === 'vol8_burial'
+                      ? '第八卷《独立葬土世界》八大秘境路线（葬族聚落安全枢纽 → 古葬坑 → 万物土脉 → 生死古渊 → 葬王古殿外围）'
+                      : subTab === 'vol8_immortal'
+                        ? '第八卷《仙域长生纪元》仙域与长生古路路线（接引净土 → 古老仙城 → 仙药古谷 → 法则碑林 → 长生古路前段）'
+                        : subTab === 'vol7'
+                          ? '第七卷《异域·边荒烽火与不朽王影》八大战区路线（前线大营 → 防御阵线 → 界壁裂域 → 补给通道 → 古战场深处 → 前沿据点 → 罪州烽火 → 战后遗迹群）'
+                          : subTab === 'vol6'
+                            ? '第六卷《异域·不朽王族》七大战区路线（天渊跨界 → 黑砂集安全聚落 → 王族外围与祖地遗迹 → 帝族历史封存区外围）'
+                            : subTab === 'vol5'
+                              ? '第五卷《九天十地·边荒帝关前奏》星图路线（九天外域 → 遗民谷 → 古战线 → 帝关正门 → 原始帝城）'
+                              : subTab === 'xiangu'
+                                ? '仙古遗地四层递进路线（外围遗迹 → 古代战场 → 传承区域 → 核心遗迹，严守九天十地伏笔边界）'
+                                : subTab === 'vol4'
+                                  ? '第四卷《三千道州》九大核心站路线（接引古殿 → 七大道州 → 天神书院外山，原创道州均标注提示）'
+                                  : subTab === 'vol3'
+                                    ? '第三卷《下界八域》八大古域路线（逐域开放、自由重返，已重复清理区域自动启防刷收益递减）'
+                                    : subTab === 'vol2'
+                                      ? '第二卷《北海鲲鹏巢》五层探索路线（需先通关第一卷获取初步探索资格并达炼虚期）'
+                                      : '第一卷探索路线树（主线必需 A 类决定区域推进，B/C 支线隐藏绝不卡关）'}
               </h2>
               <span className="text-[11px] text-[#8E8677] font-num">
                 已完成节点：{exp.completedNodes.length} · 剧情标记：{state.lore.plotFlags.length}

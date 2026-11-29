@@ -71,14 +71,17 @@ function rollClueFortune(
   if (roll < 0.56) {
     const pool =
       tier >= 22
-        ? ['mat_true_immortal_dew', 'mat_gold_immortal_marrow', 'mat_daluo_dao_essence']
+        ? ['mat_xiangu_essence', 'mat_exotic_blood', 'mat_daluo_immortal_herb', 'mat_immortal_spirit_koi']
         : tier >= 15
-          ? ['mat_void_star_sand', 'mat_fusion_yin_yang', 'mat_mahayana_lotus']
+          ? ['mat_void_star_sand', 'mat_spirit_ironwood_core', 'mat_mahayana_dew_lotus', 'mat_tribulation_beast_marrow']
           : tier >= 10
-            ? ['mat_spirit_herb', 'mat_golden_core_lotus', 'mat_beihai_ice_marrow']
-            : ['mat_ancient_beast_bone', 'mat_spirit_herb', 'mat_iron_ore'];
-    const valid = pool.filter((id) => ITEMS[id]);
-    const pickId = valid[Math.floor(rng() * valid.length) % valid.length] ?? 'mat_spirit_herb';
+            ? ['herb_fire_lotus', 'mat_primordial_blood', 'ore_spirit_jade', 'mat_demon_core']
+            : ['mat_wilderness_bone', 'herb_ginseng', 'ore_xuan_iron', 'mat_beast_hide'];
+    const valid = pool.filter((id) => Boolean(ITEMS[id]));
+    const pickId =
+      valid.length > 0
+        ? valid[Math.floor(rng() * valid.length) % valid.length]
+        : 'herb_ginseng';
     const qty = Math.max(1, Math.min(5, Math.floor(1 + tier / 6)));
     addItemToInventory(state, pickId, qty);
     return {

@@ -8,17 +8,21 @@ import { BaseAttributes, BossCategory, ElementType, GameState, SkillId } from '.
 import { syncAllWorldLore } from './characterAppearanceSystem';
 import { ensureCombatBuildState } from './combatBuildSystem';
 import { rollSpiritRoots, upgradeSpiritRootQuality } from './elementSystem';
+import { getMapExplorationStatus } from './explorationSystem';
 import { getItemCount, removeItemFromInventory } from './inventorySystem';
 import {
   getDisplayItem,
   getDisplayMap,
   getDisplayRealm,
   isModEnabled,
+  isTechniqueActive,
 } from './modSystem';
 import {
   appendLog,
+  autoOfferMainQuests,
   checkAndGrantAchievements,
   notifyQuestEvent,
+  syncQuestProgress,
   syncUnlockedMaps,
 } from './questSystem';
 import {
@@ -81,6 +85,28 @@ export {
   sanitizePlayerAttributes,
 };
 
+/**
+ * Appendix 3: Progressive Ancient Ruins Exploration breakthrough gates (Mod-ONLY).
+ * Every target realm 15..28 maps to an already-reachable volume map so there is ZERO circular deadlock,
+ * while Vanilla (Mod OFF) 30-realm progression remains 100% untouched.
+ */
+export const MOD_REALM_EXPLORATION_GATES: Record<number, string> = {
+  15: 'stone_village',
+  16: 'great_wilderness',
+  17: 'baiduan_mountain',
+  18: 'kunpeng_nest',
+  19: 'region_huang',
+  20: 'upper_ascension_gate',
+  21: 'xiangu_layer1_outer',
+  22: 'v5_imperial_pass_citadel',
+  23: 'v6_exotic_border_wastes',
+  24: 'v7_imperial_frontline_camp',
+  25: 'v8_id_reception_land',
+  26: 'v9_sea_initial_channel',
+  27: 'v9_guiding_palace_hub',
+  28: 'v10_dam_landing_anchor',
+};
+
 export interface BreakthroughCheckItem {
   label: string;
   met: boolean;
@@ -90,6 +116,8 @@ export interface BreakthroughCheckItem {
   bossMapId?: string;
   bossMapName?: string;
   bossMapUnlocked?: boolean;
+  explorationMapId?: string;
+  explorationMapName?: string;
 }
 
 export interface BreakthroughCheckResult {
@@ -365,6 +393,34 @@ export function checkBreakthroughRequirements(state: GameState): BreakthroughChe
     }
   }
 
+  // Appendix 3: Mod-only progressive Ancient Ruins Exploration breakthrough gates (realmIndex 15..28)
+  if (isModEnabled(state, 'perfect_zhetian')) {
+    const gateMapId = MOD_REALM_EXPLORATION_GATES[state.realmIndex + 1];
+    if (gateMapId && MAPS[gateMapId]) {
+      const expStatus = getMapExplorationStatus(state, gateMapId);
+      const mapName = getDisplayMap(state, gateMapId).name;
+      const expMet =
+        expStatus.mainTotal > 0
+          ? expStatus.mainDone >= expStatus.mainTotal
+          : expStatus.abComplete;
+      checks.push({
+        label: `古迹探索：${mapName}`,
+        met: expMet,
+        detail:
+          expStatus.mainTotal > 0
+            ? `主线探索 ${expStatus.mainDone} / ${expStatus.mainTotal}`
+            : expMet
+              ? '已完成探索'
+              : '尚未完成探索',
+        explorationMapId: gateMapId,
+        explorationMapName: mapName,
+      });
+      if (!expMet) {
+        reasons.push(`需先完成【${mapName}】古迹主线探索（${expStatus.mainDone}/${expStatus.mainTotal}）`);
+      }
+    }
+  }
+
   return {
     canBreakthrough: reasons.length === 0,
     isMaxRealm: false,
@@ -452,7 +508,9 @@ export function attemptRealmBreakthrough(
     syncAllWorldLore(state);
   }
   syncUnlockedMaps(state);
+  autoOfferMainQuests(state);
   notifyQuestEvent(state, { type: 'realm', realmIndex: state.realmIndex });
+  syncQuestProgress(state);
   checkAndGrantAchievements(state);
 
   return { ok: true, awakenedImmortal, newRealmName: nextRealm.fullName };
@@ -557,7 +615,9 @@ export function useConsumableItem(
       return { ok: true, message: '功法熟练度提升！' };
     }
     const maxSlots = getUnlockedTechniqueSlots(state.realmIndex);
-    const equippedCount = Object.values(state.techniques).filter((t) => t.equipped).length;
+    const equippedCount = Object.values(state.techniques).filter(
+      (t) => t.equipped && isTechniqueActive(state, t.id)
+    ).length;
     state.techniques[eff.unlockTechniqueId] = {
       id: eff.unlockTechniqueId,
       level: 1,
@@ -663,12 +723,14 @@ export function unlockTechnique(state: GameState, techId: string): boolean {
   if (!TECHNIQUES[techId]) return false;
   if (state.techniques[techId]) return false;
   const maxSlots = getUnlockedTechniqueSlots(state.realmIndex);
-  const equippedCount = Object.values(state.techniques).filter((t) => t.equipped).length;
+  const equippedCount = Object.values(state.techniques).filter(
+    (t) => t.equipped && isTechniqueActive(state, t.id)
+  ).length;
   state.techniques[techId] = {
     id: techId,
     level: 1,
     proficiency: 0,
-    equipped: equippedCount < maxSlots,
+    equipped: isTechniqueActive(state, techId) && equippedCount < maxSlots,
   };
   if (!state.codex.techniques.includes(techId)) {
     state.codex.techniques.push(techId);
@@ -682,12 +744,17 @@ export function toggleTechniqueEquip(
 ): { ok: boolean; reason?: string } {
   const tp = state.techniques[techId];
   if (!tp) return { ok: false, reason: '尚未习得此功法。' };
+  if (!isTechniqueActive(state, techId)) {
+    return { ok: false, reason: '该扩展 Mod 功法在当前状态下未激活。' };
+  }
   if (tp.equipped) {
     tp.equipped = false;
     return { ok: true };
   }
   const maxSlots = getUnlockedTechniqueSlots(state.realmIndex);
-  const currentEquipped = Object.values(state.techniques).filter((t) => t.equipped).length;
+  const currentEquipped = Object.values(state.techniques).filter(
+    (t) => t.equipped && isTechniqueActive(state, t.id)
+  ).length;
   if (currentEquipped >= maxSlots) {
     return { ok: false, reason: `当前境界最多同时运转 ${maxSlots} 门功法，请先卸下其他功法。` };
   }

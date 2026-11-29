@@ -88,6 +88,16 @@ export function checkBossAvailability(
   return { available: true };
 }
 
+export function stopActivityIfLeavingCombatMap(state: GameState, nextMapId: string): boolean {
+  if (state.activity.type === 'combat' && state.activity.mapId !== nextMapId) {
+    state.activity = { type: 'idle' };
+    state.combat.activeMonsterId = null;
+    state.combat.respawnTimer = 0;
+    return true;
+  }
+  return false;
+}
+
 export function startCombatActivity(
   state: GameState,
   mapId: string,

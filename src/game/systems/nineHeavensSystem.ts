@@ -35,7 +35,7 @@ import {
 } from './inventorySystem';
 import { getDisplayMap, isModEnabled } from './modSystem';
 import { grantPlotFlag } from './plotProgressSystem';
-import { acceptQuest, appendLog, syncUnlockedMaps } from './questSystem';
+import { acceptQuest, appendLog, syncQuestProgress, syncUnlockedMaps } from './questSystem';
 import { computeDerivedStats } from './statsSystem';
 
 const CONTRIBUTION_CYCLE_WINDOW_MS = 10 * 60 * 1000; // 10-minute anti-exploit cycle window
@@ -289,11 +289,12 @@ export function enterNineHeavens(
   }
 
   if (!state.quests['q_v5_main_1_xiangu_inquiry']) {
-    acceptQuest(state, 'q_v5_main_1_xiangu_inquiry');
+    acceptQuest(state, 'q_v5_main_1_xiangu_inquiry', { bypassPrereqs: true });
   }
 
   syncNineHeavensProgress(state);
   syncUnlockedMaps(state);
+  syncQuestProgress(state);
 
   const msg =
     '已承接天神书院仙古断代调查密令，正式踏入第五卷《九天十地·边荒帝关前奏》！仙古遗民谷与边荒诸域已于九天星图显露。';
@@ -452,6 +453,7 @@ export function performRemnantClanAction(
   }
 
   syncNineHeavensProgress(state);
+  syncQuestProgress(state);
 
   const msg = `完成【${clanDef.name}】·「${meta.label}」：信任度提升至 ${prog.trust}/100（${REMNANT_ATTITUDE_META[prog.attitude].label}）。${extraNote}`;
   nh.lastActionNote = msg;
@@ -503,6 +505,7 @@ export function chooseRemnantStanceDialogue(
   prog.attitude = getAttitudeFromTrust(prog.trust);
   syncSinBloodTruthStage(state);
   syncNineHeavensProgress(state);
+  syncQuestProgress(state);
 
   const msg = `与【${clanDef.name}】立场对话：${choice.replyLine}（当前信任 ${prog.trust}/100 · ${choice.nonSoftlockNote}）`;
   nh.lastActionNote = msg;
@@ -577,6 +580,7 @@ export function repairAncientFormation(
   }
 
   syncNineHeavensProgress(state);
+  syncQuestProgress(state);
 
   const msg = `成功修复【${def.name}】${hasSkillDiscount ? '（生活技能娴熟，材料消耗减半）' : ''}！获得帝关贡献 +${contrib}，边荒战役护阵加成 +${Math.round(def.defenseBonusPct * 100)}%！`;
   nh.lastActionNote = msg;
@@ -603,7 +607,10 @@ export function grantImperialContribution(
 
   let mult = 1.0;
   if (kind === 'repeatable') {
-    if (now - nh.lastContributionResetAt >= CONTRIBUTION_CYCLE_WINDOW_MS) {
+    if (
+      now < nh.lastContributionResetAt ||
+      now - nh.lastContributionResetAt >= CONTRIBUTION_CYCLE_WINDOW_MS
+    ) {
       nh.contributionCycleCounter = 0;
       nh.lastContributionResetAt = now;
     }
@@ -658,11 +665,12 @@ export function qualifyForImperialPass(
     state.exploration.discoveredMaps.push('v5_imperial_pass_citadel');
   }
   if (!state.quests['q_v5_main_3_imperial_pass_oic'] && state.quests['q_v5_main_2_borderland_march']?.status === 'claimed') {
-    acceptQuest(state, 'q_v5_main_3_imperial_pass_oic');
+    acceptQuest(state, 'q_v5_main_3_imperial_pass_oic', { bypassPrereqs: true });
   }
 
   syncNineHeavensProgress(state);
   syncUnlockedMaps(state);
+  syncQuestProgress(state);
 
   const msg = '边荒功绩核验通过！你已获得【帝关正式通行资格】，核心据点【九天十地·帝关】全面开放！';
   nh.lastActionNote = msg;
@@ -710,6 +718,7 @@ export function visitImperialPassZone(
   );
 
   syncNineHeavensProgress(state);
+  syncQuestProgress(state);
 
   const msg = `巡查帝关【${zone.name}】完成！获得帝关贡献 +${contribGain}${
     zone.id === 'dg_ancient_steles'
@@ -767,6 +776,7 @@ export function purchaseImperialPassShopItem(
   const msg = `消耗 ${item.costContribution} 帝关贡献，成功兑换【${item.name}】！`;
   nh.lastActionNote = msg;
   appendLog(state, 'loot', msg, 'gold');
+  syncQuestProgress(state);
   return { ok: true, message: msg };
 }
 
@@ -915,6 +925,7 @@ export function runBorderlandCampaign(
   }
 
   syncNineHeavensProgress(state);
+  syncQuestProgress(state);
 
   const msg = `单人边荒战役【${def.name}】告捷（耗时 ${roundsUsed}/${def.maxRounds} 回合，协同 ${def.alliedSquadName}）！获得帝关贡献 +${contribGain}、守军物资 +${def.rewards.garrisonSupply}、将领评价 +${isFirstClear ? def.rewards.npcEvaluation : Math.round(def.rewards.npcEvaluation * 0.3)}！`;
   nh.lastCampaignReport = {
@@ -1019,6 +1030,7 @@ export function advanceOriginalImperialCityStage(
 
   syncNineHeavensProgress(state);
   syncUnlockedMaps(state);
+  syncQuestProgress(state);
 
   const msg = `原始帝城隐藏线推进至【${stageDef.title}】：${stageDef.narrativeText}`;
   nh.lastActionNote = msg;
@@ -1090,6 +1102,7 @@ export function interactMengTianzhengGuidance(
   const msg = `【孟天正指引 ${nextStep.stage}/3 · ${nextStep.title}】${nextStep.dialogue}`;
   nh.lastActionNote = msg;
   appendLog(state, 'quest', msg, 'gold');
+  syncQuestProgress(state);
   return { ok: true, stage: nextStep.stage, message: msg };
 }
 
@@ -1160,6 +1173,7 @@ export function interactShiHaoBorderland(
   const msg = `【石昊同行 ${nextStep.stage}/3 · ${nextStep.title}】${nextStep.dialogue}`;
   nh.lastActionNote = msg;
   appendLog(state, 'quest', msg, 'jade');
+  syncQuestProgress(state);
   return { ok: true, stage: nextStep.stage, message: msg, replacesCanonStory: false };
 }
 

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { COMBAT_STYLES } from '../game/data/combatStylesData';
 import { getRealmByIndex } from '../game/data/realms';
 import { TALENTS } from '../game/data/talentsData';
@@ -16,6 +16,7 @@ import {
   checkVirtualGodEntry,
   ensureVirtualGodRealmState,
   getAllVirtualGodZonesStatus,
+  getEffectiveVirtualGodFatigue,
   getVirtualGodLeaderboards,
   VirtualGodTrialRunResult,
 } from '../game/systems/virtualGodRealmSystem';
@@ -108,8 +109,15 @@ export const VirtualGodRealmView: React.FC<VirtualGodRealmViewProps> = ({
     [vgr.realmRecords]
   );
 
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  useEffect(() => {
+    const id = window.setInterval(() => setNowMs(Date.now()), 5000);
+    return () => window.clearInterval(id);
+  }, []);
+
   const alreadyRecordedCurrentRealm = Boolean(vgr.realmRecords[state.realmIndex]);
-  const fatiguePct = Math.min(100, Math.round((vgr.fatigue / Math.max(1, vgr.maxFatigue)) * 100));
+  const effectiveFatigue = getEffectiveVirtualGodFatigue(state, nowMs);
+  const fatiguePct = Math.min(100, Math.round((effectiveFatigue / Math.max(1, vgr.maxFatigue)) * 100));
 
   return (
     <div data-testid="virtual-god-realm-view" className="space-y-6">
@@ -243,7 +251,7 @@ export const VirtualGodRealmView: React.FC<VirtualGodRealmViewProps> = ({
               <div className="flex items-center justify-between text-[11px] text-[#8E8677]">
                 <span>精神投影疲劳</span>
                 <span className="font-num text-[#D6CEBE]">
-                  {vgr.fatigue}/{vgr.maxFatigue}
+                  {effectiveFatigue}/{vgr.maxFatigue}
                 </span>
               </div>
               <div className="h-2 bg-[#0F1218] rounded-xs overflow-hidden mt-2">

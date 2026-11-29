@@ -11,7 +11,7 @@ import { appendSeaVoyageLog, applyDarkErosion, ensureSeaOfRealmsState } from './
 import { addItemToInventory, getItemCount } from './inventorySystem';
 import { isModEnabled } from './modSystem';
 import { grantPlotFlag } from './plotProgressSystem';
-import { appendLog } from './questSystem';
+import { appendLog, syncQuestProgress } from './questSystem';
 
 // =========================================================================
 // 1. Principle 1: Realm Breakthroughs Unlock Real Mechanical Capabilities
@@ -388,6 +388,7 @@ export function interactFragmentAnomaly(
     sea.lastActionNote = msg;
     appendSeaVoyageLog(sea, 'fragment', msg, now);
     if (completedNow) appendLog(state, 'realm', msg, 'rare');
+    if (rewardGranted || completedNow) syncQuestProgress(state);
     return {
       ok: true,
       fragmentId,
@@ -414,7 +415,9 @@ export function interactFragmentAnomaly(
     const spaceLawLv = state.immortalDomain?.lawLevels?.space ?? 0;
     const isAgilityStyle = state.combatBuild?.activeStyleId === 'agility';
     const stabilityWear = Math.max(1, 4 - (isAgilityStyle ? 1 : 0) - (spaceLawLv >= 2 ? 1 : 0) - (oldSynergy.anomalyPowerBonusPct >= 0.08 ? 1 : 0));
-    sea.boat.stability = Math.max(10, sea.boat.stability - stabilityWear);
+    if (sea.boat.crafted) {
+      sea.boat.stability = Math.min(sea.boat.maxStability, Math.max(0, sea.boat.stability - stabilityWear));
+    }
     fs.floatingAnchorsCalibrated += 1;
     addItemToInventory(state, 'mat_v9_space_shard', 1);
     sea.voyageMarks += 35;
@@ -433,6 +436,7 @@ export function interactFragmentAnomaly(
     sea.lastActionNote = msg;
     appendSeaVoyageLog(sea, 'fragment', msg, now);
     if (completedNow) appendLog(state, 'realm', msg, 'rare');
+    syncQuestProgress(state);
     return {
       ok: true,
       fragmentId,
@@ -467,6 +471,7 @@ export function interactFragmentAnomaly(
     sea.lastActionNote = msg;
     appendSeaVoyageLog(sea, 'fragment', msg, now);
     if (completedNow) appendLog(state, 'realm', msg, 'rare');
+    if (rewardGranted || completedNow) syncQuestProgress(state);
     return {
       ok: true,
       fragmentId,
@@ -520,6 +525,7 @@ export function interactFragmentAnomaly(
     sea.lastActionNote = msg;
     appendSeaVoyageLog(sea, 'fragment', msg, now);
     if (completedNow) appendLog(state, 'realm', msg, 'rare');
+    if (rewardGranted || completedNow) syncQuestProgress(state);
     return {
       ok: true,
       fragmentId,
@@ -625,6 +631,7 @@ export function interactFragmentAnomaly(
     sea.lastActionNote = msg;
     appendSeaVoyageLog(sea, 'fragment', msg, now);
     appendLog(state, 'realm', msg, 'rare');
+    syncQuestProgress(state);
     return {
       ok: true,
       fragmentId,
@@ -666,6 +673,7 @@ export function interactFragmentAnomaly(
   sea.lastActionNote = msg;
   appendSeaVoyageLog(sea, 'fragment', msg, now);
   if (completedNow) appendLog(state, 'realm', msg, 'rare');
+  syncQuestProgress(state);
   return {
     ok: true,
     fragmentId,

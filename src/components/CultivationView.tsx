@@ -28,6 +28,7 @@ interface CultivationViewProps {
   onRefineRoot: (el: ElementType) => void;
   onGoToItemSource: (itemId: string) => void;
   onGoToTrialBoss: (bossId: string, mapId?: string) => void;
+  onGoToExplorationMap?: (mapId: string) => void;
 }
 
 export const CultivationView: React.FC<CultivationViewProps> = ({
@@ -40,6 +41,7 @@ export const CultivationView: React.FC<CultivationViewProps> = ({
   onRefineRoot,
   onGoToItemSource,
   onGoToTrialBoss,
+  onGoToExplorationMap,
 }) => {
   const currentRealm = getDisplayRealm(state, state.realmIndex);
   const nextRealm =
@@ -181,6 +183,17 @@ export const CultivationView: React.FC<CultivationViewProps> = ({
                               : c.bossMapName
                                 ? `查看【${c.bossMapName}】解锁条件`
                                 : '前往挑战首领'}
+                          </button>
+                        )}
+                        {!c.met && c.explorationMapId && onGoToExplorationMap && (
+                          <button
+                            type="button"
+                            data-testid={`breakthrough-explore-${c.explorationMapId}`}
+                            onClick={() => onGoToExplorationMap(c.explorationMapId!)}
+                            aria-label={`${c.label}：前往探索`}
+                            className="px-2 py-0.5 text-[11px] font-medium rounded-xs border bg-[#192522] text-[#7EC8A7] border-[#4C9A7A]/60 hover:bg-[#4C9A7A] hover:text-[#0D1114] transition-colors cursor-pointer whitespace-nowrap"
+                          >
+                            前往【{c.explorationMapName ?? '古迹'}】探索
                           </button>
                         )}
                       </div>

@@ -550,6 +550,11 @@ export const BorderWarView: React.FC<BorderWarViewProps> = ({
               <div className="grid gap-3 md:grid-cols-2">
                 {WAR_MISSIONS.map((m) => {
                   const rec = bw.missionRecords[m.id];
+                  const prereqMission = m.prereqMissionId
+                    ? WAR_MISSIONS.find((x) => x.id === m.prereqMissionId)
+                    : undefined;
+                  const prereqMet =
+                    !m.prereqMissionId || (bw.missionRecords[m.prereqMissionId]?.clears ?? 0) > 0;
                   const chosenApproach =
                     selectedApproaches[m.id] ?? m.approaches[0].approach;
                   const appDef =
@@ -557,7 +562,14 @@ export const BorderWarView: React.FC<BorderWarViewProps> = ({
                   const tagMeta = WAR_STORY_TAG_META[m.storyTag];
 
                   return (
-                    <div key={m.id} className="rounded-lg border border-[#2e261f] bg-black/35 p-3.5 text-xs space-y-2">
+                    <div
+                      key={m.id}
+                      className={`rounded-lg border p-3.5 text-xs space-y-2 ${
+                        prereqMet
+                          ? 'border-[#2e261f] bg-black/35'
+                          : 'border-[#29211d] bg-black/20 opacity-80'
+                      }`}
+                    >
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <div className="flex items-center gap-1.5 flex-wrap">
@@ -571,13 +583,23 @@ export const BorderWarView: React.FC<BorderWarViewProps> = ({
                           </div>
                           <div className="font-bold text-sm text-amber-100 mt-1">{m.name}</div>
                         </div>
-                        {rec && rec.clears > 0 && (
+                        {rec && rec.clears > 0 ? (
                           <span className="px-2 py-0.5 rounded bg-emerald-900/50 text-emerald-200 text-[11px] shrink-0">
                             通关 {rec.clears} · 最佳 {rec.bestRating}
                           </span>
-                        )}
+                        ) : !prereqMet ? (
+                          <span className="px-2 py-0.5 rounded bg-amber-950/60 border border-amber-700/50 text-amber-200 text-[11px] shrink-0 flex items-center gap-1">
+                            <Lock className="w-3 h-3" />
+                            前置未破
+                          </span>
+                        ) : null}
                       </div>
                       <p className="text-stone-300 leading-relaxed">{m.description}</p>
+                      {!prereqMet && prereqMission && (
+                        <div className="text-[11px] text-amber-300/90 bg-amber-950/30 border border-amber-800/40 rounded px-2 py-1">
+                          需先完成前置战线任务：【{prereqMission.name}】
+                        </div>
+                      )}
                       <div className="grid grid-cols-2 gap-1.5">
                         {m.approaches.map((a) => (
                           <button
@@ -602,10 +624,13 @@ export const BorderWarView: React.FC<BorderWarViewProps> = ({
                       <button
                         type="button"
                         data-testid={`exec-mission-${m.id}`}
+                        disabled={!prereqMet}
                         onClick={() => onExecuteMission(m.id, chosenApproach)}
-                        className="w-full py-1.5 rounded bg-rose-800/80 hover:bg-rose-700 text-white font-semibold"
+                        className="w-full py-1.5 rounded bg-rose-800/80 hover:bg-rose-700 disabled:bg-stone-800 disabled:text-stone-500 disabled:cursor-not-allowed text-white font-semibold"
                       >
-                        以【{appDef.label}】执行任务（首通战功 +{m.rewards.warMerit}）
+                        {prereqMet
+                          ? `以【${appDef.label}】执行任务（首通战功 +${m.rewards.warMerit}）`
+                          : `需先完成前置任务【${prereqMission?.name ?? m.prereqMissionId}】`}
                       </button>
                     </div>
                   );

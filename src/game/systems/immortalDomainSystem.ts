@@ -33,11 +33,12 @@ import {
   ImmortalFactionId,
   ImmortalLawId,
 } from '../types';
+import { stopActivityIfLeavingCombatMap } from './combatSystem';
 import { AuraPressureEncounter } from './historicalClueSystem';
 import { addItemToInventory, getItemCount, removeItemFromInventory } from './inventorySystem';
 import { isModEnabled } from './modSystem';
 import { grantPlotFlag } from './plotProgressSystem';
-import { acceptQuest, appendLog, syncUnlockedMaps } from './questSystem';
+import { acceptQuest, appendLog, syncQuestProgress, syncUnlockedMaps } from './questSystem';
 import { computeDerivedStats } from './statsSystem';
 
 const COMMISSION_CYCLE_WINDOW_MS = 10 * 60 * 1000;
@@ -153,6 +154,9 @@ function unlockV8MapSafely(state: GameState, mapId: string): void {
   if (!state.unlockedMaps.includes(mapId)) {
     state.unlockedMaps.push(mapId);
   }
+  if (state.exploration && !state.exploration.discoveredMaps.includes(mapId)) {
+    state.exploration.discoveredMaps.push(mapId);
+  }
 }
 
 function grantTitleIfNew(state: GameState, title: string): void {
@@ -161,6 +165,21 @@ function grantTitleIfNew(state: GameState, title: string): void {
     state.combatBuild.unlockedTitles.push(title);
   }
   state.combatBuild.activeTitle = title;
+}
+
+function settleImmortalCh5Finale(state: GameState): void {
+  const idState = ensureImmortalDomainState(state);
+  if (!idState.completedChapters.includes(5)) idState.completedChapters.push(5);
+  idState.seaOfRealmsCoordsDiscovered = true;
+  grantPlotFlag(state, 'flag_v9_sea_of_realms_coords');
+  grantTitleIfNew(state, '长生古路探道者');
+  const msKey = 'v8_ch5_finale';
+  if (!idState.claimedMilestoneIds.includes(msKey)) {
+    idState.claimedMilestoneIds.push(msKey);
+    idState.immortalTokens += 180;
+    idState.burialTokens += 180;
+    state.cultivationXp += 900000000;
+  }
 }
 
 export function getTotalImmortalLawLevels(idState: ImmortalDomainState): number {
@@ -227,7 +246,7 @@ export function enterImmortalDomain(
     unlockV8MapSafely(state, mapId);
   }
   if (!state.quests['q_v8_main_1_immortal_reception']) {
-    acceptQuest(state, 'q_v8_main_1_immortal_reception');
+    acceptQuest(state, 'q_v8_main_1_immortal_reception', { bypassPrereqs: true });
   }
 
   const msg =
@@ -236,6 +255,7 @@ export function enterImmortalDomain(
   appendImmortalLog(idState, 'immortal', msg, now);
   appendLog(state, 'realm', msg, 'rare');
   syncUnlockedMaps(state);
+  syncQuestProgress(state);
   return { ok: true, message: msg };
 }
 
@@ -262,7 +282,7 @@ export function enterBurialGroundBranch(
     unlockV8MapSafely(state, mapId);
   }
   if (!state.quests['q_v8_main_2_burial_myriad_earth']) {
-    acceptQuest(state, 'q_v8_main_2_burial_myriad_earth');
+    acceptQuest(state, 'q_v8_main_2_burial_myriad_earth', { bypassPrereqs: true });
   }
   if (idState.currentChapter < 3) {
     if (!idState.completedChapters.includes(2)) idState.completedChapters.push(2);
@@ -274,6 +294,7 @@ export function enterBurialGroundBranch(
   appendImmortalLog(idState, 'burial', msg, now);
   appendLog(state, 'realm', msg, 'gold');
   syncUnlockedMaps(state);
+  syncQuestProgress(state);
   return { ok: true, message: msg };
 }
 
@@ -291,7 +312,7 @@ export function advanceImmortalChapter(
 
   const cur = idState.currentChapter;
   if (cur === 5) {
-    if (idState.seaOfRealmsCoordsDiscovered) {
+    if (idState.seaOfRealmsCoordsDiscovered && idState.claimedMilestoneIds.includes('v8_ch5_finale')) {
       return {
         ok: true,
         chapter: 5,
@@ -305,22 +326,13 @@ export function advanceImmortalChapter(
         message: `完成第五章终章需先在【长生古路】完成前段全部 5 段勘测（当前 ${idState.longevityRoadStage}/5）。`,
       };
     }
-    if (!idState.completedChapters.includes(5)) idState.completedChapters.push(5);
-    idState.seaOfRealmsCoordsDiscovered = true;
-    grantPlotFlag(state, 'flag_v9_sea_of_realms_coords');
-    grantTitleIfNew(state, '长生古路探道者');
-    const msKey = 'v8_ch5_finale';
-    if (!idState.claimedMilestoneIds.includes(msKey)) {
-      idState.claimedMilestoneIds.push(msKey);
-      idState.immortalTokens += 180;
-      idState.burialTokens += 180;
-      state.cultivationXp += 900000000;
-    }
+    settleImmortalCh5Finale(state);
     const msg =
       '第八卷终章【长生古路】圆满达成！荣获【长生古路探道者】称号并录得通往界海的初步星标（完整界海与终极古地严格保持封印）。';
     idState.lastActionNote = msg;
     appendImmortalLog(idState, 'road', msg, now);
     appendLog(state, 'realm', msg, 'rare');
+    syncQuestProgress(state);
     return { ok: true, chapter: 5, message: msg };
   }
 
@@ -372,7 +384,7 @@ export function advanceImmortalChapter(
     idState.longevityRoadUnlocked = true;
     grantPlotFlag(state, 'flag_v8_longevity_road_unlocked');
     if (!state.quests['q_v8_main_3_longevity_road']) {
-      acceptQuest(state, 'q_v8_main_3_longevity_road');
+      acceptQuest(state, 'q_v8_main_3_longevity_road', { bypassPrereqs: true });
     }
   }
 
@@ -385,7 +397,7 @@ export function advanceImmortalChapter(
     idState.burialEnteredAt = now;
     idState.burialAuraAdaptation = Math.max(idState.burialAuraAdaptation, 25);
     if (!state.quests['q_v8_main_2_burial_myriad_earth']) {
-      acceptQuest(state, 'q_v8_main_2_burial_myriad_earth');
+      acceptQuest(state, 'q_v8_main_2_burial_myriad_earth', { bypassPrereqs: true });
     }
   }
   for (const mapId of nextDef.unlocksMaps) {
@@ -409,6 +421,7 @@ export function advanceImmortalChapter(
   );
   appendLog(state, 'realm', msg, 'gold');
   syncUnlockedMaps(state);
+  syncQuestProgress(state);
   return { ok: true, chapter: nextNum, message: msg };
 }
 
@@ -606,7 +619,10 @@ export function performImmortalFactionCommission(
     return { ok: false, repGained: 0, tokensGained: 0, diminishingFactor: 1, message: '请先开启葬土世界分支后再承接葬族委托！' };
   }
 
-  if (now - idState.lastCommissionCycleResetAt >= COMMISSION_CYCLE_WINDOW_MS) {
+  if (
+    now < idState.lastCommissionCycleResetAt ||
+    now - idState.lastCommissionCycleResetAt >= COMMISSION_CYCLE_WINDOW_MS
+  ) {
     idState.commissionCycleCount = 0;
     idState.lastCommissionCycleResetAt = now;
   }
@@ -627,6 +643,7 @@ export function performImmortalFactionCommission(
     idState.immortalQiAdaptation = Math.min(100, idState.immortalQiAdaptation + 4);
   }
   addItemToInventory(state, fac.commissionRewardItemId, factor >= 0.75 ? 2 : 1);
+  syncQuestProgress(state);
 
   const tokenName = fac.realmSide === 'burial_ground' ? '葬令' : '仙令';
   const msg = `完成【${fac.name}】委托「${fac.commissionLabel}」：声望 +${repGained}，${tokenName} +${tokensGained}${factor < 1 ? `（防刷收益系数 ${Math.round(factor * 100)}%）` : ''}！`;
@@ -683,6 +700,7 @@ export function purchaseImmortalDomainShopItem(
   const msg = `兑换成功：【${item.name}】已收入囊中！`;
   idState.lastActionNote = msg;
   appendImmortalLog(idState, item.costCurrency === 'burialTokens' ? 'burial' : 'immortal', msg, now);
+  syncQuestProgress(state);
   return { ok: true, message: msg };
 }
 
@@ -728,9 +746,11 @@ export function runImmortalDomainTrial(
 
   if (!won) {
     // Safe Retreat: never deletes unique items, preserves >= 60% HP, retreats to nearest safe hub!
-    state.currentHp = Math.max(Math.round(stats.maxHp * 0.6), Math.min(stats.maxHp, state.currentHp));
-    state.currentMapId =
+    const safeHubMapId =
       trial.branch === 'burial_ground' ? 'v8_bg_burial_settlement' : 'v8_id_ancient_city';
+    stopActivityIfLeavingCombatMap(state, safeHubMapId);
+    state.currentHp = Math.max(Math.round(stats.maxHp * 0.6), Math.min(stats.maxHp, state.currentHp));
+    state.currentMapId = safeHubMapId;
     const safeHubName = trial.branch === 'burial_ground' ? '葬族聚落' : '古老仙城';
     const msg = `【${trial.name}】当前道力略逊一筹，已安全撤回${safeHubName}调息（保留 ≥60% 气血、零物品损毁）。建议参悟仙道法则、温养仙器后再战！`;
     idState.lastActionNote = msg;
@@ -758,6 +778,7 @@ export function runImmortalDomainTrial(
   if (trial.rewards.plotFlag) {
     grantPlotFlag(state, trial.rewards.plotFlag);
   }
+  syncQuestProgress(state);
 
   const msg = `成功通关【${trial.name}】${isFirst ? '（首通圆满）' : '（重温试炼）'}！道基更加稳固，珍稀材料与令牌已发放！`;
   idState.lastActionNote = msg;
@@ -963,16 +984,44 @@ export function unlockLongevityRoad(
     return { ok: false, message: `长生古路尚未显现：${miss?.detail ?? '双线核心探索未齐'}` };
   }
   idState.longevityRoadUnlocked = true;
+  // Backfill skipped chapters 1..4 so flags, maps, milestones, and chapter quests stay consistent
+  for (const ch of IMMORTAL_CHAPTERS) {
+    if (ch.chapter <= 4) {
+      if (!idState.completedChapters.includes(ch.chapter)) {
+        idState.completedChapters.push(ch.chapter);
+      }
+      grantPlotFlag(state, ch.grantsPlotFlag);
+      for (const mapId of ch.unlocksMaps) {
+        unlockV8MapSafely(state, mapId);
+      }
+      if (ch.chapter >= 2) {
+        const msKey = `v8_ch_${ch.chapter}_start`;
+        if (!idState.claimedMilestoneIds.includes(msKey)) {
+          idState.claimedMilestoneIds.push(msKey);
+          idState.immortalTokens += 60 + ch.chapter * 15;
+          if (ch.chapter >= 3) idState.burialTokens += 60 + ch.chapter * 15;
+        }
+      }
+    }
+  }
+  if (!state.quests['q_v8_main_2_burial_myriad_earth']) {
+    acceptQuest(state, 'q_v8_main_2_burial_myriad_earth', { bypassPrereqs: true });
+  }
   if (idState.currentChapter < 5) {
-    if (!idState.completedChapters.includes(4)) idState.completedChapters.push(4);
     idState.currentChapter = 5;
+  }
+  const ch5MsKey = 'v8_ch_5_start';
+  if (!idState.claimedMilestoneIds.includes(ch5MsKey)) {
+    idState.claimedMilestoneIds.push(ch5MsKey);
+    idState.immortalTokens += 60 + 5 * 15;
+    idState.burialTokens += 60 + 5 * 15;
   }
   grantPlotFlag(state, 'flag_v8_ch4_dual_converged');
   grantPlotFlag(state, 'flag_v8_ch5_longevity_road_open');
   grantPlotFlag(state, 'flag_v8_longevity_road_unlocked');
   unlockV8MapSafely(state, VOLUME8_LONGEVITY_ROAD_MAP_ID);
   if (!state.quests['q_v8_main_3_longevity_road']) {
-    acceptQuest(state, 'q_v8_main_3_longevity_road');
+    acceptQuest(state, 'q_v8_main_3_longevity_road', { bypassPrereqs: true });
   }
   const msg =
     '仙域青金印与葬土墨金印两界合璧！隐藏区域【长生古路·前段】轰然显现（本卷仅开放前段，完整界海与终极古地保持封印）！';
@@ -980,6 +1029,7 @@ export function unlockLongevityRoad(
   appendImmortalLog(idState, 'road', msg, now);
   appendLog(state, 'realm', msg, 'rare');
   syncUnlockedMaps(state);
+  syncQuestProgress(state);
   return { ok: true, message: msg };
 }
 
@@ -1061,11 +1111,9 @@ export function advanceLongevityRoadStage(
   state.cultivationXp += nextDef.rewardXp;
 
   if (nextDef.stage === 5) {
-    idState.seaOfRealmsCoordsDiscovered = true;
-    if (!idState.completedChapters.includes(5)) idState.completedChapters.push(5);
-    grantPlotFlag(state, 'flag_v9_sea_of_realms_coords');
-    grantTitleIfNew(state, '长生古路探道者');
+    settleImmortalCh5Finale(state);
   }
+  syncQuestProgress(state);
 
   const msg = `【长生古路 ${nextDef.stage}/5 · ${nextDef.title}】${nextDef.narrativeText}`;
   idState.lastActionNote = msg;

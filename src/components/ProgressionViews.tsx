@@ -1,11 +1,9 @@
 import React, { useState } from 'react';
-import { ITEMS, RARITY_META } from '../game/data/items';
-import { MAPS, MONSTERS, NPCS } from '../game/data/maps';
+import { RARITY_META } from '../game/data/items';
 import { getRealmByIndex } from '../game/data/realms';
-import { ACHIEVEMENTS, PETS, QUESTS, SECTS } from '../game/data/techniques';
+import { ACHIEVEMENTS, PETS, SECTS } from '../game/data/techniques';
 import {
   getDisplayItem,
-  getDisplayMap,
   getDisplayMonster,
   getVisibleItems,
   getVisibleMonsters,
@@ -16,6 +14,7 @@ import {
   MOD_PACK_LIST,
 } from '../game/systems/modSystem';
 import { formatCompactCn } from '../game/format';
+import { canAcceptQuest } from '../game/systems/questSystem';
 import { getTechniqueUpgradeCost } from '../game/systems/realmSystem';
 import { exportEncryptedSave } from '../game/systems/saveSystem';
 import { getUnlockedTechniqueSlots } from '../game/systems/statsSystem';
@@ -178,20 +177,13 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
         <div className="space-y-3">
           {getVisibleQuests(state).map((q) => {
             const entry = state.quests[q.id];
-            const prereqMet =
-              !q.prereqQuestId || state.quests[q.prereqQuestId]?.status === 'claimed';
-            const realmMet = (q.reqRealmIndex ?? 0) <= state.realmIndex;
-            const giverMapId = q.giverNpcId ? NPCS[q.giverNpcId]?.mapId : undefined;
-            const giverMap = giverMapId ? MAPS[giverMapId] : undefined;
-            const mapMet = !giverMap?.modId || state.unlockedMaps.includes(giverMap.id);
-            const canAccept = prereqMet && realmMet && mapMet;
-            const lockHint = !prereqMet
-              ? '需先完成前置任务'
-              : !realmMet
-                ? `需境界达到【${getRealmByIndex(q.reqRealmIndex ?? 0).fullName}】`
-                : !mapMet && giverMap
-                  ? `需先解锁区域【${getDisplayMap(state, giverMap.id).name}】`
-                  : '尚未满足接取条件';
+            const canAccept = canAcceptQuest(state, q.id);
+            const lockHint =
+              q.prereqQuestId && state.quests[q.prereqQuestId]?.status !== 'claimed'
+                ? '需先完成前置任务'
+                : (q.reqRealmIndex ?? 0) > state.realmIndex
+                  ? '需提升境界后可接取'
+                  : '需先解锁对应地图后可接取';
             const typeLabel =
               q.type === 'main'
                 ? '主线'

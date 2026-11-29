@@ -1,8 +1,7 @@
 import React from 'react';
 import { ELEMENT_LABELS, ELEMENTS } from '../game/data/realms';
-import { QUESTS } from '../game/data/techniques';
 import { formatCompactCn } from '../game/format';
-import { getDisplayMap, getDisplayRealm } from '../game/systems/modSystem';
+import { getDisplayMap, getDisplayRealm, getVisibleQuests } from '../game/systems/modSystem';
 import {
   getAttributeAllocateIncrements,
   MAX_SINGLE_BASE_ATTRIBUTE,
@@ -72,9 +71,11 @@ export const OverviewCharacterView: React.FC<OverviewCharacterViewProps> = ({
   const xpPct = Math.min(100, (state.xp / Math.max(1, nextXp)) * 100);
   const currentMap = getDisplayMap(state, state.currentMapId);
 
-  const activeMainQuests = QUESTS.filter(
-    (q) => state.quests[q.id]?.status === 'active' || state.quests[q.id]?.status === 'completed'
-  ).slice(0, 2);
+  const activeMainQuests = getVisibleQuests(state)
+    .filter(
+      (q) => state.quests[q.id]?.status === 'active' || state.quests[q.id]?.status === 'completed'
+    )
+    .slice(0, 2);
 
   return (
     <div className="space-y-6">

@@ -4,7 +4,8 @@ import { MAPS, MONSTERS, NPCS } from '../data/maps';
 import { ACHIEVEMENTS, PETS, QUESTS, SECTS, TECHNIQUES } from '../data/techniques';
 import { CombatLogEntry, GameState, QuestDefinition } from '../types';
 import { addItemToInventory, createUid, getItemCount } from './inventorySystem';
-import { getDisplayMap, isModEnabled } from './modSystem';
+import { getDisplayMap, isModEnabled, isTechniqueActive } from './modSystem';
+import { syncAllWorldLore } from './characterAppearanceSystem';
 import { grantPlotFlag } from './plotProgressSystem';
 import { xpForPlayerLevel } from './skillSystem';
 import { computeDerivedStats, getUnlockedTechniqueSlots, grantUnspentAttrPoints } from './statsSystem';
@@ -57,6 +58,7 @@ export function syncUnlockedMaps(state: GameState): void {
   const plotFlags = state.lore?.plotFlags ?? [];
 
   let unlockedAny = false;
+  let unlockedTotal = false;
   do {
     unlockedAny = false;
     for (const map of Object.values(MAPS)) {
@@ -103,9 +105,14 @@ export function syncUnlockedMaps(state: GameState): void {
         const displayMap = getDisplayMap(state, map.id);
         appendLog(state, 'system', `已解锁新区域：【${displayMap.name}】！`, 'jade');
         unlockedAny = true;
+        unlockedTotal = true;
       }
     }
   } while (unlockedAny);
+
+  if (unlockedTotal) {
+    autoOfferMainQuests(state);
+  }
 }
 
 export function checkAndGrantAchievements(state: GameState): void {
@@ -152,31 +159,50 @@ export function checkAndGrantPets(state: GameState): void {
   grantPet('pet_flame_qilin', state.defeatedBosses.includes('crimson_demon_lord'));
 }
 
-export function getAvailableQuests(state: GameState): QuestDefinition[] {
-  return QUESTS.filter((q) => {
-    if (q.modId && !isModEnabled(state, q.modId)) return false;
-    const entry = state.quests[q.id];
-    if (entry) return false;
-    if (q.prereqQuestId && state.quests[q.prereqQuestId]?.status !== 'claimed') {
+export function canAcceptQuest(state: GameState, questId: string): boolean {
+  const q = QUESTS.find((item) => item.id === questId);
+  if (!q) return false;
+  if (q.modId && !isModEnabled(state, q.modId)) return false;
+  if (state.quests[q.id]) return false;
+  if (q.prereqQuestId && state.quests[q.prereqQuestId]?.status !== 'claimed') {
+    return false;
+  }
+  if ((q.reqRealmIndex ?? 0) > state.realmIndex) return false;
+  if (q.giverNpcId) {
+    const giverMapId = NPCS[q.giverNpcId]?.mapId;
+    if (giverMapId && !state.unlockedMaps.includes(giverMapId)) {
       return false;
     }
-    if ((q.reqRealmIndex ?? 0) > state.realmIndex) return false;
-    // Do not prematurely auto-offer quests belonging to locked Mod-only maps.
-    if (q.giverNpcId) {
-      const giverMapId = NPCS[q.giverNpcId]?.mapId;
-      const giverMap = giverMapId ? MAPS[giverMapId] : undefined;
-      if (giverMap?.modId && !state.unlockedMaps.includes(giverMap.id)) {
-        return false;
-      }
-    }
-    return true;
-  });
+  }
+  return true;
 }
 
-export function acceptQuest(state: GameState, questId: string): boolean {
+export function getAvailableQuests(state: GameState): QuestDefinition[] {
+  return QUESTS.filter((q) => canAcceptQuest(state, q.id));
+}
+
+export function autoOfferMainQuests(state: GameState): number {
+  const nextAvailable = getAvailableQuests(state).filter(
+    (q) => q.type === 'main' || q.type === 'breakthrough'
+  );
+  let offered = 0;
+  for (const nq of nextAvailable) {
+    if (acceptQuest(state, nq.id)) {
+      offered += 1;
+    }
+  }
+  return offered;
+}
+
+export function acceptQuest(
+  state: GameState,
+  questId: string,
+  options?: { bypassPrereqs?: boolean }
+): boolean {
   const def = QUESTS.find((q) => q.id === questId);
   if (!def || state.quests[questId]) return false;
   if (def.modId && !isModEnabled(state, def.modId)) return false;
+  if (!options?.bypassPrereqs && !canAcceptQuest(state, questId)) return false;
   state.quests[questId] = {
     questId,
     status: 'active',
@@ -190,7 +216,7 @@ export function acceptQuest(state: GameState, questId: string): boolean {
 export function notifyQuestEvent(
   state: GameState,
   event:
-    | { type: 'kill'; monsterId: string; mapId: string }
+    | { type: 'kill'; monsterId: string; mapId: string; count?: number }
     | { type: 'gather'; itemId: string; count: number }
     | { type: 'craft'; skillId: string; itemId: string; count: number }
     | { type: 'equip'; slot: string }
@@ -207,15 +233,16 @@ export function notifyQuestEvent(
       if (entry.progress[idx] >= obj.required) return;
 
       if (event.type === 'kill') {
+        const inc = Math.max(1, Math.floor(event.count ?? 1));
         if (obj.type === 'kill') {
           if (
             obj.targetId === event.monsterId ||
             (obj.targetId === 'any_bamboo' && event.mapId === 'bamboo_forest')
           ) {
-            entry.progress[idx] = Math.min(obj.required, entry.progress[idx] + 1);
+            entry.progress[idx] = Math.min(obj.required, entry.progress[idx] + inc);
           }
         } else if (obj.type === 'boss' && obj.targetId === event.monsterId) {
-          entry.progress[idx] = Math.min(obj.required, entry.progress[idx] + 1);
+          entry.progress[idx] = Math.min(obj.required, entry.progress[idx] + inc);
         }
       } else if (event.type === 'gather' && obj.type === 'gather') {
         if (obj.targetId === event.itemId) {
@@ -271,8 +298,11 @@ export function syncQuestProgress(state: GameState): void {
       if (obj.type === 'boss' && state.defeatedBosses.includes(obj.targetId)) {
         entry.progress[idx] = obj.required;
       }
-      if (obj.type === 'gather' && getItemCount(state, obj.targetId) >= obj.required) {
-        entry.progress[idx] = Math.max(entry.progress[idx], obj.required);
+      if (obj.type === 'gather') {
+        const owned = getItemCount(state, obj.targetId);
+        if (owned > 0) {
+          entry.progress[idx] = Math.max(entry.progress[idx], Math.min(obj.required, owned));
+        }
       }
       if (obj.type === 'explore' && completedNodes.includes(obj.targetId)) {
         entry.progress[idx] = obj.required;
@@ -296,6 +326,9 @@ export function claimQuestReward(
   if (!def || !entry || entry.status !== 'completed') {
     return { ok: false, reason: '任务尚未完成。' };
   }
+  if (def.modId && !isModEnabled(state, def.modId)) {
+    return { ok: false, reason: '该任务所属 Mod 扩展包尚未启用，无法领取奖励。' };
+  }
 
   entry.status = 'claimed';
   const r = def.rewards;
@@ -315,7 +348,9 @@ export function claimQuestReward(
     }
   }
   if (r.techniqueId && !state.techniques[r.techniqueId] && TECHNIQUES[r.techniqueId]) {
-    const equippedCount = Object.values(state.techniques).filter((t) => t.equipped).length;
+    const equippedCount = Object.values(state.techniques).filter(
+      (t) => t.equipped && isTechniqueActive(state, t.id)
+    ).length;
     const maxSlots = getUnlockedTechniqueSlots(state.realmIndex);
     state.techniques[r.techniqueId] = {
       id: r.techniqueId,
@@ -329,13 +364,14 @@ export function claimQuestReward(
   }
 
   appendLog(state, 'quest', `领取任务奖励：【${def.title}】完成！`, 'gold');
-  syncUnlockedMaps(state);
-
-  // Auto-offer next main quest if available
-  const nextAvailable = getAvailableQuests(state).filter((q) => q.type === 'main');
-  for (const nq of nextAvailable) {
-    acceptQuest(state, nq.id);
+  if (r.plotFlags && r.plotFlags.length > 0 && isModEnabled(state, 'perfect_zhetian')) {
+    syncAllWorldLore(state);
   }
+  syncUnlockedMaps(state);
+  syncQuestProgress(state);
+
+  // Auto-offer next main / breakthrough quests if available
+  autoOfferMainQuests(state);
   return { ok: true };
 }
 
@@ -426,6 +462,7 @@ export function buyFromNpcShop(
   }
 
   addItemToInventory(state, itemId, qty);
+  syncQuestProgress(state);
   appendLog(
     state,
     'system',
@@ -504,6 +541,7 @@ export function buyFromSectShop(
 
   state.sect.contribution -= entry.cost;
   addItemToInventory(state, itemId, 1);
+  syncQuestProgress(state);
   appendLog(
     state,
     'loot',

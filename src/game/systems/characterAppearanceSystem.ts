@@ -25,7 +25,14 @@ import { evaluateEncounterGate } from './encounterConditionSystem';
 import { createInitialExplorationState } from './explorationSystem';
 import { AuraPressureEncounter, discoverHistoricalClue } from './historicalClueSystem';
 import { addItemToInventory } from './inventorySystem';
-import { createDefaultEnabledMods, getDisplayMap, getDisplayMonster, isModEnabled, MOD_PACKS } from './modSystem';
+import {
+  createDefaultEnabledMods,
+  getDisplayMap,
+  getDisplayMonster,
+  isModEnabled,
+  isTechniqueActive,
+  MOD_PACKS,
+} from './modSystem';
 import { grantPlotFlag, syncPlotMilestones } from './plotProgressSystem';
 import { evaluatePowerGap, PowerGapEvaluation } from './powerTierSystem';
 import { acceptQuest, appendLog, syncQuestProgress, syncUnlockedMaps } from './questSystem';
@@ -85,6 +92,13 @@ export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPa
       modBossRespawns[mid] = until;
     }
   }
+  const modPityCounters: Record<string, number> = {};
+  for (const [key, count] of Object.entries(state.pityCounters ?? {})) {
+    const monsterId = key.split(':')[0];
+    if (MONSTERS[monsterId]?.modId === modId) {
+      modPityCounters[key] = count;
+    }
+  }
   const unlockedModMaps = (state.unlockedMaps ?? []).filter((mId) => MAPS[mId]?.modId === modId);
   const bucket: ModPackSaveBucket = {
     modId,
@@ -104,7 +118,7 @@ export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPa
     seaOfRealms: cloneSeaOfRealmsState(state.seaOfRealms),
     ultimateAncientLand: cloneUltimateAncientLandState(state.ultimateAncientLand),
     modQuests,
-    pityCounters: { ...(state.pityCounters ?? {}) },
+    pityCounters: modPityCounters,
     modTalents,
     modBossRespawns,
     unlockedModMaps,
@@ -124,6 +138,7 @@ export function syncAllWorldLore(state: GameState): void {
     return;
   }
   syncPlotMilestones(state);
+  syncUnlockedMaps(state);
   syncUnlockedEras(state);
   syncCharacterReveals(state);
   syncTenFiendsProgress(state);
@@ -188,12 +203,27 @@ export function toggleModPack(
       lastToggledAt: Date.now(),
     };
 
-    // 3. Sanitize Mod-only active map / combat / gathering / crafting timers
+    // 3. Sanitize Mod-only active map / quests / pityCounters / combat / gathering / crafting timers
     const curMap = MAPS[state.currentMapId];
     if (curMap?.modId === modId) {
       state.currentMapId = 'novice_village';
     }
     state.unlockedMaps = state.unlockedMaps.filter((mId) => MAPS[mId]?.modId !== modId);
+
+    const modQuestIds = new Set(QUESTS.filter((q) => q.modId === modId).map((q) => q.id));
+    for (const qid of Object.keys(state.quests)) {
+      if (modQuestIds.has(qid)) {
+        delete state.quests[qid];
+      }
+    }
+    if (state.pityCounters) {
+      for (const key of Object.keys(state.pityCounters)) {
+        const monsterId = key.split(':')[0];
+        if (MONSTERS[monsterId]?.modId === modId) {
+          delete state.pityCounters[key];
+        }
+      }
+    }
 
     let stoppedModActivity = false;
     if (state.activity.type === 'combat') {
@@ -274,7 +304,13 @@ export function toggleModPack(
     if (bucket.ultimateAncientLand) {
       state.ultimateAncientLand = cloneUltimateAncientLandState(bucket.ultimateAncientLand);
     }
-    state.pityCounters = { ...(state.pityCounters ?? {}), ...(bucket.pityCounters ?? {}) };
+    if (!state.pityCounters) state.pityCounters = {};
+    for (const [key, count] of Object.entries(bucket.pityCounters ?? {})) {
+      const monsterId = key.split(':')[0];
+      if (MONSTERS[monsterId]?.modId === modId) {
+        state.pityCounters[key] = count;
+      }
+    }
     for (const [qid, qp] of Object.entries(bucket.modQuests ?? {})) {
       state.quests[qid] = JSON.parse(JSON.stringify(qp));
     }
@@ -300,7 +336,7 @@ export function toggleModPack(
 
   // Auto-accept Prologue quest once if not already accepted/claimed
   if (!state.quests['q_mod_v1_0_relic']) {
-    acceptQuest(state, 'q_mod_v1_0_relic');
+    acceptQuest(state, 'q_mod_v1_0_relic', { bypassPrereqs: true });
   }
 
   state.lastSavedAt = Date.now();
@@ -516,7 +552,9 @@ export function claimCharacterInheritance(
     const techId = char.inheritance.techniqueId;
     if (!state.techniques[techId]) {
       const maxSlots = getUnlockedTechniqueSlots(state.realmIndex);
-      const equippedCount = Object.values(state.techniques).filter((t) => t.equipped).length;
+      const equippedCount = Object.values(state.techniques).filter(
+        (t) => t.equipped && isTechniqueActive(state, t.id)
+      ).length;
       state.techniques[techId] = {
         id: techId,
         level: 1,
@@ -558,7 +596,7 @@ export function getTotalLegendCount(): number {
 export function startCharacterVisitQuest(
   state: GameState,
   characterId: string,
-  rng: () => number = Math.random
+  _rng: () => number = Math.random
 ): { ok: boolean; message: string; quest?: CharacterSideQuestEntry; redirectMapId?: string } {
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, message: '请先在设置中启用《完美世界 × 遮天》Mod 扩展包。' };
@@ -567,6 +605,15 @@ export function startCharacterVisitQuest(
   if (!char) return { ok: false, message: '未找到此古史人物。' };
   const stage = getCharacterRevealStage(state, characterId);
   if (stage === 0) return { ok: false, message: '尚未结缘，无法拜访此人。' };
+
+  if (!state.unlockedMaps.includes(char.primaryMapId)) {
+    const targetMapName = getDisplayMap(state, char.primaryMapId).name;
+    return {
+      ok: false,
+      redirectMapId: char.primaryMapId,
+      message: `尚未解锁【${targetMapName}】，请先解锁该区域后再前往实地拜访！`,
+    };
+  }
 
   if (state.currentMapId !== char.primaryMapId) {
     const targetMapName = getDisplayMap(state, char.primaryMapId).name;
@@ -602,42 +649,51 @@ export function startCharacterVisitQuest(
     };
   }
 
-  // Pick a realm-appropriate monster on primaryMapId or related/unlocked adventure maps
-  const candidateMaps = [
-    char.primaryMapId,
-    ...char.relatedMapIds,
-    ...state.unlockedMaps,
-  ].filter((mId, idx, arr) => arr.indexOf(mId) === idx && MAPS[mId]?.type === 'adventure');
+  const SAFE_ZONE_ADJACENT_ADVENTURE: Record<string, string[]> = {
+    novice_village: ['bamboo_forest'],
+    qingfeng_town: ['crimson_mountain'],
+    stone_village: ['great_wilderness'],
+  };
 
-  let chosenMonster = Object.values(MONSTERS).find(
-    (m) =>
-      m.mapId === char.primaryMapId &&
-      m.tier === 'normal' &&
-      (!m.modId || isModEnabled(state, m.modId))
-  );
-  if (!chosenMonster) {
-    for (const mId of candidateMaps) {
-      const m = Object.values(MONSTERS).find(
-        (mob) =>
-          mob.mapId === mId &&
-          mob.tier === 'normal' &&
-          (!mob.modId || isModEnabled(state, mob.modId))
-      );
-      if (m) {
-        chosenMonster = m;
-        break;
-      }
+  const primaryMap = MAPS[char.primaryMapId];
+  const candidateAdventureMaps =
+    primaryMap?.type === 'adventure'
+      ? [char.primaryMapId]
+      : [
+          ...char.relatedMapIds,
+          ...(SAFE_ZONE_ADJACENT_ADVENTURE[char.primaryMapId] ?? []),
+        ].filter(
+          (mId, idx, arr) =>
+            arr.indexOf(mId) === idx &&
+            MAPS[mId]?.type === 'adventure' &&
+            state.unlockedMaps.includes(mId)
+        );
+
+  let chosenMonster = undefined;
+  for (const mId of candidateAdventureMaps) {
+    const m = Object.values(MONSTERS).find(
+      (mob) =>
+        mob.mapId === mId &&
+        mob.tier === 'normal' &&
+        (!mob.modId || isModEnabled(state, mob.modId))
+    );
+    if (m) {
+      chosenMonster = m;
+      break;
     }
   }
   if (!chosenMonster) {
-    chosenMonster = MONSTERS.wild_rabbit;
+    return {
+      ok: false,
+      message: '当前人物关联的周边试炼冒险地图尚未解锁，请先推进主线并解锁对应区域后再来接取委托！',
+    };
   }
 
   const stageContent = getStageContentForLevel(char, stage);
   const displayName = stageContent?.displayName ?? char.trueName;
   const mobName = getDisplayMonster(state, chosenMonster.id)?.name ?? chosenMonster.name;
   const mapName = getDisplayMap(state, chosenMonster.mapId).name;
-  const requiredKills = 5 + Math.floor(rng() * 6); // 5..10 kills
+  const requiredKills = 999;
   const tierFactor = Math.max(1, state.realmIndex + 1);
 
   const quest: CharacterSideQuestEntry = {

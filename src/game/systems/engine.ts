@@ -280,6 +280,7 @@ export function tickGame(
         rng() < action.rareDrop.chance + mBonus.rareDropBonus + gBonus.rareDropBonusPct
       ) {
         addItemToInventory(state, action.rareDrop.itemId, 1);
+        notifyQuestEvent(state, { type: 'gather', itemId: action.rareDrop.itemId, count: 1 });
         rareMsg = `，额外发现稀有材料【${ITEMS[action.rareDrop.itemId]?.name}】！`;
       }
 

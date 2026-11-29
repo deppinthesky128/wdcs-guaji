@@ -24,7 +24,7 @@ import { ensureCombatBuildState } from './combatBuildSystem';
 import { addItemToInventory } from './inventorySystem';
 import { isModEnabled } from './modSystem';
 import { grantPlotFlag } from './plotProgressSystem';
-import { appendLog } from './questSystem';
+import { appendLog, syncQuestProgress } from './questSystem';
 import { computeDerivedStats } from './statsSystem';
 import { ensureTalentsState } from './talentsSystem';
 import { getKunpengActiveBonuses } from './tenFiendsSystem';
@@ -166,7 +166,19 @@ export function enterVirtualGodRealm(
   }
   refreshVirtualGodFatigue(state, now);
   syncVirtualGodZones(state);
+  syncQuestProgress(state);
   return { ok: true, message: '精神投影已稳固连接虚神界。' };
+}
+
+/**
+ * Pure read of passively decayed spiritual fatigue for UI display (does not mutate state).
+ */
+export function getEffectiveVirtualGodFatigue(state: GameState, now = Date.now()): number {
+  const vgr = state.virtualGodRealm;
+  if (!vgr) return 0;
+  const elapsedSec = Math.max(0, (now - (vgr.lastFatigueUpdateAt || now)) / 1000);
+  const recovered = Math.floor(elapsedSec / 30);
+  return Math.max(0, vgr.fatigue - recovered);
 }
 
 /**
@@ -174,6 +186,10 @@ export function enterVirtualGodRealm(
  */
 export function refreshVirtualGodFatigue(state: GameState, now = Date.now()): void {
   const vgr = ensureVirtualGodRealmState(state);
+  if (vgr.lastFatigueUpdateAt && now < vgr.lastFatigueUpdateAt) {
+    vgr.lastFatigueUpdateAt = now;
+    return;
+  }
   const elapsedSec = Math.max(0, (now - (vgr.lastFatigueUpdateAt || now)) / 1000);
   const recovered = Math.floor(elapsedSec / 30);
   if (recovered > 0) {
@@ -794,6 +810,7 @@ export function runVirtualGodTrial(
     };
 
     syncVirtualGodZones(state);
+    syncQuestProgress(state);
   } else {
     // Failure: streak resets + fatigue already consumed; ZERO loss to real gear/bag/progress!
     vgr.currentStreak = 0;
@@ -1101,6 +1118,16 @@ export function runKunpengStyleSynergyDrill(
   }
   const cappedStage = Math.min(4, kp.stage); // Strictly stages 1..4 only; stage 5 remains sealed!
   const vgr = ensureVirtualGodRealmState(state);
+  refreshVirtualGodFatigue(state, now);
+  const fatigueCost = 12;
+  if (vgr.fatigue + fatigueCost > vgr.maxFatigue) {
+    return {
+      ok: false,
+      message: `精神疲劳过高（${vgr.fatigue}/${vgr.maxFatigue}），请先静心调神恢复后再演武。`,
+    };
+  }
+  vgr.fatigue = Math.min(vgr.maxFatigue, vgr.fatigue + fatigueCost);
+  vgr.lastFatigueUpdateAt = now;
 
   // Authentic distinct synergy profiles for each style paired with Kunpeng Yin-Yang Twin Wings
   const styleSynergyProfiles: Record<CombatStyleId, { name: string; basePct: number; desc: string }> = {
@@ -1248,6 +1275,7 @@ export function purchaseVirtualGodShopItem(
 
   const msg = `已消耗 ${item.costPoints} 虚神积分兑换【${item.name}】！`;
   appendLog(state, 'loot', msg, 'gold');
+  syncQuestProgress(state);
   return { ok: true, message: msg };
 }
 
@@ -1318,7 +1346,8 @@ export function getRegionalDiminishingMultiplier(
 ): { multiplier: number; clearsToday: number; label: string } {
   const vgr = ensureVirtualGodRealmState(state);
   const entry = vgr.regionalClearCounts[regionMapId];
-  if (!entry || now - entry.lastClearedAt > 24 * 60 * 60 * 1000) {
+  const anchor = entry ? (entry.windowStartAt ?? entry.lastClearedAt) : 0;
+  if (!entry || now < anchor || now - anchor >= 24 * 60 * 60 * 1000) {
     return { multiplier: 1.0, clearsToday: 0, label: '首通/满额收益（100%）' };
   }
   const c = entry.count;
@@ -1333,11 +1362,17 @@ export function recordRegionalClear(
   now = Date.now()
 ): { multiplierApplied: number; nextCount: number } {
   const vgr = ensureVirtualGodRealmState(state);
+  const existing = vgr.regionalClearCounts[regionMapId];
   const info = getRegionalDiminishingMultiplier(state, regionMapId, now);
   const nextCount = info.clearsToday + 1;
+  const windowStartAt =
+    info.clearsToday === 0
+      ? now
+      : (existing?.windowStartAt ?? existing?.lastClearedAt ?? now);
   vgr.regionalClearCounts[regionMapId] = {
     count: nextCount,
     lastClearedAt: now,
+    windowStartAt,
   };
   return { multiplierApplied: info.multiplier, nextCount };
 }

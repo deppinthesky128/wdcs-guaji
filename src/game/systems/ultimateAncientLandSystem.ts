@@ -35,6 +35,7 @@ import {
   UltimateAncientLandState,
   Vol10ChapterId,
 } from '../types';
+import { stopActivityIfLeavingCombatMap } from './combatSystem';
 import {
   applyDarkErosion,
   DARK_PURIFY_METHODS,
@@ -44,11 +45,13 @@ import { AuraPressureEncounter } from './historicalClueSystem';
 import { addItemToInventory, getItemCount, removeItemFromInventory } from './inventorySystem';
 import { isModEnabled } from './modSystem';
 import { grantPlotFlag } from './plotProgressSystem';
-import { acceptQuest, appendLog, syncUnlockedMaps } from './questSystem';
+import { acceptQuest, appendLog, syncQuestProgress, syncUnlockedMaps } from './questSystem';
 import { isSeaRouteGraphAcyclic } from './seaVoyageSystem';
 import { computeDerivedStats } from './statsSystem';
 import { auditTalentsIntegrity } from './talentsSystem';
 import { evaluateOldSystemRevitalization } from './worldLawAnomalySystem';
+
+const DARK_SURVEY_CYCLE_MS = 10 * 60 * 1000;
 
 // =========================================================================
 // 1. State Lifecycle & Hard Seal Invariants (Mod Bucket Schema v8)
@@ -168,6 +171,9 @@ function unlockV10MapSafely(state: GameState, mapId: string): void {
   if (!VOLUME10_MAPS[mapId]) return;
   if (!state.unlockedMaps.includes(mapId)) {
     state.unlockedMaps.push(mapId);
+  }
+  if (state.exploration && !state.exploration.discoveredMaps.includes(mapId)) {
+    state.exploration.discoveredMaps.push(mapId);
   }
 }
 
@@ -381,6 +387,7 @@ export function executeDamCrossingStep(
     // Safe failure recovery: return to harbor, preserve ALL unique items/exploration/rare mats, NEVER break boat!
     ual.damCrossingFailures += 1;
     sea.currentRouteNodeId = 'route_v9_harbor';
+    stopActivityIfLeavingCombatMap(state, 'v9_sea_harbor_prep');
     state.currentMapId = 'v9_sea_harbor_prep';
     sea.boat.stability = Math.max(sea.boat.stability, Math.min(sea.boat.maxStability, 40));
     const msg =
@@ -407,7 +414,7 @@ export function executeDamCrossingStep(
   ual.ancientSeals += 60;
   grantPlotFlag(state, def.grantsPlotFlag);
   const stats = computeDerivedStats(state);
-  applyDarkErosion(state, def.erosionPressure, `跨越堤坝·${def.title}`, now, stats.maxHp);
+  const erosionRes = applyDarkErosion(state, def.erosionPressure, `跨越堤坝·${def.title}`, now, stats.maxHp);
 
   let anchorEstablished = false;
   if (nextStep === 7) {
@@ -417,13 +424,19 @@ export function executeDamCrossingStep(
     grantPlotFlag(state, 'flag_v10_ch1_dam_crossed');
     unlockV10MapSafely(state, 'v10_dam_landing_anchor');
     unlockV10MapSafely(state, 'v10_dam_corpse_belt');
-    state.currentMapId = 'v10_dam_landing_anchor';
-    acceptQuest(state, 'q_v10_main_1_dam_crossing');
+    if (!erosionRes.safeRetreatTriggered) {
+      stopActivityIfLeavingCombatMap(state, 'v10_dam_landing_anchor');
+      state.currentMapId = 'v10_dam_landing_anchor';
+    }
+    acceptQuest(state, 'q_v10_main_1_dam_crossing', { bypassPrereqs: true });
     grantTitleIfNew(state, '堤坝跨越先行者');
     syncUnlockedMaps(state);
   }
+  syncQuestProgress(state);
 
-  const msg = `【跨越堤坝 ${nextStep}/7 · ${def.title}】${def.narrativeText}（古地印记 +60）`;
+  const msg = erosionRes.safeRetreatTriggered
+    ? `【跨越堤坝 ${nextStep}/7 · ${def.title}】${def.narrativeText}（古地印记 +60；但侵蚀触顶已安全撤回筹备港休整，锚点进度已保留！）`
+    : `【跨越堤坝 ${nextStep}/7 · ${def.title}】${def.narrativeText}（古地印记 +60）`;
   ual.lastActionNote = msg;
   appendVol10Log(ual, 'dam', msg, now);
   appendLog(state, 'realm', msg, 'rare');
@@ -432,7 +445,7 @@ export function executeDamCrossingStep(
     succeeded: true,
     step: nextStep,
     anchorEstablished,
-    safeRecoveryTriggered: false,
+    safeRecoveryTriggered: erosionRes.safeRetreatTriggered,
     message: msg,
   };
 }
@@ -451,6 +464,7 @@ export function travelBetweenDamSides(
   }
   const targetMapId = destination === 'dam_beyond' ? 'v10_dam_landing_anchor' : 'v9_sea_harbor_prep';
   if (destination === 'dam_beyond') unlockV10MapSafely(state, 'v10_dam_landing_anchor');
+  stopActivityIfLeavingCombatMap(state, targetMapId);
   state.currentMapId = targetMapId;
   ual.roundTripsCompleted += 1;
   const msg =
@@ -498,6 +512,7 @@ export function investigateCorpseSite(
   unlockV10MapSafely(state, def.mapId);
   const stats = computeDerivedStats(state);
   applyDarkErosion(state, def.erosionRisk, `堤坝遗迹·${def.name}`, now, stats.maxHp);
+  syncQuestProgress(state);
 
   const msg = `【古骸遗址勘查 · ${def.name}】档案记作「${def.recordedIdentityLabel}」，回收 ${ITEMS[def.rewardItemId]?.name ?? def.rewardItemId} ×${def.rewardItemCount}、古地印记 +${def.rewardSeals}（严守不掉落完整仙王器边界）。`;
   ual.lastActionNote = msg;
@@ -531,6 +546,16 @@ export function exploreDarkLandZone(
   const zone = DARK_LAND_ZONE_RULES.find((z) => z.id === zoneId);
   if (!zone) {
     return { ok: false, rewardGranted: false, safeRetreatTriggered: false, message: '未知黑暗之地分域。' };
+  }
+
+  if (!ual.lastDarkSurveyResetAt) {
+    ual.lastDarkSurveyResetAt = now;
+  } else if (
+    now < ual.lastDarkSurveyResetAt ||
+    now - ual.lastDarkSurveyResetAt >= DARK_SURVEY_CYCLE_MS
+  ) {
+    ual.darkLandZoneSurveys = {};
+    ual.lastDarkSurveyResetAt = now;
   }
 
   const prevCount = ual.darkLandZoneSurveys[zoneId] ?? 0;
@@ -569,6 +594,7 @@ export function exploreDarkLandZone(
     ual.ancientSeals += zone.rewardSeals;
     addItemToInventory(state, zone.rewardItemId, 2);
     rewardGranted = true;
+    syncQuestProgress(state);
   }
 
   const msg = rewardGranted
@@ -643,6 +669,7 @@ export function repairDeepGuidingPalace(
     grantTitleIfNew(state, '深层古殿贯通者');
   }
   syncUnlockedMaps(state);
+  syncQuestProgress(state);
 
   const msg = `【深层古殿修复 · ${def.name}】已破解「${def.hazardLabel}」（绝不随机送入不可返回地图）并建立稳定锚点！获古地印记 +${def.rewardSeals}。`;
   ual.lastActionNote = msg;
@@ -694,6 +721,7 @@ export function advanceUltimateLandLayer(
   unlockV10MapSafely(state, def.mapId);
   if (nextLayer >= 1) grantPlotFlag(state, 'flag_v10_ch5_ultimate_land');
   syncUnlockedMaps(state);
+  syncQuestProgress(state);
 
   const msg = `【终极古地 ${nextLayer}/5 · ${def.name}】${def.narrativeText}`;
   ual.lastActionNote = msg;
@@ -737,6 +765,7 @@ export function advanceYuanshiUltimateStage(
   ual.yuanshiUltimateStage = nextStage;
   ual.ancientSeals += 90;
   grantPlotFlag(state, def.grantsPlotFlag);
+  syncQuestProgress(state);
   const msg = `【原始真解终极篇线索 ${nextStage}/5 · ${def.title}】${def.narrativeText}（被动感悟 +${Math.round(def.passiveComprehensionBonusPct * 100)}%，458 门神通严守纯被动绝不入技能栏）。`;
   ual.lastActionNote = msg;
   appendVol10Log(ual, 'ual', msg, now);
@@ -839,6 +868,7 @@ export function advanceCorpseEmperorReveal(
   if (nextStage >= 5) {
     grantPlotFlag(state, 'flag_v10_ch6_corpse_emperor_mystery');
   }
+  syncQuestProgress(state);
 
   const pressureEncounter: AuraPressureEncounter = {
     characterId: def.id,
@@ -900,6 +930,7 @@ export function triggerImmortalEmperorEcho(
     ual.ancientSeals += def.rewardSeals;
     state.cultivationXp += def.rewardXp;
     grantPlotFlag(state, def.grantsPlotFlag);
+    syncQuestProgress(state);
   }
 
   const pressureEncounter: AuraPressureEncounter = {
@@ -951,6 +982,7 @@ export function advanceQuasiArchive(
   ual.ancientSeals += next.rewardSeals;
   state.cultivationXp += next.rewardXp;
   grantPlotFlag(state, next.grantsPlotFlag);
+  syncQuestProgress(state);
   const msg = `【帝级古史档案 ${next.stage}/3 · ${def.maskedTitle} — ${next.heading}】${next.recordText}`;
   ual.lastActionNote = msg;
   appendVol10Log(ual, 'echo', msg, now);
@@ -980,6 +1012,23 @@ export function observeAboveHeavensChannel(
     };
   }
 
+  // Backfill any skipped chapters 2..6 flags, maps & main quests so jumping to Ch7 never leaves gaps
+  for (const chDef of VOL10_CHAPTERS) {
+    if (chDef.chapter <= 6) {
+      if (!ual.completedChapters.includes(chDef.chapter)) {
+        ual.completedChapters.push(chDef.chapter);
+      }
+      grantPlotFlag(state, chDef.grantsPlotFlag);
+      for (const mId of chDef.unlocksMaps) unlockV10MapSafely(state, mId);
+    }
+  }
+  if (!state.quests['q_v10_main_2_dark_palaces']) {
+    acceptQuest(state, 'q_v10_main_2_dark_palaces', { bypassPrereqs: true });
+  }
+  if (!state.quests['q_v10_main_3_ultimate_secret']) {
+    acceptQuest(state, 'q_v10_main_3_ultimate_secret', { bypassPrereqs: true });
+  }
+
   const isFirst = !ual.aboveHeavensChannelObserved;
   ual.aboveHeavensChannelObserved = true;
   ual.aboveHeavensCoordsFound = true;
@@ -993,6 +1042,8 @@ export function observeAboveHeavensChannel(
   }
   if (!ual.completedChapters.includes(7)) ual.completedChapters.push(7);
   ual.currentChapter = 7;
+  syncUnlockedMaps(state);
+  syncQuestProgress(state);
 
   const pressureEncounter: AuraPressureEncounter = {
     characterId: 'above_heavens_sealed_channel',
@@ -1061,9 +1112,10 @@ export function advanceVol10Chapter(
   if (!ual.completedChapters.includes(nextCh)) ual.completedChapters.push(nextCh);
   grantPlotFlag(state, def.grantsPlotFlag);
   for (const mId of def.unlocksMaps) unlockV10MapSafely(state, mId);
-  if (nextCh === 4) acceptQuest(state, 'q_v10_main_2_dark_palaces');
-  if (nextCh === 5) acceptQuest(state, 'q_v10_main_3_ultimate_secret');
+  if (nextCh === 4) acceptQuest(state, 'q_v10_main_2_dark_palaces', { bypassPrereqs: true });
+  if (nextCh === 5) acceptQuest(state, 'q_v10_main_3_ultimate_secret', { bypassPrereqs: true });
   syncUnlockedMaps(state);
+  syncQuestProgress(state);
 
   const msg = `【第十卷第 ${nextCh} 章 · ${def.title}】${def.narrativeText}`;
   ual.lastActionNote = msg;
@@ -1105,6 +1157,7 @@ export function runVol10Trial(
   const won = effectivePower * realmBonus >= trial.recommendedPower * 0.72;
 
   if (!won) {
+    stopActivityIfLeavingCombatMap(state, 'v10_dam_landing_anchor');
     state.currentMapId = 'v10_dam_landing_anchor';
     state.currentHp = Math.max(state.currentHp, Math.floor(stats.maxHp * 0.65));
     const msg = `【彼岸试炼安全撤离 · ${trial.name}】战力暂逊一筹，已安全退回【堤坝彼岸·登陆锚点营】（气血保留 ≥ 65%、零唯一物品损毁）。`;
@@ -1122,6 +1175,7 @@ export function runVol10Trial(
   }
   if (trial.rewards.plotFlag) grantPlotFlag(state, trial.rewards.plotFlag);
   const erosionRes = applyDarkErosion(state, trial.erosionRisk, trial.name, now, stats.maxHp);
+  syncQuestProgress(state);
 
   const msg = `【彼岸外围试炼胜利 · ${trial.name}】以「${activeStyle}」流派清剿成功！获古地印记 +${trial.rewards.ancientSeals}，黑暗侵蚀 +${erosionRes.appliedGain}。`;
   ual.lastActionNote = msg;
@@ -1178,6 +1232,7 @@ export function purchaseVol10ShopItem(
     }
   }
   if (item.rewardTitle) grantTitleIfNew(state, item.rewardTitle);
+  syncQuestProgress(state);
 
   const msg = `【古地印记兑换】消耗 ${item.costSeals} 古地印记，获得【${item.name}】！`;
   ual.lastActionNote = msg;

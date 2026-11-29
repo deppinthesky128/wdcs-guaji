@@ -27,6 +27,7 @@ import {
   GameState,
 } from '../types';
 import { ensureCombatBuildState } from './combatBuildSystem';
+import { stopActivityIfLeavingCombatMap } from './combatSystem';
 import { AuraPressureEncounter } from './historicalClueSystem';
 import {
   addItemToInventory,
@@ -35,7 +36,7 @@ import {
 } from './inventorySystem';
 import { isModEnabled } from './modSystem';
 import { grantPlotFlag } from './plotProgressSystem';
-import { acceptQuest, appendLog, syncUnlockedMaps } from './questSystem';
+import { acceptQuest, appendLog, syncQuestProgress, syncUnlockedMaps } from './questSystem';
 import { computeDerivedStats } from './statsSystem';
 
 // =========================================================================
@@ -225,11 +226,12 @@ export function enterExoticRealmPrelude(
   unlockMapSafely(state, 'v6_sky_abyss_rift');
 
   if (!state.quests['q_v6_main_1_sky_abyss']) {
-    acceptQuest(state, 'q_v6_main_1_sky_abyss');
+    acceptQuest(state, 'q_v6_main_1_sky_abyss', { bypassPrereqs: true });
   }
 
   syncExoticRealmProgress(state);
   syncUnlockedMaps(state);
+  syncQuestProgress(state);
 
   const msg =
     '第六卷《异域·不朽王族》序幕开启！【天渊·跨界古裂隙】已开放勘察——请依次完成跨越天渊七步跨界筹备，切勿盲目横渡。';
@@ -359,12 +361,13 @@ export function advanceSkyAbyssStep(
     }
 
     if (!state.quests['q_v6_main_2_exotic_society'] && state.quests['q_v6_main_1_sky_abyss']?.status === 'claimed') {
-      acceptQuest(state, 'q_v6_main_2_exotic_society');
+      acceptQuest(state, 'q_v6_main_2_exotic_society', { bypassPrereqs: true });
     }
   }
 
   syncExoticRealmProgress(state);
   syncUnlockedMaps(state);
+  syncQuestProgress(state);
 
   const msg = `完成跨越天渊【${stepDef.title}】！通道稳定度 ${er.channelStability}%：${stepDef.narrativeText}`;
   er.lastActionNote = msg;
@@ -458,6 +461,7 @@ export function travelAcrossSkyAbyss(
 
   er.channelStability = Math.max(40, er.channelStability - 3);
   er.crossingsCompleted += 1;
+  stopActivityIfLeavingCombatMap(state, targetMapId);
   state.currentMapId = targetMapId;
 
   const destLabel =
@@ -503,16 +507,26 @@ export function reduceExoticAlert(
   let detail = '';
   if (method === 'retreat_sky_abyss') {
     delta = -35;
+    stopActivityIfLeavingCombatMap(state, 'v6_sky_abyss_rift');
     state.currentMapId = 'v6_sky_abyss_rift';
     detail = '暂避天渊跨界古裂隙避开异域巡卫追查，警戒值大幅下降 35 点！';
   } else if (method === 'hide_vassal_settlement') {
     delta = -28;
+    stopActivityIfLeavingCombatMap(state, 'v6_vassal_settlement');
     state.currentMapId = 'v6_vassal_settlement';
     const stats = computeDerivedStats(state);
     state.currentHp = stats.maxHp;
     state.currentQi = stats.maxQi;
     detail = '潜藏于黑砂集避风暗巷客栈调息易容，气血真气全复且警戒值下降 28 点！';
   } else {
+    if (er.alertLevel <= 0) {
+      return {
+        ok: false,
+        alertLevel: 0,
+        identityStatus: er.identityStatus,
+        message: '当前异域警戒已清零，无需再借附庸委托洗淡怀疑。',
+      };
+    }
     delta = -22;
     er.exoticMarks += 30;
     er.totalMarksEarned += 30;
@@ -644,6 +658,7 @@ export function runExoticDualRouteOperation(
   if (!won) {
     // SAFE RETREAT: Restores HP >= 60%, retreats to Vassal Settlement, zero mainline lock!
     state.currentHp = Math.max(Math.round(stats.maxHp * 0.6), Math.min(stats.maxHp, state.currentHp));
+    stopActivityIfLeavingCombatMap(state, 'v6_vassal_settlement');
     state.currentMapId = 'v6_vassal_settlement';
     const failAlert = mode === 'stealth' ? 5 : 10;
     er.alertLevel = Math.min(100, er.alertLevel + failAlert);
@@ -724,6 +739,7 @@ export function runExoticDualRouteOperation(
 
   syncExoticRealmProgress(state);
   syncUnlockedMaps(state);
+  syncQuestProgress(state);
 
   const routeLabel = mode === 'stealth' ? '潜入路线' : '正面路线';
   const msg = `以【${routeLabel}】圆满完成【${op.name}】！获异域印记 +${marksGained}，警戒值 +${alertDelta}（当前 ${er.alertLevel}/100 · ${EXOTIC_IDENTITY_META[er.identityStatus].label}）。`;
@@ -798,6 +814,7 @@ export function exploreRoyalAncestralSite(
 
   syncExoticRealmProgress(state);
   syncUnlockedMaps(state);
+  syncQuestProgress(state);
 
   const msg = `考据王族祖地【${site.name}】完成！${
     tenFiendClueRecorded
@@ -843,6 +860,7 @@ export function exploreImperialArchiveOuter(
   grantPlotFlag(state, dossier.grantsPlotFlag);
 
   syncExoticRealmProgress(state);
+  syncQuestProgress(state);
 
   const msg = `勘察帝族外围史档【${dossier.name}】完成！（帝族核心祖庭与不朽之王本尊本卷严格封锁，留待第七卷）`;
   er.lastActionNote = msg;
@@ -913,6 +931,7 @@ export function advanceImmortalKingReveal(
   er.totalMarksEarned += 25;
 
   syncExoticRealmProgress(state);
+  syncQuestProgress(state);
 
   const msg = `【${kingName}身份揭示 ${nextNum}/6 · ${def.title}】（层级：${def.manifestationLabel}）${def.narrativeText}`;
   er.lastActionNote = msg;
@@ -1084,6 +1103,7 @@ export function advanceExoticArtifactSecretStage(
   }
 
   syncExoticRealmProgress(state);
+  syncQuestProgress(state);
 
   const msg = `异域古器秘史推进至【${stageDef.title}】：${stageDef.narrativeText}`;
   er.lastActionNote = msg;
@@ -1136,6 +1156,7 @@ export function purchaseExoticExchangeItem(
   const msg = `消耗 ${item.costMarks} 异域印记，成功兑换【${item.name}】！`;
   er.lastActionNote = msg;
   appendLog(state, 'loot', msg, 'gold');
+  syncQuestProgress(state);
   return { ok: true, message: msg };
 }
 

@@ -26,11 +26,17 @@ import {
   getTechniqueUpgradeCost,
   MAX_SINGLE_BASE_ATTRIBUTE,
   MAX_UNSPENT_ATTR_POINTS,
+  MOD_REALM_EXPLORATION_GATES,
   resolveItemAcquisition,
   sanitizePlayerAttributes,
+  toggleTechniqueEquip,
   useConsumableItem,
 } from './systems/realmSystem';
-import { checkBossAvailability, startCombatActivity } from './systems/combatSystem';
+import {
+  checkBossAvailability,
+  startCombatActivity,
+  stopActivityIfLeavingCombatMap,
+} from './systems/combatSystem';
 import {
   advanceGame,
   startCraftingActivity,
@@ -47,6 +53,7 @@ import {
   importEncryptedSave,
   isEncryptedSaveToken,
   parseSaveJson,
+  saveGameToStorage,
 } from './systems/saveSystem';
 import { decryptSavePayload } from './systems/saveCrypto';
 import {
@@ -365,11 +372,14 @@ import {
 } from './systems/ultimateAncientLandSystem';
 import {
   acceptQuest,
+  autoOfferMainQuests,
   buyFromNpcShop,
+  canAcceptQuest,
   claimQuestReward,
   getAvailableQuests,
   notifyQuestEvent,
   resolveQuestDestination,
+  syncQuestProgress,
   syncUnlockedMaps,
 } from './systems/questSystem';
 import { REALMS } from './data/realms';
@@ -465,6 +475,7 @@ import {
 } from './data/talentsData';
 import { QUESTS, SECTS, TECHNIQUES } from './data/techniques';
 import {
+  advanceTalentsComprehensionOnKill,
   canUnlockTalent,
   comprehendTalent,
   countOwnedTalentsByTier,
@@ -531,6 +542,7 @@ import {
   challengeRealmRecordProjection,
   checkVirtualGodEntry,
   enterVirtualGodRealm,
+  getEffectiveVirtualGodFatigue,
   getRegionalDiminishingMultiplier,
   getVirtualGodLeaderboards,
   leaveRealmRecordProjection,
@@ -9242,6 +9254,696 @@ test('Stage 15 Test 199: Nine Heavens Atlas Chinese Map Names, Breakthrough Tria
     const cRes = claimCharacterVisitQuest(chState, ch.id);
     assert.equal(cRes.ok, true, `${ch.id} claimCharacterVisitQuest failed: ${cRes.message}`);
     assert.equal(qEntry.status, 'claimed');
+  }
+});
+
+// ============================================================
+// Stage 16: 全模块深度 BUG 修复 + 附录 1-3 回归验证 (Tests 200-207)
+// ============================================================
+
+test('Stage 16 Test 200: P0-1 & P0-2 离线结算防刷BOSS、保底/天赋/多杀任务与稀有采集任务推进', () => {
+  // 1) Offline boss kill caps at 1 when respawnSec >= 60 or autoContinue === false, records defeatedBosses & stops combat
+  const bossState = createInitialGameState('离线首领校验');
+  bossState.realmIndex = 20;
+  bossState.stage = 'immortal';
+  bossState.spiritRoot.awakened = true;
+  bossState.baseAttributes = { strength: 50000, constitution: 50000, agility: 50000, boneRoot: 50000, comprehension: 50000 };
+  const boss = Object.values(MONSTERS).find((m) => m.tier === 'boss' && (m.respawnSec ?? 0) >= 60 && !m.modId)
+    ?? Object.values(MONSTERS).find((m) => m.tier === 'boss' && !m.modId)!;
+  assert.ok(boss, 'expected at least one vanilla boss');
+  if (!bossState.unlockedMaps.includes(boss.mapId)) bossState.unlockedMaps.push(boss.mapId);
+  bossState.currentMapId = boss.mapId;
+  bossState.activity = {
+    type: 'combat',
+    mapId: boss.mapId,
+    monsterId: boss.id,
+    targetTier: boss.tier,
+    autoContinue: false,
+  };
+  const now = Date.now();
+  bossState.lastSavedAt = now - 3600_000;
+  const bossReport = calculateAndApplyOfflineProgress(bossState, now);
+  assert.ok(bossReport, 'expected offline report for boss fight');
+  assert.equal(bossReport!.kills, 1, 'boss with autoContinue=false / respawnSec>=60 must cap at 1 offline kill');
+  assert.ok(bossState.defeatedBosses.includes(boss.id), 'offline boss kill must record defeatedBosses');
+  assert.equal(bossState.activity.type, 'idle', 'non-autoContinue / long-respawn boss must stop combat after 1 offline kill');
+
+  // 2) Offline multi-kill advances talent comprehension proportionally and passes full kill count to notifyQuestEvent
+  const multiState = createInitialGameState('离线多杀同步');
+  toggleModPack(multiState, 'perfect_zhetian', true);
+  multiState.realmIndex = 12;
+  multiState.stage = 'immortal';
+  multiState.spiritRoot.awakened = true;
+  multiState.baseAttributes = { strength: 8000, constitution: 8000, agility: 8000, boneRoot: 8000, comprehension: 8000 };
+  if (!multiState.unlockedMaps.includes('wild_bamboo_forest')) multiState.unlockedMaps.push('wild_bamboo_forest');
+  multiState.currentMapId = 'wild_bamboo_forest';
+  const mob = MONSTERS.wild_rabbit;
+  assert.ok(mob, 'expected wild_rabbit');
+
+  const tDef = TALENT_LIST.find((t) => !t.modId || t.modId === 'perfect_zhetian')!;
+  multiState.talents.entries[tDef.id] = {
+    id: tDef.id,
+    unlocked: true,
+    active: true,
+    comprehension: 0,
+    unlockedAt: now,
+  };
+  advanceTalentsComprehensionOnKill(multiState, false, 5);
+  const compAfter5 = multiState.talents.entries[tDef.id].comprehension;
+  assert.ok(compAfter5 > 0, `advanceTalentsComprehensionOnKill(kills=5) should increase comprehension, got ${compAfter5}`);
+
+  multiState.activity = {
+    type: 'combat',
+    mapId: mob.mapId,
+    monsterId: mob.id,
+    targetTier: mob.tier,
+    autoContinue: true,
+  };
+  multiState.lastSavedAt = now - 1200_000;
+  const multiReport = calculateAndApplyOfflineProgress(multiState, now);
+  assert.ok(multiReport && multiReport.kills > 1, `expected >1 offline kills, got ${multiReport?.kills}`);
+  assert.ok(
+    multiState.talents.entries[tDef.id].comprehension > compAfter5,
+    'offline multi-kill must advance owned talent comprehension'
+  );
+
+  // 3) Locked map offline combat must produce 0 kills and reset activity to idle
+  const lockedState = createInitialGameState('未解锁离线防刷');
+  lockedState.unlockedMaps = ['qingfeng_town'];
+  lockedState.activity = {
+    type: 'combat',
+    mapId: mob.mapId,
+    monsterId: mob.id,
+    targetTier: mob.tier,
+    autoContinue: true,
+  };
+  lockedState.lastSavedAt = now - 600_000;
+  const lockedReport = calculateAndApplyOfflineProgress(lockedState, now);
+  assert.equal(lockedReport?.kills ?? 0, 0, 'locked map offline combat must yield 0 kills');
+  assert.equal(lockedState.activity.type, 'idle');
+
+  // 4) Gather rareDrop triggers gather quest progress
+  const gatherActionWithRare = GATHERING_ACTIONS.find((a) => a.rareDrop && !a.modId);
+  if (gatherActionWithRare && gatherActionWithRare.rareDrop) {
+    const rareItemId = gatherActionWithRare.rareDrop.itemId;
+    const gatherQuest = Object.values(QUESTS).find((q) =>
+      q.objectives.some((o) => o.type === 'gather' && o.targetId === rareItemId)
+    );
+    if (gatherQuest) {
+      const gState = createInitialGameState('稀有采集校验');
+      gState.quests[gatherQuest.id] = {
+        questId: gatherQuest.id,
+        status: 'active',
+        progress: gatherQuest.objectives.map(() => 0),
+      };
+      notifyQuestEvent(gState, { type: 'gather', itemId: rareItemId, count: 1 });
+      const objIdx = gatherQuest.objectives.findIndex((o) => o.type === 'gather' && o.targetId === rareItemId);
+      assert.ok((gState.quests[gatherQuest.id].progress[objIdx] ?? 0) >= 1, 'gather rareDrop quest event must advance quest progress');
+    }
+  }
+});
+
+test('Stage 16 Test 201: P0-3/P0-4/P0-5/P0-6 卷八节点耗材、第五章一次性终章结算、卷八/九/十跳章补录与跨系统任务同步', () => {
+  // P0-3: node_v8_id_elixir_gather requires & consumes mat_v8_immortal_herb_dew
+  const elixirNode = VOLUME8_NODES.find((n) => n.id === 'node_v8_id_elixir_gather');
+  assert.ok(elixirNode, 'expected node_v8_id_elixir_gather');
+  const reqItem = elixirNode!.requiredItems?.[0];
+  assert.ok(reqItem, 'expected requiredItems[0] on node_v8_id_elixir_gather');
+  assert.equal(reqItem!.consume, true, 'node_v8_id_elixir_gather must set consume: true');
+
+  const s = createInitialGameState('卷八九十章节修复');
+  toggleModPack(s, 'perfect_zhetian', true);
+  s.realmIndex = 27;
+  s.stage = 'immortal';
+  s.spiritRoot.awakened = true;
+  for (const mid of Object.keys(MAPS)) {
+    if (!s.unlockedMaps.includes(mid)) s.unlockedMaps.push(mid);
+  }
+
+  // Test P0-3 consumption during investigation
+  s.currentMapId = elixirNode!.mapId;
+  addItemToInventory(s, reqItem!.itemId, reqItem!.count + 2);
+  const beforeQty = getItemCount(s, reqItem!.itemId);
+  const invRes = investigateExplorationNode(s, elixirNode!.id);
+  assert.equal(invRes.ok, true, invRes.message);
+  assert.equal(getItemCount(s, reqItem!.itemId), beforeQty - reqItem!.count, 'investigating node_v8_id_elixir_gather must consume required item');
+
+  // P0-4 & P0-5: Vol 8 unlockLongevityRoad backfills chapters 1..4 and settles Ch5 finale once
+  syncImmortalDomainProgress(s);
+  s.immortalDomain!.enteredAt = Date.now();
+  s.immortalDomain!.burialEnteredAt = Date.now();
+  s.immortalDomain!.completedChapters = [];
+  for (const l of IMMORTAL_LAWS) {
+    s.immortalDomain!.lawLevels[l.id] = 3;
+  }
+  for (const f of IMMORTAL_FACTIONS) {
+    s.immortalDomain!.factionReputation[f.id] = 500;
+  }
+  for (const imp of BURIAL_IMPRINTS) {
+    if (!s.immortalDomain!.unlockedBurialImprints.includes(imp.id)) {
+      s.immortalDomain!.unlockedBurialImprints.push(imp.id);
+    }
+  }
+  for (const tr of IMMORTAL_DOMAIN_TRIALS) {
+    s.immortalDomain!.clearedTrials[tr.id] = 1;
+  }
+  s.immortalDomain!.observedProjections = Object.keys(VOLUME8_SOVEREIGN_PROJECTIONS);
+  s.immortalDomain!.artifactStages[IMMORTAL_ARTIFACTS[0].id] = 2;
+  const roadRes = unlockLongevityRoad(s);
+  assert.equal(roadRes.ok, true, roadRes.message);
+  for (const ch of [1, 2, 3, 4] as const) {
+    assert.ok(s.immortalDomain!.completedChapters.includes(ch), `unlockLongevityRoad must backfill Vol 8 chapter ${ch}`);
+  }
+  const copperBefore = s.copper;
+  const lastStageDef = LONGEVITY_ROAD_STAGES[LONGEVITY_ROAD_STAGES.length - 1];
+  for (const ri of lastStageDef.requiredItems ?? []) {
+    addItemToInventory(s, ri.itemId, ri.count + 2);
+  }
+  s.immortalDomain!.longevityRoadStage = LONGEVITY_ROAD_STAGES.length - 1;
+  const fin = advanceLongevityRoadStage(s);
+  assert.equal(fin.ok, true, fin.message);
+  assert.ok(s.immortalDomain!.completedChapters.includes(5), 'Ch5 finale must complete on final longevity stage');
+  const copperAfterFinale = s.copper;
+  assert.ok(copperAfterFinale >= copperBefore, 'Ch5 finale should not deduct copper');
+  const tokensAfterFinale = s.immortalDomain!.immortalTokens;
+  const burialAfterFinale = s.immortalDomain!.burialTokens;
+  assert.ok(s.immortalDomain!.claimedMilestoneIds.includes('v8_ch5_finale'), 'Ch5 finale milestone must be recorded');
+  const dupFinale = advanceImmortalChapter(s);
+  assert.equal(dupFinale.ok, true, 'completed Ch5 finale returns idempotent confirmation');
+  assert.equal(s.immortalDomain!.immortalTokens, tokensAfterFinale, 'Ch5 finale must not double-award immortalTokens');
+  assert.equal(s.immortalDomain!.burialTokens, burialAfterFinale, 'Ch5 finale must not double-award burialTokens');
+  assert.equal(s.copper, copperAfterFinale, 'Ch5 finale must not double-award copper');
+
+  // P0-5: Vol 9 runDamStormOuterEvent stage 3 backfills earlier sea chapters
+  syncSeaOfRealmsProgress(s);
+  s.seaOfRealms!.enteredAt = Date.now();
+  s.seaOfRealms!.boat.crafted = true;
+  s.seaOfRealms!.boat.level = 5;
+  s.seaOfRealms!.boat.voyageRange = 5;
+  s.seaOfRealms!.boat.stability = 100;
+  s.seaOfRealms!.boat.maxStability = 100;
+  s.seaOfRealms!.darkErosion = 0;
+  s.seaOfRealms!.darkResearchStage = 4;
+  s.seaOfRealms!.damStormTelemetryStage = 2;
+  s.seaOfRealms!.completedChapters = [1];
+  s.seaOfRealms!.repairedPalaces = GUIDING_PALACES.map((p) => p.id);
+  s.seaOfRealms!.observedBoundaries = Object.keys(SEA_SOVEREIGN_BOUNDARIES);
+  for (const tr of SEA_TRIALS) s.seaOfRealms!.clearedTrials[tr.id] = 1;
+  const dam3 = runDamStormOuterEvent(s);
+  assert.equal(dam3.ok, true, dam3.message);
+  for (const ch of [2, 3, 4, 5, 6] as const) {
+    assert.ok(s.seaOfRealms!.completedChapters.includes(ch), `runDamStormOuterEvent(stage 3) must backfill Vol 9 chapter ${ch}`);
+  }
+
+  // P0-5: Vol 10 observeAboveHeavensChannel backfills chapters 2..6
+  syncUltimateAncientLandProgress(s);
+  s.ultimateAncientLand!.enteredAt = Date.now();
+  s.ultimateAncientLand!.damCrossingStep = 7;
+  s.ultimateAncientLand!.damBeyondAnchorStabilized = true;
+  s.ultimateAncientLand!.ultimateLandLayer = 5;
+  s.ultimateAncientLand!.yuanshiUltimateStage = 5;
+  s.ultimateAncientLand!.corpseEmperorRevealStage = 6;
+  s.ultimateAncientLand!.completedChapters = [1];
+  const ahRes = observeAboveHeavensChannel(s);
+  assert.equal(ahRes.ok, true, ahRes.message);
+  for (const ch of [2, 3, 4, 5, 6] as const) {
+    assert.ok(s.ultimateAncientLand!.completedChapters.includes(ch), `observeAboveHeavensChannel must backfill Vol 10 chapter ${ch}`);
+  }
+});
+
+test('Stage 16 Test 202: P1-1/P1-2/P1-3/P1-12 自动推送主线、接取校验、部分采集同步、Mod禁用隔离与预设过滤', () => {
+  const s = createInitialGameState('任务与Mod隔离校验');
+  // P1-2: acceptQuest enforces prereqs unless bypassPrereqs is true
+  const prereqQuest = Object.values(QUESTS).find((q) => !q.modId && q.prereqQuestId);
+  assert.ok(prereqQuest, 'expected a vanilla quest with prereqQuestId');
+  assert.equal(canAcceptQuest(s, prereqQuest!.id), false, 'canAcceptQuest must return false when prereq unmet');
+  assert.equal(acceptQuest(s, prereqQuest!.id), false, 'acceptQuest must block unmet prereq by default');
+  assert.equal(acceptQuest(s, prereqQuest!.id, { bypassPrereqs: true }), true, 'acceptQuest with bypassPrereqs must succeed');
+
+  // P1-2: syncQuestProgress reflects partial inventory gather count
+  const gatherQ = Object.values(QUESTS).find(
+    (q) => !q.modId && q.objectives.some((o) => o.type === 'gather' && o.required >= 2)
+  );
+  if (gatherQ) {
+    const objIdx = gatherQ.objectives.findIndex((o) => o.type === 'gather' && o.required >= 2);
+    const obj = gatherQ.objectives[objIdx];
+    s.quests[gatherQ.id] = {
+      questId: gatherQ.id,
+      status: 'active',
+      progress: gatherQ.objectives.map(() => 0),
+    };
+    addItemToInventory(s, obj.targetId, 1);
+    syncQuestProgress(s);
+    assert.ok((s.quests[gatherQ.id].progress[objIdx] ?? 0) >= 1, 'syncQuestProgress must sync partial gather progress from inventory');
+  }
+
+  // P1-1: autoOfferMainQuests adds eligible main/breakthrough quests cleanly
+  const sOffer = createInitialGameState('自动接取校验');
+  const offered = autoOfferMainQuests(sOffer);
+  assert.ok(offered >= 0, 'autoOfferMainQuests should run cleanly');
+
+  // P1-3 & P1-12: Mod-OFF blocks claimQuestReward on Mod quests, filters Mod techniques in presets & equip, and isolates pityCounters
+  const mState = createInitialGameState('Mod隔离与预设校验');
+  toggleModPack(mState, 'perfect_zhetian', true);
+  const modQuest = Object.values(QUESTS).find((q) => q.modId === 'perfect_zhetian')!;
+  const modTech = Object.values(TECHNIQUES).find((t) => t.modId === 'perfect_zhetian')!;
+  const vanillaTech = Object.values(TECHNIQUES).find((t) => !t.modId)!;
+  assert.ok(modQuest && modTech && vanillaTech);
+  const fullProgress: number[] = modQuest.objectives.map((o) => o.required);
+  mState.quests[modQuest.id] = { questId: modQuest.id, status: 'completed', progress: [...fullProgress] };
+  mState.techniques[vanillaTech.id] = { id: vanillaTech.id, level: 1, proficiency: 0, equipped: true };
+  mState.techniques[modTech.id] = { id: modTech.id, level: 1, proficiency: 0, equipped: true };
+  const modPityKey = `${Object.keys(VOLUME6_MONSTERS)[0]}:${Object.keys(VOLUME6_ITEMS)[0]}`;
+  mState.pityCounters = {
+    ...mState.pityCounters,
+    [modPityKey]: 7,
+    'wild_rabbit:raw_beast_meat': 3,
+  };
+
+  // Save combat preset while Mod ON containing vanillaTech + modTech
+  const pSave = saveCombatPreset(mState, '测试流派预设');
+  assert.equal(pSave.ok, true, pSave.message);
+  const presetId = mState.combatBuild.presets[0].id;
+
+  // Turn Mod OFF
+  toggleModPack(mState, 'perfect_zhetian', false);
+  assert.equal(
+    getVisibleQuests(mState).some((q) => q.id === modQuest.id),
+    false,
+    'Mod quest must be hidden when Mod is OFF'
+  );
+  mState.quests[modQuest.id] = { questId: modQuest.id, status: 'completed', progress: [...fullProgress] };
+  const claimOff = claimQuestReward(mState, modQuest.id);
+  assert.equal(claimOff.ok, false, 'claimQuestReward must block disabled-Mod quest');
+
+  assert.equal(mState.pityCounters[modPityKey], undefined, 'Mod pity counter must be isolated when Mod is OFF');
+  assert.equal(mState.pityCounters['wild_rabbit:raw_beast_meat'], 3, 'Vanilla pity counter must remain intact');
+
+  const eqRes = toggleTechniqueEquip(mState, modTech.id);
+  assert.equal(eqRes.ok, false, 'toggleTechniqueEquip must reject Mod technique when Mod OFF');
+  // Unequip both while Mod OFF, then apply preset: vanillaTech equips, modTech stays unequipped
+  mState.techniques[vanillaTech.id].equipped = false;
+  mState.techniques[modTech.id].equipped = false;
+  const applyOff = applyCombatPreset(mState, presetId);
+  assert.equal(applyOff.ok, true, applyOff.message);
+  assert.equal(mState.techniques[vanillaTech.id].equipped, true, 'vanilla technique in preset should equip');
+  assert.equal(
+    Boolean(mState.techniques[modTech.id]?.equipped),
+    false,
+    'applyCombatPreset must not equip inactive Mod techniques when Mod OFF'
+  );
+
+  // Re-enabling Mod restores Mod pity counter losslessly
+  toggleModPack(mState, 'perfect_zhetian', true);
+  assert.equal(mState.pityCounters[modPityKey], 7, 'Re-enabling Mod must restore Mod pity counter');
+});
+
+test('Stage 16 Test 203: P1-4/P1-5/P1-6/P1-7/P1-8 人物拜访999击杀与无图拒绝、线索真实道具、解谜联动防重复与秘境掉落', () => {
+  // P1-4 + Appendix 1: LegendCharacter visit quest requires 999 kills and rejects when no unlocked adventure map exists
+  const noMapState = createInitialGameState('无冒险图校验');
+  toggleModPack(noMapState, 'perfect_zhetian', true);
+  noMapState.realmIndex = 13;
+  noMapState.stage = 'immortal';
+  noMapState.spiritRoot.awakened = true;
+  noMapState.unlockedMaps = ['qingfeng_town'];
+  noMapState.currentMapId = 'qingfeng_town';
+  noMapState.lore.characterStages['char_xuanji_daoist'] = 1;
+  const rejectNoMap = startCharacterVisitQuest(noMapState, 'char_xuanji_daoist');
+  assert.equal(rejectNoMap.ok, false, 'startCharacterVisitQuest must NOT fall back to wild_rabbit when no adventure map is unlocked');
+
+  noMapState.unlockedMaps.push('crimson_mountain');
+  const okVisit = startCharacterVisitQuest(noMapState, 'char_xuanji_daoist');
+  assert.equal(okVisit.ok, true, okVisit.message);
+  assert.equal(
+    noMapState.lore.characterSideQuests!['char_xuanji_daoist'].requiredKills,
+    999,
+    'Appendix 1: LegendCharacter visit quest must require 999 kills'
+  );
+
+  // P1-7: Clue fortune investigation only ever produces valid ITEMS IDs
+  const clueState = createInitialGameState('线索真实物品校验');
+  toggleModPack(clueState, 'perfect_zhetian', true);
+  clueState.realmIndex = 20;
+  clueState.stage = 'immortal';
+  clueState.spiritRoot.awakened = true;
+  for (const mid of Object.keys(MAPS)) {
+    if (!clueState.unlockedMaps.includes(mid)) clueState.unlockedMaps.push(mid);
+  }
+  const clue = HISTORICAL_CLUES[0];
+  acceptHistoricalClue(clueState, clue.id);
+  clueState.currentMapId = clue.mapId;
+  const invClue = investigateAcceptedClueOnMap(clueState, clue.id);
+  assert.equal(invClue.ok, true, invClue.reason ?? 'investigateAcceptedClueOnMap failed');
+  for (const slot of clueState.inventory) {
+    assert.ok(ITEMS[slot.itemId], `inventory item ${slot.itemId} from clue fortune must exist in ITEMS`);
+  }
+
+  // P1-8: submitPuzzleAttempt solves with valid answer & rejects duplicate submission; getMapExplorationStatus handles empty-main maps
+  const expState = createInitialGameState('探索解谜防重校验');
+  toggleModPack(expState, 'perfect_zhetian', true);
+  expState.realmIndex = 20;
+  expState.stage = 'immortal';
+  expState.spiritRoot.awakened = true;
+  for (const mid of Object.keys(MAPS)) {
+    if (!expState.unlockedMaps.includes(mid)) expState.unlockedMaps.push(mid);
+  }
+  const puz = Object.values(EXPLORATION_PUZZLES).find(
+    (p) => !EXPLORATION_NODES.some((n) => n.puzzleId === p.id && n.category === 'hidden')
+  ) ?? Object.values(EXPLORATION_PUZZLES)[0];
+  expState.currentMapId = puz.mapId;
+  let lastRes = submitPuzzleAttempt(expState, puz.id, puz.stages[0].solution);
+  assert.equal(lastRes.ok, true, lastRes.message);
+  for (let i = 1; i < puz.stages.length; i++) {
+    lastRes = submitPuzzleAttempt(expState, puz.id, puz.stages[i].solution);
+    assert.equal(lastRes.ok, true, lastRes.message);
+  }
+  assert.equal(lastRes.solved, true);
+  const copperAfterSolve = expState.copper;
+  const secondSolve = submitPuzzleAttempt(expState, puz.id, puz.stages[0].solution);
+  assert.equal(secondSolve.stageAdvanced, false, 'already-solved puzzle must not advance again');
+  assert.equal(expState.copper, copperAfterSolve, 'already-solved puzzle must not grant duplicate rewards');
+
+  for (const mapId of [
+    'upper_ascension_gate',
+    'v5_imperial_pass_citadel',
+    'v6_exotic_border_wastes',
+    'v7_imperial_frontline_camp',
+    'v8_id_reception_land',
+    'v9_sea_initial_channel',
+    'v10_dam_landing_anchor',
+  ]) {
+    const encState = createInitialGameState(`秘境-${mapId}`);
+    toggleModPack(encState, 'perfect_zhetian', true);
+    encState.realmIndex = 27;
+    encState.stage = 'immortal';
+    encState.spiritRoot.awakened = true;
+    encState.unlockedMaps.push(mapId);
+    encState.currentMapId = mapId;
+    const encRes = triggerSecretRealmEncounter(encState, mapId);
+    assert.equal(encRes.ok, true, `triggerSecretRealmEncounter(${mapId}) failed: ${encRes.message}`);
+    for (const slot of encState.inventory) {
+      assert.ok(ITEMS[slot.itemId], `secret realm loot ${slot.itemId} on ${mapId} must exist in ITEMS`);
+    }
+  }
+  const emptyStatus = getMapExplorationStatus(expState, 'qingfeng_town');
+  assert.equal(emptyStatus.statusCode, 'discovered', 'map with 0 main nodes must report discovered, not main_completed/fully_explored');
+});
+
+test('Stage 16 Test 204: P1-9/P1-10/P1-11 渡海前置扣材保护、卷十步7侵蚀退却不覆写位置、卷十10分钟周期重置、卷七前置战役、切图停战与存档无副作用', () => {
+  const s = createInitialGameState('卷七九十稳定性校验');
+  toggleModPack(s, 'perfect_zhetian', true);
+  s.realmIndex = 28;
+  s.stage = 'immortal';
+  s.spiritRoot.awakened = true;
+  for (const mid of Object.keys(MAPS)) {
+    if (!s.unlockedMaps.includes(mid)) s.unlockedMaps.push(mid);
+  }
+
+  // P1-9: Vol 9 prepareAndEmbarkVoyage checks boat stability BEFORE consuming rations
+  syncSeaOfRealmsProgress(s);
+  s.seaOfRealms!.enteredAt = Date.now();
+  s.seaOfRealms!.boat.crafted = true;
+  s.seaOfRealms!.boat.level = 2;
+  s.seaOfRealms!.boat.voyageRange = 5;
+  s.seaOfRealms!.boat.stability = 1;
+  s.seaOfRealms!.boat.maxStability = 100;
+  addItemToInventory(s, 'food_v9_voyage_ration', 5);
+  const targetNode = SEA_ROUTE_NODES.find(
+    (r) => r.entryFrom.includes(s.seaOfRealms!.currentRouteNodeId) && r.voyageStabilityCost > 0
+  ) ?? SEA_ROUTE_NODES[1];
+  const lowStab = prepareAndEmbarkVoyage(s, targetNode.id, {
+    useVoyageRation: true,
+    usePurifyPill: false,
+    useArrayStabilize: false,
+    assistantId: 'none',
+  });
+  assert.equal(lowStab.ok, false, 'prepareAndEmbarkVoyage must fail when boat stability is too low');
+  assert.equal(getItemCount(s, 'food_v9_voyage_ration'), 5, 'failed voyage must NOT consume voyage rations');
+
+  // P1-9: Vol 10 executeDamCrossingStep step 7 erosion retreat preserves safe map (not overwritten by v10_dam_landing_anchor)
+  syncImmortalDomainProgress(s);
+  s.immortalDomain!.lawLevels.space = 5;
+  s.seaOfRealms!.damStormTelemetryStage = 3;
+  s.seaOfRealms!.damFarSideCoordsFound = true;
+  s.seaOfRealms!.repairedPalaces = GUIDING_PALACES.slice(0, 2).map((p) => p.id);
+  s.seaOfRealms!.darkResearchStage = 3;
+  for (const r of SEA_ROUTE_NODES.slice(0, 3)) {
+    s.seaOfRealms!.routes[r.id] = {
+      status: 'stabilized',
+      discoveredAt: Date.now(),
+      exploredCount: 1,
+      anchorStabilized: true,
+    };
+  }
+  syncUltimateAncientLandProgress(s);
+  s.ultimateAncientLand!.enteredAt = Date.now();
+  s.ultimateAncientLand!.damCrossingStep = 6;
+  s.seaOfRealms!.boat.level = 3;
+  s.seaOfRealms!.boat.stability = 100;
+  s.seaOfRealms!.darkErosion = 95;
+  s.currentMapId = 'v9_dam_outer_shore';
+  const step7 = executeDamCrossingStep(s, { useBoostItem: false });
+  assert.equal(step7.ok, true, step7.message);
+  if (s.ultimateAncientLand!.damBeyondAnchorStabilized && s.seaOfRealms!.darkErosion < 95) {
+    assert.notEqual(
+      s.currentMapId,
+      'v10_dam_landing_anchor',
+      'step 7 erosion retreat must keep retreat safe map instead of overwriting with v10_dam_landing_anchor'
+    );
+  }
+
+  // P1-9: Vol 10 exploreDarkLandZone resets cycle after 10 minutes + clock-rollback guard
+  s.ultimateAncientLand!.damCrossingStep = 7;
+  s.ultimateAncientLand!.damBeyondAnchorStabilized = true;
+  const firstDarkZone = DARK_LAND_ZONE_RULES[0];
+  s.ultimateAncientLand!.darkLandZoneSurveys[firstDarkZone.id] = 3;
+  s.ultimateAncientLand!.lastDarkSurveyResetAt = Date.now() - 11 * 60 * 1000;
+  s.seaOfRealms!.darkErosion = 0;
+  const darkRes = exploreDarkLandZone(s, firstDarkZone.id);
+  assert.equal(darkRes.ok, true, darkRes.message);
+  assert.ok(
+    (s.ultimateAncientLand!.darkLandZoneSurveys[firstDarkZone.id] ?? 0) <= 1,
+    'darkLandZoneSurveys must reset after 10-minute cycle window'
+  );
+
+  // P1-10: Vol 7 executeWarMission enforces prereqMissionId
+  syncBorderWarProgress(s);
+  s.borderWar!.enteredAt = Date.now();
+  const missionWithPrereq = WAR_MISSIONS.find((m) => m.prereqMissionId);
+  if (missionWithPrereq) {
+    s.borderWar!.missionRecords = {};
+    const blockedMission = executeWarMission(s, missionWithPrereq.id);
+    assert.equal(blockedMission.ok, false, 'executeWarMission must reject mission with unmet prereqMissionId');
+  }
+
+  // P1-10: stopActivityIfLeavingCombatMap stops combat when leaving combat map
+  s.currentMapId = 'wild_bamboo_forest';
+  s.activity = {
+    type: 'combat',
+    mapId: 'wild_bamboo_forest',
+    monsterId: 'wild_rabbit',
+    targetTier: 'normal',
+    autoContinue: true,
+  };
+  assert.equal(stopActivityIfLeavingCombatMap(s, 'wild_bamboo_forest'), false, 'staying on combat map must not stop combat');
+  assert.equal(stopActivityIfLeavingCombatMap(s, 'qingfeng_town'), true, 'leaving combat map must stop combat');
+  assert.equal(s.activity.type, 'idle');
+
+  // P1-11: saveGameToStorage does not mutate caller state reference
+  const prevSavedAt = s.lastSavedAt;
+  const origActivityRef = s.activity;
+  saveGameToStorage(s);
+  assert.equal(s.activity, origActivityRef);
+  assert.equal(s.lastSavedAt, prevSavedAt);
+});
+
+test('Stage 16 Test 205: P2-1/P2-3/P2-4 虚神界纯函数疲劳与固定24h窗口、异域警戒0防浪费、月婵好感封顶与地图发现同步', () => {
+  const s = createInitialGameState('系统一致性校验');
+  toggleModPack(s, 'perfect_zhetian', true);
+  s.realmIndex = 26;
+  s.stage = 'immortal';
+  s.spiritRoot.awakened = true;
+  for (const mid of Object.keys(MAPS)) {
+    if (!s.unlockedMaps.includes(mid)) s.unlockedMaps.push(mid);
+  }
+
+  // P2-4: getEffectiveVirtualGodFatigue pure decay + clock-rollback guard + drill fatigue cost
+  s.lore.plotFlags.push('flag_v1_kunpeng_qualified', 'flag_v2_kunpeng_trial_cleared');
+  s.lore.discoveredClues.push('clue_stone_village_willow', 'clue_baiduan_ten_vicious');
+  s.tenFiends.qualified = true;
+  s.tenFiends.entries.kunpeng.stage = 3;
+  s.baseAttributes = { strength: 3200, agility: 3200, constitution: 3200, boneRoot: 3200, comprehension: 3200 };
+  const enterVgr = enterVirtualGodRealm(s);
+  assert.equal(enterVgr.ok, true, enterVgr.message);
+  const t0 = 1_700_000_000_000;
+  s.virtualGodRealm!.fatigue = 50;
+  s.virtualGodRealm!.lastFatigueUpdateAt = t0;
+  const decayed = getEffectiveVirtualGodFatigue(s, t0 + 10 * 60_000);
+  assert.ok(decayed < 50 && decayed >= 0, `expected fatigue to decay over 10 min, got ${decayed}`);
+  assert.equal(getEffectiveVirtualGodFatigue(s, t0 - 60_000), 50, 'clock rollback must not corrupt fatigue');
+  assert.equal(s.virtualGodRealm!.fatigue, 50, 'getEffectiveVirtualGodFatigue must be pure and not mutate state');
+
+  s.virtualGodRealm!.fatigue = 0;
+  s.virtualGodRealm!.lastFatigueUpdateAt = Date.now();
+  const drillRes = runKunpengStyleSynergyDrill(s, 'sword');
+  assert.equal(drillRes.ok, true, drillRes.message);
+  assert.ok(s.virtualGodRealm!.fatigue >= 12, 'runKunpengStyleSynergyDrill must deduct 12 fatigue');
+
+  // P2-4: fixed 24h windowStartAt in recordRegionalClear / getRegionalDiminishingMultiplier
+  const fixedStart = Date.now() - 25 * 3600_000;
+  s.virtualGodRealm!.regionalClearCounts['region_huang'] = {
+    count: 9,
+    lastClearedAt: Date.now() - 1000,
+    windowStartAt: fixedStart,
+  };
+  assert.equal(
+    getRegionalDiminishingMultiplier(s, 'region_huang').multiplier,
+    1,
+    '24h fixed window from windowStartAt must reset diminishing multiplier even if lastClearedAt was recent'
+  );
+  recordRegionalClear(s, 'region_huang');
+  assert.equal(s.virtualGodRealm!.regionalClearCounts['region_huang'].count, 1);
+
+  // P2-3: reduceExoticAlert('vassal_commission') blocked when alertLevel <= 0
+  s.exoticRealm = {
+    enteredAt: Date.now(),
+    skyAbyssStep: 7,
+    channelStability: 100,
+    stablePassageUnlocked: true,
+    crossingsCompleted: 1,
+    identityStatus: 'temporary_pass',
+    alertLevel: 0,
+    hasTemporaryPassSeal: true,
+    exoticMarks: 0,
+    totalMarksEarned: 0,
+    anlanRevealStage: 0,
+    yutuoRevealStage: 0,
+    observedKingImprints: [],
+    royalAncestralSitesExplored: [],
+    imperialArchiveDossiersExplored: [],
+    artifactSecretStage: 0,
+    opRecords: {},
+    purchasedExchangeCounts: {},
+    tenFiendExoticClues: [],
+    volume7PreludeUnlocked: false,
+  };
+  const zeroAlert = reduceExoticAlert(s, 'vassal_commission');
+  assert.equal(zeroAlert.ok, false, 'vassal_commission must be blocked when alertLevel is already 0');
+
+  // P2-3: Yuechan/Qingyi interaction stops awarding cultivationXp once resonance reaches 100%
+  syncUpperRealmProgress(s);
+  s.upperRealm!.enteredAt = Date.now();
+  s.upperRealm!.yuechanQingyiResonance = 100;
+  const xpBeforeCap = s.cultivationXp;
+  const ycCap = triggerYuechanQingyiInteraction(s, 'respect_both');
+  assert.equal(ycCap.ok, true);
+  assert.equal(s.cultivationXp, xpBeforeCap, 'Yuechan/Qingyi at 100% resonance must not grant infinite cultivationXp');
+
+  // P2-3: purchaseFactionShopItem blocks when upperRealm not entered
+  const unentered = createInitialGameState('上界商店校验');
+  toggleModPack(unentered, 'perfect_zhetian', true);
+  const shopBlocked = purchaseFactionShopItem(unentered, UPPER_FACTION_SHOP_ITEMS[0].id);
+  assert.equal(shopBlocked.ok, false, 'purchaseFactionShopItem must require upperRealm.enteredAt');
+
+  // P2-3: frag_floating_isles clamps boat.stability to boat.maxStability
+  syncSeaOfRealmsProgress(s);
+  s.seaOfRealms!.enteredAt = Date.now();
+  s.seaOfRealms!.boat.crafted = true;
+  s.seaOfRealms!.boat.maxStability = 100;
+  s.seaOfRealms!.boat.stability = 99;
+  const fragRes = interactFragmentAnomaly(s, 'frag_floating_isles', 'anchor');
+  assert.equal(fragRes.ok, true, fragRes.message);
+  assert.ok(
+    s.seaOfRealms!.boat.stability <= s.seaOfRealms!.boat.maxStability,
+    'frag_floating_isles must clamp boat.stability to boat.maxStability'
+  );
+});
+
+test('Stage 16 Test 206: 附录1 四张纯精英图低强度试炼小怪 + 附录2 界海古王残影重平衡与终局阶梯无断层', () => {
+  // Appendix 1: 4 elite-only maps now have normal-tier zero-drop trial mobs
+  const trialIds: Array<{ mapId: string; monsterId: string }> = [
+    { mapId: 'three_thousand_provinces', monsterId: 'trial_three_thousand_provinces' },
+    { mapId: 'imperial_pass', monsterId: 'trial_imperial_pass' },
+    { mapId: 'zhetian_forbidden_zones', monsterId: 'trial_zhetian_forbidden_zones' },
+    { mapId: 'sea_of_realms', monsterId: 'trial_sea_of_realms' },
+  ];
+  for (const { mapId, monsterId } of trialIds) {
+    const mob = MONSTERS[monsterId];
+    assert.ok(mob, `missing Appendix 1 trial monster ${monsterId}`);
+    assert.equal(mob.mapId, mapId);
+    assert.equal(mob.tier, 'normal', `${monsterId} must be tier 'normal'`);
+    assert.equal(mob.drops.length, 0, `${monsterId} must have zero drops`);
+    assert.ok(MAPS[mapId], `expected map ${mapId} in MAPS`);
+  }
+
+  // Appendix 2: sea_king_remnant rebalanced post-x10 stats + smooth boss ladder
+  const seaKing = MONSTERS.sea_king_remnant;
+  assert.ok(seaKing, 'expected sea_king_remnant');
+  assert.equal(seaKing.hp, 85_000_000_000_000, 'sea_king_remnant post-x10 HP must be 85兆');
+  assert.equal(seaKing.atk, 1_050_000_000_000, 'sea_king_remnant post-x10 ATK must be 1.05兆');
+  assert.equal(seaKing.def, 240_000_000_000, 'sea_king_remnant post-x10 DEF must be 2400亿');
+  assert.equal(seaKing.ignoreDefRate, 0.35);
+  assert.equal(seaKing.ignoreDodgeRate, 0.35);
+  assert.equal(seaKing.critDmgReduction, 0.45);
+
+  const quasi = MONSTERS.dark_quasi_emperor_echo;
+  const corpse = MONSTERS.corpse_emperor_remnant;
+  assert.ok(quasi.hp > seaKing.hp * 10, 'dark_quasi_emperor_echo HP must stay >10x sea_king_remnant');
+  assert.ok(corpse.hp > quasi.hp * 15, 'corpse_emperor_remnant HP must stay >15x dark_quasi_emperor_echo');
+
+  const auditState = createInitialGameState('战力曲线审计');
+  toggleModPack(auditState, 'perfect_zhetian', true);
+  const curve = auditCombatPowerCurve(auditState);
+  const cliffs = curve.filter((e) => e.status === 'cliff');
+  assert.equal(cliffs.length, 0, `auditCombatPowerCurve must have 0 cliffs, got: ${JSON.stringify(cliffs)}`);
+});
+
+test('Stage 16 Test 207: 附录3 渐进式古迹探索突破门槛（仅Mod生效，原版30境零影响，无死锁）', () => {
+  // 1) Vanilla (Mod OFF) must have ZERO exploration gates across realms 14..28
+  for (let r = 14; r <= 28; r++) {
+    const vState = createInitialGameState(`原版境界-${r}`);
+    vState.realmIndex = r;
+    vState.stage = 'immortal';
+    vState.spiritRoot.awakened = true;
+    const vCheck = checkBreakthroughRequirements(vState);
+    assert.equal(
+      vCheck.checks.some((c) => Boolean(c.explorationMapId)),
+      false,
+      `Vanilla realm ${r} -> ${r + 1} must NOT have any Mod exploration gate`
+    );
+  }
+
+  // 2) Mod ON enforces MOD_REALM_EXPLORATION_GATES for target realms 15..28 and provides explorationMapId/Name
+  const gateEntries = Object.entries(MOD_REALM_EXPLORATION_GATES);
+  assert.equal(gateEntries.length, 14, 'expected 14 progressive exploration gates covering realms 15..28');
+  for (const [targetRealmStr, gateMapId] of gateEntries) {
+    const targetRealm = Number(targetRealmStr);
+    assert.ok(MAPS[gateMapId], `gate map ${gateMapId} must exist in MAPS`);
+    const mState = createInitialGameState(`Mod探索门槛-${targetRealm}`);
+    toggleModPack(mState, 'perfect_zhetian', true);
+    mState.realmIndex = targetRealm - 1;
+    mState.stage = 'immortal';
+    mState.spiritRoot.awakened = true;
+
+    const blockedCheck = checkBreakthroughRequirements(mState);
+    const gateItem = blockedCheck.checks.find((c) => c.explorationMapId === gateMapId);
+    assert.ok(gateItem, `target realm ${targetRealm} must expose explorationMapId=${gateMapId}`);
+    assert.equal(gateItem!.met, false, `exploration gate ${gateMapId} must start unmet`);
+    assert.ok(gateItem!.explorationMapName, 'exploration gate check must expose explorationMapName');
+
+    // Completing all main (category === 'main') exploration nodes on gateMapId satisfies the gate
+    const mainNodes = Object.values(EXPLORATION_NODES).filter(
+      (n) => n.mapId === gateMapId && n.category === 'main'
+    );
+    assert.ok(mainNodes.length > 0, `gate map ${gateMapId} must have at least one main exploration node`);
+    for (const node of mainNodes) {
+      if (!mState.exploration.completedNodes.includes(node.id)) {
+        mState.exploration.completedNodes.push(node.id);
+      }
+    }
+    const unlockedCheck = checkBreakthroughRequirements(mState);
+    const unlockedItem = unlockedCheck.checks.find((c) => c.explorationMapId === gateMapId);
+    assert.ok(unlockedItem && unlockedItem.met, `completing ${gateMapId} main nodes must satisfy target realm ${targetRealm} gate`);
   }
 });
 

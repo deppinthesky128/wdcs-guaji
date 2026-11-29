@@ -7,10 +7,11 @@ import {
   SeaOfRealmsState,
   SeaRouteRuntimeEntry,
 } from '../types';
+import { stopActivityIfLeavingCombatMap } from './combatSystem';
 import { getItemCount, removeItemFromInventory } from './inventorySystem';
 import { isModEnabled } from './modSystem';
 import { grantPlotFlag } from './plotProgressSystem';
-import { appendLog } from './questSystem';
+import { appendLog, syncQuestProgress } from './questSystem';
 
 // =========================================================================
 // 1. Sea of Realms State Lifecycle & Seal Invariants (Mod Bucket Schema v7)
@@ -346,6 +347,7 @@ export function applyDarkErosion(
     // Critical threshold -> Automatic Safe Retreat to Harbor!
     // ZERO permanent stat loss, ZERO unique item loss, preserves all exploration progress!
     sea.currentRouteNodeId = 'route_v9_harbor';
+    stopActivityIfLeavingCombatMap(state, 'v9_sea_harbor_prep');
     state.currentMapId = 'v9_sea_harbor_prep';
     sea.darkErosion = 35; // Stabilized after emergency harbor triage
     sea.totalSafeRetreats += 1;
@@ -597,6 +599,7 @@ export function purifyDarkErosion(
     const fee = Math.min(state.copper, 2000);
     state.copper -= fee;
     sea.currentRouteNodeId = 'route_v9_harbor';
+    stopActivityIfLeavingCombatMap(state, 'v9_sea_harbor_prep');
     state.currentMapId = 'v9_sea_harbor_prep';
     costDesc = '筹备港祛暗药师清灵调理';
   }
@@ -676,6 +679,7 @@ export function advanceDarkResearchStage(
 
   sea.darkResearchStage = def.stage;
   grantPlotFlag(state, def.grantsPlotFlag);
+  syncQuestProgress(state);
   const msg = `【黑暗防护研究 ${def.stage}/5 · ${def.title}】${def.summary}（侵蚀研究抗性提升至 ${Math.round(def.darkResistBonusPct * 100)}%，严守绝不获取黑暗帝力边界）。`;
   sea.lastActionNote = msg;
   appendSeaVoyageLog(sea, 'erosion', msg, now);

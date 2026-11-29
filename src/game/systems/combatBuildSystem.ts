@@ -16,7 +16,8 @@ import {
   SkillRuleEntry,
 } from '../types';
 import { countItemInInventory, removeItemFromInventory } from './inventorySystem';
-import { isModEnabled } from './modSystem';
+import { isModEnabled, isTechniqueActive } from './modSystem';
+import { getUnlockedTechniqueSlots } from './statsSystem';
 
 export function createInitialCombatBuildState(): CombatBuildState {
   return {
@@ -154,7 +155,7 @@ export function saveCombatPreset(
   const cb = ensureCombatBuildState(state);
   const cleanName = name.trim() || `${COMBAT_STYLES[cb.activeStyleId].name}方案`;
   const equippedTechs = Object.values(state.techniques)
-    .filter((t) => t.equipped)
+    .filter((t) => t.equipped && isTechniqueActive(state, t.id))
     .map((t) => t.id);
 
   const preset: CombatBuildPreset = {
@@ -199,25 +200,38 @@ export function applyCombatPreset(
   };
   state.settings.autoEatThreshold = cb.strategy.healThreshold;
 
-  // Equip preset weapon if present in inventory and not already equipped
+  // Equip preset weapon if present in inventory, allowed by realm/mod, and not already equipped
   if (preset.weaponItemId && state.equipment.weapon?.itemId !== preset.weaponItemId) {
-    const idx = state.inventory.findIndex((it) => it.itemId === preset.weaponItemId);
-    if (idx >= 0) {
-      const nextWeapon = state.inventory.splice(idx, 1)[0];
-      if (state.equipment.weapon) {
-        state.inventory.push(state.equipment.weapon);
+    const weaponDef = ITEMS[preset.weaponItemId];
+    const weaponAllowed =
+      weaponDef &&
+      weaponDef.slot === 'weapon' &&
+      (!weaponDef.modId || isModEnabled(state, weaponDef.modId)) &&
+      (weaponDef.reqRealmIndex ?? 0) <= state.realmIndex;
+    if (weaponAllowed) {
+      const idx = state.inventory.findIndex((it) => it.itemId === preset.weaponItemId);
+      if (idx >= 0) {
+        const nextWeapon = state.inventory.splice(idx, 1)[0];
+        if (state.equipment.weapon) {
+          state.inventory.push(state.equipment.weapon);
+        }
+        state.equipment.weapon = nextWeapon;
       }
-      state.equipment.weapon = nextWeapon;
     }
   }
 
-  // Equip unlocked preset techniques (up to 4 slots)
-  const unlockedTarget = preset.equippedTechniqueIds.filter((id) => !!state.techniques[id]);
+  // Equip unlocked & active preset techniques (respecting realm-unlocked slot count)
+  const maxSlots = getUnlockedTechniqueSlots(state.realmIndex);
+  const unlockedTarget = preset.equippedTechniqueIds.filter(
+    (id) => !!state.techniques[id] && isTechniqueActive(state, id)
+  );
   if (unlockedTarget.length > 0) {
     for (const tp of Object.values(state.techniques)) {
-      tp.equipped = false;
+      if (isTechniqueActive(state, tp.id)) {
+        tp.equipped = false;
+      }
     }
-    for (const id of unlockedTarget.slice(0, 4)) {
+    for (const id of unlockedTarget.slice(0, maxSlots)) {
       if (state.techniques[id]) {
         state.techniques[id].equipped = true;
       }
