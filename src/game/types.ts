@@ -3300,6 +3300,7 @@ export interface ModPackSaveBucket {
   pityCounters: Record<string, number>;
   modTalents?: Record<string, TalentProgress>;
   modBossRespawns?: Record<string, number>;
+  unlockedModMaps?: string[];
   lastActiveMapId?: string;
   updatedAt?: number;
   savedAt?: number;

@@ -85,6 +85,7 @@ export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPa
       modBossRespawns[mid] = until;
     }
   }
+  const unlockedModMaps = (state.unlockedMaps ?? []).filter((mId) => MAPS[mId]?.modId === modId);
   const bucket: ModPackSaveBucket = {
     modId,
     modVersion: MOD_PACKS[modId].version,
@@ -106,6 +107,7 @@ export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPa
     pityCounters: { ...(state.pityCounters ?? {}) },
     modTalents,
     modBossRespawns,
+    unlockedModMaps,
     lastActiveMapId: state.currentMapId,
   };
   if (!state.modSaves) state.modSaves = {};
@@ -284,6 +286,13 @@ export function toggleModPack(
     }
     if (bucket.modBossRespawns) {
       state.bossRespawns = { ...(state.bossRespawns ?? {}), ...bucket.modBossRespawns };
+    }
+    if (bucket.unlockedModMaps) {
+      for (const mId of bucket.unlockedModMaps) {
+        if (MAPS[mId]?.modId === modId && !state.unlockedMaps.includes(mId)) {
+          state.unlockedMaps.push(mId);
+        }
+      }
     }
   } else if (!state.exploration) {
     state.exploration = createInitialExplorationState();

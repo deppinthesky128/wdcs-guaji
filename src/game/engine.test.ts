@@ -42,6 +42,7 @@ import {
 import { calculateAndApplyOfflineProgress, MAX_OFFLINE_SECONDS } from './systems/offlineSystem';
 import {
   createInitialGameState,
+  exportEncryptedSave,
   exportSaveJson,
   importEncryptedSave,
   isEncryptedSaveToken,
@@ -363,14 +364,17 @@ import {
   triggerImmortalEmperorEcho,
 } from './systems/ultimateAncientLandSystem';
 import {
+  acceptQuest,
+  buyFromNpcShop,
   claimQuestReward,
+  getAvailableQuests,
   notifyQuestEvent,
   resolveQuestDestination,
   syncUnlockedMaps,
 } from './systems/questSystem';
 import { REALMS } from './data/realms';
 import { CRAFTING_RECIPES, GATHERING_ACTIONS, SKILLS } from './data/skills';
-import { MAPS, MONSTERS } from './data/maps';
+import { MAPS, MONSTERS, NPCS } from './data/maps';
 import { HISTORICAL_CLUES, WORLD_ERAS } from './data/worldLore';
 import { formatCompactCn } from './format';
 import { GameState } from './types';
@@ -423,6 +427,8 @@ import {
   isMapABComplete,
   revealPuzzleHint,
   startKunpengAgilityTrial,
+  claimRepeatablePatrol,
+  startRepeatablePatrol,
   startTimedExploration,
   submitKunpengAgilityWave,
   submitPuzzleAttempt,
@@ -456,7 +462,7 @@ import {
   TALENTS,
   YUANSHI_CHAIN_IDS,
 } from './data/talentsData';
-import { TECHNIQUES } from './data/techniques';
+import { QUESTS, SECTS, TECHNIQUES } from './data/techniques';
 import {
   canUnlockTalent,
   comprehendTalent,
@@ -1150,6 +1156,8 @@ test('progressive era unlock gates Zhetian behind Chaotic Ancient, advances 5-st
     'clue_imperial_pass_spear'
   );
   state.defeatedBosses.push('exotic_supreme_projection');
+  // This test isolates the era gate; the player has already reached Imperial Pass.
+  if (!state.unlockedMaps.includes('imperial_pass')) state.unlockedMaps.push('imperial_pass');
   syncAllWorldLore(state);
 
   // Now Zhetian Beidou unlocks cleanly along with its forbidden zone map
@@ -1915,6 +1923,8 @@ test('Stage 6 Volume 2《北海鲲鹏巢》: 5-layer progressive unlock, marine 
   state.stage = 'immortal';
   state.spiritRoot.awakened = true;
   state.realmIndex = 19;
+  // The player has already cleared Volume 1 and reached Kunpeng Nest.
+  if (!state.unlockedMaps.includes('kunpeng_nest')) state.unlockedMaps.push('kunpeng_nest');
   syncAllWorldLore(state);
   syncUnlockedMaps(state);
 
@@ -2316,6 +2326,8 @@ test('Stage 7 Interactive Exploration: npc_gw_herb_elder hand-in, Historical Clu
   state.spiritRoot.awakened = true;
   state.realmIndex = 19; // 炼虚期
   state.lore.plotFlags.push('flag_v1_stone_village_core', 'flag_v1_great_wilderness_core');
+  // The player has already unlocked Stone Village before entering Great Wilderness.
+  if (!state.unlockedMaps.includes('stone_village')) state.unlockedMaps.push('stone_village');
   syncAllWorldLore(state);
   syncUnlockedMaps(state);
 
@@ -8648,6 +8660,439 @@ test('Stage 14 Test 190: Sandbox Isolation Integrity & Multi-Volume Bucket Coexi
   assert.equal(bucket.ultimateAncientLand.corpseEmperorTrueFormChallengeable, false);
   assert.equal(bucket.ultimateAncientLand.playerReplacesShiHaoFinalBattle, false);
 });
+
+// =========================================================================
+// Stage 15 Internal Integrity Audit & Regression Suite (Tests 191–197)
+// =========================================================================
+
+test('Stage 15 Test 191: Global Data Reference Integrity Audit (112 Maps, 118 NPCs, 362 Monsters, 61 Quests, 357 Nodes, 98 Puzzles, Gathering, Recipes, Sects)', () => {
+  const nodeIds = new Set(EXPLORATION_NODES.map((n) => n.id));
+  const puzzleIds = new Set(Object.keys(EXPLORATION_PUZZLES));
+  const itemIds = new Set(Object.keys(ITEMS));
+  const mapIds = new Set(Object.keys(MAPS));
+  const monsterIds = new Set(Object.keys(MONSTERS));
+  const npcIds = new Set(Object.keys(NPCS));
+  const questIds = new Set(QUESTS.map((q) => q.id));
+  const techIds = new Set(Object.keys(TECHNIQUES));
+  const eraIds = new Set(WORLD_ERAS.map((e) => e.id));
+
+  for (const map of Object.values(MAPS)) {
+    for (const pre of map.prereqMapIds ?? []) {
+      assert.ok(mapIds.has(pre), `map ${map.id} prereqMapIds references missing map ${pre}`);
+      assert.notEqual(pre, map.id, `map ${map.id} cannot self-reference prereqMapIds`);
+    }
+    if (map.unlockCondition.defeatBossId) {
+      assert.ok(
+        monsterIds.has(map.unlockCondition.defeatBossId),
+        `map ${map.id} defeatBossId missing ${map.unlockCondition.defeatBossId}`
+      );
+    }
+    if (map.unlockCondition.requiredEraId) {
+      assert.ok(
+        eraIds.has(map.unlockCondition.requiredEraId),
+        `map ${map.id} requiredEraId missing ${map.unlockCondition.requiredEraId}`
+      );
+    }
+    if (map.unlockCondition.requiredExplorationMapId) {
+      assert.ok(
+        mapIds.has(map.unlockCondition.requiredExplorationMapId),
+        `map ${map.id} requiredExplorationMapId missing ${map.unlockCondition.requiredExplorationMapId}`
+      );
+    }
+  }
+
+  for (const node of EXPLORATION_NODES) {
+    assert.ok(mapIds.has(node.mapId), `node ${node.id} references missing map ${node.mapId}`);
+    if (node.puzzleId) {
+      assert.ok(puzzleIds.has(node.puzzleId), `node ${node.id} references missing puzzle ${node.puzzleId}`);
+    }
+    if (node.targetNpcId) {
+      assert.ok(npcIds.has(node.targetNpcId), `node ${node.id} references missing NPC ${node.targetNpcId}`);
+    }
+    if (node.npcDialogue?.grantItemBeforeComplete) {
+      assert.ok(
+        npcIds.has(node.npcDialogue.grantItemBeforeComplete.giverNpcId),
+        `node ${node.id} grant giverNpcId missing`
+      );
+      assert.ok(
+        itemIds.has(node.npcDialogue.grantItemBeforeComplete.itemId),
+        `node ${node.id} grant itemId missing`
+      );
+    }
+    if (node.requiredKills) {
+      assert.ok(
+        monsterIds.has(node.requiredKills.monsterId),
+        `node ${node.id} requires unregistered monster ${node.requiredKills.monsterId}`
+      );
+    }
+    for (const dep of node.requiredNodes ?? []) {
+      assert.ok(nodeIds.has(dep), `node ${node.id} requires missing node ${dep}`);
+    }
+    if (node.requiredHiddenChainNodeId) {
+      assert.ok(nodeIds.has(node.requiredHiddenChainNodeId), `node ${node.id} hidden chain dep missing`);
+    }
+    for (const item of [...(node.requiredItems ?? []), ...(node.rewards?.items ?? [])]) {
+      assert.ok(itemIds.has(item.itemId), `node ${node.id} references missing item ${item.itemId}`);
+    }
+  }
+
+  for (const [puzzleId, puzzle] of Object.entries(EXPLORATION_PUZZLES)) {
+    assert.ok(mapIds.has(puzzle.mapId), `puzzle ${puzzleId} references missing map ${puzzle.mapId}`);
+    assert.ok(puzzle.stages.length > 0, `puzzle ${puzzleId} has no stages`);
+    for (const [stageIndex, stage] of puzzle.stages.entries()) {
+      for (const solutionId of stage.solution) {
+        assert.ok(
+          stage.options.some((option) => option.id === solutionId),
+          `puzzle ${puzzleId} stage ${stageIndex + 1} solution ${solutionId} is not selectable`
+        );
+      }
+    }
+    for (const item of puzzle.rewards.items ?? []) {
+      assert.ok(itemIds.has(item.itemId), `puzzle ${puzzleId} rewards missing item ${item.itemId}`);
+    }
+  }
+
+  for (const npc of Object.values(NPCS)) {
+    assert.ok(mapIds.has(npc.mapId), `NPC ${npc.id} references missing map ${npc.mapId}`);
+    for (const shopItem of npc.shopItems ?? []) {
+      assert.ok(
+        itemIds.has(shopItem.itemId),
+        `NPC ${npc.id} shop references missing item ${shopItem.itemId}`
+      );
+    }
+  }
+
+  for (const monster of Object.values(MONSTERS)) {
+    assert.ok(mapIds.has(monster.mapId), `monster ${monster.id} references missing map ${monster.mapId}`);
+    for (const drop of monster.drops ?? []) {
+      assert.ok(itemIds.has(drop.itemId), `monster ${monster.id} drop references missing item ${drop.itemId}`);
+    }
+  }
+
+  for (const gather of GATHERING_ACTIONS) {
+    assert.ok(itemIds.has(gather.outputItemId), `gather ${gather.id} missing output item ${gather.outputItemId}`);
+  }
+  for (const recipe of CRAFTING_RECIPES) {
+    assert.ok(itemIds.has(recipe.outputItemId), `recipe ${recipe.id} missing output item ${recipe.outputItemId}`);
+    for (const ing of recipe.ingredients) {
+      assert.ok(itemIds.has(ing.itemId), `recipe ${recipe.id} missing ingredient ${ing.itemId}`);
+    }
+  }
+  for (const sect of Object.values(SECTS)) {
+    for (const s of sect.shopItems ?? []) {
+      assert.ok(itemIds.has(s.itemId), `sect ${sect.id} shop missing item ${s.itemId}`);
+    }
+  }
+  for (const quest of QUESTS) {
+    if (quest.giverNpcId) assert.ok(npcIds.has(quest.giverNpcId), `quest ${quest.id} missing giverNpcId`);
+    if (quest.prereqQuestId) assert.ok(questIds.has(quest.prereqQuestId), `quest ${quest.id} missing prereqQuestId`);
+    if (quest.rewards.techniqueId) assert.ok(techIds.has(quest.rewards.techniqueId), `quest ${quest.id} missing reward tech`);
+    for (const item of quest.rewards.items ?? []) {
+      assert.ok(itemIds.has(item.itemId), `quest ${quest.id} missing reward item ${item.itemId}`);
+    }
+  }
+});
+
+test('Stage 15 Test 192: Map Prerequisite Chain Enforcement, Vanilla Mod-OFF Independence & Single-Call Transitive Fixed-Point Unlock', () => {
+  // 1. With Mod ON, Great Wilderness MUST NOT unlock from high realm alone while Stone Village is locked
+  const state = createInitialGameState('地图链审计');
+  toggleModPack(state, 'perfect_zhetian', true);
+  state.realmIndex = 30;
+  state.stage = 'immortal';
+  state.spiritRoot.awakened = true;
+  syncUnlockedMaps(state);
+  assert.equal(state.unlockedMaps.includes('stone_village'), false);
+  assert.equal(state.unlockedMaps.includes('great_wilderness'), false);
+  assert.equal(state.unlockedMaps.includes('baiduan_mountain'), false);
+
+  // 2. Transitive fixed-point unlock in a SINGLE syncUnlockedMaps call:
+  // Even though stone_village (index 2) precedes crimson_mountain (index 7) in MAPS,
+  // granting flag_v1_relic_resonance on a fresh state with realm >= 14 unlocks
+  // crimson_mountain -> stone_village -> great_wilderness in ONE syncUnlockedMaps pass!
+  const fresh = createInitialGameState('传递解锁验证');
+  toggleModPack(fresh, 'perfect_zhetian', true);
+  fresh.realmIndex = 14;
+  fresh.stage = 'immortal';
+  fresh.spiritRoot.awakened = true;
+  fresh.lore.plotFlags.push('flag_v1_relic_resonance');
+  assert.equal(fresh.unlockedMaps.includes('crimson_mountain'), false);
+  syncUnlockedMaps(fresh);
+  assert.equal(fresh.unlockedMaps.includes('crimson_mountain'), true);
+  assert.equal(fresh.unlockedMaps.includes('stone_village'), true);
+  assert.equal(fresh.unlockedMaps.includes('great_wilderness'), true);
+
+  // 3. With Mod OFF, Mod-only prerequisite stone_village MUST NOT block vanilla great_wilderness chain
+  const vanilla = createInitialGameState('原版地图链验证');
+  toggleModPack(vanilla, 'perfect_zhetian', false);
+  vanilla.realmIndex = 24;
+  vanilla.stage = 'immortal';
+  vanilla.spiritRoot.awakened = true;
+  syncUnlockedMaps(vanilla);
+  assert.equal(vanilla.unlockedMaps.includes('stone_village'), false);
+  assert.equal(vanilla.unlockedMaps.includes('great_wilderness'), true);
+  assert.equal(vanilla.unlockedMaps.includes('baiduan_mountain'), true);
+  assert.equal(vanilla.unlockedMaps.includes('three_thousand_provinces'), true);
+  assert.equal(vanilla.unlockedMaps.includes('imperial_pass'), true);
+  assert.equal(vanilla.unlockedMaps.includes('sea_of_realms'), true);
+});
+
+test('Stage 15 Test 193: All 357 Exploration Nodes Complete Cleanly Through Real Runtime Handlers (Including Fixed Vol 10 Combat Nodes)', () => {
+  assert.equal(EXPLORATION_NODES.length, 357);
+  for (const node of EXPLORATION_NODES) {
+    const state = createInitialGameState(`节点闭环-${node.id}`);
+    toggleModPack(state, 'perfect_zhetian', true);
+    state.realmIndex = 30;
+    state.stage = 'immortal';
+    state.spiritRoot.awakened = true;
+    for (const mid of Object.keys(MAPS)) {
+      if (!state.unlockedMaps.includes(mid)) state.unlockedMaps.push(mid);
+    }
+    state.currentMapId = node.mapId;
+
+    for (const fl of node.requiredFlags ?? []) state.lore.plotFlags.push(fl);
+    for (const dep of node.requiredNodes ?? []) state.exploration!.completedNodes.push(dep);
+    if (node.requiredHiddenChainNodeId) state.exploration!.completedNodes.push(node.requiredHiddenChainNodeId);
+    if (node.category === 'hidden') {
+      for (const ab of EXPLORATION_NODES.filter((n) => n.mapId === node.mapId && (n.category === 'main' || n.category === 'side'))) {
+        if (!state.exploration!.completedNodes.includes(ab.id)) state.exploration!.completedNodes.push(ab.id);
+      }
+    }
+    for (const reqIt of node.requiredItems ?? []) {
+      if (node.npcDialogue?.grantItemBeforeComplete?.itemId === reqIt.itemId) continue;
+      addItemToInventory(state, reqIt.itemId, reqIt.count);
+    }
+    if (node.requiredKills && !node.repeatable) {
+      assert.ok(MONSTERS[node.requiredKills.monsterId], `Node ${node.id} missing monster ${node.requiredKills.monsterId}`);
+      state.codex.monsters[node.requiredKills.monsterId] = node.requiredKills.count;
+    }
+
+    if (node.id === 'node_v2_kpt_trial_1_agility') {
+      state.lore.plotFlags = state.lore.plotFlags.filter((f) => f !== 'flag_v2_trial1_agility_cleared');
+      assert.equal(startKunpengAgilityTrial(state).ok, true);
+      for (const wave of KUNPENG_AGILITY_TRIAL_WAVES) {
+        const opt = wave.options.find((o) => o.isOptimal)!;
+        assert.equal(submitKunpengAgilityWave(state, opt.id).ok, true);
+      }
+    } else if (node.repeatable || node.actionType === 'repeatable_patrol') {
+      assert.equal(startRepeatablePatrol(state, node.id, 1000).ok, true);
+      state.codex.monsters[node.requiredKills!.monsterId] =
+        (state.codex.monsters[node.requiredKills!.monsterId] ?? 0) + node.requiredKills!.count;
+      assert.equal(claimRepeatablePatrol(state, node.id, 2000).ok, true);
+    } else if (node.actionType === 'timed_observation') {
+      assert.equal(startTimedExploration(state, node.id, 1000).ok, true);
+      tickExplorationTimers(state, (node.observationDurationSec ?? 600) + 1);
+    } else if (node.actionType === 'npc_dialogue' || node.actionType === 'npc_item_ritual') {
+      if (node.npcDialogue?.grantItemBeforeComplete) {
+        const g = node.npcDialogue.grantItemBeforeComplete;
+        state.currentMapId = NPCS[g.giverNpcId].mapId;
+        assert.equal(interactNpcForExploration(state, g.giverNpcId, node.id, 'grant_item').ok, true);
+      }
+      state.currentMapId = NPCS[node.targetNpcId!].mapId;
+      assert.equal(interactNpcForExploration(state, node.targetNpcId!, node.id, 'complete_dialogue').ok, true);
+    } else if (node.actionType === 'gather_handin') {
+      if (node.targetNpcId && node.id !== 'node_gw_side_herb_valley') {
+        state.currentMapId = NPCS[node.targetNpcId].mapId;
+        assert.equal(interactNpcForExploration(state, node.targetNpcId, node.id, 'handin_items').ok, true);
+      } else {
+        assert.equal(investigateExplorationNode(state, node.id).ok, true);
+      }
+    } else if (node.puzzleId) {
+      const puz = EXPLORATION_PUZZLES[node.puzzleId];
+      for (const st of puz.stages) {
+        assert.equal(submitPuzzleAttempt(state, node.puzzleId, st.solution).ok, true);
+      }
+      if (!state.exploration!.completedNodes.includes(node.id)) {
+        assert.equal(investigateExplorationNode(state, node.id).ok, true);
+      }
+    } else {
+      assert.equal(investigateExplorationNode(state, node.id).ok, true, `Node ${node.id} failed to complete`);
+    }
+
+    assert.equal(
+      state.exploration!.completedNodes.includes(node.id),
+      true,
+      `Node ${node.id} was not recorded in completedNodes`
+    );
+  }
+});
+
+test('Stage 15 Test 194: All 61 Registered Quests Progress, Complete, Claim Rewards & Resolve Valid Destinations', () => {
+  assert.equal(QUESTS.length, 61);
+  for (const quest of QUESTS) {
+    const state = createInitialGameState(`任务闭环-${quest.id}`);
+    toggleModPack(state, 'perfect_zhetian', true);
+    state.realmIndex = 30;
+    state.stage = 'immortal';
+    state.spiritRoot.awakened = true;
+    for (const mid of Object.keys(MAPS)) {
+      if (!state.unlockedMaps.includes(mid)) state.unlockedMaps.push(mid);
+    }
+    state.quests[quest.id] = {
+      questId: quest.id,
+      status: 'active',
+      progress: quest.objectives.map(() => 0),
+    };
+
+    const dest = resolveQuestDestination(state, quest.id);
+    assert.ok(dest, `Quest ${quest.id} must resolve a valid destination`);
+
+    for (const objective of quest.objectives) {
+      let event:
+        | { type: 'kill'; monsterId: string; mapId: string }
+        | { type: 'gather'; itemId: string; count: number }
+        | { type: 'craft'; skillId: string; itemId: string; count: number }
+        | { type: 'equip'; slot: string }
+        | { type: 'realm'; realmIndex: number }
+        | { type: 'explore'; nodeId: string }
+        | { type: 'puzzle'; puzzleId: string };
+
+      switch (objective.type) {
+        case 'kill':
+        case 'boss':
+          event = {
+            type: 'kill',
+            monsterId: objective.targetId,
+            mapId:
+              objective.targetId === 'any_bamboo'
+                ? 'bamboo_forest'
+                : MONSTERS[objective.targetId]?.mapId ?? 'bamboo_forest',
+          };
+          break;
+        case 'gather':
+          event = { type: 'gather', itemId: objective.targetId, count: objective.required };
+          break;
+        case 'craft':
+          event = {
+            type: 'craft',
+            skillId: objective.targetId === 'any_forging' ? 'forging' : 'alchemy',
+            itemId: objective.targetId,
+            count: objective.required,
+          };
+          break;
+        case 'equip':
+          event = { type: 'equip', slot: objective.targetId };
+          break;
+        case 'realm':
+          event = { type: 'realm', realmIndex: Number(objective.targetId) };
+          break;
+        case 'explore':
+          event = { type: 'explore', nodeId: objective.targetId };
+          break;
+        case 'puzzle':
+          event = { type: 'puzzle', puzzleId: objective.targetId };
+          break;
+        default:
+          assert.fail(`Quest ${quest.id} has unsupported objective type ${objective.type}`);
+      }
+      const repeats = objective.type === 'kill' || objective.type === 'boss' ? objective.required : 1;
+      for (let i = 0; i < repeats; i += 1) {
+        notifyQuestEvent(state, event);
+      }
+    }
+
+    assert.equal(state.quests[quest.id].status, 'completed', `Quest ${quest.id} failed to complete`);
+    const claimed = claimQuestReward(state, quest.id);
+    assert.equal(claimed.ok, true, `Quest ${quest.id} claim failed: ${claimed.reason}`);
+    assert.equal(state.quests[quest.id].status, 'claimed');
+  }
+});
+
+test('Stage 15 Test 195: Volume 9 Chapter 6 Properly Offers q_v9_main_3_dam_overlook & Locked Mod-Map Quests Never Prematurely Auto-Accept', () => {
+  // 1. Premature auto-accept guard: high realm player without unlocked Vol 3–10 maps must NOT see those quests in getAvailableQuests
+  const early = createInitialGameState('防提前接取验证');
+  toggleModPack(early, 'perfect_zhetian', true);
+  early.realmIndex = 27;
+  early.stage = 'immortal';
+  early.spiritRoot.awakened = true;
+  const available = getAvailableQuests(early).map((q) => q.id);
+  assert.equal(available.includes('q_r3_region_huang_main'), false);
+  assert.equal(available.includes('q_v6_main_1_sky_abyss'), false);
+  assert.equal(available.includes('q_v10_main_1_dam_crossing'), false);
+
+  // 2. Volume 9 Chapter 6 advancement offers the registered quest q_v9_main_3_dam_overlook (fixing old typo q_v9_main_3_dam_frontier)
+  const v9 = prepareVolume10ReadyState('九卷六章任务验证');
+  v9.seaOfRealms!.currentChapter = 5;
+  delete v9.quests['q_v9_main_3_dam_overlook'];
+  const adv = advanceSeaChapter(v9);
+  assert.equal(adv.ok, true, adv.message);
+  assert.equal(adv.chapter, 6);
+  assert.ok(v9.quests['q_v9_main_3_dam_overlook'], 'Chapter 6 must activate q_v9_main_3_dam_overlook');
+});
+
+test('Stage 15 Test 196: Volume 3 Eight Regions Guide NPC Shops All Sell Registered potion_major_heal Cleanly', () => {
+  const state = createInitialGameState('八域商铺验证');
+  toggleModPack(state, 'perfect_zhetian', true);
+  state.copper = 1_000_000;
+  const guideIds = [
+    'npc_r3_huang_guide',
+    'npc_r3_huo_guide',
+    'npc_r3_shi_guide',
+    'npc_r3_cang_guide',
+    'npc_r3_qing_guide',
+    'npc_r3_lei_guide',
+    'npc_r3_mo_guide',
+    'npc_r3_xuan_guide',
+  ];
+  for (const npcId of guideIds) {
+    const npc = NPCS[npcId];
+    assert.ok(npc, `missing guide NPC ${npcId}`);
+    assert.ok(
+      npc.shopItems?.some((s) => s.itemId === 'potion_major_heal'),
+      `${npcId} must sell registered potion_major_heal`
+    );
+    const before = getItemCount(state, 'potion_major_heal');
+    const res = buyFromNpcShop(state, npcId, 'potion_major_heal', 1);
+    assert.equal(res.ok, true, `${npcId} purchase failed: ${res.reason}`);
+    assert.equal(getItemCount(state, 'potion_major_heal'), before + 1);
+  }
+});
+
+test('Stage 15 Test 197: Cross-Volume Continuous Real-Player Save & Legacy Pre-Audit Save Compatibility (Vol 1 -> Vol 10 + WDCS1 + Mod Hot-Toggle)', () => {
+  // 1. Legacy pre-audit player save (already unlocked great_wilderness without stone_village):
+  // Enforcing prereqMapIds must NEVER revoke maps already unlocked in an existing player save!
+  const legacy = createInitialGameState('老玩家存档兼容');
+  toggleModPack(legacy, 'perfect_zhetian', true);
+  legacy.realmIndex = 17;
+  legacy.stage = 'immortal';
+  legacy.spiritRoot.awakened = true;
+  legacy.unlockedMaps.push('crimson_mountain', 'great_wilderness');
+  const legacyToken = exportEncryptedSave(legacy);
+  const importedLegacy = importEncryptedSave(legacyToken);
+  assert.equal(importedLegacy.ok, true);
+  assert.ok(importedLegacy.state);
+  syncUnlockedMaps(importedLegacy.state);
+  assert.equal(importedLegacy.state.unlockedMaps.includes('great_wilderness'), true);
+
+  // 2. Continuous Vol 1 -> Vol 10 player progression save roundtrip & Mod hot-toggle continuity
+  const player = prepareVolume10ReadyState('十卷连贯存档验证');
+  for (const mId of ['crimson_mountain', 'stone_village', 'great_wilderness', 'baiduan_mountain', 'kunpeng_nest']) {
+    if (!player.unlockedMaps.includes(mId)) player.unlockedMaps.push(mId);
+  }
+  // Complete one of the newly fixed Vol 10 combat exploration nodes!
+  player.unlockedMaps.push('v10_dam_storm_edge');
+  player.currentMapId = 'v10_dam_storm_edge';
+  player.codex.monsters['mob_v10_se_dark_moth'] = 1;
+  const fixedNodeRes = investigateExplorationNode(player, 'node_v10_storm_altar');
+  assert.equal(fixedNodeRes.ok, true, fixedNodeRes.message);
+  assert.ok(player.exploration!.completedNodes.includes('node_v10_storm_altar'));
+
+  // Roundtrip through WDCS1 encrypted export/import + Mod OFF -> ON hot toggle
+  const token = exportEncryptedSave(player);
+  assert.equal(isEncryptedSaveToken(token), true);
+  const loaded = importEncryptedSave(token);
+  assert.equal(loaded.ok, true);
+  assert.ok(loaded.state);
+  assert.ok(loaded.state.exploration!.completedNodes.includes('node_v10_storm_altar'));
+
+  toggleModPack(loaded.state, 'perfect_zhetian', false);
+  syncUnlockedMaps(loaded.state);
+  toggleModPack(loaded.state, 'perfect_zhetian', true);
+  syncUnlockedMaps(loaded.state);
+  assert.ok(loaded.state.exploration!.completedNodes.includes('node_v10_storm_altar'));
+  assert.equal(loaded.state.unlockedMaps.includes('stone_village'), true);
+  assert.equal(loaded.state.unlockedMaps.includes('v10_dam_storm_edge'), true);
+});
+
 
 
 

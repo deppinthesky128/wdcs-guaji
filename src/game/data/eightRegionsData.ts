@@ -1308,7 +1308,7 @@ for (const bp of REGION_BLUEPRINTS) {
     greeting: bp.guideNpc.greeting,
     services: ['quest', 'heal', 'shop'],
     shopItems: [
-      { itemId: 'potion_immortal_spirit', price: 18000, currency: 'copper' },
+      { itemId: 'potion_major_heal', price: 18000, currency: 'copper' },
       { itemId: bp.resource.itemId, price: 6500 + bp.order * 1200, currency: 'copper' },
     ],
     modId: 'perfect_zhetian',

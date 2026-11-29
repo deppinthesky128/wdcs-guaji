@@ -56,42 +56,56 @@ export function syncUnlockedMaps(state: GameState): void {
   const completedNodes = state.exploration?.completedNodes ?? [];
   const plotFlags = state.lore?.plotFlags ?? [];
 
-  for (const map of Object.values(MAPS)) {
-    if (map.modId && !modActive) continue;
-    if (state.unlockedMaps.includes(map.id)) continue;
-    const cond = map.unlockCondition;
-    const realmOk = (cond.minRealmIndex ?? 0) <= state.realmIndex;
-    const bossOk = !cond.defeatBossId || state.defeatedBosses.includes(cond.defeatBossId);
-    const immortalOk = !cond.requireImmortal || state.stage === 'immortal';
-    const eraOk =
-      !modActive ||
-      !cond.requiredEraId ||
-      (state.lore?.unlockedEras ?? ['mortal_jianghu']).includes(cond.requiredEraId);
-    const flagsOk =
-      !modActive ||
-      !cond.requiredPlotFlags ||
-      cond.requiredPlotFlags.every((f) => plotFlags.includes(f));
+  let unlockedAny = false;
+  do {
+    unlockedAny = false;
+    for (const map of Object.values(MAPS)) {
+      if (map.modId && !modActive) continue;
+      if (state.unlockedMaps.includes(map.id)) continue;
+      const cond = map.unlockCondition;
+      // Explicit map-chain prerequisites are authoritative progression gates.
+      // Without this check, maps that rely on prereqMapIds (e.g. Great Wilderness)
+      // could unlock from realm level alone and bypass the intended world route.
+      const prereqMapsOk = (map.prereqMapIds ?? []).every((mapId) => {
+        const prerequisite = MAPS[mapId];
+        // A Mod-only overlay map must not block the vanilla route when the Mod is disabled.
+        if (prerequisite?.modId && !modActive) return true;
+        return state.unlockedMaps.includes(mapId);
+      });
+      const realmOk = (cond.minRealmIndex ?? 0) <= state.realmIndex;
+      const bossOk = !cond.defeatBossId || state.defeatedBosses.includes(cond.defeatBossId);
+      const immortalOk = !cond.requireImmortal || state.stage === 'immortal';
+      const eraOk =
+        !modActive ||
+        !cond.requiredEraId ||
+        (state.lore?.unlockedEras ?? ['mortal_jianghu']).includes(cond.requiredEraId);
+      const flagsOk =
+        !modActive ||
+        !cond.requiredPlotFlags ||
+        cond.requiredPlotFlags.every((f) => plotFlags.includes(f));
 
-    let explorationOk = true;
-    if (modActive && cond.requiredExplorationMapId) {
-      const reqMapId = cond.requiredExplorationMapId;
-      const reqMainNodes = Object.values(EXPLORATION_NODE_MAP).filter(
-        (n) => n.mapId === reqMapId && n.category === 'main'
-      );
-      if (reqMainNodes.length > 0) {
-        explorationOk = reqMainNodes.every((n) => completedNodes.includes(n.id));
+      let explorationOk = true;
+      if (modActive && cond.requiredExplorationMapId) {
+        const reqMapId = cond.requiredExplorationMapId;
+        const reqMainNodes = Object.values(EXPLORATION_NODE_MAP).filter(
+          (n) => n.mapId === reqMapId && n.category === 'main'
+        );
+        if (reqMainNodes.length > 0) {
+          explorationOk = reqMainNodes.every((n) => completedNodes.includes(n.id));
+        }
+      }
+
+      if (prereqMapsOk && realmOk && bossOk && immortalOk && eraOk && flagsOk && explorationOk) {
+        state.unlockedMaps.push(map.id);
+        if (state.exploration && !state.exploration.discoveredMaps.includes(map.id)) {
+          state.exploration.discoveredMaps.push(map.id);
+        }
+        const displayMap = getDisplayMap(state, map.id);
+        appendLog(state, 'system', `已解锁新区域：【${displayMap.name}】！`, 'jade');
+        unlockedAny = true;
       }
     }
-
-    if (realmOk && bossOk && immortalOk && eraOk && flagsOk && explorationOk) {
-      state.unlockedMaps.push(map.id);
-      if (state.exploration && !state.exploration.discoveredMaps.includes(map.id)) {
-        state.exploration.discoveredMaps.push(map.id);
-      }
-      const displayMap = getDisplayMap(state, map.id);
-      appendLog(state, 'system', `已解锁新区域：【${displayMap.name}】！`, 'jade');
-    }
-  }
+  } while (unlockedAny);
 }
 
 export function checkAndGrantAchievements(state: GameState): void {
@@ -147,6 +161,14 @@ export function getAvailableQuests(state: GameState): QuestDefinition[] {
       return false;
     }
     if ((q.reqRealmIndex ?? 0) > state.realmIndex) return false;
+    // Do not prematurely auto-offer quests belonging to locked Mod-only maps.
+    if (q.giverNpcId) {
+      const giverMapId = NPCS[q.giverNpcId]?.mapId;
+      const giverMap = giverMapId ? MAPS[giverMapId] : undefined;
+      if (giverMap?.modId && !state.unlockedMaps.includes(giverMap.id)) {
+        return false;
+      }
+    }
     return true;
   });
 }
@@ -240,7 +262,7 @@ export function syncQuestProgress(state: GameState): void {
     const entry = state.quests[q.id];
     if (!entry || entry.status !== 'active') continue;
     q.objectives.forEach((obj, idx) => {
-      if (obj.type === 'equip' && obj.targetId === 'weapon' && state.equipment.weapon) {
+      if (obj.type === 'equip' && state.equipment[obj.targetId as keyof typeof state.equipment]) {
         entry.progress[idx] = obj.required;
       }
       if (obj.type === 'realm' && state.realmIndex >= Number(obj.targetId)) {

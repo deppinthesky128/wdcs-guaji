@@ -387,7 +387,7 @@ export function advanceSeaChapter(
   }
 
   if (nextCh === 4) acceptQuest(state, 'q_v9_main_2_guiding_palace');
-  if (nextCh === 6) acceptQuest(state, 'q_v9_main_3_dam_frontier');
+  if (nextCh === 6) acceptQuest(state, 'q_v9_main_3_dam_overlook');
   syncUnlockedMaps(state);
 
   const msg = `【第九卷第 ${nextCh} 章 · ${chDef.title}】${chDef.narrativeText}`;

@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { ITEMS, RARITY_META } from '../game/data/items';
-import { MONSTERS } from '../game/data/maps';
+import { MAPS, MONSTERS, NPCS } from '../game/data/maps';
 import { getRealmByIndex } from '../game/data/realms';
 import { ACHIEVEMENTS, PETS, QUESTS, SECTS } from '../game/data/techniques';
 import {
   getDisplayItem,
+  getDisplayMap,
   getDisplayMonster,
   getVisibleItems,
   getVisibleMonsters,
@@ -179,6 +180,18 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
             const entry = state.quests[q.id];
             const prereqMet =
               !q.prereqQuestId || state.quests[q.prereqQuestId]?.status === 'claimed';
+            const realmMet = (q.reqRealmIndex ?? 0) <= state.realmIndex;
+            const giverMapId = q.giverNpcId ? NPCS[q.giverNpcId]?.mapId : undefined;
+            const giverMap = giverMapId ? MAPS[giverMapId] : undefined;
+            const mapMet = !giverMap?.modId || state.unlockedMaps.includes(giverMap.id);
+            const canAccept = prereqMet && realmMet && mapMet;
+            const lockHint = !prereqMet
+              ? '需先完成前置任务'
+              : !realmMet
+                ? `需境界达到【${getRealmByIndex(q.reqRealmIndex ?? 0).fullName}】`
+                : !mapMet && giverMap
+                  ? `需先解锁区域【${getDisplayMap(state, giverMap.id).name}】`
+                  : '尚未满足接取条件';
             const typeLabel =
               q.type === 'main'
                 ? '主线'
@@ -257,7 +270,7 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
                     </div>
                   ) : entry?.status === 'claimed' ? (
                     <span className="text-xs text-[#67B996]">已领奖</span>
-                  ) : prereqMet ? (
+                  ) : canAccept ? (
                     <button
                       type="button"
                       onClick={() => onAcceptQuest(q.id)}
@@ -266,7 +279,7 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
                       接取任务
                     </button>
                   ) : (
-                    <span className="text-xs text-[#706A5F]">需先完成前置任务</span>
+                    <span className="text-xs text-[#706A5F]">{lockHint}</span>
                   )}
                 </div>
               </div>
