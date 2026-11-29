@@ -66,6 +66,11 @@ export function formatCountdownMmSs(seconds: number): string {
   return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
 }
 
+export function formatObservationDuration(seconds: number): string {
+  if (seconds < 60) return `${Math.max(1, Math.round(seconds))}秒`;
+  return `${Math.round(seconds / 60)}分钟`;
+}
+
 export function getPuzzleProgress(state: GameState, puzzleId: string): PuzzleProgressEntry {
   const exp = ensureExplorationState(state);
   if (!exp.puzzles[puzzleId]) {
@@ -525,7 +530,7 @@ export function getNpcExplorationActions(
         title: node.title,
         buttonLabel: activeTimer
           ? `观摩进行中（剩余 ${formatCountdownMmSs(rem)}）`
-          : `开始洗礼观摩（需 ${Math.round(dur / 60)} 分钟，到期自动完成）`,
+          : `开始洗礼观摩（需 ${formatObservationDuration(dur)}，到期自动完成）`,
         description: node.summary,
         disabled: Boolean(activeTimer),
         timerRemainingSec: activeTimer ? rem : undefined,
@@ -677,8 +682,8 @@ export function startTimedExploration(
     elapsedSec: 0,
   };
 
-  const mins = Math.round(node.observationDurationSec / 60);
-  const msg = `已开始【${node.title}】，需静心耗时 ${mins} 分钟，结束后将自动完成并发放奖励！`;
+  const durLabel = formatObservationDuration(node.observationDurationSec);
+  const msg = `已开始【${node.title}】，需静心耗时 ${durLabel}，结束后将自动完成并发放奖励！`;
   appendLog(state, 'quest', msg, 'jade');
   return { ok: true, message: msg, durationSec: node.observationDurationSec };
 }
@@ -1036,13 +1041,22 @@ export function investigateExplorationNode(
   }
 
   // 7. Standard prerequisite / combat / item / puzzle check
+  const prereqIgnoreMap = isNodePrereqMet(state, node, { ignoreOnMap: true });
   const prereq = isNodePrereqMet(state, node);
   if (!prereq.ok) {
-    if (node.requiredKills) {
+    if (!prereqIgnoreMap.ok && node.requiredKills) {
       return {
         ok: false,
         redirectCombat: { mapId: node.mapId, monsterId: node.requiredKills.monsterId },
         message: prereq.missingReasons[0] ?? '尚未满足前置条件。',
+      };
+    }
+    if (prereqIgnoreMap.ok && node.requireOnMap && state.currentMapId !== node.mapId) {
+      return {
+        ok: false,
+        redirectToMapId: node.mapId,
+        redirectNpcId: node.targetNpcId,
+        message: prereq.missingReasons[0] ?? '请先切换并前往目标地图。',
       };
     }
     return { ok: false, message: prereq.missingReasons[0] ?? '前置条件尚未满足。' };

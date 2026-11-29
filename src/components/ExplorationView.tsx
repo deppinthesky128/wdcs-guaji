@@ -27,6 +27,7 @@ import { KUNPENG_AGILITY_TRIAL_WAVES } from '../game/data/volume2Data';
 import {
   ensureExplorationState,
   formatCountdownMmSs,
+  formatObservationDuration,
   getMapExplorationStatus,
   getPuzzleProgress,
   getRepeatableNodeStatus,
@@ -1853,39 +1854,56 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                                     >
                                       前往生活采集材料
                                     </button>
+                                  ) : node.targetNpcId ? (
+                                    <button
+                                      type="button"
+                                      disabled={!isMapUnlocked}
+                                      onClick={() => onNavigateToMap(node.mapId, node.targetNpcId)}
+                                      className="px-3.5 py-1.5 text-xs font-semibold bg-[#4C9A7A] hover:bg-[#5DAE8C] disabled:bg-[#242934] disabled:text-[#6E685D] text-[#0D1114] rounded-xs cursor-pointer"
+                                    >
+                                      材料已齐 · 前往交付给【{targetNpcName}】
+                                    </button>
                                   ) : (
                                     <button
                                       type="button"
-                                      onClick={() => onNavigateToMap(node.mapId, node.targetNpcId)}
-                                      className="px-3.5 py-1.5 text-xs font-semibold bg-[#4C9A7A] hover:bg-[#5DAE8C] text-[#0D1114] rounded-xs cursor-pointer"
+                                      disabled={!isMapUnlocked}
+                                      onClick={() => handleNodeAction(node.id)}
+                                      className="px-3.5 py-1.5 text-xs font-semibold bg-[#4C9A7A] hover:bg-[#5DAE8C] disabled:bg-[#242934] disabled:text-[#6E685D] text-[#0D1114] rounded-xs cursor-pointer"
                                     >
-                                      材料已齐 · 前往交付给【{targetNpcName}】
+                                      材料已齐 · 交付材料并完成探索
                                     </button>
                                   )}
                                 </>
                               )}
 
-                              {!done && node.actionType === 'timed_observation' && (
-                                <button
-                                  type="button"
-                                  disabled={!fullPrereq.ok || !isMapUnlocked || Boolean(activeTimer)}
-                                  onClick={() => {
-                                    if (node.targetNpcId && state.currentMapId !== node.mapId) {
-                                      onNavigateToMap(node.mapId, node.targetNpcId);
-                                    } else {
-                                      const res = onStartTimedExploration(node.id);
-                                      setFeedback({ ok: res.ok, text: res.message });
-                                    }
-                                  }}
-                                  className="px-3.5 py-1.5 text-xs font-semibold bg-[#4C9A7A] hover:bg-[#5DAE8C] disabled:bg-[#242934] disabled:text-[#6E685D] text-[#0D1114] rounded-xs cursor-pointer font-num"
-                                >
-                                  {activeTimer
-                                    ? `观摩中 ${formatCountdownMmSs(timerRem)}`
-                                    : node.targetNpcId
-                                      ? `前往【${targetNpcName}】开启观摩（${Math.round((node.observationDurationSec ?? 600) / 60)}分钟）`
-                                      : `开启静心观摩（${Math.round((node.observationDurationSec ?? 600) / 60)}分钟）`}
-                                </button>
-                              )}
+                              {!done && node.actionType === 'timed_observation' && (() => {
+                                const durText = formatObservationDuration(
+                                  node.observationDurationSec ?? 600
+                                );
+                                return (
+                                  <button
+                                    type="button"
+                                    disabled={!fullPrereq.ok || !isMapUnlocked || Boolean(activeTimer)}
+                                    onClick={() => {
+                                      if (node.targetNpcId && state.currentMapId !== node.mapId) {
+                                        onNavigateToMap(node.mapId, node.targetNpcId);
+                                      } else {
+                                        const res = onStartTimedExploration(node.id);
+                                        setFeedback({ ok: res.ok, text: res.message });
+                                      }
+                                    }}
+                                    className="px-3.5 py-1.5 text-xs font-semibold bg-[#4C9A7A] hover:bg-[#5DAE8C] disabled:bg-[#242934] disabled:text-[#6E685D] text-[#0D1114] rounded-xs cursor-pointer font-num"
+                                  >
+                                    {activeTimer
+                                      ? `观摩中 ${formatCountdownMmSs(timerRem)}`
+                                      : node.targetNpcId
+                                        ? `前往【${targetNpcName}】开启观摩（${durText}）`
+                                        : node.requireOnMap && state.currentMapId !== node.mapId
+                                          ? `前往【${activeMap.name}】开启观摩（${durText}）`
+                                          : `开启静心观摩（${durText}）`}
+                                  </button>
+                                );
+                              })()}
 
                               {rStatus && (
                                 <button

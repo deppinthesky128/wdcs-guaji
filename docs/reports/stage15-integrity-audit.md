@@ -69,6 +69,29 @@
 - **文件**：`package.json`
 - **修复**：项目名由 `react-example` 修正为 `wdcs-guaji`，并新增标准命令 `npm test`（`node --import tsx --test src/game/engine.test.ts`）。
 
+### 8. 【UI 交互阻塞】15 个无指定交付 NPC 的 `gather_handin` 采集交付探索节点无法完成
+
+- **用户实机反馈示例**：百断山 `支线：分神药园遗株`（`node_bd_side_medicine_garden`）显示 `材料已齐 · 前往交付给【】`，点击后跳转地图却无任何 NPC 可交付。
+- **全库排查发现同类节点共 15 个**：
+  - 第一卷：`node_bd_side_medicine_garden`（`baiduan_mountain`）
+  - 第四卷：13 个道州/仙古支线采集交付节点（`node_v4_upper_ascension_gate_s2` ~ `node_v4_xiangu_layer4_core_s2`）
+  - 第八卷：`node_v8_id_elixir_gather`（`v8_id_elixir_mountains`）
+- **根因**：`src/components/ExplorationView.tsx` 原先对所有 `gather_handin` 在材料齐备后一律渲染 `前往交付给【targetNpcName}】` 并跳转世界地图；但上述 15 个节点未配置 `targetNpcId`（属于原地祭献/呈献型探索点），在世界地图中找不到对应 NPC。此外，第二卷 `node_v2_bh_side_ocean_harvest`（`src/game/data/volume2Data.ts`）的 `suggestedSkillId` 误填为 `'mining'`，实际材料源于 `'fishing'`。
+- **修复**：
+  - `ExplorationView.tsx` 区分有无 `targetNpcId`：无 `targetNpcId` 时渲染 `材料已齐 · 交付材料并完成探索`（前置地图已解锁时可直接点击完成，扣除材料并发放奖励）；有 `targetNpcId` 时仍跳转至对应地图人物交付，并补全 `!isMapUnlocked` 按钮禁用保护。
+  - 修复 `node_v2_bh_side_ocean_harvest` 的 `suggestedSkillId` 为 `'fishing'`。
+  - 修复 `App.tsx` 中第二卷沙盒预设补齐第一卷前置地图，确保从百断山可直接在 UI 验证。
+
+### 9. 短时观摩探索时长显示与非 NPC `requireOnMap` 节点切图流程修复
+
+- **文件**：`src/game/systems/explorationSystem.ts`、`src/components/ExplorationView.tsx`、`src/App.tsx`
+- **根因**：
+  1. 21 个无 `targetNpcId` 且带 `requireOnMap: true` 的静心观摩节点（第三卷 8 域隐藏观摩 + 第四卷 13 处隐藏观摩），以及已完成击杀但尚未切图的 `combat_clear` 节点，若玩家身处其他地图，在 `古迹探索` 点击按钮会触发错误提示或被重新拉回战斗。
+  2. 第四至第七卷 4~5 秒短时观摩因按分钟取整显示为 `0分钟`。
+- **修复**：
+  - 新增 `formatObservationDuration()`，低于 60 秒按 `X秒` 显示。
+  - 对于无 `targetNpcId` 但带 `requireOnMap` 的节点，若目标地图已解锁且前置已齐，`handleInvestigateNode` 与 `handleStartTimedExploration` 自动切图并完成/开启观摩；`investigateExplorationNode` 不再对已达标击杀的节点重复重定向至战斗。
+
 ---
 
 ## 二、全量数据与流程完整性审计结果
@@ -76,7 +99,7 @@
 | 审查维度 | 覆盖规模 | 发现问题 | 修复后剩余错误 |
 |---|---:|---:|---:|
 | 世界地图注册表与 `prereqMapIds` 可达性 | 112 张地图 | 1 类引擎缺陷 + 1 处顺序隐患 | **0** |
-| 探索节点全流程运行时模拟（对话/赠物/采集交付/战斗/谜题/计时/巡查/身法试炼） | 357 / 357 节点 | 5 处无效怪物 ID | **0** |
+| 探索节点全流程运行时与 UI 按钮模拟 | 357 / 357 节点 | 5 处无效怪物 ID + 15 处无 NPC 采集交付阻塞 + 1 处技能引导错误 | **0** |
 | 任务生命周期闭环（目标事件 → 完成 → 领奖 → 导航目标） | 61 / 61 任务 | 1 处 Vol 9 派发拼写 + 越级接取漏洞 | **0** |
 | 多阶段谜题与选项/答案/奖励完整性 | 98 / 98 谜题 | 0 | **0** |
 | NPC 归属地图与商店物品引用 | 118 位 NPC | 8 处八域商店无效物品 ID | **0** |
@@ -101,9 +124,9 @@
 | 验收项目 | 执行命令 / 环境 | 结果 |
 |---|---|---|
 | TypeScript 全量类型检查 | `npm run lint` (`tsc --noEmit`) | **PASS（0 错误）** |
-| Vite 生产构建 | `npm run build` (`vite build`) | **PASS（1,753 模块，2.01s）** |
-| 自动化集成与回归测试 | `npm test`（含新增 7 项 Stage 15 回归测试 Tests 191–197） | **197 / 197 PASS（0 fail，0 skip）** |
-| 第十五阶段全流程 Chrome E2E | 真实 Google Chrome + Playwright（生产 `dist/`，含原版零泄漏、新手主线、Lv.1 任务门禁、WDCS1 加密存档、Vol 3–10 视图与热切换保图） | **14 / 14 PASS（0 console error，0 page error）** |
+| Vite 生产构建 | `npm run build` (`vite build`) | **PASS（1,753 模块，2.03s）** |
+| 自动化集成与回归测试 | `npm test`（含新增 8 项 Stage 15 回归测试 Tests 191–198） | **198 / 198 PASS（0 fail，0 skip）** |
+| 第十五阶段全流程 Chrome E2E | 真实 Google Chrome + Playwright（生产 `dist/`，含 `支线：分神药园遗株` UI 实点完成、原版零泄漏、新手主线、Lv.1 任务门禁、WDCS1 加密存档、Vol 3–10 视图与热切换保图） | **15 / 15 PASS（0 console error，0 page error）** |
 | 第十四阶段终极古地 Chrome E2E 回归 | 真实 Google Chrome + Playwright（生产 `dist/`，9 大子页签 + 15/15 诊断 + 沙盒隔离） | **20 / 20 PASS（0 console error，0 page error）** |
 | 跨卷连续存档与老玩家存档兼容回归 | `Stage 15 Test 197`（老存档无损保留 + Vol 1–10 WDCS1 往返 + Mod 热切换） | **PASS** |
 
@@ -117,11 +140,12 @@
 - [x] 修复第九卷第六章主线任务派发 ID 错误。
 - [x] 修复高卷任务越级接取与过早自动派发问题。
 - [x] 修复 Mod 热切换停用再启用时的 Mod 地图丢失问题。
-- [x] 全部 357 个探索节点运行时处理流程模拟通过。
+- [x] 修复 `支线：分神药园遗株` 等 15 个无指定 NPC `gather_handin` 节点 UI 无法交付的问题及短时观摩时长/切图流程。
+- [x] 全部 357 个探索节点运行时与 UI 入口闭环验证通过。
 - [x] 全部 61 条任务完成、领奖与导航目标验证通过。
-- [x] 原有 190 项集成测试保留，新增 7 项 Stage 15 审查回归测试，总计 197 / 197 PASS。
+- [x] 原有 190 项集成测试保留，新增 8 项 Stage 15 审查回归测试，总计 198 / 198 PASS。
 - [x] 正式 TypeScript 检查（`npm run lint`）通过。
 - [x] Vite 生产构建（`npm run build`）通过。
-- [x] 真实 Chrome Playwright 全流程 E2E（14/14 + 20/20）全部通过。
+- [x] 真实 Chrome Playwright 全流程 E2E（15/15 + 20/20）全部通过。
 - [x] 真实玩家跨卷存档与老存档兼容回归通过。
 - [x] 修复检查点推送并合并至 GitHub `main`。

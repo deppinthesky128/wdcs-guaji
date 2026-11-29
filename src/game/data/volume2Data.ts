@@ -1874,7 +1874,7 @@ export const VOLUME2_EXPLORATION_NODES: ExplorationNodeDefinition[] = [
     actionType: 'gather_handin',
     requireOnMap: true,
     targetNpcId: 'npc_old_navigator',
-    suggestedSkillId: 'mining',
+    suggestedSkillId: 'fishing',
     requiredItems: [
       { itemId: 'mat_beihai_coral', count: 3, consume: true },
       { itemId: 'mat_kun_oil', count: 3, consume: true },

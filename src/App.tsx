@@ -34,7 +34,7 @@ import { SeaOfRealmsView } from './components/SeaOfRealmsView';
 import { UltimateAncientLandView } from './components/UltimateAncientLandView';
 import { VirtualGodRealmView } from './components/VirtualGodRealmView';
 import { WorldMapView } from './components/WorldMapView';
-import { EXPLORATION_NODES, EXPLORATION_PUZZLES } from './game/data/explorationData';
+import { EXPLORATION_NODE_MAP, EXPLORATION_NODES, EXPLORATION_PUZZLES } from './game/data/explorationData';
 import { getRealmByIndex } from './game/data/realms';
 import { formatCompactCn } from './game/format';
 import { soundEngine } from './game/sound';
@@ -65,6 +65,7 @@ import {
 import {
   interactNpcForExploration,
   investigateExplorationNode,
+  isNodePrereqMet,
   revealPuzzleHint,
   startKunpengAgilityTrial,
   startTimedExploration,
@@ -1012,6 +1013,17 @@ export default function App() {
 
   const handleInvestigateNode = (nodeId: string) => {
     const next = structuredClone(latestStateRef.current);
+    const node = EXPLORATION_NODE_MAP[nodeId];
+    if (
+      node &&
+      !node.targetNpcId &&
+      node.requireOnMap &&
+      next.unlockedMaps.includes(node.mapId) &&
+      next.currentMapId !== node.mapId &&
+      isNodePrereqMet(next, node, { ignoreOnMap: true }).ok
+    ) {
+      next.currentMapId = node.mapId;
+    }
     const res = investigateExplorationNode(next, nodeId);
     setGameState(next);
     persistIfFormal(next);
@@ -1037,6 +1049,17 @@ export default function App() {
 
   const handleStartTimedExploration = (nodeId: string) => {
     const next = structuredClone(latestStateRef.current);
+    const node = EXPLORATION_NODE_MAP[nodeId];
+    if (
+      node &&
+      !node.targetNpcId &&
+      node.requireOnMap &&
+      next.unlockedMaps.includes(node.mapId) &&
+      next.currentMapId !== node.mapId &&
+      isNodePrereqMet(next, node, { ignoreOnMap: true }).ok
+    ) {
+      next.currentMapId = node.mapId;
+    }
     const res = startTimedExploration(next, nodeId);
     setGameState(next);
     persistIfFormal(next);
@@ -1402,6 +1425,11 @@ export default function App() {
           if (!next.lore.plotFlags.includes(fl)) next.lore.plotFlags.push(fl);
         }
         const v2Maps = [
+          'crimson_mountain',
+          'stone_village',
+          'great_wilderness',
+          'baiduan_mountain',
+          'kunpeng_nest',
           'beihai_outer',
           'kunpeng_outer_nest',
           'kunpeng_outer_hall',

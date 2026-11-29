@@ -423,6 +423,7 @@ import {
   getRepeatableNodeStatus,
   interactNpcForExploration,
   investigateExplorationNode,
+  formatObservationDuration,
   isHiddenNodeRevealed,
   isMapABComplete,
   revealPuzzleHint,
@@ -9092,6 +9093,66 @@ test('Stage 15 Test 197: Cross-Volume Continuous Real-Player Save & Legacy Pre-A
   assert.equal(loaded.state.unlockedMaps.includes('stone_village'), true);
   assert.equal(loaded.state.unlockedMaps.includes('v10_dam_storm_edge'), true);
 });
+
+test('Stage 15 Test 198: All 34 gather_handin Nodes (Including node_bd_side_medicine_garden & Targetless Vol 4/8 Nodes) Complete Cleanly + Duration Formatting', () => {
+  const gatherNodes = EXPLORATION_NODES.filter((n) => n.actionType === 'gather_handin');
+  assert.equal(gatherNodes.length, 34);
+
+  const withoutNpc = gatherNodes.filter((n) => !n.targetNpcId);
+  const withNpc = gatherNodes.filter((n) => Boolean(n.targetNpcId));
+  assert.equal(withoutNpc.length, 15);
+  assert.equal(withNpc.length, 19);
+
+  // 1. Verify all 15 targetNpcId-less gather_handin nodes (including 支线：分神药园遗株) complete directly via investigateExplorationNode
+  for (const node of withoutNpc) {
+    const state = createInitialGameState(`自交付-${node.id}`);
+    toggleModPack(state, 'perfect_zhetian', true);
+    state.realmIndex = 30;
+    state.stage = 'immortal';
+    state.spiritRoot.awakened = true;
+    state.unlockedMaps.push(node.mapId);
+    state.currentMapId = node.mapId;
+    for (const fl of node.requiredFlags ?? []) state.lore.plotFlags.push(fl);
+    for (const dep of node.requiredNodes ?? []) state.exploration!.completedNodes.push(dep);
+    for (const reqIt of node.requiredItems ?? []) {
+      addItemToInventory(state, reqIt.itemId, reqIt.count);
+    }
+    const res = investigateExplorationNode(state, node.id);
+    assert.equal(res.ok, true, `${node.id} failed direct completion: ${res.message}`);
+    assert.ok(state.exploration!.completedNodes.includes(node.id));
+  }
+
+  // Specific regression check on 支线：分神药园遗株 (node_bd_side_medicine_garden)
+  const bdState = createInitialGameState('分神药园遗株测试');
+  toggleModPack(bdState, 'perfect_zhetian', true);
+  bdState.realmIndex = 17;
+  bdState.stage = 'immortal';
+  bdState.spiritRoot.awakened = true;
+  bdState.unlockedMaps.push('baiduan_mountain');
+  bdState.exploration!.completedNodes.push('node_bd_entry_gate');
+  addItemToInventory(bdState, 'herb_baiduan_elixir', 10);
+  const bdRes = investigateExplorationNode(bdState, 'node_bd_side_medicine_garden');
+  assert.equal(bdRes.ok, true, bdRes.message);
+  assert.equal(getItemCount(bdState, 'herb_baiduan_elixir'), 6);
+  assert.equal(getItemCount(bdState, 'herb_immortal_medicine'), 2);
+
+  // 2. Verify all 19 NPC-targeted gather_handin nodes map cleanly to a same-map NPC
+  for (const node of withNpc) {
+    const npc = NPCS[node.targetNpcId!];
+    assert.ok(npc, `${node.id} missing NPC ${node.targetNpcId}`);
+    assert.equal(npc.mapId, node.mapId, `${node.id} NPC map mismatch`);
+  }
+
+  // 3. Verify node_v2_bh_side_ocean_harvest suggestedSkillId points to fishing (coral source)
+  const oceanNode = EXPLORATION_NODES.find((n) => n.id === 'node_v2_bh_side_ocean_harvest');
+  assert.equal(oceanNode?.suggestedSkillId, 'fishing');
+
+  // 4. Verify short timed observation durations format in seconds instead of "0分钟"
+  assert.equal(formatObservationDuration(4), '4秒');
+  assert.equal(formatObservationDuration(180), '3分钟');
+  assert.equal(formatObservationDuration(600), '10分钟');
+});
+
 
 
 
