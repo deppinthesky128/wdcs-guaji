@@ -240,4 +240,5 @@ A：暂无资料。源码中未发现快捷键映射配置。
 - 仓库未提供贡献指南，**贡献流程暂无资料**。
 - 仓库未包含 LICENSE 文件，**授权条款暂无资料**；如需复用或再分发，请先与仓库所有者确认。
 - 仓库地址：<https://github.com/deppinthesky128/wdcs-guaji>
+- 在线游玩：<https://deppinthesky128.github.io>
 
