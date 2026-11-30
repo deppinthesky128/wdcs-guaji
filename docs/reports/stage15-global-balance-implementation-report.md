@@ -121,6 +121,13 @@
 | 13 | `v11_boss_source_reflection` | 源头映照之灵（V11 终局） | V11 (R27/R28) | `1.00e15` (1000T) | V11-R2 原值 | V11-R2 原值 | V11-R2 四阶段护盾/无敌 | **保留 V11-R2 验收值**（冲突保护） |
 | 14 | `v11_boss_beginningless_shadow` | 无始无终·源隙古影（V11 隐藏） | V11 (R27/R28) | `5.00e15` (5000T) | V11-R2 原值 | V11-R2 原值 | V11-R2 四阶段护盾/无敌 | **保留 V11-R2 验收值**（冲突保护） |
 
+> [!WARNING]
+> **Stage 18.1 历史文档勘误说明（2026-11-30 新增，原表保留作历史留痕）**：
+> 1. **源码实际注册的 12 尊 Mod 特殊 Boss 以 Stage 18 核验清单为准**：实际注册于 `src/game/data/endgameBossData.ts`（`MOD_SPECIAL_BOSSES`）的 12 个 ID 为 `special_boss_cangdi`、`special_boss_hongdi`、`special_boss_yudi`、`special_boss_mieshi`、`special_boss_corpse_emperor`、`special_boss_butcher`、`special_boss_burial_lord`、`special_boss_ruthless_empress`、`special_boss_wushi_emperor`、`special_boss_cao_yusheng`、`special_boss_pollen_empress`、`special_boss_copper_coffin_lord`。
+> 2. **原表 8 个错误 ID 属于文档误写**：上表第 4–5–6–7–8–9–10–11 行的 `special_boss_mie_shilaoren`、`special_boss_anlan`、`special_boss_yutuo`、`special_boss_shihai_xiandi`、`special_boss_gaoyuan_shizu`、`special_boss_ye_tiandi`、`special_boss_henren`、`special_boss_wushi` 仅存在于本历史报告文本中，源码中从未注册过这些 ID，且安澜、俞陀真身保持 `challengeable: false` 原著保护。
+> 3. **原表错误数值不代表实际源码数值**：上表中 `7.12e25`、`1.36e26`、`2.65e26`、`5.10e26`、`1.01e27`、`2.06e27`、`1.33e32`、`2.70e32`、`5.57e32`、`1.12e33`、`2.31e33`、`4.70e33` 等数值均属当时报告误写，不代表源码真实运行数据。
+> 4. **权威口径**：源码注册、全局校准表（`SPECIAL_BOSS_CALIBRATION_TABLE`）与最终数值（如 `1.76e26`、`1.88e26`、`2.00e26`、`2.10e26`、`1.26e32` 至 `3.14e39`）均以 Stage 18 核验文件（`STAGE18_GLOBAL_BALANCE_AUDIT.md` 及 `STAGE18_SPECIAL_BOSS_AUDIT.csv`）为准。
+
 ---
 
 ## 5. V11-R2 冲突审查与处理结论
