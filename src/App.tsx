@@ -588,6 +588,15 @@ export default function App() {
   const stats = useMemo(() => computeDerivedStats(gameState), [gameState]);
   const currentRealm = getRealmByIndex(gameState.realmIndex);
 
+  useEffect(() => {
+    if (
+      GATED_MOD_VOLUME_TABS.has(activeTab as GatedModVolumeTabId) &&
+      !isModVolumeMenuUnlocked(gameState, activeTab as GatedModVolumeTabId)
+    ) {
+      setActiveTab('home');
+    }
+  }, [activeTab, gameState]);
+
   // Title Screen handlers
   const handleStartNew = (name: string) => {
     const fresh = createInitialGameState(name);
@@ -2291,15 +2300,6 @@ export default function App() {
     if (item.id === 'dev') return Boolean(gameState.devModeUnlocked);
     return true;
   });
-
-  useEffect(() => {
-    if (
-      GATED_MOD_VOLUME_TABS.has(activeTab as GatedModVolumeTabId) &&
-      !isModVolumeMenuUnlocked(gameState, activeTab as GatedModVolumeTabId)
-    ) {
-      setActiveTab('home');
-    }
-  }, [activeTab, gameState]);
 
   const visibleQuestIds = new Set(getVisibleQuests(gameState).map((q) => q.id));
   const completedQuestCount = Object.values(gameState.quests).filter(
