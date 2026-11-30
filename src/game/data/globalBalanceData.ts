@@ -258,11 +258,16 @@ export function applyModGlobalMonsterCalibration(
     critDmgReduction = 0;
   }
 
+  const bossLevelMult =
+    monster.tier === 'boss' && !monster.bossCategory
+      ? 1 + Math.max(0, monster.level ?? 0) / 100
+      : 1;
+
   return {
     ...monster,
-    hp: Math.max(1, Math.round(tierBase.hp * scaleFactor * multiPhaseHpFactor)),
-    atk: Math.max(1, Math.round(tierBase.atk * scaleFactor)),
-    def: Math.max(1, Math.round(tierBase.def * scaleFactor)),
+    hp: Math.max(1, Math.round(tierBase.hp * scaleFactor * multiPhaseHpFactor * bossLevelMult)),
+    atk: Math.max(1, Math.round(tierBase.atk * scaleFactor * bossLevelMult)),
+    def: Math.max(1, Math.round(tierBase.def * scaleFactor * bossLevelMult)),
     attackSpeed,
     ignoreDefRate,
     ignoreDodgeRate,

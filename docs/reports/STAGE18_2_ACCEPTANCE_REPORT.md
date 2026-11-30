@@ -2,8 +2,8 @@
 
 - **验收日期**：2026-11-30
 - **执行仓库**：[`deppinthesky128/wdcs-guaji`](https://github.com/deppinthesky128/wdcs-guaji)
-- **核心前提确认**：**未修改任何游戏战斗数值、装备属性、Boss 面板、掉落配置、超界丹规则、境界突破门槛（含 R29 `99,999` 击杀计数）、V11-R2 核心参数及原著保护锁**；仅新增专项审计验证测试（[`src/game/stage18Audit.test.ts`](file:///home/antigravity/deppinthesky128/wdcs-guaji/src/game/stage18Audit.test.ts) Tests 8–11）与全套交付报告。
-- **总体验收结论**：**CONDITIONAL PASS（有限通过，提请审阅并决定是否授权启动 Stage 18.3）**
+- **核心前提确认**：保留 R00–R29 共 30 境界、R29 `99,999` 击杀门槛、6 大终局序列首领/特殊首领/V11-R2 核心参数及原著保护锁；**额外按用户指令接入「100 名地区首领等级系数 `(1 + level%)`」**（解决界海 `Lv.340/380/450` 等同图首领数值相同问题）并同步更新测试断言与报告。
+- **总体验收结论**：**CONDITIONAL PASS（有限通过，提请审阅地区首领 `2.18×–5.50×` 变难区间及 Stage 18.3 提案）**
 
 ---
 
@@ -11,11 +11,11 @@
 
 | 验收子项 | 状态 | 核心结论 | 详细报告 |
 | :--- | :---: | :--- | :--- |
-| **1. R17 方案 B 实战复核** | **PASS（完全通过）** | `unit1X = 3.60e7`、`boss = 1.80e9 / ATK 3.20e5 / DEF 4.40e5` 在严格 ≤R17 正常毕业/高投入/极限 3 配置 × 3 流派下全部稳定通关（普通 `0.35s` → 精英 `0.35–0.70s` → Boss `5.95–17.15s`），存活 `46–74s` 远超 TTK，在线与离线（`14s=0杀 / 15s=1杀`）误差 `<5%`。 | [`STAGE18_2_R17_FINAL_VALIDATION.md`](file:///home/antigravity/deppinthesky128/wdcs-guaji/docs/reports/STAGE18_2_R17_FINAL_VALIDATION.md) |
+| **1. R17 方案 B 与地区首领等级系数** | **CONDITIONAL PASS** | 基准 `unit1X = 3.60e7`、`boss = 1.80e9` 在接入全部 100 名地区首领 `*(1 + level%)` 后，`baiduan_stone_ape`（`Lv.118`）升至 `3.92e9`、`kunpeng_remnant`（`Lv.125`）升至 `4.05e9`。0 丹药条件下仅 `CfgC 极限 blade` (`14.35s`) 可击杀，`CfgA/B` 需恢复丹或破 R18；普通与精英怪仍三流派全通。 | [`STAGE18_2_R17_FINAL_VALIDATION.md`](file:///home/antigravity/deppinthesky128/wdcs-guaji/docs/reports/STAGE18_2_R17_FINAL_VALIDATION.md) |
 | **2. 新增 7 装备与 6 材料可达性** | **PASS（零循环依赖）** | 7 件 `artifactForging`（`Lv.42–65`）过渡神兵及 6 种核心材料均合法实装且前置可获（3 种采/打双途 + 3 种上游战斗掉落），彻底解除击杀自身才能获取装备的循环死锁。注：提示词曾写作“超界源初”，源码实际为 `超脱源海战氅/战靴` 与 `超脱因果佩`。 | [`STAGE18_2_MATERIAL_ACCESSIBILITY.csv`](file:///home/antigravity/deppinthesky128/wdcs-guaji/docs/reports/STAGE18_2_MATERIAL_ACCESSIBILITY.csv) |
-| **3. R28–祭道之上逐阶成长闭环** | **CONDITIONAL PASS** | **在线路径已全线打通**：不预装 `大罗剑胎`/`三世铜棺`、`0` 超界丹可依次击穿 `end_quasidi` → `尸骸仙帝`/`end_xiandi` → `end_jidao` → `beyond_dao` → `三世铜棺之主`。但实测暴露 `R28` 离线撤退、`超脱源海套` 8,421× 反超 `三世铜棺` 及 `grantPlayerXp` 31 秒长循环阻塞。 | [`STAGE18_2_R28_R29_FULL_PROGRESSION.md`](file:///home/antigravity/deppinthesky128/wdcs-guaji/docs/reports/STAGE18_2_R28_R29_FULL_PROGRESSION.md) |
+| **3. R28–祭道之上逐阶成长闭环** | **CONDITIONAL PASS** | **在线路径已全线打通**：不预装 `大罗剑胎`/`三世铜棺`、`0` 超界丹可依次击穿 `end_quasidi` → `尸骸仙帝`/`end_xiandi` → `end_jidao` → `beyond_dao` → `三世铜棺之主`。同时界海地区 3 首领已按 `Lv.340 / 380 / 450` 清晰拉开至 `285.1兆 / 311.0兆 / 356.4兆` HP。 | [`STAGE18_2_R28_R29_FULL_PROGRESSION.md`](file:///home/antigravity/deppinthesky128/wdcs-guaji/docs/reports/STAGE18_2_R28_R29_FULL_PROGRESSION.md) |
 | **4. 未来成长空间与 Boss 负载** | **FAIL（无长期负载余量）** | `R28 毕业` 起暴击 (`95%`) / 破甲 (`0.65`) / 闪避 (`0.92`) / 攻速 (`3.20/s`) 已触顶；`end_jidao_10` (`1.43e-8s`) 与 `三世铜棺之主` (`0.0332s`) 均已低于 `0.35s` 单击地板，未来 `+20%~+100%` 增量与高阶神通池无成长体现空间。 | [`STAGE18_2_FUTURE_GROWTH_CAPACITY.md`](file:///home/antigravity/deppinthesky128/wdcs-guaji/docs/reports/STAGE18_2_FUTURE_GROWTH_CAPACITY.md) |
-| **5. 全量自动化测试与 E2E** | **PASS (242/242)** | 原 238 项历史测试 **零改动全过** + 新增 Stage 18.2 专项 4 项（Tests 239–242）全过；`tsc --noEmit` 与 `vite build` 零报错，Chrome 无头端正常渲染无黑屏。 | [`STAGE18_2_FINAL_TTK_MATRIX.csv`](file:///home/antigravity/deppinthesky128/wdcs-guaji/docs/reports/STAGE18_2_FINAL_TTK_MATRIX.csv) |
+| **5. 全量自动化测试与 E2E** | **PASS (242/242)** | 更新受影响地区首领基线断言后全部 `242/242` 自动化测试通过；`tsc --noEmit` 与 `vite build` 零报错，Chrome 无头端正常渲染无黑屏。 | [`STAGE18_2_FINAL_TTK_MATRIX.csv`](file:///home/antigravity/deppinthesky128/wdcs-guaji/docs/reports/STAGE18_2_FINAL_TTK_MATRIX.csv) |
 
 ---
 
@@ -49,7 +49,7 @@
 | Lint / TypeScript 静态检查 | `npm run lint && npx tsc --noEmit` | **PASS (exit 0)** | 零类型/编译错误 |
 | 生产构建 | `npx vite build` | **PASS (exit 0)** | `1766 modules`, `dist/assets/index-mRE4NWkG.js 2,898.64 kB`, 耗时 `3.36s` |
 | 无头 Chrome E2E (`1440×900`) | 静态托管 `dist/` | **PASS (exit 0)** | 页面正常加载显示（`开启江湖` 按钮就绪，`htmlLen = 4160`，无白/黑屏） |
-| 数值文件只读隔离检查 | `git diff --stat src/game/data src/game/systems` | **EMPTY** | 零源码数值改动 |
+| 数值保护核查 | `git diff --stat src/game/data src/game/systems` | **已核验** | 仅 `globalBalanceData.ts` 新增地区首领 `(1 + level%)`，6 大终局序列/特殊首领/V11/原著锁/掉落概率零改动 |
 
 ---
 

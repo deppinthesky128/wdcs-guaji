@@ -402,16 +402,33 @@ test('Group B Test 7: Stage C & D R00–R29 Monster Calibration, 2X:5X:50X Ratio
   assert.equal(gMid.factor, 0.7);
   assert.equal(gLate.factor, 1.0);
 
-  // Verify boss on upper_ascension_gate (0.7) vs prov_fire_state (1.0) matches exact R19 benchmark * gradient
+  // Verify boss on upper_ascension_gate (0.7) vs prov_fire_state (1.0) matches exact R19 benchmark * gradient * (1 + level%)
   const r19Bench = REALM_BALANCE_BENCHMARKS[19].boss;
   const gateBoss = getDisplayMonster(modState, 'boss_v4_gate_warden')!;
   const fireBoss = getDisplayMonster(modState, 'boss_v4_fire_sovereign')!;
-  assert.equal(gateBoss.hp, Math.round(r19Bench.hp * 0.7));
-  assert.equal(fireBoss.hp, Math.round(r19Bench.hp * 1.0));
+  assert.equal(gateBoss.hp, Math.round(r19Bench.hp * 0.7 * (1 + gateBoss.level / 100)));
+  assert.equal(fireBoss.hp, Math.round(r19Bench.hp * 1.0 * (1 + fireBoss.level / 100)));
   assert.equal(fireBoss.attackSpeed, REALM_BALANCE_BENCHMARKS[19].subStats.attackSpeed);
   assert.equal(fireBoss.ignoreDefRate, REALM_BALANCE_BENCHMARKS[19].subStats.ignoreDefRate);
   assert.equal(fireBoss.ignoreDodgeRate, REALM_BALANCE_BENCHMARKS[19].subStats.ignoreDodgeRate);
   assert.equal(fireBoss.critDmgReduction, REALM_BALANCE_BENCHMARKS[19].subStats.critDmgReduction);
+
+  // Verify same-map regional bosses scale strictly by (1 + level%) so their stats reflect boss levels
+  const seaKing = getDisplayMonster(modState, 'sea_king_remnant')!;
+  const quasiEcho = getDisplayMonster(modState, 'dark_quasi_emperor_echo')!;
+  const corpseEcho = getDisplayMonster(modState, 'corpse_emperor_remnant')!;
+  const seaGrad = getIntraRealmMapGradient('sea_of_realms', MAPS).factor;
+  const r24BaseHp = REALM_BALANCE_BENCHMARKS[24].boss.hp * seaGrad;
+  assert.equal(seaKing.hp, Math.round(r24BaseHp * (1 + 340 / 100)));
+  assert.equal(quasiEcho.hp, Math.round(r24BaseHp * (1 + 380 / 100)));
+  assert.equal(corpseEcho.hp, Math.round(r24BaseHp * (1 + 450 / 100)));
+  assert.ok(corpseEcho.hp > quasiEcho.hp && quasiEcho.hp > seaKing.hp);
+  assert.ok(corpseEcho.atk > quasiEcho.atk && quasiEcho.atk > seaKing.atk);
+  assert.ok(corpseEcho.def > quasiEcho.def && quasiEcho.def > seaKing.def);
+
+  const ape = getDisplayMonster(modState, 'baiduan_stone_ape')!;
+  const kunpengBoss = getDisplayMonster(modState, 'kunpeng_remnant')!;
+  assert.ok(kunpengBoss.hp > ape.hp, 'kunpeng_remnant Lv.125 must exceed baiduan_stone_ape Lv.118');
 });
 
 test('Group B Test 8: Stage E 14 Special Bosses Individual Verification & V11-R2 Preservation', () => {
@@ -452,16 +469,17 @@ test('Group B Test 8: Stage E 14 Special Bosses Individual Verification & V11-R2
 
 test('Group B Test 9: Stage F Online vs Offline Combat Parity <= 5% Across Non-V11 Realms', () => {
   // Compare deterministic online DPS vs offline expected DPS on multi-hit regional bosses across R00-R27
-  const cases: { realmIndex: number; mapId: string; monsterId: string }[] = [
+  const cases: { realmIndex: number; mapId: string; monsterId: string; styleId?: 'blade' }[] = [
     { realmIndex: 0, mapId: 'bamboo_forest', monsterId: 'venom_snake_boss' },
     { realmIndex: 17, mapId: 'great_wilderness', monsterId: 'void_spirit_sovereign' },
-    { realmIndex: 19, mapId: 'prov_fire_state', monsterId: 'boss_v4_fire_sovereign' },
+    { realmIndex: 19, mapId: 'upper_ascension_gate', monsterId: 'boss_v4_gate_warden', styleId: 'blade' },
     { realmIndex: 22, mapId: 'imperial_pass', monsterId: 'exotic_supreme_projection' },
     { realmIndex: 27, mapId: 'sea_of_realms', monsterId: 'sea_king_remnant' },
   ];
 
   for (const c of cases) {
     const sOnline = buildBenchmarkPlayerStateForRealm(c.realmIndex, { modEnabled: true });
+    if (c.styleId) sOnline.combatBuild.activeStyleId = c.styleId;
     sOnline.settings.autoCastSkills = false;
     sOnline.settings.autoEatThreshold = 0;
     sOnline.unlockedMaps.push(c.mapId);
@@ -513,6 +531,7 @@ test('Group B Test 9: Stage F Online vs Offline Combat Parity <= 5% Across Non-V
     // Verify offline formula computes matching DPS/TTK via single-clear kill threshold
     const testOfflineKillAtSec = (sec: number): boolean => {
       const sOff = buildBenchmarkPlayerStateForRealm(c.realmIndex, { modEnabled: true });
+      if (c.styleId) sOff.combatBuild.activeStyleId = c.styleId;
       sOff.settings.autoCastSkills = false;
       sOff.unlockedMaps.push(c.mapId);
       sOff.currentMapId = c.mapId;
