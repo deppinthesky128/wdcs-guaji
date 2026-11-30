@@ -409,9 +409,10 @@ export function simulateOfflineMultiPhaseBossEncounter(
       const ignoreDef = Math.max(0, Math.min(0.95, effStats.ignoreDefRate));
       const effPlayerDef = Math.max(0, stats.def * (1 - ignoreDef));
       const totalMitigation = Math.min(0.78, stats.dmgReduction + stats.waterAdaptBonus * 0.4);
+      const defCoeff = monster.isV11WeirdEntity ? 0.72 : 0.65;
       const dmgPerHit = Math.max(
         1,
-        (effStats.atk - effPlayerDef * 0.72) * (1 - totalMitigation) * v11DmgTakenMult * hitProb
+        (effStats.atk - effPlayerDef * defCoeff) * (1 - totalMitigation) * v11DmgTakenMult * hitProb
       );
       playerHp = Math.max(0, playerHp - Math.round(dmgPerHit));
       tryAutoHeal();

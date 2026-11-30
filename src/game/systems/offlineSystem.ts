@@ -5,10 +5,14 @@ import { CRAFTING_RECIPES, GATHERING_ACTIONS, SKILLS } from '../data/skills';
 import { TALENTS } from '../data/talentsData';
 import { GameState, OfflineReport, SkillId } from '../types';
 import { recordCharacterSideQuestKill, syncAllWorldLore } from './characterAppearanceSystem';
-import { checkBossAvailability, resolveCombatDefeatRetreatTarget } from './combatSystem';
+import {
+  checkBossAvailability,
+  getEffectiveRespawnSec,
+  resolveCombatDefeatRetreatTarget,
+} from './combatSystem';
 import { tickExplorationTimers } from './explorationSystem';
 import { addItemToInventory, getItemCount, removeItemFromInventory } from './inventorySystem';
-import { isModEnabled } from './modSystem';
+import { getDisplayMonster, isModEnabled } from './modSystem';
 import {
   getDropPityKey,
   getDropPityThreshold,
@@ -27,6 +31,7 @@ import {
 import {
   addMasteryXp,
   addSkillXp,
+  getEffectiveGatheringXpMult,
   getGatheringSkillBonuses,
   getImmortalBranchXpPerSec,
   getMasteryBonuses,
@@ -213,7 +218,9 @@ export function calculateAndApplyOfflineProgress(
           }
         }
 
-        const totalSkillXp = Math.floor(completions * action.xpGain * stats.skillXpMult);
+        const currentGatherLvl = state.skills[action.skillId]?.level ?? 1;
+        const effectiveGatherXpMult = getEffectiveGatheringXpMult(stats.skillXpMult, currentGatherLvl);
+        const totalSkillXp = Math.floor(completions * action.xpGain * effectiveGatherXpMult);
         state.skills[action.skillId] = addSkillXp(
           state.skills[action.skillId],
           totalSkillXp,
@@ -294,7 +301,7 @@ export function calculateAndApplyOfflineProgress(
     }
   } else if (state.activity.type === 'combat') {
     const combatActivity = state.activity;
-    const monster = MONSTERS[combatActivity.monsterId];
+    const monster = getDisplayMonster(state, combatActivity.monsterId) ?? MONSTERS[combatActivity.monsterId];
     const mapDef = MAPS[combatActivity.mapId];
     const mapUnlocked = Boolean(mapDef && state.unlockedMaps.includes(combatActivity.mapId));
     const bossCheck = monster ? checkBossAvailability(state, monster) : { available: false };
@@ -308,9 +315,10 @@ export function calculateAndApplyOfflineProgress(
     ) {
       activitySummary = `自动挂机讨伐：${monster.name}`;
       let fightDuration = 1;
+      const effRespawnSec = getEffectiveRespawnSec(monster);
       let isSingleClearTarget =
         combatActivity.autoContinue === false ||
-        Boolean(monster.respawnSec && monster.respawnSec >= 60);
+        effRespawnSec >= 60;
       let retreatedByV11Corruption = false;
 
       if (isMultiPhaseMonster(monster)) {
@@ -353,28 +361,39 @@ export function calculateAndApplyOfflineProgress(
 
         const v11WeirdMult = computeV11WeirdDamageMultiplier(stats.v11WeirdDmgBonus ?? 0, monster);
         const v11CorruptMult = monster.isV11WeirdEntity ? (stats.v11CorruptionPenaltyMult ?? 1) : 1;
-        const v11SkillMult = monster.isV11WeirdEntity
-          ? computeExpectedActiveSkillMult(state, stats)
-          : 1.0;
+        const expectedSkillMult =
+          monster.isV11WeirdEntity || state.settings.autoCastSkills
+            ? computeExpectedActiveSkillMult(state, stats)
+            : 1.0;
         const v11DmgTakenMult = getV11CorruptionDamageTakenMult(
           state,
           monster,
           combatActivity.mapId
         );
-        const effectiveMonsterDef = Math.max(0, monster.def * (1 - stats.armorPen));
+        const effectiveDefFactor = Math.max(0.15, 1 - stats.armorPen);
+        const effectiveMonsterDef = Math.max(0, monster.def * effectiveDefFactor);
         const critReduction = Math.max(0, Math.min(0.95, monster.critDmgReduction ?? 0));
         const effectiveCritBonus = Math.max(0, stats.critDmg - 1) * (1 - critReduction);
+        const weaponDef = state.equipment.weapon ? ITEMS[state.equipment.weapon.itemId] : undefined;
+        const hasSwordQi =
+          stats.swordQiDmg > 0 &&
+          (stats.activeStyleId === 'sword' || weaponDef?.weaponType === 'sword');
+        const comboBonusCoeff =
+          stats.activeStyleId === 'sword' || stats.kunpengStage >= 4 ? 0.48 : 0.35;
         const styleOffenseMult =
-          (1 + stats.comboRate * 0.55) *
-          (1 + stats.executeDmg * 0.3) *
+          (1 + stats.comboRate * comboBonusCoeff) *
+          (1 + stats.executeDmg * 0.35) *
           (1 + stats.waterAdaptBonus);
+        const playerInterval = Math.max(0.35, 1 / Math.max(0.3, stats.attackSpeed));
+        const effectiveAttackRate = 1 / playerInterval;
+        const effectiveHit = Math.max(0.55, Math.min(0.98, stats.hitRate - monster.dodgeRate * 0.6));
         const playerDps =
-          (Math.max(1, stats.atk * v11CorruptMult * v11SkillMult - effectiveMonsterDef * 0.65) +
-            stats.swordQiDmg * 0.4) *
+          (Math.max(1, stats.atk * v11CorruptMult * expectedSkillMult - effectiveMonsterDef * 0.65) +
+            (hasSwordQi ? stats.swordQiDmg * (expectedSkillMult > 1.05 ? 1.2 : 1.0) : 0)) *
           v11WeirdMult *
-          stats.attackSpeed *
+          effectiveAttackRate *
           (1 + stats.critRate * effectiveCritBonus) *
-          Math.max(0.6, stats.hitRate - monster.dodgeRate * 0.5) *
+          effectiveHit *
           styleOffenseMult;
         const effPlayerDef = Math.max(
           0,
@@ -384,15 +403,34 @@ export function calculateAndApplyOfflineProgress(
           0,
           stats.dodgeRate * (1 - Math.max(0, Math.min(0.95, monster.ignoreDodgeRate ?? 0)))
         );
+        const dodgeChance = Math.max(
+          0.03,
+          Math.min(0.75, effPlayerDodge - (monster.hitRate - 0.85) * 0.5)
+        );
+        const monsterDefCoeff = monster.isV11WeirdEntity ? 0.72 : 0.65;
+        const resRatio = monster.element ? Math.min(0.45, stats.elementRes[monster.element] ?? 0) : 0;
+        const totalMitigation = Math.min(
+          0.78,
+          resRatio + stats.dmgReduction + stats.waterAdaptBonus * 0.4
+        );
+        const monsterInterval = Math.max(0.5, 1 / Math.max(0.3, monster.attackSpeed));
+        const effectiveMonsterRate = 1 / monsterInterval;
         const monsterDps =
-          Math.max(1, monster.atk - effPlayerDef * 0.72) *
-          (1 - stats.dmgReduction) *
+          Math.max(1, monster.atk - effPlayerDef * monsterDefCoeff) *
+          (1 - totalMitigation) *
           v11DmgTakenMult *
-          monster.attackSpeed *
-          Math.max(0.25, 1 - effPlayerDodge);
+          effectiveMonsterRate *
+          (1 - dodgeChance);
 
-        const effectivePlayerDps = playerDps + stats.counterDmg * monster.attackSpeed * 0.35;
-        const respawnGap = monster.respawnSec ? Math.max(0.8, monster.respawnSec) : 0.8;
+        const counterDps =
+          stats.counterDmg > 0
+            ? (stats.def * 0.9 + stats.atk * 0.35) *
+              stats.counterDmg *
+              effectiveMonsterRate *
+              (1 - dodgeChance)
+            : 0;
+        const effectivePlayerDps = playerDps + counterDps;
+        const respawnGap = effRespawnSec > 0 ? Math.max(0.8, effRespawnSec) : 0.8;
         fightDuration = monster.hp / Math.max(1, effectivePlayerDps);
         const timeToKill = fightDuration + respawnGap;
         const dmgPerKill = monsterDps * fightDuration;
@@ -491,9 +529,9 @@ export function calculateAndApplyOfflineProgress(
           recordV11CombatVictory(state, monster.id, kills);
         }
 
-        if (monster.respawnSec && monster.respawnSec > 0) {
+        if (effRespawnSec > 0) {
           if (!state.bossRespawns) state.bossRespawns = {};
-          state.bossRespawns[monster.id] = Date.now() + monster.respawnSec * 1000;
+          state.bossRespawns[monster.id] = Date.now() + effRespawnSec * 1000;
         }
 
         if (monster.bossCategory) {

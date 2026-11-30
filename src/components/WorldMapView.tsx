@@ -5,8 +5,9 @@ import { getRealmByIndex } from '../game/data/realms';
 import { WORLD_ERA_MAP } from '../game/data/worldLore';
 import { formatCompactCn } from '../game/format';
 import { getMapAppearingCharacters } from '../game/systems/characterAppearanceSystem';
-import { checkBossAvailability } from '../game/systems/combatSystem';
+import { checkBossAvailability, getEffectiveRespawnSec } from '../game/systems/combatSystem';
 import { getMapClues } from '../game/systems/historicalClueSystem';
+import { isMapVisibleInWorldMap } from '../game/systems/volumeVisibilitySystem';
 import {
   VOLUME1_MAP_CHAIN,
   VOLUME2_MAP_CHAIN,
@@ -113,30 +114,14 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
   const pzModEnabled = isModEnabled(state, 'perfect_zhetian');
 
   const modeAllowedMaps = getVisibleMaps(state);
-  // When Mod is ON, conceal future-era maps until their era unlocks; in vanilla show all base maps
+  // Hide un-unlocked regions and locked Mod volume regions from World Map
   const visibleMaps = modeAllowedMaps
-    .filter((m) => {
-      if (!pzModEnabled) return true;
-      if (state.unlockedMaps.includes(m.id)) return true;
-      if (VOLUME1_MAP_CHAIN.includes(m.id)) return true;
-      if (VOLUME2_MAP_CHAIN.includes(m.id) && state.lore.plotFlags.includes('flag_v1_kunpeng_qualified')) {
-        return true;
-      }
-      if (
-        VOLUME3_EIGHT_REGIONS_CHAIN.includes(m.id) &&
-        (state.lore.plotFlags.includes('flag_v2_kunpeng_trial_cleared') || state.tenFiends?.qualified)
-      ) {
-        return true;
-      }
-      const reqEra = m.unlockCondition.requiredEraId ?? m.eraId;
-      if (!reqEra || reqEra === 'mortal_jianghu') return true;
-      return state.lore.unlockedEras.includes(reqEra);
-    })
+    .filter((m) => isMapVisibleInWorldMap(state, m))
     .map((m) => getDisplayMap(state, m.id));
 
-  const safeMapId = modeAllowedMaps.some((m) => m.id === selectedMapId)
+  const safeMapId = visibleMaps.some((m) => m.id === selectedMapId)
     ? selectedMapId
-    : 'novice_village';
+    : (visibleMaps[0]?.id ?? 'novice_village');
   const selectedMap = getDisplayMap(state, safeMapId);
   const isUnlocked = state.unlockedMaps.includes(selectedMap.id);
   const npcs = getVisibleNpcs(state, selectedMap.id);
@@ -1695,9 +1680,12 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                           <span>攻 {formatCompactCn(mob.atk)}</span>
                           <span>防 {formatCompactCn(mob.def)}</span>
                           <span>已击杀 {kills}</span>
-                          {mob.respawnSec && mob.respawnSec >= 60 && (
+                          {getEffectiveRespawnSec(mob) >= 60 && (
                             <span className="text-[#E2C896]">
-                              刷新 {Math.round(mob.respawnSec / 60)}分
+                              刷新 {Math.round(getEffectiveRespawnSec(mob) / 60)}分
+                              {(state.settings.gameSpeed ?? 1) > 1
+                                ? `(${state.settings.gameSpeed}X加速)`
+                                : ''}
                             </span>
                           )}
                         </div>
@@ -1737,7 +1725,11 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                         >
                           {!avail.available
                             ? avail.respawnRemainingSec
-                              ? `重生冷却中 (${formatCountdownMmSs(avail.respawnRemainingSec)})`
+                              ? `重生冷却中 (${formatCountdownMmSs(avail.respawnRemainingSec)}${
+                                  (state.settings.gameSpeed ?? 1) > 1
+                                    ? ` · ${state.settings.gameSpeed}X`
+                                    : ''
+                                })`
                               : '前置首领未破'
                             : mob.tier === 'boss'
                               ? '挑战首领'

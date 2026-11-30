@@ -1,5 +1,6 @@
 import { ITEMS } from '../data/items';
 import { MAPS, MONSTERS, NPCS } from '../data/maps';
+import { applyModGlobalMonsterCalibration } from '../data/globalBalanceData';
 import { getRealmByIndex } from '../data/realms';
 import { CRAFTING_RECIPES, GATHERING_ACTIONS } from '../data/skills';
 import { QUESTS, TECHNIQUES } from '../data/techniques';
@@ -381,7 +382,8 @@ export function getDisplayMonster(state: GameState, monsterId: string): MonsterD
   if (!base) return undefined;
   if (!isModEnabled(state, 'perfect_zhetian')) return base;
   const ov = PERFECT_ZHETIAN_MONSTER_OVERRIDES[monsterId];
-  return ov ? { ...base, ...ov } : base;
+  const merged = ov ? { ...base, ...ov } : base;
+  return applyModGlobalMonsterCalibration(merged, MAPS);
 }
 
 export function getDisplayItem(state: GameState, itemId: string): ItemDefinition | undefined {

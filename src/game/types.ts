@@ -1452,6 +1452,7 @@ export interface VirtualGodRealmState {
   fatigue: number;
   maxFatigue: number;
   lastFatigueUpdateAt: number;
+  lastRestAt?: number;
   currentStreak: number;
   bestStreak: number;
   unlockedZones: VirtualGodZoneId[];

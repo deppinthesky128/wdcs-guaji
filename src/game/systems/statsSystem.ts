@@ -15,6 +15,7 @@ import { evaluateImmortalDomainBonuses } from './immortalDomainSystem';
 import { evaluateSeaOfRealmsBonuses } from './seaVoyageSystem';
 import { evaluateUltimateAncientLandBonuses } from './ultimateAncientLandSystem';
 import { evaluateAboveHeavensBonuses } from './aboveHeavensSystem';
+import { computeTitleStatBonuses } from './titlesSystem';
 
 export const MIN_SINGLE_BASE_ATTRIBUTE = 1;
 export const MAX_SINGLE_BASE_ATTRIBUTE = 100_000_000;
@@ -492,6 +493,26 @@ export function computeDerivedStats(state: GameState): DerivedStats {
     spiritSense = Math.round(spiritSense * (1 + tb.spiritSensePct));
   }
 
+  // 11b. Title Selection & Collection Library Bonuses (Equipped 100% + Every Owned Title 1/4 Passive)
+  const titleBonuses = computeTitleStatBonuses(state).total;
+  let finalCritRate = critRate;
+  if (titleBonuses.atkPct > 0) atk = Math.round(atk * (1 + titleBonuses.atkPct));
+  if (titleBonuses.defPct > 0) def = Math.round(def * (1 + titleBonuses.defPct));
+  if (titleBonuses.maxHpPct > 0) maxHp = Math.round(maxHp * (1 + titleBonuses.maxHpPct));
+  if (titleBonuses.maxQiPct > 0) maxQi = Math.round(maxQi * (1 + titleBonuses.maxQiPct));
+  if (titleBonuses.critRate > 0) {
+    finalCritRate = Math.min(0.95, Number((finalCritRate + titleBonuses.critRate).toFixed(4)));
+  }
+  if (titleBonuses.critDmg > 0) {
+    critDmg = Number((critDmg + titleBonuses.critDmg).toFixed(2));
+  }
+  if (titleBonuses.dodgeRate > 0) {
+    dodgeRate = Math.min(0.92, Number((dodgeRate + titleBonuses.dodgeRate).toFixed(4)));
+  }
+  if (titleBonuses.cultivationRatePct > 0) {
+    cultivationRate = Number((cultivationRate * (1 + titleBonuses.cultivationRatePct)).toFixed(2));
+  }
+
   // 12. Stage 7: 7种【祭道之上】境界丹药 — 无视规则与上限永久 +1% / 颗
   const bd = state.beyondDaoBonuses;
   if (bd) {
@@ -522,7 +543,7 @@ export function computeDerivedStats(state: GameState): DerivedStats {
       maxHp * 0.22 +
       maxQi * 0.3 +
       totalElDmg * 1.8 +
-      critRate * 250 +
+      finalCritRate * 250 +
       dodgeRate * 200 +
       attackSpeed * 60 +
       spiritSense * 1.5 +
@@ -534,7 +555,7 @@ export function computeDerivedStats(state: GameState): DerivedStats {
     maxQi,
     atk,
     def,
-    critRate,
+    critRate: finalCritRate,
     critDmg,
     hitRate,
     dodgeRate,

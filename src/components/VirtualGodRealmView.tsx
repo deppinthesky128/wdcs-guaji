@@ -12,12 +12,14 @@ import { formatCompactCn } from '../game/format';
 import { ensureCombatBuildState } from '../game/systems/combatBuildSystem';
 import { ensureTalentsState } from '../game/systems/talentsSystem';
 import { getKunpengActiveBonuses } from '../game/systems/tenFiendsSystem';
+import { formatCountdownMmSs } from '../game/systems/explorationSystem';
 import {
   checkVirtualGodEntry,
   ensureVirtualGodRealmState,
   getAllVirtualGodZonesStatus,
   getEffectiveVirtualGodFatigue,
   getVirtualGodLeaderboards,
+  getVirtualGodRestCooldownRemainingSec,
   VirtualGodTrialRunResult,
 } from '../game/systems/virtualGodRealmSystem';
 import {
@@ -111,13 +113,14 @@ export const VirtualGodRealmView: React.FC<VirtualGodRealmViewProps> = ({
 
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
   useEffect(() => {
-    const id = window.setInterval(() => setNowMs(Date.now()), 5000);
+    const id = window.setInterval(() => setNowMs(Date.now()), 1000);
     return () => window.clearInterval(id);
   }, []);
 
   const alreadyRecordedCurrentRealm = Boolean(vgr.realmRecords[state.realmIndex]);
   const effectiveFatigue = getEffectiveVirtualGodFatigue(state, nowMs);
   const fatiguePct = Math.min(100, Math.round((effectiveFatigue / Math.max(1, vgr.maxFatigue)) * 100));
+  const restCooldownSec = getVirtualGodRestCooldownRemainingSec(state, nowMs);
 
   return (
     <div data-testid="virtual-god-realm-view" className="space-y-6">
@@ -147,13 +150,17 @@ export const VirtualGodRealmView: React.FC<VirtualGodRealmViewProps> = ({
             <button
               type="button"
               data-testid="vgr-rest-spirit-btn"
+              disabled={restCooldownSec > 0}
               onClick={() => {
                 const res = onRestSpirit();
+                setNowMs(Date.now());
                 setFeedback({ ok: res.ok, text: res.message });
               }}
-              className="px-3.5 py-1.5 text-xs font-semibold bg-[#4C9A7A] hover:bg-[#5DAE8C] text-[#0D1114] rounded-xs cursor-pointer"
+              className="px-3.5 py-1.5 text-xs font-semibold bg-[#4C9A7A] hover:bg-[#5DAE8C] disabled:bg-[#242934] disabled:text-[#8E8677] disabled:cursor-not-allowed text-[#0D1114] rounded-xs cursor-pointer font-num"
             >
-              静心调神恢复疲劳
+              {restCooldownSec > 0
+                ? `静心调神冷却中 (${formatCountdownMmSs(restCooldownSec)})`
+                : '静心调神恢复疲劳 (30分冷却)'}
             </button>
           )}
         </div>

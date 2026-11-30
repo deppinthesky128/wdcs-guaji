@@ -280,6 +280,12 @@ import {
   refineV11Source,
 } from './game/systems/aboveHeavensSystem';
 import { purifyV11Corruption } from './game/systems/v11CorruptionSystem';
+import { equipTitle } from './game/systems/titlesSystem';
+import {
+  GATED_MOD_VOLUME_TABS,
+  GatedModVolumeTabId,
+  isModVolumeMenuUnlocked,
+} from './game/systems/volumeVisibilitySystem';
 import {
   AutoCombatStrategy,
   AutoSettings,
@@ -1053,6 +1059,19 @@ export default function App() {
       persistIfFormal(next);
       return next;
     });
+  };
+
+  const handleEquipTitle = (titleName: string | null) => {
+    setGameState((prev) => {
+      const next = structuredClone(prev);
+      const res = equipTitle(next, titleName);
+      showToast(res.message);
+      if (!res.ok) return prev;
+      latestStateRef.current = next;
+      persistIfFormal(next);
+      return next;
+    });
+    soundEngine.playClick();
   };
 
   const handleToggleTalent = (talentId: string) => {
@@ -2263,11 +2282,24 @@ export default function App() {
   const pzModEnabled = isModEnabled(gameState, 'perfect_zhetian');
   const visibleNavItems = NAV_ITEMS.filter((item) => {
     if (MOD_ONLY_TABS.has(item.id)) {
-      return pzModEnabled;
+      if (!pzModEnabled) return false;
+      if (GATED_MOD_VOLUME_TABS.has(item.id as GatedModVolumeTabId)) {
+        return isModVolumeMenuUnlocked(gameState, item.id as GatedModVolumeTabId);
+      }
+      return true;
     }
     if (item.id === 'dev') return Boolean(gameState.devModeUnlocked);
     return true;
   });
+
+  useEffect(() => {
+    if (
+      GATED_MOD_VOLUME_TABS.has(activeTab as GatedModVolumeTabId) &&
+      !isModVolumeMenuUnlocked(gameState, activeTab as GatedModVolumeTabId)
+    ) {
+      setActiveTab('home');
+    }
+  }, [activeTab, gameState]);
 
   const visibleQuestIds = new Set(getVisibleQuests(gameState).map((q) => q.id));
   const completedQuestCount = Object.values(gameState.quests).filter(
@@ -2333,7 +2365,7 @@ export default function App() {
             {gameState.stage === 'immortal' ? '五行修仙界' : '凡人武侠界'} ·{' '}
             <span className="font-num">战力 {formatCompactCn(stats.combatPower)}</span>
           </div>
-          {pzModEnabled && gameState.combatBuild?.activeTitle && (
+          {gameState.combatBuild?.activeTitle && (
             <div className="text-[11px] text-[#7EC8A7] mt-1 truncate">
               称号：{gameState.combatBuild.activeTitle}
             </div>
@@ -2434,6 +2466,7 @@ export default function App() {
             onStartCultivate={handleStartCultivate}
             onClaimQuest={handleClaimQuest}
             onGoToQuest={handleGoToQuest}
+            onEquipTitle={handleEquipTitle}
           />
         )}
 

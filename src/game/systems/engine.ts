@@ -11,6 +11,7 @@ import { appendLog, checkAndGrantAchievements, notifyQuestEvent } from './questS
 import {
   addMasteryXp,
   addSkillXp,
+  getEffectiveGatheringXpMult,
   getGatheringSkillBonuses,
   getImmortalBranchXpPerSec,
   getMasteryBonuses,
@@ -209,6 +210,21 @@ export function advanceGame(
     if (ev.crafted) agg.crafted = true;
   }
 
+  if (safeSpeed > 1 && state.bossRespawns) {
+    const extraMs = (safeSpeed - 1) * clampedRealDt * 1000;
+    const nowMs = Date.now();
+    for (const [mid, untilMs] of Object.entries(state.bossRespawns)) {
+      if (untilMs > nowMs) {
+        const nextUntil = untilMs - extraMs;
+        if (nextUntil <= nowMs) {
+          delete state.bossRespawns[mid];
+        } else {
+          state.bossRespawns[mid] = nextUntil;
+        }
+      }
+    }
+  }
+
   return agg;
 }
 
@@ -337,7 +353,9 @@ export function tickGame(
         rareMsg = `，额外发现稀有材料【${ITEMS[action.rareDrop.itemId]?.name}】！`;
       }
 
-      const xpGain = Math.round(action.xpGain * stats.skillXpMult);
+      const currentSkillLvl = state.skills[action.skillId]?.level ?? 1;
+      const effGatherMult = getEffectiveGatheringXpMult(stats.skillXpMult, currentSkillLvl);
+      const xpGain = Math.round(action.xpGain * effGatherMult);
       const skRes = addSkillXp(state.skills[action.skillId], xpGain, action.skillId);
       state.skills[action.skillId] = skRes.next;
       const mRes = addMasteryXp(state.mastery[action.id], action.masteryXpGain);

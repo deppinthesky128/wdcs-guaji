@@ -63,6 +63,27 @@ function formatRespawnShort(seconds: number): string {
   return `${rem}秒`;
 }
 
+/**
+ * Effective idle combat respawn cooldown (in game-seconds, accelerated by gameSpeed).
+ * Keeps raw MONSTERS[id].respawnSec intact for legacy save/test compatibility while
+ * extending elite & boss respawn timers in active gameplay.
+ */
+export function getEffectiveRespawnSec(monster: MonsterDefinition): number {
+  const raw = monster.respawnSec ?? 0;
+  if (monster.tier === 'elite') {
+    const base = raw > 0 ? raw : 60;
+    return Math.max(300, Math.round(base * 3));
+  }
+  if (monster.tier === 'boss') {
+    const base = raw > 0 ? raw : 600;
+    if (base <= 600) {
+      return Math.max(1200, Math.round(base * 2));
+    }
+    return Math.round(base * 1.5);
+  }
+  return raw;
+}
+
 export function checkBossAvailability(
   state: GameState,
   monster: MonsterDefinition,
@@ -178,7 +199,8 @@ export function startCombatActivity(
   autoContinue = true
 ): { ok: boolean; reason?: string } {
   const map = MAPS[mapId];
-  const monster = MONSTERS[monsterId];
+  const rawMonster = MONSTERS[monsterId];
+  const monster = getDisplayMonster(state, monsterId) ?? rawMonster;
   if (!map || !monster) return { ok: false, reason: '目标区域或怪物不存在。' };
   if ((map.modId && !isModEnabled(state, map.modId)) || (monster.modId && !isModEnabled(state, monster.modId))) {
     return { ok: false, reason: '该区域或敌人属于未启用的 Mod 扩展包。' };
@@ -282,7 +304,7 @@ function pickNextMonsterInMap(
     const treasure = visible.find((m) => m.tier === 'treasure');
     if (treasure) return treasure;
   }
-  const baseMob = MONSTERS[baseMonsterId];
+  const baseMob = getDisplayMonster(state, baseMonsterId) ?? MONSTERS[baseMonsterId];
   if (baseMob && checkBossAvailability(state, baseMob).available) {
     return baseMob;
   }
@@ -713,7 +735,8 @@ export function tickCombat(
       const resRatio = monster.element ? Math.min(0.45, stats.elementRes[monster.element] ?? 0) : 0;
       const ignoreDef = Math.max(0, Math.min(0.95, effBossStats.ignoreDefRate));
       const effectivePlayerDef = Math.max(0, stats.def * (1 - ignoreDef));
-      const rawMonsterDmg = Math.max(1, effBossStats.atk - effectivePlayerDef * 0.72);
+      const defCoeff = monster.isV11WeirdEntity ? 0.72 : 0.65;
+      const rawMonsterDmg = Math.max(1, effBossStats.atk - effectivePlayerDef * defCoeff);
       const totalMitigation = Math.min(
         0.78,
         resRatio + stats.dmgReduction + stats.waterAdaptBonus * 0.4
@@ -829,9 +852,10 @@ function handleMonsterDefeated(
       (state.bossCategoryKills[monster.bossCategory] ?? 0) + 1;
   }
 
-  if (monster.respawnSec && monster.respawnSec > 0) {
+  const effRespawnSec = getEffectiveRespawnSec(monster);
+  if (effRespawnSec > 0) {
     if (!state.bossRespawns) state.bossRespawns = {};
-    state.bossRespawns[monster.id] = Date.now() + monster.respawnSec * 1000;
+    state.bossRespawns[monster.id] = Date.now() + effRespawnSec * 1000;
   }
 
   let spiritStoneDrop = 0;

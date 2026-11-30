@@ -72,7 +72,7 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
     const activeSkillDef = SKILLS[selectedGatherSkill];
     const activeSkillProg = state.skills[selectedGatherSkill];
     const isMaxGatherLvl = activeSkillProg.level >= MAX_GATHERING_SKILL_LEVEL;
-    const reqXp = xpForSkillLevel(activeSkillProg.level);
+    const reqXp = xpForSkillLevel(activeSkillProg.level, selectedGatherSkill);
     const xpPct = isMaxGatherLvl
       ? 100
       : Math.min(100, (activeSkillProg.xp / Math.max(1, reqXp)) * 100);
@@ -124,7 +124,9 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
                 {activeSkillDef.name} · Lv.{activeSkillProg.level} / {MAX_GATHERING_SKILL_LEVEL}
               </h2>
               <span className="font-num text-xs text-[#A8A090]">
-                {isMaxGatherLvl ? '已臻 Lv.999 登峰造极' : `XP ${Math.floor(activeSkillProg.xp)} / ${reqXp}`}
+                {isMaxGatherLvl
+                  ? '已臻 Lv.999 登峰造极'
+                  : `XP ${formatCompactCn(Math.floor(activeSkillProg.xp))} / ${formatCompactCn(reqXp)}`}
               </span>
             </div>
             <p className="text-xs text-[#A8A090]">{activeSkillDef.description}</p>
@@ -233,7 +235,7 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
             ].map((sid) => {
               const sk = SKILLS[sid];
               const prog = state.skills[sid];
-              const need = xpForSkillLevel(prog.level);
+              const need = xpForSkillLevel(prog.level, sid);
               return (
                 <div
                   key={sid}
@@ -262,7 +264,7 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
   // CRAFTING MODE (Forging / Alchemy / Cooking / Immortal Pill Refining & Artifact Forging)
   const craftSkillDef = SKILLS[selectedCraftSkill];
   const craftSkillProg = state.skills[selectedCraftSkill] ?? { level: 1, xp: 0 };
-  const craftReqXp = xpForSkillLevel(craftSkillProg.level);
+  const craftReqXp = xpForSkillLevel(craftSkillProg.level, selectedCraftSkill);
   const stageLocked = craftSkillDef.stage === 'immortal' && state.stage !== 'immortal';
   const recipes = getVisibleRecipes(state).filter((r) => r.skillId === selectedCraftSkill);
 

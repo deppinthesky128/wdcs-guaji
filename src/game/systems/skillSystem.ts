@@ -45,9 +45,43 @@ export function getGatheringSkillBonuses(level: number): GatheringSkillBonuses {
   };
 }
 
-export function xpForSkillLevel(level: number): number {
+export function xpForSkillLevel(level: number, skillId?: SkillId): number {
   if (level <= 1) return 60;
+  if (isGatheringSkill(skillId) && level >= MAX_SKILL_LEVEL) {
+    const base99 = Math.floor(60 * Math.pow(MAX_SKILL_LEVEL, 1.48) + MAX_SKILL_LEVEL * 25);
+    const delta = level - MAX_SKILL_LEVEL;
+    const progress = delta / (MAX_GATHERING_SKILL_LEVEL - 1 - MAX_SKILL_LEVEL);
+    // Steep strictly monotonic curve from Lv.99 -> Lv.999 (~2.79B total XP => ~24h at 10x speed on highest tier gather)
+    return Math.floor(base99 + 1200 * delta + 11_500_000 * Math.pow(progress, 3.6));
+  }
   return Math.floor(60 * Math.pow(level, 1.48) + level * 25);
+}
+
+/**
+ * Diminishing-returns effective XP multiplier for life gathering skills so
+ * late-game comprehension/talent skillXpMult inflation cannot trivialize the Lv.99 -> Lv.999 curve.
+ * - Lv.1..98: smoothly soft-capped up to 3.0x
+ * - Lv.99..998: smoothly soft-capped up to 1.5x (preserving ~24h @ 10x speed to Lv.999)
+ */
+export function getEffectiveGatheringXpMult(rawSkillXpMult: number, currentLevel: number): number {
+  const safeMult = Number.isFinite(rawSkillXpMult) ? Math.max(1, rawSkillXpMult) : 1;
+  const excess = Math.max(0, safeMult - 1);
+  if (currentLevel >= MAX_SKILL_LEVEL) {
+    return 1 + Math.min(0.5, 0.25 * Math.log1p(excess));
+  }
+  return 1 + Math.min(2.0, Math.log1p(excess));
+}
+
+/**
+ * Total cumulative XP required to go from Lv.1 (0 xp) to Lv.999 for a gathering skill.
+ */
+export function getTotalGatheringXpToMax(skillId: SkillId = 'mining'): number {
+  let total = 0;
+  const maxLvl = getMaxSkillLevel(skillId);
+  for (let lvl = 1; lvl < maxLvl; lvl++) {
+    total += xpForSkillLevel(lvl, skillId);
+  }
+  return total;
 }
 
 /**
@@ -89,7 +123,7 @@ export function addSkillXp(
   let levelsGained = 0;
 
   while (level < maxLvl) {
-    const req = xpForSkillLevel(level);
+    const req = xpForSkillLevel(level, skillId);
     if (xp >= req) {
       xp -= req;
       level += 1;

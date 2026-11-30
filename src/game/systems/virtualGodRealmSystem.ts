@@ -38,6 +38,8 @@ const SIX_STANDARD_SLOTS: EquipmentSlot[] = [
   'bottom',
 ];
 
+export const VIRTUAL_GOD_REST_COOLDOWN_SEC = 30 * 60; // 30 minutes (1800s)
+
 export function createInitialVirtualGodRealmState(now = Date.now()): VirtualGodRealmState {
   return {
     enteredAt: null,
@@ -46,6 +48,7 @@ export function createInitialVirtualGodRealmState(now = Date.now()): VirtualGodR
     fatigue: 0,
     maxFatigue: 100,
     lastFatigueUpdateAt: now,
+    lastRestAt: 0,
     currentStreak: 0,
     bestStreak: 0,
     unlockedZones: ['vgr_initial_trial'],
@@ -198,20 +201,44 @@ export function refreshVirtualGodFatigue(state: GameState, now = Date.now()): vo
   }
 }
 
+export function getVirtualGodRestCooldownRemainingSec(
+  state: GameState,
+  now = Date.now()
+): number {
+  const lastRestAt = state.virtualGodRealm?.lastRestAt ?? 0;
+  if (!lastRestAt || lastRestAt <= 0) return 0;
+  if (now < lastRestAt) return 0; // Clock-rollback safe guard
+  const elapsedSec = (now - lastRestAt) / 1000;
+  const remaining = Math.ceil(VIRTUAL_GOD_REST_COOLDOWN_SEC - elapsedSec);
+  return Math.max(0, remaining);
+}
+
 export function restVirtualGodSpirit(
   state: GameState,
   now = Date.now()
-): { ok: boolean; message: string } {
+): { ok: boolean; message: string; cooldownRemainingSec?: number } {
   const vgr = ensureVirtualGodRealmState(state);
   refreshVirtualGodFatigue(state, now);
+  const cdSec = getVirtualGodRestCooldownRemainingSec(state, now);
+  if (cdSec > 0) {
+    const mins = Math.floor(cdSec / 60);
+    const secs = cdSec % 60;
+    return {
+      ok: false,
+      cooldownRemainingSec: cdSec,
+      message: `静心调神尚在冷却中，请 ${mins}分${String(secs).padStart(2, '0')}秒后再试（冷却 30 分钟）。`,
+    };
+  }
   if (vgr.fatigue <= 0) {
     return { ok: true, message: '当前精神投影饱满澄澈，无需静心调神。' };
   }
   vgr.fatigue = Math.max(0, vgr.fatigue - 45);
   vgr.lastFatigueUpdateAt = now;
+  vgr.lastRestAt = now;
   return {
     ok: true,
-    message: `退出精神投影调息片刻，精神疲劳大幅舒缓（当前疲劳 ${vgr.fatigue}/${vgr.maxFatigue}）。`,
+    cooldownRemainingSec: VIRTUAL_GOD_REST_COOLDOWN_SEC,
+    message: `退出精神投影调息片刻，精神疲劳大幅舒缓（当前疲劳 ${vgr.fatigue}/${vgr.maxFatigue}，下次静心调神需冷却 30 分钟）。`,
   };
 }
 

@@ -9,7 +9,7 @@ import {
   ensureCombatBuildState,
   getActiveSkillsForStrategy,
 } from '../game/systems/combatBuildSystem';
-import { checkBossAvailability } from '../game/systems/combatSystem';
+import { checkBossAvailability, getEffectiveRespawnSec } from '../game/systems/combatSystem';
 import { formatCountdownMmSs } from '../game/systems/explorationSystem';
 import {
   getDisplayItem,
@@ -872,8 +872,13 @@ export const CombatView: React.FC<CombatViewProps> = ({
                   </div>
                   <div className="text-[11px] text-[#8E8677] mt-1 font-num">
                     HP {formatCompactCn(mob.hp)} · 攻 {formatCompactCn(mob.atk)} · 防 {formatCompactCn(mob.def)}
-                    {mob.respawnSec && mob.respawnSec >= 60 && (
-                      <span className="ml-1.5 text-[#E2C896]">刷新 {Math.round(mob.respawnSec / 60)}分</span>
+                    {getEffectiveRespawnSec(mob) >= 60 && (
+                      <span className="ml-1.5 text-[#E2C896]">
+                        刷新 {Math.round(getEffectiveRespawnSec(mob) / 60)}分
+                        {(state.settings.gameSpeed ?? 1) > 1
+                          ? `(${state.settings.gameSpeed}X加速)`
+                          : ''}
+                      </span>
                     )}
                   </div>
                   {state.devModeUnlocked &&
@@ -928,7 +933,11 @@ export const CombatView: React.FC<CombatViewProps> = ({
                     ? '正在挂机讨伐中'
                     : !avail.available
                       ? avail.respawnRemainingSec
-                        ? `冷却中 (${formatCountdownMmSs(avail.respawnRemainingSec)})`
+                        ? `冷却中 (${formatCountdownMmSs(avail.respawnRemainingSec)}${
+                            (state.settings.gameSpeed ?? 1) > 1
+                              ? ` · ${state.settings.gameSpeed}X`
+                              : ''
+                          })`
                         : '需击败前置首领'
                       : mob.tier === 'boss'
                         ? '挑战首领'

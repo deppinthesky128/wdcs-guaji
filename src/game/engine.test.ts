@@ -3844,9 +3844,26 @@ test('Stage 8 Test 48: 5 High-Tier Combat Synergies wire into statsSystem & all 
   state.realmIndex = 22; // 渡劫期·中期
   enterUpperRealm(state);
   state.tenFiends!.entries.kunpeng.stage = 3;
-  // Learn all 5 Volume 4 style techniques and equip an Upper Realm level kit
+  // Learn all 5 Volume 4 style techniques and equip an Upper Realm level kit (calibrated for R19-R22 Mod global balance)
   for (const tid of Object.keys(VOLUME4_TECHNIQUES)) {
     state.techniques[tid] = { id: tid, level: 30, proficiency: 0, equipped: true };
+  }
+  for (const item of Object.values(ITEMS)) {
+    if (item.category === 'equipment' && (item.reqRealmIndex ?? 0) <= 22) {
+      addItemToInventory(state, item.id, 1);
+    }
+  }
+  autoEquipBestGear(state);
+  for (const t of Object.values(TALENTS)) {
+    if ((t.minRealmIndex ?? 0) <= 19) {
+      state.talents.entries[t.id] = {
+        id: t.id,
+        unlocked: true,
+        active: true,
+        comprehension: 100,
+        unlockedAt: 1000,
+      };
+    }
   }
   state.baseAttributes = {
     strength: 38000,
@@ -3855,6 +3872,9 @@ test('Stage 8 Test 48: 5 High-Tier Combat Synergies wire into statsSystem & all 
     boneRoot: 38000,
     comprehension: 38000,
   };
+  const preStats = computeDerivedStats(state);
+  state.currentHp = preStats.maxHp;
+  state.currentQi = preStats.maxQi;
 
   const styles = ['sword', 'body', 'five_elements', 'blade', 'agility'] as const;
   const expectedSynIds: Record<(typeof styles)[number], string> = {

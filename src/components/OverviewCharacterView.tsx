@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ELEMENT_LABELS, ELEMENTS } from '../game/data/realms';
+import { TitleStatBonus } from '../game/data/titlesData';
 import { formatCompactCn } from '../game/format';
 import { getDisplayMap, getDisplayRealm, getVisibleQuests } from '../game/systems/modSystem';
 import {
@@ -7,6 +8,7 @@ import {
   MAX_SINGLE_BASE_ATTRIBUTE,
 } from '../game/systems/realmSystem';
 import { xpForPlayerLevel } from '../game/systems/skillSystem';
+import { computeTitleStatBonuses, getTitleLibraryEntries } from '../game/systems/titlesSystem';
 import { BaseAttributes, DerivedStats, GameState } from '../game/types';
 
 interface OverviewCharacterViewProps {
@@ -17,6 +19,7 @@ interface OverviewCharacterViewProps {
   onStartCultivate: () => void;
   onClaimQuest: (questId: string) => void;
   onGoToQuest: (questId: string) => void;
+  onEquipTitle?: (titleName: string | null) => void;
 }
 
 const ATTR_META: {
@@ -65,11 +68,18 @@ export const OverviewCharacterView: React.FC<OverviewCharacterViewProps> = ({
   onStartCultivate,
   onClaimQuest,
   onGoToQuest,
+  onEquipTitle,
 }) => {
+  const [showUnownedTitles, setShowUnownedTitles] = useState(false);
   const realm = getDisplayRealm(state, state.realmIndex);
   const nextXp = xpForPlayerLevel(state.level);
   const xpPct = Math.min(100, (state.xp / Math.max(1, nextXp)) * 100);
   const currentMap = getDisplayMap(state, state.currentMapId);
+  const titleSummary = computeTitleStatBonuses(state);
+  const titleEntries = getTitleLibraryEntries(state);
+  const displayedTitles = showUnownedTitles
+    ? titleEntries
+    : titleEntries.filter((e) => e.owned);
 
   const activeMainQuests = getVisibleQuests(state)
     .filter(
@@ -88,9 +98,17 @@ export const OverviewCharacterView: React.FC<OverviewCharacterViewProps> = ({
               <span aria-hidden="true"> · </span>
               <span>所在位置：{currentMap?.name ?? '青溪新手村'}</span>
             </div>
-            <h1 className="font-serif-title text-2xl sm:text-3xl font-bold text-[#F5EFE3] mt-1">
-              {state.playerName}
-              <span className="ml-3 text-base font-normal text-[#C9A96E]">{realm.fullName}</span>
+            <h1 className="font-serif-title text-2xl sm:text-3xl font-bold text-[#F5EFE3] mt-1 flex flex-wrap items-baseline gap-2.5">
+              <span>{state.playerName}</span>
+              <span className="text-base font-normal text-[#C9A96E]">{realm.fullName}</span>
+              {titleSummary.activeTitle && (
+                <span
+                  data-testid="overview-active-title-badge"
+                  className="text-xs font-medium px-2 py-0.5 bg-[#4C9A7A]/18 border border-[#4C9A7A]/45 text-[#7EC8A7] rounded-xs"
+                >
+                  称号 · {titleSummary.activeTitle}
+                </span>
+              )}
             </h1>
             <p className="text-xs text-[#A8A090] mt-1.5 max-w-2xl leading-relaxed">
               {realm.description}
@@ -311,9 +329,136 @@ export const OverviewCharacterView: React.FC<OverviewCharacterViewProps> = ({
           </div>
         </section>
       </div>
+
+      {/* Title Selection & Collection Library */}
+      <section
+        data-testid="title-library-section"
+        className="p-5 bg-[#151921] border border-[#C9A96E]/20 rounded-xs space-y-4"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 className="font-serif-title text-base font-bold text-[#E2C896]">
+              称号图鉴与佩戴系统
+            </h2>
+            <p className="text-xs text-[#A8A090] mt-0.5">
+              已获称号自动入库：佩戴激活完整<strong className="text-[#E2C896]">佩戴属性</strong>；所有已入库称号均直接向人物面板提供<strong className="text-[#7EC8A7]">额外属性（佩戴属性的 1/4）</strong>。
+            </p>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="text-xs font-num text-[#BDB5A5]">
+              已收录 {titleSummary.ownedTitles.length} / {titleEntries.length}
+            </span>
+            {titleSummary.activeTitle && onEquipTitle && (
+              <button
+                type="button"
+                data-testid="title-unequip-btn"
+                onClick={() => onEquipTitle(null)}
+                className="px-2.5 py-1 text-xs border border-[#E8E2D5]/20 text-[#D6CEBE] hover:border-[#C9A96E]/50 rounded-xs cursor-pointer"
+              >
+                卸下当前称号
+              </button>
+            )}
+            <button
+              type="button"
+              data-testid="title-toggle-unowned-btn"
+              onClick={() => setShowUnownedTitles((v) => !v)}
+              className="px-2.5 py-1 text-xs bg-[#1E232D] hover:bg-[#272D39] text-[#E2C896] border border-[#C9A96E]/30 rounded-xs cursor-pointer"
+            >
+              {showUnownedTitles ? '仅看已拥有' : '查看全部图鉴'}
+            </button>
+          </div>
+        </div>
+
+        {/* Combined Active + Passive Summary */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div className="p-3 bg-[#1A1F29] border border-[#E8E2D5]/8 rounded-xs space-y-1">
+            <div className="text-[#E2C896] font-semibold">
+              当前佩戴：{titleSummary.activeTitle ?? '未佩戴称号'}
+            </div>
+            <div className="text-[#BDB5A5] font-num">
+              佩戴属性：{formatTitleBonusText(titleSummary.equipped) || '无'}
+            </div>
+          </div>
+          <div className="p-3 bg-[#1A1F29] border border-[#4C9A7A]/25 rounded-xs space-y-1">
+            <div className="text-[#7EC8A7] font-semibold">
+              图鉴额外属性汇总（已入库 {titleSummary.ownedTitles.length} 枚 · 每枚 1/4 直接生效）
+            </div>
+            <div className="text-[#BDB5A5] font-num">
+              额外属性：{formatTitleBonusText(titleSummary.passive) || '尚未收录称号'}
+            </div>
+          </div>
+        </div>
+
+        {displayedTitles.length === 0 ? (
+          <div className="py-5 text-center text-xs text-[#8E8677] border border-dashed border-[#E8E2D5]/12 rounded-xs">
+            当前尚未获得任何称号。通过历练鲲鹏传承、虚神界试炼、三千道州与诸卷奇遇获得称号后将自动入库，可点击右上角「查看全部图鉴」预览。
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+            {displayedTitles.map(({ def, passiveBonuses, owned, equipped }) => (
+              <div
+                key={def.name}
+                data-testid={`title-card-${def.name}`}
+                className={`p-3.5 rounded-xs border flex flex-col justify-between gap-2.5 ${
+                  equipped
+                    ? 'bg-[#1D2422] border-[#4C9A7A]/60'
+                    : owned
+                      ? 'bg-[#1A1F29] border-[#C9A96E]/30'
+                      : 'bg-[#13161D] border-[#E8E2D5]/6 opacity-65'
+                }`}
+              >
+                <div className="space-y-1">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="text-sm font-bold text-[#F5EFE3]">{def.name}</span>
+                    <span className="text-[11px] text-[#8E8677] shrink-0">{def.source}</span>
+                  </div>
+                  <p className="text-[11px] text-[#9A9386] leading-relaxed">{def.description}</p>
+                  <div className="text-[11px] font-num text-[#E2C896] pt-1">
+                    佩戴属性：{formatTitleBonusText(def.equippedBonuses)}
+                  </div>
+                  <div className="text-[11px] font-num text-[#7EC8A7]">
+                    额外属性 (1/4)：{formatTitleBonusText(passiveBonuses)}
+                  </div>
+                </div>
+                {onEquipTitle && (
+                  <button
+                    type="button"
+                    disabled={!owned}
+                    onClick={() => onEquipTitle(equipped ? null : def.name)}
+                    className={`w-full py-1.5 text-xs font-semibold rounded-xs transition-colors cursor-pointer disabled:bg-[#232833] disabled:text-[#6E685D] disabled:cursor-not-allowed ${
+                      equipped
+                        ? 'bg-[#4C9A7A] text-[#0D1114]'
+                        : owned
+                          ? 'bg-[#232936] hover:bg-[#C9A96E] hover:text-[#111317] text-[#E2C896]'
+                          : ''
+                    }`}
+                  >
+                    {equipped ? '已佩戴（点击卸下）' : owned ? '佩戴此称号' : '未获得'}
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
     </div>
   );
 };
+
+function formatTitleBonusText(b: TitleStatBonus): string {
+  const parts: string[] = [];
+  if (b.atkPct) parts.push(`攻击 +${(b.atkPct * 100).toFixed(2).replace(/\.?0+$/, '')}%`);
+  if (b.defPct) parts.push(`防御 +${(b.defPct * 100).toFixed(2).replace(/\.?0+$/, '')}%`);
+  if (b.maxHpPct) parts.push(`气血 +${(b.maxHpPct * 100).toFixed(2).replace(/\.?0+$/, '')}%`);
+  if (b.maxQiPct) parts.push(`灵力 +${(b.maxQiPct * 100).toFixed(2).replace(/\.?0+$/, '')}%`);
+  if (b.critRate) parts.push(`暴击 +${(b.critRate * 100).toFixed(2).replace(/\.?0+$/, '')}%`);
+  if (b.critDmg) parts.push(`暴伤 +${(b.critDmg * 100).toFixed(2).replace(/\.?0+$/, '')}%`);
+  if (b.dodgeRate) parts.push(`闪避 +${(b.dodgeRate * 100).toFixed(2).replace(/\.?0+$/, '')}%`);
+  if (b.cultivationRatePct) {
+    parts.push(`修炼 +${(b.cultivationRatePct * 100).toFixed(2).replace(/\.?0+$/, '')}%`);
+  }
+  return parts.join(' · ');
+}
 
 const StatRow: React.FC<{ label: string; value: string; accent?: string }> = ({
   label,
