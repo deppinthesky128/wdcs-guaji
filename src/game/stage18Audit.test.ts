@@ -5,17 +5,19 @@ import { VOLUME11_MONSTERS } from './data/aboveHeavensWorldData';
 import { IMMORTAL_KING_TRUE_PROFILES } from './data/warCampaignData';
 import {
   getRealmBenchmark,
+  REALM_BALANCE_BENCHMARKS,
   SPECIAL_BOSS_CALIBRATION_TABLE,
 } from './data/globalBalanceData';
 import { ITEMS } from './data/items';
 import { MAPS, MONSTERS } from './data/maps';
 import { TALENTS } from './data/talentsData';
-import { CRAFTING_RECIPES } from './data/skills';
+import { CRAFTING_RECIPES, GATHERING_ACTIONS } from './data/skills';
 import { QUESTS } from './data/techniques';
 import { getTitleDefinition } from './data/titlesData';
 import { checkAboveHeavensEntryEligibility } from './systems/aboveHeavensSystem';
 import { toggleModPack } from './systems/characterAppearanceSystem';
 import { startCombatActivity, tickCombat } from './systems/combatSystem';
+import { getElementCombatMultiplier } from './systems/elementSystem';
 import {
   auditAll30RealmPlayerPanels,
   buildBenchmarkPlayerStateForRealm,
@@ -26,6 +28,7 @@ import { createInitialGameState, parseSaveJson } from './systems/saveSystem';
 import { computeDerivedStats } from './systems/statsSystem';
 import { computeTitleStatBonuses, equipTitle, syncUnlockedTitles } from './systems/titlesSystem';
 import { computeExpectedActiveSkillMult } from './systems/v11CombatBalance';
+import type { EquipmentSlot, ItemRarity } from './types';
 
 const FIXED_RNG = () => 0.5;
 
@@ -466,3 +469,283 @@ test('Stage 18.1 Test 7: R28/R29 Proposal A Craftable Transition Closure Unlocks
   assertCanKill(structuredClone(r29Beyond), 'beyond_dao_10');
   assertCanKill(structuredClone(r29Beyond), 'special_boss_copper_coffin_lord');
 });
+
+test('Stage 18.2 Test 8: R17 Proposal B Full 3-Config × 3-Style Feasibility & Online/Offline Parity Validation', () => {
+  const r17 = REALM_BALANCE_BENCHMARKS[17];
+  assert.equal(r17.unit1X, 3.6e7);
+  assert.equal(r17.normal.hp, 7.2e7);
+  assert.equal(r17.normal.def, 1.6e5);
+  assert.equal(r17.elite.hp, 1.8e8);
+  assert.equal(r17.elite.def, 2.68e5);
+  assert.equal(r17.boss.hp, 1.8e9);
+  assert.equal(r17.boss.atk, 3.2e5);
+  assert.equal(r17.boss.def, 4.4e5);
+
+  const upgradeRarity = (r: ItemRarity, steps: number): ItemRarity => {
+    const ladder: ItemRarity[] = ['common', 'uncommon', 'fine', 'rare', 'epic', 'legendary', 'artifact', 'immortal', 'primordial'];
+    return ladder[Math.min(ladder.length - 1, Math.max(0, ladder.indexOf(r)) + steps)];
+  };
+
+  // Config A: Normal graduated R17 (strictly <= R17)
+  const cfgA = buildBenchmarkPlayerStateForRealm(17, { modEnabled: true, mode: 'reachable' });
+  // Config B: High-investment R17 (+1 rarity step, affixes, 2 pills)
+  const cfgB = structuredClone(cfgA);
+  for (const [sl, eq] of Object.entries(cfgB.equipment)) {
+    if (!eq) continue;
+    eq.rarity = upgradeRarity(ITEMS[eq.itemId].rarity, 1);
+    const sc = 1 + (ITEMS[eq.itemId].reqRealmIndex ?? 0) * 0.45;
+    eq.affixes = [
+      { id: `${sl}_atk`, stat: 'atk', value: Math.round(4 * sc * 1.1), label: 'atk' },
+      { id: `${sl}_pen`, stat: 'armorPen', value: Number((0.025 * (1 + (ITEMS[eq.itemId].reqRealmIndex ?? 0) * 0.12) * 1.1).toFixed(3)), label: 'pen' },
+    ];
+  }
+  cfgB.combatBuild.activeBuffs = [
+    { id: 'buff_sword_focus', name: '凝锋剑心', remainingSec: 300, atkPct: 0.18, critRate: 0.08 },
+    { id: 'buff_iron_skin', name: '玄铁护体', remainingSec: 300, defPct: 0.22 },
+  ];
+  // Config C: Legal R17 max-cap (+2 rarity, 200 attrs, max affixes, 3 pills; still 0 titles)
+  const cfgC = structuredClone(cfgA);
+  cfgC.baseAttributes = { strength: 200, constitution: 200, agility: 200, boneRoot: 200, comprehension: 200 };
+  for (const [sl, eq] of Object.entries(cfgC.equipment)) {
+    if (!eq) continue;
+    eq.rarity = upgradeRarity(ITEMS[eq.itemId].rarity, 2);
+    const sc = 1 + (ITEMS[eq.itemId].reqRealmIndex ?? 0) * 0.45;
+    eq.affixes = [
+      { id: `${sl}_atk`, stat: 'atk', value: Math.round(4 * sc * 1.4), label: 'atk' },
+      { id: `${sl}_pen`, stat: 'armorPen', value: Number((0.025 * (1 + (ITEMS[eq.itemId].reqRealmIndex ?? 0) * 0.12) * 1.4).toFixed(3)), label: 'pen' },
+    ];
+  }
+  cfgC.combatBuild.activeBuffs = [
+    { id: 'buff_sword_focus', name: '凝锋剑心', remainingSec: 300, atkPct: 0.18, critRate: 0.08 },
+    { id: 'buff_iron_skin', name: '玄铁护体', remainingSec: 300, defPct: 0.22 },
+    { id: 'buff_v5_borderland_elixir', name: '镇关护道丹效', remainingSec: 300, atkPct: 0.12, defPct: 0.14, critRate: 0.04 },
+  ];
+
+  assert.equal(cfgA.combatBuild.unlockedTitles.length, 0);
+  assert.equal(cfgC.combatBuild.unlockedTitles.length, 0);
+
+  for (const [cfgLabel, baseCfg] of [['CfgA', cfgA], ['CfgB', cfgB], ['CfgC', cfgC]] as const) {
+    for (const style of ['blade', 'sword', 'five_elements'] as const) {
+      for (const mobId of ['baiduan_silver_roc', 'baiduan_ancient_beast', 'baiduan_stone_ape']) {
+        const sOn = structuredClone(baseCfg);
+        sOn.combatBuild.activeStyleId = style;
+        sOn.settings.autoCastSkills = true;
+        sOn.settings.autoEatThreshold = 0;
+        sOn.spiritRoot.awakened = true;
+        sOn.spiritRoot.roots = [{ element: style === 'blade' ? 'earth' : 'wood', quality: 'heavenly', purity: 100 }];
+        sOn.unlockedMaps.push('baiduan_mountain');
+        sOn.defeatedBosses = Object.keys(MONSTERS);
+        const st = computeDerivedStats(sOn);
+        const mob = getDisplayMonster(sOn, mobId)!;
+        assert.ok(st.atk > mob.def * 0.65 * Math.max(0.15, 1 - st.armorPen), `${cfgLabel}/${style} must penetrate ${mobId} DEF`);
+
+        startCombatActivity(sOn, 'baiduan_mountain', mobId, false);
+        sOn.currentHp = st.maxHp;
+        sOn.currentQi = st.maxQi;
+        let killed = false;
+        for (let i = 0; i < 600; i++) {
+          sOn.currentQi = st.maxQi;
+          const ev = tickCombat(sOn, 0.05, FIXED_RNG);
+          if (ev.killed) {
+            killed = true;
+            break;
+          }
+          assert.equal(sOn.activity.type, 'combat', `${cfgLabel}/${style} died unexpectedly vs ${mobId}`);
+        }
+        assert.equal(killed, true, `${cfgLabel}/${style} must kill ${mobId} online`);
+
+        const sOff = structuredClone(baseCfg);
+        sOff.combatBuild.activeStyleId = style;
+        sOff.settings.autoCastSkills = true;
+        sOff.settings.autoEatThreshold = 0;
+        sOff.spiritRoot.awakened = true;
+        sOff.spiritRoot.roots = [{ element: style === 'blade' ? 'earth' : 'wood', quality: 'heavenly', purity: 100 }];
+        sOff.unlockedMaps.push('baiduan_mountain');
+        sOff.defeatedBosses = Object.keys(MONSTERS);
+        sOff.currentHp = st.maxHp;
+        sOff.currentQi = st.maxQi;
+        sOff.activity = { type: 'combat', mapId: 'baiduan_mountain', monsterId: mobId, targetTier: mob.tier, autoContinue: false };
+        const rep = calculateAndApplyOfflineProgress(sOff, 25, FIXED_RNG);
+        assert.ok(rep && rep.kills >= 1 && !rep.retreatedSafely, `${cfgLabel}/${style} must kill ${mobId} offline safely`);
+      }
+    }
+  }
+});
+
+test('Stage 18.2 Test 9: All 7 Craftable Items & 6 Core Materials Have Genuine Pre-Boss Non-Circular Accessibility', () => {
+  const matRequirements: Record<string, { recipeId: string; skillLv: number; reqMats: string[] }> = {
+    eq_quasidi_abyss_halberd: { recipeId: 'forge_quasidi_abyss_halberd', skillLv: 42, reqMats: ['mat_quasidi_origin_stone', 'mat_xianwang_crown_jade', 'mat_dark_origin'] },
+    eq_xiandi_warden_pauldrons: { recipeId: 'forge_xiandi_warden_pauldrons', skillLv: 48, reqMats: ['mat_xiandi_eternal_seed', 'mat_quasidi_origin_stone'] },
+    eq_xiandi_dawn_halberd: { recipeId: 'forge_xiandi_dawn_halberd', skillLv: 50, reqMats: ['mat_xiandi_eternal_seed', 'mat_quasidi_origin_stone'] },
+    eq_jidao_ash_spear: { recipeId: 'forge_jidao_ash_spear', skillLv: 55, reqMats: ['mat_jidao_ash', 'mat_xiandi_eternal_seed'] },
+    eq_beyond_origin_warcloak: { recipeId: 'forge_beyond_origin_warcloak', skillLv: 60, reqMats: ['mat_beyond_jidao_spark', 'mat_jidao_ash'] },
+    eq_beyond_origin_greaves: { recipeId: 'forge_beyond_origin_greaves', skillLv: 62, reqMats: ['mat_beyond_jidao_spark', 'mat_jidao_ash'] },
+    eq_beyond_origin_talisman: { recipeId: 'forge_beyond_origin_talisman', skillLv: 65, reqMats: ['mat_beyond_jidao_spark', 'mat_jidao_ash'] },
+  };
+
+  for (const [itemId, spec] of Object.entries(matRequirements)) {
+    assert.ok(ITEMS[itemId], `Item ${itemId} must exist`);
+    const recipe = CRAFTING_RECIPES.find((r) => r.id === spec.recipeId && r.outputItemId === itemId);
+    assert.ok(recipe, `Recipe ${spec.recipeId} must produce ${itemId}`);
+    assert.equal(recipe.skillId, 'artifactForging');
+    assert.equal(recipe.reqLevel, spec.skillLv);
+    for (const matId of spec.reqMats) {
+      assert.ok(recipe.ingredients.some((i) => i.itemId === matId), `${spec.recipeId} must require ${matId}`);
+    }
+  }
+
+  // Verify upstream sources for all 6 core materials (zero dependency on target Bosses)
+  const expectedMatSources: Record<string, { hasGather: boolean; upstreamDrops: string[] }> = {
+    mat_xianwang_crown_jade: { hasGather: true, upstreamDrops: ['end_xianzun_1'] },
+    mat_quasidi_origin_stone: { hasGather: true, upstreamDrops: ['end_xianwang_1'] },
+    mat_dark_origin: { hasGather: false, upstreamDrops: ['purple_mountain_ancient_king', 'sea_dark_creature'] },
+    mat_xiandi_eternal_seed: { hasGather: true, upstreamDrops: ['end_quasidi_1'] },
+    mat_jidao_ash: { hasGather: false, upstreamDrops: ['end_xiandi_1', 'special_boss_corpse_emperor'] },
+    mat_beyond_jidao_spark: { hasGather: false, upstreamDrops: ['end_jidao_1', 'beyond_dao_1'] },
+  };
+
+  for (const [matId, src] of Object.entries(expectedMatSources)) {
+    assert.ok(ITEMS[matId], `Material ${matId} must exist`);
+    const hasGather = GATHERING_ACTIONS.some((g) => g.outputItemId === matId || g.rareDrop?.itemId === matId);
+    assert.equal(hasGather, src.hasGather, `Gather availability mismatch for ${matId}`);
+    for (const mobId of src.upstreamDrops) {
+      assert.ok(MONSTERS[mobId].drops.some((d) => d.itemId === matId), `${mobId} must drop ${matId}`);
+    }
+  }
+
+  // Record Proposal A structural dominance of beyond_origin 3-piece over rare Copper Coffin drop
+  const beyondSetAtk =
+    (ITEMS['eq_beyond_origin_warcloak'].baseStats?.atk ?? 0) +
+    (ITEMS['eq_beyond_origin_greaves'].baseStats?.atk ?? 0) +
+    (ITEMS['eq_beyond_origin_talisman'].baseStats?.atk ?? 0);
+  const copperCoffinAtk = ITEMS['eq_mod_three_era_copper_coffin'].baseStats?.atk ?? 0;
+  assert.equal(beyondSetAtk, 8e33);
+  assert.equal(copperCoffinAtk, 9.5e29);
+  assert.ok(beyondSetAtk / copperCoffinAtk > 8000, 'Transition 3-piece base ATK dwarfs 2% Copper Coffin drop by >8000x');
+});
+
+test('Stage 18.2 Test 10: Step-by-Step R28->R29->Jidao->Beyond Progression & Honest Offline/Parity Recording', () => {
+  const equip = (s: ReturnType<typeof buildBenchmarkPlayerStateForRealm>, sl: EquipmentSlot, id: string, r?: ItemRarity) => {
+    s.equipment[sl] = { uid: `st182_${sl}_${id}`, itemId: id, quantity: 1, rarity: r ?? ITEMS[id].rarity, enhanceLevel: 0, locked: false };
+  };
+  const testOnlineKill = (base: ReturnType<typeof buildBenchmarkPlayerStateForRealm>, mobId: string): boolean => {
+    const s = structuredClone(base);
+    const mob = getDisplayMonster(s, mobId)!;
+    if (!s.unlockedMaps.includes(mob.mapId)) s.unlockedMaps.push(mob.mapId);
+    s.defeatedBosses = Object.keys(MONSTERS);
+    s.combatBuild.activeStyleId = 'blade';
+    s.settings.autoCastSkills = true;
+    s.spiritRoot.awakened = true;
+    s.spiritRoot.roots = [{ element: 'earth', quality: 'heavenly', purity: 100 }];
+    const st = computeDerivedStats(s);
+    startCombatActivity(s, mob.mapId, mobId, false);
+    s.currentHp = st.maxHp;
+    s.currentQi = st.maxQi;
+    for (let i = 0; i < 600; i++) {
+      s.currentQi = st.maxQi;
+      if (tickCombat(s, 0.05, FIXED_RNG).killed) return true;
+      if (s.activity.type !== 'combat') return false;
+    }
+    return false;
+  };
+  const testOffline = (base: ReturnType<typeof buildBenchmarkPlayerStateForRealm>, mobId: string, sec = 20) => {
+    const s = structuredClone(base);
+    const mob = getDisplayMonster(s, mobId)!;
+    if (!s.unlockedMaps.includes(mob.mapId)) s.unlockedMaps.push(mob.mapId);
+    s.defeatedBosses = Object.keys(MONSTERS);
+    s.combatBuild.activeStyleId = 'blade';
+    s.settings.autoCastSkills = true;
+    s.spiritRoot.awakened = true;
+    s.spiritRoot.roots = [{ element: 'earth', quality: 'heavenly', purity: 100 }];
+    const st = computeDerivedStats(s);
+    s.currentHp = st.maxHp;
+    s.currentQi = st.maxQi;
+    s.activity = { type: 'combat', mapId: mob.mapId, monsterId: mobId, targetTier: mob.tier, autoContinue: false };
+    return calculateAndApplyOfflineProgress(s, sec, FIXED_RNG);
+  };
+
+  // R28 strictly pre-SpecialBoss (0 pills, no rings from SpecialBoss, crafted abyss halberd)
+  const r28Open = buildBenchmarkPlayerStateForRealm(28, { modEnabled: true, mode: 'reachable' });
+  delete r28Open.equipment.ring3;
+  delete r28Open.equipment.ring4;
+  equip(r28Open, 'weapon', 'eq_quasidi_abyss_halberd');
+  assert.equal(testOnlineKill(r28Open, 'end_quasidi_1'), true);
+  assert.equal(testOnlineKill(r28Open, 'end_quasidi_10'), true);
+  // Real Stage 18.2 finding recorded honestly: R28 statistical offline survival fails (deathSec < TTK => retreatsSafely)
+  const r28Off = testOffline(r28Open, 'end_quasidi_1', 20);
+  assert.equal(r28Off?.retreatedSafely, true, 'Honest audit check: R28_开荒 retreats in offline survival calculation due to HP vs monster DPS');
+
+  // R29 strictly pre-CorpseEmperor / pre-Xiandi
+  const r29Open = buildBenchmarkPlayerStateForRealm(29, { modEnabled: true, mode: 'reachable' });
+  equip(r29Open, 'weapon', 'eq_xiandi_dawn_halberd');
+  equip(r29Open, 'shoulder', 'eq_xiandi_warden_pauldrons');
+  equip(r29Open, 'top', 'eq_xianwang_crown_armor');
+  equip(r29Open, 'cloak', 'eq_quasidi_domain_cloak');
+  equip(r29Open, 'shoes', 'eq_gale_feather_boots');
+  equip(r29Open, 'necklace', 'eq_v4_xiangu_dao_necklace');
+  assert.equal(testOnlineKill(r29Open, 'special_boss_corpse_emperor'), true);
+  assert.equal(testOnlineKill(r29Open, 'end_xiandi_10'), true);
+  assert.equal(testOffline(r29Open, 'special_boss_corpse_emperor')?.kills, 1);
+  assert.equal(testOffline(r29Open, 'end_xiandi_10')?.kills, 1);
+
+  // 祭道_开荒 -> 祭道之上_开荒 (no copper coffin, 0 pills)
+  const beyondOpen = structuredClone(r29Open);
+  equip(beyondOpen, 'top', 'eq_xiandi_eternal_robe');
+  equip(beyondOpen, 'weapon', 'eq_jidao_ash_spear');
+  equip(beyondOpen, 'shoulder', 'eq_jidao_origin_armor');
+  equip(beyondOpen, 'cloak', 'eq_beyond_origin_warcloak');
+  equip(beyondOpen, 'shoes', 'eq_beyond_origin_greaves');
+  equip(beyondOpen, 'necklace', 'eq_beyond_origin_talisman');
+
+  // Normal hit still clamped on beyond_dao_10 (DEF 8.20e38 > ATK 1.44e37), active skill clears both beyond_dao_1 & Coffin Lord
+  const stBeyond = computeDerivedStats(beyondOpen);
+  assert.ok(stBeyond.atk < MONSTERS['beyond_dao_10'].def * 0.65 * Math.max(0.15, 1 - stBeyond.armorPen));
+  assert.equal(testOnlineKill(beyondOpen, 'beyond_dao_1'), true);
+  assert.equal(testOnlineKill(beyondOpen, 'special_boss_copper_coffin_lord'), true);
+  assert.equal(testOffline(beyondOpen, 'beyond_dao_1')?.kills, 1);
+  assert.equal(testOffline(beyondOpen, 'special_boss_copper_coffin_lord')?.kills, 1);
+});
+
+test('Stage 18.2 Test 11: Endgame Growth Headroom Simulation, V11-R2 Integrity & Future Bottleneck Audit', () => {
+  // Protections verified untouched
+  assert.equal(MONSTERS['v11_boss_source_reflection'].hp, 1e15);
+  assert.equal(MONSTERS['v11_boss_beginningless_shadow'].hp, 5e15);
+  assert.equal(MONSTERS['beyond_dao_10'].def / MONSTERS['special_boss_copper_coffin_lord'].def > 200, true);
+  assert.ok(MONSTERS['beyond_dao_5'].xpReward >= 1e22, 'Record O(N) grantPlayerXp risk when xpReward >= 1e22');
+
+  const beyondGrad = buildBenchmarkPlayerStateForRealm(29, { modEnabled: true, mode: 'reachable' });
+  const equip = (sl: EquipmentSlot, id: string) => {
+    beyondGrad.equipment[sl] = { uid: `hg_${sl}_${id}`, itemId: id, quantity: 1, rarity: ITEMS[id].rarity, enhanceLevel: 0, locked: false };
+  };
+  equip('weapon', 'eq_mod_three_era_copper_coffin');
+  equip('shoulder', 'eq_jidao_origin_armor');
+  equip('top', 'eq_xiandi_eternal_robe');
+  equip('cloak', 'eq_beyond_origin_warcloak');
+  equip('shoes', 'eq_beyond_origin_greaves');
+  equip('necklace', 'eq_beyond_origin_talisman');
+  beyondGrad.combatBuild.activeStyleId = 'blade';
+
+  const st = computeDerivedStats(beyondGrad);
+  const expSk = computeExpectedActiveSkillMult(beyondGrad, st);
+  const pInt = Math.max(0.35, 1 / Math.max(0.3, st.attackSpeed));
+  const simTtk = (bossId: string, atkMult: number, penAdd: number, finalMult: number, uncapPen = false) => {
+    const mob = getDisplayMonster(beyondGrad, bossId)!;
+    const pen = Math.min(uncapPen ? 0.9 : 0.65, st.armorPen + penAdd);
+    const effDef = mob.def * 0.65 * Math.max(0.15, 1 - pen);
+    const elMult = getElementCombatMultiplier('earth', mob.element).multiplier;
+    const critRed = Math.max(0, Math.min(0.95, mob.critDmgReduction ?? 0));
+    const mult = elMult * (1 + st.critRate * Math.max(0, st.critDmg - 1) * (1 - critRed)) * (1 + st.comboRate * 0.35) * Math.max(0.55, Math.min(0.98, st.hitRate - mob.dodgeRate * 0.6)) * (1 + st.executeDmg * 0.35);
+    const dps = (Math.max(1, st.atk * atkMult * expSk - effDef) + st.swordQiDmg) * mult * finalMult / pInt;
+    return mob.hp / Math.max(1, dps);
+  };
+
+  // Documented headroom finding: theoretical TTK shrinks monotonically, but base is ALREADY <= 1.60s (sub-tick 0.35s 1-shot for Coffin Lord)
+  const coffinBase = simTtk('special_boss_copper_coffin_lord', 1, 0, 1);
+  const coffinBoost = simTtk('special_boss_copper_coffin_lord', 1.5, 0.1, 1.2, false);
+  const bd10Base = simTtk('beyond_dao_10', 1, 0, 1);
+  const bd10BoostUncap = simTtk('beyond_dao_10', 1.5, 0.1, 1.2, true);
+  assert.ok(coffinBase < 0.1, 'Coffin Lord theoretical TTK already <0.1s (1-hit in 0.35s tick loop)');
+  assert.ok(coffinBoost < coffinBase);
+  assert.ok(bd10BoostUncap < bd10Base);
+});
+
