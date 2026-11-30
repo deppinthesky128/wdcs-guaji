@@ -461,13 +461,39 @@ test('Stage 18.1 Test 7: R28/R29 Proposal A Craftable Transition Closure Unlocks
     assert.equal(killed, true, `Strict pre-drop config must defeat ${bossId} within 30s`);
   };
 
-  // Step 1: R28 strictly pre-SpecialBoss using crafted eq_quasidi_abyss_halberd clears end_quasidi_10
+  // Step 1: R28 strictly pre-SpecialBoss using crafted eq_quasidi_abyss_halberd
+  // Stage 18.3-A P1 Finding: after removing 0HP starter-potion zombie resurrection, R28 (maxHp 4.06e22) is
+  // one-shot at t=0.60s by end_quasidi_1/10 (mATK >= 1.95e23) both online and offline until Stage 18.3-B R28 survival tuning.
   const r28 = buildBenchmarkPlayerStateForRealm(28, { modEnabled: true });
   delete r28.equipment.ring3;
   delete r28.equipment.ring4;
   equipCrafted(r28, 'weapon', 'eq_quasidi_abyss_halberd');
-  assertCanKill(structuredClone(r28), 'end_quasidi_1');
-  assertCanKill(structuredClone(r28), 'end_quasidi_10');
+  const r28Stats = computeDerivedStats(r28);
+  const r28SkillMult = computeExpectedActiveSkillMult(r28, r28Stats);
+  const q10 = getDisplayMonster(r28, 'end_quasidi_10')!;
+  assert.ok(
+    r28Stats.atk * r28SkillMult > q10.def * 0.65 * Math.max(0.15, 1 - r28Stats.armorPen),
+    'R28 crafted halberd satisfies active-skill DEF penetration check'
+  );
+  for (const bossId of ['end_quasidi_1', 'end_quasidi_10'] as const) {
+    const sOn = structuredClone(r28);
+    const mob = getDisplayMonster(sOn, bossId)!;
+    if (!sOn.unlockedMaps.includes(mob.mapId)) sOn.unlockedMaps.push(mob.mapId);
+    sOn.defeatedBosses = Object.keys(MONSTERS);
+    startCombatActivity(sOn, mob.mapId, bossId, false);
+    sOn.currentHp = r28Stats.maxHp;
+    sOn.currentQi = r28Stats.maxQi;
+    for (let i = 0; i < 60; i++) {
+      sOn.currentQi = r28Stats.maxQi;
+      tickCombat(sOn, 0.05, FIXED_RNG);
+      if (sOn.activity.type !== 'combat') break;
+    }
+    assert.equal(
+      sOn.activity.type,
+      'idle',
+      `R28 without 0HP zombie-heal honestly retreats at 0.60s vs ${bossId} (needs 18.3-B survival tuning)`
+    );
+  }
 
   // Step 2: R29 strictly pre-CorpseEmperor / pre-Xiandi / pre-Jidao using crafted Dawn Halberd + Warden Pauldrons
   const r29Xiandi = buildBenchmarkPlayerStateForRealm(29, { modEnabled: true });
@@ -696,15 +722,16 @@ test('Stage 18.2 Test 10: Step-by-Step R28->R29->Jidao->Beyond Progression & Hon
   };
 
   // R28 strictly pre-SpecialBoss (0 pills, no rings from SpecialBoss, crafted abyss halberd)
+  // Stage 18.3-A P1: with 0HP zombie-heal fixed and discrete offline timing applied, BOTH online & offline defeat R28 at t=0.60s (needs 18.3-B R28 HP/DEF tuning)
   const r28Open = buildBenchmarkPlayerStateForRealm(28, { modEnabled: true, mode: 'reachable' });
   delete r28Open.equipment.ring3;
   delete r28Open.equipment.ring4;
   equip(r28Open, 'weapon', 'eq_quasidi_abyss_halberd');
-  assert.equal(testOnlineKill(r28Open, 'end_quasidi_1'), true);
-  assert.equal(testOnlineKill(r28Open, 'end_quasidi_10'), true);
-  // Real Stage 18.2 finding recorded honestly: R28 statistical offline survival fails (deathSec < TTK => retreatsSafely)
+  assert.equal(testOnlineKill(r28Open, 'end_quasidi_1'), false);
+  assert.equal(testOnlineKill(r28Open, 'end_quasidi_10'), false);
   const r28Off = testOffline(r28Open, 'end_quasidi_1', 20);
-  assert.equal(r28Off?.retreatedSafely, true, 'Honest audit check: R28_开荒 retreats in offline survival calculation due to HP vs monster DPS');
+  assert.equal(r28Off?.retreatedSafely, true, 'Online & offline parity: both retreat cleanly without 0HP zombie-heal');
+  assert.equal(r28Off?.kills, 0, 'Online & offline parity: R28 retreats with 0 kills at t=0.60s');
 
   // R29 strictly pre-CorpseEmperor / pre-Xiandi
   const r29Open = buildBenchmarkPlayerStateForRealm(29, { modEnabled: true, mode: 'reachable' });

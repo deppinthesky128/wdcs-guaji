@@ -7,7 +7,7 @@ import { addItemToInventory, createUid, getItemCount } from './inventorySystem';
 import { getDisplayMap, isModEnabled, isTechniqueActive } from './modSystem';
 import { syncAllWorldLore } from './characterAppearanceSystem';
 import { grantPlotFlag } from './plotProgressSystem';
-import { xpForPlayerLevel } from './skillSystem';
+import { computeBatchPlayerLevelUp, xpForPlayerLevel } from './skillSystem';
 import { computeDerivedStats, getUnlockedTechniqueSlots, grantUnspentAttrPoints } from './statsSystem';
 
 export function appendLog(
@@ -29,16 +29,16 @@ export function appendLog(
 }
 
 export function grantPlayerXp(state: GameState, amount: number): number {
-  if (amount <= 0) return 0;
-  state.xp += Math.floor(amount);
-  let levelsGained = 0;
-  while (state.xp >= xpForPlayerLevel(state.level)) {
-    state.xp -= xpForPlayerLevel(state.level);
-    state.level += 1;
-    grantUnspentAttrPoints(state, 3);
-    levelsGained += 1;
-  }
+  if (typeof amount !== 'number' || !Number.isFinite(amount) || amount <= 0) return 0;
+  const { nextLevel, nextXp, levelsGained } = computeBatchPlayerLevelUp(
+    state.level,
+    state.xp,
+    amount
+  );
+  state.level = nextLevel;
+  state.xp = nextXp;
   if (levelsGained > 0) {
+    grantUnspentAttrPoints(state, levelsGained * 3);
     const stats = computeDerivedStats(state);
     state.currentHp = stats.maxHp;
     state.currentQi = stats.maxQi;

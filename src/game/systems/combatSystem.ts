@@ -416,7 +416,9 @@ export function tickCombat(
           return result;
         }
       }
-      tryAutoHeal(state, stats.maxHp, stats.maxQi);
+      if (state.currentHp > 0) {
+        tryAutoHeal(state, stats.maxHp, stats.maxQi);
+      }
       if (state.currentHp <= 0) {
         const retreatTarget = resolveCombatDefeatRetreatTarget(state, state.activity.mapId);
         state.currentHp = Math.max(1, Math.round(stats.maxHp * 0.35));
@@ -789,8 +791,10 @@ export function tickCombat(
         }
       }
 
-      // Try Auto-Heal
-      tryAutoHeal(state, stats.maxHp, stats.maxQi);
+      // Try Auto-Heal (only while player is still alive; lethal 0 HP cannot resurrect)
+      if (state.currentHp > 0) {
+        tryAutoHeal(state, stats.maxHp, stats.maxQi);
+      }
 
       // Defeat -> Safe Retreat (V11 -> White-Jade Safe Hub, V1-V10 -> Novice Village)
       if (state.currentHp <= 0) {

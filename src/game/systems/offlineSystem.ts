@@ -3,8 +3,10 @@ import { ITEMS } from '../data/items';
 import { MAPS, MONSTERS } from '../data/maps';
 import { CRAFTING_RECIPES, GATHERING_ACTIONS, SKILLS } from '../data/skills';
 import { TALENTS } from '../data/talentsData';
+import { TECHNIQUES } from '../data/techniques';
 import { GameState, OfflineReport, SkillId } from '../types';
 import { recordCharacterSideQuestKill, syncAllWorldLore } from './characterAppearanceSystem';
+import { ensureCombatBuildState, getActiveSkillsForStrategy } from './combatBuildSystem';
 import {
   checkBossAvailability,
   getEffectiveRespawnSec,
@@ -40,7 +42,7 @@ import {
 } from './skillSystem';
 import { computeDerivedStats } from './statsSystem';
 import { advanceTalentsComprehensionOnKill, grantTalentFromDrop } from './talentsSystem';
-import { syncTenFiendsProgress } from './tenFiendsSystem';
+import { getKunpengActiveBonuses, syncTenFiendsProgress } from './tenFiendsSystem';
 import { refreshVirtualGodFatigue } from './virtualGodRealmSystem';
 import { recordV11CombatVictory } from './aboveHeavensSystem';
 import {
@@ -362,10 +364,8 @@ export function calculateAndApplyOfflineProgress(
 
         const v11WeirdMult = computeV11WeirdDamageMultiplier(stats.v11WeirdDmgBonus ?? 0, monster);
         const v11CorruptMult = monster.isV11WeirdEntity ? (stats.v11CorruptionPenaltyMult ?? 1) : 1;
-        const expectedSkillMult =
-          monster.isV11WeirdEntity || state.settings.autoCastSkills
-            ? computeExpectedActiveSkillMult(state, stats)
-            : 1.0;
+        const canAutoCast = monster.isV11WeirdEntity || state.settings.autoCastSkills;
+        const expectedSkillMult = canAutoCast ? computeExpectedActiveSkillMult(state, stats) : 1.0;
         const v11DmgTakenMult = getV11CorruptionDamageTakenMult(
           state,
           monster,
@@ -377,25 +377,12 @@ export function calculateAndApplyOfflineProgress(
         const effectiveCritBonus = Math.max(0, stats.critDmg - 1) * (1 - critReduction);
         const weaponDef = state.equipment.weapon ? ITEMS[state.equipment.weapon.itemId] : undefined;
         const attackElement = weaponDef?.baseStats?.element;
-        const elCalc = getElementCombatMultiplier(attackElement, monster.element);
-        const elementFlat = attackElement ? (stats.elementDmg[attackElement] ?? 0) : 0;
+        const defaultElCalc = getElementCombatMultiplier(attackElement, monster.element);
         const elementPenFactor =
           stats.activeStyleId === 'five_elements' ? Math.max(0.1, 1 - stats.elementPen) : 1;
-        const elementalPart = Math.max(
-          0,
-          elementFlat *
-            (stats.activeStyleId === 'five_elements' ? 1.15 : 0.65) *
-            expectedSkillMult -
-            monster.def * 0.15 * elementPenFactor
-        );
         const hasSwordQi =
           stats.swordQiDmg > 0 &&
           (stats.activeStyleId === 'sword' || weaponDef?.weaponType === 'sword');
-        const swordQiPart = hasSwordQi
-          ? stats.swordQiDmg * (expectedSkillMult > 1.05 ? 1.2 : 1.0)
-          : 0;
-        const resonanceMult =
-          stats.activeStyleId === 'five_elements' && elCalc.relation === 'overcome' ? 1.18 : 1.0;
         const comboBonusCoeff =
           stats.activeStyleId === 'sword' || stats.kunpengStage >= 4 ? 0.48 : 0.35;
         const styleOffenseMult =
@@ -407,22 +394,47 @@ export function calculateAndApplyOfflineProgress(
             ? Math.min(0.9, stats.critRate + stats.spellCrit * 0.6)
             : stats.critRate;
         const playerInterval = Math.max(0.35, 1 / Math.max(0.3, stats.attackSpeed));
-        const effectiveAttackRate = 1 / playerInterval;
         const effectiveHit = Math.max(0.55, Math.min(0.98, stats.hitRate - monster.dodgeRate * 0.6));
-        const physicalPart = Math.max(
-          1,
-          stats.atk * v11CorruptMult * expectedSkillMult - effectiveMonsterDef * 0.65
-        );
-        const baseMitigatedPerHit =
-          ((physicalPart + elementalPart) * v11WeirdMult + swordQiPart * v11WeirdMult) *
-          resonanceMult;
-        const playerDps =
-          baseMitigatedPerHit *
-          elCalc.multiplier *
-          effectiveAttackRate *
-          (1 + effectiveCritRate * effectiveCritBonus) *
-          effectiveHit *
-          styleOffenseMult;
+
+        const computeSwingExpectedDamage = (
+          atkSkillMult: number,
+          skillElement?: typeof attackElement
+        ): number => {
+          const effElement = skillElement ?? attackElement;
+          const elCalc =
+            effElement === attackElement
+              ? defaultElCalc
+              : getElementCombatMultiplier(effElement, monster.element);
+          const elementFlat = effElement ? (stats.elementDmg[effElement] ?? 0) : 0;
+          const physicalPart = Math.max(
+            1,
+            stats.atk * v11CorruptMult * atkSkillMult - effectiveMonsterDef * 0.65
+          );
+          const elementalPart = Math.max(
+            0,
+            elementFlat *
+              (stats.activeStyleId === 'five_elements' ? 1.15 : 0.65) *
+              atkSkillMult -
+              monster.def * 0.15 * elementPenFactor
+          );
+          const swordQiPart = hasSwordQi
+            ? stats.swordQiDmg * (atkSkillMult > 1.05 ? 1.2 : 1.0)
+            : 0;
+          const resonanceMult =
+            stats.activeStyleId === 'five_elements' && elCalc.relation === 'overcome' ? 1.18 : 1.0;
+          const baseMitigatedPerHit =
+            ((physicalPart + elementalPart) * v11WeirdMult + swordQiPart * v11WeirdMult) *
+            resonanceMult;
+          return (
+            baseMitigatedPerHit *
+            elCalc.multiplier *
+            (1 + effectiveCritRate * effectiveCritBonus) *
+            effectiveHit *
+            styleOffenseMult
+          );
+        };
+
+        const playerDpsSteady = computeSwingExpectedDamage(expectedSkillMult) / playerInterval;
         const effPlayerDef = Math.max(
           0,
           stats.def * (1 - Math.max(0, Math.min(0.95, monster.ignoreDefRate ?? 0)))
@@ -443,73 +455,327 @@ export function calculateAndApplyOfflineProgress(
         );
         const monsterInterval = Math.max(0.5, 1 / Math.max(0.3, monster.attackSpeed));
         const effectiveMonsterRate = 1 / monsterInterval;
-        const monsterDps =
+        const singleMonsterExpectedHit =
           Math.max(1, monster.atk - effPlayerDef * monsterDefCoeff) *
           (1 - totalMitigation) *
           v11DmgTakenMult *
-          effectiveMonsterRate *
           (1 - dodgeChance);
-
-        const counterDps =
+        const monsterDpsSteady = singleMonsterExpectedHit * effectiveMonsterRate;
+        const counterPerMonsterSwing =
           stats.counterDmg > 0
-            ? (stats.def * 0.9 + stats.atk * 0.35) *
-              stats.counterDmg *
-              effectiveMonsterRate *
-              (1 - dodgeChance)
+            ? (stats.def * 0.9 + stats.atk * 0.35) * stats.counterDmg * (1 - dodgeChance)
             : 0;
-        const effectivePlayerDps = playerDps + counterDps;
+        const counterDpsSteady = counterPerMonsterSwing * effectiveMonsterRate;
         const respawnGap = effRespawnSec > 0 ? Math.max(0.8, effRespawnSec) : 0.8;
-        fightDuration = monster.hp / Math.max(1, effectivePlayerDps);
-        const timeToKill = fightDuration + respawnGap;
-        const dmgPerKill = monsterDps * fightDuration;
 
-        // Estimate available healing pool from consumables
+        // Track healing consumables cleanly without pre-death resurrection
         const healItems = state.inventory
           .filter((i) => (ITEMS[i.itemId]?.consumeEffect?.healHp ?? 0) > 0)
-          .map((i) => ({ itemId: i.itemId, qty: i.quantity, heal: ITEMS[i.itemId].consumeEffect!.healHp! }));
-        const totalPotionHeal = healItems.reduce((s, h) => s + h.qty * h.heal, 0);
+          .map((i) => ({
+            itemId: i.itemId,
+            qty: i.quantity,
+            heal: ITEMS[i.itemId].consumeEffect!.healHp!,
+          }));
+        const simHealRemaining = healItems.map((h) => ({ ...h }));
+        const healUsedById: Record<string, number> = {};
+        const healThreshold =
+          state.combatBuild?.strategy?.healThreshold ?? state.settings.autoEatThreshold ?? 0.5;
 
-        // Passive HP regen between fights + current HP
+        const strategy = ensureCombatBuildState(state).strategy;
+        const skillRules = getActiveSkillsForStrategy(state);
+        const kpBonus = getKunpengActiveBonuses(state);
+
+        let simHp = state.currentHp;
+        let simQi = state.currentQi;
+        const simCooldowns: Record<string, number> = {};
+
+        const trySimAutoHeal = () => {
+          if (simHp <= 0 || simHp > stats.maxHp * healThreshold) return;
+          for (const h of simHealRemaining) {
+            if (h.qty <= 0) continue;
+            while (h.qty > 0 && simHp <= stats.maxHp * healThreshold && simHp < stats.maxHp) {
+              h.qty -= 1;
+              healUsedById[h.itemId] = (healUsedById[h.itemId] ?? 0) + 1;
+              simHp = Math.min(stats.maxHp, simHp + h.heal);
+            }
+            if (simHp > stats.maxHp * healThreshold) break;
+          }
+        };
+
+        const decayCooldownsAndRegenQi = (dt: number) => {
+          if (dt <= 0) return;
+          for (const id of Object.keys(simCooldowns)) {
+            if (simCooldowns[id] > 0) {
+              simCooldowns[id] = Math.max(0, simCooldowns[id] - dt);
+            }
+          }
+          simQi = Math.min(stats.maxQi, simQi + stats.qiRegen * dt);
+        };
+
+        const pickSimActiveSkill = (monsterHp: number) => {
+          if (!canAutoCast) return null;
+          const qiRatio = stats.maxQi > 0 ? simQi / stats.maxQi : 0;
+          if (qiRatio < strategy.stopSkillBelowQiPct) return null;
+          const hpRatio = stats.maxHp > 0 ? simHp / stats.maxHp : 1;
+          const enemyHpRatio = monster.hp > 0 ? monsterHp / monster.hp : 1;
+          for (const rule of skillRules) {
+            if (!rule.enabled) continue;
+            const def = TECHNIQUES[rule.techniqueId];
+            if (!def || !def.activeSkill) continue;
+            if ((simCooldowns[rule.techniqueId] ?? 0) > 1e-9) continue;
+            if (simQi < def.activeSkill.qiCost) continue;
+            let ok = true;
+            switch (rule.condition) {
+              case 'always':
+                ok = true;
+                break;
+              case 'boss_or_elite':
+                ok = monster.tier === 'boss' || monster.tier === 'elite';
+                break;
+              case 'enemy_low_hp':
+                ok = enemyHpRatio <= 0.35;
+                break;
+              case 'player_low_hp':
+                ok = hpRatio <= 0.6;
+                break;
+              case 'qi_above_50':
+                ok = qiRatio >= 0.5;
+                break;
+            }
+            if (ok) return { techniqueId: rule.techniqueId, def };
+          }
+          return null;
+        };
+
+        const runDiscreteEncounter = (
+          timeBudgetSec: number
+        ): { won: boolean; died: boolean; elapsed: number; dmgTaken: number } => {
+          let elapsed = 0;
+          let monsterHp = monster.hp;
+          let nextPlayerAtk = playerInterval;
+          let nextMonsterAtk = monsterInterval;
+          let dmgTaken = 0;
+          let events = 0;
+          const MAX_EVENTS = 2000;
+
+          while (monsterHp > 0 && simHp > 0 && events < MAX_EVENTS) {
+            const nextT = Math.min(nextPlayerAtk, nextMonsterAtk);
+            if (nextT > timeBudgetSec + 1e-9) {
+              elapsed = timeBudgetSec;
+              break;
+            }
+            const dt = nextT - elapsed;
+            elapsed = nextT;
+            decayCooldownsAndRegenQi(dt);
+
+            // Exact tie-break alignment with online tickCombat: player acts first
+            if (nextPlayerAtk <= nextMonsterAtk + 1e-9) {
+              nextPlayerAtk += playerInterval;
+              const chosen = pickSimActiveSkill(monsterHp);
+              let atkSkillMult = 1.0;
+              let skillEl: typeof attackElement | undefined;
+              if (chosen && chosen.def.activeSkill) {
+                const active = chosen.def.activeSkill;
+                const tp = state.techniques[chosen.techniqueId];
+                const tpLevel = tp?.level ?? 1;
+                const isKunpengSkill =
+                  chosen.techniqueId === 'tech_kunpeng_swift_step' ||
+                  chosen.techniqueId === 'tech_kunpeng_yinyang_wing' ||
+                  chosen.techniqueId === 'tech_kunpeng_art';
+                const kpMult = isKunpengSkill ? 1 + kpBonus.kunpengSkillMult : 1;
+                simQi -= active.qiCost;
+                simCooldowns[chosen.techniqueId] = active.cooldownSec;
+                atkSkillMult =
+                  active.dmgMultiplier * (1 + Math.max(0, tpLevel - 1) * 0.04) * kpMult;
+                skillEl = active.element;
+                if (active.healRatio && active.healRatio > 0 && simHp < stats.maxHp) {
+                  simHp = Math.min(stats.maxHp, simHp + Math.round(stats.maxHp * active.healRatio));
+                }
+              }
+              monsterHp -= computeSwingExpectedDamage(atkSkillMult, skillEl);
+              if (monsterHp <= 0) {
+                return { won: true, died: false, elapsed, dmgTaken };
+              }
+            } else {
+              nextMonsterAtk += monsterInterval;
+              simHp = Math.max(0, simHp - singleMonsterExpectedHit);
+              dmgTaken += singleMonsterExpectedHit;
+              if (simHp <= 0) {
+                return { won: false, died: true, elapsed, dmgTaken };
+              }
+              trySimAutoHeal();
+              if (counterPerMonsterSwing > 0) {
+                monsterHp -= counterPerMonsterSwing;
+                if (monsterHp <= 0) {
+                  return { won: true, died: false, elapsed, dmgTaken };
+                }
+              }
+            }
+            events++;
+          }
+
+          if (monsterHp <= 0) {
+            return { won: true, died: false, elapsed, dmgTaken };
+          }
+          if (simHp <= 0) {
+            return { won: false, died: true, elapsed, dmgTaken };
+          }
+          if (events >= MAX_EVENTS) {
+            const remBudget = Math.max(0, timeBudgetSec - elapsed);
+            const remEffDps = Math.max(1, playerDpsSteady + counterDpsSteady);
+            const remFightNeed = monsterHp / remEffDps;
+            const remPotPool = simHealRemaining.reduce((s, h) => s + h.qty * h.heal, 0);
+            const remSurvPool = simHp + remPotPool;
+
+            if (remFightNeed <= remBudget) {
+              const remDmg = monsterDpsSteady * remFightNeed;
+              if (remDmg >= remSurvPool && monsterDpsSteady > 0) {
+                const deathOffset = remSurvPool / monsterDpsSteady;
+                simHp = 0;
+                return {
+                  won: false,
+                  died: true,
+                  elapsed: elapsed + deathOffset,
+                  dmgTaken: dmgTaken + remSurvPool,
+                };
+              }
+              let netNeed = Math.max(0, remDmg - Math.max(0, simHp - stats.maxHp * 0.3));
+              simHp = Math.max(1, simHp - Math.max(0, remDmg - netNeed));
+              for (const h of simHealRemaining) {
+                if (netNeed <= 0 || h.qty <= 0) continue;
+                const used = Math.min(h.qty, Math.ceil(netNeed / h.heal));
+                h.qty -= used;
+                healUsedById[h.itemId] = (healUsedById[h.itemId] ?? 0) + used;
+                netNeed -= used * h.heal;
+              }
+              return {
+                won: true,
+                died: false,
+                elapsed: elapsed + remFightNeed,
+                dmgTaken: dmgTaken + remDmg,
+              };
+            } else {
+              const remDmg = monsterDpsSteady * remBudget;
+              if (remDmg >= remSurvPool && monsterDpsSteady > 0) {
+                const deathOffset = remSurvPool / monsterDpsSteady;
+                simHp = 0;
+                return {
+                  won: false,
+                  died: true,
+                  elapsed: elapsed + deathOffset,
+                  dmgTaken: dmgTaken + remSurvPool,
+                };
+              }
+              return { won: false, died: false, elapsed: timeBudgetSec, dmgTaken: dmgTaken + remDmg };
+            }
+          }
+
+          return { won: false, died: false, elapsed, dmgTaken };
+        };
+
+        let timeUsed = 0;
+        let actualExposureSec = durationSec;
         const passiveRegenPerKill = stats.maxHp * 0.04;
-        const netDmgPerKill = Math.max(0, dmgPerKill - passiveRegenPerKill);
+        const MAX_DISCRETE_KILLS = 30;
+        const recentKills: { fightSec: number; dmgTaken: number }[] = [];
 
-        const maxKillsByTime = isSingleClearTarget
-          ? effectiveCombatSec >= fightDuration
-            ? 1
-            : 0
-          : Math.floor(effectiveCombatSec / timeToKill);
-        let maxKillsBySurvival = maxKillsByTime;
-        const survPool = state.currentHp + totalPotionHeal;
+        while (effectiveCombatSec - timeUsed > 1e-6 && recentKills.length < MAX_DISCRETE_KILLS) {
+          if (kills > 0) {
+            if (timeUsed + respawnGap > effectiveCombatSec + 1e-9) break;
+            timeUsed += respawnGap;
+            decayCooldownsAndRegenQi(respawnGap);
+            if (simHp < stats.maxHp) {
+              simHp = Math.min(stats.maxHp, simHp + passiveRegenPerKill);
+            }
+          }
 
-        if (netDmgPerKill > 0) {
-          maxKillsBySurvival = Math.floor(survPool / netDmgPerKill);
-          const dmgInElapsed =
-            monsterDps * Math.min(effectiveCombatSec, isSingleClearTarget ? fightDuration : timeToKill);
-          if (maxKillsBySurvival < maxKillsByTime || (maxKillsByTime === 0 && dmgInElapsed >= survPool)) {
-            retreatedSafely = true;
+          const res = runDiscreteEncounter(effectiveCombatSec - timeUsed);
+          timeUsed += res.elapsed;
+
+          if (res.won) {
+            kills += 1;
+            recentKills.push({ fightSec: res.elapsed, dmgTaken: res.dmgTaken });
+            if (isSingleClearTarget) {
+              fightDuration = Math.max(playerInterval, res.elapsed);
+              break;
+            }
+          } else {
+            if (res.died) {
+              retreatedSafely = true;
+              actualExposureSec = Math.max(0, Math.min(effectiveCombatSec, timeUsed));
+            }
+            break;
           }
         }
 
-        kills = Math.max(0, Math.min(maxKillsByTime, maxKillsBySurvival));
-
-        // Consume proportional healing items used
-        let healNeeded = Math.max(0, kills * netDmgPerKill - Math.max(0, state.currentHp - stats.maxHp * 0.3));
-        for (const h of healItems) {
-          if (healNeeded <= 0) break;
-          const used = Math.min(h.qty, Math.ceil(healNeeded / h.heal));
-          removeItemFromInventory(state, h.itemId, used);
-          healNeeded -= used * h.heal;
+        if (recentKills.length > 0 && !isSingleClearTarget) {
+          fightDuration = Math.max(
+            playerInterval,
+            recentKills.reduce((s, r) => s + r.fightSec, 0) / recentKills.length
+          );
         }
 
-        let actualExposureSec = durationSec;
-        if (retreatedSafely && netDmgPerKill > 0) {
-          const remainingSurvPool = Math.max(0, survPool - kills * netDmgPerKill);
-          const partialFightSec =
-            monsterDps > 0 ? Math.min(fightDuration, remainingSurvPool / monsterDps) : 0;
-          actualExposureSec = Math.max(
-            0,
-            Math.min(effectiveCombatSec, kills * timeToKill + partialFightSec)
-          );
+        // Fast bounded O(1) steady-state projection beyond MAX_DISCRETE_KILLS for long multi-hour grinds
+        if (
+          !isSingleClearTarget &&
+          !retreatedSafely &&
+          recentKills.length === MAX_DISCRETE_KILLS &&
+          effectiveCombatSec - timeUsed > respawnGap
+        ) {
+          const tailWindow = recentKills.slice(-5);
+          const steadyFightSec =
+            tailWindow.reduce((s, r) => s + r.fightSec, 0) / tailWindow.length;
+          const steadyDmgPerKill =
+            tailWindow.reduce((s, r) => s + r.dmgTaken, 0) / tailWindow.length;
+          const steadyCycleSec = steadyFightSec + respawnGap;
+          const remTime = effectiveCombatSec - timeUsed;
+          const maxRemByTime = Math.floor(remTime / steadyCycleSec);
+          const steadyNetDrain = Math.max(0, steadyDmgPerKill - passiveRegenPerKill);
+          const remPotionPool = simHealRemaining.reduce((s, h) => s + h.qty * h.heal, 0);
+          const survPool = simHp + remPotionPool;
+
+          let maxRemBySurv = maxRemByTime;
+          if (steadyNetDrain > 0) {
+            maxRemBySurv = Math.floor(survPool / steadyNetDrain);
+            const partialInTail =
+              monsterDpsSteady * Math.min(steadyFightSec, remTime - maxRemBySurv * steadyCycleSec);
+            if (maxRemBySurv < maxRemByTime || (maxRemByTime === 0 && partialInTail >= survPool)) {
+              retreatedSafely = true;
+            }
+          }
+
+          const projKills = Math.max(0, Math.min(maxRemByTime, maxRemBySurv));
+          kills += projKills;
+
+          if (projKills > 0 && steadyNetDrain > 0) {
+            let remHealNeeded = Math.max(
+              0,
+              projKills * steadyNetDrain - Math.max(0, simHp - stats.maxHp * 0.3)
+            );
+            for (const h of simHealRemaining) {
+              if (remHealNeeded <= 0 || h.qty <= 0) continue;
+              const used = Math.min(h.qty, Math.ceil(remHealNeeded / h.heal));
+              h.qty -= used;
+              healUsedById[h.itemId] = (healUsedById[h.itemId] ?? 0) + used;
+              remHealNeeded -= used * h.heal;
+            }
+          }
+
+          if (retreatedSafely && steadyNetDrain > 0) {
+            const remSurvAfter = Math.max(0, survPool - projKills * steadyNetDrain);
+            const partialSec =
+              monsterDpsSteady > 0 ? Math.min(steadyFightSec, remSurvAfter / monsterDpsSteady) : 0;
+            actualExposureSec = Math.max(
+              0,
+              Math.min(effectiveCombatSec, timeUsed + projKills * steadyCycleSec + partialSec)
+            );
+          }
+        }
+
+        for (const [itemId, usedQty] of Object.entries(healUsedById)) {
+          if (usedQty > 0) {
+            removeItemFromInventory(state, itemId, usedQty);
+          }
         }
 
         // Apply V11 ambient corruption exposure after computing truncated kills

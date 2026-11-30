@@ -112,6 +112,131 @@ export function xpForPlayerLevel(level: number): number {
   return Math.floor(80 * Math.pow(level, 1.55) + level * 30);
 }
 
+export const EXACT_PLAYER_XP_TABLE_LIMIT = 10_100;
+const MAX_SAFE_COMPUTABLE_PLAYER_LEVEL = 1e100;
+
+const EXACT_PLAYER_CUM_XP = (() => {
+  const table = new Float64Array(EXACT_PLAYER_XP_TABLE_LIMIT + 1);
+  for (let lv = 1; lv < EXACT_PLAYER_XP_TABLE_LIMIT; lv++) {
+    table[lv + 1] = table[lv] + xpForPlayerLevel(lv);
+  }
+  return table;
+})();
+
+function diffPowSafe(a: number, b: number, p: number): number {
+  const d = b - a;
+  if (d <= 0) return 0;
+  if (d < a) {
+    return Math.pow(a, p) * Math.expm1(p * Math.log1p(d / a));
+  }
+  return Math.pow(b, p) - Math.pow(a, p);
+}
+
+function eulerMaclaurinPlayerXpDelta(a: number, b: number): number {
+  if (b <= a) return 0;
+  const d = b - a;
+  const integralDiff = (80 / 2.55) * diffPowSafe(a, b, 2.55) + 15 * d * (a + b) - 0.5 * d;
+  const fDiff = 80 * diffPowSafe(a, b, 1.55) + 30 * d;
+  const fpDiff = 124 * diffPowSafe(a, b, 0.55);
+  return Math.max(0, integralDiff - 0.5 * fDiff + (1 / 12) * fpDiff);
+}
+
+/**
+ * Total XP required to advance from integer `startLevel` to `targetLevel` (>= startLevel).
+ * - Bit-for-bit exact via precomputed lookup table up to Lv.10,100 and for spans <= 200 levels.
+ * - O(1) cancellation-free Euler-Maclaurin approximation above Lv.10,100 (relative error ~1e-9).
+ */
+export function xpBetweenPlayerLevels(startLevel: number, targetLevel: number): number {
+  const a = Math.max(1, Math.floor(startLevel));
+  const b = Math.max(1, Math.floor(targetLevel));
+  if (b <= a) return 0;
+  if (b <= EXACT_PLAYER_XP_TABLE_LIMIT) {
+    return EXACT_PLAYER_CUM_XP[b] - EXACT_PLAYER_CUM_XP[a];
+  }
+  if (b - a <= 200) {
+    let sum = 0;
+    for (let lv = a; lv < b; lv++) {
+      sum += xpForPlayerLevel(lv);
+    }
+    return sum;
+  }
+  const head = a < EXACT_PLAYER_XP_TABLE_LIMIT ? EXACT_PLAYER_CUM_XP[EXACT_PLAYER_XP_TABLE_LIMIT] - EXACT_PLAYER_CUM_XP[a] : 0;
+  const tailStart = Math.max(a, EXACT_PLAYER_XP_TABLE_LIMIT);
+  return head + Math.floor(eulerMaclaurinPlayerXpDelta(tailStart, b));
+}
+
+export function computeBatchPlayerLevelUp(
+  startLevelRaw: number,
+  startXpRaw: number,
+  amountRaw: number
+): { nextLevel: number; nextXp: number; levelsGained: number } {
+  const startLevel = Number.isFinite(startLevelRaw) && startLevelRaw >= 1 ? Math.floor(startLevelRaw) : 1;
+  const startXp = Number.isFinite(startXpRaw) && startXpRaw >= 0 ? startXpRaw : 0;
+  if (!Number.isFinite(amountRaw) || amountRaw <= 0) {
+    return { nextLevel: startLevel, nextXp: startXp, levelsGained: 0 };
+  }
+
+  const addXp = Math.floor(amountRaw);
+  const availableXp = startXp + addXp;
+  if (!Number.isFinite(availableXp)) {
+    return { nextLevel: startLevel, nextXp: startXp, levelsGained: 0 };
+  }
+
+  const req0 = xpForPlayerLevel(startLevel);
+  if (availableXp < req0) {
+    return { nextLevel: startLevel, nextXp: availableXp, levelsGained: 0 };
+  }
+  const req1 = xpForPlayerLevel(startLevel + 1);
+  if (availableXp < req0 + req1) {
+    return { nextLevel: startLevel + 1, nextXp: availableXp - req0, levelsGained: 1 };
+  }
+
+  // O(log N) exponential probe + binary search
+  let lo = startLevel + 1;
+  let step = 1;
+  while (lo + step <= MAX_SAFE_COMPUTABLE_PLAYER_LEVEL) {
+    const cost = xpBetweenPlayerLevels(startLevel, lo + step);
+    if (!Number.isFinite(cost) || cost > availableXp) break;
+    lo += step;
+    step *= 2;
+  }
+
+  let hi = Math.min(MAX_SAFE_COMPUTABLE_PLAYER_LEVEL, lo + step);
+  while (lo < hi) {
+    const mid = lo + Math.floor((hi - lo + 1) / 2);
+    if (mid === lo) break;
+    const cost = xpBetweenPlayerLevels(startLevel, mid);
+    if (Number.isFinite(cost) && cost <= availableXp) {
+      lo = mid;
+    } else {
+      hi = mid - 1;
+    }
+  }
+
+  let nextLevel = lo;
+  const consumed = xpBetweenPlayerLevels(startLevel, nextLevel);
+  let nextXp = Math.max(0, Math.floor(availableXp - consumed));
+
+  // Small bounded boundary correction (<= 8 levels) so invariant 0 <= nextXp < req always holds
+  for (let i = 0; i < 8 && nextLevel < MAX_SAFE_COMPUTABLE_PLAYER_LEVEL; i++) {
+    const req = xpForPlayerLevel(nextLevel);
+    if (!Number.isFinite(req) || nextXp < req) break;
+    nextXp -= req;
+    nextLevel += 1;
+  }
+
+  const finalReq = xpForPlayerLevel(nextLevel);
+  if (Number.isFinite(finalReq) && nextXp >= finalReq) {
+    nextXp = Math.max(0, finalReq - 1);
+  }
+
+  return {
+    nextLevel,
+    nextXp,
+    levelsGained: Math.max(0, nextLevel - startLevel),
+  };
+}
+
 export function addSkillXp(
   current: SkillProgress,
   amount: number,
