@@ -10,6 +10,7 @@ import {
   getEffectiveRespawnSec,
   resolveCombatDefeatRetreatTarget,
 } from './combatSystem';
+import { getElementCombatMultiplier } from './elementSystem';
 import { tickExplorationTimers } from './explorationSystem';
 import { addItemToInventory, getItemCount, removeItemFromInventory } from './inventorySystem';
 import { getDisplayMonster, isModEnabled } from './modSystem';
@@ -375,24 +376,51 @@ export function calculateAndApplyOfflineProgress(
         const critReduction = Math.max(0, Math.min(0.95, monster.critDmgReduction ?? 0));
         const effectiveCritBonus = Math.max(0, stats.critDmg - 1) * (1 - critReduction);
         const weaponDef = state.equipment.weapon ? ITEMS[state.equipment.weapon.itemId] : undefined;
+        const attackElement = weaponDef?.baseStats?.element;
+        const elCalc = getElementCombatMultiplier(attackElement, monster.element);
+        const elementFlat = attackElement ? (stats.elementDmg[attackElement] ?? 0) : 0;
+        const elementPenFactor =
+          stats.activeStyleId === 'five_elements' ? Math.max(0.1, 1 - stats.elementPen) : 1;
+        const elementalPart = Math.max(
+          0,
+          elementFlat *
+            (stats.activeStyleId === 'five_elements' ? 1.15 : 0.65) *
+            expectedSkillMult -
+            monster.def * 0.15 * elementPenFactor
+        );
         const hasSwordQi =
           stats.swordQiDmg > 0 &&
           (stats.activeStyleId === 'sword' || weaponDef?.weaponType === 'sword');
+        const swordQiPart = hasSwordQi
+          ? stats.swordQiDmg * (expectedSkillMult > 1.05 ? 1.2 : 1.0)
+          : 0;
+        const resonanceMult =
+          stats.activeStyleId === 'five_elements' && elCalc.relation === 'overcome' ? 1.18 : 1.0;
         const comboBonusCoeff =
           stats.activeStyleId === 'sword' || stats.kunpengStage >= 4 ? 0.48 : 0.35;
         const styleOffenseMult =
           (1 + stats.comboRate * comboBonusCoeff) *
           (1 + stats.executeDmg * 0.35) *
           (1 + stats.waterAdaptBonus);
+        const effectiveCritRate =
+          stats.activeStyleId === 'five_elements'
+            ? Math.min(0.9, stats.critRate + stats.spellCrit * 0.6)
+            : stats.critRate;
         const playerInterval = Math.max(0.35, 1 / Math.max(0.3, stats.attackSpeed));
         const effectiveAttackRate = 1 / playerInterval;
         const effectiveHit = Math.max(0.55, Math.min(0.98, stats.hitRate - monster.dodgeRate * 0.6));
+        const physicalPart = Math.max(
+          1,
+          stats.atk * v11CorruptMult * expectedSkillMult - effectiveMonsterDef * 0.65
+        );
+        const baseMitigatedPerHit =
+          ((physicalPart + elementalPart) * v11WeirdMult + swordQiPart * v11WeirdMult) *
+          resonanceMult;
         const playerDps =
-          (Math.max(1, stats.atk * v11CorruptMult * expectedSkillMult - effectiveMonsterDef * 0.65) +
-            (hasSwordQi ? stats.swordQiDmg * (expectedSkillMult > 1.05 ? 1.2 : 1.0) : 0)) *
-          v11WeirdMult *
+          baseMitigatedPerHit *
+          elCalc.multiplier *
           effectiveAttackRate *
-          (1 + stats.critRate * effectiveCritBonus) *
+          (1 + effectiveCritRate * effectiveCritBonus) *
           effectiveHit *
           styleOffenseMult;
         const effPlayerDef = Math.max(

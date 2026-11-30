@@ -1,8 +1,10 @@
+import { EXPLORATION_NODES, EXPLORATION_PUZZLES } from '../data/explorationData';
 import { ITEMS } from '../data/items';
 import { MAPS, MONSTERS } from '../data/maps';
 import { REALMS } from '../data/realms';
 import { TALENTS } from '../data/talentsData';
-import { TECHNIQUES } from '../data/techniques';
+import { QUESTS, TECHNIQUES } from '../data/techniques';
+import { HISTORICAL_CLUE_MAP } from '../data/worldLore';
 import {
   getIntraRealmMapGradient,
   getRealmBenchmark,
@@ -36,6 +38,178 @@ const ALL_EQUIP_SLOTS: EquipmentSlot[] = [
   'ring5',
   'ring6',
 ];
+
+const NODE_BY_ID = new Map(EXPLORATION_NODES.map((n) => [n.id, n]));
+const PUZZLE_BY_ID = new Map(Object.values(EXPLORATION_PUZZLES).map((p) => [p.id, p]));
+const QUEST_BY_ID = new Map(QUESTS.map((q) => [q.id, q]));
+
+const TECHNIQUE_REAL_MIN_REALM: Record<string, number> = {
+  tech_basic_qi: 0,
+  tech_basic_fist: 0,
+  tech_qingfeng_sword: 1,
+  tech_iron_palm: 1,
+  tech_cloud_step: 1,
+  tech_crimson_qi: 2,
+  tech_five_elements: 13,
+  tech_kunpeng_swift_step: 18,
+  tech_kunpeng_yinyang_wing: 18,
+  tech_kunpeng_art: 19,
+  tech_willow_method: 24,
+  tech_six_reincarnation: 26,
+  tech_wushi_scripture: 27,
+  tech_swallow_heaven: 27,
+};
+
+function getTechniqueEffectiveMinRealm(techId: string): number {
+  if (TECHNIQUE_REAL_MIN_REALM[techId] !== undefined) {
+    return TECHNIQUE_REAL_MIN_REALM[techId];
+  }
+  if (techId.startsWith('tech_v4_')) return 19;
+  if (techId.startsWith('tech_v5_')) return 20;
+  if (techId.startsWith('tech_v6_')) return 21;
+  if (techId.startsWith('tech_v7_')) return 22;
+  if (techId.startsWith('tech_v8_')) return 23;
+  if (techId.startsWith('tech_v9_')) return 24;
+  if (techId.startsWith('tech_v10_')) return 25;
+  return 13;
+}
+
+const questRealmCache = new Map<string, number>();
+function getQuestEffectiveMinRealm(questId: string, visited = new Set<string>()): number {
+  if (questRealmCache.has(questId)) return questRealmCache.get(questId)!;
+  if (visited.has(questId)) return 0;
+  visited.add(questId);
+  const q = QUEST_BY_ID.get(questId);
+  if (!q) return 0;
+  let req = 0;
+  if (q.prereqQuestId) {
+    req = Math.max(req, getQuestEffectiveMinRealm(q.prereqQuestId, visited));
+  }
+  for (const obj of q.objectives) {
+    if (obj.type === 'realm') req = Math.max(req, Number(obj.targetId) || 0);
+    if (obj.type === 'boss' && MONSTERS[obj.targetId]) {
+      req = Math.max(req, MAPS[MONSTERS[obj.targetId].mapId]?.unlockCondition?.minRealmIndex ?? 0);
+    }
+    if (obj.type === 'explore') {
+      const n = NODE_BY_ID.get(obj.targetId);
+      if (n) {
+        req = Math.max(req, n.minRealmIndex ?? (MAPS[n.mapId]?.unlockCondition?.minRealmIndex ?? 0));
+      }
+    }
+  }
+  questRealmCache.set(questId, req);
+  return req;
+}
+
+let flagMinRealmMap: Map<string, number> | null = null;
+function getFlagMinRealm(flag: string): number | undefined {
+  if (!flagMinRealmMap) {
+    flagMinRealmMap = new Map<string, number>();
+    for (const q of QUESTS) {
+      const qr = getQuestEffectiveMinRealm(q.id);
+      for (const fl of q.rewards.plotFlags ?? []) {
+        flagMinRealmMap.set(fl, Math.min(flagMinRealmMap.get(fl) ?? 99, qr));
+      }
+    }
+    for (const m of Object.values(MONSTERS)) {
+      const mr = MAPS[m.mapId]?.unlockCondition?.minRealmIndex ?? 0;
+      for (const fl of m.onDefeatPlotFlags ?? []) {
+        flagMinRealmMap.set(fl, Math.min(flagMinRealmMap.get(fl) ?? 99, mr));
+      }
+    }
+  }
+  return flagMinRealmMap.get(flag);
+}
+
+const talentMinRealmCache = new Map<string, number>();
+export function getTalentEffectiveMinRealm(talentId: string, visiting = new Set<string>()): number {
+  if (talentMinRealmCache.has(talentId)) return talentMinRealmCache.get(talentId)!;
+  if (visiting.has(talentId)) return 0;
+  visiting.add(talentId);
+
+  const t = TALENTS[talentId];
+  if (!t) return 99;
+  let req = t.minRealmIndex ?? 0;
+
+  if (t.prereqTalentId) {
+    req = Math.max(req, getTalentEffectiveMinRealm(t.prereqTalentId, visiting));
+  }
+  if (t.obtainMode === 'boss_drop' && t.dropBossId && MONSTERS[t.dropBossId]) {
+    req = Math.max(req, MAPS[MONSTERS[t.dropBossId].mapId]?.unlockCondition?.minRealmIndex ?? 0);
+  }
+  const g = t.unlockGate;
+  if (g) {
+    for (const qid of g.requiredQuests ?? []) {
+      req = Math.max(req, getQuestEffectiveMinRealm(qid));
+    }
+    for (const bid of g.requiredDefeatedBosses ?? []) {
+      const m = MONSTERS[bid];
+      if (m) req = Math.max(req, MAPS[m.mapId]?.unlockCondition?.minRealmIndex ?? 0);
+    }
+    for (const mid of g.requiredMapAllExploration ?? []) {
+      const m = MAPS[mid];
+      if (m) req = Math.max(req, m.unlockCondition?.minRealmIndex ?? 0);
+    }
+    for (const nid of g.requiredExplorationNodes ?? []) {
+      const n = NODE_BY_ID.get(nid);
+      if (n) req = Math.max(req, n.minRealmIndex ?? (MAPS[n.mapId]?.unlockCondition?.minRealmIndex ?? 0));
+    }
+    for (const pid of g.requiredPuzzles ?? []) {
+      const p = PUZZLE_BY_ID.get(pid);
+      if (p) req = Math.max(req, MAPS[p.mapId]?.unlockCondition?.minRealmIndex ?? 0);
+    }
+    for (const cid of g.requiredClues ?? []) {
+      const c = HISTORICAL_CLUE_MAP[cid];
+      if (c) req = Math.max(req, c.minRealmIndex ?? 0);
+    }
+    for (const fl of g.requiredPlotFlags ?? []) {
+      const flRealm = getFlagMinRealm(fl);
+      if (flRealm !== undefined) req = Math.max(req, flRealm);
+    }
+    for (const rm of g.requiredMonsterKills ?? []) {
+      const m = MONSTERS[rm.monsterId];
+      if (m) req = Math.max(req, MAPS[m.mapId]?.unlockCondition?.minRealmIndex ?? 0);
+    }
+    if (g.requiredBossCategoryKills) {
+      for (const cat of Object.keys(g.requiredBossCategoryKills)) {
+        if (cat === 'xianzun') req = Math.max(req, 26);
+        if (cat === 'xianwang') req = Math.max(req, 27);
+        if (cat === 'quasidi') req = Math.max(req, 28);
+        if (cat === 'xiandi' || cat === 'jidao' || cat === 'beyond_jidao') req = Math.max(req, 29);
+      }
+    }
+    if (g.requiredSkills) {
+      for (const skLv of Object.values(g.requiredSkills)) {
+        if (skLv && skLv > 10) {
+          req = Math.max(req, Math.min(25, Math.ceil((skLv - 10) / 5)));
+        }
+      }
+    }
+    if (g.requiredTechniqueLevel && g.requiredTechniqueLevel.minLevel > 10) {
+      req = Math.max(req, Math.min(25, Math.ceil((g.requiredTechniqueLevel.minLevel - 10) / 5)));
+    }
+  }
+
+  talentMinRealmCache.set(talentId, req);
+  return req;
+}
+
+const itemMinRealmCache = new Map<string, number>();
+export function getItemEffectiveMinRealm(item: ItemDefinition): number {
+  if (itemMinRealmCache.has(item.id)) return itemMinRealmCache.get(item.id)!;
+  let req = item.reqRealmIndex ?? 0;
+  const droppingMobs = Object.values(MONSTERS).filter((m) =>
+    m.drops?.some((d) => d.itemId === item.id)
+  );
+  if (droppingMobs.length > 0) {
+    const minSourceRealm = Math.min(
+      ...droppingMobs.map((m) => MAPS[m.mapId]?.unlockCondition?.minRealmIndex ?? 0)
+    );
+    req = Math.max(req, minSourceRealm);
+  }
+  itemMinRealmCache.set(item.id, req);
+  return req;
+}
 
 export interface RealmPlayerPanelAuditEntry {
   realmIndex: number;
@@ -71,19 +245,21 @@ function scoreEquipmentForAudit(item: ItemDefinition): number {
 }
 
 /**
- * Builds an isolated, read-only benchmark GameState for realm `r` (0..29) strictly matching Section 4:
+ * Builds an isolated, read-only benchmark GameState for realm `r` (0..29):
  * - Level = 1 + 10 * r
- * - All unlocked skills at Lv.99
- * - Best available equipment per slot with `reqRealmIndex <= r` at innate rarity & enhanceLevel = 0
- * - All unlocked techniques at maxLevel (100), equipping the highest-value slots up to realm limit
- * - Recursively unlocked eligible talents at 100% comprehension (no Mod talents if modEnabled=false)
- * - Excludes temporary combat buffs & beyondDaoBonuses
+ * - Skills at Lv.99 (standard benchmark ceiling)
+ * - Best available equipment per slot with effective source/equip realm <= r at innate rarity & enhanceLevel = 0
+ * - Techniques unlocked at or before realm `r` at maxLevel (100), equipping the highest-value slots up to realm limit
+ * - Talents whose real `minRealmIndex`, `prereqTalentId`, `boss_drop` & `unlockGate` are reachable by realm `r`
+ * - Excludes temporary combat buffs, titles, & beyondDaoBonuses
+ * - `mode: 'theoretical'` preserves the legacy ungated audit snapshot for comparison only.
  */
 export function buildBenchmarkPlayerStateForRealm(
   realmIndex: number,
-  options: { modEnabled: boolean }
+  options: { modEnabled: boolean; mode?: 'reachable' | 'theoretical' }
 ): GameState {
   const r = Math.max(0, Math.min(REALMS.length - 1, Math.floor(realmIndex)));
+  const enforceRealGates = (options.mode ?? 'reachable') === 'reachable';
   const state = createInitialGameState(`audit_R${String(r).padStart(2, '0')}`, 1_700_000_000_000);
   if (options.modEnabled) {
     toggleModPack(state, 'perfect_zhetian', true);
@@ -112,13 +288,13 @@ export function buildBenchmarkPlayerStateForRealm(
     sk.xp = 0;
   }
 
-  // Best available equipment per slot with reqRealmIndex <= r at innate rarity & enhanceLevel = 0
+  // Best available equipment per slot with effective realm <= r at innate rarity & enhanceLevel = 0
   state.equipment = {};
   const availableItems = Object.values(ITEMS).filter(
     (it) =>
       it.category === 'equipment' &&
       it.slot &&
-      (it.reqRealmIndex ?? 0) <= r &&
+      (enforceRealGates ? getItemEffectiveMinRealm(it) <= r : (it.reqRealmIndex ?? 0) <= r) &&
       (!it.modId || options.modEnabled)
   );
   const unlockedRings = getUnlockedRingCount(r);
@@ -141,11 +317,12 @@ export function buildBenchmarkPlayerStateForRealm(
     };
   }
 
-  // Unlock all eligible techniques at maxLevel, equip top slots
+  // Unlock eligible techniques for realm <= r at maxLevel, equip top slots
   const techList = Object.values(TECHNIQUES).filter(
     (t) =>
       (!t.modId || options.modEnabled) &&
-      (t.stage === 'mortal' || state.stage === 'immortal')
+      (t.stage === 'mortal' || state.stage === 'immortal') &&
+      (!enforceRealGates || getTechniqueEffectiveMinRealm(t.id) <= r)
   );
   const maxTechSlots = getUnlockedTechniqueSlots(r);
   techList.sort((a, b) => {
@@ -163,10 +340,12 @@ export function buildBenchmarkPlayerStateForRealm(
     };
   });
 
-  // Recursively unlock all eligible talents for realm <= r at 100% comprehension
+  // Recursively unlock eligible talents for realm <= r at 100% comprehension
   state.talents = { entries: {} };
   const eligibleTalents = Object.values(TALENTS).filter(
-    (t) => (!t.modId || options.modEnabled) && (t.minRealmIndex ?? 0) <= r
+    (t) =>
+      (!t.modId || options.modEnabled) &&
+      (enforceRealGates ? getTalentEffectiveMinRealm(t.id) <= r : (t.minRealmIndex ?? 0) <= r)
   );
   let progressed = true;
   while (progressed) {
@@ -209,6 +388,7 @@ export function buildBenchmarkPlayerStateForRealm(
  */
 export function auditAll30RealmPlayerPanels(options: {
   modEnabled: boolean;
+  mode?: 'reachable' | 'theoretical';
 }): RealmPlayerPanelAuditEntry[] {
   const results: RealmPlayerPanelAuditEntry[] = [];
   for (let r = 0; r < REALMS.length; r++) {

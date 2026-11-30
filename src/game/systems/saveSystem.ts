@@ -12,6 +12,7 @@ import { createDefaultEnabledMods, isModEnabled, MOD_PACKS } from './modSystem';
 import { acceptQuest, appendLog, syncUnlockedMaps } from './questSystem';
 import { computeDerivedStats, sanitizePlayerAttributes } from './statsSystem';
 import { cloneTalentsState, createInitialTalentsState } from './talentsSystem';
+import { syncUnlockedTitles } from './titlesSystem';
 import {
   cloneTenFiendsState,
   createInitialTenFiendsState,
@@ -543,6 +544,7 @@ function parsePlainSaveJson(raw: string): GameState | null {
 
     sanitizePlayerAttributes(merged);
     ensureCombatBuildState(merged);
+    syncUnlockedTitles(merged);
     migrateGameStateModSchema(merged);
 
     if (isModEnabled(merged, 'perfect_zhetian')) {

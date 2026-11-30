@@ -1,5 +1,6 @@
 import { TECHNIQUES } from '../data/techniques';
 import { DerivedStats, GameState, MonsterDefinition } from '../types';
+import { isTechniqueActive } from './modSystem';
 import { getKunpengActiveBonuses } from './tenFiendsSystem';
 import { getV11CorruptionTierInfo, isV11HazardMap } from './v11CorruptionSystem';
 
@@ -120,7 +121,7 @@ export function computeExpectedActiveSkillMult(state: GameState, stats: DerivedS
   const attackInterval = Math.max(0.35, 1 / Math.max(0.3, safeFinite(stats.attackSpeed, 1)));
   const kpBonus = getKunpengActiveBonuses(state);
   const equippedActive = Object.values(state.techniques)
-    .filter((tp) => tp.equipped)
+    .filter((tp) => tp.equipped && isTechniqueActive(state, tp.id))
     .map((tp) => {
       const def = TECHNIQUES[tp.id];
       if (!def?.activeSkill || def.activeSkill.dmgMultiplier <= 1) return null;
