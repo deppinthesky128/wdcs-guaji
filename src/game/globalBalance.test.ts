@@ -478,18 +478,24 @@ test('Group B Test 9: Stage F Online vs Offline Combat Parity <= 5% Across Non-V
     const hitsToMeasure = 20;
     let totalOnlineDmg = 0;
     let measuredHits = 0;
-    const bigHp = monster.hp * 100;
+    let guardIter = 0;
+    const bigHp = Math.max(monster.hp, st.atk) * 1e6;
     sOnline.combat.monsterHp = bigHp;
     sOnline.combat.monsterMaxHp = bigHp;
-    while (measuredHits < hitsToMeasure) {
+    sOnline.currentHp = st.maxHp * 1e6;
+    while (measuredHits < hitsToMeasure && guardIter < 5000) {
+      guardIter++;
       const hpBefore = sOnline.combat.monsterHp;
       const ev = tickCombat(sOnline, 0.05, FIXED_RNG);
       if (ev.playerHit) {
         totalOnlineDmg += hpBefore - sOnline.combat.monsterHp;
         measuredHits++;
+        sOnline.combat.monsterHp = bigHp;
       }
-      sOnline.currentHp = st.maxHp;
+      sOnline.currentHp = st.maxHp * 1e6;
+      sOnline.combat.monsterAttackTimer = 0; // Isolate pure player attack DPS without counterDmg noise
     }
+    assert.equal(measuredHits, hitsToMeasure, `Must measure ${hitsToMeasure} hits for ${c.monsterId}`);
     const onlineRawDps = (totalOnlineDmg / measuredHits) / playerInterval;
 
     // Normalize fixed rng=0.5 crit/combo/hit into expected value matching offline formula
@@ -504,7 +510,7 @@ test('Group B Test 9: Stage F Online vs Offline Combat Parity <= 5% Across Non-V
     const onlineExpectedDps =
       onlineRawDps * (expCritMult / fixedCritMult) * (expComboMult / fixedComboMult) * expHit * expExecMult;
 
-    // Verify offline formula computes matching DPS/TTK (binary-search exact fightDuration via offline single-clear kill threshold)
+    // Verify offline formula computes matching DPS/TTK via single-clear kill threshold
     const testOfflineKillAtSec = (sec: number): boolean => {
       const sOff = buildBenchmarkPlayerStateForRealm(c.realmIndex, { modEnabled: true });
       sOff.settings.autoCastSkills = false;

@@ -13,7 +13,7 @@ import { EquipmentSlot, GameState, ItemDefinition } from '../types';
 import { toggleModPack } from './characterAppearanceSystem';
 import { getDisplayMonster } from './modSystem';
 import { createInitialGameState } from './saveSystem';
-import { computeDerivedStats, getUnlockedTechniqueSlots } from './statsSystem';
+import { computeDerivedStats, getUnlockedRingCount, getUnlockedTechniqueSlots } from './statsSystem';
 
 const ALL_EQUIP_SLOTS: EquipmentSlot[] = [
   'weapon',
@@ -28,11 +28,13 @@ const ALL_EQUIP_SLOTS: EquipmentSlot[] = [
   'necklace',
   'earring',
   'eyewear',
+  'medal',
   'ring1',
   'ring2',
   'ring3',
   'ring4',
-  'treasure',
+  'ring5',
+  'ring6',
 ];
 
 export interface RealmPlayerPanelAuditEntry {
@@ -119,10 +121,12 @@ export function buildBenchmarkPlayerStateForRealm(
       (it.reqRealmIndex ?? 0) <= r &&
       (!it.modId || options.modEnabled)
   );
-  const unlockedRings = REALMS[r]?.bonuses.extraRingSlots ?? 2;
+  const unlockedRings = getUnlockedRingCount(r);
   for (const slot of ALL_EQUIP_SLOTS) {
     if (slot === 'ring3' && unlockedRings < 3) continue;
     if (slot === 'ring4' && unlockedRings < 4) continue;
+    if (slot === 'ring5' && unlockedRings < 5) continue;
+    if (slot === 'ring6' && unlockedRings < 6) continue;
     const candidates = availableItems.filter((it) => it.slot === slot);
     if (candidates.length === 0) continue;
     candidates.sort((a, b) => scoreEquipmentForAudit(b) - scoreEquipmentForAudit(a));
@@ -145,8 +149,8 @@ export function buildBenchmarkPlayerStateForRealm(
   );
   const maxTechSlots = getUnlockedTechniqueSlots(r);
   techList.sort((a, b) => {
-    const sa = (a.passiveBonuses?.atkPct ?? 0) * 100 + (a.passiveBonuses?.atk ?? 0) + (a.activeSkill?.damageMult ?? 0) * 10;
-    const sb = (b.passiveBonuses?.atkPct ?? 0) * 100 + (b.passiveBonuses?.atk ?? 0) + (b.activeSkill?.damageMult ?? 0) * 10;
+    const sa = (a.passivePerLevel?.atk ?? 0) * a.maxLevel + (a.activeSkill?.dmgMultiplier ?? 0) * 10;
+    const sb = (b.passivePerLevel?.atk ?? 0) * b.maxLevel + (b.activeSkill?.dmgMultiplier ?? 0) * 10;
     return sb - sa;
   });
   state.techniques = {};
@@ -169,9 +173,7 @@ export function buildBenchmarkPlayerStateForRealm(
     progressed = false;
     for (const t of eligibleTalents) {
       if (state.talents.entries[t.id]?.unlocked) continue;
-      const prereqsMet = (t.requiredTalentIds ?? []).every(
-        (reqId) => state.talents.entries[reqId]?.unlocked
-      );
+      const prereqsMet = !t.prereqTalentId || Boolean(state.talents.entries[t.prereqTalentId]?.unlocked);
       if (prereqsMet) {
         state.talents.entries[t.id] = {
           id: t.id,

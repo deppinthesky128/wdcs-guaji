@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ITEMS } from '../game/data/items';
 import { CRAFTING_RECIPES, GATHERING_ACTIONS, SKILL_LIST, SKILLS } from '../game/data/skills';
+import { formatCompactCn } from '../game/format';
 import { getItemCount } from '../game/systems/inventorySystem';
 import {
   getDisplayItem,
