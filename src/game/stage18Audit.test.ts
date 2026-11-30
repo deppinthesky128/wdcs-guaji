@@ -10,6 +10,7 @@ import {
 import { ITEMS } from './data/items';
 import { MAPS, MONSTERS } from './data/maps';
 import { TALENTS } from './data/talentsData';
+import { CRAFTING_RECIPES } from './data/skills';
 import { QUESTS } from './data/techniques';
 import { getTitleDefinition } from './data/titlesData';
 import { checkAboveHeavensEntryEligibility } from './systems/aboveHeavensSystem';
@@ -323,4 +324,145 @@ test('Stage 18 Test 5: V11-R2 Protection, 15 Weird Entities Isolation & Entry Ga
   // R27 benchmark must stay separate from V11 boss values
   assert.ok(getRealmBenchmark(27).boss.hp > 1e19);
   assert.equal(MAPS['v11_reflection_seal_domain'].unlockCondition?.minRealmIndex, 27);
+});
+
+test('Stage 18.1 Test 6: R17 Proposal B Enables Genuine R17 Boss Clear Without R18 Gear & Maintains Online/Offline Parity', () => {
+  const r17Bench = getRealmBenchmark(17);
+  assert.equal(r17Bench.unit1X, 3.6e7);
+  assert.equal(r17Bench.boss.def, 4.4e5);
+
+  const player = buildBenchmarkPlayerStateForRealm(17, { modEnabled: true });
+  player.combatBuild.activeStyleId = 'blade';
+  player.settings.autoCastSkills = true;
+  player.settings.autoEatThreshold = 0;
+  player.unlockedMaps.push('baiduan_mountain');
+  const st = computeDerivedStats(player);
+  const ape = getDisplayMonster(player, 'baiduan_stone_ape')!;
+  assert.equal(ape.hp, 1.8e9);
+  assert.equal(ape.def, 4.4e5);
+  assert.ok(st.atk > ape.def * 0.65 * Math.max(0.15, 1 - st.armorPen), 'R17 graduated player must break R17 boss DEF on normal hits');
+
+  // Real online tickCombat defeat of baiduan_stone_ape with finite HP (zero healing pills)
+  startCombatActivity(player, 'baiduan_mountain', 'baiduan_stone_ape', false);
+  player.currentHp = st.maxHp;
+  player.currentQi = st.maxQi;
+  let killed = false;
+  for (let i = 0; i < 1200; i++) {
+    player.currentQi = st.maxQi;
+    const ev = tickCombat(player, 0.05, FIXED_RNG);
+    if (ev.killed) {
+      killed = true;
+      break;
+    }
+    assert.equal(player.activity.type, 'combat', 'R17 graduated player must not die before clearing baiduan_stone_ape');
+  }
+  assert.equal(killed, true, 'R17 graduated player must clear baiduan_stone_ape within 60s');
+
+  // Offline kill check parity on baiduan_stone_ape
+  const offPlayer = buildBenchmarkPlayerStateForRealm(17, { modEnabled: true });
+  offPlayer.combatBuild.activeStyleId = 'blade';
+  offPlayer.settings.autoCastSkills = true;
+  offPlayer.unlockedMaps.push('baiduan_mountain');
+  offPlayer.currentHp = st.maxHp;
+  offPlayer.currentQi = st.maxQi;
+  offPlayer.activity = {
+    type: 'combat',
+    mapId: 'baiduan_mountain',
+    monsterId: 'baiduan_stone_ape',
+    targetTier: 'boss',
+    autoContinue: false,
+  };
+  const offRep = calculateAndApplyOfflineProgress(offPlayer, 60, FIXED_RNG);
+  assert.ok(offRep && offRep.kills >= 1, 'Offline R17 combat must also clear baiduan_stone_ape cleanly within 60s');
+});
+
+test('Stage 18.1 Test 7: R28/R29 Proposal A Craftable Transition Closure Unlocks Endgame Loop With Bosses Untouched', () => {
+  const newItemIds = [
+    'eq_quasidi_abyss_halberd',
+    'eq_xiandi_warden_pauldrons',
+    'eq_xiandi_dawn_halberd',
+    'eq_jidao_ash_spear',
+    'eq_beyond_origin_warcloak',
+    'eq_beyond_origin_greaves',
+    'eq_beyond_origin_talisman',
+  ];
+  for (const id of newItemIds) {
+    assert.ok(ITEMS[id], `Transition item ${id} must exist in ITEMS`);
+    assert.ok(
+      CRAFTING_RECIPES.some((r) => r.outputItemId === id),
+      `Transition item ${id} must have a crafting recipe`
+    );
+  }
+
+  // Boss stats & V11-R2 & rare drop rules remain 100% untouched
+  assert.equal(MONSTERS['special_boss_corpse_emperor'].hp, 1.26e32);
+  assert.equal(MONSTERS['special_boss_corpse_emperor'].def, 1.58e29);
+  assert.equal(MONSTERS['special_boss_copper_coffin_lord'].hp, 3.14e39);
+  assert.equal(MONSTERS['special_boss_copper_coffin_lord'].def, 3.95e36);
+  assert.equal(MONSTERS['beyond_dao_10'].hp, 1.35e40);
+  assert.equal(MONSTERS['beyond_dao_10'].def, 8.2e38);
+  assert.equal(MONSTERS['v11_boss_source_reflection'].hp, 1e15);
+  assert.equal(MONSTERS['v11_boss_beginningless_shadow'].hp, 5e15);
+  assert.equal(MONSTERS['special_boss_corpse_emperor'].drops.find((d) => d.itemId === 'eq_mod_daluo_sword_embryo')?.chance, 0.05);
+  assert.equal(MONSTERS['special_boss_copper_coffin_lord'].drops.find((d) => d.itemId === 'eq_mod_three_era_copper_coffin')?.chance, 0.02);
+
+  const equipCrafted = (state: ReturnType<typeof buildBenchmarkPlayerStateForRealm>, slot: keyof typeof state.equipment, itemId: string) => {
+    state.equipment[slot] = {
+      uid: `craft_${itemId}`,
+      itemId,
+      quantity: 1,
+      rarity: ITEMS[itemId].rarity,
+      enhanceLevel: 0,
+      locked: false,
+    };
+  };
+  const assertCanKill = (state: ReturnType<typeof buildBenchmarkPlayerStateForRealm>, bossId: string) => {
+    const mob = getDisplayMonster(state, bossId)!;
+    if (!state.unlockedMaps.includes(mob.mapId)) state.unlockedMaps.push(mob.mapId);
+    state.defeatedBosses = Object.keys(MONSTERS); // unlock boss availability for direct combat check
+    startCombatActivity(state, mob.mapId, bossId, false);
+    const st = computeDerivedStats(state);
+    state.currentHp = st.maxHp;
+    state.currentQi = st.maxQi;
+    let killed = false;
+    for (let i = 0; i < 600; i++) {
+      state.currentQi = st.maxQi;
+      const ev = tickCombat(state, 0.05, FIXED_RNG);
+      if (ev.killed) {
+        killed = true;
+        break;
+      }
+      assert.equal(state.activity.type, 'combat', `Player defeated unexpectedly vs ${bossId}`);
+    }
+    assert.equal(killed, true, `Strict pre-drop config must defeat ${bossId} within 30s`);
+  };
+
+  // Step 1: R28 strictly pre-SpecialBoss using crafted eq_quasidi_abyss_halberd clears end_quasidi_10
+  const r28 = buildBenchmarkPlayerStateForRealm(28, { modEnabled: true });
+  delete r28.equipment.ring3;
+  delete r28.equipment.ring4;
+  equipCrafted(r28, 'weapon', 'eq_quasidi_abyss_halberd');
+  assertCanKill(structuredClone(r28), 'end_quasidi_1');
+  assertCanKill(structuredClone(r28), 'end_quasidi_10');
+
+  // Step 2: R29 strictly pre-CorpseEmperor / pre-Xiandi / pre-Jidao using crafted Dawn Halberd + Warden Pauldrons
+  const r29Xiandi = buildBenchmarkPlayerStateForRealm(29, { modEnabled: true });
+  equipCrafted(r29Xiandi, 'weapon', 'eq_xiandi_dawn_halberd');
+  equipCrafted(r29Xiandi, 'shoulder', 'eq_xiandi_warden_pauldrons');
+  equipCrafted(r29Xiandi, 'top', 'eq_xianwang_crown_armor');
+  equipCrafted(r29Xiandi, 'cloak', 'eq_quasidi_domain_cloak');
+  equipCrafted(r29Xiandi, 'shoes', 'eq_gale_feather_boots');
+  equipCrafted(r29Xiandi, 'necklace', 'eq_v4_xiangu_dao_necklace');
+  assertCanKill(structuredClone(r29Xiandi), 'special_boss_corpse_emperor');
+  assertCanKill(structuredClone(r29Xiandi), 'end_xiandi_10');
+
+  // Step 3: R29 pre-Coffin using crafted Jidao Ash Spear + Beyond Origin set (NO copper coffin, 0 beyondDao pills)
+  const r29Beyond = structuredClone(r29Xiandi);
+  equipCrafted(r29Beyond, 'weapon', 'eq_jidao_ash_spear');
+  equipCrafted(r29Beyond, 'cloak', 'eq_beyond_origin_warcloak');
+  equipCrafted(r29Beyond, 'shoes', 'eq_beyond_origin_greaves');
+  equipCrafted(r29Beyond, 'necklace', 'eq_beyond_origin_talisman');
+  assertCanKill(structuredClone(r29Beyond), 'end_jidao_10');
+  assertCanKill(structuredClone(r29Beyond), 'beyond_dao_10');
+  assertCanKill(structuredClone(r29Beyond), 'special_boss_copper_coffin_lord');
 });
