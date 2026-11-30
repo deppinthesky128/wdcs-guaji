@@ -1,0 +1,63 @@
+name: Sync to deppinthesky128.github.io
+
+on:
+  push:
+    branches: ["main"]
+    paths-ignore:
+      - ".github/**"
+  workflow_dispatch:
+
+concurrency:
+  group: "sync-to-pages"
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (!startsWith(github.event.head_commit.message, '[sync-') &&
+       !contains(github.event.head_commit.message, '[skip sync]'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check sync token
+        env:
+          SYNC_TOKEN: ${{ secrets.SYNC_REPO_TOKEN }}
+        run: |
+          if [ -z "$SYNC_TOKEN" ]; then
+            echo "::error::Missing repository secret SYNC_REPO_TOKEN (needs Contents: Read and write on deppinthesky128/deppinthesky128.github.io)."
+            exit 1
+          fi
+
+      - name: Checkout source (wdcs-guaji)
+        uses: actions/checkout@v4
+        with:
+          path: source
+
+      - name: Checkout target (deppinthesky128.github.io)
+        uses: actions/checkout@v4
+        with:
+          repository: deppinthesky128/deppinthesky128.github.io
+          ref: main
+          token: ${{ secrets.SYNC_REPO_TOKEN }}
+          path: target
+
+      - name: Sync files and push
+        run: |
+          rsync -av --delete \
+            --exclude='.git' \
+            --exclude='.github' \
+            source/ target/
+
+          cd target
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Target repository is already up to date."
+            exit 0
+          fi
+
+          SHORT_SHA="${GITHUB_SHA::7}"
+          git commit -m "[sync-from-wdcs-guaji] sync ${SHORT_SHA} [skip sync]"
+          git push origin main
