@@ -185,13 +185,106 @@ export function getRealmBenchmark(realmIndex: number): RealmMonsterBenchmark {
   return REALM_BALANCE_BENCHMARKS[clamped];
 }
 
+export interface BeyondR29TierCalibrationSpec {
+  category: 'jidao' | 'beyond_jidao';
+  hpStart: number;
+  hpEnd: number;
+  atkStart: number;
+  atkEnd: number;
+  defStart: number;
+  defEnd: number;
+  attackSpeedStart: number;
+  attackSpeedEnd: number;
+  ignoreDefStart: number;
+  ignoreDefEnd: number;
+  ignoreDodgeStart: number;
+  ignoreDodgeEnd: number;
+  critRedStart: number;
+  critRedEnd: number;
+}
+
 /**
- * Applies the R00-R29 Mod-enabled global numerical calibration to a MonsterDefinition.
+ * Stage 18.3-B-1 (B1-1 Scheme B: Standard Progressive Scale)
+ * Independent Mod-runtime calibration for post-R29 sequential boss ladders (`jidao`, `beyond_jidao`).
+ * - Completely independent of R00-R29 REALM_BALANCE_BENCHMARKS (never mapped to R29).
+ * - Leaves raw MONSTERS in endgameBossData.ts 100% untouched (Vanilla / Mod-OFF invariant).
+ * - Idempotent: computed strictly from seat index (1..10), never multiplies prior hp/atk/def.
+ */
+export const ENDGAME_BEYOND_CALIBRATION: Record<'jidao' | 'beyond_jidao', BeyondR29TierCalibrationSpec> = {
+  jidao: {
+    category: 'jidao',
+    hpStart: 1.2e37,
+    hpEnd: 4.8e37,
+    atkStart: 4.2e32,
+    atkEnd: 7.0e32,
+    defStart: 7.5e32,
+    defEnd: 2.0e33,
+    attackSpeedStart: 1.5,
+    attackSpeedEnd: 1.65,
+    ignoreDefStart: 0.52,
+    ignoreDefEnd: 0.6,
+    ignoreDodgeStart: 0.62,
+    ignoreDodgeEnd: 0.72,
+    critRedStart: 0.55,
+    critRedEnd: 0.64,
+  },
+  beyond_jidao: {
+    category: 'beyond_jidao',
+    hpStart: 2.0e41,
+    hpEnd: 8.0e41,
+    atkStart: 1.4e40,
+    atkEnd: 2.2e40,
+    defStart: 2.0e37,
+    defEnd: 4.5e37,
+    attackSpeedStart: 1.55,
+    attackSpeedEnd: 1.7,
+    ignoreDefStart: 0.58,
+    ignoreDefEnd: 0.66,
+    ignoreDodgeStart: 0.68,
+    ignoreDodgeEnd: 0.76,
+    critRedStart: 0.62,
+    critRedEnd: 0.7,
+  },
+};
+
+function interpolateGeometric(start: number, end: number, frac: number): number {
+  if (frac <= 0) return start;
+  if (frac >= 1) return end;
+  return start * Math.pow(end / start, frac);
+}
+
+function interpolateLinear(start: number, end: number, frac: number, decimals: number): number {
+  return Number((start + (end - start) * frac).toFixed(decimals));
+}
+
+function calibrateBeyondR29SequentialBoss(monster: MonsterDefinition): MonsterDefinition {
+  const cat = monster.bossCategory;
+  if (cat !== 'jidao' && cat !== 'beyond_jidao') return monster;
+  const spec = ENDGAME_BEYOND_CALIBRATION[cat];
+  const match = monster.id.match(/_(\d+)$/);
+  const seat = match ? Math.max(1, Math.min(10, Number(match[1]))) : 1;
+  const frac = (seat - 1) / 9;
+
+  return {
+    ...monster,
+    hp: Math.max(1, Math.round(interpolateGeometric(spec.hpStart, spec.hpEnd, frac))),
+    atk: Math.max(1, Math.round(interpolateGeometric(spec.atkStart, spec.atkEnd, frac))),
+    def: Math.max(1, Math.round(interpolateGeometric(spec.defStart, spec.defEnd, frac))),
+    attackSpeed: interpolateLinear(spec.attackSpeedStart, spec.attackSpeedEnd, frac, 2),
+    ignoreDefRate: interpolateLinear(spec.ignoreDefStart, spec.ignoreDefEnd, frac, 3),
+    ignoreDodgeRate: interpolateLinear(spec.ignoreDodgeStart, spec.ignoreDodgeEnd, frac, 3),
+    critDmgReduction: interpolateLinear(spec.critRedStart, spec.critRedEnd, frac, 3),
+  };
+}
+
+/**
+ * Applies the Mod-enabled global numerical calibration to a MonsterDefinition.
  * STRICT ISOLATION GUARANTEES:
  * 1) Only called when `perfect_zhetian` Mod is enabled (Vanilla is 100% untouched).
  * 2) V11 weird entities (`isV11WeirdEntity`) bypass global scaling 100%.
  * 3) Special bosses (`isSpecialBoss`) already carry their exact midpoint-calibrated stats directly.
- * 4) Beyond-R29 endgame tiers (`jidao`, `beyond_jidao`) stay independent of R00-R29 scaling.
+ * 4) Post-R29 sequential tiers (`jidao`, `beyond_jidao`) use their own independent progressive
+ *    calibration table (`ENDGAME_BEYOND_CALIBRATION`) rather than R00-R29 benchmarks.
  */
 export function applyModGlobalMonsterCalibration(
   monster: MonsterDefinition,
@@ -200,7 +293,7 @@ export function applyModGlobalMonsterCalibration(
   if (monster.isV11WeirdEntity) return monster;
   if (monster.isSpecialBoss) return monster;
   if (monster.bossCategory === 'jidao' || monster.bossCategory === 'beyond_jidao') {
-    return monster;
+    return calibrateBeyondR29SequentialBoss(monster);
   }
   // Keep starter tutorial bunny & friendly sparring targets gentle even with Mod ON
   if (monster.id === 'wild_rabbit' || monster.id === 'sparring_young_shihao') {
@@ -258,16 +351,17 @@ export function applyModGlobalMonsterCalibration(
     critDmgReduction = 0;
   }
 
-  const bossLevelMult =
-    monster.tier === 'boss' && !monster.bossCategory
+  const regionalLevelMult =
+    !monster.bossCategory &&
+    (monster.tier === 'boss' || monster.tier === 'elite' || monster.tier === 'normal')
       ? 1 + Math.max(0, monster.level ?? 0) / 100
       : 1;
 
   return {
     ...monster,
-    hp: Math.max(1, Math.round(tierBase.hp * scaleFactor * multiPhaseHpFactor * bossLevelMult)),
-    atk: Math.max(1, Math.round(tierBase.atk * scaleFactor * bossLevelMult)),
-    def: Math.max(1, Math.round(tierBase.def * scaleFactor * bossLevelMult)),
+    hp: Math.max(1, Math.round(tierBase.hp * scaleFactor * multiPhaseHpFactor * regionalLevelMult)),
+    atk: Math.max(1, Math.round(tierBase.atk * scaleFactor * regionalLevelMult)),
+    def: Math.max(1, Math.round(tierBase.def * scaleFactor * regionalLevelMult)),
     attackSpeed,
     ignoreDefRate,
     ignoreDodgeRate,

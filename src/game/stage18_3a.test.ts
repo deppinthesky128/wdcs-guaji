@@ -185,6 +185,10 @@ test('Stage 18.3-A P1 Test 3: Eliminate 0HP Post-Lethal Potion Resurrection Onli
     const s = buildBenchmarkPlayerStateForRealm(28, { modEnabled: true, mode: 'reachable' });
     delete s.equipment.ring3;
     delete s.equipment.ring4;
+    // Strip B1-2 R28 armor so this fixture remains an unarmored 0.60s lethal-hit victim for 0HP no-resurrection check
+    delete s.equipment.top;
+    delete s.equipment.shoes;
+    delete s.equipment.cloak;
     s.equipment.weapon = {
       uid: 'st183a_halberd',
       itemId: 'eq_quasidi_abyss_halberd',
@@ -315,18 +319,31 @@ test('Stage 18.3-A P1 Test 4: Discrete Attack Timing, Opening Skill Burst, Tie-B
     return calculateAndApplyOfflineProgress(s, sec, FIXED_RNG);
   };
 
-  // A. R28 honest online & offline retreat consistency across quasidi bosses & mieshi
-  const r28 = buildBenchmarkPlayerStateForRealm(28, { modEnabled: true, mode: 'reachable' });
-  delete r28.equipment.ring3;
-  delete r28.equipment.ring4;
-  equipItem(r28, 'weapon', 'eq_quasidi_abyss_halberd');
-  r28.combatBuild.activeStyleId = 'blade';
-  r28.settings.autoCastSkills = true;
+  // A. R28 honest online & offline parity: unarmored retreats cleanly; B1-2 crafted armor clears cleanly
+  const r28Unarmored = buildBenchmarkPlayerStateForRealm(28, { modEnabled: true, mode: 'reachable' });
+  delete r28Unarmored.equipment.ring3;
+  delete r28Unarmored.equipment.ring4;
+  delete r28Unarmored.equipment.top;
+  delete r28Unarmored.equipment.shoes;
+  delete r28Unarmored.equipment.cloak;
+  equipItem(r28Unarmored, 'weapon', 'eq_quasidi_abyss_halberd');
+  r28Unarmored.combatBuild.activeStyleId = 'blade';
+  r28Unarmored.settings.autoCastSkills = true;
   for (const bossId of ['end_quasidi_1', 'end_quasidi_5', 'end_quasidi_10', 'special_boss_mieshi']) {
-    const on = runOnline(r28, bossId);
-    const off = runOffline(r28, bossId, 20);
-    assert.equal(on.killed, false, `R28 online must honestly retreat vs ${bossId}`);
-    assert.ok(off && off.kills === 0 && off.retreatedSafely, `R28 offline must match online retreat vs ${bossId}`);
+    const on = runOnline(r28Unarmored, bossId);
+    const off = runOffline(r28Unarmored, bossId, 20);
+    assert.equal(on.killed, false, `Unarmored R28 online must honestly retreat vs ${bossId}`);
+    assert.ok(off && off.kills === 0 && off.retreatedSafely, `Unarmored R28 offline must match online retreat vs ${bossId}`);
+  }
+
+  const r28Armored = structuredClone(r28Unarmored);
+  equipItem(r28Armored, 'top', 'eq_quasidi_astral_armor');
+  equipItem(r28Armored, 'shoes', 'eq_quasidi_void_greaves');
+  for (const bossId of ['end_quasidi_1', 'end_quasidi_5', 'end_quasidi_10', 'special_boss_mieshi']) {
+    const on = runOnline(r28Armored, bossId);
+    const off = runOffline(r28Armored, bossId, 20);
+    assert.equal(on.killed, true, `B1-2 armored R28 opening online must survive & defeat ${bossId}`);
+    assert.ok(off && off.kills === 1 && !off.retreatedSafely, `B1-2 armored R28 opening offline must match online kill vs ${bossId}`);
   }
 
   // B. Pre-monsterInterval opening-burst 1-shot kills take 0 Boss damage (glass cannon parity check)

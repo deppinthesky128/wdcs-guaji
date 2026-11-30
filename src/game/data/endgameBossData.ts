@@ -217,7 +217,7 @@ export const ENDGAME_ITEMS: Record<string, ItemDefinition> = {
     description: '编织准仙帝领域星辉而成的至宝披风，兼顾巨额气血、防御与闪避。',
     sellPrice: 2800000,
     stackable: false,
-    baseStats: { def: 3.2e17, maxHp: 5.5e18, dodgeRate: 0.16, dmgReduction: 0.22 },
+    baseStats: { def: 1.6e20, maxHp: 3.2e20, dodgeRate: 0.16, dmgReduction: 0.24 },
     sourceHint: '诡异道祖黑域首领掉落',
   },
   eq_xiandi_eternal_robe: {
@@ -247,7 +247,7 @@ export const ENDGAME_ITEMS: Record<string, ItemDefinition> = {
     sourceHint: '高原祭道厄土十尊诡异始祖掉落',
   },
 
-  // ===== Stage 18.1 方案 A：R28/R29 可锻造前置过渡装备梯队（解除闭环死锁，不改动 Boss 面板） =====
+  // ===== Stage 18.1 方案 A + Stage 18.3-B-1 方案 C：R28/R29 可锻造前置过渡装备梯队 =====
   eq_quasidi_abyss_halberd: {
     id: 'eq_quasidi_abyss_halberd',
     name: '渊海劫光战戟',
@@ -259,8 +259,34 @@ export const ENDGAME_ITEMS: Record<string, ItemDefinition> = {
     description: '以仙王玉魄与准仙帝源石合铸的准仙帝开荒战戟，专为正面破防诡异道祖而锻。',
     sellPrice: 4200000,
     stackable: false,
-    baseStats: { atk: 1.2e19, def: 3.5e18, maxHp: 4.5e19, critRate: 0.2, armorPen: 0.28 },
+    baseStats: { atk: 3.0e19, def: 4.0e18, maxHp: 5.0e19, critRate: 0.2, armorPen: 0.28 },
     sourceHint: '工坊炼器 Lv.42（准仙帝源石 + 不朽仙王玉）',
+  },
+  eq_quasidi_astral_armor: {
+    id: 'eq_quasidi_astral_armor',
+    name: '渊海星穹道甲',
+    category: 'equipment',
+    rarity: 'immortal',
+    slot: 'top',
+    reqRealmIndex: 28,
+    description: '以准仙帝道源石与仙王玄玉合炼的准仙帝开荒重甲，承接诡异道祖黑域开荒核心生存职责。',
+    sellPrice: 4000000,
+    stackable: false,
+    baseStats: { def: 1.4e20, maxHp: 2.4e20, dmgReduction: 0.24 },
+    sourceHint: '工坊炼器 Lv.43（准仙帝道源石 + 仙王道冠玄玉 + 仙海本源道晶）',
+  },
+  eq_quasidi_void_greaves: {
+    id: 'eq_quasidi_void_greaves',
+    name: '踏渊星纹战靴',
+    category: 'equipment',
+    rarity: 'immortal',
+    slot: 'shoes',
+    reqRealmIndex: 28,
+    description: '铭刻道源星纹的准仙帝开荒战靴，填补高阶战靴生存断层并兼顾攻伐破防与闪避身法。',
+    sellPrice: 3600000,
+    stackable: false,
+    baseStats: { atk: 1.4e19, def: 8.0e19, maxHp: 1.3e20, dodgeRate: 0.15, attackSpeed: 0.22, moveSpeed: 96 },
+    sourceHint: '工坊炼器 Lv.44（准仙帝道源石 + 仙王道冠玄玉 + 仙海本源道晶）',
   },
   eq_xiandi_warden_pauldrons: {
     id: 'eq_xiandi_warden_pauldrons',

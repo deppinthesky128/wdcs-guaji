@@ -429,6 +429,26 @@ test('Group B Test 7: Stage C & D R00–R29 Monster Calibration, 2X:5X:50X Ratio
   const ape = getDisplayMonster(modState, 'baiduan_stone_ape')!;
   const kunpengBoss = getDisplayMonster(modState, 'kunpeng_remnant')!;
   assert.ok(kunpengBoss.hp > ape.hp, 'kunpeng_remnant Lv.125 must exceed baiduan_stone_ape Lv.118');
+
+  // Verify regional normal & elite monsters also scale by (1 + level%) while treasure monsters stay excluded
+  const gwRealm = MAPS['great_wilderness'].unlockCondition?.minRealmIndex ?? 0;
+  const gwGrad = getIntraRealmMapGradient('great_wilderness', MAPS).factor;
+  const gwNormalBase = REALM_BALANCE_BENCHMARKS[gwRealm].normal;
+  const gwEliteBase = REALM_BALANCE_BENCHMARKS[gwRealm].elite;
+  const gwBoar = getDisplayMonster(modState, 'wilderness_scaled_boar')!; // Lv.80 normal
+  const gwRoc = getDisplayMonster(modState, 'wilderness_azure_roc')!; // Lv.85 normal
+  const gwLion = getDisplayMonster(modState, 'wilderness_golden_lion')!; // Lv.89 elite
+  const gwDragon = getDisplayMonster(modState, 'wilderness_flood_dragon')!; // Lv.91 elite
+  assert.equal(gwBoar.hp, Math.round(gwNormalBase.hp * gwGrad * (1 + gwBoar.level / 100)));
+  assert.equal(gwRoc.hp, Math.round(gwNormalBase.hp * gwGrad * (1 + gwRoc.level / 100)));
+  assert.ok(gwRoc.hp > gwBoar.hp && gwRoc.atk > gwBoar.atk && gwRoc.def > gwBoar.def);
+  assert.equal(gwLion.hp, Math.round(gwEliteBase.hp * gwGrad * (1 + gwLion.level / 100)));
+  assert.equal(gwDragon.hp, Math.round(gwEliteBase.hp * gwGrad * (1 + gwDragon.level / 100)));
+  assert.ok(gwDragon.hp > gwLion.hp && gwDragon.atk > gwLion.atk && gwDragon.def > gwLion.def);
+
+  const bambooGrad = getIntraRealmMapGradient('bamboo_forest', MAPS).factor;
+  const fox = getDisplayMonster(modState, 'jade_spirit_fox')!; // Lv.5 treasure (excluded from level mult)
+  assert.equal(fox.hp, Math.round(Math.round(REALM_BALANCE_BENCHMARKS[0].normal.hp * 0.85) * bambooGrad));
 });
 
 test('Group B Test 8: Stage E 14 Special Bosses Individual Verification & V11-R2 Preservation', () => {
