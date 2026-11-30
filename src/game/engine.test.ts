@@ -404,6 +404,14 @@ import {
 } from './systems/bossPhaseEngine';
 import { evaluateV11PowerReadiness } from './systems/v11PowerAuditSystem';
 import {
+  applyV11PhaseDamageCompression,
+  computeEffectiveV11WeirdDmgBonus,
+  computeV11WeirdDamageMultiplier,
+  getV11CorruptionDamageTakenMult,
+  V11_WEIRD_DMG_HARD_CAP,
+  V11_WEIRD_DMG_SOFT_CAP,
+} from './systems/v11CombatBalance';
+import {
   CURRENT_MOD_SCHEMA_VERSION,
   migrateGameStateModSchema,
 } from './systems/modSaveMigration';
@@ -10941,3 +10949,409 @@ test('Stage 17 V11-R1 Test 217: Unified Combat Defeat Safe Retreat Destination (
   assert.equal(fallbackRes.isV11SafeHub, false);
   assert.ok(Boolean(mapsWithoutV11Hub[fallbackRes.mapId]), 'Fallback mapId MUST exist in map registry');
 });
+
+// =========================================================================
+// Stage 17 V11-R2 Regression Tests (Tests 218-221):
+// Combat Numerical Balance, Equipment Scaling, Weird Damage Cap/Resist,
+// Sample A0/A+/B/C+ Matrix, Calibrated Power Audit & Online/Offline Parity
+// =========================================================================
+
+function makeV11R2SeededRng(seed: number): () => number {
+  let s = seed >>> 0;
+  return () => {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+
+function buildV11R2SampleState(kind: 'A0' | 'A+' | 'B' | 'C0' | 'C+'): GameState {
+  const s = createInitialGameState(`v11_r2_sample_${kind}`, 2000);
+  toggleModPack(s, 'perfect_zhetian', true);
+  s.stage = 'immortal';
+  s.realmIndex = kind === 'C0' || kind === 'C+' ? 28 : 27;
+  s.level = 320;
+  s.spiritRoot.awakened = true;
+  for (const sk of Object.values(s.skills)) {
+    sk.level = Math.max(sk.level, 95);
+  }
+  s.unlockedMaps = Object.keys(MAPS);
+  for (const fl of [
+    'flag_v8_immortal_entered',
+    'flag_v9_sea_of_realms_coords',
+    'flag_v9_dam_overlook_done',
+    'flag_v11_above_heavens_coords',
+  ]) {
+    if (!s.lore.plotFlags.includes(fl)) s.lore.plotFlags.push(fl);
+  }
+  assert.equal(enterAboveHeavens(s, 1000).ok, true);
+
+  const allowedTiers =
+    kind === 'A0' || kind === 'A+'
+      ? ['R', 'SR', 'SSR']
+      : kind === 'B'
+        ? ['R', 'SR', 'SSR', 'UR', 'EX', 'EX+']
+        : ['R', 'SR', 'SSR', 'UR'];
+  s.talents = { entries: {} };
+  for (const t of Object.values(TALENTS)) {
+    if (allowedTiers.includes(t.tier)) {
+      s.talents.entries[t.id] = {
+        id: t.id,
+        unlocked: true,
+        active: true,
+        comprehension: 100,
+        unlockedAt: 1000,
+      };
+    }
+  }
+
+  const equipDirect = (itemId: string, enhanceLevel: number) => {
+    const def = ITEMS[itemId];
+    assert.ok(def && def.slot, `Expected registered equipment ${itemId}`);
+    s.equipment[def.slot!] = {
+      uid: `r2_${itemId}_${enhanceLevel}`,
+      itemId,
+      quantity: 1,
+      rarity: def.rarity,
+      enhanceLevel,
+      locked: false,
+    };
+  };
+
+  if (ITEMS['eq_v10_dam_warden_sword']) {
+    equipDirect('eq_v10_dam_warden_sword', 5);
+  }
+
+  const ah = s.aboveHeavens!;
+  ah.v11Corruption = 0;
+
+  if (kind === 'A0' || kind === 'C0') {
+    for (const p of V11_SOURCE_REFINEMENT_PATHS) ah.v11SourceRefinement[p.id] = 0;
+    ah.v11CompletedSealStages = [];
+  } else if (kind === 'A+') {
+    equipDirect('eq_v11_jade_source_crown', 3);
+    equipDirect('eq_v11_origin_barrier_robe', 3);
+    equipDirect('eq_v11_weird_bane_belt', 3);
+    equipDirect('eq_v11_seal_origin_sword', 3);
+    for (const p of V11_SOURCE_REFINEMENT_PATHS) ah.v11SourceRefinement[p.id] = 6;
+    ah.v11CompletedSealStages = V11_SEAL_STAGES.slice(0, 4).map((x) => x.stage);
+  } else if (kind === 'B') {
+    equipDirect('eq_v11_jade_source_crown', 5);
+    equipDirect('eq_v11_origin_barrier_robe', 5);
+    equipDirect('eq_v11_weird_bane_belt', 5);
+    equipDirect('eq_v11_seal_origin_sword', 5);
+    equipDirect('eq_v11_beginningless_ring', 5);
+    for (const p of V11_SOURCE_REFINEMENT_PATHS) ah.v11SourceRefinement[p.id] = p.maxLevel;
+    ah.v11CompletedSealStages = V11_SEAL_STAGES.map((x) => x.stage);
+  } else if (kind === 'C+') {
+    equipDirect('eq_v11_jade_source_crown', 3);
+    equipDirect('eq_v11_origin_barrier_robe', 3);
+    equipDirect('eq_v11_weird_bane_belt', 3);
+    equipDirect('eq_v11_seal_origin_sword', 3);
+    for (const p of V11_SOURCE_REFINEMENT_PATHS) ah.v11SourceRefinement[p.id] = 5;
+    ah.v11CompletedSealStages = V11_SEAL_STAGES.slice(0, 3).map((x) => x.stage);
+  }
+
+  const st = computeDerivedStats(s);
+  s.currentHp = st.maxHp;
+  s.currentQi = st.maxQi;
+  return s;
+}
+
+function runV11R2OnlineEncounter(
+  kind: 'A0' | 'A+' | 'B' | 'C0' | 'C+',
+  monsterId: string,
+  seed = 20261129
+): {
+  outcome: 'WIN' | 'HP_LOSS' | 'CORR_RETREAT' | 'TIMEOUT';
+  elapsedSec: number;
+  phasesTriggered: number;
+} {
+  const rng = makeV11R2SeededRng(seed);
+  const s = buildV11R2SampleState(kind);
+  const mon = MONSTERS[monsterId];
+  assert.ok(mon, `Expected monster ${monsterId}`);
+  assert.equal(startCombatActivity(s, mon.mapId, monsterId, false).ok, true);
+  const startKills = s.statsTracker.totalKills;
+  let t = 0;
+  let phasesTriggered = 1;
+  while (t < 240) {
+    tickGame(s, 0.25, rng);
+    t += 0.25;
+    const bp = s.combat?.bossPhaseState;
+    if (bp && bp.triggeredPhaseIndices.length > phasesTriggered) {
+      phasesTriggered = bp.triggeredPhaseIndices.length;
+    }
+    if (s.statsTracker.totalKills > startKills) {
+      return { outcome: 'WIN', elapsedSec: t, phasesTriggered };
+    }
+    if (s.activity.type !== 'combat') {
+      const corrRetreat = (s.aboveHeavens?.v11Corruption ?? 0) >= 65 && s.currentHp > 1;
+      return {
+        outcome: corrRetreat ? 'CORR_RETREAT' : 'HP_LOSS',
+        elapsedSec: t,
+        phasesTriggered,
+      };
+    }
+  }
+  return { outcome: 'TIMEOUT', elapsedSec: t, phasesTriggered };
+}
+
+test('Stage 17 V11-R2 Test 218: Weird Damage Soft/Hard Cap, Boss Weird Resist, Phase Compression & Smooth V11 Equipment Scaling', () => {
+  // 1) Weird damage soft cap (0.60), diminishing returns (50%), hard cap (0.90), and NaN/negative guards
+  assert.equal(computeEffectiveV11WeirdDmgBonus(0), 0);
+  assert.equal(computeEffectiveV11WeirdDmgBonus(-0.5), 0);
+  assert.equal(computeEffectiveV11WeirdDmgBonus(Number.NaN), 0);
+  assert.equal(computeEffectiveV11WeirdDmgBonus(Number.POSITIVE_INFINITY), 0);
+  assert.equal(computeEffectiveV11WeirdDmgBonus(0.45), 0.45, 'Below soft cap must be 100% linear');
+  assert.equal(computeEffectiveV11WeirdDmgBonus(V11_WEIRD_DMG_SOFT_CAP), V11_WEIRD_DMG_SOFT_CAP);
+  assert.equal(
+    computeEffectiveV11WeirdDmgBonus(0.9),
+    0.75,
+    'Between soft cap 0.60 and 1.20 excess must apply 50% efficiency'
+  );
+  assert.equal(
+    computeEffectiveV11WeirdDmgBonus(1.2),
+    V11_WEIRD_DMG_HARD_CAP,
+    'At 1.20 raw weirdDmgBonus must reach exact hard cap 0.90'
+  );
+  assert.equal(
+    computeEffectiveV11WeirdDmgBonus(9.99),
+    V11_WEIRD_DMG_HARD_CAP,
+    'Extreme raw weirdDmgBonus must never exceed hard cap 0.90'
+  );
+
+  // 2) Weird damage multiplier: 1.0 for non-V11 monsters, attenuated by v11WeirdDmgResist for V11 Bosses
+  const nonV11Mob = Object.values(MONSTERS).find((m) => !m.isV11WeirdEntity)!;
+  const v11Normal = MONSTERS['v11_mob_mist_puppet'];
+  const v11Final = MONSTERS[V11_FINAL_BOSS_ID];
+  const v11Hidden = MONSTERS[V11_HIDDEN_BOSS_ID];
+  assert.equal(computeV11WeirdDamageMultiplier(0.9, nonV11Mob), 1, 'Non-V11 monsters MUST receive exact 1.0x');
+  assert.equal(computeV11WeirdDamageMultiplier(0.8, v11Normal), 1.8, 'Normal V11 mob with 0% resist gets full effective bonus');
+  assert.ok(
+    Math.abs(computeV11WeirdDamageMultiplier(0.8, v11Final) - (1 + 0.8 * (1 - 0.35))) < 1e-9,
+    'Final Boss 35% weird resist must attenuate weirdDmgBonus cleanly'
+  );
+  assert.ok(
+    Math.abs(computeV11WeirdDamageMultiplier(0.8, v11Hidden) - (1 + 0.8 * (1 - 0.45))) < 1e-9,
+    'Hidden Boss 45% weird resist must attenuate weirdDmgBonus cleanly'
+  );
+
+  // 3) Soft phase damage compression: no-op on non-V11, linear below cap, strictly monotonic above cap
+  assert.equal(applyV11PhaseDamageCompression(1e18, nonV11Mob), 1e18, 'Non-V11 monster MUST bypass phase compression');
+  const finalCap = v11Final.hp * (v11Final.v11PhaseDamageCapPct ?? 0);
+  assert.ok(finalCap > 0, 'Final Boss must define v11PhaseDamageCapPct');
+  assert.equal(
+    applyV11PhaseDamageCompression(finalCap * 0.75, v11Final),
+    finalCap * 0.75,
+    'Damage below cap must remain 100% linear'
+  );
+  const c1 = applyV11PhaseDamageCompression(finalCap * 2, v11Final);
+  const c2 = applyV11PhaseDamageCompression(finalCap * 10, v11Final);
+  const c3 = applyV11PhaseDamageCompression(finalCap * 100, v11Final);
+  assert.ok(c1 > finalCap && c2 > c1 && c3 > c2, 'Compression must remain strictly monotonic (stronger builds still deal more damage)');
+  assert.ok(c3 < v11Final.hp * 0.12, 'Even 100x-cap overkill hit must not 1-shot a full 25% Boss phase');
+  assert.equal(applyV11PhaseDamageCompression(Number.NaN, v11Final), 0);
+
+  // 4) Smooth V11 equipment lift on Sample A0 (no +876%..+8801% explosion, no weapon critRate downgrade)
+  const baseA0 = buildV11R2SampleState('A0');
+  const baseStats = computeDerivedStats(baseA0);
+  const v11GearIds = [
+    'eq_v11_jade_source_crown',
+    'eq_v11_origin_barrier_robe',
+    'eq_v11_weird_bane_belt',
+    'eq_v11_seal_origin_sword',
+    'eq_v11_beginningless_ring',
+  ];
+  for (const id of v11GearIds) {
+    const sSingle = buildV11R2SampleState('A0');
+    const def = ITEMS[id];
+    sSingle.equipment[def.slot!] = {
+      uid: `t_${id}`,
+      itemId: id,
+      quantity: 1,
+      rarity: def.rarity,
+      enhanceLevel: 5,
+      locked: false,
+    };
+    const st = computeDerivedStats(sSingle);
+    const atkLift = st.atk / baseStats.atk - 1;
+    assert.ok(atkLift >= 0.05 && atkLift <= 0.45, `${id} +5 ATK lift ${(atkLift * 100).toFixed(1)}% must stay in smooth 5%..45% range`);
+    if (id === 'eq_v11_seal_origin_sword') {
+      assert.ok(
+        st.critRate >= baseStats.critRate - 0.02,
+        'Equipping V11 primordial sword MUST NOT downgrade critRate compared to V10 sword'
+      );
+    }
+  }
+  const sFullSet = buildV11R2SampleState('A0');
+  for (const id of v11GearIds) {
+    const def = ITEMS[id];
+    sFullSet.equipment[def.slot!] = {
+      uid: `full_${id}`,
+      itemId: id,
+      quantity: 1,
+      rarity: def.rarity,
+      enhanceLevel: 5,
+      locked: false,
+    };
+  }
+  const fullStats = computeDerivedStats(sFullSet);
+  const fullAtkLift = fullStats.atk / baseStats.atk - 1;
+  assert.ok(fullAtkLift >= 0.7 && fullAtkLift <= 1.5, `Full 5-set +5 ATK lift ${(fullAtkLift * 100).toFixed(1)}% must stay in 70%..150%`);
+
+  // 5) Full B-sample bonuses respect hard cap <= 90%
+  const bState = buildV11R2SampleState('B');
+  const bBonuses = evaluateAboveHeavensBonuses(bState);
+  assert.ok(bBonuses.rawWeirdDmgBonus > V11_WEIRD_DMG_SOFT_CAP);
+  assert.ok(bBonuses.weirdDmgBonus < bBonuses.rawWeirdDmgBonus, 'Diminishing returns must engage above 60% raw weirdDmgBonus');
+  assert.ok(bBonuses.weirdDmgBonus <= V11_WEIRD_DMG_HARD_CAP);
+});
+
+test('Stage 17 V11-R2 Test 219: Deterministic Sample A0 / A+ / B / C+ Combat Matrix Across All 5 V11 Enemy Tiers', () => {
+  // 1) Sample A0 (fresh entry IK): clears outer normal/elite & first 2-phase Boss, fails mid/final/hidden Bosses
+  assert.equal(runV11R2OnlineEncounter('A0', 'v11_mob_mist_puppet').outcome, 'WIN');
+  assert.equal(runV11R2OnlineEncounter('A0', 'v11_elite_mist_hound').outcome, 'WIN');
+  const a0Ferry = runV11R2OnlineEncounter('A0', 'v11_boss_ashen_ferryman');
+  assert.equal(a0Ferry.outcome, 'WIN');
+  assert.equal(a0Ferry.phasesTriggered, 2);
+  assert.equal(runV11R2OnlineEncounter('A0', 'v11_boss_mirror_warden').outcome, 'HP_LOSS');
+  assert.equal(runV11R2OnlineEncounter('A0', V11_FINAL_BOSS_ID).outcome, 'HP_LOSS');
+  assert.equal(runV11R2OnlineEncounter('A0', V11_HIDDEN_BOSS_ID).outcome, 'HP_LOSS');
+
+  // 2) Sample A+ (normal V11 progression IK): clears all main Bosses & 1000T Final Boss (all 4 phases), fails 5000T Hidden Boss
+  assert.equal(runV11R2OnlineEncounter('A+', 'v11_boss_mirror_warden').outcome, 'WIN');
+  assert.equal(runV11R2OnlineEncounter('A+', 'v11_boss_corridor_herald').outcome, 'WIN');
+  const aPlusFinal = runV11R2OnlineEncounter('A+', V11_FINAL_BOSS_ID);
+  assert.equal(aPlusFinal.outcome, 'WIN', 'V11-progressed regular IK (Sample A+) MUST clear 1000T Final Boss');
+  assert.equal(aPlusFinal.phasesTriggered, 4, 'Sample A+ must experience all 4 Final Boss phases');
+  assert.ok(aPlusFinal.elapsedSec >= 35 && aPlusFinal.elapsedSec <= 95, `A+ Final Boss TTK (${aPlusFinal.elapsedSec}s) must sit in 35..95s`);
+  assert.equal(
+    runV11R2OnlineEncounter('A+', V11_HIDDEN_BOSS_ID).outcome,
+    'HP_LOSS',
+    '5000T Hidden Boss must remain beyond regular main-story Sample A+'
+  );
+
+  // 3) Sample B (Maxed IK) & Sample C+ (Early QE): clear Final Boss faster than A+ (not 10s melt) AND clear 5000T Hidden Boss (not 11.7s melt)
+  const bFinal = runV11R2OnlineEncounter('B', V11_FINAL_BOSS_ID);
+  const cFinal = runV11R2OnlineEncounter('C+', V11_FINAL_BOSS_ID);
+  assert.equal(bFinal.outcome, 'WIN');
+  assert.equal(cFinal.outcome, 'WIN');
+  assert.equal(bFinal.phasesTriggered, 4);
+  assert.equal(cFinal.phasesTriggered, 4);
+  assert.ok(bFinal.elapsedSec < aPlusFinal.elapsedSec, 'Maxed IK must clear Final Boss faster than regular A+');
+  assert.ok(bFinal.elapsedSec >= 22 && cFinal.elapsedSec >= 22, 'Final Boss must NOT collapse into ~10s phase-skip melt');
+
+  const bHidden = runV11R2OnlineEncounter('B', V11_HIDDEN_BOSS_ID);
+  const cHidden = runV11R2OnlineEncounter('C+', V11_HIDDEN_BOSS_ID);
+  assert.equal(bHidden.outcome, 'WIN', 'Maxed IK (Sample B) must be able to clear 5000T Hidden Boss');
+  assert.equal(cHidden.outcome, 'WIN', 'Progressed Early QE (Sample C+) must be able to clear 5000T Hidden Boss');
+  assert.equal(bHidden.phasesTriggered, 4);
+  assert.equal(cHidden.phasesTriggered, 4);
+  assert.ok(bHidden.elapsedSec >= 38 && cHidden.elapsedSec >= 38, 'Hidden Boss must be a sustained >= 38s 4-phase fight, not ~11.7s melt');
+});
+
+test('Stage 17 V11-R2 Test 220: Calibrated Read-Only v11PowerAuditSystem Alignment & Zero Cultivation-Rate Pollution', () => {
+  const a0 = buildV11R2SampleState('A0');
+  const aPlus = buildV11R2SampleState('A+');
+  const b = buildV11R2SampleState('B');
+  const c0 = buildV11R2SampleState('C0');
+  const cPlus = buildV11R2SampleState('C+');
+
+  // 1) Strictly read-only guarantee
+  const snapBefore = JSON.stringify(aPlus);
+  const aPlusFinalAudit = evaluateV11PowerReadiness(aPlus, { monsterId: V11_FINAL_BOSS_ID });
+  assert.equal(JSON.stringify(aPlus), snapBefore, 'evaluateV11PowerReadiness MUST NOT mutate state');
+
+  // 2) V11 gear + weirdDmgBonus visibly improve effectiveDps, weirdDmgEffectivePct & estimatedTtkSec
+  const a0FinalAudit = evaluateV11PowerReadiness(a0, { monsterId: V11_FINAL_BOSS_ID });
+  assert.ok(aPlusFinalAudit.effectiveDps > a0FinalAudit.effectiveDps * 2);
+  assert.ok(aPlusFinalAudit.weirdDmgEffectivePct > 50 && a0FinalAudit.weirdDmgEffectivePct === 0);
+  assert.ok(aPlusFinalAudit.estimatedTtkSec < a0FinalAudit.estimatedTtkSec);
+  assert.ok(aPlusFinalAudit.dpsReadinessRatio > 0 && aPlusFinalAudit.survivabilityRatio > 0);
+
+  // 3) Audit status aligns with real combat outcomes
+  assert.equal(a0FinalAudit.status, 'warning');
+  assert.ok(aPlusFinalAudit.status === 'recommended' || aPlusFinalAudit.status === 'ready');
+  assert.equal(evaluateV11PowerReadiness(a0, { monsterId: V11_HIDDEN_BOSS_ID }).status, 'hiddenChallenge');
+  assert.equal(evaluateV11PowerReadiness(aPlus, { monsterId: V11_HIDDEN_BOSS_ID }).status, 'hiddenChallenge');
+  assert.equal(evaluateV11PowerReadiness(b, { monsterId: V11_HIDDEN_BOSS_ID }).status, 'ready');
+  assert.equal(evaluateV11PowerReadiness(cPlus, { monsterId: V11_HIDDEN_BOSS_ID }).status, 'ready');
+
+  // 4) Corruption headroom reflected on 0%-resist C0 vs 50%-resist C+ on Hidden Boss
+  const c0HiddenAudit = evaluateV11PowerReadiness(c0, { monsterId: V11_HIDDEN_BOSS_ID });
+  const cPlusHiddenAudit = evaluateV11PowerReadiness(cPlus, { monsterId: V11_HIDDEN_BOSS_ID });
+  assert.ok(
+    c0HiddenAudit.survivalSec < cPlusHiddenAudit.survivalSec,
+    'Zero corruption-resist C0 must show tighter survival window than 50%-resist C+'
+  );
+
+  // 5) Inflating cultivationRate (spirit root / comprehension buffs) MUST NOT pollute V11 combat readiness
+  const baseEval = evaluateV11PowerReadiness(aPlus, { monsterId: V11_FINAL_BOSS_ID });
+  const baseDerived = computeDerivedStats(aPlus);
+  const inflated = buildV11R2SampleState('A+');
+  inflated.spiritRoot.roots = [{ element: 'metal', quality: 'heavenly', purity: 100 }];
+  const inflatedDerived = computeDerivedStats(inflated);
+  assert.ok(
+    inflatedDerived.cultivationRate > baseDerived.cultivationRate,
+    'Test setup must genuinely increase cultivationRate'
+  );
+  const inflatedEval = evaluateV11PowerReadiness(inflated, { monsterId: V11_FINAL_BOSS_ID });
+  assert.equal(inflatedEval.effectiveDps, baseEval.effectiveDps, 'cultivationRate must NEVER inflate effectiveDps');
+  assert.equal(inflatedEval.estimatedTtkSec, baseEval.estimatedTtkSec, 'cultivationRate must NEVER alter estimatedTtkSec');
+  assert.equal(inflatedEval.readinessScore, baseEval.readinessScore, 'cultivationRate must NEVER inflate readinessScore');
+});
+
+test('Stage 17 V11-R2 Test 221: Online vs Offline Multi-Phase Parity, Zero Duplicate Rewards & Strict V1-V10 Isolation', () => {
+  // 1) Online vs Offline outcome, phases, and TTK parity across A0, A+, B, C+
+  const cases: Array<{ kind: 'A0' | 'A+' | 'B' | 'C+'; bossId: string; expectWin: boolean }> = [
+    { kind: 'A0', bossId: V11_FINAL_BOSS_ID, expectWin: false },
+    { kind: 'A+', bossId: V11_FINAL_BOSS_ID, expectWin: true },
+    { kind: 'B', bossId: V11_FINAL_BOSS_ID, expectWin: true },
+    { kind: 'C+', bossId: V11_FINAL_BOSS_ID, expectWin: true },
+    { kind: 'A+', bossId: V11_HIDDEN_BOSS_ID, expectWin: false },
+    { kind: 'B', bossId: V11_HIDDEN_BOSS_ID, expectWin: true },
+    { kind: 'C+', bossId: V11_HIDDEN_BOSS_ID, expectWin: true },
+  ];
+
+  for (const tc of cases) {
+    const on = runV11R2OnlineEncounter(tc.kind, tc.bossId, 20261129);
+    const offState = buildV11R2SampleState(tc.kind);
+    const mon = MONSTERS[tc.bossId];
+    const offStats = computeDerivedStats(offState);
+    const off = simulateOfflineMultiPhaseBossEncounter(offState, mon, offStats, 240);
+    assert.equal(on.outcome === 'WIN', tc.expectWin, `Online ${tc.kind} vs ${tc.bossId} outcome mismatch`);
+    assert.equal(off.won, tc.expectWin, `Offline ${tc.kind} vs ${tc.bossId} outcome mismatch`);
+    if (tc.expectWin) {
+      assert.equal(off.phasesTriggered, on.phasesTriggered, `Phase count parity failed on ${tc.kind} vs ${tc.bossId}`);
+      const relDiff = Math.abs(on.elapsedSec - off.elapsedSec) / Math.max(1, on.elapsedSec);
+      assert.ok(
+        relDiff <= 0.2,
+        `Online (${on.elapsedSec}s) vs Offline (${off.elapsedSec}s) TTK diff ${(relDiff * 100).toFixed(1)}% exceeded 20% on ${tc.kind} vs ${tc.bossId}`
+      );
+    }
+  }
+
+  // 2) Offline Final Boss defeat awards plot flag & kill cleanly without duplicates
+  const offClear = buildV11R2SampleState('A+');
+  assert.equal(startCombatActivity(offClear, MONSTERS[V11_FINAL_BOSS_ID].mapId, V11_FINAL_BOSS_ID, false).ok, true);
+  const offRep = calculateAndApplyOfflineProgress(offClear, 300, () => 0.5);
+  assert.ok(offRep && offRep.kills === 1, 'Offline multi-phase Boss kill must settle exactly 1 victory');
+  const flagCount = offClear.lore.plotFlags.filter((f) => f === 'flag_v11_boss_source_reflection_sealed').length;
+  assert.equal(flagCount, 1, 'onDefeatPlotFlags must never duplicate');
+
+  // 3) Strict V1-V10 isolation: non-V11 monsters get exact 1.0 weird & corruption damageTaken multipliers
+  const highCorrState = buildV11R2SampleState('B');
+  highCorrState.aboveHeavens!.v11Corruption = 75;
+  const v10Mob = Object.values(MONSTERS).find((m) => MAPS[m.mapId]?.regionGroup === 'ultimate_ancient_land')!;
+  const v1Mob = Object.values(MONSTERS).find((m) => m.mapId === 'bamboo_forest')!;
+  assert.equal(computeV11WeirdDamageMultiplier(0.9, v10Mob), 1);
+  assert.equal(computeV11WeirdDamageMultiplier(0.9, v1Mob), 1);
+  assert.equal(getV11CorruptionDamageTakenMult(highCorrState, v10Mob, v10Mob.mapId), 1);
+  assert.equal(getV11CorruptionDamageTakenMult(highCorrState, v1Mob, v1Mob.mapId), 1);
+  assert.ok(
+    getV11CorruptionDamageTakenMult(highCorrState, MONSTERS[V11_FINAL_BOSS_ID], MONSTERS[V11_FINAL_BOSS_ID].mapId) > 1,
+    'High corruption MUST increase incoming damage against V11 weird entities in V11 maps'
+  );
+  assert.equal(highCorrState.aboveHeavens!.canonUltimateTrueBodiesUntouched, true, 'Canon boundary flag must stay intact');
+});
+

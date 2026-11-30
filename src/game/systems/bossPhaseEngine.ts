@@ -8,6 +8,12 @@ import {
   MonsterDefinition,
 } from '../types';
 import {
+  applyV11PhaseDamageCompression,
+  computeExpectedActiveSkillMult,
+  computeV11WeirdDamageMultiplier,
+  getV11CorruptionDamageTakenMult,
+} from './v11CombatBalance';
+import {
   applyV11CorruptionBurst,
   computeV11CorruptionRatePerSec,
   settleV11CorruptionExposure,
@@ -250,10 +256,18 @@ export function simulateOfflineMultiPhaseBossEncounter(
   const stepSec = 0.5;
   const simCapSec = Math.min(Math.max(1, maxDurationSec), 1800);
   const playerInterval = Math.max(0.35, 1 / Math.max(0.3, stats.attackSpeed));
-  const v11WeirdMult = monster.isV11WeirdEntity ? 1 + (stats.v11WeirdDmgBonus ?? 0) : 1;
-  const v11CorruptPenalty = monster.isV11WeirdEntity ? (stats.v11CorruptionPenaltyMult ?? 1) : 1;
-  const expectedCritMult = 1 + stats.critRate * (Math.max(1.1, stats.critDmg * (1 - (monster.critDmgReduction ?? 0))) - 1);
-  const expectedComboMult = 1 + stats.comboRate * 0.65;
+  const v11WeirdMult = computeV11WeirdDamageMultiplier(stats.v11WeirdDmgBonus ?? 0, monster);
+  const critReduction = Math.max(0, Math.min(0.95, monster.critDmgReduction ?? 0));
+  const effectiveCritMult = 1 + Math.max(0, stats.critDmg - 1) * (1 - critReduction);
+  const expectedCritMult = 1 + Math.max(0, Math.min(1, stats.critRate)) * (effectiveCritMult - 1);
+  const comboWeight = stats.activeStyleId === 'sword' || stats.kunpengStage >= 4 ? 0.48 : 0.35;
+  const expectedComboMult = 1 + Math.max(0, stats.comboRate) * comboWeight;
+  const expectedSkillMult = computeExpectedActiveSkillMult(state, stats);
+  const effectiveHit = Math.max(0.55, Math.min(0.98, stats.hitRate - monster.dodgeRate * 0.6));
+  const effectiveDefFactor = Math.max(0.15, 1 - stats.armorPen);
+  const weaponDef = state.equipment.weapon ? ITEMS[state.equipment.weapon.itemId] : undefined;
+  const hasSwordQi =
+    stats.swordQiDmg > 0 && (stats.activeStyleId === 'sword' || weaponDef?.weaponType === 'sword');
   const mapRatePerSec = computeV11CorruptionRatePerSec(state, monster.mapId);
 
   const tryAutoHeal = (): boolean => {
@@ -298,13 +312,25 @@ export function simulateOfflineMultiPhaseBossEncounter(
       }
     }
 
+    // Dynamic V11 corruption combat & incoming damage multipliers
+    const v11CorruptPenalty = monster.isV11WeirdEntity
+      ? (stats.v11CorruptionPenaltyMult ?? 1)
+      : 1;
+    const v11DmgTakenMult = getV11CorruptionDamageTakenMult(state, monster, monster.mapId);
+
     // 2. Tick Boss invulnerability & active skills
     const effStats = getEffectiveBossStats(monster, runtime);
     const skillTick = tickBossPhaseTimers(monster, runtime, dt);
     if (skillTick.triggeredSkill) {
       const sk = skillTick.triggeredSkill;
-      const effPlayerDef = stats.def * (1 - Math.min(0.75, effStats.ignoreDefRate + (sk.ignoreDefBonus ?? 0)));
-      const rawBossDmg = Math.max(1, (effStats.atk * sk.dmgMultiplier - effPlayerDef * 0.5) * (1 - stats.dmgReduction));
+      const ignoreDef = Math.max(0, Math.min(0.95, effStats.ignoreDefRate + (sk.ignoreDefBonus ?? 0)));
+      const effPlayerDef = Math.max(0, stats.def * (1 - ignoreDef));
+      const rawBossDmg = Math.max(
+        1,
+        (effStats.atk * sk.dmgMultiplier - effPlayerDef * 0.65) *
+          (1 - stats.dmgReduction) *
+          v11DmgTakenMult
+      );
       playerHp = Math.max(0, playerHp - Math.round(rawBossDmg));
       if (sk.corruptionGain && sk.corruptionGain > 0) {
         const burst = applyV11CorruptionBurst(state, sk.corruptionGain, `${monster.name}·${sk.name}`, now);
@@ -324,14 +350,27 @@ export function simulateOfflineMultiPhaseBossEncounter(
       if (playerHp <= 0) break;
     }
 
-    // 3. Player attack step (expected deterministic DPS over interval)
+    // 3. Player attack step (aligned with online combatSystem.ts)
     playerAtkTimer += dt;
     while (playerAtkTimer >= playerInterval && monsterHp > 0) {
       playerAtkTimer -= playerInterval;
-      const effBossDef = effStats.def * (1 - stats.armorPen);
-      const baseHit = Math.max(1, stats.atk * v11CorruptPenalty - effBossDef * 0.55);
+      const physicalPart = Math.max(
+        1,
+        stats.atk * v11CorruptPenalty * expectedSkillMult - effStats.def * 0.65 * effectiveDefFactor
+      );
+      let baseMitigated = physicalPart * v11WeirdMult;
+      if (hasSwordQi) {
+        baseMitigated += stats.swordQiDmg * (expectedSkillMult > 1.05 ? 1.2 : 1.0) * v11WeirdMult;
+      }
+      if (stats.waterAdaptBonus > 0) {
+        baseMitigated *= 1 + stats.waterAdaptBonus;
+      }
       const executeMult = monsterHp <= monster.hp * 0.35 ? 1 + stats.executeDmg : 1;
-      const hitDmg = Math.round(baseHit * expectedCritMult * expectedComboMult * executeMult * v11WeirdMult);
+      const rawHitDmg = Math.max(
+        1,
+        Math.round(baseMitigated * executeMult * expectedCritMult * expectedComboMult * effectiveHit)
+      );
+      const hitDmg = Math.max(1, Math.round(applyV11PhaseDamageCompression(rawHitDmg, monster)));
       const dmgRes = applyDamageWithPhaseLocks(monster, runtime, monsterHp, hitDmg);
       monsterHp = dmgRes.nextMonsterHp;
 
@@ -358,15 +397,22 @@ export function simulateOfflineMultiPhaseBossEncounter(
 
     if (monsterHp <= 0) break;
 
-    // 4. Boss basic attack step
-    const bossInterval = Math.max(0.45, 1 / Math.max(0.3, effStats.attackSpeed));
+    // 4. Boss basic attack step (aligned with online combatSystem.ts)
+    const bossInterval = Math.max(0.5, 1 / Math.max(0.3, effStats.attackSpeed));
     bossAtkTimer += dt;
     while (bossAtkTimer >= bossInterval && playerHp > 0) {
       bossAtkTimer -= bossInterval;
-      const effDodge = Math.max(0, stats.dodgeRate * (1 - (monster.ignoreDodgeRate ?? 0)));
-      const hitProb = Math.max(0.15, Math.min(1, monster.hitRate - effDodge));
-      const effPlayerDef = stats.def * (1 - effStats.ignoreDefRate);
-      const dmgPerHit = Math.max(1, (effStats.atk - effPlayerDef * 0.5) * (1 - stats.dmgReduction) * hitProb);
+      const ignoreDodge = Math.max(0, Math.min(0.95, monster.ignoreDodgeRate ?? 0));
+      const effDodge = Math.max(0, stats.dodgeRate * (1 - ignoreDodge));
+      const dodgeChance = Math.max(0.03, Math.min(0.75, effDodge - (monster.hitRate - 0.85) * 0.5));
+      const hitProb = Math.max(0.25, 1 - dodgeChance);
+      const ignoreDef = Math.max(0, Math.min(0.95, effStats.ignoreDefRate));
+      const effPlayerDef = Math.max(0, stats.def * (1 - ignoreDef));
+      const totalMitigation = Math.min(0.78, stats.dmgReduction + stats.waterAdaptBonus * 0.4);
+      const dmgPerHit = Math.max(
+        1,
+        (effStats.atk - effPlayerDef * 0.72) * (1 - totalMitigation) * v11DmgTakenMult * hitProb
+      );
       playerHp = Math.max(0, playerHp - Math.round(dmgPerHit));
       tryAutoHeal();
     }

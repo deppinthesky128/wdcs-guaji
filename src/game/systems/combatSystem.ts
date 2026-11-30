@@ -39,6 +39,11 @@ import { advanceTalentsComprehensionOnKill, grantTalentFromDrop } from './talent
 import { getKunpengActiveBonuses, syncTenFiendsProgress } from './tenFiendsSystem';
 import { recordV11CombatVictory } from './aboveHeavensSystem';
 import {
+  applyV11PhaseDamageCompression,
+  computeV11WeirdDamageMultiplier,
+  getV11CorruptionDamageTakenMult,
+} from './v11CombatBalance';
+import {
   applyDamageWithPhaseLocks,
   getEffectiveBossStats,
   initBossPhaseRuntimeState,
@@ -374,7 +379,8 @@ export function tickCombat(
       const ignoreDef = Math.max(0, Math.min(0.95, effBossStats.ignoreDefRate + (sk.ignoreDefBonus ?? 0)));
       const effectivePlayerDef = Math.max(0, stats.def * (1 - ignoreDef));
       const rawSkDmg = Math.max(1, effBossStats.atk * sk.dmgMultiplier - effectivePlayerDef * 0.65);
-      const skDmg = Math.max(1, Math.round(rawSkDmg * (1 - stats.dmgReduction)));
+      const v11DmgTakenMult = getV11CorruptionDamageTakenMult(state, monster, state.activity.mapId);
+      const skDmg = Math.max(1, Math.round(rawSkDmg * (1 - stats.dmgReduction) * v11DmgTakenMult));
       state.currentHp = Math.max(0, state.currentHp - skDmg);
       appendLog(
         state,
@@ -475,7 +481,7 @@ export function tickCombat(
       const effectiveDefFactor = Math.max(0.15, 1 - stats.armorPen);
       const elementPenFactor = styleId === 'five_elements' ? Math.max(0.1, 1 - stats.elementPen) : 1;
 
-      const v11WeirdMult = monster.isV11WeirdEntity ? 1 + (stats.v11WeirdDmgBonus ?? 0) : 1;
+      const v11WeirdMult = computeV11WeirdDamageMultiplier(stats.v11WeirdDmgBonus ?? 0, monster);
       const v11CorruptMult = monster.isV11WeirdEntity ? (stats.v11CorruptionPenaltyMult ?? 1) : 1;
       const physicalPart = Math.max(
         1,
@@ -549,11 +555,15 @@ export function tickCombat(
       if (executeTriggered) tags.push('斩杀');
 
       if (isMultiPhase && state.combat.bossPhaseState) {
+        const compressedDmg = Math.max(
+          1,
+          Math.round(applyV11PhaseDamageCompression(finalDmg, monster))
+        );
         const pRes = applyDamageWithPhaseLocks(
           monster,
           state.combat.bossPhaseState,
           state.combat.monsterHp,
-          finalDmg
+          compressedDmg
         );
         state.combat.monsterHp = pRes.nextMonsterHp;
         if (pRes.blockedByInvulnerable) {
@@ -671,7 +681,11 @@ export function tickCombat(
         const counterMult = kpBonus.hasDodgeCounter ? 0.85 : 0.45;
         const counterHit = Math.max(1, Math.round(Math.max(1, stats.atk - effBossStats.def * 0.45) * counterMult));
         if (isMultiPhase && state.combat.bossPhaseState) {
-          const cRes = applyDamageWithPhaseLocks(monster, state.combat.bossPhaseState, state.combat.monsterHp, counterHit);
+          const compressedCounter = Math.max(
+            1,
+            Math.round(applyV11PhaseDamageCompression(counterHit, monster))
+          );
+          const cRes = applyDamageWithPhaseLocks(monster, state.combat.bossPhaseState, state.combat.monsterHp, compressedCounter);
           state.combat.monsterHp = cRes.nextMonsterHp;
           if (cRes.phaseCorruptionBurst > 0) {
             const burst = applyV11CorruptionBurst(state, cRes.phaseCorruptionBurst, `${monster.name}·换阶`);
@@ -704,7 +718,11 @@ export function tickCombat(
         0.78,
         resRatio + stats.dmgReduction + stats.waterAdaptBonus * 0.4
       );
-      const dmg = Math.max(1, Math.round(rawMonsterDmg * (1 - totalMitigation) * (0.9 + rng() * 0.2)));
+      const v11DmgTakenMult = getV11CorruptionDamageTakenMult(state, monster, state.activity.mapId);
+      const dmg = Math.max(
+        1,
+        Math.round(rawMonsterDmg * (1 - totalMitigation) * v11DmgTakenMult * (0.9 + rng() * 0.2))
+      );
       state.currentHp = Math.max(0, state.currentHp - dmg);
 
       const { next: nextDef } = addSkillXp(
@@ -722,7 +740,11 @@ export function tickCombat(
           Math.round((stats.def * 0.9 + stats.atk * 0.35) * stats.counterDmg)
         );
         if (isMultiPhase && state.combat.bossPhaseState) {
-          const rRes = applyDamageWithPhaseLocks(monster, state.combat.bossPhaseState, state.combat.monsterHp, retal);
+          const compressedRetal = Math.max(
+            1,
+            Math.round(applyV11PhaseDamageCompression(retal, monster))
+          );
+          const rRes = applyDamageWithPhaseLocks(monster, state.combat.bossPhaseState, state.combat.monsterHp, compressedRetal);
           state.combat.monsterHp = rRes.nextMonsterHp;
           if (rRes.phaseCorruptionBurst > 0) {
             const burst = applyV11CorruptionBurst(state, rRes.phaseCorruptionBurst, `${monster.name}·换阶`);

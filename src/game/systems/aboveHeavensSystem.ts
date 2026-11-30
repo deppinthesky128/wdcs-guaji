@@ -24,6 +24,7 @@ import { cloneAboveHeavensState, createDefaultAboveHeavensState } from './modSav
 import { isModEnabled } from './modSystem';
 import { grantPlotFlag } from './plotProgressSystem';
 import { acceptQuest, appendLog, syncQuestProgress, syncUnlockedMaps } from './questSystem';
+import { computeEffectiveV11WeirdDmgBonus } from './v11CombatBalance';
 import {
   getV11CorruptionResistance,
   getV11CorruptionTierInfo,
@@ -438,7 +439,10 @@ export interface AboveHeavensPassiveBonuses {
   atkPct: number;
   defPct: number;
   hpPct: number;
+  /** Capped effective V11 weird-damage bonus (0..0.90) applied in combat */
   weirdDmgBonus: number;
+  /** Uncapped raw additive V11 weird-damage bonus before diminishing cap (for audit/telemetry) */
+  rawWeirdDmgBonus: number;
   v11CorruptionResist: number;
   v11CorruptionPenaltyMult: number;
 }
@@ -454,6 +458,7 @@ export function evaluateAboveHeavensBonuses(state: GameState): AboveHeavensPassi
       defPct: 0,
       hpPct: 0,
       weirdDmgBonus: 0,
+      rawWeirdDmgBonus: 0,
       v11CorruptionResist: 0,
       v11CorruptionPenaltyMult: 1.0,
     };
@@ -463,7 +468,7 @@ export function evaluateAboveHeavensBonuses(state: GameState): AboveHeavensPassi
   let atkPct = 0;
   let defPct = 0;
   let hpPct = 0;
-  let weirdDmgBonus = 0;
+  let rawWeirdDmgBonus = 0;
 
   for (const path of V11_SOURCE_REFINEMENT_PATHS) {
     const lv = Math.max(0, Math.min(path.maxLevel, ah.v11SourceRefinement[path.id] ?? 0));
@@ -471,27 +476,28 @@ export function evaluateAboveHeavensBonuses(state: GameState): AboveHeavensPassi
     atkPct += lv * path.atkPctPerLv;
     defPct += lv * path.defPctPerLv;
     hpPct += lv * path.hpPctPerLv;
-    weirdDmgBonus += lv * path.weirdDmgPctPerLv;
+    rawWeirdDmgBonus += lv * path.weirdDmgPctPerLv;
   }
 
   const sealCount = Math.min(5, ah.v11CompletedSealStages.length);
-  atkPct += sealCount * 0.03;
-  defPct += sealCount * 0.03;
-  hpPct += sealCount * 0.04;
-  weirdDmgBonus += sealCount * 0.04;
+  atkPct += sealCount * 0.025;
+  defPct += sealCount * 0.025;
+  hpPct += sealCount * 0.03;
+  rawWeirdDmgBonus += sealCount * 0.03;
 
   for (const eq of Object.values(state.equipment)) {
     if (!eq) continue;
     const def = ITEMS[eq.itemId];
     if (!def?.v11Bonuses) continue;
     if (def.modId && !isModEnabled(state, def.modId)) continue;
-    if (def.v11Bonuses.weirdDmgPct) weirdDmgBonus += def.v11Bonuses.weirdDmgPct;
+    if (def.v11Bonuses.weirdDmgPct) rawWeirdDmgBonus += def.v11Bonuses.weirdDmgPct;
     if (def.v11Bonuses.sourceAffinityPct) {
       atkPct += def.v11Bonuses.sourceAffinityPct * 0.5;
       defPct += def.v11Bonuses.sourceAffinityPct * 0.5;
     }
   }
 
+  const weirdDmgBonus = computeEffectiveV11WeirdDmgBonus(rawWeirdDmgBonus);
   const v11CorruptionResist = getV11CorruptionResistance(state);
   const v11CorruptionPenaltyMult = isV11HazardMap(state.currentMapId)
     ? getV11CorruptionTierInfo(ah.v11Corruption).combatMult
@@ -501,7 +507,8 @@ export function evaluateAboveHeavensBonuses(state: GameState): AboveHeavensPassi
     atkPct: Number(atkPct.toFixed(4)),
     defPct: Number(defPct.toFixed(4)),
     hpPct: Number(hpPct.toFixed(4)),
-    weirdDmgBonus: Number(weirdDmgBonus.toFixed(4)),
+    weirdDmgBonus,
+    rawWeirdDmgBonus: Number(rawWeirdDmgBonus.toFixed(4)),
     v11CorruptionResist,
     v11CorruptionPenaltyMult,
   };

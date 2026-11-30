@@ -38,6 +38,11 @@ import { syncTenFiendsProgress } from './tenFiendsSystem';
 import { refreshVirtualGodFatigue } from './virtualGodRealmSystem';
 import { recordV11CombatVictory } from './aboveHeavensSystem';
 import {
+  computeExpectedActiveSkillMult,
+  computeV11WeirdDamageMultiplier,
+  getV11CorruptionDamageTakenMult,
+} from './v11CombatBalance';
+import {
   isMultiPhaseMonster,
   simulateOfflineMultiPhaseBossEncounter,
 } from './bossPhaseEngine';
@@ -346,8 +351,16 @@ export function calculateAndApplyOfflineProgress(
           effectiveCombatSec = Math.max(0, Math.min(durationSec, Math.floor(timeToRetreat + 1e-9)));
         }
 
-        const v11WeirdMult = monster.isV11WeirdEntity ? 1 + (stats.v11WeirdDmgBonus ?? 0) : 1;
+        const v11WeirdMult = computeV11WeirdDamageMultiplier(stats.v11WeirdDmgBonus ?? 0, monster);
         const v11CorruptMult = monster.isV11WeirdEntity ? (stats.v11CorruptionPenaltyMult ?? 1) : 1;
+        const v11SkillMult = monster.isV11WeirdEntity
+          ? computeExpectedActiveSkillMult(state, stats)
+          : 1.0;
+        const v11DmgTakenMult = getV11CorruptionDamageTakenMult(
+          state,
+          monster,
+          combatActivity.mapId
+        );
         const effectiveMonsterDef = Math.max(0, monster.def * (1 - stats.armorPen));
         const critReduction = Math.max(0, Math.min(0.95, monster.critDmgReduction ?? 0));
         const effectiveCritBonus = Math.max(0, stats.critDmg - 1) * (1 - critReduction);
@@ -356,7 +369,8 @@ export function calculateAndApplyOfflineProgress(
           (1 + stats.executeDmg * 0.3) *
           (1 + stats.waterAdaptBonus);
         const playerDps =
-          (Math.max(1, stats.atk * v11CorruptMult - effectiveMonsterDef * 0.65) + stats.swordQiDmg * 0.4) *
+          (Math.max(1, stats.atk * v11CorruptMult * v11SkillMult - effectiveMonsterDef * 0.65) +
+            stats.swordQiDmg * 0.4) *
           v11WeirdMult *
           stats.attackSpeed *
           (1 + stats.critRate * effectiveCritBonus) *
@@ -373,6 +387,7 @@ export function calculateAndApplyOfflineProgress(
         const monsterDps =
           Math.max(1, monster.atk - effPlayerDef * 0.72) *
           (1 - stats.dmgReduction) *
+          v11DmgTakenMult *
           monster.attackSpeed *
           Math.max(0.25, 1 - effPlayerDodge);
 

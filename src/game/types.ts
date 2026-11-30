@@ -557,6 +557,10 @@ export interface MonsterDefinition {
   onDefeatPlotFlags?: string[];
   /** Marks Volume 11 weird-origin enemies affected by V11 weirdDmgBonus & independent curve */
   isV11WeirdEntity?: boolean;
+  /** Volume 11 weird-damage resistance (0..0.75) reducing player weirdDmgBonus effectiveness on Bosses/elites */
+  v11WeirdDmgResist?: number;
+  /** Volume 11 multi-phase Boss soft per-hit damage compression threshold as fraction of maxHp */
+  v11PhaseDamageCapPct?: number;
   /** Read-only V11 power readiness anchor (never alters combat damage) */
   v11PowerAnchor?: V11PowerAnchor;
 }
