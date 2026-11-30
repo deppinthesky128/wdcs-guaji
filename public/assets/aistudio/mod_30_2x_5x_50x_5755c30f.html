@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>《武道长生录》Mod 全开全 30 境界怪物与特殊首领中值校准基准（2X / 5X / 50X）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+/* Utilitarian · game numerical balance sheet (midpoint calibrated) · answer-first hero · section order: hero metrics -> calibration rule -> log curve -> special bosses midpoint table -> normal/elite 30-realm table -> boss 30-realm table -> sources · fonts: Space Grotesk + Noto Sans SC + JetBrains Mono · palette: crisp white #FFFFFF + teal #0F766E + amber #B45309 + crimson #991B1B · image radius: 0 · emphasis: R27-R29 midpoint 50X & Copper Coffin Lord · signature: calibrated 3-tier log HP curve */
+:root {
+  --paper: #FFFFFF;
+  --ink: #111827;
+  --ink2: #374151;
+  --mute: #4B5563;
+  --hair: #D1D5DB;
+  --accent: #0F766E;
+  --accent-text: #0B534D;
+  --accent-2: #B45309;
+  --accent-2-text: #7C2D12;
+  --boss-text: #7F1D1D;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  padding: 56px clamp(20px, 6vw, 88px) 84px;
+}
+h1 {
+  font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif;
+  font-size: clamp(32px, 4.1vw, 46px);
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  margin: 0 0 18px;
+  text-wrap: balance;
+  max-width: 26ch;
+}
+.deck {
+  font-size: 17px;
+  color: var(--ink2);
+  max-width: 68ch;
+  margin: 0 0 34px;
+}
+h2 {
+  font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif;
+  font-size: clamp(23px, 2.4vw, 29px);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  margin: 0 0 14px;
+  color: var(--ink);
+}
+.sec {
+  margin-top: 60px;
+  padding-top: 26px;
+  border-top: 1px solid var(--hair);
+}
+.measure { max-width: 68ch; }
+.metric-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px 32px;
+  padding: 24px 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--hair);
+}
+.metric-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(24px, 2.8vw, 32px);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--boss-text);
+  white-space: nowrap;
+}
+.metric-val.teal { color: var(--accent-text); }
+.metric-val.amber { color: var(--accent-2-text); }
+.metric-label {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 6px;
+}
+figure { margin: 24px 0 0; }
+figure .fig-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+figcaption {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 8px;
+}
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 16px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+thead th {
+  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mute);
+  text-align: left;
+  padding: 10px 10px 10px 0;
+  border-bottom: 2px solid var(--ink);
+  white-space: nowrap;
+}
+thead th.num { text-align: right; }
+tbody td {
+  padding: 8px 10px 8px 0;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  vertical-align: baseline;
+}
+tbody tr.highlight-row td {
+  color: var(--ink);
+  border-bottom: 1px solid #9CA3AF;
+}
+td.mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  white-space: nowrap;
+}
+td.num { text-align: right; }
+td.strong { font-weight: 600; color: var(--accent-text); }
+td.strong-2 { font-weight: 600; color: var(--accent-2-text); }
+td.strong-boss { font-weight: 600; color: var(--boss-text); }
+.tag {
+  font-size: 11px;
+  color: var(--accent-2-text);
+  font-weight: 600;
+  margin-left: 4px;
+}
+a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+ol.sources {
+  padding-left: 20px;
+  color: var(--ink2);
+  font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<h1>中值校准后的 Mod 全开怪物与特殊首领配置：消除 R27–R29 兵器断层，保持 2X / 5X / 50X 严格阶梯</h1>
+<p class="deck">针对 R27 仙王至 R29 仙帝阶段“旧版预设”与“满配 Mod 兵器基准”跨越多数量级的问题，采用<strong>对数几何中值（√旧版 × 新版）</strong>对 R27–R29 常规 2X / 5X / 50X 基准及全部 14 尊特殊首领完成统一校准；R00–R26 保持原满配基准不变，不含临时增益丹与祭道之上丹药。</p>
+
+<div class="metric-strip">
+  <div>
+    <div class="metric-val teal">2.20×10<sup>20</sup></div>
+    <div class="metric-label">R27 仙王 50X 首领中值气血</div>
+  </div>
+  <div>
+    <div class="metric-val amber">2.10×10<sup>26</sup></div>
+    <div class="metric-label">R28 准仙帝 50X 首领中值气血</div>
+  </div>
+  <div>
+    <div class="metric-val">3.14×10<sup>32</sup></div>
+    <div class="metric-label">R29 仙帝 50X 首领中值气血</div>
+  </div>
+  <div>
+    <div class="metric-val">3.14×10<sup>39</sup></div>
+    <div class="metric-label">三世铜棺之主中值气血（终局）</div>
+  </div>
+</div>
+
+<section class="sec">
+  <h2>14 尊特殊首领中值校准配置表（可直接入库）</h2>
+  <p class="measure">每尊特殊首领的 HP / ATK / DEF 均取<strong>现有旧版值与对应境界新版 50X 基准的几何中值</strong>，既保留了黑暗四帝 → 尸骸/屠夫/葬主 → 狠人/无始/曹雨生 → 花粉帝 → 三世铜棺之主的内部强弱梯度，又避免未拿终极红武时打不动或拿到红武后一刀秒的极端断层。</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>境界</th>
+          <th>特殊首领名称</th>
+          <th class="num">旧版 HP</th>
+          <th class="num">校准后 HP</th>
+          <th class="num">校准后 ATK</th>
+          <th class="num">校准后 DEF</th>
+          <th class="num">攻速</th>
+          <th class="num">破防 / 破闪 / 抗暴</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class='mono'>R28</td><td><strong>黑暗四帝·苍帝</strong></td><td class='mono num'>9.45×10<sup>22</sup></td><td class='mono num strong-boss'>1.76×10<sup>26</sup></td><td class='mono num'>2.97×10<sup>23</sup></td><td class='mono num'>2.76×10<sup>23</sup></td><td class='mono num'>1.67/s</td><td class='mono num'>49% / 68% / 57%</td></tr><tr><td class='mono'>R28</td><td><strong>黑暗四帝·鸿帝</strong></td><td class='mono num'>1.08×10<sup>23</sup></td><td class='mono num strong-boss'>1.88×10<sup>26</sup></td><td class='mono num'>3.18×10<sup>23</sup></td><td class='mono num'>2.95×10<sup>23</sup></td><td class='mono num'>1.67/s</td><td class='mono num'>49% / 68% / 57%</td></tr><tr><td class='mono'>R28</td><td><strong>黑暗四帝·羽帝</strong></td><td class='mono num'>1.21×10<sup>23</sup></td><td class='mono num strong-boss'>2.00×10<sup>26</sup></td><td class='mono num'>3.37×10<sup>23</sup></td><td class='mono num'>3.13×10<sup>23</sup></td><td class='mono num'>1.67/s</td><td class='mono num'>49% / 68% / 57%</td></tr><tr class="highlight-row"><td class='mono'>R28</td><td><strong>黑暗四帝·灭世老人</strong></td><td class='mono num'>1.35×10<sup>23</sup></td><td class='mono num strong-boss'>2.10×10<sup>26</sup></td><td class='mono num'>3.55×10<sup>23</sup></td><td class='mono num'>3.30×10<sup>23</sup></td><td class='mono num'>1.67/s</td><td class='mono num'>49% / 68% / 57%</td></tr><tr><td class='mono'>R29</td><td><strong>尸骸仙帝·仙帝</strong></td><td class='mono num'>2.16×10<sup>26</sup></td><td class='mono num strong-boss'>1.26×10<sup>32</sup></td><td class='mono num'>3.43×10<sup>29</sup></td><td class='mono num'>1.58×10<sup>29</sup></td><td class='mono num'>1.70/s</td><td class='mono num'>50% / 70% / 60%</td></tr><tr><td class='mono'>R29</td><td><strong>屠夫</strong></td><td class='mono num'>4.05×10<sup>26</sup></td><td class='mono num strong-boss'>1.72×10<sup>32</sup></td><td class='mono num'>4.69×10<sup>29</sup></td><td class='mono num'>2.16×10<sup>29</sup></td><td class='mono num'>1.70/s</td><td class='mono num'>50% / 70% / 60%</td></tr><tr><td class='mono'>R29</td><td><strong>葬主</strong></td><td class='mono num'>5.40×10<sup>26</sup></td><td class='mono num strong-boss'>1.99×10<sup>32</sup></td><td class='mono num'>5.42×10<sup>29</sup></td><td class='mono num'>2.50×10<sup>29</sup></td><td class='mono num'>1.70/s</td><td class='mono num'>50% / 70% / 60%</td></tr><tr><td class='mono'>R29</td><td><strong>狠人大帝</strong></td><td class='mono num'>6.75×10<sup>26</sup></td><td class='mono num strong-boss'>2.22×10<sup>32</sup></td><td class='mono num'>6.06×10<sup>29</sup></td><td class='mono num'>2.79×10<sup>29</sup></td><td class='mono num'>1.70/s</td><td class='mono num'>50% / 70% / 60%</td></tr><tr><td class='mono'>R29</td><td><strong>无始大帝</strong></td><td class='mono num'>6.75×10<sup>26</sup></td><td class='mono num strong-boss'>2.22×10<sup>32</sup></td><td class='mono num'>6.06×10<sup>29</sup></td><td class='mono num'>2.79×10<sup>29</sup></td><td class='mono num'>1.70/s</td><td class='mono num'>50% / 70% / 60%</td></tr><tr><td class='mono'>R29</td><td><strong>曹雨生</strong></td><td class='mono num'>6.75×10<sup>26</sup></td><td class='mono num strong-boss'>2.22×10<sup>32</sup></td><td class='mono num'>6.06×10<sup>29</sup></td><td class='mono num'>2.79×10<sup>29</sup></td><td class='mono num'>1.70/s</td><td class='mono num'>50% / 70% / 60%</td></tr><tr class="highlight-row"><td class='mono'>R29</td><td><strong>花粉帝</strong></td><td class='mono num'>1.35×10<sup>27</sup></td><td class='mono num strong-boss'>3.14×10<sup>32</sup></td><td class='mono num'>8.57×10<sup>29</sup></td><td class='mono num'>3.95×10<sup>29</sup></td><td class='mono num'>1.70/s</td><td class='mono num'>50% / 70% / 60%</td></tr><tr class="highlight-row"><td class='mono'>R29</td><td><strong>三世铜棺之主</strong></td><td class='mono num'>1.35×10<sup>41</sup></td><td class='mono num strong-boss'>3.14×10<sup>39</sup></td><td class='mono num'>8.57×10<sup>36</sup></td><td class='mono num'>3.95×10<sup>36</sup></td><td class='mono num'>1.70/s</td><td class='mono num'>50% / 70% / 60%</td></tr><tr><td class='mono'>R29</td><td><strong>源头映照之灵</strong></td><td class='mono num'>1000.00万亿</td><td class='mono num strong-boss'>2.70×10<sup>26</sup></td><td class='mono num'>3.75×10<sup>23</sup></td><td class='mono num'>1.45×10<sup>23</sup></td><td class='mono num'>1.70/s</td><td class='mono num'>50% / 70% / 60%</td></tr><tr><td class='mono'>R29</td><td><strong>无始无终·源隙古影</strong></td><td class='mono num'>5000.00万亿</td><td class='mono num strong-boss'>6.05×10<sup>26</sup></td><td class='mono num'>5.68×10<sup>23</sup></td><td class='mono num'>2.22×10<sup>23</sup></td><td class='mono num'>1.70/s</td><td class='mono num'>50% / 70% / 60%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>校准后全 30 境界气血曲线从 R26 平滑过渡至 R29 仙帝</h2>
+  <p class="measure">R27 仙王、R28 准仙帝与 R29 仙帝的 50X 首领分别校准为 <code>2.20×10²⁰</code>、<code>2.10×10²⁶</code> 与 <code>3.14×10³²</code>，相邻大境界跨度稳定在 10⁴–10⁶ 倍之间，同境界内依然严格遵守 <strong>2X 小怪 : 5X 精英 : 50X 首领 = 1 : 2.5 : 25</strong> 的比例。</p>
+  <figure>
+    <div class="fig-title">中值校准后 R27–R29 曲线消除垂直断崖，全 30 境界斜率连贯</div>
+    <svg viewBox="0 0 720 400" width="100%" role="img" aria-label="中值校准后全30境界怪物气血对数曲线">
+  <line x1="64" y1="348.0" x2="610" y2="348.0" stroke="#E5E7EB" stroke-width="1"/><text x="54" y="352.0" text-anchor="end" fill="#4B5563" font-size="13" font-family="JetBrains Mono, monospace">10^4</text><line x1="64" y1="285.2" x2="610" y2="285.2" stroke="#E5E7EB" stroke-width="1"/><text x="54" y="289.2" text-anchor="end" fill="#4B5563" font-size="13" font-family="JetBrains Mono, monospace">10^10</text><line x1="64" y1="222.4" x2="610" y2="222.4" stroke="#E5E7EB" stroke-width="1"/><text x="54" y="226.4" text-anchor="end" fill="#4B5563" font-size="13" font-family="JetBrains Mono, monospace">10^16</text><line x1="64" y1="159.6" x2="610" y2="159.6" stroke="#E5E7EB" stroke-width="1"/><text x="54" y="163.6" text-anchor="end" fill="#4B5563" font-size="13" font-family="JetBrains Mono, monospace">10^22</text><line x1="64" y1="96.8" x2="610" y2="96.8" stroke="#E5E7EB" stroke-width="1"/><text x="54" y="100.8" text-anchor="end" fill="#4B5563" font-size="13" font-family="JetBrains Mono, monospace">10^28</text><line x1="64" y1="34.0" x2="610" y2="34.0" stroke="#E5E7EB" stroke-width="1"/><text x="54" y="38.0" text-anchor="end" fill="#4B5563" font-size="13" font-family="JetBrains Mono, monospace">10^34</text><text x="64.0" y="368" text-anchor="middle" fill="#4B5563" font-size="13">R00</text><line x1="308.8" y1="34" x2="308.8" y2="348" stroke="#CBD5E1" stroke-dasharray="4 4" stroke-width="1"/><text x="308.8" y="368" text-anchor="middle" fill="#4B5563" font-size="13">R13 炼气</text><line x1="478.2" y1="34" x2="478.2" y2="348" stroke="#CBD5E1" stroke-dasharray="4 4" stroke-width="1"/><text x="478.2" y="368" text-anchor="middle" fill="#4B5563" font-size="13">R22 真仙</text><line x1="572.3" y1="34" x2="572.3" y2="348" stroke="#CBD5E1" stroke-dasharray="4 4" stroke-width="1"/><text x="572.3" y="368" text-anchor="middle" fill="#4B5563" font-size="13">R27 仙王</text><text x="610.0" y="368" text-anchor="middle" fill="#4B5563" font-size="13">R29 仙帝</text>
+  <line x1="64" y1="348" x2="610" y2="348" stroke="#9CA3AF" stroke-width="1.2"/>
+  <polyline fill="none" stroke="#0F766E" stroke-width="2.2" points="64.0,340.3 82.8,333.3 101.7,330.1 120.5,329.2 139.3,328.1 158.1,326.1 177.0,322.2 195.8,322.9 214.6,322.6 233.4,322.1 252.3,321.2 271.1,320.9 289.9,319.9 308.8,313.8 327.6,312.2 346.4,310.6 365.2,309.2 384.1,298.0 402.9,291.3 421.7,276.9 440.6,272.5 459.4,270.4 478.2,269.4 497.0,267.5 515.9,255.8 534.7,244.7 553.5,234.2 572.3,191.6 591.2,129.0 610.0,64.3"/>
+  <polyline fill="none" stroke="#B45309" stroke-width="2.4" points="64.0,336.1 82.8,329.1 101.7,325.9 120.5,325.0 139.3,323.9 158.1,321.9 177.0,318.1 195.8,318.7 214.6,318.5 233.4,318.0 252.3,317.1 271.1,316.8 289.9,315.8 308.8,309.6 327.6,308.0 346.4,306.5 365.2,305.1 384.1,293.8 402.9,287.1 421.7,272.7 440.6,268.4 459.4,266.3 478.2,265.2 497.0,263.4 515.9,251.6 534.7,240.5 553.5,230.0 572.3,187.4 591.2,124.8 610.0,60.2"/>
+  <polyline fill="none" stroke="#991B1B" stroke-width="2.8" points="64.0,325.6 82.8,318.7 101.7,315.5 120.5,314.5 139.3,313.4 158.1,311.4 177.0,307.6 195.8,308.3 214.6,308.0 233.4,307.5 252.3,306.6 271.1,306.3 289.9,305.3 308.8,299.1 327.6,297.6 346.4,296.0 365.2,294.6 384.1,283.4 402.9,276.7 421.7,262.2 440.6,257.9 459.4,255.8 478.2,254.8 497.0,252.9 515.9,241.1 534.7,230.0 553.5,219.6 572.3,176.9 591.2,114.4 610.0,49.7"/>
+  <text x="618.0" y="47.7" fill="#7F1D1D" font-size="13" font-weight="600">首领 50X</text>
+  <text x="618.0" y="72.2" fill="#7C2D12" font-size="13" font-weight="600">精英 5X</text>
+  <text x="618.0" y="90.3" fill="#0B534D" font-size="13" font-weight="600">小怪 2X</text>
+  <text x="64" y="20" fill="#4B5563" font-size="13">校准后气血上限（对数坐标，R00–R29）</text>
+</svg>
+    <figcaption>纵轴为常用对数气血值；R00–R26 为 Mod 满配基准，R27–R29 为几何中值校准基准。</figcaption>
+  </figure>
+</section>
+
+<section class="sec">
+  <h2>全 30 境界普通小怪（2X）与精英怪（5X）校准总表</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>编号</th>
+          <th>境界</th>
+          <th class="num">1X 基准单位</th>
+          <th class="num">2X 小怪 HP</th>
+          <th class="num">2X 小怪 ATK</th>
+          <th class="num">2X 小怪 DEF</th>
+          <th class="num">5X 精英 HP</th>
+          <th class="num">5X 精英 ATK</th>
+          <th class="num">5X 精英 DEF</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class='mono'>R00</td><td><strong>淬体境·一重</strong></td><td class='mono num'>2.74万</td><td class='mono num strong'>5.49万</td><td class='mono num'>1,350</td><td class='mono num'>1,710</td><td class='mono num strong-2'>13.70万</td><td class='mono num'>2,130</td><td class='mono num'>2,880</td></tr><tr><td class='mono'>R01</td><td><strong>淬体境·三重</strong></td><td class='mono num'>12.70万</td><td class='mono num strong'>25.50万</td><td class='mono num'>1,320</td><td class='mono num'>4,040</td><td class='mono num strong-2'>63.70万</td><td class='mono num'>1,850</td><td class='mono num'>6,790</td></tr><tr><td class='mono'>R02</td><td><strong>淬体境·六重</strong></td><td class='mono num'>25.50万</td><td class='mono num strong'>51.00万</td><td class='mono num'>3,100</td><td class='mono num'>7,110</td><td class='mono num strong-2'>128.00万</td><td class='mono num'>4,540</td><td class='mono num'>1.19万</td></tr><tr><td class='mono'>R03</td><td><strong>淬体境·九重圆满</strong></td><td class='mono num'>31.60万</td><td class='mono num strong'>63.20万</td><td class='mono num'>3,680</td><td class='mono num'>7,760</td><td class='mono num strong-2'>158.00万</td><td class='mono num'>5,370</td><td class='mono num'>1.30万</td></tr><tr><td class='mono'>R04</td><td><strong>锻骨境·初期</strong></td><td class='mono num'>40.10万</td><td class='mono num strong'>80.20万</td><td class='mono num'>6,050</td><td class='mono num'>9,850</td><td class='mono num strong-2'>200.00万</td><td class='mono num'>9,000</td><td class='mono num'>1.66万</td></tr><tr><td class='mono'>R05</td><td><strong>锻骨境·圆满</strong></td><td class='mono num'>62.50万</td><td class='mono num strong'>125.00万</td><td class='mono num'>6,860</td><td class='mono num'>1.16万</td><td class='mono num strong-2'>313.00万</td><td class='mono num'>1.02万</td><td class='mono num'>1.94万</td></tr><tr><td class='mono'>R06</td><td><strong>通脉境·圆满</strong></td><td class='mono num'>145.00万</td><td class='mono num strong'>290.00万</td><td class='mono num'>1.12万</td><td class='mono num'>2.00万</td><td class='mono num strong-2'>725.00万</td><td class='mono num'>1.80万</td><td class='mono num'>3.36万</td></tr><tr><td class='mono'>R07</td><td><strong>后天境·圆满</strong></td><td class='mono num'>125.00万</td><td class='mono num strong'>251.00万</td><td class='mono num'>1.14万</td><td class='mono num'>2.15万</td><td class='mono num strong-2'>627.00万</td><td class='mono num'>1.83万</td><td class='mono num'>3.61万</td></tr><tr><td class='mono'>R08</td><td><strong>先天境·圆满</strong></td><td class='mono num'>132.00万</td><td class='mono num strong'>265.00万</td><td class='mono num'>1.28万</td><td class='mono num'>2.29万</td><td class='mono num strong-2'>662.00万</td><td class='mono num'>2.05万</td><td class='mono num'>3.85万</td></tr><tr><td class='mono'>R09</td><td><strong>凝罡境·圆满</strong></td><td class='mono num'>148.00万</td><td class='mono num strong'>295.00万</td><td class='mono num'>1.47万</td><td class='mono num'>2.51万</td><td class='mono num strong-2'>738.00万</td><td class='mono num'>2.32万</td><td class='mono num'>4.22万</td></tr><tr><td class='mono'>R10</td><td><strong>武道宗师</strong></td><td class='mono num'>181.00万</td><td class='mono num strong'>361.00万</td><td class='mono num'>1.75万</td><td class='mono num'>2.80万</td><td class='mono num strong-2'>903.00万</td><td class='mono num'>2.77万</td><td class='mono num'>4.71万</td></tr><tr><td class='mono'>R11</td><td><strong>武道大宗师</strong></td><td class='mono num'>192.00万</td><td class='mono num strong'>385.00万</td><td class='mono num'>1.88万</td><td class='mono num'>2.98万</td><td class='mono num strong-2'>962.00万</td><td class='mono num'>2.98万</td><td class='mono num'>5.01万</td></tr><tr class="highlight-row"><td class='mono'>R12</td><td><strong>武道天人·极境</strong></td><td class='mono num'>240.00万</td><td class='mono num strong'>479.00万</td><td class='mono num'>2.50万</td><td class='mono num'>3.75万</td><td class='mono num strong-2'>1200.00万</td><td class='mono num'>3.95万</td><td class='mono num'>6.31万</td></tr><tr class="highlight-row"><td class='mono'>R13</td><td><strong>炼气期·一层</strong></td><td class='mono num'>933.00万</td><td class='mono num strong'>1870.00万</td><td class='mono num'>9.31万</td><td class='mono num'>11.10万</td><td class='mono num strong-2'>4670.00万</td><td class='mono num'>13.10万</td><td class='mono num'>18.70万</td></tr><tr><td class='mono'>R14</td><td><strong>筑基期·初期</strong></td><td class='mono num'>1310.00万</td><td class='mono num strong'>2620.00万</td><td class='mono num'>11.30万</td><td class='mono num'>14.50万</td><td class='mono num strong-2'>6560.00万</td><td class='mono num'>16.00万</td><td class='mono num'>24.40万</td></tr><tr><td class='mono'>R15</td><td><strong>金丹期·初期</strong></td><td class='mono num'>1860.00万</td><td class='mono num strong'>3720.00万</td><td class='mono num'>16.20万</td><td class='mono num'>16.50万</td><td class='mono num strong-2'>9290.00万</td><td class='mono num'>23.20万</td><td class='mono num'>27.60万</td></tr><tr><td class='mono'>R16</td><td><strong>元婴期·初期</strong></td><td class='mono num'>2530.00万</td><td class='mono num strong'>5060.00万</td><td class='mono num'>22.90万</td><td class='mono num'>21.50万</td><td class='mono num strong-2'>1.26亿</td><td class='mono num'>33.60万</td><td class='mono num'>36.20万</td></tr><tr><td class='mono'>R17</td><td><strong>化神期·初期</strong></td><td class='mono num'>2.99亿</td><td class='mono num strong'>5.98亿</td><td class='mono num'>87.40万</td><td class='mono num'>217.00万</td><td class='mono num strong-2'>15.00亿</td><td class='mono num'>126.00万</td><td class='mono num'>364.00万</td></tr><tr><td class='mono'>R18</td><td><strong>炼虚期·初期</strong></td><td class='mono num'>13.10亿</td><td class='mono num strong'>26.20亿</td><td class='mono num'>364.00万</td><td class='mono num'>737.00万</td><td class='mono num strong-2'>65.50亿</td><td class='mono num'>513.00万</td><td class='mono num'>1240.00万</td></tr><tr><td class='mono'>R19</td><td><strong>合体期·初期</strong></td><td class='mono num'>312.00亿</td><td class='mono num strong'>623.00亿</td><td class='mono num'>1.02亿</td><td class='mono num'>1.49亿</td><td class='mono num strong-2'>1560.00亿</td><td class='mono num'>1.31亿</td><td class='mono num'>2.51亿</td></tr><tr><td class='mono'>R20</td><td><strong>大乘期·初期</strong></td><td class='mono num'>810.00亿</td><td class='mono num strong'>1620.00亿</td><td class='mono num'>3.05亿</td><td class='mono num'>3.57亿</td><td class='mono num strong-2'>4050.00亿</td><td class='mono num'>4.12亿</td><td class='mono num'>6.00亿</td></tr><tr><td class='mono'>R21</td><td><strong>渡劫期·圆满</strong></td><td class='mono num'>1290.00亿</td><td class='mono num strong'>2580.00亿</td><td class='mono num'>4.46亿</td><td class='mono num'>5.24亿</td><td class='mono num strong-2'>6450.00亿</td><td class='mono num'>5.88亿</td><td class='mono num'>8.80亿</td></tr><tr class="highlight-row"><td class='mono'>R22</td><td><strong>真仙</strong></td><td class='mono num'>1610.00亿</td><td class='mono num strong'>3220.00亿</td><td class='mono num'>15.80亿</td><td class='mono num'>7.22亿</td><td class='mono num strong-2'>8060.00亿</td><td class='mono num'>21.70亿</td><td class='mono num'>12.10亿</td></tr><tr><td class='mono'>R23</td><td><strong>金仙</strong></td><td class='mono num'>2440.00亿</td><td class='mono num strong'>4890.00亿</td><td class='mono num'>30.60亿</td><td class='mono num'>11.70亿</td><td class='mono num strong-2'>1.22万亿</td><td class='mono num'>44.30亿</td><td class='mono num'>19.70亿</td></tr><tr><td class='mono'>R24</td><td><strong>太乙金仙</strong></td><td class='mono num'>3.24万亿</td><td class='mono num strong'>6.48万亿</td><td class='mono num'>193.00亿</td><td class='mono num'>114.00亿</td><td class='mono num strong-2'>16.20万亿</td><td class='mono num'>343.00亿</td><td class='mono num'>192.00亿</td></tr><tr><td class='mono'>R25</td><td><strong>大罗金仙</strong></td><td class='mono num'>37.40万亿</td><td class='mono num strong'>74.80万亿</td><td class='mono num'>1870.00亿</td><td class='mono num'>883.00亿</td><td class='mono num strong-2'>187.00万亿</td><td class='mono num'>2870.00亿</td><td class='mono num'>1480.00亿</td></tr><tr><td class='mono'>R26</td><td><strong>仙尊</strong></td><td class='mono num'>374.00万亿</td><td class='mono num strong'>748.00万亿</td><td class='mono num'>314.00万亿</td><td class='mono num'>5760.00亿</td><td class='mono num strong-2'>1870.00万亿</td><td class='mono num'>490.00万亿</td><td class='mono num'>9680.00亿</td></tr><tr class="highlight-row"><td class='mono'>R27</td><td><strong>仙王</strong> <span class="tag">中值校准</span></td><td class='mono num'>4.40×10<sup>18</sup></td><td class='mono num strong'>8.80×10<sup>18</sup></td><td class='mono num'>1.92×10<sup>16</sup></td><td class='mono num'>1.72×10<sup>17</sup></td><td class='mono num strong-2'>2.20×10<sup>19</sup></td><td class='mono num'>2.68×10<sup>16</sup></td><td class='mono num'>2.88×10<sup>17</sup></td></tr><tr class="highlight-row"><td class='mono'>R28</td><td><strong>准仙帝</strong> <span class="tag">中值校准</span></td><td class='mono num'>4.20×10<sup>24</sup></td><td class='mono num strong'>8.40×10<sup>24</sup></td><td class='mono num'>1.35×10<sup>23</sup></td><td class='mono num'>1.21×10<sup>23</sup></td><td class='mono num strong-2'>2.10×10<sup>25</sup></td><td class='mono num'>2.01×10<sup>23</sup></td><td class='mono num'>2.03×10<sup>23</sup></td></tr><tr class="highlight-row"><td class='mono'>R29</td><td><strong>仙帝</strong> <span class="tag">中值校准</span></td><td class='mono num'>6.28×10<sup>30</sup></td><td class='mono num strong'>1.26×10<sup>31</sup></td><td class='mono num'>2.93×10<sup>29</sup></td><td class='mono num'>1.46×10<sup>29</sup></td><td class='mono num strong-2'>3.14×10<sup>31</sup></td><td class='mono num'>4.64×10<sup>29</sup></td><td class='mono num'>2.45×10<sup>29</sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>全 30 境界首领（50X）校准总表</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>编号</th>
+          <th>境界</th>
+          <th class="num">50X 首领 HP</th>
+          <th class="num">50X 首领 ATK</th>
+          <th class="num">50X 首领 DEF</th>
+          <th class="num">攻速</th>
+          <th class="num">无视防御</th>
+          <th class="num">无视闪避</th>
+          <th class="num">暴伤减免</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class='mono'>R00</td><td><strong>淬体境·一重</strong></td><td class='mono num strong-boss'>137.00万</td><td class='mono num'>3,860</td><td class='mono num'>4,660</td><td class='mono num'>0.95/s</td><td class='mono num'>12%</td><td class='mono num'>18%</td><td class='mono num'>10%</td></tr><tr><td class='mono'>R01</td><td><strong>淬体境·三重</strong></td><td class='mono num strong-boss'>637.00万</td><td class='mono num'>3,050</td><td class='mono num'>1.10万</td><td class='mono num'>0.98/s</td><td class='mono num'>13%</td><td class='mono num'>20%</td><td class='mono num'>12%</td></tr><tr><td class='mono'>R02</td><td><strong>淬体境·六重</strong></td><td class='mono num strong-boss'>1280.00万</td><td class='mono num'>7,760</td><td class='mono num'>1.93万</td><td class='mono num'>1.00/s</td><td class='mono num'>15%</td><td class='mono num'>22%</td><td class='mono num'>13%</td></tr><tr><td class='mono'>R03</td><td><strong>淬体境·九重圆满</strong></td><td class='mono num strong-boss'>1580.00万</td><td class='mono num'>9,210</td><td class='mono num'>2.11万</td><td class='mono num'>1.03/s</td><td class='mono num'>16%</td><td class='mono num'>23%</td><td class='mono num'>15%</td></tr><tr><td class='mono'>R04</td><td><strong>锻骨境·初期</strong></td><td class='mono num strong-boss'>2000.00万</td><td class='mono num'>1.57万</td><td class='mono num'>2.68万</td><td class='mono num'>1.05/s</td><td class='mono num'>17%</td><td class='mono num'>25%</td><td class='mono num'>17%</td></tr><tr><td class='mono'>R05</td><td><strong>锻骨境·圆满</strong></td><td class='mono num strong-boss'>3130.00万</td><td class='mono num'>1.77万</td><td class='mono num'>3.14万</td><td class='mono num'>1.08/s</td><td class='mono num'>19%</td><td class='mono num'>27%</td><td class='mono num'>19%</td></tr><tr><td class='mono'>R06</td><td><strong>通脉境·圆满</strong></td><td class='mono num strong-boss'>7250.00万</td><td class='mono num'>3.34万</td><td class='mono num'>5.44万</td><td class='mono num'>1.11/s</td><td class='mono num'>20%</td><td class='mono num'>28%</td><td class='mono num'>20%</td></tr><tr><td class='mono'>R07</td><td><strong>后天境·圆满</strong></td><td class='mono num strong-boss'>6270.00万</td><td class='mono num'>3.39万</td><td class='mono num'>5.85万</td><td class='mono num'>1.13/s</td><td class='mono num'>21%</td><td class='mono num'>31%</td><td class='mono num'>22%</td></tr><tr><td class='mono'>R08</td><td><strong>先天境·圆满</strong></td><td class='mono num strong-boss'>6620.00万</td><td class='mono num'>3.78万</td><td class='mono num'>6.23万</td><td class='mono num'>1.16/s</td><td class='mono num'>22%</td><td class='mono num'>32%</td><td class='mono num'>24%</td></tr><tr><td class='mono'>R09</td><td><strong>凝罡境·圆满</strong></td><td class='mono num strong-boss'>7380.00万</td><td class='mono num'>4.27万</td><td class='mono num'>6.83万</td><td class='mono num'>1.18/s</td><td class='mono num'>24%</td><td class='mono num'>34%</td><td class='mono num'>26%</td></tr><tr><td class='mono'>R10</td><td><strong>武道宗师</strong></td><td class='mono num strong-boss'>9030.00万</td><td class='mono num'>5.10万</td><td class='mono num'>7.62万</td><td class='mono num'>1.21/s</td><td class='mono num'>25%</td><td class='mono num'>36%</td><td class='mono num'>27%</td></tr><tr><td class='mono'>R11</td><td><strong>武道大宗师</strong></td><td class='mono num strong-boss'>9620.00万</td><td class='mono num'>5.50万</td><td class='mono num'>8.11万</td><td class='mono num'>1.23/s</td><td class='mono num'>26%</td><td class='mono num'>38%</td><td class='mono num'>28%</td></tr><tr class="highlight-row"><td class='mono'>R12</td><td><strong>武道天人·极境</strong></td><td class='mono num strong-boss'>1.20亿</td><td class='mono num'>7.26万</td><td class='mono num'>10.20万</td><td class='mono num'>1.26/s</td><td class='mono num'>28%</td><td class='mono num'>40%</td><td class='mono num'>31%</td></tr><tr class="highlight-row"><td class='mono'>R13</td><td><strong>炼气期·一层</strong></td><td class='mono num strong-boss'>4.67亿</td><td class='mono num'>22.00万</td><td class='mono num'>30.20万</td><td class='mono num'>1.29/s</td><td class='mono num'>28%</td><td class='mono num'>41%</td><td class='mono num'>32%</td></tr><tr><td class='mono'>R14</td><td><strong>筑基期·初期</strong></td><td class='mono num strong-boss'>6.56亿</td><td class='mono num'>26.80万</td><td class='mono num'>39.50万</td><td class='mono num'>1.31/s</td><td class='mono num'>30%</td><td class='mono num'>43%</td><td class='mono num'>34%</td></tr><tr><td class='mono'>R15</td><td><strong>金丹期·初期</strong></td><td class='mono num strong-boss'>9.29亿</td><td class='mono num'>39.40万</td><td class='mono num'>44.70万</td><td class='mono num'>1.34/s</td><td class='mono num'>32%</td><td class='mono num'>45%</td><td class='mono num'>36%</td></tr><tr><td class='mono'>R16</td><td><strong>元婴期·初期</strong></td><td class='mono num strong-boss'>12.60亿</td><td class='mono num'>58.10万</td><td class='mono num'>58.60万</td><td class='mono num'>1.36/s</td><td class='mono num'>33%</td><td class='mono num'>47%</td><td class='mono num'>38%</td></tr><tr><td class='mono'>R17</td><td><strong>化神期·初期</strong></td><td class='mono num strong-boss'>150.00亿</td><td class='mono num'>213.00万</td><td class='mono num'>589.00万</td><td class='mono num'>1.39/s</td><td class='mono num'>34%</td><td class='mono num'>48%</td><td class='mono num'>39%</td></tr><tr><td class='mono'>R18</td><td><strong>炼虚期·初期</strong></td><td class='mono num strong-boss'>655.00亿</td><td class='mono num'>850.00万</td><td class='mono num'>2000.00万</td><td class='mono num'>1.42/s</td><td class='mono num'>36%</td><td class='mono num'>50%</td><td class='mono num'>41%</td></tr><tr><td class='mono'>R19</td><td><strong>合体期·初期</strong></td><td class='mono num strong-boss'>1.56万亿</td><td class='mono num'>1.99亿</td><td class='mono num'>4.07亿</td><td class='mono num'>1.44/s</td><td class='mono num'>37%</td><td class='mono num'>52%</td><td class='mono num'>43%</td></tr><tr><td class='mono'>R20</td><td><strong>大乘期·初期</strong></td><td class='mono num strong-boss'>4.05万亿</td><td class='mono num'>6.63亿</td><td class='mono num'>9.71亿</td><td class='mono num'>1.47/s</td><td class='mono num'>38%</td><td class='mono num'>54%</td><td class='mono num'>44%</td></tr><tr><td class='mono'>R21</td><td><strong>渡劫期·圆满</strong></td><td class='mono num strong-boss'>6.45万亿</td><td class='mono num'>9.17亿</td><td class='mono num'>14.30亿</td><td class='mono num'>1.49/s</td><td class='mono num'>40%</td><td class='mono num'>56%</td><td class='mono num'>46%</td></tr><tr class="highlight-row"><td class='mono'>R22</td><td><strong>真仙</strong></td><td class='mono num strong-boss'>8.06万亿</td><td class='mono num'>35.40亿</td><td class='mono num'>19.60亿</td><td class='mono num'>1.52/s</td><td class='mono num'>41%</td><td class='mono num'>56%</td><td class='mono num'>48%</td></tr><tr><td class='mono'>R23</td><td><strong>金仙</strong></td><td class='mono num strong-boss'>12.20万亿</td><td class='mono num'>76.10亿</td><td class='mono num'>31.80亿</td><td class='mono num'>1.54/s</td><td class='mono num'>42%</td><td class='mono num'>59%</td><td class='mono num'>50%</td></tr><tr><td class='mono'>R24</td><td><strong>太乙金仙</strong></td><td class='mono num strong-boss'>162.00万亿</td><td class='mono num'>683.00亿</td><td class='mono num'>311.00亿</td><td class='mono num'>1.57/s</td><td class='mono num'>43%</td><td class='mono num'>61%</td><td class='mono num'>51%</td></tr><tr><td class='mono'>R25</td><td><strong>大罗金仙</strong></td><td class='mono num strong-boss'>1870.00万亿</td><td class='mono num'>5170.00亿</td><td class='mono num'>2400.00亿</td><td class='mono num'>1.60/s</td><td class='mono num'>45%</td><td class='mono num'>63%</td><td class='mono num'>53%</td></tr><tr><td class='mono'>R26</td><td><strong>仙尊</strong></td><td class='mono num strong-boss'>1.87×10<sup>16</sup></td><td class='mono num'>892.00万亿</td><td class='mono num'>1.57万亿</td><td class='mono num'>1.62/s</td><td class='mono num'>46%</td><td class='mono num'>65%</td><td class='mono num'>55%</td></tr><tr class="highlight-row"><td class='mono'>R27</td><td><strong>仙王</strong> <span class="tag">中值校准</span></td><td class='mono num strong-boss'>2.20×10<sup>20</sup></td><td class='mono num'>4.50×10<sup>16</sup></td><td class='mono num'>4.66×10<sup>17</sup></td><td class='mono num'>1.65/s</td><td class='mono num'>47%</td><td class='mono num'>66%</td><td class='mono num'>56%</td></tr><tr class="highlight-row"><td class='mono'>R28</td><td><strong>准仙帝</strong> <span class="tag">中值校准</span></td><td class='mono num strong-boss'>2.10×10<sup>26</sup></td><td class='mono num'>3.55×10<sup>23</sup></td><td class='mono num'>3.30×10<sup>23</sup></td><td class='mono num'>1.67/s</td><td class='mono num'>49%</td><td class='mono num'>68%</td><td class='mono num'>57%</td></tr><tr class="highlight-row"><td class='mono'>R29</td><td><strong>仙帝</strong> <span class="tag">中值校准</span></td><td class='mono num strong-boss'>3.14×10<sup>32</sup></td><td class='mono num'>8.57×10<sup>29</sup></td><td class='mono num'>3.95×10<sup>29</sup></td><td class='mono num'>1.70/s</td><td class='mono num'>50%</td><td class='mono num'>70%</td><td class='mono num'>60%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Sources</h2>
+  <ol class="sources">
+    <li><a href="https://github.com/deppinthesky128/deppinthesky128.github.io" target="_blank" rel="noopener noreferrer">deppinthesky128/deppinthesky128.github.io</a> — 《武道长生录》现有特殊首领数据与实时战斗公式（<code>src/game/data/endgameBossData.ts</code>、<code>src/game/data/maps.ts</code>、<code>src/game/systems/combatSystem.ts</code>）。</li>
+  </ol>
+</section>
+
+</body>
+</html>
