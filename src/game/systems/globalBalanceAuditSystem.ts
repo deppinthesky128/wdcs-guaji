@@ -121,6 +121,17 @@ function getFlagMinRealm(flag: string): number | undefined {
   return flagMinRealmMap.get(flag);
 }
 
+const SPECIAL_BOSS_REALM_MAP = new Map(
+  SPECIAL_BOSS_CALIBRATION_TABLE.map((spec) => [spec.id, spec.realmIndex])
+);
+
+function getMonsterEffectiveRealm(monsterId: string): number {
+  const specRealm = SPECIAL_BOSS_REALM_MAP.get(monsterId);
+  const m = MONSTERS[monsterId];
+  const mapRealm = m ? (MAPS[m.mapId]?.unlockCondition?.minRealmIndex ?? 0) : 0;
+  return Math.max(mapRealm, specRealm ?? 0);
+}
+
 const talentMinRealmCache = new Map<string, number>();
 export function getTalentEffectiveMinRealm(talentId: string, visiting = new Set<string>()): number {
   if (talentMinRealmCache.has(talentId)) return talentMinRealmCache.get(talentId)!;
@@ -135,7 +146,7 @@ export function getTalentEffectiveMinRealm(talentId: string, visiting = new Set<
     req = Math.max(req, getTalentEffectiveMinRealm(t.prereqTalentId, visiting));
   }
   if (t.obtainMode === 'boss_drop' && t.dropBossId && MONSTERS[t.dropBossId]) {
-    req = Math.max(req, MAPS[MONSTERS[t.dropBossId].mapId]?.unlockCondition?.minRealmIndex ?? 0);
+    req = Math.max(req, getMonsterEffectiveRealm(t.dropBossId));
   }
   const g = t.unlockGate;
   if (g) {
@@ -143,8 +154,9 @@ export function getTalentEffectiveMinRealm(talentId: string, visiting = new Set<
       req = Math.max(req, getQuestEffectiveMinRealm(qid));
     }
     for (const bid of g.requiredDefeatedBosses ?? []) {
-      const m = MONSTERS[bid];
-      if (m) req = Math.max(req, MAPS[m.mapId]?.unlockCondition?.minRealmIndex ?? 0);
+      if (MONSTERS[bid] || SPECIAL_BOSS_REALM_MAP.has(bid)) {
+        req = Math.max(req, getMonsterEffectiveRealm(bid));
+      }
     }
     for (const mid of g.requiredMapAllExploration ?? []) {
       const m = MAPS[mid];
@@ -167,8 +179,9 @@ export function getTalentEffectiveMinRealm(talentId: string, visiting = new Set<
       if (flRealm !== undefined) req = Math.max(req, flRealm);
     }
     for (const rm of g.requiredMonsterKills ?? []) {
-      const m = MONSTERS[rm.monsterId];
-      if (m) req = Math.max(req, MAPS[m.mapId]?.unlockCondition?.minRealmIndex ?? 0);
+      if (MONSTERS[rm.monsterId] || SPECIAL_BOSS_REALM_MAP.has(rm.monsterId)) {
+        req = Math.max(req, getMonsterEffectiveRealm(rm.monsterId));
+      }
     }
     if (g.requiredBossCategoryKills) {
       for (const cat of Object.keys(g.requiredBossCategoryKills)) {
@@ -194,6 +207,27 @@ export function getTalentEffectiveMinRealm(talentId: string, visiting = new Set<
   return req;
 }
 
+function talentRequiresBossAtOrAboveRealm(
+  talentId: string,
+  minBossRealm: number,
+  visiting = new Set<string>()
+): boolean {
+  if (visiting.has(talentId)) return false;
+  visiting.add(talentId);
+  const t = TALENTS[talentId];
+  if (!t) return false;
+  if (t.prereqTalentId && talentRequiresBossAtOrAboveRealm(t.prereqTalentId, minBossRealm, visiting)) {
+    return true;
+  }
+  if (t.obtainMode === 'boss_drop' && t.dropBossId && getMonsterEffectiveRealm(t.dropBossId) >= minBossRealm) {
+    return true;
+  }
+  for (const bid of t.unlockGate?.requiredDefeatedBosses ?? []) {
+    if (getMonsterEffectiveRealm(bid) >= minBossRealm) return true;
+  }
+  return false;
+}
+
 const itemMinRealmCache = new Map<string, number>();
 export function getItemEffectiveMinRealm(item: ItemDefinition): number {
   if (itemMinRealmCache.has(item.id)) return itemMinRealmCache.get(item.id)!;
@@ -203,7 +237,7 @@ export function getItemEffectiveMinRealm(item: ItemDefinition): number {
   );
   if (droppingMobs.length > 0) {
     const minSourceRealm = Math.min(
-      ...droppingMobs.map((m) => MAPS[m.mapId]?.unlockCondition?.minRealmIndex ?? 0)
+      ...droppingMobs.map((m) => getMonsterEffectiveRealm(m.id))
     );
     req = Math.max(req, minSourceRealm);
   }
@@ -256,10 +290,11 @@ function scoreEquipmentForAudit(item: ItemDefinition): number {
  */
 export function buildBenchmarkPlayerStateForRealm(
   realmIndex: number,
-  options: { modEnabled: boolean; mode?: 'reachable' | 'theoretical' }
+  options: { modEnabled: boolean; mode?: 'reachable' | 'theoretical'; excludeCurrentRealmBosses?: boolean }
 ): GameState {
   const r = Math.max(0, Math.min(REALMS.length - 1, Math.floor(realmIndex)));
   const enforceRealGates = (options.mode ?? 'reachable') === 'reachable';
+  const excludeCurrentBosses = Boolean(options.excludeCurrentRealmBosses);
   const state = createInitialGameState(`audit_R${String(r).padStart(2, '0')}`, 1_700_000_000_000);
   if (options.modEnabled) {
     toggleModPack(state, 'perfect_zhetian', true);
@@ -345,7 +380,8 @@ export function buildBenchmarkPlayerStateForRealm(
   const eligibleTalents = Object.values(TALENTS).filter(
     (t) =>
       (!t.modId || options.modEnabled) &&
-      (enforceRealGates ? getTalentEffectiveMinRealm(t.id) <= r : (t.minRealmIndex ?? 0) <= r)
+      (enforceRealGates ? getTalentEffectiveMinRealm(t.id) <= r : (t.minRealmIndex ?? 0) <= r) &&
+      (!excludeCurrentBosses || !talentRequiresBossAtOrAboveRealm(t.id, r))
   );
   let progressed = true;
   while (progressed) {
