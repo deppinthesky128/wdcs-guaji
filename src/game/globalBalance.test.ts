@@ -397,21 +397,21 @@ test('Group B Test 7: Stage C & D R00–R29 Monster Calibration, 2X:5X:50X Ratio
   // Verify intra-realm 40%/70%/100% gradients on R19 maps
   const gEarly = getIntraRealmMapGradient('three_thousand_provinces', MAPS);
   const gMid = getIntraRealmMapGradient('upper_ascension_gate', MAPS);
-  const gLate = getIntraRealmMapGradient('prov_fire_state', MAPS);
+  const gLate = getIntraRealmMapGradient('prov_stone_state', MAPS);
   assert.equal(gEarly.factor, 0.4);
   assert.equal(gMid.factor, 0.7);
   assert.equal(gLate.factor, 1.0);
 
-  // Verify boss on upper_ascension_gate (0.7) vs prov_fire_state (1.0) matches exact R19 benchmark * gradient * (1 + level%)
+  // Verify boss on upper_ascension_gate (0.7) vs prov_stone_state (1.0) matches exact R19 benchmark * gradient * (1 + level%)
   const r19Bench = REALM_BALANCE_BENCHMARKS[19].boss;
   const gateBoss = getDisplayMonster(modState, 'boss_v4_gate_warden')!;
-  const fireBoss = getDisplayMonster(modState, 'boss_v4_fire_sovereign')!;
+  const stoneBoss = getDisplayMonster(modState, 'boss_v4_stone_furnace_lord')!;
   assert.equal(gateBoss.hp, Math.round(r19Bench.hp * 0.7 * (1 + gateBoss.level / 100)));
-  assert.equal(fireBoss.hp, Math.round(r19Bench.hp * 1.0 * (1 + fireBoss.level / 100)));
-  assert.equal(fireBoss.attackSpeed, REALM_BALANCE_BENCHMARKS[19].subStats.attackSpeed);
-  assert.equal(fireBoss.ignoreDefRate, REALM_BALANCE_BENCHMARKS[19].subStats.ignoreDefRate);
-  assert.equal(fireBoss.ignoreDodgeRate, REALM_BALANCE_BENCHMARKS[19].subStats.ignoreDodgeRate);
-  assert.equal(fireBoss.critDmgReduction, REALM_BALANCE_BENCHMARKS[19].subStats.critDmgReduction);
+  assert.equal(stoneBoss.hp, Math.round(r19Bench.hp * 1.0 * (1 + stoneBoss.level / 100)));
+  assert.equal(stoneBoss.attackSpeed, REALM_BALANCE_BENCHMARKS[19].subStats.attackSpeed);
+  assert.equal(stoneBoss.ignoreDefRate, REALM_BALANCE_BENCHMARKS[19].subStats.ignoreDefRate);
+  assert.equal(stoneBoss.ignoreDodgeRate, REALM_BALANCE_BENCHMARKS[19].subStats.ignoreDodgeRate);
+  assert.equal(stoneBoss.critDmgReduction, REALM_BALANCE_BENCHMARKS[19].subStats.critDmgReduction);
 
   // Verify same-map regional bosses scale strictly by (1 + level%) so their stats reflect boss levels
   const seaKing = getDisplayMonster(modState, 'sea_king_remnant')!;

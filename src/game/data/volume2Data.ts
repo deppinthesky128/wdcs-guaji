@@ -97,7 +97,7 @@ export const VOLUME2_MAPS: Record<string, MapDefinition> = {
     zoneType: 'historical_trial',
     stage: 'immortal',
     dangerLevel: 10,
-    recommendedRealmIndex: 19,
+    recommendedRealmIndex: 18,
     recommendedPower: 1180000,
     description:
       '巍峨悬空的太古石殿，左壁镌刻潜渊玄鲲，右壁镌刻扶摇金鹏。殿内古代石门、阴阳阵纹、鲲鹏图腾与战斗残影交织，需结合外围收集的石碑铭文破解双相机关。',
@@ -128,7 +128,7 @@ export const VOLUME2_MAPS: Record<string, MapDefinition> = {
     zoneType: 'historical_trial',
     stage: 'immortal',
     dangerLevel: 11,
-    recommendedRealmIndex: 19,
+    recommendedRealmIndex: 18,
     recommendedPower: 1480000,
     description:
       '鲲鹏巢最深处的高阶历史遗迹。此地并非普通刷怪挂机之所，而是由多层古战遗迹、特殊裁决守护者与鲲鹏传承石碑构成的神圣禁区，唯有解谜与实战双修方可叩开传承试炼之门。',
@@ -136,7 +136,7 @@ export const VOLUME2_MAPS: Record<string, MapDefinition> = {
     eraId: 'luan_gu_wilderness',
     prereqMapIds: ['kunpeng_outer_hall'],
     unlockCondition: {
-      minRealmIndex: 19,
+      minRealmIndex: 18,
       requireImmortal: true,
       requiredExplorationMapId: 'kunpeng_outer_hall',
       requiredPlotFlags: ['flag_v2_outer_hall_cleared'],
@@ -159,7 +159,7 @@ export const VOLUME2_MAPS: Record<string, MapDefinition> = {
     zoneType: 'historical_trial',
     stage: 'immortal',
     dangerLevel: 11,
-    recommendedRealmIndex: 19,
+    recommendedRealmIndex: 18,
     recommendedPower: 1620000,
     description:
       '第二卷最终高潮之境。传承试炼分为「第一关：身法试炼」「第二关：力量试炼」「第三关：传承理解」三大截然不同的考验机制，通关后授予鲲鹏传承印记、专属称号与十凶长期探索资格。',
@@ -167,7 +167,7 @@ export const VOLUME2_MAPS: Record<string, MapDefinition> = {
     eraId: 'luan_gu_wilderness',
     prereqMapIds: ['kunpeng_core_zone'],
     unlockCondition: {
-      minRealmIndex: 19,
+      minRealmIndex: 18,
       requireImmortal: true,
       requiredExplorationMapId: 'kunpeng_core_zone',
       requiredPlotFlags: ['flag_v2_core_qualified'],
@@ -2333,7 +2333,7 @@ export const VOLUME2_QUESTS: QuestDefinition[] = [
     type: 'main',
     giverNpcId: 'npc_kpt_stele_spirit',
     prereqQuestId: 'q_mod_v2_2_outer_nest_and_hall',
-    reqRealmIndex: 19,
+    reqRealmIndex: 18,
     description:
       '通过核心区域准入试炼后登临九万里道台，依次完成「身法试炼」「力量试炼」「传承理解」三关独立考验，获颁鲲鹏传承印记与十凶探索资格！',
     objectives: [

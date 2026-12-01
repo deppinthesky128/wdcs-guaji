@@ -11375,3 +11375,82 @@ test('Stage 17 V11-R2 Test 221: Online vs Offline Multi-Phase Parity, Zero Dupli
   assert.equal(highCorrState.aboveHeavens!.canonUltimateTrueBodiesUntouched, true, 'Canon boundary flag must stay intact');
 });
 
+test('Map Unlock Adjustments: Baiduan Mountain unlocks at 元婴期 (R16) & Lower Realm Eight Regions unlock at 炼虚期 (R18)', () => {
+  // 1. Baiduan Mountain metadata & REALMS bonuses
+  assert.equal(MAPS.baiduan_mountain.unlockCondition.minRealmIndex, 16);
+  assert.ok(REALMS[16].bonuses.unlockMaps?.includes('baiduan_mountain'));
+  assert.equal(Boolean(REALMS[17].bonuses.unlockMaps?.includes('baiduan_mountain')), false);
+  assert.equal(MOD_REALM_EXPLORATION_GATES[17], 'baiduan_mountain');
+
+  // 2. Baiduan Mountain stays locked at R15 (金丹期) even after completing Great Wilderness, then unlocks at R16 (元婴期)
+  const bd = createInitialGameState('百断元婴验证', 1000);
+  toggleModPack(bd, 'perfect_zhetian', true);
+  bd.stage = 'immortal';
+  bd.spiritRoot.awakened = true;
+  bd.realmIndex = 15; // 金丹期
+  bd.lore.plotFlags.push('flag_v1_relic_resonance');
+  for (const n of EXPLORATION_NODES.filter((x) => x.mapId === 'great_wilderness' && x.category === 'main')) {
+    bd.exploration!.completedNodes.push(n.id);
+  }
+  syncUnlockedMaps(bd);
+  assert.equal(bd.unlockedMaps.includes('great_wilderness'), true);
+  assert.equal(bd.unlockedMaps.includes('baiduan_mountain'), false, 'Baiduan Mountain must stay locked at R15');
+
+  bd.realmIndex = 16; // 元婴期
+  syncUnlockedMaps(bd);
+  assert.equal(bd.unlockedMaps.includes('baiduan_mountain'), true, 'Baiduan Mountain must unlock at R16 (元婴期)');
+
+  // 3. Lower Realm Eight Regions & Vol 2 core/sanctum prerequisites unlock cleanly at R18 (炼虚期)
+  assert.equal(MAPS.kunpeng_core_zone.unlockCondition.minRealmIndex, 18);
+  assert.equal(MAPS.kunpeng_trial_sanctum.unlockCondition.minRealmIndex, 18);
+  assert.equal(MAPS.region_huang.unlockCondition.minRealmIndex, 18);
+  assert.equal(MAPS.region_huo.unlockCondition.minRealmIndex, 18);
+  const v2FinalQuest = QUESTS.find((q) => q.id === 'q_mod_v2_3_inheritance_trial');
+  assert.equal(v2FinalQuest?.reqRealmIndex, 18);
+
+  const r18 = createInitialGameState('八域炼虚验证', 1000);
+  toggleModPack(r18, 'perfect_zhetian', true);
+  r18.stage = 'immortal';
+  r18.spiritRoot.awakened = true;
+  r18.realmIndex = 17; // 化神期
+  for (const mId of [
+    'crimson_mountain',
+    'stone_village',
+    'great_wilderness',
+    'baiduan_mountain',
+    'kunpeng_nest',
+    'beihai_outer',
+    'kunpeng_outer_nest',
+    'kunpeng_outer_hall',
+    'kunpeng_core_zone',
+    'kunpeng_trial_sanctum',
+  ]) {
+    for (const n of EXPLORATION_NODES.filter((x) => x.mapId === mId && x.category === 'main')) {
+      r18.exploration!.completedNodes.push(n.id);
+    }
+  }
+  r18.lore.plotFlags.push(
+    'flag_v1_relic_resonance',
+    'flag_v1_northsea_chart',
+    'flag_v1_kunpeng_qualified',
+    'flag_v2_beihai_outer_cleared',
+    'flag_v2_outer_nest_cleared',
+    'flag_v2_outer_hall_cleared',
+    'flag_v2_core_qualified',
+    'flag_v2_kunpeng_trial_cleared'
+  );
+  syncUnlockedMaps(r18);
+  assert.equal(r18.unlockedMaps.includes('region_huang'), false, 'Eight Regions must stay locked at R17');
+
+  r18.realmIndex = 18; // 炼虚期
+  syncUnlockedMaps(r18);
+  assert.equal(r18.unlockedMaps.includes('kunpeng_core_zone'), true, 'kunpeng_core_zone must unlock at R18');
+  assert.equal(r18.unlockedMaps.includes('kunpeng_trial_sanctum'), true, 'kunpeng_trial_sanctum must unlock at R18');
+  assert.equal(
+    r18.unlockedMaps.includes('region_huang'),
+    true,
+    'Lower Realm Eight Regions (region_huang) must unlock at R18 (炼虚期) without requiring R19'
+  );
+});
+
+

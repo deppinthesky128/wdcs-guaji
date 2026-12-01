@@ -1259,7 +1259,7 @@ for (const bp of REGION_BLUEPRINTS) {
     zoneType: bp.order === 8 ? 'historical_trial' : 'adventure',
     stage: 'immortal',
     dangerLevel: bp.dangerLevel,
-    recommendedRealmIndex: bp.realmIndex,
+    recommendedRealmIndex: bp.order <= 2 ? 18 : bp.realmIndex,
     recommendedPower: bp.recommendedPower,
     description: bp.description,
     flavorText: bp.flavorText,

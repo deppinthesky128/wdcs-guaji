@@ -211,7 +211,7 @@ export const HISTORICAL_CLUES: HistoricalClueDefinition[] = [
     title: '百断山太古十凶残纹',
     mapId: 'baiduan_mountain',
     eraId: 'luan_gu_wilderness',
-    minRealmIndex: 17,
+    minRealmIndex: 16,
     shortHint: '百断山脉深处古洞中，残留着鲲鹏展翅裂海的古老骨文拓片。',
     discoveryText:
       '你拓印下断崖石刻上的残缺骨文，恍惚间听见太古鲲鹏振翅长啸。一旁还有数名来自下界大教与荒域古族的年轻奇才驻足参悟，少年天骄们的锋芒正席卷整个大荒。',

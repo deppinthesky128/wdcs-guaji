@@ -120,9 +120,17 @@ const SEQUENTIAL_ENDGAME_MAP_IDS = new Set([
 let cachedMapGradients: Map<string, { tier: MapDifficultyTier; factor: number }> | null = null;
 let cachedMapCount = -1;
 
+function getMapCalibrationRealmIndex(map?: MapDefinition): number {
+  if (!map) return 0;
+  if (map.id === 'baiduan_mountain') {
+    return Math.max(17, map.recommendedRealmIndex ?? 17);
+  }
+  return Math.max(0, Math.min(29, map.unlockCondition?.minRealmIndex ?? 0));
+}
+
 /**
  * Computes deterministic intra-realm map difficulty gradients (40% -> 70% -> 100%)
- * across all non-V11, non-endgame-boss-only combat maps that share the same `minRealmIndex`.
+ * across all non-V11, non-endgame-boss-only combat maps that share the same calibration realm.
  */
 export function getIntraRealmMapGradient(
   mapId: string,
@@ -138,7 +146,7 @@ export function getIntraRealmMapGradient(
       if (map.type === 'safe') continue;
       if (map.regionGroup === 'above_heavens') continue; // V11 isolated
       if (SEQUENTIAL_ENDGAME_MAP_IDS.has(map.id)) continue; // Endgame sequential boss maps use their own ladder
-      const r = Math.max(0, Math.min(29, map.unlockCondition?.minRealmIndex ?? 0));
+      const r = getMapCalibrationRealmIndex(map);
       const list = byRealm.get(r) ?? [];
       list.push(map);
       byRealm.set(r, list);
@@ -301,7 +309,7 @@ export function applyModGlobalMonsterCalibration(
   }
 
   const map = mapsRegistry[monster.mapId];
-  const realmIndex = Math.max(0, Math.min(29, map?.unlockCondition?.minRealmIndex ?? 0));
+  const realmIndex = getMapCalibrationRealmIndex(map);
   const bench = getRealmBenchmark(realmIndex);
 
   const isMultiPhase = Boolean(monster.phases && monster.phases.length > 1);

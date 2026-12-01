@@ -496,6 +496,7 @@ export const REALMS: RealmDefinition[] = [
       cultivationMult: 90.0,
       extraRingSlots: 6,
       techniqueSlots: 10,
+      unlockMaps: ['baiduan_mountain'],
     },
   },
   {
@@ -521,7 +522,6 @@ export const REALMS: RealmDefinition[] = [
       cultivationMult: 160.0,
       extraRingSlots: 6,
       techniqueSlots: 10,
-      unlockMaps: ['baiduan_mountain'],
     },
   },
   {
