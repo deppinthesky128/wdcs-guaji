@@ -169,19 +169,23 @@ export function xpForPetLevel(level: number): number {
 }
 
 export function normalizePetsState(state: GameState): void {
-  if (!state.pets || typeof state.pets !== 'object') {
+  if (!state.pets || typeof state.pets !== 'object' || Array.isArray(state.pets)) {
     state.pets = { activePetId: null, owned: {} };
     return;
   }
-  if (!state.pets.owned || typeof state.pets.owned !== 'object') {
+  if (!state.pets.owned || typeof state.pets.owned !== 'object' || Array.isArray(state.pets.owned)) {
     state.pets.owned = {};
   }
   for (const [key, rawPet] of Object.entries(state.pets.owned)) {
-    if (!rawPet || typeof rawPet !== 'object') {
+    if (!rawPet || typeof rawPet !== 'object' || Array.isArray(rawPet)) {
       delete state.pets.owned[key];
       continue;
     }
-    if (typeof rawPet.id !== 'string' || rawPet.id !== key || !PETS[key]) {
+    if (
+      typeof rawPet.id !== 'string' ||
+      rawPet.id !== key ||
+      !Object.prototype.hasOwnProperty.call(PETS, key)
+    ) {
       delete state.pets.owned[key];
       continue;
     }
@@ -220,7 +224,15 @@ export function normalizePetsState(state: GameState): void {
     };
   }
 
-  if (!state.pets.activePetId || !state.pets.owned[state.pets.activePetId]) {
+  const activePetId = state.pets.activePetId;
+  if (
+    activePetId !== null &&
+    (typeof activePetId !== 'string' ||
+      activePetId.length === 0 ||
+      !Object.prototype.hasOwnProperty.call(state.pets.owned, activePetId) ||
+      state.pets.owned[activePetId].id !== activePetId ||
+      !Object.prototype.hasOwnProperty.call(PETS, activePetId))
+  ) {
     state.pets.activePetId = null;
   }
 }
