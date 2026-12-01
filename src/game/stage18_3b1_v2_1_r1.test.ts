@@ -28,15 +28,16 @@ import {
   claimQuestReward,
   doSectContributionTask,
   getPetXpBigInt,
+  getPlayerPetMaxLevel,
   grantActivePetXp,
   joinSect,
-  MAX_PET_LEVEL,
   notifyQuestEvent,
   serializePetXp,
   setActivePet,
   syncQuestProgress,
   syncUnlockedMaps,
   xpForPetLevel,
+  xpForPetLevelBigInt,
 } from './systems/questSystem';
 import { createInitialGameState } from './systems/saveSystem';
 import { computeDerivedStats } from './systems/statsSystem';
@@ -115,13 +116,14 @@ function fightOnlineOnce(
 }
 
 test('R1-PET-ROB-01 & R1-PET-ROB-02: checkAndGrantPets routes via setActivePet and setActivePet prevents dangling activePetId on corrupted data', () => {
-  // 1. Freeze invariants untouched
-  assert.equal(MAX_PET_LEVEL, 99);
-  assert.equal(xpForPetLevel(1), 160);
-  assert.equal(xpForPetLevel(2), 456);
+  // 1. Authoritative Scheme B curve checks
+  assert.equal(xpForPetLevel(1), 125);
+  assert.equal(xpForPetLevelBigInt(1), 125n);
+  assert.equal(xpForPetLevel(2), 333);
 
   // 2. checkAndGrantPets sets activePetId via official setActivePet even if prior activePetId was stale/dangling
   const s = createInitialGameState('宠物健壮性校验', 1_700_000_000_000);
+  s.level = 10;
   s.pets.activePetId = 'stale_deleted_pet';
   s.codex.monsters['bamboo_wolf'] = 15;
   checkAndGrantPets(s);
@@ -194,9 +196,10 @@ test('R1-PET-03-SPLIT: Corrected PET-03 splits actual_combat_kills (12) from syn
 
   // Synthetic 1e22 stress injection recorded separately with actual_combat_kills = 0
   const syntheticAmount = 1e22;
+  const playerCap = getPlayerPetMaxLevel(s);
   const inj = grantActivePetXp(s, syntheticAmount, 1);
-  assert.equal(s.pets.owned.pet_flame_qilin.level, MAX_PET_LEVEL);
-  assert.equal(getPetXpBigInt(s.pets.owned.pet_flame_qilin), 0n);
+  assert.equal(s.pets.owned.pet_flame_qilin.level, playerCap);
+  assert.ok(getPetXpBigInt(s.pets.owned.pet_flame_qilin) > 0n);
   assert.ok(inj.levelsGained >= 1);
 
   r1PetRows.push({
@@ -210,7 +213,7 @@ test('R1-PET-03-SPLIT: Corrected PET-03 splits actual_combat_kills (12) from syn
     pet_level_before: lvAfterCombat,
     pet_level_after: s.pets.owned.pet_flame_qilin.level,
     pet_xp_after: serializePetXp(getPetXpBigInt(s.pets.owned.pet_flame_qilin)),
-    passed: s.pets.owned.pet_flame_qilin.level === MAX_PET_LEVEL && getPetXpBigInt(s.pets.owned.pet_flame_qilin) === 0n,
+    passed: s.pets.owned.pet_flame_qilin.level === playerCap && getPetXpBigInt(s.pets.owned.pet_flame_qilin) > 0n,
   });
 });
 

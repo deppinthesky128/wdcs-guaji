@@ -25,8 +25,9 @@ import {
 } from './systems/petXpSystem';
 import {
   checkAndGrantPets,
+  getPlayerPetMaxLevel,
   grantActivePetXp,
-  MAX_PET_LEVEL,
+  LEGACY_FROZEN_PET_LEVEL_CAP,
   normalizePetsState,
   setActivePet,
   syncUnlockedMaps,
@@ -120,6 +121,7 @@ function buildRawLegacySaveJson(
   const base = createInitialGameState('旧存档兼容验证', 1_700_000_000_000);
   const rawObj: Record<string, unknown> = {
     playerName: base.playerName,
+    level: 99,
     realmIndex: base.realmIndex,
     skills: base.skills,
     baseAttributes: base.baseAttributes,
@@ -215,21 +217,30 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
   assert.equal(maxSafeDetail.exceedsSafeInteger, false);
   assert.equal(maxSafeDetail.legacyPrecisionLost, false);
   assert.equal(maxSafeDetail.precisionProvenance, 'exact');
-  const s03 = parseSaveJson(
+  const rawS03 = JSON.parse(
     buildRawLegacySaveJson({
       activePetId: 'pet_bamboo_hound',
-      owned: { pet_bamboo_hound: { id: 'pet_bamboo_hound', level: 98, xp: Number.MAX_SAFE_INTEGER, stageTier: 1 } },
+      owned: {
+        pet_bamboo_hound: {
+          id: 'pet_bamboo_hound',
+          level: LEGACY_FROZEN_PET_LEVEL_CAP,
+          xp: Number.MAX_SAFE_INTEGER,
+          stageTier: 1,
+        },
+      },
     })
-  );
+  ) as Record<string, unknown>;
+  rawS03.level = LEGACY_FROZEN_PET_LEVEL_CAP;
+  const s03 = parseSaveJson(JSON.stringify(rawS03));
   assert.ok(s03);
-  assert.equal(s03.pets.owned.pet_bamboo_hound.level, MAX_PET_LEVEL);
+  assert.equal(s03.pets.owned.pet_bamboo_hound.level, LEGACY_FROZEN_PET_LEVEL_CAP);
   assert.equal(s03.petXpMigrationSummary?.records[0]?.migratedDecimal, String(Number.MAX_SAFE_INTEGER));
   assert.equal(s03.petXpMigrationSummary?.records[0]?.legacyPrecisionLost, false);
   const idem03 = assertNormalizeIdempotent(s03);
   assert.equal(idem03, true);
   migrationCsvRows.push({
     case_id: 'MIG-03',
-    description: 'Boundary Number.MAX_SAFE_INTEGER exact pre-cap migration (settled to Lv.99 under frozen cap)',
+    description: 'Boundary Number.MAX_SAFE_INTEGER exact migration (Lv.99 cap retains overflow XP cleanly)',
     pet_id: 'pet_bamboo_hound',
     input_type: 'number',
     input_raw: String(Number.MAX_SAFE_INTEGER),
@@ -997,8 +1008,9 @@ test('B31-PERF-01..03: Performance benchmarks >= 10,000 BigInt pet XP operations
     passed: true,
   });
 
-  // 3. 10,000 grantActivePetXp calls with real leveling up & frozen MAX_PET_LEVEL = 99 cap
+  // 3. 10,000 grantActivePetXp calls with real leveling up & dynamic player-level cap (Lv.99) + overflow retained
   const st = makeBaseState('性能测试');
+  st.level = LEGACY_FROZEN_PET_LEVEL_CAP;
   st.codex.monsters['bamboo_wolf'] = 15;
   checkAndGrantPets(st);
   assert.equal(setActivePet(st, 'pet_bamboo_hound').ok, true);
@@ -1008,15 +1020,16 @@ test('B31-PERF-01..03: Performance benchmarks >= 10,000 BigInt pet XP operations
     grantActivePetXp(st, 2000, 1);
   }
   const dt3 = Math.max(0.01, performance.now() - t2);
-  assert.equal(st.pets.owned.pet_bamboo_hound.level, MAX_PET_LEVEL);
-  assert.equal(getPetXpBigInt(st.pets.owned.pet_bamboo_hound), 0n);
+  const expectedCap = getPlayerPetMaxLevel(st);
+  assert.equal(st.pets.owned.pet_bamboo_hound.level, expectedCap);
+  assert.ok(getPetXpBigInt(st.pets.owned.pet_bamboo_hound) > 0n);
   assert.ok(dt3 < 1000, `10,000 grantActivePetXp took too long: ${dt3.toFixed(2)}ms`);
   precisionPerfCsvRows.push({
     row_type: 'PERF_BENCHMARK',
     case_id: 'PERF-GRANT-10K',
     scale_label: 'Lv.1->99_cap',
     input_or_ops: String(ops3),
-    expected_decimal: '0',
+    expected_decimal: 'overflow_retained',
     actual_decimal: serializePetXp(getPetXpBigInt(st.pets.owned.pet_bamboo_hound)),
     plus_one_preserved: true,
     add_sub_conserved: true,
@@ -1028,13 +1041,13 @@ test('B31-PERF-01..03: Performance benchmarks >= 10,000 BigInt pet XP operations
   });
 });
 
-test('B31-PARITY-FREEZE: Frozen XP formula/cap/ratio and online vs offline BigInt XP parity', () => {
-  // Verify frozen numerical constants remain completely untouched in B-3-1
-  assert.equal(MAX_PET_LEVEL, 99);
-  assert.equal(xpForPetLevel(1), 160);
-  assert.equal(xpForPetLevel(10), Math.floor(120 * Math.pow(10, 1.65) + 400));
+test('B31-PARITY-FREEZE: Scheme B curve consistency, dynamic cap & online vs offline BigInt XP parity', () => {
+  // Verify Scheme B constants & online/offline 1:1 parity
+  assert.equal(xpForPetLevel(1), 125);
+  assert.equal(xpForPetLevel(100), 116_803);
 
   const base = makeBaseState('在线离线一致性');
+  assert.equal(getPlayerPetMaxLevel(base), base.level);
   checkAndGrantPets(base);
   assert.equal(setActivePet(base, 'pet_flame_qilin').ok, true);
 

@@ -1,0 +1,7 @@
+benchmark_id,description,solver_type,target_jump_levels,pets_per_iteration,iterations,total_solves,total_elapsed_ms,avg_us_per_solve,ops_per_sec,final_level,passed
+PERF-NAIVE-BASELINE-10K,"Step-by-step while loop baseline 1 -> 10,000",naive_while_small_baseline,10000,1,10,10,11.591,1159.14,863,10000,true
+PERF-BIN-100,BigInt binary search Lv.1 -> Lv.100,binary_search_bigint,100,1,2000,2000,1.123,0.56,1780762,100,true
+PERF-BIN-10K,"BigInt binary search Lv.1 -> Lv.10,000",binary_search_bigint,10000,1,2000,2000,1.011,0.51,1977942,10000,true
+PERF-BIN-3.5M,"BigInt binary search Lv.1 -> Lv.3,500,000",binary_search_bigint,3500000,1,1500,1500,58.547,39.03,25620,3500000,true
+PERF-BIN-41.7M,"BigInt binary search Lv.1 -> Lv.41,700,000",binary_search_bigint,41700000,1,1500,1500,32.656,21.77,45933,41700000,true
+PERF-BATCH-3PETS-41.7M,catchUpOwnedPetsToPlayerLevel 3 owned pets at Lv.41.7M cap,binary_search_bigint,41700000,3,500,1500,1086.725,724.48,1380,41700000,true

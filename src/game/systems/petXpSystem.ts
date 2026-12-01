@@ -68,7 +68,7 @@ export interface PetXpAnomalyEntry {
 const MAX_ANOMALY_LOG_ENTRIES = 200;
 const petXpAnomalyLog: PetXpAnomalyEntry[] = [];
 
-function recordPetXpAnomaly(
+export function recordPetXpAnomaly(
   context: string,
   rawRepresentation: string,
   strategy: PetXpMigrationStrategy,
@@ -857,3 +857,492 @@ export function formatPetXpCompact(xpInput: bigint | Pick<PetInstance, 'xp'>): s
   const sig = `${s[0]}.${s.slice(1, 3)}`;
   return `${sig}×10^${exp}`;
 }
+
+// =========================================================================
+// Stage 18.3-B-3-2: Scheme B Authoritative Pet XP Curve & Batch BigInt Solver
+// =========================================================================
+
+export const MAX_COMPUTABLE_PET_LEVEL = 1_000_000_000;
+
+/**
+ * Authoritative Stage 18.3-B-2 / B-2.1 Scheme B parameters (single source of truth).
+ * Runtime C2 & C3 are derived at 10^40 fixed-point BigInt precision for exact continuity
+ * at breakpoints L = 10,000 and L = 3,500,000 without IEEE-754 floating-point drift.
+ */
+export const PET_XP_SCHEME_B_PARAMS = {
+  lowBreakpoint: 10_000,
+  midBreakpoint: 3_500_000,
+  lowCoeff: 90,
+  midCoeffRef: 27.179565483618173,
+  highCoeffRef: 224.08461267284534,
+  linearCoeff: 35,
+  lowExp: 1.55,
+  midExp: 1.68,
+  highExp: 1.54,
+  fixedPointDigits: 40,
+  prefixTablePrecisionDigits: 25,
+} as const;
+
+const CURVE_FP_SCALE = 10n ** 40n;
+const CURVE_PRE_SCALE = 10n ** 25n;
+const CURVE_SCALE_RATIO = 10n ** 15n; // CURVE_FP_SCALE / CURVE_PRE_SCALE
+
+function computeLn2Scaled(scale: bigint): bigint {
+  let term = scale / 3n;
+  let sum = 0n;
+  let k = 1n;
+  while (term > 0n) {
+    sum += term / k;
+    term /= 9n;
+    k += 2n;
+  }
+  return 2n * sum;
+}
+
+function lnIntFixedPoint(n: number, scale: bigint, ln2Scaled: bigint): bigint {
+  const x = BigInt(n);
+  if (x <= 1n) return 0n;
+  const k = BigInt(x.toString(2).length - 1);
+  const xs = (x * scale) >> k;
+  const num = xs - scale;
+  const den = xs + scale;
+  const num2 = num * num;
+  const den2 = den * den;
+  let term = (num * scale) / den;
+  let sum = 0n;
+  let j = 1n;
+  while (term > 0n) {
+    sum += term / j;
+    term = (term * num2) / den2;
+    j += 2n;
+  }
+  return k * ln2Scaled + 2n * sum;
+}
+
+function expFixedPoint(xScaled: bigint, scale: bigint, ln2Scaled: bigint): bigint {
+  const halfLn2 = ln2Scaled / 2n;
+  const k = xScaled >= 0n ? (xScaled + halfLn2) / ln2Scaled : -((-xScaled + halfLn2) / ln2Scaled);
+  const r = xScaled - k * ln2Scaled;
+  let sum = scale;
+  let term = scale;
+  for (let i = 1n; ; i += 1n) {
+    term = (term * r) / (i * scale);
+    if (term === 0n) break;
+    sum += term;
+  }
+  return k >= 0n ? sum << k : sum >> -k;
+}
+
+interface SchemeBState {
+  ln2Scaled40: bigint;
+  p2Scaled40: bigint;
+  p3Scaled40: bigint;
+  p2Plus1Scaled40: bigint;
+  p3Plus1Scaled40: bigint;
+  c2Scaled40: bigint;
+  c3Scaled40: bigint;
+  prefixLowCumXp: bigint[]; // length 10,001; index L gives cum XP Lv.1 -> L
+  cumAt10K: bigint;
+  seg2PowA_p: bigint;
+  seg2PowA_p1: bigint;
+  seg2PowA_pm1: bigint;
+  cumAt35M: bigint;
+  seg3PowA_p: bigint;
+  seg3PowA_p1: bigint;
+  seg3PowA_pm1: bigint;
+}
+
+let cachedSchemeB: SchemeBState | null = null;
+
+function ensureSchemeBCurve(): SchemeBState {
+  if (cachedSchemeB) return cachedSchemeB;
+
+  const S = CURVE_FP_SCALE;
+  const S25 = CURVE_PRE_SCALE;
+  const ln2Scaled40 = computeLn2Scaled(S);
+  const ln2Scaled25 = ln2Scaled40 / CURVE_SCALE_RATIO;
+
+  const p1Scaled40 = (31n * S) / 20n; // 1.55
+  const p2Scaled40 = (42n * S) / 25n; // 1.68
+  const p3Scaled40 = (77n * S) / 50n; // 1.54
+  const p1Scaled25 = (31n * S25) / 20n;
+
+  const ln10K_40 = lnIntFixedPoint(PET_XP_SCHEME_B_PARAMS.lowBreakpoint, S, ln2Scaled40);
+  const ln35M_40 = lnIntFixedPoint(PET_XP_SCHEME_B_PARAMS.midBreakpoint, S, ln2Scaled40);
+
+  const c1Scaled40 = BigInt(PET_XP_SCHEME_B_PARAMS.lowCoeff) * S;
+  const c2Scaled40 =
+    (c1Scaled40 * expFixedPoint(((p1Scaled40 - p2Scaled40) * ln10K_40) / S, S, ln2Scaled40)) / S;
+  const c3Scaled40 =
+    (c2Scaled40 * expFixedPoint(((p2Scaled40 - p3Scaled40) * ln35M_40) / S, S, ln2Scaled40)) / S;
+
+  const prefixLowCumXp = new Array<bigint>(PET_XP_SCHEME_B_PARAMS.lowBreakpoint + 1);
+  prefixLowCumXp[0] = 0n;
+  prefixLowCumXp[1] = 0n;
+  const linearBig = BigInt(PET_XP_SCHEME_B_PARAMS.linearCoeff);
+  const lowCoeffBig = BigInt(PET_XP_SCHEME_B_PARAMS.lowCoeff);
+  for (let lv = 1; lv < PET_XP_SCHEME_B_PARAMS.lowBreakpoint; lv++) {
+    const lnL25 = lnIntFixedPoint(lv, S25, ln2Scaled25);
+    const pow25 = expFixedPoint((p1Scaled25 * lnL25) / S25, S25, ln2Scaled25);
+    const singleCost = (lowCoeffBig * pow25 + linearBig * BigInt(lv) * S25) / S25;
+    prefixLowCumXp[lv + 1] = prefixLowCumXp[lv] + singleCost;
+  }
+
+  const cumAt10K = prefixLowCumXp[PET_XP_SCHEME_B_PARAMS.lowBreakpoint];
+
+  const seg2PowA_p = expFixedPoint((p2Scaled40 * ln10K_40) / S, S, ln2Scaled40);
+  const seg2PowA_p1 = BigInt(PET_XP_SCHEME_B_PARAMS.lowBreakpoint) * seg2PowA_p;
+  const seg2PowA_pm1 = seg2PowA_p / BigInt(PET_XP_SCHEME_B_PARAMS.lowBreakpoint);
+  const p2Plus1Scaled40 = p2Scaled40 + S;
+
+  const stateDraft: SchemeBState = {
+    ln2Scaled40,
+    p2Scaled40,
+    p3Scaled40,
+    p2Plus1Scaled40,
+    p3Plus1Scaled40: p3Scaled40 + S,
+    c2Scaled40,
+    c3Scaled40,
+    prefixLowCumXp,
+    cumAt10K,
+    seg2PowA_p,
+    seg2PowA_p1,
+    seg2PowA_pm1,
+    cumAt35M: 0n,
+    seg3PowA_p: 0n,
+    seg3PowA_p1: 0n,
+    seg3PowA_pm1: 0n,
+  };
+
+  const seg2Cost = computeSeg2EulerMaclaurin(stateDraft, PET_XP_SCHEME_B_PARAMS.midBreakpoint);
+  stateDraft.cumAt35M = cumAt10K + seg2Cost;
+
+  const seg3PowA_p = expFixedPoint((p3Scaled40 * ln35M_40) / S, S, ln2Scaled40);
+  stateDraft.seg3PowA_p = seg3PowA_p;
+  stateDraft.seg3PowA_p1 = BigInt(PET_XP_SCHEME_B_PARAMS.midBreakpoint) * seg3PowA_p;
+  stateDraft.seg3PowA_pm1 = seg3PowA_p / BigInt(PET_XP_SCHEME_B_PARAMS.midBreakpoint);
+
+  cachedSchemeB = stateDraft;
+  return stateDraft;
+}
+
+function computeSeg2EulerMaclaurin(st: SchemeBState, b: number): bigint {
+  const S = CURVE_FP_SCALE;
+  const aBig = BigInt(PET_XP_SCHEME_B_PARAMS.lowBreakpoint);
+  const bBig = BigInt(b);
+  const d = bBig - aBig;
+  if (d <= 0n) return 0n;
+
+  const lnB = lnIntFixedPoint(b, S, st.ln2Scaled40);
+  const powB_p = expFixedPoint((st.p2Scaled40 * lnB) / S, S, st.ln2Scaled40);
+  const powB_p1 = bBig * powB_p;
+  const powB_pm1 = powB_p / bBig;
+
+  const linearBig = BigInt(PET_XP_SCHEME_B_PARAMS.linearCoeff);
+  const intDiff =
+    (st.c2Scaled40 * (powB_p1 - st.seg2PowA_p1)) / st.p2Plus1Scaled40 +
+    (linearBig * S * (bBig * bBig - aBig * aBig)) / 2n -
+    (d * S) / 2n;
+  const fDiff = (st.c2Scaled40 * (powB_p - st.seg2PowA_p)) / S + linearBig * S * d;
+  const fpDiff = (st.c2Scaled40 * ((st.p2Scaled40 * (powB_pm1 - st.seg2PowA_pm1)) / S)) / S;
+  return (intDiff - fDiff / 2n + fpDiff / 12n) / S;
+}
+
+function computeSeg3EulerMaclaurin(st: SchemeBState, b: number): bigint {
+  const S = CURVE_FP_SCALE;
+  const aBig = BigInt(PET_XP_SCHEME_B_PARAMS.midBreakpoint);
+  const bBig = BigInt(b);
+  const d = bBig - aBig;
+  if (d <= 0n) return 0n;
+
+  const lnB = lnIntFixedPoint(b, S, st.ln2Scaled40);
+  const powB_p = expFixedPoint((st.p3Scaled40 * lnB) / S, S, st.ln2Scaled40);
+  const powB_p1 = bBig * powB_p;
+  const powB_pm1 = powB_p / bBig;
+
+  const linearBig = BigInt(PET_XP_SCHEME_B_PARAMS.linearCoeff);
+  const intDiff =
+    (st.c3Scaled40 * (powB_p1 - st.seg3PowA_p1)) / st.p3Plus1Scaled40 +
+    (linearBig * S * (bBig * bBig - aBig * aBig)) / 2n -
+    (d * S) / 2n;
+  const fDiff = (st.c3Scaled40 * (powB_p - st.seg3PowA_p)) / S + linearBig * S * d;
+  const fpDiff = (st.c3Scaled40 * ((st.p3Scaled40 * (powB_pm1 - st.seg3PowA_pm1)) / S)) / S;
+  return (intDiff - fDiff / 2n + fpDiff / 12n) / S;
+}
+
+function sanitizeCurveLevelInput(level: number, maxCeiling = MAX_COMPUTABLE_PET_LEVEL): number {
+  if (typeof level !== 'number' || !Number.isFinite(level)) return 1;
+  return Math.max(1, Math.min(maxCeiling, Math.floor(level)));
+}
+
+/**
+ * Authoritative cumulative pet XP required from Lv.1 to reach integer `level` (`getPetCumulativeXpBigInt(1) === 0n`).
+ * Pure BigInt 10^40 fixed-point implementation with exact breakpoint continuity at 10,000 and 3,500,000.
+ */
+export function getPetCumulativeXpBigInt(level: number): bigint {
+  const lv = sanitizeCurveLevelInput(level, MAX_COMPUTABLE_PET_LEVEL + 1);
+  if (lv <= 1) return 0n;
+  const st = ensureSchemeBCurve();
+  if (lv <= PET_XP_SCHEME_B_PARAMS.lowBreakpoint) {
+    return st.prefixLowCumXp[lv];
+  }
+  if (lv <= PET_XP_SCHEME_B_PARAMS.midBreakpoint) {
+    return st.cumAt10K + computeSeg2EulerMaclaurin(st, lv);
+  }
+  return st.cumAt35M + computeSeg3EulerMaclaurin(st, lv);
+}
+
+/**
+ * Authoritative single-level pet XP cost to advance from `level` to `level + 1`.
+ * Defined by exact finite difference `C(L + 1) - C(L)` so telescoping sums hold with zero conservation error.
+ */
+export function xpForPetLevelBigInt(level: number): bigint {
+  const lv = sanitizeCurveLevelInput(level, MAX_COMPUTABLE_PET_LEVEL);
+  if (lv < PET_XP_SCHEME_B_PARAMS.lowBreakpoint) {
+    const st = ensureSchemeBCurve();
+    return st.prefixLowCumXp[lv + 1] - st.prefixLowCumXp[lv];
+  }
+  return getPetCumulativeXpBigInt(lv + 1) - getPetCumulativeXpBigInt(lv);
+}
+
+/**
+ * Exact BigInt XP needed to advance from `startLevel` to `targetLevel` (>= startLevel).
+ */
+export function xpBetweenPetLevelsBigInt(startLevel: number, targetLevel: number): bigint {
+  const a = sanitizeCurveLevelInput(startLevel);
+  const b = sanitizeCurveLevelInput(targetLevel);
+  if (b <= a) return 0n;
+  return getPetCumulativeXpBigInt(b) - getPetCumulativeXpBigInt(a);
+}
+
+export interface PetTotalXpSolveResult {
+  level: number;
+  remainingXp: bigint;
+  nextLevelXp: bigint;
+  overflowXp: bigint;
+  totalXp: bigint;
+  cappedAtMax: boolean;
+}
+
+/**
+ * Binary-searches maximum reachable pet level from cumulative `totalXp` (from Lv.1),
+ * strictly validated in BigInt and bounded by `maxLevelCap` (default: MAX_COMPUTABLE_PET_LEVEL).
+ */
+export function getPetLevelFromTotalXpBigInt(
+  totalXp: bigint,
+  maxLevelCap: number = MAX_COMPUTABLE_PET_LEVEL
+): PetTotalXpSolveResult {
+  const cap = sanitizeCurveLevelInput(maxLevelCap);
+  const safeTotal = typeof totalXp === 'bigint' && totalXp > 0n ? totalXp : 0n;
+  if (cap <= 1 || safeTotal <= 0n) {
+    const nextReq = xpForPetLevelBigInt(1);
+    const overflow = cap <= 1 ? safeTotal : 0n;
+    return {
+      level: 1,
+      remainingXp: safeTotal,
+      nextLevelXp: nextReq,
+      overflowXp: overflow,
+      totalXp: safeTotal,
+      cappedAtMax: cap <= 1 && safeTotal > 0n,
+    };
+  }
+
+  const capCum = getPetCumulativeXpBigInt(cap);
+  if (safeTotal >= capCum) {
+    const rem = safeTotal - capCum;
+    return {
+      level: cap,
+      remainingXp: rem,
+      nextLevelXp: xpForPetLevelBigInt(cap),
+      overflowXp: rem,
+      totalXp: safeTotal,
+      cappedAtMax: true,
+    };
+  }
+
+  let lo = 1;
+  let hi = cap - 1;
+  while (lo < hi) {
+    const mid = lo + Math.floor((hi - lo + 1) / 2);
+    if (getPetCumulativeXpBigInt(mid) <= safeTotal) {
+      lo = mid;
+    } else {
+      hi = mid - 1;
+    }
+  }
+
+  const consumed = getPetCumulativeXpBigInt(lo);
+  const rem = safeTotal - consumed;
+  return {
+    level: lo,
+    remainingXp: rem,
+    nextLevelXp: xpForPetLevelBigInt(lo),
+    overflowXp: 0n,
+    totalXp: safeTotal,
+    cappedAtMax: false,
+  };
+}
+
+export interface PetLevelUpSolveResult {
+  nextLevel: number;
+  nextXp: bigint;
+  levelsGained: number;
+  reachedCap: boolean;
+}
+
+/**
+ * Batch BigInt level-up solver from `(startLevel, startXp)` adding `addXp` up to `maxLevelCap`.
+ * Uses O(1) fast paths + BigInt exponential probe + BigInt binary search (zero multi-million while loops).
+ */
+export function solvePetLevelUpBigInt(
+  startLevelRaw: number,
+  startXpRaw: bigint,
+  addXpRaw: bigint,
+  maxLevelCapRaw: number
+): PetLevelUpSolveResult {
+  const cap = sanitizeCurveLevelInput(maxLevelCapRaw);
+  const startLv = sanitizeCurveLevelInput(startLevelRaw);
+  const startXp = typeof startXpRaw === 'bigint' && startXpRaw > 0n ? startXpRaw : 0n;
+  const addXp = typeof addXpRaw === 'bigint' && addXpRaw > 0n ? addXpRaw : 0n;
+  const availXp = startXp + addXp;
+
+  if (startLv >= cap) {
+    return {
+      nextLevel: startLv,
+      nextXp: availXp,
+      levelsGained: 0,
+      reachedCap: true,
+    };
+  }
+
+  const req0 = xpForPetLevelBigInt(startLv);
+  if (availXp < req0) {
+    return {
+      nextLevel: startLv,
+      nextXp: availXp,
+      levelsGained: 0,
+      reachedCap: false,
+    };
+  }
+
+  if (startLv + 1 >= cap) {
+    return {
+      nextLevel: cap,
+      nextXp: availXp - req0,
+      levelsGained: cap - startLv,
+      reachedCap: true,
+    };
+  }
+
+  const req1 = xpForPetLevelBigInt(startLv + 1);
+  if (availXp < req0 + req1) {
+    return {
+      nextLevel: startLv + 1,
+      nextXp: availXp - req0,
+      levelsGained: 1,
+      reachedCap: false,
+    };
+  }
+
+  // Compute exact BigInt cumulative baseline at startLv once, then compare total target against C(mid)
+  const startCum = getPetCumulativeXpBigInt(startLv);
+  const targetTotal = startCum + availXp;
+  const capCum = getPetCumulativeXpBigInt(cap);
+  if (targetTotal >= capCum) {
+    return {
+      nextLevel: cap,
+      nextXp: targetTotal - capCum,
+      levelsGained: cap - startLv,
+      reachedCap: true,
+    };
+  }
+
+  // Exponential probe from startLv to tighten binary search bracket
+  let lo = startLv + 1;
+  let step = 1;
+  while (lo + step < cap) {
+    const probe = lo + step;
+    if (getPetCumulativeXpBigInt(probe) <= targetTotal) {
+      lo = probe;
+      step *= 2;
+    } else {
+      break;
+    }
+  }
+  let hi = Math.min(cap - 1, lo + step);
+
+  while (lo < hi) {
+    const mid = lo + Math.floor((hi - lo + 1) / 2);
+    if (getPetCumulativeXpBigInt(mid) <= targetTotal) {
+      lo = mid;
+    } else {
+      hi = mid - 1;
+    }
+  }
+
+  const finalCum = getPetCumulativeXpBigInt(lo);
+  return {
+    nextLevel: lo,
+    nextXp: targetTotal - finalCum,
+    levelsGained: Math.max(0, lo - startLv),
+    reachedCap: false,
+  };
+}
+
+export interface PetXpProgressInfo {
+  level: number;
+  playerLevelCap: number;
+  currentXp: bigint;
+  cumulativeTotalXp: bigint;
+  nextLevelRequiredXp: bigint;
+  remainingToNextLevelXp: bigint;
+  atPlayerCap: boolean;
+  overflowXp: bigint;
+  progressPercent: number;
+  canCatchUp: boolean;
+}
+
+/**
+ * Computes bounded BigInt progress & overflow metrics for UI without converting large BigInt directly to Number.
+ */
+export function getPetXpProgressBigInt(
+  levelRaw: number,
+  currentXpRaw: bigint,
+  playerLevelCapRaw?: number
+): PetXpProgressInfo {
+  const level = sanitizeCurveLevelInput(levelRaw);
+  const playerLevelCap =
+    playerLevelCapRaw !== undefined ? sanitizeCurveLevelInput(playerLevelCapRaw) : level;
+  const currentXp = typeof currentXpRaw === 'bigint' && currentXpRaw > 0n ? currentXpRaw : 0n;
+  const nextLevelRequiredXp = xpForPetLevelBigInt(level);
+  const cumulativeTotalXp = getPetCumulativeXpBigInt(level) + currentXp;
+  const atPlayerCap = level >= playerLevelCap;
+  const overflowXp = atPlayerCap
+    ? currentXp
+    : currentXp >= nextLevelRequiredXp
+      ? currentXp - nextLevelRequiredXp
+      : 0n;
+  const remainingToNextLevelXp =
+    currentXp >= nextLevelRequiredXp ? 0n : nextLevelRequiredXp - currentXp;
+
+  let progressPercent = 0;
+  if (nextLevelRequiredXp > 0n) {
+    const bounded = currentXp >= nextLevelRequiredXp ? nextLevelRequiredXp : currentXp;
+    const permille = (bounded * 10_000n) / nextLevelRequiredXp;
+    progressPercent = Math.min(100, Math.max(0, Number(permille) / 100));
+  }
+
+  return {
+    level,
+    playerLevelCap,
+    currentXp,
+    cumulativeTotalXp,
+    nextLevelRequiredXp,
+    remainingToNextLevelXp,
+    atPlayerCap,
+    overflowXp,
+    progressPercent,
+    canCatchUp: !atPlayerCap && currentXp >= nextLevelRequiredXp,
+  };
+}
+

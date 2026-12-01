@@ -28,8 +28,8 @@ import {
   checkAndGrantPets,
   comparePetXp,
   getPetXpBigInt,
+  getPlayerPetMaxLevel,
   grantActivePetXp,
-  MAX_PET_LEVEL,
   serializePetXp,
   setActivePet,
   syncUnlockedMaps,
@@ -190,7 +190,7 @@ test('PET-01 & PET-02: Newly granted pet initializes at Lv.1/xp=0 and gains exac
   });
 });
 
-test('PET-03: Active pet carries overflow XP across levels and safely caps at MAX_PET_LEVEL under 1e22 endgame XP', () => {
+test('PET-03: Active pet carries overflow XP across levels and caps dynamically at player level under 1e22 endgame XP', () => {
   const s = makeEarlyFighterState();
   const rng = createSeededRng(202);
   checkAndGrantPets(s);
@@ -206,12 +206,13 @@ test('PET-03: Active pet carries overflow XP across levels and safely caps at MA
 
   const lvBeforeMassive = pet.level;
   const xpBeforeMassive = getPetXpBigInt(pet);
+  const playerCap = getPlayerPetMaxLevel(s);
   const t0 = performance.now();
   const massive = grantActivePetXp(s, 1e22, 1);
   const dtMs = performance.now() - t0;
   assert.ok(dtMs < 50, `Massive XP pet level-up took ${dtMs}ms`);
-  assert.equal(pet.level, MAX_PET_LEVEL);
-  assert.equal(getPetXpBigInt(pet), 0n);
+  assert.equal(pet.level, playerCap);
+  assert.ok(getPetXpBigInt(pet) > 0n, 'Overflow XP at player level cap must be retained');
   assert.ok(massive.levelsGained >= 1);
 
   petCsvRows.push({
@@ -226,7 +227,7 @@ test('PET-03: Active pet carries overflow XP across levels and safely caps at MA
     xpAfter: serializePetXp(getPetXpBigInt(pet)),
     statAtkDelta: 0,
     modEnabled: false,
-    passed: lvBeforeMassive >= 2 && pet.level === MAX_PET_LEVEL && xpBeforeMassive >= 0n,
+    passed: lvBeforeMassive >= 2 && pet.level === playerCap && xpBeforeMassive >= 0n && getPetXpBigInt(pet) > 0n,
   });
 });
 
@@ -403,6 +404,7 @@ test('PET-09 & PET-10: Stat scaling uplift + recall removal + encrypted & legacy
 
   const legacyRaw = JSON.stringify({
     playerName: '旧存档',
+    level: 10,
     realmIndex: 10,
     skills: s.skills,
     baseAttributes: s.baseAttributes,

@@ -15,8 +15,8 @@ import {
   MOD_PACK_LIST,
 } from '../game/systems/modSystem';
 import { formatCompactCn } from '../game/format';
-import { formatPetXpCompact, getPetXpBigInt } from '../game/systems/petXpSystem';
-import { canAcceptQuest, xpForPetLevel } from '../game/systems/questSystem';
+import { formatPetXpCompact, getPetXpBigInt, getPetXpProgressBigInt } from '../game/systems/petXpSystem';
+import { canAcceptQuest, getPlayerPetMaxLevel } from '../game/systems/questSystem';
 import { getTechniqueUpgradeCost } from '../game/systems/realmSystem';
 import { exportEncryptedSave } from '../game/systems/saveSystem';
 import { getUnlockedTechniqueSlots } from '../game/systems/statsSystem';
@@ -446,13 +446,21 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
 
         {/* Pets & Spirit Beasts */}
         <section className="p-5 bg-[#151921] border border-[#C9A96E]/20 rounded-xs space-y-3">
-          <h2 className="font-serif-title text-base font-bold text-[#E2C896]">伙伴与灵兽</h2>
+          <div className="flex items-baseline justify-between gap-2 flex-wrap">
+            <h2 className="font-serif-title text-base font-bold text-[#E2C896]">伙伴与灵兽</h2>
+            <span className="text-xs text-[#A8A090] font-num">
+              当前宠物等级上限：Lv.{getPlayerPetMaxLevel(state).toLocaleString()}（跟随人物等级）
+            </span>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {Object.values(PETS).map((pet) => {
               const owned = state.pets.owned[pet.id];
               const isActive = state.pets.activePetId === pet.id;
+              const playerCap = getPlayerPetMaxLevel(state);
               const ownedXp = owned ? getPetXpBigInt(owned) : 0n;
-              const reqXp = owned ? BigInt(xpForPetLevel(owned.level)) : 0n;
+              const prog = owned
+                ? getPetXpProgressBigInt(owned.level, ownedXp, playerCap)
+                : null;
               return (
                 <div
                   key={pet.id}
@@ -462,10 +470,10 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
                       : 'bg-[#191E28] border-[#E8E2D5]/8'
                   }`}
                 >
-                  <div className="flex items-baseline justify-between">
+                  <div className="flex items-baseline justify-between gap-2">
                     <span className="font-semibold text-sm text-[#F5EFE3]">{pet.name}</span>
-                    <span className="text-xs text-[#67B996]">
-                      {owned ? `Lv.${owned.level}` : '未结缘'}
+                    <span className="text-xs text-[#67B996] font-num">
+                      {owned && prog ? `Lv.${owned.level} / ${prog.playerLevelCap}` : '未结缘'}
                     </span>
                   </div>
                   <p className="text-xs text-[#A8A090]">{pet.description}</p>
@@ -473,9 +481,28 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
                     攻 +{pet.baseBonuses.atk} · 血 +{pet.baseBonuses.maxHp} · 掉率 +
                     {Math.round(pet.baseBonuses.dropRatePct * 100)}%
                   </div>
-                  {owned && (
-                    <div className="text-[11px] text-[#7D91A8] font-num">
-                      经验 {formatPetXpCompact(ownedXp)} / {formatPetXpCompact(reqXp)}
+                  {owned && prog && (
+                    <div className="space-y-1.5 text-[11px] font-num">
+                      <div className="text-[#7D91A8]">
+                        经验 {formatPetXpCompact(prog.currentXp)} /{' '}
+                        {formatPetXpCompact(prog.nextLevelRequiredXp)}
+                      </div>
+                      <div className="w-full h-1.5 bg-[#11151C] rounded-xs overflow-hidden">
+                        <div
+                          className="h-full bg-[#C9A96E]"
+                          style={{ width: `${prog.progressPercent}%` }}
+                        />
+                      </div>
+                      <div className="text-[#8E9AA8] flex flex-wrap justify-between gap-1">
+                        <span>总累计 {formatPetXpCompact(prog.cumulativeTotalXp)}</span>
+                        {prog.atPlayerCap ? (
+                          <span className="text-[#E2C896]">
+                            已达上限 · 溢出保留 {formatPetXpCompact(prog.overflowXp)}
+                          </span>
+                        ) : (
+                          <span>还差 {formatPetXpCompact(prog.remainingToNextLevelXp)}</span>
+                        )}
+                      </div>
                     </div>
                   )}
                   {owned ? (

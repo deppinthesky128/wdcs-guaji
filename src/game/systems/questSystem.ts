@@ -12,17 +12,28 @@ import {
   deserializePetXp,
   deserializePetXpDetailed,
   formatPetXpCompact,
+  getPetCumulativeXpBigInt,
+  getPetLevelFromTotalXpBigInt,
+  getPetXpAnomalyLog,
   getPetXpBigInt,
+  getPetXpProgressBigInt,
+  MAX_COMPUTABLE_PET_LEVEL,
+  MAX_PET_XP_BIGINT,
+  PET_XP_SCHEME_B_PARAMS,
   PetXpPersistenceOverflowError,
+  recordPetXpAnomaly,
   serializePetXp,
   setPetXpBigInt,
+  solvePetLevelUpBigInt,
   subtractPetXp,
   toPetXpMigrationRecord,
   validatePetXpPersistence,
+  xpBetweenPetLevelsBigInt,
+  xpForPetLevelBigInt,
 } from './petXpSystem';
 import { syncAllWorldLore } from './characterAppearanceSystem';
 import { grantPlotFlag } from './plotProgressSystem';
-import { computeBatchPlayerLevelUp, xpForPlayerLevel } from './skillSystem';
+import { computeBatchPlayerLevelUp } from './skillSystem';
 import { computeDerivedStats, getUnlockedTechniqueSlots, grantUnspentAttrPoints } from './statsSystem';
 
 export {
@@ -32,12 +43,22 @@ export {
   deserializePetXp,
   deserializePetXpDetailed,
   formatPetXpCompact,
+  getPetCumulativeXpBigInt,
+  getPetLevelFromTotalXpBigInt,
+  getPetXpAnomalyLog,
   getPetXpBigInt,
+  getPetXpProgressBigInt,
+  MAX_COMPUTABLE_PET_LEVEL,
+  MAX_PET_XP_BIGINT,
+  PET_XP_SCHEME_B_PARAMS,
   PetXpPersistenceOverflowError,
   serializePetXp,
   setPetXpBigInt,
+  solvePetLevelUpBigInt,
   subtractPetXp,
   validatePetXpPersistence,
+  xpBetweenPetLevelsBigInt,
+  xpForPetLevelBigInt,
 };
 
 export function appendLog(
@@ -78,6 +99,7 @@ export function grantPlayerXp(state: GameState, amount: number): number {
       `角色升级至 Lv.${state.level}！获得 ${levelsGained * 3} 点自由属性，气血真气已恢复。`,
       'gold'
     );
+    catchUpOwnedPetsToPlayerLevel(state);
   }
   return levelsGained;
 }
@@ -193,11 +215,103 @@ export function checkAndGrantPets(state: GameState): void {
   grantPet('pet_flame_qilin', state.defeatedBosses.includes('crimson_demon_lord'));
 }
 
-export const MAX_PET_LEVEL = 99;
+export const LEGACY_FROZEN_PET_LEVEL_CAP = 99;
 
+export function getPlayerPetMaxLevel(state: Pick<GameState, 'level'> | null | undefined): number {
+  const raw = state?.level;
+  if (typeof raw !== 'number' || !Number.isFinite(raw) || raw < 1) return 1;
+  return Math.max(1, Math.min(MAX_COMPUTABLE_PET_LEVEL, Math.floor(raw)));
+}
+
+/**
+ * Scheme B single-level pet XP requirement (`level` -> `level + 1`).
+ * Delegates directly to `xpForPetLevelBigInt` (zero fixed 99 clamp).
+ */
 export function xpForPetLevel(level: number): number {
-  const lv = Math.max(1, Math.min(MAX_PET_LEVEL, Math.floor(Number.isFinite(level) ? level : 1)));
-  return Math.floor(120 * Math.pow(lv, 1.65) + lv * 40);
+  const exact = xpForPetLevelBigInt(level);
+  return exact > BigInt(Number.MAX_SAFE_INTEGER) ? Number.MAX_SAFE_INTEGER : Number(exact);
+}
+
+export interface PetCatchUpDetail {
+  petId: string;
+  fromLevel: number;
+  toLevel: number;
+  levelsGained: number;
+}
+
+export interface PetCatchUpResult {
+  playerCap: number;
+  petsUpdated: number;
+  totalLevelsGained: number;
+  details: PetCatchUpDetail[];
+}
+
+/**
+ * Checks ALL owned pets against final `state.level` cap, settling any accumulated/historical
+ * overflow XP cleanly via batch BigInt binary search. Strictly idempotent; never grants new kill XP.
+ */
+export function catchUpOwnedPetsToPlayerLevel(state: GameState): PetCatchUpResult {
+  const playerCap = getPlayerPetMaxLevel(state);
+  const owned = state.pets?.owned;
+  if (!owned || typeof owned !== 'object') {
+    return { playerCap, petsUpdated: 0, totalLevelsGained: 0, details: [] };
+  }
+
+  const details: PetCatchUpDetail[] = [];
+  let totalLevelsGained = 0;
+
+  for (const [key, pet] of Object.entries(owned)) {
+    if (
+      !pet ||
+      typeof pet !== 'object' ||
+      typeof pet.id !== 'string' ||
+      pet.id !== key ||
+      !Object.prototype.hasOwnProperty.call(PETS, key)
+    ) {
+      continue;
+    }
+
+    const curLevel =
+      typeof pet.level === 'number' && Number.isFinite(pet.level) && pet.level >= 1
+        ? Math.floor(pet.level)
+        : 1;
+    pet.level = curLevel;
+    const curXp = getPetXpBigInt(pet);
+    setPetXpBigInt(pet, curXp);
+
+    if (curLevel >= playerCap) {
+      continue;
+    }
+
+    const solved = solvePetLevelUpBigInt(curLevel, curXp, 0n, playerCap);
+    if (solved.levelsGained > 0) {
+      pet.level = solved.nextLevel;
+      setPetXpBigInt(pet, solved.nextXp);
+      totalLevelsGained += solved.levelsGained;
+      details.push({
+        petId: key,
+        fromLevel: curLevel,
+        toLevel: solved.nextLevel,
+        levelsGained: solved.levelsGained,
+      });
+      const def = PETS[key];
+      if (def) {
+        appendLog(
+          state,
+          'loot',
+          `伴随人物突破，灵兽【${def.name}】吸收历史沉淀跃升至 Lv.${pet.level}！`,
+          'rare'
+        );
+      }
+    }
+  }
+
+  return {
+    playerCap,
+    petsUpdated: details.length,
+    totalLevelsGained,
+    details,
+  };
 }
 
 export function normalizePetsState(state: GameState): void {
@@ -213,6 +327,7 @@ export function normalizePetsState(state: GameState): void {
     state.pets.owned = {};
   }
 
+  const playerCap = getPlayerPetMaxLevel(state);
   const prevFormatVersion =
     typeof state.petXpFormatVersion === 'number' && Number.isFinite(state.petXpFormatVersion)
       ? state.petXpFormatVersion
@@ -233,19 +348,27 @@ export function normalizePetsState(state: GameState): void {
       delete state.pets.owned[key];
       continue;
     }
-    const level =
-      typeof rawPet.level === 'number' && Number.isFinite(rawPet.level)
-        ? Math.max(1, Math.floor(rawPet.level))
-        : 1;
+
+    const hasValidLevel =
+      typeof rawPet.level === 'number' && Number.isFinite(rawPet.level) && rawPet.level >= 1;
+    const rawLevel = hasValidLevel ? Math.floor(rawPet.level) : 1;
+    if (!hasValidLevel) {
+      hadAnyMigrationOrAnomaly = true;
+      recordPetXpAnomaly(
+        'normalizePetsState',
+        `${key}:level=${String(rawPet.level)}`,
+        'invalid_reset_zero',
+        'invalid_pet_level_sanitized'
+      );
+    }
+
     const rawXpUnknown = (rawPet as { xp?: unknown }).xp;
     const xpDetail = deserializePetXpDetailed(rawXpUnknown);
-    const migRec = toPetXpMigrationRecord(key, xpDetail);
+    let migRec = toPetXpMigrationRecord(key, xpDetail);
     if (xpDetail.migrated || Boolean(xpDetail.warning)) {
       hadAnyMigrationOrAnomaly = true;
     }
-    migrationRecords.push(migRec);
     if (xpDetail.warning) {
-      // Ensure audit sink logs anomalous deserialization even outside standalone parser calls
       deserializePetXp(rawXpUnknown);
     }
 
@@ -254,28 +377,59 @@ export function normalizePetsState(state: GameState): void {
         ? Math.max(1, Math.floor(rawPet.stageTier))
         : 1;
 
+    let finalLevel = rawLevel;
+    let finalXp = xpDetail.xp;
+
+    if (rawLevel > playerCap) {
+      // Conserve total historical XP when reconciling a pet whose saved level exceeded player level
+      const refundXp = xpBetweenPetLevelsBigInt(playerCap, rawLevel);
+      const mergedXp = finalXp + refundXp;
+      finalLevel = playerCap;
+      hadAnyMigrationOrAnomaly = true;
+      if (mergedXp > MAX_PET_XP_BIGINT) {
+        finalXp = MAX_PET_XP_BIGINT;
+        recordPetXpAnomaly(
+          'normalizePetsState',
+          `${key}:lv${rawLevel}->cap${playerCap}:xp=${mergedXp.toString(10)}`,
+          'level_cap_reconciled',
+          'pet_level_exceeded_player_level_reconciled_clamped',
+          MAX_PET_XP_BIGINT.toString(10)
+        );
+      } else {
+        finalXp = mergedXp;
+        recordPetXpAnomaly(
+          'normalizePetsState',
+          `${key}:lv${rawLevel}->cap${playerCap}:refund=${refundXp.toString(10)}`,
+          'level_cap_reconciled',
+          'pet_level_exceeded_player_level_reconciled'
+        );
+      }
+      migRec = {
+        ...migRec,
+        migrated: true,
+        strategy: 'level_cap_reconciled',
+        migratedDecimal: finalXp.toString(10),
+        warning: 'pet_level_exceeded_player_level_reconciled',
+      };
+    } else if (finalLevel < playerCap) {
+      // Settle any accumulated unspent XP upward via batch BigInt solver up to playerCap
+      const solved = solvePetLevelUpBigInt(finalLevel, finalXp, 0n, playerCap);
+      if (solved.levelsGained > 0) {
+        finalLevel = solved.nextLevel;
+        finalXp = solved.nextXp;
+      }
+    }
+    // Note: When finalLevel === playerCap (including Lv.99), all remaining/overflow XP is preserved intact!
+
+    migrationRecords.push(migRec);
+
     const normalizedPet: PetInstance = {
       id: key,
-      level,
+      level: finalLevel,
       xp: 0n,
       stageTier,
     };
-    setPetXpBigInt(normalizedPet, xpDetail.xp);
-
-    while (normalizedPet.level < MAX_PET_LEVEL) {
-      const req = BigInt(xpForPetLevel(normalizedPet.level));
-      if (comparePetXp(normalizedPet, req) >= 0) {
-        subtractPetXp(normalizedPet, req);
-        normalizedPet.level += 1;
-      } else {
-        break;
-      }
-    }
-    if (normalizedPet.level >= MAX_PET_LEVEL) {
-      normalizedPet.level = MAX_PET_LEVEL;
-      setPetXpBigInt(normalizedPet, 0n);
-    }
-
+    setPetXpBigInt(normalizedPet, finalXp);
     state.pets.owned[key] = normalizedPet;
   }
 
@@ -349,10 +503,21 @@ export function grantActivePetXp(
   kills = 1
 ): { petId: string | null; xpGained: number; xpGainedBigInt: bigint; levelsGained: number } {
   const activeId = state.pets?.activePetId;
-  if (!activeId) return { petId: null, xpGained: 0, xpGainedBigInt: 0n, levelsGained: 0 };
-  const pet = state.pets?.owned?.[activeId];
+  if (typeof activeId !== 'string' || activeId.length === 0) {
+    return { petId: null, xpGained: 0, xpGainedBigInt: 0n, levelsGained: 0 };
+  }
+  if (
+    !state.pets?.owned ||
+    !Object.prototype.hasOwnProperty.call(state.pets.owned, activeId) ||
+    !Object.prototype.hasOwnProperty.call(PETS, activeId)
+  ) {
+    return { petId: null, xpGained: 0, xpGainedBigInt: 0n, levelsGained: 0 };
+  }
+  const pet = state.pets.owned[activeId];
   const def = PETS[activeId];
-  if (!pet || !def) return { petId: null, xpGained: 0, xpGainedBigInt: 0n, levelsGained: 0 };
+  if (!pet || typeof pet !== 'object' || pet.id !== activeId || !def) {
+    return { petId: null, xpGained: 0, xpGainedBigInt: 0n, levelsGained: 0 };
+  }
   if (
     typeof monsterXpPerKill !== 'number' ||
     !Number.isFinite(monsterXpPerKill) ||
@@ -367,46 +532,41 @@ export function grantActivePetXp(
   const safeKills = Math.floor(kills);
   if (safeKills <= 0) return { petId: activeId, xpGained: 0, xpGainedBigInt: 0n, levelsGained: 0 };
 
+  const playerCap = getPlayerPetMaxLevel(state);
+
   if (!Number.isFinite(pet.level) || pet.level < 1) pet.level = 1;
   else pet.level = Math.floor(pet.level);
-  setPetXpBigInt(pet, getPetXpBigInt(pet));
+  let curXp = getPetXpBigInt(pet);
+  if (pet.level > playerCap) {
+    const refundXp = xpBetweenPetLevelsBigInt(playerCap, pet.level);
+    curXp += refundXp;
+    pet.level = playerCap;
+    recordPetXpAnomaly(
+      'grantActivePetXp',
+      `${activeId}:lv>${playerCap}`,
+      'level_cap_reconciled',
+      'pet_level_exceeded_player_level_reconciled'
+    );
+  }
   if (!Number.isFinite(pet.stageTier) || pet.stageTier < 1) pet.stageTier = 1;
   else pet.stageTier = Math.floor(pet.stageTier);
 
-  if (pet.level >= MAX_PET_LEVEL) {
-    pet.level = MAX_PET_LEVEL;
-    setPetXpBigInt(pet, 0n);
-    return { petId: activeId, xpGained: 0, xpGainedBigInt: 0n, levelsGained: 0 };
-  }
-
-  // Historical rule preserved in B-3-1 (per-kill 50% floor; upstream monsterXpPerKill remains Number until B-3-2/B-3-4)
+  // Rule 2.3 preserved: floor(monsterXpPerKill * 0.5), minimum 1
   const perKillXp = Math.max(1, Math.floor(monsterXpPerKill * 0.5));
   const perKillBigInt = deserializePetXp(perKillXp);
   const totalAddBigInt = perKillBigInt * BigInt(safeKills);
   const totalAddXpCompat = safeKills * perKillXp;
   if (totalAddBigInt <= 0n) {
+    setPetXpBigInt(pet, curXp);
     return { petId: activeId, xpGained: 0, xpGainedBigInt: 0n, levelsGained: 0 };
   }
 
-  addPetXp(pet, totalAddBigInt);
+  // Batch BigInt solve up to playerCap; any excess at/above playerCap stays in pet.xp!
+  const solved = solvePetLevelUpBigInt(pet.level, curXp, totalAddBigInt, playerCap);
+  pet.level = solved.nextLevel;
+  setPetXpBigInt(pet, solved.nextXp);
 
-  let levelsGained = 0;
-  while (pet.level < MAX_PET_LEVEL) {
-    const req = BigInt(xpForPetLevel(pet.level));
-    if (comparePetXp(pet, req) >= 0) {
-      subtractPetXp(pet, req);
-      pet.level += 1;
-      levelsGained += 1;
-    } else {
-      break;
-    }
-  }
-  if (pet.level >= MAX_PET_LEVEL) {
-    pet.level = MAX_PET_LEVEL;
-    setPetXpBigInt(pet, 0n);
-  }
-
-  if (levelsGained > 0) {
+  if (solved.levelsGained > 0) {
     appendLog(
       state,
       'loot',
@@ -419,7 +579,7 @@ export function grantActivePetXp(
     petId: activeId,
     xpGained: Number.isFinite(totalAddXpCompat) ? totalAddXpCompat : Number.MAX_SAFE_INTEGER,
     xpGainedBigInt: totalAddBigInt,
-    levelsGained,
+    levelsGained: solved.levelsGained,
   };
 }
 

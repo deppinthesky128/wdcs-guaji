@@ -789,6 +789,7 @@ export type PetXpMigrationStrategy =
   | 'missing_default_zero'
   | 'clamped_overflow'
   | 'persistence_rejected_overflow'
+  | 'level_cap_reconciled'
   | 'invalid_reset_zero';
 
 export type PetXpPrecisionProvenance =
