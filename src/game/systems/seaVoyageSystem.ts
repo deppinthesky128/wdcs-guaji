@@ -1340,7 +1340,7 @@ export function runVolume9Diagnostics(state: GameState): Volume9DiagnosticCheck[
     sea.corpseEmperorIdentityLocked === true;
 
   const talentsStrictlyPassive =
-    TALENT_LIST.length === 458 &&
+    TALENT_LIST.length === 491 &&
     TALENT_LIST.every((t) => !('activeSkill' in t) && !('cooldownSec' in t) && !('equippable' in t));
 
   const bucketSchemaOk =
@@ -1415,7 +1415,7 @@ export function runVolume9Diagnostics(state: GameState): Volume9DiagnosticCheck[
     },
     {
       code: '9.12',
-      label: '458 门天赋神通永久纯被动机制完整性检查',
+      label: '491 门天赋神通永久纯被动机制完整性检查',
       status: talentsStrictlyPassive ? 'pass' : 'fail',
       detail: `${TALENT_LIST.length} 门神通 100% 纯被动（0 主动技能栏/0 冷却/0 装备占用）`,
     },

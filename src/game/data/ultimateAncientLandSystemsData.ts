@@ -636,7 +636,7 @@ export const YUANSHI_ULTIMATE_STAGES: YuanshiUltimateStageDef[] = [
     stage: 4,
     id: 'ys_ult_4_remnant_method',
     title: '第四阶段 · 修炼方法残篇悟道',
-    summary: '在悟性试炼中参悟终极篇残篇要义：化繁为简、借万法映照己道，反哺已有 458 门纯被动神通感悟。',
+    summary: '在悟性试炼中参悟终极篇残篇要义：化繁为简、借万法映照己道，反哺已有 491 门纯被动神通感悟。',
     narrativeText: '未强求一步登天，仅借残篇印证己身大道，令原有神通与功法根基愈发浑圆。',
     requiredItems: [
       { itemId: 'mat_v10_origin_bone_shard', count: 3 },

@@ -535,12 +535,17 @@ import {
 } from './data/endgameBossData';
 import {
   BUMIE_CHAIN_IDS,
+  BUMIE_TIANGONG_CHAIN_IDS,
   HUANGWU_SWORD_CHAIN_IDS,
   LIUDAO_CHAIN_IDS,
+  MOD_TALENT_CHAINS_META,
   TAHUA_CHAIN_IDS,
+  TALENT_CHAIN_IDS_MAP,
   TALENT_LIST,
   TALENT_TIER_ORDER,
   TALENTS,
+  TIANDI_CHAIN_IDS,
+  WUSHI_CHAIN_IDS,
   YUANSHI_CHAIN_IDS,
 } from './data/talentsData';
 import { QUESTS, SECTS, TECHNIQUES } from './data/techniques';
@@ -2514,8 +2519,8 @@ test('Stage 7 Talents (天赋神通) 414 Catalog Counts, Zero Realm-Only >SR, �
     );
   }
   assert.equal(coreTalents.length, 414, 'Core 9-tier talent catalog must preserve exact 414 entries');
-  assert.equal(Object.keys(EXTRA_CHAIN_TALENTS).length, 44, '4 new 11-tier Mod chains must contribute 44 entries');
-  assert.equal(TALENT_LIST.length, 458);
+  assert.equal(Object.keys(EXTRA_CHAIN_TALENTS).length, 77, '7 new 11-tier Mod chains must contribute 77 entries');
+  assert.equal(TALENT_LIST.length, 491);
   const uniqueNames = new Set(TALENT_LIST.map((t) => t.name));
   assert.equal(uniqueNames.size, TALENT_LIST.length, 'Every talent must have a distinct name');
 
@@ -3268,9 +3273,9 @@ test('Stage 7 Lower Realm Eight Regions (下界八域): full 8-region database, 
 });
 
 test('Stage 7 Integrity Audits: 414 Talents Audit, Kunpeng 1-4 Synergy + Stage 5 Seal, Full Supply/Graph Audit, Mod Hot-Toggle & Legacy Save', () => {
-  // 1. Talents Integrity Audit (414 core + 44 chain = 458 talents, 0 cycles, 0 broken refs, 0 above-SR realm-only unlocks)
+  // 1. Talents Integrity Audit (414 core + 77 chain = 491 talents, 0 cycles, 0 broken refs, 0 above-SR realm-only unlocks)
   const talentAudit = auditTalentsIntegrity();
-  assert.equal(talentAudit.totalTalents, 458);
+  assert.equal(talentAudit.totalTalents, 491);
   assert.equal(talentAudit.ok, true, JSON.stringify(talentAudit));
   assert.equal(talentAudit.circularPrereqPaths.length, 0);
   assert.equal(talentAudit.brokenRefs.length, 0);
@@ -4997,16 +5002,16 @@ test('Stage 10 Test 68: Volume 6 Seven Core Materials (>=2 Sources Each), Modera
   }
 });
 
-test('Stage 10 Test 69: Growth System Invariants — 458 Strictly Passive Mod Talents, Kunpeng 1–4 Intact & Stage 5 / Other 9 Ten Fiends Sealed', () => {
+test('Stage 10 Test 69: Growth System Invariants — 491 Strictly Passive Mod Talents, Kunpeng 1–4 Intact & Stage 5 / Other 9 Ten Fiends Sealed', () => {
   const state = prepareVolume6ReadyState('体系守恒者');
-  assert.equal(TALENT_LIST.length, 458, 'All 458 Mod talents (414 core + 44 chain) must remain intact');
+  assert.equal(TALENT_LIST.length, 491, 'All 491 Mod talents (414 core + 77 chain) must remain intact');
 
-  // All 458 talents (301 base + 157 Mod) NEVER enter combat techniques, skill bar, or have cooldowns
+  // All 491 talents (301 base + 190 Mod) NEVER enter combat techniques, skill bar, or have cooldowns
   const techIds = new Set(Object.keys(TECHNIQUES));
   const vanillaState = createInitialGameState('原版神通校验');
   const vanillaVisibleTalents = getVisibleTalents(vanillaState);
   assert.equal(vanillaVisibleTalents.length, 301, 'Vanilla sees only 301 base talents, zero Mod talents');
-  assert.equal(TALENT_LIST.filter((t) => t.modId === 'perfect_zhetian').length, 157);
+  assert.equal(TALENT_LIST.filter((t) => t.modId === 'perfect_zhetian').length, 190);
   for (const t of TALENT_LIST) {
     if (t.id.startsWith('tal_mod_')) {
       assert.equal(t.modId, 'perfect_zhetian', `Mod talent ${t.id} must be scoped to perfect_zhetian`);
@@ -5949,10 +5954,10 @@ test('Stage 11 Test 89: Volume 7 Balance, Supply, Graph, Pity & All 10 Developer
   }
 });
 
-test('Stage 11 Test 90: Growth System Invariants (458 Strictly Passive Talents, Kunpeng Stage 5 Sealed, Lv.999 Gathering Cap) & 10/10 Completion Checklist', () => {
-  // 1. 458 talents remain strictly passive permanent stat bonuses (0 in combat skill bar/cooldowns)
+test('Stage 11 Test 90: Growth System Invariants (491 Strictly Passive Talents, Kunpeng Stage 5 Sealed, Lv.999 Gathering Cap) & 10/10 Completion Checklist', () => {
+  // 1. 491 talents remain strictly passive permanent stat bonuses (0 in combat skill bar/cooldowns)
   const talentAudit = auditTalentsIntegrity();
-  assert.equal(talentAudit.totalTalents, 458);
+  assert.equal(talentAudit.totalTalents, 491);
   assert.equal(talentAudit.ok, true);
   for (const t of Object.values(TALENTS)) {
     assert.equal((t as unknown as Record<string, unknown>).cooldownSec, undefined);
@@ -6864,9 +6869,9 @@ test('Stage 12 Test 112: Existing 4/6/8 Drop Pity Deterministically Triggers on 
   }
 });
 
-test('Stage 12 Test 113: Growth Invariants — 458 Passive Talents, Kunpeng Stage 5 & 9 Ten Fiends Sealed, Lv.999 Gathering Cap & Untouched REALMS', () => {
+test('Stage 12 Test 113: Growth Invariants — 491 Passive Talents, Kunpeng Stage 5 & 9 Ten Fiends Sealed, Lv.999 Gathering Cap & Untouched REALMS', () => {
   const tAudit = auditTalentsIntegrity();
-  assert.equal(tAudit.totalTalents, 458);
+  assert.equal(tAudit.totalTalents, 491);
   assert.equal(tAudit.ok, true);
 
   assert.equal(MAX_GATHERING_SKILL_LEVEL, 999);
@@ -7779,9 +7784,9 @@ test('Stage 13 Test 148: All 12 Volume 9 Diagnostics (9.1–9.12) PASS, 10/10 Co
   }
 });
 
-test('Stage 13 Test 149: Long-Term Growth Invariants — 458 Strictly Passive Talents, Lv.999 Gathering Cap & Kunpeng/Ten Fiends Seals', () => {
+test('Stage 13 Test 149: Long-Term Growth Invariants — 491 Strictly Passive Talents, Lv.999 Gathering Cap & Kunpeng/Ten Fiends Seals', () => {
   const audit = auditTalentsIntegrity();
-  assert.equal(audit.totalTalents, 458);
+  assert.equal(audit.totalTalents, 491);
   assert.equal(audit.ok, true);
   assert.equal(MAX_GATHERING_SKILL_LEVEL, 999);
   assert.equal(REALMS.length, 30);
@@ -8341,7 +8346,7 @@ test('Stage 14 Test 168: Six IMMORTAL_EMPEROR_HISTORICAL_ECHO Events Are Strictl
   assert.equal(state.ultimateAncientLand!.playerReplacesShiHaoFinalBattle, false);
 });
 
-test('Stage 14 Test 169: Five-Stage Yuanshi Zhenjie Ultimate Clue Study Preserves 458 Passive Talents & Adds 0 Active Skills', () => {
+test('Stage 14 Test 169: Five-Stage Yuanshi Zhenjie Ultimate Clue Study Preserves 491 Passive Talents & Adds 0 Active Skills', () => {
   const state = prepareVolume10ReadyState('原始真解参悟者');
   completeAll7DamCrossingSteps(state);
   assert.equal(YUANSHI_ULTIMATE_STAGES.length, 5);
@@ -8356,9 +8361,9 @@ test('Stage 14 Test 169: Five-Stage Yuanshi Zhenjie Ultimate Clue Study Preserve
   assert.equal(state.ultimateAncientLand!.yuanshiUltimateStage, 5);
   assert.equal(state.combatBuild.strategy.skillOrder.length, skillBarBefore);
 
-  // Verify 458 talents remain strictly permanent passive with zero duplicate stat stacking
+  // Verify 491 talents remain strictly permanent passive with zero duplicate stat stacking
   const audit = auditTalentsIntegrity();
-  assert.equal(audit.totalTalents, 458);
+  assert.equal(audit.totalTalents, 491);
   assert.equal(audit.ok, true);
   assert.ok(TALENTS['tal_ys_01_banxue_guwen'] && TALENTS['tal_ys_11_wandao_tonggui']);
 });
@@ -11011,8 +11016,10 @@ function buildV11R2SampleState(kind: 'A0' | 'A+' | 'B' | 'C0' | 'C+'): GameState
       : kind === 'B'
         ? ['R', 'SR', 'SSR', 'UR', 'EX', 'EX+']
         : ['R', 'SR', 'SSR', 'UR'];
+  const preThreeEmperorExcluded = new Set(['tiandi_chain', 'bumie_tiangong_chain', 'wushi_chain']);
   s.talents = { entries: {} };
   for (const t of Object.values(TALENTS)) {
+    if (preThreeEmperorExcluded.has(t.chainGroup ?? '')) continue;
     if (allowedTiers.includes(t.tier)) {
       s.talents.entries[t.id] = {
         id: t.id,
@@ -11452,5 +11459,138 @@ test('Map Unlock Adjustments: Baiduan Mountain unlocks at 元婴期 (R16) & Lowe
     'Lower Realm Eight Regions (region_huang) must unlock at R18 (炼虚期) without requiring R19'
   );
 });
+
+test('Three Emperor UEX Chains (tiandi_chain, bumie_tiangong_chain, wushi_chain): 33 Talents, Gates, Mod Isolation & Derived Stat Stacking', () => {
+  assert.equal(MOD_TALENT_CHAINS_META.length, 8);
+  for (const chainId of ['tiandi_chain', 'bumie_tiangong_chain', 'wushi_chain']) {
+    assert.ok(MOD_TALENT_CHAINS_META.some((m) => m.id === chainId), `Missing chain meta ${chainId}`);
+    assert.equal(TALENT_CHAIN_IDS_MAP[chainId]?.length, 11, `Chain ${chainId} must have 11 steps`);
+  }
+  assert.equal(TIANDI_CHAIN_IDS[0], 'tal_td_01_kuhai_shengquan');
+  assert.equal(TIANDI_CHAIN_IDS[10], 'tal_td_11_xiandao_tiandijing');
+  assert.equal(BUMIE_TIANGONG_CHAIN_IDS[0], 'tal_hr_01_fanti_zhixin');
+  assert.equal(BUMIE_TIANGONG_CHAIN_IDS[10], 'tal_hr_11_xiandao_bumietiangong');
+  assert.equal(WUSHI_CHAIN_IDS[0], 'tal_ws_01_daotai_chuxian');
+  assert.equal(WUSHI_CHAIN_IDS[10], 'tal_ws_11_xiandao_wushijing');
+
+  const allThreeIds = [...TIANDI_CHAIN_IDS, ...BUMIE_TIANGONG_CHAIN_IDS, ...WUSHI_CHAIN_IDS];
+  assert.equal(allThreeIds.length, 33);
+  for (const id of allThreeIds) {
+    assert.equal(TALENTS[id].modId, 'perfect_zhetian', `${id} must carry modId perfect_zhetian`);
+  }
+
+  // Zero collision with existing boss-drop talents and unique names/IDs across all 491 talents
+  assert.equal(new Set(TALENT_LIST.map((t) => t.id)).size, 491);
+  assert.equal(new Set(TALENT_LIST.map((t) => t.name)).size, 491);
+  assert.notEqual(TALENTS.tal_hr_11_xiandao_bumietiangong.name, '不灭天功');
+  assert.notEqual(TALENTS.tal_ws_11_xiandao_wushijing.name, '无始经');
+
+  // Mod isolation: invisible & inert when Mod OFF
+  const vanilla = createInitialGameState('三帝隔离校验', 1000);
+  vanilla.stage = 'immortal';
+  vanilla.spiritRoot.awakened = true;
+  vanilla.realmIndex = 29;
+  const vanillaBaseStats = computeDerivedStats(vanilla);
+  assert.equal(
+    getVisibleTalents(vanilla).some((t) => allThreeIds.includes(t.id)),
+    false,
+    '33 new Mod chain talents must stay hidden when Mod is OFF'
+  );
+  for (const id of allThreeIds) {
+    assert.equal(canUnlockTalent(vanilla, id).canUnlock, false);
+    vanilla.talents.entries[id] = { id, unlocked: true, active: true, comprehension: 100, unlockedAt: 1000 };
+  }
+  const vanillaAfterInject = computeDerivedStats(vanilla);
+  assert.equal(vanillaAfterInject.atk, vanillaBaseStats.atk, 'Disabled Mod talents must not apply ATK');
+  assert.equal(vanillaAfterInject.def, vanillaBaseStats.def, 'Disabled Mod talents must not apply DEF');
+  assert.equal(vanillaAfterInject.maxHp, vanillaBaseStats.maxHp, 'Disabled Mod talents must not apply MaxHP');
+
+  // Gate enforcement & full step-by-step evolution with Mod ON
+  const state = createInitialGameState('三帝传人', 1000);
+  toggleModPack(state, 'perfect_zhetian', true);
+  state.stage = 'immortal';
+  state.spiritRoot.awakened = true;
+  state.realmIndex = 29;
+  state.cultivationXp = 1e24;
+
+  // Step 1 starters blocked before node_v1_prologue_relic
+  for (const starterId of [TIANDI_CHAIN_IDS[0], BUMIE_TIANGONG_CHAIN_IDS[0], WUSHI_CHAIN_IDS[0]]) {
+    assert.equal(canUnlockTalent(state, starterId).canUnlock, false);
+  }
+  state.exploration!.completedNodes.push('node_v1_prologue_relic');
+  for (const starterId of [TIANDI_CHAIN_IDS[0], BUMIE_TIANGONG_CHAIN_IDS[0], WUSHI_CHAIN_IDS[0]]) {
+    assert.equal(unlockTalent(state, starterId).ok, true);
+  }
+
+  // Step 2 stays blocked until prereq comprehension >= 60% and map/puzzle/skill gate met
+  assert.equal(canUnlockTalent(state, TIANDI_CHAIN_IDS[1]).canUnlock, false);
+
+  // Satisfy all exploration, puzzle, clue, boss, and skill prerequisites to walk all 3 chains to UEX
+  for (const n of EXPLORATION_NODES) {
+    if (n.category !== 'repeatable' && !state.exploration!.completedNodes.includes(n.id)) {
+      state.exploration!.completedNodes.push(n.id);
+    }
+  }
+  for (const p of Object.values(EXPLORATION_PUZZLES)) {
+    state.exploration!.puzzles[p.id] = {
+      puzzleId: p.id,
+      solved: true,
+      currentStage: p.stages.length,
+      attempts: 1,
+      hintsUnlocked: 0,
+      perfectClear: true,
+    };
+  }
+  for (const c of HISTORICAL_CLUES) {
+    if (!state.lore.discoveredClues.includes(c.id)) state.lore.discoveredClues.push(c.id);
+  }
+  for (const sk of Object.values(state.skills)) sk.level = 99;
+  state.defeatedBosses.push(
+    'anlan_projection',
+    'special_boss_cangdi',
+    'special_boss_hongdi',
+    'special_boss_yudi',
+    'special_boss_mieshi',
+    'special_boss_corpse_emperor',
+    'special_boss_cao_yusheng',
+    'special_boss_ruthless_empress',
+    'special_boss_pollen_empress',
+    'special_boss_wushi_emperor',
+    'special_boss_butcher'
+  );
+
+  const preEvolutionStats = computeDerivedStats(state);
+  for (const chainIds of [TIANDI_CHAIN_IDS, BUMIE_TIANGONG_CHAIN_IDS, WUSHI_CHAIN_IDS]) {
+    for (let i = 0; i < chainIds.length; i++) {
+      const id = chainIds[i];
+      if (!state.talents.entries[id]?.unlocked) {
+        const res = unlockTalent(state, id);
+        assert.equal(res.ok, true, `Failed to unlock ${id}: ${res.message}`);
+      }
+      while ((state.talents.entries[id]?.comprehension ?? 0) < 100) {
+        const cr = comprehendTalent(state, id, 25);
+        assert.equal(cr.ok, true, cr.message);
+      }
+    }
+  }
+
+  assert.equal(state.talents.entries.tal_td_11_xiandao_tiandijing?.unlocked, true);
+  assert.equal(state.talents.entries.tal_hr_11_xiandao_bumietiangong?.unlocked, true);
+  assert.equal(state.talents.entries.tal_ws_11_xiandao_wushijing?.unlocked, true);
+
+  const postStats = computeDerivedStats(state);
+  assert.ok(postStats.atk > preEvolutionStats.atk, '3 UEX chains must significantly boost ATK');
+  assert.ok(postStats.def > preEvolutionStats.def, '3 UEX chains must significantly boost DEF');
+  assert.ok(postStats.maxHp > preEvolutionStats.maxHp, '3 UEX chains must significantly boost MaxHP');
+  assert.ok(postStats.maxQi > preEvolutionStats.maxQi, '3 UEX chains must significantly boost MaxQi');
+  assert.ok(postStats.critDmg > preEvolutionStats.critDmg, '3 UEX chains must boost CritDmg');
+  assert.ok(postStats.critRate > preEvolutionStats.critRate, '3 UEX chains must boost CritRate');
+  assert.ok(postStats.hitRate > preEvolutionStats.hitRate, '3 UEX chains must boost HitRate');
+  assert.ok(postStats.dodgeRate > preEvolutionStats.dodgeRate, '3 UEX chains must boost DodgeRate');
+  assert.ok(postStats.cultivationRate > preEvolutionStats.cultivationRate, '3 UEX chains must boost cultivationRate');
+  assert.ok(postStats.skillXpMult > preEvolutionStats.skillXpMult, '3 UEX chains must boost skillXpMult');
+  assert.ok(postStats.spiritSense > preEvolutionStats.spiritSense, '3 UEX chains must boost spiritSense');
+});
+
 
 

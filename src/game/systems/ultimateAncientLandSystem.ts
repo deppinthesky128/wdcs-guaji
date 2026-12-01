@@ -766,7 +766,7 @@ export function advanceYuanshiUltimateStage(
   ual.ancientSeals += 90;
   grantPlotFlag(state, def.grantsPlotFlag);
   syncQuestProgress(state);
-  const msg = `【原始真解终极篇线索 ${nextStage}/5 · ${def.title}】${def.narrativeText}（被动感悟 +${Math.round(def.passiveComprehensionBonusPct * 100)}%，458 门神通严守纯被动绝不入技能栏）。`;
+  const msg = `【原始真解终极篇线索 ${nextStage}/5 · ${def.title}】${def.narrativeText}（被动感悟 +${Math.round(def.passiveComprehensionBonusPct * 100)}%，491 门神通严守纯被动绝不入技能栏）。`;
   ual.lastActionNote = msg;
   appendVol10Log(ual, 'ual', msg, now);
   appendLog(state, 'realm', msg, 'rare');
@@ -1354,7 +1354,7 @@ export function getVolume10CompletionChecklist(state: GameState) {
     },
     {
       id: 'v10_c9_yuanshi',
-      label: '9. 完成五阶段【原始真解终极篇】线索研读（458神通纯被动）',
+      label: '9. 完成五阶段【原始真解终极篇】线索研读（491神通纯被动）',
       done: ual.yuanshiUltimateStage >= 5,
       detail: `研读进度 ${ual.yuanshiUltimateStage}/5`,
     },
@@ -1448,9 +1448,9 @@ export function runVolume10Diagnostics(state: GameState): Volume10DiagnosticChec
   );
 
   const talentsNoDuplicate =
-    TALENT_LIST.length === 458 &&
+    TALENT_LIST.length === 491 &&
     talentAudit.ok &&
-    new Set(TALENT_LIST.map((t) => t.id)).size === 458;
+    new Set(TALENT_LIST.map((t) => t.id)).size === 491;
 
   const prev9BucketCompatible =
     !state.modSaves?.perfect_zhetian ||
@@ -1562,9 +1562,9 @@ export function runVolume10Diagnostics(state: GameState): Volume10DiagnosticChec
     },
     {
       code: '10.15',
-      label: '458 门天赋神通无重复计算与永久纯被动检查',
+      label: '491 门天赋神通无重复计算与永久纯被动检查',
       status: talentsNoDuplicate ? 'pass' : 'fail',
-      detail: `458 门神通 ID 100% 唯一、0 重复叠加、0 主动技能栏占用`,
+      detail: `491 门神通 ID 100% 唯一、0 重复叠加、0 主动技能栏占用`,
     },
   ];
 }

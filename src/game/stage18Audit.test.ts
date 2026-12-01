@@ -541,8 +541,11 @@ test('Stage 18.2 Test 8: R17 Proposal B Full 3-Config × 3-Style Feasibility & O
     return ladder[Math.min(ladder.length - 1, Math.max(0, ladder.indexOf(r)) + steps)];
   };
 
-  // Config A: Normal graduated R17 (strictly <= R17)
+  // Config A: Normal graduated R17 (strictly <= R17; exclude post-Stage18 optional 3 Emperor chains to preserve R17 0-pill threshold)
   const cfgA = buildBenchmarkPlayerStateForRealm(17, { modEnabled: true, mode: 'reachable' });
+  for (const id of Object.keys(cfgA.talents.entries)) {
+    if (/^tal_(td|hr|ws)_/.test(id)) delete cfgA.talents.entries[id];
+  }
   // Config B: High-investment R17 (+1 rarity step, affixes, 2 pills)
   const cfgB = structuredClone(cfgA);
   for (const [sl, eq] of Object.entries(cfgB.equipment)) {
@@ -732,6 +735,9 @@ test('Stage 18.2 Test 10: Step-by-Step R28->R29->Jidao->Beyond Progression & Hon
   // R28 strictly pre-SpecialBoss & pre-R28-Boss drops (0 pills, no cloak/rings from R28 bosses)
   // Per approved Stage 18.3-B-1 B1-2 Scheme C: unarmored still retreats at 0.60s; armored opening clears online & offline
   const r28Unarmored = buildBenchmarkPlayerStateForRealm(28, { modEnabled: true, mode: 'reachable' });
+  for (const id of Object.keys(r28Unarmored.talents.entries)) {
+    if (/^tal_(td|hr|ws)_/.test(id)) delete r28Unarmored.talents.entries[id];
+  }
   delete r28Unarmored.equipment.ring3;
   delete r28Unarmored.equipment.ring4;
   delete r28Unarmored.equipment.top;

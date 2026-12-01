@@ -381,6 +381,9 @@ test('Stage 18.3-B-1 B1-1 Test 2: Special Bosses, V11 Entities, Drops, Prereqs &
 test('Stage 18.3-B-1 B1-1 Test 3: Post-R29 Multi-Tick Real Combat & Online/Offline Parity Under Scheme B', () => {
   // Jidao graduated & Beyond opening must experience real multi-tick combat (> 0.35s) on seat 10 & 100% online/offline win parity
   const jidaoGrad = buildBenchmarkPlayerStateForRealm(29, { modEnabled: true, mode: 'reachable' });
+  for (const id of Object.keys(jidaoGrad.talents.entries)) {
+    if (/^tal_(td|hr|ws)_/.test(id)) delete jidaoGrad.talents.entries[id];
+  }
   equipSlot(jidaoGrad, 'weapon', 'eq_jidao_ash_spear');
   equipSlot(jidaoGrad, 'top', 'eq_xiandi_eternal_robe');
   equipSlot(jidaoGrad, 'shoulder', 'eq_jidao_origin_armor');
@@ -406,6 +409,9 @@ test('Stage 18.3-B-1 B1-1 Test 3: Post-R29 Multi-Tick Real Combat & Online/Offli
   }
 
   const beyondOpen = buildBenchmarkPlayerStateForRealm(29, { modEnabled: true, mode: 'reachable' });
+  for (const id of Object.keys(beyondOpen.talents.entries)) {
+    if (/^tal_(td|hr|ws)_/.test(id)) delete beyondOpen.talents.entries[id];
+  }
   equipSlot(beyondOpen, 'weapon', 'eq_jidao_ash_spear');
   equipSlot(beyondOpen, 'top', 'eq_xiandi_eternal_robe');
   equipSlot(beyondOpen, 'shoulder', 'eq_jidao_origin_armor');

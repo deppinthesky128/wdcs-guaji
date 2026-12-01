@@ -3262,7 +3262,7 @@ export interface YuanshiUltimateStageDef {
   narrativeText: string;
   requiredItems: { itemId: string; count: number }[];
   passiveComprehensionBonusPct: number;
-  /** Strictly preserves 458 talents as permanent passive */
+  /** Strictly preserves 491 talents as permanent passive */
   addsActiveSkillToBar: false;
   grantsPlotFlag: string;
   modId: ModPackId;

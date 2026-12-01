@@ -219,7 +219,7 @@ export const TalentsView: React.FC<TalentsViewProps> = ({
         )}
       </section>
 
-      {/* Mod Exclusive: 5 Major Talent Evolution Chains Tracker */}
+      {/* Mod Exclusive: 8 Major Talent Evolution Chains Tracker */}
       {pzModEnabled && (
         <section
           data-testid="tahua-evolution-chain"
@@ -228,10 +228,10 @@ export const TalentsView: React.FC<TalentsViewProps> = ({
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
             <div>
               <h2 className="font-serif-title text-base font-bold text-[#E2C896]">
-                太古五大神通演化主线 · 古史探索传承链
+                太古八大神通演化主线 · 古史探索传承链
               </h2>
               <p className="text-[11px] text-[#A8A090] mt-0.5">
-                包含他化自在（13阶）与新增四大十一阶体系：原始真解、不灭肉身道、太古剑诀与六道轮回天功。每条线路皆有独立定位、终极特性与克制关系。
+                包含他化自在（13阶）与七大十一阶体系：原始真解、不灭肉身道、太古剑诀、六道轮回天功、仙道天帝、不灭天功与仙道无始。每条线路皆有独立定位、终极特性与克制关系。
               </p>
             </div>
             <button
@@ -251,7 +251,7 @@ export const TalentsView: React.FC<TalentsViewProps> = ({
             </button>
           </div>
 
-          {/* 5-Chain Selector Tabs */}
+          {/* 8-Chain Selector Tabs */}
           <div className="flex flex-wrap gap-1.5">
             {MOD_TALENT_CHAINS_META.map((chain) => {
               const ids = TALENT_CHAIN_IDS_MAP[chain.id] ?? [];

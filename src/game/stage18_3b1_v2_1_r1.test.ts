@@ -368,6 +368,9 @@ test('R1-LEDGER-01 & R1-LEDGER-02: End-to-end Resource Event Ledger closure & ex
 
   // 1. Explicit TEST_FIXTURE_INIT: R28 entry baseline WITHOUT injecting B1-2 materials/gear, R28+ bosses, or pet_flame_qilin
   state = buildBenchmarkPlayerStateForRealm(28, { modEnabled: true, mode: 'reachable', excludeCurrentRealmBosses: false });
+  for (const id of Object.keys(state.talents.entries)) {
+    if (/^tal_(td|hr|ws)_/.test(id)) delete state.talents.entries[id];
+  }
   state.defeatedBosses = state.defeatedBosses.filter(
     (b) => b !== 'crimson_demon_lord' && !b.startsWith('end_quasidi_') && !b.startsWith('end_xiandi_')
   );

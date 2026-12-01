@@ -256,7 +256,7 @@ export function evaluateOldSystemRevitalization(state: GameState): OldSystemRevi
     },
     {
       id: 'talents_and_techniques',
-      label: '458门永久被动神通 + 功法心法体系',
+      label: '491门永久被动神通 + 功法心法体系',
       active: talentsTechActive,
       metricText: `已悟被动神通 ${unlockedTalents} 门 · 功法 ${learnedTechs} 门`,
       bonusText: talentsTechActive ? '全界海法则异常抗压 +6%（神通严格维持永久纯被动）' : '领悟神通或功法自动生效',

@@ -984,7 +984,7 @@ export const UltimateAncientLandView: React.FC<UltimateAncientLandViewProps> = (
                   原始真解 · 终极篇线索研读（{ual.yuanshiUltimateStage}/5）
                 </h3>
                 <p className="mt-0.5 text-xs text-stone-400">
-                  延续原有 `yuanshi_chain` 与 458 门天赋神通，本卷仅深化终极篇骨文被动感悟，绝不向技能栏塞入任何主动技能、绝不破坏 458 门永久纯被动边界。
+                  延续原有 `yuanshi_chain` 与 491 门天赋神通，本卷仅深化终极篇骨文被动感悟，绝不向技能栏塞入任何主动技能、绝不破坏 491 门永久纯被动边界。
                 </p>
               </div>
               <button
@@ -999,7 +999,7 @@ export const UltimateAncientLandView: React.FC<UltimateAncientLandViewProps> = (
             </div>
             <div className="flex flex-wrap gap-2 text-[11px]">
               <span className="rounded border border-emerald-800/60 bg-emerald-950/30 px-2 py-0.5 text-emerald-300">
-                458 门天赋神通：永久纯被动（0 装备位 · 0 冷却）
+                491 门天赋神通：永久纯被动（0 装备位 · 0 冷却）
               </span>
               <span className="rounded border border-stone-700 bg-stone-900 px-2 py-0.5 text-stone-300">
                 新增主动技能栏：0（addsActiveSkillToBar = false）

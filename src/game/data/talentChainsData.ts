@@ -71,15 +71,45 @@ export const MOD_TALENT_CHAINS_META: TalentChainMeta[] = [
     counterNote: '克制：集群诡异仙王、仙尊 ｜ 被克制：单一顶级道祖、始祖强破轮回根基',
     accentColor: '#C084FC',
   },
+  {
+    "id": "tiandi_chain",
+    "name": "线路五：叶凡・荒古圣体与天帝拳道线",
+    "shortName": "仙道天帝 (11阶)",
+    "positioning": "圣体苦海筑基 · 帝拳镇压诸天 · 正面强攻与血量根基双绝",
+    "description": "承荒古圣体之躯，由苦海命泉与道经轮海起步，熔炼万物母气鼎、融汇九秘奥义，以六道轮回拳与天帝拳横推大敌，历红尘九世蜕变，终成叶凡无上仙经「仙道·天帝经(UEX)」。",
+    "ultimateNote": "终极效果：天帝拳意破万法，万物母气鼎镇守攻防，攻击、气血、暴伤与命中全面跃升，正面硬撼一切强敌不落风。",
+    "counterNote": "克制：高防重甲、法则压制与正面硬拼类首领 ｜ 被克制：极致高频闪避与持续侵蚀消耗流",
+    "accentColor": "#F59E0B"
+  },
+  {
+    "id": "bumie_tiangong_chain",
+    "name": "线路六：狠人大帝・吞天蜕变与红尘不灭线",
+    "shortName": "不灭天功 (11阶)",
+    "positioning": "凡体吞纳万道 · 破茧蜕变成长 · 暴击斩杀与逆天修炼双绝",
+    "description": "不为成仙，只为在红尘中等你归来。自青铜指环与凡体道心起步，借吞天魔罐与化道残篇熔炼后天混沌体，经飞仙诀、万化圣诀、荒古四世与一念花开蜕去魔性，终成狠人大帝至高仙法「仙道·不灭天功(UEX)」。",
+    "ultimateNote": "终极效果：吞纳万法反哺己身，暴击率、暴击伤害、攻击与修炼速率同步达到巅峰，适合极速滚雪球与高爆发斩杀。",
+    "counterNote": "克制：高血量长线首领与多段技能法修 ｜ 被克制：高抗暴减伤与极致先手封禁流",
+    "accentColor": "#EC4899"
+  },
+  {
+    "id": "wushi_chain",
+    "name": "线路七：无始大帝・先天圣体道胎与时空镇压线",
+    "shortName": "仙道无始 (11阶)",
+    "positioning": "先天圣体道胎 · 时空封禁与神识先手 · 防守反击与控场无短板",
+    "description": "仙路尽头谁为峰，一见无始道成空。自先天道胎与西皇经起步，合璧圣体道胎、铸就无始钟胚，于紫山刻阵并执掌时间凝滞与空间禁锢，终以仙路背影镇压万古，觉醒「仙道·无始经(UEX)」。",
+    "ultimateNote": "终极效果：无始钟波定格时空，防御、神识、闪避、命中与灵力上限全面拉满，攻守兼备且专克高闪避与时间诡异。",
+    "counterNote": "克制：高闪避刺客、时空投影与禁区至尊 ｜ 被克制：纯粹无视防御的极致蛮力碾压",
+    "accentColor": "#38BDF8"
+  },
 ];
 
 /**
- * 4 New 11-Step Mod Evolution Chains (44 uniquely named talents).
+ * 7 New 11-Step Mod Evolution Chains (77 uniquely named talents).
  * Strict Invariants:
  * - Zero talent above SR (SSR..UEX) uses realm_unlock; every step requires real gameplay progression
  *   (prereq talent comprehension + exploration/puzzle/clue/boss/skill gates) with valid references.
- * - Zero duplicate names across the entire catalog (414 + 44 = 458 talents total).
- * - All 44 entries carry modId: 'perfect_zhetian' so Vanilla mode remains 100% clean.
+ * - Zero duplicate names across the entire catalog (414 + 77 = 491 talents total).
+ * - All 77 entries carry modId: 'perfect_zhetian' so Vanilla mode remains 100% clean.
  */
 export const EXTRA_CHAIN_TALENTS: Record<string, TalentDefinition> = {
   // =========================================================================
@@ -1132,4 +1162,982 @@ export const EXTRA_CHAIN_TALENTS: Record<string, TalentDefinition> = {
     },
     modId: 'perfect_zhetian',
   },
+  // === tiandi_chain (11阶: R -> UEX) ===
+  tal_td_01_kuhai_shengquan: {
+  "id": "tal_td_01_kuhai_shengquan",
+  "name": "苦海命泉·圣体初开",
+  "tier": "R",
+  "chainGroup": "tiandi_chain",
+  "chainOrder": 1,
+  "minRealmIndex": 10,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成【古迹探索】序章「赤焰山脉·古铜器残片异象」勘察后觉醒（仙道天帝线 第 1 阶）",
+  "unlockGate": {
+    "requiredExplorationNodes": [
+      "node_v1_prologue_relic"
+    ]
+  },
+  "description": "荒古圣体打破凡俗桎梏，开辟金色苦海与喷薄命泉，气血与体魄远胜同阶。",
+  "effectSummary": "HP+22% · ATK+20% · DEF+16%",
+  "bonuses": {
+    "maxHpPct": 0.22,
+    "atkPct": 0.2,
+    "defPct": 0.16
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_td_02_daojing_lunhai: {
+  "id": "tal_td_02_daojing_lunhai",
+  "name": "道经·轮海卷",
+  "tier": "SR",
+  "chainGroup": "tiandi_chain",
+  "chainOrder": 2,
+  "prereqTalentId": "tal_td_01_kuhai_shengquan",
+  "prereqComprehension": 60,
+  "minRealmIndex": 13,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成「石村」全探索与石村祭坛石柱解谜，且「苦海命泉·圣体初开」感悟≥60%后解锁（仙道天帝线 第 2 阶）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "stone_village"
+    ],
+    "requiredPuzzles": [
+      "puz_sv_altar_pillars"
+    ]
+  },
+  "description": "参悟轮海秘境第一古经，铸就无瑕苦海神桥与彼岸根基，灵力与攻防同步夯实。",
+  "effectSummary": "灵力+35% · HP+32% · ATK+28% · 修炼速率+24%",
+  "bonuses": {
+    "maxQiPct": 0.35,
+    "maxHpPct": 0.32,
+    "atkPct": 0.28,
+    "cultivationRatePct": 0.24
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_td_03_wanwu_muqi: {
+  "id": "tal_td_03_wanwu_muqi",
+  "name": "万物母气·玄黄鼎胚",
+  "tier": "SSR",
+  "chainGroup": "tiandi_chain",
+  "chainOrder": 3,
+  "prereqTalentId": "tal_td_02_daojing_lunhai",
+  "prereqComprehension": 65,
+  "minRealmIndex": 16,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成「大荒深处」全探索与十凶残碑解谜，且「道经·轮海卷」感悟≥65%后解锁（仙道天帝线 第 3 阶）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "great_wilderness"
+    ],
+    "requiredPuzzles": [
+      "puz_gw_ancient_stele"
+    ]
+  },
+  "description": "熔炼一缕玄黄万物母气根，凝成镇压肉身与攻伐的本命鼎胚。",
+  "effectSummary": "ATK+85% · DEF+78% · HP+82% · 命中+35%",
+  "bonuses": {
+    "atkPct": 0.85,
+    "defPct": 0.78,
+    "maxHpPct": 0.82,
+    "hitRatePct": 0.35
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_td_04_jiumi_zhezi: {
+  "id": "tal_td_04_jiumi_zhezi",
+  "name": "九秘·皆字秘与行字秘",
+  "tier": "UR",
+  "chainGroup": "tiandi_chain",
+  "chainOrder": 4,
+  "prereqTalentId": "tal_td_03_wanwu_muqi",
+  "prereqComprehension": 70,
+  "minRealmIndex": 18,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成「百断山」全探索且身法达 Lv.45，且「万物母气·玄黄鼎胚」感悟≥70%后解锁（仙道天帝线 第 4 阶）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "baiduan_mountain"
+    ],
+    "requiredSkills": {
+      "footwork": 45
+    }
+  },
+  "description": "融汇极速身法与触发十倍战力的太古九秘，爆发暴伤与闪避大幅跃升。",
+  "effectSummary": "ATK+135% · 暴伤+145% · 闪避+45% · 命中+95% · 暴击率+3%",
+  "bonuses": {
+    "atkPct": 1.35,
+    "critDmgPct": 1.45,
+    "dodgeRatePct": 0.45,
+    "hitRatePct": 0.95,
+    "critRateFlat": 0.03
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_td_05_liudao_lunhuiquan: {
+  "id": "tal_td_05_liudao_lunhuiquan",
+  "name": "圣体六道轮回拳",
+  "tier": "EX",
+  "chainGroup": "tiandi_chain",
+  "chainOrder": 5,
+  "prereqTalentId": "tal_td_04_jiumi_zhezi",
+  "prereqComprehension": 75,
+  "minRealmIndex": 20,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成「鲲鹏外巢」全探索且拳脚达 Lv.60，且「九秘·皆字秘与行字秘」感悟≥75%后解锁（仙道天帝线 第 5 阶）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "kunpeng_outer_nest"
+    ],
+    "requiredSkills": {
+      "fistcraft": 60
+    }
+  },
+  "description": "以金色圣血催动六道轮回拳意，一拳轰出六重古界虚影，正面破甲碾压。",
+  "effectSummary": "ATK+220% · HP+185% · 暴伤+160% · DEF+125%",
+  "bonuses": {
+    "atkPct": 2.2,
+    "maxHpPct": 1.85,
+    "critDmgPct": 1.6,
+    "defPct": 1.25
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_td_06_tiandi_quan_chu: {
+  "id": "tal_td_06_tiandi_quan_chu",
+  "name": "天帝拳·镇压世间敌",
+  "tier": "EX+",
+  "chainGroup": "tiandi_chain",
+  "chainOrder": 6,
+  "prereqTalentId": "tal_td_05_liudao_lunhuiquan",
+  "prereqComprehension": 75,
+  "minRealmIndex": 22,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成「鲲鹏核心区域」全探索与断碑解谜，且「圣体六道轮回拳」感悟≥75%后解锁（仙道天帝线 第 6 阶）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "kunpeng_core_zone"
+    ],
+    "requiredPuzzles": [
+      "puz_v2_kpo_broken_stele"
+    ]
+  },
+  "description": "自创无敌帝拳，唯我独尊、一往无前，正面硬撼一切禁忌法则而不退半步。",
+  "effectSummary": "ATK+340% · 暴伤+250% · HP+240% · 命中+180% · 暴击率+4%",
+  "bonuses": {
+    "atkPct": 3.4,
+    "critDmgPct": 2.5,
+    "maxHpPct": 2.4,
+    "hitRatePct": 1.8,
+    "critRateFlat": 0.04
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_td_07_shengti_dacheng: {
+  "id": "tal_td_07_shengti_dacheng",
+  "name": "大成圣体·金血震星海",
+  "tier": "EX+",
+  "chainGroup": "tiandi_chain",
+  "chainOrder": 7,
+  "prereqTalentId": "tal_td_06_tiandi_quan_chu",
+  "prereqComprehension": 80,
+  "minRealmIndex": 23,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成下界「玄域」全探索并勘破上界之门线索，且「天帝拳·镇压世间敌」感悟≥80%后解锁（仙道天帝线 第 7 阶）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "region_xuan"
+    ],
+    "requiredClues": [
+      "clue_r3_xuan_upper_gate"
+    ]
+  },
+  "description": "渡过绝世天劫打破圣体诅咒，肉身圆满无瑕，一滴金血可压塌星域。",
+  "effectSummary": "HP+390% · DEF+320% · ATK+310% · 灵力+220%",
+  "bonuses": {
+    "maxHpPct": 3.9,
+    "defPct": 3.2,
+    "atkPct": 3.1,
+    "maxQiPct": 2.2
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_td_08_tianting_faze: {
+  "id": "tal_td_08_tianting_faze",
+  "name": "天庭万道·气运加身",
+  "tier": "EX++",
+  "chainGroup": "tiandi_chain",
+  "chainOrder": 8,
+  "prereqTalentId": "tal_td_07_shengti_dacheng",
+  "prereqComprehension": 85,
+  "minRealmIndex": 25,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成三千道州「药州」与「兽州」全探索，且「大成圣体·金血震星海」感悟≥85%后解锁（仙道天帝线 第 8 阶）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "prov_herb_state",
+      "prov_beast_state"
+    ]
+  },
+  "description": "立无上天庭、统御诸天英杰，万道气运汇聚于身，全维攻防与修炼同步飙升。",
+  "effectSummary": "ATK+480% · HP+420% · DEF+360% · 修炼速率+310% · 命中+240%",
+  "bonuses": {
+    "atkPct": 4.8,
+    "maxHpPct": 4.2,
+    "defPct": 3.6,
+    "cultivationRatePct": 3.1,
+    "hitRatePct": 2.4
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_td_09_hongchen_jiushi: {
+  "id": "tal_td_09_hongchen_jiushi",
+  "name": "红尘九世·蜕变仙胎",
+  "tier": "EX++",
+  "chainGroup": "tiandi_chain",
+  "chainOrder": 9,
+  "prereqTalentId": "tal_td_08_tianting_faze",
+  "prereqComprehension": 85,
+  "minRealmIndex": 26,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成「仙古遗地·第三层：传承圣地」全探索并勘破古战碑，且「天庭万道·气运加身」感悟≥85%后解锁（仙道天帝线 第 9 阶）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "xiangu_layer3_inheritance"
+    ],
+    "requiredClues": [
+      "clue_xiangu_war_stele"
+    ]
+  },
+  "description": "于红尘中逆活九世，九道轮回印合一，以凡尘之身硬生生蜕变红尘仙。",
+  "effectSummary": "HP+640% · ATK+580% · DEF+480% · 灵力+420% · 修炼速率+360%",
+  "bonuses": {
+    "maxHpPct": 6.4,
+    "atkPct": 5.8,
+    "defPct": 4.8,
+    "maxQiPct": 4.2,
+    "cultivationRatePct": 3.6
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_td_10_wanwu_ding_jidao: {
+  "id": "tal_td_10_wanwu_ding_jidao",
+  "name": "万物母气鼎·极道帝兵",
+  "tier": "EX+++",
+  "chainGroup": "tiandi_chain",
+  "chainOrder": 10,
+  "prereqTalentId": "tal_td_09_hongchen_jiushi",
+  "prereqComprehension": 92,
+  "minRealmIndex": 27,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成「仙古遗地·第四层：核心遗迹」全探索并击败「苍帝」「灭世老人」，且「红尘九世·蜕变仙胎」感悟≥92%后解锁（仙道天帝线 第 10 阶）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "xiangu_layer4_core"
+    ],
+    "requiredDefeatedBosses": [
+      "special_boss_cangdi",
+      "special_boss_mieshi"
+    ]
+  },
+  "description": "万物母气鼎升华极道仙器，镇压黑暗动乱、攻守一体再无破绽。",
+  "effectSummary": "ATK+920% · HP+860% · DEF+740% · 暴伤+680% · 命中+520% · 暴击率+5%",
+  "bonuses": {
+    "atkPct": 9.2,
+    "maxHpPct": 8.6,
+    "defPct": 7.4,
+    "critDmgPct": 6.8,
+    "hitRatePct": 5.2,
+    "critRateFlat": 0.05
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_td_11_xiandao_tiandijing: {
+  "id": "tal_td_11_xiandao_tiandijing",
+  "name": "仙道·天帝经",
+  "tier": "UEX",
+  "unique": true,
+  "chainGroup": "tiandi_chain",
+  "chainOrder": 11,
+  "prereqTalentId": "tal_td_10_wanwu_ding_jidao",
+  "prereqComprehension": 100,
+  "minRealmIndex": 28,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成「仙古核心遗迹」与「天神书院外山」全探索、击败「尸骸仙帝」与「曹雨生」，且「万物母气鼎·极道帝兵」感悟≥100%后觉醒（唯一）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "xiangu_layer4_core",
+      "upper_celestial_academy"
+    ],
+    "requiredDefeatedBosses": [
+      "special_boss_corpse_emperor",
+      "special_boss_cao_yusheng"
+    ]
+  },
+  "description": "叶凡熔铸古今帝经、九秘、圣体九世与天庭大道所创的终极仙道总纲：一拳破万法，万物母气镇诸天，正面强攻与血量根基双绝。克制高防重甲与法则压制；被极致高频闪避与持续侵蚀消耗流克制。",
+  "effectSummary": "ATK+1550% · HP+1400% · DEF+1120% · 暴伤+1150% · 命中+950% · 灵力+750% · 修炼速率+600% · 暴击率+8%",
+  "bonuses": {
+    "atkPct": 15.5,
+    "maxHpPct": 14.0,
+    "defPct": 11.2,
+    "critDmgPct": 11.5,
+    "hitRatePct": 9.5,
+    "maxQiPct": 7.5,
+    "cultivationRatePct": 6.0,
+    "critRateFlat": 0.08
+  },
+  "modId": "perfect_zhetian"
+},
+  // === bumie_tiangong_chain (11阶: R -> UEX) ===
+  tal_hr_01_fanti_zhixin: {
+  "id": "tal_hr_01_fanti_zhixin",
+  "name": "凡体道心·青铜指环",
+  "tier": "R",
+  "chainGroup": "bumie_tiangong_chain",
+  "chainOrder": 1,
+  "minRealmIndex": 10,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成【古迹探索】序章「赤焰山脉·古铜器残片异象」勘察后觉醒（不灭天功线 第 1 阶）",
+  "unlockGate": {
+    "requiredExplorationNodes": [
+      "node_v1_prologue_relic"
+    ]
+  },
+  "description": "不为成仙，只为在红尘中等你归来；以一介凡胎立下逆天道心，悟性与修炼初显锋芒。",
+  "effectSummary": "修炼速率+22% · 技能经验+20% · ATK+16%",
+  "bonuses": {
+    "cultivationRatePct": 0.22,
+    "skillXpMultPct": 0.2,
+    "atkPct": 0.16
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_hr_02_tuntian_chushi: {
+  "id": "tal_hr_02_tuntian_chushi",
+  "name": "吞天魔罐·初炼本源",
+  "tier": "SR",
+  "chainGroup": "bumie_tiangong_chain",
+  "chainOrder": 2,
+  "prereqTalentId": "tal_hr_01_fanti_zhixin",
+  "prereqComprehension": 60,
+  "minRealmIndex": 13,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成「石村」全探索且炼丹达 Lv.25，且「凡体道心·青铜指环」感悟≥60%后解锁（不灭天功线 第 2 阶）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "stone_village"
+    ],
+    "requiredSkills": {
+      "alchemy": 25
+    }
+  },
+  "description": "以残缺魔罐熔炼异种本源补足凡体缺陷，修为与攻击稳步跃迁。",
+  "effectSummary": "ATK+34% · 修炼速率+32% · 技能经验+28% · 暴伤+24%",
+  "bonuses": {
+    "atkPct": 0.34,
+    "cultivationRatePct": 0.32,
+    "skillXpMultPct": 0.28,
+    "critDmgPct": 0.24
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_hr_03_huadao_moshou: {
+  "id": "tal_hr_03_huadao_moshou",
+  "name": "吞天魔功·化道残篇",
+  "tier": "SSR",
+  "chainGroup": "bumie_tiangong_chain",
+  "chainOrder": 3,
+  "prereqTalentId": "tal_hr_02_tuntian_chushi",
+  "prereqComprehension": 65,
+  "minRealmIndex": 16,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成「大荒深处」全探索且引气吐纳达 Lv.35，且「吞天魔罐·初炼本源」感悟≥65%后解锁（不灭天功线 第 3 阶）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "great_wilderness"
+    ],
+    "requiredSkills": {
+      "qiBreathing": 35
+    }
+  },
+  "description": "抽取诸天灵体神血精粹化为己用，修炼速度与暴击爆发同步攀升。",
+  "effectSummary": "ATK+82% · 修炼速率+80% · 暴伤+78% · 技能经验+45%",
+  "bonuses": {
+    "atkPct": 0.82,
+    "cultivationRatePct": 0.8,
+    "critDmgPct": 0.78,
+    "skillXpMultPct": 0.45
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_hr_04_feixian_jue: {
+  "id": "tal_hr_04_feixian_jue",
+  "name": "飞仙诀·一剑飞仙",
+  "tier": "UR",
+  "chainGroup": "bumie_tiangong_chain",
+  "chainOrder": 4,
+  "prereqTalentId": "tal_hr_03_huadao_moshou",
+  "prereqComprehension": 70,
+  "minRealmIndex": 18,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成「百断山」全探索且剑术达 Lv.50，且「吞天魔功·化道残篇」感悟≥70%后解锁（不灭天功线 第 4 阶）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "baiduan_mountain"
+    ],
+    "requiredSkills": {
+      "swordsmanship": 50
+    }
+  },
+  "description": "凝聚极致凌厉的飞仙杀伐仙光，直斩元神要害，暴击与命中骤增。",
+  "effectSummary": "ATK+145% · 暴伤+165% · 命中+105% · 神识+75% · 暴击率+4%",
+  "bonuses": {
+    "atkPct": 1.45,
+    "critDmgPct": 1.65,
+    "hitRatePct": 1.05,
+    "spiritSensePct": 0.75,
+    "critRateFlat": 0.04
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_hr_05_hundun_tuibian: {
+  "id": "tal_hr_05_hundun_tuibian",
+  "name": "后天混沌体·破茧蜕变",
+  "tier": "EX",
+  "chainGroup": "bumie_tiangong_chain",
+  "chainOrder": 5,
+  "prereqTalentId": "tal_hr_04_feixian_jue",
+  "prereqComprehension": 75,
+  "minRealmIndex": 20,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成「鲲鹏外巢」全探索且五行修炼达 Lv.60，且「飞仙诀·一剑飞仙」感悟≥75%后解锁（不灭天功线 第 5 阶）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "kunpeng_outer_nest"
+    ],
+    "requiredSkills": {
+      "fiveElements": 60
+    }
+  },
+  "description": "吞尽万体本源，以凡胎硬生生蜕变为万古罕见的后天混沌体，攻血双升。",
+  "effectSummary": "ATK+205% · HP+185% · 修炼速率+175% · 灵力+135%",
+  "bonuses": {
+    "atkPct": 2.05,
+    "maxHpPct": 1.85,
+    "cultivationRatePct": 1.75,
+    "maxQiPct": 1.35
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_hr_06_gui_mian_wushuang: {
+  "id": "tal_hr_06_gui_mian_wushuang",
+  "name": "鬼脸面具·似哭非笑",
+  "tier": "EX+",
+  "chainGroup": "bumie_tiangong_chain",
+  "chainOrder": 6,
+  "prereqTalentId": "tal_hr_05_hundun_tuibian",
+  "prereqComprehension": 75,
+  "minRealmIndex": 22,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成「鲲鹏核心区域」全探索与隐藏凰迹勘察，且「后天混沌体·破茧蜕变」感悟≥75%后解锁（不灭天功线 第 6 阶）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "kunpeng_core_zone"
+    ],
+    "requiredExplorationNodes": [
+      "node_v2_kpc_hidden_phoenix_trace"
+    ]
+  },
+  "description": "佩戴似哭非笑的青铜鬼脸面具遮掩天机与因果，暴击伤害与身法闪避暴涨。",
+  "effectSummary": "暴伤+340% · ATK+290% · 闪避+95% · 命中+210% · 暴击率+5%",
+  "bonuses": {
+    "critDmgPct": 3.4,
+    "atkPct": 2.9,
+    "dodgeRatePct": 0.95,
+    "hitRatePct": 2.1,
+    "critRateFlat": 0.05
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_hr_07_wan_hua_tong_zhan: {
+  "id": "tal_hr_07_wan_hua_tong_zhan",
+  "name": "万化圣诀·化尽敌法",
+  "tier": "EX+",
+  "chainGroup": "bumie_tiangong_chain",
+  "chainOrder": 7,
+  "prereqTalentId": "tal_hr_06_gui_mian_wushuang",
+  "prereqComprehension": 80,
+  "minRealmIndex": 23,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成下界「玄域」全探索且内功达 Lv.75，且「鬼脸面具·似哭非笑」感悟≥80%后解锁（不灭天功线 第 7 阶）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "region_xuan"
+    ],
+    "requiredSkills": {
+      "internalQi": 75
+    }
+  },
+  "description": "化解世间一切秘术与神通威能，将敌方攻势反哺为自身修为与灵力。",
+  "effectSummary": "修炼速率+360% · 技能经验+320% · 灵力+290% · DEF+240%",
+  "bonuses": {
+    "cultivationRatePct": 3.6,
+    "skillXpMultPct": 3.2,
+    "maxQiPct": 2.9,
+    "defPct": 2.4
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_hr_08_huanggu_sishi: {
+  "id": "tal_hr_08_huanggu_sishi",
+  "name": "荒古四世·老体蜕新胎",
+  "tier": "EX++",
+  "chainGroup": "bumie_tiangong_chain",
+  "chainOrder": 8,
+  "prereqTalentId": "tal_hr_07_wan_hua_tong_zhan",
+  "prereqComprehension": 85,
+  "minRealmIndex": 25,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成「药州」「兽州」全探索且炼丹达 Lv.80，且「万化圣诀·化尽敌法」感悟≥85%后解锁（不灭天功线 第 8 阶）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "prov_herb_state",
+      "prov_beast_state"
+    ],
+    "requiredSkills": {
+      "alchemy": 80
+    }
+  },
+  "description": "四世活出神胎，以旧体孕育新生，气血、攻击与修炼效率同步质变。",
+  "effectSummary": "HP+460% · ATK+450% · 修炼速率+420% · 技能经验+380%",
+  "bonuses": {
+    "maxHpPct": 4.6,
+    "atkPct": 4.5,
+    "cultivationRatePct": 4.2,
+    "skillXpMultPct": 3.8
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_hr_09_yinian_huakai: {
+  "id": "tal_hr_09_yinian_huakai",
+  "name": "一念花开·君临天下",
+  "tier": "EX++",
+  "chainGroup": "bumie_tiangong_chain",
+  "chainOrder": 9,
+  "prereqTalentId": "tal_hr_08_huanggu_sishi",
+  "prereqComprehension": 85,
+  "minRealmIndex": 26,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成「仙古遗地·第三层」全探索并击败「天外古王虚影」，且「荒古四世·老体蜕新胎」感悟≥85%后解锁（不灭天功线 第 9 阶）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "xiangu_layer3_inheritance"
+    ],
+    "requiredDefeatedBosses": [
+      "anlan_projection"
+    ]
+  },
+  "description": "一念生万花、花开见仙颜，极致唯美的绝杀领域将暴击伤害与攻击推至顶峰。",
+  "effectSummary": "ATK+640% · 暴伤+680% · 命中+480% · 神识+420% · 暴击率+5%",
+  "bonuses": {
+    "atkPct": 6.4,
+    "critDmgPct": 6.8,
+    "hitRatePct": 4.8,
+    "spiritSensePct": 4.2,
+    "critRateFlat": 0.05
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_hr_10_bumie_shentai: {
+  "id": "tal_hr_10_bumie_shentai",
+  "name": "不灭神胎·大道宝瓶",
+  "tier": "EX+++",
+  "chainGroup": "bumie_tiangong_chain",
+  "chainOrder": 10,
+  "prereqTalentId": "tal_hr_09_yinian_huakai",
+  "prereqComprehension": 92,
+  "minRealmIndex": 27,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成「仙古遗地·核心遗迹」全探索并击败「鸿帝」「羽帝」，且「一念花开·君临天下」感悟≥92%后解锁（不灭天功线 第 10 阶）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "xiangu_layer4_core"
+    ],
+    "requiredDefeatedBosses": [
+      "special_boss_hongdi",
+      "special_boss_yudi"
+    ]
+  },
+  "description": "大道宝瓶镇压混沌本源，褪去吞天魔性，步入纯阳不灭的无上仙胎之境。",
+  "effectSummary": "ATK+860% · 修炼速率+880% · 暴伤+820% · HP+640% · 技能经验+580%",
+  "bonuses": {
+    "atkPct": 8.6,
+    "cultivationRatePct": 8.8,
+    "critDmgPct": 8.2,
+    "maxHpPct": 6.4,
+    "skillXpMultPct": 5.8
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_hr_11_xiandao_bumietiangong: {
+  "id": "tal_hr_11_xiandao_bumietiangong",
+  "name": "仙道·不灭天功",
+  "tier": "UEX",
+  "unique": true,
+  "chainGroup": "bumie_tiangong_chain",
+  "chainOrder": 11,
+  "prereqTalentId": "tal_hr_10_bumie_shentai",
+  "prereqComprehension": 100,
+  "minRealmIndex": 28,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成「仙古核心遗迹」与「天神书院外山」全探索、击败「狠人大帝」与「花粉帝」，且「不灭神胎·大道宝瓶」感悟≥100%后觉醒（唯一）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "xiangu_layer4_core",
+      "upper_celestial_academy"
+    ],
+    "requiredDefeatedBosses": [
+      "special_boss_ruthless_empress",
+      "special_boss_pollen_empress"
+    ]
+  },
+  "description": "狠人大帝于红尘九世尽头蜕去魔功外衣、融汇万化圣诀与一念花开的至高仙道功法：吞纳万法化己用，极速修炼与极致暴击斩杀双巅。克制高血量长线首领与多段法修；被高抗暴减伤与极致先手封禁流克制。",
+  "effectSummary": "ATK+1480% · 暴伤+1520% · 修炼速率+1350% · 技能经验+1150% · HP+820% · 命中+750% · 闪避+120% · 暴击率+10%",
+  "bonuses": {
+    "atkPct": 14.8,
+    "critDmgPct": 15.2,
+    "cultivationRatePct": 13.5,
+    "skillXpMultPct": 11.5,
+    "maxHpPct": 8.2,
+    "hitRatePct": 7.5,
+    "dodgeRatePct": 1.2,
+    "critRateFlat": 0.1
+  },
+  "modId": "perfect_zhetian"
+},
+  // === wushi_chain (11阶: R -> UEX) ===
+  tal_ws_01_daotai_chuxian: {
+  "id": "tal_ws_01_daotai_chuxian",
+  "name": "先天道胎·近道通灵",
+  "tier": "R",
+  "chainGroup": "wushi_chain",
+  "chainOrder": 1,
+  "minRealmIndex": 10,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成【古迹探索】序章「赤焰山脉·古铜器残片异象」勘察后觉醒（仙道无始线 第 1 阶）",
+  "unlockGate": {
+    "requiredExplorationNodes": [
+      "node_v1_prologue_relic"
+    ]
+  },
+  "description": "承西皇母先天道胎血脉，天生亲和天地大道，神识与灵力远超同阶。",
+  "effectSummary": "神识+22% · 灵力+20% · DEF+16%",
+  "bonuses": {
+    "spiritSensePct": 0.22,
+    "maxQiPct": 0.2,
+    "defPct": 0.16
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_ws_02_xihuang_xinjing: {
+  "id": "tal_ws_02_xihuang_xinjing",
+  "name": "西皇经·瑶池道纹",
+  "tier": "SR",
+  "chainGroup": "wushi_chain",
+  "chainOrder": 2,
+  "prereqTalentId": "tal_ws_01_daotai_chuxian",
+  "prereqComprehension": 60,
+  "minRealmIndex": 13,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成「石村」全探索且护体防御达 Lv.25，且「先天道胎·近道通灵」感悟≥60%后解锁（仙道无始线 第 2 阶）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "stone_village"
+    ],
+    "requiredSkills": {
+      "defense": 25
+    }
+  },
+  "description": "研习西皇母无上帝经，以瑶池仙纹稳固道基与护体屏障。",
+  "effectSummary": "DEF+36% · HP+32% · 灵力+28% · 神识+24%",
+  "bonuses": {
+    "defPct": 0.36,
+    "maxHpPct": 0.32,
+    "maxQiPct": 0.28,
+    "spiritSensePct": 0.24
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_ws_03_shengti_daotai: {
+  "id": "tal_ws_03_shengti_daotai",
+  "name": "先天圣体道胎·双脉合璧",
+  "tier": "SSR",
+  "chainGroup": "wushi_chain",
+  "chainOrder": 3,
+  "prereqTalentId": "tal_ws_02_xihuang_xinjing",
+  "prereqComprehension": 65,
+  "minRealmIndex": 16,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成「大荒深处」全探索且护体防御达 Lv.40，且「西皇经·瑶池道纹」感悟≥65%后解锁（仙道无始线 第 3 阶）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "great_wilderness"
+    ],
+    "requiredSkills": {
+      "defense": 40
+    }
+  },
+  "description": "荒古圣体与先天道胎完美融合，肉身与神魂再无任何短板。",
+  "effectSummary": "DEF+82% · HP+80% · ATK+72% · 灵力+56%",
+  "bonuses": {
+    "defPct": 0.82,
+    "maxHpPct": 0.8,
+    "atkPct": 0.72,
+    "maxQiPct": 0.56
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_ws_04_wushi_zhongyin: {
+  "id": "tal_ws_04_wushi_zhongyin",
+  "name": "无始钟胚·仙泪绿金",
+  "tier": "UR",
+  "chainGroup": "wushi_chain",
+  "chainOrder": 4,
+  "prereqTalentId": "tal_ws_03_shengti_daotai",
+  "prereqComprehension": 70,
+  "minRealmIndex": 18,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成「百断山」全探索与五行封印解谜，且「先天圣体道胎·双脉合璧」感悟≥70%后解锁（仙道无始线 第 4 阶）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "baiduan_mountain"
+    ],
+    "requiredPuzzles": [
+      "puz_bd_five_elements_seal"
+    ]
+  },
+  "description": "以混沌石与仙泪绿金铸造本命钟胚，钟鸣一响震慑敌魂、稳固防线。",
+  "effectSummary": "DEF+145% · 神识+135% · HP+120% · 命中+90%",
+  "bonuses": {
+    "defPct": 1.45,
+    "spiritSensePct": 1.35,
+    "maxHpPct": 1.2,
+    "hitRatePct": 0.9
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_ws_05_zishan_daowen: {
+  "id": "tal_ws_05_zishan_daowen",
+  "name": "紫山古阵·封天锁地",
+  "tier": "EX",
+  "chainGroup": "wushi_chain",
+  "chainOrder": 5,
+  "prereqTalentId": "tal_ws_04_wushi_zhongyin",
+  "prereqComprehension": 75,
+  "minRealmIndex": 20,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成「鲲鹏外巢」全探索且护体防御达 Lv.65，且「无始钟胚·仙泪绿金」感悟≥75%后解锁（仙道无始线 第 5 阶）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "kunpeng_outer_nest"
+    ],
+    "requiredSkills": {
+      "defense": 65
+    }
+  },
+  "description": "于紫山刻下万古无敌杀阵，大幅强化防御、命中与神识全域压制。",
+  "effectSummary": "DEF+215% · 神识+185% · 命中+160% · ATK+130%",
+  "bonuses": {
+    "defPct": 2.15,
+    "spiritSensePct": 1.85,
+    "hitRatePct": 1.6,
+    "atkPct": 1.3
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_ws_06_shijian_ningzhi: {
+  "id": "tal_ws_06_shijian_ningzhi",
+  "name": "时间秘术·光阴凝滞",
+  "tier": "EX+",
+  "chainGroup": "wushi_chain",
+  "chainOrder": 6,
+  "prereqTalentId": "tal_ws_05_zishan_daowen",
+  "prereqComprehension": 75,
+  "minRealmIndex": 22,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成「鲲鹏核心区域」全探索且身法达 Lv.70，且「紫山古阵·封天锁地」感悟≥75%后解锁（仙道无始线 第 6 阶）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "kunpeng_core_zone"
+    ],
+    "requiredSkills": {
+      "footwork": 70
+    }
+  },
+  "description": "初步执掌时间法则，延缓敌方攻势，显著提升闪避与先手命中压制。",
+  "effectSummary": "闪避+110% · 命中+280% · 神识+310% · DEF+280%",
+  "bonuses": {
+    "dodgeRatePct": 1.1,
+    "hitRatePct": 2.8,
+    "spiritSensePct": 3.1,
+    "defPct": 2.8
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_ws_07_kongjian_duanliu: {
+  "id": "tal_ws_07_kongjian_duanliu",
+  "name": "空间禁锢·虚空大挪移",
+  "tier": "EX+",
+  "chainGroup": "wushi_chain",
+  "chainOrder": 7,
+  "prereqTalentId": "tal_ws_06_shijian_ningzhi",
+  "prereqComprehension": 80,
+  "minRealmIndex": 23,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成下界「玄域」全探索并勘破上界之门线索，且「时间秘术·光阴凝滞」感悟≥80%后解锁（仙道无始线 第 7 阶）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "region_xuan"
+    ],
+    "requiredClues": [
+      "clue_r3_xuan_upper_gate"
+    ]
+  },
+  "description": "融汇空间大道，令敌方位移与闪避失效，攻守转换滴水不漏。",
+  "effectSummary": "命中+350% · ATK+320% · DEF+310% · 灵力+260%",
+  "bonuses": {
+    "hitRatePct": 3.5,
+    "atkPct": 3.2,
+    "defPct": 3.1,
+    "maxQiPct": 2.6
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_ws_08_wushi_shuying: {
+  "id": "tal_ws_08_wushi_shuying",
+  "name": "无始术·逆转时空印",
+  "tier": "EX++",
+  "chainGroup": "wushi_chain",
+  "chainOrder": 8,
+  "prereqTalentId": "tal_ws_07_kongjian_duanliu",
+  "prereqComprehension": 85,
+  "minRealmIndex": 25,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成「药州」「兽州」全探索且护体防御达 Lv.85，且「空间禁锢·虚空大挪移」感悟≥85%后解锁（仙道无始线 第 8 阶）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "prov_herb_state",
+      "prov_beast_state"
+    ],
+    "requiredSkills": {
+      "defense": 85
+    }
+  },
+  "description": "施展无始终极秘术，以时空道印反弹敌方杀招并重创敌方元神。",
+  "effectSummary": "ATK+480% · DEF+460% · 神识+420% · 暴伤+380%",
+  "bonuses": {
+    "atkPct": 4.8,
+    "defPct": 4.6,
+    "spiritSensePct": 4.2,
+    "critDmgPct": 3.8
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_ws_09_zhongbo_mie_di: {
+  "id": "tal_ws_09_zhongbo_mie_di",
+  "name": "无始钟鸣·镇压禁区",
+  "tier": "EX++",
+  "chainGroup": "wushi_chain",
+  "chainOrder": 9,
+  "prereqTalentId": "tal_ws_08_wushi_shuying",
+  "prereqComprehension": 85,
+  "minRealmIndex": 26,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成「仙古遗地·第三层」全探索并勘破古战碑，且「无始术·逆转时空印」感悟≥85%后解锁（仙道无始线 第 9 阶）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "xiangu_layer3_inheritance"
+    ],
+    "requiredClues": [
+      "clue_xiangu_war_stele"
+    ]
+  },
+  "description": "钟波所至时间静止、星辰化粉，专克一切禁区至尊与时间诡异。",
+  "effectSummary": "DEF+620% · HP+580% · ATK+540% · 命中+460% · 闪避+110%",
+  "bonuses": {
+    "defPct": 6.2,
+    "maxHpPct": 5.8,
+    "atkPct": 5.4,
+    "hitRatePct": 4.6,
+    "dodgeRatePct": 1.1
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_ws_10_xianlu_beiyin: {
+  "id": "tal_ws_10_xianlu_beiyin",
+  "name": "仙路尽头·背对众生",
+  "tier": "EX+++",
+  "chainGroup": "wushi_chain",
+  "chainOrder": 10,
+  "prereqTalentId": "tal_ws_09_zhongbo_mie_di",
+  "prereqComprehension": 92,
+  "minRealmIndex": 27,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成「仙古遗地·核心遗迹」全探索并击败「苍帝」「羽帝」，且「无始钟鸣·镇压禁区」感悟≥92%后解锁（仙道无始线 第 10 阶）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "xiangu_layer4_core"
+    ],
+    "requiredDefeatedBosses": [
+      "special_boss_cangdi",
+      "special_boss_yudi"
+    ]
+  },
+  "description": "一人背对众生镇守奇异世界与仙路裂缝，万法不侵、全维抗压至极。",
+  "effectSummary": "DEF+940% · HP+860% · 神识+820% · 灵力+680% · ATK+580%",
+  "bonuses": {
+    "defPct": 9.4,
+    "maxHpPct": 8.6,
+    "spiritSensePct": 8.2,
+    "maxQiPct": 6.8,
+    "atkPct": 5.8
+  },
+  "modId": "perfect_zhetian"
+},
+  tal_ws_11_xiandao_wushijing: {
+  "id": "tal_ws_11_xiandao_wushijing",
+  "name": "仙道·无始经",
+  "tier": "UEX",
+  "unique": true,
+  "chainGroup": "wushi_chain",
+  "chainOrder": 11,
+  "prereqTalentId": "tal_ws_10_xianlu_beiyin",
+  "prereqComprehension": 100,
+  "minRealmIndex": 28,
+  "obtainMode": "exploration_unlock",
+  "unlockSource": "完成「仙古核心遗迹」与「天神书院外山」全探索、击败「无始大帝」与「屠夫」，且「仙路尽头·背对众生」感悟≥100%后觉醒（唯一）",
+  "unlockGate": {
+    "requiredMapAllExploration": [
+      "xiangu_layer4_core",
+      "upper_celestial_academy"
+    ],
+    "requiredDefeatedBosses": [
+      "special_boss_wushi_emperor",
+      "special_boss_butcher"
+    ]
+  },
+  "description": "无始大帝于仙路尽头悟出的先天圣体道胎终极仙经：时空双绝、钟镇万古，极致防御、神识、闪避与精准镇杀融为一体。克制高闪避刺客、时空投影与禁区至尊；被纯粹无视防御的极致蛮力碾压克制。",
+  "effectSummary": "DEF+1450% · HP+1200% · 神识+1250% · 灵力+1050% · 命中+1050% · ATK+980% · 闪避+150% · 暴击率+6%",
+  "bonuses": {
+    "defPct": 14.5,
+    "maxHpPct": 12.0,
+    "spiritSensePct": 12.5,
+    "maxQiPct": 10.5,
+    "hitRatePct": 10.5,
+    "atkPct": 9.8,
+    "dodgeRatePct": 1.5,
+    "critRateFlat": 0.06
+  },
+  "modId": "perfect_zhetian"
+},
 };

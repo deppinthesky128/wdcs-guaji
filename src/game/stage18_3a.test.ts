@@ -183,6 +183,9 @@ test('Stage 18.3-A P1 Test 3: Eliminate 0HP Post-Lethal Potion Resurrection Onli
   // Construct R28_开荒 with starter potions explicitly present (+75 HP potion_minor_heal)
   const prepareR28WithPotions = (autoEatThreshold: number) => {
     const s = buildBenchmarkPlayerStateForRealm(28, { modEnabled: true, mode: 'reachable' });
+    for (const id of Object.keys(s.talents.entries)) {
+      if (/^tal_(td|hr|ws)_/.test(id)) delete s.talents.entries[id];
+    }
     delete s.equipment.ring3;
     delete s.equipment.ring4;
     // Strip B1-2 R28 armor so this fixture remains an unarmored 0.60s lethal-hit victim for 0HP no-resurrection check
@@ -321,6 +324,9 @@ test('Stage 18.3-A P1 Test 4: Discrete Attack Timing, Opening Skill Burst, Tie-B
 
   // A. R28 honest online & offline parity: unarmored retreats cleanly; B1-2 crafted armor clears cleanly
   const r28Unarmored = buildBenchmarkPlayerStateForRealm(28, { modEnabled: true, mode: 'reachable' });
+  for (const id of Object.keys(r28Unarmored.talents.entries)) {
+    if (/^tal_(td|hr|ws)_/.test(id)) delete r28Unarmored.talents.entries[id];
+  }
   delete r28Unarmored.equipment.ring3;
   delete r28Unarmored.equipment.ring4;
   delete r28Unarmored.equipment.top;

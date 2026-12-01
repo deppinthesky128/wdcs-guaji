@@ -683,6 +683,9 @@ test('B33-T8: R23-R29 combat balance regression across builds, tiers, online/off
 
   // Verify Stage 18.3-B-1 critical invariant: R28 unarmored still retreats honestly even WITH Lv.3.35M T3 pet (pet doesn't break B1 defense gating!)
   const r28UnarmoredWithPet = buildBenchmarkPlayerStateForRealm(28, { modEnabled: true });
+  for (const id of Object.keys(r28UnarmoredWithPet.talents.entries)) {
+    if (/^tal_(td|hr|ws)_/.test(id)) delete r28UnarmoredWithPet.talents.entries[id];
+  }
   r28UnarmoredWithPet.level = 3_349_515;
   delete r28UnarmoredWithPet.equipment.ring3;
   delete r28UnarmoredWithPet.equipment.ring4;

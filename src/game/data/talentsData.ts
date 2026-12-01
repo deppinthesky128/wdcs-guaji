@@ -832,7 +832,7 @@ export const TALENTS: Record<string, TalentDefinition> = {
   ...EXPANDED_TALENTS,
 
   // =========================================================================
-  // PART E: 《完美世界 × 遮天》MOD — 四大新增十一阶演化主线（原始真解/不灭肉身/荒芜剑主/六道轮回，共44门）
+  // PART E: 《完美世界 × 遮天》MOD — 七大新增十一阶演化主线（原始真解/不灭肉身/荒芜剑主/六道轮回/仙道天帝/不灭天功/仙道无始，共77门）
   // =========================================================================
   ...EXTRA_CHAIN_TALENTS,
 };
@@ -852,6 +852,9 @@ export const YUANSHI_CHAIN_IDS: string[] = getTalentChainIds('yuanshi_chain');
 export const BUMIE_CHAIN_IDS: string[] = getTalentChainIds('bumie_chain');
 export const HUANGWU_SWORD_CHAIN_IDS: string[] = getTalentChainIds('huangwu_sword_chain');
 export const LIUDAO_CHAIN_IDS: string[] = getTalentChainIds('liudao_chain');
+export const TIANDI_CHAIN_IDS: string[] = getTalentChainIds('tiandi_chain');
+export const BUMIE_TIANGONG_CHAIN_IDS: string[] = getTalentChainIds('bumie_tiangong_chain');
+export const WUSHI_CHAIN_IDS: string[] = getTalentChainIds('wushi_chain');
 
 export const TALENT_CHAIN_IDS_MAP: Record<string, string[]> = {
   tahua_chain: TAHUA_CHAIN_IDS,
@@ -859,6 +862,9 @@ export const TALENT_CHAIN_IDS_MAP: Record<string, string[]> = {
   bumie_chain: BUMIE_CHAIN_IDS,
   huangwu_sword_chain: HUANGWU_SWORD_CHAIN_IDS,
   liudao_chain: LIUDAO_CHAIN_IDS,
+  tiandi_chain: TIANDI_CHAIN_IDS,
+  bumie_tiangong_chain: BUMIE_TIANGONG_CHAIN_IDS,
+  wushi_chain: WUSHI_CHAIN_IDS,
 };
 
 
