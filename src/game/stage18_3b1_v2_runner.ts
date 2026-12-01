@@ -302,7 +302,7 @@ export function createSeededRng(seed = 20261130): () => number {
   };
 }
 
-export function hashState(s: GameState): string {
+export function hashKeyProgressionState(s: GameState): string {
   const sortedEntries = <T,>(obj: Record<string, T> | undefined): [string, T][] =>
     Object.entries(obj ?? {}).sort(([a], [b]) => a.localeCompare(b));
 
@@ -359,6 +359,9 @@ export function hashState(s: GameState): string {
   };
   return crypto.createHash('sha256').update(JSON.stringify(core)).digest('hex').slice(0, 12);
 }
+
+/** Backward-compatible alias for historical tests; represents key progression state only (not full runtime/UI state). */
+export const hashState = hashKeyProgressionState;
 
 export function getAllocatedBaseAttrPoints(state: GameState): number {
   const a = state.baseAttributes;

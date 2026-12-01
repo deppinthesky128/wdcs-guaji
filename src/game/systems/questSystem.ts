@@ -146,7 +146,9 @@ export function checkAndGrantPets(state: GameState): void {
     if (!def) return;
     state.pets.owned[petId] = { id: petId, level: 1, xp: 0, stageTier: 1 };
     if (!state.codex.pets.includes(petId)) state.codex.pets.push(petId);
-    if (!state.pets.activePetId) state.pets.activePetId = petId;
+    if (!state.pets.activePetId || !state.pets.owned[state.pets.activePetId]) {
+      setActivePet(state, petId);
+    }
     appendLog(state, 'loot', `机缘已至！收服伙伴/灵兽【${def.name}】！`, 'rare');
   };
 
@@ -244,6 +246,12 @@ export function setActivePet(
     return { ok: false, reason: `尚未收服灵兽【${def?.name ?? petId}】，无法出战` };
   }
   normalizePetsState(state);
+  if (!state.pets.owned[petId] || !PETS[petId]) {
+    if (state.pets.activePetId && !state.pets.owned[state.pets.activePetId]) {
+      state.pets.activePetId = null;
+    }
+    return { ok: false, reason: `灵兽【${def.name}】存档数据异常或尚未正式收服，无法出战` };
+  }
   state.pets.activePetId = petId;
   if (!state.codex.pets.includes(petId)) {
     state.codex.pets.push(petId);
