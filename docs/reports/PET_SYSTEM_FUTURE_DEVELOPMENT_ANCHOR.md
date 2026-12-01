@@ -42,12 +42,16 @@
 
 ## C. 当前冻结规则（仅描述当前实现，不代表永久设计）
 
-- **等级上限**：`MAX_PET_LEVEL = 99`（`questSystem.ts` L162）。
-- **升级经验公式**：`xpForPetLevel(level) = Math.floor(120 * Math.pow(lv, 1.65) + lv * 40)`（`lv = clamp(1, 99, floor(level))`；Lv.1 -> Lv.2 需 `160` XP；Lv.1 -> Lv.99 累计约 `7.63e6` XP）。
+- **等级上限**：`MAX_PET_LEVEL = 99`（`questSystem.ts` L164）。
+- **升级经验公式**：`xpForPetLevel(level) = Math.floor(120 * Math.pow(lv, 1.65) + lv * 40)`（`lv = Math.max(1, Math.min(99, Math.floor(level)))`）：
+  - **单级升级经验含义**：`xpForPetLevel(level)` 表示宠物从当前整数等级 `level` 升至 `level + 1` 所需经验（例如 `Lv.1 -> Lv.2` 需 `160` XP；`Lv.98 -> Lv.99` 需 `235,501` XP；`xpForPetLevel(99) = 239,453` 仅为 `level=99` 时的函数取值，因已达封顶上限 `MAX_PET_LEVEL = 99` 而不再参与实际升级消耗）。
+  - **Lv.1 → Lv.99 累计升级经验**：$\sum_{lv=1}^{98} \text{xpForPetLevel}(lv) = \mathbf{8,874,257}$ XP（按 `grantActivePetXp()` 与 `normalizePetsState()` 实码循环累加并实测核验：投入 `8,874,256` 停留 `Lv.98 / xp=235,500`，再投入 `+1` 精确达 `Lv.99 / xp=0`）。
+  - **Lv.99 封顶后 XP 处理方式**：触发 `level >= MAX_PET_LEVEL` 后强制 `pet.level = 99`、`pet.xp = 0`（溢余清零且 `grantActivePetXp` 提前返回 `xpGained: 0`）。
+  - **代码来源与核验日期**：`src/game/systems/questSystem.ts`（`MAX_PET_LEVEL` L164、`xpForPetLevel` L166–169、`normalizePetsState` L202–214、`grantActivePetXp` L306–326）；核验日期：**2026-12-01（UTC）/ 2026-11-30（PST）**。
 - **经验来源与比例**：仅来自**战斗击杀**（在线单杀 + 离线挂机结算），比例固定为 `perKillXp = Math.max(1, Math.floor(monsterXpPerKill * 0.5))`；采矿、炼丹、锻造、打坐、任务奖励不提供宠物经验。
 - **出战条件**：仅当 `state.pets.activePetId` 指向 `state.pets.owned` 中实际存在的合法 `PETS` 条目时获得经验与属性/掉率加成；同时最多出战 1 只。
 - **属性成长公式**：`petScale = 1 + (petInst.level - 1) * 0.15 + (petInst.stageTier - 1) * 0.4`，线性放大 `atk / def / maxHp / cultivationPct`；`dropRatePct` 取 `baseBonuses.dropRatePct` 固定值。
-- **存档结构**：`GameState.pets: { activePetId: string | null; owned: Record<string, PetInstance> }`，由 `normalizePetsState` 在读档与切换出战时执行数值规范化与 `activePetId` 合法性清洗。
+- **存档结构**：`GameState.pets: { activePetId: string | null; owned: Record<string, PetInstance> }`，由 `normalizePetsState` 在读档与切换出战时严格校验 `owned` 键名与内部 `id` 一致性、`PETS[key]` 合法性、数值规范化及 `activePetId` 合法性清洗。
 
 ---
 
@@ -84,3 +88,12 @@
 ## F. 冻结声明
 
 > Stage 18.3-B-1-V2.1-R1 不负责完成宠物系统的最终数值平衡。本阶段保留当前已实现的宠物经验与升级机制，完成必要的状态入口健壮性检查，并建立后续开发锚点。未来宠物成长数值、等级上限、阶段成长及技能体系的任何调整，必须经过独立策划、模拟、测试与用户验收，不得自动纳入本阶段。
+
+---
+
+## G. R1.1 修订记录
+
+- **修订日期**：2026-12-01（UTC）/ 2026-11-30（PST）
+- **修订内容**：
+  1. 原 C 节误将 `Lv.1 -> Lv.99` 累计经验粗估写为 `约 7.63e6 XP`，现经脚本与 `grantActivePetXp()` 实测核算修正为精确值 **`8,874,257` XP**（单级 `Lv.98 -> Lv.99` 为 `235,501` XP；`xpForPetLevel(99) = 239,453` 仅公式估值但不消耗）。
+  2. 补充 `normalizePetsState` 键名与内部 `id` 严格一致性清洗规则描述（R1.1 已加固：凡 `rawPet.id !== key` 或非合法 `PETS` ID 的异常条目直接剔除，不通过改写 `id` 掩盖冲突）。

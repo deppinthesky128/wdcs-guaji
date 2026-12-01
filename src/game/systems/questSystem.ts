@@ -181,8 +181,7 @@ export function normalizePetsState(state: GameState): void {
       delete state.pets.owned[key];
       continue;
     }
-    const petId = typeof rawPet.id === 'string' && rawPet.id ? rawPet.id : key;
-    if (!PETS[petId]) {
+    if (typeof rawPet.id !== 'string' || rawPet.id !== key || !PETS[key]) {
       delete state.pets.owned[key];
       continue;
     }
@@ -214,7 +213,7 @@ export function normalizePetsState(state: GameState): void {
     }
 
     state.pets.owned[key] = {
-      id: petId,
+      id: key,
       level,
       xp,
       stageTier,
@@ -230,27 +229,18 @@ export function setActivePet(
   state: GameState,
   petId: string | null
 ): { ok: boolean; reason?: string } {
-  if (!state.pets || typeof state.pets !== 'object') {
-    state.pets = { activePetId: null, owned: {} };
-  }
-  if (!state.pets.owned || typeof state.pets.owned !== 'object') {
-    state.pets.owned = {};
-  }
+  normalizePetsState(state);
   if (petId === null) {
     state.pets.activePetId = null;
     return { ok: true };
   }
+  if (typeof petId !== 'string' || !petId) {
+    return { ok: false, reason: '无效的灵兽编号，无法出战' };
+  }
   const pet = state.pets.owned[petId];
   const def = PETS[petId];
-  if (!pet || !def) {
+  if (!pet || !def || pet.id !== petId) {
     return { ok: false, reason: `尚未收服灵兽【${def?.name ?? petId}】，无法出战` };
-  }
-  normalizePetsState(state);
-  if (!state.pets.owned[petId] || !PETS[petId]) {
-    if (state.pets.activePetId && !state.pets.owned[state.pets.activePetId]) {
-      state.pets.activePetId = null;
-    }
-    return { ok: false, reason: `灵兽【${def.name}】存档数据异常或尚未正式收服，无法出战` };
   }
   state.pets.activePetId = petId;
   if (!state.codex.pets.includes(petId)) {
