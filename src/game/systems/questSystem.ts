@@ -2,7 +2,14 @@ import { EXPLORATION_NODE_MAP } from '../data/explorationData';
 import { ITEMS } from '../data/items';
 import { MAPS, MONSTERS, NPCS } from '../data/maps';
 import { ACHIEVEMENTS, PETS, QUESTS, SECTS, TECHNIQUES } from '../data/techniques';
-import { CombatLogEntry, GameState, PetInstance, PetXpMigrationRecord, QuestDefinition } from '../types';
+import {
+  CombatLogEntry,
+  GameState,
+  MonsterDefinition,
+  PetInstance,
+  PetXpMigrationRecord,
+  QuestDefinition,
+} from '../types';
 import { addItemToInventory, createUid, getItemCount } from './inventorySystem';
 import { getDisplayMap, isModEnabled, isTechniqueActive } from './modSystem';
 import {
@@ -26,7 +33,11 @@ import {
   PET_XP_SCHEME_B_PARAMS,
   PetLevelDomainOverflowError,
   PetXpPersistenceOverflowError,
+  PetXpRewardResolution,
+  PetXpRewardRuleType,
+  PetXpRewardSourceType,
   recordPetXpAnomaly,
+  resolvePetXpReward,
   serializePetXp,
   setPetXpBigInt,
   solvePetLevelUpBigInt,
@@ -63,6 +74,7 @@ export {
   PET_XP_SCHEME_B_PARAMS,
   PetLevelDomainOverflowError,
   PetXpPersistenceOverflowError,
+  resolvePetXpReward,
   serializePetXp,
   setPetXpBigInt,
   solvePetLevelUpBigInt,
@@ -72,6 +84,7 @@ export {
   xpBetweenPetLevelsBigInt,
   xpForPetLevelBigInt,
 };
+export type { PetXpRewardResolution, PetXpRewardRuleType, PetXpRewardSourceType };
 
 export function appendLog(
   state: GameState,
@@ -551,40 +564,76 @@ export function setActivePet(
   return { ok: true };
 }
 
-export function grantActivePetXp(
+export interface GrantPetXpFromKillResult {
+  petId: string | null;
+  xpGained: number;
+  xpGainedBigInt: bigint;
+  levelsGained: number;
+  resolution?: PetXpRewardResolution;
+  blockedReason?: string;
+}
+
+/**
+ * Single unified kill pet XP settlement entry point shared by online combat & offline simulation.
+ * - Grants XP ONLY to valid active deployed pet (`state.pets.activePetId`).
+ * - Resolves per-kill reward via `resolvePetXpReward` (prioritizing `monster.petXpReward` decimal string).
+ * - Preserves existing XP & level fail-closed if reward or accumulated sum would exceed MAX_PET_XP_BIGINT.
+ */
+export function grantActivePetXpFromKill(
   state: GameState,
-  monsterXpPerKill: number,
-  kills = 1
-): { petId: string | null; xpGained: number; xpGainedBigInt: bigint; levelsGained: number } {
+  monster: Pick<MonsterDefinition, 'id' | 'xpReward' | 'petXpReward'> | null | undefined,
+  playerXpReward?: number | bigint | string,
+  killCount = 1
+): GrantPetXpFromKillResult {
   const activeId = state.pets?.activePetId;
   if (typeof activeId !== 'string' || activeId.length === 0) {
-    return { petId: null, xpGained: 0, xpGainedBigInt: 0n, levelsGained: 0 };
+    return { petId: null, xpGained: 0, xpGainedBigInt: 0n, levelsGained: 0, blockedReason: 'no_active_pet' };
   }
   if (
     !state.pets?.owned ||
     !Object.prototype.hasOwnProperty.call(state.pets.owned, activeId) ||
     !Object.prototype.hasOwnProperty.call(PETS, activeId)
   ) {
-    return { petId: null, xpGained: 0, xpGainedBigInt: 0n, levelsGained: 0 };
+    return { petId: null, xpGained: 0, xpGainedBigInt: 0n, levelsGained: 0, blockedReason: 'invalid_active_pet' };
   }
   const pet = state.pets.owned[activeId];
   const def = PETS[activeId];
   if (!pet || typeof pet !== 'object' || pet.id !== activeId || !def) {
-    return { petId: null, xpGained: 0, xpGainedBigInt: 0n, levelsGained: 0 };
-  }
-  if (
-    typeof monsterXpPerKill !== 'number' ||
-    !Number.isFinite(monsterXpPerKill) ||
-    monsterXpPerKill <= 0 ||
-    typeof kills !== 'number' ||
-    !Number.isFinite(kills) ||
-    kills <= 0
-  ) {
-    return { petId: activeId, xpGained: 0, xpGainedBigInt: 0n, levelsGained: 0 };
+    return { petId: null, xpGained: 0, xpGainedBigInt: 0n, levelsGained: 0, blockedReason: 'mismatched_pet_entry' };
   }
 
-  const safeKills = Math.floor(kills);
-  if (safeKills <= 0) return { petId: activeId, xpGained: 0, xpGainedBigInt: 0n, levelsGained: 0 };
+  if (
+    typeof killCount !== 'number' ||
+    !Number.isFinite(killCount) ||
+    !Number.isInteger(killCount) ||
+    killCount <= 0 ||
+    killCount > Number.MAX_SAFE_INTEGER
+  ) {
+    if (typeof killCount !== 'number' || !Number.isFinite(killCount) || killCount < 0 || !Number.isInteger(killCount)) {
+      recordPetXpAnomaly(
+        'grantActivePetXpFromKill',
+        `killCount=${String(killCount)}`,
+        'invalid_reset_zero',
+        'invalid_kill_count_rejected'
+      );
+    }
+    return { petId: activeId, xpGained: 0, xpGainedBigInt: 0n, levelsGained: 0, blockedReason: 'invalid_kill_count' };
+  }
+
+  const resolution = resolvePetXpReward(monster, playerXpReward);
+  if (!resolution.ok) {
+    return {
+      petId: activeId,
+      xpGained: 0,
+      xpGainedBigInt: 0n,
+      levelsGained: 0,
+      resolution,
+      blockedReason: resolution.warning ?? 'reward_resolution_rejected',
+    };
+  }
+  if (resolution.perKillXp <= 0n) {
+    return { petId: activeId, xpGained: 0, xpGainedBigInt: 0n, levelsGained: 0, resolution };
+  }
 
   const playerCap = getPlayerPetMaxLevel(state);
 
@@ -596,7 +645,7 @@ export function grantActivePetXp(
     curXp += refundXp;
     pet.level = playerCap;
     recordPetXpAnomaly(
-      'grantActivePetXp',
+      'grantActivePetXpFromKill',
       `${activeId}:lv>${playerCap}`,
       'level_cap_reconciled',
       'pet_level_exceeded_player_level_reconciled'
@@ -605,14 +654,32 @@ export function grantActivePetXp(
   if (!Number.isFinite(pet.stageTier) || pet.stageTier < 1) pet.stageTier = 1;
   else pet.stageTier = Math.floor(pet.stageTier);
 
-  // Rule 2.3 preserved: floor(monsterXpPerKill * 0.5), minimum 1
-  const perKillXp = Math.max(1, Math.floor(monsterXpPerKill * 0.5));
-  const perKillBigInt = deserializePetXp(perKillXp);
-  const totalAddBigInt = perKillBigInt * BigInt(safeKills);
-  const totalAddXpCompat = safeKills * perKillXp;
-  if (totalAddBigInt <= 0n) {
+  const totalAddBigInt = resolution.perKillXp * BigInt(killCount);
+  if (totalAddBigInt > MAX_PET_XP_BIGINT || curXp + totalAddBigInt > MAX_PET_XP_BIGINT) {
+    const rawOverflowStr = (curXp + totalAddBigInt).toString(10);
+    recordPetXpAnomaly(
+      'grantActivePetXpFromKill',
+      `${activeId}:add=${totalAddBigInt.toString(10)}:sum=${rawOverflowStr}`,
+      'pet_xp_reward_overflow_rejected',
+      'pet_xp_reward_batch_exceeds_max_pet_xp',
+      MAX_PET_XP_BIGINT.toString(10)
+    );
+    // Preserve existing (pet.level, curXp) intact without silent truncation or wrong level push
     setPetXpBigInt(pet, curXp);
-    return { petId: activeId, xpGained: 0, xpGainedBigInt: 0n, levelsGained: 0 };
+    return {
+      petId: activeId,
+      xpGained: 0,
+      xpGainedBigInt: 0n,
+      levelsGained: 0,
+      resolution: {
+        ...resolution,
+        ok: false,
+        ruleType: 'overflow_rejected',
+        overflowRejected: true,
+        warning: 'pet_xp_reward_batch_exceeds_max_pet_xp',
+      },
+      blockedReason: 'pet_xp_reward_batch_exceeds_max_pet_xp',
+    };
   }
 
   // Batch BigInt solve up to playerCap; any excess at/above playerCap (or safe fallback on bound exceeded) stays in pet.xp!
@@ -633,11 +700,32 @@ export function grantActivePetXp(
     );
   }
 
+  const totalAddCompat =
+    totalAddBigInt > BigInt(Number.MAX_SAFE_INTEGER) ? Number.MAX_SAFE_INTEGER : Number(totalAddBigInt);
   return {
     petId: activeId,
-    xpGained: Number.isFinite(totalAddXpCompat) ? totalAddXpCompat : Number.MAX_SAFE_INTEGER,
+    xpGained: totalAddCompat,
     xpGainedBigInt: totalAddBigInt,
     levelsGained: solved.verified ? solved.levelsGained : 0,
+    resolution,
+  };
+}
+
+/**
+ * Backward-compatible wrapper preserved for historical numeric XP callers;
+ * delegates directly to unified `grantActivePetXpFromKill` with no special monster override.
+ */
+export function grantActivePetXp(
+  state: GameState,
+  monsterXpPerKill: number,
+  kills = 1
+): { petId: string | null; xpGained: number; xpGainedBigInt: bigint; levelsGained: number } {
+  const res = grantActivePetXpFromKill(state, null, monsterXpPerKill, kills);
+  return {
+    petId: res.petId,
+    xpGained: res.xpGained,
+    xpGainedBigInt: res.xpGainedBigInt,
+    levelsGained: res.levelsGained,
   };
 }
 

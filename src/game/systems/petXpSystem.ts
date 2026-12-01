@@ -1692,3 +1692,530 @@ export function getPetXpProgressBigInt(
   };
 }
 
+// =========================================================================
+// Stage 18.3-B-3-4: Unified Pet XP Reward Resolution Entry Point (O(1))
+// =========================================================================
+
+export type PetXpRewardRuleType =
+  | 'special_monster_pet_xp'
+  | 'default_half_player_xp'
+  | 'invalid_zero'
+  | 'overflow_rejected';
+
+export type PetXpRewardSourceType = 'bigint' | 'decimal_string' | 'number' | 'missing' | 'invalid';
+
+export interface PetXpRewardResolution {
+  perKillXp: bigint;
+  ok: boolean;
+  ruleType: PetXpRewardRuleType;
+  sourceKind: 'monster_petXpReward' | 'player_xpReward';
+  sourceDataType: PetXpRewardSourceType;
+  rawRepresentation: string;
+  precisionRisk: boolean;
+  legacyPrecisionLost: boolean;
+  precisionProvenance: PetXpPrecisionProvenance;
+  overflowRejected: boolean;
+  warning?: string;
+}
+
+const CANONICAL_DECIMAL_UINT_RE = /^\d+$/;
+
+/**
+ * Single authoritative O(1) pet XP reward resolver shared by online combat & offline settlement.
+ * - Priority 1: valid monster.petXpReward (decimal integer string or BigInt, no float conversion)
+ * - Priority 2: floor(playerXpReward / 2) computed in BigInt for BigInt/decimal-string/safe-integer Number
+ *   (flags unsafe > MAX_SAFE_INTEGER Number provenance honestly and rejects > MAX_PET_XP_BIGINT fail-closed).
+ */
+export function resolvePetXpReward(
+  monster: { id?: string; xpReward?: unknown; petXpReward?: unknown } | null | undefined,
+  playerXpReward?: unknown,
+  auditSink?: PetXpRewardResolution[]
+): PetXpRewardResolution {
+  const finish = (
+    res: PetXpRewardResolution,
+    anomalyStrategy?: PetXpMigrationStrategy
+  ): PetXpRewardResolution => {
+    if (auditSink) {
+      auditSink.push(res);
+    } else if (anomalyStrategy && res.warning) {
+      recordPetXpAnomaly(
+        monster?.id ? `resolvePetXpReward:${monster.id}` : 'resolvePetXpReward',
+        res.rawRepresentation,
+        anomalyStrategy,
+        res.warning,
+        res.overflowRejected ? MAX_PET_XP_BIGINT.toString(10) : undefined
+      );
+    }
+    return res;
+  };
+
+  // Priority 1: Independent special petXpReward field on monster definition
+  if (monster && monster.petXpReward !== undefined) {
+    const rawSpecial = monster.petXpReward;
+    if (typeof rawSpecial === 'bigint') {
+      const rawStr = rawSpecial.toString(10);
+      if (rawSpecial < 0n) {
+        return finish(
+          {
+            perKillXp: 0n,
+            ok: false,
+            ruleType: 'invalid_zero',
+            sourceKind: 'monster_petXpReward',
+            sourceDataType: 'bigint',
+            rawRepresentation: rawStr,
+            precisionRisk: true,
+            legacyPrecisionLost: false,
+            precisionProvenance: 'sanitized_invalid',
+            overflowRejected: false,
+            warning: 'negative_special_pet_xp_reward',
+          },
+          'invalid_reset_zero'
+        );
+      }
+      if (rawSpecial > MAX_PET_XP_BIGINT) {
+        return finish(
+          {
+            perKillXp: 0n,
+            ok: false,
+            ruleType: 'overflow_rejected',
+            sourceKind: 'monster_petXpReward',
+            sourceDataType: 'bigint',
+            rawRepresentation: rawStr,
+            precisionRisk: true,
+            legacyPrecisionLost: false,
+            precisionProvenance: 'clamped_overflow',
+            overflowRejected: true,
+            warning: 'special_pet_xp_reward_exceeds_max_pet_xp',
+          },
+          'pet_xp_reward_overflow_rejected'
+        );
+      }
+      return finish({
+        perKillXp: rawSpecial,
+        ok: true,
+        ruleType: 'special_monster_pet_xp',
+        sourceKind: 'monster_petXpReward',
+        sourceDataType: 'bigint',
+        rawRepresentation: rawStr,
+        precisionRisk: false,
+        legacyPrecisionLost: false,
+        precisionProvenance: 'exact',
+        overflowRejected: false,
+      });
+    }
+
+    if (typeof rawSpecial === 'string') {
+      const trimmed = rawSpecial.trim();
+      if (!CANONICAL_DECIMAL_UINT_RE.test(trimmed)) {
+        return finish(
+          {
+            perKillXp: 0n,
+            ok: false,
+            ruleType: 'invalid_zero',
+            sourceKind: 'monster_petXpReward',
+            sourceDataType: 'invalid',
+            rawRepresentation: rawSpecial,
+            precisionRisk: true,
+            legacyPrecisionLost: false,
+            precisionProvenance: 'sanitized_invalid',
+            overflowRejected: false,
+            warning: 'invalid_special_pet_xp_reward_string',
+          },
+          'invalid_reset_zero'
+        );
+      }
+      if (trimmed.length > MAX_PET_XP_DECIMAL_DIGITS) {
+        return finish(
+          {
+            perKillXp: 0n,
+            ok: false,
+            ruleType: 'overflow_rejected',
+            sourceKind: 'monster_petXpReward',
+            sourceDataType: 'decimal_string',
+            rawRepresentation: `${trimmed.slice(0, 24)}...(len=${trimmed.length})`,
+            precisionRisk: true,
+            legacyPrecisionLost: false,
+            precisionProvenance: 'clamped_overflow',
+            overflowRejected: true,
+            warning: 'special_pet_xp_reward_exceeds_max_pet_xp',
+          },
+          'pet_xp_reward_overflow_rejected'
+        );
+      }
+      const parsed = BigInt(trimmed);
+      if (parsed > MAX_PET_XP_BIGINT) {
+        return finish(
+          {
+            perKillXp: 0n,
+            ok: false,
+            ruleType: 'overflow_rejected',
+            sourceKind: 'monster_petXpReward',
+            sourceDataType: 'decimal_string',
+            rawRepresentation: trimmed,
+            precisionRisk: true,
+            legacyPrecisionLost: false,
+            precisionProvenance: 'clamped_overflow',
+            overflowRejected: true,
+            warning: 'special_pet_xp_reward_exceeds_max_pet_xp',
+          },
+          'pet_xp_reward_overflow_rejected'
+        );
+      }
+      return finish({
+        perKillXp: parsed,
+        ok: true,
+        ruleType: 'special_monster_pet_xp',
+        sourceKind: 'monster_petXpReward',
+        sourceDataType: 'decimal_string',
+        rawRepresentation: trimmed,
+        precisionRisk: false,
+        legacyPrecisionLost: false,
+        precisionProvenance: 'exact',
+        overflowRejected: false,
+      });
+    }
+
+    return finish(
+      {
+        perKillXp: 0n,
+        ok: false,
+        ruleType: 'invalid_zero',
+        sourceKind: 'monster_petXpReward',
+        sourceDataType: 'invalid',
+        rawRepresentation: String(rawSpecial),
+        precisionRisk: true,
+        legacyPrecisionLost: false,
+        precisionProvenance: 'sanitized_invalid',
+        overflowRejected: false,
+        warning: `invalid_special_pet_xp_reward_type_${typeof rawSpecial}`,
+      },
+      'invalid_reset_zero'
+    );
+  }
+
+  // Priority 2: Default 50% rule = floor(playerXpReward / 2) in BigInt
+  const rawPlayer = playerXpReward !== undefined ? playerXpReward : monster?.xpReward;
+  if (rawPlayer === undefined || rawPlayer === null) {
+    return finish(
+      {
+        perKillXp: 0n,
+        ok: false,
+        ruleType: 'invalid_zero',
+        sourceKind: 'player_xpReward',
+        sourceDataType: 'missing',
+        rawRepresentation: String(rawPlayer),
+        precisionRisk: false,
+        legacyPrecisionLost: false,
+        precisionProvenance: 'sanitized_invalid',
+        overflowRejected: false,
+        warning: 'missing_player_xp_reward',
+      },
+      'missing_default_zero'
+    );
+  }
+
+  if (typeof rawPlayer === 'bigint') {
+    const rawStr = rawPlayer.toString(10);
+    if (rawPlayer < 0n) {
+      return finish(
+        {
+          perKillXp: 0n,
+          ok: false,
+          ruleType: 'invalid_zero',
+          sourceKind: 'player_xpReward',
+          sourceDataType: 'bigint',
+          rawRepresentation: rawStr,
+          precisionRisk: true,
+          legacyPrecisionLost: false,
+          precisionProvenance: 'sanitized_invalid',
+          overflowRejected: false,
+          warning: 'negative_player_xp_reward',
+        },
+        'invalid_reset_zero'
+      );
+    }
+    const halved = rawPlayer / 2n;
+    if (halved > MAX_PET_XP_BIGINT) {
+      return finish(
+        {
+          perKillXp: 0n,
+          ok: false,
+          ruleType: 'overflow_rejected',
+          sourceKind: 'player_xpReward',
+          sourceDataType: 'bigint',
+          rawRepresentation: rawStr,
+          precisionRisk: true,
+          legacyPrecisionLost: false,
+          precisionProvenance: 'clamped_overflow',
+          overflowRejected: true,
+          warning: 'player_xp_reward_half_exceeds_max_pet_xp',
+        },
+        'pet_xp_reward_overflow_rejected'
+      );
+    }
+    return finish({
+      perKillXp: halved,
+      ok: true,
+      ruleType: 'default_half_player_xp',
+      sourceKind: 'player_xpReward',
+      sourceDataType: 'bigint',
+      rawRepresentation: rawStr,
+      precisionRisk: false,
+      legacyPrecisionLost: false,
+      precisionProvenance: 'exact',
+      overflowRejected: false,
+    });
+  }
+
+  if (typeof rawPlayer === 'string') {
+    const trimmed = rawPlayer.trim();
+    if (!CANONICAL_DECIMAL_UINT_RE.test(trimmed)) {
+      return finish(
+        {
+          perKillXp: 0n,
+          ok: false,
+          ruleType: 'invalid_zero',
+          sourceKind: 'player_xpReward',
+          sourceDataType: 'invalid',
+          rawRepresentation: rawPlayer,
+          precisionRisk: true,
+          legacyPrecisionLost: false,
+          precisionProvenance: 'sanitized_invalid',
+          overflowRejected: false,
+          warning: 'invalid_player_xp_reward_string',
+        },
+        'invalid_reset_zero'
+      );
+    }
+    if (trimmed.length > MAX_PET_XP_DECIMAL_DIGITS) {
+      return finish(
+        {
+          perKillXp: 0n,
+          ok: false,
+          ruleType: 'overflow_rejected',
+          sourceKind: 'player_xpReward',
+          sourceDataType: 'decimal_string',
+          rawRepresentation: `${trimmed.slice(0, 24)}...(len=${trimmed.length})`,
+          precisionRisk: true,
+          legacyPrecisionLost: false,
+          precisionProvenance: 'clamped_overflow',
+          overflowRejected: true,
+          warning: 'player_xp_reward_half_exceeds_max_pet_xp',
+        },
+        'pet_xp_reward_overflow_rejected'
+      );
+    }
+    const parsed = BigInt(trimmed);
+    const halved = parsed / 2n;
+    if (halved > MAX_PET_XP_BIGINT) {
+      return finish(
+        {
+          perKillXp: 0n,
+          ok: false,
+          ruleType: 'overflow_rejected',
+          sourceKind: 'player_xpReward',
+          sourceDataType: 'decimal_string',
+          rawRepresentation: trimmed,
+          precisionRisk: true,
+          legacyPrecisionLost: false,
+          precisionProvenance: 'clamped_overflow',
+          overflowRejected: true,
+          warning: 'player_xp_reward_half_exceeds_max_pet_xp',
+        },
+        'pet_xp_reward_overflow_rejected'
+      );
+    }
+    return finish({
+      perKillXp: halved,
+      ok: true,
+      ruleType: 'default_half_player_xp',
+      sourceKind: 'player_xpReward',
+      sourceDataType: 'decimal_string',
+      rawRepresentation: trimmed,
+      precisionRisk: false,
+      legacyPrecisionLost: false,
+      precisionProvenance: 'exact',
+      overflowRejected: false,
+    });
+  }
+
+  if (typeof rawPlayer === 'number') {
+    const rawStr = String(rawPlayer);
+    if (!Number.isFinite(rawPlayer) || rawPlayer < 0) {
+      return finish(
+        {
+          perKillXp: 0n,
+          ok: false,
+          ruleType: 'invalid_zero',
+          sourceKind: 'player_xpReward',
+          sourceDataType: 'number',
+          rawRepresentation: rawStr,
+          precisionRisk: true,
+          legacyPrecisionLost: false,
+          precisionProvenance: 'sanitized_invalid',
+          overflowRejected: false,
+          warning: 'invalid_or_negative_player_xp_number',
+        },
+        'invalid_reset_zero'
+      );
+    }
+    if (rawPlayer === 0) {
+      return finish({
+        perKillXp: 0n,
+        ok: true,
+        ruleType: 'default_half_player_xp',
+        sourceKind: 'player_xpReward',
+        sourceDataType: 'number',
+        rawRepresentation: '0',
+        precisionRisk: false,
+        legacyPrecisionLost: false,
+        precisionProvenance: 'exact',
+        overflowRejected: false,
+      });
+    }
+    if (!Number.isInteger(rawPlayer)) {
+      const floored = Math.floor(rawPlayer);
+      if (floored > MAX_PET_XP_FLOAT_UPPER) {
+        return finish(
+          {
+            perKillXp: 0n,
+            ok: false,
+            ruleType: 'overflow_rejected',
+            sourceKind: 'player_xpReward',
+            sourceDataType: 'number',
+            rawRepresentation: rawStr,
+            precisionRisk: true,
+            legacyPrecisionLost: true,
+            precisionProvenance: 'clamped_overflow',
+            overflowRejected: true,
+            warning: 'player_xp_reward_half_exceeds_max_pet_xp',
+          },
+          'pet_xp_reward_overflow_rejected'
+        );
+      }
+      const halved = BigInt(floored) / 2n;
+      if (halved > MAX_PET_XP_BIGINT) {
+        return finish(
+          {
+            perKillXp: 0n,
+            ok: false,
+            ruleType: 'overflow_rejected',
+            sourceKind: 'player_xpReward',
+            sourceDataType: 'number',
+            rawRepresentation: rawStr,
+            precisionRisk: true,
+            legacyPrecisionLost: true,
+            precisionProvenance: 'clamped_overflow',
+            overflowRejected: true,
+            warning: 'player_xp_reward_half_exceeds_max_pet_xp',
+          },
+          'pet_xp_reward_overflow_rejected'
+        );
+      }
+      const legacyLost = floored > Number.MAX_SAFE_INTEGER;
+      return finish(
+        {
+          perKillXp: halved,
+          ok: true,
+          ruleType: 'default_half_player_xp',
+          sourceKind: 'player_xpReward',
+          sourceDataType: 'number',
+          rawRepresentation: rawStr,
+          precisionRisk: true,
+          legacyPrecisionLost: legacyLost,
+          precisionProvenance: legacyLost ? 'confirmed_number_precision_lost' : 'fractional_truncated',
+          overflowRejected: false,
+          warning: legacyLost
+            ? 'fractional_player_xp_floored_and_unsafe_precision_lost'
+            : 'fractional_player_xp_floored',
+        },
+        'fractional_number_floored'
+      );
+    }
+    if (rawPlayer <= Number.MAX_SAFE_INTEGER) {
+      return finish({
+        perKillXp: BigInt(rawPlayer) / 2n,
+        ok: true,
+        ruleType: 'default_half_player_xp',
+        sourceKind: 'player_xpReward',
+        sourceDataType: 'number',
+        rawRepresentation: rawStr,
+        precisionRisk: false,
+        legacyPrecisionLost: false,
+        precisionProvenance: 'exact',
+        overflowRejected: false,
+      });
+    }
+    if (rawPlayer > MAX_PET_XP_FLOAT_UPPER * 2) {
+      return finish(
+        {
+          perKillXp: 0n,
+          ok: false,
+          ruleType: 'overflow_rejected',
+          sourceKind: 'player_xpReward',
+          sourceDataType: 'number',
+          rawRepresentation: rawStr,
+          precisionRisk: true,
+          legacyPrecisionLost: true,
+          precisionProvenance: 'clamped_overflow',
+          overflowRejected: true,
+          warning: 'player_xp_reward_half_exceeds_max_pet_xp',
+        },
+        'pet_xp_reward_overflow_rejected'
+      );
+    }
+    const halved = BigInt(Math.floor(rawPlayer)) / 2n;
+    if (halved > MAX_PET_XP_BIGINT) {
+      return finish(
+        {
+          perKillXp: 0n,
+          ok: false,
+          ruleType: 'overflow_rejected',
+          sourceKind: 'player_xpReward',
+          sourceDataType: 'number',
+          rawRepresentation: rawStr,
+          precisionRisk: true,
+          legacyPrecisionLost: true,
+          precisionProvenance: 'clamped_overflow',
+          overflowRejected: true,
+          warning: 'player_xp_reward_half_exceeds_max_pet_xp',
+        },
+        'pet_xp_reward_overflow_rejected'
+      );
+    }
+    return finish(
+      {
+        perKillXp: halved,
+        ok: true,
+        ruleType: 'default_half_player_xp',
+        sourceKind: 'player_xpReward',
+        sourceDataType: 'number',
+        rawRepresentation: rawStr,
+        precisionRisk: true,
+        legacyPrecisionLost: true,
+        precisionProvenance: 'confirmed_number_precision_lost',
+        overflowRejected: false,
+        warning: 'upstream_player_xp_exceeds_safe_integer',
+      },
+      'unsafe_number_legacy_precision_lost'
+    );
+  }
+
+  return finish(
+    {
+      perKillXp: 0n,
+      ok: false,
+      ruleType: 'invalid_zero',
+      sourceKind: 'player_xpReward',
+      sourceDataType: 'invalid',
+      rawRepresentation: String(rawPlayer),
+      precisionRisk: true,
+      legacyPrecisionLost: false,
+      precisionProvenance: 'sanitized_invalid',
+      overflowRejected: false,
+      warning: `invalid_player_xp_type_${typeof rawPlayer}`,
+    },
+    'invalid_reset_zero'
+  );
+}
+

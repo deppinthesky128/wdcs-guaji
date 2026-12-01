@@ -26,7 +26,7 @@ import {
   autoOfferMainQuests,
   checkAndGrantAchievements,
   checkAndGrantPets,
-  grantActivePetXp,
+  grantActivePetXpFromKill,
   grantPlayerXp,
   notifyQuestEvent,
   syncQuestProgress,
@@ -808,7 +808,7 @@ export function calculateAndApplyOfflineProgress(
         state.copper += copperGained;
         state.cultivationXp += cultivationGained;
         grantPlayerXp(state, xpGained);
-        grantActivePetXp(state, monster.xpReward, kills);
+        grantActivePetXpFromKill(state, monster, monster.xpReward, kills);
         state.statsTracker.totalKills += kills;
         state.codex.monsters[monster.id] = (state.codex.monsters[monster.id] ?? 0) + kills;
 

@@ -543,6 +543,8 @@ export interface MonsterDefinition {
   isSpecialBoss?: boolean;
   element?: ElementType;
   xpReward: number;
+  /** Optional independent exact decimal integer string pet XP reward (overrides default 50% rule cleanly in BigInt) */
+  petXpReward?: string;
   cultivationReward: number;
   copperReward: [number, number];
   spiritStoneChance?: number;
@@ -792,6 +794,7 @@ export type PetXpMigrationStrategy =
   | 'level_cap_reconciled'
   | 'level_domain_overflow'
   | 'solver_repair_bound_exceeded'
+  | 'pet_xp_reward_overflow_rejected'
   | 'invalid_reset_zero';
 
 export type PetXpPrecisionProvenance =
