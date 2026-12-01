@@ -1,0 +1,12 @@
+boss_id,boss_name,player_xp_reward_number,pet_xp_reward_decimal,resolved_rule_type,source_data_type,legacy_precision_lost_pet,verified_exact_bigint
+beyond_dao_1,诡异源主·太溟,16777216000000000000,8388608000000000000,special_monster_pet_xp,decimal_string,false,true
+beyond_dao_2,诡异源主·无始,167772160000000000000,20971520000000000000,special_monster_pet_xp,decimal_string,false,true
+beyond_dao_3,诡异源主·空寥,1.6777216e+21,41943040000000000000,special_monster_pet_xp,decimal_string,false,true
+beyond_dao_4,诡异源主·元翳,1.6777216e+22,83886080000000000000,special_monster_pet_xp,decimal_string,false,true
+beyond_dao_5,诡异源主·鸿蒙,1.6777216e+22,83886080000000000000,special_monster_pet_xp,decimal_string,false,true
+beyond_dao_6,诡异源主·墟沌,1.6777216e+22,83886080000000000000,special_monster_pet_xp,decimal_string,false,true
+beyond_dao_7,诡异源主·妄初,1.6777216e+22,83886080000000000000,special_monster_pet_xp,decimal_string,false,true
+beyond_dao_8,诡异源主·寂冥,1.6777216e+22,83886080000000000000,special_monster_pet_xp,decimal_string,false,true
+beyond_dao_9,诡异源主·浊元,1.6777216e+22,83886080000000000000,special_monster_pet_xp,decimal_string,false,true
+beyond_dao_10,诡异源主·归虚,1.6777216e+22,83886080000000000000,special_monster_pet_xp,decimal_string,false,true
+special_boss_copper_coffin_lord,三世铜棺之主,100000000000000000000,125000000000000000000,special_monster_pet_xp,decimal_string,false,true

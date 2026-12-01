@@ -543,6 +543,8 @@ export interface MonsterDefinition {
   isSpecialBoss?: boolean;
   element?: ElementType;
   xpReward: number;
+  /** Optional independent exact decimal integer string pet XP reward (overrides default 50% rule cleanly in BigInt) */
+  petXpReward?: string;
   cultivationReward: number;
   copperReward: [number, number];
   spiritStoneChance?: number;
@@ -779,10 +781,61 @@ export interface PetDefinition {
   };
 }
 
+export type PetXpMigrationStrategy =
+  | 'already_bigint'
+  | 'decimal_string'
+  | 'safe_integer_number'
+  | 'unsafe_number_legacy_precision_lost'
+  | 'fractional_number_floored'
+  | 'scientific_string_migration'
+  | 'missing_default_zero'
+  | 'clamped_overflow'
+  | 'persistence_rejected_overflow'
+  | 'level_cap_reconciled'
+  | 'level_domain_overflow'
+  | 'solver_repair_bound_exceeded'
+  | 'pet_xp_reward_overflow_rejected'
+  | 'invalid_reset_zero';
+
+export type PetXpPrecisionProvenance =
+  | 'exact'
+  | 'unknown_source_scientific'
+  | 'fractional_truncated'
+  | 'confirmed_number_precision_lost'
+  | 'clamped_overflow'
+  | 'sanitized_invalid';
+
+export interface PetXpMigrationRecord {
+  petId: string;
+  sourceType: 'bigint' | 'number' | 'string' | 'undefined' | 'null' | 'other';
+  rawRepresentation: string;
+  exceedsSafeInteger: boolean;
+  precisionRisk: boolean;
+  legacyPrecisionLost: boolean;
+  precisionProvenance: PetXpPrecisionProvenance;
+  migrated: boolean;
+  strategy: PetXpMigrationStrategy;
+  migratedDecimal: string;
+  warning?: string;
+}
+
+export interface PetXpMigrationSummary {
+  formatVersion: number;
+  migratedCount: number;
+  safeIntegerCount: number;
+  unsafeNumberCount: number;
+  confirmedPrecisionLossCount: number;
+  unknownProvenanceCount: number;
+  precisionRiskCount: number;
+  invalidCount: number;
+  alreadyDecimalCount: number;
+  records: PetXpMigrationRecord[];
+}
+
 export interface PetInstance {
   id: string;
   level: number;
-  xp: number;
+  xp: bigint;
   stageTier: number; // 进阶
 }
 
@@ -3366,11 +3419,20 @@ export interface UltimateAncientLandState {
   lastActionNote?: string;
 }
 
+export type ModRealmFreezeStatus = 'unfrozen' | 'frozen_enabled' | 'frozen_disabled';
+
+export interface ModRealmFreezeRecord {
+  status: ModRealmFreezeStatus;
+  frozenAtRealmIndex?: number;
+  frozenAtTimestamp?: number;
+}
+
 export interface ModInstallRecord {
   enabled: boolean;
   version: string;
   schemaVersion?: number;
   lastToggledAt?: number;
+  realmFreeze?: ModRealmFreezeRecord;
 }
 
 export interface ModConfigState {
@@ -3498,6 +3560,8 @@ export interface GameState {
     owned: Record<string, PetInstance>;
     activePetId: string | null;
   };
+  petXpFormatVersion?: number;
+  petXpMigrationSummary?: PetXpMigrationSummary;
   codex: {
     monsters: Record<string, number>; // kill count
     items: string[];

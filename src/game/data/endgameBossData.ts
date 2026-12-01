@@ -565,6 +565,20 @@ const BEYOND_DAO_PILL_IDS = [
   'pill_beyond_dodge',
 ] as const;
 
+export const SPECIAL_PET_XP_REWARDS: Record<string, string> = {
+  beyond_dao_1: '8388608000000000000',
+  beyond_dao_2: '20971520000000000000',
+  beyond_dao_3: '41943040000000000000',
+  beyond_dao_4: '83886080000000000000',
+  beyond_dao_5: '83886080000000000000',
+  beyond_dao_6: '83886080000000000000',
+  beyond_dao_7: '83886080000000000000',
+  beyond_dao_8: '83886080000000000000',
+  beyond_dao_9: '83886080000000000000',
+  beyond_dao_10: '83886080000000000000',
+  special_boss_copper_coffin_lord: '125000000000000000000',
+};
+
 function buildSequentialTierBosses(params: {
   category: BossCategory;
   prefix: string;
@@ -587,6 +601,7 @@ function buildSequentialTierBosses(params: {
     const prevId = i > 0 ? `${params.prefix}_${i}` : undefined;
     ids.push(id);
     const stepFrac = i / Math.max(1, params.entries.length - 1);
+    const specialPetXp = SPECIAL_PET_XP_REWARDS[id];
     monsters[id] = {
       id,
       name: `${params.titlePrefix}·${entry.name}`,
@@ -608,6 +623,7 @@ function buildSequentialTierBosses(params: {
       bossCategory: params.category,
       bossRealmLabel: params.realmLabel,
       xpReward: Math.round(1e9 * Math.pow(8, params.baseLevel / 40) * Math.min(entry.mult, 1e6)),
+      ...(specialPetXp ? { petXpReward: specialPetXp } : {}),
       cultivationReward: Math.round(5e11 * Math.pow(12, (params.baseLevel - 180) / 25) * Math.min(entry.mult, 1e6)),
       copperReward: [500000 * (i + 1), 1000000 * (i + 1)],
       spiritStoneChance: 1.0,
@@ -1175,6 +1191,7 @@ const MOD_SPECIAL_BOSSES: Record<string, MonsterDefinition> = {
     bossRealmLabel: '祭道之上 · 万古终极',
     isSpecialBoss: true,
     xpReward: 1e20,
+    petXpReward: SPECIAL_PET_XP_REWARDS.special_boss_copper_coffin_lord,
     cultivationReward: 1e24,
     copperReward: [500000000, 999999999],
     spiritStoneChance: 1.0,

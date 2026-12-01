@@ -1,0 +1,11 @@
+bossId,stage,onlineWon,offlineWon,outcomeMatch,onlineDied,offlineRetreated,onlineKilledBoss,offlineKilledBoss,verdict
+end_quasidi_1,Q1,true,true,true,false,false,true,true,MATCH
+end_quasidi_2,Q2,true,true,true,false,false,true,true,MATCH
+end_quasidi_3,Q3,true,true,true,false,false,true,true,MATCH
+end_quasidi_4,Q4,true,true,true,false,false,true,true,MATCH
+end_quasidi_5,Q5,true,true,true,false,false,true,true,MATCH
+end_quasidi_6,Q6,true,true,true,false,false,true,true,MATCH
+end_quasidi_7,Q7,true,true,true,false,false,true,true,MATCH
+end_quasidi_8,Q8,true,true,true,false,false,true,true,MATCH
+end_quasidi_9,Q9,true,true,true,false,false,true,true,MATCH
+end_quasidi_10,Q10,true,true,true,false,false,true,true,MATCH

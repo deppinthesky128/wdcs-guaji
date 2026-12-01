@@ -4,6 +4,7 @@ import { GameState } from '../types';
 import { addItemToInventory } from './inventorySystem';
 import { isModEnabled, MOD_PACKS } from './modSystem';
 import { appendLog } from './questSystem';
+import { parseSaveJson, serializeGameStateToJson } from './saveSystem';
 
 export interface CdkDefinition {
   code: string;
@@ -195,13 +196,13 @@ export function runSaveIntegrityAudit(state: GameState): SaveIntegrityCheckItem[
 }
 
 export function cloneStateForSandbox(state: GameState): GameState {
-  return JSON.parse(JSON.stringify(state)) as GameState;
+  return structuredClone(state);
 }
 
 export function saveSandboxBackup(state: GameState): void {
   try {
     if (!localStorage.getItem(DEV_BACKUP_STORAGE_KEY)) {
-      localStorage.setItem(DEV_BACKUP_STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(DEV_BACKUP_STORAGE_KEY, serializeGameStateToJson(state));
     }
   } catch {
     // ignore storage errors in non-browser tests
@@ -213,7 +214,7 @@ export function restoreSandboxBackup(): GameState | null {
     const raw = localStorage.getItem(DEV_BACKUP_STORAGE_KEY);
     if (!raw) return null;
     localStorage.removeItem(DEV_BACKUP_STORAGE_KEY);
-    return JSON.parse(raw) as GameState;
+    return parseSaveJson(raw) ?? (JSON.parse(raw) as GameState);
   } catch {
     return null;
   }

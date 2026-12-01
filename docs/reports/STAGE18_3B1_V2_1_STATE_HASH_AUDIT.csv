@@ -1,0 +1,18 @@
+checkId,checkType,fieldPath,hashBefore,hashAfter,hashChanged,expectedChanged,passed
+HASH_MUT_01,MUTATION_SENSITIVITY,inventory.quantity,9ba26bc6bf13,94f7d47a2562,true,true,true
+HASH_MUT_02,MUTATION_SENSITIVITY,quests.status,9ba26bc6bf13,04d66f298c7f,true,true,true
+HASH_MUT_03,MUTATION_SENSITIVITY,exploration.completedNodes,9ba26bc6bf13,c017b6f5e993,true,true,true
+HASH_MUT_04,MUTATION_SENSITIVITY,unlockedMaps,9ba26bc6bf13,e39fd933583c,true,true,true
+HASH_MUT_05,MUTATION_SENSITIVITY,currentMapId,9ba26bc6bf13,d0ef9187d142,true,true,true
+HASH_MUT_06,MUTATION_SENSITIVITY,pets.activePetId,9ba26bc6bf13,3d6645c3af29,true,true,true
+HASH_MUT_07,MUTATION_SENSITIVITY,pets.owned.level,9ba26bc6bf13,bcd584a1b9b2,true,true,true
+HASH_MUT_08,MUTATION_SENSITIVITY,pets.owned.xp,9ba26bc6bf13,535ea2765331,true,true,true
+HASH_MUT_09,MUTATION_SENSITIVITY,skills.mining.level,9ba26bc6bf13,0b84ad0f03e7,true,true,true
+HASH_MUT_10,MUTATION_SENSITIVITY,techniques.level,9ba26bc6bf13,c4ead174dfc9,true,true,true
+HASH_MUT_11,MUTATION_SENSITIVITY,combatBuild.activeTitle,9ba26bc6bf13,7801591a9cd9,true,true,true
+HASH_MUT_12,MUTATION_SENSITIVITY,talents.comprehension,9ba26bc6bf13,1431248527cc,true,true,true
+HASH_MUT_13,MUTATION_SENSITIVITY,settings.enabledMods,9ba26bc6bf13,bdc0f494ec46,true,true,true
+HASH_MUT_14,MUTATION_SENSITIVITY,lore.plotFlags,9ba26bc6bf13,b9fc20484dd3,true,true,true
+HASH_MUT_15,MUTATION_SENSITIVITY,currentHp,9ba26bc6bf13,e030a3c7c320,true,true,true
+HASH_MUT_16,MUTATION_SENSITIVITY,sect.contribution,9ba26bc6bf13,e040b2efed9a,true,true,true
+HASH_ORD_01,ORDER_INVARIANCE,unlockedMaps/defeatedBosses/titles/nodes/flags/inventory reversed,9ba26bc6bf13,9ba26bc6bf13,false,false,true

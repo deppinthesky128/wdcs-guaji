@@ -170,7 +170,7 @@ export function runLongTermIdleSimulation(
   const preset =
     IDLE_DURATION_PRESETS.find((p) => p.id === durationPreset) ?? IDLE_DURATION_PRESETS[2];
   const archSpec = PLAYER_ARCHETYPES[archetype];
-  const sim: GameState = JSON.parse(JSON.stringify(baseState));
+  const sim: GameState = structuredClone(baseState);
   const rng = createSeededRng(10007 + archetype.charCodeAt(0) * 97 + preset.totalSec);
 
   const startStats = computeDerivedStats(sim);

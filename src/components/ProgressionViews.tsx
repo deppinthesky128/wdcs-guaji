@@ -5,6 +5,7 @@ import { ACHIEVEMENTS, PETS, SECTS } from '../game/data/techniques';
 import {
   getDisplayItem,
   getDisplayMonster,
+  getModToggleLockStatus,
   getVisibleItems,
   getVisibleMonsters,
   getVisibleQuests,
@@ -14,10 +15,11 @@ import {
   MOD_PACK_LIST,
 } from '../game/systems/modSystem';
 import { formatCompactCn } from '../game/format';
-import { canAcceptQuest } from '../game/systems/questSystem';
+import { formatPetXpCompact, getPetXpBigInt, getPetXpProgressBigInt } from '../game/systems/petXpSystem';
+import { canAcceptQuest, getPlayerPetMaxLevel } from '../game/systems/questSystem';
 import { getTechniqueUpgradeCost } from '../game/systems/realmSystem';
 import { exportEncryptedSave } from '../game/systems/saveSystem';
-import { getUnlockedTechniqueSlots } from '../game/systems/statsSystem';
+import { computePetBonuses, getUnlockedTechniqueSlots } from '../game/systems/statsSystem';
 import { AutoSettings, GameState, ModPackId } from '../game/types';
 
 interface ProgressionViewsProps {
@@ -444,11 +446,27 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
 
         {/* Pets & Spirit Beasts */}
         <section className="p-5 bg-[#151921] border border-[#C9A96E]/20 rounded-xs space-y-3">
-          <h2 className="font-serif-title text-base font-bold text-[#E2C896]">伙伴与灵兽</h2>
+          <div className="flex items-baseline justify-between gap-2 flex-wrap">
+            <h2 className="font-serif-title text-base font-bold text-[#E2C896]">伙伴与灵兽</h2>
+            <span className="text-xs text-[#A8A090] font-num">
+              当前宠物等级上限：Lv.{getPlayerPetMaxLevel(state).toLocaleString()}（跟随人物等级）
+            </span>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {Object.values(PETS).map((pet) => {
               const owned = state.pets.owned[pet.id];
               const isActive = state.pets.activePetId === pet.id;
+              const playerCap = getPlayerPetMaxLevel(state);
+              const ownedXp = owned ? getPetXpBigInt(owned) : 0n;
+              const prog = owned
+                ? getPetXpProgressBigInt(owned.level, ownedXp, playerCap)
+                : null;
+              const scaledBonuses = computePetBonuses(
+                pet,
+                owned?.level ?? 1,
+                owned?.stageTier ?? 1,
+                `ProgressionViews:${pet.id}`
+              );
               return (
                 <div
                   key={pet.id}
@@ -458,17 +476,43 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
                       : 'bg-[#191E28] border-[#E8E2D5]/8'
                   }`}
                 >
-                  <div className="flex items-baseline justify-between">
+                  <div className="flex items-baseline justify-between gap-2">
                     <span className="font-semibold text-sm text-[#F5EFE3]">{pet.name}</span>
-                    <span className="text-xs text-[#67B996]">
-                      {owned ? `Lv.${owned.level}` : '未结缘'}
+                    <span className="text-xs text-[#67B996] font-num">
+                      {owned && prog ? `Lv.${owned.level} / ${prog.playerLevelCap}` : '未结缘'}
                     </span>
                   </div>
                   <p className="text-xs text-[#A8A090]">{pet.description}</p>
                   <div className="text-[11px] text-[#8E8677] font-num">
-                    攻 +{pet.baseBonuses.atk} · 血 +{pet.baseBonuses.maxHp} · 掉率 +
-                    {Math.round(pet.baseBonuses.dropRatePct * 100)}%
+                    {owned ? `T${scaledBonuses.scales.stageTier} · ` : ''}攻 +{scaledBonuses.atk.toLocaleString()} · 防 +
+                    {scaledBonuses.def.toLocaleString()} · 血 +{scaledBonuses.maxHp.toLocaleString()} · 修炼 +
+                    {(scaledBonuses.cultivationPct * 100).toFixed(1)}% · 掉率 +
+                    {Math.round(scaledBonuses.dropRatePct * 100)}%
                   </div>
+                  {owned && prog && (
+                    <div className="space-y-1.5 text-[11px] font-num">
+                      <div className="text-[#7D91A8]">
+                        经验 {formatPetXpCompact(prog.currentXp)} /{' '}
+                        {formatPetXpCompact(prog.nextLevelRequiredXp)}
+                      </div>
+                      <div className="w-full h-1.5 bg-[#11151C] rounded-xs overflow-hidden">
+                        <div
+                          className="h-full bg-[#C9A96E]"
+                          style={{ width: `${prog.progressPercent}%` }}
+                        />
+                      </div>
+                      <div className="text-[#8E9AA8] flex flex-wrap justify-between gap-1">
+                        <span>总累计 {formatPetXpCompact(prog.cumulativeTotalXp)}</span>
+                        {prog.atPlayerCap ? (
+                          <span className="text-[#E2C896]">
+                            已达上限 · 溢出保留 {formatPetXpCompact(prog.overflowXp)}
+                          </span>
+                        ) : (
+                          <span>还差 {formatPetXpCompact(prog.remainingToNextLevelXp)}</span>
+                        )}
+                      </div>
+                    </div>
+                  )}
                   {owned ? (
                     <button
                       type="button"
@@ -558,15 +602,22 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
 
   // SETTINGS & SAVE MANAGEMENT
   const handleCopyExport = () => {
-    const token = exportEncryptedSave(state);
-    setImportText(token);
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(token).catch(() => {});
+    try {
+      const token = exportEncryptedSave(state);
+      setImportText(token);
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(token).catch(() => {});
+      }
+      setStatusMsg({
+        ok: true,
+        text: '加密存档码（WDCS1 防篡改格式）已导出至下方文本框并尝试复制到剪贴板。',
+      });
+    } catch (err) {
+      setStatusMsg({
+        ok: false,
+        text: err instanceof Error ? err.message : '导出存档失败：宠物经验数据超过合法上限。',
+      });
     }
-    setStatusMsg({
-      ok: true,
-      text: '加密存档码（WDCS1 防篡改格式）已导出至下方文本框并尝试复制到剪贴板。',
-    });
   };
 
   const handleImportSubmit = () => {
@@ -602,6 +653,10 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
         <div className="space-y-3">
           {MOD_PACK_LIST.map((mod) => {
             const enabled = isModEnabled(state, mod.id);
+            const oppositeLock = getModToggleLockStatus(state, mod.id, !enabled);
+            const isFrozenEnabled = oppositeLock.freezeStatus === 'frozen_enabled';
+            const isFrozenDisabled = oppositeLock.freezeStatus === 'frozen_disabled';
+            const isFrozenLocked = oppositeLock.locked && (isFrozenEnabled || isFrozenDisabled);
             return (
               <div
                 key={mod.id}
@@ -623,23 +678,44 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
                           enabled ? 'text-[#67B996]' : 'text-[#8E8677]'
                         }`}
                       >
-                        {enabled ? '· 已启用' : '· 未启用'}
+                        {isFrozenEnabled
+                          ? '· 已锁定（Mod永久启用）'
+                          : isFrozenDisabled
+                            ? '· 已锁定（Mod永久关闭）'
+                            : enabled
+                              ? '· 已启用'
+                              : '· 未启用'}
                       </span>
                     </div>
                     <p className="text-xs text-[#BDB5A5] leading-relaxed">{mod.summary}</p>
+                    {isFrozenLocked && oppositeLock.reason && (
+                      <p className="text-[11px] text-[#E0B976] leading-relaxed">
+                        {oppositeLock.reason}
+                      </p>
+                    )}
                   </div>
 
                   <button
                     type="button"
                     aria-pressed={enabled}
+                    disabled={isFrozenLocked}
+                    title={isFrozenLocked ? oppositeLock.reason : undefined}
                     onClick={() => onToggleModPack(mod.id, !enabled)}
-                    className={`px-4 py-2 text-xs font-semibold rounded-xs border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                      enabled
-                        ? 'bg-[#22191B] border-[#B84A39]/55 text-[#E08A7C] hover:bg-[#B84A39] hover:text-[#F5EFE3]'
-                        : 'bg-[#C9A96E] border-[#C9A96E] text-[#111317] hover:bg-[#D8BC87]'
+                    className={`px-4 py-2 text-xs font-semibold rounded-xs border transition-colors whitespace-nowrap shrink-0 ${
+                      isFrozenLocked
+                        ? 'bg-[#1B1D23] border-[#E8E2D5]/15 text-[#787266] cursor-not-allowed opacity-75'
+                        : enabled
+                          ? 'bg-[#22191B] border-[#B84A39]/55 text-[#E08A7C] hover:bg-[#B84A39] hover:text-[#F5EFE3] cursor-pointer'
+                          : 'bg-[#C9A96E] border-[#C9A96E] text-[#111317] hover:bg-[#D8BC87] cursor-pointer'
                     }`}
                   >
-                    {enabled ? '停用 Mod 包' : '启用 Mod 包'}
+                    {isFrozenEnabled
+                      ? '已锁定 · Mod永久启用'
+                      : isFrozenDisabled
+                        ? '已锁定 · Mod永久关闭'
+                        : enabled
+                          ? '停用 Mod 包'
+                          : '启用 Mod 包'}
                   </button>
                 </div>
 

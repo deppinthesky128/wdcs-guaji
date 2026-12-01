@@ -10,7 +10,10 @@ import {
   GatheringAction,
   ItemDefinition,
   MapDefinition,
+  ModInstallRecord,
   ModPackId,
+  ModRealmFreezeRecord,
+  ModRealmFreezeStatus,
   MonsterDefinition,
   NpcDefinition,
   QuestDefinition,
@@ -59,7 +62,7 @@ export const MOD_PACKS: Record<ModPackId, ModPackDefinition> = {
     changelog:
       'v11.0.0：新增第十一卷《上苍之上·诡异源头》（10+1 地图、独立上苍侵蚀 0–100 引擎与 80 临界安全撤离、在线/离线统一多阶段 Boss 模拟引擎、五条源质淬炼、九域区域净化、九大源质节点、五重局部封源与原创终局首领「源头映照之灵」/隐藏挑战「无始无终·源隙古影」），存档分桶显式无损升级至 Schema v9。',
     compatibilityNote:
-      '支持随时热切换，基础存档与 Mod 存档完全分离存储；关闭后自动回退纯净原版并排除全部上苍之上与 V1–V10 模块加成，再次启用即可 100% 恢复十一卷全部进度。',
+      '真仙及以下（realmIndex <= 22）支持自由启停且基础存档与 Mod 存档完全分离存储；突破至金仙（realmIndex > 22）时将永久冻结当时的 Mod 启停状态（不可再开启或关闭）。',
   },
 };
 
@@ -73,6 +76,256 @@ export function createDefaultEnabledMods(): Record<ModPackId, boolean> {
 
 export function isModEnabled(state: GameState, modId: ModPackId): boolean {
   return Boolean(state.settings?.enabledMods?.[modId]);
+}
+
+export interface ModToggleRealmLockConfig {
+  /** 是否启用高境界 Mod 永久冻结限制（方案 B） */
+  enabled: boolean;
+  /** 第 23 个境界「真仙」索引（0-based = 22）；突破至 realmIndex > lockAfterRealmIndex（金仙 index: 23 及以上）时永久冻结 */
+  lockAfterRealmIndex: number;
+  /** 当 Mod 冻结为开启时，禁止关闭 */
+  lockDisableWhenEnabled: boolean;
+  /** 当 Mod 冻结为关闭时，禁止开启（方案 B：严格为 false） */
+  allowEnableWhenDisabled: boolean;
+}
+
+export const MOD_TOGGLE_REALM_LOCK_CONFIG: ModToggleRealmLockConfig = {
+  enabled: true,
+  lockAfterRealmIndex: 22,
+  lockDisableWhenEnabled: true,
+  allowEnableWhenDisabled: false,
+};
+
+export function ensureModInstallRecord(state: GameState, modId: ModPackId): ModInstallRecord {
+  if (!state.modConfig || typeof state.modConfig !== 'object') {
+    state.modConfig = {
+      installedMods: {} as Record<ModPackId, ModInstallRecord>,
+    };
+  }
+  if (!state.modConfig.installedMods || typeof state.modConfig.installedMods !== 'object') {
+    state.modConfig.installedMods = {} as Record<ModPackId, ModInstallRecord>;
+  }
+  const existing = state.modConfig.installedMods[modId];
+  if (!existing || typeof existing !== 'object') {
+    state.modConfig.installedMods[modId] = {
+      enabled: isModEnabled(state, modId),
+      version: MOD_PACKS[modId].version,
+      lastToggledAt: Date.now(),
+      realmFreeze: { status: 'unfrozen' },
+    };
+  }
+  return state.modConfig.installedMods[modId];
+}
+
+function getEffectiveModFreezeStatus(
+  state: GameState,
+  modId: ModPackId
+): { status: ModRealmFreezeStatus; frozenAtRealmIndex?: number; frozenAtTimestamp?: number } {
+  const lockAfterRealmIndex = MOD_TOGGLE_REALM_LOCK_CONFIG.lockAfterRealmIndex;
+  const currentRealmIndex =
+    typeof state.realmIndex === 'number' && Number.isFinite(state.realmIndex) ? state.realmIndex : 0;
+  const rawFreeze = state.modConfig?.installedMods?.[modId]?.realmFreeze;
+  const rawStatus = rawFreeze && typeof rawFreeze === 'object' ? rawFreeze.status : undefined;
+
+  if (rawStatus === 'frozen_enabled' || rawStatus === 'frozen_disabled') {
+    return {
+      status: rawStatus,
+      frozenAtRealmIndex:
+        typeof rawFreeze?.frozenAtRealmIndex === 'number' &&
+        Number.isFinite(rawFreeze.frozenAtRealmIndex)
+          ? rawFreeze.frozenAtRealmIndex
+          : currentRealmIndex,
+      frozenAtTimestamp:
+        typeof rawFreeze?.frozenAtTimestamp === 'number' &&
+        Number.isFinite(rawFreeze.frozenAtTimestamp)
+          ? rawFreeze.frozenAtTimestamp
+          : undefined,
+    };
+  }
+
+  if (MOD_TOGGLE_REALM_LOCK_CONFIG.enabled && currentRealmIndex > lockAfterRealmIndex) {
+    return {
+      status: isModEnabled(state, modId) ? 'frozen_enabled' : 'frozen_disabled',
+      frozenAtRealmIndex: currentRealmIndex,
+    };
+  }
+
+  return { status: 'unfrozen' };
+}
+
+export function freezeModRealmStatusOnBreakthrough(
+  state: GameState,
+  modId: ModPackId = 'perfect_zhetian',
+  now = Date.now()
+): ModRealmFreezeRecord {
+  const lockAfterRealmIndex = MOD_TOGGLE_REALM_LOCK_CONFIG.lockAfterRealmIndex;
+  const currentRealmIndex =
+    typeof state.realmIndex === 'number' && Number.isFinite(state.realmIndex) ? state.realmIndex : 0;
+  const record = ensureModInstallRecord(state, modId);
+  const existingStatus = record.realmFreeze?.status;
+
+  if (existingStatus === 'frozen_enabled' || existingStatus === 'frozen_disabled') {
+    return record.realmFreeze!;
+  }
+
+  if (MOD_TOGGLE_REALM_LOCK_CONFIG.enabled && currentRealmIndex > lockAfterRealmIndex) {
+    const enabledAtBreakthrough = isModEnabled(state, modId);
+    record.enabled = enabledAtBreakthrough;
+    record.realmFreeze = {
+      status: enabledAtBreakthrough ? 'frozen_enabled' : 'frozen_disabled',
+      frozenAtRealmIndex: currentRealmIndex,
+      frozenAtTimestamp: now,
+    };
+    return record.realmFreeze;
+  }
+
+  record.realmFreeze = { status: 'unfrozen' };
+  return record.realmFreeze;
+}
+
+export function normalizeModRealmFreezeState(
+  state: GameState,
+  options?: { now?: number; syncEnabledState?: boolean }
+): void {
+  const now = options?.now ?? Date.now();
+  const syncEnabledState = options?.syncEnabledState ?? true;
+  const lockAfterRealmIndex = MOD_TOGGLE_REALM_LOCK_CONFIG.lockAfterRealmIndex;
+  const currentRealmIndex =
+    typeof state.realmIndex === 'number' && Number.isFinite(state.realmIndex) ? state.realmIndex : 0;
+
+  if (!state.settings || typeof state.settings !== 'object') {
+    state.settings = {
+      autoEatThreshold: 0.5,
+      autoPotionItemId: 'auto',
+      autoCastSkills: true,
+      autoSellCommon: false,
+      rareDropAlert: true,
+      soundEnabled: true,
+      gameSpeed: 1,
+      enabledMods: createDefaultEnabledMods(),
+    };
+  }
+  if (!state.settings.enabledMods || typeof state.settings.enabledMods !== 'object') {
+    state.settings.enabledMods = createDefaultEnabledMods();
+  }
+
+  for (const modId of Object.keys(MOD_PACKS) as ModPackId[]) {
+    const record = ensureModInstallRecord(state, modId);
+    const rawFreeze = record.realmFreeze;
+    const rawStatus = rawFreeze && typeof rawFreeze === 'object' ? rawFreeze.status : undefined;
+
+    if (rawStatus === 'frozen_enabled' || rawStatus === 'frozen_disabled') {
+      const frozenEnabled = rawStatus === 'frozen_enabled';
+      record.realmFreeze = {
+        status: rawStatus,
+        frozenAtRealmIndex:
+          typeof rawFreeze?.frozenAtRealmIndex === 'number' &&
+          Number.isFinite(rawFreeze.frozenAtRealmIndex)
+            ? rawFreeze.frozenAtRealmIndex
+            : currentRealmIndex,
+        frozenAtTimestamp:
+          typeof rawFreeze?.frozenAtTimestamp === 'number' &&
+          Number.isFinite(rawFreeze.frozenAtTimestamp)
+            ? rawFreeze.frozenAtTimestamp
+            : now,
+      };
+      if (syncEnabledState) {
+        state.settings.enabledMods[modId] = frozenEnabled;
+        record.enabled = frozenEnabled;
+        if (!frozenEnabled && modId === 'perfect_zhetian') {
+          delete state.aboveHeavens;
+        }
+      }
+      continue;
+    }
+
+    if (MOD_TOGGLE_REALM_LOCK_CONFIG.enabled && currentRealmIndex > lockAfterRealmIndex) {
+      const enabledNow = Boolean(state.settings.enabledMods[modId]);
+      record.enabled = enabledNow;
+      record.realmFreeze = {
+        status: enabledNow ? 'frozen_enabled' : 'frozen_disabled',
+        frozenAtRealmIndex: currentRealmIndex,
+        frozenAtTimestamp: now,
+      };
+    } else {
+      record.realmFreeze = { status: 'unfrozen' };
+    }
+  }
+}
+
+export function getModToggleLockStatus(
+  state: GameState,
+  modId: ModPackId,
+  targetEnabled: boolean
+): {
+  locked: boolean;
+  freezeStatus: ModRealmFreezeStatus;
+  frozenAtRealmIndex?: number;
+  reason?: string;
+  lockAfterRealmIndex: number;
+  currentRealmIndex: number;
+} {
+  const lockAfterRealmIndex = MOD_TOGGLE_REALM_LOCK_CONFIG.lockAfterRealmIndex;
+  const currentRealmIndex =
+    typeof state.realmIndex === 'number' && Number.isFinite(state.realmIndex) ? state.realmIndex : 0;
+  const effective = getEffectiveModFreezeStatus(state, modId);
+  const lockRealm = getRealmByIndex(lockAfterRealmIndex);
+
+  if (!MOD_TOGGLE_REALM_LOCK_CONFIG.enabled) {
+    return {
+      locked: false,
+      freezeStatus: 'unfrozen',
+      lockAfterRealmIndex,
+      currentRealmIndex,
+    };
+  }
+
+  if (effective.status === 'frozen_enabled') {
+    if (MOD_TOGGLE_REALM_LOCK_CONFIG.lockDisableWhenEnabled && !targetEnabled) {
+      return {
+        locked: true,
+        freezeStatus: 'frozen_enabled',
+        frozenAtRealmIndex: effective.frozenAtRealmIndex,
+        lockAfterRealmIndex,
+        currentRealmIndex,
+        reason: `已超越【${lockRealm.majorName}】（第 ${lockAfterRealmIndex + 1} 境），突破金仙时 Mod 处于开启状态并已永久锁定开启，不可关闭。`,
+      };
+    }
+    return {
+      locked: false,
+      freezeStatus: 'frozen_enabled',
+      frozenAtRealmIndex: effective.frozenAtRealmIndex,
+      lockAfterRealmIndex,
+      currentRealmIndex,
+    };
+  }
+
+  if (effective.status === 'frozen_disabled') {
+    if (!MOD_TOGGLE_REALM_LOCK_CONFIG.allowEnableWhenDisabled && targetEnabled) {
+      return {
+        locked: true,
+        freezeStatus: 'frozen_disabled',
+        frozenAtRealmIndex: effective.frozenAtRealmIndex,
+        lockAfterRealmIndex,
+        currentRealmIndex,
+        reason: `已超越【${lockRealm.majorName}】（第 ${lockAfterRealmIndex + 1} 境），突破金仙时 Mod 处于关闭状态并已永久锁定关闭，不可再开启。`,
+      };
+    }
+    return {
+      locked: false,
+      freezeStatus: 'frozen_disabled',
+      frozenAtRealmIndex: effective.frozenAtRealmIndex,
+      lockAfterRealmIndex,
+      currentRealmIndex,
+    };
+  }
+
+  return {
+    locked: false,
+    freezeStatus: 'unfrozen',
+    lockAfterRealmIndex,
+    currentRealmIndex,
+  };
 }
 
 // ===== Perfect World × Shrouding the Heavens Overlay Maps =====

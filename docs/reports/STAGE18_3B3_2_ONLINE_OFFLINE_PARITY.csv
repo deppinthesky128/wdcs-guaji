@@ -1,0 +1,4 @@
+scenario_id,map_id,monster_id,kills,player_level_before,player_level_after_online,player_level_after_offline,active_pet_id,active_pet_level_online,active_pet_level_offline,active_pet_xp_online,active_pet_xp_offline,bench_pet_level_online,bench_pet_level_offline,bench_pet_xp_online,bench_pet_xp_offline,exact_parity
+PARITY-EARLY-BAMBOO,bamboo_forest,bamboo_wolf,1,10,10,10,pet_flame_qilin,1,1,16,16,10,10,0,0,true
+PARITY-LV99-TO-100-CATCHUP,crimson_mountain,crimson_beast,1,99,13139,13139,pet_flame_qilin,3,3,167,167,101,101,113352,113352,true
+PARITY-R28-QUASIDI-BOSS,endgame_quasidi_domain,end_quasidi_1,1,3349515,3351458,3351458,pet_flame_qilin,167203,167203,7924566464,7924566464,834,834,1429512,1429512,true

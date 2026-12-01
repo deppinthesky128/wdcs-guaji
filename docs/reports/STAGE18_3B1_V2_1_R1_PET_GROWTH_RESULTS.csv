@@ -1,0 +1,3 @@
+case_id,pet_id,mode,actual_combat_kills,synthetic_xp_injections,actual_pet_xp_gained,synthetic_pet_xp_gained,pet_level_before,pet_level_after,pet_xp_after,passed
+PET-03_REAL_COMBAT,pet_flame_qilin,online_combat,12,0,7500,0,1,7,234,true
+PET-03_SYNTHETIC_STRESS,pet_flame_qilin,synthetic_xp_injection,0,1,0,5e+21,7,99,0,true

@@ -1,0 +1,11 @@
+test_id,scenario,start_level,cap_level,avail_xp,em_repair_mode,next_level,next_xp_conserved,repair_steps_used,max_repair_steps,repair_bound_exceeded,verified,anomaly_recorded,elapsed_ms,verdict
+B01_SPAN_1_TO_10K,"1 -> 10,000 (+123 XP)",1,20000,561052569713,normal_production,10000,123,0,16,false,true,none,0.3273,PASS
+B02_SPAN_1_TO_41_7M,"1 -> 41,700,000 (+555 overflow XP)",1,41700000,1998428261105304065814,normal_production,41700000,555,0,16,false,true,none,0.0285,PASS
+B03_SPAN_1_5E9_TO_1_6E9,"1,500,000,000 -> ~1,600,000,000",1500000000,2000000000,3188498545630510102575684,normal_production,1600000000,777,0,16,false,true,none,1.7622,PASS
+B04_NEAR_MAX_SAFE_INTEGER,"Near Number.MAX_SAFE_INTEGER (9,007,199,254,740,986 -> 9,007,199,254,740,991 + 1->cap-10k)",9007199254740986,9007199254740991,4163420595568426939154766733,exact_small_and_max_safe_binsearch,9007199254740991,999,0,16,false,true,level_domain_overflow_on_2x_probe,0.2783,PASS
+B05_EXACT_HIT,Exact EM boundary hit (0 repair steps),1,500000,448374002563063,exact_hit,123456,0,0,16,false,true,none,0.0100,PASS
+B06_BACKWARD_REPAIR_1_TO_3,Simulated overestimate binary-search overshoot triggering 1..3 backward repair steps,1,500000,254944918997059,backward_repair,100000,500,2,16,false,true,none,0.0200,PASS
+B07_FORWARD_REPAIR_1_TO_3,Simulated underestimate binary-search undershoot triggering 1..3 forward repair steps,1,500000,254944918997059,forward_repair,100000,501,2,16,false,true,none,0.0200,PASS
+B08_BREAKPOINT_CROSS_3_5M,"L=3,500,000 (-1 / 0 / +1 XP) exact segment-3 breakpoint crossing",1,10000000,3501357874729816668,normal_production,3500000,0,0,16,false,true,none,0.0200,PASS
+B09_HIT_EXACT_16_REPAIR_STEPS,Hit exact MAX_SOLVER_LOCAL_REPAIR_STEPS=16 forward repair boundary,1,500000,254944918997059,hit_exact_limit_16,100000,501,16,16,false,true,none,0.0250,PASS
+B10_EXCEED_16_STEPS_FAIL_CLOSED,"Exceed MAX_SOLVER_LOCAL_REPAIR_STEPS=16 (fwd 17 & bwd 18) -> safe fail-closed, 0 XP loss",500,500000,254944918997182,exceed_limit_fail_closed,500,254944918997182,16,16,true,false,solver_repair_bound_exceeded (5 entries),2.8881,PASS_SAFE_FAIL_CLOSED

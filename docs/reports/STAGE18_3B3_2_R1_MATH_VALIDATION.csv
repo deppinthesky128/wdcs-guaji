@@ -1,0 +1,16 @@
+level,segment,original_floor_single_xp,current_impl_single_xp,single_diff_impl_minus_orig,exact_floor_sum_cum_xp,current_em_cum_xp,cum_diff_em_minus_exact,relative_cum_error,em_internal_inverse_m1,em_internal_inverse_exact,em_internal_inverse_p1,plus_one_bigint_conserved,classification
+1,seg1_prefix_exact,125,125,0,0,0,0,0,1,1,1,true,Exact Prefix & Exact Single Match
+2,seg1_prefix_exact,333,333,0,125,125,0,0.000e+0,1,2,2,true,Exact Prefix & Exact Single Match
+99,seg1_prefix_exact,115016,115016,0,4444942,4444942,0,0.000e+0,98,99,99,true,Exact Prefix & Exact Single Match
+100,seg1_prefix_exact,116803,116803,0,4559958,4559958,0,0.000e+0,99,100,100,true,Exact Prefix & Exact Single Match
+1000,seg1_prefix_exact,4055152,4055152,0,1592002761,1592002761,0,0.000e+0,999,1000,1000,true,Exact Prefix & Exact Single Match
+9999,seg1_prefix_exact,142968243,142968243,0,560909601347,560909601347,0,0.000e+0,9998,9999,9999,true,Exact Prefix & Exact Single Match
+10000,seg2_orig_single_em_approx_cum,142990387,142990387,0,561052569590,561052569590,0,0.000e+0,9999,10000,10000,true,Option A: Exact Single Floor (0 diff) + Transparent EM Large-Span Approx
+10001,seg2_orig_single_em_approx_cum,143014386,143014386,0,561195559977,561195559976,-1,-1.782e-12,10000,10001,10001,true,Option A: Exact Single Floor (0 diff) + Transparent EM Large-Span Approx
+100000,seg2_orig_single_em_approx_cum,6830698175,6830698175,0,254944918996527,254944918996559,32,1.255e-13,99999,100000,100000,true,Option A: Exact Single Floor (0 diff) + Transparent EM Large-Span Approx
+1000000,seg2_orig_single_em_approx_cum,326805249293,326805249293,0,121946561228159601,121946561228159780,179,1.468e-15,999999,1000000,1000000,true,Option A: Exact Single Floor (0 diff) + Transparent EM Large-Span Approx
+3499999,seg2_orig_single_em_approx_cum,2680997812887,2680997812887,0,3501355193732004043,3501355193732003781,-262,-7.483e-17,3499998,3499999,3499999,true,Option A: Exact Single Floor (0 diff) + Transparent EM Large-Span Approx
+3500000,seg3_orig_single_em_approx_cum,2680999099742,2680999099742,0,3501357874729816930,3501357874729816668,-262,-7.483e-17,3499999,3500000,3500000,true,Option A: Exact Single Floor (0 diff) + Transparent EM Large-Span Approx
+3500001,seg3_orig_single_em_approx_cum,2681000279363,2681000279363,0,3501360555728916672,3501360555728916410,-262,-7.483e-17,3500000,3500001,3500001,true,Option A: Exact Single Floor (0 diff) + Transparent EM Large-Span Approx
+10000000,seg3_orig_single_em_approx_cum,13502783145778,13502783145778,0,52967952403276367614,52967952403276368580,966,1.824e-17,9999999,10000000,10000000,true,Option A: Exact Single Floor (0 diff) + Transparent EM Large-Span Approx
+41700000,seg3_orig_single_em_approx_cum,121738169436676,121738169436676,0,1998428261105304064236,1998428261105304065259,1023,5.119e-19,41699999,41700000,41700000,true,Option A: Exact Single Floor (0 diff) + Transparent EM Large-Span Approx

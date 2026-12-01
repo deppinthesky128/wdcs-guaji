@@ -8,8 +8,20 @@ import {
 import { createInitialCombatBuildState, ensureCombatBuildState } from './combatBuildSystem';
 import { createInitialExplorationState } from './explorationSystem';
 import { addItemToInventory, createUid } from './inventorySystem';
-import { createDefaultEnabledMods, isModEnabled, MOD_PACKS } from './modSystem';
-import { acceptQuest, appendLog, syncUnlockedMaps } from './questSystem';
+import {
+  createDefaultEnabledMods,
+  isModEnabled,
+  MOD_PACKS,
+  normalizeModRealmFreezeState,
+} from './modSystem';
+import {
+  CURRENT_PET_XP_FORMAT_VERSION,
+  PetXpPersistenceOverflowError,
+  serializePetXp,
+  validatePetOwnedLevelsPersistence,
+  validatePetXpPersistence,
+} from './petXpSystem';
+import { acceptQuest, appendLog, normalizePetsState, syncUnlockedMaps } from './questSystem';
 import { computeDerivedStats, sanitizePlayerAttributes } from './statsSystem';
 import { cloneTalentsState, createInitialTalentsState } from './talentsSystem';
 import { syncUnlockedTitles } from './titlesSystem';
@@ -129,6 +141,7 @@ export function createInitialGameState(playerName = '无名少侠', now = Date.n
       owned: {},
       activePetId: null,
     },
+    petXpFormatVersion: CURRENT_PET_XP_FORMAT_VERSION,
     codex: {
       monsters: {},
       items: [],
@@ -182,6 +195,7 @@ export function createInitialGameState(playerName = '无名少侠', now = Date.n
           version: MOD_PACKS.perfect_zhetian.version,
           schemaVersion: CURRENT_MOD_SCHEMA_VERSION,
           lastToggledAt: now,
+          realmFreeze: { status: 'unfrozen' },
         },
       },
     },
@@ -251,7 +265,45 @@ export function createInitialGameState(playerName = '无名少侠', now = Date.n
   return state;
 }
 
-export function saveGameToStorage(state: GameState): boolean {
+let lastSaveFailureReason: string | null = null;
+
+export function getLastSaveFailureReason(): string | null {
+  return lastSaveFailureReason;
+}
+
+export function serializeGameStateToJson(state: GameState): string {
+  const serializedOwned: Record<string, unknown> = {};
+  for (const [key, pet] of Object.entries(state.pets?.owned ?? {})) {
+    if (!pet || typeof pet !== 'object') continue;
+    serializedOwned[key] = {
+      ...pet,
+      xp: serializePetXp((pet as { xp?: unknown }).xp),
+    };
+  }
+  const payload = {
+    ...state,
+    petXpFormatVersion: CURRENT_PET_XP_FORMAT_VERSION,
+    pets: {
+      ...(state.pets ?? { activePetId: null, owned: {} }),
+      owned: serializedOwned,
+    },
+  };
+  return JSON.stringify(payload, (_k, v) => (typeof v === 'bigint' ? v.toString(10) : v));
+}
+
+export function trySaveGameToStorage(
+  state: GameState
+): { ok: true } | { ok: false; reason: string } {
+  const check = validatePetXpPersistence(state.pets?.owned, 'saveGameToStorage');
+  if (!check.ok) {
+    lastSaveFailureReason = check.overflowPets[0]?.reason ?? 'pet_xp_exceeds_max_persistence_rejected';
+    return { ok: false, reason: lastSaveFailureReason };
+  }
+  const levelCheck = validatePetOwnedLevelsPersistence(state.pets?.owned, 'saveGameToStorage');
+  if (!levelCheck.ok) {
+    lastSaveFailureReason = levelCheck.invalidPets[0]?.reason ?? 'pet_level_exceeds_max_safe_domain';
+    return { ok: false, reason: lastSaveFailureReason };
+  }
   try {
     const now = Date.now();
     const nextSaveCount = (state.autoSaveMeta?.saveCount ?? 0) + 1;
@@ -266,11 +318,22 @@ export function saveGameToStorage(state: GameState): boolean {
       saveCount: nextSaveCount,
       lastResult: 'ok',
     };
-    localStorage.setItem(SAVE_STORAGE_KEY, encryptSavePayload(JSON.stringify(toSave)));
-    return true;
-  } catch {
-    return false;
+    localStorage.setItem(SAVE_STORAGE_KEY, encryptSavePayload(serializeGameStateToJson(toSave)));
+    lastSaveFailureReason = null;
+    return { ok: true };
+  } catch (err) {
+    lastSaveFailureReason =
+      err instanceof PetXpPersistenceOverflowError
+        ? err.message
+        : err instanceof Error
+          ? err.message
+          : 'storage_write_failed';
+    return { ok: false, reason: lastSaveFailureReason };
   }
+}
+
+export function saveGameToStorage(state: GameState): boolean {
+  return trySaveGameToStorage(state).ok;
 }
 
 export function hasSavedGame(): boolean {
@@ -292,7 +355,7 @@ export function loadGameFromStorage(): { state: GameState; elapsedSec: number } 
     // Persist updated lastSavedAt immediately (in encrypted WDCS1 format) so offline rewards cannot be settled twice on rapid reload
     parsed.lastSavedAt = now;
     try {
-      localStorage.setItem(SAVE_STORAGE_KEY, encryptSavePayload(JSON.stringify(parsed)));
+      localStorage.setItem(SAVE_STORAGE_KEY, encryptSavePayload(serializeGameStateToJson(parsed)));
     } catch {
       // ignore write error
     }
@@ -313,17 +376,39 @@ export function clearSavedGame(): void {
 /**
  * Exports the game state as a tamper-evident encrypted WDCS1 save token.
  * Any modification to the token breaks HMAC-SHA256 verification on import.
+ * Refuses to silently truncate pet XP exceeding MAX_PET_XP_BIGINT (throws PetXpPersistenceOverflowError).
  */
 export function exportEncryptedSave(state: GameState): string {
+  const check = validatePetXpPersistence(state.pets?.owned, 'exportEncryptedSave');
+  if (!check.ok) {
+    throw new PetXpPersistenceOverflowError(
+      check.overflowPets[0]?.rawRepresentation ?? 'unknown',
+      undefined,
+      'exportEncryptedSave'
+    );
+  }
   if (isModEnabled(state, 'perfect_zhetian')) {
     snapshotModSaveBucket(state, 'perfect_zhetian');
   }
-  const plainJson = JSON.stringify({
+  const plainJson = serializeGameStateToJson({
     ...state,
     version: CURRENT_SAVE_VERSION,
     lastSavedAt: Date.now(),
   });
   return encryptSavePayload(plainJson);
+}
+
+export function exportEncryptedSaveDetailed(
+  state: GameState
+): { ok: true; token: string } | { ok: false; reason: string } {
+  try {
+    return { ok: true, token: exportEncryptedSave(state) };
+  } catch (err) {
+    return {
+      ok: false,
+      reason: err instanceof Error ? err.message : 'export_failed',
+    };
+  }
 }
 
 /**
@@ -415,7 +500,18 @@ function parsePlainSaveJson(raw: string): GameState | null {
       combat: { ...fallback.combat, ...data.combat },
       codex: { ...fallback.codex, ...data.codex },
       sect: { ...fallback.sect, ...data.sect },
-      pets: { ...fallback.pets, ...data.pets },
+      pets:
+        data.pets && typeof data.pets === 'object' && !Array.isArray(data.pets)
+          ? {
+              owned: { ...(data.pets.owned ?? {}) },
+              activePetId: data.pets.activePetId ?? null,
+            }
+          : data.pets !== undefined
+            ? (data.pets as GameState['pets'])
+            : { ...fallback.pets },
+      petXpFormatVersion:
+        typeof data.petXpFormatVersion === 'number' ? data.petXpFormatVersion : 0,
+      ...(data.petXpMigrationSummary ? { petXpMigrationSummary: data.petXpMigrationSummary } : {}),
       lore: {
         ...fallback.lore,
         ...(data.lore ?? {}),
@@ -523,6 +619,9 @@ function parsePlainSaveJson(raw: string): GameState | null {
               CURRENT_MOD_SCHEMA_VERSION,
             lastToggledAt:
               data.modConfig?.installedMods?.perfect_zhetian?.lastToggledAt ?? Date.now(),
+            ...(data.modConfig?.installedMods?.perfect_zhetian?.realmFreeze
+              ? { realmFreeze: data.modConfig.installedMods.perfect_zhetian.realmFreeze }
+              : {}),
           },
         },
       },
@@ -543,8 +642,10 @@ function parsePlainSaveJson(raw: string): GameState | null {
     merged.combat.bossPhaseState = undefined;
 
     sanitizePlayerAttributes(merged);
+    normalizePetsState(merged);
     ensureCombatBuildState(merged);
     syncUnlockedTitles(merged);
+    normalizeModRealmFreezeState(merged);
     migrateGameStateModSchema(merged);
 
     if (isModEnabled(merged, 'perfect_zhetian')) {

@@ -29,6 +29,7 @@ import {
   appendLog,
   checkAndGrantAchievements,
   checkAndGrantPets,
+  grantActivePetXpFromKill,
   grantPlayerXp,
   notifyQuestEvent,
   syncUnlockedMaps,
@@ -368,6 +369,10 @@ export function tickCombat(
     ? getDisplayMonster(state, state.combat.activeMonsterId)
     : undefined;
   if (!monster) {
+    state.combat.respawnTimer = 0.5;
+    return result;
+  }
+  if (state.combat.monsterHp <= 0) {
     state.combat.respawnTimer = 0.5;
     return result;
   }
@@ -825,6 +830,13 @@ function handleMonsterDefeated(
   monster: MonsterDefinition,
   rng: () => number
 ): void {
+  if (
+    state.activity.type !== 'combat' ||
+    state.combat.respawnTimer > 0 ||
+    state.combat.activeMonsterId !== monster.id
+  ) {
+    return;
+  }
   const copper = Math.floor(
     monster.copperReward[0] + rng() * (monster.copperReward[1] - monster.copperReward[0] + 1)
   );
@@ -936,6 +948,7 @@ function handleMonsterDefeated(
   }
 
   grantPlayerXp(state, monster.xpReward);
+  grantActivePetXpFromKill(state, monster, monster.xpReward, 1);
 
   const lootSummary = droppedLabels.length > 0 ? `，掉落：${droppedLabels.join('、')}` : '';
   const stoneStr = spiritStoneDrop > 0 ? `、灵石 +${spiritStoneDrop}` : '';

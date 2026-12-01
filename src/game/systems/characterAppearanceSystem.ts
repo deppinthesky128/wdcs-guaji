@@ -29,6 +29,7 @@ import {
   createDefaultEnabledMods,
   getDisplayMap,
   getDisplayMonster,
+  getModToggleLockStatus,
   isModEnabled,
   isTechniqueActive,
   MOD_PACKS,
@@ -171,11 +172,22 @@ export function syncAllWorldLore(state: GameState): void {
 export function toggleModPack(
   state: GameState,
   modId: ModPackId,
-  enabled: boolean
+  enabled: boolean,
+  options?: { bypassRealmLock?: boolean }
 ): { ok: boolean; message: string } {
   const def = MOD_PACKS[modId];
   if (!def) {
     return { ok: false, message: '未找到对应的 Mod 扩展包。' };
+  }
+
+  if (!options?.bypassRealmLock) {
+    const lockStatus = getModToggleLockStatus(state, modId, enabled);
+    if (lockStatus.locked) {
+      return {
+        ok: false,
+        message: lockStatus.reason ?? '当前境界已超越真仙，Mod 状态已永久冻结，不可切换。',
+      };
+    }
   }
 
   if (!state.settings.enabledMods) {
@@ -184,7 +196,12 @@ export function toggleModPack(
   if (!state.modConfig) {
     state.modConfig = {
       installedMods: {
-        perfect_zhetian: { enabled: false, version: def.version, lastToggledAt: Date.now() },
+        perfect_zhetian: {
+          enabled: false,
+          version: def.version,
+          lastToggledAt: Date.now(),
+          realmFreeze: { status: 'unfrozen' },
+        },
       },
     };
   }
@@ -197,6 +214,17 @@ export function toggleModPack(
     return { ok: true, message: `【${def.name}】当前已处于${enabled ? '启用' : '停用'}状态。` };
   }
 
+  const existingFreeze = state.modConfig.installedMods[modId]?.realmFreeze;
+  const nextFreeze =
+    options?.bypassRealmLock &&
+    existingFreeze &&
+    (existingFreeze.status === 'frozen_enabled' || existingFreeze.status === 'frozen_disabled')
+      ? {
+          ...existingFreeze,
+          status: enabled ? ('frozen_enabled' as const) : ('frozen_disabled' as const),
+        }
+      : existingFreeze;
+
   if (!enabled) {
     // 1. Snapshot all Mod progress before disabling
     snapshotModSaveBucket(state, modId);
@@ -208,6 +236,7 @@ export function toggleModPack(
       version: def.version,
       schemaVersion: CURRENT_MOD_SCHEMA_VERSION,
       lastToggledAt: Date.now(),
+      ...(nextFreeze ? { realmFreeze: nextFreeze } : {}),
     };
     delete state.aboveHeavens;
 
@@ -281,6 +310,7 @@ export function toggleModPack(
     version: def.version,
     schemaVersion: CURRENT_MOD_SCHEMA_VERSION,
     lastToggledAt: Date.now(),
+    ...(nextFreeze ? { realmFreeze: nextFreeze } : {}),
   };
 
   const rawBucket = state.modSaves[modId];
