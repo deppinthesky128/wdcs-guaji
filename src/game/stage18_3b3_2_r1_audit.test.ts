@@ -11,27 +11,30 @@ import { calculateAndApplyOfflineProgress } from './systems/offlineSystem';
 import { clearPetXpAnomalyLog, getPetXpAnomalyLog } from './systems/petXpSystem';
 import {
   catchUpOwnedPetsToPlayerLevel,
+  EXACT_PET_XP_SPAN_LIMIT,
   getPetCumulativeXpBigInt,
+  getPetCumulativeXpBigIntByBigIntLevel,
   getPetLevelFromTotalXpBigInt,
   getPetXpBigInt,
   getPlayerPetMaxLevel,
   grantActivePetXp,
-  grantPlayerXp,
   MAX_COMPUTABLE_PET_LEVEL,
   MAX_PET_XP_BIGINT,
   normalizePetsState,
   PET_XP_SCHEME_B_PARAMS,
-  serializePetXp,
-  setActivePet,
   solvePetLevelUpBigInt,
   syncUnlockedMaps,
   xpBetweenPetLevelsBigInt,
   xpForPetLevelBigInt,
 } from './systems/questSystem';
-import { createInitialGameState, parseSaveJson, serializeGameStateToJson } from './systems/saveSystem';
+import {
+  createInitialGameState,
+  parseSaveJson,
+  serializeGameStateToJson,
+  trySaveGameToStorage,
+} from './systems/saveSystem';
 import { computeBatchPlayerLevelUp } from './systems/skillSystem';
 import { computeDerivedStats } from './systems/statsSystem';
-import { GameState } from './types';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -193,20 +196,20 @@ const mathValidationRows: R1MathCsvRow[] = [];
 const algoBenchRows: R1BenchCsvRow[] = [];
 const r1SimRows: R1SimRow[] = [];
 
-test('R1-01-A: Independently reproduce 10,000/10,001 single-level & +32/+1023 EM cumulative discrepancies', () => {
-  // 1) Explicit reproduction required in R1-01 Section 2.2
+test('R1-01-A: Option A single-level authoritative floor formula matches oracle (0 diff) & exact <=500 span sum', () => {
+  // 1) Fixed R1-01 Section 2.2 checkpoints: Option A single-level floor must match independent oracle cleanly
   const orig10k = oracleOriginalFloorSingle(10_000);
   const orig10k1 = oracleOriginalFloorSingle(10_001);
   const impl10k = xpForPetLevelBigInt(10_000);
   const impl10k1 = xpForPetLevelBigInt(10_001);
 
   assert.equal(orig10k, 142_990_387n);
-  assert.equal(impl10k, 142_990_386n);
-  assert.equal(impl10k - orig10k, -1n);
+  assert.equal(impl10k, orig10k);
+  assert.equal(impl10k - orig10k, 0n);
 
   assert.equal(orig10k1, 143_014_386n);
-  assert.equal(impl10k1, 143_014_387n);
-  assert.equal(impl10k1 - orig10k1, 1n);
+  assert.equal(impl10k1, orig10k1);
+  assert.equal(impl10k1 - orig10k1, 0n);
 
   // 2) Independently sum Segment 1 [1..10,000] directly via oracleOriginalFloorSingle
   let exactSeg1 = 0n;
@@ -218,43 +221,52 @@ test('R1-01-A: Independently reproduce 10,000/10,001 single-level & +32/+1023 EM
   }
   assert.equal(exactSeg1, VERIFIED_EXACT_FLOOR_CUM_SUMS[10_000]);
   assert.equal(exactSeg1, 561_052_569_590n);
-  assert.equal(exactSeg1, getPetCumulativeXpBigInt(10_000), 'Segment 1 exact sum equals EM cumAt10K');
+  assert.equal(exactSeg1, getPetCumulativeXpBigInt(10_000), 'Segment 1 exact sum equals cumAt10K');
 
-  // At L = 10,001: exact sum is cum(10000) + orig10k = 561,195,559,977n; EM returned 561,195,559,976n (-1n)
-  assert.equal(exactSeg1 + orig10k, 561_195_559_977n);
-  assert.equal(getPetCumulativeXpBigInt(10_001), 561_195_559_976n);
-  assert.equal(getPetCumulativeXpBigInt(10_001) - (exactSeg1 + orig10k), -1n);
-
-  // 3) Independently verify a local exact span inside Segment 2 (10,000..10,500) and Segment 3 (3,500,000..3,500,500)
+  // 3) Under Option A, spans <= EXACT_PET_XP_SPAN_LIMIT (500) match exact sum of authoritative floor with ZERO error!
+  assert.equal(EXACT_PET_XP_SPAN_LIMIT, 500);
   let exactMid500 = 0n;
   for (let lv = 10_000; lv < 10_500; lv++) {
     exactMid500 += oracleOriginalFloorSingle(lv);
   }
-  const emMid500 = xpBetweenPetLevelsBigInt(10_000, 10_500);
-  // Prove interval error is small (~few XP) yet non-zero in general!
-  const midDiff = emMid500 - exactMid500;
-  assert.ok(midDiff >= -50n && midDiff <= 50n, `Unexpected large EM drift on 500 levels: ${midDiff}`);
+  assert.equal(xpBetweenPetLevelsBigInt(10_000, 10_500), exactMid500);
 
   let exactHigh500 = 0n;
   for (let lv = 3_500_000; lv < 3_500_500; lv++) {
     exactHigh500 += oracleOriginalFloorSingle(lv);
   }
-  const emHigh500 = xpBetweenPetLevelsBigInt(3_500_000, 3_500_500);
-  const highDiff = emHigh500 - exactHigh500;
-  assert.ok(highDiff >= -50n && highDiff <= 50n, `Unexpected large EM drift in Seg3 500 levels: ${highDiff}`);
+  assert.equal(xpBetweenPetLevelsBigInt(3_500_000, 3_500_500), exactHigh500);
 
-  // 4) Check all 15 milestone single-level values against independent oracle, separating the 3 properties
+  // Verify solvePetLevelUpBigInt <= 500-level span matches exact step-by-step floor settlement bit-for-bit!
+  const solvedMid500 = solvePetLevelUpBigInt(10_000, exactMid500 - 1n, 0n, 20_000);
+  assert.equal(solvedMid500.nextLevel, 10_499);
+  assert.equal(solvedMid500.nextXp, oracleOriginalFloorSingle(10_499) - 1n);
+
+  const solvedMid500Exact = solvePetLevelUpBigInt(10_000, exactMid500, 0n, 20_000);
+  assert.equal(solvedMid500Exact.nextLevel, 10_500);
+  assert.equal(solvedMid500Exact.nextXp, 0n);
+
+  // Verify solvePetLevelUpBigInt invariant on >500 million-level jump: 0 <= nextXp < xpForPetLevelBigInt(nextLevel) & strict idempotency
+  const midJumpXp = VERIFIED_EXACT_FLOOR_CUM_SUMS[3_500_000] + 12345n;
+  const solved35M = solvePetLevelUpBigInt(1, midJumpXp, 0n, 10_000_000);
+  assert.ok(solved35M.nextXp >= 0n && solved35M.nextXp < xpForPetLevelBigInt(solved35M.nextLevel));
+  const solved35MIdem = solvePetLevelUpBigInt(solved35M.nextLevel, solved35M.nextXp, 0n, 10_000_000);
+  assert.equal(solved35MIdem.levelsGained, 0);
+  assert.equal(solved35MIdem.nextXp, solved35M.nextXp);
+
+  // 4) Check all 15 milestone single-level values independently (singleDiff must be 0n everywhere; EM cum diff transparently audited)
   const milestones = [1, 2, 99, 100, 1000, 9999, 10000, 10001, 100000, 1000000, 3499999, 3500000, 3500001, 10000000, 41700000];
   for (const lv of milestones) {
     const origSingle = oracleOriginalFloorSingle(lv);
     const implSingle = xpForPetLevelBigInt(lv);
     const singleDiff = implSingle - origSingle;
+    assert.equal(singleDiff, 0n, `Single-level formula must match authoritative floor at L=${lv}`);
+
     const exactCum = VERIFIED_EXACT_FLOOR_CUM_SUMS[lv];
     const emCum = getPetCumulativeXpBigInt(lv);
     const cumDiff = emCum - exactCum;
     const relErr = exactCum > 0n ? (Number(cumDiff) / Number(exactCum)).toExponential(3) : '0';
 
-    // Binary inverse & -1 / 0 / +1 checks are self-consistent under current EM C(L)
     const invM1 = lv > 1 ? getPetLevelFromTotalXpBigInt(emCum - 1n, Number.MAX_SAFE_INTEGER).level : 1;
     const invEq = getPetLevelFromTotalXpBigInt(emCum, Number.MAX_SAFE_INTEGER).level;
     const invP1 = getPetLevelFromTotalXpBigInt(emCum + 1n, Number.MAX_SAFE_INTEGER).level;
@@ -269,7 +281,7 @@ test('R1-01-A: Independently reproduce 10,000/10,001 single-level & +32/+1023 EM
 
     mathValidationRows.push({
       level: lv,
-      segment: lv < 10_000 ? 'seg1_prefix_exact' : lv < 3_500_000 ? 'seg2_em_approx' : 'seg3_em_approx',
+      segment: lv < 10_000 ? 'seg1_prefix_exact' : lv < 3_500_000 ? 'seg2_orig_single_em_approx_cum' : 'seg3_orig_single_em_approx_cum',
       original_floor_single_xp: origSingle.toString(10),
       current_impl_single_xp: implSingle.toString(10),
       single_diff_impl_minus_orig: singleDiff.toString(10),
@@ -283,15 +295,13 @@ test('R1-01-A: Independently reproduce 10,000/10,001 single-level & +32/+1023 EM
       plus_one_bigint_conserved: plusOneRem,
       classification:
         lv < 10_000
-          ? 'Exact Prefix Match'
-          : singleDiff !== 0n
-            ? 'Finite-Diff Single Discrepancy (-1/+1)'
-            : 'EM Cumulative Approximation Drift',
+          ? 'Exact Prefix & Exact Single Match'
+          : 'Option A: Exact Single Floor (0 diff) + Transparent EM Large-Span Approx',
     });
   }
 });
 
-test('R1-02 & R1-03: Audit level > 1e9 reachability, current 1e9 clamp behavior, catch-up conservation & parity', () => {
+test('R1-02 & R1-03: Unified MAX_SAFE_INTEGER level domain, >1e9 reachability, fail-closed domain overflow & catch-up parity', () => {
   // 1) Prove Lv >= 1e9 IS reachable via real endgame boss XP (beyond_dao_10 * 200 kills)
   const bd10 = MONSTERS['beyond_dao_10'];
   assert.ok(bd10);
@@ -299,14 +309,13 @@ test('R1-02 & R1-03: Audit level > 1e9 reachability, current 1e9 clamp behavior,
   assert.ok(after200.nextLevel > 1_000_000_000, `Expected > 1e9 after 200 kills, got ${after200.nextLevel}`);
   assert.equal(after200.nextLevel, 1_074_132_800);
 
-  // 2) Reproduce current baseline MAX_COMPUTABLE_PET_LEVEL = 1,000,000,000 clamp finding
-  assert.equal(MAX_COMPUTABLE_PET_LEVEL, 1_000_000_000);
+  // 2) Verify Decision 2: 1e9 clamp removed -> MAX_COMPUTABLE_PET_LEVEL === Number.MAX_SAFE_INTEGER
+  assert.equal(MAX_COMPUTABLE_PET_LEVEL, Number.MAX_SAFE_INTEGER);
   const sHighPlayer = createInitialGameState('R1_Over1e9', 1_700_000_000_000);
   sHighPlayer.level = after200.nextLevel; // 1,074,132,800
-  assert.equal(getPlayerPetMaxLevel(sHighPlayer), 1_000_000_000); // Baseline clamps pet cap at 1e9 below player level!
+  assert.equal(getPlayerPetMaxLevel(sHighPlayer), 1_074_132_800);
 
-  // 3) Abnormal save: pet.level > 1e9 (1.5e9) with player.level = 2.0e9
-  // Current baseline down-reconciles pet to 1e9 even though pet <= player, due to 1e9 cap
+  // 3) Save with player.level = 2.0e9 & pet.level = 1.5e9 stays valid at 1.5e9 (NO wrongful 1e9 downgrade!)
   clearPetXpAnomalyLog();
   const rawOver1e9 = JSON.stringify({
     playerName: 'R1_SaveOver1e9',
@@ -323,10 +332,17 @@ test('R1-02 & R1-03: Audit level > 1e9 reachability, current 1e9 clamp behavior,
   });
   const parsedOver = parseSaveJson(rawOver1e9);
   assert.ok(parsedOver);
-  assert.equal(parsedOver.pets.owned.pet_flame_qilin.level, 1_000_000_000);
-  assert.ok(getPetXpAnomalyLog().some((e) => e.strategy === 'level_cap_reconciled'));
+  assert.equal(parsedOver.pets.owned.pet_flame_qilin.level, 1_500_000_000);
+  assert.equal(getPetXpBigInt(parsedOver.pets.owned.pet_flame_qilin), 12345n);
+  assert.equal(getPetXpAnomalyLog().some((e) => e.strategy === 'level_cap_reconciled'), false);
 
-  // 4) Abnormal save: pet.level = 1.5e9 > player.level = 500_000_000 -> reconciles to 500M and preserves XP under baseline
+  // Also test batch catch-up above 1e9!
+  const giantCost = xpBetweenPetLevelsBigInt(1_500_000_000, 1_600_000_000);
+  const solvedOver1e9 = solvePetLevelUpBigInt(1_500_000_000, giantCost, 777n, 2_000_000_000);
+  assert.ok(solvedOver1e9.nextLevel >= 1_599_999_999 && solvedOver1e9.nextLevel <= 1_600_000_001);
+  assert.ok(solvedOver1e9.nextXp >= 0n && solvedOver1e9.nextXp < xpForPetLevelBigInt(solvedOver1e9.nextLevel));
+
+  // 4) Abnormal save: pet.level = 1.5e9 > player.level = 500_000_000 -> reconciles to 500M conserving FULL 5e8..1.5e9 XP (zero 1e9 truncation!)
   clearPetXpAnomalyLog();
   const rawExceedsPlayer = JSON.stringify({
     playerName: 'R1_ExceedPlayer',
@@ -344,13 +360,52 @@ test('R1-02 & R1-03: Audit level > 1e9 reachability, current 1e9 clamp behavior,
   const parsedExceeds = parseSaveJson(rawExceedsPlayer);
   assert.ok(parsedExceeds);
   assert.equal(parsedExceeds.pets.owned.pet_bamboo_hound.level, 500_000_000);
-  // Note: because baseline clamped 1.5e9 -> 1e9 before computing diff to 500M, XP above 1e9 was truncated in baseline! (Key R1-02 finding!)
   assert.equal(
     getPetCumulativeXpBigInt(500_000_000) + getPetXpBigInt(parsedExceeds.pets.owned.pet_bamboo_hound),
-    getPetCumulativeXpBigInt(1_000_000_000) + 999n
+    getPetCumulativeXpBigInt(1_500_000_000) + 999n
   );
 
-  // 5) R1-03 boundary tests within valid domain (pet == player, pet > player, catchup conservation & idempotency)
+  // 5) Corrupted save > Number.MAX_SAFE_INTEGER (pet.level = 1e18): triggers level_domain_overflow audit + full BigInt XP refund without silent loss
+  clearPetXpAnomalyLog();
+  const unsafeHighLv = 1e18;
+  const rawDomainOverflow = JSON.stringify({
+    playerName: 'R1_DomainOverflow',
+    level: 1e18,
+    realmIndex: 29,
+    skills: sHighPlayer.skills,
+    baseAttributes: sHighPlayer.baseAttributes,
+    pets: {
+      activePetId: 'pet_iron_ape',
+      owned: {
+        pet_iron_ape: { id: 'pet_iron_ape', level: unsafeHighLv, xp: '888', stageTier: 2 },
+      },
+    },
+  });
+  const parsedDomain = parseSaveJson(rawDomainOverflow);
+  assert.ok(parsedDomain);
+  assert.equal(parsedDomain.pets.owned.pet_iron_ape.level, Number.MAX_SAFE_INTEGER);
+  assert.ok(getPetXpAnomalyLog().some((e) => e.strategy === 'level_domain_overflow'));
+  assert.equal(parsedDomain.petXpMigrationSummary?.records[0]?.strategy, 'level_domain_overflow');
+  assert.equal(
+    getPetCumulativeXpBigInt(Number.MAX_SAFE_INTEGER) + getPetXpBigInt(parsedDomain.pets.owned.pet_iron_ape),
+    getPetCumulativeXpBigIntByBigIntLevel(BigInt(Math.floor(unsafeHighLv))) + 888n
+  );
+
+  // Fail-closed persistence check: unsanitized in-memory pet with level > Number.MAX_SAFE_INTEGER is rejected by trySaveGameToStorage
+  const unsanitizedSaveState = createInitialGameState('R1_FailClosed', 1_700_000_000_000);
+  unsanitizedSaveState.pets.owned.pet_bamboo_hound = {
+    id: 'pet_bamboo_hound',
+    level: 1e18,
+    xp: 0n,
+    stageTier: 1,
+  };
+  const failClosedRes = trySaveGameToStorage(unsanitizedSaveState);
+  assert.equal(failClosedRes.ok, false);
+  if (!failClosedRes.ok) {
+    assert.equal(failClosedRes.reason, 'pet_level_exceeds_max_safe_domain');
+  }
+
+  // 6) R1-03 boundary tests within valid domain (pet == player, pet > player, catchup conservation & idempotency)
   const eqState = createInitialGameState('R1_EqCap', 1_700_000_000_000);
   eqState.level = 250;
   eqState.pets.owned.pet_bamboo_hound = { id: 'pet_bamboo_hound', level: 250, xp: 888888n, stageTier: 1 };
@@ -360,28 +415,23 @@ test('R1-02 & R1-03: Audit level > 1e9 reachability, current 1e9 clamp behavior,
   assert.equal(eqState.pets.owned.pet_bamboo_hound.level, 250);
   assert.equal(getPetXpBigInt(eqState.pets.owned.pet_bamboo_hound), 888888n);
 
-  // Pet > player reconciliation conservation (inside <= 1e9 domain)
   const gtState = createInitialGameState('R1_GtCap', 1_700_000_000_000);
   gtState.level = 120;
   gtState.pets.owned.pet_iron_ape = { id: 'pet_iron_ape', level: 250, xp: 4242n, stageTier: 2 };
-  const totalBeforeGt = getPetCumulativeXpBigInt(250) + 4242n;
+  const totalBeforeGt = xpBetweenPetLevelsBigInt(120, 250) + 4242n;
   normalizePetsState(gtState);
   assert.equal(gtState.pets.owned.pet_iron_ape.level, 120);
-  assert.equal(
-    getPetCumulativeXpBigInt(120) + getPetXpBigInt(gtState.pets.owned.pet_iron_ape),
-    totalBeforeGt
-  );
+  assert.equal(getPetXpBigInt(gtState.pets.owned.pet_iron_ape), totalBeforeGt);
   const snapGt = serializeGameStateToJson(gtState);
   normalizePetsState(gtState);
   assert.equal(serializeGameStateToJson(gtState), snapGt, 'Post-reconcile normalizePetsState must be idempotent');
 
-  // Verify persistence ceiling domain vs safe integer level: 9,007,199,254,740,991n cumulative Scheme B XP stays well below MAX_PET_XP_BIGINT (10^60)
-  // Rough lower bound check without touching unapproved production clamp: MAX_PET_XP_BIGINT = 10^60
-  assert.equal(MAX_PET_XP_BIGINT, 10n ** 60n);
+  // Verify persistence ceiling domain vs MAX_SAFE_INTEGER: cumulative Scheme B XP ~ 2.34e42 << 10^60 (MAX_PET_XP_BIGINT)
+  assert.ok(getPetCumulativeXpBigInt(Number.MAX_SAFE_INTEGER) < MAX_PET_XP_BIGINT);
 });
 
-test('R1-04: Measure exact vs approximate algorithm performance & feasibility trade-offs', () => {
-  // Benchmark 1: Current EM Binary Search (41.7M)
+test('R1-04: Measure implemented Option A vs candidate algorithms performance & feasibility trade-offs', () => {
+  // Benchmark 1: Implemented Option A (Exact Single Floor + <=500 Exact Span + O(log N) EM Search + Local Repair)
   const xp417m = getPetCumulativeXpBigInt(41_700_000);
   const xp10k = getPetCumulativeXpBigInt(10_000);
   solvePetLevelUpBigInt(1, xp417m, 0n, MAX_COMPUTABLE_PET_LEVEL); // warm
@@ -404,19 +454,19 @@ test('R1-04: Measure exact vs approximate algorithm performance & feasibility tr
     pState.pets.owned.pet_flame_qilin = { id: 'pet_flame_qilin', level: 1, xp: xp417m, stageTier: 3 };
     catchUpOwnedPetsToPlayerLevel(pState);
   }
-  const ms3PetsEM = (performance.now() - t3_0) / iters3;
+  const ms3PetsOptA = (performance.now() - t3_0) / iters3;
 
   algoBenchRows.push({
-    candidate_id: 'CANDIDATE-1-CURRENT-EM',
-    description: '10^40 Euler-Maclaurin cum + finite-diff single (baseline 300be89)',
-    single_level_equiv_to_orig: 'NO (-1 @ 10000, +1 @ 10001)',
-    cumulative_equiv_to_orig_sum: 'NO (+32 @ 100k, +1023 @ 41.7M)',
-    unbounded_domain_above_1e9: 'YES mathematically (once >1e9 clamp removed)',
+    candidate_id: 'OPTION-A-IMPLEMENTED',
+    description: 'Exact 10^40 single floor + <=500 exact sum + >500 EM search + local repair + MAX_SAFE_INTEGER domain',
+    single_level_equiv_to_orig: 'YES (0 diff across all segments)',
+    cumulative_equiv_to_orig_sum: 'YES <=10k & <=500 span; explicit EM approx (>500 span: ~5.1e-19 @41.7M)',
+    unbounded_domain_above_1e9: 'YES (full safe integer domain up to 9,007,199,254,740,991)',
     measured_10k_ms: ms10kBin.toFixed(4),
     measured_41_7m_single_solve_ms: ms417Bin.toFixed(4),
-    estimated_or_measured_3pets_41_7m_ms: ms3PetsEM.toFixed(4),
-    bundle_impact: 'Negligible (~3 KB logic)',
-    verdict: 'Fastest & unbounded, but violates R1-01 single-floor exact equivalence',
+    estimated_or_measured_3pets_41_7m_ms: ms3PetsOptA.toFixed(4),
+    bundle_impact: 'Negligible (~4 KB logic)',
+    verdict: 'APPROVED & IMPLEMENTED: exact single floor, fast O(log N) catch-up, unified MAX_SAFE_INTEGER domain',
   });
 
   // Benchmark 2: Exact BigInt single evaluation local scan cost (1,000 steps) -> extrapolate sparse checkpoint K=1,000 * 26 binary steps

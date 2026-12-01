@@ -186,7 +186,8 @@ test('B32-CURVE-01: Scheme B curve milestones, breakpoint continuity, telescopin
   assert.equal(xpForPetLevelBigInt(9999), 142968243n);
   assert.equal(getPetCumulativeXpBigInt(9999), 560909601347n);
 
-  assert.equal(xpForPetLevelBigInt(10000), 142990386n);
+  assert.equal(xpForPetLevelBigInt(10000), 142990387n);
+  assert.equal(xpForPetLevelBigInt(10001), 143014386n);
   assert.equal(getPetCumulativeXpBigInt(10000), 561052569590n);
 
   assert.equal(xpForPetLevelBigInt(3_499_999), 2680997812887n);

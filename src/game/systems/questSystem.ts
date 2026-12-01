@@ -11,15 +11,20 @@ import {
   CURRENT_PET_XP_FORMAT_VERSION,
   deserializePetXp,
   deserializePetXpDetailed,
+  EXACT_PET_XP_SPAN_LIMIT,
   formatPetXpCompact,
   getPetCumulativeXpBigInt,
+  getPetCumulativeXpBigIntByBigIntLevel,
   getPetLevelFromTotalXpBigInt,
   getPetXpAnomalyLog,
   getPetXpBigInt,
   getPetXpProgressBigInt,
+  inspectPetLevelDomain,
   MAX_COMPUTABLE_PET_LEVEL,
   MAX_PET_XP_BIGINT,
+  MAX_SAFE_COMPUTABLE_PET_LEVEL,
   PET_XP_SCHEME_B_PARAMS,
+  PetLevelDomainOverflowError,
   PetXpPersistenceOverflowError,
   recordPetXpAnomaly,
   serializePetXp,
@@ -27,6 +32,7 @@ import {
   solvePetLevelUpBigInt,
   subtractPetXp,
   toPetXpMigrationRecord,
+  validatePetOwnedLevelsPersistence,
   validatePetXpPersistence,
   xpBetweenPetLevelsBigInt,
   xpForPetLevelBigInt,
@@ -42,20 +48,26 @@ export {
   CURRENT_PET_XP_FORMAT_VERSION,
   deserializePetXp,
   deserializePetXpDetailed,
+  EXACT_PET_XP_SPAN_LIMIT,
   formatPetXpCompact,
   getPetCumulativeXpBigInt,
+  getPetCumulativeXpBigIntByBigIntLevel,
   getPetLevelFromTotalXpBigInt,
   getPetXpAnomalyLog,
   getPetXpBigInt,
   getPetXpProgressBigInt,
+  inspectPetLevelDomain,
   MAX_COMPUTABLE_PET_LEVEL,
   MAX_PET_XP_BIGINT,
+  MAX_SAFE_COMPUTABLE_PET_LEVEL,
   PET_XP_SCHEME_B_PARAMS,
+  PetLevelDomainOverflowError,
   PetXpPersistenceOverflowError,
   serializePetXp,
   setPetXpBigInt,
   solvePetLevelUpBigInt,
   subtractPetXp,
+  validatePetOwnedLevelsPersistence,
   validatePetXpPersistence,
   xpBetweenPetLevelsBigInt,
   xpForPetLevelBigInt,
@@ -220,7 +232,18 @@ export const LEGACY_FROZEN_PET_LEVEL_CAP = 99;
 export function getPlayerPetMaxLevel(state: Pick<GameState, 'level'> | null | undefined): number {
   const raw = state?.level;
   if (typeof raw !== 'number' || !Number.isFinite(raw) || raw < 1) return 1;
-  return Math.max(1, Math.min(MAX_COMPUTABLE_PET_LEVEL, Math.floor(raw)));
+  const floored = Math.floor(raw);
+  if (floored > MAX_COMPUTABLE_PET_LEVEL) {
+    recordPetXpAnomaly(
+      'getPlayerPetMaxLevel',
+      String(raw),
+      'level_domain_overflow',
+      'player_level_exceeds_max_safe_domain',
+      String(MAX_COMPUTABLE_PET_LEVEL)
+    );
+    return MAX_COMPUTABLE_PET_LEVEL;
+  }
+  return floored;
 }
 
 /**
@@ -327,13 +350,15 @@ export function normalizePetsState(state: GameState): void {
     state.pets.owned = {};
   }
 
+  const playerDomainOverflow =
+    typeof state.level === 'number' && Number.isFinite(state.level) && state.level > MAX_COMPUTABLE_PET_LEVEL;
   const playerCap = getPlayerPetMaxLevel(state);
   const prevFormatVersion =
     typeof state.petXpFormatVersion === 'number' && Number.isFinite(state.petXpFormatVersion)
       ? state.petXpFormatVersion
       : 0;
   const migrationRecords: PetXpMigrationRecord[] = [];
-  let hadAnyMigrationOrAnomaly = false;
+  let hadAnyMigrationOrAnomaly = playerDomainOverflow;
 
   for (const [key, rawPet] of Object.entries(state.pets.owned)) {
     if (!rawPet || typeof rawPet !== 'object' || Array.isArray(rawPet)) {
@@ -349,18 +374,12 @@ export function normalizePetsState(state: GameState): void {
       continue;
     }
 
-    const hasValidLevel =
-      typeof rawPet.level === 'number' && Number.isFinite(rawPet.level) && rawPet.level >= 1;
-    const rawLevel = hasValidLevel ? Math.floor(rawPet.level) : 1;
-    if (!hasValidLevel) {
+    const levelCheck = inspectPetLevelDomain(rawPet.level, `normalizePetsState:${key}`, true);
+    const hasDomainOverflow = levelCheck.overflow;
+    if (!levelCheck.ok) {
       hadAnyMigrationOrAnomaly = true;
-      recordPetXpAnomaly(
-        'normalizePetsState',
-        `${key}:level=${String(rawPet.level)}`,
-        'invalid_reset_zero',
-        'invalid_pet_level_sanitized'
-      );
     }
+    const rawLevel = levelCheck.level;
 
     const rawXpUnknown = (rawPet as { xp?: unknown }).xp;
     const xpDetail = deserializePetXpDetailed(rawXpUnknown);
@@ -380,7 +399,42 @@ export function normalizePetsState(state: GameState): void {
     let finalLevel = rawLevel;
     let finalXp = xpDetail.xp;
 
-    if (rawLevel > playerCap) {
+    if (hasDomainOverflow) {
+      // Conserve historical XP even when raw pet.level exceeded Number.MAX_SAFE_INTEGER using arbitrary BigInt level evaluation
+      const rawLevelBig = BigInt(Math.floor(rawPet.level));
+      const rawCum = getPetCumulativeXpBigIntByBigIntLevel(rawLevelBig);
+      const capCum = getPetCumulativeXpBigInt(playerCap);
+      const refundXp = rawCum > capCum ? rawCum - capCum : 0n;
+      const mergedXp = finalXp + refundXp;
+      finalLevel = playerCap;
+      hadAnyMigrationOrAnomaly = true;
+      if (mergedXp > MAX_PET_XP_BIGINT) {
+        finalXp = MAX_PET_XP_BIGINT;
+        recordPetXpAnomaly(
+          'normalizePetsState',
+          `${key}:lv${rawLevelBig.toString(10)}->cap${playerCap}:xp=${mergedXp.toString(10)}`,
+          'level_domain_overflow',
+          'pet_level_domain_overflow_clamped',
+          MAX_PET_XP_BIGINT.toString(10)
+        );
+      } else {
+        finalXp = mergedXp;
+        recordPetXpAnomaly(
+          'normalizePetsState',
+          `${key}:lv${rawLevelBig.toString(10)}->cap${playerCap}:refund=${refundXp.toString(10)}`,
+          'level_domain_overflow',
+          'pet_level_exceeded_max_safe_domain',
+          String(MAX_COMPUTABLE_PET_LEVEL)
+        );
+      }
+      migRec = {
+        ...migRec,
+        migrated: true,
+        strategy: 'level_domain_overflow',
+        migratedDecimal: finalXp.toString(10),
+        warning: 'pet_level_exceeded_max_safe_domain',
+      };
+    } else if (rawLevel > playerCap) {
       // Conserve total historical XP when reconciling a pet whose saved level exceeded player level
       const refundXp = xpBetweenPetLevelsBigInt(playerCap, rawLevel);
       const mergedXp = finalXp + refundXp;
@@ -419,7 +473,7 @@ export function normalizePetsState(state: GameState): void {
         finalXp = solved.nextXp;
       }
     }
-    // Note: When finalLevel === playerCap (including Lv.99), all remaining/overflow XP is preserved intact!
+    // Note: When finalLevel === playerCap (including Lv.99 or >=1e9), all remaining/overflow XP is preserved intact!
 
     migrationRecords.push(migRec);
 

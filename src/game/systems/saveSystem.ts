@@ -18,6 +18,7 @@ import {
   CURRENT_PET_XP_FORMAT_VERSION,
   PetXpPersistenceOverflowError,
   serializePetXp,
+  validatePetOwnedLevelsPersistence,
   validatePetXpPersistence,
 } from './petXpSystem';
 import { acceptQuest, appendLog, normalizePetsState, syncUnlockedMaps } from './questSystem';
@@ -296,6 +297,11 @@ export function trySaveGameToStorage(
   const check = validatePetXpPersistence(state.pets?.owned, 'saveGameToStorage');
   if (!check.ok) {
     lastSaveFailureReason = check.overflowPets[0]?.reason ?? 'pet_xp_exceeds_max_persistence_rejected';
+    return { ok: false, reason: lastSaveFailureReason };
+  }
+  const levelCheck = validatePetOwnedLevelsPersistence(state.pets?.owned, 'saveGameToStorage');
+  if (!levelCheck.ok) {
+    lastSaveFailureReason = levelCheck.invalidPets[0]?.reason ?? 'pet_level_exceeds_max_safe_domain';
     return { ok: false, reason: lastSaveFailureReason };
   }
   try {

@@ -859,10 +859,122 @@ export function formatPetXpCompact(xpInput: bigint | Pick<PetInstance, 'xp'>): s
 }
 
 // =========================================================================
-// Stage 18.3-B-3-2: Scheme B Authoritative Pet XP Curve & Batch BigInt Solver
+// Stage 18.3-B-3-2-R1: Scheme B Authoritative Floor Formula & Unified Safe Domain
 // =========================================================================
 
-export const MAX_COMPUTABLE_PET_LEVEL = 1_000_000_000;
+/**
+ * Unified safe integer level ceiling aligned with IEEE-754 GameState.level / PetInstance.level
+ * (Number.MAX_SAFE_INTEGER = 9,007,199,254,740,991), removing the unauthorized 1e9 pet cap.
+ */
+export const MAX_COMPUTABLE_PET_LEVEL = Number.MAX_SAFE_INTEGER;
+export const MAX_SAFE_COMPUTABLE_PET_LEVEL = MAX_COMPUTABLE_PET_LEVEL;
+
+/**
+ * Maximum level span summed directly term-by-term with exact authoritative floor(f(L))
+ * before delegating larger million-scale spans to O(log N) Euler-Maclaurin approximation.
+ */
+export const EXACT_PET_XP_SPAN_LIMIT = 500;
+
+export class PetLevelDomainOverflowError extends Error {
+  public readonly rawLevelRepresentation: string;
+  public readonly maxAllowed = MAX_COMPUTABLE_PET_LEVEL;
+  public readonly warning = 'level_domain_overflow';
+
+  constructor(rawLevelRepresentation: string, context = 'inspectPetLevelDomain') {
+    super(
+      `[${context}] 宠物/人物等级 "${rawLevelRepresentation}" 超出统一安全整型域上限 ${MAX_COMPUTABLE_PET_LEVEL}，已拒绝静默丢失。`
+    );
+    this.name = 'PetLevelDomainOverflowError';
+    this.rawLevelRepresentation = rawLevelRepresentation;
+  }
+}
+
+export interface PetLevelDomainCheckResult {
+  ok: boolean;
+  overflow: boolean;
+  invalid: boolean;
+  level: number;
+  rawNumber?: number;
+  warning?: 'invalid_pet_level_sanitized' | 'level_domain_overflow';
+}
+
+export function inspectPetLevelDomain(
+  rawLevel: unknown,
+  context = 'inspectPetLevelDomain',
+  recordAnomaly = false
+): PetLevelDomainCheckResult {
+  if (typeof rawLevel !== 'number' || !Number.isFinite(rawLevel) || rawLevel < 1) {
+    if (recordAnomaly) {
+      recordPetXpAnomaly(
+        context,
+        String(rawLevel),
+        'invalid_reset_zero',
+        'invalid_pet_level_sanitized',
+        String(MAX_COMPUTABLE_PET_LEVEL)
+      );
+    }
+    return {
+      ok: false,
+      overflow: false,
+      invalid: true,
+      level: 1,
+      warning: 'invalid_pet_level_sanitized',
+    };
+  }
+  const floored = Math.floor(rawLevel);
+  if (floored > MAX_COMPUTABLE_PET_LEVEL) {
+    if (recordAnomaly) {
+      recordPetXpAnomaly(
+        context,
+        String(rawLevel),
+        'level_domain_overflow',
+        'level_domain_overflow',
+        String(MAX_COMPUTABLE_PET_LEVEL)
+      );
+    }
+    return {
+      ok: false,
+      overflow: true,
+      invalid: false,
+      level: MAX_COMPUTABLE_PET_LEVEL,
+      rawNumber: floored,
+      warning: 'level_domain_overflow',
+    };
+  }
+  return {
+    ok: true,
+    overflow: false,
+    invalid: false,
+    level: floored,
+    rawNumber: floored,
+  };
+}
+
+export function validatePetOwnedLevelsPersistence(
+  owned: Record<string, PetInstance> | null | undefined,
+  context = 'saveGameToStorage'
+): { ok: boolean; invalidPets: Array<{ petId: string; rawLevel: string; reason: string }> } {
+  const invalidPets: Array<{ petId: string; rawLevel: string; reason: string }> = [];
+  if (!owned || typeof owned !== 'object') {
+    return { ok: true, invalidPets };
+  }
+  for (const [petId, pet] of Object.entries(owned)) {
+    if (!pet || typeof pet !== 'object') continue;
+    const check = inspectPetLevelDomain((pet as { level?: unknown }).level, `${context}:${petId}`, false);
+    if (!check.ok) {
+      const reason = check.overflow ? 'pet_level_exceeds_max_safe_domain' : 'invalid_pet_level_sanitized';
+      recordPetXpAnomaly(
+        `${context}:${petId}`,
+        String((pet as { level?: unknown }).level),
+        check.overflow ? 'level_domain_overflow' : 'invalid_reset_zero',
+        reason,
+        String(MAX_COMPUTABLE_PET_LEVEL)
+      );
+      invalidPets.push({ petId, rawLevel: String((pet as { level?: unknown }).level), reason });
+    }
+  }
+  return { ok: invalidPets.length === 0, invalidPets };
+}
 
 /**
  * Authoritative Stage 18.3-B-2 / B-2.1 Scheme B parameters (single source of truth).
@@ -899,8 +1011,8 @@ function computeLn2Scaled(scale: bigint): bigint {
   return 2n * sum;
 }
 
-function lnIntFixedPoint(n: number, scale: bigint, ln2Scaled: bigint): bigint {
-  const x = BigInt(n);
+function lnIntFixedPoint(n: number | bigint, scale: bigint, ln2Scaled: bigint): bigint {
+  const x = typeof n === 'bigint' ? n : BigInt(n);
   if (x <= 1n) return 0n;
   const k = BigInt(x.toString(2).length - 1);
   const xs = (x * scale) >> k;
@@ -1014,7 +1126,7 @@ function ensureSchemeBCurve(): SchemeBState {
     seg3PowA_pm1: 0n,
   };
 
-  const seg2Cost = computeSeg2EulerMaclaurin(stateDraft, PET_XP_SCHEME_B_PARAMS.midBreakpoint);
+  const seg2Cost = computeSeg2EulerMaclaurin(stateDraft, BigInt(PET_XP_SCHEME_B_PARAMS.midBreakpoint));
   stateDraft.cumAt35M = cumAt10K + seg2Cost;
 
   const seg3PowA_p = expFixedPoint((p3Scaled40 * ln35M_40) / S, S, ln2Scaled40);
@@ -1026,14 +1138,13 @@ function ensureSchemeBCurve(): SchemeBState {
   return stateDraft;
 }
 
-function computeSeg2EulerMaclaurin(st: SchemeBState, b: number): bigint {
+function computeSeg2EulerMaclaurin(st: SchemeBState, bBig: bigint): bigint {
   const S = CURVE_FP_SCALE;
   const aBig = BigInt(PET_XP_SCHEME_B_PARAMS.lowBreakpoint);
-  const bBig = BigInt(b);
   const d = bBig - aBig;
   if (d <= 0n) return 0n;
 
-  const lnB = lnIntFixedPoint(b, S, st.ln2Scaled40);
+  const lnB = lnIntFixedPoint(bBig, S, st.ln2Scaled40);
   const powB_p = expFixedPoint((st.p2Scaled40 * lnB) / S, S, st.ln2Scaled40);
   const powB_p1 = bBig * powB_p;
   const powB_pm1 = powB_p / bBig;
@@ -1048,14 +1159,13 @@ function computeSeg2EulerMaclaurin(st: SchemeBState, b: number): bigint {
   return (intDiff - fDiff / 2n + fpDiff / 12n) / S;
 }
 
-function computeSeg3EulerMaclaurin(st: SchemeBState, b: number): bigint {
+function computeSeg3EulerMaclaurin(st: SchemeBState, bBig: bigint): bigint {
   const S = CURVE_FP_SCALE;
   const aBig = BigInt(PET_XP_SCHEME_B_PARAMS.midBreakpoint);
-  const bBig = BigInt(b);
   const d = bBig - aBig;
   if (d <= 0n) return 0n;
 
-  const lnB = lnIntFixedPoint(b, S, st.ln2Scaled40);
+  const lnB = lnIntFixedPoint(bBig, S, st.ln2Scaled40);
   const powB_p = expFixedPoint((st.p3Scaled40 * lnB) / S, S, st.ln2Scaled40);
   const powB_p1 = bBig * powB_p;
   const powB_pm1 = powB_p / bBig;
@@ -1076,42 +1186,89 @@ function sanitizeCurveLevelInput(level: number, maxCeiling = MAX_COMPUTABLE_PET_
 }
 
 /**
- * Authoritative cumulative pet XP required from Lv.1 to reach integer `level` (`getPetCumulativeXpBigInt(1) === 0n`).
- * Pure BigInt 10^40 fixed-point implementation with exact breakpoint continuity at 10,000 and 3,500,000.
+ * Evaluates cumulative pet XP from Lv.1 to integer `lvBig >= 1n`.
+ * - [1, 10,000]: Strictly exact via precomputed floor sum prefix table (0 error).
+ * - > 10,000: High-order Euler-Maclaurin continuous approximation in 10^40 fixed-point BigInt
+ *   (explicitly NOT zero-error sum of fractional floors; relative diff <= ~1.3e-13 at 100k, ~5.1e-19 at 41.7M).
+ * Supports arbitrary positive BigInt levels (for overflow reconciliation of corrupted > MAX_SAFE_INTEGER saves).
+ */
+export function getPetCumulativeXpBigIntByBigIntLevel(levelBig: bigint): bigint {
+  if (typeof levelBig !== 'bigint' || levelBig <= 1n) return 0n;
+  const st = ensureSchemeBCurve();
+  const lowBpBig = BigInt(PET_XP_SCHEME_B_PARAMS.lowBreakpoint);
+  const midBpBig = BigInt(PET_XP_SCHEME_B_PARAMS.midBreakpoint);
+  if (levelBig <= lowBpBig) {
+    return st.prefixLowCumXp[Number(levelBig)];
+  }
+  if (levelBig <= midBpBig) {
+    return st.cumAt10K + computeSeg2EulerMaclaurin(st, levelBig);
+  }
+  return st.cumAt35M + computeSeg3EulerMaclaurin(st, levelBig);
+}
+
+/**
+ * Cumulative pet XP from Lv.1 to integer `level` within unified domain [1 .. MAX_COMPUTABLE_PET_LEVEL].
+ * - [1, 10,000]: Exact sum of authoritative floor formula.
+ * - > 10,000: Euler-Maclaurin approximation (never mislabeled as exact floor sum).
  */
 export function getPetCumulativeXpBigInt(level: number): bigint {
-  const lv = sanitizeCurveLevelInput(level, MAX_COMPUTABLE_PET_LEVEL + 1);
+  const check = inspectPetLevelDomain(level, 'getPetCumulativeXpBigInt', false);
+  const lv = check.level;
   if (lv <= 1) return 0n;
   const st = ensureSchemeBCurve();
   if (lv <= PET_XP_SCHEME_B_PARAMS.lowBreakpoint) {
     return st.prefixLowCumXp[lv];
   }
+  const lvBig = BigInt(lv);
   if (lv <= PET_XP_SCHEME_B_PARAMS.midBreakpoint) {
-    return st.cumAt10K + computeSeg2EulerMaclaurin(st, lv);
+    return st.cumAt10K + computeSeg2EulerMaclaurin(st, lvBig);
   }
-  return st.cumAt35M + computeSeg3EulerMaclaurin(st, lv);
+  return st.cumAt35M + computeSeg3EulerMaclaurin(st, lvBig);
 }
 
 /**
- * Authoritative single-level pet XP cost to advance from `level` to `level + 1`.
- * Defined by exact finite difference `C(L + 1) - C(L)` so telescoping sums hold with zero conservation error.
+ * Authoritative single-level pet XP requirement to advance from `level` to `level + 1`:
+ *   floor(C_k * L^{p_k} + 35 * L)
+ * Computed directly at 10^40 fixed-point BigInt precision (Segment 1 < 10,000 uses exact precomputed differences).
  */
 export function xpForPetLevelBigInt(level: number): bigint {
   const lv = sanitizeCurveLevelInput(level, MAX_COMPUTABLE_PET_LEVEL);
+  const st = ensureSchemeBCurve();
   if (lv < PET_XP_SCHEME_B_PARAMS.lowBreakpoint) {
-    const st = ensureSchemeBCurve();
     return st.prefixLowCumXp[lv + 1] - st.prefixLowCumXp[lv];
   }
-  return getPetCumulativeXpBigInt(lv + 1) - getPetCumulativeXpBigInt(lv);
+  const S = CURVE_FP_SCALE;
+  const lvBig = BigInt(lv);
+  const lnL = lnIntFixedPoint(lvBig, S, st.ln2Scaled40);
+  const linearTerm = BigInt(PET_XP_SCHEME_B_PARAMS.linearCoeff) * lvBig * S;
+  if (lv < PET_XP_SCHEME_B_PARAMS.midBreakpoint) {
+    const powP = expFixedPoint((st.p2Scaled40 * lnL) / S, S, st.ln2Scaled40);
+    return ((st.c2Scaled40 * powP) / S + linearTerm) / S;
+  }
+  const powP = expFixedPoint((st.p3Scaled40 * lnL) / S, S, st.ln2Scaled40);
+  return ((st.c3Scaled40 * powP) / S + linearTerm) / S;
 }
 
 /**
- * Exact BigInt XP needed to advance from `startLevel` to `targetLevel` (>= startLevel).
+ * Computes BigInt XP needed to advance from `startLevel` to `targetLevel` (>= startLevel).
+ * - Within [1, 10,000] OR for spans <= EXACT_PET_XP_SPAN_LIMIT (500 levels): 100% exact sum of xpForPetLevelBigInt(L).
+ * - Larger spans (> 500 levels above 10,000): uses Euler-Maclaurin continuous approximation.
  */
 export function xpBetweenPetLevelsBigInt(startLevel: number, targetLevel: number): bigint {
   const a = sanitizeCurveLevelInput(startLevel);
   const b = sanitizeCurveLevelInput(targetLevel);
   if (b <= a) return 0n;
+  if (b <= PET_XP_SCHEME_B_PARAMS.lowBreakpoint) {
+    const st = ensureSchemeBCurve();
+    return st.prefixLowCumXp[b] - st.prefixLowCumXp[a];
+  }
+  if (b - a <= EXACT_PET_XP_SPAN_LIMIT) {
+    let exactSum = 0n;
+    for (let lv = a; lv < b; lv++) {
+      exactSum += xpForPetLevelBigInt(lv);
+    }
+    return exactSum;
+  }
   return getPetCumulativeXpBigInt(b) - getPetCumulativeXpBigInt(a);
 }
 
@@ -1125,8 +1282,9 @@ export interface PetTotalXpSolveResult {
 }
 
 /**
- * Binary-searches maximum reachable pet level from cumulative `totalXp` (from Lv.1),
- * strictly validated in BigInt and bounded by `maxLevelCap` (default: MAX_COMPUTABLE_PET_LEVEL).
+ * Binary-searches reachable pet level from cumulative `totalXp` (from Lv.1),
+ * bounded by `maxLevelCap` (default: MAX_COMPUTABLE_PET_LEVEL = Number.MAX_SAFE_INTEGER),
+ * with bounded local exact single-level floor invariant enforcement when below cap.
  */
 export function getPetLevelFromTotalXpBigInt(
   totalXp: bigint,
@@ -1171,15 +1329,27 @@ export function getPetLevelFromTotalXpBigInt(
     }
   }
 
-  const consumed = getPetCumulativeXpBigInt(lo);
-  const rem = safeTotal - consumed;
+  let consumed = getPetCumulativeXpBigInt(lo);
+  while (lo > 1 && safeTotal < consumed) {
+    lo -= 1;
+    consumed -= xpForPetLevelBigInt(lo);
+  }
+  let rem = safeTotal - consumed;
+  let nextReq = xpForPetLevelBigInt(lo);
+  while (lo < cap && rem >= nextReq) {
+    rem -= nextReq;
+    lo += 1;
+    nextReq = xpForPetLevelBigInt(lo);
+  }
+
+  const reached = lo >= cap;
   return {
     level: lo,
     remainingXp: rem,
-    nextLevelXp: xpForPetLevelBigInt(lo),
-    overflowXp: 0n,
+    nextLevelXp: nextReq,
+    overflowXp: reached ? rem : 0n,
     totalXp: safeTotal,
-    cappedAtMax: false,
+    cappedAtMax: reached,
   };
 }
 
@@ -1192,7 +1362,9 @@ export interface PetLevelUpSolveResult {
 
 /**
  * Batch BigInt level-up solver from `(startLevel, startXp)` adding `addXp` up to `maxLevelCap`.
- * Uses O(1) fast paths + BigInt exponential probe + BigInt binary search (zero multi-million while loops).
+ * - Single/small spans (<= 2 steps or total span <= 500) are exact term-by-term against authoritative floor(f(L)).
+ * - Million/billion-level spans use O(log N) EM exponential probe + binary search + bounded local exact floor repair
+ *   guaranteeing 0 <= nextXp < xpForPetLevelBigInt(nextLevel) when below cap and strict idempotency.
  */
 export function solvePetLevelUpBigInt(
   startLevelRaw: number,
@@ -1244,7 +1416,25 @@ export function solvePetLevelUpBigInt(
     };
   }
 
-  // Compute exact BigInt cumulative baseline at startLv once, then compare total target against C(mid)
+  // Exact direct path if total achievable span is strictly bounded (<= 500 levels)
+  if (cap - startLv <= EXACT_PET_XP_SPAN_LIMIT) {
+    let lv = startLv;
+    let rem = availXp;
+    while (lv < cap) {
+      const req = xpForPetLevelBigInt(lv);
+      if (rem < req) break;
+      rem -= req;
+      lv += 1;
+    }
+    return {
+      nextLevel: lv,
+      nextXp: rem,
+      levelsGained: lv - startLv,
+      reachedCap: lv >= cap,
+    };
+  }
+
+  // Large-span O(log N) binary search via Euler-Maclaurin approximation + local exact boundary repair
   const startCum = getPetCumulativeXpBigInt(startLv);
   const targetTotal = startCum + availXp;
   const capCum = getPetCumulativeXpBigInt(cap);
@@ -1257,19 +1447,23 @@ export function solvePetLevelUpBigInt(
     };
   }
 
-  // Exponential probe from startLv to tighten binary search bracket
+  // Exponential probe from startLv guaranteeing lo <= target < hi (or lo === cap - 1)
   let lo = startLv + 1;
   let step = 1;
-  while (lo + step < cap) {
-    const probe = lo + step;
+  while (true) {
+    const remainingToCap = cap - 1 - lo;
+    if (remainingToCap <= 0) break;
+    const clampedStep = step >= remainingToCap ? remainingToCap : step;
+    const probe = lo + clampedStep;
     if (getPetCumulativeXpBigInt(probe) <= targetTotal) {
       lo = probe;
-      step *= 2;
+      if (clampedStep === remainingToCap) break;
+      step = step <= MAX_COMPUTABLE_PET_LEVEL / 2 ? step * 2 : MAX_COMPUTABLE_PET_LEVEL;
     } else {
       break;
     }
   }
-  let hi = Math.min(cap - 1, lo + step);
+  let hi = lo >= cap - 1 ? cap - 1 : Math.min(cap - 1, lo + step);
 
   while (lo < hi) {
     const mid = lo + Math.floor((hi - lo + 1) / 2);
@@ -1280,12 +1474,28 @@ export function solvePetLevelUpBigInt(
     }
   }
 
-  const finalCum = getPetCumulativeXpBigInt(lo);
+  let consumed =
+    lo - startLv <= EXACT_PET_XP_SPAN_LIMIT
+      ? xpBetweenPetLevelsBigInt(startLv, lo)
+      : getPetCumulativeXpBigInt(lo) - startCum;
+
+  while (lo > startLv && availXp < consumed) {
+    lo -= 1;
+    consumed -= xpForPetLevelBigInt(lo);
+  }
+  let nextXp = availXp - consumed;
+  while (lo < cap) {
+    const req = xpForPetLevelBigInt(lo);
+    if (nextXp < req) break;
+    nextXp -= req;
+    lo += 1;
+  }
+
   return {
     nextLevel: lo,
-    nextXp: targetTotal - finalCum,
+    nextXp,
     levelsGained: Math.max(0, lo - startLv),
-    reachedCap: false,
+    reachedCap: lo >= cap,
   };
 }
 
