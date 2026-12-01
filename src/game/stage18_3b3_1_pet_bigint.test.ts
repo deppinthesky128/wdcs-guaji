@@ -18,6 +18,7 @@ import {
   getPetXpAnomalyLog,
   getPetXpBigInt,
   MAX_PET_XP_BIGINT,
+  PetXpPersistenceOverflowError,
   serializePetXp,
   setPetXpBigInt,
   subtractPetXp,
@@ -35,11 +36,14 @@ import { decryptSavePayload, encryptSavePayload } from './systems/saveCrypto';
 import {
   createInitialGameState,
   exportEncryptedSave,
+  exportEncryptedSaveDetailed,
+  getLastSaveFailureReason,
   importEncryptedSave,
   loadGameFromStorage,
   parseSaveJson,
   saveGameToStorage,
   serializeGameStateToJson,
+  trySaveGameToStorage,
 } from './systems/saveSystem';
 import { computeDerivedStats } from './systems/statsSystem';
 import type { GameState, PetInstance } from './types';
@@ -60,6 +64,8 @@ interface MigrationCsvRow {
   strategy: string;
   exceeds_safe_integer: boolean;
   legacy_precision_lost: boolean;
+  precision_provenance: string;
+  warning_code: string;
   anomaly_logged: boolean;
   idempotent_match: boolean;
   passed: boolean;
@@ -162,6 +168,8 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
     strategy: s01.petXpMigrationSummary?.records[0]?.strategy ?? '',
     exceeds_safe_integer: false,
     legacy_precision_lost: false,
+    precision_provenance: s01.petXpMigrationSummary?.records[0]?.precisionProvenance ?? 'exact',
+    warning_code: s01.petXpMigrationSummary?.records[0]?.warning ?? '',
     anomaly_logged: getPetXpAnomalyLog().length > 0,
     idempotent_match: idem01,
     passed: true,
@@ -192,6 +200,8 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
     strategy: s02.petXpMigrationSummary?.records[0]?.strategy ?? '',
     exceeds_safe_integer: false,
     legacy_precision_lost: false,
+    precision_provenance: s02.petXpMigrationSummary?.records[0]?.precisionProvenance ?? 'exact',
+    warning_code: s02.petXpMigrationSummary?.records[0]?.warning ?? '',
     anomaly_logged: getPetXpAnomalyLog().length > 0,
     idempotent_match: idem02,
     passed: true,
@@ -204,6 +214,7 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
   assert.equal(maxSafeDetail.strategy, 'safe_integer_number');
   assert.equal(maxSafeDetail.exceedsSafeInteger, false);
   assert.equal(maxSafeDetail.legacyPrecisionLost, false);
+  assert.equal(maxSafeDetail.precisionProvenance, 'exact');
   const s03 = parseSaveJson(
     buildRawLegacySaveJson({
       activePetId: 'pet_bamboo_hound',
@@ -211,7 +222,6 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
     })
   );
   assert.ok(s03);
-  // Frozen B-3-1 cap at MAX_PET_LEVEL = 99 settles excess into Lv.99 with xp=0n; verify raw migrator kept exact MAX_SAFE_INTEGER
   assert.equal(s03.pets.owned.pet_bamboo_hound.level, MAX_PET_LEVEL);
   assert.equal(s03.petXpMigrationSummary?.records[0]?.migratedDecimal, String(Number.MAX_SAFE_INTEGER));
   assert.equal(s03.petXpMigrationSummary?.records[0]?.legacyPrecisionLost, false);
@@ -229,18 +239,21 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
     strategy: s03.petXpMigrationSummary?.records[0]?.strategy ?? '',
     exceeds_safe_integer: false,
     legacy_precision_lost: false,
+    precision_provenance: s03.petXpMigrationSummary?.records[0]?.precisionProvenance ?? 'exact',
+    warning_code: s03.petXpMigrationSummary?.records[0]?.warning ?? '',
     anomaly_logged: getPetXpAnomalyLog().length > 0,
     idempotent_match: idem03,
     passed: true,
   });
 
-  // MIG-04: Unsafe legacy Number > MAX_SAFE_INTEGER (1e20) -> explicit legacy_precision_lost + anomaly log
+  // MIG-04: Unsafe legacy Number > MAX_SAFE_INTEGER (1e20) -> confirmed_number_precision_lost + anomaly log
   clearPetXpAnomalyLog();
   const unsafeNum = 1e20;
   const unsafeExpected = BigInt(unsafeNum).toString(10);
   const unsafeDetail = deserializePetXpDetailed(unsafeNum);
   assert.equal(unsafeDetail.exceedsSafeInteger, true);
   assert.equal(unsafeDetail.legacyPrecisionLost, true);
+  assert.equal(unsafeDetail.precisionProvenance, 'confirmed_number_precision_lost');
   assert.equal(unsafeDetail.strategy, 'unsafe_number_legacy_precision_lost');
   assert.equal(unsafeDetail.warning, 'legacy_precision_lost');
   const s04 = parseSaveJson(
@@ -251,8 +264,10 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
   );
   assert.ok(s04);
   assert.equal(s04.petXpMigrationSummary?.unsafeNumberCount, 1);
+  assert.equal(s04.petXpMigrationSummary?.confirmedPrecisionLossCount, 1);
   assert.equal(s04.petXpMigrationSummary?.precisionRiskCount, 1);
   assert.equal(s04.petXpMigrationSummary?.records[0]?.legacyPrecisionLost, true);
+  assert.equal(s04.petXpMigrationSummary?.records[0]?.precisionProvenance, 'confirmed_number_precision_lost');
   assert.equal(s04.petXpMigrationSummary?.records[0]?.warning, 'legacy_precision_lost');
   assert.equal(s04.petXpMigrationSummary?.records[0]?.migratedDecimal, unsafeExpected);
   assert.ok(getPetXpAnomalyLog().some((e) => e.warning === 'legacy_precision_lost'));
@@ -260,7 +275,7 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
   assert.equal(idem04, true);
   migrationCsvRows.push({
     case_id: 'MIG-04',
-    description: 'Unsafe Number 1e20 > MAX_SAFE_INTEGER flags legacy_precision_lost and logs anomaly',
+    description: 'Confirmed unsafe Number 1e20 > MAX_SAFE_INTEGER flags legacy_precision_lost and logs anomaly',
     pet_id: 'pet_iron_ape',
     input_type: 'number',
     input_raw: '1e+20',
@@ -270,6 +285,8 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
     strategy: s04.petXpMigrationSummary?.records[0]?.strategy ?? '',
     exceeds_safe_integer: true,
     legacy_precision_lost: true,
+    precision_provenance: 'confirmed_number_precision_lost',
+    warning_code: s04.petXpMigrationSummary?.records[0]?.warning ?? '',
     anomaly_logged: getPetXpAnomalyLog().length > 0,
     idempotent_match: idem04,
     passed: true,
@@ -286,6 +303,7 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
   assert.ok(s05);
   assert.equal(getPetXpBigInt(s05.pets.owned.pet_bamboo_hound), 987n);
   assert.equal(s05.petXpMigrationSummary?.records[0]?.strategy, 'fractional_number_floored');
+  assert.equal(s05.petXpMigrationSummary?.records[0]?.precisionProvenance, 'fractional_truncated');
   assert.ok(getPetXpAnomalyLog().length > 0);
   const idem05 = assertNormalizeIdempotent(s05);
   migrationCsvRows.push({
@@ -300,18 +318,23 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
     strategy: s05.petXpMigrationSummary?.records[0]?.strategy ?? '',
     exceeds_safe_integer: false,
     legacy_precision_lost: false,
+    precision_provenance: 'fractional_truncated',
+    warning_code: s05.petXpMigrationSummary?.records[0]?.warning ?? '',
     anomaly_logged: true,
     idempotent_match: idem05,
     passed: true,
   });
 
-  // MIG-06: Scientific string "1.25e20"
+  // MIG-06: Scientific string "1.25e20" (R1-02: exact decimal value, precisionRisk=true, legacyPrecisionLost=false!)
   clearPetXpAnomalyLog();
   const sciStr = '1.25e20';
   const sciDetail = deserializePetXpDetailed(sciStr);
   assert.equal(sciDetail.xp, 125000000000000000000n);
   assert.equal(sciDetail.strategy, 'scientific_string_migration');
-  assert.equal(sciDetail.legacyPrecisionLost, true);
+  assert.equal(sciDetail.precisionRisk, true);
+  assert.equal(sciDetail.legacyPrecisionLost, false);
+  assert.equal(sciDetail.precisionProvenance, 'unknown_source_scientific');
+  assert.equal(sciDetail.warning, 'scientific_string_unknown_provenance');
   const s06 = parseSaveJson(
     buildRawLegacySaveJson({
       activePetId: 'pet_flame_qilin',
@@ -320,11 +343,14 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
   );
   assert.ok(s06);
   assert.equal(s06.petXpMigrationSummary?.records[0]?.migratedDecimal, '125000000000000000000');
-  assert.ok(getPetXpAnomalyLog().length > 0);
+  assert.equal(s06.petXpMigrationSummary?.records[0]?.legacyPrecisionLost, false);
+  assert.equal(s06.petXpMigrationSummary?.unknownProvenanceCount, 1);
+  assert.equal(s06.petXpMigrationSummary?.confirmedPrecisionLossCount, 0);
+  assert.ok(getPetXpAnomalyLog().some((e) => e.warning === 'scientific_string_unknown_provenance'));
   const idem06 = assertNormalizeIdempotent(s06);
   migrationCsvRows.push({
     case_id: 'MIG-06',
-    description: 'Legacy scientific notation string "1.25e20" migrates accurately and flags risk',
+    description: 'Scientific string "1.25e20" migrates accurately with unknown provenance risk (not confirmed precision loss)',
     pet_id: 'pet_flame_qilin',
     input_type: 'string',
     input_raw: sciStr,
@@ -333,7 +359,9 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
     format_version_after: s06.petXpFormatVersion ?? 0,
     strategy: s06.petXpMigrationSummary?.records[0]?.strategy ?? '',
     exceeds_safe_integer: true,
-    legacy_precision_lost: true,
+    legacy_precision_lost: false,
+    precision_provenance: 'unknown_source_scientific',
+    warning_code: s06.petXpMigrationSummary?.records[0]?.warning ?? '',
     anomaly_logged: true,
     idempotent_match: idem06,
     passed: true,
@@ -346,6 +374,7 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
   assert.equal(decDetail.xp, 10n ** 30n + 1n);
   assert.equal(decDetail.strategy, 'decimal_string');
   assert.equal(decDetail.legacyPrecisionLost, false);
+  assert.equal(decDetail.precisionProvenance, 'exact');
   const s07 = parseSaveJson(
     buildRawLegacySaveJson(
       {
@@ -370,6 +399,8 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
     strategy: decDetail.strategy,
     exceeds_safe_integer: true,
     legacy_precision_lost: false,
+    precision_provenance: 'exact',
+    warning_code: '',
     anomaly_logged: getPetXpAnomalyLog().length > 0,
     idempotent_match: idem07,
     passed: true,
@@ -405,6 +436,8 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
     strategy: s08.petXpMigrationSummary?.records[0]?.strategy ?? '',
     exceeds_safe_integer: false,
     legacy_precision_lost: false,
+    precision_provenance: 'sanitized_invalid',
+    warning_code: s08.petXpMigrationSummary?.records[0]?.warning ?? '',
     anomaly_logged: true,
     idempotent_match: idem08,
     passed: true,
@@ -440,6 +473,8 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
     strategy: s09.petXpMigrationSummary?.records[0]?.strategy ?? '',
     exceeds_safe_integer: false,
     legacy_precision_lost: false,
+    precision_provenance: 'sanitized_invalid',
+    warning_code: s09.petXpMigrationSummary?.records[0]?.warning ?? '',
     anomaly_logged: true,
     idempotent_match: idem09,
     passed: true,
@@ -471,6 +506,8 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
     strategy: s10a.petXpMigrationSummary?.records[0]?.strategy ?? '',
     exceeds_safe_integer: false,
     legacy_precision_lost: false,
+    precision_provenance: 'exact',
+    warning_code: s10a.petXpMigrationSummary?.records[0]?.warning ?? '',
     anomaly_logged: getPetXpAnomalyLog().length > 0,
     idempotent_match: idem10,
     passed: true,
@@ -506,6 +543,8 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
     strategy: 'mixed_migration_with_purge',
     exceeds_safe_integer: false,
     legacy_precision_lost: false,
+    precision_provenance: 'exact',
+    warning_code: '',
     anomaly_logged: getPetXpAnomalyLog().length > 0,
     idempotent_match: idem11,
     passed: true,
@@ -523,7 +562,6 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
   if (!imp12b.ok) throw new Error('Expected imp12b.ok');
   assert.deepEqual(imp12b.state.pets, imp12a.state.pets);
 
-  // Verify localStorage saveGameToStorage / loadGameFromStorage path in mock environment
   const memStorage = new Map<string, string>();
   const origLocalStorage = (globalThis as { localStorage?: unknown }).localStorage;
   (globalThis as { localStorage?: unknown }).localStorage = {
@@ -563,10 +601,256 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
     strategy: 'decimal_string',
     exceeds_safe_integer: false,
     legacy_precision_lost: false,
+    precision_provenance: 'exact',
+    warning_code: '',
     anomaly_logged: false,
     idempotent_match: true,
     passed: true,
   });
+});
+
+test('B31-R1-SCI-01..09: Scientific notation edge cases parsed cleanly by resolved integer value before cap check', () => {
+  const cases: {
+    id: string;
+    raw: string;
+    expectedXp: bigint;
+    expectedOk: boolean;
+    expectedStrategy: string;
+    expectedProvenance: string;
+    expectedWarning: string;
+  }[] = [
+    {
+      id: 'SCI-01',
+      raw: '0e100',
+      expectedXp: 0n,
+      expectedOk: true,
+      expectedStrategy: 'scientific_string_migration',
+      expectedProvenance: 'unknown_source_scientific',
+      expectedWarning: 'scientific_string_unknown_provenance',
+    },
+    {
+      id: 'SCI-02',
+      raw: '0.01e61',
+      expectedXp: 10n ** 59n,
+      expectedOk: true,
+      expectedStrategy: 'scientific_string_migration',
+      expectedProvenance: 'unknown_source_scientific',
+      expectedWarning: 'scientific_string_unknown_provenance',
+    },
+    {
+      id: 'SCI-03',
+      raw: '0.1e61',
+      expectedXp: 10n ** 60n,
+      expectedOk: true,
+      expectedStrategy: 'scientific_string_migration',
+      expectedProvenance: 'unknown_source_scientific',
+      expectedWarning: 'scientific_string_unknown_provenance',
+    },
+    {
+      id: 'SCI-04',
+      raw: '1.25e20',
+      expectedXp: 125000000000000000000n,
+      expectedOk: true,
+      expectedStrategy: 'scientific_string_migration',
+      expectedProvenance: 'unknown_source_scientific',
+      expectedWarning: 'scientific_string_unknown_provenance',
+    },
+    {
+      id: 'SCI-05',
+      raw: '1e61',
+      expectedXp: MAX_PET_XP_BIGINT,
+      expectedOk: false,
+      expectedStrategy: 'clamped_overflow',
+      expectedProvenance: 'clamped_overflow',
+      expectedWarning: 'scientific_string_exceeds_max_clamped',
+    },
+    {
+      id: 'SCI-06',
+      raw: '1e-3',
+      expectedXp: 0n,
+      expectedOk: true,
+      expectedStrategy: 'scientific_string_migration',
+      expectedProvenance: 'fractional_truncated',
+      expectedWarning: 'scientific_string_fraction_truncated',
+    },
+    {
+      id: 'SCI-07',
+      raw: '1234e-2',
+      expectedXp: 12n,
+      expectedOk: true,
+      expectedStrategy: 'scientific_string_migration',
+      expectedProvenance: 'fractional_truncated',
+      expectedWarning: 'scientific_string_fraction_truncated',
+    },
+    {
+      id: 'SCI-08',
+      raw: '00.010e61',
+      expectedXp: 10n ** 59n,
+      expectedOk: true,
+      expectedStrategy: 'scientific_string_migration',
+      expectedProvenance: 'unknown_source_scientific',
+      expectedWarning: 'scientific_string_unknown_provenance',
+    },
+    {
+      id: 'SCI-09',
+      raw: '1.01e60',
+      expectedXp: MAX_PET_XP_BIGINT,
+      expectedOk: false,
+      expectedStrategy: 'clamped_overflow',
+      expectedProvenance: 'clamped_overflow',
+      expectedWarning: 'scientific_string_exceeds_max_clamped',
+    },
+  ];
+
+  for (const c of cases) {
+    clearPetXpAnomalyLog();
+    const auditSink: ReturnType<typeof deserializePetXpDetailed>[] = [];
+    const parsed = deserializePetXp(c.raw, auditSink);
+    const detail = auditSink[0];
+    assert.equal(parsed, c.expectedXp, `Failed ${c.id} for raw="${c.raw}"`);
+    assert.equal(detail.ok, c.expectedOk, `${c.id} ok mismatch`);
+    assert.equal(detail.strategy, c.expectedStrategy, `${c.id} strategy mismatch`);
+    assert.equal(detail.legacyPrecisionLost, false, `${c.id} must NOT claim confirmed legacyPrecisionLost`);
+    assert.equal(detail.precisionProvenance, c.expectedProvenance, `${c.id} provenance mismatch`);
+    assert.equal(detail.warning, c.expectedWarning, `${c.id} warning mismatch`);
+
+    migrationCsvRows.push({
+      case_id: c.id,
+      description: `R1-01/R1-02 scientific string parse "${c.raw}"`,
+      pet_id: 'pet_flame_qilin',
+      input_type: 'string_scientific',
+      input_raw: c.raw,
+      expected_xp_decimal: c.expectedXp.toString(10),
+      actual_xp_decimal: parsed.toString(10),
+      format_version_after: CURRENT_PET_XP_FORMAT_VERSION,
+      strategy: detail.strategy,
+      exceeds_safe_integer: detail.exceedsSafeInteger,
+      legacy_precision_lost: detail.legacyPrecisionLost,
+      precision_provenance: detail.precisionProvenance,
+      warning_code: detail.warning ?? '',
+      anomaly_logged: detail.warning !== undefined,
+      idempotent_match: true,
+      passed: parsed === c.expectedXp && detail.legacyPrecisionLost === false,
+    });
+  }
+});
+
+test('B31-R1-OVERFLOW-01..07: Overflow protection across add/set/serialize/localStorage/WDCS1 and 1e40+1 non-regression', () => {
+  // 1. Overflow into addPetXp (both bigint and huge float)
+  clearPetXpAnomalyLog();
+  const addPet: PetInstance = { id: 'pet_flame_qilin', level: 50, xp: 10n ** 60n - 5n, stageTier: 2 };
+  const addRes1 = addPetXp(addPet, 100n);
+  assert.equal(addRes1.clamped, true);
+  assert.equal(addRes1.nextXp, MAX_PET_XP_BIGINT);
+  assert.equal(addRes1.requestedXp, 10n ** 60n + 95n);
+  assert.equal(addPet.xp, MAX_PET_XP_BIGINT);
+  assert.ok(getPetXpAnomalyLog().some((e) => e.strategy === 'clamped_overflow'));
+
+  clearPetXpAnomalyLog();
+  const addFloatPet: PetInstance = { id: 'pet_flame_qilin', level: 50, xp: 0n, stageTier: 2 };
+  const addRes2 = addPetXp(addFloatPet, 1e65);
+  assert.equal(addRes2.clamped, true);
+  assert.equal(addRes2.nextXp, MAX_PET_XP_BIGINT);
+  assert.ok(getPetXpAnomalyLog().some((e) => e.warning === 'delta_clamped_to_max_bigint'));
+
+  // 2. Overflow into setPetXpBigInt
+  clearPetXpAnomalyLog();
+  const setPet: PetInstance = { id: 'pet_iron_ape', level: 10, xp: 50n, stageTier: 1 };
+  const setRes = setPetXpBigInt(setPet, 10n ** 60n + 999n);
+  assert.equal(setRes.clamped, true);
+  assert.equal(setRes.nextXp, MAX_PET_XP_BIGINT);
+  assert.equal(setRes.requestedXp, 10n ** 60n + 999n);
+  assert.equal(setRes.warning, 'xp_clamped_to_max_bigint');
+  assert.ok(getPetXpAnomalyLog().some((e) => e.context === 'setPetXpBigInt' && e.strategy === 'clamped_overflow'));
+
+  // 3. Overflow into serialization interfaces (serializePetXp & serializeGameStateToJson) MUST refuse silent clamp
+  clearPetXpAnomalyLog();
+  const overflowXp = 10n ** 60n + 12345n;
+  assert.throws(
+    () => serializePetXp(overflowXp),
+    (err: unknown) => err instanceof PetXpPersistenceOverflowError && err.rawRepresentation === overflowXp.toString(10)
+  );
+  const badState = makeBaseState('超限持久化拒绝测试');
+  checkAndGrantPets(badState);
+  (badState.pets.owned.pet_flame_qilin as { xp: unknown }).xp = overflowXp;
+  assert.throws(
+    () => serializeGameStateToJson(badState),
+    (err: unknown) => err instanceof PetXpPersistenceOverflowError
+  );
+  // Runtime value must remain completely untouched (not silently clamped!)
+  assert.equal(badState.pets.owned.pet_flame_qilin.xp, overflowXp);
+
+  // 4. Overflow into localStorage save path (saveGameToStorage & trySaveGameToStorage)
+  const memStorage = new Map<string, string>();
+  const origLocalStorage = (globalThis as { localStorage?: unknown }).localStorage;
+  (globalThis as { localStorage?: unknown }).localStorage = {
+    getItem: (k: string) => memStorage.get(k) ?? null,
+    setItem: (k: string, v: string) => {
+      memStorage.set(k, v);
+    },
+    removeItem: (k: string) => {
+      memStorage.delete(k);
+    },
+  };
+  try {
+    // First write a legitimate 1e40+1 save (covers #7 concurrently + verifies prior save not clobbered)
+    const goodState = makeBaseState('正常大数保存');
+    checkAndGrantPets(goodState);
+    setPetXpBigInt(goodState.pets.owned.pet_flame_qilin, 10n ** 40n + 1n);
+    assert.equal(trySaveGameToStorage(goodState).ok, true);
+    assert.equal(saveGameToStorage(goodState), true);
+    const prevSavedCipher = memStorage.get('wudao_changshenglu_save_v1');
+    assert.ok(prevSavedCipher && prevSavedCipher.startsWith('WDCS1.'));
+
+    // Now attempt to persist overflow state -> must fail explicitly without touching localStorage or runtime state
+    clearPetXpAnomalyLog();
+    assert.equal(saveGameToStorage(badState), false);
+    const tryRes = trySaveGameToStorage(badState);
+    assert.equal(tryRes.ok, false);
+    if (!tryRes.ok) {
+      assert.ok(tryRes.reason.includes(overflowXp.toString(10)));
+    }
+    assert.ok(getLastSaveFailureReason()?.includes(overflowXp.toString(10)));
+    assert.equal(memStorage.get('wudao_changshenglu_save_v1'), prevSavedCipher);
+    assert.equal(badState.pets.owned.pet_flame_qilin.xp, overflowXp);
+
+    // 5. Overflow into WDCS1 export path (exportEncryptedSave & exportEncryptedSaveDetailed)
+    assert.throws(
+      () => exportEncryptedSave(badState),
+      (err: unknown) => err instanceof PetXpPersistenceOverflowError
+    );
+    const expDetailed = exportEncryptedSaveDetailed(badState);
+    assert.equal(expDetailed.ok, false);
+    if (!expDetailed.ok) {
+      assert.ok(expDetailed.reason.includes(overflowXp.toString(10)));
+    }
+    assert.equal(badState.pets.owned.pet_flame_qilin.xp, overflowXp);
+
+    // 6. Traceable audit log entry after rejection
+    const rejectEntries = getPetXpAnomalyLog().filter(
+      (e) => e.strategy === 'persistence_rejected_overflow' && e.warning === 'pet_xp_exceeds_max_persistence_rejected'
+    );
+    assert.ok(rejectEntries.length >= 2);
+    assert.ok(rejectEntries.every((e) => e.rawRepresentation.includes(overflowXp.toString(10)) && e.maxAllowed === MAX_PET_XP_BIGINT.toString(10)));
+
+    // 7. Confirm 1e40 + 1 exports & roundtrips completely unaffected
+    const validExport = exportEncryptedSaveDetailed(goodState);
+    assert.equal(validExport.ok, true);
+    if (validExport.ok) {
+      const dec = decryptSavePayload(validExport.token);
+      assert.equal(dec.ok, true);
+      if (dec.ok) {
+        const obj = JSON.parse(dec.plainJson) as { pets: { owned: Record<string, { xp: unknown }> } };
+        assert.equal(obj.pets.owned.pet_flame_qilin.xp, (10n ** 40n + 1n).toString(10));
+      }
+    }
+  } finally {
+    if (origLocalStorage === undefined) {
+      delete (globalThis as { localStorage?: unknown }).localStorage;
+    } else {
+      (globalThis as { localStorage?: unknown }).localStorage = origLocalStorage;
+    }
+  }
 });
 
 test('B31-PREC-01..05: High-precision BigInt arithmetic, +1n conservation, JSON/WDCS1 roundtrip across 1e15..1e40', () => {

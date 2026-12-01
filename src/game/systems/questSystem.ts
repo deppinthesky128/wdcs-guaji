@@ -13,10 +13,12 @@ import {
   deserializePetXpDetailed,
   formatPetXpCompact,
   getPetXpBigInt,
+  PetXpPersistenceOverflowError,
   serializePetXp,
   setPetXpBigInt,
   subtractPetXp,
   toPetXpMigrationRecord,
+  validatePetXpPersistence,
 } from './petXpSystem';
 import { syncAllWorldLore } from './characterAppearanceSystem';
 import { grantPlotFlag } from './plotProgressSystem';
@@ -31,9 +33,11 @@ export {
   deserializePetXpDetailed,
   formatPetXpCompact,
   getPetXpBigInt,
+  PetXpPersistenceOverflowError,
   serializePetXp,
   setPetXpBigInt,
   subtractPetXp,
+  validatePetXpPersistence,
 };
 
 export function appendLog(
@@ -300,6 +304,10 @@ export function normalizePetsState(state: GameState): void {
       safeIntegerCount: migrationRecords.filter((r) => r.strategy === 'safe_integer_number').length,
       unsafeNumberCount: migrationRecords.filter(
         (r) => r.strategy === 'unsafe_number_legacy_precision_lost'
+      ).length,
+      confirmedPrecisionLossCount: migrationRecords.filter((r) => r.legacyPrecisionLost).length,
+      unknownProvenanceCount: migrationRecords.filter(
+        (r) => r.precisionProvenance === 'unknown_source_scientific'
       ).length,
       precisionRiskCount: migrationRecords.filter((r) => r.precisionRisk).length,
       invalidCount: migrationRecords.filter((r) => r.strategy === 'invalid_reset_zero').length,

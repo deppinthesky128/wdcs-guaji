@@ -14,7 +14,12 @@ import {
   MOD_PACKS,
   normalizeModRealmFreezeState,
 } from './modSystem';
-import { CURRENT_PET_XP_FORMAT_VERSION, serializePetXp } from './petXpSystem';
+import {
+  CURRENT_PET_XP_FORMAT_VERSION,
+  PetXpPersistenceOverflowError,
+  serializePetXp,
+  validatePetXpPersistence,
+} from './petXpSystem';
 import { acceptQuest, appendLog, normalizePetsState, syncUnlockedMaps } from './questSystem';
 import { computeDerivedStats, sanitizePlayerAttributes } from './statsSystem';
 import { cloneTalentsState, createInitialTalentsState } from './talentsSystem';
@@ -259,6 +264,12 @@ export function createInitialGameState(playerName = '无名少侠', now = Date.n
   return state;
 }
 
+let lastSaveFailureReason: string | null = null;
+
+export function getLastSaveFailureReason(): string | null {
+  return lastSaveFailureReason;
+}
+
 export function serializeGameStateToJson(state: GameState): string {
   const serializedOwned: Record<string, unknown> = {};
   for (const [key, pet] of Object.entries(state.pets?.owned ?? {})) {
@@ -279,7 +290,14 @@ export function serializeGameStateToJson(state: GameState): string {
   return JSON.stringify(payload, (_k, v) => (typeof v === 'bigint' ? v.toString(10) : v));
 }
 
-export function saveGameToStorage(state: GameState): boolean {
+export function trySaveGameToStorage(
+  state: GameState
+): { ok: true } | { ok: false; reason: string } {
+  const check = validatePetXpPersistence(state.pets?.owned, 'saveGameToStorage');
+  if (!check.ok) {
+    lastSaveFailureReason = check.overflowPets[0]?.reason ?? 'pet_xp_exceeds_max_persistence_rejected';
+    return { ok: false, reason: lastSaveFailureReason };
+  }
   try {
     const now = Date.now();
     const nextSaveCount = (state.autoSaveMeta?.saveCount ?? 0) + 1;
@@ -295,10 +313,21 @@ export function saveGameToStorage(state: GameState): boolean {
       lastResult: 'ok',
     };
     localStorage.setItem(SAVE_STORAGE_KEY, encryptSavePayload(serializeGameStateToJson(toSave)));
-    return true;
-  } catch {
-    return false;
+    lastSaveFailureReason = null;
+    return { ok: true };
+  } catch (err) {
+    lastSaveFailureReason =
+      err instanceof PetXpPersistenceOverflowError
+        ? err.message
+        : err instanceof Error
+          ? err.message
+          : 'storage_write_failed';
+    return { ok: false, reason: lastSaveFailureReason };
   }
+}
+
+export function saveGameToStorage(state: GameState): boolean {
+  return trySaveGameToStorage(state).ok;
 }
 
 export function hasSavedGame(): boolean {
@@ -341,8 +370,17 @@ export function clearSavedGame(): void {
 /**
  * Exports the game state as a tamper-evident encrypted WDCS1 save token.
  * Any modification to the token breaks HMAC-SHA256 verification on import.
+ * Refuses to silently truncate pet XP exceeding MAX_PET_XP_BIGINT (throws PetXpPersistenceOverflowError).
  */
 export function exportEncryptedSave(state: GameState): string {
+  const check = validatePetXpPersistence(state.pets?.owned, 'exportEncryptedSave');
+  if (!check.ok) {
+    throw new PetXpPersistenceOverflowError(
+      check.overflowPets[0]?.rawRepresentation ?? 'unknown',
+      undefined,
+      'exportEncryptedSave'
+    );
+  }
   if (isModEnabled(state, 'perfect_zhetian')) {
     snapshotModSaveBucket(state, 'perfect_zhetian');
   }
@@ -352,6 +390,19 @@ export function exportEncryptedSave(state: GameState): string {
     lastSavedAt: Date.now(),
   });
   return encryptSavePayload(plainJson);
+}
+
+export function exportEncryptedSaveDetailed(
+  state: GameState
+): { ok: true; token: string } | { ok: false; reason: string } {
+  try {
+    return { ok: true, token: exportEncryptedSave(state) };
+  } catch (err) {
+    return {
+      ok: false,
+      reason: err instanceof Error ? err.message : 'export_failed',
+    };
+  }
 }
 
 /**

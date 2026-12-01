@@ -567,15 +567,22 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
 
   // SETTINGS & SAVE MANAGEMENT
   const handleCopyExport = () => {
-    const token = exportEncryptedSave(state);
-    setImportText(token);
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(token).catch(() => {});
+    try {
+      const token = exportEncryptedSave(state);
+      setImportText(token);
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(token).catch(() => {});
+      }
+      setStatusMsg({
+        ok: true,
+        text: '加密存档码（WDCS1 防篡改格式）已导出至下方文本框并尝试复制到剪贴板。',
+      });
+    } catch (err) {
+      setStatusMsg({
+        ok: false,
+        text: err instanceof Error ? err.message : '导出存档失败：宠物经验数据超过合法上限。',
+      });
     }
-    setStatusMsg({
-      ok: true,
-      text: '加密存档码（WDCS1 防篡改格式）已导出至下方文本框并尝试复制到剪贴板。',
-    });
   };
 
   const handleImportSubmit = () => {

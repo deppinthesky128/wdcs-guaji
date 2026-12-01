@@ -1,10 +1,35 @@
-import type { PetInstance, PetXpMigrationRecord, PetXpMigrationStrategy } from '../types';
+import type {
+  PetInstance,
+  PetXpMigrationRecord,
+  PetXpMigrationStrategy,
+  PetXpPrecisionProvenance,
+} from '../types';
 
 export const CURRENT_PET_XP_FORMAT_VERSION = 1;
 export const MAX_PET_XP_DECIMAL_DIGITS = 80;
 export const MAX_PET_XP_BIGINT = 10n ** 60n;
 const MAX_SAFE_INT_BIGINT = BigInt(Number.MAX_SAFE_INTEGER);
 const MAX_PET_XP_FLOAT_UPPER = 1e60;
+const MAX_PET_XP_DIGITS_COUNT = MAX_PET_XP_BIGINT.toString(10).length; // 61 digits for 10^60
+
+export class PetXpPersistenceOverflowError extends Error {
+  public readonly rawRepresentation: string;
+  public readonly maxAllowed: bigint;
+  public readonly warning = 'pet_xp_exceeds_max_persistence_rejected';
+
+  constructor(
+    rawRepresentation: string,
+    maxAllowed: bigint = MAX_PET_XP_BIGINT,
+    context = 'serializePetXp'
+  ) {
+    super(
+      `[${context}] 灵兽经验 "${rawRepresentation}" 超过上限 ${maxAllowed.toString(10)}，已拒绝静默截断持久化，请核查异常数据。`
+    );
+    this.name = 'PetXpPersistenceOverflowError';
+    this.rawRepresentation = rawRepresentation;
+    this.maxAllowed = maxAllowed;
+  }
+}
 
 export interface PetXpDeserializationResult {
   xp: bigint;
@@ -14,6 +39,7 @@ export interface PetXpDeserializationResult {
   exceedsSafeInteger: boolean;
   precisionRisk: boolean;
   legacyPrecisionLost: boolean;
+  precisionProvenance: PetXpPrecisionProvenance;
   migrated: boolean;
   strategy: PetXpMigrationStrategy;
   normalizedDecimal: string;
@@ -25,6 +51,8 @@ export interface PetXpOperationResult {
   nextXp: bigint;
   deltaApplied: bigint;
   clamped: boolean;
+  requestedXp?: bigint;
+  rawInput?: string;
   warning?: string;
 }
 
@@ -34,6 +62,7 @@ export interface PetXpAnomalyEntry {
   rawRepresentation: string;
   strategy: PetXpMigrationStrategy;
   warning: string;
+  maxAllowed?: string;
 }
 
 const MAX_ANOMALY_LOG_ENTRIES = 200;
@@ -43,7 +72,8 @@ function recordPetXpAnomaly(
   context: string,
   rawRepresentation: string,
   strategy: PetXpMigrationStrategy,
-  warning: string
+  warning: string,
+  maxAllowed?: string
 ): void {
   petXpAnomalyLog.push({
     timestamp: Date.now(),
@@ -51,6 +81,7 @@ function recordPetXpAnomaly(
     rawRepresentation,
     strategy,
     warning,
+    ...(maxAllowed ? { maxAllowed } : {}),
   });
   if (petXpAnomalyLog.length > MAX_ANOMALY_LOG_ENTRIES) {
     petXpAnomalyLog.shift();
@@ -65,34 +96,94 @@ export function clearPetXpAnomalyLog(): void {
   petXpAnomalyLog.length = 0;
 }
 
-function parseScientificIntegerString(trimmed: string): {
+interface ParsedScientificResult {
+  matched: boolean;
   xp: bigint;
   clamped: boolean;
   ok: boolean;
-} {
-  const match = trimmed.match(/^(\d+)(?:\.(\d+))?[eE]\+?(\d+)$/);
-  if (!match) return { xp: 0n, clamped: false, ok: false };
+  fractionalTruncated: boolean;
+}
+
+/**
+ * R1-01: Parse coefficient, fractional part, and signed integer exponent FIRST to determine
+ * exact integer value before checking MAX_PET_XP_BIGINT (10n ** 60n).
+ * Never rejects solely on exponent magnitude before resolving the true coefficient/point shift.
+ */
+function parseScientificIntegerString(trimmed: string): ParsedScientificResult {
+  const match = trimmed.match(/^(\d+)(?:\.(\d+))?[eE]([+-]?\d+)$/);
+  if (!match) {
+    return { matched: false, xp: 0n, clamped: false, ok: false, fractionalTruncated: false };
+  }
   const intPart = match[1];
   const fracPart = match[2] ?? '';
-  const exp = Number(match[3]);
-  if (!Number.isSafeInteger(exp) || exp < 0) {
-    return { xp: 0n, clamped: false, ok: false };
+  const expStr = match[3];
+  const allDigits = intPart + fracPart;
+  const firstNonZero = allDigits.search(/[1-9]/);
+
+  // Zero coefficient ("0e100", "0.000e-50", etc.) is strictly 0n regardless of exponent
+  if (firstNonZero === -1) {
+    return { matched: true, xp: 0n, clamped: false, ok: true, fractionalTruncated: false };
   }
-  const integerDigitsCount = intPart.length + exp;
-  if (integerDigitsCount > MAX_PET_XP_DECIMAL_DIGITS || exp > 60) {
-    return { xp: MAX_PET_XP_BIGINT, clamped: true, ok: false };
+
+  const exp = Number(expStr);
+  if (!Number.isSafeInteger(exp)) {
+    if (expStr.startsWith('-')) {
+      return { matched: true, xp: 0n, clamped: false, ok: true, fractionalTruncated: true };
+    }
+    return {
+      matched: true,
+      xp: MAX_PET_XP_BIGINT,
+      clamped: true,
+      ok: false,
+      fractionalTruncated: false,
+    };
   }
-  const digits = intPart + fracPart;
-  const shift = exp - fracPart.length;
-  const decimalStr =
-    shift >= 0
-      ? digits + '0'.repeat(shift)
-      : digits.slice(0, Math.max(0, digits.length + shift)) || '0';
-  const parsed = BigInt(decimalStr);
+
+  // Shifted decimal point position relative to start of allDigits
+  const decPos = intPart.length + exp;
+
+  // All non-zero digits fall into the fractional part (< 1, e.g. "1e-3", "0.05e1")
+  if (decPos <= firstNonZero) {
+    return { matched: true, xp: 0n, clamped: false, ok: true, fractionalTruncated: true };
+  }
+
+  const significantIntDigits = decPos - firstNonZero;
+  const hasTrailingNonZeroFraction =
+    decPos < allDigits.length && /[1-9]/.test(allDigits.slice(decPos));
+
+  // Any integer with strictly more significant digits than 10^60 (61 digits) exceeds MAX_PET_XP_BIGINT
+  if (significantIntDigits > MAX_PET_XP_DIGITS_COUNT) {
+    return {
+      matched: true,
+      xp: MAX_PET_XP_BIGINT,
+      clamped: true,
+      ok: false,
+      fractionalTruncated: hasTrailingNonZeroFraction,
+    };
+  }
+
+  const keptDigits = allDigits.slice(firstNonZero, Math.min(decPos, allDigits.length));
+  const trailingZeros = Math.max(0, decPos - allDigits.length);
+  const decimalStr = keptDigits + '0'.repeat(trailingZeros);
+  const parsed = BigInt(decimalStr || '0');
+
   if (parsed > MAX_PET_XP_BIGINT) {
-    return { xp: MAX_PET_XP_BIGINT, clamped: true, ok: true };
+    return {
+      matched: true,
+      xp: MAX_PET_XP_BIGINT,
+      clamped: true,
+      ok: false,
+      fractionalTruncated: hasTrailingNonZeroFraction,
+    };
   }
-  return { xp: parsed, clamped: false, ok: true };
+
+  return {
+    matched: true,
+    xp: parsed,
+    clamped: false,
+    ok: true,
+    fractionalTruncated: hasTrailingNonZeroFraction,
+  };
 }
 
 /**
@@ -110,6 +201,7 @@ export function deserializePetXpDetailed(value: unknown): PetXpDeserializationRe
         exceedsSafeInteger: false,
         precisionRisk: true,
         legacyPrecisionLost: false,
+        precisionProvenance: 'sanitized_invalid',
         migrated: true,
         strategy: 'invalid_reset_zero',
         normalizedDecimal: '0',
@@ -117,14 +209,16 @@ export function deserializePetXpDetailed(value: unknown): PetXpDeserializationRe
       };
     }
     if (value > MAX_PET_XP_BIGINT) {
+      const fullStr = value.toString(10);
       return {
         xp: MAX_PET_XP_BIGINT,
         ok: false,
         sourceType: 'bigint',
-        rawRepresentation: `${value.toString(10).slice(0, 32)}...`,
+        rawRepresentation: fullStr.length > 80 ? `${fullStr.slice(0, 64)}...(len=${fullStr.length})` : fullStr,
         exceedsSafeInteger: true,
         precisionRisk: true,
         legacyPrecisionLost: false,
+        precisionProvenance: 'clamped_overflow',
         migrated: true,
         strategy: 'clamped_overflow',
         normalizedDecimal: MAX_PET_XP_BIGINT.toString(10),
@@ -139,6 +233,7 @@ export function deserializePetXpDetailed(value: unknown): PetXpDeserializationRe
       exceedsSafeInteger: value > MAX_SAFE_INT_BIGINT,
       precisionRisk: false,
       legacyPrecisionLost: false,
+      precisionProvenance: 'exact',
       migrated: false,
       strategy: 'already_bigint',
       normalizedDecimal: value.toString(10),
@@ -156,6 +251,7 @@ export function deserializePetXpDetailed(value: unknown): PetXpDeserializationRe
         exceedsSafeInteger: false,
         precisionRisk: true,
         legacyPrecisionLost: false,
+        precisionProvenance: 'sanitized_invalid',
         migrated: true,
         strategy: 'invalid_reset_zero',
         normalizedDecimal: '0',
@@ -172,6 +268,7 @@ export function deserializePetXpDetailed(value: unknown): PetXpDeserializationRe
           exceedsSafeInteger: true,
           precisionRisk: true,
           legacyPrecisionLost: false,
+          precisionProvenance: 'clamped_overflow',
           migrated: true,
           strategy: 'clamped_overflow',
           normalizedDecimal: MAX_PET_XP_BIGINT.toString(10),
@@ -188,6 +285,7 @@ export function deserializePetXpDetailed(value: unknown): PetXpDeserializationRe
           exceedsSafeInteger: true,
           precisionRisk: true,
           legacyPrecisionLost: false,
+          precisionProvenance: 'clamped_overflow',
           migrated: true,
           strategy: 'clamped_overflow',
           normalizedDecimal: MAX_PET_XP_BIGINT.toString(10),
@@ -202,6 +300,7 @@ export function deserializePetXpDetailed(value: unknown): PetXpDeserializationRe
         exceedsSafeInteger: parsed > MAX_SAFE_INT_BIGINT,
         precisionRisk: false,
         legacyPrecisionLost: false,
+        precisionProvenance: 'exact',
         migrated: false,
         strategy: 'decimal_string',
         normalizedDecimal: parsed.toString(10),
@@ -209,7 +308,23 @@ export function deserializePetXpDetailed(value: unknown): PetXpDeserializationRe
     }
 
     const sci = parseScientificIntegerString(trimmed);
-    if (sci.ok) {
+    if (sci.matched) {
+      if (sci.clamped) {
+        return {
+          xp: MAX_PET_XP_BIGINT,
+          ok: false,
+          sourceType: 'string',
+          rawRepresentation: trimmed.slice(0, 80),
+          exceedsSafeInteger: true,
+          precisionRisk: true,
+          legacyPrecisionLost: false,
+          precisionProvenance: 'clamped_overflow',
+          migrated: true,
+          strategy: 'clamped_overflow',
+          normalizedDecimal: MAX_PET_XP_BIGINT.toString(10),
+          warning: 'scientific_string_exceeds_max_clamped',
+        };
+      }
       return {
         xp: sci.xp,
         ok: true,
@@ -217,31 +332,16 @@ export function deserializePetXpDetailed(value: unknown): PetXpDeserializationRe
         rawRepresentation: trimmed,
         exceedsSafeInteger: sci.xp > MAX_SAFE_INT_BIGINT,
         precisionRisk: true,
-        legacyPrecisionLost: sci.xp > MAX_SAFE_INT_BIGINT,
+        legacyPrecisionLost: false,
+        precisionProvenance: sci.fractionalTruncated
+          ? 'fractional_truncated'
+          : 'unknown_source_scientific',
         migrated: true,
-        strategy: sci.clamped ? 'clamped_overflow' : 'scientific_string_migration',
+        strategy: 'scientific_string_migration',
         normalizedDecimal: sci.xp.toString(10),
-        warning:
-          sci.clamped
-            ? 'scientific_string_exceeds_max_clamped'
-            : sci.xp > MAX_SAFE_INT_BIGINT
-              ? 'legacy_precision_lost'
-              : 'scientific_string_migrated',
-      };
-    }
-    if (sci.clamped) {
-      return {
-        xp: MAX_PET_XP_BIGINT,
-        ok: false,
-        sourceType: 'string',
-        rawRepresentation: trimmed,
-        exceedsSafeInteger: true,
-        precisionRisk: true,
-        legacyPrecisionLost: true,
-        migrated: true,
-        strategy: 'clamped_overflow',
-        normalizedDecimal: MAX_PET_XP_BIGINT.toString(10),
-        warning: 'scientific_string_exceeds_max_clamped',
+        warning: sci.fractionalTruncated
+          ? 'scientific_string_fraction_truncated'
+          : 'scientific_string_unknown_provenance',
       };
     }
 
@@ -253,6 +353,7 @@ export function deserializePetXpDetailed(value: unknown): PetXpDeserializationRe
       exceedsSafeInteger: false,
       precisionRisk: true,
       legacyPrecisionLost: false,
+      precisionProvenance: 'sanitized_invalid',
       migrated: true,
       strategy: 'invalid_reset_zero',
       normalizedDecimal: '0',
@@ -271,6 +372,7 @@ export function deserializePetXpDetailed(value: unknown): PetXpDeserializationRe
         exceedsSafeInteger: false,
         precisionRisk: true,
         legacyPrecisionLost: false,
+        precisionProvenance: 'sanitized_invalid',
         migrated: true,
         strategy: 'invalid_reset_zero',
         normalizedDecimal: '0',
@@ -286,6 +388,7 @@ export function deserializePetXpDetailed(value: unknown): PetXpDeserializationRe
         exceedsSafeInteger: true,
         precisionRisk: true,
         legacyPrecisionLost: true,
+        precisionProvenance: 'confirmed_number_precision_lost',
         migrated: true,
         strategy: 'clamped_overflow',
         normalizedDecimal: MAX_PET_XP_BIGINT.toString(10),
@@ -302,6 +405,7 @@ export function deserializePetXpDetailed(value: unknown): PetXpDeserializationRe
         exceedsSafeInteger: false,
         precisionRisk: false,
         legacyPrecisionLost: false,
+        precisionProvenance: 'exact',
         migrated: true,
         strategy: 'safe_integer_number',
         normalizedDecimal: exact.toString(10),
@@ -317,6 +421,7 @@ export function deserializePetXpDetailed(value: unknown): PetXpDeserializationRe
         exceedsSafeInteger: false,
         precisionRisk: true,
         legacyPrecisionLost: false,
+        precisionProvenance: 'fractional_truncated',
         migrated: true,
         strategy: 'fractional_number_floored',
         normalizedDecimal: floored.toString(10),
@@ -324,7 +429,6 @@ export function deserializePetXpDetailed(value: unknown): PetXpDeserializationRe
       };
     }
     // Finite IEEE-754 float > MAX_SAFE_INTEGER: already lost low bits in Number representation.
-    // Every finite float > 2^53 is an exact mathematical integer; extract its exact representable value deterministically.
     const flooredNum = Math.floor(value);
     const converted = BigInt(flooredNum);
     if (converted > MAX_PET_XP_BIGINT) {
@@ -336,6 +440,7 @@ export function deserializePetXpDetailed(value: unknown): PetXpDeserializationRe
         exceedsSafeInteger: true,
         precisionRisk: true,
         legacyPrecisionLost: true,
+        precisionProvenance: 'confirmed_number_precision_lost',
         migrated: true,
         strategy: 'clamped_overflow',
         normalizedDecimal: MAX_PET_XP_BIGINT.toString(10),
@@ -350,6 +455,7 @@ export function deserializePetXpDetailed(value: unknown): PetXpDeserializationRe
       exceedsSafeInteger: true,
       precisionRisk: true,
       legacyPrecisionLost: true,
+      precisionProvenance: 'confirmed_number_precision_lost',
       migrated: true,
       strategy: 'unsafe_number_legacy_precision_lost',
       normalizedDecimal: converted.toString(10),
@@ -366,6 +472,7 @@ export function deserializePetXpDetailed(value: unknown): PetXpDeserializationRe
       exceedsSafeInteger: false,
       precisionRisk: false,
       legacyPrecisionLost: false,
+      precisionProvenance: 'exact',
       migrated: true,
       strategy: 'missing_default_zero',
       normalizedDecimal: '0',
@@ -382,6 +489,7 @@ export function deserializePetXpDetailed(value: unknown): PetXpDeserializationRe
     exceedsSafeInteger: false,
     precisionRisk: true,
     legacyPrecisionLost: false,
+    precisionProvenance: 'sanitized_invalid',
     migrated: true,
     strategy: 'invalid_reset_zero',
     normalizedDecimal: '0',
@@ -407,12 +515,85 @@ export function serializePetXp(xp: unknown, auditSink?: PetXpDeserializationResu
     return xp.toString(10);
   }
   const detail = deserializePetXpDetailed(xp);
+  if (detail.strategy === 'clamped_overflow') {
+    const rawRep = typeof xp === 'bigint' ? xp.toString(10) : detail.rawRepresentation;
+    const warning = 'pet_xp_exceeds_max_persistence_rejected';
+    recordPetXpAnomaly(
+      'serializePetXp',
+      rawRep,
+      'persistence_rejected_overflow',
+      warning,
+      MAX_PET_XP_BIGINT.toString(10)
+    );
+    if (auditSink) {
+      auditSink.push({
+        ...detail,
+        ok: false,
+        strategy: 'persistence_rejected_overflow',
+        warning,
+      });
+    }
+    throw new PetXpPersistenceOverflowError(rawRep, MAX_PET_XP_BIGINT, 'serializePetXp');
+  }
   if (auditSink) {
     auditSink.push(detail);
   } else if (detail.warning) {
     recordPetXpAnomaly('serializePetXp', detail.rawRepresentation, detail.strategy, detail.warning);
   }
   return detail.normalizedDecimal;
+}
+
+export interface PetXpPersistenceCheckResult {
+  ok: boolean;
+  overflowPets: {
+    petId: string;
+    rawRepresentation: string;
+    maxAllowed: string;
+    reason: string;
+  }[];
+}
+
+/**
+ * Validates that no owned pet XP exceeds MAX_PET_XP_BIGINT before persisting or exporting a save.
+ * Does NOT mutate the caller's state object.
+ */
+export function validatePetXpPersistence(
+  owned: Record<string, Pick<PetInstance, 'xp'> | unknown> | null | undefined,
+  context = 'save'
+): PetXpPersistenceCheckResult {
+  const overflowPets: PetXpPersistenceCheckResult['overflowPets'] = [];
+  if (!owned || typeof owned !== 'object') {
+    return { ok: true, overflowPets };
+  }
+  for (const [petId, rawPet] of Object.entries(owned)) {
+    if (!rawPet || typeof rawPet !== 'object') continue;
+    const rawXp = (rawPet as { xp?: unknown }).xp;
+    if (typeof rawXp === 'bigint' && rawXp >= 0n && rawXp <= MAX_PET_XP_BIGINT) {
+      continue;
+    }
+    const detail = deserializePetXpDetailed(rawXp);
+    if (detail.strategy === 'clamped_overflow') {
+      const rawRep = typeof rawXp === 'bigint' ? rawXp.toString(10) : detail.rawRepresentation;
+      const reason = `[${context}] 灵兽 ${petId} 的经验 "${rawRep}" 超过上限 ${MAX_PET_XP_BIGINT.toString(10)}，已拒绝持久化。`;
+      recordPetXpAnomaly(
+        context,
+        `${petId}:${rawRep}`,
+        'persistence_rejected_overflow',
+        'pet_xp_exceeds_max_persistence_rejected',
+        MAX_PET_XP_BIGINT.toString(10)
+      );
+      overflowPets.push({
+        petId,
+        rawRepresentation: rawRep,
+        maxAllowed: MAX_PET_XP_BIGINT.toString(10),
+        reason,
+      });
+    }
+  }
+  return {
+    ok: overflowPets.length === 0,
+    overflowPets,
+  };
 }
 
 export function getPetXpBigInt(pet: Pick<PetInstance, 'xp'> | null | undefined): bigint {
@@ -446,6 +627,7 @@ export function setPetXpBigInt(
       nextXp: detail.xp,
       deltaApplied: detail.xp - previousXp,
       clamped: true,
+      rawInput: detail.rawRepresentation,
       warning: detail.warning ?? 'non_bigint_input_sanitized',
     };
   }
@@ -458,18 +640,29 @@ export function setPetXpBigInt(
       nextXp: 0n,
       deltaApplied: -previousXp,
       clamped: true,
+      requestedXp: xp,
+      rawInput: xp.toString(10),
       warning,
     };
   }
   if (xp > MAX_PET_XP_BIGINT) {
     const warning = 'xp_clamped_to_max_bigint';
-    recordPetXpAnomaly('setPetXpBigInt', xp.toString(10), 'clamped_overflow', warning);
+    const rawStr = xp.toString(10);
+    recordPetXpAnomaly(
+      'setPetXpBigInt',
+      rawStr,
+      'clamped_overflow',
+      warning,
+      MAX_PET_XP_BIGINT.toString(10)
+    );
     pet.xp = MAX_PET_XP_BIGINT;
     return {
       previousXp,
       nextXp: MAX_PET_XP_BIGINT,
       deltaApplied: MAX_PET_XP_BIGINT - previousXp,
       clamped: true,
+      requestedXp: xp,
+      rawInput: rawStr,
       warning,
     };
   }
@@ -484,13 +677,15 @@ export function setPetXpBigInt(
 
 function resolveNonNegativeDelta(delta: bigint | number, context: string): {
   amount: bigint;
+  clamped?: boolean;
+  rawInput?: string;
   warning?: string;
 } {
   if (typeof delta === 'bigint') {
     if (delta < 0n) {
       const warning = 'negative_delta_ignored';
       recordPetXpAnomaly(context, `${delta.toString(10)}n`, 'invalid_reset_zero', warning);
-      return { amount: 0n, warning };
+      return { amount: 0n, warning, rawInput: `${delta.toString(10)}n` };
     }
     return { amount: delta };
   }
@@ -498,12 +693,21 @@ function resolveNonNegativeDelta(delta: bigint | number, context: string): {
     if (typeof delta !== 'number' || !Number.isFinite(delta) || delta < 0) {
       const warning = 'invalid_number_delta_ignored';
       recordPetXpAnomaly(context, String(delta), 'invalid_reset_zero', warning);
-      return { amount: 0n, warning };
+      return { amount: 0n, warning, rawInput: String(delta) };
     }
     return { amount: 0n };
   }
   if (delta >= MAX_PET_XP_FLOAT_UPPER) {
-    return { amount: MAX_PET_XP_BIGINT, warning: 'delta_clamped_to_max_bigint' };
+    const warning = 'delta_clamped_to_max_bigint';
+    const rawStr = String(delta);
+    recordPetXpAnomaly(
+      context,
+      rawStr,
+      'clamped_overflow',
+      warning,
+      MAX_PET_XP_BIGINT.toString(10)
+    );
+    return { amount: MAX_PET_XP_BIGINT, clamped: true, rawInput: rawStr, warning };
   }
   return { amount: BigInt(Math.floor(delta)) };
 }
@@ -525,6 +729,7 @@ export function addPetXp(
         exceedsSafeInteger: false,
         precisionRisk: true,
         legacyPrecisionLost: false,
+        precisionProvenance: 'sanitized_invalid',
         migrated: false,
         strategy: 'invalid_reset_zero',
         normalizedDecimal: prev.toString(10),
@@ -536,6 +741,7 @@ export function addPetXp(
       nextXp: prev,
       deltaApplied: 0n,
       clamped: false,
+      rawInput: parsedDelta.rawInput,
       warning: parsedDelta.warning,
     };
   }
@@ -545,7 +751,13 @@ export function addPetXp(
     previousXp: prev,
     nextXp: setRes.nextXp,
     deltaApplied: setRes.nextXp - prev,
-    clamped: setRes.clamped || Boolean(parsedDelta.warning),
+    clamped: setRes.clamped || Boolean(parsedDelta.clamped) || Boolean(parsedDelta.warning),
+    ...((setRes.clamped || parsedDelta.clamped)
+      ? {
+          requestedXp: rawNext,
+          rawInput: parsedDelta.rawInput ?? rawNext.toString(10),
+        }
+      : {}),
     warning: setRes.warning ?? parsedDelta.warning,
   };
 }
@@ -616,6 +828,7 @@ export function toPetXpMigrationRecord(
     exceedsSafeInteger: detail.exceedsSafeInteger,
     precisionRisk: detail.precisionRisk,
     legacyPrecisionLost: detail.legacyPrecisionLost,
+    precisionProvenance: detail.precisionProvenance,
     migrated: detail.migrated,
     strategy: detail.strategy,
     migratedDecimal: detail.normalizedDecimal,

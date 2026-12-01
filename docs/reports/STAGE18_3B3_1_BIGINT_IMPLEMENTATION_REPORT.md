@@ -1,62 +1,63 @@
-# Stage 18.3-B-3-1 BigInt 宠物经验架构实施报告 (`B31-02` & `B31-03`)
+# Stage 18.3-B-3-1 BigInt 宠物经验架构实施报告 (`B31-02`, `B31-03` & `R1` 修订)
 
-> **分支与基线**：`test/stage18-3b1-v2-real-progression`（基线 `670d808cbe21a69a6343cdc1a3e6c6e46083e4c0`）  
-> **实施范围**：仅完成 `BigInt` 宠物经验内部数据架构、集中接口、十进制持久化、旧存档兼容迁移及全仓库访问适配；严格冻结经验公式、`MAX_PET_LEVEL = 99`、50% 经验比例、`petScale`、B-3-2 成长规则与特型 Boss 奖励。
+> **分支与基线**：`test/stage18-3b1-v2-real-progression`（基于 `8025d69` 执行 `Stage 18.3-B-3-1-R1` 修订）  
+> **实施范围**：仅完成 `BigInt` 宠物经验内部数据架构、集中接口、十进制持久化、旧存档兼容迁移、科学计数法解析边界修正及超限持久化拒绝保护；严格冻结经验公式、`MAX_PET_LEVEL = 99`、50% 经验比例、`petScale`、B-3-2 成长规则与特型 Boss 奖励。
 
 ---
 
 ## 一、核心数据类型与版本设计
 
-### 1.1 [`src/game/types.ts`](file:///home/antigravity/deppinthesky128/wdcs-guaji/src/game/types.ts#L782-L824)
-- `PetInstance.xp` 升级为运行时 **`bigint`**（[`PetInstance`](file:///home/antigravity/deppinthesky128/wdcs-guaji/src/game/types.ts#L817-L822)）。
-- 新增迁移与审计类型：
-  - [`PetXpMigrationStrategy`](file:///home/antigravity/deppinthesky128/wdcs-guaji/src/game/types.ts#L782-L791)：包含 `already_bigint`、`decimal_string`、`safe_integer_number`、`unsafe_number_legacy_precision_lost`、`fractional_number_floored`、`scientific_string_migration`、`missing_default_zero`、`clamped_overflow`、`invalid_reset_zero`。
-  - [`PetXpMigrationRecord`](file:///home/antigravity/deppinthesky128/wdcs-guaji/src/game/types.ts#L793-L804) 与 [`PetXpMigrationSummary`](file:///home/antigravity/deppinthesky128/wdcs-guaji/src/game/types.ts#L806-L815)。
+### 1.1 [`src/game/types.ts`](file:///home/antigravity/deppinthesky128/wdcs-guaji/src/game/types.ts#L782-L833)
+- `PetInstance.xp` 升级为运行时 **`bigint`**（[`PetInstance`](file:///home/antigravity/deppinthesky128/wdcs-guaji/src/game/types.ts#L827-L832)）。
+- 新增迁移与溯源审计类型：
+  - [`PetXpMigrationStrategy`](file:///home/antigravity/deppinthesky128/wdcs-guaji/src/game/types.ts#L782-L792)：包含 `already_bigint`、`decimal_string`、`safe_integer_number`、`unsafe_number_legacy_precision_lost`、`fractional_number_floored`、`scientific_string_migration`、`missing_default_zero`、`clamped_overflow`、`persistence_rejected_overflow`、`invalid_reset_zero`。
+  - [`PetXpPrecisionProvenance`](file:///home/antigravity/deppinthesky128/wdcs-guaji/src/game/types.ts#L794-L800)：精确区分 `exact`、`unknown_source_scientific`、`fractional_truncated`、`confirmed_number_precision_lost`、`clamped_overflow`、`sanitized_invalid`。
+  - [`PetXpMigrationRecord`](file:///home/antigravity/deppinthesky128/wdcs-guaji/src/game/types.ts#L802-L814) 与 [`PetXpMigrationSummary`](file:///home/antigravity/deppinthesky128/wdcs-guaji/src/game/types.ts#L816-L826)（含 `confirmedPrecisionLossCount` 与 `unknownProvenanceCount` 分类计数）。
 - 在 [`GameState`](file:///home/antigravity/deppinthesky128/wdcs-guaji/src/game/types.ts) 顶层增加可选字段 `petXpFormatVersion?: number` 与 `petXpMigrationSummary?: PetXpMigrationSummary`：
-  - 将格式版本与审计摘要放在 `GameState` 顶层而非挂载在 `state.pets` 内部，确保 `state.pets` 仍严格保持 `{ owned, activePetId }` 两键结构，完全兼容既有 `R1.1.1` 对 `state.pets` 的深相等校验。
+  - 保持 `state.pets` 仍严格为 `{ owned, activePetId }` 两键结构，完全兼容既有 `R1.1.1` 对 `state.pets` 的深相等校验。
 
 ---
 
 ## 二、集中化 BigInt 宠物经验系统 ([`src/game/systems/petXpSystem.ts`](file:///home/antigravity/deppinthesky128/wdcs-guaji/src/game/systems/petXpSystem.ts))
 
-| 导出符号 | 职责 | 关键约束与保护 |
+| 导出符号 | 职责 | R1 加固与约束 |
 |---|---|---|
-| `CURRENT_PET_XP_FORMAT_VERSION` | `= 1` | 标记已采用十进制字符串持久化方案的存档版本 |
-| `MAX_PET_XP_DECIMAL_DIGITS` / `MAX_PET_XP_BIGINT` | `80` 位 / `10n ** 60n` | 防止恶意超大十进制字符串或超限指数导致内存/解析异常 |
-| `getPetXpBigInt(pet)` | 统一安全读取宠物当前经验为 `bigint` | 遇非法或混合格式经 `deserializePetXp` 清洗，永不抛出 `NaN` |
-| `setPetXpBigInt(pet, xp, auditSink?)` | 统一写入 `bigint` | 拦截非 `bigint` 传参、负值归零（记告警）、超上限钳位至 `10n ** 60n` |
-| `addPetXp(pet, delta, auditSink?)` | 统一增量写入 | 支持 `bigint \| number`，负数/非有限增量记异常并安全忽略（返回 `deltaApplied = 0n`） |
-| `subtractPetXp(pet, delta, auditSink?)` | 统一扣减 | 不足扣减时钳位归零并写入异常告警日志 |
+| `CURRENT_PET_XP_FORMAT_VERSION` | `= 1` | 标记采用十进制整数字符串持久化的格式版本 |
+| `MAX_PET_XP_DECIMAL_DIGITS` / `MAX_PET_XP_BIGINT` | `80` 位 / `10n ** 60n` | 业务合法宠物经验上界；拒绝静默越界扩展 |
+| `PetXpPersistenceOverflowError` | 超限持久化拒绝异常类 | 携带未截断 `rawRepresentation` 与 `maxAllowed` |
+| `getPetXpBigInt(pet)` | 安全读取宠物当前经验为 `bigint` | 非法格式经 `deserializePetXp` 清洗，永不产生 `NaN` |
+| `setPetXpBigInt(pet, xp, auditSink?)` | 统一写入 `bigint` | 拦截非 `bigint`、负值归零、超上限钳位并留痕 `requestedXp` 与 `getPetXpAnomalyLog()` |
+| `addPetXp(pet, delta, auditSink?)` | 统一增量写入 | 大数/超限 `delta`（包括 `1e65` 等超限 `number`）必然记录异常日志与 `requestedXp` |
+| `subtractPetXp(pet, delta, auditSink?)` | 统一扣减 | 不足扣减时安全归零并写入异常告警 |
 | `comparePetXp(a, b)` | 统一比较（`-1 \| 0 \| 1`） | 支持 `PetInstance`、`bigint`、十进制字符串及数字统一比对 |
-| `serializePetXp(xp, auditSink?)` | 序列化为规范十进制整数字符串 | 纯十进制 `"0".."9"`，绝不输出科学计数法或经 `Number` 中转 |
-| `deserializePetXp(value, auditSink?)` / `deserializePetXpDetailed` | 反序列化与迁移分析 | 精确识别安全整数、超安全整数 `legacy_precision_lost`、小数取整、科学计数法字符串及非法输入 |
-| `formatPetXpCompact(xpInput)` | UI 纯 `BigInt` 紧凑格式化 | 使用 `BigInt` 整数除法/切片格式化 `万` / `亿` / `a.bc×10^e`，严禁大数强转 `Number` 相减 |
-| `getPetXpAnomalyLog()` / `clearPetXpAnomalyLog()` | 运行时异常日志（最多保留 200 条） | 记录时间、调用上下文、原始表示、处理策略与告警码 |
+| `serializePetXp(xp, auditSink?)` | 规范十进制字符串序列化 | 对超过 `MAX_PET_XP_BIGINT` 的输入写入 `persistence_rejected_overflow` 日志并抛出 `PetXpPersistenceOverflowError`，拒绝静默截断为 `10^60` |
+| `validatePetXpPersistence(owned, context)` | 存盘前无副作用检查 | 在不改动运行时状态前提下检验是否包含超限宠物经验 |
+| `deserializePetXp(value, auditSink?)` / `deserializePetXpDetailed` | 反序列化与迁移分析 | 先按系数/小数点/有符号指数求真实整数部分后再判上限；严格区分精确字符串、未知来源科学计数法与确认精度损失旧 `Number` |
+| `formatPetXpCompact(xpInput)` | UI 纯 `BigInt` 紧凑格式化 | 纯 `BigInt` 整数除法/切片格式化 `万` / `亿` / `a.bc×10^e` |
+| `getPetXpAnomalyLog()` / `clearPetXpAnomalyLog()` | 运行时审计日志（最多 200 条） | 记录 `timestamp`、`context`、`rawRepresentation`、`strategy`、`warning` 及 `maxAllowed` |
 
-[`src/game/systems/questSystem.ts`](file:///home/antigravity/deppinthesky128/wdcs-guaji/src/game/systems/questSystem.ts) 重新导出上述全部基础设施符号，确保各模块可通过统一领域边界访问。
+[`src/game/systems/questSystem.ts`](file:///home/antigravity/deppinthesky128/wdcs-guaji/src/game/systems/questSystem.ts) 重新导出上述全部基础设施符号。
 
 ---
 
-## 三、跨模块改造与边界适配摘要
+## 三、R1 关键修订说明 (`R1-01` ~ `R1-03`)
 
-1. **宠物发放、归一化与结算 ([`src/game/systems/questSystem.ts`](file:///home/antigravity/deppinthesky128/wdcs-guaji/src/game/systems/questSystem.ts#L170-L416))**：
-   - [`checkAndGrantPets`](file:///home/antigravity/deppinthesky128/wdcs-guaji/src/game/systems/questSystem.ts#L170-L185)：新获宠物初始化为 `xp: 0n`。
-   - [`normalizePetsState`](file:///home/antigravity/deppinthesky128/wdcs-guaji/src/game/systems/questSystem.ts#L199-L312)：100% 保留 `R1.1` / `R1.1.1` 对 `owned` 键与内部 `id` 不一致、`activePetId` 非字符串/越界的清理逻辑；使用 `deserializePetXpDetailed` + `comparePetXp` + `subtractPetXp` 处理 `level < MAX_PET_LEVEL` 升级并在 `MAX_PET_LEVEL = 99` 处保持清零封顶规则，同时更新 `petXpFormatVersion = 1` 与 `petXpMigrationSummary`。
-   - [`grantActivePetXp`](file:///home/antigravity/deppinthesky128/wdcs-guaji/src/game/systems/questSystem.ts#L338-L416)：严格保留 `perKillXp = Math.max(1, Math.floor(monsterXpPerKill * 0.5))`、50% 比例、`xpForPetLevel` 曲线及 `MAX_PET_LEVEL = 99` 封顶；升级累计与剩余经验扣减全部走 `addPetXp` / `comparePetXp` / `subtractPetXp` / `setPetXpBigInt`。
-2. **存档序列化、加密与反序列化 ([`src/game/systems/saveSystem.ts`](file:///home/antigravity/deppinthesky128/wdcs-guaji/src/game/systems/saveSystem.ts#L262-L610))**：
-   - 新增 [`serializeGameStateToJson`](file:///home/antigravity/deppinthesky128/wdcs-guaji/src/game/systems/saveSystem.ts#L262-L280)：在 JSON 序列化前通过 `serializePetXp` 把 `pets.owned[*].xp` 显式转为十进制字符串，写入 `petXpFormatVersion: 1`，并附加 `bigint` replacer 兜底（不使用污染全局的 `BigInt.prototype.toJSON`）。
-   - `saveGameToStorage`、`loadGameFromStorage` 与 `exportEncryptedSave` 均统一路由至 `serializeGameStateToJson` + `encryptSavePayload`（`WDCS1.`）。
-   - `parsePlainSaveJson` 对不含 `petXpFormatVersion` 的旧存档标记 `petXpFormatVersion: 0`，随后交由 `normalizePetsState` 执行一次性无损/带告警迁移并升级至版本 `1`。
-3. **沙盒与模拟深拷贝 ([`cdkAndDiagnosticsSystem.ts`](file:///home/antigravity/deppinthesky128/wdcs-guaji/src/game/systems/cdkAndDiagnosticsSystem.ts#L197-L220)、[`idleSimulatorSystem.ts`](file:///home/antigravity/deppinthesky128/wdcs-guaji/src/game/systems/idleSimulatorSystem.ts#L173))**：
-   - 内存克隆统一改用原生支持 `bigint` 的 `structuredClone`；沙盒持久化备份与还原切换至 `serializeGameStateToJson` / `parseSaveJson`。
-4. **UI 与测试适配 ([`ProgressionViews.tsx`](file:///home/antigravity/deppinthesky128/wdcs-guaji/src/components/ProgressionViews.tsx#L451-L481)、[`stage18_3b1_v2_runner.ts`](file:///home/antigravity/deppinthesky128/wdcs-guaji/src/game/stage18_3b1_v2_runner.ts))**：
-   - 灵兽面板新增安全经验展示：`经验 {formatPetXpCompact(ownedXp)} / {formatPetXpCompact(reqXp)}`，零 `Number` 精度溢出风险。
-   - `hashKeyProgressionState` 改用 `serializePetXp(getPetXpBigInt(p))` 参与 canonical SHA-256 哈希。
-   - 所有历史测试文件均仅作 `bigint` / BigInt 辅助函数读取适配，零断言削弱、零跳过。
+1. **`R1-01` 科学计数法真实整数解析 ([`parseScientificIntegerString`](file:///home/antigravity/deppinthesky128/wdcs-guaji/src/game/systems/petXpSystem.ts#L98-L173))**：
+   - 修复此前因 `exp > 60` 先行截断导致的 `"0e100"` / `"0.01e61"` / `"0.1e61"` 误判，以及负指数（如 `"1e-3"`）不支持问题。
+   - 改为先定位非零数字与移位小数点 `decPos = intPart.length + exp`：零系数恒得 `0n`；全落在小数部分（`decPos <= firstNonZero`，如 `"1e-3"`）按整数规则截断得 `0n`；`"0.01e61"` 准确得 `10n ** 59n`；`"0.1e61"` 准确得 `10n ** 60n`；`"1e61"` / `"1.01e60"` 在求得真实超限整数后按 `MAX_PET_XP_BIGINT` 钳位并明确记录。
+2. **`R1-02` 精确风险 vs 已确认精度损失语义区分**：
+   - 科学计数法字符串文本本身可能精确，`legacyPrecisionLost` 不再因数值超过 `Number.MAX_SAFE_INTEGER` 而误设为 `true`，而是保留 `precisionRisk = true` 并赋 `precisionProvenance = 'unknown_source_scientific'`（告警码 `scientific_string_unknown_provenance` / 截断小数部分时 `scientific_string_fraction_truncated`）。
+   - 仅当输入为超过 `Number.MAX_SAFE_INTEGER` 的实际 JS `number` 时，才记 `legacyPrecisionLost = true`（`precisionProvenance = 'confirmed_number_precision_lost'`、`warning = 'legacy_precision_lost'`）。
+3. **`R1-03` 超限经验持久化 Fail-Closed 保护 ([`saveSystem.ts`](file:///home/antigravity/deppinthesky128/wdcs-guaji/src/game/systems/saveSystem.ts#L267-L384))**：
+   - 保留 `saveGameToStorage(state): boolean` 与 `exportEncryptedSave(state): string` 现有签名兼容，并补充返回结构化结果的 `trySaveGameToStorage`、`getLastSaveFailureReason`、`exportEncryptedSaveDetailed`。
+   - 若运行时出现 `xp > MAX_PET_XP_BIGINT`：
+     - `serializePetXp` / `serializeGameStateToJson` 拒绝静默替换成 `10^60`，直接记录异常日志并抛出 `PetXpPersistenceOverflowError`；
+     - `saveGameToStorage` / `trySaveGameToStorage` 存前校验失败即返回 `false` / `{ ok: false, reason }`，原 `localStorage` 存档与运行时 `state` 均完整保留不被破坏；
+     - `exportEncryptedSave` 拒绝生成伪正常密文，`ProgressionViews.tsx` 在导出界面捕获后展示明确失败提示，防止用户误以为数据完整保存。
 
 ---
 
 ## 四、冻结条款与上游边界核对
 
 - **冻结项零改动核对**：`MAX_PET_LEVEL = 99`、`xpForPetLevel(level)`（`floor(120 * level^1.65 + level * 40)`）、50% 杀怪经验折算比例、特型 Boss 奖励（含 `special_boss_copper_coffin_lord` 保持默认 `5.00e19` 方案 A 口径）、`petScale`、`PETS` 基础属性、`computeDerivedStats`、Mod 境界锁方案 B 及 V11 原著规则均**零改动**。
-- **上游 `MonsterDefinition.xpReward: number` 诚实边界**：`grantActivePetXp` 入口接收的 `monsterXpPerKill` 在本阶段仍为上游 `number`；若上游配置自身超过 `Number.MAX_SAFE_INTEGER`（如 R29 `beyond_dao_4..10` 的 `1.6777216e+22`），进入 `Math.floor(monsterXpPerKill * 0.5)` 前即已带有 IEEE-754 `Number` 低位截断。本阶段确保一旦数值进入 `BigInt` 宠物经验系统，所有存储、累计、扣减、比较与 JSON/WDCS1 持久化均**绝对零丢失**。
+- **上游 `MonsterDefinition.xpReward: number` 诚实边界**：`grantActivePetXp` 入口接收的 `monsterXpPerKill` 仍为上游 `number`；若配置超过 `Number.MAX_SAFE_INTEGER`，进入 `Math.floor(monsterXpPerKill * 0.5)` 前即受原生 `Number` 精度位限制，留待后续 B-3-2 / B-3-4 统筹。

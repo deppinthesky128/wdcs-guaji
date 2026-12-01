@@ -788,7 +788,16 @@ export type PetXpMigrationStrategy =
   | 'scientific_string_migration'
   | 'missing_default_zero'
   | 'clamped_overflow'
+  | 'persistence_rejected_overflow'
   | 'invalid_reset_zero';
+
+export type PetXpPrecisionProvenance =
+  | 'exact'
+  | 'unknown_source_scientific'
+  | 'fractional_truncated'
+  | 'confirmed_number_precision_lost'
+  | 'clamped_overflow'
+  | 'sanitized_invalid';
 
 export interface PetXpMigrationRecord {
   petId: string;
@@ -797,6 +806,7 @@ export interface PetXpMigrationRecord {
   exceedsSafeInteger: boolean;
   precisionRisk: boolean;
   legacyPrecisionLost: boolean;
+  precisionProvenance: PetXpPrecisionProvenance;
   migrated: boolean;
   strategy: PetXpMigrationStrategy;
   migratedDecimal: string;
@@ -808,6 +818,8 @@ export interface PetXpMigrationSummary {
   migratedCount: number;
   safeIntegerCount: number;
   unsafeNumberCount: number;
+  confirmedPrecisionLossCount: number;
+  unknownProvenanceCount: number;
   precisionRiskCount: number;
   invalidCount: number;
   alreadyDecimalCount: number;
