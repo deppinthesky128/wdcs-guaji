@@ -27,10 +27,12 @@ import {
   checkAndGrantPets,
   claimQuestReward,
   doSectContributionTask,
+  getPetXpBigInt,
   grantActivePetXp,
   joinSect,
   MAX_PET_LEVEL,
   notifyQuestEvent,
+  serializePetXp,
   setActivePet,
   syncQuestProgress,
   syncUnlockedMaps,
@@ -79,7 +81,7 @@ interface R1PetGrowthCsvRow {
   synthetic_pet_xp_gained: number;
   pet_level_before: number;
   pet_level_after: number;
-  pet_xp_after: number;
+  pet_xp_after: string;
   passed: boolean;
 }
 
@@ -129,7 +131,7 @@ test('R1-PET-ROB-01 & R1-PET-ROB-02: checkAndGrantPets routes via setActivePet a
   s.pets.owned['pet_flame_qilin'] = {
     id: 'unknown_corrupted_pet_id',
     level: 5,
-    xp: 99,
+    xp: 99n,
     stageTier: 1,
   };
   const res = setActivePet(s, 'pet_flame_qilin');
@@ -169,7 +171,7 @@ test('R1-PET-03-SPLIT: Corrected PET-03 splits actual_combat_kills (12) from syn
     actualCombatKills += 1;
   }
   const lvAfterCombat = s.pets.owned.pet_flame_qilin.level;
-  const xpAfterCombat = s.pets.owned.pet_flame_qilin.xp;
+  const xpAfterCombat = getPetXpBigInt(s.pets.owned.pet_flame_qilin);
   const actualPetXpGained = actualCombatKills * perKillExpected;
 
   assert.equal(actualCombatKills, 12);
@@ -186,7 +188,7 @@ test('R1-PET-03-SPLIT: Corrected PET-03 splits actual_combat_kills (12) from syn
     synthetic_pet_xp_gained: 0,
     pet_level_before: 1,
     pet_level_after: lvAfterCombat,
-    pet_xp_after: xpAfterCombat,
+    pet_xp_after: serializePetXp(xpAfterCombat),
     passed: true,
   });
 
@@ -194,7 +196,7 @@ test('R1-PET-03-SPLIT: Corrected PET-03 splits actual_combat_kills (12) from syn
   const syntheticAmount = 1e22;
   const inj = grantActivePetXp(s, syntheticAmount, 1);
   assert.equal(s.pets.owned.pet_flame_qilin.level, MAX_PET_LEVEL);
-  assert.equal(s.pets.owned.pet_flame_qilin.xp, 0);
+  assert.equal(getPetXpBigInt(s.pets.owned.pet_flame_qilin), 0n);
   assert.ok(inj.levelsGained >= 1);
 
   r1PetRows.push({
@@ -207,8 +209,8 @@ test('R1-PET-03-SPLIT: Corrected PET-03 splits actual_combat_kills (12) from syn
     synthetic_pet_xp_gained: Math.floor(syntheticAmount * 0.5),
     pet_level_before: lvAfterCombat,
     pet_level_after: s.pets.owned.pet_flame_qilin.level,
-    pet_xp_after: s.pets.owned.pet_flame_qilin.xp,
-    passed: s.pets.owned.pet_flame_qilin.level === MAX_PET_LEVEL && s.pets.owned.pet_flame_qilin.xp === 0,
+    pet_xp_after: serializePetXp(getPetXpBigInt(s.pets.owned.pet_flame_qilin)),
+    passed: s.pets.owned.pet_flame_qilin.level === MAX_PET_LEVEL && getPetXpBigInt(s.pets.owned.pet_flame_qilin) === 0n,
   });
 });
 

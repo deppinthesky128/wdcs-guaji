@@ -5,7 +5,7 @@ import { createInitialGameState } from './systems/saveSystem';
 
 test('R1.1.1 T1: Array activePetId such as ["pet_iron_ape"] is sanitized to null even when owned contains pet_iron_ape', () => {
   const s = createInitialGameState('R111_T1', 1_700_000_000_000);
-  s.pets.owned['pet_iron_ape'] = { id: 'pet_iron_ape', level: 7, xp: 345, stageTier: 2 };
+  s.pets.owned['pet_iron_ape'] = { id: 'pet_iron_ape', level: 7, xp: 345n, stageTier: 2 };
   (s.pets as unknown as { activePetId: unknown }).activePetId = ['pet_iron_ape'];
 
   normalizePetsState(s);
@@ -15,14 +15,14 @@ test('R1.1.1 T1: Array activePetId such as ["pet_iron_ape"] is sanitized to null
   assert.deepEqual(s.pets.owned['pet_iron_ape'], {
     id: 'pet_iron_ape',
     level: 7,
-    xp: 345,
+    xp: 345n,
     stageTier: 2,
   });
 });
 
 test('R1.1.1 T2: Numeric activePetId (123 and 0) is sanitized to null while preserving valid owned pets', () => {
   const s = createInitialGameState('R111_T2', 1_700_000_000_000);
-  s.pets.owned['pet_bamboo_hound'] = { id: 'pet_bamboo_hound', level: 3, xp: 42, stageTier: 1 };
+  s.pets.owned['pet_bamboo_hound'] = { id: 'pet_bamboo_hound', level: 3, xp: 42n, stageTier: 1 };
 
   (s.pets as unknown as { activePetId: unknown }).activePetId = 123;
   normalizePetsState(s);
@@ -35,14 +35,14 @@ test('R1.1.1 T2: Numeric activePetId (123 and 0) is sanitized to null while pres
   assert.deepEqual(s.pets.owned['pet_bamboo_hound'], {
     id: 'pet_bamboo_hound',
     level: 3,
-    xp: 42,
+    xp: 42n,
     stageTier: 1,
   });
 });
 
 test('R1.1.1 T3: Plain object activePetId (including coercive toString object) is sanitized to null', () => {
   const s = createInitialGameState('R111_T3', 1_700_000_000_000);
-  s.pets.owned['pet_iron_ape'] = { id: 'pet_iron_ape', level: 5, xp: 100, stageTier: 1 };
+  s.pets.owned['pet_iron_ape'] = { id: 'pet_iron_ape', level: 5, xp: 100n, stageTier: 1 };
 
   (s.pets as unknown as { activePetId: unknown }).activePetId = { id: 'pet_iron_ape' };
   normalizePetsState(s);
@@ -57,14 +57,14 @@ test('R1.1.1 T3: Plain object activePetId (including coercive toString object) i
   assert.deepEqual(s.pets.owned['pet_iron_ape'], {
     id: 'pet_iron_ape',
     level: 5,
-    xp: 100,
+    xp: 100n,
     stageTier: 1,
   });
 });
 
 test('R1.1.1 T4: Non-existent string activePetId, empty string, and Object prototype key are sanitized to null', () => {
   const s = createInitialGameState('R111_T4', 1_700_000_000_000);
-  s.pets.owned['pet_bamboo_hound'] = { id: 'pet_bamboo_hound', level: 4, xp: 55, stageTier: 1 };
+  s.pets.owned['pet_bamboo_hound'] = { id: 'pet_bamboo_hound', level: 4, xp: 55n, stageTier: 1 };
 
   for (const invalidId of ['pet_ghost_phoenix', '', 'toString', 'constructor']) {
     s.pets.activePetId = invalidId;
@@ -75,15 +75,15 @@ test('R1.1.1 T4: Non-existent string activePetId, empty string, and Object proto
   assert.deepEqual(s.pets.owned['pet_bamboo_hound'], {
     id: 'pet_bamboo_hound',
     level: 4,
-    xp: 55,
+    xp: 55n,
     stageTier: 1,
   });
 });
 
 test('R1.1.1 T5: activePetId pointing to owned key with mismatched internal id deletes corrupted entry and clears activePetId without switching pets', () => {
   const s = createInitialGameState('R111_T5', 1_700_000_000_000);
-  s.pets.owned['pet_bamboo_hound'] = { id: 'pet_bamboo_hound', level: 6, xp: 88, stageTier: 1 };
-  s.pets.owned['pet_flame_qilin'] = { id: 'pet_iron_ape', level: 9, xp: 120, stageTier: 2 };
+  s.pets.owned['pet_bamboo_hound'] = { id: 'pet_bamboo_hound', level: 6, xp: 88n, stageTier: 1 };
+  s.pets.owned['pet_flame_qilin'] = { id: 'pet_iron_ape', level: 9, xp: 120n, stageTier: 2 };
   s.pets.activePetId = 'pet_flame_qilin';
 
   normalizePetsState(s);
@@ -93,15 +93,15 @@ test('R1.1.1 T5: activePetId pointing to owned key with mismatched internal id d
   assert.deepEqual(s.pets.owned['pet_bamboo_hound'], {
     id: 'pet_bamboo_hound',
     level: 6,
-    xp: 88,
+    xp: 88n,
     stageTier: 1,
   });
 });
 
 test('R1.1.1 T6: Valid deployed pet activePetId remains active with level, xp, stageTier, and owned intact', () => {
   const s = createInitialGameState('R111_T6', 1_700_000_000_000);
-  s.pets.owned['pet_flame_qilin'] = { id: 'pet_flame_qilin', level: 12, xp: 900, stageTier: 2 };
-  s.pets.owned['pet_bamboo_hound'] = { id: 'pet_bamboo_hound', level: 2, xp: 10, stageTier: 1 };
+  s.pets.owned['pet_flame_qilin'] = { id: 'pet_flame_qilin', level: 12, xp: 900n, stageTier: 2 };
+  s.pets.owned['pet_bamboo_hound'] = { id: 'pet_bamboo_hound', level: 2, xp: 10n, stageTier: 1 };
   s.pets.activePetId = 'pet_flame_qilin';
 
   normalizePetsState(s);
@@ -112,21 +112,21 @@ test('R1.1.1 T6: Valid deployed pet activePetId remains active with level, xp, s
   assert.deepEqual(s.pets.owned['pet_flame_qilin'], {
     id: 'pet_flame_qilin',
     level: 12,
-    xp: 900,
+    xp: 900n,
     stageTier: 2,
   });
   assert.deepEqual(s.pets.owned['pet_bamboo_hound'], {
     id: 'pet_bamboo_hound',
     level: 2,
-    xp: 10,
+    xp: 10n,
     stageTier: 1,
   });
 });
 
 test('R1.1.1 T7: setActivePet(state, null) withdraws active pet cleanly while preserving all owned pets and stats', () => {
   const s = createInitialGameState('R111_T7', 1_700_000_000_000);
-  s.pets.owned['pet_iron_ape'] = { id: 'pet_iron_ape', level: 8, xp: 250, stageTier: 2 };
-  s.pets.owned['pet_bamboo_hound'] = { id: 'pet_bamboo_hound', level: 3, xp: 15, stageTier: 1 };
+  s.pets.owned['pet_iron_ape'] = { id: 'pet_iron_ape', level: 8, xp: 250n, stageTier: 2 };
+  s.pets.owned['pet_bamboo_hound'] = { id: 'pet_bamboo_hound', level: 3, xp: 15n, stageTier: 1 };
   const deployRes = setActivePet(s, 'pet_iron_ape');
   assert.equal(deployRes.ok, true);
   assert.strictEqual(s.pets.activePetId, 'pet_iron_ape');
@@ -142,7 +142,7 @@ test('R1.1.1 T7: setActivePet(state, null) withdraws active pet cleanly while pr
 
 test('R1.1.1 T8: Repeated setActivePet(state, null) calls are strictly idempotent and leave owned unchanged', () => {
   const s = createInitialGameState('R111_T8', 1_700_000_000_000);
-  s.pets.owned['pet_flame_qilin'] = { id: 'pet_flame_qilin', level: 15, xp: 400, stageTier: 3 };
+  s.pets.owned['pet_flame_qilin'] = { id: 'pet_flame_qilin', level: 15, xp: 400n, stageTier: 3 };
   assert.equal(setActivePet(s, 'pet_flame_qilin').ok, true);
 
   const snapshotOwned = structuredClone(s.pets.owned);
@@ -159,8 +159,8 @@ test('R1.1.1 T8: Repeated setActivePet(state, null) calls are strictly idempoten
 
 test('R1.1.1 T9: Normalizing invalid non-string activePetId twice yields identical results', () => {
   const s = createInitialGameState('R111_T9', 1_700_000_000_000);
-  s.pets.owned['pet_iron_ape'] = { id: 'pet_iron_ape', level: 4, xp: 50, stageTier: 1 };
-  s.pets.owned['pet_flame_qilin'] = { id: 'wrong_id', level: 2, xp: 1, stageTier: 1 };
+  s.pets.owned['pet_iron_ape'] = { id: 'pet_iron_ape', level: 4, xp: 50n, stageTier: 1 };
+  s.pets.owned['pet_flame_qilin'] = { id: 'wrong_id', level: 2, xp: 1n, stageTier: 1 };
   (s.pets as unknown as { activePetId: unknown }).activePetId = ['pet_iron_ape'];
 
   normalizePetsState(s);
@@ -190,7 +190,7 @@ test('R1.1.1 T10: Legacy saves missing pets or activePetId normalize safely with
   assert.deepEqual(sMissingActive.pets.owned['pet_bamboo_hound'], {
     id: 'pet_bamboo_hound',
     level: 5,
-    xp: 77,
+    xp: 77n,
     stageTier: 1,
   });
 });

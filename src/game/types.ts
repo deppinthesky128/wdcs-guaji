@@ -779,10 +779,45 @@ export interface PetDefinition {
   };
 }
 
+export type PetXpMigrationStrategy =
+  | 'already_bigint'
+  | 'decimal_string'
+  | 'safe_integer_number'
+  | 'unsafe_number_legacy_precision_lost'
+  | 'fractional_number_floored'
+  | 'scientific_string_migration'
+  | 'missing_default_zero'
+  | 'clamped_overflow'
+  | 'invalid_reset_zero';
+
+export interface PetXpMigrationRecord {
+  petId: string;
+  sourceType: 'bigint' | 'number' | 'string' | 'undefined' | 'null' | 'other';
+  rawRepresentation: string;
+  exceedsSafeInteger: boolean;
+  precisionRisk: boolean;
+  legacyPrecisionLost: boolean;
+  migrated: boolean;
+  strategy: PetXpMigrationStrategy;
+  migratedDecimal: string;
+  warning?: string;
+}
+
+export interface PetXpMigrationSummary {
+  formatVersion: number;
+  migratedCount: number;
+  safeIntegerCount: number;
+  unsafeNumberCount: number;
+  precisionRiskCount: number;
+  invalidCount: number;
+  alreadyDecimalCount: number;
+  records: PetXpMigrationRecord[];
+}
+
 export interface PetInstance {
   id: string;
   level: number;
-  xp: number;
+  xp: bigint;
   stageTier: number; // 进阶
 }
 
@@ -3507,6 +3542,8 @@ export interface GameState {
     owned: Record<string, PetInstance>;
     activePetId: string | null;
   };
+  petXpFormatVersion?: number;
+  petXpMigrationSummary?: PetXpMigrationSummary;
   codex: {
     monsters: Record<string, number>; // kill count
     items: string[];

@@ -23,10 +23,14 @@ import { addItemToInventory, equipInventoryItem, getItemCount } from './systems/
 import { getDisplayMonster, isModEnabled } from './systems/modSystem';
 import { calculateAndApplyOfflineProgress } from './systems/offlineSystem';
 import {
+  addPetXp,
   buyFromNpcShop,
   checkAndGrantPets,
+  comparePetXp,
+  getPetXpBigInt,
   grantActivePetXp,
   MAX_PET_LEVEL,
+  serializePetXp,
   setActivePet,
   syncUnlockedMaps,
   xpForPetLevel,
@@ -48,9 +52,9 @@ interface PetCsvRow {
   mode: string;
   kills: number;
   levelBefore: number;
-  xpBefore: number;
+  xpBefore: string;
   levelAfter: number;
-  xpAfter: number;
+  xpAfter: string;
   statAtkDelta: number;
   modEnabled: boolean;
   passed: boolean;
@@ -71,9 +75,9 @@ interface RngParityCsvRow {
   offlineDurationSec: number;
   ttkDiffSec: number;
   onlinePetLvAfter: number;
-  onlinePetXpAfter: number;
+  onlinePetXpAfter: string;
   offlinePetLvAfter: number;
-  offlinePetXpAfter: number;
+  offlinePetXpAfter: string;
   petGrowthExactMatch: boolean;
   processParityClass: string;
 }
@@ -159,9 +163,9 @@ test('PET-01 & PET-02: Newly granted pet initializes at Lv.1/xp=0 and gains exac
   assert.ok(s.pets.owned.pet_bamboo_hound, 'Expected pet_bamboo_hound after 15 bamboo_forest kills');
   assert.equal(s.pets.activePetId, 'pet_bamboo_hound');
   const lvBefore = s.pets.owned.pet_bamboo_hound.level;
-  const xpBefore = s.pets.owned.pet_bamboo_hound.xp;
+  const xpBefore = getPetXpBigInt(s.pets.owned.pet_bamboo_hound);
   assert.equal(lvBefore, 1);
-  assert.equal(xpBefore, 0);
+  assert.equal(xpBefore, 0n);
 
   const atkBefore = computeDerivedStats(s).atk;
   for (let i = 0; i < 10; i++) {
@@ -169,7 +173,7 @@ test('PET-01 & PET-02: Newly granted pet initializes at Lv.1/xp=0 and gains exac
   }
   const after = s.pets.owned.pet_bamboo_hound;
   const atkAfter = computeDerivedStats(s).atk;
-  assert.ok(after.level > lvBefore || after.xp > xpBefore);
+  assert.ok(after.level > lvBefore || comparePetXp(after, xpBefore) > 0);
   petCsvRows.push({
     caseId: 'PET-01_02',
     description: 'Unlock pet_bamboo_hound + 10 online bamboo_wolf kills',
@@ -177,12 +181,12 @@ test('PET-01 & PET-02: Newly granted pet initializes at Lv.1/xp=0 and gains exac
     mode: 'online',
     kills: 10,
     levelBefore: lvBefore,
-    xpBefore,
+    xpBefore: serializePetXp(xpBefore),
     levelAfter: after.level,
-    xpAfter: after.xp,
+    xpAfter: serializePetXp(getPetXpBigInt(after)),
     statAtkDelta: atkAfter - atkBefore,
     modEnabled: false,
-    passed: after.level > lvBefore || after.xp > xpBefore,
+    passed: after.level > lvBefore || comparePetXp(after, xpBefore) > 0,
   });
 });
 
@@ -198,16 +202,16 @@ test('PET-03: Active pet carries overflow XP across levels and safely caps at MA
   }
   const pet = s.pets.owned.pet_flame_qilin;
   assert.ok(pet.level >= 2, `Expected pet_flame_qilin >= Lv.2, got Lv.${pet.level}`);
-  assert.ok(pet.xp >= 0 && pet.xp < xpForPetLevel(pet.level));
+  assert.ok(getPetXpBigInt(pet) >= 0n && getPetXpBigInt(pet) < BigInt(xpForPetLevel(pet.level)));
 
   const lvBeforeMassive = pet.level;
-  const xpBeforeMassive = pet.xp;
+  const xpBeforeMassive = getPetXpBigInt(pet);
   const t0 = performance.now();
   const massive = grantActivePetXp(s, 1e22, 1);
   const dtMs = performance.now() - t0;
   assert.ok(dtMs < 50, `Massive XP pet level-up took ${dtMs}ms`);
   assert.equal(pet.level, MAX_PET_LEVEL);
-  assert.equal(pet.xp, 0);
+  assert.equal(getPetXpBigInt(pet), 0n);
   assert.ok(massive.levelsGained >= 1);
 
   petCsvRows.push({
@@ -217,12 +221,12 @@ test('PET-03: Active pet carries overflow XP across levels and safely caps at MA
     mode: 'online',
     kills: 13,
     levelBefore: 1,
-    xpBefore: 0,
+    xpBefore: '0',
     levelAfter: pet.level,
-    xpAfter: pet.xp,
+    xpAfter: serializePetXp(getPetXpBigInt(pet)),
     statAtkDelta: 0,
     modEnabled: false,
-    passed: lvBeforeMassive >= 2 && pet.level === MAX_PET_LEVEL && xpBeforeMassive >= 0,
+    passed: lvBeforeMassive >= 2 && pet.level === MAX_PET_LEVEL && xpBeforeMassive >= 0n,
   });
 });
 
@@ -247,9 +251,9 @@ test('PET-04: Offline combat grants active pet XP and matches online XP per kill
     mode: 'offline',
     kills: rep.kills,
     levelBefore: 1,
-    xpBefore: 0,
+    xpBefore: '0',
     levelAfter: ape.level,
-    xpAfter: ape.xp,
+    xpAfter: serializePetXp(getPetXpBigInt(ape)),
     statAtkDelta: atkAfter - atkBefore,
     modEnabled: false,
     passed: ape.level >= 2,
@@ -267,20 +271,20 @@ test('PET-05 & PET-06: Bench pets & recalled state gain 0 XP; official setActive
     fightOnlineOnce(s, 'mountain_mine', 'mine_rat', rng);
   }
   assert.equal(s.pets.owned.pet_flame_qilin.level, 1);
-  assert.equal(s.pets.owned.pet_flame_qilin.xp, 0);
+  assert.equal(getPetXpBigInt(s.pets.owned.pet_flame_qilin), 0n);
   const savedLv = s.pets.owned.pet_iron_ape.level;
-  const savedXp = s.pets.owned.pet_iron_ape.xp;
-  assert.ok(savedLv > 1 || savedXp > 0);
+  const savedXp = getPetXpBigInt(s.pets.owned.pet_iron_ape);
+  assert.ok(savedLv > 1 || savedXp > 0n);
 
   // Recall pet -> fight -> verify 0 XP gain -> re-deploy -> verify exact level & xp kept
   assert.equal(setActivePet(s, null).ok, true);
   assert.equal(s.pets.activePetId, null);
   fightOnlineOnce(s, 'mountain_mine', 'mine_rat', rng);
   assert.equal(s.pets.owned.pet_iron_ape.level, savedLv);
-  assert.equal(s.pets.owned.pet_iron_ape.xp, savedXp);
+  assert.equal(getPetXpBigInt(s.pets.owned.pet_iron_ape), savedXp);
   assert.equal(setActivePet(s, 'pet_iron_ape').ok, true);
   assert.equal(s.pets.owned.pet_iron_ape.level, savedLv);
-  assert.equal(s.pets.owned.pet_iron_ape.xp, savedXp);
+  assert.equal(getPetXpBigInt(s.pets.owned.pet_iron_ape), savedXp);
 
   petCsvRows.push({
     caseId: 'PET-05_06',
@@ -289,12 +293,12 @@ test('PET-05 & PET-06: Bench pets & recalled state gain 0 XP; official setActive
     mode: 'online',
     kills: 7,
     levelBefore: 1,
-    xpBefore: 0,
+    xpBefore: '0',
     levelAfter: savedLv,
-    xpAfter: savedXp,
+    xpAfter: serializePetXp(savedXp),
     statAtkDelta: 0,
     modEnabled: false,
-    passed: s.pets.owned.pet_flame_qilin.xp === 0 && s.pets.owned.pet_iron_ape.xp === savedXp,
+    passed: getPetXpBigInt(s.pets.owned.pet_flame_qilin) === 0n && getPetXpBigInt(s.pets.owned.pet_iron_ape) === savedXp,
   });
 });
 
@@ -356,9 +360,9 @@ test('PET-07 & PET-08: Fresh R27 crimson_demon_lord unlock->setActivePet->level-
       mode: 'offline',
       kills: rep.kills,
       levelBefore: 1,
-      xpBefore: 0,
+      xpBefore: '0',
       levelAfter: s.pets.owned.pet_flame_qilin.level,
-      xpAfter: s.pets.owned.pet_flame_qilin.xp,
+      xpAfter: serializePetXp(getPetXpBigInt(s.pets.owned.pet_flame_qilin)),
       statAtkDelta: atkAfter - atkLv1,
       modEnabled: modOn,
       passed: true,
@@ -394,7 +398,7 @@ test('PET-09 & PET-10: Stat scaling uplift + recall removal + encrypted & legacy
   if (imported.ok) {
     assert.equal(imported.state.pets.activePetId, 'pet_flame_qilin');
     assert.equal(imported.state.pets.owned.pet_flame_qilin.level, qilin.level);
-    assert.equal(imported.state.pets.owned.pet_flame_qilin.xp, qilin.xp);
+    assert.equal(getPetXpBigInt(imported.state.pets.owned.pet_flame_qilin), getPetXpBigInt(qilin));
   }
 
   const legacyRaw = JSON.stringify({
@@ -413,7 +417,7 @@ test('PET-09 & PET-10: Stat scaling uplift + recall removal + encrypted & legacy
   assert.ok(parsedLegacy);
   assert.equal(parsedLegacy!.pets.activePetId, null);
   assert.equal(parsedLegacy!.pets.owned.pet_bamboo_hound.level, 3);
-  assert.equal(parsedLegacy!.pets.owned.pet_bamboo_hound.xp, 0);
+  assert.equal(getPetXpBigInt(parsedLegacy!.pets.owned.pet_bamboo_hound), 0n);
   assert.equal(parsedLegacy!.pets.owned.pet_bamboo_hound.stageTier, 1);
 
   petCsvRows.push({
@@ -423,9 +427,9 @@ test('PET-09 & PET-10: Stat scaling uplift + recall removal + encrypted & legacy
     mode: 'offline+save',
     kills: 0,
     levelBefore: 1,
-    xpBefore: 0,
+    xpBefore: '0',
     levelAfter: qilin.level,
-    xpAfter: qilin.xp,
+    xpAfter: serializePetXp(getPetXpBigInt(qilin)),
     statAtkDelta: statsAfter.atk - statsLv1.atk,
     modEnabled: false,
     passed: true,
@@ -494,7 +498,7 @@ test('V2.1 HashState Audit: full canonical sensitivity across 16 subsystems + ar
     { name: 'currentMapId', mutate: (st) => { st.currentMapId = 'bamboo_forest'; } },
     { name: 'pets.activePetId', mutate: (st) => { setActivePet(st, 'pet_flame_qilin'); } },
     { name: 'pets.owned.level', mutate: (st) => { st.pets.owned.pet_bamboo_hound.level += 1; } },
-    { name: 'pets.owned.xp', mutate: (st) => { st.pets.owned.pet_bamboo_hound.xp += 10; } },
+    { name: 'pets.owned.xp', mutate: (st) => { addPetXp(st.pets.owned.pet_bamboo_hound, 10n); } },
     { name: 'skills.mining.level', mutate: (st) => { st.skills.mining.level += 1; } },
     { name: 'techniques.level', mutate: (st) => { st.techniques['tech_test'] = { id: 'tech_test', level: 2, proficiency: 0, equipped: false }; } },
     { name: 'combatBuild.activeTitle', mutate: (st) => { st.combatBuild.activeTitle = 'title_a'; } },
@@ -572,7 +576,7 @@ test('V2.1 Independent Same-Seed Online vs Offline RNG Matrix + Q1-Q10 Non-Regre
 
       const onPet = onState.pets.owned.pet_flame_qilin;
       const offPet = offState.pets.owned.pet_flame_qilin;
-      const petMatch = onPet.level === offPet.level && onPet.xp === offPet.xp;
+      const petMatch = onPet.level === offPet.level && comparePetXp(onPet, offPet) === 0;
       assert.equal(petMatch, true, `Pet XP must match 1:1 between 1 online kill and 1 offline kill (${monsterId}, seed=${seed})`);
 
       rngParityRows.push({
@@ -590,9 +594,9 @@ test('V2.1 Independent Same-Seed Online vs Offline RNG Matrix + Q1-Q10 Non-Regre
         offlineDurationSec: offRep?.durationSec ?? 30,
         ttkDiffSec: Number(Math.abs(onRes.elapsedSec - (offRep?.durationSec ?? 30)).toFixed(2)),
         onlinePetLvAfter: onPet.level,
-        onlinePetXpAfter: onPet.xp,
+        onlinePetXpAfter: serializePetXp(getPetXpBigInt(onPet)),
         offlinePetLvAfter: offPet.level,
-        offlinePetXpAfter: offPet.xp,
+        offlinePetXpAfter: serializePetXp(getPetXpBigInt(offPet)),
         petGrowthExactMatch: petMatch,
         processParityClass: 'OUTCOME_ONLY',
       });
@@ -646,7 +650,7 @@ test('V2.1 Independent Same-Seed Online vs Offline RNG Matrix + Q1-Q10 Non-Regre
 
     const onPet = r28.pets.owned.pet_flame_qilin;
     const offPet = offClone.pets.owned.pet_flame_qilin;
-    const petMatch = onPet.level === offPet.level && onPet.xp === offPet.xp;
+    const petMatch = onPet.level === offPet.level && comparePetXp(onPet, offPet) === 0;
     assert.equal(petMatch, true, `${bossId} pet growth must match online vs offline`);
 
     rngParityRows.push({
@@ -664,9 +668,9 @@ test('V2.1 Independent Same-Seed Online vs Offline RNG Matrix + Q1-Q10 Non-Regre
       offlineDurationSec: offRep?.durationSec ?? 60,
       ttkDiffSec: Number(Math.abs(onRes.elapsedSec - (offRep?.durationSec ?? 60)).toFixed(2)),
       onlinePetLvAfter: onPet.level,
-      onlinePetXpAfter: onPet.xp,
+      onlinePetXpAfter: serializePetXp(getPetXpBigInt(onPet)),
       offlinePetLvAfter: offPet.level,
-      offlinePetXpAfter: offPet.xp,
+      offlinePetXpAfter: serializePetXp(getPetXpBigInt(offPet)),
       petGrowthExactMatch: petMatch,
       processParityClass: 'OUTCOME_ONLY',
     });
@@ -719,7 +723,7 @@ test('V2.1 Resource Ledger Closure Micro-Chain: shop, gather, craft, talent, tit
   assert.ok(s.pets.owned.pet_flame_qilin);
   assert.equal(setActivePet(s, 'pet_flame_qilin').ok, true);
   assert.equal(fightOnlineOnce(s, 'crimson_mountain', 'crimson_beast', createSeededRng(14)).won, true);
-  assert.ok(s.pets.owned.pet_flame_qilin.level > 1 || s.pets.owned.pet_flame_qilin.xp > 0);
+  assert.ok(s.pets.owned.pet_flame_qilin.level > 1 || getPetXpBigInt(s.pets.owned.pet_flame_qilin) > 0n);
 });
 
 after(() => {

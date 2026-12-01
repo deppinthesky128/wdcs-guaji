@@ -40,7 +40,9 @@ import {
   buyFromNpcShop,
   claimQuestReward,
   doSectContributionTask,
+  getPetXpBigInt,
   joinSect,
+  serializePetXp,
   setActivePet,
   syncQuestProgress,
   syncUnlockedMaps,
@@ -353,7 +355,7 @@ export function hashKeyProgressionState(s: GameState): string {
     sect: s.sect,
     pets: {
       active: s.pets?.activePetId ?? null,
-      owned: sortedEntries(s.pets?.owned).map(([k, p]) => [k, p.level, Math.floor(p.xp), p.stageTier]),
+      owned: sortedEntries(s.pets?.owned).map(([k, p]) => [k, p.level, serializePetXp(getPetXpBigInt(p)), p.stageTier]),
     },
     mods: sortedEntries(s.settings?.enabledMods),
   };
@@ -2403,7 +2405,7 @@ export function runStage18_3b1_V2RealProgression(
         return {
           ok: res.ok && state.pets.activePetId === 'pet_flame_qilin',
           outputSummary: res.ok
-            ? `active=${state.pets.activePetId},lv=${state.pets.owned['pet_flame_qilin'].level},xp=${state.pets.owned['pet_flame_qilin'].xp}`
+            ? `active=${state.pets.activePetId},lv=${state.pets.owned['pet_flame_qilin'].level},xp=${serializePetXp(getPetXpBigInt(state.pets.owned['pet_flame_qilin']))}`
             : (res.reason ?? 'setActivePet failed'),
         };
       });

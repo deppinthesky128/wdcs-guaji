@@ -15,7 +15,8 @@ import {
   MOD_PACK_LIST,
 } from '../game/systems/modSystem';
 import { formatCompactCn } from '../game/format';
-import { canAcceptQuest } from '../game/systems/questSystem';
+import { formatPetXpCompact, getPetXpBigInt } from '../game/systems/petXpSystem';
+import { canAcceptQuest, xpForPetLevel } from '../game/systems/questSystem';
 import { getTechniqueUpgradeCost } from '../game/systems/realmSystem';
 import { exportEncryptedSave } from '../game/systems/saveSystem';
 import { getUnlockedTechniqueSlots } from '../game/systems/statsSystem';
@@ -450,6 +451,8 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
             {Object.values(PETS).map((pet) => {
               const owned = state.pets.owned[pet.id];
               const isActive = state.pets.activePetId === pet.id;
+              const ownedXp = owned ? getPetXpBigInt(owned) : 0n;
+              const reqXp = owned ? BigInt(xpForPetLevel(owned.level)) : 0n;
               return (
                 <div
                   key={pet.id}
@@ -470,6 +473,11 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
                     攻 +{pet.baseBonuses.atk} · 血 +{pet.baseBonuses.maxHp} · 掉率 +
                     {Math.round(pet.baseBonuses.dropRatePct * 100)}%
                   </div>
+                  {owned && (
+                    <div className="text-[11px] text-[#7D91A8] font-num">
+                      经验 {formatPetXpCompact(ownedXp)} / {formatPetXpCompact(reqXp)}
+                    </div>
+                  )}
                   {owned ? (
                     <button
                       type="button"

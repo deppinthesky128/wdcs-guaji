@@ -2,13 +2,39 @@ import { EXPLORATION_NODE_MAP } from '../data/explorationData';
 import { ITEMS } from '../data/items';
 import { MAPS, MONSTERS, NPCS } from '../data/maps';
 import { ACHIEVEMENTS, PETS, QUESTS, SECTS, TECHNIQUES } from '../data/techniques';
-import { CombatLogEntry, GameState, QuestDefinition } from '../types';
+import { CombatLogEntry, GameState, PetInstance, PetXpMigrationRecord, QuestDefinition } from '../types';
 import { addItemToInventory, createUid, getItemCount } from './inventorySystem';
 import { getDisplayMap, isModEnabled, isTechniqueActive } from './modSystem';
+import {
+  addPetXp,
+  comparePetXp,
+  CURRENT_PET_XP_FORMAT_VERSION,
+  deserializePetXp,
+  deserializePetXpDetailed,
+  formatPetXpCompact,
+  getPetXpBigInt,
+  serializePetXp,
+  setPetXpBigInt,
+  subtractPetXp,
+  toPetXpMigrationRecord,
+} from './petXpSystem';
 import { syncAllWorldLore } from './characterAppearanceSystem';
 import { grantPlotFlag } from './plotProgressSystem';
 import { computeBatchPlayerLevelUp, xpForPlayerLevel } from './skillSystem';
 import { computeDerivedStats, getUnlockedTechniqueSlots, grantUnspentAttrPoints } from './statsSystem';
+
+export {
+  addPetXp,
+  comparePetXp,
+  CURRENT_PET_XP_FORMAT_VERSION,
+  deserializePetXp,
+  deserializePetXpDetailed,
+  formatPetXpCompact,
+  getPetXpBigInt,
+  serializePetXp,
+  setPetXpBigInt,
+  subtractPetXp,
+};
 
 export function appendLog(
   state: GameState,
@@ -144,7 +170,9 @@ export function checkAndGrantPets(state: GameState): void {
     if (!cond || state.pets.owned[petId]) return;
     const def = PETS[petId];
     if (!def) return;
-    state.pets.owned[petId] = { id: petId, level: 1, xp: 0, stageTier: 1 };
+    const newPet: PetInstance = { id: petId, level: 1, xp: 0n, stageTier: 1 };
+    setPetXpBigInt(newPet, 0n);
+    state.pets.owned[petId] = newPet;
     if (!state.codex.pets.includes(petId)) state.codex.pets.push(petId);
     if (!state.pets.activePetId || !state.pets.owned[state.pets.activePetId]) {
       setActivePet(state, petId);
@@ -170,12 +198,24 @@ export function xpForPetLevel(level: number): number {
 
 export function normalizePetsState(state: GameState): void {
   if (!state.pets || typeof state.pets !== 'object' || Array.isArray(state.pets)) {
-    state.pets = { activePetId: null, owned: {} };
+    state.pets = {
+      activePetId: null,
+      owned: {},
+    };
+    state.petXpFormatVersion = CURRENT_PET_XP_FORMAT_VERSION;
     return;
   }
   if (!state.pets.owned || typeof state.pets.owned !== 'object' || Array.isArray(state.pets.owned)) {
     state.pets.owned = {};
   }
+
+  const prevFormatVersion =
+    typeof state.petXpFormatVersion === 'number' && Number.isFinite(state.petXpFormatVersion)
+      ? state.petXpFormatVersion
+      : 0;
+  const migrationRecords: PetXpMigrationRecord[] = [];
+  let hadAnyMigrationOrAnomaly = false;
+
   for (const [key, rawPet] of Object.entries(state.pets.owned)) {
     if (!rawPet || typeof rawPet !== 'object' || Array.isArray(rawPet)) {
       delete state.pets.owned[key];
@@ -189,39 +229,50 @@ export function normalizePetsState(state: GameState): void {
       delete state.pets.owned[key];
       continue;
     }
-    let level =
+    const level =
       typeof rawPet.level === 'number' && Number.isFinite(rawPet.level)
         ? Math.max(1, Math.floor(rawPet.level))
         : 1;
-    let xp =
-      typeof rawPet.xp === 'number' && Number.isFinite(rawPet.xp) && rawPet.xp > 0
-        ? Math.floor(rawPet.xp)
-        : 0;
+    const rawXpUnknown = (rawPet as { xp?: unknown }).xp;
+    const xpDetail = deserializePetXpDetailed(rawXpUnknown);
+    const migRec = toPetXpMigrationRecord(key, xpDetail);
+    if (xpDetail.migrated || Boolean(xpDetail.warning)) {
+      hadAnyMigrationOrAnomaly = true;
+    }
+    migrationRecords.push(migRec);
+    if (xpDetail.warning) {
+      // Ensure audit sink logs anomalous deserialization even outside standalone parser calls
+      deserializePetXp(rawXpUnknown);
+    }
+
     const stageTier =
       typeof rawPet.stageTier === 'number' && Number.isFinite(rawPet.stageTier)
         ? Math.max(1, Math.floor(rawPet.stageTier))
         : 1;
 
-    while (level < MAX_PET_LEVEL) {
-      const req = xpForPetLevel(level);
-      if (xp >= req) {
-        xp -= req;
-        level += 1;
+    const normalizedPet: PetInstance = {
+      id: key,
+      level,
+      xp: 0n,
+      stageTier,
+    };
+    setPetXpBigInt(normalizedPet, xpDetail.xp);
+
+    while (normalizedPet.level < MAX_PET_LEVEL) {
+      const req = BigInt(xpForPetLevel(normalizedPet.level));
+      if (comparePetXp(normalizedPet, req) >= 0) {
+        subtractPetXp(normalizedPet, req);
+        normalizedPet.level += 1;
       } else {
         break;
       }
     }
-    if (level >= MAX_PET_LEVEL) {
-      level = MAX_PET_LEVEL;
-      xp = 0;
+    if (normalizedPet.level >= MAX_PET_LEVEL) {
+      normalizedPet.level = MAX_PET_LEVEL;
+      setPetXpBigInt(normalizedPet, 0n);
     }
 
-    state.pets.owned[key] = {
-      id: key,
-      level,
-      xp,
-      stageTier,
-    };
+    state.pets.owned[key] = normalizedPet;
   }
 
   const activePetId = state.pets.activePetId;
@@ -234,6 +285,29 @@ export function normalizePetsState(state: GameState): void {
       !Object.prototype.hasOwnProperty.call(PETS, activePetId))
   ) {
     state.pets.activePetId = null;
+  }
+
+  if (prevFormatVersion !== CURRENT_PET_XP_FORMAT_VERSION) {
+    state.petXpFormatVersion = CURRENT_PET_XP_FORMAT_VERSION;
+  }
+  if (
+    (prevFormatVersion !== CURRENT_PET_XP_FORMAT_VERSION || hadAnyMigrationOrAnomaly) &&
+    migrationRecords.length > 0
+  ) {
+    state.petXpMigrationSummary = {
+      formatVersion: CURRENT_PET_XP_FORMAT_VERSION,
+      migratedCount: migrationRecords.filter((r) => r.migrated).length,
+      safeIntegerCount: migrationRecords.filter((r) => r.strategy === 'safe_integer_number').length,
+      unsafeNumberCount: migrationRecords.filter(
+        (r) => r.strategy === 'unsafe_number_legacy_precision_lost'
+      ).length,
+      precisionRiskCount: migrationRecords.filter((r) => r.precisionRisk).length,
+      invalidCount: migrationRecords.filter((r) => r.strategy === 'invalid_reset_zero').length,
+      alreadyDecimalCount: migrationRecords.filter(
+        (r) => r.strategy === 'decimal_string' || r.strategy === 'already_bigint'
+      ).length,
+      records: migrationRecords,
+    };
   }
 }
 
@@ -265,12 +339,12 @@ export function grantActivePetXp(
   state: GameState,
   monsterXpPerKill: number,
   kills = 1
-): { petId: string | null; xpGained: number; levelsGained: number } {
+): { petId: string | null; xpGained: number; xpGainedBigInt: bigint; levelsGained: number } {
   const activeId = state.pets?.activePetId;
-  if (!activeId) return { petId: null, xpGained: 0, levelsGained: 0 };
+  if (!activeId) return { petId: null, xpGained: 0, xpGainedBigInt: 0n, levelsGained: 0 };
   const pet = state.pets?.owned?.[activeId];
   const def = PETS[activeId];
-  if (!pet || !def) return { petId: null, xpGained: 0, levelsGained: 0 };
+  if (!pet || !def) return { petId: null, xpGained: 0, xpGainedBigInt: 0n, levelsGained: 0 };
   if (
     typeof monsterXpPerKill !== 'number' ||
     !Number.isFinite(monsterXpPerKill) ||
@@ -279,41 +353,40 @@ export function grantActivePetXp(
     !Number.isFinite(kills) ||
     kills <= 0
   ) {
-    return { petId: activeId, xpGained: 0, levelsGained: 0 };
+    return { petId: activeId, xpGained: 0, xpGainedBigInt: 0n, levelsGained: 0 };
   }
 
   const safeKills = Math.floor(kills);
-  if (safeKills <= 0) return { petId: activeId, xpGained: 0, levelsGained: 0 };
+  if (safeKills <= 0) return { petId: activeId, xpGained: 0, xpGainedBigInt: 0n, levelsGained: 0 };
 
   if (!Number.isFinite(pet.level) || pet.level < 1) pet.level = 1;
   else pet.level = Math.floor(pet.level);
-  if (!Number.isFinite(pet.xp) || pet.xp < 0) pet.xp = 0;
-  else pet.xp = Math.floor(pet.xp);
+  setPetXpBigInt(pet, getPetXpBigInt(pet));
   if (!Number.isFinite(pet.stageTier) || pet.stageTier < 1) pet.stageTier = 1;
   else pet.stageTier = Math.floor(pet.stageTier);
 
   if (pet.level >= MAX_PET_LEVEL) {
     pet.level = MAX_PET_LEVEL;
-    pet.xp = 0;
-    return { petId: activeId, xpGained: 0, levelsGained: 0 };
+    setPetXpBigInt(pet, 0n);
+    return { petId: activeId, xpGained: 0, xpGainedBigInt: 0n, levelsGained: 0 };
   }
 
+  // Historical rule preserved in B-3-1 (per-kill 50% floor; upstream monsterXpPerKill remains Number until B-3-2/B-3-4)
   const perKillXp = Math.max(1, Math.floor(monsterXpPerKill * 0.5));
-  const totalAddXp = safeKills * perKillXp;
-  if (!Number.isFinite(totalAddXp) || totalAddXp <= 0) {
-    return { petId: activeId, xpGained: 0, levelsGained: 0 };
+  const perKillBigInt = deserializePetXp(perKillXp);
+  const totalAddBigInt = perKillBigInt * BigInt(safeKills);
+  const totalAddXpCompat = safeKills * perKillXp;
+  if (totalAddBigInt <= 0n) {
+    return { petId: activeId, xpGained: 0, xpGainedBigInt: 0n, levelsGained: 0 };
   }
 
-  pet.xp += totalAddXp;
-  if (!Number.isFinite(pet.xp)) {
-    pet.xp = Number.MAX_SAFE_INTEGER;
-  }
+  addPetXp(pet, totalAddBigInt);
 
   let levelsGained = 0;
   while (pet.level < MAX_PET_LEVEL) {
-    const req = xpForPetLevel(pet.level);
-    if (pet.xp >= req) {
-      pet.xp -= req;
+    const req = BigInt(xpForPetLevel(pet.level));
+    if (comparePetXp(pet, req) >= 0) {
+      subtractPetXp(pet, req);
       pet.level += 1;
       levelsGained += 1;
     } else {
@@ -322,7 +395,7 @@ export function grantActivePetXp(
   }
   if (pet.level >= MAX_PET_LEVEL) {
     pet.level = MAX_PET_LEVEL;
-    pet.xp = 0;
+    setPetXpBigInt(pet, 0n);
   }
 
   if (levelsGained > 0) {
@@ -334,7 +407,12 @@ export function grantActivePetXp(
     );
   }
 
-  return { petId: activeId, xpGained: totalAddXp, levelsGained };
+  return {
+    petId: activeId,
+    xpGained: Number.isFinite(totalAddXpCompat) ? totalAddXpCompat : Number.MAX_SAFE_INTEGER,
+    xpGainedBigInt: totalAddBigInt,
+    levelsGained,
+  };
 }
 
 export function canAcceptQuest(state: GameState, questId: string): boolean {

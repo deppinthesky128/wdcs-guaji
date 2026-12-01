@@ -14,6 +14,7 @@ import {
   MOD_PACKS,
   normalizeModRealmFreezeState,
 } from './modSystem';
+import { CURRENT_PET_XP_FORMAT_VERSION, serializePetXp } from './petXpSystem';
 import { acceptQuest, appendLog, normalizePetsState, syncUnlockedMaps } from './questSystem';
 import { computeDerivedStats, sanitizePlayerAttributes } from './statsSystem';
 import { cloneTalentsState, createInitialTalentsState } from './talentsSystem';
@@ -134,6 +135,7 @@ export function createInitialGameState(playerName = '无名少侠', now = Date.n
       owned: {},
       activePetId: null,
     },
+    petXpFormatVersion: CURRENT_PET_XP_FORMAT_VERSION,
     codex: {
       monsters: {},
       items: [],
@@ -257,6 +259,26 @@ export function createInitialGameState(playerName = '无名少侠', now = Date.n
   return state;
 }
 
+export function serializeGameStateToJson(state: GameState): string {
+  const serializedOwned: Record<string, unknown> = {};
+  for (const [key, pet] of Object.entries(state.pets?.owned ?? {})) {
+    if (!pet || typeof pet !== 'object') continue;
+    serializedOwned[key] = {
+      ...pet,
+      xp: serializePetXp((pet as { xp?: unknown }).xp),
+    };
+  }
+  const payload = {
+    ...state,
+    petXpFormatVersion: CURRENT_PET_XP_FORMAT_VERSION,
+    pets: {
+      ...(state.pets ?? { activePetId: null, owned: {} }),
+      owned: serializedOwned,
+    },
+  };
+  return JSON.stringify(payload, (_k, v) => (typeof v === 'bigint' ? v.toString(10) : v));
+}
+
 export function saveGameToStorage(state: GameState): boolean {
   try {
     const now = Date.now();
@@ -272,7 +294,7 @@ export function saveGameToStorage(state: GameState): boolean {
       saveCount: nextSaveCount,
       lastResult: 'ok',
     };
-    localStorage.setItem(SAVE_STORAGE_KEY, encryptSavePayload(JSON.stringify(toSave)));
+    localStorage.setItem(SAVE_STORAGE_KEY, encryptSavePayload(serializeGameStateToJson(toSave)));
     return true;
   } catch {
     return false;
@@ -298,7 +320,7 @@ export function loadGameFromStorage(): { state: GameState; elapsedSec: number } 
     // Persist updated lastSavedAt immediately (in encrypted WDCS1 format) so offline rewards cannot be settled twice on rapid reload
     parsed.lastSavedAt = now;
     try {
-      localStorage.setItem(SAVE_STORAGE_KEY, encryptSavePayload(JSON.stringify(parsed)));
+      localStorage.setItem(SAVE_STORAGE_KEY, encryptSavePayload(serializeGameStateToJson(parsed)));
     } catch {
       // ignore write error
     }
@@ -324,7 +346,7 @@ export function exportEncryptedSave(state: GameState): string {
   if (isModEnabled(state, 'perfect_zhetian')) {
     snapshotModSaveBucket(state, 'perfect_zhetian');
   }
-  const plainJson = JSON.stringify({
+  const plainJson = serializeGameStateToJson({
     ...state,
     version: CURRENT_SAVE_VERSION,
     lastSavedAt: Date.now(),
@@ -421,7 +443,18 @@ function parsePlainSaveJson(raw: string): GameState | null {
       combat: { ...fallback.combat, ...data.combat },
       codex: { ...fallback.codex, ...data.codex },
       sect: { ...fallback.sect, ...data.sect },
-      pets: { ...fallback.pets, ...data.pets },
+      pets:
+        data.pets && typeof data.pets === 'object' && !Array.isArray(data.pets)
+          ? {
+              owned: { ...(data.pets.owned ?? {}) },
+              activePetId: data.pets.activePetId ?? null,
+            }
+          : data.pets !== undefined
+            ? (data.pets as GameState['pets'])
+            : { ...fallback.pets },
+      petXpFormatVersion:
+        typeof data.petXpFormatVersion === 'number' ? data.petXpFormatVersion : 0,
+      ...(data.petXpMigrationSummary ? { petXpMigrationSummary: data.petXpMigrationSummary } : {}),
       lore: {
         ...fallback.lore,
         ...(data.lore ?? {}),
