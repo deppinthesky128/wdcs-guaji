@@ -1,0 +1,8 @@
+realm_label,realm_index,build_style,pet_config,pet_level,pet_tier,target_monster_id,player_atk,player_def,player_hp,cultivation_rate,cult_mult_vs_nopet,old_linear_cult_mult,online_ttk_sec,online_ttk_delta_pct,offline_kills_1800s,offline_ttk_sec,offline_ttk_delta_pct,player_survival_ok,verdict
+R23_金仙_Sword_HoundT1,23,sword,pet_bamboo_hound_T1,4277,1,elite_v7_db_array_golem,3.343e+9,1.295e+9,1.800e+10,3.550e+15,1.5059x,33.1x,0.35,0.00%,1,1800.00,0.00%,true,PASS
+R26_仙尊_Body_IronApeT2,26,body,pet_iron_ape_T2,50000,2,mob_v9_dt_mist_stalker,1.451e+12,2.212e+14,4.328e+15,1.247e+22,2.2179x,751.1x,0.35,0.00%,1,1800.00,0.00%,true,PASS
+R27_仙王_FiveEl_QilinT1,27,five_elements,pet_flame_qilin_T1,1972296,1,mob_v9_df_storm_shard,2.123e+17,1.913e+14,3.070e+15,9.916e+27,4.1531x,73962.3x,0.35,0.00%,1,1800.00,0.00%,true,PASS
+R28_准仙帝_Sword_QilinT1,28,sword,pet_flame_qilin_T1,3349515,1,end_quasidi_1,5.304e+22,2.939e+23,6.368e+23,1.111e+29,4.1979x,125608.0x,0.35,0.00%,1,1800.00,0.00%,true,PASS
+R28_准仙帝_Body_QilinT3,28,body,pet_flame_qilin_T3,3349515,3,end_quasidi_1,4.742e+22,4.301e+23,9.944e+23,1.281e+29,4.8374x,125608.2x,0.70,0.00%,1,1800.00,0.00%,true,PASS
+R29_超脱_Agility_QilinT1,29,agility,pet_flame_qilin_T1,41700000,1,beyond_dao_10,1.199e+37,6.717e+38,1.190e+41,2.682e+31,4.3547x,1563751.2x,15.40,0.00%,1,1800.00,0.00%,true,PASS
+R29_终极铜棺_Sword_QilinT3,29,sword,pet_flame_qilin_T3,41700000,3,special_boss_copper_coffin_lord,1.318e+37,6.717e+38,1.190e+41,3.095e+31,5.0257x,1563751.4x,0.35,0.00%,1,1800.00,0.00%,true,PASS

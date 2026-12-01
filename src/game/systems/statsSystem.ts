@@ -2,9 +2,10 @@ import { COMBAT_STYLES } from '../data/combatStylesData';
 import { ITEMS, RARITY_META } from '../data/items';
 import { ELEMENTS, getRealmByIndex } from '../data/realms';
 import { PETS, SECTS, TECHNIQUES } from '../data/techniques';
-import { BaseAttributes, CombatStyleId, DerivedStats, ElementType, GameState } from '../types';
+import { BaseAttributes, CombatStyleId, DerivedStats, ElementType, GameState, PetDefinition } from '../types';
 import { getSpiritRootCultivationBonus, getSpiritRootElementBonus } from './elementSystem';
 import { isModEnabled, isTechniqueActive } from './modSystem';
+import { inspectPetLevelDomain, MAX_COMPUTABLE_PET_LEVEL, recordPetXpAnomaly } from './petXpSystem';
 import { getTalentStatBonuses } from './talentsSystem';
 import { getKunpengActiveBonuses, isBeihaiWaterMap } from './tenFiendsSystem';
 import { evaluateActiveUpperSynergies } from './upperRealmSystem';
@@ -94,6 +95,306 @@ export function grantUnspentAttrPoints(state: GameState, delta: number): number 
   const actualGranted = Math.max(0, next - current);
   state.unspentAttrPoints = next;
   return actualGranted;
+}
+
+export const PET_SCALE_MODEL_B_PARAMS = {
+  breakpointLevel: 100,
+  slopes: {
+    atk: 0.15,
+    def: 0.16,
+    maxHp: 0.18,
+    cultivation: 0.08,
+  },
+  breakpointValues: {
+    atk: 15.85,
+    def: 16.84,
+    maxHp: 18.82,
+    cultivation: 8.92,
+  },
+  asymptoteDelta: {
+    atk: 220,
+    def: 260,
+    maxHp: 320,
+    cultivation: 5.08,
+  },
+  exponents: {
+    atk: 0.45,
+    def: 0.45,
+    maxHp: 0.48,
+    cultivation: 0.35,
+  },
+  halfSaturation: {
+    atk: 180,
+    def: 160,
+    maxHp: 150,
+    cultivation: 60,
+  },
+  stageTierBonus: {
+    atk: 0.3,
+    def: 0.35,
+    maxHp: 0.42,
+    cultivation: 0.1,
+  },
+} as const;
+
+export interface PetScaleModelBResult {
+  level: number;
+  stageTier: number;
+  atk: number;
+  def: number;
+  maxHp: number;
+  cultivation: number;
+  verified: boolean;
+  domainOverflow: boolean;
+  failClosedReason?: string;
+}
+
+export interface PetScaledBonusesResult {
+  atk: number;
+  def: number;
+  maxHp: number;
+  cultivationPct: number;
+  dropRatePct: number;
+  scales: PetScaleModelBResult;
+}
+
+function evalModelBRationalDimension(
+  level: number,
+  slope: number,
+  bpVal: number,
+  delta: number,
+  exponent: number,
+  halfSat: number,
+  tierMult: number
+): number {
+  const baseLevelScale =
+    level <= PET_SCALE_MODEL_B_PARAMS.breakpointLevel
+      ? 1 + slope * (level - 1)
+      : (() => {
+          const u = level - PET_SCALE_MODEL_B_PARAMS.breakpointLevel;
+          const up = Math.pow(u, exponent);
+          // 1 / (1 + K / u^p) equals u^p / (u^p + K) analytically while avoiding binade-crossing ULP drops
+          const ratio = up > 0 && Number.isFinite(up) ? 1 / (1 + halfSat / up) : 1;
+          return bpVal + delta * ratio;
+        })();
+  return baseLevelScale * tierMult;
+}
+
+/**
+ * Computes Stage 18.3-B-3-3 Model B (`Model_B_SoftCap`) 4D pet scaling factors in O(1):
+ * - Lv.1-100: preserves existing piecewise slopes (ATK 0.15, DEF 0.16, HP 0.18, Cult 0.08)
+ * - Lv > 100: smooth rational power asymptotic soft cap continuous at Lv.100
+ * - stageTier: independent multiplier applied once per dimension (+30% / +35% / +42% / +10% per tier)
+ * - Domain & numeric safety: audits non-safe-integer / BigInt overflow or non-finite values fail-closed.
+ */
+export function computePetScaleModelB(
+  rawLevel: number | bigint,
+  rawStageTier = 1,
+  context = 'computePetScaleModelB'
+): PetScaleModelBResult {
+  let safeLevel = 1;
+  let verified = true;
+  let domainOverflow = false;
+  let failClosedReason: string | undefined;
+
+  if (typeof rawLevel === 'bigint') {
+    if (rawLevel < 1n) {
+      recordPetXpAnomaly(
+        context,
+        rawLevel.toString(10),
+        'invalid_reset_zero',
+        'invalid_pet_level_bigint_reset_one',
+        '1'
+      );
+      safeLevel = 1;
+      verified = false;
+      failClosedReason = 'invalid_pet_level_bigint';
+    } else if (rawLevel > BigInt(MAX_COMPUTABLE_PET_LEVEL)) {
+      recordPetXpAnomaly(
+        context,
+        rawLevel.toString(10),
+        'level_domain_overflow',
+        'pet_level_bigint_exceeds_max_safe_domain',
+        String(MAX_COMPUTABLE_PET_LEVEL)
+      );
+      safeLevel = MAX_COMPUTABLE_PET_LEVEL;
+      verified = false;
+      domainOverflow = true;
+      failClosedReason = 'level_domain_overflow';
+    } else {
+      safeLevel = Number(rawLevel);
+    }
+  } else {
+    const check = inspectPetLevelDomain(rawLevel, context, true);
+    safeLevel = check.level;
+    if (!check.ok) {
+      verified = false;
+      domainOverflow = check.overflow;
+      failClosedReason = check.warning ?? 'invalid_pet_level';
+    }
+  }
+
+  let safeTier = 1;
+  if (typeof rawStageTier !== 'number' || !Number.isFinite(rawStageTier) || rawStageTier < 1) {
+    recordPetXpAnomaly(
+      context,
+      String(rawStageTier),
+      'invalid_reset_zero',
+      'invalid_pet_stage_tier_sanitized',
+      '1'
+    );
+    safeTier = 1;
+    verified = false;
+    failClosedReason = failClosedReason ?? 'invalid_pet_stage_tier';
+  } else {
+    safeTier = Math.floor(rawStageTier);
+  }
+
+  const p = PET_SCALE_MODEL_B_PARAMS;
+  const tierOffset = safeTier - 1;
+  const atk = evalModelBRationalDimension(
+    safeLevel,
+    p.slopes.atk,
+    p.breakpointValues.atk,
+    p.asymptoteDelta.atk,
+    p.exponents.atk,
+    p.halfSaturation.atk,
+    1 + p.stageTierBonus.atk * tierOffset
+  );
+  const def = evalModelBRationalDimension(
+    safeLevel,
+    p.slopes.def,
+    p.breakpointValues.def,
+    p.asymptoteDelta.def,
+    p.exponents.def,
+    p.halfSaturation.def,
+    1 + p.stageTierBonus.def * tierOffset
+  );
+  const maxHp = evalModelBRationalDimension(
+    safeLevel,
+    p.slopes.maxHp,
+    p.breakpointValues.maxHp,
+    p.asymptoteDelta.maxHp,
+    p.exponents.maxHp,
+    p.halfSaturation.maxHp,
+    1 + p.stageTierBonus.maxHp * tierOffset
+  );
+  const cultivation = evalModelBRationalDimension(
+    safeLevel,
+    p.slopes.cultivation,
+    p.breakpointValues.cultivation,
+    p.asymptoteDelta.cultivation,
+    p.exponents.cultivation,
+    p.halfSaturation.cultivation,
+    1 + p.stageTierBonus.cultivation * tierOffset
+  );
+
+  if (
+    !Number.isFinite(atk) ||
+    atk < 0 ||
+    !Number.isFinite(def) ||
+    def < 0 ||
+    !Number.isFinite(maxHp) ||
+    maxHp < 0 ||
+    !Number.isFinite(cultivation) ||
+    cultivation < 0
+  ) {
+    recordPetXpAnomaly(
+      context,
+      `lv=${safeLevel}:tier=${safeTier}`,
+      'invalid_reset_zero',
+      'pet_scale_non_finite_fail_closed',
+      '1'
+    );
+    return {
+      level: 1,
+      stageTier: 1,
+      atk: 1,
+      def: 1,
+      maxHp: 1,
+      cultivation: 1,
+      verified: false,
+      domainOverflow,
+      failClosedReason: 'pet_scale_non_finite_fail_closed',
+    };
+  }
+
+  return {
+    level: safeLevel,
+    stageTier: safeTier,
+    atk,
+    def,
+    maxHp,
+    cultivation,
+    verified,
+    domainOverflow,
+    failClosedReason,
+  };
+}
+
+/**
+ * Single authoritative entry point for active pet attribute bonuses used across
+ * online combat, offline simulation, character stats, and pet codex UI.
+ */
+export function computePetBonuses(
+  petDef: PetDefinition,
+  rawLevel: number | bigint,
+  rawStageTier = 1,
+  context = 'computePetBonuses'
+): PetScaledBonusesResult {
+  const scales = computePetScaleModelB(rawLevel, rawStageTier, context);
+  const b = petDef.baseBonuses;
+  const atk = Math.round(b.atk * scales.atk);
+  const def = Math.round(b.def * scales.def);
+  const maxHp = Math.round(b.maxHp * scales.maxHp);
+  const cultivationPct = b.cultivationPct * scales.cultivation;
+  const dropRatePct = b.dropRatePct;
+
+  if (
+    !Number.isFinite(atk) ||
+    atk < 0 ||
+    !Number.isFinite(def) ||
+    def < 0 ||
+    !Number.isFinite(maxHp) ||
+    maxHp < 0 ||
+    !Number.isFinite(cultivationPct) ||
+    cultivationPct < 0
+  ) {
+    recordPetXpAnomaly(
+      context,
+      `pet=${petDef.id}:lv=${scales.level}:tier=${scales.stageTier}`,
+      'invalid_reset_zero',
+      'pet_bonuses_non_finite_fail_closed',
+      '0'
+    );
+    return {
+      atk: b.atk,
+      def: b.def,
+      maxHp: b.maxHp,
+      cultivationPct: b.cultivationPct,
+      dropRatePct,
+      scales: {
+        level: 1,
+        stageTier: 1,
+        atk: 1,
+        def: 1,
+        maxHp: 1,
+        cultivation: 1,
+        verified: false,
+        domainOverflow: scales.domainOverflow,
+        failClosedReason: 'pet_bonuses_non_finite_fail_closed',
+      },
+    };
+  }
+
+  return {
+    atk,
+    def,
+    maxHp,
+    cultivationPct,
+    dropRatePct,
+    scales,
+  };
 }
 
 export function computeDerivedStats(state: GameState): DerivedStats {
@@ -282,16 +583,21 @@ export function computeDerivedStats(state: GameState): DerivedStats {
     }
   }
 
-  // 4. Active Pet / Spirit Beast
+  // 4. Active Pet / Spirit Beast (Stage 18.3-B-3-3 Model B via single authoritative entry point)
   if (state.pets.activePetId && state.pets.owned[state.pets.activePetId]) {
     const petInst = state.pets.owned[state.pets.activePetId];
     const petDef = PETS[petInst.id];
     if (petDef) {
-      const petScale = 1 + (petInst.level - 1) * 0.15 + (petInst.stageTier - 1) * 0.4;
-      bonusAtk += Math.round(petDef.baseBonuses.atk * petScale);
-      bonusDef += Math.round(petDef.baseBonuses.def * petScale);
-      bonusHp += Math.round(petDef.baseBonuses.maxHp * petScale);
-      cultivationMult *= 1 + petDef.baseBonuses.cultivationPct * petScale;
+      const petBonuses = computePetBonuses(
+        petDef,
+        petInst.level,
+        petInst.stageTier,
+        `computeDerivedStats:${petInst.id}`
+      );
+      bonusAtk += petBonuses.atk;
+      bonusDef += petBonuses.def;
+      bonusHp += petBonuses.maxHp;
+      cultivationMult *= 1 + petBonuses.cultivationPct;
     }
   }
 

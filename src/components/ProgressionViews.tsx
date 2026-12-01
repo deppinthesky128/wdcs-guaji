@@ -19,7 +19,7 @@ import { formatPetXpCompact, getPetXpBigInt, getPetXpProgressBigInt } from '../g
 import { canAcceptQuest, getPlayerPetMaxLevel } from '../game/systems/questSystem';
 import { getTechniqueUpgradeCost } from '../game/systems/realmSystem';
 import { exportEncryptedSave } from '../game/systems/saveSystem';
-import { getUnlockedTechniqueSlots } from '../game/systems/statsSystem';
+import { computePetBonuses, getUnlockedTechniqueSlots } from '../game/systems/statsSystem';
 import { AutoSettings, GameState, ModPackId } from '../game/types';
 
 interface ProgressionViewsProps {
@@ -461,6 +461,12 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
               const prog = owned
                 ? getPetXpProgressBigInt(owned.level, ownedXp, playerCap)
                 : null;
+              const scaledBonuses = computePetBonuses(
+                pet,
+                owned?.level ?? 1,
+                owned?.stageTier ?? 1,
+                `ProgressionViews:${pet.id}`
+              );
               return (
                 <div
                   key={pet.id}
@@ -478,8 +484,10 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
                   </div>
                   <p className="text-xs text-[#A8A090]">{pet.description}</p>
                   <div className="text-[11px] text-[#8E8677] font-num">
-                    攻 +{pet.baseBonuses.atk} · 血 +{pet.baseBonuses.maxHp} · 掉率 +
-                    {Math.round(pet.baseBonuses.dropRatePct * 100)}%
+                    {owned ? `T${scaledBonuses.scales.stageTier} · ` : ''}攻 +{scaledBonuses.atk.toLocaleString()} · 防 +
+                    {scaledBonuses.def.toLocaleString()} · 血 +{scaledBonuses.maxHp.toLocaleString()} · 修炼 +
+                    {(scaledBonuses.cultivationPct * 100).toFixed(1)}% · 掉率 +
+                    {Math.round(scaledBonuses.dropRatePct * 100)}%
                   </div>
                   {owned && prog && (
                     <div className="space-y-1.5 text-[11px] font-num">
