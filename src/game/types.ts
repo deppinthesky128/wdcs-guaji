@@ -3366,11 +3366,20 @@ export interface UltimateAncientLandState {
   lastActionNote?: string;
 }
 
+export type ModRealmFreezeStatus = 'unfrozen' | 'frozen_enabled' | 'frozen_disabled';
+
+export interface ModRealmFreezeRecord {
+  status: ModRealmFreezeStatus;
+  frozenAtRealmIndex?: number;
+  frozenAtTimestamp?: number;
+}
+
 export interface ModInstallRecord {
   enabled: boolean;
   version: string;
   schemaVersion?: number;
   lastToggledAt?: number;
+  realmFreeze?: ModRealmFreezeRecord;
 }
 
 export interface ModConfigState {

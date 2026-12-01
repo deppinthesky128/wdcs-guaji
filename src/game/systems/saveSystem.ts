@@ -8,7 +8,12 @@ import {
 import { createInitialCombatBuildState, ensureCombatBuildState } from './combatBuildSystem';
 import { createInitialExplorationState } from './explorationSystem';
 import { addItemToInventory, createUid } from './inventorySystem';
-import { createDefaultEnabledMods, isModEnabled, MOD_PACKS } from './modSystem';
+import {
+  createDefaultEnabledMods,
+  isModEnabled,
+  MOD_PACKS,
+  normalizeModRealmFreezeState,
+} from './modSystem';
 import { acceptQuest, appendLog, normalizePetsState, syncUnlockedMaps } from './questSystem';
 import { computeDerivedStats, sanitizePlayerAttributes } from './statsSystem';
 import { cloneTalentsState, createInitialTalentsState } from './talentsSystem';
@@ -182,6 +187,7 @@ export function createInitialGameState(playerName = '无名少侠', now = Date.n
           version: MOD_PACKS.perfect_zhetian.version,
           schemaVersion: CURRENT_MOD_SCHEMA_VERSION,
           lastToggledAt: now,
+          realmFreeze: { status: 'unfrozen' },
         },
       },
     },
@@ -523,6 +529,9 @@ function parsePlainSaveJson(raw: string): GameState | null {
               CURRENT_MOD_SCHEMA_VERSION,
             lastToggledAt:
               data.modConfig?.installedMods?.perfect_zhetian?.lastToggledAt ?? Date.now(),
+            ...(data.modConfig?.installedMods?.perfect_zhetian?.realmFreeze
+              ? { realmFreeze: data.modConfig.installedMods.perfect_zhetian.realmFreeze }
+              : {}),
           },
         },
       },
@@ -546,6 +555,7 @@ function parsePlainSaveJson(raw: string): GameState | null {
     normalizePetsState(merged);
     ensureCombatBuildState(merged);
     syncUnlockedTitles(merged);
+    normalizeModRealmFreezeState(merged);
     migrateGameStateModSchema(merged);
 
     if (isModEnabled(merged, 'perfect_zhetian')) {

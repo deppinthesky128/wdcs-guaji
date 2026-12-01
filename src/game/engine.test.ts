@@ -1386,7 +1386,7 @@ test('hot-toggling Mod Pack ON and OFF switches presentation, suspends/restores 
   const baseStats = computeDerivedStats(state);
 
   // Enable Mod Pack -> presentation updates, clues unlock, Mod technique bonuses activate
-  const enableRes = toggleModPack(state, 'perfect_zhetian', true);
+  const enableRes = toggleModPack(state, 'perfect_zhetian', true, { bypassRealmLock: true });
   assert.equal(enableRes.ok, true);
   assert.equal(isModEnabled(state, 'perfect_zhetian'), true);
   assert.equal(getDisplayMap(state, 'imperial_pass').name, '九天十地·帝关边荒');
@@ -1415,7 +1415,7 @@ test('hot-toggling Mod Pack ON and OFF switches presentation, suspends/restores 
   assert.ok(state.techniques['tech_wushi_scripture']);
 
   // Re-enable Mod Pack -> everything restores losslessly
-  toggleModPack(state, 'perfect_zhetian', true);
+  toggleModPack(state, 'perfect_zhetian', true, { bypassRealmLock: true });
   assert.ok(state.lore.discoveredClues.includes('clue_novice_sword_scar'));
   assert.equal(computeDerivedStats(state).atk, boostedStats.atk);
 });
@@ -2735,7 +2735,7 @@ test('Stage 7 Talents (天赋神通) 414 Catalog Counts, Zero Realm-Only >SR, �
   toggleModPack(state, 'perfect_zhetian', false, { bypassRealmLock: true });
   const vanillaAgg = getTalentStatBonuses(state);
   assert.equal(vanillaAgg.atkPct, 0);
-  toggleModPack(state, 'perfect_zhetian', true);
+  toggleModPack(state, 'perfect_zhetian', true, { bypassRealmLock: true });
   assert.equal(state.talents.entries[finalId]?.unlocked, true);
   assert.ok(getTalentStatBonuses(state).atkPct >= 10);
 });
@@ -3317,7 +3317,7 @@ test('Stage 7 Integrity Audits: 414 Talents Audit, Kunpeng 1-4 Synergy + Stage 5
   assert.equal(state.currentMapId, 'novice_village', 'Must evacuate Eight Regions map on Mod OFF');
   assert.equal(getVisibleMaps(state).some((m) => m.id === 'region_huang'), false);
 
-  toggleModPack(state, 'perfect_zhetian', true);
+  toggleModPack(state, 'perfect_zhetian', true, { bypassRealmLock: true });
   assert.equal(state.virtualGodRealm!.points, 888, 'VGR points must survive Mod OFF -> ON');
   assert.equal(Object.keys(state.virtualGodRealm!.kunpengSynergyDrills).length, 5);
   assert.equal(getVisibleMaps(state).some((m) => m.id === 'region_huang'), true);
@@ -5110,7 +5110,7 @@ test('Stage 10 Test 71: Mod OFF/ON Lossless Hot-Toggle, Mod Gear Stat Exclusion,
   assert.ok(statsOff.atk < statsOn.atk, 'Mod OFF must exclude Mod weapon & V6 bonuses from stats');
 
   // 3. Mod ON -> restores EVERY Volume 6 field & stats 100% losslessly!
-  toggleModPack(state, 'perfect_zhetian', true);
+  toggleModPack(state, 'perfect_zhetian', true, { bypassRealmLock: true });
   assert.equal(state.exoticRealm!.skyAbyssStep, 7);
   assert.equal(state.exoticRealm!.stablePassageUnlocked, true);
   assert.equal(state.exoticRealm!.exoticMarks, marksBefore);
@@ -6058,7 +6058,7 @@ test('Stage 11 Test 91: Mod OFF/ON Lossless Hot-Toggle, Mod Gear Stat Exclusion,
   assert.ok(statsOff.atk < statsOn.atk, 'Mod OFF must exclude Mod weapon & V7 war bonuses');
 
   // 3. Mod ON -> restores EVERY Volume 7 field & stats 100% losslessly with schemaVersion >= 5!
-  toggleModPack(state, 'perfect_zhetian', true);
+  toggleModPack(state, 'perfect_zhetian', true, { bypassRealmLock: true });
   assert.equal(state.borderWar!.anlanTrueIdentityConfirmed, true);
   assert.equal(state.borderWar!.resources.warMerit, meritBefore);
   assert.equal(state.borderWar!.repairedFormations.includes('wf_citadel_beacon_array'), true);
@@ -6960,7 +6960,7 @@ test('Stage 12 Test 115: Mod OFF/ON Lossless Hot-Toggle, Volume 8 Gear Stat Excl
   assert.ok(statsOff.atk < statsOn.atk && statsOff.def < statsOn.def);
 
   // Mod ON -> 100% lossless restore with bucket schemaVersion >= 6!
-  toggleModPack(state, 'perfect_zhetian', true);
+  toggleModPack(state, 'perfect_zhetian', true, { bypassRealmLock: true });
   assert.ok((state.modSaves?.perfect_zhetian?.schemaVersion ?? 0) >= 6);
   assert.equal(state.immortalDomain!.lawLevels.time, 1);
   assert.equal(state.immortalDomain!.artifactStages['art_v8_azure_lotus_lamp'], 1);
@@ -7833,7 +7833,7 @@ test('Stage 13 Test 151: Mod Hot-Toggle OFF/ON Lossless Restore (Schema v7) & Vo
   assert.ok(statsOff.atk < statsOn.atk && statsOff.def < statsOn.def);
 
   // Mod ON -> 100% lossless restore with bucket schemaVersion >= 7!
-  toggleModPack(state, 'perfect_zhetian', true);
+  toggleModPack(state, 'perfect_zhetian', true, { bypassRealmLock: true });
   assert.ok((state.modSaves?.perfect_zhetian?.schemaVersion ?? 0) >= 7);
   assert.equal(state.seaOfRealms!.boat.level, 1);
   assert.equal(state.seaOfRealms!.routes['route_v9_channel'].anchorStabilized, true);
@@ -8702,7 +8702,7 @@ test('Stage 14 Test 188: Mod Hot-Toggle OFF/ON Lossless Restore (Schema v8) & Vo
   assert.ok(statsOff.atk < statsOn.atk && statsOff.def < statsOn.def);
 
   // Mod ON -> 100% lossless restore with bucket schemaVersion >= 8!
-  toggleModPack(state, 'perfect_zhetian', true);
+  toggleModPack(state, 'perfect_zhetian', true, { bypassRealmLock: true });
   assert.ok((state.modSaves?.perfect_zhetian?.schemaVersion ?? 0) >= 8);
   assert.equal(state.ultimateAncientLand!.damCrossingStep, 7);
   assert.equal(state.ultimateAncientLand!.damBeyondAnchorStabilized, true);
@@ -9194,7 +9194,7 @@ test('Stage 15 Test 197: Cross-Volume Continuous Real-Player Save & Legacy Pre-A
 
   toggleModPack(loaded.state, 'perfect_zhetian', false, { bypassRealmLock: true });
   syncUnlockedMaps(loaded.state);
-  toggleModPack(loaded.state, 'perfect_zhetian', true);
+  toggleModPack(loaded.state, 'perfect_zhetian', true, { bypassRealmLock: true });
   syncUnlockedMaps(loaded.state);
   assert.ok(loaded.state.exploration!.completedNodes.includes('node_v10_storm_altar'));
   assert.equal(loaded.state.unlockedMaps.includes('stone_village'), true);
@@ -10172,7 +10172,7 @@ test('Stage 17 Test 209: Volume 11 Strict Mod Isolation, Hot-Toggle OFF/ON Lossl
   assert.ok(statsOff.atk < statsOn.atk);
 
   // Toggle Mod ON -> restores 100% of V11 state and bonuses
-  toggleModPack(state, 'perfect_zhetian', true);
+  toggleModPack(state, 'perfect_zhetian', true, { bypassRealmLock: true });
   assert.equal(state.aboveHeavens!.enteredAt, 9000);
   assert.equal(state.aboveHeavens!.v11SourceRefinement.dao_heart_tempering, 1);
   assert.equal(state.modSaves?.perfect_zhetian?.schemaVersion, 9);

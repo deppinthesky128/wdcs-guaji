@@ -1597,7 +1597,7 @@ export function runStage18_3b1_V2RealProgression(
   // Also discover all pre-R28 historical clues and unlock eligible R<=27 talents
   if (state.realmIndex === 27) {
     if (options.vanillaPreP0) {
-      toggleModPack(state, 'perfect_zhetian', true);
+      toggleModPack(state, 'perfect_zhetian', true, { bypassRealmLock: true });
     }
     syncUnlockedMaps(state);
     // Try R26/R27 endgame drops cleanly (stop immediately if not yet beatable at P0)

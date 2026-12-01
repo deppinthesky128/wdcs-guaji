@@ -11,6 +11,7 @@ import { rollSpiritRoots, upgradeSpiritRootQuality } from './elementSystem';
 import { getMapExplorationStatus } from './explorationSystem';
 import { getItemCount, removeItemFromInventory } from './inventorySystem';
 import {
+  freezeModRealmStatusOnBreakthrough,
   getDisplayItem,
   getDisplayMap,
   getDisplayRealm,
@@ -455,6 +456,7 @@ export function attemptRealmBreakthrough(
   }
 
   state.realmIndex += 1;
+  freezeModRealmStatusOnBreakthrough(state);
   grantUnspentAttrPoints(state, nextRealm.bonuses.attrPoints);
   state.statsTracker.totalBreakthroughs += 1;
 
