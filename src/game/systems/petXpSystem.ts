@@ -1272,6 +1272,30 @@ export function xpBetweenPetLevelsBigInt(startLevel: number, targetLevel: number
   return getPetCumulativeXpBigInt(b) - getPetCumulativeXpBigInt(a);
 }
 
+export const MAX_SOLVER_LOCAL_REPAIR_STEPS = 16;
+
+export interface PetSolverAuditOptions {
+  /**
+   * Optional bounded step cap for local floor repair loops (defaults to MAX_SOLVER_LOCAL_REPAIR_STEPS = 16,
+   * clamped to [1, MAX_SOLVER_LOCAL_REPAIR_STEPS]).
+   */
+  maxRepairSteps?: number;
+  /**
+   * Optional probe/binary-search heuristic override used only by audit tests to deterministically
+   * shift initial binary-search landing `lo` relative to the authoritative cumulative baseline
+   * so backward/forward repair limits and fail-closed safety can be verified end-to-end.
+   */
+  probeCumulativeOverride?: (level: number) => bigint;
+}
+
+function resolveSolverRepairLimit(options?: PetSolverAuditOptions): number {
+  const raw = options?.maxRepairSteps;
+  if (typeof raw === 'number' && Number.isFinite(raw) && raw >= 1) {
+    return Math.min(MAX_SOLVER_LOCAL_REPAIR_STEPS, Math.floor(raw));
+  }
+  return MAX_SOLVER_LOCAL_REPAIR_STEPS;
+}
+
 export interface PetTotalXpSolveResult {
   level: number;
   remainingXp: bigint;
@@ -1279,18 +1303,31 @@ export interface PetTotalXpSolveResult {
   overflowXp: bigint;
   totalXp: bigint;
   cappedAtMax: boolean;
+  repairStepsUsed: number;
+  repairBoundExceeded: boolean;
+  verified: boolean;
 }
 
 /**
  * Binary-searches reachable pet level from cumulative `totalXp` (from Lv.1),
  * bounded by `maxLevelCap` (default: MAX_COMPUTABLE_PET_LEVEL = Number.MAX_SAFE_INTEGER),
- * with bounded local exact single-level floor invariant enforcement when below cap.
+ * with strictly bounded local exact single-level floor invariant enforcement (max MAX_SOLVER_LOCAL_REPAIR_STEPS = 16).
  */
 export function getPetLevelFromTotalXpBigInt(
   totalXp: bigint,
-  maxLevelCap: number = MAX_COMPUTABLE_PET_LEVEL
+  maxLevelCap: number = MAX_COMPUTABLE_PET_LEVEL,
+  options?: PetSolverAuditOptions
 ): PetTotalXpSolveResult {
+  if (
+    typeof maxLevelCap === 'number' &&
+    Number.isFinite(maxLevelCap) &&
+    Math.floor(maxLevelCap) > MAX_COMPUTABLE_PET_LEVEL
+  ) {
+    inspectPetLevelDomain(maxLevelCap, 'getPetLevelFromTotalXpBigInt:cap', true);
+  }
   const cap = sanitizeCurveLevelInput(maxLevelCap);
+  const maxRepairSteps = resolveSolverRepairLimit(options);
+  const probeCum = options?.probeCumulativeOverride ?? getPetCumulativeXpBigInt;
   const safeTotal = typeof totalXp === 'bigint' && totalXp > 0n ? totalXp : 0n;
   if (cap <= 1 || safeTotal <= 0n) {
     const nextReq = xpForPetLevelBigInt(1);
@@ -1302,6 +1339,9 @@ export function getPetLevelFromTotalXpBigInt(
       overflowXp: overflow,
       totalXp: safeTotal,
       cappedAtMax: cap <= 1 && safeTotal > 0n,
+      repairStepsUsed: 0,
+      repairBoundExceeded: false,
+      verified: true,
     };
   }
 
@@ -1315,6 +1355,9 @@ export function getPetLevelFromTotalXpBigInt(
       overflowXp: rem,
       totalXp: safeTotal,
       cappedAtMax: true,
+      repairStepsUsed: 0,
+      repairBoundExceeded: false,
+      verified: true,
     };
   }
 
@@ -1322,7 +1365,7 @@ export function getPetLevelFromTotalXpBigInt(
   let hi = cap - 1;
   while (lo < hi) {
     const mid = lo + Math.floor((hi - lo + 1) / 2);
-    if (getPetCumulativeXpBigInt(mid) <= safeTotal) {
+    if (probeCum(mid) <= safeTotal) {
       lo = mid;
     } else {
       hi = mid - 1;
@@ -1330,16 +1373,41 @@ export function getPetLevelFromTotalXpBigInt(
   }
 
   let consumed = getPetCumulativeXpBigInt(lo);
-  while (lo > 1 && safeTotal < consumed) {
+  let repairStepsUsed = 0;
+
+  while (lo > 1 && safeTotal < consumed && repairStepsUsed < maxRepairSteps) {
     lo -= 1;
     consumed -= xpForPetLevelBigInt(lo);
+    repairStepsUsed += 1;
   }
   let rem = safeTotal - consumed;
   let nextReq = xpForPetLevelBigInt(lo);
-  while (lo < cap && rem >= nextReq) {
+  while (lo < cap && rem >= nextReq && repairStepsUsed < maxRepairSteps) {
     rem -= nextReq;
     lo += 1;
     nextReq = xpForPetLevelBigInt(lo);
+    repairStepsUsed += 1;
+  }
+
+  if (rem < 0n || (lo < cap && rem >= nextReq)) {
+    recordPetXpAnomaly(
+      'getPetLevelFromTotalXpBigInt',
+      `cap=${cap}:lo=${lo}:total=${safeTotal.toString(10)}:rem=${rem.toString(10)}`,
+      'solver_repair_bound_exceeded',
+      'solver_repair_bound_exceeded',
+      String(maxRepairSteps)
+    );
+    return {
+      level: 1,
+      remainingXp: safeTotal,
+      nextLevelXp: xpForPetLevelBigInt(1),
+      overflowXp: 0n,
+      totalXp: safeTotal,
+      cappedAtMax: false,
+      repairStepsUsed,
+      repairBoundExceeded: true,
+      verified: false,
+    };
   }
 
   const reached = lo >= cap;
@@ -1350,6 +1418,9 @@ export function getPetLevelFromTotalXpBigInt(
     overflowXp: reached ? rem : 0n,
     totalXp: safeTotal,
     cappedAtMax: reached,
+    repairStepsUsed,
+    repairBoundExceeded: false,
+    verified: true,
   };
 }
 
@@ -1358,22 +1429,42 @@ export interface PetLevelUpSolveResult {
   nextXp: bigint;
   levelsGained: number;
   reachedCap: boolean;
+  repairStepsUsed: number;
+  repairBoundExceeded: boolean;
+  verified: boolean;
 }
 
 /**
  * Batch BigInt level-up solver from `(startLevel, startXp)` adding `addXp` up to `maxLevelCap`.
  * - Single/small spans (<= 2 steps or total span <= 500) are exact term-by-term against authoritative floor(f(L)).
- * - Million/billion-level spans use O(log N) EM exponential probe + binary search + bounded local exact floor repair
- *   guaranteeing 0 <= nextXp < xpForPetLevelBigInt(nextLevel) when below cap and strict idempotency.
+ * - Million/billion/MAX_SAFE_INTEGER spans use O(log N) EM exponential probe + binary search +
+ *   strictly bounded local exact floor repair (max MAX_SOLVER_LOCAL_REPAIR_STEPS = 16) with fail-closed fallback.
  */
 export function solvePetLevelUpBigInt(
   startLevelRaw: number,
   startXpRaw: bigint,
   addXpRaw: bigint,
-  maxLevelCapRaw: number
+  maxLevelCapRaw: number,
+  options?: PetSolverAuditOptions
 ): PetLevelUpSolveResult {
+  if (
+    typeof maxLevelCapRaw === 'number' &&
+    Number.isFinite(maxLevelCapRaw) &&
+    Math.floor(maxLevelCapRaw) > MAX_COMPUTABLE_PET_LEVEL
+  ) {
+    inspectPetLevelDomain(maxLevelCapRaw, 'solvePetLevelUpBigInt:cap', true);
+  }
+  if (
+    typeof startLevelRaw === 'number' &&
+    Number.isFinite(startLevelRaw) &&
+    Math.floor(startLevelRaw) > MAX_COMPUTABLE_PET_LEVEL
+  ) {
+    inspectPetLevelDomain(startLevelRaw, 'solvePetLevelUpBigInt:startLevel', true);
+  }
   const cap = sanitizeCurveLevelInput(maxLevelCapRaw);
   const startLv = sanitizeCurveLevelInput(startLevelRaw);
+  const maxRepairSteps = resolveSolverRepairLimit(options);
+  const probeCum = options?.probeCumulativeOverride ?? getPetCumulativeXpBigInt;
   const startXp = typeof startXpRaw === 'bigint' && startXpRaw > 0n ? startXpRaw : 0n;
   const addXp = typeof addXpRaw === 'bigint' && addXpRaw > 0n ? addXpRaw : 0n;
   const availXp = startXp + addXp;
@@ -1384,6 +1475,9 @@ export function solvePetLevelUpBigInt(
       nextXp: availXp,
       levelsGained: 0,
       reachedCap: true,
+      repairStepsUsed: 0,
+      repairBoundExceeded: false,
+      verified: true,
     };
   }
 
@@ -1394,6 +1488,9 @@ export function solvePetLevelUpBigInt(
       nextXp: availXp,
       levelsGained: 0,
       reachedCap: false,
+      repairStepsUsed: 0,
+      repairBoundExceeded: false,
+      verified: true,
     };
   }
 
@@ -1403,6 +1500,9 @@ export function solvePetLevelUpBigInt(
       nextXp: availXp - req0,
       levelsGained: cap - startLv,
       reachedCap: true,
+      repairStepsUsed: 0,
+      repairBoundExceeded: false,
+      verified: true,
     };
   }
 
@@ -1413,11 +1513,14 @@ export function solvePetLevelUpBigInt(
       nextXp: availXp - req0,
       levelsGained: 1,
       reachedCap: false,
+      repairStepsUsed: 0,
+      repairBoundExceeded: false,
+      verified: true,
     };
   }
 
   // Exact direct path if total achievable span is strictly bounded (<= 500 levels)
-  if (cap - startLv <= EXACT_PET_XP_SPAN_LIMIT) {
+  if (!options?.probeCumulativeOverride && cap - startLv <= EXACT_PET_XP_SPAN_LIMIT) {
     let lv = startLv;
     let rem = availXp;
     while (lv < cap) {
@@ -1431,10 +1534,13 @@ export function solvePetLevelUpBigInt(
       nextXp: rem,
       levelsGained: lv - startLv,
       reachedCap: lv >= cap,
+      repairStepsUsed: 0,
+      repairBoundExceeded: false,
+      verified: true,
     };
   }
 
-  // Large-span O(log N) binary search via Euler-Maclaurin approximation + local exact boundary repair
+  // Large-span O(log N) binary search via Euler-Maclaurin approximation + strictly bounded local exact boundary repair
   const startCum = getPetCumulativeXpBigInt(startLv);
   const targetTotal = startCum + availXp;
   const capCum = getPetCumulativeXpBigInt(cap);
@@ -1444,10 +1550,14 @@ export function solvePetLevelUpBigInt(
       nextXp: targetTotal - capCum,
       levelsGained: cap - startLv,
       reachedCap: true,
+      repairStepsUsed: 0,
+      repairBoundExceeded: false,
+      verified: true,
     };
   }
 
-  // Exponential probe from startLv guaranteeing lo <= target < hi (or lo === cap - 1)
+  // Exponential probe from startLv guaranteeing lo <= target < hi (or lo === cap - 1), safe up to Number.MAX_SAFE_INTEGER
+  const maxHalfStep = Math.floor(MAX_COMPUTABLE_PET_LEVEL / 2);
   let lo = startLv + 1;
   let step = 1;
   while (true) {
@@ -1455,19 +1565,19 @@ export function solvePetLevelUpBigInt(
     if (remainingToCap <= 0) break;
     const clampedStep = step >= remainingToCap ? remainingToCap : step;
     const probe = lo + clampedStep;
-    if (getPetCumulativeXpBigInt(probe) <= targetTotal) {
+    if (probeCum(probe) <= targetTotal) {
       lo = probe;
       if (clampedStep === remainingToCap) break;
-      step = step <= MAX_COMPUTABLE_PET_LEVEL / 2 ? step * 2 : MAX_COMPUTABLE_PET_LEVEL;
+      step = step <= maxHalfStep ? step * 2 : MAX_COMPUTABLE_PET_LEVEL;
     } else {
       break;
     }
   }
-  let hi = lo >= cap - 1 ? cap - 1 : Math.min(cap - 1, lo + step);
+  let hi = step >= cap - 1 - lo ? cap - 1 : lo + step;
 
   while (lo < hi) {
     const mid = lo + Math.floor((hi - lo + 1) / 2);
-    if (getPetCumulativeXpBigInt(mid) <= targetTotal) {
+    if (probeCum(mid) <= targetTotal) {
       lo = mid;
     } else {
       hi = mid - 1;
@@ -1479,16 +1589,39 @@ export function solvePetLevelUpBigInt(
       ? xpBetweenPetLevelsBigInt(startLv, lo)
       : getPetCumulativeXpBigInt(lo) - startCum;
 
-  while (lo > startLv && availXp < consumed) {
+  let repairStepsUsed = 0;
+  while (lo > startLv && availXp < consumed && repairStepsUsed < maxRepairSteps) {
     lo -= 1;
     consumed -= xpForPetLevelBigInt(lo);
+    repairStepsUsed += 1;
   }
   let nextXp = availXp - consumed;
-  while (lo < cap) {
-    const req = xpForPetLevelBigInt(lo);
-    if (nextXp < req) break;
-    nextXp -= req;
+  let nextReq = xpForPetLevelBigInt(lo);
+  while (lo < cap && nextXp >= nextReq && repairStepsUsed < maxRepairSteps) {
+    nextXp -= nextReq;
     lo += 1;
+    nextReq = xpForPetLevelBigInt(lo);
+    repairStepsUsed += 1;
+  }
+
+  if (nextXp < 0n || (lo < cap && nextXp >= nextReq)) {
+    recordPetXpAnomaly(
+      'solvePetLevelUpBigInt',
+      `start=${startLv}:cap=${cap}:lo=${lo}:avail=${availXp.toString(10)}:rem=${nextXp.toString(10)}`,
+      'solver_repair_bound_exceeded',
+      'solver_repair_bound_exceeded',
+      String(maxRepairSteps)
+    );
+    // Safe fail-closed fallback: preserve starting level & full available XP (zero unverified jump, zero XP loss)
+    return {
+      nextLevel: startLv,
+      nextXp: availXp,
+      levelsGained: 0,
+      reachedCap: false,
+      repairStepsUsed,
+      repairBoundExceeded: true,
+      verified: false,
+    };
   }
 
   return {
@@ -1496,6 +1629,9 @@ export function solvePetLevelUpBigInt(
     nextXp,
     levelsGained: Math.max(0, lo - startLv),
     reachedCap: lo >= cap,
+    repairStepsUsed,
+    repairBoundExceeded: false,
+    verified: true,
   };
 }
 

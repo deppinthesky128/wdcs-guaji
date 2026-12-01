@@ -307,7 +307,7 @@ export function catchUpOwnedPetsToPlayerLevel(state: GameState): PetCatchUpResul
     }
 
     const solved = solvePetLevelUpBigInt(curLevel, curXp, 0n, playerCap);
-    if (solved.levelsGained > 0) {
+    if (solved.verified && solved.levelsGained > 0) {
       pet.level = solved.nextLevel;
       setPetXpBigInt(pet, solved.nextXp);
       totalLevelsGained += solved.levelsGained;
@@ -468,7 +468,7 @@ export function normalizePetsState(state: GameState): void {
     } else if (finalLevel < playerCap) {
       // Settle any accumulated unspent XP upward via batch BigInt solver up to playerCap
       const solved = solvePetLevelUpBigInt(finalLevel, finalXp, 0n, playerCap);
-      if (solved.levelsGained > 0) {
+      if (solved.verified && solved.levelsGained > 0) {
         finalLevel = solved.nextLevel;
         finalXp = solved.nextXp;
       }
@@ -615,12 +615,16 @@ export function grantActivePetXp(
     return { petId: activeId, xpGained: 0, xpGainedBigInt: 0n, levelsGained: 0 };
   }
 
-  // Batch BigInt solve up to playerCap; any excess at/above playerCap stays in pet.xp!
+  // Batch BigInt solve up to playerCap; any excess at/above playerCap (or safe fallback on bound exceeded) stays in pet.xp!
   const solved = solvePetLevelUpBigInt(pet.level, curXp, totalAddBigInt, playerCap);
-  pet.level = solved.nextLevel;
-  setPetXpBigInt(pet, solved.nextXp);
+  if (solved.verified) {
+    pet.level = solved.nextLevel;
+    setPetXpBigInt(pet, solved.nextXp);
+  } else {
+    setPetXpBigInt(pet, curXp + totalAddBigInt);
+  }
 
-  if (solved.levelsGained > 0) {
+  if (solved.verified && solved.levelsGained > 0) {
     appendLog(
       state,
       'loot',
@@ -633,7 +637,7 @@ export function grantActivePetXp(
     petId: activeId,
     xpGained: Number.isFinite(totalAddXpCompat) ? totalAddXpCompat : Number.MAX_SAFE_INTEGER,
     xpGainedBigInt: totalAddBigInt,
-    levelsGained: solved.levelsGained,
+    levelsGained: solved.verified ? solved.levelsGained : 0,
   };
 }
 

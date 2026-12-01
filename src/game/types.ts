@@ -791,6 +791,7 @@ export type PetXpMigrationStrategy =
   | 'persistence_rejected_overflow'
   | 'level_cap_reconciled'
   | 'level_domain_overflow'
+  | 'solver_repair_bound_exceeded'
   | 'invalid_reset_zero';
 
 export type PetXpPrecisionProvenance =
