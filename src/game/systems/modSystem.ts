@@ -75,6 +75,73 @@ export function isModEnabled(state: GameState, modId: ModPackId): boolean {
   return Boolean(state.settings?.enabledMods?.[modId]);
 }
 
+export interface ModToggleRealmLockConfig {
+  /** 是否启用高境界 Mod 锁定限制 */
+  enabled: boolean;
+  /** 第 23 个境界「真仙」索引（0-based = 22）；player.realmIndex > lockAfterRealmIndex 后触发锁定 */
+  lockAfterRealmIndex: number;
+  /** 当 Mod 已处于开启状态时，是否禁止在超越阈值境界后关闭 */
+  lockDisableWhenEnabled: boolean;
+  /** 当 Mod 未开启时，超越阈值境界后是否仍允许开启一次（开启后即锁定不可再关闭） */
+  allowEnableWhenDisabled: boolean;
+}
+
+export const MOD_TOGGLE_REALM_LOCK_CONFIG: ModToggleRealmLockConfig = {
+  enabled: true,
+  lockAfterRealmIndex: 22,
+  lockDisableWhenEnabled: true,
+  allowEnableWhenDisabled: true,
+};
+
+export function getModToggleLockStatus(
+  state: GameState,
+  modId: ModPackId,
+  targetEnabled: boolean
+): { locked: boolean; reason?: string; lockAfterRealmIndex: number; currentRealmIndex: number } {
+  const lockAfterRealmIndex = MOD_TOGGLE_REALM_LOCK_CONFIG.lockAfterRealmIndex;
+  const currentRealmIndex =
+    typeof state.realmIndex === 'number' && Number.isFinite(state.realmIndex) ? state.realmIndex : 0;
+  const enabledNow = isModEnabled(state, modId);
+
+  if (
+    MOD_TOGGLE_REALM_LOCK_CONFIG.enabled &&
+    currentRealmIndex > lockAfterRealmIndex &&
+    MOD_TOGGLE_REALM_LOCK_CONFIG.lockDisableWhenEnabled &&
+    enabledNow &&
+    !targetEnabled
+  ) {
+    const lockRealm = getRealmByIndex(lockAfterRealmIndex);
+    return {
+      locked: true,
+      lockAfterRealmIndex,
+      currentRealmIndex,
+      reason: `当前境界已超越【${lockRealm.majorName}】（第 ${lockAfterRealmIndex + 1} 境），已开启的 Mod 已锁定，不可再关闭（防止通过停用 Mod 绕过境界突破试炼）。`,
+    };
+  }
+
+  if (
+    MOD_TOGGLE_REALM_LOCK_CONFIG.enabled &&
+    currentRealmIndex > lockAfterRealmIndex &&
+    !MOD_TOGGLE_REALM_LOCK_CONFIG.allowEnableWhenDisabled &&
+    !enabledNow &&
+    targetEnabled
+  ) {
+    const lockRealm = getRealmByIndex(lockAfterRealmIndex);
+    return {
+      locked: true,
+      lockAfterRealmIndex,
+      currentRealmIndex,
+      reason: `当前境界已超越【${lockRealm.majorName}】（第 ${lockAfterRealmIndex + 1} 境），不可再开启 Mod。`,
+    };
+  }
+
+  return {
+    locked: false,
+    lockAfterRealmIndex,
+    currentRealmIndex,
+  };
+}
+
 // ===== Perfect World × Shrouding the Heavens Overlay Maps =====
 const PERFECT_ZHETIAN_MAP_OVERRIDES: Record<
   string,

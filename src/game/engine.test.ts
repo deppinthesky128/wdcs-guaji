@@ -1405,7 +1405,7 @@ test('hot-toggling Mod Pack ON and OFF switches presentation, suspends/restores 
   assert.ok(boostedStats.atk > baseStats.atk, 'Mod technique should boost ATK when Mod is ON');
 
   // Disable Mod Pack -> presentation reverts, clues hidden, Mod technique suspended (but data preserved!)
-  const disableRes = toggleModPack(state, 'perfect_zhetian', false);
+  const disableRes = toggleModPack(state, 'perfect_zhetian', false, { bypassRealmLock: true });
   assert.equal(disableRes.ok, true);
   assert.equal(getDisplayMap(state, 'imperial_pass').name, '天穹雄关');
   assert.equal(getMapClues(state, 'novice_village').length, 0);
@@ -2732,7 +2732,7 @@ test('Stage 7 Talents (天赋神通) 414 Catalog Counts, Zero Realm-Only >SR, �
   toggleTalentActive(state, finalId);
 
   // Mod hot-toggle OFF suspends Mod talent bonuses cleanly & ON restores losslessly
-  toggleModPack(state, 'perfect_zhetian', false);
+  toggleModPack(state, 'perfect_zhetian', false, { bypassRealmLock: true });
   const vanillaAgg = getTalentStatBonuses(state);
   assert.equal(vanillaAgg.atkPct, 0);
   toggleModPack(state, 'perfect_zhetian', true);
@@ -3313,7 +3313,7 @@ test('Stage 7 Integrity Audits: 414 Talents Audit, Kunpeng 1-4 Synergy + Stage 5
   // 4. Mod Hot-Toggle OFF -> ON preserves VirtualGodRealm progress losslessly & hides Eight Regions when OFF
   state.currentMapId = 'region_huang';
   state.virtualGodRealm!.points = 888;
-  toggleModPack(state, 'perfect_zhetian', false);
+  toggleModPack(state, 'perfect_zhetian', false, { bypassRealmLock: true });
   assert.equal(state.currentMapId, 'novice_village', 'Must evacuate Eight Regions map on Mod OFF');
   assert.equal(getVisibleMaps(state).some((m) => m.id === 'region_huang'), false);
 
@@ -5101,7 +5101,7 @@ test('Stage 10 Test 71: Mod OFF/ON Lossless Hot-Toggle, Mod Gear Stat Exclusion,
   assert.equal(importEncryptedSave(tampered).ok, false, 'Tampered WDCS1 save must be rejected');
 
   // 2. Mod OFF -> evacuates V6 map, hides all V6 maps, zeroes V6 bonuses, EXCLUDES V6 gear stats WITHOUT deleting gear!
-  toggleModPack(state, 'perfect_zhetian', false);
+  toggleModPack(state, 'perfect_zhetian', false, { bypassRealmLock: true });
   assert.equal(state.currentMapId, 'novice_village');
   assert.equal(getVisibleMaps(state).some((m) => VOLUME6_MAP_CHAIN.includes(m.id)), false);
   assert.equal(evaluateExoticRealmBonuses(state).atkPct, 0);
@@ -6049,7 +6049,7 @@ test('Stage 11 Test 91: Mod OFF/ON Lossless Hot-Toggle, Mod Gear Stat Exclusion,
   assert.equal(importEncryptedSave(tampered).ok, false, 'Tampered WDCS1 save must be rejected');
 
   // 2. Mod OFF -> evacuates V7 map, hides all V7 maps, zeroes V7 bonuses, EXCLUDES V7 weapon stats WITHOUT deleting weapon!
-  toggleModPack(state, 'perfect_zhetian', false);
+  toggleModPack(state, 'perfect_zhetian', false, { bypassRealmLock: true });
   assert.equal(state.currentMapId, 'novice_village');
   assert.equal(getVisibleMaps(state).some((m) => VOLUME7_MAP_CHAIN.includes(m.id)), false);
   assert.equal(evaluateBorderWarBonuses(state).atkPct, 0);
@@ -6950,7 +6950,7 @@ test('Stage 12 Test 115: Mod OFF/ON Lossless Hot-Toggle, Volume 8 Gear Stat Excl
   const statsOn = computeDerivedStats(state);
 
   // Mod OFF -> evacuates V8 map, zeroes V8 bonuses, excludes V8 gear stats WITHOUT deleting them!
-  toggleModPack(state, 'perfect_zhetian', false);
+  toggleModPack(state, 'perfect_zhetian', false, { bypassRealmLock: true });
   assert.equal(state.currentMapId, 'novice_village');
   assert.equal(getVisibleMaps(state).some((m) => VOLUME8_ALL_MAP_CHAIN.includes(m.id)), false);
   assert.equal(evaluateImmortalDomainBonuses(state).atkPct, 0);
@@ -7824,7 +7824,7 @@ test('Stage 13 Test 151: Mod Hot-Toggle OFF/ON Lossless Restore (Schema v7) & Vo
   const statsOn = computeDerivedStats(state);
 
   // Mod OFF -> evacuates safely, zeros Sea bonuses, excludes Mod gear stats WITHOUT deleting gear!
-  toggleModPack(state, 'perfect_zhetian', false);
+  toggleModPack(state, 'perfect_zhetian', false, { bypassRealmLock: true });
   assert.equal(VOLUME9_MAP_CHAIN.includes(state.currentMapId), false);
   assert.equal(evaluateSeaOfRealmsBonuses(state).atkPct, 0);
   assert.equal(state.equipment.weapon?.itemId, 'eq_v9_sea_navigator_blade');
@@ -8693,7 +8693,7 @@ test('Stage 14 Test 188: Mod Hot-Toggle OFF/ON Lossless Restore (Schema v8) & Vo
   const statsOn = computeDerivedStats(state);
 
   // Mod OFF -> evacuates cleanly, zeros Vol 10 bonuses, excludes Vol 10 gear stats WITHOUT deleting gear!
-  toggleModPack(state, 'perfect_zhetian', false);
+  toggleModPack(state, 'perfect_zhetian', false, { bypassRealmLock: true });
   assert.equal(VOLUME10_ALL_MAP_CHAIN.includes(state.currentMapId), false);
   assert.equal(evaluateUltimateAncientLandBonuses(state).atkPct, 0);
   assert.equal(state.equipment.weapon?.itemId, 'eq_v10_dam_warden_sword');
@@ -9192,7 +9192,7 @@ test('Stage 15 Test 197: Cross-Volume Continuous Real-Player Save & Legacy Pre-A
   assert.ok(loaded.state);
   assert.ok(loaded.state.exploration!.completedNodes.includes('node_v10_storm_altar'));
 
-  toggleModPack(loaded.state, 'perfect_zhetian', false);
+  toggleModPack(loaded.state, 'perfect_zhetian', false, { bypassRealmLock: true });
   syncUnlockedMaps(loaded.state);
   toggleModPack(loaded.state, 'perfect_zhetian', true);
   syncUnlockedMaps(loaded.state);
@@ -10112,7 +10112,7 @@ test('Stage 17 Test 208: Schema 8->9 Explicit Migration, WDCS1 Roundtrip, V9/V10
 
   // 2) Dormant bucket migration (Mod OFF with schema v8 bucket -> upgraded to 9)
   const dormant = prepareVolume11ReadyState('休眠分桶测试');
-  toggleModPack(dormant, 'perfect_zhetian', false);
+  toggleModPack(dormant, 'perfect_zhetian', false, { bypassRealmLock: true });
   dormant.modSaves!.perfect_zhetian!.schemaVersion = 8;
   delete dormant.modSaves!.perfect_zhetian!.aboveHeavens;
   migrateGameStateModSchema(dormant);
@@ -10162,7 +10162,7 @@ test('Stage 17 Test 209: Volume 11 Strict Mod Isolation, Hot-Toggle OFF/ON Lossl
   assert.ok((statsOn.v11CorruptionResist ?? 0) > 0);
 
   // Toggle Mod OFF -> cleans aboveHeavens, evacuates V11 map, zeroes bonuses, keeps gear un-deleted
-  toggleModPack(state, 'perfect_zhetian', false);
+  toggleModPack(state, 'perfect_zhetian', false, { bypassRealmLock: true });
   assert.equal(state.aboveHeavens, undefined);
   assert.equal(state.currentMapId, 'novice_village');
   assert.equal(state.equipment.weapon?.itemId, 'eq_v11_seal_origin_sword');

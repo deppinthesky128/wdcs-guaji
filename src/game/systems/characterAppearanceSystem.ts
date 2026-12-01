@@ -29,6 +29,7 @@ import {
   createDefaultEnabledMods,
   getDisplayMap,
   getDisplayMonster,
+  getModToggleLockStatus,
   isModEnabled,
   isTechniqueActive,
   MOD_PACKS,
@@ -171,7 +172,8 @@ export function syncAllWorldLore(state: GameState): void {
 export function toggleModPack(
   state: GameState,
   modId: ModPackId,
-  enabled: boolean
+  enabled: boolean,
+  options?: { bypassRealmLock?: boolean }
 ): { ok: boolean; message: string } {
   const def = MOD_PACKS[modId];
   if (!def) {
@@ -195,6 +197,16 @@ export function toggleModPack(
   const prevEnabled = Boolean(state.settings.enabledMods[modId]);
   if (prevEnabled === enabled) {
     return { ok: true, message: `【${def.name}】当前已处于${enabled ? '启用' : '停用'}状态。` };
+  }
+
+  if (!options?.bypassRealmLock) {
+    const lockStatus = getModToggleLockStatus(state, modId, enabled);
+    if (lockStatus.locked) {
+      return {
+        ok: false,
+        message: lockStatus.reason ?? '当前境界已超越真仙，已开启的 Mod 已锁定，不可再关闭。',
+      };
+    }
   }
 
   if (!enabled) {

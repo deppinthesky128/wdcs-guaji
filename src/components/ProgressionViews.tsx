@@ -5,6 +5,7 @@ import { ACHIEVEMENTS, PETS, SECTS } from '../game/data/techniques';
 import {
   getDisplayItem,
   getDisplayMonster,
+  getModToggleLockStatus,
   getVisibleItems,
   getVisibleMonsters,
   getVisibleQuests,
@@ -12,6 +13,7 @@ import {
   isModEnabled,
   isTechniqueActive,
   MOD_PACK_LIST,
+  MOD_TOGGLE_REALM_LOCK_CONFIG,
 } from '../game/systems/modSystem';
 import { formatCompactCn } from '../game/format';
 import { canAcceptQuest } from '../game/systems/questSystem';
@@ -602,6 +604,11 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
         <div className="space-y-3">
           {MOD_PACK_LIST.map((mod) => {
             const enabled = isModEnabled(state, mod.id);
+            const targetLock = getModToggleLockStatus(state, mod.id, !enabled);
+            const disableLocked = enabled && targetLock.locked;
+            const pastLockRealm =
+              MOD_TOGGLE_REALM_LOCK_CONFIG.enabled &&
+              state.realmIndex > MOD_TOGGLE_REALM_LOCK_CONFIG.lockAfterRealmIndex;
             return (
               <div
                 key={mod.id}
@@ -623,23 +630,40 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
                           enabled ? 'text-[#67B996]' : 'text-[#8E8677]'
                         }`}
                       >
-                        {enabled ? '· 已启用' : '· 未启用'}
+                        {enabled ? (disableLocked ? '· 已启用（超越真仙已锁定）' : '· 已启用') : '· 未启用'}
                       </span>
                     </div>
                     <p className="text-xs text-[#BDB5A5] leading-relaxed">{mod.summary}</p>
+                    {pastLockRealm && (
+                      <p className="text-[11px] text-[#E0B976] leading-relaxed">
+                        {enabled
+                          ? targetLock.reason
+                          : '境界已超越【真仙】（第 23 境）：当前仍可选择开启一次 Mod 扩展包；一旦开启即永久锁定，后续不可再停用。'}
+                      </p>
+                    )}
                   </div>
 
                   <button
                     type="button"
                     aria-pressed={enabled}
+                    disabled={disableLocked}
+                    title={disableLocked ? targetLock.reason : undefined}
                     onClick={() => onToggleModPack(mod.id, !enabled)}
-                    className={`px-4 py-2 text-xs font-semibold rounded-xs border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                      enabled
-                        ? 'bg-[#22191B] border-[#B84A39]/55 text-[#E08A7C] hover:bg-[#B84A39] hover:text-[#F5EFE3]'
-                        : 'bg-[#C9A96E] border-[#C9A96E] text-[#111317] hover:bg-[#D8BC87]'
+                    className={`px-4 py-2 text-xs font-semibold rounded-xs border transition-colors whitespace-nowrap shrink-0 ${
+                      disableLocked
+                        ? 'bg-[#1B1D23] border-[#E8E2D5]/15 text-[#787266] cursor-not-allowed opacity-75'
+                        : enabled
+                          ? 'bg-[#22191B] border-[#B84A39]/55 text-[#E08A7C] hover:bg-[#B84A39] hover:text-[#F5EFE3] cursor-pointer'
+                          : 'bg-[#C9A96E] border-[#C9A96E] text-[#111317] hover:bg-[#D8BC87] cursor-pointer'
                     }`}
                   >
-                    {enabled ? '停用 Mod 包' : '启用 Mod 包'}
+                    {enabled
+                      ? disableLocked
+                        ? '已锁定 · 不可停用'
+                        : '停用 Mod 包'
+                      : pastLockRealm
+                        ? '启用 Mod 包（启用后锁定）'
+                        : '启用 Mod 包'}
                   </button>
                 </div>
 

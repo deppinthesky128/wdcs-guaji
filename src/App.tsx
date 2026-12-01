@@ -106,7 +106,7 @@ import {
   sellInventoryItem,
   unequipSlot,
 } from './game/systems/inventorySystem';
-import { getDisplayMap, getVisibleQuests, isModEnabled } from './game/systems/modSystem';
+import { getDisplayMap, getModToggleLockStatus, getVisibleQuests, isModEnabled } from './game/systems/modSystem';
 import { calculateAndApplyOfflineProgress } from './game/systems/offlineSystem';
 import {
   acceptQuest,
@@ -1139,14 +1139,25 @@ export default function App() {
   };
 
   const handleToggleModPack = (modId: ModPackId, enabled: boolean) => {
+    const lockPrecheck = getModToggleLockStatus(latestStateRef.current, modId, enabled);
+    if (lockPrecheck.locked) {
+      showToast(lockPrecheck.reason ?? '当前境界已超越真仙，已开启的 Mod 不可再关闭。');
+      soundEngine.playClick();
+      return;
+    }
+    let toggledOk = false;
     setGameState((prev) => {
       const next = structuredClone(prev);
       const res = toggleModPack(next, modId, enabled);
       showToast(res.message);
+      if (!res.ok) {
+        return prev;
+      }
+      toggledOk = true;
       persistIfFormal(next);
       return next;
     });
-    if (!enabled && MOD_ONLY_TABS.has(activeTab)) {
+    if (toggledOk && !enabled && MOD_ONLY_TABS.has(activeTab)) {
       setActiveTab('settings');
     }
     soundEngine.playClick();
