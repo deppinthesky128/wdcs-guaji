@@ -9,7 +9,7 @@ import { createInitialCombatBuildState, ensureCombatBuildState } from './combatB
 import { createInitialExplorationState } from './explorationSystem';
 import { addItemToInventory, createUid } from './inventorySystem';
 import { createDefaultEnabledMods, isModEnabled, MOD_PACKS } from './modSystem';
-import { acceptQuest, appendLog, syncUnlockedMaps } from './questSystem';
+import { acceptQuest, appendLog, normalizePetsState, syncUnlockedMaps } from './questSystem';
 import { computeDerivedStats, sanitizePlayerAttributes } from './statsSystem';
 import { cloneTalentsState, createInitialTalentsState } from './talentsSystem';
 import { syncUnlockedTitles } from './titlesSystem';
@@ -543,6 +543,7 @@ function parsePlainSaveJson(raw: string): GameState | null {
     merged.combat.bossPhaseState = undefined;
 
     sanitizePlayerAttributes(merged);
+    normalizePetsState(merged);
     ensureCombatBuildState(merged);
     syncUnlockedTitles(merged);
     migrateGameStateModSchema(merged);

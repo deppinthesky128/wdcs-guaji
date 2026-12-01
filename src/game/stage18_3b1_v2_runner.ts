@@ -20,8 +20,8 @@ import { IMMORTAL_LAWS, LONGEVITY_ROAD_STAGES } from './data/immortalDomainSyste
 import { DARK_EROSION_RESEARCH_STAGES, GUIDING_PALACES, SEA_ROUTE_NODES, SEA_SHOP_ITEMS } from './data/seaOfRealmsSystemsData';
 import { DAM_CROSSING_STEPS, VOL10_SHOP_ITEMS } from './data/ultimateAncientLandSystemsData';
 import { toggleModPack } from './systems/characterAppearanceSystem';
-import { checkBossAvailability, getEffectiveRespawnSec, startCombatActivity, tickCombat } from './systems/combatSystem';
-import { advanceGame, startCraftingActivity, startCultivatingActivity, startGatheringActivity } from './systems/engine';
+import { checkBossAvailability, getEffectiveRespawnSec, startCombatActivity, stopActivityIfLeavingCombatMap, tickCombat } from './systems/combatSystem';
+import { advanceGame, startCraftingActivity, startCultivatingActivity, startGatheringActivity, startImmortalBranchTraining } from './systems/engine';
 import {
   interactNpcForExploration,
   investigateExplorationNode,
@@ -41,6 +41,7 @@ import {
   claimQuestReward,
   doSectContributionTask,
   joinSect,
+  setActivePet,
   syncQuestProgress,
   syncUnlockedMaps,
 } from './systems/questSystem';
@@ -170,7 +171,7 @@ export interface StageSnapshotRecord {
 
 export interface ResourceLedgerRecord {
   resourceId: string;
-  resourceType: 'material' | 'xp' | 'cultivationXp' | 'pill' | 'equipment' | 'title' | 'talent' | 'currency';
+  resourceType: 'material' | 'xp' | 'cultivationXp' | 'pill' | 'equipment' | 'title' | 'talent' | 'currency' | 'pet';
   sourceEventId: string;
   obtainedAtStage: string;
   quantity: number;
@@ -301,21 +302,60 @@ export function createSeededRng(seed = 20261130): () => number {
   };
 }
 
-function hashState(s: GameState): string {
+export function hashState(s: GameState): string {
+  const sortedEntries = <T,>(obj: Record<string, T> | undefined): [string, T][] =>
+    Object.entries(obj ?? {}).sort(([a], [b]) => a.localeCompare(b));
+
   const core = {
-    r: s.realmIndex,
-    lv: s.level,
-    xp: s.xp,
+    stage: s.stage,
+    realmIndex: s.realmIndex,
+    level: s.level,
+    xp: Math.floor(s.xp),
     cult: Math.floor(s.cultivationXp),
+    copper: Math.round(s.copper),
+    hp: Math.round(s.currentHp),
+    qi: Math.round(s.currentQi),
     attr: s.baseAttributes,
     unspent: s.unspentAttrPoints,
-    eq: Object.fromEntries(Object.entries(s.equipment).map(([k, v]) => [k, v?.itemId])),
-    defeated: s.defeatedBosses.length,
-    titles: s.combatBuild.unlockedTitles.length,
-    talents: Object.keys(s.talents.entries).length,
-    kp: s.tenFiends?.entries?.kunpeng?.stage ?? 0,
+    spiritStones: s.spiritRoot?.spiritStones ?? 0,
+    spiritAwakened: Boolean(s.spiritRoot?.awakened),
+    spiritRoots: s.spiritRoot?.roots?.length ?? 0,
+    eq: sortedEntries(s.equipment).map(([k, v]) => [k, v ? `${v.itemId}:${v.rarity}:${v.enhanceLevel}` : null]),
+    inv: [...s.inventory]
+      .map((i) => `${i.itemId}:${i.quantity}:${i.enhanceLevel}:${i.rarity}`)
+      .sort(),
+    defeated: [...s.defeatedBosses].sort(),
+    codexMob: sortedEntries(s.codex?.monsters),
+    quests: sortedEntries(s.quests).map(([k, q]) => [
+      k,
+      q.status,
+      q.progress,
+    ]),
+    lore: {
+      eras: [...(s.lore?.unlockedEras ?? [])].sort(),
+      flags: [...(s.lore?.plotFlags ?? [])].sort(),
+      clues: [...(s.lore?.discoveredClues ?? [])].sort(),
+      accepted: [...(s.lore?.acceptedClues ?? [])].sort(),
+    },
+    maps: [...s.unlockedMaps].sort(),
+    currentMapId: s.currentMapId,
+    exploration: {
+      discovered: [...(s.exploration?.discoveredMaps ?? [])].sort(),
+      completed: [...(s.exploration?.completedNodes ?? [])].sort(),
+    },
+    titles: [...s.combatBuild.unlockedTitles].sort(),
+    activeTitle: s.combatBuild.activeTitle ?? null,
+    activeStyle: s.combatBuild.activeStyleId,
+    talents: sortedEntries(s.talents.entries).map(([k, v]) => [k, Boolean(v?.unlocked), v?.comprehension ?? 0]),
+    skills: sortedEntries(s.skills).map(([k, v]) => [k, v.level, Math.floor(v.xp)]),
+    techniques: sortedEntries(s.techniques).map(([k, v]) => [k, v.level, v.equipped]),
+    kp: s.tenFiends?.entries?.kunpeng ?? null,
     sect: s.sect,
-    pets: Object.keys(s.pets.owned),
+    pets: {
+      active: s.pets?.activePetId ?? null,
+      owned: sortedEntries(s.pets?.owned).map(([k, p]) => [k, p.level, Math.floor(p.xp), p.stageTier]),
+    },
+    mods: sortedEntries(s.settings?.enabledMods),
   };
   return crypto.createHash('sha256').update(JSON.stringify(core)).digest('hex').slice(0, 12);
 }
@@ -366,6 +406,9 @@ class V2AuditRecorder {
     }
     const xpBefore = state.xp;
     const cultBefore = state.cultivationXp;
+    const copperBefore = state.copper;
+    const stonesBefore = state.spiritRoot?.spiritStones ?? 0;
+    const petsOwnedBefore = new Set(Object.keys(state.pets?.owned ?? {}));
     const titlesBefore = new Set(state.combatBuild.unlockedTitles);
     const talentsBefore = new Set(Object.keys(state.talents.entries).filter((k) => state.talents.entries[k]?.unlocked));
 
@@ -445,6 +488,56 @@ class V2AuditRecorder {
         sourceQuest: res.sourceQuest ?? '',
         sourceSystem: systemEntry,
       });
+    }
+
+    if (state.copper !== copperBefore) {
+      const cDelta = Math.round(state.copper - copperBefore);
+      this.ledger.push({
+        resourceId: 'copper',
+        resourceType: 'currency',
+        sourceEventId: eventId,
+        obtainedAtStage: stage,
+        quantity: cDelta,
+        consumedAtStage: cDelta < 0 ? stage : '',
+        remainingQuantity: Math.round(state.copper),
+        sourceBoss: res.sourceBoss ?? '',
+        sourceQuest: res.sourceQuest ?? '',
+        sourceSystem: systemEntry,
+      });
+    }
+
+    const stonesAfter = state.spiritRoot?.spiritStones ?? 0;
+    if (stonesAfter !== stonesBefore) {
+      const sDelta = stonesAfter - stonesBefore;
+      this.ledger.push({
+        resourceId: 'spiritStones',
+        resourceType: 'currency',
+        sourceEventId: eventId,
+        obtainedAtStage: stage,
+        quantity: sDelta,
+        consumedAtStage: sDelta < 0 ? stage : '',
+        remainingQuantity: stonesAfter,
+        sourceBoss: res.sourceBoss ?? '',
+        sourceQuest: res.sourceQuest ?? '',
+        sourceSystem: systemEntry,
+      });
+    }
+
+    for (const petId of Object.keys(state.pets?.owned ?? {})) {
+      if (!petsOwnedBefore.has(petId)) {
+        this.ledger.push({
+          resourceId: petId,
+          resourceType: 'pet',
+          sourceEventId: eventId,
+          obtainedAtStage: stage,
+          quantity: 1,
+          consumedAtStage: '',
+          remainingQuantity: 1,
+          sourceBoss: res.sourceBoss ?? '',
+          sourceQuest: res.sourceQuest ?? '',
+          sourceSystem: systemEntry,
+        });
+      }
     }
 
     for (const t of state.combatBuild.unlockedTitles) {
@@ -582,18 +675,22 @@ export function runStage18_3b1_V2RealProgression(
       .join(';');
 
     // Run offline comparison clone on identical pre-fight snapshot BEFORE online modifies canonical state (only for Q1..Q10)
+    // Online and Offline MUST each receive an independent RNG instance initialized with the exact same seed.
+    const pairSeed = 20261201 + rec.sequence * 97;
+    const onlineFightRng = options?.isQBoss ? createSeededRng(pairSeed) : rng;
     let offWon = false;
     let offRetreated = false;
     let offDuration = 30;
     let offFinalHp = stPre.maxHp;
     let offPotionsUsed = 0;
     if (options?.isQBoss) {
+      const offlineFightRng = createSeededRng(pairSeed);
       const offClone = structuredClone(state);
       offClone.currentHp = stPre.maxHp;
       offClone.currentQi = stPre.maxQi;
-      offClone.activity = { type: 'combat', mapId: mob.mapId, monsterId, targetTier: mob.tier, autoContinue: false };
+      const offStart = startCombatActivity(offClone, mob.mapId, monsterId, false);
       const potBeforeOff = offClone.inventory.filter((i) => (ITEMS[i.itemId]?.consumeEffect?.healHp ?? 0) > 0).reduce((s, i) => s + i.quantity, 0);
-      const offRep = calculateAndApplyOfflineProgress(offClone, 30, rng);
+      const offRep = offStart.ok ? calculateAndApplyOfflineProgress(offClone, 30, offlineFightRng) : null;
       const potAfterOff = offClone.inventory.filter((i) => (ITEMS[i.itemId]?.consumeEffect?.healHp ?? 0) > 0).reduce((s, i) => s + i.quantity, 0);
       offWon = Boolean(offRep && offRep.kills >= 1);
       offRetreated = Boolean(offRep?.retreatedSafely);
@@ -636,7 +733,7 @@ export function runStage18_3b1_V2RealProgression(
         const qiBefore = state.currentQi;
         const mHpBefore = state.combat.monsterHp;
         const phaseBefore = state.combat.bossPhaseState?.currentPhaseIndex ?? 0;
-        const ev = tickCombat(state, 0.05, rng);
+        const ev = tickCombat(state, 0.05, onlineFightRng);
         const phaseAfter = state.combat.bossPhaseState?.currentPhaseIndex ?? 0;
         if (phaseAfter > phaseBefore) phaseTransitions += 1;
         if (ev.playerHit) {
@@ -951,7 +1048,9 @@ export function runStage18_3b1_V2RealProgression(
             }
           }
         }
-        // 4. Execute exact actionType
+        // 4. Execute exact actionType (mirror official travel handler: unlocked check + stopActivityIfLeavingCombatMap)
+        if (!state.unlockedMaps.includes(node.mapId)) continue;
+        stopActivityIfLeavingCombatMap(state, node.mapId);
         state.currentMapId = node.mapId;
         if (node.actionType === 'npc_dialogue' || node.actionType === 'npc_item_ritual') {
           const grantCfg = node.npcDialogue?.grantItemBeforeComplete;
@@ -1227,14 +1326,16 @@ export function runStage18_3b1_V2RealProgression(
         let qbG = 0;
         while ((state.skills.qiBreathing?.level ?? 1) < 92 && qbG < 20) {
           qbG += 1;
-          state.activity = { type: 'cultivating', mode: 'qiBreathingTrain' };
+          const tr = startImmortalBranchTraining(state, 'qiBreathingTrain');
+          if (!tr.ok) break;
           calculateAndApplyOfflineProgress(state, 36000, rng);
           advanceClockMs(36000 * 1000);
         }
         let feG = 0;
         while ((state.skills.fiveElements?.level ?? 1) < 92 && feG < 20) {
           feG += 1;
-          state.activity = { type: 'cultivating', mode: 'fiveElementsTrain' };
+          const tr = startImmortalBranchTraining(state, 'fiveElementsTrain');
+          if (!tr.ok) break;
           calculateAndApplyOfflineProgress(state, 36000, rng);
           advanceClockMs(36000 * 1000);
         }
@@ -1583,8 +1684,15 @@ export function runStage18_3b1_V2RealProgression(
     // 1. Check unlocked NPC shops
     for (const npc of Object.values(NPCS)) {
       if (!state.unlockedMaps.includes(npc.mapId)) continue;
-      const br = buyFromNpcShop(state, npc.id, itemId, qty - getItemCount(state, itemId));
-      if (br.ok && getItemCount(state, itemId) >= qty) return;
+      const needed = qty - getItemCount(state, itemId);
+      if (needed <= 0) return;
+      const hasStock = npc.shopItems?.some((si) => si.itemId === itemId);
+      if (!hasStock) continue;
+      rec.recordAction(state, stage, 'NPC_SHOP_BUY', itemId, 'questSystem.buyFromNpcShop', `npc=${npc.id},qty=${needed}`, () => {
+        const br = buyFromNpcShop(state, npc.id, itemId, needed);
+        return { ok: br.ok, outputSummary: br.ok ? `bought=${itemId}x${needed}` : (br.reason ?? 'shop buy fail') };
+      });
+      if (getItemCount(state, itemId) >= qty) return;
     }
     // 2. Check GATHERING_ACTIONS
     const ga = GATHERING_ACTIONS.find((g) => g.outputItemId === itemId && (!g.modId || isModEnabled(state, 'perfect_zhetian')));
@@ -1619,6 +1727,13 @@ export function runStage18_3b1_V2RealProgression(
         const fr = fightMonsterOnce(stage, m.id);
         if (!fr.won) break;
       }
+    }
+    if (depth === 0 && getItemCount(state, itemId) < qty) {
+      rec.recordAction(state, stage, 'RESOURCE_ACQUIRE_FAIL', itemId, 'runner.acquireItemReal', `target=${qty}`, () => ({
+        ok: false,
+        outputSummary: `have=${getItemCount(state, itemId)}<need=${qty}`,
+      }));
+      rec.blockedOrNotes.push(`acquireItemReal failed at ${stage}: ${itemId} have=${getItemCount(state, itemId)} < need=${qty}`);
     }
   };
 
@@ -1991,15 +2106,10 @@ export function runStage18_3b1_V2RealProgression(
       });
     }
 
-    // 2. Task D.2: Pet (`pet_flame_qilin` via `crimson_demon_lord` + set active)
+    // 2. Task D.2 provenance note: crimson_demon_lord (defeated in PRE_P0 R14) unlocked pet_flame_qilin dormant in owned;
+    // official setActivePet(state, 'pet_flame_qilin') executes right before P2 snapshot after Kunpeng/skill training.
     if (!state.pets.owned['pet_flame_qilin']) {
       fightMonsterOnce(stageP2, 'crimson_demon_lord');
-    }
-    if (state.pets.owned['pet_flame_qilin']) {
-      rec.recordAction(state, stageP2, 'PET_ACTIVATE', 'pet_flame_qilin', 'questSystem.checkAndGrantPets+activePet', 'Lv1/T1', () => {
-        state.pets.activePetId = 'pet_flame_qilin';
-        return { ok: true, outputSummary: `active=${state.pets.activePetId},lv=${state.pets.owned['pet_flame_qilin'].level}` };
-      });
     }
 
     // 3. Task D.3: Kunpeng Stage 2 -> 3 -> 4 + Stage 5 Seal Check
@@ -2195,14 +2305,16 @@ export function runStage18_3b1_V2RealProgression(
     let qbGuard = 0;
     while ((state.skills.qiBreathing?.level ?? 1) < 95 && qbGuard < 45) {
       qbGuard += 1;
-      state.activity = { type: 'cultivating', mode: 'qiBreathingTrain' };
+      const tr = startImmortalBranchTraining(state, 'qiBreathingTrain');
+      if (!tr.ok) break;
       calculateAndApplyOfflineProgress(state, 36000, rng);
       advanceClockMs(36000 * 1000);
     }
     let feGuard = 0;
     while ((state.skills.fiveElements?.level ?? 1) < 95 && feGuard < 45) {
       feGuard += 1;
-      state.activity = { type: 'cultivating', mode: 'fiveElementsTrain' };
+      const tr = startImmortalBranchTraining(state, 'fiveElementsTrain');
+      if (!tr.ok) break;
       calculateAndApplyOfflineProgress(state, 36000, rng);
       advanceClockMs(36000 * 1000);
     }
@@ -2277,6 +2389,22 @@ export function runStage18_3b1_V2RealProgression(
       }
     }
     allocEvenly(stageP2);
+
+    // Task D.2: Activate pet_flame_qilin via official setActivePet (unlocked during PRE_P0 crimson_demon_lord; kept dormant until deployed for Q1..Q10)
+    if (!state.pets.owned['pet_flame_qilin']) {
+      fightMonsterOnce(stageP2, 'crimson_demon_lord');
+    }
+    if (state.pets.owned['pet_flame_qilin']) {
+      rec.recordAction(state, stageP2, 'PET_ACTIVATE', 'pet_flame_qilin', 'questSystem.setActivePet', `owned=${Boolean(state.pets.owned['pet_flame_qilin'])},prevActive=${state.pets.activePetId ?? 'none'}`, () => {
+        const res = setActivePet(state, 'pet_flame_qilin');
+        return {
+          ok: res.ok && state.pets.activePetId === 'pet_flame_qilin',
+          outputSummary: res.ok
+            ? `active=${state.pets.activePetId},lv=${state.pets.owned['pet_flame_qilin'].level},xp=${state.pets.owned['pet_flame_qilin'].xp}`
+            : (res.reason ?? 'setActivePet failed'),
+        };
+      });
+    }
   }
   rec.captureSnapshot(state, 'P2', 'P2');
 

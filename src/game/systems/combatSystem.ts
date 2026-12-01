@@ -29,6 +29,7 @@ import {
   appendLog,
   checkAndGrantAchievements,
   checkAndGrantPets,
+  grantActivePetXp,
   grantPlayerXp,
   notifyQuestEvent,
   syncUnlockedMaps,
@@ -936,6 +937,7 @@ function handleMonsterDefeated(
   }
 
   grantPlayerXp(state, monster.xpReward);
+  grantActivePetXp(state, monster.xpReward, 1);
 
   const lootSummary = droppedLabels.length > 0 ? `，掉落：${droppedLabels.join('、')}` : '';
   const stoneStr = spiritStoneDrop > 0 ? `、灵石 +${spiritStoneDrop}` : '';

@@ -159,6 +159,174 @@ export function checkAndGrantPets(state: GameState): void {
   grantPet('pet_flame_qilin', state.defeatedBosses.includes('crimson_demon_lord'));
 }
 
+export const MAX_PET_LEVEL = 99;
+
+export function xpForPetLevel(level: number): number {
+  const lv = Math.max(1, Math.min(MAX_PET_LEVEL, Math.floor(Number.isFinite(level) ? level : 1)));
+  return Math.floor(120 * Math.pow(lv, 1.65) + lv * 40);
+}
+
+export function normalizePetsState(state: GameState): void {
+  if (!state.pets || typeof state.pets !== 'object') {
+    state.pets = { activePetId: null, owned: {} };
+    return;
+  }
+  if (!state.pets.owned || typeof state.pets.owned !== 'object') {
+    state.pets.owned = {};
+  }
+  for (const [key, rawPet] of Object.entries(state.pets.owned)) {
+    if (!rawPet || typeof rawPet !== 'object') {
+      delete state.pets.owned[key];
+      continue;
+    }
+    const petId = typeof rawPet.id === 'string' && rawPet.id ? rawPet.id : key;
+    if (!PETS[petId]) {
+      delete state.pets.owned[key];
+      continue;
+    }
+    let level =
+      typeof rawPet.level === 'number' && Number.isFinite(rawPet.level)
+        ? Math.max(1, Math.floor(rawPet.level))
+        : 1;
+    let xp =
+      typeof rawPet.xp === 'number' && Number.isFinite(rawPet.xp) && rawPet.xp > 0
+        ? Math.floor(rawPet.xp)
+        : 0;
+    const stageTier =
+      typeof rawPet.stageTier === 'number' && Number.isFinite(rawPet.stageTier)
+        ? Math.max(1, Math.floor(rawPet.stageTier))
+        : 1;
+
+    while (level < MAX_PET_LEVEL) {
+      const req = xpForPetLevel(level);
+      if (xp >= req) {
+        xp -= req;
+        level += 1;
+      } else {
+        break;
+      }
+    }
+    if (level >= MAX_PET_LEVEL) {
+      level = MAX_PET_LEVEL;
+      xp = 0;
+    }
+
+    state.pets.owned[key] = {
+      id: petId,
+      level,
+      xp,
+      stageTier,
+    };
+  }
+
+  if (!state.pets.activePetId || !state.pets.owned[state.pets.activePetId]) {
+    state.pets.activePetId = null;
+  }
+}
+
+export function setActivePet(
+  state: GameState,
+  petId: string | null
+): { ok: boolean; reason?: string } {
+  if (!state.pets || typeof state.pets !== 'object') {
+    state.pets = { activePetId: null, owned: {} };
+  }
+  if (!state.pets.owned || typeof state.pets.owned !== 'object') {
+    state.pets.owned = {};
+  }
+  if (petId === null) {
+    state.pets.activePetId = null;
+    return { ok: true };
+  }
+  const pet = state.pets.owned[petId];
+  const def = PETS[petId];
+  if (!pet || !def) {
+    return { ok: false, reason: `尚未收服灵兽【${def?.name ?? petId}】，无法出战` };
+  }
+  normalizePetsState(state);
+  state.pets.activePetId = petId;
+  if (!state.codex.pets.includes(petId)) {
+    state.codex.pets.push(petId);
+  }
+  return { ok: true };
+}
+
+export function grantActivePetXp(
+  state: GameState,
+  monsterXpPerKill: number,
+  kills = 1
+): { petId: string | null; xpGained: number; levelsGained: number } {
+  const activeId = state.pets?.activePetId;
+  if (!activeId) return { petId: null, xpGained: 0, levelsGained: 0 };
+  const pet = state.pets?.owned?.[activeId];
+  const def = PETS[activeId];
+  if (!pet || !def) return { petId: null, xpGained: 0, levelsGained: 0 };
+  if (
+    typeof monsterXpPerKill !== 'number' ||
+    !Number.isFinite(monsterXpPerKill) ||
+    monsterXpPerKill <= 0 ||
+    typeof kills !== 'number' ||
+    !Number.isFinite(kills) ||
+    kills <= 0
+  ) {
+    return { petId: activeId, xpGained: 0, levelsGained: 0 };
+  }
+
+  const safeKills = Math.floor(kills);
+  if (safeKills <= 0) return { petId: activeId, xpGained: 0, levelsGained: 0 };
+
+  if (!Number.isFinite(pet.level) || pet.level < 1) pet.level = 1;
+  else pet.level = Math.floor(pet.level);
+  if (!Number.isFinite(pet.xp) || pet.xp < 0) pet.xp = 0;
+  else pet.xp = Math.floor(pet.xp);
+  if (!Number.isFinite(pet.stageTier) || pet.stageTier < 1) pet.stageTier = 1;
+  else pet.stageTier = Math.floor(pet.stageTier);
+
+  if (pet.level >= MAX_PET_LEVEL) {
+    pet.level = MAX_PET_LEVEL;
+    pet.xp = 0;
+    return { petId: activeId, xpGained: 0, levelsGained: 0 };
+  }
+
+  const perKillXp = Math.max(1, Math.floor(monsterXpPerKill * 0.5));
+  const totalAddXp = safeKills * perKillXp;
+  if (!Number.isFinite(totalAddXp) || totalAddXp <= 0) {
+    return { petId: activeId, xpGained: 0, levelsGained: 0 };
+  }
+
+  pet.xp += totalAddXp;
+  if (!Number.isFinite(pet.xp)) {
+    pet.xp = Number.MAX_SAFE_INTEGER;
+  }
+
+  let levelsGained = 0;
+  while (pet.level < MAX_PET_LEVEL) {
+    const req = xpForPetLevel(pet.level);
+    if (pet.xp >= req) {
+      pet.xp -= req;
+      pet.level += 1;
+      levelsGained += 1;
+    } else {
+      break;
+    }
+  }
+  if (pet.level >= MAX_PET_LEVEL) {
+    pet.level = MAX_PET_LEVEL;
+    pet.xp = 0;
+  }
+
+  if (levelsGained > 0) {
+    appendLog(
+      state,
+      'loot',
+      `出战灵兽【${def.name}】吸收战意突破至 Lv.${pet.level}！`,
+      'rare'
+    );
+  }
+
+  return { petId: activeId, xpGained: totalAddXp, levelsGained };
+}
+
 export function canAcceptQuest(state: GameState, questId: string): boolean {
   const q = QUESTS.find((item) => item.id === questId);
   if (!q) return false;

@@ -1,0 +1,8 @@
+caseId,description,petId,mode,kills,levelBefore,xpBefore,levelAfter,xpAfter,statAtkDelta,modEnabled,passed
+PET-01_02,Unlock pet_bamboo_hound + 10 online bamboo_wolf kills,pet_bamboo_hound,online,10,1,0,2,0,5,false,true
+PET-03,12 crimson_beast online kills + 1e22 XP cap check,pet_flame_qilin,online,13,1,0,99,0,0,false,true
+PET-04,1h offline mine_rat farming for pet_iron_ape,pet_iron_ape,offline,3104,1,0,26,15437,270,false,true
+PET-05_06,Bench 0 XP + recall 0 XP + re-deploy state preservation,pet_iron_ape,online,7,1,0,2,362,0,false,true
+PET-07_08_VANILLA,Fresh unlock pet_flame_qilin -> setActivePet -> 1h offline farm (mod=false),pet_flame_qilin,offline,3131,1,0,55,88835,1753,false,true
+PET-07_08_MOD_ON,Fresh unlock pet_flame_qilin -> setActivePet -> 1h offline farm (mod=true),pet_flame_qilin,offline,3131,1,0,55,88835,224928,true,true
+PET-09_10,"Stats growth, recall reversion & encrypted/legacy save roundtrip",pet_flame_qilin,offline+save,0,1,0,55,71960,1777,false,true

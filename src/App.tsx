@@ -119,6 +119,7 @@ import {
   notifyQuestEvent,
   resolveQuestDestination,
   restAtSafeZone,
+  setActivePet,
   syncUnlockedMaps,
 } from './game/systems/questSystem';
 import {
@@ -3440,7 +3441,8 @@ export default function App() {
             }}
             onSelectPet={(petId) => {
               mutateGame((d) => {
-                d.pets.activePetId = petId;
+                const res = setActivePet(d, petId);
+                if (!res.ok && res.reason) showToast(res.reason);
               });
             }}
             onUpdateSettings={handleUpdateSettings}
