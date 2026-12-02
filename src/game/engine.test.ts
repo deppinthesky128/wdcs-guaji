@@ -48,6 +48,7 @@ import {
 } from './systems/realmSystem';
 import {
   checkBossAvailability,
+  getCombatViewFollowMapId,
   resolveCombatDefeatRetreatTarget,
   startCombatActivity,
   stopActivityIfLeavingCombatMap,
@@ -812,6 +813,38 @@ test('auto-combat kills wild rabbit, grants xp/copper/loot, and updates codex', 
   assert.ok(state.copper > copperBefore);
   assert.ok(state.statsTracker.totalKills >= 1);
   assert.equal(state.codex.monsters['wild_rabbit'], 1);
+});
+
+test('combat view map tab follow key stays stable across game ticks while a combat target is selected', () => {
+  let state = createInitialGameState('林轩', 1000);
+  const sword = state.inventory.find((i) => i.itemId === 'eq_bamboo_sword')!;
+  equipInventoryItem(state, sword.uid);
+  state.unlockedMaps.push('blackwind_camp');
+
+  assert.equal(startCombatActivity(state, 'bamboo_forest', 'wild_rabbit', true).ok, true);
+  assert.equal(getCombatViewFollowMapId(state), 'bamboo_forest');
+
+  // Mirror the App game loop: structuredClone + tick every 100ms. The activity object gets a
+  // new identity each tick, so UI effects must key on the primitive follow id, which must not
+  // change (otherwise the [挂机战斗] map tab snaps back to the combat map after every click).
+  for (let i = 0; i < 40; i++) {
+    const prevActivity = state.activity;
+    const next = structuredClone(state);
+    tickGame(next, 0.1, fixedRng);
+    assert.notEqual(next.activity, prevActivity);
+    assert.equal(getCombatViewFollowMapId(next), 'bamboo_forest');
+    state = next;
+  }
+
+  // Choosing a target on another map moves the follow key exactly once.
+  assert.equal(startCombatActivity(state, 'blackwind_camp', 'bandit_scout', true).ok, true);
+  assert.equal(state.currentMapId, 'blackwind_camp');
+  assert.equal(getCombatViewFollowMapId(state), 'blackwind_camp');
+
+  // Stopping combat keeps the key on the same map (no snap back to the old combat map).
+  assert.equal(stopActivityIfLeavingCombatMap(state, 'bamboo_forest'), true);
+  assert.equal(state.activity.type, 'idle');
+  assert.equal(getCombatViewFollowMapId(state), state.currentMapId);
 });
 
 test('gathering and crafting consume materials, grant skill & mastery XP, and create output', () => {

@@ -196,6 +196,17 @@ export function stopActivityIfLeavingCombatMap(state: GameState, nextMapId: stri
   return false;
 }
 
+/**
+ * Map id that the [挂机战斗] map tabs should follow: the active combat map while
+ * fighting, otherwise the current map. Returned as a primitive string so UI
+ * effects can depend on it without re-firing on every game tick (the loop
+ * structuredClones the whole state every 100ms, giving `state.activity` a new
+ * object identity each tick even when nothing changed).
+ */
+export function getCombatViewFollowMapId(state: GameState): string {
+  return state.activity.type === 'combat' ? state.activity.mapId : state.currentMapId;
+}
+
 export function startCombatActivity(
   state: GameState,
   mapId: string,

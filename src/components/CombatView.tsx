@@ -9,7 +9,11 @@ import {
   ensureCombatBuildState,
   getActiveSkillsForStrategy,
 } from '../game/systems/combatBuildSystem';
-import { checkBossAvailability, getEffectiveRespawnSec } from '../game/systems/combatSystem';
+import {
+  checkBossAvailability,
+  getCombatViewFollowMapId,
+  getEffectiveRespawnSec,
+} from '../game/systems/combatSystem';
 import { formatCountdownMmSs } from '../game/systems/explorationSystem';
 import {
   getDisplayItem,
@@ -98,13 +102,16 @@ export const CombatView: React.FC<CombatViewProps> = ({
   const activeStyle = COMBAT_STYLES[combatBuild.activeStyleId];
   const skillRules = getActiveSkillsForStrategy(state);
 
+  // Follow the combat/current map only when it actually changes. Depending on the
+  // `state.activity` object here re-fired every game tick (state is cloned every
+  // 100ms) and snapped the map tab back to the combat map right after each click.
+  const followMapId = getCombatViewFollowMapId(state);
+  const followIsCombat = state.activity.type === 'combat';
   useEffect(() => {
-    if (state.activity.type === 'combat') {
-      setSelectedMapId(state.activity.mapId);
-    } else if (adventureMaps.some((m) => m.id === state.currentMapId)) {
-      setSelectedMapId(state.currentMapId);
+    if (followIsCombat || adventureMaps.some((m) => m.id === followMapId)) {
+      setSelectedMapId(followMapId);
     }
-  }, [state.activity, state.currentMapId]);
+  }, [followMapId, followIsCombat]);
 
   const safeSelectedMapId = adventureMaps.some((m) => m.id === selectedMapId)
     ? selectedMapId
