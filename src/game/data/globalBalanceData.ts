@@ -120,13 +120,15 @@ const SEQUENTIAL_ENDGAME_MAP_IDS = new Set([
 let cachedMapGradients: Map<string, { tier: MapDifficultyTier; factor: number }> | null = null;
 let cachedMapCount = -1;
 
-function getMapCalibrationRealmIndex(map?: MapDefinition): number {
+export const KUNPENG_NEST_TRANSITION_FRACTION = 0.35;
+
+export function getMapCalibrationRealmIndex(map?: MapDefinition): number {
   if (!map) return 0;
   if (map.id === 'baiduan_mountain') {
     return Math.max(17, map.recommendedRealmIndex ?? 17);
   }
   if (map.id === 'kunpeng_nest') {
-    return Math.max(18, map.recommendedRealmIndex ?? 18);
+    return Math.max(17, map.unlockCondition?.minRealmIndex ?? 17);
   }
   return Math.max(0, Math.min(29, map.unlockCondition?.minRealmIndex ?? 0));
 }
@@ -134,6 +136,8 @@ function getMapCalibrationRealmIndex(map?: MapDefinition): number {
 /**
  * Computes deterministic intra-realm map difficulty gradients (40% -> 70% -> 100%)
  * across all non-V11, non-endgame-boss-only combat maps that share the same calibration realm.
+ * Preserves historical gradient assignments for `bamboo_forest` (0.7) and `kunpeng_nest` (0.4)
+ * so fixing metadata or transition calibration on one map never ripples into sibling realms.
  */
 export function getIntraRealmMapGradient(
   mapId: string,
@@ -149,6 +153,14 @@ export function getIntraRealmMapGradient(
       if (map.type === 'safe') continue;
       if (map.regionGroup === 'above_heavens') continue; // V11 isolated
       if (SEQUENTIAL_ENDGAME_MAP_IDS.has(map.id)) continue; // Endgame sequential boss maps use their own ladder
+      if (map.id === 'bamboo_forest') {
+        cachedMapGradients.set(map.id, { tier: 'mid', factor: MAP_GRADIENT_FACTORS.mid });
+        continue;
+      }
+      if (map.id === 'kunpeng_nest') {
+        cachedMapGradients.set(map.id, { tier: 'early', factor: MAP_GRADIENT_FACTORS.early });
+        continue;
+      }
       const r = getMapCalibrationRealmIndex(map);
       const list = byRealm.get(r) ?? [];
       list.push(map);
@@ -289,6 +301,38 @@ function calibrateBeyondR29SequentialBoss(monster: MonsterDefinition): MonsterDe
 }
 
 /**
+ * Stage 18.5-B: R17 -> R18 geometric midpoint transition benchmark dedicated exclusively
+ * to `kunpeng_nest` (minRealmIndex: 17, recommendedRealmIndex: 18).
+ * Prevents the 36.39x R18 cliff from blocking MOD_REALM_EXPLORATION_GATES[18] at R17
+ * while remaining ~2.5x above Baiduan Mountain (R17) and ~6.2x below Beihai Outer (R18).
+ */
+export function getKunpengNestTransitionBenchmark(): RealmMonsterBenchmark {
+  const r17 = getRealmBenchmark(17);
+  const r18 = getRealmBenchmark(18);
+  const f = KUNPENG_NEST_TRANSITION_FRACTION;
+  const interpTier = (a: RealmTierStats, b: RealmTierStats): RealmTierStats => ({
+    hp: Math.round(interpolateGeometric(a.hp, b.hp, f)),
+    atk: Math.round(interpolateGeometric(a.atk, b.atk, f)),
+    def: Math.round(interpolateGeometric(a.def, b.def, f)),
+  });
+  return {
+    realmIndex: 17,
+    realmName: `${r17.realmName}->${r18.realmName}`,
+    unit1X: Math.round(interpolateGeometric(r17.unit1X, r18.unit1X, f)),
+    normal: interpTier(r17.normal, r18.normal),
+    elite: interpTier(r17.elite, r18.elite),
+    boss: interpTier(r17.boss, r18.boss),
+    subStats: {
+      attackSpeed: interpolateLinear(r17.subStats.attackSpeed, r18.subStats.attackSpeed, f, 2),
+      ignoreDefRate: interpolateLinear(r17.subStats.ignoreDefRate, r18.subStats.ignoreDefRate, f, 3),
+      ignoreDodgeRate: interpolateLinear(r17.subStats.ignoreDodgeRate, r18.subStats.ignoreDodgeRate, f, 3),
+      critDmgReduction: interpolateLinear(r17.subStats.critDmgReduction, r18.subStats.critDmgReduction, f, 3),
+    },
+    isMidpointCalibrated: true,
+  };
+}
+
+/**
  * Applies the Mod-enabled global numerical calibration to a MonsterDefinition.
  * STRICT ISOLATION GUARANTEES:
  * 1) Only called when `perfect_zhetian` Mod is enabled (Vanilla is 100% untouched).
@@ -313,7 +357,10 @@ export function applyModGlobalMonsterCalibration(
 
   const map = mapsRegistry[monster.mapId];
   const realmIndex = getMapCalibrationRealmIndex(map);
-  const bench = getRealmBenchmark(realmIndex);
+  const bench =
+    map?.id === 'kunpeng_nest'
+      ? getKunpengNestTransitionBenchmark()
+      : getRealmBenchmark(realmIndex);
 
   const isMultiPhase = Boolean(monster.phases && monster.phases.length > 1);
   const multiPhaseHpFactor = isMultiPhase ? 0.75 : 1.0;
