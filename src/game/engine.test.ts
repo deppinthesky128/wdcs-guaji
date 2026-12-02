@@ -48,10 +48,16 @@ import {
 import {
   canRefundDaoNode,
   canUnlockDaoNode,
+  DAO_PRESET_CODE_PREFIX,
+  ensureDaoTreePresets,
   evaluateDaoTreeBonuses,
+  exportDaoTreePresetCode,
   getDaoTreePointsForRealm,
+  importDaoTreePresetCode,
   refundDaoNode,
+  renameDaoTreePreset,
   resetDaoTree,
+  switchDaoTreePreset,
   syncDaoTreePointsForRealm,
   unlockDaoNode,
 } from './systems/daoTreeSystem';
@@ -11901,3 +11907,260 @@ test('Dao Tree combat keystones fire cleanly in online tickCombat and offline se
   assert.ok(Number.isFinite(report.kills) && report.kills >= 0);
   assert.ok(Number.isFinite(offlineState.currentHp) && offlineState.currentHp > 0);
 });
+
+test('Dao Tree presets: legacy save without presets migrates losslessly into slot 0', () => {
+  const legacy = createInitialGameState('老档预设迁移');
+  legacy.realmIndex = 12;
+  syncDaoTreePointsForRealm(legacy);
+  unlockNodeWithPrereqs(legacy, 'dao_sword_core_t2_0');
+  const expectedNodes = [...legacy.daoTree!.unlockedNodeIds];
+  const expectedSpent = legacy.daoTree!.spentPoints;
+  assert.equal(expectedSpent, 4, 'Lv1 + Lv1 + Lv2 must cost 4 points');
+
+  // Simulate pre-preset save JSON lacking presets & activePresetIndex
+  const stripped = JSON.parse(JSON.stringify(legacy));
+  delete stripped.daoTree.presets;
+  delete stripped.daoTree.activePresetIndex;
+
+  const parsed = parseSaveJson(JSON.stringify(stripped));
+  assert.ok(parsed && parsed.daoTree, 'Legacy save must parse with daoTree');
+  assert.equal(parsed.daoTree.activePresetIndex, 0);
+  assert.equal(parsed.daoTree.spentPoints, expectedSpent);
+  assert.deepEqual(parsed.daoTree.unlockedNodeIds, expectedNodes);
+  assert.ok(Array.isArray(parsed.daoTree.presets) && parsed.daoTree.presets.length === 3);
+  assert.equal(parsed.daoTree.presets[0].name, '方案一');
+  assert.deepEqual(parsed.daoTree.presets[0].unlockedNodeIds, expectedNodes);
+  assert.equal(parsed.daoTree.presets[1].name, '方案二');
+  assert.deepEqual(parsed.daoTree.presets[1].unlockedNodeIds, [DAO_ROOT_ID]);
+  assert.equal(parsed.daoTree.presets[2].name, '方案三');
+  assert.deepEqual(parsed.daoTree.presets[2].unlockedNodeIds, [DAO_ROOT_ID]);
+
+  // Direct ensureDaoTreePresets call on in-memory legacy object also migrates identically
+  const memLegacy = createInitialGameState('内存迁移');
+  memLegacy.realmIndex = 12;
+  memLegacy.daoTree = {
+    unlockedNodeIds: [...expectedNodes],
+    totalPoints: getDaoTreePointsForRealm(12),
+    spentPoints: expectedSpent,
+  };
+  const migrated = ensureDaoTreePresets(memLegacy);
+  assert.equal(migrated.activePresetIndex, 0);
+  assert.deepEqual(migrated.presets![0].unlockedNodeIds, expectedNodes);
+  assert.deepEqual(migrated.presets![1].unlockedNodeIds, [DAO_ROOT_ID]);
+  assert.deepEqual(migrated.presets![2].unlockedNodeIds, [DAO_ROOT_ID]);
+});
+
+test('Dao Tree presets: 3 independent slots, instant stats & spentPoints switch, auto-sync, reset isolation, and over-budget guard', () => {
+  const state = createInitialGameState('三套方案测试');
+  state.realmIndex = 20;
+  state.level = 60;
+  syncDaoTreePointsForRealm(state);
+
+  // Slot 0: Blade 一刀斩 (locks attackSpeed to 0.5)
+  unlockNodeWithPrereqs(state, 'dao_blade_core_t7_1');
+  const slot0Nodes = [...state.daoTree!.unlockedNodeIds];
+  const slot0Spent = state.daoTree!.spentPoints;
+  assert.equal(slot0Spent, 84);
+  assert.deepEqual(state.daoTree!.presets![0].unlockedNodeIds, slot0Nodes);
+  const stats0 = computeDerivedStats(state);
+  assert.equal(stats0.attackSpeed, 0.5, 'Slot 0 一刀斩 must lock attackSpeed to 0.5');
+
+  // Seed combat daoRuntime to verify switching resets it
+  state.combat.daoRuntime = {
+    hitCounter: 2,
+    dodgeCounter: 2,
+    dodgeStacks: 5,
+    comboWindowSec: 1.5,
+    dodgeStackSec: 4,
+    regenTimerSec: 2,
+    empoweredHits: 1,
+  };
+
+  // Switch to Slot 1: empty initially, then build Body 不灭金身 (locks critRate to 0)
+  const sw1 = switchDaoTreePreset(state, 1);
+  assert.equal(sw1.ok, true);
+  assert.equal(sw1.changed, true);
+  assert.equal(state.daoTree!.activePresetIndex, 1);
+  assert.equal(state.daoTree!.spentPoints, 0);
+  assert.deepEqual(state.daoTree!.unlockedNodeIds, [DAO_ROOT_ID]);
+  assert.equal(state.combat.daoRuntime, undefined, 'Switching presets must reset combat.daoRuntime');
+
+  unlockNodeWithPrereqs(state, 'dao_body_core_t6_0'); // 不灭金身
+  const slot1Nodes = [...state.daoTree!.unlockedNodeIds];
+  const slot1Spent = state.daoTree!.spentPoints;
+  assert.ok(slot1Spent > 0);
+  assert.deepEqual(state.daoTree!.presets![1].unlockedNodeIds, slot1Nodes);
+  const stats1 = computeDerivedStats(state);
+  assert.equal(stats1.critRate, 0, 'Slot 1 不灭金身 must lock critRate to 0');
+  assert.notEqual(stats1.attackSpeed, 0.5, 'Slot 1 should not carry over Slot 0 speed lock');
+
+  // Switch to Slot 2: Sword small path, then refund & reset only affects Slot 2
+  const sw2 = switchDaoTreePreset(state, 2);
+  assert.equal(sw2.ok, true);
+  assert.equal(state.daoTree!.activePresetIndex, 2);
+  assert.equal(state.daoTree!.spentPoints, 0);
+  unlockNodeWithPrereqs(state, 'dao_sword_core_t2_0');
+  assert.equal(state.daoTree!.spentPoints, 4);
+  assert.equal(refundDaoNode(state, 'dao_sword_core_t2_0').ok, true);
+  assert.equal(state.daoTree!.spentPoints, 2);
+  assert.deepEqual(state.daoTree!.presets![2].unlockedNodeIds, state.daoTree!.unlockedNodeIds);
+
+  // Reset Slot 2 must NOT erase Slot 0 or Slot 1
+  const resetRes = resetDaoTree(state);
+  assert.equal(resetRes.ok, true);
+  assert.equal(resetRes.refunded, 2);
+  assert.equal(state.daoTree!.activePresetIndex, 2);
+  assert.deepEqual(state.daoTree!.presets![2].unlockedNodeIds, [DAO_ROOT_ID]);
+  assert.deepEqual(state.daoTree!.presets![0].unlockedNodeIds, slot0Nodes);
+  assert.deepEqual(state.daoTree!.presets![1].unlockedNodeIds, slot1Nodes);
+
+  // Switch back to Slot 0 and verify instant restoration
+  const sw0 = switchDaoTreePreset(state, 0);
+  assert.equal(sw0.ok, true);
+  assert.equal(sw0.changed, true);
+  assert.equal(state.daoTree!.spentPoints, slot0Spent);
+  assert.deepEqual(state.daoTree!.unlockedNodeIds, slot0Nodes);
+  assert.equal(computeDerivedStats(state).attackSpeed, 0.5);
+
+  // Clicking already-active slot is a clean no-op
+  const swSame = switchDaoTreePreset(state, 0);
+  assert.equal(swSame.ok, true);
+  assert.equal(swSame.changed, false);
+
+  // Over-budget guard: simulate realmIndex drop while on Slot 2 (0 pts), then attempt switching to Slot 0 (84 pts)
+  assert.equal(switchDaoTreePreset(state, 2).ok, true);
+  state.realmIndex = 2; // totalPoints = 6
+  syncDaoTreePointsForRealm(state);
+  assert.equal(state.daoTree!.totalPoints, 6);
+  const blocked = switchDaoTreePreset(state, 0);
+  assert.equal(blocked.ok, false, 'Switching to over-budget preset must be blocked');
+  assert.equal(state.daoTree!.activePresetIndex, 2, 'Blocked switch must preserve activePresetIndex');
+  assert.equal(state.daoTree!.spentPoints, 0, 'Blocked switch must preserve current spentPoints');
+});
+
+test('Dao Tree presets: rename enforces 7-char Unicode truncation and empty fallback', () => {
+  const state = createInitialGameState('重命名测试');
+  ensureDaoTreePresets(state);
+
+  // Chinese 9 chars -> truncated to 7 chars
+  const rZh = renameDaoTreePreset(state, 0, '  极速暴击吸血剑体流  ');
+  assert.equal(rZh.ok, true);
+  assert.equal(rZh.name, '极速暴击吸血剑');
+  assert.equal(state.daoTree!.presets![0].name, '极速暴击吸血剑');
+
+  // English > 7 chars -> truncated to 7 chars
+  const rEn = renameDaoTreePreset(state, 1, 'SwordBlade999');
+  assert.equal(rEn.ok, true);
+  assert.equal(rEn.name, 'SwordBl');
+  assert.equal(state.daoTree!.presets![1].name, 'SwordBl');
+
+  // Empty / whitespace-only -> fallback to default name
+  const rEmpty0 = renameDaoTreePreset(state, 0, '   ');
+  assert.equal(rEmpty0.name, '方案一');
+  assert.equal(state.daoTree!.presets![0].name, '方案一');
+
+  const rEmpty2 = renameDaoTreePreset(state, 2, '');
+  assert.equal(rEmpty2.name, '方案三');
+  assert.equal(state.daoTree!.presets![2].name, '方案三');
+});
+
+test('Dao Tree presets: WDCS_DAO1 share code round-trip, anti-cheat topology check, and point-cap guard', () => {
+  const donor = createInitialGameState('分享源道友');
+  donor.realmIndex = 20; // 231 points
+  syncDaoTreePointsForRealm(donor);
+  renameDaoTreePreset(donor, 0, '刀道一刀斩');
+  unlockNodeWithPrereqs(donor, 'dao_blade_core_t7_1');
+  // Also include a base_attr Lv1 node (depends on same-tier core_t1) to verify tier-1 fixed-point check
+  assert.equal(unlockDaoNode(donor, 'dao_blade_base_t1_0').ok, true);
+  const expectedNodes = [...donor.daoTree!.unlockedNodeIds];
+  const expectedSpent = donor.daoTree!.spentPoints;
+  assert.equal(expectedSpent, 85);
+
+  const code = exportDaoTreePresetCode(donor, 0);
+  assert.ok(code.startsWith(DAO_PRESET_CODE_PREFIX), 'Share code must start with WDCS_DAO1:');
+
+  // 1) Round-trip import into high-realm receiver slot 1
+  const receiver = createInitialGameState('接收道友');
+  receiver.realmIndex = 20;
+  syncDaoTreePointsForRealm(receiver);
+  switchDaoTreePreset(receiver, 1);
+  receiver.combat.daoRuntime = {
+    hitCounter: 3,
+    dodgeCounter: 1,
+    dodgeStacks: 2,
+    comboWindowSec: 1,
+    dodgeStackSec: 2,
+    regenTimerSec: 1,
+    empoweredHits: 1,
+  };
+
+  const impOk = importDaoTreePresetCode(receiver, code);
+  assert.equal(impOk.ok, true, impOk.message);
+  assert.equal(receiver.daoTree!.presets![1].name, '刀道一刀斩');
+  assert.equal(receiver.daoTree!.spentPoints, expectedSpent);
+  assert.deepEqual(
+    new Set(receiver.daoTree!.unlockedNodeIds),
+    new Set(expectedNodes),
+    'Imported node set must match exported node set'
+  );
+  assert.equal(receiver.combat.daoRuntime, undefined, 'Active-slot import must reset combat.daoRuntime');
+
+  // Helper to forge base64url share code for security tests
+  const encodeRaw = (obj: unknown) =>
+    `${DAO_PRESET_CODE_PREFIX}${Buffer.from(JSON.stringify(obj), 'utf8').toString('base64url')}`;
+
+  // 2) Anti-cheat: tampered code skipping 2-of-1 prerequisite for Lv2 must be rejected
+  const tamperedSkipLv2 = encodeRaw({
+    v: 1,
+    name: '非法跳点',
+    nodes: ['dao_sword_core_t1_0', 'dao_sword_core_t2_0'], // missing dao_sword_core_t1_1
+  });
+  const impBadLv2 = importDaoTreePresetCode(receiver, tamperedSkipLv2);
+  assert.equal(impBadLv2.ok, false, 'Skipping 2-of-1 prereq at Lv2 must be rejected');
+  assert.equal(receiver.daoTree!.spentPoints, expectedSpent, 'Failed import must not overwrite active preset');
+
+  // 3) Anti-cheat: tampered code jumping directly to Lv7 keystone must be rejected
+  const tamperedJumpLv7 = encodeRaw({
+    v: 1,
+    name: '直跳七层',
+    nodes: ['dao_blade_core_t7_1'],
+  });
+  const impBadLv7 = importDaoTreePresetCode(receiver, tamperedJumpLv7);
+  assert.equal(impBadLv7.ok, false, 'Direct jump to Lv7 keystone must be rejected');
+
+  // 4) Invalid prefix / corrupted payload must be rejected
+  assert.equal(importDaoTreePresetCode(receiver, 'INVALID_PREFIX:abc').ok, false);
+  assert.equal(importDaoTreePresetCode(receiver, `${DAO_PRESET_CODE_PREFIX}@@@bad@@@`).ok, false);
+
+  // 5) Over-budget import into low-realm player must be rejected with clear deficit message
+  const newbie = createInitialGameState('低阶道友');
+  newbie.realmIndex = 5; // totalPoints = 21 < 85
+  syncDaoTreePointsForRealm(newbie);
+  const impTooHigh = importDaoTreePresetCode(newbie, code);
+  assert.equal(impTooHigh.ok, false, 'Over-budget share code must be rejected');
+  assert.ok(
+    impTooHigh.message.includes('85') &&
+      impTooHigh.message.includes('21') &&
+      impTooHigh.message.includes('64'),
+    `Expected clear deficit message (need 85, have 21, deficit 64), got: ${impTooHigh.message}`
+  );
+  assert.deepEqual(
+    newbie.daoTree!.unlockedNodeIds,
+    [DAO_ROOT_ID],
+    'Rejected over-budget import must not mutate target slot'
+  );
+
+  // 6) Unknown/invalid node IDs in payload are filtered out while valid chain imports cleanly
+  const noisyValid = encodeRaw({
+    v: 1,
+    name: '含噪点方案测试名称超长',
+    nodes: ['nonexistent_node_xyz', 'dao_sword_core_t1_0', 'dao_sword_core_t1_0', 'dao_sword_core_t1_1', 'dao_sword_core_t2_0'],
+  });
+  const impNoisy = importDaoTreePresetCode(newbie, noisyValid);
+  assert.equal(impNoisy.ok, true, impNoisy.message);
+  assert.equal(newbie.daoTree!.spentPoints, 4);
+  assert.equal(newbie.daoTree!.presets![0].name, '含噪点方案测试');
+  assert.ok(newbie.daoTree!.unlockedNodeIds.includes(DAO_ROOT_ID));
+  assert.equal(newbie.daoTree!.unlockedNodeIds.length, 4);
+});
+

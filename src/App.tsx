@@ -82,7 +82,14 @@ import {
   startCombatActivity,
   stopActivityIfLeavingCombatMap,
 } from './game/systems/combatSystem';
-import { refundDaoNode, resetDaoTree, unlockDaoNode } from './game/systems/daoTreeSystem';
+import {
+  importDaoTreePresetCode,
+  refundDaoNode,
+  renameDaoTreePreset,
+  resetDaoTree,
+  switchDaoTreePreset,
+  unlockDaoNode,
+} from './game/systems/daoTreeSystem';
 import {
   advanceGame,
   GAME_SPEED_OPTIONS,
@@ -1120,6 +1127,54 @@ export default function App() {
       persistIfFormal(next);
       return next;
     });
+  };
+
+  const handleSwitchDaoPreset = (index: 0 | 1 | 2) => {
+    setGameState((prev) => {
+      const next = structuredClone(prev);
+      const res = switchDaoTreePreset(next, index);
+      if (res.changed || !res.ok) {
+        showToast(res.message);
+      }
+      if (!res.ok || !res.changed) return prev;
+      const nextStats = computeDerivedStats(next);
+      next.currentHp = Math.min(next.currentHp, nextStats.maxHp);
+      next.currentQi = Math.min(next.currentQi, nextStats.maxQi);
+      soundEngine.playClick();
+      latestStateRef.current = next;
+      persistIfFormal(next);
+      return next;
+    });
+  };
+
+  const handleRenameDaoPreset = (index: 0 | 1 | 2, rawName: string) => {
+    setGameState((prev) => {
+      const next = structuredClone(prev);
+      const res = renameDaoTreePreset(next, index, rawName);
+      showToast(res.message);
+      if (!res.ok) return prev;
+      soundEngine.playClick();
+      latestStateRef.current = next;
+      persistIfFormal(next);
+      return next;
+    });
+  };
+
+  const handleImportDaoPreset = (code: string): { ok: boolean; message: string } => {
+    const next = structuredClone(latestStateRef.current);
+    const res = importDaoTreePresetCode(next, code);
+    showToast(res.message);
+    if (!res.ok) {
+      return { ok: false, message: res.message };
+    }
+    const nextStats = computeDerivedStats(next);
+    next.currentHp = Math.min(next.currentHp, nextStats.maxHp);
+    next.currentQi = Math.min(next.currentQi, nextStats.maxQi);
+    soundEngine.playClick();
+    latestStateRef.current = next;
+    setGameState(next);
+    persistIfFormal(next);
+    return { ok: true, message: res.message };
   };
 
   const handleEquipTitle = (titleName: string | null) => {
@@ -3423,6 +3478,10 @@ export default function App() {
             onUnlockNode={handleUnlockDaoNode}
             onRefundNode={handleRefundDaoNode}
             onResetTree={handleResetDaoTree}
+            onSwitchPreset={handleSwitchDaoPreset}
+            onRenamePreset={handleRenameDaoPreset}
+            onImportPreset={handleImportDaoPreset}
+            onToast={showToast}
           />
         )}
 

@@ -16,18 +16,32 @@ import { getRealmByIndex } from '../game/data/realms';
 import {
   canRefundDaoNode,
   canUnlockDaoNode,
+  computeDaoNodeListCost,
   countUnlockedPrereqs,
+  DAO_PRESET_MAX_NAME_LENGTH,
   evaluateDaoTreeBonuses,
+  exportDaoTreePresetCode,
   getDaoAvailablePoints,
   normalizeDaoTreeState,
+  parseDaoTreePresetCode,
 } from '../game/systems/daoTreeSystem';
-import type { DaoNodeKind, DaoTreeNode, DaoTrunkId, GameState } from '../game/types';
+import type {
+  DaoNodeKind,
+  DaoTreeNode,
+  DaoTreePresetIndex,
+  DaoTrunkId,
+  GameState,
+} from '../game/types';
 
 interface DaoTreeViewProps {
   state: GameState;
   onUnlockNode: (nodeId: string) => void;
   onRefundNode: (nodeId: string) => void;
   onResetTree: () => void;
+  onSwitchPreset: (index: DaoTreePresetIndex) => void;
+  onRenamePreset: (index: DaoTreePresetIndex, name: string) => void;
+  onImportPreset: (code: string) => { ok: boolean; message: string };
+  onToast?: (message: string) => void;
 }
 
 const TRUNK_COLORS: Record<DaoTrunkId, { main: string; glow: string; soft: string }> = {
@@ -82,6 +96,10 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({
   onUnlockNode,
   onRefundNode,
   onResetTree,
+  onSwitchPreset,
+  onRenamePreset,
+  onImportPreset,
+  onToast,
 }) => {
   const tree = useMemo(
     () => normalizeDaoTreeState(state.daoTree, state.realmIndex),
@@ -90,6 +108,9 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({
   const unlockedSet = useMemo(() => new Set(tree.unlockedNodeIds), [tree.unlockedNodeIds]);
   const availablePoints = getDaoAvailablePoints(tree);
   const realm = getRealmByIndex(state.realmIndex);
+  const activePresetIndex: DaoTreePresetIndex = tree.activePresetIndex ?? 0;
+  const presets = tree.presets!;
+  const activePreset = presets[activePresetIndex];
 
   const [zoom, setZoom] = useState(0.56);
   const [pan, setPan] = useState({ x: 0, y: 0 });
@@ -98,6 +119,21 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [panelTab, setPanelTab] = useState<'inspect' | 'summary'>('inspect');
   const [confirmReset, setConfirmReset] = useState(false);
+
+  // Preset rename / export / import UI states
+  const [editingPreset, setEditingPreset] = useState(false);
+  const [draftPresetName, setDraftPresetName] = useState('');
+  const renameInputRef = useRef<HTMLInputElement | null>(null);
+  const renameComposingRef = useRef(false);
+  const renameCancelledRef = useRef(false);
+
+  const [exportModalCode, setExportModalCode] = useState<string | null>(null);
+  const [exportCopyNotice, setExportCopyNotice] = useState<string | null>(null);
+  const [importModalOpen, setImportModalOpen] = useState(false);
+  const [importCodeText, setImportCodeText] = useState('');
+  const [importFeedback, setImportFeedback] = useState<{ ok: boolean; message: string } | null>(
+    null
+  );
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const dragRef = useRef<{
@@ -115,6 +151,99 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({
     const t = window.setTimeout(() => setConfirmReset(false), 4000);
     return () => window.clearTimeout(t);
   }, [confirmReset]);
+
+  useEffect(() => {
+    if (editingPreset) {
+      renameInputRef.current?.focus();
+      renameInputRef.current?.select();
+    }
+  }, [editingPreset]);
+
+  const presetSummaries = useMemo(
+    () =>
+      presets.map((p, idx) => ({
+        index: idx as DaoTreePresetIndex,
+        name: p.name,
+        spent: computeDaoNodeListCost(p.unlockedNodeIds),
+        nodeCount: p.unlockedNodeIds.length,
+      })),
+    [presets]
+  );
+
+  const importPreview = useMemo(() => {
+    if (!importCodeText.trim()) return null;
+    return parseDaoTreePresetCode(importCodeText);
+  }, [importCodeText]);
+
+  const startEditingPresetName = useCallback(() => {
+    renameCancelledRef.current = false;
+    setDraftPresetName(activePreset.name);
+    setEditingPreset(true);
+  }, [activePreset.name]);
+
+  const commitPresetName = useCallback(() => {
+    if (renameCancelledRef.current) {
+      renameCancelledRef.current = false;
+      setEditingPreset(false);
+      return;
+    }
+    setEditingPreset(false);
+    onRenamePreset(activePresetIndex, draftPresetName);
+  }, [activePresetIndex, draftPresetName, onRenamePreset]);
+
+  const handleOpenExportModal = useCallback(() => {
+    const code = exportDaoTreePresetCode(state, activePresetIndex);
+    setExportModalCode(code);
+    setExportCopyNotice(null);
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      navigator.clipboard
+        .writeText(code)
+        .then(() => {
+          setExportCopyNotice('已自动写入剪贴板，可直接粘贴分享给道友。');
+          onToast?.(`已复制【${activePreset.name}】分享码到剪贴板。`);
+        })
+        .catch(() => {
+          setExportCopyNotice('浏览器未授予剪贴板权限，请手动全选复制下方分享码。');
+        });
+    } else {
+      setExportCopyNotice('当前环境不支持自动复制，请手动全选复制下方分享码。');
+    }
+  }, [state, activePresetIndex, activePreset.name, onToast]);
+
+  const handleCopyExportCode = useCallback(() => {
+    if (!exportModalCode) return;
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      navigator.clipboard
+        .writeText(exportModalCode)
+        .then(() => {
+          setExportCopyNotice('已复制到剪贴板！');
+          onToast?.(`已复制【${activePreset.name}】分享码到剪贴板。`);
+        })
+        .catch(() => {
+          setExportCopyNotice('自动复制失败，请手动选中文本框按 Ctrl+C 复制。');
+        });
+    } else {
+      setExportCopyNotice('请手动选中文本框按 Ctrl+C 复制。');
+    }
+  }, [exportModalCode, activePreset.name, onToast]);
+
+  const handleOpenImportModal = useCallback(() => {
+    setImportCodeText('');
+    setImportFeedback(null);
+    setImportModalOpen(true);
+  }, []);
+
+  const handleConfirmImport = useCallback(() => {
+    const res = onImportPreset(importCodeText);
+    if (res.ok) {
+      setConfirmReset(false);
+      setImportModalOpen(false);
+      setImportCodeText('');
+      setImportFeedback(null);
+    } else {
+      setImportFeedback(res);
+    }
+  }, [importCodeText, onImportPreset]);
 
   const availableSet = useMemo(() => {
     const s = new Set<string>();
@@ -298,6 +427,124 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({
             <span className="font-num text-[#67B996]">
               {tree.unlockedNodeIds.length} / {DAO_TREE_META.nodeCount}
             </span>
+          </div>
+
+          {/* BD Preset Controls: 3 Slots + Rename + Export / Import */}
+          <div className="flex flex-wrap items-center gap-1 bg-[#0C0E12] border border-[#C9A96E]/25 px-2 py-1 rounded-xs text-xs">
+            {presetSummaries.map((p) => {
+              const isActive = p.index === activePresetIndex;
+              const tooltip = `方案 ${p.index + 1}：${p.name}（已耗 ${p.spent} 点 / ${p.nodeCount} 节点）`;
+              if (isActive && editingPreset) {
+                const charCount = Array.from(draftPresetName).length;
+                return (
+                  <div
+                    key={p.index}
+                    className="flex items-center gap-1 bg-[#14171D] border border-[#E2C896]/70 rounded-xs px-1.5 py-0.5"
+                  >
+                    <span className="font-num text-[11px] font-bold text-[#E2C896]">
+                      {p.index + 1}·
+                    </span>
+                    <input
+                      ref={renameInputRef}
+                      type="text"
+                      value={draftPresetName}
+                      maxLength={DAO_PRESET_MAX_NAME_LENGTH}
+                      onCompositionStart={() => {
+                        renameComposingRef.current = true;
+                      }}
+                      onCompositionEnd={(e) => {
+                        renameComposingRef.current = false;
+                        const clipped = Array.from(e.currentTarget.value)
+                          .slice(0, DAO_PRESET_MAX_NAME_LENGTH)
+                          .join('');
+                        setDraftPresetName(clipped);
+                      }}
+                      onChange={(e) => {
+                        if (renameComposingRef.current) {
+                          setDraftPresetName(e.target.value);
+                        } else {
+                          const clipped = Array.from(e.target.value)
+                            .slice(0, DAO_PRESET_MAX_NAME_LENGTH)
+                            .join('');
+                          setDraftPresetName(clipped);
+                        }
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          commitPresetName();
+                        } else if (e.key === 'Escape') {
+                          e.preventDefault();
+                          renameCancelledRef.current = true;
+                          setEditingPreset(false);
+                        }
+                      }}
+                      onBlur={commitPresetName}
+                      placeholder={p.name}
+                      className="w-24 bg-transparent text-xs text-[#F5DFAA] placeholder-[#706A5F] focus:outline-none"
+                    />
+                    <span className="font-num text-[10px] text-[#A8A090]">
+                      {charCount}/{DAO_PRESET_MAX_NAME_LENGTH}
+                    </span>
+                  </div>
+                );
+              }
+              if (isActive) {
+                return (
+                  <div key={p.index} className="flex items-center">
+                    <button
+                      type="button"
+                      title={tooltip}
+                      onClick={() => onSwitchPreset(p.index)}
+                      className="px-2 py-0.5 rounded-l-xs bg-[#C9A96E]/20 border border-[#E2C896]/70 text-[#F5DFAA] font-semibold text-xs leading-tight"
+                    >
+                      <span className="font-num">{p.index + 1}</span>·{p.name}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={startEditingPresetName}
+                      title="重命名当前方案（最多 7 字）"
+                      aria-label="重命名当前方案"
+                      className="px-1.5 py-0.5 rounded-r-xs bg-[#1C2028] hover:bg-[#2A241A] border border-l-0 border-[#E2C896]/50 text-[#C9A96E] hover:text-[#F5DFAA] text-[11px] leading-tight"
+                    >
+                      ✎
+                    </button>
+                  </div>
+                );
+              }
+              return (
+                <button
+                  key={p.index}
+                  type="button"
+                  title={tooltip}
+                  onClick={() => {
+                    setConfirmReset(false);
+                    setEditingPreset(false);
+                    onSwitchPreset(p.index);
+                  }}
+                  className="min-w-[24px] px-1.5 py-0.5 rounded-xs bg-[#14171D] hover:bg-[#1C2028] border border-[#E8E2D5]/15 hover:border-[#C9A96E]/45 text-[#A8A090] hover:text-[#ECE6D9] font-num text-xs leading-tight transition-colors"
+                >
+                  {p.index + 1}
+                </button>
+              );
+            })}
+            <span className="text-[#706A5F]/60 px-0.5">|</span>
+            <button
+              type="button"
+              onClick={handleOpenExportModal}
+              title="导出当前方案分享码"
+              className="px-2 py-0.5 rounded-xs bg-[#1C2028] hover:bg-[#262B36] border border-[#C9A96E]/35 text-[#E2C896] text-[11px] leading-tight transition-colors"
+            >
+              导出
+            </button>
+            <button
+              type="button"
+              onClick={handleOpenImportModal}
+              title="粘贴分享码导入覆盖当前方案"
+              className="px-2 py-0.5 rounded-xs bg-[#1C2028] hover:bg-[#262B36] border border-[#C9A96E]/35 text-[#E2C896] text-[11px] leading-tight transition-colors"
+            >
+              导入
+            </button>
           </div>
         </div>
 
@@ -996,6 +1243,209 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({
           )}
         </div>
       </div>
+
+      {/* Export Share Code Modal */}
+      {exportModalCode !== null && (
+        <div
+          className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
+          onClick={() => setExportModalCode(null)}
+        >
+          <div
+            className="w-full max-w-lg bg-[#14171D] border border-[#C9A96E]/45 rounded-sm shadow-2xl p-4 space-y-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-2 border-b border-[#C9A96E]/20 pb-2.5">
+              <div>
+                <h3 className="font-serif-title text-base font-bold text-[#E2C896]">
+                  导出道树方案 · 方案 {activePresetIndex + 1}【{activePreset.name}】
+                </h3>
+                <p className="text-[11px] text-[#A8A090]">
+                  节点 {tree.unlockedNodeIds.length} / {DAO_TREE_META.nodeCount} · 已耗{' '}
+                  {tree.spentPoints} 点（分享码以 WDCS_DAO1: 开头）
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setExportModalCode(null)}
+                className="text-xs text-[#A8A090] hover:text-[#ECE6D9] px-2 py-1"
+              >
+                ✕
+              </button>
+            </div>
+
+            <textarea
+              readOnly
+              value={exportModalCode}
+              onFocus={(e) => e.currentTarget.select()}
+              rows={4}
+              className="w-full bg-[#0C0E12] border border-[#C9A96E]/30 rounded-xs p-2.5 text-xs font-mono text-[#F5DFAA] break-all focus:outline-none focus:border-[#E2C896]"
+            />
+
+            {exportCopyNotice && (
+              <div className="text-[11px] text-[#67B996] bg-[#13221C] border border-[#4C9A7A]/40 rounded-xs px-2.5 py-1.5">
+                {exportCopyNotice}
+              </div>
+            )}
+
+            <div className="flex items-center justify-end gap-2 pt-1">
+              <button
+                type="button"
+                onClick={handleCopyExportCode}
+                className="px-3 py-1.5 text-xs font-semibold rounded-xs bg-[#C9A96E] hover:bg-[#E2C896] text-[#111317] transition-colors"
+              >
+                复制分享码
+              </button>
+              <button
+                type="button"
+                onClick={() => setExportModalCode(null)}
+                className="px-3 py-1.5 text-xs rounded-xs bg-[#1C2028] hover:bg-[#242934] border border-[#E8E2D5]/15 text-[#D6CEBE]"
+              >
+                关闭
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Import Share Code Modal */}
+      {importModalOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
+          onClick={() => setImportModalOpen(false)}
+        >
+          <div
+            className="w-full max-w-lg bg-[#14171D] border border-[#C9A96E]/45 rounded-sm shadow-2xl p-4 space-y-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-2 border-b border-[#C9A96E]/20 pb-2.5">
+              <div>
+                <h3 className="font-serif-title text-base font-bold text-[#E2C896]">
+                  导入道树方案
+                </h3>
+                <p className="text-[11px] text-[#A8A090]">
+                  确认后将覆盖当前激活的方案 {activePresetIndex + 1}【{activePreset.name}】
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setImportModalOpen(false)}
+                className="text-xs text-[#A8A090] hover:text-[#ECE6D9] px-2 py-1"
+              >
+                ✕
+              </button>
+            </div>
+
+            <textarea
+              value={importCodeText}
+              onChange={(e) => {
+                setImportCodeText(e.target.value);
+                if (importFeedback) setImportFeedback(null);
+              }}
+              placeholder="在此粘贴 WDCS_DAO1:... 分享码"
+              rows={4}
+              className="w-full bg-[#0C0E12] border border-[#C9A96E]/30 rounded-xs p-2.5 text-xs font-mono text-[#ECE6D9] placeholder-[#706A5F] break-all focus:outline-none focus:border-[#E2C896]"
+            />
+
+            {/* Real-time Parsed Preview */}
+            <div className="bg-[#0C0E12] border border-[#E8E2D5]/12 rounded-xs p-2.5 text-xs space-y-1.5">
+              {!importPreview ? (
+                <p className="text-[#706A5F]">
+                  粘贴分享码后将自动校验 2 合 1 前置拓扑结构，并实时预览方案名称、节点数与所需道点。
+                </p>
+              ) : !importPreview.ok ? (
+                <p className="text-[#E07A68]">{importPreview.reason}</p>
+              ) : (
+                <>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[#A8A090]">
+                      方案名称：
+                      <span className="text-[#F5DFAA] font-semibold">
+                        {importPreview.name ?? activePreset.name}
+                      </span>
+                    </span>
+                    <span className="text-[#A8A090]">
+                      节点数：
+                      <span className="font-num text-[#67B996] font-semibold">
+                        {importPreview.nodeCount} / {DAO_TREE_META.nodeCount}
+                      </span>
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[#A8A090]">
+                      所需道点：
+                      <span
+                        className={`font-num font-semibold ${
+                          importPreview.needPoints <= tree.totalPoints
+                            ? 'text-[#67B996]'
+                            : 'text-[#E07A68]'
+                        }`}
+                      >
+                        {importPreview.needPoints} / {tree.totalPoints}
+                      </span>
+                    </span>
+                    <span
+                      className={`text-[11px] font-medium ${
+                        importPreview.needPoints <= tree.totalPoints
+                          ? 'text-[#67B996]'
+                          : 'text-[#E07A68]'
+                      }`}
+                    >
+                      {importPreview.needPoints <= tree.totalPoints
+                        ? '✓ 校验通过，可覆盖导入'
+                        : `✗ 尚差 ${importPreview.needPoints - tree.totalPoints} 点`}
+                    </span>
+                  </div>
+                  {importPreview.needPoints > tree.totalPoints && (
+                    <p className="text-[11px] text-[#E07A68] pt-0.5">
+                      该方案需要 {importPreview.needPoints} 点，当前境界总点数为 {tree.totalPoints}{' '}
+                      点（尚差 {importPreview.needPoints - tree.totalPoints} 点）
+                    </p>
+                  )}
+                  {importPreview.ignoredCount > 0 && (
+                    <p className="text-[11px] text-[#C9A96E]">
+                      提示：已自动忽略 {importPreview.ignoredCount} 个无效节点 ID。
+                    </p>
+                  )}
+                </>
+              )}
+            </div>
+
+            {importFeedback && (
+              <div
+                className={`text-[11px] rounded-xs px-2.5 py-1.5 border ${
+                  importFeedback.ok
+                    ? 'text-[#67B996] bg-[#13221C] border-[#4C9A7A]/40'
+                    : 'text-[#F4B4A8] bg-[#3A1E1B]/70 border-[#B84A39]/50'
+                }`}
+              >
+                {importFeedback.message}
+              </div>
+            )}
+
+            <div className="flex items-center justify-end gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => setImportModalOpen(false)}
+                className="px-3 py-1.5 text-xs rounded-xs bg-[#1C2028] hover:bg-[#242934] border border-[#E8E2D5]/15 text-[#D6CEBE]"
+              >
+                取消
+              </button>
+              <button
+                type="button"
+                disabled={!importCodeText.trim()}
+                onClick={handleConfirmImport}
+                className={`px-3 py-1.5 text-xs font-semibold rounded-xs transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
+                  importPreview && importPreview.ok && importPreview.needPoints <= tree.totalPoints
+                    ? 'bg-[#C9A96E] hover:bg-[#E2C896] text-[#111317]'
+                    : 'bg-[#2A201E] hover:bg-[#3A2724] border border-[#B84A39]/50 text-[#F4B4A8]'
+                }`}
+              >
+                确认覆盖方案 {activePresetIndex + 1}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

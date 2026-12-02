@@ -26,6 +26,7 @@ import { computeDerivedStats, sanitizePlayerAttributes } from './statsSystem';
 import { cloneTalentsState, createInitialTalentsState } from './talentsSystem';
 import {
   createInitialDaoTreeState,
+  ensureDaoTreePresets,
   normalizeDaoTreeState,
   syncDaoTreePointsForRealm,
 } from './daoTreeSystem';
@@ -656,6 +657,7 @@ function parsePlainSaveJson(raw: string): GameState | null {
     normalizeModRealmFreezeState(merged);
     migrateGameStateModSchema(merged);
     syncDaoTreePointsForRealm(merged);
+    ensureDaoTreePresets(merged);
 
     if (isModEnabled(merged, 'perfect_zhetian')) {
       syncAllWorldLore(merged);

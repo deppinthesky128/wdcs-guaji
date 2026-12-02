@@ -12,39 +12,57 @@ import type {
   DaoKeystoneFlag,
   DaoTreeBonuses,
   DaoTreeEvaluatedBonuses,
+  DaoTreePreset,
+  DaoTreePresetIndex,
   DaoTreeState,
   GameState,
 } from '../types';
 import { DAO_ROOT_ID, DAO_TREE_CHILDREN, DAO_TREE_NODE_MAP } from '../data/daoTreeData';
 
 export const DAO_MAX_REALM_INDEX = 29;
+export const DAO_PRESET_DEFAULT_NAMES: readonly [string, string, string] = [
+  '方案一',
+  '方案二',
+  '方案三',
+];
+export const DAO_PRESET_MAX_NAME_LENGTH = 7;
+export const DAO_PRESET_CODE_PREFIX = 'WDCS_DAO1:';
 
-/** 境界 realmIndex 对应的累计应得总点数 */
-export function getDaoTreePointsForRealm(realmIndex: number): number {
-  const r = Math.max(0, Math.min(DAO_MAX_REALM_INDEX, Math.floor(Number(realmIndex) || 0)));
-  return ((r + 1) * (r + 2)) / 2;
+const PRESET_INDICES: readonly [0, 1, 2] = [0, 1, 2];
+
+function isValidPresetIndex(value: unknown): value is DaoTreePresetIndex {
+  return value === 0 || value === 1 || value === 2;
 }
 
-export function createInitialDaoTreeState(realmIndex = 0): DaoTreeState {
-  return {
-    unlockedNodeIds: [DAO_ROOT_ID],
-    totalPoints: getDaoTreePointsForRealm(realmIndex),
-    spentPoints: 0,
-  };
+/** 去除首尾空白并按 Unicode 字符数严格截断至 7 字；为空时回退默认槽位名 */
+export function sanitizeDaoPresetName(rawName: unknown, index: DaoTreePresetIndex): string {
+  const trimmed = typeof rawName === 'string' ? rawName.trim() : '';
+  const clipped = Array.from(trimmed).slice(0, DAO_PRESET_MAX_NAME_LENGTH).join('');
+  return clipped.length > 0 ? clipped : DAO_PRESET_DEFAULT_NAMES[index];
 }
 
-/**
- * 规范化道树状态：补齐缺失字段、剔除非法/重复节点、确保道根常亮、
- * 移除前置约束已失效的节点，并按节点表重算已花费点数。
- */
-export function normalizeDaoTreeState(raw: unknown, realmIndex: number): DaoTreeState {
-  const src = (raw && typeof raw === 'object' ? raw : {}) as Partial<DaoTreeState>;
-  const listed = Array.isArray(src.unlockedNodeIds) ? src.unlockedNodeIds : [];
+/** 计算给定节点集合的总道点消耗（自动去重并忽略非法 ID） */
+export function computeDaoNodeListCost(ids: readonly string[]): number {
+  const seen = new Set<string>();
+  let total = 0;
+  for (const id of ids) {
+    if (seen.has(id)) continue;
+    seen.add(id);
+    total += DAO_TREE_NODE_MAP[id]?.cost ?? 0;
+  }
+  return total;
+}
+
+/** 清理单个节点列表：补齐道根、过滤非法 ID、迭代移除失去前置约束的节点、去重并计算消耗 */
+function sanitizePresetNodeIds(rawIds: unknown): {
+  unlockedNodeIds: string[];
+  spentPoints: number;
+} {
+  const listed = Array.isArray(rawIds) ? rawIds : [];
   const valid = new Set<string>([DAO_ROOT_ID]);
   for (const id of listed) {
     if (typeof id === 'string' && DAO_TREE_NODE_MAP[id]) valid.add(id);
   }
-  // 迭代剔除不满足前置的节点，直到稳定
   let changed = true;
   while (changed) {
     changed = false;
@@ -58,11 +76,62 @@ export function normalizeDaoTreeState(raw: unknown, realmIndex: number): DaoTree
       }
     }
   }
+  const ordered = [
+    ...new Set([
+      DAO_ROOT_ID,
+      ...listed.filter((id): id is string => typeof id === 'string' && id !== DAO_ROOT_ID && valid.has(id)),
+    ]),
+  ];
+  const spentPoints = computeDaoNodeListCost(ordered);
+  return { unlockedNodeIds: ordered, spentPoints };
+}
+
+function createEmptyPresets(): [DaoTreePreset, DaoTreePreset, DaoTreePreset] {
+  return [
+    { name: DAO_PRESET_DEFAULT_NAMES[0], unlockedNodeIds: [DAO_ROOT_ID] },
+    { name: DAO_PRESET_DEFAULT_NAMES[1], unlockedNodeIds: [DAO_ROOT_ID] },
+    { name: DAO_PRESET_DEFAULT_NAMES[2], unlockedNodeIds: [DAO_ROOT_ID] },
+  ];
+}
+
+/** 境界 realmIndex 对应的累计应得总点数 */
+export function getDaoTreePointsForRealm(realmIndex: number): number {
+  const r = Math.max(0, Math.min(DAO_MAX_REALM_INDEX, Math.floor(Number(realmIndex) || 0)));
+  return ((r + 1) * (r + 2)) / 2;
+}
+
+export function createInitialDaoTreeState(realmIndex = 0): DaoTreeState {
+  return {
+    unlockedNodeIds: [DAO_ROOT_ID],
+    totalPoints: getDaoTreePointsForRealm(realmIndex),
+    spentPoints: 0,
+    activePresetIndex: 0,
+    presets: createEmptyPresets(),
+  };
+}
+
+/**
+ * 规范化道树状态：补齐缺失字段、迁移老存档预设槽位、剔除非法/重复节点、确保道根常亮、
+ * 移除前置约束已失效的节点，并按节点表重算已花费点数。
+ */
+export function normalizeDaoTreeState(raw: unknown, realmIndex: number): DaoTreeState {
+  const src = (raw && typeof raw === 'object' ? raw : {}) as Partial<DaoTreeState>;
+  const hasPresets = Array.isArray(src.presets) && src.presets.length > 0;
+  const activePresetIndex: DaoTreePresetIndex =
+    hasPresets && isValidPresetIndex(src.activePresetIndex) ? src.activePresetIndex : 0;
+
+  const rawActiveNodes = Array.isArray(src.unlockedNodeIds)
+    ? src.unlockedNodeIds
+    : hasPresets
+      ? src.presets?.[activePresetIndex]?.unlockedNodeIds
+      : [];
+
+  const sanitizedActive = sanitizePresetNodeIds(rawActiveNodes);
   const totalPoints = getDaoTreePointsForRealm(realmIndex);
-  let ordered = [DAO_ROOT_ID, ...listed.filter((id) => id !== DAO_ROOT_ID && valid.has(id))];
-  ordered = [...new Set(ordered)];
-  let spent = ordered.reduce((s, id) => s + (DAO_TREE_NODE_MAP[id]?.cost ?? 0), 0);
-  // 若花费超过应得（如境界被回退），按点亮逆序回收，保持依赖安全
+  let ordered = sanitizedActive.unlockedNodeIds;
+  let spent = sanitizedActive.spentPoints;
+
+  // 若当前激活方案花费超过应得（如境界被回退），按点亮逆序回收，保持依赖安全
   if (spent > totalPoints) {
     const kept = new Set(ordered);
     for (let i = ordered.length - 1; i > 0 && spent > totalPoints; i -= 1) {
@@ -79,11 +148,42 @@ export function normalizeDaoTreeState(raw: unknown, realmIndex: number): DaoTree
       spent -= DAO_TREE_NODE_MAP[id].cost;
     }
     if (spent > totalPoints) {
-      return createInitialDaoTreeState(realmIndex);
+      ordered = [DAO_ROOT_ID];
+      spent = 0;
+    } else {
+      ordered = ordered.filter((id) => kept.has(id));
     }
-    ordered = ordered.filter((id) => kept.has(id));
   }
-  return { unlockedNodeIds: ordered, totalPoints, spentPoints: spent };
+
+  let presets: [DaoTreePreset, DaoTreePreset, DaoTreePreset];
+  if (!hasPresets) {
+    // 老存档无缝迁移：原 unlockedNodeIds 迁入方案一，方案二/三初始化为空树
+    presets = [
+      { name: DAO_PRESET_DEFAULT_NAMES[0], unlockedNodeIds: [...ordered] },
+      { name: DAO_PRESET_DEFAULT_NAMES[1], unlockedNodeIds: [DAO_ROOT_ID] },
+      { name: DAO_PRESET_DEFAULT_NAMES[2], unlockedNodeIds: [DAO_ROOT_ID] },
+    ];
+  } else {
+    const srcPresets = src.presets as Partial<DaoTreePreset>[];
+    presets = PRESET_INDICES.map((i) => {
+      const rawPreset = srcPresets[i];
+      const name = sanitizeDaoPresetName(rawPreset?.name, i);
+      if (i === activePresetIndex) {
+        return { name, unlockedNodeIds: [...ordered] };
+      }
+      // 非当前槽位清理非法/断链节点但保留原始点数，留待切换时由 switchDaoTreePreset 安全校验拦截
+      const cleaned = sanitizePresetNodeIds(rawPreset?.unlockedNodeIds);
+      return { name, unlockedNodeIds: cleaned.unlockedNodeIds };
+    }) as [DaoTreePreset, DaoTreePreset, DaoTreePreset];
+  }
+
+  return {
+    unlockedNodeIds: ordered,
+    totalPoints,
+    spentPoints: spent,
+    activePresetIndex,
+    presets,
+  };
 }
 
 /** 确保 state.daoTree 存在且合法，返回该引用 */
@@ -92,9 +192,25 @@ export function ensureDaoTreeState(state: GameState): DaoTreeState {
   return state.daoTree;
 }
 
+/** 确保 3 套道树 BD 预设已初始化/从旧存档无缝迁移，返回规范化后的 DaoTreeState */
+export function ensureDaoTreePresets(state: GameState): DaoTreeState {
+  return ensureDaoTreeState(state);
+}
+
 /** 按当前境界同步应得总点数（突破、加载、迁移时调用） */
 export function syncDaoTreePointsForRealm(state: GameState): DaoTreeState {
-  return ensureDaoTreeState(state);
+  return ensureDaoTreePresets(state);
+}
+
+function syncActivePresetSnapshot(tree: DaoTreeState): void {
+  const idx: DaoTreePresetIndex = isValidPresetIndex(tree.activePresetIndex)
+    ? tree.activePresetIndex
+    : 0;
+  tree.activePresetIndex = idx;
+  if (!tree.presets || tree.presets.length < 3) {
+    tree.presets = createEmptyPresets();
+  }
+  tree.presets[idx].unlockedNodeIds = [...tree.unlockedNodeIds];
 }
 
 export function getDaoAvailablePoints(tree: DaoTreeState): number {
@@ -142,6 +258,7 @@ export function unlockDaoNode(
   const node = DAO_TREE_NODE_MAP[nodeId];
   tree.unlockedNodeIds.push(nodeId);
   tree.spentPoints += node.cost;
+  syncActivePresetSnapshot(tree);
   return { ok: true, message: `道树点亮【${node.name}】（-${node.cost} 道点）。` };
 }
 
@@ -177,17 +294,364 @@ export function refundDaoNode(
   const node = DAO_TREE_NODE_MAP[nodeId];
   tree.unlockedNodeIds = tree.unlockedNodeIds.filter((id) => id !== nodeId);
   tree.spentPoints = Math.max(0, tree.spentPoints - node.cost);
+  syncActivePresetSnapshot(tree);
   return { ok: true, message: `已退还【${node.name}】（+${node.cost} 道点）。` };
 }
 
 export function resetDaoTree(state: GameState): { ok: boolean; message: string; refunded: number } {
-  const tree = ensureDaoTreeState(state);
+  const tree = ensureDaoTreePresets(state);
   const refunded = tree.spentPoints;
-  state.daoTree = createInitialDaoTreeState(state.realmIndex);
+  tree.unlockedNodeIds = [DAO_ROOT_ID];
+  tree.spentPoints = 0;
+  syncActivePresetSnapshot(tree);
+  state.combat.daoRuntime = undefined;
   return {
     ok: true,
     refunded,
     message: refunded > 0 ? `道树已重置，返还 ${refunded} 道点。` : '道树尚未点亮任何节点。',
+  };
+}
+
+// ----------------------------------------------------------------------------
+// BD 预设方案管理与分享码 (WDCS_DAO1:<base64url>)
+// ----------------------------------------------------------------------------
+
+const B64URL_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+const B64URL_LOOKUP = (() => {
+  const table = new Int16Array(128).fill(-1);
+  for (let i = 0; i < B64URL_ALPHABET.length; i += 1) {
+    table[B64URL_ALPHABET.charCodeAt(i)] = i;
+  }
+  return table;
+})();
+
+function utf8ToBase64Url(str: string): string {
+  const bytes = new TextEncoder().encode(str);
+  let out = '';
+  let i = 0;
+  for (; i + 2 < bytes.length; i += 3) {
+    const n = (bytes[i] << 16) | (bytes[i + 1] << 8) | bytes[i + 2];
+    out +=
+      B64URL_ALPHABET[(n >>> 18) & 63] +
+      B64URL_ALPHABET[(n >>> 12) & 63] +
+      B64URL_ALPHABET[(n >>> 6) & 63] +
+      B64URL_ALPHABET[n & 63];
+  }
+  const rem = bytes.length - i;
+  if (rem === 1) {
+    const n = bytes[i];
+    out += B64URL_ALPHABET[(n >>> 2) & 63] + B64URL_ALPHABET[(n << 4) & 63];
+  } else if (rem === 2) {
+    const n = (bytes[i] << 8) | bytes[i + 1];
+    out +=
+      B64URL_ALPHABET[(n >>> 10) & 63] +
+      B64URL_ALPHABET[(n >>> 4) & 63] +
+      B64URL_ALPHABET[(n << 2) & 63];
+  }
+  return out;
+}
+
+function base64UrlToUtf8(b64: string): string | null {
+  if (!b64 || b64.length % 4 === 1) return null;
+  const outLen = Math.floor((b64.length * 3) / 4);
+  const bytes = new Uint8Array(outLen);
+  let byteIdx = 0;
+  let i = 0;
+  for (; i + 3 < b64.length; i += 4) {
+    const c0 = b64.charCodeAt(i);
+    const c1 = b64.charCodeAt(i + 1);
+    const c2 = b64.charCodeAt(i + 2);
+    const c3 = b64.charCodeAt(i + 3);
+    if (c0 >= 128 || c1 >= 128 || c2 >= 128 || c3 >= 128) return null;
+    const v0 = B64URL_LOOKUP[c0];
+    const v1 = B64URL_LOOKUP[c1];
+    const v2 = B64URL_LOOKUP[c2];
+    const v3 = B64URL_LOOKUP[c3];
+    if (v0 < 0 || v1 < 0 || v2 < 0 || v3 < 0) return null;
+    const n = (v0 << 18) | (v1 << 12) | (v2 << 6) | v3;
+    bytes[byteIdx++] = (n >>> 16) & 255;
+    bytes[byteIdx++] = (n >>> 8) & 255;
+    bytes[byteIdx++] = n & 255;
+  }
+  const rem = b64.length - i;
+  if (rem === 2) {
+    const c0 = b64.charCodeAt(i);
+    const c1 = b64.charCodeAt(i + 1);
+    if (c0 >= 128 || c1 >= 128) return null;
+    const v0 = B64URL_LOOKUP[c0];
+    const v1 = B64URL_LOOKUP[c1];
+    if (v0 < 0 || v1 < 0) return null;
+    bytes[byteIdx++] = ((v0 << 2) | (v1 >>> 4)) & 255;
+  } else if (rem === 3) {
+    const c0 = b64.charCodeAt(i);
+    const c1 = b64.charCodeAt(i + 1);
+    const c2 = b64.charCodeAt(i + 2);
+    if (c0 >= 128 || c1 >= 128 || c2 >= 128) return null;
+    const v0 = B64URL_LOOKUP[c0];
+    const v1 = B64URL_LOOKUP[c1];
+    const v2 = B64URL_LOOKUP[c2];
+    if (v0 < 0 || v1 < 0 || v2 < 0) return null;
+    const n = (v0 << 10) | (v1 << 4) | (v2 >>> 2);
+    bytes[byteIdx++] = (n >>> 8) & 255;
+    bytes[byteIdx++] = n & 255;
+  }
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes.subarray(0, byteIdx));
+  } catch {
+    return null;
+  }
+}
+
+/** 切换道树 BD 预设槽位；目标槽位点数超限时安全拦截，成功时重置战斗道树运行时状态 */
+export function switchDaoTreePreset(
+  state: GameState,
+  index: DaoTreePresetIndex
+): { ok: boolean; changed: boolean; message: string } {
+  if (!isValidPresetIndex(index)) {
+    return { ok: false, changed: false, message: '无效的方案槽位。' };
+  }
+  const tree = ensureDaoTreePresets(state);
+  const currentIndex = tree.activePresetIndex ?? 0;
+  const presets = tree.presets!;
+  if (index === currentIndex) {
+    return { ok: true, changed: false, message: `当前已激活【${presets[index].name}】。` };
+  }
+  // 先确保当前槽位快照同步
+  presets[currentIndex].unlockedNodeIds = [...tree.unlockedNodeIds];
+
+  const target = presets[index];
+  const sanitized = sanitizePresetNodeIds(target.unlockedNodeIds);
+  if (sanitized.spentPoints > tree.totalPoints) {
+    const deficit = sanitized.spentPoints - tree.totalPoints;
+    return {
+      ok: false,
+      changed: false,
+      message: `切换失败：【${target.name}】需要 ${sanitized.spentPoints} 点，当前境界总点数为 ${tree.totalPoints} 点（尚差 ${deficit} 点）。`,
+    };
+  }
+
+  tree.activePresetIndex = index;
+  tree.unlockedNodeIds = [...sanitized.unlockedNodeIds];
+  tree.spentPoints = sanitized.spentPoints;
+  target.unlockedNodeIds = [...sanitized.unlockedNodeIds];
+  state.combat.daoRuntime = undefined;
+
+  return {
+    ok: true,
+    changed: true,
+    message: `已切换至方案 ${index + 1}【${target.name}】（已耗 ${sanitized.spentPoints}/${tree.totalPoints} 点）。`,
+  };
+}
+
+/** 重命名指定槽位预设：去除首尾空白、按 Unicode 字符数严格截断至 7 字，空串回退默认名 */
+export function renameDaoTreePreset(
+  state: GameState,
+  index: DaoTreePresetIndex,
+  rawName: string
+): { ok: boolean; name: string; message: string } {
+  if (!isValidPresetIndex(index)) {
+    return { ok: false, name: '', message: '无效的方案槽位。' };
+  }
+  const tree = ensureDaoTreePresets(state);
+  const finalName = sanitizeDaoPresetName(rawName, index);
+  tree.presets![index].name = finalName;
+  return {
+    ok: true,
+    name: finalName,
+    message: `方案 ${index + 1} 已命名为【${finalName}】。`,
+  };
+}
+
+/** 导出紧凑分享码 WDCS_DAO1:<base64url>，仅保存除 dao_root 外的已点亮节点 ID */
+export function exportDaoTreePresetCode(
+  state: GameState,
+  index?: DaoTreePresetIndex
+): string {
+  const tree = ensureDaoTreePresets(state);
+  const slot: DaoTreePresetIndex = isValidPresetIndex(index)
+    ? index
+    : (tree.activePresetIndex ?? 0);
+  const preset = tree.presets![slot];
+  const nodes = [
+    ...new Set(
+      preset.unlockedNodeIds.filter((id) => id !== DAO_ROOT_ID && Boolean(DAO_TREE_NODE_MAP[id]))
+    ),
+  ];
+  const payload = {
+    v: 1,
+    name: sanitizeDaoPresetName(preset.name, slot),
+    nodes,
+  };
+  return `${DAO_PRESET_CODE_PREFIX}${utf8ToBase64Url(JSON.stringify(payload))}`;
+}
+
+export interface ParsedDaoTreePresetCode {
+  ok: true;
+  name?: string;
+  unlockedNodeIds: string[];
+  nodeCount: number;
+  needPoints: number;
+  ignoredCount: number;
+}
+
+export interface FailedDaoTreePresetCode {
+  ok: false;
+  reason: string;
+}
+
+/**
+ * 解析并校验分享码（前缀、解码结构、过滤非法 ID、补齐道根、去重、tier 1→7 拓扑防作弊校验）。
+ * 供导入执行与前端实时预览共用。
+ */
+export function parseDaoTreePresetCode(
+  code: string
+): ParsedDaoTreePresetCode | FailedDaoTreePresetCode {
+  if (typeof code !== 'string') {
+    return { ok: false, reason: '请输入有效的道树分享码。' };
+  }
+  const trimmed = code.trim();
+  if (!trimmed.startsWith(DAO_PRESET_CODE_PREFIX)) {
+    return { ok: false, reason: `分享码格式无效，需以 ${DAO_PRESET_CODE_PREFIX} 开头。` };
+  }
+  const body = trimmed.slice(DAO_PRESET_CODE_PREFIX.length);
+  if (!body) {
+    return { ok: false, reason: '分享码内容为空。' };
+  }
+  const decoded = base64UrlToUtf8(body);
+  if (!decoded) {
+    return { ok: false, reason: '分享码解码失败，请确认未遗漏或误改字符。' };
+  }
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(decoded);
+  } catch {
+    return { ok: false, reason: '分享码 JSON 结构损坏，无法解析。' };
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    return { ok: false, reason: '分享码数据结构无效。' };
+  }
+  const obj = parsed as { v?: unknown; name?: unknown; nodes?: unknown };
+  if (obj.v !== 1 || !Array.isArray(obj.nodes)) {
+    return { ok: false, reason: '不支持的分享码版本或缺少节点列表。' };
+  }
+
+  // a) 过滤非法/不存在的节点 ID，自动补齐 dao_root 并去重
+  const candidateSet = new Set<string>();
+  let ignoredCount = 0;
+  for (const rawId of obj.nodes) {
+    if (typeof rawId !== 'string') {
+      ignoredCount += 1;
+      continue;
+    }
+    if (rawId === DAO_ROOT_ID) continue;
+    if (!DAO_TREE_NODE_MAP[rawId]) {
+      ignoredCount += 1;
+      continue;
+    }
+    candidateSet.add(rawId);
+  }
+
+  // b) 拓扑防作弊校验：按 tier = 1 → 7 逐层验证每个导入节点均满足 minPrereqCount（2 合 1 前置规则）
+  const verified = new Set<string>([DAO_ROOT_ID]);
+  const verifiedOrder: string[] = [DAO_ROOT_ID];
+  for (let tier = 1; tier <= 7; tier += 1) {
+    const remaining = new Set<string>();
+    for (const id of candidateSet) {
+      if (DAO_TREE_NODE_MAP[id].tier === tier) remaining.add(id);
+    }
+    // 同层内可能存在 core_t1 -> base_t1 依赖，使用同层不动点迭代避免顺序误判
+    let progressed = true;
+    while (progressed && remaining.size > 0) {
+      progressed = false;
+      for (const id of [...remaining]) {
+        const node = DAO_TREE_NODE_MAP[id];
+        const have = node.prereqNodeIds.filter((p) => verified.has(p)).length;
+        if (have >= node.minPrereqCount) {
+          verified.add(id);
+          verifiedOrder.push(id);
+          remaining.delete(id);
+          progressed = true;
+        }
+      }
+    }
+    if (remaining.size > 0) {
+      const badId = [...remaining][0];
+      const badNode = DAO_TREE_NODE_MAP[badId];
+      const have = badNode.prereqNodeIds.filter((p) => verified.has(p)).length;
+      return {
+        ok: false,
+        reason: `拓扑校验失败：节点【${badNode.name}】(Lv.${badNode.tier}) 前置不足（${have}/${badNode.minPrereqCount}），存在跳点或非法链路。`,
+      };
+    }
+  }
+
+  const needPoints = computeDaoNodeListCost(verifiedOrder);
+  let parsedName: string | undefined;
+  if (typeof obj.name === 'string') {
+    const trimmedName = obj.name.trim();
+    if (trimmedName.length > 0) {
+      parsedName = Array.from(trimmedName).slice(0, DAO_PRESET_MAX_NAME_LENGTH).join('');
+    }
+  }
+
+  return {
+    ok: true,
+    name: parsedName,
+    unlockedNodeIds: verifiedOrder,
+    nodeCount: verifiedOrder.length,
+    needPoints,
+    ignoredCount,
+  };
+}
+
+/** 校验并覆盖导入分享码到目标槽位（默认当前激活槽位） */
+export function importDaoTreePresetCode(
+  state: GameState,
+  code: string,
+  targetIndex?: DaoTreePresetIndex
+): { ok: boolean; message: string; name?: string; nodeCount?: number; needPoints?: number } {
+  const tree = ensureDaoTreePresets(state);
+  const activeIdx = tree.activePresetIndex ?? 0;
+  const slot = targetIndex !== undefined ? targetIndex : activeIdx;
+  if (!isValidPresetIndex(slot)) {
+    return { ok: false, message: '无效的方案槽位。' };
+  }
+
+  const parsed = parseDaoTreePresetCode(code);
+  if (!parsed.ok) {
+    return { ok: false, message: parsed.reason };
+  }
+
+  // c) 点数上限校验
+  if (parsed.needPoints > tree.totalPoints) {
+    const deficit = parsed.needPoints - tree.totalPoints;
+    return {
+      ok: false,
+      name: parsed.name,
+      nodeCount: parsed.nodeCount,
+      needPoints: parsed.needPoints,
+      message: `该方案需要 ${parsed.needPoints} 点，当前境界总点数为 ${tree.totalPoints} 点（尚差 ${deficit} 点）`,
+    };
+  }
+
+  // d) 写入目标槽位；若为当前激活槽位则立即刷新道树与战斗运行时
+  const preset = tree.presets![slot];
+  preset.unlockedNodeIds = [...parsed.unlockedNodeIds];
+  if (parsed.name) {
+    preset.name = parsed.name;
+  }
+  if (slot === activeIdx) {
+    tree.unlockedNodeIds = [...parsed.unlockedNodeIds];
+    tree.spentPoints = parsed.needPoints;
+    state.combat.daoRuntime = undefined;
+  }
+
+  return {
+    ok: true,
+    name: preset.name,
+    nodeCount: parsed.nodeCount,
+    needPoints: parsed.needPoints,
+    message: `已导入方案【${preset.name}】至槽位 ${slot + 1}（${parsed.nodeCount} 节点，消耗 ${parsed.needPoints}/${tree.totalPoints} 点）。`,
   };
 }
 

@@ -3733,6 +3733,15 @@ export interface DaoTreeNode {
   description: string;
 }
 
+export type DaoTreePresetIndex = 0 | 1 | 2;
+
+export interface DaoTreePreset {
+  /** 自定义名称，严格限制 1~7 个字符（默认：方案一 / 方案二 / 方案三） */
+  name: string;
+  /** 该套方案已点亮的节点 ID 列表（始终包含 'dao_root'） */
+  unlockedNodeIds: string[];
+}
+
 export interface DaoTreeState {
   /** 默认 ['dao_root'] */
   unlockedNodeIds: string[];
@@ -3740,6 +3749,10 @@ export interface DaoTreeState {
   totalPoints: number;
   /** 已花费点数 */
   spentPoints: number;
+  /** 当前激活槽位，默认 0（第 1 套） */
+  activePresetIndex?: DaoTreePresetIndex;
+  /** 3 套 BD 预设方案 */
+  presets?: [DaoTreePreset, DaoTreePreset, DaoTreePreset];
 }
 
 export interface DaoTreeEvaluatedBonuses {
