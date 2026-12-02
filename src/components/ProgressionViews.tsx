@@ -18,13 +18,19 @@ import { formatCompactCn } from '../game/format';
 import { formatPetXpCompact, getPetXpBigInt, getPetXpProgressBigInt } from '../game/systems/petXpSystem';
 import { canAcceptQuest, getPlayerPetMaxLevel } from '../game/systems/questSystem';
 import { getTechniqueUpgradeCost } from '../game/systems/realmSystem';
-import { exportEncryptedSave } from '../game/systems/saveSystem';
+import {
+  exportEncryptedSave,
+  getSaveSlotIndex,
+  isValidSaveSlotId,
+  SaveSlotId,
+} from '../game/systems/saveSystem';
 import { computePetBonuses, getUnlockedTechniqueSlots } from '../game/systems/statsSystem';
 import { AutoSettings, GameState, ModPackId } from '../game/types';
 
 interface ProgressionViewsProps {
   tab: 'techniques' | 'quests' | 'sect' | 'codex' | 'settings';
   state: GameState;
+  activeSlotId?: SaveSlotId | null;
   onToggleTechnique: (id: string) => void;
   onUpgradeTechnique: (id: string) => void;
   onAcceptQuest: (id: string) => void;
@@ -46,6 +52,7 @@ interface ProgressionViewsProps {
 export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
   tab,
   state,
+  activeSlotId = null,
   onToggleTechnique,
   onUpgradeTechnique,
   onAcceptQuest,
@@ -66,8 +73,13 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
   const [importText, setImportText] = useState('');
   const [statusMsg, setStatusMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [confirmImportOverwrite, setConfirmImportOverwrite] = useState(false);
   const [cdkInput, setCdkInput] = useState('');
   const [cdkFeedback, setCdkFeedback] = useState<{ ok: boolean; text: string } | null>(null);
+  const activeSlotLabel =
+    activeSlotId && isValidSaveSlotId(activeSlotId)
+      ? `存档槽位 ${getSaveSlotIndex(activeSlotId)}`
+      : '当前槽位';
 
   if (tab === 'techniques') {
     const maxSlots = getUnlockedTechniqueSlots(state.realmIndex);
@@ -605,12 +617,13 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
     try {
       const token = exportEncryptedSave(state);
       setImportText(token);
+      setConfirmImportOverwrite(false);
       if (navigator.clipboard?.writeText) {
         navigator.clipboard.writeText(token).catch(() => {});
       }
       setStatusMsg({
         ok: true,
-        text: '加密存档码（WDCS1 防篡改格式）已导出至下方文本框并尝试复制到剪贴板。',
+        text: `已从【${activeSlotLabel} · ${state.playerName}】导出加密存档码（WDCS1 防篡改格式），并尝试复制到剪贴板。`,
       });
     } catch (err) {
       setStatusMsg({
@@ -621,6 +634,15 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
   };
 
   const handleImportSubmit = () => {
+    if (!importText.trim()) {
+      setStatusMsg({ ok: false, text: '请先粘贴 WDCS1 加密存档码后再导入。' });
+      return;
+    }
+    if (!confirmImportOverwrite) {
+      setConfirmImportOverwrite(true);
+      return;
+    }
+    setConfirmImportOverwrite(false);
     const res = onImportJson(importText);
     setStatusMsg({ ok: res.ok, text: res.message });
   };
@@ -838,7 +860,14 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
       {/* Save / Export / Import */}
       <section className="p-5 bg-[#151921] border border-[#C9A96E]/20 rounded-xs space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-serif-title text-base font-bold text-[#E2C896]">存档与离线结算</h2>
+          <div>
+            <h2 className="font-serif-title text-base font-bold text-[#E2C896]">
+              存档与离线结算 · {activeSlotLabel}
+            </h2>
+            <p className="text-[11px] text-[#8E8677] mt-0.5 font-num">
+              当前角色：{state.playerName} · saveId={state.saveId.slice(0, 14)}（仅影响当前槽位，其他槽位严格隔离）
+            </p>
+          </div>
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
@@ -849,7 +878,7 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
                 } else {
                   setStatusMsg({
                     ok: true,
-                    text: res?.message ?? '已立即加密保存当前游戏进度。',
+                    text: res?.message ?? `已立即加密保存【${activeSlotLabel}】进度。`,
                   });
                 }
               }}
@@ -862,7 +891,7 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
               onClick={handleCopyExport}
               className="px-3.5 py-1.5 text-xs border border-[#C9A96E]/40 text-[#E2C896] rounded-xs cursor-pointer"
             >
-              导出加密存档
+              导出{activeSlotLabel}存档
             </button>
             <button
               type="button"
@@ -876,35 +905,62 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
 
         <div className="space-y-2">
           <label htmlFor="save-json-area" className="block text-xs text-[#A8A090]">
-            加密存档导入 / 导出文本区（WDCS1 加密校验 · 防篡改）
+            加密存档导入 / 导出文本区（绑定目标：{activeSlotLabel} · WDCS1 加密校验 · 防篡改）
           </label>
           <textarea
             id="save-json-area"
             rows={5}
             value={importText}
-            onChange={(e) => setImportText(e.target.value)}
+            onChange={(e) => {
+              setImportText(e.target.value);
+              setConfirmImportOverwrite(false);
+            }}
             placeholder="点击「导出加密存档」生成防篡改密文（WDCS1. 开头），或粘贴本游戏导出的加密存档码后点击导入..."
             className="w-full p-3 bg-[#101319] border border-[#E8E2D5]/12 text-xs font-num text-[#D6CEBE] rounded-xs focus:border-[#C9A96E] focus:outline-none break-all"
           />
-          <div className="flex items-center justify-between gap-3">
-            <button
-              type="button"
-              onClick={handleImportSubmit}
-              className="px-4 py-2 text-xs bg-[#222834] hover:bg-[#4C9A7A] hover:text-[#0D1114] text-[#7EC8A7] border border-[#4C9A7A]/40 rounded-xs cursor-pointer"
-            >
-              导入加密存档
-            </button>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            {!confirmImportOverwrite ? (
+              <button
+                type="button"
+                onClick={handleImportSubmit}
+                className="px-4 py-2 text-xs bg-[#222834] hover:bg-[#4C9A7A] hover:text-[#0D1114] text-[#7EC8A7] border border-[#4C9A7A]/40 rounded-xs cursor-pointer"
+              >
+                导入加密存档至{activeSlotLabel}
+              </button>
+            ) : (
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs text-[#E2C896]">
+                  确认覆盖【{activeSlotLabel} · {state.playerName}】？（原档将先受保护快照备份）
+                </span>
+                <button
+                  type="button"
+                  onClick={handleImportSubmit}
+                  className="px-3 py-1.5 text-xs bg-[#4C9A7A] text-[#0D1114] font-semibold rounded-xs cursor-pointer"
+                >
+                  确认导入覆盖
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmImportOverwrite(false)}
+                  className="px-2.5 py-1.5 text-xs border border-[#E8E2D5]/15 text-[#A8A090] rounded-xs cursor-pointer"
+                >
+                  取消
+                </button>
+              </div>
+            )}
             {!confirmReset ? (
               <button
                 type="button"
                 onClick={() => setConfirmReset(true)}
                 className="text-xs text-[#C87E72] hover:underline cursor-pointer"
               >
-                清除本地存档并重开
+                重置{activeSlotLabel}并重开
               </button>
             ) : (
               <div className="flex items-center gap-2">
-                <span className="text-xs text-[#E07A68]">确认彻底清空？</span>
+                <span className="text-xs text-[#E07A68]">
+                  确认重置【{activeSlotLabel}】？（不影响其他槽位）
+                </span>
                 <button
                   type="button"
                   onClick={() => {
@@ -913,7 +969,7 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
                   }}
                   className="px-3 py-1 text-xs bg-[#B84A39] text-[#F5EFE3] rounded-xs cursor-pointer"
                 >
-                  确认清空
+                  确认重置此槽位
                 </button>
                 <button
                   type="button"

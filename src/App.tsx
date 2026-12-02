@@ -44,9 +44,10 @@ import { formatCompactCn } from './game/format';
 import { soundEngine } from './game/sound';
 import {
   cloneStateForSandbox,
+  migrateLegacySandboxBackupToSlotIfMatch,
   redeemCdkCode,
-  restoreSandboxBackup,
-  saveSandboxBackup,
+  restoreSlotSandboxBackup,
+  saveSlotSandboxBackup,
 } from './game/systems/cdkAndDiagnosticsSystem';
 import {
   claimCharacterInheritance,
@@ -141,15 +142,24 @@ import {
   useConsumableItem,
 } from './game/systems/realmSystem';
 import {
+  ActiveSlotSessionContext,
   createInitialGameState,
+  createNewSaveInSlot,
+  getSaveSlotIndex,
   GuardedSaveResult,
-  guardedSaveGameToStorage,
+  guardedSaveGameToSlot,
   importEncryptedSave,
-  inspectAndLoadSaveFromStorage,
-  performProtectedResetTransaction,
-  recoverSaveFromBackup,
+  importEncryptedSaveIntoSlot,
+  initializeSaveSlotSystem,
+  listSaveSlots,
+  loadSaveSlot,
+  performProtectedSlotResetTransaction,
+  recoverSaveSlotFromBackup,
   ResetTransactionMode,
   SaveLoadStatus,
+  SaveSlotId,
+  SaveSlotInspectionEntry,
+  setActiveSlotSession,
 } from './game/systems/saveSystem';
 import { computeDerivedStats } from './game/systems/statsSystem';
 import {
@@ -408,46 +418,82 @@ export default function App() {
     typeof window !== 'undefined' &&
     new URLSearchParams(window.location.search).get('autostart') === '1';
 
-  const initialInspection = useMemo(() => inspectAndLoadSaveFromStorage(Date.now()), []);
-  const initialIsAbnormal =
-    initialInspection.status === 'CORRUPTED' ||
-    initialInspection.status === 'DECRYPT_FAILED' ||
-    initialInspection.status === 'UNSUPPORTED_VERSION' ||
-    initialInspection.status === 'MIGRATION_FAILED' ||
-    initialInspection.status === 'RECOVERY_REQUIRED';
+  const initSystem = useMemo(() => {
+    const res = initializeSaveSlotSystem(Date.now());
+    const slot1 = res.slots.find((s) => s.slotId === 'slot_1');
+    if (res.migratedFromLegacy && res.legacyMigrationStatus === 'completed_migrated' && slot1?.inspection.state) {
+      migrateLegacySandboxBackupToSlotIfMatch('slot_1', slot1.inspection.state.saveId);
+    }
+    return res;
+  }, []);
+
+  const slot1Entry = initSystem.slots.find((s) => s.slotId === 'slot_1') ?? initSystem.slots[0];
+  const slot1Inspection = slot1Entry.inspection;
+  const slot1IsAbnormal =
+    slot1Inspection.status === 'CORRUPTED' ||
+    slot1Inspection.status === 'DECRYPT_FAILED' ||
+    slot1Inspection.status === 'UNSUPPORTED_VERSION' ||
+    slot1Inspection.status === 'MIGRATION_FAILED' ||
+    slot1Inspection.status === 'RECOVERY_REQUIRED';
+
+  const autostartPlaying = autostart && !slot1IsAbnormal;
 
   const [initialBootstrapState] = useState<GameState>(() => {
-    if (initialInspection.status === 'VALID' && initialInspection.state) {
-      return structuredClone(initialInspection.state);
+    if (autostartPlaying && slot1Inspection.status === 'VALID' && slot1Inspection.state) {
+      return structuredClone(slot1Inspection.state);
+    }
+    if (slot1Inspection.status === 'VALID' && slot1Inspection.state) {
+      return structuredClone(slot1Inspection.state);
     }
     return createInitialGameState('无名少侠');
   });
 
-  const initialStatus: SaveLoadStatus =
-    initialInspection.status === 'VALID'
+  const initialActiveSlot: SaveSlotId | null = autostartPlaying ? 'slot_1' : null;
+  const initialStatus: SaveLoadStatus = autostartPlaying
+    ? slot1Inspection.status === 'VALID'
       ? 'VALID'
-      : initialInspection.status === 'MISSING' && autostart
-        ? 'NEW_INITIALIZED'
-        : initialInspection.status;
+      : 'NEW_INITIALIZED'
+    : 'NOT_CHECKED';
+
+  const [slotEntries, setSlotEntries] = useState<SaveSlotInspectionEntry[]>(() => initSystem.slots);
+  const [selectedSlotId, setSelectedSlotId] = useState<SaveSlotId>(
+    () => (autostart ? 'slot_1' : (initSystem.lastActiveSlotId ?? 'slot_1'))
+  );
+
+  const [activeSlotId, setActiveSlotId] = useState<SaveSlotId | null>(initialActiveSlot);
+  const activeSlotIdRef = useRef<SaveSlotId | null>(initialActiveSlot);
+  activeSlotIdRef.current = activeSlotId;
+
+  const sessionEpochRef = useRef<number>(initialActiveSlot ? 1 : 0);
 
   const [saveLoadStatus, setSaveLoadStatus] = useState<SaveLoadStatus>(initialStatus);
   const saveLoadStatusRef = useRef<SaveLoadStatus>(initialStatus);
   saveLoadStatusRef.current = saveLoadStatus;
 
   const [expectedSaveId, setExpectedSaveId] = useState<string | null>(() => {
-    if (initialInspection.status === 'VALID' && initialInspection.state) {
-      return initialInspection.state.saveId;
+    if (!autostartPlaying) return null;
+    if (slot1Inspection.status === 'VALID' && slot1Inspection.state) {
+      return slot1Inspection.state.saveId;
     }
-    if (initialInspection.status === 'MISSING' && autostart) {
-      return initialBootstrapState.saveId;
-    }
-    return null;
+    return initialBootstrapState.saveId;
   });
   const expectedSaveIdRef = useRef<string | null>(expectedSaveId);
   expectedSaveIdRef.current = expectedSaveId;
 
+  useEffect(() => {
+    if (initialActiveSlot && expectedSaveId) {
+      setActiveSlotSession({
+        slotId: initialActiveSlot,
+        expectedSaveId,
+        sessionEpoch: sessionEpochRef.current,
+      });
+    } else {
+      setActiveSlotSession(null);
+    }
+  }, []);
+
   const [shellState, setShellState] = useState<ShellScreen>(
-    autostart && !initialIsAbnormal ? 'playing' : 'title'
+    autostartPlaying ? 'playing' : 'title'
   );
   const [activeTab, setActiveTab] = useState<NavTab>('home');
   const [preferredSkillId, setPreferredSkillId] = useState<SkillId | null>(null);
@@ -459,6 +505,7 @@ export default function App() {
   const isSandboxRef = useRef(false);
   isSandboxRef.current = isSandboxMode;
   const sandboxOriginSaveIdRef = useRef<string | null>(null);
+  const sandboxOriginSlotIdRef = useRef<SaveSlotId | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileLogOpen, setMobileLogOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -472,27 +519,41 @@ export default function App() {
   const [gameState, setGameState] = useState<GameState>(initialBootstrapState);
 
   const pendingOfflineSecRef = useRef<number>(
-    initialInspection.status === 'VALID' ? initialInspection.elapsedSec : 0
+    autostartPlaying && slot1Inspection.status === 'VALID' ? slot1Inspection.elapsedSec : 0
   );
-  const lastConfirmedSaveRef = useRef<{ saveId: string; lastSavedAt: number } | null>(
-    initialInspection.status === 'VALID' && initialInspection.state
+  const lastConfirmedSaveRef = useRef<{
+    slotId: SaveSlotId;
+    saveId: string;
+    lastSavedAt: number;
+  } | null>(
+    autostartPlaying && slot1Inspection.status === 'VALID' && slot1Inspection.state
       ? {
-          saveId: initialInspection.state.saveId,
-          lastSavedAt: initialInspection.state.lastSavedAt,
+          slotId: 'slot_1',
+          saveId: slot1Inspection.state.saveId,
+          lastSavedAt: slot1Inspection.state.lastSavedAt,
         }
       : null
   );
   const resetInFlightRef = useRef<boolean>(false);
   const lastSaveWarnAtRef = useRef<number>(0);
   const hiddenAtRef = useRef<number | null>(null);
-  const saveExists = saveLoadStatus === 'VALID' || saveLoadStatus === 'NEW_INITIALIZED';
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
   }, []);
 
+  const refreshSlotsSnapshot = useCallback(() => {
+    setSlotEntries(listSaveSlots(Date.now()));
+  }, []);
+
   const persistIfFormal = useCallback(
-    (st: GameState, options?: { syncReactState?: boolean }): GuardedSaveResult => {
+    (
+      st: GameState,
+      options?: {
+        syncReactState?: boolean;
+        capturedSession?: ActiveSlotSessionContext | null;
+      }
+    ): GuardedSaveResult => {
       if (resetInFlightRef.current) {
         return {
           ok: false,
@@ -500,33 +561,73 @@ export default function App() {
           blockedByGuard: true,
         };
       }
-      const res = guardedSaveGameToStorage(st, {
+      const targetSlotId = options?.capturedSession?.slotId ?? activeSlotIdRef.current;
+      if (!targetSlotId) {
+        return {
+          ok: false,
+          reason: 'guard_blocked_no_active_slot',
+          blockedByGuard: true,
+        };
+      }
+      const currentEpoch = sessionEpochRef.current;
+      if (options?.capturedSession) {
+        if (
+          options.capturedSession.slotId !== activeSlotIdRef.current ||
+          options.capturedSession.sessionEpoch !== currentEpoch ||
+          options.capturedSession.expectedSaveId !== expectedSaveIdRef.current ||
+          st.saveId !== options.capturedSession.expectedSaveId
+        ) {
+          return {
+            ok: false,
+            reason: 'guard_blocked_stale_slot_session',
+            blockedByGuard: true,
+          };
+        }
+      }
+
+      const sessionToCheck: ActiveSlotSessionContext = options?.capturedSession ?? {
+        slotId: targetSlotId,
+        expectedSaveId: expectedSaveIdRef.current ?? '',
+        sessionEpoch: currentEpoch,
+      };
+
+      const res = guardedSaveGameToSlot(targetSlotId, st, {
         loadStatus: saveLoadStatusRef.current,
         gameStateInitialized: true,
         isSandboxMode: isSandboxRef.current,
         expectedSaveId: expectedSaveIdRef.current,
         allowSaveIdChange: false,
+        slotId: targetSlotId,
+        capturedSession: sessionToCheck,
+        enforceActiveSession: true,
       });
       if (res.ok) {
-        lastConfirmedSaveRef.current = {
-          saveId: st.saveId,
-          lastSavedAt: res.updatedLastSavedAt,
-        };
-        if (options?.syncReactState !== false) {
-          if (latestStateRef.current.saveId === st.saveId) {
-            latestStateRef.current = {
-              ...latestStateRef.current,
-              lastSavedAt: res.updatedLastSavedAt,
-            };
-          }
-          setGameState((prev) =>
-            prev.saveId === st.saveId && prev.lastSavedAt < res.updatedLastSavedAt
-              ? { ...prev, lastSavedAt: res.updatedLastSavedAt }
-              : prev
-          );
-          if (saveLoadStatusRef.current === 'NEW_INITIALIZED') {
-            saveLoadStatusRef.current = 'VALID';
-            setSaveLoadStatus('VALID');
+        if (
+          activeSlotIdRef.current === targetSlotId &&
+          sessionEpochRef.current === currentEpoch &&
+          expectedSaveIdRef.current === st.saveId
+        ) {
+          lastConfirmedSaveRef.current = {
+            slotId: targetSlotId,
+            saveId: st.saveId,
+            lastSavedAt: res.updatedLastSavedAt,
+          };
+          if (options?.syncReactState !== false) {
+            if (latestStateRef.current.saveId === st.saveId) {
+              latestStateRef.current = {
+                ...latestStateRef.current,
+                lastSavedAt: res.updatedLastSavedAt,
+              };
+            }
+            setGameState((prev) =>
+              prev.saveId === st.saveId && prev.lastSavedAt < res.updatedLastSavedAt
+                ? { ...prev, lastSavedAt: res.updatedLastSavedAt }
+                : prev
+            );
+            if (saveLoadStatusRef.current === 'NEW_INITIALIZED') {
+              saveLoadStatusRef.current = 'VALID';
+              setSaveLoadStatus('VALID');
+            }
           }
         }
       } else if (!res.blockedByGuard && options?.syncReactState !== false) {
@@ -567,6 +668,7 @@ export default function App() {
       const next = structuredClone(latestStateRef.current);
       if (
         lastConfirmedSaveRef.current &&
+        lastConfirmedSaveRef.current.slotId === activeSlotIdRef.current &&
         lastConfirmedSaveRef.current.saveId === next.saveId &&
         lastConfirmedSaveRef.current.lastSavedAt > next.lastSavedAt
       ) {
@@ -601,14 +703,34 @@ export default function App() {
     [applyStateAction]
   );
 
-  // Process pending offline progress upon entering 'playing' (side-effect free updater; strict single-settle)
+  // Process pending offline progress upon entering 'playing' (side-effect free updater; strict single-settle per active slot)
   useEffect(() => {
-    if (shellState === 'playing' && pendingOfflineSecRef.current >= 10) {
+    if (
+      shellState === 'playing' &&
+      activeSlotId &&
+      expectedSaveId &&
+      pendingOfflineSecRef.current >= 10
+    ) {
+      const capturedSession: ActiveSlotSessionContext = {
+        slotId: activeSlotId,
+        expectedSaveId,
+        sessionEpoch: sessionEpochRef.current,
+      };
       const elapsed = pendingOfflineSecRef.current;
       pendingOfflineSecRef.current = 0;
       const next = structuredClone(latestStateRef.current);
+      if (next.saveId !== capturedSession.expectedSaveId) return;
       const report = calculateAndApplyOfflineProgress(next, elapsed);
-      const saveRes = persistIfFormal(next, { syncReactState: false });
+      const saveRes = persistIfFormal(next, {
+        syncReactState: false,
+        capturedSession,
+      });
+      if (
+        activeSlotIdRef.current !== capturedSession.slotId ||
+        sessionEpochRef.current !== capturedSession.sessionEpoch
+      ) {
+        return;
+      }
       const committed = saveRes.ok
         ? { ...next, lastSavedAt: saveRes.updatedLastSavedAt }
         : next;
@@ -622,15 +744,23 @@ export default function App() {
         setOfflineReport(report);
       }
     }
-  }, [shellState, persistIfFormal]);
+  }, [shellState, activeSlotId, expectedSaveId, persistIfFormal]);
 
   // Main simulation tick (10Hz = 100ms clamped step), executed cleanly without updater side effects
   useEffect(() => {
-    if (shellState !== 'playing') return;
+    if (shellState !== 'playing' || !activeSlotId) return;
 
+    const capturedSlotId = activeSlotId;
+    const capturedEpoch = sessionEpochRef.current;
     let lastTime = performance.now();
     const timer = window.setInterval(() => {
-      if (resetInFlightRef.current) return;
+      if (
+        resetInFlightRef.current ||
+        activeSlotIdRef.current !== capturedSlotId ||
+        sessionEpochRef.current !== capturedEpoch
+      ) {
+        return;
+      }
       const now = performance.now();
       const dt = Math.min((now - lastTime) / 1000, 0.5);
       lastTime = now;
@@ -638,6 +768,7 @@ export default function App() {
       const next = structuredClone(latestStateRef.current);
       if (
         lastConfirmedSaveRef.current &&
+        lastConfirmedSaveRef.current.slotId === capturedSlotId &&
         lastConfirmedSaveRef.current.saveId === next.saveId &&
         lastConfirmedSaveRef.current.lastSavedAt > next.lastSavedAt
       ) {
@@ -654,34 +785,68 @@ export default function App() {
     }, 100);
 
     return () => window.clearInterval(timer);
-  }, [shellState]);
+  }, [shellState, activeSlotId]);
 
-  // Auto-save every 10 seconds, on page hide, and settle background tab offline progress on return
+  // Auto-save every 10 seconds, on page hide, and settle background tab offline progress on return (strictly bound to captured slot session)
   useEffect(() => {
-    if (shellState !== 'playing') return;
+    if (shellState !== 'playing' || !activeSlotId || !expectedSaveId) return;
+    const capturedSession: ActiveSlotSessionContext = {
+      slotId: activeSlotId,
+      expectedSaveId,
+      sessionEpoch: sessionEpochRef.current,
+    };
+
     const saveInterval = window.setInterval(() => {
-      persistIfFormal(latestStateRef.current, { syncReactState: true });
+      persistIfFormal(latestStateRef.current, {
+        syncReactState: true,
+        capturedSession,
+      });
     }, 10000);
 
     const onBeforeUnload = () => {
-      persistIfFormal(latestStateRef.current, { syncReactState: false });
+      persistIfFormal(latestStateRef.current, {
+        syncReactState: false,
+        capturedSession,
+      });
     };
 
     const onPageHide = () => {
-      persistIfFormal(latestStateRef.current, { syncReactState: false });
+      persistIfFormal(latestStateRef.current, {
+        syncReactState: false,
+        capturedSession,
+      });
     };
 
     const onVisibilityChange = () => {
+      if (
+        activeSlotIdRef.current !== capturedSession.slotId ||
+        sessionEpochRef.current !== capturedSession.sessionEpoch
+      ) {
+        return;
+      }
       if (document.hidden) {
         hiddenAtRef.current = Date.now();
-        persistIfFormal(latestStateRef.current, { syncReactState: true });
+        persistIfFormal(latestStateRef.current, {
+          syncReactState: true,
+          capturedSession,
+        });
       } else if (hiddenAtRef.current !== null) {
         const elapsedSec = Math.max(0, Math.floor((Date.now() - hiddenAtRef.current) / 1000));
         hiddenAtRef.current = null;
         if (elapsedSec >= 10) {
           const next = structuredClone(latestStateRef.current);
+          if (next.saveId !== capturedSession.expectedSaveId) return;
           const report = calculateAndApplyOfflineProgress(next, elapsedSec);
-          const saveRes = persistIfFormal(next, { syncReactState: false });
+          const saveRes = persistIfFormal(next, {
+            syncReactState: false,
+            capturedSession,
+          });
+          if (
+            activeSlotIdRef.current !== capturedSession.slotId ||
+            sessionEpochRef.current !== capturedSession.sessionEpoch
+          ) {
+            return;
+          }
           const committed = saveRes.ok
             ? { ...next, lastSavedAt: saveRes.updatedLastSavedAt }
             : next;
@@ -703,7 +868,7 @@ export default function App() {
       window.removeEventListener('pagehide', onPageHide);
       document.removeEventListener('visibilitychange', onVisibilityChange);
     };
-  }, [shellState, persistIfFormal]);
+  }, [shellState, activeSlotId, expectedSaveId, persistIfFormal]);
 
   // Keyboard shortcuts: Esc Pause/Resume, M Mute toggle
   useEffect(() => {
@@ -738,9 +903,62 @@ export default function App() {
     }
   }, [activeTab, gameState]);
 
-  // Title Screen handlers (R2-01 protect-before-replace transaction + R2-02 state/ref timestamp sync)
-  const executeProtectedReset = useCallback(
+  const activateSlotSession = useCallback(
+    (slotId: SaveSlotId, state: GameState, status: SaveLoadStatus, elapsedSec: number) => {
+      const nextEpoch = sessionEpochRef.current + 1;
+      sessionEpochRef.current = nextEpoch;
+      activeSlotIdRef.current = slotId;
+      setActiveSlotId(slotId);
+      setSelectedSlotId(slotId);
+      saveLoadStatusRef.current = status;
+      setSaveLoadStatus(status);
+      expectedSaveIdRef.current = state.saveId;
+      setExpectedSaveId(state.saveId);
+      lastConfirmedSaveRef.current =
+        status === 'VALID'
+          ? { slotId, saveId: state.saveId, lastSavedAt: state.lastSavedAt }
+          : null;
+      isSandboxRef.current = false;
+      setIsSandboxMode(false);
+      sandboxOriginSaveIdRef.current = null;
+      sandboxOriginSlotIdRef.current = null;
+      pendingOfflineSecRef.current = elapsedSec;
+      hiddenAtRef.current = null;
+      setOfflineReport(null);
+      setBreakthroughInfo(null);
+      setAuraPressure(null);
+      setActiveSlotSession({
+        slotId,
+        expectedSaveId: state.saveId,
+        sessionEpoch: nextEpoch,
+      });
+      latestStateRef.current = state;
+      setGameState(state);
+    },
+    []
+  );
+
+  const deactivateSlotSession = useCallback(() => {
+    sessionEpochRef.current += 1;
+    setActiveSlotSession(null);
+    activeSlotIdRef.current = null;
+    setActiveSlotId(null);
+    saveLoadStatusRef.current = 'NOT_CHECKED';
+    setSaveLoadStatus('NOT_CHECKED');
+    expectedSaveIdRef.current = null;
+    setExpectedSaveId(null);
+    lastConfirmedSaveRef.current = null;
+    pendingOfflineSecRef.current = 0;
+    hiddenAtRef.current = null;
+    setOfflineReport(null);
+    setBreakthroughInfo(null);
+    setAuraPressure(null);
+  }, []);
+
+  // Title Screen handlers (Slot-scoped Protect-Before-Replace & Read-Only Load)
+  const executeProtectedSlotReset = useCallback(
     (
+      slotId: SaveSlotId,
       name: string,
       mode: ResetTransactionMode,
       targetScreen: ShellScreen = 'playing'
@@ -752,29 +970,27 @@ export default function App() {
       }
       resetInFlightRef.current = true;
       try {
-        const txRes = performProtectedResetTransaction({
-          newPlayerName: name,
-          mode,
-        });
+        const txRes =
+          mode === 'start_new'
+            ? createNewSaveInSlot(slotId, { playerName: name })
+            : performProtectedSlotResetTransaction(slotId, {
+                newPlayerName: name,
+                mode,
+              });
         if (!txRes.ok) {
           const msg = `重开/建档失败（原存档已受保护未丢失）：${txRes.reason}`;
           showToast(msg);
+          refreshSlotsSnapshot();
           return { ok: false, message: msg };
         }
-        saveLoadStatusRef.current = 'VALID';
-        setSaveLoadStatus('VALID');
-        expectedSaveIdRef.current = txRes.state.saveId;
-        setExpectedSaveId(txRes.state.saveId);
-        lastConfirmedSaveRef.current = {
-          saveId: txRes.state.saveId,
-          lastSavedAt: txRes.updatedLastSavedAt,
-        };
-        isSandboxRef.current = false;
-        setIsSandboxMode(false);
-        sandboxOriginSaveIdRef.current = null;
-        pendingOfflineSecRef.current = 0;
-        latestStateRef.current = txRes.state;
-        setGameState(txRes.state);
+        refreshSlotsSnapshot();
+        if (targetScreen === 'playing') {
+          activateSlotSession(slotId, txRes.state, 'VALID', 0);
+          setActiveTab('home');
+        } else {
+          deactivateSlotSession();
+          setSelectedSlotId(slotId);
+        }
         setShellState(targetScreen);
         soundEngine.playClick();
         return { ok: true };
@@ -782,82 +998,63 @@ export default function App() {
         resetInFlightRef.current = false;
       }
     },
-    [showToast]
+    [activateSlotSession, deactivateSlotSession, refreshSlotsSnapshot, showToast]
   );
 
-  const handleStartNew = (name: string) => executeProtectedReset(name, 'start_new', 'playing');
+  const handleCreateNewSlot = (slotId: SaveSlotId, name: string) =>
+    executeProtectedSlotReset(slotId, name, 'start_new', 'playing');
 
-  const handleContinue = () => {
-    if (saveLoadStatusRef.current !== 'VALID' && saveLoadStatusRef.current !== 'NEW_INITIALIZED') {
-      showToast('当前存档状态异常，已禁止继续修行以防覆盖原始数据。');
-      return;
+  const handleContinueSlot = (slotId: SaveSlotId): { ok: boolean; message?: string } => {
+    if (resetInFlightRef.current) {
+      return { ok: false, message: '正在处理存档事务，请稍候重试。' };
     }
-    const confirmedSavedAt =
-      lastConfirmedSaveRef.current &&
-      lastConfirmedSaveRef.current.saveId === latestStateRef.current.saveId
-        ? Math.max(latestStateRef.current.lastSavedAt, lastConfirmedSaveRef.current.lastSavedAt)
-        : latestStateRef.current.lastSavedAt;
-    if (saveLoadStatusRef.current === 'VALID' && confirmedSavedAt > 0) {
-      const elapsedSinceSave = Math.max(0, (Date.now() - confirmedSavedAt) / 1000);
-      pendingOfflineSecRef.current = Math.max(pendingOfflineSecRef.current, elapsedSinceSave);
+    const loaded = loadSaveSlot(slotId, Date.now());
+    if (!loaded.ok) {
+      refreshSlotsSnapshot();
+      showToast(loaded.reason);
+      return { ok: false, message: loaded.reason };
     }
+    activateSlotSession(slotId, loaded.state, 'VALID', loaded.elapsedSec);
+    setActiveTab('home');
     setShellState('playing');
     soundEngine.playClick();
+    return { ok: true };
   };
 
-  const handleResetAndStart = (name: string) => executeProtectedReset(name, 'normal_reset', 'playing');
+  const handleResetSlot = (slotId: SaveSlotId, name: string) =>
+    executeProtectedSlotReset(slotId, name, 'normal_reset', 'playing');
 
-  const handleOverwriteCorruptedWithNew = (name: string) =>
-    executeProtectedReset(name, 'abandon_corrupted', 'playing');
+  const handleOverwriteCorruptedSlot = (slotId: SaveSlotId, name: string) =>
+    executeProtectedSlotReset(slotId, name, 'abandon_corrupted', 'playing');
 
-  const handleRecoverBackup = (): { ok: boolean; message: string } => {
-    const res = recoverSaveFromBackup(Date.now());
+  const handleRecoverSlotBackup = (slotId: SaveSlotId): { ok: boolean; message: string } => {
+    const res = recoverSaveSlotFromBackup(slotId, Date.now());
+    refreshSlotsSnapshot();
+    setSelectedSlotId(slotId);
     if (!res.ok) {
       showToast(res.reason);
       return { ok: false, message: res.reason };
     }
-    saveLoadStatusRef.current = 'VALID';
-    setSaveLoadStatus('VALID');
-    expectedSaveIdRef.current = res.state.saveId;
-    setExpectedSaveId(res.state.saveId);
-    lastConfirmedSaveRef.current = {
-      saveId: res.state.saveId,
-      lastSavedAt: res.state.lastSavedAt,
-    };
-    pendingOfflineSecRef.current = res.elapsedSec;
-    latestStateRef.current = res.state;
-    setGameState(res.state);
     showToast(res.message);
     return { ok: true, message: res.message };
   };
 
   if (shellState === 'title') {
-    const backupState = initialInspection.backup.state;
     return (
       <TitleScreen
-        hasSave={saveExists}
-        savedPlayerName={gameState.playerName}
-        savedRealmName={currentRealm.fullName}
-        saveLoadStatus={saveLoadStatus}
-        saveErrorReason={initialInspection.errorReason}
-        hasBackupRecoverable={Boolean(initialInspection.backup.exists && initialInspection.backup.valid)}
-        backupPreview={
-          backupState
-            ? {
-                playerName: backupState.playerName,
-                realmName: getRealmByIndex(backupState.realmIndex).fullName,
-              }
-            : null
-        }
-        rawSavePayload={initialInspection.rawPayload}
-        rawSaveSnippet={
-          initialInspection.rawPayload ? initialInspection.rawPayload.slice(0, 240) : null
-        }
-        onStartNew={handleStartNew}
-        onContinue={handleContinue}
-        onResetAndStart={handleResetAndStart}
-        onRecoverBackup={handleRecoverBackup}
-        onOverwriteCorruptedWithNew={handleOverwriteCorruptedWithNew}
+        slots={slotEntries}
+        selectedSlotId={selectedSlotId}
+        onSelectSlot={(slotId) => setSelectedSlotId(slotId)}
+        migrationNotice={{
+          status: initSystem.legacyMigrationStatus,
+          migratedFromLegacy: initSystem.migratedFromLegacy,
+          error: initSystem.migrationError,
+        }}
+        onContinueSlot={handleContinueSlot}
+        onCreateNewSlot={handleCreateNewSlot}
+        onResetSlot={handleResetSlot}
+        onRecoverSlotBackup={handleRecoverSlotBackup}
+        onOverwriteCorruptedSlot={handleOverwriteCorruptedSlot}
       />
     );
   }
@@ -1167,38 +1364,49 @@ export default function App() {
   };
 
   const handleImportJson = (raw: string): { ok: boolean; message: string } => {
-    const res = importEncryptedSave(raw);
+    if (isSandboxRef.current) {
+      const res = importEncryptedSave(raw);
+      if (!res.ok) {
+        return { ok: false, message: res.reason };
+      }
+      latestStateRef.current = res.state;
+      setGameState(res.state);
+      if (!isModEnabled(res.state, 'perfect_zhetian') && MOD_ONLY_TABS.has(activeTab)) {
+        setActiveTab('home');
+      }
+      return {
+        ok: true,
+        message: `沙盒模式内存导入成功：【${res.state.playerName}】（未写入任何正式存档槽）。`,
+      };
+    }
+
+    const targetSlotId = activeSlotIdRef.current;
+    if (!targetSlotId) {
+      return { ok: false, message: '当前未激活任何存档槽位，无法执行导入。' };
+    }
+    const res = importEncryptedSaveIntoSlot(targetSlotId, raw, {
+      confirmOverwrite: true,
+      expectedExistingSaveId: expectedSaveIdRef.current,
+    });
     if (!res.ok) {
       return { ok: false, message: res.reason };
     }
-    let committedState = res.state;
-    if (!isSandboxRef.current) {
-      const saveRes = guardedSaveGameToStorage(res.state, {
-        loadStatus: 'VALID',
-        gameStateInitialized: true,
-        isSandboxMode: false,
-        expectedSaveId: res.state.saveId,
-        allowSaveIdChange: true,
-      });
-      if (!saveRes.ok) {
-        return { ok: false, message: `导入验证通过但写入失败：${saveRes.reason}` };
-      }
-      saveLoadStatusRef.current = 'VALID';
-      setSaveLoadStatus('VALID');
-      expectedSaveIdRef.current = res.state.saveId;
-      setExpectedSaveId(res.state.saveId);
-      lastConfirmedSaveRef.current = {
-        saveId: res.state.saveId,
-        lastSavedAt: saveRes.updatedLastSavedAt,
-      };
-      committedState = { ...res.state, lastSavedAt: saveRes.updatedLastSavedAt };
-    }
-    latestStateRef.current = committedState;
-    setGameState(committedState);
+    const committedState: GameState = {
+      ...res.state,
+      lastSavedAt: res.updatedLastSavedAt,
+    };
+    activateSlotSession(targetSlotId, committedState, 'VALID', 0);
+    refreshSlotsSnapshot();
     if (!isModEnabled(committedState, 'perfect_zhetian') && MOD_ONLY_TABS.has(activeTab)) {
       setActiveTab('home');
     }
-    return { ok: true, message: `成功导入加密存档：【${committedState.playerName}】！` };
+    const slotNum = getSaveSlotIndex(targetSlotId);
+    return {
+      ok: true,
+      message: `成功导入加密存档至【存档槽位 ${slotNum}】：【${committedState.playerName}】${
+        res.reassignedSaveId ? '（已为目标槽位分配独立 saveId）' : ''
+      }！`,
+    };
   };
 
   const handleSimulateOfflineDemo = (seconds: number) => {
@@ -1807,33 +2015,40 @@ export default function App() {
 
   const handleEnterSandbox = () => {
     if (isSandboxMode) return;
+    const targetSlotId = activeSlotIdRef.current;
+    if (!targetSlotId) {
+      showToast('进入沙盒失败：当前未绑定有效存档槽位。');
+      return;
+    }
     const originState = latestStateRef.current;
-    const bakRes = saveSandboxBackup(originState);
+    const bakRes = saveSlotSandboxBackup(targetSlotId, originState);
     if (!bakRes.ok) {
       showToast(`进入沙盒失败：无法创建安全沙盒备份（${bakRes.reason ?? '未知错误'}）。`);
       return;
     }
+    sandboxOriginSlotIdRef.current = targetSlotId;
     sandboxOriginSaveIdRef.current = originState.saveId;
     const sandboxClone = cloneStateForSandbox(originState);
     isSandboxRef.current = true;
     setIsSandboxMode(true);
     setGameState(sandboxClone);
-    showToast('已进入隔离调试沙盒：正式存档已加密绑定备份，沙盒内任何操作均不会覆盖正式存档。');
+    showToast(
+      `已进入隔离调试沙盒（存档 ${getSaveSlotIndex(targetSlotId)}）：正式存档已加密绑定备份，沙盒内任何操作均不会覆盖正式存档。`
+    );
     soundEngine.playClick();
   };
 
   const handleExitSandbox = () => {
+    const targetSlotId = sandboxOriginSlotIdRef.current ?? activeSlotIdRef.current;
     const targetSaveId = sandboxOriginSaveIdRef.current ?? expectedSaveIdRef.current ?? undefined;
-    const restored = restoreSandboxBackup(targetSaveId);
+    const restored = targetSlotId ? restoreSlotSandboxBackup(targetSlotId, targetSaveId) : null;
+    sandboxOriginSlotIdRef.current = null;
     sandboxOriginSaveIdRef.current = null;
     isSandboxRef.current = false;
     setIsSandboxMode(false);
-    if (restored) {
-      expectedSaveIdRef.current = restored.saveId;
-      setExpectedSaveId(restored.saveId);
-      latestStateRef.current = restored;
-      setGameState(restored);
-      showToast('已退出沙盒并无损恢复正式存档！');
+    if (restored && targetSlotId) {
+      activateSlotSession(targetSlotId, restored, 'VALID', 0);
+      showToast(`已退出沙盒并无损恢复【存档 ${getSaveSlotIndex(targetSlotId)}】正式存档！`);
     } else {
       showToast('已退出沙盒模式。');
     }
@@ -2676,6 +2891,7 @@ export default function App() {
       <div className="lg:hidden sticky top-0 z-30 h-13 px-3 bg-[#11141A] border-b border-[#C9A96E]/20 flex items-center justify-between gap-2">
         <div className="min-w-0">
           <div className="font-serif-title text-sm font-bold text-[#E2C896] truncate">
+            {activeSlotId ? `[档${getSaveSlotIndex(activeSlotId)}] ` : ''}
             {gameState.playerName} · {currentRealm.majorName}
           </div>
           <div className="font-num text-[11px] text-[#A8A090]">
@@ -2719,8 +2935,18 @@ export default function App() {
         className="hidden lg:flex flex-col h-full bg-[#11141A] border-r border-[#C9A96E]/15 overflow-y-auto"
       >
         <div className="px-4 py-4 border-b border-[#E8E2D5]/8">
-          <div className="font-serif-title text-lg font-bold tracking-wider text-[#E2C896]">
-            武道长生录
+          <div className="flex items-center justify-between gap-2">
+            <div className="font-serif-title text-lg font-bold tracking-wider text-[#E2C896]">
+              武道长生录
+            </div>
+            {activeSlotId && (
+              <span
+                data-testid="active-slot-badge"
+                className="px-1.5 py-0.5 text-[10px] font-num bg-[#1D222C] border border-[#C9A96E]/35 text-[#E2C896] rounded-xs whitespace-nowrap"
+              >
+                存档 {getSaveSlotIndex(activeSlotId)}
+              </span>
+            )}
           </div>
           <div className="text-[11px] text-[#8E8677] mt-0.5">
             {gameState.stage === 'immortal' ? '五行修仙界' : '凡人武侠界'} ·{' '}
@@ -3776,6 +4002,7 @@ export default function App() {
           <ProgressionViews
             tab={activeTab}
             state={gameState}
+            activeSlotId={activeSlotId}
             onToggleTechnique={(id) => {
               mutateGame((d) => {
                 const res = toggleTechniqueEquip(d, id);
@@ -3834,11 +4061,15 @@ export default function App() {
                   message: `保存受保护拦截或失败：${res.reason}`,
                 };
               }
+              refreshSlotsSnapshot();
+              const slotNum = activeSlotIdRef.current
+                ? getSaveSlotIndex(activeSlotIdRef.current)
+                : null;
               return {
                 ok: true,
                 message: res.backupUpdated
-                  ? '已加密保存当前游戏进度，并完成滚动备份校验。'
-                  : '已加密保存当前游戏进度。',
+                  ? `已加密保存${slotNum ? `【存档槽位 ${slotNum}】` : '当前'}进度，并完成滚动备份校验。`
+                  : `已加密保存${slotNum ? `【存档槽位 ${slotNum}】` : '当前'}进度。`,
               };
             }}
             onImportJson={handleImportJson}
@@ -3848,7 +4079,9 @@ export default function App() {
                 handleExitSandbox();
                 return;
               }
-              executeProtectedReset('无名少侠', 'normal_reset', 'title');
+              const targetSlot = activeSlotIdRef.current;
+              if (!targetSlot) return;
+              executeProtectedSlotReset(targetSlot, '无名少侠', 'normal_reset', 'title');
             }}
           />
         )}
@@ -3856,6 +4089,7 @@ export default function App() {
         {activeTab === 'dev' && gameState.devModeUnlocked && (
           <DeveloperDiagnosticsView
             state={gameState}
+            activeSlotId={activeSlotId}
             isSandboxMode={isSandboxMode}
             onEnterSandbox={handleEnterSandbox}
             onExitSandbox={handleExitSandbox}
@@ -4011,9 +4245,23 @@ export default function App() {
           combatPower={stats.combatPower}
           realmName={currentRealm.fullName}
           totalKills={gameState.statsTracker.totalKills}
+          activeSlotLabel={
+            activeSlotId ? `存档槽位 ${getSaveSlotIndex(activeSlotId)}` : null
+          }
           onResume={() => setShellState('playing')}
           onReturnTitle={() => {
-            persistIfFormal(latestStateRef.current);
+            if (isSandboxRef.current) {
+              handleExitSandbox();
+            } else if (activeSlotIdRef.current && !resetInFlightRef.current) {
+              persistIfFormal(latestStateRef.current, { syncReactState: false });
+            }
+            const prevSlot = activeSlotIdRef.current;
+            deactivateSlotSession();
+            refreshSlotsSnapshot();
+            if (prevSlot) {
+              setSelectedSlotId(prevSlot);
+            }
+            setActiveTab('home');
             setShellState('title');
           }}
         />

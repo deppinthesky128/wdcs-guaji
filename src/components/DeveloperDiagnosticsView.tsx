@@ -37,6 +37,7 @@ import { runVolume8Diagnostics } from '../game/systems/immortalDomainSystem';
 import { runVolume9Diagnostics } from '../game/systems/seaVoyageSystem';
 import { runVolume10Diagnostics } from '../game/systems/ultimateAncientLandSystem';
 import { runVolume11Diagnostics } from '../game/systems/aboveHeavensSystem';
+import { getSaveSlotIndex, isValidSaveSlotId, SaveSlotId } from '../game/systems/saveSystem';
 import { GameState } from '../game/types';
 
 export type SandboxActionType =
@@ -57,6 +58,7 @@ export type SandboxActionType =
 
 interface DeveloperDiagnosticsViewProps {
   state: GameState;
+  activeSlotId?: SaveSlotId | null;
   isSandboxMode: boolean;
   onEnterSandbox: () => void;
   onExitSandbox: () => void;
@@ -67,6 +69,7 @@ type DiagTab = 'overview' | 'power' | 'supply' | 'graph' | 'idle_sim' | 'inspect
 
 export const DeveloperDiagnosticsView: React.FC<DeveloperDiagnosticsViewProps> = ({
   state,
+  activeSlotId = null,
   isSandboxMode,
   onEnterSandbox,
   onExitSandbox,
@@ -79,7 +82,10 @@ export const DeveloperDiagnosticsView: React.FC<DeveloperDiagnosticsViewProps> =
   const [simReports, setSimReports] = useState<IdleSimulationReport[]>([]);
 
   const modEnabled = isModEnabled(state, 'perfect_zhetian');
-  const integrityChecks = useMemo(() => runSaveIntegrityAudit(state), [state]);
+  const integrityChecks = useMemo(
+    () => runSaveIntegrityAudit(state, activeSlotId),
+    [state, activeSlotId]
+  );
   const powerAudit = useMemo(() => auditCombatPowerCurve(state), [state]);
   const supplyAudit = useMemo(() => auditMaterialSupplyChain(state), [state]);
   const graphAudit = useMemo(() => auditExplorationGraph(state), [state]);
@@ -232,6 +238,9 @@ export const DeveloperDiagnosticsView: React.FC<DeveloperDiagnosticsViewProps> =
             {integrityFails.length === 0 ? 'PASS' : `${integrityFails.length} 项失败`}
           </div>
           <div className="text-[11px] text-[#787266] font-num">
+            {activeSlotId && isValidSaveSlotId(activeSlotId)
+              ? `存档${getSaveSlotIndex(activeSlotId)} · `
+              : ''}
             Save v{state.version} · {state.saveId?.slice(0, 14)}
           </div>
         </div>
