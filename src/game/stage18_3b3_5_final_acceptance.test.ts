@@ -63,9 +63,10 @@ import {
 import { equipTitle } from './systems/titlesSystem';
 import { CombatStyleId, GameState } from './types';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const REPORT_DIR = path.resolve(__dirname, '../../docs/reports');
+import { HISTORICAL_STAGE18_3_RULE_VERSION } from './stage18_3_historical_rule_adapter';
+import { cleanupIsolatedReportDir, createIsolatedReportDir } from './testReportIsolation';
+
+const REPORT_DIR = createIsolatedReportDir('stage18_3b3_5_final');
 
 function toCsv<T extends object>(headers: (keyof T)[], rows: T[]): string {
   const esc = (v: unknown) => {
@@ -421,6 +422,7 @@ after(() => {
     'utf8'
   );
   console.log('B35_AUDIT_SUMMARY', JSON.stringify(auditSummary));
+  cleanupIsolatedReportDir(REPORT_DIR);
 });
 
 // ============================================================================
@@ -876,8 +878,8 @@ test('B35-PHASE4: Model B finite/monotonic range up to MAX_SAFE_INTEGER, T1-T3 &
 // ============================================================================
 // PHASE 5: R23–R29 Real Reachable Progression, Boss Gradient & Special Boundaries
 // ============================================================================
-test('B35-PHASE5: Chronological V2 pipeline + R23-R29 reachable progression, boss gradient & special boundaries', () => {
-  // 5.1 True chronological V2 progression pipeline (zero synthetic injections)
+test('B35-PHASE5: Chronological V2 pipeline (historical-stage18.3) + R23-R29 reachable progression, boss gradient & special boundaries', () => {
+  // 5.1 True chronological V2 progression pipeline under historical-stage18.3 rules (zero synthetic injections)
   let simNow = 1_700_000_000_000;
   const restoredNow = mock.method(Date, 'now', () => simNow);
   const restoredRand = mock.method(Math, 'random', createSeededRng(20261201));
@@ -887,7 +889,7 @@ test('B35-PHASE5: Chronological V2 pipeline + R23-R29 reachable progression, bos
       (ms) => {
         simNow += ms;
       },
-      { vanillaPreP0: true }
+      { vanillaPreP0: true, breakthroughRuleMode: HISTORICAL_STAGE18_3_RULE_VERSION }
     );
   } finally {
     restoredNow.mock.restore();

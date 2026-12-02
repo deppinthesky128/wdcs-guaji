@@ -5,6 +5,12 @@ import { CRAFTING_RECIPES, GATHERING_ACTIONS, SKILLS } from '../data/skills';
 import { SECTS, TECHNIQUES } from '../data/techniques';
 import { formatCompactCn } from '../format';
 import { BaseAttributes, BossCategory, ElementType, GameState, SkillId } from '../types';
+import {
+  BOSS_CATEGORY_LABELS,
+  BreakthroughBossSourceInfo,
+  getBreakthroughBossSourcesForCategory,
+  sanitizeBossKillCount,
+} from './bossCategorySystem';
 import { syncAllWorldLore } from './characterAppearanceSystem';
 import { ensureCombatBuildState } from './combatBuildSystem';
 import { rollSpiritRoots, upgradeSpiritRootQuality } from './elementSystem';
@@ -38,15 +44,6 @@ import {
   VALID_BASE_ATTRIBUTES,
 } from './statsSystem';
 import { countOwnedTalentsByTier } from './talentsSystem';
-
-const BOSS_CATEGORY_LABELS: Record<BossCategory, string> = {
-  xianzun: '仙尊级首领',
-  xianwang: '仙王级首领',
-  quasidi: '准仙帝级首领',
-  xiandi: '仙帝级首领',
-  jidao: '祭道境首领',
-  beyond_jidao: '祭道之上首领',
-};
 
 const ALL_GATHERING_SKILLS: SkillId[] = [
   'mining',
@@ -118,6 +115,10 @@ export interface BreakthroughCheckItem {
   bossMapId?: string;
   bossMapName?: string;
   bossMapUnlocked?: boolean;
+  bossCategory?: BossCategory;
+  bossCategoryLabel?: string;
+  bossCategorySources?: BreakthroughBossSourceInfo[];
+  bossCategoryMissingConfig?: boolean;
   explorationMapId?: string;
   explorationMapName?: string;
 }
@@ -383,13 +384,28 @@ export function checkBreakthroughRequirements(state: GameState): BreakthroughChe
       number,
     ][]) {
       if (!reqCnt) continue;
-      const cur = state.bossCategoryKills?.[cat] ?? 0;
+      const cur = sanitizeBossKillCount(state.bossCategoryKills?.[cat]);
       const met = cur >= reqCnt;
       const label = BOSS_CATEGORY_LABELS[cat] ?? cat;
+      let bossCategorySources: BreakthroughBossSourceInfo[] | undefined;
+      let bossCategoryMissingConfig = false;
+      if (!met) {
+        const allSources = getBreakthroughBossSourcesForCategory(state, cat);
+        const unlockedSources = allSources.filter((s) => s.mapUnlocked);
+        bossCategorySources = (unlockedSources.length > 0 ? unlockedSources : allSources).slice(
+          0,
+          6
+        );
+        bossCategoryMissingConfig = allSources.length === 0;
+      }
       checks.push({
         label: `诛灭${label}`,
         met,
         detail: `${formatCompactCn(cur)} / ${formatCompactCn(reqCnt)}`,
+        bossCategory: cat,
+        bossCategoryLabel: label,
+        ...(bossCategorySources ? { bossCategorySources } : {}),
+        ...(bossCategoryMissingConfig ? { bossCategoryMissingConfig } : {}),
       });
       if (!met) reasons.push(`需累计击败 ${formatCompactCn(reqCnt)} 次${label}`);
     }

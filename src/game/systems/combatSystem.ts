@@ -6,6 +6,7 @@ import { PETS, TECHNIQUES } from '../data/techniques';
 import { TALENTS } from '../data/talentsData';
 import { formatCompactCn } from '../format';
 import { GameState, MapDefinition, MonsterDefinition, MonsterTier } from '../types';
+import { recordBossCategoryKill } from './bossCategorySystem';
 import { recordCharacterSideQuestKill, syncAllWorldLore } from './characterAppearanceSystem';
 import {
   applyCombatPreset,
@@ -1112,20 +1113,7 @@ function handleMonsterDefeated(
     appendLog(state, 'realm', `首胜首领【${monster.name}】！破境试炼记录已铭刻。`, 'gold');
   }
 
-  if (monster.bossCategory) {
-    if (!state.bossCategoryKills) {
-      state.bossCategoryKills = {
-        xianzun: 0,
-        xianwang: 0,
-        quasidi: 0,
-        xiandi: 0,
-        jidao: 0,
-        beyond_jidao: 0,
-      };
-    }
-    state.bossCategoryKills[monster.bossCategory] =
-      (state.bossCategoryKills[monster.bossCategory] ?? 0) + 1;
-  }
+  recordBossCategoryKill(state, monster, 1);
 
   const effRespawnSec = getEffectiveRespawnSec(monster);
   if (effRespawnSec > 0) {

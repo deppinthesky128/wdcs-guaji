@@ -49,9 +49,9 @@ import {
 import { computeDerivedStats } from './systems/statsSystem';
 import { GameState } from './types';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const REPORT_DIR = path.resolve(__dirname, '../../docs/reports');
+import { cleanupIsolatedReportDir, createIsolatedReportDir } from './testReportIsolation';
+
+const REPORT_DIR = createIsolatedReportDir('stage18_3b3_2_pet_curve');
 
 function toCsv<T extends object>(headers: (keyof T)[], rows: T[]): string {
   const esc = (v: unknown) => {
@@ -1016,4 +1016,5 @@ after(() => {
   );
   assert.ok(formatPetXpCompact(123456n).length > 0);
   assert.ok(MAX_PET_XP_BIGINT > 0n);
+  cleanupIsolatedReportDir(REPORT_DIR);
 });

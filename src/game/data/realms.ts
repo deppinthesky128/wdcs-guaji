@@ -662,6 +662,7 @@ export const REALMS: RealmDefinition[] = [
     breakthroughReq: {
       cultivationXp: 90000000000, // 6.0x of 真仙
       requiredItems: [{ itemId: 'pill_golden_immortal', count: 1 }],
+      requiredBossCategoryKills: { zhenxian: 99 },
     },
     bonuses: {
       hp: 260000000,
@@ -686,6 +687,7 @@ export const REALMS: RealmDefinition[] = [
       cultivationXp: 630000000000, // 7.0x of 金仙
       requiredItems: [{ itemId: 'pill_taiyi_immortal', count: 1 }],
       requiredSkills: { woodcutting: 75, hunting: 75, mining: 75 },
+      requiredBossCategoryKills: { jinxian: 99 },
       trialBossId: 'anlan_projection',
       trialBossName: '天外古王虚影',
     },
@@ -712,6 +714,7 @@ export const REALMS: RealmDefinition[] = [
     breakthroughReq: {
       cultivationXp: 5040000000000, // 8.0x of 太乙金仙
       requiredItems: [{ itemId: 'pill_daluo_immortal', count: 1 }],
+      requiredBossCategoryKills: { taiyi: 99 },
     },
     bonuses: {
       hp: 13500000000,
@@ -736,6 +739,7 @@ export const REALMS: RealmDefinition[] = [
       cultivationXp: 45360000000000, // 9.0x of 大罗金仙
       requiredItems: [{ itemId: 'pill_immortal_venerable', count: 1 }],
       requiredSkills: { mining: 85, woodcutting: 85, herbalism: 85, hunting: 85, fishing: 85 },
+      requiredBossCategoryKills: { daluo: 99 },
       trialBossId: 'forbidden_zone_shadow',
       trialBossName: '绝域至尊投影',
     },
@@ -763,6 +767,7 @@ export const REALMS: RealmDefinition[] = [
       cultivationXp: 544320000000000, // 12.0x of 仙尊
       requiredItems: [{ itemId: 'pill_immortal_king', count: 1 }],
       requiredSkills: { mining: 90, woodcutting: 90, herbalism: 90, hunting: 90, fishing: 90 },
+      requiredBossCategoryKills: { xianzun: 99 },
       trialBossId: 'sea_king_remnant',
       trialBossName: '仙海巨头·暗渊仙王',
     },
@@ -790,6 +795,7 @@ export const REALMS: RealmDefinition[] = [
       cultivationXp: 8164800000000000, // 15.0x of 仙王
       requiredItems: [{ itemId: 'pill_quasi_emperor', count: 1 }],
       requiredSkills: { mining: 95, woodcutting: 95, herbalism: 95, hunting: 95, fishing: 95 },
+      requiredBossCategoryKills: { xianwang: 99 },
       trialBossId: 'dark_quasi_emperor_echo',
       trialBossName: '终极古域·黑暗准仙帝投影',
     },

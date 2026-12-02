@@ -72,9 +72,17 @@ import { checkKunpengNextStage } from './systems/tenFiendsSystem';
 import { equipTitle, syncUnlockedTitles } from './systems/titlesSystem';
 import { BaseAttributes, CombatStyleId, GameState } from './types';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const REPORT_DIR = path.resolve(__dirname, '../../docs/reports');
+import {
+  attemptHistoricalStage18_3Breakthrough,
+  HISTORICAL_STAGE18_3_RULE_VERSION,
+} from './stage18_3_historical_rule_adapter';
+import {
+  cleanupIsolatedReportDir,
+  createIsolatedReportDir,
+  readHistoricalCsvReadOnly,
+} from './testReportIsolation';
+
+const REPORT_DIR = createIsolatedReportDir('stage18_3b3_5_r1');
 
 function toCsv<T extends object>(headers: (keyof T)[], rows: T[]): string {
   const esc = (v: unknown) => {
@@ -560,14 +568,14 @@ after(() => {
   );
   r1Summary.killLedgerCount = killLedgerRows.length;
   console.log('B35_R1_AUDIT_SUMMARY', JSON.stringify(r1Summary));
+  cleanupIsolatedReportDir(REPORT_DIR);
 });
 
 // ============================================================================
 // TEST 1: Reclassify all 72 original B-3-5 builds honestly (Section 4.2)
 // ============================================================================
 test('B35-R1-01: Reclassify all 72 original B-3-5 builds as SYNTHETIC_PRESEEDED_BENCHMARK without altering baseline CSV', () => {
-  const b35CsvPath = path.join(REPORT_DIR, 'STAGE18_3B3_5_REALM_BUILD_MATRIX.csv');
-  const parsed = parseCsvLines(fs.readFileSync(b35CsvPath, 'utf8'));
+  const parsed = parseCsvLines(readHistoricalCsvReadOnly('STAGE18_3B3_5_REALM_BUILD_MATRIX.csv'));
   const dataRows = parsed.slice(1);
   assert.equal(dataRows.length, 72, 'Expected exact 72 baseline rows in STAGE18_3B3_5_REALM_BUILD_MATRIX.csv');
 
@@ -898,8 +906,8 @@ test('B35-R1-02: Genuine zero-injection progression R00 -> R23..R27 with active 
         advanceClockMs(86400 * 1000);
       }
 
-      const br = attemptRealmBreakthrough(state, rng);
-      assert.equal(br.ok, true, `Genuine breakthrough R${state.realmIndex}->R${nextR} blocked: ${br.reason}`);
+      const br = attemptHistoricalStage18_3Breakthrough(state, rng);
+      assert.equal(br.ok, true, `Genuine breakthrough (historical-stage18.3) R${state.realmIndex}->R${nextR} blocked: ${br.reason}`);
       allocateAllViaOfficialEntry(state);
       assert.ok(
         getAllocatedBaseAttrPoints(state) <= getLegalCumulativeAttrBudget(state),
@@ -1006,8 +1014,11 @@ test('B35-R1-03: Genuine R28 Q1..Q10, honest R28->R29 99999 gate, & R29 beyond_d
   const restoredRand = mock.method(Math, 'random', rng);
 
   try {
-    // 3A. Run true chronological R00 -> P0(R27) -> P1(R28) -> P2(Sect + Active Qilin + Kunpeng4 + Forge B1-2) -> P7(Q10)
-    const v2Run = runStage18_3b1_V2RealProgression(advanceClockMs, { vanillaPreP0: true });
+    // 3A. Run historical-stage18.3 chronological R00 -> P0(R27) -> P1(R28) -> P2(Sect + Active Qilin + Kunpeng4 + Forge B1-2) -> P7(Q10)
+    const v2Run = runStage18_3b1_V2RealProgression(advanceClockMs, {
+      vanillaPreP0: true,
+      breakthroughRuleMode: HISTORICAL_STAGE18_3_RULE_VERSION,
+    });
     assert.equal(v2Run.blockedOrNotes.length, 0);
     const p2 = v2Run.stages.P2;
     const p7 = v2Run.stages.P7;

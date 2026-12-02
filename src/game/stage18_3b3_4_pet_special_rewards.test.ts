@@ -31,9 +31,9 @@ import { createInitialGameState, exportEncryptedSave, importEncryptedSave, parse
 import { computeDerivedStats } from './systems/statsSystem';
 import type { GameState, MonsterDefinition } from './types';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const REPORT_DIR = path.resolve(__dirname, '../../docs/reports');
+import { cleanupIsolatedReportDir, createIsolatedReportDir } from './testReportIsolation';
+
+const REPORT_DIR = createIsolatedReportDir('stage18_3b3_4');
 
 function toCsv<T extends object>(headers: (keyof T)[], rows: T[]): string {
   const esc = (v: unknown) => {
@@ -701,4 +701,5 @@ after(() => {
   );
   console.info('B34_PARITY_SUMMARY', JSON.stringify(parityRows));
   console.info('B34_PERF_SUMMARY', JSON.stringify(perfRows));
+  cleanupIsolatedReportDir(REPORT_DIR);
 });

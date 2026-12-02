@@ -22,9 +22,9 @@ import {
 } from './systems/questSystem';
 import { createInitialGameState } from './systems/saveSystem';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const REPORT_DIR = path.resolve(__dirname, '../../docs/reports');
+import { cleanupIsolatedReportDir, createIsolatedReportDir } from './testReportIsolation';
+
+const REPORT_DIR = createIsolatedReportDir('stage18_3b3_2_r1_1');
 
 function toCsv<T extends object>(headers: (keyof T)[], rows: T[]): string {
   const esc = (v: unknown) => {
@@ -892,4 +892,5 @@ after(() => {
     ),
     'utf8'
   );
+  cleanupIsolatedReportDir(REPORT_DIR);
 });

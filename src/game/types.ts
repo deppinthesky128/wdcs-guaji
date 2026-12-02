@@ -142,6 +142,10 @@ export interface SpiritRootState {
 }
 
 export type BossCategory =
+  | 'zhenxian'
+  | 'jinxian'
+  | 'taiyi'
+  | 'daluo'
   | 'xianzun'
   | 'xianwang'
   | 'quasidi'

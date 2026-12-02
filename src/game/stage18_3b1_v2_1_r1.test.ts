@@ -47,9 +47,9 @@ import { equipTitle } from './systems/titlesSystem';
 import { enterVirtualGodRealm, purchaseVirtualGodShopItem } from './systems/virtualGodRealmSystem';
 import type { GameState } from './types';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const REPORT_DIR = path.resolve(__dirname, '../../docs/reports');
+import { cleanupIsolatedReportDir, createIsolatedReportDir } from './testReportIsolation';
+
+const REPORT_DIR = createIsolatedReportDir('stage18_3b1_v2_1_r1');
 
 interface ResourceEventLedgerRow {
   event_id: string;
@@ -685,4 +685,5 @@ after(() => {
       'utf8'
     );
   }
+  cleanupIsolatedReportDir(REPORT_DIR);
 });

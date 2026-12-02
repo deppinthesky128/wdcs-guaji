@@ -57,6 +57,12 @@ import {
   upgradeTechniqueLevel,
   useConsumableItem,
 } from './systems/realmSystem';
+import {
+  attemptHistoricalStage18_3Breakthrough,
+  BreakthroughRuleMode,
+  checkBreakthroughRequirementsForHistoricalStage18_3,
+  HISTORICAL_STAGE18_3_RULE_VERSION,
+} from './stage18_3_historical_rule_adapter';
 import { createInitialGameState } from './systems/saveSystem';
 import { computeDerivedStats, getUnlockedTechniqueSlots } from './systems/statsSystem';
 import { comprehendTalent, unlockTalent } from './systems/talentsSystem';
@@ -627,8 +633,9 @@ class V2AuditRecorder {
 
 export function runStage18_3b1_V2RealProgression(
   advanceClockMs: (ms: number) => void,
-  options: { vanillaPreP0?: boolean } = {}
+  options: { vanillaPreP0?: boolean; breakthroughRuleMode?: BreakthroughRuleMode } = {}
 ): V2VerificationRunResult {
+  const breakthroughRuleMode: BreakthroughRuleMode = options.breakthroughRuleMode ?? 'current';
   const rng = createSeededRng(20261130);
   const rec = new V2AuditRecorder();
   const state = createInitialGameState('v2_real_r27', 1_700_000_000_000);
@@ -1511,14 +1518,22 @@ export function runStage18_3b1_V2RealProgression(
       equipBestLegalFromInventory(curStage);
 
       // Breakthrough!
+      const useHist18_3 = breakthroughRuleMode === HISTORICAL_STAGE18_3_RULE_VERSION;
       const brRes = rec.recordAction(state, curStage, 'REALM_BREAKTHROUGH', `R${nextR}`, 'realmSystem.attemptRealmBreakthrough', `from=R${state.realmIndex}`, () => {
-        const chk = checkBreakthroughRequirements(state);
+        const chk = useHist18_3
+          ? checkBreakthroughRequirementsForHistoricalStage18_3(state)
+          : checkBreakthroughRequirements(state);
         if (!chk.canBreakthrough) return { ok: false, outputSummary: chk.reasons.join(' | ') };
-        const res = attemptRealmBreakthrough(state, rng);
+        const res = useHist18_3
+          ? attemptHistoricalStage18_3Breakthrough(state, rng)
+          : attemptRealmBreakthrough(state, rng);
         return { ok: res.ok, outputSummary: res.ok ? `now=R${state.realmIndex}:${res.newRealmName}` : (res.reason ?? 'fail') };
       });
       if (!brRes.ok) {
-        rec.blockedOrNotes.push(`Breakthrough R${state.realmIndex}->R${nextR} blocked: ${JSON.stringify(checkBreakthroughRequirements(state).reasons)}`);
+        const failChk = useHist18_3
+          ? checkBreakthroughRequirementsForHistoricalStage18_3(state)
+          : checkBreakthroughRequirements(state);
+        rec.blockedOrNotes.push(`Breakthrough R${state.realmIndex}->R${nextR} blocked: ${JSON.stringify(failChk.reasons)}`);
         break;
       }
       allocEvenly(curStage);

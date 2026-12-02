@@ -36,9 +36,9 @@ import {
 import { computeBatchPlayerLevelUp } from './systems/skillSystem';
 import { computeDerivedStats } from './systems/statsSystem';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const REPORT_DIR = path.resolve(__dirname, '../../docs/reports');
+import { cleanupIsolatedReportDir, createIsolatedReportDir } from './testReportIsolation';
+
+const REPORT_DIR = createIsolatedReportDir('stage18_3b3_2_r1');
 
 function toCsv<T extends object>(headers: (keyof T)[], rows: T[]): string {
   const esc = (v: unknown) => {
@@ -391,7 +391,10 @@ test('R1-02 & R1-03: Unified MAX_SAFE_INTEGER level domain, >1e9 reachability, f
     getPetCumulativeXpBigIntByBigIntLevel(BigInt(Math.floor(unsafeHighLv))) + 888n
   );
 
-  // Fail-closed persistence check: unsanitized in-memory pet with level > Number.MAX_SAFE_INTEGER is rejected by trySaveGameToStorage
+  // Fail-closed persistence check:
+  // 1) Without browser localStorage in Node, B0 fails closed with 'localStorage_unavailable'.
+  // 2) With scoped in-memory localStorage mock restored in finally, unsanitized pet level > MAX_SAFE_INTEGER is rejected
+  //    with 'pet_level_exceeds_max_safe_domain', and a valid pet save writes cleanly without weakening B0 security.
   const unsanitizedSaveState = createInitialGameState('R1_FailClosed', 1_700_000_000_000);
   unsanitizedSaveState.pets.owned.pet_bamboo_hound = {
     id: 'pet_bamboo_hound',
@@ -399,10 +402,61 @@ test('R1-02 & R1-03: Unified MAX_SAFE_INTEGER level domain, >1e9 reachability, f
     xp: 0n,
     stageTier: 1,
   };
-  const failClosedRes = trySaveGameToStorage(unsanitizedSaveState);
-  assert.equal(failClosedRes.ok, false);
-  if (!failClosedRes.ok) {
-    assert.equal(failClosedRes.reason, 'pet_level_exceeds_max_safe_domain');
+  const prevStorageDesc = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  if (!prevStorageDesc) {
+    const noStorageRes = trySaveGameToStorage(unsanitizedSaveState);
+    assert.equal(noStorageRes.ok, false);
+    if (!noStorageRes.ok) {
+      assert.equal(noStorageRes.reason, 'localStorage_unavailable');
+    }
+  }
+  const backingStore = new Map<string, string>();
+  const mockStorage: Storage = {
+    get length() {
+      return backingStore.size;
+    },
+    clear() {
+      backingStore.clear();
+    },
+    getItem(key: string) {
+      return backingStore.get(key) ?? null;
+    },
+    key(index: number) {
+      return Array.from(backingStore.keys())[index] ?? null;
+    },
+    removeItem(key: string) {
+      backingStore.delete(key);
+    },
+    setItem(key: string, value: string) {
+      backingStore.set(key, value);
+    },
+  };
+  Object.defineProperty(globalThis, 'localStorage', {
+    value: mockStorage,
+    configurable: true,
+    writable: true,
+  });
+  try {
+    const failClosedRes = trySaveGameToStorage(unsanitizedSaveState);
+    assert.equal(failClosedRes.ok, false);
+    if (!failClosedRes.ok) {
+      assert.equal(failClosedRes.reason, 'pet_level_exceeds_max_safe_domain');
+    }
+    const validSaveState = createInitialGameState('R1_ValidPetSave', 1_700_000_000_000);
+    validSaveState.pets.owned.pet_bamboo_hound = {
+      id: 'pet_bamboo_hound',
+      level: 50,
+      xp: 0n,
+      stageTier: 1,
+    };
+    const validRes = trySaveGameToStorage(validSaveState);
+    assert.equal(validRes.ok, true);
+  } finally {
+    if (prevStorageDesc) {
+      Object.defineProperty(globalThis, 'localStorage', prevStorageDesc);
+    } else {
+      delete (globalThis as { localStorage?: Storage }).localStorage;
+    }
   }
 
   // 6) R1-03 boundary tests within valid domain (pet == player, pet > player, catchup conservation & idempotency)
@@ -658,4 +712,5 @@ after(() => {
     ),
     'utf8'
   );
+  cleanupIsolatedReportDir(REPORT_DIR);
 });

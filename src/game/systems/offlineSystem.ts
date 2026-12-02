@@ -5,6 +5,7 @@ import { CRAFTING_RECIPES, GATHERING_ACTIONS, SKILLS } from '../data/skills';
 import { TALENTS } from '../data/talentsData';
 import { TECHNIQUES } from '../data/techniques';
 import { GameState, OfflineReport, SkillId } from '../types';
+import { recordBossCategoryKill } from './bossCategorySystem';
 import { recordCharacterSideQuestKill, syncAllWorldLore } from './characterAppearanceSystem';
 import { ensureCombatBuildState, getActiveSkillsForStrategy } from './combatBuildSystem';
 import {
@@ -858,20 +859,7 @@ export function calculateAndApplyOfflineProgress(
           state.bossRespawns[monster.id] = Date.now() + effRespawnSec * 1000;
         }
 
-        if (monster.bossCategory) {
-          if (!state.bossCategoryKills) {
-            state.bossCategoryKills = {
-              xianzun: 0,
-              xianwang: 0,
-              quasidi: 0,
-              xiandi: 0,
-              jidao: 0,
-              beyond_jidao: 0,
-            };
-          }
-          state.bossCategoryKills[monster.bossCategory] =
-            (state.bossCategoryKills[monster.bossCategory] ?? 0) + kills;
-        }
+        recordBossCategoryKill(state, monster, kills);
 
         if (monster.spiritStoneChance) {
           spiritStonesGained = Math.floor(kills * monster.spiritStoneChance);

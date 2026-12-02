@@ -85,11 +85,13 @@ import { comprehendTalent, countOwnedTalentsByTier, unlockTalent } from './syste
 import { checkKunpengNextStage } from './systems/tenFiendsSystem';
 import { PETS } from './data/techniques';
 import { runVolume10Diagnostics } from './systems/ultimateAncientLandSystem';
+import { ALL_BOSS_CATEGORIES } from './systems/bossCategorySystem';
 import { BaseAttributes, BossCategory, GameState, SkillId } from './types';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const REPORT_DIR = path.resolve(__dirname, '../../docs/reports');
+import { HISTORICAL_STAGE18_3_RULE_VERSION } from './stage18_3_historical_rule_adapter';
+import { cleanupIsolatedReportDir, createIsolatedReportDir } from './testReportIsolation';
+
+const REPORT_DIR = createIsolatedReportDir('stage18_3b3_5_r2');
 
 interface R2KillLedgerRow {
   event_id: string;
@@ -161,6 +163,10 @@ function buildReadyPreR29State(
     state.techniques[tid] = { id: tid, level: 90, proficiency: 0, equipped: false };
   }
   state.bossCategoryKills = {
+    zhenxian: 0,
+    jinxian: 0,
+    taiyi: 0,
+    daluo: 0,
     xianzun: kills.xianzun,
     xianwang: kills.xianwang,
     quasidi: kills.quasidi,
@@ -276,12 +282,13 @@ function writeLedgerCsv(): void {
 
 after(() => {
   writeLedgerCsv();
+  cleanupIsolatedReportDir(REPORT_DIR);
 });
 
 // ============================================================================
-// TEST 1: Scope & Definition Verification (R29 = 999x3, R00..R28 & Frozen Config Intact)
+// TEST 1: Scope & Definition Verification (R00..R22 untouched, R23..R28 = 99, R29 = 999x3)
 // ============================================================================
-test('B35-R2-01: Verify R29 requiredBossCategoryKills updated cleanly to 999 while R00..R28 & frozen constants remain untouched', () => {
+test('B35-R2-01: Verify R29 requiredBossCategoryKills updated cleanly to 999, R23..R28 mapped to 99, and R00..R22 & frozen constants remain untouched', () => {
   const r29 = REALMS[29];
   assert.equal(r29.id, 'ascend_immortal_emperor');
   assert.deepEqual(r29.breakthroughReq.requiredBossCategoryKills, {
@@ -290,14 +297,39 @@ test('B35-R2-01: Verify R29 requiredBossCategoryKills updated cleanly to 999 whi
     quasidi: 999,
   });
 
-  // Other realms R00..R28 must NOT have requiredBossCategoryKills altered or added
-  for (let i = 0; i < 29; i++) {
+  // Realms R00..R22 must NOT add Stage 18.7 99-kill category requirement
+  for (let i = 0; i <= 22; i++) {
     assert.equal(
       REALMS[i].breakthroughReq.requiredBossCategoryKills,
       undefined,
       `Realm R${i} must not define requiredBossCategoryKills`
     );
   }
+
+  // Realms R23..R28 must require exact 99 kills of their preceding realm's boss category while keeping all existing reqs
+  const expectedR23ToR28: Array<[number, BossCategory, string | undefined]> = [
+    [23, 'zhenxian', undefined],
+    [24, 'jinxian', 'anlan_projection'],
+    [25, 'taiyi', undefined],
+    [26, 'daluo', 'forbidden_zone_shadow'],
+    [27, 'xianzun', 'sea_king_remnant'],
+    [28, 'xianwang', 'dark_quasi_emperor_echo'],
+  ];
+  for (const [realmIdx, cat, expectedTrialBossId] of expectedR23ToR28) {
+    const req = REALMS[realmIdx].breakthroughReq;
+    assert.deepEqual(
+      req.requiredBossCategoryKills,
+      { [cat]: 99 },
+      `Realm R${realmIdx} must require ${cat}: 99`
+    );
+    assert.ok(req.cultivationXp > 0, `Realm R${realmIdx} keeps cultivationXp requirement`);
+    assert.ok((req.requiredItems?.length ?? 0) >= 1, `Realm R${realmIdx} keeps pill requirement`);
+    assert.equal(req.trialBossId, expectedTrialBossId, `Realm R${realmIdx} keeps trialBossId`);
+  }
+  assert.deepEqual(REALMS[24].breakthroughReq.requiredSkills, { woodcutting: 75, hunting: 75, mining: 75 });
+  assert.deepEqual(REALMS[26].breakthroughReq.requiredSkills, { mining: 85, woodcutting: 85, herbalism: 85, hunting: 85, fishing: 85 });
+  assert.deepEqual(REALMS[27].breakthroughReq.requiredSkills, { mining: 90, woodcutting: 90, herbalism: 90, hunting: 90, fishing: 90 });
+  assert.deepEqual(REALMS[28].breakthroughReq.requiredSkills, { mining: 95, woodcutting: 95, herbalism: 95, hunting: 95, fishing: 95 });
 
   // R29 other breakthrough fields remain strictly frozen
   assert.equal(r29.breakthroughReq.cultivationXp, 1_000_000_000_000_000_000);
@@ -436,11 +468,15 @@ test('B35-R2-03: Old/new save compatibility (<999, 998/999/1000/99998/99999/1000
   };
 
   try {
-    // 6.1 Below 999 legacy counts preserved verbatim & advancing to 999 succeeds
+    // 6.1 Below 999 counts preserved across full 10 categories, safe integer constraints, codex backfill & idempotent reload
     const lowSave = buildReadyPreR29State({ xianzun: 10, xianwang: 100, quasidi: 500 });
     const parsedLow = parseSaveJson(serializeGameStateToJson(lowSave))!;
     assert.ok(parsedLow);
     assert.deepEqual(parsedLow.bossCategoryKills, {
+      zhenxian: 0,
+      jinxian: 0,
+      taiyi: 0,
+      daluo: 0,
       xianzun: 10,
       xianwang: 100,
       quasidi: 500,
@@ -448,6 +484,22 @@ test('B35-R2-03: Old/new save compatibility (<999, 998/999/1000/99998/99999/1000
       jidao: 0,
       beyond_jidao: 0,
     });
+    assert.deepEqual(Object.keys(parsedLow.bossCategoryKills).sort(), [...ALL_BOSS_CATEGORIES].sort());
+    for (const val of Object.values(parsedLow.bossCategoryKills)) {
+      assert.equal(typeof val, 'number');
+      assert.equal(Number.isSafeInteger(val) && val >= 0, true);
+    }
+    const lowWithCodexObj = JSON.parse(serializeGameStateToJson(parsedLow));
+    lowWithCodexObj.codex.monsters = {
+      exotic_supreme_projection: 12,
+      end_xianzun_1: 25,
+    };
+    const parsedLowBackfilled = parseSaveJson(JSON.stringify(lowWithCodexObj))!;
+    assert.equal(parsedLowBackfilled.bossCategoryKills.zhenxian, 12);
+    assert.equal(parsedLowBackfilled.bossCategoryKills.xianzun, 25); // Math.max(10, 25)
+    assert.equal(parsedLowBackfilled.bossCategoryKills.xianwang, 100); // preserves > codex
+    const parsedLowIdem = parseSaveJson(serializeGameStateToJson(parsedLowBackfilled))!;
+    assert.deepEqual(parsedLowIdem.bossCategoryKills, parsedLowBackfilled.bossCategoryKills);
     assert.equal(checkBreakthroughRequirements(parsedLow).canBreakthrough, false);
 
     // 6.2 Boundary values preserved without clamping >= 999 down to 999
@@ -496,6 +548,10 @@ test('B35-R2-03: Old/new save compatibility (<999, 998/999/1000/99998/99999/1000
     delete legacyObj.bossCategoryKills;
     const migrated = parseSaveJson(JSON.stringify(legacyObj))!;
     assert.deepEqual(migrated.bossCategoryKills, {
+      zhenxian: 0,
+      jinxian: 0,
+      taiyi: 0,
+      daluo: 0,
       xianzun: 0,
       xianwang: 0,
       quasidi: 0,
@@ -503,6 +559,76 @@ test('B35-R2-03: Old/new save compatibility (<999, 998/999/1000/99998/99999/1000
       jidao: 0,
       beyond_jidao: 0,
     });
+
+    // Partial/corrupted legacy migration: fills missing keys, preserves higher valid values,
+    // backfills from recognized codex bosses only, ignores normal mobs & unclassified bosses,
+    // sanitizes invalid counts without passing breakthrough, stays idempotent, & keeps Pet BigInt intact
+    const partialLegacy = JSON.parse(serializeGameStateToJson(createInitialGameState('LegacyR22', 1000)));
+    partialLegacy.stage = 'immortal';
+    partialLegacy.spiritRoot.awakened = true;
+    partialLegacy.realmIndex = 22;
+    partialLegacy.cultivationXp = REALMS[23].breakthroughReq.cultivationXp;
+    partialLegacy.bossCategoryKills = {
+      zhenxian: -99,
+      jinxian: 'bad_val',
+      taiyi: Number.NaN,
+      daluo: 12.9,
+      xianzun: 105,
+      unknown_obsolete_key: 999,
+    };
+    partialLegacy.codex.monsters = {
+      bamboo_rabbit: 500,        // normal mob -> ignored
+      xiangu_war_remnant: 77,    // unclassified vanilla boss -> not guessed
+      anlan_projection: 30,      // zhenxian -> 30 (< 99)
+      end_xianzun_1: 12,         // < 105 -> keep existing 105
+      end_xianwang_1: 45,        // backfill xianwang -> 45
+    };
+    partialLegacy.pets = {
+      activePetId: 'pet_iron_ape',
+      owned: {
+        pet_iron_ape: { id: 'pet_iron_ape', level: 5, xp: '90071992547409931234', stageTier: 1 },
+      },
+    };
+    const migRich1 = parseSaveJson(JSON.stringify(partialLegacy))!;
+    addItemToInventory(migRich1, 'pill_golden_immortal', 1);
+    assert.deepEqual(migRich1.bossCategoryKills, {
+      zhenxian: 30,
+      jinxian: 0,
+      taiyi: 0,
+      daluo: 12,
+      xianzun: 105,
+      xianwang: 45,
+      quasidi: 0,
+      xiandi: 0,
+      jidao: 0,
+      beyond_jidao: 0,
+    });
+    assert.equal((migRich1.bossCategoryKills as Record<string, unknown>).unknown_obsolete_key, undefined);
+    assert.equal(checkBreakthroughRequirements(migRich1).canBreakthrough, false);
+    assert.equal(typeof migRich1.pets.owned.pet_iron_ape.xp, 'bigint');
+    assert.ok(migRich1.pets.owned.pet_iron_ape.xp > BigInt(Number.MAX_SAFE_INTEGER));
+    const migRichEnc = importEncryptedSave(exportEncryptedSave(migRich1));
+    assert.equal(migRichEnc.ok, true);
+    if (migRichEnc.ok) {
+      assert.equal(migRichEnc.state.pets.owned.pet_iron_ape.xp, migRich1.pets.owned.pet_iron_ape.xp);
+      assert.deepEqual(migRichEnc.state.bossCategoryKills, migRich1.bossCategoryKills);
+    }
+
+    // Invalid value without codex kills cannot accidentally satisfy breakthrough
+    const corruptNoCodex = JSON.parse(serializeGameStateToJson(createInitialGameState('CorruptNoCodex', 1000)));
+    corruptNoCodex.stage = 'immortal';
+    corruptNoCodex.spiritRoot.awakened = true;
+    corruptNoCodex.realmIndex = 22;
+    corruptNoCodex.cultivationXp = REALMS[23].breakthroughReq.cultivationXp;
+    corruptNoCodex.bossCategoryKills = { zhenxian: -999 };
+    const migCorrupt = parseSaveJson(JSON.stringify(corruptNoCodex))!;
+    addItemToInventory(migCorrupt, 'pill_golden_immortal', 1);
+    assert.equal(migCorrupt.bossCategoryKills.zhenxian, 0);
+    assert.equal(checkBreakthroughRequirements(migCorrupt).canBreakthrough, false);
+
+    // Migration round-trip is strictly idempotent
+    const migRich2 = parseSaveJson(serializeGameStateToJson(migRich1))!;
+    assert.deepEqual(migRich2.bossCategoryKills, migRich1.bossCategoryKills);
   } finally {
     if (prevStorage === undefined) {
       delete (globalThis as { localStorage?: Storage }).localStorage;
@@ -525,8 +651,12 @@ test('B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s 
   const restoredRand = mock.method(Math, 'random', rng);
 
   try {
-    // 1. Start strictly from genuine Lv.1 -> P7 chronological runner (ZERO state injection)
-    const v2Run = runStage18_3b1_V2RealProgression(advanceClockMs, { vanillaPreP0: true });
+    // 1. Bootstrap genuine Lv.1 -> P7(R28) starting snapshot via historical-stage18.3 timeline adapter
+    //    before running real production R28 -> R29 999x3 boss kills & official attemptRealmBreakthrough
+    const v2Run = runStage18_3b1_V2RealProgression(advanceClockMs, {
+      vanillaPreP0: true,
+      breakthroughRuleMode: HISTORICAL_STAGE18_3_RULE_VERSION,
+    });
     assert.equal(v2Run.blockedOrNotes.length, 0);
     const p7 = v2Run.stages.P7;
     assert.equal(p7.realmIndex, 28);
