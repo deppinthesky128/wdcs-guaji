@@ -628,11 +628,15 @@ test('Stage 18.2 Test 8: R17 Proposal B Full 3-Config × 3-Style Feasibility & O
         sOff.activity = { type: 'combat', mapId: 'baiduan_mountain', monsterId: mobId, targetTier: mob.tier, autoContinue: false };
         const rep = calculateAndApplyOfflineProgress(sOff, 120, FIXED_RNG);
 
-        if (mobId !== 'baiduan_stone_ape' || (cfgLabel === 'CfgC' && style === 'blade')) {
+        if (
+          mobId !== 'baiduan_stone_ape' ||
+          (cfgLabel === 'CfgC' && (style === 'blade' || style === 'sword')) ||
+          (cfgLabel === 'CfgB' && style === 'blade')
+        ) {
           assert.equal(killed, true, `${cfgLabel}/${style} must kill ${mobId} online`);
           assert.ok(rep && rep.kills >= 1 && !rep.retreatedSafely, `${cfgLabel}/${style} must kill ${mobId} offline safely`);
         } else {
-          // After 2.18x boss level scaling with 0 pills, CfgA/B & non-blade die online under fixed rng=0.5 (CfgB blade clears statistically offline)
+          // After 2.18x boss level scaling with 0 pills, remaining lower-investment R17 configs die online under fixed rng=0.5
           assert.equal(died && rep !== null, true, `${cfgLabel}/${style} vs 2.18x baiduan_stone_ape (0 pills) requires pills/CfgC online`);
         }
       }

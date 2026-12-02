@@ -246,7 +246,7 @@ export const MAPS: Record<string, MapDefinition> = {
     eraId: 'luan_gu_wilderness',
     prereqMapIds: ['baiduan_mountain'],
     unlockCondition: {
-      minRealmIndex: 18,
+      minRealmIndex: 17,
       requireImmortal: true,
       requiredExplorationMapId: 'baiduan_mountain',
       requiredPlotFlags: ['flag_v1_northsea_chart'],

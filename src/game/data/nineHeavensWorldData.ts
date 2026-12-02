@@ -57,7 +57,7 @@ export const VOLUME5_MAPS: Record<string, MapDefinition> = {
     flavorText: '断壁古村间偶有额现奇纹的少年静立观望，对上界宗门既警惕又藏着难以言说的悲凉。',
     backdropImage: BAMBOO_BG_IMAGE,
     eraId: 'luan_gu_three_thousand',
-    prereqMapIds: ['xiangu_layer4_core'],
+    prereqMapIds: ['xiangu_layer1_outer'],
     regionGroup: 'nine_heavens_borderland',
     regionOrder: 1,
     regionTheme: '仙古遗民聚落 · 族谱祭坛 · 罪血初闻',

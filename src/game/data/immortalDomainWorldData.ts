@@ -285,7 +285,7 @@ export const VOLUME8_MAPS: Record<string, MapDefinition> = {
     regionTheme: '仙域古战场 · 毁灭与空间法则 · 古老仙金残料',
     worldHierarchyPath: ['仙域世界', '仙域古战场'],
     unlockCondition: {
-      minRealmIndex: 24,
+      minRealmIndex: 23,
       requireImmortal: true,
       requiredPlotFlags: ['flag_v8_ch2_orthodox_active'],
     },
@@ -319,7 +319,7 @@ export const VOLUME8_MAPS: Record<string, MapDefinition> = {
     regionTheme: '仙域终点外围 · 双线交汇线索 · 长生古路密钥',
     worldHierarchyPath: ['仙域世界', '长生古殿外围'],
     unlockCondition: {
-      minRealmIndex: 24,
+      minRealmIndex: 23,
       requireImmortal: true,
       requiredPlotFlags: ['flag_v8_ch2_orthodox_active'],
     },
@@ -525,7 +525,7 @@ export const VOLUME8_MAPS: Record<string, MapDefinition> = {
     regionTheme: '远古葬地 · 记忆碎片拼接解谜 · 冥渊古镜线索',
     worldHierarchyPath: ['葬土世界', '远古葬地'],
     unlockCondition: {
-      minRealmIndex: 24,
+      minRealmIndex: 23,
       requireImmortal: true,
       requiredPlotFlags: ['flag_v8_ch3_burial_active'],
     },
@@ -559,7 +559,7 @@ export const VOLUME8_MAPS: Record<string, MapDefinition> = {
     regionTheme: '葬王遗迹外围 · 葬王残碑映照（严禁挑战真身）',
     worldHierarchyPath: ['葬土世界', '葬王遗迹外围'],
     unlockCondition: {
-      minRealmIndex: 24,
+      minRealmIndex: 23,
       requireImmortal: true,
       requiredPlotFlags: ['flag_v8_ch3_burial_active'],
     },
@@ -593,7 +593,7 @@ export const VOLUME8_MAPS: Record<string, MapDefinition> = {
     regionTheme: '葬土核心秘境 · 生死轮回顺序解谜 · 轮回残片与生死印记',
     worldHierarchyPath: ['葬土世界', '生死轮回秘境'],
     unlockCondition: {
-      minRealmIndex: 24,
+      minRealmIndex: 23,
       requireImmortal: true,
       requiredPlotFlags: ['flag_v8_ch3_burial_active'],
     },
@@ -629,7 +629,7 @@ export const VOLUME8_MAPS: Record<string, MapDefinition> = {
     regionTheme: '双线交汇隐藏区 · 长生古路前段 · 界海初步坐标（终极古地严封）',
     worldHierarchyPath: ['仙域与葬土交汇', '长生古路·前段'],
     unlockCondition: {
-      minRealmIndex: 24,
+      minRealmIndex: 23,
       requireImmortal: true,
       requiredPlotFlags: ['flag_v8_longevity_road_unlocked'],
     },

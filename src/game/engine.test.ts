@@ -12164,3 +12164,477 @@ test('Dao Tree presets: WDCS_DAO1 share code round-trip, anti-cheat topology che
   assert.equal(newbie.daoTree!.unlockedNodeIds.length, 4);
 });
 
+test('R00->R29全境界突破传递闭包防死锁与地图/材料可达性审计（原版 + Mod全开）', () => {
+  type FlagProducer = { source: string; minRealm: number; dependsOnMaps: string[]; dependsOnFlags: string[] };
+  const flagProducers = new Map<string, FlagProducer[]>();
+  const addFlag = (flag: string, producer: FlagProducer) => {
+    const arr = flagProducers.get(flag) ?? [];
+    arr.push(producer);
+    flagProducers.set(flag, arr);
+  };
+
+  for (const n of EXPLORATION_NODES) {
+    for (const f of n.rewards.plotFlags ?? []) {
+      addFlag(f, {
+        source: `node:${n.id}@${n.mapId}`,
+        minRealm: n.minRealmIndex ?? 0,
+        dependsOnMaps: [n.mapId],
+        dependsOnFlags: n.requiredFlags ?? [],
+      });
+    }
+    if (n.puzzleId && EXPLORATION_PUZZLES[n.puzzleId]) {
+      const puz = EXPLORATION_PUZZLES[n.puzzleId];
+      for (const f of puz.rewards.plotFlags ?? []) {
+        addFlag(f, {
+          source: `puzzle:${puz.id}@${n.mapId}`,
+          minRealm: n.minRealmIndex ?? 0,
+          dependsOnMaps: [n.mapId],
+          dependsOnFlags: n.requiredFlags ?? [],
+        });
+      }
+    }
+  }
+  for (const puz of Object.values(EXPLORATION_PUZZLES)) {
+    for (const f of puz.rewards.plotFlags ?? []) {
+      addFlag(f, {
+        source: `puzzleDirect:${puz.id}@${puz.mapId}`,
+        minRealm: 0,
+        dependsOnMaps: [puz.mapId],
+        dependsOnFlags: [],
+      });
+    }
+  }
+  for (const c of HISTORICAL_CLUES) {
+    if (c.grantsPlotFlag) {
+      addFlag(c.grantsPlotFlag, {
+        source: `clue:${c.id}@${c.mapId}`,
+        minRealm: c.minRealmIndex,
+        dependsOnMaps: [c.mapId],
+        dependsOnFlags: [],
+      });
+    }
+  }
+  for (const q of QUESTS) {
+    for (const f of q.rewards.plotFlags ?? []) {
+      addFlag(f, {
+        source: `quest:${q.id}`,
+        minRealm: q.reqRealmIndex ?? 0,
+        dependsOnMaps: [],
+        dependsOnFlags: [],
+      });
+    }
+  }
+
+  // V4 - V11 system entry & chapter progression flag producers
+  addFlag('flag_v4_upper_realm_entered', {
+    source: 'system:enterUpperRealm',
+    minRealm: 19,
+    dependsOnMaps: ['kunpeng_trial_sanctum', 'region_xuan'],
+    dependsOnFlags: ['flag_v2_kunpeng_trial_cleared', 'flag_r3_xuan_cleared'],
+  });
+  addFlag('flag_v5_entered', {
+    source: 'system:enterNineHeavens',
+    minRealm: 20,
+    dependsOnMaps: ['xiangu_layer1_outer'],
+    dependsOnFlags: ['flag_v4_xiangu_l1_cleared'],
+  });
+  addFlag('flag_v5_imperial_pass_permit', {
+    source: 'system:qualifyForImperialPass',
+    minRealm: 20,
+    dependsOnMaps: ['v5_borderland_ruins'],
+    dependsOnFlags: ['flag_v5_entered'],
+  });
+  addFlag('flag_v5_oic_route_found', {
+    source: 'system:oicStage5',
+    minRealm: 21,
+    dependsOnMaps: ['v5_imperial_pass_citadel', 'v5_borderland_ruins'],
+    dependsOnFlags: ['flag_v5_imperial_pass_permit'],
+  });
+  addFlag('flag_v6_entered', {
+    source: 'system:enterExoticRealmPrelude',
+    minRealm: 21,
+    dependsOnMaps: ['v5_imperial_pass_citadel'],
+    dependsOnFlags: ['flag_v5_imperial_pass_permit'],
+  });
+  addFlag('flag_v6_exotic_border_reached', {
+    source: 'system:skyAbyss7Steps',
+    minRealm: 21,
+    dependsOnMaps: ['v6_sky_abyss_rift'],
+    dependsOnFlags: ['flag_v6_entered'],
+  });
+  addFlag('flag_v6_royal_domain_qualified', {
+    source: 'system:v6RoyalOuter',
+    minRealm: 22,
+    dependsOnMaps: ['v6_royal_outer_domain'],
+    dependsOnFlags: ['flag_v6_exotic_border_reached'],
+  });
+  addFlag('flag_v6_royal_archive_found', {
+    source: 'system:v6RoyalAncestral',
+    minRealm: 22,
+    dependsOnMaps: ['v6_royal_ancestral_ruins'],
+    dependsOnFlags: ['flag_v6_royal_domain_qualified'],
+  });
+  addFlag('flag_v7_exotic_war_prelude', {
+    source: 'system:v6Chapter4Artifact',
+    minRealm: 22,
+    dependsOnMaps: ['v6_imperial_archive_outer'],
+    dependsOnFlags: ['flag_v6_royal_archive_found'],
+  });
+  addFlag('flag_v7_entered', {
+    source: 'system:enterBorderWar',
+    minRealm: 22,
+    dependsOnMaps: ['v6_exotic_border_wastes', 'v6_imperial_archive_outer'],
+    dependsOnFlags: ['flag_v6_exotic_border_reached', 'flag_v7_exotic_war_prelude'],
+  });
+  addFlag('flag_v7_ch2_skirmish_active', {
+    source: 'system:advanceWarChapter(2)',
+    minRealm: 22,
+    dependsOnMaps: ['v7_imperial_frontline_camp'],
+    dependsOnFlags: ['flag_v7_entered'],
+  });
+  addFlag('flag_v7_ch3_crisis_active', {
+    source: 'system:advanceWarChapter(3)',
+    minRealm: 22,
+    dependsOnMaps: ['v7_supply_convoy_corridor'],
+    dependsOnFlags: ['flag_v7_ch2_skirmish_active'],
+  });
+  addFlag('flag_v7_ch4_sin_province_active', {
+    source: 'system:advanceWarChapter(4)',
+    minRealm: 22,
+    dependsOnMaps: ['v7_exotic_forward_front'],
+    dependsOnFlags: ['flag_v7_ch3_crisis_active'],
+  });
+  addFlag('flag_v7_ch5_king_shadows_active', {
+    source: 'system:advanceWarChapter(5)',
+    minRealm: 22,
+    dependsOnMaps: ['v7_sin_province_crisis_front'],
+    dependsOnFlags: ['flag_v7_ch4_sin_province_active'],
+  });
+  addFlag('flag_v8_sea_of_realms_prelude', {
+    source: 'system:advanceWarChapter(6)',
+    minRealm: 22,
+    dependsOnMaps: ['v7_post_war_relic_expanse'],
+    dependsOnFlags: ['flag_v7_ch5_king_shadows_active'],
+  });
+  addFlag('flag_v8_entered', {
+    source: 'system:enterImmortalDomain',
+    minRealm: 22,
+    dependsOnMaps: [],
+    dependsOnFlags: ['flag_v8_sea_of_realms_prelude'],
+  });
+  addFlag('flag_v8_ch2_orthodox_active', {
+    source: 'system:advanceImmortalChapter(2)',
+    minRealm: 22,
+    dependsOnMaps: ['v8_id_ancient_city'],
+    dependsOnFlags: ['flag_v8_entered'],
+  });
+  addFlag('flag_v8_ch3_burial_active', {
+    source: 'system:enterBurialGroundBranch',
+    minRealm: 22,
+    dependsOnMaps: ['v8_id_xiangu_relics'],
+    dependsOnFlags: ['flag_v8_ch2_orthodox_active'],
+  });
+  addFlag('flag_v8_longevity_road_unlocked', {
+    source: 'system:advanceImmortalChapter(5)',
+    minRealm: 23,
+    dependsOnMaps: ['v8_id_longevity_palace_outer', 'v8_bg_samsara_realm'],
+    dependsOnFlags: ['flag_v8_ch2_orthodox_active', 'flag_v8_ch3_burial_active'],
+  });
+  addFlag('flag_v9_sea_of_realms_coords', {
+    source: 'system:settleImmortalCh5Finale',
+    minRealm: 23,
+    dependsOnMaps: ['v8_longevity_ancient_road'],
+    dependsOnFlags: ['flag_v8_longevity_road_unlocked'],
+  });
+  addFlag('flag_v9_ch1_harbor_ready', {
+    source: 'system:enterSeaOfRealms',
+    minRealm: 23,
+    dependsOnMaps: [],
+    dependsOnFlags: ['flag_v9_sea_of_realms_coords'],
+  });
+  addFlag('flag_v9_ch2_first_voyage', {
+    source: 'system:advanceSeaChapter(2)',
+    minRealm: 23,
+    dependsOnMaps: ['v9_sea_harbor_prep'],
+    dependsOnFlags: ['flag_v9_ch1_harbor_ready'],
+  });
+  addFlag('flag_v9_ch3_fragments_explored', {
+    source: 'system:advanceSeaChapter(3)',
+    minRealm: 23,
+    dependsOnMaps: ['v9_sea_initial_channel'],
+    dependsOnFlags: ['flag_v9_ch2_first_voyage'],
+  });
+  addFlag('flag_v9_ch4_palaces_restored', {
+    source: 'system:advanceSeaChapter(4)',
+    minRealm: 24,
+    dependsOnMaps: ['v9_frag_time_loop', 'v9_frag_floating_isles'],
+    dependsOnFlags: ['flag_v9_ch3_fragments_explored'],
+  });
+  addFlag('flag_v9_ch5_dark_tide_weathered', {
+    source: 'system:advanceSeaChapter(5)',
+    minRealm: 25,
+    dependsOnMaps: ['v9_guiding_palace_hub'],
+    dependsOnFlags: ['flag_v9_ch4_palaces_restored'],
+  });
+  addFlag('flag_v9_ch6_dam_overlooked', {
+    source: 'system:advanceSeaChapter(6)',
+    minRealm: 26,
+    dependsOnMaps: ['v9_dark_tide_waters'],
+    dependsOnFlags: ['flag_v9_ch5_dark_tide_weathered'],
+  });
+  addFlag('flag_v10_dam_far_side_coords', {
+    source: 'system:observeDamStorm(3)',
+    minRealm: 27,
+    dependsOnMaps: ['v9_dam_frontier_overlook'],
+    dependsOnFlags: ['flag_v9_ch6_dam_overlooked'],
+  });
+  for (const step of DAM_CROSSING_STEPS) {
+    addFlag(step.grantsPlotFlag, {
+      source: `system:damStep(${step.step})`,
+      minRealm: 27,
+      dependsOnMaps: [],
+      dependsOnFlags: ['flag_v10_dam_far_side_coords'],
+    });
+  }
+  addFlag('flag_v10_dam_step_7_anchored', {
+    source: 'system:damStep7Anchored',
+    minRealm: 27,
+    dependsOnMaps: [],
+    dependsOnFlags: ['flag_v10_dam_step_7'],
+  });
+  for (const ch of VOL10_CHAPTERS) {
+    addFlag(ch.grantsPlotFlag, {
+      source: `system:vol10Ch(${ch.chapter})`,
+      minRealm: 27,
+      dependsOnMaps: ch.chapter === 1 ? [] : ['v10_dam_landing_anchor'],
+      dependsOnFlags: ch.chapter === 1 ? ['flag_v10_dam_step_7_anchored'] : ['flag_v10_ch1_dam_crossed'],
+    });
+  }
+  for (const layer of ULTIMATE_LAND_LAYERS) {
+    addFlag(layer.grantsPlotFlag, {
+      source: `system:ualLayer(${layer.layer})`,
+      minRealm: 27,
+      dependsOnMaps: ['v10_dark_deep_palaces'],
+      dependsOnFlags: ['flag_v10_ch4_deep_palaces'],
+    });
+  }
+  addFlag('flag_v11_above_heavens_coords', {
+    source: 'system:observeAboveHeavensChannel',
+    minRealm: 27,
+    dependsOnMaps: ['v10_ual_above_heavens_overlook'],
+    dependsOnFlags: ['flag_v10_ch7_above_heavens_overlook'],
+  });
+  addFlag('flag_v11_entered_above_heavens', {
+    source: 'system:enterAboveHeavens',
+    minRealm: 27,
+    dependsOnMaps: ['v10_ual_above_heavens_overlook'],
+    dependsOnFlags: ['flag_v11_above_heavens_coords'],
+  });
+  for (const pur of V11_REGION_PURIFICATIONS) {
+    addFlag(pur.grantsPlotFlagAt100, {
+      source: `system:purifyV11(${pur.mapId})`,
+      minRealm: 27,
+      dependsOnMaps: [pur.mapId],
+      dependsOnFlags: ['flag_v11_entered_above_heavens'],
+    });
+  }
+  for (const node of V11_SOURCE_NODES) {
+    addFlag(node.grantsPlotFlag, {
+      source: `system:v11Node(${node.id})`,
+      minRealm: 27,
+      dependsOnMaps: [node.mapId],
+      dependsOnFlags: ['flag_v11_entered_above_heavens'],
+    });
+  }
+  for (const st of V11_SEAL_STAGES) {
+    addFlag(st.grantsPlotFlag, {
+      source: `system:v11Seal(${st.stage})`,
+      minRealm: 27,
+      dependsOnMaps: ['v11_reflection_seal_domain'],
+      dependsOnFlags: ['flag_v11_entered_above_heavens'],
+    });
+  }
+
+  const runModeAudit = (modActive: boolean) => {
+    const label = modActive ? 'MOD_ON' : 'VANILLA';
+    const mapMin: Record<string, number> = {};
+    const unlockedMaps = new Set<string>();
+    const unlockedFlags = new Set<string>();
+    const unlockedEras = new Set<string>();
+
+    for (let r = 0; r <= 29; r++) {
+      for (let k = 0; k <= r; k++) {
+        for (const um of REALMS[k].bonuses.unlockMaps ?? []) {
+          if (!unlockedMaps.has(um)) {
+            unlockedMaps.add(um);
+            mapMin[um] = k;
+          }
+        }
+      }
+      let changed = true;
+      while (changed) {
+        changed = false;
+        if (modActive) {
+          for (const e of WORLD_ERAS) {
+            if (unlockedEras.has(e.id)) continue;
+            if ((e.unlockGate.minRealmIndex ?? 0) > r) continue;
+            if (e.unlockGate.requiredEraId && !unlockedEras.has(e.unlockGate.requiredEraId)) continue;
+            const cluesOk = (e.unlockGate.requiredClues ?? []).every((cid) => {
+              const c = HISTORICAL_CLUES.find((x) => x.id === cid);
+              return c ? c.minRealmIndex <= r && unlockedMaps.has(c.mapId) : false;
+            });
+            if (!cluesOk) continue;
+            const bossesOk = (e.unlockGate.requiredBosses ?? []).every((bid) => {
+              const b = MONSTERS[bid];
+              return b ? unlockedMaps.has(b.mapId) : false;
+            });
+            if (!bossesOk) continue;
+            unlockedEras.add(e.id);
+            changed = true;
+          }
+        }
+        for (const m of Object.values(MAPS)) {
+          if (unlockedMaps.has(m.id)) continue;
+          if (m.modId && !modActive) continue;
+          const c = m.unlockCondition;
+          if ((c.minRealmIndex ?? 0) > r) continue;
+          if (c.requireImmortal && r < 13) continue;
+          const prereqOk = (m.prereqMapIds ?? []).every((p) => {
+            const pm = MAPS[p];
+            if (pm?.modId && !modActive) return true;
+            return unlockedMaps.has(p);
+          });
+          if (!prereqOk) continue;
+          if (c.defeatBossId) {
+            const b = MONSTERS[c.defeatBossId];
+            if (b && !(b.modId && !modActive) && !unlockedMaps.has(b.mapId)) continue;
+          }
+          if (modActive) {
+            if (c.requiredEraId && !unlockedEras.has(c.requiredEraId)) continue;
+            if (c.requiredExplorationMapId && !unlockedMaps.has(c.requiredExplorationMapId)) continue;
+            if ((c.requiredPlotFlags ?? []).some((f) => !unlockedFlags.has(f))) continue;
+          }
+          unlockedMaps.add(m.id);
+          mapMin[m.id] = r;
+          changed = true;
+        }
+        for (const [flag, producers] of flagProducers.entries()) {
+          if (unlockedFlags.has(flag)) continue;
+          for (const p of producers) {
+            if (p.minRealm > r) continue;
+            if (!p.dependsOnMaps.every((dm) => unlockedMaps.has(dm))) continue;
+            if (!p.dependsOnFlags.every((df) => unlockedFlags.has(df))) continue;
+            unlockedFlags.add(flag);
+            changed = true;
+            break;
+          }
+        }
+      }
+    }
+
+    // 1. Every visible map must be reachable and have no single-map realm inversion
+    for (const m of Object.values(MAPS)) {
+      if (m.modId && !modActive) continue;
+      const eff = mapMin[m.id];
+      assert.notEqual(eff, undefined, `[${label}] Map ${m.id} must be reachable before R29`);
+      const declared = m.unlockCondition.minRealmIndex ?? (m.unlockCondition.requireImmortal ? 13 : 0);
+      assert.ok(
+        eff <= declared,
+        `[${label}] Map ${m.id} inversion: declared minRealm=${declared}, transitive effective minRealm=${eff}`
+      );
+    }
+
+    // 2. Item obtainability reachability across drops / gathering / NPC shop / sect shop / crafting
+    const itemMinRealm: Record<string, number> = {};
+    const recordItem = (id: string, r: number) => {
+      if (itemMinRealm[id] === undefined || r < itemMinRealm[id]) itemMinRealm[id] = r;
+    };
+    const gatherById = new Map(GATHERING_ACTIONS.map((g) => [g.id, g]));
+    for (const m of Object.values(MAPS)) {
+      if (m.modId && !modActive) continue;
+      const mr = mapMin[m.id];
+      for (const gid of m.gatheringIds ?? []) {
+        const g = gatherById.get(gid);
+        if (!g) continue;
+        recordItem(g.outputItemId, mr);
+        if (g.rareDrop) recordItem(g.rareDrop.itemId, mr);
+      }
+    }
+    for (const npc of Object.values(NPCS)) {
+      const mr = mapMin[npc.mapId];
+      if (mr === undefined) continue;
+      for (const si of npc.shopItems ?? []) {
+        recordItem(si.itemId, mr);
+      }
+    }
+    for (const mon of Object.values(MONSTERS)) {
+      if (mon.modId && !modActive) continue;
+      const r = mapMin[mon.mapId];
+      if (r === undefined) continue;
+      for (const d of mon.drops) recordItem(d.itemId, r);
+    }
+    for (const sect of Object.values(SECTS)) {
+      for (const si of sect.shopItems ?? []) recordItem(si.itemId, sect.reqRealmIndex);
+    }
+    let itemChanged = true;
+    let itemGuard = 0;
+    while (itemChanged && itemGuard < 10) {
+      itemChanged = false;
+      itemGuard++;
+      for (const rec of CRAFTING_RECIPES) {
+        let maxIng = 0;
+        for (const ing of rec.ingredients) {
+          maxIng = Math.max(maxIng, itemMinRealm[ing.itemId] ?? 99);
+        }
+        if (maxIng < 99 && (itemMinRealm[rec.outputItemId] === undefined || maxIng < itemMinRealm[rec.outputItemId])) {
+          itemMinRealm[rec.outputItemId] = maxIng;
+          itemChanged = true;
+        }
+      }
+    }
+
+    // 3. Verify every R00->R29 breakthrough transition (mod gates + trialBossId + requiredItems)
+    for (let r = 0; r < REALMS.length - 1; r++) {
+      const req = REALMS[r + 1].breakthroughReq;
+      if (modActive && MOD_REALM_EXPLORATION_GATES[r + 1]) {
+        const gateMap = MOD_REALM_EXPLORATION_GATES[r + 1];
+        const eff = mapMin[gateMap];
+        assert.ok(
+          eff !== undefined && eff <= r,
+          `[${label}] Breakthrough R${r}->R${r + 1} mod exploration gate ${gateMap} requires effective minRealm ${eff} > ${r}`
+        );
+      }
+      if (req.trialBossId) {
+        const boss = MONSTERS[req.trialBossId];
+        assert.ok(boss, `[${label}] Missing trialBoss definition: ${req.trialBossId}`);
+        const eff = mapMin[boss.mapId];
+        assert.ok(
+          eff !== undefined && eff <= r,
+          `[${label}] Breakthrough R${r}->R${r + 1} trialBoss ${req.trialBossId}@${boss.mapId} requires effective minRealm ${eff} > ${r}`
+        );
+      }
+      for (const it of req.requiredItems ?? []) {
+        const ir = itemMinRealm[it.itemId] ?? 99;
+        assert.ok(
+          ir <= r,
+          `[${label}] Breakthrough R${r}->R${r + 1} requiredItem ${it.itemId} only obtainable at minRealm ${ir} > ${r}`
+        );
+      }
+    }
+  };
+
+  runModeAudit(false);
+  runModeAudit(true);
+
+  // Explicit assertions for previously deadlocked / inverted nodes fixed in anti-deadlock audit
+  assert.ok((MAPS.kunpeng_nest.unlockCondition.minRealmIndex ?? 99) <= 17);
+  for (const rId of ['region_huang', 'region_huo', 'region_shi', 'region_cang', 'region_qing', 'region_lei', 'region_mo', 'region_xuan']) {
+    assert.ok((MAPS[rId].unlockCondition.minRealmIndex ?? 99) <= 19, `${rId} must be <= 19 for R19->R20`);
+  }
+  assert.deepEqual(MAPS.v5_xiangu_remnants_valley.prereqMapIds, ['xiangu_layer1_outer']);
+  for (const v7Id of ['v7_deep_ancient_battlefield', 'v7_exotic_forward_front', 'v7_sin_province_crisis_front', 'v7_post_war_relic_expanse']) {
+    assert.equal(MAPS[v7Id].unlockCondition.minRealmIndex, 22);
+  }
+});
+
+

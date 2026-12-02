@@ -125,6 +125,9 @@ function getMapCalibrationRealmIndex(map?: MapDefinition): number {
   if (map.id === 'baiduan_mountain') {
     return Math.max(17, map.recommendedRealmIndex ?? 17);
   }
+  if (map.id === 'kunpeng_nest') {
+    return Math.max(18, map.recommendedRealmIndex ?? 18);
+  }
   return Math.max(0, Math.min(29, map.unlockCondition?.minRealmIndex ?? 0));
 }
 

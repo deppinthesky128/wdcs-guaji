@@ -197,7 +197,7 @@ export const VOLUME7_MAPS: Record<string, MapDefinition> = {
     regionTheme: '特殊历史事件区 · 巨型古阵 · 历史映照 · 不朽王级残影',
     worldHierarchyPath: ['边荒战争战区', '边荒古战场深处'],
     unlockCondition: {
-      minRealmIndex: 23,
+      minRealmIndex: 22,
       requireImmortal: true,
       requiredPlotFlags: ['flag_v7_ch2_skirmish_active'],
     },
@@ -232,7 +232,7 @@ export const VOLUME7_MAPS: Record<string, MapDefinition> = {
     regionTheme: '敌对前沿战区 · 破坏敌阵 · 窃取密卷 · 精英守卫',
     worldHierarchyPath: ['边荒战争战区', '异域前沿战场'],
     unlockCondition: {
-      minRealmIndex: 23,
+      minRealmIndex: 22,
       requireImmortal: true,
       requiredPlotFlags: ['flag_v7_ch3_crisis_active'],
     },
@@ -267,7 +267,7 @@ export const VOLUME7_MAPS: Record<string, MapDefinition> = {
     regionTheme: '第四章特殊剧情战区 · 罪州烽火 · 火灵儿线索 · 外围救援',
     worldHierarchyPath: ['边荒战争战区', '罪州烽火外围战区'],
     unlockCondition: {
-      minRealmIndex: 23,
+      minRealmIndex: 22,
       requireImmortal: true,
       requiredPlotFlags: ['flag_v7_ch4_sin_province_active'],
     },
@@ -302,7 +302,7 @@ export const VOLUME7_MAPS: Record<string, MapDefinition> = {
     regionTheme: '第六章战后调查区 · 战史拼接 · 界海前奏伏笔',
     worldHierarchyPath: ['边荒战争战区', '战后遗迹'],
     unlockCondition: {
-      minRealmIndex: 23,
+      minRealmIndex: 22,
       requireImmortal: true,
       requiredPlotFlags: ['flag_v7_ch5_king_shadows_active'],
     },
