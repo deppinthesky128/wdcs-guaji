@@ -32,12 +32,11 @@ import { computeDerivedStats, getUnlockedTechniqueSlots } from './systems/statsS
 import { comprehendTalent, unlockTalent } from './systems/talentsSystem';
 import { GameState, SkillId } from './types';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const REPORT_DIR = path.resolve(__dirname, '../../docs/reports');
+import { HISTORICAL_STAGE18_3_RULE_VERSION } from './stage18_3_historical_rule_adapter';
+import { readHistoricalCsvReadOnly } from './testReportIsolation';
 
-function parseCsvRows(filePath: string): { headers: string[]; rows: Record<string, string>[] } {
-  const raw = fs.readFileSync(filePath, 'utf8').trimEnd();
+function parseCsvContentRows(rawContent: string): { headers: string[]; rows: Record<string, string>[] } {
+  const raw = rawContent.trimEnd();
   const lines = raw.split('\n');
   const splitLine = (line: string): string[] => {
     const out: string[] = [];
@@ -74,7 +73,7 @@ function parseCsvRows(filePath: string): { headers: string[]; rows: Record<strin
   return { headers, rows };
 }
 
-test('B35-R1.1-01: Audit R29 skill bridge & bossCategoryKills bridge exact before/after diff (Case A)', () => {
+test('B35-R1.1-01: Audit R29 skill bridge & bossCategoryKills bridge exact before/after diff (Case A, historical-stage18.3)', () => {
   let simNow = 1_700_000_000_000;
   const advanceClockMs = (ms: number) => {
     simNow += ms;
@@ -84,7 +83,10 @@ test('B35-R1.1-01: Audit R29 skill bridge & bossCategoryKills bridge exact befor
   const restoredRand = mock.method(Math, 'random', rng);
 
   try {
-    const v2Run = runStage18_3b1_V2RealProgression(advanceClockMs, { vanillaPreP0: true });
+    const v2Run = runStage18_3b1_V2RealProgression(advanceClockMs, {
+      vanillaPreP0: true,
+      breakthroughRuleMode: HISTORICAL_STAGE18_3_RULE_VERSION,
+    });
     assert.equal(v2Run.blockedOrNotes.length, 0);
 
     // Reproduce P2 -> Q1..Q10 replay & R29 probe state cleanly up to line 1173 of R1 test
@@ -276,23 +278,25 @@ test('B35-R1.1-01: Audit R29 skill bridge & bossCategoryKills bridge exact befor
 });
 
 test('B35-R1.1-02: Audit R1 ledger & R1.1 legitimacy matrix reclassification counts', () => {
-  const r1Legit = parseCsvRows(path.join(REPORT_DIR, 'STAGE18_3B3_5_R1_LEGITIMACY_MATRIX.csv'));
+  const r1Legit = parseCsvContentRows(readHistoricalCsvReadOnly('STAGE18_3B3_5_R1_LEGITIMACY_MATRIX.csv'));
   assert.equal(r1Legit.rows.length, 89);
 
-  const r1Build = parseCsvRows(path.join(REPORT_DIR, 'STAGE18_3B3_5_R1_BUILD_MATRIX.csv'));
+  const r1Build = parseCsvContentRows(readHistoricalCsvReadOnly('STAGE18_3B3_5_R1_BUILD_MATRIX.csv'));
   assert.equal(r1Build.rows.length, 57);
   const synCapRows = r1Build.rows.filter((r) => r.tier_profile === 'synthetic_cap_t3');
   assert.equal(synCapRows.length, 9, 'R1_BUILD_MATRIX must contain 9 synthetic_cap_t3 rows across 3 style groups');
 
-  const ledger = parseCsvRows(path.join(REPORT_DIR, 'STAGE18_3B3_5_R1_REAL_KILL_EVENT_LEDGER.csv'));
+  const ledger = parseCsvContentRows(
+    readHistoricalCsvReadOnly('STAGE18_3B3_5_R1_REAL_KILL_EVENT_LEDGER.csv', {
+      preferCommittedHeadIfPreDirty: true,
+    })
+  );
   assert.equal(ledger.rows.length, 443);
   assert.equal(ledger.rows.filter((r) => r.bigint_conserved === 'true').length, 443);
   assert.equal(ledger.rows.filter((r) => r.triggered_catchup === 'true').length, 404);
   assert.equal(ledger.rows.filter((r) => r.overflow_xp_after !== '0').length, 0);
 
-  const r11Path = path.join(REPORT_DIR, 'STAGE18_3B3_5_R1_1_LEGITIMACY_MATRIX.csv');
-  assert.equal(fs.existsSync(r11Path), true, 'Missing STAGE18_3B3_5_R1_1_LEGITIMACY_MATRIX.csv');
-  const r11 = parseCsvRows(r11Path);
+  const r11 = parseCsvContentRows(readHistoricalCsvReadOnly('STAGE18_3B3_5_R1_1_LEGITIMACY_MATRIX.csv'));
   assert.deepEqual(r11.headers, r1Legit.headers, 'R1.1 legitimacy matrix must keep all 15 required columns');
   assert.equal(r11.rows.length, 89, 'R1.1 legitimacy matrix must cover all 89 baseline/R1 rows');
 

@@ -197,6 +197,33 @@ export const CultivationView: React.FC<CultivationViewProps> = ({
                           </button>
                         )}
                       </div>
+                      {!c.met && c.bossCategory && (
+                        <div className="w-full flex flex-wrap items-center gap-1.5 pt-1 text-[11px]">
+                          {c.bossCategoryMissingConfig ? (
+                            <span className="text-[#E07A68] font-medium">
+                              配置异常：当前模式下未找到当前境界可挑战的【{c.bossCategoryLabel ?? c.bossCategory}】首领来源。
+                            </span>
+                          ) : (
+                            c.bossCategorySources?.map((src) => (
+                              <button
+                                key={`${src.mapId}:${src.bossId}`}
+                                type="button"
+                                data-testid={`breakthrough-boss-source-${c.bossCategory}-${src.bossId}`}
+                                onClick={() => onGoToTrialBoss(src.bossId, src.mapId)}
+                                className={`px-2 py-0.5 rounded-xs border transition-colors cursor-pointer whitespace-nowrap ${
+                                  src.mapUnlocked
+                                    ? 'bg-[#2A181B] text-[#F0A498] border-[#B84A39]/55 hover:bg-[#B84A39] hover:text-[#F5EFE3]'
+                                    : 'bg-[#1D2029] text-[#A8A090] border-[#E8E2D5]/15 hover:text-[#E2C896] hover:border-[#C9A96E]/45'
+                                }`}
+                              >
+                                {src.mapUnlocked
+                                  ? `前往【${src.mapName}】挑战【${src.bossName}】`
+                                  : `需解锁【${src.mapName}】挑战【${src.bossName}】`}
+                              </button>
+                            ))
+                          )}
+                        </div>
+                      )}
                     </li>
                   );
                 })}

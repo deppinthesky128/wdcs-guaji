@@ -1,6 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 
+import { CultivationView } from '../components/CultivationView';
+import {
+  ALL_BOSS_CATEGORIES,
+  BOSS_CATEGORY_LABELS,
+  createInitialBossCategoryKills,
+  getBreakthroughBossSourcesForCategory,
+  migrateBossCategoryKillsFromCodex,
+  MOD_REALM_BOSS_CATEGORY_MAP,
+  recordBossCategoryKill,
+  resolveBossCategory,
+  VANILLA_BOSS_CATEGORY_FALLBACK,
+} from './systems/bossCategorySystem';
 import {
   getElementCombatMultiplier,
   getSpiritRootCultivationBonus,
@@ -77,8 +91,10 @@ import {
   exportSaveJson,
   importEncryptedSave,
   isEncryptedSaveToken,
+  loadGameFromStorage,
   parseSaveJson,
   saveGameToStorage,
+  serializeGameStateToJson,
 } from './systems/saveSystem';
 import { decryptSavePayload } from './systems/saveCrypto';
 import {
@@ -480,7 +496,7 @@ import { CRAFTING_RECIPES, GATHERING_ACTIONS, SKILLS } from './data/skills';
 import { MAPS, MONSTERS, NPCS } from './data/maps';
 import { HISTORICAL_CLUES, LEGEND_CHARACTERS, WORLD_ERAS } from './data/worldLore';
 import { formatCompactCn } from './format';
-import { GameState } from './types';
+import { BossCategory, GameState } from './types';
 import {
   claimCharacterInheritance,
   claimCharacterVisitQuest,
@@ -2943,6 +2959,10 @@ test('Stage 7 Technique 100-Level Escalation, Exact 240h Qi/Five-Elements Traini
   }
   // Satisfy 99,999 boss kills per tier (also satisfies UEX quasidi: 100 boss category gate)
   state.bossCategoryKills = {
+    zhenxian: 0,
+    jinxian: 0,
+    taiyi: 0,
+    daluo: 0,
     xianzun: 99999,
     xianwang: 99999,
     quasidi: 99999,
@@ -12636,5 +12656,560 @@ test('R00->R29全境界突破传递闭包防死锁与地图/材料可达性审�
     assert.equal(MAPS[v7Id].unlockCondition.minRealmIndex, 22);
   }
 });
+
+// ============================================================================
+// High-Realm Breakthrough: R22-R28 BossCategory 99-Kill Threshold (Sections 10.1-10.6)
+// ============================================================================
+
+test('R22-R28 10.1: Unified resolveBossCategory priority, Mod bounds, labels, and original-work protection', () => {
+  // 1. All 10 categories & Chinese labels complete without blank / undefined / raw English ID
+  assert.equal(ALL_BOSS_CATEGORIES.length, 10);
+  const expectedLabels: Record<string, string> = {
+    zhenxian: '真仙级首领',
+    jinxian: '金仙级首领',
+    taiyi: '太乙金仙级首领',
+    daluo: '大罗金仙级首领',
+    xianzun: '仙尊级首领',
+    xianwang: '仙王级首领',
+    quasidi: '准仙帝级首领',
+    xiandi: '仙帝级首领',
+    jidao: '祭道级首领',
+    beyond_jidao: '祭道之上级首领',
+  };
+  for (const cat of ALL_BOSS_CATEGORIES) {
+    assert.equal(BOSS_CATEGORY_LABELS[cat], expectedLabels[cat]);
+  }
+
+  // 2. Non-boss entities always return undefined (even if modId or high-realm map)
+  const sampleNormal = { ...MONSTERS.exotic_warlord, tier: 'normal' as const };
+  const sampleElite = { ...MONSTERS.exotic_warlord, tier: 'elite' as const };
+  const sampleTreasure = { ...MONSTERS.jade_spirit_fox, tier: 'treasure' as const, modId: 'perfect_zhetian' as const, mapId: 'imperial_pass' };
+  assert.equal(resolveBossCategory(sampleNormal), undefined);
+  assert.equal(resolveBossCategory(sampleElite), undefined);
+  assert.equal(resolveBossCategory(sampleTreasure), undefined);
+  assert.equal(resolveBossCategory(null), undefined);
+
+  // 3. Explicit bossCategory takes highest priority over map recommendedRealmIndex & vanilla fallback
+  const overrideBoss = {
+    ...MONSTERS.exotic_supreme_projection,
+    bossCategory: 'quasidi' as const,
+  };
+  assert.equal(resolveBossCategory(overrideBoss), 'quasidi');
+
+  // 4. Five Vanilla fallback bosses exact mapping
+  assert.deepEqual(Object.keys(VANILLA_BOSS_CATEGORY_FALLBACK).sort(), [
+    'anlan_projection',
+    'dark_quasi_emperor_echo',
+    'exotic_supreme_projection',
+    'forbidden_zone_shadow',
+    'sea_king_remnant',
+  ]);
+  assert.equal(resolveBossCategory(MONSTERS.exotic_supreme_projection), 'zhenxian');
+  assert.equal(resolveBossCategory(MONSTERS.anlan_projection), 'zhenxian');
+  assert.equal(resolveBossCategory(MONSTERS.forbidden_zone_shadow), 'jinxian');
+  assert.equal(resolveBossCategory(MONSTERS.sea_king_remnant), 'taiyi');
+  assert.equal(resolveBossCategory(MONSTERS.dark_quasi_emperor_echo), 'daluo');
+
+  // 5. Real Mod bosses without explicit bossCategory auto-map across R22..R27
+  assert.equal(resolveBossCategory(MONSTERS.boss_v5_ab_remnant_commander), 'zhenxian'); // rec:22
+  assert.equal(resolveBossCategory(MONSTERS.boss_v6_ro_outer_champion), 'jinxian');    // rec:23
+  assert.equal(resolveBossCategory(MONSTERS.boss_v7_db_besieger_chief), 'taiyi');       // rec:24
+  assert.equal(resolveBossCategory(MONSTERS.boss_v8_lr_front_keeper), 'daluo');         // rec:25
+  assert.equal(resolveBossCategory(MONSTERS.boss_v9_dt_tide_harbinger), 'xianzun');     // rec:26
+  assert.equal(resolveBossCategory(MONSTERS.boss_v10_cb_ridge_warden), 'xianwang');     // rec:27
+
+  // Synthetic Mod bosses on R22..R29 maps map identically via MOD_REALM_BOSS_CATEGORY_MAP
+  const customMaps = { ...MAPS };
+  for (let r = 22; r <= 29; r++) {
+    const mapId = `syn_mod_map_r${r}`;
+    customMaps[mapId] = {
+      ...MAPS.imperial_pass,
+      id: mapId,
+      modId: 'perfect_zhetian',
+      recommendedRealmIndex: r,
+    };
+    const synModBoss = {
+      ...MONSTERS.boss_v5_ab_remnant_commander,
+      id: `syn_mod_boss_r${r}`,
+      mapId,
+      modId: 'perfect_zhetian' as const,
+      bossCategory: undefined,
+    };
+    assert.equal(resolveBossCategory(synModBoss, customMaps), MOD_REALM_BOSS_CATEGORY_MAP[r]);
+  }
+
+  // 6. Unknown map / invalid recommendedRealmIndex -> undefined
+  assert.equal(
+    resolveBossCategory({ ...MONSTERS.boss_v5_ab_remnant_commander, mapId: 'non_existent_map' }, customMaps),
+    undefined
+  );
+  for (const badRealm of [19, 21, 30, -1, Number.NaN, 22.5]) {
+    const badMapId = `syn_bad_map_${String(badRealm)}`;
+    customMaps[badMapId] = { ...MAPS.imperial_pass, id: badMapId, recommendedRealmIndex: badRealm };
+    assert.equal(
+      resolveBossCategory({ ...MONSTERS.boss_v5_ab_remnant_commander, mapId: badMapId }, customMaps),
+      undefined
+    );
+  }
+
+  // 7. Unclassified Vanilla boss (!monster.modId) NEVER hijacked even on R22+ map
+  assert.equal(resolveBossCategory(MONSTERS.xiangu_war_remnant), undefined);
+  assert.equal(resolveBossCategory(MONSTERS.corpse_emperor_remnant), undefined);
+  assert.equal(resolveBossCategory(MONSTERS.kunpeng_remnant), undefined);
+  assert.equal(
+    resolveBossCategory({
+      ...MONSTERS.xiangu_war_remnant,
+      id: 'vanilla_untagged_r22_boss',
+      mapId: 'syn_mod_map_r22',
+      modId: undefined,
+      bossCategory: undefined,
+    }, customMaps),
+    undefined
+  );
+
+  // 8. Protected original-work Sovereign contracts remain unchallengeable (challengeable === false)
+  assert.equal(EXOTIC_MANIFESTATION_LAYERS[EXOTIC_MANIFESTATION_LAYERS.length - 1].challengeableInVol6, false);
+  for (const profile of Object.values(IMMORTAL_KING_TRUE_PROFILES)) {
+    assert.equal(profile.challengeable, false);
+  }
+});
+
+test('R22-R28 10.2: Breakthrough gates R23-R28, UI React SSR guidance, and R29 999x3 preservation', () => {
+  const expectedGates: Array<[number, BossCategory]> = [
+    [23, 'zhenxian'],
+    [24, 'jinxian'],
+    [25, 'taiyi'],
+    [26, 'daluo'],
+    [27, 'xianzun'],
+    [28, 'xianwang'],
+  ];
+
+  // Exact config verification for R00..R29
+  for (let r = 0; r <= 22; r++) {
+    assert.equal(REALMS[r].breakthroughReq.requiredBossCategoryKills, undefined);
+  }
+  for (const [targetIdx, cat] of expectedGates) {
+    assert.deepEqual(REALMS[targetIdx].breakthroughReq.requiredBossCategoryKills, { [cat]: 99 });
+  }
+  assert.deepEqual(REALMS[29].breakthroughReq.requiredBossCategoryKills, {
+    xianzun: 999,
+    xianwang: 999,
+    quasidi: 999,
+  });
+
+  const prepareReadyForTarget = (targetIdx: number, modEnabled: boolean) => {
+    const s = createInitialGameState(`破境验证_${targetIdx}_${modEnabled ? 'Mod' : 'Vanilla'}`, 1_700_000_000_000);
+    s.stage = 'immortal';
+    s.spiritRoot.awakened = true;
+    s.realmIndex = targetIdx - 1;
+    toggleModPack(s, 'perfect_zhetian', modEnabled);
+    if (modEnabled) {
+      s.lore.unlockedEras = [
+        'mortal_jianghu',
+        'luan_gu_wilderness',
+        'luan_gu_three_thousand',
+        'luan_gu_sea_of_realms',
+        'zhetian_beidou',
+        'zhetian_endgame',
+      ];
+    }
+    syncUnlockedMaps(s);
+    const req = REALMS[targetIdx].breakthroughReq;
+    s.cultivationXp = req.cultivationXp;
+    for (const ir of req.requiredItems ?? []) {
+      addItemToInventory(s, ir.itemId, ir.count);
+    }
+    for (const [sk, lv] of Object.entries(req.requiredSkills ?? {})) {
+      if (lv) s.skills[sk as keyof typeof s.skills].level = Math.max(s.skills[sk as keyof typeof s.skills].level, lv);
+    }
+    if (req.trialBossId && !s.defeatedBosses.includes(req.trialBossId)) {
+      s.defeatedBosses.push(req.trialBossId);
+    }
+    if (modEnabled && MOD_REALM_EXPLORATION_GATES[targetIdx]) {
+      const gateMap = MOD_REALM_EXPLORATION_GATES[targetIdx];
+      for (const n of EXPLORATION_NODES.filter((node) => node.mapId === gateMap)) {
+        if (!s.exploration!.completedNodes.includes(n.id)) s.exploration!.completedNodes.push(n.id);
+      }
+    }
+    return s;
+  };
+
+  for (const [targetIdx, reqCat] of expectedGates) {
+    const s = prepareReadyForTarget(targetIdx, false);
+    const otherCats = ALL_BOSS_CATEGORIES.filter((c) => c !== reqCat);
+    for (const oc of otherCats) s.bossCategoryKills[oc] = 999;
+
+    // 0 kills (+999 on all irrelevant categories) -> blocked
+    s.bossCategoryKills[reqCat] = 0;
+    const chk0 = checkBreakthroughRequirements(s);
+    assert.equal(chk0.canBreakthrough, false);
+    assert.equal(attemptRealmBreakthrough(s).ok, false);
+    const bossCheck0 = chk0.checks.find((c) => c.bossCategory === reqCat);
+    assert.ok(bossCheck0);
+    assert.equal(bossCheck0!.met, false);
+    assert.equal(bossCheck0!.detail, '0 / 99');
+    assert.ok((bossCheck0!.bossCategorySources?.length ?? 0) >= 1);
+
+    // 98 kills -> still blocked
+    s.bossCategoryKills[reqCat] = 98;
+    assert.equal(checkBreakthroughRequirements(s).canBreakthrough, false);
+    assert.equal(attemptRealmBreakthrough(s).ok, false);
+
+    // Missing pill with 99 kills -> still blocked (cannot bypass original gates!)
+    s.bossCategoryKills[reqCat] = 99;
+    const reqItem = REALMS[targetIdx].breakthroughReq.requiredItems?.[0];
+    if (reqItem) {
+      const noPill = prepareReadyForTarget(targetIdx, false);
+      noPill.inventory = noPill.inventory.filter((it) => it.itemId !== reqItem.itemId);
+      noPill.bossCategoryKills[reqCat] = 99;
+      assert.equal(attemptRealmBreakthrough(noPill).ok, false);
+    }
+
+    // Exact 99 kills -> passes and breakthrough preserves cumulative counts!
+    const chk99 = checkBreakthroughRequirements(s);
+    assert.equal(chk99.canBreakthrough, true, chk99.reasons.join('; '));
+    const bt = attemptRealmBreakthrough(s);
+    assert.equal(bt.ok, true, bt.reason);
+    assert.equal(s.realmIndex, targetIdx);
+    assert.equal(s.bossCategoryKills[reqCat], 99);
+    for (const oc of otherCats) assert.equal(s.bossCategoryKills[oc], 999);
+
+    // >= 100 kills also satisfies requirement
+    const s100 = prepareReadyForTarget(targetIdx, false);
+    s100.bossCategoryKills[reqCat] = 100;
+    assert.equal(checkBreakthroughRequirements(s100).canBreakthrough, true);
+  }
+
+  // React SSR UI check for 真仙 (12/99 vs 99/99)
+  const uiState12 = prepareReadyForTarget(23, false);
+  uiState12.bossCategoryKills.zhenxian = 12;
+  const html12 = renderToStaticMarkup(
+    React.createElement(CultivationView, {
+      state: uiState12,
+      stats: computeDerivedStats(uiState12),
+      onStartCultivate: () => {},
+      onStartImmortalBranchTrain: () => {},
+      onStopCultivate: () => {},
+      onAttemptBreakthrough: () => {},
+      onRefineRoot: () => {},
+      onGoToItemSource: () => {},
+      onGoToTrialBoss: () => {},
+    })
+  );
+  assert.ok(html12.includes('真仙级首领'));
+  assert.ok(html12.includes('12 / 99'));
+  assert.ok(html12.includes('前往【天穹雄关】挑战【域外天尊投影】'));
+
+  uiState12.bossCategoryKills.zhenxian = 99;
+  const html99 = renderToStaticMarkup(
+    React.createElement(CultivationView, {
+      state: uiState12,
+      stats: computeDerivedStats(uiState12),
+      onStartCultivate: () => {},
+      onStartImmortalBranchTrain: () => {},
+      onStopCultivate: () => {},
+      onAttemptBreakthrough: () => {},
+      onRefineRoot: () => {},
+      onGoToItemSource: () => {},
+      onGoToTrialBoss: () => {},
+    })
+  );
+  assert.ok(html99.includes('已达成 · 99 / 99'));
+
+  // R29 preserves independent 999x3 AND gate (1/3 or 2/3 fails, 3/3 passes)
+  const r29 = createInitialGameState('仙帝三重门槛', 1_700_000_000_000);
+  r29.stage = 'immortal';
+  r29.spiritRoot.awakened = true;
+  r29.realmIndex = 28;
+  const r29Req = REALMS[29].breakthroughReq;
+  r29.cultivationXp = r29Req.cultivationXp * 2;
+  for (const ir of r29Req.requiredItems ?? []) addItemToInventory(r29, ir.itemId, ir.count);
+  for (const skId of Object.keys(r29.skills)) r29.skills[skId as keyof typeof r29.skills].level = 99;
+  for (const bId of [
+    'anlan_projection',
+    'dark_quasi_emperor_echo',
+    'corpse_emperor_remnant',
+    ...ENDGAME_TIER_BOSS_IDS.xianzun,
+    ...ENDGAME_TIER_BOSS_IDS.xianwang,
+    ...ENDGAME_TIER_BOSS_IDS.quasidi,
+  ]) {
+    if (!r29.defeatedBosses.includes(bId)) r29.defeatedBosses.push(bId);
+  }
+  for (const tid of Object.keys(TECHNIQUES).slice(0, 5)) {
+    r29.techniques[tid] = { id: tid, level: 90, proficiency: 0, equipped: false };
+  }
+  r29.bossCategoryKills.xianzun = 999;
+  r29.bossCategoryKills.xianwang = 999;
+  r29.bossCategoryKills.quasidi = 150; // enough for UEX (100) but < 999
+  for (const t of TALENT_LIST.filter((x) => !x.modId && x.tier === 'EX+++').slice(0, 10)) {
+    unlockTalent(r29, t.id);
+    r29.talents.entries[t.id].comprehension = 100;
+  }
+  unlockTalent(r29, 'tal_base_uex_primordial_origin');
+  assert.equal(checkBreakthroughRequirements(r29).canBreakthrough, false);
+  r29.bossCategoryKills.xianzun = 999;
+  r29.bossCategoryKills.xianwang = 998;
+  r29.bossCategoryKills.quasidi = 999;
+  assert.equal(checkBreakthroughRequirements(r29).canBreakthrough, false);
+  r29.bossCategoryKills.xianwang = 999;
+  assert.equal(attemptRealmBreakthrough(r29).ok, true);
+  assert.equal(r29.realmIndex, 29);
+});
+
+test('R22-R28 10.3: Dual-mode (Vanilla Mod OFF & Mod ON) R22-R27 reachable & repeatable Boss paths', () => {
+  const requirementsByRealm: Array<[number, BossCategory]> = [
+    [22, 'zhenxian'],
+    [23, 'jinxian'],
+    [24, 'taiyi'],
+    [25, 'daluo'],
+    [26, 'xianzun'],
+    [27, 'xianwang'],
+  ];
+
+  for (const modEnabled of [false, true]) {
+    for (const [realmIdx, reqCat] of requirementsByRealm) {
+      const s = createInitialGameState(`可达性_${modEnabled ? 'Mod' : 'Vanilla'}_${realmIdx}`, 1_700_000_000_000);
+      s.stage = 'immortal';
+      s.spiritRoot.awakened = true;
+      s.realmIndex = realmIdx;
+      toggleModPack(s, 'perfect_zhetian', modEnabled);
+      if (modEnabled) {
+        // Simulate legal pre-R22 Mod storyline milestones (V1 stone_village flag + great_wilderness exploration) and eras up to realmIdx
+        if (!s.lore.plotFlags.includes('flag_v1_relic_resonance')) {
+          s.lore.plotFlags.push('flag_v1_relic_resonance');
+        }
+        for (const n of EXPLORATION_NODES.filter((node) => node.mapId === 'great_wilderness')) {
+          if (!s.exploration!.completedNodes.includes(n.id)) {
+            s.exploration!.completedNodes.push(n.id);
+          }
+        }
+        s.lore.unlockedEras = ['mortal_jianghu', 'luan_gu_wilderness', 'luan_gu_three_thousand', 'luan_gu_sea_of_realms'];
+        if (realmIdx >= 23) s.lore.unlockedEras.push('zhetian_beidou');
+        if (realmIdx >= 27) s.lore.unlockedEras.push('zhetian_endgame');
+      }
+      syncUnlockedMaps(s);
+
+      const sources = getBreakthroughBossSourcesForCategory(s, reqCat).filter((src) => src.mapUnlocked);
+      assert.ok(
+        sources.length >= 1,
+        `[${modEnabled ? 'Mod' : 'Vanilla'}] R${realmIdx} (${reqCat}) must have at least 1 unlocked reachable boss`
+      );
+      for (const src of sources) {
+        const mob = MONSTERS[src.bossId];
+        const map = MAPS[src.mapId];
+        assert.ok(mob && mob.tier === 'boss');
+        assert.ok(map);
+        assert.equal(resolveBossCategory(mob), reqCat);
+        assert.ok((map.unlockCondition.minRealmIndex ?? 0) <= realmIdx);
+        assert.ok(s.unlockedMaps.includes(src.mapId));
+        assert.equal(checkBossAvailability(s, mob, 1_700_000_000_000).available, true);
+      }
+    }
+  }
+});
+
+test('R22-R28 10.4: Online and Offline unified counting, dedup, defeat guard, and multi-boss summation', () => {
+  const prepareHunter = (name: string) => {
+    const s = createInitialGameState(name, 1_700_000_000_000);
+    s.stage = 'immortal';
+    s.spiritRoot.awakened = true;
+    s.realmIndex = 24;
+    s.baseAttributes = {
+      strength: 1e7,
+      agility: 1e7,
+      constitution: 1e7,
+      boneRoot: 1e7,
+      comprehension: 1e7,
+    };
+    s.currentHp = computeDerivedStats(s).maxHp;
+    syncUnlockedMaps(s);
+    return s;
+  };
+
+  // 1. Online defeat increments category count once & ignores cooldown ticks / normal mobs
+  const onlineOne = prepareHunter('在线单杀');
+  assert.equal(startCombatActivity(onlineOne, 'imperial_pass', 'exotic_supreme_projection', false).ok, true);
+  let killedOnline = false;
+  for (let i = 0; i < 60 && !killedOnline; i++) {
+    const step = tickCombat(onlineOne, 0.5, () => 0.5);
+    if (step.killed) killedOnline = true;
+  }
+  assert.equal(killedOnline, true);
+  assert.equal(onlineOne.bossCategoryKills.zhenxian, 1);
+  // Extra ticks after boss died / retreated cannot double-count
+  tickCombat(onlineOne, 1.0, () => 0.5);
+  tickCombat(onlineOne, 1.0, () => 0.5);
+  assert.equal(onlineOne.bossCategoryKills.zhenxian, 1);
+
+  // 2. Combat failure (player death) NEVER increments bossCategoryKills
+  const failOnline = prepareHunter('挑战失败');
+  failOnline.realmIndex = 0;
+  failOnline.stage = 'mortal';
+  failOnline.baseAttributes = { strength: 1, agility: 1, constitution: 1, boneRoot: 1, comprehension: 1 };
+  failOnline.currentHp = 1;
+  assert.equal(startCombatActivity(failOnline, 'imperial_pass', 'exotic_supreme_projection', false).ok, true);
+  for (let i = 0; i < 60 && failOnline.activity.type === 'combat'; i++) {
+    tickCombat(failOnline, 1.0, () => 0.5);
+  }
+  assert.equal(failOnline.bossCategoryKills.zhenxian, 0);
+
+  // 3. Normal / elite monster kill NEVER increments any BossCategory
+  assert.equal(startCombatActivity(onlineOne, 'imperial_pass', 'exotic_warlord', false).ok, true);
+  for (let i = 0; i < 60 && onlineOne.activity.type === 'combat'; i++) {
+    tickCombat(onlineOne, 0.5, () => 0.5);
+  }
+  assert.equal(onlineOne.bossCategoryKills.zhenxian, 1);
+
+  // 4. Direct online vs offline parity across R22-R25 bosses (10 kills each -> exact +10)
+  const onlinePar = prepareHunter('在线10次');
+  const offlinePar = prepareHunter('离线10次');
+  for (let k = 0; k < 10; k++) {
+    onlinePar.bossRespawns.exotic_supreme_projection = 0;
+    assert.equal(startCombatActivity(onlinePar, 'imperial_pass', 'exotic_supreme_projection', false).ok, true);
+    let done = false;
+    for (let t = 0; t < 40 && !done; t++) {
+      if (tickCombat(onlinePar, 0.5, () => 0.5).killed) done = true;
+    }
+    assert.equal(done, true);
+
+    offlinePar.bossRespawns.exotic_supreme_projection = 0;
+    offlinePar.currentHp = computeDerivedStats(offlinePar).maxHp;
+    assert.equal(startCombatActivity(offlinePar, 'imperial_pass', 'exotic_supreme_projection', true).ok, true);
+    const rep = calculateAndApplyOfflineProgress(offlinePar, 3600, () => 0.5);
+    assert.equal(rep?.kills, 1);
+    const beforeDup = offlinePar.bossCategoryKills.zhenxian;
+    // Immediate repeat offline call without restarting cannot double-apply kills
+    const repDup = calculateAndApplyOfflineProgress(offlinePar, 3600, () => 0.5);
+    assert.equal(repDup?.kills, 0);
+    assert.equal(offlinePar.bossCategoryKills.zhenxian, beforeDup);
+  }
+  assert.equal(onlinePar.bossCategoryKills.zhenxian, 10);
+  assert.equal(offlinePar.bossCategoryKills.zhenxian, 10);
+
+  // Offline kills for R23 (jinxian), R24 (taiyi), R25 (daluo)
+  for (const [reqRealm, mapId, bossId, cat] of [
+    [27, 'zhetian_forbidden_zones', 'forbidden_zone_shadow', 'jinxian'],
+    [28, 'sea_of_realms', 'sea_king_remnant', 'taiyi'],
+    [29, 'sea_of_realms', 'dark_quasi_emperor_echo', 'daluo'],
+  ] as const) {
+    offlinePar.realmIndex = reqRealm;
+    offlinePar.currentHp = computeDerivedStats(offlinePar).maxHp;
+    syncUnlockedMaps(offlinePar);
+    offlinePar.bossRespawns[bossId] = 0;
+    assert.equal(startCombatActivity(offlinePar, mapId, bossId, false).ok, true);
+    const rep = calculateAndApplyOfflineProgress(offlinePar, 3600, () => 0.5);
+    assert.equal(rep?.kills, 1, `Expected offline 1 kill for ${bossId}, got ${rep?.kills} (${rep?.retreatReason ?? rep?.activitySummary})`);
+    assert.equal(offlinePar.bossCategoryKills[cat], 1);
+  }
+
+  // 5. Same category across multiple bosses sums to 99 (30 + 40 + 29 = 99) -> unlocks breakthrough!
+  const multiBoss = prepareHunter('多首领累加');
+  multiBoss.realmIndex = 22;
+  multiBoss.cultivationXp = REALMS[23].breakthroughReq.cultivationXp;
+  addItemToInventory(multiBoss, 'pill_golden_immortal', 1);
+  for (let i = 0; i < 30; i++) recordBossCategoryKill(multiBoss, MONSTERS.exotic_supreme_projection, 1);
+  for (let i = 0; i < 40; i++) recordBossCategoryKill(multiBoss, MONSTERS.anlan_projection, 1);
+  recordBossCategoryKill(multiBoss, MONSTERS.boss_v5_ab_remnant_commander, 29);
+  assert.equal(multiBoss.bossCategoryKills.zhenxian, 99);
+  assert.equal(attemptRealmBreakthrough(multiBoss).ok, true);
+  assert.equal(multiBoss.realmIndex, 23);
+});
+
+test('R22-R28 10.5 & 10.6: Idempotent legacy save migration, 10-category defaults, BigInt pets, and Mod freeze regression', () => {
+  // 1. Fresh state initializes all 10 keys to 0
+  const fresh = createInitialGameState('新档初始化', 1_700_000_000_000);
+  assert.deepEqual(fresh.bossCategoryKills, createInitialBossCategoryKills());
+  for (const cat of ALL_BOSS_CATEGORIES) {
+    assert.equal(fresh.bossCategoryKills[cat], 0);
+  }
+
+  // 2. Legacy save missing entire bossCategoryKills + mixed codex.monsters (normal + multiple same-cat bosses)
+  const rawObj = JSON.parse(serializeGameStateToJson(createInitialGameState('极老档', 1_700_000_000_000)));
+  rawObj.realmIndex = 22;
+  delete rawObj.bossCategoryKills;
+  rawObj.codex.monsters = {
+    bamboo_rabbit: 500, // normal mob -> ignored!
+    exotic_supreme_projection: 45,
+    anlan_projection: 54, // 45 + 54 = 99 zhenxian!
+    forbidden_zone_shadow: 17,
+    xiangu_war_remnant: 88, // unclassified vanilla boss -> not mapped
+  };
+  const mig1 = parseSaveJson(JSON.stringify(rawObj))!;
+  assert.ok(mig1);
+  assert.equal(mig1.realmIndex, 22); // migration never alters realm
+  assert.equal(mig1.bossCategoryKills.zhenxian, 99);
+  assert.equal(mig1.bossCategoryKills.jinxian, 17);
+  assert.equal(mig1.bossCategoryKills.taiyi, 0);
+  assert.equal(mig1.bossCategoryKills.daluo, 0);
+
+  // 3. Idempotent reload twice -> exact same counts (no double addition!)
+  const mig2 = parseSaveJson(serializeGameStateToJson(mig1))!;
+  assert.deepEqual(mig2.bossCategoryKills, mig1.bossCategoryKills);
+
+  // 4. Existing count > codex total stays high; existing count < codex total takes Math.max; partial keys + corrupt values sanitized
+  const partialObj = JSON.parse(serializeGameStateToJson(createInitialGameState('半迁移老档', 1_700_000_000_000)));
+  partialObj.bossCategoryKills = {
+    zhenxian: -7,
+    jinxian: Number.NaN,
+    taiyi: 'bad_str',
+    xianzun: 999,
+    xianwang: 500,
+    quasidi: 999,
+  };
+  partialObj.codex.monsters = {
+    end_xianzun_1: 120,  // < 999 -> keep 999!
+    end_xianwang_1: 800, // > 500 -> backfill Math.max = 800 (NOT 1300)!
+    sea_king_remnant: 66.9, // fractional -> floor 66
+    dark_quasi_emperor_echo: null,
+  };
+  partialObj.pets = {
+    activePetId: 'pet_iron_ape',
+    owned: {
+      pet_iron_ape: { id: 'pet_iron_ape', level: 5, xp: '1234567890123456789012345', stageTier: 1 },
+    },
+  };
+  const migPartial = parseSaveJson(JSON.stringify(partialObj))!;
+  assert.equal(migPartial.bossCategoryKills.zhenxian, 0);
+  assert.equal(migPartial.bossCategoryKills.jinxian, 0);
+  assert.equal(migPartial.bossCategoryKills.taiyi, 66);
+  assert.equal(migPartial.bossCategoryKills.xianzun, 999);
+  assert.equal(migPartial.bossCategoryKills.xianwang, 800);
+  assert.equal(migPartial.bossCategoryKills.quasidi, 999);
+  assert.equal(migPartial.bossCategoryKills.daluo, 0);
+  assert.equal(typeof migPartial.pets.owned.pet_iron_ape.xp, 'bigint');
+  assert.ok(migPartial.pets.owned.pet_iron_ape.xp > BigInt(Number.MAX_SAFE_INTEGER));
+
+  // Encrypted save round-trip preserves all 10 categories & idempotent migration
+  const enc = exportEncryptedSave(migPartial);
+  const imp = importEncryptedSave(enc);
+  assert.equal(imp.ok, true);
+  if (imp.ok) {
+    assert.deepEqual(imp.state.bossCategoryKills, migPartial.bossCategoryKills);
+    assert.equal(imp.state.pets.owned.pet_iron_ape.xp, migPartial.pets.owned.pet_iron_ape.xp);
+  }
+
+  // Direct migrateBossCategoryKillsFromCodex on corrupted non-object codex safely returns 0s
+  assert.deepEqual(
+    migrateBossCategoryKillsFromCodex(null, null),
+    createInitialBossCategoryKills()
+  );
+
+  // Mod toggle OFF/ON at R22 does NOT clear bossCategoryKills, and breakthrough to R23 still freezes Mod
+  const modState = createInitialGameState('Mod开关守恒', 1_700_000_000_000);
+  modState.stage = 'immortal';
+  modState.spiritRoot.awakened = true;
+  modState.realmIndex = 22;
+  modState.cultivationXp = REALMS[23].breakthroughReq.cultivationXp;
+  addItemToInventory(modState, 'pill_golden_immortal', 1);
+  modState.bossCategoryKills.zhenxian = 99;
+  toggleModPack(modState, 'perfect_zhetian', true);
+  assert.equal(modState.bossCategoryKills.zhenxian, 99);
+  toggleModPack(modState, 'perfect_zhetian', false);
+  assert.equal(modState.bossCategoryKills.zhenxian, 99);
+  assert.equal(attemptRealmBreakthrough(modState).ok, true);
+  assert.equal(modState.realmIndex, 23);
+  assert.equal(modState.modConfig.installedMods.perfect_zhetian.realmFreeze?.status, 'frozen_disabled');
+});
+
 
 

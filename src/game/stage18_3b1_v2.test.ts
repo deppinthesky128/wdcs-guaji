@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { mock, test } from 'node:test';
-import { fileURLToPath } from 'node:url';
+import { after, mock, test } from 'node:test';
 import { checkKunpengNextStage } from './systems/tenFiendsSystem';
 import { isModEnabled } from './systems/modSystem';
+import { HISTORICAL_STAGE18_3_RULE_VERSION } from './stage18_3_historical_rule_adapter';
+import { cleanupIsolatedReportDir, createIsolatedReportDir } from './testReportIsolation';
 import {
   createSeededRng,
   exportStage18_3b1_V2CsvFiles,
@@ -14,9 +15,10 @@ import {
   type V2VerificationRunResult,
 } from './stage18_3b1_v2_runner';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const REPORT_DIR = path.resolve(__dirname, '../../docs/reports');
+const REPORT_DIR = createIsolatedReportDir('stage18_3b1_v2');
+after(() => {
+  cleanupIsolatedReportDir(REPORT_DIR);
+});
 
 function runWithMockClock(vanillaPreP0: boolean): V2VerificationRunResult {
   let simNow = 1_700_000_000_000;
@@ -27,7 +29,7 @@ function runWithMockClock(vanillaPreP0: boolean): V2VerificationRunResult {
       (ms) => {
         simNow += ms;
       },
-      { vanillaPreP0 }
+      { vanillaPreP0, breakthroughRuleMode: HISTORICAL_STAGE18_3_RULE_VERSION }
     );
   } finally {
     restoredNow.mock.restore();

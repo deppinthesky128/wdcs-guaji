@@ -16,6 +16,7 @@ import type {
   TalentsState,
   TalentTier,
 } from '../types';
+import { BOSS_CATEGORY_LABELS } from './bossCategorySystem';
 import { getDisplayMap, getDisplayMonster, isModEnabled } from './modSystem';
 
 export interface TalentRequirementCheckItem {
@@ -23,15 +24,6 @@ export interface TalentRequirementCheckItem {
   met: boolean;
   detail: string;
 }
-
-const BOSS_CATEGORY_LABELS: Record<BossCategory, string> = {
-  xianzun: '仙尊级首领',
-  xianwang: '仙王级首领',
-  quasidi: '准仙帝级首领',
-  xiandi: '仙帝级首领',
-  jidao: '祭道始祖级首领',
-  beyond_jidao: '祭道之上首领',
-};
 
 const NODE_BY_ID = new Map(EXPLORATION_NODES.map((n) => [n.id, n]));
 const PUZZLE_BY_ID = new Map(Object.values(EXPLORATION_PUZZLES).map((p) => [p.id, p]));

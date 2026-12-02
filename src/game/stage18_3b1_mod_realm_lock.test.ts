@@ -29,6 +29,7 @@ function prepareTrueImmortalReadyForGoldenBreakthrough(name: string, modEnabled:
   s.realmIndex = 22; // 第23个境界：真仙
   toggleModPack(s, 'perfect_zhetian', modEnabled);
   s.cultivationXp = 100_000_000_000;
+  s.bossCategoryKills.zhenxian = 99;
   addItemToInventory(s, 'pill_golden_immortal', 1);
   if (modEnabled) {
     const gateNodes = EXPLORATION_NODES.filter((n) => n.mapId === 'v6_exotic_border_wastes');

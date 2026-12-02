@@ -19,7 +19,12 @@ import type {
  * - 祭道之上 (10,000x 祭道境): hp = 1.35e29, atk = 1.25e28, def = 8.2e27
  */
 
-const TIER_BASE: Record<BossCategory, { hp: number; atk: number; def: number }> = {
+type EndgameSequentialCategory = Extract<
+  BossCategory,
+  'xianzun' | 'xianwang' | 'quasidi' | 'xiandi' | 'jidao' | 'beyond_jidao'
+>;
+
+const TIER_BASE: Record<EndgameSequentialCategory, { hp: number; atk: number; def: number }> = {
   xianzun: { hp: 1.35e13, atk: 1.25e12, def: 8.2e11 },
   xianwang: { hp: 1.35e16, atk: 1.25e15, def: 8.2e14 },
   quasidi: { hp: 1.35e19, atk: 1.25e18, def: 8.2e17 },
@@ -580,7 +585,7 @@ export const SPECIAL_PET_XP_REWARDS: Record<string, string> = {
 };
 
 function buildSequentialTierBosses(params: {
-  category: BossCategory;
+  category: EndgameSequentialCategory;
   prefix: string;
   mapId: string;
   realmLabel: string;

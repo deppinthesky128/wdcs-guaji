@@ -1,6 +1,10 @@
 import { REALMS } from '../data/realms';
 import { SKILL_LIST } from '../data/skills';
-import { GameState, SkillId, SkillProgress } from '../types';
+import { BossCategory, GameState, SkillId, SkillProgress } from '../types';
+import {
+  createInitialBossCategoryKills,
+  migrateBossCategoryKillsFromCodex,
+} from './bossCategorySystem';
 import {
   createInitialWorldLoreState,
   snapshotModSaveBucket,
@@ -269,14 +273,7 @@ export function createInitialGameState(playerName = '无名少侠', now = Date.n
       dodgeRatePct: 0,
     },
     bossRespawns: {},
-    bossCategoryKills: {
-      xianzun: 0,
-      xianwang: 0,
-      quasidi: 0,
-      xiandi: 0,
-      jidao: 0,
-      beyond_jidao: 0,
-    },
+    bossCategoryKills: createInitialBossCategoryKills(),
     pityCounters: {},
     modConfig: {
       installedMods: {
@@ -494,6 +491,16 @@ function parsePlainSaveJsonDetailed(raw: string): ParsedSaveDetailed | ParsedSav
     const rawModConfig = data.modConfig as GameState['modConfig'] | undefined;
     const rawCombatBuild = data.combatBuild as GameState['combatBuild'] | undefined;
     const rawExploration = data.exploration as GameState['exploration'] | undefined;
+    const rawCodex =
+      data.codex && typeof data.codex === 'object' && !Array.isArray(data.codex)
+        ? (data.codex as Partial<GameState['codex']>)
+        : {};
+    const sanitizedCodexMonsters =
+      rawCodex.monsters &&
+      typeof rawCodex.monsters === 'object' &&
+      !Array.isArray(rawCodex.monsters)
+        ? rawCodex.monsters
+        : {};
 
     const merged: GameState = {
       ...fallback,
@@ -514,7 +521,16 @@ function parsePlainSaveJsonDetailed(raw: string): ParsedSaveDetailed | ParsedSav
       },
       statsTracker: { ...fallback.statsTracker, ...(data.statsTracker as Partial<GameState['statsTracker']>) },
       combat: { ...fallback.combat, ...(data.combat as Partial<GameState['combat']>) },
-      codex: { ...fallback.codex, ...(data.codex as Partial<GameState['codex']>) },
+      codex: {
+        ...fallback.codex,
+        ...rawCodex,
+        monsters: { ...sanitizedCodexMonsters },
+        items: Array.isArray(rawCodex.items) ? rawCodex.items : fallback.codex.items,
+        techniques: Array.isArray(rawCodex.techniques)
+          ? rawCodex.techniques
+          : fallback.codex.techniques,
+        pets: Array.isArray(rawCodex.pets) ? rawCodex.pets : fallback.codex.pets,
+      },
       sect: { ...fallback.sect, ...(data.sect as Partial<GameState['sect']>) },
       pets:
         rawPets && typeof rawPets === 'object' && !Array.isArray(rawPets)
@@ -621,10 +637,10 @@ function parsePlainSaveJsonDetailed(raw: string): ParsedSaveDetailed | ParsedSav
         ...(data.beyondDaoBonuses as Partial<GameState['beyondDaoBonuses']>),
       },
       bossRespawns: { ...((data.bossRespawns as Record<string, number>) ?? {}) },
-      bossCategoryKills: {
-        ...fallback.bossCategoryKills,
-        ...(data.bossCategoryKills as Partial<GameState['bossCategoryKills']>),
-      },
+      bossCategoryKills: migrateBossCategoryKillsFromCodex(
+        data.bossCategoryKills as Partial<Record<BossCategory, unknown>> | undefined,
+        sanitizedCodexMonsters
+      ),
       pityCounters: { ...((data.pityCounters as Record<string, number>) ?? {}) },
       modConfig: {
         installedMods: {

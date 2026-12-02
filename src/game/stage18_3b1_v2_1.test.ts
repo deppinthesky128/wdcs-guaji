@@ -41,9 +41,11 @@ import { unlockTalent } from './systems/talentsSystem';
 import { equipTitle } from './systems/titlesSystem';
 import type { GameState } from './types';
 
+import { cleanupIsolatedReportDir, createIsolatedReportDir } from './testReportIsolation';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const REPORT_DIR = path.resolve(__dirname, '../../docs/reports');
+const REPORT_DIR = createIsolatedReportDir('stage18_3b1_v2_1');
 
 interface PetCsvRow {
   caseId: string;
@@ -751,4 +753,5 @@ after(() => {
       'utf8'
     );
   }
+  cleanupIsolatedReportDir(REPORT_DIR);
 });

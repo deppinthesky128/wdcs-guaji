@@ -14,9 +14,9 @@ import {
 } from './systems/questSystem';
 import { createInitialGameState, parseSaveJson } from './systems/saveSystem';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const LEDGER_CSV_PATH = path.resolve(__dirname, '../../docs/reports/STAGE18_3B1_V2_1_RESOURCE_EVENT_LEDGER.csv');
+import { readHistoricalCsvReadOnly } from './testReportIsolation';
+
+const LEDGER_CSV_FILENAME = 'STAGE18_3B1_V2_1_RESOURCE_EVENT_LEDGER.csv';
 
 test('R1.1 Test A: Valid pet with matching owned key and internal id deploys cleanly without altering level/xp', () => {
   const s = createInitialGameState('宠物测试A', 1_700_000_000_000);
@@ -156,7 +156,7 @@ test('R1.1 Verification: Exact Lv.1->Lv.99 cumulative XP matches Scheme B grantA
   assert.equal(s.pets.owned['pet_flame_qilin'].xp, 0n);
 
   // 2. R1 CSV copper conservation cross-check (100,000 + 72,376,386,086 = 72,376,486,086)
-  const lines = fs.readFileSync(LEDGER_CSV_PATH, 'utf8').trim().split('\n').slice(1);
+  const lines = readHistoricalCsvReadOnly(LEDGER_CSV_FILENAME).trim().split('\n').slice(1);
   assert.equal(lines.length, 55);
   const openingCopper = Number(lines[0].split(',')[10]);
   const closingCopper = Number(lines[lines.length - 1].split(',')[12]);

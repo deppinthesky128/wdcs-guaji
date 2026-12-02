@@ -49,9 +49,9 @@ import {
 import { computeDerivedStats } from './systems/statsSystem';
 import type { GameState, PetInstance } from './types';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const REPORT_DIR = path.resolve(__dirname, '../../docs/reports');
+import { cleanupIsolatedReportDir, createIsolatedReportDir } from './testReportIsolation';
+
+const REPORT_DIR = createIsolatedReportDir('stage18_3b3_1_pet_bigint');
 
 interface MigrationCsvRow {
   case_id: string;
@@ -1095,4 +1095,5 @@ after(() => {
       'utf8'
     );
   }
+  cleanupIsolatedReportDir(REPORT_DIR);
 });
