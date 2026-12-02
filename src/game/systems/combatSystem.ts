@@ -25,6 +25,7 @@ import {
   isModEnabled,
 } from './modSystem';
 import { rollDropWithPity } from './pityAndSupplySystem';
+import { DAO_KS, getDaoCombatRuntime, hasDaoKeystone } from './daoTreeSystem';
 import {
   appendLog,
   checkAndGrantAchievements,
@@ -188,6 +189,7 @@ export function stopActivityIfLeavingCombatMap(state: GameState, nextMapId: stri
     state.combat.activeMonsterId = null;
     state.combat.respawnTimer = 0;
     state.combat.bossPhaseState = undefined;
+    state.combat.daoRuntime = undefined;
     return true;
   }
   return false;
@@ -231,6 +233,7 @@ export function startCombatActivity(
   state.combat.bossPhaseState = isMultiPhaseMonster(monster)
     ? initBossPhaseRuntimeState(monster)
     : undefined;
+  state.combat.daoRuntime = undefined;
 
   // Auto-switch preset on boss if configured
   const cb = ensureCombatBuildState(state);
@@ -331,6 +334,33 @@ export function tickCombat(
   // Passive Qi regen in battle (includes Five Elements & gear qiRegen)
   state.currentQi = Math.min(stats.maxQi, state.currentQi + stats.qiRegen * dt);
 
+  // 仙途道树：被动生命回复与 Keystone 计时器（仅在启用道树节点时运行）
+  const hasDao = stats.daoKeystones !== undefined;
+  const daoRt = hasDao ? getDaoCombatRuntime(state) : null;
+  if (hasDao && daoRt) {
+    if (daoRt.comboWindowSec > 0) daoRt.comboWindowSec = Math.max(0, daoRt.comboWindowSec - dt);
+    if (daoRt.dodgeStackSec > 0) {
+      daoRt.dodgeStackSec = Math.max(0, daoRt.dodgeStackSec - dt);
+      if (daoRt.dodgeStackSec <= 0) daoRt.dodgeStacks = 0;
+    }
+    if (state.currentHp > 0 && (stats.daoHpRegenPctPerSec ?? 0) > 0) {
+      state.currentHp = Math.min(
+        stats.maxHp,
+        state.currentHp + stats.maxHp * (stats.daoHpRegenPctPerSec ?? 0) * dt
+      );
+    }
+    if (state.currentHp > 0 && hasDaoKeystone(stats, 'body_def_hp_strike')) {
+      daoRt.regenTimerSec += dt;
+      while (daoRt.regenTimerSec >= DAO_KS.bodyRegenIntervalSec) {
+        daoRt.regenTimerSec -= DAO_KS.bodyRegenIntervalSec;
+        state.currentHp = Math.min(
+          stats.maxHp,
+          state.currentHp + Math.round(stats.maxHp * DAO_KS.bodyRegenPct)
+        );
+      }
+    }
+  }
+
   // Waiting for respawn
   if (state.combat.respawnTimer > 0) {
     state.combat.respawnTimer -= dt;
@@ -346,6 +376,7 @@ export function tickCombat(
         state.activity = { type: 'idle' };
         state.combat.activeMonsterId = null;
         state.combat.bossPhaseState = undefined;
+        state.combat.daoRuntime = undefined;
         appendLog(state, 'combat', '当前区域目标已进入重生冷却，已自动暂停挂机。', 'gold');
         return result;
       }
@@ -403,18 +434,27 @@ export function tickCombat(
       const sk = skillTick.triggeredSkill;
       result.monsterHit = true;
       state.combat.lastMonsterHitAt = Date.now();
-      const ignoreDef = Math.max(0, Math.min(0.95, effBossStats.ignoreDefRate + (sk.ignoreDefBonus ?? 0)));
+      const rawIgnoreDef = Math.max(0, Math.min(0.95, effBossStats.ignoreDefRate + (sk.ignoreDefBonus ?? 0)));
+      const ignoreDef = rawIgnoreDef * (1 - (stats.daoIgnoreEnemyPen ?? 0));
       const effectivePlayerDef = Math.max(0, stats.def * (1 - ignoreDef));
       const rawSkDmg = Math.max(1, effBossStats.atk * sk.dmgMultiplier - effectivePlayerDef * 0.65);
       const v11DmgTakenMult = getV11CorruptionDamageTakenMult(state, monster, state.activity.mapId);
-      const skDmg = Math.max(1, Math.round(rawSkDmg * (1 - stats.dmgReduction) * v11DmgTakenMult));
-      state.currentHp = Math.max(0, state.currentHp - skDmg);
-      appendLog(
-        state,
-        'combat',
-        `【首领绝学·${sk.name}】${sk.narrative} 你承受 ${formatCompactCn(skDmg)} 点伤害！`,
-        'cinnabar'
-      );
+      let skDmg = Math.max(1, Math.round(rawSkDmg * (1 - stats.dmgReduction) * v11DmgTakenMult));
+      if (hasDao && hasDaoKeystone(stats, 'hybrid_body_agility_apex') && rng() < DAO_KS.bodyAgilityNegateChance) {
+        skDmg = 0;
+        appendLog(state, 'combat', `【灵体不灭】完全化解了 ${monster.name} 的【${sk.name}】！`, 'jade');
+      } else {
+        if (hasDao && hasDaoKeystone(stats, 'body_max_hit_cap_10pct')) {
+          skDmg = Math.min(skDmg, Math.max(1, Math.round(stats.maxHp * DAO_KS.maxHitCapPct)));
+        }
+        state.currentHp = Math.max(0, state.currentHp - skDmg);
+        appendLog(
+          state,
+          'combat',
+          `【首领绝学·${sk.name}】${sk.narrative} 你承受 ${formatCompactCn(skDmg)} 点伤害！`,
+          'cinnabar'
+        );
+      }
       if (sk.corruptionGain && sk.corruptionGain > 0) {
         const burst = applyV11CorruptionBurst(state, sk.corruptionGain, `${monster.name}·${sk.name}`);
         if (burst.triggeredCriticalRetreat) {
@@ -430,6 +470,7 @@ export function tickCombat(
         state.activity = { type: 'idle' };
         state.combat.activeMonsterId = null;
         state.combat.bossPhaseState = undefined;
+        state.combat.daoRuntime = undefined;
         if (retreatTarget.isV11SafeHub && !state.unlockedMaps.includes(retreatTarget.mapId)) {
           state.unlockedMaps.push(retreatTarget.mapId);
         }
@@ -507,7 +548,11 @@ export function tickCombat(
 
       // Style-specific offensive calculations
       const styleId = stats.activeStyleId;
-      const effectiveDefFactor = Math.max(0.15, 1 - stats.armorPen);
+      const hasAbsArmorPen = hasDao && hasDaoKeystone(stats, 'blade_absolute_armor_pen');
+      const daoIgnoreDef = hasDao ? Math.max(0, Math.min(0.8, stats.daoIgnoreDef ?? 0)) : 0;
+      const effectiveDefFactor = hasAbsArmorPen
+        ? 0
+        : Math.max(0.15, 1 - stats.armorPen) * (1 - daoIgnoreDef);
       const elementPenFactor = styleId === 'five_elements' ? Math.max(0.1, 1 - stats.elementPen) : 1;
 
       const v11WeirdMult = computeV11WeirdDamageMultiplier(stats.v11WeirdDmgBonus ?? 0, monster);
@@ -523,16 +568,23 @@ export function tickCombat(
       );
       let baseMitigated = (physicalPart + elementalPart) * v11WeirdMult;
 
-      // Sword style: swordQiDmg bonus
-      if (stats.swordQiDmg > 0 && (styleId === 'sword' || weaponDef?.weaponType === 'sword')) {
-        baseMitigated += stats.swordQiDmg * (skillUsed ? 1.45 : 1.0) * v11WeirdMult;
+      // Sword style: swordQiDmg bonus (剑气化神 allows swordQi across weapons & doubles on crit)
+      const hasSwordQiDouble = hasDao && hasDaoKeystone(stats, 'sword_qi_can_crit_double');
+      let swordQiPart = 0;
+      if (
+        stats.swordQiDmg > 0 &&
+        (styleId === 'sword' || weaponDef?.weaponType === 'sword' || hasSwordQiDouble)
+      ) {
+        swordQiPart = stats.swordQiDmg * (skillUsed ? 1.45 : 1.0) * v11WeirdMult;
+        baseMitigated += swordQiPart;
       }
 
-      // Blade style: execute bonus when enemy HP <= 35%
+      // Blade style: execute bonus when enemy HP <= 35% (+ daoExecuteThreshold)
       const enemyHpRatio =
         state.combat.monsterMaxHp > 0 ? state.combat.monsterHp / state.combat.monsterMaxHp : 1;
+      const executeThreshold = 0.35 + (hasDao ? stats.daoExecuteThreshold ?? 0 : 0);
       let executeTriggered = false;
-      if (stats.executeDmg > 0 && enemyHpRatio <= 0.35) {
+      if (stats.executeDmg > 0 && enemyHpRatio <= executeThreshold) {
         baseMitigated *= 1 + stats.executeDmg;
         executeTriggered = true;
       }
@@ -554,22 +606,65 @@ export function tickCombat(
         resonanceTag = '·五行连携';
       }
 
+      // 仙途道树：开天 ×3 / 千幻身叠层增伤
+      if (hasAbsArmorPen) {
+        baseMitigated *= DAO_KS.absoluteArmorPenMult;
+      }
+      if (hasDao && daoRt && hasDaoKeystone(stats, 'agility_stack_dodge_buff') && daoRt.dodgeStacks > 0) {
+        baseMitigated *= 1 + daoRt.dodgeStacks * DAO_KS.dodgeStackDmgPct;
+      }
+
       const variance = 0.92 + rng() * 0.16;
-      const effectiveCritRate =
-        skillUsed?.isSpell || styleId === 'five_elements'
+      const hasNoCrit = hasDao && hasDaoKeystone(stats, 'body_no_crit_30hp_reflect');
+      const effectiveCritRate = hasNoCrit
+        ? 0
+        : skillUsed?.isSpell || styleId === 'five_elements'
           ? Math.min(0.9, stats.critRate + stats.spellCrit * 0.6)
           : stats.critRate;
-      const isCrit = rng() < effectiveCritRate;
-      const critReduction = Math.max(0, Math.min(0.95, monster.critDmgReduction ?? 0));
-      const effectiveCritMult = 1 + Math.max(0, stats.critDmg - 1) * (1 - critReduction);
+      let isCrit = !hasNoCrit && rng() < effectiveCritRate;
+      const rawCritRed = Math.max(0, Math.min(0.95, monster.critDmgReduction ?? 0));
+      const critReduction = hasDao ? rawCritRed * (1 - (stats.daoIgnoreCritRed ?? 0)) : rawCritRed;
+      let effectiveCritMult = 1 + Math.max(0, stats.critDmg - 1) * (1 - critReduction);
+
+      // 仙途道树：蓄力一刀 / 三叠浪 / 疾影无间
+      let daoEmpowerMult = 1;
+      if (hasDao && daoRt) {
+        daoRt.hitCounter += 1;
+        if (hasDaoKeystone(stats, 'hybrid_blade_agility_apex') && daoRt.empoweredHits > 0) {
+          daoRt.empoweredHits = Math.max(0, daoRt.empoweredHits - 1);
+          if (!hasNoCrit) isCrit = true;
+          daoEmpowerMult *= 1 + DAO_KS.bladeAgilityEmpowerPct;
+        }
+        if (hasDaoKeystone(stats, 'blade_charge_8x_crit')) {
+          if (!hasNoCrit) isCrit = true;
+          effectiveCritMult = Math.max(effectiveCritMult, DAO_KS.chargeMult);
+        }
+        if (hasDaoKeystone(stats, 'blade_3rd_hit_450_crit') && daoRt.hitCounter % 3 === 0) {
+          if (!hasNoCrit) isCrit = true;
+          effectiveCritMult = Math.max(effectiveCritMult, DAO_KS.thirdHitMult);
+        }
+      }
+
       let finalDmg = Math.max(
         1,
-        Math.round(baseMitigated * variance * elCalc.multiplier * (isCrit ? effectiveCritMult : 1))
+        Math.round(
+          baseMitigated * variance * elCalc.multiplier * (isCrit ? effectiveCritMult : 1) * daoEmpowerMult
+        )
       );
 
-      // Combo follow-up strike (Sword / Agility / Kunpeng)
+      // 剑气化神：暴击时剑气部分再翻倍
+      if (hasSwordQiDouble && isCrit && swordQiPart > 0) {
+        finalDmg += Math.max(
+          1,
+          Math.round(swordQiPart * variance * elCalc.multiplier * effectiveCritMult * daoEmpowerMult)
+        );
+      }
+
+      // Combo follow-up strike (Sword / Agility / Kunpeng / 回风流雪)
       let comboTriggered = false;
-      if (stats.comboRate > 0 && rng() < stats.comboRate) {
+      const forceCombo =
+        hasDao && daoRt && hasDaoKeystone(stats, 'agility_dodge_full_combo') && daoRt.comboWindowSec > 0;
+      if (forceCombo || (stats.comboRate > 0 && rng() < stats.comboRate)) {
         comboTriggered = true;
         const comboBonus = Math.max(
           1,
@@ -578,11 +673,43 @@ export function tickCombat(
         finalDmg += comboBonus;
       }
 
+      // 仙途道树：命中附加伤害（分光化影 / 斩念剑 / 不动明王 / 血神真罡）
+      if (hasDao) {
+        if (hasDaoKeystone(stats, 'agility_shadow_double_hit')) {
+          finalDmg += Math.max(1, Math.round(finalDmg * DAO_KS.shadowHitRatio));
+        }
+        if (hasDaoKeystone(stats, 'sword_execute_lost_hp_15')) {
+          const lostHp = Math.max(0, state.combat.monsterMaxHp - state.combat.monsterHp);
+          const extra = Math.min(
+            lostHp * DAO_KS.executeLostHpRatio,
+            stats.atk * DAO_KS.executeLostHpAtkCap
+          );
+          if (extra > 0) finalDmg += Math.round(extra);
+        }
+        if (hasDaoKeystone(stats, 'body_def_hp_strike')) {
+          finalDmg += Math.round(
+            stats.def * DAO_KS.bodyDefStrikeDefRatio + stats.maxHp * DAO_KS.bodyDefStrikeHpRatio
+          );
+        }
+        if (
+          hasDaoKeystone(stats, 'body_hp_20pct_true_strike') &&
+          stats.maxHp > 0 &&
+          state.currentHp / stats.maxHp > DAO_KS.hpTrueStrikeMinHpRatio
+        ) {
+          const extra = Math.min(
+            stats.maxHp * DAO_KS.hpTrueStrikePct,
+            stats.atk * DAO_KS.hpTrueStrikeAtkCap
+          );
+          if (extra > 0) finalDmg += Math.round(extra);
+        }
+      }
+
       const tags: string[] = [];
       if (isCrit) tags.push('暴击');
       if (comboTriggered) tags.push('连击');
       if (executeTriggered) tags.push('斩杀');
 
+      let dealtForLeech = finalDmg;
       if (isMultiPhase && state.combat.bossPhaseState) {
         const compressedDmg = Math.max(
           1,
@@ -596,6 +723,7 @@ export function tickCombat(
         );
         state.combat.monsterHp = pRes.nextMonsterHp;
         if (pRes.blockedByInvulnerable) {
+          dealtForLeech = 0;
           state.combat.lastDamageText = '法则无敌';
           appendLog(
             state,
@@ -605,6 +733,7 @@ export function tickCombat(
           );
         } else {
           const totalDealt = pRes.hpDamageDealt + pRes.shieldDamageDealt;
+          dealtForLeech = totalDealt;
           const shieldTag = pRes.shieldDamageDealt > 0 ? `（破盾 ${formatCompactCn(pRes.shieldDamageDealt)}）` : '';
           state.combat.lastDamageText =
             tags.length > 0
@@ -659,6 +788,21 @@ export function tickCombat(
         );
       }
 
+      // 仙途道树：暴击吸血（血魔剑心 / 剑骨通神）
+      if (hasDao && isCrit && dealtForLeech > 0 && state.currentHp > 0) {
+        if (hasDaoKeystone(stats, 'sword_blood_crit_leech')) {
+          const leech = Math.min(
+            Math.round(dealtForLeech * DAO_KS.bloodLeechRatio),
+            Math.max(1, Math.round(stats.maxHp * DAO_KS.bloodLeechCapPctMaxHp))
+          );
+          if (leech > 0) state.currentHp = Math.min(stats.maxHp, state.currentHp + leech);
+        }
+        if (hasDaoKeystone(stats, 'hybrid_sword_body_apex')) {
+          const heal = Math.max(1, Math.round(stats.maxHp * DAO_KS.swordBodyCritHealPct));
+          state.currentHp = Math.min(stats.maxHp, state.currentHp + heal);
+        }
+      }
+
       if (skillUsed?.healRatio) {
         const healAmt = Math.round(stats.maxHp * skillUsed.healRatio);
         state.currentHp = Math.min(stats.maxHp, state.currentHp + healAmt);
@@ -695,15 +839,80 @@ export function tickCombat(
     result.monsterHit = true;
     state.combat.lastMonsterHitAt = Date.now();
 
-    const ignoreDodge = Math.max(0, Math.min(0.95, monster.ignoreDodgeRate ?? 0));
-    const effectivePlayerDodge = Math.max(0, stats.dodgeRate * (1 - ignoreDodge));
+    const rawIgnoreDodge = Math.max(0, Math.min(0.95, monster.ignoreDodgeRate ?? 0));
+    const ignoreDodge = hasDao
+      ? rawIgnoreDodge * (1 - (stats.daoIgnoreEnemyTrueHit ?? 0))
+      : rawIgnoreDodge;
+    const stackDodgeBonus =
+      hasDao && daoRt && hasDaoKeystone(stats, 'agility_stack_dodge_buff')
+        ? daoRt.dodgeStacks * DAO_KS.dodgeStackDodgePct
+        : 0;
+    const dodgeCap = hasDao ? Math.min(0.92, Math.max(0.75, stats.dodgeRate + stackDodgeBonus)) : 0.75;
+    const effectivePlayerDodge = Math.max(0, (stats.dodgeRate + stackDodgeBonus) * (1 - ignoreDodge));
     const dodgeChance = Math.max(
       0.03,
-      Math.min(0.75, effectivePlayerDodge - (monster.hitRate - 0.85) * 0.5)
+      Math.min(dodgeCap, effectivePlayerDodge - (monster.hitRate - 0.85) * 0.5)
     );
     if (rng() < dodgeChance) {
       const { next: nextFoot } = addSkillXp(state.skills.footwork, Math.round(6 * stats.skillXpMult));
       state.skills.footwork = nextFoot;
+
+      // 仙途道树：闪避触发 Keystone（千幻身 / 回风流雪 / 疾影无间 / 灵体不灭 / 三影反杀）
+      if (hasDao && daoRt) {
+        if (hasDaoKeystone(stats, 'agility_stack_dodge_buff')) {
+          daoRt.dodgeStacks = Math.min(DAO_KS.dodgeStackMax, daoRt.dodgeStacks + 1);
+          daoRt.dodgeStackSec = DAO_KS.dodgeStackDurationSec;
+        }
+        if (hasDaoKeystone(stats, 'agility_dodge_full_combo')) {
+          daoRt.comboWindowSec = DAO_KS.dodgeComboWindowSec;
+        }
+        if (hasDaoKeystone(stats, 'hybrid_blade_agility_apex')) {
+          daoRt.empoweredHits = 1;
+        }
+        if (hasDaoKeystone(stats, 'hybrid_body_agility_apex') && state.currentHp > 0) {
+          state.currentHp = Math.min(
+            stats.maxHp,
+            state.currentHp + Math.max(1, Math.round(stats.maxHp * DAO_KS.bodyAgilityDodgeHealPct))
+          );
+        }
+        if (hasDaoKeystone(stats, 'agility_dodge_3x240_strike')) {
+          daoRt.dodgeCounter += 1;
+          if (daoRt.dodgeCounter % DAO_KS.dodgeStrikeEvery === 0) {
+            const strikeDmg = Math.max(1, Math.round(stats.atk * DAO_KS.dodgeStrikeMult));
+            if (isMultiPhase && state.combat.bossPhaseState) {
+              const compressed = Math.max(
+                1,
+                Math.round(applyV11PhaseDamageCompression(strikeDmg, monster))
+              );
+              const sRes = applyDamageWithPhaseLocks(
+                monster,
+                state.combat.bossPhaseState,
+                state.combat.monsterHp,
+                compressed
+              );
+              state.combat.monsterHp = sRes.nextMonsterHp;
+              if (sRes.phaseCorruptionBurst > 0) {
+                const burst = applyV11CorruptionBurst(state, sRes.phaseCorruptionBurst, `${monster.name}·换阶`);
+                if (burst.triggeredCriticalRetreat) return result;
+              }
+            } else {
+              state.combat.monsterHp = Math.max(0, state.combat.monsterHp - strikeDmg);
+            }
+            appendLog(
+              state,
+              'combat',
+              `触发【三影反杀】，疾掠反击 ${monster.name} 造成 ${formatCompactCn(strikeDmg)} 伤害！`,
+              'jade'
+            );
+            if (state.combat.monsterHp <= 0) {
+              result.killed = true;
+              handleMonsterDefeated(state, monster, rng);
+              return result;
+            }
+          }
+        }
+      }
+
       // Agility style & Kunpeng Stage >= 2 dodge counter-strike
       const kpBonus = getKunpengActiveBonuses(state);
       if (kpBonus.hasDodgeCounter || stats.activeStyleId === 'agility') {
@@ -738,21 +947,32 @@ export function tickCombat(
       } else {
         appendLog(state, 'combat', `你身形微晃，灵巧闪避了 ${monster.name} 的反击！`);
       }
+    } else if (
+      hasDao &&
+      hasDaoKeystone(stats, 'hybrid_body_agility_apex') &&
+      rng() < DAO_KS.bodyAgilityNegateChance
+    ) {
+      appendLog(state, 'combat', `触发【灵体不灭】，完全化解了 ${monster.name} 的攻击！`, 'jade');
     } else {
       const resRatio = monster.element ? Math.min(0.45, stats.elementRes[monster.element] ?? 0) : 0;
-      const ignoreDef = Math.max(0, Math.min(0.95, effBossStats.ignoreDefRate));
+      const rawIgnoreDef = Math.max(0, Math.min(0.95, effBossStats.ignoreDefRate));
+      const ignoreDef = hasDao ? rawIgnoreDef * (1 - (stats.daoIgnoreEnemyPen ?? 0)) : rawIgnoreDef;
       const effectivePlayerDef = Math.max(0, stats.def * (1 - ignoreDef));
       const defCoeff = monster.isV11WeirdEntity ? 0.72 : 0.65;
       const rawMonsterDmg = Math.max(1, effBossStats.atk - effectivePlayerDef * defCoeff);
+      const mitCap = hasDao && stats.dmgReduction > 0.55 ? Math.min(0.85, stats.dmgReduction + 0.23) : 0.78;
       const totalMitigation = Math.min(
-        0.78,
+        mitCap,
         resRatio + stats.dmgReduction + stats.waterAdaptBonus * 0.4
       );
       const v11DmgTakenMult = getV11CorruptionDamageTakenMult(state, monster, state.activity.mapId);
-      const dmg = Math.max(
+      let dmg = Math.max(
         1,
         Math.round(rawMonsterDmg * (1 - totalMitigation) * v11DmgTakenMult * (0.9 + rng() * 0.2))
       );
+      if (hasDao && hasDaoKeystone(stats, 'body_max_hit_cap_10pct')) {
+        dmg = Math.min(dmg, Math.max(1, Math.round(stats.maxHp * DAO_KS.maxHitCapPct)));
+      }
       state.currentHp = Math.max(0, state.currentHp - dmg);
 
       const { next: nextDef } = addSkillXp(
@@ -762,6 +982,44 @@ export function tickCombat(
       state.skills.defense = nextDef;
 
       appendLog(state, 'combat', `${monster.name} 反击命中，你受到 ${formatCompactCn(dmg)} 点伤害。`);
+
+      // 仙途道树：不灭金身受击反震 20% 最大气血（至多 4 倍攻击）
+      if (hasDao && state.currentHp > 0 && hasDaoKeystone(stats, 'body_no_crit_30hp_reflect')) {
+        const reflectDmg = Math.max(
+          1,
+          Math.round(Math.min(stats.maxHp * DAO_KS.bodyReflectPctMaxHp, stats.atk * DAO_KS.bodyReflectAtkCap))
+        );
+        if (isMultiPhase && state.combat.bossPhaseState) {
+          const compressed = Math.max(
+            1,
+            Math.round(applyV11PhaseDamageCompression(reflectDmg, monster))
+          );
+          const rRes = applyDamageWithPhaseLocks(
+            monster,
+            state.combat.bossPhaseState,
+            state.combat.monsterHp,
+            compressed
+          );
+          state.combat.monsterHp = rRes.nextMonsterHp;
+          if (rRes.phaseCorruptionBurst > 0) {
+            const burst = applyV11CorruptionBurst(state, rRes.phaseCorruptionBurst, `${monster.name}·换阶`);
+            if (burst.triggeredCriticalRetreat) return result;
+          }
+        } else {
+          state.combat.monsterHp = Math.max(0, state.combat.monsterHp - reflectDmg);
+        }
+        appendLog(
+          state,
+          'combat',
+          `触发【不灭金身】，反震 ${monster.name} ${formatCompactCn(reflectDmg)} 点气血！`,
+          'gold'
+        );
+        if (state.combat.monsterHp <= 0) {
+          result.killed = true;
+          handleMonsterDefeated(state, monster, rng);
+          return result;
+        }
+      }
 
       // Body style & counterDmg retaliation on taking hit
       if (state.currentHp > 0 && stats.counterDmg > 0) {
@@ -808,6 +1066,7 @@ export function tickCombat(
         state.activity = { type: 'idle' };
         state.combat.activeMonsterId = null;
         state.combat.bossPhaseState = undefined;
+        state.combat.daoRuntime = undefined;
         if (retreatTarget.isV11SafeHub && !state.unlockedMaps.includes(retreatTarget.mapId)) {
           state.unlockedMaps.push(retreatTarget.mapId);
         }

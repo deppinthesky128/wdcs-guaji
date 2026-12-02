@@ -13,6 +13,7 @@ import {
   resolveCombatDefeatRetreatTarget,
 } from './combatSystem';
 import { getElementCombatMultiplier } from './elementSystem';
+import { computeDaoOfflineModifiers, hasDaoKeystone } from './daoTreeSystem';
 import { tickExplorationTimers } from './explorationSystem';
 import { addItemToInventory, getItemCount, removeItemFromInventory } from './inventorySystem';
 import { getDisplayMonster, isModEnabled } from './modSystem';
@@ -372,28 +373,41 @@ export function calculateAndApplyOfflineProgress(
           monster,
           combatActivity.mapId
         );
-        const effectiveDefFactor = Math.max(0.15, 1 - stats.armorPen);
+        const hasDao = stats.daoKeystones !== undefined;
+        const daoOff = hasDao ? computeDaoOfflineModifiers(stats) : null;
+        const effectiveDefFactor =
+          Math.max(0.15, 1 - stats.armorPen) * (daoOff ? daoOff.defFactorMult : 1);
         const effectiveMonsterDef = Math.max(0, monster.def * effectiveDefFactor);
-        const critReduction = Math.max(0, Math.min(0.95, monster.critDmgReduction ?? 0));
+        const rawCritRed = Math.max(0, Math.min(0.95, monster.critDmgReduction ?? 0));
+        const critReduction = hasDao ? rawCritRed * (1 - (stats.daoIgnoreCritRed ?? 0)) : rawCritRed;
         const effectiveCritBonus = Math.max(0, stats.critDmg - 1) * (1 - critReduction);
         const weaponDef = state.equipment.weapon ? ITEMS[state.equipment.weapon.itemId] : undefined;
         const attackElement = weaponDef?.baseStats?.element;
         const defaultElCalc = getElementCombatMultiplier(attackElement, monster.element);
         const elementPenFactor =
           stats.activeStyleId === 'five_elements' ? Math.max(0.1, 1 - stats.elementPen) : 1;
+        const hasSwordQiDouble = hasDao && hasDaoKeystone(stats, 'sword_qi_can_crit_double');
         const hasSwordQi =
           stats.swordQiDmg > 0 &&
-          (stats.activeStyleId === 'sword' || weaponDef?.weaponType === 'sword');
+          (stats.activeStyleId === 'sword' || weaponDef?.weaponType === 'sword' || hasSwordQiDouble);
         const comboBonusCoeff =
           stats.activeStyleId === 'sword' || stats.kunpengStage >= 4 ? 0.48 : 0.35;
+        const executeWeight = 0.35 + (hasDao ? stats.daoExecuteThreshold ?? 0 : 0);
         const styleOffenseMult =
           (1 + stats.comboRate * comboBonusCoeff) *
-          (1 + stats.executeDmg * 0.35) *
+          (1 + stats.executeDmg * executeWeight) *
           (1 + stats.waterAdaptBonus);
-        const effectiveCritRate =
-          stats.activeStyleId === 'five_elements'
+        const hasNoCrit = hasDao && hasDaoKeystone(stats, 'body_no_crit_30hp_reflect');
+        const effectiveCritRate = hasNoCrit
+          ? 0
+          : stats.activeStyleId === 'five_elements'
             ? Math.min(0.9, stats.critRate + stats.spellCrit * 0.6)
             : stats.critRate;
+        const normalCritExpect = 1 + effectiveCritRate * effectiveCritBonus;
+        const critExpect =
+          !hasNoCrit && daoOff?.critExpectOverride
+            ? daoOff.critExpectOverride(normalCritExpect)
+            : normalCritExpect;
         const playerInterval = Math.max(0.35, 1 / Math.max(0.3, stats.attackSpeed));
         const effectiveHit = Math.max(0.55, Math.min(0.98, stats.hitRate - monster.dodgeRate * 0.6));
 
@@ -419,53 +433,64 @@ export function calculateAndApplyOfflineProgress(
               monster.def * 0.15 * elementPenFactor
           );
           const swordQiPart = hasSwordQi
-            ? stats.swordQiDmg * (atkSkillMult > 1.05 ? 1.2 : 1.0)
+            ? stats.swordQiDmg *
+              (atkSkillMult > 1.05 ? 1.2 : 1.0) *
+              (hasSwordQiDouble ? 1 + effectiveCritRate : 1)
             : 0;
           const resonanceMult =
             stats.activeStyleId === 'five_elements' && elCalc.relation === 'overcome' ? 1.18 : 1.0;
           const baseMitigatedPerHit =
             ((physicalPart + elementalPart) * v11WeirdMult + swordQiPart * v11WeirdMult) *
             resonanceMult;
-          return (
+          const coreSwing =
             baseMitigatedPerHit *
             elCalc.multiplier *
-            (1 + effectiveCritRate * effectiveCritBonus) *
+            critExpect *
             effectiveHit *
-            styleOffenseMult
-          );
+            styleOffenseMult *
+            (daoOff ? daoOff.swingMult : 1);
+          const extraFlat = daoOff ? daoOff.extraFlatPerHit(monster.hp) * effectiveHit : 0;
+          return coreSwing + extraFlat;
         };
 
         const playerDpsSteady = computeSwingExpectedDamage(expectedSkillMult) / playerInterval;
+        const rawIgnoreDef = Math.max(0, Math.min(0.95, monster.ignoreDefRate ?? 0));
         const effPlayerDef = Math.max(
           0,
-          stats.def * (1 - Math.max(0, Math.min(0.95, monster.ignoreDefRate ?? 0)))
+          stats.def * (1 - (hasDao ? rawIgnoreDef * (1 - (stats.daoIgnoreEnemyPen ?? 0)) : rawIgnoreDef))
         );
+        const rawIgnoreDodge = Math.max(0, Math.min(0.95, monster.ignoreDodgeRate ?? 0));
         const effPlayerDodge = Math.max(
           0,
-          stats.dodgeRate * (1 - Math.max(0, Math.min(0.95, monster.ignoreDodgeRate ?? 0)))
+          stats.dodgeRate *
+            (1 - (hasDao ? rawIgnoreDodge * (1 - (stats.daoIgnoreEnemyTrueHit ?? 0)) : rawIgnoreDodge))
         );
+        const dodgeCap = hasDao ? Math.min(0.92, Math.max(0.75, stats.dodgeRate)) : 0.75;
         const dodgeChance = Math.max(
           0.03,
-          Math.min(0.75, effPlayerDodge - (monster.hitRate - 0.85) * 0.5)
+          Math.min(dodgeCap, effPlayerDodge - (monster.hitRate - 0.85) * 0.5)
         );
         const monsterDefCoeff = monster.isV11WeirdEntity ? 0.72 : 0.65;
         const resRatio = monster.element ? Math.min(0.45, stats.elementRes[monster.element] ?? 0) : 0;
+        const mitCap = hasDao && stats.dmgReduction > 0.55 ? Math.min(0.85, stats.dmgReduction + 0.23) : 0.78;
         const totalMitigation = Math.min(
-          0.78,
+          mitCap,
           resRatio + stats.dmgReduction + stats.waterAdaptBonus * 0.4
         );
         const monsterInterval = Math.max(0.5, 1 / Math.max(0.3, monster.attackSpeed));
         const effectiveMonsterRate = 1 / monsterInterval;
-        const singleMonsterExpectedHit =
+        const rawSingleHit =
           Math.max(1, monster.atk - effPlayerDef * monsterDefCoeff) *
           (1 - totalMitigation) *
-          v11DmgTakenMult *
-          (1 - dodgeChance);
+          v11DmgTakenMult;
+        const cappedSingleHit = daoOff ? Math.min(rawSingleHit, daoOff.monsterHitCap) : rawSingleHit;
+        const singleMonsterExpectedHit =
+          cappedSingleHit * (1 - dodgeChance) * (daoOff ? daoOff.monsterHitTakenMult : 1);
         const monsterDpsSteady = singleMonsterExpectedHit * effectiveMonsterRate;
         const counterPerMonsterSwing =
-          stats.counterDmg > 0
+          (stats.counterDmg > 0
             ? (stats.def * 0.9 + stats.atk * 0.35) * stats.counterDmg * (1 - dodgeChance)
-            : 0;
+            : 0) + (daoOff ? daoOff.extraPerMonsterSwing(dodgeChance) : 0);
         const counterDpsSteady = counterPerMonsterSwing * effectiveMonsterRate;
         const respawnGap = effRespawnSec > 0 ? Math.max(0.8, effRespawnSec) : 0.8;
 
@@ -511,6 +536,9 @@ export function calculateAndApplyOfflineProgress(
             }
           }
           simQi = Math.min(stats.maxQi, simQi + stats.qiRegen * dt);
+          if (daoOff && daoOff.hpRegenPerSec > 0 && simHp > 0) {
+            simHp = Math.min(stats.maxHp, simHp + daoOff.hpRegenPerSec * dt);
+          }
         };
 
         const pickSimActiveSkill = (monsterHp: number) => {

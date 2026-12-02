@@ -117,6 +117,14 @@ export interface DerivedStats {
   v11CorruptionResist: number;     // 0..0.50 cap
   v11WeirdDmgBonus: number;        // extra damage multiplier vs V11 weird entities
   v11CorruptionPenaltyMult: number;// 1.0 when clear, decreases at higher corruption tiers
+  // 仙途道树 (Dao Tree) derived metrics — optional for backward compatibility
+  daoKeystones?: DaoKeystoneFlag[];
+  daoHpRegenPctPerSec?: number;     // 每秒回复最大气血比例
+  daoIgnoreDef?: number;            // 无视防御比例 (0..0.8)
+  daoIgnoreCritRed?: number;        // 无视暴击抵抗 (预留)
+  daoExecuteThreshold?: number;     // 斩杀阈值加成 (加到 35% 基线)
+  daoIgnoreEnemyPen?: number;       // 抵抗敌方穿透 (0..0.6)
+  daoIgnoreEnemyTrueHit?: number;   // 抵抗敌方必中 (0..0.6)
 }
 
 export interface SpiritRootEntry {
@@ -891,6 +899,25 @@ export interface CombatRuntimeState {
   sessionCopper: number;
   /** Active multi-phase Boss runtime state (undefined for single-phase / V1-V10 monsters) */
   bossPhaseState?: BossPhaseRuntimeState;
+  /** 仙途道树 keystone runtime counters (ephemeral, optional for old saves) */
+  daoRuntime?: DaoCombatRuntime;
+}
+
+export interface DaoCombatRuntime {
+  /** 玩家出手计数（第三击/蓄力等） */
+  hitCounter: number;
+  /** 连续闪避计数（3 次闪避触发反击） */
+  dodgeCounter: number;
+  /** 闪避叠层 Buff 层数 */
+  dodgeStacks: number;
+  /** 闪避后必定连击窗口剩余秒数 */
+  comboWindowSec: number;
+  /** 闪避叠层 Buff 剩余秒数 */
+  dodgeStackSec: number;
+  /** 不动明王回复计时 */
+  regenTimerSec: number;
+  /** 疾影无间：闪避后待触发的强化命中次数 */
+  empoweredHits: number;
 }
 
 export interface CombatLogEntry {
@@ -3590,6 +3617,8 @@ export interface GameState {
   aboveHeavens?: AboveHeavensState;
   combatBuild: CombatBuildState;
   talents: TalentsState;
+  /** 仙途道树 BD 构筑系统 (原版/Mod 通用常驻核心系统；旧存档缺省时自动补齐) */
+  daoTree?: DaoTreeState;
   beyondDaoBonuses: BeyondDaoBonuses;
   bossRespawns: Record<string, number>;
   bossCategoryKills: Record<BossCategory, number>;
@@ -3604,4 +3633,116 @@ export interface GameState {
   combat: CombatRuntimeState;
   settings: AutoSettings;
   logs: CombatLogEntry[];
+}
+
+// ============================================================================
+// 仙途道树 (Dao Tree) — PoE2 风格辐射状 BD 构筑系统
+// ============================================================================
+
+export type DaoTrunkId =
+  | 'sword'
+  | 'blade'
+  | 'body'
+  | 'agility'
+  | 'hybrid_blade_sword'
+  | 'hybrid_blade_agility'
+  | 'hybrid_body_agility'
+  | 'hybrid_sword_body'
+  | 'root';
+
+export type DaoNodeKind = 'root' | 'minor' | 'base_attr' | 'notable' | 'keystone';
+
+export type DaoKeystoneFlag =
+  | 'sword_blood_crit_leech'
+  | 'sword_execute_lost_hp_15'
+  | 'sword_qi_can_crit_double'
+  | 'sword_def_to_atk_20'
+  | 'blade_absolute_armor_pen'
+  | 'blade_charge_8x_crit'
+  | 'blade_overflow_pen_to_dmg'
+  | 'blade_3rd_hit_450_crit'
+  | 'body_no_crit_30hp_reflect'
+  | 'body_def_hp_strike'
+  | 'body_max_hit_cap_10pct'
+  | 'body_hp_20pct_true_strike'
+  | 'agility_dodge_3x240_strike'
+  | 'agility_dodge_full_combo'
+  | 'agility_shadow_double_hit'
+  | 'agility_stack_dodge_buff'
+  | 'hybrid_blade_sword_apex'
+  | 'hybrid_blade_agility_apex'
+  | 'hybrid_body_agility_apex'
+  | 'hybrid_sword_body_apex';
+
+export interface DaoTreeBonuses {
+  atkPct?: number;
+  defPct?: number;
+  maxHpPct?: number;
+  maxQiPct?: number;
+  critRateFlat?: number;
+  critDmgPct?: number;
+  hitRatePct?: number;
+  dodgeRateFlat?: number;
+  attackSpeedFlat?: number;
+  attackSpeedPct?: number;
+  armorPenFlat?: number;
+  ignoreDefFlat?: number;
+  ignoreCritRedFlat?: number;
+  executeThresholdFlat?: number;
+  executeDmgFlat?: number;
+  dmgReductionFlat?: number;
+  comboRateFlat?: number;
+  counterDmgFlat?: number;
+  swordQiPct?: number;
+  ignoreEnemyPenFlat?: number;
+  ignoreEnemyTrueHitFlat?: number;
+  hpRegenPctPerSec?: number;
+  cultivationRatePct?: number;
+  maxDodgeCap?: number;
+  maxDmgReductionCap?: number;
+  maxAttackSpeedCap?: number;
+  maxArmorPenCap?: number;
+  strength?: number;
+  constitution?: number;
+  agility?: number;
+  boneRoot?: number;
+  comprehension?: number;
+  moveSpeed?: number;
+}
+
+export type DaoTreeSubGroup = 'root' | 'core' | 'base_attr' | 'spec_left' | 'spec_right' | 'hybrid';
+
+export interface DaoTreeNode {
+  id: string;
+  name: string;
+  trunk: DaoTrunkId;
+  subGroup: DaoTreeSubGroup;
+  /** 0 = 道根, 1..7 */
+  tier: number;
+  /** === tier (道根为 0) */
+  cost: number;
+  kind: DaoNodeKind;
+  /** 逻辑坐标 (SVG, y 轴向下) */
+  x: number;
+  y: number;
+  prereqNodeIds: string[];
+  /** 已点亮前置数需 ≥ 该值 */
+  minPrereqCount: number;
+  bonuses: DaoTreeBonuses;
+  keystoneFlags?: DaoKeystoneFlag[];
+  description: string;
+}
+
+export interface DaoTreeState {
+  /** 默认 ['dao_root'] */
+  unlockedNodeIds: string[];
+  /** 当前境界应得总点数 */
+  totalPoints: number;
+  /** 已花费点数 */
+  spentPoints: number;
+}
+
+export interface DaoTreeEvaluatedBonuses {
+  bonuses: Required<DaoTreeBonuses>;
+  keystones: DaoKeystoneFlag[];
 }

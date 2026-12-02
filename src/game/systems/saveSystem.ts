@@ -24,6 +24,11 @@ import {
 import { acceptQuest, appendLog, normalizePetsState, syncUnlockedMaps } from './questSystem';
 import { computeDerivedStats, sanitizePlayerAttributes } from './statsSystem';
 import { cloneTalentsState, createInitialTalentsState } from './talentsSystem';
+import {
+  createInitialDaoTreeState,
+  normalizeDaoTreeState,
+  syncDaoTreePointsForRealm,
+} from './daoTreeSystem';
 import { syncUnlockedTitles } from './titlesSystem';
 import {
   cloneTenFiendsState,
@@ -169,6 +174,7 @@ export function createInitialGameState(playerName = '无名少侠', now = Date.n
     ultimateAncientLand: createInitialUltimateAncientLandState(),
     combatBuild: createInitialCombatBuildState(),
     talents: createInitialTalentsState(),
+    daoTree: createInitialDaoTreeState(0),
     beyondDaoBonuses: {
       atkPct: 0,
       defPct: 0,
@@ -599,6 +605,7 @@ function parsePlainSaveJson(raw: string): GameState | null {
           }
         : createInitialCombatBuildState(),
       talents: cloneTalentsState(data.talents),
+      daoTree: normalizeDaoTreeState(data.daoTree, data.realmIndex),
       beyondDaoBonuses: {
         ...fallback.beyondDaoBonuses,
         ...(data.beyondDaoBonuses ?? {}),
@@ -640,6 +647,7 @@ function parsePlainSaveJson(raw: string): GameState | null {
 
     // Decision 3A: Reset ephemeral multi-phase Boss runtime state on fresh load to prevent mid-invulnerability lock
     merged.combat.bossPhaseState = undefined;
+    merged.combat.daoRuntime = undefined;
 
     sanitizePlayerAttributes(merged);
     normalizePetsState(merged);
@@ -647,6 +655,7 @@ function parsePlainSaveJson(raw: string): GameState | null {
     syncUnlockedTitles(merged);
     normalizeModRealmFreezeState(merged);
     migrateGameStateModSchema(merged);
+    syncDaoTreePointsForRealm(merged);
 
     if (isModEnabled(merged, 'perfect_zhetian')) {
       syncAllWorldLore(merged);

@@ -24,6 +24,7 @@ import { ProgressionViews } from './components/ProgressionViews';
 import { RightSidebar } from './components/RightSidebar';
 import { SkillsCraftingView } from './components/SkillsCraftingView';
 import { TalentsView } from './components/TalentsView';
+import { DaoTreeView } from './components/DaoTreeView';
 import { TitleScreen } from './components/TitleScreen';
 import { UpperRealmView } from './components/UpperRealmView';
 import { NineHeavensView } from './components/NineHeavensView';
@@ -81,6 +82,7 @@ import {
   startCombatActivity,
   stopActivityIfLeavingCombatMap,
 } from './game/systems/combatSystem';
+import { refundDaoNode, resetDaoTree, unlockDaoNode } from './game/systems/daoTreeSystem';
 import {
   advanceGame,
   GAME_SPEED_OPTIONS,
@@ -332,6 +334,7 @@ type NavTab =
   | 'combat'
   | 'cultivation'
   | 'talents'
+  | 'daoTree'
   | 'chronicle'
   | 'skills'
   | 'crafting'
@@ -374,6 +377,7 @@ const NAV_ITEMS: { id: NavTab; label: string; shortLabel: string }[] = [
   { id: 'combat', label: '挂机战斗', shortLabel: '战斗' },
   { id: 'cultivation', label: '境界修炼', shortLabel: '修炼' },
   { id: 'talents', label: '天赋神通', shortLabel: '神通' },
+  { id: 'daoTree', label: '仙途道树', shortLabel: '道树' },
   { id: 'chronicle', label: '古史人物', shortLabel: '古史' },
   { id: 'skills', label: '生活采集', shortLabel: '采集' },
   { id: 'crafting', label: '工坊制作', shortLabel: '制作' },
@@ -1066,6 +1070,53 @@ export default function App() {
       showToast(res.message);
       if (!res.ok) return prev;
       soundEngine.playBreakthrough();
+      persistIfFormal(next);
+      return next;
+    });
+  };
+
+  const handleUnlockDaoNode = (nodeId: string) => {
+    setGameState((prev) => {
+      const next = structuredClone(prev);
+      const res = unlockDaoNode(next, nodeId);
+      showToast(res.message);
+      if (!res.ok) return prev;
+      const nextStats = computeDerivedStats(next);
+      next.currentHp = Math.min(next.currentHp, nextStats.maxHp);
+      next.currentQi = Math.min(next.currentQi, nextStats.maxQi);
+      soundEngine.playClick();
+      latestStateRef.current = next;
+      persistIfFormal(next);
+      return next;
+    });
+  };
+
+  const handleRefundDaoNode = (nodeId: string) => {
+    setGameState((prev) => {
+      const next = structuredClone(prev);
+      const res = refundDaoNode(next, nodeId);
+      showToast(res.message);
+      if (!res.ok) return prev;
+      const nextStats = computeDerivedStats(next);
+      next.currentHp = Math.min(next.currentHp, nextStats.maxHp);
+      next.currentQi = Math.min(next.currentQi, nextStats.maxQi);
+      soundEngine.playClick();
+      latestStateRef.current = next;
+      persistIfFormal(next);
+      return next;
+    });
+  };
+
+  const handleResetDaoTree = () => {
+    setGameState((prev) => {
+      const next = structuredClone(prev);
+      const res = resetDaoTree(next);
+      showToast(res.message);
+      const nextStats = computeDerivedStats(next);
+      next.currentHp = Math.min(next.currentHp, nextStats.maxHp);
+      next.currentQi = Math.min(next.currentQi, nextStats.maxQi);
+      soundEngine.playClick();
+      latestStateRef.current = next;
       persistIfFormal(next);
       return next;
     });
@@ -3363,6 +3414,15 @@ export default function App() {
             onUnlockTalent={handleUnlockTalent}
             onToggleTalent={handleToggleTalent}
             onComprehendTalent={handleComprehendTalent}
+          />
+        )}
+
+        {activeTab === 'daoTree' && (
+          <DaoTreeView
+            state={gameState}
+            onUnlockNode={handleUnlockDaoNode}
+            onRefundNode={handleRefundDaoNode}
+            onResetTree={handleResetDaoTree}
           />
         )}
 

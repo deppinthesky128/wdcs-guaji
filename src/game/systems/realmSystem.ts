@@ -10,6 +10,7 @@ import { ensureCombatBuildState } from './combatBuildSystem';
 import { rollSpiritRoots, upgradeSpiritRootQuality } from './elementSystem';
 import { getMapExplorationStatus } from './explorationSystem';
 import { getItemCount, removeItemFromInventory } from './inventorySystem';
+import { syncDaoTreePointsForRealm } from './daoTreeSystem';
 import {
   freezeModRealmStatusOnBreakthrough,
   getDisplayItem,
@@ -456,6 +457,7 @@ export function attemptRealmBreakthrough(
   }
 
   state.realmIndex += 1;
+  syncDaoTreePointsForRealm(state);
   freezeModRealmStatusOnBreakthrough(state);
   grantUnspentAttrPoints(state, nextRealm.bonuses.attrPoints);
   state.statsTracker.totalBreakthroughs += 1;

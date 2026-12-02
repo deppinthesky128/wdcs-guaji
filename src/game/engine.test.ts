@@ -37,7 +37,24 @@ import {
   resolveCombatDefeatRetreatTarget,
   startCombatActivity,
   stopActivityIfLeavingCombatMap,
+  tickCombat,
 } from './systems/combatSystem';
+import {
+  DAO_ROOT_ID,
+  DAO_TREE_META,
+  DAO_TREE_NODE_MAP,
+  DAO_TREE_NODES,
+} from './data/daoTreeData';
+import {
+  canRefundDaoNode,
+  canUnlockDaoNode,
+  evaluateDaoTreeBonuses,
+  getDaoTreePointsForRealm,
+  refundDaoNode,
+  resetDaoTree,
+  syncDaoTreePointsForRealm,
+  unlockDaoNode,
+} from './systems/daoTreeSystem';
 import {
   advanceGame,
   startCraftingActivity,
@@ -11594,3 +11611,293 @@ test('Three Emperor UEX Chains (tiandi_chain, bumie_tiangong_chain, wushi_chain)
 
 
 
+
+// ============================================================================
+// 仙途道树 (Dao Tree) BD 构筑系统自动化测试
+// ============================================================================
+
+function collectMinimalClosure(nodeId: string): Set<string> {
+  const out = new Set<string>();
+  const visit = (id: string) => {
+    if (out.has(id)) return;
+    out.add(id);
+    const node = DAO_TREE_NODE_MAP[id];
+    if (!node) return;
+    for (const p of node.prereqNodeIds) visit(p);
+  };
+  visit(nodeId);
+  return out;
+}
+
+function unlockNodeWithPrereqs(state: ReturnType<typeof createInitialGameState>, targetId: string) {
+  const closure = collectMinimalClosure(targetId);
+  const ordered = [...closure].sort(
+    (a, b) => (DAO_TREE_NODE_MAP[a]?.tier ?? 0) - (DAO_TREE_NODE_MAP[b]?.tier ?? 0)
+  );
+  for (const id of ordered) {
+    if (id === DAO_ROOT_ID) continue;
+    if (state.daoTree?.unlockedNodeIds.includes(id)) continue;
+    const res = unlockDaoNode(state, id);
+    assert.equal(res.ok, true, `Expected unlock ${id} to succeed: ${res.message}`);
+  }
+}
+
+test('Dao Tree topology: 309 unique nodes, total cost 1052, min path 84, pairwise distance >= 25', () => {
+  assert.equal(DAO_TREE_NODES.length, 309, 'Dao Tree must contain exactly 309 nodes');
+  const idSet = new Set(DAO_TREE_NODES.map((n) => n.id));
+  assert.equal(idSet.size, 309, 'All Dao Tree node IDs must be unique');
+  assert.equal(DAO_TREE_META.totalCost, 1052, 'Total cost across all 309 nodes must equal 1052');
+
+  const root = DAO_TREE_NODE_MAP[DAO_ROOT_ID];
+  assert.ok(root && root.tier === 0 && root.cost === 0, 'Root node must be Lv0 free');
+
+  // Verify cost === tier, valid prereqs, and 2-of-1 constraint on Lv2+
+  for (const n of DAO_TREE_NODES) {
+    assert.equal(n.cost, n.tier, `Node ${n.id} cost must equal tier`);
+    if (n.tier >= 2) {
+      assert.equal(n.minPrereqCount, 2, `Lv${n.tier} node ${n.id} must require 2 prerequisites`);
+      assert.ok(n.prereqNodeIds.length >= 2, `Lv${n.tier} node ${n.id} must list >= 2 prerequisites`);
+    }
+    for (const p of n.prereqNodeIds) {
+      assert.ok(idSet.has(p), `Missing prerequisite ${p} for ${n.id}`);
+    }
+  }
+
+  // Main trunk Lv7 min path cost === 84
+  for (const trunk of ['sword', 'blade', 'body', 'agility'] as const) {
+    for (const j of [0, 1]) {
+      const id = `dao_${trunk}_core_t7_${j}`;
+      const closure = collectMinimalClosure(id);
+      const minCost = [...closure].reduce((s, x) => s + DAO_TREE_NODE_MAP[x].cost, 0);
+      assert.equal(minCost, 84, `Min path to ${id} must cost 84 points, got ${minCost}`);
+    }
+  }
+
+  // Minimum pairwise Euclidean distance >= 25 logical px
+  let minDist = Infinity;
+  for (let i = 0; i < DAO_TREE_NODES.length; i += 1) {
+    for (let j = i + 1; j < DAO_TREE_NODES.length; j += 1) {
+      const a = DAO_TREE_NODES[i];
+      const b = DAO_TREE_NODES[j];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < minDist) minDist = d;
+    }
+  }
+  assert.ok(minDist >= 25, `Minimum pairwise node distance must be >= 25, got ${minDist.toFixed(2)}`);
+});
+
+test('Dao Tree 2-of-1 pyramid lock, single refund anti-breakage, and full reset', () => {
+  const state = createInitialGameState('道树测试');
+  state.realmIndex = 10;
+  syncDaoTreePointsForRealm(state);
+
+  // Lv2 node requires BOTH Lv1 prerequisites
+  const lv2Id = 'dao_sword_core_t2_0';
+  const prereqs = DAO_TREE_NODE_MAP[lv2Id].prereqNodeIds;
+  assert.equal(prereqs.length, 2);
+
+  assert.equal(canUnlockDaoNode(state, lv2Id).ok, false, 'Cannot unlock Lv2 with 0 prereqs');
+  assert.equal(unlockDaoNode(state, prereqs[0]).ok, true);
+  assert.equal(canUnlockDaoNode(state, lv2Id).ok, false, 'Cannot unlock Lv2 with only 1 of 2 prereqs');
+
+  assert.equal(unlockDaoNode(state, prereqs[1]).ok, true);
+  assert.equal(canUnlockDaoNode(state, lv2Id).ok, true, 'Can unlock Lv2 once both prereqs are lit');
+  assert.equal(unlockDaoNode(state, lv2Id).ok, true);
+  assert.equal(state.daoTree!.spentPoints, 1 + 1 + 2);
+
+  // Single refund must NOT break unlocked Lv2 child
+  assert.equal(canRefundDaoNode(state, DAO_ROOT_ID).ok, false, 'Cannot refund root');
+  assert.equal(canRefundDaoNode(state, prereqs[0]).ok, false, 'Cannot refund prereq while child is lit');
+  assert.equal(refundDaoNode(state, prereqs[0]).ok, false);
+
+  // Refund child first, then prereq succeeds
+  assert.equal(refundDaoNode(state, lv2Id).ok, true);
+  assert.equal(canRefundDaoNode(state, prereqs[0]).ok, true);
+  assert.equal(refundDaoNode(state, prereqs[0]).ok, true);
+  assert.equal(state.daoTree!.spentPoints, 1);
+
+  // Full reset refunds all remaining points and keeps root
+  const reset = resetDaoTree(state);
+  assert.equal(reset.ok, true);
+  assert.equal(reset.refunded, 1);
+  assert.deepEqual(state.daoTree!.unlockedNodeIds, [DAO_ROOT_ID]);
+  assert.equal(state.daoTree!.spentPoints, 0);
+});
+
+test('Dao Tree 30-realm point accumulation = 465, breakthrough sync, and legacy save compatibility', () => {
+  assert.equal(getDaoTreePointsForRealm(0), 1);
+  assert.equal(getDaoTreePointsForRealm(29), 465);
+  let sum = 0;
+  for (let r = 0; r < 30; r += 1) {
+    sum += r + 1;
+    assert.equal(getDaoTreePointsForRealm(r), sum);
+  }
+
+  // Legacy save without daoTree field loads cleanly and auto-grants points for realmIndex
+  const legacy = createInitialGameState('旧档道友');
+  legacy.realmIndex = 12;
+  delete legacy.daoTree;
+  const raw = JSON.stringify(legacy);
+  const parsed = parseSaveJson(raw);
+  assert.ok(parsed, 'Legacy save without daoTree must parse cleanly');
+  assert.ok(parsed.daoTree, 'Parsed legacy save must initialize daoTree');
+  assert.equal(parsed.daoTree.totalPoints, getDaoTreePointsForRealm(12));
+  assert.deepEqual(parsed.daoTree.unlockedNodeIds, [DAO_ROOT_ID]);
+  assert.equal(parsed.daoTree.spentPoints, 0);
+
+  // Breakthrough updates totalPoints automatically
+  const btState = createInitialGameState('突破测试');
+  btState.realmIndex = 0;
+  syncDaoTreePointsForRealm(btState);
+  assert.equal(btState.daoTree!.totalPoints, 1);
+  btState.cultivationXp = 1_000_000;
+  btState.level = 20;
+  btState.baseAttributes.strength = 20;
+  btState.skills.internalQi.level = 5;
+  for (const ir of REALMS[1].breakthroughReq.requiredItems ?? []) {
+    addItemToInventory(btState, ir.itemId, ir.count);
+  }
+  const btRes = attemptRealmBreakthrough(btState, () => 0.5);
+  assert.equal(btRes.ok, true, btRes.reason);
+  assert.equal(btState.realmIndex, 1);
+  assert.equal(btState.daoTree!.totalPoints, 3);
+});
+
+test('Dao Tree extreme negative-stat keystones stay strictly finite and positive', () => {
+  const state = createInitialGameState('负面代价测试');
+  state.realmIndex = 29;
+  state.level = 100;
+  syncDaoTreePointsForRealm(state);
+
+  // Unlock 舍身剑道 (DEF -85%), 血魔剑心 (MaxHP -70%), and 分光化影 (MaxHP -30%) together
+  unlockNodeWithPrereqs(state, 'dao_sword_core_t7_1'); // includes 血魔剑心 + 舍身剑道 path
+  unlockNodeWithPrereqs(state, 'dao_sword_core_t6_0'); // 血魔剑心 (-70% MaxHP)
+  unlockNodeWithPrereqs(state, 'dao_agility_core_t7_0'); // 分光化影 (-30% MaxHP)
+
+  const evalRes = evaluateDaoTreeBonuses(state);
+  assert.ok(evalRes.keystones.includes('sword_def_to_atk_20'));
+  assert.ok(evalRes.keystones.includes('sword_blood_crit_leech'));
+  assert.ok(evalRes.keystones.includes('agility_shadow_double_hit'));
+  assert.ok(evalRes.bonuses.maxHpPct <= -0.9, 'Combined MaxHP penalty should be <= -90%');
+
+  const stats = computeDerivedStats(state);
+  for (const [k, v] of Object.entries({
+    atk: stats.atk,
+    def: stats.def,
+    maxHp: stats.maxHp,
+    maxQi: stats.maxQi,
+    attackSpeed: stats.attackSpeed,
+    critDmg: stats.critDmg,
+    hitRate: stats.hitRate,
+    dodgeRate: stats.dodgeRate,
+    combatPower: stats.combatPower,
+  })) {
+    assert.ok(Number.isFinite(v), `Stat ${k} must be finite, got ${v}`);
+  }
+  assert.ok(stats.atk > 0, 'ATK must remain strictly positive');
+  assert.ok(stats.def > 0, 'DEF must remain positive under 0.15 floor');
+  assert.ok(stats.maxHp > 0, 'MaxHP must remain strictly positive under 0.15 floor');
+  assert.ok(stats.maxQi > 0, 'MaxQi must remain strictly positive');
+  assert.ok(stats.attackSpeed > 0, 'AttackSpeed must remain strictly positive');
+});
+
+test('Dao Tree combat keystones fire cleanly in online tickCombat and offline settlement', () => {
+  // 1) Blade 一刀斩 (speed lock 0.5, 8x forced crit) vs baseline
+  const baseState = createInitialGameState('基线测试');
+  baseState.realmIndex = 20;
+  baseState.level = 60;
+  syncDaoTreePointsForRealm(baseState);
+  const bladeState = createInitialGameState('刀道基石测试');
+  bladeState.realmIndex = 20;
+  bladeState.level = 60;
+  syncDaoTreePointsForRealm(bladeState);
+  unlockNodeWithPrereqs(bladeState, 'dao_blade_core_t7_1'); // 一刀斩
+  const bladeStats = computeDerivedStats(bladeState);
+  assert.equal(bladeStats.attackSpeed, 0.5, '一刀斩 must lock attackSpeed to 0.5');
+
+  const DUMMY_HP = Math.max(1_000_000, bladeStats.atk * 1000);
+  baseState.unlockedMaps = ['novice_village', 'bamboo_forest'];
+  startCombatActivity(baseState, 'bamboo_forest', 'wild_boar', true);
+  baseState.combat.monsterHp = DUMMY_HP;
+  baseState.combat.monsterMaxHp = DUMMY_HP;
+  const baseHpBefore = baseState.combat.monsterHp;
+  tickCombat(baseState, 3.0, () => 0.5);
+  const baseDmg = baseHpBefore - baseState.combat.monsterHp;
+
+  bladeState.unlockedMaps = ['novice_village', 'bamboo_forest'];
+  startCombatActivity(bladeState, 'bamboo_forest', 'wild_boar', true);
+  bladeState.combat.monsterHp = DUMMY_HP;
+  bladeState.combat.monsterMaxHp = DUMMY_HP;
+  const bladeHpBefore = bladeState.combat.monsterHp;
+  tickCombat(bladeState, 3.0, () => 0.5);
+  const bladeDmg = bladeHpBefore - bladeState.combat.monsterHp;
+  assert.ok(bladeDmg > baseDmg * 4, `一刀斩 8x crit should deal >4x baseline dmg (${bladeDmg} vs ${baseDmg})`);
+
+  // 2) Body 万劫不磨 (10% maxHp hit cap) + 不灭金身 (no crit & HP reflect)
+  const bodyState = createInitialGameState('肉身基石测试');
+  bodyState.realmIndex = 20;
+  bodyState.level = 60;
+  syncDaoTreePointsForRealm(bodyState);
+  unlockNodeWithPrereqs(bodyState, 'dao_body_core_t7_1'); // 万劫不磨
+  unlockNodeWithPrereqs(bodyState, 'dao_body_core_t6_0'); // 不灭金身
+  const bodyStats = computeDerivedStats(bodyState);
+  assert.equal(bodyStats.critRate, 0, '不灭金身 must lock critRate to 0');
+  bodyState.unlockedMaps = ['novice_village', 'bamboo_forest'];
+  startCombatActivity(bodyState, 'bamboo_forest', 'wild_boar', true);
+  bodyState.currentHp = bodyStats.maxHp;
+  bodyState.combat.monsterHp = DUMMY_HP;
+  bodyState.combat.monsterMaxHp = DUMMY_HP;
+  bodyState.combat.playerAttackTimer = 0;
+  bodyState.combat.monsterAttackTimer = 10; // trigger immediate monster hit
+  tickCombat(bodyState, 0.1, () => 0.99); // rng=0.99 ensures no dodge
+  const maxAllowedHit = Math.max(1, Math.round(bodyStats.maxHp * 0.1));
+  assert.ok(
+    bodyStats.maxHp - bodyState.currentHp <= maxAllowedHit,
+    `万劫不磨 must cap single hit to <= 10% maxHp (${bodyStats.maxHp - bodyState.currentHp} <= ${maxAllowedHit})`
+  );
+  assert.ok(
+    bodyState.combat.monsterHp < DUMMY_HP,
+    '不灭金身 must reflect damage to attacker on hit'
+  );
+
+  // 3) Sword 血魔剑心 (crit leech)
+  const swordState = createInitialGameState('剑道基石测试');
+  swordState.realmIndex = 29;
+  swordState.level = 60;
+  syncDaoTreePointsForRealm(swordState);
+  unlockNodeWithPrereqs(swordState, 'dao_sword_core_t6_0'); // 血魔剑心
+  const swordStats = computeDerivedStats(swordState);
+  swordState.unlockedMaps = ['novice_village', 'bamboo_forest'];
+  startCombatActivity(swordState, 'bamboo_forest', 'wild_boar', true);
+  swordState.currentHp = Math.max(1, Math.round(swordStats.maxHp * 0.3));
+  swordState.combat.monsterHp = DUMMY_HP;
+  swordState.combat.monsterMaxHp = DUMMY_HP;
+  const hpBeforeCrit = swordState.currentHp;
+  tickCombat(swordState, 3.0, () => 0.01); // low rng guarantees hit + crit
+  assert.ok(swordState.currentHp > hpBeforeCrit, '血魔剑心 must leech HP on crit');
+
+  // 4) Agility 三影反杀 (3rd dodge triggers 240% atk strike)
+  const agiState = createInitialGameState('身法基石测试');
+  agiState.realmIndex = 29;
+  agiState.level = 60;
+  syncDaoTreePointsForRealm(agiState);
+  unlockNodeWithPrereqs(agiState, 'dao_agility_core_t6_0'); // 三影反杀
+  agiState.unlockedMaps = ['novice_village', 'bamboo_forest'];
+  startCombatActivity(agiState, 'bamboo_forest', 'wild_boar', true);
+  agiState.combat.monsterHp = DUMMY_HP;
+  agiState.combat.monsterMaxHp = DUMMY_HP;
+  for (let i = 0; i < 3; i += 1) {
+    agiState.combat.playerAttackTimer = 0;
+    agiState.combat.monsterAttackTimer = 10;
+    tickCombat(agiState, 0.01, () => 0.001); // guarantees dodge
+  }
+  assert.ok(agiState.combat.monsterHp < DUMMY_HP, '三影反杀 must strike attacker on 3rd dodge');
+
+  // 5) Offline progression runs smoothly with Dao Tree keystones (no NaN / crash)
+  const offlineState = structuredClone(bladeState);
+  offlineState.currentHp = bladeStats.maxHp;
+  const report = calculateAndApplyOfflineProgress(offlineState, 600, () => 0.5);
+  assert.ok(report !== null, 'Offline progression should return a valid report');
+  assert.ok(Number.isFinite(report.kills) && report.kills >= 0);
+  assert.ok(Number.isFinite(offlineState.currentHp) && offlineState.currentHp > 0);
+});

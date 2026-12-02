@@ -17,6 +17,7 @@ import { evaluateSeaOfRealmsBonuses } from './seaVoyageSystem';
 import { evaluateUltimateAncientLandBonuses } from './ultimateAncientLandSystem';
 import { evaluateAboveHeavensBonuses } from './aboveHeavensSystem';
 import { computeTitleStatBonuses } from './titlesSystem';
+import { DAO_KS, evaluateDaoTreeBonuses } from './daoTreeSystem';
 
 export const MIN_SINGLE_BASE_ATTRIBUTE = 1;
 export const MAX_SINGLE_BASE_ATTRIBUTE = 100_000_000;
@@ -408,6 +409,16 @@ export function computeDerivedStats(state: GameState): DerivedStats {
     comprehension: clampSafeAttributeValue(state.baseAttributes.comprehension, 5),
   };
 
+  // 0. 仙途道树 (Dao Tree)：基础属性固定值最先叠加（原版/Mod 通用）
+  const daoEval = evaluateDaoTreeBonuses(state);
+  const daoB = daoEval.bonuses;
+  const daoKs = new Set(daoEval.keystones);
+  if (daoB.strength) attrs.strength += daoB.strength;
+  if (daoB.constitution) attrs.constitution += daoB.constitution;
+  if (daoB.agility) attrs.agility += daoB.agility;
+  if (daoB.boneRoot) attrs.boneRoot += daoB.boneRoot;
+  if (daoB.comprehension) attrs.comprehension += daoB.comprehension;
+
   let bonusHp = realm.bonuses.hp;
   let bonusQi = realm.bonuses.qi;
   let bonusAtk = realm.bonuses.atk;
@@ -750,14 +761,40 @@ export function computeDerivedStats(state: GameState): DerivedStats {
     }
   }
 
+  // 10j. 仙途道树：战斗专精固定值（上限前叠加；无道树加成时完全不改变原数值）
+  if (daoB.comboRateFlat) comboRate += daoB.comboRateFlat;
+  if (daoB.armorPenFlat) armorPen += daoB.armorPenFlat;
+  if (daoB.executeDmgFlat) executeDmg += daoB.executeDmgFlat;
+  if (daoB.dmgReductionFlat) dmgReduction += daoB.dmgReductionFlat;
+  if (daoB.counterDmgFlat) counterDmg += daoB.counterDmgFlat;
+  if (daoB.moveSpeed) moveSpeed += daoB.moveSpeed;
+  const armorPenCap = Math.min(0.9, 0.65 + Math.max(0, daoB.maxArmorPenCap));
+  const dmgReductionCap = Math.min(0.7, 0.55 + Math.max(0, daoB.maxDmgReductionCap));
+  const attackSpeedCap = 3.2 + Math.max(0, daoB.maxAttackSpeedCap);
+  const daoAttackSpeedMult = daoB.attackSpeedPct ? Math.max(0.15, 1 + daoB.attackSpeedPct) : 1;
+
   const baseCritRate = Math.min(0.85, bonusCritRate + attrs.comprehension * 0.002 + attrs.agility * 0.0015);
   const baseDodgeRate = Math.min(0.72, bonusDodgeRate + attrs.agility * 0.003);
   const baseHitRate = Math.min(0.99, bonusHitRate + attrs.agility * 0.0015);
-  const attackSpeed = Math.min(3.2, Number((bonusAttackSpeed + attrs.agility * 0.006).toFixed(2)));
+  let attackSpeed = Math.min(
+    attackSpeedCap,
+    Number(
+      ((bonusAttackSpeed + attrs.agility * 0.006 + daoB.attackSpeedFlat) * daoAttackSpeedMult).toFixed(2)
+    )
+  );
+  // 道树 Keystone 攻速锁定（取所有锁定值中的最低者）
+  {
+    const locks: number[] = [];
+    if (daoKs.has('blade_charge_8x_crit')) locks.push(DAO_KS.chargeSpeed);
+    if (daoKs.has('blade_absolute_armor_pen')) locks.push(DAO_KS.absoluteArmorPenSpeed);
+    if (daoKs.has('hybrid_blade_sword_apex')) locks.push(DAO_KS.hybridBladeSwordSpeed);
+    if (locks.length > 0) attackSpeed = Math.min(...locks);
+  }
   const clampedComboRate = Math.min(0.65, Number(comboRate.toFixed(3)));
-  const clampedArmorPen = Math.min(0.65, Number(armorPen.toFixed(3)));
+  const clampedArmorPen = Math.min(armorPenCap, Number(armorPen.toFixed(3)));
+  const armorPenOverflow = Math.max(0, Number(armorPen.toFixed(3)) - armorPenCap);
   const clampedExecuteDmg = Math.min(0.9, Number(executeDmg.toFixed(3)));
-  const clampedDmgReduction = Math.min(0.55, Number(dmgReduction.toFixed(3)));
+  const clampedDmgReduction = Math.min(dmgReductionCap, Number(dmgReduction.toFixed(3)));
   const clampedCounterDmg = Math.min(1.2, Number(counterDmg.toFixed(3)));
   const clampedSpellCrit = Math.min(0.75, Number((spellCrit + attrs.comprehension * 0.0015).toFixed(3)));
   const clampedElementPen = Math.min(0.65, Number(elementPen.toFixed(3)));
@@ -831,6 +868,56 @@ export function computeDerivedStats(state: GameState): DerivedStats {
     if (bd.dodgeRatePct > 0) dodgeRate = Number((dodgeRate * (1 + bd.dodgeRatePct)).toFixed(4));
   }
 
+  // 13. 仙途道树 (Dao Tree) 百分比加成与 Keystone 属性改写
+  //     负面代价采用乘区下限 max(0.15, 1 + pct)，保证所有属性恒为有限正值。
+  const daoPctMult = (pct: number) => Math.max(0.15, 1 + pct);
+  const defBeforeDao = def;
+  if (daoB.atkPct) atk = Math.round(atk * daoPctMult(daoB.atkPct));
+  if (daoB.defPct) def = Math.round(def * daoPctMult(daoB.defPct));
+  if (daoB.maxHpPct) maxHp = Math.round(maxHp * daoPctMult(daoB.maxHpPct));
+  if (daoB.maxQiPct) maxQi = Math.round(maxQi * daoPctMult(daoB.maxQiPct));
+  if (daoKs.has('sword_def_to_atk_20')) atk += Math.round(Math.max(0, defBeforeDao) * 0.2);
+  if (daoKs.has('hybrid_sword_body_apex')) atk += Math.round(Math.max(0, def) * 0.25);
+  if (daoKs.has('blade_overflow_pen_to_dmg') && armorPenOverflow > 0) {
+    atk = Math.round(atk * (1 + armorPenOverflow * DAO_KS.overflowPenToAtk));
+  }
+  if (daoB.critRateFlat) {
+    finalCritRate = Math.max(0, Math.min(0.95, Number((finalCritRate + daoB.critRateFlat).toFixed(4))));
+  }
+  if (daoKs.has('body_no_crit_30hp_reflect')) finalCritRate = 0;
+  if (daoB.critDmgPct) {
+    critDmg = Math.max(1, Number((critDmg * daoPctMult(daoB.critDmgPct)).toFixed(2)));
+  }
+  if (daoB.hitRatePct) {
+    const hitCap = Math.max(0.99, hitRate);
+    hitRate = Math.max(0.05, Math.min(hitCap, Number((hitRate * daoPctMult(daoB.hitRatePct)).toFixed(4))));
+  }
+  if (daoB.dodgeRateFlat) {
+    const dodgeCap = Math.min(0.97, 0.92 + Math.max(0, daoB.maxDodgeCap));
+    const next = dodgeRate + daoB.dodgeRateFlat;
+    dodgeRate =
+      daoB.dodgeRateFlat > 0
+        ? Math.min(next, Math.max(dodgeRate, dodgeCap))
+        : Math.max(0, next);
+    dodgeRate = Number(dodgeRate.toFixed(4));
+  }
+  if (daoB.swordQiPct || daoKs.has('sword_qi_can_crit_double')) {
+    const atkShare = daoKs.has('sword_qi_can_crit_double')
+      ? Math.max(daoB.swordQiPct * 0.25, DAO_KS.swordQiMinAtkRatio)
+      : daoB.swordQiPct * 0.25;
+    swordQiDmg = Math.round(swordQiDmg * daoPctMult(daoB.swordQiPct) + Math.max(0, atk) * atkShare);
+  }
+  if (daoB.cultivationRatePct) {
+    cultivationRate = Number((cultivationRate * daoPctMult(daoB.cultivationRatePct)).toFixed(2));
+  }
+  const hasDao = (state.daoTree?.unlockedNodeIds?.length ?? 0) > 1;
+  if (hasDao) {
+    atk = Number.isFinite(atk) ? Math.max(1, atk) : 1;
+    def = Number.isFinite(def) ? Math.max(0, def) : 0;
+    maxHp = Number.isFinite(maxHp) ? Math.max(1, maxHp) : 1;
+    maxQi = Number.isFinite(maxQi) ? Math.max(1, maxQi) : 1;
+  }
+
   const totalElDmg = ELEMENTS.reduce((sum, el) => sum + elementDmg[el], 0);
   const styleSynergyPower = Math.round(
     swordQiDmg * 2.2 +
@@ -889,6 +976,17 @@ export function computeDerivedStats(state: GameState): DerivedStats {
     v11CorruptionResist: v11Bonus.v11CorruptionResist,
     v11WeirdDmgBonus: v11Bonus.weirdDmgBonus,
     v11CorruptionPenaltyMult: v11Bonus.v11CorruptionPenaltyMult,
+    ...(hasDao
+      ? {
+          daoKeystones: [...daoEval.keystones],
+          daoHpRegenPctPerSec: Math.max(0, Math.min(0.05, daoB.hpRegenPctPerSec)),
+          daoIgnoreDef: Math.max(0, Math.min(0.8, daoB.ignoreDefFlat)),
+          daoIgnoreCritRed: Math.max(0, Math.min(0.8, daoB.ignoreCritRedFlat)),
+          daoExecuteThreshold: Math.max(0, Math.min(0.3, daoB.executeThresholdFlat)),
+          daoIgnoreEnemyPen: Math.max(0, Math.min(0.6, daoB.ignoreEnemyPenFlat)),
+          daoIgnoreEnemyTrueHit: Math.max(0, Math.min(0.6, daoB.ignoreEnemyTrueHitFlat)),
+        }
+      : {}),
   };
 }
 
