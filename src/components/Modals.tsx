@@ -217,7 +217,8 @@ export const PauseModal: React.FC<{
   combatPower: number;
   realmName: string;
   totalKills: number;
-}> = ({ onResume, onReturnTitle, combatPower, realmName, totalKills }) => (
+  activeSlotLabel?: string | null;
+}> = ({ onResume, onReturnTitle, combatPower, realmName, totalKills, activeSlotLabel }) => (
   <div
     className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
     role="dialog"
@@ -227,7 +228,9 @@ export const PauseModal: React.FC<{
     <div className="w-full max-w-sm bg-[#151921] border border-[#C9A96E]/40 rounded-xs p-6 space-y-5">
       <div className="text-center space-y-1">
         <h2 className="font-serif-title text-xl font-bold text-[#F5EFE3]">暂歇静思</h2>
-        <p className="text-xs text-[#A8A090]">进度已自动保存至本地</p>
+        <p className="text-xs text-[#A8A090]">
+          {activeSlotLabel ? `${activeSlotLabel} · 进度已自动保存至本地` : '进度已自动保存至本地'}
+        </p>
       </div>
 
       <div className="grid grid-cols-3 gap-2 text-center font-num text-xs">
@@ -258,7 +261,7 @@ export const PauseModal: React.FC<{
           onClick={onReturnTitle}
           className="w-full py-2 border border-[#E8E2D5]/18 text-[#D6CEBE] hover:border-[#C9A96E] text-xs rounded-xs cursor-pointer"
         >
-          返回封面标题页
+          返回存档槽位选择（切换存档）
         </button>
       </div>
     </div>
