@@ -141,12 +141,15 @@ import {
   useConsumableItem,
 } from './game/systems/realmSystem';
 import {
-  clearSavedGame,
   createInitialGameState,
-  hasSavedGame,
+  GuardedSaveResult,
+  guardedSaveGameToStorage,
   importEncryptedSave,
-  loadGameFromStorage,
-  saveGameToStorage,
+  inspectAndLoadSaveFromStorage,
+  performProtectedResetTransaction,
+  recoverSaveFromBackup,
+  ResetTransactionMode,
+  SaveLoadStatus,
 } from './game/systems/saveSystem';
 import { computeDerivedStats } from './game/systems/statsSystem';
 import {
@@ -405,9 +408,47 @@ export default function App() {
     typeof window !== 'undefined' &&
     new URLSearchParams(window.location.search).get('autostart') === '1';
 
-  const initialLoaded = useMemo(() => loadGameFromStorage(), []);
+  const initialInspection = useMemo(() => inspectAndLoadSaveFromStorage(Date.now()), []);
+  const initialIsAbnormal =
+    initialInspection.status === 'CORRUPTED' ||
+    initialInspection.status === 'DECRYPT_FAILED' ||
+    initialInspection.status === 'UNSUPPORTED_VERSION' ||
+    initialInspection.status === 'MIGRATION_FAILED' ||
+    initialInspection.status === 'RECOVERY_REQUIRED';
 
-  const [shellState, setShellState] = useState<ShellScreen>(autostart ? 'playing' : 'title');
+  const [initialBootstrapState] = useState<GameState>(() => {
+    if (initialInspection.status === 'VALID' && initialInspection.state) {
+      return structuredClone(initialInspection.state);
+    }
+    return createInitialGameState('无名少侠');
+  });
+
+  const initialStatus: SaveLoadStatus =
+    initialInspection.status === 'VALID'
+      ? 'VALID'
+      : initialInspection.status === 'MISSING' && autostart
+        ? 'NEW_INITIALIZED'
+        : initialInspection.status;
+
+  const [saveLoadStatus, setSaveLoadStatus] = useState<SaveLoadStatus>(initialStatus);
+  const saveLoadStatusRef = useRef<SaveLoadStatus>(initialStatus);
+  saveLoadStatusRef.current = saveLoadStatus;
+
+  const [expectedSaveId, setExpectedSaveId] = useState<string | null>(() => {
+    if (initialInspection.status === 'VALID' && initialInspection.state) {
+      return initialInspection.state.saveId;
+    }
+    if (initialInspection.status === 'MISSING' && autostart) {
+      return initialBootstrapState.saveId;
+    }
+    return null;
+  });
+  const expectedSaveIdRef = useRef<string | null>(expectedSaveId);
+  expectedSaveIdRef.current = expectedSaveId;
+
+  const [shellState, setShellState] = useState<ShellScreen>(
+    autostart && !initialIsAbnormal ? 'playing' : 'title'
+  );
   const [activeTab, setActiveTab] = useState<NavTab>('home');
   const [preferredSkillId, setPreferredSkillId] = useState<SkillId | null>(null);
   const [preferredNpcId, setPreferredNpcId] = useState<string | null>(null);
@@ -417,6 +458,7 @@ export default function App() {
   const [isSandboxMode, setIsSandboxMode] = useState(false);
   const isSandboxRef = useRef(false);
   isSandboxRef.current = isSandboxMode;
+  const sandboxOriginSaveIdRef = useRef<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileLogOpen, setMobileLogOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -427,35 +469,74 @@ export default function App() {
     awakenedImmortal: boolean;
   } | null>(null);
 
-  const [gameState, setGameState] = useState<GameState>(() => {
-    if (initialLoaded) {
-      const cloned = structuredClone(initialLoaded.state);
-      return cloned;
-    }
-    return createInitialGameState('无名少侠');
-  });
+  const [gameState, setGameState] = useState<GameState>(initialBootstrapState);
 
-  const pendingOfflineSecRef = useRef<number>(initialLoaded?.elapsedSec ?? 0);
+  const pendingOfflineSecRef = useRef<number>(
+    initialInspection.status === 'VALID' ? initialInspection.elapsedSec : 0
+  );
+  const lastConfirmedSaveRef = useRef<{ saveId: string; lastSavedAt: number } | null>(
+    initialInspection.status === 'VALID' && initialInspection.state
+      ? {
+          saveId: initialInspection.state.saveId,
+          lastSavedAt: initialInspection.state.lastSavedAt,
+        }
+      : null
+  );
+  const resetInFlightRef = useRef<boolean>(false);
   const lastSaveWarnAtRef = useRef<number>(0);
   const hiddenAtRef = useRef<number | null>(null);
-  const saveExists = hasSavedGame() || Boolean(initialLoaded);
+  const saveExists = saveLoadStatus === 'VALID' || saveLoadStatus === 'NEW_INITIALIZED';
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
   }, []);
 
   const persistIfFormal = useCallback(
-    (st: GameState) => {
-      if (!isSandboxRef.current) {
-        const savedOk = saveGameToStorage(st);
-        if (!savedOk) {
-          const now = Date.now();
-          if (now - lastSaveWarnAtRef.current >= 30_000) {
-            lastSaveWarnAtRef.current = now;
-            showToast('本地存档写入失败（可能浏览器空间不足或处于无痕模式），请及时导出加密存档备份。');
+    (st: GameState, options?: { syncReactState?: boolean }): GuardedSaveResult => {
+      if (resetInFlightRef.current) {
+        return {
+          ok: false,
+          reason: 'guard_blocked_reset_transaction_in_progress',
+          blockedByGuard: true,
+        };
+      }
+      const res = guardedSaveGameToStorage(st, {
+        loadStatus: saveLoadStatusRef.current,
+        gameStateInitialized: true,
+        isSandboxMode: isSandboxRef.current,
+        expectedSaveId: expectedSaveIdRef.current,
+        allowSaveIdChange: false,
+      });
+      if (res.ok) {
+        lastConfirmedSaveRef.current = {
+          saveId: st.saveId,
+          lastSavedAt: res.updatedLastSavedAt,
+        };
+        if (options?.syncReactState !== false) {
+          if (latestStateRef.current.saveId === st.saveId) {
+            latestStateRef.current = {
+              ...latestStateRef.current,
+              lastSavedAt: res.updatedLastSavedAt,
+            };
+          }
+          setGameState((prev) =>
+            prev.saveId === st.saveId && prev.lastSavedAt < res.updatedLastSavedAt
+              ? { ...prev, lastSavedAt: res.updatedLastSavedAt }
+              : prev
+          );
+          if (saveLoadStatusRef.current === 'NEW_INITIALIZED') {
+            saveLoadStatusRef.current = 'VALID';
+            setSaveLoadStatus('VALID');
           }
         }
+      } else if (!res.blockedByGuard && options?.syncReactState !== false) {
+        const now = Date.now();
+        if (now - lastSaveWarnAtRef.current >= 30_000) {
+          lastSaveWarnAtRef.current = now;
+          showToast('本地存档写入失败（可能浏览器空间不足或处于无痕模式），请及时导出加密存档备份。');
+        }
       }
+      return res;
     },
     [showToast]
   );
@@ -480,55 +561,96 @@ export default function App() {
   const latestStateRef = useRef(gameState);
   latestStateRef.current = gameState;
 
-  // Helper to apply mutation cleanly to GameState
-  const mutateGame = useCallback((fn: (draft: GameState) => void) => {
-    setGameState((prev) => {
-      const next = structuredClone(prev);
-      fn(next);
+  // R2-02 (R1-ISSUE-03): Pure synchronous mutation outside any React state updater
+  const applyStateAction = useCallback(
+    (fn: (draft: GameState) => boolean | void, options?: { persist?: boolean }): boolean => {
+      const next = structuredClone(latestStateRef.current);
+      if (
+        lastConfirmedSaveRef.current &&
+        lastConfirmedSaveRef.current.saveId === next.saveId &&
+        lastConfirmedSaveRef.current.lastSavedAt > next.lastSavedAt
+      ) {
+        next.lastSavedAt = lastConfirmedSaveRef.current.lastSavedAt;
+      }
+      const resFlag = fn(next);
+      if (resFlag === false) return false;
+      if (options?.persist) {
+        const saveRes = persistIfFormal(next, { syncReactState: false });
+        if (saveRes.ok) {
+          next.lastSavedAt = saveRes.updatedLastSavedAt;
+          if (saveLoadStatusRef.current === 'NEW_INITIALIZED') {
+            saveLoadStatusRef.current = 'VALID';
+            setSaveLoadStatus('VALID');
+          }
+        }
+      }
       latestStateRef.current = next;
-      return next;
-    });
-  }, []);
+      setGameState(next);
+      return true;
+    },
+    [persistIfFormal]
+  );
 
-  // Process pending offline progress upon entering 'playing'
+  // Helper to apply mutation cleanly to GameState without impure React updaters
+  const mutateGame = useCallback(
+    (fn: (draft: GameState) => void) => {
+      applyStateAction((draft) => {
+        fn(draft);
+      });
+    },
+    [applyStateAction]
+  );
+
+  // Process pending offline progress upon entering 'playing' (side-effect free updater; strict single-settle)
   useEffect(() => {
     if (shellState === 'playing' && pendingOfflineSecRef.current >= 10) {
       const elapsed = pendingOfflineSecRef.current;
       pendingOfflineSecRef.current = 0;
-      setGameState((prev) => {
-        const next = structuredClone(prev);
-        const report = calculateAndApplyOfflineProgress(next, elapsed);
-        if (report) {
-          setOfflineReport(report);
-        }
-        latestStateRef.current = next;
-        persistIfFormal(next);
-        return next;
-      });
+      const next = structuredClone(latestStateRef.current);
+      const report = calculateAndApplyOfflineProgress(next, elapsed);
+      const saveRes = persistIfFormal(next, { syncReactState: false });
+      const committed = saveRes.ok
+        ? { ...next, lastSavedAt: saveRes.updatedLastSavedAt }
+        : next;
+      latestStateRef.current = committed;
+      setGameState(committed);
+      if (saveRes.ok && saveLoadStatusRef.current === 'NEW_INITIALIZED') {
+        saveLoadStatusRef.current = 'VALID';
+        setSaveLoadStatus('VALID');
+      }
+      if (report) {
+        setOfflineReport(report);
+      }
     }
   }, [shellState, persistIfFormal]);
 
-  // Main simulation tick (10Hz = 100ms clamped step)
+  // Main simulation tick (10Hz = 100ms clamped step), executed cleanly without updater side effects
   useEffect(() => {
     if (shellState !== 'playing') return;
 
     let lastTime = performance.now();
     const timer = window.setInterval(() => {
+      if (resetInFlightRef.current) return;
       const now = performance.now();
       const dt = Math.min((now - lastTime) / 1000, 0.5);
       lastTime = now;
 
-      setGameState((prev) => {
-        const next = structuredClone(prev);
-        const speed = next.settings.gameSpeed ?? 1;
-        const ev = advanceGame(next, dt, speed);
-        if (ev.killed) soundEngine.playKill();
-        else if (ev.playerHit) soundEngine.playHit();
-        else if (ev.crafted) soundEngine.playCraft();
-        else if (ev.gathered) soundEngine.playGather();
-        latestStateRef.current = next;
-        return next;
-      });
+      const next = structuredClone(latestStateRef.current);
+      if (
+        lastConfirmedSaveRef.current &&
+        lastConfirmedSaveRef.current.saveId === next.saveId &&
+        lastConfirmedSaveRef.current.lastSavedAt > next.lastSavedAt
+      ) {
+        next.lastSavedAt = lastConfirmedSaveRef.current.lastSavedAt;
+      }
+      const speed = next.settings.gameSpeed ?? 1;
+      const ev = advanceGame(next, dt, speed);
+      if (ev.killed) soundEngine.playKill();
+      else if (ev.playerHit) soundEngine.playHit();
+      else if (ev.crafted) soundEngine.playCraft();
+      else if (ev.gathered) soundEngine.playGather();
+      latestStateRef.current = next;
+      setGameState(next);
     }, 100);
 
     return () => window.clearInterval(timer);
@@ -538,40 +660,47 @@ export default function App() {
   useEffect(() => {
     if (shellState !== 'playing') return;
     const saveInterval = window.setInterval(() => {
-      persistIfFormal(latestStateRef.current);
+      persistIfFormal(latestStateRef.current, { syncReactState: true });
     }, 10000);
 
     const onBeforeUnload = () => {
-      persistIfFormal(latestStateRef.current);
+      persistIfFormal(latestStateRef.current, { syncReactState: false });
+    };
+
+    const onPageHide = () => {
+      persistIfFormal(latestStateRef.current, { syncReactState: false });
     };
 
     const onVisibilityChange = () => {
       if (document.hidden) {
         hiddenAtRef.current = Date.now();
-        persistIfFormal(latestStateRef.current);
+        persistIfFormal(latestStateRef.current, { syncReactState: true });
       } else if (hiddenAtRef.current !== null) {
         const elapsedSec = Math.max(0, Math.floor((Date.now() - hiddenAtRef.current) / 1000));
         hiddenAtRef.current = null;
         if (elapsedSec >= 10) {
-          setGameState((prev) => {
-            const next = structuredClone(prev);
-            const report = calculateAndApplyOfflineProgress(next, elapsedSec);
-            if (report) {
-              setOfflineReport(report);
-            }
-            latestStateRef.current = next;
-            persistIfFormal(next);
-            return next;
-          });
+          const next = structuredClone(latestStateRef.current);
+          const report = calculateAndApplyOfflineProgress(next, elapsedSec);
+          const saveRes = persistIfFormal(next, { syncReactState: false });
+          const committed = saveRes.ok
+            ? { ...next, lastSavedAt: saveRes.updatedLastSavedAt }
+            : next;
+          latestStateRef.current = committed;
+          setGameState(committed);
+          if (report) {
+            setOfflineReport(report);
+          }
         }
       }
     };
 
     window.addEventListener('beforeunload', onBeforeUnload);
+    window.addEventListener('pagehide', onPageHide);
     document.addEventListener('visibilitychange', onVisibilityChange);
     return () => {
       window.clearInterval(saveInterval);
       window.removeEventListener('beforeunload', onBeforeUnload);
+      window.removeEventListener('pagehide', onPageHide);
       document.removeEventListener('visibilitychange', onVisibilityChange);
     };
   }, [shellState, persistIfFormal]);
@@ -609,35 +738,126 @@ export default function App() {
     }
   }, [activeTab, gameState]);
 
-  // Title Screen handlers
-  const handleStartNew = (name: string) => {
-    const fresh = createInitialGameState(name);
-    saveGameToStorage(fresh);
-    pendingOfflineSecRef.current = 0;
-    setGameState(fresh);
-    setShellState('playing');
-    soundEngine.playClick();
-  };
+  // Title Screen handlers (R2-01 protect-before-replace transaction + R2-02 state/ref timestamp sync)
+  const executeProtectedReset = useCallback(
+    (
+      name: string,
+      mode: ResetTransactionMode,
+      targetScreen: ShellScreen = 'playing'
+    ): { ok: boolean; message?: string } => {
+      if (resetInFlightRef.current) {
+        const msg = '正在处理重开/重置事务，请勿重复操作。';
+        showToast(msg);
+        return { ok: false, message: msg };
+      }
+      resetInFlightRef.current = true;
+      try {
+        const txRes = performProtectedResetTransaction({
+          newPlayerName: name,
+          mode,
+        });
+        if (!txRes.ok) {
+          const msg = `重开/建档失败（原存档已受保护未丢失）：${txRes.reason}`;
+          showToast(msg);
+          return { ok: false, message: msg };
+        }
+        saveLoadStatusRef.current = 'VALID';
+        setSaveLoadStatus('VALID');
+        expectedSaveIdRef.current = txRes.state.saveId;
+        setExpectedSaveId(txRes.state.saveId);
+        lastConfirmedSaveRef.current = {
+          saveId: txRes.state.saveId,
+          lastSavedAt: txRes.updatedLastSavedAt,
+        };
+        isSandboxRef.current = false;
+        setIsSandboxMode(false);
+        sandboxOriginSaveIdRef.current = null;
+        pendingOfflineSecRef.current = 0;
+        latestStateRef.current = txRes.state;
+        setGameState(txRes.state);
+        setShellState(targetScreen);
+        soundEngine.playClick();
+        return { ok: true };
+      } finally {
+        resetInFlightRef.current = false;
+      }
+    },
+    [showToast]
+  );
+
+  const handleStartNew = (name: string) => executeProtectedReset(name, 'start_new', 'playing');
 
   const handleContinue = () => {
+    if (saveLoadStatusRef.current !== 'VALID' && saveLoadStatusRef.current !== 'NEW_INITIALIZED') {
+      showToast('当前存档状态异常，已禁止继续修行以防覆盖原始数据。');
+      return;
+    }
+    const confirmedSavedAt =
+      lastConfirmedSaveRef.current &&
+      lastConfirmedSaveRef.current.saveId === latestStateRef.current.saveId
+        ? Math.max(latestStateRef.current.lastSavedAt, lastConfirmedSaveRef.current.lastSavedAt)
+        : latestStateRef.current.lastSavedAt;
+    if (saveLoadStatusRef.current === 'VALID' && confirmedSavedAt > 0) {
+      const elapsedSinceSave = Math.max(0, (Date.now() - confirmedSavedAt) / 1000);
+      pendingOfflineSecRef.current = Math.max(pendingOfflineSecRef.current, elapsedSinceSave);
+    }
     setShellState('playing');
     soundEngine.playClick();
   };
 
-  const handleResetAndStart = (name: string) => {
-    clearSavedGame();
-    handleStartNew(name);
+  const handleResetAndStart = (name: string) => executeProtectedReset(name, 'normal_reset', 'playing');
+
+  const handleOverwriteCorruptedWithNew = (name: string) =>
+    executeProtectedReset(name, 'abandon_corrupted', 'playing');
+
+  const handleRecoverBackup = (): { ok: boolean; message: string } => {
+    const res = recoverSaveFromBackup(Date.now());
+    if (!res.ok) {
+      showToast(res.reason);
+      return { ok: false, message: res.reason };
+    }
+    saveLoadStatusRef.current = 'VALID';
+    setSaveLoadStatus('VALID');
+    expectedSaveIdRef.current = res.state.saveId;
+    setExpectedSaveId(res.state.saveId);
+    lastConfirmedSaveRef.current = {
+      saveId: res.state.saveId,
+      lastSavedAt: res.state.lastSavedAt,
+    };
+    pendingOfflineSecRef.current = res.elapsedSec;
+    latestStateRef.current = res.state;
+    setGameState(res.state);
+    showToast(res.message);
+    return { ok: true, message: res.message };
   };
 
   if (shellState === 'title') {
+    const backupState = initialInspection.backup.state;
     return (
       <TitleScreen
         hasSave={saveExists}
         savedPlayerName={gameState.playerName}
         savedRealmName={currentRealm.fullName}
+        saveLoadStatus={saveLoadStatus}
+        saveErrorReason={initialInspection.errorReason}
+        hasBackupRecoverable={Boolean(initialInspection.backup.exists && initialInspection.backup.valid)}
+        backupPreview={
+          backupState
+            ? {
+                playerName: backupState.playerName,
+                realmName: getRealmByIndex(backupState.realmIndex).fullName,
+              }
+            : null
+        }
+        rawSavePayload={initialInspection.rawPayload}
+        rawSaveSnippet={
+          initialInspection.rawPayload ? initialInspection.rawPayload.slice(0, 240) : null
+        }
         onStartNew={handleStartNew}
         onContinue={handleContinue}
         onResetAndStart={handleResetAndStart}
+        onRecoverBackup={handleRecoverBackup}
+        onOverwriteCorruptedWithNew={handleOverwriteCorruptedWithNew}
       />
     );
   }
@@ -710,21 +930,22 @@ export default function App() {
   };
 
   const handleBreakthrough = () => {
-    setGameState((prev) => {
-      const next = structuredClone(prev);
-      const res = attemptRealmBreakthrough(next);
-      if (!res.ok) {
-        showToast(res.reason ?? '尚未满足突破条件');
-        return prev;
-      }
-      soundEngine.playBreakthrough();
-      setBreakthroughInfo({
-        realmName: res.newRealmName ?? getRealmByIndex(next.realmIndex).fullName,
-        awakenedImmortal: res.awakenedImmortal,
-      });
-      persistIfFormal(next);
-      return next;
-    });
+    applyStateAction(
+      (next) => {
+        const res = attemptRealmBreakthrough(next);
+        if (!res.ok) {
+          showToast(res.reason ?? '尚未满足突破条件');
+          return false;
+        }
+        soundEngine.playBreakthrough();
+        setBreakthroughInfo({
+          realmName: res.newRealmName ?? getRealmByIndex(next.realmIndex).fullName,
+          awakenedImmortal: res.awakenedImmortal,
+        });
+        return true;
+      },
+      { persist: true }
+    );
   };
 
   const handleEquip = (uid: string) => {
@@ -930,10 +1151,12 @@ export default function App() {
   const currentSpeed: GameSpeed = gameState.settings.gameSpeed ?? 1;
 
   const handleChangeSpeed = (speed: GameSpeed) => {
-    mutateGame((d) => {
-      d.settings.gameSpeed = speed;
-      persistIfFormal(d);
-    });
+    applyStateAction(
+      (d) => {
+        d.settings.gameSpeed = speed;
+      },
+      { persist: true }
+    );
     soundEngine.playClick();
   };
 
@@ -948,121 +1171,136 @@ export default function App() {
     if (!res.ok) {
       return { ok: false, message: res.reason };
     }
-    latestStateRef.current = res.state;
-    persistIfFormal(res.state);
-    setGameState(res.state);
-    if (!isModEnabled(res.state, 'perfect_zhetian') && MOD_ONLY_TABS.has(activeTab)) {
+    let committedState = res.state;
+    if (!isSandboxRef.current) {
+      const saveRes = guardedSaveGameToStorage(res.state, {
+        loadStatus: 'VALID',
+        gameStateInitialized: true,
+        isSandboxMode: false,
+        expectedSaveId: res.state.saveId,
+        allowSaveIdChange: true,
+      });
+      if (!saveRes.ok) {
+        return { ok: false, message: `导入验证通过但写入失败：${saveRes.reason}` };
+      }
+      saveLoadStatusRef.current = 'VALID';
+      setSaveLoadStatus('VALID');
+      expectedSaveIdRef.current = res.state.saveId;
+      setExpectedSaveId(res.state.saveId);
+      lastConfirmedSaveRef.current = {
+        saveId: res.state.saveId,
+        lastSavedAt: saveRes.updatedLastSavedAt,
+      };
+      committedState = { ...res.state, lastSavedAt: saveRes.updatedLastSavedAt };
+    }
+    latestStateRef.current = committedState;
+    setGameState(committedState);
+    if (!isModEnabled(committedState, 'perfect_zhetian') && MOD_ONLY_TABS.has(activeTab)) {
       setActiveTab('home');
     }
-    return { ok: true, message: `成功导入加密存档：【${res.state.playerName}】！` };
+    return { ok: true, message: `成功导入加密存档：【${committedState.playerName}】！` };
   };
 
   const handleSimulateOfflineDemo = (seconds: number) => {
-    setGameState((prev) => {
-      const next = structuredClone(prev);
-      const report = calculateAndApplyOfflineProgress(next, seconds);
-      if (report) setOfflineReport(report);
-      latestStateRef.current = next;
-      persistIfFormal(next);
-      return next;
-    });
+    applyStateAction(
+      (next) => {
+        const report = calculateAndApplyOfflineProgress(next, seconds);
+        if (report) setOfflineReport(report);
+      },
+      { persist: true }
+    );
   };
 
   const handleAcceptClue = (clueId: string) => {
-    setGameState((prev) => {
-      const next = structuredClone(prev);
-      const res = acceptHistoricalClue(next, clueId);
-      if (!res.ok) {
-        if (res.reason) showToast(res.reason);
-        return prev;
-      }
-      if (res.message) showToast(res.message);
-      latestStateRef.current = next;
-      persistIfFormal(next);
-      return next;
-    });
+    applyStateAction(
+      (next) => {
+        const res = acceptHistoricalClue(next, clueId);
+        if (!res.ok) {
+          if (res.reason) showToast(res.reason);
+          return false;
+        }
+        if (res.message) showToast(res.message);
+      },
+      { persist: true }
+    );
     soundEngine.playClick();
   };
 
   const handleExploreClue = (clueId: string) => {
-    setGameState((prev) => {
-      const next = structuredClone(prev);
-      const clue = HISTORICAL_CLUE_MAP[clueId];
-      if (clue && next.unlockedMaps.includes(clue.mapId) && next.currentMapId !== clue.mapId) {
-        stopActivityIfLeavingCombatMap(next, clue.mapId);
-        next.currentMapId = clue.mapId;
-      }
-      const res = investigateAcceptedClueOnMap(next, clueId);
-      if (!res.ok) {
-        if (res.reason) showToast(res.reason);
-        return prev;
-      }
-      if (res.pressureEncounter) {
-        setAuraPressure(res.pressureEncounter);
-      } else if (res.clue) {
-        const fortunePart = res.fortune ? ` · 随机机缘【${res.fortune.label}】：${res.fortune.detail}` : '';
-        showToast(`勘破异象【${res.clue.title}】${fortunePart}`);
-      }
-      latestStateRef.current = next;
-      persistIfFormal(next);
-      return next;
-    });
+    applyStateAction(
+      (next) => {
+        const clue = HISTORICAL_CLUE_MAP[clueId];
+        if (clue && next.unlockedMaps.includes(clue.mapId) && next.currentMapId !== clue.mapId) {
+          stopActivityIfLeavingCombatMap(next, clue.mapId);
+          next.currentMapId = clue.mapId;
+        }
+        const res = investigateAcceptedClueOnMap(next, clueId);
+        if (!res.ok) {
+          if (res.reason) showToast(res.reason);
+          return false;
+        }
+        if (res.pressureEncounter) {
+          setAuraPressure(res.pressureEncounter);
+        } else if (res.clue) {
+          const fortunePart = res.fortune ? ` · 随机机缘【${res.fortune.label}】：${res.fortune.detail}` : '';
+          showToast(`勘破异象【${res.clue.title}】${fortunePart}`);
+        }
+      },
+      { persist: true }
+    );
     soundEngine.playClick();
   };
 
   const handleInteractCharacter = (characterId: string) => {
-    setGameState((prev) => {
-      const next = structuredClone(prev);
-      const res = interactWithCharacter(next, characterId);
-      if (res.pressureEncounter) {
-        setAuraPressure(res.pressureEncounter);
-      } else {
-        showToast(`${res.title}：${res.message}`);
-      }
-      latestStateRef.current = next;
-      persistIfFormal(next);
-      return next;
-    });
+    applyStateAction(
+      (next) => {
+        const res = interactWithCharacter(next, characterId);
+        if (res.pressureEncounter) {
+          setAuraPressure(res.pressureEncounter);
+        } else {
+          showToast(`${res.title}：${res.message}`);
+        }
+      },
+      { persist: true }
+    );
     soundEngine.playClick();
   };
 
   const handleStartCharacterVisitQuest = (characterId: string) => {
-    setGameState((prev) => {
-      const next = structuredClone(prev);
-      const char = LEGEND_CHARACTER_MAP[characterId];
-      if (char && next.unlockedMaps.includes(char.primaryMapId) && next.currentMapId !== char.primaryMapId) {
-        stopActivityIfLeavingCombatMap(next, char.primaryMapId);
-        next.currentMapId = char.primaryMapId;
-      }
-      const res = startCharacterVisitQuest(next, characterId);
-      showToast(res.message);
-      if (!res.ok) return prev;
-      latestStateRef.current = next;
-      persistIfFormal(next);
-      return next;
-    });
+    applyStateAction(
+      (next) => {
+        const char = LEGEND_CHARACTER_MAP[characterId];
+        if (char && next.unlockedMaps.includes(char.primaryMapId) && next.currentMapId !== char.primaryMapId) {
+          stopActivityIfLeavingCombatMap(next, char.primaryMapId);
+          next.currentMapId = char.primaryMapId;
+        }
+        const res = startCharacterVisitQuest(next, characterId);
+        showToast(res.message);
+        if (!res.ok) return false;
+      },
+      { persist: true }
+    );
     soundEngine.playClick();
   };
 
   const handleClaimCharacterVisitQuest = (characterId: string) => {
-    setGameState((prev) => {
-      const next = structuredClone(prev);
-      const char = LEGEND_CHARACTER_MAP[characterId];
-      if (char && next.unlockedMaps.includes(char.primaryMapId) && next.currentMapId !== char.primaryMapId) {
-        stopActivityIfLeavingCombatMap(next, char.primaryMapId);
-        next.currentMapId = char.primaryMapId;
-      }
-      const res = claimCharacterVisitQuest(next, characterId);
-      showToast(res.message);
-      if (!res.ok) {
-        soundEngine.playClick();
-        return prev;
-      }
-      latestStateRef.current = next;
-      soundEngine.playBreakthrough();
-      persistIfFormal(next);
-      return next;
-    });
+    applyStateAction(
+      (next) => {
+        const char = LEGEND_CHARACTER_MAP[characterId];
+        if (char && next.unlockedMaps.includes(char.primaryMapId) && next.currentMapId !== char.primaryMapId) {
+          stopActivityIfLeavingCombatMap(next, char.primaryMapId);
+          next.currentMapId = char.primaryMapId;
+        }
+        const res = claimCharacterVisitQuest(next, characterId);
+        showToast(res.message);
+        if (!res.ok) {
+          soundEngine.playClick();
+          return false;
+        }
+        soundEngine.playBreakthrough();
+      },
+      { persist: true }
+    );
   };
 
   const handleNavigateToMap = (mapId: string) => {
@@ -1071,93 +1309,88 @@ export default function App() {
   };
 
   const handleUnlockTalent = (talentId: string) => {
-    setGameState((prev) => {
-      const next = structuredClone(prev);
-      const res = unlockTalent(next, talentId);
-      showToast(res.message);
-      if (!res.ok) return prev;
-      soundEngine.playBreakthrough();
-      persistIfFormal(next);
-      return next;
-    });
+    applyStateAction(
+      (next) => {
+        const res = unlockTalent(next, talentId);
+        showToast(res.message);
+        if (!res.ok) return false;
+        soundEngine.playBreakthrough();
+      },
+      { persist: true }
+    );
   };
 
   const handleUnlockDaoNode = (nodeId: string) => {
-    setGameState((prev) => {
-      const next = structuredClone(prev);
-      const res = unlockDaoNode(next, nodeId);
-      showToast(res.message);
-      if (!res.ok) return prev;
-      const nextStats = computeDerivedStats(next);
-      next.currentHp = Math.min(next.currentHp, nextStats.maxHp);
-      next.currentQi = Math.min(next.currentQi, nextStats.maxQi);
-      soundEngine.playClick();
-      latestStateRef.current = next;
-      persistIfFormal(next);
-      return next;
-    });
+    applyStateAction(
+      (next) => {
+        const res = unlockDaoNode(next, nodeId);
+        showToast(res.message);
+        if (!res.ok) return false;
+        const nextStats = computeDerivedStats(next);
+        next.currentHp = Math.min(next.currentHp, nextStats.maxHp);
+        next.currentQi = Math.min(next.currentQi, nextStats.maxQi);
+        soundEngine.playClick();
+      },
+      { persist: true }
+    );
   };
 
   const handleRefundDaoNode = (nodeId: string) => {
-    setGameState((prev) => {
-      const next = structuredClone(prev);
-      const res = refundDaoNode(next, nodeId);
-      showToast(res.message);
-      if (!res.ok) return prev;
-      const nextStats = computeDerivedStats(next);
-      next.currentHp = Math.min(next.currentHp, nextStats.maxHp);
-      next.currentQi = Math.min(next.currentQi, nextStats.maxQi);
-      soundEngine.playClick();
-      latestStateRef.current = next;
-      persistIfFormal(next);
-      return next;
-    });
+    applyStateAction(
+      (next) => {
+        const res = refundDaoNode(next, nodeId);
+        showToast(res.message);
+        if (!res.ok) return false;
+        const nextStats = computeDerivedStats(next);
+        next.currentHp = Math.min(next.currentHp, nextStats.maxHp);
+        next.currentQi = Math.min(next.currentQi, nextStats.maxQi);
+        soundEngine.playClick();
+      },
+      { persist: true }
+    );
   };
 
   const handleResetDaoTree = () => {
-    setGameState((prev) => {
-      const next = structuredClone(prev);
-      const res = resetDaoTree(next);
-      showToast(res.message);
-      const nextStats = computeDerivedStats(next);
-      next.currentHp = Math.min(next.currentHp, nextStats.maxHp);
-      next.currentQi = Math.min(next.currentQi, nextStats.maxQi);
-      soundEngine.playClick();
-      latestStateRef.current = next;
-      persistIfFormal(next);
-      return next;
-    });
+    applyStateAction(
+      (next) => {
+        const res = resetDaoTree(next);
+        showToast(res.message);
+        const nextStats = computeDerivedStats(next);
+        next.currentHp = Math.min(next.currentHp, nextStats.maxHp);
+        next.currentQi = Math.min(next.currentQi, nextStats.maxQi);
+        soundEngine.playClick();
+      },
+      { persist: true }
+    );
   };
 
   const handleSwitchDaoPreset = (index: 0 | 1 | 2) => {
-    setGameState((prev) => {
-      const next = structuredClone(prev);
-      const res = switchDaoTreePreset(next, index);
-      if (res.changed || !res.ok) {
-        showToast(res.message);
-      }
-      if (!res.ok || !res.changed) return prev;
-      const nextStats = computeDerivedStats(next);
-      next.currentHp = Math.min(next.currentHp, nextStats.maxHp);
-      next.currentQi = Math.min(next.currentQi, nextStats.maxQi);
-      soundEngine.playClick();
-      latestStateRef.current = next;
-      persistIfFormal(next);
-      return next;
-    });
+    applyStateAction(
+      (next) => {
+        const res = switchDaoTreePreset(next, index);
+        if (res.changed || !res.ok) {
+          showToast(res.message);
+        }
+        if (!res.ok || !res.changed) return false;
+        const nextStats = computeDerivedStats(next);
+        next.currentHp = Math.min(next.currentHp, nextStats.maxHp);
+        next.currentQi = Math.min(next.currentQi, nextStats.maxQi);
+        soundEngine.playClick();
+      },
+      { persist: true }
+    );
   };
 
   const handleRenameDaoPreset = (index: 0 | 1 | 2, rawName: string) => {
-    setGameState((prev) => {
-      const next = structuredClone(prev);
-      const res = renameDaoTreePreset(next, index, rawName);
-      showToast(res.message);
-      if (!res.ok) return prev;
-      soundEngine.playClick();
-      latestStateRef.current = next;
-      persistIfFormal(next);
-      return next;
-    });
+    applyStateAction(
+      (next) => {
+        const res = renameDaoTreePreset(next, index, rawName);
+        showToast(res.message);
+        if (!res.ok) return false;
+        soundEngine.playClick();
+      },
+      { persist: true }
+    );
   };
 
   const handleImportDaoPreset = (code: string): { ok: boolean; message: string } => {
@@ -1171,77 +1404,77 @@ export default function App() {
     next.currentHp = Math.min(next.currentHp, nextStats.maxHp);
     next.currentQi = Math.min(next.currentQi, nextStats.maxQi);
     soundEngine.playClick();
-    latestStateRef.current = next;
-    setGameState(next);
-    persistIfFormal(next);
+    const saveRes = persistIfFormal(next, { syncReactState: false });
+    const committed = saveRes.ok ? { ...next, lastSavedAt: saveRes.updatedLastSavedAt } : next;
+    latestStateRef.current = committed;
+    setGameState(committed);
     return { ok: true, message: res.message };
   };
 
   const handleEquipTitle = (titleName: string | null) => {
-    setGameState((prev) => {
-      const next = structuredClone(prev);
-      const res = equipTitle(next, titleName);
-      showToast(res.message);
-      if (!res.ok) return prev;
-      latestStateRef.current = next;
-      persistIfFormal(next);
-      return next;
-    });
+    applyStateAction(
+      (next) => {
+        const res = equipTitle(next, titleName);
+        showToast(res.message);
+        if (!res.ok) return false;
+      },
+      { persist: true }
+    );
     soundEngine.playClick();
   };
 
   const handleToggleTalent = (talentId: string) => {
-    setGameState((prev) => {
-      const next = structuredClone(prev);
-      const res = toggleTalentActive(next, talentId);
-      showToast(res.message);
-      if (!res.ok) return prev;
-      persistIfFormal(next);
-      return next;
-    });
+    applyStateAction(
+      (next) => {
+        const res = toggleTalentActive(next, talentId);
+        showToast(res.message);
+        if (!res.ok) return false;
+      },
+      { persist: true }
+    );
     soundEngine.playClick();
   };
 
   const handleComprehendTalent = (talentId: string) => {
-    setGameState((prev) => {
-      const next = structuredClone(prev);
-      const res = comprehendTalent(next, talentId);
-      showToast(res.message);
-      if (!res.ok) return prev;
-      soundEngine.playClick();
-      persistIfFormal(next);
-      return next;
-    });
+    applyStateAction(
+      (next) => {
+        const res = comprehendTalent(next, talentId);
+        showToast(res.message);
+        if (!res.ok) return false;
+        soundEngine.playClick();
+      },
+      { persist: true }
+    );
   };
 
   const handleCompleteProjection = (characterId: string) => {
-    setGameState((prev) => {
-      const next = structuredClone(prev);
-      const res = completeCharacterProjection(next, characterId);
-      if (!res.ok) {
-        showToast(res.reason ?? '尚未满足投影试炼条件');
-        return prev;
-      }
-      soundEngine.playBreakthrough();
-      if (res.message) showToast(res.message);
-      persistIfFormal(next);
-      return next;
-    });
+    applyStateAction(
+      (next) => {
+        const res = completeCharacterProjection(next, characterId);
+        if (!res.ok) {
+          showToast(res.reason ?? '尚未满足投影试炼条件');
+          return false;
+        }
+        soundEngine.playBreakthrough();
+        if (res.message) showToast(res.message);
+      },
+      { persist: true }
+    );
   };
 
   const handleClaimInheritance = (characterId: string) => {
-    setGameState((prev) => {
-      const next = structuredClone(prev);
-      const res = claimCharacterInheritance(next, characterId);
-      if (!res.ok) {
-        showToast(res.reason ?? '传承条件尚未圆满');
-        return prev;
-      }
-      soundEngine.playBreakthrough();
-      if (res.message) showToast(res.message);
-      persistIfFormal(next);
-      return next;
-    });
+    applyStateAction(
+      (next) => {
+        const res = claimCharacterInheritance(next, characterId);
+        if (!res.ok) {
+          showToast(res.reason ?? '传承条件尚未圆满');
+          return false;
+        }
+        soundEngine.playBreakthrough();
+        if (res.message) showToast(res.message);
+      },
+      { persist: true }
+    );
   };
 
   const handleToggleModPack = (modId: ModPackId, enabled: boolean) => {
@@ -1251,18 +1484,16 @@ export default function App() {
       soundEngine.playClick();
       return;
     }
-    let toggledOk = false;
-    setGameState((prev) => {
-      const next = structuredClone(prev);
-      const res = toggleModPack(next, modId, enabled);
-      showToast(res.message);
-      if (!res.ok) {
-        return prev;
-      }
-      toggledOk = true;
-      persistIfFormal(next);
-      return next;
-    });
+    const toggledOk = applyStateAction(
+      (next) => {
+        const res = toggleModPack(next, modId, enabled);
+        showToast(res.message);
+        if (!res.ok) {
+          return false;
+        }
+      },
+      { persist: true }
+    );
     if (toggledOk && !enabled && MOD_ONLY_TABS.has(activeTab)) {
       setActiveTab('settings');
     }
@@ -1576,18 +1807,31 @@ export default function App() {
 
   const handleEnterSandbox = () => {
     if (isSandboxMode) return;
-    saveSandboxBackup(latestStateRef.current);
-    const sandboxClone = cloneStateForSandbox(latestStateRef.current);
+    const originState = latestStateRef.current;
+    const bakRes = saveSandboxBackup(originState);
+    if (!bakRes.ok) {
+      showToast(`进入沙盒失败：无法创建安全沙盒备份（${bakRes.reason ?? '未知错误'}）。`);
+      return;
+    }
+    sandboxOriginSaveIdRef.current = originState.saveId;
+    const sandboxClone = cloneStateForSandbox(originState);
+    isSandboxRef.current = true;
     setIsSandboxMode(true);
     setGameState(sandboxClone);
-    showToast('已进入隔离调试沙盒：正式存档已安全备份，沙盒内任何操作均不会覆盖正式存档。');
+    showToast('已进入隔离调试沙盒：正式存档已加密绑定备份，沙盒内任何操作均不会覆盖正式存档。');
     soundEngine.playClick();
   };
 
   const handleExitSandbox = () => {
-    const restored = restoreSandboxBackup();
+    const targetSaveId = sandboxOriginSaveIdRef.current ?? expectedSaveIdRef.current ?? undefined;
+    const restored = restoreSandboxBackup(targetSaveId);
+    sandboxOriginSaveIdRef.current = null;
+    isSandboxRef.current = false;
     setIsSandboxMode(false);
     if (restored) {
+      expectedSaveIdRef.current = restored.saveId;
+      setExpectedSaveId(restored.saveId);
+      latestStateRef.current = restored;
       setGameState(restored);
       showToast('已退出沙盒并无损恢复正式存档！');
     } else {
@@ -1601,9 +1845,8 @@ export default function App() {
       showToast('请先点击「进入隔离调试沙盒」后再执行调试操作。');
       return;
     }
-    setGameState((prev) => {
-      const next = cloneStateForSandbox(prev);
-      if (action === 'jump_immortal_prologue') {
+    const next = cloneStateForSandbox(latestStateRef.current);
+    if (action === 'jump_immortal_prologue') {
         toggleModPack(next, 'perfect_zhetian', true);
         next.stage = 'immortal';
         next.spiritRoot.awakened = true;
@@ -2401,8 +2644,8 @@ export default function App() {
         syncUnlockedMaps(next);
         showToast('沙盒：已完成古史、十凶传承、边荒战局、仙域葬土、界海沉浮、终极古地与地图状态同步。');
       }
-      return next;
-    });
+    latestStateRef.current = next;
+    setGameState(next);
     soundEngine.playClick();
   };
 
@@ -3580,10 +3823,23 @@ export default function App() {
             onRedeemCdk={handleRedeemCdk}
             onManualSave={() => {
               if (isSandboxMode) {
-                showToast('当前处于隔离沙盒模式，已阻止覆盖正式存档。');
-                return;
+                const msg = '当前处于隔离沙盒模式，已阻止覆盖正式存档。';
+                showToast(msg);
+                return { ok: false, message: msg };
               }
-              saveGameToStorage(gameState);
+              const res = persistIfFormal(latestStateRef.current);
+              if (!res.ok) {
+                return {
+                  ok: false,
+                  message: `保存受保护拦截或失败：${res.reason}`,
+                };
+              }
+              return {
+                ok: true,
+                message: res.backupUpdated
+                  ? '已加密保存当前游戏进度，并完成滚动备份校验。'
+                  : '已加密保存当前游戏进度。',
+              };
             }}
             onImportJson={handleImportJson}
             onSimulateOfflineDemo={handleSimulateOfflineDemo}
@@ -3592,11 +3848,7 @@ export default function App() {
                 handleExitSandbox();
                 return;
               }
-              clearSavedGame();
-              const fresh = createInitialGameState('无名少侠');
-              setGameState(fresh);
-              saveGameToStorage(fresh);
-              setShellState('title');
+              executeProtectedReset('无名少侠', 'normal_reset', 'title');
             }}
           />
         )}
@@ -3761,7 +4013,7 @@ export default function App() {
           totalKills={gameState.statsTracker.totalKills}
           onResume={() => setShellState('playing')}
           onReturnTitle={() => {
-            persistIfFormal(gameState);
+            persistIfFormal(latestStateRef.current);
             setShellState('title');
           }}
         />

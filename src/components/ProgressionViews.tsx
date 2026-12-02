@@ -37,7 +37,7 @@ interface ProgressionViewsProps {
   onUpdateSettings: (patch: Partial<AutoSettings>) => void;
   onToggleModPack: (modId: ModPackId, enabled: boolean) => void;
   onRedeemCdk: (code: string) => { ok: boolean; message: string };
-  onManualSave: () => void;
+  onManualSave: () => { ok: boolean; message?: string } | void;
   onImportJson: (raw: string) => { ok: boolean; message: string };
   onSimulateOfflineDemo: (seconds: number) => void;
   onResetSave: () => void;
@@ -843,8 +843,15 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
             <button
               type="button"
               onClick={() => {
-                onManualSave();
-                setStatusMsg({ ok: true, text: '已立即加密保存当前游戏进度。' });
+                const res = onManualSave();
+                if (res && !res.ok) {
+                  setStatusMsg({ ok: false, text: res.message ?? '保存被安全保护机制拦截或失败。' });
+                } else {
+                  setStatusMsg({
+                    ok: true,
+                    text: res?.message ?? '已立即加密保存当前游戏进度。',
+                  });
+                }
               }}
               className="px-3.5 py-1.5 text-xs bg-[#C9A96E] text-[#111317] font-semibold rounded-xs cursor-pointer"
             >

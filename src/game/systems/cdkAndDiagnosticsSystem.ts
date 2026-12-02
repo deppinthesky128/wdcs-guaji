@@ -5,6 +5,7 @@ import { addItemToInventory } from './inventorySystem';
 import { isModEnabled, MOD_PACKS } from './modSystem';
 import { appendLog } from './questSystem';
 import { parseSaveJson, serializeGameStateToJson } from './saveSystem';
+import { decryptSavePayload, encryptSavePayload, isEncryptedSaveToken } from './saveCrypto';
 
 export interface CdkDefinition {
   code: string;
@@ -195,26 +196,247 @@ export function runSaveIntegrityAudit(state: GameState): SaveIntegrityCheckItem[
   return checks;
 }
 
+export interface DevSandboxBackupEnvelope {
+  kind: 'wdcs_dev_sandbox_backup';
+  backupVersion: 2;
+  sourceSaveId: string;
+  createdAt: number;
+  payload: string;
+}
+
 export function cloneStateForSandbox(state: GameState): GameState {
   return structuredClone(state);
 }
 
-export function saveSandboxBackup(state: GameState): void {
-  try {
-    if (!localStorage.getItem(DEV_BACKUP_STORAGE_KEY)) {
-      localStorage.setItem(DEV_BACKUP_STORAGE_KEY, serializeGameStateToJson(state));
+type SandboxEnvelopeCheckResult =
+  | {
+      kind: 'valid_envelope';
+      envelope: DevSandboxBackupEnvelope;
+      state: GameState;
     }
-  } catch {
-    // ignore storage errors in non-browser tests
+  | {
+      kind: 'invalid_envelope';
+      reason: string;
+      sourceSaveId?: string;
+    }
+  | {
+      kind: 'legacy_valid';
+      state: GameState;
+    }
+  | {
+      kind: 'corrupted_other';
+      reason: string;
+    };
+
+function inspectSandboxBackupRaw(raw: string): SandboxEnvelopeCheckResult {
+  try {
+    const trimmed = raw.trim();
+    if (!trimmed) {
+      return { kind: 'corrupted_other', reason: 'sandbox_backup_empty' };
+    }
+
+    if (trimmed.startsWith('{')) {
+      let parsedObj: Partial<DevSandboxBackupEnvelope> | null = null;
+      try {
+        parsedObj = JSON.parse(trimmed) as Partial<DevSandboxBackupEnvelope> | null;
+      } catch {
+        return { kind: 'corrupted_other', reason: 'sandbox_backup_invalid_json' };
+      }
+
+      if (parsedObj && typeof parsedObj === 'object' && parsedObj.kind === 'wdcs_dev_sandbox_backup') {
+        const srcId =
+          typeof parsedObj.sourceSaveId === 'string' && parsedObj.sourceSaveId.trim()
+            ? parsedObj.sourceSaveId
+            : undefined;
+        if (parsedObj.backupVersion !== 2) {
+          return {
+            kind: 'invalid_envelope',
+            sourceSaveId: srcId,
+            reason: `unsupported_sandbox_envelope_version:${String(parsedObj.backupVersion)}`,
+          };
+        }
+        if (!srcId || typeof parsedObj.payload !== 'string') {
+          return {
+            kind: 'invalid_envelope',
+            sourceSaveId: srcId,
+            reason: 'malformed_sandbox_envelope_fields',
+          };
+        }
+        if (!isEncryptedSaveToken(parsedObj.payload)) {
+          return {
+            kind: 'invalid_envelope',
+            sourceSaveId: srcId,
+            reason: 'sandbox_payload_not_encrypted_wdcs1',
+          };
+        }
+        const dec = decryptSavePayload(parsedObj.payload);
+        if (!dec.ok) {
+          return {
+            kind: 'invalid_envelope',
+            sourceSaveId: srcId,
+            reason: `sandbox_decrypt_failed:${dec.reason}`,
+          };
+        }
+        const restored = parseSaveJson(dec.plainJson);
+        if (!restored) {
+          return {
+            kind: 'invalid_envelope',
+            sourceSaveId: srcId,
+            reason: 'sandbox_decrypted_json_corrupted',
+          };
+        }
+        if (restored.saveId !== srcId) {
+          return {
+            kind: 'invalid_envelope',
+            sourceSaveId: srcId,
+            reason: `sandbox_inner_save_id_mismatch:${restored.saveId}!=${srcId}`,
+          };
+        }
+        return {
+          kind: 'valid_envelope',
+          envelope: parsedObj as DevSandboxBackupEnvelope,
+          state: restored,
+        };
+      }
+    }
+
+    // Legacy compatibility fallback: strictly validate via parseSaveJson (never raw cast)
+    const legacy = parseSaveJson(trimmed);
+    if (legacy) {
+      return { kind: 'legacy_valid', state: legacy };
+    }
+    return { kind: 'corrupted_other', reason: 'sandbox_legacy_or_unknown_corrupted' };
+  } catch (err) {
+    return {
+      kind: 'corrupted_other',
+      reason: err instanceof Error ? err.message : 'sandbox_inspect_failed',
+    };
   }
 }
 
-export function restoreSandboxBackup(): GameState | null {
+export function hasSandboxBackup(expectedSaveId?: string): boolean {
+  try {
+    const raw = localStorage.getItem(DEV_BACKUP_STORAGE_KEY);
+    if (!raw) return false;
+    const inspected = inspectSandboxBackupRaw(raw);
+    if (inspected.kind === 'valid_envelope') {
+      if (expectedSaveId && inspected.envelope.sourceSaveId !== expectedSaveId) {
+        return false;
+      }
+      return true;
+    }
+    if (inspected.kind === 'legacy_valid') {
+      if (expectedSaveId && inspected.state.saveId !== expectedSaveId) {
+        return false;
+      }
+      return true;
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+export function clearSandboxBackup(): void {
+  try {
+    localStorage.removeItem(DEV_BACKUP_STORAGE_KEY);
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function saveSandboxBackup(state: GameState): { ok: boolean; reason?: string } {
+  try {
+    if (!state || typeof state.saveId !== 'string' || !state.saveId.trim()) {
+      return { ok: false, reason: 'invalid_state_missing_save_id' };
+    }
+
+    const existingRaw = localStorage.getItem(DEV_BACKUP_STORAGE_KEY);
+    if (existingRaw !== null) {
+      const inspected = inspectSandboxBackupRaw(existingRaw);
+      if (inspected.kind === 'valid_envelope') {
+        if (inspected.envelope.sourceSaveId === state.saveId) {
+          // Only reuse existing same-saveId backup AFTER full version/decrypt/schema/saveId verification
+          return { ok: true };
+        }
+        return {
+          ok: false,
+          reason: `existing_sandbox_backup_save_id_conflict:${inspected.envelope.sourceSaveId}`,
+        };
+      }
+      if (inspected.kind === 'invalid_envelope') {
+        return {
+          ok: false,
+          reason: `existing_sandbox_backup_invalid_refused_reuse:${inspected.reason}`,
+        };
+      }
+      if (inspected.kind === 'legacy_valid') {
+        if (inspected.state.saveId === state.saveId) {
+          return { ok: true };
+        }
+        return {
+          ok: false,
+          reason: `existing_sandbox_backup_save_id_conflict:${inspected.state.saveId}`,
+        };
+      }
+      return {
+        ok: false,
+        reason: `existing_sandbox_backup_corrupted_refused_reuse:${inspected.reason}`,
+      };
+    }
+
+    const plainJson = serializeGameStateToJson(state);
+    const encryptedPayload = encryptSavePayload(plainJson);
+    const envelope: DevSandboxBackupEnvelope = {
+      kind: 'wdcs_dev_sandbox_backup',
+      backupVersion: 2,
+      sourceSaveId: state.saveId,
+      createdAt: Date.now(),
+      payload: encryptedPayload,
+    };
+    const serialized = JSON.stringify(envelope);
+    localStorage.setItem(DEV_BACKUP_STORAGE_KEY, serialized);
+    const readback = localStorage.getItem(DEV_BACKUP_STORAGE_KEY);
+    if (readback !== serialized) {
+      try {
+        localStorage.removeItem(DEV_BACKUP_STORAGE_KEY);
+      } catch {
+        // ignore rollback cleanup
+      }
+      return { ok: false, reason: 'sandbox_backup_readback_mismatch' };
+    }
+    return { ok: true };
+  } catch (err) {
+    return {
+      ok: false,
+      reason: err instanceof Error ? err.message : 'sandbox_backup_write_failed',
+    };
+  }
+}
+
+export function restoreSandboxBackup(expectedSaveId?: string): GameState | null {
   try {
     const raw = localStorage.getItem(DEV_BACKUP_STORAGE_KEY);
     if (!raw) return null;
-    localStorage.removeItem(DEV_BACKUP_STORAGE_KEY);
-    return parseSaveJson(raw) ?? (JSON.parse(raw) as GameState);
+
+    const inspected = inspectSandboxBackupRaw(raw);
+    if (inspected.kind === 'valid_envelope') {
+      if (expectedSaveId && inspected.envelope.sourceSaveId !== expectedSaveId) {
+        return null;
+      }
+      localStorage.removeItem(DEV_BACKUP_STORAGE_KEY);
+      return inspected.state;
+    }
+
+    if (inspected.kind === 'legacy_valid') {
+      if (expectedSaveId && inspected.state.saveId !== expectedSaveId) {
+        return null;
+      }
+      localStorage.removeItem(DEV_BACKUP_STORAGE_KEY);
+      return inspected.state;
+    }
+
+    return null;
   } catch {
     return null;
   }
