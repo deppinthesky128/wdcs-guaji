@@ -179,7 +179,7 @@ export const MAPS: Record<string, MapDefinition> = {
     flavorText: '踏过仙凡界碑，方知昔日武道江湖不过沧海一粟；此处一草一木皆蕴五行灵机。',
     backdropImage: TITLE_BG_IMAGE,
     eraId: 'luan_gu_wilderness',
-    unlockCondition: { requireImmortal: true },
+    unlockCondition: { minRealmIndex: 13, requireImmortal: true },
     gatheringIds: ['mine_xuan_iron', 'mine_spirit_jade', 'gather_fire_lotus'],
     specialResources: ['五行灵玉', '灵石', '筑基灵丹', '青冥五行灵剑'],
   },
