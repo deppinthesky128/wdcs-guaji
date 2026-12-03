@@ -4,6 +4,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
 import { CultivationView } from '../components/CultivationView';
+import { ProgressionViews } from '../components/ProgressionViews';
 import { SkillsCraftingView } from '../components/SkillsCraftingView';
 import {
   ASCENSION_14_SLOT_TEMPLATES,
@@ -537,6 +538,8 @@ import {
   getDisplayMap,
   getDisplayMonster,
   getDisplayRealm,
+  freezeModRealmStatusOnBreakthrough,
+  getModToggleLockStatus,
   getVisibleGatheringActions,
   getVisibleItems,
   getVisibleMaps,
@@ -623,6 +626,8 @@ import {
 } from './systems/skillSystem';
 import {
   cloneStateForSandbox,
+  FORCE_ENABLE_MOD_CDK_CODE,
+  OFFLINE_DEMO_CDK_CODE,
   redeemCdkCode,
   runSaveIntegrityAudit,
 } from './systems/cdkAndDiagnosticsSystem';
@@ -1831,6 +1836,97 @@ test('Phase 5 CDK Redemption, hidden eccoo developer mode unlock, and sandbox cl
   sandbox.realmIndex = 25;
   assert.notEqual(state.copper, sandbox.copper);
   assert.equal(state.realmIndex, 0);
+
+  // Hidden force-enable Mod CDK: '三十年河东三十年河西，莫欺少年穷'
+  assert.equal(FORCE_ENABLE_MOD_CDK_CODE, '三十年河东三十年河西，莫欺少年穷');
+
+  // 1) Works in unfrozen early realm without leaking into redeemedCdks UI list
+  const earlyVanilla = createInitialGameState('萧炎初入', 1000);
+  assert.equal(isModEnabled(earlyVanilla, 'perfect_zhetian'), false);
+  const earlyRes = redeemCdkCode(earlyVanilla, '  三十年河东三十年河西，莫欺少年穷  ');
+  assert.equal(earlyRes.ok, true);
+  assert.equal(earlyRes.forceEnabledMod, true);
+  assert.equal(isModEnabled(earlyVanilla, 'perfect_zhetian'), true);
+  assert.equal(earlyVanilla.redeemedCdks.includes(FORCE_ENABLE_MOD_CDK_CODE), false);
+
+  // 2) Works even when realmIndex > 22 and Mod is frozen_disabled (locked OFF)
+  const lockedOff = createInitialGameState('老祖逆天', 2000);
+  lockedOff.realmIndex = 25;
+  freezeModRealmStatusOnBreakthrough(lockedOff, 'perfect_zhetian');
+  assert.equal(isModEnabled(lockedOff, 'perfect_zhetian'), false);
+  assert.equal(lockedOff.modConfig?.installedMods.perfect_zhetian?.realmFreeze?.status, 'frozen_disabled');
+  assert.equal(getModToggleLockStatus(lockedOff, 'perfect_zhetian', true).locked, true);
+  assert.equal(toggleModPack(lockedOff, 'perfect_zhetian', true).ok, false);
+
+  const forcedRes = redeemCdkCode(lockedOff, '三十年河东三十年河西，莫欺少年穷');
+  assert.equal(forcedRes.ok, true);
+  assert.equal(forcedRes.forceEnabledMod, true);
+  assert.equal(isModEnabled(lockedOff, 'perfect_zhetian'), true);
+  assert.equal(lockedOff.modConfig?.installedMods.perfect_zhetian?.enabled, true);
+  assert.equal(lockedOff.modConfig?.installedMods.perfect_zhetian?.realmFreeze?.status, 'frozen_enabled');
+
+  // Persists as enabled across save serialization and reload (normalizeModRealmFreezeState)
+  const savedJson = serializeGameStateToJson(lockedOff);
+  const reloaded = parseSaveJson(savedJson);
+  assert.ok(reloaded);
+  assert.equal(isModEnabled(reloaded, 'perfect_zhetian'), true);
+  assert.equal(reloaded.modConfig?.installedMods.perfect_zhetian?.realmFreeze?.status, 'frozen_enabled');
+
+  // 3) Idempotent when Mod is already enabled & locked ON
+  const repeatRes = redeemCdkCode(reloaded, '三十年河东三十年河西，莫欺少年穷');
+  assert.equal(repeatRes.ok, true);
+  assert.equal(isModEnabled(reloaded, 'perfect_zhetian'), true);
+  assert.equal(reloaded.modConfig?.installedMods.perfect_zhetian?.realmFreeze?.status, 'frozen_enabled');
+
+  // Hidden 1-hour offline demo CDK: '冰菓！！！' (archive-scoped button visibility)
+  assert.equal(OFFLINE_DEMO_CDK_CODE, '冰菓！！！');
+  const saveA = createInitialGameState('折木奉太郎', 1000);
+  const saveB = createInitialGameState('千反田爱瑠', 1000);
+  assert.equal(saveA.offlineDemoUnlocked, false);
+  assert.equal(saveB.offlineDemoUnlocked, false);
+
+  const renderSettingsHtml = (s: GameState) =>
+    renderToStaticMarkup(
+      React.createElement(ProgressionViews, {
+        tab: 'settings',
+        state: s,
+        onToggleTechnique: () => {},
+        onUpgradeTechnique: () => {},
+        onAcceptQuest: () => {},
+        onClaimQuest: () => {},
+        onGoToQuest: () => {},
+        onJoinSect: () => {},
+        onDoSectTask: () => {},
+        onBuySectItem: () => {},
+        onSelectPet: () => {},
+        onUpdateSettings: () => {},
+        onToggleModPack: () => {},
+        onRedeemCdk: () => ({ ok: true, message: 'ok' }),
+        onManualSave: () => ({ ok: true, message: 'ok' }),
+        onImportJson: () => ({ ok: true, message: 'ok' }),
+        onSimulateOfflineDemo: () => {},
+        onResetSave: () => {},
+      })
+    );
+
+  // Default hidden
+  assert.equal(renderSettingsHtml(saveA).includes('体验 1 小时闭关速演'), false);
+  assert.equal(renderSettingsHtml(saveB).includes('体验 1 小时闭关速演'), false);
+
+  // Redeem '冰菓！！！' on saveA only
+  const demoRes = redeemCdkCode(saveA, ' 冰菓！！！ ');
+  assert.equal(demoRes.ok, true);
+  assert.equal(demoRes.unlockedOfflineDemo, true);
+  assert.equal(saveA.offlineDemoUnlocked, true);
+  assert.equal(saveA.redeemedCdks.includes(OFFLINE_DEMO_CDK_CODE), false);
+  assert.equal(renderSettingsHtml(saveA).includes('体验 1 小时闭关速演'), true);
+  assert.equal(renderSettingsHtml(saveB).includes('体验 1 小时闭关速演'), false);
+
+  // Persists across save/reload ONLY for unlocked save
+  const reloadedA = parseSaveJson(serializeGameStateToJson(saveA));
+  assert.ok(reloadedA);
+  assert.equal(reloadedA.offlineDemoUnlocked, true);
+  assert.equal(renderSettingsHtml(reloadedA).includes('体验 1 小时闭关速演'), true);
 });
 
 test('Attribute bulk allocation tiers (>1000/+100, >10000/+1000, >100000/+10000) & anti-overflow/anti-cheat guards', () => {

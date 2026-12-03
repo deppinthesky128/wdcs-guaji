@@ -33,6 +33,7 @@ import {
   isModEnabled,
   isTechniqueActive,
   MOD_PACKS,
+  MOD_TOGGLE_REALM_LOCK_CONFIG,
 } from './modSystem';
 import { grantPlotFlag, syncPlotMilestones } from './plotProgressSystem';
 import { evaluatePowerGap, PowerGapEvaluation } from './powerTierSystem';
@@ -209,21 +210,39 @@ export function toggleModPack(
     state.modSaves = {};
   }
 
-  const prevEnabled = Boolean(state.settings.enabledMods[modId]);
-  if (prevEnabled === enabled) {
-    return { ok: true, message: `【${def.name}】当前已处于${enabled ? '启用' : '停用'}状态。` };
-  }
-
   const existingFreeze = state.modConfig.installedMods[modId]?.realmFreeze;
+  const shouldBeRealmFrozen =
+    MOD_TOGGLE_REALM_LOCK_CONFIG.enabled &&
+    typeof state.realmIndex === 'number' &&
+    Number.isFinite(state.realmIndex) &&
+    state.realmIndex > MOD_TOGGLE_REALM_LOCK_CONFIG.lockAfterRealmIndex;
   const nextFreeze =
     options?.bypassRealmLock &&
-    existingFreeze &&
-    (existingFreeze.status === 'frozen_enabled' || existingFreeze.status === 'frozen_disabled')
+    ((existingFreeze &&
+      (existingFreeze.status === 'frozen_enabled' || existingFreeze.status === 'frozen_disabled')) ||
+      shouldBeRealmFrozen)
       ? {
-          ...existingFreeze,
+          ...(existingFreeze ?? {}),
           status: enabled ? ('frozen_enabled' as const) : ('frozen_disabled' as const),
+          frozenAtRealmIndex: existingFreeze?.frozenAtRealmIndex ?? state.realmIndex,
+          frozenAtTimestamp: existingFreeze?.frozenAtTimestamp ?? Date.now(),
         }
       : existingFreeze;
+
+  const prevEnabled = Boolean(state.settings.enabledMods[modId]);
+  if (prevEnabled === enabled) {
+    if (options?.bypassRealmLock && nextFreeze) {
+      state.modConfig.installedMods[modId] = {
+        ...state.modConfig.installedMods[modId],
+        enabled,
+        version: def.version,
+        schemaVersion: CURRENT_MOD_SCHEMA_VERSION,
+        lastToggledAt: Date.now(),
+        realmFreeze: nextFreeze,
+      };
+    }
+    return { ok: true, message: `【${def.name}】当前已处于${enabled ? '启用' : '停用'}状态。` };
+  }
 
   if (!enabled) {
     // 1. Snapshot all Mod progress before disabling

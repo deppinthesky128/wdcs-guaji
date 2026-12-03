@@ -1,6 +1,7 @@
 import { MAPS } from '../data/maps';
 import { LEGEND_CHARACTERS } from '../data/worldLore';
 import { GameState } from '../types';
+import { toggleModPack } from './characterAppearanceSystem';
 import { addItemToInventory } from './inventorySystem';
 import { isModEnabled, MOD_PACKS } from './modSystem';
 import { appendLog } from './questSystem';
@@ -71,12 +72,20 @@ export const CDK_DEFINITIONS: Record<string, CdkDefinition> = {
 };
 
 export const DEV_CDK_CODE = 'eccoo';
+export const FORCE_ENABLE_MOD_CDK_CODE = '三十年河东三十年河西，莫欺少年穷';
+export const OFFLINE_DEMO_CDK_CODE = '冰菓！！！';
 export const DEV_BACKUP_STORAGE_KEY = 'wudao_changshenglu_dev_sandbox_backup_v1';
 
 export function redeemCdkCode(
   state: GameState,
   rawCode: string
-): { ok: boolean; unlockedDevMode?: boolean; message: string } {
+): {
+  ok: boolean;
+  unlockedDevMode?: boolean;
+  forceEnabledMod?: boolean;
+  unlockedOfflineDemo?: boolean;
+  message: string;
+} {
   const trimmed = rawCode.trim();
   if (!trimmed) {
     return { ok: false, message: '请输入有效的兑换码。' };
@@ -88,6 +97,25 @@ export function redeemCdkCode(
     const msg = '已解锁隐藏【开发诊断】模式！左侧导航已新增「开发诊断」入口（沙盒操作与正式存档严格隔离）。';
     appendLog(state, 'system', msg, 'rare');
     return { ok: true, unlockedDevMode: true, message: msg };
+  }
+
+  // Hidden force-enable Mod CDK (bypasses realm freeze lock state)
+  if (trimmed === FORCE_ENABLE_MOD_CDK_CODE) {
+    const res = toggleModPack(state, 'perfect_zhetian', true, { bypassRealmLock: true });
+    if (!res.ok) {
+      return { ok: false, message: res.message };
+    }
+    const msg = `隐藏兑换码生效！已强行启用【${MOD_PACKS.perfect_zhetian.name}】Mod 扩展包（无视当前锁定状态）。`;
+    appendLog(state, 'system', msg, 'rare');
+    return { ok: true, forceEnabledMod: true, message: msg };
+  }
+
+  // Hidden unlock CDK for 1-hour offline simulation demo button
+  if (trimmed === OFFLINE_DEMO_CDK_CODE) {
+    state.offlineDemoUnlocked = true;
+    const msg = '隐藏兑换码生效！当前存档已解锁「体验 1 小时闭关速演」按钮。';
+    appendLog(state, 'system', msg, 'rare');
+    return { ok: true, unlockedOfflineDemo: true, message: msg };
   }
 
   const normalized = trimmed.toUpperCase();

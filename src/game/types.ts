@@ -3631,6 +3631,7 @@ export interface GameState {
   modSaves: Partial<Record<ModPackId, ModPackSaveBucket>>;
   redeemedCdks: string[];
   devModeUnlocked: boolean;
+  offlineDemoUnlocked: boolean;
   offlineMeta: OfflineSettlementMeta;
   autoSaveMeta: AutoSaveMeta;
   activity: ActiveActivity;

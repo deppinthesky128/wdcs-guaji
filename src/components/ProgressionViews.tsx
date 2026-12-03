@@ -893,13 +893,15 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
             >
               导出{activeSlotLabel}存档
             </button>
-            <button
-              type="button"
-              onClick={() => onSimulateOfflineDemo(3600)}
-              className="px-3.5 py-1.5 text-xs border border-[#4C9A7A]/50 text-[#7EC8A7] rounded-xs cursor-pointer"
-            >
-              体验 1 小时闭关速演
-            </button>
+            {state.offlineDemoUnlocked && (
+              <button
+                type="button"
+                onClick={() => onSimulateOfflineDemo(3600)}
+                className="px-3.5 py-1.5 text-xs border border-[#4C9A7A]/50 text-[#7EC8A7] rounded-xs cursor-pointer"
+              >
+                体验 1 小时闭关速演
+              </button>
+            )}
           </div>
         </div>
 

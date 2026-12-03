@@ -1412,6 +1412,7 @@ export default function App() {
   const handleSimulateOfflineDemo = (seconds: number) => {
     applyStateAction(
       (next) => {
+        if (!next.offlineDemoUnlocked) return false;
         const report = calculateAndApplyOfflineProgress(next, seconds);
         if (report) setOfflineReport(report);
       },

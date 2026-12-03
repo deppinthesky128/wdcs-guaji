@@ -475,6 +475,7 @@ export function createInitialGameState(playerName = '无名少侠', now = Date.n
     modSaves: {},
     redeemedCdks: [],
     devModeUnlocked: false,
+    offlineDemoUnlocked: false,
     offlineMeta: {
       lastSettledAt: 0,
       lastDurationSec: 0,
@@ -847,6 +848,7 @@ function parsePlainSaveJsonDetailed(raw: string): ParsedSaveDetailed | ParsedSav
       modSaves: { ...((data.modSaves as GameState['modSaves']) ?? {}) },
       redeemedCdks: Array.isArray(data.redeemedCdks) ? (data.redeemedCdks as string[]) : [],
       devModeUnlocked: Boolean(data.devModeUnlocked),
+      offlineDemoUnlocked: Boolean(data.offlineDemoUnlocked),
       offlineMeta: {
         ...fallback.offlineMeta,
         ...(data.offlineMeta as Partial<GameState['offlineMeta']>),
