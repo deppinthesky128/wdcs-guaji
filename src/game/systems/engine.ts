@@ -13,6 +13,7 @@ import {
   placeCraftedEquipmentInSlot,
 } from './inventorySystem';
 import { isModEnabled } from './modSystem';
+import { syncLeaderboardPeakCombatPower } from './leaderboardSystem';
 import { appendLog, checkAndGrantAchievements, notifyQuestEvent } from './questSystem';
 import {
   addMasteryXp,
@@ -265,6 +266,7 @@ export function tickGame(
   }
 
   const stats = computeDerivedStats(state);
+  syncLeaderboardPeakCombatPower(state, stats.combatPower);
 
   // Out-of-combat passive regeneration
   if (state.activity.type !== 'combat') {
@@ -277,6 +279,9 @@ export function tickGame(
     events.playerHit = cRes.playerHit;
     events.monsterHit = cRes.monsterHit;
     events.killed = cRes.killed;
+    if (cRes.killed) {
+      syncLeaderboardPeakCombatPower(state);
+    }
     return events;
   }
 

@@ -21,6 +21,7 @@ import {
 } from './components/Modals';
 import { OverviewCharacterView } from './components/OverviewCharacterView';
 import { ProgressionViews } from './components/ProgressionViews';
+import { QianlongLeaderboardView } from './components/QianlongLeaderboardView';
 import { RightSidebar } from './components/RightSidebar';
 import { SkillsCraftingView } from './components/SkillsCraftingView';
 import { TalentsView } from './components/TalentsView';
@@ -42,6 +43,7 @@ import { getRealmByIndex } from './game/data/realms';
 import { HISTORICAL_CLUE_MAP, LEGEND_CHARACTER_MAP } from './game/data/worldLore';
 import { formatCompactCn } from './game/format';
 import { soundEngine } from './game/sound';
+import { syncLeaderboardPeakCombatPower } from './game/systems/leaderboardSystem';
 import {
   cloneStateForSandbox,
   migrateLegacySandboxBackupToSlotIfMatch,
@@ -341,6 +343,7 @@ import {
 type NavTab =
   | 'home'
   | 'map'
+  | 'leaderboard'
   | 'exploration'
   | 'virtualGodRealm'
   | 'upperRealm'
@@ -384,6 +387,7 @@ const MOD_ONLY_TABS: ReadonlySet<NavTab> = new Set<NavTab>([
 const NAV_ITEMS: { id: NavTab; label: string; shortLabel: string }[] = [
   { id: 'home', label: '角色总览', shortLabel: '角色' },
   { id: 'map', label: '世界地图', shortLabel: '地图' },
+  { id: 'leaderboard', label: '潜龙榜', shortLabel: '潜龙' },
   { id: 'exploration', label: '古迹探索', shortLabel: '探索' },
   { id: 'virtualGodRealm', label: '虚神界', shortLabel: '虚神' },
   { id: 'upperRealm', label: '三千道州', shortLabel: '道州' },
@@ -676,6 +680,7 @@ export default function App() {
       }
       const resFlag = fn(next);
       if (resFlag === false) return false;
+      syncLeaderboardPeakCombatPower(next);
       if (options?.persist) {
         const saveRes = persistIfFormal(next, { syncReactState: false });
         if (saveRes.ok) {
@@ -4083,6 +4088,31 @@ export default function App() {
               const targetSlot = activeSlotIdRef.current;
               if (!targetSlot) return;
               executeProtectedSlotReset(targetSlot, '无名少侠', 'normal_reset', 'title');
+            }}
+          />
+        )}
+
+        {activeTab === 'leaderboard' && (
+          <QianlongLeaderboardView
+            state={gameState}
+            onUpdateLeaderboardMeta={(patch) => {
+              applyStateAction(
+                (next) => {
+                  const prev = next.leaderboard ?? { peakCombatPower: 0 };
+                  next.leaderboard = {
+                    ...prev,
+                    ...(patch.displayName !== undefined ? { displayName: patch.displayName } : {}),
+                    peakCombatPower: Math.max(
+                      prev.peakCombatPower ?? 0,
+                      patch.peakCombatPower ?? 0
+                    ),
+                    ...(patch.lastSubmittedAt !== undefined
+                      ? { lastSubmittedAt: patch.lastSubmittedAt }
+                      : {}),
+                  };
+                },
+                { persist: true }
+              );
             }}
           />
         )}

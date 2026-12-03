@@ -3632,6 +3632,11 @@ export interface GameState {
   redeemedCdks: string[];
   devModeUnlocked: boolean;
   offlineDemoUnlocked: boolean;
+  leaderboard?: {
+    displayName?: string;
+    peakCombatPower: number;
+    lastSubmittedAt?: number;
+  };
   offlineMeta: OfflineSettlementMeta;
   autoSaveMeta: AutoSaveMeta;
   activity: ActiveActivity;

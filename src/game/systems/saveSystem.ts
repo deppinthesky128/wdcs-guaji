@@ -90,6 +90,7 @@ import {
   isEncryptedSaveToken,
   SAVE_CIPHER_PREFIX,
 } from './saveCrypto';
+import { syncLeaderboardPeakCombatPower } from './leaderboardSystem';
 
 export { SAVE_CIPHER_PREFIX, isEncryptedSaveToken };
 
@@ -528,6 +529,9 @@ export function createInitialGameState(playerName = '无名少侠', now = Date.n
   const stats = computeDerivedStats(state);
   state.currentHp = stats.maxHp;
   state.currentQi = stats.maxQi;
+  state.leaderboard = {
+    peakCombatPower: stats.combatPower,
+  };
 
   appendLog(
     state,
@@ -884,6 +888,30 @@ function parsePlainSaveJsonDetailed(raw: string): ParsedSaveDetailed | ParsedSav
     } else {
       syncUnlockedMaps(merged);
     }
+
+    const rawLeaderboard = (data as { leaderboard?: Partial<GameState['leaderboard']> }).leaderboard;
+    const savedDisplayName =
+      typeof rawLeaderboard?.displayName === 'string' && rawLeaderboard.displayName.trim()
+        ? rawLeaderboard.displayName.trim()
+        : undefined;
+    const savedPeak =
+      typeof rawLeaderboard?.peakCombatPower === 'number' &&
+      Number.isFinite(rawLeaderboard.peakCombatPower) &&
+      rawLeaderboard.peakCombatPower > 0
+        ? rawLeaderboard.peakCombatPower
+        : 0;
+    const savedLastSubmitted =
+      typeof rawLeaderboard?.lastSubmittedAt === 'number' &&
+      Number.isFinite(rawLeaderboard.lastSubmittedAt) &&
+      rawLeaderboard.lastSubmittedAt > 0
+        ? rawLeaderboard.lastSubmittedAt
+        : undefined;
+    merged.leaderboard = {
+      ...(savedDisplayName ? { displayName: savedDisplayName } : {}),
+      peakCombatPower: savedPeak,
+      ...(savedLastSubmitted !== undefined ? { lastSubmittedAt: savedLastSubmitted } : {}),
+    };
+    syncLeaderboardPeakCombatPower(merged);
 
     return { ok: true, state: merged, detectedVersion };
   } catch (err) {

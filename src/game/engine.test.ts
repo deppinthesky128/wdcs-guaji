@@ -5,7 +5,19 @@ import { renderToStaticMarkup } from 'react-dom/server';
 
 import { CultivationView } from '../components/CultivationView';
 import { ProgressionViews } from '../components/ProgressionViews';
+import { QianlongLeaderboardView } from '../components/QianlongLeaderboardView';
 import { SkillsCraftingView } from '../components/SkillsCraftingView';
+import {
+  buildLeaderboardSubmission,
+  computeExplorationProgressSnapshot,
+  getLeaderboardCooldownRemainingSec,
+  getLeaderboardMode,
+  parseLeaderboardEntryFromRaw,
+  QianlongLeaderboardEntry,
+  sanitizeLeaderboardPlayerName,
+  sortLeaderboardEntries,
+  validateLeaderboardSubmission,
+} from './systems/leaderboardSystem';
 import {
   ASCENSION_14_SLOT_TEMPLATES,
   ASCENSION_BOSS_MARROW_ITEMS,
@@ -13739,6 +13751,192 @@ test('Ascension Gear Chain 5: R26->R27 bootstrap loop & direct in-place equipped
   assert.equal(getItemCount(sOffline, 'eq_asc_t6_weapon'), 0, 'Single worn T5 must produce exactly 1 in-place T6');
   assert.equal(getItemCount(sOffline, 'eq_asc_t5_weapon'), 0);
 });
+
+test('Qianlong Leaderboard: peakCombatPower monotonic tracking, log10 large-number sort, mode routing, legacy backfill & validation guards', () => {
+  // 1. Historical peakCombatPower strictly monotonic (never drops on unequip)
+  const sPeak = createInitialGameState('潜龙剑修', 1_700_000_000_000);
+  const initialPeak = sPeak.leaderboard?.peakCombatPower ?? 0;
+  assert.ok(initialPeak > 0);
+  const swordUid = sPeak.inventory.find((it) => it.itemId === 'eq_bamboo_sword')!.uid;
+  const equipRes = equipInventoryItem(sPeak, swordUid);
+  assert.equal(equipRes.ok, true);
+  advanceGame(sPeak, 0.5, 1, () => 0.5);
+  const equippedPeak = sPeak.leaderboard!.peakCombatPower;
+  assert.ok(equippedPeak > initialPeak, `Equipped peak (${equippedPeak}) should exceed initial (${initialPeak})`);
+
+  // Unequip weapon -> derived combatPower drops, but historical peak stays high
+  sPeak.equipment.weapon = undefined;
+  const droppedNow = computeDerivedStats(sPeak).combatPower;
+  assert.ok(droppedNow < equippedPeak);
+  advanceGame(sPeak, 0.5, 1, () => 0.5);
+  assert.equal(sPeak.leaderboard!.peakCombatPower, equippedPeak, 'peakCombatPower must not drop after unequip');
+
+  // 2. log10 precision & sorting at 1e25 vs 1e26 vs 1e30 (avoiding float/string precision errors)
+  const makeEntry = (
+    uid: string,
+    mode: 'vanilla' | 'perfect_zhetian',
+    power: number,
+    realmIndex: number,
+    explorationPct: number
+  ): QianlongLeaderboardEntry => ({
+    uid,
+    mode,
+    playerName: `修士_${uid}`,
+    peakCombatPower: power,
+    peakCombatPowerStr: String(power),
+    peakPowerLog10: Math.log10(Math.max(1, power)),
+    realmIndex,
+    realmName: `R${realmIndex}`,
+    explorationDone: Math.round(explorationPct),
+    explorationTotal: 100,
+    explorationPct,
+    highestExplorationTitle: '测试古域',
+    updatedAtMs: 1_700_000_000_000,
+  });
+
+  const unsorted = [
+    makeEntry('p25', 'perfect_zhetian', 1.2e25, 28, 80.5),
+    makeEntry('p26', 'perfect_zhetian', 3.4e26, 28, 60.0),
+    makeEntry('p30', 'perfect_zhetian', 9.1e30, 29, 95.0),
+    makeEntry('p25_hi', 'perfect_zhetian', 8.9e25, 29, 40.0),
+  ];
+
+  const byPower = sortLeaderboardEntries(unsorted, 'power');
+  assert.deepEqual(
+    byPower.map((e) => e.uid),
+    ['p30', 'p26', 'p25_hi', 'p25']
+  );
+
+  const byRealm = sortLeaderboardEntries(unsorted, 'realm');
+  assert.deepEqual(
+    byRealm.map((e) => e.uid),
+    ['p30', 'p25_hi', 'p26', 'p25']
+  );
+
+  const byExploration = sortLeaderboardEntries(unsorted, 'exploration');
+  assert.deepEqual(
+    byExploration.map((e) => e.uid),
+    ['p30', 'p25', 'p26', 'p25_hi']
+  );
+
+  // Raw Firestore doc parsing preserves 1e26+ accurately
+  const parsedRaw = parseLeaderboardEntryFromRaw('perfect_zhetian_uidX', {
+    mode: 'perfect_zhetian',
+    uid: 'uidX',
+    playerName: '荒天帝',
+    peakCombatPowerStr: '4.5e+28',
+    peakPowerLog10: Math.log10(4.5e28),
+    realmIndex: 29,
+    realmName: '仙帝',
+    explorationDone: 400,
+    explorationTotal: 481,
+    explorationPct: 83.2,
+    highestExplorationTitle: '第十一卷·上苍之上',
+    updatedAt: { toMillis: () => 1_700_001_000_000 },
+  });
+  assert.ok(parsedRaw);
+  assert.equal(parsedRaw.peakCombatPower, 4.5e28);
+  assert.equal(parsedRaw.explorationPct, 83.2);
+
+  // 3. Vanilla vs Mod mode routing & exploration progress snapshot
+  const sMode = createInitialGameState('分榜校验', 1_700_000_000_000);
+  assert.equal(getLeaderboardMode(sMode), 'vanilla');
+  const vanExp = computeExplorationProgressSnapshot(sMode);
+  assert.equal(vanExp.total, 20);
+  assert.ok(vanExp.done >= 1 && vanExp.pct > 0 && vanExp.pct <= 100);
+
+  toggleModPack(sMode, 'perfect_zhetian', true);
+  assert.equal(getLeaderboardMode(sMode), 'perfect_zhetian');
+  const modExp = computeExplorationProgressSnapshot(sMode);
+  assert.ok(modExp.total > 400, `Mod exploration total (${modExp.total}) includes nodes + maps`);
+
+  // 4. Legacy save migration smoothly backfills leaderboard.peakCombatPower
+  const legacySave = createInitialGameState('旧档修士', 1_700_000_000_000);
+  legacySave.realmIndex = 14;
+  delete legacySave.leaderboard;
+  const legacyJson = JSON.stringify(legacySave);
+  const migrated = parseSaveJson(legacyJson);
+  assert.ok(migrated);
+  assert.ok((migrated.leaderboard?.peakCombatPower ?? 0) >= computeDerivedStats(migrated).combatPower);
+
+  // 5. Validation & anti-cheat guards + name sanitization + 60s cooldown
+  assert.equal(sanitizeLeaderboardPlayerName('  ', '  ').ok, false);
+  assert.equal(sanitizeLeaderboardPlayerName('!@#$%^&*').ok, false);
+  assert.equal(sanitizeLeaderboardPlayerName('一').ok, false);
+  assert.equal(sanitizeLeaderboardPlayerName('超过十二个字符的长长道号名').ok, false);
+  assert.equal(sanitizeLeaderboardPlayerName('  石昊·荒  ').name, '石昊·荒');
+
+  assert.equal(
+    validateLeaderboardSubmission({
+      mode: 'vanilla',
+      playerName: '异常修士',
+      peakCombatPowerStr: '1e25',
+      peakPowerLog10: 25, // exceeds <=21 cap of 18
+      realmIndex: 20,
+      realmName: '大乘期·初期',
+      explorationDone: 10,
+      explorationTotal: 20,
+      explorationPct: 50,
+      highestExplorationTitle: '九州仙墟',
+    }).ok,
+    false
+  );
+  assert.equal(
+    validateLeaderboardSubmission({
+      mode: 'perfect_zhetian',
+      playerName: '异常仙尊',
+      peakCombatPowerStr: 'NaN',
+      peakPowerLog10: Number.NaN,
+      realmIndex: 26,
+      realmName: '仙尊',
+      explorationDone: 10,
+      explorationTotal: 100,
+      explorationPct: 10,
+      highestExplorationTitle: '测试',
+    }).ok,
+    false
+  );
+  assert.equal(
+    validateLeaderboardSubmission({
+      mode: 'perfect_zhetian',
+      playerName: '准帝合法',
+      peakCombatPowerStr: '1e30',
+      peakPowerLog10: 30, // within >=27 cap of 38
+      realmIndex: 28,
+      realmName: '准仙帝',
+      explorationDone: 200,
+      explorationTotal: 481,
+      explorationPct: 41.6,
+      highestExplorationTitle: '第十一卷·上苍之上',
+    }).ok,
+    true
+  );
+
+  // Submission build & 60s cooldown check
+  const sSub = createInitialGameState('叶凡', 1_700_000_000_000);
+  const subBuilt = buildLeaderboardSubmission(sSub, '叶天帝');
+  assert.equal(subBuilt.ok, true);
+  sSub.leaderboard = {
+    peakCombatPower: 5000,
+    lastSubmittedAt: 1_700_000_000_000,
+  };
+  assert.equal(getLeaderboardCooldownRemainingSec(sSub, 1_700_000_015_000), 45);
+  assert.equal(getLeaderboardCooldownRemainingSec(sSub, 1_700_000_060_000), 0);
+
+  // 6. SSR render check (zero browser/network needed)
+  const lbHtml = renderToStaticMarkup(
+    React.createElement(QianlongLeaderboardView, {
+      state: sSub,
+      onUpdateLeaderboardMeta: () => {},
+    })
+  );
+  assert.ok(lbHtml.includes('潜龙榜'));
+  assert.ok(lbHtml.includes('原版潜龙榜'));
+  assert.ok(lbHtml.includes('完美遮天榜'));
+  assert.ok(lbHtml.includes('尚未登榜'));
+  assert.ok(lbHtml.includes('登临潜龙榜'));
+});
+
 
 
 

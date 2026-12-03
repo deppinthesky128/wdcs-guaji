@@ -55,6 +55,7 @@ import {
   getWeaponSkillId,
 } from './skillSystem';
 import { computeDerivedStats } from './statsSystem';
+import { syncLeaderboardPeakCombatPower } from './leaderboardSystem';
 import { advanceTalentsComprehensionOnKill, grantTalentFromDrop } from './talentsSystem';
 import { getKunpengActiveBonuses, syncTenFiendsProgress } from './tenFiendsSystem';
 import { refreshVirtualGodFatigue } from './virtualGodRealmSystem';
@@ -1072,6 +1073,7 @@ export function calculateAndApplyOfflineProgress(
   }
   checkAndGrantPets(state);
   checkAndGrantAchievements(state);
+  syncLeaderboardPeakCombatPower(state);
 
   const skillChanges: OfflineReport['skillChanges'] = [];
   (Object.keys(state.skills) as SkillId[]).forEach((k) => {
