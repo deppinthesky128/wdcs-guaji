@@ -13442,7 +13442,7 @@ test('Ascension Gear Chain 1: Registry integrity (126 equip, 126 recipes, 45 gat
 
 test('Ascension Gear Chain 2: Material progression formula, Weapon 5x multiplier & 14-slot stat templates', () => {
   const expectedMarrow: Record<number, { id: string | null; count: number; gatherMat: number }> = {
-    1: { id: null, count: 0, gatherMat: 8888 },
+    1: { id: null, count: 0, gatherMat: 888 },
     2: { id: 'mat_marrow_zhenxian', count: 30, gatherMat: 999 },
     3: { id: 'mat_marrow_jinxian', count: 50, gatherMat: 1222 },
     4: { id: 'mat_marrow_taiyi', count: 80, gatherMat: 1555 },

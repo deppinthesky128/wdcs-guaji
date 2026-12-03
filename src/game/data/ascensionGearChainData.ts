@@ -181,7 +181,7 @@ export const ASCENSION_TIER_SPECS: readonly AscensionTierSpec[] = [
     gatherDurationSec: 60,
     marrowCategory: null,
     marrowCount: 0,
-    gatherMatCount: 8888,
+    gatherMatCount: 888,
     weaponBaseAtk: 2.0e6,
     armorBaseDef: 5.5e6,
     armorBaseHp: 5.5e7,
