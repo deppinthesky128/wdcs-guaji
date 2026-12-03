@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /qianlong_leaderboard/{docId} {
+      // 全服玩家可读榜单
+      allow read: if true;
+
+      // 仅允许本人写入自己对应的 ${mode}_${uid} 文档
+      allow create, update: if request.auth != null
+        && docId == (request.resource.data.mode + "_" + request.auth.uid)
+        && request.resource.data.uid == request.auth.uid
+        && (request.resource.data.mode == "vanilla" || request.resource.data.mode == "perfect_zhetian")
+        && request.resource.data.playerName is string
+        && request.resource.data.playerName.size() >= 2
+        && request.resource.data.playerName.size() <= 12
+        && request.resource.data.realmIndex is int
+        && request.resource.data.realmIndex >= 0
+        && request.resource.data.realmIndex <= 30
+        && request.resource.data.peakPowerLog10 is number
+        && request.resource.data.peakPowerLog10 >= 0
+        && request.resource.data.peakPowerLog10 <= 38
+        && request.resource.data.explorationPct is number
+        && request.resource.data.explorationPct >= 0
+        && request.resource.data.explorationPct <= 100
+        && request.resource.data.updatedAt == request.time
+        && (
+          !exists(/databases/$(database)/documents/qianlong_leaderboard/$(docId))
+          || request.time > resource.data.updatedAt + duration.value(55, 's')
+        );
+
+      allow delete: if false;
+    }
+  }
+}
