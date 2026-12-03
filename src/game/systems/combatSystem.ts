@@ -1,4 +1,5 @@
 import { V11_SAFE_HUB_MAP_ID } from '../data/aboveHeavensSystemsData';
+import { BOSS_CATEGORY_TO_MARROW_ID } from '../data/ascensionGearChainData';
 import { ITEMS, RARITY_META } from '../data/items';
 import { MAPS, MONSTERS } from '../data/maps';
 import { ELEMENT_LABELS } from '../data/realms';
@@ -6,7 +7,7 @@ import { PETS, TECHNIQUES } from '../data/techniques';
 import { TALENTS } from '../data/talentsData';
 import { formatCompactCn } from '../format';
 import { GameState, MapDefinition, MonsterDefinition, MonsterTier } from '../types';
-import { recordBossCategoryKill } from './bossCategorySystem';
+import { recordBossCategoryKill, resolveBossCategory } from './bossCategorySystem';
 import { recordCharacterSideQuestKill, syncAllWorldLore } from './characterAppearanceSystem';
 import {
   applyCombatPreset,
@@ -1177,6 +1178,16 @@ function handleMonsterDefeated(
       ) {
         appendLog(state, 'loot', `稀有掉落！获得 ${rName}${itemDef.name}${pityTag}！`, 'rare');
       }
+    }
+  }
+
+  if (isModEnabled(state, 'perfect_zhetian')) {
+    const bossCategory = resolveBossCategory(monster);
+    const marrowId = bossCategory ? BOSS_CATEGORY_TO_MARROW_ID[bossCategory] : undefined;
+    if (marrowId && ITEMS[marrowId]) {
+      addItemToInventory(state, marrowId, 1);
+      const marrowDef = getDisplayItem(state, marrowId) ?? ITEMS[marrowId];
+      droppedLabels.push(`${marrowDef.name}×1(必掉)`);
     }
   }
 

@@ -5,7 +5,13 @@ import { GameState } from '../types';
 import { isMultiPhaseMonster } from './bossPhaseEngine';
 import { tickCombat } from './combatSystem';
 import { tickExplorationTimers } from './explorationSystem';
-import { addItemToInventory, getItemCount, removeItemFromInventory } from './inventorySystem';
+import {
+  addItemToInventory,
+  areSlotsCompatibleForInPlaceUpgrade,
+  consumeCraftingIngredients,
+  hasCraftingIngredients,
+  placeCraftedEquipmentInSlot,
+} from './inventorySystem';
 import { isModEnabled } from './modSystem';
 import { appendLog, checkAndGrantAchievements, notifyQuestEvent } from './questSystem';
 import {
@@ -98,13 +104,13 @@ export function startCraftingActivity(
       reason: `需要【${skillDef.name}】达到 Lv.${recipe.reqLevel} 方可制作。`,
     };
   }
-  for (const ing of recipe.ingredients) {
-    if (getItemCount(state, ing.itemId) < ing.count) {
-      return {
-        ok: false,
-        reason: `材料不足：缺少【${ITEMS[ing.itemId]?.name ?? ing.itemId}】×${ing.count}。`,
-      };
-    }
+  const ingCheck = hasCraftingIngredients(state, recipe);
+  if (!ingCheck.ok && ingCheck.missingIngredient) {
+    const ing = ingCheck.missingIngredient;
+    return {
+      ok: false,
+      reason: `材料不足：缺少【${ITEMS[ing.itemId]?.name ?? ing.itemId}】×${ing.count}。`,
+    };
   }
   if (state.activity.type === 'combat' || state.combat.bossPhaseState) {
     clearBossCombatPhaseResidue(state);
@@ -387,13 +393,11 @@ export function tickGame(
       state.activity = { type: 'idle' };
       return events;
     }
-    // Check ingredients before ticking completion
-    for (const ing of recipe.ingredients) {
-      if (getItemCount(state, ing.itemId) < ing.count) {
-        appendLog(state, 'system', `材料耗尽，停止制作【${recipe.name}】。`);
-        state.activity = { type: 'idle' };
-        return events;
-      }
+    // Check ingredients before ticking completion (bag + equipped non-stackable equipment)
+    if (!hasCraftingIngredients(state, recipe).ok) {
+      appendLog(state, 'system', `材料耗尽，停止制作【${recipe.name}】。`);
+      state.activity = { type: 'idle' };
+      return events;
     }
 
     const masteryLvl = state.mastery[recipe.id]?.level ?? 1;
@@ -406,19 +410,28 @@ export function tickGame(
       events.crafted = true;
 
       const preserved = rng() < mBonus.preserveResourceChance;
-      if (!preserved) {
-        for (const ing of recipe.ingredients) {
-          removeItemFromInventory(state, ing.itemId, ing.count);
-        }
-      }
+      const { consumedEquippedSlots } = consumeCraftingIngredients(state, recipe, preserved);
 
+      const outDef = ITEMS[recipe.outputItemId];
       const bonusQty =
-        ITEMS[recipe.outputItemId]?.stackable && rng() < mBonus.doubleYieldChance ? 1 : 0;
+        outDef?.stackable && rng() < mBonus.doubleYieldChance ? 1 : 0;
       const outQty = recipe.outputQty + bonusQty;
       const added = addItemToInventory(state, recipe.outputItemId, outQty, {
         upgradeChance: mBonus.rarityUpgradeChance,
         rng,
       });
+
+      let inPlaceUpgraded = false;
+      if (added && outDef?.category === 'equipment' && outDef.slot && consumedEquippedSlots.length > 0) {
+        const matched = consumedEquippedSlots.find((rec) =>
+          areSlotsCompatibleForInPlaceUpgrade(rec.slot, outDef.slot!)
+        );
+        if (matched) {
+          placeCraftedEquipmentInSlot(state, added, matched.slot, matched.locked);
+          notifyQuestEvent(state, { type: 'equip', slot: matched.slot });
+          inPlaceUpgraded = true;
+        }
+      }
 
       const xpGain = Math.round(recipe.xpGain * stats.skillXpMult);
       const skRes = addSkillXp(state.skills[recipe.skillId], xpGain, recipe.skillId);
@@ -436,14 +449,17 @@ export function tickGame(
       checkAndGrantAchievements(state);
 
       const rarityPrefix =
-        added && ITEMS[recipe.outputItemId]?.category === 'equipment'
+        added && outDef?.category === 'equipment'
           ? `[${RARITY_META[added.rarity].name}]`
           : '';
+      const equipTag = inPlaceUpgraded ? '（原地进阶已自动换装）' : '';
       appendLog(
         state,
         'loot',
-        `制作成功：获得 ${rarityPrefix}【${ITEMS[recipe.outputItemId]?.name}】×${outQty}${preserved ? '（精通省料）' : ''}！`,
-        added && ['fine', 'rare', 'epic', 'legendary'].includes(added.rarity) ? 'rare' : 'jade'
+        `制作成功：获得 ${rarityPrefix}【${outDef?.name}】×${outQty}${preserved ? '（精通省料）' : ''}${equipTag}！`,
+        added && ['fine', 'rare', 'epic', 'legendary', 'artifact', 'immortal', 'primordial'].includes(added.rarity)
+          ? 'rare'
+          : 'jade'
       );
       if (skRes.levelsGained > 0) {
         appendLog(
@@ -455,10 +471,7 @@ export function tickGame(
       }
 
       // Auto-stop if materials for next craft are insufficient
-      const canContinue = recipe.ingredients.every(
-        (ing) => getItemCount(state, ing.itemId) >= ing.count
-      );
-      if (!canContinue) {
+      if (!hasCraftingIngredients(state, recipe).ok) {
         state.activity = { type: 'idle' };
         appendLog(state, 'system', `材料已用尽，【${recipe.name}】制作队列完成。`);
       }

@@ -1,3 +1,4 @@
+import { BOSS_CATEGORY_TO_MARROW_ID } from '../data/ascensionGearChainData';
 import { ITEMS } from '../data/items';
 import { MAPS, MONSTERS, NPCS } from '../data/maps';
 import { ELEMENT_LABELS, getRealmByIndex, REALMS, ROOT_QUALITY_META } from '../data/realms';
@@ -9,6 +10,7 @@ import {
   BOSS_CATEGORY_LABELS,
   BreakthroughBossSourceInfo,
   getBreakthroughBossSourcesForCategory,
+  resolveBossCategory,
   sanitizeBossKillCount,
 } from './bossCategorySystem';
 import { syncAllWorldLore } from './characterAppearanceSystem';
@@ -148,7 +150,9 @@ export function resolveItemAcquisition(
   const itemName = itemDef?.name ?? itemId;
 
   // 1. Direct gathering action (e.g., 止血草 -> 生活采集·采药)
-  const gatherAct = GATHERING_ACTIONS.find((a) => a.outputItemId === itemId);
+  const gatherAct = GATHERING_ACTIONS.find(
+    (a) => a.outputItemId === itemId && (!a.modId || isModEnabled(state, a.modId))
+  );
   if (gatherAct) {
     const skName = SKILLS[gatherAct.skillId]?.name ?? '采集';
     return {
@@ -159,7 +163,9 @@ export function resolveItemAcquisition(
   }
 
   // 2. Direct crafting / alchemy / immortal refining recipe
-  const craftRec = CRAFTING_RECIPES.find((r) => r.outputItemId === itemId);
+  const craftRec = CRAFTING_RECIPES.find(
+    (r) => r.outputItemId === itemId && (!r.modId || isModEnabled(state, r.modId))
+  );
   if (craftRec) {
     const skDef = SKILLS[craftRec.skillId];
     const skName = skDef?.name ?? '制作';
@@ -178,9 +184,40 @@ export function resolveItemAcquisition(
     };
   }
 
+  // 2.5 Guaranteed Boss Marrow drops mapped by BossCategory
+  const marrowEntry = Object.entries(BOSS_CATEGORY_TO_MARROW_ID).find(
+    ([, mId]) => mId === itemId
+  );
+  if (marrowEntry && isModEnabled(state, 'perfect_zhetian')) {
+    const bossCat = marrowEntry[0] as BossCategory;
+    const sources = getBreakthroughBossSourcesForCategory(state, bossCat);
+    const unlockedSrc = sources.find((s) => s.mapUnlocked);
+    if (unlockedSrc) {
+      return {
+        tab: 'combat',
+        mapId: unlockedSrc.mapId,
+        mapLocked: false,
+        label: `前往${unlockedSrc.mapName}`,
+      };
+    }
+    const anyBoss = Object.values(MONSTERS).find(
+      (m) => (!m.modId || isModEnabled(state, m.modId)) && resolveBossCategory(m) === bossCat
+    );
+    const anyMap = anyBoss ? getDisplayMap(state, anyBoss.mapId) : undefined;
+    return {
+      tab: 'map',
+      mapId: anyBoss?.mapId,
+      mapLocked: true,
+      label: '查看获取',
+      toast: anyMap
+        ? `【${itemName}】由${BOSS_CATEGORY_LABELS[bossCat]}固定必掉，可前往【${anyMap.name}】挑战获取。`
+        : `【${itemName}】由${BOSS_CATEGORY_LABELS[bossCat]}固定必掉。`,
+    };
+  }
+
   // 3. Monster drops on an unlocked adventure map
-  const droppingMobs = Object.values(MONSTERS).filter((m) =>
-    m.drops.some((d) => d.itemId === itemId)
+  const droppingMobs = Object.values(MONSTERS).filter(
+    (m) => (!m.modId || isModEnabled(state, m.modId)) && m.drops.some((d) => d.itemId === itemId)
   );
   const unlockedMob = droppingMobs.find((m) => state.unlockedMaps.includes(m.mapId));
   if (unlockedMob) {

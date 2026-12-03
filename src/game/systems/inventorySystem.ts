@@ -3,6 +3,7 @@ import { EXTRA_RING_SLOTS, INITIAL_15_SLOTS, ITEMS, RARITY_META } from '../data/
 import { MAPS } from '../data/maps';
 import {
   CombatStyleId,
+  CraftingRecipe,
   EquipmentAffix,
   EquipmentSlot,
   GameState,
@@ -188,6 +189,156 @@ export function removeItemFromInventory(
       remaining = 0;
     }
   }
+  return true;
+}
+
+export const ALL_EQUIPMENT_SLOTS_ORDER: readonly EquipmentSlot[] = [
+  ...INITIAL_15_SLOTS,
+  ...EXTRA_RING_SLOTS,
+];
+
+export function isNonStackableEquipmentId(itemId: string): boolean {
+  const def = ITEMS[itemId];
+  return Boolean(def && !def.stackable && def.category === 'equipment');
+}
+
+export function findEquippedSlotByItemId(
+  state: GameState,
+  itemId: string
+): EquipmentSlot | null {
+  for (const slot of ALL_EQUIPMENT_SLOTS_ORDER) {
+    if (state.equipment[slot]?.itemId === itemId) {
+      return slot;
+    }
+  }
+  return null;
+}
+
+export function countEquippedByItemId(state: GameState, itemId: string): number {
+  let count = 0;
+  for (const slot of ALL_EQUIPMENT_SLOTS_ORDER) {
+    if (state.equipment[slot]?.itemId === itemId) {
+      count += 1;
+    }
+  }
+  return count;
+}
+
+export function getCraftingAvailableItemCount(
+  state: GameState,
+  itemId: string
+): { total: number; inBag: number; equipped: number } {
+  const inBag = getItemCount(state, itemId);
+  const equipped = isNonStackableEquipmentId(itemId) ? countEquippedByItemId(state, itemId) : 0;
+  return {
+    total: inBag + equipped,
+    inBag,
+    equipped,
+  };
+}
+
+export function hasCraftingIngredients(
+  state: GameState,
+  recipe: CraftingRecipe
+): { ok: boolean; missingIngredient?: { itemId: string; count: number } } {
+  for (const ing of recipe.ingredients) {
+    if (getCraftingAvailableItemCount(state, ing.itemId).total < ing.count) {
+      return { ok: false, missingIngredient: ing };
+    }
+  }
+  return { ok: true };
+}
+
+export interface ConsumedEquippedSlotRecord {
+  slot: EquipmentSlot;
+  locked: boolean;
+}
+
+function removeFromInventoryPreferUnlocked(
+  state: GameState,
+  itemId: string,
+  quantity: number
+): number {
+  let remaining = quantity;
+  for (let pass = 0; pass < 2 && remaining > 0; pass++) {
+    const targetLocked = pass === 1;
+    for (let i = state.inventory.length - 1; i >= 0 && remaining > 0; i--) {
+      const entry = state.inventory[i];
+      if (entry.itemId !== itemId || Boolean(entry.locked) !== targetLocked) continue;
+      if (entry.quantity <= remaining) {
+        remaining -= entry.quantity;
+        state.inventory.splice(i, 1);
+      } else {
+        entry.quantity -= remaining;
+        remaining = 0;
+      }
+    }
+  }
+  return quantity - remaining;
+}
+
+/**
+ * Consumes recipe ingredients:
+ * - Stackable materials are skipped if `preservedStackables` is true (mastery preserve proc).
+ * - Non-stackable equipment prerequisites are ALWAYS consumed (never duplicated by mastery preserve),
+ *   preferring unequipped inventory copies first and falling back to equipped slots (including all 6 rings).
+ */
+export function consumeCraftingIngredients(
+  state: GameState,
+  recipe: CraftingRecipe,
+  preservedStackables = false
+): { consumedEquippedSlots: ConsumedEquippedSlotRecord[] } {
+  const consumedEquippedSlots: ConsumedEquippedSlotRecord[] = [];
+
+  for (const ing of recipe.ingredients) {
+    const isEquip = isNonStackableEquipmentId(ing.itemId);
+    if (preservedStackables && !isEquip) {
+      continue;
+    }
+
+    if (!isEquip) {
+      removeItemFromInventory(state, ing.itemId, ing.count);
+      continue;
+    }
+
+    const removedBag = removeFromInventoryPreferUnlocked(state, ing.itemId, ing.count);
+    let remaining = ing.count - removedBag;
+    while (remaining > 0) {
+      const eqSlot = findEquippedSlotByItemId(state, ing.itemId);
+      if (!eqSlot) break;
+      const eqEntry = state.equipment[eqSlot];
+      consumedEquippedSlots.push({
+        slot: eqSlot,
+        locked: Boolean(eqEntry?.locked),
+      });
+      delete state.equipment[eqSlot];
+      remaining -= 1;
+    }
+  }
+
+  return { consumedEquippedSlots };
+}
+
+export function areSlotsCompatibleForInPlaceUpgrade(
+  consumedSlot: EquipmentSlot,
+  outputSlot: EquipmentSlot
+): boolean {
+  if (consumedSlot === outputSlot) return true;
+  return consumedSlot.startsWith('ring') && outputSlot.startsWith('ring');
+}
+
+export function placeCraftedEquipmentInSlot(
+  state: GameState,
+  craftedItem: InventoryItem,
+  targetSlot: EquipmentSlot,
+  preserveLocked = false
+): boolean {
+  const idx = state.inventory.findIndex((i) => i.uid === craftedItem.uid);
+  if (idx !== -1) {
+    state.inventory.splice(idx, 1);
+  }
+  craftedItem.locked = preserveLocked;
+  state.equipment[targetSlot] = craftedItem;
   return true;
 }
 

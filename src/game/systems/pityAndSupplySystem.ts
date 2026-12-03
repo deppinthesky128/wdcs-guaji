@@ -62,8 +62,10 @@ import {
   V11_SOURCE_NODES,
   V11_SOURCE_REFINEMENT_PATHS,
 } from '../data/aboveHeavensSystemsData';
+import { BOSS_CATEGORY_TO_MARROW_ID } from '../data/ascensionGearChainData';
 import { BOAT_UPGRADE_TIERS } from './seaVoyageSystem';
 import { DropEntry, GameState, ItemDefinition, MonsterDefinition } from '../types';
+import { resolveBossCategory } from './bossCategorySystem';
 import { getDisplayItem, getDisplayMap, getDisplayMonster, isModEnabled } from './modSystem';
 
 export function getDropPityKey(monsterId: string, itemId: string): string {
@@ -381,6 +383,16 @@ export function auditMaterialSupplyChain(state: GameState): MaterialSupplyAuditE
     const dm = getDisplayMonster(state, m.id) ?? m;
     for (const d of m.drops) {
       addSource(d.itemId, `怪物掉落(含保底):${dm.name}`);
+    }
+    if (
+      modActive &&
+      (m as MonsterDefinition & { challengeable?: boolean }).challengeable !== false
+    ) {
+      const cat = resolveBossCategory(m);
+      const marrowId = cat ? BOSS_CATEGORY_TO_MARROW_ID[cat] : undefined;
+      if (marrowId) {
+        addSource(marrowId, `首领必掉(道髓):${dm.name}`);
+      }
     }
   }
   for (const npc of Object.values(NPCS)) {

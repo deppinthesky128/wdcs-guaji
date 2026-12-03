@@ -11,6 +11,7 @@ import {
   REALM_BALANCE_BENCHMARKS,
   SPECIAL_BOSS_CALIBRATION_TABLE,
 } from '../data/globalBalanceData';
+import { ASCENSION_CHAIN_EQUIPMENT } from '../data/ascensionGearChainData';
 import { EquipmentSlot, GameState, ItemDefinition } from '../types';
 import { toggleModPack } from './characterAppearanceSystem';
 import { getDisplayMonster } from './modSystem';
@@ -329,6 +330,7 @@ export function buildBenchmarkPlayerStateForRealm(
     (it) =>
       it.category === 'equipment' &&
       it.slot &&
+      !ASCENSION_CHAIN_EQUIPMENT[it.id] &&
       (enforceRealGates ? getItemEffectiveMinRealm(it) <= r : (it.reqRealmIndex ?? 0) <= r) &&
       (!it.modId || options.modEnabled)
   );

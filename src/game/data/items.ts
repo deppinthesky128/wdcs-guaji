@@ -12,6 +12,11 @@ import { VOLUME8_ITEMS } from './immortalDomainWorldData';
 import { VOLUME9_ITEMS } from './seaOfRealmsWorldData';
 import { VOLUME10_ITEMS } from './ultimateAncientLandWorldData';
 import { VOLUME11_ITEMS } from './aboveHeavensWorldData';
+import {
+  ASCENSION_BOSS_MARROW_ITEMS,
+  ASCENSION_CHAIN_EQUIPMENT,
+  ASCENSION_GATHERING_ITEMS,
+} from './ascensionGearChainData';
 
 export const RARITY_META: Record<
   ItemRarity,
@@ -1519,5 +1524,8 @@ export const ITEMS: Record<string, ItemDefinition> = {
   ...VOLUME11_ITEMS,
   ...VOLUME2_ITEMS,
   ...ENDGAME_ITEMS,
+  ...ASCENSION_BOSS_MARROW_ITEMS,
+  ...ASCENSION_GATHERING_ITEMS,
+  ...ASCENSION_CHAIN_EQUIPMENT,
 };
 

@@ -1,8 +1,12 @@
 import React, { useEffect, useState } from 'react';
+import { ASCENSION_TIER_SPECS } from '../game/data/ascensionGearChainData';
 import { ITEMS } from '../game/data/items';
-import { CRAFTING_RECIPES, GATHERING_ACTIONS, SKILL_LIST, SKILLS } from '../game/data/skills';
+import { SKILL_LIST, SKILLS } from '../game/data/skills';
 import { formatCompactCn } from '../game/format';
-import { getItemCount } from '../game/systems/inventorySystem';
+import {
+  getCraftingAvailableItemCount,
+  getItemCount,
+} from '../game/systems/inventorySystem';
 import {
   getDisplayItem,
   getVisibleGatheringActions,
@@ -59,6 +63,7 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
   const [selectedCraftSkill, setSelectedCraftSkill] = useState<SkillId>(() =>
     preferredSkillId && craftSkillIds.includes(preferredSkillId) ? preferredSkillId : 'forging'
   );
+  const [ascensionTierFilter, setAscensionTierFilter] = useState<string>('all');
 
   useEffect(() => {
     if (!preferredSkillId) return;
@@ -176,7 +181,9 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
                     <div className="flex items-baseline justify-between gap-2">
                       <span className="text-sm font-bold text-[#F5EFE3]">{act.name}</span>
                       <span className="font-num text-xs text-[#A8A090]">
-                        {effDur.toFixed(1)}s · 需求 Lv.{act.reqLevel}
+                        {effDur.toFixed(1)}s
+                        {act.durationSec >= 60 ? ` (基础 ${act.durationSec}s)` : ''} · 需求 Lv.
+                        {act.reqLevel}
                       </span>
                     </div>
                     <p className="text-xs text-[#8E8677]">{act.description}</p>
@@ -267,7 +274,17 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
   const craftSkillProg = state.skills[selectedCraftSkill] ?? { level: 1, xp: 0 };
   const craftReqXp = xpForSkillLevel(craftSkillProg.level, selectedCraftSkill);
   const stageLocked = craftSkillDef.stage === 'immortal' && state.stage !== 'immortal';
-  const recipes = getVisibleRecipes(state).filter((r) => r.skillId === selectedCraftSkill);
+  const allSkillRecipes = getVisibleRecipes(state).filter((r) => r.skillId === selectedCraftSkill);
+  const hasAscensionRecipes =
+    selectedCraftSkill === 'artifactForging' &&
+    allSkillRecipes.some((r) => r.id.startsWith('forge_asc_t'));
+  const recipes = !hasAscensionRecipes
+    ? allSkillRecipes
+    : allSkillRecipes.filter((r) => {
+        if (ascensionTierFilter === 'all') return true;
+        if (ascensionTierFilter === 'regular') return !r.id.startsWith('forge_asc_t');
+        return r.id.startsWith(`forge_asc_t${ascensionTierFilter}_`);
+      });
 
   return (
     <div className="space-y-6">
@@ -329,12 +346,64 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
           </div>
         )}
 
+        {hasAscensionRecipes && (
+          <div
+            data-testid="ascension-tier-filter"
+            className="flex flex-wrap items-center gap-1.5 pt-1"
+          >
+            <button
+              type="button"
+              onClick={() => setAscensionTierFilter('all')}
+              className={`px-2.5 py-1 text-[11px] rounded-xs border transition-colors cursor-pointer ${
+                ascensionTierFilter === 'all'
+                  ? 'bg-[#C9A96E] text-[#111317] border-[#C9A96E] font-semibold'
+                  : 'bg-[#191E28] text-[#D6CEBE] border-[#E8E2D5]/10 hover:border-[#C9A96E]/50'
+              }`}
+            >
+              全部配方
+            </button>
+            <button
+              type="button"
+              onClick={() => setAscensionTierFilter('regular')}
+              className={`px-2.5 py-1 text-[11px] rounded-xs border transition-colors cursor-pointer ${
+                ascensionTierFilter === 'regular'
+                  ? 'bg-[#C9A96E] text-[#111317] border-[#C9A96E] font-semibold'
+                  : 'bg-[#191E28] text-[#D6CEBE] border-[#E8E2D5]/10 hover:border-[#C9A96E]/50'
+              }`}
+            >
+              常规法宝
+            </button>
+            {ASCENSION_TIER_SPECS.map((tier) => {
+              const key = String(tier.tierIdx);
+              const active = ascensionTierFilter === key;
+              return (
+                <button
+                  key={tier.tierKey}
+                  type="button"
+                  onClick={() => setAscensionTierFilter(key)}
+                  className={`px-2.5 py-1 text-[11px] rounded-xs border transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-[#C9A96E] text-[#111317] border-[#C9A96E] font-semibold'
+                      : 'bg-[#191E28] text-[#D6CEBE] border-[#E8E2D5]/10 hover:border-[#C9A96E]/50'
+                  }`}
+                >
+                  {tier.tierKey} {tier.realmName}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {recipes.map((rec) => {
             const levelOk = craftSkillProg.level >= rec.reqLevel;
             const matsOk = rec.ingredients.every(
-              (ing) => getItemCount(state, ing.itemId) >= ing.count
+              (ing) => getCraftingAvailableItemCount(state, ing.itemId).total >= ing.count
             );
+            const willConsumeEquipped = rec.ingredients.some((ing) => {
+              const avail = getCraftingAvailableItemCount(state, ing.itemId);
+              return avail.equipped > 0 && avail.inBag < ing.count && avail.total >= ing.count;
+            });
             const mastery = state.mastery[rec.id] ?? { level: 1, xp: 0 };
             const mBonus = getMasteryBonuses(mastery.level);
             const effDur = Math.max(0.8, rec.durationSec / mBonus.speedMult);
@@ -367,8 +436,10 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
 
                   <div className="pt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs">
                     {rec.ingredients.map((ing) => {
-                      const have = getItemCount(state, ing.itemId);
+                      const avail = getCraftingAvailableItemCount(state, ing.itemId);
+                      const have = avail.total;
                       const ok = have >= ing.count;
+                      const equippedTag = avail.equipped > 0 ? '（含已穿戴）' : '';
                       const ingItem = getDisplayItem(state, ing.itemId) ?? ITEMS[ing.itemId];
                       if (!ok && onGoToItemSource) {
                         return (
@@ -380,6 +451,7 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
                             className="font-num text-[#E07A68] hover:text-[#F2A090] underline decoration-[#E07A68]/50 underline-offset-2 cursor-pointer"
                           >
                             {ingItem?.name ?? ing.itemId} {have}/{ing.count}
+                            {equippedTag}
                           </button>
                         );
                       }
@@ -390,10 +462,17 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
                           className={`font-num ${ok ? 'text-[#67B996]' : 'text-[#E07A68]'}`}
                         >
                           {ingItem?.name ?? ing.itemId} {have}/{ing.count}
+                          {equippedTag}
                         </span>
                       );
                     })}
                   </div>
+
+                  {willConsumeEquipped && (
+                    <div className="px-2 py-1 rounded-xs bg-[#262118] border border-[#C9A96E]/35 text-[11px] text-[#E2C896]">
+                      消耗已穿戴装备并自动替换
+                    </div>
+                  )}
 
                   <div className="text-[11px] text-[#A8A090] font-num">
                     精通 Lv.{mastery.level} · 省料 {Math.round(mBonus.preserveResourceChance * 100)}%
@@ -432,7 +511,9 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
                           ? `需 ${craftSkillDef.name} Lv.${rec.reqLevel}`
                           : !matsOk
                             ? '材料不足'
-                            : '开始连续制作'}
+                            : willConsumeEquipped
+                              ? '原地进阶并自动换装'
+                              : '开始连续制作'}
                     </button>
                   )}
                 </div>

@@ -1,11 +1,12 @@
 import { V11_SAFE_HUB_MAP_ID } from '../data/aboveHeavensSystemsData';
+import { BOSS_CATEGORY_TO_MARROW_ID } from '../data/ascensionGearChainData';
 import { ITEMS } from '../data/items';
 import { MAPS, MONSTERS } from '../data/maps';
 import { CRAFTING_RECIPES, GATHERING_ACTIONS, SKILLS } from '../data/skills';
 import { TALENTS } from '../data/talentsData';
 import { TECHNIQUES } from '../data/techniques';
 import { GameState, OfflineReport, SkillId } from '../types';
-import { recordBossCategoryKill } from './bossCategorySystem';
+import { recordBossCategoryKill, resolveBossCategory } from './bossCategorySystem';
 import { recordCharacterSideQuestKill, syncAllWorldLore } from './characterAppearanceSystem';
 import { ensureCombatBuildState, getActiveSkillsForStrategy } from './combatBuildSystem';
 import {
@@ -16,7 +17,17 @@ import {
 import { getElementCombatMultiplier } from './elementSystem';
 import { computeDaoOfflineModifiers, hasDaoKeystone } from './daoTreeSystem';
 import { tickExplorationTimers } from './explorationSystem';
-import { addItemToInventory, getItemCount, removeItemFromInventory } from './inventorySystem';
+import {
+  addItemToInventory,
+  areSlotsCompatibleForInPlaceUpgrade,
+  ConsumedEquippedSlotRecord,
+  findEquippedSlotByItemId,
+  getCraftingAvailableItemCount,
+  getItemCount,
+  isNonStackableEquipmentId,
+  placeCraftedEquipmentInSlot,
+  removeItemFromInventory,
+} from './inventorySystem';
 import { getDisplayMonster, isModEnabled } from './modSystem';
 import {
   getDropPityKey,
@@ -249,37 +260,80 @@ export function calculateAndApplyOfflineProgress(
       const effectiveDur = Math.max(0.8, recipe.durationSec / mBonus.speedMult);
       const maxByTime = Math.floor(durationSec / effectiveDur);
 
-      // Compute max craftable from ingredients (factoring material preservation)
+      // Compute max craftable from ingredients (non-stackable equipment is never reduced by preserveResourceChance)
       const effectivePreserve = 1 - mBonus.preserveResourceChance;
       let maxByMat = maxByTime;
       for (const ing of recipe.ingredients) {
-        const owned = getItemCount(state, ing.itemId);
-        const perCraft = Math.max(0.5, ing.count * effectivePreserve);
+        const isEquip = isNonStackableEquipmentId(ing.itemId);
+        const owned = getCraftingAvailableItemCount(state, ing.itemId).total;
+        const perCraft = isEquip ? ing.count : Math.max(0.5, ing.count * effectivePreserve);
         maxByMat = Math.min(maxByMat, Math.floor(owned / perCraft));
       }
       const crafts = Math.max(0, Math.min(maxByTime, maxByMat));
 
       if (crafts > 0) {
+        const consumedEquippedSlots: ConsumedEquippedSlotRecord[] = [];
         for (const ing of recipe.ingredients) {
-          const toConsume = Math.min(
-            getItemCount(state, ing.itemId),
-            Math.max(1, Math.round(crafts * ing.count * effectivePreserve))
-          );
-          removeItemFromInventory(state, ing.itemId, toConsume);
+          const isEquip = isNonStackableEquipmentId(ing.itemId);
+          if (!isEquip) {
+            const toConsume = Math.min(
+              getItemCount(state, ing.itemId),
+              Math.max(1, Math.round(crafts * ing.count * effectivePreserve))
+            );
+            removeItemFromInventory(state, ing.itemId, toConsume);
+            continue;
+          }
+
+          let remaining = crafts * ing.count;
+          const inBag = getItemCount(state, ing.itemId);
+          const fromBag = Math.min(inBag, remaining);
+          if (fromBag > 0) {
+            removeItemFromInventory(state, ing.itemId, fromBag);
+            remaining -= fromBag;
+          }
+          while (remaining > 0) {
+            const eqSlot = findEquippedSlotByItemId(state, ing.itemId);
+            if (!eqSlot) break;
+            const eqEntry = state.equipment[eqSlot];
+            consumedEquippedSlots.push({
+              slot: eqSlot,
+              locked: Boolean(eqEntry?.locked),
+            });
+            delete state.equipment[eqSlot];
+            remaining -= 1;
+          }
         }
         const totalOut = crafts * recipe.outputQty;
         const outDef = ITEMS[recipe.outputItemId];
         if (outDef?.stackable) {
           addItemToInventory(state, recipe.outputItemId, totalOut);
         } else {
+          let remainingOut = totalOut;
+          if (outDef?.category === 'equipment' && outDef.slot && consumedEquippedSlots.length > 0) {
+            for (const ce of consumedEquippedSlots) {
+              if (remainingOut <= 0) break;
+              if (!areSlotsCompatibleForInPlaceUpgrade(ce.slot, outDef.slot)) continue;
+              const crafted = addItemToInventory(state, recipe.outputItemId, 1, {
+                upgradeChance: mBonus.rarityUpgradeChance,
+                rng,
+              });
+              if (crafted) {
+                placeCraftedEquipmentInSlot(state, crafted, ce.slot, ce.locked);
+                notifyQuestEvent(state, { type: 'equip', slot: ce.slot });
+                remainingOut -= 1;
+              }
+            }
+          }
           // Cap non-stackable equipment batch generation to 12 pieces to avoid flooding bag; auto-sell excess
-          const keepCount = Math.min(12, totalOut);
-          addItemToInventory(state, recipe.outputItemId, keepCount, {
-            upgradeChance: mBonus.rarityUpgradeChance,
-            rng,
-          });
-          if (totalOut > keepCount && outDef) {
-            const extraCopper = (totalOut - keepCount) * outDef.sellPrice;
+          const keepCount = Math.min(12, Math.max(0, remainingOut));
+          if (keepCount > 0) {
+            addItemToInventory(state, recipe.outputItemId, keepCount, {
+              upgradeChance: mBonus.rarityUpgradeChance,
+              rng,
+            });
+          }
+          if (remainingOut > keepCount && outDef) {
+            const extraCopper = (remainingOut - keepCount) * outDef.sellPrice;
             state.copper += extraCopper;
             copperGained += extraCopper;
           }
@@ -908,6 +962,15 @@ export function calculateAndApplyOfflineProgress(
               state.copper += autoSold;
               copperGained += autoSold;
             }
+          }
+        }
+
+        if (isModEnabled(state, 'perfect_zhetian')) {
+          const bossCategory = resolveBossCategory(monster);
+          const marrowId = bossCategory ? BOSS_CATEGORY_TO_MARROW_ID[bossCategory] : undefined;
+          if (marrowId && ITEMS[marrowId]) {
+            addItemToInventory(state, marrowId, kills);
+            recordItem(marrowId, kills);
           }
         }
 

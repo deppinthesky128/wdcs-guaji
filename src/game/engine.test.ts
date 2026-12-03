@@ -4,6 +4,21 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
 import { CultivationView } from '../components/CultivationView';
+import { SkillsCraftingView } from '../components/SkillsCraftingView';
+import {
+  ASCENSION_14_SLOT_TEMPLATES,
+  ASCENSION_BOSS_MARROW_ITEMS,
+  ASCENSION_CHAIN_EQUIPMENT,
+  ASCENSION_CHAIN_RECIPES,
+  ASCENSION_GATHERING_ACTIONS,
+  ASCENSION_GATHERING_ITEMS,
+  ASCENSION_TIER_SPECS,
+  BOSS_CATEGORY_TO_MARROW_ID,
+  getAscensionEquipItemId,
+  getAscensionGatherActionId,
+  getAscensionGatherItemId,
+  getAscensionRecipeId,
+} from './data/ascensionGearChainData';
 import {
   ALL_BOSS_CATEGORIES,
   BOSS_CATEGORY_LABELS,
@@ -28,6 +43,7 @@ import {
   batchSellUnlockedEquipment,
   dismantleEquipmentItem,
   equipInventoryItem,
+  getCraftingAvailableItemCount,
   getItemCount,
   sellInventoryItem,
   unequipSlot,
@@ -13243,6 +13259,390 @@ test('R22-R28 10.5 & 10.6: Idempotent legacy save migration, 10-category default
   assert.equal(modState.realmIndex, 23);
   assert.equal(modState.modConfig.installedMods.perfect_zhetian.realmFreeze?.status, 'frozen_disabled');
 });
+
+test('Ascension Gear Chain 1: Registry integrity (126 equip, 126 recipes, 45 gathering, 8 marrows), zero ID collisions & strict Mod isolation', () => {
+  assert.equal(Object.keys(ASCENSION_BOSS_MARROW_ITEMS).length, 8);
+  assert.equal(Object.keys(ASCENSION_GATHERING_ITEMS).length, 45);
+  assert.equal(ASCENSION_GATHERING_ACTIONS.length, 45);
+  assert.equal(Object.keys(ASCENSION_CHAIN_EQUIPMENT).length, 126);
+  assert.equal(ASCENSION_CHAIN_RECIPES.length, 126);
+
+  // Zero duplicate IDs across global registries
+  assert.equal(
+    new Set(GATHERING_ACTIONS.map((a) => a.id)).size,
+    GATHERING_ACTIONS.length,
+    'GATHERING_ACTIONS must have zero duplicate IDs'
+  );
+  assert.equal(
+    new Set(CRAFTING_RECIPES.map((r) => r.id)).size,
+    CRAFTING_RECIPES.length,
+    'CRAFTING_RECIPES must have zero duplicate IDs'
+  );
+  for (const id of [
+    ...Object.keys(ASCENSION_BOSS_MARROW_ITEMS),
+    ...Object.keys(ASCENSION_GATHERING_ITEMS),
+    ...Object.keys(ASCENSION_CHAIN_EQUIPMENT),
+  ]) {
+    assert.ok(ITEMS[id], `ITEMS must contain ${id}`);
+    assert.equal(ITEMS[id].modId, 'perfect_zhetian', `${id} must be isolated to perfect_zhetian mod`);
+  }
+  for (const act of ASCENSION_GATHERING_ACTIONS) {
+    assert.equal(act.modId, 'perfect_zhetian');
+    assert.ok(GATHERING_ACTIONS.some((g) => g.id === act.id));
+  }
+  for (const rec of ASCENSION_CHAIN_RECIPES) {
+    assert.equal(rec.modId, 'perfect_zhetian');
+    assert.ok(CRAFTING_RECIPES.some((r) => r.id === rec.id));
+  }
+
+  // Strict Mod-OFF isolation: invisible in vanilla & rejected by startGathering/startCrafting
+  const vanilla = createInitialGameState('原版隔离检查', 1_700_000_000_000);
+  vanilla.stage = 'immortal';
+  vanilla.realmIndex = 27;
+  for (const sk of ['mining', 'woodcutting', 'herbalism', 'hunting', 'fishing', 'artifactForging'] as const) {
+    vanilla.skills[sk].level = 999;
+  }
+  assert.equal(isModEnabled(vanilla, 'perfect_zhetian'), false);
+  const visItemsOff = new Set(getVisibleItems(vanilla).map((i) => i.id));
+  for (const id of Object.keys(ASCENSION_CHAIN_EQUIPMENT)) {
+    assert.equal(visItemsOff.has(id), false, `Vanilla must hide ${id}`);
+  }
+  const visGatherOff = new Set(getVisibleGatheringActions(vanilla).map((a) => a.id));
+  for (const act of ASCENSION_GATHERING_ACTIONS) {
+    assert.equal(visGatherOff.has(act.id), false, `Vanilla must hide gathering ${act.id}`);
+  }
+  const visRecOff = new Set(getVisibleRecipes(vanilla).map((r) => r.id));
+  for (const rec of ASCENSION_CHAIN_RECIPES) {
+    assert.equal(visRecOff.has(rec.id), false, `Vanilla must hide recipe ${rec.id}`);
+  }
+  assert.equal(startGatheringActivity(vanilla, 'gather_g100_mining').ok, false);
+  assert.equal(startCraftingActivity(vanilla, 'forge_asc_t1_weapon').ok, false);
+
+  // Mod-ON supply chain audit: 0 unreachable_error & 0 recipe cycles
+  const modOn = createInitialGameState('Mod供应链审计', 1_700_000_000_000);
+  toggleModPack(modOn, 'perfect_zhetian', true);
+  const supply = auditMaterialSupplyChain(modOn);
+  const unreachable = supply.filter((s) => s.status === 'unreachable_error');
+  assert.equal(
+    unreachable.length,
+    0,
+    `Mod-ON supply chain must have 0 unreachable_error, got: ${unreachable.map((u) => u.itemId).join(', ')}`
+  );
+  const graphAudit = auditExplorationGraph(modOn);
+  assert.equal(graphAudit.recipeCycles?.length ?? 0, 0, 'Recipe graph must be acyclic');
+});
+
+test('Ascension Gear Chain 2: Material progression formula, Weapon 5x multiplier & 14-slot stat templates', () => {
+  const expectedMarrow: Record<number, { id: string | null; count: number; gatherMat: number }> = {
+    1: { id: null, count: 0, gatherMat: 8888 },
+    2: { id: 'mat_marrow_zhenxian', count: 30, gatherMat: 999 },
+    3: { id: 'mat_marrow_jinxian', count: 50, gatherMat: 1222 },
+    4: { id: 'mat_marrow_taiyi', count: 80, gatherMat: 1555 },
+    5: { id: 'mat_marrow_daluo', count: 120, gatherMat: 1888 },
+    6: { id: 'mat_marrow_xianzun', count: 170, gatherMat: 2222 },
+    7: { id: 'mat_marrow_xianwang', count: 230, gatherMat: 2888 },
+    8: { id: 'mat_marrow_quasidi', count: 600, gatherMat: 3999 },
+    9: { id: 'mat_marrow_xiandi', count: 1000, gatherMat: 6666 },
+  };
+
+  for (const tier of ASCENSION_TIER_SPECS) {
+    const exp = expectedMarrow[tier.tierIdx];
+    for (const tpl of ASCENSION_14_SLOT_TEMPLATES) {
+      const equipId = getAscensionEquipItemId(tier.tierIdx, tpl.slot);
+      const recipeId = getAscensionRecipeId(tier.tierIdx, tpl.slot);
+      const eq = ITEMS[equipId];
+      const rec = CRAFTING_RECIPES.find((r) => r.id === recipeId)!;
+      assert.ok(eq && rec);
+      assert.equal(eq.reqRealmIndex, tier.reqRealmIndex);
+      assert.equal(rec.outputItemId, equipId);
+
+      const mult = tpl.slot === 'weapon' ? 5 : 1;
+      if (tier.tierIdx === 1) {
+        assert.equal(rec.ingredients.length, 5, 'T1 requires only 5 gathering materials');
+      } else {
+        assert.equal(rec.ingredients.length, 7, 'T2-T9 requires prereq equip + marrow + 5 gathering mats');
+        const prereqIng = rec.ingredients.find(
+          (i) => i.itemId === getAscensionEquipItemId(tier.tierIdx - 1, tpl.slot)
+        );
+        assert.equal(prereqIng?.count, 1, 'Prereq equipment count stays 1 even for weapon');
+        const marrowIng = rec.ingredients.find((i) => i.itemId === exp.id);
+        assert.equal(marrowIng?.count, exp.count * mult, `${recipeId} marrow count mismatch`);
+      }
+
+      for (const sk of ['mining', 'woodcutting', 'herbalism', 'hunting', 'fishing'] as const) {
+        const gItemId = getAscensionGatherItemId(tier.gatherLevel, sk);
+        const gIng = rec.ingredients.find((i) => i.itemId === gItemId);
+        assert.equal(gIng?.count, exp.gatherMat * mult, `${recipeId} ${gItemId} count mismatch`);
+      }
+    }
+
+    // Check core weapon & core armor stat scaling
+    const wpn = ITEMS[getAscensionEquipItemId(tier.tierIdx, 'weapon')];
+    const top = ITEMS[getAscensionEquipItemId(tier.tierIdx, 'top')];
+    assert.equal(wpn.baseStats?.atk, tier.weaponBaseAtk);
+    assert.equal(top.baseStats?.def, tier.armorBaseDef);
+    assert.equal(top.baseStats?.maxHp, tier.armorBaseHp);
+  }
+});
+
+test('Ascension Gear Chain 3: Lv.100-Lv.900 gathering durations (60s-140s) and level gating', () => {
+  const gatherSkills = ['mining', 'woodcutting', 'herbalism', 'hunting', 'fishing'] as const;
+  for (let tierIdx = 1; tierIdx <= 9; tierIdx++) {
+    const reqLv = tierIdx * 100;
+    const expectedDur = 60 + (tierIdx - 1) * 10;
+    for (const sk of gatherSkills) {
+      const actionId = getAscensionGatherActionId(reqLv, sk);
+      const act = GATHERING_ACTIONS.find((a) => a.id === actionId);
+      assert.ok(act, `Missing gathering action ${actionId}`);
+      assert.equal(act.reqLevel, reqLv);
+      assert.equal(act.durationSec, expectedDur);
+      assert.equal(act.outputItemId, getAscensionGatherItemId(reqLv, sk));
+    }
+  }
+  assert.equal(ITEMS['mat_g100_mining'].name, '玄冥仙金矿');
+  assert.equal(ITEMS['mat_g600_mining'].name, '万古仙王玉');
+  assert.equal(ITEMS['mat_g900_fish'].name, '超脱混沌鱼');
+
+  const modState = createInitialGameState('采集校验', 1_700_000_000_000);
+  toggleModPack(modState, 'perfect_zhetian', true);
+  modState.skills.mining.level = 99;
+  assert.equal(startGatheringActivity(modState, 'gather_g100_mining').ok, false);
+  modState.skills.mining.level = 100;
+  assert.equal(startGatheringActivity(modState, 'gather_g100_mining').ok, true);
+});
+
+test('Ascension Gear Chain 4: Guaranteed 1 boss marrow drop across all 8 tiers (Online & Offline) & zero drop in Vanilla', () => {
+  const bossSamples: Array<{ cat: keyof typeof BOSS_CATEGORY_TO_MARROW_ID; mapId: string; bossId: string }> = [
+    { cat: 'zhenxian', mapId: 'imperial_pass', bossId: 'exotic_supreme_projection' },
+    { cat: 'jinxian', mapId: 'zhetian_forbidden_zones', bossId: 'forbidden_zone_shadow' },
+    { cat: 'taiyi', mapId: 'sea_of_realms', bossId: 'sea_king_remnant' },
+    { cat: 'daluo', mapId: 'sea_of_realms', bossId: 'dark_quasi_emperor_echo' },
+    { cat: 'xianzun', mapId: 'endgame_xianzun_domain', bossId: 'end_xianzun_1' },
+    { cat: 'xianwang', mapId: 'endgame_xianwang_domain', bossId: 'end_xianwang_1' },
+    { cat: 'quasidi', mapId: 'endgame_quasidi_domain', bossId: 'end_quasidi_1' },
+    { cat: 'xiandi', mapId: 'endgame_xiandi_domain', bossId: 'end_xiandi_1' },
+  ];
+
+  const makeGodHunter = (modEnabled: boolean) => {
+    const s = createInitialGameState('道髓猎手', 1_700_000_000_000);
+    toggleModPack(s, 'perfect_zhetian', modEnabled);
+    s.stage = 'immortal';
+    s.spiritRoot.awakened = true;
+    s.realmIndex = 29;
+    s.level = 50000;
+    s.baseAttributes = {
+      strength: 1e8,
+      constitution: 1e8,
+      agility: 1e8,
+      boneRoot: 1e8,
+      comprehension: 1e8,
+    };
+    for (const tpl of ASCENSION_14_SLOT_TEMPLATES) {
+      const id = getAscensionEquipItemId(9, tpl.slot);
+      s.equipment[tpl.slot] = {
+        uid: `test_super_${tpl.slot}`,
+        itemId: id,
+        quantity: 1,
+        rarity: 'primordial',
+        locked: false,
+        enhanceLevel: 0,
+      };
+    }
+    s.equipment.weapon = {
+      uid: 'test_super_wpn',
+      itemId: 'eq_jidao_ash_spear',
+      quantity: 1,
+      rarity: 'primordial',
+      locked: false,
+      enhanceLevel: 0,
+    };
+    s.unlockedMaps = Object.keys(MAPS);
+    s.defeatedBosses = Object.keys(MONSTERS);
+    s.currentHp = computeDerivedStats(s).maxHp;
+    s.currentQi = computeDerivedStats(s).maxQi;
+    return s;
+  };
+
+  // Online & Offline Mod-ON: exact +1 marrow per kill for all 8 categories
+  for (const sample of bossSamples) {
+    const marrowId = BOSS_CATEGORY_TO_MARROW_ID[sample.cat]!;
+    assert.ok(marrowId);
+    assert.equal(resolveBossCategory(MONSTERS[sample.bossId]), sample.cat);
+
+    // Online kill
+    const sOn = makeGodHunter(true);
+    sOn.bossRespawns[sample.bossId] = 0;
+    assert.equal(startCombatActivity(sOn, sample.mapId, sample.bossId, false).ok, true);
+    let killed = false;
+    for (let i = 0; i < 80 && !killed; i++) {
+      if (tickCombat(sOn, 0.5, fixedRng).killed) killed = true;
+    }
+    assert.equal(killed, true, `Online kill failed for ${sample.bossId}`);
+    assert.equal(getItemCount(sOn, marrowId), 1, `Online kill of ${sample.bossId} must grant 1 ${marrowId}`);
+
+    // Offline kill
+    const sOff = makeGodHunter(true);
+    sOff.bossRespawns[sample.bossId] = 0;
+    assert.equal(startCombatActivity(sOff, sample.mapId, sample.bossId, false).ok, true);
+    const rep = calculateAndApplyOfflineProgress(sOff, 3600, fixedRng);
+    assert.equal(rep?.kills, 1, `Offline kill failed for ${sample.bossId}`);
+    assert.equal(getItemCount(sOff, marrowId), 1, `Offline kill of ${sample.bossId} must grant 1 ${marrowId}`);
+  }
+
+  // Normal mob does NOT drop marrow
+  const sNorm = makeGodHunter(true);
+  assert.equal(startCombatActivity(sNorm, 'imperial_pass', 'exotic_warlord', false).ok, true);
+  for (let i = 0; i < 40 && sNorm.activity.type === 'combat'; i++) tickCombat(sNorm, 0.5, fixedRng);
+  for (const mId of Object.values(BOSS_CATEGORY_TO_MARROW_ID)) {
+    assert.equal(getItemCount(sNorm, mId!), 0, 'Normal monster must not drop boss marrow');
+  }
+
+  // Vanilla (Mod-OFF) boss kill does NOT drop marrow
+  const sVan = makeGodHunter(false);
+  sVan.bossRespawns['exotic_supreme_projection'] = 0;
+  assert.equal(startCombatActivity(sVan, 'imperial_pass', 'exotic_supreme_projection', false).ok, true);
+  for (let i = 0; i < 40 && sVan.activity.type === 'combat'; i++) tickCombat(sVan, 0.5, fixedRng);
+  assert.equal(getItemCount(sVan, 'mat_marrow_zhenxian'), 0, 'Vanilla boss kill must not drop mod marrow');
+});
+
+test('Ascension Gear Chain 5: R26->R27 bootstrap loop & direct in-place equipped gear upgrade (Online, Offline, Ring6 & UI)', () => {
+  const setupR26AscensionTester = () => {
+    const s = createInitialGameState('仙王自举侠', 1_700_000_000_000);
+    toggleModPack(s, 'perfect_zhetian', true);
+    s.stage = 'immortal';
+    s.spiritRoot.awakened = true;
+    s.realmIndex = 27;
+    s.skills.artifactForging.level = 60;
+    return s;
+  };
+
+  // 1. R26->R27 bootstrap: T5 weapon + R26 xianzun marrow (850) + Lv.600 gathering mats (11110 each) -> T6 weapon
+  const sBoot = setupR26AscensionTester();
+  addItemToInventory(sBoot, 'eq_asc_t5_weapon', 1, { rarityOverride: 'immortal', rng: fixedRng });
+  addItemToInventory(sBoot, 'mat_marrow_xianzun', 850);
+  for (const sk of ['mining', 'woodcutting', 'herbalism', 'hunting', 'fishing'] as const) {
+    addItemToInventory(sBoot, getAscensionGatherItemId(600, sk), 11110);
+  }
+  assert.equal(startCraftingActivity(sBoot, 'forge_asc_t6_weapon').ok, true);
+  for (let i = 0; i < 120 && sBoot.activity.type === 'crafting'; i++) {
+    advanceGame(sBoot, 0.5, 1, fixedRng);
+  }
+  assert.equal(getItemCount(sBoot, 'eq_asc_t5_weapon'), 0);
+  assert.equal(getItemCount(sBoot, 'mat_marrow_xianzun'), 0);
+  assert.equal(getItemCount(sBoot, 'eq_asc_t6_weapon'), 1);
+
+  // 2. Bag priority: if T5 is BOTH equipped AND in bag, crafting consumes bag copy first & leaves equipped T5 untouched
+  const sBagFirst = setupR26AscensionTester();
+  sBagFirst.equipment.weapon = {
+    uid: 'worn_t5',
+    itemId: 'eq_asc_t5_weapon',
+    quantity: 1,
+    rarity: 'immortal',
+    locked: true,
+    enhanceLevel: 0,
+  };
+  addItemToInventory(sBagFirst, 'eq_asc_t5_weapon', 1, { rarityOverride: 'immortal', rng: fixedRng });
+  addItemToInventory(sBagFirst, 'mat_marrow_xianzun', 850);
+  for (const sk of ['mining', 'woodcutting', 'herbalism', 'hunting', 'fishing'] as const) {
+    addItemToInventory(sBagFirst, getAscensionGatherItemId(600, sk), 11110);
+  }
+  assert.equal(startCraftingActivity(sBagFirst, 'forge_asc_t6_weapon').ok, true);
+  for (let i = 0; i < 120 && sBagFirst.activity.type === 'crafting'; i++) {
+    advanceGame(sBagFirst, 0.5, 1, fixedRng);
+  }
+  assert.equal(sBagFirst.equipment.weapon?.uid, 'worn_t5');
+  assert.equal(sBagFirst.equipment.weapon?.itemId, 'eq_asc_t5_weapon');
+  assert.equal(getItemCount(sBagFirst, 'eq_asc_t5_weapon'), 0);
+  assert.equal(getItemCount(sBagFirst, 'eq_asc_t6_weapon'), 1);
+
+  // 3. Direct in-place equipped weapon upgrade (bag empty of T5, T5 worn & locked) -> replaces weapon slot & jumps ATK
+  const sInPlace = setupR26AscensionTester();
+  sInPlace.equipment.weapon = {
+    uid: 'worn_t5_only',
+    itemId: 'eq_asc_t5_weapon',
+    quantity: 1,
+    rarity: 'immortal',
+    locked: true,
+    enhanceLevel: 0,
+  };
+  addItemToInventory(sInPlace, 'mat_marrow_xianzun', 850);
+  for (const sk of ['mining', 'woodcutting', 'herbalism', 'hunting', 'fishing'] as const) {
+    addItemToInventory(sInPlace, getAscensionGatherItemId(600, sk), 11110);
+  }
+  const atkBefore = computeDerivedStats(sInPlace).atk;
+  assert.equal(getCraftingAvailableItemCount(sInPlace, 'eq_asc_t5_weapon').total, 1);
+  assert.equal(getCraftingAvailableItemCount(sInPlace, 'eq_asc_t5_weapon').equipped, 1);
+
+  // Verify UI renders filter, (含已穿戴), and replacement notice before crafting
+  const uiHtml = renderToStaticMarkup(
+    React.createElement(SkillsCraftingView, {
+      mode: 'crafting',
+      state: sInPlace,
+      preferredSkillId: 'artifactForging',
+      onStartGather: () => {},
+      onStartCraft: () => {},
+      onStopActivity: () => {},
+    })
+  );
+  assert.ok(uiHtml.includes('ascension-tier-filter'));
+  assert.ok(uiHtml.includes('（含已穿戴）'));
+  assert.ok(uiHtml.includes('消耗已穿戴装备并自动替换'));
+
+  assert.equal(startCraftingActivity(sInPlace, 'forge_asc_t6_weapon').ok, true);
+  for (let i = 0; i < 120 && sInPlace.activity.type === 'crafting'; i++) {
+    advanceGame(sInPlace, 0.5, 1, fixedRng);
+  }
+  assert.equal(sInPlace.equipment.weapon?.itemId, 'eq_asc_t6_weapon');
+  assert.equal(sInPlace.equipment.weapon?.locked, true, 'In-place upgrade should preserve lock state');
+  assert.equal(getItemCount(sInPlace, 'eq_asc_t5_weapon'), 0);
+  assert.equal(getItemCount(sInPlace, 'eq_asc_t6_weapon'), 0);
+  const atkAfter = computeDerivedStats(sInPlace).atk;
+  assert.ok(atkAfter > atkBefore * 100, `Expected T6 ATK (${atkAfter}) >> T5 ATK (${atkBefore})`);
+
+  // 4. Ring slot (ring4 of 6 ring slots) in-place upgrade
+  const sRing = setupR26AscensionTester();
+  sRing.equipment.ring4 = {
+    uid: 'worn_ring4_t5',
+    itemId: 'eq_asc_t5_ring1',
+    quantity: 1,
+    rarity: 'immortal',
+    locked: false,
+    enhanceLevel: 0,
+  };
+  addItemToInventory(sRing, 'mat_marrow_xianzun', 170);
+  for (const sk of ['mining', 'woodcutting', 'herbalism', 'hunting', 'fishing'] as const) {
+    addItemToInventory(sRing, getAscensionGatherItemId(600, sk), 2222);
+  }
+  assert.equal(startCraftingActivity(sRing, 'forge_asc_t6_ring1').ok, true);
+  for (let i = 0; i < 120 && sRing.activity.type === 'crafting'; i++) {
+    advanceGame(sRing, 0.5, 1, fixedRng);
+  }
+  assert.equal(sRing.equipment.ring4?.itemId, 'eq_asc_t6_ring1');
+  assert.equal(sRing.equipment.ring1, undefined);
+
+  // 5. Offline in-place equipped gear upgrade (even with Lv.99 mastery preserveResourceChance > 0, never duplicates gear)
+  const sOffline = setupR26AscensionTester();
+  sOffline.mastery['forge_asc_t6_weapon'] = { level: 99, xp: 0 };
+  sOffline.equipment.weapon = {
+    uid: 'off_worn_t5',
+    itemId: 'eq_asc_t5_weapon',
+    quantity: 1,
+    rarity: 'immortal',
+    locked: false,
+    enhanceLevel: 0,
+  };
+  addItemToInventory(sOffline, 'mat_marrow_xianzun', 850);
+  for (const sk of ['mining', 'woodcutting', 'herbalism', 'hunting', 'fishing'] as const) {
+    addItemToInventory(sOffline, getAscensionGatherItemId(600, sk), 11110);
+  }
+  assert.equal(startCraftingActivity(sOffline, 'forge_asc_t6_weapon').ok, true);
+  const offRep = calculateAndApplyOfflineProgress(sOffline, 3600, fixedRng);
+  assert.ok(offRep);
+  assert.equal(sOffline.equipment.weapon?.itemId, 'eq_asc_t6_weapon');
+  assert.equal(getItemCount(sOffline, 'eq_asc_t6_weapon'), 0, 'Single worn T5 must produce exactly 1 in-place T6');
+  assert.equal(getItemCount(sOffline, 'eq_asc_t5_weapon'), 0);
+});
+
 
 
 
