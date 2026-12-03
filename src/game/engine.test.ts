@@ -13397,6 +13397,7 @@ test('Ascension Gear Chain 3: Lv.100-Lv.900 gathering durations (60s-140s) and l
       assert.equal(act.reqLevel, reqLv);
       assert.equal(act.durationSec, expectedDur);
       assert.equal(act.outputItemId, getAscensionGatherItemId(reqLv, sk));
+      assert.deepEqual(act.outputQty, [1, 2]);
     }
   }
   assert.equal(ITEMS['mat_g100_mining'].name, '玄冥仙金矿');

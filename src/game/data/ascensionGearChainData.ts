@@ -445,8 +445,8 @@ for (const tier of ASCENSION_TIER_SPECS) {
     // Calibrated so Lv.900 (950 XP/s) stays within globalBalance Lv.999 ~24h @ 10x curve
     const xpPerSec = 390 + (tier.tierIdx - 1) * 70;
     const xpGain = Math.round(tier.gatherDurationSec * xpPerSec);
-    const minOut = 120 + (tier.tierIdx - 1) * 15;
-    const maxOut = 180 + (tier.tierIdx - 1) * 25;
+    const minOut = 1;
+    const maxOut = 2;
 
     ASCENSION_GATHERING_ITEMS[itemId] = {
       id: itemId,
