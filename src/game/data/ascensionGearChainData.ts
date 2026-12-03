@@ -154,7 +154,7 @@ export interface AscensionTierSpec {
   tierLabel: string;
   realmName: string;
   reqRealmIndex: number;
-  gatherLevel: number; // 100..900
+  gatherLevel: number; // 100..500 (50-level step)
   gatherDurationSec: number; // 60..140
   marrowCategory: AscensionBossMarrowCategory | null;
   marrowCount: number; // 0 for T1
@@ -204,7 +204,7 @@ export const ASCENSION_TIER_SPECS: readonly AscensionTierSpec[] = [
     tierLabel: 'T2 · 金仙境',
     realmName: '金仙',
     reqRealmIndex: 23,
-    gatherLevel: 200,
+    gatherLevel: 150,
     gatherDurationSec: 70,
     marrowCategory: 'zhenxian',
     marrowCount: 30,
@@ -231,7 +231,7 @@ export const ASCENSION_TIER_SPECS: readonly AscensionTierSpec[] = [
     tierLabel: 'T3 · 太乙金仙',
     realmName: '太乙金仙',
     reqRealmIndex: 24,
-    gatherLevel: 300,
+    gatherLevel: 200,
     gatherDurationSec: 80,
     marrowCategory: 'jinxian',
     marrowCount: 50,
@@ -258,7 +258,7 @@ export const ASCENSION_TIER_SPECS: readonly AscensionTierSpec[] = [
     tierLabel: 'T4 · 大罗金仙',
     realmName: '大罗金仙',
     reqRealmIndex: 25,
-    gatherLevel: 400,
+    gatherLevel: 250,
     gatherDurationSec: 90,
     marrowCategory: 'taiyi',
     marrowCount: 80,
@@ -285,7 +285,7 @@ export const ASCENSION_TIER_SPECS: readonly AscensionTierSpec[] = [
     tierLabel: 'T5 · 仙尊境',
     realmName: '仙尊',
     reqRealmIndex: 26,
-    gatherLevel: 500,
+    gatherLevel: 300,
     gatherDurationSec: 100,
     marrowCategory: 'daluo',
     marrowCount: 120,
@@ -312,7 +312,7 @@ export const ASCENSION_TIER_SPECS: readonly AscensionTierSpec[] = [
     tierLabel: 'T6 · 仙王境',
     realmName: '仙王',
     reqRealmIndex: 27,
-    gatherLevel: 600,
+    gatherLevel: 350,
     gatherDurationSec: 110,
     marrowCategory: 'xianzun',
     marrowCount: 170,
@@ -339,7 +339,7 @@ export const ASCENSION_TIER_SPECS: readonly AscensionTierSpec[] = [
     tierLabel: 'T7 · 准仙帝',
     realmName: '准仙帝',
     reqRealmIndex: 28,
-    gatherLevel: 700,
+    gatherLevel: 400,
     gatherDurationSec: 120,
     marrowCategory: 'xianwang',
     marrowCount: 230,
@@ -366,7 +366,7 @@ export const ASCENSION_TIER_SPECS: readonly AscensionTierSpec[] = [
     tierLabel: 'T8 · 仙帝境',
     realmName: '仙帝',
     reqRealmIndex: 29,
-    gatherLevel: 800,
+    gatherLevel: 450,
     gatherDurationSec: 130,
     marrowCategory: 'quasidi',
     marrowCount: 600,
@@ -393,7 +393,7 @@ export const ASCENSION_TIER_SPECS: readonly AscensionTierSpec[] = [
     tierLabel: 'T9 · 仙帝极巅',
     realmName: '仙帝极巅',
     reqRealmIndex: 29,
-    gatherLevel: 900,
+    gatherLevel: 500,
     gatherDurationSec: 140,
     marrowCategory: 'xiandi',
     marrowCount: 1000,

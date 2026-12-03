@@ -13481,10 +13481,10 @@ test('Ascension Gear Chain 2: Material progression formula, Weapon 5x multiplier
   }
 });
 
-test('Ascension Gear Chain 3: Lv.100-Lv.900 gathering durations (60s-140s) and level gating', () => {
+test('Ascension Gear Chain 3: Lv.100-Lv.500 gathering durations (60s-140s) and level gating', () => {
   const gatherSkills = ['mining', 'woodcutting', 'herbalism', 'hunting', 'fishing'] as const;
   for (let tierIdx = 1; tierIdx <= 9; tierIdx++) {
-    const reqLv = tierIdx * 100;
+    const reqLv = 100 + (tierIdx - 1) * 50;
     const expectedDur = 60 + (tierIdx - 1) * 10;
     for (const sk of gatherSkills) {
       const actionId = getAscensionGatherActionId(reqLv, sk);
@@ -13497,8 +13497,8 @@ test('Ascension Gear Chain 3: Lv.100-Lv.900 gathering durations (60s-140s) and l
     }
   }
   assert.equal(ITEMS['mat_g100_mining'].name, '玄冥仙金矿');
-  assert.equal(ITEMS['mat_g600_mining'].name, '万古仙王玉');
-  assert.equal(ITEMS['mat_g900_fish'].name, '超脱混沌鱼');
+  assert.equal(ITEMS['mat_g350_mining'].name, '万古仙王玉');
+  assert.equal(ITEMS['mat_g500_fish'].name, '超脱混沌鱼');
 
   const modState = createInitialGameState('采集校验', 1_700_000_000_000);
   toggleModPack(modState, 'perfect_zhetian', true);
@@ -13618,7 +13618,7 @@ test('Ascension Gear Chain 5: R26->R27 bootstrap loop & direct in-place equipped
   addItemToInventory(sBoot, 'eq_asc_t5_weapon', 1, { rarityOverride: 'immortal', rng: fixedRng });
   addItemToInventory(sBoot, 'mat_marrow_xianzun', 850);
   for (const sk of ['mining', 'woodcutting', 'herbalism', 'hunting', 'fishing'] as const) {
-    addItemToInventory(sBoot, getAscensionGatherItemId(600, sk), 11110);
+    addItemToInventory(sBoot, getAscensionGatherItemId(350, sk), 11110);
   }
   assert.equal(startCraftingActivity(sBoot, 'forge_asc_t6_weapon').ok, true);
   for (let i = 0; i < 120 && sBoot.activity.type === 'crafting'; i++) {
@@ -13641,7 +13641,7 @@ test('Ascension Gear Chain 5: R26->R27 bootstrap loop & direct in-place equipped
   addItemToInventory(sBagFirst, 'eq_asc_t5_weapon', 1, { rarityOverride: 'immortal', rng: fixedRng });
   addItemToInventory(sBagFirst, 'mat_marrow_xianzun', 850);
   for (const sk of ['mining', 'woodcutting', 'herbalism', 'hunting', 'fishing'] as const) {
-    addItemToInventory(sBagFirst, getAscensionGatherItemId(600, sk), 11110);
+    addItemToInventory(sBagFirst, getAscensionGatherItemId(350, sk), 11110);
   }
   assert.equal(startCraftingActivity(sBagFirst, 'forge_asc_t6_weapon').ok, true);
   for (let i = 0; i < 120 && sBagFirst.activity.type === 'crafting'; i++) {
@@ -13664,7 +13664,7 @@ test('Ascension Gear Chain 5: R26->R27 bootstrap loop & direct in-place equipped
   };
   addItemToInventory(sInPlace, 'mat_marrow_xianzun', 850);
   for (const sk of ['mining', 'woodcutting', 'herbalism', 'hunting', 'fishing'] as const) {
-    addItemToInventory(sInPlace, getAscensionGatherItemId(600, sk), 11110);
+    addItemToInventory(sInPlace, getAscensionGatherItemId(350, sk), 11110);
   }
   const atkBefore = computeDerivedStats(sInPlace).atk;
   assert.equal(getCraftingAvailableItemCount(sInPlace, 'eq_asc_t5_weapon').total, 1);
@@ -13708,7 +13708,7 @@ test('Ascension Gear Chain 5: R26->R27 bootstrap loop & direct in-place equipped
   };
   addItemToInventory(sRing, 'mat_marrow_xianzun', 170);
   for (const sk of ['mining', 'woodcutting', 'herbalism', 'hunting', 'fishing'] as const) {
-    addItemToInventory(sRing, getAscensionGatherItemId(600, sk), 2222);
+    addItemToInventory(sRing, getAscensionGatherItemId(350, sk), 2222);
   }
   assert.equal(startCraftingActivity(sRing, 'forge_asc_t6_ring1').ok, true);
   for (let i = 0; i < 120 && sRing.activity.type === 'crafting'; i++) {
@@ -13730,7 +13730,7 @@ test('Ascension Gear Chain 5: R26->R27 bootstrap loop & direct in-place equipped
   };
   addItemToInventory(sOffline, 'mat_marrow_xianzun', 850);
   for (const sk of ['mining', 'woodcutting', 'herbalism', 'hunting', 'fishing'] as const) {
-    addItemToInventory(sOffline, getAscensionGatherItemId(600, sk), 11110);
+    addItemToInventory(sOffline, getAscensionGatherItemId(350, sk), 11110);
   }
   assert.equal(startCraftingActivity(sOffline, 'forge_asc_t6_weapon').ok, true);
   const offRep = calculateAndApplyOfflineProgress(sOffline, 3600, fixedRng);
