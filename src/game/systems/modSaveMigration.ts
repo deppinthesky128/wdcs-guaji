@@ -57,6 +57,13 @@ export function createDefaultAboveHeavensState(): AboveHeavensState {
     xiFacilityRestorations: {},
     xiCivilizationProgress: createDefaultXiCivilizationProgress(),
     observedM17Peripheral: false,
+    xiEndgamePrerequisites: {
+      historyTotalReview: false,
+      crossRegionAnomalyComparison: false,
+      ancientObservationSystemRestored: false,
+      sourceInvestigationConclusion: false,
+    },
+    xiNamelessProjectionDefeated: false,
     canonUltimateTrueBodiesUntouched: true,
     lastActionNote: '循第十卷上苍通道坐标（flag_v11_above_heavens_coords）与仙王境门槛即可开启白玉锚界台。',
     logs: [],
@@ -150,6 +157,16 @@ export function cloneAboveHeavensState(src?: Partial<AboveHeavensState>): AboveH
     xiFacilityRestorations: clonedFacilities,
     xiCivilizationProgress: clonedCivs,
     observedM17Peripheral: Boolean(src.observedM17Peripheral),
+    xiEndgamePrerequisites: {
+      historyTotalReview: Boolean(src.xiEndgamePrerequisites?.historyTotalReview),
+      crossRegionAnomalyComparison: Boolean(src.xiEndgamePrerequisites?.crossRegionAnomalyComparison),
+      ancientObservationSystemRestored: Boolean(src.xiEndgamePrerequisites?.ancientObservationSystemRestored),
+      sourceInvestigationConclusion: Boolean(src.xiEndgamePrerequisites?.sourceInvestigationConclusion),
+    },
+    xiNamelessProjectionDefeated: Boolean(src.xiNamelessProjectionDefeated),
+    xiCoordinateManifestation: src.xiCoordinateManifestation
+      ? { ...src.xiCoordinateManifestation }
+      : undefined,
     canonUltimateTrueBodiesUntouched: true,
     logs: Array.isArray(src.logs) ? src.logs.slice(0, 60).map((l) => ({ ...l })) : [],
   };

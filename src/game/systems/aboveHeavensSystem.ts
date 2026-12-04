@@ -3,7 +3,10 @@ import {
   XI_ALL_CLUE_COMPARES,
   XI_CH1_ANOMALIES,
   XI_CH1_CLUE_COMPARES,
+  XI_CH5_ENDGAME_PREREQUISITES,
+  XI_COORDINATE_RESULT_ID,
   XI_M17_MAP_ID,
+  XI_PROJECTION_BOSS_ID,
   V11_CORRUPTION_CRITICAL_THRESHOLD,
   V11_FINAL_BOSS_ID,
   V11_HIDDEN_BOSS_ID,
@@ -1069,6 +1072,165 @@ export function syncXiCh1ExplorationSideEffects(
   ) {
     state.lore.discoveredClues.push('clue_xi_m14_x05_unclassified_final');
   }
+
+  // Chapter 5 side effects (P2-E)
+  if (nodeId === 'node_xi_m16_five_band_anomaly_matrix') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m16_source_resonance;
+    ah.xiAnomalyRecords.anom_xi_m16_source_resonance = {
+      anomalyId: 'anom_xi_m16_source_resonance',
+      anomalyType: 'spatial',
+      mapId: 'xi_m16_source_echo_land',
+      tierReached: Math.max(prev?.tierReached ?? 1, 1) as 1 | 2 | 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  } else if (nodeId === 'node_xi_m16_restore_main_array') {
+    ah.xiFacilityRestorations.xi_fac_m16_obs_main_array = {
+      facilityId: 'xi_fac_m16_obs_main_array',
+      mapId: 'xi_m16_source_echo_land',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+  } else if (nodeId === 'node_xi_m16_restore_history_core') {
+    ah.xiFacilityRestorations.xi_fac_m16_history_record_core = {
+      facilityId: 'xi_fac_m16_history_record_core',
+      mapId: 'xi_m16_source_echo_land',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+  } else if (nodeId === 'node_xi_m16_restore_echo_calibrator') {
+    ah.xiFacilityRestorations.xi_fac_m16_echo_calibrator = {
+      facilityId: 'xi_fac_m16_echo_calibrator',
+      mapId: 'xi_m16_source_echo_land',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+  } else if (nodeId === 'node_xi_m16_restore_archive_aggregator') {
+    ah.xiFacilityRestorations.xi_fac_m16_archive_aggregator = {
+      facilityId: 'xi_fac_m16_archive_aggregator',
+      mapId: 'xi_m16_source_echo_land',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+  } else if (nodeId === 'node_xi_m16_interrupted_logs') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m16_broken_record_gap;
+    ah.xiAnomalyRecords.anom_xi_m16_broken_record_gap = {
+      anomalyId: 'anom_xi_m16_broken_record_gap',
+      anomalyType: 'historical',
+      mapId: 'xi_m16_source_echo_land',
+      tierReached: Math.max(prev?.tierReached ?? 1, 1) as 1 | 2 | 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  } else if (nodeId === 'node_xi_m16_boundary_audit_pillar') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m16_boundary_interference;
+    ah.xiAnomalyRecords.anom_xi_m16_boundary_interference = {
+      anomalyId: 'anom_xi_m16_boundary_interference',
+      anomalyType: 'sealing',
+      mapId: 'xi_m16_source_echo_land',
+      tierReached: Math.max(prev?.tierReached ?? 1, 1) as 1 | 2 | 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  } else if (nodeId === 'node_xi_m16_manifest_plateau_coords') {
+    if (!ah.xiCoordinateManifestation && state.defeatedBosses.includes(XI_PROJECTION_BOSS_ID)) {
+      ah.xiCoordinateManifestation = {
+        resultId: XI_COORDINATE_RESULT_ID,
+        manifestedAt: now,
+        questId: 'q_v11_ch5_08_source_coordinates',
+        nodeId: 'node_xi_m16_manifest_plateau_coords',
+        projectionDefeated: true,
+      };
+    }
+  }
+  syncXiCh5EndgamePrerequisites(state);
+}
+
+export interface XiEndgamePrerequisiteStatus {
+  semanticKey: (typeof XI_CH5_ENDGAME_PREREQUISITES)[number]['semanticKey'];
+  label: string;
+  sourcePlotFlag: string;
+  producingStage: string;
+  producingQuestId: string;
+  satisfied: boolean;
+}
+
+export function syncXiCh5EndgamePrerequisites(state: GameState): void {
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens) return;
+  const flags = state.lore?.plotFlags ?? [];
+  const ah = state.aboveHeavens;
+  ah.xiEndgamePrerequisites = {
+    historyTotalReview: flags.includes('flag_xi_prep_history_audit'),
+    crossRegionAnomalyComparison: flags.includes('flag_xi_prep_anomaly_matrix'),
+    ancientObservationSystemRestored: flags.includes('flag_xi_prep_facility_restored'),
+    sourceInvestigationConclusion: flags.includes('flag_xi_prep_source_conclusion'),
+  };
+}
+
+export function getXiEndgamePrerequisiteStatuses(
+  state: GameState
+): XiEndgamePrerequisiteStatus[] {
+  const flags = state.lore?.plotFlags ?? [];
+  return XI_CH5_ENDGAME_PREREQUISITES.map((def) => ({
+    semanticKey: def.semanticKey,
+    label: def.label,
+    sourcePlotFlag: def.sourcePlotFlag,
+    producingStage: def.producingStage,
+    producingQuestId: def.producingQuestId,
+    satisfied: flags.includes(def.sourcePlotFlag),
+  }));
+}
+
+export function canChallengeXiNamelessProjection(state: GameState): {
+  ok: boolean;
+  reason?: string;
+  missingPrerequisites: string[];
+} {
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens?.enteredAt) {
+    return {
+      ok: false,
+      reason: '请先开启《完美遮天》Mod 与第十一卷【上苍之上】通道。',
+      missingPrerequisites: XI_CH5_ENDGAME_PREREQUISITES.map((p) => p.label),
+    };
+  }
+  if (!state.unlockedMaps.includes('xi_m16_source_echo_land')) {
+    return {
+      ok: false,
+      reason: '尚未解锁【XI-M16 源头回响之地】。',
+      missingPrerequisites: XI_CH5_ENDGAME_PREREQUISITES.map((p) => p.label),
+    };
+  }
+  const prereqStatuses = getXiEndgamePrerequisiteStatuses(state);
+  const missingPrerequisites = prereqStatuses.filter((p) => !p.satisfied).map((p) => p.label);
+  if (missingPrerequisites.length > 0) {
+    return {
+      ok: false,
+      reason: `终局投影四项前置未齐备（尚缺：${missingPrerequisites.join('、')}）。`,
+      missingPrerequisites,
+    };
+  }
+  const flags = state.lore?.plotFlags ?? [];
+  const ch507Claimed = state.quests['q_v11_ch5_07_plateau_echo']?.status === 'claimed';
+  if (!ch507Claimed || !flags.includes('flag_xi_e15_projection_descended')) {
+    return {
+      ok: false,
+      reason: '请先完成并领取【Ch5-07 高原回响】任务（在线启动观测体系并降临投影）。',
+      missingPrerequisites: [],
+    };
+  }
+  const ch508Status = state.quests['q_v11_ch5_08_source_coordinates']?.status;
+  if (ch508Status !== 'active') {
+    return {
+      ok: false,
+      reason: '仅可在接取【Ch5-08 源头的坐标】期间在线发起终局投影挑战。',
+      missingPrerequisites: [],
+    };
+  }
+  return { ok: true, missingPrerequisites: [] };
 }
 
 export function advanceV11SealStage(
@@ -1198,6 +1360,17 @@ export function recordV11CombatVictory(
       '【隐藏极限达成】你成功击溃 5000T 隐藏首领【无始无终·源隙古影】，留名无始无终之隙！',
       now,
       'rare'
+    );
+  }
+  if (monsterId === XI_PROJECTION_BOSS_ID) {
+    ah.xiNamelessProjectionDefeated = true;
+    ah.canonUltimateTrueBodiesUntouched = true;
+    pushV11Log(
+      state,
+      'seal',
+      '【终局投影击退】你成功击退【高原始祖·无名投影】（非始祖本体），现可前往 M16 封存诡异高原坐标！',
+      now,
+      'gold'
     );
   }
 }

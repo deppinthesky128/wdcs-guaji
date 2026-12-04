@@ -438,7 +438,7 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
   }
 
   if (tab === 'codex') {
-    const visibleMonsters = getVisibleMonsters(state);
+    const visibleMonsters = getVisibleMonsters(state).filter((m) => !m.excludeFromTrueBodyCodex);
     const visibleItems = getVisibleItems(state);
     const totalMonsters = visibleMonsters.length;
     const discoveredMonsters = visibleMonsters.filter(

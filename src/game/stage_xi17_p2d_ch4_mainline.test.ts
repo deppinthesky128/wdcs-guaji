@@ -292,7 +292,7 @@ describe('Stage XI-17-P2-D: Chapter 4《彼岸的痕迹》Mainline, Evidence Cha
       assert.ok(q.stageDialogues && q.stageDialogues.length > 0);
     }
 
-    assert.equal(EXPLORATION_NODES.length, 451);
+    assert.equal(EXPLORATION_NODES.length, 464);
     const ch4Clues = VOLUME11_HISTORICAL_CLUES.filter((c) =>
       c.mapId === 'xi_m14_beyond_shore_wilds' || c.mapId === 'xi_m15_endless_ferry'
     );

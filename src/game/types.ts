@@ -583,6 +583,12 @@ export interface MonsterDefinition {
   v11PhaseDamageCapPct?: number;
   /** Hard single-hit damage cap as fraction of maxHp (e.g. 0.035 = 3.5% MaxHP) */
   v11HardMaxHitPct?: number;
+  /** Marks remote projection entity (distinct from canon true bodies) */
+  isProjectionOnly?: boolean;
+  /** Excludes authorized boss encounter from regular random map monster pool */
+  excludeFromRandomMapPool?: boolean;
+  /** Excludes entity from true-body codex recording & display */
+  excludeFromTrueBodyCodex?: boolean;
   /** Read-only V11 power readiness anchor (never alters combat damage) */
   v11PowerAnchor?: V11PowerAnchor;
 }
@@ -1242,6 +1248,7 @@ export interface ExplorationNodeDefinition {
   minRealmIndex?: number;
   requiredFlags?: string[];
   requiredKills?: { monsterId: string; count: number };
+  requiredDefeatedBossId?: string;
   requiredItems?: { itemId: string; count: number; consume?: boolean }[];
   suggestedSkillId?: SkillId;
   requireOnMap?: boolean;
@@ -3613,6 +3620,23 @@ export interface AboveHeavensState {
   xiCivilizationProgress?: Record<XiCivilizationKey, XiCivilizationProgressEntry>;
   /** Whether read-only peripheral observation on XI-M17 was logged (never opens core) */
   observedM17Peripheral?: boolean;
+  /** Four independent traceable Ch5 endgame prerequisite completion flags */
+  xiEndgamePrerequisites?: {
+    historyTotalReview: boolean;
+    crossRegionAnomalyComparison: boolean;
+    ancientObservationSystemRestored: boolean;
+    sourceInvestigationConclusion: boolean;
+  };
+  /** Whether boss_xi_plateau_nameless_projection has been defeated cleanly online */
+  xiNamelessProjectionDefeated?: boolean;
+  /** Single-time idempotent coordinate manifestation record for XI-E16 */
+  xiCoordinateManifestation?: {
+    resultId: 'result_xi_e16_weird_plateau_coordinates';
+    manifestedAt: number;
+    questId: 'q_v11_ch5_08_source_coordinates';
+    nodeId: 'node_xi_m16_manifest_plateau_coords';
+    projectionDefeated: true;
+  };
   /** Canon boundary invariant: V11 only performs local sealing; never challenges/kills/rewrites canon ultimate true bodies */
   canonUltimateTrueBodiesUntouched: true;
   lastActionNote: string;

@@ -6,6 +6,7 @@ import {
   XI_ALL_FACILITIES,
   XI_FIVE_CIVILIZATIONS,
   XI_M17_MAP_ID,
+  XI_PROJECTION_BOSS_ID,
   VOLUME11_KEY_EVENTS,
   V11_CORRUPTION_CRITICAL_THRESHOLD,
   V11_CORRUPTION_RESIST_CAP,
@@ -21,10 +22,12 @@ import {
 } from '../game/data/aboveHeavensSystemsData';
 import { formatCompactCn } from '../game/format';
 import {
+  canChallengeXiNamelessProjection,
   checkAboveHeavensEntryEligibility,
   ensureAboveHeavensState,
   evaluateAboveHeavensBonuses,
   getVolume11CompletionChecklist,
+  getXiEndgamePrerequisiteStatuses,
 } from '../game/systems/aboveHeavensSystem';
 import { getItemCount } from '../game/systems/inventorySystem';
 import {
@@ -119,6 +122,9 @@ export const AboveHeavensView: React.FC<AboveHeavensViewProps> = ({
   );
   const xiKeyEventsDone = ah.xiKeyEvents?.length ?? 0;
   const observedM17 = Boolean(ah.observedM17Peripheral);
+  const ch5Prereqs = useMemo(() => getXiEndgamePrerequisiteStatuses(state), [state]);
+  const projectionAuth = useMemo(() => canChallengeXiNamelessProjection(state), [state]);
+  const coordsManifested = Boolean(ah.xiCoordinateManifestation);
   const isInSafeHub = state.currentMapId === V11_SAFE_HUB_MAP_ID;
 
   // Entry Gate View before Volume 11 is opened
@@ -783,6 +789,69 @@ export const AboveHeavensView: React.FC<AboveHeavensViewProps> = ({
                   </div>
                 );
               })}
+            </div>
+          </section>
+
+          {/* Fifth Chapter CH5-01..CH5-08: Four Independent Endgame Prerequisites & Projection Auth */}
+          <section className="p-5 bg-[#151921] border border-[#C9A96E]/25 rounded-xs space-y-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="font-serif-title text-base font-bold text-[#E2C896]">
+                第五篇《源头的回响》· 四项独立终局前置与高原坐标测绘
+              </h2>
+              <span className="text-[11px] font-num text-[#67B996]">
+                {ch5Prereqs.filter((p) => p.satisfied).length} / 4 项独立前置已齐备
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+              {ch5Prereqs.map((item) => (
+                <div
+                  key={item.semanticKey}
+                  className={`p-3 rounded-xs border space-y-1 ${
+                    item.satisfied
+                      ? 'bg-[#151C1A] border-[#4C9A7A]/40'
+                      : 'bg-[#191E28] border-[#E8E2D5]/10'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-semibold text-[#F5EFE3]">{item.label}</span>
+                    <span className={item.satisfied ? 'text-[#67B996] text-[11px]' : 'text-[#8E8677] text-[11px]'}>
+                      {item.satisfied ? '已达成' : '待完成'}
+                    </span>
+                  </div>
+                  <div className="text-[10px] text-[#A8A090]">
+                    阶段：{item.producingStage} · 标志：{item.sourcePlotFlag}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="p-3.5 bg-[#191E28] border border-[#E8E2D5]/10 rounded-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="space-y-1 text-xs">
+                <div className="font-semibold text-[#F5EFE3]">
+                  独立终局挑战 · 【高原始祖·无名投影】（非始祖本体 · 单次受击上限 3.5% MaxHP）
+                </div>
+                <p className="text-[11px] text-[#A8A090]">
+                  {coordsManifested
+                    ? '已封存【result_xi_e16_weird_plateau_coordinates】：诡异高原坐标已显现（严守不进入高原，不解除既有封印）。'
+                    : projectionAuth.ok
+                      ? '四项终局前置及 Ch5-07 均已就绪，可由玩家在线手动发起无名投影挑战（战败不回滚前置）。'
+                      : projectionAuth.reason}
+                </p>
+              </div>
+              <button
+                type="button"
+                data-testid="v11-challenge-nameless-projection-btn"
+                disabled={!projectionAuth.ok}
+                onClick={() => onStartBossCombat('xi_m16_source_echo_land', XI_PROJECTION_BOSS_ID)}
+                className="px-4 py-1.5 text-xs font-semibold bg-[#C9A96E] hover:bg-[#D8BC87] disabled:opacity-40 text-[#111317] rounded-xs cursor-pointer shrink-0"
+              >
+                {coordsManifested
+                  ? '高原坐标已归档'
+                  : state.defeatedBosses.includes(XI_PROJECTION_BOSS_ID)
+                    ? '投影已击退'
+                    : projectionAuth.ok
+                      ? '迎战高原始祖·无名投影'
+                      : '未满足投影挑战授权'}
+              </button>
             </div>
           </section>
         </div>

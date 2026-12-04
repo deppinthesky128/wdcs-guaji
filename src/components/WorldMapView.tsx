@@ -135,9 +135,9 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
   const selectedMap = getDisplayMap(state, safeMapId);
   const isUnlocked = state.unlockedMaps.includes(selectedMap.id);
   const npcs = getVisibleNpcs(state, selectedMap.id);
-  const monsters = getVisibleMonsters(state, selectedMap.id).map(
-    (mob) => getDisplayMonster(state, mob.id) ?? mob
-  );
+  const monsters = getVisibleMonsters(state, selectedMap.id)
+    .filter((mob) => !mob.excludeFromRandomMapPool)
+    .map((mob) => getDisplayMonster(state, mob.id) ?? mob);
   const visibleQuests = getVisibleQuests(state);
   const mapClues = pzModEnabled ? getMapClues(state, selectedMap.id) : [];
   const mapCharacters = pzModEnabled ? getMapAppearingCharacters(state, selectedMap.id) : [];

@@ -1,5 +1,9 @@
 import { EXPLORATION_NODE_MAP } from '../data/explorationData';
-import { VOLUME11_KEY_EVENTS } from '../data/aboveHeavensSystemsData';
+import {
+  VOLUME11_KEY_EVENTS,
+  XI_COORDINATE_RESULT_ID,
+  XI_PROJECTION_BOSS_ID,
+} from '../data/aboveHeavensSystemsData';
 import { ITEMS } from '../data/items';
 import { MAPS, MONSTERS, NPCS } from '../data/maps';
 import { ACHIEVEMENTS, PETS, QUESTS, SECTS, TECHNIQUES } from '../data/techniques';
@@ -1292,6 +1296,27 @@ export function claimQuestReward(
     if (plotFlags.includes('flag_v11_volume_completed') && !state.aboveHeavens.completedChapters.includes(5)) {
       state.aboveHeavens.completedChapters.push(5);
     }
+    if (def.chapter === 5) {
+      state.aboveHeavens.xiEndgamePrerequisites = {
+        historyTotalReview: plotFlags.includes('flag_xi_prep_history_audit'),
+        crossRegionAnomalyComparison: plotFlags.includes('flag_xi_prep_anomaly_matrix'),
+        ancientObservationSystemRestored: plotFlags.includes('flag_xi_prep_facility_restored'),
+        sourceInvestigationConclusion: plotFlags.includes('flag_xi_prep_source_conclusion'),
+      };
+      if (
+        def.id === 'q_v11_ch5_08_source_coordinates' &&
+        !state.aboveHeavens.xiCoordinateManifestation &&
+        state.defeatedBosses.includes(XI_PROJECTION_BOSS_ID)
+      ) {
+        state.aboveHeavens.xiCoordinateManifestation = {
+          resultId: XI_COORDINATE_RESULT_ID,
+          manifestedAt: Date.now(),
+          questId: 'q_v11_ch5_08_source_coordinates',
+          nodeId: 'node_xi_m16_manifest_plateau_coords',
+          projectionDefeated: true,
+        };
+      }
+    }
     state.aboveHeavens.canonUltimateTrueBodiesUntouched = true;
   }
   if (r.plotFlags && r.plotFlags.length > 0 && isModEnabled(state, 'perfect_zhetian')) {
@@ -1369,6 +1394,14 @@ export function resolveQuestDestination(
         : { tab: 'exploration', label: '古迹探索' };
     case 'kill':
     case 'boss': {
+      if (obj.targetId === XI_PROJECTION_BOSS_ID) {
+        return {
+          tab: 'aboveHeavens',
+          mapId: 'xi_m16_source_echo_land',
+          mapLocked: !state.unlockedMaps.includes('xi_m16_source_echo_land'),
+          label: '终局投影挑战 · 上苍之上',
+        };
+      }
       const targetMapId =
         obj.targetId === 'any_bamboo'
           ? 'bamboo_forest'

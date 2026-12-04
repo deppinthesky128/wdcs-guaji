@@ -4,10 +4,10 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { WorldMapView } from '../components/WorldMapView';
 import {
-  V11_FINAL_BOSS_ID,
+  XI_M17_MAP_ID,
+  XI_PROJECTION_BOSS_ID,
   VOLUME11_KEY_EVENTS,
   V11_SAFE_HUB_MAP_ID,
-  XI_M17_MAP_ID,
 } from './data/aboveHeavensSystemsData';
 import {
   VOLUME11_ALL_MAP_CHAIN,
@@ -31,6 +31,7 @@ import { startCombatActivity } from './systems/combatSystem';
 import { ensureSeaOfRealmsState } from './systems/darkErosionSystem';
 import { startGatheringActivity } from './systems/engine';
 import { investigateExplorationNode } from './systems/explorationSystem';
+import { addItemToInventory } from './systems/inventorySystem';
 import { calculateAndApplyOfflineProgress } from './systems/offlineSystem';
 import { grantPlotFlag } from './systems/plotProgressSystem';
 import {
@@ -68,6 +69,11 @@ function createP1ReadyState(name = 'XI17P1测试仙王'): GameState {
   const res = enterAboveHeavens(state, 1_766_000_001_000);
   assert.equal(res.ok, true, `Expected V11 entry to succeed: ${res.message}`);
   state.currentMapId = V11_SAFE_HUB_MAP_ID;
+  addItemToInventory(state, 'mat_v11_origin_rune_plate', 20);
+  addItemToInventory(state, 'mat_v11_seal_core_shard', 10);
+  addItemToInventory(state, 'mat_v11_pure_jade_ash', 20);
+  addItemToInventory(state, 'mat_v11_sky_gold_grain', 20);
+  addItemToInventory(state, 'mat_v11_weird_mist_crystal', 20);
   return state;
 }
 
@@ -258,7 +264,9 @@ describe('Stage XI-17-P1: 16+1 Map Topology, XI-M17 Restricted Reference, 3 NPCs
             obj.targetId === 'flag_xi_ch3_compare_confusion_done' ||
             obj.targetId === 'flag_xi_ch3_final_synthesis_done' ||
             obj.targetId === 'flag_xi_ch4_compare_cross_region_done' ||
-            obj.targetId === 'flag_xi_ch4_compare_synthesis_done'
+            obj.targetId === 'flag_xi_ch4_compare_synthesis_done' ||
+            obj.targetId === 'flag_xi_ch5_compare_grand_history_done' ||
+            obj.targetId === 'flag_xi_ch5_compare_anomaly_matrix_done'
           ) {
             const cmpMap: Record<
               string,
@@ -271,6 +279,8 @@ describe('Stage XI-17-P1: 16+1 Map Topology, XI-M17 Restricted Reference, 3 NPCs
               | 'xi_ch3_compare_farther_shore'
               | 'compare_xi_ch4_cross_region_echo'
               | 'compare_xi_ch4_beyond_synthesis'
+              | 'compare_xi_ch5_grand_history'
+              | 'compare_xi_ch5_anomaly_matrix'
             > = {
               flag_xi_ch1_02_compare_done: 'compare_clues_m01_m02',
               flag_xi_ch1_beneath_embers_synthesis: 'xi_ch1_beneath_embers_synthesis',
@@ -282,6 +292,8 @@ describe('Stage XI-17-P1: 16+1 Map Topology, XI-M17 Restricted Reference, 3 NPCs
               flag_xi_ch3_final_synthesis_done: 'xi_ch3_compare_farther_shore',
               flag_xi_ch4_compare_cross_region_done: 'compare_xi_ch4_cross_region_echo',
               flag_xi_ch4_compare_synthesis_done: 'compare_xi_ch4_beyond_synthesis',
+              flag_xi_ch5_compare_grand_history_done: 'compare_xi_ch5_grand_history',
+              flag_xi_ch5_compare_anomaly_matrix_done: 'compare_xi_ch5_anomaly_matrix',
             };
             const cmpId = cmpMap[obj.targetId];
             const cmpRes = compareCh1HistoricalClues(state, cmpId);
@@ -344,11 +356,23 @@ describe('Stage XI-17-P1: 16+1 Map Topology, XI-M17 Restricted Reference, 3 NPCs
               strategy: 'study',
             });
             assert.equal(anomRes.ok, true, `M15 chronicle interference handle failed: ${anomRes.message}`);
+          } else if (obj.targetId === 'flag_xi_ch5_m16_resonance_observed') {
+            const anomRes = advanceXiAnomalyObservation(state, 'anom_xi_m16_source_resonance', 'observe');
+            assert.equal(anomRes.ok, true, `M16 resonance observe failed: ${anomRes.message}`);
+          } else if (obj.targetId === 'flag_xi_ch5_m16_gap_observed') {
+            const anomRes = advanceXiAnomalyObservation(state, 'anom_xi_m16_broken_record_gap', 'observe');
+            assert.equal(anomRes.ok, true, `M16 gap observe failed: ${anomRes.message}`);
+          } else if (obj.targetId === 'flag_xi_ch5_m16_boundary_observed') {
+            const anomRes = advanceXiAnomalyObservation(state, 'anom_xi_m16_boundary_interference', 'observe');
+            assert.equal(anomRes.ok, true, `M16 boundary observe failed: ${anomRes.message}`);
           } else {
             grantPlotFlag(state, obj.targetId);
             syncQuestProgress(state);
           }
         } else if (obj.type === 'boss' || obj.type === 'kill') {
+          if (obj.type === 'boss' && !state.defeatedBosses.includes(obj.targetId)) {
+            state.defeatedBosses.push(obj.targetId);
+          }
           notifyQuestEvent(state, {
             type: 'kill',
             monsterId: obj.targetId,
@@ -420,9 +444,9 @@ describe('Stage XI-17-P1: 16+1 Map Topology, XI-M17 Restricted Reference, 3 NPCs
     assert.equal(restored.ultimateAncientLand?.ultimateCoreDeepSealed, true);
     assert.equal(restored.ultimateAncientLand?.playerReplacesShiHaoFinalBattle, false);
 
-    // Ensure Ch5-08 targeted V11_FINAL_BOSS_ID
+    // Ensure Ch5-08 targeted XI_PROJECTION_BOSS_ID
     const finalQuest = xiMainQuests[xiMainQuests.length - 1];
     assert.equal(finalQuest.id, 'q_v11_ch5_08_source_coordinates');
-    assert.ok(finalQuest.objectives.some((o) => o.type === 'boss' && o.targetId === V11_FINAL_BOSS_ID));
+    assert.ok(finalQuest.objectives.some((o) => o.type === 'boss' && o.targetId === XI_PROJECTION_BOSS_ID));
   });
 });

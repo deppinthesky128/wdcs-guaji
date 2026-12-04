@@ -13,6 +13,7 @@ import {
 } from '../types';
 import {
   XI_M17_MAP_ID,
+  XI_PROJECTION_BOSS_ID,
   V11_FINAL_BOSS_ID,
   V11_HIDDEN_BOSS_ID,
   V11_SAFE_HUB_MAP_ID,
@@ -2258,6 +2259,60 @@ export const VOLUME11_MONSTERS: Record<string, MonsterDefinition> = {
   },
 };
 
+export const XI_CH5_ENDGAME_BOSSES: Record<string, MonsterDefinition> = {
+  [XI_PROJECTION_BOSS_ID]: {
+    id: XI_PROJECTION_BOSS_ID,
+    name: '高原始祖·无名投影',
+    title: '第十一卷独立终局挑战 · 远距离无名投影（非始祖本体）',
+    tier: 'boss',
+    mapId: 'xi_m16_source_echo_land',
+    level: 560,
+    hp: 5e23,
+    atk: 1.2e22,
+    def: 4.5e22,
+    attackSpeed: 1.35,
+    hitRate: 1.0,
+    dodgeRate: 0.25,
+    ignoreDefRate: 0.25,
+    ignoreDodgeRate: 0.3,
+    critDmgReduction: 0.985,
+    v11HardMaxHitPct: 0.035,
+    respawnSec: 0,
+    bossCategory: 'xiandi',
+    excludeFromBossCategory: true,
+    excludeFromRandomMapPool: true,
+    excludeFromTrueBodyCodex: true,
+    isProjectionOnly: true,
+    bossRealmLabel: '远距离无名投影（非始祖本体）',
+    isSpecialBoss: true,
+    requiredPlotFlags: [
+      'flag_xi_prep_history_audit',
+      'flag_xi_prep_anomaly_matrix',
+      'flag_xi_prep_facility_restored',
+      'flag_xi_prep_source_conclusion',
+      'flag_xi_e15_projection_descended',
+    ],
+    requiredPlotFlagLabels: {
+      flag_xi_prep_history_audit: '终局前置一：历史总考（Ch5-02）',
+      flag_xi_prep_anomaly_matrix: '终局前置二：跨区域异常对照（Ch5-03）',
+      flag_xi_prep_facility_restored: '终局前置三：古代观测设施恢复（Ch5-04）',
+      flag_xi_prep_source_conclusion: '终局前置四：源头调查结论（Ch5-06）',
+      flag_xi_e15_projection_descended: '终局阶段七：始祖投影降临（Ch5-07）',
+    },
+    xpReward: 1.0e13,
+    cultivationReward: 4.0e16,
+    copperReward: [1.0e11, 1.5e11],
+    spiritStoneChance: 1.0,
+    drops: [],
+    description:
+      '【第十一卷独立终局投影首领】四项终局前置齐备并在 Ch5-07 在线启动观测体系后显现的无名远距离投影。绝非十大始祖本体，不入常规怪池与本体图鉴；单次受击上限锁定为 3.5% MaxHP（1.75e22），战败不清除四项前置与既有历史成果。',
+    modId: MOD_ID,
+    isV11WeirdEntity: true,
+    v11WeirdDmgResist: 0.4,
+    v11PowerAnchor: { recommended: 2.8e14, warning: 1.8e14 },
+  },
+};
+
 // =========================================================================
 // 5. Volume 11 Gathering Actions & Crafting Recipes
 // =========================================================================
@@ -4167,6 +4222,244 @@ export const VOLUME11_NODES: ExplorationNodeDefinition[] = [
     },
     modId: MOD_ID,
   },
+  // === 第五篇《源头的回响》M16 13 处主线与设施恢复探索节点 (Stage XI-17-P2-E) ===
+  {
+    id: 'node_xi_m16_outer_arrival_camp',
+    mapId: 'xi_m16_source_echo_land',
+    title: 'XI-M16 · 源头回响外围联合营地',
+    category: 'main',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: ['flag_xi_ch4_complete'],
+    summary: '在源头回响之地外围建立联合调查防线与安全勘察营地（中断或撤退不丢失进度）。',
+    narrative: '环形古台的断柱在苍灰雾霭中静立，拾烬盟于安全界桩内立起青灯营帐，准备汇总前四篇全部线索。',
+    rewards: {
+      cultivationXp: 4.0e15,
+      plotFlags: ['flag_m16_camp_established'],
+    },
+    modId: MOD_ID,
+  },
+  {
+    id: 'node_xi_m16_outer_obs_ruins',
+    mapId: 'xi_m16_source_echo_land',
+    title: 'XI-M16 · 外围古代观测遗迹初勘',
+    category: 'main',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: ['flag_m16_camp_established'],
+    summary: '勘察 M16 环形古台外围古代观测基座与未归类石匣，提取首批源头回响记录。',
+    narrative: '石匣刻痕中保留着能与 M14、M15 档案直接对位的编号，证明此处确系跨纪元外围汇流站。',
+    rewards: {
+      cultivationXp: 4.2e15,
+      clueIds: ['clue_xi_m16_echo_land_initial'],
+    },
+    modId: MOD_ID,
+  },
+  {
+    id: 'node_xi_m16_history_convergence_desk',
+    mapId: 'xi_m16_source_echo_land',
+    title: 'XI-M16 · 上苍外围历史总考汇档台',
+    category: 'main',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: ['flag_xi_ch5_01_done'],
+    summary: '汇集五文明、黑暗战争、三帝与花粉帝遗留、跨区异常与 M16 五类核心证据（不要求 54 件器物或全部支线）。',
+    narrative: '五卷档案依次并列于汇档台上：凡有实证者皆录，凡无定论之空白与未知皆原样留白。',
+    rewards: {
+      cultivationXp: 4.4e15,
+      plotFlags: ['flag_m16_five_categories_gathered'],
+      clueIds: ['clue_xi_m16_grand_history_audit'],
+    },
+    modId: MOD_ID,
+  },
+  {
+    id: 'node_xi_m16_five_band_anomaly_matrix',
+    mapId: 'xi_m16_source_echo_land',
+    title: 'XI-M16 · 五大区段跨区域异常对照矩阵',
+    category: 'main',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: ['flag_xi_prep_history_audit'],
+    summary: '将 M01–M04、M05–M09、M10–M13、M14–M15 与 M16 五大区段异常频谱纳入统一对照矩阵（无需净化全图异常）。',
+    narrative: '五段波形在同一校准盘上重叠出一抹微弱共鸣，却也清楚标明了『相似不等于同源』的分界刻度。',
+    rewards: {
+      cultivationXp: 4.5e15,
+      plotFlags: ['flag_m16_five_band_matrix_built'],
+      clueIds: ['clue_xi_m16_five_band_anomalies'],
+    },
+    modId: MOD_ID,
+  },
+  {
+    id: 'node_xi_m16_restore_main_array',
+    mapId: 'xi_m16_source_echo_land',
+    title: 'XI-M16 · 观测主阵有限修复（Ch5-04）',
+    category: 'main',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: ['flag_xi_prep_anomaly_matrix'],
+    requiredItems: [
+      { itemId: 'mat_v11_origin_rune_plate', count: 4, consume: true },
+      { itemId: 'mat_v11_seal_core_shard', count: 2, consume: true },
+    ],
+    summary: '使用既有源纹阵盘与封源晶核碎片修复 M16 观测主阵，重连外围长基线观测。',
+    narrative: '观测主阵缓缓复苏，远距深域封锁接口仍保持严密锁死，只对外围回响开放读数。',
+    rewards: {
+      cultivationXp: 4.6e15,
+      plotFlags: ['flag_fac_m16_main_array_restored'],
+    },
+    modId: MOD_ID,
+  },
+  {
+    id: 'node_xi_m16_restore_history_core',
+    mapId: 'xi_m16_source_echo_land',
+    title: 'XI-M16 · 历史记录核心修复（Ch5-04）',
+    category: 'main',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: ['flag_xi_prep_anomaly_matrix'],
+    requiredItems: [
+      { itemId: 'mat_v11_pure_jade_ash', count: 6, consume: true },
+      { itemId: 'mat_v11_sky_gold_grain', count: 4, consume: true },
+    ],
+    summary: '清理沉积晶灰并重铸金纹总线，恢复 M16 历史记录核心跨纪元档案读取能力。',
+    narrative: '记录核心点亮青白光幕，既可核对五篇全部存档，亦严格保留原始证词不被改写。',
+    rewards: {
+      cultivationXp: 4.6e15,
+      plotFlags: ['flag_fac_m16_history_core_restored'],
+    },
+    modId: MOD_ID,
+  },
+  {
+    id: 'node_xi_m16_restore_echo_calibrator',
+    mapId: 'xi_m16_source_echo_land',
+    title: 'XI-M16 · 回响校准设施修复（Ch5-04）',
+    category: 'main',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: ['flag_xi_prep_anomaly_matrix'],
+    requiredItems: [
+      { itemId: 'mat_v11_weird_mist_crystal', count: 4, consume: true },
+      { itemId: 'mat_v11_origin_rune_plate', count: 2, consume: true },
+    ],
+    summary: '利用雾源结晶与源纹阵盘校正 M16 回响校准设施，统一五大区段异常频谱。',
+    narrative: '校准摆针趋于稳定，可对跨区回响与后续投影残余波动进行精密锁定。',
+    rewards: {
+      cultivationXp: 4.6e15,
+      plotFlags: ['flag_fac_m16_echo_calibrator_restored'],
+    },
+    modId: MOD_ID,
+  },
+  {
+    id: 'node_xi_m16_restore_archive_aggregator',
+    mapId: 'xi_m16_source_echo_land',
+    title: 'XI-M16 · 资料汇集设施修复（Ch5-04）',
+    category: 'main',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: ['flag_xi_prep_anomaly_matrix'],
+    requiredItems: [
+      { itemId: 'mat_v11_sky_gold_grain', count: 4, consume: true },
+      { itemId: 'mat_v11_pure_jade_ash', count: 4, consume: true },
+    ],
+    summary: '完成 M16 资料汇集设施连接，整合 M13–M16 观测档案并输出观测体系恢复报告（XI-E14）。',
+    narrative: '四座外围设施正式合流读档，首批溢出的却是一叠停运年代互相错位的残缺停机日志。',
+    rewards: {
+      cultivationXp: 4.8e15,
+      plotFlags: ['flag_fac_m16_archive_aggregator_restored'],
+      clueIds: ['clue_xi_m16_obs_system_restored'],
+    },
+    modId: MOD_ID,
+  },
+  {
+    id: 'node_xi_m16_interrupted_logs',
+    mapId: 'xi_m16_source_echo_land',
+    title: 'XI-M16 · 古代观测中断日志石匣（Ch5-05）',
+    category: 'main',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: ['flag_xi_prep_facility_restored'],
+    summary: '核查 M16 停运日志石匣，记录不同设施的停摆年代差、主动封存与不可复现空白。',
+    narrative: '日志证明古代调查的中断跨度长达数个纪元，历史空白本身就是最客观的证据。',
+    rewards: {
+      cultivationXp: 5.0e15,
+      plotFlags: ['flag_m16_interrupted_logs_read'],
+      clueIds: ['clue_xi_m16_interrupted_investigation'],
+    },
+    modId: MOD_ID,
+  },
+  {
+    id: 'node_xi_m16_scar_cult_remnant_clash',
+    mapId: 'xi_m16_source_echo_land',
+    title: 'XI-M16 · 蚀痕会残余破坏拦截点（Ch5-05）',
+    category: 'main',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: ['flag_m16_interrupted_logs_read'],
+    summary: '拦截趁虚而入的蚀痕会残余成员，彻底瓦解该原创外围势力的本卷残局（不改写为高原附属组织）。',
+    narrative: '几名盗掘残党连铭文都辨认不清便已溃逃散尽，蚀痕会自此在本卷彻底退场。',
+    rewards: {
+      cultivationXp: 5.0e15,
+      plotFlags: ['flag_xi_scar_cult_concluded'],
+    },
+    modId: MOD_ID,
+  },
+  {
+    id: 'node_xi_m16_boundary_audit_pillar',
+    mapId: 'xi_m16_source_echo_land',
+    title: 'XI-M16 · 不可越过之封印边界校验碑（Ch5-06）',
+    category: 'main',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: ['flag_xi_ch5_interrupted_investigation'],
+    summary: '实测已恢复观测体系在深层界限前的强干扰止步反应，确定 M17 仅作只读外围参照（绝不触碰封印核心）。',
+    narrative: '界碑微光亮起，沈砚与众人并肩止步于界线之内，正式确立源头外围调查结论与不越界誓约。',
+    rewards: {
+      cultivationXp: 5.2e15,
+      plotFlags: ['flag_m16_boundary_audited'],
+      clueIds: ['clue_xi_m16_unpassable_boundary'],
+    },
+    modId: MOD_ID,
+  },
+  {
+    id: 'node_xi_m16_activate_obs_system',
+    mapId: 'xi_m16_source_echo_land',
+    title: 'XI-M16 · 古代外围观测体系启动台（Ch5-07 · 仅限在线手动）',
+    category: 'main',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: [
+      'flag_xi_prep_history_audit',
+      'flag_xi_prep_anomaly_matrix',
+      'flag_xi_prep_facility_restored',
+      'flag_xi_prep_source_conclusion',
+    ],
+    summary: '四项终局前置齐全后，在线手动启动 M16 外围观测体系并记录【高原始祖·无名投影】降临事件（XI-E15）。',
+    narrative: '四座设施轰然共鸣，苍灰天穹之外投落一道面容不可辨识的远距离无名投影——切记它绝非始祖本体。',
+    rewards: {
+      cultivationXp: 5.5e15,
+      plotFlags: ['flag_m16_obs_system_activated'],
+      clueIds: ['clue_xi_m16_nameless_projection_event'],
+    },
+    modId: MOD_ID,
+  },
+  {
+    id: 'node_xi_m16_manifest_plateau_coords',
+    mapId: 'xi_m16_source_echo_land',
+    title: 'XI-M16 · 诡异高原坐标拓印与封存台（Ch5-08 · 单次幂等）',
+    category: 'main',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: ['flag_xi_e15_projection_descended'],
+    requiredDefeatedBossId: XI_PROJECTION_BOSS_ID,
+    summary: '仅在击退【高原始祖·无名投影】后解锁：借投影消散余波一次性拓印并封存『诡异高原坐标』（不解锁高原地图）。',
+    narrative: '四座古观测台于震颤极限吐出最后一道冷峻坐标铭文后归于低功耗守望——外围探索已臻圆满，禁区封印完好无扰。',
+    rewards: {
+      cultivationXp: 6.0e15,
+      plotFlags: ['flag_m16_coords_captured'],
+      clueIds: ['clue_xi_m16_plateau_coordinates_record'],
+    },
+    modId: MOD_ID,
+  },
 ];
 
 export const VOLUME11_HISTORICAL_CLUES: HistoricalClueDefinition[] = [
@@ -4784,6 +5077,186 @@ export const VOLUME11_HISTORICAL_CLUES: HistoricalClueDefinition[] = [
     relatedCharacterIds: [],
     grantsPlotFlag: 'flag_xi_x05_completed',
     rewardCultivationXp: 3.5e15,
+  },
+  // === 第五篇《源头的回响》M16 8 条四栏位历史线索 (Stage XI-17-P2-E) ===
+  {
+    id: 'clue_xi_m16_echo_land_initial',
+    title: '源头回响之地初勘记录',
+    mapId: 'xi_m16_source_echo_land',
+    eraId: 'luan_gu_sea_of_realms',
+    minRealmIndex: 27,
+    modId: MOD_ID,
+    shortHint: 'M16 环形古台保存多时期外围观测基座与未归类石匣，尚未显露任何高原坐标。',
+    discoveryText:
+      '【直接记录】M16 环形古台保存着多时期外围观测基座与未归类石匣，部分刻痕与 M14、M15 编号直接吻合。【初步解释】M16 是汇聚多时期外围观测记录的阶段性终点，尚未显露任何高原坐标。',
+    originalEvidence: 'M16 环形古台外围初勘拓片与首批回响刻痕抄件。',
+    initialInterpretation: 'M16 是汇聚多时期外围观测记录的阶段性终点，尚未显露任何高原坐标。',
+    confidenceLevel: 'high',
+    unresolvedQuestions: ['未归类石匣记录的是否为更早于五文明的观测数据？'],
+    directRecord: 'M16 环形古台保存着多时期外围观测基座与未归类石匣，部分刻痕与 M14、M15 编号直接吻合。',
+    indirectEvidence: '遗迹未见单一文明城建或单一战役焦土特征，更似跨纪元外围汇流站。',
+    historicalInference: '不同时代的观测者曾先后在此汇集外围异常读数。',
+    unknownInfo: '最早在此立台的观测者身份与精确纪年仍不可考。',
+    relatedCharacterIds: [],
+    grantsPlotFlag: 'flag_xi_clue_m16_initial',
+    rewardCultivationXp: 4.2e15,
+  },
+  {
+    id: 'clue_xi_m16_grand_history_audit',
+    title: '上苍外围历史总考定稿（XI-E13）',
+    mapId: 'xi_m16_source_echo_land',
+    eraId: 'luan_gu_sea_of_realms',
+    minRealmIndex: 27,
+    modId: MOD_ID,
+    shortHint: '汇总五文明、黑暗战争边界、三帝与花粉帝遗留、跨区异常与 M16 五类核心证据（终局前置一）。',
+    discoveryText:
+      '【直接记录】汇总五文明兴衰、黑暗战争边界、三帝观测与花粉帝遗留、跨区异常及 M16 初勘五类原始档案。【初步解释】确立终局前置一 history_total_review，不虚构未证实的统一组织或原著终极真相。',
+    originalEvidence: '宁微编纂的《上苍外围历史总考》五栏合订原本（附全卷未解问题留白页）。',
+    initialInterpretation: '确立终局前置一 history_total_review，不虚构未证实的统一组织或原著终极真相。',
+    confidenceLevel: 'high',
+    unresolvedQuestions: ['跨纪元观测记录的深层关联能否在物理频谱上得到印证？'],
+    directRecord: '汇总五文明兴衰、黑暗战争边界、三帝观测与花粉帝遗留、跨区异常及 M16 初勘五类原始档案。',
+    indirectEvidence: '五大文明彼此独立、战争无法解释全部异常、不同纪元观测活动存在可交叉印证之处。',
+    historicalInference: '上苍外围异常与更深层的未知源头存在长期关联，但不可归结为单一组织或单一历史事件。',
+    unknownInfo: '所有事件背后的最终行动者、缺失纪年与诡异高原内部真相均保留未知。',
+    relatedCharacterIds: [],
+    grantsPlotFlag: 'flag_xi_clue_m16_grand_audit',
+    rewardCultivationXp: 4.4e15,
+  },
+  {
+    id: 'clue_xi_m16_five_band_anomalies',
+    title: '五大区段跨区域异常对照矩阵记录',
+    mapId: 'xi_m16_source_echo_land',
+    eraId: 'luan_gu_sea_of_realms',
+    minRealmIndex: 27,
+    modId: MOD_ID,
+    shortHint: '将 M01–M04、M05–M09、M10–M13、M14–M15 与 M16 频谱并列对照，严守「相似不等于同源」。',
+    discoveryText:
+      '【直接记录】M01–M04、M05–M09、M10–M13、M14–M15 与 M16 五大区段六类异常频谱已并列归入统一对照矩阵。【初步解释】确立终局前置二 cross_region_anomaly_comparison，严格保留『相似不等于同源、关联不等于因果确定』边界。',
+    originalEvidence: '五大区段六类异常频谱对照矩阵与公输朔校准签注。',
+    initialInterpretation: '确立终局前置二 cross_region_anomaly_comparison，严格保留『相似不等于同源、关联不等于因果确定』边界。',
+    confidenceLevel: 'medium',
+    unresolvedQuestions: ['共振频段在古代观测体系启动后是否会指向更深层回响？'],
+    directRecord: 'M01–M04、M05–M09、M10–M13、M14–M15 与 M16 五大区段六类异常频谱并列纳入同一对照矩阵，记录到跨纪元共振关联。',
+    indirectEvidence: '跨区域相似回响在 M16 呈汇聚趋势，但局部环境与战后污染异常仍各自独立。',
+    historicalInference: '现象关联指示了外围观测体系的校准方向，但仍不能证明所有异常同源。',
+    unknownInfo: '异常共振的终极发源坐标与因果链条尚未闭合。',
+    relatedCharacterIds: [],
+    grantsPlotFlag: 'flag_xi_clue_m16_five_band',
+    rewardCultivationXp: 4.5e15,
+  },
+  {
+    id: 'clue_xi_m16_obs_system_restored',
+    title: 'M16 古代外围观测体系恢复日志（XI-E14）',
+    mapId: 'xi_m16_source_echo_land',
+    eraId: 'luan_gu_sea_of_realms',
+    minRealmIndex: 27,
+    modId: MOD_ID,
+    shortHint: '四座 M16 外围观测构件已恢复至可运行状态，仅开放外围观测、档案读取与校准权限。',
+    discoveryText:
+      '【直接记录】观测主阵、历史记录核心、回响校准设施、资料汇集设施四座外围构件已恢复至可运行状态。【初步解释】确立终局前置三 ancient_observation_system_restored。',
+    originalEvidence: '公输朔签署的四座外围设施验收清单与首轮读档截断报告。',
+    initialInterpretation: '确立终局前置三 ancient_observation_system_restored。',
+    confidenceLevel: 'high',
+    unresolvedQuestions: ['记录核心中大量突然截断的停运日志因何发生？'],
+    directRecord: '观测主阵、历史记录核心、回响校准设施、资料汇集设施四座外围构件已恢复至可运行状态。',
+    indirectEvidence: '设施仅开放外围观测、档案读取与校准比对权限，不含任何直通禁区或直接测出高原坐标的功能。',
+    historicalInference: '古代设计者刻意将此体系限定在外围安全读数层级。',
+    unknownInfo: '体系最初全盛时期为何突然中断运行尚待追查。',
+    relatedCharacterIds: [],
+    grantsPlotFlag: 'flag_xi_clue_m16_obs_restored',
+    rewardCultivationXp: 4.8e15,
+  },
+  {
+    id: 'clue_xi_m16_interrupted_investigation',
+    title: '中断的调查与蚀痕会终局档案',
+    mapId: 'xi_m16_source_echo_land',
+    eraId: 'luan_gu_sea_of_realms',
+    minRealmIndex: 27,
+    modId: MOD_ID,
+    shortHint: '不同设施停摆年代跨度巨大且历史留白客观存在；蚀痕会残党彻底溃散并完成本卷收束。',
+    discoveryText:
+      '【直接记录】停运日志显示不同设施停摆年代跨度巨大，兼有主动封存、失联与不可复现异常；蚀痕会残党因误判异常力量而彻底溃散。【初步解释】确立中断调查结论，收束蚀痕会原创势力线，绝不提前生成高原坐标。',
+    originalEvidence: 'M16 停运年代断层表与蚀痕会残党清缴纪要。',
+    initialInterpretation: '确立中断调查结论，收束蚀痕会原创势力线，绝不提前生成高原坐标。',
+    confidenceLevel: 'medium',
+    unresolvedQuestions: ['古代维护者主动封存设施是否正是为了避免越过某道危险边界？'],
+    directRecord:
+      '停运日志显示不同设施停摆年代跨度巨大，兼有主动封存、失联与不可复现异常；蚀痕会残党因误判异常力量而彻底溃散。',
+    indirectEvidence: '调查中断并无单一毁灭时间点，蚀痕会亦不掌握任何关于观测体系或高原的深层秘密。',
+    historicalInference: '古代外围调查的中断是多时期多重因素叠加的结果，不可简化为单一幕后黑手所为。',
+    unknownInfo: '部分主动封存设施的最后一批维护者去向依然空白。',
+    relatedCharacterIds: [],
+    grantsPlotFlag: 'flag_xi_clue_m16_interrupted',
+    rewardCultivationXp: 5.0e15,
+  },
+  {
+    id: 'clue_xi_m16_unpassable_boundary',
+    title: '不可越过的边界与源头外围调查结论',
+    mapId: 'xi_m16_source_echo_land',
+    eraId: 'luan_gu_sea_of_realms',
+    minRealmIndex: 27,
+    modId: MOD_ID,
+    shortHint: '边界校验碑证实 M17 维持受限只读边界，正式确立第四项终局前置 source_investigation_conclusion。',
+    discoveryText:
+      '【直接记录】M16 边界校验碑实测显示外围观测在深层封界前遭遇强干扰止步；M17 终极禁区外围仅保持只读参照权限。【初步解释】确立终局前置四 source_investigation_conclusion，四项终局准备全部齐备。',
+    originalEvidence: '沈砚、宁微、公输朔联合签署的《源头外围调查结论与不越界确认书》。',
+    initialInterpretation: '确立终局前置四 source_investigation_conclusion，四项终局准备全部齐备。',
+    confidenceLevel: 'high',
+    unresolvedQuestions: ['在严守边界的前提下启动外围观测体系，究竟会引来何种深层回响？'],
+    directRecord:
+      'M16 边界校验碑实测显示外围观测在深层封界前遭遇强干扰止步；M17 终极禁区外围仅保持只读参照权限。',
+    indirectEvidence: '结合历史总考、异常对照、设施恢复与中断调查，外围体系已穷尽常规调查手段。',
+    historicalInference: '今世探索者必须严守外围封印边界，不可擅闯终极禁区或替代原著先贤改写终极历史。',
+    unknownInfo: '封界更深处的具体地貌、始祖本体状态与终极真相全部留白。',
+    relatedCharacterIds: [],
+    grantsPlotFlag: 'flag_xi_clue_m16_boundary',
+    rewardCultivationXp: 5.2e15,
+  },
+  {
+    id: 'clue_xi_m16_nameless_projection_event',
+    title: '高原始祖·无名投影降临记录（XI-E15）',
+    mapId: 'xi_m16_source_echo_land',
+    eraId: 'luan_gu_sea_of_realms',
+    minRealmIndex: 27,
+    modId: MOD_ID,
+    shortHint: '四前置齐备并手动启动 M16 观测体系后，未知始祖的远距离投影显现于外围（绝非本体）。',
+    discoveryText:
+      '【直接记录】四项终局前置齐备并手动启动 M16 观测体系后，一道无名无号的远距离投影于外围显现。【初步解释】授权开启独立终局挑战，战败不丢失任何历史与前置成果。',
+    originalEvidence: '观测主阵满载警报记录与无名投影降临实况摘录。',
+    initialInterpretation: '授权开启独立终局挑战，战败不丢失任何历史与前置成果。',
+    confidenceLevel: 'high',
+    unresolvedQuestions: ['击退这道远距离投影后，观测体系能否借其溃散余波捕获方向信息？'],
+    directRecord: '四项终局前置齐备并手动启动 M16 观测体系后，一道无名无号的远距离投影于外围显现。',
+    indirectEvidence: '投影未携带任何可确认的始祖名号或完整历史，亦未打开任何通往深域的门户。',
+    historicalInference: '该投影仅是极远处未知始祖隔空投落的回响化身，绝非始祖本体降临。',
+    unknownInfo: '该投影究竟对应十大诡异始祖中的哪一位，完全未知且不得臆测。',
+    relatedCharacterIds: [],
+    grantsPlotFlag: 'flag_xi_clue_m16_projection_event',
+    rewardCultivationXp: 5.5e15,
+  },
+  {
+    id: 'clue_xi_m16_plateau_coordinates_record',
+    title: '诡异高原坐标封存终卷（XI-E16）',
+    mapId: 'xi_m16_source_echo_land',
+    eraId: 'luan_gu_sea_of_realms',
+    minRealmIndex: 27,
+    modId: MOD_ID,
+    shortHint: '击败无名投影后强行显现并封存高原坐标（单次幂等），严守不进入高原、不解封禁区。',
+    discoveryText:
+      '【直接记录】击败无名远距离投影后，观测主阵借投影溃散余波强行显现并封存了一组指向诡异高原的坐标，随即达到结构极限。【初步解释】第十一卷圆满结案：发现坐标 ≠ 进入高原，所有原著封印与保护开关完好无损。',
+    originalEvidence: 'XI-E16 诡异高原坐标拓印终卷（单次幂等封存于当前槽位）。',
+    initialInterpretation: '第十一卷圆满结案：发现坐标 ≠ 进入高原，所有原著封印与保护开关完好无损。',
+    confidenceLevel: 'high',
+    unresolvedQuestions: ['这份坐标终卷将在未来哪一卷篇章中被再次启封？'],
+    directRecord:
+      '击败【高原始祖·无名投影】后，观测主阵借投影溃散余波强行显现并封存了一组指向诡异高原的坐标，随即达到结构极限。',
+    indirectEvidence: '坐标仅为外围测绘成果，未伴随任何空间通道、禁区解封或原著终极战争触发。',
+    historicalInference: '第十一卷外围历史调查已达阶段性终点，后续更深层探索不属于本卷权限。',
+    unknownInfo: '诡异高原内部格局与未来何时、由何人踏足均保留未知。',
+    relatedCharacterIds: [],
+    grantsPlotFlag: 'flag_xi_clue_m16_plateau_coords',
+    rewardCultivationXp: 6.0e15,
   },
 ];
 
@@ -6350,12 +6823,48 @@ export const VOLUME11_QUESTS: QuestDefinition[] = [
     stageCode: 'Ch5-01',
     giverNpcId: 'npc_v11_shen_yan',
     prereqQuestId: 'q_v11_ch4_07_source_echo',
+    requiredPlotFlags: ['flag_xi_ch4_complete'],
     description:
-      '踏入第十一卷阶段性终点 XI-M16 源头回响之地，建立最终外围联合调查站，筹备四项终局准备。',
+      '承接第四篇外围方向正式进入 M16 源头回响之地，与沈砚、宁微、公输朔完成初步勘察，提取首批源头回响记录。',
+    summaryBrief:
+      '承接第四篇外围方向正式进入 M16 源头回响之地，与沈砚、宁微、公输朔完成初步勘察，确认此处保存着跨越多个纪元的外围观测遗迹与首批回响记录。',
+    backgroundLore:
+      '源头回响之地既不是单一文明的城池，也不是某场战争的古战场，而是一片被不同纪元反复选作外围观测汇流点的古老荒台。残破的环形基座与石匣中保存着能与 M14、M15 呼应的刻痕，也夹杂着无法归入任何已知年表的空白片段。',
+    completionHint: '依次完成 M16 外围勘察与观测遗迹调查，并与沈砚、宁微、公输朔分别完成显式对话后领取奖励。',
+    settlementText: '第五篇调查营地已在 M16 外围稳固建立，首批源头回响记录归入《上苍史录》，团队正式转入全卷历史证据汇集阶段。',
+    stageCutscene:
+      '环形古台的断柱在苍灰雾霭中若隐若现，远方深处传来低沉而克制的回响。沈砚抬手示意众人止步于安全界桩之外：『这里就是外围的终点了，先把前四程带回来的每一张底稿都摊开核对一遍。』',
+    stageDialogues: [
+      {
+        npcId: 'npc_v11_shen_yan',
+        stepLabel: 'Ch5-01 外围定桩与分工（沈砚 · onAccept）',
+        lines: [
+          '沈砚：「从余烬荒原一路走到源头回响之地，拾烬盟的防线已经推到了极限。记住，我们的目标是查明外围历史与回响规律，不是拿命去闯未知禁区。」',
+        ],
+      },
+      {
+        npcId: 'npc_v11_ning_wei',
+        stepLabel: 'Ch5-01 编号对照初检（宁微 · onProgress）',
+        lines: [
+          '宁微：「这些刚拓下来的源头回响刻痕，有几段和彼岸荒域、无尽古渡的编号完全对得上，接下来得做一次真正意义上的《上苍外围历史总考》。」',
+        ],
+      },
+      {
+        npcId: 'npc_v11_gongshu_shuo',
+        stepLabel: 'Ch5-01 环形基座测绘（公输朔 · onClaim）',
+        lines: [
+          '公输朔：「这片环形基座由观测主阵、记录核心、校准台和汇集坞四套外围构件组成。等史料与异常账本核清，老夫就带人把它们有限修起来。」',
+        ],
+      },
+    ],
     reqRealmIndex: 27,
     modId: MOD_ID,
     objectives: [
-      { type: 'talk', targetId: 'npc_v11_shen_yan', targetName: '与沈砚确立源头回响之地外围防线', required: 1 },
+      { type: 'explore', targetId: 'node_xi_m16_outer_arrival_camp', targetName: '完成 M16 源头回响之地外围初步勘察并建立联合营地', required: 1 },
+      { type: 'explore', targetId: 'node_xi_m16_outer_obs_ruins', targetName: '发现 M16 外围古代观测遗迹并提取第一组源头回响记录', required: 1 },
+      { type: 'talk', targetId: 'npc_v11_shen_yan', targetName: '与沈砚确认 M16 外围防线与第五篇调查分工', required: 1 },
+      { type: 'talk', targetId: 'npc_v11_ning_wei', targetName: '与宁微核对 M16 初次记录与 M14/M15 档案的对应关系', required: 1 },
+      { type: 'talk', targetId: 'npc_v11_gongshu_shuo', targetName: '与公输朔确认外围观测中枢的受损结构', required: 1 },
     ],
     rewards: {
       cultivationXp: 2.0e16,
@@ -6371,12 +6880,42 @@ export const VOLUME11_QUESTS: QuestDefinition[] = [
     stageCode: 'Ch5-02',
     giverNpcId: 'npc_v11_ning_wei',
     prereqQuestId: 'q_v11_ch5_01_reach_echo_land',
+    requiredPlotFlags: ['flag_xi_ch5_01_done'],
     description:
-      '宁微统合前四篇历史证据完成《上苍外围历史总考》（XI-E13 历史总考），达成终局投影四项前置之一。',
+      '汇总五大文明、黑暗战争、三帝与花粉帝彼岸历史、跨区域异常与 M16 源头回响五类核心证据，定稿《上苍外围历史总考》（XI-E13），达成终局前置一。',
+    summaryBrief:
+      '汇总五大文明、黑暗战争、三帝与花粉帝彼岸历史、跨区域异常与 M16 源头回响五类核心证据，由宁微定稿《上苍外围历史总考》，达成终局前置一。',
+    backgroundLore:
+      '总考并非为了编织一部无所不知的终极史诗，而是要将前四篇零散的证词置于同一张年表之下：五大文明各自独立、战争不能解释全部异常、三帝观测与花粉帝叩击高原彼此独立，而尚未证实的空白必须如实留白。',
+    completionHint: '在 M16 汇档台归并五类核心证据、完成《上苍外围历史总考》比对并与宁微对话后领取奖励（不要求 54 件器物或全部支线）。',
+    settlementText: '《上苍外围历史总考》（XI-E13）正式封卷：终局前置一 history_total_review 成立。所有原始证词与未解留白完整保留。',
+    stageCutscene:
+      '五卷来自余烬荒原、失落天城、断天古战场、彼岸荒域与源头回响之地的档案在案上依次展开。宁微在卷末落笔签注：『凡有实证者皆录，凡无定论者皆留白。』',
+    stageDialogues: [
+      {
+        npcId: 'npc_v11_ning_wei',
+        stepLabel: 'Ch5-02 五类档案归并（宁微 · onAccept）',
+        lines: [
+          '宁微：「这次总考只汇集前四篇已经确立的五类核心实证，绝不会强求你把所有藏品或偏门支线搜罗殆尽。五大文明各自独立、战争不能解释全部异常、所有空白如实留白。」',
+        ],
+      },
+    ],
     reqRealmIndex: 27,
     modId: MOD_ID,
     objectives: [
-      { type: 'talk', targetId: 'npc_v11_ning_wei', targetName: '与宁微定稿《上苍外围历史总考》', required: 1 },
+      {
+        type: 'explore',
+        targetId: 'node_xi_m16_history_convergence_desk',
+        targetName: '在 M16 总考汇档台汇集五文明、黑暗战争、彼岸观测、跨区异常与 M16 五类核心证据',
+        required: 1,
+      },
+      {
+        type: 'plot_flag',
+        targetId: 'flag_xi_ch5_compare_grand_history_done',
+        targetName: '完成《上苍外围历史总考》五类证据综合考证（保留历史空白与不确定性）',
+        required: 1,
+      },
+      { type: 'talk', targetId: 'npc_v11_ning_wei', targetName: '与宁微正式定稿《上苍外围历史总考》并写入终局前置一', required: 1 },
     ],
     rewards: {
       cultivationXp: 2.1e16,
@@ -6392,11 +6931,54 @@ export const VOLUME11_QUESTS: QuestDefinition[] = [
     stageCode: 'Ch5-03',
     giverNpcId: 'npc_v11_ning_wei',
     prereqQuestId: 'q_v11_ch5_02_gather_history',
+    requiredPlotFlags: ['flag_xi_prep_history_audit'],
     description:
-      '横向对照六类异常在不同区域的表现与区别，达成终局投影四项前置之二「跨区域异常对照」。',
+      '将 M01–M04、M05–M09、M10–M13、M14–M15 与 M16 五大区段的关键异常纳入统一观测框架对照，严守『相似不等于同源』边界，达成终局前置二。',
+    summaryBrief:
+      '将 M01–M04、M05–M09、M10–M13、M14–M15 与 M16 五大区段的关键异常纳入统一观测框架比对，保留『相似不等于同源』边界，达成终局前置二。',
+    backgroundLore:
+      '当五大区段的六类异常频谱首次在同一座校准盘上并列展开时，部分跨年代波动呈现出清晰的相互印证，但也有大量局部环境与战争遗留异常彼此独立。团队坚守底线：现象关联绝不等于因果已定。',
+    completionHint: '完成 M16 源头回响异常观测、五大区段矩阵汇入、异常对照考证，并分别与宁微、公输朔对话后领取奖励。',
+    settlementText: '跨区域异常对照档案正式定稿：终局前置二 cross_region_anomaly_comparison 成立。频谱参数已交付公输朔用于下一步设施恢复。',
+    stageCutscene:
+      '五段跨越全卷的异常波纹在光幕上交错重叠，重合处亮起幽蓝标线，分歧处则标出醒目的留白刻度。公输朔点头道：『有了这套频谱基准，外围四座古设施总算能对准刻度了。』',
+    stageDialogues: [
+      {
+        npcId: 'npc_v11_ning_wei',
+        stepLabel: 'Ch5-03 相似不等于同源（宁微 · onAccept）',
+        lines: [
+          '宁微：「把余烬荒原到源头回响之地的五个区段放在同一张表里看，绝不可看见相似波形就喊同源，更不要求强行净化所有旧图异常。」',
+        ],
+      },
+      {
+        npcId: 'npc_v11_gongshu_shuo',
+        stepLabel: 'Ch5-03 频谱校准交接（公输朔 · onProgress）',
+        lines: [
+          '公输朔：「六类异常的频谱参数我都校核过了，单凭对照表还推不出什么高原坐标——必须把 M16 的四座外围古设施修起来才行。」',
+        ],
+      },
+    ],
     reqRealmIndex: 27,
     modId: MOD_ID,
     objectives: [
+      {
+        type: 'plot_flag',
+        targetId: 'flag_xi_ch5_m16_resonance_observed',
+        targetName: '在诡异观测中记录 M16 源头外围跨频回响异常（不要求强制净化）',
+        required: 1,
+      },
+      {
+        type: 'explore',
+        targetId: 'node_xi_m16_five_band_anomaly_matrix',
+        targetName: '将 M01–M04、M05–M09、M10–M13、M14–M15 与 M16 五大区段异常纳入统一对照矩阵',
+        required: 1,
+      },
+      {
+        type: 'plot_flag',
+        targetId: 'flag_xi_ch5_compare_anomaly_matrix_done',
+        targetName: '完成《全卷五大区段跨区域异常对照考证》，确立『相似不等于同源、关联不等于因果确定』边界',
+        required: 1,
+      },
       { type: 'talk', targetId: 'npc_v11_ning_wei', targetName: '与宁微校验跨区域异常对照档案', required: 1 },
       { type: 'talk', targetId: 'npc_v11_gongshu_shuo', targetName: '由公输朔核对六类异常频谱校准参数', required: 1 },
     ],
@@ -6414,12 +6996,34 @@ export const VOLUME11_QUESTS: QuestDefinition[] = [
     stageCode: 'Ch5-04',
     giverNpcId: 'npc_v11_gongshu_shuo',
     prereqQuestId: 'q_v11_ch5_03_anomaly_comparison',
+    requiredPlotFlags: ['flag_xi_prep_anomaly_matrix'],
     description:
-      '依据叶凡、狠人、无始留下的研究法门恢复主观测中枢（XI-E14 观测体系恢复），达成终局投影四项前置之三「古代观测设施恢复」。',
+      '利用既有材料依次恢复 M16 四座指定外围观测设施（观测主阵、历史记录核心、回响校准设施、资料汇集设施），触发 XI-E14 并达成终局前置三。',
+    summaryBrief:
+      '在公输朔主持下，利用既有采集、炼器、阵法与探索所得确定性材料，依次恢复 M16 四座指定外围观测设施，达成终局前置三。',
+    backgroundLore:
+      '依据三帝观测遗址留下的校准法门与五大文明外围技术积累，观测主阵、历史记录核心、回响校准设施与资料汇集设施依次重归外围可运行状态。体系虽已能够稳定读档与比对，却仍无法直接输出诡异高原坐标。',
+    completionHint: '依次完成 M16 四座指定外围观测设施的修复（材料均复用既有产出），随后与公输朔对话领取奖励。',
+    settlementText: '古代外围观测体系恢复至可运行状态（XI-E14），终局前置三 ancient_observation_system_restored 成立。',
+    stageCutscene:
+      '四座环绕古台的外围设施依次亮起沉稳的青白微光，数据流在记录核心中顺畅流转，却在某一纪年节点齐齐戛然而止。公输朔皱眉敲击石案：『机器修好了，可当年用它的人，怎么像突然放下笔一样没了声息？』',
+    stageDialogues: [
+      {
+        npcId: 'npc_v11_gongshu_shuo',
+        stepLabel: 'Ch5-04 四设施有限恢复（公输朔 · onClaim）',
+        lines: [
+          '公输朔：「四座设施用的全是我们既有的源纹阵盘、晶核碎片、净灰、天金砂和雾源结晶，绝不新造货币、也不要求五文明全复原。只是刚读出来的日志到处是突然截断的空白，你和宁微得去查个明白。」',
+        ],
+      },
+    ],
     reqRealmIndex: 27,
     modId: MOD_ID,
     objectives: [
-      { type: 'talk', targetId: 'npc_v11_gongshu_shuo', targetName: '协同公输朔完成古代观测设施最终恢复', required: 1 },
+      { type: 'explore', targetId: 'node_xi_m16_restore_main_array', targetName: '恢复 M16『观测主阵』（外围异常观测，复用既有材料体系）', required: 1 },
+      { type: 'explore', targetId: 'node_xi_m16_restore_history_core', targetName: '恢复 M16『历史记录核心』（跨纪元档案读取与比对）', required: 1 },
+      { type: 'explore', targetId: 'node_xi_m16_restore_echo_calibrator', targetName: '恢复 M16『回响校准设施』（跨区观测校准）', required: 1 },
+      { type: 'explore', targetId: 'node_xi_m16_restore_archive_aggregator', targetName: '恢复 M16『资料汇集设施』（整合并读出外围观测资料）', required: 1 },
+      { type: 'talk', targetId: 'npc_v11_gongshu_shuo', targetName: '协同公输朔验收四座外围观测设施并确认不具备直接定位高原能力', required: 1 },
     ],
     rewards: {
       cultivationXp: 2.3e16,
@@ -6436,17 +7040,45 @@ export const VOLUME11_QUESTS: QuestDefinition[] = [
     stageCode: 'Ch5-05',
     giverNpcId: 'npc_v11_ning_wei',
     prereqQuestId: 'q_v11_ch5_04_observation_system',
+    requiredPlotFlags: ['flag_xi_prep_facility_restored'],
     description:
-      '补全古代观测队中断处的证据链并形成指向诡异高原的初步结论，达成终局投影四项前置之四「源头调查结论」。',
+      '追查古代观测活动中断与设施停运年代差，拦截蚀痕会残余破坏，形成中断调查结论（flag_xi_ch5_interrupted_investigation）；不提前产出终局前置四或高原坐标。',
+    summaryBrief:
+      '追查古代观测活动中断、设施停运年代差与无法复现的历史留白，同时击退试图破坏设施的蚀痕会残余成员，完成蚀痕会原创势力收束。',
+    backgroundLore:
+      '读出的停运日志显示，不同设施并非在同一天被摧毁，而是历经数个漫长纪元因封存、撤离、失联与未知干扰陆续停摆。与此同时，已失去组织能力的蚀痕会残党趁虚而入，在沈砚与玩家的联合拦截下彻底溃散。',
+    completionHint: '依次查明记录中断点、拦截蚀痕会残余冲突、观测断层异常并与宁微确立中断调查结论后领取奖励。',
+    settlementText: '中断调查结论正式入档：拒绝将历史空白简单归咎为单一袭击，亦确认蚀痕会绝非终极幕后黑手。',
+    stageCutscene:
+      '最后几名蚀痕会残党丢下残破的盗掘法器仓皇遁入外围灰雾，再无重整旗鼓的可能。沈砚收剑而立，目光投向记录核心中大片空白的断代页：『外围的杂音清干净了，现在该直面真正横在前面的那道界限了。』',
+    stageDialogues: [
+      {
+        npcId: 'npc_v11_shen_yan',
+        stepLabel: 'Ch5-05 蚀痕会彻底溃散（沈砚 · onAccept）',
+        lines: [
+          '沈砚：「蚀痕会那帮残党根本不懂观测体系在记什么，只是贪心又短视的盗掘徒。清理掉他们，本卷的外围势力线也就彻底结束了。」',
+        ],
+      },
+      {
+        npcId: 'npc_v11_ning_wei',
+        stepLabel: 'Ch5-05 保留历史留白（宁微 · onClaim）',
+        lines: [
+          '宁微：「我们绝不能臆断所有调查者都遭高原灭口——历史留白本身就是最真实的证据。接下来去边界石碑，由你和沈砚核验最终源头外围调查结论。」',
+        ],
+      },
+    ],
     reqRealmIndex: 27,
     modId: MOD_ID,
     objectives: [
-      { type: 'talk', targetId: 'npc_v11_ning_wei', targetName: '与宁微确立源头调查结论证据链', required: 1 },
+      { type: 'explore', targetId: 'node_xi_m16_interrupted_logs', targetName: '追查观测记录中断点、不同设施停运年代差与历史留白', required: 1 },
+      { type: 'explore', targetId: 'node_xi_m16_scar_cult_remnant_clash', targetName: '阻止蚀痕会残余成员破坏观测设施与窃取资料（完成蚀痕会原创势力线收束）', required: 1 },
+      { type: 'plot_flag', targetId: 'flag_xi_ch5_m16_gap_observed', targetName: '观测记录断层处的不可复现历史异常', required: 1 },
+      { type: 'talk', targetId: 'npc_v11_ning_wei', targetName: '与宁微确立『中断调查结论』（保留多种可能，不强行归因于单一袭击）', required: 1 },
     ],
     rewards: {
       cultivationXp: 2.4e16,
       spiritStones: 19000,
-      plotFlags: ['flag_xi_prep_source_conclusion'],
+      plotFlags: ['flag_xi_ch5_interrupted_investigation'],
     },
   },
   {
@@ -6457,17 +7089,37 @@ export const VOLUME11_QUESTS: QuestDefinition[] = [
     stageCode: 'Ch5-06',
     giverNpcId: 'npc_v11_shen_yan',
     prereqQuestId: 'q_v11_ch5_05_interrupted_survey',
+    requiredPlotFlags: ['flag_xi_ch5_interrupted_investigation'],
     description:
-      '确证终极禁区封界（XI-M17）不属于本卷常规越界范围，严守只读观测原则。领奖后开放 XI-M17 终极禁区外围受限参照区。',
+      '测试已恢复外围观测体系在深层封印界限前的强干扰反应，确立源头外围调查结论（终局前置四 flag_xi_prep_source_conclusion）与 XI-M17 只读参照边界。',
+    summaryBrief:
+      '测试已恢复的外围观测体系在深层界限处的强干扰反应，确立源头外围调查结论（终局前置四）与不越界原则，完成 CH5-07 全部四项终局准备校验。',
+    backgroundLore:
+      '当观测体系试图穿透外围过渡带时，所有读数都在一道无形的法则边界前骤然受阻。四人达成共识：今世探索者只能在封印之外查证历史与回响，既无权跨越终极禁区，也不能替代原著先贤改写终极战争。',
+    completionHint: '完成 M16 边界校验碑勘测、记录边界干扰异常并与沈砚签署不越界确认后领取奖励；四项终局前置齐全后开启 CH5-07。',
+    settlementText: '终局前置四 source_investigation_conclusion 正式成立！四项独立终局准备均已齐备，XI-M17 严格维持受限只读参照权限。',
+    stageCutscene:
+      '观测光束在深渊边界前折散成漫天星屑，界碑上古旧的警示铭文静静亮起。沈砚、宁微与公输朔并肩停步于界线之内——越过此线非本卷之责，而在此线之内，最后的观测已经准备就绪。',
+    stageDialogues: [
+      {
+        npcId: 'npc_v11_shen_yan',
+        stepLabel: 'Ch5-06 边界确认与四前置收口（沈砚 · onClaim）',
+        lines: [
+          '沈砚：「终极禁区外围（M17）只作远眺参照，绝不越雷池半步。历史总考、异常对照、四座设施与源头调查结论四项准备已全部核验无误——下一步便启动外围观测体系。」',
+        ],
+      },
+    ],
     reqRealmIndex: 27,
     modId: MOD_ID,
     objectives: [
-      { type: 'talk', targetId: 'npc_v11_shen_yan', targetName: '与沈砚签署终极禁区封印边界不越界确认', required: 1 },
+      { type: 'explore', targetId: 'node_xi_m16_boundary_audit_pillar', targetName: '在 M16 边界校验碑测试外围观测极限并确认不可越过的封印界限', required: 1 },
+      { type: 'plot_flag', targetId: 'flag_xi_ch5_m16_boundary_observed', targetName: '记录外围观测逼近深层边界时的强干扰回响', required: 1 },
+      { type: 'talk', targetId: 'npc_v11_shen_yan', targetName: '与沈砚、宁微、公输朔共同确认源头外围调查结论与 M17 只读边界（形成终局前置四）', required: 1 },
     ],
     rewards: {
       cultivationXp: 2.5e16,
       spiritStones: 19500,
-      plotFlags: ['flag_xi_m17_boundary_confirmed'],
+      plotFlags: ['flag_xi_prep_source_conclusion', 'flag_xi_m17_boundary_confirmed'],
     },
   },
   {
@@ -6485,11 +7137,29 @@ export const VOLUME11_QUESTS: QuestDefinition[] = [
       'flag_xi_prep_source_conclusion',
     ],
     description:
-      '四项终局准备齐备，古代观测体系启动并引动高原回响——独立终局投影已于源头回响之地显现（XI-E15 始祖投影降临）。',
+      '四项独立终局准备齐备后在线手动启动古代观测体系，引动跨纪元回响重叠——【高原始祖·无名投影】降临 M16 外围（XI-E15，严格禁止离线自动启动）。',
+    summaryBrief:
+      '四项终局前置齐全后手动启动 M16 古代观测体系，引发跨纪元回响重叠，一道身份未知的【高原始祖·无名投影】于外围降临。',
+    backgroundLore:
+      '观测主阵满载运转的一瞬，前四篇汇集的跨纪元记录同时震鸣，远方不可触及的深域投下一道冷寂无名的远距离投影。它既非始祖本体，也未显露名号与过往，却携带着远超外围一切生灵的法则压迫。',
+    completionHint: '确认四项终局前置均已达成后，在线手动启动 M16 观测体系并与沈砚对话领取奖励，解锁终局投影挑战权限。',
+    settlementText: '【高原始祖·无名投影】已降临于源头回响之地外围（XI-E15）。此战对象仅为远距离无名投影，战败绝不清除四项前置与历史成果。',
+    stageCutscene:
+      '四座外围设施轰然共鸣，苍灰天穹被一道无法辨识面容的巨大虚影撕开刹那的静默。宁微死死护住史册，公输朔稳住阵列核心，沈砚横剑低喝：『不是本体——只是跨越无尽距离投落的一道无名投影！守住阵眼，击退它！』',
+    stageDialogues: [
+      {
+        npcId: 'npc_v11_shen_yan',
+        stepLabel: 'Ch5-07 投影降临授权（沈砚 · onClaim）',
+        lines: [
+          '沈砚：「投影已经锁定在 M16 外围观测场内。就算一时受挫也无妨，四项前置和全部史料都会稳稳保留——整备好道兵与抗蚀准备，去击退它吧！」',
+        ],
+      },
+    ],
     reqRealmIndex: 27,
     modId: MOD_ID,
     objectives: [
-      { type: 'talk', targetId: 'npc_v11_shen_yan', targetName: '与沈砚启动最终观测并迎候投影降临', required: 1 },
+      { type: 'explore', targetId: 'node_xi_m16_activate_obs_system', targetName: '四项终局前置齐备后，在线手动启动 M16 古代外围观测体系（禁止离线自动启动）', required: 1 },
+      { type: 'talk', targetId: 'npc_v11_shen_yan', targetName: '与沈砚确认观测体系异动并迎候【高原始祖·无名投影】降临', required: 1 },
     ],
     rewards: {
       cultivationXp: 2.6e16,
@@ -6505,13 +7175,44 @@ export const VOLUME11_QUESTS: QuestDefinition[] = [
     stageCode: 'Ch5-08',
     giverNpcId: 'npc_v11_shen_yan',
     prereqQuestId: 'q_v11_ch5_07_plateau_echo',
+    requiredPlotFlags: [
+      'flag_xi_prep_history_audit',
+      'flag_xi_prep_anomaly_matrix',
+      'flag_xi_prep_facility_restored',
+      'flag_xi_prep_source_conclusion',
+      'flag_xi_e15_projection_descended',
+    ],
     description:
-      '在 XI-M16 源头回响之地击退终局投影并强行显现诡异高原坐标（XI-E16 高原坐标显现）。严格界定：击杀投影绝非击败始祖本体，亦不进入诡异高原。',
+      '在 M16 授权终局事件中击败【高原始祖·无名投影】（XI-15 固定数值），借投影消散余波一次性封存『诡异高原坐标』（XI-E16）并收束第十一卷主线；绝不解锁高原地图或解除既有封印。',
+    summaryBrief:
+      '击败【高原始祖·无名投影】后，借助投影消散余波与古代观测体系共鸣，强行显现并封存『诡异高原坐标』，完成第十一卷《上苍之上·诡异源头》阶段性终章。',
+    backgroundLore:
+      '无名投影在道果余威中崩解，溃散的法则波动反向击穿了观测主阵的最后一层静默盲区，在记录核心上烙下一组冷峻的深域坐标。观测设施随之抵达承受极限，沈砚、宁微、公输朔各自归位守望——坐标已经显现，但封印依旧完好。',
+    completionHint: '先在授权终局战斗中击败【高原始祖·无名投影】，随后在观测核心封存显现的高原坐标并与沈砚对话领取奖励，即可完成第十一卷主线。',
+    settlementText:
+      '第十一卷《上苍之上·诡异源头》圆满收束：诡异高原坐标已永久归档于当前槽位。坐标显现仅代表确立更深层方向，不代表进入高原或解除任何终极封印。',
+    stageCutscene:
+      '无名投影化作漫天灰烬消散，四座古观测台在剧烈震颤中同时吐出一道冰冷而清晰的坐标铭文，旋即归于低功耗沉寂。宁微合上终卷史录，公输朔轻抚发烫的阵盘，沈砚望向茫茫远方：『坐标我们拿到了。至于那片高原本身——就留给属于它的时代与未来吧。』',
+    stageDialogues: [
+      {
+        npcId: 'npc_v11_shen_yan',
+        stepLabel: 'Ch5-08 拾烬盟全卷收束（沈砚 · onClaim）',
+        lines: [
+          '沈砚：「拾烬盟的能力到此为止，更深处的险域不是外围调查队该擅闯的地方。坐标已归档，封印依旧完好——道友，第十一卷这一程，多谢并肩同行。」',
+        ],
+      },
+    ],
     reqRealmIndex: 27,
     modId: MOD_ID,
     objectives: [
-      { type: 'boss', targetId: V11_FINAL_BOSS_ID, targetName: '击退 XI-M16 终局源头投影', required: 1 },
-      { type: 'talk', targetId: 'npc_v11_shen_yan', targetName: '与沈砚确认显现的诡异高原坐标', required: 1 },
+      { type: 'boss', targetId: XI_PROJECTION_BOSS_ID, targetName: '在 M16 授权终局事件中击败【高原始祖·无名投影】（XI-15 固定数值）', required: 1 },
+      {
+        type: 'explore',
+        targetId: 'node_xi_m16_manifest_plateau_coords',
+        targetName: '借投影消散余波于观测体系强行捕获并封存『诡异高原坐标』（仅执行一次，不解锁高原地图）',
+        required: 1,
+      },
+      { type: 'talk', targetId: 'npc_v11_shen_yan', targetName: '与沈砚、宁微、公输朔完成第十一卷终章收束与坐标归档', required: 1 },
     ],
     rewards: {
       cultivationXp: 3.0e16,

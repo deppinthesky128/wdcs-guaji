@@ -173,6 +173,16 @@ export function isNodePrereqMet(
   }
 
   if (!options?.ignoreItemsAndKills) {
+    if (
+      node.requiredDefeatedBossId &&
+      !state.defeatedBosses.includes(node.requiredDefeatedBossId)
+    ) {
+      const mobName =
+        getDisplayMonster(state, node.requiredDefeatedBossId)?.name ??
+        MONSTERS[node.requiredDefeatedBossId]?.name ??
+        node.requiredDefeatedBossId;
+      missingReasons.push(`需先在授权战斗中击败【${mobName}】`);
+    }
     // Non-repeatable kill gates check codex / defeatedBosses
     if (node.requiredKills && !node.repeatable) {
       const kills = state.codex.monsters[node.requiredKills.monsterId] ?? 0;

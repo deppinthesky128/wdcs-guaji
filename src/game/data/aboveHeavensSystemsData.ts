@@ -20,6 +20,8 @@ export const V11_SAFE_HUB_MAP_ID = 'v11_above_sanctuary_anchor';
 export const XI_M17_MAP_ID = 'xi_m17_ultimate_forbidden_periphery';
 export const V11_FINAL_BOSS_ID = 'v11_boss_source_reflection';
 export const V11_HIDDEN_BOSS_ID = 'v11_boss_beginningless_shadow';
+export const XI_PROJECTION_BOSS_ID = 'boss_xi_plateau_nameless_projection';
+export const XI_COORDINATE_RESULT_ID = 'result_xi_e16_weird_plateau_coordinates';
 
 export interface V11KeyEventDef {
   id: string;
@@ -792,7 +794,7 @@ export const V11_SHOP_ITEMS: V11ShopItemDef[] = [
 
 export interface XiAnomalyDef {
   id: string;
-  chapter?: 1 | 2 | 3 | 4;
+  chapter?: 1 | 2 | 3 | 4 | 5;
   mapId: string;
   nodeId: string;
   title: string;
@@ -1098,16 +1100,77 @@ export const XI_CH4_ANOMALIES: XiAnomalyDef[] = [
   },
 ];
 
+export const XI_CH5_ANOMALIES: XiAnomalyDef[] = [
+  {
+    id: 'anom_xi_m16_source_resonance',
+    chapter: 5,
+    mapId: 'xi_m16_source_echo_land',
+    nodeId: 'node_xi_m16_five_band_anomaly_matrix',
+    title: '源头外围跨频回响异常',
+    anomalyType: 'spatial',
+    linkedClueId: 'clue_xi_m16_five_band_anomalies',
+    requiredForMainline: true,
+    observationSummary:
+      'M16 环形古台外围存在周期性空间回响，其频段可同时与 M04、M09、M13、M14 的部分旧录产生微弱共鸣。',
+    identificationSummary:
+      '确认为『spatial』空间型外围异常，纳入全卷五大区段异常对照矩阵，标注『相似不等于同源』。',
+    investigationSummary:
+      '深度采样证实该回响仅在 M16 外围过渡带可测，未形成可通行裂隙，也不提供高原坐标。',
+    allowedStrategies: ['purify', 'seal', 'suppress', 'study', 'bypass'],
+    optionalSealSuppressCost: { itemId: 'mat_v11_origin_rune_plate', count: 2 },
+    grantsPlotFlagOnObserve: 'flag_xi_ch5_m16_resonance_observed',
+  },
+  {
+    id: 'anom_xi_m16_broken_record_gap',
+    chapter: 5,
+    mapId: 'xi_m16_source_echo_land',
+    nodeId: 'node_xi_m16_interrupted_logs',
+    title: '观测中断历史断层异常',
+    anomalyType: 'historical',
+    linkedClueId: 'clue_xi_m16_interrupted_investigation',
+    requiredForMainline: true,
+    observationSummary:
+      'M16 停运日志石匣周围浮现出无法复现的残缺观测读数，每当试图补全断代时间便自动归零。',
+    identificationSummary:
+      '确认为『historical』历史型异常，反映古代观测活动在不同时期中断与主动封存留下的信息空白。',
+    investigationSummary:
+      '观测确认该异常不能推导出『所有调查者均遭同一势力灭口』，必须作为客观历史空白保留。',
+    allowedStrategies: ['purify', 'seal', 'suppress', 'study', 'bypass'],
+    optionalSealSuppressCost: { itemId: 'mat_v11_origin_rune_plate', count: 2 },
+    grantsPlotFlagOnObserve: 'flag_xi_ch5_m16_gap_observed',
+  },
+  {
+    id: 'anom_xi_m16_boundary_interference',
+    chapter: 5,
+    mapId: 'xi_m16_source_echo_land',
+    nodeId: 'node_xi_m16_boundary_audit_pillar',
+    title: '深层封界外围强干扰异常',
+    anomalyType: 'sealing',
+    linkedClueId: 'clue_xi_m16_unpassable_boundary',
+    requiredForMainline: true,
+    observationSummary:
+      '当外围观测设施朝向 M17 终极禁区外围校准时，边界校验碑前出现不可穿透的法则静默干扰带。',
+    identificationSummary:
+      '确认为『sealing』封印型外围异常，标志着本卷不可越过的安全止步线。',
+    investigationSummary:
+      '研究确认该干扰带完整护持着终极禁区封印，绝不可通过任何异常处理策略将其净化或解除。',
+    allowedStrategies: ['purify', 'seal', 'suppress', 'study', 'bypass'],
+    optionalSealSuppressCost: { itemId: 'mat_v11_origin_rune_plate', count: 2 },
+    grantsPlotFlagOnObserve: 'flag_xi_ch5_m16_boundary_observed',
+  },
+];
+
 export const XI_ALL_ANOMALIES: XiAnomalyDef[] = [
   ...XI_CH1_ANOMALIES,
   ...XI_CH2_ANOMALIES,
   ...XI_CH3_ANOMALIES,
   ...XI_CH4_ANOMALIES,
+  ...XI_CH5_ANOMALIES,
 ];
 
 export interface XiFacilityDef {
   id: string;
-  chapter?: 1 | 2 | 3 | 4;
+  chapter?: 1 | 2 | 3 | 4 | 5;
   name: string;
   mapId: string;
   nodeId: string;
@@ -1325,11 +1388,79 @@ export const XI_CH4_FACILITIES: XiFacilityDef[] = [
   },
 ];
 
+export const XI_CH5_FACILITIES: XiFacilityDef[] = [
+  {
+    id: 'xi_fac_m16_obs_main_array',
+    chapter: 5,
+    name: 'M16 观测主阵',
+    mapId: 'xi_m16_source_echo_land',
+    nodeId: 'node_xi_m16_restore_main_array',
+    maxStage: 1,
+    restoresFullCiv: false,
+    summary:
+      '公输朔恢复的外围观测主阵（仅支持外围异常长基线观测与 Ch5-07 满载回响启动；严禁直接定位高原坐标或触及 M17 封印）。',
+    costItems: [
+      { itemId: 'mat_v11_origin_rune_plate', count: 4 },
+      { itemId: 'mat_v11_seal_core_shard', count: 2 },
+    ],
+    grantsPlotFlag: 'flag_fac_m16_main_array_restored',
+  },
+  {
+    id: 'xi_fac_m16_history_record_core',
+    chapter: 5,
+    name: 'M16 历史记录核心',
+    mapId: 'xi_m16_source_echo_land',
+    nodeId: 'node_xi_m16_restore_history_core',
+    maxStage: 1,
+    restoresFullCiv: false,
+    summary:
+      '有限恢复的跨纪元档案读取核心，专责校验前四篇与 M16 档案及停运日志留白（不篡改任何原始证词）。',
+    costItems: [
+      { itemId: 'mat_v11_pure_jade_ash', count: 6 },
+      { itemId: 'mat_v11_sky_gold_grain', count: 4 },
+    ],
+    grantsPlotFlag: 'flag_fac_m16_history_core_restored',
+  },
+  {
+    id: 'xi_fac_m16_echo_calibrator',
+    chapter: 5,
+    name: 'M16 回响校准设施',
+    mapId: 'xi_m16_source_echo_land',
+    nodeId: 'node_xi_m16_restore_echo_calibrator',
+    maxStage: 1,
+    restoresFullCiv: false,
+    summary:
+      '统一五大区段异常观测频谱并稳控外部干扰（击败无名投影后方可一次性稳定捕获高原坐标拓片，严禁绕过前置或解锁高原地图）。',
+    costItems: [
+      { itemId: 'mat_v11_weird_mist_crystal', count: 4 },
+      { itemId: 'mat_v11_origin_rune_plate', count: 2 },
+    ],
+    grantsPlotFlag: 'flag_fac_m16_echo_calibrator_restored',
+  },
+  {
+    id: 'xi_fac_m16_archive_aggregator',
+    chapter: 5,
+    name: 'M16 资料汇集设施',
+    mapId: 'xi_m16_source_echo_land',
+    nodeId: 'node_xi_m16_restore_archive_aggregator',
+    maxStage: 1,
+    restoresFullCiv: false,
+    summary:
+      '整合 M13–M16 外围观测资料与四设施验收状态（不依赖新货币，亦不强制要求五大文明全恢复）。',
+    costItems: [
+      { itemId: 'mat_v11_sky_gold_grain', count: 4 },
+      { itemId: 'mat_v11_pure_jade_ash', count: 4 },
+    ],
+    grantsPlotFlag: 'flag_fac_m16_archive_aggregator_restored',
+  },
+];
+
 export const XI_ALL_FACILITIES: XiFacilityDef[] = [
   ...XI_CH1_FACILITIES,
   ...XI_CH2_FACILITIES,
   ...XI_CH3_FACILITIES,
   ...XI_CH4_FACILITIES,
+  ...XI_CH5_FACILITIES,
 ];
 
 export interface XiFiveCivilizationDef {
@@ -1438,11 +1569,13 @@ export type XiClueCompareId =
   | 'xi_ch3_compare_history_confusion'
   | 'xi_ch3_compare_farther_shore'
   | 'compare_xi_ch4_cross_region_echo'
-  | 'compare_xi_ch4_beyond_synthesis';
+  | 'compare_xi_ch4_beyond_synthesis'
+  | 'compare_xi_ch5_grand_history'
+  | 'compare_xi_ch5_anomaly_matrix';
 
 export interface XiClueCompareDef {
   id: XiClueCompareId;
-  chapter?: 1 | 2 | 3 | 4;
+  chapter?: 1 | 2 | 3 | 4 | 5;
   stageCode: string;
   title: string;
   requiredClueIds: string[];
@@ -1622,11 +1755,47 @@ export const XI_CH4_CLUE_COMPARES: XiClueCompareDef[] = [
   },
 ];
 
+export const XI_CH5_CLUE_COMPARES: XiClueCompareDef[] = [
+  {
+    id: 'compare_xi_ch5_grand_history',
+    chapter: 5,
+    stageCode: 'Ch5-02',
+    title: '《上苍外围历史总考》五类证据综合考证',
+    requiredClueIds: [
+      'clue_xi_m16_echo_land_initial',
+      'clue_xi_m16_grand_history_audit',
+      'clue_xi_m14_three_emperors_activity',
+      'clue_xi_m15_pollen_empress_legacy',
+    ],
+    grantsPlotFlag: 'flag_xi_ch5_compare_grand_history_done',
+    revisionClueIds: ['clue_xi_m16_grand_history_audit'],
+    revisionNote:
+      '五类核心证据交叉核验完成：五大文明彼此独立、黑暗战争不能解释全部异常、三帝观测与花粉帝主动进攻高原并陨落于高原之外属各自独立史实；跨纪元记录存在深层联系，但未证实的统一组织与终极因果全部如实留白。',
+    confidence: 'verified',
+  },
+  {
+    id: 'compare_xi_ch5_anomaly_matrix',
+    chapter: 5,
+    stageCode: 'Ch5-03',
+    title: '全卷五大区段跨区域异常对照考证',
+    requiredClueIds: [
+      'clue_xi_m14_cross_region_anomalies',
+      'clue_xi_m16_five_band_anomalies',
+    ],
+    grantsPlotFlag: 'flag_xi_ch5_compare_anomaly_matrix_done',
+    revisionClueIds: ['clue_xi_m16_five_band_anomalies'],
+    revisionNote:
+      'M01–M04、M05–M09、M10–M13、M14–M15 与 M16 五大区段频谱并列核验完成：确认跨年代异常存在可复现的共振关联，同时严格保留『相似不等于同源、现象关联不等于因果确定』边界，且未直接产出诡异高原位置。',
+    confidence: 'contested',
+  },
+];
+
 export const XI_ALL_CLUE_COMPARES: XiClueCompareDef[] = [
   ...XI_CH1_CLUE_COMPARES,
   ...XI_CH2_CLUE_COMPARES,
   ...XI_CH3_CLUE_COMPARES,
   ...XI_CH4_CLUE_COMPARES,
+  ...XI_CH5_CLUE_COMPARES,
 ];
 
 export interface XiCh4HistoricalEventDef {
@@ -1720,3 +1889,174 @@ export const XI_CH4_HISTORICAL_EVENTS: XiCh4HistoricalEventDef[] = [
     ],
   },
 ];
+
+export interface XiEndgamePrerequisiteDef {
+  semanticKey:
+    | 'history_total_review'
+    | 'cross_region_anomaly_comparison'
+    | 'ancient_observation_system_restored'
+    | 'source_investigation_conclusion';
+  label: string;
+  sourcePlotFlag: string;
+  producingStage: 'Ch5-02' | 'Ch5-03' | 'Ch5-04' | 'Ch5-06';
+  producingQuestId: string;
+  keyEventId: string | null;
+  requiredClueIds?: string[];
+  requiredCompareId?: XiClueCompareId;
+  requiredAnomalyId?: string;
+  requiredFacilityIds?: string[];
+  requiredNodeId?: string;
+  requiredPriorFlags?: string[];
+  requiredNpcIds: string[];
+}
+
+export const XI_CH5_ENDGAME_PREREQUISITES: readonly XiEndgamePrerequisiteDef[] = [
+  {
+    semanticKey: 'history_total_review',
+    label: '历史总考',
+    sourcePlotFlag: 'flag_xi_prep_history_audit',
+    producingStage: 'Ch5-02',
+    producingQuestId: 'q_v11_ch5_02_gather_history',
+    keyEventId: 'XI-E13',
+    requiredClueIds: [
+      'clue_xi_m01_ember_cataclysm',
+      'clue_xi_m03_palace_dilu',
+      'clue_xi_m14_three_emperors_activity',
+      'clue_xi_m15_pollen_empress_legacy',
+      'clue_xi_m16_echo_land_initial',
+    ],
+    requiredCompareId: 'compare_xi_ch5_grand_history',
+    requiredNodeId: 'node_xi_m16_history_convergence_desk',
+    requiredNpcIds: ['npc_v11_ning_wei'],
+  },
+  {
+    semanticKey: 'cross_region_anomaly_comparison',
+    label: '跨区域异常对照',
+    sourcePlotFlag: 'flag_xi_prep_anomaly_matrix',
+    producingStage: 'Ch5-03',
+    producingQuestId: 'q_v11_ch5_03_anomaly_comparison',
+    keyEventId: null,
+    requiredAnomalyId: 'anom_xi_m16_source_resonance',
+    requiredCompareId: 'compare_xi_ch5_anomaly_matrix',
+    requiredNodeId: 'node_xi_m16_five_band_anomaly_matrix',
+    requiredNpcIds: ['npc_v11_ning_wei', 'npc_v11_gongshu_shuo'],
+  },
+  {
+    semanticKey: 'ancient_observation_system_restored',
+    label: '古代观测设施恢复',
+    sourcePlotFlag: 'flag_xi_prep_facility_restored',
+    producingStage: 'Ch5-04',
+    producingQuestId: 'q_v11_ch5_04_observation_system',
+    keyEventId: 'XI-E14',
+    requiredFacilityIds: [
+      'xi_fac_m16_obs_main_array',
+      'xi_fac_m16_history_record_core',
+      'xi_fac_m16_echo_calibrator',
+      'xi_fac_m16_archive_aggregator',
+    ],
+    requiredNpcIds: ['npc_v11_gongshu_shuo'],
+  },
+  {
+    semanticKey: 'source_investigation_conclusion',
+    label: '源头调查结论',
+    sourcePlotFlag: 'flag_xi_prep_source_conclusion',
+    producingStage: 'Ch5-06',
+    producingQuestId: 'q_v11_ch5_06_unpassable_boundary',
+    keyEventId: null,
+    requiredPriorFlags: [
+      'flag_xi_prep_history_audit',
+      'flag_xi_prep_anomaly_matrix',
+      'flag_xi_prep_facility_restored',
+      'flag_xi_ch5_interrupted_investigation',
+    ],
+    requiredClueIds: ['clue_xi_m16_unpassable_boundary'],
+    requiredNodeId: 'node_xi_m16_boundary_audit_pillar',
+    requiredNpcIds: ['npc_v11_shen_yan'],
+  },
+] as const;
+
+export const XI_CH5_PROJECTION_NUMERICAL_ANCHOR = {
+  bossId: XI_PROJECTION_BOSS_ID,
+  name: '高原始祖·无名投影',
+  hp: 5e23,
+  atk: 1.2e22,
+  def: 4.5e22,
+  critDmgReduction: 0.985,
+  v11HardMaxHitPct: 0.035,
+  hardCapDamagePerHit: 1.75e22,
+  minimumHitsToDefeat: 29,
+  legacyBossPreservedUntouched: V11_FINAL_BOSS_ID,
+} as const;
+
+export interface XiCh5WorldEventDef {
+  eventId: string;
+  title: string;
+  category: string;
+  mapEntry: string;
+  entryNodeId: string;
+  triggerCondition: string;
+  playerKnowledgeGained: string;
+  forbiddenConclusions: string[];
+}
+
+export const XI_CH5_WORLD_EVENTS: XiCh5WorldEventDef[] = [
+  {
+    eventId: 'evt_xi_ch5_scar_cult_collapse',
+    title: '蚀痕会残余溃散与势力线收束',
+    category: '原创对立势力收束',
+    mapEntry: 'xi_m16_source_echo_land',
+    entryNodeId: 'node_xi_m16_scar_cult_remnant_clash',
+    triggerCondition: 'CH5-05 拦截蚀痕会残余成员破坏 M16 外围观测设施',
+    playerKnowledgeGained:
+      '确认蚀痕会因误判异常力量与内部争利彻底丧失组织能力，正式完成该原创势力线的本卷收束。',
+    forbiddenConclusions: [
+      '不得将蚀痕会设定为诡异高原附属组织',
+      '不得将蚀痕会设定为终极幕后黑手',
+    ],
+  },
+  {
+    eventId: 'evt_xi_ch5_nameless_projection_arrival',
+    title: 'XI-E15｜高原始祖·无名投影降临',
+    category: '终局投影事件',
+    mapEntry: 'xi_m16_source_echo_land',
+    entryNodeId: 'node_xi_m16_activate_obs_system',
+    triggerCondition: 'CH5-07 四项独立终局前置齐全且玩家在线手动启动 M16 外围观测体系',
+    playerKnowledgeGained:
+      '外围观测体系满载运行引动跨纪元回响重叠，一道身份未知的远距离无名投影显现于 M16 外围。',
+    forbiddenConclusions: [
+      '不得将投影本体化',
+      '不得编造具体始祖身份或未公开原著历史',
+      '不得允许离线或绕过四项前置触发',
+    ],
+  },
+  {
+    eventId: 'evt_xi_ch5_plateau_coords_manifested',
+    title: 'XI-E16｜诡异高原坐标显现',
+    category: '第十一卷终局成果',
+    mapEntry: 'xi_m16_source_echo_land',
+    entryNodeId: 'node_xi_m16_manifest_plateau_coords',
+    triggerCondition: 'CH5-08 合法击败 boss_xi_plateau_nameless_projection 后，在线完成一次性坐标封存',
+    playerKnowledgeGained:
+      '借助投影溃散余波强行显现并保存诡异高原坐标，确立更深层调查方向，第十一卷主线圆满完结。',
+    forbiddenConclusions: [
+      '坐标显现不等于进入诡异高原',
+      '坐标显现不等于解除 aboveHeavensSealed 或 ultimateCoreDeepSealed',
+      '不开放 M17 深层，不触发后续原著终极战争',
+    ],
+  },
+  {
+    eventId: 'evt_xi_ch5_pickembers_epilogue',
+    title: '拾烬盟三人全卷收束',
+    category: '原创人物收束',
+    mapEntry: 'xi_m16_source_echo_land',
+    entryNodeId: 'node_xi_m16_manifest_plateau_coords',
+    triggerCondition: 'CH5-08 领取完成（claimed）',
+    playerKnowledgeGained:
+      '沈砚留守外围维护拾烬盟防线，宁微完成《上苍外围历史总考》，公输朔继续维护外围观测设施。',
+    forbiddenConclusions: [
+      '不得让原创人物替代玩家完成终局战斗',
+      '不得让原著人物（叶凡、狠人、无始、花粉帝、石昊等）打破既有原著保护边界',
+    ],
+  },
+];
+
