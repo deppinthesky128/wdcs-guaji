@@ -9144,8 +9144,8 @@ test('Stage 15 Test 192: Map Prerequisite Chain Enforcement, Vanilla Mod-OFF Ind
   assert.equal(vanilla.unlockedMaps.includes('sea_of_realms'), true);
 });
 
-test('Stage 15 Test 193: All 464 Exploration Nodes Complete Cleanly Through Real Runtime Handlers (Including Vol 11 Ch1-Ch5 Nodes)', () => {
-  assert.equal(EXPLORATION_NODES.length, 464);
+test('Stage 15 Test 193: All 492 Exploration Nodes Complete Cleanly Through Real Runtime Handlers (Including Vol 11 Ch1-Ch5 + P2-F1 Nodes)', () => {
+  assert.equal(EXPLORATION_NODES.length, 492);
   for (const node of EXPLORATION_NODES) {
     const state = createInitialGameState(`节点闭环-${node.id}`);
     toggleModPack(state, 'perfect_zhetian', true);

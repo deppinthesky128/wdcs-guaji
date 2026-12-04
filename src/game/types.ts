@@ -907,6 +907,7 @@ export interface AchievementDefinition {
   conditionText: string;
   rewardCopper: number;
   rewardAttrPoints: number;
+  modId?: ModPackId;
 }
 
 export type ActiveActivity =
@@ -3586,6 +3587,23 @@ export interface XiCivilizationProgressEntry {
   discoveredNodeIds: string[];
 }
 
+export type XiRelicCategory = 'ancient' | 'treasure' | 'divine';
+
+export interface XiEraRelicRecord {
+  itemId: string;
+  code: string;
+  category: XiRelicCategory;
+  acquiredAt: number;
+  sourceId: string;
+}
+
+export interface XiCrossMapChainRecord {
+  chainId: string;
+  completedStations: string[];
+  firstCompletedAt?: number;
+  repeatClears: number;
+}
+
 export interface AboveHeavensState {
   enteredAt: number | null;
   currentChapter: number;
@@ -3637,6 +3655,12 @@ export interface AboveHeavensState {
     nodeId: 'node_xi_m16_manifest_plateau_coords';
     projectionDefeated: true;
   };
+  /** Decoupled permanent archive of acquired 54 Volume 11 Era Relics (never removed on inventory/sort/migration) */
+  xiEraRelics?: Record<string, XiEraRelicRecord>;
+  /** Data-driven tracking of 8 cross-map exploration chains (XI-X01..XI-X08) */
+  xiCrossMapChains?: Record<string, XiCrossMapChainRecord>;
+  /** Mod-isolated Volume 11 collection achievements (zero leak into vanilla state.achievements) */
+  xiCollectionAchievements?: string[];
   /** Canon boundary invariant: V11 only performs local sealing; never challenges/kills/rewrites canon ultimate true bodies */
   canonUltimateTrueBodiesUntouched: true;
   lastActionNote: string;

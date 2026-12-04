@@ -1,9 +1,16 @@
 import {
+  XI_CROSS_MAP_CHAINS,
+  XI_ERA_RELIC_BY_ITEM_ID,
+  XI_ERA_RELICS_META,
+} from '../data/aboveHeavensSystemsData';
+import {
   AboveHeavensState,
   GameState,
   ModPackSaveBucket,
   XiCivilizationKey,
   XiCivilizationProgressEntry,
+  XiCrossMapChainRecord,
+  XiEraRelicRecord,
 } from '../types';
 
 export const CURRENT_MOD_SCHEMA_VERSION = 9;
@@ -64,6 +71,9 @@ export function createDefaultAboveHeavensState(): AboveHeavensState {
       sourceInvestigationConclusion: false,
     },
     xiNamelessProjectionDefeated: false,
+    xiEraRelics: {},
+    xiCrossMapChains: {},
+    xiCollectionAchievements: [],
     canonUltimateTrueBodiesUntouched: true,
     lastActionNote: '循第十卷上苍通道坐标（flag_v11_above_heavens_coords）与仙王境门槛即可开启白玉锚界台。',
     logs: [],
@@ -121,6 +131,61 @@ export function cloneAboveHeavensState(src?: Partial<AboveHeavensState>): AboveH
       }
     }
   }
+  const clonedRelics: Record<string, XiEraRelicRecord> = {};
+  if (src.xiEraRelics && typeof src.xiEraRelics === 'object') {
+    for (const [itemId, rec] of Object.entries(src.xiEraRelics)) {
+      if (rec && typeof rec === 'object' && typeof rec.itemId === 'string') {
+        clonedRelics[itemId] = {
+          itemId: rec.itemId,
+          code: typeof rec.code === 'string' ? rec.code : XI_ERA_RELIC_BY_ITEM_ID[itemId]?.code ?? itemId,
+          category:
+            rec.category === 'ancient' || rec.category === 'treasure' || rec.category === 'divine'
+              ? rec.category
+              : XI_ERA_RELIC_BY_ITEM_ID[itemId]?.category ?? 'divine',
+          acquiredAt:
+            typeof rec.acquiredAt === 'number' && Number.isFinite(rec.acquiredAt)
+              ? rec.acquiredAt
+              : 0,
+          sourceId: typeof rec.sourceId === 'string' ? rec.sourceId : 'legacy',
+        };
+      }
+    }
+  }
+  const clonedChains: Record<string, XiCrossMapChainRecord> = {};
+  if (src.xiCrossMapChains && typeof src.xiCrossMapChains === 'object') {
+    for (const [cid, rec] of Object.entries(src.xiCrossMapChains)) {
+      if (rec && typeof rec === 'object') {
+        clonedChains[cid] = {
+          chainId: typeof rec.chainId === 'string' ? rec.chainId : cid,
+          completedStations: Array.isArray(rec.completedStations)
+            ? Array.from(
+                new Set(
+                  rec.completedStations.filter((nid): nid is string => typeof nid === 'string' && nid.length > 0)
+                )
+              )
+            : [],
+          firstCompletedAt:
+            typeof rec.firstCompletedAt === 'number' && Number.isFinite(rec.firstCompletedAt)
+              ? rec.firstCompletedAt
+              : undefined,
+          repeatClears:
+            typeof rec.repeatClears === 'number' && Number.isFinite(rec.repeatClears)
+              ? Math.max(0, Math.floor(rec.repeatClears))
+              : 0,
+        };
+      }
+    }
+  }
+  const clonedCollectionAchs = Array.isArray(src.xiCollectionAchievements)
+    ? Array.from(
+        new Set(
+          src.xiCollectionAchievements.filter(
+            (id): id is string => typeof id === 'string' && id.length > 0
+          )
+        )
+      )
+    : [];
+
   return {
     ...base,
     ...src,
@@ -167,13 +232,87 @@ export function cloneAboveHeavensState(src?: Partial<AboveHeavensState>): AboveH
     xiCoordinateManifestation: src.xiCoordinateManifestation
       ? { ...src.xiCoordinateManifestation }
       : undefined,
+    xiEraRelics: clonedRelics,
+    xiCrossMapChains: clonedChains,
+    xiCollectionAchievements: clonedCollectionAchs,
     canonUltimateTrueBodiesUntouched: true,
     logs: Array.isArray(src.logs) ? src.logs.slice(0, 60).map((l) => ({ ...l })) : [],
   };
 }
 
+export function computeV11UnlockedCollectionAchievementIds(ah: AboveHeavensState): string[] {
+  const ownedIds = new Set(Object.keys(ah.xiEraRelics ?? {}));
+  let ancientCount = 0;
+  let treasureCount = 0;
+  let divineCount = 0;
+  let milestoneCount = 0;
+  for (const meta of XI_ERA_RELICS_META) {
+    if (!ownedIds.has(meta.itemId)) continue;
+    if (meta.category === 'ancient') ancientCount += 1;
+    else if (meta.category === 'treasure') treasureCount += 1;
+    else if (meta.category === 'divine') divineCount += 1;
+    if (meta.sourceType === 'exploration_milestone') milestoneCount += 1;
+  }
+  const chainsDoneCount = XI_CROSS_MAP_CHAINS.filter((c) =>
+    Boolean(ah.xiCrossMapChains?.[c.chainId]?.firstCompletedAt)
+  ).length;
+
+  const next = new Set(ah.xiCollectionAchievements ?? []);
+  if (ancientCount >= 6) next.add('ach_xi_ancient_6');
+  if (treasureCount >= 12) next.add('ach_xi_treasure_12');
+  if (divineCount >= 36) next.add('ach_xi_divine_36');
+  if (ancientCount + treasureCount + divineCount >= 54) next.add('ach_xi_relics_54');
+  if (chainsDoneCount >= 8) next.add('ach_xi_cross_chains_8');
+  if (milestoneCount >= 16) next.add('ach_xi_special_explorations_16');
+  return Array.from(next);
+}
+
+export function backfillV11CollectionsFromLegacyData(
+  ah: AboveHeavensState,
+  itemIds: Iterable<string>,
+  completedNodes: readonly string[],
+  plotFlags: readonly string[],
+  now = Date.now()
+): void {
+  if (!ah.xiEraRelics) ah.xiEraRelics = {};
+  if (!ah.xiCrossMapChains) ah.xiCrossMapChains = {};
+
+  for (const itemId of itemIds) {
+    const meta = XI_ERA_RELIC_BY_ITEM_ID[itemId];
+    if (meta && !ah.xiEraRelics[itemId]) {
+      ah.xiEraRelics[itemId] = {
+        itemId: meta.itemId,
+        code: meta.code,
+        category: meta.category,
+        acquiredAt: now,
+        sourceId: 'legacy_backfill',
+      };
+    }
+  }
+
+  for (const chain of XI_CROSS_MAP_CHAINS) {
+    const completedStations = chain.stationNodeIds.filter((nid) => completedNodes.includes(nid));
+    const hasFlag = plotFlags.includes(chain.flagId);
+    const existing = ah.xiCrossMapChains[chain.chainId];
+    const allDone = completedStations.length === chain.stationNodeIds.length || hasFlag;
+    if (completedStations.length > 0 || hasFlag || existing) {
+      ah.xiCrossMapChains[chain.chainId] = {
+        chainId: chain.chainId,
+        completedStations: Array.from(
+          new Set([...(existing?.completedStations ?? []), ...completedStations])
+        ),
+        firstCompletedAt: existing?.firstCompletedAt ?? (allDone ? now : undefined),
+        repeatClears: existing?.repeatClears ?? 0,
+      };
+    }
+  }
+
+  ah.xiCollectionAchievements = computeV11UnlockedCollectionAchievementIds(ah);
+}
+
 /**
- * Explicit idempotent sequential schema migrator for ModPackSaveBucket (v1..8 -> v9).
+ * Explicit idempotent sequential schema migrator for ModPackSaveBucket (v1..8 -> v9)
+ * with idempotent P2-F1 Era Relics & Cross-Map Chains backfill.
  * - Strictly preserves V9 seaOfRealms.aboveHeavensSealed === true and V10 ultimateAncientLand.aboveHeavensSealed === true!
  * - Safe to invoke on dormant buckets inside state.modSaves as well as active restoration.
  */
@@ -204,6 +343,15 @@ export function migrateModSaveBucket(bucket: ModPackSaveBucket): ModPackSaveBuck
     next.aboveHeavens = cloneAboveHeavensState(next.aboveHeavens);
   }
 
+  if (next.aboveHeavens) {
+    backfillV11CollectionsFromLegacyData(
+      next.aboveHeavens,
+      next.modCodexItems ?? [],
+      next.exploration?.completedNodes ?? [],
+      next.lore?.plotFlags ?? []
+    );
+  }
+
   // Strictly preserve V9 & V10 historical seal invariants if present
   if (next.seaOfRealms) {
     next.seaOfRealms = { ...next.seaOfRealms, aboveHeavensSealed: true };
@@ -227,6 +375,17 @@ export function migrateGameStateModSchema(state: GameState): void {
   if (modRec) {
     if (modRec.enabled) {
       state.aboveHeavens = cloneAboveHeavensState(state.aboveHeavens);
+      const knownIds = new Set<string>([
+        ...(state.codex?.items ?? []),
+        ...state.inventory.map((it) => it.itemId),
+        ...(state.modSaves?.perfect_zhetian?.modCodexItems ?? []),
+      ]);
+      backfillV11CollectionsFromLegacyData(
+        state.aboveHeavens,
+        knownIds,
+        state.exploration?.completedNodes ?? [],
+        state.lore?.plotFlags ?? []
+      );
     }
     if ((modRec.schemaVersion ?? 0) < CURRENT_MOD_SCHEMA_VERSION) {
       modRec.schemaVersion = CURRENT_MOD_SCHEMA_VERSION;

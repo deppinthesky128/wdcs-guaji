@@ -30,7 +30,10 @@ import {
   PuzzleProgressEntry,
   SkillId,
 } from '../types';
-import { syncXiCh1ExplorationSideEffects } from './aboveHeavensSystem';
+import {
+  grantUniqueV11EraRelic,
+  syncXiCh1ExplorationSideEffects,
+} from './aboveHeavensSystem';
 import { syncAllWorldLore } from './characterAppearanceSystem';
 import {
   addItemToInventory,
@@ -367,7 +370,8 @@ export function getMapExplorationStatus(
 
 function grantExplorationRewards(
   state: GameState,
-  rewards: ExplorationNodeDefinition['rewards']
+  rewards: ExplorationNodeDefinition['rewards'],
+  sourceNodeId = 'exploration_node'
 ): string[] {
   const parts: string[] = [];
   if (rewards.copper) {
@@ -383,12 +387,12 @@ function grantExplorationRewards(
     parts.push(`修为 +${rewards.cultivationXp}`);
   }
   for (const it of rewards.items ?? []) {
-    if (
-      it.itemId.startsWith('relic_xi_') &&
-      (getItemCount(state, it.itemId) > 0 ||
-        state.codex.items.includes(it.itemId) ||
-        state.modSaves?.perfect_zhetian?.modCodexItems?.includes(it.itemId))
-    ) {
+    if (it.itemId.startsWith('relic_xi_')) {
+      const res = grantUniqueV11EraRelic(state, it.itemId, sourceNodeId);
+      if (res.granted) {
+        const dItem = getDisplayItem(state, it.itemId);
+        parts.push(`${dItem?.name ?? it.itemId}×1`);
+      }
       continue;
     }
     addItemToInventory(state, it.itemId, it.count);
@@ -455,7 +459,7 @@ function finalizeNodeCompletion(
     exp.discoveredMaps.push(node.mapId);
   }
 
-  const rewardParts = grantExplorationRewards(state, node.rewards);
+  const rewardParts = grantExplorationRewards(state, node.rewards, node.id);
 
   const mapDef = MAPS[node.mapId];
   const tracksRealmProgress =
@@ -480,9 +484,21 @@ function finalizeNodeCompletion(
   }
 
   const XI_MAP_60_MILESTONES: Record<string, { itemId: string; flag: string }> = {
+    xi_m01_ember_wasteland: {
+      itemId: 'relic_xi_dv01_ash_patrol_lamp',
+      flag: 'flag_xi_relic_dv01_acquired',
+    },
+    xi_m02_crimson_coast: {
+      itemId: 'relic_xi_dv02_crimson_tide_pearl',
+      flag: 'flag_xi_relic_dv02_acquired',
+    },
     xi_m03_ancient_palace_ruins: {
       itemId: 'relic_xi_dv03_rune_shard',
       flag: 'flag_xi_relic_dv03_acquired',
+    },
+    xi_m04_fractured_stone_plain: {
+      itemId: 'relic_xi_dv04_spatial_rift_nail',
+      flag: 'flag_xi_relic_dv04_acquired',
     },
     xi_m05_lost_sky_city: {
       itemId: 'relic_xi_dv05_artisan_seal',
@@ -528,6 +544,10 @@ function finalizeNodeCompletion(
       itemId: 'relic_xi_dv15_endless_ferry_lamp',
       flag: 'flag_xi_relic_dv15_acquired',
     },
+    xi_m16_source_echo_land: {
+      itemId: 'relic_xi_dv16_source_echo_instrument',
+      flag: 'flag_xi_relic_dv16_acquired',
+    },
   };
   const milestone = XI_MAP_60_MILESTONES[node.mapId];
   if (
@@ -536,12 +556,12 @@ function finalizeNodeCompletion(
     !state.lore.plotFlags.includes(milestone.flag)
   ) {
     grantPlotFlag(state, milestone.flag);
-    if (
-      getItemCount(state, milestone.itemId) === 0 &&
-      !state.codex.items.includes(milestone.itemId) &&
-      !state.modSaves?.perfect_zhetian?.modCodexItems?.includes(milestone.itemId)
-    ) {
-      addItemToInventory(state, milestone.itemId, 1);
+    const grantRes = grantUniqueV11EraRelic(
+      state,
+      milestone.itemId,
+      `milestone_${node.mapId}`
+    );
+    if (grantRes.granted) {
       const disp = getDisplayItem(state, milestone.itemId);
       rewardParts.push(`${disp?.name ?? milestone.itemId}×1`);
     }

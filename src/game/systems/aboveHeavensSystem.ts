@@ -5,8 +5,13 @@ import {
   XI_CH1_CLUE_COMPARES,
   XI_CH5_ENDGAME_PREREQUISITES,
   XI_COORDINATE_RESULT_ID,
+  XI_CROSS_MAP_CHAINS,
+  XI_ERA_RELIC_BY_ITEM_ID,
+  XI_ERA_RELICS_META,
   XI_M17_MAP_ID,
   XI_PROJECTION_BOSS_ID,
+  XI_SPECIAL_EXPLORATIONS,
+  VOLUME11_COLLECTION_ACHIEVEMENTS,
   V11_CORRUPTION_CRITICAL_THRESHOLD,
   V11_FINAL_BOSS_ID,
   V11_HIDDEN_BOSS_ID,
@@ -32,10 +37,13 @@ import {
   V11SourceRefinementId,
   XiAnomalyStrategy,
   XiCivilizationKey,
+  XiEraRelicRecord,
 } from '../types';
 import { addItemToInventory, getItemCount, removeItemFromInventory } from './inventorySystem';
 import {
+  backfillV11CollectionsFromLegacyData,
   cloneAboveHeavensState,
+  computeV11UnlockedCollectionAchievementIds,
   createDefaultAboveHeavensState,
   createDefaultXiCivilizationProgress,
 } from './modSaveMigration';
@@ -557,23 +565,222 @@ export function advanceXiAnomalyObservation(
   return { ok: true, message: msg };
 }
 
-function awardUniqueChainRelicIfReady(
+export function syncV11CollectionAchievements(
   state: GameState,
-  requiredNodeIds: string[],
-  flagId: string,
-  itemId: string
-): void {
-  const completed = state.exploration?.completedNodes ?? [];
-  if (!requiredNodeIds.every((nid) => completed.includes(nid))) return;
-  if (!state.lore.plotFlags.includes(flagId)) {
-    grantPlotFlag(state, flagId);
+  now = Date.now()
+): string[] {
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens) return [];
+  const ah = state.aboveHeavens;
+  const before = new Set(ah.xiCollectionAchievements ?? []);
+  const next = computeV11UnlockedCollectionAchievementIds(ah);
+  ah.xiCollectionAchievements = next;
+  const newlyUnlocked: string[] = [];
+  for (const achId of next) {
+    if (!before.has(achId)) {
+      newlyUnlocked.push(achId);
+      const def = VOLUME11_COLLECTION_ACHIEVEMENTS.find((a) => a.id === achId);
+      if (def) {
+        pushV11Log(state, 'node', `【上苍收藏成就达成】${def.title}（${def.conditionText}）`, now, 'gold');
+      }
+    }
   }
+  return newlyUnlocked;
+}
+
+export function grantUniqueV11EraRelic(
+  state: GameState,
+  itemId: string,
+  sourceId: string,
+  now = Date.now()
+): { granted: boolean; recorded: boolean; record?: XiEraRelicRecord } {
+  if (!isModEnabled(state, 'perfect_zhetian')) {
+    return { granted: false, recorded: false };
+  }
+  const meta = XI_ERA_RELIC_BY_ITEM_ID[itemId];
+  if (!meta) {
+    return { granted: false, recorded: false };
+  }
+  const ah = ensureAboveHeavensState(state);
+  if (!ah.xiEraRelics) ah.xiEraRelics = {};
+
+  const alreadyRecorded = Boolean(ah.xiEraRelics[itemId]);
+  if (!alreadyRecorded) {
+    ah.xiEraRelics[itemId] = {
+      itemId: meta.itemId,
+      code: meta.code,
+      category: meta.category,
+      acquiredAt: now,
+      sourceId,
+    };
+  }
+
+  let granted = false;
   if (
+    !alreadyRecorded &&
     getItemCount(state, itemId) === 0 &&
     !state.codex.items.includes(itemId) &&
     !state.modSaves?.perfect_zhetian?.modCodexItems?.includes(itemId)
   ) {
     addItemToInventory(state, itemId, 1);
+    granted = true;
+  } else if (!state.codex.items.includes(itemId)) {
+    state.codex.items.push(itemId);
+  }
+
+  syncV11CollectionAchievements(state, now);
+  return { granted, recorded: !alreadyRecorded, record: ah.xiEraRelics[itemId] };
+}
+
+export function syncV11EraRelicsFromInventoryAndCodex(
+  state: GameState,
+  now = Date.now()
+): void {
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens) return;
+  const ah = state.aboveHeavens;
+  const knownIds = new Set<string>([
+    ...(state.codex?.items ?? []),
+    ...state.inventory.map((it) => it.itemId),
+    ...(state.modSaves?.perfect_zhetian?.modCodexItems ?? []),
+  ]);
+  backfillV11CollectionsFromLegacyData(
+    ah,
+    knownIds,
+    state.exploration?.completedNodes ?? [],
+    state.lore?.plotFlags ?? [],
+    now
+  );
+  syncV11CollectionAchievements(state, now);
+}
+
+export interface XiEraRelicCollectionSummary {
+  ancientOwned: number;
+  ancientTotal: number;
+  treasureOwned: number;
+  treasureTotal: number;
+  divineOwned: number;
+  divineTotal: number;
+  totalOwned: number;
+  totalCount: number;
+  chainsCompleted: number;
+  chainsTotal: number;
+  specialExplorationsDone: number;
+  specialExplorationsTotal: number;
+  unlockedAchievements: string[];
+}
+
+export function getXiEraRelicCollectionSummary(
+  state: GameState
+): XiEraRelicCollectionSummary {
+  const chainsTotal = XI_CROSS_MAP_CHAINS.length;
+  const specialExplorationsTotal = XI_SPECIAL_EXPLORATIONS.length;
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens) {
+    return {
+      ancientOwned: 0,
+      ancientTotal: 6,
+      treasureOwned: 0,
+      treasureTotal: 12,
+      divineOwned: 0,
+      divineTotal: 36,
+      totalOwned: 0,
+      totalCount: 54,
+      chainsCompleted: 0,
+      chainsTotal,
+      specialExplorationsDone: 0,
+      specialExplorationsTotal,
+      unlockedAchievements: [],
+    };
+  }
+  const ah = state.aboveHeavens;
+  const owned = new Set(Object.keys(ah.xiEraRelics ?? {}));
+  let ancientOwned = 0;
+  let treasureOwned = 0;
+  let divineOwned = 0;
+  for (const meta of XI_ERA_RELICS_META) {
+    if (!owned.has(meta.itemId)) continue;
+    if (meta.category === 'ancient') ancientOwned += 1;
+    else if (meta.category === 'treasure') treasureOwned += 1;
+    else if (meta.category === 'divine') divineOwned += 1;
+  }
+  const chainsCompleted = XI_CROSS_MAP_CHAINS.filter((c) =>
+    Boolean(ah.xiCrossMapChains?.[c.chainId]?.firstCompletedAt || state.lore.plotFlags.includes(c.flagId))
+  ).length;
+  const completedNodes = state.exploration?.completedNodes ?? [];
+  const specialExplorationsDone = XI_SPECIAL_EXPLORATIONS.filter((sp) =>
+    sp.specialNodeIds.every((nid) => completedNodes.includes(nid))
+  ).length;
+
+  return {
+    ancientOwned,
+    ancientTotal: 6,
+    treasureOwned,
+    treasureTotal: 12,
+    divineOwned,
+    divineTotal: 36,
+    totalOwned: ancientOwned + treasureOwned + divineOwned,
+    totalCount: XI_ERA_RELICS_META.length,
+    chainsCompleted,
+    chainsTotal,
+    specialExplorationsDone,
+    specialExplorationsTotal,
+    unlockedAchievements: [...(ah.xiCollectionAchievements ?? [])],
+  };
+}
+
+function syncXiCrossMapChainsInternal(
+  state: GameState,
+  triggerNodeId: string,
+  now = Date.now()
+): void {
+  const ah = ensureAboveHeavensState(state);
+  if (!ah.xiCrossMapChains) ah.xiCrossMapChains = {};
+  const completed = state.exploration?.completedNodes ?? [];
+
+  for (const chain of XI_CROSS_MAP_CHAINS) {
+    const completedStations = chain.stationNodeIds.filter((nid) => completed.includes(nid));
+    const existing = ah.xiCrossMapChains[chain.chainId];
+    const alreadyFirstDone = Boolean(existing?.firstCompletedAt);
+    const allStationsDone = completedStations.length === chain.stationNodeIds.length;
+
+    if (completedStations.length > 0 || existing) {
+      ah.xiCrossMapChains[chain.chainId] = {
+        chainId: chain.chainId,
+        completedStations: Array.from(
+          new Set([...(existing?.completedStations ?? []), ...completedStations])
+        ),
+        firstCompletedAt: existing?.firstCompletedAt,
+        repeatClears: existing?.repeatClears ?? 0,
+      };
+    }
+
+    if (allStationsDone && !alreadyFirstDone) {
+      ah.xiCrossMapChains[chain.chainId].firstCompletedAt = now;
+      if (!state.lore.plotFlags.includes(chain.flagId)) {
+        grantPlotFlag(state, chain.flagId);
+      }
+      grantUniqueV11EraRelic(state, chain.rewardRelicId, chain.chainId, now);
+      if (chain.rewardClueId && !state.lore.discoveredClues.includes(chain.rewardClueId)) {
+        state.lore.discoveredClues.push(chain.rewardClueId);
+      }
+      if (chain.rewardCivKey && chain.rewardCivPoints) {
+        recordXiCivilizationProgressInternal(
+          ah,
+          chain.rewardCivKey,
+          chain.rewardCivPoints,
+          chain.chainId,
+          true
+        );
+      }
+      pushV11Log(
+        state,
+        'node',
+        `【跨图探索链完成 · ${chain.code}】贯通《${chain.title}》（${chain.routeLabel}），已授予唯一纪元藏品并归档！`,
+        now,
+        'gold'
+      );
+    } else if (alreadyFirstDone && chain.stationNodeIds.includes(triggerNodeId)) {
+      ah.xiCrossMapChains[chain.chainId].repeatClears += 1;
+      addItemToInventory(state, chain.repeatRewardItemId, 1);
+    }
   }
 }
 
@@ -816,25 +1023,6 @@ export function syncXiCh1ExplorationSideEffects(
     };
   }
 
-  // Optional Ch2 cross-map exploration chain completion hooks (never blocks mainline)
-  awardUniqueChainRelicIfReady(
-    state,
-    ['node_xi_m02_crimson_stele', 'node_xi_m05_artisan_array_audit', 'node_xi_m09_altar_arrival'],
-    'flag_xi_x02_completed',
-    'relic_xi_dv18_ancient_voyage_box'
-  );
-  awardUniqueChainRelicIfReady(
-    state,
-    [
-      'node_xi_m05_five_traces_scan',
-      'node_xi_m07_martial_ruins_field',
-      'node_xi_m08_life_valley_field',
-      'node_xi_m09_hidden_outer_record',
-    ],
-    'flag_xi_x03_completed',
-    'relic_xi_dv19_five_civ_index_seal'
-  );
-
   // Chapter 3 side effects
   if (nodeId === 'node_xi_m10_alt_dark_trench') {
     const prev = ah.xiAnomalyRecords.anom_xi_m10_dark_trench;
@@ -957,19 +1145,6 @@ export function syncXiCh1ExplorationSideEffects(
     };
   }
 
-  // Optional Ch3 cross-map exploration chain XI-X04 completion hook (never blocks mainline; XI-X05/XI-H20 deferred per P2-C scope)
-  awardUniqueChainRelicIfReady(
-    state,
-    [
-      'node_xi_m10_war_inscriptions',
-      'node_xi_m11_black_mist_field',
-      'node_xi_m12_bone_plain_field',
-      'node_xi_m13_echo_relay_study',
-    ],
-    'flag_xi_x04_completed',
-    'relic_xi_dv20_war_era_calibrator'
-  );
-
   // Chapter 4 side effects (P2-D)
   if (nodeId === 'node_xi_m14_triple_obs_site') {
     const prev = ah.xiAnomalyRecords.anom_xi_m14_layered_echo;
@@ -1052,27 +1227,6 @@ export function syncXiCh1ExplorationSideEffects(
     };
   }
 
-  // Optional Ch4 cross-map exploration chain XI-X05 (M06 -> M12 -> M13 -> M14) exclusive settlement:
-  // Only unlocks relic_xi_dv21_anomaly_compare_disk & clue_xi_m14_x05_unclassified_final when ALL 4 stations are complete; never blocks mainline, and strictly zero XI-DV33 triggers.
-  const x05Stations = [
-    'node_xi_m06_anom_blank_echo',
-    'node_xi_m12_anom_war_remnant',
-    'node_xi_m13_anom_deep_silence',
-    'node_xi_m14_x05_unclassified_match',
-  ];
-  awardUniqueChainRelicIfReady(
-    state,
-    x05Stations,
-    'flag_xi_x05_completed',
-    'relic_xi_dv21_anomaly_compare_disk'
-  );
-  if (
-    x05Stations.every((nid) => state.exploration?.completedNodes?.includes(nid)) &&
-    !state.lore.discoveredClues.includes('clue_xi_m14_x05_unclassified_final')
-  ) {
-    state.lore.discoveredClues.push('clue_xi_m14_x05_unclassified_final');
-  }
-
   // Chapter 5 side effects (P2-E)
   if (nodeId === 'node_xi_m16_five_band_anomaly_matrix') {
     const prev = ah.xiAnomalyRecords.anom_xi_m16_source_resonance;
@@ -1147,6 +1301,8 @@ export function syncXiCh1ExplorationSideEffects(
       };
     }
   }
+  syncXiCrossMapChainsInternal(state, nodeId, now);
+  syncV11EraRelicsFromInventoryAndCodex(state, now);
   syncXiCh5EndgamePrerequisites(state);
 }
 
