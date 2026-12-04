@@ -792,13 +792,13 @@ export const V11_SHOP_ITEMS: V11ShopItemDef[] = [
 
 export interface XiAnomalyDef {
   id: string;
-  chapter?: 1 | 2 | 3;
+  chapter?: 1 | 2 | 3 | 4;
   mapId: string;
   nodeId: string;
   title: string;
   anomalyType: XiAnomalyType;
   linkedClueId: string;
-  routeMode?: 'm04_field' | 'm02_remote';
+  routeMode?: 'm04_field' | 'm02_remote' | 'm14_archive' | 'm14_mirror_ridge';
   requiredForMainline?: boolean;
   observationSummary: string;
   identificationSummary: string;
@@ -1020,15 +1020,94 @@ export const XI_CH3_ANOMALIES: XiAnomalyDef[] = [
   },
 ];
 
+export const XI_CH4_ANOMALIES: XiAnomalyDef[] = [
+  {
+    id: 'anom_xi_m14_layered_echo',
+    chapter: 4,
+    mapId: 'xi_m14_beyond_shore_wilds',
+    nodeId: 'node_xi_m14_triple_obs_site',
+    title: '三重遗址历史叠层回响',
+    anomalyType: 'historical',
+    linkedClueId: 'clue_xi_m14_triple_obs_ruins',
+    requiredForMainline: true,
+    observationSummary:
+      '三重观测遗址外围反复浮现不同年代的模糊铭文残影，彼此叠压却互不吞噬，呈现出典型的历史叠层回响特征。',
+    identificationSummary:
+      '经宁微与公输朔共同辨识，该异常属于『historical』历史记录残留型波动，并非活性污染源，强行净化反而可能抹去可读取的年代刻度。',
+    investigationSummary:
+      '深度观测确认叠层回响至少包含三段独立纪年的观测校准信号，但信号中段残缺，无法据此拼出完整事件过程或任何深域坐标。',
+    allowedStrategies: ['purify', 'seal', 'suppress', 'study', 'bypass'],
+    optionalSealSuppressCost: { itemId: 'mat_v11_origin_rune_plate', count: 2 },
+    grantsPlotFlagOnObserve: 'flag_xi_ch4_m14_layered_observed',
+  },
+  {
+    id: 'anom_xi_m14_spatial_resonance',
+    chapter: 4,
+    mapId: 'xi_m14_beyond_shore_wilds',
+    nodeId: 'node_xi_m14_cross_region_archive',
+    title: '彼岸跨区空间回响',
+    anomalyType: 'spatial',
+    linkedClueId: 'clue_xi_m14_cross_region_anomalies',
+    requiredForMainline: true,
+    observationSummary:
+      '彼岸荒域裂隙边缘间歇性出现细微空间涟漪，其频率与 M06 无字碑林、M13 永寂深谷曾记录的波形高度相似。',
+    identificationSummary:
+      '确认为『spatial』空间异常；诡异观测系统将其归入跨区域比对样本，但严格标注『相似不等于同源』。',
+    investigationSummary:
+      '多点采样显示该回响在无尽古渡方向振幅略微增强，但衰减边界止于外围区域，不构成空间通道，也未触及终极禁区。',
+    allowedStrategies: ['purify', 'seal', 'suppress', 'study', 'bypass'],
+    optionalSealSuppressCost: { itemId: 'mat_v11_origin_rune_plate', count: 2 },
+    grantsPlotFlagOnObserve: 'flag_xi_ch4_m14_resonance_observed',
+  },
+  {
+    id: 'anom_xi_m15_ferry_drift',
+    chapter: 4,
+    mapId: 'xi_m15_endless_ferry',
+    nodeId: 'node_xi_m15_ferry_ruins',
+    title: '古渡雾海环境漂移',
+    anomalyType: 'environment',
+    linkedClueId: 'clue_xi_m15_ferry_relay_records',
+    requiredForMainline: false,
+    observationSummary:
+      '无尽古渡残骸周围的灰雾会随潮汐般节奏发生能见度与方位感漂移，导致普通罗盘短暂失准。',
+    identificationSummary:
+      '确认为『environment』环境异常（源码字面量 environment），属于外围环境扰动，不附带角色永久侵蚀或离线累积惩罚。',
+    investigationSummary:
+      '借助古渡灯柱基准即可稳定穿行；研究证实环境漂移与时间流速无关，进一步排除了『古渡为时间通道』的误传。',
+    allowedStrategies: ['purify', 'seal', 'suppress', 'study', 'bypass'],
+    optionalSealSuppressCost: { itemId: 'mat_v11_origin_rune_plate', count: 2 },
+  },
+  {
+    id: 'anom_xi_m15_chronicle_interference',
+    chapter: 4,
+    mapId: 'xi_m15_endless_ferry',
+    nodeId: 'node_xi_m15_ferry_relay_restore',
+    title: '古渡史录因果干扰',
+    anomalyType: 'causal',
+    linkedClueId: 'clue_xi_m15_beyond_obs_synthesis',
+    requiredForMainline: true,
+    observationSummary:
+      '当 M14 与 M15 外围观测台同时读取跨纪元档案时，石匣周遭出现轻微的记录错位与因果回声干扰。',
+    identificationSummary:
+      '确认为『causal』因果型外围异常，表现为不同年代抄本在同步读取时的相互牵引，可控且无扩散风险。',
+    investigationSummary:
+      '稳控或研究该异常后，跨纪元对照盘得以保留七处原始年代冲突而不被强行覆盖，为 CH4-06 输出客观对照报告提供保障。',
+    allowedStrategies: ['purify', 'seal', 'suppress', 'study', 'bypass'],
+    optionalSealSuppressCost: { itemId: 'mat_v11_origin_rune_plate', count: 2 },
+    grantsPlotFlagOnHandle: 'flag_xi_ch4_m15_interference_handled',
+  },
+];
+
 export const XI_ALL_ANOMALIES: XiAnomalyDef[] = [
   ...XI_CH1_ANOMALIES,
   ...XI_CH2_ANOMALIES,
   ...XI_CH3_ANOMALIES,
+  ...XI_CH4_ANOMALIES,
 ];
 
 export interface XiFacilityDef {
   id: string;
-  chapter?: 1 | 2 | 3;
+  chapter?: 1 | 2 | 3 | 4;
   name: string;
   mapId: string;
   nodeId: string;
@@ -1198,10 +1277,59 @@ export const XI_CH3_FACILITIES: XiFacilityDef[] = [
   },
 ];
 
+export const XI_CH4_FACILITIES: XiFacilityDef[] = [
+  {
+    id: 'xi_fac_m14_triple_obs_array',
+    chapter: 4,
+    name: '三重外围观测台',
+    mapId: 'xi_m14_beyond_shore_wilds',
+    nodeId: 'node_xi_m14_outer_obs_restore',
+    maxStage: 1,
+    restoresFullCiv: false,
+    summary:
+      '公输朔锁死远距定位接口后有限恢复的外围观测台（仅限外围异常波形读取、跨区域记录比对与三帝残页解码；严禁定位高原坐标或触及 M17 封印）。',
+    costItems: [
+      { itemId: 'mat_v11_pure_jade_ash', count: 4 },
+      { itemId: 'mat_v11_origin_rune_plate', count: 2 },
+    ],
+    grantsPlotFlag: 'flag_fac_m14_obs_restored',
+  },
+  {
+    id: 'xi_fac_m15_ferry_archive_dock',
+    chapter: 4,
+    name: '古渡资料封存坞',
+    mapId: 'xi_m15_endless_ferry',
+    nodeId: 'node_xi_m15_ferry_archive_dock_entry',
+    maxStage: 1,
+    restoresFullCiv: false,
+    summary:
+      '承担跨区域观测信匣清点与转运编码核验的外围资料坞，绝非时间通道，也不通往过去未来或终极禁区。',
+    costItems: [],
+    grantsPlotFlag: 'flag_m15_dock_inspected',
+  },
+  {
+    id: 'xi_fac_m15_ferry_relay_spire',
+    chapter: 4,
+    name: '古渡中继观测塔',
+    mapId: 'xi_m15_endless_ferry',
+    nodeId: 'node_xi_m15_ferry_relay_restore',
+    maxStage: 1,
+    restoresFullCiv: false,
+    summary:
+      '有限恢复与 M14 三重外围观测台同步读档、输出跨纪元对照报告与矛盾清单，并校准 M16 外围调查方向（严禁生成高原坐标或解除保护封印）。',
+    costItems: [
+      { itemId: 'mat_v11_sky_gold_grain', count: 4 },
+      { itemId: 'mat_v11_seal_core_shard', count: 2 },
+    ],
+    grantsPlotFlag: 'flag_fac_m15_relay_restored',
+  },
+];
+
 export const XI_ALL_FACILITIES: XiFacilityDef[] = [
   ...XI_CH1_FACILITIES,
   ...XI_CH2_FACILITIES,
   ...XI_CH3_FACILITIES,
+  ...XI_CH4_FACILITIES,
 ];
 
 export interface XiFiveCivilizationDef {
@@ -1308,11 +1436,13 @@ export type XiClueCompareId =
   | 'xi_ch2_compare_lost_contact'
   | 'xi_ch2_compare_pre_war_traces'
   | 'xi_ch3_compare_history_confusion'
-  | 'xi_ch3_compare_farther_shore';
+  | 'xi_ch3_compare_farther_shore'
+  | 'compare_xi_ch4_cross_region_echo'
+  | 'compare_xi_ch4_beyond_synthesis';
 
 export interface XiClueCompareDef {
   id: XiClueCompareId;
-  chapter?: 1 | 2 | 3;
+  chapter?: 1 | 2 | 3 | 4;
   stageCode: string;
   title: string;
   requiredClueIds: string[];
@@ -1460,8 +1590,133 @@ export const XI_CH3_CLUE_COMPARES: XiClueCompareDef[] = [
   },
 ];
 
+export const XI_CH4_CLUE_COMPARES: XiClueCompareDef[] = [
+  {
+    id: 'compare_xi_ch4_cross_region_echo',
+    chapter: 4,
+    stageCode: 'Ch4-03',
+    title: '跨区域异常回响对照',
+    requiredClueIds: ['clue_xi_m14_triple_obs_ruins', 'clue_xi_m14_cross_region_anomalies'],
+    grantsPlotFlag: 'flag_xi_ch4_compare_cross_region_done',
+    revisionClueIds: ['clue_xi_m14_cross_region_anomalies'],
+    revisionNote:
+      '【Ch4-03 跨区域对照修订】经 M06、M12、M13 与 M14 四域样本交叉对照，确认三项边界结论：一、不同区域确实存在可复现的相似异常波动；二、不同年代记录者对成因的解释存在明显冲突；三、现有证据尚不足以判定这些现象来自同一源头。原始证词全部保留，不得自动合并为同源定论。',
+    confidence: '中（相似性与差异实证；同源推论保持开放）',
+  },
+  {
+    id: 'compare_xi_ch4_beyond_synthesis',
+    chapter: 4,
+    stageCode: 'Ch4-06',
+    title: '彼岸之上跨纪元综合对照',
+    requiredClueIds: [
+      'clue_xi_m14_three_emperors_activity',
+      'clue_xi_m15_ferry_relay_records',
+      'clue_xi_m15_pollen_empress_legacy',
+      'clue_xi_m15_divided_chronologies',
+    ],
+    grantsPlotFlag: 'flag_xi_ch4_compare_synthesis_done',
+    revisionClueIds: ['clue_xi_m15_divided_chronologies', 'clue_xi_m15_beyond_obs_synthesis'],
+    revisionNote:
+      '【Ch4-06 跨纪元综合对照修订】综合三帝观测活动记录、花粉帝主动进攻诡异高原并陨落于高原之外的旧史、以及无尽古渡断代档案后确认：不同时期的强者与观测者曾以不同方式接触异常，彼此记录存在交叉印证，亦保留七处无法消除的年代与结论矛盾。现有证据链仅指向 M16『源头回响之地』外围调查方向，未产出任何诡异高原坐标。',
+    confidence: '高（跨纪元矛盾与M16外围调查需求实证；终极源头留白）',
+  },
+];
+
 export const XI_ALL_CLUE_COMPARES: XiClueCompareDef[] = [
   ...XI_CH1_CLUE_COMPARES,
   ...XI_CH2_CLUE_COMPARES,
   ...XI_CH3_CLUE_COMPARES,
+  ...XI_CH4_CLUE_COMPARES,
+];
+
+export interface XiCh4HistoricalEventDef {
+  eventId: string;
+  title: string;
+  historySourceCategory: '三帝观测活动遗留' | '花粉帝历史遗留';
+  mapEntry: string;
+  entryNodeId: string;
+  requiredPlotFlag: string;
+  evidenceType: 'directRecord' | 'indirectEvidence';
+  playerKnowledgeGained: string;
+  forbiddenConclusions: string[];
+}
+
+export const XI_CH4_HISTORICAL_EVENTS: XiCh4HistoricalEventDef[] = [
+  {
+    eventId: 'evt_xi_ch4_yefan_obs_init',
+    title: '叶凡发起古代观测活动',
+    historySourceCategory: '三帝观测活动遗留',
+    mapEntry: 'xi_m14_beyond_shore_wilds',
+    entryNodeId: 'node_xi_m14_three_emperors_fragments',
+    requiredPlotFlag: 'flag_evt_xi_ch4_yefan_obs_init',
+    evidenceType: 'directRecord',
+    playerKnowledgeGained:
+      '确认古代曾存在由叶凡发起、针对上苍外围异常现象的长期观测活动，且观测对象跨越多个区域。',
+    forbiddenConclusions: [
+      '不得推断叶凡已掌握诡异高原具体坐标',
+      '不得编造原著未提及的具体行动日程或战斗细节',
+      '不得将叶凡设为玩家常驻队友或可挑战对象',
+    ],
+  },
+  {
+    eventId: 'evt_xi_ch4_ruthless_wushi_join',
+    title: '狠人大帝与无始大帝共同参与观测',
+    historySourceCategory: '三帝观测活动遗留',
+    mapEntry: 'xi_m14_beyond_shore_wilds',
+    entryNodeId: 'node_xi_m14_three_emperors_fragments',
+    requiredPlotFlag: 'flag_evt_xi_ch4_ruthless_wushi_join',
+    evidenceType: 'directRecord',
+    playerKnowledgeGained:
+      '确认狠人大帝与无始大帝共同参与了叶凡发起的古代观测活动，三人留下了互为补充但分类口径各有侧重的跨区域记录。',
+    forbiddenConclusions: [
+      '不得改写狠人大帝、无始大帝原著历史',
+      '不得安排三帝本人在玩家时代重演原著历史事件',
+      '不得宣称三人已形成关于诡异源头的完整定论',
+    ],
+  },
+  {
+    eventId: 'evt_xi_ch4_triple_ruins_fragments',
+    title: '三重观测遗址及其资料残片',
+    historySourceCategory: '三帝观测活动遗留',
+    mapEntry: 'xi_m14_beyond_shore_wilds',
+    entryNodeId: 'node_xi_m14_triple_obs_site',
+    requiredPlotFlag: 'flag_evt_xi_ch4_triple_ruins_fragments',
+    evidenceType: 'indirectEvidence',
+    playerKnowledgeGained:
+      '确认 M14 三重观测遗址并非祭坛或战垒，而是跨区域观测体系的残存节点之一；现存残片缺损严重，无法还原三人全部行动过程。',
+    forbiddenConclusions: [
+      '不得将残缺遗址解读为通往诡异高原的传送门',
+      '不得由遗址布局反推出高原坐标',
+    ],
+  },
+  {
+    eventId: 'evt_xi_ch4_pollen_assault_plateau',
+    title: '花粉帝主动进攻诡异高原',
+    historySourceCategory: '花粉帝历史遗留',
+    mapEntry: 'xi_m15_endless_ferry',
+    entryNodeId: 'node_xi_m15_pollen_empress_memorial',
+    requiredPlotFlag: 'flag_evt_xi_ch4_pollen_assault_plateau',
+    evidenceType: 'directRecord',
+    playerKnowledgeGained:
+      '确认花粉帝曾主动向诡异高原发起进攻，记录印证了其进攻意志与行动方向，且该历史进程独立于三帝观测活动。',
+    forbiddenConclusions: [
+      '不得将花粉帝的进攻与三帝观测活动合并为同一行动',
+      '不得擅自补写花粉帝进入高原内部的虚构经历',
+    ],
+  },
+  {
+    eventId: 'evt_xi_ch4_pollen_fall_outside',
+    title: '花粉帝陨落于诡异高原之外',
+    historySourceCategory: '花粉帝历史遗留',
+    mapEntry: 'xi_m15_endless_ferry',
+    entryNodeId: 'node_xi_m15_pollen_empress_memorial',
+    requiredPlotFlag: 'flag_evt_xi_ch4_pollen_fall_outside',
+    evidenceType: 'directRecord',
+    playerKnowledgeGained:
+      '确认花粉帝最终陨落于诡异高原之外，该史实为后世警示了高原威胁的真实高度，但未留下可直达高原的坐标或密径。',
+    forbiddenConclusions: [
+      '不得修改花粉帝陨落于高原之外的原著历史结局',
+      '不得借花粉帝遗留提前揭示诡异高原坐标或开放终局挑战',
+    ],
+  },
 ];

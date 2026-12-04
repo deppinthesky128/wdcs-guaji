@@ -510,6 +510,14 @@ function finalizeNodeCompletion(
       itemId: 'relic_xi_dv13_silence_echo_core',
       flag: 'flag_xi_relic_dv13_acquired',
     },
+    xi_m14_beyond_shore_wilds: {
+      itemId: 'relic_xi_dv14_beyond_astrolabe',
+      flag: 'flag_xi_relic_dv14_acquired',
+    },
+    xi_m15_endless_ferry: {
+      itemId: 'relic_xi_dv15_endless_ferry_lamp',
+      flag: 'flag_xi_relic_dv15_acquired',
+    },
   };
   const milestone = XI_MAP_60_MILESTONES[node.mapId];
   if (

@@ -256,7 +256,9 @@ describe('Stage XI-17-P1: 16+1 Map Topology, XI-M17 Restricted Reference, 3 NPCs
             obj.targetId === 'flag_xi_ch2_lost_contact_compare' ||
             obj.targetId === 'flag_xi_ch2_pre_war_synthesis' ||
             obj.targetId === 'flag_xi_ch3_compare_confusion_done' ||
-            obj.targetId === 'flag_xi_ch3_final_synthesis_done'
+            obj.targetId === 'flag_xi_ch3_final_synthesis_done' ||
+            obj.targetId === 'flag_xi_ch4_compare_cross_region_done' ||
+            obj.targetId === 'flag_xi_ch4_compare_synthesis_done'
           ) {
             const cmpMap: Record<
               string,
@@ -267,6 +269,8 @@ describe('Stage XI-17-P1: 16+1 Map Topology, XI-M17 Restricted Reference, 3 NPCs
               | 'xi_ch2_compare_pre_war_traces'
               | 'xi_ch3_compare_history_confusion'
               | 'xi_ch3_compare_farther_shore'
+              | 'compare_xi_ch4_cross_region_echo'
+              | 'compare_xi_ch4_beyond_synthesis'
             > = {
               flag_xi_ch1_02_compare_done: 'compare_clues_m01_m02',
               flag_xi_ch1_beneath_embers_synthesis: 'xi_ch1_beneath_embers_synthesis',
@@ -276,6 +280,8 @@ describe('Stage XI-17-P1: 16+1 Map Topology, XI-M17 Restricted Reference, 3 NPCs
               flag_xi_ch2_pre_war_synthesis: 'xi_ch2_compare_pre_war_traces',
               flag_xi_ch3_compare_confusion_done: 'xi_ch3_compare_history_confusion',
               flag_xi_ch3_final_synthesis_done: 'xi_ch3_compare_farther_shore',
+              flag_xi_ch4_compare_cross_region_done: 'compare_xi_ch4_cross_region_echo',
+              flag_xi_ch4_compare_synthesis_done: 'compare_xi_ch4_beyond_synthesis',
             };
             const cmpId = cmpMap[obj.targetId];
             const cmpRes = compareCh1HistoricalClues(state, cmpId);
@@ -318,6 +324,26 @@ describe('Stage XI-17-P1: 16+1 Map Topology, XI-M17 Restricted Reference, 3 NPCs
               strategy: 'bypass',
             });
             assert.equal(anomRes.ok, true, `M13 deep silence handle failed: ${anomRes.message}`);
+          } else if (obj.targetId === 'flag_xi_clue_m14_multiera') {
+            assert.equal(
+              state.lore.plotFlags.includes('flag_xi_clue_m14_multiera'),
+              true,
+              'Expected flag_xi_clue_m14_multiera from node_xi_m14_multiera_ruins clue grant'
+            );
+          } else if (obj.targetId === 'flag_xi_ch4_m14_layered_observed') {
+            const anomRes = advanceXiAnomalyObservation(state, 'anom_xi_m14_layered_echo', 'observe');
+            assert.equal(anomRes.ok, true, `M14 layered echo observe failed: ${anomRes.message}`);
+          } else if (obj.targetId === 'flag_xi_ch4_cross_region_evid') {
+            const archRes = investigateExplorationNode(state, 'node_xi_m14_cross_region_archive');
+            assert.equal(archRes.ok, true, `M14 cross region archive failed: ${archRes.message}`);
+          } else if (obj.targetId === 'flag_xi_ch4_m14_resonance_observed') {
+            const anomRes = advanceXiAnomalyObservation(state, 'anom_xi_m14_spatial_resonance', 'observe');
+            assert.equal(anomRes.ok, true, `M14 spatial resonance observe failed: ${anomRes.message}`);
+          } else if (obj.targetId === 'flag_xi_ch4_m15_interference_handled') {
+            const anomRes = advanceXiAnomalyObservation(state, 'anom_xi_m15_chronicle_interference', {
+              strategy: 'study',
+            });
+            assert.equal(anomRes.ok, true, `M15 chronicle interference handle failed: ${anomRes.message}`);
           } else {
             grantPlotFlag(state, obj.targetId);
             syncQuestProgress(state);

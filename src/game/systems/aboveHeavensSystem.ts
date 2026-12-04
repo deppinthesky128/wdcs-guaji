@@ -966,6 +966,109 @@ export function syncXiCh1ExplorationSideEffects(
     'flag_xi_x04_completed',
     'relic_xi_dv20_war_era_calibrator'
   );
+
+  // Chapter 4 side effects (P2-D)
+  if (nodeId === 'node_xi_m14_triple_obs_site') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m14_layered_echo;
+    ah.xiAnomalyRecords.anom_xi_m14_layered_echo = {
+      anomalyId: 'anom_xi_m14_layered_echo',
+      anomalyType: 'historical',
+      mapId: 'xi_m14_beyond_shore_wilds',
+      tierReached: Math.max(prev?.tierReached ?? 1, 1) as 1 | 2 | 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  } else if (
+    nodeId === 'node_xi_m14_cross_region_archive' ||
+    nodeId === 'node_xi_m14_anomaly_mirror_ridge'
+  ) {
+    const prev = ah.xiAnomalyRecords.anom_xi_m14_spatial_resonance;
+    ah.xiAnomalyRecords.anom_xi_m14_spatial_resonance = {
+      anomalyId: 'anom_xi_m14_spatial_resonance',
+      anomalyType: 'spatial',
+      mapId: 'xi_m14_beyond_shore_wilds',
+      tierReached: Math.max(prev?.tierReached ?? 1, 1) as 1 | 2 | 3,
+      routeMode: nodeId === 'node_xi_m14_anomaly_mirror_ridge' ? 'm14_mirror_ridge' : 'm14_archive',
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+    const isMirrorRidge = nodeId === 'node_xi_m14_anomaly_mirror_ridge';
+    appendXiClueRevisionInternal(
+      ah,
+      'clue_xi_m14_cross_region_anomalies',
+      isMirrorRidge ? 'Ch4-03·映照石脊' : 'Ch4-03·比对台',
+      isMirrorRidge
+        ? '【M14 映照石脊等效采集修订】于彼岸映照石脊采得空间波纹样本并与 M06/M12/M13 并置比对，维持『相似但因果未定』界线（保留全部原证）。'
+        : '【M14 跨区比对台初录修订】已于彼岸跨区比对台调取 M06/M12/M13/M14 四域波形样本，严守『相似不等于同源』准则（保留全部原证）。',
+      isMirrorRidge ? '高（双节点交叉采录）' : '中（比对台初录）',
+      nodeId,
+      now
+    );
+  } else if (nodeId === 'node_xi_m14_outer_obs_restore') {
+    ah.xiFacilityRestorations.xi_fac_m14_triple_obs_array = {
+      facilityId: 'xi_fac_m14_triple_obs_array',
+      mapId: 'xi_m14_beyond_shore_wilds',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+  } else if (nodeId === 'node_xi_m15_ferry_ruins') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m15_ferry_drift;
+    ah.xiAnomalyRecords.anom_xi_m15_ferry_drift = {
+      anomalyId: 'anom_xi_m15_ferry_drift',
+      anomalyType: 'environment',
+      mapId: 'xi_m15_endless_ferry',
+      tierReached: Math.max(prev?.tierReached ?? 1, 1) as 1 | 2 | 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  } else if (nodeId === 'node_xi_m15_ferry_archive_dock_entry') {
+    ah.xiFacilityRestorations.xi_fac_m15_ferry_archive_dock = {
+      facilityId: 'xi_fac_m15_ferry_archive_dock',
+      mapId: 'xi_m15_endless_ferry',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+  } else if (nodeId === 'node_xi_m15_ferry_relay_restore') {
+    ah.xiFacilityRestorations.xi_fac_m15_ferry_relay_spire = {
+      facilityId: 'xi_fac_m15_ferry_relay_spire',
+      mapId: 'xi_m15_endless_ferry',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+    const prev = ah.xiAnomalyRecords.anom_xi_m15_chronicle_interference;
+    ah.xiAnomalyRecords.anom_xi_m15_chronicle_interference = {
+      anomalyId: 'anom_xi_m15_chronicle_interference',
+      anomalyType: 'causal',
+      mapId: 'xi_m15_endless_ferry',
+      tierReached: Math.max(prev?.tierReached ?? 2, 2) as 1 | 2 | 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  }
+
+  // Optional Ch4 cross-map exploration chain XI-X05 (M06 -> M12 -> M13 -> M14) exclusive settlement:
+  // Only unlocks relic_xi_dv21_anomaly_compare_disk & clue_xi_m14_x05_unclassified_final when ALL 4 stations are complete; never blocks mainline, and strictly zero XI-DV33 triggers.
+  const x05Stations = [
+    'node_xi_m06_anom_blank_echo',
+    'node_xi_m12_anom_war_remnant',
+    'node_xi_m13_anom_deep_silence',
+    'node_xi_m14_x05_unclassified_match',
+  ];
+  awardUniqueChainRelicIfReady(
+    state,
+    x05Stations,
+    'flag_xi_x05_completed',
+    'relic_xi_dv21_anomaly_compare_disk'
+  );
+  if (
+    x05Stations.every((nid) => state.exploration?.completedNodes?.includes(nid)) &&
+    !state.lore.discoveredClues.includes('clue_xi_m14_x05_unclassified_final')
+  ) {
+    state.lore.discoveredClues.push('clue_xi_m14_x05_unclassified_final');
+  }
 }
 
 export function advanceV11SealStage(

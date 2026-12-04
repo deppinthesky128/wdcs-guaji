@@ -1106,6 +1106,10 @@ export interface HistoricalClueDefinition {
   initialInterpretation?: string;
   confidenceLevel?: string;
   unresolvedQuestions?: string[];
+  directRecord?: string;
+  indirectEvidence?: string;
+  historicalInference?: string;
+  unknownInfo?: string;
 }
 
 export interface WorldEraDefinition {
@@ -3555,7 +3559,7 @@ export interface XiAnomalyObservationRecord {
   mapId: string;
   tierReached: 1 | 2 | 3;
   handlingStrategy?: XiAnomalyStrategy;
-  routeMode?: 'm04_field' | 'm02_remote';
+  routeMode?: 'm04_field' | 'm02_remote' | 'm14_archive' | 'm14_mirror_ridge';
   updatedAt: number;
 }
 

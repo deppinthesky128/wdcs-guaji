@@ -1348,6 +1348,67 @@ export const VOLUME11_ITEMS: Record<string, ItemDefinition> = {
     sourceHint: '隐藏事件 XI-H20（尸骸仙帝历史记录）归属授予（P2-C 暂未开放）',
     modId: MOD_ID,
   },
+  // === 第四篇《彼岸的痕迹》5 件新增官方器物 (XI-DV21 由 XI-X05 激活；XI-DV33 保持严格隔离；XI-TR09 留在 M13) ===
+  relic_xi_ac06_beyond_obs_mirror: {
+    id: 'relic_xi_ac06_beyond_obs_mirror',
+    name: 'XI-AC06 · 彼岸观测古镜',
+    category: 'spirit',
+    rarity: 'primordial',
+    description:
+      '【纪元古器 · 非主线必需】M14 三重外围观测台有限恢复后于古镜座确定性获取的外围校准古镜（不含高原坐标定位功能）。',
+    sellPrice: 0,
+    stackable: true,
+    sourceHint: 'XI-M14 彼岸荒域修复三重外围观测台后专项确定性获取',
+    modId: MOD_ID,
+  },
+  relic_xi_tr10_beyond_obs_wheel: {
+    id: 'relic_xi_tr10_beyond_obs_wheel',
+    name: 'XI-TR10 · 彼岸观测轮',
+    category: 'spirit',
+    rarity: 'primordial',
+    description:
+      '【纪元宝器 · 非主线必需】M14 彼岸荒域观测刻轮专项遗存，铭刻跨区域异常波形校准比例（绝不构成主线前置）。',
+    sellPrice: 0,
+    stackable: true,
+    sourceHint: 'XI-M14 彼岸荒域观测遗址专项探索确定性获取',
+    modId: MOD_ID,
+  },
+  relic_xi_tr11_endless_ferry_talisman: {
+    id: 'relic_xi_tr11_endless_ferry_talisman',
+    name: 'XI-TR11 · 无尽渡界符',
+    category: 'spirit',
+    rarity: 'primordial',
+    description:
+      '【纪元宝器 · 非主线必需】M15 无尽古渡资料转运封存符印，仅作古渡信匣鉴真凭据（并非时空通行符）。',
+    sellPrice: 0,
+    stackable: true,
+    sourceHint: 'XI-M15 无尽古渡专项探索确定性获取',
+    modId: MOD_ID,
+  },
+  relic_xi_dv14_beyond_astrolabe: {
+    id: 'relic_xi_dv14_beyond_astrolabe',
+    name: 'XI-DV14 · 彼岸观星盘',
+    category: 'spirit',
+    rarity: 'primordial',
+    description:
+      '【纪元神器 · 非主线必需】XI-M14 彼岸荒域探索度达到 60% 里程碑确定性发放的跨纪元天象对位残盘。',
+    sellPrice: 0,
+    stackable: true,
+    sourceHint: 'XI-M14 彼岸荒域探索度达到 60% 确定性发放',
+    modId: MOD_ID,
+  },
+  relic_xi_dv15_endless_ferry_lamp: {
+    id: 'relic_xi_dv15_endless_ferry_lamp',
+    name: 'XI-DV15 · 无尽渡界灯',
+    category: 'spirit',
+    rarity: 'primordial',
+    description:
+      '【纪元神器 · 非主线必需】XI-M15 无尽古渡探索度达到 60% 里程碑确定性发放的雾海航向守望古灯。',
+    sellPrice: 0,
+    stackable: true,
+    sourceHint: 'XI-M15 无尽古渡探索度达到 60% 确定性发放',
+    modId: MOD_ID,
+  },
 };
 
 // =========================================================================
@@ -3763,6 +3824,349 @@ export const VOLUME11_NODES: ExplorationNodeDefinition[] = [
     },
     modId: MOD_ID,
   },
+  // === 第四篇《彼岸的痕迹》16 处核心/可选探索节点 (Gemini 清单) ===
+  {
+    id: 'node_xi_m14_landing_survey',
+    mapId: 'xi_m14_beyond_shore_wilds',
+    title: 'XI-M14 · 彼岸荒域外围落脚点勘察',
+    category: 'main',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: ['flag_xi_ch3_complete'],
+    summary: '越过永寂深谷抵达 M14 彼岸荒域外围，建立稳固落脚点并排查界标风化轮廓。',
+    narrative: '灰雾散开处并无单一战争的焦土层，反而叠压着多道风化程度迥异的观测界碑。',
+    rewards: {
+      cultivationXp: 2.8e15,
+      items: [{ itemId: 'mat_v11_pure_jade_ash', count: 2 }],
+      plotFlags: ['flag_m14_landing_surveyed'],
+    },
+    modId: MOD_ID,
+  },
+  {
+    id: 'node_xi_m14_multiera_ruins',
+    mapId: 'xi_m14_beyond_shore_wilds',
+    title: 'XI-M14 · 多时期叠压遗迹层勘查',
+    category: 'main',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: ['flag_m14_landing_surveyed'],
+    summary: '提取彼岸遗迹三层互异历法石基刻痕，入录「彼岸多时期遗迹」永久线索（不删除底层原始刻痕）。',
+    narrative: '底层古契刻、中层另一历法与上层加固阵纹并立于同一座基座，见证了跨年代的接力观测。',
+    rewards: {
+      cultivationXp: 2.9e15,
+      items: [{ itemId: 'mat_v11_pure_jade_ash', count: 2 }],
+      clueIds: ['clue_xi_m14_multiera_foundations'],
+    },
+    modId: MOD_ID,
+  },
+  {
+    id: 'node_xi_m14_triple_obs_site',
+    mapId: 'xi_m14_beyond_shore_wilds',
+    title: 'XI-M14 · 三重观测遗址基座勘察',
+    category: 'main',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: ['flag_xi_ch4_01_done'],
+    summary: '深入 M14 查验三座三角遥望的古代观测台，入录「三重观测遗址」并触发三重遗址历史叠层异常观测。',
+    narrative: '三座古台无祭祀槽亦无攻伐阵眼，台心却精妙预留了三套互相校验的观测接口。',
+    rewards: {
+      cultivationXp: 3.0e15,
+      items: [{ itemId: 'mat_v11_origin_rune_plate', count: 2 }],
+      clueIds: ['clue_xi_m14_triple_obs_ruins'],
+      plotFlags: ['flag_m14_triple_site_found', 'flag_evt_xi_ch4_triple_ruins_fragments'],
+    },
+    modId: MOD_ID,
+  },
+  {
+    id: 'node_xi_m14_three_emperors_fragments',
+    mapId: 'xi_m14_beyond_shore_wilds',
+    title: 'XI-M14 · 三帝观测残页石匣读取',
+    category: 'main',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: ['flag_m14_triple_site_found'],
+    summary: '提取并核对石匣残页：确证叶凡发起、狠人大帝与无始大帝共同参与跨区观测，严格不妄推高原坐标。',
+    narrative: '石匣残页措辞克制而严谨，记载了三帝对多处外围异常的联合观测（残页缺损，绝无诡异高原坐标）。',
+    rewards: {
+      cultivationXp: 3.1e15,
+      items: [{ itemId: 'mat_v11_weird_mist_crystal', count: 2 }],
+      clueIds: ['clue_xi_m14_three_emperors_activity'],
+      plotFlags: [
+        'flag_evt_three_emperors_fragments_read',
+        'flag_evt_xi_ch4_yefan_obs_init',
+        'flag_evt_xi_ch4_ruthless_wushi_join',
+      ],
+    },
+    modId: MOD_ID,
+  },
+  {
+    id: 'node_xi_m14_cross_region_archive',
+    mapId: 'xi_m14_beyond_shore_wilds',
+    title: 'XI-M14 · 彼岸跨区比对台调档',
+    category: 'main',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: ['flag_xi_e10_beyond_observation_relics'],
+    summary: '将 M06/M12/M13 与 M14 异常样本并置比对（与映照石脊等效取得），入录「跨区域异常记录」并标注因果未定。',
+    narrative: '四域水晶拓片映出近似波形，年代刻度却各不相通——相似现象成立，同源定论仍保持留白。',
+    rewards: {
+      cultivationXp: 3.1e15,
+      clueIds: ['clue_xi_m14_cross_region_anomalies'],
+      plotFlags: ['flag_xi_ch4_cross_region_evid'],
+    },
+    modId: MOD_ID,
+  },
+  {
+    id: 'node_xi_m14_anomaly_mirror_ridge',
+    mapId: 'xi_m14_beyond_shore_wilds',
+    title: 'XI-M14 · 映照石脊异常采样点（可选等效）',
+    category: 'side',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: ['flag_xi_e10_beyond_observation_relics'],
+    summary: '【可选等效取证点】于映照石脊采录跨区异常波形样本，同样可达成「跨区域异常记录」并补充额外材料。',
+    narrative: '石脊折光完整封存了彼岸波动的边缘衰减边界，为 CH4-03 提供双路径等效保障。',
+    rewards: {
+      cultivationXp: 3.1e15,
+      items: [{ itemId: 'mat_v11_weird_mist_crystal', count: 2 }],
+      clueIds: ['clue_xi_m14_cross_region_anomalies'],
+      plotFlags: ['flag_m14_mirror_ridge_sampled', 'flag_xi_ch4_cross_region_evid'],
+    },
+    modId: MOD_ID,
+  },
+  {
+    id: 'node_xi_m14_outer_obs_restore',
+    mapId: 'xi_m14_beyond_shore_wilds',
+    title: 'XI-M14 · 三重外围观测台有限修复（万古遗藏）',
+    category: 'main',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: ['flag_xi_e11_three_emperors_legacy'],
+    requiredItems: [
+      { itemId: 'mat_v11_pure_jade_ash', count: 4, consume: true },
+      { itemId: 'mat_v11_origin_rune_plate', count: 2, consume: true },
+    ],
+    summary: '协助公输朔有限恢复「三重外围观测台」（仅限异常波形读取、跨区比对与残页解码，严禁定位高原坐标或触碰 M17 封印）。',
+    narrative: '所有远距通道接口已被公输朔锁死，三重外围观测台仅吐出纯净而客观的读档比对数据。',
+    rewards: {
+      cultivationXp: 3.4e15,
+      plotFlags: ['flag_fac_m14_obs_restored'],
+    },
+    modId: MOD_ID,
+  },
+  {
+    id: 'node_xi_m14_x05_unclassified_match',
+    mapId: 'xi_m14_beyond_shore_wilds',
+    title: 'XI-M14 · 无法归类的记录终检点（XI-X05 终站）',
+    category: 'hidden',
+    actionType: 'combat_clear',
+    requireMapABComplete: false,
+    minRealmIndex: 27,
+    requiredFlags: ['flag_xi_e10_beyond_observation_relics'],
+    summary: '【跨图探索链 XI-X05（M06→M12→M13→M14）第四站 · 非主线必需】比对四域未归类空白刻痕；四站全齐后唯一授予「XI-DV21｜异常比对记录盘」。',
+    narrative: '即使不完成此链亦可正常通关第四篇；若你已走遍前站，四域例外刻痕将在此刻构成完整比对闭环。',
+    rewards: {
+      cultivationXp: 3.5e15,
+    },
+    modId: MOD_ID,
+  },
+  {
+    id: 'node_xi_m15_ferry_ruins',
+    mapId: 'xi_m15_endless_ferry',
+    title: 'XI-M15 · 无尽古渡残骸栈桥勘察',
+    category: 'main',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: ['flag_xi_ch4_03_done'],
+    summary: '踏入 M15 无尽古渡，勘察悬于雾海边缘的古渡栈桥结构并启动「古渡雾海环境漂移」观测入口。',
+    narrative: '残破石栈上排满跨区转运信匣槽孔，却不见任何逆转光阴或直通禁区的阵眼。',
+    rewards: {
+      cultivationXp: 3.2e15,
+      items: [{ itemId: 'mat_v11_sky_gold_grain', count: 2 }],
+      plotFlags: ['flag_m15_ferry_surveyed'],
+    },
+    modId: MOD_ID,
+  },
+  {
+    id: 'node_xi_m15_lost_ferry_station',
+    mapId: 'xi_m15_endless_ferry',
+    title: 'XI-M15 · 失落渡站核心藏匣室',
+    category: 'main',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: ['flag_m15_ferry_surveyed'],
+    summary: '深入古渡核心「失落渡站」，提取跨年代混存的资料残片并入录「古渡信息传递记录」（确认古渡非时间通道）。',
+    narrative: '失落渡站既存三帝观测后的整理抄件，亦混杂着更早纪元的残片与大片断档，足证其纯属资料转运枢纽。',
+    rewards: {
+      cultivationXp: 3.3e15,
+      items: [{ itemId: 'mat_v11_sky_gold_grain', count: 2 }],
+      clueIds: ['clue_xi_m15_ferry_relay_records'],
+      plotFlags: ['flag_m15_lost_station_discovered'],
+    },
+    modId: MOD_ID,
+  },
+  {
+    id: 'node_xi_m15_ferry_archive_dock_entry',
+    mapId: 'xi_m15_endless_ferry',
+    title: 'XI-M15 · 古渡资料封存坞检视（万古遗藏）',
+    category: 'main',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: ['flag_m15_lost_station_discovered'],
+    summary: '检视「古渡资料封存坞」信匣编号与转运编码，彻底否定“时空古路”误传。',
+    narrative: '信匣封装印记横跨多个时代，每一枚铭文只渡档案与文书，不渡生灵穿梭过去与未来。',
+    rewards: {
+      cultivationXp: 3.2e15,
+      plotFlags: ['flag_m15_dock_inspected'],
+    },
+    modId: MOD_ID,
+  },
+  {
+    id: 'node_xi_m15_pollen_empress_memorial',
+    mapId: 'xi_m15_endless_ferry',
+    title: 'XI-M15 · 花粉帝旧史封存匣核实',
+    category: 'main',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: ['flag_xi_ch4_04_done'],
+    summary: '开匣查验花粉帝历史遗留：确证花粉帝曾主动进攻诡异高原并最终陨落于高原之外（不补写高原内部经历或改写结局）。',
+    narrative: '一缕枯败古花道韵静散于空气中，如实记下那位孤勇者主动叩击高原、陨落高原之外的既定史实。',
+    rewards: {
+      cultivationXp: 3.4e15,
+      clueIds: ['clue_xi_m15_pollen_empress_legacy'],
+      plotFlags: [
+        'flag_evt_pollen_empress_verified',
+        'flag_evt_xi_ch4_pollen_assault_plateau',
+        'flag_evt_xi_ch4_pollen_fall_outside',
+      ],
+    },
+    modId: MOD_ID,
+  },
+  {
+    id: 'node_xi_m15_divided_chronology_vault',
+    mapId: 'xi_m15_endless_ferry',
+    title: 'XI-M15 · 断代历法石窖三栏梳理',
+    category: 'main',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: ['flag_evt_pollen_empress_verified'],
+    summary: '将更早期观测、花粉帝遗留与三帝观测三条时间线并置分栏，入录「被分隔的观测年代」及七处矛盾清单。',
+    narrative: '三条历史线在石窖中各守其位，彼此印证之外仍保留七处不可消除的年代冲突。',
+    rewards: {
+      cultivationXp: 3.4e15,
+      clueIds: ['clue_xi_m15_divided_chronologies'],
+      plotFlags: ['flag_m15_chronology_divided'],
+    },
+    modId: MOD_ID,
+  },
+  {
+    id: 'node_xi_m15_ferry_relay_restore',
+    mapId: 'xi_m15_endless_ferry',
+    title: 'XI-M15 · 古渡中继观测塔有限修复（万古遗藏）',
+    category: 'main',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: ['flag_xi_e11_three_emperors_legacy'],
+    requiredItems: [
+      { itemId: 'mat_v11_sky_gold_grain', count: 4, consume: true },
+      { itemId: 'mat_v11_seal_core_shard', count: 2, consume: true },
+    ],
+    summary: '有限恢复「古渡中继观测塔」与 M14 同步读档，入录「彼岸观测汇总」并开启「古渡史录因果干扰」处置入口。',
+    narrative: '跨纪元对照报表缓缓吐出：没有高原坐标，亦不触动任何禁区封印，只见各处余波指向同一外围区域。',
+    rewards: {
+      cultivationXp: 3.6e15,
+      clueIds: ['clue_xi_m15_beyond_obs_synthesis'],
+      plotFlags: ['flag_fac_m15_relay_restored'],
+    },
+    modId: MOD_ID,
+  },
+  {
+    id: 'node_xi_m15_m16_bearing_beacon',
+    mapId: 'xi_m15_endless_ferry',
+    title: 'XI-M15 · 古渡外围回响定向碑校准',
+    category: 'main',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: ['flag_xi_e12_pollen_empress_legacy'],
+    summary: '校准指向 M16「源头回响之地」的安全外围调查航向，入录「源头回响之地外围方向」（严守不含高原坐标）。',
+    narrative: '定向碑只指向更深外围的下一处调查站点，至于尽头之后是否藏着终极真相，留待第五篇揭晓。',
+    rewards: {
+      cultivationXp: 3.8e15,
+      plotFlags: ['flag_m16_direction_calibrated'],
+      clueIds: ['clue_xi_m15_m16_direction_confirmed'],
+    },
+    modId: MOD_ID,
+  },
+  {
+    id: 'node_xi_m15_scar_cult_ambush_cache',
+    mapId: 'xi_m15_endless_ferry',
+    title: 'XI-M15 · 蚀痕会截留信匣点（可选冲突）',
+    category: 'side',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: ['flag_xi_ch4_03_done'],
+    summary: '【可选冲突点·非主线必需】夺回被蚀痕会截留的常规封存晶簇（战败或跳过绝不影响主线与历史线索）。',
+    narrative: '截留点内只有蚀痕会拼凑失真的零碎笔记，并不掌握古渡真正的跨纪元原始档。',
+    rewards: {
+      cultivationXp: 2.8e15,
+      items: [{ itemId: 'mat_v11_weird_mist_crystal', count: 2 }],
+      plotFlags: ['flag_m15_scar_cache_checked'],
+    },
+    modId: MOD_ID,
+  },
+  // === 第四篇 3 处可选器物确定性入口（绝不阻塞主线、严格去重；XI-DV33 严禁入库触发） ===
+  {
+    id: 'node_xi_m14_ac06_obs_mirror',
+    mapId: 'xi_m14_beyond_shore_wilds',
+    title: 'XI-M14 · 三重观测台古镜暗座（XI-AC06）',
+    category: 'hidden',
+    actionType: 'combat_clear',
+    requireMapABComplete: false,
+    minRealmIndex: 27,
+    requiredFlags: ['flag_fac_m14_obs_restored'],
+    summary: '【可选收藏·非主线必需】有限恢复三重外围观测台后，于暗座确定性获取【XI-AC06 · 彼岸观测古镜】。',
+    narrative: '古镜映照出外围波形校准比例而无任何坐标定位阵纹，静静收入 Mod 独立典藏。',
+    rewards: {
+      cultivationXp: 2.6e15,
+      items: [{ itemId: 'relic_xi_ac06_beyond_obs_mirror', count: 1 }],
+      plotFlags: ['flag_xi_relic_ac06_acquired'],
+    },
+    modId: MOD_ID,
+  },
+  {
+    id: 'node_xi_m14_tr10_obs_wheel',
+    mapId: 'xi_m14_beyond_shore_wilds',
+    title: 'XI-M14 · 彼岸观测刻轮石槽（XI-TR10）',
+    category: 'side',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: ['flag_xi_e10_beyond_observation_relics'],
+    summary: '【可选收藏·非主线必需】于三重遗址外廊石槽确定性收取【XI-TR10 · 彼岸观测轮】。',
+    narrative: '古轮刻度与三帝观测残页严丝合缝，却同样在最关键的源头栏保持沉默。',
+    rewards: {
+      cultivationXp: 2.6e15,
+      items: [{ itemId: 'relic_xi_tr10_beyond_obs_wheel', count: 1 }],
+      plotFlags: ['flag_xi_relic_tr10_acquired'],
+    },
+    modId: MOD_ID,
+  },
+  {
+    id: 'node_xi_m15_tr11_ferry_talisman',
+    mapId: 'xi_m15_endless_ferry',
+    title: 'XI-M15 · 古渡转运封存符印龛（XI-TR11）',
+    category: 'side',
+    actionType: 'combat_clear',
+    minRealmIndex: 27,
+    requiredFlags: ['flag_xi_ch4_03_done'],
+    summary: '【可选收藏·非主线必需】开启无尽古渡渡口符印暗龛，确定性收取【XI-TR11 · 无尽渡界符】。',
+    narrative: '这枚古符专司检验封存信匣真伪，见证了无数载跨区档案的平静往来。',
+    rewards: {
+      cultivationXp: 2.7e15,
+      items: [{ itemId: 'relic_xi_tr11_endless_ferry_talisman', count: 1 }],
+      plotFlags: ['flag_xi_relic_tr11_acquired'],
+    },
+    modId: MOD_ID,
+  },
 ];
 
 export const VOLUME11_HISTORICAL_CLUES: HistoricalClueDefinition[] = [
@@ -4147,6 +4551,239 @@ export const VOLUME11_HISTORICAL_CLUES: HistoricalClueDefinition[] = [
     relatedCharacterIds: [],
     grantsPlotFlag: 'flag_xi_clue_m13_link',
     rewardCultivationXp: 2.6e15,
+  },
+  // === 第四篇《彼岸的痕迹》10 组永久历史线索 (Gemini 清单 · 严格四层拆分) ===
+  {
+    id: 'clue_xi_m14_multiera_foundations',
+    title: '彼岸多时期遗迹',
+    mapId: 'xi_m14_beyond_shore_wilds',
+    eraId: 'luan_gu_sea_of_realms',
+    minRealmIndex: 27,
+    modId: MOD_ID,
+    shortHint: '彼岸石台叠压三种互不兼容的历法契刻与修补地基，见证多个不同年代调查者的接力造访。',
+    discoveryText:
+      '【直接记录】M14 外围石台存在三层不同工艺与历法刻痕的修补地基，铭文分别使用三种互不兼容的纪年符号。【初步解释】该区域并非单一战争遗迹，而是跨越多个年代被反复修葺的长期观测点；最早建造者身份仍完全空白。',
+    originalEvidence:
+      '彼岸遗迹三层叠压石基拓片：底层古契刻、中层观测刻度、上层加固阵纹并存，历法体系互不相同。',
+    initialInterpretation: '该区域并非单一战争遗迹，而是跨越多个年代被反复修葺的长期观测点。',
+    confidenceLevel: 'high',
+    unresolvedQuestions: ['最早一层地基由何人所建？', '后世修筑者是否知晓前代记录的存在？'],
+    directRecord: 'M14 外围石台存在三层不同工艺与历法刻痕的修补地基，铭文分别使用三种互不兼容的纪年符号。',
+    indirectEvidence: '各层地基均朝向同一外围异常观测扇区，显示不同时期修筑者关注着相近的空间方位。',
+    historicalInference: '同一片彼岸区域可能在漫长岁月中被多批彼此独立的调查者反复利用。',
+    unknownInfo: '最早一层地基的建造者身份与确切年代仍完全空白。',
+    relatedCharacterIds: [],
+    grantsPlotFlag: 'flag_xi_clue_m14_multiera',
+    rewardCultivationXp: 2.9e15,
+  },
+  {
+    id: 'clue_xi_m14_triple_obs_ruins',
+    title: '三重观测遗址',
+    mapId: 'xi_m14_beyond_shore_wilds',
+    eraId: 'luan_gu_sea_of_realms',
+    minRealmIndex: 27,
+    modId: MOD_ID,
+    shortHint: 'M14 腹地三座并立石台无祭祀槽亦无攻伐阵眼，仅保留三套互留校验接口的观测基座。',
+    discoveryText:
+      '【直接记录】M14 腹地三座并立石台无祭祀槽、无攻伐阵眼，仅保留三套互留校验接口的观测基座与残页。【初步解释】此地系专为长期观测异常现象而建的联合遗址，并非普通祭坛或战争堡垒。',
+    originalEvidence: '三重观测遗址平面测绘图与三处基座校准铭文抄件。',
+    initialInterpretation: '此地系专为长期观测异常现象而建的联合遗址，并非普通祭坛或战争堡垒。',
+    confidenceLevel: 'high',
+    unresolvedQuestions: ['三座构筑何时停止协同运转？', '是否还有其他区域建有同类子站？'],
+    directRecord: 'M14 腹地三座并立石台无祭祀槽、无攻伐阵眼，仅保留三套互留校验接口的观测基座与残页。',
+    indirectEvidence: '公输朔确认三座构筑的校准参数彼此互补，说明其设计初衷是协同观测而非各自为战。',
+    historicalInference: '三处构筑属于同一场高规格联合观测行动留下的外围设施。',
+    unknownInfo: '三座观测台完整运转时的具体覆盖半径与废弃原因尚未查明。',
+    relatedCharacterIds: [],
+    grantsPlotFlag: 'flag_xi_clue_m14_triple_obs',
+    rewardCultivationXp: 3.0e15,
+  },
+  {
+    id: 'clue_xi_m14_three_emperors_activity',
+    title: '三帝观测活动记录',
+    mapId: 'xi_m14_beyond_shore_wilds',
+    eraId: 'luan_gu_sea_of_realms',
+    minRealmIndex: 27,
+    modId: MOD_ID,
+    shortHint: '残页明载该次古代观测由叶凡发起、狠人大帝与无始大帝共同参与，记录跨区域但不完整。',
+    discoveryText:
+      '【直接记录】石匣残页明确记载：该次古代观测活动由叶凡发起，狠人大帝与无始大帝共同参与，并对多处异常现象留存了分域观测条目。【初步解释】三位强者曾开展联合观测，但现存残页不完整，资料中无任何诡异高原坐标，绝不可推导出三人已掌握高原坐标。',
+    originalEvidence:
+      '三帝观测残页抄件：载明叶凡发起、狠人大帝与无始大帝共同参与观测，并附三套不同分类口径的异常摘录。',
+    initialInterpretation:
+      '叶凡、狠人大帝、无始大帝曾共同留下跨区域观测资料，但现存残页不完整，无法推出三人已掌握高原坐标。',
+    confidenceLevel: 'high',
+    unresolvedQuestions: ['缺失的其余分域观测卷册流落何处？', '三套分类口径为何刻意保留差异而非强行统一？'],
+    directRecord:
+      '石匣残页明确记载：该次古代观测活动由叶凡发起，狠人大帝与无始大帝共同参与，并对多处异常现象留存了分域观测条目。',
+    indirectEvidence: '残页编号跨越多片外围区域，证明观测范围远不止 M14 一地。',
+    historicalInference: '三位古史强者曾针对上苍外围异常开展过持续且有方法的联合观测。',
+    unknownInfo: '三人观测活动的完整起止时间、未收录区域详情，以及最终是否形成统一结论均已缺损；资料中无任何诡异高原坐标。',
+    relatedCharacterIds: [],
+    grantsPlotFlag: 'flag_xi_clue_m14_three_emperors',
+    rewardCultivationXp: 3.1e15,
+  },
+  {
+    id: 'clue_xi_m14_cross_region_anomalies',
+    title: '跨区域异常记录',
+    mapId: 'xi_m14_beyond_shore_wilds',
+    eraId: 'luan_gu_sea_of_realms',
+    minRealmIndex: 27,
+    modId: MOD_ID,
+    shortHint: 'M06/M12/M13/M14 均见可复现周期波动，不同年代注释矛盾，「相似但因果未定」。',
+    discoveryText:
+      '【直接记录】将 M06 无字碑林、M12 万骨战原、M13 永寂深谷与 M14 彼岸荒域的异常样本并列对照，四地均存在可复现的周期性波动，但注释口径各不相通。【初步解释】相似现象成立、记录差异成立、因果关系未定；不得将相似性直接判定为同源。',
+    originalEvidence: '四域异常波形比对表与不同年代注释差异摘录。',
+    initialInterpretation: '相似现象成立、记录差异成立、因果关系未定；不得将相似性直接判定为同源。',
+    confidenceLevel: 'medium',
+    unresolvedQuestions: [
+      '为何不同年代记录者对同一波形给出相互矛盾的归因？',
+      '是否存在尚未发现的第五类中间样本？',
+    ],
+    directRecord:
+      '将 M06 无字碑林、M12 万骨战原、M13 永寂深谷与 M14 彼岸荒域的异常样本并列对照，四地均存在可复现的周期性波动。',
+    indirectEvidence: '四地记录者对同一类波动的成因注释各不相同，有的归为空间折射，有的归为战后余波，有的标为『未明』。',
+    historicalInference: '跨区域相似回响提示背后可能存在更深层的共通背景，但目前无法排除多源叠加的可能。',
+    unknownInfo: '这些相似现象是否来自同一源头、以及触发周期的根本机制仍完全未知。',
+    relatedCharacterIds: [],
+    grantsPlotFlag: 'flag_xi_ch4_cross_region_evid',
+    rewardCultivationXp: 3.1e15,
+  },
+  {
+    id: 'clue_xi_m15_ferry_relay_records',
+    title: '古渡信息传递记录',
+    mapId: 'xi_m15_endless_ferry',
+    eraId: 'luan_gu_sea_of_realms',
+    minRealmIndex: 27,
+    modId: MOD_ID,
+    shortHint: '失落渡站保存成排跨区转运信匣，绝非时间通道，也不通往过去未来或终极禁区。',
+    discoveryText:
+      '【直接记录】M15 失落渡站保存成排跨区转运信匣与铭文中继台，内部无任何时间逆转或禁区传送结构。【初步解释】古渡仅承担跨区域资料传递与保存职能，并非时间通道，也不通往终极禁区或诡异高原。',
+    originalEvidence: '失落渡站信匣编号清单与封存坞结构测绘图。',
+    initialInterpretation: '古渡仅承担跨区域资料传递与保存职能，并非时间通道，也不通往终极禁区或诡异高原。',
+    confidenceLevel: 'high',
+    unresolvedQuestions: ['缺失的断档档案是被销毁还是转移到了他处？'],
+    directRecord: 'M15 失落渡站保存成排跨区转运信匣与铭文中继台，内部无任何时间逆转或禁区传送结构。',
+    indirectEvidence: '信匣封装印记分别来自三帝观测之后整理者与更早期匿名记录者，中间存在明显年代断档。',
+    historicalInference: '无尽古渡曾作为古代跨区域信息传递与观测资料汇集枢纽被不同年代的人先后沿用。',
+    unknownInfo: '古渡最初由哪个文明或组织修建、以及中段数个纪年的档案为何彻底缺失仍无答案。',
+    relatedCharacterIds: [],
+    grantsPlotFlag: 'flag_xi_clue_m15_ferry',
+    rewardCultivationXp: 3.3e15,
+  },
+  {
+    id: 'clue_xi_m15_pollen_empress_legacy',
+    title: '花粉帝历史遗留',
+    mapId: 'xi_m15_endless_ferry',
+    eraId: 'luan_gu_sea_of_realms',
+    minRealmIndex: 27,
+    modId: MOD_ID,
+    shortHint: '古史明确记录：花粉帝主动进攻诡异高原并最终陨落于高原之外，独立于三帝观测活动。',
+    discoveryText:
+      '【直接记录】渡站深层石匣留存的古史纪要明确记录：花粉帝曾主动进攻诡异高原，最终陨落于诡异高原之外。【初步解释】属于独立于三帝观测活动的客观史实，不得补写高原内部经历或改写结局。',
+    originalEvidence: '花粉帝旧史封存匣抄件与残留枯败道韵鉴定注记。',
+    initialInterpretation:
+      '花粉帝主动进攻诡异高原并陨落于高原之外，属独立于三帝观测活动的史实，不得补写高原内部经历或改写其结局。',
+    confidenceLevel: 'high',
+    unresolvedQuestions: ['花粉帝当年选择的外围进军方向与 M16 回响方向是否存在空间关联？'],
+    directRecord: '渡站深层石匣留存的古史纪要明确记录：花粉帝曾主动进攻诡异高原，最终陨落于诡异高原之外。',
+    indirectEvidence: '残存花粉道韵与外围战记只印证其进攻意志、推进方向与陨落界域，与三帝观测活动在年代与性质上均完全独立。',
+    historicalInference: '早在后世联合观测之前，便已有无上强者直面高原威胁并以身证道，但未能改变高原存在的既定格局。',
+    unknownInfo: '花粉帝进攻途中未见诸史册的具体战况，以及诡异高原内部情形，均无任何可靠记录留存。',
+    relatedCharacterIds: [],
+    grantsPlotFlag: 'flag_xi_clue_m15_pollen',
+    rewardCultivationXp: 3.4e15,
+  },
+  {
+    id: 'clue_xi_m15_divided_chronologies',
+    title: '被分隔的观测年代',
+    mapId: 'xi_m15_endless_ferry',
+    eraId: 'luan_gu_sea_of_realms',
+    minRealmIndex: 27,
+    modId: MOD_ID,
+    shortHint: '更早期残片、花粉帝旧史与三帝残页并置对照，存在七处无法消除的年代与归因冲突。',
+    discoveryText:
+      '【直接记录】断代历法石窖将更早期观测残片、花粉帝旧史与三帝观测残页并置，三者在历法纪年、异常术语和归因判断上存在七处直接冲突。【初步解释】不同年代记录既相互印证又保留不可消除的矛盾，史录必须如实并存。',
+    originalEvidence: '断代历法石窖三栏年代对照表与七处冲突条目摘录。',
+    initialInterpretation: '不同年代记录既可相互印证，也存在无法消除的矛盾；史录必须如实并存，不得强行抹平分歧。',
+    confidenceLevel: 'medium',
+    unresolvedQuestions: ['七处年代冲突是否源于观测者对同一异常的阶段性误判？'],
+    directRecord:
+      '断代历法石窖将更早期观测残片、花粉帝旧史与三帝观测残页并置，三者在历法纪年、异常术语和归因判断上存在七处直接冲突。',
+    indirectEvidence: '不同年代记录者对同一外围异常扇区留有重叠描述，说明彼此虽被年代分隔，却观察到了部分相似现象。',
+    historicalInference: '不同时期的探索者各自掌握了片段信息，但从未形成贯通全部纪元的单一完整真相。',
+    unknownInfo: '造成多段纪年彻底断层的原因，以及冲突结论中哪一方更接近原始事实均无法断言。',
+    relatedCharacterIds: [],
+    grantsPlotFlag: 'flag_xi_clue_m15_chronologies',
+    rewardCultivationXp: 3.4e15,
+  },
+  {
+    id: 'clue_xi_m15_beyond_obs_synthesis',
+    title: '彼岸观测汇总',
+    mapId: 'xi_m15_endless_ferry',
+    eraId: 'luan_gu_sea_of_realms',
+    minRealmIndex: 27,
+    modId: MOD_ID,
+    shortHint: 'M14/M15 有限联动读档报表显示多组矢量共指 M16 外围区域，未产出任何高原坐标。',
+    discoveryText:
+      '【直接记录】M14 三重外围观测台与 M15 古渡中继观测塔有限恢复后，联合读出的跨纪元对照报告显示多组外围观测矢量共同指向更深处的外围调查区。【初步解释】确立 M16 外围调查需求，绝不构成高原坐标，亦未触动终极禁区封印。',
+    originalEvidence: 'M14/M15 有限观测联动读档报表、七项历史矛盾清单与异常关联摘要。',
+    initialInterpretation: '现有跨纪元证据链足以确立 M16 外围调查需求，但不构成高原坐标，也不满足终局挑战前置。',
+    confidenceLevel: 'high',
+    unresolvedQuestions: ['M16 源头回响之地究竟保存了哪些尚未读出的历史总考证据？'],
+    directRecord:
+      'M14 三重外围观测台与 M15 古渡中继观测塔有限恢复后，联合读出的跨纪元对照报告显示多组外围观测矢量共同指向更深处的外围调查区。',
+    indirectEvidence: '对照结果同时保留了历史矛盾清单与无法解释的异常关联报告，且未输出任何高原坐标或禁区通路参数。',
+    historicalInference: '在正式判断异常源头之前，必须前往回响最集中的外围区域开展下一阶段实地考证。',
+    unknownInfo: '该方向更深处是否连接更高层级威胁、以及所有异常是否存在单一源头仍属未知。',
+    relatedCharacterIds: [],
+    grantsPlotFlag: 'flag_xi_clue_m15_synthesis',
+    rewardCultivationXp: 3.6e15,
+  },
+  {
+    id: 'clue_xi_m15_m16_direction_confirmed',
+    title: '源头回响之地外围方向',
+    mapId: 'xi_m15_endless_ferry',
+    eraId: 'luan_gu_sea_of_realms',
+    minRealmIndex: 27,
+    modId: MOD_ID,
+    shortHint: '无尽古渡定向碑校准指向 M16「源头回响之地」外围调查航向，明标非高原坐标。',
+    discoveryText:
+      '【直接记录】无尽古渡边缘定向碑完成外围校准，确认通往 M16『源头回响之地』的安全外围航向。【初步解释】第四篇收束成果仅限 M16 外围调查方向，不代表已定位或接近诡异高原。',
+    originalEvidence: '古渡外围回响定向碑航向读数记录（明确标注：非高原坐标）。',
+    initialInterpretation: '第四篇收束成果仅限 M16 外围调查方向，不代表已定位或接近诡异高原。',
+    confidenceLevel: 'high',
+    unresolvedQuestions: ['第五篇在 M16 展开历史总考后，是否能解释第四篇留下的七处年代冲突？'],
+    directRecord: '无尽古渡边缘定向碑完成外围校准，确认通往 M16『源头回响之地』的安全外围航向。',
+    indirectEvidence: '校准数据仅覆盖外围过渡带，与 M17 终极禁区封印及传说中的高原坐标无任何数据交集。',
+    historicalInference: 'M16 是承接第四篇跨纪元观测与第五篇历史总考的必经外围调查站。',
+    unknownInfo: 'M16 内部的具体遗迹分布与最终能否还原观测体系，需留待第五篇揭晓。',
+    relatedCharacterIds: [],
+    grantsPlotFlag: 'flag_xi_clue_m15_m16_dir',
+    rewardCultivationXp: 3.8e15,
+  },
+  {
+    id: 'clue_xi_m14_x05_unclassified_final',
+    title: '无法归类的记录·四域终检档案（XI-X05）',
+    mapId: 'xi_m14_beyond_shore_wilds',
+    eraId: 'luan_gu_sea_of_realms',
+    minRealmIndex: 27,
+    modId: MOD_ID,
+    shortHint: '贯通 M06→M12→M13→M14 四站未归类空白刻痕后结案，确定性激活「XI-DV21｜异常比对记录盘」。',
+    discoveryText:
+      '【直接记录】串联 M06 无字碑林、M12 万骨战原、M13 永寂深谷与 M14 彼岸荒域四处无法归类的空白刻痕后，四组样本在比对盘上构成完整闭环。【初步解释】XI-X05 跨图探索链完整结算（纯可选收藏与考证，不卡第四篇主线）。',
+    originalEvidence: 'M06→M12→M13→M14 四站未归类异常刻痕完整合订拓片。',
+    initialInterpretation: 'XI-X05 跨图探索链完整结算，确定性产出『XI-DV21｜异常比对记录盘』，属于可选收藏与考证成果。',
+    confidenceLevel: 'medium',
+    unresolvedQuestions: ['未归类记录者是否也在 M16 留下了同类例外项？'],
+    directRecord:
+      '串联 M06 无字碑林、M12 万骨战原、M13 永寂深谷与 M14 彼岸荒域四处无法归类的空白刻痕后，四组样本在比对盘上构成完整闭环。',
+    indirectEvidence: '四处刻痕均避开了各自时代的官方历法与常规异常分类，疑似出于同一套独立记录习惯。',
+    historicalInference: '跨区域异常比对工具的价值在于保留无法归类的例外项，而非强行归并。',
+    unknownInfo: '留下这组跨四域未归类刻痕的记录者究竟是谁，仍无任何史料可考。',
+    relatedCharacterIds: [],
+    grantsPlotFlag: 'flag_xi_x05_completed',
+    rewardCultivationXp: 3.5e15,
   },
 ];
 
@@ -5238,11 +5875,50 @@ export const VOLUME11_QUESTS: QuestDefinition[] = [
     giverNpcId: 'npc_v11_shen_yan',
     prereqQuestId: 'q_v11_ch3_07_farther_shore',
     description:
-      '率拾烬盟前哨稳固彼岸荒域外围营地，开启上苍外围更深层的跨纪元调查。',
+      '率拾烬盟前哨稳固彼岸荒域外围营地，整理第三篇战争与异常基准，查明彼岸遗迹曾被多个不同年代反复修筑与使用（XI-M14 外围启动）。',
+    summaryBrief:
+      '越过永寂深谷踏入 M14 彼岸荒域，与沈砚、宁微整理第三篇战争与异常基准，发现彼岸遗迹曾被多个不同年代反复修筑与使用。',
+    backgroundLore:
+      '第三篇已经证实黑暗战争无法解释全部异常。越过永寂深谷后，彼岸荒域呈现出与战原截然不同的地貌：此地并无单一战役的焦土层，反而叠压着至少三个不同纪年体系的石基、界标与观测刻痕。',
+    completionHint:
+      '依次完成彼岸荒域外围落脚勘察、与沈砚对话，并在多时期遗迹层取得《彼岸多时期遗迹》线索后，回交领取奖励以开启下一阶段。',
+    settlementText:
+      '宁微将第三篇的深谷记录与彼岸断层刻痕并列建档，确认这片区域在漫长岁月中曾被不同年代的调查者反复造访，但彼此使用的纪年与分类口径并不统一。',
+    stageCutscene:
+      '深谷彼岸的灰雾缓缓散开，残破的观测界碑层层叠压在风化岩台上。沈砚抬手按住罗盘，低声道：「这里不是战场，更像是一座被几代人接力留下的观察站。」',
+    stageDialogues: [
+      {
+        npcId: 'npc_v11_shen_yan',
+        stepLabel: 'Ch4-01 越谷建立基准（沈砚 · onAccept）',
+        lines: [
+          '沈砚：「永寂深谷那边的战争档案已经证明，单靠黑暗大战解释不了所有异常。」',
+          '沈砚：「既然越过了深谷，这一程的目标就不再是找战场遗骸，而是查清谁在更早的年代里观测过这里。」',
+          '沈砚：「先稳住落脚点，不要贸然深入未知裂隙，也别对蚀痕会掉以轻心。」',
+        ],
+      },
+      {
+        npcId: 'npc_v11_ning_wei',
+        stepLabel: 'Ch4-01 多时期遗迹考（宁微 · onProgress）',
+        lines: [
+          '宁微：「我把万骨战原和永寂深谷的原始抄件都带过来了，正好拿来和彼岸遗迹的铭文对照。」',
+          '宁微：「你看这处地基的修补痕迹——底层是极古老的契刻，中层用了另一套历法，最上层甚至还保留着后世加固的阵纹。同一座遗迹，至少被三拨不同年代的人修过。」',
+        ],
+      },
+      {
+        npcId: 'npc_v11_shen_yan',
+        stepLabel: 'Ch4-01 基准落定（沈砚 · onClaim）',
+        lines: [
+          '沈砚：「不同年代的人盯着同一片区域做记录，绝不是巧合。基准建好了，接下来去看看那三座并立的残破观测构筑。」',
+        ],
+      },
+    ],
     reqRealmIndex: 27,
     modId: MOD_ID,
     objectives: [
-      { type: 'talk', targetId: 'npc_v11_shen_yan', targetName: '向沈砚确认彼岸荒域前哨部署完成', required: 1 },
+      { type: 'explore', targetId: 'node_xi_m14_landing_survey', targetName: '抵达 M14 彼岸荒域外围并完成落脚点勘察', required: 1 },
+      { type: 'talk', targetId: 'npc_v11_shen_yan', targetName: '与沈砚确认第四篇调查基准与外围警戒边界', required: 1 },
+      { type: 'explore', targetId: 'node_xi_m14_multiera_ruins', targetName: '勘察彼岸遗迹多时期修筑层并提取年代断层记录', required: 1 },
+      { type: 'plot_flag', targetId: 'flag_xi_clue_m14_multiera', targetName: '将彼岸多时期遗迹证据移交宁微归档（clue_xi_m14_multiera_foundations）', required: 1 },
     ],
     rewards: {
       cultivationXp: 1.35e16,
@@ -5259,11 +5935,53 @@ export const VOLUME11_QUESTS: QuestDefinition[] = [
     giverNpcId: 'npc_v11_ning_wei',
     prereqQuestId: 'q_v11_ch4_01_cross_valley',
     description:
-      '调查彼岸残破观测遗迹，发现跨越多个纪元的系统性观测记录（XI-E10 彼岸观测遗迹）。',
+      '调查彼岸残破三重观测遗址，发现叶凡发起、狠人大帝与无始大帝共同参与的古代观测记录残页，并观测历史叠层回响异常（XI-E10 彼岸观测遗迹；绝不擅补高原结论）。',
+    summaryBrief:
+      '深入 M14 发现三重观测遗址，确认其为叶凡发起、狠人大帝与无始大帝共同参与的古代观测活动遗留，但现存记录残缺，无法还原全部行动过程。',
+    backgroundLore:
+      '三重观测遗址由三座彼此呼应的古台构成，既非祭祀坛，也非防御阵垒。公输朔从构件中辨认出纯观测用途的校准基座，宁微则从残页中读出三套互为补充的异常分类记录——它们共同指向一场跨区域的古代联合观测。',
+    completionHint: '依次调查三重观测遗址、观测外围叠层异常、提取三帝观测残页并与宁微核对后领取奖励。',
+    settlementText:
+      '《上苍史录》正式收录三重观测遗址档案：叶凡曾发起古代观测活动，狠人大帝与无始大帝共同参与，记录涉及多片外围区域，但现存残页不足以推断三人是否掌握诡异源头的完整真相。',
+    stageCutscene:
+      '三座残缺的观测石台呈三角遥望，台心仍残留着截然不同却彼此校准的刻痕。宁微轻拂石面尘埃，低声念出残页落款背后的旧史——那是一场跨越诸域的静默观测。',
+    stageDialogues: [
+      {
+        npcId: 'npc_v11_gongshu_shuo',
+        stepLabel: 'Ch4-02 三重遗址鉴定（公输朔 · onAccept）',
+        lines: [
+          '公输朔：「这三座台基既没有聚灵祭槽，也没有攻伐阵眼，全是为长期观测和比对天象、空间波动而建的。」',
+          '公输朔：「更奇特的是，三座台基的校准手法各有师承，却刻意留出了互相校验的接口。」',
+        ],
+      },
+      {
+        npcId: 'npc_v11_ning_wei',
+        stepLabel: 'Ch4-02 三帝残页释读（宁微 · onProgress）',
+        lines: [
+          '宁微：「残页里的措辞很克制，但脉络非常清楚：这场古代观测活动由叶凡发起，狠人大帝与无始大帝共同参与。」',
+          '宁微：「他们留下的记录不止覆盖彼岸荒域，还提到了其他区域的异常样本。不过残页缺损太多，我们只能确认他们观测过什么，绝不能替古人补写他们没留下的结论。」',
+        ],
+      },
+      {
+        npcId: 'npc_v11_ning_wei',
+        stepLabel: 'Ch4-02 史观定界（宁微 · onClaim）',
+        lines: [
+          '宁微：「记住史官的底线：三帝的观测记录证明异常值得长期追踪，但现存资料既没给出终极答案，也没有任何坐标。下一步，我们得拿这些样本去和旧图记录做跨区比对。」',
+        ],
+      },
+    ],
     reqRealmIndex: 27,
     modId: MOD_ID,
     objectives: [
-      { type: 'talk', targetId: 'npc_v11_ning_wei', targetName: '向宁微递交彼岸观测遗迹年代样本', required: 1 },
+      { type: 'explore', targetId: 'node_xi_m14_triple_obs_site', targetName: '勘察 M14 三重观测遗址的三处并列观测构筑', required: 1 },
+      {
+        type: 'plot_flag',
+        targetId: 'flag_xi_ch4_m14_layered_observed',
+        targetName: '观测三重遗址外围的历史叠层回响异常（记录而不强行抹除）',
+        required: 1,
+      },
+      { type: 'explore', targetId: 'node_xi_m14_three_emperors_fragments', targetName: '提取三重观测残页并核对三帝观测活动遗留', required: 1 },
+      { type: 'talk', targetId: 'npc_v11_ning_wei', targetName: '与宁微、公输朔复核三组观测构筑的结构与文本差异', required: 1 },
     ],
     rewards: {
       cultivationXp: 1.45e16,
@@ -5280,11 +5998,64 @@ export const VOLUME11_QUESTS: QuestDefinition[] = [
     giverNpcId: 'npc_v11_gongshu_shuo',
     prereqQuestId: 'q_v11_ch4_02_beyond_relics',
     description:
-      '横向比对各区域异常波形，锁定连接古代观测网的渡口枢纽。领奖后解锁 XI-M15 无尽古渡。',
+      '将 M06、M12、M13 与 M14 异常样本横向比对，确立『现象相似、记录有异、因果未定』原则并锁定古渡枢纽。领奖后解锁 XI-M15 无尽古渡（可选链 XI-X05 绝不卡主线）。',
+    summaryBrief:
+      '将无字碑林（M06）、万骨战原（M12）、永寂深谷（M13）与彼岸荒域（M14）的异常样本并列对照，确立『现象相似、记录有异、因果未定』的方法论，并开放 M15 无尽古渡。',
+    backgroundLore:
+      '多地异常记录呈现出令人在意的重复波形，但不同年代记录者给出的成因解释却大相径庭。公输朔指出，既然如此分散的观测档案能留下统一格式的比对编码，古代必然存在专门负责跨区汇集与传递资料的枢纽设施。',
+    completionHint:
+      '完成 M14 跨区异常样本对照、空间回响观测、首次第四篇线索比对并与公输朔对话；领取奖励后方可解锁 M15 无尽古渡。（注：XI-X05 为可选跨图链，非本阶段前置。）',
+    settlementText:
+      '三类结论正式写入《诡异观测》与《上苍史录》：相似现象可复现、不同年代解释存在冲突、现有证据不足以判定同源。公输朔据此锁定了古代信息枢纽——M15 无尽古渡的外围入口。',
+    stageCutscene:
+      '四枚来自不同地界的水晶拓片在观测盘上投影出近似的波纹，却在年代刻度处骤然错位。公输朔眯起眼：「这些记录不是在原地各自腐烂的，它们曾经被人从四面八方送往同一座渡口。」',
+    stageDialogues: [
+      {
+        npcId: 'npc_v11_gongshu_shuo',
+        stepLabel: 'Ch4-03 跨区对齐（公输朔 · onAccept）',
+        lines: [
+          '公输朔：「把无字碑林、万骨战原、永寂深谷还有这里的数据摊开一起看，你会发现波形确实像，但注释口径完全对不上。」',
+          '公输朔：「别急着把相似当成同源——先核对误差，再查这些档案是怎么跨区传到这里来的。」',
+        ],
+      },
+      {
+        npcId: 'npc_v11_ning_wei',
+        stepLabel: 'Ch4-03 因果未定界线（宁微 · onProgress）',
+        lines: [
+          '宁微：「比对结果很清楚：相似现象存在、记录差异存在、因果关系仍未确定。」',
+          '宁微：「如果你顺路在彼岸荒域角落发现了那份『无法归类的记录』残卷，可以单独归入跨图档案，但不必为了它卡住主线进度。」',
+        ],
+      },
+      {
+        npcId: 'npc_v11_gongshu_shuo',
+        stepLabel: 'Ch4-03 锁定无尽古渡（公输朔 · onClaim）',
+        lines: [
+          '公输朔：「封存石匣的转运印记都指向同一个地方——无尽古渡。航道已经校准完毕，可以启程前往 M15 了。」',
+        ],
+      },
+    ],
     reqRealmIndex: 27,
     modId: MOD_ID,
     objectives: [
-      { type: 'talk', targetId: 'npc_v11_gongshu_shuo', targetName: '与公输朔确认无尽古渡中继坐标', required: 1 },
+      {
+        type: 'plot_flag',
+        targetId: 'flag_xi_ch4_cross_region_evid',
+        targetName: '在 M14 跨区比对台或映照石脊调取 M06/M12/M13 与 M14 异常样本',
+        required: 1,
+      },
+      {
+        type: 'plot_flag',
+        targetId: 'flag_xi_ch4_m14_resonance_observed',
+        targetName: '在诡异观测系统中完成跨区域空间回响观测并标注『相似但因果未定』',
+        required: 1,
+      },
+      {
+        type: 'plot_flag',
+        targetId: 'flag_xi_ch4_compare_cross_region_done',
+        targetName: '完成《跨区域异常回响对照》阶段考证（compare_xi_ch4_cross_region_echo）',
+        required: 1,
+      },
+      { type: 'talk', targetId: 'npc_v11_gongshu_shuo', targetName: '向公输朔汇报对照结果并锁定通往无尽古渡的外围航道', required: 1 },
     ],
     rewards: {
       cultivationXp: 1.55e16,
@@ -5302,11 +6073,49 @@ export const VOLUME11_QUESTS: QuestDefinition[] = [
     giverNpcId: 'npc_v11_gongshu_shuo',
     prereqQuestId: 'q_v11_ch4_03_similar_echoes',
     description:
-      '勘察无尽古渡古代跨区通讯与档案保存设施，掌握古代观测体系的核心修复方法。',
+      '勘察无尽古渡与核心调查点『失落渡站』，检视古渡资料封存坞，证实古渡曾承担跨区域信息传递与封存功能，绝非时间通道，也不通往终极禁区。',
+    summaryBrief:
+      '踏入 M15 无尽古渡与核心调查点『失落渡站』，证实古渡曾承担跨区域观测资料传递与封存功能，但并非时间通道，也不通往终极禁区或诡异高原。',
+    backgroundLore:
+      '无尽古渡的残破石栈悬浮在苍茫雾海边缘，渡站内残留着成排的铭文信匣与中继石柱。失落渡站中既保存了三帝观测之后整理者的抄本，也混杂着明显早于三帝时代的更古老残片，且存在大段无法衔接的断档。',
+    completionHint:
+      '依次勘察无尽古渡残骸、调查失落渡站、检视古渡资料封存坞并与公输朔对话，领取奖励后开启下一阶段。',
+    settlementText:
+      '公输朔完成结构鉴定：无尽古渡是古代跨区域信息传递与资料汇集枢纽，不具备时间穿越能力，也未连接终极禁区；其残存信匣为还原不同年代的历史断层提供了关键载体。',
+    stageCutscene:
+      '断折的古渡灯柱在雾霭中微微明灭，石匣上的转运编码横跨数个失落纪元。公输朔敲了敲空荡的渡桥基座：「别听蚀痕会胡扯什么时空古路，这里只渡信件与档案，不渡活人去往过去。」',
+    stageDialogues: [
+      {
+        npcId: 'npc_v11_gongshu_shuo',
+        stepLabel: 'Ch4-04 古渡结构鉴定（公输朔 · onAccept）',
+        lines: [
+          '公输朔：「无尽古渡的名字容易让人误会，但从结构上看，它从来不是什么时间通道。」',
+          '公输朔：「这里没有逆转光阴的阵核，也没有通往终极禁区的航路——它就是一座用来跨区转运和封存观测档案的古代渡站。」',
+        ],
+      },
+      {
+        npcId: 'npc_v11_ning_wei',
+        stepLabel: 'Ch4-04 失落渡站断代混存（宁微 · onProgress）',
+        lines: [
+          '宁微：「失落渡站里的残片跨度太大了：一部分明显出自三帝观测活动之后的整理者之手，另一部分却早于三帝时代，中间还缺了整整几段纪年。」',
+          '宁微：「这说明它们并非由同一个组织统一编纂，而是不同年代的人先后借用过这座渡口留存资料。」',
+        ],
+      },
+      {
+        npcId: 'npc_v11_gongshu_shuo',
+        stepLabel: 'Ch4-04 封存坞底层拆封（公输朔 · onClaim）',
+        lines: [
+          '公输朔：「渡站封存坞的底层还有几批未拆封的年代档案，甚至提到了更早以前主动叩击高原的强者。交给你和宁微去厘清时间线吧。」',
+        ],
+      },
+    ],
     reqRealmIndex: 27,
     modId: MOD_ID,
     objectives: [
-      { type: 'talk', targetId: 'npc_v11_gongshu_shuo', targetName: '与公输朔解析无尽古渡观测中继协议', required: 1 },
+      { type: 'explore', targetId: 'node_xi_m15_ferry_ruins', targetName: '勘察 M15 无尽古渡渡口残骸与信息传递结构', required: 1 },
+      { type: 'explore', targetId: 'node_xi_m15_lost_ferry_station', targetName: '深入『失落渡站』提取跨区域观测资料残片（确认古渡非时间通道）', required: 1 },
+      { type: 'explore', targetId: 'node_xi_m15_ferry_archive_dock_entry', targetName: '检查古渡资料封存坞的跨区转运结构', required: 1 },
+      { type: 'talk', targetId: 'npc_v11_gongshu_shuo', targetName: '与公输朔确认古渡仅作跨区资料传递、不通向过去未来或终极禁区', required: 1 },
     ],
     rewards: {
       cultivationXp: 1.65e16,
@@ -5323,11 +6132,58 @@ export const VOLUME11_QUESTS: QuestDefinition[] = [
     giverNpcId: 'npc_v11_ning_wei',
     prereqQuestId: 'q_v11_ch4_04_endless_ferry',
     description:
-      '复原叶凡发起、狠人大帝与无始大帝共同参与的古代观测遗产档案（XI-E11 三帝观测遗产，三帝真身不驻留授业）。',
+      '将叶凡发起、狠人与无始参与的观测活动、花粉帝主动进攻高原并陨落于高原之外的旧史遗留，以及更早期观测资料纳入同一时间轴框架（XI-E11 三帝观测遗产，严禁混同）。',
+    summaryBrief:
+      '将三帝观测活动、花粉帝主动进攻诡异高原并陨落于高原之外的历史遗留、以及更早期的观测资料纳入同一时间轴框架，厘清其独立年代与不可消除的记录冲突。',
+    backgroundLore:
+      '在失落渡站最深处的石匣中，一缕早已被岁月封存的枯败花粉道韵与古老战记被重新读出——它指向曾主动向诡异高原发起进攻、最终陨落于高原之外的花粉帝。宁微坚持将三条线索严格分栏，拒绝把不同时代强者的行动强行拼凑为同一场计划。',
+    completionHint:
+      '依次调查花粉帝历史遗留节点、梳理断代窖三条历史线并与宁微确认历史结论，领取奖励以进入 CH4-06。',
+    settlementText:
+      '第四篇核心史观确立：不同时期的探索者与强者曾以不同方式接触、观测或追寻异常现象；三帝观测活动与花粉帝进攻高原属于彼此独立的历史进程，现有遗留既存在相互印证，也保留无法消除的冲突，不能推出任何一方掌握了完整真相或高原坐标。',
+    stageCutscene:
+      '渡站封存匣开启的一瞬，半片失色的古花残影在空气中一闪而逝，旋即归于沉寂。宁微合上史册，神色肃然：「她曾独自叩击高原，最终陨落于高原之外。后世之人唯有如实记下这份孤勇，绝不可添枝加叶。」',
+    stageDialogues: [
+      {
+        npcId: 'npc_v11_ning_wei',
+        stepLabel: 'Ch4-05 三线并置分栏（宁微 · onAccept）',
+        lines: [
+          '宁微：「这批档案里同时出现了三组年代截然不同的记录：叶凡发起、狠人大帝与无始大帝参与的观测活动；更早之前主动进攻诡异高原并陨落于高原之外的花粉帝遗留；还有连纪年都无法对齐的更早期残片。」',
+          '宁微：「我们必须把它们放在同一个框架里比对，但绝不能把不同时代的人混为一谈。」',
+        ],
+      },
+      {
+        npcId: 'npc_v11_shen_yan',
+        stepLabel: 'Ch4-05 斥驳臆测（沈砚 · onProgress）',
+        lines: [
+          '沈砚：「蚀痕会那帮人总想把古史剪碎了拼成他们想要的神话，甚至鼓吹花粉帝曾深入高原留下秘径。」',
+          '沈砚：「记住我们手里实打实的证据：记录只证明她的进攻意志、行动方向与陨落于高原之外的结局，任何越界的臆测都必须剔除。」',
+        ],
+      },
+      {
+        npcId: 'npc_v11_ning_wei',
+        stepLabel: 'Ch4-05 分栏落档（宁微 · onClaim）',
+        lines: [
+          '宁微：「三条历史线已经分栏落档。现在我们有了足够多的跨纪元样本，下一步需要公输朔有限恢复外围观测设施，把这些彼此矛盾的记录做一次完整对照。」',
+        ],
+      },
+    ],
     reqRealmIndex: 27,
     modId: MOD_ID,
     objectives: [
-      { type: 'talk', targetId: 'npc_v11_ning_wei', targetName: '与宁微汇总叶凡三人古代观测遗产记录', required: 1 },
+      {
+        type: 'explore',
+        targetId: 'node_xi_m15_pollen_empress_memorial',
+        targetName: '调查 M15 花粉帝历史遗留节点，核实其主动进攻诡异高原并陨落于高原之外的史实',
+        required: 1,
+      },
+      {
+        type: 'explore',
+        targetId: 'node_xi_m15_divided_chronology_vault',
+        targetName: '在渡站断代窖中并列梳理三帝观测、花粉帝遗留与更早期观测三条独立时间线',
+        required: 1,
+      },
+      { type: 'talk', targetId: 'npc_v11_ning_wei', targetName: '与宁微确认三条历史线不可混同，并记录年代冲突清单', required: 1 },
     ],
     rewards: {
       cultivationXp: 1.75e16,
@@ -5344,12 +6200,70 @@ export const VOLUME11_QUESTS: QuestDefinition[] = [
     giverNpcId: 'npc_v11_ning_wei',
     prereqQuestId: 'q_v11_ch4_05_divided_history',
     description:
-      '确认花粉帝曾主动杀向诡异高原并陨落于高原之外的客观历史档案（XI-E12 花粉帝遗留），建立对祭道以上危机的清醒认知。',
+      '有限恢复 M14/M15 外围观测与资料比对设施，稳控或研究古渡史录因果干扰异常，完成跨纪元综合对照考证（XI-E12 花粉帝遗留；绝不解除封印或产出高原坐标）。',
+    summaryBrief:
+      '由公输朔主持有限恢复 M14、M15 外围观测与资料比对设施，联动四系统产出跨纪元对照结果、历史矛盾清单与指向 M16 的进一步调查需求。',
+    backgroundLore:
+      '公输朔刻意截断了古设施中所有可能指向未知深域的冗余接口，只重启了外围读档与记录校准回路。四系统联动运转后，M14 与 M15 的跨纪元资料在比对盘上交汇，既凸显出无法调和的年代冲突，也指向了一片尚未充分调查的更深外围区域。',
+    completionHint:
+      '依次有限恢复 M14/M15 指定外围观测设施、处理古渡史录干扰、完成跨纪元综合对照考证并与宁微复核后领取奖励。',
+    settlementText:
+      '四项阶段产出已归档：跨纪元观测对照结果、历史矛盾清单、无法解释的异常关联报告，以及指向 M16 的外围调查需求。外围观测设施严格维持在读档与比对权限内，终极禁区封印完好无损。',
+    stageCutscene:
+      '两座跨越彼岸与古渡的外围观测台同时亮起微弱的校准辉光，光束只在记录碑面交织出密密麻麻的对照表与冲突标红，随后便在深雾边界之前戛然而止——那里没有坐标，只有一道值得继续追查的回响方向。',
+    stageDialogues: [
+      {
+        npcId: 'npc_v11_gongshu_shuo',
+        stepLabel: 'Ch4-06 截断深域接口（公输朔 · onAccept）',
+        lines: [
+          '公输朔：「我把所有与通道、远距定位沾边的古阵眼全锁死了，这次只恢复外围观测、资料读取和记录比对三项功能。」',
+          '公输朔：「终极禁区的封印一根毫毛都不会碰——我们要的是看清账本，不是拿命去撬门。」',
+        ],
+      },
+      {
+        npcId: 'npc_v11_ning_wei',
+        stepLabel: 'Ch4-06 七处矛盾出炉（宁微 · onProgress）',
+        lines: [
+          '宁微：「综合对照跑出来了：三帝观测残页、花粉帝遗留记录和更早期的异常波形确实存在交叉印证，但也留下了七处无法消除的年代与结论矛盾。」',
+          '宁微：「没有坐标，也没有『万恶同源』的铁证——但所有线索的余波，都稳定地指向同一个尚未勘察的外围方向。」',
+        ],
+      },
+      {
+        npcId: 'npc_v11_ning_wei',
+        stepLabel: 'Ch4-06 汇总移交（宁微 · onClaim）',
+        lines: [
+          '宁微：「报告整理完毕，回营地找沈砚汇总第四篇的全部证据吧，看看下一步该怎么推进。」',
+        ],
+      },
+    ],
     reqRealmIndex: 27,
     modId: MOD_ID,
     objectives: [
-      { type: 'talk', targetId: 'npc_v11_ning_wei', targetName: '与宁微封存花粉帝高原外围历史记录', required: 1 },
-      { type: 'talk', targetId: 'npc_v11_shen_yan', targetName: '向沈砚通报高原外围威胁等级', required: 1 },
+      {
+        type: 'explore',
+        targetId: 'node_xi_m14_outer_obs_restore',
+        targetName: '协助公输朔有限恢复 M14 三重外围观测台（仅恢复资料读取与记录比对）',
+        required: 1,
+      },
+      {
+        type: 'explore',
+        targetId: 'node_xi_m15_ferry_relay_restore',
+        targetName: '协助公输朔有限恢复 M15 古渡中继观测塔（不恢复任何通道或坐标定位）',
+        required: 1,
+      },
+      {
+        type: 'plot_flag',
+        targetId: 'flag_xi_ch4_m15_interference_handled',
+        targetName: '在诡异观测系统中研究或稳控古渡史录干扰异常（支持 study/suppress/bypass 等五选一策略）',
+        required: 1,
+      },
+      {
+        type: 'plot_flag',
+        targetId: 'flag_xi_ch4_compare_synthesis_done',
+        targetName: '完成《彼岸之上跨纪元综合对照》考证，生成矛盾清单与外围调查需求',
+        required: 1,
+      },
+      { type: 'talk', targetId: 'npc_v11_ning_wei', targetName: '与宁微复核综合对照报告并确认终极禁区封印未受触动', required: 1 },
     ],
     rewards: {
       cultivationXp: 1.85e16,
@@ -5366,11 +6280,56 @@ export const VOLUME11_QUESTS: QuestDefinition[] = [
     giverNpcId: 'npc_v11_shen_yan',
     prereqQuestId: 'q_v11_ch4_06_beyond_observation',
     description:
-      '关联前四篇全部历史、文明与观测证据，锁定源头回响之地最终外围坐标。领奖后正式解锁 XI-M16 源头回响之地。',
+      '汇总前四篇历史、文明与观测证据，校准通往 M16「源头回响之地」的外围方向信标。领奖后正式解锁 XI-M16（绝不生成高原坐标，亦不提前启动第五篇）。',
+    summaryBrief:
+      '与拾烬盟汇总第四篇全部跨纪元观测证据，确认更深处存在值得继续调查的外围区域，领取完成后正式开放 M16『源头回响之地』方向。',
+    backgroundLore:
+      '综合三帝观测遗产、花粉帝历史遗留、跨区域异常对照与古渡资料后，拾烬盟确认 M14 与 M15 的观测余波共同指向更深处的外围调查区『源头回响之地』。现有证据既不能证明那里就是诡异高原，也不包含高原坐标，但足以支撑下一阶段的外围历史总考。',
+    completionHint:
+      '校准无尽古渡边缘的外围方向信标并与沈砚汇总考证；领取奖励后正式开放 M16 源头回响之地（第五篇内容暂未开放）。',
+    settlementText:
+      '第四篇《彼岸的痕迹》结案：我们确认了不同纪元针对异常的长期观测与相互印证，保留了尚无法消除的史料冲突，并正式取得前往 M16『源头回响之地』的外围调查方向。',
+    stageCutscene:
+      '古渡尽头的风静了下来。沈砚收起标好外围航向的图卷，宁微合上第四篇史录，公输朔将观测台调回低功耗守望状态。前方迷雾深处仍有回响，但真正的历史总考，还在下一程等着众人。',
+    stageDialogues: [
+      {
+        npcId: 'npc_v11_ning_wei',
+        stepLabel: 'Ch4-07 第四篇史录定稿（宁微 · onAccept）',
+        lines: [
+          '宁微：「第四篇的阶段考证已经誊写完毕：三帝的跨区观测、花粉帝主动叩击高原而陨落于高原之外的旧史、以及古渡保存的多年代冲突记录，全都保留了原始证词与修订批注。」',
+        ],
+      },
+      {
+        npcId: 'npc_v11_gongshu_shuo',
+        stepLabel: 'Ch4-07 设施低功耗守望（公输朔 · onProgress）',
+        lines: [
+          '公输朔：「M14 和 M15 的外围观测台已经稳定在有限运行状态，只能读档和校准方向，绝对不会越界触碰任何深层封印。」',
+        ],
+      },
+      {
+        npcId: 'npc_v11_shen_yan',
+        stepLabel: 'Ch4-07 开放 M16 外围航向（沈砚 · onClaim）',
+        lines: [
+          '沈砚：「现有证据不能证明前方就是诡异高原，我们手里也没有什么高原坐标。」',
+          '沈砚：「但既然所有观测回响都指向『源头回响之地』，拾烬盟就先做好休整与外围布防——等时机成熟，再正式开启下一阶段调查。」',
+        ],
+      },
+    ],
     reqRealmIndex: 27,
     modId: MOD_ID,
     objectives: [
-      { type: 'talk', targetId: 'npc_v11_shen_yan', targetName: '与沈砚确认开启第五篇终局外围区域', required: 1 },
+      {
+        type: 'explore',
+        targetId: 'node_xi_m15_m16_bearing_beacon',
+        targetName: '在无尽古渡边缘校准指向 M16『源头回响之地』的外围调查方向（不含高原坐标）',
+        required: 1,
+      },
+      {
+        type: 'talk',
+        targetId: 'npc_v11_shen_yan',
+        targetName: '与沈砚、宁微、公输朔汇总第四篇阶段性考证并签署外围调查方向',
+        required: 1,
+      },
     ],
     rewards: {
       cultivationXp: 1.95e16,
