@@ -645,7 +645,7 @@ export const AboveHeavensView: React.FC<AboveHeavensViewProps> = ({
           <section className="p-5 bg-[#151921] border border-[#E8E2D5]/10 rounded-xs space-y-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="font-serif-title text-base font-bold text-[#F5EFE3]">
-                第一/二篇 · 诡异观测与万古遗藏（独立于离线侵蚀计时）
+                第一/二/三篇 · 诡异观测与万古遗藏（独立于离线侵蚀计时）
               </h2>
               <span className="text-[11px] text-[#8E8677]">
                 外围设施：{XI_ALL_FACILITIES.filter((f) => (ah.xiFacilityRestorations?.[f.id]?.stage ?? 0) >= f.maxStage).length}/{XI_ALL_FACILITIES.length} · 藏品：{[
@@ -664,7 +664,16 @@ export const AboveHeavensView: React.FC<AboveHeavensViewProps> = ({
                   'flag_xi_relic_ac04_acquired',
                   'flag_xi_relic_tr06_acquired',
                   'flag_xi_relic_dv09_acquired',
-                ].filter((f) => state.lore.plotFlags.includes(f)).length}/15（均不卡主线）
+                  'flag_xi_relic_ac05_acquired',
+                  'flag_xi_relic_tr07_acquired',
+                  'flag_xi_relic_tr08_acquired',
+                  'flag_xi_relic_tr09_acquired',
+                  'flag_xi_relic_dv10_acquired',
+                  'flag_xi_relic_dv11_acquired',
+                  'flag_xi_relic_dv12_acquired',
+                  'flag_xi_relic_dv13_acquired',
+                  'flag_xi_x04_completed',
+                ].filter((f) => state.lore.plotFlags.includes(f)).length}/24（均不卡主线）
               </span>
             </div>
 

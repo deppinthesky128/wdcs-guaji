@@ -494,6 +494,22 @@ function finalizeNodeCompletion(
       itemId: 'relic_xi_dv09_five_altar_key',
       flag: 'flag_xi_relic_dv09_acquired',
     },
+    xi_m10_broken_heaven_battlefield: {
+      itemId: 'relic_xi_dv10_broken_heaven_record',
+      flag: 'flag_xi_relic_dv10_acquired',
+    },
+    xi_m11_black_mist_border: {
+      itemId: 'relic_xi_dv11_black_mist_needle',
+      flag: 'flag_xi_relic_dv11_acquired',
+    },
+    xi_m12_myriad_bones_plain: {
+      itemId: 'relic_xi_dv12_myriad_bones_archive',
+      flag: 'flag_xi_relic_dv12_acquired',
+    },
+    xi_m13_eternal_silence_valley: {
+      itemId: 'relic_xi_dv13_silence_echo_core',
+      flag: 'flag_xi_relic_dv13_acquired',
+    },
   };
   const milestone = XI_MAP_60_MILESTONES[node.mapId];
   if (

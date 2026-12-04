@@ -831,6 +831,141 @@ export function syncXiCh1ExplorationSideEffects(
     'flag_xi_x03_completed',
     'relic_xi_dv19_five_civ_index_seal'
   );
+
+  // Chapter 3 side effects
+  if (nodeId === 'node_xi_m10_alt_dark_trench') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m10_dark_trench;
+    ah.xiAnomalyRecords.anom_xi_m10_dark_trench = {
+      anomalyId: 'anom_xi_m10_dark_trench',
+      anomalyType: 'environment',
+      mapId: 'xi_m10_broken_heaven_battlefield',
+      tierReached: Math.max(prev?.tierReached ?? 1, 1) as 1 | 2 | 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+    appendXiClueRevisionInternal(
+      ah,
+      'clue_xi_ch3_dark_erosion',
+      'Ch3-03·M10保底',
+      '【Ch3-03 焦黑阵壕初证】已在断天古战场阵壕采得黑暗侵蚀样本，无须强制进入 M11 即可合法推进主线（原始记录保留不变）。',
+      '中（M10战场初证）',
+      nodeId,
+      now
+    );
+  } else if (nodeId === 'node_xi_m11_black_mist_field') {
+    ah.xiFacilityRestorations.xi_fac_m11_mist_monitor = {
+      facilityId: 'xi_fac_m11_mist_monitor',
+      mapId: 'xi_m11_black_mist_border',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+    appendXiClueRevisionInternal(
+      ah,
+      'clue_xi_ch3_dark_erosion',
+      'Ch3-03·M11详录',
+      '【M11 黑雾边境实地详录】亲赴黑雾边境旧哨观测桩取得黑雾浓度与非黑暗折光边界详档（原证与M10初证并置保留）。',
+      '高（M11实地详录）',
+      nodeId,
+      now
+    );
+  } else if (nodeId === 'node_xi_m11_anom_black_mist') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m11_black_mist_surge;
+    ah.xiAnomalyRecords.anom_xi_m11_black_mist_surge = {
+      anomalyId: 'anom_xi_m11_black_mist_surge',
+      anomalyType: 'environment',
+      mapId: 'xi_m11_black_mist_border',
+      tierReached: Math.max(prev?.tierReached ?? 1, 2) as 1 | 2 | 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  } else if (nodeId === 'node_xi_m10_anom_non_dark_rift') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m10_pre_war_rift;
+    ah.xiAnomalyRecords.anom_xi_m10_pre_war_rift = {
+      anomalyId: 'anom_xi_m10_pre_war_rift',
+      anomalyType: 'spatial',
+      mapId: 'xi_m10_broken_heaven_battlefield',
+      tierReached: Math.max(prev?.tierReached ?? 1, 1) as 1 | 2 | 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  } else if (nodeId === 'node_xi_m10_alt_weapon_mound') {
+    appendXiClueRevisionInternal(
+      ah,
+      'clue_xi_ch3_war_remains',
+      'Ch3-04·M10保底',
+      '【Ch3-04 古兵冢初证】已在断天古战场古兵冢完成三类断代初步归档，无须强制进入 M12 即可推进主线（原证不删）。',
+      '中（M10战场初证）',
+      nodeId,
+      now
+    );
+  } else if (nodeId === 'node_xi_m12_bone_plain_field') {
+    ah.xiFacilityRestorations.xi_fac_m12_bone_archive_rack = {
+      facilityId: 'xi_fac_m12_bone_archive_rack',
+      mapId: 'xi_m12_myriad_bones_plain',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+    appendXiClueRevisionInternal(
+      ah,
+      'clue_xi_ch3_war_remains',
+      'Ch3-04·M12详录',
+      '【M12 万骨战原实地详录】实地查验万骨战原氧化层与苍帝/羽帝外围史迹，确认下层残片年代早于已知黑暗战争（保留原证）。',
+      '高（M12实地详录）',
+      nodeId,
+      now
+    );
+  } else if (nodeId === 'node_xi_m12_anom_war_remnant') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m12_war_remnant_echo;
+    ah.xiAnomalyRecords.anom_xi_m12_war_remnant_echo = {
+      anomalyId: 'anom_xi_m12_war_remnant_echo',
+      anomalyType: 'historical',
+      mapId: 'xi_m12_myriad_bones_plain',
+      tierReached: Math.max(prev?.tierReached ?? 1, 2) as 1 | 2 | 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  } else if (nodeId === 'node_xi_m10_archive_beacon_restore') {
+    ah.xiFacilityRestorations.xi_fac_m10_war_calibrator = {
+      facilityId: 'xi_fac_m10_war_calibrator',
+      mapId: 'xi_m10_broken_heaven_battlefield',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+  } else if (nodeId === 'node_xi_m13_anom_deep_silence') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m13_unclassified_silence;
+    ah.xiAnomalyRecords.anom_xi_m13_unclassified_silence = {
+      anomalyId: 'anom_xi_m13_unclassified_silence',
+      anomalyType: 'causal',
+      mapId: 'xi_m13_eternal_silence_valley',
+      tierReached: 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  } else if (nodeId === 'node_xi_m13_echo_relay_study') {
+    ah.xiFacilityRestorations.xi_fac_m13_silence_recorder = {
+      facilityId: 'xi_fac_m13_silence_recorder',
+      mapId: 'xi_m13_eternal_silence_valley',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+  }
+
+  // Optional Ch3 cross-map exploration chain XI-X04 completion hook (never blocks mainline; XI-X05/XI-H20 deferred per P2-C scope)
+  awardUniqueChainRelicIfReady(
+    state,
+    [
+      'node_xi_m10_war_inscriptions',
+      'node_xi_m11_black_mist_field',
+      'node_xi_m12_bone_plain_field',
+      'node_xi_m13_echo_relay_study',
+    ],
+    'flag_xi_x04_completed',
+    'relic_xi_dv20_war_era_calibrator'
+  );
 }
 
 export function advanceV11SealStage(

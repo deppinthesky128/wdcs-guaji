@@ -792,7 +792,7 @@ export const V11_SHOP_ITEMS: V11ShopItemDef[] = [
 
 export interface XiAnomalyDef {
   id: string;
-  chapter?: 1 | 2;
+  chapter?: 1 | 2 | 3;
   mapId: string;
   nodeId: string;
   title: string;
@@ -940,11 +940,95 @@ export const XI_CH2_ANOMALIES: XiAnomalyDef[] = [
   },
 ];
 
-export const XI_ALL_ANOMALIES: XiAnomalyDef[] = [...XI_CH1_ANOMALIES, ...XI_CH2_ANOMALIES];
+export const XI_CH3_ANOMALIES: XiAnomalyDef[] = [
+  {
+    id: 'anom_xi_m10_dark_trench',
+    chapter: 3,
+    mapId: 'xi_m10_broken_heaven_battlefield',
+    nodeId: 'node_xi_m10_alt_dark_trench',
+    title: '古战场焦黑阵壕黑暗侵蚀',
+    anomalyType: 'environment',
+    linkedClueId: 'clue_xi_ch3_dark_erosion',
+    requiredForMainline: true,
+    observationSummary: '断天古战场阵壕内积聚浓郁黑雾，呈明显腐蚀与污化环境特性，确属黑暗力量侵蚀产物。',
+    identificationSummary: '确认为【环境类异常 · 黑暗侵蚀】，需与三里外非黑暗静默焦裂严格区隔。',
+    investigationSummary: '录存焦黑阵壕样本并保持历史证据独立，绝不将其当作解释全卷异常的唯一成因。',
+    allowedStrategies: ['purify', 'seal', 'suppress', 'study', 'bypass'],
+    optionalSealSuppressCost: { itemId: 'mat_v11_origin_rune_plate', count: 2 },
+  },
+  {
+    id: 'anom_xi_m10_pre_war_rift',
+    chapter: 3,
+    mapId: 'xi_m10_broken_heaven_battlefield',
+    nodeId: 'node_xi_m10_anom_non_dark_rift',
+    title: '早于战争的静默焦裂（非黑暗异常）',
+    anomalyType: 'spatial',
+    linkedClueId: 'clue_xi_m10_pre_war_anomaly',
+    requiredForMainline: true,
+    observationSummary: '古战场外沿三里处的静默焦裂既无黑血气息，也不染阴寒污化，岩骨折纹年代显著早于已知黑暗大战。',
+    identificationSummary: '确认为【空间类异常 · 早于战争的异常】，实证黑暗侵蚀并非这片天地唯一异变。',
+    investigationSummary: '记录非黑暗静默裂纹刻度，驳斥蚀痕会将一切异象混同黑暗侵蚀的误判。',
+    allowedStrategies: ['purify', 'seal', 'suppress', 'study', 'bypass'],
+    optionalSealSuppressCost: { itemId: 'mat_v11_origin_rune_plate', count: 2 },
+    grantsPlotFlagOnIdentify: 'flag_xi_ch3_m10_non_dark_anom_id',
+  },
+  {
+    id: 'anom_xi_m11_black_mist_surge',
+    chapter: 3,
+    mapId: 'xi_m11_black_mist_border',
+    nodeId: 'node_xi_m11_anom_black_mist',
+    title: '黑雾边境黑雾蚀流区（可选 M11）',
+    anomalyType: 'environment',
+    linkedClueId: 'clue_xi_ch3_dark_erosion',
+    requiredForMainline: false,
+    observationSummary: '黑雾边境深处浓雾翻涌，却在特定石柱边缘骤然止步，显出与非黑暗折光截然不同的边界。',
+    identificationSummary: '确认为【环境类异常 · 黑暗侵蚀深入样本】，可供与战前异常精确对比（不阻断主线）。',
+    investigationSummary: '录存黑雾浓度差值与折光对照图谱，绝不产生离线污染累计。',
+    allowedStrategies: ['purify', 'seal', 'suppress', 'study', 'bypass'],
+    optionalSealSuppressCost: { itemId: 'mat_v11_origin_rune_plate', count: 2 },
+  },
+  {
+    id: 'anom_xi_m12_war_remnant_echo',
+    chapter: 3,
+    mapId: 'xi_m12_myriad_bones_plain',
+    nodeId: 'node_xi_m12_anom_war_remnant',
+    title: '万骨战原兵煞残响（可选 M12）',
+    anomalyType: 'historical',
+    linkedClueId: 'clue_xi_ch3_war_remains',
+    requiredForMainline: false,
+    observationSummary: '万骨战原古兵堆中偶发战鼓与断戈震鸣，实为大战余波残响而非无源深层异变。',
+    identificationSummary: '确认为【历史类异常 · 战争遗留异常】，有助于清晰剥离战争产物与更早年代的未解异物。',
+    investigationSummary: '记录战阵兵煞残响衰减特征，辅佐第三篇三类遗骸断代归档（完全可选）。',
+    allowedStrategies: ['purify', 'seal', 'suppress', 'study', 'bypass'],
+    optionalSealSuppressCost: { itemId: 'mat_v11_origin_rune_plate', count: 2 },
+  },
+  {
+    id: 'anom_xi_m13_unclassified_silence',
+    chapter: 3,
+    mapId: 'xi_m13_eternal_silence_valley',
+    nodeId: 'node_xi_m13_anom_deep_silence',
+    title: '永寂深谷无类深层异常回响',
+    anomalyType: 'causal',
+    linkedClueId: 'clue_xi_m13_unclassified_deep',
+    requiredForMainline: true,
+    observationSummary: '深谷幽暗无风之处悬停着一道静默因果回响，既不像黑血污化，也非古战兵煞震颤。',
+    identificationSummary: '确认为【因果类异常 · 无法归类的深层异常】，证实黑暗战争之后仍有无法纳入战争因果的深层异变。',
+    investigationSummary: '已完成三阶探查；可从「净化 / 封存 / 压制 / 研究 / 绕行」五策任选一合法处置（严格不强制净化）。',
+    allowedStrategies: ['purify', 'seal', 'suppress', 'study', 'bypass'],
+    optionalSealSuppressCost: { itemId: 'mat_v11_origin_rune_plate', count: 2 },
+    grantsPlotFlagOnHandle: 'flag_xi_ch3_m13_anom_handled',
+  },
+];
+
+export const XI_ALL_ANOMALIES: XiAnomalyDef[] = [
+  ...XI_CH1_ANOMALIES,
+  ...XI_CH2_ANOMALIES,
+  ...XI_CH3_ANOMALIES,
+];
 
 export interface XiFacilityDef {
   id: string;
-  chapter?: 1 | 2;
+  chapter?: 1 | 2 | 3;
   name: string;
   mapId: string;
   nodeId: string;
@@ -1060,7 +1144,65 @@ export const XI_CH2_FACILITIES: XiFacilityDef[] = [
   },
 ];
 
-export const XI_ALL_FACILITIES: XiFacilityDef[] = [...XI_CH1_FACILITIES, ...XI_CH2_FACILITIES];
+export const XI_CH3_FACILITIES: XiFacilityDef[] = [
+  {
+    id: 'xi_fac_m10_war_calibrator',
+    chapter: 3,
+    name: '断天古战场外围战痕校验台',
+    mapId: 'xi_m10_broken_heaven_battlefield',
+    nodeId: 'node_xi_m10_archive_beacon_restore',
+    maxStage: 1,
+    restoresFullCiv: false,
+    summary: '投入少量常规材料局部修复外围校验基座，用以区分战争遗物与战前异常氧化层（绝不复原原著战争兵器）。',
+    costItems: [
+      { itemId: 'mat_v11_sky_gold_grain', count: 4 },
+      { itemId: 'mat_v11_origin_rune_plate', count: 3 },
+    ],
+    grantsPlotFlag: 'flag_xi_ch3_war_calibrator_restored',
+  },
+  {
+    id: 'xi_fac_m11_mist_monitor',
+    chapter: 3,
+    name: '黑雾边境旧哨观测桩（可选）',
+    mapId: 'xi_m11_black_mist_border',
+    nodeId: 'node_xi_m11_black_mist_field',
+    maxStage: 1,
+    restoresFullCiv: false,
+    summary: '记录黑雾浓度与非黑暗折光差值的旧哨观测桩，绝不产生离线污染累计。',
+    costItems: [],
+    grantsPlotFlag: 'flag_xi_ch3_fac_mist_monitor_logged',
+  },
+  {
+    id: 'xi_fac_m12_bone_archive_rack',
+    chapter: 3,
+    name: '万骨战原残兵归档阵台（可选）',
+    mapId: 'xi_m12_myriad_bones_plain',
+    nodeId: 'node_xi_m12_bone_plain_field',
+    maxStage: 1,
+    restoresFullCiv: false,
+    summary: '辅助编目古兵残骸年代的可选阵台，仅作断代归档，不激活任何战阵杀伐功能。',
+    costItems: [],
+    grantsPlotFlag: 'flag_xi_ch3_fac_bone_rack_logged',
+  },
+  {
+    id: 'xi_fac_m13_silence_recorder',
+    chapter: 3,
+    name: '永寂深谷静默回响石座',
+    mapId: 'xi_m13_eternal_silence_valley',
+    nodeId: 'node_xi_m13_echo_relay_study',
+    maxStage: 1,
+    restoresFullCiv: false,
+    summary: '读取深谷跨区观测索引的外围研究石座，严守外围绝不激活终极禁区设施。',
+    costItems: [],
+    grantsPlotFlag: 'flag_xi_ch3_fac_silence_recorder_logged',
+  },
+];
+
+export const XI_ALL_FACILITIES: XiFacilityDef[] = [
+  ...XI_CH1_FACILITIES,
+  ...XI_CH2_FACILITIES,
+  ...XI_CH3_FACILITIES,
+];
 
 export interface XiFiveCivilizationDef {
   id: string;
@@ -1164,11 +1306,13 @@ export type XiClueCompareId =
   | 'xi_ch1_beneath_embers_synthesis'
   | 'xi_ch2_compare_stele_civs'
   | 'xi_ch2_compare_lost_contact'
-  | 'xi_ch2_compare_pre_war_traces';
+  | 'xi_ch2_compare_pre_war_traces'
+  | 'xi_ch3_compare_history_confusion'
+  | 'xi_ch3_compare_farther_shore';
 
 export interface XiClueCompareDef {
   id: XiClueCompareId;
-  chapter?: 1 | 2;
+  chapter?: 1 | 2 | 3;
   stageCode: string;
   title: string;
   requiredClueIds: string[];
@@ -1271,7 +1415,53 @@ export const XI_CH2_CLUE_COMPARES: XiClueCompareDef[] = [
   },
 ];
 
+export const XI_CH3_CLUE_COMPARES: XiClueCompareDef[] = [
+  {
+    id: 'xi_ch3_compare_history_confusion',
+    chapter: 3,
+    stageCode: 'Ch3-05',
+    title: '第三篇《历史的混淆》跨篇总校（XI-E08）',
+    requiredClueIds: [
+      'clue_xi_m10_war_records',
+      'clue_xi_ch3_dark_erosion',
+      'clue_xi_ch3_war_remains',
+      'clue_xi_m10_pre_war_anomaly',
+    ],
+    grantsPlotFlag: 'flag_xi_ch3_compare_confusion_done',
+    revisionClueIds: [
+      'clue_xi_m10_war_records',
+      'clue_xi_ch3_dark_erosion',
+      'clue_xi_ch3_war_remains',
+      'clue_xi_m10_pre_war_anomaly',
+    ],
+    revisionNote:
+      '【Ch3-05《历史的混淆》总校定论（XI-E08）】黑暗战争真实发生，但黑暗战争不能解释所有异常；部分异常早于已知战争，部分战后异常亦无明确战争因果（所有原始证据完整保留未删）。',
+    confidence: '高（战争真实性与非单一解释界限已实证；终极源头留白）',
+  },
+  {
+    id: 'xi_ch3_compare_farther_shore',
+    chapter: 3,
+    stageCode: 'Ch3-07',
+    title: '第三篇《更远的彼岸》终考归档',
+    requiredClueIds: [
+      'clue_xi_m13_unclassified_deep',
+      'clue_xi_m13_cross_region_link',
+      'clue_xi_m10_pre_war_anomaly',
+    ],
+    grantsPlotFlag: 'flag_xi_ch3_final_synthesis_done',
+    revisionClueIds: [
+      'clue_xi_m13_unclassified_deep',
+      'clue_xi_m13_cross_region_link',
+      'clue_xi_m10_pre_war_anomaly',
+    ],
+    revisionNote:
+      '【Ch3-07 第三篇封卷归档】深谷石座刻度与古殿铜仪、五方祭坛三点成线，将无法纳入黑暗战争的异常读数一同指向「XI-M14 彼岸荒域」。是否同出一源及彼岸实情保持留白待考，绝不越界揭露诡异高原坐标。',
+    confidence: '中（彼岸方向实证对位；所有异常同源性及终极源头留白）',
+  },
+];
+
 export const XI_ALL_CLUE_COMPARES: XiClueCompareDef[] = [
   ...XI_CH1_CLUE_COMPARES,
   ...XI_CH2_CLUE_COMPARES,
+  ...XI_CH3_CLUE_COMPARES,
 ];
