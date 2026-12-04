@@ -43,7 +43,9 @@ import { advanceTalentsComprehensionOnKill, grantTalentFromDrop } from './talent
 import { getKunpengActiveBonuses, syncTenFiendsProgress } from './tenFiendsSystem';
 import { recordV11CombatVictory } from './aboveHeavensSystem';
 import {
+  applyV11HardMaxHitCap,
   applyV11PhaseDamageCompression,
+  clampMonsterCritDmgReduction,
   computeV11WeirdDamageMultiplier,
   getV11CorruptionDamageTakenMult,
 } from './v11CombatBalance';
@@ -117,6 +119,18 @@ export function checkBossAvailability(
       };
     }
   }
+  if (monster.requiredPlotFlags && monster.requiredPlotFlags.length > 0) {
+    const plotFlags = state.lore?.plotFlags ?? [];
+    const missingFlags = monster.requiredPlotFlags.filter((f) => !plotFlags.includes(f));
+    if (missingFlags.length > 0) {
+      const targetName = getDisplayMonster(state, monster.id)?.name ?? monster.name;
+      const missingLabel = monster.requiredPlotFlagLabels?.[missingFlags[0]] ?? missingFlags[0];
+      return {
+        available: false,
+        reason: `尚有 ${missingFlags.length} 项前置调查条件未达成（缺失：【${missingLabel}】），暂无法挑战【${targetName}】！`,
+      };
+    }
+  }
   const respawnAt = state.bossRespawns?.[monster.id] ?? 0;
   if (respawnAt > now) {
     const remSec = Math.ceil((respawnAt - now) / 1000);
@@ -177,7 +191,9 @@ export function resolveCombatDefeatRetreatTarget(
   }
 
   const firstSafe =
-    Object.values(mapRegistry).find((m) => m.type === 'safe') ?? Object.values(mapRegistry)[0];
+    Object.values(mapRegistry).find(
+      (m) => m.type === 'safe' && !m.restrictedReference && m.zoneType !== 'restricted_reference'
+    ) ?? Object.values(mapRegistry)[0];
   return {
     mapId: firstSafe ? firstSafe.id : 'novice_village',
     mapName: firstSafe ? firstSafe.name : '青溪新手村',
@@ -223,6 +239,12 @@ export function startCombatActivity(
   }
   if (!state.unlockedMaps.includes(mapId)) {
     return { ok: false, reason: '尚未解锁该冒险地图。' };
+  }
+  if (map.restrictedReference || map.zoneType === 'restricted_reference') {
+    return {
+      ok: false,
+      reason: `【${map.name}】为受限参照区域，仅支持外围只读观测，严禁战斗或挂机刷怪！`,
+    };
   }
   const avail = checkBossAvailability(state, monster);
   if (!avail.available) {
@@ -335,6 +357,14 @@ export function tickCombat(
 ): { playerHit: boolean; monsterHit: boolean; killed: boolean } {
   const result = { playerHit: false, monsterHit: false, killed: false };
   if (state.activity.type !== 'combat') return result;
+  const activeCombatMap = MAPS[state.activity.mapId];
+  if (activeCombatMap?.restrictedReference || activeCombatMap?.zoneType === 'restricted_reference') {
+    state.activity = { type: 'idle' };
+    state.combat.activeMonsterId = null;
+    state.combat.bossPhaseState = undefined;
+    state.combat.daoRuntime = undefined;
+    return result;
+  }
 
   tickCombatBuffs(state, dt);
   const stats = computeDerivedStats(state);
@@ -635,7 +665,7 @@ export function tickCombat(
           ? Math.min(0.9, stats.critRate + stats.spellCrit * 0.6)
           : stats.critRate;
       let isCrit = !hasNoCrit && rng() < effectiveCritRate;
-      const rawCritRed = Math.max(0, Math.min(0.95, monster.critDmgReduction ?? 0));
+      const rawCritRed = clampMonsterCritDmgReduction(monster);
       const critReduction = hasDao ? rawCritRed * (1 - (stats.daoIgnoreCritRed ?? 0)) : rawCritRed;
       let effectiveCritMult = 1 + Math.max(0, stats.critDmg - 1) * (1 - critReduction);
 
@@ -724,9 +754,10 @@ export function tickCombat(
 
       let dealtForLeech = finalDmg;
       if (isMultiPhase && state.combat.bossPhaseState) {
+        const compressed = applyV11PhaseDamageCompression(finalDmg, monster);
         const compressedDmg = Math.max(
           1,
-          Math.round(applyV11PhaseDamageCompression(finalDmg, monster))
+          Math.round(applyV11HardMaxHitCap(compressed, monster))
         );
         const pRes = applyDamageWithPhaseLocks(
           monster,
@@ -783,11 +814,13 @@ export function tickCombat(
           }
         }
       } else {
-        state.combat.monsterHp = Math.max(0, state.combat.monsterHp - finalDmg);
+        const cappedFinalDmg = Math.max(1, Math.round(applyV11HardMaxHitCap(finalDmg, monster)));
+        dealtForLeech = cappedFinalDmg;
+        state.combat.monsterHp = Math.max(0, state.combat.monsterHp - cappedFinalDmg);
         state.combat.lastDamageText =
           tags.length > 0
-            ? `${tags.join('·')} -${formatCompactCn(finalDmg)}`
-            : `-${formatCompactCn(finalDmg)}`;
+            ? `${tags.join('·')} -${formatCompactCn(cappedFinalDmg)}`
+            : `-${formatCompactCn(cappedFinalDmg)}`;
         const elTag =
           elCalc.relation === 'overcome' && attackElement
             ? `（${ELEMENT_LABELS[attackElement].name}克制${resonanceTag}）`
@@ -796,7 +829,7 @@ export function tickCombat(
         appendLog(
           state,
           'combat',
-          `你${moveLabel}命中 ${monster.name}${elTag}，造成 ${formatCompactCn(finalDmg)} 点${tags.length > 0 ? tags.join('/') : ''}伤害。`,
+          `你${moveLabel}命中 ${monster.name}${elTag}，造成 ${formatCompactCn(cappedFinalDmg)} 点${tags.length > 0 ? tags.join('/') : ''}伤害。`,
           isCrit || executeTriggered ? 'cinnabar' : comboTriggered ? 'gold' : undefined
         );
       }

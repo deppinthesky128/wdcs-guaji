@@ -9,7 +9,9 @@ import { evaluateAboveHeavensBonuses } from './aboveHeavensSystem';
 import { getSortedPhases } from './bossPhaseEngine';
 import { computeDerivedStats } from './statsSystem';
 import {
+  applyV11HardMaxHitCap,
   applyV11PhaseDamageCompression,
+  clampMonsterCritDmgReduction,
   computeExpectedActiveSkillMult,
   computeV11WeirdDamageMultiplier,
   getV11CorruptionDamageTakenMult,
@@ -168,7 +170,7 @@ function estimateTargetCombatReadiness(
     baseMitigated *= 1 + stats.waterAdaptBonus;
   }
 
-  const critReduction = Math.max(0, Math.min(0.95, monster.critDmgReduction ?? 0));
+  const critReduction = clampMonsterCritDmgReduction(monster);
   const effCritMult = 1 + Math.max(0, stats.critDmg - 1) * (1 - critReduction);
   const expectedCritMult = 1 + Math.max(0, Math.min(1, stats.critRate)) * (effCritMult - 1);
   const comboWeight = stats.activeStyleId === 'sword' || stats.kunpengStage >= 4 ? 0.48 : 0.35;
@@ -180,7 +182,10 @@ function estimateTargetCombatReadiness(
     1,
     baseMitigated * executeAvgMult * expectedCritMult * expectedComboMult * effectiveHit
   );
-  const compressedHit = applyV11PhaseDamageCompression(rawExpectedHit, monster);
+  const compressedHit = applyV11HardMaxHitCap(
+    applyV11PhaseDamageCompression(rawExpectedHit, monster),
+    monster
+  );
   const postPhaseDrHit = Math.max(1, compressedHit * (1 - avgPhaseDr));
   const effectiveDps = Math.max(1, postPhaseDrHit * attacksPerSec);
   const estimatedTtkSec = Number((targetEffectiveHp / effectiveDps + totalInvulnSec).toFixed(1));

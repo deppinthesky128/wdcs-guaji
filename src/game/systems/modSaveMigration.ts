@@ -23,6 +23,8 @@ export function createDefaultAboveHeavensState(): AboveHeavensState {
     v11SourceEssence: 0,
     v11PurchasedShopCounts: {},
     v11ClearedHiddenGap: false,
+    xiKeyEvents: [],
+    observedM17Peripheral: false,
     canonUltimateTrueBodiesUntouched: true,
     lastActionNote: '循第十卷上苍通道坐标（flag_v11_above_heavens_coords）与仙王境门槛即可开启白玉锚界台。',
     logs: [],
@@ -57,6 +59,10 @@ export function cloneAboveHeavensState(src?: Partial<AboveHeavensState>): AboveH
     v11SourceEssence: Math.max(0, Math.floor(src.v11SourceEssence ?? 0)),
     v11PurchasedShopCounts: { ...(src.v11PurchasedShopCounts ?? {}) },
     v11ClearedHiddenGap: Boolean(src.v11ClearedHiddenGap),
+    xiKeyEvents: Array.isArray(src.xiKeyEvents)
+      ? Array.from(new Set(src.xiKeyEvents.filter((id): id is string => typeof id === 'string')))
+      : [],
+    observedM17Peripheral: Boolean(src.observedM17Peripheral),
     canonUltimateTrueBodiesUntouched: true,
     logs: Array.isArray(src.logs) ? src.logs.slice(0, 60).map((l) => ({ ...l })) : [],
   };
@@ -72,6 +78,13 @@ export function migrateModSaveBucket(bucket: ModPackSaveBucket): ModPackSaveBuck
     ...bucket,
     modQuests: { ...(bucket.modQuests ?? {}) },
     pityCounters: { ...(bucket.pityCounters ?? {}) },
+    modCodexItems: Array.isArray(bucket.modCodexItems)
+      ? Array.from(
+          new Set(
+            bucket.modCodexItems.filter((id): id is string => typeof id === 'string' && id.length > 0)
+          )
+        )
+      : [],
   };
 
   const fromVer = typeof next.schemaVersion === 'number' && Number.isFinite(next.schemaVersion)

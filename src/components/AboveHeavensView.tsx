@@ -2,11 +2,12 @@ import React, { useMemo, useState } from 'react';
 import { ITEMS } from '../game/data/items';
 import { MAPS, MONSTERS } from '../game/data/maps';
 import {
+  XI_M17_MAP_ID,
+  VOLUME11_KEY_EVENTS,
   V11_CORRUPTION_CRITICAL_THRESHOLD,
   V11_CORRUPTION_RESIST_CAP,
   V11_FINAL_BOSS_ID,
   V11_HIDDEN_BOSS_ID,
-  V11_HIDDEN_GAP_MAP_ID,
   V11_PURIFY_METHODS,
   V11_REGION_PURIFICATIONS,
   V11_SAFE_HUB_MAP_ID,
@@ -105,9 +106,8 @@ export const AboveHeavensView: React.FC<AboveHeavensViewProps> = ({
     (sum, p) => sum + (ah.v11SourceRefinement[p.id] ?? 0),
     0
   );
-  const gapCluesCount = ['flag_v11_gap_clue_1', 'flag_v11_gap_clue_2', 'flag_v11_gap_clue_3'].filter(
-    (fl) => state.lore.plotFlags.includes(fl)
-  ).length;
+  const xiKeyEventsDone = ah.xiKeyEvents?.length ?? 0;
+  const observedM17 = Boolean(ah.observedM17Peripheral);
   const isInSafeHub = state.currentMapId === V11_SAFE_HUB_MAP_ID;
 
   // Entry Gate View before Volume 11 is opened
@@ -547,36 +547,36 @@ export const AboveHeavensView: React.FC<AboveHeavensViewProps> = ({
       {/* SUBTAB 4: 9 Source Nodes & Hidden Gap */}
       {subTab === 'nodes' && (
         <div className="space-y-5">
-          {/* Hidden Gap Banner */}
+          {/* XI-M16 Challenge & XI-M17 Restricted Reference Banner */}
           <section className="p-4 bg-[#191E28] border border-[#C9A96E]/30 rounded-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-1">
               <div className="text-xs font-semibold text-[#E2C896]">
-                独立隐藏区域 · 无始无终之隙（三枚时空坐标 {gapCluesCount}/3）
+                {MAPS[XI_M17_MAP_ID]?.name ?? 'XI-M17 终极禁区外围'}对照与终局挑战（大事记 {xiKeyEventsDone}/{VOLUME11_KEY_EVENTS.length}）
               </div>
               <p className="text-[11px] text-[#A8A090]">
-                勘察全部三处「无始隙坐标」节点后解锁隐藏挑战图【无始无终之隙】，内有 4 阶段极限古影（5000T HP），独立于主线与五重封印。
+                极限首领【源隙古影】（5000T HP）位于【XI-M16 源质回响之地】；{MAPS[XI_M17_MAP_ID]?.name ?? XI_M17_MAP_ID} 仅作受限参照观测（{observedM17 ? '已记录外围观测' : '严禁战斗与采集'}）。
               </p>
             </div>
             <div className="flex items-center gap-2 shrink-0">
-              {state.unlockedMaps.includes(V11_HIDDEN_GAP_MAP_ID) ? (
+              {state.unlockedMaps.includes('xi_m16_source_echo_land') ? (
                 <>
                   <button
                     type="button"
-                    onClick={() => onTravelMap(V11_HIDDEN_GAP_MAP_ID)}
+                    onClick={() => onTravelMap('xi_m16_source_echo_land')}
                     className="px-3.5 py-1.5 text-xs bg-[#202735] hover:bg-[#2B3447] text-[#E2C896] border border-[#C9A96E]/40 rounded-xs cursor-pointer"
                   >
-                    前往无始无终之隙
+                    前往源质回响之地
                   </button>
                   <button
                     type="button"
-                    onClick={() => onStartBossCombat(V11_HIDDEN_GAP_MAP_ID, V11_HIDDEN_BOSS_ID)}
+                    onClick={() => onStartBossCombat('xi_m16_source_echo_land', V11_HIDDEN_BOSS_ID)}
                     className="px-3.5 py-1.5 text-xs bg-[#C9A96E] hover:bg-[#D8BC87] text-[#111317] font-semibold rounded-xs cursor-pointer"
                   >
                     挑战源隙古影
                   </button>
                 </>
               ) : (
-                <span className="text-xs font-num text-[#8E8677]">尚未集齐三枚坐标</span>
+                <span className="text-xs font-num text-[#8E8677]">尚未解锁源质回响之地</span>
               )}
             </div>
           </section>
@@ -658,13 +658,13 @@ export const AboveHeavensView: React.FC<AboveHeavensViewProps> = ({
             {[
               {
                 bossId: V11_FINAL_BOSS_ID,
-                mapId: 'v11_reflection_seal_domain',
+                mapId: 'xi_m16_source_echo_land',
                 report: finalBossReadiness,
                 tag: '主线终局首领 · 4 阶段 · 1000T HP',
               },
               {
                 bossId: V11_HIDDEN_BOSS_ID,
-                mapId: V11_HIDDEN_GAP_MAP_ID,
+                mapId: 'xi_m16_source_echo_land',
                 report: hiddenBossReadiness,
                 tag: '独立隐藏极限挑战 · 4 阶段 · 5000T HP',
               },

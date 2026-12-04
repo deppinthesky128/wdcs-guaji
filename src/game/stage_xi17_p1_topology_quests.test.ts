@@ -1,0 +1,303 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { WorldMapView } from '../components/WorldMapView';
+import {
+  V11_FINAL_BOSS_ID,
+  VOLUME11_KEY_EVENTS,
+  V11_SAFE_HUB_MAP_ID,
+  XI_M17_MAP_ID,
+} from './data/aboveHeavensSystemsData';
+import {
+  VOLUME11_ALL_MAP_CHAIN,
+  VOLUME11_FORMAL_MAP_IDS,
+  VOLUME11_MAIN_MAP_CHAIN,
+  VOLUME11_MAPS,
+  VOLUME11_NPCS,
+  VOLUME11_QUESTS,
+} from './data/aboveHeavensWorldData';
+import { MAPS, NPCS } from './data/maps';
+import { QUESTS } from './data/techniques';
+import { enterAboveHeavens, observeM17Periphery, runVolume11Diagnostics } from './systems/aboveHeavensSystem';
+import { toggleModPack } from './systems/characterAppearanceSystem';
+import { startCombatActivity } from './systems/combatSystem';
+import { ensureSeaOfRealmsState } from './systems/darkErosionSystem';
+import { startGatheringActivity } from './systems/engine';
+import { calculateAndApplyOfflineProgress } from './systems/offlineSystem';
+import { grantPlotFlag } from './systems/plotProgressSystem';
+import {
+  acceptQuest,
+  canAcceptQuest,
+  claimQuestReward,
+  interactNpcForQuest,
+  notifyQuestEvent,
+  syncUnlockedMaps,
+} from './systems/questSystem';
+import { createInitialGameState, exportEncryptedSave, importEncryptedSave } from './systems/saveSystem';
+import { computeDerivedStats } from './systems/statsSystem';
+import { ensureUltimateAncientLandState } from './systems/ultimateAncientLandSystem';
+import { GameState } from './types';
+
+function createP1ReadyState(name = 'XI17P1测试仙王'): GameState {
+  const state = createInitialGameState(name, 1_766_000_000_000);
+  state.stage = 'immortal';
+  state.realmIndex = 29;
+  state.cultivationXp = 1e20;
+  toggleModPack(state, 'perfect_zhetian', true, { bypassRealmLock: true });
+  ensureSeaOfRealmsState(state);
+  ensureUltimateAncientLandState(state);
+  for (const fl of [
+    'flag_v10_ancient_land_entered',
+    'flag_v10_realm_sea_cleared',
+    'flag_v10_quasi_emperor_slain',
+    'flag_v10_finale_cleared',
+    'flag_v11_above_heavens_coords',
+  ]) {
+    grantPlotFlag(state, fl);
+  }
+  syncUnlockedMaps(state);
+  const res = enterAboveHeavens(state, 1_766_000_001_000);
+  assert.equal(res.ok, true, `Expected V11 entry to succeed: ${res.message}`);
+  state.currentMapId = V11_SAFE_HUB_MAP_ID;
+  return state;
+}
+
+describe('Stage XI-17-P1: 16+1 Map Topology, XI-M17 Restricted Reference, 3 NPCs & 35 Main Quests', () => {
+  it('1. Registers exact 16+1 official maps (+ safe hub) and 3 official V11 NPCs', () => {
+    assert.equal(VOLUME11_FORMAL_MAP_IDS.length, 16);
+    assert.equal(VOLUME11_MAIN_MAP_CHAIN.length, 17);
+    assert.equal(VOLUME11_ALL_MAP_CHAIN.length, 18);
+    assert.equal(VOLUME11_KEY_EVENTS.length, 16);
+
+    for (const id of VOLUME11_ALL_MAP_CHAIN) {
+      assert.ok(MAPS[id], `Map ${id} must be registered in MAPS`);
+      assert.ok(VOLUME11_MAPS[id], `Map ${id} must be registered in VOLUME11_MAPS`);
+      assert.equal(MAPS[id].regionGroup, 'above_heavens');
+      assert.equal(MAPS[id].modId, 'perfect_zhetian');
+    }
+
+    const m17 = MAPS[XI_M17_MAP_ID];
+    assert.equal(m17.zoneType, 'restricted_reference');
+    assert.equal(m17.restrictedReference, true);
+    assert.equal(m17.sourceOrigin, 'restricted_reference');
+
+    for (const npcId of ['npc_v11_shen_yan', 'npc_v11_ning_wei', 'npc_v11_gongshu_shuo']) {
+      assert.ok(NPCS[npcId], `NPC ${npcId} must be registered in NPCS`);
+      assert.ok(VOLUME11_NPCS[npcId], `NPC ${npcId} must be registered in VOLUME11_NPCS`);
+      assert.equal(NPCS[npcId].mapId, V11_SAFE_HUB_MAP_ID);
+      assert.equal(NPCS[npcId].modId, 'perfect_zhetian');
+    }
+  });
+
+  it('2. Supports XI-M03 OR-branch unlock (M02 OR M04) and keeps optional branches non-blocking', () => {
+    // Path A: M02 clue flag unlocks XI-M03 without completing M04
+    const pathA = createP1ReadyState('分支路径A');
+    assert.ok(pathA.quests['q_v11_ch1_01_enter_ember']);
+    assert.equal(interactNpcForQuest(pathA, 'npc_v11_shen_yan', 'q_v11_ch1_01_enter_ember').ok, true);
+    assert.equal(claimQuestReward(pathA, 'q_v11_ch1_01_enter_ember').ok, true);
+    assert.ok(pathA.unlockedMaps.includes('xi_m02_crimson_coast'));
+    assert.ok(pathA.unlockedMaps.includes('xi_m04_fractured_stone_plain'));
+    assert.equal(pathA.unlockedMaps.includes('xi_m03_ancient_palace_ruins'), false);
+
+    grantPlotFlag(pathA, 'flag_xi_m02_clue_done');
+    syncUnlockedMaps(pathA);
+    assert.ok(pathA.unlockedMaps.includes('xi_m03_ancient_palace_ruins'));
+
+    // Path B: M04 alternate route flag unlocks XI-M03 without M02 clue
+    const pathB = createP1ReadyState('分支路径B');
+    assert.ok(pathB.quests['q_v11_ch1_01_enter_ember']);
+    assert.equal(interactNpcForQuest(pathB, 'npc_v11_shen_yan', 'q_v11_ch1_01_enter_ember').ok, true);
+    assert.equal(claimQuestReward(pathB, 'q_v11_ch1_01_enter_ember').ok, true);
+    assert.equal(pathB.unlockedMaps.includes('xi_m03_ancient_palace_ruins'), false);
+
+    grantPlotFlag(pathB, 'flag_xi_m04_alt_route');
+    syncUnlockedMaps(pathB);
+    assert.ok(pathB.unlockedMaps.includes('xi_m03_ancient_palace_ruins'));
+
+    // Verify optional branches M02/M04/M07/M08/M11/M12 do not block M05/M10/M13/M14/M15/M16
+    for (const [target, skipped] of [
+      ['xi_m05_lost_sky_city', 'xi_m02_crimson_coast'],
+      ['xi_m10_broken_heaven_battlefield', 'xi_m07_myriad_laws_ruins'],
+      ['xi_m13_eternal_silence_valley', 'xi_m11_black_mist_border'],
+      ['xi_m14_beyond_shore_wilds', 'xi_m12_myriad_bones_plain'],
+    ] as const) {
+      assert.equal(MAPS[target].prereqMapIds?.includes(skipped) ?? false, false);
+    }
+  });
+
+  it('3. Enforces XI-M17 restricted reference boundaries across combat, gathering, offline, SSR UI & canon invariants', () => {
+    const state = createP1ReadyState('禁区边界验证');
+    state.unlockedMaps.push(XI_M17_MAP_ID);
+    state.currentMapId = XI_M17_MAP_ID;
+
+    // 1) Block combat & gathering on XI-M17
+    const cRes = startCombatActivity(state, XI_M17_MAP_ID, 'v11_mob_mist_puppet', true);
+    assert.equal(cRes.ok, false);
+    const gRes = startGatheringActivity(state, 'gather_v11_pure_jade_ash');
+    assert.equal(gRes.ok, false);
+
+    // 2) Fail-closed offline combat guard if state forces XI-M17 activity
+    state.activity = {
+      type: 'combat',
+      mapId: XI_M17_MAP_ID,
+      monsterId: 'v11_mob_mist_puppet',
+      targetTier: 'normal',
+      autoContinue: true,
+    };
+    const offCombat = calculateAndApplyOfflineProgress(state, 600, () => 0.5);
+    assert.ok(offCombat);
+    assert.equal(offCombat!.kills, 0);
+    assert.equal(state.activity.type, 'idle');
+
+    // 3) Read-only observation works cleanly and preserves canon sealing invariants
+    const obsRes = observeM17Periphery(state);
+    assert.equal(obsRes.ok, true);
+    assert.equal(state.aboveHeavens?.observedM17Peripheral, true);
+    assert.ok(state.lore.plotFlags.includes('flag_xi_m17_periphery_observed'));
+    assert.equal(state.seaOfRealms?.aboveHeavensSealed, true);
+    assert.equal(state.ultimateAncientLand?.aboveHeavensSealed, true);
+    assert.equal(state.ultimateAncientLand?.ultimateCoreDeepSealed, true);
+    assert.equal(state.ultimateAncientLand?.playerReplacesShiHaoFinalBattle, false);
+    assert.equal(state.aboveHeavens?.canonUltimateTrueBodiesUntouched, true);
+
+    // 4) WorldMapView SSR renders restricted badge & summary without battle launch controls for XI-M17
+    const stats = computeDerivedStats(state);
+    const noop = () => {};
+    const html = renderToStaticMarkup(
+      React.createElement(WorldMapView, {
+        state,
+        stats,
+        onTravelMap: noop,
+        onStartCombat: noop,
+        onBuyShopItem: noop,
+        onRestSafeZone: noop,
+        onAcceptQuest: noop,
+        onClaimQuest: noop,
+        onGoToQuest: noop,
+        onStartGather: noop,
+        onExploreClue: noop,
+        onInteractCharacter: noop,
+      })
+    );
+    assert.ok(html.includes('受限参照区域 · 外围只读观测模式'), 'WorldMapView SSR must label XI-M17 as 受限参照区域');
+    assert.ok(
+      html.includes('严禁发起任何战斗挑战、常规采集或离线挂机'),
+      'WorldMapView SSR must show XI-M17 restriction notice'
+    );
+    assert.equal(html.includes('发起战斗'), false, 'XI-M17 panel must not render combat launch button');
+  });
+
+  it('4. Completes all 5 chapters / 35 main quests + 16 Key Events, preserves Mod isolation & WDCS1 round-trip', () => {
+    const xiMainQuests = VOLUME11_QUESTS.filter((q) => q.type === 'main');
+    assert.equal(xiMainQuests.length, 35);
+    const chapterCounts = [1, 2, 3, 4, 5].map(
+      (ch) => xiMainQuests.filter((q) => q.chapter === ch).length
+    );
+    assert.deepEqual(chapterCounts, [6, 7, 7, 7, 8]);
+
+    for (const q of xiMainQuests) {
+      assert.ok(
+        QUESTS.some((entry) => entry.id === q.id),
+        `Quest ${q.id} must be merged into global QUESTS registry`
+      );
+    }
+
+    const state = createP1ReadyState('三十五主线通关者');
+    // Verify Ch5-07 blocks while any of the 4 prep flags is missing
+    assert.equal(canAcceptQuest(state, 'q_v11_ch5_07_plateau_echo'), false);
+
+    // Ch1-01 is automatically accepted on enterAboveHeavens()
+    for (let idx = 0; idx < xiMainQuests.length; idx += 1) {
+      const q = xiMainQuests[idx];
+      if (!state.quests[q.id]) {
+        assert.equal(
+          canAcceptQuest(state, q.id),
+          true,
+          `Quest ${q.id} (${q.stageCode}) must be acceptable once prereqs completed`
+        );
+        assert.equal(acceptQuest(state, q.id), true, `Failed to accept ${q.id}`);
+      }
+
+      for (const obj of q.objectives) {
+        if (obj.type === 'talk') {
+          const tRes = interactNpcForQuest(state, obj.targetId, q.id);
+          assert.equal(tRes.ok, true, `Talk failed for ${q.id} / ${obj.targetId}: ${tRes.message}`);
+        } else if (obj.type === 'boss' || obj.type === 'kill') {
+          notifyQuestEvent(state, {
+            type: 'kill',
+            monsterId: obj.targetId,
+            mapId: 'xi_m16_source_echo_land',
+            count: obj.required,
+          });
+        }
+      }
+
+      const claimRes = claimQuestReward(state, q.id);
+      assert.equal(
+        claimRes.ok,
+        true,
+        `Failed to claim ${q.id} (${q.stageCode}): ${claimRes.reason}`
+      );
+      assert.equal(state.quests[q.id]?.status, 'claimed');
+    }
+
+    // All 16 formal maps + XI-M17 + safe hub unlocked
+    for (const mapId of VOLUME11_ALL_MAP_CHAIN) {
+      assert.ok(state.unlockedMaps.includes(mapId), `Expected map ${mapId} to be unlocked after 35 quests`);
+    }
+
+    // All 16 Key Events recorded & all 5 chapters marked complete
+    for (const ev of VOLUME11_KEY_EVENTS) {
+      assert.ok(
+        state.aboveHeavens?.xiKeyEvents?.includes(ev.id),
+        `Expected key event ${ev.id} to be recorded`
+      );
+    }
+    assert.equal(state.aboveHeavens?.xiKeyEvents?.length, 16);
+    assert.deepEqual([...(state.aboveHeavens?.completedChapters ?? [])].sort((a, b) => a - b), [1, 2, 3, 4, 5]);
+    assert.ok(state.lore.plotFlags.includes('flag_xi_e16_plateau_coords_manifested'));
+    assert.ok(state.lore.plotFlags.includes('flag_v11_volume_completed'));
+
+    // Observe M17 & run diagnostics
+    assert.equal(observeM17Periphery(state).ok, true);
+    const diag = runVolume11Diagnostics(state);
+    assert.equal(
+      diag.every((d) => d.passed),
+      true,
+      `Diagnostics failed: ${JSON.stringify(diag.filter((d) => !d.passed))}`
+    );
+
+    // Mod OFF/ON isolation checks modSaves bucket preserves xiKeyEvents & observedM17Peripheral
+    toggleModPack(state, 'perfect_zhetian', false, { bypassRealmLock: true });
+    assert.equal(state.aboveHeavens === undefined, true);
+    const offBucket = state.modSaves?.perfect_zhetian;
+    assert.equal(offBucket?.aboveHeavens?.xiKeyEvents?.length, 16);
+    assert.equal(offBucket?.aboveHeavens?.observedM17Peripheral, true);
+
+    toggleModPack(state, 'perfect_zhetian', true, { bypassRealmLock: true });
+    assert.equal(state.aboveHeavens?.xiKeyEvents?.length, 16);
+    assert.equal(state.aboveHeavens?.observedM17Peripheral, true);
+
+    // WDCS1 Encrypted Save round-trip preserves everything
+    const encoded = exportEncryptedSave(state);
+    assert.ok(encoded.length > 20);
+    const imported = importEncryptedSave(encoded);
+    if (!imported.ok) throw new Error(imported.reason);
+    const restored = imported.state;
+    assert.equal(restored.aboveHeavens?.xiKeyEvents?.length, 16);
+    assert.equal(restored.aboveHeavens?.observedM17Peripheral, true);
+    assert.equal(restored.quests['q_v11_ch5_08_source_coordinates']?.status, 'claimed');
+    assert.ok(restored.unlockedMaps.includes('xi_m16_source_echo_land'));
+    assert.ok(restored.unlockedMaps.includes(XI_M17_MAP_ID));
+    assert.equal(restored.seaOfRealms?.aboveHeavensSealed, true);
+    assert.equal(restored.ultimateAncientLand?.aboveHeavensSealed, true);
+    assert.equal(restored.ultimateAncientLand?.ultimateCoreDeepSealed, true);
+    assert.equal(restored.ultimateAncientLand?.playerReplacesShiHaoFinalBattle, false);
+
+    // Ensure Ch5-08 targeted V11_FINAL_BOSS_ID
+    const finalQuest = xiMainQuests[xiMainQuests.length - 1];
+    assert.equal(finalQuest.id, 'q_v11_ch5_08_source_coordinates');
+    assert.ok(finalQuest.objectives.some((o) => o.type === 'boss' && o.targetId === V11_FINAL_BOSS_ID));
+  });
+});

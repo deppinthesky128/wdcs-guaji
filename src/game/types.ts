@@ -550,7 +550,13 @@ export interface MonsterDefinition {
   /** Strict sequential boss unlock prerequisites */
   prereqBossId?: string;
   prereqBossIds?: string[];
+  /** Plot flags required to challenge this Boss (checked by checkBossAvailability) */
+  requiredPlotFlags?: string[];
+  /** Optional display labels for requiredPlotFlags when locked */
+  requiredPlotFlagLabels?: Record<string, string>;
   bossCategory?: BossCategory;
+  /** When true, prevents resolveBossCategory from mapping this Boss into breakthrough kills/marrows */
+  excludeFromBossCategory?: boolean;
   bossRealmLabel?: string;
   isSpecialBoss?: boolean;
   element?: ElementType;
@@ -575,6 +581,8 @@ export interface MonsterDefinition {
   v11WeirdDmgResist?: number;
   /** Volume 11 multi-phase Boss soft per-hit damage compression threshold as fraction of maxHp */
   v11PhaseDamageCapPct?: number;
+  /** Hard single-hit damage cap as fraction of maxHp (e.g. 0.035 = 3.5% MaxHP) */
+  v11HardMaxHitPct?: number;
   /** Read-only V11 power readiness anchor (never alters combat damage) */
   v11PowerAnchor?: V11PowerAnchor;
 }
@@ -601,7 +609,8 @@ export type MapZoneType =
   | 'adventure'
   | 'secret_realm'
   | 'historical_trial'
-  | 'forbidden_zone';
+  | 'forbidden_zone'
+  | 'restricted_reference';
 
 export interface MapSubArea {
   id: string;
@@ -610,11 +619,28 @@ export interface MapSubArea {
   summary: string;
 }
 
+export interface MapUnlockBranchCondition {
+  prereqMapIds?: string[];
+  minRealmIndex?: number;
+  defeatBossId?: string;
+  completeQuestId?: string;
+  requireImmortal?: boolean;
+  requiredEraId?: WorldEraId;
+  requiredExplorationMapId?: string;
+  requiredPlotFlags?: string[];
+}
+
 export interface MapDefinition {
   id: string;
   name: string;
   type: 'safe' | 'adventure';
   zoneType?: MapZoneType;
+  /** Read-only restricted reference region (e.g. XI-M17): blocks combat, gathering & auto-farm */
+  restrictedReference?: boolean;
+  /** Origin classification per Stage XI-6/XI-17 */
+  sourceOrigin?: 'canon_confirmed' | 'canon_expanded' | 'game_original' | 'restricted_reference';
+  /** Volume 11 primary chapter association (1..5) */
+  chapterGroup?: 1 | 2 | 3 | 4 | 5;
   stage: GameStage;
   dangerLevel: number;
   recommendedRealmIndex: number;
@@ -635,6 +661,8 @@ export interface MapDefinition {
     requiredEraId?: WorldEraId;
     requiredExplorationMapId?: string;
     requiredPlotFlags?: string[];
+    /** Optional OR unlock branches (all top-level AND conditions + at least one branch satisfied) */
+    anyOfConditions?: MapUnlockBranchCondition[];
   };
   gatheringIds?: string[];
   specialResources: string[];
@@ -736,6 +764,14 @@ export interface QuestDefinition {
   giverNpcId: string;
   description: string;
   prereqQuestId?: string;
+  /** Optional multi-prerequisite quests (all must be 'claimed') */
+  prereqQuestIds?: string[];
+  /** Optional plot flags required before quest can be accepted/auto-offered */
+  requiredPlotFlags?: string[];
+  /** Optional volume chapter index (1..5 for Volume 11) */
+  chapter?: number;
+  /** Optional stage code (e.g. 'Ch1-01', 'XI-E01') */
+  stageCode?: string;
   reqRealmIndex?: number;
   modId?: ModPackId;
   isOriginalExtension?: boolean;
@@ -3511,6 +3547,10 @@ export interface AboveHeavensState {
   v11SourceEssence: number;
   v11PurchasedShopCounts: Record<string, number>;
   v11ClearedHiddenGap: boolean;
+  /** Recorded Stage XI-12 key event IDs (XI-E01..XI-E16) */
+  xiKeyEvents?: string[];
+  /** Whether read-only peripheral observation on XI-M17 was logged (never opens core) */
+  observedM17Peripheral?: boolean;
   /** Canon boundary invariant: V11 only performs local sealing; never challenges/kills/rewrites canon ultimate true bodies */
   canonUltimateTrueBodiesUntouched: true;
   lastActionNote: string;
@@ -3538,6 +3578,7 @@ export interface ModPackSaveBucket {
   modTalents?: Record<string, TalentProgress>;
   modBossRespawns?: Record<string, number>;
   unlockedModMaps?: string[];
+  modCodexItems?: string[];
   lastActiveMapId?: string;
   updatedAt?: number;
   savedAt?: number;

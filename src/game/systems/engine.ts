@@ -1,5 +1,5 @@
 import { ITEMS, RARITY_META } from '../data/items';
-import { MONSTERS } from '../data/maps';
+import { MAPS, MONSTERS } from '../data/maps';
 import { CRAFTING_RECIPES, GATHERING_ACTIONS, SKILLS } from '../data/skills';
 import { GameState } from '../types';
 import { isMultiPhaseMonster } from './bossPhaseEngine';
@@ -60,6 +60,15 @@ export function startGatheringActivity(
   if (!action) return { ok: false, reason: '采集项目不存在。' };
   if (action.modId && !isModEnabled(state, action.modId)) {
     return { ok: false, reason: '该采集点属于未启用的 Mod 扩展包。' };
+  }
+  const reqMap = action.reqMapId ? MAPS[action.reqMapId] : undefined;
+  if (
+    reqMap?.restrictedReference ||
+    reqMap?.zoneType === 'restricted_reference' ||
+    MAPS[state.currentMapId]?.restrictedReference ||
+    MAPS[state.currentMapId]?.zoneType === 'restricted_reference'
+  ) {
+    return { ok: false, reason: '受限参照区域严禁任何常规采集或挂机产出。' };
   }
   const skillLvl = state.skills[action.skillId]?.level ?? 1;
   if (skillLvl < action.reqLevel) {

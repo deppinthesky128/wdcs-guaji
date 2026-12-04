@@ -1,8 +1,8 @@
 import {
+  XI_M17_MAP_ID,
   V11_CORRUPTION_CRITICAL_THRESHOLD,
   V11_FINAL_BOSS_ID,
   V11_HIDDEN_BOSS_ID,
-  V11_HIDDEN_GAP_MAP_ID,
   V11_REGION_PURIFICATIONS,
   V11_SAFE_HUB_MAP_ID,
   V11_SEAL_STAGES,
@@ -10,7 +10,11 @@ import {
   V11_SOURCE_NODES,
   V11_SOURCE_REFINEMENT_PATHS,
 } from '../data/aboveHeavensSystemsData';
-import { VOLUME11_MAIN_MAP_CHAIN, VOLUME11_MAPS } from '../data/aboveHeavensWorldData';
+import {
+  VOLUME11_FORMAL_MAP_IDS,
+  VOLUME11_MAIN_MAP_CHAIN,
+  VOLUME11_MAPS,
+} from '../data/aboveHeavensWorldData';
 import { ITEMS } from '../data/items';
 import { MONSTERS } from '../data/maps';
 import {
@@ -116,7 +120,7 @@ export function enterAboveHeavens(
   }
 
   grantPlotFlag(state, 'flag_v11_entered_above_heavens');
-  for (const mapId of [V11_SAFE_HUB_MAP_ID, 'v11_outer_mist_border']) {
+  for (const mapId of [V11_SAFE_HUB_MAP_ID, 'xi_m01_ember_wasteland']) {
     if (!state.unlockedMaps.includes(mapId)) {
       state.unlockedMaps.push(mapId);
     }
@@ -125,15 +129,15 @@ export function enterAboveHeavens(
     }
   }
 
-  if (!state.quests.q_v11_main_1_above_heavens_entry) {
-    acceptQuest(state, 'q_v11_main_1_above_heavens_entry', { bypassPrereqs: true });
+  if (!state.quests.q_v11_ch1_01_enter_ember) {
+    acceptQuest(state, 'q_v11_ch1_01_enter_ember', { bypassPrereqs: true });
   }
 
   syncUnlockedMaps(state);
   syncQuestProgress(state);
 
   const msg =
-    '【第十一卷·上苍之上开启】循终极古地封存坐标，你稳步踏上【上苍·白玉锚界台】并点亮镇源古灯，获赠清源净心露 ×2 与 60 上苍源质！';
+    '【第十一卷·上苍之上开启】循终极古地封存坐标，你稳步踏上【上苍·白玉锚界台】与【XI-M01 余烬荒原】，获赠清源净心露 ×2 与 60 上苍源质！';
   pushV11Log(state, 'portal', msg, now, 'gold');
   return { ok: true, message: msg };
 }
@@ -278,20 +282,14 @@ export function discoverV11SourceNode(
   addItemToInventory(state, def.rewardItemId, def.rewardItemCount);
   grantPlotFlag(state, def.grantsPlotFlag);
 
-  let unlockedHiddenGap = false;
+  let allThreeCluesDone = false;
   const flags = state.lore?.plotFlags ?? [];
   if (
     flags.includes('flag_v11_gap_clue_1') &&
     flags.includes('flag_v11_gap_clue_2') &&
     flags.includes('flag_v11_gap_clue_3')
   ) {
-    if (!state.unlockedMaps.includes(V11_HIDDEN_GAP_MAP_ID)) {
-      state.unlockedMaps.push(V11_HIDDEN_GAP_MAP_ID);
-      if (state.exploration && !state.exploration.discoveredMaps.includes(V11_HIDDEN_GAP_MAP_ID)) {
-        state.exploration.discoveredMaps.push(V11_HIDDEN_GAP_MAP_ID);
-      }
-      unlockedHiddenGap = true;
-    }
+    allThreeCluesDone = true;
   }
 
   syncUnlockedMaps(state);
@@ -299,9 +297,29 @@ export function discoverV11SourceNode(
 
   const msg =
     `【源质节点勘察】发现【${def.title}】！获 +${def.rewardEssence} 上苍源质与【${ITEMS[def.rewardItemId]?.name ?? def.rewardItemId}】×${def.rewardItemCount}。` +
-    (unlockedHiddenGap ? ' 三枚时空偏移坐标合鸣，隐藏极限挑战区【无始无终之隙】已显现！' : '');
-  pushV11Log(state, 'node', msg, now, unlockedHiddenGap ? 'rare' : 'gold');
-  return { ok: true, unlockedHiddenGap, message: msg };
+    (allThreeCluesDone ? ' 三枚时空偏移坐标已集齐，源头回响之地的空间校准已完成！' : '');
+  pushV11Log(state, 'node', msg, now, allThreeCluesDone ? 'rare' : 'gold');
+  return { ok: true, unlockedHiddenGap: false, message: msg };
+}
+
+export function observeM17Periphery(
+  state: GameState,
+  now = Date.now()
+): { ok: boolean; message: string } {
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens?.enteredAt) {
+    return { ok: false, message: '请先开启第十一卷【上苍之上】通道。' };
+  }
+  if (!state.unlockedMaps.includes(XI_M17_MAP_ID)) {
+    return { ok: false, message: '需先完成第五篇阶段六【不可越过的边界】方可进行终极禁区外围观测。' };
+  }
+  const ah = ensureAboveHeavensState(state);
+  ah.observedM17Peripheral = true;
+  ah.canonUltimateTrueBodiesUntouched = true;
+  grantPlotFlag(state, 'flag_xi_m17_periphery_observed');
+  const msg =
+    '【XI-M17 受限参照观测】已完成终极禁区外围只读边界确认：深处核心与原著至高真身依旧维持绝对封印（aboveHeavensSealed / ultimateCoreDeepSealed 保持开启）。';
+  pushV11Log(state, 'seal', msg, now, 'rare');
+  return { ok: true, message: msg };
 }
 
 export function advanceV11SealStage(
@@ -589,8 +607,14 @@ export interface Volume11DiagnosticCheck {
 export function runVolume11Diagnostics(state: GameState): Volume11DiagnosticCheck[] {
   const modOn = isModEnabled(state, 'perfect_zhetian');
   const ah = state.aboveHeavens;
-  const mainMapsRegistered = VOLUME11_MAIN_MAP_CHAIN.every((id) => Boolean(VOLUME11_MAPS[id]));
-  const hiddenMapRegistered = Boolean(VOLUME11_MAPS[V11_HIDDEN_GAP_MAP_ID]);
+  const mainMapsRegistered =
+    Boolean(VOLUME11_MAPS[V11_SAFE_HUB_MAP_ID]) &&
+    VOLUME11_FORMAL_MAP_IDS.length === 16 &&
+    VOLUME11_MAIN_MAP_CHAIN.every((id) => Boolean(VOLUME11_MAPS[id]));
+  const m17Map = VOLUME11_MAPS[XI_M17_MAP_ID];
+  const m17RestrictedValid = Boolean(
+    m17Map && m17Map.restrictedReference === true && m17Map.zoneType === 'restricted_reference'
+  );
   const finalBoss = MONSTERS[V11_FINAL_BOSS_ID];
   const hiddenBoss = MONSTERS[V11_HIDDEN_BOSS_ID];
   const mistPuppet = MONSTERS.v11_mob_mist_puppet;
@@ -603,9 +627,9 @@ export function runVolume11Diagnostics(state: GameState): Volume11DiagnosticChec
   return [
     {
       id: 'v11_diag_maps',
-      label: 'V11 地图链完整性（10 主图 + 1 隐藏图）',
-      passed: mainMapsRegistered && hiddenMapRegistered,
-      detail: `${VOLUME11_MAIN_MAP_CHAIN.length} 主图 + 1 隐藏图已注册`,
+      label: 'V11 地图拓扑完整性（16 正式图 + XI-M17 受限参照区）',
+      passed: mainMapsRegistered && m17RestrictedValid,
+      detail: `${VOLUME11_FORMAL_MAP_IDS.length} 正式可玩图 + XI-M17 受限参照区已注册`,
     },
     {
       id: 'v11_diag_monster_scale',

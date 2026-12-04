@@ -107,6 +107,16 @@ export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPa
     }
   }
   const unlockedModMaps = (state.unlockedMaps ?? []).filter((mId) => MAPS[mId]?.modId === modId);
+  const currentModCodexItems = (state.codex?.items ?? []).filter(
+    (itemId) => ITEMS[itemId]?.modId === modId
+  );
+  const existingModCodexItems = Array.isArray(state.modSaves?.[modId]?.modCodexItems)
+    ? state.modSaves[modId]!.modCodexItems!.filter((itemId) => ITEMS[itemId]?.modId === modId)
+    : [];
+  const modCodexItems = isModEnabled(state, modId)
+    ? Array.from(new Set(currentModCodexItems))
+    : Array.from(new Set([...existingModCodexItems, ...currentModCodexItems]));
+
   const bucket: ModPackSaveBucket = {
     modId,
     modVersion: MOD_PACKS[modId].version,
@@ -130,6 +140,7 @@ export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPa
     modTalents,
     modBossRespawns,
     unlockedModMaps,
+    modCodexItems,
     lastActiveMapId: state.currentMapId,
   };
   if (!state.modSaves) state.modSaves = {};
@@ -265,6 +276,9 @@ export function toggleModPack(
       state.currentMapId = 'novice_village';
     }
     state.unlockedMaps = state.unlockedMaps.filter((mId) => MAPS[mId]?.modId !== modId);
+    if (state.codex && Array.isArray(state.codex.items)) {
+      state.codex.items = state.codex.items.filter((itemId) => ITEMS[itemId]?.modId !== modId);
+    }
 
     const modQuestIds = new Set(QUESTS.filter((q) => q.modId === modId).map((q) => q.id));
     for (const qid of Object.keys(state.quests)) {
@@ -391,6 +405,14 @@ export function toggleModPack(
           state.unlockedMaps.push(mId);
         }
       }
+    }
+    if (Array.isArray(bucket.modCodexItems) && bucket.modCodexItems.length > 0) {
+      if (!state.codex) {
+        state.codex = { monsters: {}, items: [], techniques: [], pets: [] };
+      }
+      const baseItems = Array.isArray(state.codex.items) ? state.codex.items : [];
+      const validModItems = bucket.modCodexItems.filter((itemId) => ITEMS[itemId]?.modId === modId);
+      state.codex.items = Array.from(new Set([...baseItems, ...validModItems]));
     }
   } else {
     if (!state.exploration) {

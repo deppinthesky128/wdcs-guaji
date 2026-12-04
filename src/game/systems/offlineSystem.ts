@@ -177,7 +177,13 @@ export function calculateAndApplyOfflineProgress(
   } else if (state.activity.type === 'gathering') {
     const currentActionId = state.activity.actionId;
     const action = GATHERING_ACTIONS.find((a) => a.id === currentActionId);
-    if (action && (!action.modId || isModEnabled(state, action.modId))) {
+    const gatherTargetMap = MAPS[action?.reqMapId ?? state.currentMapId];
+    if (
+      action &&
+      (!action.modId || isModEnabled(state, action.modId)) &&
+      !gatherTargetMap?.restrictedReference &&
+      gatherTargetMap?.zoneType !== 'restricted_reference'
+    ) {
       activitySummary = `${SKILLS[action.skillId].name}：${action.name}`;
       let effectiveGatherSec = durationSec;
       const gatherMapId = action.reqMapId ?? state.currentMapId;
@@ -370,6 +376,8 @@ export function calculateAndApplyOfflineProgress(
     if (
       monster &&
       mapUnlocked &&
+      !mapDef?.restrictedReference &&
+      mapDef?.zoneType !== 'restricted_reference' &&
       (!monster.modId || isModEnabled(state, monster.modId)) &&
       (!mapDef?.modId || isModEnabled(state, mapDef.modId)) &&
       bossCheck.available
