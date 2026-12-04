@@ -482,6 +482,15 @@ describe('Stage XI-17-P2-A: Chapter 1《余烬之境》Complete 6-Stage Mainline
     );
     assert.equal(XI_CH1_ANOMALIES.length, 4);
     assert.equal(XI_CH1_FACILITIES.length, 1);
-    assert.equal(VOLUME11_HISTORICAL_CLUES.length, 4);
+    assert.equal(
+      VOLUME11_HISTORICAL_CLUES.filter(
+        (c) =>
+          c.id === 'clue_xi_m01_ember_cataclysm' ||
+          c.id === 'clue_xi_m02_crimson_env' ||
+          c.id === 'clue_xi_m04_spatial_anomaly' ||
+          c.id === 'clue_xi_m03_palace_dilu'
+      ).length,
+      4
+    );
   });
 });

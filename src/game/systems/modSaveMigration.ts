@@ -1,6 +1,33 @@
-import { AboveHeavensState, GameState, ModPackSaveBucket } from '../types';
+import {
+  AboveHeavensState,
+  GameState,
+  ModPackSaveBucket,
+  XiCivilizationKey,
+  XiCivilizationProgressEntry,
+} from '../types';
 
 export const CURRENT_MOD_SCHEMA_VERSION = 9;
+
+const XI_CIVILIZATION_KEYS: XiCivilizationKey[] = [
+  'forging',
+  'formation',
+  'cultivation',
+  'life',
+  'observation',
+];
+
+export function createDefaultXiCivilizationProgress(): Record<
+  XiCivilizationKey,
+  XiCivilizationProgressEntry
+> {
+  return {
+    forging: { indexUnlocked: false, researchPoints: 0, discoveredNodeIds: [] },
+    formation: { indexUnlocked: false, researchPoints: 0, discoveredNodeIds: [] },
+    cultivation: { indexUnlocked: false, researchPoints: 0, discoveredNodeIds: [] },
+    life: { indexUnlocked: false, researchPoints: 0, discoveredNodeIds: [] },
+    observation: { indexUnlocked: false, researchPoints: 0, discoveredNodeIds: [] },
+  };
+}
 
 export function createDefaultAboveHeavensState(): AboveHeavensState {
   return {
@@ -28,6 +55,7 @@ export function createDefaultAboveHeavensState(): AboveHeavensState {
     xiVerifiedClueCompares: [],
     xiAnomalyRecords: {},
     xiFacilityRestorations: {},
+    xiCivilizationProgress: createDefaultXiCivilizationProgress(),
     observedM17Peripheral: false,
     canonUltimateTrueBodiesUntouched: true,
     lastActionNote: '循第十卷上苍通道坐标（flag_v11_above_heavens_coords）与仙王境门槛即可开启白玉锚界台。',
@@ -59,6 +87,30 @@ export function cloneAboveHeavensState(src?: Partial<AboveHeavensState>): AboveH
     for (const [fid, fac] of Object.entries(src.xiFacilityRestorations)) {
       if (fac && typeof fac === 'object') {
         clonedFacilities[fid] = { ...fac };
+      }
+    }
+  }
+  const clonedCivs = createDefaultXiCivilizationProgress();
+  if (src.xiCivilizationProgress && typeof src.xiCivilizationProgress === 'object') {
+    for (const key of XI_CIVILIZATION_KEYS) {
+      const entry = src.xiCivilizationProgress[key];
+      if (entry && typeof entry === 'object') {
+        clonedCivs[key] = {
+          indexUnlocked: Boolean(entry.indexUnlocked),
+          researchPoints:
+            typeof entry.researchPoints === 'number' && Number.isFinite(entry.researchPoints)
+              ? Math.max(0, Math.floor(entry.researchPoints))
+              : 0,
+          discoveredNodeIds: Array.isArray(entry.discoveredNodeIds)
+            ? Array.from(
+                new Set(
+                  entry.discoveredNodeIds.filter(
+                    (id): id is string => typeof id === 'string' && id.length > 0
+                  )
+                )
+              )
+            : [],
+        };
       }
     }
   }
@@ -96,6 +148,7 @@ export function cloneAboveHeavensState(src?: Partial<AboveHeavensState>): AboveH
       : [],
     xiAnomalyRecords: clonedAnomalies,
     xiFacilityRestorations: clonedFacilities,
+    xiCivilizationProgress: clonedCivs,
     observedM17Peripheral: Boolean(src.observedM17Peripheral),
     canonUltimateTrueBodiesUntouched: true,
     logs: Array.isArray(src.logs) ? src.logs.slice(0, 60).map((l) => ({ ...l })) : [],

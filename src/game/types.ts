@@ -3567,6 +3567,14 @@ export interface XiFacilityRestorationEntry {
   restoredAt?: number;
 }
 
+export type XiCivilizationKey = 'forging' | 'formation' | 'cultivation' | 'life' | 'observation';
+
+export interface XiCivilizationProgressEntry {
+  indexUnlocked: boolean;
+  researchPoints: number;
+  discoveredNodeIds: string[];
+}
+
 export interface AboveHeavensState {
   enteredAt: number | null;
   currentChapter: number;
@@ -3597,6 +3605,8 @@ export interface AboveHeavensState {
   xiAnomalyRecords?: Record<string, XiAnomalyObservationRecord>;
   /** Independent ancient facility restoration progress (separate from v11RegionPurification) */
   xiFacilityRestorations?: Record<string, XiFacilityRestorationEntry>;
+  /** Independent five-civilization parallel research indices (non-mutually-exclusive, non-blocking) */
+  xiCivilizationProgress?: Record<XiCivilizationKey, XiCivilizationProgressEntry>;
   /** Whether read-only peripheral observation on XI-M17 was logged (never opens core) */
   observedM17Peripheral?: boolean;
   /** Canon boundary invariant: V11 only performs local sealing; never challenges/kills/rewrites canon ultimate true bodies */

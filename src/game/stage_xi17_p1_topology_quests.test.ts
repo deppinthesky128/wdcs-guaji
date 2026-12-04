@@ -251,12 +251,27 @@ describe('Stage XI-17-P1: 16+1 Map Topology, XI-M17 Restricted Reference, 3 NPCs
             assert.equal(altRes.ok, true, `Spatial glimpse failed: ${altRes.message}`);
           } else if (
             obj.targetId === 'flag_xi_ch1_02_compare_done' ||
-            obj.targetId === 'flag_xi_ch1_beneath_embers_synthesis'
+            obj.targetId === 'flag_xi_ch1_beneath_embers_synthesis' ||
+            obj.targetId === 'flag_xi_ch2_stele_compare_done' ||
+            obj.targetId === 'flag_xi_ch2_lost_contact_compare' ||
+            obj.targetId === 'flag_xi_ch2_pre_war_synthesis'
           ) {
-            const cmpId =
-              obj.targetId === 'flag_xi_ch1_02_compare_done'
-                ? 'compare_clues_m01_m02'
-                : 'xi_ch1_beneath_embers_synthesis';
+            const cmpMap: Record<
+              string,
+              | 'compare_clues_m01_m02'
+              | 'xi_ch1_beneath_embers_synthesis'
+              | 'xi_ch2_compare_stele_civs'
+              | 'xi_ch2_compare_lost_contact'
+              | 'xi_ch2_compare_pre_war_traces'
+            > = {
+              flag_xi_ch1_02_compare_done: 'compare_clues_m01_m02',
+              flag_xi_ch1_beneath_embers_synthesis: 'xi_ch1_beneath_embers_synthesis',
+              flag_xi_ch2_stele_compare_done: 'xi_ch2_compare_stele_civs',
+              flag_xi_ch2_lost_contact_compare: 'xi_ch2_compare_lost_contact',
+              flag_xi_ch2_pre_war_traces: 'xi_ch2_compare_pre_war_traces',
+              flag_xi_ch2_pre_war_synthesis: 'xi_ch2_compare_pre_war_traces',
+            };
+            const cmpId = cmpMap[obj.targetId];
             const cmpRes = compareCh1HistoricalClues(state, cmpId);
             assert.equal(cmpRes.ok, true, `Compare failed (${cmpId}): ${cmpRes.message}`);
           } else if (obj.targetId === 'flag_xi_ch1_anomaly_handled') {
@@ -264,6 +279,23 @@ describe('Stage XI-17-P1: 16+1 Map Topology, XI-M17 Restricted Reference, 3 NPCs
               strategy: 'study',
             });
             assert.equal(anomRes.ok, true, `Anomaly handle failed: ${anomRes.message}`);
+          } else if (obj.targetId === 'flag_xi_ch2_m05_anom_observed') {
+            const anomRes = advanceXiAnomalyObservation(state, 'anom_xi_m05_stagnant_forge', 'observe');
+            assert.equal(anomRes.ok, true, `M05 observe failed: ${anomRes.message}`);
+          } else if (obj.targetId === 'flag_xi_ch2_m06_anom_identified') {
+            const anomRes = advanceXiAnomalyObservation(state, 'anom_xi_m06_blank_echo', 'identify');
+            assert.equal(anomRes.ok, true, `M06 identify failed: ${anomRes.message}`);
+          } else if (obj.targetId === 'flag_xi_ch2_m09_anom_handled') {
+            const anomRes = advanceXiAnomalyObservation(state, 'anom_xi_m09_altar_resonance', {
+              strategy: 'bypass',
+            });
+            assert.equal(anomRes.ok, true, `M09 handle failed: ${anomRes.message}`);
+          } else if (obj.targetId === 'flag_xi_ch2_cultivation_evid') {
+            const altRes = investigateExplorationNode(state, 'node_xi_m05_alt_cultivation_archive');
+            assert.equal(altRes.ok, true, `Cultivation fallback failed: ${altRes.message}`);
+          } else if (obj.targetId === 'flag_xi_ch2_life_evid') {
+            const altRes = investigateExplorationNode(state, 'node_xi_m06_alt_life_stele');
+            assert.equal(altRes.ok, true, `Life fallback failed: ${altRes.message}`);
           } else {
             grantPlotFlag(state, obj.targetId);
             syncQuestProgress(state);

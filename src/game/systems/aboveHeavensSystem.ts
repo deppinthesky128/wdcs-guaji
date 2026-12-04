@@ -1,4 +1,6 @@
 import {
+  XI_ALL_ANOMALIES,
+  XI_ALL_CLUE_COMPARES,
   XI_CH1_ANOMALIES,
   XI_CH1_CLUE_COMPARES,
   XI_M17_MAP_ID,
@@ -11,6 +13,7 @@ import {
   V11_SHOP_ITEMS,
   V11_SOURCE_NODES,
   V11_SOURCE_REFINEMENT_PATHS,
+  XiClueCompareId,
 } from '../data/aboveHeavensSystemsData';
 import {
   VOLUME11_FORMAL_MAP_IDS,
@@ -25,9 +28,14 @@ import {
   GameState,
   V11SourceRefinementId,
   XiAnomalyStrategy,
+  XiCivilizationKey,
 } from '../types';
 import { addItemToInventory, getItemCount, removeItemFromInventory } from './inventorySystem';
-import { cloneAboveHeavensState, createDefaultAboveHeavensState } from './modSaveMigration';
+import {
+  cloneAboveHeavensState,
+  createDefaultAboveHeavensState,
+  createDefaultXiCivilizationProgress,
+} from './modSaveMigration';
 import { isModEnabled } from './modSystem';
 import { grantPlotFlag } from './plotProgressSystem';
 import { acceptQuest, appendLog, syncQuestProgress, syncUnlockedMaps } from './questSystem';
@@ -368,15 +376,38 @@ export function reviseCh1HistoricalClue(
   return { ok: true, message: msg };
 }
 
-export function compareCh1HistoricalClues(
+function ensureXiCivilizationProgressMap(ah: AboveHeavensState) {
+  if (!ah.xiCivilizationProgress) {
+    ah.xiCivilizationProgress = createDefaultXiCivilizationProgress();
+  }
+  return ah.xiCivilizationProgress;
+}
+
+function recordXiCivilizationProgressInternal(
+  ah: AboveHeavensState,
+  civKey: XiCivilizationKey,
+  pointsDelta: number,
+  nodeId: string,
+  unlockIndex = true
+): void {
+  const civs = ensureXiCivilizationProgressMap(ah);
+  const entry = civs[civKey];
+  if (unlockIndex) entry.indexUnlocked = true;
+  if (!entry.discoveredNodeIds.includes(nodeId)) {
+    entry.discoveredNodeIds.push(nodeId);
+    entry.researchPoints = Math.max(0, entry.researchPoints + pointsDelta);
+  }
+}
+
+export function compareXiHistoricalClues(
   state: GameState,
-  compareId: 'compare_clues_m01_m02' | 'xi_ch1_beneath_embers_synthesis',
+  compareId: XiClueCompareId,
   now = Date.now()
 ): { ok: boolean; message: string } {
   if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens?.enteredAt) {
     return { ok: false, message: '请先开启第十一卷【上苍之上】通道。' };
   }
-  const def = XI_CH1_CLUE_COMPARES.find((c) => c.id === compareId);
+  const def = XI_ALL_CLUE_COMPARES.find((c) => c.id === compareId);
   if (!def) {
     return { ok: false, message: '未知的历史考证拼合项目。' };
   }
@@ -404,6 +435,14 @@ export function compareCh1HistoricalClues(
   return { ok: true, message: msg };
 }
 
+export function compareCh1HistoricalClues(
+  state: GameState,
+  compareId: XiClueCompareId,
+  now = Date.now()
+): { ok: boolean; message: string } {
+  return compareXiHistoricalClues(state, compareId, now);
+}
+
 export function advanceXiAnomalyObservation(
   state: GameState,
   anomalyId: string,
@@ -413,7 +452,7 @@ export function advanceXiAnomalyObservation(
   if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens?.enteredAt) {
     return { ok: false, message: '请先开启第十一卷【上苍之上】通道。' };
   }
-  const def = XI_CH1_ANOMALIES.find((a) => a.id === anomalyId);
+  const def = XI_ALL_ANOMALIES.find((a) => a.id === anomalyId);
   if (!def) {
     return { ok: false, message: '未找到指定异常观测条目。' };
   }
@@ -444,6 +483,14 @@ export function advanceXiAnomalyObservation(
       tierReached: nextTier,
       updatedAt: now,
     };
+    if (nextTier >= 1 && def.grantsPlotFlagOnObserve) {
+      grantPlotFlag(state, def.grantsPlotFlagOnObserve);
+    }
+    if (nextTier >= 2 && def.grantsPlotFlagOnIdentify) {
+      grantPlotFlag(state, def.grantsPlotFlagOnIdentify);
+    }
+    syncUnlockedMaps(state);
+    syncQuestProgress(state);
     const tierMsg =
       action === 'observe'
         ? def.observationSummary
@@ -478,12 +525,19 @@ export function advanceXiAnomalyObservation(
     );
   }
 
+  const nextTier = Math.max(current.tierReached, 2) as 1 | 2 | 3;
   ah.xiAnomalyRecords[def.id] = {
     ...current,
-    tierReached: Math.max(current.tierReached, 2) as 1 | 2 | 3,
+    tierReached: nextTier,
     handlingStrategy: strategy,
     updatedAt: now,
   };
+  if (def.grantsPlotFlagOnObserve) {
+    grantPlotFlag(state, def.grantsPlotFlagOnObserve);
+  }
+  if (nextTier >= 2 && def.grantsPlotFlagOnIdentify) {
+    grantPlotFlag(state, def.grantsPlotFlagOnIdentify);
+  }
   if (def.grantsPlotFlagOnHandle) {
     grantPlotFlag(state, def.grantsPlotFlagOnHandle);
   }
@@ -500,6 +554,26 @@ export function advanceXiAnomalyObservation(
   return { ok: true, message: msg };
 }
 
+function awardUniqueChainRelicIfReady(
+  state: GameState,
+  requiredNodeIds: string[],
+  flagId: string,
+  itemId: string
+): void {
+  const completed = state.exploration?.completedNodes ?? [];
+  if (!requiredNodeIds.every((nid) => completed.includes(nid))) return;
+  if (!state.lore.plotFlags.includes(flagId)) {
+    grantPlotFlag(state, flagId);
+  }
+  if (
+    getItemCount(state, itemId) === 0 &&
+    !state.codex.items.includes(itemId) &&
+    !state.modSaves?.perfect_zhetian?.modCodexItems?.includes(itemId)
+  ) {
+    addItemToInventory(state, itemId, 1);
+  }
+}
+
 export function syncXiCh1ExplorationSideEffects(
   state: GameState,
   nodeId: string,
@@ -509,7 +583,9 @@ export function syncXiCh1ExplorationSideEffects(
   const ah = ensureAboveHeavensState(state);
   if (!ah.xiAnomalyRecords) ah.xiAnomalyRecords = {};
   if (!ah.xiFacilityRestorations) ah.xiFacilityRestorations = {};
+  ensureXiCivilizationProgressMap(ah);
 
+  // Chapter 1 side effects
   if (nodeId === 'node_xi_m01_env_anomaly') {
     const prev = ah.xiAnomalyRecords.anom_xi_m01_ash_stagnation;
     ah.xiAnomalyRecords.anom_xi_m01_ash_stagnation = {
@@ -589,6 +665,172 @@ export function syncXiCh1ExplorationSideEffects(
       now
     );
   }
+
+  // Chapter 2 side effects
+  if (nodeId === 'node_xi_m05_five_traces_scan') {
+    for (const key of ['forging', 'formation', 'cultivation', 'life', 'observation'] as const) {
+      recordXiCivilizationProgressInternal(ah, key, 20, nodeId, true);
+    }
+  } else if (nodeId === 'node_xi_m05_artisan_array_audit') {
+    recordXiCivilizationProgressInternal(ah, 'forging', 25, nodeId, true);
+    recordXiCivilizationProgressInternal(ah, 'formation', 25, nodeId, true);
+    ah.xiFacilityRestorations.xi_fac_m05_array_stabilizer = {
+      facilityId: 'xi_fac_m05_array_stabilizer',
+      mapId: 'xi_m05_lost_sky_city',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+  } else if (nodeId === 'node_xi_m05_cultivation_life_obs_audit') {
+    recordXiCivilizationProgressInternal(ah, 'cultivation', 15, nodeId, true);
+    recordXiCivilizationProgressInternal(ah, 'life', 15, nodeId, true);
+    recordXiCivilizationProgressInternal(ah, 'observation', 15, nodeId, true);
+  } else if (nodeId === 'node_xi_m05_anom_stagnant_forge') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m05_stagnant_forge;
+    ah.xiAnomalyRecords.anom_xi_m05_stagnant_forge = {
+      anomalyId: 'anom_xi_m05_stagnant_forge',
+      anomalyType: 'sealing',
+      mapId: 'xi_m05_lost_sky_city',
+      tierReached: Math.max(prev?.tierReached ?? 1, 1) as 1 | 2 | 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  } else if (nodeId === 'node_xi_m06_nonverbal_records') {
+    recordXiCivilizationProgressInternal(ah, 'observation', 25, nodeId, true);
+    ah.xiFacilityRestorations.xi_fac_m06_stele_calibrator = {
+      facilityId: 'xi_fac_m06_stele_calibrator',
+      mapId: 'xi_m06_wordless_stele_forest',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+  } else if (nodeId === 'node_xi_m06_anom_blank_echo') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m06_blank_echo;
+    ah.xiAnomalyRecords.anom_xi_m06_blank_echo = {
+      anomalyId: 'anom_xi_m06_blank_echo',
+      anomalyType: 'historical',
+      mapId: 'xi_m06_wordless_stele_forest',
+      tierReached: Math.max(prev?.tierReached ?? 1, 2) as 1 | 2 | 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  } else if (nodeId === 'node_xi_m05_alt_cultivation_archive') {
+    recordXiCivilizationProgressInternal(ah, 'cultivation', 20, nodeId, true);
+    appendXiClueRevisionInternal(
+      ah,
+      'clue_xi_ch2_cultivation_path',
+      'Ch2-04·M05保底',
+      '【Ch2-04 演武残卷馆简录】已在失落天城残卷馆完成修行文明简录验证，无须强制进入 M07 即可合法推进主线。',
+      '中（天城残卷简录）',
+      nodeId,
+      now
+    );
+  } else if (nodeId === 'node_xi_m07_martial_ruins_field') {
+    recordXiCivilizationProgressInternal(ah, 'cultivation', 40, nodeId, true);
+    ah.xiFacilityRestorations.xi_fac_m07_martial_projection = {
+      facilityId: 'xi_fac_m07_martial_projection',
+      mapId: 'xi_m07_myriad_laws_ruins',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+    appendXiClueRevisionInternal(
+      ah,
+      'clue_xi_ch2_cultivation_path',
+      'Ch2-04·M07详录',
+      '【M07 万法遗墟实地详录】亲赴万法演武古台录存修行文明演化详档（原始简录与前证保持完整未删）。',
+      '高（M07实地详录）',
+      nodeId,
+      now
+    );
+  } else if (nodeId === 'node_xi_m06_alt_life_stele') {
+    recordXiCivilizationProgressInternal(ah, 'life', 20, nodeId, true);
+    appendXiClueRevisionInternal(
+      ah,
+      'clue_xi_ch2_life_path',
+      'Ch2-04·M06保底',
+      '【Ch2-04 碑林枯荣残刻简录】已在无字碑林完成生命文明生态残刻验证，无须强制进入 M08 即可合法推进主线。',
+      '中（碑林枯荣简录）',
+      nodeId,
+      now
+    );
+  } else if (nodeId === 'node_xi_m08_life_valley_field') {
+    recordXiCivilizationProgressInternal(ah, 'life', 40, nodeId, true);
+    ah.xiFacilityRestorations.xi_fac_m08_life_conservatory = {
+      facilityId: 'xi_fac_m08_life_conservatory',
+      mapId: 'xi_m08_silent_destruction_mts',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+    appendXiClueRevisionInternal(
+      ah,
+      'clue_xi_ch2_life_path',
+      'Ch2-04·M08详录',
+      '【M08 寂灭山脉实地详录】深入寂灭山脉生命旧所温养古槽取得详实生态维持记录（保留原证）。',
+      '高（M08实地详录）',
+      nodeId,
+      now
+    );
+  } else if (nodeId === 'node_xi_m08_anom_wither_bloom') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m08_wither_bloom;
+    ah.xiAnomalyRecords.anom_xi_m08_wither_bloom = {
+      anomalyId: 'anom_xi_m08_wither_bloom',
+      anomalyType: 'biological',
+      mapId: 'xi_m08_silent_destruction_mts',
+      tierReached: Math.max(prev?.tierReached ?? 1, 2) as 1 | 2 | 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  } else if (nodeId === 'node_xi_m05_hearth_restore') {
+    ah.xiFacilityRestorations.xi_fac_m05_artisan_hearth = {
+      facilityId: 'xi_fac_m05_artisan_hearth',
+      mapId: 'xi_m05_lost_sky_city',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+    recordXiCivilizationProgressInternal(ah, 'forging', 30, nodeId, true);
+  } else if (nodeId === 'node_xi_m09_hidden_outer_record') {
+    ah.xiFacilityRestorations.xi_fac_m09_five_altar_hub = {
+      facilityId: 'xi_fac_m09_five_altar_hub',
+      mapId: 'xi_m09_ancient_altar',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+    recordXiCivilizationProgressInternal(ah, 'formation', 25, nodeId, true);
+    recordXiCivilizationProgressInternal(ah, 'observation', 25, nodeId, true);
+  } else if (nodeId === 'node_xi_m09_anom_altar_resonance') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m09_altar_resonance;
+    ah.xiAnomalyRecords.anom_xi_m09_altar_resonance = {
+      anomalyId: 'anom_xi_m09_altar_resonance',
+      anomalyType: 'causal',
+      mapId: 'xi_m09_ancient_altar',
+      tierReached: 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  }
+
+  // Optional Ch2 cross-map exploration chain completion hooks (never blocks mainline)
+  awardUniqueChainRelicIfReady(
+    state,
+    ['node_xi_m02_crimson_stele', 'node_xi_m05_artisan_array_audit', 'node_xi_m09_altar_arrival'],
+    'flag_xi_x02_completed',
+    'relic_xi_dv18_ancient_voyage_box'
+  );
+  awardUniqueChainRelicIfReady(
+    state,
+    [
+      'node_xi_m05_five_traces_scan',
+      'node_xi_m07_martial_ruins_field',
+      'node_xi_m08_life_valley_field',
+      'node_xi_m09_hidden_outer_record',
+    ],
+    'flag_xi_x03_completed',
+    'relic_xi_dv19_five_civ_index_seal'
+  );
 }
 
 export function advanceV11SealStage(

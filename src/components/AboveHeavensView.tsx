@@ -2,8 +2,9 @@ import React, { useMemo, useState } from 'react';
 import { ITEMS } from '../game/data/items';
 import { MAPS, MONSTERS } from '../game/data/maps';
 import {
-  XI_CH1_ANOMALIES,
-  XI_CH1_FACILITIES,
+  XI_ALL_ANOMALIES,
+  XI_ALL_FACILITIES,
+  XI_FIVE_CIVILIZATIONS,
   XI_M17_MAP_ID,
   VOLUME11_KEY_EVENTS,
   V11_CORRUPTION_CRITICAL_THRESHOLD,
@@ -55,6 +56,7 @@ interface AboveHeavensViewProps {
     anomalyId: string,
     action: 'observe' | 'identify' | 'investigate' | { strategy: XiAnomalyStrategy }
   ) => void;
+  initialSubTab?: V11SubTab;
 }
 
 const NODE_CATEGORY_LABEL: Record<'origin_trace' | 'pioneer_relic' | 'gap_clue', string> = {
@@ -85,8 +87,9 @@ export const AboveHeavensView: React.FC<AboveHeavensViewProps> = ({
   onTravelMap,
   onStartBossCombat,
   onAdvanceXiAnomaly,
+  initialSubTab = 'overview',
 }) => {
-  const [subTab, setSubTab] = useState<V11SubTab>('overview');
+  const [subTab, setSubTab] = useState<V11SubTab>(initialSubTab);
 
   const eligibility = useMemo(() => checkAboveHeavensEntryEligibility(state), [state]);
   const ah = state.aboveHeavens ?? ensureAboveHeavensState(structuredClone(state));
@@ -642,17 +645,64 @@ export const AboveHeavensView: React.FC<AboveHeavensViewProps> = ({
           <section className="p-5 bg-[#151921] border border-[#E8E2D5]/10 rounded-xs space-y-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="font-serif-title text-base font-bold text-[#F5EFE3]">
-                第一篇 · 诡异观测与万古遗藏（独立于离线侵蚀计时）
+                第一/二篇 · 诡异观测与万古遗藏（独立于离线侵蚀计时）
               </h2>
               <span className="text-[11px] text-[#8E8677]">
-                外围设施：{XI_CH1_FACILITIES.filter((f) => (ah.xiFacilityRestorations?.[f.id]?.stage ?? 0) >= f.maxStage).length}/{XI_CH1_FACILITIES.length} · 藏品：{['flag_xi_relic_ac02_acquired', 'flag_xi_relic_dv03_acquired'].filter((f) => state.lore.plotFlags.includes(f)).length}/2（均不卡主线）
+                外围设施：{XI_ALL_FACILITIES.filter((f) => (ah.xiFacilityRestorations?.[f.id]?.stage ?? 0) >= f.maxStage).length}/{XI_ALL_FACILITIES.length} · 藏品：{[
+                  'flag_xi_relic_ac02_acquired',
+                  'flag_xi_relic_dv03_acquired',
+                  'flag_xi_relic_ac03_acquired',
+                  'flag_xi_relic_tr01_acquired',
+                  'flag_xi_relic_tr02_acquired',
+                  'flag_xi_relic_dv05_acquired',
+                  'flag_xi_relic_tr03_acquired',
+                  'flag_xi_relic_dv06_acquired',
+                  'flag_xi_relic_tr04_acquired',
+                  'flag_xi_relic_dv07_acquired',
+                  'flag_xi_relic_tr05_acquired',
+                  'flag_xi_relic_dv08_acquired',
+                  'flag_xi_relic_ac04_acquired',
+                  'flag_xi_relic_tr06_acquired',
+                  'flag_xi_relic_dv09_acquired',
+                ].filter((f) => state.lore.plotFlags.includes(f)).length}/15（均不卡主线）
               </span>
             </div>
 
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              {XI_FIVE_CIVILIZATIONS.map((civ) => {
+                const entry = ah.xiCivilizationProgress?.[civ.key];
+                return (
+                  <div
+                    key={civ.id}
+                    className="p-3 bg-[#161B24] border border-[#C9A96E]/20 rounded-xs space-y-1 text-xs"
+                  >
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="font-semibold text-[#E2C896]">{civ.name}</span>
+                      <span className="text-[10px] text-[#67B996] font-num">
+                        {entry?.indexUnlocked ? `已建档 · 研究点 ${entry.researchPoints}` : '待天城勘测建档'}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-[#A8A090]">{civ.focus}</p>
+                    <div className="text-[10px] text-[#787266]">
+                      独立并行 · 非互斥 · 不强制全复原
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {XI_CH1_ANOMALIES.map((anom) => {
+              {XI_ALL_ANOMALIES.map((anom) => {
                 const rec = ah.xiAnomalyRecords?.[anom.id];
                 const mapUnlocked = state.unlockedMaps.includes(anom.mapId);
+                const typeLabelMap = {
+                  environment: '环境异常',
+                  spatial: '空间异常',
+                  historical: '历史异常',
+                  biological: '生物异常',
+                  causal: '因果异常',
+                  sealing: '封存异常',
+                } as const;
                 return (
                   <div
                     key={anom.id}
@@ -661,7 +711,7 @@ export const AboveHeavensView: React.FC<AboveHeavensViewProps> = ({
                     <div className="flex items-baseline justify-between gap-2">
                       <span className="font-semibold text-[#F5EFE3]">{anom.title}</span>
                       <span className="text-[11px] text-[#C9A96E]">
-                        {anom.anomalyType === 'environment' ? '环境异常' : '空间异常'} · 阶层 {rec?.tierReached ?? 0}/3
+                        {typeLabelMap[anom.anomalyType]} · 阶层 {rec?.tierReached ?? 0}/3
                       </span>
                     </div>
                     <p className="text-[11px] text-[#A8A090] leading-relaxed">

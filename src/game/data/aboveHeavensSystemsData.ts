@@ -4,6 +4,7 @@ import {
   V11SourceRefinementId,
   XiAnomalyStrategy,
   XiAnomalyType,
+  XiCivilizationKey,
 } from '../types';
 
 /**
@@ -786,28 +787,33 @@ export const V11_SHOP_ITEMS: V11ShopItemDef[] = [
 ];
 
 // =========================================================================
-// 7. Volume 11 Chapter 1 Four-System Structured Config (Stage XI-17-P2-A)
+// 7. Volume 11 Chapter 1 & Chapter 2 Four-System Config (Stage XI-17-P2-A / P2-B)
 // =========================================================================
 
 export interface XiAnomalyDef {
   id: string;
+  chapter?: 1 | 2;
   mapId: string;
   nodeId: string;
   title: string;
   anomalyType: XiAnomalyType;
   linkedClueId: string;
   routeMode?: 'm04_field' | 'm02_remote';
+  requiredForMainline?: boolean;
   observationSummary: string;
   identificationSummary: string;
   investigationSummary: string;
   allowedStrategies: XiAnomalyStrategy[];
   optionalSealSuppressCost?: { itemId: string; count: number };
+  grantsPlotFlagOnObserve?: string;
+  grantsPlotFlagOnIdentify?: string;
   grantsPlotFlagOnHandle?: string;
 }
 
 export const XI_CH1_ANOMALIES: XiAnomalyDef[] = [
   {
     id: 'anom_xi_m01_ash_stagnation',
+    chapter: 1,
     mapId: 'xi_m01_ember_wasteland',
     nodeId: 'node_xi_m01_env_anomaly',
     title: '灰雾滞流点',
@@ -822,6 +828,7 @@ export const XI_CH1_ANOMALIES: XiAnomalyDef[] = [
   },
   {
     id: 'anom_xi_m02_crimson_tide',
+    chapter: 1,
     mapId: 'xi_m02_crimson_coast',
     nodeId: 'node_xi_m02_env_echo',
     title: '静默赤潮眼',
@@ -836,6 +843,7 @@ export const XI_CH1_ANOMALIES: XiAnomalyDef[] = [
   },
   {
     id: 'anom_xi_m02_remote_refraction',
+    chapter: 1,
     mapId: 'xi_m02_crimson_coast',
     nodeId: 'node_xi_m02_spatial_glimpse',
     title: '海天远望裂空折光（路径 B 保底）',
@@ -850,6 +858,7 @@ export const XI_CH1_ANOMALIES: XiAnomalyDef[] = [
   },
   {
     id: 'anom_xi_m04_floating_rift',
+    chapter: 1,
     mapId: 'xi_m04_fractured_stone_plain',
     nodeId: 'node_xi_m04_spatial_rift',
     title: '断界浮石静默裂隙（可选路径 A）',
@@ -865,12 +874,83 @@ export const XI_CH1_ANOMALIES: XiAnomalyDef[] = [
   },
 ];
 
+export const XI_CH2_ANOMALIES: XiAnomalyDef[] = [
+  {
+    id: 'anom_xi_m05_stagnant_forge',
+    chapter: 2,
+    mapId: 'xi_m05_lost_sky_city',
+    nodeId: 'node_xi_m05_anom_stagnant_forge',
+    title: '天城百工残炉封存滞留',
+    anomalyType: 'sealing',
+    linkedClueId: 'clue_xi_m05_five_civ_division',
+    requiredForMainline: true,
+    observationSummary: '残炉内封存火种与外侧阵纹同时凝固在同一瞬，像被外力截断而非自然熄灭。',
+    identificationSummary: '确认为【封存类异常】（sealing），并未伴生毒性蔓延。',
+    investigationSummary: '对照邻区阵桩停转年代，录存为分项档案，不强行拆解封存层。',
+    allowedStrategies: ['purify', 'seal', 'suppress', 'study', 'bypass'],
+    optionalSealSuppressCost: { itemId: 'mat_v11_origin_rune_plate', count: 2 },
+    grantsPlotFlagOnObserve: 'flag_xi_ch2_m05_anom_observed',
+  },
+  {
+    id: 'anom_xi_m06_blank_echo',
+    chapter: 2,
+    mapId: 'xi_m06_wordless_stele_forest',
+    nodeId: 'node_xi_m06_anom_blank_echo',
+    title: '断文回响碑异相',
+    anomalyType: 'historical',
+    linkedClueId: 'clue_xi_m06_wordless_records',
+    requiredForMainline: true,
+    observationSummary: '无字石碑在特定灵压频率下浮现断续非文字映象，部分碑面曾有整段时间缺口。',
+    identificationSummary: '确认为【历史类异常】（historical），反映记录曾经历多层失传或外力封存，非单一势力抹除定论。',
+    investigationSummary: '提取无字碑频谱映象，与天城五脉索引并置对照而不妄作定因。',
+    allowedStrategies: ['purify', 'seal', 'suppress', 'study', 'bypass'],
+    optionalSealSuppressCost: { itemId: 'mat_v11_origin_rune_plate', count: 2 },
+    grantsPlotFlagOnIdentify: 'flag_xi_ch2_m06_anom_identified',
+  },
+  {
+    id: 'anom_xi_m08_wither_bloom',
+    chapter: 2,
+    mapId: 'xi_m08_silent_destruction_mts',
+    nodeId: 'node_xi_m08_anom_wither_bloom',
+    title: '枯荣瞬化群落（可选 M08）',
+    anomalyType: 'biological',
+    linkedClueId: 'clue_xi_ch2_life_path',
+    requiredForMainline: false,
+    observationSummary: '寂灭山脉古木脉络间灵草忽生忽萎，生态循环呈现极端时间压缩态。',
+    identificationSummary: '确认为【生物类异常】（biological），可见生命文明曾试图在绝境中延续生机。',
+    investigationSummary: '采录生命旧所生态维持记录（可选深度补证，绝不阻断主线）。',
+    allowedStrategies: ['purify', 'seal', 'suppress', 'study', 'bypass'],
+    optionalSealSuppressCost: { itemId: 'mat_v11_origin_rune_plate', count: 2 },
+  },
+  {
+    id: 'anom_xi_m09_altar_resonance',
+    chapter: 2,
+    mapId: 'xi_m09_ancient_altar',
+    nodeId: 'node_xi_m09_anom_altar_resonance',
+    title: '五方祭坛共振异常',
+    anomalyType: 'causal',
+    linkedClueId: 'clue_xi_m09_altar_convergence',
+    requiredForMainline: true,
+    observationSummary: '五方祭坛中央刻度盘同时映出五处方位频谱共振，读数与天城、碑林颇为相近。',
+    identificationSummary: '确认为【因果类异常】（causal），显现跨年代异常共振特征。',
+    investigationSummary: '已完备三阶观测记录；需在「净化 / 封存 / 压制 / 研究 / 绕行」五策择一合法处置（结果与历史认知完全分离）。',
+    allowedStrategies: ['purify', 'seal', 'suppress', 'study', 'bypass'],
+    optionalSealSuppressCost: { itemId: 'mat_v11_origin_rune_plate', count: 2 },
+    grantsPlotFlagOnHandle: 'flag_xi_ch2_m09_anom_handled',
+  },
+];
+
+export const XI_ALL_ANOMALIES: XiAnomalyDef[] = [...XI_CH1_ANOMALIES, ...XI_CH2_ANOMALIES];
+
 export interface XiFacilityDef {
   id: string;
+  chapter?: 1 | 2;
   name: string;
   mapId: string;
   nodeId: string;
+  civKey?: XiCivilizationKey;
   maxStage: number;
+  restoresFullCiv?: boolean;
   summary: string;
   costItems: { itemId: string; count: number }[];
   grantsPlotFlag: string;
@@ -879,10 +959,12 @@ export interface XiFacilityDef {
 export const XI_CH1_FACILITIES: XiFacilityDef[] = [
   {
     id: 'xi_fac_m03_pulse_astrolabe',
+    chapter: 1,
     name: '古殿外围测脉铜仪',
     mapId: 'xi_m03_ancient_palace_ruins',
     nodeId: 'node_xi_m03_initial_restore',
     maxStage: 1,
+    restoresFullCiv: false,
     summary:
       '立于原创外围遗址【XI-M03 古殿遗迹】的早期观星测脉基座（非接引古殿本体），兼具隔绝灰雾与定向指针功能。',
     costItems: [
@@ -894,8 +976,199 @@ export const XI_CH1_FACILITIES: XiFacilityDef[] = [
   },
 ];
 
+export const XI_CH2_FACILITIES: XiFacilityDef[] = [
+  {
+    id: 'xi_fac_m05_artisan_hearth',
+    chapter: 2,
+    name: '天城外围百工校验台',
+    mapId: 'xi_m05_lost_sky_city',
+    nodeId: 'node_xi_m05_hearth_restore',
+    civKey: 'forging',
+    maxStage: 1,
+    restoresFullCiv: false,
+    summary: '投入少量常规材料完成的炼器外围校验台初步修复，仅恢复材性校验功能（绝不恢复完整炼器文明）。',
+    costItems: [
+      { itemId: 'mat_v11_sky_gold_grain', count: 3 },
+      { itemId: 'mat_v11_origin_rune_plate', count: 3 },
+    ],
+    grantsPlotFlag: 'flag_xi_ch2_hearth_restored',
+  },
+  {
+    id: 'xi_fac_m05_array_stabilizer',
+    chapter: 2,
+    name: '天城外环稳空阵桩',
+    mapId: 'xi_m05_lost_sky_city',
+    nodeId: 'node_xi_m05_artisan_array_audit',
+    civKey: 'formation',
+    maxStage: 1,
+    restoresFullCiv: false,
+    summary: '收录天城外环稳空阵桩基础度量记录，仅确立阵法研究索引，不重建全城大阵。',
+    costItems: [],
+    grantsPlotFlag: 'flag_xi_ch2_fac_array_logged',
+  },
+  {
+    id: 'xi_fac_m06_stele_calibrator',
+    chapter: 2,
+    name: '碑林频谱校对石盘',
+    mapId: 'xi_m06_wordless_stele_forest',
+    nodeId: 'node_xi_m06_nonverbal_records',
+    civKey: 'observation',
+    maxStage: 1,
+    restoresFullCiv: false,
+    summary: '公输朔制式的非文字碑林校对辅助石盘，用以读取阵纹、器阵与投影记录。',
+    costItems: [],
+    grantsPlotFlag: 'flag_xi_ch2_fac_calibrator_logged',
+  },
+  {
+    id: 'xi_fac_m07_martial_projection',
+    chapter: 2,
+    name: '万法演武投影古台（可选）',
+    mapId: 'xi_m07_myriad_laws_ruins',
+    nodeId: 'node_xi_m07_martial_ruins_field',
+    civKey: 'cultivation',
+    maxStage: 1,
+    restoresFullCiv: false,
+    summary: '记录修行文明古代演武思路的残台，绝不新增第 31 境或职业锁定。',
+    costItems: [],
+    grantsPlotFlag: 'flag_xi_ch2_fac_martial_logged',
+  },
+  {
+    id: 'xi_fac_m08_life_conservatory',
+    chapter: 2,
+    name: '寂灭生命旧所温养槽（可选）',
+    mapId: 'xi_m08_silent_destruction_mts',
+    nodeId: 'node_xi_m08_life_valley_field',
+    civKey: 'life',
+    maxStage: 1,
+    restoresFullCiv: false,
+    summary: '寂灭山脉生命文明抗衡衰退凋零的外围试验遗槽记录，保持完全可选。',
+    costItems: [],
+    grantsPlotFlag: 'flag_xi_ch2_fac_life_logged',
+  },
+  {
+    id: 'xi_fac_m09_five_altar_hub',
+    chapter: 2,
+    name: '古老祭坛五方测度中枢',
+    mapId: 'xi_m09_ancient_altar',
+    nodeId: 'node_xi_m09_hidden_outer_record',
+    civKey: 'formation',
+    maxStage: 1,
+    restoresFullCiv: false,
+    summary: '镶嵌多文明部件的五方测度旧基，用于校准跨区域共振基线而非构建统一政权。',
+    costItems: [],
+    grantsPlotFlag: 'flag_xi_ch2_fac_altar_hub_logged',
+  },
+];
+
+export const XI_ALL_FACILITIES: XiFacilityDef[] = [...XI_CH1_FACILITIES, ...XI_CH2_FACILITIES];
+
+export interface XiFiveCivilizationDef {
+  id: string;
+  key: XiCivilizationKey;
+  name: string;
+  focus: string;
+  primaryMaps: string[];
+  secondaryReferenceMaps: string[];
+  indexClueId: string;
+  facilityIds: string[];
+  relatedRelicIds: string[];
+  hasHistoricalNpc: false;
+  mutuallyExclusive: false;
+  requiredFullRestoreForCh2: false;
+}
+
+export const XI_FIVE_CIVILIZATIONS: XiFiveCivilizationDef[] = [
+  {
+    id: 'civ_xi_forging',
+    key: 'forging',
+    name: '炼器文明',
+    focus: '器物制造、保存、结构与材料技术',
+    primaryMaps: ['xi_m05_lost_sky_city', 'xi_m09_ancient_altar'],
+    secondaryReferenceMaps: ['xi_m02_crimson_coast'],
+    indexClueId: 'clue_xi_m05_sky_city_multi_civ',
+    facilityIds: ['xi_fac_m05_artisan_hearth'],
+    relatedRelicIds: [
+      'relic_xi_ac03_sky_city_furnace',
+      'relic_xi_tr01_artisan_gold_rule',
+      'relic_xi_dv05_artisan_seal',
+    ],
+    hasHistoricalNpc: false,
+    mutuallyExclusive: false,
+    requiredFullRestoreForCh2: false,
+  },
+  {
+    id: 'civ_xi_formation',
+    key: 'formation',
+    name: '阵法文明',
+    focus: '空间稳定、封存、阵纹与设施结构',
+    primaryMaps: ['xi_m05_lost_sky_city', 'xi_m09_ancient_altar'],
+    secondaryReferenceMaps: [],
+    indexClueId: 'clue_xi_m05_five_civ_division',
+    facilityIds: ['xi_fac_m05_array_stabilizer', 'xi_fac_m09_five_altar_hub'],
+    relatedRelicIds: [
+      'relic_xi_tr02_sky_city_pivot',
+      'relic_xi_ac04_five_altar_core',
+      'relic_xi_tr06_five_array_plate',
+      'relic_xi_dv09_five_altar_key',
+    ],
+    hasHistoricalNpc: false,
+    mutuallyExclusive: false,
+    requiredFullRestoreForCh2: false,
+  },
+  {
+    id: 'civ_xi_cultivation',
+    key: 'cultivation',
+    name: '修行文明',
+    focus: '修行体系、功法知识与传承成果',
+    primaryMaps: ['xi_m07_myriad_laws_ruins', 'xi_m05_lost_sky_city'],
+    secondaryReferenceMaps: ['xi_m06_wordless_stele_forest'],
+    indexClueId: 'clue_xi_ch2_cultivation_path',
+    facilityIds: ['xi_fac_m07_martial_projection'],
+    relatedRelicIds: ['relic_xi_tr04_myriad_laws_token', 'relic_xi_dv07_myriad_laws_ring'],
+    hasHistoricalNpc: false,
+    mutuallyExclusive: false,
+    requiredFullRestoreForCh2: false,
+  },
+  {
+    id: 'civ_xi_life',
+    key: 'life',
+    name: '生命文明',
+    focus: '生命培育、生态维持与生命技术',
+    primaryMaps: ['xi_m08_silent_destruction_mts', 'xi_m05_lost_sky_city'],
+    secondaryReferenceMaps: ['xi_m06_wordless_stele_forest'],
+    indexClueId: 'clue_xi_ch2_life_path',
+    facilityIds: ['xi_fac_m08_life_conservatory'],
+    relatedRelicIds: ['relic_xi_tr05_ancient_life_heart', 'relic_xi_dv08_silent_life_seed'],
+    hasHistoricalNpc: false,
+    mutuallyExclusive: false,
+    requiredFullRestoreForCh2: false,
+  },
+  {
+    id: 'civ_xi_observation',
+    key: 'observation',
+    name: '观测文明',
+    focus: '历史、异常观测与信息保存',
+    primaryMaps: ['xi_m06_wordless_stele_forest', 'xi_m09_ancient_altar'],
+    secondaryReferenceMaps: ['xi_m05_lost_sky_city'],
+    indexClueId: 'clue_xi_m06_wordless_records',
+    facilityIds: ['xi_fac_m06_stele_calibrator'],
+    relatedRelicIds: ['relic_xi_tr03_stele_rubbing_plate', 'relic_xi_dv06_stele_shadow_album'],
+    hasHistoricalNpc: false,
+    mutuallyExclusive: false,
+    requiredFullRestoreForCh2: false,
+  },
+];
+
+export type XiClueCompareId =
+  | 'compare_clues_m01_m02'
+  | 'xi_ch1_beneath_embers_synthesis'
+  | 'xi_ch2_compare_stele_civs'
+  | 'xi_ch2_compare_lost_contact'
+  | 'xi_ch2_compare_pre_war_traces';
+
 export interface XiClueCompareDef {
-  id: 'compare_clues_m01_m02' | 'xi_ch1_beneath_embers_synthesis';
+  id: XiClueCompareId;
+  chapter?: 1 | 2;
   stageCode: string;
   title: string;
   requiredClueIds: string[];
@@ -908,6 +1181,7 @@ export interface XiClueCompareDef {
 export const XI_CH1_CLUE_COMPARES: XiClueCompareDef[] = [
   {
     id: 'compare_clues_m01_m02',
+    chapter: 1,
     stageCode: 'Ch1-02',
     title: '荒原与海岸跨图年代对照',
     requiredClueIds: ['clue_xi_m01_ember_cataclysm', 'clue_xi_m02_crimson_env'],
@@ -919,6 +1193,7 @@ export const XI_CH1_CLUE_COMPARES: XiClueCompareDef[] = [
   },
   {
     id: 'xi_ch1_beneath_embers_synthesis',
+    chapter: 1,
     stageCode: 'Ch1-05',
     title: '第一篇《余烬之下》总考修订',
     requiredClueIds: [
@@ -940,3 +1215,63 @@ export const XI_CH1_CLUE_COMPARES: XiClueCompareDef[] = [
   },
 ];
 
+export const XI_CH2_CLUE_COMPARES: XiClueCompareDef[] = [
+  {
+    id: 'xi_ch2_compare_stele_civs',
+    chapter: 2,
+    stageCode: 'Ch2-03',
+    title: '天城五脉与碑林非文字记录对照',
+    requiredClueIds: ['clue_xi_m05_five_civ_division', 'clue_xi_m06_wordless_records'],
+    grantsPlotFlag: 'flag_xi_ch2_stele_compare_done',
+    revisionClueIds: ['clue_xi_m05_five_civ_division', 'clue_xi_m06_wordless_records'],
+    revisionNote:
+      '【Ch2-03 碑林跨脉对照修订】非文字记录方式相异不等于所记对象相同；现有证据仅显示不同文明对相近异常留下过记载，且断碑中断既可能是人为封存也可能是历法失传，不作单一抹杀定论。',
+    confidence: '中（记录形式已辨，同源性保留开放）',
+  },
+  {
+    id: 'xi_ch2_compare_lost_contact',
+    chapter: 2,
+    stageCode: 'Ch2-05',
+    title: '《文明断层》跨区年表校核',
+    requiredClueIds: [
+      'clue_xi_m05_sky_city_multi_civ',
+      'clue_xi_m06_wordless_records',
+      'clue_xi_ch2_cultivation_path',
+      'clue_xi_ch2_life_path',
+      'clue_xi_m06_civilization_gap',
+    ],
+    grantsPlotFlag: 'flag_xi_ch2_lost_contact_compare',
+    revisionClueIds: [
+      'clue_xi_m05_sky_city_multi_civ',
+      'clue_xi_m06_civilization_gap',
+    ],
+    revisionNote:
+      '【Ch2-05 文明断层年表修订】五脉遗存停转年代参差错落，彼此间长期呈现独立孤行而非统一指挥覆灭的状态，断层成因仍保留多项可能。',
+    confidence: '中（非同步断层已证，原因保持开放）',
+  },
+  {
+    id: 'xi_ch2_compare_pre_war_traces',
+    chapter: 2,
+    stageCode: 'Ch2-07',
+    title: '第二篇《战争之前的痕迹》总考',
+    requiredClueIds: [
+      'clue_xi_m06_civilization_gap',
+      'clue_xi_m09_altar_convergence',
+      'clue_xi_m09_pre_war_anomaly',
+    ],
+    grantsPlotFlag: 'flag_xi_ch2_pre_war_synthesis',
+    revisionClueIds: [
+      'clue_xi_m06_civilization_gap',
+      'clue_xi_m09_altar_convergence',
+      'clue_xi_m09_pre_war_anomaly',
+    ],
+    revisionNote:
+      '【Ch2-07 第二篇终校修订】祭坛底层刻痕年代明确早于已知黑暗战争，证明已知战争不足以解释全部异常；然时间先后并不等同于直接因果，战争具体脉络留待第三篇实地勘测。',
+    confidence: '中（早于战争实证成立；因果与源头仍严格留白）',
+  },
+];
+
+export const XI_ALL_CLUE_COMPARES: XiClueCompareDef[] = [
+  ...XI_CH1_CLUE_COMPARES,
+  ...XI_CH2_CLUE_COMPARES,
+];

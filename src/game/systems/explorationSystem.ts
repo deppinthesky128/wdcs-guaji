@@ -373,6 +373,14 @@ function grantExplorationRewards(
     parts.push(`修为 +${rewards.cultivationXp}`);
   }
   for (const it of rewards.items ?? []) {
+    if (
+      it.itemId.startsWith('relic_xi_') &&
+      (getItemCount(state, it.itemId) > 0 ||
+        state.codex.items.includes(it.itemId) ||
+        state.modSaves?.perfect_zhetian?.modCodexItems?.includes(it.itemId))
+    ) {
+      continue;
+    }
     addItemToInventory(state, it.itemId, it.count);
     const dItem = getDisplayItem(state, it.itemId);
     parts.push(`${dItem?.name ?? it.itemId}×${it.count}`);
@@ -440,7 +448,12 @@ function finalizeNodeCompletion(
   const rewardParts = grantExplorationRewards(state, node.rewards);
 
   const mapDef = MAPS[node.mapId];
-  if (mapDef && (mapDef.zoneType === 'secret_realm' || mapDef.zoneType === 'historical_trial')) {
+  const tracksRealmProgress =
+    mapDef &&
+    (mapDef.zoneType === 'secret_realm' ||
+      mapDef.zoneType === 'historical_trial' ||
+      node.mapId.startsWith('xi_m'));
+  if (tracksRealmProgress) {
     const nonRepeatableNodes = getMapExplorationNodes(node.mapId).filter(
       (n) => !n.repeatable && n.category !== 'repeatable'
     );
@@ -456,16 +469,47 @@ function finalizeNodeCompletion(
     );
   }
 
+  const XI_MAP_60_MILESTONES: Record<string, { itemId: string; flag: string }> = {
+    xi_m03_ancient_palace_ruins: {
+      itemId: 'relic_xi_dv03_rune_shard',
+      flag: 'flag_xi_relic_dv03_acquired',
+    },
+    xi_m05_lost_sky_city: {
+      itemId: 'relic_xi_dv05_artisan_seal',
+      flag: 'flag_xi_relic_dv05_acquired',
+    },
+    xi_m06_wordless_stele_forest: {
+      itemId: 'relic_xi_dv06_stele_shadow_album',
+      flag: 'flag_xi_relic_dv06_acquired',
+    },
+    xi_m07_myriad_laws_ruins: {
+      itemId: 'relic_xi_dv07_myriad_laws_ring',
+      flag: 'flag_xi_relic_dv07_acquired',
+    },
+    xi_m08_silent_destruction_mts: {
+      itemId: 'relic_xi_dv08_silent_life_seed',
+      flag: 'flag_xi_relic_dv08_acquired',
+    },
+    xi_m09_ancient_altar: {
+      itemId: 'relic_xi_dv09_five_altar_key',
+      flag: 'flag_xi_relic_dv09_acquired',
+    },
+  };
+  const milestone = XI_MAP_60_MILESTONES[node.mapId];
   if (
-    node.mapId === 'xi_m03_ancient_palace_ruins' &&
+    milestone &&
     (exp.secretRealmProgress[node.mapId] ?? 0) >= 60 &&
-    !state.lore.plotFlags.includes('flag_xi_relic_dv03_acquired')
+    !state.lore.plotFlags.includes(milestone.flag)
   ) {
-    grantPlotFlag(state, 'flag_xi_relic_dv03_acquired');
-    addItemToInventory(state, 'relic_xi_dv03_rune_shard', 1);
-    partsForDv03Note: {
-      rewardParts.push('XI-DV03 · 古殿镇纹片×1');
-      break partsForDv03Note;
+    grantPlotFlag(state, milestone.flag);
+    if (
+      getItemCount(state, milestone.itemId) === 0 &&
+      !state.codex.items.includes(milestone.itemId) &&
+      !state.modSaves?.perfect_zhetian?.modCodexItems?.includes(milestone.itemId)
+    ) {
+      addItemToInventory(state, milestone.itemId, 1);
+      const disp = getDisplayItem(state, milestone.itemId);
+      rewardParts.push(`${disp?.name ?? milestone.itemId}×1`);
     }
   }
 

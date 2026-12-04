@@ -10,7 +10,7 @@ import {
 } from '../game/systems/characterRevealSystem';
 import { getAvailableVisibleClues } from '../game/systems/historicalClueSystem';
 import { evaluatePowerGap, getPlayerPowerTier, POWER_TIER_META } from '../game/systems/powerTierSystem';
-import { XI_CH1_CLUE_COMPARES } from '../game/data/aboveHeavensSystemsData';
+import { XI_ALL_CLUE_COMPARES, XiClueCompareId } from '../game/data/aboveHeavensSystemsData';
 import { getVisibleEras } from '../game/systems/timelineUnlockSystem';
 import { CharacterCodexGroup, GameState } from '../game/types';
 
@@ -22,9 +22,8 @@ interface ChronicleViewProps {
   onInteractCharacter: (characterId: string) => void;
   onCompleteProjection: (characterId: string) => void;
   onClaimInheritance: (characterId: string) => void;
-  onCompareCh1Clues?: (
-    compareId: 'compare_clues_m01_m02' | 'xi_ch1_beneath_embers_synthesis'
-  ) => void;
+  onCompareCh1Clues?: (compareId: XiClueCompareId) => void;
+  initialSubTab?: SubTab;
 }
 
 type SubTab = 'codex' | 'eras' | 'clues';
@@ -46,8 +45,9 @@ export const ChronicleView: React.FC<ChronicleViewProps> = ({
   onCompleteProjection,
   onClaimInheritance,
   onCompareCh1Clues,
+  initialSubTab = 'codex',
 }) => {
-  const [subTab, setSubTab] = useState<SubTab>('codex');
+  const [subTab, setSubTab] = useState<SubTab>(initialSubTab);
 
   const visibleCharacters = getVisibleCodexCharacters(state);
   const visibleEras = getVisibleEras(state);
@@ -336,10 +336,10 @@ export const ChronicleView: React.FC<ChronicleViewProps> = ({
           {state.aboveHeavens?.enteredAt && onCompareCh1Clues && (
             <div className="p-4 bg-[#151921] border border-[#C9A96E]/30 rounded-xs space-y-2.5">
               <div className="text-xs font-semibold text-[#E2C896]">
-                上苍史录 · 第一篇《余烬之境》跨区域考证拼合（追加修订·不删原证）
+                上苍史录 · 跨区域考证拼合（追加修订·不删原证）
               </div>
               <div className="flex flex-wrap gap-2">
-                {XI_CH1_CLUE_COMPARES.map((cmp) => {
+                {XI_ALL_CLUE_COMPARES.map((cmp) => {
                   const done = Boolean(state.aboveHeavens?.xiVerifiedClueCompares?.includes(cmp.id));
                   const ready = cmp.requiredClueIds.every((cid) =>
                     state.lore.discoveredClues.includes(cid)

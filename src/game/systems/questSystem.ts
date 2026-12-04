@@ -1073,6 +1073,26 @@ export function interactNpcForQuest(
       state.lore.discoveredClues.push('clue_xi_m01_ember_cataclysm');
     }
     grantPlotFlag(state, 'flag_xi_clue_m01_ember');
+  } else if (
+    (questId === 'q_v11_ch2_01_lost_sky_city' || questId === 'q_v11_ch2_02_civilization_division') &&
+    npcId === 'npc_v11_ning_wei' &&
+    state.aboveHeavens
+  ) {
+    if (!state.aboveHeavens.xiCivilizationProgress) {
+      state.aboveHeavens.xiCivilizationProgress = {
+        forging: { indexUnlocked: false, researchPoints: 0, discoveredNodeIds: [] },
+        formation: { indexUnlocked: false, researchPoints: 0, discoveredNodeIds: [] },
+        cultivation: { indexUnlocked: false, researchPoints: 0, discoveredNodeIds: [] },
+        life: { indexUnlocked: false, researchPoints: 0, discoveredNodeIds: [] },
+        observation: { indexUnlocked: false, researchPoints: 0, discoveredNodeIds: [] },
+      };
+    }
+    for (const key of ['forging', 'formation', 'cultivation', 'life', 'observation'] as const) {
+      state.aboveHeavens.xiCivilizationProgress[key].indexUnlocked = true;
+    }
+    if (questId === 'q_v11_ch2_02_civilization_division') {
+      grantPlotFlag(state, 'flag_xi_ch2_five_civ_index_open');
+    }
   }
   const stageDialogue = def.stageDialogues?.find((d) => d.npcId === npcId);
   const msg = `已与【${npc.name}】完成任务交谈（${def.title}）。`;
