@@ -2,6 +2,8 @@ import React, { useMemo, useState } from 'react';
 import { ITEMS } from '../game/data/items';
 import { MAPS, MONSTERS } from '../game/data/maps';
 import {
+  XI_CH1_ANOMALIES,
+  XI_CH1_FACILITIES,
   XI_M17_MAP_ID,
   VOLUME11_KEY_EVENTS,
   V11_CORRUPTION_CRITICAL_THRESHOLD,
@@ -33,6 +35,7 @@ import {
   GameState,
   V11PurifyMethodId,
   V11SourceRefinementId,
+  XiAnomalyStrategy,
 } from '../game/types';
 
 type V11SubTab = 'overview' | 'purification' | 'refinement' | 'nodes' | 'seal' | 'shop';
@@ -48,6 +51,10 @@ interface AboveHeavensViewProps {
   onBuyShopItem: (shopItemId: string) => void;
   onTravelMap: (mapId: string) => void;
   onStartBossCombat: (mapId: string, monsterId: string) => void;
+  onAdvanceXiAnomaly?: (
+    anomalyId: string,
+    action: 'observe' | 'identify' | 'investigate' | { strategy: XiAnomalyStrategy }
+  ) => void;
 }
 
 const NODE_CATEGORY_LABEL: Record<'origin_trace' | 'pioneer_relic' | 'gap_clue', string> = {
@@ -77,6 +84,7 @@ export const AboveHeavensView: React.FC<AboveHeavensViewProps> = ({
   onBuyShopItem,
   onTravelMap,
   onStartBossCombat,
+  onAdvanceXiAnomaly,
 }) => {
   const [subTab, setSubTab] = useState<V11SubTab>('overview');
 
@@ -625,6 +633,88 @@ export const AboveHeavensView: React.FC<AboveHeavensViewProps> = ({
                     >
                       {done ? '已勘察归档' : !mapUnlocked ? '需先解锁该区域' : regPct < node.requiredPurificationMin ? `净化度不足 (${regPct}%)` : '勘察源质节点'}
                     </button>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          <section className="p-5 bg-[#151921] border border-[#E8E2D5]/10 rounded-xs space-y-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="font-serif-title text-base font-bold text-[#F5EFE3]">
+                第一篇 · 诡异观测与万古遗藏（独立于离线侵蚀计时）
+              </h2>
+              <span className="text-[11px] text-[#8E8677]">
+                外围设施：{XI_CH1_FACILITIES.filter((f) => (ah.xiFacilityRestorations?.[f.id]?.stage ?? 0) >= f.maxStage).length}/{XI_CH1_FACILITIES.length} · 藏品：{['flag_xi_relic_ac02_acquired', 'flag_xi_relic_dv03_acquired'].filter((f) => state.lore.plotFlags.includes(f)).length}/2（均不卡主线）
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {XI_CH1_ANOMALIES.map((anom) => {
+                const rec = ah.xiAnomalyRecords?.[anom.id];
+                const mapUnlocked = state.unlockedMaps.includes(anom.mapId);
+                return (
+                  <div
+                    key={anom.id}
+                    className="p-3.5 bg-[#191E28] border border-[#E8E2D5]/10 rounded-xs space-y-2 text-xs"
+                  >
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="font-semibold text-[#F5EFE3]">{anom.title}</span>
+                      <span className="text-[11px] text-[#C9A96E]">
+                        {anom.anomalyType === 'environment' ? '环境异常' : '空间异常'} · 阶层 {rec?.tierReached ?? 0}/3
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-[#A8A090] leading-relaxed">
+                      {(rec?.tierReached ?? 0) >= 3
+                        ? anom.investigationSummary
+                        : (rec?.tierReached ?? 0) >= 2
+                          ? anom.identificationSummary
+                          : anom.observationSummary}
+                    </p>
+                    {rec?.handlingStrategy && (
+                      <div className="text-[11px] text-[#67B996]">
+                        已执行处置：{rec.handlingStrategy}（原始历史证据不变）
+                      </div>
+                    )}
+                    {onAdvanceXiAnomaly && (
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        <button
+                          type="button"
+                          disabled={!mapUnlocked}
+                          onClick={() => onAdvanceXiAnomaly(anom.id, 'observe')}
+                          className="px-2 py-1 text-[11px] bg-[#202735] hover:bg-[#C9A96E] hover:text-[#111317] disabled:opacity-40 text-[#E2C896] rounded-xs cursor-pointer"
+                        >
+                          观察
+                        </button>
+                        <button
+                          type="button"
+                          disabled={!mapUnlocked}
+                          onClick={() => onAdvanceXiAnomaly(anom.id, 'identify')}
+                          className="px-2 py-1 text-[11px] bg-[#202735] hover:bg-[#C9A96E] hover:text-[#111317] disabled:opacity-40 text-[#E2C896] rounded-xs cursor-pointer"
+                        >
+                          识别
+                        </button>
+                        <button
+                          type="button"
+                          disabled={!mapUnlocked}
+                          onClick={() => onAdvanceXiAnomaly(anom.id, 'investigate')}
+                          className="px-2 py-1 text-[11px] bg-[#202735] hover:bg-[#C9A96E] hover:text-[#111317] disabled:opacity-40 text-[#E2C896] rounded-xs cursor-pointer"
+                        >
+                          调查
+                        </button>
+                        {(['purify', 'seal', 'suppress', 'study', 'bypass'] as XiAnomalyStrategy[]).map((st) => (
+                          <button
+                            key={st}
+                            type="button"
+                            disabled={!mapUnlocked}
+                            onClick={() => onAdvanceXiAnomaly(anom.id, { strategy: st })}
+                            className="px-2 py-1 text-[11px] bg-[#161B24] hover:bg-[#4C9A7A] hover:text-[#0D1114] disabled:opacity-40 text-[#BDB5A5] border border-[#E8E2D5]/10 rounded-xs cursor-pointer"
+                          >
+                            {st === 'purify' ? '净化' : st === 'seal' ? '封存' : st === 'suppress' ? '压制' : st === 'study' ? '研究' : '绕行'}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 );
               })}

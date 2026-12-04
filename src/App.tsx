@@ -299,6 +299,8 @@ import {
 } from './game/systems/ultimateAncientLandSystem';
 import {
   advanceV11SealStage,
+  advanceXiAnomalyObservation,
+  compareCh1HistoricalClues,
   discoverV11SourceNode,
   enterAboveHeavens,
   purchaseV11ShopItem,
@@ -3925,6 +3927,14 @@ export default function App() {
             onStartBossCombat={(mapId: string, monsterId: string) => {
               handleStartCombat(mapId, monsterId, false);
             }}
+            onAdvanceXiAnomaly={(anomalyId, action) => {
+              mutateGame((d) => {
+                const res = advanceXiAnomalyObservation(d, anomalyId, action);
+                persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playClick();
+            }}
           />
         )}
 
@@ -3997,6 +4007,14 @@ export default function App() {
             onInteractCharacter={handleInteractCharacter}
             onCompleteProjection={handleCompleteProjection}
             onClaimInheritance={handleClaimInheritance}
+            onCompareCh1Clues={(compareId) => {
+              mutateGame((d) => {
+                const res = compareCh1HistoricalClues(d, compareId);
+                persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playClick();
+            }}
           />
         )}
 

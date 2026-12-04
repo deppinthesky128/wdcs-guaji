@@ -1068,13 +1068,20 @@ export function interactNpcForQuest(
   }
 
   notifyQuestEvent(state, { type: 'talk', npcId, questId });
+  if (questId === 'q_v11_ch1_01_enter_ember' && npcId === 'npc_v11_ning_wei') {
+    if (!state.lore.discoveredClues.includes('clue_xi_m01_ember_cataclysm')) {
+      state.lore.discoveredClues.push('clue_xi_m01_ember_cataclysm');
+    }
+    grantPlotFlag(state, 'flag_xi_clue_m01_ember');
+  }
+  const stageDialogue = def.stageDialogues?.find((d) => d.npcId === npcId);
   const msg = `已与【${npc.name}】完成任务交谈（${def.title}）。`;
   appendLog(state, 'quest', msg, 'jade');
   return {
     ok: true,
     advanced: true,
     message: msg,
-    dialogueText: npc.greeting,
+    dialogueText: stageDialogue ? stageDialogue.lines.join('\n') : npc.greeting,
   };
 }
 

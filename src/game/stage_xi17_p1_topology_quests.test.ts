@@ -19,11 +19,18 @@ import {
 } from './data/aboveHeavensWorldData';
 import { MAPS, NPCS } from './data/maps';
 import { QUESTS } from './data/techniques';
-import { enterAboveHeavens, observeM17Periphery, runVolume11Diagnostics } from './systems/aboveHeavensSystem';
+import {
+  advanceXiAnomalyObservation,
+  compareCh1HistoricalClues,
+  enterAboveHeavens,
+  observeM17Periphery,
+  runVolume11Diagnostics,
+} from './systems/aboveHeavensSystem';
 import { toggleModPack } from './systems/characterAppearanceSystem';
 import { startCombatActivity } from './systems/combatSystem';
 import { ensureSeaOfRealmsState } from './systems/darkErosionSystem';
 import { startGatheringActivity } from './systems/engine';
+import { investigateExplorationNode } from './systems/explorationSystem';
 import { calculateAndApplyOfflineProgress } from './systems/offlineSystem';
 import { grantPlotFlag } from './systems/plotProgressSystem';
 import {
@@ -32,6 +39,7 @@ import {
   claimQuestReward,
   interactNpcForQuest,
   notifyQuestEvent,
+  syncQuestProgress,
   syncUnlockedMaps,
 } from './systems/questSystem';
 import { createInitialGameState, exportEncryptedSave, importEncryptedSave } from './systems/saveSystem';
@@ -94,7 +102,12 @@ describe('Stage XI-17-P1: 16+1 Map Topology, XI-M17 Restricted Reference, 3 NPCs
     // Path A: M02 clue flag unlocks XI-M03 without completing M04
     const pathA = createP1ReadyState('分支路径A');
     assert.ok(pathA.quests['q_v11_ch1_01_enter_ember']);
+    pathA.codex.monsters['v11_mob_mist_puppet'] = 3;
+    assert.equal(investigateExplorationNode(pathA, 'node_xi_m01_arrival_survey').ok, true);
+    assert.equal(investigateExplorationNode(pathA, 'node_xi_m01_ember_relic').ok, true);
     assert.equal(interactNpcForQuest(pathA, 'npc_v11_shen_yan', 'q_v11_ch1_01_enter_ember').ok, true);
+    assert.equal(interactNpcForQuest(pathA, 'npc_v11_ning_wei', 'q_v11_ch1_01_enter_ember').ok, true);
+    assert.equal(investigateExplorationNode(pathA, 'node_xi_m01_outer_pit').ok, true);
     assert.equal(claimQuestReward(pathA, 'q_v11_ch1_01_enter_ember').ok, true);
     assert.ok(pathA.unlockedMaps.includes('xi_m02_crimson_coast'));
     assert.ok(pathA.unlockedMaps.includes('xi_m04_fractured_stone_plain'));
@@ -107,7 +120,12 @@ describe('Stage XI-17-P1: 16+1 Map Topology, XI-M17 Restricted Reference, 3 NPCs
     // Path B: M04 alternate route flag unlocks XI-M03 without M02 clue
     const pathB = createP1ReadyState('分支路径B');
     assert.ok(pathB.quests['q_v11_ch1_01_enter_ember']);
+    pathB.codex.monsters['v11_mob_mist_puppet'] = 3;
+    assert.equal(investigateExplorationNode(pathB, 'node_xi_m01_arrival_survey').ok, true);
+    assert.equal(investigateExplorationNode(pathB, 'node_xi_m01_ember_relic').ok, true);
     assert.equal(interactNpcForQuest(pathB, 'npc_v11_shen_yan', 'q_v11_ch1_01_enter_ember').ok, true);
+    assert.equal(interactNpcForQuest(pathB, 'npc_v11_ning_wei', 'q_v11_ch1_01_enter_ember').ok, true);
+    assert.equal(investigateExplorationNode(pathB, 'node_xi_m01_outer_pit').ok, true);
     assert.equal(claimQuestReward(pathB, 'q_v11_ch1_01_enter_ember').ok, true);
     assert.equal(pathB.unlockedMaps.includes('xi_m03_ancient_palace_ruins'), false);
 
@@ -204,6 +222,7 @@ describe('Stage XI-17-P1: 16+1 Map Topology, XI-M17 Restricted Reference, 3 NPCs
     }
 
     const state = createP1ReadyState('三十五主线通关者');
+    state.codex.monsters['v11_mob_mist_puppet'] = 10;
     // Verify Ch5-07 blocks while any of the 4 prep flags is missing
     assert.equal(canAcceptQuest(state, 'q_v11_ch5_07_plateau_echo'), false);
 
@@ -223,6 +242,32 @@ describe('Stage XI-17-P1: 16+1 Map Topology, XI-M17 Restricted Reference, 3 NPCs
         if (obj.type === 'talk') {
           const tRes = interactNpcForQuest(state, obj.targetId, q.id);
           assert.equal(tRes.ok, true, `Talk failed for ${q.id} / ${obj.targetId}: ${tRes.message}`);
+        } else if (obj.type === 'explore') {
+          const eRes = investigateExplorationNode(state, obj.targetId);
+          assert.equal(eRes.ok, true, `Explore failed for ${q.id} / ${obj.targetId}: ${eRes.message}`);
+        } else if (obj.type === 'plot_flag') {
+          if (obj.targetId === 'flag_xi_ch1_spatial_evid') {
+            const altRes = investigateExplorationNode(state, 'node_xi_m02_spatial_glimpse');
+            assert.equal(altRes.ok, true, `Spatial glimpse failed: ${altRes.message}`);
+          } else if (
+            obj.targetId === 'flag_xi_ch1_02_compare_done' ||
+            obj.targetId === 'flag_xi_ch1_beneath_embers_synthesis'
+          ) {
+            const cmpId =
+              obj.targetId === 'flag_xi_ch1_02_compare_done'
+                ? 'compare_clues_m01_m02'
+                : 'xi_ch1_beneath_embers_synthesis';
+            const cmpRes = compareCh1HistoricalClues(state, cmpId);
+            assert.equal(cmpRes.ok, true, `Compare failed (${cmpId}): ${cmpRes.message}`);
+          } else if (obj.targetId === 'flag_xi_ch1_anomaly_handled') {
+            const anomRes = advanceXiAnomalyObservation(state, 'anom_xi_m02_remote_refraction', {
+              strategy: 'study',
+            });
+            assert.equal(anomRes.ok, true, `Anomaly handle failed: ${anomRes.message}`);
+          } else {
+            grantPlotFlag(state, obj.targetId);
+            syncQuestProgress(state);
+          }
         } else if (obj.type === 'boss' || obj.type === 'kill') {
           notifyQuestEvent(state, {
             type: 'kill',

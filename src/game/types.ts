@@ -775,6 +775,12 @@ export interface QuestDefinition {
   reqRealmIndex?: number;
   modId?: ModPackId;
   isOriginalExtension?: boolean;
+  summaryBrief?: string;
+  backgroundLore?: string;
+  completionHint?: string;
+  settlementText?: string;
+  stageCutscene?: string;
+  stageDialogues?: { npcId: string; stepLabel: string; lines: string[] }[];
   objectives: QuestObjective[];
   rewards: {
     copper?: number;
@@ -1095,6 +1101,11 @@ export interface HistoricalClueDefinition {
   rewardCultivationXp: number;
   /** If true, inspecting while underpowered triggers overwhelming aura-pressure retreat */
   pressureCharacterId?: string;
+  modId?: ModPackId;
+  originalEvidence?: string;
+  initialInterpretation?: string;
+  confidenceLevel?: string;
+  unresolvedQuestions?: string[];
 }
 
 export interface WorldEraDefinition {
@@ -3527,6 +3538,35 @@ export interface AboveHeavensLogEntry {
   message: string;
 }
 
+export interface XiHistoricalClueRevision {
+  stageCode: string;
+  note: string;
+  confidence: string;
+  source?: string;
+  recordedAt: number;
+}
+
+export type XiAnomalyType = 'environment' | 'spatial' | 'historical' | 'biological' | 'causal' | 'sealing';
+export type XiAnomalyStrategy = 'purify' | 'seal' | 'suppress' | 'study' | 'bypass';
+
+export interface XiAnomalyObservationRecord {
+  anomalyId: string;
+  anomalyType: XiAnomalyType;
+  mapId: string;
+  tierReached: 1 | 2 | 3;
+  handlingStrategy?: XiAnomalyStrategy;
+  routeMode?: 'm04_field' | 'm02_remote';
+  updatedAt: number;
+}
+
+export interface XiFacilityRestorationEntry {
+  facilityId: string;
+  mapId: string;
+  stage: number;
+  maxStage: number;
+  restoredAt?: number;
+}
+
 export interface AboveHeavensState {
   enteredAt: number | null;
   currentChapter: number;
@@ -3549,6 +3589,14 @@ export interface AboveHeavensState {
   v11ClearedHiddenGap: boolean;
   /** Recorded Stage XI-12 key event IDs (XI-E01..XI-E16) */
   xiKeyEvents?: string[];
+  /** Append-only historical clue revision layers (never deletes original evidence) */
+  xiClueRevisions?: Record<string, XiHistoricalClueRevision[]>;
+  /** Verified cross-map clue comparisons & synthesis records */
+  xiVerifiedClueCompares?: string[];
+  /** Multi-layer anomaly observation & strategy records (isolated from offline corruption timers) */
+  xiAnomalyRecords?: Record<string, XiAnomalyObservationRecord>;
+  /** Independent ancient facility restoration progress (separate from v11RegionPurification) */
+  xiFacilityRestorations?: Record<string, XiFacilityRestorationEntry>;
   /** Whether read-only peripheral observation on XI-M17 was logged (never opens core) */
   observedM17Peripheral?: boolean;
   /** Canon boundary invariant: V11 only performs local sealing; never challenges/kills/rewrites canon ultimate true bodies */

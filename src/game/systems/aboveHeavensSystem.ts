@@ -1,4 +1,6 @@
 import {
+  XI_CH1_ANOMALIES,
+  XI_CH1_CLUE_COMPARES,
   XI_M17_MAP_ID,
   V11_CORRUPTION_CRITICAL_THRESHOLD,
   V11_FINAL_BOSS_ID,
@@ -22,6 +24,7 @@ import {
   AboveHeavensState,
   GameState,
   V11SourceRefinementId,
+  XiAnomalyStrategy,
 } from '../types';
 import { addItemToInventory, getItemCount, removeItemFromInventory } from './inventorySystem';
 import { cloneAboveHeavensState, createDefaultAboveHeavensState } from './modSaveMigration';
@@ -320,6 +323,272 @@ export function observeM17Periphery(
     '【XI-M17 受限参照观测】已完成终极禁区外围只读边界确认：深处核心与原著至高真身依旧维持绝对封印（aboveHeavensSealed / ultimateCoreDeepSealed 保持开启）。';
   pushV11Log(state, 'seal', msg, now, 'rare');
   return { ok: true, message: msg };
+}
+
+function appendXiClueRevisionInternal(
+  ah: AboveHeavensState,
+  clueId: string,
+  stageCode: string,
+  note: string,
+  confidence: string,
+  source?: string,
+  now = Date.now()
+): void {
+  if (!ah.xiClueRevisions) ah.xiClueRevisions = {};
+  if (!ah.xiClueRevisions[clueId]) ah.xiClueRevisions[clueId] = [];
+  const existing = ah.xiClueRevisions[clueId];
+  if (existing.some((r) => r.stageCode === stageCode && r.note === note)) return;
+  existing.push({ stageCode, note, confidence, source, recordedAt: now });
+}
+
+export function reviseCh1HistoricalClue(
+  state: GameState,
+  clueId: string,
+  revision: { stageCode: string; note: string; confidence: string; source?: string },
+  now = Date.now()
+): { ok: boolean; message: string } {
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens?.enteredAt) {
+    return { ok: false, message: '请先开启第十一卷【上苍之上】通道。' };
+  }
+  if (!state.lore.discoveredClues.includes(clueId)) {
+    return { ok: false, message: '尚未发现该条永久历史记录，无法追加修订。' };
+  }
+  const ah = ensureAboveHeavensState(state);
+  appendXiClueRevisionInternal(
+    ah,
+    clueId,
+    revision.stageCode,
+    revision.note,
+    revision.confidence,
+    revision.source,
+    now
+  );
+  const msg = `【上苍史录修订】已在保留全部原始证据的前提下，追加【${revision.stageCode}】考证注记。`;
+  pushV11Log(state, 'node', msg, now, 'jade');
+  return { ok: true, message: msg };
+}
+
+export function compareCh1HistoricalClues(
+  state: GameState,
+  compareId: 'compare_clues_m01_m02' | 'xi_ch1_beneath_embers_synthesis',
+  now = Date.now()
+): { ok: boolean; message: string } {
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens?.enteredAt) {
+    return { ok: false, message: '请先开启第十一卷【上苍之上】通道。' };
+  }
+  const def = XI_CH1_CLUE_COMPARES.find((c) => c.id === compareId);
+  if (!def) {
+    return { ok: false, message: '未知的历史考证拼合项目。' };
+  }
+  const missing = def.requiredClueIds.filter((cid) => !state.lore.discoveredClues.includes(cid));
+  if (missing.length > 0) {
+    return {
+      ok: false,
+      message: `尚缺所需永久历史记录（${def.requiredClueIds.length - missing.length}/${def.requiredClueIds.length}），请先完成对应区域勘测。`,
+    };
+  }
+  const ah = ensureAboveHeavensState(state);
+  if (!ah.xiVerifiedClueCompares) ah.xiVerifiedClueCompares = [];
+  if (!ah.xiVerifiedClueCompares.includes(def.id)) {
+    ah.xiVerifiedClueCompares.push(def.id);
+  }
+  for (const cid of def.revisionClueIds) {
+    appendXiClueRevisionInternal(ah, cid, def.stageCode, def.revisionNote, def.confidence, def.id, now);
+  }
+  ah.canonUltimateTrueBodiesUntouched = true;
+  grantPlotFlag(state, def.grantsPlotFlag);
+  syncUnlockedMaps(state);
+  syncQuestProgress(state);
+  const msg = `【上苍史录 · ${def.title}】${def.revisionNote}`;
+  pushV11Log(state, 'node', msg, now, 'gold');
+  return { ok: true, message: msg };
+}
+
+export function advanceXiAnomalyObservation(
+  state: GameState,
+  anomalyId: string,
+  action: 'observe' | 'identify' | 'investigate' | { strategy: XiAnomalyStrategy },
+  now = Date.now()
+): { ok: boolean; message: string } {
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens?.enteredAt) {
+    return { ok: false, message: '请先开启第十一卷【上苍之上】通道。' };
+  }
+  const def = XI_CH1_ANOMALIES.find((a) => a.id === anomalyId);
+  if (!def) {
+    return { ok: false, message: '未找到指定异常观测条目。' };
+  }
+  if (!state.unlockedMaps.includes(def.mapId)) {
+    return { ok: false, message: `请先解锁【${VOLUME11_MAPS[def.mapId]?.name ?? def.mapId}】。` };
+  }
+
+  const ah = ensureAboveHeavensState(state);
+  if (!ah.xiAnomalyRecords) ah.xiAnomalyRecords = {};
+  const current = ah.xiAnomalyRecords[def.id] ?? {
+    anomalyId: def.id,
+    anomalyType: def.anomalyType,
+    mapId: def.mapId,
+    tierReached: 1 as const,
+    routeMode: def.routeMode,
+    updatedAt: now,
+  };
+
+  if (typeof action === 'string') {
+    const nextTier: 1 | 2 | 3 =
+      action === 'observe'
+        ? Math.max(current.tierReached, 1) as 1 | 2 | 3
+        : action === 'identify'
+          ? Math.max(current.tierReached, 2) as 1 | 2 | 3
+          : 3;
+    ah.xiAnomalyRecords[def.id] = {
+      ...current,
+      tierReached: nextTier,
+      updatedAt: now,
+    };
+    const tierMsg =
+      action === 'observe'
+        ? def.observationSummary
+        : action === 'identify'
+          ? def.identificationSummary
+          : def.investigationSummary;
+    const msg = `【诡异观测 · ${def.title}】${tierMsg}`;
+    pushV11Log(state, 'node', msg, now, 'jade');
+    return { ok: true, message: msg };
+  }
+
+  const { strategy } = action;
+  if (!def.allowedStrategies.includes(strategy)) {
+    return { ok: false, message: '当前异常不适用该处理策略。' };
+  }
+  if (
+    (strategy === 'seal' || strategy === 'suppress') &&
+    def.optionalSealSuppressCost &&
+    current.handlingStrategy !== strategy
+  ) {
+    const have = getItemCount(state, def.optionalSealSuppressCost.itemId);
+    if (have < def.optionalSealSuppressCost.count) {
+      return {
+        ok: false,
+        message: `采用「封存/压制」需消耗【${ITEMS[def.optionalSealSuppressCost.itemId]?.name ?? def.optionalSealSuppressCost.itemId}】×${def.optionalSealSuppressCost.count}（当前 ${have}），亦可选择「研究」或「绕行」（0 消耗）。`,
+      };
+    }
+    removeItemFromInventory(
+      state,
+      def.optionalSealSuppressCost.itemId,
+      def.optionalSealSuppressCost.count
+    );
+  }
+
+  ah.xiAnomalyRecords[def.id] = {
+    ...current,
+    tierReached: Math.max(current.tierReached, 2) as 1 | 2 | 3,
+    handlingStrategy: strategy,
+    updatedAt: now,
+  };
+  if (def.grantsPlotFlagOnHandle) {
+    grantPlotFlag(state, def.grantsPlotFlagOnHandle);
+  }
+  syncQuestProgress(state);
+  const labelMap: Record<XiAnomalyStrategy, string> = {
+    purify: '净化',
+    seal: '封存',
+    suppress: '压制',
+    study: '研究',
+    bypass: '绕行',
+  };
+  const msg = `【诡异观测 · ${def.title}】已执行「${labelMap[strategy]}」处置并留档（原始历史认知保持独立未篡改）。`;
+  pushV11Log(state, 'node', msg, now, 'gold');
+  return { ok: true, message: msg };
+}
+
+export function syncXiCh1ExplorationSideEffects(
+  state: GameState,
+  nodeId: string,
+  now = Date.now()
+): void {
+  if (!isModEnabled(state, 'perfect_zhetian')) return;
+  const ah = ensureAboveHeavensState(state);
+  if (!ah.xiAnomalyRecords) ah.xiAnomalyRecords = {};
+  if (!ah.xiFacilityRestorations) ah.xiFacilityRestorations = {};
+
+  if (nodeId === 'node_xi_m01_env_anomaly') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m01_ash_stagnation;
+    ah.xiAnomalyRecords.anom_xi_m01_ash_stagnation = {
+      anomalyId: 'anom_xi_m01_ash_stagnation',
+      anomalyType: 'environment',
+      mapId: 'xi_m01_ember_wasteland',
+      tierReached: Math.max(prev?.tierReached ?? 1, 2) as 1 | 2 | 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  } else if (nodeId === 'node_xi_m02_env_echo') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m02_crimson_tide;
+    ah.xiAnomalyRecords.anom_xi_m02_crimson_tide = {
+      anomalyId: 'anom_xi_m02_crimson_tide',
+      anomalyType: 'environment',
+      mapId: 'xi_m02_crimson_coast',
+      tierReached: 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  } else if (nodeId === 'node_xi_m02_spatial_glimpse') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m02_remote_refraction;
+    ah.xiAnomalyRecords.anom_xi_m02_remote_refraction = {
+      anomalyId: 'anom_xi_m02_remote_refraction',
+      anomalyType: 'spatial',
+      mapId: 'xi_m02_crimson_coast',
+      tierReached: 3,
+      routeMode: 'm02_remote',
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+    appendXiClueRevisionInternal(
+      ah,
+      'clue_xi_m04_spatial_anomaly',
+      'Ch1-03·路径B',
+      '【Ch1-03 路径 B 远距初测】于 XI-M02 血色海岸远望裂空台测绘海天空间折光，已合法取得空间异常初步证据。',
+      '中（远距初测）',
+      'node_xi_m02_spatial_glimpse',
+      now
+    );
+  } else if (nodeId === 'node_xi_m04_spatial_rift') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m04_floating_rift;
+    ah.xiAnomalyRecords.anom_xi_m04_floating_rift = {
+      anomalyId: 'anom_xi_m04_floating_rift',
+      anomalyType: 'spatial',
+      mapId: 'xi_m04_fractured_stone_plain',
+      tierReached: 3,
+      routeMode: 'm04_field',
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+    appendXiClueRevisionInternal(
+      ah,
+      'clue_xi_m04_spatial_anomaly',
+      'Ch1-03·M04详录',
+      '【M04 实地详录修订】亲赴 XI-M04 断界石原浮石裂隙近距查验，确认界壁尺规呈无声折断相，可信度由初测升至实地详录。',
+      '高（实地详录）',
+      'node_xi_m04_spatial_rift',
+      now
+    );
+  } else if (nodeId === 'node_xi_m03_initial_restore') {
+    ah.xiFacilityRestorations.xi_fac_m03_pulse_astrolabe = {
+      facilityId: 'xi_fac_m03_pulse_astrolabe',
+      mapId: 'xi_m03_ancient_palace_ruins',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+  } else if (nodeId === 'node_xi_m03_stable_reading') {
+    appendXiClueRevisionInternal(
+      ah,
+      'clue_xi_m03_palace_dilu',
+      'Ch1-06',
+      '【Ch1-06 稳定读数注记】测脉铜仪连续校准后指针稳指西北远方，解算得到「失落天城外围坐标」（仅示大型古都所在，未提前揭露五文明全貌）。',
+      '高（设施读数已锁定）',
+      'node_xi_m03_stable_reading',
+      now
+    );
+  }
 }
 
 export function advanceV11SealStage(

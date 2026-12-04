@@ -24,6 +24,10 @@ export function createDefaultAboveHeavensState(): AboveHeavensState {
     v11PurchasedShopCounts: {},
     v11ClearedHiddenGap: false,
     xiKeyEvents: [],
+    xiClueRevisions: {},
+    xiVerifiedClueCompares: [],
+    xiAnomalyRecords: {},
+    xiFacilityRestorations: {},
     observedM17Peripheral: false,
     canonUltimateTrueBodiesUntouched: true,
     lastActionNote: '循第十卷上苍通道坐标（flag_v11_above_heavens_coords）与仙王境门槛即可开启白玉锚界台。',
@@ -34,6 +38,30 @@ export function createDefaultAboveHeavensState(): AboveHeavensState {
 export function cloneAboveHeavensState(src?: Partial<AboveHeavensState>): AboveHeavensState {
   const base = createDefaultAboveHeavensState();
   if (!src) return base;
+  const clonedRevisions: NonNullable<AboveHeavensState['xiClueRevisions']> = {};
+  if (src.xiClueRevisions && typeof src.xiClueRevisions === 'object') {
+    for (const [cid, list] of Object.entries(src.xiClueRevisions)) {
+      if (Array.isArray(list)) {
+        clonedRevisions[cid] = list.map((r) => ({ ...r }));
+      }
+    }
+  }
+  const clonedAnomalies: NonNullable<AboveHeavensState['xiAnomalyRecords']> = {};
+  if (src.xiAnomalyRecords && typeof src.xiAnomalyRecords === 'object') {
+    for (const [aid, rec] of Object.entries(src.xiAnomalyRecords)) {
+      if (rec && typeof rec === 'object') {
+        clonedAnomalies[aid] = { ...rec };
+      }
+    }
+  }
+  const clonedFacilities: NonNullable<AboveHeavensState['xiFacilityRestorations']> = {};
+  if (src.xiFacilityRestorations && typeof src.xiFacilityRestorations === 'object') {
+    for (const [fid, fac] of Object.entries(src.xiFacilityRestorations)) {
+      if (fac && typeof fac === 'object') {
+        clonedFacilities[fid] = { ...fac };
+      }
+    }
+  }
   return {
     ...base,
     ...src,
@@ -62,6 +90,12 @@ export function cloneAboveHeavensState(src?: Partial<AboveHeavensState>): AboveH
     xiKeyEvents: Array.isArray(src.xiKeyEvents)
       ? Array.from(new Set(src.xiKeyEvents.filter((id): id is string => typeof id === 'string')))
       : [],
+    xiClueRevisions: clonedRevisions,
+    xiVerifiedClueCompares: Array.isArray(src.xiVerifiedClueCompares)
+      ? Array.from(new Set(src.xiVerifiedClueCompares.filter((id): id is string => typeof id === 'string')))
+      : [],
+    xiAnomalyRecords: clonedAnomalies,
+    xiFacilityRestorations: clonedFacilities,
     observedM17Peripheral: Boolean(src.observedM17Peripheral),
     canonUltimateTrueBodiesUntouched: true,
     logs: Array.isArray(src.logs) ? src.logs.slice(0, 60).map((l) => ({ ...l })) : [],

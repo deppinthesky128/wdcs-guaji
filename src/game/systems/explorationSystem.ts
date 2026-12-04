@@ -30,6 +30,7 @@ import {
   PuzzleProgressEntry,
   SkillId,
 } from '../types';
+import { syncXiCh1ExplorationSideEffects } from './aboveHeavensSystem';
 import { syncAllWorldLore } from './characterAppearanceSystem';
 import {
   addItemToInventory,
@@ -454,6 +455,21 @@ function finalizeNodeCompletion(
       Math.max(normalizedPct, cur + (node.category === 'main' ? 20 : 10))
     );
   }
+
+  if (
+    node.mapId === 'xi_m03_ancient_palace_ruins' &&
+    (exp.secretRealmProgress[node.mapId] ?? 0) >= 60 &&
+    !state.lore.plotFlags.includes('flag_xi_relic_dv03_acquired')
+  ) {
+    grantPlotFlag(state, 'flag_xi_relic_dv03_acquired');
+    addItemToInventory(state, 'relic_xi_dv03_rune_shard', 1);
+    partsForDv03Note: {
+      rewardParts.push('XI-DV03 · 古殿镇纹片×1');
+      break partsForDv03Note;
+    }
+  }
+
+  syncXiCh1ExplorationSideEffects(state, node.id);
 
   if (VOLUME3_EIGHT_REGIONS_CHAIN.includes(node.mapId) && node.category === 'main' && node.actionType === 'combat_clear') {
     recordRegionalClear(state, node.mapId);

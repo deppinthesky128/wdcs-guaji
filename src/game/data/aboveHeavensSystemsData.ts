@@ -2,6 +2,8 @@ import {
   V11CorruptionTierId,
   V11PurifyMethodId,
   V11SourceRefinementId,
+  XiAnomalyStrategy,
+  XiAnomalyType,
 } from '../types';
 
 /**
@@ -782,3 +784,159 @@ export const V11_SHOP_ITEMS: V11ShopItemDef[] = [
     maxPurchases: 1,
   },
 ];
+
+// =========================================================================
+// 7. Volume 11 Chapter 1 Four-System Structured Config (Stage XI-17-P2-A)
+// =========================================================================
+
+export interface XiAnomalyDef {
+  id: string;
+  mapId: string;
+  nodeId: string;
+  title: string;
+  anomalyType: XiAnomalyType;
+  linkedClueId: string;
+  routeMode?: 'm04_field' | 'm02_remote';
+  observationSummary: string;
+  identificationSummary: string;
+  investigationSummary: string;
+  allowedStrategies: XiAnomalyStrategy[];
+  optionalSealSuppressCost?: { itemId: string; count: number };
+  grantsPlotFlagOnHandle?: string;
+}
+
+export const XI_CH1_ANOMALIES: XiAnomalyDef[] = [
+  {
+    id: 'anom_xi_m01_ash_stagnation',
+    mapId: 'xi_m01_ember_wasteland',
+    nodeId: 'node_xi_m01_env_anomaly',
+    title: '灰雾滞流点',
+    anomalyType: 'environment',
+    linkedClueId: 'clue_xi_m01_ember_cataclysm',
+    observationSummary: '余烬荒原焦土上空灵气呈滞涩凝灰之相，并非寻常战斗余威。',
+    identificationSummary: '确认属于持续改变地脉灵气流速与性质的【环境异常】。',
+    investigationSummary: '追踪滞流走向，排除单纯外力冲击所致，与下层旧世焦层互相印证。',
+    allowedStrategies: ['purify', 'seal', 'suppress', 'study', 'bypass'],
+    optionalSealSuppressCost: { itemId: 'mat_v11_origin_rune_plate', count: 2 },
+    grantsPlotFlagOnHandle: 'flag_xi_ch1_anomaly_handled',
+  },
+  {
+    id: 'anom_xi_m02_crimson_tide',
+    mapId: 'xi_m02_crimson_coast',
+    nodeId: 'node_xi_m02_env_echo',
+    title: '静默赤潮眼',
+    anomalyType: 'environment',
+    linkedClueId: 'clue_xi_m02_crimson_env',
+    observationSummary: '赤红海水拍击礁岸却毫无涛声，灵机呈现出阴冷滞留之象。',
+    identificationSummary: '与荒原焦雾同属【环境异常】，但冷热与历法脉络完全错位。',
+    investigationSummary: '采集暗红结晶对比历法残碑，印证不可粗暴归因于单一大战。',
+    allowedStrategies: ['purify', 'seal', 'suppress', 'study', 'bypass'],
+    optionalSealSuppressCost: { itemId: 'mat_v11_origin_rune_plate', count: 2 },
+    grantsPlotFlagOnHandle: 'flag_xi_ch1_anomaly_handled',
+  },
+  {
+    id: 'anom_xi_m02_remote_refraction',
+    mapId: 'xi_m02_crimson_coast',
+    nodeId: 'node_xi_m02_spatial_glimpse',
+    title: '海天远望裂空折光（路径 B 保底）',
+    anomalyType: 'spatial',
+    linkedClueId: 'clue_xi_m04_spatial_anomaly',
+    routeMode: 'm02_remote',
+    observationSummary: '北崖天际线显现细微折光切线，天光与界壁刻度在此无声错位。',
+    identificationSummary: '确认为【空间异常】初测样本，无需硬闯断界石原即可与环境异常分门别类。',
+    investigationSummary: '记录折光角度与反噬征候（标注「远距初测」），可供 Ch1-05 总考合法引用。',
+    allowedStrategies: ['suppress', 'seal', 'study', 'bypass', 'purify'],
+    grantsPlotFlagOnHandle: 'flag_xi_ch1_anomaly_handled',
+  },
+  {
+    id: 'anom_xi_m04_floating_rift',
+    mapId: 'xi_m04_fractured_stone_plain',
+    nodeId: 'node_xi_m04_spatial_rift',
+    title: '断界浮石静默裂隙（可选路径 A）',
+    anomalyType: 'spatial',
+    linkedClueId: 'clue_xi_m04_spatial_anomaly',
+    routeMode: 'm04_field',
+    observationSummary: '巨石无风自悬，石隙之间隐现切裂空间尺规的无声静默裂痕。',
+    identificationSummary: '确认为高阶【空间异常】实地详录，强行抽灵则会招致剧烈空间反噬。',
+    investigationSummary: '记录界壁撕裂刻度并追加实地详录注记至上苍史录。',
+    allowedStrategies: ['seal', 'suppress', 'study', 'bypass', 'purify'],
+    optionalSealSuppressCost: { itemId: 'mat_v11_origin_rune_plate', count: 2 },
+    grantsPlotFlagOnHandle: 'flag_xi_ch1_anomaly_handled',
+  },
+];
+
+export interface XiFacilityDef {
+  id: string;
+  name: string;
+  mapId: string;
+  nodeId: string;
+  maxStage: number;
+  summary: string;
+  costItems: { itemId: string; count: number }[];
+  grantsPlotFlag: string;
+}
+
+export const XI_CH1_FACILITIES: XiFacilityDef[] = [
+  {
+    id: 'xi_fac_m03_pulse_astrolabe',
+    name: '古殿外围测脉铜仪',
+    mapId: 'xi_m03_ancient_palace_ruins',
+    nodeId: 'node_xi_m03_initial_restore',
+    maxStage: 1,
+    summary:
+      '立于原创外围遗址【XI-M03 古殿遗迹】的早期观星测脉基座（非接引古殿本体），兼具隔绝灰雾与定向指针功能。',
+    costItems: [
+      { itemId: 'item_xi_ch1_copper_pivot', count: 3 },
+      { itemId: 'mat_v11_sky_gold_grain', count: 12 },
+      { itemId: 'mat_v11_origin_rune_plate', count: 8 },
+    ],
+    grantsPlotFlag: 'flag_xi_ch1_palace_restored',
+  },
+];
+
+export interface XiClueCompareDef {
+  id: 'compare_clues_m01_m02' | 'xi_ch1_beneath_embers_synthesis';
+  stageCode: string;
+  title: string;
+  requiredClueIds: string[];
+  grantsPlotFlag: string;
+  revisionClueIds: string[];
+  revisionNote: string;
+  confidence: string;
+}
+
+export const XI_CH1_CLUE_COMPARES: XiClueCompareDef[] = [
+  {
+    id: 'compare_clues_m01_m02',
+    stageCode: 'Ch1-02',
+    title: '荒原与海岸跨图年代对照',
+    requiredClueIds: ['clue_xi_m01_ember_cataclysm', 'clue_xi_m02_crimson_env'],
+    grantsPlotFlag: 'flag_xi_ch1_02_compare_done',
+    revisionClueIds: ['clue_xi_m01_ember_cataclysm', 'clue_xi_m02_crimson_env'],
+    revisionNote:
+      '【Ch1-02 跨图对照修订】荒原焦层呈灼烧撕裂之相，海岸赤潮却为阴冷滞留之相，两地历法年代明显错位，不可草率断定出自同一场大战。',
+    confidence: '中（跨图对照已实证时间错位）',
+  },
+  {
+    id: 'xi_ch1_beneath_embers_synthesis',
+    stageCode: 'Ch1-05',
+    title: '第一篇《余烬之下》总考修订',
+    requiredClueIds: [
+      'clue_xi_m01_ember_cataclysm',
+      'clue_xi_m02_crimson_env',
+      'clue_xi_m04_spatial_anomaly',
+      'clue_xi_m03_palace_dilu',
+    ],
+    grantsPlotFlag: 'flag_xi_ch1_beneath_embers_synthesis',
+    revisionClueIds: [
+      'clue_xi_m01_ember_cataclysm',
+      'clue_xi_m02_crimson_env',
+      'clue_xi_m04_spatial_anomaly',
+      'clue_xi_m03_palace_dilu',
+    ],
+    revisionNote:
+      '【Ch1-05 余烬总考审慎修订】部分异常与观测设施的器骨年代确早于已知大战，但现有证据尚不足以断定诸异象出自同一源头，亦不能证明其与后续黑暗战争存在直接因果关联，故特留白待考。',
+    confidence: '中（实物与结构年代明确，因果与同源推论保持开放）',
+  },
+];
+
