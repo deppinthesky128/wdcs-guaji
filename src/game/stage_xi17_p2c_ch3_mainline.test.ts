@@ -173,7 +173,7 @@ function createCh3ReadyState(name = '第三篇检验修士'): GameState {
 
 describe('Stage XI-17-P2-C: Chapter 3《黑暗战争的另一面》7-Stage Mainline, Dual Optional Branches M11/M12, Clues, Relics & Isolation', () => {
   it('1. Reuses exact 7 P1 Ch3 quest IDs, preserves node_v11_eerie_stele_puzzle, validates M10-M14 gates & anti-auto-talk', () => {
-    const ch3Quests = VOLUME11_QUESTS.filter((q) => q.chapter === 3);
+    const ch3Quests = VOLUME11_QUESTS.filter((q) => q.chapter === 3 && q.type === 'main');
     assert.deepEqual(
       ch3Quests.map((q) => q.id),
       [
@@ -334,7 +334,7 @@ describe('Stage XI-17-P2-C: Chapter 3《黑暗战争的另一面》7-Stage Mainl
     // Path B (Enter M11 only, Skip M12) & Path C (Enter M12 only, Skip M11)
     for (const mode of ['M11_ONLY', 'M12_ONLY'] as const) {
       const s = createCh3ReadyState(`路径_${mode}`);
-      for (const q of VOLUME11_QUESTS.filter((x) => x.chapter === 3)) {
+      for (const q of VOLUME11_QUESTS.filter((x) => x.chapter === 3 && x.type === 'main')) {
         if (!s.quests[q.id]) acceptQuest(s, q.id);
         for (const obj of q.objectives) {
           if (obj.type === 'explore') {
@@ -378,7 +378,7 @@ describe('Stage XI-17-P2-C: Chapter 3《黑暗战争的另一面》7-Stage Mainl
 
   it('3. Verifies all 8 immutable clues, additive M10/M11/M12 revisions, 9 obtainable Ch3 relics (+ DV21/DV33 def-only), SSR UI & canon invariants', () => {
     const state = createCh3ReadyState('三篇全考证收集者');
-    for (const q of VOLUME11_QUESTS.filter((x) => x.chapter === 3)) {
+    for (const q of VOLUME11_QUESTS.filter((x) => x.chapter === 3 && x.type === 'main')) {
       if (!state.quests[q.id]) acceptQuest(state, q.id);
       for (const obj of q.objectives) {
         if (obj.type === 'explore') {

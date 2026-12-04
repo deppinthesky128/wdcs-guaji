@@ -9144,8 +9144,8 @@ test('Stage 15 Test 192: Map Prerequisite Chain Enforcement, Vanilla Mod-OFF Ind
   assert.equal(vanilla.unlockedMaps.includes('sea_of_realms'), true);
 });
 
-test('Stage 15 Test 193: All 492 Exploration Nodes Complete Cleanly Through Real Runtime Handlers (Including Vol 11 Ch1-Ch5 + P2-F1 Nodes)', () => {
-  assert.equal(EXPLORATION_NODES.length, 492);
+test('Stage 15 Test 193: All 549 Exploration Nodes Complete Cleanly Through Real Runtime Handlers (Including Vol 11 Ch1-Ch5 + P2-F1 + P2-F2 Nodes)', () => {
+  assert.equal(EXPLORATION_NODES.length, 549);
   for (const node of EXPLORATION_NODES) {
     const state = createInitialGameState(`节点闭环-${node.id}`);
     toggleModPack(state, 'perfect_zhetian', true);
@@ -9159,6 +9159,27 @@ test('Stage 15 Test 193: All 492 Exploration Nodes Complete Cleanly Through Real
 
     for (const fl of node.requiredFlags ?? []) state.lore.plotFlags.push(fl);
     for (const dep of node.requiredNodes ?? []) state.exploration!.completedNodes.push(dep);
+    for (const reqQid of node.requiredQuestsClaimed ?? []) {
+      state.quests[reqQid] = { questId: reqQid, status: 'claimed', progress: [1] };
+    }
+    if (node.requiredMapExploration) {
+      const { mapId, minMapExplorationPct, minNormalExplorationRounds } = node.requiredMapExploration;
+      if (typeof minMapExplorationPct === 'number') {
+        state.exploration!.secretRealmProgress[mapId] = Math.max(
+          state.exploration!.secretRealmProgress[mapId] ?? 0,
+          minMapExplorationPct
+        );
+      }
+      if (typeof minNormalExplorationRounds === 'number') {
+        if (!state.aboveHeavens!.xiNormalExplorationRounds) {
+          state.aboveHeavens!.xiNormalExplorationRounds = {};
+        }
+        state.aboveHeavens!.xiNormalExplorationRounds[mapId] = Math.max(
+          state.aboveHeavens!.xiNormalExplorationRounds[mapId] ?? 0,
+          minNormalExplorationRounds
+        );
+      }
+    }
     if (node.requiredHiddenChainNodeId) state.exploration!.completedNodes.push(node.requiredHiddenChainNodeId);
     if (node.category === 'hidden') {
       for (const ab of EXPLORATION_NODES.filter((n) => n.mapId === node.mapId && (n.category === 'main' || n.category === 'side'))) {
@@ -9233,8 +9254,8 @@ test('Stage 15 Test 193: All 492 Exploration Nodes Complete Cleanly Through Real
   }
 });
 
-test('Stage 15 Test 194: All 96 Registered Quests Progress, Complete, Claim Rewards & Resolve Valid Destinations', () => {
-  assert.equal(QUESTS.length, 96);
+test('Stage 15 Test 194: All 109 Registered Quests Progress, Complete, Claim Rewards & Resolve Valid Destinations', () => {
+  assert.equal(QUESTS.length, 109);
   for (const quest of QUESTS) {
     const state = createInitialGameState(`任务闭环-${quest.id}`);
     toggleModPack(state, 'perfect_zhetian', true);

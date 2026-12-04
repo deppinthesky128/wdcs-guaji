@@ -772,8 +772,16 @@ export interface QuestDefinition {
   prereqQuestId?: string;
   /** Optional multi-prerequisite quests (all must be 'claimed') */
   prereqQuestIds?: string[];
-  /** Optional plot flags required before quest can be accepted/auto-offered */
+  /** Optional required plot flags before quest can be accepted/auto-offered */
   requiredPlotFlags?: string[];
+  /** Optional target map ID that must be unlocked before accepting the quest */
+  requiredMapId?: string;
+  /** Optional structured map exploration percentage / normal rounds prerequisite */
+  requiredMapExploration?: {
+    mapId: string;
+    minMapExplorationPct?: number;
+    minNormalExplorationRounds?: number;
+  };
   /** Optional volume chapter index (1..5 for Volume 11) */
   chapter?: number;
   /** Optional stage code (e.g. 'Ch1-01', 'XI-E01') */
@@ -1248,6 +1256,14 @@ export interface ExplorationNodeDefinition {
   requiredNodes?: string[];
   minRealmIndex?: number;
   requiredFlags?: string[];
+  /** Optional prerequisite quests that must be in 'claimed' state */
+  requiredQuestsClaimed?: string[];
+  /** Optional structured map exploration percentage / normal rounds prerequisite */
+  requiredMapExploration?: {
+    mapId: string;
+    minMapExplorationPct?: number;
+    minNormalExplorationRounds?: number;
+  };
   requiredKills?: { monsterId: string; count: number };
   requiredDefeatedBossId?: string;
   requiredItems?: { itemId: string; count: number; consume?: boolean }[];
@@ -3661,6 +3677,8 @@ export interface AboveHeavensState {
   xiCrossMapChains?: Record<string, XiCrossMapChainRecord>;
   /** Mod-isolated Volume 11 collection achievements (zero leak into vanilla state.achievements) */
   xiCollectionAchievements?: string[];
+  /** Mod-isolated completed valid normal exploration rounds per V11 mapId (e.g., M14 rounds for XI-S23) */
+  xiNormalExplorationRounds?: Record<string, number>;
   /** Canon boundary invariant: V11 only performs local sealing; never challenges/kills/rewrites canon ultimate true bodies */
   canonUltimateTrueBodiesUntouched: true;
   lastActionNote: string;

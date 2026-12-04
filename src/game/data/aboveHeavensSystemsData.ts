@@ -2623,7 +2623,7 @@ export const XI_ERA_RELICS_META: readonly XiEraRelicMetaDef[] = [
     sourceMapId: 'xi_m15_endless_ferry',
     sourceType: 'hidden_event',
     acquisitionSource: '隐藏事件 XI-H24（花粉帝：高原之外）',
-    activeInBatch: 'P2-F3',
+    activeInBatch: 'P2-F2',
     reservedHiddenEventCode: 'XI-H24',
   },
   {

@@ -5243,6 +5243,1539 @@ export const VOLUME11_NODES: ExplorationNodeDefinition[] = [
     },
     modId: MOD_ID,
   },
+  // =========================================================================
+  // Stage XI-17-P2-F2: Ch3 & Ch4 13 Side Quests (26) + 31 Hidden Events (31) = 57 Nodes
+  // =========================================================================
+  {
+    "id": "node_xi_s14_frontline_stone_a",
+    "mapId": "xi_m10_broken_heaven_battlefield",
+    "title": "XI-S14 · 断天外壕早纪阵基",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_02_war_records"
+    ],
+    "summary": "【XI-S14 支线勘测】断天古战场外壕存在多层修筑痕迹，宁微与公输朔怀疑其底层防线早于已知黑暗战争时期。（目标：通过对两处残阵基座进行材质与铭文断代，确立『部分战场遗迹早于战争』的补充实证。）",
+    "narrative": "完成「断天外壕早纪阵基」实地勘察：勘察断天外壕早纪阵基 → 比对中段战时补筑碑并提取《断天残阵双层筑年考》 → 与宁微完成显式校年对话并领取奖励。",
+    "rewards": {
+      "cultivationXp": 2200000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s14_frontline_stone_b",
+    "mapId": "xi_m10_broken_heaven_battlefield",
+    "title": "XI-S14 · 断天中段战时补筑碑",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_02_war_records"
+    ],
+    "summary": "【XI-S14 支线勘测】断天古战场外壕存在多层修筑痕迹，宁微与公输朔怀疑其底层防线早于已知黑暗战争时期。（目标：通过对两处残阵基座进行材质与铭文断代，确立『部分战场遗迹早于战争』的补充实证。）",
+    "narrative": "完成「断天中段战时补筑碑」实地勘察：勘察断天外壕早纪阵基 → 比对中段战时补筑碑并提取《断天残阵双层筑年考》 → 与宁微完成显式校年对话并领取奖励。",
+    "rewards": {
+      "cultivationXp": 2200000000000000,
+      "clueIds": [
+        "clue_xi_s14_prewar_frontline"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s15_mist_post_north",
+    "mapId": "xi_m11_black_mist_border",
+    "title": "XI-S15 · 黑雾北哨监测桩",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_03_dark_erosion"
+    ],
+    "summary": "【XI-S15 支线勘测】黑雾边境的旧哨监测桩频频报出不同频率的残雾波动，沈砚委托玩家核查其是否为同一类黑暗侵蚀。（目标：实地巡测南北两处旧哨，区分活性黑暗侵蚀与普通战后残雾。）",
+    "narrative": "完成「黑雾北哨监测桩」实地勘察：勘察黑雾北哨监测桩 → 勘察黑雾南哨静默桩并取得《黑雾边境双态残雾分辨录》 → 向沈砚显式汇报巡测结果。",
+    "rewards": {
+      "cultivationXp": 2200000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s15_mist_post_south",
+    "mapId": "xi_m11_black_mist_border",
+    "title": "XI-S15 · 黑雾南哨静默桩",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_03_dark_erosion"
+    ],
+    "summary": "【XI-S15 支线勘测】黑雾边境的旧哨监测桩频频报出不同频率的残雾波动，沈砚委托玩家核查其是否为同一类黑暗侵蚀。（目标：实地巡测南北两处旧哨，区分活性黑暗侵蚀与普通战后残雾。）",
+    "narrative": "完成「黑雾南哨静默桩」实地勘察：勘察黑雾北哨监测桩 → 勘察黑雾南哨静默桩并取得《黑雾边境双态残雾分辨录》 → 向沈砚显式汇报巡测结果。",
+    "rewards": {
+      "cultivationXp": 2200000000000000,
+      "clueIds": [
+        "clue_xi_s15_mist_separation"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s16_bone_weapon_pit",
+    "mapId": "xi_m12_myriad_bones_plain",
+    "title": "XI-S16 · 万骨战原断兵坑",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_04_war_remains"
+    ],
+    "summary": "【XI-S16 支线勘测】万骨战原散落着大量破碎战兵与来历不明的青灰构件，公输朔需要一份严格的材质断代清册。（目标：清点断兵坑与非战时构件堆，把战争产物与未知年代古器严格分栏归档。）",
+    "narrative": "完成「万骨战原断兵坑」实地勘察：检查万骨战原断兵坑 → 采样非战时合金构件堆并生成《万骨遗器材质断代清册》 → 交由公输朔显式归档。",
+    "rewards": {
+      "cultivationXp": 2200000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s16_nonwar_alloy_cache",
+    "mapId": "xi_m12_myriad_bones_plain",
+    "title": "XI-S16 · 非战时合金构件堆",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_04_war_remains"
+    ],
+    "summary": "【XI-S16 支线勘测】万骨战原散落着大量破碎战兵与来历不明的青灰构件，公输朔需要一份严格的材质断代清册。（目标：清点断兵坑与非战时构件堆，把战争产物与未知年代古器严格分栏归档。）",
+    "narrative": "完成「非战时合金构件堆」实地勘察：检查万骨战原断兵坑 → 采样非战时合金构件堆并生成《万骨遗器材质断代清册》 → 交由公输朔显式归档。",
+    "rewards": {
+      "cultivationXp": 2200000000000000,
+      "clueIds": [
+        "clue_xi_s16_alloy_chronology"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s17_triad_note_tablet",
+    "mapId": "xi_m10_broken_heaven_battlefield",
+    "title": "XI-S17 · 界海旧客外围旁证抄碑",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_05_history_confusion"
+    ],
+    "requiredFlags": [
+      "flag_xi_e07_sea_triad_witness"
+    ],
+    "summary": "【XI-S17 支线勘测】界海三巨头在断天古战场外围留下了互不隶属的零星见证，宁微希望将三份旁证抄件分栏整理。（目标：抄录三处外围旁证并为 XI-H11/H12/H13 三条独立人物事件建立史料索引。）",
+    "narrative": "完成「界海旧客外围旁证抄碑」实地勘察：拓印界海旧客外围旁证抄碑 → 与宁微显式核对三份独立旁证并确认不合并人物事件。",
+    "rewards": {
+      "cultivationXp": 2200000000000000,
+      "clueIds": [
+        "clue_xi_s17_triad_collateral"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s18_misfiled_ledger_1",
+    "mapId": "xi_m12_myriad_bones_plain",
+    "title": "XI-S18 · 误归黑暗残档匣·甲",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_05_history_confusion"
+    ],
+    "summary": "【XI-S18 支线勘测】宁微在核对万骨战原旧档时发现，数份缺乏黑暗特征的异常记录被后世笼统打上了『黑暗动乱』标签。（目标：复核两处误归残档匣，恢复原始『成因未明』标签，防止后世结论覆盖原始证据。）",
+    "narrative": "完成「误归黑暗残档匣·甲」实地勘察：核验误归黑暗残档匣·甲 → 核验误归黑暗残档匣·乙并生成《错归黑暗旧档勘误表》 → 与宁微显式完成史录勘误。",
+    "rewards": {
+      "cultivationXp": 2200000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s18_misfiled_ledger_2",
+    "mapId": "xi_m12_myriad_bones_plain",
+    "title": "XI-S18 · 误归黑暗残档匣·乙",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_05_history_confusion"
+    ],
+    "summary": "【XI-S18 支线勘测】宁微在核对万骨战原旧档时发现，数份缺乏黑暗特征的异常记录被后世笼统打上了『黑暗动乱』标签。（目标：复核两处误归残档匣，恢复原始『成因未明』标签，防止后世结论覆盖原始证据。）",
+    "narrative": "完成「误归黑暗残档匣·乙」实地勘察：核验误归黑暗残档匣·甲 → 核验误归黑暗残档匣·乙并生成《错归黑暗旧档勘误表》 → 与宁微显式完成史录勘误。",
+    "rewards": {
+      "cultivationXp": 2200000000000000,
+      "clueIds": [
+        "clue_xi_s18_misattribution_audit"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s19_silence_probe_west",
+    "mapId": "xi_m13_eternal_silence_valley",
+    "title": "XI-S19 · 永寂深谷西壁测频桩",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_06_eternal_silence"
+    ],
+    "summary": "【XI-S19 支线勘测】永寂深谷中存在无法归类为黑暗侵蚀的静默脉动，公输朔计划在东西两壁布设测频桩获取长基线读数。（目标：完成东西两壁静默测频，为跨图异常比对积累客观频谱数据。）",
+    "narrative": "完成「永寂深谷西壁测频桩」实地勘察：于永寂深谷西壁校准测频桩 → 于东壁采集静默脉动并产出《永寂深谷静默测频报告》 → 向公输朔显式提交测频数据。",
+    "rewards": {
+      "cultivationXp": 2200000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s19_silence_probe_east",
+    "mapId": "xi_m13_eternal_silence_valley",
+    "title": "XI-S19 · 永寂深谷东壁静默桩",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_06_eternal_silence"
+    ],
+    "summary": "【XI-S19 支线勘测】永寂深谷中存在无法归类为黑暗侵蚀的静默脉动，公输朔计划在东西两壁布设测频桩获取长基线读数。（目标：完成东西两壁静默测频，为跨图异常比对积累客观频谱数据。）",
+    "narrative": "完成「永寂深谷东壁静默桩」实地勘察：于永寂深谷西壁校准测频桩 → 于东壁采集静默脉动并产出《永寂深谷静默测频报告》 → 向公输朔显式提交测频数据。",
+    "rewards": {
+      "cultivationXp": 2200000000000000,
+      "clueIds": [
+        "clue_xi_s19_silence_frequency"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s20_scar_loot_camp",
+    "mapId": "xi_m13_eternal_silence_valley",
+    "title": "XI-S20 · 蚀痕会深谷盗掘营地",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_06_eternal_silence"
+    ],
+    "summary": "【XI-S20 支线勘测】蚀痕会残部潜入永寂深谷外围盗掘战争遗骸并试图篡改封存碑刻，沈砚请求玩家协助截断其补给线。（目标：击退外围盗掘成员、追回封存碑刻匣，并确认蚀痕会仅为外围原创对立势力。）",
+    "narrative": "完成「蚀痕会深谷盗掘营地」实地勘察：清理蚀痕会深谷盗掘营地 → 追回封存碑刻匣并核验《蚀痕会战原盗掘清册》 → 向沈砚显式交付清剿报告。",
+    "rewards": {
+      "cultivationXp": 2200000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s20_recovered_stele_box",
+    "mapId": "xi_m13_eternal_silence_valley",
+    "title": "XI-S20 · 追回的封存碑刻匣",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_06_eternal_silence"
+    ],
+    "summary": "【XI-S20 支线勘测】蚀痕会残部潜入永寂深谷外围盗掘战争遗骸并试图篡改封存碑刻，沈砚请求玩家协助截断其补给线。（目标：击退外围盗掘成员、追回封存碑刻匣，并确认蚀痕会仅为外围原创对立势力。）",
+    "narrative": "完成「追回的封存碑刻匣」实地勘察：清理蚀痕会深谷盗掘营地 → 追回封存碑刻匣并核验《蚀痕会战原盗掘清册》 → 向沈砚显式交付清剿报告。",
+    "rewards": {
+      "cultivationXp": 2200000000000000,
+      "clueIds": [
+        "clue_xi_s20_scar_loot_ledger"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s21_obs_base_1",
+    "mapId": "xi_m14_beyond_shore_wilds",
+    "title": "XI-S21 · 彼岸残破观测基座·甲",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch4_02_beyond_relics"
+    ],
+    "requiredFlags": [
+      "flag_xi_e10_beyond_observation_relics"
+    ],
+    "summary": "【XI-S21 支线勘测】三重观测遗址外围仍散落着三处残破观测基座，沈砚与公输朔希望补全 M14 外围测绘图。（目标：定位三处残破观测基座并采集星轨读数，验证彼岸荒域多点交叉观测布局。）",
+    "narrative": "完成「彼岸残破观测基座·甲」实地勘察：勘测彼岸残破观测基座·甲 → 勘测彼岸残破观测基座·乙 → 勘测基座·丙并生成《彼岸三基座星轨测绘图》 → 向公输朔显式交付测绘图。",
+    "rewards": {
+      "cultivationXp": 2800000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s21_obs_base_2",
+    "mapId": "xi_m14_beyond_shore_wilds",
+    "title": "XI-S21 · 彼岸残破观测基座·乙",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch4_02_beyond_relics"
+    ],
+    "requiredFlags": [
+      "flag_xi_e10_beyond_observation_relics"
+    ],
+    "summary": "【XI-S21 支线勘测】三重观测遗址外围仍散落着三处残破观测基座，沈砚与公输朔希望补全 M14 外围测绘图。（目标：定位三处残破观测基座并采集星轨读数，验证彼岸荒域多点交叉观测布局。）",
+    "narrative": "完成「彼岸残破观测基座·乙」实地勘察：勘测彼岸残破观测基座·甲 → 勘测彼岸残破观测基座·乙 → 勘测基座·丙并生成《彼岸三基座星轨测绘图》 → 向公输朔显式交付测绘图。",
+    "rewards": {
+      "cultivationXp": 2800000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s21_obs_base_3",
+    "mapId": "xi_m14_beyond_shore_wilds",
+    "title": "XI-S21 · 彼岸残破观测基座·丙",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch4_02_beyond_relics"
+    ],
+    "requiredFlags": [
+      "flag_xi_e10_beyond_observation_relics"
+    ],
+    "summary": "【XI-S21 支线勘测】三重观测遗址外围仍散落着三处残破观测基座，沈砚与公输朔希望补全 M14 外围测绘图。（目标：定位三处残破观测基座并采集星轨读数，验证彼岸荒域多点交叉观测布局。）",
+    "narrative": "完成「彼岸残破观测基座·丙」实地勘察：勘测彼岸残破观测基座·甲 → 勘测彼岸残破观测基座·乙 → 勘测基座·丙并生成《彼岸三基座星轨测绘图》 → 向公输朔显式交付测绘图。",
+    "rewards": {
+      "cultivationXp": 2800000000000000,
+      "clueIds": [
+        "clue_xi_s21_beyond_survey_map"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s22_broken_bridge_beacon",
+    "mapId": "xi_m15_endless_ferry",
+    "title": "XI-S22 · 无尽古渡断桥传讯信标",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch4_03_similar_echoes"
+    ],
+    "requiredMapExploration": {
+      "mapId": "xi_m15_endless_ferry",
+      "minMapExplorationPct": 15
+    },
+    "summary": "【XI-S22 支线勘测】无尽古渡断桥处矗立着一座失能的古代传讯信标，公输朔计划回收传讯晶楔以重启外围档案中继。（目标：修复并重启古渡传讯信标，明确古渡仅为跨区域信息传递与资料汇集设施。）",
+    "narrative": "完成「无尽古渡断桥传讯信标」实地勘察：检查无尽古渡断桥传讯信标 → 回收古渡传讯晶楔并生成《古渡传讯信标重启日志》 → 与公输朔显式完成信标重启验收。",
+    "rewards": {
+      "cultivationXp": 2800000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s22_crystal_wedges",
+    "mapId": "xi_m15_endless_ferry",
+    "title": "XI-S22 · 古渡传讯晶楔散落处",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch4_03_similar_echoes"
+    ],
+    "requiredMapExploration": {
+      "mapId": "xi_m15_endless_ferry",
+      "minMapExplorationPct": 15
+    },
+    "summary": "【XI-S22 支线勘测】无尽古渡断桥处矗立着一座失能的古代传讯信标，公输朔计划回收传讯晶楔以重启外围档案中继。（目标：修复并重启古渡传讯信标，明确古渡仅为跨区域信息传递与资料汇集设施。）",
+    "narrative": "完成「古渡传讯晶楔散落处」实地勘察：检查无尽古渡断桥传讯信标 → 回收古渡传讯晶楔并生成《古渡传讯信标重启日志》 → 与公输朔显式完成信标重启验收。",
+    "rewards": {
+      "cultivationXp": 2800000000000000,
+      "clueIds": [
+        "clue_xi_s22_ferry_beacon_log"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s23_observer_scroll_1",
+    "mapId": "xi_m14_beyond_shore_wilds",
+    "title": "XI-S23 · 无名观测者残卷·上",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch4_02_beyond_relics"
+    ],
+    "requiredFlags": [
+      "flag_xi_e10_beyond_observation_relics"
+    ],
+    "requiredMapExploration": {
+      "mapId": "xi_m14_beyond_shore_wilds",
+      "minNormalExplorationRounds": 3
+    },
+    "summary": "【XI-S23 支线勘测】玩家在彼岸荒域外围拾得署名『无名观测者』的古代手记残卷，其年代早于已知战争并与三帝观测残页存在耐人寻味的差异。（目标：集齐上下两卷残稿并交由宁微编入《上苍史录》，如实保留跨纪元记录间的相互印证与矛盾。）",
+    "narrative": "完成「无名观测者残卷·上」实地勘察：在 M14 确定性回收《无名观测者残卷·上》 → 在观测回廊确定性回收《残卷·下》并合抄成档 → 与宁微显式完成断代校勘与矛盾批注。",
+    "rewards": {
+      "cultivationXp": 2800000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s23_observer_scroll_2",
+    "mapId": "xi_m14_beyond_shore_wilds",
+    "title": "XI-S23 · 观测回廊残卷·下",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch4_02_beyond_relics"
+    ],
+    "requiredFlags": [
+      "flag_xi_e10_beyond_observation_relics"
+    ],
+    "requiredMapExploration": {
+      "mapId": "xi_m14_beyond_shore_wilds",
+      "minNormalExplorationRounds": 3
+    },
+    "summary": "【XI-S23 支线勘测】玩家在彼岸荒域外围拾得署名『无名观测者』的古代手记残卷，其年代早于已知战争并与三帝观测残页存在耐人寻味的差异。（目标：集齐上下两卷残稿并交由宁微编入《上苍史录》，如实保留跨纪元记录间的相互印证与矛盾。）",
+    "narrative": "完成「观测回廊残卷·下」实地勘察：在 M14 确定性回收《无名观测者残卷·上》 → 在观测回廊确定性回收《残卷·下》并合抄成档 → 与宁微显式完成断代校勘与矛盾批注。",
+    "rewards": {
+      "cultivationXp": 2800000000000000,
+      "clueIds": [
+        "clue_xi_s23_lost_observer_notes"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s24_pollen_sample_1",
+    "mapId": "xi_m14_beyond_shore_wilds",
+    "title": "XI-S24 · 彼岸边缘花粉灵质点·甲",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch4_06_beyond_observation"
+    ],
+    "requiredFlags": [
+      "flag_xi_e12_pollen_empress_legacy"
+    ],
+    "summary": "【XI-S24 支线勘测】循着 XI-E12 档案中的外围记载，宁微在彼岸荒域边缘监测到两处极微弱的枯败花粉道韵。（目标：在严守高原之外的前提下采集两处外围样本，独立佐证花粉帝进攻高原并陨落于高原之外的史实。）",
+    "narrative": "完成「彼岸边缘花粉灵质点·甲」实地勘察：采集彼岸边缘花粉灵质点·甲 → 采集彼岸边缘花粉灵质点·乙并形成外围样本档案 → 与宁微显式复核花粉帝独立历史记录。",
+    "rewards": {
+      "cultivationXp": 2800000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s24_pollen_sample_2",
+    "mapId": "xi_m14_beyond_shore_wilds",
+    "title": "XI-S24 · 彼岸边缘花粉灵质点·乙",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch4_06_beyond_observation"
+    ],
+    "requiredFlags": [
+      "flag_xi_e12_pollen_empress_legacy"
+    ],
+    "summary": "【XI-S24 支线勘测】循着 XI-E12 档案中的外围记载，宁微在彼岸荒域边缘监测到两处极微弱的枯败花粉道韵。（目标：在严守高原之外的前提下采集两处外围样本，独立佐证花粉帝进攻高原并陨落于高原之外的史实。）",
+    "narrative": "完成「彼岸边缘花粉灵质点·乙」实地勘察：采集彼岸边缘花粉灵质点·甲 → 采集彼岸边缘花粉灵质点·乙并形成外围样本档案 → 与宁微显式复核花粉帝独立历史记录。",
+    "rewards": {
+      "cultivationXp": 2800000000000000,
+      "clueIds": [
+        "clue_xi_s24_pollen_outer_remnant"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s25_ferry_warehouse_list",
+    "mapId": "xi_m15_endless_ferry",
+    "title": "XI-S25 · 古渡货栈蚀痕会遗弃清单",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch4_04_endless_ferry"
+    ],
+    "summary": "【XI-S25 支线勘测】古渡货栈废墟中发现了蚀痕会仓促遗弃的封存清单，显示该组织在第四篇起已明显失去外围掌控力。（目标：抢救两处被半拆解的古代储物阵台并清点封存清单，为第五篇蚀痕会收束留下线索。）",
+    "narrative": "完成「古渡货栈蚀痕会遗弃清单」实地勘察：查验古渡货栈蚀痕会遗弃清单 → 抢救半拆解古代储物阵台并形成抢救纪要 → 向沈砚显式汇报清点结果。",
+    "rewards": {
+      "cultivationXp": 2800000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s25_storage_array_rescue",
+    "mapId": "xi_m15_endless_ferry",
+    "title": "XI-S25 · 半拆解古代储物阵台",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch4_04_endless_ferry"
+    ],
+    "summary": "【XI-S25 支线勘测】古渡货栈废墟中发现了蚀痕会仓促遗弃的封存清单，显示该组织在第四篇起已明显失去外围掌控力。（目标：抢救两处被半拆解的古代储物阵台并清点封存清单，为第五篇蚀痕会收束留下线索。）",
+    "narrative": "完成「半拆解古代储物阵台」实地勘察：查验古渡货栈蚀痕会遗弃清单 → 抢救半拆解古代储物阵台并形成抢救纪要 → 向沈砚显式汇报清点结果。",
+    "rewards": {
+      "cultivationXp": 2800000000000000,
+      "clueIds": [
+        "clue_xi_s25_ferry_manifest_rescue"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s26_phase_tuning_m14",
+    "mapId": "xi_m14_beyond_shore_wilds",
+    "title": "XI-S26 · M14 跨界校频采样座",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch4_05_divided_history"
+    ],
+    "requiredFlags": [
+      "flag_xi_e11_three_emperors_legacy",
+      "flag_xi_s22_completed"
+    ],
+    "summary": "【XI-S26 支线勘测】古渡信标重启后，宁微与公输朔希望借机对 M14 与 M15 两处异常波动进行一次跨区相位校频。（目标：完成 M14 与 M15 双点采样，形成既包含相位谐振又保留三处未解频差的校频对照表。）",
+    "narrative": "完成「M14 跨界校频采样座」实地勘察：于 M14 跨界校频采样座取得彼岸基频 → 于 M15 古渡主桩完成双区校频对照 → 与宁微显式归档《彼岸—古渡跨界校频对照表》。",
+    "rewards": {
+      "cultivationXp": 2800000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s26_phase_tuning_m15",
+    "mapId": "xi_m15_endless_ferry",
+    "title": "XI-S26 · M15 古渡跨界校频主桩",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch4_05_divided_history"
+    ],
+    "requiredFlags": [
+      "flag_xi_e11_three_emperors_legacy",
+      "flag_xi_s22_completed"
+    ],
+    "summary": "【XI-S26 支线勘测】古渡信标重启后，宁微与公输朔希望借机对 M14 与 M15 两处异常波动进行一次跨区相位校频。（目标：完成 M14 与 M15 双点采样，形成既包含相位谐振又保留三处未解频差的校频对照表。）",
+    "narrative": "完成「M15 古渡跨界校频主桩」实地勘察：于 M14 跨界校频采样座取得彼岸基频 → 于 M15 古渡主桩完成双区校频对照 → 与宁微显式归档《彼岸—古渡跨界校频对照表》。",
+    "rewards": {
+      "cultivationXp": 2800000000000000,
+      "clueIds": [
+        "clue_xi_s26_cross_boundary_tuning"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h11_butcher_trace",
+    "mapId": "xi_m10_broken_heaven_battlefield",
+    "title": "XI-H11 · 断天外围屠刀刻痕碑",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_02_war_records"
+    ],
+    "summary": "【XI-H11 独立隐藏观测】断天古战场一处孤立断崖留有一道凌厉而克制的古刀残意，经宁微比对与界海旧客『屠夫』的外围见证吻合。",
+    "narrative": "在断天古战场断崖发现独立刀痕；记录刀痕年代并与宁微独立归档（不与养鸡的、卖假药的合并）。在线完成节点 node_xi_h11_butcher_trace 调查并写入独立历史线索 clue_xi_h11_butcher_record。",
+    "rewards": {
+      "cultivationXp": 2500000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_sky_gold_grain",
+          "count": 3
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h11_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h11_butcher_record"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h12_chicken_keeper_trace",
+    "mapId": "xi_m11_black_mist_border",
+    "title": "XI-H12 · 黑雾边境旧炉残语石",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_03_dark_erosion"
+    ],
+    "summary": "【XI-H12 独立隐藏观测】黑雾边境一处荒废石炉旁留有几行看似随意却直指黑暗真伪的短句，属界海旧客『养鸡的』独立历史遗留。",
+    "narrative": "于黑雾边境旧炉处辨识短句；独立录入《上苍史录》并标记未解问题。在线完成节点 node_xi_h12_chicken_keeper_trace 调查并写入独立历史线索 clue_xi_h12_chicken_keeper_record。",
+    "rewards": {
+      "cultivationXp": 2500000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_pure_jade_ash",
+          "count": 4
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h12_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h12_chicken_keeper_record"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h13_medicine_seller_trace",
+    "mapId": "xi_m12_myriad_bones_plain",
+    "title": "XI-H13 · 万骨战原古药匣残迹",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_04_war_remains"
+    ],
+    "summary": "【XI-H13 独立隐藏观测】万骨战原石缝中封存着半只刻有古怪丹方的木匣，记录了界海旧客『卖假药的』途经古战场时对异常残气的调侃与警示。",
+    "narrative": "于万骨战原启封半截古药匣；独立记录其对非黑暗异常的观察并归档。在线完成节点 node_xi_h13_medicine_seller_trace 调查并写入独立历史线索 clue_xi_h13_medicine_seller_record。",
+    "rewards": {
+      "cultivationXp": 2500000000000000,
+      "items": [
+        {
+          "itemId": "herb_v11_clear_dew_leaf",
+          "count": 4
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h13_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h13_medicine_seller_record"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h14_willow_branch_remnant",
+    "mapId": "xi_m10_broken_heaven_battlefield",
+    "title": "XI-H14 · 断天焦土枯荣柳枝留影点",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_04_war_remains"
+    ],
+    "summary": "【XI-H14 独立隐藏观测】断天古战场焦黑阵眼深处残留着一缕永不熄灭的碧绿雷火留影，见证柳神昔年于终极古地外围鏖战羽帝的惊世风姿。",
+    "narrative": "勘察断天焦土中的枯荣柳枝留影；静默记录战场留影并通过 grantUniqueV11EraRelic 唯一获取 XI-DV31。在线完成节点 node_xi_h14_willow_branch_remnant 调查并写入独立历史线索 clue_xi_h14_willow_god_record。",
+    "rewards": {
+      "cultivationXp": 2500000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_pure_jade_ash",
+          "count": 5
+        },
+        {
+          "itemId": "relic_xi_dv31_willow_branch_shadow",
+          "count": 1
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h14_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h14_willow_god_record"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h15_small_pagoda_remnant",
+    "mapId": "xi_m10_broken_heaven_battlefield",
+    "title": "XI-H15 · 断天古塔裂纹回响石台",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_04_war_remains"
+    ],
+    "summary": "【XI-H15 独立隐藏观测】古战场残台保存着一段残破宝塔塔身震荡留下的器物回响，公输朔辨认其道纹与传说中的小塔遗痕相符。",
+    "narrative": "在断天古塔石台采集器物回响波纹；独立归档残缺器物记录并通过 grantUniqueV11EraRelic 唯一获取 XI-DV32。在线完成节点 node_xi_h15_small_pagoda_remnant 调查并写入独立历史线索 clue_xi_h15_small_pagoda_record。",
+    "rewards": {
+      "cultivationXp": 2500000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 3
+        },
+        {
+          "itemId": "relic_xi_dv32_small_pagoda_echo",
+          "count": 1
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h15_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h15_small_pagoda_record"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h16_mieshi_archive",
+    "mapId": "xi_m12_myriad_bones_plain",
+    "title": "XI-H16 · 万骨战原灭世黑暗源流碑",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_05_history_confusion"
+    ],
+    "summary": "【XI-H16 独立隐藏观测】万骨战原深处保存着一份提及灭世老人与黑暗力量渊源的外围史录残碑，但残碑缺损严重，未给出确切的接触时间与先后次序。",
+    "narrative": "勘测万骨战原外围史录残碑并拓印残缺铭文；记录与灭世老人及黑暗力量相关的外围证据，将时间先后与具体过程标为待考证及未知信息。在线完成节点 node_xi_h16_mieshi_archive 调查并写入独立历史线索 clue_xi_h16_mieshi_record。",
+    "rewards": {
+      "cultivationXp": 2500000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_weird_mist_crystal",
+          "count": 3
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h16_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h16_mieshi_record"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h17_cangdi_archive",
+    "mapId": "xi_m11_black_mist_border",
+    "title": "XI-H17 · 黑雾边境苍帝异域遗痕石",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_05_history_confusion"
+    ],
+    "summary": "【XI-H17 独立隐藏观测】黑雾边境一处残破界碑留存着提及苍帝名号与黑暗堕落传闻的外围历史注记，对异域起源的记载仅剩断章，无法还原具体过程。",
+    "narrative": "核验黑雾边境残破界碑上的外围历史注记；独立归档苍帝相关外围证据，明确标注异域起源具体历史过程缺乏实证、保留未知。在线完成节点 node_xi_h17_cangdi_archive 调查并写入独立历史线索 clue_xi_h17_cangdi_record。",
+    "rewards": {
+      "cultivationXp": 2500000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_weird_mist_crystal",
+          "count": 3
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h17_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h17_cangdi_record"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h18_hongdi_archive",
+    "mapId": "xi_m12_myriad_bones_plain",
+    "title": "XI-H18 · 万骨战原鸿帝仙域遗痕碑",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_05_history_confusion"
+    ],
+    "summary": "【XI-H18 独立隐藏观测】万骨战原西侧断碑记载了提及鸿帝名号与黑暗劫难的零星外围对照档案，关于仙域早期开创的具体过程并无可靠实证留存。",
+    "narrative": "勘察万骨战原西侧断碑并提取外围对照记录；独立归档鸿帝相关历史证据，将仙域开创具体过程标为待考证与未知信息。在线完成节点 node_xi_h18_hongdi_archive 调查并写入独立历史线索 clue_xi_h18_hongdi_record。",
+    "rewards": {
+      "cultivationXp": 2500000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_sky_gold_grain",
+          "count": 4
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h18_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h18_hongdi_record"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h19_yudi_archive",
+    "mapId": "xi_m10_broken_heaven_battlefield",
+    "title": "XI-H19 · 断天古战场羽帝战痕残柱",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_05_history_confusion"
+    ],
+    "summary": "【XI-H19 独立隐藏观测】断天古战场残留着羽帝昔年与柳神、小塔激战后遗落的凌厉法则残痕。",
+    "narrative": "观测羽帝战痕残柱并录存历史印记；独立归档且严禁触发真身战斗。在线完成节点 node_xi_h19_yudi_archive 调查并写入独立历史线索 clue_xi_h19_yudi_record。",
+    "rewards": {
+      "cultivationXp": 2500000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 3
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h19_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h19_yudi_record"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h20_corpse_emperor_hub",
+    "mapId": "xi_m13_eternal_silence_valley",
+    "title": "XI-H20 · 永寂深谷尸骸古史封存台",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_06_eternal_silence"
+    ],
+    "requiredFlags": [
+      "flag_xi_e09_corpse_emperor_record"
+    ],
+    "summary": "【XI-H20 独立隐藏观测】永寂深谷最静默的石台封存着尸骸仙帝被黑血污染、光明与黑暗分裂并引发无尽动乱的核心外围史录。",
+    "narrative": "于永寂深谷启封尸骸古史封存台；完成独立历史考证并通过 grantUniqueV11EraRelic 唯一获取 XI-DV33。在线完成节点 node_xi_h20_corpse_emperor_hub 调查并写入独立历史线索 clue_xi_h20_corpse_emperor_record。",
+    "rewards": {
+      "cultivationXp": 2500000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_seal_core_shard",
+          "count": 2
+        },
+        {
+          "itemId": "relic_xi_dv33_dark_history_mirror",
+          "count": 1
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h20_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h20_corpse_emperor_record"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h21_yefan_obs_origin",
+    "mapId": "xi_m14_beyond_shore_wilds",
+    "title": "XI-H21 · 三重遗址叶凡观测起点铭座",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch4_02_beyond_relics"
+    ],
+    "requiredFlags": [
+      "flag_xi_e10_beyond_observation_relics"
+    ],
+    "summary": "【XI-H21 独立隐藏观测】三重观测遗址主台基座下方保留着叶凡发起古代跨区域观测活动的起始铭文与校准法门。",
+    "narrative": "勘察主台基座起始铭座；独立归档叶凡发起观测活动的证据（不推出高原坐标）。在线完成节点 node_xi_h21_yefan_obs_origin 调查并写入独立历史线索 clue_xi_h21_yefan_origin_record。",
+    "rewards": {
+      "cultivationXp": 3200000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 3
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h21_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h21_yefan_origin_record"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h22_ruthless_obs_record",
+    "mapId": "xi_m14_beyond_shore_wilds",
+    "title": "XI-H22 · 三重遗址狠人观测副台",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch4_05_divided_history"
+    ],
+    "requiredFlags": [
+      "flag_xi_e11_three_emperors_legacy"
+    ],
+    "summary": "【XI-H22 独立隐藏观测】三重观测遗址西侧副台留存着狠人大帝共同参与古代观测活动时写下的独立异常分类摘录。",
+    "narrative": "核验西侧副台观测摘录；独立归档狠人大帝观测视角，保留残缺留白。在线完成节点 node_xi_h22_ruthless_obs_record 调查并写入独立历史线索 clue_xi_h22_ruthless_record。",
+    "rewards": {
+      "cultivationXp": 3200000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_pure_jade_ash",
+          "count": 6
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h22_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h22_ruthless_record"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h23_wushi_obs_trace",
+    "mapId": "xi_m15_endless_ferry",
+    "title": "XI-H23 · 无尽古渡无始观测钟纹石",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch4_05_divided_history"
+    ],
+    "requiredFlags": [
+      "flag_xi_e11_three_emperors_legacy"
+    ],
+    "summary": "【XI-H23 独立隐藏观测】无尽古渡失落渡站外沿的一块钟纹古石保留着无始大帝共同参与观测活动时的空间稳频刻痕。",
+    "narrative": "勘测无尽古渡钟纹古石；独立归档无始大帝空间稳频记录。在线完成节点 node_xi_h23_wushi_obs_trace 调查并写入独立历史线索 clue_xi_h23_wushi_record。",
+    "rewards": {
+      "cultivationXp": 3200000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_sky_gold_grain",
+          "count": 5
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h23_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h23_wushi_record"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h24_pollen_empress_outside",
+    "mapId": "xi_m15_endless_ferry",
+    "title": "XI-H24 · 无尽古渡花粉纪元封存碑",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch4_06_beyond_observation"
+    ],
+    "requiredFlags": [
+      "flag_xi_e12_pollen_empress_legacy"
+    ],
+    "summary": "【XI-H24 独立隐藏观测】无尽古渡最深处的封存碑独立记载了花粉帝主动进攻诡异高原、最终陨落于高原之外的悲壮旧史。",
+    "narrative": "在无尽古渡核验花粉纪元封存碑；独立归档史实并通过 grantUniqueV11EraRelic 唯一获取 XI-DV34（本轮正式修正为 P2-F2）。在线完成节点 node_xi_h24_pollen_empress_outside 调查并写入独立历史线索 clue_xi_h24_pollen_empress_record。",
+    "rewards": {
+      "cultivationXp": 3200000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_seal_core_shard",
+          "count": 2
+        },
+        {
+          "itemId": "relic_xi_dv34_pollen_era_chronicle",
+          "count": 1
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h24_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h24_pollen_empress_record"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h29_weird_emperor_seat_01",
+    "mapId": "xi_m10_broken_heaven_battlefield",
+    "title": "XI-H29 · 断天外围·诡异仙帝第1席外围观测点",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_05_history_confusion"
+    ],
+    "summary": "【XI-H29 独立隐藏观测】于外围记录到【外围焦土折光残片】（档案编号第1席，不代表真实排名或实力）。现场特征：低空灰雾呈环状静止，罗盘指针缓慢偏转；记录缺失：纪年落款整段碳化缺失；历史矛盾：与已知黑暗战争主战场时间刻度相差甚远。",
+    "narrative": "在独立观测点勘测【外围焦土折光残片】并记录环境特征（低空灰雾呈环状静止，罗盘指针缓慢偏转）；录入《上苍史录》并保留记录缺失（纪年落款整段碳化缺失）与历史矛盾（与已知黑暗战争主战场时间刻度相差甚远），绝不与其他席位合并。在线完成节点 node_xi_h29_weird_emperor_seat_01 调查并写入独立历史线索 clue_xi_h29_weird_emperor_seat_01。",
+    "rewards": {
+      "cultivationXp": 2500000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_weird_mist_crystal",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h29_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h29_weird_emperor_seat_01"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h30_weird_emperor_seat_02",
+    "mapId": "xi_m11_black_mist_border",
+    "title": "XI-H30 · 黑雾断层·诡异仙帝第2席外围观测点",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_05_history_confusion"
+    ],
+    "summary": "【XI-H30 独立隐藏观测】于外围记录到【断崖暗纹声波拓片】（档案编号第2席，不代表真实排名或实力）。现场特征：崖壁回声延迟三息后自行衰减归零；记录缺失：记录者署名与观测地点原注被刮除；历史矛盾：不同抄本对其是否属于战后污染意见相反。",
+    "narrative": "在独立观测点勘测【断崖暗纹声波拓片】并记录环境特征（崖壁回声延迟三息后自行衰减归零）；录入《上苍史录》并保留记录缺失（记录者署名与观测地点原注被刮除）与历史矛盾（不同抄本对其是否属于战后污染意见相反），绝不与其他席位合并。在线完成节点 node_xi_h30_weird_emperor_seat_02 调查并写入独立历史线索 clue_xi_h30_weird_emperor_seat_02。",
+    "rewards": {
+      "cultivationXp": 2500000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_weird_mist_crystal",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h30_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h30_weird_emperor_seat_02"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h31_weird_emperor_seat_03",
+    "mapId": "xi_m12_myriad_bones_plain",
+    "title": "XI-H31 · 万骨深坑·诡异仙帝第3席外围观测点",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_05_history_confusion"
+    ],
+    "summary": "【XI-H31 独立隐藏观测】于外围记录到【黑雾边缘冷寂晶簇】（档案编号第3席，不代表真实排名或实力）。现场特征：局部温度骤降且灵气流动呈现逆向漩涡；记录缺失：中段连续七页观测数据完全空白；历史矛盾：前代注记归为空间异常，后世抄本却标为黑暗残留。",
+    "narrative": "在独立观测点勘测【黑雾边缘冷寂晶簇】并记录环境特征（局部温度骤降且灵气流动呈现逆向漩涡）；录入《上苍史录》并保留记录缺失（中段连续七页观测数据完全空白）与历史矛盾（前代注记归为空间异常，后世抄本却标为黑暗残留），绝不与其他席位合并。在线完成节点 node_xi_h31_weird_emperor_seat_03 调查并写入独立历史线索 clue_xi_h31_weird_emperor_seat_03。",
+    "rewards": {
+      "cultivationXp": 2500000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_weird_mist_crystal",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h31_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h31_weird_emperor_seat_03"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h32_weird_emperor_seat_04",
+    "mapId": "xi_m13_eternal_silence_valley",
+    "title": "XI-H32 · 永寂静谷·诡异仙帝第4席外围观测点",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_06_eternal_silence"
+    ],
+    "summary": "【XI-H32 独立隐藏观测】于外围记录到【古阵眼逆流灰烬层】（档案编号第4席，不代表真实排名或实力）。现场特征：灰烬悬浮于半尺高处不随风势散落；记录缺失：最初发现者的原始测绘草图遗失；历史矛盾：其波形与无字碑林旧录局部吻合却无法对齐周期。",
+    "narrative": "在独立观测点勘测【古阵眼逆流灰烬层】并记录环境特征（灰烬悬浮于半尺高处不随风势散落）；录入《上苍史录》并保留记录缺失（最初发现者的原始测绘草图遗失）与历史矛盾（其波形与无字碑林旧录局部吻合却无法对齐周期），绝不与其他席位合并。在线完成节点 node_xi_h32_weird_emperor_seat_04 调查并写入独立历史线索 clue_xi_h32_weird_emperor_seat_04。",
+    "rewards": {
+      "cultivationXp": 2500000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_weird_mist_crystal",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h32_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h32_weird_emperor_seat_04"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h33_weird_emperor_seat_05",
+    "mapId": "xi_m10_broken_heaven_battlefield",
+    "title": "XI-H33 · 断天外围·诡异仙帝第5席外围观测点",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_05_history_confusion"
+    ],
+    "summary": "【XI-H33 独立隐藏观测】于外围记录到【万骨浅层蚀刻石板】（档案编号第5席，不代表真实排名或实力）。现场特征：石板表面反光微弱，触之有轻微道韵滞涩感；记录缺失：关键成因分析段落遭外围风化侵蚀；历史矛盾：部分记录称其早于大劫，另一些则疑为劫后余波。",
+    "narrative": "在独立观测点勘测【万骨浅层蚀刻石板】并记录环境特征（石板表面反光微弱，触之有轻微道韵滞涩感）；录入《上苍史录》并保留记录缺失（关键成因分析段落遭外围风化侵蚀）与历史矛盾（部分记录称其早于大劫，另一些则疑为劫后余波），绝不与其他席位合并。在线完成节点 node_xi_h33_weird_emperor_seat_05 调查并写入独立历史线索 clue_xi_h33_weird_emperor_seat_05。",
+    "rewards": {
+      "cultivationXp": 2500000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_weird_mist_crystal",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h33_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h33_weird_emperor_seat_05"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h34_weird_emperor_seat_06",
+    "mapId": "xi_m11_black_mist_border",
+    "title": "XI-H34 · 黑雾断层·诡异仙帝第6席外围观测点",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_05_history_confusion"
+    ],
+    "summary": "【XI-H34 独立隐藏观测】于外围记录到【断兵坑深处静默空腔】（档案编号第6席，不代表真实排名或实力）。现场特征：空腔内一切器物鸣响皆被压低至极微；记录缺失：空腔外围封存阵法的布设年代无从查考；历史矛盾：虽毗邻古战场却未检出常规黑暗侵蚀残留。",
+    "narrative": "在独立观测点勘测【断兵坑深处静默空腔】并记录环境特征（空腔内一切器物鸣响皆被压低至极微）；录入《上苍史录》并保留记录缺失（空腔外围封存阵法的布设年代无从查考）与历史矛盾（虽毗邻古战场却未检出常规黑暗侵蚀残留），绝不与其他席位合并。在线完成节点 node_xi_h34_weird_emperor_seat_06 调查并写入独立历史线索 clue_xi_h34_weird_emperor_seat_06。",
+    "rewards": {
+      "cultivationXp": 2500000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_weird_mist_crystal",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h34_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h34_weird_emperor_seat_06"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h35_weird_emperor_seat_07",
+    "mapId": "xi_m12_myriad_bones_plain",
+    "title": "XI-H35 · 万骨深坑·诡异仙帝第7席外围观测点",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_05_history_confusion"
+    ],
+    "summary": "【XI-H35 独立隐藏观测】于外围记录到【深谷风蚀铭文残柱】（档案编号第7席，不代表真实排名或实力）。现场特征：残柱四周岩壁呈现规则同心裂纹；记录缺失：铭文前半段使用无法破译的失传符号；历史矛盾：后世整理者强行将其并入战史却留下三处年代矛盾。",
+    "narrative": "在独立观测点勘测【深谷风蚀铭文残柱】并记录环境特征（残柱四周岩壁呈现规则同心裂纹）；录入《上苍史录》并保留记录缺失（铭文前半段使用无法破译的失传符号）与历史矛盾（后世整理者强行将其并入战史却留下三处年代矛盾），绝不与其他席位合并。在线完成节点 node_xi_h35_weird_emperor_seat_07 调查并写入独立历史线索 clue_xi_h35_weird_emperor_seat_07。",
+    "rewards": {
+      "cultivationXp": 2500000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_weird_mist_crystal",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h35_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h35_weird_emperor_seat_07"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h36_weird_emperor_seat_08",
+    "mapId": "xi_m13_eternal_silence_valley",
+    "title": "XI-H36 · 永寂静谷·诡异仙帝第8席外围观测点",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_06_eternal_silence"
+    ],
+    "summary": "【XI-H36 独立隐藏观测】于外围记录到【暗流渡口旧式测频盘】（档案编号第8席，不代表真实排名或实力）。现场特征：测频盘指针周期性轻颤，离场即复常；记录缺失：校准基准片早已脱落遗失；历史矛盾：两次相隔遥远纪元的读数竟完全重合，原因未明。",
+    "narrative": "在独立观测点勘测【暗流渡口旧式测频盘】并记录环境特征（测频盘指针周期性轻颤，离场即复常）；录入《上苍史录》并保留记录缺失（校准基准片早已脱落遗失）与历史矛盾（两次相隔遥远纪元的读数竟完全重合，原因未明），绝不与其他席位合并。在线完成节点 node_xi_h36_weird_emperor_seat_08 调查并写入独立历史线索 clue_xi_h36_weird_emperor_seat_08。",
+    "rewards": {
+      "cultivationXp": 2500000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_weird_mist_crystal",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h36_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h36_weird_emperor_seat_08"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h37_weird_emperor_seat_09",
+    "mapId": "xi_m10_broken_heaven_battlefield",
+    "title": "XI-H37 · 断天外围·诡异仙帝第9席外围观测点",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_05_history_confusion"
+    ],
+    "summary": "【XI-H37 独立隐藏观测】于外围记录到【永寂谷底折叠光影录】（档案编号第9席，不代表真实排名或实力）。现场特征：谷底薄雾偶现静止几何折影，无攻击性；记录缺失：折影持续时长与衰减规律缺乏完整记录；历史矛盾：无法判断该折影为远距投影抑或环境折射。",
+    "narrative": "在独立观测点勘测【永寂谷底折叠光影录】并记录环境特征（谷底薄雾偶现静止几何折影，无攻击性）；录入《上苍史录》并保留记录缺失（折影持续时长与衰减规律缺乏完整记录）与历史矛盾（无法判断该折影为远距投影抑或环境折射），绝不与其他席位合并。在线完成节点 node_xi_h37_weird_emperor_seat_09 调查并写入独立历史线索 clue_xi_h37_weird_emperor_seat_09。",
+    "rewards": {
+      "cultivationXp": 2500000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_weird_mist_crystal",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h37_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h37_weird_emperor_seat_09"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h38_weird_emperor_seat_10",
+    "mapId": "xi_m11_black_mist_border",
+    "title": "XI-H38 · 黑雾断层·诡异仙帝第10席外围观测点",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch3_05_history_confusion"
+    ],
+    "summary": "【XI-H38 独立隐藏观测】于外围记录到【深谷外围封存黑匣抄件】（档案编号第10席，不代表真实排名或实力）。现场特征：黑匣周边法则波动极其微弱且高度稳定；记录缺失：匣内仅余目录索引，正文卷轴不知所踪；历史矛盾：目录所列异常分类与现有六类体系存在无法消弭的分歧。",
+    "narrative": "在独立观测点勘测【深谷外围封存黑匣抄件】并记录环境特征（黑匣周边法则波动极其微弱且高度稳定）；录入《上苍史录》并保留记录缺失（匣内仅余目录索引，正文卷轴不知所踪）与历史矛盾（目录所列异常分类与现有六类体系存在无法消弭的分歧），绝不与其他席位合并。在线完成节点 node_xi_h38_weird_emperor_seat_10 调查并写入独立历史线索 clue_xi_h38_weird_emperor_seat_10。",
+    "rewards": {
+      "cultivationXp": 2500000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_weird_mist_crystal",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h38_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h38_weird_emperor_seat_10"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h39_weird_ancestor_seat_01",
+    "mapId": "xi_m14_beyond_shore_wilds",
+    "title": "XI-H39 · 诡异始祖第1席外围观测点",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch4_02_beyond_relics"
+    ],
+    "requiredFlags": [
+      "flag_xi_e10_beyond_observation_relics"
+    ],
+    "summary": "【XI-H39 独立隐藏观测】于外围捕获与诡异始祖相关的异常折射记录【彼岸外围高维折影残片】（第1席仅为档案编号，不代表真实排名、实力或出场顺序）。环境特征：岩台上方光影出现短暂水平拉抻，随即复原；记录缺失：原始观测仪器的校准参数彻底遗失；历史矛盾：残片标注的观测方位与后世星轨图存在显著偏角。不确认具体境界层级与具体始祖身份，不出现本体，不产生高原坐标。",
+    "narrative": "于外围观测点采集【彼岸外围高维折影残片】并记录环境特征（岩台上方光影出现短暂水平拉抻，随即复原）；独立归档并标注记录缺失（原始观测仪器的校准参数彻底遗失）与历史矛盾（残片标注的观测方位与后世星轨图存在显著偏角），明确不确认具体境界层级与始祖身份、不产生高原坐标。在线完成节点 node_xi_h39_weird_ancestor_seat_01 调查并写入独立历史线索 clue_xi_h39_weird_ancestor_seat_01。",
+    "rewards": {
+      "cultivationXp": 3200000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_seal_core_shard",
+          "count": 1
+        },
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h39_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h39_weird_ancestor_seat_01"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h40_weird_ancestor_seat_02",
+    "mapId": "xi_m14_beyond_shore_wilds",
+    "title": "XI-H40 · 诡异始祖第2席外围观测点",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch4_03_similar_echoes"
+    ],
+    "summary": "【XI-H40 独立隐藏观测】于外围捕获与诡异始祖相关的异常折射记录【彼岸静默裂隙远距回波】（第2席仅为档案编号，不代表真实排名、实力或出场顺序）。环境特征：裂隙边缘微风骤停，砂砾静止片刻后下落；记录缺失：回波起始纪年与持续跨度全部缺损；历史矛盾：两份不同年代的彼岸手记对其是否为同一异象各执一词。不确认具体境界层级与具体始祖身份，不出现本体，不产生高原坐标。",
+    "narrative": "于外围观测点采集【彼岸静默裂隙远距回波】并记录环境特征（裂隙边缘微风骤停，砂砾静止片刻后下落）；独立归档并标注记录缺失（回波起始纪年与持续跨度全部缺损）与历史矛盾（两份不同年代的彼岸手记对其是否为同一异象各执一词），明确不确认具体境界层级与始祖身份、不产生高原坐标。在线完成节点 node_xi_h40_weird_ancestor_seat_02 调查并写入独立历史线索 clue_xi_h40_weird_ancestor_seat_02。",
+    "rewards": {
+      "cultivationXp": 3200000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_seal_core_shard",
+          "count": 1
+        },
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h40_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h40_weird_ancestor_seat_02"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h41_weird_ancestor_seat_03",
+    "mapId": "xi_m14_beyond_shore_wilds",
+    "title": "XI-H41 · 诡异始祖第3席外围观测点",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch4_05_divided_history"
+    ],
+    "requiredFlags": [
+      "flag_xi_e11_three_emperors_legacy"
+    ],
+    "summary": "【XI-H41 独立隐藏观测】于外围捕获与诡异始祖相关的异常折射记录【三重遗址封存极远偏角读数】（第3席仅为档案编号，不代表真实排名、实力或出场顺序）。环境特征：石台刻痕在特定光线下浮现极淡灰线；记录缺失：读数换算公式已随残页破损而失传；历史矛盾：读数与三帝观测残页并存却不属于同一套编号体系。不确认具体境界层级与具体始祖身份，不出现本体，不产生高原坐标。",
+    "narrative": "于外围观测点采集【三重遗址封存极远偏角读数】并记录环境特征（石台刻痕在特定光线下浮现极淡灰线）；独立归档并标注记录缺失（读数换算公式已随残页破损而失传）与历史矛盾（读数与三帝观测残页并存却不属于同一套编号体系），明确不确认具体境界层级与始祖身份、不产生高原坐标。在线完成节点 node_xi_h41_weird_ancestor_seat_03 调查并写入独立历史线索 clue_xi_h41_weird_ancestor_seat_03。",
+    "rewards": {
+      "cultivationXp": 3200000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_seal_core_shard",
+          "count": 1
+        },
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h41_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h41_weird_ancestor_seat_03"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h42_weird_ancestor_seat_04",
+    "mapId": "xi_m15_endless_ferry",
+    "title": "XI-H42 · 诡异始祖第4席外围观测点",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch4_04_endless_ferry"
+    ],
+    "summary": "【XI-H42 独立隐藏观测】于外围捕获与诡异始祖相关的异常折射记录【失落渡站断代暗潮间接读数】（第4席仅为档案编号，不代表真实排名、实力或出场顺序）。环境特征：渡口雾面出现极缓的长周期涟漪；记录缺失：中段数个纪元的渡站日志完全断档；历史矛盾：间接读数暗示外围曾有异常潮汐，但未见对应战史记载。不确认具体境界层级与具体始祖身份，不出现本体，不产生高原坐标。",
+    "narrative": "于外围观测点采集【失落渡站断代暗潮间接读数】并记录环境特征（渡口雾面出现极缓的长周期涟漪）；独立归档并标注记录缺失（中段数个纪元的渡站日志完全断档）与历史矛盾（间接读数暗示外围曾有异常潮汐，但未见对应战史记载），明确不确认具体境界层级与始祖身份、不产生高原坐标。在线完成节点 node_xi_h42_weird_ancestor_seat_04 调查并写入独立历史线索 clue_xi_h42_weird_ancestor_seat_04。",
+    "rewards": {
+      "cultivationXp": 3200000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_seal_core_shard",
+          "count": 1
+        },
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h42_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h42_weird_ancestor_seat_04"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h43_weird_ancestor_seat_05",
+    "mapId": "xi_m15_endless_ferry",
+    "title": "XI-H43 · 诡异始祖第5席外围观测点",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch4_05_divided_history"
+    ],
+    "requiredFlags": [
+      "flag_xi_e11_three_emperors_legacy"
+    ],
+    "summary": "【XI-H43 独立隐藏观测】于外围捕获与诡异始祖相关的异常折射记录【古渡深层信匣未名压迫残录】（第5席仅为档案编号，不代表真实排名、实力或出场顺序）。环境特征：信匣开启瞬间周遭灯焰微伏，随即平稳；记录缺失：记录者未留下任何实体形态或名号描述；历史矛盾：前代注释将其视为自然衰变，后世批注则怀疑存在外围折射。不确认具体境界层级与具体始祖身份，不出现本体，不产生高原坐标。",
+    "narrative": "于外围观测点采集【古渡深层信匣未名压迫残录】并记录环境特征（信匣开启瞬间周遭灯焰微伏，随即平稳）；独立归档并标注记录缺失（记录者未留下任何实体形态或名号描述）与历史矛盾（前代注释将其视为自然衰变，后世批注则怀疑存在外围折射），明确不确认具体境界层级与始祖身份、不产生高原坐标。在线完成节点 node_xi_h43_weird_ancestor_seat_05 调查并写入独立历史线索 clue_xi_h43_weird_ancestor_seat_05。",
+    "rewards": {
+      "cultivationXp": 3200000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_seal_core_shard",
+          "count": 1
+        },
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h43_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h43_weird_ancestor_seat_05"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h44_weird_ancestor_seat_06",
+    "mapId": "xi_m14_beyond_shore_wilds",
+    "title": "XI-H44 · 诡异始祖第6席外围观测点",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch4_05_divided_history"
+    ],
+    "requiredFlags": [
+      "flag_xi_e11_three_emperors_legacy"
+    ],
+    "summary": "【XI-H44 独立隐藏观测】于外围捕获与诡异始祖相关的异常折射记录【彼岸断层『空间法则远距碾平』静态残影】（第6席仅为档案编号，不代表真实排名、实力或出场顺序）。环境特征：断层岩面光滑如镜，无任何常规兵戈凿痕；记录缺失：残影形成年代与衰减过程记录缺失；历史矛盾：残影特征远异于常规仙帝战痕，但无法确认具体境界层级与归属。不确认具体境界层级与具体始祖身份，不出现本体，不产生高原坐标。",
+    "narrative": "于外围观测点采集【彼岸断层『空间法则远距碾平』静态残影】并记录环境特征（断层岩面光滑如镜，无任何常规兵戈凿痕）；独立归档并标注记录缺失（残影形成年代与衰减过程记录缺失）与历史矛盾（残影特征远异于常规仙帝战痕，但无法确认具体境界层级与归属），明确不确认具体境界层级与始祖身份、不产生高原坐标。在线完成节点 node_xi_h44_weird_ancestor_seat_06 调查并写入独立历史线索 clue_xi_h44_weird_ancestor_seat_06。",
+    "rewards": {
+      "cultivationXp": 3200000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_seal_core_shard",
+          "count": 1
+        },
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h44_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h44_weird_ancestor_seat_06"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h45_weird_ancestor_seat_07",
+    "mapId": "xi_m15_endless_ferry",
+    "title": "XI-H45 · 诡异始祖第7席外围观测点",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch4_04_endless_ferry"
+    ],
+    "summary": "【XI-H45 独立隐藏观测】于外围捕获与诡异始祖相关的异常折射记录【古渡深层记录匣『纪元更迭暗潮异常加速』间接读数】（第7席仅为档案编号，不代表真实排名、实力或出场顺序）。环境特征：渡站石柱铭文在读档时出现轻微相位错位；记录缺失：原始采集站点早已毁坏，仅存转抄摘要；历史矛盾：不同渡站抄本对暗潮加速幅度的记载存在无法消除的出入。不确认具体境界层级与具体始祖身份，不出现本体，不产生高原坐标。",
+    "narrative": "于外围观测点采集【古渡深层记录匣『纪元更迭暗潮异常加速』间接读数】并记录环境特征（渡站石柱铭文在读档时出现轻微相位错位）；独立归档并标注记录缺失（原始采集站点早已毁坏，仅存转抄摘要）与历史矛盾（不同渡站抄本对暗潮加速幅度的记载存在无法消除的出入），明确不确认具体境界层级与始祖身份、不产生高原坐标。在线完成节点 node_xi_h45_weird_ancestor_seat_07 调查并写入独立历史线索 clue_xi_h45_weird_ancestor_seat_07。",
+    "rewards": {
+      "cultivationXp": 3200000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_seal_core_shard",
+          "count": 1
+        },
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h45_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h45_weird_ancestor_seat_07"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
 ];
 
 export const VOLUME11_HISTORICAL_CLUES: HistoricalClueDefinition[] = [
@@ -6040,6 +7573,977 @@ export const VOLUME11_HISTORICAL_CLUES: HistoricalClueDefinition[] = [
     relatedCharacterIds: [],
     grantsPlotFlag: 'flag_xi_clue_m16_plateau_coords',
     rewardCultivationXp: 6.0e15,
+  },
+  // =========================================================================
+  // Stage XI-17-P2-F2: Ch3 & Ch4 44 Historical Clues (13 Side + 31 Hidden)
+  // =========================================================================
+  {
+    "id": "clue_xi_s14_prewar_frontline",
+    "title": "断天残阵双层筑年考",
+    "mapId": "xi_m10_broken_heaven_battlefield",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S14】断天古战场外壕底层石基铭文早于黑暗大战主体纪年，中层则为战时仓促补筑。",
+    "discoveryText": "【直接记录】断天古战场外壕底层石基铭文早于黑暗大战主体纪年，中层则为战时仓促补筑。【间接佐证】底层阵纹工艺更接近早期外围观测与防御体系。【历史推断】古战场在黑暗战争爆发前便已存在古旧防御遗迹。【未知留白】最早修筑底层防线的建造者身份尚未查明。",
+    "originalEvidence": "断天古战场外壕底层石基铭文早于黑暗大战主体纪年，中层则为战时仓促补筑。",
+    "initialInterpretation": "古战场在黑暗战争爆发前便已存在古旧防御遗迹。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "最早修筑底层防线的建造者身份尚未查明。"
+    ],
+    "directRecord": "断天古战场外壕底层石基铭文早于黑暗大战主体纪年，中层则为战时仓促补筑。",
+    "indirectEvidence": "底层阵纹工艺更接近早期外围观测与防御体系。",
+    "historicalInference": "古战场在黑暗战争爆发前便已存在古旧防御遗迹。",
+    "unknownInfo": "最早修筑底层防线的建造者身份尚未查明。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1400000000000000
+  },
+  {
+    "id": "clue_xi_s15_mist_separation",
+    "title": "黑雾边境双态残雾分辨录",
+    "mapId": "xi_m11_black_mist_border",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S15】北哨录得活性黑暗侵蚀残波，南哨则仅见普通战后焦雾与环境扰动。",
+    "discoveryText": "【直接记录】北哨录得活性黑暗侵蚀残波，南哨则仅见普通战后焦雾与环境扰动。【间接佐证】两类雾气在频谱与衰减周期上截然不同。【历史推断】不能把黑雾边境的全部雾霭笼统归为黑暗侵蚀。【未知留白】南哨环境扰动的持续源头仍待后续跨区比对。",
+    "originalEvidence": "北哨录得活性黑暗侵蚀残波，南哨则仅见普通战后焦雾与环境扰动。",
+    "initialInterpretation": "不能把黑雾边境的全部雾霭笼统归为黑暗侵蚀。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "南哨环境扰动的持续源头仍待后续跨区比对。"
+    ],
+    "directRecord": "北哨录得活性黑暗侵蚀残波，南哨则仅见普通战后焦雾与环境扰动。",
+    "indirectEvidence": "两类雾气在频谱与衰减周期上截然不同。",
+    "historicalInference": "不能把黑雾边境的全部雾霭笼统归为黑暗侵蚀。",
+    "unknownInfo": "南哨环境扰动的持续源头仍待后续跨区比对。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1400000000000000
+  },
+  {
+    "id": "clue_xi_s16_alloy_chronology",
+    "title": "万骨遗器材质断代清册",
+    "mapId": "xi_m12_myriad_bones_plain",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S16】断兵坑出土兵器符合战争年代冶炼特征，但混杂的数块青灰构件采用完全不同的冷锻阵纹。",
+    "discoveryText": "【直接记录】断兵坑出土兵器符合战争年代冶炼特征，但混杂的数块青灰构件采用完全不同的冷锻阵纹。【间接佐证】公输朔鉴定非战时构件与黑暗侵蚀无化学反应痕迹。【历史推断】万骨战原叠压了战争遗骸与非战争时期的古器残片。【未知留白】青灰构件原属哪一古代文明尚无直接铭文佐证。",
+    "originalEvidence": "断兵坑出土兵器符合战争年代冶炼特征，但混杂的数块青灰构件采用完全不同的冷锻阵纹。",
+    "initialInterpretation": "万骨战原叠压了战争遗骸与非战争时期的古器残片。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "青灰构件原属哪一古代文明尚无直接铭文佐证。"
+    ],
+    "directRecord": "断兵坑出土兵器符合战争年代冶炼特征，但混杂的数块青灰构件采用完全不同的冷锻阵纹。",
+    "indirectEvidence": "公输朔鉴定非战时构件与黑暗侵蚀无化学反应痕迹。",
+    "historicalInference": "万骨战原叠压了战争遗骸与非战争时期的古器残片。",
+    "unknownInfo": "青灰构件原属哪一古代文明尚无直接铭文佐证。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1400000000000000
+  },
+  {
+    "id": "clue_xi_s17_triad_collateral",
+    "title": "界海三巨头外围旁证摘录",
+    "mapId": "xi_m10_broken_heaven_battlefield",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S17】收录屠夫、养鸡的、卖假药的三处独立外围见证抄件，各自记录不同年代的战域异象。",
+    "discoveryText": "【直接记录】收录屠夫、养鸡的、卖假药的三处独立外围见证抄件，各自记录不同年代的战域异象。【间接佐证】三份旁证口径独立且互不隶属，分别指向各自的独立隐藏事件入口。【历史推断】即使曾亲历界海沧桑的强者，亦未将全部异常归结于单一战争。【未知留白】三位前辈各自的完整行踪与原著未公开过往仍保持留白。",
+    "originalEvidence": "收录屠夫、养鸡的、卖假药的三处独立外围见证抄件，各自记录不同年代的战域异象。",
+    "initialInterpretation": "即使曾亲历界海沧桑的强者，亦未将全部异常归结于单一战争。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "三位前辈各自的完整行踪与原著未公开过往仍保持留白。"
+    ],
+    "directRecord": "收录屠夫、养鸡的、卖假药的三处独立外围见证抄件，各自记录不同年代的战域异象。",
+    "indirectEvidence": "三份旁证口径独立且互不隶属，分别指向各自的独立隐藏事件入口。",
+    "historicalInference": "即使曾亲历界海沧桑的强者，亦未将全部异常归结于单一战争。",
+    "unknownInfo": "三位前辈各自的完整行踪与原著未公开过往仍保持留白。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1400000000000000
+  },
+  {
+    "id": "clue_xi_s18_misattribution_audit",
+    "title": "错归黑暗旧档勘误表",
+    "mapId": "xi_m12_myriad_bones_plain",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S18】三份被后世统标为『黑暗动乱遗录』的旧档中，两份缺少任何黑暗法则残留与战时纪年。",
+    "discoveryText": "【直接记录】三份被后世统标为『黑暗动乱遗录』的旧档中，两份缺少任何黑暗法则残留与战时纪年。【间接佐证】宁微以原始刻痕校勘后恢复其『成因未明』原始标签。【历史推断】后世史官习惯将难以解释的异常一并归咎于黑暗战争，造成了历史混淆。【未知留白】这两份旧档所记异象的真实触发年代仍待查考。",
+    "originalEvidence": "三份被后世统标为『黑暗动乱遗录』的旧档中，两份缺少任何黑暗法则残留与战时纪年。",
+    "initialInterpretation": "后世史官习惯将难以解释的异常一并归咎于黑暗战争，造成了历史混淆。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "这两份旧档所记异象的真实触发年代仍待查考。"
+    ],
+    "directRecord": "三份被后世统标为『黑暗动乱遗录』的旧档中，两份缺少任何黑暗法则残留与战时纪年。",
+    "indirectEvidence": "宁微以原始刻痕校勘后恢复其『成因未明』原始标签。",
+    "historicalInference": "后世史官习惯将难以解释的异常一并归咎于黑暗战争，造成了历史混淆。",
+    "unknownInfo": "这两份旧档所记异象的真实触发年代仍待查考。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1400000000000000
+  },
+  {
+    "id": "clue_xi_s19_silence_frequency",
+    "title": "永寂深谷静默测频报告",
+    "mapId": "xi_m13_eternal_silence_valley",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S19】东西两壁测频桩录得稳定的低频静默脉动，与黑暗侵蚀的高频噪波完全正交。",
+    "discoveryText": "【直接记录】东西两壁测频桩录得稳定的低频静默脉动，与黑暗侵蚀的高频噪波完全正交。【间接佐证】该脉动可作为跨地图探索链 XI-X04 与 XI-X05 的辅助参考读数。【历史推断】永寂深谷深处存在独立于黑暗战争体系之外的异常背景音。【未知留白】低频静默脉动的发源方位尚无法仅靠深谷单点测定。",
+    "originalEvidence": "东西两壁测频桩录得稳定的低频静默脉动，与黑暗侵蚀的高频噪波完全正交。",
+    "initialInterpretation": "永寂深谷深处存在独立于黑暗战争体系之外的异常背景音。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "低频静默脉动的发源方位尚无法仅靠深谷单点测定。"
+    ],
+    "directRecord": "东西两壁测频桩录得稳定的低频静默脉动，与黑暗侵蚀的高频噪波完全正交。",
+    "indirectEvidence": "该脉动可作为跨地图探索链 XI-X04 与 XI-X05 的辅助参考读数。",
+    "historicalInference": "永寂深谷深处存在独立于黑暗战争体系之外的异常背景音。",
+    "unknownInfo": "低频静默脉动的发源方位尚无法仅靠深谷单点测定。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1400000000000000
+  },
+  {
+    "id": "clue_xi_s20_scar_loot_ledger",
+    "title": "蚀痕会战原盗掘清册",
+    "mapId": "xi_m13_eternal_silence_valley",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S20】追回的封存碑刻匣仅载录外围战原遗物清点，未见任何与诡异高原核心相关的指令。",
+    "discoveryText": "【直接记录】追回的封存碑刻匣仅载录外围战原遗物清点，未见任何与诡异高原核心相关的指令。【间接佐证】证实蚀痕会在第三篇仅为逐利与滥用异常的原创对立势力。【历史推断】清剿外围盗掘有效保全了深谷原始碑文，避免史料被篡改。【未知留白】蚀痕会残余流向已延伸至彼岸荒域与无尽古渡。",
+    "originalEvidence": "追回的封存碑刻匣仅载录外围战原遗物清点，未见任何与诡异高原核心相关的指令。",
+    "initialInterpretation": "清剿外围盗掘有效保全了深谷原始碑文，避免史料被篡改。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "蚀痕会残余流向已延伸至彼岸荒域与无尽古渡。"
+    ],
+    "directRecord": "追回的封存碑刻匣仅载录外围战原遗物清点，未见任何与诡异高原核心相关的指令。",
+    "indirectEvidence": "证实蚀痕会在第三篇仅为逐利与滥用异常的原创对立势力。",
+    "historicalInference": "清剿外围盗掘有效保全了深谷原始碑文，避免史料被篡改。",
+    "unknownInfo": "蚀痕会残余流向已延伸至彼岸荒域与无尽古渡。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1400000000000000
+  },
+  {
+    "id": "clue_xi_s21_beyond_survey_map",
+    "title": "彼岸三基座星轨测绘图",
+    "mapId": "xi_m14_beyond_shore_wilds",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S21】三处外围观测基座的星轨读数呈扇形张开，均用于捕捉远方异常波动而非导航定位。",
+    "discoveryText": "【直接记录】三处外围观测基座的星轨读数呈扇形张开，均用于捕捉远方异常波动而非导航定位。【间接佐证】公输朔校验基座倾角确认其覆盖范围止于外围过渡带。【历史推断】彼岸荒域的古代观测布局具备多点交叉校验能力。【未知留白】星轨读数尽头并无具体高原坐标信息。",
+    "originalEvidence": "三处外围观测基座的星轨读数呈扇形张开，均用于捕捉远方异常波动而非导航定位。",
+    "initialInterpretation": "彼岸荒域的古代观测布局具备多点交叉校验能力。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "星轨读数尽头并无具体高原坐标信息。"
+    ],
+    "directRecord": "三处外围观测基座的星轨读数呈扇形张开，均用于捕捉远方异常波动而非导航定位。",
+    "indirectEvidence": "公输朔校验基座倾角确认其覆盖范围止于外围过渡带。",
+    "historicalInference": "彼岸荒域的古代观测布局具备多点交叉校验能力。",
+    "unknownInfo": "星轨读数尽头并无具体高原坐标信息。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1800000000000000
+  },
+  {
+    "id": "clue_xi_s22_ferry_beacon_log",
+    "title": "古渡传讯信标重启日志",
+    "mapId": "xi_m15_endless_ferry",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S22】重启后的信标仅能收发跨区域观测档案索引，不含任何逆转时间或传送活体的阵法结构。",
+    "discoveryText": "【直接记录】重启后的信标仅能收发跨区域观测档案索引，不含任何逆转时间或传送活体的阵法结构。【间接佐证】可为 XI-S26 跨界回响校频与 XI-H45 独立观测提供外围读数基准。【历史推断】进一步证实无尽古渡是跨区域信息传递与资料汇集设施，而非时间通道。【未知留白】信标中断前的最后一组远距回执来源已缺损。",
+    "originalEvidence": "重启后的信标仅能收发跨区域观测档案索引，不含任何逆转时间或传送活体的阵法结构。",
+    "initialInterpretation": "进一步证实无尽古渡是跨区域信息传递与资料汇集设施，而非时间通道。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "信标中断前的最后一组远距回执来源已缺损。"
+    ],
+    "directRecord": "重启后的信标仅能收发跨区域观测档案索引，不含任何逆转时间或传送活体的阵法结构。",
+    "indirectEvidence": "可为 XI-S26 跨界回响校频与 XI-H45 独立观测提供外围读数基准。",
+    "historicalInference": "进一步证实无尽古渡是跨区域信息传递与资料汇集设施，而非时间通道。",
+    "unknownInfo": "信标中断前的最后一组远距回执来源已缺损。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1800000000000000
+  },
+  {
+    "id": "clue_xi_s23_lost_observer_notes",
+    "title": "失落观测者上下残卷合抄",
+    "mapId": "xi_m14_beyond_shore_wilds",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S23】上下两卷记录了早于黑暗战争的外围观测心得，其纪年与后世三帝残页存在可印证之处，亦有两处无法消除的年代矛盾。",
+    "discoveryText": "【直接记录】上下两卷记录了早于黑暗战争的外围观测心得，其纪年与后世三帝残页存在可印证之处，亦有两处无法消除的年代矛盾。【间接佐证】宁微完整保留原文与矛盾批注，拒绝强行抹平分歧。【历史推断】不同纪元确有彼此独立的观测者记录过相似的外围回响。【未知留白】无名观测者的真实时代与后续去向完全留白。",
+    "originalEvidence": "上下两卷记录了早于黑暗战争的外围观测心得，其纪年与后世三帝残页存在可印证之处，亦有两处无法消除的年代矛盾。",
+    "initialInterpretation": "不同纪元确有彼此独立的观测者记录过相似的外围回响。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "无名观测者的真实时代与后续去向完全留白。"
+    ],
+    "directRecord": "上下两卷记录了早于黑暗战争的外围观测心得，其纪年与后世三帝残页存在可印证之处，亦有两处无法消除的年代矛盾。",
+    "indirectEvidence": "宁微完整保留原文与矛盾批注，拒绝强行抹平分歧。",
+    "historicalInference": "不同纪元确有彼此独立的观测者记录过相似的外围回响。",
+    "unknownInfo": "无名观测者的真实时代与后续去向完全留白。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1800000000000000
+  },
+  {
+    "id": "clue_xi_s24_pollen_outer_remnant",
+    "title": "高原之外花粉灵质外围样本",
+    "mapId": "xi_m14_beyond_shore_wilds",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S24】在彼岸荒域外围边界采集到微弱枯败花粉道韵，与 M15 花粉帝旧史封存匣高度吻合。",
+    "discoveryText": "【直接记录】在彼岸荒域外围边界采集到微弱枯败花粉道韵，与 M15 花粉帝旧史封存匣高度吻合。【间接佐证】样本严格位于高原之外，与三帝观测活动在年代和性质上完全独立。【历史推断】佐证花粉帝曾主动进攻诡异高原并陨落于高原之外的原著史实。【未知留白】绝不补写花粉帝在高原内部的未公开经历，亦不含高原坐标。",
+    "originalEvidence": "在彼岸荒域外围边界采集到微弱枯败花粉道韵，与 M15 花粉帝旧史封存匣高度吻合。",
+    "initialInterpretation": "佐证花粉帝曾主动进攻诡异高原并陨落于高原之外的原著史实。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "绝不补写花粉帝在高原内部的未公开经历，亦不含高原坐标。"
+    ],
+    "directRecord": "在彼岸荒域外围边界采集到微弱枯败花粉道韵，与 M15 花粉帝旧史封存匣高度吻合。",
+    "indirectEvidence": "样本严格位于高原之外，与三帝观测活动在年代和性质上完全独立。",
+    "historicalInference": "佐证花粉帝曾主动进攻诡异高原并陨落于高原之外的原著史实。",
+    "unknownInfo": "绝不补写花粉帝在高原内部的未公开经历，亦不含高原坐标。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1800000000000000
+  },
+  {
+    "id": "clue_xi_s25_ferry_manifest_rescue",
+    "title": "古渡封存清单抢救纪要",
+    "mapId": "xi_m15_endless_ferry",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S25】蚀痕会遗弃的封存清单显示其人员在第四篇已大幅溃散，未能破解古渡深层档案。",
+    "discoveryText": "【直接记录】蚀痕会遗弃的封存清单显示其人员在第四篇已大幅溃散，未能破解古渡深层档案。【间接佐证】抢救回的储物阵台仅保存常规跨区资料转运账册。【历史推断】为第五篇 XI-S30 蚀痕会残档清理提供前置背景衔接。【未知留白】蚀痕会残余最后去向留待第五篇收束。",
+    "originalEvidence": "蚀痕会遗弃的封存清单显示其人员在第四篇已大幅溃散，未能破解古渡深层档案。",
+    "initialInterpretation": "为第五篇 XI-S30 蚀痕会残档清理提供前置背景衔接。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "蚀痕会残余最后去向留待第五篇收束。"
+    ],
+    "directRecord": "蚀痕会遗弃的封存清单显示其人员在第四篇已大幅溃散，未能破解古渡深层档案。",
+    "indirectEvidence": "抢救回的储物阵台仅保存常规跨区资料转运账册。",
+    "historicalInference": "为第五篇 XI-S30 蚀痕会残档清理提供前置背景衔接。",
+    "unknownInfo": "蚀痕会残余最后去向留待第五篇收束。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1800000000000000
+  },
+  {
+    "id": "clue_xi_s26_cross_boundary_tuning",
+    "title": "彼岸—古渡跨界校频对照表",
+    "mapId": "xi_m15_endless_ferry",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S26】借助重启后的古渡信标，测得 M14 与 M15 两处异常波动存在稳定相位谐振，但亦保留三处无法对齐的频差。",
+    "discoveryText": "【直接记录】借助重启后的古渡信标，测得 M14 与 M15 两处异常波动存在稳定相位谐振，但亦保留三处无法对齐的频差。【间接佐证】离战即清空一切临时扰动，零永久侵蚀、零离线污染。【历史推断】证实不同区域观测记录确有可相互印证的深层联系，同时保留未解矛盾。【未知留白】校频结果严格止步于外围对照，绝不产出诡异高原坐标。",
+    "originalEvidence": "借助重启后的古渡信标，测得 M14 与 M15 两处异常波动存在稳定相位谐振，但亦保留三处无法对齐的频差。",
+    "initialInterpretation": "证实不同区域观测记录确有可相互印证的深层联系，同时保留未解矛盾。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "校频结果严格止步于外围对照，绝不产出诡异高原坐标。"
+    ],
+    "directRecord": "借助重启后的古渡信标，测得 M14 与 M15 两处异常波动存在稳定相位谐振，但亦保留三处无法对齐的频差。",
+    "indirectEvidence": "离战即清空一切临时扰动，零永久侵蚀、零离线污染。",
+    "historicalInference": "证实不同区域观测记录确有可相互印证的深层联系，同时保留未解矛盾。",
+    "unknownInfo": "校频结果严格止步于外围对照，绝不产出诡异高原坐标。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1800000000000000
+  },
+  {
+    "id": "clue_xi_h11_butcher_record",
+    "title": "屠夫界海旧痕独立档案",
+    "mapId": "xi_m10_broken_heaven_battlefield",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H11】于 xi_m10_broken_heaven_battlefield 独立调查点【断天外围屠刀刻痕碑】录得的原始外围历史观测证据。",
+    "discoveryText": "【直接记录】于 xi_m10_broken_heaven_battlefield 独立调查点【断天外围屠刀刻痕碑】录得的原始外围历史观测证据。【间接佐证】与 屠夫 相关的独立历史痕迹，不与其他任何隐藏事件共享状态。【历史推断】提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。【未知留白】原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。",
+    "originalEvidence": "于 xi_m10_broken_heaven_battlefield 独立调查点【断天外围屠刀刻痕碑】录得的原始外围历史观测证据。",
+    "initialInterpretation": "提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。"
+    ],
+    "directRecord": "于 xi_m10_broken_heaven_battlefield 独立调查点【断天外围屠刀刻痕碑】录得的原始外围历史观测证据。",
+    "indirectEvidence": "与 屠夫 相关的独立历史痕迹，不与其他任何隐藏事件共享状态。",
+    "historicalInference": "提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。",
+    "unknownInfo": "原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1400000000000000
+  },
+  {
+    "id": "clue_xi_h12_chicken_keeper_record",
+    "title": "养鸡的战原遗语独立档案",
+    "mapId": "xi_m11_black_mist_border",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H12】于 xi_m11_black_mist_border 独立调查点【黑雾边境旧炉残语石】录得的原始外围历史观测证据。",
+    "discoveryText": "【直接记录】于 xi_m11_black_mist_border 独立调查点【黑雾边境旧炉残语石】录得的原始外围历史观测证据。【间接佐证】与 养鸡的 相关的独立历史痕迹，不与其他任何隐藏事件共享状态。【历史推断】提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。【未知留白】原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。",
+    "originalEvidence": "于 xi_m11_black_mist_border 独立调查点【黑雾边境旧炉残语石】录得的原始外围历史观测证据。",
+    "initialInterpretation": "提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。"
+    ],
+    "directRecord": "于 xi_m11_black_mist_border 独立调查点【黑雾边境旧炉残语石】录得的原始外围历史观测证据。",
+    "indirectEvidence": "与 养鸡的 相关的独立历史痕迹，不与其他任何隐藏事件共享状态。",
+    "historicalInference": "提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。",
+    "unknownInfo": "原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1400000000000000
+  },
+  {
+    "id": "clue_xi_h13_medicine_seller_record",
+    "title": "卖假药的残药旧账独立档案",
+    "mapId": "xi_m12_myriad_bones_plain",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H13】于 xi_m12_myriad_bones_plain 独立调查点【万骨战原古药匣残迹】录得的原始外围历史观测证据。",
+    "discoveryText": "【直接记录】于 xi_m12_myriad_bones_plain 独立调查点【万骨战原古药匣残迹】录得的原始外围历史观测证据。【间接佐证】与 卖假药的 相关的独立历史痕迹，不与其他任何隐藏事件共享状态。【历史推断】提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。【未知留白】原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。",
+    "originalEvidence": "于 xi_m12_myriad_bones_plain 独立调查点【万骨战原古药匣残迹】录得的原始外围历史观测证据。",
+    "initialInterpretation": "提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。"
+    ],
+    "directRecord": "于 xi_m12_myriad_bones_plain 独立调查点【万骨战原古药匣残迹】录得的原始外围历史观测证据。",
+    "indirectEvidence": "与 卖假药的 相关的独立历史痕迹，不与其他任何隐藏事件共享状态。",
+    "historicalInference": "提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。",
+    "unknownInfo": "原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1400000000000000
+  },
+  {
+    "id": "clue_xi_h14_willow_god_record",
+    "title": "柳神战场留影独立档案",
+    "mapId": "xi_m10_broken_heaven_battlefield",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H14】于 xi_m10_broken_heaven_battlefield 独立调查点【断天焦土枯荣柳枝留影点】录得的原始外围历史观测证据。",
+    "discoveryText": "【直接记录】于 xi_m10_broken_heaven_battlefield 独立调查点【断天焦土枯荣柳枝留影点】录得的原始外围历史观测证据。【间接佐证】与 柳神 相关的独立历史痕迹，不与其他任何隐藏事件共享状态。【历史推断】提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。【未知留白】原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。",
+    "originalEvidence": "于 xi_m10_broken_heaven_battlefield 独立调查点【断天焦土枯荣柳枝留影点】录得的原始外围历史观测证据。",
+    "initialInterpretation": "提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。"
+    ],
+    "directRecord": "于 xi_m10_broken_heaven_battlefield 独立调查点【断天焦土枯荣柳枝留影点】录得的原始外围历史观测证据。",
+    "indirectEvidence": "与 柳神 相关的独立历史痕迹，不与其他任何隐藏事件共享状态。",
+    "historicalInference": "提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。",
+    "unknownInfo": "原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1400000000000000
+  },
+  {
+    "id": "clue_xi_h15_small_pagoda_record",
+    "title": "小塔器物回响独立档案",
+    "mapId": "xi_m10_broken_heaven_battlefield",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H15】于 xi_m10_broken_heaven_battlefield 独立调查点【断天古塔裂纹回响石台】录得的原始外围历史观测证据。",
+    "discoveryText": "【直接记录】于 xi_m10_broken_heaven_battlefield 独立调查点【断天古塔裂纹回响石台】录得的原始外围历史观测证据。【间接佐证】与 小塔 相关的独立历史痕迹，不与其他任何隐藏事件共享状态。【历史推断】提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。【未知留白】原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。",
+    "originalEvidence": "于 xi_m10_broken_heaven_battlefield 独立调查点【断天古塔裂纹回响石台】录得的原始外围历史观测证据。",
+    "initialInterpretation": "提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。"
+    ],
+    "directRecord": "于 xi_m10_broken_heaven_battlefield 独立调查点【断天古塔裂纹回响石台】录得的原始外围历史观测证据。",
+    "indirectEvidence": "与 小塔 相关的独立历史痕迹，不与其他任何隐藏事件共享状态。",
+    "historicalInference": "提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。",
+    "unknownInfo": "原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1400000000000000
+  },
+  {
+    "id": "clue_xi_h16_mieshi_record",
+    "title": "灭世老人黑暗源流独立档案",
+    "mapId": "xi_m12_myriad_bones_plain",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H16】万骨战原残碑录有提及灭世老人与黑暗力量关联的零星外围词句。",
+    "discoveryText": "【直接记录】万骨战原残碑录有提及灭世老人与黑暗力量关联的零星外围词句。【间接佐证】残碑周边残留高阶黑暗法则余波，年代刻度已模糊。【历史推断】灭世老人与黑暗动乱历史脉络存在关联，但具体渊源仍属待考证内容。【未知留白】灭世老人接触黑暗力量的确切时间、先后顺序与原著未明之具体经过均保持未知。",
+    "originalEvidence": "万骨战原残碑录有提及灭世老人与黑暗力量关联的零星外围词句。",
+    "initialInterpretation": "灭世老人与黑暗动乱历史脉络存在关联，但具体渊源仍属待考证内容。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "灭世老人接触黑暗力量的确切时间、先后顺序与原著未明之具体经过均保持未知。"
+    ],
+    "directRecord": "万骨战原残碑录有提及灭世老人与黑暗力量关联的零星外围词句。",
+    "indirectEvidence": "残碑周边残留高阶黑暗法则余波，年代刻度已模糊。",
+    "historicalInference": "灭世老人与黑暗动乱历史脉络存在关联，但具体渊源仍属待考证内容。",
+    "unknownInfo": "灭世老人接触黑暗力量的确切时间、先后顺序与原著未明之具体经过均保持未知。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1400000000000000
+  },
+  {
+    "id": "clue_xi_h17_cangdi_record",
+    "title": "苍帝异域遗痕独立档案",
+    "mapId": "xi_m11_black_mist_border",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H17】黑雾边境断碑保留提及苍帝名号与黑暗侵蚀传闻的残缺注记。",
+    "discoveryText": "【直接记录】黑雾边境断碑保留提及苍帝名号与黑暗侵蚀传闻的残缺注记。【间接佐证】碑面阵纹呈现外围封存特征，未能证实其与早期界域演变的直接因果。【历史推断】苍帝在黑暗战争旧史中占据重要位置，但相关界域起源传说仍属待考证内容。【未知留白】苍帝与异域起源相关的具体历史过程及原著未明细节均严格留白。",
+    "originalEvidence": "黑雾边境断碑保留提及苍帝名号与黑暗侵蚀传闻的残缺注记。",
+    "initialInterpretation": "苍帝在黑暗战争旧史中占据重要位置，但相关界域起源传说仍属待考证内容。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "苍帝与异域起源相关的具体历史过程及原著未明细节均严格留白。"
+    ],
+    "directRecord": "黑雾边境断碑保留提及苍帝名号与黑暗侵蚀传闻的残缺注记。",
+    "indirectEvidence": "碑面阵纹呈现外围封存特征，未能证实其与早期界域演变的直接因果。",
+    "historicalInference": "苍帝在黑暗战争旧史中占据重要位置，但相关界域起源传说仍属待考证内容。",
+    "unknownInfo": "苍帝与异域起源相关的具体历史过程及原著未明细节均严格留白。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1400000000000000
+  },
+  {
+    "id": "clue_xi_h18_hongdi_record",
+    "title": "鸿帝仙域遗痕独立档案",
+    "mapId": "xi_m12_myriad_bones_plain",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H18】万骨战原西侧断碑录有提及鸿帝与黑暗动乱传闻的外围对照摘录。",
+    "discoveryText": "【直接记录】万骨战原西侧断碑录有提及鸿帝与黑暗动乱传闻的外围对照摘录。【间接佐证】残碑历法存在多处涂改与断层，无法作为界域开创史的直接依据。【历史推断】鸿帝与黑暗动乱旧史存在交集，但涉及仙域早期历史的传闻仍属待考证内容。【未知留白】鸿帝与仙域起源相关的具体历史过程及原著未明细节均严格留白。",
+    "originalEvidence": "万骨战原西侧断碑录有提及鸿帝与黑暗动乱传闻的外围对照摘录。",
+    "initialInterpretation": "鸿帝与黑暗动乱旧史存在交集，但涉及仙域早期历史的传闻仍属待考证内容。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "鸿帝与仙域起源相关的具体历史过程及原著未明细节均严格留白。"
+    ],
+    "directRecord": "万骨战原西侧断碑录有提及鸿帝与黑暗动乱传闻的外围对照摘录。",
+    "indirectEvidence": "残碑历法存在多处涂改与断层，无法作为界域开创史的直接依据。",
+    "historicalInference": "鸿帝与黑暗动乱旧史存在交集，但涉及仙域早期历史的传闻仍属待考证内容。",
+    "unknownInfo": "鸿帝与仙域起源相关的具体历史过程及原著未明细节均严格留白。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1400000000000000
+  },
+  {
+    "id": "clue_xi_h19_yudi_record",
+    "title": "羽帝战场印记独立档案",
+    "mapId": "xi_m10_broken_heaven_battlefield",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H19】于 xi_m10_broken_heaven_battlefield 独立调查点【断天古战场羽帝战痕残柱】录得的原始外围历史观测证据。",
+    "discoveryText": "【直接记录】于 xi_m10_broken_heaven_battlefield 独立调查点【断天古战场羽帝战痕残柱】录得的原始外围历史观测证据。【间接佐证】与 羽帝 相关的独立历史痕迹，不与其他任何隐藏事件共享状态。【历史推断】提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。【未知留白】原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。",
+    "originalEvidence": "于 xi_m10_broken_heaven_battlefield 独立调查点【断天古战场羽帝战痕残柱】录得的原始外围历史观测证据。",
+    "initialInterpretation": "提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。"
+    ],
+    "directRecord": "于 xi_m10_broken_heaven_battlefield 独立调查点【断天古战场羽帝战痕残柱】录得的原始外围历史观测证据。",
+    "indirectEvidence": "与 羽帝 相关的独立历史痕迹，不与其他任何隐藏事件共享状态。",
+    "historicalInference": "提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。",
+    "unknownInfo": "原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1400000000000000
+  },
+  {
+    "id": "clue_xi_h20_corpse_emperor_record",
+    "title": "尸骸仙帝黑暗动乱枢纽档案",
+    "mapId": "xi_m13_eternal_silence_valley",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H20】于 xi_m13_eternal_silence_valley 独立调查点【永寂深谷尸骸古史封存台】录得的原始外围历史观测证据。",
+    "discoveryText": "【直接记录】于 xi_m13_eternal_silence_valley 独立调查点【永寂深谷尸骸古史封存台】录得的原始外围历史观测证据。【间接佐证】与 尸骸仙帝 相关的独立历史痕迹，不与其他任何隐藏事件共享状态。【历史推断】提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。【未知留白】原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。",
+    "originalEvidence": "于 xi_m13_eternal_silence_valley 独立调查点【永寂深谷尸骸古史封存台】录得的原始外围历史观测证据。",
+    "initialInterpretation": "提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。"
+    ],
+    "directRecord": "于 xi_m13_eternal_silence_valley 独立调查点【永寂深谷尸骸古史封存台】录得的原始外围历史观测证据。",
+    "indirectEvidence": "与 尸骸仙帝 相关的独立历史痕迹，不与其他任何隐藏事件共享状态。",
+    "historicalInference": "提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。",
+    "unknownInfo": "原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1400000000000000
+  },
+  {
+    "id": "clue_xi_h21_yefan_origin_record",
+    "title": "叶凡古代观测起点独立档案",
+    "mapId": "xi_m14_beyond_shore_wilds",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H21】于 xi_m14_beyond_shore_wilds 独立调查点【三重遗址叶凡观测起点铭座】录得的原始外围历史观测证据。",
+    "discoveryText": "【直接记录】于 xi_m14_beyond_shore_wilds 独立调查点【三重遗址叶凡观测起点铭座】录得的原始外围历史观测证据。【间接佐证】与 叶凡 相关的独立历史痕迹，不与其他任何隐藏事件共享状态。【历史推断】提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。【未知留白】原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。",
+    "originalEvidence": "于 xi_m14_beyond_shore_wilds 独立调查点【三重遗址叶凡观测起点铭座】录得的原始外围历史观测证据。",
+    "initialInterpretation": "提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。"
+    ],
+    "directRecord": "于 xi_m14_beyond_shore_wilds 独立调查点【三重遗址叶凡观测起点铭座】录得的原始外围历史观测证据。",
+    "indirectEvidence": "与 叶凡 相关的独立历史痕迹，不与其他任何隐藏事件共享状态。",
+    "historicalInference": "提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。",
+    "unknownInfo": "原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1800000000000000
+  },
+  {
+    "id": "clue_xi_h22_ruthless_record",
+    "title": "狠人大帝观测记录独立档案",
+    "mapId": "xi_m14_beyond_shore_wilds",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H22】于 xi_m14_beyond_shore_wilds 独立调查点【三重遗址狠人观测副台】录得的原始外围历史观测证据。",
+    "discoveryText": "【直接记录】于 xi_m14_beyond_shore_wilds 独立调查点【三重遗址狠人观测副台】录得的原始外围历史观测证据。【间接佐证】与 狠人大帝 相关的独立历史痕迹，不与其他任何隐藏事件共享状态。【历史推断】提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。【未知留白】原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。",
+    "originalEvidence": "于 xi_m14_beyond_shore_wilds 独立调查点【三重遗址狠人观测副台】录得的原始外围历史观测证据。",
+    "initialInterpretation": "提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。"
+    ],
+    "directRecord": "于 xi_m14_beyond_shore_wilds 独立调查点【三重遗址狠人观测副台】录得的原始外围历史观测证据。",
+    "indirectEvidence": "与 狠人大帝 相关的独立历史痕迹，不与其他任何隐藏事件共享状态。",
+    "historicalInference": "提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。",
+    "unknownInfo": "原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1800000000000000
+  },
+  {
+    "id": "clue_xi_h23_wushi_record",
+    "title": "无始大帝观测痕迹独立档案",
+    "mapId": "xi_m15_endless_ferry",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H23】于 xi_m15_endless_ferry 独立调查点【无尽古渡无始观测钟纹石】录得的原始外围历史观测证据。",
+    "discoveryText": "【直接记录】于 xi_m15_endless_ferry 独立调查点【无尽古渡无始观测钟纹石】录得的原始外围历史观测证据。【间接佐证】与 无始大帝 相关的独立历史痕迹，不与其他任何隐藏事件共享状态。【历史推断】提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。【未知留白】原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。",
+    "originalEvidence": "于 xi_m15_endless_ferry 独立调查点【无尽古渡无始观测钟纹石】录得的原始外围历史观测证据。",
+    "initialInterpretation": "提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。"
+    ],
+    "directRecord": "于 xi_m15_endless_ferry 独立调查点【无尽古渡无始观测钟纹石】录得的原始外围历史观测证据。",
+    "indirectEvidence": "与 无始大帝 相关的独立历史痕迹，不与其他任何隐藏事件共享状态。",
+    "historicalInference": "提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。",
+    "unknownInfo": "原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1800000000000000
+  },
+  {
+    "id": "clue_xi_h24_pollen_empress_record",
+    "title": "花粉帝高原之外独立档案",
+    "mapId": "xi_m15_endless_ferry",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H24】于 xi_m15_endless_ferry 独立调查点【无尽古渡花粉纪元封存碑】录得的原始外围历史观测证据。",
+    "discoveryText": "【直接记录】于 xi_m15_endless_ferry 独立调查点【无尽古渡花粉纪元封存碑】录得的原始外围历史观测证据。【间接佐证】与 花粉帝 相关的独立历史痕迹，不与其他任何隐藏事件共享状态。【历史推断】提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。【未知留白】原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。",
+    "originalEvidence": "于 xi_m15_endless_ferry 独立调查点【无尽古渡花粉纪元封存碑】录得的原始外围历史观测证据。",
+    "initialInterpretation": "提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。"
+    ],
+    "directRecord": "于 xi_m15_endless_ferry 独立调查点【无尽古渡花粉纪元封存碑】录得的原始外围历史观测证据。",
+    "indirectEvidence": "与 花粉帝 相关的独立历史痕迹，不与其他任何隐藏事件共享状态。",
+    "historicalInference": "提供该独立事件专属历史视角，不改写原著主线或推导未证实的统一阴谋。",
+    "unknownInfo": "原著未公开之具体细节、个体身份与终极禁区深处真相均严格留白。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1800000000000000
+  },
+  {
+    "id": "clue_xi_h29_weird_emperor_seat_01",
+    "title": "诡异仙帝第1席独立观测档案",
+    "mapId": "xi_m10_broken_heaven_battlefield",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H29】外围观测证据：外围焦土折光残片（现场特征：低空灰雾呈环状静止，罗盘指针缓慢偏转）。",
+    "discoveryText": "【直接记录】外围观测证据：外围焦土折光残片（现场特征：低空灰雾呈环状静止，罗盘指针缓慢偏转）。【间接佐证】历史矛盾：与已知黑暗战争主战场时间刻度相差甚远。【历史推断】属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。【未知留白】记录缺失：纪年落款整段碳化缺失；不确认具体个体姓名、身份及原著未公开经历。",
+    "originalEvidence": "外围观测证据：外围焦土折光残片（现场特征：低空灰雾呈环状静止，罗盘指针缓慢偏转）。",
+    "initialInterpretation": "属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "记录缺失：纪年落款整段碳化缺失；不确认具体个体姓名、身份及原著未公开经历。"
+    ],
+    "directRecord": "外围观测证据：外围焦土折光残片（现场特征：低空灰雾呈环状静止，罗盘指针缓慢偏转）。",
+    "indirectEvidence": "历史矛盾：与已知黑暗战争主战场时间刻度相差甚远。",
+    "historicalInference": "属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。",
+    "unknownInfo": "记录缺失：纪年落款整段碳化缺失；不确认具体个体姓名、身份及原著未公开经历。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1400000000000000
+  },
+  {
+    "id": "clue_xi_h30_weird_emperor_seat_02",
+    "title": "诡异仙帝第2席独立观测档案",
+    "mapId": "xi_m11_black_mist_border",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H30】外围观测证据：断崖暗纹声波拓片（现场特征：崖壁回声延迟三息后自行衰减归零）。",
+    "discoveryText": "【直接记录】外围观测证据：断崖暗纹声波拓片（现场特征：崖壁回声延迟三息后自行衰减归零）。【间接佐证】历史矛盾：不同抄本对其是否属于战后污染意见相反。【历史推断】属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。【未知留白】记录缺失：记录者署名与观测地点原注被刮除；不确认具体个体姓名、身份及原著未公开经历。",
+    "originalEvidence": "外围观测证据：断崖暗纹声波拓片（现场特征：崖壁回声延迟三息后自行衰减归零）。",
+    "initialInterpretation": "属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "记录缺失：记录者署名与观测地点原注被刮除；不确认具体个体姓名、身份及原著未公开经历。"
+    ],
+    "directRecord": "外围观测证据：断崖暗纹声波拓片（现场特征：崖壁回声延迟三息后自行衰减归零）。",
+    "indirectEvidence": "历史矛盾：不同抄本对其是否属于战后污染意见相反。",
+    "historicalInference": "属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。",
+    "unknownInfo": "记录缺失：记录者署名与观测地点原注被刮除；不确认具体个体姓名、身份及原著未公开经历。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1400000000000000
+  },
+  {
+    "id": "clue_xi_h31_weird_emperor_seat_03",
+    "title": "诡异仙帝第3席独立观测档案",
+    "mapId": "xi_m12_myriad_bones_plain",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H31】外围观测证据：黑雾边缘冷寂晶簇（现场特征：局部温度骤降且灵气流动呈现逆向漩涡）。",
+    "discoveryText": "【直接记录】外围观测证据：黑雾边缘冷寂晶簇（现场特征：局部温度骤降且灵气流动呈现逆向漩涡）。【间接佐证】历史矛盾：前代注记归为空间异常，后世抄本却标为黑暗残留。【历史推断】属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。【未知留白】记录缺失：中段连续七页观测数据完全空白；不确认具体个体姓名、身份及原著未公开经历。",
+    "originalEvidence": "外围观测证据：黑雾边缘冷寂晶簇（现场特征：局部温度骤降且灵气流动呈现逆向漩涡）。",
+    "initialInterpretation": "属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "记录缺失：中段连续七页观测数据完全空白；不确认具体个体姓名、身份及原著未公开经历。"
+    ],
+    "directRecord": "外围观测证据：黑雾边缘冷寂晶簇（现场特征：局部温度骤降且灵气流动呈现逆向漩涡）。",
+    "indirectEvidence": "历史矛盾：前代注记归为空间异常，后世抄本却标为黑暗残留。",
+    "historicalInference": "属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。",
+    "unknownInfo": "记录缺失：中段连续七页观测数据完全空白；不确认具体个体姓名、身份及原著未公开经历。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1400000000000000
+  },
+  {
+    "id": "clue_xi_h32_weird_emperor_seat_04",
+    "title": "诡异仙帝第4席独立观测档案",
+    "mapId": "xi_m13_eternal_silence_valley",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H32】外围观测证据：古阵眼逆流灰烬层（现场特征：灰烬悬浮于半尺高处不随风势散落）。",
+    "discoveryText": "【直接记录】外围观测证据：古阵眼逆流灰烬层（现场特征：灰烬悬浮于半尺高处不随风势散落）。【间接佐证】历史矛盾：其波形与无字碑林旧录局部吻合却无法对齐周期。【历史推断】属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。【未知留白】记录缺失：最初发现者的原始测绘草图遗失；不确认具体个体姓名、身份及原著未公开经历。",
+    "originalEvidence": "外围观测证据：古阵眼逆流灰烬层（现场特征：灰烬悬浮于半尺高处不随风势散落）。",
+    "initialInterpretation": "属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "记录缺失：最初发现者的原始测绘草图遗失；不确认具体个体姓名、身份及原著未公开经历。"
+    ],
+    "directRecord": "外围观测证据：古阵眼逆流灰烬层（现场特征：灰烬悬浮于半尺高处不随风势散落）。",
+    "indirectEvidence": "历史矛盾：其波形与无字碑林旧录局部吻合却无法对齐周期。",
+    "historicalInference": "属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。",
+    "unknownInfo": "记录缺失：最初发现者的原始测绘草图遗失；不确认具体个体姓名、身份及原著未公开经历。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1400000000000000
+  },
+  {
+    "id": "clue_xi_h33_weird_emperor_seat_05",
+    "title": "诡异仙帝第5席独立观测档案",
+    "mapId": "xi_m10_broken_heaven_battlefield",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H33】外围观测证据：万骨浅层蚀刻石板（现场特征：石板表面反光微弱，触之有轻微道韵滞涩感）。",
+    "discoveryText": "【直接记录】外围观测证据：万骨浅层蚀刻石板（现场特征：石板表面反光微弱，触之有轻微道韵滞涩感）。【间接佐证】历史矛盾：部分记录称其早于大劫，另一些则疑为劫后余波。【历史推断】属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。【未知留白】记录缺失：关键成因分析段落遭外围风化侵蚀；不确认具体个体姓名、身份及原著未公开经历。",
+    "originalEvidence": "外围观测证据：万骨浅层蚀刻石板（现场特征：石板表面反光微弱，触之有轻微道韵滞涩感）。",
+    "initialInterpretation": "属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "记录缺失：关键成因分析段落遭外围风化侵蚀；不确认具体个体姓名、身份及原著未公开经历。"
+    ],
+    "directRecord": "外围观测证据：万骨浅层蚀刻石板（现场特征：石板表面反光微弱，触之有轻微道韵滞涩感）。",
+    "indirectEvidence": "历史矛盾：部分记录称其早于大劫，另一些则疑为劫后余波。",
+    "historicalInference": "属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。",
+    "unknownInfo": "记录缺失：关键成因分析段落遭外围风化侵蚀；不确认具体个体姓名、身份及原著未公开经历。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1400000000000000
+  },
+  {
+    "id": "clue_xi_h34_weird_emperor_seat_06",
+    "title": "诡异仙帝第6席独立观测档案",
+    "mapId": "xi_m11_black_mist_border",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H34】外围观测证据：断兵坑深处静默空腔（现场特征：空腔内一切器物鸣响皆被压低至极微）。",
+    "discoveryText": "【直接记录】外围观测证据：断兵坑深处静默空腔（现场特征：空腔内一切器物鸣响皆被压低至极微）。【间接佐证】历史矛盾：虽毗邻古战场却未检出常规黑暗侵蚀残留。【历史推断】属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。【未知留白】记录缺失：空腔外围封存阵法的布设年代无从查考；不确认具体个体姓名、身份及原著未公开经历。",
+    "originalEvidence": "外围观测证据：断兵坑深处静默空腔（现场特征：空腔内一切器物鸣响皆被压低至极微）。",
+    "initialInterpretation": "属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "记录缺失：空腔外围封存阵法的布设年代无从查考；不确认具体个体姓名、身份及原著未公开经历。"
+    ],
+    "directRecord": "外围观测证据：断兵坑深处静默空腔（现场特征：空腔内一切器物鸣响皆被压低至极微）。",
+    "indirectEvidence": "历史矛盾：虽毗邻古战场却未检出常规黑暗侵蚀残留。",
+    "historicalInference": "属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。",
+    "unknownInfo": "记录缺失：空腔外围封存阵法的布设年代无从查考；不确认具体个体姓名、身份及原著未公开经历。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1400000000000000
+  },
+  {
+    "id": "clue_xi_h35_weird_emperor_seat_07",
+    "title": "诡异仙帝第7席独立观测档案",
+    "mapId": "xi_m12_myriad_bones_plain",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H35】外围观测证据：深谷风蚀铭文残柱（现场特征：残柱四周岩壁呈现规则同心裂纹）。",
+    "discoveryText": "【直接记录】外围观测证据：深谷风蚀铭文残柱（现场特征：残柱四周岩壁呈现规则同心裂纹）。【间接佐证】历史矛盾：后世整理者强行将其并入战史却留下三处年代矛盾。【历史推断】属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。【未知留白】记录缺失：铭文前半段使用无法破译的失传符号；不确认具体个体姓名、身份及原著未公开经历。",
+    "originalEvidence": "外围观测证据：深谷风蚀铭文残柱（现场特征：残柱四周岩壁呈现规则同心裂纹）。",
+    "initialInterpretation": "属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "记录缺失：铭文前半段使用无法破译的失传符号；不确认具体个体姓名、身份及原著未公开经历。"
+    ],
+    "directRecord": "外围观测证据：深谷风蚀铭文残柱（现场特征：残柱四周岩壁呈现规则同心裂纹）。",
+    "indirectEvidence": "历史矛盾：后世整理者强行将其并入战史却留下三处年代矛盾。",
+    "historicalInference": "属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。",
+    "unknownInfo": "记录缺失：铭文前半段使用无法破译的失传符号；不确认具体个体姓名、身份及原著未公开经历。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1400000000000000
+  },
+  {
+    "id": "clue_xi_h36_weird_emperor_seat_08",
+    "title": "诡异仙帝第8席独立观测档案",
+    "mapId": "xi_m13_eternal_silence_valley",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H36】外围观测证据：暗流渡口旧式测频盘（现场特征：测频盘指针周期性轻颤，离场即复常）。",
+    "discoveryText": "【直接记录】外围观测证据：暗流渡口旧式测频盘（现场特征：测频盘指针周期性轻颤，离场即复常）。【间接佐证】历史矛盾：两次相隔遥远纪元的读数竟完全重合，原因未明。【历史推断】属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。【未知留白】记录缺失：校准基准片早已脱落遗失；不确认具体个体姓名、身份及原著未公开经历。",
+    "originalEvidence": "外围观测证据：暗流渡口旧式测频盘（现场特征：测频盘指针周期性轻颤，离场即复常）。",
+    "initialInterpretation": "属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "记录缺失：校准基准片早已脱落遗失；不确认具体个体姓名、身份及原著未公开经历。"
+    ],
+    "directRecord": "外围观测证据：暗流渡口旧式测频盘（现场特征：测频盘指针周期性轻颤，离场即复常）。",
+    "indirectEvidence": "历史矛盾：两次相隔遥远纪元的读数竟完全重合，原因未明。",
+    "historicalInference": "属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。",
+    "unknownInfo": "记录缺失：校准基准片早已脱落遗失；不确认具体个体姓名、身份及原著未公开经历。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1400000000000000
+  },
+  {
+    "id": "clue_xi_h37_weird_emperor_seat_09",
+    "title": "诡异仙帝第9席独立观测档案",
+    "mapId": "xi_m10_broken_heaven_battlefield",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H37】外围观测证据：永寂谷底折叠光影录（现场特征：谷底薄雾偶现静止几何折影，无攻击性）。",
+    "discoveryText": "【直接记录】外围观测证据：永寂谷底折叠光影录（现场特征：谷底薄雾偶现静止几何折影，无攻击性）。【间接佐证】历史矛盾：无法判断该折影为远距投影抑或环境折射。【历史推断】属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。【未知留白】记录缺失：折影持续时长与衰减规律缺乏完整记录；不确认具体个体姓名、身份及原著未公开经历。",
+    "originalEvidence": "外围观测证据：永寂谷底折叠光影录（现场特征：谷底薄雾偶现静止几何折影，无攻击性）。",
+    "initialInterpretation": "属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "记录缺失：折影持续时长与衰减规律缺乏完整记录；不确认具体个体姓名、身份及原著未公开经历。"
+    ],
+    "directRecord": "外围观测证据：永寂谷底折叠光影录（现场特征：谷底薄雾偶现静止几何折影，无攻击性）。",
+    "indirectEvidence": "历史矛盾：无法判断该折影为远距投影抑或环境折射。",
+    "historicalInference": "属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。",
+    "unknownInfo": "记录缺失：折影持续时长与衰减规律缺乏完整记录；不确认具体个体姓名、身份及原著未公开经历。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1400000000000000
+  },
+  {
+    "id": "clue_xi_h38_weird_emperor_seat_10",
+    "title": "诡异仙帝第10席独立观测档案",
+    "mapId": "xi_m11_black_mist_border",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H38】外围观测证据：深谷外围封存黑匣抄件（现场特征：黑匣周边法则波动极其微弱且高度稳定）。",
+    "discoveryText": "【直接记录】外围观测证据：深谷外围封存黑匣抄件（现场特征：黑匣周边法则波动极其微弱且高度稳定）。【间接佐证】历史矛盾：目录所列异常分类与现有六类体系存在无法消弭的分歧。【历史推断】属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。【未知留白】记录缺失：匣内仅余目录索引，正文卷轴不知所踪；不确认具体个体姓名、身份及原著未公开经历。",
+    "originalEvidence": "外围观测证据：深谷外围封存黑匣抄件（现场特征：黑匣周边法则波动极其微弱且高度稳定）。",
+    "initialInterpretation": "属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "记录缺失：匣内仅余目录索引，正文卷轴不知所踪；不确认具体个体姓名、身份及原著未公开经历。"
+    ],
+    "directRecord": "外围观测证据：深谷外围封存黑匣抄件（现场特征：黑匣周边法则波动极其微弱且高度稳定）。",
+    "indirectEvidence": "历史矛盾：目录所列异常分类与现有六类体系存在无法消弭的分歧。",
+    "historicalInference": "属与诡异仙帝层次相关的独立外围历史记录，仅作文献与异常频谱考证。",
+    "unknownInfo": "记录缺失：匣内仅余目录索引，正文卷轴不知所踪；不确认具体个体姓名、身份及原著未公开经历。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1400000000000000
+  },
+  {
+    "id": "clue_xi_h39_weird_ancestor_seat_01",
+    "title": "诡异始祖外围异常折射档案·第1席",
+    "mapId": "xi_m14_beyond_shore_wilds",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H39】外围异常折射证据：彼岸外围高维折影残片（环境特征：岩台上方光影出现短暂水平拉抻，随即复原）。",
+    "discoveryText": "【直接记录】外围异常折射证据：彼岸外围高维折影残片（环境特征：岩台上方光影出现短暂水平拉抻，随即复原）。【间接佐证】历史矛盾：残片标注的观测方位与后世星轨图存在显著偏角。【历史推断】该记录为与诡异始祖相关的外围异常折射记录，第1至第7席仅为档案编号，不代表真实排名、实力或出场顺序。【未知留白】记录缺失：原始观测仪器的校准参数彻底遗失；不确认具体境界层级，不确认具体始祖身份，不出现本体，不产生高原坐标。",
+    "originalEvidence": "外围异常折射证据：彼岸外围高维折影残片（环境特征：岩台上方光影出现短暂水平拉抻，随即复原）。",
+    "initialInterpretation": "该记录为与诡异始祖相关的外围异常折射记录，第1至第7席仅为档案编号，不代表真实排名、实力或出场顺序。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "记录缺失：原始观测仪器的校准参数彻底遗失；不确认具体境界层级，不确认具体始祖身份，不出现本体，不产生高原坐标。"
+    ],
+    "directRecord": "外围异常折射证据：彼岸外围高维折影残片（环境特征：岩台上方光影出现短暂水平拉抻，随即复原）。",
+    "indirectEvidence": "历史矛盾：残片标注的观测方位与后世星轨图存在显著偏角。",
+    "historicalInference": "该记录为与诡异始祖相关的外围异常折射记录，第1至第7席仅为档案编号，不代表真实排名、实力或出场顺序。",
+    "unknownInfo": "记录缺失：原始观测仪器的校准参数彻底遗失；不确认具体境界层级，不确认具体始祖身份，不出现本体，不产生高原坐标。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1800000000000000
+  },
+  {
+    "id": "clue_xi_h40_weird_ancestor_seat_02",
+    "title": "诡异始祖外围异常折射档案·第2席",
+    "mapId": "xi_m14_beyond_shore_wilds",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H40】外围异常折射证据：彼岸静默裂隙远距回波（环境特征：裂隙边缘微风骤停，砂砾静止片刻后下落）。",
+    "discoveryText": "【直接记录】外围异常折射证据：彼岸静默裂隙远距回波（环境特征：裂隙边缘微风骤停，砂砾静止片刻后下落）。【间接佐证】历史矛盾：两份不同年代的彼岸手记对其是否为同一异象各执一词。【历史推断】该记录为与诡异始祖相关的外围异常折射记录，第1至第7席仅为档案编号，不代表真实排名、实力或出场顺序。【未知留白】记录缺失：回波起始纪年与持续跨度全部缺损；不确认具体境界层级，不确认具体始祖身份，不出现本体，不产生高原坐标。",
+    "originalEvidence": "外围异常折射证据：彼岸静默裂隙远距回波（环境特征：裂隙边缘微风骤停，砂砾静止片刻后下落）。",
+    "initialInterpretation": "该记录为与诡异始祖相关的外围异常折射记录，第1至第7席仅为档案编号，不代表真实排名、实力或出场顺序。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "记录缺失：回波起始纪年与持续跨度全部缺损；不确认具体境界层级，不确认具体始祖身份，不出现本体，不产生高原坐标。"
+    ],
+    "directRecord": "外围异常折射证据：彼岸静默裂隙远距回波（环境特征：裂隙边缘微风骤停，砂砾静止片刻后下落）。",
+    "indirectEvidence": "历史矛盾：两份不同年代的彼岸手记对其是否为同一异象各执一词。",
+    "historicalInference": "该记录为与诡异始祖相关的外围异常折射记录，第1至第7席仅为档案编号，不代表真实排名、实力或出场顺序。",
+    "unknownInfo": "记录缺失：回波起始纪年与持续跨度全部缺损；不确认具体境界层级，不确认具体始祖身份，不出现本体，不产生高原坐标。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1800000000000000
+  },
+  {
+    "id": "clue_xi_h41_weird_ancestor_seat_03",
+    "title": "诡异始祖外围异常折射档案·第3席",
+    "mapId": "xi_m14_beyond_shore_wilds",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H41】外围异常折射证据：三重遗址封存极远偏角读数（环境特征：石台刻痕在特定光线下浮现极淡灰线）。",
+    "discoveryText": "【直接记录】外围异常折射证据：三重遗址封存极远偏角读数（环境特征：石台刻痕在特定光线下浮现极淡灰线）。【间接佐证】历史矛盾：读数与三帝观测残页并存却不属于同一套编号体系。【历史推断】该记录为与诡异始祖相关的外围异常折射记录，第1至第7席仅为档案编号，不代表真实排名、实力或出场顺序。【未知留白】记录缺失：读数换算公式已随残页破损而失传；不确认具体境界层级，不确认具体始祖身份，不出现本体，不产生高原坐标。",
+    "originalEvidence": "外围异常折射证据：三重遗址封存极远偏角读数（环境特征：石台刻痕在特定光线下浮现极淡灰线）。",
+    "initialInterpretation": "该记录为与诡异始祖相关的外围异常折射记录，第1至第7席仅为档案编号，不代表真实排名、实力或出场顺序。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "记录缺失：读数换算公式已随残页破损而失传；不确认具体境界层级，不确认具体始祖身份，不出现本体，不产生高原坐标。"
+    ],
+    "directRecord": "外围异常折射证据：三重遗址封存极远偏角读数（环境特征：石台刻痕在特定光线下浮现极淡灰线）。",
+    "indirectEvidence": "历史矛盾：读数与三帝观测残页并存却不属于同一套编号体系。",
+    "historicalInference": "该记录为与诡异始祖相关的外围异常折射记录，第1至第7席仅为档案编号，不代表真实排名、实力或出场顺序。",
+    "unknownInfo": "记录缺失：读数换算公式已随残页破损而失传；不确认具体境界层级，不确认具体始祖身份，不出现本体，不产生高原坐标。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1800000000000000
+  },
+  {
+    "id": "clue_xi_h42_weird_ancestor_seat_04",
+    "title": "诡异始祖外围异常折射档案·第4席",
+    "mapId": "xi_m15_endless_ferry",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H42】外围异常折射证据：失落渡站断代暗潮间接读数（环境特征：渡口雾面出现极缓的长周期涟漪）。",
+    "discoveryText": "【直接记录】外围异常折射证据：失落渡站断代暗潮间接读数（环境特征：渡口雾面出现极缓的长周期涟漪）。【间接佐证】历史矛盾：间接读数暗示外围曾有异常潮汐，但未见对应战史记载。【历史推断】该记录为与诡异始祖相关的外围异常折射记录，第1至第7席仅为档案编号，不代表真实排名、实力或出场顺序。【未知留白】记录缺失：中段数个纪元的渡站日志完全断档；不确认具体境界层级，不确认具体始祖身份，不出现本体，不产生高原坐标。",
+    "originalEvidence": "外围异常折射证据：失落渡站断代暗潮间接读数（环境特征：渡口雾面出现极缓的长周期涟漪）。",
+    "initialInterpretation": "该记录为与诡异始祖相关的外围异常折射记录，第1至第7席仅为档案编号，不代表真实排名、实力或出场顺序。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "记录缺失：中段数个纪元的渡站日志完全断档；不确认具体境界层级，不确认具体始祖身份，不出现本体，不产生高原坐标。"
+    ],
+    "directRecord": "外围异常折射证据：失落渡站断代暗潮间接读数（环境特征：渡口雾面出现极缓的长周期涟漪）。",
+    "indirectEvidence": "历史矛盾：间接读数暗示外围曾有异常潮汐，但未见对应战史记载。",
+    "historicalInference": "该记录为与诡异始祖相关的外围异常折射记录，第1至第7席仅为档案编号，不代表真实排名、实力或出场顺序。",
+    "unknownInfo": "记录缺失：中段数个纪元的渡站日志完全断档；不确认具体境界层级，不确认具体始祖身份，不出现本体，不产生高原坐标。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1800000000000000
+  },
+  {
+    "id": "clue_xi_h43_weird_ancestor_seat_05",
+    "title": "诡异始祖外围异常折射档案·第5席",
+    "mapId": "xi_m15_endless_ferry",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H43】外围异常折射证据：古渡深层信匣未名压迫残录（环境特征：信匣开启瞬间周遭灯焰微伏，随即平稳）。",
+    "discoveryText": "【直接记录】外围异常折射证据：古渡深层信匣未名压迫残录（环境特征：信匣开启瞬间周遭灯焰微伏，随即平稳）。【间接佐证】历史矛盾：前代注释将其视为自然衰变，后世批注则怀疑存在外围折射。【历史推断】该记录为与诡异始祖相关的外围异常折射记录，第1至第7席仅为档案编号，不代表真实排名、实力或出场顺序。【未知留白】记录缺失：记录者未留下任何实体形态或名号描述；不确认具体境界层级，不确认具体始祖身份，不出现本体，不产生高原坐标。",
+    "originalEvidence": "外围异常折射证据：古渡深层信匣未名压迫残录（环境特征：信匣开启瞬间周遭灯焰微伏，随即平稳）。",
+    "initialInterpretation": "该记录为与诡异始祖相关的外围异常折射记录，第1至第7席仅为档案编号，不代表真实排名、实力或出场顺序。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "记录缺失：记录者未留下任何实体形态或名号描述；不确认具体境界层级，不确认具体始祖身份，不出现本体，不产生高原坐标。"
+    ],
+    "directRecord": "外围异常折射证据：古渡深层信匣未名压迫残录（环境特征：信匣开启瞬间周遭灯焰微伏，随即平稳）。",
+    "indirectEvidence": "历史矛盾：前代注释将其视为自然衰变，后世批注则怀疑存在外围折射。",
+    "historicalInference": "该记录为与诡异始祖相关的外围异常折射记录，第1至第7席仅为档案编号，不代表真实排名、实力或出场顺序。",
+    "unknownInfo": "记录缺失：记录者未留下任何实体形态或名号描述；不确认具体境界层级，不确认具体始祖身份，不出现本体，不产生高原坐标。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1800000000000000
+  },
+  {
+    "id": "clue_xi_h44_weird_ancestor_seat_06",
+    "title": "诡异始祖外围异常折射档案·第6席",
+    "mapId": "xi_m14_beyond_shore_wilds",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H44】外围异常折射证据：彼岸断层『空间法则远距碾平』静态残影（环境特征：断层岩面光滑如镜，无任何常规兵戈凿痕）。",
+    "discoveryText": "【直接记录】外围异常折射证据：彼岸断层『空间法则远距碾平』静态残影（环境特征：断层岩面光滑如镜，无任何常规兵戈凿痕）。【间接佐证】历史矛盾：残影特征远异于常规仙帝战痕，但无法确认具体境界层级与归属。【历史推断】该记录为与诡异始祖相关的外围异常折射记录，第1至第7席仅为档案编号，不代表真实排名、实力或出场顺序。【未知留白】记录缺失：残影形成年代与衰减过程记录缺失；不确认具体境界层级，不确认具体始祖身份，不出现本体，不产生高原坐标。",
+    "originalEvidence": "外围异常折射证据：彼岸断层『空间法则远距碾平』静态残影（环境特征：断层岩面光滑如镜，无任何常规兵戈凿痕）。",
+    "initialInterpretation": "该记录为与诡异始祖相关的外围异常折射记录，第1至第7席仅为档案编号，不代表真实排名、实力或出场顺序。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "记录缺失：残影形成年代与衰减过程记录缺失；不确认具体境界层级，不确认具体始祖身份，不出现本体，不产生高原坐标。"
+    ],
+    "directRecord": "外围异常折射证据：彼岸断层『空间法则远距碾平』静态残影（环境特征：断层岩面光滑如镜，无任何常规兵戈凿痕）。",
+    "indirectEvidence": "历史矛盾：残影特征远异于常规仙帝战痕，但无法确认具体境界层级与归属。",
+    "historicalInference": "该记录为与诡异始祖相关的外围异常折射记录，第1至第7席仅为档案编号，不代表真实排名、实力或出场顺序。",
+    "unknownInfo": "记录缺失：残影形成年代与衰减过程记录缺失；不确认具体境界层级，不确认具体始祖身份，不出现本体，不产生高原坐标。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1800000000000000
+  },
+  {
+    "id": "clue_xi_h45_weird_ancestor_seat_07",
+    "title": "诡异始祖外围异常折射档案·第7席",
+    "mapId": "xi_m15_endless_ferry",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H45】外围异常折射证据：古渡深层记录匣『纪元更迭暗潮异常加速』间接读数（环境特征：渡站石柱铭文在读档时出现轻微相位错位）。",
+    "discoveryText": "【直接记录】外围异常折射证据：古渡深层记录匣『纪元更迭暗潮异常加速』间接读数（环境特征：渡站石柱铭文在读档时出现轻微相位错位）。【间接佐证】历史矛盾：不同渡站抄本对暗潮加速幅度的记载存在无法消除的出入。【历史推断】该记录为与诡异始祖相关的外围异常折射记录，第1至第7席仅为档案编号，不代表真实排名、实力或出场顺序。【未知留白】记录缺失：原始采集站点早已毁坏，仅存转抄摘要；不确认具体境界层级，不确认具体始祖身份，不出现本体，不产生高原坐标。",
+    "originalEvidence": "外围异常折射证据：古渡深层记录匣『纪元更迭暗潮异常加速』间接读数（环境特征：渡站石柱铭文在读档时出现轻微相位错位）。",
+    "initialInterpretation": "该记录为与诡异始祖相关的外围异常折射记录，第1至第7席仅为档案编号，不代表真实排名、实力或出场顺序。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "记录缺失：原始采集站点早已毁坏，仅存转抄摘要；不确认具体境界层级，不确认具体始祖身份，不出现本体，不产生高原坐标。"
+    ],
+    "directRecord": "外围异常折射证据：古渡深层记录匣『纪元更迭暗潮异常加速』间接读数（环境特征：渡站石柱铭文在读档时出现轻微相位错位）。",
+    "indirectEvidence": "历史矛盾：不同渡站抄本对暗潮加速幅度的记载存在无法消除的出入。",
+    "historicalInference": "该记录为与诡异始祖相关的外围异常折射记录，第1至第7席仅为档案编号，不代表真实排名、实力或出场顺序。",
+    "unknownInfo": "记录缺失：原始采集站点早已毁坏，仅存转抄摘要；不确认具体境界层级，不确认具体始祖身份，不出现本体，不产生高原坐标。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1800000000000000
   },
 ];
 
@@ -8007,5 +10511,904 @@ export const VOLUME11_QUESTS: QuestDefinition[] = [
         'flag_v11_volume_completed',
       ],
     },
+  },
+  // =========================================================================
+  // Stage XI-17-P2-F2: Ch3 & Ch4 13 Side Quests (XI-S14..XI-S26)
+  // =========================================================================
+  {
+    "id": "q_v11_s14_broken_frontline_chronicle",
+    "title": "第三篇支线·断天残阵校年（XI-S14）",
+    "type": "side",
+    "chapter": 3,
+    "stageCode": "XI-S14",
+    "giverNpcId": "npc_v11_ning_wei",
+    "requiredMapId": "xi_m10_broken_heaven_battlefield",
+    "prereqQuestId": "q_v11_ch3_02_war_records",
+    "prereqQuestIds": [
+      "q_v11_ch3_02_war_records"
+    ],
+    "description": "断天古战场外壕存在多层修筑痕迹，宁微与公输朔怀疑其底层防线早于已知黑暗战争时期。 目标：通过对两处残阵基座进行材质与铭文断代，确立『部分战场遗迹早于战争』的补充实证。",
+    "summaryBrief": "解锁 XI-M10 且 Ch3-02《战争留下的记录》已领取（claimed）｜证实外壕底层防线早于黑暗大战主体纪年。",
+    "backgroundLore": "断天古战场外壕存在多层修筑痕迹，宁微与公输朔怀疑其底层防线早于已知黑暗战争时期。",
+    "completionHint": "全部勘察步骤已完备，请前往与【宁微】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "通过对两处残阵基座进行材质与铭文断代，确立『部分战场遗迹早于战争』的补充实证。（断天残阵双层筑年考已归档，不影响任何主线推进）",
+    "stageCutscene": "宁微将《断天残阵双层筑年考》收入拾烬盟外围档案，并保留原始矛盾与未知空白。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_ning_wei",
+        "stepLabel": "XI-S14 断天残阵校年（宁微 · onTalk）",
+        "lines": [
+          "宁微：「通过对两处残阵基座进行材质与铭文断代，确立『部分战场遗迹早于战争』的补充实证。《断天残阵双层筑年考》已经校对无误，严守外围考察边界。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s14_frontline_stone_a",
+        "targetName": "勘察断天外壕早纪阵基",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s14_frontline_stone_b",
+        "targetName": "比对中段战时补筑碑并提取《断天残阵双层筑年考》",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_ning_wei",
+        "targetName": "与宁微完成显式校年对话并领取奖励",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 11000000000000000,
+      "spiritStones": 12000,
+      "items": [
+        {
+          "itemId": "mat_v11_sky_gold_grain",
+          "count": 4
+        },
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s14_completed"
+      ]
+    }
+  },
+  {
+    "id": "q_v11_s15_black_mist_boundary_watch",
+    "title": "第三篇支线·黑雾旧哨巡测（XI-S15）",
+    "type": "side",
+    "chapter": 3,
+    "stageCode": "XI-S15",
+    "giverNpcId": "npc_v11_shen_yan",
+    "requiredMapId": "xi_m11_black_mist_border",
+    "prereqQuestId": "q_v11_ch3_03_dark_erosion",
+    "prereqQuestIds": [
+      "q_v11_ch3_03_dark_erosion"
+    ],
+    "description": "黑雾边境的旧哨监测桩频频报出不同频率的残雾波动，沈砚委托玩家核查其是否为同一类黑暗侵蚀。 目标：实地巡测南北两处旧哨，区分活性黑暗侵蚀与普通战后残雾。",
+    "summaryBrief": "解锁 XI-M11 且 Ch3-03《黑暗侵蚀》已领取（claimed）｜证明黑雾边境并存活性黑暗侵蚀与非黑暗环境残雾。",
+    "backgroundLore": "黑雾边境的旧哨监测桩频频报出不同频率的残雾波动，沈砚委托玩家核查其是否为同一类黑暗侵蚀。",
+    "completionHint": "全部勘察步骤已完备，请前往与【沈砚】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "实地巡测南北两处旧哨，区分活性黑暗侵蚀与普通战后残雾。（黑雾边境双态残雾分辨录已归档，不影响任何主线推进）",
+    "stageCutscene": "沈砚将《黑雾边境双态残雾分辨录》收入拾烬盟外围档案，并保留原始矛盾与未知空白。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_shen_yan",
+        "stepLabel": "XI-S15 黑雾旧哨巡测（沈砚 · onTalk）",
+        "lines": [
+          "沈砚：「实地巡测南北两处旧哨，区分活性黑暗侵蚀与普通战后残雾。《黑雾边境双态残雾分辨录》已经校对无误，严守外围考察边界。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s15_mist_post_north",
+        "targetName": "勘察黑雾北哨监测桩",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s15_mist_post_south",
+        "targetName": "勘察黑雾南哨静默桩并取得《黑雾边境双态残雾分辨录》",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_shen_yan",
+        "targetName": "向沈砚显式汇报巡测结果",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 11500000000000000,
+      "spiritStones": 12500,
+      "items": [
+        {
+          "itemId": "mat_v11_weird_mist_crystal",
+          "count": 3
+        },
+        {
+          "itemId": "mat_v11_pure_jade_ash",
+          "count": 4
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s15_completed"
+      ]
+    }
+  },
+  {
+    "id": "q_v11_s16_bone_plain_relic_sorting",
+    "title": "第三篇支线·万骨战原遗器归档（XI-S16）",
+    "type": "side",
+    "chapter": 3,
+    "stageCode": "XI-S16",
+    "giverNpcId": "npc_v11_gongshu_shuo",
+    "requiredMapId": "xi_m12_myriad_bones_plain",
+    "prereqQuestId": "q_v11_ch3_04_war_remains",
+    "prereqQuestIds": [
+      "q_v11_ch3_04_war_remains"
+    ],
+    "description": "万骨战原散落着大量破碎战兵与来历不明的青灰构件，公输朔需要一份严格的材质断代清册。 目标：清点断兵坑与非战时构件堆，把战争产物与未知年代古器严格分栏归档。",
+    "summaryBrief": "解锁 XI-M12 且 Ch3-04《战争遗骸》已领取（claimed）｜区分战争兵器与非战时冷锻构件。",
+    "backgroundLore": "万骨战原散落着大量破碎战兵与来历不明的青灰构件，公输朔需要一份严格的材质断代清册。",
+    "completionHint": "全部勘察步骤已完备，请前往与【公输朔】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "清点断兵坑与非战时构件堆，把战争产物与未知年代古器严格分栏归档。（万骨遗器材质断代清册已归档，不影响任何主线推进）",
+    "stageCutscene": "公输朔将《万骨遗器材质断代清册》收入拾烬盟外围档案，并保留原始矛盾与未知空白。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_gongshu_shuo",
+        "stepLabel": "XI-S16 万骨战原遗器归档（公输朔 · onTalk）",
+        "lines": [
+          "公输朔：「清点断兵坑与非战时构件堆，把战争产物与未知年代古器严格分栏归档。《万骨遗器材质断代清册》已经校对无误，严守外围考察边界。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s16_bone_weapon_pit",
+        "targetName": "检查万骨战原断兵坑",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s16_nonwar_alloy_cache",
+        "targetName": "采样非战时合金构件堆并生成《万骨遗器材质断代清册》",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_gongshu_shuo",
+        "targetName": "交由公输朔显式归档",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 12000000000000000,
+      "spiritStones": 13000,
+      "items": [
+        {
+          "itemId": "mat_v11_sky_gold_grain",
+          "count": 5
+        },
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s16_completed"
+      ]
+    }
+  },
+  {
+    "id": "q_v11_s17_sea_triad_old_footsteps",
+    "title": "第三篇支线·界海旧客的旁证（XI-S17）",
+    "type": "side",
+    "chapter": 3,
+    "stageCode": "XI-S17",
+    "giverNpcId": "npc_v11_ning_wei",
+    "requiredMapId": "xi_m10_broken_heaven_battlefield",
+    "prereqQuestId": "q_v11_ch3_05_history_confusion",
+    "prereqQuestIds": [
+      "q_v11_ch3_05_history_confusion"
+    ],
+    "requiredPlotFlags": [
+      "flag_xi_e07_sea_triad_witness"
+    ],
+    "description": "界海三巨头在断天古战场外围留下了互不隶属的零星见证，宁微希望将三份旁证抄件分栏整理。 目标：抄录三处外围旁证并为 XI-H11/H12/H13 三条独立人物事件建立史料索引。",
+    "summaryBrief": "Ch3-05《历史的混淆》已领取（claimed）且触发 XI-E07 界海巨头现身｜为屠夫、养鸡的、卖假药的三条独立事件提供史料索引。",
+    "backgroundLore": "界海三巨头在断天古战场外围留下了互不隶属的零星见证，宁微希望将三份旁证抄件分栏整理。",
+    "completionHint": "全部勘察步骤已完备，请前往与【宁微】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "抄录三处外围旁证并为 XI-H11/H12/H13 三条独立人物事件建立史料索引。（界海三巨头外围旁证摘录已归档，不影响任何主线推进）",
+    "stageCutscene": "宁微将《界海三巨头外围旁证摘录》收入拾烬盟外围档案，并保留原始矛盾与未知空白。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_ning_wei",
+        "stepLabel": "XI-S17 界海旧客的旁证（宁微 · onTalk）",
+        "lines": [
+          "宁微：「抄录三处外围旁证并为 XI-H11/H12/H13 三条独立人物事件建立史料索引。《界海三巨头外围旁证摘录》已经校对无误，严守外围考察边界。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s17_triad_note_tablet",
+        "targetName": "拓印界海旧客外围旁证抄碑",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_ning_wei",
+        "targetName": "与宁微显式核对三份独立旁证并确认不合并人物事件",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 12500000000000000,
+      "spiritStones": 13200,
+      "items": [
+        {
+          "itemId": "mat_v11_pure_jade_ash",
+          "count": 5
+        },
+        {
+          "itemId": "pill_v11_clear_source_dew",
+          "count": 1
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s17_completed"
+      ]
+    }
+  },
+  {
+    "id": "q_v11_s18_dark_war_misattribution",
+    "title": "第三篇支线·错归黑暗的旧档（XI-S18）",
+    "type": "side",
+    "chapter": 3,
+    "stageCode": "XI-S18",
+    "giverNpcId": "npc_v11_ning_wei",
+    "requiredMapId": "xi_m12_myriad_bones_plain",
+    "prereqQuestId": "q_v11_ch3_05_history_confusion",
+    "prereqQuestIds": [
+      "q_v11_ch3_05_history_confusion"
+    ],
+    "description": "宁微在核对万骨战原旧档时发现，数份缺乏黑暗特征的异常记录被后世笼统打上了『黑暗动乱』标签。 目标：复核两处误归残档匣，恢复原始『成因未明』标签，防止后世结论覆盖原始证据。",
+    "summaryBrief": "解锁 XI-M12 且 Ch3-05《历史的混淆》已领取（claimed）｜纠正后世将非黑暗异常误归黑暗战争的史料偏差。",
+    "backgroundLore": "宁微在核对万骨战原旧档时发现，数份缺乏黑暗特征的异常记录被后世笼统打上了『黑暗动乱』标签。",
+    "completionHint": "全部勘察步骤已完备，请前往与【宁微】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "复核两处误归残档匣，恢复原始『成因未明』标签，防止后世结论覆盖原始证据。（错归黑暗旧档勘误表已归档，不影响任何主线推进）",
+    "stageCutscene": "宁微将《错归黑暗旧档勘误表》收入拾烬盟外围档案，并保留原始矛盾与未知空白。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_ning_wei",
+        "stepLabel": "XI-S18 错归黑暗的旧档（宁微 · onTalk）",
+        "lines": [
+          "宁微：「复核两处误归残档匣，恢复原始『成因未明』标签，防止后世结论覆盖原始证据。《错归黑暗旧档勘误表》已经校对无误，严守外围考察边界。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s18_misfiled_ledger_1",
+        "targetName": "核验误归黑暗残档匣·甲",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s18_misfiled_ledger_2",
+        "targetName": "核验误归黑暗残档匣·乙并生成《错归黑暗旧档勘误表》",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_ning_wei",
+        "targetName": "与宁微显式完成史录勘误",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 12500000000000000,
+      "spiritStones": 13500,
+      "items": [
+        {
+          "itemId": "mat_v11_weird_mist_crystal",
+          "count": 3
+        },
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s18_completed"
+      ]
+    }
+  },
+  {
+    "id": "q_v11_s19_silence_valley_echo_probe",
+    "title": "第三篇支线·永寂深谷静默测频（XI-S19）",
+    "type": "side",
+    "chapter": 3,
+    "stageCode": "XI-S19",
+    "giverNpcId": "npc_v11_gongshu_shuo",
+    "requiredMapId": "xi_m13_eternal_silence_valley",
+    "prereqQuestId": "q_v11_ch3_06_eternal_silence",
+    "prereqQuestIds": [
+      "q_v11_ch3_06_eternal_silence"
+    ],
+    "description": "永寂深谷中存在无法归类为黑暗侵蚀的静默脉动，公输朔计划在东西两壁布设测频桩获取长基线读数。 目标：完成东西两壁静默测频，为跨图异常比对积累客观频谱数据。",
+    "summaryBrief": "解锁 XI-M13 且 Ch3-06《永寂深谷》已领取（claimed）｜录得与黑暗侵蚀正交的低频静默背景脉动。",
+    "backgroundLore": "永寂深谷中存在无法归类为黑暗侵蚀的静默脉动，公输朔计划在东西两壁布设测频桩获取长基线读数。",
+    "completionHint": "全部勘察步骤已完备，请前往与【公输朔】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "完成东西两壁静默测频，为跨图异常比对积累客观频谱数据。（永寂深谷静默测频报告已归档，不影响任何主线推进）",
+    "stageCutscene": "公输朔将《永寂深谷静默测频报告》收入拾烬盟外围档案，并保留原始矛盾与未知空白。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_gongshu_shuo",
+        "stepLabel": "XI-S19 永寂深谷静默测频（公输朔 · onTalk）",
+        "lines": [
+          "公输朔：「完成东西两壁静默测频，为跨图异常比对积累客观频谱数据。《永寂深谷静默测频报告》已经校对无误，严守外围考察边界。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s19_silence_probe_west",
+        "targetName": "于永寂深谷西壁校准测频桩",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s19_silence_probe_east",
+        "targetName": "于东壁采集静默脉动并产出《永寂深谷静默测频报告》",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_gongshu_shuo",
+        "targetName": "向公输朔显式提交测频数据",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 13000000000000000,
+      "spiritStones": 14000,
+      "items": [
+        {
+          "itemId": "mat_v11_seal_core_shard",
+          "count": 2
+        },
+        {
+          "itemId": "mat_v11_weird_mist_crystal",
+          "count": 3
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s19_completed"
+      ]
+    }
+  },
+  {
+    "id": "q_v11_s20_scar_cult_war_loot_cleanup",
+    "title": "第三篇支线·蚀痕会战原盗掘清理（XI-S20）",
+    "type": "side",
+    "chapter": 3,
+    "stageCode": "XI-S20",
+    "giverNpcId": "npc_v11_shen_yan",
+    "requiredMapId": "xi_m13_eternal_silence_valley",
+    "prereqQuestId": "q_v11_ch3_06_eternal_silence",
+    "prereqQuestIds": [
+      "q_v11_ch3_06_eternal_silence"
+    ],
+    "description": "蚀痕会残部潜入永寂深谷外围盗掘战争遗骸并试图篡改封存碑刻，沈砚请求玩家协助截断其补给线。 目标：击退外围盗掘成员、追回封存碑刻匣，并确认蚀痕会仅为外围原创对立势力。",
+    "summaryBrief": "解锁 XI-M13 且 Ch3-06《永寂深谷》已领取（claimed）｜确认蚀痕会无高原深层背景，追回被盗外围碑刻。",
+    "backgroundLore": "蚀痕会残部潜入永寂深谷外围盗掘战争遗骸并试图篡改封存碑刻，沈砚请求玩家协助截断其补给线。",
+    "completionHint": "全部勘察步骤已完备，请前往与【沈砚】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "击退外围盗掘成员、追回封存碑刻匣，并确认蚀痕会仅为外围原创对立势力。（蚀痕会战原盗掘清册已归档，不影响任何主线推进）",
+    "stageCutscene": "沈砚将《蚀痕会战原盗掘清册》收入拾烬盟外围档案，并保留原始矛盾与未知空白。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_shen_yan",
+        "stepLabel": "XI-S20 蚀痕会战原盗掘清理（沈砚 · onTalk）",
+        "lines": [
+          "沈砚：「击退外围盗掘成员、追回封存碑刻匣，并确认蚀痕会仅为外围原创对立势力。《蚀痕会战原盗掘清册》已经校对无误，严守外围考察边界。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s20_scar_loot_camp",
+        "targetName": "清理蚀痕会深谷盗掘营地",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s20_recovered_stele_box",
+        "targetName": "追回封存碑刻匣并核验《蚀痕会战原盗掘清册》",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_shen_yan",
+        "targetName": "向沈砚显式交付清剿报告",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 13200000000000000,
+      "spiritStones": 14200,
+      "items": [
+        {
+          "itemId": "mat_v11_pure_jade_ash",
+          "count": 6
+        },
+        {
+          "itemId": "herb_v11_clear_dew_leaf",
+          "count": 4
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s20_completed"
+      ]
+    }
+  },
+  {
+    "id": "q_v11_s21_beyond_ruins_survey",
+    "title": "第四篇支线·彼岸残迹测绘（XI-S21）",
+    "type": "side",
+    "chapter": 4,
+    "stageCode": "XI-S21",
+    "giverNpcId": "npc_v11_gongshu_shuo",
+    "requiredMapId": "xi_m14_beyond_shore_wilds",
+    "prereqQuestId": "q_v11_ch4_02_beyond_relics",
+    "prereqQuestIds": [
+      "q_v11_ch4_02_beyond_relics"
+    ],
+    "requiredPlotFlags": [
+      "flag_xi_e10_beyond_observation_relics"
+    ],
+    "description": "三重观测遗址外围仍散落着三处残破观测基座，沈砚与公输朔希望补全 M14 外围测绘图。 目标：定位三处残破观测基座并采集星轨读数，验证彼岸荒域多点交叉观测布局。",
+    "summaryBrief": "解锁 XI-M14 且 Ch4-02《彼岸遗迹》（XI-E10）已领取（claimed）｜确认三基座仅用于外围波动捕捉，不含高原坐标。",
+    "backgroundLore": "三重观测遗址外围仍散落着三处残破观测基座，沈砚与公输朔希望补全 M14 外围测绘图。",
+    "completionHint": "全部勘察步骤已完备，请前往与【公输朔】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "定位三处残破观测基座并采集星轨读数，验证彼岸荒域多点交叉观测布局。（彼岸三基座星轨测绘图已归档，不影响任何主线推进）",
+    "stageCutscene": "公输朔将《彼岸三基座星轨测绘图》收入拾烬盟外围档案，并保留原始矛盾与未知空白。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_gongshu_shuo",
+        "stepLabel": "XI-S21 彼岸残迹测绘（公输朔 · onTalk）",
+        "lines": [
+          "公输朔：「定位三处残破观测基座并采集星轨读数，验证彼岸荒域多点交叉观测布局。《彼岸三基座星轨测绘图》已经校对无误，严守外围考察边界。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s21_obs_base_1",
+        "targetName": "勘测彼岸残破观测基座·甲",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s21_obs_base_2",
+        "targetName": "勘测彼岸残破观测基座·乙",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s21_obs_base_3",
+        "targetName": "勘测基座·丙并生成《彼岸三基座星轨测绘图》",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_gongshu_shuo",
+        "targetName": "向公输朔显式交付测绘图",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 14800000000000000,
+      "spiritStones": 14500,
+      "items": [
+        {
+          "itemId": "mat_v11_sky_gold_grain",
+          "count": 5
+        },
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 3
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s21_completed"
+      ]
+    }
+  },
+  {
+    "id": "q_v11_s22_ferry_beacon_restart",
+    "title": "第四篇支线·古渡信标重启（XI-S22）",
+    "type": "side",
+    "chapter": 4,
+    "stageCode": "XI-S22",
+    "giverNpcId": "npc_v11_gongshu_shuo",
+    "requiredMapId": "xi_m15_endless_ferry",
+    "prereqQuestId": "q_v11_ch4_03_similar_echoes",
+    "prereqQuestIds": [
+      "q_v11_ch4_03_similar_echoes"
+    ],
+    "requiredMapExploration": {
+      "mapId": "xi_m15_endless_ferry",
+      "minMapExplorationPct": 15
+    },
+    "description": "无尽古渡断桥处矗立着一座失能的古代传讯信标，公输朔计划回收传讯晶楔以重启外围档案中继。 目标：修复并重启古渡传讯信标，明确古渡仅为跨区域信息传递与资料汇集设施。",
+    "summaryBrief": "解锁 XI-M15 且 M15 探索度 >= 15%（Ch4-03 claimed 后可接取）｜证实古渡信标仅作跨区档案传讯，绝非时间通道。",
+    "backgroundLore": "无尽古渡断桥处矗立着一座失能的古代传讯信标，公输朔计划回收传讯晶楔以重启外围档案中继。",
+    "completionHint": "全部勘察步骤已完备，请前往与【公输朔】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "修复并重启古渡传讯信标，明确古渡仅为跨区域信息传递与资料汇集设施。（古渡传讯信标重启日志已归档，不影响任何主线推进）",
+    "stageCutscene": "公输朔将《古渡传讯信标重启日志》收入拾烬盟外围档案，并保留原始矛盾与未知空白。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_gongshu_shuo",
+        "stepLabel": "XI-S22 古渡信标重启（公输朔 · onTalk）",
+        "lines": [
+          "公输朔：「修复并重启古渡传讯信标，明确古渡仅为跨区域信息传递与资料汇集设施。《古渡传讯信标重启日志》已经校对无误，严守外围考察边界。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s22_broken_bridge_beacon",
+        "targetName": "检查无尽古渡断桥传讯信标",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s22_crystal_wedges",
+        "targetName": "回收古渡传讯晶楔并生成《古渡传讯信标重启日志》",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_gongshu_shuo",
+        "targetName": "与公输朔显式完成信标重启验收",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 15500000000000000,
+      "spiritStones": 15000,
+      "items": [
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 4
+        },
+        {
+          "itemId": "mat_v11_seal_core_shard",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s22_completed"
+      ]
+    }
+  },
+  {
+    "id": "q_v11_s23_lost_observer_notes",
+    "title": "第四篇支线·失落观测者手记（XI-S23）",
+    "type": "side",
+    "chapter": 4,
+    "stageCode": "XI-S23",
+    "giverNpcId": "npc_v11_ning_wei",
+    "requiredMapId": "xi_m14_beyond_shore_wilds",
+    "prereqQuestId": "q_v11_ch4_02_beyond_relics",
+    "prereqQuestIds": [
+      "q_v11_ch4_02_beyond_relics"
+    ],
+    "requiredPlotFlags": [
+      "flag_xi_e10_beyond_observation_relics"
+    ],
+    "requiredMapExploration": {
+      "mapId": "xi_m14_beyond_shore_wilds",
+      "minNormalExplorationRounds": 3
+    },
+    "description": "玩家在彼岸荒域外围拾得署名『无名观测者』的古代手记残卷，其年代早于已知战争并与三帝观测残页存在耐人寻味的差异。 目标：集齐上下两卷残稿并交由宁微编入《上苍史录》，如实保留跨纪元记录间的相互印证与矛盾。",
+    "summaryBrief": "完成 XI-E10（Ch4-02 claimed）且 M14 常规探索累计 >= 3 轮｜保留跨纪元记录的印证与无法消除的年代矛盾。",
+    "backgroundLore": "玩家在彼岸荒域外围拾得署名『无名观测者』的古代手记残卷，其年代早于已知战争并与三帝观测残页存在耐人寻味的差异。",
+    "completionHint": "全部勘察步骤已完备，请前往与【宁微】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "集齐上下两卷残稿并交由宁微编入《上苍史录》，如实保留跨纪元记录间的相互印证与矛盾。（失落观测者上下残卷合抄已归档，不影响任何主线推进）",
+    "stageCutscene": "宁微将《失落观测者上下残卷合抄》收入拾烬盟外围档案，并保留原始矛盾与未知空白。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_ning_wei",
+        "stepLabel": "XI-S23 失落观测者手记（宁微 · onTalk）",
+        "lines": [
+          "宁微：「集齐上下两卷残稿并交由宁微编入《上苍史录》，如实保留跨纪元记录间的相互印证与矛盾。《失落观测者上下残卷合抄》已经校对无误，严守外围考察边界。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s23_observer_scroll_1",
+        "targetName": "在 M14 确定性回收《无名观测者残卷·上》",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s23_observer_scroll_2",
+        "targetName": "在观测回廊确定性回收《残卷·下》并合抄成档",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_ning_wei",
+        "targetName": "与宁微显式完成断代校勘与矛盾批注",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 15200000000000000,
+      "spiritStones": 14800,
+      "items": [
+        {
+          "itemId": "mat_v11_pure_jade_ash",
+          "count": 6
+        },
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s23_completed"
+      ]
+    }
+  },
+  {
+    "id": "q_v11_s24_pollen_remnant_outside_plateau",
+    "title": "第四篇支线·高原之外的花粉余韵（XI-S24）",
+    "type": "side",
+    "chapter": 4,
+    "stageCode": "XI-S24",
+    "giverNpcId": "npc_v11_ning_wei",
+    "requiredMapId": "xi_m14_beyond_shore_wilds",
+    "prereqQuestId": "q_v11_ch4_06_beyond_observation",
+    "prereqQuestIds": [
+      "q_v11_ch4_06_beyond_observation"
+    ],
+    "requiredPlotFlags": [
+      "flag_xi_e12_pollen_empress_legacy"
+    ],
+    "description": "循着 XI-E12 档案中的外围记载，宁微在彼岸荒域边缘监测到两处极微弱的枯败花粉道韵。 目标：在严守高原之外的前提下采集两处外围样本，独立佐证花粉帝进攻高原并陨落于高原之外的史实。",
+    "summaryBrief": "解锁 XI-M14 且 Ch4-06《彼岸之上的观测》（XI-E12）已领取（claimed）｜独立佐证花粉帝陨落于高原之外，不与三帝观测混同。",
+    "backgroundLore": "循着 XI-E12 档案中的外围记载，宁微在彼岸荒域边缘监测到两处极微弱的枯败花粉道韵。",
+    "completionHint": "全部勘察步骤已完备，请前往与【宁微】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "在严守高原之外的前提下采集两处外围样本，独立佐证花粉帝进攻高原并陨落于高原之外的史实。（高原之外花粉灵质外围样本已归档，不影响任何主线推进）",
+    "stageCutscene": "宁微将《高原之外花粉灵质外围样本》收入拾烬盟外围档案，并保留原始矛盾与未知空白。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_ning_wei",
+        "stepLabel": "XI-S24 高原之外的花粉余韵（宁微 · onTalk）",
+        "lines": [
+          "宁微：「在严守高原之外的前提下采集两处外围样本，独立佐证花粉帝进攻高原并陨落于高原之外的史实。《高原之外花粉灵质外围样本》已经校对无误，严守外围考察边界。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s24_pollen_sample_1",
+        "targetName": "采集彼岸边缘花粉灵质点·甲",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s24_pollen_sample_2",
+        "targetName": "采集彼岸边缘花粉灵质点·乙并形成外围样本档案",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_ning_wei",
+        "targetName": "与宁微显式复核花粉帝独立历史记录",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 16500000000000000,
+      "spiritStones": 15500,
+      "items": [
+        {
+          "itemId": "herb_v11_clear_dew_leaf",
+          "count": 5
+        },
+        {
+          "itemId": "pill_v11_clear_source_dew",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s24_completed"
+      ]
+    }
+  },
+  {
+    "id": "q_v11_s25_ferry_sealed_manifest",
+    "title": "第四篇支线·渡口封存清单（XI-S25）",
+    "type": "side",
+    "chapter": 4,
+    "stageCode": "XI-S25",
+    "giverNpcId": "npc_v11_shen_yan",
+    "requiredMapId": "xi_m15_endless_ferry",
+    "prereqQuestId": "q_v11_ch4_04_endless_ferry",
+    "prereqQuestIds": [
+      "q_v11_ch4_04_endless_ferry"
+    ],
+    "description": "古渡货栈废墟中发现了蚀痕会仓促遗弃的封存清单，显示该组织在第四篇起已明显失去外围掌控力。 目标：抢救两处被半拆解的古代储物阵台并清点封存清单，为第五篇蚀痕会收束留下线索。",
+    "summaryBrief": "解锁 XI-M15 且 Ch4-04《无尽古渡》已领取（claimed）｜印证蚀痕会活动能力衰减，追回常规转运账册。",
+    "backgroundLore": "古渡货栈废墟中发现了蚀痕会仓促遗弃的封存清单，显示该组织在第四篇起已明显失去外围掌控力。",
+    "completionHint": "全部勘察步骤已完备，请前往与【沈砚】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "抢救两处被半拆解的古代储物阵台并清点封存清单，为第五篇蚀痕会收束留下线索。（古渡封存清单抢救纪要已归档，不影响任何主线推进）",
+    "stageCutscene": "沈砚将《古渡封存清单抢救纪要》收入拾烬盟外围档案，并保留原始矛盾与未知空白。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_shen_yan",
+        "stepLabel": "XI-S25 渡口封存清单（沈砚 · onTalk）",
+        "lines": [
+          "沈砚：「抢救两处被半拆解的古代储物阵台并清点封存清单，为第五篇蚀痕会收束留下线索。《古渡封存清单抢救纪要》已经校对无误，严守外围考察边界。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s25_ferry_warehouse_list",
+        "targetName": "查验古渡货栈蚀痕会遗弃清单",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s25_storage_array_rescue",
+        "targetName": "抢救半拆解古代储物阵台并形成抢救纪要",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_shen_yan",
+        "targetName": "向沈砚显式汇报清点结果",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 15800000000000000,
+      "spiritStones": 15200,
+      "items": [
+        {
+          "itemId": "mat_v11_pure_jade_ash",
+          "count": 6
+        },
+        {
+          "itemId": "mat_v11_sky_gold_grain",
+          "count": 4
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s25_completed"
+      ]
+    }
+  },
+  {
+    "id": "q_v11_s26_cross_boundary_echo_tuning",
+    "title": "第四篇支线·跨界回响校频（XI-S26）",
+    "type": "side",
+    "chapter": 4,
+    "stageCode": "XI-S26",
+    "giverNpcId": "npc_v11_ning_wei",
+    "requiredMapId": "xi_m15_endless_ferry",
+    "prereqQuestId": "q_v11_ch4_05_divided_history",
+    "prereqQuestIds": [
+      "q_v11_ch4_05_divided_history",
+      "q_v11_s22_ferry_beacon_restart"
+    ],
+    "requiredPlotFlags": [
+      "flag_xi_e11_three_emperors_legacy",
+      "flag_xi_s22_completed"
+    ],
+    "description": "古渡信标重启后，宁微与公输朔希望借机对 M14 与 M15 两处异常波动进行一次跨区相位校频。 目标：完成 M14 与 M15 双点采样，形成既包含相位谐振又保留三处未解频差的校频对照表。",
+    "summaryBrief": "完成 XI-S22《古渡信标重启》且 Ch4-05《被分隔的历史》（XI-E11）已领取（claimed）｜证实两域异常存在相位谐振与不可消除频差。",
+    "backgroundLore": "古渡信标重启后，宁微与公输朔希望借机对 M14 与 M15 两处异常波动进行一次跨区相位校频。",
+    "completionHint": "全部勘察步骤已完备，请前往与【宁微】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "完成 M14 与 M15 双点采样，形成既包含相位谐振又保留三处未解频差的校频对照表。（彼岸—古渡跨界校频对照表已归档，不影响任何主线推进）",
+    "stageCutscene": "宁微将《彼岸—古渡跨界校频对照表》收入拾烬盟外围档案，并保留原始矛盾与未知空白。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_ning_wei",
+        "stepLabel": "XI-S26 跨界回响校频（宁微 · onTalk）",
+        "lines": [
+          "宁微：「完成 M14 与 M15 双点采样，形成既包含相位谐振又保留三处未解频差的校频对照表。《彼岸—古渡跨界校频对照表》已经校对无误，严守外围考察边界。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s26_phase_tuning_m14",
+        "targetName": "于 M14 跨界校频采样座取得彼岸基频",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s26_phase_tuning_m15",
+        "targetName": "于 M15 古渡主桩完成双区校频对照",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_ning_wei",
+        "targetName": "与宁微显式归档《彼岸—古渡跨界校频对照表》",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 17000000000000000,
+      "spiritStones": 16000,
+      "items": [
+        {
+          "itemId": "mat_v11_weird_mist_crystal",
+          "count": 4
+        },
+        {
+          "itemId": "mat_v11_seal_core_shard",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s26_completed"
+      ]
+    }
   },
 ];

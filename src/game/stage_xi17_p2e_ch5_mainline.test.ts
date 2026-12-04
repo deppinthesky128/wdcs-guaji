@@ -155,7 +155,7 @@ function createCh5ReadyState(name = '第五篇检验修士'): GameState {
 
 function advanceMainlineThroughCh4(state: GameState): void {
   const ch1To4 = VOLUME11_QUESTS.filter(
-    (q) => q.chapter !== undefined && q.chapter >= 1 && q.chapter <= 4
+    (q) => q.type === 'main' && q.chapter !== undefined && q.chapter >= 1 && q.chapter <= 4
   );
   state.codex.monsters['v11_mob_mist_puppet'] = 10;
 

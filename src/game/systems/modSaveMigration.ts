@@ -74,6 +74,7 @@ export function createDefaultAboveHeavensState(): AboveHeavensState {
     xiEraRelics: {},
     xiCrossMapChains: {},
     xiCollectionAchievements: [],
+    xiNormalExplorationRounds: {},
     canonUltimateTrueBodiesUntouched: true,
     lastActionNote: '循第十卷上苍通道坐标（flag_v11_above_heavens_coords）与仙王境门槛即可开启白玉锚界台。',
     logs: [],
@@ -185,6 +186,14 @@ export function cloneAboveHeavensState(src?: Partial<AboveHeavensState>): AboveH
         )
       )
     : [];
+  const clonedNormalRounds: Record<string, number> = {};
+  if (src.xiNormalExplorationRounds && typeof src.xiNormalExplorationRounds === 'object') {
+    for (const [mid, val] of Object.entries(src.xiNormalExplorationRounds)) {
+      if (typeof mid === 'string' && mid.length > 0 && typeof val === 'number' && Number.isFinite(val) && val >= 0) {
+        clonedNormalRounds[mid] = Math.floor(val);
+      }
+    }
+  }
 
   return {
     ...base,
@@ -235,6 +244,7 @@ export function cloneAboveHeavensState(src?: Partial<AboveHeavensState>): AboveH
     xiEraRelics: clonedRelics,
     xiCrossMapChains: clonedChains,
     xiCollectionAchievements: clonedCollectionAchs,
+    xiNormalExplorationRounds: clonedNormalRounds,
     canonUltimateTrueBodiesUntouched: true,
     logs: Array.isArray(src.logs) ? src.logs.slice(0, 60).map((l) => ({ ...l })) : [],
   };
@@ -272,10 +282,13 @@ export function backfillV11CollectionsFromLegacyData(
   itemIds: Iterable<string>,
   completedNodes: readonly string[],
   plotFlags: readonly string[],
-  now = Date.now()
+  now = Date.now(),
+  secretRealmEncounters?: Record<string, number>,
+  repeatableCooldowns?: Record<string, number>
 ): void {
   if (!ah.xiEraRelics) ah.xiEraRelics = {};
   if (!ah.xiCrossMapChains) ah.xiCrossMapChains = {};
+  if (!ah.xiNormalExplorationRounds) ah.xiNormalExplorationRounds = {};
 
   for (const itemId of itemIds) {
     const meta = XI_ERA_RELIC_BY_ITEM_ID[itemId];
@@ -307,6 +320,36 @@ export function backfillV11CollectionsFromLegacyData(
     }
   }
 
+  // Conservative, deterministic, idempotent round backfill ONLY when called from migration/backfill
+  // with explicit exploration metadata (never during live runtime claimRepeatablePatrol sync):
+  // Never fabricate rounds from single one-shot main/side/hidden node completions.
+  if (secretRealmEncounters !== undefined || repeatableCooldowns !== undefined) {
+    const m14Id = 'xi_m14_beyond_shore_wilds';
+    if (typeof ah.xiNormalExplorationRounds[m14Id] !== 'number') {
+      const enc = Math.max(0, Math.floor(secretRealmEncounters?.[m14Id] ?? 0));
+      const m14PatrolConfirmed =
+        completedNodes.includes('node_xi_m14_repeat_beyond_patrol') ||
+        typeof repeatableCooldowns?.node_xi_m14_repeat_beyond_patrol === 'number';
+      const conservativeM14 = Math.max(enc, m14PatrolConfirmed ? 1 : 0);
+      if (conservativeM14 > 0) {
+        ah.xiNormalExplorationRounds[m14Id] = conservativeM14;
+      }
+    }
+    if (secretRealmEncounters) {
+      for (const [mid, cnt] of Object.entries(secretRealmEncounters)) {
+        if (
+          mid.startsWith('xi_m') &&
+          typeof ah.xiNormalExplorationRounds[mid] !== 'number' &&
+          typeof cnt === 'number' &&
+          Number.isFinite(cnt) &&
+          cnt > 0
+        ) {
+          ah.xiNormalExplorationRounds[mid] = Math.floor(cnt);
+        }
+      }
+    }
+  }
+
   ah.xiCollectionAchievements = computeV11UnlockedCollectionAchievementIds(ah);
 }
 
@@ -317,6 +360,8 @@ export function backfillV11CollectionsFromLegacyData(
  * - Safe to invoke on dormant buckets inside state.modSaves as well as active restoration.
  */
 export function migrateModSaveBucket(bucket: ModPackSaveBucket): ModPackSaveBucket {
+  const missingNormalRoundsBeforeClone =
+    !bucket.aboveHeavens || bucket.aboveHeavens.xiNormalExplorationRounds === undefined;
   const next: ModPackSaveBucket = {
     ...bucket,
     modQuests: { ...(bucket.modQuests ?? {}) },
@@ -348,7 +393,10 @@ export function migrateModSaveBucket(bucket: ModPackSaveBucket): ModPackSaveBuck
       next.aboveHeavens,
       next.modCodexItems ?? [],
       next.exploration?.completedNodes ?? [],
-      next.lore?.plotFlags ?? []
+      next.lore?.plotFlags ?? [],
+      Date.now(),
+      missingNormalRoundsBeforeClone ? (next.exploration?.secretRealmEncounters ?? {}) : undefined,
+      missingNormalRoundsBeforeClone ? (next.exploration?.repeatableCooldowns ?? {}) : undefined
     );
   }
 
@@ -374,6 +422,8 @@ export function migrateGameStateModSchema(state: GameState): void {
   const modRec = state.modConfig?.installedMods?.perfect_zhetian;
   if (modRec) {
     if (modRec.enabled) {
+      const missingNormalRoundsBeforeClone =
+        !state.aboveHeavens || state.aboveHeavens.xiNormalExplorationRounds === undefined;
       state.aboveHeavens = cloneAboveHeavensState(state.aboveHeavens);
       const knownIds = new Set<string>([
         ...(state.codex?.items ?? []),
@@ -384,7 +434,10 @@ export function migrateGameStateModSchema(state: GameState): void {
         state.aboveHeavens,
         knownIds,
         state.exploration?.completedNodes ?? [],
-        state.lore?.plotFlags ?? []
+        state.lore?.plotFlags ?? [],
+        Date.now(),
+        missingNormalRoundsBeforeClone ? (state.exploration?.secretRealmEncounters ?? {}) : undefined,
+        missingNormalRoundsBeforeClone ? (state.exploration?.repeatableCooldowns ?? {}) : undefined
       );
     }
     if ((modRec.schemaVersion ?? 0) < CURRENT_MOD_SCHEMA_VERSION) {

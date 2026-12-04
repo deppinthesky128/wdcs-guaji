@@ -31,6 +31,7 @@ import {
   SkillId,
 } from '../types';
 import {
+  ensureAboveHeavensState,
   grantUniqueV11EraRelic,
   syncXiCh1ExplorationSideEffects,
 } from './aboveHeavensSystem';
@@ -172,6 +173,33 @@ export function isNodePrereqMet(
     if (!exp.completedNodes.includes(depId)) {
       const depDef = EXPLORATION_NODE_MAP[depId];
       missingReasons.push(`需先完成前置探索：【${depDef?.title ?? depId}】`);
+    }
+  }
+  for (const reqQid of node.requiredQuestsClaimed ?? []) {
+    if (state.quests?.[reqQid]?.status !== 'claimed') {
+      missingReasons.push(`需先完成并领取前置任务奖励：${reqQid}`);
+    }
+  }
+  if (node.requiredMapExploration) {
+    const { mapId, minMapExplorationPct, minNormalExplorationRounds } = node.requiredMapExploration;
+    const mapName = getDisplayMap(state, mapId).name;
+    if (typeof minMapExplorationPct === 'number') {
+      const pct = exp.secretRealmProgress?.[mapId] ?? 0;
+      if (!Number.isFinite(pct) || pct < minMapExplorationPct) {
+        missingReasons.push(
+          `需将【${mapName}】探索度提升至 ${minMapExplorationPct}% 以上（当前 ${Math.floor(pct * 100) / 100}%）`
+        );
+      }
+    }
+    if (typeof minNormalExplorationRounds === 'number') {
+      const rounds = isModEnabled(state, 'perfect_zhetian')
+        ? (state.aboveHeavens?.xiNormalExplorationRounds?.[mapId] ?? 0)
+        : 0;
+      if (!Number.isFinite(rounds) || rounds < minNormalExplorationRounds) {
+        missingReasons.push(
+          `需在【${mapName}】完成至少 ${minNormalExplorationRounds} 轮有效常规探索（当前 ${Math.max(0, Math.floor(rounds))}/${minNormalExplorationRounds} 轮）`
+        );
+      }
     }
   }
 
@@ -471,6 +499,9 @@ function finalizeNodeCompletion(
     const nonRepeatableNodes = getMapExplorationNodes(node.mapId).filter(
       (n) => !n.repeatable && n.category !== 'repeatable'
     );
+    const hasMainNodes = nonRepeatableNodes.some((n) => n.category === 'main');
+    const step =
+      node.category === 'main' || (!hasMainNodes && node.category === 'side') ? 20 : 10;
     const doneNonRep = nonRepeatableNodes.filter((n) => exp.completedNodes.includes(n.id)).length;
     const normalizedPct =
       nonRepeatableNodes.length > 0
@@ -479,7 +510,7 @@ function finalizeNodeCompletion(
     const cur = exp.secretRealmProgress[node.mapId] ?? 0;
     exp.secretRealmProgress[node.mapId] = Math.min(
       100,
-      Math.max(normalizedPct, cur + (node.category === 'main' ? 20 : 10))
+      Math.max(normalizedPct, cur + step)
     );
   }
 
@@ -1001,6 +1032,14 @@ export function startRepeatablePatrol(
   return { ok: true, message: msg };
 }
 
+function recordValidXiNormalExplorationRound(state: GameState, mapId: string): void {
+  if (!isModEnabled(state, 'perfect_zhetian')) return;
+  if (!mapId.startsWith('xi_m')) return;
+  const ah = ensureAboveHeavensState(state);
+  if (!ah.xiNormalExplorationRounds) ah.xiNormalExplorationRounds = {};
+  ah.xiNormalExplorationRounds[mapId] = (ah.xiNormalExplorationRounds[mapId] ?? 0) + 1;
+}
+
 export function claimRepeatablePatrol(
   state: GameState,
   nodeId: string,
@@ -1035,6 +1074,9 @@ export function claimRepeatablePatrol(
   delete exp.activeRepeatableRuns![nodeId];
   const cdSec = node.cooldownSec ?? 1800;
   exp.repeatableCooldowns![nodeId] = now + cdSec * 1000;
+  if (node.category !== 'hidden') {
+    recordValidXiNormalExplorationRound(state, node.mapId);
+  }
 
   const mins = Math.round(cdSec / 60);
   return {
@@ -1532,6 +1574,7 @@ export function triggerSecretRealmEncounter(
 
   // Volume 11 Above Heavens
   if (VOLUME11_ALL_MAP_CHAIN.includes(mapId)) {
+    recordValidXiNormalExplorationRound(state, mapId);
     const pick = roll < 0.5 ? 'mat_v11_pure_jade_ash' : 'mat_v11_sky_gold_grain';
     addItemToInventory(state, pick, 2);
     state.cultivationXp += 1.2e15;

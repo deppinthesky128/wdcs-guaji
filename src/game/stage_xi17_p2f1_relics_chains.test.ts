@@ -142,17 +142,27 @@ describe('Stage XI-17-P2-F1: 54 Era Relics, 16 Special Explorations & 8 Cross-Ma
       assert.ok(VOLUME11_MAPS[meta.sourceMapId], `Invalid sourceMapId ${meta.sourceMapId}`);
     }
 
-    // DV25..DV36 must stay reserved for P2-F2/P2-F3 hidden events (not awarded by P2-F1 nodes)
+    // Unreleased hidden relics (DV25..DV30, DV35..DV36) remain reserved for P2-F3 (not dropped by current nodes)
+    const closedCodes = new Set([
+      'XI-DV25',
+      'XI-DV26',
+      'XI-DV27',
+      'XI-DV28',
+      'XI-DV29',
+      'XI-DV30',
+      'XI-DV35',
+      'XI-DV36',
+    ]);
     const reservedHiddenRelicIds = XI_ERA_RELICS_META
-      .filter((r) => r.activeInBatch !== 'P2-F1')
+      .filter((r) => closedCodes.has(r.code))
       .map((r) => r.itemId);
-    assert.equal(reservedHiddenRelicIds.length, 12);
+    assert.equal(reservedHiddenRelicIds.length, 8);
     for (const node of VOLUME11_NODES) {
       for (const it of node.rewards.items ?? []) {
         assert.equal(
           reservedHiddenRelicIds.includes(it.itemId),
           false,
-          `Reserved P2-F2/F3 relic ${it.itemId} must not be dropped by P2-F1 node ${node.id}`
+          `Reserved P2-F3 relic ${it.itemId} must not be dropped by node ${node.id}`
         );
       }
     }

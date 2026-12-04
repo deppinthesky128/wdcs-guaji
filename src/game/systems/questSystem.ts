@@ -938,6 +938,25 @@ export function canAcceptQuest(state: GameState, questId: string): boolean {
     }
   }
   if ((q.reqRealmIndex ?? 0) > state.realmIndex) return false;
+  if (q.requiredMapId && !state.unlockedMaps.includes(q.requiredMapId)) {
+    return false;
+  }
+  if (q.requiredMapExploration) {
+    const { mapId, minMapExplorationPct, minNormalExplorationRounds } = q.requiredMapExploration;
+    if (typeof minMapExplorationPct === 'number') {
+      const pct = state.exploration?.secretRealmProgress?.[mapId] ?? 0;
+      if (!Number.isFinite(pct) || pct < minMapExplorationPct) {
+        return false;
+      }
+    }
+    if (typeof minNormalExplorationRounds === 'number') {
+      if (!isModEnabled(state, 'perfect_zhetian')) return false;
+      const rounds = state.aboveHeavens?.xiNormalExplorationRounds?.[mapId] ?? 0;
+      if (!Number.isFinite(rounds) || rounds < minNormalExplorationRounds) {
+        return false;
+      }
+    }
+  }
   if (q.giverNpcId) {
     const giverMapId = NPCS[q.giverNpcId]?.mapId;
     if (giverMapId && !state.unlockedMaps.includes(giverMapId)) {
