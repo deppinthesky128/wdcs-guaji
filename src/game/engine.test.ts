@@ -9144,8 +9144,8 @@ test('Stage 15 Test 192: Map Prerequisite Chain Enforcement, Vanilla Mod-OFF Ind
   assert.equal(vanilla.unlockedMaps.includes('sea_of_realms'), true);
 });
 
-test('Stage 15 Test 193: All 451 Exploration Nodes Complete Cleanly Through Real Runtime Handlers (Including Vol 11 Ch1-Ch4 Nodes)', () => {
-  assert.equal(EXPLORATION_NODES.length, 451);
+test('Stage 15 Test 193: All 464 Exploration Nodes Complete Cleanly Through Real Runtime Handlers (Including Vol 11 Ch1-Ch5 Nodes)', () => {
+  assert.equal(EXPLORATION_NODES.length, 464);
   for (const node of EXPLORATION_NODES) {
     const state = createInitialGameState(`节点闭环-${node.id}`);
     toggleModPack(state, 'perfect_zhetian', true);
@@ -9168,6 +9168,15 @@ test('Stage 15 Test 193: All 451 Exploration Nodes Complete Cleanly Through Real
     for (const reqIt of node.requiredItems ?? []) {
       if (node.npcDialogue?.grantItemBeforeComplete?.itemId === reqIt.itemId) continue;
       addItemToInventory(state, reqIt.itemId, reqIt.count);
+    }
+    if (node.requiredDefeatedBossId) {
+      assert.ok(
+        MONSTERS[node.requiredDefeatedBossId],
+        `Node ${node.id} missing monster ${node.requiredDefeatedBossId}`
+      );
+      if (!state.defeatedBosses.includes(node.requiredDefeatedBossId)) {
+        state.defeatedBosses.push(node.requiredDefeatedBossId);
+      }
     }
     if (node.requiredKills && !node.repeatable) {
       assert.ok(MONSTERS[node.requiredKills.monsterId], `Node ${node.id} missing monster ${node.requiredKills.monsterId}`);
