@@ -19,6 +19,7 @@ import {
 } from '../types';
 import { addItemToInventory, createUid, getItemCount } from './inventorySystem';
 import { getDisplayMap, isModEnabled, isTechniqueActive } from './modSystem';
+import { countXiCivilizationsAtLeastTier, isSafePlainObject } from './aboveHeavensSystem';
 import {
   addPetXp,
   comparePetXp,
@@ -920,6 +921,129 @@ export function grantActivePetXp(
   };
 }
 
+function parseXiCivTierRequirement(
+  req: unknown
+): { minCivs: number; minTier: 1 | 2 } | null {
+  if (!isSafePlainObject(req)) return null;
+  try {
+    const keys = Reflect.ownKeys(req);
+    if (keys.length !== 2) return null;
+    for (const key of keys) {
+      if (key !== 'minCivs' && key !== 'minTier') return null;
+    }
+    if (!Object.prototype.hasOwnProperty.call(req, 'minCivs')) return null;
+    if (!Object.prototype.hasOwnProperty.call(req, 'minTier')) return null;
+
+    const minCivs = req.minCivs;
+    const minTier = req.minTier;
+    if (
+      typeof minCivs !== 'number' ||
+      !Number.isInteger(minCivs) ||
+      minCivs < 1 ||
+      minCivs > 5
+    ) {
+      return null;
+    }
+    if (minTier !== 1 && minTier !== 2) {
+      return null;
+    }
+    return { minCivs, minTier };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * L3a: Validates QuestDefinition.requiredCivTierCount with strict whitelist & fail-closed checks.
+ * Note: Strict field whitelist (`minCivs`, `minTier`) applies ONLY to this config object.
+ */
+export function isValidXiCivTierRequirement(
+  req: unknown
+): req is { minCivs: number; minTier: 1 | 2 } {
+  return parseXiCivTierRequirement(req) !== null;
+}
+
+export function formatXiCivTierRequirementHint(minCivs: number, minTier: 1 | 2): string {
+  const tierLabel = minTier === 2 ? '二阶' : '一阶';
+  const conditionText = minTier === 2 ? '已解锁且研究点≥60' : '已解锁且研究点≥0';
+  return `至少${minCivs}个文明达到${tierLabel}（${conditionText}）`;
+}
+
+export function getQuestAcceptLockHint(state: GameState, q: QuestDefinition): string {
+  let hasCivReq = false;
+  let rawCivReq: unknown;
+  try {
+    if ('requiredCivTierCount' in q) {
+      rawCivReq = q.requiredCivTierCount;
+      hasCivReq = rawCivReq !== undefined;
+    }
+  } catch {
+    return '文明门槛配置异常，暂不可接取';
+  }
+
+  let parsedCivReq: { minCivs: number; minTier: 1 | 2 } | null = null;
+  if (hasCivReq) {
+    parsedCivReq = parseXiCivTierRequirement(rawCivReq);
+    if (!parsedCivReq) {
+      return '文明门槛配置异常，暂不可接取';
+    }
+  }
+
+  const hasClaimedAllPrereqs =
+    (!q.prereqQuestId || state.quests[q.prereqQuestId]?.status === 'claimed') &&
+    (!q.prereqQuestIds || q.prereqQuestIds.every((pid) => state.quests[pid]?.status === 'claimed'));
+  if (!hasClaimedAllPrereqs) {
+    return '需先完成并领取前置任务奖励';
+  }
+  if ((q.reqRealmIndex ?? 0) > state.realmIndex) {
+    return '需提升境界后可接取';
+  }
+  if (q.requiredMapId && !state.unlockedMaps.includes(q.requiredMapId)) {
+    return '需先解锁对应地图后可接取';
+  }
+  const hasAllPlotFlags =
+    !q.requiredPlotFlags ||
+    q.requiredPlotFlags.every((fl) => (state.lore?.plotFlags ?? []).includes(fl));
+  if (!hasAllPlotFlags) {
+    return '需先触发前置关键剧情标记';
+  }
+  const expGate = q.requiredMapExploration;
+  if (expGate) {
+    if (
+      typeof expGate.minMapExplorationPct === 'number' &&
+      (state.exploration?.secretRealmProgress?.[expGate.mapId] ?? 0) < expGate.minMapExplorationPct
+    ) {
+      return `需将该地图探索度提升至 ${expGate.minMapExplorationPct}% 后可接取`;
+    }
+    if (
+      typeof expGate.minNormalExplorationRounds === 'number' &&
+      (!isModEnabled(state, 'perfect_zhetian') ||
+        (state.aboveHeavens?.xiNormalExplorationRounds?.[expGate.mapId] ?? 0) <
+          expGate.minNormalExplorationRounds)
+    ) {
+      return `需先完成至少 ${expGate.minNormalExplorationRounds} 轮有效常规探索`;
+    }
+  }
+  if (parsedCivReq) {
+    const matched = isModEnabled(state, 'perfect_zhetian')
+      ? countXiCivilizationsAtLeastTier(state, parsedCivReq.minTier)
+      : 0;
+    if (!isModEnabled(state, 'perfect_zhetian') || matched < parsedCivReq.minCivs) {
+      return formatXiCivTierRequirementHint(parsedCivReq.minCivs, parsedCivReq.minTier);
+    }
+  }
+  if (q.modId && !isModEnabled(state, q.modId)) {
+    return '需先启用对应 Mod 扩展包后可接取';
+  }
+  if (q.giverNpcId) {
+    const giverMapId = NPCS[q.giverNpcId]?.mapId;
+    if (giverMapId && !state.unlockedMaps.includes(giverMapId)) {
+      return '需先解锁对应地图后可接取';
+    }
+  }
+  return '';
+}
+
 export function canAcceptQuest(state: GameState, questId: string): boolean {
   const q = QUESTS.find((item) => item.id === questId);
   if (!q) return false;
@@ -955,6 +1079,25 @@ export function canAcceptQuest(state: GameState, questId: string): boolean {
       if (!Number.isFinite(rounds) || rounds < minNormalExplorationRounds) {
         return false;
       }
+    }
+  }
+  let hasCivReq = false;
+  let rawCivReq: unknown;
+  try {
+    if ('requiredCivTierCount' in q) {
+      rawCivReq = q.requiredCivTierCount;
+      hasCivReq = rawCivReq !== undefined;
+    }
+  } catch {
+    return false;
+  }
+  if (hasCivReq) {
+    const parsedCivReq = parseXiCivTierRequirement(rawCivReq);
+    if (!parsedCivReq) return false;
+    if (!isModEnabled(state, 'perfect_zhetian')) return false;
+    const matched = countXiCivilizationsAtLeastTier(state, parsedCivReq.minTier);
+    if (matched < parsedCivReq.minCivs) {
+      return false;
     }
   }
   if (q.giverNpcId) {

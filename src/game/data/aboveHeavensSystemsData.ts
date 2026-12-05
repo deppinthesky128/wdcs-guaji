@@ -2524,7 +2524,7 @@ export const XI_ERA_RELICS_META: readonly XiEraRelicMetaDef[] = [
     sourceMapId: 'xi_m01_ember_wasteland',
     sourceType: 'hidden_event',
     acquisitionSource: '隐藏事件 XI-H01（帝落者：堤坝上的脚印）',
-    activeInBatch: 'P2-F2',
+    activeInBatch: 'P2-F3',
     reservedHiddenEventCode: 'XI-H01',
   },
   {
@@ -2535,7 +2535,7 @@ export const XI_ERA_RELICS_META: readonly XiEraRelicMetaDef[] = [
     sourceMapId: 'xi_m05_lost_sky_city',
     sourceType: 'hidden_event',
     acquisitionSource: '隐藏事件 XI-H05（禁区之主：头骨禁区）',
-    activeInBatch: 'P2-F2',
+    activeInBatch: 'P2-F3',
     reservedHiddenEventCode: 'XI-H05',
   },
   {
@@ -2546,7 +2546,7 @@ export const XI_ERA_RELICS_META: readonly XiEraRelicMetaDef[] = [
     sourceMapId: 'xi_m05_lost_sky_city',
     sourceType: 'hidden_event',
     acquisitionSource: '隐藏事件 XI-H06（混元仙王：界海漂泊者）',
-    activeInBatch: 'P2-F2',
+    activeInBatch: 'P2-F3',
     reservedHiddenEventCode: 'XI-H06',
   },
   {
@@ -2557,7 +2557,7 @@ export const XI_ERA_RELICS_META: readonly XiEraRelicMetaDef[] = [
     sourceMapId: 'xi_m07_myriad_laws_ruins',
     sourceType: 'hidden_event',
     acquisitionSource: '隐藏事件 XI-H07（鲲鹏子：未完成的归途）',
-    activeInBatch: 'P2-F2',
+    activeInBatch: 'P2-F3',
     reservedHiddenEventCode: 'XI-H07',
   },
   {
@@ -2568,7 +2568,7 @@ export const XI_ERA_RELICS_META: readonly XiEraRelicMetaDef[] = [
     sourceMapId: 'xi_m06_wordless_stele_forest',
     sourceType: 'hidden_event',
     acquisitionSource: '隐藏事件 XI-H08（鸟爷：遗失的记忆）',
-    activeInBatch: 'P2-F2',
+    activeInBatch: 'P2-F3',
     reservedHiddenEventCode: 'XI-H08',
   },
   {
@@ -2579,7 +2579,7 @@ export const XI_ERA_RELICS_META: readonly XiEraRelicMetaDef[] = [
     sourceMapId: 'xi_m05_lost_sky_city',
     sourceType: 'hidden_event',
     acquisitionSource: '隐藏事件 XI-H09（仙金道人：仙金的来历）',
-    activeInBatch: 'P2-F2',
+    activeInBatch: 'P2-F3',
     reservedHiddenEventCode: 'XI-H09',
   },
   {

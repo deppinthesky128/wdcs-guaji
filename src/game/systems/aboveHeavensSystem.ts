@@ -394,6 +394,92 @@ function ensureXiCivilizationProgressMap(ah: AboveHeavensState) {
   return ah.xiCivilizationProgress;
 }
 
+export const XI_CIV_TIER2_RESEARCH_POINTS = 60;
+
+export const XI_FORMAL_CIVILIZATION_KEYS: readonly XiCivilizationKey[] = [
+  'forging',
+  'formation',
+  'cultivation',
+  'life',
+  'observation',
+] as const;
+
+/**
+ * Shared safe plain-object check:
+ * - Rejects null, primitives, arrays, and non-plain prototypes (Date/Map/Set/class instances).
+ * - Accepts Object.prototype and Object.create(null).
+ * - Wraps prototype inspection in try/catch to guard against throwing Proxy traps.
+ */
+export function isSafePlainObject(value: unknown): value is Record<string, unknown> {
+  try {
+    if (value === null || typeof value !== 'object') return false;
+    if (Array.isArray(value)) return false;
+    const proto = Object.getPrototypeOf(value);
+    return proto === Object.prototype || proto === null;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * L1: Pure single-civilization tier derivation (0 | 1 | 2).
+ * - Does NOT inspect GameState or Mod enabled state.
+ * - Does NOT mutate, initialize, or backfill input objects.
+ * - Allows extra unknown properties on valid entries; safely reads only indexUnlocked & researchPoints.
+ */
+export function resolveXiCivilizationTier(entry: unknown): 0 | 1 | 2 {
+  if (!isSafePlainObject(entry)) return 0;
+  try {
+    const indexUnlocked = entry.indexUnlocked;
+    if (indexUnlocked !== true) return 0;
+    const researchPoints = entry.researchPoints;
+    if (
+      typeof researchPoints !== 'number' ||
+      !Number.isFinite(researchPoints) ||
+      researchPoints < 0
+    ) {
+      return 0;
+    }
+    return researchPoints >= XI_CIV_TIER2_RESEARCH_POINTS ? 2 : 1;
+  } catch {
+    return 0;
+  }
+}
+
+/**
+ * L2: Counts how many of the 5 formal civilizations reach at least `minTier` (1 or 2).
+ * - Returns 0 when Mod is OFF, container is missing/invalid, `minTier` is not 1|2, or property read throws.
+ * - Iterates strictly once per formal key; ignores unknown extra keys; invalid single entries count as 0.
+ * - Does NOT create, mutate, or repair any save state.
+ */
+export function countXiCivilizationsAtLeastTier(state: GameState, minTier: number): number {
+  try {
+    if (!state || typeof state !== 'object') return 0;
+    if (!isModEnabled(state, 'perfect_zhetian')) return 0;
+    if (minTier !== 1 && minTier !== 2) return 0;
+    const ah = state.aboveHeavens as unknown;
+    if (!isSafePlainObject(ah)) return 0;
+    const progress = ah.xiCivilizationProgress;
+    if (!isSafePlainObject(progress)) return 0;
+
+    let count = 0;
+    for (const key of XI_FORMAL_CIVILIZATION_KEYS) {
+      let entry: unknown;
+      try {
+        entry = progress[key];
+      } catch {
+        entry = undefined;
+      }
+      if (resolveXiCivilizationTier(entry) >= minTier) {
+        count += 1;
+      }
+    }
+    return count;
+  } catch {
+    return 0;
+  }
+}
+
 function recordXiCivilizationProgressInternal(
   ah: AboveHeavensState,
   civKey: XiCivilizationKey,

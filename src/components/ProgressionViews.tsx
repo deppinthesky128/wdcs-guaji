@@ -16,7 +16,11 @@ import {
 } from '../game/systems/modSystem';
 import { formatCompactCn } from '../game/format';
 import { formatPetXpCompact, getPetXpBigInt, getPetXpProgressBigInt } from '../game/systems/petXpSystem';
-import { canAcceptQuest, getPlayerPetMaxLevel } from '../game/systems/questSystem';
+import {
+  canAcceptQuest,
+  getPlayerPetMaxLevel,
+  getQuestAcceptLockHint,
+} from '../game/systems/questSystem';
 import { getTechniqueUpgradeCost } from '../game/systems/realmSystem';
 import {
   exportEncryptedSave,
@@ -192,36 +196,7 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
           {getVisibleQuests(state).map((q) => {
             const entry = state.quests[q.id];
             const canAccept = canAcceptQuest(state, q.id);
-            const hasClaimedAllPrereqs =
-              (!q.prereqQuestId || state.quests[q.prereqQuestId]?.status === 'claimed') &&
-              (!q.prereqQuestIds || q.prereqQuestIds.every((pid) => state.quests[pid]?.status === 'claimed'));
-            const hasAllPlotFlags =
-              !q.requiredPlotFlags ||
-              q.requiredPlotFlags.every((fl) => (state.lore?.plotFlags ?? []).includes(fl));
-            const expGate = q.requiredMapExploration;
-            const expPctOk =
-              !expGate ||
-              typeof expGate.minMapExplorationPct !== 'number' ||
-              (state.exploration?.secretRealmProgress?.[expGate.mapId] ?? 0) >= expGate.minMapExplorationPct;
-            const expRoundsOk =
-              !expGate ||
-              typeof expGate.minNormalExplorationRounds !== 'number' ||
-              (state.aboveHeavens?.xiNormalExplorationRounds?.[expGate.mapId] ?? 0) >=
-                expGate.minNormalExplorationRounds;
-            const lockHint =
-              !hasClaimedAllPrereqs
-                ? '需先完成并领取前置任务奖励'
-                : (q.reqRealmIndex ?? 0) > state.realmIndex
-                  ? '需提升境界后可接取'
-                  : q.requiredMapId && !state.unlockedMaps.includes(q.requiredMapId)
-                    ? '需先解锁对应地图后可接取'
-                    : !hasAllPlotFlags
-                      ? '需先触发前置关键剧情标记'
-                      : !expPctOk && expGate
-                        ? `需将该地图探索度提升至 ${expGate.minMapExplorationPct}% 后可接取`
-                        : !expRoundsOk && expGate
-                          ? `需先完成至少 ${expGate.minNormalExplorationRounds} 轮有效常规探索`
-                          : '需先解锁对应地图后可接取';
+            const lockHint = !entry && !canAccept ? getQuestAcceptLockHint(state, q) : '';
             const typeLabel =
               q.type === 'main'
                 ? '主线'

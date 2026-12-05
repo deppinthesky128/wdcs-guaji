@@ -1537,7 +1537,7 @@ export const VOLUME11_ITEMS: Record<string, ItemDefinition> = {
     category: 'spirit',
     rarity: 'primordial',
     description:
-      '【纪元神器 · 隐藏事件 XI-H01 预留定义】将在 P2-F2 隐藏事件阶段于「帝落者：堤坝上的脚印」开放获取（P2-F1 仅作图鉴定义注册）。',
+      '【纪元神器 · 隐藏事件 XI-H01 预留定义】将在 P2-F3 隐藏事件阶段于「帝落者：堤坝上的脚印」开放获取（C1 仅完成批次校准，C2 挂载触发入口）。',
     sellPrice: 0,
     stackable: true,
     sourceHint: '隐藏事件 XI-H01（M01 古代道路遗迹）确定性授予',
@@ -1549,7 +1549,7 @@ export const VOLUME11_ITEMS: Record<string, ItemDefinition> = {
     category: 'spirit',
     rarity: 'primordial',
     description:
-      '【纪元神器 · 隐藏事件 XI-H05 预留定义】将在 P2-F2 隐藏事件阶段于「禁区之主：头骨禁区」开放获取（严禁开放真身挑战）。',
+      '【纪元神器 · 隐藏事件 XI-H05 预留定义】将在 P2-F3 隐藏事件阶段于「禁区之主：头骨禁区」开放获取（严禁开放真身挑战）。',
     sellPrice: 0,
     stackable: true,
     sourceHint: '隐藏事件 XI-H05（M05–M06 历史线索）确定性授予',
@@ -1561,7 +1561,7 @@ export const VOLUME11_ITEMS: Record<string, ItemDefinition> = {
     category: 'spirit',
     rarity: 'primordial',
     description:
-      '【纪元神器 · 隐藏事件 XI-H06 预留定义】将在 P2-F2 隐藏事件阶段于「混元仙王：界海漂泊者」开放获取。',
+      '【纪元神器 · 隐藏事件 XI-H06 预留定义】将在 P2-F3 隐藏事件阶段于「混元仙王：界海漂泊者」开放获取。',
     sellPrice: 0,
     stackable: true,
     sourceHint: '隐藏事件 XI-H06（M05 古代航行记录）确定性授予',
@@ -1573,7 +1573,7 @@ export const VOLUME11_ITEMS: Record<string, ItemDefinition> = {
     category: 'spirit',
     rarity: 'primordial',
     description:
-      '【纪元神器 · 隐藏事件 XI-H07 预留定义】将在 P2-F2 隐藏事件阶段于「鲲鹏子：未完成的归途」开放获取（严禁解除鲲鹏五阶封印）。',
+      '【纪元神器 · 隐藏事件 XI-H07 预留定义】将在 P2-F3 隐藏事件阶段于「鲲鹏子：未完成的归途」开放获取（严禁解除鲲鹏五阶封印）。',
     sellPrice: 0,
     stackable: true,
     sourceHint: '隐藏事件 XI-H07（M07 修行记录）确定性授予',
@@ -1585,7 +1585,7 @@ export const VOLUME11_ITEMS: Record<string, ItemDefinition> = {
     category: 'spirit',
     rarity: 'primordial',
     description:
-      '【纪元神器 · 隐藏事件 XI-H08 预留定义】将在 P2-F2 隐藏事件阶段于「鸟爷：遗失的记忆」开放获取。',
+      '【纪元神器 · 隐藏事件 XI-H08 预留定义】将在 P2-F3 隐藏事件阶段于「鸟爷：遗失的记忆」开放获取。',
     sellPrice: 0,
     stackable: true,
     sourceHint: '隐藏事件 XI-H08（M06 无字碑林）确定性授予',
@@ -1597,7 +1597,7 @@ export const VOLUME11_ITEMS: Record<string, ItemDefinition> = {
     category: 'spirit',
     rarity: 'primordial',
     description:
-      '【纪元神器 · 隐藏事件 XI-H09 预留定义】将在 P2-F2 隐藏事件阶段于「仙金道人：仙金的来历」开放获取。',
+      '【纪元神器 · 隐藏事件 XI-H09 预留定义】将在 P2-F3 隐藏事件阶段于「仙金道人：仙金的来历」开放获取。',
     sellPrice: 0,
     stackable: true,
     sourceHint: '隐藏事件 XI-H09（M05 百工中枢）确定性授予',

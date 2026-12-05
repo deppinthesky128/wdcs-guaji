@@ -782,6 +782,11 @@ export interface QuestDefinition {
     minMapExplorationPct?: number;
     minNormalExplorationRounds?: number;
   };
+  /** Optional Volume 11 five-civilization tier gate (minCivs: 1..5 integer, minTier: 1|2) */
+  requiredCivTierCount?: {
+    minCivs: number;
+    minTier: number;
+  };
   /** Optional volume chapter index (1..5 for Volume 11) */
   chapter?: number;
   /** Optional stage code (e.g. 'Ch1-01', 'XI-E01') */
