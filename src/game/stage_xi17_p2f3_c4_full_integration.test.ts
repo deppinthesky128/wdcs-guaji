@@ -548,6 +548,98 @@ describe('Stage XI-17-P2-F3-C4: Volume 11 Full Integration & Final Regression Ga
       );
     }
 
+    // Strict pre-backfill verification for DV25..DV36: all 12 must come 1:1 from their designated hidden nodes
+    const dv25To36HiddenBindings: ReadonlyArray<{
+      code: string;
+      hiddenCode: string;
+      nodeId: string;
+      itemId: string;
+    }> = [
+      { code: 'XI-DV25', hiddenCode: 'XI-H01', nodeId: 'node_xi_h01_diluo_footprint', itemId: 'relic_xi_dv25_emperor_footprint_rubbing' },
+      { code: 'XI-DV26', hiddenCode: 'XI-H05', nodeId: 'node_xi_h05_skull_zone_remnant', itemId: 'relic_xi_dv26_skull_zone_obs_plate' },
+      { code: 'XI-DV27', hiddenCode: 'XI-H06', nodeId: 'node_xi_h06_hunyuan_sea_log', itemId: 'relic_xi_dv27_sea_wanderer_beacon' },
+      { code: 'XI-DV28', hiddenCode: 'XI-H07', nodeId: 'node_xi_h07_kunpengzi_old_nest', itemId: 'relic_xi_dv28_kunpeng_nest_stone' },
+      { code: 'XI-DV29', hiddenCode: 'XI-H08', nodeId: 'node_xi_h08_bird_elder_memory', itemId: 'relic_xi_dv29_amnesiac_fragment' },
+      { code: 'XI-DV30', hiddenCode: 'XI-H09', nodeId: 'node_xi_h09_immortal_gold_origin', itemId: 'relic_xi_dv30_immortal_gold_disk' },
+      { code: 'XI-DV31', hiddenCode: 'XI-H14', nodeId: 'node_xi_h14_willow_branch_remnant', itemId: 'relic_xi_dv31_willow_branch_shadow' },
+      { code: 'XI-DV32', hiddenCode: 'XI-H15', nodeId: 'node_xi_h15_small_pagoda_remnant', itemId: 'relic_xi_dv32_small_pagoda_echo' },
+      { code: 'XI-DV33', hiddenCode: 'XI-H20', nodeId: 'node_xi_h20_corpse_emperor_hub', itemId: 'relic_xi_dv33_dark_history_mirror' },
+      { code: 'XI-DV34', hiddenCode: 'XI-H24', nodeId: 'node_xi_h24_pollen_empress_outside', itemId: 'relic_xi_dv34_pollen_era_chronicle' },
+      { code: 'XI-DV35', hiddenCode: 'XI-H25', nodeId: 'node_xi_h25_shen_yan_final_survey', itemId: 'relic_xi_dv35_ash_alliance_master_map' },
+      { code: 'XI-DV36', hiddenCode: 'XI-H26', nodeId: 'node_xi_h26_ning_wei_master_archive', itemId: 'relic_xi_dv36_above_periphery_archive' },
+    ];
+    const hiddenExclusiveRelicCodes = new Set(dv25To36HiddenBindings.map((b) => b.code));
+
+    const assertPreBackfillHiddenRelics = (target: GameState): void => {
+      for (const binding of dv25To36HiddenBindings) {
+        const meta = XI_ERA_RELICS_META.find((r) => r.code === binding.code);
+        assert.ok(meta, `Missing metadata for ${binding.code}`);
+        assert.equal(meta.itemId, binding.itemId, `Item mismatch for ${binding.code}`);
+
+        const nodeDef = EXPLORATION_NODE_MAP[binding.nodeId];
+        assert.ok(nodeDef, `Missing designated hidden node ${binding.nodeId} for ${binding.code}`);
+        assert.equal(
+          (nodeDef.rewards.items ?? []).some((it) => it.itemId === binding.itemId && it.count === 1),
+          true,
+          `${binding.nodeId} rewards.items must bind ${binding.itemId} x1`
+        );
+        const boundNodes = VOLUME11_NODES.filter((n) =>
+          (n.rewards.items ?? []).some((it) => it.itemId === binding.itemId)
+        );
+        assert.deepEqual(
+          boundNodes.map((n) => n.id),
+          [binding.nodeId],
+          `${binding.code} (${binding.itemId}) must bind uniquely to ${binding.nodeId}`
+        );
+
+        assert.equal(
+          target.exploration!.completedNodes.includes(binding.nodeId),
+          true,
+          `Designated hidden node ${binding.nodeId} (${binding.hiddenCode}) must be completed before backfill`
+        );
+        const record = target.aboveHeavens!.xiEraRelics?.[binding.itemId];
+        assert.ok(record, `${binding.code} (${binding.itemId}) was NOT acquired from ${binding.nodeId} before backfill`);
+        assert.equal(
+          record.sourceId,
+          binding.nodeId,
+          `${binding.code} sourceId must equal ${binding.nodeId}, got ${record.sourceId}`
+        );
+        assert.equal(
+          getItemCount(target, binding.itemId),
+          1,
+          `Expected exact single copy of ${binding.code} (${binding.itemId}) before backfill`
+        );
+      }
+    };
+
+    const settleNonHiddenEraRelics = (target: GameState): string[] => {
+      const settled: string[] = [];
+      for (const meta of XI_ERA_RELICS_META) {
+        if (hiddenExclusiveRelicCodes.has(meta.code)) {
+          continue;
+        }
+        if (!target.aboveHeavens?.xiEraRelics?.[meta.itemId]) {
+          grantUniqueV11EraRelic(target, meta.itemId, meta.sourceType, 1_780_000_060_000);
+          settled.push(meta.code);
+        }
+      }
+      return settled;
+    };
+
+    // Negative probe: without completing hidden nodes, generic settlement NEVER grants DV25..DV36
+    // and pre-backfill gate MUST throw before reaching summary checks
+    const unbackfillableProbe = createFullIntegrationState('防补发探针');
+    const probeSettled = settleNonHiddenEraRelics(unbackfillableProbe);
+    for (const binding of dv25To36HiddenBindings) {
+      assert.equal(probeSettled.includes(binding.code), false);
+      assert.equal(getItemCount(unbackfillableProbe, binding.itemId), 0);
+      assert.equal(unbackfillableProbe.aboveHeavens!.xiEraRelics?.[binding.itemId], undefined);
+    }
+    assert.throws(() => assertPreBackfillHiddenRelics(unbackfillableProbe));
+
+    // Positive verification on continuous run BEFORE generic settlement
+    assertPreBackfillHiddenRelics(state);
+
     // Complete all 8 cross-map chains & check remaining relics
     for (const chain of XI_CROSS_MAP_CHAINS) {
       assert.ok(
@@ -556,13 +648,9 @@ describe('Stage XI-17-P2-F3-C4: Volume 11 Full Integration & Final Regression Ga
       );
     }
 
-    // Ensure non-node shop/achievement relics (if any) are settled & verify NO relic duplicates
+    // Settle non-hidden-exclusive relics only; DV25..DV36 remain strictly excluded from generic backfill
     syncV11CollectionAchievements(state, 1_780_000_050_000);
-    for (const meta of XI_ERA_RELICS_META) {
-      if (!state.aboveHeavens?.xiEraRelics?.[meta.itemId]) {
-        grantUniqueV11EraRelic(state, meta.itemId, meta.sourceType, 1_780_000_060_000);
-      }
-    }
+    const backfilledCodes = settleNonHiddenEraRelics(state);
     syncV11CollectionAchievements(state, 1_780_000_070_000);
 
     const summary = getXiEraRelicCollectionSummary(state);
@@ -584,13 +672,15 @@ describe('Stage XI-17-P2-F3-C4: Volume 11 Full Integration & Final Regression Ga
       assert.ok(ACHIEVEMENTS.some((def) => def.id === a.id));
     }
 
-    // Verify all 12 hidden-node DV25..DV36 relics came strictly 1:1 from XI-H nodes
-    for (const dvCode of [
-      'XI-DV25', 'XI-DV26', 'XI-DV27', 'XI-DV28', 'XI-DV29', 'XI-DV30',
-      'XI-DV31', 'XI-DV32', 'XI-DV33', 'XI-DV34', 'XI-DV35', 'XI-DV36',
-    ]) {
-      const meta = XI_ERA_RELICS_META.find((r) => r.code === dvCode)!;
-      assert.ok(state.aboveHeavens!.xiEraRelics![meta.itemId], `${dvCode} missing from archive`);
+    // Confirm post-backfill that none of DV25..DV36 entered generic backfill and all retain exact nodeId sourceId
+    for (const binding of dv25To36HiddenBindings) {
+      assert.equal(
+        backfilledCodes.includes(binding.code),
+        false,
+        `${binding.code} must not appear in generic backfill`
+      );
+      assert.equal(state.aboveHeavens!.xiEraRelics![binding.itemId].sourceId, binding.nodeId);
+      assert.equal(getItemCount(state, binding.itemId), 1);
     }
 
     // Canonical seals remain inviolate even at 100% completion
