@@ -6776,6 +6776,880 @@ export const VOLUME11_NODES: ExplorationNodeDefinition[] = [
     },
     "modId": "perfect_zhetian"
   },
+  // =========================================================================
+  // Stage XI-17-P2-F3-C2: Ch1 & Ch2 13 Side Quests (26) + 10 Hidden Events (10) = 36 Nodes
+  // =========================================================================
+  {
+    "id": "node_xi_s01_ash_camp_debris",
+    "mapId": "xi_m01_ember_wasteland",
+    "title": "XI-S01 · 余烬旧营残物堆",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch1_01_enter_ember"
+    ],
+    "requiredFlags": [
+      "flag_xi_e01_ash_alliance"
+    ],
+    "summary": "【XI-S01 支线勘测】在余烬荒原旧营边缘清理灾变后遗留的破损营具与石灶残迹，区分普通战后废墟与未知年代异常。",
+    "narrative": "搜检余烬旧营残物堆，比对烧灼层位并留存基础生活器物实证，待与灾后器皿坑汇总考证后向沈砚回报。",
+    "rewards": {
+      "cultivationXp": 1800000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s01_survivor_utensils",
+    "mapId": "xi_m01_ember_wasteland",
+    "title": "XI-S01 · 灾后生活器皿坑",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch1_01_enter_ember"
+    ],
+    "requiredFlags": [
+      "flag_xi_e01_ash_alliance"
+    ],
+    "summary": "【XI-S01 支线勘测】查验余烬旧营坑内出土的日常器皿与破损行囊，确认其烧灼特征与常规战后余波一致。",
+    "narrative": "完成「灾后生活器皿坑」实地查验，生成补充历史线索 clue_xi_s01_post_cataclysm_life（不覆写既有主线线索 clue_xi_m01_ember_cataclysm）。",
+    "rewards": {
+      "cultivationXp": 1800000000000000,
+      "clueIds": [
+        "clue_xi_s01_post_cataclysm_life"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s02_missing_team_beacon",
+    "mapId": "xi_m02_crimson_coast",
+    "title": "XI-S02 · 失踪探索队旧信标",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch1_02_remnant_traces"
+    ],
+    "requiredFlags": [
+      "flag_xi_m02_clue_done"
+    ],
+    "summary": "【XI-S02 支线勘测】在血色海岸礁石带定位早期外围探索队遗留的低功耗指引旧信标，测定当年潮汐环境畸变读数。",
+    "narrative": "读取失踪探索队旧信标的海岸潮汐刻度，追踪其临撤离前遗落的防水日志匣所在方位。",
+    "rewards": {
+      "cultivationXp": 1850000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s02_crimson_log_case",
+    "mapId": "xi_m02_crimson_coast",
+    "title": "XI-S02 · 血岸防水日志匣",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch1_02_remnant_traces"
+    ],
+    "requiredFlags": [
+      "flag_xi_m02_clue_done"
+    ],
+    "summary": "【XI-S02 支线勘测】开启覆有基础防水阵纹的旧日志匣，核对早期探索队所记海岸环境畸变与远距空间折射对照样本。",
+    "narrative": "完成「血岸防水日志匣」回收并归档历史线索 clue_xi_s02_coastal_expedition_logs，待与宁微显式核对。",
+    "rewards": {
+      "cultivationXp": 1850000000000000,
+      "clueIds": [
+        "clue_xi_s02_coastal_expedition_logs"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s03_broken_causeway",
+    "mapId": "xi_m04_fractured_stone_plain",
+    "title": "XI-S03 · 断界古道裂口",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch1_03_two_anomalies"
+    ],
+    "summary": "【XI-S03 可选支线勘测】于可选分支 XI-M04 断界石原测绘古代石道呈规则错位断裂的断面切痕。",
+    "narrative": "记录断界古道裂口的石材断面与空间折叠纹路（XI-M04 维持可选，不阻塞主线）。",
+    "rewards": {
+      "cultivationXp": 1900000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s03_spatial_milestone",
+    "mapId": "xi_m04_fractured_stone_plain",
+    "title": "XI-S03 · 空间错位里程碑",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch1_03_two_anomalies"
+    ],
+    "summary": "【XI-S03 可选支线勘测】拓印空间错位里程碑刻度，记录石道中断前后的外围方位对照信息。",
+    "narrative": "完成「空间错位里程碑」测绘并归档线索 clue_xi_s03_ancient_road_fracture，待向公输朔汇报。",
+    "rewards": {
+      "cultivationXp": 1900000000000000,
+      "clueIds": [
+        "clue_xi_s03_ancient_road_fracture"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s04_palace_mechanism_gate",
+    "mapId": "xi_m03_ancient_palace_ruins",
+    "title": "XI-S04 · 古殿外廊机关门",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch1_04_ancient_palace"
+    ],
+    "requiredFlags": [
+      "flag_xi_ch1_palace_restored"
+    ],
+    "summary": "【XI-S04 支线勘测】检视游戏原创外围古殿侧廊的守望机关门，验证其只拦截失控异常波动而不伤及常规探索者。",
+    "narrative": "确认古殿外廊机关门属于外围保护性建筑结构（绝非原著接引古殿），随后查验其核心基座。",
+    "rewards": {
+      "cultivationXp": 1950000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s04_guard_array_core",
+    "mapId": "xi_m03_ancient_palace_ruins",
+    "title": "XI-S04 · 守望阵核基座",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch1_04_ancient_palace"
+    ],
+    "requiredFlags": [
+      "flag_xi_ch1_palace_restored"
+    ],
+    "summary": "【XI-S04 支线勘测】核对古殿守望阵核基座与测脉铜仪共用的低功耗外围供能纹路。",
+    "narrative": "记录守望阵核保护古代只读观测记录的设计初衷并写入线索 clue_xi_s04_palace_defense_mechanism（不重发 XI-AC02/DV03）。",
+    "rewards": {
+      "cultivationXp": 1950000000000000,
+      "clueIds": [
+        "clue_xi_s04_palace_defense_mechanism"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s05_ember_relay_cache",
+    "mapId": "xi_m01_ember_wasteland",
+    "title": "XI-S05 · 余烬中继储物点",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch1_05_beneath_embers"
+    ],
+    "requiredFlags": [
+      "flag_xi_ch1_beneath_embers_synthesis"
+    ],
+    "summary": "【XI-S05 支线勘测】清点拾烬盟余烬中继储物点遭翻乱后的补给清单，核对受损观测物资。",
+    "narrative": "确认中继储物点核心测绘档案尚在，追查外围盗掠小队退走方向。",
+    "rewards": {
+      "cultivationXp": 2000000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s05_scar_raider_tracks",
+    "mapId": "xi_m01_ember_wasteland",
+    "title": "XI-S05 · 蚀痕会劫掠残迹",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch1_05_beneath_embers"
+    ],
+    "requiredFlags": [
+      "flag_xi_ch1_beneath_embers_synthesis"
+    ],
+    "summary": "【XI-S05 支线勘测】追踪蚀痕会外围散修小队遗弃的临时印信，追回被劫走的常规补给箱。",
+    "narrative": "追回拾烬盟常规补给箱并写入线索 clue_xi_s05_alliance_supply_record（确认蚀痕会仅为外围逐利势力）。",
+    "rewards": {
+      "cultivationXp": 2000000000000000,
+      "clueIds": [
+        "clue_xi_s05_alliance_supply_record"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s06_palace_side_vault",
+    "mapId": "xi_m03_ancient_palace_ruins",
+    "title": "XI-S06 · 古殿偏室纪年匣",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch1_06_road_to_lost_city"
+    ],
+    "requiredFlags": [
+      "flag_xi_ch1_complete"
+    ],
+    "summary": "【XI-S06 支线勘测】启封古殿偏室纪年匣，摘抄两段早于已知灾变年代的外围观测注脚（不改写主线原证）。",
+    "narrative": "抄录古殿偏室纪年匣外围年代注脚，待与海岸拓片架对照比对。",
+    "rewards": {
+      "cultivationXp": 2050000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s06_coastal_ash_rubbing",
+    "mapId": "xi_m03_ancient_palace_ruins",
+    "title": "XI-S06 · 海岸与荒原对照拓片架",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch1_06_road_to_lost_city"
+    ],
+    "requiredFlags": [
+      "flag_xi_ch1_complete"
+    ],
+    "summary": "【XI-S06 支线勘测】比对血色海岸碑刻与余烬焦层的时间刻度注记，保留不确定性与未知留白。",
+    "narrative": "完成「海岸与荒原对照拓片架」校准并记录线索 clue_xi_s06_pre_cataclysm_addendum，不提前揭露五文明全貌。",
+    "rewards": {
+      "cultivationXp": 2050000000000000,
+      "clueIds": [
+        "clue_xi_s06_pre_cataclysm_addendum"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s07_artisan_quarter_house",
+    "mapId": "xi_m05_lost_sky_city",
+    "title": "XI-S07 · 天城民居残院",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch2_01_lost_sky_city"
+    ],
+    "requiredFlags": [
+      "flag_xi_e04_five_civilizations"
+    ],
+    "summary": "【XI-S07 支线勘测】探查失落天城旧民坊巷中的民居残院，查验封门封灶的撤离顺序痕迹。",
+    "narrative": "确认天城民居坊巷留有分批有序封户撤离迹象，而非同一瞬间毁灭。",
+    "rewards": {
+      "cultivationXp": 2100000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s07_daily_jade_slip",
+    "mapId": "xi_m05_lost_sky_city",
+    "title": "XI-S07 · 普通修行者日常玉简",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch2_01_lost_sky_city"
+    ],
+    "requiredFlags": [
+      "flag_xi_e04_five_civilizations"
+    ],
+    "summary": "【XI-S07 支线勘测】整理民居匣中跨越数代的普通工匠与散修日常账目玉简，还原渐进衰退断层特征。",
+    "narrative": "完成日常账目玉简整理并生成线索 clue_xi_s07_sky_city_daily_life，严守不虚构五文明历史 NPC 原则。",
+    "rewards": {
+      "cultivationXp": 2100000000000000,
+      "clueIds": [
+        "clue_xi_s07_sky_city_daily_life"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s08_forging_alloy_rack",
+    "mapId": "xi_m05_lost_sky_city",
+    "title": "XI-S08 · 炼器文明试材架",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch2_02_civilization_division"
+    ],
+    "summary": "【XI-S08 支线勘测】查验失落天城东侧炼器文明试材架上保存完整的低温封存器胚与合金样本。",
+    "narrative": "录存炼器文明独立材料稳定技术参考数据，绝不与其他四文明形成互斥。",
+    "rewards": {
+      "cultivationXp": 2150000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s08_tempering_inscriptions",
+    "mapId": "xi_m05_lost_sky_city",
+    "title": "XI-S08 · 低温封存淬火铭文",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch2_02_civilization_division"
+    ],
+    "summary": "【XI-S08 支线勘测】拓印天城炉基旁侧的低温封存淬火铭文，记录其独立结构保护工艺。",
+    "narrative": "完成炼器古炉余法拓印并写入线索 clue_xi_s08_forging_preservation（不重发既有器物）。",
+    "rewards": {
+      "cultivationXp": 2150000000000000,
+      "clueIds": [
+        "clue_xi_s08_forging_preservation"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s09_weathered_stele_row",
+    "mapId": "xi_m06_wordless_stele_forest",
+    "title": "XI-S09 · 自然风化残碑列",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch2_03_wordless_stele"
+    ],
+    "summary": "【XI-S09 支线勘测】对比无字碑林北侧自然风化剥落碑与异常侵蚀模糊碑的断面差距。",
+    "narrative": "区分自然时间风化与外围异常侵蚀两类损毁成因，保留多重史料并置记录。",
+    "rewards": {
+      "cultivationXp": 2200000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s09_sealed_stele_cover",
+    "mapId": "xi_m06_wordless_stele_forest",
+    "title": "XI-S09 · 主动封存石匣碑",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch2_03_wordless_stele"
+    ],
+    "summary": "【XI-S09 支线勘测】勘查主动加盖石匣封存的无字残碑，核验内部保留完好的非文字观测刻度。",
+    "narrative": "完成三类碑面损毁比对并写入线索 clue_xi_s09_stele_damage_causes，待与宁微显式归档。",
+    "rewards": {
+      "cultivationXp": 2200000000000000,
+      "clueIds": [
+        "clue_xi_s09_stele_damage_causes"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s10_martial_stele_gallery",
+    "mapId": "xi_m07_myriad_laws_ruins",
+    "title": "XI-S10 · 修行文明演武碑廊",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch2_04_different_paths"
+    ],
+    "summary": "【XI-S10 可选支线勘测】于可选分支 XI-M07 万法遗墟查验修行文明注重气血道基稳固的演武碑刻。",
+    "narrative": "抄录修行文明演武碑廊基础行气理念（M07 维持可选，不新增职业或境界）。",
+    "rewards": {
+      "cultivationXp": 2250000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s10_technique_diagram",
+    "mapId": "xi_m07_myriad_laws_ruins",
+    "title": "XI-S10 · 残缺行气阵图",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch2_04_different_paths"
+    ],
+    "summary": "【XI-S10 可选支线勘测】临摹万法遗墟石室内的神念稳态行气图残篇，留白缺失的高阶传承片段。",
+    "narrative": "完成残缺行气图归档并写入线索 clue_xi_s10_cultivation_civ_theory，待与公输朔汇报。",
+    "rewards": {
+      "cultivationXp": 2250000000000000,
+      "clueIds": [
+        "clue_xi_s10_cultivation_civ_theory"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s11_dormant_seed_chamber",
+    "mapId": "xi_m08_silent_destruction_mts",
+    "title": "XI-S11 · 休眠灵种石室",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch2_04_different_paths"
+    ],
+    "summary": "【XI-S11 可选支线勘测】于可选分支 XI-M08 寂灭山脉石室测绘生命文明休眠灵种保存容器。",
+    "narrative": "记录生命文明封存休眠灵种的独立生态维持手法（M08 维持可选，不修改宠物经验体系）。",
+    "rewards": {
+      "cultivationXp": 2300000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s11_eco_buffer_pond",
+    "mapId": "xi_m08_silent_destruction_mts",
+    "title": "XI-S11 · 生态缓冲古池",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch2_04_different_paths"
+    ],
+    "summary": "【XI-S11 可选支线勘测】监测寂灭山脉无人维护情况下仍保持低速自净循环的古池生态数据。",
+    "narrative": "完成生态缓冲古池监测并写入线索 clue_xi_s11_life_civ_ecology，待向沈砚汇报。",
+    "rewards": {
+      "cultivationXp": 2300000000000000,
+      "clueIds": [
+        "clue_xi_s11_life_civ_ecology"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s12_five_pillars_compare",
+    "mapId": "xi_m09_ancient_altar",
+    "title": "XI-S12 · 五方文明石柱对照点",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch2_06_ancient_altar"
+    ],
+    "requiredFlags": [
+      "flag_xi_e06_similar_anomalies"
+    ],
+    "summary": "【XI-S12 支线勘测】在古老祭坛五座并立石柱前比对炼器、阵法、修行、生命、观测五脉各自独立的历法与尺度标准。",
+    "narrative": "证实五方文明石柱规格彼此独立，不存在统属印记。",
+    "rewards": {
+      "cultivationXp": 2350000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s12_exchange_ledger",
+    "mapId": "xi_m09_ancient_altar",
+    "title": "XI-S12 · 跨文明技术交流残账",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch2_06_ancient_altar"
+    ],
+    "requiredFlags": [
+      "flag_xi_e06_similar_anomalies"
+    ],
+    "summary": "【XI-S12 支线勘测】核对五脉有限互借与样本比对的交流残账，进一步确认无统一组织首领。",
+    "narrative": "归档交流残账并写入线索 clue_xi_s12_five_civs_independence，严守五文明独立并行边界。",
+    "rewards": {
+      "cultivationXp": 2350000000000000,
+      "clueIds": [
+        "clue_xi_s12_five_civs_independence"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s13_altar_subchamber",
+    "mapId": "xi_m09_ancient_altar",
+    "title": "XI-S13 · 古老祭坛地下基室",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch2_07_pre_war_traces"
+    ],
+    "requiredFlags": [
+      "flag_xi_ch2_complete"
+    ],
+    "summary": "【XI-S13 支线勘测】核查古老祭坛地下基室中早于地表五方祭坛叠建的原始稳压阵纹。",
+    "narrative": "测定地下基室阵纹年代早于已知黑暗战争时期，接着测绘基室侧面的观测缝。",
+    "rewards": {
+      "cultivationXp": 2400000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s13_prewar_anomaly_slit",
+    "mapId": "xi_m09_ancient_altar",
+    "title": "XI-S13 · 地下早纪异常观测缝",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch2_07_pre_war_traces"
+    ],
+    "requiredFlags": [
+      "flag_xi_ch2_complete"
+    ],
+    "summary": "【XI-S13 支线勘测】读取基室侧壁早期异常观测缝记录，补充战前异常存证而不提前剧透第三篇黑暗战争详情。",
+    "narrative": "完成「地下早纪异常观测缝」归档并写入线索 clue_xi_s13_altar_substructure，待向公输朔汇报。",
+    "rewards": {
+      "cultivationXp": 2400000000000000,
+      "clueIds": [
+        "clue_xi_s13_altar_substructure"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h01_diluo_footprint",
+    "mapId": "xi_m01_ember_wasteland",
+    "title": "XI-H01 · 余烬残堤帝落脚印拓印点",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch1_04_ancient_palace"
+    ],
+    "requiredFlags": [
+      "flag_xi_e03_emperor_fall_traces"
+    ],
+    "summary": "【XI-H01 独立隐藏观测】余烬荒原外围残堤石面留存一道跨越漫长岁月的清晰脚印与余温早熄的无害古火焦痕（风沙过处自动绕行），可通过 grantUniqueV11EraRelic 唯一拓印 XI-DV25 帝落脚印拓片。",
+    "narrative": "于外围残堤只读拓印帝落时期留痕并通过 grantUniqueV11EraRelic 唯一获取 XI-DV25（绝不补写帝落者未见于史册的生平经历，绝不开放真身挑战）。完成节点 node_xi_h01_diluo_footprint 调查并写入线索 clue_xi_h01_diluo_footprint。",
+    "rewards": {
+      "cultivationXp": 2200000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_pure_jade_ash",
+          "count": 4
+        },
+        {
+          "itemId": "relic_xi_dv25_emperor_footprint_rubbing",
+          "count": 1
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h01_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h01_diluo_footprint"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h02_ash_alliance_origin",
+    "mapId": "xi_m01_ember_wasteland",
+    "title": "XI-H02 · 拾烬盟初征旧营名册碑",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch1_01_enter_ember"
+    ],
+    "requiredFlags": [
+      "flag_xi_e01_ash_alliance"
+    ],
+    "summary": "【XI-H02 独立隐藏观测】余烬荒原旧营石碑下埋藏着沈砚创立拾烬盟前第一次外围探索队的破损名册与『绕行勿轻触』草图（纯原创团队背景补充）。",
+    "narrative": "清理旧营石碑下的初期远征名册与外围安全草图，在线完成节点 node_xi_h02_ash_alliance_origin 调查并写入线索 clue_xi_h02_first_expedition。",
+    "rewards": {
+      "cultivationXp": 2000000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_pure_jade_ash",
+          "count": 4
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h02_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h02_first_expedition"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h03_ning_wei_lost_archive",
+    "mapId": "xi_m02_crimson_coast",
+    "title": "XI-H03 · 血色海岸礁洞青布档案匣",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch1_02_remnant_traces"
+    ],
+    "requiredFlags": [
+      "flag_xi_m02_clue_done"
+    ],
+    "summary": "【XI-H03 独立隐藏观测】在血色海岸潮汐礁洞寻回宁微早年遗落的青布防水档案匣，内藏最初确立四层证据原则的史录手稿（纯原创人物事件）。",
+    "narrative": "取回宁微早年确立『原始证词永不覆写、推论与史实分离』原则的手稿并写入线索 clue_xi_h03_ning_wei_notes。",
+    "rewards": {
+      "cultivationXp": 2050000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_sky_gold_grain",
+          "count": 3
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h03_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h03_ning_wei_notes"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h04_gongshu_unfinished_rig",
+    "mapId": "xi_m03_ancient_palace_ruins",
+    "title": "XI-H04 · 古殿侧室未闭合铜枢纽",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch1_04_ancient_palace"
+    ],
+    "requiredFlags": [
+      "flag_xi_ch1_palace_restored"
+    ],
+    "summary": "【XI-H04 独立隐藏观测】古殿侧室石案摆放着公输朔多年未能闭合的古代外围只读校准机括（限游戏原创外围遗址研究）。",
+    "narrative": "校准三枚错位铜枢使机括恢复外围只读方位功能，在线完成节点 node_xi_h04_gongshu_unfinished_rig 并写入线索 clue_xi_h04_gongshu_rig。",
+    "rewards": {
+      "cultivationXp": 2150000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h04_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h04_gongshu_rig"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h05_skull_zone_remnant",
+    "mapId": "xi_m05_lost_sky_city",
+    "title": "XI-H05 · 天城高塔头骨禁区观测拓台",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch2_01_lost_sky_city"
+    ],
+    "requiredFlags": [
+      "flag_xi_e04_five_civilizations"
+    ],
+    "summary": "【XI-H05 独立隐藏观测】失落天城高塔残阁封存一份与头骨禁区相关的外围观测拓片与史闻题注（传闻严格列入间接证据/推论，严禁真身挑战），并可通过 grantUniqueV11EraRelic 唯一获取 XI-DV26。",
+    "narrative": "静态核验高塔残阁所存外围观测拓片并将史闻传抄列入间接证据与历史推论，通过 grantUniqueV11EraRelic 唯一获取 XI-DV26 禁区头骨观测片并写入线索 clue_xi_h05_skull_zone。",
+    "rewards": {
+      "cultivationXp": 2400000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_sky_gold_grain",
+          "count": 4
+        },
+        {
+          "itemId": "relic_xi_dv26_skull_zone_obs_plate",
+          "count": 1
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h05_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h05_skull_zone"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h06_hunyuan_sea_log",
+    "mapId": "xi_m05_lost_sky_city",
+    "title": "XI-H06 · 天城观海残廊漂泊航标台",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch2_02_civilization_division"
+    ],
+    "summary": "【XI-H06 独立隐藏观测】失落天城观海残廊存有一枚记录混元仙王早年界海漫长漂泊与航向校验的古旧玉简（仅限历史航行记录，非固定队友），可通过 grantUniqueV11EraRelic 唯一获取 XI-DV27。",
+    "narrative": "只读勘验观海残廊玉简航标刻度并通过 grantUniqueV11EraRelic 唯一获取 XI-DV27 界海漂泊航标，完成节点 node_xi_h06_hunyuan_sea_log 并写入线索 clue_xi_h06_hunyuan_log。",
+    "rewards": {
+      "cultivationXp": 2450000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_pure_jade_ash",
+          "count": 5
+        },
+        {
+          "itemId": "relic_xi_dv27_sea_wanderer_beacon",
+          "count": 1
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h06_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h06_hunyuan_log"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h07_kunpengzi_old_nest",
+    "mapId": "xi_m07_myriad_laws_ruins",
+    "title": "XI-H07 · 万法高崖阴阳羽纹旧巢壁",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch2_04_different_paths"
+    ],
+    "summary": "【XI-H07 独立隐藏观测】可选分支万法遗墟高崖残巢石壁留存鲲鹏子追寻一脉旧源的阴阳羽纹刻痕（不解除鲲鹏五阶封印，不设固定队友），可通过 grantUniqueV11EraRelic 唯一获取 XI-DV28。",
+    "narrative": "于可选区域万法高崖勘查阴阳羽纹石刻并通过 grantUniqueV11EraRelic 唯一获取 XI-DV28 鲲鹏旧巢记录石，写入线索 clue_xi_h07_kunpengzi_nest。",
+    "rewards": {
+      "cultivationXp": 2500000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_sky_gold_grain",
+          "count": 5
+        },
+        {
+          "itemId": "relic_xi_dv28_kunpeng_nest_stone",
+          "count": 1
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h07_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h07_kunpengzi_nest"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h08_bird_elder_memory",
+    "mapId": "xi_m06_wordless_stele_forest",
+    "title": "XI-H08 · 无字碑林失忆者口述断碑",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch2_03_wordless_stele"
+    ],
+    "summary": "【XI-H08 独立隐藏观测】无字碑林偏僻断碑下封存着与鸟爷特征相符的语焉不详口述残篇（保持未详身份完全留白），可通过 grantUniqueV11EraRelic 唯一获取 XI-DV29。",
+    "narrative": "核对断碑下错位纪年的失忆口述残篇并通过 grantUniqueV11EraRelic 唯一获取 XI-DV29 失忆者残篇，写入线索 clue_xi_h08_bird_elder_fragment。",
+    "rewards": {
+      "cultivationXp": 2500000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 2
+        },
+        {
+          "itemId": "relic_xi_dv29_amnesiac_fragment",
+          "count": 1
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h08_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h08_bird_elder_fragment"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h09_immortal_gold_origin",
+    "mapId": "xi_m05_lost_sky_city",
+    "title": "XI-H09 · 天城古器台仙金年代鉴录",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch2_05_lost_contact"
+    ],
+    "summary": "【XI-H09 独立隐藏观测】失落天城古器鉴定台夹层封存着记载仙金道人相关仙金遗物特征的旧录（仅限鉴证研究，严禁真身挑战），可通过 grantUniqueV11EraRelic 唯一获取 XI-DV30。",
+    "narrative": "验证千年不锈的鉴定台金属夹层旧录并通过 grantUniqueV11EraRelic 唯一获取 XI-DV30 仙金年代鉴定盘，写入线索 clue_xi_h09_immortal_gold_record。",
+    "rewards": {
+      "cultivationXp": 2550000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_sky_gold_grain",
+          "count": 5
+        },
+        {
+          "itemId": "relic_xi_dv30_immortal_gold_disk",
+          "count": 1
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h09_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h09_immortal_gold_record"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h10_five_civ_parallel_study",
+    "mapId": "xi_m09_ancient_altar",
+    "title": "XI-H10 · 古老祭坛五脉独立石龛",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch2_06_ancient_altar"
+    ],
+    "requiredFlags": [
+      "flag_xi_e06_similar_anomalies"
+    ],
+    "summary": "【XI-H10 独立隐藏观测】古老祭坛外廊等距排列的五座石龛各自封存由炼器、阵法、修行、生命、观测留下的外围异常并行研究摘要（无主次从属）。",
+    "narrative": "查阅五座独立石龛内彼此并行的保守研究摘要并写入线索 clue_xi_h10_five_civ_parallel（绝不合并为统一组织或要求全恢复）。",
+    "rewards": {
+      "cultivationXp": 2600000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 3
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h10_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h10_five_civ_parallel"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
 ];
 
 export const VOLUME11_HISTORICAL_CLUES: HistoricalClueDefinition[] = [
@@ -8544,6 +9418,515 @@ export const VOLUME11_HISTORICAL_CLUES: HistoricalClueDefinition[] = [
     "unknownInfo": "记录缺失：原始采集站点早已毁坏，仅存转抄摘要；不确认具体境界层级，不确认具体始祖身份，不出现本体，不产生高原坐标。",
     "relatedCharacterIds": [],
     "rewardCultivationXp": 1800000000000000
+  },
+  // =========================================================================
+  // Stage XI-17-P2-F3-C2: Ch1 & Ch2 13 Side Clues + 10 Hidden Event Clues = 23 Clues
+  // =========================================================================
+  {
+    "id": "clue_xi_s01_post_cataclysm_life",
+    "title": "余烬灾后驻留日常遗存档案",
+    "mapId": "xi_m01_ember_wasteland",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S01】余烬荒原旧营坑内出土大量灾后日常器皿与残破行囊。",
+    "discoveryText": "【直接记录】余烬荒原旧营坑内出土大量灾后日常器皿与残破行囊。【间接佐证】器皿烧灼痕迹与常规战后余波一致，不含未知年代阵纹。【历史推断】灾变后曾有零散幸存者在荒原外围短暂驻留。【未知留白】这批驻留者的最终去向尚未查明。",
+    "originalEvidence": "余烬荒原旧营坑内出土大量灾后日常器皿与残破行囊。",
+    "initialInterpretation": "灾变后曾有零散幸存者在荒原外围短暂驻留。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "这批驻留者的最终去向尚未查明。"
+    ],
+    "directRecord": "余烬荒原旧营坑内出土大量灾后日常器皿与残破行囊。",
+    "indirectEvidence": "器皿烧灼痕迹与常规战后余波一致，不含未知年代阵纹。",
+    "historicalInference": "灾变后曾有零散幸存者在荒原外围短暂驻留。",
+    "unknownInfo": "这批驻留者的最终去向尚未查明。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1500000000000000
+  },
+  {
+    "id": "clue_xi_s02_coastal_expedition_logs",
+    "title": "血色海岸早期探索队日志匣档案",
+    "mapId": "xi_m02_crimson_coast",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S02】血色海岸防水日志匣记录早期探索队遭遇潮汐环境畸变与远距空间折射。",
+    "discoveryText": "【直接记录】血色海岸防水日志匣记录早期探索队遭遇潮汐环境畸变与远距空间折射。【间接佐证】日志日期早于拾烬盟进驻海岸的时间。【历史推断】血色海岸在更早时期便已并存环境与空间两类异常。【未知留白】失踪探索队最终撤离或遇难的确切位置仍为空白。",
+    "originalEvidence": "血色海岸防水日志匣记录早期探索队遭遇潮汐环境畸变与远距空间折射。",
+    "initialInterpretation": "血色海岸在更早时期便已并存环境与空间两类异常。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "失踪探索队最终撤离或遇难的确切位置仍为空白。"
+    ],
+    "directRecord": "血色海岸防水日志匣记录早期探索队遭遇潮汐环境畸变与远距空间折射。",
+    "indirectEvidence": "日志日期早于拾烬盟进驻海岸的时间。",
+    "historicalInference": "血色海岸在更早时期便已并存环境与空间两类异常。",
+    "unknownInfo": "失踪探索队最终撤离或遇难的确切位置仍为空白。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1550000000000000
+  },
+  {
+    "id": "clue_xi_s03_ancient_road_fracture",
+    "title": "断界石原古代交通石道断裂档案",
+    "mapId": "xi_m04_fractured_stone_plain",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S03】断界石原古代石道呈规则错位断裂，里程碑刻度发生空间折叠。",
+    "discoveryText": "【直接记录】断界石原古代石道呈规则错位断裂，里程碑刻度发生空间折叠。【间接佐证】石道材质与后续失落天城外围接驳工艺存在微弱相似性。【历史推断】此地曾为古代外围交通要道，后因空间异常中断。【未知留白】导致石道断裂的空间异常触发时间仍未确定。",
+    "originalEvidence": "断界石原古代石道呈规则错位断裂，里程碑刻度发生空间折叠。",
+    "initialInterpretation": "此地曾为古代外围交通要道，后因空间异常中断。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "导致石道断裂的空间异常触发时间仍未确定。"
+    ],
+    "directRecord": "断界石原古代石道呈规则错位断裂，里程碑刻度发生空间折叠。",
+    "indirectEvidence": "石道材质与后续失落天城外围接驳工艺存在微弱相似性。",
+    "historicalInference": "此地曾为古代外围交通要道，后因空间异常中断。",
+    "unknownInfo": "导致石道断裂的空间异常触发时间仍未确定。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1600000000000000
+  },
+  {
+    "id": "clue_xi_s04_palace_defense_mechanism",
+    "title": "外围古殿守护阵核机制档案",
+    "mapId": "xi_m03_ancient_palace_ruins",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S04】古殿外廊机关门仅拦截失控异常波动，不主动攻击常规探索者。",
+    "discoveryText": "【直接记录】古殿外廊机关门仅拦截失控异常波动，不主动攻击常规探索者。【间接佐证】守望阵核与测脉铜仪共用同一套外围低功耗供能纹路。【历史推断】古殿守护机制旨在保护古代观测记录免受侵蚀。【未知留白】布设守望阵核的原始工匠所属文明尚无铭文确认。",
+    "originalEvidence": "古殿外廊机关门仅拦截失控异常波动，不主动攻击常规探索者。",
+    "initialInterpretation": "古殿守护机制旨在保护古代观测记录免受侵蚀。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "布设守望阵核的原始工匠所属文明尚无铭文确认。"
+    ],
+    "directRecord": "古殿外廊机关门仅拦截失控异常波动，不主动攻击常规探索者。",
+    "indirectEvidence": "守望阵核与测脉铜仪共用同一套外围低功耗供能纹路。",
+    "historicalInference": "古殿守护机制旨在保护古代观测记录免受侵蚀。",
+    "unknownInfo": "布设守望阵核的原始工匠所属文明尚无铭文确认。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1650000000000000
+  },
+  {
+    "id": "clue_xi_s05_alliance_supply_record",
+    "title": "拾烬盟余烬外围补给受损清册",
+    "mapId": "xi_m01_ember_wasteland",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S05】余烬中继储物点发现蚀痕会外围小队劫掠常规观测补给的痕迹。",
+    "discoveryText": "【直接记录】余烬中继储物点发现蚀痕会外围小队劫掠常规观测补给的痕迹。【间接佐证】劫掠者刻意破坏封存标识，却对核心测绘数据毫无兴趣。【历史推断】蚀痕会在第一篇仅关注易变现遗迹资源与表层异常器物。【未知留白】蚀痕会外围据点的完整分布图尚未掌握。",
+    "originalEvidence": "余烬中继储物点发现蚀痕会外围小队劫掠常规观测补给的痕迹。",
+    "initialInterpretation": "蚀痕会在第一篇仅关注易变现遗迹资源与表层异常器物。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "蚀痕会外围据点的完整分布图尚未掌握。"
+    ],
+    "directRecord": "余烬中继储物点发现蚀痕会外围小队劫掠常规观测补给的痕迹。",
+    "indirectEvidence": "劫掠者刻意破坏封存标识，却对核心测绘数据毫无兴趣。",
+    "historicalInference": "蚀痕会在第一篇仅关注易变现遗迹资源与表层异常器物。",
+    "unknownInfo": "蚀痕会外围据点的完整分布图尚未掌握。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1700000000000000
+  },
+  {
+    "id": "clue_xi_s06_pre_cataclysm_addendum",
+    "title": "余烬与海岸早纪年代补遗档案",
+    "mapId": "xi_m03_ancient_palace_ruins",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S06】古殿偏室纪年匣存有两段早于已知灾变年代的外围观测注脚。",
+    "discoveryText": "【直接记录】古殿偏室纪年匣存有两段早于已知灾变年代的外围观测注脚。【间接佐证】拓片与血色海岸碑刻在时间刻度上形成弱互证。【历史推断】第一篇外围区域的异常观测传统可能早于已知灾变。【未知留白】这些异常是否与后续文明衰退存在同一源头仍无定论。",
+    "originalEvidence": "古殿偏室纪年匣存有两段早于已知灾变年代的外围观测注脚。",
+    "initialInterpretation": "第一篇外围区域的异常观测传统可能早于已知灾变。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "这些异常是否与后续文明衰退存在同一源头仍无定论。"
+    ],
+    "directRecord": "古殿偏室纪年匣存有两段早于已知灾变年代的外围观测注脚。",
+    "indirectEvidence": "拓片与血色海岸碑刻在时间刻度上形成弱互证。",
+    "historicalInference": "第一篇外围区域的异常观测传统可能早于已知灾变。",
+    "unknownInfo": "这些异常是否与后续文明衰退存在同一源头仍无定论。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1750000000000000
+  },
+  {
+    "id": "clue_xi_s07_sky_city_daily_life",
+    "title": "失落天城旧民分批撤离手记",
+    "mapId": "xi_m05_lost_sky_city",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S07】天城民居玉简记载普通修行者与工匠分批有序撤离城区的日常账目。",
+    "discoveryText": "【直接记录】天城民居玉简记载普通修行者与工匠分批有序撤离城区的日常账目。【间接佐证】撤离记录跨越数代，而非单一日期的仓促弃城。【历史推断】失落天城的衰退呈现渐进断层特征。【未知留白】旧民撤离后的最终聚居去向已无记录。",
+    "originalEvidence": "天城民居玉简记载普通修行者与工匠分批有序撤离城区的日常账目。",
+    "initialInterpretation": "失落天城的衰退呈现渐进断层特征。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "旧民撤离后的最终聚居去向已无记录。"
+    ],
+    "directRecord": "天城民居玉简记载普通修行者与工匠分批有序撤离城区的日常账目。",
+    "indirectEvidence": "撤离记录跨越数代，而非单一日期的仓促弃城。",
+    "historicalInference": "失落天城的衰退呈现渐进断层特征。",
+    "unknownInfo": "旧民撤离后的最终聚居去向已无记录。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1800000000000000
+  },
+  {
+    "id": "clue_xi_s08_forging_preservation",
+    "title": "炼器文明材料封存工艺考",
+    "mapId": "xi_m05_lost_sky_city",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S08】天城试材架保存炼器文明低温封存器胚与防腐淬火铭文。",
+    "discoveryText": "【直接记录】天城试材架保存炼器文明低温封存器胚与防腐淬火铭文。【间接佐证】工艺体系完全独立于阵法、修行、生命与观测四脉。【历史推断】炼器文明侧重器物结构保存与材料稳定性技术。【未知留白】部分高阶古代合金的原始提纯配方已缺损。",
+    "originalEvidence": "天城试材架保存炼器文明低温封存器胚与防腐淬火铭文。",
+    "initialInterpretation": "炼器文明侧重器物结构保存与材料稳定性技术。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "部分高阶古代合金的原始提纯配方已缺损。"
+    ],
+    "directRecord": "天城试材架保存炼器文明低温封存器胚与防腐淬火铭文。",
+    "indirectEvidence": "工艺体系完全独立于阵法、修行、生命与观测四脉。",
+    "historicalInference": "炼器文明侧重器物结构保存与材料稳定性技术。",
+    "unknownInfo": "部分高阶古代合金的原始提纯配方已缺损。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1850000000000000
+  },
+  {
+    "id": "clue_xi_s09_stele_damage_causes",
+    "title": "无字碑林三类损毁成因对照档案",
+    "mapId": "xi_m06_wordless_stele_forest",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S09】无字碑林并存自然风化剥落、异常侵蚀模糊与主动石匣封存三类残碑。",
+    "discoveryText": "【直接记录】无字碑林并存自然风化剥落、异常侵蚀模糊与主动石匣封存三类残碑。【间接佐证】主动封存碑面反倒保留了最完整的非文字观测刻度。【历史推断】记录断层由多重因素叠加造成，不能归咎于单一势力抹除。【未知留白】主动封存这批碑文的观测文明末期维护者去向未明。",
+    "originalEvidence": "无字碑林并存自然风化剥落、异常侵蚀模糊与主动石匣封存三类残碑。",
+    "initialInterpretation": "记录断层由多重因素叠加造成，不能归咎于单一势力抹除。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "主动封存这批碑文的观测文明末期维护者去向未明。"
+    ],
+    "directRecord": "无字碑林并存自然风化剥落、异常侵蚀模糊与主动石匣封存三类残碑。",
+    "indirectEvidence": "主动封存碑面反倒保留了最完整的非文字观测刻度。",
+    "historicalInference": "记录断层由多重因素叠加造成，不能归咎于单一势力抹除。",
+    "unknownInfo": "主动封存这批碑文的观测文明末期维护者去向未明。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1900000000000000
+  },
+  {
+    "id": "clue_xi_s10_cultivation_civ_theory",
+    "title": "修行文明演武行气理念残卷",
+    "mapId": "xi_m07_myriad_laws_ruins",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S10】万法遗墟碑廊保存修行文明关于气血运转与神念稳态的残缺行气图。",
+    "discoveryText": "【直接记录】万法遗墟碑廊保存修行文明关于气血运转与神念稳态的残缺行气图。【间接佐证】其行气法门注重自身道基稳固，不依赖外在阵器或炼丹体系。【历史推断】修行文明探索以个体修行体系抵御外围异常扰动的独立道路。【未知留白】该文明最高阶传承残篇已随遗墟坍塌遗失。",
+    "originalEvidence": "万法遗墟碑廊保存修行文明关于气血运转与神念稳态的残缺行气图。",
+    "initialInterpretation": "修行文明探索以个体修行体系抵御外围异常扰动的独立道路。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "该文明最高阶传承残篇已随遗墟坍塌遗失。"
+    ],
+    "directRecord": "万法遗墟碑廊保存修行文明关于气血运转与神念稳态的残缺行气图。",
+    "indirectEvidence": "其行气法门注重自身道基稳固，不依赖外在阵器或炼丹体系。",
+    "historicalInference": "修行文明探索以个体修行体系抵御外围异常扰动的独立道路。",
+    "unknownInfo": "该文明最高阶传承残篇已随遗墟坍塌遗失。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1950000000000000
+  },
+  {
+    "id": "clue_xi_s11_life_civ_ecology",
+    "title": "生命文明生态缓冲与灵种档案",
+    "mapId": "xi_m08_silent_destruction_mts",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S11】寂灭山脉石室留存生命文明休眠灵种与生态缓冲古池结构。",
+    "discoveryText": "【直接记录】寂灭山脉石室留存生命文明休眠灵种与生态缓冲古池结构。【间接佐证】缓冲古池在无人维护情况下仍维持着极低速率的自净循环。【历史推断】生命文明以生态韧性应对外围环境畸变，路线独立于其余四脉。【未知留白】部分沉眠灵种所需的原始地脉环境已不复存在。",
+    "originalEvidence": "寂灭山脉石室留存生命文明休眠灵种与生态缓冲古池结构。",
+    "initialInterpretation": "生命文明以生态韧性应对外围环境畸变，路线独立于其余四脉。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "部分沉眠灵种所需的原始地脉环境已不复存在。"
+    ],
+    "directRecord": "寂灭山脉石室留存生命文明休眠灵种与生态缓冲古池结构。",
+    "indirectEvidence": "缓冲古池在无人维护情况下仍维持着极低速率的自净循环。",
+    "historicalInference": "生命文明以生态韧性应对外围环境畸变，路线独立于其余四脉。",
+    "unknownInfo": "部分沉眠灵种所需的原始地脉环境已不复存在。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 2000000000000000
+  },
+  {
+    "id": "clue_xi_s12_five_civs_independence",
+    "title": "古老祭坛五脉独立交流残账",
+    "mapId": "xi_m09_ancient_altar",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S12】古老祭坛五方石柱各用独立历法与工艺标准，仅在交换残账中出现零星互借记录。",
+    "discoveryText": "【直接记录】古老祭坛五方石柱各用独立历法与工艺标准，仅在交换残账中出现零星互借记录。【间接佐证】互借协议并无统一上级签署章印。【历史推断】五大文明曾存在阶段性技术交流，但始终各自独立，未曾组成统一组织。【未知留白】五脉在祭坛交汇时的具体历史契机仍待查证。",
+    "originalEvidence": "古老祭坛五方石柱各用独立历法与工艺标准，仅在交换残账中出现零星互借记录。",
+    "initialInterpretation": "五大文明曾存在阶段性技术交流，但始终各自独立，未曾组成统一组织。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "五脉在祭坛交汇时的具体历史契机仍待查证。"
+    ],
+    "directRecord": "古老祭坛五方石柱各用独立历法与工艺标准，仅在交换残账中出现零星互借记录。",
+    "indirectEvidence": "互借协议并无统一上级签署章印。",
+    "historicalInference": "五大文明曾存在阶段性技术交流，但始终各自独立，未曾组成统一组织。",
+    "unknownInfo": "五脉在祭坛交汇时的具体历史契机仍待查证。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 2050000000000000
+  },
+  {
+    "id": "clue_xi_s13_altar_substructure",
+    "title": "古老祭坛地下早纪观测缝档案",
+    "mapId": "xi_m09_ancient_altar",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S13】古老祭坛地下基室保留早于已知战争年代的阵法稳压结构与异常观测缝。",
+    "discoveryText": "【直接记录】古老祭坛地下基室保留早于已知战争年代的阵法稳压结构与异常观测缝。【间接佐证】地下基室与地表五方祭坛属于不同时期叠建。【历史推断】在黑暗战争爆发前，祭坛所在区域便已受到异常波动影响。【未知留白】地下观测缝最初对准的异常源头方位尚未可知。",
+    "originalEvidence": "古老祭坛地下基室保留早于已知战争年代的阵法稳压结构与异常观测缝。",
+    "initialInterpretation": "在黑暗战争爆发前，祭坛所在区域便已受到异常波动影响。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "地下观测缝最初对准的异常源头方位尚未可知。"
+    ],
+    "directRecord": "古老祭坛地下基室保留早于已知战争年代的阵法稳压结构与异常观测缝。",
+    "indirectEvidence": "地下基室与地表五方祭坛属于不同时期叠建。",
+    "historicalInference": "在黑暗战争爆发前，祭坛所在区域便已受到异常波动影响。",
+    "unknownInfo": "地下观测缝最初对准的异常源头方位尚未可知。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 2100000000000000
+  },
+  {
+    "id": "clue_xi_h01_diluo_footprint",
+    "title": "帝落者残堤脚印独立档案",
+    "mapId": "xi_m01_ember_wasteland",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H01】残堤石面拓下清晰脚印轮廓，与古殿所录帝落时代遗痕存在时间呼应。",
+    "discoveryText": "【直接记录】残堤石面拓下清晰脚印轮廓，与古殿所录帝落时代遗痕存在时间呼应。【间接佐证】焦痕不含常规黑暗污染特征，年代远早于近古战痕。【历史推断】帝落时代曾有绝世强者在界海与上苍外沿留下独行外围足迹（仅作历史痕迹记录，不补写未公开生平）。【未知留白】帝落者具体生平与未见诸原著史册的完整经历保持未知，绝不开放真身挑战。",
+    "originalEvidence": "残堤石面拓下清晰脚印轮廓，与古殿所录帝落时代遗痕存在时间呼应。",
+    "initialInterpretation": "帝落时代曾有绝世强者在界海与上苍外沿留下独行外围足迹（仅限外围历史痕迹记录）。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "帝落者具体生平与未见诸原著史册的完整经历保持未知，绝不补写或开放真身挑战。"
+    ],
+    "directRecord": "残堤石面拓下清晰脚印轮廓，与古殿所录帝落时代遗痕存在时间呼应。",
+    "indirectEvidence": "焦痕不含常规黑暗污染特征，年代远早于近古战痕。",
+    "historicalInference": "帝落时代曾有绝世强者在界海与上苍外沿留下独行外围足迹（仅限外围历史痕迹记录）。",
+    "unknownInfo": "帝落者具体生平与未见诸原著史册的完整经历保持未知，绝不补写或开放真身挑战。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1800000000000000
+  },
+  {
+    "id": "clue_xi_h02_first_expedition",
+    "title": "拾烬盟第一次外围探索名册档案",
+    "mapId": "xi_m01_ember_wasteland",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H02】远征名册记载沈砚最初仅率数名外围散修绘制余烬安全航路。",
+    "discoveryText": "【直接记录】远征名册记载沈砚最初仅率数名外围散修绘制余烬安全航路。【间接佐证】草图上对未知异常已标出“绕行勿轻触”的克制守则。【历史推断】拾烬盟务实谨慎的探索传统源于第一次远征的惨痛教训。【未知留白】首批失联成员的最终下落已无从追查。",
+    "originalEvidence": "远征名册记载沈砚最初仅率数名外围散修绘制余烬安全航路。",
+    "initialInterpretation": "拾烬盟务实谨慎的探索传统源于第一次远征的惨痛教训。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "首批失联成员的最终下落已无从追查。"
+    ],
+    "directRecord": "远征名册记载沈砚最初仅率数名外围散修绘制余烬安全航路。",
+    "indirectEvidence": "草图上对未知异常已标出“绕行勿轻触”的克制守则。",
+    "historicalInference": "拾烬盟务实谨慎的探索传统源于第一次远征的惨痛教训。",
+    "unknownInfo": "首批失联成员的最终下落已无从追查。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1600000000000000
+  },
+  {
+    "id": "clue_xi_h03_ning_wei_notes",
+    "title": "宁微早期史录原则手稿档案",
+    "mapId": "xi_m02_crimson_coast",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H03】档案匣保存宁微最初确立“原始证词永不覆写、推论与史实分离”原则的手稿。",
+    "discoveryText": "【直接记录】档案匣保存宁微最初确立“原始证词永不覆写、推论与史实分离”原则的手稿。【间接佐证】手稿边页已记有海岸时间错位的早期疑问。【历史推断】《上苍史录》的四层证据结构即脱胎于此份早期笔记。【未知留白】手稿中提及的一位早期同路史官去向未明。",
+    "originalEvidence": "档案匣保存宁微最初确立“原始证词永不覆写、推论与史实分离”原则的手稿。",
+    "initialInterpretation": "《上苍史录》的四层证据结构即脱胎于此份早期笔记。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "手稿中提及的一位早期同路史官去向未明。"
+    ],
+    "directRecord": "档案匣保存宁微最初确立“原始证词永不覆写、推论与史实分离”原则的手稿。",
+    "indirectEvidence": "手稿边页已记有海岸时间错位的早期疑问。",
+    "historicalInference": "《上苍史录》的四层证据结构即脱胎于此份早期笔记。",
+    "unknownInfo": "手稿中提及的一位早期同路史官去向未明。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1650000000000000
+  },
+  {
+    "id": "clue_xi_h04_gongshu_rig",
+    "title": "公输朔古殿外围机括手记档案",
+    "mapId": "xi_m03_ancient_palace_ruins",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H04】协助校准三枚错位铜枢后，机括恢复基础外围方位读数功能。",
+    "discoveryText": "【直接记录】协助校准三枚错位铜枢后，机括恢复基础外围方位读数功能。【间接佐证】机括结构印证古代外围设施均严格限制在只读观测权限。【历史推断】公输朔此后修复失落天城与 M16 设施的工艺经验源于此次突破。【未知留白】机括原件所属古代工坊的确切年代仍为空白。",
+    "originalEvidence": "协助校准三枚错位铜枢后，机括恢复基础外围方位读数功能。",
+    "initialInterpretation": "公输朔此后修复失落天城与 M16 设施的工艺经验源于此次突破。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "机括原件所属古代工坊的确切年代仍为空白。"
+    ],
+    "directRecord": "协助校准三枚错位铜枢后，机括恢复基础外围方位读数功能。",
+    "indirectEvidence": "机括结构印证古代外围设施均严格限制在只读观测权限。",
+    "historicalInference": "公输朔此后修复失落天城与 M16 设施的工艺经验源于此次突破。",
+    "unknownInfo": "机括原件所属古代工坊的确切年代仍为空白。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 1750000000000000
+  },
+  {
+    "id": "clue_xi_h05_skull_zone",
+    "title": "禁区之主头骨禁区外围史闻档案",
+    "mapId": "xi_m05_lost_sky_city",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H05】失落天城高塔残阁封存一份与头骨禁区相关的外围观测拓片及编号题注（传闻严格归入间接证据/推论）。",
+    "discoveryText": "【直接记录】失落天城高塔残阁封存一份与头骨禁区相关的外围观测拓片及编号题注。【间接佐证】拓片旁注转引有『禁区之主曾遭黑暗重创、以残躯守护禁区旧域』之外围史闻传抄，其标注观测年代早于第三篇古战场主体遗迹。【历史推断】依据传闻旁注与观测年代推断，禁区旧域历史渊源远比表层废墟久远，但是否确曾遭特定时期重创仍属外围史闻推论。【未知留白】传闻实情、禁区之主过往未见诸文献的具体战况与细节严格留白，绝不开放真身挑战。",
+    "originalEvidence": "失落天城高塔残阁封存一份与头骨禁区相关的外围观测拓片及编号题注。",
+    "initialInterpretation": "依据传闻旁注与观测年代推断，禁区旧域的历史渊源远比表层废墟久远，相关重创传闻属外围史闻推论而非直接目击实证。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "传闻真伪与禁区之主过往未见诸原著文献的具体战况细节严格留白，绝不开放真身挑战。"
+    ],
+    "directRecord": "失落天城高塔残阁封存一份与头骨禁区相关的外围观测拓片及编号题注。",
+    "indirectEvidence": "拓片旁注转引有『禁区之主曾遭黑暗重创、以残躯守护禁区旧域』之外围史闻传抄，标注观测年代早于第三篇古战场主体遗迹。",
+    "historicalInference": "依据传闻旁注与观测年代推断，禁区旧域的历史渊源远比表层废墟久远，但相关重创传闻属外围史闻推论，不作为直接史实断言。",
+    "unknownInfo": "传闻真伪与禁区之主过往未见诸原著文献的具体战况细节严格留白，绝不开放真身挑战。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 2000000000000000
+  },
+  {
+    "id": "clue_xi_h06_hunyuan_log",
+    "title": "混元仙王界海漂泊航录档案",
+    "mapId": "xi_m05_lost_sky_city",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H06】玉简留存混元仙王早年于界海漂泊时期的外围航行见闻摘录。",
+    "discoveryText": "【直接记录】玉简留存混元仙王早年于界海漂泊时期的外围航行见闻摘录。【间接佐证】航标刻度与天城观测设施存在跨地域呼应。【历史推断】界海诸域与上苍外围在古老年代曾偶有漂泊强者留下足迹。【未知留白】玉简缺失的后半卷所记界海深处见闻已不可考。",
+    "originalEvidence": "玉简留存混元仙王早年于界海漂泊时期的外围航行见闻摘录。",
+    "initialInterpretation": "界海诸域与上苍外围在古老年代曾偶有漂泊强者留下足迹。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "玉简缺失的后半卷所记界海深处见闻已不可考。"
+    ],
+    "directRecord": "玉简留存混元仙王早年于界海漂泊时期的外围航行见闻摘录。",
+    "indirectEvidence": "航标刻度与天城观测设施存在跨地域呼应。",
+    "historicalInference": "界海诸域与上苍外围在古老年代曾偶有漂泊强者留下足迹。",
+    "unknownInfo": "玉简缺失的后半卷所记界海深处见闻已不可考。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 2050000000000000
+  },
+  {
+    "id": "clue_xi_h07_kunpengzi_nest",
+    "title": "鲲鹏子阴阳羽纹归途纪要",
+    "mapId": "xi_m07_myriad_laws_ruins",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H07】石壁羽纹与残简记载鲲鹏子追寻一脉旧源的外围行迹。",
+    "discoveryText": "【直接记录】石壁羽纹与残简记载鲲鹏子追寻一脉旧源的外围行迹。【间接佐证】刻痕旁留有修行文明后世学者对其阴阳道韵的旁注。【历史推断】鲲鹏一脉的远古传承曾与上苍外围留下零星历史交集。【未知留白】鲲鹏子后续归途的未公开细节保持未知。",
+    "originalEvidence": "石壁羽纹与残简记载鲲鹏子追寻一脉旧源的外围行迹。",
+    "initialInterpretation": "鲲鹏一脉的远古传承曾与上苍外围留下零星历史交集。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "鲲鹏子后续归途的未公开细节保持未知。"
+    ],
+    "directRecord": "石壁羽纹与残简记载鲲鹏子追寻一脉旧源的外围行迹。",
+    "indirectEvidence": "刻痕旁留有修行文明后世学者对其阴阳道韵的旁注。",
+    "historicalInference": "鲲鹏一脉的远古传承曾与上苍外围留下零星历史交集。",
+    "unknownInfo": "鲲鹏子后续归途的未公开细节保持未知。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 2100000000000000
+  },
+  {
+    "id": "clue_xi_h08_bird_elder_fragment",
+    "title": "鸟爷断碑失忆口述残篇",
+    "mapId": "xi_m06_wordless_stele_forest",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H08】口述残篇以零散片段提及昔年岁月沧桑与记忆失落之憾，与鸟爷旧史特征相符。",
+    "discoveryText": "【直接记录】口述残篇以零散片段提及昔年岁月沧桑与记忆失落之憾，与鸟爷旧史特征相符。【间接佐证】残篇中多处纪年彼此错位，恰体现失忆者的主观记忆断层。【历史推断】漫长纪元更迭不仅毁坏器物，亦令亲历者的记忆产生难以弥合的残缺。【未知留白】鸟爷原著未详述之更早期身份细节绝不擅自补写。",
+    "originalEvidence": "口述残篇以零散片段提及昔年岁月沧桑与记忆失落之憾，与鸟爷旧史特征相符。",
+    "initialInterpretation": "漫长纪元更迭不仅毁坏器物，亦令亲历者的记忆产生难以弥合的残缺。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "鸟爷原著未详述之更早期身份细节绝不擅自补写。"
+    ],
+    "directRecord": "口述残篇以零散片段提及昔年岁月沧桑与记忆失落之憾，与鸟爷旧史特征相符。",
+    "indirectEvidence": "残篇中多处纪年彼此错位，恰体现失忆者的主观记忆断层。",
+    "historicalInference": "漫长纪元更迭不仅毁坏器物，亦令亲历者的记忆产生难以弥合的残缺。",
+    "unknownInfo": "鸟爷原著未详述之更早期身份细节绝不擅自补写。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 2150000000000000
+  },
+  {
+    "id": "clue_xi_h09_immortal_gold_record",
+    "title": "仙金道人仙金年代鉴定旧录",
+    "mapId": "xi_m05_lost_sky_city",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H09】旧录记载仙金道人相关的仙金遗物特征及界海往事旁证。",
+    "discoveryText": "【直接记录】旧录记载仙金道人相关的仙金遗物特征及界海往事旁证。【间接佐证】公输朔以炼器文明尺度校验，确认其材质年代早于天城末期。【历史推断】仙金奇物与古代炼器体系在外围遗迹中留有独立的历史印记。【未知留白】仙金道人完整行迹与未见史册之秘辛保持未知。",
+    "originalEvidence": "旧录记载仙金道人相关的仙金遗物特征及界海往事旁证。",
+    "initialInterpretation": "仙金奇物与古代炼器体系在外围遗迹中留有独立的历史印记。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "仙金道人完整行迹与未见史册之秘辛保持未知。"
+    ],
+    "directRecord": "旧录记载仙金道人相关的仙金遗物特征及界海往事旁证。",
+    "indirectEvidence": "公输朔以炼器文明尺度校验，确认其材质年代早于天城末期。",
+    "historicalInference": "仙金奇物与古代炼器体系在外围遗迹中留有独立的历史印记。",
+    "unknownInfo": "仙金道人完整行迹与未见史册之秘辛保持未知。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 2200000000000000
+  },
+  {
+    "id": "clue_xi_h10_five_civ_parallel",
+    "title": "祭坛五脉并行异常研究摘要",
+    "mapId": "xi_m09_ancient_altar",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H10】五份摘要各自从炼器、阵法、修行、生命、观测角度描述外围异常。",
+    "discoveryText": "【直接记录】五份摘要各自从炼器、阵法、修行、生命、观测角度描述外围异常。【间接佐证】五脉之间并无统属关系，却不约而同采用保守的外围研究策略。【历史推断】并行研究印证五大文明独立演进且各具局限。【未知留白】五脉未能彻底解开异常根源的具体障碍各自不同且多已失载。",
+    "originalEvidence": "五份摘要各自从炼器、阵法、修行、生命、观测角度描述外围异常。",
+    "initialInterpretation": "并行研究印证五大文明独立演进且各具局限。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "五脉未能彻底解开异常根源的具体障碍各自不同且多已失载。"
+    ],
+    "directRecord": "五份摘要各自从炼器、阵法、修行、生命、观测角度描述外围异常。",
+    "indirectEvidence": "五脉之间并无统属关系，却不约而同采用保守的外围研究策略。",
+    "historicalInference": "并行研究印证五大文明独立演进且各具局限。",
+    "unknownInfo": "五脉未能彻底解开异常根源的具体障碍各自不同且多已失载。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 2250000000000000
   },
 ];
 
@@ -11411,4 +12794,902 @@ export const VOLUME11_QUESTS: QuestDefinition[] = [
       ]
     }
   },
+  // =========================================================================
+  // Stage XI-17-P2-F3-C2: 第一、第二篇 13 条支线（XI-S01 ~ XI-S13）
+  // =========================================================================
+  {
+    "id": "q_v11_s01_ember_salvage",
+    "title": "第一篇支线·余烬拾遗（XI-S01）",
+    "type": "side",
+    "chapter": 1,
+    "stageCode": "XI-S01",
+    "giverNpcId": "npc_v11_shen_yan",
+    "requiredMapId": "xi_m01_ember_wasteland",
+    "prereqQuestId": "q_v11_ch1_01_enter_ember",
+    "prereqQuestIds": [
+      "q_v11_ch1_01_enter_ember"
+    ],
+    "requiredPlotFlags": [
+      "flag_xi_e01_ash_alliance"
+    ],
+    "description": "拾烬盟在余烬荒原旧营坑外围发现一批灾后生活器皿与残破行囊，沈砚希望厘清其与未知年代异常之间的界线。 目标：搜检旧营残物堆与灾后器皿坑，向沈砚汇报外围幸存者遗存实证。",
+    "summaryBrief": "解锁 XI-M01 且 Ch1-01《初入余烬》（XI-E01）已领取（claimed）｜整理灾后生活器皿线索，严守外围调查边界。",
+    "backgroundLore": "拾烬盟在余烬荒原旧营坑外围发现一批灾后生活器皿与残破行囊，沈砚希望厘清其与未知年代异常之间的界线。",
+    "completionHint": "全部勘察步骤已完备，请前往与【沈砚】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "搜检旧营残物堆与灾后器皿坑，确认器皿烧灼痕迹与常规战后余波一致。（灾后幸存者外围生活遗物考已归档，不影响任何主线推进）",
+    "stageCutscene": "沈砚将余烬旧营生活器皿清册纳入拾烬盟外围档案，并标注暂未查明去向的空白注脚。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_shen_yan",
+        "stepLabel": "XI-S01 余烬拾遗（沈砚 · onTalk）",
+        "lines": [
+          "沈砚：「旧营坑里的破损陶器与石灶只带常规战后余烬，未见未知年代阵纹。幸存者曾在此短暂落脚，但最终去向还需保留空白，严守外围考察边界。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s01_ash_camp_debris",
+        "targetName": "搜检余烬旧营残物堆",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s01_survivor_utensils",
+        "targetName": "清理灾后生活器皿坑并核对烧灼痕迹",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_shen_yan",
+        "targetName": "与沈砚完成显式对话并提交《余烬拾遗》记录",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 6500000000000000,
+      "spiritStones": 8000,
+      "items": [
+        {
+          "itemId": "mat_v11_pure_jade_ash",
+          "count": 4
+        },
+        {
+          "itemId": "herb_v11_clear_dew_leaf",
+          "count": 3
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s01_completed"
+      ]
+    }
+  },
+  {
+    "id": "q_v11_s02_shore_no_return",
+    "title": "第一篇支线·无人归来的海岸（XI-S02）",
+    "type": "side",
+    "chapter": 1,
+    "stageCode": "XI-S02",
+    "giverNpcId": "npc_v11_ning_wei",
+    "requiredMapId": "xi_m02_crimson_coast",
+    "prereqQuestId": "q_v11_ch1_02_remnant_traces",
+    "prereqQuestIds": [
+      "q_v11_ch1_02_remnant_traces"
+    ],
+    "requiredPlotFlags": [
+      "flag_xi_m02_clue_done"
+    ],
+    "description": "血色海岸礁滩遗留着更早期探索队的旧信标与防水日志匣，宁微委托你核实当年海岸同时出现的两类异常。 目标：回收失踪探索队旧信标与防水日志匣，与宁微核对海岸异常时序。",
+    "summaryBrief": "解锁 XI-M02 且 Ch1-02《残痕与失落》（含海岸线索完成旗标）已领取｜确认海岸更早期即并存环境与空间两类异常。",
+    "backgroundLore": "血色海岸礁滩遗留着更早期探索队的旧信标与防水日志匣，宁微委托你核实当年海岸同时出现的两类异常。",
+    "completionHint": "全部勘察步骤已完备，请前往与【宁微】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "回收旧信标与防水日志匣，确认日志日期早于拾烬盟进驻海岸之时。（早期海岸探索队失踪补充记录已归档，不改变 M03 双 OR 解锁拓扑）",
+    "stageCutscene": "宁微将防水日志匣编号封存，确认环境畸变与空间折射在早期便已并存，而失踪者去向依然存疑。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_ning_wei",
+        "stepLabel": "XI-S02 无人归来的海岸（宁微 · onTalk）",
+        "lines": [
+          "宁微：「防水日志匣的纪年确实早于拾烬盟初临海岸之时，潮汐畸变与空间折射也同时在案。至于那支小队最终去了何处，仍按现状保留空白。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s02_missing_team_beacon",
+        "targetName": "检修失踪探索队旧信标",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s02_crimson_log_case",
+        "targetName": "取回血岸防水日志匣并校对纪年",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_ning_wei",
+        "targetName": "与宁微完成显式对话并归档海岸日志线索",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 7000000000000000,
+      "spiritStones": 8500,
+      "items": [
+        {
+          "itemId": "mat_v11_pure_jade_ash",
+          "count": 4
+        },
+        {
+          "itemId": "mat_v11_sky_gold_grain",
+          "count": 3
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s02_completed"
+      ]
+    }
+  },
+  {
+    "id": "q_v11_s03_fractured_road",
+    "title": "第一篇支线·断裂的道路（XI-S03）",
+    "type": "side",
+    "chapter": 1,
+    "stageCode": "XI-S03",
+    "giverNpcId": "npc_v11_gongshu_shuo",
+    "requiredMapId": "xi_m04_fractured_stone_plain",
+    "prereqQuestId": "q_v11_ch1_03_two_anomalies",
+    "prereqQuestIds": [
+      "q_v11_ch1_03_two_anomalies"
+    ],
+    "description": "断界石原（M04 可选分支）散落着呈规则错位断裂的古代石道与空间错位里程碑，公输朔希望补充外围交通路网测绘。 目标：勘测断界古道裂口与空间错位里程碑，向公输朔汇报道路中断实测。",
+    "summaryBrief": "解锁可选地图 XI-M04 且 Ch1-03《两种异常》已领取（claimed）｜M04 严格保持可选，未进 M04 绝不影响主线推进。",
+    "backgroundLore": "断界石原散落着呈规则错位断裂的古代石道与空间错位里程碑，公输朔希望补充外围交通路网测绘。",
+    "completionHint": "全部勘察步骤已完备，请前往与【公输朔】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "完成断界古道裂口与空间错位里程碑实测，确认其石道材质与后续天城外围接驳工艺存在微弱相似性。（不设永久角色侵蚀，M04 保持可选分支）",
+    "stageCutscene": "公输朔将里程碑空间折算刻度录入手册，同时注明触发断裂的具体年代仍无定论。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_gongshu_shuo",
+        "stepLabel": "XI-S03 断裂的道路（公输朔 · onTalk）",
+        "lines": [
+          "公输朔：「石道本身并无恶阵痕迹，只是在某次空间异常后被硬生生错断。石料切面虽与天城外围有些相近，但断代依据还不足以妄下定论。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s03_broken_causeway",
+        "targetName": "测绘断界古道裂口断面",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s03_spatial_milestone",
+        "targetName": "校核空间错位里程碑刻度",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_gongshu_shuo",
+        "targetName": "与公输朔显式核对古道断裂报告",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 7500000000000000,
+      "spiritStones": 9000,
+      "items": [
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 2
+        },
+        {
+          "itemId": "mat_v11_sky_gold_grain",
+          "count": 4
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s03_completed"
+      ]
+    }
+  },
+  {
+    "id": "q_v11_s04_palace_watcher",
+    "title": "第一篇支线·古殿守望者（XI-S04）",
+    "type": "side",
+    "chapter": 1,
+    "stageCode": "XI-S04",
+    "giverNpcId": "npc_v11_gongshu_shuo",
+    "requiredMapId": "xi_m03_ancient_palace_ruins",
+    "prereqQuestId": "q_v11_ch1_04_ancient_palace",
+    "prereqQuestIds": [
+      "q_v11_ch1_04_ancient_palace"
+    ],
+    "requiredPlotFlags": [
+      "flag_xi_ch1_palace_restored"
+    ],
+    "description": "古殿核心节点修复后，公输朔发现外廊机关门与守望阵核仍在按古老规程运作。 目标：检视外廊机关门与守望阵核基座，向公输朔确认此地守望机制仅针对失控异常波动。",
+    "summaryBrief": "解锁 XI-M03 且 Ch1-04《古殿遗迹》（XI-E03）已领取（claimed）｜厘清原创外围古殿防御阵列与测脉铜仪的供能共性。",
+    "backgroundLore": "古殿核心节点修复后，公输朔发现外廊机关门与守望阵核仍在按古老规程运作。",
+    "completionHint": "全部勘察步骤已完备，请前往与【公输朔】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "确认外廊机关门仅拦截失控异常波动，守望阵核与测脉铜仪共用一套低功耗外围供能纹路。（明确古殿为原创外围观测遗址，不重复触发 XI-AC02/DV03）",
+    "stageCutscene": "公输朔记录下守望阵核的识别阈值，指出原布设工匠所属文明尚待铭文考证。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_gongshu_shuo",
+        "stepLabel": "XI-S04 古殿守望者（公输朔 · onTalk）",
+        "lines": [
+          "公输朔：「外廊机关并不针对普通探索者，它只拦失控紊流，意在护住这批外围观测档案。至于原本是哪支工匠布的阵，目前还没有铭文能指实。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s04_palace_mechanism_gate",
+        "targetName": "检查古殿外廊机关门触发阈值",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s04_guard_array_core",
+        "targetName": "测绘守望阵核基座供能纹路",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_gongshu_shuo",
+        "targetName": "与公输朔显式提交古殿防卫机制考证",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 8000000000000000,
+      "spiritStones": 9500,
+      "items": [
+        {
+          "itemId": "mat_v11_sky_gold_grain",
+          "count": 5
+        },
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s04_completed"
+      ]
+    }
+  },
+  {
+    "id": "q_v11_s05_ash_alliance_supply",
+    "title": "第一篇支线·拾烬盟外围补给线（XI-S05）",
+    "type": "side",
+    "chapter": 1,
+    "stageCode": "XI-S05",
+    "giverNpcId": "npc_v11_shen_yan",
+    "requiredMapId": "xi_m01_ember_wasteland",
+    "prereqQuestId": "q_v11_ch1_05_beneath_embers",
+    "prereqQuestIds": [
+      "q_v11_ch1_05_beneath_embers"
+    ],
+    "requiredPlotFlags": [
+      "flag_xi_ch1_beneath_embers_synthesis"
+    ],
+    "description": "余烬综合线收束期间，沈砚察觉一处中继储物点遭到不明外围小队袭扰，委托你查明来者行动特征。 目标：查验余烬中继储物点与蚀痕会劫掠残迹，向沈砚报告对方动向。",
+    "summaryBrief": "解锁 XI-M01 且 Ch1-05《余烬之下》已领取（claimed）｜查明原创对立势力『蚀痕会』第一篇外围动向。",
+    "backgroundLore": "余烬综合线收束期间，沈砚察觉一处中继储物点遭到不明外围小队袭扰，委托你查明来者行动特征。",
+    "completionHint": "全部勘察步骤已完备，请前往与【沈砚】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "确认劫掠者为蚀痕会外围小队，其仅取走易变现补给而对核心测绘数据毫无兴趣。（战败不回滚进度，不影响任何主线推进）",
+    "stageCutscene": "沈砚更新了拾烬盟外围补给警戒线，同时记下蚀痕会完整据点分布尚不明朗。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_shen_yan",
+        "stepLabel": "XI-S05 拾烬盟外围补给线（沈砚 · onTalk）",
+        "lines": [
+          "沈砚：「他们专挑封存补给和表层残料下手，却把观测数据丢在原地。这伙自称蚀痕会的散兵眼下只在乎变现资源，但他们在荒原外围还有多少暗点，暂且未知。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s05_ember_relay_cache",
+        "targetName": "清点余烬中继储物点损耗",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s05_scar_raider_tracks",
+        "targetName": "追踪并查明蚀痕会劫掠残迹",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_shen_yan",
+        "targetName": "与沈砚显式回报外围补给巡查结果",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 8200000000000000,
+      "spiritStones": 9800,
+      "items": [
+        {
+          "itemId": "pill_v11_clear_source_dew",
+          "count": 2
+        },
+        {
+          "itemId": "mat_v11_pure_jade_ash",
+          "count": 5
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s05_completed"
+      ]
+    }
+  },
+  {
+    "id": "q_v11_s06_ember_chronology_addendum",
+    "title": "第一篇支线·余烬纪年补遗（XI-S06）",
+    "type": "side",
+    "chapter": 1,
+    "stageCode": "XI-S06",
+    "giverNpcId": "npc_v11_ning_wei",
+    "requiredMapId": "xi_m03_ancient_palace_ruins",
+    "prereqQuestId": "q_v11_ch1_06_road_to_lost_city",
+    "prereqQuestIds": [
+      "q_v11_ch1_06_road_to_lost_city"
+    ],
+    "requiredPlotFlags": [
+      "flag_xi_ch1_complete"
+    ],
+    "description": "第一篇主线收束后，宁微在整理古殿偏室档案时发现两段更早的外围观测注脚，与血色海岸碑刻隐约对应。 目标：核对古殿偏室纪年匣与海岸荒原对照拓片架，向宁微追加外围纪年补遗。",
+    "summaryBrief": "解锁 XI-M03 且 Ch1-06《通往失落之城的道路》已领取（claimed）｜第一篇可选补遗，绝不阻塞第二篇开放。",
+    "backgroundLore": "第一篇主线收束后，宁微在整理古殿偏室档案时发现两段更早的外围观测注脚，与血色海岸碑刻隐约对应。",
+    "completionHint": "全部勘察步骤已完备，请前往与【宁微】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "比对古殿偏室纪年匣与海岸拓片，追加保留外围早期观测补遗，未覆盖任何既有一篇线索。（不提前揭露五大文明完整历史，不阻塞 M05 开放）",
+    "stageCutscene": "宁微在第一篇总录末尾添上这道补遗页，注明异常源头与文明衰退关系仍待后续实证。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_ning_wei",
+        "stepLabel": "XI-S06 余烬纪年补遗（宁微 · onTalk）",
+        "lines": [
+          "宁微：「这两段早于已知灾变的观测注脚与海岸拓片在时间刻度上恰好对得上，说明外围异动留存的痕迹比我们以为的更早。至于背后是否同源，眼下绝不下早断。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s06_palace_side_vault",
+        "targetName": "查验古殿偏室纪年匣注脚",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s06_coastal_ash_rubbing",
+        "targetName": "比对海岸与荒原对照拓片架",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_ning_wei",
+        "targetName": "与宁微显式归档《余烬纪年补遗》",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 8500000000000000,
+      "spiritStones": 10000,
+      "items": [
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 3
+        },
+        {
+          "itemId": "mat_v11_pure_jade_ash",
+          "count": 4
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s06_completed"
+      ]
+    }
+  },
+  {
+    "id": "q_v11_s07_sky_city_citizens",
+    "title": "第二篇支线·天城旧民手记（XI-S07）",
+    "type": "side",
+    "chapter": 2,
+    "stageCode": "XI-S07",
+    "giverNpcId": "npc_v11_ning_wei",
+    "requiredMapId": "xi_m05_lost_sky_city",
+    "prereqQuestId": "q_v11_ch2_01_lost_sky_city",
+    "prereqQuestIds": [
+      "q_v11_ch2_01_lost_sky_city"
+    ],
+    "requiredPlotFlags": [
+      "flag_xi_e04_five_civilizations"
+    ],
+    "description": "失落天城废墟的外环民居保留了普通修行者与工匠的日常玉简，宁微希望还原天城居民当年离城的生活图景。 目标：勘查天城民居残院与普通修行者日常玉简，与宁微汇总天城渐进撤离史实。",
+    "summaryBrief": "解锁 XI-M05 且 Ch2-01《失落天城》（XI-E04）已领取（claimed）｜证实天城衰退跨越数代渐进撤离，而非单一日期仓促弃城。",
+    "backgroundLore": "失落天城废墟的外环民居保留了普通修行者与工匠的日常玉简，宁微希望还原天城居民当年离城的生活图景。",
+    "completionHint": "全部勘察步骤已完备，请前往与【宁微】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "确认天城普通修行者与工匠分批有序撤离的日常账目跨越数代。（天城旧民手记考证已归档，不创造五大文明历史人物）",
+    "stageCutscene": "宁微合上天城民居玉简，将旧民最终去向标记为现存史料空白。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_ning_wei",
+        "stepLabel": "XI-S07 天城旧民手记（宁微 · onTalk）",
+        "lines": [
+          "宁微：「账目横跨数代，说明失落天城不是一夜空城，而是经历漫长渐进断层后分批有序退去。至于迁往何方，旧简里已经找不到下文。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s07_artisan_quarter_house",
+        "targetName": "勘查天城民居残院生活区",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s07_daily_jade_slip",
+        "targetName": "识读普通修行者日常玉简",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_ning_wei",
+        "targetName": "与宁微显式归档《天城旧民手记》线索",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 9200000000000000,
+      "spiritStones": 10500,
+      "items": [
+        {
+          "itemId": "mat_v11_sky_gold_grain",
+          "count": 5
+        },
+        {
+          "itemId": "mat_v11_pure_jade_ash",
+          "count": 4
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s07_completed"
+      ]
+    }
+  },
+  {
+    "id": "q_v11_s08_forging_civ_craft",
+    "title": "第二篇支线·炼器古炉余法（XI-S08）",
+    "type": "side",
+    "chapter": 2,
+    "stageCode": "XI-S08",
+    "giverNpcId": "npc_v11_gongshu_shuo",
+    "requiredMapId": "xi_m05_lost_sky_city",
+    "prereqQuestId": "q_v11_ch2_02_civilization_division",
+    "prereqQuestIds": [
+      "q_v11_ch2_02_civilization_division"
+    ],
+    "description": "确认五大文明各自独立分化后，公输朔注意到天城西隅的炼器文明试材架仍封存着低温防腐器胚。 目标：勘查炼器文明试材架与低温封存淬火铭文，向公输朔总结炼器一脉保存工艺。",
+    "summaryBrief": "解锁 XI-M05 且 Ch2-02《文明分化》已领取（claimed）｜阐明炼器文明独立技术传统，零职业互斥，不重复发放遗藏与神器。",
+    "backgroundLore": "确认五大文明各自独立分化后，公输朔注意到天城西隅的炼器文明试材架仍封存着低温防腐器胚。",
+    "completionHint": "全部勘察步骤已完备，请前往与【公输朔】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "完成试材架与低温封存淬火铭文比对，确认炼器文明独立于其余四脉且侧重结构与材料稳态。（不新增文明货币，不影响主线推进）",
+    "stageCutscene": "公输朔将淬火防腐参数收入工坊参考卷，并对缺损的高阶古代合金配方留出空白。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_gongshu_shuo",
+        "stepLabel": "XI-S08 炼器古炉余法（公输朔 · onTalk）",
+        "lines": [
+          "公输朔：「炼器这一脉自成规矩，不靠阵脉也不依附丹药，专攻器胚稳态与防腐淬火。高阶合金的提纯古方虽有缺损，但已足见五脉独立之实。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s08_forging_alloy_rack",
+        "targetName": "查验炼器文明试材架封存器胚",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s08_tempering_inscriptions",
+        "targetName": "拓录低温封存淬火铭文",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_gongshu_shuo",
+        "targetName": "与公输朔显式探讨炼器古炉工艺边界",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 9500000000000000,
+      "spiritStones": 10800,
+      "items": [
+        {
+          "itemId": "mat_v11_sky_gold_grain",
+          "count": 6
+        },
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s08_completed"
+      ]
+    }
+  },
+  {
+    "id": "q_v11_s09_wordless_stele_damage",
+    "title": "第二篇支线·无字碑损毁考（XI-S09）",
+    "type": "side",
+    "chapter": 2,
+    "stageCode": "XI-S09",
+    "giverNpcId": "npc_v11_ning_wei",
+    "requiredMapId": "xi_m06_wordless_stele_forest",
+    "prereqQuestId": "q_v11_ch2_03_wordless_stele",
+    "prereqQuestIds": [
+      "q_v11_ch2_03_wordless_stele"
+    ],
+    "description": "无字碑林内并非所有残碑都源于同一种毁坏，宁微邀请你对碑面的风化、侵蚀与封存状态作分类考证。 目标：勘查自然风化残碑列与主动封存石匣碑，向宁微呈交多因损毁报告。",
+    "summaryBrief": "解锁 XI-M06 且 Ch2-03《无字碑》已领取（claimed）｜证实碑林记录断层由自然风化、异常侵蚀与主动封存叠加所致。",
+    "backgroundLore": "无字碑林内并非所有残碑都源于同一种毁坏，宁微邀请你对碑面的风化、侵蚀与封存状态作分类考证。",
+    "completionHint": "全部勘察步骤已完备，请前往与【宁微】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "完成碑林风化与主动石匣封存对比考证，确立历史记录断层的多重成因。（严守审慎史观，不重复触发 XI-TR03/DV06）",
+    "stageCutscene": "宁微记录下主动封存碑面所保留的非文字观测刻度，并对其末期维护者去向保持审慎留白。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_ning_wei",
+        "stepLabel": "XI-S09 无字碑损毁考（宁微 · onTalk）",
+        "lines": [
+          "宁微：「风化、侵蚀与主动封存三者并存，反倒是被石匣封起来的碑面留住了最完整的观测刻度。历史断层往往源自多重因素叠加，切忌简化归因。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s09_weathered_stele_row",
+        "targetName": "勘验自然风化残碑列剥落形态",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s09_sealed_stele_cover",
+        "targetName": "查验主动封存石匣碑观测刻度",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_ning_wei",
+        "targetName": "与宁微显式归档《无字碑损毁考》",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 9800000000000000,
+      "spiritStones": 11000,
+      "items": [
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 3
+        },
+        {
+          "itemId": "mat_v11_pure_jade_ash",
+          "count": 5
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s09_completed"
+      ]
+    }
+  },
+  {
+    "id": "q_v11_s10_myriad_laws_scrolls",
+    "title": "第二篇支线·万法演武残卷（XI-S10）",
+    "type": "side",
+    "chapter": 2,
+    "stageCode": "XI-S10",
+    "giverNpcId": "npc_v11_gongshu_shuo",
+    "requiredMapId": "xi_m07_myriad_laws_ruins",
+    "prereqQuestId": "q_v11_ch2_04_different_paths",
+    "prereqQuestIds": [
+      "q_v11_ch2_04_different_paths"
+    ],
+    "description": "万法遗墟（M07 可选分支）保留着修行文明演武碑廊与行气稳态阵图，公输朔想从器修视角比对修行一脉的自立路线。 目标：查验演武碑廊与残缺行气阵图，向公输朔反馈修行文明独立脉络。",
+    "summaryBrief": "解锁可选地图 XI-M07 且 Ch2-04《不同的路》已领取（claimed）｜M07 保持可选分支，不新增境界或突破条件。",
+    "backgroundLore": "万法遗墟保留着修行文明演武碑廊与行气稳态阵图，公输朔想从器修视角比对修行一脉的自立路线。",
+    "completionHint": "全部勘察步骤已完备，请前往与【公输朔】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "确认修行文明以个体气血运转与神念稳态抵御外围扰动，不依赖外在阵器或炼丹体系。（M07 保持可选，绝不回溯阻断第二篇主线）",
+    "stageCutscene": "公输朔将行气图残影临摹在档，并注明高阶传承残篇已随遗墟坍塌散佚。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_gongshu_shuo",
+        "stepLabel": "XI-S10 万法演武残卷（公输朔 · onTalk）",
+        "lines": [
+          "公输朔：「修行文明不假外器、不赖丹鼎，专修自身道基稳态来抗住外围异常扰动。虽说最高阶的残卷已毁在坍塌里，但这条路确实自成一格。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s10_martial_stele_gallery",
+        "targetName": "参详修行文明演武碑廊遗刻",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s10_technique_diagram",
+        "targetName": "临摹残缺行气阵图稳态脉络",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_gongshu_shuo",
+        "targetName": "与公输朔显式回报万法演武考证",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 10000000000000000,
+      "spiritStones": 11200,
+      "items": [
+        {
+          "itemId": "mat_v11_sky_gold_grain",
+          "count": 5
+        },
+        {
+          "itemId": "pill_v11_clear_source_dew",
+          "count": 1
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s10_completed"
+      ]
+    }
+  },
+  {
+    "id": "q_v11_s11_silent_mountain_vitality",
+    "title": "第二篇支线·寂灭古木生机（XI-S11）",
+    "type": "side",
+    "chapter": 2,
+    "stageCode": "XI-S11",
+    "giverNpcId": "npc_v11_shen_yan",
+    "requiredMapId": "xi_m08_silent_destruction_mts",
+    "prereqQuestId": "q_v11_ch2_04_different_paths",
+    "prereqQuestIds": [
+      "q_v11_ch2_04_different_paths"
+    ],
+    "description": "寂灭山脉（M08 可选分支）深处封存着生命文明留下的休眠灵种与生态缓冲古池，沈砚盼能记录其自净余脉。 目标：巡检休眠灵种石室与生态缓冲古池，向沈砚报告生命文明的韧性存续方式。",
+    "summaryBrief": "解锁可选地图 XI-M08 且 Ch2-04《不同的路》已领取（claimed）｜M08 保持可选分支，确认生命文明独立于其余四脉。",
+    "backgroundLore": "寂灭山脉深处封存着生命文明留下的休眠灵种与生态缓冲古池，沈砚盼能记录其自净余脉。",
+    "completionHint": "全部勘察步骤已完备，请前往与【沈砚】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "确认生态缓冲古池在无人照料下仍保持极低速率的自净循环。（M08 保持可选分支，不重复触发 XI-TR05/DV08）",
+    "stageCutscene": "沈砚细心封好石室观察孔，注明部分灵种所需的原始地脉环境已不复存在。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_shen_yan",
+        "stepLabel": "XI-S11 寂灭古木生机（沈砚 · onTalk）",
+        "lines": [
+          "沈砚：「就算无人守候了不知多少岁月，那座缓冲古池仍在慢吞吞地自净水土。生命一脉选择靠生态韧性硬扛外围畸变，和炼器、修行都全然不同。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s11_dormant_seed_chamber",
+        "targetName": "查验休眠灵种石室封存状态",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s11_eco_buffer_pond",
+        "targetName": "观测生态缓冲古池自净循环",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_shen_yan",
+        "targetName": "与沈砚显式归档寂灭古木生机报告",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 10200000000000000,
+      "spiritStones": 11500,
+      "items": [
+        {
+          "itemId": "herb_v11_clear_dew_leaf",
+          "count": 6
+        },
+        {
+          "itemId": "pill_v11_clear_source_dew",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s11_completed"
+      ]
+    }
+  },
+  {
+    "id": "q_v11_s12_five_paths_parallel",
+    "title": "第二篇支线·五道并流考（XI-S12）",
+    "type": "side",
+    "chapter": 2,
+    "stageCode": "XI-S12",
+    "giverNpcId": "npc_v11_ning_wei",
+    "requiredMapId": "xi_m09_ancient_altar",
+    "prereqQuestId": "q_v11_ch2_06_ancient_altar",
+    "prereqQuestIds": [
+      "q_v11_ch2_06_ancient_altar"
+    ],
+    "requiredPlotFlags": [
+      "flag_xi_e06_similar_anomalies"
+    ],
+    "description": "古老祭坛的五方石柱铭文各自采用独立历法与工艺标准，宁微希望核实五脉交汇时的组织关系。 目标：比对五方文明石柱与跨文明技术交流残账，向宁微呈交独立并流考证。",
+    "summaryBrief": "解锁 XI-M09 且 Ch2-06《古老祭坛》（XI-E06）已领取（claimed）｜严守五文明独立原则，不虚构统一文明领袖。",
+    "backgroundLore": "古老祭坛的五方石柱铭文各自采用独立历法与工艺标准，宁微希望核实五脉交汇时的组织关系。",
+    "completionHint": "全部勘察步骤已完备，请前往与【宁微】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "确认跨文明技术交流残账并无任何统一上级签署章印，证实五脉仅曾阶段性交流而始终各自独立。（不要求五文明全恢复，不阻塞第二篇主线）",
+    "stageCutscene": "宁微将《五道并流考》收入第二篇外围总卷，并在交汇历史契机栏保留待考空白。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_ning_wei",
+        "stepLabel": "XI-S12 五道并流考（宁微 · onTalk）",
+        "lines": [
+          "宁微：「五方石柱各用各的历法和度量，连互借残账上都没有所谓总盟主签署的章印。五大文明确曾在此地短暂交汇交流，但至始至终各自独立。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s12_five_pillars_compare",
+        "targetName": "比对五方文明石柱历法与标准",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s12_exchange_ledger",
+        "targetName": "核验跨文明技术交流残账签印",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_ning_wei",
+        "targetName": "与宁微显式归档《五道并流考》",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 10500000000000000,
+      "spiritStones": 11800,
+      "items": [
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 4
+        },
+        {
+          "itemId": "mat_v11_sky_gold_grain",
+          "count": 4
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s12_completed"
+      ]
+    }
+  },
+  {
+    "id": "q_v11_s13_beneath_the_altar",
+    "title": "第二篇支线·祭坛之下（XI-S13）",
+    "type": "side",
+    "chapter": 2,
+    "stageCode": "XI-S13",
+    "giverNpcId": "npc_v11_gongshu_shuo",
+    "requiredMapId": "xi_m09_ancient_altar",
+    "prereqQuestId": "q_v11_ch2_07_pre_war_traces",
+    "prereqQuestIds": [
+      "q_v11_ch2_07_pre_war_traces"
+    ],
+    "requiredPlotFlags": [
+      "flag_xi_ch2_complete"
+    ],
+    "description": "第二篇主线收束后，公输朔发现古老祭坛地基下方还叠建着更早时期的阵法稳压基室。 目标：勘查祭坛地下基室与地下早纪异常观测缝，向公输朔提交叠建年代实测。",
+    "summaryBrief": "解锁 XI-M09 且 Ch2-07《战争前的痕迹》已领取（claimed）｜第二篇收束后可选支线，不影响 M10 解锁门禁。",
+    "backgroundLore": "第二篇主线收束后，公输朔发现古老祭坛地基下方还叠建着更早时期的阵法稳压基室。",
+    "completionHint": "全部勘察步骤已完备，请前往与【公输朔】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "确认地下基室与地表五方祭坛分属不同时期叠建，且此地早在战前便已受异常波动影响。（不提前剧透第三篇详情，不重复触发 XI-AC04/TR06/DV09）",
+    "stageCutscene": "公输朔封住观测缝防护石盖，记录下其最初对准的异常源头方位尚未可知。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_gongshu_shuo",
+        "stepLabel": "XI-S13 祭坛之下（公输朔 · onTalk）",
+        "lines": [
+          "公输朔：「地下的稳压基室比地上五方祭坛更古，那道观测缝也不是后来凿的。说明早在黑暗战争之前，这片区域就已经在受异常波动影响——至于最初对着哪边，先留作空白吧。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s13_altar_subchamber",
+        "targetName": "测绘古老祭坛地下基室稳压结构",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s13_prewar_anomaly_slit",
+        "targetName": "查验地下早纪异常观测缝朝向",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_gongshu_shuo",
+        "targetName": "与公输朔显式归档《祭坛之下》工程实测",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 10800000000000000,
+      "spiritStones": 12000,
+      "items": [
+        {
+          "itemId": "mat_v11_weird_mist_crystal",
+          "count": 3
+        },
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 3
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s13_completed"
+      ]
+    }
+  }
 ];
