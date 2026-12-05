@@ -550,7 +550,13 @@ export interface MonsterDefinition {
   /** Strict sequential boss unlock prerequisites */
   prereqBossId?: string;
   prereqBossIds?: string[];
+  /** Plot flags required to challenge this Boss (checked by checkBossAvailability) */
+  requiredPlotFlags?: string[];
+  /** Optional display labels for requiredPlotFlags when locked */
+  requiredPlotFlagLabels?: Record<string, string>;
   bossCategory?: BossCategory;
+  /** When true, prevents resolveBossCategory from mapping this Boss into breakthrough kills/marrows */
+  excludeFromBossCategory?: boolean;
   bossRealmLabel?: string;
   isSpecialBoss?: boolean;
   element?: ElementType;
@@ -575,6 +581,14 @@ export interface MonsterDefinition {
   v11WeirdDmgResist?: number;
   /** Volume 11 multi-phase Boss soft per-hit damage compression threshold as fraction of maxHp */
   v11PhaseDamageCapPct?: number;
+  /** Hard single-hit damage cap as fraction of maxHp (e.g. 0.035 = 3.5% MaxHP) */
+  v11HardMaxHitPct?: number;
+  /** Marks remote projection entity (distinct from canon true bodies) */
+  isProjectionOnly?: boolean;
+  /** Excludes authorized boss encounter from regular random map monster pool */
+  excludeFromRandomMapPool?: boolean;
+  /** Excludes entity from true-body codex recording & display */
+  excludeFromTrueBodyCodex?: boolean;
   /** Read-only V11 power readiness anchor (never alters combat damage) */
   v11PowerAnchor?: V11PowerAnchor;
 }
@@ -601,7 +615,8 @@ export type MapZoneType =
   | 'adventure'
   | 'secret_realm'
   | 'historical_trial'
-  | 'forbidden_zone';
+  | 'forbidden_zone'
+  | 'restricted_reference';
 
 export interface MapSubArea {
   id: string;
@@ -610,11 +625,28 @@ export interface MapSubArea {
   summary: string;
 }
 
+export interface MapUnlockBranchCondition {
+  prereqMapIds?: string[];
+  minRealmIndex?: number;
+  defeatBossId?: string;
+  completeQuestId?: string;
+  requireImmortal?: boolean;
+  requiredEraId?: WorldEraId;
+  requiredExplorationMapId?: string;
+  requiredPlotFlags?: string[];
+}
+
 export interface MapDefinition {
   id: string;
   name: string;
   type: 'safe' | 'adventure';
   zoneType?: MapZoneType;
+  /** Read-only restricted reference region (e.g. XI-M17): blocks combat, gathering & auto-farm */
+  restrictedReference?: boolean;
+  /** Origin classification per Stage XI-6/XI-17 */
+  sourceOrigin?: 'canon_confirmed' | 'canon_expanded' | 'game_original' | 'restricted_reference';
+  /** Volume 11 primary chapter association (1..5) */
+  chapterGroup?: 1 | 2 | 3 | 4 | 5;
   stage: GameStage;
   dangerLevel: number;
   recommendedRealmIndex: number;
@@ -635,6 +667,8 @@ export interface MapDefinition {
     requiredEraId?: WorldEraId;
     requiredExplorationMapId?: string;
     requiredPlotFlags?: string[];
+    /** Optional OR unlock branches (all top-level AND conditions + at least one branch satisfied) */
+    anyOfConditions?: MapUnlockBranchCondition[];
   };
   gatheringIds?: string[];
   specialResources: string[];
@@ -736,9 +770,36 @@ export interface QuestDefinition {
   giverNpcId: string;
   description: string;
   prereqQuestId?: string;
+  /** Optional multi-prerequisite quests (all must be 'claimed') */
+  prereqQuestIds?: string[];
+  /** Optional required plot flags before quest can be accepted/auto-offered */
+  requiredPlotFlags?: string[];
+  /** Optional target map ID that must be unlocked before accepting the quest */
+  requiredMapId?: string;
+  /** Optional structured map exploration percentage / normal rounds prerequisite */
+  requiredMapExploration?: {
+    mapId: string;
+    minMapExplorationPct?: number;
+    minNormalExplorationRounds?: number;
+  };
+  /** Optional Volume 11 five-civilization tier gate (minCivs: 1..5 integer, minTier: 1|2) */
+  requiredCivTierCount?: {
+    minCivs: number;
+    minTier: number;
+  };
+  /** Optional volume chapter index (1..5 for Volume 11) */
+  chapter?: number;
+  /** Optional stage code (e.g. 'Ch1-01', 'XI-E01') */
+  stageCode?: string;
   reqRealmIndex?: number;
   modId?: ModPackId;
   isOriginalExtension?: boolean;
+  summaryBrief?: string;
+  backgroundLore?: string;
+  completionHint?: string;
+  settlementText?: string;
+  stageCutscene?: string;
+  stageDialogues?: { npcId: string; stepLabel: string; lines: string[] }[];
   objectives: QuestObjective[];
   rewards: {
     copper?: number;
@@ -859,6 +920,7 @@ export interface AchievementDefinition {
   conditionText: string;
   rewardCopper: number;
   rewardAttrPoints: number;
+  modId?: ModPackId;
 }
 
 export type ActiveActivity =
@@ -1059,6 +1121,15 @@ export interface HistoricalClueDefinition {
   rewardCultivationXp: number;
   /** If true, inspecting while underpowered triggers overwhelming aura-pressure retreat */
   pressureCharacterId?: string;
+  modId?: ModPackId;
+  originalEvidence?: string;
+  initialInterpretation?: string;
+  confidenceLevel?: string;
+  unresolvedQuestions?: string[];
+  directRecord?: string;
+  indirectEvidence?: string;
+  historicalInference?: string;
+  unknownInfo?: string;
 }
 
 export interface WorldEraDefinition {
@@ -1190,7 +1261,16 @@ export interface ExplorationNodeDefinition {
   requiredNodes?: string[];
   minRealmIndex?: number;
   requiredFlags?: string[];
+  /** Optional prerequisite quests that must be in 'claimed' state */
+  requiredQuestsClaimed?: string[];
+  /** Optional structured map exploration percentage / normal rounds prerequisite */
+  requiredMapExploration?: {
+    mapId: string;
+    minMapExplorationPct?: number;
+    minNormalExplorationRounds?: number;
+  };
   requiredKills?: { monsterId: string; count: number };
+  requiredDefeatedBossId?: string;
   requiredItems?: { itemId: string; count: number; consume?: boolean }[];
   suggestedSkillId?: SkillId;
   requireOnMap?: boolean;
@@ -3491,6 +3571,60 @@ export interface AboveHeavensLogEntry {
   message: string;
 }
 
+export interface XiHistoricalClueRevision {
+  stageCode: string;
+  note: string;
+  confidence: string;
+  source?: string;
+  recordedAt: number;
+}
+
+export type XiAnomalyType = 'environment' | 'spatial' | 'historical' | 'biological' | 'causal' | 'sealing';
+export type XiAnomalyStrategy = 'purify' | 'seal' | 'suppress' | 'study' | 'bypass';
+
+export interface XiAnomalyObservationRecord {
+  anomalyId: string;
+  anomalyType: XiAnomalyType;
+  mapId: string;
+  tierReached: 1 | 2 | 3;
+  handlingStrategy?: XiAnomalyStrategy;
+  routeMode?: 'm04_field' | 'm02_remote' | 'm14_archive' | 'm14_mirror_ridge';
+  updatedAt: number;
+}
+
+export interface XiFacilityRestorationEntry {
+  facilityId: string;
+  mapId: string;
+  stage: number;
+  maxStage: number;
+  restoredAt?: number;
+}
+
+export type XiCivilizationKey = 'forging' | 'formation' | 'cultivation' | 'life' | 'observation';
+
+export interface XiCivilizationProgressEntry {
+  indexUnlocked: boolean;
+  researchPoints: number;
+  discoveredNodeIds: string[];
+}
+
+export type XiRelicCategory = 'ancient' | 'treasure' | 'divine';
+
+export interface XiEraRelicRecord {
+  itemId: string;
+  code: string;
+  category: XiRelicCategory;
+  acquiredAt: number;
+  sourceId: string;
+}
+
+export interface XiCrossMapChainRecord {
+  chainId: string;
+  completedStations: string[];
+  firstCompletedAt?: number;
+  repeatClears: number;
+}
+
 export interface AboveHeavensState {
   enteredAt: number | null;
   currentChapter: number;
@@ -3511,6 +3645,45 @@ export interface AboveHeavensState {
   v11SourceEssence: number;
   v11PurchasedShopCounts: Record<string, number>;
   v11ClearedHiddenGap: boolean;
+  /** Recorded Stage XI-12 key event IDs (XI-E01..XI-E16) */
+  xiKeyEvents?: string[];
+  /** Append-only historical clue revision layers (never deletes original evidence) */
+  xiClueRevisions?: Record<string, XiHistoricalClueRevision[]>;
+  /** Verified cross-map clue comparisons & synthesis records */
+  xiVerifiedClueCompares?: string[];
+  /** Multi-layer anomaly observation & strategy records (isolated from offline corruption timers) */
+  xiAnomalyRecords?: Record<string, XiAnomalyObservationRecord>;
+  /** Independent ancient facility restoration progress (separate from v11RegionPurification) */
+  xiFacilityRestorations?: Record<string, XiFacilityRestorationEntry>;
+  /** Independent five-civilization parallel research indices (non-mutually-exclusive, non-blocking) */
+  xiCivilizationProgress?: Record<XiCivilizationKey, XiCivilizationProgressEntry>;
+  /** Whether read-only peripheral observation on XI-M17 was logged (never opens core) */
+  observedM17Peripheral?: boolean;
+  /** Four independent traceable Ch5 endgame prerequisite completion flags */
+  xiEndgamePrerequisites?: {
+    historyTotalReview: boolean;
+    crossRegionAnomalyComparison: boolean;
+    ancientObservationSystemRestored: boolean;
+    sourceInvestigationConclusion: boolean;
+  };
+  /** Whether boss_xi_plateau_nameless_projection has been defeated cleanly online */
+  xiNamelessProjectionDefeated?: boolean;
+  /** Single-time idempotent coordinate manifestation record for XI-E16 */
+  xiCoordinateManifestation?: {
+    resultId: 'result_xi_e16_weird_plateau_coordinates';
+    manifestedAt: number;
+    questId: 'q_v11_ch5_08_source_coordinates';
+    nodeId: 'node_xi_m16_manifest_plateau_coords';
+    projectionDefeated: true;
+  };
+  /** Decoupled permanent archive of acquired 54 Volume 11 Era Relics (never removed on inventory/sort/migration) */
+  xiEraRelics?: Record<string, XiEraRelicRecord>;
+  /** Data-driven tracking of 8 cross-map exploration chains (XI-X01..XI-X08) */
+  xiCrossMapChains?: Record<string, XiCrossMapChainRecord>;
+  /** Mod-isolated Volume 11 collection achievements (zero leak into vanilla state.achievements) */
+  xiCollectionAchievements?: string[];
+  /** Mod-isolated completed valid normal exploration rounds per V11 mapId (e.g., M14 rounds for XI-S23) */
+  xiNormalExplorationRounds?: Record<string, number>;
   /** Canon boundary invariant: V11 only performs local sealing; never challenges/kills/rewrites canon ultimate true bodies */
   canonUltimateTrueBodiesUntouched: true;
   lastActionNote: string;
@@ -3538,6 +3711,7 @@ export interface ModPackSaveBucket {
   modTalents?: Record<string, TalentProgress>;
   modBossRespawns?: Record<string, number>;
   unlockedModMaps?: string[];
+  modCodexItems?: string[];
   lastActiveMapId?: string;
   updatedAt?: number;
   savedAt?: number;

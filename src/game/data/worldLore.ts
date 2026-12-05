@@ -12,6 +12,7 @@ import { VOLUME7_CLUES, VOLUME7_LEGEND_CHARACTERS } from './battlefieldData';
 import { VOLUME8_CLUES, VOLUME8_LEGEND_CHARACTERS } from './immortalDomainWorldData';
 import { VOLUME9_CLUES, VOLUME9_LEGEND_CHARACTERS } from './seaOfRealmsWorldData';
 import { VOLUME10_CLUES, VOLUME10_LEGEND_CHARACTERS } from './ultimateAncientLandWorldData';
+import { VOLUME11_HISTORICAL_CLUES } from './aboveHeavensWorldData';
 
 export const WORLD_ERAS: WorldEraDefinition[] = [
   {
@@ -340,6 +341,7 @@ export const HISTORICAL_CLUES: HistoricalClueDefinition[] = [
   ...VOLUME8_CLUES,
   ...VOLUME9_CLUES,
   ...VOLUME10_CLUES,
+  ...VOLUME11_HISTORICAL_CLUES,
 ];
 
 export const HISTORICAL_CLUE_MAP: Record<string, HistoricalClueDefinition> = Object.fromEntries(

@@ -1,4 +1,4 @@
-import { V11_SAFE_HUB_MAP_ID } from '../data/aboveHeavensSystemsData';
+import { V11_SAFE_HUB_MAP_ID, XI_PROJECTION_BOSS_ID } from '../data/aboveHeavensSystemsData';
 import { BOSS_CATEGORY_TO_MARROW_ID } from '../data/ascensionGearChainData';
 import { ITEMS, RARITY_META } from '../data/items';
 import { MAPS, MONSTERS } from '../data/maps';
@@ -41,9 +41,11 @@ import { addSkillXp, getWeaponSkillId } from './skillSystem';
 import { computeDerivedStats } from './statsSystem';
 import { advanceTalentsComprehensionOnKill, grantTalentFromDrop } from './talentsSystem';
 import { getKunpengActiveBonuses, syncTenFiendsProgress } from './tenFiendsSystem';
-import { recordV11CombatVictory } from './aboveHeavensSystem';
+import { canChallengeXiNamelessProjection, recordV11CombatVictory } from './aboveHeavensSystem';
 import {
+  applyV11HardMaxHitCap,
   applyV11PhaseDamageCompression,
+  clampMonsterCritDmgReduction,
   computeV11WeirdDamageMultiplier,
   getV11CorruptionDamageTakenMult,
 } from './v11CombatBalance';
@@ -73,6 +75,7 @@ function formatRespawnShort(seconds: number): string {
  * extending elite & boss respawn timers in active gameplay.
  */
 export function getEffectiveRespawnSec(monster: MonsterDefinition): number {
+  if (monster.isProjectionOnly) return 0;
   const raw = monster.respawnSec ?? 0;
   if (monster.tier === 'elite') {
     const base = raw > 0 ? raw : 60;
@@ -96,6 +99,12 @@ export function checkBossAvailability(
   if (monster.modId && !isModEnabled(state, monster.modId)) {
     return { available: false, reason: '该敌人属于未启用的 Mod 扩展包。' };
   }
+  if (monster.id === XI_PROJECTION_BOSS_ID || monster.isProjectionOnly) {
+    const auth = canChallengeXiNamelessProjection(state);
+    if (!auth.ok) {
+      return { available: false, reason: auth.reason };
+    }
+  }
   if (monster.prereqBossId && !state.defeatedBosses.includes(monster.prereqBossId)) {
     const prevName =
       getDisplayMonster(state, monster.prereqBossId)?.name ??
@@ -114,6 +123,18 @@ export function checkBossAvailability(
       return {
         available: false,
         reason: `尚有 ${missing.length} 尊前置守关首领未伏诛（下一尊：【${nextName}】）！`,
+      };
+    }
+  }
+  if (monster.requiredPlotFlags && monster.requiredPlotFlags.length > 0) {
+    const plotFlags = state.lore?.plotFlags ?? [];
+    const missingFlags = monster.requiredPlotFlags.filter((f) => !plotFlags.includes(f));
+    if (missingFlags.length > 0) {
+      const targetName = getDisplayMonster(state, monster.id)?.name ?? monster.name;
+      const missingLabel = monster.requiredPlotFlagLabels?.[missingFlags[0]] ?? missingFlags[0];
+      return {
+        available: false,
+        reason: `尚有 ${missingFlags.length} 项前置调查条件未达成（缺失：【${missingLabel}】），暂无法挑战【${targetName}】！`,
       };
     }
   }
@@ -177,7 +198,9 @@ export function resolveCombatDefeatRetreatTarget(
   }
 
   const firstSafe =
-    Object.values(mapRegistry).find((m) => m.type === 'safe') ?? Object.values(mapRegistry)[0];
+    Object.values(mapRegistry).find(
+      (m) => m.type === 'safe' && !m.restrictedReference && m.zoneType !== 'restricted_reference'
+    ) ?? Object.values(mapRegistry)[0];
   return {
     mapId: firstSafe ? firstSafe.id : 'novice_village',
     mapName: firstSafe ? firstSafe.name : '青溪新手村',
@@ -223,6 +246,12 @@ export function startCombatActivity(
   }
   if (!state.unlockedMaps.includes(mapId)) {
     return { ok: false, reason: '尚未解锁该冒险地图。' };
+  }
+  if (map.restrictedReference || map.zoneType === 'restricted_reference') {
+    return {
+      ok: false,
+      reason: `【${map.name}】为受限参照区域，仅支持外围只读观测，严禁战斗或挂机刷怪！`,
+    };
   }
   const avail = checkBossAvailability(state, monster);
   if (!avail.available) {
@@ -311,7 +340,9 @@ function pickNextMonsterInMap(
   rng: () => number
 ): MonsterDefinition | null {
   const cb = ensureCombatBuildState(state);
-  const visible = getVisibleMonsters(state, mapId).filter((m) => checkBossAvailability(state, m).available);
+  const visible = getVisibleMonsters(state, mapId).filter(
+    (m) => !m.excludeFromRandomMapPool && checkBossAvailability(state, m).available
+  );
   if (cb.strategy.targetPriority !== 'normal_first' || cb.strategy.autoChallengeBoss) {
     const picked = pickStrategyTargetMonster(state, visible, rng);
     if (picked) return picked;
@@ -335,6 +366,14 @@ export function tickCombat(
 ): { playerHit: boolean; monsterHit: boolean; killed: boolean } {
   const result = { playerHit: false, monsterHit: false, killed: false };
   if (state.activity.type !== 'combat') return result;
+  const activeCombatMap = MAPS[state.activity.mapId];
+  if (activeCombatMap?.restrictedReference || activeCombatMap?.zoneType === 'restricted_reference') {
+    state.activity = { type: 'idle' };
+    state.combat.activeMonsterId = null;
+    state.combat.bossPhaseState = undefined;
+    state.combat.daoRuntime = undefined;
+    return result;
+  }
 
   tickCombatBuffs(state, dt);
   const stats = computeDerivedStats(state);
@@ -635,7 +674,7 @@ export function tickCombat(
           ? Math.min(0.9, stats.critRate + stats.spellCrit * 0.6)
           : stats.critRate;
       let isCrit = !hasNoCrit && rng() < effectiveCritRate;
-      const rawCritRed = Math.max(0, Math.min(0.95, monster.critDmgReduction ?? 0));
+      const rawCritRed = clampMonsterCritDmgReduction(monster);
       const critReduction = hasDao ? rawCritRed * (1 - (stats.daoIgnoreCritRed ?? 0)) : rawCritRed;
       let effectiveCritMult = 1 + Math.max(0, stats.critDmg - 1) * (1 - critReduction);
 
@@ -724,9 +763,10 @@ export function tickCombat(
 
       let dealtForLeech = finalDmg;
       if (isMultiPhase && state.combat.bossPhaseState) {
+        const compressed = applyV11PhaseDamageCompression(finalDmg, monster);
         const compressedDmg = Math.max(
           1,
-          Math.round(applyV11PhaseDamageCompression(finalDmg, monster))
+          Math.round(applyV11HardMaxHitCap(compressed, monster))
         );
         const pRes = applyDamageWithPhaseLocks(
           monster,
@@ -783,11 +823,13 @@ export function tickCombat(
           }
         }
       } else {
-        state.combat.monsterHp = Math.max(0, state.combat.monsterHp - finalDmg);
+        const cappedFinalDmg = Math.max(1, Math.round(applyV11HardMaxHitCap(finalDmg, monster)));
+        dealtForLeech = cappedFinalDmg;
+        state.combat.monsterHp = Math.max(0, state.combat.monsterHp - cappedFinalDmg);
         state.combat.lastDamageText =
           tags.length > 0
-            ? `${tags.join('·')} -${formatCompactCn(finalDmg)}`
-            : `-${formatCompactCn(finalDmg)}`;
+            ? `${tags.join('·')} -${formatCompactCn(cappedFinalDmg)}`
+            : `-${formatCompactCn(cappedFinalDmg)}`;
         const elTag =
           elCalc.relation === 'overcome' && attackElement
             ? `（${ELEMENT_LABELS[attackElement].name}克制${resonanceTag}）`
@@ -796,7 +838,7 @@ export function tickCombat(
         appendLog(
           state,
           'combat',
-          `你${moveLabel}命中 ${monster.name}${elTag}，造成 ${formatCompactCn(finalDmg)} 点${tags.length > 0 ? tags.join('/') : ''}伤害。`,
+          `你${moveLabel}命中 ${monster.name}${elTag}，造成 ${formatCompactCn(cappedFinalDmg)} 点${tags.length > 0 ? tags.join('/') : ''}伤害。`,
           isCrit || executeTriggered ? 'cinnabar' : comboTriggered ? 'gold' : undefined
         );
       }
@@ -891,11 +933,14 @@ export function tickCombat(
         if (hasDaoKeystone(stats, 'agility_dodge_3x240_strike')) {
           daoRt.dodgeCounter += 1;
           if (daoRt.dodgeCounter % DAO_KS.dodgeStrikeEvery === 0) {
-            const strikeDmg = Math.max(1, Math.round(stats.atk * DAO_KS.dodgeStrikeMult));
+            const strikeDmg = Math.max(
+              1,
+              Math.round(applyV11HardMaxHitCap(Math.round(stats.atk * DAO_KS.dodgeStrikeMult), monster))
+            );
             if (isMultiPhase && state.combat.bossPhaseState) {
               const compressed = Math.max(
                 1,
-                Math.round(applyV11PhaseDamageCompression(strikeDmg, monster))
+                Math.round(applyV11HardMaxHitCap(applyV11PhaseDamageCompression(strikeDmg, monster), monster))
               );
               const sRes = applyDamageWithPhaseLocks(
                 monster,
@@ -930,11 +975,19 @@ export function tickCombat(
       const kpBonus = getKunpengActiveBonuses(state);
       if (kpBonus.hasDodgeCounter || stats.activeStyleId === 'agility') {
         const counterMult = kpBonus.hasDodgeCounter ? 0.85 : 0.45;
-        const counterHit = Math.max(1, Math.round(Math.max(1, stats.atk - effBossStats.def * 0.45) * counterMult));
+        const counterHit = Math.max(
+          1,
+          Math.round(
+            applyV11HardMaxHitCap(
+              Math.max(1, Math.round(Math.max(1, stats.atk - effBossStats.def * 0.45) * counterMult)),
+              monster
+            )
+          )
+        );
         if (isMultiPhase && state.combat.bossPhaseState) {
           const compressedCounter = Math.max(
             1,
-            Math.round(applyV11PhaseDamageCompression(counterHit, monster))
+            Math.round(applyV11HardMaxHitCap(applyV11PhaseDamageCompression(counterHit, monster), monster))
           );
           const cRes = applyDamageWithPhaseLocks(monster, state.combat.bossPhaseState, state.combat.monsterHp, compressedCounter);
           state.combat.monsterHp = cRes.nextMonsterHp;
@@ -1000,12 +1053,20 @@ export function tickCombat(
       if (hasDao && state.currentHp > 0 && hasDaoKeystone(stats, 'body_no_crit_30hp_reflect')) {
         const reflectDmg = Math.max(
           1,
-          Math.round(Math.min(stats.maxHp * DAO_KS.bodyReflectPctMaxHp, stats.atk * DAO_KS.bodyReflectAtkCap))
+          Math.round(
+            applyV11HardMaxHitCap(
+              Math.max(
+                1,
+                Math.round(Math.min(stats.maxHp * DAO_KS.bodyReflectPctMaxHp, stats.atk * DAO_KS.bodyReflectAtkCap))
+              ),
+              monster
+            )
+          )
         );
         if (isMultiPhase && state.combat.bossPhaseState) {
           const compressed = Math.max(
             1,
-            Math.round(applyV11PhaseDamageCompression(reflectDmg, monster))
+            Math.round(applyV11HardMaxHitCap(applyV11PhaseDamageCompression(reflectDmg, monster), monster))
           );
           const rRes = applyDamageWithPhaseLocks(
             monster,
@@ -1038,12 +1099,17 @@ export function tickCombat(
       if (state.currentHp > 0 && stats.counterDmg > 0) {
         const retal = Math.max(
           1,
-          Math.round((stats.def * 0.9 + stats.atk * 0.35) * stats.counterDmg)
+          Math.round(
+            applyV11HardMaxHitCap(
+              Math.max(1, Math.round((stats.def * 0.9 + stats.atk * 0.35) * stats.counterDmg)),
+              monster
+            )
+          )
         );
         if (isMultiPhase && state.combat.bossPhaseState) {
           const compressedRetal = Math.max(
             1,
-            Math.round(applyV11PhaseDamageCompression(retal, monster))
+            Math.round(applyV11HardMaxHitCap(applyV11PhaseDamageCompression(retal, monster), monster))
           );
           const rRes = applyDamageWithPhaseLocks(monster, state.combat.bossPhaseState, state.combat.monsterHp, compressedRetal);
           state.combat.monsterHp = rRes.nextMonsterHp;
@@ -1118,7 +1184,9 @@ function handleMonsterDefeated(
   state.combat.sessionKills += 1;
   state.combat.sessionXp += monster.xpReward;
   state.combat.sessionCopper += copper;
-  state.codex.monsters[monster.id] = (state.codex.monsters[monster.id] ?? 0) + 1;
+  if (!monster.excludeFromTrueBodyCodex) {
+    state.codex.monsters[monster.id] = (state.codex.monsters[monster.id] ?? 0) + 1;
+  }
 
   if (monster.tier === 'boss' && !state.defeatedBosses.includes(monster.id)) {
     state.defeatedBosses.push(monster.id);

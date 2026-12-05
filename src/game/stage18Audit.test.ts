@@ -326,7 +326,7 @@ test('Stage 18 Test 5: V11-R2 Protection, 15 Weird Entities Isolation & Entry Ga
 
   // R27 benchmark must stay separate from V11 boss values
   assert.ok(getRealmBenchmark(27).boss.hp > 1e19);
-  assert.equal(MAPS['v11_reflection_seal_domain'].unlockCondition?.minRealmIndex, 27);
+  assert.equal(MAPS['xi_m16_source_echo_land'].unlockCondition?.minRealmIndex, 27);
 });
 
 test('Stage 18.1 Test 6: R17 Proposal B + Boss Level Scaling (1+118%/125%) Differentiates Bosses & Remains Clearable at Legal R17 Cap', () => {

@@ -117,9 +117,9 @@ export const CombatView: React.FC<CombatViewProps> = ({
     ? selectedMapId
     : adventureMaps[0]?.id ?? 'bamboo_forest';
   const currentMap = getDisplayMap(state, safeSelectedMapId);
-  const mapMonsters = getVisibleMonsters(state, currentMap.id).map(
-    (mob) => getDisplayMonster(state, mob.id) ?? mob
-  );
+  const mapMonsters = getVisibleMonsters(state, currentMap.id)
+    .filter((mob) => !mob.excludeFromRandomMapPool)
+    .map((mob) => getDisplayMonster(state, mob.id) ?? mob);
 
   const isFighting = state.activity.type === 'combat';
   const activeMob =

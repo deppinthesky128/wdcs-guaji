@@ -36,7 +36,11 @@ import {
   getVisibleQuests,
   isModEnabled,
 } from '../game/systems/modSystem';
-import { canAcceptQuest } from '../game/systems/questSystem';
+import {
+  canAcceptQuest,
+  diagnoseMapQuestUnlockCondition,
+  getNpcQuestTalkActions,
+} from '../game/systems/questSystem';
 import { DerivedStats, GameState, MapZoneType } from '../game/types';
 
 interface WorldMapViewProps {
@@ -61,6 +65,10 @@ interface WorldMapViewProps {
     nodeId: string,
     kind: 'grant_item' | 'complete_dialogue' | 'handin_items'
   ) => { ok: boolean; message: string; dialogueText?: string };
+  onTalkQuestNpc?: (
+    npcId: string,
+    questId: string
+  ) => { ok: boolean; message: string; dialogueText?: string };
   onStartTimedExploration?: (nodeId: string) => { ok: boolean; message: string };
 }
 
@@ -70,6 +78,7 @@ const ZONE_TYPE_LABELS: Record<MapZoneType, string> = {
   secret_realm: '独立秘境区',
   historical_trial: '古史试炼区',
   forbidden_zone: '荒古禁区',
+  restricted_reference: '受限参照区域',
 };
 
 export const WorldMapView: React.FC<WorldMapViewProps> = ({
@@ -89,6 +98,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
   onClaimCharacterVisitQuest,
   onOpenExploration,
   onNpcExplorationAction,
+  onTalkQuestNpc,
   onStartTimedExploration,
 }) => {
   const [selectedMapId, setSelectedMapId] = useState<string>(state.currentMapId);
@@ -125,9 +135,9 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
   const selectedMap = getDisplayMap(state, safeMapId);
   const isUnlocked = state.unlockedMaps.includes(selectedMap.id);
   const npcs = getVisibleNpcs(state, selectedMap.id);
-  const monsters = getVisibleMonsters(state, selectedMap.id).map(
-    (mob) => getDisplayMonster(state, mob.id) ?? mob
-  );
+  const monsters = getVisibleMonsters(state, selectedMap.id)
+    .filter((mob) => !mob.excludeFromRandomMapPool)
+    .map((mob) => getDisplayMonster(state, mob.id) ?? mob);
   const visibleQuests = getVisibleQuests(state);
   const mapClues = pzModEnabled ? getMapClues(state, selectedMap.id) : [];
   const mapCharacters = pzModEnabled ? getMapAppearingCharacters(state, selectedMap.id) : [];
@@ -992,7 +1002,13 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                   onClick={() => {
                     setSelectedMapId(m.id);
                     setActiveNpcId(null);
-                    if (unlocked) onTravelMap(m.id);
+                    if (
+                      unlocked &&
+                      !m.restrictedReference &&
+                      m.zoneType !== 'restricted_reference'
+                    ) {
+                      onTravelMap(m.id);
+                    }
                   }}
                   className={`px-3 py-2 text-xs rounded-xs border text-left transition-colors cursor-pointer ${
                     active
@@ -1059,7 +1075,10 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                   {selectedMap.name}
                 </h2>
               </div>
-              {selectedMap.type === 'safe' && isUnlocked && (
+              {selectedMap.type === 'safe' &&
+                !selectedMap.restrictedReference &&
+                selectedMap.zoneType !== 'restricted_reference' &&
+                isUnlocked && (
                 <button
                   type="button"
                   onClick={onRestSafeZone}
@@ -1100,10 +1119,12 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                 ))}
               </div>
             )}
-            {v1Summary && onOpenExploration && (
+            {v1Summary && onOpenExploration && !selectedMap.restrictedReference && selectedMap.zoneType !== 'restricted_reference' && (
               <div className="mt-2 p-3 bg-[#181E28] border border-[#C9A96E]/30 rounded-xs flex flex-wrap items-center justify-between gap-2">
                 <div className="text-xs font-num text-[#D6CEBE]">
-                  {VOLUME7_MAP_CHAIN.includes(selectedMap.id)
+                  {VOLUME11_ALL_MAP_CHAIN.includes(selectedMap.id)
+                    ? '第十一卷上苍之上探索'
+                    : VOLUME7_MAP_CHAIN.includes(selectedMap.id)
                     ? '第七卷边荒烽火战区探索'
                     : VOLUME6_MAP_CHAIN.includes(selectedMap.id)
                       ? '第六卷异域王族探索'
@@ -1134,13 +1155,54 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
           {!isUnlocked ? (
             <div className="p-4 bg-[#1C1717] border border-[#B84A39]/35 rounded-xs text-sm text-[#E08A7C]">
               此区域尚未解锁。解锁要求：
-              {pzModEnabled &&
-              selectedMap.unlockCondition.requiredEraId &&
-              !state.lore.unlockedEras.includes(selectedMap.unlockCondition.requiredEraId)
-                ? `需先开启纪元【${WORLD_ERA_MAP[selectedMap.unlockCondition.requiredEraId]?.name}】并达到【${getRealmByIndex(selectedMap.unlockCondition.minRealmIndex ?? 0).fullName}】。`
-                : selectedMap.unlockCondition.requireImmortal && state.stage !== 'immortal'
-                  ? '需完成「破武入道」，觉醒五行灵根踏入炼气期。'
-                  : `境界达到【${getRealmByIndex(selectedMap.unlockCondition.minRealmIndex ?? 0).fullName}】。`}
+              {(() => {
+                const questDiag = diagnoseMapQuestUnlockCondition(state, selectedMap);
+                if (questDiag?.status === 'missing_quest_definition') {
+                  return `前置任务配置缺失（${questDiag.completeQuestId}），暂无法开放。`;
+                }
+                if (questDiag?.status === 'quest_not_claimed') {
+                  return `需先完成并领取任务【${questDiag.questTitle ?? questDiag.completeQuestId}】并达到【${getRealmByIndex(selectedMap.unlockCondition.minRealmIndex ?? 0).fullName}】。`;
+                }
+                if (
+                  pzModEnabled &&
+                  selectedMap.unlockCondition.requiredEraId &&
+                  !state.lore.unlockedEras.includes(selectedMap.unlockCondition.requiredEraId)
+                ) {
+                  return `需先开启纪元【${WORLD_ERA_MAP[selectedMap.unlockCondition.requiredEraId]?.name}】并达到【${getRealmByIndex(selectedMap.unlockCondition.minRealmIndex ?? 0).fullName}】。`;
+                }
+                if (selectedMap.unlockCondition.requireImmortal && state.stage !== 'immortal') {
+                  return '需完成「破武入道」，觉醒五行灵根踏入炼气期。';
+                }
+                if (
+                  selectedMap.unlockCondition.anyOfConditions &&
+                  selectedMap.unlockCondition.anyOfConditions.length > 0
+                ) {
+                  return `需达成任一前置解锁条件，并达到【${getRealmByIndex(selectedMap.unlockCondition.minRealmIndex ?? 0).fullName}】。`;
+                }
+                return `境界达到【${getRealmByIndex(selectedMap.unlockCondition.minRealmIndex ?? 0).fullName}】。`;
+              })()}
+            </div>
+          ) : selectedMap.restrictedReference || selectedMap.zoneType === 'restricted_reference' ? (
+            <div className="p-4 bg-[#18161E] border border-[#C9A96E]/35 rounded-xs space-y-2.5 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-semibold text-[#E2C896]">
+                  受限参照区域 · 外围只读观测模式
+                </span>
+                <span className="text-[#67B996] font-semibold">
+                  终极核心与原著真身封印完好
+                </span>
+              </div>
+              <p className="text-[#D6CEBE] leading-relaxed">
+                【{selectedMap.name}】独立于 16 张正式可玩地图之外，仅允许远距离外围观测、封印边界确认与历史已知事实查验。严禁发起任何战斗挑战、常规采集或离线挂机，亦永不解除
+                <code className="mx-1 text-[#E2C896]">aboveHeavensSealed</code> /
+                <code className="mx-1 text-[#E2C896]">ultimateCoreDeepSealed</code>。
+              </p>
+              <div className="text-[11px] text-[#8E8677]">
+                当前境界位格：{getRealmByIndex(state.realmIndex).fullName} · 历史观测状态：
+                {state.aboveHeavens?.observedM17Peripheral
+                  ? '已完成外围边界只读确认'
+                  : '只读参照状态（不可作为战斗驻留图）'}
+              </div>
             </div>
           ) : selectedMap.type === 'safe' ? (
             /* Safe Zone NPCs, Landmark Interactions & Shop Interface */
@@ -1150,6 +1212,8 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                 <div className="text-xs text-[#8E8677] font-medium">区域人物与古迹地标</div>
                 {npcs.map((npc) => {
                   const npcActions = pzModEnabled ? getNpcExplorationActions(state, npc.id) : [];
+                  const talkActions = getNpcQuestTalkActions(state, npc.id);
+                  const totalActions = npcActions.length + talkActions.length;
                   return (
                     <button
                       key={npc.id}
@@ -1166,11 +1230,11 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-sm font-semibold">{npc.name}</span>
-                        {npcActions.length > 0 && (
+                        {totalActions > 0 && (
                           <span className="px-1.5 py-0.5 text-[10px] font-semibold bg-[#C9A96E]/20 text-[#E2C896] border border-[#C9A96E]/40 rounded-xs shrink-0">
                             {npcActions.some((a) => a.timerRemainingSec !== undefined)
                               ? '观摩中'
-                              : `剧情×${npcActions.length}`}
+                              : `剧情×${totalActions}`}
                           </span>
                         )}
                       </div>
@@ -1353,6 +1417,54 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                             </div>
                           );
                         })}
+                      </div>
+                    );
+                  })()}
+
+                  {/* Active Quest Talk Interactions (bound strictly by questId) */}
+                  {(() => {
+                    const talkActions = getNpcQuestTalkActions(state, activeNpc.id);
+                    if (talkActions.length === 0) return null;
+                    return (
+                      <div className="space-y-2">
+                        <div className="text-xs font-semibold text-[#67B996] tracking-wider">
+                          任务交谈
+                        </div>
+                        {talkActions.map((act) => (
+                          <div
+                            key={`talk_${act.questId}`}
+                            className="p-3 bg-[#172022] border border-[#4C9A7A]/40 rounded-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
+                          >
+                            <div className="space-y-0.5">
+                              <div className="text-sm font-semibold text-[#F5EFE3]">
+                                {act.questTitle}
+                              </div>
+                              <div className="text-xs text-[#A8A090]">
+                                {act.targetName}（{act.current}/{act.required}）
+                              </div>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                if (state.currentMapId !== selectedMap.id) {
+                                  onTravelMap(selectedMap.id);
+                                }
+                                const res = onTalkQuestNpc?.(activeNpc.id, act.questId);
+                                if (res) {
+                                  setNpcDialogueReply({
+                                    npcId: activeNpc.id,
+                                    npcName: activeNpc.name,
+                                    text: res.dialogueText ?? res.message,
+                                    ok: res.ok,
+                                  });
+                                }
+                              }}
+                              className="px-3.5 py-1.5 bg-[#4C9A7A] hover:bg-[#5DAE8C] text-[#0D1114] text-xs font-semibold rounded-xs cursor-pointer whitespace-nowrap shrink-0"
+                            >
+                              交谈推进
+                            </button>
+                          </div>
+                        ))}
                       </div>
                     );
                   })()}
@@ -1541,6 +1653,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {npcs.map((npc) => {
                       const npcActions = pzModEnabled ? getNpcExplorationActions(state, npc.id) : [];
+                      const talkActions = getNpcQuestTalkActions(state, npc.id);
                       return (
                         <div
                           key={npc.id}
@@ -1563,6 +1676,45 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                               }`}
                             >
                               {npcDialogueReply.text}
+                            </div>
+                          )}
+                          {talkActions.length > 0 && (
+                            <div className="space-y-2 pt-1">
+                              {talkActions.map((act) => (
+                                <div
+                                  key={`adv_talk_${act.questId}`}
+                                  className="p-2.5 bg-[#141D1E] border border-[#4C9A7A]/40 rounded-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                                >
+                                  <div className="space-y-0.5">
+                                    <div className="text-xs font-semibold text-[#F5EFE3]">
+                                      {act.questTitle}
+                                    </div>
+                                    <div className="text-[11px] text-[#A8A090]">
+                                      {act.targetName}（{act.current}/{act.required}）
+                                    </div>
+                                  </div>
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      if (state.currentMapId !== selectedMap.id) {
+                                        onTravelMap(selectedMap.id);
+                                      }
+                                      const res = onTalkQuestNpc?.(npc.id, act.questId);
+                                      if (res) {
+                                        setNpcDialogueReply({
+                                          npcId: npc.id,
+                                          npcName: npc.name,
+                                          text: res.dialogueText ?? res.message,
+                                          ok: res.ok,
+                                        });
+                                      }
+                                    }}
+                                    className="px-3 py-1.5 text-xs font-semibold bg-[#4C9A7A] hover:bg-[#5DAE8C] text-[#0D1114] rounded-xs cursor-pointer whitespace-nowrap shrink-0"
+                                  >
+                                    交谈推进
+                                  </button>
+                                </div>
+                              ))}
                             </div>
                           )}
                           {npcActions.length > 0 && (

@@ -63,6 +63,34 @@ export function computeV11WeirdDamageMultiplier(
   return 1 + effective * (1 - resist);
 }
 
+export function clampMonsterCritDmgReduction(
+  monster?: Pick<MonsterDefinition, 'critDmgReduction' | 'isV11WeirdEntity'> | null
+): number {
+  const maxCap = monster?.isV11WeirdEntity ? 0.99 : 0.95;
+  return Math.max(0, Math.min(maxCap, safeFinite(monster?.critDmgReduction ?? 0, 0)));
+}
+
+/**
+ * Hard per-hit damage cap exclusively for entities declaring `v11HardMaxHitPct`
+ * (e.g. 0.035 = strictly capped at 3.5% of maxHp per hit).
+ */
+export function applyV11HardMaxHitCap(
+  damage: number,
+  monster?: Pick<MonsterDefinition, 'hp' | 'v11HardMaxHitPct'> | null
+): number {
+  if (!Number.isFinite(damage) || damage <= 0) return 0;
+  if (
+    !monster?.v11HardMaxHitPct ||
+    monster.v11HardMaxHitPct <= 0 ||
+    !Number.isFinite(monster.hp) ||
+    monster.hp <= 0
+  ) {
+    return damage;
+  }
+  const hardCap = Math.max(1, Math.round(monster.hp * monster.v11HardMaxHitPct));
+  return Math.min(damage, hardCap);
+}
+
 /**
  * Soft per-hit damage compression exclusively for V11 multi-phase Bosses that declare
  * `v11PhaseDamageCapPct`.

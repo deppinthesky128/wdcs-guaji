@@ -8,7 +8,9 @@ import {
   MonsterDefinition,
 } from '../types';
 import {
+  applyV11HardMaxHitCap,
   applyV11PhaseDamageCompression,
+  clampMonsterCritDmgReduction,
   computeExpectedActiveSkillMult,
   computeV11WeirdDamageMultiplier,
   getV11CorruptionDamageTakenMult,
@@ -257,7 +259,7 @@ export function simulateOfflineMultiPhaseBossEncounter(
   const simCapSec = Math.min(Math.max(1, maxDurationSec), 1800);
   const playerInterval = Math.max(0.35, 1 / Math.max(0.3, stats.attackSpeed));
   const v11WeirdMult = computeV11WeirdDamageMultiplier(stats.v11WeirdDmgBonus ?? 0, monster);
-  const critReduction = Math.max(0, Math.min(0.95, monster.critDmgReduction ?? 0));
+  const critReduction = clampMonsterCritDmgReduction(monster);
   const effectiveCritMult = 1 + Math.max(0, stats.critDmg - 1) * (1 - critReduction);
   const expectedCritMult = 1 + Math.max(0, Math.min(1, stats.critRate)) * (effectiveCritMult - 1);
   const comboWeight = stats.activeStyleId === 'sword' || stats.kunpengStage >= 4 ? 0.48 : 0.35;
@@ -370,7 +372,8 @@ export function simulateOfflineMultiPhaseBossEncounter(
         1,
         Math.round(baseMitigated * executeMult * expectedCritMult * expectedComboMult * effectiveHit)
       );
-      const hitDmg = Math.max(1, Math.round(applyV11PhaseDamageCompression(rawHitDmg, monster)));
+      const compressed = applyV11PhaseDamageCompression(rawHitDmg, monster);
+      const hitDmg = Math.max(1, Math.round(applyV11HardMaxHitCap(compressed, monster)));
       const dmgRes = applyDamageWithPhaseLocks(monster, runtime, monsterHp, hitDmg);
       monsterHp = dmgRes.nextMonsterHp;
 

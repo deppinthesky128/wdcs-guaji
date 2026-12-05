@@ -1,10 +1,17 @@
 import { EXPLORATION_NODE_MAP } from '../data/explorationData';
+import {
+  VOLUME11_KEY_EVENTS,
+  XI_COORDINATE_RESULT_ID,
+  XI_PROJECTION_BOSS_ID,
+} from '../data/aboveHeavensSystemsData';
 import { ITEMS } from '../data/items';
 import { MAPS, MONSTERS, NPCS } from '../data/maps';
 import { ACHIEVEMENTS, PETS, QUESTS, SECTS, TECHNIQUES } from '../data/techniques';
 import {
   CombatLogEntry,
   GameState,
+  MapDefinition,
+  MapUnlockBranchCondition,
   MonsterDefinition,
   PetInstance,
   PetXpMigrationRecord,
@@ -12,6 +19,7 @@ import {
 } from '../types';
 import { addItemToInventory, createUid, getItemCount } from './inventorySystem';
 import { getDisplayMap, isModEnabled, isTechniqueActive } from './modSystem';
+import { countXiCivilizationsAtLeastTier, isSafePlainObject } from './aboveHeavensSystem';
 import {
   addPetXp,
   comparePetXp,
@@ -129,6 +137,172 @@ export function grantPlayerXp(state: GameState, amount: number): number {
   return levelsGained;
 }
 
+export interface MapQuestUnlockDiagnostic {
+  mapId: string;
+  completeQuestId: string;
+  questFound: boolean;
+  questTitle?: string;
+  status: 'satisfied' | 'missing_quest_definition' | 'quest_not_claimed';
+}
+
+const warnedMissingMapCompleteQuestIds = new Set<string>();
+
+function diagnoseSingleQuestRequirement(
+  state: GameState,
+  mapId: string,
+  completeQuestId: string | undefined,
+  questsRegistry: readonly QuestDefinition[] = QUESTS
+): MapQuestUnlockDiagnostic | null {
+  if (!completeQuestId) return null;
+
+  const reqQuestDef = questsRegistry.find((q) => q.id === completeQuestId);
+  if (!reqQuestDef) {
+    return {
+      mapId,
+      completeQuestId,
+      questFound: false,
+      status: 'missing_quest_definition',
+    };
+  }
+
+  const claimed = state.quests[completeQuestId]?.status === 'claimed';
+  return {
+    mapId,
+    completeQuestId,
+    questFound: true,
+    questTitle: reqQuestDef.title,
+    status: claimed ? 'satisfied' : 'quest_not_claimed',
+  };
+}
+
+function isSingleMapQuestConditionSatisfied(
+  state: GameState,
+  mapId: string,
+  completeQuestId: string | undefined,
+  questsRegistry: readonly QuestDefinition[] = QUESTS
+): boolean {
+  if (!completeQuestId) return true;
+  const questDiag = diagnoseSingleQuestRequirement(state, mapId, completeQuestId, questsRegistry);
+  if (questDiag?.status === 'missing_quest_definition') {
+    const warnKey = `${mapId}:${completeQuestId}`;
+    if (!warnedMissingMapCompleteQuestIds.has(warnKey)) {
+      warnedMissingMapCompleteQuestIds.add(warnKey);
+      console.warn(
+        `[syncUnlockedMaps] Map "${mapId}" references missing completeQuestId "${completeQuestId}"; keeping condition locked (fail-closed).`
+      );
+    }
+    return false;
+  }
+  return questDiag?.status === 'satisfied';
+}
+
+function evaluateMapBranchCondition(
+  state: GameState,
+  mapId: string,
+  branch: MapUnlockBranchCondition,
+  modActive: boolean,
+  completedNodes: readonly string[],
+  plotFlags: readonly string[]
+): boolean {
+  const prereqMapsOk = (branch.prereqMapIds ?? []).every((prereqId) => {
+    const prerequisite = MAPS[prereqId];
+    if (prerequisite?.modId && !modActive) return true;
+    return state.unlockedMaps.includes(prereqId);
+  });
+  const realmOk = (branch.minRealmIndex ?? 0) <= state.realmIndex;
+  const bossOk = !branch.defeatBossId || state.defeatedBosses.includes(branch.defeatBossId);
+  const immortalOk = !branch.requireImmortal || state.stage === 'immortal';
+  const eraOk =
+    !branch.requiredEraId ||
+    (state.lore?.unlockedEras ?? ['mortal_jianghu']).includes(branch.requiredEraId);
+  const flagsOk =
+    !branch.requiredPlotFlags || branch.requiredPlotFlags.every((f) => plotFlags.includes(f));
+
+  let explorationOk = true;
+  if (branch.requiredExplorationMapId) {
+    if (!modActive) {
+      explorationOk = false;
+    } else {
+      const reqMainNodes = Object.values(EXPLORATION_NODE_MAP).filter(
+        (n) => n.mapId === branch.requiredExplorationMapId && n.category === 'main'
+      );
+      if (reqMainNodes.length > 0) {
+        explorationOk = reqMainNodes.every((n) => completedNodes.includes(n.id));
+      }
+    }
+  }
+
+  const questOk = isSingleMapQuestConditionSatisfied(state, mapId, branch.completeQuestId);
+
+  return (
+    prereqMapsOk &&
+    realmOk &&
+    bossOk &&
+    immortalOk &&
+    eraOk &&
+    flagsOk &&
+    explorationOk &&
+    questOk
+  );
+}
+
+export function diagnoseMapQuestUnlockCondition(
+  state: GameState,
+  map: Pick<MapDefinition, 'id' | 'unlockCondition'>,
+  questsRegistry: readonly QuestDefinition[] = QUESTS
+): MapQuestUnlockDiagnostic | null {
+  return diagnoseSingleQuestRequirement(
+    state,
+    map.id,
+    map.unlockCondition.completeQuestId,
+    questsRegistry
+  );
+}
+
+export function auditMapCompleteQuestReferences(
+  mapsRegistry: Record<string, MapDefinition> = MAPS,
+  questsRegistry: readonly QuestDefinition[] = QUESTS
+): Array<{
+  mapId: string;
+  completeQuestId: string;
+  reason: 'missing_quest_definition' | 'vanilla_map_references_mod_quest';
+}> {
+  const questMap = new Map(questsRegistry.map((q) => [q.id, q]));
+  const issues: Array<{
+    mapId: string;
+    completeQuestId: string;
+    reason: 'missing_quest_definition' | 'vanilla_map_references_mod_quest';
+  }> = [];
+  for (const map of Object.values(mapsRegistry)) {
+    const questIdsToAudit: string[] = [];
+    if (map.unlockCondition.completeQuestId) {
+      questIdsToAudit.push(map.unlockCondition.completeQuestId);
+    }
+    for (const branch of map.unlockCondition.anyOfConditions ?? []) {
+      if (branch.completeQuestId) {
+        questIdsToAudit.push(branch.completeQuestId);
+      }
+    }
+    for (const reqQuestId of questIdsToAudit) {
+      const questDef = questMap.get(reqQuestId);
+      if (!questDef) {
+        issues.push({
+          mapId: map.id,
+          completeQuestId: reqQuestId,
+          reason: 'missing_quest_definition',
+        });
+      } else if (!map.modId && questDef.modId) {
+        issues.push({
+          mapId: map.id,
+          completeQuestId: reqQuestId,
+          reason: 'vanilla_map_references_mod_quest',
+        });
+      }
+    }
+  }
+  return issues;
+}
+
 export function syncUnlockedMaps(state: GameState): void {
   const modActive = isModEnabled(state, 'perfect_zhetian');
   const completedNodes = state.exploration?.completedNodes ?? [];
@@ -174,7 +348,25 @@ export function syncUnlockedMaps(state: GameState): void {
         }
       }
 
-      if (prereqMapsOk && realmOk && bossOk && immortalOk && eraOk && flagsOk && explorationOk) {
+      const questOk = isSingleMapQuestConditionSatisfied(state, map.id, cond.completeQuestId);
+      const anyOfOk =
+        !cond.anyOfConditions ||
+        cond.anyOfConditions.length === 0 ||
+        cond.anyOfConditions.some((branch) =>
+          evaluateMapBranchCondition(state, map.id, branch, modActive, completedNodes, plotFlags)
+        );
+
+      if (
+        prereqMapsOk &&
+        realmOk &&
+        bossOk &&
+        immortalOk &&
+        eraOk &&
+        flagsOk &&
+        explorationOk &&
+        questOk &&
+        anyOfOk
+      ) {
         state.unlockedMaps.push(map.id);
         if (state.exploration && !state.exploration.discoveredMaps.includes(map.id)) {
           state.exploration.discoveredMaps.push(map.id);
@@ -729,6 +921,129 @@ export function grantActivePetXp(
   };
 }
 
+function parseXiCivTierRequirement(
+  req: unknown
+): { minCivs: number; minTier: 1 | 2 } | null {
+  if (!isSafePlainObject(req)) return null;
+  try {
+    const keys = Reflect.ownKeys(req);
+    if (keys.length !== 2) return null;
+    for (const key of keys) {
+      if (key !== 'minCivs' && key !== 'minTier') return null;
+    }
+    if (!Object.prototype.hasOwnProperty.call(req, 'minCivs')) return null;
+    if (!Object.prototype.hasOwnProperty.call(req, 'minTier')) return null;
+
+    const minCivs = req.minCivs;
+    const minTier = req.minTier;
+    if (
+      typeof minCivs !== 'number' ||
+      !Number.isInteger(minCivs) ||
+      minCivs < 1 ||
+      minCivs > 5
+    ) {
+      return null;
+    }
+    if (minTier !== 1 && minTier !== 2) {
+      return null;
+    }
+    return { minCivs, minTier };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * L3a: Validates QuestDefinition.requiredCivTierCount with strict whitelist & fail-closed checks.
+ * Note: Strict field whitelist (`minCivs`, `minTier`) applies ONLY to this config object.
+ */
+export function isValidXiCivTierRequirement(
+  req: unknown
+): req is { minCivs: number; minTier: 1 | 2 } {
+  return parseXiCivTierRequirement(req) !== null;
+}
+
+export function formatXiCivTierRequirementHint(minCivs: number, minTier: 1 | 2): string {
+  const tierLabel = minTier === 2 ? '二阶' : '一阶';
+  const conditionText = minTier === 2 ? '已解锁且研究点≥60' : '已解锁且研究点≥0';
+  return `至少${minCivs}个文明达到${tierLabel}（${conditionText}）`;
+}
+
+export function getQuestAcceptLockHint(state: GameState, q: QuestDefinition): string {
+  let hasCivReq = false;
+  let rawCivReq: unknown;
+  try {
+    if ('requiredCivTierCount' in q) {
+      rawCivReq = q.requiredCivTierCount;
+      hasCivReq = rawCivReq !== undefined;
+    }
+  } catch {
+    return '文明门槛配置异常，暂不可接取';
+  }
+
+  let parsedCivReq: { minCivs: number; minTier: 1 | 2 } | null = null;
+  if (hasCivReq) {
+    parsedCivReq = parseXiCivTierRequirement(rawCivReq);
+    if (!parsedCivReq) {
+      return '文明门槛配置异常，暂不可接取';
+    }
+  }
+
+  const hasClaimedAllPrereqs =
+    (!q.prereqQuestId || state.quests[q.prereqQuestId]?.status === 'claimed') &&
+    (!q.prereqQuestIds || q.prereqQuestIds.every((pid) => state.quests[pid]?.status === 'claimed'));
+  if (!hasClaimedAllPrereqs) {
+    return '需先完成并领取前置任务奖励';
+  }
+  if ((q.reqRealmIndex ?? 0) > state.realmIndex) {
+    return '需提升境界后可接取';
+  }
+  if (q.requiredMapId && !state.unlockedMaps.includes(q.requiredMapId)) {
+    return '需先解锁对应地图后可接取';
+  }
+  const hasAllPlotFlags =
+    !q.requiredPlotFlags ||
+    q.requiredPlotFlags.every((fl) => (state.lore?.plotFlags ?? []).includes(fl));
+  if (!hasAllPlotFlags) {
+    return '需先触发前置关键剧情标记';
+  }
+  const expGate = q.requiredMapExploration;
+  if (expGate) {
+    if (
+      typeof expGate.minMapExplorationPct === 'number' &&
+      (state.exploration?.secretRealmProgress?.[expGate.mapId] ?? 0) < expGate.minMapExplorationPct
+    ) {
+      return `需将该地图探索度提升至 ${expGate.minMapExplorationPct}% 后可接取`;
+    }
+    if (
+      typeof expGate.minNormalExplorationRounds === 'number' &&
+      (!isModEnabled(state, 'perfect_zhetian') ||
+        (state.aboveHeavens?.xiNormalExplorationRounds?.[expGate.mapId] ?? 0) <
+          expGate.minNormalExplorationRounds)
+    ) {
+      return `需先完成至少 ${expGate.minNormalExplorationRounds} 轮有效常规探索`;
+    }
+  }
+  if (parsedCivReq) {
+    const matched = isModEnabled(state, 'perfect_zhetian')
+      ? countXiCivilizationsAtLeastTier(state, parsedCivReq.minTier)
+      : 0;
+    if (!isModEnabled(state, 'perfect_zhetian') || matched < parsedCivReq.minCivs) {
+      return formatXiCivTierRequirementHint(parsedCivReq.minCivs, parsedCivReq.minTier);
+    }
+  }
+  if (q.modId && !isModEnabled(state, q.modId)) {
+    return '需先启用对应 Mod 扩展包后可接取';
+  }
+  if (q.giverNpcId) {
+    const giverMapId = NPCS[q.giverNpcId]?.mapId;
+    if (giverMapId && !state.unlockedMaps.includes(giverMapId)) {
+      return '需先解锁对应地图后可接取';
+    }
+  }
+  return '';
+}
+
 export function canAcceptQuest(state: GameState, questId: string): boolean {
   const q = QUESTS.find((item) => item.id === questId);
   if (!q) return false;
@@ -737,7 +1052,54 @@ export function canAcceptQuest(state: GameState, questId: string): boolean {
   if (q.prereqQuestId && state.quests[q.prereqQuestId]?.status !== 'claimed') {
     return false;
   }
+  if (q.prereqQuestIds && q.prereqQuestIds.some((pid) => state.quests[pid]?.status !== 'claimed')) {
+    return false;
+  }
+  if (q.requiredPlotFlags && q.requiredPlotFlags.length > 0) {
+    const plotFlags = state.lore?.plotFlags ?? [];
+    if (q.requiredPlotFlags.some((flag) => !plotFlags.includes(flag))) {
+      return false;
+    }
+  }
   if ((q.reqRealmIndex ?? 0) > state.realmIndex) return false;
+  if (q.requiredMapId && !state.unlockedMaps.includes(q.requiredMapId)) {
+    return false;
+  }
+  if (q.requiredMapExploration) {
+    const { mapId, minMapExplorationPct, minNormalExplorationRounds } = q.requiredMapExploration;
+    if (typeof minMapExplorationPct === 'number') {
+      const pct = state.exploration?.secretRealmProgress?.[mapId] ?? 0;
+      if (!Number.isFinite(pct) || pct < minMapExplorationPct) {
+        return false;
+      }
+    }
+    if (typeof minNormalExplorationRounds === 'number') {
+      if (!isModEnabled(state, 'perfect_zhetian')) return false;
+      const rounds = state.aboveHeavens?.xiNormalExplorationRounds?.[mapId] ?? 0;
+      if (!Number.isFinite(rounds) || rounds < minNormalExplorationRounds) {
+        return false;
+      }
+    }
+  }
+  let hasCivReq = false;
+  let rawCivReq: unknown;
+  try {
+    if ('requiredCivTierCount' in q) {
+      rawCivReq = q.requiredCivTierCount;
+      hasCivReq = rawCivReq !== undefined;
+    }
+  } catch {
+    return false;
+  }
+  if (hasCivReq) {
+    const parsedCivReq = parseXiCivTierRequirement(rawCivReq);
+    if (!parsedCivReq) return false;
+    if (!isModEnabled(state, 'perfect_zhetian')) return false;
+    const matched = countXiCivilizationsAtLeastTier(state, parsedCivReq.minTier);
+    if (matched < parsedCivReq.minCivs) {
+      return false;
+    }
+  }
   if (q.giverNpcId) {
     const giverMapId = NPCS[q.giverNpcId]?.mapId;
     if (giverMapId && !state.unlockedMaps.includes(giverMapId)) {
@@ -783,6 +1145,132 @@ export function acceptQuest(
   return true;
 }
 
+export interface NpcQuestTalkActionItem {
+  questId: string;
+  questTitle: string;
+  targetName: string;
+  current: number;
+  required: number;
+}
+
+export function getNpcQuestTalkActions(
+  state: GameState,
+  npcId: string
+): NpcQuestTalkActionItem[] {
+  const npc = NPCS[npcId];
+  if (!npc) return [];
+  if (npc.modId && !isModEnabled(state, npc.modId)) return [];
+
+  const actions: NpcQuestTalkActionItem[] = [];
+  for (const q of QUESTS) {
+    if (q.modId && !isModEnabled(state, q.modId)) continue;
+    const entry = state.quests[q.id];
+    if (!entry || entry.status !== 'active') continue;
+    const talkIdx = q.objectives.findIndex(
+      (obj, idx) =>
+        obj.type === 'talk' && obj.targetId === npcId && (entry.progress[idx] ?? 0) < obj.required
+    );
+    if (talkIdx < 0) continue;
+    const obj = q.objectives[talkIdx];
+    actions.push({
+      questId: q.id,
+      questTitle: q.title,
+      targetName: obj.targetName,
+      current: entry.progress[talkIdx] ?? 0,
+      required: obj.required,
+    });
+  }
+  return actions;
+}
+
+export function interactNpcForQuest(
+  state: GameState,
+  npcId: string,
+  questId: string
+): { ok: boolean; advanced: boolean; message: string; dialogueText?: string } {
+  const npc = NPCS[npcId];
+  if (!npc) {
+    return { ok: false, advanced: false, message: '目标人物不存在。' };
+  }
+  if (npc.modId && !isModEnabled(state, npc.modId)) {
+    return { ok: false, advanced: false, message: '请先启用对应的 Mod 扩展包。' };
+  }
+  if (!state.unlockedMaps.includes(npc.mapId)) {
+    const mapName = getDisplayMap(state, npc.mapId).name;
+    return { ok: false, advanced: false, message: `尚未解锁【${mapName}】，无法与【${npc.name}】交谈。` };
+  }
+  if (state.currentMapId !== npc.mapId) {
+    const mapName = getDisplayMap(state, npc.mapId).name;
+    return {
+      ok: false,
+      advanced: false,
+      message: `请先前往【${mapName}】地图，再与【${npc.name}】进行任务交谈。`,
+    };
+  }
+
+  const def = QUESTS.find((q) => q.id === questId);
+  if (!def) {
+    return { ok: false, advanced: false, message: '指定任务不存在。' };
+  }
+  if (def.modId && !isModEnabled(state, def.modId)) {
+    return { ok: false, advanced: false, message: '该任务所属 Mod 扩展包尚未启用。' };
+  }
+
+  const entry = state.quests[questId];
+  if (!entry || entry.status !== 'active') {
+    return { ok: false, advanced: false, message: '该任务当前未处于进行中状态。' };
+  }
+
+  const hasRemainingTalk = def.objectives.some(
+    (obj, idx) =>
+      obj.type === 'talk' && obj.targetId === npcId && (entry.progress[idx] ?? 0) < obj.required
+  );
+  if (!hasRemainingTalk) {
+    return {
+      ok: false,
+      advanced: false,
+      message: `任务【${def.title}】当前无需继续与【${npc.name}】交谈。`,
+    };
+  }
+
+  notifyQuestEvent(state, { type: 'talk', npcId, questId });
+  if (questId === 'q_v11_ch1_01_enter_ember' && npcId === 'npc_v11_ning_wei') {
+    if (!state.lore.discoveredClues.includes('clue_xi_m01_ember_cataclysm')) {
+      state.lore.discoveredClues.push('clue_xi_m01_ember_cataclysm');
+    }
+    grantPlotFlag(state, 'flag_xi_clue_m01_ember');
+  } else if (
+    (questId === 'q_v11_ch2_01_lost_sky_city' || questId === 'q_v11_ch2_02_civilization_division') &&
+    npcId === 'npc_v11_ning_wei' &&
+    state.aboveHeavens
+  ) {
+    if (!state.aboveHeavens.xiCivilizationProgress) {
+      state.aboveHeavens.xiCivilizationProgress = {
+        forging: { indexUnlocked: false, researchPoints: 0, discoveredNodeIds: [] },
+        formation: { indexUnlocked: false, researchPoints: 0, discoveredNodeIds: [] },
+        cultivation: { indexUnlocked: false, researchPoints: 0, discoveredNodeIds: [] },
+        life: { indexUnlocked: false, researchPoints: 0, discoveredNodeIds: [] },
+        observation: { indexUnlocked: false, researchPoints: 0, discoveredNodeIds: [] },
+      };
+    }
+    for (const key of ['forging', 'formation', 'cultivation', 'life', 'observation'] as const) {
+      state.aboveHeavens.xiCivilizationProgress[key].indexUnlocked = true;
+    }
+    if (questId === 'q_v11_ch2_02_civilization_division') {
+      grantPlotFlag(state, 'flag_xi_ch2_five_civ_index_open');
+    }
+  }
+  const stageDialogue = def.stageDialogues?.find((d) => d.npcId === npcId);
+  const msg = `已与【${npc.name}】完成任务交谈（${def.title}）。`;
+  appendLog(state, 'quest', msg, 'jade');
+  return {
+    ok: true,
+    advanced: true,
+    message: msg,
+    dialogueText: stageDialogue ? stageDialogue.lines.join('\n') : npc.greeting,
+  };
+}
+
 export function notifyQuestEvent(
   state: GameState,
   event:
@@ -791,11 +1279,13 @@ export function notifyQuestEvent(
     | { type: 'craft'; skillId: string; itemId: string; count: number }
     | { type: 'equip'; slot: string }
     | { type: 'realm'; realmIndex: number }
+    | { type: 'talk'; npcId: string; questId?: string }
     | { type: 'explore'; nodeId: string }
     | { type: 'puzzle'; puzzleId: string }
 ): void {
   for (const q of QUESTS) {
     if (q.modId && !isModEnabled(state, q.modId)) continue;
+    if (event.type === 'talk' && event.questId && q.id !== event.questId) continue;
     const entry = state.quests[q.id];
     if (!entry || entry.status !== 'active') continue;
 
@@ -832,6 +1322,10 @@ export function notifyQuestEvent(
       } else if (event.type === 'realm' && obj.type === 'realm') {
         if (event.realmIndex >= Number(obj.targetId)) {
           entry.progress[idx] = obj.required;
+        }
+      } else if (event.type === 'talk' && obj.type === 'talk') {
+        if (obj.targetId === event.npcId) {
+          entry.progress[idx] = Math.min(obj.required, entry.progress[idx] + 1);
         }
       } else if (event.type === 'explore' && obj.type === 'explore') {
         if (obj.targetId === event.nodeId) {
@@ -937,6 +1431,56 @@ export function claimQuestReward(
   }
 
   appendLog(state, 'quest', `领取任务奖励：【${def.title}】完成！`, 'gold');
+  if (def.modId === 'perfect_zhetian' && state.aboveHeavens) {
+    const plotFlags = state.lore?.plotFlags ?? [];
+    const keySet = new Set(state.aboveHeavens.xiKeyEvents ?? []);
+    for (const ev of VOLUME11_KEY_EVENTS) {
+      if (plotFlags.includes(ev.plotFlag) || ev.linkedQuestId === def.id) {
+        keySet.add(ev.id);
+      }
+    }
+    state.aboveHeavens.xiKeyEvents = Array.from(keySet);
+    if (typeof def.chapter === 'number' && def.chapter > state.aboveHeavens.currentChapter) {
+      state.aboveHeavens.currentChapter = def.chapter;
+    }
+    if (plotFlags.includes('flag_xi_ch1_complete') && !state.aboveHeavens.completedChapters.includes(1)) {
+      state.aboveHeavens.completedChapters.push(1);
+    }
+    if (plotFlags.includes('flag_xi_ch2_complete') && !state.aboveHeavens.completedChapters.includes(2)) {
+      state.aboveHeavens.completedChapters.push(2);
+    }
+    if (plotFlags.includes('flag_xi_ch3_complete') && !state.aboveHeavens.completedChapters.includes(3)) {
+      state.aboveHeavens.completedChapters.push(3);
+    }
+    if (plotFlags.includes('flag_xi_ch4_complete') && !state.aboveHeavens.completedChapters.includes(4)) {
+      state.aboveHeavens.completedChapters.push(4);
+    }
+    if (plotFlags.includes('flag_v11_volume_completed') && !state.aboveHeavens.completedChapters.includes(5)) {
+      state.aboveHeavens.completedChapters.push(5);
+    }
+    if (def.chapter === 5) {
+      state.aboveHeavens.xiEndgamePrerequisites = {
+        historyTotalReview: plotFlags.includes('flag_xi_prep_history_audit'),
+        crossRegionAnomalyComparison: plotFlags.includes('flag_xi_prep_anomaly_matrix'),
+        ancientObservationSystemRestored: plotFlags.includes('flag_xi_prep_facility_restored'),
+        sourceInvestigationConclusion: plotFlags.includes('flag_xi_prep_source_conclusion'),
+      };
+      if (
+        def.id === 'q_v11_ch5_08_source_coordinates' &&
+        !state.aboveHeavens.xiCoordinateManifestation &&
+        state.defeatedBosses.includes(XI_PROJECTION_BOSS_ID)
+      ) {
+        state.aboveHeavens.xiCoordinateManifestation = {
+          resultId: XI_COORDINATE_RESULT_ID,
+          manifestedAt: Date.now(),
+          questId: 'q_v11_ch5_08_source_coordinates',
+          nodeId: 'node_xi_m16_manifest_plateau_coords',
+          projectionDefeated: true,
+        };
+      }
+    }
+    state.aboveHeavens.canonUltimateTrueBodiesUntouched = true;
+  }
   if (r.plotFlags && r.plotFlags.length > 0 && isModEnabled(state, 'perfect_zhetian')) {
     syncAllWorldLore(state);
   }
@@ -951,6 +1495,7 @@ export function claimQuestReward(
 export interface QuestDestination {
   tab: 'equipment' | 'combat' | 'skills' | 'crafting' | 'cultivation' | 'map' | 'exploration' | 'aboveHeavens';
   mapId?: string;
+  npcId?: string;
   mapLocked?: boolean;
   label: string;
   toast?: string;
@@ -978,6 +1523,30 @@ export function resolveQuestDestination(
       return { tab: 'crafting', label: '工坊制作' };
     case 'realm':
       return { tab: 'cultivation', label: '境界修炼' };
+    case 'talk': {
+      const npc = NPCS[obj.targetId];
+      const targetMapId = npc?.mapId;
+      const targetMap = targetMapId ? getDisplayMap(state, targetMapId) : undefined;
+      if (targetMapId && state.unlockedMaps.includes(targetMapId)) {
+        return {
+          tab: 'map',
+          mapId: targetMapId,
+          npcId: npc?.id,
+          mapLocked: false,
+          label: targetMap ? `前往交谈 · ${targetMap.name}` : '前往交谈',
+        };
+      }
+      return {
+        tab: 'map',
+        mapId: targetMapId,
+        npcId: npc?.id,
+        mapLocked: true,
+        label: '世界地图',
+        toast: targetMap
+          ? `目标区域【${targetMap.name}】尚未解锁，请先解锁后再前往与【${npc?.name ?? obj.targetId}】交谈。`
+          : '请前往世界地图查看目标人物所在区域。',
+      };
+    }
     case 'explore':
     case 'puzzle':
       return { tab: 'exploration', label: '古迹探索' };
@@ -987,6 +1556,14 @@ export function resolveQuestDestination(
         : { tab: 'exploration', label: '古迹探索' };
     case 'kill':
     case 'boss': {
+      if (obj.targetId === XI_PROJECTION_BOSS_ID) {
+        return {
+          tab: 'aboveHeavens',
+          mapId: 'xi_m16_source_echo_land',
+          mapLocked: !state.unlockedMaps.includes('xi_m16_source_echo_land'),
+          label: '终局投影挑战 · 上苍之上',
+        };
+      }
       const targetMapId =
         obj.targetId === 'any_bamboo'
           ? 'bamboo_forest'

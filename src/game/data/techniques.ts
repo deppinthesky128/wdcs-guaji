@@ -14,6 +14,7 @@ import { VOLUME7_QUESTS, VOLUME7_TECHNIQUES } from './battlefieldData';
 import { VOLUME8_QUESTS, VOLUME8_TECHNIQUES } from './immortalDomainWorldData';
 import { VOLUME9_QUESTS, VOLUME9_TECHNIQUES } from './seaOfRealmsWorldData';
 import { VOLUME10_QUESTS, VOLUME10_TECHNIQUES } from './ultimateAncientLandWorldData';
+import { VOLUME11_COLLECTION_ACHIEVEMENTS } from './aboveHeavensSystemsData';
 import { VOLUME11_QUESTS } from './aboveHeavensWorldData';
 
 export const TECHNIQUES: Record<string, TechniqueDefinition> = {
@@ -739,4 +740,5 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     rewardCopper: 5000,
     rewardAttrPoints: 15,
   },
+  ...VOLUME11_COLLECTION_ACHIEVEMENTS,
 ];

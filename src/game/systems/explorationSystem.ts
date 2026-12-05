@@ -30,6 +30,11 @@ import {
   PuzzleProgressEntry,
   SkillId,
 } from '../types';
+import {
+  ensureAboveHeavensState,
+  grantUniqueV11EraRelic,
+  syncXiCh1ExplorationSideEffects,
+} from './aboveHeavensSystem';
 import { syncAllWorldLore } from './characterAppearanceSystem';
 import {
   addItemToInventory,
@@ -170,8 +175,45 @@ export function isNodePrereqMet(
       missingReasons.push(`需先完成前置探索：【${depDef?.title ?? depId}】`);
     }
   }
+  for (const reqQid of node.requiredQuestsClaimed ?? []) {
+    if (state.quests?.[reqQid]?.status !== 'claimed') {
+      missingReasons.push(`需先完成并领取前置任务奖励：${reqQid}`);
+    }
+  }
+  if (node.requiredMapExploration) {
+    const { mapId, minMapExplorationPct, minNormalExplorationRounds } = node.requiredMapExploration;
+    const mapName = getDisplayMap(state, mapId).name;
+    if (typeof minMapExplorationPct === 'number') {
+      const pct = exp.secretRealmProgress?.[mapId] ?? 0;
+      if (!Number.isFinite(pct) || pct < minMapExplorationPct) {
+        missingReasons.push(
+          `需将【${mapName}】探索度提升至 ${minMapExplorationPct}% 以上（当前 ${Math.floor(pct * 100) / 100}%）`
+        );
+      }
+    }
+    if (typeof minNormalExplorationRounds === 'number') {
+      const rounds = isModEnabled(state, 'perfect_zhetian')
+        ? (state.aboveHeavens?.xiNormalExplorationRounds?.[mapId] ?? 0)
+        : 0;
+      if (!Number.isFinite(rounds) || rounds < minNormalExplorationRounds) {
+        missingReasons.push(
+          `需在【${mapName}】完成至少 ${minNormalExplorationRounds} 轮有效常规探索（当前 ${Math.max(0, Math.floor(rounds))}/${minNormalExplorationRounds} 轮）`
+        );
+      }
+    }
+  }
 
   if (!options?.ignoreItemsAndKills) {
+    if (
+      node.requiredDefeatedBossId &&
+      !state.defeatedBosses.includes(node.requiredDefeatedBossId)
+    ) {
+      const mobName =
+        getDisplayMonster(state, node.requiredDefeatedBossId)?.name ??
+        MONSTERS[node.requiredDefeatedBossId]?.name ??
+        node.requiredDefeatedBossId;
+      missingReasons.push(`需先在授权战斗中击败【${mobName}】`);
+    }
     // Non-repeatable kill gates check codex / defeatedBosses
     if (node.requiredKills && !node.repeatable) {
       const kills = state.codex.monsters[node.requiredKills.monsterId] ?? 0;
@@ -356,7 +398,8 @@ export function getMapExplorationStatus(
 
 function grantExplorationRewards(
   state: GameState,
-  rewards: ExplorationNodeDefinition['rewards']
+  rewards: ExplorationNodeDefinition['rewards'],
+  sourceNodeId = 'exploration_node'
 ): string[] {
   const parts: string[] = [];
   if (rewards.copper) {
@@ -372,6 +415,14 @@ function grantExplorationRewards(
     parts.push(`修为 +${rewards.cultivationXp}`);
   }
   for (const it of rewards.items ?? []) {
+    if (it.itemId.startsWith('relic_xi_')) {
+      const res = grantUniqueV11EraRelic(state, it.itemId, sourceNodeId);
+      if (res.granted) {
+        const dItem = getDisplayItem(state, it.itemId);
+        parts.push(`${dItem?.name ?? it.itemId}×1`);
+      }
+      continue;
+    }
     addItemToInventory(state, it.itemId, it.count);
     const dItem = getDisplayItem(state, it.itemId);
     parts.push(`${dItem?.name ?? it.itemId}×${it.count}`);
@@ -436,13 +487,21 @@ function finalizeNodeCompletion(
     exp.discoveredMaps.push(node.mapId);
   }
 
-  const rewardParts = grantExplorationRewards(state, node.rewards);
+  const rewardParts = grantExplorationRewards(state, node.rewards, node.id);
 
   const mapDef = MAPS[node.mapId];
-  if (mapDef && (mapDef.zoneType === 'secret_realm' || mapDef.zoneType === 'historical_trial')) {
+  const tracksRealmProgress =
+    mapDef &&
+    (mapDef.zoneType === 'secret_realm' ||
+      mapDef.zoneType === 'historical_trial' ||
+      node.mapId.startsWith('xi_m'));
+  if (tracksRealmProgress) {
     const nonRepeatableNodes = getMapExplorationNodes(node.mapId).filter(
       (n) => !n.repeatable && n.category !== 'repeatable'
     );
+    const hasMainNodes = nonRepeatableNodes.some((n) => n.category === 'main');
+    const step =
+      node.category === 'main' || (!hasMainNodes && node.category === 'side') ? 20 : 10;
     const doneNonRep = nonRepeatableNodes.filter((n) => exp.completedNodes.includes(n.id)).length;
     const normalizedPct =
       nonRepeatableNodes.length > 0
@@ -451,9 +510,95 @@ function finalizeNodeCompletion(
     const cur = exp.secretRealmProgress[node.mapId] ?? 0;
     exp.secretRealmProgress[node.mapId] = Math.min(
       100,
-      Math.max(normalizedPct, cur + (node.category === 'main' ? 20 : 10))
+      Math.max(normalizedPct, cur + step)
     );
   }
+
+  const XI_MAP_60_MILESTONES: Record<string, { itemId: string; flag: string }> = {
+    xi_m01_ember_wasteland: {
+      itemId: 'relic_xi_dv01_ash_patrol_lamp',
+      flag: 'flag_xi_relic_dv01_acquired',
+    },
+    xi_m02_crimson_coast: {
+      itemId: 'relic_xi_dv02_crimson_tide_pearl',
+      flag: 'flag_xi_relic_dv02_acquired',
+    },
+    xi_m03_ancient_palace_ruins: {
+      itemId: 'relic_xi_dv03_rune_shard',
+      flag: 'flag_xi_relic_dv03_acquired',
+    },
+    xi_m04_fractured_stone_plain: {
+      itemId: 'relic_xi_dv04_spatial_rift_nail',
+      flag: 'flag_xi_relic_dv04_acquired',
+    },
+    xi_m05_lost_sky_city: {
+      itemId: 'relic_xi_dv05_artisan_seal',
+      flag: 'flag_xi_relic_dv05_acquired',
+    },
+    xi_m06_wordless_stele_forest: {
+      itemId: 'relic_xi_dv06_stele_shadow_album',
+      flag: 'flag_xi_relic_dv06_acquired',
+    },
+    xi_m07_myriad_laws_ruins: {
+      itemId: 'relic_xi_dv07_myriad_laws_ring',
+      flag: 'flag_xi_relic_dv07_acquired',
+    },
+    xi_m08_silent_destruction_mts: {
+      itemId: 'relic_xi_dv08_silent_life_seed',
+      flag: 'flag_xi_relic_dv08_acquired',
+    },
+    xi_m09_ancient_altar: {
+      itemId: 'relic_xi_dv09_five_altar_key',
+      flag: 'flag_xi_relic_dv09_acquired',
+    },
+    xi_m10_broken_heaven_battlefield: {
+      itemId: 'relic_xi_dv10_broken_heaven_record',
+      flag: 'flag_xi_relic_dv10_acquired',
+    },
+    xi_m11_black_mist_border: {
+      itemId: 'relic_xi_dv11_black_mist_needle',
+      flag: 'flag_xi_relic_dv11_acquired',
+    },
+    xi_m12_myriad_bones_plain: {
+      itemId: 'relic_xi_dv12_myriad_bones_archive',
+      flag: 'flag_xi_relic_dv12_acquired',
+    },
+    xi_m13_eternal_silence_valley: {
+      itemId: 'relic_xi_dv13_silence_echo_core',
+      flag: 'flag_xi_relic_dv13_acquired',
+    },
+    xi_m14_beyond_shore_wilds: {
+      itemId: 'relic_xi_dv14_beyond_astrolabe',
+      flag: 'flag_xi_relic_dv14_acquired',
+    },
+    xi_m15_endless_ferry: {
+      itemId: 'relic_xi_dv15_endless_ferry_lamp',
+      flag: 'flag_xi_relic_dv15_acquired',
+    },
+    xi_m16_source_echo_land: {
+      itemId: 'relic_xi_dv16_source_echo_instrument',
+      flag: 'flag_xi_relic_dv16_acquired',
+    },
+  };
+  const milestone = XI_MAP_60_MILESTONES[node.mapId];
+  if (
+    milestone &&
+    (exp.secretRealmProgress[node.mapId] ?? 0) >= 60 &&
+    !state.lore.plotFlags.includes(milestone.flag)
+  ) {
+    grantPlotFlag(state, milestone.flag);
+    const grantRes = grantUniqueV11EraRelic(
+      state,
+      milestone.itemId,
+      `milestone_${node.mapId}`
+    );
+    if (grantRes.granted) {
+      const disp = getDisplayItem(state, milestone.itemId);
+      rewardParts.push(`${disp?.name ?? milestone.itemId}×1`);
+    }
+  }
+
+  syncXiCh1ExplorationSideEffects(state, node.id);
 
   if (VOLUME3_EIGHT_REGIONS_CHAIN.includes(node.mapId) && node.category === 'main' && node.actionType === 'combat_clear') {
     recordRegionalClear(state, node.mapId);
@@ -887,6 +1032,14 @@ export function startRepeatablePatrol(
   return { ok: true, message: msg };
 }
 
+function recordValidXiNormalExplorationRound(state: GameState, mapId: string): void {
+  if (!isModEnabled(state, 'perfect_zhetian')) return;
+  if (!mapId.startsWith('xi_m')) return;
+  const ah = ensureAboveHeavensState(state);
+  if (!ah.xiNormalExplorationRounds) ah.xiNormalExplorationRounds = {};
+  ah.xiNormalExplorationRounds[mapId] = (ah.xiNormalExplorationRounds[mapId] ?? 0) + 1;
+}
+
 export function claimRepeatablePatrol(
   state: GameState,
   nodeId: string,
@@ -921,6 +1074,9 @@ export function claimRepeatablePatrol(
   delete exp.activeRepeatableRuns![nodeId];
   const cdSec = node.cooldownSec ?? 1800;
   exp.repeatableCooldowns![nodeId] = now + cdSec * 1000;
+  if (node.category !== 'hidden') {
+    recordValidXiNormalExplorationRound(state, node.mapId);
+  }
 
   const mins = Math.round(cdSec / 60);
   return {
@@ -1418,6 +1574,7 @@ export function triggerSecretRealmEncounter(
 
   // Volume 11 Above Heavens
   if (VOLUME11_ALL_MAP_CHAIN.includes(mapId)) {
+    recordValidXiNormalExplorationRound(state, mapId);
     const pick = roll < 0.5 ? 'mat_v11_pure_jade_ash' : 'mat_v11_sky_gold_grain';
     addItemToInventory(state, pick, 2);
     state.cultivationXp += 1.2e15;

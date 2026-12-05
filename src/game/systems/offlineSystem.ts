@@ -1,4 +1,4 @@
-import { V11_SAFE_HUB_MAP_ID } from '../data/aboveHeavensSystemsData';
+import { V11_SAFE_HUB_MAP_ID, XI_PROJECTION_BOSS_ID } from '../data/aboveHeavensSystemsData';
 import { BOSS_CATEGORY_TO_MARROW_ID } from '../data/ascensionGearChainData';
 import { ITEMS } from '../data/items';
 import { MAPS, MONSTERS } from '../data/maps';
@@ -177,7 +177,13 @@ export function calculateAndApplyOfflineProgress(
   } else if (state.activity.type === 'gathering') {
     const currentActionId = state.activity.actionId;
     const action = GATHERING_ACTIONS.find((a) => a.id === currentActionId);
-    if (action && (!action.modId || isModEnabled(state, action.modId))) {
+    const gatherTargetMap = MAPS[action?.reqMapId ?? state.currentMapId];
+    if (
+      action &&
+      (!action.modId || isModEnabled(state, action.modId)) &&
+      !gatherTargetMap?.restrictedReference &&
+      gatherTargetMap?.zoneType !== 'restricted_reference'
+    ) {
       activitySummary = `${SKILLS[action.skillId].name}：${action.name}`;
       let effectiveGatherSec = durationSec;
       const gatherMapId = action.reqMapId ?? state.currentMapId;
@@ -370,6 +376,10 @@ export function calculateAndApplyOfflineProgress(
     if (
       monster &&
       mapUnlocked &&
+      !mapDef?.restrictedReference &&
+      mapDef?.zoneType !== 'restricted_reference' &&
+      !monster.isProjectionOnly &&
+      monster.id !== XI_PROJECTION_BOSS_ID &&
       (!monster.modId || isModEnabled(state, monster.modId)) &&
       (!mapDef?.modId || isModEnabled(state, mapDef.modId)) &&
       bossCheck.available
@@ -894,7 +904,9 @@ export function calculateAndApplyOfflineProgress(
         grantPlayerXp(state, xpGained);
         grantActivePetXpFromKill(state, monster, monster.xpReward, kills);
         state.statsTracker.totalKills += kills;
-        state.codex.monsters[monster.id] = (state.codex.monsters[monster.id] ?? 0) + kills;
+        if (!monster.excludeFromTrueBodyCodex) {
+          state.codex.monsters[monster.id] = (state.codex.monsters[monster.id] ?? 0) + kills;
+        }
 
         if (monster.tier === 'boss' && !state.defeatedBosses.includes(monster.id)) {
           state.defeatedBosses.push(monster.id);

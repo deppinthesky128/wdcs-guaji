@@ -96,6 +96,7 @@ const ZONE_LABELS: Record<MapZoneType, string> = {
   secret_realm: '限时/独立秘境',
   historical_trial: '古史高阶试炼区',
   forbidden_zone: '荒古生命禁区',
+  restricted_reference: '受限参照区域',
 };
 
 const PUZZLE_TYPE_LABELS: Record<PuzzleDefinition['type'], string> = {

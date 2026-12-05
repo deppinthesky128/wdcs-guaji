@@ -16,7 +16,11 @@ import {
 } from '../game/systems/modSystem';
 import { formatCompactCn } from '../game/format';
 import { formatPetXpCompact, getPetXpBigInt, getPetXpProgressBigInt } from '../game/systems/petXpSystem';
-import { canAcceptQuest, getPlayerPetMaxLevel } from '../game/systems/questSystem';
+import {
+  canAcceptQuest,
+  getPlayerPetMaxLevel,
+  getQuestAcceptLockHint,
+} from '../game/systems/questSystem';
 import { getTechniqueUpgradeCost } from '../game/systems/realmSystem';
 import {
   exportEncryptedSave,
@@ -192,12 +196,7 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
           {getVisibleQuests(state).map((q) => {
             const entry = state.quests[q.id];
             const canAccept = canAcceptQuest(state, q.id);
-            const lockHint =
-              q.prereqQuestId && state.quests[q.prereqQuestId]?.status !== 'claimed'
-                ? '需先完成前置任务'
-                : (q.reqRealmIndex ?? 0) > state.realmIndex
-                  ? '需提升境界后可接取'
-                  : '需先解锁对应地图后可接取';
+            const lockHint = !entry && !canAccept ? getQuestAcceptLockHint(state, q) : '';
             const typeLabel =
               q.type === 'main'
                 ? '主线'
@@ -438,7 +437,7 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
   }
 
   if (tab === 'codex') {
-    const visibleMonsters = getVisibleMonsters(state);
+    const visibleMonsters = getVisibleMonsters(state).filter((m) => !m.excludeFromTrueBodyCodex);
     const visibleItems = getVisibleItems(state);
     const totalMonsters = visibleMonsters.length;
     const discoveredMonsters = visibleMonsters.filter(
@@ -576,38 +575,59 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
         </section>
 
         {/* Achievements */}
-        <section className="p-5 bg-[#151921] border border-[#E8E2D5]/8 rounded-xs space-y-3">
-          <h2 className="font-serif-title text-base font-bold text-[#F5EFE3]">
-            江湖成就（{state.achievements.length} / {ACHIEVEMENTS.length}）
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {ACHIEVEMENTS.map((a) => {
-              const done = state.achievements.includes(a.id);
-              return (
-                <div
-                  key={a.id}
-                  className={`p-3 rounded-xs border flex items-center justify-between gap-3 ${
-                    done
-                      ? 'bg-[#18221D] border-[#4C9A7A]/40'
-                      : 'bg-[#191E28] border-[#E8E2D5]/6'
-                  }`}
-                >
-                  <div>
-                    <div className="text-sm font-semibold text-[#F5EFE3]">{a.title}</div>
-                    <div className="text-xs text-[#8E8677]">{a.conditionText}</div>
-                  </div>
-                  <span
-                    className={`text-xs font-semibold shrink-0 ${
-                      done ? 'text-[#67B996]' : 'text-[#706A5F]'
-                    }`}
-                  >
-                    {done ? '已达成' : `+${a.rewardAttrPoints}属性`}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </section>
+        {(() => {
+          const visibleAchs = ACHIEVEMENTS.filter((a) => !a.modId || isModEnabled(state, a.modId));
+          const isAchDone = (a: (typeof ACHIEVEMENTS)[number]) =>
+            a.modId === 'perfect_zhetian'
+              ? Boolean(state.aboveHeavens?.xiCollectionAchievements?.includes(a.id))
+              : state.achievements.includes(a.id);
+          const doneCount = visibleAchs.filter(isAchDone).length;
+          return (
+            <section className="p-5 bg-[#151921] border border-[#E8E2D5]/8 rounded-xs space-y-3">
+              <h2 className="font-serif-title text-base font-bold text-[#F5EFE3]">
+                江湖成就（{doneCount} / {visibleAchs.length}）
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {visibleAchs.map((a) => {
+                  const done = isAchDone(a);
+                  return (
+                    <div
+                      key={a.id}
+                      className={`p-3 rounded-xs border flex items-center justify-between gap-3 ${
+                        done
+                          ? 'bg-[#18221D] border-[#4C9A7A]/40'
+                          : 'bg-[#191E28] border-[#E8E2D5]/6'
+                      }`}
+                    >
+                      <div>
+                        <div className="text-sm font-semibold text-[#F5EFE3]">
+                          {a.title}
+                          {a.modId && (
+                            <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-xs bg-[#2C2418] text-[#D8B467] border border-[#D8B467]/30">
+                              上苍典藏
+                            </span>
+                          )}
+                        </div>
+                        <div className="text-xs text-[#8E8677]">{a.conditionText}</div>
+                      </div>
+                      <span
+                        className={`text-xs font-semibold shrink-0 ${
+                          done ? 'text-[#67B996]' : 'text-[#706A5F]'
+                        }`}
+                      >
+                        {done
+                          ? '已达成'
+                          : a.rewardAttrPoints > 0
+                            ? `+${a.rewardAttrPoints}属性`
+                            : '典藏荣誉'}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })()}
       </div>
     );
   }

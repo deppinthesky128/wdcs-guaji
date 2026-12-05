@@ -10,6 +10,7 @@ import {
 } from '../game/systems/characterRevealSystem';
 import { getAvailableVisibleClues } from '../game/systems/historicalClueSystem';
 import { evaluatePowerGap, getPlayerPowerTier, POWER_TIER_META } from '../game/systems/powerTierSystem';
+import { XI_ALL_CLUE_COMPARES, XiClueCompareId } from '../game/data/aboveHeavensSystemsData';
 import { getVisibleEras } from '../game/systems/timelineUnlockSystem';
 import { CharacterCodexGroup, GameState } from '../game/types';
 
@@ -21,6 +22,8 @@ interface ChronicleViewProps {
   onInteractCharacter: (characterId: string) => void;
   onCompleteProjection: (characterId: string) => void;
   onClaimInheritance: (characterId: string) => void;
+  onCompareCh1Clues?: (compareId: XiClueCompareId) => void;
+  initialSubTab?: SubTab;
 }
 
 type SubTab = 'codex' | 'eras' | 'clues';
@@ -41,8 +44,10 @@ export const ChronicleView: React.FC<ChronicleViewProps> = ({
   onInteractCharacter,
   onCompleteProjection,
   onClaimInheritance,
+  onCompareCh1Clues,
+  initialSubTab = 'codex',
 }) => {
-  const [subTab, setSubTab] = useState<SubTab>('codex');
+  const [subTab, setSubTab] = useState<SubTab>(initialSubTab);
 
   const visibleCharacters = getVisibleCodexCharacters(state);
   const visibleEras = getVisibleEras(state);
@@ -328,10 +333,38 @@ export const ChronicleView: React.FC<ChronicleViewProps> = ({
             凡尘山壁上的古剑痕、铁矿深处的无名奇金、荒谷残碑的轮回古字……每一处异象都是连接更大世界的钥匙。随着新地图解锁，更多历史伏笔将浮现于此。
           </div>
 
+          {state.aboveHeavens?.enteredAt && onCompareCh1Clues && (
+            <div className="p-4 bg-[#151921] border border-[#C9A96E]/30 rounded-xs space-y-2.5">
+              <div className="text-xs font-semibold text-[#E2C896]">
+                上苍史录 · 跨区域考证拼合（追加修订·不删原证）
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {XI_ALL_CLUE_COMPARES.map((cmp) => {
+                  const done = Boolean(state.aboveHeavens?.xiVerifiedClueCompares?.includes(cmp.id));
+                  const ready = cmp.requiredClueIds.every((cid) =>
+                    state.lore.discoveredClues.includes(cid)
+                  );
+                  return (
+                    <button
+                      key={cmp.id}
+                      type="button"
+                      disabled={done || !ready}
+                      onClick={() => onCompareCh1Clues(cmp.id)}
+                      className="px-3 py-1.5 text-xs font-semibold rounded-xs bg-[#1E2532] hover:bg-[#C9A96E] hover:text-[#111317] disabled:opacity-45 text-[#E2C896] border border-[#C9A96E]/35 cursor-pointer"
+                    >
+                      {done ? `已归档 · ${cmp.title}` : ready ? `执行考证 · ${cmp.title}` : `${cmp.title}（需先收集对应记录）`}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
             {visibleClues.map(({ clue, discovered, accepted, canExplore }) => {
               const mapDef = MAPS[clue.mapId];
               const reqRealm = getRealmByIndex(clue.minRealmIndex);
+              const revisions = state.aboveHeavens?.xiClueRevisions?.[clue.id] ?? [];
               return (
                 <div
                   key={clue.id}
@@ -371,6 +404,18 @@ export const ChronicleView: React.FC<ChronicleViewProps> = ({
                     <p className="text-xs text-[#D6CEBE] leading-relaxed">
                       {discovered ? clue.discoveryText : clue.shortHint}
                     </p>
+                    {discovered && revisions.length > 0 && (
+                      <div className="p-2.5 bg-[#11161D] border border-[#C9A96E]/20 rounded-xs space-y-1">
+                        <div className="text-[11px] text-[#E2C896] font-semibold">
+                          考证追加修订（原始记录永久留存）
+                        </div>
+                        {revisions.map((rev, rIdx) => (
+                          <div key={`${rev.stageCode}-${rIdx}`} className="text-[11px] text-[#BDB5A5]">
+                            <span className="text-[#67B996]">[{rev.stageCode}]</span> {rev.note}
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
                   <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#E8E2D5]/8">

@@ -114,7 +114,7 @@ export function resolveBossCategory(
   monster: MonsterDefinition | null | undefined,
   mapsRegistry: Record<string, MapDefinition> = MAPS
 ): BossCategory | undefined {
-  if (!monster || monster.tier !== 'boss') {
+  if (!monster || monster.tier !== 'boss' || monster.excludeFromBossCategory) {
     return undefined;
   }
 

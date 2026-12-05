@@ -1,16 +1,33 @@
 import {
+  XI_ALL_ANOMALIES,
+  XI_ALL_CLUE_COMPARES,
+  XI_CH1_ANOMALIES,
+  XI_CH1_CLUE_COMPARES,
+  XI_CH5_ENDGAME_PREREQUISITES,
+  XI_COORDINATE_RESULT_ID,
+  XI_CROSS_MAP_CHAINS,
+  XI_ERA_RELIC_BY_ITEM_ID,
+  XI_ERA_RELICS_META,
+  XI_M17_MAP_ID,
+  XI_PROJECTION_BOSS_ID,
+  XI_SPECIAL_EXPLORATIONS,
+  VOLUME11_COLLECTION_ACHIEVEMENTS,
   V11_CORRUPTION_CRITICAL_THRESHOLD,
   V11_FINAL_BOSS_ID,
   V11_HIDDEN_BOSS_ID,
-  V11_HIDDEN_GAP_MAP_ID,
   V11_REGION_PURIFICATIONS,
   V11_SAFE_HUB_MAP_ID,
   V11_SEAL_STAGES,
   V11_SHOP_ITEMS,
   V11_SOURCE_NODES,
   V11_SOURCE_REFINEMENT_PATHS,
+  XiClueCompareId,
 } from '../data/aboveHeavensSystemsData';
-import { VOLUME11_MAIN_MAP_CHAIN, VOLUME11_MAPS } from '../data/aboveHeavensWorldData';
+import {
+  VOLUME11_FORMAL_MAP_IDS,
+  VOLUME11_MAIN_MAP_CHAIN,
+  VOLUME11_MAPS,
+} from '../data/aboveHeavensWorldData';
 import { ITEMS } from '../data/items';
 import { MONSTERS } from '../data/maps';
 import {
@@ -18,9 +35,18 @@ import {
   AboveHeavensState,
   GameState,
   V11SourceRefinementId,
+  XiAnomalyStrategy,
+  XiCivilizationKey,
+  XiEraRelicRecord,
 } from '../types';
 import { addItemToInventory, getItemCount, removeItemFromInventory } from './inventorySystem';
-import { cloneAboveHeavensState, createDefaultAboveHeavensState } from './modSaveMigration';
+import {
+  backfillV11CollectionsFromLegacyData,
+  cloneAboveHeavensState,
+  computeV11UnlockedCollectionAchievementIds,
+  createDefaultAboveHeavensState,
+  createDefaultXiCivilizationProgress,
+} from './modSaveMigration';
 import { isModEnabled } from './modSystem';
 import { grantPlotFlag } from './plotProgressSystem';
 import { acceptQuest, appendLog, syncQuestProgress, syncUnlockedMaps } from './questSystem';
@@ -116,7 +142,7 @@ export function enterAboveHeavens(
   }
 
   grantPlotFlag(state, 'flag_v11_entered_above_heavens');
-  for (const mapId of [V11_SAFE_HUB_MAP_ID, 'v11_outer_mist_border']) {
+  for (const mapId of [V11_SAFE_HUB_MAP_ID, 'xi_m01_ember_wasteland']) {
     if (!state.unlockedMaps.includes(mapId)) {
       state.unlockedMaps.push(mapId);
     }
@@ -125,15 +151,15 @@ export function enterAboveHeavens(
     }
   }
 
-  if (!state.quests.q_v11_main_1_above_heavens_entry) {
-    acceptQuest(state, 'q_v11_main_1_above_heavens_entry', { bypassPrereqs: true });
+  if (!state.quests.q_v11_ch1_01_enter_ember) {
+    acceptQuest(state, 'q_v11_ch1_01_enter_ember', { bypassPrereqs: true });
   }
 
   syncUnlockedMaps(state);
   syncQuestProgress(state);
 
   const msg =
-    '【第十一卷·上苍之上开启】循终极古地封存坐标，你稳步踏上【上苍·白玉锚界台】并点亮镇源古灯，获赠清源净心露 ×2 与 60 上苍源质！';
+    '【第十一卷·上苍之上开启】循终极古地封存坐标，你稳步踏上【上苍·白玉锚界台】与【XI-M01 余烬荒原】，获赠清源净心露 ×2 与 60 上苍源质！';
   pushV11Log(state, 'portal', msg, now, 'gold');
   return { ok: true, message: msg };
 }
@@ -278,20 +304,14 @@ export function discoverV11SourceNode(
   addItemToInventory(state, def.rewardItemId, def.rewardItemCount);
   grantPlotFlag(state, def.grantsPlotFlag);
 
-  let unlockedHiddenGap = false;
+  let allThreeCluesDone = false;
   const flags = state.lore?.plotFlags ?? [];
   if (
     flags.includes('flag_v11_gap_clue_1') &&
     flags.includes('flag_v11_gap_clue_2') &&
     flags.includes('flag_v11_gap_clue_3')
   ) {
-    if (!state.unlockedMaps.includes(V11_HIDDEN_GAP_MAP_ID)) {
-      state.unlockedMaps.push(V11_HIDDEN_GAP_MAP_ID);
-      if (state.exploration && !state.exploration.discoveredMaps.includes(V11_HIDDEN_GAP_MAP_ID)) {
-        state.exploration.discoveredMaps.push(V11_HIDDEN_GAP_MAP_ID);
-      }
-      unlockedHiddenGap = true;
-    }
+    allThreeCluesDone = true;
   }
 
   syncUnlockedMaps(state);
@@ -299,9 +319,1160 @@ export function discoverV11SourceNode(
 
   const msg =
     `【源质节点勘察】发现【${def.title}】！获 +${def.rewardEssence} 上苍源质与【${ITEMS[def.rewardItemId]?.name ?? def.rewardItemId}】×${def.rewardItemCount}。` +
-    (unlockedHiddenGap ? ' 三枚时空偏移坐标合鸣，隐藏极限挑战区【无始无终之隙】已显现！' : '');
-  pushV11Log(state, 'node', msg, now, unlockedHiddenGap ? 'rare' : 'gold');
-  return { ok: true, unlockedHiddenGap, message: msg };
+    (allThreeCluesDone ? ' 三枚时空偏移坐标已集齐，源头回响之地的空间校准已完成！' : '');
+  pushV11Log(state, 'node', msg, now, allThreeCluesDone ? 'rare' : 'gold');
+  return { ok: true, unlockedHiddenGap: false, message: msg };
+}
+
+export function observeM17Periphery(
+  state: GameState,
+  now = Date.now()
+): { ok: boolean; message: string } {
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens?.enteredAt) {
+    return { ok: false, message: '请先开启第十一卷【上苍之上】通道。' };
+  }
+  if (!state.unlockedMaps.includes(XI_M17_MAP_ID)) {
+    return { ok: false, message: '需先完成第五篇阶段六【不可越过的边界】方可进行终极禁区外围观测。' };
+  }
+  const ah = ensureAboveHeavensState(state);
+  ah.observedM17Peripheral = true;
+  ah.canonUltimateTrueBodiesUntouched = true;
+  grantPlotFlag(state, 'flag_xi_m17_periphery_observed');
+  const msg =
+    '【XI-M17 受限参照观测】已完成终极禁区外围只读边界确认：深处核心与原著至高真身依旧维持绝对封印（aboveHeavensSealed / ultimateCoreDeepSealed 保持开启）。';
+  pushV11Log(state, 'seal', msg, now, 'rare');
+  return { ok: true, message: msg };
+}
+
+function appendXiClueRevisionInternal(
+  ah: AboveHeavensState,
+  clueId: string,
+  stageCode: string,
+  note: string,
+  confidence: string,
+  source?: string,
+  now = Date.now()
+): void {
+  if (!ah.xiClueRevisions) ah.xiClueRevisions = {};
+  if (!ah.xiClueRevisions[clueId]) ah.xiClueRevisions[clueId] = [];
+  const existing = ah.xiClueRevisions[clueId];
+  if (existing.some((r) => r.stageCode === stageCode && r.note === note)) return;
+  existing.push({ stageCode, note, confidence, source, recordedAt: now });
+}
+
+export function reviseCh1HistoricalClue(
+  state: GameState,
+  clueId: string,
+  revision: { stageCode: string; note: string; confidence: string; source?: string },
+  now = Date.now()
+): { ok: boolean; message: string } {
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens?.enteredAt) {
+    return { ok: false, message: '请先开启第十一卷【上苍之上】通道。' };
+  }
+  if (!state.lore.discoveredClues.includes(clueId)) {
+    return { ok: false, message: '尚未发现该条永久历史记录，无法追加修订。' };
+  }
+  const ah = ensureAboveHeavensState(state);
+  appendXiClueRevisionInternal(
+    ah,
+    clueId,
+    revision.stageCode,
+    revision.note,
+    revision.confidence,
+    revision.source,
+    now
+  );
+  const msg = `【上苍史录修订】已在保留全部原始证据的前提下，追加【${revision.stageCode}】考证注记。`;
+  pushV11Log(state, 'node', msg, now, 'jade');
+  return { ok: true, message: msg };
+}
+
+function ensureXiCivilizationProgressMap(ah: AboveHeavensState) {
+  if (!ah.xiCivilizationProgress) {
+    ah.xiCivilizationProgress = createDefaultXiCivilizationProgress();
+  }
+  return ah.xiCivilizationProgress;
+}
+
+export const XI_CIV_TIER2_RESEARCH_POINTS = 60;
+
+export const XI_FORMAL_CIVILIZATION_KEYS: readonly XiCivilizationKey[] = [
+  'forging',
+  'formation',
+  'cultivation',
+  'life',
+  'observation',
+] as const;
+
+/**
+ * Shared safe plain-object check:
+ * - Rejects null, primitives, arrays, and non-plain prototypes (Date/Map/Set/class instances).
+ * - Accepts Object.prototype and Object.create(null).
+ * - Wraps prototype inspection in try/catch to guard against throwing Proxy traps.
+ */
+export function isSafePlainObject(value: unknown): value is Record<string, unknown> {
+  try {
+    if (value === null || typeof value !== 'object') return false;
+    if (Array.isArray(value)) return false;
+    const proto = Object.getPrototypeOf(value);
+    return proto === Object.prototype || proto === null;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * L1: Pure single-civilization tier derivation (0 | 1 | 2).
+ * - Does NOT inspect GameState or Mod enabled state.
+ * - Does NOT mutate, initialize, or backfill input objects.
+ * - Allows extra unknown properties on valid entries; safely reads only indexUnlocked & researchPoints.
+ */
+export function resolveXiCivilizationTier(entry: unknown): 0 | 1 | 2 {
+  if (!isSafePlainObject(entry)) return 0;
+  try {
+    const indexUnlocked = entry.indexUnlocked;
+    if (indexUnlocked !== true) return 0;
+    const researchPoints = entry.researchPoints;
+    if (
+      typeof researchPoints !== 'number' ||
+      !Number.isFinite(researchPoints) ||
+      researchPoints < 0
+    ) {
+      return 0;
+    }
+    return researchPoints >= XI_CIV_TIER2_RESEARCH_POINTS ? 2 : 1;
+  } catch {
+    return 0;
+  }
+}
+
+/**
+ * L2: Counts how many of the 5 formal civilizations reach at least `minTier` (1 or 2).
+ * - Returns 0 when Mod is OFF, container is missing/invalid, `minTier` is not 1|2, or property read throws.
+ * - Iterates strictly once per formal key; ignores unknown extra keys; invalid single entries count as 0.
+ * - Does NOT create, mutate, or repair any save state.
+ */
+export function countXiCivilizationsAtLeastTier(state: GameState, minTier: number): number {
+  try {
+    if (!state || typeof state !== 'object') return 0;
+    if (!isModEnabled(state, 'perfect_zhetian')) return 0;
+    if (minTier !== 1 && minTier !== 2) return 0;
+    const ah = state.aboveHeavens as unknown;
+    if (!isSafePlainObject(ah)) return 0;
+    const progress = ah.xiCivilizationProgress;
+    if (!isSafePlainObject(progress)) return 0;
+
+    let count = 0;
+    for (const key of XI_FORMAL_CIVILIZATION_KEYS) {
+      let entry: unknown;
+      try {
+        entry = progress[key];
+      } catch {
+        entry = undefined;
+      }
+      if (resolveXiCivilizationTier(entry) >= minTier) {
+        count += 1;
+      }
+    }
+    return count;
+  } catch {
+    return 0;
+  }
+}
+
+function recordXiCivilizationProgressInternal(
+  ah: AboveHeavensState,
+  civKey: XiCivilizationKey,
+  pointsDelta: number,
+  nodeId: string,
+  unlockIndex = true
+): void {
+  const civs = ensureXiCivilizationProgressMap(ah);
+  const entry = civs[civKey];
+  if (unlockIndex) entry.indexUnlocked = true;
+  if (!entry.discoveredNodeIds.includes(nodeId)) {
+    entry.discoveredNodeIds.push(nodeId);
+    entry.researchPoints = Math.max(0, entry.researchPoints + pointsDelta);
+  }
+}
+
+export function compareXiHistoricalClues(
+  state: GameState,
+  compareId: XiClueCompareId,
+  now = Date.now()
+): { ok: boolean; message: string } {
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens?.enteredAt) {
+    return { ok: false, message: '请先开启第十一卷【上苍之上】通道。' };
+  }
+  const def = XI_ALL_CLUE_COMPARES.find((c) => c.id === compareId);
+  if (!def) {
+    return { ok: false, message: '未知的历史考证拼合项目。' };
+  }
+  const missing = def.requiredClueIds.filter((cid) => !state.lore.discoveredClues.includes(cid));
+  if (missing.length > 0) {
+    return {
+      ok: false,
+      message: `尚缺所需永久历史记录（${def.requiredClueIds.length - missing.length}/${def.requiredClueIds.length}），请先完成对应区域勘测。`,
+    };
+  }
+  const ah = ensureAboveHeavensState(state);
+  if (!ah.xiVerifiedClueCompares) ah.xiVerifiedClueCompares = [];
+  if (!ah.xiVerifiedClueCompares.includes(def.id)) {
+    ah.xiVerifiedClueCompares.push(def.id);
+  }
+  for (const cid of def.revisionClueIds) {
+    appendXiClueRevisionInternal(ah, cid, def.stageCode, def.revisionNote, def.confidence, def.id, now);
+  }
+  ah.canonUltimateTrueBodiesUntouched = true;
+  grantPlotFlag(state, def.grantsPlotFlag);
+  syncUnlockedMaps(state);
+  syncQuestProgress(state);
+  const msg = `【上苍史录 · ${def.title}】${def.revisionNote}`;
+  pushV11Log(state, 'node', msg, now, 'gold');
+  return { ok: true, message: msg };
+}
+
+export function compareCh1HistoricalClues(
+  state: GameState,
+  compareId: XiClueCompareId,
+  now = Date.now()
+): { ok: boolean; message: string } {
+  return compareXiHistoricalClues(state, compareId, now);
+}
+
+export function advanceXiAnomalyObservation(
+  state: GameState,
+  anomalyId: string,
+  action: 'observe' | 'identify' | 'investigate' | { strategy: XiAnomalyStrategy },
+  now = Date.now()
+): { ok: boolean; message: string } {
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens?.enteredAt) {
+    return { ok: false, message: '请先开启第十一卷【上苍之上】通道。' };
+  }
+  const def = XI_ALL_ANOMALIES.find((a) => a.id === anomalyId);
+  if (!def) {
+    return { ok: false, message: '未找到指定异常观测条目。' };
+  }
+  if (!state.unlockedMaps.includes(def.mapId)) {
+    return { ok: false, message: `请先解锁【${VOLUME11_MAPS[def.mapId]?.name ?? def.mapId}】。` };
+  }
+
+  const ah = ensureAboveHeavensState(state);
+  if (!ah.xiAnomalyRecords) ah.xiAnomalyRecords = {};
+  const current = ah.xiAnomalyRecords[def.id] ?? {
+    anomalyId: def.id,
+    anomalyType: def.anomalyType,
+    mapId: def.mapId,
+    tierReached: 1 as const,
+    routeMode: def.routeMode,
+    updatedAt: now,
+  };
+
+  if (typeof action === 'string') {
+    const nextTier: 1 | 2 | 3 =
+      action === 'observe'
+        ? Math.max(current.tierReached, 1) as 1 | 2 | 3
+        : action === 'identify'
+          ? Math.max(current.tierReached, 2) as 1 | 2 | 3
+          : 3;
+    ah.xiAnomalyRecords[def.id] = {
+      ...current,
+      tierReached: nextTier,
+      updatedAt: now,
+    };
+    if (nextTier >= 1 && def.grantsPlotFlagOnObserve) {
+      grantPlotFlag(state, def.grantsPlotFlagOnObserve);
+    }
+    if (nextTier >= 2 && def.grantsPlotFlagOnIdentify) {
+      grantPlotFlag(state, def.grantsPlotFlagOnIdentify);
+    }
+    syncUnlockedMaps(state);
+    syncQuestProgress(state);
+    const tierMsg =
+      action === 'observe'
+        ? def.observationSummary
+        : action === 'identify'
+          ? def.identificationSummary
+          : def.investigationSummary;
+    const msg = `【诡异观测 · ${def.title}】${tierMsg}`;
+    pushV11Log(state, 'node', msg, now, 'jade');
+    return { ok: true, message: msg };
+  }
+
+  const { strategy } = action;
+  if (!def.allowedStrategies.includes(strategy)) {
+    return { ok: false, message: '当前异常不适用该处理策略。' };
+  }
+  if (
+    (strategy === 'seal' || strategy === 'suppress') &&
+    def.optionalSealSuppressCost &&
+    current.handlingStrategy !== strategy
+  ) {
+    const have = getItemCount(state, def.optionalSealSuppressCost.itemId);
+    if (have < def.optionalSealSuppressCost.count) {
+      return {
+        ok: false,
+        message: `采用「封存/压制」需消耗【${ITEMS[def.optionalSealSuppressCost.itemId]?.name ?? def.optionalSealSuppressCost.itemId}】×${def.optionalSealSuppressCost.count}（当前 ${have}），亦可选择「研究」或「绕行」（0 消耗）。`,
+      };
+    }
+    removeItemFromInventory(
+      state,
+      def.optionalSealSuppressCost.itemId,
+      def.optionalSealSuppressCost.count
+    );
+  }
+
+  const nextTier = Math.max(current.tierReached, 2) as 1 | 2 | 3;
+  ah.xiAnomalyRecords[def.id] = {
+    ...current,
+    tierReached: nextTier,
+    handlingStrategy: strategy,
+    updatedAt: now,
+  };
+  if (def.grantsPlotFlagOnObserve) {
+    grantPlotFlag(state, def.grantsPlotFlagOnObserve);
+  }
+  if (nextTier >= 2 && def.grantsPlotFlagOnIdentify) {
+    grantPlotFlag(state, def.grantsPlotFlagOnIdentify);
+  }
+  if (def.grantsPlotFlagOnHandle) {
+    grantPlotFlag(state, def.grantsPlotFlagOnHandle);
+  }
+  syncQuestProgress(state);
+  const labelMap: Record<XiAnomalyStrategy, string> = {
+    purify: '净化',
+    seal: '封存',
+    suppress: '压制',
+    study: '研究',
+    bypass: '绕行',
+  };
+  const msg = `【诡异观测 · ${def.title}】已执行「${labelMap[strategy]}」处置并留档（原始历史认知保持独立未篡改）。`;
+  pushV11Log(state, 'node', msg, now, 'gold');
+  return { ok: true, message: msg };
+}
+
+export function syncV11CollectionAchievements(
+  state: GameState,
+  now = Date.now()
+): string[] {
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens) return [];
+  const ah = state.aboveHeavens;
+  const before = new Set(ah.xiCollectionAchievements ?? []);
+  const next = computeV11UnlockedCollectionAchievementIds(ah);
+  ah.xiCollectionAchievements = next;
+  const newlyUnlocked: string[] = [];
+  for (const achId of next) {
+    if (!before.has(achId)) {
+      newlyUnlocked.push(achId);
+      const def = VOLUME11_COLLECTION_ACHIEVEMENTS.find((a) => a.id === achId);
+      if (def) {
+        pushV11Log(state, 'node', `【上苍收藏成就达成】${def.title}（${def.conditionText}）`, now, 'gold');
+      }
+    }
+  }
+  return newlyUnlocked;
+}
+
+export function grantUniqueV11EraRelic(
+  state: GameState,
+  itemId: string,
+  sourceId: string,
+  now = Date.now()
+): { granted: boolean; recorded: boolean; record?: XiEraRelicRecord } {
+  if (!isModEnabled(state, 'perfect_zhetian')) {
+    return { granted: false, recorded: false };
+  }
+  const meta = XI_ERA_RELIC_BY_ITEM_ID[itemId];
+  if (!meta) {
+    return { granted: false, recorded: false };
+  }
+  const ah = ensureAboveHeavensState(state);
+  if (!ah.xiEraRelics) ah.xiEraRelics = {};
+
+  const alreadyRecorded = Boolean(ah.xiEraRelics[itemId]);
+  if (!alreadyRecorded) {
+    ah.xiEraRelics[itemId] = {
+      itemId: meta.itemId,
+      code: meta.code,
+      category: meta.category,
+      acquiredAt: now,
+      sourceId,
+    };
+  }
+
+  let granted = false;
+  if (
+    !alreadyRecorded &&
+    getItemCount(state, itemId) === 0 &&
+    !state.codex.items.includes(itemId) &&
+    !state.modSaves?.perfect_zhetian?.modCodexItems?.includes(itemId)
+  ) {
+    addItemToInventory(state, itemId, 1);
+    granted = true;
+  } else if (!state.codex.items.includes(itemId)) {
+    state.codex.items.push(itemId);
+  }
+
+  syncV11CollectionAchievements(state, now);
+  return { granted, recorded: !alreadyRecorded, record: ah.xiEraRelics[itemId] };
+}
+
+export function syncV11EraRelicsFromInventoryAndCodex(
+  state: GameState,
+  now = Date.now()
+): void {
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens) return;
+  const ah = state.aboveHeavens;
+  const knownIds = new Set<string>([
+    ...(state.codex?.items ?? []),
+    ...state.inventory.map((it) => it.itemId),
+    ...(state.modSaves?.perfect_zhetian?.modCodexItems ?? []),
+  ]);
+  backfillV11CollectionsFromLegacyData(
+    ah,
+    knownIds,
+    state.exploration?.completedNodes ?? [],
+    state.lore?.plotFlags ?? [],
+    now
+  );
+  syncV11CollectionAchievements(state, now);
+}
+
+export interface XiEraRelicCollectionSummary {
+  ancientOwned: number;
+  ancientTotal: number;
+  treasureOwned: number;
+  treasureTotal: number;
+  divineOwned: number;
+  divineTotal: number;
+  totalOwned: number;
+  totalCount: number;
+  chainsCompleted: number;
+  chainsTotal: number;
+  specialExplorationsDone: number;
+  specialExplorationsTotal: number;
+  unlockedAchievements: string[];
+}
+
+export function getXiEraRelicCollectionSummary(
+  state: GameState
+): XiEraRelicCollectionSummary {
+  const chainsTotal = XI_CROSS_MAP_CHAINS.length;
+  const specialExplorationsTotal = XI_SPECIAL_EXPLORATIONS.length;
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens) {
+    return {
+      ancientOwned: 0,
+      ancientTotal: 6,
+      treasureOwned: 0,
+      treasureTotal: 12,
+      divineOwned: 0,
+      divineTotal: 36,
+      totalOwned: 0,
+      totalCount: 54,
+      chainsCompleted: 0,
+      chainsTotal,
+      specialExplorationsDone: 0,
+      specialExplorationsTotal,
+      unlockedAchievements: [],
+    };
+  }
+  const ah = state.aboveHeavens;
+  const owned = new Set(Object.keys(ah.xiEraRelics ?? {}));
+  let ancientOwned = 0;
+  let treasureOwned = 0;
+  let divineOwned = 0;
+  for (const meta of XI_ERA_RELICS_META) {
+    if (!owned.has(meta.itemId)) continue;
+    if (meta.category === 'ancient') ancientOwned += 1;
+    else if (meta.category === 'treasure') treasureOwned += 1;
+    else if (meta.category === 'divine') divineOwned += 1;
+  }
+  const chainsCompleted = XI_CROSS_MAP_CHAINS.filter((c) =>
+    Boolean(ah.xiCrossMapChains?.[c.chainId]?.firstCompletedAt || state.lore.plotFlags.includes(c.flagId))
+  ).length;
+  const completedNodes = state.exploration?.completedNodes ?? [];
+  const specialExplorationsDone = XI_SPECIAL_EXPLORATIONS.filter((sp) =>
+    sp.specialNodeIds.every((nid) => completedNodes.includes(nid))
+  ).length;
+
+  return {
+    ancientOwned,
+    ancientTotal: 6,
+    treasureOwned,
+    treasureTotal: 12,
+    divineOwned,
+    divineTotal: 36,
+    totalOwned: ancientOwned + treasureOwned + divineOwned,
+    totalCount: XI_ERA_RELICS_META.length,
+    chainsCompleted,
+    chainsTotal,
+    specialExplorationsDone,
+    specialExplorationsTotal,
+    unlockedAchievements: [...(ah.xiCollectionAchievements ?? [])],
+  };
+}
+
+function syncXiCrossMapChainsInternal(
+  state: GameState,
+  triggerNodeId: string,
+  now = Date.now()
+): void {
+  const ah = ensureAboveHeavensState(state);
+  if (!ah.xiCrossMapChains) ah.xiCrossMapChains = {};
+  const completed = state.exploration?.completedNodes ?? [];
+
+  for (const chain of XI_CROSS_MAP_CHAINS) {
+    const completedStations = chain.stationNodeIds.filter((nid) => completed.includes(nid));
+    const existing = ah.xiCrossMapChains[chain.chainId];
+    const alreadyFirstDone = Boolean(existing?.firstCompletedAt);
+    const allStationsDone = completedStations.length === chain.stationNodeIds.length;
+
+    if (completedStations.length > 0 || existing) {
+      ah.xiCrossMapChains[chain.chainId] = {
+        chainId: chain.chainId,
+        completedStations: Array.from(
+          new Set([...(existing?.completedStations ?? []), ...completedStations])
+        ),
+        firstCompletedAt: existing?.firstCompletedAt,
+        repeatClears: existing?.repeatClears ?? 0,
+      };
+    }
+
+    if (allStationsDone && !alreadyFirstDone) {
+      ah.xiCrossMapChains[chain.chainId].firstCompletedAt = now;
+      if (!state.lore.plotFlags.includes(chain.flagId)) {
+        grantPlotFlag(state, chain.flagId);
+      }
+      grantUniqueV11EraRelic(state, chain.rewardRelicId, chain.chainId, now);
+      if (chain.rewardClueId && !state.lore.discoveredClues.includes(chain.rewardClueId)) {
+        state.lore.discoveredClues.push(chain.rewardClueId);
+      }
+      if (chain.rewardCivKey && chain.rewardCivPoints) {
+        recordXiCivilizationProgressInternal(
+          ah,
+          chain.rewardCivKey,
+          chain.rewardCivPoints,
+          chain.chainId,
+          true
+        );
+      }
+      pushV11Log(
+        state,
+        'node',
+        `【跨图探索链完成 · ${chain.code}】贯通《${chain.title}》（${chain.routeLabel}），已授予唯一纪元藏品并归档！`,
+        now,
+        'gold'
+      );
+    } else if (alreadyFirstDone && chain.stationNodeIds.includes(triggerNodeId)) {
+      ah.xiCrossMapChains[chain.chainId].repeatClears += 1;
+      addItemToInventory(state, chain.repeatRewardItemId, 1);
+    }
+  }
+}
+
+export function syncXiCh1ExplorationSideEffects(
+  state: GameState,
+  nodeId: string,
+  now = Date.now()
+): void {
+  if (!isModEnabled(state, 'perfect_zhetian')) return;
+  const ah = ensureAboveHeavensState(state);
+  if (!ah.xiAnomalyRecords) ah.xiAnomalyRecords = {};
+  if (!ah.xiFacilityRestorations) ah.xiFacilityRestorations = {};
+  ensureXiCivilizationProgressMap(ah);
+
+  // Chapter 1 side effects
+  if (nodeId === 'node_xi_m01_env_anomaly') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m01_ash_stagnation;
+    ah.xiAnomalyRecords.anom_xi_m01_ash_stagnation = {
+      anomalyId: 'anom_xi_m01_ash_stagnation',
+      anomalyType: 'environment',
+      mapId: 'xi_m01_ember_wasteland',
+      tierReached: Math.max(prev?.tierReached ?? 1, 2) as 1 | 2 | 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  } else if (nodeId === 'node_xi_m02_env_echo') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m02_crimson_tide;
+    ah.xiAnomalyRecords.anom_xi_m02_crimson_tide = {
+      anomalyId: 'anom_xi_m02_crimson_tide',
+      anomalyType: 'environment',
+      mapId: 'xi_m02_crimson_coast',
+      tierReached: 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  } else if (nodeId === 'node_xi_m02_spatial_glimpse') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m02_remote_refraction;
+    ah.xiAnomalyRecords.anom_xi_m02_remote_refraction = {
+      anomalyId: 'anom_xi_m02_remote_refraction',
+      anomalyType: 'spatial',
+      mapId: 'xi_m02_crimson_coast',
+      tierReached: 3,
+      routeMode: 'm02_remote',
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+    appendXiClueRevisionInternal(
+      ah,
+      'clue_xi_m04_spatial_anomaly',
+      'Ch1-03·路径B',
+      '【Ch1-03 路径 B 远距初测】于 XI-M02 血色海岸远望裂空台测绘海天空间折光，已合法取得空间异常初步证据。',
+      '中（远距初测）',
+      'node_xi_m02_spatial_glimpse',
+      now
+    );
+  } else if (nodeId === 'node_xi_m04_spatial_rift') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m04_floating_rift;
+    ah.xiAnomalyRecords.anom_xi_m04_floating_rift = {
+      anomalyId: 'anom_xi_m04_floating_rift',
+      anomalyType: 'spatial',
+      mapId: 'xi_m04_fractured_stone_plain',
+      tierReached: 3,
+      routeMode: 'm04_field',
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+    appendXiClueRevisionInternal(
+      ah,
+      'clue_xi_m04_spatial_anomaly',
+      'Ch1-03·M04详录',
+      '【M04 实地详录修订】亲赴 XI-M04 断界石原浮石裂隙近距查验，确认界壁尺规呈无声折断相，可信度由初测升至实地详录。',
+      '高（实地详录）',
+      'node_xi_m04_spatial_rift',
+      now
+    );
+  } else if (nodeId === 'node_xi_m03_initial_restore') {
+    ah.xiFacilityRestorations.xi_fac_m03_pulse_astrolabe = {
+      facilityId: 'xi_fac_m03_pulse_astrolabe',
+      mapId: 'xi_m03_ancient_palace_ruins',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+  } else if (nodeId === 'node_xi_m03_stable_reading') {
+    appendXiClueRevisionInternal(
+      ah,
+      'clue_xi_m03_palace_dilu',
+      'Ch1-06',
+      '【Ch1-06 稳定读数注记】测脉铜仪连续校准后指针稳指西北远方，解算得到「失落天城外围坐标」（仅示大型古都所在，未提前揭露五文明全貌）。',
+      '高（设施读数已锁定）',
+      'node_xi_m03_stable_reading',
+      now
+    );
+  }
+
+  // Chapter 2 side effects
+  if (nodeId === 'node_xi_m05_five_traces_scan') {
+    for (const key of ['forging', 'formation', 'cultivation', 'life', 'observation'] as const) {
+      recordXiCivilizationProgressInternal(ah, key, 20, nodeId, true);
+    }
+  } else if (nodeId === 'node_xi_m05_artisan_array_audit') {
+    recordXiCivilizationProgressInternal(ah, 'forging', 25, nodeId, true);
+    recordXiCivilizationProgressInternal(ah, 'formation', 25, nodeId, true);
+    ah.xiFacilityRestorations.xi_fac_m05_array_stabilizer = {
+      facilityId: 'xi_fac_m05_array_stabilizer',
+      mapId: 'xi_m05_lost_sky_city',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+  } else if (nodeId === 'node_xi_m05_cultivation_life_obs_audit') {
+    recordXiCivilizationProgressInternal(ah, 'cultivation', 15, nodeId, true);
+    recordXiCivilizationProgressInternal(ah, 'life', 15, nodeId, true);
+    recordXiCivilizationProgressInternal(ah, 'observation', 15, nodeId, true);
+  } else if (nodeId === 'node_xi_m05_anom_stagnant_forge') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m05_stagnant_forge;
+    ah.xiAnomalyRecords.anom_xi_m05_stagnant_forge = {
+      anomalyId: 'anom_xi_m05_stagnant_forge',
+      anomalyType: 'sealing',
+      mapId: 'xi_m05_lost_sky_city',
+      tierReached: Math.max(prev?.tierReached ?? 1, 1) as 1 | 2 | 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  } else if (nodeId === 'node_xi_m06_nonverbal_records') {
+    recordXiCivilizationProgressInternal(ah, 'observation', 25, nodeId, true);
+    ah.xiFacilityRestorations.xi_fac_m06_stele_calibrator = {
+      facilityId: 'xi_fac_m06_stele_calibrator',
+      mapId: 'xi_m06_wordless_stele_forest',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+  } else if (nodeId === 'node_xi_m06_anom_blank_echo') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m06_blank_echo;
+    ah.xiAnomalyRecords.anom_xi_m06_blank_echo = {
+      anomalyId: 'anom_xi_m06_blank_echo',
+      anomalyType: 'historical',
+      mapId: 'xi_m06_wordless_stele_forest',
+      tierReached: Math.max(prev?.tierReached ?? 1, 2) as 1 | 2 | 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  } else if (nodeId === 'node_xi_m05_alt_cultivation_archive') {
+    recordXiCivilizationProgressInternal(ah, 'cultivation', 20, nodeId, true);
+    appendXiClueRevisionInternal(
+      ah,
+      'clue_xi_ch2_cultivation_path',
+      'Ch2-04·M05保底',
+      '【Ch2-04 演武残卷馆简录】已在失落天城残卷馆完成修行文明简录验证，无须强制进入 M07 即可合法推进主线。',
+      '中（天城残卷简录）',
+      nodeId,
+      now
+    );
+  } else if (nodeId === 'node_xi_m07_martial_ruins_field') {
+    recordXiCivilizationProgressInternal(ah, 'cultivation', 40, nodeId, true);
+    ah.xiFacilityRestorations.xi_fac_m07_martial_projection = {
+      facilityId: 'xi_fac_m07_martial_projection',
+      mapId: 'xi_m07_myriad_laws_ruins',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+    appendXiClueRevisionInternal(
+      ah,
+      'clue_xi_ch2_cultivation_path',
+      'Ch2-04·M07详录',
+      '【M07 万法遗墟实地详录】亲赴万法演武古台录存修行文明演化详档（原始简录与前证保持完整未删）。',
+      '高（M07实地详录）',
+      nodeId,
+      now
+    );
+  } else if (nodeId === 'node_xi_m06_alt_life_stele') {
+    recordXiCivilizationProgressInternal(ah, 'life', 20, nodeId, true);
+    appendXiClueRevisionInternal(
+      ah,
+      'clue_xi_ch2_life_path',
+      'Ch2-04·M06保底',
+      '【Ch2-04 碑林枯荣残刻简录】已在无字碑林完成生命文明生态残刻验证，无须强制进入 M08 即可合法推进主线。',
+      '中（碑林枯荣简录）',
+      nodeId,
+      now
+    );
+  } else if (nodeId === 'node_xi_m08_life_valley_field') {
+    recordXiCivilizationProgressInternal(ah, 'life', 40, nodeId, true);
+    ah.xiFacilityRestorations.xi_fac_m08_life_conservatory = {
+      facilityId: 'xi_fac_m08_life_conservatory',
+      mapId: 'xi_m08_silent_destruction_mts',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+    appendXiClueRevisionInternal(
+      ah,
+      'clue_xi_ch2_life_path',
+      'Ch2-04·M08详录',
+      '【M08 寂灭山脉实地详录】深入寂灭山脉生命旧所温养古槽取得详实生态维持记录（保留原证）。',
+      '高（M08实地详录）',
+      nodeId,
+      now
+    );
+  } else if (nodeId === 'node_xi_m08_anom_wither_bloom') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m08_wither_bloom;
+    ah.xiAnomalyRecords.anom_xi_m08_wither_bloom = {
+      anomalyId: 'anom_xi_m08_wither_bloom',
+      anomalyType: 'biological',
+      mapId: 'xi_m08_silent_destruction_mts',
+      tierReached: Math.max(prev?.tierReached ?? 1, 2) as 1 | 2 | 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  } else if (nodeId === 'node_xi_m05_hearth_restore') {
+    ah.xiFacilityRestorations.xi_fac_m05_artisan_hearth = {
+      facilityId: 'xi_fac_m05_artisan_hearth',
+      mapId: 'xi_m05_lost_sky_city',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+    recordXiCivilizationProgressInternal(ah, 'forging', 30, nodeId, true);
+  } else if (nodeId === 'node_xi_m09_hidden_outer_record') {
+    ah.xiFacilityRestorations.xi_fac_m09_five_altar_hub = {
+      facilityId: 'xi_fac_m09_five_altar_hub',
+      mapId: 'xi_m09_ancient_altar',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+    recordXiCivilizationProgressInternal(ah, 'formation', 25, nodeId, true);
+    recordXiCivilizationProgressInternal(ah, 'observation', 25, nodeId, true);
+  } else if (nodeId === 'node_xi_m09_anom_altar_resonance') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m09_altar_resonance;
+    ah.xiAnomalyRecords.anom_xi_m09_altar_resonance = {
+      anomalyId: 'anom_xi_m09_altar_resonance',
+      anomalyType: 'causal',
+      mapId: 'xi_m09_ancient_altar',
+      tierReached: 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  }
+
+  // Chapter 3 side effects
+  if (nodeId === 'node_xi_m10_alt_dark_trench') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m10_dark_trench;
+    ah.xiAnomalyRecords.anom_xi_m10_dark_trench = {
+      anomalyId: 'anom_xi_m10_dark_trench',
+      anomalyType: 'environment',
+      mapId: 'xi_m10_broken_heaven_battlefield',
+      tierReached: Math.max(prev?.tierReached ?? 1, 1) as 1 | 2 | 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+    appendXiClueRevisionInternal(
+      ah,
+      'clue_xi_ch3_dark_erosion',
+      'Ch3-03·M10保底',
+      '【Ch3-03 焦黑阵壕初证】已在断天古战场阵壕采得黑暗侵蚀样本，无须强制进入 M11 即可合法推进主线（原始记录保留不变）。',
+      '中（M10战场初证）',
+      nodeId,
+      now
+    );
+  } else if (nodeId === 'node_xi_m11_black_mist_field') {
+    ah.xiFacilityRestorations.xi_fac_m11_mist_monitor = {
+      facilityId: 'xi_fac_m11_mist_monitor',
+      mapId: 'xi_m11_black_mist_border',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+    appendXiClueRevisionInternal(
+      ah,
+      'clue_xi_ch3_dark_erosion',
+      'Ch3-03·M11详录',
+      '【M11 黑雾边境实地详录】亲赴黑雾边境旧哨观测桩取得黑雾浓度与非黑暗折光边界详档（原证与M10初证并置保留）。',
+      '高（M11实地详录）',
+      nodeId,
+      now
+    );
+  } else if (nodeId === 'node_xi_m11_anom_black_mist') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m11_black_mist_surge;
+    ah.xiAnomalyRecords.anom_xi_m11_black_mist_surge = {
+      anomalyId: 'anom_xi_m11_black_mist_surge',
+      anomalyType: 'environment',
+      mapId: 'xi_m11_black_mist_border',
+      tierReached: Math.max(prev?.tierReached ?? 1, 2) as 1 | 2 | 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  } else if (nodeId === 'node_xi_m10_anom_non_dark_rift') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m10_pre_war_rift;
+    ah.xiAnomalyRecords.anom_xi_m10_pre_war_rift = {
+      anomalyId: 'anom_xi_m10_pre_war_rift',
+      anomalyType: 'spatial',
+      mapId: 'xi_m10_broken_heaven_battlefield',
+      tierReached: Math.max(prev?.tierReached ?? 1, 1) as 1 | 2 | 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  } else if (nodeId === 'node_xi_m10_alt_weapon_mound') {
+    appendXiClueRevisionInternal(
+      ah,
+      'clue_xi_ch3_war_remains',
+      'Ch3-04·M10保底',
+      '【Ch3-04 古兵冢初证】已在断天古战场古兵冢完成三类断代初步归档，无须强制进入 M12 即可推进主线（原证不删）。',
+      '中（M10战场初证）',
+      nodeId,
+      now
+    );
+  } else if (nodeId === 'node_xi_m12_bone_plain_field') {
+    ah.xiFacilityRestorations.xi_fac_m12_bone_archive_rack = {
+      facilityId: 'xi_fac_m12_bone_archive_rack',
+      mapId: 'xi_m12_myriad_bones_plain',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+    appendXiClueRevisionInternal(
+      ah,
+      'clue_xi_ch3_war_remains',
+      'Ch3-04·M12详录',
+      '【M12 万骨战原实地详录】实地查验万骨战原氧化层与苍帝/羽帝外围史迹，确认下层残片年代早于已知黑暗战争（保留原证）。',
+      '高（M12实地详录）',
+      nodeId,
+      now
+    );
+  } else if (nodeId === 'node_xi_m12_anom_war_remnant') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m12_war_remnant_echo;
+    ah.xiAnomalyRecords.anom_xi_m12_war_remnant_echo = {
+      anomalyId: 'anom_xi_m12_war_remnant_echo',
+      anomalyType: 'historical',
+      mapId: 'xi_m12_myriad_bones_plain',
+      tierReached: Math.max(prev?.tierReached ?? 1, 2) as 1 | 2 | 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  } else if (nodeId === 'node_xi_m10_archive_beacon_restore') {
+    ah.xiFacilityRestorations.xi_fac_m10_war_calibrator = {
+      facilityId: 'xi_fac_m10_war_calibrator',
+      mapId: 'xi_m10_broken_heaven_battlefield',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+  } else if (nodeId === 'node_xi_m13_anom_deep_silence') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m13_unclassified_silence;
+    ah.xiAnomalyRecords.anom_xi_m13_unclassified_silence = {
+      anomalyId: 'anom_xi_m13_unclassified_silence',
+      anomalyType: 'causal',
+      mapId: 'xi_m13_eternal_silence_valley',
+      tierReached: 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  } else if (nodeId === 'node_xi_m13_echo_relay_study') {
+    ah.xiFacilityRestorations.xi_fac_m13_silence_recorder = {
+      facilityId: 'xi_fac_m13_silence_recorder',
+      mapId: 'xi_m13_eternal_silence_valley',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+  }
+
+  // Chapter 4 side effects (P2-D)
+  if (nodeId === 'node_xi_m14_triple_obs_site') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m14_layered_echo;
+    ah.xiAnomalyRecords.anom_xi_m14_layered_echo = {
+      anomalyId: 'anom_xi_m14_layered_echo',
+      anomalyType: 'historical',
+      mapId: 'xi_m14_beyond_shore_wilds',
+      tierReached: Math.max(prev?.tierReached ?? 1, 1) as 1 | 2 | 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  } else if (
+    nodeId === 'node_xi_m14_cross_region_archive' ||
+    nodeId === 'node_xi_m14_anomaly_mirror_ridge'
+  ) {
+    const prev = ah.xiAnomalyRecords.anom_xi_m14_spatial_resonance;
+    ah.xiAnomalyRecords.anom_xi_m14_spatial_resonance = {
+      anomalyId: 'anom_xi_m14_spatial_resonance',
+      anomalyType: 'spatial',
+      mapId: 'xi_m14_beyond_shore_wilds',
+      tierReached: Math.max(prev?.tierReached ?? 1, 1) as 1 | 2 | 3,
+      routeMode: nodeId === 'node_xi_m14_anomaly_mirror_ridge' ? 'm14_mirror_ridge' : 'm14_archive',
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+    const isMirrorRidge = nodeId === 'node_xi_m14_anomaly_mirror_ridge';
+    appendXiClueRevisionInternal(
+      ah,
+      'clue_xi_m14_cross_region_anomalies',
+      isMirrorRidge ? 'Ch4-03·映照石脊' : 'Ch4-03·比对台',
+      isMirrorRidge
+        ? '【M14 映照石脊等效采集修订】于彼岸映照石脊采得空间波纹样本并与 M06/M12/M13 并置比对，维持『相似但因果未定』界线（保留全部原证）。'
+        : '【M14 跨区比对台初录修订】已于彼岸跨区比对台调取 M06/M12/M13/M14 四域波形样本，严守『相似不等于同源』准则（保留全部原证）。',
+      isMirrorRidge ? '高（双节点交叉采录）' : '中（比对台初录）',
+      nodeId,
+      now
+    );
+  } else if (nodeId === 'node_xi_m14_outer_obs_restore') {
+    ah.xiFacilityRestorations.xi_fac_m14_triple_obs_array = {
+      facilityId: 'xi_fac_m14_triple_obs_array',
+      mapId: 'xi_m14_beyond_shore_wilds',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+  } else if (nodeId === 'node_xi_m15_ferry_ruins') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m15_ferry_drift;
+    ah.xiAnomalyRecords.anom_xi_m15_ferry_drift = {
+      anomalyId: 'anom_xi_m15_ferry_drift',
+      anomalyType: 'environment',
+      mapId: 'xi_m15_endless_ferry',
+      tierReached: Math.max(prev?.tierReached ?? 1, 1) as 1 | 2 | 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  } else if (nodeId === 'node_xi_m15_ferry_archive_dock_entry') {
+    ah.xiFacilityRestorations.xi_fac_m15_ferry_archive_dock = {
+      facilityId: 'xi_fac_m15_ferry_archive_dock',
+      mapId: 'xi_m15_endless_ferry',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+  } else if (nodeId === 'node_xi_m15_ferry_relay_restore') {
+    ah.xiFacilityRestorations.xi_fac_m15_ferry_relay_spire = {
+      facilityId: 'xi_fac_m15_ferry_relay_spire',
+      mapId: 'xi_m15_endless_ferry',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+    const prev = ah.xiAnomalyRecords.anom_xi_m15_chronicle_interference;
+    ah.xiAnomalyRecords.anom_xi_m15_chronicle_interference = {
+      anomalyId: 'anom_xi_m15_chronicle_interference',
+      anomalyType: 'causal',
+      mapId: 'xi_m15_endless_ferry',
+      tierReached: Math.max(prev?.tierReached ?? 2, 2) as 1 | 2 | 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  }
+
+  // Chapter 5 side effects (P2-E)
+  if (nodeId === 'node_xi_m16_five_band_anomaly_matrix') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m16_source_resonance;
+    ah.xiAnomalyRecords.anom_xi_m16_source_resonance = {
+      anomalyId: 'anom_xi_m16_source_resonance',
+      anomalyType: 'spatial',
+      mapId: 'xi_m16_source_echo_land',
+      tierReached: Math.max(prev?.tierReached ?? 1, 1) as 1 | 2 | 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  } else if (nodeId === 'node_xi_m16_restore_main_array') {
+    ah.xiFacilityRestorations.xi_fac_m16_obs_main_array = {
+      facilityId: 'xi_fac_m16_obs_main_array',
+      mapId: 'xi_m16_source_echo_land',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+  } else if (nodeId === 'node_xi_m16_restore_history_core') {
+    ah.xiFacilityRestorations.xi_fac_m16_history_record_core = {
+      facilityId: 'xi_fac_m16_history_record_core',
+      mapId: 'xi_m16_source_echo_land',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+  } else if (nodeId === 'node_xi_m16_restore_echo_calibrator') {
+    ah.xiFacilityRestorations.xi_fac_m16_echo_calibrator = {
+      facilityId: 'xi_fac_m16_echo_calibrator',
+      mapId: 'xi_m16_source_echo_land',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+  } else if (nodeId === 'node_xi_m16_restore_archive_aggregator') {
+    ah.xiFacilityRestorations.xi_fac_m16_archive_aggregator = {
+      facilityId: 'xi_fac_m16_archive_aggregator',
+      mapId: 'xi_m16_source_echo_land',
+      stage: 1,
+      maxStage: 1,
+      restoredAt: now,
+    };
+  } else if (nodeId === 'node_xi_m16_interrupted_logs') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m16_broken_record_gap;
+    ah.xiAnomalyRecords.anom_xi_m16_broken_record_gap = {
+      anomalyId: 'anom_xi_m16_broken_record_gap',
+      anomalyType: 'historical',
+      mapId: 'xi_m16_source_echo_land',
+      tierReached: Math.max(prev?.tierReached ?? 1, 1) as 1 | 2 | 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  } else if (nodeId === 'node_xi_m16_boundary_audit_pillar') {
+    const prev = ah.xiAnomalyRecords.anom_xi_m16_boundary_interference;
+    ah.xiAnomalyRecords.anom_xi_m16_boundary_interference = {
+      anomalyId: 'anom_xi_m16_boundary_interference',
+      anomalyType: 'sealing',
+      mapId: 'xi_m16_source_echo_land',
+      tierReached: Math.max(prev?.tierReached ?? 1, 1) as 1 | 2 | 3,
+      handlingStrategy: prev?.handlingStrategy,
+      updatedAt: now,
+    };
+  } else if (nodeId === 'node_xi_m16_manifest_plateau_coords') {
+    if (!ah.xiCoordinateManifestation && state.defeatedBosses.includes(XI_PROJECTION_BOSS_ID)) {
+      ah.xiCoordinateManifestation = {
+        resultId: XI_COORDINATE_RESULT_ID,
+        manifestedAt: now,
+        questId: 'q_v11_ch5_08_source_coordinates',
+        nodeId: 'node_xi_m16_manifest_plateau_coords',
+        projectionDefeated: true,
+      };
+    }
+  }
+  syncXiCrossMapChainsInternal(state, nodeId, now);
+  syncV11EraRelicsFromInventoryAndCodex(state, now);
+  syncXiCh5EndgamePrerequisites(state);
+}
+
+export interface XiEndgamePrerequisiteStatus {
+  semanticKey: (typeof XI_CH5_ENDGAME_PREREQUISITES)[number]['semanticKey'];
+  label: string;
+  sourcePlotFlag: string;
+  producingStage: string;
+  producingQuestId: string;
+  satisfied: boolean;
+}
+
+export function syncXiCh5EndgamePrerequisites(state: GameState): void {
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens) return;
+  const flags = state.lore?.plotFlags ?? [];
+  const ah = state.aboveHeavens;
+  ah.xiEndgamePrerequisites = {
+    historyTotalReview: flags.includes('flag_xi_prep_history_audit'),
+    crossRegionAnomalyComparison: flags.includes('flag_xi_prep_anomaly_matrix'),
+    ancientObservationSystemRestored: flags.includes('flag_xi_prep_facility_restored'),
+    sourceInvestigationConclusion: flags.includes('flag_xi_prep_source_conclusion'),
+  };
+}
+
+export function getXiEndgamePrerequisiteStatuses(
+  state: GameState
+): XiEndgamePrerequisiteStatus[] {
+  const flags = state.lore?.plotFlags ?? [];
+  return XI_CH5_ENDGAME_PREREQUISITES.map((def) => ({
+    semanticKey: def.semanticKey,
+    label: def.label,
+    sourcePlotFlag: def.sourcePlotFlag,
+    producingStage: def.producingStage,
+    producingQuestId: def.producingQuestId,
+    satisfied: flags.includes(def.sourcePlotFlag),
+  }));
+}
+
+export function canChallengeXiNamelessProjection(state: GameState): {
+  ok: boolean;
+  reason?: string;
+  missingPrerequisites: string[];
+} {
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens?.enteredAt) {
+    return {
+      ok: false,
+      reason: '请先开启《完美遮天》Mod 与第十一卷【上苍之上】通道。',
+      missingPrerequisites: XI_CH5_ENDGAME_PREREQUISITES.map((p) => p.label),
+    };
+  }
+  if (!state.unlockedMaps.includes('xi_m16_source_echo_land')) {
+    return {
+      ok: false,
+      reason: '尚未解锁【XI-M16 源头回响之地】。',
+      missingPrerequisites: XI_CH5_ENDGAME_PREREQUISITES.map((p) => p.label),
+    };
+  }
+  const prereqStatuses = getXiEndgamePrerequisiteStatuses(state);
+  const missingPrerequisites = prereqStatuses.filter((p) => !p.satisfied).map((p) => p.label);
+  if (missingPrerequisites.length > 0) {
+    return {
+      ok: false,
+      reason: `终局投影四项前置未齐备（尚缺：${missingPrerequisites.join('、')}）。`,
+      missingPrerequisites,
+    };
+  }
+  const flags = state.lore?.plotFlags ?? [];
+  const ch507Claimed = state.quests['q_v11_ch5_07_plateau_echo']?.status === 'claimed';
+  if (!ch507Claimed || !flags.includes('flag_xi_e15_projection_descended')) {
+    return {
+      ok: false,
+      reason: '请先完成并领取【Ch5-07 高原回响】任务（在线启动观测体系并降临投影）。',
+      missingPrerequisites: [],
+    };
+  }
+  const ch508Status = state.quests['q_v11_ch5_08_source_coordinates']?.status;
+  if (ch508Status !== 'active') {
+    return {
+      ok: false,
+      reason: '仅可在接取【Ch5-08 源头的坐标】期间在线发起终局投影挑战。',
+      missingPrerequisites: [],
+    };
+  }
+  return { ok: true, missingPrerequisites: [] };
 }
 
 export function advanceV11SealStage(
@@ -431,6 +1602,17 @@ export function recordV11CombatVictory(
       '【隐藏极限达成】你成功击溃 5000T 隐藏首领【无始无终·源隙古影】，留名无始无终之隙！',
       now,
       'rare'
+    );
+  }
+  if (monsterId === XI_PROJECTION_BOSS_ID) {
+    ah.xiNamelessProjectionDefeated = true;
+    ah.canonUltimateTrueBodiesUntouched = true;
+    pushV11Log(
+      state,
+      'seal',
+      '【终局投影击退】你成功击退【高原始祖·无名投影】（非始祖本体），现可前往 M16 封存诡异高原坐标！',
+      now,
+      'gold'
     );
   }
 }
@@ -589,8 +1771,14 @@ export interface Volume11DiagnosticCheck {
 export function runVolume11Diagnostics(state: GameState): Volume11DiagnosticCheck[] {
   const modOn = isModEnabled(state, 'perfect_zhetian');
   const ah = state.aboveHeavens;
-  const mainMapsRegistered = VOLUME11_MAIN_MAP_CHAIN.every((id) => Boolean(VOLUME11_MAPS[id]));
-  const hiddenMapRegistered = Boolean(VOLUME11_MAPS[V11_HIDDEN_GAP_MAP_ID]);
+  const mainMapsRegistered =
+    Boolean(VOLUME11_MAPS[V11_SAFE_HUB_MAP_ID]) &&
+    VOLUME11_FORMAL_MAP_IDS.length === 16 &&
+    VOLUME11_MAIN_MAP_CHAIN.every((id) => Boolean(VOLUME11_MAPS[id]));
+  const m17Map = VOLUME11_MAPS[XI_M17_MAP_ID];
+  const m17RestrictedValid = Boolean(
+    m17Map && m17Map.restrictedReference === true && m17Map.zoneType === 'restricted_reference'
+  );
   const finalBoss = MONSTERS[V11_FINAL_BOSS_ID];
   const hiddenBoss = MONSTERS[V11_HIDDEN_BOSS_ID];
   const mistPuppet = MONSTERS.v11_mob_mist_puppet;
@@ -603,9 +1791,9 @@ export function runVolume11Diagnostics(state: GameState): Volume11DiagnosticChec
   return [
     {
       id: 'v11_diag_maps',
-      label: 'V11 地图链完整性（10 主图 + 1 隐藏图）',
-      passed: mainMapsRegistered && hiddenMapRegistered,
-      detail: `${VOLUME11_MAIN_MAP_CHAIN.length} 主图 + 1 隐藏图已注册`,
+      label: 'V11 地图拓扑完整性（16 正式图 + XI-M17 受限参照区）',
+      passed: mainMapsRegistered && m17RestrictedValid,
+      detail: `${VOLUME11_FORMAL_MAP_IDS.length} 正式可玩图 + XI-M17 受限参照区已注册`,
     },
     {
       id: 'v11_diag_monster_scale',

@@ -38,7 +38,7 @@ import { AboveHeavensView } from './components/AboveHeavensView';
 import { VirtualGodRealmView } from './components/VirtualGodRealmView';
 import { WorldMapView } from './components/WorldMapView';
 import { EXPLORATION_NODE_MAP, EXPLORATION_NODES, EXPLORATION_PUZZLES } from './game/data/explorationData';
-import { MONSTERS, NPCS } from './game/data/maps';
+import { MAPS, MONSTERS, NPCS } from './game/data/maps';
 import { getRealmByIndex } from './game/data/realms';
 import { HISTORICAL_CLUE_MAP, LEGEND_CHARACTER_MAP } from './game/data/worldLore';
 import { formatCompactCn } from './game/format';
@@ -127,6 +127,7 @@ import {
   buyFromSectShop,
   claimQuestReward,
   doSectContributionTask,
+  interactNpcForQuest,
   joinSect,
   notifyQuestEvent,
   resolveQuestDestination,
@@ -298,6 +299,8 @@ import {
 } from './game/systems/ultimateAncientLandSystem';
 import {
   advanceV11SealStage,
+  advanceXiAnomalyObservation,
+  compareCh1HistoricalClues,
   discoverV11SourceNode,
   enterAboveHeavens,
   purchaseV11ShopItem,
@@ -1076,6 +1079,12 @@ export default function App() {
   };
 
   const handleTravelMap = (mapId: string) => {
+    const targetMap = MAPS[mapId];
+    if (targetMap?.restrictedReference || targetMap?.zoneType === 'restricted_reference') {
+      showToast(`【${targetMap.name}】为受限参照区域，仅开放外围只读观测，禁止进入挂机或挑战。`);
+      soundEngine.playClick();
+      return;
+    }
     mutateGame((d) => {
       if (d.unlockedMaps.includes(mapId)) {
         stopActivityIfLeavingCombatMap(d, mapId);
@@ -1295,6 +1304,9 @@ export default function App() {
         stopActivityIfLeavingCombatMap(d, dest.mapId!);
         d.currentMapId = dest.mapId!;
       });
+    }
+    if (dest.npcId && !dest.mapLocked) {
+      setPreferredNpcId(dest.npcId);
     }
     setActiveTab(dest.tab as NavTab);
     soundEngine.playClick();
@@ -1749,6 +1761,23 @@ export default function App() {
       next.currentMapId = npc.mapId;
     }
     const res = interactNpcForExploration(next, npcId, nodeId, kind);
+    latestStateRef.current = next;
+    setGameState(next);
+    persistIfFormal(next);
+    showToast(res.message);
+    if (res.ok) soundEngine.playBreakthrough();
+    else soundEngine.playClick();
+    return res;
+  };
+
+  const handleTalkQuestNpc = (npcId: string, questId: string) => {
+    const next = structuredClone(latestStateRef.current);
+    const npc = NPCS[npcId];
+    if (npc && next.unlockedMaps.includes(npc.mapId) && next.currentMapId !== npc.mapId) {
+      stopActivityIfLeavingCombatMap(next, npc.mapId);
+      next.currentMapId = npc.mapId;
+    }
+    const res = interactNpcForQuest(next, npcId, questId);
     latestStateRef.current = next;
     setGameState(next);
     persistIfFormal(next);
@@ -3088,6 +3117,7 @@ export default function App() {
               setActiveTab('exploration');
             }}
             onNpcExplorationAction={handleNpcExplorationAction}
+            onTalkQuestNpc={handleTalkQuestNpc}
             onStartTimedExploration={handleStartTimedExploration}
           />
         )}
@@ -3897,6 +3927,14 @@ export default function App() {
             onStartBossCombat={(mapId: string, monsterId: string) => {
               handleStartCombat(mapId, monsterId, false);
             }}
+            onAdvanceXiAnomaly={(anomalyId, action) => {
+              mutateGame((d) => {
+                const res = advanceXiAnomalyObservation(d, anomalyId, action);
+                persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playClick();
+            }}
           />
         )}
 
@@ -3969,6 +4007,14 @@ export default function App() {
             onInteractCharacter={handleInteractCharacter}
             onCompleteProjection={handleCompleteProjection}
             onClaimInheritance={handleClaimInheritance}
+            onCompareCh1Clues={(compareId) => {
+              mutateGame((d) => {
+                const res = compareCh1HistoricalClues(d, compareId);
+                persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playClick();
+            }}
           />
         )}
 
