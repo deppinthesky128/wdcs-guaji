@@ -7650,6 +7650,620 @@ export const VOLUME11_NODES: ExplorationNodeDefinition[] = [
     },
     "modId": "perfect_zhetian"
   },
+  // =========================================================================
+  // Stage XI-17-P2-F3-C3: 第五篇 15 个支线节点 + 7 个隐藏节点（含 DV35、DV36）= 22 个节点
+  // =========================================================================
+  {
+    "id": "node_xi_s27_aux_mirror_tower_1",
+    "mapId": "xi_m16_source_echo_land",
+    "title": "XI-S27 · 备用辅镜塔一号",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch5_04_observation_system"
+    ],
+    "requiredFlags": [
+      "flag_xi_e14_observation_restored"
+    ],
+    "summary": "【XI-S27 支线勘测】检修第一座外围备用辅镜塔，比对其与 M16 主阵只读读档接口的一致性，确认无任何深域通道机制。",
+    "narrative": "记录备用辅镜塔一号的外围校准参数，严禁借此修改任何主线前提或无名投影战斗数值。",
+    "rewards": {
+      "cultivationXp": 3400000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s27_aux_mirror_tower_2",
+    "mapId": "xi_m16_source_echo_land",
+    "title": "XI-S27 · 备用辅镜塔二号",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch5_04_observation_system"
+    ],
+    "requiredFlags": [
+      "flag_xi_e14_observation_restored"
+    ],
+    "summary": "【XI-S27 支线勘测】校验第二座外围备用辅镜塔长基线分担负荷，确认其仅服务外围只读校准。",
+    "narrative": "测录备用辅镜塔二号的只读分担结构，证实古代观测体系刻意采用多层外围冗余设计。",
+    "rewards": {
+      "cultivationXp": 3400000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s27_aux_mirror_tower_3",
+    "mapId": "xi_m16_source_echo_land",
+    "title": "XI-S27 · 备用辅镜塔三号",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch5_04_observation_system"
+    ],
+    "requiredFlags": [
+      "flag_xi_e14_observation_restored"
+    ],
+    "summary": "【XI-S27 支线勘测】封存第三座备用辅镜塔的残存校准日志，并标注停摆前最终全网校准记录已缺失。",
+    "narrative": "完成三座备用辅镜塔汇总勘察，生成线索 clue_xi_s27_aux_mirror_network（不提前产出任何高原坐标）。",
+    "rewards": {
+      "cultivationXp": 3400000000000000,
+      "clueIds": [
+        "clue_xi_s27_aux_mirror_network"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s28_crystal_plate_1",
+    "mapId": "xi_m16_source_echo_land",
+    "title": "XI-S28 · 中断记录晶板·甲",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch5_02_gather_history"
+    ],
+    "requiredFlags": [
+      "flag_xi_e13_grand_history_audit"
+    ],
+    "requiredMapExploration": {
+      "mapId": "xi_m16_source_echo_land",
+      "minNormalExplorationRounds": 2
+    },
+    "summary": "【XI-S28 支线勘测】须在 M16 累计至少 2 轮有效常规探索后定位第一枚中断前夕封存记录晶板。",
+    "narrative": "清理晶板·甲外层浮灰并保留残缺时间戳，严禁虚构单一袭击者名号。",
+    "rewards": {
+      "cultivationXp": 3500000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s28_crystal_plate_2",
+    "mapId": "xi_m16_source_echo_land",
+    "title": "XI-S28 · 中断记录晶板·乙",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch5_02_gather_history"
+    ],
+    "requiredFlags": [
+      "flag_xi_e13_grand_history_audit"
+    ],
+    "requiredMapExploration": {
+      "mapId": "xi_m16_source_echo_land",
+      "minNormalExplorationRounds": 2
+    },
+    "summary": "【XI-S28 支线勘测】校对晶板·乙与晶板·甲之间的封存时间间隔，揭示外围作业系分批停摆。",
+    "narrative": "拓录晶板·乙时间戳与班次序号，与宁微待校的第三枚晶板互参。",
+    "rewards": {
+      "cultivationXp": 3500000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s28_crystal_plate_3",
+    "mapId": "xi_m16_source_echo_land",
+    "title": "XI-S28 · 中断记录晶板·丙",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch5_02_gather_history"
+    ],
+    "requiredFlags": [
+      "flag_xi_e13_grand_history_audit"
+    ],
+    "requiredMapExploration": {
+      "mapId": "xi_m16_source_echo_land",
+      "minNormalExplorationRounds": 2
+    },
+    "summary": "【XI-S28 支线勘测】完成三枚中断记录晶板时间戳总核对，生成线索 clue_xi_s28_last_sealed_plates。",
+    "narrative": "确认古代调查中断非单一瞬间全面覆灭，并如实保留未封存草稿是否存在的未知空白。",
+    "rewards": {
+      "cultivationXp": 3500000000000000,
+      "clueIds": [
+        "clue_xi_s28_last_sealed_plates"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s29_silent_zone_a",
+    "mapId": "xi_m16_source_echo_land",
+    "title": "XI-S29 · 外围静默带·甲区界标",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch5_01_reach_echo_land"
+    ],
+    "requiredFlags": [
+      "flag_xi_ch5_01_done"
+    ],
+    "requiredMapExploration": {
+      "mapId": "xi_m16_source_echo_land",
+      "minMapExplorationPct": 30
+    },
+    "summary": "【XI-S29 支线勘测】M16 探索度达到 30% 以上可进入外围静默带甲区界标，读数连续归零。",
+    "narrative": "测绘静默带甲区界标清晰刻文，严守 M16 与 M17 受限参照边界之内。",
+    "rewards": {
+      "cultivationXp": 3600000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s29_silent_zone_b",
+    "mapId": "xi_m16_source_echo_land",
+    "title": "XI-S29 · 外围静默带·乙区缓冲桩",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch5_01_reach_echo_land"
+    ],
+    "requiredFlags": [
+      "flag_xi_ch5_01_done"
+    ],
+    "requiredMapExploration": {
+      "mapId": "xi_m16_source_echo_land",
+      "minMapExplorationPct": 30
+    },
+    "summary": "【XI-S29 支线勘测】检验乙区缓冲桩隔绝读数，定位其恰位于 M16 与 M17 参照界线间。",
+    "narrative": "核对乙区缓冲桩稳定读数，确认此带系前人预留之外围安全缓冲区。",
+    "rewards": {
+      "cultivationXp": 3600000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s29_silent_zone_c",
+    "mapId": "xi_m16_source_echo_land",
+    "title": "XI-S29 · 外围静默带·丙区界外止步碑",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch5_01_reach_echo_land"
+    ],
+    "requiredFlags": [
+      "flag_xi_ch5_01_done"
+    ],
+    "requiredMapExploration": {
+      "mapId": "xi_m16_source_echo_land",
+      "minMapExplorationPct": 30
+    },
+    "summary": "【XI-S29 支线勘测】在丙区界外止步碑止步封档，绝不探入缓冲区外侧深层封印，写入线索 clue_xi_s29_outer_silent_buffer。",
+    "narrative": "完成外围静默缓冲区测绘并止步界碑之内，保持外侧深层机制严格不可探知。",
+    "rewards": {
+      "cultivationXp": 3600000000000000,
+      "clueIds": [
+        "clue_xi_s29_outer_silent_buffer"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s30_abandoned_scar_crate",
+    "mapId": "xi_m16_source_echo_land",
+    "title": "XI-S30 · 蚀痕会溃散遗弃箱",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch5_05_interrupted_survey",
+      "q_v11_s25_ferry_sealed_manifest"
+    ],
+    "requiredFlags": [
+      "flag_xi_s25_completed"
+    ],
+    "requiredMapExploration": {
+      "mapId": "xi_m16_source_echo_land",
+      "minMapExplorationPct": 25
+    },
+    "summary": "【XI-S30 跨篇可选支线】已领取 XI-S25 且 M16 探索度达 25% 后，清点蚀痕会溃散前夕仓促遗弃的外围封存调查箱。",
+    "narrative": "开箱核查外围盗掘账本，印证蚀痕会已彻底丧失在 M16 的有组织活动能力。",
+    "rewards": {
+      "cultivationXp": 3700000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s30_dismantled_ward",
+    "mapId": "xi_m16_source_echo_land",
+    "title": "XI-S30 · 拆除的简易警戒阵",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch5_05_interrupted_survey",
+      "q_v11_s25_ferry_sealed_manifest"
+    ],
+    "requiredFlags": [
+      "flag_xi_s25_completed"
+    ],
+    "requiredMapExploration": {
+      "mapId": "xi_m16_source_echo_land",
+      "minMapExplorationPct": 25
+    },
+    "summary": "【XI-S30 跨篇可选支线】拆除蚀痕会最后遗留的简易警戒阵残骸并写入线索 clue_xi_s30_scar_cult_dissolution。",
+    "narrative": "正式收束蚀痕会原创外围对立势力线（绝非诡异高原附属组织）。",
+    "rewards": {
+      "cultivationXp": 3700000000000000,
+      "clueIds": [
+        "clue_xi_s30_scar_cult_dissolution"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s31_five_civ_sample_dock",
+    "mapId": "xi_m16_source_echo_land",
+    "title": "XI-S31 · 五文明外围样本校验台",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch5_04_observation_system"
+    ],
+    "requiredFlags": [
+      "flag_xi_e14_observation_restored"
+    ],
+    "summary": "【XI-S31 支线勘测】在 M16 校验台并列检视炼器、阵法、修行、生命、观测五脉独立外围样本的协同参数。",
+    "narrative": "确认五脉样本在抗蚀与观测校准上互有增益，而底层体系保持各自独立。",
+    "rewards": {
+      "cultivationXp": 3800000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s31_convergence_record",
+    "mapId": "xi_m16_source_echo_land",
+    "title": "XI-S31 · 五脉并行终章汇总卷",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch5_04_observation_system"
+    ],
+    "requiredFlags": [
+      "flag_xi_e14_observation_restored"
+    ],
+    "summary": "【XI-S31 支线勘测】汇总五脉在终章调查中的并行参照价值并写入线索 clue_xi_s31_five_civ_parallel_epilogue。",
+    "narrative": "归档《五脉并行终章汇总卷》，不将五文明合并为统一组织，亦不伪造完整传承全貌。",
+    "rewards": {
+      "cultivationXp": 3800000000000000,
+      "clueIds": [
+        "clue_xi_s31_five_civ_parallel_epilogue"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s32_outpost_beacon",
+    "mapId": "xi_m16_source_echo_land",
+    "title": "XI-S32 · 拾烬盟外围永久守望灯桩",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch5_08_source_coordinates"
+    ],
+    "requiredFlags": [
+      "flag_xi_e16_plateau_coords_manifested"
+    ],
+    "summary": "【XI-S32 终章余韵】坐标显现后于 M16 外围立起拾烬盟长期守望灯桩，切换观测中枢至低功耗长期守望模式。",
+    "narrative": "严格守在外围界桩内侧设立哨站，绝不开放诡异高原或解除任何深层封印。",
+    "rewards": {
+      "cultivationXp": 4000000000000000
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_s32_final_archive_seal",
+    "mapId": "xi_m16_source_echo_land",
+    "title": "XI-S32 · 总考正本外围封存石龛",
+    "category": "side",
+    "actionType": "combat_clear",
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch5_08_source_coordinates"
+    ],
+    "requiredFlags": [
+      "flag_xi_e16_plateau_coords_manifested"
+    ],
+    "summary": "【XI-S32 终章余韵】将第十一卷外围总考正本封存入哨站石龛并写入线索 clue_xi_s32_ash_alliance_watch。",
+    "narrative": "封存外围总考正本与坐标记录，保留高原内部情形留待未来篇章。",
+    "rewards": {
+      "cultivationXp": 4000000000000000,
+      "clueIds": [
+        "clue_xi_s32_ash_alliance_watch"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h25_shen_yan_final_survey",
+    "mapId": "xi_m16_source_echo_land",
+    "title": "XI-H25 · 沈砚：最后一次外围勘察",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch5_06_unpassable_boundary"
+    ],
+    "requiredFlags": [
+      "flag_xi_m17_boundary_confirmed"
+    ],
+    "summary": "【XI-H25 独立隐藏观测】沈砚沿 M16 全部外围安全界桩完成最后一次巡查，绘就覆盖 M01 至 M16 的拾烬盟总勘测图（XI-DV35），严格止步于 M17 不可越界红线外。",
+    "narrative": "协助沈砚核对全卷十六张正式外围地图探索线，通过 grantUniqueV11EraRelic 唯一获取 XI-DV35 并写入线索 clue_xi_h25_shen_yan_survey。",
+    "rewards": {
+      "cultivationXp": 3600000000000000,
+      "items": [
+        {
+          "itemId": "relic_xi_dv35_ash_alliance_master_map",
+          "count": 1
+        },
+        {
+          "itemId": "mat_v11_pure_jade_ash",
+          "count": 6
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h25_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h25_shen_yan_survey"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h26_ning_wei_master_archive",
+    "mapId": "xi_m16_source_echo_land",
+    "title": "XI-H26 · 宁微：上苍外围历史总考",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch5_02_gather_history"
+    ],
+    "requiredFlags": [
+      "flag_xi_e13_grand_history_audit"
+    ],
+    "summary": "【XI-H26 独立隐藏观测】宁微在 M16 史录静室将五篇全部原始证词、修订批注与未解问题按四层证据法装订成《上苍外围总观测记录》（XI-DV36）。",
+    "narrative": "复核总录零删改架构并通过 grantUniqueV11EraRelic 唯一获取 XI-DV36，完成节点并写入线索 clue_xi_h26_ning_wei_master。",
+    "rewards": {
+      "cultivationXp": 3600000000000000,
+      "items": [
+        {
+          "itemId": "relic_xi_dv36_above_periphery_archive",
+          "count": 1
+        },
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 3
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h26_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h26_ning_wei_master"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h27_gongshu_final_overhaul",
+    "mapId": "xi_m16_source_echo_land",
+    "title": "XI-H27 · 公输朔：观测中枢的最后修复",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch5_04_observation_system"
+    ],
+    "requiredFlags": [
+      "flag_xi_e14_observation_restored"
+    ],
+    "summary": "【XI-H27 独立隐藏观测】公输朔在 M16 观测主阵底层刻下长期低功耗维护铭文，并锁死全部越界高危接口与废弃阵眼。",
+    "narrative": "检验四座外围观测设施安全熔断阈值并写入线索 clue_xi_h27_gongshu_overhaul，绝不触碰终极封印。",
+    "rewards": {
+      "cultivationXp": 3500000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_sky_gold_grain",
+          "count": 6
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h27_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h27_gongshu_overhaul"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h28_scar_cult_last_deal",
+    "mapId": "xi_m16_source_echo_land",
+    "title": "XI-H28 · 蚀痕会：最后的交易",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch5_05_interrupted_survey"
+    ],
+    "requiredFlags": [
+      "flag_xi_ch5_interrupted_investigation"
+    ],
+    "summary": "【XI-H28 独立隐藏观测】M16 边缘废帐留存蚀痕会残余头目临散前互相倒卖伪造「高原秘图」的字据，彻底打破其掌控源头情报之虚言。",
+    "narrative": "封存矛盾伪图字据并写入线索 clue_xi_h28_scar_last_deal，不与 XI-S30 互相强制锁死。",
+    "rewards": {
+      "cultivationXp": 3500000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_weird_mist_crystal",
+          "count": 4
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h28_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h28_scar_last_deal"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h46_ancestor_refraction_08",
+    "mapId": "xi_m16_source_echo_land",
+    "title": "XI-H46 · 诡异始祖相关外围折射记录·第8席（档案编号）",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch5_04_observation_system"
+    ],
+    "requiredFlags": [
+      "flag_xi_e14_observation_restored"
+    ],
+    "requiredMapExploration": {
+      "mapId": "xi_m16_source_echo_land",
+      "minMapExplorationPct": 40
+    },
+    "summary": "【XI-H46 独立隐藏观测】M16 主阵长曝光扫描（需探索度 >= 40%）捕获一段与诡异始祖相关的外围异常折射记录（档案编号第8席，不确认境界层级与具体身份，不出现本体）。",
+    "narrative": "收录只读寂灭回响外围波形并写入线索 clue_xi_h46_ancestor_refraction_08（第8席仅为归档流水号，不代表排名或势力序列）。",
+    "rewards": {
+      "cultivationXp": 3800000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_seal_core_shard",
+          "count": 1
+        },
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h46_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h46_ancestor_refraction_08"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h47_ancestor_refraction_09",
+    "mapId": "xi_m16_source_echo_land",
+    "title": "XI-H47 · 诡异始祖相关外围折射记录·第9席（档案编号）",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch5_04_observation_system"
+    ],
+    "requiredFlags": [
+      "flag_xi_e14_observation_restored"
+    ],
+    "requiredMapExploration": {
+      "mapId": "xi_m16_source_echo_land",
+      "minNormalExplorationRounds": 2
+    },
+    "summary": "【XI-H47 独立隐藏观测】M16 副档案室（需累计常规探索 >= 2 轮）复原加密外围观测片，属与诡异始祖相关的外围异常折射记录（档案编号第9席，不确认境界层级与具体身份）。",
+    "narrative": "录入极远偏角外围折影摘要并写入线索 clue_xi_h47_ancestor_refraction_09（第9席仅为归档流水号，绝不与其他隐藏事件互锁）。",
+    "rewards": {
+      "cultivationXp": 3800000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_seal_core_shard",
+          "count": 1
+        },
+        {
+          "itemId": "mat_v11_weird_mist_crystal",
+          "count": 3
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h47_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h47_ancestor_refraction_09"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  },
+  {
+    "id": "node_xi_h48_ancestor_refraction_10",
+    "mapId": "xi_m16_source_echo_land",
+    "title": "XI-H48 · 诡异始祖相关外围折射记录·第10席（档案编号）",
+    "category": "hidden",
+    "actionType": "combat_clear",
+    "requireMapABComplete": false,
+    "minRealmIndex": 27,
+    "requiredQuestsClaimed": [
+      "q_v11_ch5_08_source_coordinates"
+    ],
+    "requiredFlags": [
+      "flag_xi_e16_plateau_coords_manifested"
+    ],
+    "summary": "【XI-H48 独立隐藏观测】Ch5-08 坐标显现并领取后，终章守望阵列补录第十份与诡异始祖相关的外围异常折射记录（档案编号第10席，只读归档，不出现本体、不开放高原）。",
+    "narrative": "补录外围频谱摘要并写入线索 clue_xi_h48_ancestor_refraction_10（第10席仅为流水编号，亦不代表已掌握高原完整真相）。",
+    "rewards": {
+      "cultivationXp": 4000000000000000,
+      "items": [
+        {
+          "itemId": "mat_v11_seal_core_shard",
+          "count": 2
+        },
+        {
+          "itemId": "pill_v11_clear_source_dew",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_h48_completed"
+      ],
+      "clueIds": [
+        "clue_xi_h48_ancestor_refraction_10"
+      ]
+    },
+    "modId": "perfect_zhetian"
+  }
 ];
 
 export const VOLUME11_HISTORICAL_CLUES: HistoricalClueDefinition[] = [
@@ -9928,6 +10542,295 @@ export const VOLUME11_HISTORICAL_CLUES: HistoricalClueDefinition[] = [
     "relatedCharacterIds": [],
     "rewardCultivationXp": 2250000000000000
   },
+  // =========================================================================
+  // Stage XI-17-P2-F3-C3: 第五篇 13 条历史线索（6 支线 + 7 隐藏事件）
+  // =========================================================================
+  {
+    "id": "clue_xi_s27_aux_mirror_network",
+    "title": "备用辅镜塔冗余校准档案",
+    "mapId": "xi_m16_source_echo_land",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S27】M16 主观测中枢之外分布着三座备用辅镜塔，用于分担外围长基线校准负荷。",
+    "discoveryText": "【直接记录】M16 主观测中枢之外分布着三座备用辅镜塔，用于分担外围长基线校准负荷。【间接佐证】辅镜塔与主阵采用同源外围读档接口，无任何深域通道功能。【历史推断】古代观测体系刻意设计了多层外围冗余以防单点失效。【未知留白】辅镜塔停摆前的最后一次全网校准记录已缺失。",
+    "originalEvidence": "M16 主观测中枢之外分布着三座备用辅镜塔，用于分担外围长基线校准负荷。",
+    "initialInterpretation": "古代观测体系刻意设计了多层外围冗余以防单点失效。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "辅镜塔停摆前的最后一次全网校准记录已缺失。"
+    ],
+    "directRecord": "M16 主观测中枢之外分布着三座备用辅镜塔，用于分担外围长基线校准负荷。",
+    "indirectEvidence": "辅镜塔与主阵采用同源外围读档接口，无任何深域通道功能。",
+    "historicalInference": "古代观测体系刻意设计了多层外围冗余以防单点失效。",
+    "unknownInfo": "辅镜塔停摆前的最后一次全网校准记录已缺失。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 3400000000000000
+  },
+  {
+    "id": "clue_xi_s28_last_sealed_plates",
+    "title": "中断前夕三枚封存晶板记录",
+    "mapId": "xi_m16_source_echo_land",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S28】源头回响区边缘封存着三枚中断前夕的记录晶板，保留残缺时间戳。",
+    "discoveryText": "【直接记录】源头回响区边缘封存着三枚中断前夕的记录晶板，保留残缺时间戳。【间接佐证】三枚晶板的封存时间并不重合，显示观测队系分批停止外围作业。【历史推断】古代调查中断并非单一瞬间的全面覆灭。【未知留白】三枚晶板之后是否还有未封存的草稿已无从查考。",
+    "originalEvidence": "源头回响区边缘封存着三枚中断前夕的记录晶板，保留残缺时间戳。",
+    "initialInterpretation": "古代调查中断并非单一瞬间的全面覆灭。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "三枚晶板之后是否还有未封存的草稿已无从查考。"
+    ],
+    "directRecord": "源头回响区边缘封存着三枚中断前夕的记录晶板，保留残缺时间戳。",
+    "indirectEvidence": "三枚晶板的封存时间并不重合，显示观测队系分批停止外围作业。",
+    "historicalInference": "古代调查中断并非单一瞬间的全面覆灭。",
+    "unknownInfo": "三枚晶板之后是否还有未封存的草稿已无从查考。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 3500000000000000
+  },
+  {
+    "id": "clue_xi_s29_outer_silent_buffer",
+    "title": "回响之外静默带缓冲界标档",
+    "mapId": "xi_m16_source_echo_land",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S29】M16 最外缘静默带连续十余里无异常波纹读数，界标刻文清晰。",
+    "discoveryText": "【直接记录】M16 最外缘静默带连续十余里无异常波纹读数，界标刻文清晰。【间接佐证】界标连线恰好位于 M16 与 M17 受限参照边界之间。【历史推断】静默带为古代观测者预留的外围安全缓冲区。【未知留白】缓冲区外侧更深层的封印运行机制不可探知。",
+    "originalEvidence": "M16 最外缘静默带连续十余里无异常波纹读数，界标刻文清晰。",
+    "initialInterpretation": "静默带为古代观测者预留的外围安全缓冲区。",
+    "confidenceLevel": "high",
+    "unresolvedQuestions": [
+      "缓冲区外侧更深层的封印运行机制不可探知。"
+    ],
+    "directRecord": "M16 最外缘静默带连续十余里无异常波纹读数，界标刻文清晰。",
+    "indirectEvidence": "界标连线恰好位于 M16 与 M17 受限参照边界之间。",
+    "historicalInference": "静默带为古代观测者预留的外围安全缓冲区。",
+    "unknownInfo": "缓冲区外侧更深层的封印运行机制不可探知。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 3600000000000000
+  },
+  {
+    "id": "clue_xi_s30_scar_cult_dissolution",
+    "title": "蚀痕会M16外围瓦解实证档案",
+    "mapId": "xi_m16_source_echo_land",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S30】M16 外围营地发现蚀痕会最后一批溃散成员遗弃的封存调查箱与简易警戒阵残骸。",
+    "discoveryText": "【直接记录】M16 外围营地发现蚀痕会最后一批溃散成员遗弃的封存调查箱与简易警戒阵残骸。【间接佐证】箱内仅存外围盗掘账本，印证其已彻底丧失在 M16 的活动能力。【历史推断】蚀痕会因误判异常与内讧彻底瓦解，原创对立势力线正式收束。【未知留白】零散逃逸成员是否仍在外围边缘流窜已无组织威胁。",
+    "originalEvidence": "M16 外围营地发现蚀痕会最后一批溃散成员遗弃的封存调查箱与简易警戒阵残骸。",
+    "initialInterpretation": "蚀痕会因误判异常与内讧彻底瓦解，原创对立势力线正式收束。",
+    "confidenceLevel": "high",
+    "unresolvedQuestions": [
+      "零散逃逸成员是否仍在外围边缘流窜已无组织威胁。"
+    ],
+    "directRecord": "M16 外围营地发现蚀痕会最后一批溃散成员遗弃的封存调查箱与简易警戒阵残骸。",
+    "indirectEvidence": "箱内仅存外围盗掘账本，印证其已彻底丧失在 M16 的活动能力。",
+    "historicalInference": "蚀痕会因误判异常与内讧彻底瓦解，原创对立势力线正式收束。",
+    "unknownInfo": "零散逃逸成员是否仍在外围边缘流窜已无组织威胁。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 3700000000000000
+  },
+  {
+    "id": "clue_xi_s31_five_civ_parallel_epilogue",
+    "title": "五文明终章并行校验总卷",
+    "mapId": "xi_m16_source_echo_land",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S31】炼器、阵法、修行、生命、观测五脉外围样本在 M16 校验台完成并列比对。",
+    "discoveryText": "【直接记录】炼器、阵法、修行、生命、观测五脉外围样本在 M16 校验台完成并列比对。【间接佐证】五脉样本在抗蚀与观测校准上互有增益，但底层体系各自独立。【历史推断】五文明虽非统一组织，其外围技术成果在终章调查中具备并行参照价值。【未知留白】五文明各自鼎盛时期的完整传承全貌仍无法复原。",
+    "originalEvidence": "炼器、阵法、修行、生命、观测五脉外围样本在 M16 校验台完成并列比对。",
+    "initialInterpretation": "五文明虽非统一组织，其外围技术成果在终章调查中具备并行参照价值。",
+    "confidenceLevel": "high",
+    "unresolvedQuestions": [
+      "五文明各自鼎盛时期的完整传承全貌仍无法复原。"
+    ],
+    "directRecord": "炼器、阵法、修行、生命、观测五脉外围样本在 M16 校验台完成并列比对。",
+    "indirectEvidence": "五脉样本在抗蚀与观测校准上互有增益，但底层体系各自独立。",
+    "historicalInference": "五文明虽非统一组织，其外围技术成果在终章调查中具备并行参照价值。",
+    "unknownInfo": "五文明各自鼎盛时期的完整传承全貌仍无法复原。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 3800000000000000
+  },
+  {
+    "id": "clue_xi_s32_ash_alliance_watch",
+    "title": "拾烬盟M16永久守望哨站封存录",
+    "mapId": "xi_m16_source_echo_land",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-S32】击败无名投影并显现高原坐标后，拾烬盟在 M16 外围立下永久观测哨站并封存总考正本。",
+    "discoveryText": "【直接记录】击败无名投影并显现高原坐标后，拾烬盟在 M16 外围立下永久观测哨站并封存总考正本。【间接佐证】观测中枢已切换至低功耗长期守望模式，未触及任何深层封印。【历史推断】拾烬盟将在外围长期守望，等待属于未来的下一卷调查契机。【未知留白】诡异高原内部情形与何时启封坐标留待未来篇章。",
+    "originalEvidence": "击败无名投影并显现高原坐标后，拾烬盟在 M16 外围立下永久观测哨站并封存总考正本。",
+    "initialInterpretation": "拾烬盟将在外围长期守望，等待属于未来的下一卷调查契机。",
+    "confidenceLevel": "high",
+    "unresolvedQuestions": [
+      "诡异高原内部情形与何时启封坐标留待未来篇章。"
+    ],
+    "directRecord": "击败无名投影并显现高原坐标后，拾烬盟在 M16 外围立下永久观测哨站并封存总考正本。",
+    "indirectEvidence": "观测中枢已切换至低功耗长期守望模式，未触及任何深层封印。",
+    "historicalInference": "拾烬盟将在外围长期守望，等待属于未来的下一卷调查契机。",
+    "unknownInfo": "诡异高原内部情形与何时启封坐标留待未来篇章。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 4000000000000000
+  },
+  {
+    "id": "clue_xi_h25_shen_yan_survey",
+    "title": "沈砚：最后一次外围勘察档案",
+    "mapId": "xi_m16_source_echo_land",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H25】总勘测图精确标明十六张正式外围地图的探索路径与安全退守线。",
+    "discoveryText": "【直接记录】总勘测图精确标明十六张正式外围地图的探索路径与安全退守线。【间接佐证】图末以红笔醒目圈出 M17 不可越界红线。【历史推断】沈砚与拾烬盟已完成本阶段外围探路者的勘察任务。【未知留白】边界更深处的地貌严格留白不画。",
+    "originalEvidence": "总勘测图精确标明十六张正式外围地图的探索路径与安全退守线。",
+    "initialInterpretation": "沈砚与拾烬盟已完成本阶段外围探路者的勘察任务。",
+    "confidenceLevel": "high",
+    "unresolvedQuestions": [
+      "边界更深处的地貌严格留白不画。"
+    ],
+    "directRecord": "总勘测图精确标明十六张正式外围地图的探索路径与安全退守线。",
+    "indirectEvidence": "图末以红笔醒目圈出 M17 不可越界红线。",
+    "historicalInference": "沈砚与拾烬盟已完成本阶段外围探路者的勘察任务。",
+    "unknownInfo": "边界更深处的地貌严格留白不画。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 3600000000000000
+  },
+  {
+    "id": "clue_xi_h26_ning_wei_master",
+    "title": "宁微：上苍外围历史总考档案",
+    "mapId": "xi_m16_source_echo_land",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H26】总录完整保存直接记录、间接证据、历史推论与未知信息四栏架构。",
+    "discoveryText": "【直接记录】总录完整保存直接记录、间接证据、历史推论与未知信息四栏架构。【间接佐证】全卷零删改任何第一至第五篇原始证据。【历史推断】客观保全不确定性与矛盾本身，正是外围史官留给后世最珍贵的遗产。【未知留白】全卷仍明确标出多项尚未证实的终极历史空白。",
+    "originalEvidence": "总录完整保存直接记录、间接证据、历史推论与未知信息四栏架构。",
+    "initialInterpretation": "客观保全不确定性与矛盾本身，正是外围史官留给后世最珍贵的遗产。",
+    "confidenceLevel": "high",
+    "unresolvedQuestions": [
+      "全卷仍明确标出多项尚未证实的终极历史空白。"
+    ],
+    "directRecord": "总录完整保存直接记录、间接证据、历史推论与未知信息四栏架构。",
+    "indirectEvidence": "全卷零删改任何第一至第五篇原始证据。",
+    "historicalInference": "客观保全不确定性与矛盾本身，正是外围史官留给后世最珍贵的遗产。",
+    "unknownInfo": "全卷仍明确标出多项尚未证实的终极历史空白。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 3600000000000000
+  },
+  {
+    "id": "clue_xi_h27_gongshu_overhaul",
+    "title": "公输朔：观测中枢最后修复档案",
+    "mapId": "xi_m16_source_echo_land",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H27】维护铭文详载四座外围观测设施的日常保养与安全熔断阈值。",
+    "discoveryText": "【直接记录】维护铭文详载四座外围观测设施的日常保养与安全熔断阈值。【间接佐证】公输朔刻意焊死所有疑似指向深域通道的废弃阵眼。【历史推断】修复设施的最高境界并非无限放大威能，而是守住安全边界。【未知留白】观测中枢最初建造时的全部原始设计蓝图仍缺损大半。",
+    "originalEvidence": "维护铭文详载四座外围观测设施的日常保养与安全熔断阈值。",
+    "initialInterpretation": "修复设施的最高境界并非无限放大威能，而是守住安全边界。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "观测中枢最初建造时的全部原始设计蓝图仍缺损大半。"
+    ],
+    "directRecord": "维护铭文详载四座外围观测设施的日常保养与安全熔断阈值。",
+    "indirectEvidence": "公输朔刻意焊死所有疑似指向深域通道的废弃阵眼。",
+    "historicalInference": "修复设施的最高境界并非无限放大威能，而是守住安全边界。",
+    "unknownInfo": "观测中枢最初建造时的全部原始设计蓝图仍缺损大半。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 3500000000000000
+  },
+  {
+    "id": "clue_xi_h28_scar_last_deal",
+    "title": "蚀痕会：最后交易伪图字据",
+    "mapId": "xi_m16_source_echo_land",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H28】交易字据暴露蚀痕会内部在溃散前夕仍靠拼凑假图骗取同伙资源。",
+    "discoveryText": "【直接记录】交易字据暴露蚀痕会内部在溃散前夕仍靠拼凑假图骗取同伙资源。【间接佐证】伪图坐标彼此矛盾，完全不含任何真实观测数据。【历史推断】现存交易记录无法证明蚀痕会掌握任何真实诡异源头情报，其更接近趁乱逐利的外围松散团伙。【未知留白】少数携假图逃离外围的散众去向不具战略意义。",
+    "originalEvidence": "交易字据暴露蚀痕会内部在溃散前夕仍靠拼凑假图骗取同伙资源。",
+    "initialInterpretation": "现存交易记录无法证明蚀痕会掌握任何真实诡异源头情报，其更接近趁乱逐利的外围松散团伙。",
+    "confidenceLevel": "medium",
+    "unresolvedQuestions": [
+      "少数携假图逃离外围的散众去向不具战略意义。"
+    ],
+    "directRecord": "交易字据暴露蚀痕会内部在溃散前夕仍靠拼凑假图骗取同伙资源。",
+    "indirectEvidence": "伪图坐标彼此矛盾，完全不含任何真实观测数据。",
+    "historicalInference": "现存交易记录无法证明蚀痕会掌握任何真实诡异源头情报，其更接近趁乱逐利的外围松散团伙。",
+    "unknownInfo": "少数携假图逃离外围的散众去向不具战略意义。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 3500000000000000
+  },
+  {
+    "id": "clue_xi_h46_ancestor_refraction_08",
+    "title": "诡异始祖相关外围折射记录·第8席档案",
+    "mapId": "xi_m16_source_echo_land",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H46】外围异常折射记录：主阵长曝光留存一段互不重叠的寂灭回响波形（档案编号第8席）。",
+    "discoveryText": "【直接记录】外围异常折射记录：主阵长曝光留存一段互不重叠的寂灭回响波形（档案编号第8席）。【间接佐证】波形与战史常规记录存在年代出入，无法确认两者直接因果。【历史推断】该记录属于与诡异始祖相关的外围异常折射记录，第8席仅为归档流水号，不代表真实排名、实力或出场顺序。【未知留白】记录缺失原始采集方位；不确认具体境界层级，不确认具体始祖身份，不出现本体，不产生高原坐标。",
+    "originalEvidence": "外围异常折射记录：主阵长曝光留存一段互不重叠的寂灭回响波形（档案编号第8席）。",
+    "initialInterpretation": "该记录属于与诡异始祖相关的外围异常折射记录，第8席仅为归档流水号，不代表真实排名、实力或出场顺序。",
+    "confidenceLevel": "low",
+    "unresolvedQuestions": [
+      "记录缺失原始采集方位；不确认具体境界层级，不确认具体始祖身份，不出现本体，不产生高原坐标。"
+    ],
+    "directRecord": "外围异常折射记录：主阵长曝光留存一段互不重叠的寂灭回响波形（档案编号第8席）。",
+    "indirectEvidence": "波形与战史常规记录存在年代出入，无法确认两者直接因果。",
+    "historicalInference": "该记录属于与诡异始祖相关的外围异常折射记录，第8席仅为归档流水号，不代表真实排名、实力或出场顺序。",
+    "unknownInfo": "记录缺失原始采集方位；不确认具体境界层级，不确认具体始祖身份，不出现本体，不产生高原坐标。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 3800000000000000
+  },
+  {
+    "id": "clue_xi_h47_ancestor_refraction_09",
+    "title": "诡异始祖相关外围折射记录·第9席档案",
+    "mapId": "xi_m16_source_echo_land",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H47】外围异常折射记录：加密观测片录存一组独立于其他记录的极远偏角折影（档案编号第9席）。",
+    "discoveryText": "【直接记录】外围异常折射记录：加密观测片录存一组独立于其他记录的极远偏角折影（档案编号第9席）。【间接佐证】其编号体系与三帝观测残页互不兼容，形成无法消除的史料差异。【历史推断】该记录属于与诡异始祖相关的外围异常折射记录，第9席仅为归档流水号，不代表真实排名、实力或出场顺序。【未知留白】观测者署名缺失；不确认具体境界层级，不确认具体始祖身份，不出现本体，不产生高原坐标。",
+    "originalEvidence": "外围异常折射记录：加密观测片录存一组独立于其他记录的极远偏角折影（档案编号第9席）。",
+    "initialInterpretation": "该记录属于与诡异始祖相关的外围异常折射记录，第9席仅为归档流水号，不代表真实排名、实力或出场顺序。",
+    "confidenceLevel": "low",
+    "unresolvedQuestions": [
+      "观测者署名缺失；不确认具体境界层级，不确认具体始祖身份，不出现本体，不产生高原坐标。"
+    ],
+    "directRecord": "外围异常折射记录：加密观测片录存一组独立于其他记录的极远偏角折影（档案编号第9席）。",
+    "indirectEvidence": "其编号体系与三帝观测残页互不兼容，形成无法消除的史料差异。",
+    "historicalInference": "该记录属于与诡异始祖相关的外围异常折射记录，第9席仅为归档流水号，不代表真实排名、实力或出场顺序。",
+    "unknownInfo": "观测者署名缺失；不确认具体境界层级，不确认具体始祖身份，不出现本体，不产生高原坐标。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 3800000000000000
+  },
+  {
+    "id": "clue_xi_h48_ancestor_refraction_10",
+    "title": "诡异始祖相关外围折射记录·第10席档案",
+    "mapId": "xi_m16_source_echo_land",
+    "eraId": "luan_gu_sea_of_realms",
+    "minRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "shortHint": "【XI-H48】外围异常折射记录：终章守望阵列补录第十份独立外围折影摘要（档案编号第10席）。",
+    "discoveryText": "【直接记录】外围异常折射记录：终章守望阵列补录第十份独立外围折影摘要（档案编号第10席）。【间接佐证】该摘要仅构成外围归档闭环，未伴随任何深层通道或新坐标生成。【历史推断】该记录属于与诡异始祖相关的外围异常折射记录，第10席仅为归档流水号，不代表真实排名、实力或出场顺序。【未知留白】仅存外围频谱摘要；不确认具体境界层级，不确认具体始祖身份，不出现本体，亦不代表已掌握诡异高原完整真相。",
+    "originalEvidence": "外围异常折射记录：终章守望阵列补录第十份独立外围折影摘要（档案编号第10席）。",
+    "initialInterpretation": "该记录属于与诡异始祖相关的外围异常折射记录，第10席仅为归档流水号，不代表真实排名、实力或出场顺序。",
+    "confidenceLevel": "low",
+    "unresolvedQuestions": [
+      "仅存外围频谱摘要；不确认具体境界层级，不确认具体始祖身份，不出现本体，亦不代表已掌握诡异高原完整真相。"
+    ],
+    "directRecord": "外围异常折射记录：终章守望阵列补录第十份独立外围折影摘要（档案编号第10席）。",
+    "indirectEvidence": "该摘要仅构成外围归档闭环，未伴随任何深层通道或新坐标生成。",
+    "historicalInference": "该记录属于与诡异始祖相关的外围异常折射记录，第10席仅为归档流水号，不代表真实排名、实力或出场顺序。",
+    "unknownInfo": "仅存外围频谱摘要；不确认具体境界层级，不确认具体始祖身份，不出现本体，亦不代表已掌握诡异高原完整真相。",
+    "relatedCharacterIds": [],
+    "rewardCultivationXp": 4000000000000000
+  }
 ];
 
 export const VOLUME11_QUESTS: QuestDefinition[] = [
@@ -13689,6 +14592,468 @@ export const VOLUME11_QUESTS: QuestDefinition[] = [
       ],
       "plotFlags": [
         "flag_xi_s13_completed"
+      ]
+    }
+  },
+  // =========================================================================
+  // Stage XI-17-P2-F3-C3: 第五篇 6 条支线（XI-S27 ~ XI-S32）
+  // =========================================================================
+  {
+    "id": "q_v11_s27_observer_outer_legacy",
+    "title": "第五篇支线·观测者的外围遗产（XI-S27）",
+    "type": "side",
+    "chapter": 5,
+    "stageCode": "XI-S27",
+    "giverNpcId": "npc_v11_gongshu_shuo",
+    "requiredMapId": "xi_m16_source_echo_land",
+    "prereqQuestId": "q_v11_ch5_04_observation_system",
+    "prereqQuestIds": [
+      "q_v11_ch5_04_observation_system"
+    ],
+    "requiredPlotFlags": [
+      "flag_xi_e14_observation_restored"
+    ],
+    "description": "M16 主观测中枢恢复外围读档功能后，公输朔侦测到分布在外围的三座备用辅镜塔，用于分担外围长基线校准负荷。 目标：核验三座备用辅镜塔与主阵读档接口一致性，向公输朔确认其不具备任何深域通道功能。",
+    "summaryBrief": "解锁 XI-M16 且 Ch5-04《古代观测体系》（XI-E14）已领取（claimed）｜核验三座备用辅镜塔外围冗余，不替代主线或终局前置。",
+    "backgroundLore": "M16 主观测中枢恢复外围读档功能后，公输朔侦测到分布在外围的三座备用辅镜塔，用于分担外围长基线校准负荷。",
+    "completionHint": "全部勘察步骤已完备，请前往与【公输朔】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "确认三座备用辅镜塔仅承担外围长基线冗余校准且无任何深域通道功能。（严格守望外围观测边界，不削弱无名投影、不提前产出高原坐标）",
+    "stageCutscene": "公输朔将三座备用辅镜塔的只读参数并入外围运维清单，并注明停摆前的全网校准记录已散佚。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_gongshu_shuo",
+        "stepLabel": "XI-S27 观测者的外围遗产（公输朔 · onTalk）",
+        "lines": [
+          "公输朔：「三座备用辅镜塔与主阵走的是同一套外围只读接口，半点越界通道都没有。当年的建造者刻意布下多层冗余，但最后一次全网校准记录已经缺损了。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s27_aux_mirror_tower_1",
+        "targetName": "检修备用辅镜塔一号外围接口",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s27_aux_mirror_tower_2",
+        "targetName": "校验备用辅镜塔二号校准负荷",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s27_aux_mirror_tower_3",
+        "targetName": "封存备用辅镜塔三号冗余读数",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_gongshu_shuo",
+        "targetName": "与公输朔显式核对辅镜塔冗余报告",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 21500000000000000,
+      "spiritStones": 18000,
+      "items": [
+        {
+          "itemId": "mat_v11_sky_gold_grain",
+          "count": 6
+        },
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 4
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s27_completed"
+      ]
+    }
+  },
+  {
+    "id": "q_v11_s28_final_interrupted_records",
+    "title": "第五篇支线·中断的最后记录（XI-S28）",
+    "type": "side",
+    "chapter": 5,
+    "stageCode": "XI-S28",
+    "giverNpcId": "npc_v11_ning_wei",
+    "requiredMapId": "xi_m16_source_echo_land",
+    "prereqQuestId": "q_v11_ch5_02_gather_history",
+    "prereqQuestIds": [
+      "q_v11_ch5_02_gather_history"
+    ],
+    "requiredPlotFlags": [
+      "flag_xi_e13_grand_history_audit"
+    ],
+    "requiredMapExploration": {
+      "mapId": "xi_m16_source_echo_land",
+      "minNormalExplorationRounds": 2
+    },
+    "description": "在源头回响区多轮稳态外围巡查后，宁微推算出三枚中断前夕封存晶板的残缺方位。 目标：完成至少 2 轮 M16 有效常规探索并回收三枚中断记录晶板，与宁微核对分批停摆时间戳。",
+    "summaryBrief": "解锁 XI-M16、Ch5-02《汇集历史》（XI-E13）已领取（claimed）且 M16 累计有效常规探索 >= 2 轮｜证实古代观测队系分批停止外围作业。",
+    "backgroundLore": "在源头回响区多轮稳态外围巡查后，宁微推算出三枚中断前夕封存晶板的残缺方位。",
+    "completionHint": "全部勘察步骤已完备，请前往与【宁微】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "完成三枚中断记录晶板比对，证实古代外围观测队系分批停止作业而非单一瞬间覆灭。（不强行编造袭击者，不替代 history_total_review）",
+    "stageCutscene": "宁微将三枚晶板的时间差记入总录，并在末尾保留「是否有未封存草稿」的历史空白。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_ning_wei",
+        "stepLabel": "XI-S28 中断的最后记录（宁微 · onTalk）",
+        "lines": [
+          "宁微：「三枚晶板的封存时间戳前后错开，证明当时的调查队并非在同一瞬间遭难，而是分批有序收拢外围作业。至于这之后有没有未封存的草稿，史料已无法深考。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s28_crystal_plate_1",
+        "targetName": "回收中断记录晶板·甲",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s28_crystal_plate_2",
+        "targetName": "校验中断记录晶板·乙",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s28_crystal_plate_3",
+        "targetName": "比对中断记录晶板·丙时间戳",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_ning_wei",
+        "targetName": "与宁微显式归档《中断的最后记录》",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 22000000000000000,
+      "spiritStones": 18200,
+      "items": [
+        {
+          "itemId": "mat_v11_pure_jade_ash",
+          "count": 8
+        },
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 3
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s28_completed"
+      ]
+    }
+  },
+  {
+    "id": "q_v11_s29_silence_beyond_echo",
+    "title": "第五篇支线·回响之外的静默区（XI-S29）",
+    "type": "side",
+    "chapter": 5,
+    "stageCode": "XI-S29",
+    "giverNpcId": "npc_v11_shen_yan",
+    "requiredMapId": "xi_m16_source_echo_land",
+    "prereqQuestId": "q_v11_ch5_01_reach_echo_land",
+    "prereqQuestIds": [
+      "q_v11_ch5_01_reach_echo_land"
+    ],
+    "requiredPlotFlags": [
+      "flag_xi_ch5_01_done"
+    ],
+    "requiredMapExploration": {
+      "mapId": "xi_m16_source_echo_land",
+      "minMapExplorationPct": 30
+    },
+    "description": "当 M16 外围探索推进至 30% 以上时，沈砚察觉源头回响区最外缘存在一圈异常波纹归零的静默带。 目标：测绘静默带三处安全界标，与沈砚确认其作为 M16 与 M17 受限边界缓冲区的定位。",
+    "summaryBrief": "解锁 XI-M16、Ch5-01《抵达回响区》已领取（claimed）且 M16 探索度 >= 30%｜严守外围静默缓冲区边界，绝不越界 M17 深层。",
+    "backgroundLore": "当 M16 外围探索推进至 30% 以上时，沈砚察觉源头回响区最外缘存在一圈异常波纹归零的静默带。",
+    "completionHint": "全部勘察步骤已完备，请前往与【沈砚】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "确认静默带三处界标联结为古代观测者预留的外围安全缓冲区。（严格止步于 M17 受限边界外，不成为终局投影前置）",
+    "stageCutscene": "沈砚在界外止步碑前停住脚步，嘱咐队员切勿试探静默带外侧任何不可探知之深层。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_shen_yan",
+        "stepLabel": "XI-S29 回响之外的静默区（沈砚 · onTalk）",
+        "lines": [
+          "沈砚：「越往外走，异常波纹反而归零，恰恰卡在 M16 与 M17 之间。这说明前人当年也懂得替自己划一道外围安全缓冲区——更外头的封印机制，我们不该、也绝不会强行越界。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s29_silent_zone_a",
+        "targetName": "测绘外围静默带·甲区界标",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s29_silent_zone_b",
+        "targetName": "校验外围静默带·乙区缓冲桩",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s29_silent_zone_c",
+        "targetName": "止步测录丙区界外止步碑",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_shen_yan",
+        "targetName": "与沈砚显式确认外围静默缓冲界限",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 22500000000000000,
+      "spiritStones": 18500,
+      "items": [
+        {
+          "itemId": "mat_v11_weird_mist_crystal",
+          "count": 5
+        },
+        {
+          "itemId": "mat_v11_seal_core_shard",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s29_completed"
+      ]
+    }
+  },
+  {
+    "id": "q_v11_s30_scar_cult_final_cleanup",
+    "title": "第五篇支线·蚀痕会残档清理（XI-S30）",
+    "type": "side",
+    "chapter": 5,
+    "stageCode": "XI-S30",
+    "giverNpcId": "npc_v11_shen_yan",
+    "requiredMapId": "xi_m16_source_echo_land",
+    "prereqQuestId": "q_v11_ch5_05_interrupted_survey",
+    "prereqQuestIds": [
+      "q_v11_ch5_05_interrupted_survey",
+      "q_v11_s25_ferry_sealed_manifest"
+    ],
+    "requiredPlotFlags": [
+      "flag_xi_s25_completed"
+    ],
+    "requiredMapExploration": {
+      "mapId": "xi_m16_source_echo_land",
+      "minMapExplorationPct": 25
+    },
+    "description": "循着此前在无尽古渡截获的蚀痕会外围清单（XI-S25），沈砚发现这伙散修在 M16 边缘溃散后还留下一批仓促遗弃的调查箱与简易警戒阵。 目标：清理遗弃箱与简易警戒阵，与沈砚确认蚀痕会外围组织彻底瓦解。",
+    "summaryBrief": "解锁 XI-M16、Ch5-05 与 XI-S25 已领取（claimed）且 M16 探索度 >= 25%｜可选跨篇收束，明确蚀痕会纯属外围逐利散团。",
+    "backgroundLore": "循着此前在无尽古渡截获的蚀痕会外围清单，沈砚发现这伙散修在 M16 边缘溃散后还留下一批仓促遗弃的调查箱与简易警戒阵。",
+    "completionHint": "全部勘察步骤已完备，请前往与【沈砚】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "清点蚀痕会遗弃箱与拆除的警戒阵，确认其因内讧与误判彻底瓦解，正式收束原创对立势力线。（不影响第五篇主线或投影挑战）",
+    "stageCutscene": "沈砚合上最后一本残破的外围盗掘账本，注明蚀痕会与真正的高原源头毫无瓜葛。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_shen_yan",
+        "stepLabel": "XI-S30 蚀痕会残档清理（沈砚 · onTalk）",
+        "lines": [
+          "沈砚：「对照你在古渡截回的那份清单，蚀痕会在 M16 的最后一点架子也彻底散了。他们自始至终只是一伙误闯外围的投机散修，与真正的诡异源头搭不上边。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s30_abandoned_scar_crate",
+        "targetName": "清点蚀痕会溃散遗弃调查箱",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s30_dismantled_ward",
+        "targetName": "清理已拆除的简易警戒阵残骸",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_shen_yan",
+        "targetName": "与沈砚显式确认蚀痕会外围线收束",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 23000000000000000,
+      "spiritStones": 18800,
+      "items": [
+        {
+          "itemId": "mat_v11_pure_jade_ash",
+          "count": 8
+        },
+        {
+          "itemId": "pill_v11_clear_source_dew",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s30_completed"
+      ]
+    }
+  },
+  {
+    "id": "q_v11_s31_five_civs_convergence",
+    "title": "第五篇支线·五文明终章汇流（XI-S31）",
+    "type": "side",
+    "chapter": 5,
+    "stageCode": "XI-S31",
+    "giverNpcId": "npc_v11_ning_wei",
+    "requiredMapId": "xi_m16_source_echo_land",
+    "prereqQuestId": "q_v11_ch5_04_observation_system",
+    "prereqQuestIds": [
+      "q_v11_ch5_04_observation_system"
+    ],
+    "requiredPlotFlags": [
+      "flag_xi_e14_observation_restored"
+    ],
+    "requiredCivTierCount": {
+      "minCivs": 3,
+      "minTier": 2
+    },
+    "description": "当你已有至少三个独立古代文明的研究达到二阶（已解锁且研究点 >= 60）后，宁微与公输朔邀请你在 M16 校验台并列比对五脉外围技术样本。 目标：检视五文明样本校验台与并行终章汇总卷，与宁微确认五脉独立参照价值。",
+    "summaryBrief": "解锁 XI-M16、Ch5-04（XI-E14）已领取且至少 3 个文明达到二阶（已解锁且研究点 >= 60）｜严守五文明独立并行，绝不合并为统一组织。",
+    "backgroundLore": "当已有至少三个独立古代文明的研究达到二阶后，宁微与公输朔邀请你在 M16 校验台并列比对五脉外围技术样本。",
+    "completionHint": "全部勘察步骤已完备，请前往与【宁微】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "完成五脉外围样本并行比对，证实其在抗蚀与观测校准上互有参照但底层体系始终各自独立。（不新增文明货币，不影响主线或终局投影）",
+    "stageCutscene": "宁微在五文明汇总卷末写下「各自独立、并行相照」八字批注，并在鼎盛全貌栏保持历史留白。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_ning_wei",
+        "stepLabel": "XI-S31 五文明终章汇流（宁微 · onTalk）",
+        "lines": [
+          "宁微：「将炼器、阵法、修行、生命、观测五脉外围样本并置台面，才愈发看清它们各自成法、互不隶属，却又恰巧在抗蚀与外围校准上彼此映照。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s31_five_civ_sample_dock",
+        "targetName": "核验五文明外围样本并行校验台",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s31_convergence_record",
+        "targetName": "整理《五脉并行终章汇总卷》",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_ning_wei",
+        "targetName": "与宁微显式归档五文明终章并列考",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 24000000000000000,
+      "spiritStones": 19200,
+      "items": [
+        {
+          "itemId": "mat_v11_sky_gold_grain",
+          "count": 6
+        },
+        {
+          "itemId": "mat_v11_origin_rune_plate",
+          "count": 4
+        },
+        {
+          "itemId": "mat_v11_seal_core_shard",
+          "count": 2
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s31_completed"
+      ]
+    }
+  },
+  {
+    "id": "q_v11_s32_ash_alliance_outpost",
+    "title": "第五篇支线·拾烬盟的长期哨站（XI-S32）",
+    "type": "side",
+    "chapter": 5,
+    "stageCode": "XI-S32",
+    "giverNpcId": "npc_v11_shen_yan",
+    "requiredMapId": "xi_m16_source_echo_land",
+    "prereqQuestId": "q_v11_ch5_08_source_coordinates",
+    "prereqQuestIds": [
+      "q_v11_ch5_08_source_coordinates"
+    ],
+    "requiredPlotFlags": [
+      "flag_xi_e16_plateau_coords_manifested"
+    ],
+    "description": "击败无名投影并显现高原外围坐标记录后，拾烬盟决定在 M16 外围立下长期观测哨站，封存总考正本并静候下一卷契机。 目标：启用永久守望灯桩并封存总考正本石龛，与沈砚立约外围长守（不进入高原）。",
+    "summaryBrief": "解锁 XI-M16、Ch5-08《源头的坐标》（XI-E16）已领取且 flag_xi_e16_plateau_coords_manifested 已显现｜纯终章余韵，不开放诡异高原或 M17 深层。",
+    "backgroundLore": "击败无名投影并显现高原外围坐标记录后，拾烬盟决定在 M16 外围立下长期观测哨站，封存总考正本并静候下一卷契机。",
+    "completionHint": "全部勘察步骤已完备，请前往与【沈砚】显式对话后领取支线奖励（离线不自动完成）。",
+    "settlementText": "完成拾烬盟外围永久观测哨站设立与总考正本封存，观测中枢切换至低功耗只读守望模式。（严格维持高原与终极核心封印）",
+    "stageCutscene": "灯桩在外围灰雾边缘亮起稳定的孤灯。沈砚、宁微与公输朔并肩站在界桩内侧，将已显现的高原坐标静静封存入龛。",
+    "stageDialogues": [
+      {
+        "npcId": "npc_v11_shen_yan",
+        "stepLabel": "XI-S32 拾烬盟的长期哨站（沈砚 · onTalk）",
+        "lines": [
+          "沈砚：「坐标既已归档，咱们更要守住眼前这道边界。这座哨站会一直留在这里守望外围——高原深处的路，就交给未来的下一卷去回答吧。」"
+        ]
+      }
+    ],
+    "reqRealmIndex": 27,
+    "modId": "perfect_zhetian",
+    "objectives": [
+      {
+        "type": "explore",
+        "targetId": "node_xi_s32_outpost_beacon",
+        "targetName": "设立拾烬盟外围永久守望灯桩",
+        "required": 1
+      },
+      {
+        "type": "explore",
+        "targetId": "node_xi_s32_final_archive_seal",
+        "targetName": "封存第十一卷外围总考正本石龛",
+        "required": 1
+      },
+      {
+        "type": "talk",
+        "targetId": "npc_v11_shen_yan",
+        "targetName": "与沈砚显式完成终章哨站交接并领取余韵奖励",
+        "required": 1
+      }
+    ],
+    "rewards": {
+      "cultivationXp": 26000000000000000,
+      "spiritStones": 20000,
+      "items": [
+        {
+          "itemId": "mat_v11_seal_core_shard",
+          "count": 3
+        },
+        {
+          "itemId": "pill_v11_clear_source_dew",
+          "count": 3
+        }
+      ],
+      "plotFlags": [
+        "flag_xi_s32_completed"
       ]
     }
   }
