@@ -193,8 +193,10 @@ function markCh3Ch4MainClaimed(state: GameState): void {
 
 describe('Stage XI-17-P2-F2: Ch3/Ch4 13 Side Quests, 31 Hidden Events, DV31-DV34 & Exploration Gates', () => {
   it('1. Registers exact 13 side quests (XI-S14..S26), enforces claimed-only prereqs, explicit online talk, zero offline auto-talk & clue/node safety', () => {
-    assert.equal(QUESTS.length, 109);
-    assert.equal(EXPLORATION_NODES.length, 549);
+    assert.equal(QUESTS.length, 128);
+    assert.equal(EXPLORATION_NODES.length, 607);
+    assert.equal(VOLUME11_QUESTS.filter((q) => q.type === 'side').length, 32);
+    assert.equal(P2F2_SIDE_QUEST_IDS.length, 13);
 
     for (const qid of P2F2_SIDE_QUEST_IDS) {
       const q = QUESTS.find((item) => item.id === qid);
@@ -408,28 +410,28 @@ describe('Stage XI-17-P2-F2: Ch3/Ch4 13 Side Quests, 31 Hidden Events, DV31-DV34
       assert.equal(state.codex.items.includes(rid), true);
     }
 
-    // Verify reserved relics (DV25..DV30, DV35..DV36) have NO drop triggers opened in F2
-    const closedCodes = new Set([
-      'XI-DV25',
-      'XI-DV26',
-      'XI-DV27',
-      'XI-DV28',
-      'XI-DV29',
-      'XI-DV30',
-      'XI-DV35',
-      'XI-DV36',
-    ]);
-    const reservedRelics = new Set(
-      XI_ERA_RELICS_META.filter((r) => closedCodes.has(r.code)).map((r) => r.itemId)
-    );
-    assert.equal(reservedRelics.size, 8);
-    for (const node of VOLUME11_NODES) {
-      for (const it of node.rewards.items ?? []) {
-        assert.equal(reservedRelics.has(it.itemId), false, `Reserved relic ${it.itemId} leaked onto ${node.id}`);
-      }
+    // Verify F3 hidden relics (DV25..DV30, DV35..DV36) bind 1:1 without encroaching on F2's H14/H15/H20/H24
+    const f3HiddenRelicBindings: Record<string, string> = {
+      relic_xi_dv25_emperor_footprint_rubbing: 'node_xi_h01_diluo_footprint',
+      relic_xi_dv26_skull_zone_obs_plate: 'node_xi_h05_skull_zone_remnant',
+      relic_xi_dv27_sea_wanderer_beacon: 'node_xi_h06_hunyuan_sea_log',
+      relic_xi_dv28_kunpeng_nest_stone: 'node_xi_h07_kunpengzi_old_nest',
+      relic_xi_dv29_amnesiac_fragment: 'node_xi_h08_bird_elder_memory',
+      relic_xi_dv30_immortal_gold_disk: 'node_xi_h09_immortal_gold_origin',
+      relic_xi_dv35_ash_alliance_master_map: 'node_xi_h25_shen_yan_final_survey',
+      relic_xi_dv36_above_periphery_archive: 'node_xi_h26_ning_wei_master_archive',
+    };
+    assert.equal(Object.keys(f3HiddenRelicBindings).length, 8);
+    for (const [relicId, expectedNodeId] of Object.entries(f3HiddenRelicBindings)) {
+      const dropNodes = VOLUME11_NODES.filter((n) =>
+        (n.rewards.items ?? []).some((it) => it.itemId === relicId)
+      );
+      assert.equal(dropNodes.length, 1, `Relic ${relicId} must have exactly 1 drop node`);
+      assert.equal(dropNodes[0].id, expectedNodeId);
     }
-    // Reserved quests XI-S01..S13, XI-S27..S32 must not exist prematurely
-    assert.equal(VOLUME11_QUESTS.some((q) => /_s(0[1-9]|1[0-3]|2[7-9]|3[0-2])_/.test(q.id)), false);
+    // F2 13 side quests cleanly coexist within all 32 V11 side quests (XI-S01..S32)
+    assert.equal(VOLUME11_QUESTS.filter((q) => q.type === 'side').length, 32);
+    assert.equal(VOLUME11_NODES.filter((n) => /^node_xi_h\d+/.test(n.id)).length, 48);
   });
 
   it('4. Reuses F1 chains & achievements without duplicate grants, maintains 6-slot/Mod OFF-ON/WDCS1/conservative legacy backfill & Schema v9, and preserves canon invariants', () => {

@@ -115,7 +115,7 @@ function createCh2ReadyState(name = '第二篇检验修士'): GameState {
   state.currentMapId = V11_SAFE_HUB_MAP_ID;
 
   // Complete Ch1-01..Ch1-06 cleanly using runtime handlers so Ch2 entry state is authentic
-  const ch1Quests = VOLUME11_QUESTS.filter((q) => q.chapter === 1);
+  const ch1Quests = VOLUME11_QUESTS.filter((q) => q.chapter === 1 && q.type === 'main');
   for (const q of ch1Quests) {
     if (!state.quests[q.id]) {
       assert.equal(acceptQuest(state, q.id), true);
@@ -165,7 +165,7 @@ function createCh2ReadyState(name = '第二篇检验修士'): GameState {
 
 describe('Stage XI-17-P2-B: Chapter 2《失落的文明》Complete 7-Stage Mainline, 5 Civilizations, M07/M08 Fallback & Save Isolation', () => {
   it('1. Reuses exact P1 7 quest IDs, verifies schema v9, validates 5-civ parallel indices & M05-M10 map gates', () => {
-    const ch2Quests = VOLUME11_QUESTS.filter((q) => q.chapter === 2);
+    const ch2Quests = VOLUME11_QUESTS.filter((q) => q.chapter === 2 && q.type === 'main');
     assert.deepEqual(
       ch2Quests.map((q) => q.id),
       [
@@ -327,7 +327,7 @@ describe('Stage XI-17-P2-B: Chapter 2《失落的文明》Complete 7-Stage Mainl
 
   it('3. Supports optional M07/M08 + 13 unique Ch2 relics + XI-X02/X03 without duplication or clue overwrite, renders SSR UI & preserves canon invariants', () => {
     const state = createCh2ReadyState('全收集考证者');
-    for (const q of VOLUME11_QUESTS.filter((x) => x.chapter === 2)) {
+    for (const q of VOLUME11_QUESTS.filter((x) => x.chapter === 2 && x.type === 'main')) {
       if (!state.quests[q.id]) acceptQuest(state, q.id);
       for (const obj of q.objectives) {
         if (obj.type === 'explore') {
@@ -357,11 +357,15 @@ describe('Stage XI-17-P2-B: Chapter 2《失落的文明》Complete 7-Stage Mainl
       assert.equal(claimQuestReward(state, q.id).ok, true);
     }
 
-    // Complete optional M07/M08 paths + anomaly + all 8 optional relic nodes
+    // Complete optional M07/M08 paths + anomaly + all 8 optional relic nodes (+ M07/M08/M09 F2/C2 optional nodes for >=60% milestones)
     for (const optNode of [
       'node_xi_m07_martial_ruins_field',
+      'node_xi_m07_cross_era_obs_fragments',
+      'node_xi_s10_martial_stele_gallery',
       'node_xi_m08_life_valley_field',
+      'node_xi_m08_decay_differentiation',
       'node_xi_m08_anom_wither_bloom',
+      'node_xi_s12_five_pillars_compare',
       'node_xi_m05_tr01_artisan_rule',
       'node_xi_m05_tr02_pivot_vault',
       'node_xi_m05_artisan_core_relic',
@@ -484,7 +488,7 @@ describe('Stage XI-17-P2-B: Chapter 2《失落的文明》Complete 7-Stage Mainl
     syncUnlockedMaps(s1);
     enterAboveHeavens(s1);
     s1.currentMapId = V11_SAFE_HUB_MAP_ID;
-    for (const q of VOLUME11_QUESTS.filter((x) => x.chapter === 1)) {
+    for (const q of VOLUME11_QUESTS.filter((x) => x.chapter === 1 && x.type === 'main')) {
       if (!s1.quests[q.id]) acceptQuest(s1, q.id);
       for (const obj of q.objectives) {
         if (obj.type === 'explore') {

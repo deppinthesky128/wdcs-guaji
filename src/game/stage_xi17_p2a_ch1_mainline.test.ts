@@ -109,7 +109,7 @@ describe('Stage XI-17-P2-A: Chapter 1《余烬之境》Complete 6-Stage Mainline
   });
 
   it('1. Enforces exact P1 quest ID reuse, Ch1-03 NPC fix, completeQuestId claimed gates & anti-auto-talk guards', () => {
-    const ch1Quests = VOLUME11_QUESTS.filter((q) => q.chapter === 1);
+    const ch1Quests = VOLUME11_QUESTS.filter((q) => q.chapter === 1 && q.type === 'main');
     assert.deepEqual(
       ch1Quests.map((q) => q.id),
       [

@@ -109,7 +109,7 @@ function createCh3ReadyState(name = '第三篇检验修士'): GameState {
   state.currentMapId = V11_SAFE_HUB_MAP_ID;
 
   // Complete Ch1 and Ch2 cleanly through runtime handlers so Ch3 entry state is authentic
-  for (const q of VOLUME11_QUESTS.filter((x) => x.chapter === 1 || x.chapter === 2)) {
+  for (const q of VOLUME11_QUESTS.filter((x) => (x.chapter === 1 || x.chapter === 2) && x.type === 'main')) {
     if (!state.quests[q.id]) {
       assert.equal(acceptQuest(state, q.id), true, `Failed accept ${q.id}`);
     }
@@ -538,7 +538,7 @@ describe('Stage XI-17-P2-C: Chapter 3《黑暗战争的另一面》7-Stage Mainl
     syncUnlockedMaps(s1);
     enterAboveHeavens(s1);
     s1.currentMapId = V11_SAFE_HUB_MAP_ID;
-    for (const q of VOLUME11_QUESTS.filter((x) => x.chapter === 1 || x.chapter === 2)) {
+    for (const q of VOLUME11_QUESTS.filter((x) => (x.chapter === 1 || x.chapter === 2) && x.type === 'main')) {
       if (!s1.quests[q.id]) acceptQuest(s1, q.id);
       for (const obj of q.objectives) {
         if (obj.type === 'explore') {

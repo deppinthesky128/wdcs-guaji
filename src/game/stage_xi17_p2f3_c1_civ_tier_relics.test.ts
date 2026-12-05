@@ -614,17 +614,24 @@ describe('Stage XI-17-P2-F3-C1: Civilization Tier Gate, Safe Plain-Object Guards
     assert.equal(CURRENT_MOD_SCHEMA_VERSION, 9);
     assert.equal(REALMS.length, 30);
 
-    // Baseline content counts must NOT prematurely include C2/C3 quests or nodes
-    assert.equal(VOLUME11_QUESTS.length, 48);
-    assert.equal(QUESTS.length, 109);
-    assert.equal(VOLUME11_NODES.length, 192);
-    assert.equal(EXPLORATION_NODES.length, 549);
-    assert.equal(VOLUME11_QUESTS.some((q) => /_s(0[1-9]|1[0-3]|2[7-9]|3[0-2])_/.test(q.id)), false);
+    // Final integrated F3 content totals coexist cleanly with C1 civ tier gate
+    assert.equal(VOLUME11_QUESTS.length, 67);
+    assert.equal(QUESTS.length, 128);
+    assert.equal(VOLUME11_NODES.length, 250);
+    assert.equal(EXPLORATION_NODES.length, 607);
+    assert.equal(VOLUME11_QUESTS.filter((q) => q.type === 'side').length, 32);
 
-    // DV25..DV30 calibrated to P2-F3, single registration, sellPrice === 0, no premature drops
-    const dv25To30Codes = ['XI-DV25', 'XI-DV26', 'XI-DV27', 'XI-DV28', 'XI-DV29', 'XI-DV30'] as const;
+    // DV25..DV30 calibrated to P2-F3, single registration, sellPrice === 0, exact 1:1 C2 hidden node drops
+    const dv25To30Bindings: Record<string, string> = {
+      'XI-DV25': 'node_xi_h01_diluo_footprint',
+      'XI-DV26': 'node_xi_h05_skull_zone_remnant',
+      'XI-DV27': 'node_xi_h06_hunyuan_sea_log',
+      'XI-DV28': 'node_xi_h07_kunpengzi_old_nest',
+      'XI-DV29': 'node_xi_h08_bird_elder_memory',
+      'XI-DV30': 'node_xi_h09_immortal_gold_origin',
+    };
     assert.equal(XI_ERA_RELICS_META.length, 54);
-    for (const code of dv25To30Codes) {
+    for (const [code, expectedNodeId] of Object.entries(dv25To30Bindings)) {
       const matches = XI_ERA_RELICS_META.filter((r) => r.code === code);
       assert.equal(matches.length, 1, `Relic ${code} must have exactly 1 meta entry`);
       const meta = matches[0];
@@ -634,13 +641,11 @@ describe('Stage XI-17-P2-F3-C1: Civilization Tier Gate, Safe Plain-Object Guards
       assert.ok(item, `Missing VOLUME11_ITEMS entry for ${meta.itemId}`);
       assert.equal(item.sellPrice, 0);
       assert.equal(item.modId, 'perfect_zhetian');
-      for (const node of VOLUME11_NODES) {
-        assert.equal(
-          (node.rewards.items ?? []).some((it) => it.itemId === meta.itemId),
-          false,
-          `C1 must not add premature drop trigger for ${meta.itemId} on ${node.id}`
-        );
-      }
+      const dropNodes = VOLUME11_NODES.filter((node) =>
+        (node.rewards.items ?? []).some((it) => it.itemId === meta.itemId)
+      );
+      assert.equal(dropNodes.length, 1, `Relic ${code} must drop from exactly 1 hidden node`);
+      assert.equal(dropNodes[0].id, expectedNodeId);
     }
     // DV31..34 remain untouched in P2-F2
     for (const code of ['XI-DV31', 'XI-DV32', 'XI-DV33', 'XI-DV34'] as const) {

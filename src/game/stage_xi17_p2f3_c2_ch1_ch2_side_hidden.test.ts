@@ -377,44 +377,43 @@ function markCh1Ch2MainClaimed(state: GameState): void {
 }
 
 describe('Stage XI-17-P2-F3-C2: Ch1/Ch2 13 Side Quests, 10 Hidden Events, and DV25-DV30 Unique Relics', () => {
-  it('1. Registers exact post-C2 dataset counts (61/122 quests, 228/585 nodes, 105/185 clues) and keeps C3 absent', () => {
-    assert.equal(VOLUME11_QUESTS.length, 61);
-    assert.equal(QUESTS.length, 122);
-    assert.equal(VOLUME11_NODES.length, 228);
-    assert.equal(EXPLORATION_NODES.length, 585);
-    assert.equal(VOLUME11_HISTORICAL_CLUES.length, 105);
-    assert.equal(HISTORICAL_CLUES.length, 185);
+  it('1. Registers final F3 dataset counts (67/128 quests, 250/607 nodes, 118/198 clues) alongside C2 side quests, hidden events & clues', () => {
+    assert.equal(VOLUME11_QUESTS.length, 67);
+    assert.equal(QUESTS.length, 128);
+    assert.equal(VOLUME11_NODES.length, 250);
+    assert.equal(EXPLORATION_NODES.length, 607);
+    assert.equal(VOLUME11_HISTORICAL_CLUES.length, 118);
+    assert.equal(HISTORICAL_CLUES.length, 198);
 
-    // Ensure no C3 quests / nodes / clues exist yet
-    for (let s = 27; s <= 32; s += 1) {
-      assert.equal(
-        VOLUME11_QUESTS.some((q) => q.id.startsWith(`q_v11_s${s}_`)),
-        false,
-        `C3 side quest XI-S${s} must not exist in C2`
+    // Ensure C2's 13 side quests, 26 side nodes, 10 hidden nodes & 23 clues all exist cleanly alongside C3 Ch5 content
+    assert.equal(VOLUME11_QUESTS.filter((q) => q.type === 'side').length, 32);
+    for (const spec of C2_SIDE_QUEST_SPECS) {
+      assert.ok(
+        VOLUME11_QUESTS.some((q) => q.id === spec.questId),
+        `C2 side quest ${spec.questId} must be registered`
       );
-      assert.equal(
-        VOLUME11_NODES.some((n) => n.id.startsWith(`node_xi_s${s}_`)),
-        false,
-        `C3 side node XI-S${s} must not exist in C2`
-      );
-      assert.equal(
-        VOLUME11_HISTORICAL_CLUES.some((c) => c.id.startsWith(`clue_xi_s${s}_`)),
-        false,
-        `C3 side clue XI-S${s} must not exist in C2`
-      );
-    }
-    for (const h of [25, 26, 27, 28, 46, 47, 48]) {
-      assert.equal(
-        VOLUME11_NODES.some((n) => n.id.startsWith(`node_xi_h${h}_`)),
-        false,
-        `C3 hidden node XI-H${h} must not exist in C2`
-      );
-      assert.equal(
-        VOLUME11_HISTORICAL_CLUES.some((c) => c.id.startsWith(`clue_xi_h${h}_`)),
-        false,
-        `C3 hidden clue XI-H${h} must not exist in C2`
+      for (const nodeId of spec.nodes) {
+        assert.ok(
+          VOLUME11_NODES.some((n) => n.id === nodeId),
+          `C2 side node ${nodeId} must be registered`
+        );
+      }
+      assert.ok(
+        VOLUME11_HISTORICAL_CLUES.some((c) => c.id === spec.clueId),
+        `C2 side clue ${spec.clueId} must be registered`
       );
     }
+    for (const spec of C2_HIDDEN_NODE_SPECS) {
+      assert.ok(
+        VOLUME11_NODES.some((n) => n.id === spec.nodeId),
+        `C2 hidden node ${spec.nodeId} must be registered`
+      );
+      assert.ok(
+        VOLUME11_HISTORICAL_CLUES.some((c) => c.id === spec.clueId),
+        `C2 hidden clue ${spec.clueId} must be registered`
+      );
+    }
+    assert.equal(VOLUME11_NODES.filter((n) => /^node_xi_h\d+/.test(n.id)).length, 48);
   });
 
   it('2. Enforces strict prereq, plotFlag, optional-map isolation, 4-layer clue acquisition, online talk, offline stability, and claim idempotency for XI-S01..S13', () => {
@@ -691,18 +690,16 @@ describe('Stage XI-17-P2-F3-C2: Ch1/Ch2 13 Side Quests, 10 Hidden Events, and DV
     migrateGameStateModSchema(rawCopy);
     assert.equal(rawCopy.modConfig?.installedMods?.perfect_zhetian?.schemaVersion, CURRENT_MOD_SCHEMA_VERSION);
 
-    // Reserved C3 relics DV35..DV36 still have ZERO node drops in C2
-    const closedRelicIds = new Set([
-      'relic_xi_dv35_weird_first_stele_shard',
-      'relic_xi_dv36_plateau_ash_seal',
-    ]);
-    for (const node of VOLUME11_NODES) {
-      for (const it of node.rewards.items ?? []) {
-        assert.equal(closedRelicIds.has(it.itemId), false, `C3 relic ${it.itemId} leaked onto node ${node.id}`);
-      }
-    }
-    for (const code of ['XI-DV35', 'XI-DV36']) {
-      assert.equal(XI_ERA_RELICS_META.find((r) => r.code === code)?.activeInBatch, 'P2-F3');
+    // C3 relics DV35..DV36 are now bound 1:1 to their Ch5 hidden nodes H25 & H26 (and absent from C1/C2 nodes)
+    const c3Bindings: Array<{ code: string; itemId: string; nodeId: string }> = [
+      { code: 'XI-DV35', itemId: 'relic_xi_dv35_ash_alliance_master_map', nodeId: 'node_xi_h25_shen_yan_final_survey' },
+      { code: 'XI-DV36', itemId: 'relic_xi_dv36_above_periphery_archive', nodeId: 'node_xi_h26_ning_wei_master_archive' },
+    ];
+    for (const binding of c3Bindings) {
+      assert.equal(XI_ERA_RELICS_META.find((r) => r.code === binding.code)?.activeInBatch, 'P2-F3');
+      const owners = VOLUME11_NODES.filter((n) => (n.rewards.items ?? []).some((it) => it.itemId === binding.itemId));
+      assert.equal(owners.length, 1, `${binding.itemId} must appear on exactly 1 node`);
+      assert.equal(owners[0].id, binding.nodeId);
     }
   });
 

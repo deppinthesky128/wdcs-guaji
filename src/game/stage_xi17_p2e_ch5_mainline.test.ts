@@ -288,7 +288,7 @@ function driveCh5QuestsThrough(
     ch5_03Strategy?: 'study' | 'suppress' | 'bypass';
   } = {}
 ): void {
-  const ch5Quests = VOLUME11_QUESTS.filter((q) => q.chapter === 5);
+  const ch5Quests = VOLUME11_QUESTS.filter((q) => q.chapter === 5 && q.type === 'main');
   for (const q of ch5Quests) {
     if (state.quests[q.id]?.status === 'claimed') {
       if (options.stopAfterClaimOf === q.id) return;
@@ -355,7 +355,7 @@ function driveCh5QuestsThrough(
 
 describe('Stage XI-17-P2-E: Chapter 5《源头的回响》Mainline, 4 Prerequisites, Nameless Projection & Manifestation', () => {
   it('1. Reuses exact 8 P1 Ch5 quest IDs & keeps 35 total V11 main quests ([6,7,7,7,8])', () => {
-    const ch5 = VOLUME11_QUESTS.filter((q) => q.chapter === 5);
+    const ch5 = VOLUME11_QUESTS.filter((q) => q.chapter === 5 && q.type === 'main');
     assert.deepEqual(
       ch5.map((q) => q.id),
       [

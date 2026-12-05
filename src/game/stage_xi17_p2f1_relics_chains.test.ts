@@ -142,29 +142,28 @@ describe('Stage XI-17-P2-F1: 54 Era Relics, 16 Special Explorations & 8 Cross-Ma
       assert.ok(VOLUME11_MAPS[meta.sourceMapId], `Invalid sourceMapId ${meta.sourceMapId}`);
     }
 
-    // Unreleased hidden relics (DV25..DV30, DV35..DV36) remain reserved for P2-F3 (not dropped by current nodes)
-    const closedCodes = new Set([
-      'XI-DV25',
-      'XI-DV26',
-      'XI-DV27',
-      'XI-DV28',
-      'XI-DV29',
-      'XI-DV30',
-      'XI-DV35',
-      'XI-DV36',
-    ]);
-    const reservedHiddenRelicIds = XI_ERA_RELICS_META
-      .filter((r) => closedCodes.has(r.code))
-      .map((r) => r.itemId);
-    assert.equal(reservedHiddenRelicIds.length, 8);
-    for (const node of VOLUME11_NODES) {
-      for (const it of node.rewards.items ?? []) {
-        assert.equal(
-          reservedHiddenRelicIds.includes(it.itemId),
-          false,
-          `Reserved P2-F3 relic ${it.itemId} must not be dropped by node ${node.id}`
-        );
-      }
+    // Final F3 state: all 12 hidden-event exclusive divine relics (DV25..DV36) bind 1:1 to designated hidden nodes
+    const hiddenRelicBindings: Record<string, string> = {
+      relic_xi_dv25_emperor_footprint_rubbing: 'node_xi_h01_diluo_footprint',
+      relic_xi_dv26_skull_zone_obs_plate: 'node_xi_h05_skull_zone_remnant',
+      relic_xi_dv27_sea_wanderer_beacon: 'node_xi_h06_hunyuan_sea_log',
+      relic_xi_dv28_kunpeng_nest_stone: 'node_xi_h07_kunpengzi_old_nest',
+      relic_xi_dv29_amnesiac_fragment: 'node_xi_h08_bird_elder_memory',
+      relic_xi_dv30_immortal_gold_disk: 'node_xi_h09_immortal_gold_origin',
+      relic_xi_dv31_willow_branch_shadow: 'node_xi_h14_willow_branch_remnant',
+      relic_xi_dv32_small_pagoda_echo: 'node_xi_h15_small_pagoda_remnant',
+      relic_xi_dv33_dark_history_mirror: 'node_xi_h20_corpse_emperor_hub',
+      relic_xi_dv34_pollen_era_chronicle: 'node_xi_h24_pollen_empress_outside',
+      relic_xi_dv35_ash_alliance_master_map: 'node_xi_h25_shen_yan_final_survey',
+      relic_xi_dv36_above_periphery_archive: 'node_xi_h26_ning_wei_master_archive',
+    };
+    assert.equal(Object.keys(hiddenRelicBindings).length, 12);
+    for (const [relicId, expectedNodeId] of Object.entries(hiddenRelicBindings)) {
+      const matchedNodes = VOLUME11_NODES.filter((n) =>
+        (n.rewards.items ?? []).some((it) => it.itemId === relicId)
+      );
+      assert.equal(matchedNodes.length, 1, `Relic ${relicId} must drop from exactly 1 node`);
+      assert.equal(matchedNodes[0].id, expectedNodeId);
     }
   });
 

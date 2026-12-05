@@ -118,7 +118,7 @@ function createCh4ReadyState(name = '第四篇检验修士'): GameState {
 
 function advanceMainlineThroughCh3(state: GameState): void {
   const ch1To3 = VOLUME11_QUESTS.filter(
-    (q) => q.chapter === 1 || q.chapter === 2 || q.chapter === 3
+    (q) => q.type === 'main' && (q.chapter === 1 || q.chapter === 2 || q.chapter === 3)
   );
   const cmpMap: Record<
     string,
