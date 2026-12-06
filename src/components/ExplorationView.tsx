@@ -20,6 +20,7 @@ import {
   VOLUME10_ALL_MAP_CHAIN,
   VOLUME11_ALL_MAP_CHAIN,
   VOLUME11_MAIN_MAP_CHAIN,
+  VOLUME12_ALL_MAP_IDS,
 } from '../game/data/explorationData';
 import { isOriginalImperialCityDiscovered } from '../game/systems/nineHeavensSystem';
 import { formatCompactCn } from '../game/format';
@@ -73,6 +74,7 @@ export type ExplorationSubTab =
   | 'vol9'
   | 'vol10'
   | 'vol11'
+  | 'vol12'
   | 'ten_fiends'
   | 'journal';
 
@@ -218,6 +220,7 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
   const exp = ensureExplorationState(state);
   const tenFiends = ensureTenFiendsState(state);
   const nowMs = Date.now();
+  const startsInVol12 = Boolean(initialMapId && VOLUME12_ALL_MAP_IDS.includes(initialMapId));
   const startsInVol11 = Boolean(initialMapId && VOLUME11_ALL_MAP_CHAIN.includes(initialMapId));
   const startsInVol10 = Boolean(initialMapId && VOLUME10_ALL_MAP_CHAIN.includes(initialMapId));
   const startsInVol9 = Boolean(initialMapId && VOLUME9_MAP_CHAIN.includes(initialMapId));
@@ -244,7 +247,9 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
   const startsInVol2 = Boolean(initialMapId && VOLUME2_MAP_CHAIN.includes(initialMapId));
   const startsInVol1 = Boolean(initialMapId && VOLUME1_MAP_CHAIN.includes(initialMapId));
   const [subTab, setSubTab] = useState<ExplorationSubTab>(
-    startsInVol11
+    startsInVol12
+      ? 'vol12'
+      : startsInVol11
       ? 'vol11'
       : startsInVol10
         ? 'vol10'
@@ -285,9 +290,12 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
         VOLUME8_ALL_MAP_CHAIN.includes(initialMapId) ||
         VOLUME9_MAP_CHAIN.includes(initialMapId) ||
         VOLUME10_ALL_MAP_CHAIN.includes(initialMapId) ||
-        VOLUME11_MAIN_MAP_CHAIN.includes(initialMapId))
+        VOLUME11_MAIN_MAP_CHAIN.includes(initialMapId) ||
+        VOLUME12_ALL_MAP_IDS.includes(initialMapId))
       ? initialMapId
-      : startsInVol11
+      : startsInVol12
+        ? VOLUME12_ALL_MAP_IDS[0]
+        : startsInVol11
         ? VOLUME11_MAIN_MAP_CHAIN[0]
         : VOLUME1_MAP_CHAIN[0]
   );
@@ -297,7 +305,10 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
 
   useEffect(() => {
     if (!initialMapId) return;
-    if (VOLUME11_ALL_MAP_CHAIN.includes(initialMapId)) {
+    if (VOLUME12_ALL_MAP_IDS.includes(initialMapId)) {
+      setSubTab('vol12');
+      setSelectedMapId(initialMapId);
+    } else if (VOLUME11_ALL_MAP_CHAIN.includes(initialMapId)) {
       setSubTab('vol11');
       setSelectedMapId(
         VOLUME11_MAIN_MAP_CHAIN.includes(initialMapId)
@@ -356,7 +367,9 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
       : VOLUME8_IMMORTAL_MAP_CHAIN;
 
   const activeChain =
-    subTab === 'vol11'
+    subTab === 'vol12'
+      ? VOLUME12_ALL_MAP_IDS
+      : subTab === 'vol11'
       ? VOLUME11_MAIN_MAP_CHAIN
       : subTab === 'vol10'
         ? VOLUME10_ALL_MAP_CHAIN
@@ -563,6 +576,9 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
   const currentMainGoalSummary = useMemo(() => {
     const nextPending = mapSummaries.find((s) => s.mainDone < s.mainTotal);
     if (!nextPending) {
+      if (subTab === 'vol12') {
+        return '第十二卷《诡异高原》二十八处探索节点与终局通道已全部贯通！可前往【第十二卷 · 诡异高原】总览查看三条主通道、古地府档案与终局祭坛决战。';
+      }
       if (subTab === 'vol11') {
         return '第十一卷《上苍之上》十七处外围探索区域与解谜已全部贯通！可前往【上苍之上】总览查看净化与典藏进度。';
       }
@@ -638,7 +654,9 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
       <div className="space-y-3">
         <div>
           <div className="text-[11px] text-[#C9A96E] tracking-[0.2em]">
-            {subTab === 'vol11'
+            {subTab === 'vol12'
+              ? '第十二卷诡异高原 · 魂河 / 天帝葬坑 / 四极浮土 / 高原外围 / 缓冲地带 / 高原核心 / 黑暗祭坛 / 古地府二十八域'
+              : subTab === 'vol11'
               ? '第十一卷上苍之上 · 余烬之境 / 失落古迹 / 黑暗边缘 / 绝地彼岸 / 终局投影十七处外围探索与公平解谜'
               : subTab === 'vol10'
                 ? '第十卷堤坝彼岸·终极古地 · 跨越界海堤坝 / 古代尸骸带 / 黑暗之地 / 深层接引古殿 / 终极古地八道公平三阶提示解谜'
@@ -667,7 +685,9 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                                     : '第一卷剧情链 · 探索与公平解谜体系'}
           </div>
           <h1 className="font-serif-title text-2xl font-bold text-[#F5EFE3] mt-1">
-            {subTab === 'vol11'
+            {subTab === 'vol12'
+              ? '古迹探索 · 第十二卷《诡异高原》'
+              : subTab === 'vol11'
               ? '古迹探索 · 第十一卷《上苍之上》'
               : subTab === 'vol10'
                 ? '古迹探索 · 第十卷《堤坝彼岸·终极古地》'
@@ -906,6 +926,22 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
             }`}
           >
             第十一卷《上苍之上》
+          </button>
+          <button
+            type="button"
+            data-testid="exploration-tab-vol12"
+            onClick={() => {
+              setSubTab('vol12');
+              setSelectedMapId(VOLUME12_ALL_MAP_IDS[0]);
+              setActivePuzzleId(null);
+            }}
+            className={`px-3 py-1.5 text-xs rounded-xs border transition-colors cursor-pointer ${
+              subTab === 'vol12'
+                ? 'bg-[#F5D6D6] text-[#220B0B] font-semibold border-[#E08A8A]'
+                : 'bg-[#201116] text-[#F1D5D5] border-[#B65E5E]/45 hover:text-[#FFF5F5]'
+            }`}
+          >
+            第十二卷《诡异高原》
           </button>
           <button
             type="button"
@@ -1200,7 +1236,9 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
           <section className="p-4 bg-[#151921] border border-[#C9A96E]/20 rounded-xs space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-serif-title text-sm font-bold text-[#E2C896]">
-                {subTab === 'vol11'
+                {subTab === 'vol12'
+                  ? '第十二卷《诡异高原》二十八处路线（三条主通道全部贯通后方入高原外围 · 缓冲地带 · 核心 · 黑暗祭坛 · 独立古地府隐藏线）'
+                  : subTab === 'vol11'
                   ? '第十一卷《上苍之上》十七处探索路线（白玉锚界台 → 五篇十六域 · 受限参照区不开放常规探索）'
                   : subTab === 'vol10'
                     ? '第十卷《堤坝彼岸·终极古地》十三处域外路线（堤坝彼岸五区 → 黑暗之地四域 → 终极古地四境 · 上苍通道保持严封）'
@@ -1234,6 +1272,14 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                     · 探索固化：ATK+{formatCompactCn(state.aboveHeavens.xiExploreStatBonuses.atk ?? 0)} DEF+
                     {formatCompactCn(state.aboveHeavens.xiExploreStatBonuses.def ?? 0)} HP+
                     {formatCompactCn(state.aboveHeavens.xiExploreStatBonuses.maxHp ?? 0)}
+                  </>
+                )}
+                {subTab === 'vol12' && state.volume12?.v12ExploreStatBonuses && (
+                  <>
+                    {' '}
+                    · 探索固化：ATK+{formatCompactCn(state.volume12.v12ExploreStatBonuses.atk ?? 0)} DEF+
+                    {formatCompactCn(state.volume12.v12ExploreStatBonuses.def ?? 0)} HP+
+                    {formatCompactCn(state.volume12.v12ExploreStatBonuses.maxHp ?? 0)}
                   </>
                 )}
               </span>

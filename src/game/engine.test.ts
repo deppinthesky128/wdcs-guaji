@@ -245,6 +245,7 @@ import {
   VOLUME7_RECIPES,
   VOLUME7_TECHNIQUES,
 } from './data/battlefieldData';
+import { VOLUME12_NODES, VOLUME12_QUESTS } from './data/volume12WorldData';
 import {
   adjustWarMorale,
   computeBattlefieldStatus,
@@ -9144,8 +9145,9 @@ test('Stage 15 Test 192: Map Prerequisite Chain Enforcement, Vanilla Mod-OFF Ind
   assert.equal(vanilla.unlockedMaps.includes('sea_of_realms'), true);
 });
 
-test('Stage 15 Test 193: All 607 Exploration Nodes Complete Cleanly Through Real Runtime Handlers (Including Vol 11 Ch1-Ch5 + P2-F1 + P2-F2 + P2-F3 Nodes)', () => {
-  assert.equal(EXPLORATION_NODES.length, 607);
+test('Stage 15 Test 193: All V1-V11 (607) + Volume 12 Exploration Nodes Complete Cleanly Through Real Runtime Handlers', () => {
+  assert.equal(EXPLORATION_NODES.filter((n) => !n.id.startsWith('node_v12_')).length, 607);
+  assert.equal(EXPLORATION_NODES.length, 607 + VOLUME12_NODES.length);
   for (const node of EXPLORATION_NODES) {
     const state = createInitialGameState(`节点闭环-${node.id}`);
     toggleModPack(state, 'perfect_zhetian', true);
@@ -9254,8 +9256,9 @@ test('Stage 15 Test 193: All 607 Exploration Nodes Complete Cleanly Through Real
   }
 });
 
-test('Stage 15 Test 194: All 128 Registered Quests Progress, Complete, Claim Rewards & Resolve Valid Destinations', () => {
-  assert.equal(QUESTS.length, 128);
+test('Stage 15 Test 194: All V1-V11 (128) + Volume 12 Registered Quests Progress, Complete, Claim Rewards & Resolve Valid Destinations', () => {
+  assert.equal(QUESTS.filter((q) => !q.id.startsWith('q_v12_')).length, 128);
+  assert.equal(QUESTS.length, 128 + VOLUME12_QUESTS.length);
   for (const quest of QUESTS) {
     const state = createInitialGameState(`任务闭环-${quest.id}`);
     toggleModPack(state, 'perfect_zhetian', true);
@@ -12665,6 +12668,18 @@ test('R00->R29全境界突破传递闭包防死锁与地图/材料可达性审�
       dependsOnFlags: ['flag_v11_entered_above_heavens'],
     });
   }
+  addFlag('flag_v12_entered_plateau_routes', {
+    source: 'system:enterVolume12',
+    minRealm: 29,
+    dependsOnMaps: ['xi_m16_source_echo_land'],
+    dependsOnFlags: ['flag_v11_entered_above_heavens', 'flag_v11_volume_completed'],
+  });
+  addFlag('flag_v12_jidao_anlan_defeated', {
+    source: 'system:recordV12CombatVictory(v12_boss_anlan_jidao)',
+    minRealm: 29,
+    dependsOnMaps: ['xii_m16_jidao_severed_mountain'],
+    dependsOnFlags: ['flag_v12_entered_plateau_routes'],
+  });
 
   const runModeAudit = (modActive: boolean) => {
     const label = modActive ? 'MOD_ON' : 'VANILLA';

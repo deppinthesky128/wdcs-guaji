@@ -577,6 +577,10 @@ export interface MonsterDefinition {
   onDefeatPlotFlags?: string[];
   /** Marks Volume 11 weird-origin enemies affected by V11 weirdDmgBonus & independent curve */
   isV11WeirdEntity?: boolean;
+  /** Marks Volume 12 plateau enemies/bosses preserving exact Gemini numerical specs without R00-R29 rescaling */
+  isV12PlateauEntity?: boolean;
+  /** Optional Volume 12 special boss mechanic summary label */
+  v12MechanismTag?: string;
   /** Volume 11 weird-damage resistance (0..0.75) reducing player weirdDmgBonus effectiveness on Bosses/elites */
   v11WeirdDmgResist?: number;
   /** Volume 11 multi-phase Boss soft per-hit damage compression threshold as fraction of maxHp */
@@ -691,7 +695,15 @@ export interface MapDefinition {
     | 'dam_beyond'
     | 'dark_land'
     | 'ultimate_ancient_land'
-    | 'above_heavens';
+    | 'above_heavens'
+    | 'v12_soul_river'
+    | 'v12_emperor_tomb'
+    | 'v12_four_poles'
+    | 'v12_plateau_periphery'
+    | 'v12_plateau_buffer'
+    | 'v12_plateau_core'
+    | 'v12_dark_altar'
+    | 'v12_ancient_netherworld';
   regionOrder?: number;
   regionTheme?: string;
   /** Macro world hierarchy path (e.g. ['九天十地', '边荒区域', '帝关']) */
@@ -710,6 +722,16 @@ export interface MapDefinition {
   v11SafeHub?: boolean;
   /** Volume 11 read-only power anchor */
   v11PowerAnchor?: V11PowerAnchor;
+  /** Volume 12 official map code (e.g. 'XII-01', 'XII-H01') */
+  v12MapCode?: string;
+  /** Volume 12 independent corruption rate R (points per minute) */
+  v12CorruptionRatePerMin?: number;
+  /** Volume 12 base environmental multiplier M (default 1.0) */
+  v12CorruptionEnvMult?: number;
+  /** Volume 12 map group allows free return to unlocked periphery/buffer/netherworld maps */
+  v12AllowFreeReturn?: boolean;
+  /** Volume 12 non-repeatable boss/map role summary */
+  v12MapRole?: 'main_channel' | 'periphery' | 'buffer' | 'core' | 'dark_altar' | 'netherworld';
 }
 
 export type TechniqueCategory = 'external' | 'internal' | 'movement' | 'fiveElement' | 'spell';
@@ -3698,6 +3720,97 @@ export interface AboveHeavensState {
   logs: AboveHeavensLogEntry[];
 }
 
+/** 0 = 仙帝境 (base R29), 1..9 = 半步祭道一重..九重, 10 = 祭道境 (breakthrough criteria remain configurable/unfrozen) */
+export type Volume12R29InternalTier = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+
+export type Volume12ChapterKey =
+  | 'soul_river'
+  | 'emperor_tomb'
+  | 'four_poles'
+  | 'plateau_periphery'
+  | 'plateau_buffer'
+  | 'plateau_core'
+  | 'dark_altar'
+  | 'ancient_netherworld';
+
+export type Volume12EndingType =
+  | 'none'
+  | 'seal_darkness'
+  | 'shatter_origin'
+  | 'fall_ominous';
+
+export interface Volume12AltarFinalBattleState {
+  /** Only true after player explicitly triggers final altar combat in XII-24; entering XII-22 NEVER auto-locks */
+  active: boolean;
+  route: 'force' | 'sages' | null;
+  /** Four primordial source nodes in XII-24 (destroyed = false) */
+  nodesRemaining: [boolean, boolean, boolean, boolean];
+  nodeHp: [number, number, number, number];
+  /** Active source-break window duration in seconds (0 = shielded 99.9%) */
+  sourceBreakWindowSec: number;
+  interferenceBlocked: boolean;
+  ancestorsTerminated: boolean;
+  retreatCount: number;
+  triggeredAt: number | null;
+  previousSafeReturnMapId?: string;
+}
+
+export interface Volume12AncestorRecord {
+  suppressedCount: number;
+  revivalObservedCount: number;
+  permanentlyTerminated: boolean;
+}
+
+export interface Volume12State {
+  enteredAt: number | null;
+  /** R29 internal stage skeleton: 0 = 仙帝境, 1..9 = 半步祭道一重..九重, 10 = 祭道境 */
+  r29InternalTier: Volume12R29InternalTier;
+  /** All 3 main channels required before opening XII-10 */
+  completedChannels: {
+    soulRiver: boolean;
+    emperorTomb: boolean;
+    fourPoles: boolean;
+  };
+  /** Independent Volume 12 corruption meter (0..100; offline hard cap 60; bad ending >=95 in Ch7 only) */
+  v12Corruption: number;
+  v12CorruptionLastSettledAt: number | null;
+  /** Primordial matter L1..L4 & ending research state */
+  primordialResearch: {
+    l1Fragments: number;
+    l2HighDensitySamples: number;
+    plateauConsciousnessStudied: boolean;
+    revivalMechanismCracked: boolean;
+    altarNodesLocated: boolean;
+    consciousnessInterferenceBlocked: boolean;
+    netherworldEvidenceFound: boolean;
+    studiedNodes: string[];
+  };
+  anlanState: {
+    xiandiDefeated: boolean;
+    enteredMist: boolean;
+    jidaoDefeated: boolean;
+    darkMarkObtained: boolean;
+    altarProtectorCleared: boolean;
+  };
+  tenFiendsDefeated: string[];
+  ancestorsTracker: Record<string, Volume12AncestorRecord>;
+  altarFinalBattle: Volume12AltarFinalBattleState;
+  endingReached: Volume12EndingType;
+  /** True Ending grants challenge prerequisite for 【祭道之上·三世铜棺之主】 without auto-breaking or auto-clearing */
+  copperCoffinLordPrereqUnlocked: boolean;
+  sageMarks: string[];
+  exploredMapIds: string[];
+  v12ExploreStatBonuses: {
+    atk: number;
+    def: number;
+    maxHp: number;
+  };
+  v12Achievements: string[];
+  canonBeyondJidaoAutoBreakBlocked: true;
+  lastActionNote: string;
+  logs: { id: string; timestamp: number; message: string }[];
+}
+
 export interface ModPackSaveBucket {
   modId: ModPackId;
   modVersion: string;
@@ -3714,6 +3827,7 @@ export interface ModPackSaveBucket {
   seaOfRealms?: SeaOfRealmsState;
   ultimateAncientLand?: UltimateAncientLandState;
   aboveHeavens?: AboveHeavensState;
+  volume12?: Volume12State;
   modQuests: Record<string, QuestStateEntry>;
   pityCounters: Record<string, number>;
   modTalents?: Record<string, TalentProgress>;
@@ -3801,6 +3915,7 @@ export interface GameState {
   seaOfRealms?: SeaOfRealmsState;
   ultimateAncientLand?: UltimateAncientLandState;
   aboveHeavens?: AboveHeavensState;
+  volume12?: Volume12State;
   combatBuild: CombatBuildState;
   talents: TalentsState;
   /** 仙途道树 BD 构筑系统 (原版/Mod 通用常驻核心系统；旧存档缺省时自动补齐) */

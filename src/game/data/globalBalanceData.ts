@@ -346,6 +346,7 @@ export function applyModGlobalMonsterCalibration(
   mapsRegistry: Record<string, MapDefinition>
 ): MonsterDefinition {
   if (monster.isV11WeirdEntity) return monster;
+  if (monster.isV12PlateauEntity) return monster;
   if (monster.isSpecialBoss) return monster;
   if (monster.bossCategory === 'jidao' || monster.bossCategory === 'beyond_jidao') {
     return calibrateBeyondR29SequentialBoss(monster);

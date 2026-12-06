@@ -9,6 +9,7 @@ import {
   VOLUME11_NODES,
   VOLUME11_QUESTS,
 } from './data/aboveHeavensWorldData';
+import { VOLUME12_NODES, VOLUME12_QUESTS } from './data/volume12WorldData';
 import { EXPLORATION_NODES } from './data/explorationData';
 import { MAPS } from './data/maps';
 import { REALMS } from './data/realms';
@@ -616,9 +617,11 @@ describe('Stage XI-17-P2-F3-C1: Civilization Tier Gate, Safe Plain-Object Guards
 
     // Final integrated F3 content totals coexist cleanly with C1 civ tier gate
     assert.equal(VOLUME11_QUESTS.length, 67);
-    assert.equal(QUESTS.length, 128);
+    assert.equal(QUESTS.filter((q) => !q.id.startsWith('q_v12_')).length, 128);
+    assert.equal(QUESTS.length, 128 + VOLUME12_QUESTS.length);
     assert.equal(VOLUME11_NODES.length, 250);
-    assert.equal(EXPLORATION_NODES.length, 607);
+    assert.equal(EXPLORATION_NODES.filter((n) => !n.id.startsWith('node_v12_')).length, 607);
+    assert.equal(EXPLORATION_NODES.length, 607 + VOLUME12_NODES.length);
     assert.equal(VOLUME11_QUESTS.filter((q) => q.type === 'side').length, 32);
 
     // DV25..DV30 calibrated to P2-F3, single registration, sellPrice === 0, exact 1:1 C2 hidden node drops

@@ -23,6 +23,11 @@ import {
   VOLUME11_NODES,
   VOLUME11_QUESTS,
 } from './data/aboveHeavensWorldData';
+import {
+  VOLUME12_HISTORICAL_CLUES,
+  VOLUME12_NODES,
+  VOLUME12_QUESTS,
+} from './data/volume12WorldData';
 import { EXPLORATION_NODE_MAP, EXPLORATION_NODES } from './data/explorationData';
 import { MAPS } from './data/maps';
 import { REALMS } from './data/realms';
@@ -267,11 +272,14 @@ describe('Stage XI-17-P2-F3-C4: Volume 11 Full Integration & Final Regression Ga
     assert.equal(VOLUME11_FORMAL_MAP_IDS.includes(XI_M17_MAP_ID as never), false);
 
     assert.equal(VOLUME11_QUESTS.length, 67);
-    assert.equal(QUESTS.length, 128);
+    assert.equal(QUESTS.filter((q) => !q.id.startsWith('q_v12_')).length, 128);
+    assert.equal(QUESTS.length, 128 + VOLUME12_QUESTS.length);
     assert.equal(VOLUME11_NODES.length, 250);
-    assert.equal(EXPLORATION_NODES.length, 607);
+    assert.equal(EXPLORATION_NODES.filter((n) => !n.id.startsWith('node_v12_')).length, 607);
+    assert.equal(EXPLORATION_NODES.length, 607 + VOLUME12_NODES.length);
     assert.equal(VOLUME11_HISTORICAL_CLUES.length, 118);
-    assert.equal(HISTORICAL_CLUES.length, 198);
+    assert.equal(HISTORICAL_CLUES.filter((c) => !c.id.startsWith('clue_v12_')).length, 198);
+    assert.equal(HISTORICAL_CLUES.length, 198 + VOLUME12_HISTORICAL_CLUES.length);
 
     const mainByChapter = [1, 2, 3, 4, 5].map(
       (ch) => VOLUME11_QUESTS.filter((q) => q.type === 'main' && q.chapter === ch).length

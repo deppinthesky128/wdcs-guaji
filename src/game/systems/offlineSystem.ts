@@ -77,6 +77,13 @@ import {
   isV11Map,
   settleV11CorruptionExposure,
 } from './v11CorruptionSystem';
+import { VOLUME12_ALTAR_FINAL_MAP_ID } from '../data/volume12WorldData';
+import {
+  isV12Map,
+  recordV12CombatVictory,
+  settleV12CorruptionExposure,
+  syncVolume12Progress,
+} from './volume12System';
 
 export const MAX_OFFLINE_SECONDS = 24 * 60 * 60; // 24 hours cap
 
@@ -373,9 +380,13 @@ export function calculateAndApplyOfflineProgress(
     const mapUnlocked = Boolean(mapDef && state.unlockedMaps.includes(combatActivity.mapId));
     const bossCheck = monster ? checkBossAvailability(state, monster) : { available: false };
 
+    const activeAltarFinalLocked =
+      combatActivity.mapId === VOLUME12_ALTAR_FINAL_MAP_ID &&
+      Boolean(state.volume12?.altarFinalBattle?.active);
     if (
       monster &&
       mapUnlocked &&
+      !activeAltarFinalLocked &&
       !mapDef?.restrictedReference &&
       mapDef?.zoneType !== 'restricted_reference' &&
       !monster.isProjectionOnly &&
@@ -1028,6 +1039,11 @@ export function calculateAndApplyOfflineProgress(
         state.skills.defense = addSkillXp(state.skills.defense, Math.floor(combatSkillXp * 0.45)).next;
         state.skills.internalQi = addSkillXp(state.skills.internalQi, Math.floor(combatSkillXp * 0.3)).next;
 
+        if (monster.isV12PlateauEntity && kills > 0) {
+          for (let k = 0; k < Math.min(kills, 10); k++) {
+            recordV12CombatVictory(state, monster.id);
+          }
+        }
         recordCharacterSideQuestKill(state, monster.id, monster.mapId, kills);
         notifyQuestEvent(state, {
           type: 'kill',
@@ -1075,12 +1091,16 @@ export function calculateAndApplyOfflineProgress(
 
   state.statsTracker.totalPlaySeconds += durationSec;
   tickExplorationTimers(state, durationSec);
+  if (isModEnabled(state, 'perfect_zhetian') && isV12Map(state.currentMapId)) {
+    settleV12CorruptionExposure(state, durationSec, state.currentMapId, { isOffline: true });
+  }
   syncUnlockedMaps(state);
   syncQuestProgress(state);
   autoOfferMainQuests(state);
   if (isModEnabled(state, 'perfect_zhetian')) {
     syncAllWorldLore(state);
     syncTenFiendsProgress(state);
+    syncVolume12Progress(state);
     refreshVirtualGodFatigue(state);
   }
   checkAndGrantPets(state);

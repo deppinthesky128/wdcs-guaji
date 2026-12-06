@@ -631,7 +631,7 @@ test('R4-GATE-07: Canonical protections, Pet BigInt/V11 constants, Mod freeze co
   assert.equal(IMMORTAL_KING_TRUE_PROFILES.yutuo.challengeable, false);
   assert.equal(
     Object.values(MONSTERS).some(
-      (m) => m.name.includes('俞陀') || (m.name.includes('安澜') && !m.id.includes('projection'))
+      (m) => !m.isV12PlateauEntity && (m.name.includes('俞陀') || (m.name.includes('安澜') && !m.id.includes('projection')))
     ),
     false
   );

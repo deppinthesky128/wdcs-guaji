@@ -25,6 +25,7 @@ import {
 } from './skillSystem';
 import { computeDerivedStats } from './statsSystem';
 import { isV11Map, settleV11CorruptionExposure } from './v11CorruptionSystem';
+import { isV12Map, settleV12CorruptionExposure } from './volume12System';
 
 export interface TickEvents {
   playerHit: boolean;
@@ -272,6 +273,10 @@ export function tickGame(
     if (expRes.triggeredCriticalRetreat) {
       return events;
     }
+  }
+  // Volume 12: Independent plateau corruption exposure (strictly isolated from V11)
+  if (isModEnabled(state, 'perfect_zhetian') && isV12Map(state.currentMapId)) {
+    settleV12CorruptionExposure(state, dt, state.currentMapId, { isOffline: false });
   }
 
   const stats = computeDerivedStats(state);

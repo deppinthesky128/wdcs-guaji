@@ -35,6 +35,7 @@ import { ImmortalDomainView } from './components/ImmortalDomainView';
 import { SeaOfRealmsView } from './components/SeaOfRealmsView';
 import { UltimateAncientLandView } from './components/UltimateAncientLandView';
 import { AboveHeavensView } from './components/AboveHeavensView';
+import { Volume12View } from './components/Volume12View';
 import { VirtualGodRealmView } from './components/VirtualGodRealmView';
 import { WorldMapView } from './components/WorldMapView';
 import { XI_M17_MAP_ID } from './game/data/aboveHeavensSystemsData';
@@ -309,6 +310,15 @@ import {
   refineV11Source,
 } from './game/systems/aboveHeavensSystem';
 import { purifyV11Corruption } from './game/systems/v11CorruptionSystem';
+import {
+  canTravelVolume12Map,
+  enterVolume12,
+  purifyV12CorruptionSafely,
+  resolveVolume12Ending,
+  retreatAltarFinalBattle,
+  triggerAltarFinalBattle,
+  useV12PurificationPill,
+} from './game/systems/volume12System';
 import { equipTitle } from './game/systems/titlesSystem';
 import {
   GATED_MOD_VOLUME_TABS,
@@ -358,6 +368,7 @@ type NavTab =
   | 'seaOfRealms'
   | 'ultimateAncientLand'
   | 'aboveHeavens'
+  | 'volume12'
   | 'combat'
   | 'cultivation'
   | 'talents'
@@ -386,6 +397,7 @@ const MOD_ONLY_TABS: ReadonlySet<NavTab> = new Set<NavTab>([
   'seaOfRealms',
   'ultimateAncientLand',
   'aboveHeavens',
+  'volume12',
 ]);
 
 const NAV_ITEMS: { id: NavTab; label: string; shortLabel: string }[] = [
@@ -402,6 +414,7 @@ const NAV_ITEMS: { id: NavTab; label: string; shortLabel: string }[] = [
   { id: 'seaOfRealms', label: '界海沉浮', shortLabel: '界海' },
   { id: 'ultimateAncientLand', label: '终极古地', shortLabel: '古地' },
   { id: 'aboveHeavens', label: '上苍之上', shortLabel: '上苍' },
+  { id: 'volume12', label: '诡异高原', shortLabel: '高原' },
   { id: 'combat', label: '挂机战斗', shortLabel: '战斗' },
   { id: 'cultivation', label: '境界修炼', shortLabel: '修炼' },
   { id: 'talents', label: '天赋神通', shortLabel: '神通' },
@@ -1086,6 +1099,12 @@ export default function App() {
     const targetMap = MAPS[mapId];
     if (targetMap?.restrictedReference || targetMap?.zoneType === 'restricted_reference') {
       showToast(`【${targetMap.name}】为受限参照区域，仅开放外围只读观测，禁止进入挂机或挑战。`);
+      soundEngine.playClick();
+      return;
+    }
+    const v12Check = canTravelVolume12Map(gameState, mapId);
+    if (!v12Check.ok) {
+      showToast(v12Check.reason ?? '暂不可前往该区域。');
       soundEngine.playClick();
       return;
     }
@@ -3956,6 +3975,64 @@ export default function App() {
                 showToast(res.message);
               });
               soundEngine.playClick();
+            }}
+          />
+        )}
+
+        {activeTab === 'volume12' && pzModEnabled && (
+          <Volume12View
+            state={gameState}
+            onEnterVolume12={() => {
+              mutateGame((d) => {
+                const res = enterVolume12(d);
+                persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playBreakthrough();
+            }}
+            onTravelMap={(mapId: string) => {
+              handleTravelMap(mapId);
+              setActiveTab('map');
+            }}
+            onPurifyCorruption={() => {
+              mutateGame((d) => {
+                const res = purifyV12CorruptionSafely(d, 40);
+                persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playClick();
+            }}
+            onUsePurifyPill={(itemId) => {
+              mutateGame((d) => {
+                const res = useV12PurificationPill(d, itemId);
+                persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playClick();
+            }}
+            onTriggerAltarBattle={(route) => {
+              mutateGame((d) => {
+                const res = triggerAltarFinalBattle(d, route);
+                persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playBreakthrough();
+            }}
+            onRetreatAltarBattle={() => {
+              mutateGame((d) => {
+                const res = retreatAltarFinalBattle(d);
+                persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playClick();
+            }}
+            onResolveEnding={(preferred) => {
+              mutateGame((d) => {
+                const res = resolveVolume12Ending(d, preferred);
+                persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playBreakthrough();
             }}
           />
         )}

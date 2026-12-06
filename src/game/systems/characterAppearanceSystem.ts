@@ -58,6 +58,7 @@ import {
   CURRENT_MOD_SCHEMA_VERSION,
   migrateModSaveBucket,
 } from './modSaveMigration';
+import { cloneVolume12State, syncVolume12Progress } from './volume12System';
 
 export function createInitialWorldLoreState(): WorldLoreState {
   return {
@@ -135,6 +136,7 @@ export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPa
     seaOfRealms: cloneSeaOfRealmsState(state.seaOfRealms),
     ultimateAncientLand: cloneUltimateAncientLandState(state.ultimateAncientLand),
     aboveHeavens: state.aboveHeavens ? cloneAboveHeavensState(state.aboveHeavens) : undefined,
+    volume12: state.volume12 ? cloneVolume12State(state.volume12) : undefined,
     modQuests,
     pityCounters: modPityCounters,
     modTalents,
@@ -169,6 +171,7 @@ export function syncAllWorldLore(state: GameState): void {
   syncImmortalDomainProgress(state);
   syncSeaOfRealmsProgress(state);
   syncUltimateAncientLandProgress(state);
+  syncVolume12Progress(state);
   syncUnlockedMaps(state);
   syncQuestProgress(state);
   snapshotModSaveBucket(state, 'perfect_zhetian');
@@ -269,6 +272,7 @@ export function toggleModPack(
       ...(nextFreeze ? { realmFreeze: nextFreeze } : {}),
     };
     delete state.aboveHeavens;
+    delete state.volume12;
 
     // 3. Sanitize Mod-only active map / quests / pityCounters / combat / gathering / crafting timers
     const curMap = MAPS[state.currentMapId];
@@ -380,6 +384,9 @@ export function toggleModPack(
       state.ultimateAncientLand = cloneUltimateAncientLandState(bucket.ultimateAncientLand);
     }
     state.aboveHeavens = cloneAboveHeavensState(bucket.aboveHeavens);
+    if (bucket.volume12) {
+      state.volume12 = cloneVolume12State(bucket.volume12);
+    }
     if (!state.pityCounters) state.pityCounters = {};
     for (const [key, count] of Object.entries(bucket.pityCounters ?? {})) {
       const monsterId = key.split(':')[0];

@@ -239,15 +239,23 @@ test('Phase 2 Numerical Guard: Monotonic R28/R29 weapon ladders, zero slot ATK i
     }
   }
 
-  // 4. Hard R29 caps across entire ITEMS registry
+  // 4. Hard R29 caps across entire ITEMS registry (preserving pre-V12 <=1e22/1e23 and V12 approved T1-T3 <=5e23/1e25)
   assert.equal(REALMS.length, 30);
   for (const item of Object.values(ITEMS)) {
     if (item.category === 'equipment' && (item.reqRealmIndex ?? 0) === 29) {
-      assert.ok((item.baseStats?.atk ?? 0) <= 1e22, `R29 overflow atk on ${item.id}: ${item.baseStats?.atk}`);
-      assert.ok(
-        (item.baseStats?.maxHp ?? 0) <= 1e23,
-        `R29 overflow maxHp on ${item.id}: ${item.baseStats?.maxHp}`
-      );
+      if (item.id.startsWith('eq_v12_')) {
+        assert.ok((item.baseStats?.atk ?? 0) <= 5e23, `V12 R29 overflow atk on ${item.id}: ${item.baseStats?.atk}`);
+        assert.ok(
+          (item.baseStats?.maxHp ?? 0) <= 1e25,
+          `V12 R29 overflow maxHp on ${item.id}: ${item.baseStats?.maxHp}`
+        );
+      } else {
+        assert.ok((item.baseStats?.atk ?? 0) <= 1e22, `R29 overflow atk on ${item.id}: ${item.baseStats?.atk}`);
+        assert.ok(
+          (item.baseStats?.maxHp ?? 0) <= 1e23,
+          `R29 overflow maxHp on ${item.id}: ${item.baseStats?.maxHp}`
+        );
+      }
     }
   }
 });

@@ -57,6 +57,7 @@ import { appendLog, notifyQuestEvent, syncUnlockedMaps } from './questSystem';
 import { computeDerivedStats } from './statsSystem';
 import { syncTenFiendsProgress } from './tenFiendsSystem';
 import { syncUpperRealmProgress } from './upperRealmSystem';
+import { ensureVolume12State } from './volume12System';
 import { recordRegionalClear } from './virtualGodRealmSystem';
 
 export type PlotFlagDestination =
@@ -723,11 +724,19 @@ function grantExplorationRewards(
         (Number.isFinite(currentVal) && currentVal > 0 ? currentVal : 0) * rewards.randomStatBonusPct
       )
     );
-    const ah = ensureAboveHeavensState(state);
-    if (!ah.xiExploreStatBonuses) {
-      ah.xiExploreStatBonuses = { atk: 0, def: 0, maxHp: 0 };
+    if (srcNode?.mapId?.startsWith('xii_')) {
+      const v12 = ensureVolume12State(state);
+      if (!v12.v12ExploreStatBonuses) {
+        v12.v12ExploreStatBonuses = { atk: 0, def: 0, maxHp: 0 };
+      }
+      v12.v12ExploreStatBonuses[statKey] = Math.floor(v12.v12ExploreStatBonuses[statKey] ?? 0) + delta;
+    } else {
+      const ah = ensureAboveHeavensState(state);
+      if (!ah.xiExploreStatBonuses) {
+        ah.xiExploreStatBonuses = { atk: 0, def: 0, maxHp: 0 };
+      }
+      ah.xiExploreStatBonuses[statKey] = Math.floor(ah.xiExploreStatBonuses[statKey] ?? 0) + delta;
     }
-    ah.xiExploreStatBonuses[statKey] = Math.floor(ah.xiExploreStatBonuses[statKey] ?? 0) + delta;
     const statLabel =
       statKey === 'atk' ? '攻击力(ATK)' : statKey === 'def' ? '防御力(DEF)' : '气血上限(HP)';
     parts.push(

@@ -22,6 +22,7 @@ import {
 import { addItemToInventory, createUid, getItemCount } from './inventorySystem';
 import { getDisplayMap, isModEnabled, isTechniqueActive } from './modSystem';
 import { countXiCivilizationsAtLeastTier, isSafePlainObject } from './aboveHeavensSystem';
+import { syncVolume12Progress } from './volume12System';
 import {
   addPetXp,
   comparePetXp,
@@ -1485,6 +1486,8 @@ export function claimQuestReward(
   }
   if (r.plotFlags && r.plotFlags.length > 0 && isModEnabled(state, 'perfect_zhetian')) {
     syncAllWorldLore(state);
+  } else if (def.id.startsWith('q_v12_') && isModEnabled(state, 'perfect_zhetian')) {
+    syncVolume12Progress(state);
   }
   syncUnlockedMaps(state);
   syncQuestProgress(state);
@@ -1504,6 +1507,7 @@ export interface QuestDestination {
     | 'map'
     | 'exploration'
     | 'aboveHeavens'
+    | 'volume12'
     | 'chronicle';
   mapId?: string;
   npcId?: string;
@@ -1562,8 +1566,20 @@ export function resolveQuestDestination(
       };
     }
     case 'explore':
-    case 'puzzle':
+    case 'puzzle': {
+      const targetNode = EXPLORATION_NODES.find(
+        (n) => n.id === obj.targetId || n.puzzleId === obj.targetId
+      );
+      if (targetNode) {
+        return {
+          tab: 'exploration',
+          mapId: targetNode.mapId,
+          mapLocked: !state.unlockedMaps.includes(targetNode.mapId),
+          label: `古迹探索 · ${getDisplayMap(state, targetNode.mapId).name}`,
+        };
+      }
       return { tab: 'exploration', label: '古迹探索' };
+    }
     case 'plot_flag': {
       const compareDef = XI_ALL_CLUE_COMPARES.find((c) => c.grantsPlotFlag === obj.targetId);
       if (compareDef) {

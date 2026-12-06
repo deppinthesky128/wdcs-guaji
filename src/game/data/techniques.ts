@@ -16,6 +16,7 @@ import { VOLUME9_QUESTS, VOLUME9_TECHNIQUES } from './seaOfRealmsWorldData';
 import { VOLUME10_QUESTS, VOLUME10_TECHNIQUES } from './ultimateAncientLandWorldData';
 import { VOLUME11_COLLECTION_ACHIEVEMENTS } from './aboveHeavensSystemsData';
 import { VOLUME11_QUESTS } from './aboveHeavensWorldData';
+import { VOLUME12_ACHIEVEMENTS, VOLUME12_QUESTS } from './volume12WorldData';
 
 export const TECHNIQUES: Record<string, TechniqueDefinition> = {
   tech_basic_qi: {
@@ -561,6 +562,7 @@ export const QUESTS: QuestDefinition[] = [
   ...VOLUME9_QUESTS,
   ...VOLUME10_QUESTS,
   ...VOLUME11_QUESTS,
+  ...VOLUME12_QUESTS,
 ];
 
 export const SECTS: Record<string, SectDefinition> = {
@@ -741,4 +743,5 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     rewardAttrPoints: 15,
   },
   ...VOLUME11_COLLECTION_ACHIEVEMENTS,
+  ...VOLUME12_ACHIEVEMENTS,
 ];

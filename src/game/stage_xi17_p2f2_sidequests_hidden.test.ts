@@ -16,6 +16,7 @@ import {
   VOLUME11_NODES,
   VOLUME11_QUESTS,
 } from './data/aboveHeavensWorldData';
+import { VOLUME12_NODES, VOLUME12_QUESTS } from './data/volume12WorldData';
 import { EXPLORATION_NODE_MAP, EXPLORATION_NODES } from './data/explorationData';
 import { MAPS } from './data/maps';
 import { REALMS } from './data/realms';
@@ -193,8 +194,10 @@ function markCh3Ch4MainClaimed(state: GameState): void {
 
 describe('Stage XI-17-P2-F2: Ch3/Ch4 13 Side Quests, 31 Hidden Events, DV31-DV34 & Exploration Gates', () => {
   it('1. Registers exact 13 side quests (XI-S14..S26), enforces claimed-only prereqs, explicit online talk, zero offline auto-talk & clue/node safety', () => {
-    assert.equal(QUESTS.length, 128);
-    assert.equal(EXPLORATION_NODES.length, 607);
+    assert.equal(QUESTS.filter((q) => !q.id.startsWith('q_v12_')).length, 128);
+    assert.equal(QUESTS.length, 128 + VOLUME12_QUESTS.length);
+    assert.equal(EXPLORATION_NODES.filter((n) => !n.id.startsWith('node_v12_')).length, 607);
+    assert.equal(EXPLORATION_NODES.length, 607 + VOLUME12_NODES.length);
     assert.equal(VOLUME11_QUESTS.filter((q) => q.type === 'side').length, 32);
     assert.equal(P2F2_SIDE_QUEST_IDS.length, 13);
 

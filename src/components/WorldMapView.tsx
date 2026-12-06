@@ -19,6 +19,7 @@ import {
   VOLUME8_ALL_MAP_CHAIN,
   VOLUME9_MAP_CHAIN,
   VOLUME10_ALL_MAP_CHAIN,
+  VOLUME12_ALL_MAP_IDS,
 } from '../game/data/explorationData';
 import { VOLUME11_ALL_MAP_CHAIN } from '../game/data/aboveHeavensWorldData';
 import {
@@ -41,7 +42,7 @@ import {
   diagnoseMapQuestUnlockCondition,
   getNpcQuestTalkActions,
 } from '../game/systems/questSystem';
-import { DerivedStats, GameState, MapZoneType } from '../game/types';
+import { DerivedStats, GameState, MapDefinition, MapZoneType } from '../game/types';
 
 interface WorldMapViewProps {
   state: GameState;
@@ -153,11 +154,22 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
     VOLUME8_ALL_MAP_CHAIN.includes(selectedMap.id) ||
     VOLUME9_MAP_CHAIN.includes(selectedMap.id) ||
     VOLUME10_ALL_MAP_CHAIN.includes(selectedMap.id) ||
-    VOLUME11_ALL_MAP_CHAIN.includes(selectedMap.id);
+    VOLUME11_ALL_MAP_CHAIN.includes(selectedMap.id) ||
+    VOLUME12_ALL_MAP_IDS.includes(selectedMap.id);
   const v1Summary =
     pzModEnabled && isExplorationChainMap
       ? getMapExplorationStatus(state, selectedMap.id)
       : null;
+
+  const isV12RegionGroup = (g?: MapDefinition['regionGroup']) =>
+    g === 'v12_soul_river' ||
+    g === 'v12_emperor_tomb' ||
+    g === 'v12_four_poles' ||
+    g === 'v12_plateau_periphery' ||
+    g === 'v12_plateau_buffer' ||
+    g === 'v12_plateau_core' ||
+    g === 'v12_dark_altar' ||
+    g === 'v12_ancient_netherworld';
 
   const safeMaps = visibleMaps.filter(
     (m) =>
@@ -171,7 +183,8 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       m.regionGroup !== 'dam_beyond' &&
       m.regionGroup !== 'dark_land' &&
       m.regionGroup !== 'ultimate_ancient_land' &&
-      m.regionGroup !== 'above_heavens'
+      m.regionGroup !== 'above_heavens' &&
+      !isV12RegionGroup(m.regionGroup)
   );
   const eightRegionsMaps = visibleMaps.filter((m) => m.regionGroup === 'eight_regions');
   const upperRealmMaps = visibleMaps.filter(
@@ -190,6 +203,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
   const darkLandMaps = visibleMaps.filter((m) => m.regionGroup === 'dark_land');
   const ultimateAncientLandMaps = visibleMaps.filter((m) => m.regionGroup === 'ultimate_ancient_land');
   const aboveHeavensMaps = visibleMaps.filter((m) => m.regionGroup === 'above_heavens');
+  const volume12Maps = visibleMaps.filter((m) => isV12RegionGroup(m.regionGroup));
   const adventureMaps = visibleMaps.filter(
     (m) =>
       m.type === 'adventure' &&
@@ -207,7 +221,8 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
       m.regionGroup !== 'dam_beyond' &&
       m.regionGroup !== 'dark_land' &&
       m.regionGroup !== 'ultimate_ancient_land' &&
-      m.regionGroup !== 'above_heavens'
+      m.regionGroup !== 'above_heavens' &&
+      !isV12RegionGroup(m.regionGroup)
   );
 
   return (
@@ -1023,6 +1038,64 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
                     {m.type === 'safe' && (
                       <span className="text-[10px] text-[#67B996] shrink-0">· 安全</span>
                     )}
+                    {!unlocked && <span className="shrink-0">(未解锁)</span>}
+                  </div>
+                  {m.regionTheme && (
+                    <div
+                      className={`text-[10px] truncate mt-0.5 ${
+                        active ? 'text-[#231D12]' : 'text-[#8E8677]'
+                      }`}
+                    >
+                      {m.regionTheme}
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Volume 12 Weird Plateau & Ancient Netherworld Atlas (Mod Only) */}
+      {volume12Maps.length > 0 && (
+        <div
+          data-testid="worldmap-volume12-group"
+          className="p-4 bg-[#151921] border border-[#D49A7A]/45 rounded-xs space-y-2.5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xs font-semibold text-[#F0B27A] tracking-wider">
+              第十二卷 · 诡异高原（三条主通道 · 高原外围/缓冲/核心 · 黑暗祭坛 · 古地府隐藏 4 图）
+            </h2>
+            <span className="text-[11px] font-num text-[#A8A090]">
+              已解锁 {volume12Maps.filter((m) => state.unlockedMaps.includes(m.id)).length} /{' '}
+              {volume12Maps.length} 区域
+            </span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+            {volume12Maps.map((m) => {
+              const unlocked = state.unlockedMaps.includes(m.id);
+              const active = selectedMapId === m.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedMapId(m.id);
+                    setActiveNpcId(null);
+                    if (unlocked) {
+                      onTravelMap(m.id);
+                    }
+                  }}
+                  className={`px-3 py-2 text-xs rounded-xs border text-left transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-[#C9A96E] text-[#111317] border-[#C9A96E] font-semibold'
+                      : unlocked
+                        ? 'bg-[#191E28] text-[#E8E2D5] border-[#D49A7A]/30 hover:border-[#D49A7A]/70'
+                        : 'bg-[#101319] text-[#6B655B] border-[#E8E2D5]/6'
+                  }`}
+                >
+                  <div className="truncate flex items-center gap-1">
+                    <span className="truncate">{m.name}</span>
                     {!unlocked && <span className="shrink-0">(未解锁)</span>}
                   </div>
                   {m.regionTheme && (

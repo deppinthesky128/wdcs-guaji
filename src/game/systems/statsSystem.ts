@@ -918,29 +918,21 @@ export function computeDerivedStats(state: GameState): DerivedStats {
     maxQi = Number.isFinite(maxQi) ? Math.max(1, maxQi) : 1;
   }
 
-  // 13b. Volume 11 探索节点固定数值快照加成（Mod关闭时严格清零）
-  const xiExploreBonuses = state.aboveHeavens?.xiExploreStatBonuses;
-  if (isModEnabled(state, 'perfect_zhetian') && xiExploreBonuses) {
-    if (
-      typeof xiExploreBonuses.atk === 'number' &&
-      Number.isFinite(xiExploreBonuses.atk) &&
-      xiExploreBonuses.atk > 0
-    ) {
-      atk += Math.floor(xiExploreBonuses.atk);
-    }
-    if (
-      typeof xiExploreBonuses.def === 'number' &&
-      Number.isFinite(xiExploreBonuses.def) &&
-      xiExploreBonuses.def > 0
-    ) {
-      def += Math.floor(xiExploreBonuses.def);
-    }
-    if (
-      typeof xiExploreBonuses.maxHp === 'number' &&
-      Number.isFinite(xiExploreBonuses.maxHp) &&
-      xiExploreBonuses.maxHp > 0
-    ) {
-      maxHp += Math.floor(xiExploreBonuses.maxHp);
+  // 13b. Volume 11 & Volume 12 探索节点固定数值快照加成（Mod关闭时严格清零）
+  for (const bonusBag of [
+    state.aboveHeavens?.xiExploreStatBonuses,
+    state.volume12?.v12ExploreStatBonuses,
+  ]) {
+    if (isModEnabled(state, 'perfect_zhetian') && bonusBag) {
+      if (typeof bonusBag.atk === 'number' && Number.isFinite(bonusBag.atk) && bonusBag.atk > 0) {
+        atk += Math.floor(bonusBag.atk);
+      }
+      if (typeof bonusBag.def === 'number' && Number.isFinite(bonusBag.def) && bonusBag.def > 0) {
+        def += Math.floor(bonusBag.def);
+      }
+      if (typeof bonusBag.maxHp === 'number' && Number.isFinite(bonusBag.maxHp) && bonusBag.maxHp > 0) {
+        maxHp += Math.floor(bonusBag.maxHp);
+      }
     }
   }
 

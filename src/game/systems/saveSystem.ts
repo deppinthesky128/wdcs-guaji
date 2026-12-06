@@ -84,6 +84,7 @@ import {
   CURRENT_MOD_SCHEMA_VERSION,
   migrateGameStateModSchema,
 } from './modSaveMigration';
+import { cloneVolume12State, syncVolume12Progress } from './volume12System';
 import {
   decryptSavePayload,
   encryptSavePayload,
@@ -797,6 +798,10 @@ function parsePlainSaveJsonDetailed(raw: string): ParsedSaveDetailed | ParsedSav
       aboveHeavens: mergedEnabledMods.perfect_zhetian
         ? cloneAboveHeavensState(data.aboveHeavens as GameState['aboveHeavens'])
         : undefined,
+      volume12:
+        mergedEnabledMods.perfect_zhetian && data.volume12
+          ? cloneVolume12State(data.volume12 as GameState['volume12'])
+          : undefined,
       combatBuild: rawCombatBuild
         ? {
             ...fallback.combatBuild,
@@ -885,6 +890,7 @@ function parsePlainSaveJsonDetailed(raw: string): ParsedSaveDetailed | ParsedSav
       syncImmortalDomainProgress(merged);
       syncSeaOfRealmsProgress(merged);
       syncUltimateAncientLandProgress(merged);
+      syncVolume12Progress(merged);
     } else {
       syncUnlockedMaps(merged);
     }

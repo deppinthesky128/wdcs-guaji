@@ -82,12 +82,14 @@ test('V11 Explore Stat Reward Scope: 234 non-repeatable nodes + 1 puzzle have ra
 
   const v11Ids = new Set(VOLUME11_NODES.map((n) => n.id));
   for (const n of EXPLORATION_NODES) {
-    if (!v11Ids.has(n.id)) {
+    if (!v11Ids.has(n.id) && !n.id.startsWith('node_v12_')) {
       assert.equal(
         n.rewards.randomStatBonusPct,
         undefined,
-        `Non-V11 node ${n.id} must not have randomStatBonusPct`
+        `Pre-V11 node ${n.id} must not have randomStatBonusPct`
       );
+    } else if (n.id.startsWith('node_v12_')) {
+      assert.equal(n.rewards.randomStatBonusPct, 0.01, `V12 node ${n.id} should grant 0.01`);
     }
   }
   assert.equal(VOLUME11_QUESTS.length, 67);

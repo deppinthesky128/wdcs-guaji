@@ -42,6 +42,8 @@ import { computeDerivedStats } from './statsSystem';
 import { advanceTalentsComprehensionOnKill, grantTalentFromDrop } from './talentsSystem';
 import { getKunpengActiveBonuses, syncTenFiendsProgress } from './tenFiendsSystem';
 import { canChallengeXiNamelessProjection, recordV11CombatVictory } from './aboveHeavensSystem';
+import { VOLUME12_ALTAR_FINAL_MAP_ID } from '../data/volume12WorldData';
+import { recordV12CombatVictory, retreatAltarFinalBattle } from './volume12System';
 import {
   applyV11HardMaxHitCap,
   applyV11PhaseDamageCompression,
@@ -173,6 +175,25 @@ export function resolveCombatDefeatRetreatTarget(
   const sourceMap = effectiveMapId ? mapRegistry[effectiveMapId] : undefined;
   const isSourceV11 = sourceMap?.regionGroup === 'above_heavens';
   const v11Hub = mapRegistry[V11_SAFE_HUB_MAP_ID];
+
+  if (
+    isModEnabled(state, 'perfect_zhetian') &&
+    effectiveMapId === VOLUME12_ALTAR_FINAL_MAP_ID
+  ) {
+    const safeV12 =
+      (state.unlockedMaps.includes('xii_m22_myriad_ancestor_altar_periphery') &&
+        mapRegistry.xii_m22_myriad_ancestor_altar_periphery) ||
+      (state.unlockedMaps.includes('xii_m18_myriad_emperor_bastion') &&
+        mapRegistry.xii_m18_myriad_emperor_bastion) ||
+      mapRegistry.xii_m01_wan_hun_ferry;
+    if (safeV12) {
+      return {
+        mapId: safeV12.id,
+        mapName: safeV12.name,
+        isV11SafeHub: false,
+      };
+    }
+  }
 
   if (
     isModEnabled(state, 'perfect_zhetian') &&
@@ -517,6 +538,11 @@ export function tickCombat(
         tryAutoHeal(state, stats.maxHp, stats.maxQi);
       }
       if (state.currentHp <= 0) {
+        if (state.activity.mapId === VOLUME12_ALTAR_FINAL_MAP_ID && state.volume12?.altarFinalBattle?.active) {
+          retreatAltarFinalBattle(state);
+          state.currentHp = Math.max(1, Math.round(stats.maxHp * 0.35));
+          return result;
+        }
         const retreatTarget = resolveCombatDefeatRetreatTarget(state, state.activity.mapId);
         state.currentHp = Math.max(1, Math.round(stats.maxHp * 0.35));
         state.activity = { type: 'idle' };
@@ -1138,8 +1164,13 @@ export function tickCombat(
         tryAutoHeal(state, stats.maxHp, stats.maxQi);
       }
 
-      // Defeat -> Safe Retreat (V11 -> White-Jade Safe Hub, V1-V10 -> Novice Village)
+      // Defeat -> Safe Retreat (V12 Altar -> Pre-Battle Safe Return, V11 -> White-Jade Safe Hub, V1-V10 -> Novice Village)
       if (state.currentHp <= 0) {
+        if (state.activity.mapId === VOLUME12_ALTAR_FINAL_MAP_ID && state.volume12?.altarFinalBattle?.active) {
+          retreatAltarFinalBattle(state);
+          state.currentHp = Math.max(1, Math.round(stats.maxHp * 0.35));
+          return result;
+        }
         const retreatTarget = resolveCombatDefeatRetreatTarget(state, state.activity.mapId);
         state.currentHp = Math.max(1, Math.round(stats.maxHp * 0.35));
         state.activity = { type: 'idle' };
@@ -1304,6 +1335,9 @@ function handleMonsterDefeated(
   }
   if (monster.isV11WeirdEntity) {
     recordV11CombatVictory(state, monster.id, 1);
+  }
+  if (monster.isV12PlateauEntity) {
+    recordV12CombatVictory(state, monster.id);
   }
   notifyQuestEvent(state, { type: 'kill', monsterId: monster.id, mapId: monster.mapId });
   recordCharacterSideQuestKill(state, monster.id, monster.mapId);

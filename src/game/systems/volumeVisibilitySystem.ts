@@ -16,7 +16,8 @@ export type GatedModVolumeTab =
   | 'immortalDomain'
   | 'seaOfRealms'
   | 'ultimateAncientLand'
-  | 'aboveHeavens';
+  | 'aboveHeavens'
+  | 'volume12';
 
 export type GatedModVolumeTabId = GatedModVolumeTab;
 
@@ -29,6 +30,7 @@ export const GATED_MOD_VOLUME_TABS: ReadonlySet<GatedModVolumeTabId> = new Set<G
   'seaOfRealms',
   'ultimateAncientLand',
   'aboveHeavens',
+  'volume12',
 ]);
 
 /**
@@ -42,6 +44,7 @@ export const GATED_MOD_VOLUME_TABS: ReadonlySet<GatedModVolumeTabId> = new Set<G
  * - seaOfRealms (界海沉浮): 完成第八卷长生古路前段勘测获取界海坐标 (flag_v9_sea_of_realms_coords)
  * - ultimateAncientLand (终极古地): 跨坝前置7项中至少达成1项
  * - aboveHeavens (上苍之上): >= 1 of (条件二 境界位格, 条件三 第十卷坐标交接)
+ * - volume12 (诡异高原): 完成第十一卷终章或已获诡异高原坐标/踏入通道
  */
 export function isModVolumeMenuUnlocked(state: GameState, tabId: string): boolean {
   if (!GATED_MOD_VOLUME_TABS.has(tabId as GatedModVolumeTabId)) return true;
@@ -85,6 +88,16 @@ export function isModVolumeMenuUnlocked(state: GameState, tabId: string): boolea
       // 条件二 境界位格 (realmOk) OR 条件三 第十卷坐标交接 (coordsFlagOk)
       return gate.realmOk || gate.coordsFlagOk;
     }
+    case 'volume12': {
+      const flags = state.lore?.plotFlags ?? [];
+      return (
+        Boolean(state.volume12?.enteredAt) ||
+        flags.includes('flag_v11_volume_completed') ||
+        flags.includes('flag_v12_entered_plateau_routes') ||
+        Boolean(state.aboveHeavens?.xiCoordinateManifestation) ||
+        state.unlockedMaps.some((id) => id.startsWith('xii_'))
+      );
+    }
     default:
       return true;
   }
@@ -117,6 +130,15 @@ export function getMapGatedVolumeTab(map: MapDefinition): GatedModVolumeTab | nu
       return 'ultimateAncientLand';
     case 'above_heavens':
       return 'aboveHeavens';
+    case 'v12_soul_river':
+    case 'v12_emperor_tomb':
+    case 'v12_four_poles':
+    case 'v12_plateau_periphery':
+    case 'v12_plateau_buffer':
+    case 'v12_plateau_core':
+    case 'v12_dark_altar':
+    case 'v12_ancient_netherworld':
+      return 'volume12';
     default:
       return null;
   }
