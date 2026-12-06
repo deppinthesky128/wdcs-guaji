@@ -624,7 +624,7 @@ export const EquipmentInventoryView: React.FC<EquipmentInventoryViewProps> = ({
   );
 };
 
-function formatBaseStatsSummary(
+export function formatBaseStatsSummary(
   def: (typeof ITEMS)[string],
   rarity: InventoryItem['rarity']
 ): string {
@@ -650,7 +650,7 @@ function formatBaseStatsSummary(
   if (bs.executeDmg) parts.push(`斩杀 +${(bs.executeDmg * 100).toFixed(0)}%`);
   if (bs.dmgReduction) parts.push(`减伤 +${(bs.dmgReduction * 100).toFixed(0)}%`);
   if (bs.counterDmg) parts.push(`反击 +${Math.round(bs.counterDmg * m)}`);
-  if (bs.moveSpeed) parts.push(`移速 +${(bs.moveSpeed * 100).toFixed(0)}%`);
+  if (bs.moveSpeed) parts.push(`移速 +${Math.round(bs.moveSpeed)}`);
   if (bs.elementPen) parts.push(`法穿 +${(bs.elementPen * 100).toFixed(0)}%`);
   if (bs.spellCrit) parts.push(`法暴 +${(bs.spellCrit * 100).toFixed(0)}%`);
   if (bs.qiRegen) parts.push(`回蓝 +${bs.qiRegen}/s`);
