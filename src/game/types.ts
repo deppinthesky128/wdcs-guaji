@@ -117,6 +117,8 @@ export interface DerivedStats {
   v11CorruptionResist: number;     // 0..0.50 cap
   v11WeirdDmgBonus: number;        // extra damage multiplier vs V11 weird entities
   v11CorruptionPenaltyMult: number;// 1.0 when clear, decreases at higher corruption tiers
+  /** Volume 12 R29 panel multiplier breakdown (optional; only populated when V12 active at R29) */
+  v12Breakdown?: Volume12PanelBreakdown;
   // 仙途道树 (Dao Tree) derived metrics — optional for backward compatibility
   daoKeystones?: DaoKeystoneFlag[];
   daoHpRegenPctPerSec?: number;     // 每秒回复最大气血比例
@@ -125,6 +127,21 @@ export interface DerivedStats {
   daoExecuteThreshold?: number;     // 斩杀阈值加成 (加到 35% 基线)
   daoIgnoreEnemyPen?: number;       // 抵抗敌方穿透 (0..0.6)
   daoIgnoreEnemyTrueHit?: number;   // 抵抗敌方必中 (0..0.6)
+}
+
+export interface Volume12PanelBreakdown {
+  active: boolean;
+  stageId: Volume12R29StageId;
+  xiandiSubStage: Volume12XiandiInternalSubStage;
+  jidaoSubStage: Volume12JidaoSubStage;
+  mRealm: number;
+  mGear: number;
+  mSys: number;
+  v12Multiplier: number;
+  basePanel: { atk: number; def: number; maxHp: number };
+  v11FixedDelta: { atk: number; def: number; maxHp: number };
+  finalPanel: { atk: number; def: number; maxHp: number };
+  snapshotStatus: 'captured' | 'missing_safe_zero' | 'non_v12';
 }
 
 export interface SpiritRootEntry {
@@ -380,6 +397,8 @@ export interface ItemDefinition {
     weirdDmgPct?: number;        // e.g. 0.12 (+12% damage vs V11 weird entities)
     sourceAffinityPct?: number;  // e.g. 0.08 (+8% source refinement / essence gain)
   };
+  /** Optional Volume 12 structural gear tier resonance (1..3), independent of flat baseStats */
+  v12GearResonanceTier?: 1 | 2 | 3;
   // Consumable fields
   consumeEffect?: {
     healHp?: number;

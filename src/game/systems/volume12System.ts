@@ -12,15 +12,20 @@ import {
   VOLUME12_MAPS,
   VOLUME12_R29_CANONICAL_STAGES,
   VOLUME12_R29_INTERNAL_TIERS,
+  VOLUME12_R29_STAGE_BREAKTHROUGH_REQS,
   VOLUME12_RESEARCH_PCT_MAX,
   VOLUME12_RESEARCH_PCT_MIN,
   VOLUME12_TEN_FIEND_IDS,
+  VOLUME12_XIANDI_INTERNAL_SUBSTAGES,
+  VOLUME12_XIANDI_SUBSTAGE_REQS,
+  Volume12R29BreakthroughReqSpec,
   Volume12R29CanonicalStageDef,
   Volume12R29TierConfigEntry,
 } from '../data/volume12WorldData';
 import { XI_COORDINATE_RESULT_ID } from '../data/aboveHeavensSystemsData';
 import { ITEMS } from '../data/items';
 import { MAPS } from '../data/maps';
+import { formatCompactCn } from '../format';
 import {
   GameState,
   MonsterDefinition,
@@ -30,6 +35,7 @@ import {
   Volume12BossCategory,
   Volume12EndingType,
   Volume12JidaoSubStage,
+  Volume12PanelBreakdown,
   Volume12R29InternalTier,
   Volume12R29StageId,
   Volume12ResearchProgress,
@@ -42,6 +48,8 @@ import { getItemCount, removeItemFromInventory } from './inventorySystem';
 import { isModEnabled } from './modSystem';
 import { grantPlotFlag } from './plotProgressSystem';
 import { acceptQuest, appendLog, checkAndGrantAchievements, syncQuestProgress, syncUnlockedMaps } from './questSystem';
+import { computeDerivedStats, computeR29EntryV11Delta } from './statsSystem';
+import { evaluateV12PanelMultipliers, getEffectiveRealmDisplay } from './v12ScalingSystem';
 
 export const V12_CORRUPTION_OFFLINE_CAP = 60;
 export const V12_CORRUPTION_BAD_ENDING_THRESHOLD = 95;
@@ -473,6 +481,26 @@ export function checkVolume12EntryEligibility(state: GameState): Volume12EntryEl
   return { eligible: true, modEnabled, realmOk, v11CoordsReady };
 }
 
+export function captureV11BaselineSnapshotOnR29Entry(state: GameState): Volume12V11BaselineSnapshot | null {
+  if (!isModEnabled(state, 'perfect_zhetian') || state.realmIndex !== 29) {
+    return null;
+  }
+  const v12 = ensureVolume12State(state);
+  // Idempotent lock: once captured at R29.0, or if already past tier 0, never overwrite or re-amplify
+  if (v12.v11BaselineSnapshot?.capturedAtR29Tier0 || v12.r29InternalTier > 0 || v12.enteredAt !== null) {
+    return v12.v11BaselineSnapshot ?? null;
+  }
+  const delta = computeR29EntryV11Delta(state);
+  const snap = createV11BaselineSnapshotCompatibility(
+    state,
+    delta.fixedAtkDelta,
+    delta.fixedDefDelta,
+    delta.fixedMaxHpDelta
+  );
+  v12.v11BaselineSnapshot = snap;
+  return snap;
+}
+
 export function enterVolume12(
   state: GameState,
   now = Date.now()
@@ -482,6 +510,7 @@ export function enterVolume12(
     return { ok: false, message: gate.reason ?? '尚未满足第十二卷开启条件。' };
   }
   const v12 = ensureVolume12State(state);
+  captureV11BaselineSnapshotOnR29Entry(state);
   if (!v12.enteredAt) {
     v12.enteredAt = now;
     v12.v12CorruptionLastSettledAt = now;
@@ -823,6 +852,492 @@ export function createV11BaselineSnapshotCompatibility(
     fixedDefDelta: Number.isFinite(fixedDefDelta) ? Math.max(0, fixedDefDelta) : 0,
     fixedMaxHpDelta: Number.isFinite(fixedMaxHpDelta) ? Math.max(0, fixedMaxHpDelta) : 0,
     source: 'r29_bare_panel_anchor',
+  };
+}
+
+// =========================================================================
+// Batch 2: R29 Internal 13-Stage Formal Breakthrough Engine (B2-01)
+// =========================================================================
+
+export {
+  evaluateV12CombatMechFactor,
+  evaluateV12GearMultiplier,
+  evaluateV12PanelMultipliers,
+  evaluateV12RealmMultiplier,
+  evaluateV12SysMultiplier,
+  getEffectiveRealmDisplay,
+} from './v12ScalingSystem';
+
+export interface Volume12BreakthroughChecklistItem {
+  label: string;
+  met: boolean;
+  currentText: string;
+  requiredText: string;
+}
+
+export interface Volume12R29BreakthroughCheckResult {
+  canBreakthrough: boolean;
+  isMaxInternalStage: boolean;
+  currentStageId: Volume12R29StageId;
+  currentLabel: string;
+  nextTargetKind: 'xiandi_substage' | 'canonical_stage' | null;
+  nextTargetKey: string | null;
+  nextTargetLabel: string | null;
+  nextStageDef: Volume12R29CanonicalStageDef | null;
+  nextXiandiSubStage: Volume12XiandiInternalSubStage | null;
+  reqSpec: Volume12R29BreakthroughReqSpec | null;
+  checklist: Volume12BreakthroughChecklistItem[];
+  unmetReasons: string[];
+}
+
+export function getV12NextBreakthroughTarget(state: GameState): {
+  kind: 'xiandi_substage' | 'canonical_stage' | null;
+  targetKey: string | null;
+  nextXiandiSubStage: Volume12XiandiInternalSubStage | null;
+  nextStageDef: Volume12R29CanonicalStageDef | null;
+  reqSpec: Volume12R29BreakthroughReqSpec | null;
+} {
+  const v12 = state.volume12;
+  if (!v12) {
+    return {
+      kind: null,
+      targetKey: null,
+      nextXiandiSubStage: null,
+      nextStageDef: null,
+      reqSpec: null,
+    };
+  }
+  const curStage = getCanonicalV12R29StageInfo(state);
+  if (curStage.id === 'r29_xiandi_internal') {
+    const sub: Volume12XiandiInternalSubStage = v12.xiandiInternalSubStage ?? 'entry';
+    if (sub === 'entry') {
+      return {
+        kind: 'xiandi_substage',
+        targetKey: 'xiandi_refined',
+        nextXiandiSubStage: 'refined',
+        nextStageDef: null,
+        reqSpec: VOLUME12_XIANDI_SUBSTAGE_REQS.refined,
+      };
+    }
+    if (sub === 'refined') {
+      return {
+        kind: 'xiandi_substage',
+        targetKey: 'xiandi_peak',
+        nextXiandiSubStage: 'peak',
+        nextStageDef: null,
+        reqSpec: VOLUME12_XIANDI_SUBSTAGE_REQS.peak,
+      };
+    }
+  }
+
+  if (!curStage.nextStageId) {
+    return {
+      kind: null,
+      targetKey: null,
+      nextXiandiSubStage: null,
+      nextStageDef: null,
+      reqSpec: null,
+    };
+  }
+
+  const nextDef =
+    VOLUME12_R29_CANONICAL_STAGES.find((s) => s.id === curStage.nextStageId) ?? null;
+  if (!nextDef || nextDef.id === 'r29_xiandi_internal') {
+    return {
+      kind: null,
+      targetKey: null,
+      nextXiandiSubStage: null,
+      nextStageDef: null,
+      reqSpec: null,
+    };
+  }
+  return {
+    kind: 'canonical_stage',
+    targetKey: nextDef.id,
+    nextXiandiSubStage: null,
+    nextStageDef: nextDef,
+    reqSpec: VOLUME12_R29_STAGE_BREAKTHROUGH_REQS[nextDef.id],
+  };
+}
+
+export function checkV12R29InternalBreakthrough(
+  state: GameState
+): Volume12R29BreakthroughCheckResult {
+  const display = getEffectiveRealmDisplay(state);
+  const curStage = getCanonicalV12R29StageInfo(state);
+
+  if (!isModEnabled(state, 'perfect_zhetian') || state.realmIndex !== 29 || !state.volume12?.enteredAt) {
+    return {
+      canBreakthrough: false,
+      isMaxInternalStage: false,
+      currentStageId: curStage.id,
+      currentLabel: display.fullName,
+      nextTargetKind: null,
+      nextTargetKey: null,
+      nextTargetLabel: null,
+      nextStageDef: null,
+      nextXiandiSubStage: null,
+      reqSpec: null,
+      checklist: [],
+      unmetReasons: ['需开启《完美遮天》Mod、达到仙帝境（R29）并先踏入第十二卷【诡异高原】。'],
+    };
+  }
+
+  const v12 = state.volume12;
+  const target = getV12NextBreakthroughTarget(state);
+  if (!target.kind || !target.reqSpec) {
+    return {
+      canBreakthrough: false,
+      isMaxInternalStage: true,
+      currentStageId: curStage.id,
+      currentLabel: display.fullName,
+      nextTargetKind: null,
+      nextTargetKey: null,
+      nextTargetLabel: null,
+      nextStageDef: null,
+      nextXiandiSubStage: null,
+      reqSpec: null,
+      checklist: [],
+      unmetReasons: [],
+    };
+  }
+
+  const req = target.reqSpec;
+  const checklist: Volume12BreakthroughChecklistItem[] = [];
+  const unmetReasons: string[] = [];
+
+  // 1. Cultivation XP
+  const hasXp = state.cultivationXp >= req.cultivationXp;
+  checklist.push({
+    label: '修为沉淀',
+    met: hasXp,
+    currentText: formatCompactCn(state.cultivationXp),
+    requiredText: formatCompactCn(req.cultivationXp),
+  });
+  if (!hasXp) {
+    unmetReasons.push(`修为不足：需 ${formatCompactCn(req.cultivationXp)}`);
+  }
+
+  // 2. Materials
+  for (const ir of req.requiredItems) {
+    const owned = getItemCount(state, ir.itemId);
+    const met = owned >= ir.count;
+    const itemName = ITEMS[ir.itemId]?.name ?? ir.itemId;
+    checklist.push({
+      label: `突破资粮 · ${itemName}`,
+      met,
+      currentText: `${owned}`,
+      requiredText: `${ir.count}`,
+    });
+    if (!met) {
+      unmetReasons.push(`缺少【${itemName}】：${owned} / ${ir.count}`);
+    }
+  }
+
+  // 3. Dao Trace Insight
+  const trace = normalizeV12DaoTraceInsight(v12.daoTraceInsight);
+  const traceMet = trace >= req.minDaoTraceInsight;
+  checklist.push({
+    label: '道痕感悟',
+    met: traceMet,
+    currentText: `${trace}`,
+    requiredText: `${req.minDaoTraceInsight}`,
+  });
+  if (!traceMet) {
+    unmetReasons.push(`道痕感悟不足：${trace} / ${req.minDaoTraceInsight}`);
+  }
+
+  // 4. Xiandi Peak check before Half-step 1
+  if (req.requireXiandiPeak) {
+    const isPeak = (v12.xiandiInternalSubStage ?? 'entry') === 'peak';
+    checklist.push({
+      label: '仙帝内部极巅沉淀',
+      met: isPeak,
+      currentText: isPeak ? '极巅临界' : (VOLUME12_XIANDI_INTERNAL_SUBSTAGES.find((s) => s.id === (v12.xiandiInternalSubStage ?? 'entry'))?.label ?? '初踏高原'),
+      requiredText: '仙帝极巅·半步临界',
+    });
+    if (!isPeak) {
+      unmetReasons.push('须先完成仙帝内部三阶段沉淀至【仙帝极巅·半步临界】。');
+    }
+  }
+
+  // 5. Main Channels
+  if (req.minChannelsCompleted !== undefined) {
+    const doneCount =
+      (v12.completedChannels.soulRiver ? 1 : 0) +
+      (v12.completedChannels.emperorTomb ? 1 : 0) +
+      (v12.completedChannels.fourPoles ? 1 : 0);
+    const met = doneCount >= req.minChannelsCompleted;
+    checklist.push({
+      label: '三大黑暗主通道贯通',
+      met,
+      currentText: `${doneCount} 条`,
+      requiredText: `${req.minChannelsCompleted} 条`,
+    });
+    if (!met) {
+      unmetReasons.push(`黑暗主通道未贯通：${doneCount} / ${req.minChannelsCompleted}`);
+    }
+  }
+
+  // 6. V12 Explored Maps
+  if (req.minExploredV12Maps !== undefined) {
+    const exploredCount = new Set([
+      ...v12.exploredMapIds,
+      ...VOLUME12_ALL_MAP_IDS.filter((id) => state.unlockedMaps.includes(id)),
+    ]).size;
+    const met = exploredCount >= req.minExploredV12Maps;
+    checklist.push({
+      label: '诡异高原探索度',
+      met,
+      currentText: `${exploredCount} 域`,
+      requiredText: `${req.minExploredV12Maps} 域`,
+    });
+    if (!met) {
+      unmetReasons.push(`已探索高原区域不足：${exploredCount} / ${req.minExploredV12Maps}`);
+    }
+  }
+
+  // 7. Required Map Unlocked
+  if (req.requiredUnlockedMapId) {
+    const unlocked = state.unlockedMaps.includes(req.requiredUnlockedMapId);
+    const mapName = MAPS[req.requiredUnlockedMapId]?.name ?? req.requiredUnlockedMapId;
+    checklist.push({
+      label: `区域解锁 · ${mapName}`,
+      met: unlocked,
+      currentText: unlocked ? '已抵达' : '未解锁',
+      requiredText: '已解锁',
+    });
+    if (!unlocked) {
+      unmetReasons.push(`需先解锁区域【${mapName}】`);
+    }
+  }
+
+  // 8. Ten Fiends
+  if (req.minTenFiendsDefeated !== undefined) {
+    const count = new Set(v12.tenFiendsDefeated).size;
+    const met = count >= req.minTenFiendsDefeated;
+    checklist.push({
+      label: '古史十凶镇压',
+      met,
+      currentText: `${count}`,
+      requiredText: `${req.minTenFiendsDefeated}`,
+    });
+    if (!met) {
+      unmetReasons.push(`须先镇压至少 ${req.minTenFiendsDefeated} 位十凶（当前 ${count}）`);
+    }
+  }
+
+  // 9. Anlan Milestones
+  if (req.requireAnlanXiandiDefeated) {
+    const met = v12.anlanState.xiandiDefeated;
+    checklist.push({
+      label: '击破一阶段仙帝安澜',
+      met,
+      currentText: met ? '已击破' : '未达成',
+      requiredText: '已击破',
+    });
+    if (!met) unmetReasons.push('须先击破【一阶段 · 仙帝安澜】。');
+  }
+  if (req.requireAnlanJidaoDefeated) {
+    const met = v12.anlanState.jidaoDefeated;
+    checklist.push({
+      label: '镇压二阶段准祭道安澜',
+      met,
+      currentText: met ? '已镇压' : '未达成',
+      requiredText: '已镇压',
+    });
+    if (!met) unmetReasons.push('须先镇压【二阶段 · 准祭道安澜】。');
+  }
+  if (req.requireAltarProtectorCleared) {
+    const met = v12.anlanState.altarProtectorCleared;
+    checklist.push({
+      label: '扫清黑暗祭坛护道大阵',
+      met,
+      currentText: met ? '已扫清' : '未达成',
+      requiredText: '已扫清',
+    });
+    if (!met) unmetReasons.push('须先击破【祭坛护道者 · 安澜投影】。');
+  }
+
+  // 10. Sage Marks
+  if (req.minSageMarks !== undefined) {
+    const cnt = new Set(v12.sageMarks).size;
+    const met = cnt >= req.minSageMarks;
+    checklist.push({
+      label: '先贤大道印记',
+      met,
+      currentText: `${cnt}`,
+      requiredText: `${req.minSageMarks}`,
+    });
+    if (!met) unmetReasons.push(`先贤印记不足：${cnt} / ${req.minSageMarks}`);
+  }
+
+  // 11. Suppressed Ancestors
+  if (req.minSuppressedAncestors !== undefined) {
+    const cnt = VOLUME12_ANCESTOR_BOSS_IDS.filter(
+      (id) => (v12.ancestorsTracker[id]?.suppressedCount ?? 0) >= 1
+    ).length;
+    const met = cnt >= req.minSuppressedAncestors;
+    checklist.push({
+      label: '压制十大诡异始祖',
+      met,
+      currentText: `${cnt} 尊`,
+      requiredText: `${req.minSuppressedAncestors} 尊`,
+    });
+    if (!met) unmetReasons.push(`须至少压制 ${req.minSuppressedAncestors} 尊诡异始祖（当前 ${cnt} 尊）`);
+  }
+
+  // 12. Research Retention Gate (preserves >=75% without auto-filling 100%)
+  if (req.minAllResearchPct !== undefined) {
+    const rp = v12.researchProgress ?? { consciousnessPct: 0, primordialPct: 0, revivalPct: 0 };
+    const minPct = Math.min(rp.consciousnessPct, rp.primordialPct, rp.revivalPct);
+    const met = minPct >= req.minAllResearchPct;
+    checklist.push({
+      label: '原初三线研究沉淀（最低线）',
+      met,
+      currentText: `${minPct.toFixed(1)}%`,
+      requiredText: `${req.minAllResearchPct}%`,
+    });
+    if (!met) {
+      unmetReasons.push(`三条原初研究进度须全部达到 ${req.minAllResearchPct}%（当前最低 ${minPct.toFixed(1)}%）`);
+    }
+  }
+
+  return {
+    canBreakthrough: unmetReasons.length === 0,
+    isMaxInternalStage: false,
+    currentStageId: curStage.id,
+    currentLabel: display.fullName,
+    nextTargetKind: target.kind,
+    nextTargetKey: target.targetKey,
+    nextTargetLabel: req.targetLabel,
+    nextStageDef: target.nextStageDef,
+    nextXiandiSubStage: target.nextXiandiSubStage,
+    reqSpec: req,
+    checklist,
+    unmetReasons,
+  };
+}
+
+export function attemptV12R29InternalBreakthrough(
+  state: GameState,
+  now = Date.now()
+): {
+  ok: boolean;
+  targetKey: string | null;
+  targetLabel: string | null;
+  message: string;
+  unmetReasons: string[];
+  realmIndex: number;
+  breakdown?: Volume12PanelBreakdown;
+} {
+  const check = checkV12R29InternalBreakthrough(state);
+  if (!check.canBreakthrough || !check.reqSpec || !check.nextTargetKind) {
+    return {
+      ok: false,
+      targetKey: check.nextTargetKey,
+      targetLabel: check.nextTargetLabel,
+      message: check.unmetReasons[0] ?? (check.isMaxInternalStage ? '已臻至 R29【祭道深耕】巅峰。' : '尚未满足 R29 内部突破条件。'),
+      unmetReasons: check.unmetReasons,
+      realmIndex: state.realmIndex,
+    };
+  }
+
+  const v12 = ensureVolume12State(state);
+  const req = check.reqSpec;
+
+  if (check.nextTargetKind === 'canonical_stage') {
+    if (!check.nextStageDef) {
+      return {
+        ok: false,
+        targetKey: null,
+        targetLabel: null,
+        message: '目标阶段定义异常。',
+        unmetReasons: ['目标阶段定义异常'],
+        realmIndex: state.realmIndex,
+      };
+    }
+    const curStage = getCanonicalV12R29StageInfo(state);
+    const trans = validateV12R29StageTransition(curStage.id, check.nextStageDef.id);
+    if (!trans.ok) {
+      return {
+        ok: false,
+        targetKey: check.nextTargetKey,
+        targetLabel: check.nextTargetLabel,
+        message: trans.reason ?? '违反 R29 单向跃迁限制。',
+        unmetReasons: [trans.reason ?? '违反 R29 单向跃迁限制。'],
+        realmIndex: state.realmIndex,
+      };
+    }
+    if (
+      check.nextStageDef.phaseCategory === 'half_step_jidao' &&
+      check.nextStageDef.halfJidaoLayer > VOLUME12_HALF_JIDAO_MAX_LAYER
+    ) {
+      return {
+        ok: false,
+        targetKey: null,
+        targetLabel: null,
+        message: '半步祭道严格封顶九重。',
+        unmetReasons: ['半步祭道严格封顶九重。'],
+        realmIndex: state.realmIndex,
+      };
+    }
+  }
+
+  // Deduct cultivation XP and required items atomically AFTER all checks succeed
+  state.cultivationXp = Math.max(0, state.cultivationXp - req.cultivationXp);
+  for (const ir of req.requiredItems) {
+    removeItemFromInventory(state, ir.itemId, ir.count);
+  }
+
+  // Advance internal state cleanly while ALWAYS preserving base realmIndex === 29
+  state.realmIndex = 29;
+  if (check.nextTargetKind === 'xiandi_substage' && check.nextXiandiSubStage) {
+    v12.xiandiInternalSubStage = check.nextXiandiSubStage;
+  } else if (check.nextTargetKind === 'canonical_stage' && check.nextStageDef) {
+    const nextDef = check.nextStageDef;
+    // Entering Jidao Initial MUST preserve >=75% research snapshot and NEVER auto-fill 100%
+    if (nextDef.id === 'r29_jidao_initial') {
+      const rp = v12.researchProgress ?? {
+        consciousnessPct: 0,
+        primordialPct: 0,
+        revivalPct: 0,
+      };
+      v12.researchProgress = {
+        ...rp,
+        lockedBeforeJidaoPctFloor: Math.min(
+          rp.consciousnessPct,
+          rp.primordialPct,
+          rp.revivalPct
+        ),
+      };
+    }
+    v12.r29InternalTier = nextDef.tier;
+    v12.r29StageId = nextDef.id;
+    v12.jidaoSubStage = nextDef.jidaoSubStage;
+  }
+
+  state.statsTracker.totalBreakthroughs += 1;
+  syncVolume12Progress(state);
+
+  // Recompute derived stats & restore HP / Qi cleanly
+  const nextStats = computeDerivedStats(state);
+  state.currentHp = nextStats.maxHp;
+  state.currentQi = nextStats.maxQi;
+
+  const multEval = evaluateV12PanelMultipliers(state);
+  const msg = `【R29 内部蜕变成功】步入【${req.targetLabel}】！当前境界倍率 M_realm = ${multEval.mRealm.toFixed(2)}×，总倍率 M_panel = ${multEval.mPanel.toFixed(2)}×（基础境界仍保持 R29·仙帝底座）。`;
+  pushV12Log(state, msg, now);
+  appendLog(state, 'realm', msg, 'gold');
+
+  return {
+    ok: true,
+    targetKey: check.nextTargetKey,
+    targetLabel: req.targetLabel,
+    message: msg,
+    unmetReasons: [],
+    realmIndex: state.realmIndex,
+    breakdown: nextStats.v12Breakdown,
   };
 }
 

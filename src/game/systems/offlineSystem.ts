@@ -78,6 +78,7 @@ import {
   settleV11CorruptionExposure,
 } from './v11CorruptionSystem';
 import { VOLUME12_ALTAR_FINAL_MAP_ID } from '../data/volume12WorldData';
+import { evaluateV12CombatMechFactor } from './v12ScalingSystem';
 import {
   isV12Map,
   recordV12CombatVictory,
@@ -443,6 +444,7 @@ export function calculateAndApplyOfflineProgress(
 
         const v11WeirdMult = computeV11WeirdDamageMultiplier(stats.v11WeirdDmgBonus ?? 0, monster);
         const v11CorruptMult = monster.isV11WeirdEntity ? (stats.v11CorruptionPenaltyMult ?? 1) : 1;
+        const v12Mech = evaluateV12CombatMechFactor(state, monster);
         const canAutoCast = monster.isV11WeirdEntity || state.settings.autoCastSkills;
         const expectedSkillMult = canAutoCast ? computeExpectedActiveSkillMult(state, stats) : 1.0;
         const v11DmgTakenMult = getV11CorruptionDamageTakenMult(
@@ -518,7 +520,8 @@ export function calculateAndApplyOfflineProgress(
             stats.activeStyleId === 'five_elements' && elCalc.relation === 'overcome' ? 1.18 : 1.0;
           const baseMitigatedPerHit =
             ((physicalPart + elementalPart) * v11WeirdMult + swordQiPart * v11WeirdMult) *
-            resonanceMult;
+            resonanceMult *
+            v12Mech.offenseMult;
           const coreSwing =
             baseMitigatedPerHit *
             elCalc.multiplier *
@@ -559,7 +562,8 @@ export function calculateAndApplyOfflineProgress(
         const rawSingleHit =
           Math.max(1, monster.atk - effPlayerDef * monsterDefCoeff) *
           (1 - totalMitigation) *
-          v11DmgTakenMult;
+          v11DmgTakenMult *
+          v12Mech.defenseTakenMult;
         const cappedSingleHit = daoOff ? Math.min(rawSingleHit, daoOff.monsterHitCap) : rawSingleHit;
         const singleMonsterExpectedHit =
           cappedSingleHit * (1 - dodgeChance) * (daoOff ? daoOff.monsterHitTakenMult : 1);

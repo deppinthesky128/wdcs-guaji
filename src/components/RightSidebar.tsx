@@ -1,10 +1,10 @@
 import React from 'react';
-import { getRealmByIndex } from '../game/data/realms';
 import { CRAFTING_RECIPES, GATHERING_ACTIONS, SKILLS } from '../game/data/skills';
 import { formatCompactCn } from '../game/format';
 import { GAME_SPEED_OPTIONS } from '../game/systems/engine';
 import { getDisplayMap, getDisplayMonster } from '../game/systems/modSystem';
 import { getMasteryBonuses } from '../game/systems/skillSystem';
+import { getEffectiveRealmDisplay } from '../game/systems/v12ScalingSystem';
 import { DerivedStats, GameSpeed, GameState } from '../game/types';
 
 interface RightSidebarProps {
@@ -25,7 +25,7 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
   onChangeSpeed,
 }) => {
   const currentSpeed: GameSpeed = state.settings.gameSpeed ?? 1;
-  const realm = getRealmByIndex(state.realmIndex);
+  const realmDisplay = getEffectiveRealmDisplay(state);
   const hpPct = Math.max(0, Math.min(100, (state.currentHp / Math.max(1, stats.maxHp)) * 100));
   const qiPct = Math.max(0, Math.min(100, (state.currentQi / Math.max(1, stats.maxQi)) * 100));
 
@@ -90,7 +90,7 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
               {state.playerName}
             </h2>
             <div className="text-xs text-[#A8A090] mt-0.5">
-              <span>{realm.fullName}</span>
+              <span data-testid="sidebar-effective-realm">{realmDisplay.fullName}</span>
               <span aria-hidden="true"> · </span>
               <span className="font-num">Lv.{state.level}</span>
             </div>

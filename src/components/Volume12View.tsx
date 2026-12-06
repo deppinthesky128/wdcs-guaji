@@ -6,16 +6,20 @@ import {
   VOLUME12_FOUR_POLES_MAP_IDS,
   VOLUME12_MAPS,
   VOLUME12_NETHERWORLD_MAP_IDS,
-  VOLUME12_R29_INTERNAL_TIERS,
+  VOLUME12_R29_CANONICAL_STAGES,
   VOLUME12_SOUL_RIVER_MAP_IDS,
   VOLUME12_TEN_FIEND_IDS,
+  VOLUME12_XIANDI_INTERNAL_SUBSTAGES,
 } from '../game/data/volume12WorldData';
 import { MONSTERS } from '../game/data/maps';
+import { computeDerivedStats } from '../game/systems/statsSystem';
 import {
+  checkV12R29InternalBreakthrough,
   checkVolume12EntryEligibility,
-  getR29InternalTierAdvanceReadiness,
+  evaluateV12PanelMultipliers,
+  getCanonicalV12R29StageInfo,
+  getEffectiveRealmDisplay,
   getV12CorruptionResistance,
-  getVolume12R29TierInfo,
   hasAllThreeMainChannelsCompleted,
 } from '../game/systems/volume12System';
 import { GameState } from '../game/types';
@@ -24,6 +28,7 @@ interface Volume12ViewProps {
   state: GameState;
   onEnterVolume12: () => void;
   onTravelMap: (mapId: string) => void;
+  onAttemptR29Breakthrough?: () => void;
   onPurifyCorruption: () => void;
   onUsePurifyPill: (itemId: 'pill_v12_clear_origin_elixir' | 'pill_v12_pure_lotus_dew') => void;
   onTriggerAltarBattle: (route: 'force' | 'sages') => void;
@@ -35,6 +40,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   state,
   onEnterVolume12,
   onTravelMap,
+  onAttemptR29Breakthrough,
   onPurifyCorruption,
   onUsePurifyPill,
   onTriggerAltarBattle,
@@ -43,8 +49,11 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
 }) => {
   const entryGate = checkVolume12EntryEligibility(state);
   const v12 = state.volume12;
-  const r29Tier = getVolume12R29TierInfo(state);
-  const tierReadiness = getR29InternalTierAdvanceReadiness();
+  const realmDisplay = getEffectiveRealmDisplay(state);
+  const canonicalStage = getCanonicalV12R29StageInfo(state);
+  const multEval = evaluateV12PanelMultipliers(state);
+  const r29Check = checkV12R29InternalBreakthrough(state);
+  const breakdown = computeDerivedStats(state).v12Breakdown;
   const threeChannelsDone = hasAllThreeMainChannelsCompleted(state);
   const resistPct = Math.round(getV12CorruptionResistance(state) * 100);
   const unlockedV12Count = VOLUME12_ALL_MAP_IDS.filter((id) => state.unlockedMaps.includes(id)).length;
@@ -157,28 +166,137 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
 
       {/* R29 Internal Tiers & Independent V12 Corruption */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="p-4 bg-[#151921] border border-[#E8E2D5]/10 rounded-xs space-y-2.5">
-          <div className="flex items-center justify-between">
+        <div className="p-4 bg-[#151921] border border-[#E8E2D5]/10 rounded-xs space-y-3">
+          <div className="flex items-center justify-between gap-2">
             <h2 className="text-sm font-semibold text-[#E2C896]">R29 内部高阶进阶骨架（保留 30 基础境界）</h2>
-            <span className="text-xs text-[#67B996]">当前：{r29Tier.label}</span>
+            <span className="text-xs text-[#67B996] font-semibold" data-testid="v12-r29-current-label">
+              当前：{realmDisplay.fullName}
+            </span>
           </div>
-          <p className="text-[11px] text-[#A8A090]">
-            {tierReadiness.reason} 当前绝不新增 R30/R31 或开放祭道之上自动突破。
-          </p>
-          <div className="grid grid-cols-3 sm:grid-cols-4 gap-1.5">
-            {VOLUME12_R29_INTERNAL_TIERS.map((entry) => (
-              <div
-                key={entry.tier}
-                className={`px-2 py-1 text-[10px] rounded-xs border ${
-                  entry.tier === r29Tier.tier
-                    ? 'bg-[#C9A96E]/20 border-[#C9A96E] text-[#F5EFE3]'
-                    : 'bg-[#11141B] border-[#E8E2D5]/8 text-[#7C766A]'
-                }`}
-              >
-                {entry.label}
-              </div>
-            ))}
+
+          {/* Live Multiplier Strip */}
+          <div
+            className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-num"
+            data-testid="v12-multiplier-strip"
+          >
+            <div className="p-2 bg-[#11141B] border border-[#E8E2D5]/8 rounded-xs">
+              <div className="text-[#8E8677]">境界倍率 M_realm</div>
+              <div className="text-[#E2C896] font-semibold">{multEval.mRealm.toFixed(2)}× / 300</div>
+            </div>
+            <div className="p-2 bg-[#11141B] border border-[#E8E2D5]/8 rounded-xs">
+              <div className="text-[#8E8677]">装备倍率 M_gear</div>
+              <div className="text-[#E2C896] font-semibold">{multEval.mGear.toFixed(2)}× / 12.5</div>
+            </div>
+            <div className="p-2 bg-[#11141B] border border-[#E8E2D5]/8 rounded-xs">
+              <div className="text-[#8E8677]">系统倍率 M_sys</div>
+              <div className="text-[#E2C896] font-semibold">{multEval.mSys.toFixed(2)}× / 1.62</div>
+            </div>
+            <div className="p-2 bg-[#11141B] border border-[#C9A96E]/30 rounded-xs">
+              <div className="text-[#C9A96E]">总面板 M_panel</div>
+              <div className="text-[#67B996] font-bold">{multEval.mPanel.toFixed(2)}× / 6075.0×</div>
+            </div>
           </div>
+
+          {breakdown && (
+            <div className="text-[11px] text-[#9CA6B8] font-num">
+              R29.0 V11 固定基线增量状态：
+              <strong className="text-[#7EC8A7] ml-1">
+                {breakdown.snapshotStatus === 'captured' ? '已锁定（单次加算不复利）' : '安全零基线（无未捕获加成）'}
+              </strong>
+            </div>
+          )}
+
+          {/* Xiandi 3 Internal Substages (within stage 0) */}
+          <div className="space-y-1">
+            <div className="text-[11px] text-[#A8A090]">仙帝 R29.0 内部沉淀子阶：</div>
+            <div className="grid grid-cols-3 gap-1.5">
+              {VOLUME12_XIANDI_INTERNAL_SUBSTAGES.map((sub) => {
+                const curSubOrder =
+                  canonicalStage.order > 0
+                    ? 99
+                    : (VOLUME12_XIANDI_INTERNAL_SUBSTAGES.find((s) => s.id === (v12?.xiandiInternalSubStage ?? 'entry'))?.order ?? 0);
+                const isCurrent = canonicalStage.id === 'r29_xiandi_internal' && sub.id === (v12?.xiandiInternalSubStage ?? 'entry');
+                const isReached = sub.order < curSubOrder;
+                return (
+                  <div
+                    key={sub.id}
+                    className={`px-2 py-1 text-[10px] rounded-xs border ${
+                      isCurrent
+                        ? 'bg-[#C9A96E]/25 border-[#C9A96E] text-[#F5EFE3] font-semibold'
+                        : isReached
+                          ? 'bg-[#192822] border-[#4C9A7A]/40 text-[#7EC8A7]'
+                          : 'bg-[#11141B] border-[#E8E2D5]/8 text-[#7C766A]'
+                    }`}
+                  >
+                    {sub.label}（{sub.realmMultiplier.toFixed(2)}×）
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 13 Formal R29 Stages */}
+          <div className="grid grid-cols-3 sm:grid-cols-4 gap-1.5" data-testid="v12-13-stages-grid">
+            {VOLUME12_R29_CANONICAL_STAGES.map((entry) => {
+              const isCurrent = entry.id === canonicalStage.id;
+              const isAchieved = entry.order < canonicalStage.order;
+              return (
+                <div
+                  key={entry.id}
+                  data-stage-status={isCurrent ? 'current' : isAchieved ? 'achieved' : 'locked'}
+                  className={`px-2 py-1 text-[10px] rounded-xs border ${
+                    isCurrent
+                      ? 'bg-[#C9A96E]/25 border-[#C9A96E] text-[#F5EFE3] font-semibold'
+                      : isAchieved
+                        ? 'bg-[#192822] border-[#4C9A7A]/40 text-[#7EC8A7]'
+                        : 'bg-[#11141B] border-[#E8E2D5]/8 text-[#7C766A]'
+                  }`}
+                >
+                  <div>{entry.label}</div>
+                  <div className="font-num text-[9px] opacity-80">{entry.realmMultiplier.toFixed(1)}×</div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Formal Next Stage Breakthrough Checklist & Action Button */}
+          {v12?.enteredAt && (
+            <div className="p-3 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-2">
+              {r29Check.isMaxInternalStage ? (
+                <div className="text-xs text-[#67B996] font-semibold">
+                  已登临 R29【祭道深耕】巅峰（M_realm 300.0×，baseRealmIndex 保持 29）。
+                </div>
+              ) : (
+                <>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-[#C9A96E]">
+                      下一突破目标：{r29Check.nextTargetLabel ?? '未知'}
+                    </span>
+                    <button
+                      type="button"
+                      data-testid="v12-r29-breakthrough-btn"
+                      disabled={!r29Check.canBreakthrough || !onAttemptR29Breakthrough}
+                      onClick={() => onAttemptR29Breakthrough?.()}
+                      className="px-3 py-1.5 text-xs font-semibold rounded-xs bg-[#C9A96E] hover:bg-[#DFC18A] disabled:bg-[#232833] disabled:text-[#6E685D] text-[#111317] cursor-pointer disabled:cursor-not-allowed transition-colors"
+                    >
+                      正式内部破境 · {r29Check.nextTargetLabel}
+                    </button>
+                  </div>
+                  <ul className="space-y-1 text-[11px]">
+                    {r29Check.checklist.map((item) => (
+                      <li key={item.label} className="flex items-center justify-between gap-2">
+                        <span className="text-[#B8B0A0]">{item.label}</span>
+                        <span className={`font-num ${item.met ? 'text-[#67B996]' : 'text-[#E07A68]'}`}>
+                          {item.met ? '✓' : '✗'} {item.currentText} / {item.requiredText}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
+          )}
+
           <div className="text-[11px] text-[#9CA6B8]">
             三条主通道合流开启高原外围状态：
             <strong className={threeChannelsDone ? 'text-[#67B996] ml-1' : 'text-[#D5A36A] ml-1'}>

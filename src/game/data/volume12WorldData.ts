@@ -153,11 +153,20 @@ export const VOLUME12_AUTHORITY_LEVELS: readonly Volume12AuthorityLevel[] = [
   'P10',
 ] as const;
 
+export const VOLUME12_R29_MULTIPLIER_CEILINGS = {
+  M_REALM_MAX: 300,
+  M_GEAR_MAX: 12.5,
+  M_SYS_MAX: 1.62,
+  M_PANEL_MAX: 6075.0,
+} as const;
+
 export interface Volume12XiandiSubStageConfig {
   id: Volume12XiandiInternalSubStage;
   order: number;
   label: string;
   description: string;
+  /** Calibrated Batch 2 M_realm within R29.0 (1.00 -> 1.55) */
+  realmMultiplier: number;
   /** Mapped strictly inside R29 (realmIndex === 29) before advancing to half-step Jidao 1 */
   parentTier: 0;
   nextSubStage: Volume12XiandiInternalSubStage | null;
@@ -170,6 +179,7 @@ export const VOLUME12_XIANDI_INTERNAL_SUBSTAGES: readonly Volume12XiandiSubStage
     order: 0,
     label: '仙帝初踏高原',
     description: '维持基础第30境（realmIndex === 29）锚点，初入魂河/葬坑/四极主通道。',
+    realmMultiplier: 1.0,
     parentTier: 0,
     nextSubStage: 'refined',
     leadsToStageId: 'r29_xiandi_internal',
@@ -179,6 +189,7 @@ export const VOLUME12_XIANDI_INTERNAL_SUBSTAGES: readonly Volume12XiandiSubStage
     order: 1,
     label: '仙帝三道沉淀',
     description: '三条暗通道渐次贯通，在不改变 realmIndex === 29 的前提下磨砺仙帝极境底蕴。',
+    realmMultiplier: 1.25,
     parentTier: 0,
     nextSubStage: 'peak',
     leadsToStageId: 'r29_xiandi_internal',
@@ -188,6 +199,7 @@ export const VOLUME12_XIANDI_INTERNAL_SUBSTAGES: readonly Volume12XiandiSubStage
     order: 2,
     label: '仙帝极巅·半步临界',
     description: '三条主通道齐备并锚定半步祭道一重前置门槛（单向衔接 r29_half_jidao_1）。',
+    realmMultiplier: 1.55,
     parentTier: 0,
     nextSubStage: null,
     leadsToStageId: 'r29_half_jidao_1',
@@ -199,9 +211,9 @@ export interface Volume12JidaoSubStageConfig {
   order: number;
   label: string;
   description: string;
+  realmMultiplier: number;
   parentTier: 10;
   nextSubStage: Exclude<Volume12JidaoSubStage, 'none'> | null;
-  multiplierPendingBatch2: true;
 }
 
 /** 祭道境三大独立阶段定义（初成 / 稳固 / 深耕），严禁合并为单一普通阶段 */
@@ -211,27 +223,27 @@ export const VOLUME12_JIDAO_SUB_STAGES: readonly Volume12JidaoSubStageConfig[] =
     order: 0,
     label: '祭道初成',
     description: '初破半步九重限制、点燃祭道道果的初成阶段（保留破境前 >=75% 研究进度，不自动补满100%）。',
+    realmMultiplier: 190.0,
     parentTier: 10,
     nextSubStage: 'steady',
-    multiplierPendingBatch2: true,
   },
   {
     id: 'steady',
     order: 1,
     label: '祭道稳固',
     description: '稳固祭道大道秩序、对抗原初反噬的中段深修阶段。',
+    realmMultiplier: 245.0,
     parentTier: 10,
     nextSubStage: 'deep',
-    multiplierPendingBatch2: true,
   },
   {
     id: 'deep',
     order: 2,
     label: '祭道深耕',
     description: 'R29 祭道境极限深耕阶段，直面 XII-24 原初终极祭坛破源之战。',
+    realmMultiplier: 300.0,
     parentTier: 10,
     nextSubStage: null,
-    multiplierPendingBatch2: true,
   },
 ] as const;
 
@@ -245,25 +257,185 @@ export interface Volume12R29CanonicalStageDef {
   jidaoSubStage: Volume12JidaoSubStage;
   label: string;
   nextStageId: Volume12R29StageId | null;
-  multiplierPendingBatch2: true;
+  /** Batch 2 frozen/calibrated M_realm target (1.00 .. 300.00 ceiling; Xiandi substages scale within 1.00..1.55) */
+  realmMultiplier: number;
 }
 
-/** Batch 1 权威 R29 内部阶段定义表（13 阶严格单向序列化；仅由结构化 ID/枚举判定，不依赖展示文本） */
+/** Batch 2 校准 13 阶权威 R29 内部阶段定义表（1 + 9 + 3 = 13，单向递增，M_realm 上限 300） */
 export const VOLUME12_R29_CANONICAL_STAGES: readonly Volume12R29CanonicalStageDef[] = [
-  { id: 'r29_xiandi_internal', order: 0, baseRealmIndex: 29, phaseCategory: 'xiandi_internal', tier: 0, halfJidaoLayer: 0, jidaoSubStage: 'none', label: '仙帝境', nextStageId: 'r29_half_jidao_1', multiplierPendingBatch2: true },
-  { id: 'r29_half_jidao_1', order: 1, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 1, halfJidaoLayer: 1, jidaoSubStage: 'none', label: '半步祭道一重', nextStageId: 'r29_half_jidao_2', multiplierPendingBatch2: true },
-  { id: 'r29_half_jidao_2', order: 2, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 2, halfJidaoLayer: 2, jidaoSubStage: 'none', label: '半步祭道二重', nextStageId: 'r29_half_jidao_3', multiplierPendingBatch2: true },
-  { id: 'r29_half_jidao_3', order: 3, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 3, halfJidaoLayer: 3, jidaoSubStage: 'none', label: '半步祭道三重', nextStageId: 'r29_half_jidao_4', multiplierPendingBatch2: true },
-  { id: 'r29_half_jidao_4', order: 4, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 4, halfJidaoLayer: 4, jidaoSubStage: 'none', label: '半步祭道四重', nextStageId: 'r29_half_jidao_5', multiplierPendingBatch2: true },
-  { id: 'r29_half_jidao_5', order: 5, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 5, halfJidaoLayer: 5, jidaoSubStage: 'none', label: '半步祭道五重', nextStageId: 'r29_half_jidao_6', multiplierPendingBatch2: true },
-  { id: 'r29_half_jidao_6', order: 6, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 6, halfJidaoLayer: 6, jidaoSubStage: 'none', label: '半步祭道六重', nextStageId: 'r29_half_jidao_7', multiplierPendingBatch2: true },
-  { id: 'r29_half_jidao_7', order: 7, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 7, halfJidaoLayer: 7, jidaoSubStage: 'none', label: '半步祭道七重', nextStageId: 'r29_half_jidao_8', multiplierPendingBatch2: true },
-  { id: 'r29_half_jidao_8', order: 8, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 8, halfJidaoLayer: 8, jidaoSubStage: 'none', label: '半步祭道八重', nextStageId: 'r29_half_jidao_9', multiplierPendingBatch2: true },
-  { id: 'r29_half_jidao_9', order: 9, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 9, halfJidaoLayer: 9, jidaoSubStage: 'none', label: '半步祭道九重', nextStageId: 'r29_jidao_initial', multiplierPendingBatch2: true },
-  { id: 'r29_jidao_initial', order: 10, baseRealmIndex: 29, phaseCategory: 'jidao', tier: 10, halfJidaoLayer: 0, jidaoSubStage: 'initial', label: '祭道初成', nextStageId: 'r29_jidao_steady', multiplierPendingBatch2: true },
-  { id: 'r29_jidao_steady', order: 11, baseRealmIndex: 29, phaseCategory: 'jidao', tier: 10, halfJidaoLayer: 0, jidaoSubStage: 'steady', label: '祭道稳固', nextStageId: 'r29_jidao_deep', multiplierPendingBatch2: true },
-  { id: 'r29_jidao_deep', order: 12, baseRealmIndex: 29, phaseCategory: 'jidao', tier: 10, halfJidaoLayer: 0, jidaoSubStage: 'deep', label: '祭道深耕', nextStageId: null, multiplierPendingBatch2: true },
+  { id: 'r29_xiandi_internal', order: 0, baseRealmIndex: 29, phaseCategory: 'xiandi_internal', tier: 0, halfJidaoLayer: 0, jidaoSubStage: 'none', label: '仙帝境', nextStageId: 'r29_half_jidao_1', realmMultiplier: 1.0 },
+  { id: 'r29_half_jidao_1', order: 1, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 1, halfJidaoLayer: 1, jidaoSubStage: 'none', label: '半步祭道一重', nextStageId: 'r29_half_jidao_2', realmMultiplier: 2.4 },
+  { id: 'r29_half_jidao_2', order: 2, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 2, halfJidaoLayer: 2, jidaoSubStage: 'none', label: '半步祭道二重', nextStageId: 'r29_half_jidao_3', realmMultiplier: 4.0 },
+  { id: 'r29_half_jidao_3', order: 3, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 3, halfJidaoLayer: 3, jidaoSubStage: 'none', label: '半步祭道三重', nextStageId: 'r29_half_jidao_4', realmMultiplier: 6.8 },
+  { id: 'r29_half_jidao_4', order: 4, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 4, halfJidaoLayer: 4, jidaoSubStage: 'none', label: '半步祭道四重', nextStageId: 'r29_half_jidao_5', realmMultiplier: 11.5 },
+  { id: 'r29_half_jidao_5', order: 5, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 5, halfJidaoLayer: 5, jidaoSubStage: 'none', label: '半步祭道五重', nextStageId: 'r29_half_jidao_6', realmMultiplier: 19.0 },
+  { id: 'r29_half_jidao_6', order: 6, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 6, halfJidaoLayer: 6, jidaoSubStage: 'none', label: '半步祭道六重', nextStageId: 'r29_half_jidao_7', realmMultiplier: 31.0 },
+  { id: 'r29_half_jidao_7', order: 7, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 7, halfJidaoLayer: 7, jidaoSubStage: 'none', label: '半步祭道七重', nextStageId: 'r29_half_jidao_8', realmMultiplier: 50.0 },
+  { id: 'r29_half_jidao_8', order: 8, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 8, halfJidaoLayer: 8, jidaoSubStage: 'none', label: '半步祭道八重', nextStageId: 'r29_half_jidao_9', realmMultiplier: 80.0 },
+  { id: 'r29_half_jidao_9', order: 9, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 9, halfJidaoLayer: 9, jidaoSubStage: 'none', label: '半步祭道九重', nextStageId: 'r29_jidao_initial', realmMultiplier: 128.0 },
+  { id: 'r29_jidao_initial', order: 10, baseRealmIndex: 29, phaseCategory: 'jidao', tier: 10, halfJidaoLayer: 0, jidaoSubStage: 'initial', label: '祭道初成', nextStageId: 'r29_jidao_steady', realmMultiplier: 190.0 },
+  { id: 'r29_jidao_steady', order: 11, baseRealmIndex: 29, phaseCategory: 'jidao', tier: 10, halfJidaoLayer: 0, jidaoSubStage: 'steady', label: '祭道稳固', nextStageId: 'r29_jidao_deep', realmMultiplier: 245.0 },
+  { id: 'r29_jidao_deep', order: 12, baseRealmIndex: 29, phaseCategory: 'jidao', tier: 10, halfJidaoLayer: 0, jidaoSubStage: 'deep', label: '祭道深耕', nextStageId: null, realmMultiplier: 300.0 },
 ] as const;
+
+export interface Volume12R29BreakthroughReqSpec {
+  targetKey: string;
+  targetLabel: string;
+  cultivationXp: number;
+  requiredItems: { itemId: string; count: number }[];
+  minDaoTraceInsight: number;
+  minExploredV12Maps?: number;
+  minChannelsCompleted?: 1 | 3;
+  requiredUnlockedMapId?: string;
+  minTenFiendsDefeated?: number;
+  requireAnlanXiandiDefeated?: boolean;
+  requireAnlanJidaoDefeated?: boolean;
+  requireAltarProtectorCleared?: boolean;
+  minSageMarks?: number;
+  minSuppressedAncestors?: number;
+  /** All three research progress tracks must meet this minimum % (preserves >=75% without auto-filling 100%) */
+  minAllResearchPct?: number;
+  requireXiandiPeak?: boolean;
+}
+
+export const VOLUME12_XIANDI_SUBSTAGE_REQS: Record<
+  'refined' | 'peak',
+  Volume12R29BreakthroughReqSpec
+> = {
+  refined: {
+    targetKey: 'xiandi_refined',
+    targetLabel: '仙帝三道沉淀',
+    cultivationXp: 1e16,
+    requiredItems: [{ itemId: 'mat_v12_primordial_l1_fragment', count: 2 }],
+    minDaoTraceInsight: 5,
+    minExploredV12Maps: 3,
+    minChannelsCompleted: 1,
+  },
+  peak: {
+    targetKey: 'xiandi_peak',
+    targetLabel: '仙帝极巅·半步临界',
+    cultivationXp: 2.5e16,
+    requiredItems: [{ itemId: 'mat_v12_primordial_l1_fragment', count: 4 }],
+    minDaoTraceInsight: 12,
+    minExploredV12Maps: 9,
+    minChannelsCompleted: 3,
+  },
+};
+
+export const VOLUME12_R29_STAGE_BREAKTHROUGH_REQS: Record<
+  Exclude<Volume12R29StageId, 'r29_xiandi_internal'>,
+  Volume12R29BreakthroughReqSpec
+> = {
+  r29_half_jidao_1: {
+    targetKey: 'r29_half_jidao_1',
+    targetLabel: '半步祭道一重',
+    cultivationXp: 5e16,
+    requiredItems: [{ itemId: 'mat_v12_primordial_l1_fragment', count: 5 }],
+    minDaoTraceInsight: 20,
+    minChannelsCompleted: 3,
+    requiredUnlockedMapId: 'xii_m10_grey_fog_border',
+    requireXiandiPeak: true,
+  },
+  r29_half_jidao_2: {
+    targetKey: 'r29_half_jidao_2',
+    targetLabel: '半步祭道二重',
+    cultivationXp: 1e17,
+    requiredItems: [{ itemId: 'mat_v12_primordial_l1_fragment', count: 10 }],
+    minDaoTraceInsight: 30,
+    minTenFiendsDefeated: 2,
+  },
+  r29_half_jidao_3: {
+    targetKey: 'r29_half_jidao_3',
+    targetLabel: '半步祭道三重',
+    cultivationXp: 2.5e17,
+    requiredItems: [{ itemId: 'mat_v12_primordial_l1_fragment', count: 15 }],
+    minDaoTraceInsight: 42,
+    minTenFiendsDefeated: 4,
+    requiredUnlockedMapId: 'xii_m14_ominous_infection_plain',
+  },
+  r29_half_jidao_4: {
+    targetKey: 'r29_half_jidao_4',
+    targetLabel: '半步祭道四重',
+    cultivationXp: 5e17,
+    requiredItems: [{ itemId: 'mat_v12_primordial_l2_sample', count: 2 }],
+    minDaoTraceInsight: 55,
+    minTenFiendsDefeated: 6,
+    requireAnlanXiandiDefeated: true,
+  },
+  r29_half_jidao_5: {
+    targetKey: 'r29_half_jidao_5',
+    targetLabel: '半步祭道五重',
+    cultivationXp: 1e18,
+    requiredItems: [{ itemId: 'mat_v12_primordial_l2_sample', count: 4 }],
+    minDaoTraceInsight: 68,
+    minTenFiendsDefeated: 8,
+  },
+  r29_half_jidao_6: {
+    targetKey: 'r29_half_jidao_6',
+    targetLabel: '半步祭道六重',
+    cultivationXp: 2.5e18,
+    requiredItems: [{ itemId: 'mat_v12_primordial_l2_sample', count: 6 }],
+    minDaoTraceInsight: 80,
+    minTenFiendsDefeated: 10,
+    requireAnlanJidaoDefeated: true,
+    requiredUnlockedMapId: 'xii_m18_myriad_emperor_bastion',
+  },
+  r29_half_jidao_7: {
+    targetKey: 'r29_half_jidao_7',
+    targetLabel: '半步祭道七重',
+    cultivationXp: 5e18,
+    requiredItems: [{ itemId: 'mat_v12_primordial_l2_sample', count: 10 }],
+    minDaoTraceInsight: 92,
+    minSageMarks: 2,
+    requiredUnlockedMapId: 'xii_m20_ancestor_slumber_court',
+  },
+  r29_half_jidao_8: {
+    targetKey: 'r29_half_jidao_8',
+    targetLabel: '半步祭道八重',
+    cultivationXp: 1e19,
+    requiredItems: [{ itemId: 'mat_v12_primordial_l2_sample', count: 15 }],
+    minDaoTraceInsight: 105,
+    minSageMarks: 4,
+    requiredUnlockedMapId: 'xii_m22_myriad_ancestor_altar_periphery',
+  },
+  r29_half_jidao_9: {
+    targetKey: 'r29_half_jidao_9',
+    targetLabel: '半步祭道九重',
+    cultivationXp: 2.5e19,
+    requiredItems: [{ itemId: 'mat_v12_primordial_l2_sample', count: 20 }],
+    minDaoTraceInsight: 120,
+    requireAltarProtectorCleared: true,
+    requiredUnlockedMapId: 'xii_m23_ten_ancestor_oblivion_hall',
+  },
+  r29_jidao_initial: {
+    targetKey: 'r29_jidao_initial',
+    targetLabel: '祭道初成',
+    cultivationXp: 6e19,
+    requiredItems: [{ itemId: 'mat_v12_primordial_l2_sample', count: 30 }],
+    minDaoTraceInsight: 130,
+    minSuppressedAncestors: 1,
+    minAllResearchPct: 75,
+  },
+  r29_jidao_steady: {
+    targetKey: 'r29_jidao_steady',
+    targetLabel: '祭道稳固',
+    cultivationXp: 1.5e20,
+    requiredItems: [{ itemId: 'mat_v12_primordial_l2_sample', count: 40 }],
+    minDaoTraceInsight: 140,
+    minSuppressedAncestors: 5,
+    minAllResearchPct: 85,
+  },
+  r29_jidao_deep: {
+    targetKey: 'r29_jidao_deep',
+    targetLabel: '祭道深耕',
+    cultivationXp: 3.5e20,
+    requiredItems: [{ itemId: 'mat_v12_primordial_l2_sample', count: 50 }],
+    minDaoTraceInsight: 150,
+    minSuppressedAncestors: 10,
+    minSageMarks: 6,
+    minAllResearchPct: 90,
+  },
+};
 
 export interface Volume12EndingRuleMeta {
   ending: Exclude<Volume12EndingType, 'none'>;
@@ -1440,6 +1612,7 @@ export const VOLUME12_ITEMS: Record<string, ItemDefinition> = {
     weaponType: 'sword',
     rarity: 'primordial',
     reqRealmIndex: 29,
+    v12GearResonanceTier: 1,
     baseStats: { atk: 1.2e22, def: 3.0e21, maxHp: 3.0e22, critRate: 0.36, armorPen: 0.36 },
     description: '第十二卷一阶武器（半步祭道 1~3 重适配），平缓承接 R29 校准终局武器。',
     sourceHint: '三条主通道 Boss 掉落 / 炼器锻造',
@@ -1454,6 +1627,7 @@ export const VOLUME12_ITEMS: Record<string, ItemDefinition> = {
     slot: 'top',
     rarity: 'primordial',
     reqRealmIndex: 29,
+    v12GearResonanceTier: 1,
     baseStats: { atk: 2.5e21, def: 2.6e22, maxHp: 2.6e23, dmgReduction: 0.28 },
     description: '第十二卷一阶防具，攻击力严格低于武器 25%，专为高原外围高抗压配装设计。',
     sourceHint: '第十二卷外围主线 / 四极镇狱仙帝',
@@ -1469,6 +1643,7 @@ export const VOLUME12_ITEMS: Record<string, ItemDefinition> = {
     weaponType: 'spear',
     rarity: 'primordial',
     reqRealmIndex: 29,
+    v12GearResonanceTier: 2,
     baseStats: { atk: 6.5e22, def: 1.5e22, maxHp: 1.4e23, critRate: 0.38, armorPen: 0.42 },
     description: '第十二卷二阶武器（半步祭道 4~6 重 / 十凶与安澜蜕变适配），兼具破甲与帝威。',
     sourceHint: '高原缓冲地带（十凶/安澜）掉落 / 炼器锻造',
@@ -1483,6 +1658,7 @@ export const VOLUME12_ITEMS: Record<string, ItemDefinition> = {
     slot: 'cloak',
     rarity: 'primordial',
     reqRealmIndex: 29,
+    v12GearResonanceTier: 2,
     baseStats: { atk: 1.4e22, def: 1.4e23, maxHp: 1.4e24, dmgReduction: 0.32, dodgeRate: 0.22 },
     description: '第十二卷二阶披风防具，副攻击严格 <= 22% 同阶武器，杜绝属性倒挂。',
     sourceHint: '十凶堕化域主线 / 二阶段祭道安澜',
@@ -1498,6 +1674,7 @@ export const VOLUME12_ITEMS: Record<string, ItemDefinition> = {
     weaponType: 'sword',
     rarity: 'primordial',
     reqRealmIndex: 29,
+    v12GearResonanceTier: 3,
     baseStats: { atk: 4.2e23, def: 9.0e22, maxHp: 9.0e23, critRate: 0.42, armorPen: 0.48, comboRate: 0.25 },
     description: '第十二卷三阶终局神兵（半步祭道 7~9 重 → 祭道境），留足功法、道树与强化成长余量。',
     sourceHint: '第十二卷炼器锻造 / 高原核心终局',
@@ -1512,6 +1689,7 @@ export const VOLUME12_ITEMS: Record<string, ItemDefinition> = {
     slot: 'top',
     rarity: 'primordial',
     reqRealmIndex: 29,
+    v12GearResonanceTier: 3,
     baseStats: { atk: 9.5e22, def: 9.0e23, maxHp: 9.0e24, dmgReduction: 0.36 },
     description: '第十二卷三阶祭道重铠，副攻占同阶武器约 22.6%，承担十大始祖终局承伤重任。',
     sourceHint: '十祖寂灭殿（XII-23） / 第七篇主线',
@@ -1526,6 +1704,7 @@ export const VOLUME12_ITEMS: Record<string, ItemDefinition> = {
     slot: 'shoes',
     rarity: 'primordial',
     reqRealmIndex: 29,
+    v12GearResonanceTier: 3,
     baseStats: { atk: 8.8e22, def: 6.2e23, maxHp: 5.5e24, attackSpeed: 0.34, moveSpeed: 112 },
     description: '第十二卷三阶战靴，采用平坦身法点数 moveSpeed = 112，无误乘百分比问题。',
     sourceHint: '黑暗石殿群（XII-19） / 炼器锻造',

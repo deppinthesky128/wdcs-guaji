@@ -43,6 +43,7 @@ import { advanceTalentsComprehensionOnKill, grantTalentFromDrop } from './talent
 import { getKunpengActiveBonuses, syncTenFiendsProgress } from './tenFiendsSystem';
 import { canChallengeXiNamelessProjection, recordV11CombatVictory } from './aboveHeavensSystem';
 import { VOLUME12_ALTAR_FINAL_MAP_ID } from '../data/volume12WorldData';
+import { evaluateV12CombatMechFactor } from './v12ScalingSystem';
 import { recordV12CombatVictory, retreatAltarFinalBattle } from './volume12System';
 import {
   applyV11HardMaxHitCap,
@@ -512,7 +513,11 @@ export function tickCombat(
       const effectivePlayerDef = Math.max(0, stats.def * (1 - ignoreDef));
       const rawSkDmg = Math.max(1, effBossStats.atk * sk.dmgMultiplier - effectivePlayerDef * 0.65);
       const v11DmgTakenMult = getV11CorruptionDamageTakenMult(state, monster, state.activity.mapId);
-      let skDmg = Math.max(1, Math.round(rawSkDmg * (1 - stats.dmgReduction) * v11DmgTakenMult));
+      const v12MechSk = evaluateV12CombatMechFactor(state, monster);
+      let skDmg = Math.max(
+        1,
+        Math.round(rawSkDmg * (1 - stats.dmgReduction) * v11DmgTakenMult * v12MechSk.defenseTakenMult)
+      );
       if (hasDao && hasDaoKeystone(stats, 'hybrid_body_agility_apex') && rng() < DAO_KS.bodyAgilityNegateChance) {
         skDmg = 0;
         appendLog(state, 'combat', `【灵体不灭】完全化解了 ${monster.name} 的【${sk.name}】！`, 'jade');
@@ -655,6 +660,11 @@ export function tickCombat(
       ) {
         swordQiPart = stats.swordQiDmg * (skillUsed ? 1.45 : 1.0) * v11WeirdMult;
         baseMitigated += swordQiPart;
+      }
+
+      const v12Mech = evaluateV12CombatMechFactor(state, monster);
+      if (v12Mech.active) {
+        baseMitigated *= v12Mech.offenseMult;
       }
 
       // Blade style: execute bonus when enemy HP <= 35% (+ daoExecuteThreshold)
@@ -1058,9 +1068,16 @@ export function tickCombat(
         resRatio + stats.dmgReduction + stats.waterAdaptBonus * 0.4
       );
       const v11DmgTakenMult = getV11CorruptionDamageTakenMult(state, monster, state.activity.mapId);
+      const v12MechDef = evaluateV12CombatMechFactor(state, monster);
       let dmg = Math.max(
         1,
-        Math.round(rawMonsterDmg * (1 - totalMitigation) * v11DmgTakenMult * (0.9 + rng() * 0.2))
+        Math.round(
+          rawMonsterDmg *
+            (1 - totalMitigation) *
+            v11DmgTakenMult *
+            v12MechDef.defenseTakenMult *
+            (0.9 + rng() * 0.2)
+        )
       );
       if (hasDao && hasDaoKeystone(stats, 'body_max_hit_cap_10pct')) {
         dmg = Math.min(dmg, Math.max(1, Math.round(stats.maxHp * DAO_KS.maxHitCapPct)));

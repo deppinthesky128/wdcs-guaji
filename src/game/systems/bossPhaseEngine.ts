@@ -20,6 +20,7 @@ import {
   computeV11CorruptionRatePerSec,
   settleV11CorruptionExposure,
 } from './v11CorruptionSystem';
+import { evaluateV12CombatMechFactor } from './v12ScalingSystem';
 
 /**
  * Shared Deterministic Multi-Phase Boss Engine (Online + Offline Unified Core)
@@ -259,6 +260,7 @@ export function simulateOfflineMultiPhaseBossEncounter(
   const simCapSec = Math.min(Math.max(1, maxDurationSec), 1800);
   const playerInterval = Math.max(0.35, 1 / Math.max(0.3, stats.attackSpeed));
   const v11WeirdMult = computeV11WeirdDamageMultiplier(stats.v11WeirdDmgBonus ?? 0, monster);
+  const v12Mech = evaluateV12CombatMechFactor(state, monster);
   const critReduction = clampMonsterCritDmgReduction(monster);
   const effectiveCritMult = 1 + Math.max(0, stats.critDmg - 1) * (1 - critReduction);
   const expectedCritMult = 1 + Math.max(0, Math.min(1, stats.critRate)) * (effectiveCritMult - 1);
@@ -331,7 +333,8 @@ export function simulateOfflineMultiPhaseBossEncounter(
         1,
         (effStats.atk * sk.dmgMultiplier - effPlayerDef * 0.65) *
           (1 - stats.dmgReduction) *
-          v11DmgTakenMult
+          v11DmgTakenMult *
+          v12Mech.defenseTakenMult
       );
       playerHp = Math.max(0, playerHp - Math.round(rawBossDmg));
       if (sk.corruptionGain && sk.corruptionGain > 0) {
@@ -363,6 +366,9 @@ export function simulateOfflineMultiPhaseBossEncounter(
       let baseMitigated = physicalPart * v11WeirdMult;
       if (hasSwordQi) {
         baseMitigated += stats.swordQiDmg * (expectedSkillMult > 1.05 ? 1.2 : 1.0) * v11WeirdMult;
+      }
+      if (v12Mech.active) {
+        baseMitigated *= v12Mech.offenseMult;
       }
       if (stats.waterAdaptBonus > 0) {
         baseMitigated *= 1 + stats.waterAdaptBonus;
@@ -415,7 +421,11 @@ export function simulateOfflineMultiPhaseBossEncounter(
       const defCoeff = monster.isV11WeirdEntity ? 0.72 : 0.65;
       const dmgPerHit = Math.max(
         1,
-        (effStats.atk - effPlayerDef * defCoeff) * (1 - totalMitigation) * v11DmgTakenMult * hitProb
+        (effStats.atk - effPlayerDef * defCoeff) *
+          (1 - totalMitigation) *
+          v11DmgTakenMult *
+          v12Mech.defenseTakenMult *
+          hitProb
       );
       playerHp = Math.max(0, playerHp - Math.round(dmgPerHit));
       tryAutoHeal();

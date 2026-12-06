@@ -16,6 +16,10 @@ import {
   checkBreakthroughRequirements,
   resolveItemAcquisition,
 } from '../game/systems/realmSystem';
+import {
+  checkV12R29InternalBreakthrough,
+  getEffectiveRealmDisplay,
+} from '../game/systems/volume12System';
 import { DerivedStats, ElementType, GameState } from '../game/types';
 
 interface CultivationViewProps {
@@ -25,6 +29,7 @@ interface CultivationViewProps {
   onStartImmortalBranchTrain: (mode: 'qiBreathingTrain' | 'fiveElementsTrain') => void;
   onStopCultivate: () => void;
   onAttemptBreakthrough: () => void;
+  onAttemptV12R29Breakthrough?: () => void;
   onRefineRoot: (el: ElementType) => void;
   onGoToItemSource: (itemId: string) => void;
   onGoToTrialBoss: (bossId: string, mapId?: string) => void;
@@ -38,12 +43,15 @@ export const CultivationView: React.FC<CultivationViewProps> = ({
   onStartImmortalBranchTrain,
   onStopCultivate,
   onAttemptBreakthrough,
+  onAttemptV12R29Breakthrough,
   onRefineRoot,
   onGoToItemSource,
   onGoToTrialBoss,
   onGoToExplorationMap,
 }) => {
   const currentRealm = getDisplayRealm(state, state.realmIndex);
+  const realmDisplay = getEffectiveRealmDisplay(state);
+  const v12R29Check = realmDisplay.isR29V12Active ? checkV12R29InternalBreakthrough(state) : null;
   const nextRealm =
     state.realmIndex + 1 < REALMS.length
       ? getDisplayRealm(state, state.realmIndex + 1)
@@ -77,7 +85,7 @@ export const CultivationView: React.FC<CultivationViewProps> = ({
               当前大阶段：{state.stage === 'immortal' ? '五行修仙界' : '凡人武侠界'}
             </div>
             <h2 className="font-serif-title text-2xl font-bold text-[#E2C896] mt-1">
-              {currentRealm.fullName}
+              <span data-testid="cultivation-effective-realm">{realmDisplay.fullName}</span>
             </h2>
             <p className="text-xs text-[#BDB5A5] mt-1 max-w-xl">{currentRealm.description}</p>
           </div>
@@ -111,8 +119,49 @@ export const CultivationView: React.FC<CultivationViewProps> = ({
                 {nextRealm?.bonuses.unlocksImmortal ? '破武入道 · 觉醒灵根' : `突破至 ${check.nextRealmName}`}
               </button>
             )}
+
+            {check.isMaxRealm && v12R29Check && !v12R29Check.isMaxInternalStage && onAttemptV12R29Breakthrough && (
+              <button
+                type="button"
+                data-testid="cultivation-v12-r29-breakthrough-btn"
+                disabled={!v12R29Check.canBreakthrough}
+                onClick={onAttemptV12R29Breakthrough}
+                className="px-5 py-2.5 bg-[#C9A96E] hover:bg-[#D8BC87] disabled:bg-[#232833] disabled:text-[#6E685D] text-[#111317] text-xs font-bold rounded-xs transition-colors cursor-pointer whitespace-nowrap"
+              >
+                内部蜕变至 {v12R29Check.nextTargetLabel}
+              </button>
+            )}
           </div>
         </div>
+
+        {check.isMaxRealm && v12R29Check && (
+          <div className="p-3.5 bg-[#10141C] border border-[#C9A96E]/25 rounded-xs space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="text-[#C9A96E] font-semibold">
+                R29 内部成长：{v12R29Check.currentLabel}（基础第30境锚点）
+              </span>
+              {stats.v12Breakdown && (
+                <span className="font-num text-[#67B996]">
+                  M_realm {stats.v12Breakdown.mRealm.toFixed(2)}× · M_gear {stats.v12Breakdown.mGear.toFixed(2)}× · M_sys {stats.v12Breakdown.mSys.toFixed(2)}× → M_panel {stats.v12Breakdown.v12Multiplier.toFixed(2)}×
+                </span>
+              )}
+            </div>
+            {v12R29Check.isMaxInternalStage ? (
+              <div className="text-xs text-[#67B996]">已至 R29【祭道深耕】巅峰阶段。</div>
+            ) : (
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
+                {v12R29Check.checklist.map((c) => (
+                  <li key={c.label} className="flex items-center justify-between gap-2 border-b border-[#E8E2D5]/5 py-0.5">
+                    <span className="text-[#BDB5A5]">{c.label}</span>
+                    <span className={`font-num ${c.met ? 'text-[#67B996]' : 'text-[#E07A68]'}`}>
+                      {c.met ? '已达成' : '未达标'} · {c.currentText} / {c.requiredText}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
 
         {/* Cultivation XP Bar */}
         {nextRealm && (

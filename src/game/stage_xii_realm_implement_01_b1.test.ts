@@ -185,7 +185,7 @@ describe('Stage XII-REALM-IMPLEMENT-01-B1: Foundation Data Layer & R29 Internal 
     assert.equal(spoofed.id, 'r29_xiandi_internal');
     assert.equal(spoofed.phaseCategory, 'xiandi_internal');
 
-    // 6. Placeholder multipliers marked pending Batch 2 and DO NOT alter official statsSystem output yet
+    // 6. Legacy placeholder table stays isolated (never uses 2560.0 placeholder); Batch 2 calibrated canonical 300.0x applies
     assert.equal(VOLUME12_R29_INTERNAL_TIERS.length, 11);
     for (const entry of VOLUME12_R29_INTERNAL_TIERS) {
       assert.equal(entry.isPlaceholderMultiplier, true);
@@ -197,9 +197,9 @@ describe('Stage XII-REALM-IMPLEMENT-01-B1: Foundation Data Layer & R29 Internal 
     baseState.volume12!.jidaoSubStage = 'deep';
     baseState.volume12!.r29StageId = 'r29_jidao_deep';
     const statsTier10 = computeDerivedStats(baseState);
-    assert.equal(statsTier10.atk, statsTier0.atk);
-    assert.equal(statsTier10.def, statsTier0.def);
-    assert.equal(statsTier10.maxHp, statsTier0.maxHp);
+    assert.equal(statsTier10.v12Breakdown?.mRealm, 300);
+    assert.notEqual(statsTier10.v12Breakdown?.mRealm, 2560.0);
+    assert.ok(statsTier10.atk >= Math.floor(statsTier0.atk * 299));
   });
 
   it('B1-TEST-03: Validates daoTraceInsight (0..150), 3 research tracks (0..100), and P0..P10 authority bounds', () => {

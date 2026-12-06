@@ -311,6 +311,7 @@ import {
 } from './game/systems/aboveHeavensSystem';
 import { purifyV11Corruption } from './game/systems/v11CorruptionSystem';
 import {
+  attemptV12R29InternalBreakthrough,
   canTravelVolume12Map,
   enterVolume12,
   purifyV12CorruptionSafely,
@@ -3994,6 +3995,16 @@ export default function App() {
               handleTravelMap(mapId);
               setActiveTab('map');
             }}
+            onAttemptR29Breakthrough={() => {
+              mutateGame((d) => {
+                const res = attemptV12R29InternalBreakthrough(d);
+                if (res.ok) {
+                  persistIfFormal(d);
+                }
+                showToast(res.message);
+              });
+              soundEngine.playBreakthrough();
+            }}
             onPurifyCorruption={() => {
               mutateGame((d) => {
                 const res = purifyV12CorruptionSafely(d, 40);
@@ -4062,6 +4073,16 @@ export default function App() {
             onStartImmortalBranchTrain={handleStartImmortalBranchTrain}
             onStopCultivate={handleStopActivity}
             onAttemptBreakthrough={handleBreakthrough}
+            onAttemptV12R29Breakthrough={() => {
+              mutateGame((d) => {
+                const res = attemptV12R29InternalBreakthrough(d);
+                if (res.ok) {
+                  persistIfFormal(d);
+                }
+                showToast(res.message);
+              });
+              soundEngine.playBreakthrough();
+            }}
             onRefineRoot={(el: ElementType) => {
               mutateGame((d) => {
                 const res = refineSpiritRoot(d, el);

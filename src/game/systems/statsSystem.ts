@@ -2,7 +2,7 @@ import { COMBAT_STYLES } from '../data/combatStylesData';
 import { ITEMS, RARITY_META } from '../data/items';
 import { ELEMENTS, getRealmByIndex } from '../data/realms';
 import { PETS, SECTS, TECHNIQUES } from '../data/techniques';
-import { BaseAttributes, CombatStyleId, DerivedStats, ElementType, GameState, PetDefinition } from '../types';
+import { BaseAttributes, CombatStyleId, DerivedStats, ElementType, GameState, PetDefinition, Volume12PanelBreakdown } from '../types';
 import { getSpiritRootCultivationBonus, getSpiritRootElementBonus } from './elementSystem';
 import { isModEnabled, isTechniqueActive } from './modSystem';
 import { inspectPetLevelDomain, MAX_COMPUTABLE_PET_LEVEL, recordPetXpAnomaly } from './petXpSystem';
@@ -18,6 +18,7 @@ import { evaluateUltimateAncientLandBonuses } from './ultimateAncientLandSystem'
 import { evaluateAboveHeavensBonuses } from './aboveHeavensSystem';
 import { computeTitleStatBonuses } from './titlesSystem';
 import { DAO_KS, evaluateDaoTreeBonuses } from './daoTreeSystem';
+import { evaluateV12PanelMultipliers } from './v12ScalingSystem';
 
 export const MIN_SINGLE_BASE_ATTRIBUTE = 1;
 export const MAX_SINGLE_BASE_ATTRIBUTE = 100_000_000;
@@ -398,7 +399,10 @@ export function computePetBonuses(
   };
 }
 
-export function computeDerivedStats(state: GameState): DerivedStats {
+function computeDerivedStatsCore(
+  state: GameState,
+  options?: { excludeV11Step10i?: boolean; excludeV12Step?: boolean }
+): DerivedStats {
   const realm = getRealmByIndex(state.realmIndex);
 
   const attrs: BaseAttributes = {
@@ -751,9 +755,11 @@ export function computeDerivedStats(state: GameState): DerivedStats {
 
   // 10i. Volume 11: Above Heavens Source Refinement, Local Seal & V11 Gear Bonuses (100% zeroed when Mod OFF)
   const v11Bonus = evaluateAboveHeavensBonuses(state);
-  if (v11Bonus.atkPct !== 0) atk = Math.round(atk * Math.max(0.5, 1 + v11Bonus.atkPct));
-  if (v11Bonus.defPct !== 0) def = Math.round(def * Math.max(0.5, 1 + v11Bonus.defPct));
-  if (v11Bonus.hpPct !== 0) maxHp = Math.round(maxHp * Math.max(0.5, 1 + v11Bonus.hpPct));
+  if (!options?.excludeV11Step10i) {
+    if (v11Bonus.atkPct !== 0) atk = Math.round(atk * Math.max(0.5, 1 + v11Bonus.atkPct));
+    if (v11Bonus.defPct !== 0) def = Math.round(def * Math.max(0.5, 1 + v11Bonus.defPct));
+    if (v11Bonus.hpPct !== 0) maxHp = Math.round(maxHp * Math.max(0.5, 1 + v11Bonus.hpPct));
+  }
 
   if (styleElementDmgPct > 0) {
     for (const el of ELEMENTS) {
@@ -919,19 +925,21 @@ export function computeDerivedStats(state: GameState): DerivedStats {
   }
 
   // 13b. Volume 11 & Volume 12 探索节点固定数值快照加成（Mod关闭时严格清零）
-  for (const bonusBag of [
-    state.aboveHeavens?.xiExploreStatBonuses,
-    state.volume12?.v12ExploreStatBonuses,
-  ]) {
-    if (isModEnabled(state, 'perfect_zhetian') && bonusBag) {
-      if (typeof bonusBag.atk === 'number' && Number.isFinite(bonusBag.atk) && bonusBag.atk > 0) {
-        atk += Math.floor(bonusBag.atk);
-      }
-      if (typeof bonusBag.def === 'number' && Number.isFinite(bonusBag.def) && bonusBag.def > 0) {
-        def += Math.floor(bonusBag.def);
-      }
-      if (typeof bonusBag.maxHp === 'number' && Number.isFinite(bonusBag.maxHp) && bonusBag.maxHp > 0) {
-        maxHp += Math.floor(bonusBag.maxHp);
+  if (!options?.excludeV12Step) {
+    for (const bonusBag of [
+      state.aboveHeavens?.xiExploreStatBonuses,
+      state.volume12?.v12ExploreStatBonuses,
+    ]) {
+      if (isModEnabled(state, 'perfect_zhetian') && bonusBag) {
+        if (typeof bonusBag.atk === 'number' && Number.isFinite(bonusBag.atk) && bonusBag.atk > 0) {
+          atk += Math.floor(bonusBag.atk);
+        }
+        if (typeof bonusBag.def === 'number' && Number.isFinite(bonusBag.def) && bonusBag.def > 0) {
+          def += Math.floor(bonusBag.def);
+        }
+        if (typeof bonusBag.maxHp === 'number' && Number.isFinite(bonusBag.maxHp) && bonusBag.maxHp > 0) {
+          maxHp += Math.floor(bonusBag.maxHp);
+        }
       }
     }
   }
@@ -1005,6 +1013,163 @@ export function computeDerivedStats(state: GameState): DerivedStats {
           daoIgnoreEnemyTrueHit: Math.max(0, Math.min(0.6, daoB.ignoreEnemyTrueHitFlat)),
         }
       : {}),
+  };
+}
+
+/**
+ * Captures the exact R29.0 Step 10i V11 delta (with V11 minus without V11) without touching V12 multipliers
+ * and without double-counting Step 13b xiExploreStatBonuses.
+ */
+export function computeR29EntryV11Delta(state: GameState): {
+  fixedAtkDelta: number;
+  fixedDefDelta: number;
+  fixedMaxHpDelta: number;
+} {
+  if (!isModEnabled(state, 'perfect_zhetian') || state.realmIndex !== 29) {
+    return { fixedAtkDelta: 0, fixedDefDelta: 0, fixedMaxHpDelta: 0 };
+  }
+  const withV11 = computeDerivedStatsCore(state, { excludeV11Step10i: false, excludeV12Step: true });
+  const withoutV11 = computeDerivedStatsCore(state, { excludeV11Step10i: true, excludeV12Step: true });
+  return {
+    fixedAtkDelta: Math.max(0, withV11.atk - withoutV11.atk),
+    fixedDefDelta: Math.max(0, withV11.def - withoutV11.def),
+    fixedMaxHpDelta: Math.max(0, withV11.maxHp - withoutV11.maxHp),
+  };
+}
+
+export function computeDerivedStats(state: GameState): DerivedStats {
+  const v12Mults = evaluateV12PanelMultipliers(state);
+  if (!v12Mults.active) {
+    return computeDerivedStatsCore(state);
+  }
+
+  // 1. basePanel: Pure non-V11 core anchor on R29
+  const coreNoV11 = computeDerivedStatsCore(state, {
+    excludeV11Step10i: true,
+    excludeV12Step: true,
+  });
+  const basePanel = {
+    atk: coreNoV11.atk,
+    def: coreNoV11.def,
+    maxHp: coreNoV11.maxHp,
+  };
+
+  // 2. v11FixedDelta: Strictly validated snapshot from R29.0 + single-count xiExploreStatBonuses
+  const snap = state.volume12?.v11BaselineSnapshot;
+  const hasValidSnapshot = Boolean(
+    snap &&
+      snap.capturedAtR29Tier0 === true &&
+      snap.source === 'r29_bare_panel_anchor' &&
+      Number.isFinite(snap.fixedAtkDelta) &&
+      snap.fixedAtkDelta >= 0 &&
+      Number.isFinite(snap.fixedDefDelta) &&
+      snap.fixedDefDelta >= 0 &&
+      Number.isFinite(snap.fixedMaxHpDelta) &&
+      snap.fixedMaxHpDelta >= 0
+  );
+
+  const snapAtk = hasValidSnapshot ? Math.floor(snap!.fixedAtkDelta) : 0;
+  const snapDef = hasValidSnapshot ? Math.floor(snap!.fixedDefDelta) : 0;
+  const snapMaxHp = hasValidSnapshot ? Math.floor(snap!.fixedMaxHpDelta) : 0;
+
+  const xiBag = state.aboveHeavens?.xiExploreStatBonuses;
+  const xiAtk =
+    xiBag && typeof xiBag.atk === 'number' && Number.isFinite(xiBag.atk) && xiBag.atk > 0
+      ? Math.floor(xiBag.atk)
+      : 0;
+  const xiDef =
+    xiBag && typeof xiBag.def === 'number' && Number.isFinite(xiBag.def) && xiBag.def > 0
+      ? Math.floor(xiBag.def)
+      : 0;
+  const xiMaxHp =
+    xiBag && typeof xiBag.maxHp === 'number' && Number.isFinite(xiBag.maxHp) && xiBag.maxHp > 0
+      ? Math.floor(xiBag.maxHp)
+      : 0;
+
+  const v11FixedDelta = {
+    atk: snapAtk + xiAtk,
+    def: snapDef + xiDef,
+    maxHp: snapMaxHp + xiMaxHp,
+  };
+
+  // 3. Volume 12 explore snapshot bonuses (added once after V12 multiplier)
+  const v12Bag = state.volume12?.v12ExploreStatBonuses;
+  const v12ExploreAtk =
+    v12Bag && typeof v12Bag.atk === 'number' && Number.isFinite(v12Bag.atk) && v12Bag.atk > 0
+      ? Math.floor(v12Bag.atk)
+      : 0;
+  const v12ExploreDef =
+    v12Bag && typeof v12Bag.def === 'number' && Number.isFinite(v12Bag.def) && v12Bag.def > 0
+      ? Math.floor(v12Bag.def)
+      : 0;
+  const v12ExploreMaxHp =
+    v12Bag && typeof v12Bag.maxHp === 'number' && Number.isFinite(v12Bag.maxHp) && v12Bag.maxHp > 0
+      ? Math.floor(v12Bag.maxHp)
+      : 0;
+
+  // 4. finalPanel = basePanel * (M_realm * M_gear * M_sys) + v11FixedDelta + v12ExploreStatBonuses
+  const mPanel = v12Mults.mPanel;
+  const atk = Math.round(basePanel.atk * mPanel) + v11FixedDelta.atk + v12ExploreAtk;
+  const def = Math.round(basePanel.def * mPanel) + v11FixedDelta.def + v12ExploreDef;
+  const maxHp = Math.round(basePanel.maxHp * mPanel) + v11FixedDelta.maxHp + v12ExploreMaxHp;
+  const swordQiDmg = Math.round(coreNoV11.swordQiDmg * mPanel);
+  const elementDmg: Record<ElementType, number> = {
+    metal: Math.round(coreNoV11.elementDmg.metal * mPanel),
+    wood: Math.round(coreNoV11.elementDmg.wood * mPanel),
+    water: Math.round(coreNoV11.elementDmg.water * mPanel),
+    fire: Math.round(coreNoV11.elementDmg.fire * mPanel),
+    earth: Math.round(coreNoV11.elementDmg.earth * mPanel),
+  };
+
+  const totalElDmg = ELEMENTS.reduce((sum, el) => sum + elementDmg[el], 0);
+  const styleSynergyPower = Math.round(
+    swordQiDmg * 2.2 +
+      coreNoV11.comboRate * 420 +
+      coreNoV11.armorPen * 380 +
+      coreNoV11.executeDmg * 260 +
+      coreNoV11.dmgReduction * 480 +
+      coreNoV11.counterDmg * 320 +
+      coreNoV11.spellCrit * 320 +
+      coreNoV11.elementPen * 380 +
+      (coreNoV11.moveSpeed - 100) * 1.5
+  );
+  const combatPower = Math.round(
+    atk * 3.2 +
+      def * 2.4 +
+      maxHp * 0.22 +
+      coreNoV11.maxQi * 0.3 +
+      totalElDmg * 1.8 +
+      coreNoV11.critRate * 250 +
+      coreNoV11.dodgeRate * 200 +
+      coreNoV11.attackSpeed * 60 +
+      coreNoV11.spiritSense * 1.5 +
+      styleSynergyPower
+  );
+
+  const v12Breakdown: Volume12PanelBreakdown = {
+    active: true,
+    stageId: v12Mults.stageDef.id,
+    xiandiSubStage: v12Mults.xiandiSubStage,
+    jidaoSubStage: v12Mults.jidaoSubStage,
+    mRealm: v12Mults.mRealm,
+    mGear: v12Mults.mGear,
+    mSys: v12Mults.mSys,
+    v12Multiplier: mPanel,
+    basePanel,
+    v11FixedDelta,
+    finalPanel: { atk, def, maxHp },
+    snapshotStatus: hasValidSnapshot ? 'captured' : 'missing_safe_zero',
+  };
+
+  return {
+    ...coreNoV11,
+    atk,
+    def,
+    maxHp,
+    swordQiDmg,
+    elementDmg,
+    combatPower,
+    v12Breakdown,
   };
 }
 
