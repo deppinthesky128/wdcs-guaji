@@ -2804,7 +2804,8 @@ export const VOLUME11_PUZZLES: Record<string, PuzzleDefinition> = {
       '正确顺序为：① 净心抗蚀稳道基 → ② 破盾镇相遏反扑 → ③ 局部合封闭裂隙。',
     ],
     rewards: {
-      cultivationXp: 1.5e15,
+      cultivationXp: 1.5e14,
+      randomStatBonusPct: 0.01,
       items: [{ itemId: 'mat_v11_origin_rune_plate', count: 2 }],
       plotFlags: ['flag_v11_puzzle_seal_calibrated'],
       perfectBonusCopper: 2e9,
@@ -2813,7 +2814,7 @@ export const VOLUME11_PUZZLES: Record<string, PuzzleDefinition> = {
   },
 };
 
-export const VOLUME11_NODES: ExplorationNodeDefinition[] = [
+const RAW_VOLUME11_NODES: ExplorationNodeDefinition[] = [
   {
     id: 'node_v11_hub_briefing',
     mapId: V11_SAFE_HUB_MAP_ID,
@@ -8265,6 +8266,22 @@ export const VOLUME11_NODES: ExplorationNodeDefinition[] = [
     "modId": "perfect_zhetian"
   }
 ];
+
+export const VOLUME11_NODES: ExplorationNodeDefinition[] = RAW_VOLUME11_NODES.map((node) => {
+  if (node.repeatable || node.category === 'repeatable') return node;
+  const scaledXp =
+    typeof node.rewards.cultivationXp === 'number' && node.rewards.cultivationXp > 0
+      ? Math.max(1e12, Math.round(node.rewards.cultivationXp * 0.1))
+      : node.rewards.cultivationXp;
+  return {
+    ...node,
+    rewards: {
+      ...node.rewards,
+      cultivationXp: scaledXp,
+      randomStatBonusPct: 0.01,
+    },
+  };
+});
 
 export const VOLUME11_HISTORICAL_CLUES: HistoricalClueDefinition[] = [
   {

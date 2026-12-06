@@ -684,7 +684,8 @@ export function getMapExplorationStatus(
 function grantExplorationRewards(
   state: GameState,
   rewards: ExplorationNodeDefinition['rewards'],
-  sourceNodeId = 'exploration_node'
+  sourceNodeId = 'exploration_node',
+  rng: () => number = Math.random
 ): string[] {
   const parts: string[] = [];
   if (rewards.copper) {
@@ -698,6 +699,40 @@ function grantExplorationRewards(
   if (rewards.cultivationXp) {
     state.cultivationXp += rewards.cultivationXp;
     parts.push(`修为 +${rewards.cultivationXp}`);
+  }
+  const srcNode = EXPLORATION_NODE_MAP[sourceNodeId];
+  const isRepeatableSrc = Boolean(srcNode?.repeatable || srcNode?.category === 'repeatable');
+  if (
+    !isRepeatableSrc &&
+    rewards.randomStatBonusPct &&
+    rewards.randomStatBonusPct > 0 &&
+    isModEnabled(state, 'perfect_zhetian')
+  ) {
+    const currentStats = computeDerivedStats(state);
+    const pool: readonly ('atk' | 'def' | 'maxHp')[] = ['atk', 'def', 'maxHp'];
+    const rawRoll = rng();
+    const safeRoll =
+      typeof rawRoll === 'number' && Number.isFinite(rawRoll)
+        ? Math.min(0.999999999, Math.max(0, rawRoll))
+        : 0;
+    const statKey = pool[Math.floor(safeRoll * pool.length)] ?? 'atk';
+    const currentVal = currentStats[statKey];
+    const delta = Math.max(
+      1,
+      Math.round(
+        (Number.isFinite(currentVal) && currentVal > 0 ? currentVal : 0) * rewards.randomStatBonusPct
+      )
+    );
+    const ah = ensureAboveHeavensState(state);
+    if (!ah.xiExploreStatBonuses) {
+      ah.xiExploreStatBonuses = { atk: 0, def: 0, maxHp: 0 };
+    }
+    ah.xiExploreStatBonuses[statKey] = Math.floor(ah.xiExploreStatBonuses[statKey] ?? 0) + delta;
+    const statLabel =
+      statKey === 'atk' ? '攻击力(ATK)' : statKey === 'def' ? '防御力(DEF)' : '气血上限(HP)';
+    parts.push(
+      `永久${statLabel} +${delta}（当前面板 +${Math.round(rewards.randomStatBonusPct * 100)}%）`
+    );
   }
   for (const it of rewards.items ?? []) {
     if (it.itemId.startsWith('relic_xi_')) {
@@ -750,7 +785,7 @@ function consumeRequiredItemsIfNeeded(
 function finalizeNodeCompletion(
   state: GameState,
   node: ExplorationNodeDefinition,
-  options?: { skipItemConsume?: boolean }
+  options?: { skipItemConsume?: boolean; rng?: () => number }
 ): { ok: boolean; message: string } {
   const exp = ensureExplorationState(state);
   const alreadyDone = exp.completedNodes.includes(node.id);
@@ -772,7 +807,12 @@ function finalizeNodeCompletion(
     exp.discoveredMaps.push(node.mapId);
   }
 
-  const rewardParts = grantExplorationRewards(state, node.rewards, node.id);
+  const rewardParts = grantExplorationRewards(
+    state,
+    node.rewards,
+    node.id,
+    options?.rng ?? Math.random
+  );
 
   const mapDef = MAPS[node.mapId];
   const tracksRealmProgress =
@@ -1387,7 +1427,8 @@ export interface InvestigateNodeResult {
 export function investigateExplorationNode(
   state: GameState,
   nodeId: string,
-  now = Date.now()
+  now = Date.now(),
+  rng: () => number = Math.random
 ): InvestigateNodeResult {
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, message: '请先在系统设置中启用《完美世界 × 遮天》Mod 扩展包。' };
@@ -1474,7 +1515,7 @@ export function investigateExplorationNode(
         message: `${killPre.missingReasons[0]}，请前往【${getDisplayMap(state, node.mapId).name}】找到对手迎战！`,
       };
     }
-    return finalizeNodeCompletion(state, node);
+    return finalizeNodeCompletion(state, node, { rng });
   }
 
   // 5. Gather & Hand-in node (e.g. 石林虎整备猎具)
@@ -1493,7 +1534,7 @@ export function investigateExplorationNode(
     }
     if (node.targetNpcId) {
       if (node.id === 'node_gw_side_herb_valley' && state.currentMapId === node.mapId) {
-        return finalizeNodeCompletion(state, node);
+        return finalizeNodeCompletion(state, node, { rng });
       }
       const npcName = NPCS[node.targetNpcId]?.name ?? node.targetNpcId;
       const mapName = getDisplayMap(state, node.mapId).name;
@@ -1504,7 +1545,7 @@ export function investigateExplorationNode(
         message: `材料已集齐！请前往【${mapName}】交付给【${npcName}】完成支线！`,
       };
     }
-    return finalizeNodeCompletion(state, node);
+    return finalizeNodeCompletion(state, node, { rng });
   }
 
   // 6. Timed Observation Ritual node (e.g. 10-min 青铜药鼎洗礼观摩)
@@ -1570,7 +1611,7 @@ export function investigateExplorationNode(
     }
   }
 
-  return finalizeNodeCompletion(state, node);
+  return finalizeNodeCompletion(state, node, { rng });
 }
 
 /**
@@ -1614,7 +1655,8 @@ function checkStageSolution(
 export function submitPuzzleAttempt(
   state: GameState,
   puzzleId: string,
-  selectedIds: string[]
+  selectedIds: string[],
+  rng: () => number = Math.random
 ): {
   ok: boolean;
   solved: boolean;
@@ -1738,7 +1780,7 @@ export function submitPuzzleAttempt(
   prog.currentStage = puz.stages.length;
   prog.perfectClear = prog.hintsUnlocked === 0;
 
-  const rewardParts = grantExplorationRewards(state, puz.rewards);
+  const rewardParts = grantExplorationRewards(state, puz.rewards, puzzleId, rng);
   if (prog.perfectClear && puz.rewards.perfectBonusCopper) {
     state.copper += puz.rewards.perfectBonusCopper;
     rewardParts.push(`无提示完美解谜额外铜钱 +${puz.rewards.perfectBonusCopper}`);
@@ -1750,7 +1792,7 @@ export function submitPuzzleAttempt(
   if (linkedNode && !exp.completedNodes.includes(linkedNode.id)) {
     const pre = isNodePrereqMet(state, linkedNode, { ignoreOnMap: true });
     if (pre.ok) {
-      finalizeNodeCompletion(state, linkedNode);
+      finalizeNodeCompletion(state, linkedNode, { rng });
     }
   }
 

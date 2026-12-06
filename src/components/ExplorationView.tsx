@@ -22,6 +22,7 @@ import {
   VOLUME11_MAIN_MAP_CHAIN,
 } from '../game/data/explorationData';
 import { isOriginalImperialCityDiscovered } from '../game/systems/nineHeavensSystem';
+import { formatCompactCn } from '../game/format';
 import { MAPS, MONSTERS, NPCS } from '../game/data/maps';
 import { XI_M17_MAP_ID } from '../game/data/aboveHeavensSystemsData';
 import { getRealmByIndex } from '../game/data/realms';
@@ -1227,6 +1228,14 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
               </h2>
               <span className="text-[11px] text-[#8E8677] font-num">
                 已完成节点：{exp.completedNodes.length} · 剧情标记：{state.lore.plotFlags.length}
+                {subTab === 'vol11' && state.aboveHeavens?.xiExploreStatBonuses && (
+                  <>
+                    {' '}
+                    · 探索固化：ATK+{formatCompactCn(state.aboveHeavens.xiExploreStatBonuses.atk ?? 0)} DEF+
+                    {formatCompactCn(state.aboveHeavens.xiExploreStatBonuses.def ?? 0)} HP+
+                    {formatCompactCn(state.aboveHeavens.xiExploreStatBonuses.maxHp ?? 0)}
+                  </>
+                )}
               </span>
             </div>
 
@@ -1965,8 +1974,13 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                                 奖励：
                                 {[
                                   node.rewards.copper ? `铜钱+${node.rewards.copper}` : '',
+                                  node.rewards.randomStatBonusPct
+                                    ? `随机属性+${Math.round(node.rewards.randomStatBonusPct * 100)}%（当前人物ATK/DEF/HP 3选1）`
+                                    : '',
                                   node.rewards.cultivationXp
-                                    ? `修为+${node.rewards.cultivationXp}`
+                                    ? node.rewards.randomStatBonusPct
+                                      ? `少量修为+${formatCompactCn(node.rewards.cultivationXp)}`
+                                      : `修为+${node.rewards.cultivationXp}`
                                     : '',
                                   node.rewards.spiritStones
                                     ? `灵石+${node.rewards.spiritStones}`

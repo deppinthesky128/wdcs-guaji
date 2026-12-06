@@ -75,6 +75,11 @@ export function createDefaultAboveHeavensState(): AboveHeavensState {
     xiCrossMapChains: {},
     xiCollectionAchievements: [],
     xiNormalExplorationRounds: {},
+    xiExploreStatBonuses: {
+      atk: 0,
+      def: 0,
+      maxHp: 0,
+    },
     canonUltimateTrueBodiesUntouched: true,
     lastActionNote: '循第十卷上苍通道坐标（flag_v11_above_heavens_coords）与仙王境门槛即可开启白玉锚界台。',
     logs: [],
@@ -195,6 +200,15 @@ export function cloneAboveHeavensState(src?: Partial<AboveHeavensState>): AboveH
     }
   }
 
+  const rawExploreBonuses = src.xiExploreStatBonuses;
+  const sanitizeStatVal = (v: unknown) =>
+    typeof v === 'number' && Number.isFinite(v) && v >= 0 ? Math.floor(v) : 0;
+  const clonedExploreStatBonuses = {
+    atk: sanitizeStatVal(rawExploreBonuses?.atk),
+    def: sanitizeStatVal(rawExploreBonuses?.def),
+    maxHp: sanitizeStatVal(rawExploreBonuses?.maxHp),
+  };
+
   return {
     ...base,
     ...src,
@@ -245,6 +259,7 @@ export function cloneAboveHeavensState(src?: Partial<AboveHeavensState>): AboveH
     xiCrossMapChains: clonedChains,
     xiCollectionAchievements: clonedCollectionAchs,
     xiNormalExplorationRounds: clonedNormalRounds,
+    xiExploreStatBonuses: clonedExploreStatBonuses,
     canonUltimateTrueBodiesUntouched: true,
     logs: Array.isArray(src.logs) ? src.logs.slice(0, 60).map((l) => ({ ...l })) : [],
   };

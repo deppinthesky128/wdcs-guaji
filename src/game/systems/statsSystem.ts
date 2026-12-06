@@ -918,6 +918,32 @@ export function computeDerivedStats(state: GameState): DerivedStats {
     maxQi = Number.isFinite(maxQi) ? Math.max(1, maxQi) : 1;
   }
 
+  // 13b. Volume 11 探索节点固定数值快照加成（Mod关闭时严格清零）
+  const xiExploreBonuses = state.aboveHeavens?.xiExploreStatBonuses;
+  if (isModEnabled(state, 'perfect_zhetian') && xiExploreBonuses) {
+    if (
+      typeof xiExploreBonuses.atk === 'number' &&
+      Number.isFinite(xiExploreBonuses.atk) &&
+      xiExploreBonuses.atk > 0
+    ) {
+      atk += Math.floor(xiExploreBonuses.atk);
+    }
+    if (
+      typeof xiExploreBonuses.def === 'number' &&
+      Number.isFinite(xiExploreBonuses.def) &&
+      xiExploreBonuses.def > 0
+    ) {
+      def += Math.floor(xiExploreBonuses.def);
+    }
+    if (
+      typeof xiExploreBonuses.maxHp === 'number' &&
+      Number.isFinite(xiExploreBonuses.maxHp) &&
+      xiExploreBonuses.maxHp > 0
+    ) {
+      maxHp += Math.floor(xiExploreBonuses.maxHp);
+    }
+  }
+
   const totalElDmg = ELEMENTS.reduce((sum, el) => sum + elementDmg[el], 0);
   const styleSynergyPower = Math.round(
     swordQiDmg * 2.2 +

@@ -1221,6 +1221,7 @@ export interface PuzzleDefinition {
     plotFlags?: string[];
     clueIds?: string[];
     perfectBonusCopper?: number;
+    randomStatBonusPct?: number;
   };
   modId?: ModPackId;
 }
@@ -1291,6 +1292,7 @@ export interface ExplorationNodeDefinition {
     items?: { itemId: string; count: number }[];
     plotFlags?: string[];
     clueIds?: string[];
+    randomStatBonusPct?: number;
   };
   isOriginalExtension?: boolean;
   modId?: ModPackId;
@@ -3684,6 +3686,12 @@ export interface AboveHeavensState {
   xiCollectionAchievements?: string[];
   /** Mod-isolated completed valid normal exploration rounds per V11 mapId (e.g., M14 rounds for XI-S23) */
   xiNormalExplorationRounds?: Record<string, number>;
+  /** Fixed snapshot bonuses (+1% of current ATK/DEF/MaxHP on claim) from V11 non-repeatable exploration rewards */
+  xiExploreStatBonuses?: {
+    atk: number;
+    def: number;
+    maxHp: number;
+  };
   /** Canon boundary invariant: V11 only performs local sealing; never challenges/kills/rewrites canon ultimate true bodies */
   canonUltimateTrueBodiesUntouched: true;
   lastActionNote: string;
