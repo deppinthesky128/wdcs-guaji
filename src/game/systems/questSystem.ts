@@ -1,7 +1,9 @@
-import { EXPLORATION_NODE_MAP } from '../data/explorationData';
+import { EXPLORATION_NODE_MAP, EXPLORATION_NODES } from '../data/explorationData';
 import {
   VOLUME11_KEY_EVENTS,
+  XI_ALL_CLUE_COMPARES,
   XI_COORDINATE_RESULT_ID,
+  XI_M17_MAP_ID,
   XI_PROJECTION_BOSS_ID,
 } from '../data/aboveHeavensSystemsData';
 import { ITEMS } from '../data/items';
@@ -1493,13 +1495,25 @@ export function claimQuestReward(
 }
 
 export interface QuestDestination {
-  tab: 'equipment' | 'combat' | 'skills' | 'crafting' | 'cultivation' | 'map' | 'exploration' | 'aboveHeavens';
+  tab:
+    | 'equipment'
+    | 'combat'
+    | 'skills'
+    | 'crafting'
+    | 'cultivation'
+    | 'map'
+    | 'exploration'
+    | 'aboveHeavens'
+    | 'chronicle';
   mapId?: string;
   npcId?: string;
+  chronicleSubTab?: 'codex' | 'eras' | 'clues';
   mapLocked?: boolean;
   label: string;
   toast?: string;
 }
+
+export type QuestNavigationTarget = QuestDestination;
 
 export function resolveQuestDestination(
   state: GameState,
@@ -1550,10 +1564,31 @@ export function resolveQuestDestination(
     case 'explore':
     case 'puzzle':
       return { tab: 'exploration', label: '古迹探索' };
-    case 'plot_flag':
-      return def.id.startsWith('q_v11_')
-        ? { tab: 'aboveHeavens', label: '上苍之上' }
-        : { tab: 'exploration', label: '古迹探索' };
+    case 'plot_flag': {
+      const compareDef = XI_ALL_CLUE_COMPARES.find((c) => c.grantsPlotFlag === obj.targetId);
+      if (compareDef) {
+        return {
+          tab: 'chronicle',
+          chronicleSubTab: 'clues',
+          label: '上苍史录',
+        };
+      }
+      if (def.id.startsWith('q_v11_')) {
+        const matchedNode = EXPLORATION_NODES.find(
+          (n) => n.mapId !== XI_M17_MAP_ID && n.rewards?.plotFlags?.includes(obj.targetId)
+        );
+        if (matchedNode) {
+          return {
+            tab: 'exploration',
+            mapId: matchedNode.mapId,
+            mapLocked: !state.unlockedMaps.includes(matchedNode.mapId),
+            label: `古迹探索 · ${getDisplayMap(state, matchedNode.mapId).name}`,
+          };
+        }
+        return { tab: 'aboveHeavens', label: '上苍之上' };
+      }
+      return { tab: 'exploration', label: '古迹探索' };
+    }
     case 'kill':
     case 'boss': {
       if (obj.targetId === XI_PROJECTION_BOSS_ID) {
@@ -1592,6 +1627,8 @@ export function resolveQuestDestination(
       return { tab: 'combat', label: '挂机战斗' };
   }
 }
+
+export const resolveQuestNavigation = resolveQuestDestination;
 
 export function buyFromNpcShop(
   state: GameState,

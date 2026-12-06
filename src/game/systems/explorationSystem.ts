@@ -18,7 +18,17 @@ import {
   VOLUME10_ALL_MAP_CHAIN,
   VOLUME11_ALL_MAP_CHAIN,
 } from '../data/explorationData';
+import {
+  V11_REGION_PURIFICATIONS,
+  V11_SEAL_STAGES,
+  V11_SOURCE_NODES,
+  XI_ALL_ANOMALIES,
+  XI_ALL_CLUE_COMPARES,
+  XI_ALL_FACILITIES,
+  XI_M17_MAP_ID,
+} from '../data/aboveHeavensSystemsData';
 import { MAPS, MONSTERS, NPCS } from '../data/maps';
+import { QUESTS } from '../data/techniques';
 import { KUNPENG_AGILITY_TRIAL_WAVES } from '../data/volume2Data';
 import { HISTORICAL_CLUE_MAP } from '../data/worldLore';
 import {
@@ -48,6 +58,278 @@ import { computeDerivedStats } from './statsSystem';
 import { syncTenFiendsProgress } from './tenFiendsSystem';
 import { syncUpperRealmProgress } from './upperRealmSystem';
 import { recordRegionalClear } from './virtualGodRealmSystem';
+
+export type PlotFlagDestination =
+  | { type: 'chronicle'; subTab: 'codex' | 'eras' | 'clues'; label: string }
+  | { type: 'exploration_map'; mapId: string; label: string }
+  | { type: 'quests'; questId?: string; label: string }
+  | { type: 'aboveHeavens'; subTab?: string; label: string }
+  | { type: 'map'; mapId?: string; label: string }
+  | { type: 'combat'; mapId: string; monsterId?: string; label: string };
+
+export interface PlotFlagRequirementInfo {
+  flagId: string;
+  description: string;
+  destination: PlotFlagDestination;
+}
+
+const QUEST_BY_ID = Object.fromEntries(QUESTS.map((q) => [q.id, q]));
+
+const STATIC_PLOT_FLAG_INFOS: Record<string, { description: string; destination: PlotFlagDestination }> = {
+  flag_v2_trial1_agility_cleared: {
+    description: '需先在【北海鲲鹏巢】九万里道台完成第一关身法试炼',
+    destination: { type: 'exploration_map', mapId: 'kunpeng_trial_sanctum', label: '前往 · 鲲鹏试炼台' },
+  },
+  flag_v4_upper_realm_entered: {
+    description: '需先跨越下界壁垒并在【第四卷 · 三千道州】完成上界接引初入',
+    destination: { type: 'quests', label: '前往 · 任务' },
+  },
+  flag_v11_above_heavens_coords: {
+    description: '需先完成第十卷终章主线获取上苍坐标并开启【上苍之上】通路',
+    destination: { type: 'quests', label: '前往 · 任务' },
+  },
+  flag_v11_entered_above_heavens: {
+    description: '需先在【上苍之上】总览面板正式踏入上苍之上外沿',
+    destination: { type: 'aboveHeavens', label: '前往 · 上苍之上' },
+  },
+};
+
+export function resolvePlotFlagInfo(flagId: string): PlotFlagRequirementInfo {
+  const compareDef = XI_ALL_CLUE_COMPARES.find((c) => c.grantsPlotFlag === flagId);
+  if (compareDef) {
+    return {
+      flagId,
+      description: `需在【古史人物 → 历史伏笔 · 上苍史录】完成「${compareDef.title}」考证`,
+      destination: { type: 'chronicle', subTab: 'clues', label: '前往 · 上苍史录' },
+    };
+  }
+
+  const providerNode = EXPLORATION_NODES.find(
+    (n) => n.mapId !== XI_M17_MAP_ID && n.rewards?.plotFlags?.includes(flagId)
+  );
+  if (providerNode) {
+    const mapName = MAPS[providerNode.mapId]?.name ?? providerNode.mapId;
+    return {
+      flagId,
+      description: `需先完成【${mapName}】探索节点【${providerNode.title}】`,
+      destination: {
+        type: 'exploration_map',
+        mapId: providerNode.mapId,
+        label: `前往 · ${mapName}`,
+      },
+    };
+  }
+
+  const anomalyDef = XI_ALL_ANOMALIES.find(
+    (a) =>
+      a.grantsPlotFlagOnHandle === flagId ||
+      a.grantsPlotFlagOnObserve === flagId ||
+      a.grantsPlotFlagOnIdentify === flagId
+  );
+  if (anomalyDef) {
+    const mapName = MAPS[anomalyDef.mapId]?.name ?? anomalyDef.mapId;
+    return {
+      flagId,
+      description: `需在【上苍之上】处置或观测【${mapName}】异常「${anomalyDef.title}」`,
+      destination: { type: 'aboveHeavens', label: '前往 · 上苍之上' },
+    };
+  }
+
+  const facilityDef = XI_ALL_FACILITIES.find((f) => f.grantsPlotFlag === flagId);
+  if (facilityDef) {
+    const mapName = MAPS[facilityDef.mapId]?.name ?? facilityDef.mapId;
+    return {
+      flagId,
+      description: `需在【上苍之上】修复或记录【${mapName}】遗迹设施「${facilityDef.name}」`,
+      destination: { type: 'aboveHeavens', label: '前往 · 上苍之上' },
+    };
+  }
+
+  const regionDef = V11_REGION_PURIFICATIONS.find((r) => r.grantsPlotFlagAt100 === flagId);
+  if (regionDef) {
+    return {
+      flagId,
+      description: `需在【上苍之上】将【${regionDef.regionName}】区域净化进度推进至 100%`,
+      destination: { type: 'aboveHeavens', label: '前往 · 上苍之上' },
+    };
+  }
+
+  const sourceNodeDef = V11_SOURCE_NODES.find((sn) => sn.grantsPlotFlag === flagId);
+  if (sourceNodeDef) {
+    return {
+      flagId,
+      description: `需在【上苍之上】点亮源质脉络节点「${sourceNodeDef.title}」`,
+      destination: { type: 'aboveHeavens', label: '前往 · 上苍之上' },
+    };
+  }
+
+  const sealStageDef = V11_SEAL_STAGES.find((st) => st.grantsPlotFlag === flagId);
+  if (sealStageDef) {
+    return {
+      flagId,
+      description: `需在【上苍之上】完成封源净坛阶段「${sealStageDef.title}」`,
+      destination: { type: 'aboveHeavens', label: '前往 · 上苍之上' },
+    };
+  }
+
+  const clueDef = Object.values(HISTORICAL_CLUE_MAP).find(
+    (c) => c.grantsPlotFlag === flagId || c.id === flagId
+  );
+  if (clueDef) {
+    const mapName = MAPS[clueDef.mapId]?.name ?? clueDef.mapId;
+    return {
+      flagId,
+      description: `需在【古史人物 → 历史伏笔】或【${mapName}】探查线索「${clueDef.title}」`,
+      destination: { type: 'chronicle', subTab: 'clues', label: '前往 · 上苍史录' },
+    };
+  }
+
+  const questDef = QUESTS.find((q) => q.rewards?.plotFlags?.includes(flagId));
+  if (questDef) {
+    return {
+      flagId,
+      description: `需先完成任务【${questDef.title}】`,
+      destination: { type: 'quests', questId: questDef.id, label: '前往 · 任务' },
+    };
+  }
+
+  const staticInfo = STATIC_PLOT_FLAG_INFOS[flagId];
+  if (staticInfo) {
+    return {
+      flagId,
+      description: staticInfo.description,
+      destination: staticInfo.destination,
+    };
+  }
+
+  if (flagId.startsWith('flag_xi_') || flagId.startsWith('flag_v11_')) {
+    return {
+      flagId,
+      description: '需先完成【上苍之上】前置任务与区域净化进度',
+      destination: { type: 'aboveHeavens', label: '前往 · 上苍之上' },
+    };
+  }
+
+  return {
+    flagId,
+    description: '需先完成对应篇章前置主线探索与剧情任务',
+    destination: { type: 'quests', label: '前往 · 任务' },
+  };
+}
+
+export function describePlotFlagRequirement(flagId: string): string {
+  return resolvePlotFlagInfo(flagId).description;
+}
+
+export function resolvePlotFlagDestination(flagId: string): PlotFlagDestination {
+  return resolvePlotFlagInfo(flagId).destination;
+}
+
+export function resolveNodeFirstPrereqDestination(
+  state: GameState,
+  node: ExplorationNodeDefinition
+): PlotFlagDestination | null {
+  const exp = ensureExplorationState(state);
+
+  if (node.category === 'hidden') {
+    const rev = isHiddenNodeRevealed(state, node);
+    if (!rev.revealed) {
+      if (node.requireMapABComplete !== false && !isMapABComplete(state, node.mapId)) {
+        if (node.mapId !== XI_M17_MAP_ID) {
+          const mapName = getDisplayMap(state, node.mapId).name;
+          return { type: 'exploration_map', mapId: node.mapId, label: `前往 · ${mapName}` };
+        }
+      }
+      if (
+        node.requiredHiddenChainNodeId &&
+        !exp.completedNodes.includes(node.requiredHiddenChainNodeId)
+      ) {
+        const prev = EXPLORATION_NODE_MAP[node.requiredHiddenChainNodeId];
+        if (prev && prev.mapId !== XI_M17_MAP_ID) {
+          const mapName = getDisplayMap(state, prev.mapId).name;
+          return { type: 'exploration_map', mapId: prev.mapId, label: `前往 · ${mapName}` };
+        }
+      }
+    }
+  }
+
+  for (const flag of node.requiredFlags ?? []) {
+    if (!(state.lore?.plotFlags ?? []).includes(flag)) {
+      return resolvePlotFlagDestination(flag);
+    }
+  }
+
+  for (const depId of node.requiredNodes ?? []) {
+    if (!exp.completedNodes.includes(depId)) {
+      const depDef = EXPLORATION_NODE_MAP[depId];
+      if (depDef && depDef.mapId !== XI_M17_MAP_ID) {
+        const mapName = getDisplayMap(state, depDef.mapId).name;
+        return { type: 'exploration_map', mapId: depDef.mapId, label: `前往 · ${mapName}` };
+      }
+      return { type: 'quests', label: '前往 · 任务' };
+    }
+  }
+
+  for (const reqQid of node.requiredQuestsClaimed ?? []) {
+    if (state.quests?.[reqQid]?.status !== 'claimed') {
+      return { type: 'quests', questId: reqQid, label: '前往 · 任务' };
+    }
+  }
+
+  if (node.requiredMapExploration) {
+    const { mapId, minMapExplorationPct, minNormalExplorationRounds } = node.requiredMapExploration;
+    if (typeof minMapExplorationPct === 'number') {
+      const pct = exp.secretRealmProgress?.[mapId] ?? 0;
+      if (!Number.isFinite(pct) || pct < minMapExplorationPct) {
+        if (mapId !== XI_M17_MAP_ID) {
+          const mapName = getDisplayMap(state, mapId).name;
+          return { type: 'exploration_map', mapId, label: `前往 · ${mapName}` };
+        }
+      }
+    }
+    if (typeof minNormalExplorationRounds === 'number') {
+      return { type: 'aboveHeavens', label: '前往 · 上苍之上' };
+    }
+  }
+
+  if (
+    node.requiredDefeatedBossId &&
+    !state.defeatedBosses.includes(node.requiredDefeatedBossId)
+  ) {
+    const bossMapId = MONSTERS[node.requiredDefeatedBossId]?.mapId ?? node.mapId;
+    if (bossMapId && bossMapId !== XI_M17_MAP_ID) {
+      return {
+        type: 'combat',
+        mapId: bossMapId,
+        monsterId: node.requiredDefeatedBossId,
+        label: '前往战斗',
+      };
+    }
+  }
+
+  if (node.requiredKills && !node.repeatable) {
+    const kills = state.codex.monsters[node.requiredKills.monsterId] ?? 0;
+    const bossCleared =
+      node.requiredKills.count === 1 &&
+      state.defeatedBosses.includes(node.requiredKills.monsterId);
+    const effectiveKills = bossCleared ? Math.max(kills, 1) : kills;
+    if (effectiveKills < node.requiredKills.count && node.mapId !== XI_M17_MAP_ID) {
+      return {
+        type: 'combat',
+        mapId: node.mapId,
+        monsterId: node.requiredKills.monsterId,
+        label: '前往战斗',
+      };
+    }
+  }
+
+  if (node.requireOnMap && state.currentMapId !== node.mapId && node.mapId !== XI_M17_MAP_ID) {
+    const mapName = getDisplayMap(state, node.mapId).name;
+    return { type: 'map', mapId: node.mapId, label: `前往 · ${mapName}` };
+  }
+
+  return null;
+}
 
 export function createInitialExplorationState(): ExplorationState {
   return {
@@ -166,7 +448,7 @@ export function isNodePrereqMet(
   }
   for (const flag of node.requiredFlags ?? []) {
     if (!(state.lore?.plotFlags ?? []).includes(flag)) {
-      missingReasons.push(`尚未达成前置剧情标记：${flag}`);
+      missingReasons.push(describePlotFlagRequirement(flag));
     }
   }
   for (const depId of node.requiredNodes ?? []) {
@@ -177,7 +459,10 @@ export function isNodePrereqMet(
   }
   for (const reqQid of node.requiredQuestsClaimed ?? []) {
     if (state.quests?.[reqQid]?.status !== 'claimed') {
-      missingReasons.push(`需先完成并领取前置任务奖励：${reqQid}`);
+      const qDef = QUEST_BY_ID[reqQid];
+      missingReasons.push(
+        qDef ? `需先完成并领取前置任务【${qDef.title}】奖励` : '需先完成并领取前置主线任务奖励'
+      );
     }
   }
   if (node.requiredMapExploration) {
@@ -1381,7 +1666,7 @@ export function submitPuzzleAttempt(
             solved: false,
             stageAdvanced: false,
             perfectClear: false,
-            message: `尚未达成前置剧情标记：${flag}`,
+            message: describePlotFlagRequirement(flag),
           };
         }
       }

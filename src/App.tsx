@@ -37,6 +37,7 @@ import { UltimateAncientLandView } from './components/UltimateAncientLandView';
 import { AboveHeavensView } from './components/AboveHeavensView';
 import { VirtualGodRealmView } from './components/VirtualGodRealmView';
 import { WorldMapView } from './components/WorldMapView';
+import { XI_M17_MAP_ID } from './game/data/aboveHeavensSystemsData';
 import { EXPLORATION_NODE_MAP, EXPLORATION_NODES, EXPLORATION_PUZZLES } from './game/data/explorationData';
 import { MAPS, MONSTERS, NPCS } from './game/data/maps';
 import { getRealmByIndex } from './game/data/realms';
@@ -508,6 +509,9 @@ export default function App() {
   const [preferredExplorationMapId, setPreferredExplorationMapId] = useState<string | undefined>(
     undefined
   );
+  const [preferredChronicleSubTab, setPreferredChronicleSubTab] = useState<
+    'codex' | 'eras' | 'clues'
+  >('codex');
   const [isSandboxMode, setIsSandboxMode] = useState(false);
   const isSandboxRef = useRef(false);
   isSandboxRef.current = isSandboxMode;
@@ -1304,6 +1308,12 @@ export default function App() {
         stopActivityIfLeavingCombatMap(d, dest.mapId!);
         d.currentMapId = dest.mapId!;
       });
+    }
+    if (dest.tab === 'exploration' && dest.mapId && dest.mapId !== XI_M17_MAP_ID) {
+      setPreferredExplorationMapId(dest.mapId);
+    }
+    if (dest.chronicleSubTab) {
+      setPreferredChronicleSubTab(dest.chronicleSubTab);
     }
     if (dest.npcId && !dest.mapLocked) {
       setPreferredNpcId(dest.npcId);
@@ -3151,6 +3161,18 @@ export default function App() {
               setPreferredSkillId(skillId);
               setActiveTab('skills');
             }}
+            onNavigateToChronicle={(subTab) => {
+              if (subTab) {
+                setPreferredChronicleSubTab(subTab);
+              }
+              setActiveTab('chronicle');
+            }}
+            onNavigateToQuests={() => {
+              setActiveTab('quests');
+            }}
+            onNavigateToAboveHeavens={() => {
+              setActiveTab('aboveHeavens');
+            }}
           />
         )}
 
@@ -4001,6 +4023,7 @@ export default function App() {
         {activeTab === 'chronicle' && pzModEnabled && (
           <ChronicleView
             state={gameState}
+            initialSubTab={preferredChronicleSubTab}
             onAcceptClue={handleAcceptClue}
             onExploreClue={handleExploreClue}
             onNavigateToMap={handleNavigateToMap}

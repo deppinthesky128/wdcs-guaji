@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { MAPS } from '../game/data/maps';
 import { getRealmByIndex } from '../game/data/realms';
 import { TECHNIQUES } from '../game/data/techniques';
+import { HISTORICAL_CLUE_MAP } from '../game/data/worldLore';
 import { formatCompactCn } from '../game/format';
 import {
   CODEX_GROUP_META,
@@ -10,7 +11,11 @@ import {
 } from '../game/systems/characterRevealSystem';
 import { getAvailableVisibleClues } from '../game/systems/historicalClueSystem';
 import { evaluatePowerGap, getPlayerPowerTier, POWER_TIER_META } from '../game/systems/powerTierSystem';
-import { XI_ALL_CLUE_COMPARES, XiClueCompareId } from '../game/data/aboveHeavensSystemsData';
+import {
+  XI_ALL_CLUE_COMPARES,
+  XI_M17_MAP_ID,
+  XiClueCompareId,
+} from '../game/data/aboveHeavensSystemsData';
 import { getVisibleEras } from '../game/systems/timelineUnlockSystem';
 import { CharacterCodexGroup, GameState } from '../game/types';
 
@@ -48,6 +53,10 @@ export const ChronicleView: React.FC<ChronicleViewProps> = ({
   initialSubTab = 'codex',
 }) => {
   const [subTab, setSubTab] = useState<SubTab>(initialSubTab);
+
+  useEffect(() => {
+    setSubTab(initialSubTab);
+  }, [initialSubTab]);
 
   const visibleCharacters = getVisibleCodexCharacters(state);
   const visibleEras = getVisibleEras(state);
@@ -338,22 +347,69 @@ export const ChronicleView: React.FC<ChronicleViewProps> = ({
               <div className="text-xs font-semibold text-[#E2C896]">
                 上苍史录 · 跨区域考证拼合（追加修订·不删原证）
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="space-y-2">
                 {XI_ALL_CLUE_COMPARES.map((cmp) => {
                   const done = Boolean(state.aboveHeavens?.xiVerifiedClueCompares?.includes(cmp.id));
-                  const ready = cmp.requiredClueIds.every((cid) =>
-                    state.lore.discoveredClues.includes(cid)
-                  );
+                  const missingClues = cmp.requiredClueIds
+                    .filter((cid) => !state.lore.discoveredClues.includes(cid))
+                    .map((cid) => ({
+                      id: cid,
+                      clue: HISTORICAL_CLUE_MAP[cid],
+                    }));
+                  const ready = missingClues.length === 0;
                   return (
-                    <button
+                    <div
                       key={cmp.id}
-                      type="button"
-                      disabled={done || !ready}
-                      onClick={() => onCompareCh1Clues(cmp.id)}
-                      className="px-3 py-1.5 text-xs font-semibold rounded-xs bg-[#1E2532] hover:bg-[#C9A96E] hover:text-[#111317] disabled:opacity-45 text-[#E2C896] border border-[#C9A96E]/35 cursor-pointer"
+                      className="p-2.5 rounded-xs bg-[#11151C] border border-[#E8E2D5]/8 space-y-1.5"
                     >
-                      {done ? `已归档 · ${cmp.title}` : ready ? `执行考证 · ${cmp.title}` : `${cmp.title}（需先收集对应记录）`}
-                    </button>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <button
+                          type="button"
+                          data-testid={`chronicle-compare-btn-${cmp.id}`}
+                          disabled={done || !ready}
+                          onClick={() => onCompareCh1Clues(cmp.id)}
+                          className="px-3 py-1.5 text-xs font-semibold rounded-xs bg-[#1E2532] hover:bg-[#C9A96E] hover:text-[#111317] disabled:opacity-45 text-[#E2C896] border border-[#C9A96E]/35 cursor-pointer"
+                        >
+                          {done
+                            ? `已归档 · ${cmp.title}`
+                            : ready
+                              ? `执行考证 · ${cmp.title}`
+                              : `${cmp.title}（需先收集对应记录）`}
+                        </button>
+                      </div>
+                      {!done && !ready && missingClues.length > 0 && (
+                        <div
+                          data-testid={`chronicle-compare-missing-${cmp.id}`}
+                          className="text-[11px] text-[#E07A68] flex flex-wrap items-center gap-1.5 leading-relaxed"
+                        >
+                          <span>
+                            缺少记录：
+                            {missingClues
+                              .map(({ id, clue }) => {
+                                if (!clue) return id;
+                                const mapName = MAPS[clue.mapId]?.name ?? clue.mapId;
+                                return `${clue.title}（${mapName}）`;
+                              })
+                              .join('、')}
+                          </span>
+                          {missingClues.map(({ id, clue }) => {
+                            if (!clue || clue.mapId === XI_M17_MAP_ID) return null;
+                            const mapName = MAPS[clue.mapId]?.name ?? clue.mapId;
+                            return (
+                              <button
+                                key={id}
+                                type="button"
+                                data-testid={`chronicle-clue-goto-${id}`}
+                                onClick={() => onNavigateToMap(clue.mapId)}
+                                className="px-2 py-0.5 text-[11px] font-semibold rounded-xs bg-[#C9A96E]/18 hover:bg-[#C9A96E] hover:text-[#111317] text-[#E2C896] border border-[#C9A96E]/40 cursor-pointer whitespace-nowrap"
+                              >
+                                前往 · {mapName}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
                   );
                 })}
               </div>

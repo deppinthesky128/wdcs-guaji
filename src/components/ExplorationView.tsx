@@ -23,6 +23,7 @@ import {
 } from '../game/data/explorationData';
 import { isOriginalImperialCityDiscovered } from '../game/systems/nineHeavensSystem';
 import { MAPS, MONSTERS, NPCS } from '../game/data/maps';
+import { XI_M17_MAP_ID } from '../game/data/aboveHeavensSystemsData';
 import { getRealmByIndex } from '../game/data/realms';
 import { TEN_FIEND_LIST, TEN_FIENDS } from '../game/data/tenFiendsData';
 import { KUNPENG_AGILITY_TRIAL_WAVES } from '../game/data/volume2Data';
@@ -36,6 +37,8 @@ import {
   InvestigateNodeResult,
   isHiddenNodeRevealed,
   isNodePrereqMet,
+  PlotFlagDestination,
+  resolveNodeFirstPrereqDestination,
 } from '../game/systems/explorationSystem';
 import { getItemCount } from '../game/systems/inventorySystem';
 import { getDisplayItem, getDisplayMap, getDisplayMonster } from '../game/systems/modSystem';
@@ -97,6 +100,9 @@ interface ExplorationViewProps {
   onNavigateToCombat: (mapId: string, monsterId?: string) => void;
   onNavigateToMap: (mapId: string, npcId?: string) => void;
   onNavigateToSkill: (skillId: SkillId) => void;
+  onNavigateToChronicle?: (subTab?: 'codex' | 'eras' | 'clues') => void;
+  onNavigateToQuests?: () => void;
+  onNavigateToAboveHeavens?: () => void;
 }
 
 const ACTION_TYPE_LABELS: Record<ExplorationActionType, string> = {
@@ -204,6 +210,9 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
   onNavigateToCombat,
   onNavigateToMap,
   onNavigateToSkill,
+  onNavigateToChronicle,
+  onNavigateToQuests,
+  onNavigateToAboveHeavens,
 }) => {
   const exp = ensureExplorationState(state);
   const tenFiends = ensureTenFiendsState(state);
@@ -405,6 +414,81 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
     setActivePuzzleId(null);
     setSelectedOptionIds([]);
     setFeedback(null);
+  };
+
+  const handlePrereqDestination = (dest: PlotFlagDestination) => {
+    switch (dest.type) {
+      case 'chronicle':
+        onNavigateToChronicle?.(dest.subTab);
+        return;
+      case 'quests':
+        onNavigateToQuests?.();
+        return;
+      case 'aboveHeavens':
+        onNavigateToAboveHeavens?.();
+        return;
+      case 'combat':
+        if (dest.mapId !== XI_M17_MAP_ID && state.unlockedMaps.includes(dest.mapId)) {
+          onNavigateToCombat(dest.mapId, dest.monsterId);
+        } else {
+          onNavigateToMap(dest.mapId !== XI_M17_MAP_ID ? dest.mapId : effectiveSelectedMapId);
+        }
+        return;
+      case 'map':
+        onNavigateToMap(
+          dest.mapId && dest.mapId !== XI_M17_MAP_ID ? dest.mapId : effectiveSelectedMapId
+        );
+        return;
+      case 'exploration_map': {
+        if (dest.mapId === XI_M17_MAP_ID) return;
+        if (VOLUME11_MAIN_MAP_CHAIN.includes(dest.mapId)) {
+          setSubTab('vol11');
+          setSelectedMapId(dest.mapId);
+        } else if (VOLUME10_ALL_MAP_CHAIN.includes(dest.mapId)) {
+          setSubTab('vol10');
+          setSelectedMapId(dest.mapId);
+        } else if (VOLUME9_MAP_CHAIN.includes(dest.mapId)) {
+          setSubTab('vol9');
+          setSelectedMapId(dest.mapId);
+        } else if (VOLUME8_BURIAL_MAP_CHAIN.includes(dest.mapId)) {
+          setSubTab('vol8_burial');
+          setSelectedMapId(dest.mapId);
+        } else if (VOLUME8_ALL_MAP_CHAIN.includes(dest.mapId)) {
+          setSubTab('vol8_immortal');
+          setSelectedMapId(dest.mapId);
+        } else if (VOLUME7_MAP_CHAIN.includes(dest.mapId)) {
+          setSubTab('vol7');
+          setSelectedMapId(dest.mapId);
+        } else if (VOLUME6_MAP_CHAIN.includes(dest.mapId)) {
+          setSubTab('vol6');
+          setSelectedMapId(dest.mapId);
+        } else if (VOLUME5_ALL_MAP_CHAIN.includes(dest.mapId)) {
+          setSubTab('vol5');
+          setSelectedMapId(dest.mapId);
+        } else if (VOLUME4_XIANGU_RUINS_CHAIN.includes(dest.mapId)) {
+          setSubTab('xiangu');
+          setSelectedMapId(dest.mapId);
+        } else if (VOLUME4_PROVINCE_CHAIN.includes(dest.mapId)) {
+          setSubTab('vol4');
+          setSelectedMapId(dest.mapId);
+        } else if (VOLUME3_EIGHT_REGIONS_CHAIN.includes(dest.mapId)) {
+          setSubTab('vol3');
+          setSelectedMapId(dest.mapId);
+        } else if (VOLUME2_MAP_CHAIN.includes(dest.mapId)) {
+          setSubTab('vol2');
+          setSelectedMapId(dest.mapId);
+        } else if (VOLUME1_MAP_CHAIN.includes(dest.mapId)) {
+          setSubTab('vol1');
+          setSelectedMapId(dest.mapId);
+        } else {
+          onNavigateToMap(dest.mapId);
+        }
+        setActivePuzzleId(null);
+        setSelectedOptionIds([]);
+        setFeedback(null);
+        return;
+      }
+    }
   };
 
   const handleOpenPuzzle = (puzzleId: string) => {
@@ -1671,6 +1755,10 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                           ignoreOnMap: true,
                         });
                         const fullPrereq = isNodePrereqMet(state, node, { ignoreOnMap: true });
+                        const unmetPrereqDest =
+                          !done && !basePrereq.ok
+                            ? resolveNodeFirstPrereqDestination(state, node)
+                            : null;
                         const linkedPuzzle = node.puzzleId
                           ? EXPLORATION_PUZZLES[node.puzzleId]
                           : undefined;
@@ -1852,8 +1940,18 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                               )}
 
                               {!basePrereq.ok && !done && (
-                                <div className="text-[11px] text-[#E07A68]">
-                                  前置未满足：{basePrereq.missingReasons[0]}
+                                <div className="text-[11px] text-[#E07A68] flex flex-wrap items-center justify-between gap-2">
+                                  <span>前置未满足：{basePrereq.missingReasons[0]}</span>
+                                  {unmetPrereqDest && (
+                                    <button
+                                      type="button"
+                                      data-testid={`exploration-node-goto-${node.id}`}
+                                      onClick={() => handlePrereqDestination(unmetPrereqDest)}
+                                      className="px-2.5 py-0.5 text-[11px] font-semibold rounded-xs bg-[#C9A96E]/20 hover:bg-[#C9A96E] hover:text-[#111317] text-[#E2C896] border border-[#C9A96E]/45 cursor-pointer whitespace-nowrap"
+                                    >
+                                      {unmetPrereqDest.label}
+                                    </button>
+                                  )}
                                 </div>
                               )}
                               {basePrereq.ok && !fullPrereq.ok && !done && node.actionType === 'combat_clear' && (
@@ -1896,9 +1994,21 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                                 </button>
                               )}
 
+                              {!done && basePrereq.ok && !isMapUnlocked && node.mapId !== XI_M17_MAP_ID && (
+                                <button
+                                  type="button"
+                                  data-testid={`exploration-node-goto-${node.id}`}
+                                  onClick={() => onNavigateToMap(node.mapId)}
+                                  className="px-3 py-1.5 text-xs font-semibold border border-[#C9A96E]/45 text-[#E2C896] hover:bg-[#C9A96E]/15 rounded-xs cursor-pointer"
+                                >
+                                  前往世界地图
+                                </button>
+                              )}
+
                               {!done && (node.actionType === 'npc_dialogue' || node.actionType === 'npc_item_ritual') && (
                                 <button
                                   type="button"
+                                  data-testid={basePrereq.ok && isMapUnlocked ? `exploration-node-goto-${node.id}` : undefined}
                                   disabled={!basePrereq.ok || !isMapUnlocked}
                                   onClick={() => {
                                     const targetNpc =
@@ -2048,18 +2158,51 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                                 node.actionType !== 'sparring_combat' &&
                                 node.actionType !== 'gather_handin' &&
                                 node.actionType !== 'timed_observation' && (
-                                  <button
-                                    type="button"
-                                    disabled={!basePrereq.ok || !isMapUnlocked}
-                                    onClick={() => handleNodeAction(node.id, node.puzzleId)}
-                                    className="px-3.5 py-1.5 text-xs font-semibold bg-[#C9A96E] hover:bg-[#D8BC87] disabled:bg-[#242934] disabled:text-[#6E685D] text-[#111317] rounded-xs cursor-pointer"
-                                  >
-                                    {!fullPrereq.ok && node.requiredKills
-                                      ? '前往历练讨伐'
-                                      : linkedPuzzle && !puzzleSolved
-                                        ? '搜集线索并解谜'
-                                        : '核验并完成探索'}
-                                  </button>
+                                  <>
+                                    {basePrereq.ok &&
+                                      isMapUnlocked &&
+                                      (node.actionType === 'combat_clear' || Boolean(node.requiredKills)) &&
+                                      node.mapId !== XI_M17_MAP_ID && (
+                                        <button
+                                          type="button"
+                                          data-testid={`exploration-node-goto-${node.id}`}
+                                          onClick={() =>
+                                            onNavigateToCombat(node.mapId, node.requiredKills?.monsterId)
+                                          }
+                                          className="px-3 py-1.5 text-xs font-semibold bg-[#B84A39] hover:bg-[#CA5947] text-[#F5EFE3] rounded-xs cursor-pointer"
+                                        >
+                                          前往战斗
+                                        </button>
+                                      )}
+                                    {basePrereq.ok &&
+                                      isMapUnlocked &&
+                                      node.actionType !== 'combat_clear' &&
+                                      !node.requiredKills &&
+                                      node.requireOnMap &&
+                                      state.currentMapId !== node.mapId &&
+                                      node.mapId !== XI_M17_MAP_ID && (
+                                        <button
+                                          type="button"
+                                          data-testid={`exploration-node-goto-${node.id}`}
+                                          onClick={() => onNavigateToMap(node.mapId, node.targetNpcId)}
+                                          className="px-3 py-1.5 text-xs font-semibold border border-[#C9A96E]/45 text-[#E2C896] hover:bg-[#C9A96E]/15 rounded-xs cursor-pointer"
+                                        >
+                                          前往 · {activeMap.name}
+                                        </button>
+                                      )}
+                                    <button
+                                      type="button"
+                                      disabled={!basePrereq.ok || !isMapUnlocked}
+                                      onClick={() => handleNodeAction(node.id, node.puzzleId)}
+                                      className="px-3.5 py-1.5 text-xs font-semibold bg-[#C9A96E] hover:bg-[#D8BC87] disabled:bg-[#242934] disabled:text-[#6E685D] text-[#111317] rounded-xs cursor-pointer"
+                                    >
+                                      {!fullPrereq.ok && node.requiredKills
+                                        ? '前往历练讨伐'
+                                        : linkedPuzzle && !puzzleSolved
+                                          ? '搜集线索并解谜'
+                                          : '核验并完成探索'}
+                                    </button>
+                                  </>
                                 )}
                             </div>
                           </div>
