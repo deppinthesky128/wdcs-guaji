@@ -18,6 +18,8 @@ import {
   VOLUME8_LONGEVITY_ROAD_MAP_ID,
   VOLUME9_MAP_CHAIN,
   VOLUME10_ALL_MAP_CHAIN,
+  VOLUME11_ALL_MAP_CHAIN,
+  VOLUME11_MAIN_MAP_CHAIN,
 } from '../game/data/explorationData';
 import { isOriginalImperialCityDiscovered } from '../game/systems/nineHeavensSystem';
 import { MAPS, MONSTERS, NPCS } from '../game/data/maps';
@@ -53,9 +55,27 @@ import {
   SkillId,
 } from '../game/types';
 
+export type ExplorationSubTab =
+  | 'vol1'
+  | 'vol2'
+  | 'vol3'
+  | 'vol4'
+  | 'xiangu'
+  | 'vol5'
+  | 'vol6'
+  | 'vol7'
+  | 'vol8_immortal'
+  | 'vol8_burial'
+  | 'vol9'
+  | 'vol10'
+  | 'vol11'
+  | 'ten_fiends'
+  | 'journal';
+
 interface ExplorationViewProps {
   state: GameState;
   initialMapId?: string;
+  initialSubTab?: ExplorationSubTab;
   onInvestigateNode: (nodeId: string) => InvestigateNodeResult;
   onStartTimedExploration: (nodeId: string) => { ok: boolean; message: string };
   onSubmitPuzzle: (
@@ -172,6 +192,7 @@ function getStatusBadgeStyle(code: MapExplorationStatusCode): string {
 export const ExplorationView: React.FC<ExplorationViewProps> = ({
   state,
   initialMapId,
+  initialSubTab,
   onInvestigateNode,
   onStartTimedExploration,
   onSubmitPuzzle,
@@ -187,6 +208,7 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
   const exp = ensureExplorationState(state);
   const tenFiends = ensureTenFiendsState(state);
   const nowMs = Date.now();
+  const startsInVol11 = Boolean(initialMapId && VOLUME11_ALL_MAP_CHAIN.includes(initialMapId));
   const startsInVol10 = Boolean(initialMapId && VOLUME10_ALL_MAP_CHAIN.includes(initialMapId));
   const startsInVol9 = Boolean(initialMapId && VOLUME9_MAP_CHAIN.includes(initialMapId));
   const startsInVol8Burial = Boolean(
@@ -210,24 +232,12 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
     initialMapId && VOLUME3_EIGHT_REGIONS_CHAIN.includes(initialMapId)
   );
   const startsInVol2 = Boolean(initialMapId && VOLUME2_MAP_CHAIN.includes(initialMapId));
-  const [subTab, setSubTab] = useState<
-    | 'vol1'
-    | 'vol2'
-    | 'vol3'
-    | 'vol4'
-    | 'xiangu'
-    | 'vol5'
-    | 'vol6'
-    | 'vol7'
-    | 'vol8_immortal'
-    | 'vol8_burial'
-    | 'vol9'
-    | 'vol10'
-    | 'ten_fiends'
-    | 'journal'
-  >(
-    startsInVol10
-      ? 'vol10'
+  const startsInVol1 = Boolean(initialMapId && VOLUME1_MAP_CHAIN.includes(initialMapId));
+  const [subTab, setSubTab] = useState<ExplorationSubTab>(
+    startsInVol11
+      ? 'vol11'
+      : startsInVol10
+        ? 'vol10'
       : startsInVol9
         ? 'vol9'
         : startsInVol8Burial
@@ -248,7 +258,9 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                         ? 'vol3'
                         : startsInVol2
                           ? 'vol2'
-                          : 'vol1'
+                          : startsInVol1
+                            ? 'vol1'
+                            : (initialSubTab ?? 'vol1')
   );
   const [selectedMapId, setSelectedMapId] = useState<string>(
     initialMapId &&
@@ -262,9 +274,12 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
         VOLUME7_MAP_CHAIN.includes(initialMapId) ||
         VOLUME8_ALL_MAP_CHAIN.includes(initialMapId) ||
         VOLUME9_MAP_CHAIN.includes(initialMapId) ||
-        VOLUME10_ALL_MAP_CHAIN.includes(initialMapId))
+        VOLUME10_ALL_MAP_CHAIN.includes(initialMapId) ||
+        VOLUME11_MAIN_MAP_CHAIN.includes(initialMapId))
       ? initialMapId
-      : VOLUME1_MAP_CHAIN[0]
+      : startsInVol11
+        ? VOLUME11_MAIN_MAP_CHAIN[0]
+        : VOLUME1_MAP_CHAIN[0]
   );
   const [activePuzzleId, setActivePuzzleId] = useState<string | null>(null);
   const [selectedOptionIds, setSelectedOptionIds] = useState<string[]>([]);
@@ -272,7 +287,14 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
 
   useEffect(() => {
     if (!initialMapId) return;
-    if (VOLUME10_ALL_MAP_CHAIN.includes(initialMapId)) {
+    if (VOLUME11_ALL_MAP_CHAIN.includes(initialMapId)) {
+      setSubTab('vol11');
+      setSelectedMapId(
+        VOLUME11_MAIN_MAP_CHAIN.includes(initialMapId)
+          ? initialMapId
+          : VOLUME11_MAIN_MAP_CHAIN[0]
+      );
+    } else if (VOLUME10_ALL_MAP_CHAIN.includes(initialMapId)) {
       setSubTab('vol10');
       setSelectedMapId(initialMapId);
     } else if (VOLUME9_MAP_CHAIN.includes(initialMapId)) {
@@ -324,8 +346,10 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
       : VOLUME8_IMMORTAL_MAP_CHAIN;
 
   const activeChain =
-    subTab === 'vol10'
-      ? VOLUME10_ALL_MAP_CHAIN
+    subTab === 'vol11'
+      ? VOLUME11_MAIN_MAP_CHAIN
+      : subTab === 'vol10'
+        ? VOLUME10_ALL_MAP_CHAIN
       : subTab === 'vol9'
         ? VOLUME9_MAP_CHAIN
       : subTab === 'vol8_burial'
@@ -454,6 +478,9 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
   const currentMainGoalSummary = useMemo(() => {
     const nextPending = mapSummaries.find((s) => s.mainDone < s.mainTotal);
     if (!nextPending) {
+      if (subTab === 'vol11') {
+        return '第十一卷《上苍之上》十七处外围探索区域与解谜已全部贯通！可前往【上苍之上】总览查看净化与典藏进度。';
+      }
       if (subTab === 'vol10') {
         return '第十卷《堤坝彼岸·终极古地》十三处域外禁区古迹与解谜已全部贯通！可前往【终极古地】总览查看十卷收束档案与上苍远眺记录。';
       }
@@ -526,8 +553,10 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
       <div className="space-y-3">
         <div>
           <div className="text-[11px] text-[#C9A96E] tracking-[0.2em]">
-            {subTab === 'vol10'
-              ? '第十卷堤坝彼岸·终极古地 · 跨越界海堤坝 / 古代尸骸带 / 黑暗之地 / 深层接引古殿 / 终极古地八道公平三阶提示解谜'
+            {subTab === 'vol11'
+              ? '第十一卷上苍之上 · 余烬之境 / 失落古迹 / 黑暗边缘 / 绝地彼岸 / 终局投影十七处外围探索与公平解谜'
+              : subTab === 'vol10'
+                ? '第十卷堤坝彼岸·终极古地 · 跨越界海堤坝 / 古代尸骸带 / 黑暗之地 / 深层接引古殿 / 终极古地八道公平三阶提示解谜'
               : subTab === 'vol9'
                 ? '第九卷界海万界沉浮 · 六大破碎世界碎片独立局部法则 / 四大接引古殿 / 堤坝前沿八道公平三阶提示解谜'
                 : subTab === 'vol8_burial'
@@ -553,8 +582,10 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                                     : '第一卷剧情链 · 探索与公平解谜体系'}
           </div>
           <h1 className="font-serif-title text-2xl font-bold text-[#F5EFE3] mt-1">
-            {subTab === 'vol10'
-              ? '古迹探索 · 第十卷《堤坝彼岸·终极古地》'
+            {subTab === 'vol11'
+              ? '古迹探索 · 第十一卷《上苍之上》'
+              : subTab === 'vol10'
+                ? '古迹探索 · 第十卷《堤坝彼岸·终极古地》'
               : subTab === 'vol9'
                 ? '古迹探索 · 第九卷《界海·万界沉浮》'
                 : subTab === 'vol8_burial'
@@ -774,6 +805,22 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
             }`}
           >
             第十卷《终极古地》
+          </button>
+          <button
+            type="button"
+            data-testid="exploration-tab-vol11"
+            onClick={() => {
+              setSubTab('vol11');
+              setSelectedMapId(VOLUME11_MAIN_MAP_CHAIN[0]);
+              setActivePuzzleId(null);
+            }}
+            className={`px-3 py-1.5 text-xs rounded-xs border transition-colors cursor-pointer ${
+              subTab === 'vol11'
+                ? 'bg-[#E5DCF8] text-[#140E22] font-semibold border-[#C8B2F5]'
+                : 'bg-[#171324] text-[#DFD3FA] border-[#B496EC]/45 hover:text-[#FAF7FF]'
+            }`}
+          >
+            第十一卷《上苍之上》
           </button>
           <button
             type="button"
@@ -1068,8 +1115,10 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
           <section className="p-4 bg-[#151921] border border-[#C9A96E]/20 rounded-xs space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-serif-title text-sm font-bold text-[#E2C896]">
-                {subTab === 'vol10'
-                  ? '第十卷《堤坝彼岸·终极古地》十三处域外路线（堤坝彼岸五区 → 黑暗之地四域 → 终极古地四境 · 上苍通道保持严封）'
+                {subTab === 'vol11'
+                  ? '第十一卷《上苍之上》十七处探索路线（白玉锚界台 → 五篇十六域 · 受限参照区不开放常规探索）'
+                  : subTab === 'vol10'
+                    ? '第十卷《堤坝彼岸·终极古地》十三处域外路线（堤坝彼岸五区 → 黑暗之地四域 → 终极古地四境 · 上苍通道保持严封）'
                   : subTab === 'vol9'
                     ? '第九卷《界海·万界沉浮》十大海域路线（筹备港 → 初始航道 → 六大破碎世界 → 接引古殿 → 黑潮海域 → 堤坝前沿）'
                     : subTab === 'vol8_burial'
