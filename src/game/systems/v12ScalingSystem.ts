@@ -1,5 +1,8 @@
 import { ITEMS, RARITY_META } from '../data/items';
 import {
+  resolveVerifiedV12AnlanState,
+  sanitizeValidV12SageMarks,
+  sanitizeValidV12TenFiendIds,
   VOLUME12_ANCESTOR_BOSS_IDS,
   VOLUME12_DAO_TRACE_MAX,
   VOLUME12_R29_CANONICAL_STAGES,
@@ -8,6 +11,7 @@ import {
   Volume12R29CanonicalStageDef,
 } from '../data/volume12WorldData';
 import {
+  EquipmentAffix,
   GameState,
   ItemDefinition,
   MonsterDefinition,
@@ -62,6 +66,76 @@ export interface EffectiveRealmDisplayInfo {
 
 const VALID_JIDAO_SUBS: ReadonlySet<string> = new Set(['initial', 'steady', 'deep']);
 const VALID_XIANDI_SUBS: ReadonlySet<string> = new Set(['entry', 'refined', 'peak']);
+
+const VALID_EQUIPMENT_AFFIX_STAT_LIST: readonly EquipmentAffix['stat'][] = [
+  'atk',
+  'def',
+  'maxHp',
+  'critRate',
+  'critDmg',
+  'dodgeRate',
+  'attackSpeed',
+  'strength',
+  'constitution',
+  'agility',
+  'boneRoot',
+  'comprehension',
+  'metalDmg',
+  'woodDmg',
+  'waterDmg',
+  'fireDmg',
+  'earthDmg',
+  'metalRes',
+  'woodRes',
+  'waterRes',
+  'fireRes',
+  'earthRes',
+  'swordQiDmg',
+  'comboRate',
+  'armorPen',
+  'executeDmg',
+  'dmgReduction',
+  'counterDmg',
+  'moveSpeed',
+  'qiRegen',
+  'spellCrit',
+  'elementPen',
+] as const;
+
+export const VALID_EQUIPMENT_AFFIX_STAT_SET: ReadonlySet<string> = new Set(
+  VALID_EQUIPMENT_AFFIX_STAT_LIST
+);
+
+export function isV12GearSlotCompatible(
+  defSlot: string | undefined,
+  equippedSlotKey: string
+): boolean {
+  if (!defSlot) return false;
+  if (defSlot === equippedSlotKey) return true;
+  const isRingDef = defSlot === 'ring' || defSlot.startsWith('ring');
+  const isRingSlot = /^ring[1-6]$/.test(equippedSlotKey);
+  return isRingDef && isRingSlot;
+}
+
+export function countValidEquipmentAffixes(rawAffixes: unknown): number {
+  if (!Array.isArray(rawAffixes)) return 0;
+  let count = 0;
+  for (const af of rawAffixes) {
+    if (
+      af &&
+      typeof af === 'object' &&
+      typeof (af as EquipmentAffix).stat === 'string' &&
+      VALID_EQUIPMENT_AFFIX_STAT_SET.has((af as EquipmentAffix).stat) &&
+      typeof (af as EquipmentAffix).value === 'number' &&
+      Number.isFinite((af as EquipmentAffix).value) &&
+      (af as EquipmentAffix).value > 0
+    ) {
+      count += 1;
+      if (count >= 4) break;
+    }
+  }
+  return count;
+}
 
 export function resolveV12CanonicalStageDef(state: GameState): {
   stageDef: Volume12R29CanonicalStageDef;
@@ -150,7 +224,7 @@ export function resolveItemV12GearTier(def: ItemDefinition | undefined): 0 | 1 |
 /**
  * B2-03: M_gear strictly computed from real equipped gear, enhancement maturity, rarity refinement,
  * affix completeness, and offensive/defensive/accessory slot coverage. Bounded [1.0, 12.5].
- * Cannot be faked via item count or name strings, and avoids repeating flat equipment baseStats.
+ * Hardened (H04): verifies def.slot compatibility (including ring1..6) and individual affix validity.
  */
 export function evaluateV12GearMultiplier(state: GameState): V12GearMultiplierResult {
   if (!isModEnabled(state, 'perfect_zhetian') || state.realmIndex !== 29 || !state.volume12?.enteredAt) {
@@ -167,6 +241,7 @@ export function evaluateV12GearMultiplier(state: GameState): V12GearMultiplierRe
     if (!eq) continue;
     const def = ITEMS[eq.itemId];
     if (!def || def.category !== 'equipment') continue;
+    if (!isV12GearSlotCompatible(def.slot, slotKey)) continue;
     if (def.modId && !isModEnabled(state, def.modId)) continue;
 
     const v12Tier = resolveItemV12GearTier(def);
@@ -191,7 +266,7 @@ export function evaluateV12GearMultiplier(state: GameState): V12GearMultiplierRe
     const enhMaturity = Math.min(1.0, 0.35 + enhLevel * 0.0435);
     const rarityMult = RARITY_META[eq.rarity]?.statMult ?? 1.0;
     const rarityMaturity = Math.max(0.25, Math.min(1.0, rarityMult / 2.8));
-    const affixCount = Math.min(4, Array.isArray(eq.affixes) ? eq.affixes.length : 0);
+    const affixCount = countValidEquipmentAffixes(eq.affixes);
     const affixMaturity = 0.65 + (affixCount / 4) * 0.35;
 
     totalWeightedScore += baseSlotWeight * enhMaturity * rarityMaturity * affixMaturity;
@@ -219,8 +294,10 @@ export function evaluateV12GearMultiplier(state: GameState): V12GearMultiplierRe
 }
 
 /**
- * B2-04: M_sys strictly computed from verified Volume 12 internal systems WITHOUT duplicating V11
- * and WITHOUT assuming Batch 3 unimplemented systems (authority/research/corruption) are finished.
+ * B2-04 & H02/H03: M_sys strictly computed from verified Volume 12 internal systems:
+ * - tenFiendsDefeated intersected against VOLUME12_TEN_FIEND_IDS
+ * - sageMarks intersected against VOLUME12_SAGE_MARK_LABELS
+ * - anlanState corroborated by plotFlags / defeatedBosses (fail-closed)
  * Additive internal ceiling: 1.0 + (0.12 + 0.15 + 0.11 + 0.12 + 0.12) = 1.62.
  */
 export function evaluateV12SysMultiplier(state: GameState): V12SysMultiplierResult {
@@ -239,18 +316,22 @@ export function evaluateV12SysMultiplier(state: GameState): V12SysMultiplierResu
     (v12.completedChannels.fourPoles ? 1 : 0);
   const channels = Number((channelCount * 0.04).toFixed(4)); // max 0.12
 
-  const tenFiendsCount = Math.min(10, new Set(v12.tenFiendsDefeated).size);
+  const tenFiendsCount = Math.min(10, sanitizeValidV12TenFiendIds(v12.tenFiendsDefeated).length);
   const tenFiends = Number((tenFiendsCount * 0.015).toFixed(4)); // max 0.15
 
+  const verifiedAnlan = resolveVerifiedV12AnlanState(v12.anlanState, {
+    plotFlags: state.lore?.plotFlags,
+    defeatedBosses: state.defeatedBosses,
+  });
   const anlan = Number(
     (
-      (v12.anlanState.xiandiDefeated ? 0.03 : 0) +
-      (v12.anlanState.jidaoDefeated ? 0.04 : 0) +
-      (v12.anlanState.altarProtectorCleared ? 0.04 : 0)
+      (verifiedAnlan.xiandiDefeated ? 0.03 : 0) +
+      (verifiedAnlan.jidaoDefeated ? 0.04 : 0) +
+      (verifiedAnlan.altarProtectorCleared ? 0.04 : 0)
     ).toFixed(4)
   ); // max 0.11
 
-  const sageMarkCount = Math.min(6, new Set(v12.sageMarks).size);
+  const sageMarkCount = Math.min(6, sanitizeValidV12SageMarks(v12.sageMarks).length);
   const sageMarks = Number((sageMarkCount * 0.02).toFixed(4)); // max 0.12
 
   const safeTrace = Math.max(0, Math.min(VOLUME12_DAO_TRACE_MAX, Number(v12.daoTraceInsight) || 0));
@@ -374,7 +455,7 @@ export function evaluateV12CombatMechFactor(
     offenseMult = Math.min(1.2, offenseMult + 0.08);
     defenseTakenMult = Math.max(0.8, defenseTakenMult - 0.04);
   }
-  if (v12.sageMarks.length >= 3) {
+  if (sanitizeValidV12SageMarks(v12.sageMarks).length >= 3) {
     offenseMult = Math.min(1.2, offenseMult + 0.03);
   }
 

@@ -800,7 +800,12 @@ function parsePlainSaveJsonDetailed(raw: string): ParsedSaveDetailed | ParsedSav
         : undefined,
       volume12:
         mergedEnabledMods.perfect_zhetian && data.volume12
-          ? cloneVolume12State(data.volume12 as GameState['volume12'])
+          ? cloneVolume12State(data.volume12 as GameState['volume12'], {
+              plotFlags: Array.isArray(rawLore?.plotFlags) ? rawLore.plotFlags : [],
+              defeatedBosses: Array.isArray(data.defeatedBosses)
+                ? (data.defeatedBosses as string[])
+                : [],
+            })
           : undefined,
       combatBuild: rawCombatBuild
         ? {

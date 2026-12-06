@@ -12,6 +12,7 @@ import {
   VOLUME12_ANCESTOR_BOSS_IDS,
   VOLUME12_R29_CANONICAL_STAGES,
   VOLUME12_R29_MULTIPLIER_CEILINGS,
+  VOLUME12_SAGE_MARK_LABELS,
   VOLUME12_TEN_FIEND_IDS,
   VOLUME12_XIANDI_INTERNAL_SUBSTAGES,
 } from './data/volume12WorldData';
@@ -164,10 +165,13 @@ describe('Stage XII-REALM-IMPLEMENT-01-B2: R29 Breakthrough, M_panel, V11 Anti-C
     grantPlotFlag(state, 'flag_v12_ch3_channel_complete');
     state.volume12!.completedChannels = { soulRiver: true, emperorTomb: true, fourPoles: true };
     state.volume12!.tenFiendsDefeated = [...VOLUME12_TEN_FIEND_IDS];
+    grantPlotFlag(state, 'flag_v12_anlan_p1_defeated');
+    grantPlotFlag(state, 'flag_v12_jidao_anlan_defeated');
+    grantPlotFlag(state, 'flag_v12_altar_anlan_cleared');
     state.volume12!.anlanState.xiandiDefeated = true;
     state.volume12!.anlanState.jidaoDefeated = true;
     state.volume12!.anlanState.altarProtectorCleared = true;
-    state.volume12!.sageMarks = ['印记1', '印记2', '印记3', '印记4', '印记5', '印记6'];
+    state.volume12!.sageMarks = [...VOLUME12_SAGE_MARK_LABELS];
     for (const aid of VOLUME12_ANCESTOR_BOSS_IDS) {
       state.volume12!.ancestorsTracker[aid] = {
         suppressedCount: 1,
@@ -262,10 +266,13 @@ describe('Stage XII-REALM-IMPLEMENT-01-B2: R29 Breakthrough, M_panel, V11 Anti-C
     // System scaling strictly V12 internal sources (zero V11 overlap), maxes exactly at 1.62
     state.volume12!.completedChannels = { soulRiver: true, emperorTomb: true, fourPoles: true };
     state.volume12!.tenFiendsDefeated = [...VOLUME12_TEN_FIEND_IDS];
+    grantPlotFlag(state, 'flag_v12_anlan_p1_defeated');
+    grantPlotFlag(state, 'flag_v12_jidao_anlan_defeated');
+    grantPlotFlag(state, 'flag_v12_altar_anlan_cleared');
     state.volume12!.anlanState.xiandiDefeated = true;
     state.volume12!.anlanState.jidaoDefeated = true;
     state.volume12!.anlanState.altarProtectorCleared = true;
-    state.volume12!.sageMarks = ['1', '2', '3', '4', '5', '6'];
+    state.volume12!.sageMarks = [...VOLUME12_SAGE_MARK_LABELS];
     setV12DaoTraceInsight(state, 150);
     const sysRes = evaluateV12SysMultiplier(state);
     assert.equal(sysRes.mSys, VOLUME12_R29_MULTIPLIER_CEILINGS.M_SYS_MAX);

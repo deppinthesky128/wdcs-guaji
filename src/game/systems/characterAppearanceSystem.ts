@@ -136,7 +136,12 @@ export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPa
     seaOfRealms: cloneSeaOfRealmsState(state.seaOfRealms),
     ultimateAncientLand: cloneUltimateAncientLandState(state.ultimateAncientLand),
     aboveHeavens: state.aboveHeavens ? cloneAboveHeavensState(state.aboveHeavens) : undefined,
-    volume12: state.volume12 ? cloneVolume12State(state.volume12) : undefined,
+    volume12: state.volume12
+      ? cloneVolume12State(state.volume12, {
+          plotFlags: state.lore?.plotFlags,
+          defeatedBosses: state.defeatedBosses,
+        })
+      : undefined,
     modQuests,
     pityCounters: modPityCounters,
     modTalents,
@@ -385,7 +390,10 @@ export function toggleModPack(
     }
     state.aboveHeavens = cloneAboveHeavensState(bucket.aboveHeavens);
     if (bucket.volume12) {
-      state.volume12 = cloneVolume12State(bucket.volume12);
+      state.volume12 = cloneVolume12State(bucket.volume12, {
+        plotFlags: bucket.lore?.plotFlags,
+        defeatedBosses: state.defeatedBosses,
+      });
     }
     if (!state.pityCounters) state.pityCounters = {};
     for (const [key, count] of Object.entries(bucket.pityCounters ?? {})) {

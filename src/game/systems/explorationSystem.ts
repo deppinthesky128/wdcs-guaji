@@ -54,7 +54,7 @@ import {
 import { getDisplayItem, getDisplayMap, getDisplayMonster, isModEnabled } from './modSystem';
 import { grantPlotFlag } from './plotProgressSystem';
 import { appendLog, notifyQuestEvent, syncUnlockedMaps } from './questSystem';
-import { computeDerivedStats } from './statsSystem';
+import { computeDerivedStats, computeV11UnamplifiedStatsForExplore } from './statsSystem';
 import { syncTenFiendsProgress } from './tenFiendsSystem';
 import { syncUpperRealmProgress } from './upperRealmSystem';
 import { ensureVolume12State } from './volume12System';
@@ -702,6 +702,9 @@ function grantExplorationRewards(
     parts.push(`修为 +${rewards.cultivationXp}`);
   }
   const srcNode = EXPLORATION_NODE_MAP[sourceNodeId];
+  const srcPuzzle = EXPLORATION_PUZZLES[sourceNodeId];
+  const rewardMapId = srcNode?.mapId ?? srcPuzzle?.mapId;
+  const isV12ExploreTarget = Boolean(rewardMapId?.startsWith('xii_'));
   const isRepeatableSrc = Boolean(srcNode?.repeatable || srcNode?.category === 'repeatable');
   if (
     !isRepeatableSrc &&
@@ -709,7 +712,9 @@ function grantExplorationRewards(
     rewards.randomStatBonusPct > 0 &&
     isModEnabled(state, 'perfect_zhetian')
   ) {
-    const currentStats = computeDerivedStats(state);
+    const currentStats = isV12ExploreTarget
+      ? computeDerivedStats(state)
+      : computeV11UnamplifiedStatsForExplore(state);
     const pool: readonly ('atk' | 'def' | 'maxHp')[] = ['atk', 'def', 'maxHp'];
     const rawRoll = rng();
     const safeRoll =
@@ -724,7 +729,7 @@ function grantExplorationRewards(
         (Number.isFinite(currentVal) && currentVal > 0 ? currentVal : 0) * rewards.randomStatBonusPct
       )
     );
-    if (srcNode?.mapId?.startsWith('xii_')) {
+    if (isV12ExploreTarget) {
       const v12 = ensureVolume12State(state);
       if (!v12.v12ExploreStatBonuses) {
         v12.v12ExploreStatBonuses = { atk: 0, def: 0, maxHp: 0 };

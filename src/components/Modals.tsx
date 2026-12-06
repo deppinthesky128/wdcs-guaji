@@ -236,7 +236,7 @@ export const PauseModal: React.FC<{
       <div className="grid grid-cols-3 gap-2 text-center font-num text-xs">
         <div className="p-2.5 bg-[#1A1F29] rounded-xs">
           <div className="text-[#8E8677] text-[10px]">境界</div>
-          <div className="text-[#E2C896] font-semibold truncate mt-0.5">{realmName}</div>
+          <div data-testid="pause-modal-realm" className="text-[#E2C896] font-semibold truncate mt-0.5">{realmName}</div>
         </div>
         <div className="p-2.5 bg-[#1A1F29] rounded-xs">
           <div className="text-[#8E8677] text-[10px]">战力</div>

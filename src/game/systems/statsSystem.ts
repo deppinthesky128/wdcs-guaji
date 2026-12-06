@@ -1037,6 +1037,66 @@ export function computeR29EntryV11Delta(state: GameState): {
   };
 }
 
+/**
+ * H01 (AUD-01): Returns V11-compatible derived stats for pre-V12 exploration/puzzle percentage rewards
+ * without multiplying by V12 M_panel or including v12ExploreStatBonuses.
+ */
+export function computeV11UnamplifiedStatsForExplore(state: GameState): DerivedStats {
+  const v12Mults = evaluateV12PanelMultipliers(state);
+  if (!v12Mults.active) {
+    return computeDerivedStatsCore(state);
+  }
+
+  const coreNoV11 = computeDerivedStatsCore(state, {
+    excludeV11Step10i: true,
+    excludeV12Step: true,
+  });
+
+  const snap = state.volume12?.v11BaselineSnapshot;
+  const hasValidSnapshot = Boolean(
+    snap &&
+      snap.capturedAtR29Tier0 === true &&
+      snap.source === 'r29_bare_panel_anchor' &&
+      Number.isFinite(snap.fixedAtkDelta) &&
+      snap.fixedAtkDelta >= 0 &&
+      Number.isFinite(snap.fixedDefDelta) &&
+      snap.fixedDefDelta >= 0 &&
+      Number.isFinite(snap.fixedMaxHpDelta) &&
+      snap.fixedMaxHpDelta >= 0
+  );
+
+  const snapAtk = hasValidSnapshot ? Math.floor(snap!.fixedAtkDelta) : 0;
+  const snapDef = hasValidSnapshot ? Math.floor(snap!.fixedDefDelta) : 0;
+  const snapMaxHp = hasValidSnapshot ? Math.floor(snap!.fixedMaxHpDelta) : 0;
+
+  const xiBag = state.aboveHeavens?.xiExploreStatBonuses;
+  const xiAtk =
+    xiBag && typeof xiBag.atk === 'number' && Number.isFinite(xiBag.atk) && xiBag.atk > 0
+      ? Math.floor(xiBag.atk)
+      : 0;
+  const xiDef =
+    xiBag && typeof xiBag.def === 'number' && Number.isFinite(xiBag.def) && xiBag.def > 0
+      ? Math.floor(xiBag.def)
+      : 0;
+  const xiMaxHp =
+    xiBag && typeof xiBag.maxHp === 'number' && Number.isFinite(xiBag.maxHp) && xiBag.maxHp > 0
+      ? Math.floor(xiBag.maxHp)
+      : 0;
+
+  const atk = Math.max(1, coreNoV11.atk + snapAtk + xiAtk);
+  const def = Math.max(0, coreNoV11.def + snapDef + xiDef);
+  const maxHp = Math.max(1, coreNoV11.maxHp + snapMaxHp + xiMaxHp);
+  const combatPower = Math.max(1, Math.round(atk * 1.8 + def * 1.2 + maxHp * 0.2));
+
+  return {
+    ...coreNoV11,
+    atk,
+    def,
+    maxHp,
+    combatPower,
+  };
+}
+
 export function computeDerivedStats(state: GameState): DerivedStats {
   const v12Mults = evaluateV12PanelMultipliers(state);
   if (!v12Mults.active) {

@@ -404,7 +404,9 @@ export function migrateModSaveBucket(bucket: ModPackSaveBucket): ModPackSaveBuck
     next.aboveHeavens = cloneAboveHeavensState(next.aboveHeavens);
   }
   if (next.volume12) {
-    next.volume12 = cloneVolume12State(next.volume12);
+    next.volume12 = cloneVolume12State(next.volume12, {
+      plotFlags: next.lore?.plotFlags,
+    });
   }
 
   if (next.aboveHeavens) {
@@ -445,7 +447,10 @@ export function migrateGameStateModSchema(state: GameState): void {
         !state.aboveHeavens || state.aboveHeavens.xiNormalExplorationRounds === undefined;
       state.aboveHeavens = cloneAboveHeavensState(state.aboveHeavens);
       if (state.volume12) {
-        state.volume12 = cloneVolume12State(state.volume12);
+        state.volume12 = cloneVolume12State(state.volume12, {
+          plotFlags: state.lore?.plotFlags,
+          defeatedBosses: state.defeatedBosses,
+        });
       }
       const knownIds = new Set<string>([
         ...(state.codex?.items ?? []),

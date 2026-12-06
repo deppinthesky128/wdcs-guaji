@@ -484,6 +484,105 @@ export const VOLUME12_TEN_FIEND_IDS = [
   'v12_boss_fiend_nine_leaf_grass',
 ] as const;
 
+export const VOLUME12_SAGE_MARK_FLAG_ENTRIES = [
+  ['flag_v12_sage_wushi_mark', '无始印记'],
+  ['flag_v12_sage_duande_mark', '段德印记'],
+  ['flag_v12_sage_four_poles_mark', '四极地脉印记'],
+  ['flag_v12_sage_huang_mark', '荒天帝印记'],
+  ['flag_v12_sage_yefan_henren_mark', '叶凡·狠人印记'],
+  ['flag_v12_sage_diguan_shihao_mark', '帝关石昊印记'],
+] as const;
+
+export const VOLUME12_SAGE_MARK_LABELS = [
+  '无始印记',
+  '段德印记',
+  '四极地脉印记',
+  '荒天帝印记',
+  '叶凡·狠人印记',
+  '帝关石昊印记',
+] as const;
+
+export const VOLUME12_TEN_FIEND_ID_SET: ReadonlySet<string> = new Set(VOLUME12_TEN_FIEND_IDS);
+export const VOLUME12_SAGE_MARK_LABEL_SET: ReadonlySet<string> = new Set(VOLUME12_SAGE_MARK_LABELS);
+
+export function sanitizeValidV12TenFiendIds(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const item of raw) {
+    if (typeof item === 'string' && VOLUME12_TEN_FIEND_ID_SET.has(item) && !seen.has(item)) {
+      seen.add(item);
+      out.push(item);
+    }
+  }
+  return out;
+}
+
+export function sanitizeValidV12SageMarks(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const item of raw) {
+    if (typeof item === 'string' && VOLUME12_SAGE_MARK_LABEL_SET.has(item) && !seen.has(item)) {
+      seen.add(item);
+      out.push(item);
+    }
+  }
+  return out;
+}
+
+export interface Volume12AnlanEvidenceContext {
+  plotFlags?: readonly string[];
+  defeatedBosses?: readonly string[];
+}
+
+export function resolveVerifiedV12AnlanState(
+  rawAnlan: Partial<{
+    xiandiDefeated: boolean;
+    enteredMist: boolean;
+    jidaoDefeated: boolean;
+    darkMarkObtained: boolean;
+    altarProtectorCleared: boolean;
+  }> | null | undefined,
+  evidence?: Volume12AnlanEvidenceContext
+): {
+  xiandiDefeated: boolean;
+  enteredMist: boolean;
+  jidaoDefeated: boolean;
+  darkMarkObtained: boolean;
+  altarProtectorCleared: boolean;
+} {
+  if (!evidence) {
+    return {
+      xiandiDefeated: false,
+      enteredMist: false,
+      jidaoDefeated: false,
+      darkMarkObtained: false,
+      altarProtectorCleared: false,
+    };
+  }
+  const flags = Array.isArray(evidence.plotFlags) ? evidence.plotFlags : [];
+  const bosses = Array.isArray(evidence.defeatedBosses) ? evidence.defeatedBosses : [];
+
+  const hasP1Evidence =
+    flags.includes('flag_v12_anlan_p1_defeated') || bosses.includes('v12_boss_anlan_xiandi');
+  const hasMistEvidence = flags.includes('flag_v12_anlan_entered_mist') || hasP1Evidence;
+  const hasP2Evidence =
+    flags.includes('flag_v12_jidao_anlan_defeated') || bosses.includes('v12_boss_anlan_jidao');
+  const hasDarkMarkEvidence = flags.includes('flag_v12_anlan_dark_mark') || hasP2Evidence;
+  const hasAltarEvidence =
+    flags.includes('flag_v12_altar_anlan_cleared') ||
+    bosses.includes('v12_boss_anlan_altar_protector');
+
+  return {
+    xiandiDefeated: Boolean(rawAnlan?.xiandiDefeated && hasP1Evidence),
+    enteredMist: Boolean(rawAnlan?.enteredMist && hasMistEvidence),
+    jidaoDefeated: Boolean(rawAnlan?.jidaoDefeated && hasP2Evidence),
+    darkMarkObtained: Boolean(rawAnlan?.darkMarkObtained && hasDarkMarkEvidence),
+    altarProtectorCleared: Boolean(rawAnlan?.altarProtectorCleared && hasAltarEvidence),
+  };
+}
+
 export const VOLUME12_ANCESTOR_BOSS_IDS = [
   'v12_boss_ancestor_01_gaoyang',
   'v12_boss_ancestor_02_cangyuan',

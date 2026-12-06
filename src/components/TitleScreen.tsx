@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { TITLE_BG_IMAGE } from '../game/data/maps';
 import { getRealmByIndex } from '../game/data/realms';
+import { getEffectiveRealmDisplay } from '../game/systems/v12ScalingSystem';
 import {
   LegacyMigrationOverallStatus,
   SaveLoadStatus,
@@ -226,7 +227,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
     ? selectedEntry.inspection.backup.state
       ? {
           playerName: selectedEntry.inspection.backup.state.playerName,
-          realmName: getRealmByIndex(selectedEntry.inspection.backup.state.realmIndex).fullName,
+          realmName: getEffectiveRealmDisplay(selectedEntry.inspection.backup.state).fullName,
         }
       : null
     : backupPreview;
@@ -678,9 +679,11 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                     const isValid = st === 'VALID' || st === 'NEW_INITIALIZED';
                     const isMissing = st === 'MISSING';
                     const realmName =
-                      slot.meta.realmIndex !== null
-                        ? getRealmByIndex(slot.meta.realmIndex).fullName
-                        : null;
+                      slot.inspection.state
+                        ? getEffectiveRealmDisplay(slot.inspection.state).fullName
+                        : slot.meta.realmIndex !== null
+                          ? getRealmByIndex(slot.meta.realmIndex).fullName
+                          : null;
 
                     return (
                       <div
@@ -719,7 +722,10 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                               <span className="font-semibold text-[#F5EFE3] truncate">
                                 {slot.meta.displayName ?? slot.inspection.state.playerName}
                               </span>
-                              <span className="text-[#C9A96E] font-medium shrink-0">
+                              <span
+                                data-testid={`title-slot-realm-${slot.slotId}`}
+                                className="text-[#C9A96E] font-medium shrink-0"
+                              >
                                 {realmName ?? '炼体境'} · Lv.{slot.meta.playerLevel ?? slot.inspection.state.level}
                               </span>
                             </div>
@@ -796,8 +802,11 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                         </div>
                         <div className="flex justify-between">
                           <span className="text-[#8E8677]">当前境界</span>
-                          <span className="text-[#C9A96E] font-medium">
-                            {getRealmByIndex(selectedEntry.inspection.state.realmIndex).fullName}
+                          <span
+                            data-testid="title-selected-slot-realm"
+                            className="text-[#C9A96E] font-medium"
+                          >
+                            {getEffectiveRealmDisplay(selectedEntry.inspection.state).fullName}
                           </span>
                         </div>
                         <div className="flex justify-between font-num">

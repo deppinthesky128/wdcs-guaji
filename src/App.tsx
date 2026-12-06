@@ -314,6 +314,7 @@ import {
   attemptV12R29InternalBreakthrough,
   canTravelVolume12Map,
   enterVolume12,
+  getEffectiveRealmDisplay,
   purifyV12CorruptionSafely,
   resolveVolume12Ending,
   retreatAltarFinalBattle,
@@ -919,6 +920,7 @@ export default function App() {
 
   const stats = useMemo(() => computeDerivedStats(gameState), [gameState]);
   const currentRealm = getRealmByIndex(gameState.realmIndex);
+  const effectiveRealm = useMemo(() => getEffectiveRealmDisplay(gameState), [gameState]);
 
   useEffect(() => {
     if (
@@ -2955,9 +2957,12 @@ export default function App() {
       {/* Mobile Top Compact Status Bar (<= 56px, well within 15% mobile cap) */}
       <div className="lg:hidden sticky top-0 z-30 h-13 px-3 bg-[#11141A] border-b border-[#C9A96E]/20 flex items-center justify-between gap-2">
         <div className="min-w-0">
-          <div className="font-serif-title text-sm font-bold text-[#E2C896] truncate">
+          <div
+            data-testid="mobile-header-realm"
+            className="font-serif-title text-sm font-bold text-[#E2C896] truncate"
+          >
             {activeSlotId ? `[档${getSaveSlotIndex(activeSlotId)}] ` : ''}
-            {gameState.playerName} · {currentRealm.majorName}
+            {gameState.playerName} · {effectiveRealm.isR29V12Active ? effectiveRealm.fullName : currentRealm.majorName}
           </div>
           <div className="font-num text-[11px] text-[#A8A090]">
             HP {formatCompactCn(Math.round(gameState.currentHp))}/{formatCompactCn(stats.maxHp)} · 铜 {formatCompactCn(gameState.copper)}
@@ -4441,7 +4446,7 @@ export default function App() {
       {shellState === 'paused' && (
         <PauseModal
           combatPower={stats.combatPower}
-          realmName={currentRealm.fullName}
+          realmName={effectiveRealm.fullName}
           totalKills={gameState.statsTracker.totalKills}
           activeSlotLabel={
             activeSlotId ? `存档槽位 ${getSaveSlotIndex(activeSlotId)}` : null

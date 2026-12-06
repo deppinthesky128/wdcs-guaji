@@ -1,4 +1,7 @@
 import {
+  resolveVerifiedV12AnlanState,
+  sanitizeValidV12SageMarks,
+  sanitizeValidV12TenFiendIds,
   VOLUME12_ALL_MAP_IDS,
   VOLUME12_ALTAR_FINAL_MAP_ID,
   VOLUME12_ANCESTOR_BOSS_CATEGORY,
@@ -15,9 +18,11 @@ import {
   VOLUME12_R29_STAGE_BREAKTHROUGH_REQS,
   VOLUME12_RESEARCH_PCT_MAX,
   VOLUME12_RESEARCH_PCT_MIN,
+  VOLUME12_SAGE_MARK_FLAG_ENTRIES,
   VOLUME12_TEN_FIEND_IDS,
   VOLUME12_XIANDI_INTERNAL_SUBSTAGES,
   VOLUME12_XIANDI_SUBSTAGE_REQS,
+  Volume12AnlanEvidenceContext,
   Volume12R29BreakthroughReqSpec,
   Volume12R29CanonicalStageDef,
   Volume12R29TierConfigEntry,
@@ -214,7 +219,10 @@ function resolveCanonicalStageDef(
   return { stageDef: matched, jidaoSubStage: sub };
 }
 
-export function cloneVolume12State(src?: Partial<Volume12State>): Volume12State {
+export function cloneVolume12State(
+  src?: Partial<Volume12State>,
+  evidence?: Volume12AnlanEvidenceContext
+): Volume12State {
   const base = createDefaultVolume12State();
   if (!src) return base;
 
@@ -364,16 +372,8 @@ export function cloneVolume12State(src?: Partial<Volume12State>): Volume12State 
         ? Array.from(new Set(src.primordialResearch.studiedNodes.filter((x) => typeof x === 'string')))
         : [],
     },
-    anlanState: {
-      xiandiDefeated: Boolean(src.anlanState?.xiandiDefeated),
-      enteredMist: Boolean(src.anlanState?.enteredMist),
-      jidaoDefeated: Boolean(src.anlanState?.jidaoDefeated),
-      darkMarkObtained: Boolean(src.anlanState?.darkMarkObtained),
-      altarProtectorCleared: Boolean(src.anlanState?.altarProtectorCleared),
-    },
-    tenFiendsDefeated: Array.isArray(src.tenFiendsDefeated)
-      ? Array.from(new Set(src.tenFiendsDefeated.filter((x) => typeof x === 'string')))
-      : [],
+    anlanState: resolveVerifiedV12AnlanState(src.anlanState, evidence),
+    tenFiendsDefeated: sanitizeValidV12TenFiendIds(src.tenFiendsDefeated),
     ancestorsTracker,
     altarFinalBattle: {
       active: Boolean(rawBattle?.active),
@@ -403,9 +403,7 @@ export function cloneVolume12State(src?: Partial<Volume12State>): Volume12State 
     copperCoffinLordUnlockMode: 'or_beyond_jidao_or_v12_true_ending',
     v11BaselineSnapshot,
     v12BossCategoryKills,
-    sageMarks: Array.isArray(src.sageMarks)
-      ? Array.from(new Set(src.sageMarks.filter((x) => typeof x === 'string')))
-      : [],
+    sageMarks: sanitizeValidV12SageMarks(src.sageMarks),
     exploredMapIds: Array.isArray(src.exploredMapIds)
       ? Array.from(new Set(src.exploredMapIds.filter((x) => typeof x === 'string')))
       : [],
@@ -1114,7 +1112,7 @@ export function checkV12R29InternalBreakthrough(
 
   // 8. Ten Fiends
   if (req.minTenFiendsDefeated !== undefined) {
-    const count = new Set(v12.tenFiendsDefeated).size;
+    const count = sanitizeValidV12TenFiendIds(v12.tenFiendsDefeated).length;
     const met = count >= req.minTenFiendsDefeated;
     checklist.push({
       label: '古史十凶镇压',
@@ -1127,9 +1125,13 @@ export function checkV12R29InternalBreakthrough(
     }
   }
 
-  // 9. Anlan Milestones
+  // 9. Anlan Milestones (verified against plotFlags / defeatedBosses)
+  const verifiedAnlan = resolveVerifiedV12AnlanState(v12.anlanState, {
+    plotFlags: state.lore?.plotFlags,
+    defeatedBosses: state.defeatedBosses,
+  });
   if (req.requireAnlanXiandiDefeated) {
-    const met = v12.anlanState.xiandiDefeated;
+    const met = verifiedAnlan.xiandiDefeated;
     checklist.push({
       label: '击破一阶段仙帝安澜',
       met,
@@ -1139,7 +1141,7 @@ export function checkV12R29InternalBreakthrough(
     if (!met) unmetReasons.push('须先击破【一阶段 · 仙帝安澜】。');
   }
   if (req.requireAnlanJidaoDefeated) {
-    const met = v12.anlanState.jidaoDefeated;
+    const met = verifiedAnlan.jidaoDefeated;
     checklist.push({
       label: '镇压二阶段准祭道安澜',
       met,
@@ -1149,7 +1151,7 @@ export function checkV12R29InternalBreakthrough(
     if (!met) unmetReasons.push('须先镇压【二阶段 · 准祭道安澜】。');
   }
   if (req.requireAltarProtectorCleared) {
-    const met = v12.anlanState.altarProtectorCleared;
+    const met = verifiedAnlan.altarProtectorCleared;
     checklist.push({
       label: '扫清黑暗祭坛护道大阵',
       met,
@@ -1161,7 +1163,7 @@ export function checkV12R29InternalBreakthrough(
 
   // 10. Sage Marks
   if (req.minSageMarks !== undefined) {
-    const cnt = new Set(v12.sageMarks).size;
+    const cnt = sanitizeValidV12SageMarks(v12.sageMarks).length;
     const met = cnt >= req.minSageMarks;
     checklist.push({
       label: '先贤大道印记',
@@ -1503,8 +1505,10 @@ export function triggerAltarFinalBattle(
     return { ok: false, message: '请先前往【XII-24 原初终极祭坛】，再主动开启最终祭坛战斗。' };
   }
   const v12 = state.volume12;
+  v12.tenFiendsDefeated = sanitizeValidV12TenFiendIds(v12.tenFiendsDefeated);
+  v12.sageMarks = sanitizeValidV12SageMarks(v12.sageMarks);
   if (route === 'sages' && v12.sageMarks.length < 3) {
-    return { ok: false, message: '需集齐至少 3 枚先贤印记方可发动【路线B·借先贤之力】破局。' };
+    return { ok: false, message: '需集齐至少 3 枚合法先贤印记方可发动【路线B·借先贤之力】破局。' };
   }
 
   const breakWindow =
@@ -1704,19 +1708,17 @@ export function syncVolume12Progress(state: GameState): void {
   v12.primordialResearch.l1Fragments = getItemCount(state, 'mat_v12_primordial_l1_fragment');
   v12.primordialResearch.l2HighDensitySamples = getItemCount(state, 'mat_v12_primordial_l2_sample');
 
-  const markMap: [string, string][] = [
-    ['flag_v12_sage_wushi_mark', '无始印记'],
-    ['flag_v12_sage_duande_mark', '段德印记'],
-    ['flag_v12_sage_four_poles_mark', '四极地脉印记'],
-    ['flag_v12_sage_huang_mark', '荒天帝印记'],
-    ['flag_v12_sage_yefan_henren_mark', '叶凡·狠人印记'],
-    ['flag_v12_sage_diguan_shihao_mark', '帝关石昊印记'],
-  ];
-  for (const [fl, label] of markMap) {
+  v12.tenFiendsDefeated = sanitizeValidV12TenFiendIds(v12.tenFiendsDefeated);
+  v12.sageMarks = sanitizeValidV12SageMarks(v12.sageMarks);
+  for (const [fl, label] of VOLUME12_SAGE_MARK_FLAG_ENTRIES) {
     if (flags.includes(fl) && !v12.sageMarks.includes(label)) {
       v12.sageMarks.push(label);
     }
   }
+  v12.anlanState = resolveVerifiedV12AnlanState(v12.anlanState, {
+    plotFlags: flags,
+    defeatedBosses: state.defeatedBosses,
+  });
 
   for (const mId of VOLUME12_ALL_MAP_IDS) {
     if (state.unlockedMaps.includes(mId) && !v12.exploredMapIds.includes(mId)) {
