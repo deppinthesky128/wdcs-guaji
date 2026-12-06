@@ -1,10 +1,21 @@
 import {
   VOLUME12_ALL_MAP_IDS,
   VOLUME12_ALTAR_FINAL_MAP_ID,
+  VOLUME12_ANCESTOR_BOSS_CATEGORY,
   VOLUME12_ANCESTOR_BOSS_IDS,
+  VOLUME12_AUTHORITY_LEVELS,
+  VOLUME12_DAO_TRACE_MAX,
+  VOLUME12_DAO_TRACE_MIN,
+  VOLUME12_ENDING_RULES,
+  VOLUME12_HALF_JIDAO_MAX_LAYER,
+  VOLUME12_JIDAO_SUB_STAGES,
   VOLUME12_MAPS,
+  VOLUME12_R29_CANONICAL_STAGES,
   VOLUME12_R29_INTERNAL_TIERS,
+  VOLUME12_RESEARCH_PCT_MAX,
+  VOLUME12_RESEARCH_PCT_MIN,
   VOLUME12_TEN_FIEND_IDS,
+  Volume12R29CanonicalStageDef,
   Volume12R29TierConfigEntry,
 } from '../data/volume12WorldData';
 import { XI_COORDINATE_RESULT_ID } from '../data/aboveHeavensSystemsData';
@@ -12,11 +23,20 @@ import { ITEMS } from '../data/items';
 import { MAPS } from '../data/maps';
 import {
   GameState,
+  MonsterDefinition,
   Volume12AltarFinalBattleState,
   Volume12AncestorRecord,
+  Volume12AuthorityLevel,
+  Volume12BossCategory,
   Volume12EndingType,
+  Volume12JidaoSubStage,
   Volume12R29InternalTier,
+  Volume12R29StageId,
+  Volume12ResearchProgress,
+  Volume12ResearchTrackKey,
   Volume12State,
+  Volume12V11BaselineSnapshot,
+  Volume12XiandiInternalSubStage,
 } from '../types';
 import { getItemCount, removeItemFromInventory } from './inventorySystem';
 import { isModEnabled } from './modSystem';
@@ -27,6 +47,23 @@ export const V12_CORRUPTION_OFFLINE_CAP = 60;
 export const V12_CORRUPTION_BAD_ENDING_THRESHOLD = 95;
 export const V12_CORRUPTION_RESIST_CAP = 0.75;
 export const V12_ALTAR_NODE_MAX_HP = 9.0e28;
+
+const AUTHORITY_SET: ReadonlySet<string> = new Set(VOLUME12_AUTHORITY_LEVELS);
+const VALID_JIDAO_SUBSTAGES: ReadonlySet<string> = new Set(['initial', 'steady', 'deep']);
+const VALID_XIANDI_SUBSTAGES: ReadonlySet<string> = new Set(['entry', 'refined', 'peak']);
+const VALID_V12_BOSS_CATEGORIES: ReadonlySet<string> = new Set([
+  'v12_ancestor',
+  'v12_ten_fiend',
+  'v12_anlan',
+  'v12_netherworld',
+]);
+const VALID_V12_ENDINGS: ReadonlySet<string> = new Set([
+  'none',
+  'seal_darkness',
+  'shatter_origin',
+  'fall_ominous',
+  'corruption_ending',
+]);
 
 export function createDefaultAltarFinalBattleState(): Volume12AltarFinalBattleState {
   return {
@@ -44,6 +81,8 @@ export function createDefaultAltarFinalBattleState(): Volume12AltarFinalBattleSt
     ancestorsTerminated: false,
     retreatCount: 0,
     triggeredAt: null,
+    tenAncestorsDefeatedInFinal: false,
+    playerDeliveredFinalShatter: false,
   };
 }
 
@@ -51,6 +90,17 @@ export function createDefaultVolume12State(): Volume12State {
   return {
     enteredAt: null,
     r29InternalTier: 0,
+    r29StageId: 'r29_xiandi_internal',
+    xiandiInternalSubStage: 'entry',
+    jidaoSubStage: 'none',
+    daoTraceInsight: 0,
+    daoTraceSourcesRecorded: [],
+    authorityLevel: 'P0',
+    researchProgress: {
+      consciousnessPct: 0,
+      primordialPct: 0,
+      revivalPct: 0,
+    },
     completedChannels: {
       soulRiver: false,
       emperorTomb: false,
@@ -79,7 +129,13 @@ export function createDefaultVolume12State(): Volume12State {
     ancestorsTracker: {},
     altarFinalBattle: createDefaultAltarFinalBattleState(),
     endingReached: 'none',
+    endingHistory: [],
+    endingLocked: false,
+    badEndingLockedReason: null,
     copperCoffinLordPrereqUnlocked: false,
+    copperCoffinLordUnlockMode: 'or_beyond_jidao_or_v12_true_ending',
+    v11BaselineSnapshot: null,
+    v12BossCategoryKills: {},
     sageMarks: [],
     exploredMapIds: [],
     v12ExploreStatBonuses: { atk: 0, def: 0, maxHp: 0 },
@@ -88,6 +144,66 @@ export function createDefaultVolume12State(): Volume12State {
     lastActionNote: '循第十一卷【诡异高原空间坐标】可并行开辟魂河、天帝葬坑与四极浮土三条主通道。',
     logs: [],
   };
+}
+
+export function normalizeV12DaoTraceInsight(value: unknown): number {
+  const num = Number(value);
+  if (!Number.isFinite(num) || num <= VOLUME12_DAO_TRACE_MIN) {
+    return VOLUME12_DAO_TRACE_MIN;
+  }
+  if (num >= VOLUME12_DAO_TRACE_MAX) {
+    return VOLUME12_DAO_TRACE_MAX;
+  }
+  return Math.floor(num);
+}
+
+export function normalizeV12ResearchPct(value: unknown): number {
+  const num = Number(value);
+  if (!Number.isFinite(num) || num <= VOLUME12_RESEARCH_PCT_MIN) {
+    return VOLUME12_RESEARCH_PCT_MIN;
+  }
+  if (num >= VOLUME12_RESEARCH_PCT_MAX) {
+    return VOLUME12_RESEARCH_PCT_MAX;
+  }
+  return Number(num.toFixed(4));
+}
+
+export function isValidV12AuthorityLevel(value: unknown): value is Volume12AuthorityLevel {
+  return typeof value === 'string' && AUTHORITY_SET.has(value);
+}
+
+export function normalizeV12AuthorityLevel(value: unknown): Volume12AuthorityLevel {
+  return isValidV12AuthorityLevel(value) ? value : 'P0';
+}
+
+function resolveCanonicalStageDef(
+  tier: Volume12R29InternalTier,
+  rawJidaoSubStage: unknown,
+  rawStageId?: unknown
+): { stageDef: Volume12R29CanonicalStageDef; jidaoSubStage: Volume12JidaoSubStage } {
+  if (tier < 10) {
+    const matched =
+      VOLUME12_R29_CANONICAL_STAGES.find((entry) => entry.tier === tier) ??
+      VOLUME12_R29_CANONICAL_STAGES[0];
+    return { stageDef: matched, jidaoSubStage: 'none' };
+  }
+
+  let sub: Exclude<Volume12JidaoSubStage, 'none'> = 'initial';
+  if (typeof rawJidaoSubStage === 'string' && VALID_JIDAO_SUBSTAGES.has(rawJidaoSubStage)) {
+    sub = rawJidaoSubStage as Exclude<Volume12JidaoSubStage, 'none'>;
+  } else if (typeof rawStageId === 'string') {
+    const byId = VOLUME12_R29_CANONICAL_STAGES.find(
+      (entry) => entry.id === rawStageId && entry.tier === 10
+    );
+    if (byId && byId.jidaoSubStage !== 'none') {
+      sub = byId.jidaoSubStage;
+    }
+  }
+  const matched =
+    VOLUME12_R29_CANONICAL_STAGES.find(
+      (entry) => entry.tier === 10 && entry.jidaoSubStage === sub
+    ) ?? VOLUME12_R29_CANONICAL_STAGES[10];
+  return { stageDef: matched, jidaoSubStage: sub };
 }
 
 export function cloneVolume12State(src?: Partial<Volume12State>): Volume12State {
@@ -112,6 +228,80 @@ export function cloneVolume12State(src?: Partial<Volume12State>): Volume12State 
     Number.isInteger(rawTier) && rawTier >= 0 && rawTier <= 10 ? rawTier : 0
   ) as Volume12R29InternalTier;
 
+  const { stageDef, jidaoSubStage } = resolveCanonicalStageDef(
+    r29InternalTier,
+    src.jidaoSubStage,
+    src.r29StageId
+  );
+
+  const xiandiInternalSubStage: Volume12XiandiInternalSubStage =
+    typeof src.xiandiInternalSubStage === 'string' && VALID_XIANDI_SUBSTAGES.has(src.xiandiInternalSubStage)
+      ? (src.xiandiInternalSubStage as Volume12XiandiInternalSubStage)
+      : 'entry';
+
+  const rawResearch = src.researchProgress;
+  const lockedFloorNum = Number(rawResearch?.lockedBeforeJidaoPctFloor);
+  const researchProgress: Volume12ResearchProgress = {
+    consciousnessPct: normalizeV12ResearchPct(rawResearch?.consciousnessPct),
+    primordialPct: normalizeV12ResearchPct(rawResearch?.primordialPct),
+    revivalPct: normalizeV12ResearchPct(rawResearch?.revivalPct),
+    ...(rawResearch &&
+    rawResearch.lockedBeforeJidaoPctFloor !== undefined &&
+    Number.isFinite(lockedFloorNum)
+      ? { lockedBeforeJidaoPctFloor: normalizeV12ResearchPct(lockedFloorNum) }
+      : {}),
+  };
+
+  const endingReached: Volume12EndingType =
+    typeof src.endingReached === 'string' && VALID_V12_ENDINGS.has(src.endingReached)
+      ? (src.endingReached as Volume12EndingType)
+      : 'none';
+
+  const rawHistory = Array.isArray(src.endingHistory)
+    ? src.endingHistory.filter(
+        (e): e is Volume12EndingType =>
+          typeof e === 'string' && VALID_V12_ENDINGS.has(e) && e !== 'none'
+      )
+    : [];
+  const endingHistory: Volume12EndingType[] = Array.from(new Set(rawHistory));
+  if (endingReached !== 'none' && !endingHistory.includes(endingReached)) {
+    endingHistory.push(endingReached);
+  }
+  const endingLocked =
+    Boolean(src.endingLocked) ||
+    endingReached === 'shatter_origin' ||
+    endingReached === 'corruption_ending' ||
+    endingReached === 'fall_ominous';
+
+  const rawSnap = src.v11BaselineSnapshot;
+  const v11BaselineSnapshot: Volume12V11BaselineSnapshot | null =
+    rawSnap && typeof rawSnap === 'object'
+      ? {
+          capturedAtR29Tier0: Boolean(rawSnap.capturedAtR29Tier0),
+          fixedAtkDelta: Number.isFinite(Number(rawSnap.fixedAtkDelta))
+            ? Math.max(0, Number(rawSnap.fixedAtkDelta))
+            : 0,
+          fixedDefDelta: Number.isFinite(Number(rawSnap.fixedDefDelta))
+            ? Math.max(0, Number(rawSnap.fixedDefDelta))
+            : 0,
+          fixedMaxHpDelta: Number.isFinite(Number(rawSnap.fixedMaxHpDelta))
+            ? Math.max(0, Number(rawSnap.fixedMaxHpDelta))
+            : 0,
+          source: 'r29_bare_panel_anchor',
+        }
+      : null;
+
+  const v12BossCategoryKills: Partial<Record<Volume12BossCategory, number>> = {};
+  if (src.v12BossCategoryKills && typeof src.v12BossCategoryKills === 'object') {
+    for (const [cat, cnt] of Object.entries(src.v12BossCategoryKills)) {
+      if (VALID_V12_BOSS_CATEGORIES.has(cat)) {
+        const n = Number(cnt);
+        v12BossCategoryKills[cat as Volume12BossCategory] =
+          Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+      }
+    }
+  }
+
   const rawBattle = src.altarFinalBattle;
   const nodesRemaining: [boolean, boolean, boolean, boolean] = Array.isArray(rawBattle?.nodesRemaining) &&
     rawBattle.nodesRemaining.length === 4
@@ -135,6 +325,15 @@ export function cloneVolume12State(src?: Partial<Volume12State>): Volume12State 
   return {
     enteredAt: typeof src.enteredAt === 'number' && Number.isFinite(src.enteredAt) ? src.enteredAt : null,
     r29InternalTier,
+    r29StageId: stageDef.id,
+    xiandiInternalSubStage,
+    jidaoSubStage,
+    daoTraceInsight: normalizeV12DaoTraceInsight(src.daoTraceInsight),
+    daoTraceSourcesRecorded: Array.isArray(src.daoTraceSourcesRecorded)
+      ? Array.from(new Set(src.daoTraceSourcesRecorded.filter((x) => typeof x === 'string')))
+      : [],
+    authorityLevel: normalizeV12AuthorityLevel(src.authorityLevel),
+    researchProgress,
     completedChannels: {
       soulRiver: Boolean(src.completedChannels?.soulRiver),
       emperorTomb: Boolean(src.completedChannels?.emperorTomb),
@@ -185,14 +384,17 @@ export function cloneVolume12State(src?: Partial<Volume12State>): Volume12State 
         typeof rawBattle?.previousSafeReturnMapId === 'string'
           ? rawBattle.previousSafeReturnMapId
           : undefined,
+      tenAncestorsDefeatedInFinal: Boolean(rawBattle?.tenAncestorsDefeatedInFinal),
+      playerDeliveredFinalShatter: Boolean(rawBattle?.playerDeliveredFinalShatter),
     },
-    endingReached:
-      src.endingReached === 'seal_darkness' ||
-      src.endingReached === 'shatter_origin' ||
-      src.endingReached === 'fall_ominous'
-        ? src.endingReached
-        : 'none',
+    endingReached,
+    endingHistory,
+    endingLocked,
+    badEndingLockedReason: typeof src.badEndingLockedReason === 'string' ? src.badEndingLockedReason : null,
     copperCoffinLordPrereqUnlocked: Boolean(src.copperCoffinLordPrereqUnlocked),
+    copperCoffinLordUnlockMode: 'or_beyond_jidao_or_v12_true_ending',
+    v11BaselineSnapshot,
+    v12BossCategoryKills,
     sageMarks: Array.isArray(src.sageMarks)
       ? Array.from(new Set(src.sageMarks.filter((x) => typeof x === 'string')))
       : [],
@@ -377,6 +579,250 @@ export function getR29InternalTierAdvanceReadiness(): {
     ready: false,
     frozen: false,
     reason: '半步祭道九重具体突破条件待主策划正式定稿，本阶段仅保留 R29 内部只读层级接口。',
+  };
+}
+
+// =========================================================================
+// Batch 1: Foundation Data Validators, Boundaries & Compatibility Helpers
+// =========================================================================
+
+export function getCanonicalV12R29StageInfo(state: GameState): Volume12R29CanonicalStageDef {
+  const v12 = state.volume12;
+  if (!v12) {
+    return VOLUME12_R29_CANONICAL_STAGES[0];
+  }
+  const { stageDef } = resolveCanonicalStageDef(
+    v12.r29InternalTier,
+    v12.jidaoSubStage,
+    v12.r29StageId
+  );
+  return stageDef;
+}
+
+/** Resolves R29 stage ONLY from structured canonical fields — explicitly ignores display strings */
+export function resolveV12R29StageFromStructuredInput(input: {
+  r29StageId?: unknown;
+  r29InternalTier?: unknown;
+  jidaoSubStage?: unknown;
+  displayLabel?: string;
+}): Volume12R29CanonicalStageDef {
+  void input.displayLabel;
+  const rawTier = Number(input.r29InternalTier);
+  const tier = (
+    Number.isInteger(rawTier) && rawTier >= 0 && rawTier <= 10 ? rawTier : 0
+  ) as Volume12R29InternalTier;
+  return resolveCanonicalStageDef(tier, input.jidaoSubStage, input.r29StageId).stageDef;
+}
+
+export function validateHalfStepJidaoLayer(layer: unknown): {
+  ok: boolean;
+  layer?: number;
+  reason?: string;
+} {
+  const num = Number(layer);
+  if (!Number.isInteger(num) || num < 1 || num > VOLUME12_HALF_JIDAO_MAX_LAYER) {
+    return {
+      ok: false,
+      reason: `半步祭道层级必须在 1 至 ${VOLUME12_HALF_JIDAO_MAX_LAYER} 之间，不存在第十重或非法层数。`,
+    };
+  }
+  return { ok: true, layer: num };
+}
+
+export function validateV12R29StageTransition(
+  fromStageId: Volume12R29StageId,
+  toStageId: Volume12R29StageId
+): { ok: boolean; reason?: string } {
+  const fromDef = VOLUME12_R29_CANONICAL_STAGES.find((s) => s.id === fromStageId);
+  const toDef = VOLUME12_R29_CANONICAL_STAGES.find((s) => s.id === toStageId);
+  if (!fromDef || !toDef) {
+    return { ok: false, reason: '存在未知的 R29 内部阶段标识。' };
+  }
+  if (toDef.order <= fromDef.order) {
+    return { ok: false, reason: 'R29 内部阶段严格单向递增，禁止停滞或回退。' };
+  }
+  if (fromDef.nextStageId !== toDef.id) {
+    return {
+      ok: false,
+      reason: `阶段跃迁须逐阶单向推进（下一合法阶段为 ${fromDef.nextStageId ?? '已达深耕顶点'}），禁止跳阶或跨界直破。`,
+    };
+  }
+  return { ok: true };
+}
+
+export function getJidaoSubStagesBaseline() {
+  return VOLUME12_JIDAO_SUB_STAGES;
+}
+
+export function validateV12DaoTraceInsight(value: unknown): {
+  ok: boolean;
+  value?: number;
+  reason?: string;
+} {
+  if (typeof value !== 'number' || !Number.isFinite(value)) {
+    return { ok: false, reason: '道痕感悟值必须为有限数值。' };
+  }
+  if (value < VOLUME12_DAO_TRACE_MIN || value > VOLUME12_DAO_TRACE_MAX) {
+    return {
+      ok: false,
+      reason: `道痕感悟值超出合法范围 [${VOLUME12_DAO_TRACE_MIN}, ${VOLUME12_DAO_TRACE_MAX}]。`,
+    };
+  }
+  return { ok: true, value: Math.floor(value) };
+}
+
+export function setV12DaoTraceInsight(
+  state: GameState,
+  value: unknown
+): { ok: boolean; value: number; reason?: string } {
+  const v12 = ensureVolume12State(state);
+  const check = validateV12DaoTraceInsight(value);
+  if (!check.ok || check.value === undefined) {
+    return {
+      ok: false,
+      value: normalizeV12DaoTraceInsight(v12.daoTraceInsight),
+      reason: check.reason,
+    };
+  }
+  v12.daoTraceInsight = check.value;
+  return { ok: true, value: check.value };
+}
+
+export function validateV12ResearchPct(value: unknown): {
+  ok: boolean;
+  value?: number;
+  reason?: string;
+} {
+  if (typeof value !== 'number' || !Number.isFinite(value)) {
+    return { ok: false, reason: '研究进度必须为有限数值。' };
+  }
+  if (value < VOLUME12_RESEARCH_PCT_MIN || value > VOLUME12_RESEARCH_PCT_MAX) {
+    return {
+      ok: false,
+      reason: `研究进度超出合法范围 [${VOLUME12_RESEARCH_PCT_MIN}, ${VOLUME12_RESEARCH_PCT_MAX}]。`,
+    };
+  }
+  return { ok: true, value: Number(value.toFixed(4)) };
+}
+
+export function setV12ResearchTrackProgress(
+  state: GameState,
+  track: Volume12ResearchTrackKey,
+  value: unknown
+): { ok: boolean; value: number; reason?: string } {
+  const v12 = ensureVolume12State(state);
+  const progress = v12.researchProgress ?? {
+    consciousnessPct: 0,
+    primordialPct: 0,
+    revivalPct: 0,
+  };
+  v12.researchProgress = progress;
+
+  const key =
+    track === 'consciousness'
+      ? 'consciousnessPct'
+      : track === 'primordial'
+        ? 'primordialPct'
+        : 'revivalPct';
+
+  const check = validateV12ResearchPct(value);
+  if (!check.ok || check.value === undefined) {
+    return {
+      ok: false,
+      value: progress[key],
+      reason: check.reason,
+    };
+  }
+  progress[key] = check.value;
+  return { ok: true, value: check.value };
+}
+
+export function validateV12AuthorityLevel(value: unknown): {
+  ok: boolean;
+  level?: Volume12AuthorityLevel;
+  reason?: string;
+} {
+  if (!isValidV12AuthorityLevel(value)) {
+    return { ok: false, reason: '权威等级仅允许 P0 至 P10。' };
+  }
+  return { ok: true, level: value };
+}
+
+export function setV12AuthorityLevel(
+  state: GameState,
+  value: unknown
+): { ok: boolean; level: Volume12AuthorityLevel; reason?: string } {
+  const v12 = ensureVolume12State(state);
+  const check = validateV12AuthorityLevel(value);
+  if (!check.ok || !check.level) {
+    return {
+      ok: false,
+      level: normalizeV12AuthorityLevel(v12.authorityLevel),
+      reason: check.reason,
+    };
+  }
+  v12.authorityLevel = check.level;
+  return { ok: true, level: check.level };
+}
+
+export function isV12EndingIrreversible(ending: Volume12EndingType): boolean {
+  if (ending === 'none') return false;
+  return VOLUME12_ENDING_RULES[ending]?.irreversible ?? false;
+}
+
+export function canUpgradeV12Ending(
+  currentEnding: Volume12EndingType,
+  targetEnding: Exclude<Volume12EndingType, 'none'>
+): { ok: boolean; reason?: string } {
+  if (currentEnding === 'none') {
+    return { ok: true };
+  }
+  const meta = VOLUME12_ENDING_RULES[currentEnding];
+  if (meta.irreversible) {
+    return {
+      ok: false,
+      reason: `结局【${meta.label}】为不可逆终局，禁止改写或覆写。`,
+    };
+  }
+  if ((meta.allowedUpgrades as readonly string[]).includes(targetEnding)) {
+    return { ok: true };
+  }
+  return {
+    ok: false,
+    reason: `当前结局【${meta.label}】仅允许单向升级为永久破源（shatter_origin）。`,
+  };
+}
+
+export function resolveVolume12BossCategory(
+  monster: Pick<MonsterDefinition, 'id' | 'v12BossCategory'> | null | undefined
+): Volume12BossCategory | undefined {
+  if (!monster) return undefined;
+  if (monster.v12BossCategory) return monster.v12BossCategory;
+  if ((VOLUME12_ANCESTOR_BOSS_IDS as readonly string[]).includes(monster.id)) {
+    return VOLUME12_ANCESTOR_BOSS_CATEGORY;
+  }
+  if ((VOLUME12_TEN_FIEND_IDS as readonly string[]).includes(monster.id)) {
+    return 'v12_ten_fiend';
+  }
+  if (monster.id.startsWith('v12_boss_anlan')) {
+    return 'v12_anlan';
+  }
+  return undefined;
+}
+
+/** Rule 2 compatibility interface: captures V11 fixed delta at R29.0 without feeding M_realm/M_gear/M_sys multipliers */
+export function createV11BaselineSnapshotCompatibility(
+  state: GameState,
+  fixedAtkDelta: number,
+  fixedDefDelta: number,
+  fixedMaxHpDelta: number
+): Volume12V11BaselineSnapshot {
+  return {
+    capturedAtR29Tier0: (state.volume12?.r29InternalTier ?? 0) === 0 && state.realmIndex === 29,
+    fixedAtkDelta: Number.isFinite(fixedAtkDelta) ? Math.max(0, fixedAtkDelta) : 0,
+    fixedDefDelta: Number.isFinite(fixedDefDelta) ? Math.max(0, fixedDefDelta) : 0,
+    fixedMaxHpDelta: Number.isFinite(fixedMaxHpDelta) ? Math.max(0, fixedMaxHpDelta) : 0,
+    source: 'r29_bare_panel_anchor',
   };
 }
 

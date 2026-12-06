@@ -153,6 +153,13 @@ export type BossCategory =
   | 'jidao'
   | 'beyond_jidao';
 
+/** Volume 12 dedicated boss classification isolated from base JIDAO_TIER counters & marrows */
+export type Volume12BossCategory =
+  | 'v12_ancestor'
+  | 'v12_ten_fiend'
+  | 'v12_anlan'
+  | 'v12_netherworld';
+
 export type TalentTier = 'R' | 'SR' | 'SSR' | 'UR' | 'EX' | 'EX+' | 'EX++' | 'EX+++' | 'UEX';
 
 export interface TalentBonuses {
@@ -557,6 +564,8 @@ export interface MonsterDefinition {
   bossCategory?: BossCategory;
   /** When true, prevents resolveBossCategory from mapping this Boss into breakthrough kills/marrows */
   excludeFromBossCategory?: boolean;
+  /** Optional Volume 12 boss classification for dedicated tracking (e.g. v12_ancestor) */
+  v12BossCategory?: Volume12BossCategory;
   bossRealmLabel?: string;
   isSpecialBoss?: boolean;
   element?: ElementType;
@@ -3723,6 +3732,64 @@ export interface AboveHeavensState {
 /** 0 = 仙帝境 (base R29), 1..9 = 半步祭道一重..九重, 10 = 祭道境 (breakthrough criteria remain configurable/unfrozen) */
 export type Volume12R29InternalTier = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
 
+/** 仙帝 R29.0 内部沉淀子阶段（不突破 30 境上限，映射至半步祭道一重前置） */
+export type Volume12XiandiInternalSubStage = 'entry' | 'refined' | 'peak';
+
+/** 祭道境三阶段细分（初成、稳固、深耕，严禁合并为单一普通阶段） */
+export type Volume12JidaoSubStage = 'none' | 'initial' | 'steady' | 'deep';
+
+export type Volume12R29PhaseCategory = 'xiandi_internal' | 'half_step_jidao' | 'jidao';
+
+/** 权威结构化 R29 内部阶段标识（单向递增，禁止仅凭展示文案判定真实突破） */
+export type Volume12R29StageId =
+  | 'r29_xiandi_internal'
+  | 'r29_half_jidao_1'
+  | 'r29_half_jidao_2'
+  | 'r29_half_jidao_3'
+  | 'r29_half_jidao_4'
+  | 'r29_half_jidao_5'
+  | 'r29_half_jidao_6'
+  | 'r29_half_jidao_7'
+  | 'r29_half_jidao_8'
+  | 'r29_half_jidao_9'
+  | 'r29_jidao_initial'
+  | 'r29_jidao_steady'
+  | 'r29_jidao_deep';
+
+/** 第十二卷 P0–P10 权威等级（严格可校验枚举） */
+export type Volume12AuthorityLevel =
+  | 'P0'
+  | 'P1'
+  | 'P2'
+  | 'P3'
+  | 'P4'
+  | 'P5'
+  | 'P6'
+  | 'P7'
+  | 'P8'
+  | 'P9'
+  | 'P10';
+
+export type Volume12ResearchTrackKey = 'consciousness' | 'primordial' | 'revival';
+
+/** 三条原初研究数值进度（各自严格限制在 0..100） */
+export interface Volume12ResearchProgress {
+  consciousnessPct: number;
+  primordialPct: number;
+  revivalPct: number;
+  /** 破入祭道境时保留的研究最低下限快照（如 >=75%），严禁自动补满 100% */
+  lockedBeforeJidaoPctFloor?: number;
+}
+
+/** V11 既有加成在 R29.0 仙帝裸面板的固定绝对值快照兼容结构（Batch 2 接入数值管线，严禁参与 M_realm/M_gear/M_sys 复利） */
+export interface Volume12V11BaselineSnapshot {
+  capturedAtR29Tier0: boolean;
+  fixedAtkDelta: number;
+  fixedDefDelta: number;
+  fixedMaxHpDelta: number;
+  source: 'r29_bare_panel_anchor';
+}
+
 export type Volume12ChapterKey =
   | 'soul_river'
   | 'emperor_tomb'
@@ -3737,7 +3804,8 @@ export type Volume12EndingType =
   | 'none'
   | 'seal_darkness'
   | 'shatter_origin'
-  | 'fall_ominous';
+  | 'fall_ominous'
+  | 'corruption_ending';
 
 export interface Volume12AltarFinalBattleState {
   /** Only true after player explicitly triggers final altar combat in XII-24; entering XII-22 NEVER auto-locks */
@@ -3753,6 +3821,9 @@ export interface Volume12AltarFinalBattleState {
   retreatCount: number;
   triggeredAt: number | null;
   previousSafeReturnMapId?: string;
+  /** Batch 1 groundwork: XII-24 final combat ancestor defeat & interactive actor flags (enforced in Batch 4) */
+  tenAncestorsDefeatedInFinal?: boolean;
+  playerDeliveredFinalShatter?: boolean;
 }
 
 export interface Volume12AncestorRecord {
@@ -3765,6 +3836,20 @@ export interface Volume12State {
   enteredAt: number | null;
   /** R29 internal stage skeleton: 0 = 仙帝境, 1..9 = 半步祭道一重..九重, 10 = 祭道境 */
   r29InternalTier: Volume12R29InternalTier;
+  /** Batch 1: 权威结构化 R29 内部阶段 ID（不改变 realmIndex === 29） */
+  r29StageId?: Volume12R29StageId;
+  /** Batch 1: R29.0 仙帝内部沉淀子阶 */
+  xiandiInternalSubStage?: Volume12XiandiInternalSubStage;
+  /** Batch 1: 祭道三阶段细分（初成/稳固/深耕；r29InternalTier < 10 时恒为 'none'） */
+  jidaoSubStage?: Volume12JidaoSubStage;
+  /** Batch 1: 道痕感悟值（严格 0..150） */
+  daoTraceInsight?: number;
+  /** Batch 1: 已记录道痕采集来源 ID（去重防重复刷取） */
+  daoTraceSourcesRecorded?: string[];
+  /** Batch 1: P0–P10 权威等级 */
+  authorityLevel?: Volume12AuthorityLevel;
+  /** Batch 1: 三条原初研究数值进度条（各自 0..100） */
+  researchProgress?: Volume12ResearchProgress;
   /** All 3 main channels required before opening XII-10 */
   completedChannels: {
     soulRiver: boolean;
@@ -3796,8 +3881,18 @@ export interface Volume12State {
   ancestorsTracker: Record<string, Volume12AncestorRecord>;
   altarFinalBattle: Volume12AltarFinalBattleState;
   endingReached: Volume12EndingType;
+  /** Batch 1 groundwork: 结局演进历史与终局锁（seal_darkness -> shatter_origin 单向可升级，真/坏结局不可逆） */
+  endingHistory?: Volume12EndingType[];
+  endingLocked?: boolean;
+  badEndingLockedReason?: string | null;
   /** True Ending grants challenge prerequisite for 【祭道之上·三世铜棺之主】 without auto-breaking or auto-clearing */
   copperCoffinLordPrereqUnlocked: boolean;
+  /** Batch 1 groundwork: 铜棺之主挑战前置模式（与 BEYOND_JIDAO_TIER 呈 OR 关系，Batch 4 接入） */
+  copperCoffinLordUnlockMode?: 'or_beyond_jidao_or_v12_true_ending';
+  /** Batch 1 groundwork: V11 既有加成在 R29.0 的固定绝对值快照兼容容器（Batch 2 接入，绝不参与复利） */
+  v11BaselineSnapshot?: Volume12V11BaselineSnapshot | null;
+  /** Batch 1 groundwork: V12 独立 Boss 分类统计（与旧 JIDAO_TIER 隔离，Batch 3 接入） */
+  v12BossCategoryKills?: Partial<Record<Volume12BossCategory, number>>;
   sageMarks: string[];
   exploredMapIds: string[];
   v12ExploreStatBonuses: {

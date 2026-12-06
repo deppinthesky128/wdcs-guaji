@@ -11,7 +11,14 @@ import {
   NpcDefinition,
   PuzzleDefinition,
   QuestDefinition,
+  Volume12AuthorityLevel,
+  Volume12BossCategory,
+  Volume12EndingType,
+  Volume12JidaoSubStage,
   Volume12R29InternalTier,
+  Volume12R29PhaseCategory,
+  Volume12R29StageId,
+  Volume12XiandiInternalSubStage,
 } from '../types';
 
 const TITLE_BG_IMAGE = '/src/assets/images/title_bg_1795761139417.jpg';
@@ -103,24 +110,194 @@ export interface Volume12R29TierConfigEntry {
   tier: Volume12R29InternalTier;
   label: string;
   chapterHint: string;
+  /** Placeholder only — NEVER consumed by computeDerivedStats before Batch 2 numeric freeze integration */
   multiplier: number;
+  isPlaceholderMultiplier: true;
+  multiplierStatus: 'placeholder_pending_batch2';
   /** R-03: breakthrough requirements remain data-driven/unfrozen placeholders pending main designer freeze */
   conditionsFrozen: boolean;
 }
 
 export const VOLUME12_R29_INTERNAL_TIERS: readonly Volume12R29TierConfigEntry[] = [
-  { tier: 0, label: '仙帝境', chapterHint: '第一至第三篇（主通道沉淀）', multiplier: 1.0, conditionsFrozen: true },
-  { tier: 1, label: '半步祭道一重', chapterHint: '第四篇·诡异高原外围', multiplier: 2.2, conditionsFrozen: false },
-  { tier: 2, label: '半步祭道二重', chapterHint: '第四篇·诡异高原外围', multiplier: 4.5, conditionsFrozen: false },
-  { tier: 3, label: '半步祭道三重', chapterHint: '第五篇·高原缓冲地带', multiplier: 9.0, conditionsFrozen: false },
-  { tier: 4, label: '半步祭道四重', chapterHint: '第五篇·高原缓冲地带', multiplier: 18.0, conditionsFrozen: false },
-  { tier: 5, label: '半步祭道五重', chapterHint: '第五篇·高原缓冲地带', multiplier: 36.0, conditionsFrozen: false },
-  { tier: 6, label: '半步祭道六重', chapterHint: '第六篇·诡异高原核心', multiplier: 75.0, conditionsFrozen: false },
-  { tier: 7, label: '半步祭道七重', chapterHint: '第六篇·诡异高原核心', multiplier: 160.0, conditionsFrozen: false },
-  { tier: 8, label: '半步祭道八重', chapterHint: '第七篇·黑暗祭坛前段', multiplier: 360.0, conditionsFrozen: false },
-  { tier: 9, label: '半步祭道九重', chapterHint: '第七篇·终局战前门槛', multiplier: 840.0, conditionsFrozen: false },
-  { tier: 10, label: '祭道境', chapterHint: '第七篇·终局蜕变', multiplier: 2560.0, conditionsFrozen: false },
+  { tier: 0, label: '仙帝境', chapterHint: '第一至第三篇（主通道沉淀）', multiplier: 1.0, isPlaceholderMultiplier: true, multiplierStatus: 'placeholder_pending_batch2', conditionsFrozen: true },
+  { tier: 1, label: '半步祭道一重', chapterHint: '第四篇·诡异高原外围', multiplier: 2.2, isPlaceholderMultiplier: true, multiplierStatus: 'placeholder_pending_batch2', conditionsFrozen: false },
+  { tier: 2, label: '半步祭道二重', chapterHint: '第四篇·诡异高原外围', multiplier: 4.5, isPlaceholderMultiplier: true, multiplierStatus: 'placeholder_pending_batch2', conditionsFrozen: false },
+  { tier: 3, label: '半步祭道三重', chapterHint: '第五篇·高原缓冲地带', multiplier: 9.0, isPlaceholderMultiplier: true, multiplierStatus: 'placeholder_pending_batch2', conditionsFrozen: false },
+  { tier: 4, label: '半步祭道四重', chapterHint: '第五篇·高原缓冲地带', multiplier: 18.0, isPlaceholderMultiplier: true, multiplierStatus: 'placeholder_pending_batch2', conditionsFrozen: false },
+  { tier: 5, label: '半步祭道五重', chapterHint: '第五篇·高原缓冲地带', multiplier: 36.0, isPlaceholderMultiplier: true, multiplierStatus: 'placeholder_pending_batch2', conditionsFrozen: false },
+  { tier: 6, label: '半步祭道六重', chapterHint: '第六篇·诡异高原核心', multiplier: 75.0, isPlaceholderMultiplier: true, multiplierStatus: 'placeholder_pending_batch2', conditionsFrozen: false },
+  { tier: 7, label: '半步祭道七重', chapterHint: '第六篇·诡异高原核心', multiplier: 160.0, isPlaceholderMultiplier: true, multiplierStatus: 'placeholder_pending_batch2', conditionsFrozen: false },
+  { tier: 8, label: '半步祭道八重', chapterHint: '第七篇·黑暗祭坛前段', multiplier: 360.0, isPlaceholderMultiplier: true, multiplierStatus: 'placeholder_pending_batch2', conditionsFrozen: false },
+  { tier: 9, label: '半步祭道九重', chapterHint: '第七篇·终局战前门槛', multiplier: 840.0, isPlaceholderMultiplier: true, multiplierStatus: 'placeholder_pending_batch2', conditionsFrozen: false },
+  { tier: 10, label: '祭道境', chapterHint: '第七篇·终局蜕变', multiplier: 2560.0, isPlaceholderMultiplier: true, multiplierStatus: 'placeholder_pending_batch2', conditionsFrozen: false },
 ];
+
+export const VOLUME12_HALF_JIDAO_MAX_LAYER = 9;
+export const VOLUME12_DAO_TRACE_MIN = 0;
+export const VOLUME12_DAO_TRACE_MAX = 150;
+export const VOLUME12_RESEARCH_PCT_MIN = 0;
+export const VOLUME12_RESEARCH_PCT_MAX = 100;
+export const VOLUME12_ANCESTOR_BOSS_CATEGORY: Volume12BossCategory = 'v12_ancestor';
+
+export const VOLUME12_AUTHORITY_LEVELS: readonly Volume12AuthorityLevel[] = [
+  'P0',
+  'P1',
+  'P2',
+  'P3',
+  'P4',
+  'P5',
+  'P6',
+  'P7',
+  'P8',
+  'P9',
+  'P10',
+] as const;
+
+export interface Volume12XiandiSubStageConfig {
+  id: Volume12XiandiInternalSubStage;
+  order: number;
+  label: string;
+  description: string;
+  /** Mapped strictly inside R29 (realmIndex === 29) before advancing to half-step Jidao 1 */
+  parentTier: 0;
+  nextSubStage: Volume12XiandiInternalSubStage | null;
+  leadsToStageId: Volume12R29StageId;
+}
+
+export const VOLUME12_XIANDI_INTERNAL_SUBSTAGES: readonly Volume12XiandiSubStageConfig[] = [
+  {
+    id: 'entry',
+    order: 0,
+    label: '仙帝初踏高原',
+    description: '维持基础第30境（realmIndex === 29）锚点，初入魂河/葬坑/四极主通道。',
+    parentTier: 0,
+    nextSubStage: 'refined',
+    leadsToStageId: 'r29_xiandi_internal',
+  },
+  {
+    id: 'refined',
+    order: 1,
+    label: '仙帝三道沉淀',
+    description: '三条暗通道渐次贯通，在不改变 realmIndex === 29 的前提下磨砺仙帝极境底蕴。',
+    parentTier: 0,
+    nextSubStage: 'peak',
+    leadsToStageId: 'r29_xiandi_internal',
+  },
+  {
+    id: 'peak',
+    order: 2,
+    label: '仙帝极巅·半步临界',
+    description: '三条主通道齐备并锚定半步祭道一重前置门槛（单向衔接 r29_half_jidao_1）。',
+    parentTier: 0,
+    nextSubStage: null,
+    leadsToStageId: 'r29_half_jidao_1',
+  },
+] as const;
+
+export interface Volume12JidaoSubStageConfig {
+  id: Exclude<Volume12JidaoSubStage, 'none'>;
+  order: number;
+  label: string;
+  description: string;
+  parentTier: 10;
+  nextSubStage: Exclude<Volume12JidaoSubStage, 'none'> | null;
+  multiplierPendingBatch2: true;
+}
+
+/** 祭道境三大独立阶段定义（初成 / 稳固 / 深耕），严禁合并为单一普通阶段 */
+export const VOLUME12_JIDAO_SUB_STAGES: readonly Volume12JidaoSubStageConfig[] = [
+  {
+    id: 'initial',
+    order: 0,
+    label: '祭道初成',
+    description: '初破半步九重限制、点燃祭道道果的初成阶段（保留破境前 >=75% 研究进度，不自动补满100%）。',
+    parentTier: 10,
+    nextSubStage: 'steady',
+    multiplierPendingBatch2: true,
+  },
+  {
+    id: 'steady',
+    order: 1,
+    label: '祭道稳固',
+    description: '稳固祭道大道秩序、对抗原初反噬的中段深修阶段。',
+    parentTier: 10,
+    nextSubStage: 'deep',
+    multiplierPendingBatch2: true,
+  },
+  {
+    id: 'deep',
+    order: 2,
+    label: '祭道深耕',
+    description: 'R29 祭道境极限深耕阶段，直面 XII-24 原初终极祭坛破源之战。',
+    parentTier: 10,
+    nextSubStage: null,
+    multiplierPendingBatch2: true,
+  },
+] as const;
+
+export interface Volume12R29CanonicalStageDef {
+  id: Volume12R29StageId;
+  order: number;
+  baseRealmIndex: 29;
+  phaseCategory: Volume12R29PhaseCategory;
+  tier: Volume12R29InternalTier;
+  halfJidaoLayer: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+  jidaoSubStage: Volume12JidaoSubStage;
+  label: string;
+  nextStageId: Volume12R29StageId | null;
+  multiplierPendingBatch2: true;
+}
+
+/** Batch 1 权威 R29 内部阶段定义表（13 阶严格单向序列化；仅由结构化 ID/枚举判定，不依赖展示文本） */
+export const VOLUME12_R29_CANONICAL_STAGES: readonly Volume12R29CanonicalStageDef[] = [
+  { id: 'r29_xiandi_internal', order: 0, baseRealmIndex: 29, phaseCategory: 'xiandi_internal', tier: 0, halfJidaoLayer: 0, jidaoSubStage: 'none', label: '仙帝境', nextStageId: 'r29_half_jidao_1', multiplierPendingBatch2: true },
+  { id: 'r29_half_jidao_1', order: 1, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 1, halfJidaoLayer: 1, jidaoSubStage: 'none', label: '半步祭道一重', nextStageId: 'r29_half_jidao_2', multiplierPendingBatch2: true },
+  { id: 'r29_half_jidao_2', order: 2, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 2, halfJidaoLayer: 2, jidaoSubStage: 'none', label: '半步祭道二重', nextStageId: 'r29_half_jidao_3', multiplierPendingBatch2: true },
+  { id: 'r29_half_jidao_3', order: 3, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 3, halfJidaoLayer: 3, jidaoSubStage: 'none', label: '半步祭道三重', nextStageId: 'r29_half_jidao_4', multiplierPendingBatch2: true },
+  { id: 'r29_half_jidao_4', order: 4, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 4, halfJidaoLayer: 4, jidaoSubStage: 'none', label: '半步祭道四重', nextStageId: 'r29_half_jidao_5', multiplierPendingBatch2: true },
+  { id: 'r29_half_jidao_5', order: 5, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 5, halfJidaoLayer: 5, jidaoSubStage: 'none', label: '半步祭道五重', nextStageId: 'r29_half_jidao_6', multiplierPendingBatch2: true },
+  { id: 'r29_half_jidao_6', order: 6, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 6, halfJidaoLayer: 6, jidaoSubStage: 'none', label: '半步祭道六重', nextStageId: 'r29_half_jidao_7', multiplierPendingBatch2: true },
+  { id: 'r29_half_jidao_7', order: 7, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 7, halfJidaoLayer: 7, jidaoSubStage: 'none', label: '半步祭道七重', nextStageId: 'r29_half_jidao_8', multiplierPendingBatch2: true },
+  { id: 'r29_half_jidao_8', order: 8, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 8, halfJidaoLayer: 8, jidaoSubStage: 'none', label: '半步祭道八重', nextStageId: 'r29_half_jidao_9', multiplierPendingBatch2: true },
+  { id: 'r29_half_jidao_9', order: 9, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 9, halfJidaoLayer: 9, jidaoSubStage: 'none', label: '半步祭道九重', nextStageId: 'r29_jidao_initial', multiplierPendingBatch2: true },
+  { id: 'r29_jidao_initial', order: 10, baseRealmIndex: 29, phaseCategory: 'jidao', tier: 10, halfJidaoLayer: 0, jidaoSubStage: 'initial', label: '祭道初成', nextStageId: 'r29_jidao_steady', multiplierPendingBatch2: true },
+  { id: 'r29_jidao_steady', order: 11, baseRealmIndex: 29, phaseCategory: 'jidao', tier: 10, halfJidaoLayer: 0, jidaoSubStage: 'steady', label: '祭道稳固', nextStageId: 'r29_jidao_deep', multiplierPendingBatch2: true },
+  { id: 'r29_jidao_deep', order: 12, baseRealmIndex: 29, phaseCategory: 'jidao', tier: 10, halfJidaoLayer: 0, jidaoSubStage: 'deep', label: '祭道深耕', nextStageId: null, multiplierPendingBatch2: true },
+] as const;
+
+export interface Volume12EndingRuleMeta {
+  ending: Exclude<Volume12EndingType, 'none'>;
+  label: string;
+  irreversible: boolean;
+  allowedUpgrades: readonly Exclude<Volume12EndingType, 'none'>[];
+}
+
+export const VOLUME12_ENDING_RULES: Record<Exclude<Volume12EndingType, 'none'>, Volume12EndingRuleMeta> = {
+  seal_darkness: {
+    ending: 'seal_darkness',
+    label: '暂封黑暗',
+    irreversible: false,
+    allowedUpgrades: ['shatter_origin'],
+  },
+  shatter_origin: {
+    ending: 'shatter_origin',
+    label: '永久破源（真结局）',
+    irreversible: true,
+    allowedUpgrades: [],
+  },
+  corruption_ending: {
+    ending: 'corruption_ending',
+    label: '侵蚀堕化（终极坏结局）',
+    irreversible: true,
+    allowedUpgrades: [],
+  },
+  fall_ominous: {
+    ending: 'fall_ominous',
+    label: '堕入不祥（兼容旧版坏结局标识）',
+    irreversible: true,
+    allowedUpgrades: [],
+  },
+};
 
 export const VOLUME12_TEN_FIEND_IDS = [
   'v12_boss_fiend_nine_nether',
