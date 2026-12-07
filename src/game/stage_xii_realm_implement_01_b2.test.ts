@@ -43,9 +43,11 @@ import {
   evaluateV12RealmMultiplier,
   evaluateV12SysMultiplier,
   getEffectiveRealmDisplay,
-  setV12DaoTraceInsight,
-  setV12ResearchTrackProgress,
 } from './systems/volume12System';
+import {
+  testSetV12DaoTraceInsight as setV12DaoTraceInsight,
+  testSetV12ResearchTrackProgress as setV12ResearchTrackProgress,
+} from './testHelpers/v12TestHelpers';
 import { CombatStyleId, ItemRarity } from './types';
 
 const originalLocalStorage = (globalThis as { localStorage?: Storage }).localStorage;
