@@ -22,7 +22,7 @@ import {
 import { addItemToInventory, createUid, getItemCount } from './inventorySystem';
 import { getDisplayMap, isModEnabled, isTechniqueActive } from './modSystem';
 import { countXiCivilizationsAtLeastTier, isSafePlainObject } from './aboveHeavensSystem';
-import { syncVolume12Progress } from './volume12System';
+import { settleV12QuestRewards, syncVolume12Progress } from './volume12System';
 import {
   addPetXp,
   comparePetXp,
@@ -1486,7 +1486,9 @@ export function claimQuestReward(
   }
   if (r.plotFlags && r.plotFlags.length > 0 && isModEnabled(state, 'perfect_zhetian')) {
     syncAllWorldLore(state);
-  } else if (def.id.startsWith('q_v12_') && isModEnabled(state, 'perfect_zhetian')) {
+  }
+  if (def.id.startsWith('q_v12_') && isModEnabled(state, 'perfect_zhetian')) {
+    settleV12QuestRewards(state, def.id);
     syncVolume12Progress(state);
   }
   syncUnlockedMaps(state);
