@@ -57,7 +57,7 @@ import { appendLog, notifyQuestEvent, syncUnlockedMaps } from './questSystem';
 import { computeDerivedStats, computeV11UnamplifiedStatsForExplore } from './statsSystem';
 import { syncTenFiendsProgress } from './tenFiendsSystem';
 import { syncUpperRealmProgress } from './upperRealmSystem';
-import { ensureVolume12State } from './volume12System';
+import { ensureVolume12State, settleV12ExplorationRewards, syncVolume12Progress } from './volume12System';
 import { recordRegionalClear } from './virtualGodRealmSystem';
 
 export type PlotFlagDestination =
@@ -827,6 +827,10 @@ function finalizeNodeCompletion(
     node.id,
     options?.rng ?? Math.random
   );
+  if (node.mapId.startsWith('xii_') && isModEnabled(state, 'perfect_zhetian')) {
+    rewardParts.push(...settleV12ExplorationRewards(state, node.id));
+    syncVolume12Progress(state);
+  }
 
   const mapDef = MAPS[node.mapId];
   const tracksRealmProgress =
@@ -1795,6 +1799,10 @@ export function submitPuzzleAttempt(
   prog.perfectClear = prog.hintsUnlocked === 0;
 
   const rewardParts = grantExplorationRewards(state, puz.rewards, puzzleId, rng);
+  if (puz.mapId.startsWith('xii_') && isModEnabled(state, 'perfect_zhetian')) {
+    rewardParts.push(...settleV12ExplorationRewards(state, puzzleId));
+    syncVolume12Progress(state);
+  }
   if (prog.perfectClear && puz.rewards.perfectBonusCopper) {
     state.copper += puz.rewards.perfectBonusCopper;
     rewardParts.push(`无提示完美解谜额外铜钱 +${puz.rewards.perfectBonusCopper}`);
