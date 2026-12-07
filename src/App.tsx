@@ -312,6 +312,7 @@ import {
 import { purifyV11Corruption } from './game/systems/v11CorruptionSystem';
 import {
   attemptV12R29InternalBreakthrough,
+  advanceV12ResearchTrack,
   canTravelVolume12Map,
   enterVolume12,
   getEffectiveRealmDisplay,
@@ -4009,6 +4010,22 @@ export default function App() {
                 showToast(res.message);
               });
               soundEngine.playBreakthrough();
+            }}
+            onAdvanceResearch={(actionId: string) => {
+              let result: { ok: boolean; message: string } = {
+                ok: false,
+                message: '研究操作未能执行。',
+              };
+              mutateGame((d) => {
+                const res = advanceV12ResearchTrack(d, actionId);
+                result = { ok: res.ok, message: res.message };
+                if (res.ok) {
+                  persistIfFormal(d);
+                }
+                showToast(res.message);
+              });
+              soundEngine.playClick();
+              return result;
             }}
             onPurifyCorruption={() => {
               mutateGame((d) => {
