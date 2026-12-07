@@ -356,7 +356,9 @@ export function toggleModPack(
   };
 
   const rawBucket = state.modSaves[modId];
-  const bucket = rawBucket ? migrateModSaveBucket(rawBucket) : undefined;
+  const bucket = rawBucket
+    ? migrateModSaveBucket(rawBucket, { defeatedBosses: state.defeatedBosses })
+    : undefined;
   if (bucket) {
     state.modSaves[modId] = bucket;
     state.lore = JSON.parse(JSON.stringify(bucket.lore));

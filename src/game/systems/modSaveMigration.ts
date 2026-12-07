@@ -375,9 +375,15 @@ export function backfillV11CollectionsFromLegacyData(
  * - Strictly preserves V9 seaOfRealms.aboveHeavensSealed === true and V10 ultimateAncientLand.aboveHeavensSealed === true!
  * - Safe to invoke on dormant buckets inside state.modSaves as well as active restoration.
  */
-export function migrateModSaveBucket(bucket: ModPackSaveBucket): ModPackSaveBucket {
+export function migrateModSaveBucket(
+  bucket: ModPackSaveBucket,
+  evidence?: { defeatedBosses?: readonly string[] }
+): ModPackSaveBucket {
   const missingNormalRoundsBeforeClone =
     !bucket.aboveHeavens || bucket.aboveHeavens.xiNormalExplorationRounds === undefined;
+  const safeDefeatedBosses = Array.isArray(evidence?.defeatedBosses)
+    ? evidence.defeatedBosses.filter((id): id is string => typeof id === 'string' && id.length > 0)
+    : [];
   const next: ModPackSaveBucket = {
     ...bucket,
     modQuests: { ...(bucket.modQuests ?? {}) },
@@ -406,6 +412,7 @@ export function migrateModSaveBucket(bucket: ModPackSaveBucket): ModPackSaveBuck
   if (next.volume12) {
     next.volume12 = cloneVolume12State(next.volume12, {
       plotFlags: next.lore?.plotFlags,
+      defeatedBosses: safeDefeatedBosses,
     });
   }
 
@@ -437,7 +444,9 @@ export function migrateModSaveBucket(bucket: ModPackSaveBucket): ModPackSaveBuck
  */
 export function migrateGameStateModSchema(state: GameState): void {
   if (state.modSaves?.perfect_zhetian) {
-    state.modSaves.perfect_zhetian = migrateModSaveBucket(state.modSaves.perfect_zhetian);
+    state.modSaves.perfect_zhetian = migrateModSaveBucket(state.modSaves.perfect_zhetian, {
+      defeatedBosses: state.defeatedBosses,
+    });
   }
 
   const modRec = state.modConfig?.installedMods?.perfect_zhetian;
