@@ -3950,6 +3950,21 @@ export interface Volume12State {
   logs: { id: string; timestamp: number; message: string }[];
 }
 
+/** 3A2-R2: 主动耗材研究交易完成凭证（独立存储于 GameState / ModPackSaveBucket 顶层，不存于 Volume12State） */
+export interface Volume12ResearchActionTransaction {
+  txId: string;
+  actionId: string;
+  runIndex: number;
+  track: Volume12ResearchTrackKey;
+  beforePct: number;
+  afterPct: number;
+  pctDelta: number;
+  deductedItems: { itemId: string; count: number; beforeQty: number; afterQty: number }[];
+  timestamp: number;
+  authorityLevelAtExecution: Volume12AuthorityLevel;
+  executionSource: 'advanceV12ResearchTrack';
+}
+
 export interface ModPackSaveBucket {
   modId: ModPackId;
   modVersion: string;
@@ -3967,6 +3982,7 @@ export interface ModPackSaveBucket {
   ultimateAncientLand?: UltimateAncientLandState;
   aboveHeavens?: AboveHeavensState;
   volume12?: Volume12State;
+  v12ResearchTransactions?: Volume12ResearchActionTransaction[];
   modQuests: Record<string, QuestStateEntry>;
   pityCounters: Record<string, number>;
   modTalents?: Record<string, TalentProgress>;
@@ -4055,6 +4071,7 @@ export interface GameState {
   ultimateAncientLand?: UltimateAncientLandState;
   aboveHeavens?: AboveHeavensState;
   volume12?: Volume12State;
+  v12ResearchTransactions?: Volume12ResearchActionTransaction[];
   combatBuild: CombatBuildState;
   talents: TalentsState;
   /** 仙途道树 BD 构筑系统 (原版/Mod 通用常驻核心系统；旧存档缺省时自动补齐) */

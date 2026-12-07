@@ -58,7 +58,11 @@ import {
   CURRENT_MOD_SCHEMA_VERSION,
   migrateModSaveBucket,
 } from './modSaveMigration';
-import { cloneVolume12State, syncVolume12Progress } from './volume12System';
+import {
+  cloneVolume12State,
+  sanitizeV12ResearchTransactions,
+  syncVolume12Progress,
+} from './volume12System';
 
 export function createInitialWorldLoreState(): WorldLoreState {
   return {
@@ -148,8 +152,12 @@ export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPa
             .filter(([, q]) => q?.status === 'claimed' || q?.status === 'completed')
             .map(([qId]) => qId),
           codexMonsterKills: state.codex?.monsters,
+          codexItems: Array.from(new Set([...(state.codex?.items ?? []), ...modCodexItems])),
+          researchTransactions: state.v12ResearchTransactions,
+          hasExplicitResearchTransactions: Array.isArray(state.v12ResearchTransactions),
         })
       : undefined,
+    v12ResearchTransactions: sanitizeV12ResearchTransactions(state.v12ResearchTransactions),
     modQuests,
     pityCounters: modPityCounters,
     modTalents,
@@ -286,6 +294,7 @@ export function toggleModPack(
     };
     delete state.aboveHeavens;
     delete state.volume12;
+    delete state.v12ResearchTransactions;
 
     // 3. Sanitize Mod-only active map / quests / pityCounters / combat / gathering / crafting timers
     const curMap = MAPS[state.currentMapId];
@@ -368,6 +377,7 @@ export function toggleModPack(
     ? migrateModSaveBucket(rawBucket, {
         defeatedBosses: state.defeatedBosses,
         codexMonsterKills: state.codex?.monsters,
+        codexItems: state.codex?.items,
       })
     : undefined;
   if (bucket) {
@@ -402,7 +412,13 @@ export function toggleModPack(
       state.ultimateAncientLand = cloneUltimateAncientLandState(bucket.ultimateAncientLand);
     }
     state.aboveHeavens = cloneAboveHeavensState(bucket.aboveHeavens);
+    state.v12ResearchTransactions = sanitizeV12ResearchTransactions(
+      bucket.v12ResearchTransactions
+    );
     if (bucket.volume12) {
+      const combinedCodexItems = Array.from(
+        new Set([...(state.codex?.items ?? []), ...(bucket.modCodexItems ?? [])])
+      );
       state.volume12 = cloneVolume12State(bucket.volume12, {
         plotFlags: bucket.lore?.plotFlags,
         defeatedBosses: state.defeatedBosses,
@@ -414,6 +430,9 @@ export function toggleModPack(
           .filter(([, q]) => q?.status === 'claimed' || q?.status === 'completed')
           .map(([qId]) => qId),
         codexMonsterKills: state.codex?.monsters,
+        codexItems: combinedCodexItems,
+        researchTransactions: state.v12ResearchTransactions,
+        hasExplicitResearchTransactions: Array.isArray(bucket.v12ResearchTransactions),
       });
     }
     if (!state.pityCounters) state.pityCounters = {};

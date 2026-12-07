@@ -448,6 +448,7 @@ export function createInitialGameState(playerName = '无名少侠', now = Date.n
     immortalDomain: createInitialImmortalDomainState(now),
     seaOfRealms: createInitialSeaOfRealmsState(),
     ultimateAncientLand: createInitialUltimateAncientLandState(),
+    v12ResearchTransactions: [],
     combatBuild: createInitialCombatBuildState(),
     talents: createInitialTalentsState(),
     daoTree: createInitialDaoTreeState(0),
@@ -826,8 +827,18 @@ function parsePlainSaveJsonDetailed(raw: string): ParsedSaveDetailed | ParsedSav
                 (data.codex as { monsters?: Record<string, number> }).monsters
                   ? (data.codex as { monsters: Record<string, number> }).monsters
                   : undefined,
+              codexItems: Array.isArray(rawCodex.items) ? rawCodex.items : fallback.codex.items,
+              researchTransactions: Array.isArray(data.v12ResearchTransactions)
+                ? (data.v12ResearchTransactions as GameState['v12ResearchTransactions'])
+                : [],
+              hasExplicitResearchTransactions: Array.isArray(data.v12ResearchTransactions),
             })
           : undefined,
+      v12ResearchTransactions: mergedEnabledMods.perfect_zhetian
+        ? (Array.isArray(data.v12ResearchTransactions)
+            ? data.v12ResearchTransactions
+            : []) as GameState['v12ResearchTransactions']
+        : [],
       combatBuild: rawCombatBuild
         ? {
             ...fallback.combatBuild,

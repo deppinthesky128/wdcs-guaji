@@ -69,6 +69,7 @@ import {
   Volume12PanelBreakdown,
   Volume12R29InternalTier,
   Volume12R29StageId,
+  Volume12ResearchActionTransaction,
   Volume12ResearchProgress,
   Volume12ResearchTrackKey,
   Volume12State,
@@ -229,18 +230,95 @@ export function isV12AuthorityAtLeast(
   return getV12AuthorityOrder(current) >= getV12AuthorityOrder(required);
 }
 
+export function sanitizeV12ResearchTransactions(
+  raw: unknown
+): Volume12ResearchActionTransaction[] {
+  if (!Array.isArray(raw)) return [];
+  const out: Volume12ResearchActionTransaction[] = [];
+  for (const entry of raw) {
+    if (!entry || typeof entry !== 'object') continue;
+    const tx = entry as Partial<Volume12ResearchActionTransaction>;
+    if (
+      typeof tx.txId !== 'string' ||
+      !tx.txId.trim() ||
+      typeof tx.actionId !== 'string' ||
+      typeof tx.runIndex !== 'number' ||
+      !Number.isInteger(tx.runIndex) ||
+      typeof tx.track !== 'string' ||
+      typeof tx.beforePct !== 'number' ||
+      !Number.isFinite(tx.beforePct) ||
+      typeof tx.afterPct !== 'number' ||
+      !Number.isFinite(tx.afterPct) ||
+      typeof tx.pctDelta !== 'number' ||
+      !Number.isFinite(tx.pctDelta) ||
+      !Array.isArray(tx.deductedItems) ||
+      typeof tx.timestamp !== 'number' ||
+      !Number.isFinite(tx.timestamp) ||
+      tx.timestamp <= 0 ||
+      !isValidV12AuthorityLevel(tx.authorityLevelAtExecution) ||
+      tx.executionSource !== 'advanceV12ResearchTrack'
+    ) {
+      continue;
+    }
+    const cleanItems: { itemId: string; count: number; beforeQty: number; afterQty: number }[] = [];
+    let itemsValid = true;
+    for (const d of tx.deductedItems) {
+      if (
+        !d ||
+        typeof d !== 'object' ||
+        typeof d.itemId !== 'string' ||
+        !d.itemId ||
+        typeof d.count !== 'number' ||
+        !Number.isInteger(d.count) ||
+        d.count <= 0 ||
+        typeof d.beforeQty !== 'number' ||
+        !Number.isInteger(d.beforeQty) ||
+        typeof d.afterQty !== 'number' ||
+        !Number.isInteger(d.afterQty)
+      ) {
+        itemsValid = false;
+        break;
+      }
+      cleanItems.push({
+        itemId: d.itemId,
+        count: d.count,
+        beforeQty: d.beforeQty,
+        afterQty: d.afterQty,
+      });
+    }
+    if (!itemsValid || cleanItems.length === 0) continue;
+    out.push({
+      txId: tx.txId,
+      actionId: tx.actionId,
+      runIndex: tx.runIndex,
+      track: tx.track as Volume12ResearchTrackKey,
+      beforePct: tx.beforePct,
+      afterPct: tx.afterPct,
+      pctDelta: tx.pctDelta,
+      deductedItems: cleanItems,
+      timestamp: tx.timestamp,
+      authorityLevelAtExecution: tx.authorityLevelAtExecution,
+      executionSource: 'advanceV12ResearchTrack',
+    });
+  }
+  return out;
+}
+
 export interface V12AuthorityEvidenceInput {
   plotFlags: readonly string[];
   defeatedBosses: readonly string[];
   completedNodes: readonly string[];
   solvedPuzzleIds: readonly string[];
   claimedQuestIds: readonly string[];
+  codexItems?: readonly string[];
   daoTraceInsight: number;
   daoTraceSourcesRecorded: readonly string[];
   hasExplicitDaoSources: boolean;
   researchProgress: Volume12ResearchProgress;
   researchSourcesRecorded: readonly string[];
   researchActionCounts: Readonly<Record<string, number>>;
+  researchTransactions: readonly Volume12ResearchActionTransaction[];
+  hasExplicitResearchTransactions: boolean;
   hasExplicitResearchSources: boolean;
   primordialResearch: Volume12State['primordialResearch'];
   altarOriginShattered: boolean;
@@ -258,6 +336,8 @@ export interface V12VerifiedAuthorityEvidence {
   verifiedDaoSourcesRecorded: string[];
   verifiedResearchProgress: Volume12ResearchProgress;
   verifiedResearchSourcesRecorded: string[];
+  verifiedActionCounts: Record<string, number>;
+  verifiedResearchTransactions: Volume12ResearchActionTransaction[];
   verifiedAnlanState: Volume12State['anlanState'];
 }
 
@@ -540,27 +620,120 @@ export function resolveVerifiedV12AuthorityEvidence(
     conPreDeepVerified >= 75 &&
     verifiedDaoTraceInsight >= 103;
 
-  const clampActionCount = (actionId: string): number => {
+  // Active Research Actions: NEVER trust mutable researchActionCounts; verify ONLY top-level material-consumption transactions
+  const sanitizedTxs = sanitizeV12ResearchTransactions(input.researchTransactions);
+  const codexSet = Array.isArray(input.codexItems) ? new Set(input.codexItems) : null;
+  const seenTxIds = new Set<string>();
+  const seenActionRunKeys = new Set<string>();
+  const groupedCandidates: Record<string, Volume12ResearchActionTransaction[]> = {};
+
+  for (const tx of sanitizedTxs) {
+    const spec = VOLUME12_RESEARCH_MATERIAL_ACTION_MAP[tx.actionId];
+    if (!spec || tx.track !== spec.track) continue;
+    if (tx.runIndex < 1 || tx.runIndex > spec.maxRuns) continue;
+
+    // Require minimum authority at execution
+    const minAuth = VOLUME12_RESEARCH_ACTION_MIN_AUTHORITY[tx.actionId] ?? 'P1';
+    if (getV12AuthorityOrder(tx.authorityLevelAtExecution) < getV12AuthorityOrder(minAuth)) continue;
+
+    // Validate research progression delta exactness
+    if (tx.beforePct < 0 || tx.beforePct >= VOLUME12_RESEARCH_PCT_MAX) continue;
+    if (spec.minTrackPct !== undefined && tx.beforePct < spec.minTrackPct) continue;
+    const expectedAfter = Number(
+      Math.min(VOLUME12_RESEARCH_PCT_MAX, tx.beforePct + spec.pctGainPerRun).toFixed(4)
+    );
+    const expectedDelta = Number((expectedAfter - tx.beforePct).toFixed(4));
+    if (
+      Math.abs(tx.afterPct - expectedAfter) > 1e-6 ||
+      tx.pctDelta <= 0 ||
+      tx.pctDelta > spec.pctGainPerRun + 1e-6 ||
+      Math.abs(tx.pctDelta - expectedDelta) > 1e-6
+    ) {
+      continue;
+    }
+
+    // Validate deductedItems matches action.costItems 1-for-1 and item provenance in codex
+    if (tx.deductedItems.length !== spec.costItems.length) continue;
+    let itemsOk = true;
+    for (let idx = 0; idx < spec.costItems.length; idx += 1) {
+      const expectedCost = spec.costItems[idx];
+      const actualDed = tx.deductedItems[idx];
+      if (
+        !actualDed ||
+        actualDed.itemId !== expectedCost.itemId ||
+        actualDed.count !== expectedCost.count ||
+        actualDed.beforeQty < expectedCost.count ||
+        actualDed.afterQty !== actualDed.beforeQty - expectedCost.count ||
+        actualDed.afterQty < 0 ||
+        !ITEMS[actualDed.itemId]
+      ) {
+        itemsOk = false;
+        break;
+      }
+      if (codexSet && !codexSet.has(actualDed.itemId)) {
+        itemsOk = false;
+        break;
+      }
+    }
+    if (!itemsOk) continue;
+
+    // Reject duplicate txId OR duplicate (actionId, runIndex)
+    if (seenTxIds.has(tx.txId)) continue;
+    const actionRunKey = `${tx.actionId}#${tx.runIndex}`;
+    if (seenActionRunKeys.has(actionRunKey)) continue;
+    seenTxIds.add(tx.txId);
+    seenActionRunKeys.add(actionRunKey);
+
+    if (!groupedCandidates[tx.actionId]) groupedCandidates[tx.actionId] = [];
+    groupedCandidates[tx.actionId].push(tx);
+  }
+
+  // Keep only contiguous 1..k runs with monotonically non-decreasing timestamps and non-decreasing track pct
+  const takeContiguousTxs = (
+    actionId: string,
+    allowed: boolean
+  ): Volume12ResearchActionTransaction[] => {
+    if (!allowed) return [];
     const spec = VOLUME12_RESEARCH_MATERIAL_ACTION_MAP[actionId];
-    if (!spec) return 0;
-    const raw = Math.floor(Number(input.researchActionCounts[actionId]) || 0);
-    return Math.max(0, Math.min(spec.maxRuns, raw));
+    if (!spec) return [];
+    const list = (groupedCandidates[actionId] ?? []).slice().sort((a, b) => a.runIndex - b.runIndex);
+    const out: Volume12ResearchActionTransaction[] = [];
+    let expectedRun = 1;
+    let prevTs = 0;
+    let prevAfter = -1;
+    for (const tx of list) {
+      if (out.length >= spec.maxRuns) break;
+      if (tx.runIndex !== expectedRun) break;
+      if (tx.timestamp < prevTs) break;
+      if (prevAfter >= 0 && tx.beforePct < prevAfter - 1e-6) break;
+      out.push(tx);
+      expectedRun += 1;
+      prevTs = tx.timestamp;
+      prevAfter = tx.afterPct;
+    }
+    return out;
   };
 
   // Consciousness action gain
-  const conFinalRuns =
+  const conFinalTxs = takeContiguousTxs(
+    'act_res_con_final_synthesis',
     p7PrereqOk && conBase >= 85 && nodes.includes('node_v12_m21_consciousness_spectrum')
-      ? clampActionCount('act_res_con_final_synthesis')
-      : 0;
+  );
+  const conFinalRuns = conFinalTxs.length;
   const explainableCon = Math.min(VOLUME12_RESEARCH_PCT_MAX, conBase + conFinalRuns * 5);
 
   // Primordial sequential action gain (L1 -> L2 -> Deep)
-  const l1Runs = p1PrereqOk ? clampActionCount('act_res_pri_l1_analysis') : 0;
+  const l1Txs = takeContiguousTxs('act_res_pri_l1_analysis', p1PrereqOk);
+  const l1Runs = l1Txs.length;
   const priAfterL1 = priBase + l1Runs * 5;
-  const l2Runs = p3PrereqOk && priAfterL1 >= 30 ? clampActionCount('act_res_pri_l2_analysis') : 0;
+  const l2Txs = takeContiguousTxs('act_res_pri_l2_analysis', p3PrereqOk && priAfterL1 >= 30);
+  const l2Runs = l2Txs.length;
   const priAfterL2 = priAfterL1 + l2Runs * 8;
-  const priDeepRuns =
-    p7PrereqOk && priAfterL2 >= 85 ? clampActionCount('act_res_pri_l2_deep_synthesis') : 0;
+  const priDeepTxs = takeContiguousTxs(
+    'act_res_pri_l2_deep_synthesis',
+    p7PrereqOk && priAfterL2 >= 85
+  );
+  const priDeepRuns = priDeepTxs.length;
   const explainablePri = Math.min(VOLUME12_RESEARCH_PCT_MAX, priAfterL2 + priDeepRuns * 5);
 
   // Revival sequential action gain (Netherworld Seal -> Final Cut)
@@ -568,14 +741,32 @@ export function resolveVerifiedV12AuthorityEvidence(
     puzzles.includes('puz_v12_netherworld_archive_decode') ||
     bosses.includes('v12_boss_netherworld_sovereign') ||
     quests.includes('q_v12_h04_samsara_source');
-  const sealRuns =
-    p5PrereqOk && hasSealSource ? clampActionCount('act_res_rev_seal_analysis') : 0;
+  const sealTxs = takeContiguousTxs('act_res_rev_seal_analysis', p5PrereqOk && hasSealSource);
+  const sealRuns = sealTxs.length;
   const revAfterSeal = revBase + sealRuns * 10;
-  const revFinalRuns =
+  const revFinalTxs = takeContiguousTxs(
+    'act_res_rev_final_cut',
     p7PrereqOk && revAfterSeal >= 85 && nodes.includes('node_v12_m20_revival_circuit_study')
-      ? clampActionCount('act_res_rev_final_cut')
-      : 0;
+  );
+  const revFinalRuns = revFinalTxs.length;
   const explainableRev = Math.min(VOLUME12_RESEARCH_PCT_MAX, revAfterSeal + revFinalRuns * 5);
+
+  const verifiedActionCounts: Record<string, number> = {};
+  if (l1Runs > 0) verifiedActionCounts['act_res_pri_l1_analysis'] = l1Runs;
+  if (l2Runs > 0) verifiedActionCounts['act_res_pri_l2_analysis'] = l2Runs;
+  if (priDeepRuns > 0) verifiedActionCounts['act_res_pri_l2_deep_synthesis'] = priDeepRuns;
+  if (sealRuns > 0) verifiedActionCounts['act_res_rev_seal_analysis'] = sealRuns;
+  if (revFinalRuns > 0) verifiedActionCounts['act_res_rev_final_cut'] = revFinalRuns;
+  if (conFinalRuns > 0) verifiedActionCounts['act_res_con_final_synthesis'] = conFinalRuns;
+
+  const verifiedResearchTransactions: Volume12ResearchActionTransaction[] = [
+    ...l1Txs,
+    ...l2Txs,
+    ...priDeepTxs,
+    ...sealTxs,
+    ...revFinalTxs,
+    ...conFinalTxs,
+  ].sort((a, b) => a.timestamp - b.timestamp || a.actionId.localeCompare(b.actionId) || a.runIndex - b.runIndex);
 
   const verifiedResearchProgress: Volume12ResearchProgress = {
     consciousnessPct: Math.min(normalizeV12ResearchPct(rawRp.consciousnessPct), explainableCon),
@@ -594,6 +785,8 @@ export function resolveVerifiedV12AuthorityEvidence(
     verifiedDaoSourcesRecorded,
     verifiedResearchProgress,
     verifiedResearchSourcesRecorded,
+    verifiedActionCounts,
+    verifiedResearchTransactions,
     verifiedAnlanState,
   };
 }
@@ -1048,7 +1241,7 @@ export function cloneVolume12State(
     ? Array.from(new Set(src.researchSourcesRecorded!.filter((x) => typeof x === 'string')))
     : [];
 
-  const researchActionCounts: Record<string, number> = {};
+  let researchActionCounts: Record<string, number> = {};
   if (src.researchActionCounts && typeof src.researchActionCounts === 'object') {
     for (const [actId, cnt] of Object.entries(src.researchActionCounts)) {
       if (VOLUME12_RESEARCH_MATERIAL_ACTION_MAP[actId]) {
@@ -1136,6 +1329,7 @@ export function cloneVolume12State(
   const verifiedAnlan = resolveVerifiedV12AnlanState(src.anlanState, evidence);
   const tenFiendsDefeated = sanitizeValidV12TenFiendIds(src.tenFiendsDefeated);
   const sageMarks = sanitizeValidV12SageMarks(src.sageMarks);
+  const evTransactions = sanitizeV12ResearchTransactions(evidence?.researchTransactions);
 
   const authEvidenceInput: V12AuthorityEvidenceInput = {
     plotFlags: evFlags,
@@ -1143,12 +1337,15 @@ export function cloneVolume12State(
     completedNodes: evNodes,
     solvedPuzzleIds: evPuzzles,
     claimedQuestIds: evQuests,
+    ...(Array.isArray(evidence?.codexItems) ? { codexItems: evidence.codexItems } : {}),
     daoTraceInsight,
     daoTraceSourcesRecorded,
     hasExplicitDaoSources,
     researchProgress,
     researchSourcesRecorded,
     researchActionCounts,
+    researchTransactions: evTransactions,
+    hasExplicitResearchTransactions: Boolean(evidence?.hasExplicitResearchTransactions),
     hasExplicitResearchSources: hasExplicitResearchSources || researchSourcesRecorded.includes('legacy_migration:schema9_v1'),
     primordialResearch,
     altarOriginShattered,
@@ -1162,10 +1359,14 @@ export function cloneVolume12State(
     const resolvedEvidence = resolveVerifiedV12AuthorityEvidence(authEvidenceInput);
     daoTraceSourcesRecorded = resolvedEvidence.verifiedDaoSourcesRecorded;
     researchSourcesRecorded = resolvedEvidence.verifiedResearchSourcesRecorded;
+    researchActionCounts = { ...resolvedEvidence.verifiedActionCounts };
     authEvidenceInput.daoTraceSourcesRecorded = daoTraceSourcesRecorded;
     authEvidenceInput.researchSourcesRecorded = researchSourcesRecorded;
+    authEvidenceInput.researchActionCounts = researchActionCounts;
+    authEvidenceInput.researchTransactions = resolvedEvidence.verifiedResearchTransactions;
     authEvidenceInput.hasExplicitDaoSources = true;
     authEvidenceInput.hasExplicitResearchSources = true;
+    authEvidenceInput.hasExplicitResearchTransactions = true;
   }
 
   const authorityHistory: Volume12AuthorityTransitionRecord[] = Array.isArray(src.authorityHistory)
@@ -1703,6 +1904,7 @@ export function extractV12AuthorityEvidenceFromState(state: GameState): V12Autho
     completedNodes: state.exploration?.completedNodes ?? [],
     solvedPuzzleIds,
     claimedQuestIds,
+    codexItems: state.codex?.items ?? [],
     daoTraceInsight: normalizeV12DaoTraceInsight(v12.daoTraceInsight),
     daoTraceSourcesRecorded: v12.daoTraceSourcesRecorded ?? [],
     hasExplicitDaoSources: Array.isArray(v12.daoTraceSourcesRecorded),
@@ -1716,6 +1918,8 @@ export function extractV12AuthorityEvidenceFromState(state: GameState): V12Autho
     },
     researchSourcesRecorded: v12.researchSourcesRecorded ?? [],
     researchActionCounts: v12.researchActionCounts ?? {},
+    researchTransactions: sanitizeV12ResearchTransactions(state.v12ResearchTransactions),
+    hasExplicitResearchTransactions: Array.isArray(state.v12ResearchTransactions),
     hasExplicitResearchSources: Array.isArray(v12.researchSourcesRecorded),
     primordialResearch: v12.primordialResearch,
     altarOriginShattered,
@@ -1729,7 +1933,7 @@ export function extractV12AuthorityEvidenceFromState(state: GameState): V12Autho
 /**
  * 权威完整性收敛（Fail-Closed）：
  * 若当前存档或内存状态的 authorityLevel 超出了真实世界连续实证所能支持的最大等级，
- * 或存在无世界证据支撑的源记录/始祖越界数据，则立即清理并收敛，绝不允许无证据越级权限生效。
+ * 或存在无世界证据支撑的源记录/始祖越界数据/伪造主动研究次数与孤立交易，则立即清理并收敛，绝不允许无证据越级权限生效。
  */
 export function reconcileV12AuthorityProgress(
   state: GameState,
@@ -1758,7 +1962,7 @@ export function reconcileV12AuthorityProgress(
   v12.ancestorsTracker = cleanTracker;
   evInput.ancestorsTracker = cleanTracker;
 
-  // Prune uncorroborated source IDs so forged source lists cannot explain forged totals or stick across syncs
+  // Prune uncorroborated source IDs, invalid/duplicate/orphaned research transactions & calibrate researchActionCounts
   const verified = resolveVerifiedV12AuthorityEvidence(evInput);
   if (Array.isArray(v12.daoTraceSourcesRecorded)) {
     v12.daoTraceSourcesRecorded = verified.verifiedDaoSourcesRecorded;
@@ -1768,6 +1972,15 @@ export function reconcileV12AuthorityProgress(
     v12.researchSourcesRecorded = verified.verifiedResearchSourcesRecorded;
     evInput.researchSourcesRecorded = verified.verifiedResearchSourcesRecorded;
   }
+  const cleanTxs = verified.verifiedResearchTransactions.map((tx) => ({
+    ...tx,
+    deductedItems: tx.deductedItems.map((d) => ({ ...d })),
+  }));
+  state.v12ResearchTransactions = cleanTxs;
+  v12.researchActionCounts = { ...verified.verifiedActionCounts };
+  evInput.researchTransactions = cleanTxs;
+  evInput.researchActionCounts = v12.researchActionCounts;
+  evInput.hasExplicitResearchTransactions = true;
 
   const res = reconcileV12AuthorityLevelFromContext(v12.authorityLevel, evInput, true);
   if (res.reconciled && res.reason) {
@@ -3485,13 +3698,13 @@ export function getV12ResearchActionStatus(
   if (!action) return null;
 
   const v12 = state.volume12;
-  const usedRuns = Math.max(0, Math.floor(v12?.researchActionCounts?.[actionId] ?? 0));
+  const verifiedEv = resolveVerifiedV12AuthorityEvidence(
+    extractV12AuthorityEvidenceFromState(state)
+  );
+  const usedRuns = Math.max(0, Math.floor(verifiedEv.verifiedActionCounts[actionId] ?? 0));
   const remainingRuns = Math.max(0, action.maxRuns - usedRuns);
   const fieldKey = getResearchTrackFieldKey(action.track);
-  const verifiedResearch = resolveVerifiedV12AuthorityEvidence(
-    extractV12AuthorityEvidenceFromState(state)
-  ).verifiedResearchProgress;
-  const curPct = normalizeV12ResearchPct(verifiedResearch[fieldKey] ?? 0);
+  const curPct = normalizeV12ResearchPct(verifiedEv.verifiedResearchProgress[fieldKey] ?? 0);
 
   const missingItems = action.costItems
     .map((ci) => {
@@ -3601,7 +3814,10 @@ export interface Volume12AdvanceResearchResult {
 }
 
 /**
- * 主动耗材研究接口：校验合法动作与材料库存 -> 原子扣除材料 -> 推进单一研究路线 -> 写入可追踪计数 -> 收敛双真源。
+ * 主动耗材研究接口：
+ * 校验合法动作与真实实证计数 -> 全量库存/进度快照 -> 原子扣除材料并核验差额 ->
+ * 推进研究路线并生成唯一顶层交易凭证 -> 校验事务一致性（失败全量回滚）-> 收敛双真源。
+ * 绝不接受任何外部调用方传入的完成声明或预置凭证。
  */
 export function advanceV12ResearchTrack(
   state: GameState,
@@ -3631,7 +3847,16 @@ export function advanceV12ResearchTrack(
   }
   const { action } = status;
   const fieldKey = getResearchTrackFieldKey(action.track);
-  const currentVal = normalizeV12ResearchPct(state.volume12?.researchProgress?.[fieldKey] ?? 0);
+  const verifiedBefore = resolveVerifiedV12AuthorityEvidence(
+    extractV12AuthorityEvidenceFromState(state)
+  );
+  const currentVerifiedVal = normalizeV12ResearchPct(
+    verifiedBefore.verifiedResearchProgress[fieldKey] ?? 0
+  );
+  const verifiedRunsBefore = Math.max(
+    0,
+    Math.floor(verifiedBefore.verifiedActionCounts[actionId] ?? 0)
+  );
 
   if (!status.canExecute) {
     return {
@@ -3639,80 +3864,245 @@ export function advanceV12ResearchTrack(
       actionId,
       track: action.track,
       delta: 0,
-      value: currentVal,
+      value: currentVerifiedVal,
       remainingRuns: status.remainingRuns,
       message: status.reason ?? '尚未满足该项研究执行条件。',
     };
   }
 
   // Verify every required material belongs to known item registry before deducting
+  const beforeQtyByItem: { itemId: string; count: number; beforeQty: number }[] = [];
   for (const ci of action.costItems) {
-    if (!ITEMS[ci.itemId] || ci.count <= 0 || getItemCount(state, ci.itemId) < ci.count) {
+    const qty = getItemCount(state, ci.itemId);
+    if (!ITEMS[ci.itemId] || !Number.isInteger(ci.count) || ci.count <= 0 || qty < ci.count) {
       return {
         ok: false,
         actionId,
         track: action.track,
         delta: 0,
-        value: currentVal,
+        value: currentVerifiedVal,
         remainingRuns: status.remainingRuns,
         message: `研究材料校验失败：${ITEMS[ci.itemId]?.name ?? ci.itemId} 数量不足或非法。`,
       };
     }
+    beforeQtyByItem.push({ itemId: ci.itemId, count: ci.count, beforeQty: qty });
   }
 
-  // Atomic deduction after all validations pass
-  for (const ci of action.costItems) {
-    const removed = removeItemFromInventory(state, ci.itemId, ci.count);
-    if (!removed) {
+  const nextRunIndex = verifiedRunsBefore + 1;
+  if (nextRunIndex > action.maxRuns) {
+    return {
+      ok: false,
+      actionId,
+      track: action.track,
+      delta: 0,
+      value: currentVerifiedVal,
+      remainingRuns: 0,
+      message: '该阶段研究推演已达上限。',
+    };
+  }
+
+  const nextVal = normalizeV12ResearchPct(currentVerifiedVal + action.pctGainPerRun);
+  const delta = Number((nextVal - currentVerifiedVal).toFixed(4));
+  if (delta <= 0) {
+    return {
+      ok: false,
+      actionId,
+      track: action.track,
+      delta: 0,
+      value: currentVerifiedVal,
+      remainingRuns: status.remainingRuns,
+      message: '研究进度未产生有效增量，操作已中止。',
+    };
+  }
+
+  const v12 = ensureVolume12State(state);
+  // Pre-mutation full atomic snapshots for zero-leak rollback on any deduction/settlement failure
+  const inventorySnapshot = state.inventory.map((entry) => ({
+    ...entry,
+    ...(entry.affixes ? { affixes: entry.affixes.map((af) => ({ ...af })) } : {}),
+  }));
+  const prevTransactions = Array.isArray(state.v12ResearchTransactions)
+    ? state.v12ResearchTransactions.map((tx) => ({
+        ...tx,
+        deductedItems: tx.deductedItems.map((d) => ({ ...d })),
+      }))
+    : [];
+  const prevProgress: Volume12ResearchProgress = {
+    consciousnessPct: normalizeV12ResearchPct(v12.researchProgress?.consciousnessPct ?? 0),
+    primordialPct: normalizeV12ResearchPct(v12.researchProgress?.primordialPct ?? 0),
+    revivalPct: normalizeV12ResearchPct(v12.researchProgress?.revivalPct ?? 0),
+    ...(v12.researchProgress?.lockedBeforeJidaoPctFloor !== undefined
+      ? { lockedBeforeJidaoPctFloor: v12.researchProgress.lockedBeforeJidaoPctFloor }
+      : {}),
+  };
+  const prevActionCounts = { ...(v12.researchActionCounts ?? {}) };
+  const prevPrimordialResearch = {
+    ...v12.primordialResearch,
+    studiedNodes: [...v12.primordialResearch.studiedNodes],
+  };
+  const prevCodexItems = Array.isArray(state.codex?.items) ? [...state.codex.items] : undefined;
+
+  const rollback = () => {
+    state.inventory = inventorySnapshot;
+    state.v12ResearchTransactions = prevTransactions;
+    v12.researchProgress = prevProgress;
+    v12.researchActionCounts = prevActionCounts;
+    v12.primordialResearch = prevPrimordialResearch;
+    if (prevCodexItems && state.codex) {
+      state.codex.items = prevCodexItems;
+    }
+  };
+
+  try {
+    // Atomic deduction + post-deduction quantity delta check
+    const deductedItems: { itemId: string; count: number; beforeQty: number; afterQty: number }[] =
+      [];
+    for (const reqCost of beforeQtyByItem) {
+      const removed = removeItemFromInventory(state, reqCost.itemId, reqCost.count);
+      const afterQty = getItemCount(state, reqCost.itemId);
+      if (!removed || afterQty !== reqCost.beforeQty - reqCost.count || afterQty < 0) {
+        rollback();
+        return {
+          ok: false,
+          actionId,
+          track: action.track,
+          delta: 0,
+          value: currentVerifiedVal,
+          remainingRuns: status.remainingRuns,
+          message: '材料扣除失败，研究操作已安全回滚。',
+        };
+      }
+      deductedItems.push({
+        itemId: reqCost.itemId,
+        count: reqCost.count,
+        beforeQty: reqCost.beforeQty,
+        afterQty,
+      });
+    }
+
+    // Ensure codex records consumed V12 research materials if initialized
+    if (state.codex && Array.isArray(state.codex.items)) {
+      for (const ded of deductedItems) {
+        if (!state.codex.items.includes(ded.itemId)) {
+          state.codex.items.push(ded.itemId);
+        }
+      }
+    }
+
+    const baseList = verifiedBefore.verifiedResearchTransactions.map((tx) => ({
+      ...tx,
+      deductedItems: tx.deductedItems.map((d) => ({ ...d })),
+    }));
+    const usedTxIds = new Set(baseList.map((tx) => tx.txId));
+    if (baseList.some((tx) => tx.actionId === actionId && tx.runIndex === nextRunIndex)) {
+      rollback();
       return {
         ok: false,
         actionId,
         track: action.track,
         delta: 0,
-        value: currentVal,
+        value: currentVerifiedVal,
         remainingRuns: status.remainingRuns,
-        message: '材料扣除失败，研究操作已中止。',
+        message: '检测到重复研究操作流水，已拒绝重复记账并回滚。',
       };
     }
+
+    const baseTs = typeof now === 'number' && Number.isFinite(now) && now > 0 ? Math.floor(now) : Date.now();
+    const maxActionPrevTs = baseList
+      .filter((tx) => tx.actionId === actionId)
+      .reduce((mx, tx) => Math.max(mx, tx.timestamp), 0);
+    const txTimestamp = Math.max(baseTs, maxActionPrevTs);
+    let seq = baseList.length + 1;
+    let txId = `v12tx_${actionId}_r${nextRunIndex}_${txTimestamp}_${seq}`;
+    while (usedTxIds.has(txId)) {
+      seq += 1;
+      txId = `v12tx_${actionId}_r${nextRunIndex}_${txTimestamp}_${seq}`;
+    }
+
+    const newTx: Volume12ResearchActionTransaction = {
+      txId,
+      actionId,
+      runIndex: nextRunIndex,
+      track: action.track,
+      beforePct: currentVerifiedVal,
+      afterPct: nextVal,
+      pctDelta: delta,
+      deductedItems,
+      timestamp: txTimestamp,
+      authorityLevelAtExecution: normalizeV12AuthorityLevel(v12.authorityLevel),
+      executionSource: 'advanceV12ResearchTrack',
+    };
+
+    state.v12ResearchTransactions = [...baseList, newTx];
+    if (!v12.researchProgress) {
+      v12.researchProgress = { consciousnessPct: 0, primordialPct: 0, revivalPct: 0 };
+    }
+    v12.researchProgress[fieldKey] = nextVal;
+    v12.researchActionCounts = {
+      ...verifiedBefore.verifiedActionCounts,
+      [actionId]: nextRunIndex,
+    };
+    v12.primordialResearch.l1Fragments = getItemCount(state, 'mat_v12_primordial_l1_fragment');
+    v12.primordialResearch.l2HighDensitySamples = getItemCount(
+      state,
+      'mat_v12_primordial_l2_sample'
+    );
+
+    syncV12ResearchDualSource(state);
+
+    // Post-settlement invariant check: newly minted transaction must be recognized & accepted cleanly
+    const postVerified = resolveVerifiedV12AuthorityEvidence(
+      extractV12AuthorityEvidenceFromState(state)
+    );
+    if (
+      (postVerified.verifiedActionCounts[actionId] ?? 0) !== nextRunIndex ||
+      !postVerified.verifiedResearchTransactions.some((t) => t.txId === txId)
+    ) {
+      rollback();
+      return {
+        ok: false,
+        actionId,
+        track: action.track,
+        delta: 0,
+        value: currentVerifiedVal,
+        remainingRuns: status.remainingRuns,
+        message: '研究完成凭证一致性核验未通过，操作已回滚。',
+      };
+    }
+
+    tryAdvanceV12AuthorityStep(state, txTimestamp);
+
+    const trackLabel =
+      action.track === 'consciousness'
+        ? '高原意识研究'
+        : action.track === 'primordial'
+          ? '原初本质研究'
+          : '复活机制研究';
+    const remainingRuns = Math.max(0, action.maxRuns - nextRunIndex);
+    const msg = `【${action.label}完成】${trackLabel} +${delta}%（当前 ${nextVal}%，剩余可执行 ${remainingRuns} 次）。`;
+    pushV12Log(state, msg, txTimestamp);
+
+    return {
+      ok: true,
+      actionId,
+      track: action.track,
+      delta,
+      value: nextVal,
+      remainingRuns,
+      message: msg,
+    };
+  } catch {
+    rollback();
+    return {
+      ok: false,
+      actionId,
+      track: action.track,
+      delta: 0,
+      value: currentVerifiedVal,
+      remainingRuns: status.remainingRuns,
+      message: '研究结算出现异常，已原子回滚材料与状态。',
+    };
   }
-
-  const v12 = ensureVolume12State(state);
-  if (!v12.researchProgress) {
-    v12.researchProgress = { consciousnessPct: 0, primordialPct: 0, revivalPct: 0 };
-  }
-  if (!v12.researchActionCounts) {
-    v12.researchActionCounts = {};
-  }
-
-  const nextVal = normalizeV12ResearchPct(currentVal + action.pctGainPerRun);
-  const delta = Number((nextVal - currentVal).toFixed(4));
-  v12.researchProgress[fieldKey] = nextVal;
-  v12.researchActionCounts[actionId] = status.usedRuns + 1;
-  v12.primordialResearch.l1Fragments = getItemCount(state, 'mat_v12_primordial_l1_fragment');
-  v12.primordialResearch.l2HighDensitySamples = getItemCount(state, 'mat_v12_primordial_l2_sample');
-
-  syncV12ResearchDualSource(state);
-  tryAdvanceV12AuthorityStep(state, now);
-
-  const trackLabel =
-    action.track === 'consciousness'
-      ? '高原意识研究'
-      : action.track === 'primordial'
-        ? '原初本质研究'
-        : '复活机制研究';
-  const remainingRuns = Math.max(0, action.maxRuns - v12.researchActionCounts[actionId]);
-  const msg = `【${action.label}完成】${trackLabel} +${delta}%（当前 ${nextVal}%，剩余可执行 ${remainingRuns} 次）。`;
-  pushV12Log(state, msg, now);
-
-  return {
-    ok: true,
-    actionId,
-    track: action.track,
-    delta,
-    value: nextVal,
-    remainingRuns,
-    message: msg,
-  };
 }
 
 /**

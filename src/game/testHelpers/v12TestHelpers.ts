@@ -3,19 +3,25 @@ import {
   VOLUME12_ANCESTOR_BOSS_IDS,
   VOLUME12_AUTHORITY_LEVELS,
   VOLUME12_DAO_TRACE_SOURCE_MAP,
+  VOLUME12_RESEARCH_MATERIAL_ACTION_MAP,
+  VOLUME12_RESEARCH_NATURAL_SOURCE_MAP,
   VOLUME12_SAGE_MARK_EVIDENCE_SPECS,
   VOLUME12_SAGE_MARK_LABELS,
   VOLUME12_TEN_FIEND_IDS,
 } from '../data/volume12WorldData';
+import { addItemToInventory } from '../systems/inventorySystem';
 import { grantPlotFlag } from '../systems/plotProgressSystem';
 import {
   advanceV12AuthorityLevel,
+  advanceV12ResearchTrack,
   ensureVolume12State,
+  extractV12AuthorityEvidenceFromState,
   getV12AuthorityOrder,
   normalizeV12AuthorityLevel,
   normalizeV12DaoTraceInsight,
   normalizeV12ResearchPct,
   recordV12CombatVictory,
+  resolveVerifiedV12AuthorityEvidence,
   syncVolume12Progress,
   validateV12AuthorityLevel,
   validateV12DaoTraceInsight,
@@ -180,10 +186,45 @@ export function testPrepareV12AuthorityEvidenceUpTo(
   const addResSrc = (srcId: string) => {
     if (!v12.researchSourcesRecorded!.includes(srcId)) {
       v12.researchSourcesRecorded!.push(srcId);
+      if (!options?.preserveExistingResearchAndDao) {
+        const src = VOLUME12_RESEARCH_NATURAL_SOURCE_MAP[srcId];
+        if (src) {
+          const fk =
+            src.track === 'consciousness'
+              ? 'consciousnessPct'
+              : src.track === 'primordial'
+                ? 'primordialPct'
+                : 'revivalPct';
+          v12.researchProgress![fk] = Math.min(100, (v12.researchProgress![fk] ?? 0) + src.pctGain);
+        }
+      }
     }
   };
-  const setMinActionRuns = (actId: string, runs: number) => {
-    v12.researchActionCounts![actId] = Math.max(v12.researchActionCounts![actId] ?? 0, runs);
+  const advanceUpToOrder = (maxOrder: number) => {
+    for (const _lvl of VOLUME12_AUTHORITY_LEVELS) {
+      const curOrder = getV12AuthorityOrder(normalizeV12AuthorityLevel(v12.authorityLevel));
+      if (curOrder >= maxOrder) break;
+      const step = advanceV12AuthorityLevel(state);
+      if (!step.ok || !step.advanced) break;
+    }
+  };
+  const runMissingResearchAction = (actionId: string, targetRuns: number) => {
+    const def = VOLUME12_RESEARCH_MATERIAL_ACTION_MAP[actionId];
+    if (!def) return;
+    const existingVerified =
+      resolveVerifiedV12AuthorityEvidence(extractV12AuthorityEvidenceFromState(state))
+        .verifiedActionCounts[actionId] ?? 0;
+    for (let r = existingVerified; r < targetRuns; r += 1) {
+      for (const ci of def.costItems) {
+        addItemToInventory(state, ci.itemId, ci.count);
+      }
+      const res = advanceV12ResearchTrack(state, actionId);
+      if (!res.ok) {
+        throw new Error(
+          `testPrepareV12AuthorityEvidenceUpTo failed running ${actionId} (${r + 1}/${targetRuns}): ${res.message || 'unknown'}`
+        );
+      }
+    }
   };
   const setMinDao = (minVal: number) => {
     const cur = normalizeV12DaoTraceInsight(v12.daoTraceInsight);
@@ -425,11 +466,12 @@ export function testPrepareV12AuthorityEvidenceUpTo(
     ]) {
       addResSrc(sid);
     }
-    setMinActionRuns('act_res_pri_l1_analysis', 6);
-    setMinActionRuns('act_res_pri_l2_analysis', 5);
-    setMinActionRuns('act_res_rev_seal_analysis', 1);
-    setMinResearch(75, 75, 75);
     setMinDao(130);
+    advanceUpToOrder(8);
+    runMissingResearchAction('act_res_rev_seal_analysis', 1);
+    runMissingResearchAction('act_res_pri_l1_analysis', 6);
+    runMissingResearchAction('act_res_pri_l2_analysis', 5);
+    setMinResearch(75, 75, 75);
   }
   if (targetOrder >= 10) {
     for (let i = 0; i < VOLUME12_ANCESTOR_BOSS_IDS.length; i += 1) {
@@ -461,11 +503,12 @@ export function testPrepareV12AuthorityEvidenceUpTo(
     addDaoSrc('dao_quest_ch7_02');
     addDaoSrc('dao_node_m24');
     addResSrc('res_con_m24_coffin_probe');
-    setMinActionRuns('act_res_pri_l2_deep_synthesis', 2);
-    setMinActionRuns('act_res_rev_final_cut', 1);
-    setMinActionRuns('act_res_con_final_synthesis', 1);
-    setMinResearch(90, 90, 90);
     setMinDao(150);
+    advanceUpToOrder(9);
+    runMissingResearchAction('act_res_pri_l2_deep_synthesis', 2);
+    runMissingResearchAction('act_res_rev_final_cut', 1);
+    runMissingResearchAction('act_res_con_final_synthesis', 1);
+    setMinResearch(90, 90, 90);
   }
 
   // Ensure valid explainable Dao Trace matches source table sums if preserveExistingResearchAndDao is false
@@ -489,12 +532,7 @@ export function testPrepareV12AuthorityEvidenceUpTo(
   }
 
   // Sync V12 progress without erasing higher test floors, then advance P0 -> ... -> targetLevel monotonically
-  for (const _lvl of VOLUME12_AUTHORITY_LEVELS) {
-    const curOrder = getV12AuthorityOrder(normalizeV12AuthorityLevel(v12.authorityLevel));
-    if (curOrder >= targetOrder) break;
-    const step = advanceV12AuthorityLevel(state);
-    if (!step.ok || !step.advanced) break;
-  }
+  advanceUpToOrder(targetOrder);
   void syncVolume12Progress;
 }
 

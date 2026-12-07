@@ -380,6 +380,7 @@ export function migrateModSaveBucket(
   evidence?: {
     defeatedBosses?: readonly string[];
     codexMonsterKills?: Readonly<Record<string, number>>;
+    codexItems?: readonly string[];
   }
 ): ModPackSaveBucket {
   const missingNormalRoundsBeforeClone =
@@ -412,6 +413,12 @@ export function migrateModSaveBucket(
   } else {
     next.aboveHeavens = cloneAboveHeavensState(next.aboveHeavens);
   }
+  const combinedCodexItems = Array.from(
+    new Set([
+      ...(next.modCodexItems ?? []),
+      ...(Array.isArray(evidence?.codexItems) ? evidence.codexItems : []),
+    ])
+  );
   if (next.volume12) {
     next.volume12 = cloneVolume12State(next.volume12, {
       plotFlags: next.lore?.plotFlags,
@@ -424,6 +431,9 @@ export function migrateModSaveBucket(
         .filter(([, q]) => q?.status === 'claimed' || q?.status === 'completed')
         .map(([qId]) => qId),
       codexMonsterKills: evidence?.codexMonsterKills,
+      codexItems: combinedCodexItems,
+      researchTransactions: next.v12ResearchTransactions,
+      hasExplicitResearchTransactions: Array.isArray(next.v12ResearchTransactions),
     });
   }
 
@@ -458,6 +468,7 @@ export function migrateGameStateModSchema(state: GameState): void {
     state.modSaves.perfect_zhetian = migrateModSaveBucket(state.modSaves.perfect_zhetian, {
       defeatedBosses: state.defeatedBosses,
       codexMonsterKills: state.codex?.monsters,
+      codexItems: state.codex?.items,
     });
   }
 
@@ -479,6 +490,9 @@ export function migrateGameStateModSchema(state: GameState): void {
             .filter(([, q]) => q?.status === 'claimed' || q?.status === 'completed')
             .map(([qId]) => qId),
           codexMonsterKills: state.codex?.monsters,
+          codexItems: state.codex?.items,
+          researchTransactions: state.v12ResearchTransactions,
+          hasExplicitResearchTransactions: Array.isArray(state.v12ResearchTransactions),
         });
       }
       const knownIds = new Set<string>([

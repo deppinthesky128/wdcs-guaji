@@ -18,6 +18,7 @@ import {
   Volume12R29InternalTier,
   Volume12R29PhaseCategory,
   Volume12R29StageId,
+  Volume12ResearchActionTransaction,
   Volume12ResearchTrackKey,
   Volume12XiandiInternalSubStage,
 } from '../types';
@@ -572,6 +573,9 @@ export interface Volume12AnlanEvidenceContext {
   solvedPuzzleIds?: readonly string[];
   claimedQuestIds?: readonly string[];
   codexMonsterKills?: Readonly<Record<string, number>>;
+  codexItems?: readonly string[];
+  researchTransactions?: readonly Volume12ResearchActionTransaction[];
+  hasExplicitResearchTransactions?: boolean;
 }
 
 export function resolveVerifiedV12AnlanState(
