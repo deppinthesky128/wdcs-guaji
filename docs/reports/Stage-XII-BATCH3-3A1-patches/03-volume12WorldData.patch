@@ -1,0 +1,377 @@
+diff --git a/src/game/data/volume12WorldData.ts b/src/game/data/volume12WorldData.ts
+index dfc9221..1fa3bfe 100644
+--- a/src/game/data/volume12WorldData.ts
++++ b/src/game/data/volume12WorldData.ts
+@@ -18,6 +18,7 @@ import {
+   Volume12R29InternalTier,
+   Volume12R29PhaseCategory,
+   Volume12R29StageId,
++  Volume12ResearchTrackKey,
+   Volume12XiandiInternalSubStage,
+ } from '../types';
+ 
+@@ -534,6 +535,7 @@ export function sanitizeValidV12SageMarks(raw: unknown): string[] {
+ export interface Volume12AnlanEvidenceContext {
+   plotFlags?: readonly string[];
+   defeatedBosses?: readonly string[];
++  completedNodes?: readonly string[];
+ }
+ 
+ export function resolveVerifiedV12AnlanState(
+@@ -4332,3 +4334,356 @@ export const VOLUME12_ACHIEVEMENTS: AchievementDefinition[] = [
+     modId: MOD_ID,
+   },
+ ];
++
++// =========================================================================
++// Stage XII-BATCH3-3A1: Dao Trace (0..150) & Three Research Tracks (0..100%)
++// Centralized, Auditable Natural Progression Configuration Tables
++// =========================================================================
++
++export type Volume12DaoTraceSourceCategory =
++  | 'exploration_node'
++  | 'puzzle'
++  | 'quest'
++  | 'main_channel'
++  | 'boss_victory';
++
++export type Volume12RewardTriggerType = 'node' | 'puzzle' | 'quest' | 'plot_flag' | 'boss';
++
++export interface Volume12DaoTraceRewardSource {
++  id: string;
++  category: Volume12DaoTraceSourceCategory;
++  amount: number;
++  triggerType: Volume12RewardTriggerType;
++  triggerTargetId: string;
++  oneTime: true;
++  chapterOrStage: string;
++  mapId?: string;
++  label: string;
++}
++
++/**
++ * 集中、可审计的第十二卷道痕奖励配置表（合计精确 150，覆盖全部 28 图、3 主通道、3 解谜、核心任务与关键首杀 Boss）。
++ * 严禁由普通重复怪物/重复刷 Boss 或 UI 任意值绕过。
++ */
++export const VOLUME12_DAO_TRACE_REWARD_SOURCES: readonly Volume12DaoTraceRewardSource[] = [
++  // ---------- 第一篇：魂河（XII-01 ~ XII-03，小计 7） ----------
++  { id: 'dao_node_m01', category: 'exploration_node', amount: 1, triggerType: 'node', triggerTargetId: 'node_v12_m01_ferry_anomaly', oneTime: true, chapterOrStage: '第一篇·魂河（仙帝三道沉淀）', mapId: 'xii_m01_wan_hun_ferry', label: '万魂渡口摆渡异象勘察' },
++  { id: 'dao_node_m02', category: 'exploration_node', amount: 1, triggerType: 'node', triggerTargetId: 'node_v12_m02_wushi_sword_trace', oneTime: true, chapterOrStage: '第一篇·魂河（仙帝三道沉淀）', mapId: 'xii_m02_jiu_qu_soul_river', label: '九曲沉魂河·无始断剑残痕' },
++  { id: 'dao_node_m03', category: 'exploration_node', amount: 1, triggerType: 'node', triggerTargetId: 'node_v12_m03_counterflow_array', oneTime: true, chapterOrStage: '第一篇·魂河（仙帝三道沉淀）', mapId: 'xii_m03_counterflow_abyss', label: '逆流古阵渊·阵眼破除' },
++  { id: 'dao_puz_m03', category: 'puzzle', amount: 1, triggerType: 'puzzle', triggerTargetId: 'puz_v12_soul_counterflow_array', oneTime: true, chapterOrStage: '第一篇·魂河（仙帝三道沉淀）', mapId: 'xii_m03_counterflow_abyss', label: '解谜·魂河三阶逆流阵眼校准' },
++  { id: 'dao_boss_soul_river', category: 'boss_victory', amount: 1, triggerType: 'boss', triggerTargetId: 'v12_boss_soul_river_emperor', oneTime: true, chapterOrStage: '第一篇·魂河（仙帝三道沉淀）', mapId: 'xii_m03_counterflow_abyss', label: '首破·魂河守御仙帝' },
++  { id: 'dao_ch1_complete', category: 'main_channel', amount: 2, triggerType: 'plot_flag', triggerTargetId: 'flag_v12_ch1_channel_complete', oneTime: true, chapterOrStage: '第一篇·魂河贯通（仙帝三道沉淀）', mapId: 'xii_m03_counterflow_abyss', label: '主通道一·魂河全线贯通' },
++
++  // ---------- 第二篇：天帝葬坑（XII-04 ~ XII-06，小计 6） ----------
++  { id: 'dao_node_m04', category: 'exploration_node', amount: 1, triggerType: 'node', triggerTargetId: 'node_v12_m04_tomb_survey', oneTime: true, chapterOrStage: '第二篇·天帝葬坑（仙帝极巅）', mapId: 'xii_m04_emperor_burial_waste', label: '葬帝荒原残冢勘测' },
++  { id: 'dao_node_m05', category: 'exploration_node', amount: 1, triggerType: 'node', triggerTargetId: 'node_v12_m05_illusion_guard', oneTime: true, chapterOrStage: '第二篇·天帝葬坑（仙帝极巅）', mapId: 'xii_m05_myriad_emperor_mausoleum', label: '万帝沉眠陵·幻梦守心' },
++  { id: 'dao_node_m06', category: 'exploration_node', amount: 1, triggerType: 'node', triggerTargetId: 'node_v12_m06_duande_counsel', oneTime: true, chapterOrStage: '第二篇·天帝葬坑（仙帝极巅）', mapId: 'xii_m06_black_coffin_sacrifice_cavern', label: '黑棺献祭窟·段德残魂留话' },
++  { id: 'dao_boss_tomb_coffin', category: 'boss_victory', amount: 1, triggerType: 'boss', triggerTargetId: 'v12_boss_tomb_coffin_emperor', oneTime: true, chapterOrStage: '第二篇·天帝葬坑（仙帝极巅）', mapId: 'xii_m06_black_coffin_sacrifice_cavern', label: '首破·葬坑守棺仙帝' },
++  { id: 'dao_ch2_complete', category: 'main_channel', amount: 2, triggerType: 'plot_flag', triggerTargetId: 'flag_v12_ch2_channel_complete', oneTime: true, chapterOrStage: '第二篇·葬坑贯通（仙帝极巅）', mapId: 'xii_m06_black_coffin_sacrifice_cavern', label: '主通道二·天帝葬坑全线贯通' },
++
++  // ---------- 第三篇：四极浮土（XII-07 ~ XII-09，小计 7；前三篇累计 20） ----------
++  { id: 'dao_node_m07', category: 'exploration_node', amount: 1, triggerType: 'node', triggerTargetId: 'node_v12_m07_east_pole_flow', oneTime: true, chapterOrStage: '第三篇·四极浮土（半步祭道一重）', mapId: 'xii_m07_east_pole_sunken_star', label: '东极沉星土·地脉勘测' },
++  { id: 'dao_node_m08', category: 'exploration_node', amount: 1, triggerType: 'node', triggerTargetId: 'node_v12_m08_epoch_warning', oneTime: true, chapterOrStage: '第三篇·四极浮土（半步祭道一重）', mapId: 'xii_m08_four_poles_broken_plain', label: '四极断界原·纪元预警' },
++  { id: 'dao_node_m09', category: 'exploration_node', amount: 1, triggerType: 'node', triggerTargetId: 'node_v12_m09_sever_four_chains', oneTime: true, chapterOrStage: '第三篇·四极浮土（半步祭道一重）', mapId: 'xii_m09_prison_pillar_abyss', label: '镇狱神柱渊·斩断四极锁链' },
++  { id: 'dao_puz_m09', category: 'puzzle', amount: 1, triggerType: 'puzzle', triggerTargetId: 'puz_v12_four_poles_chains', oneTime: true, chapterOrStage: '第三篇·四极浮土（半步祭道一重）', mapId: 'xii_m09_prison_pillar_abyss', label: '解谜·四极镇狱地脉锁链解封' },
++  { id: 'dao_boss_four_poles', category: 'boss_victory', amount: 1, triggerType: 'boss', triggerTargetId: 'v12_boss_four_poles_emperor', oneTime: true, chapterOrStage: '第三篇·四极浮土（半步祭道一重）', mapId: 'xii_m09_prison_pillar_abyss', label: '首破·四极镇狱仙帝' },
++  { id: 'dao_ch3_complete', category: 'main_channel', amount: 2, triggerType: 'plot_flag', triggerTargetId: 'flag_v12_ch3_channel_complete', oneTime: true, chapterOrStage: '第三篇·四极贯通（半步祭道一重）', mapId: 'xii_m09_prison_pillar_abyss', label: '主通道三·四极浮土全线贯通' },
++
++  // ---------- 第四篇：诡异高原外围（XII-10 ~ XII-13，小计 22；累计 42） ----------
++  { id: 'dao_node_m10', category: 'exploration_node', amount: 3, triggerType: 'node', triggerTargetId: 'node_v12_m10_grey_fog_observation', oneTime: true, chapterOrStage: '第四篇·高原外围（半步祭道二至三重）', mapId: 'xii_m10_grey_fog_border', label: '灰雾边境观测' },
++  { id: 'dao_quest_ch4_01', category: 'quest', amount: 2, triggerType: 'quest', triggerTargetId: 'q_v12_ch4_01_grey_fog', oneTime: true, chapterOrStage: '第四篇·高原外围（半步祭道二至三重）', mapId: 'xii_m10_grey_fog_border', label: '主线·高原外围踏足灰雾边境' },
++  { id: 'dao_node_m11', category: 'exploration_node', amount: 3, triggerType: 'node', triggerTargetId: 'node_v12_m11_sacrifice_cycle_audit', oneTime: true, chapterOrStage: '第四篇·高原外围（半步祭道二至三重）', mapId: 'xii_m11_eternal_sacrifice_war_plain', label: '万古祭战原·复生周期考证' },
++  { id: 'dao_node_m12', category: 'exploration_node', amount: 4, triggerType: 'node', triggerTargetId: 'node_v12_m12_yefan_henren_and_diguan', oneTime: true, chapterOrStage: '第四篇·高原外围（半步祭道二至三重）', mapId: 'xii_m12_era_samsara_sea', label: '纪元轮回海·叶凡狠人帝关残影' },
++  { id: 'dao_boss_periphery', category: 'boss_victory', amount: 3, triggerType: 'boss', triggerTargetId: 'v12_boss_periphery_war_emperor', oneTime: true, chapterOrStage: '第四篇·高原外围（半步祭道二至三重）', mapId: 'xii_m12_era_samsara_sea', label: '首破·万古祭战诡异仙帝' },
++  { id: 'dao_node_m13', category: 'exploration_node', amount: 4, triggerType: 'node', triggerTargetId: 'node_v12_m13_huang_solitary_projection', oneTime: true, chapterOrStage: '第四篇·高原外围（半步祭道三重）', mapId: 'xii_m13_huang_solitary_battle_ruins', label: '荒帝独战遗墟·他化自在残响' },
++  { id: 'dao_quest_ch4_04', category: 'quest', amount: 3, triggerType: 'quest', triggerTargetId: 'q_v12_ch4_04_huang_projection', oneTime: true, chapterOrStage: '第四篇·高原外围（半步祭道三重）', mapId: 'xii_m13_huang_solitary_battle_ruins', label: '主线·外围终局荒帝独战八祖实证' },
++
++  // ---------- 第五篇：高原缓冲地带（XII-14 ~ XII-17，小计 40；累计 82） ----------
++  { id: 'dao_node_m14', category: 'exploration_node', amount: 2, triggerType: 'node', triggerTargetId: 'node_v12_m14_isolation_sampling', oneTime: true, chapterOrStage: '第五篇·缓冲地带（半步祭道四至六重）', mapId: 'xii_m14_ominous_infection_plain', label: '不祥感染原·原初隔离采样' },
++  { id: 'dao_node_m15', category: 'exploration_node', amount: 2, triggerType: 'node', triggerTargetId: 'node_v12_m15_fiend_dao_analysis', oneTime: true, chapterOrStage: '第五篇·缓冲地带（半步祭道四至六重）', mapId: 'xii_m15_ten_fiends_corruption_domain', label: '十凶堕化域·道果解析' },
++  { id: 'dao_node_m16', category: 'exploration_node', amount: 2, triggerType: 'node', triggerTargetId: 'node_v12_m16_anlan_mist_record', oneTime: true, chapterOrStage: '第五篇·缓冲地带（半步祭道五至六重）', mapId: 'xii_m16_jidao_severed_mountain', label: '祭道断界山·安澜入雾档案' },
++  { id: 'dao_node_m17', category: 'exploration_node', amount: 2, triggerType: 'node', triggerTargetId: 'node_v12_m17_unseal_core_gate', oneTime: true, chapterOrStage: '第五篇·缓冲地带（半步祭道六重）', mapId: 'xii_m17_ancestor_slumber_gate', label: '始祖沉眠门庭·启封核心门户' },
++  { id: 'dao_boss_fiend_01', category: 'boss_victory', amount: 2, triggerType: 'boss', triggerTargetId: 'v12_boss_fiend_nine_nether', oneTime: true, chapterOrStage: '第五篇·十凶镇压（半步祭道四至六重）', mapId: 'xii_m14_ominous_infection_plain', label: '首破·诡异九幽獓' },
++  { id: 'dao_boss_fiend_02', category: 'boss_victory', amount: 2, triggerType: 'boss', triggerTargetId: 'v12_boss_fiend_god_stone', oneTime: true, chapterOrStage: '第五篇·十凶镇压（半步祭道四至六重）', mapId: 'xii_m14_ominous_infection_plain', label: '首破·诡异打神石' },
++  { id: 'dao_boss_fiend_03', category: 'boss_victory', amount: 2, triggerType: 'boss', triggerTargetId: 'v12_boss_fiend_horned_ant', oneTime: true, chapterOrStage: '第五篇·十凶镇压（半步祭道四至六重）', mapId: 'xii_m15_ten_fiends_corruption_domain', label: '首破·诡异天角蚁' },
++  { id: 'dao_boss_fiend_04', category: 'boss_victory', amount: 2, triggerType: 'boss', triggerTargetId: 'v12_boss_fiend_kunpeng', oneTime: true, chapterOrStage: '第五篇·十凶镇压（半步祭道四至六重）', mapId: 'xii_m15_ten_fiends_corruption_domain', label: '首破·诡异鲲鹏' },
++  { id: 'dao_boss_fiend_05', category: 'boss_victory', amount: 2, triggerType: 'boss', triggerTargetId: 'v12_boss_fiend_true_dragon', oneTime: true, chapterOrStage: '第五篇·十凶镇压（半步祭道四至六重）', mapId: 'xii_m15_ten_fiends_corruption_domain', label: '首破·诡异真龙' },
++  { id: 'dao_boss_fiend_06', category: 'boss_victory', amount: 2, triggerType: 'boss', triggerTargetId: 'v12_boss_fiend_heavenly_phoenix', oneTime: true, chapterOrStage: '第五篇·十凶镇压（半步祭道四至六重）', mapId: 'xii_m15_ten_fiends_corruption_domain', label: '首破·诡异天凤' },
++  { id: 'dao_boss_fiend_07', category: 'boss_victory', amount: 2, triggerType: 'boss', triggerTargetId: 'v12_boss_fiend_qilin', oneTime: true, chapterOrStage: '第五篇·十凶镇压（半步祭道五至六重）', mapId: 'xii_m16_jidao_severed_mountain', label: '首破·诡异麒麟' },
++  { id: 'dao_boss_fiend_08', category: 'boss_victory', amount: 2, triggerType: 'boss', triggerTargetId: 'v12_boss_fiend_thunder_emperor', oneTime: true, chapterOrStage: '第五篇·十凶镇压（半步祭道五至六重）', mapId: 'xii_m16_jidao_severed_mountain', label: '首破·诡异雷帝' },
++  { id: 'dao_boss_fiend_09', category: 'boss_victory', amount: 2, triggerType: 'boss', triggerTargetId: 'v12_boss_fiend_gu', oneTime: true, chapterOrStage: '第五篇·十凶镇压（半步祭道五至六重）', mapId: 'xii_m16_jidao_severed_mountain', label: '首破·诡异蛄' },
++  { id: 'dao_boss_fiend_10', category: 'boss_victory', amount: 2, triggerType: 'boss', triggerTargetId: 'v12_boss_fiend_nine_leaf_grass', oneTime: true, chapterOrStage: '第五篇·十凶镇压（半步祭道六重）', mapId: 'xii_m16_jidao_severed_mountain', label: '首破·诡异九叶剑草' },
++  { id: 'dao_boss_anlan_p1', category: 'boss_victory', amount: 4, triggerType: 'boss', triggerTargetId: 'v12_boss_anlan_xiandi', oneTime: true, chapterOrStage: '第五篇·安澜一阶段（半步祭道四重）', mapId: 'xii_m16_jidao_severed_mountain', label: '首破·仙帝安澜' },
++  { id: 'dao_boss_anlan_p2', category: 'boss_victory', amount: 4, triggerType: 'boss', triggerTargetId: 'v12_boss_anlan_jidao', oneTime: true, chapterOrStage: '第五篇·安澜二阶段（半步祭道六重）', mapId: 'xii_m16_jidao_severed_mountain', label: '首破·祭道安澜' },
++  { id: 'dao_quest_ch5_03', category: 'quest', amount: 2, triggerType: 'quest', triggerTargetId: 'q_v12_ch5_03_anlan_severed_mt', oneTime: true, chapterOrStage: '第五篇·缓冲地带（半步祭道六重）', mapId: 'xii_m16_jidao_severed_mountain', label: '主线·祭道断界山十凶与安澜终战' },
++  { id: 'dao_quest_ch5_04', category: 'quest', amount: 2, triggerType: 'quest', triggerTargetId: 'q_v12_ch5_04_slumber_gate', oneTime: true, chapterOrStage: '第五篇·缓冲地带（半步祭道六重）', mapId: 'xii_m17_ancestor_slumber_gate', label: '主线·始祖沉眠门庭启封高原核心' },
++
++  // ---------- 第六篇：诡异高原核心（XII-18 ~ XII-21，小计 24；累计 106） ----------
++  { id: 'dao_node_m18', category: 'exploration_node', amount: 3, triggerType: 'node', triggerTargetId: 'node_v12_m18_legion_orders_audit', oneTime: true, chapterOrStage: '第六篇·高原核心（半步祭道七重）', mapId: 'xii_m18_myriad_emperor_bastion', label: '万帝镇守城·调兵令核查' },
++  { id: 'dao_node_m19', category: 'exploration_node', amount: 3, triggerType: 'node', triggerTargetId: 'node_v12_m19_palaces_survey', oneTime: true, chapterOrStage: '第六篇·高原核心（半步祭道七重）', mapId: 'xii_m19_dark_stone_palaces', label: '黑暗石殿·始祖宫阙测绘' },
++  { id: 'dao_boss_core_palace', category: 'boss_victory', amount: 4, triggerType: 'boss', triggerTargetId: 'v12_boss_core_palace_emperor', oneTime: true, chapterOrStage: '第六篇·高原核心（半步祭道七重）', mapId: 'xii_m19_dark_stone_palaces', label: '首破·始祖亲随镇殿仙帝' },
++  { id: 'dao_node_m20', category: 'exploration_node', amount: 4, triggerType: 'node', triggerTargetId: 'node_v12_m20_revival_circuit_study', oneTime: true, chapterOrStage: '第六篇·高原核心（半步祭道七至八重）', mapId: 'xii_m20_ancestor_slumber_court', label: '始祖沉眠庭·复活回路解析' },
++  { id: 'dao_quest_ch6_03', category: 'quest', amount: 3, triggerType: 'quest', triggerTargetId: 'q_v12_ch6_03_slumber_court', oneTime: true, chapterOrStage: '第六篇·高原核心（半步祭道八重）', mapId: 'xii_m20_ancestor_slumber_court', label: '主线·始祖沉眠庭破解复活回路' },
++  { id: 'dao_node_m21', category: 'exploration_node', amount: 4, triggerType: 'node', triggerTargetId: 'node_v12_m21_consciousness_spectrum', oneTime: true, chapterOrStage: '第六篇·高原核心（半步祭道八重）', mapId: 'xii_m21_plateau_consciousness_abyss', label: '高原深渊·聚合意识频谱测绘' },
++  { id: 'dao_quest_ch6_04', category: 'quest', amount: 3, triggerType: 'quest', triggerTargetId: 'q_v12_ch6_04_consciousness_abyss', oneTime: true, chapterOrStage: '第六篇·高原核心（半步祭道八重）', mapId: 'xii_m21_plateau_consciousness_abyss', label: '主线·高原深渊洞悉聚合意识本源' },
++
++  // ---------- 第七篇：黑暗祭坛与十祖寂灭殿（XII-22 ~ XII-24，小计 34；主线累计 140） ----------
++  { id: 'dao_node_m22', category: 'exploration_node', amount: 4, triggerType: 'node', triggerTargetId: 'node_v12_m22_sage_assembly_altar', oneTime: true, chapterOrStage: '第七篇·祭坛外围（半步祭道九重）', mapId: 'xii_m22_myriad_ancestor_altar_periphery', label: '万祖祭坛外围·先贤共鸣备战' },
++  { id: 'dao_boss_anlan_altar', category: 'boss_victory', amount: 6, triggerType: 'boss', triggerTargetId: 'v12_boss_anlan_altar_protector', oneTime: true, chapterOrStage: '第七篇·祭坛外围（半步祭道九重）', mapId: 'xii_m22_myriad_ancestor_altar_periphery', label: '首破·祭道安澜（祭坛护法）' },
++  { id: 'dao_quest_ch7_01', category: 'quest', amount: 4, triggerType: 'quest', triggerTargetId: 'q_v12_ch7_01_altar_periphery', oneTime: true, chapterOrStage: '第七篇·祭坛外围（半步祭道九重）', mapId: 'xii_m22_myriad_ancestor_altar_periphery', label: '主线·黑暗祭坛再破护法安澜' },
++  { id: 'dao_node_m23', category: 'exploration_node', amount: 5, triggerType: 'node', triggerTargetId: 'node_v12_m23_revival_trace_verify', oneTime: true, chapterOrStage: '第七篇·十祖寂灭殿（祭道初成至深耕）', mapId: 'xii_m23_ten_ancestor_oblivion_hall', label: '十祖寂灭殿·复生溯源实测' },
++  { id: 'dao_boss_anc_01', category: 'boss_victory', amount: 1, triggerType: 'boss', triggerTargetId: 'v12_boss_ancestor_01_gaoyang', oneTime: true, chapterOrStage: '第七篇·十祖压制（祭道初成至深耕）', mapId: 'xii_m23_ten_ancestor_oblivion_hall', label: '首压·诡异始祖高阳' },
++  { id: 'dao_boss_anc_02', category: 'boss_victory', amount: 1, triggerType: 'boss', triggerTargetId: 'v12_boss_ancestor_02_cangyuan', oneTime: true, chapterOrStage: '第七篇·十祖压制（祭道初成至深耕）', mapId: 'xii_m23_ten_ancestor_oblivion_hall', label: '首压·诡异始祖沧渊' },
++  { id: 'dao_boss_anc_03', category: 'boss_victory', amount: 1, triggerType: 'boss', triggerTargetId: 'v12_boss_ancestor_03_moshu', oneTime: true, chapterOrStage: '第七篇·十祖压制（祭道初成至深耕）', mapId: 'xii_m23_ten_ancestor_oblivion_hall', label: '首压·诡异始祖墨殊' },
++  { id: 'dao_boss_anc_04', category: 'boss_victory', amount: 1, triggerType: 'boss', triggerTargetId: 'v12_boss_ancestor_04_qijin', oneTime: true, chapterOrStage: '第七篇·十祖压制（祭道初成至深耕）', mapId: 'xii_m23_ten_ancestor_oblivion_hall', label: '首压·诡异始祖祁烬' },
++  { id: 'dao_boss_anc_05', category: 'boss_victory', amount: 1, triggerType: 'boss', triggerTargetId: 'v12_boss_ancestor_05_huanyou', oneTime: true, chapterOrStage: '第七篇·十祖压制（祭道初成至深耕）', mapId: 'xii_m23_ten_ancestor_oblivion_hall', label: '首压·诡异始祖桓幽' },
++  { id: 'dao_boss_anc_06', category: 'boss_victory', amount: 1, triggerType: 'boss', triggerTargetId: 'v12_boss_ancestor_06_loushang', oneTime: true, chapterOrStage: '第七篇·十祖压制（祭道稳固至深耕）', mapId: 'xii_m23_ten_ancestor_oblivion_hall', label: '首压·诡异始祖娄殇' },
++  { id: 'dao_boss_anc_07', category: 'boss_victory', amount: 1, triggerType: 'boss', triggerTargetId: 'v12_boss_ancestor_07_mingyan', oneTime: true, chapterOrStage: '第七篇·十祖压制（祭道稳固至深耕）', mapId: 'xii_m23_ten_ancestor_oblivion_hall', label: '首压·诡异始祖冥衍' },
++  { id: 'dao_boss_anc_08', category: 'boss_victory', amount: 1, triggerType: 'boss', triggerTargetId: 'v12_boss_ancestor_08_xue', oneTime: true, chapterOrStage: '第七篇·十祖压制（祭道稳固至深耕）', mapId: 'xii_m23_ten_ancestor_oblivion_hall', label: '首压·诡异始祖胥厄' },
++  { id: 'dao_boss_anc_09', category: 'boss_victory', amount: 1, triggerType: 'boss', triggerTargetId: 'v12_boss_ancestor_09_chaoji', oneTime: true, chapterOrStage: '第七篇·十祖压制（祭道稳固至深耕）', mapId: 'xii_m23_ten_ancestor_oblivion_hall', label: '首压·诡异始祖晁寂' },
++  { id: 'dao_boss_anc_10', category: 'boss_victory', amount: 1, triggerType: 'boss', triggerTargetId: 'v12_boss_ancestor_10_kuihuang', oneTime: true, chapterOrStage: '第七篇·十祖压制（祭道深耕）', mapId: 'xii_m23_ten_ancestor_oblivion_hall', label: '首压·诡异始祖夔荒' },
++  { id: 'dao_quest_ch7_02', category: 'quest', amount: 3, triggerType: 'quest', triggerTargetId: 'q_v12_ch7_02_ten_ancestors', oneTime: true, chapterOrStage: '第七篇·十祖寂灭殿（祭道深耕）', mapId: 'xii_m23_ten_ancestor_oblivion_hall', label: '主线·十祖寂灭殿迎战十大始祖本体' },
++  { id: 'dao_node_m24', category: 'exploration_node', amount: 2, triggerType: 'node', triggerTargetId: 'node_v12_m24_coffin_ash_probe', oneTime: true, chapterOrStage: '第七篇·祭坛战前探察（祭道深耕）', mapId: 'xii_m24_primordial_ultimate_altar', label: '原初终极祭坛·骨灰盒外围探察' },
++
++  // ---------- 隐藏篇：古地府（XII-H01 ~ XII-H04，小计 10；全 28 图总计 150） ----------
++  { id: 'dao_node_h01', category: 'exploration_node', amount: 1, triggerType: 'node', triggerTargetId: 'node_v12_h01_gate_survey', oneTime: true, chapterOrStage: '隐藏篇·古地府（跨阶段可探）', mapId: 'xii_h01_netherworld_ancient_gate', label: '古地府幽门勘察' },
++  { id: 'dao_node_h02', category: 'exploration_node', amount: 1, triggerType: 'node', triggerTargetId: 'node_v12_h02_legion_roster', oneTime: true, chapterOrStage: '隐藏篇·古地府（跨阶段可探）', mapId: 'xii_h02_dead_heavenly_city', label: '亡者天城·调兵名册拓印' },
++  { id: 'dao_node_h03', category: 'exploration_node', amount: 1, triggerType: 'node', triggerTargetId: 'node_v12_h03_transport_pipeline', oneTime: true, chapterOrStage: '隐藏篇·古地府（跨阶段可探）', mapId: 'xii_h03_corpse_transport_passage', label: '尸骸转运道·原初暗渠追踪' },
++  { id: 'dao_node_h04', category: 'exploration_node', amount: 2, triggerType: 'node', triggerTargetId: 'node_v12_h04_decode_revival_proof', oneTime: true, chapterOrStage: '隐藏篇·古地府（跨阶段可探）', mapId: 'xii_h04_samsara_source_chamber', label: '轮回源室·始祖复生铁证破译' },
++  { id: 'dao_puz_h04', category: 'puzzle', amount: 2, triggerType: 'puzzle', triggerTargetId: 'puz_v12_netherworld_archive_decode', oneTime: true, chapterOrStage: '隐藏篇·古地府（跨阶段可探）', mapId: 'xii_h04_samsara_source_chamber', label: '解谜·轮回源室始祖复生档案破译' },
++  { id: 'dao_boss_netherworld', category: 'boss_victory', amount: 2, triggerType: 'boss', triggerTargetId: 'v12_boss_netherworld_sovereign', oneTime: true, chapterOrStage: '隐藏篇·古地府（跨阶段可探）', mapId: 'xii_h04_samsara_source_chamber', label: '首破·古地府轮回镇魂帝' },
++  { id: 'dao_quest_h04', category: 'quest', amount: 1, triggerType: 'quest', triggerTargetId: 'q_v12_h04_samsara_source', oneTime: true, chapterOrStage: '隐藏篇·古地府（跨阶段可探）', mapId: 'xii_h04_samsara_source_chamber', label: '支线·轮回源室古地府隐藏线终章' },
++] as const;
++
++export const VOLUME12_DAO_TRACE_SOURCE_MAP: Readonly<Record<string, Volume12DaoTraceRewardSource>> =
++  Object.fromEntries(VOLUME12_DAO_TRACE_REWARD_SOURCES.map((entry) => [entry.id, entry]));
++
++export interface Volume12ResearchNaturalSource {
++  id: string;
++  track: Volume12ResearchTrackKey;
++  pctGain: number;
++  triggerType: Volume12RewardTriggerType;
++  triggerTargetId: string;
++  oneTime: true;
++  phase: 'early_discovery' | 'mid_analysis' | 'late_research' | 'pre_endgame';
++  chapterOrStage: string;
++  label: string;
++}
++
++/**
++ * 三条研究自然产出源（探索节点 / 解谜 / 任务 / Boss 首杀）。
++ * 与主动耗材研究动作配合，每条研究总计精确 100%，互不串扰。
++ */
++export const VOLUME12_RESEARCH_NATURAL_SOURCES: readonly Volume12ResearchNaturalSource[] = [
++  // ---------- 1. 高原意识研究 consciousnessPct（自然来源合计 95% + 主动终局推演 5% = 100%） ----------
++  { id: 'res_con_m10_fog_obs', track: 'consciousness', pctGain: 10, triggerType: 'node', triggerTargetId: 'node_v12_m10_grey_fog_observation', oneTime: true, phase: 'early_discovery', chapterOrStage: '第四篇·灰雾边境', label: '初测高原意志波动' },
++  { id: 'res_con_m13_huang_proj', track: 'consciousness', pctGain: 15, triggerType: 'node', triggerTargetId: 'node_v12_m13_huang_solitary_projection', oneTime: true, phase: 'early_discovery', chapterOrStage: '第四篇·荒帝独战遗墟', label: '记录荒帝独战高原意志压迫特征' },
++  { id: 'res_con_m18_legion_audit', track: 'consciousness', pctGain: 15, triggerType: 'node', triggerTargetId: 'node_v12_m18_legion_orders_audit', oneTime: true, phase: 'mid_analysis', chapterOrStage: '第六篇·万帝镇守城', label: '解析高原意识调兵层级' },
++  { id: 'res_con_m19_palaces_survey', track: 'consciousness', pctGain: 15, triggerType: 'node', triggerTargetId: 'node_v12_m19_palaces_survey', oneTime: true, phase: 'mid_analysis', chapterOrStage: '第六篇·黑暗石殿', label: '测绘黑暗石殿意志覆盖范围' },
++  { id: 'res_con_m21_spectrum', track: 'consciousness', pctGain: 15, triggerType: 'node', triggerTargetId: 'node_v12_m21_consciousness_spectrum', oneTime: true, phase: 'late_research', chapterOrStage: '第六篇·高原深渊', label: '测绘聚合意识频谱结构' },
++  { id: 'res_con_q_ch6_04', track: 'consciousness', pctGain: 15, triggerType: 'quest', triggerTargetId: 'q_v12_ch6_04_consciousness_abyss', oneTime: true, phase: 'late_research', chapterOrStage: '第六篇·高原深渊终章', label: '建立聚合意识控制机制模型' },
++  { id: 'res_con_m24_coffin_probe', track: 'consciousness', pctGain: 10, triggerType: 'node', triggerTargetId: 'node_v12_m24_coffin_ash_probe', oneTime: true, phase: 'pre_endgame', chapterOrStage: '第七篇·原初终极祭坛外围', label: '探查骨灰盒意识修复干扰节点' },
++
++  // ---------- 2. 原初本质研究 primordialPct（自然来源合计 20% + L1/L2 主动耗材研究 80% = 100%） ----------
++  { id: 'res_pri_m05_illusion', track: 'primordial', pctGain: 5, triggerType: 'node', triggerTargetId: 'node_v12_m05_illusion_guard', oneTime: true, phase: 'early_discovery', chapterOrStage: '第二篇·万帝沉眠陵', label: '识别原初物质侵染尸骸初期规律' },
++  { id: 'res_pri_m14_sampling', track: 'primordial', pctGain: 10, triggerType: 'node', triggerTargetId: 'node_v12_m14_isolation_sampling', oneTime: true, phase: 'early_discovery', chapterOrStage: '第五篇·不祥感染原', label: '原初物质 L1/L2 隔离采样建档' },
++  { id: 'res_pri_anlan_jidao', track: 'primordial', pctGain: 5, triggerType: 'boss', triggerTargetId: 'v12_boss_anlan_jidao', oneTime: true, phase: 'pre_endgame', chapterOrStage: '第五篇·祭道断界山', label: '解析祭道安澜高阶原初污染印记' },
++
++  // ---------- 3. 复活机制研究 revivalPct（自然来源合计 85% + 残印/终局主动研究 15% = 100%） ----------
++  { id: 'res_rev_m06_duande', track: 'revival', pctGain: 5, triggerType: 'node', triggerTargetId: 'node_v12_m06_duande_counsel', oneTime: true, phase: 'early_discovery', chapterOrStage: '第二篇·黑棺献祭窟', label: '段德留话：始祖复生初阶线索' },
++  { id: 'res_rev_m11_cycle_audit', track: 'revival', pctGain: 10, triggerType: 'node', triggerTargetId: 'node_v12_m11_sacrifice_cycle_audit', oneTime: true, phase: 'early_discovery', chapterOrStage: '第四篇·万古祭战原', label: '考证万古祭战诡异周期复生' },
++  { id: 'res_rev_h01_gate', track: 'revival', pctGain: 5, triggerType: 'node', triggerTargetId: 'node_v12_h01_gate_survey', oneTime: true, phase: 'early_discovery', chapterOrStage: '隐藏篇·古地府幽门', label: '古地府幽门复生潮痕勘察' },
++  { id: 'res_rev_h03_pipeline', track: 'revival', pctGain: 5, triggerType: 'node', triggerTargetId: 'node_v12_h03_transport_pipeline', oneTime: true, phase: 'early_discovery', chapterOrStage: '隐藏篇·尸骸转运道', label: '追踪尸骸与原初供能暗渠' },
++  { id: 'res_rev_h04_decode', track: 'revival', pctGain: 10, triggerType: 'node', triggerTargetId: 'node_v12_h04_decode_revival_proof', oneTime: true, phase: 'mid_analysis', chapterOrStage: '隐藏篇·轮回源室', label: '破译古地府始祖复生铁证' },
++  { id: 'res_rev_puz_netherworld', track: 'revival', pctGain: 10, triggerType: 'puzzle', triggerTargetId: 'puz_v12_netherworld_archive_decode', oneTime: true, phase: 'mid_analysis', chapterOrStage: '隐藏篇·轮回源室解谜', label: '解开轮回源室始祖复生档案机关' },
++  { id: 'res_rev_m20_circuit', track: 'revival', pctGain: 15, triggerType: 'node', triggerTargetId: 'node_v12_m20_revival_circuit_study', oneTime: true, phase: 'late_research', chapterOrStage: '第六篇·始祖沉眠庭', label: '测绘始祖沉眠庭复活滋养回路' },
++  { id: 'res_rev_q_ch6_03', track: 'revival', pctGain: 15, triggerType: 'quest', triggerTargetId: 'q_v12_ch6_03_slumber_court', oneTime: true, phase: 'late_research', chapterOrStage: '第六篇·始祖沉眠庭主线', label: '完成复活滋养回路主线解析' },
++  { id: 'res_rev_m23_trace', track: 'revival', pctGain: 10, triggerType: 'node', triggerTargetId: 'node_v12_m23_revival_trace_verify', oneTime: true, phase: 'pre_endgame', chapterOrStage: '第七篇·十祖寂灭殿', label: '实测十大始祖复生溯源链路' },
++] as const;
++
++export const VOLUME12_RESEARCH_NATURAL_SOURCE_MAP: Readonly<Record<string, Volume12ResearchNaturalSource>> =
++  Object.fromEntries(VOLUME12_RESEARCH_NATURAL_SOURCES.map((entry) => [entry.id, entry]));
++
++export interface Volume12ResearchMaterialAction {
++  id: string;
++  track: Volume12ResearchTrackKey;
++  label: string;
++  description: string;
++  phase: 'mid_analysis' | 'late_research' | 'pre_endgame';
++  costItems: readonly { itemId: string; count: number }[];
++  pctGainPerRun: number;
++  maxRuns: number;
++  minTrackPct?: number;
++  requiredCompletedNodeId?: string;
++}
++
++/**
++ * 主动耗材研究动作定义表：
++ * - 原初本质：L1 碎片解析（6×5%=30%） -> L2 样本解析（5×8%=40%） -> L2 终局深析（2×5%=10%）
++ * - 复活机制：轮回破妄印实证解析（1×10%=10%） -> 终局断供斩链推演（1×5%=5%）
++ * - 高原意识：终局前意识阻断推演（1×5%=5%）
++ */
++export const VOLUME12_RESEARCH_MATERIAL_ACTIONS: readonly Volume12ResearchMaterialAction[] = [
++  {
++    id: 'act_res_pri_l1_analysis',
++    track: 'primordial',
++    label: '解析 L1 污染碎片',
++    description: '消耗 3 枚【普通污染碎片（L1）】提纯原初表层结构，推进原初本质研究 +5%（上限 6 次）。',
++    phase: 'mid_analysis',
++    costItems: [{ itemId: 'mat_v12_primordial_l1_fragment', count: 3 }],
++    pctGainPerRun: 5,
++    maxRuns: 6,
++  },
++  {
++    id: 'act_res_pri_l2_analysis',
++    track: 'primordial',
++    label: '析解 L2 原初样本',
++    description: '消耗 2 份【高浓度原初物质样本（L2）】剖析核心污染机理，推进原初本质研究 +8%（上限 5 次，需先完成 XII-14 隔离采样或原初研究 ≥30%）。',
++    phase: 'late_research',
++    costItems: [{ itemId: 'mat_v12_primordial_l2_sample', count: 2 }],
++    pctGainPerRun: 8,
++    maxRuns: 5,
++    minTrackPct: 30,
++  },
++  {
++    id: 'act_res_pri_l2_deep_synthesis',
++    track: 'primordial',
++    label: '终局前原初本质总成',
++    description: '消耗 4 份【高浓度原初物质样本（L2）】完成原初物质彻底解构，推进原初本质研究 +5%（上限 2 次，需原初研究 ≥85%）。',
++    phase: 'pre_endgame',
++    costItems: [{ itemId: 'mat_v12_primordial_l2_sample', count: 4 }],
++    pctGainPerRun: 5,
++    maxRuns: 2,
++    minTrackPct: 85,
++  },
++  {
++    id: 'act_res_rev_seal_analysis',
++    track: 'revival',
++    label: '剖析轮回破妄印',
++    description: '消耗 1 枚【轮回破妄印】逆向解析古地府复生纹路，推进复活机制研究 +10%（限 1 次）。',
++    phase: 'mid_analysis',
++    costItems: [{ itemId: 'item_v12_netherworld_broken_seal', count: 1 }],
++    pctGainPerRun: 10,
++    maxRuns: 1,
++  },
++  {
++    id: 'act_res_rev_final_cut',
++    track: 'revival',
++    label: '推演终局断供斩链',
++    description: '消耗 2 份【高浓度原初物质样本（L2）】完成始祖复活断供方案，推进复活机制研究 +5%（限 1 次，需复活研究 ≥85% 且完成始祖沉眠庭回路测绘）。',
++    phase: 'pre_endgame',
++    costItems: [{ itemId: 'mat_v12_primordial_l2_sample', count: 2 }],
++    pctGainPerRun: 5,
++    maxRuns: 1,
++    minTrackPct: 85,
++    requiredCompletedNodeId: 'node_v12_m20_revival_circuit_study',
++  },
++  {
++    id: 'act_res_con_final_synthesis',
++    track: 'consciousness',
++    label: '推演意识阻断协议',
++    description: '消耗 2 份【高浓度原初物质样本（L2）】演算聚合意识阻断方案，推进高原意识研究 +5%（限 1 次，需意识研究 ≥85% 且完成高原深渊频谱测绘）。',
++    phase: 'pre_endgame',
++    costItems: [{ itemId: 'mat_v12_primordial_l2_sample', count: 2 }],
++    pctGainPerRun: 5,
++    maxRuns: 1,
++    minTrackPct: 85,
++    requiredCompletedNodeId: 'node_v12_m21_consciousness_spectrum',
++  },
++] as const;
++
++export const VOLUME12_RESEARCH_MATERIAL_ACTION_MAP: Readonly<Record<string, Volume12ResearchMaterialAction>> =
++  Object.fromEntries(VOLUME12_RESEARCH_MATERIAL_ACTIONS.map((entry) => [entry.id, entry]));
++
++export interface Volume12ResearchStageMeta {
++  minPct: number;
++  title: string;
++  summary: string;
++}
++
++export const VOLUME12_RESEARCH_TRACK_STAGES: Readonly<
++  Record<Volume12ResearchTrackKey, readonly Volume12ResearchStageMeta[]>
++> = {
++  consciousness: [
++    { minPct: 0, title: '初探雾兆', summary: '尚未系统观测诡异高原聚合意识，建议前往灰雾边境与荒帝遗墟勘察。' },
++    { minPct: 25, title: '脉络初显', summary: '已感知高原意志压迫，需深入万帝镇守城与黑暗石殿查明其调兵与覆盖范围。' },
++    { minPct: 55, title: '频谱建构', summary: '已摸清意志影响范围，需于高原深渊测绘频谱并完成主线解析。' },
++    { minPct: 75, title: '祭道可承', summary: '已达祭道突破基础研究门槛，可继续深入 XII-24 外围探查并推演终局阻断方案。' },
++    { minPct: 100, title: '洞悉全貌', summary: '彻底洞悉高原聚合意识结构与阻断路径，为终局破源就绪。' },
++  ],
++  primordial: [
++    { minPct: 0, title: '表征初识', summary: '尚未系统采样原初物质，建议在沉眠陵与不祥感染原完成初期采集与隔离采样。' },
++    { minPct: 15, title: 'L1 碎片析解', summary: '可消耗【普通污染碎片（L1）】逐步剖析原初表层结构，衔接高阶样本研究。' },
++    { minPct: 45, title: 'L2 高阶样本研究', summary: '可消耗【高浓度原初物质样本（L2）】剖析核心污染本质，冲刺祭道研究门槛。' },
++    { minPct: 75, title: '祭道可承', summary: '已达祭道突破基础门槛，可结合祭道安澜印记与终局总成推演至 100%。' },
++    { minPct: 100, title: '本质洞穿', summary: '完全掌握原初物质L1至L2污染转化机理，达到终局破源标准。' },
++  ],
++  revival: [
++    { minPct: 0, title: '复生疑云', summary: '仅闻始祖难以常规寂灭，需于葬坑、祭战原与古地府搜集实证。' },
++    { minPct: 25, title: '地府实证', summary: '已获取古地府暗渠与复生档案线索，可剖析【轮回破妄印】推进中阶解析。' },
++    { minPct: 55, title: '回路测绘', summary: '需于始祖沉眠庭测绘复活滋养回路并完成核心主线解析。' },
++    { minPct: 75, title: '祭道可承', summary: '已达祭道突破基础门槛，可于十祖寂灭殿溯源实测并推演终局断供方案。' },
++    { minPct: 100, title: '断源斩链', summary: '彻底解析十大始祖复生机制与断供关键，为终局永寂做好准备。' },
++  ],
++};
++
++export interface Volume12LegacyResearchMigrationRule {
++  id: string;
++  track: Volume12ResearchTrackKey;
++  legacyBooleanKey: 'plateauConsciousnessStudied' | 'revivalMechanismCracked' | 'netherworldEvidenceFound' | 'none';
++  requiredCorroboratingFlags: readonly string[];
++  requiredCorroboratingNodes: readonly string[];
++  migratedFloorPct: number;
++  note: string;
++}
++
++/**
++ * 旧 Schema 9 存档布尔研究字段迁移映射表（绝不把单个旧布尔无条件解释为 100%，缺可信证据时绝不补造）。
++ */
++export const VOLUME12_LEGACY_RESEARCH_MIGRATION_RULES: readonly Volume12LegacyResearchMigrationRule[] = [
++  {
++    id: 'legacy_con_node_m21',
++    track: 'consciousness',
++    legacyBooleanKey: 'plateauConsciousnessStudied',
++    requiredCorroboratingFlags: ['flag_v12_plateau_consciousness_studied'],
++    requiredCorroboratingNodes: ['node_v12_m21_consciousness_spectrum'],
++    migratedFloorPct: 40,
++    note: '旧档 plateauConsciousnessStudied=true 且有可信剧情/节点证据，迁移最低合理进度 40%（不直接补满 100%）',
++  },
++  {
++    id: 'legacy_con_ch6_complete',
++    track: 'consciousness',
++    legacyBooleanKey: 'plateauConsciousnessStudied',
++    requiredCorroboratingFlags: ['flag_v12_ch6_core_complete'],
++    requiredCorroboratingNodes: [],
++    migratedFloorPct: 60,
++    note: '旧档 plateauConsciousnessStudied=true 且已完成第六篇高原核心主线，迁移最低合理进度 60%',
++  },
++  {
++    id: 'legacy_rev_netherworld',
++    track: 'revival',
++    legacyBooleanKey: 'netherworldEvidenceFound',
++    requiredCorroboratingFlags: ['flag_v12_netherworld_evidence_found', 'flag_v12_netherworld_chain_complete'],
++    requiredCorroboratingNodes: ['node_v12_h04_decode_revival_proof'],
++    migratedFloorPct: 25,
++    note: '旧档 netherworldEvidenceFound=true 且有古地府铁证，迁移最低合理进度 25%',
++  },
++  {
++    id: 'legacy_rev_cracked',
++    track: 'revival',
++    legacyBooleanKey: 'revivalMechanismCracked',
++    requiredCorroboratingFlags: ['flag_v12_revival_mechanism_cracked', 'flag_v12_revival_research_done'],
++    requiredCorroboratingNodes: ['node_v12_m20_revival_circuit_study'],
++    migratedFloorPct: 50,
++    note: '旧档 revivalMechanismCracked=true 且有始祖沉眠庭回路证据，迁移最低合理进度 50%',
++  },
++  {
++    id: 'legacy_pri_m14_sampled',
++    track: 'primordial',
++    legacyBooleanKey: 'none',
++    requiredCorroboratingFlags: ['flag_v12_m14_l2_sampled'],
++    requiredCorroboratingNodes: ['node_v12_m14_isolation_sampling'],
++    migratedFloorPct: 15,
++    note: '旧档已完成 XII-14 隔离采样，迁移原初本质最低合理进度 15%',
++  },
++] as const;
