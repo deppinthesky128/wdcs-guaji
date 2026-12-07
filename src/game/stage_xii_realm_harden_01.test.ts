@@ -468,8 +468,17 @@ describe('Stage XII-REALM-HARDEN-01: Cross-Volume Isolation & Growth Integrity H
       assert.equal(attemptV12R29InternalBreakthrough(state, 5010 + i).ok, true); // -> half_7, 8, 9, jidao_initial
     }
     assert.equal(state.volume12?.r29StageId, 'r29_jidao_initial');
-    addItemToInventory(state, 'mat_v12_primordial_l2_sample', 40);
+    addItemToInventory(state, 'mat_v12_primordial_l1_fragment', 120);
+    addItemToInventory(state, 'mat_v12_primordial_l2_sample', 240);
     testPrepareV12AuthorityEvidenceUpTo(state, 'P10');
+    grantPlotFlag(state, 'flag_v12_plateau_consciousness_studied');
+    grantPlotFlag(state, 'flag_v12_revival_mechanism_cracked');
+    grantPlotFlag(state, 'flag_v12_consciousness_interference_blocked');
+    syncVolume12Progress(state);
+    for (let i = 0; i < 2; i += 1) {
+      assert.equal(attemptV12R29InternalBreakthrough(state, 5020 + i).ok, true); // -> jidao_stable, jidao_deep
+    }
+    assert.equal(state.volume12?.r29StageId, 'r29_jidao_deep');
     assert.equal(triggerAltarFinalBattle(state, 'sages', 6000).ok, true);
   });
 

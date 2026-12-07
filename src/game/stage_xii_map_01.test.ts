@@ -15,6 +15,7 @@ import { REALMS } from './data/realms';
 import { QUESTS } from './data/techniques';
 import {
   VOLUME12_ACHIEVEMENTS,
+  VOLUME12_ALL_MAP_IDS,
   VOLUME12_ANCESTOR_BOSS_IDS,
   VOLUME12_BUFFER_MAP_IDS,
   VOLUME12_CORE_MAP_IDS,
@@ -64,6 +65,7 @@ import {
   V12_CORRUPTION_BAD_ENDING_THRESHOLD,
   V12_CORRUPTION_OFFLINE_CAP,
   attackAltarSourceNode,
+  attemptV12R29InternalBreakthrough,
   canTravelVolume12Map,
   checkVolume12EntryEligibility,
   enterVolume12,
@@ -309,9 +311,13 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
     assert.equal(canTravelVolume12Map(state, 'xii_m18_myriad_emperor_bastion').ok, true);
 
     // Walking into XII-24 passively does NOT auto-trigger final battle
-    state.unlockedMaps.push('xii_m24_primordial_ultimate_altar');
-    addItemToInventory(state, 'mat_v12_primordial_l1_fragment', 60);
-    addItemToInventory(state, 'mat_v12_primordial_l2_sample', 80);
+    for (const mid of VOLUME12_ALL_MAP_IDS) {
+      if (!state.unlockedMaps.includes(mid)) state.unlockedMaps.push(mid);
+    }
+    state.cultivationXp = Math.max(state.cultivationXp, 1e26);
+    addItemToInventory(state, 'mat_v12_primordial_l1_fragment', 200);
+    addItemToInventory(state, 'mat_v12_primordial_l2_sample', 400);
+    addItemToInventory(state, 'item_v12_netherworld_broken_seal', 5);
     testPrepareV12AuthorityEvidenceUpTo(state, 'P10');
     state.currentMapId = 'xii_m24_primordial_ultimate_altar';
     assert.equal(state.volume12?.altarFinalBattle.active, false);
@@ -322,6 +328,10 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
     grantPlotFlag(state, 'flag_v12_revival_mechanism_cracked');
     grantPlotFlag(state, 'flag_v12_consciousness_interference_blocked');
     syncVolume12Progress(state);
+    for (let i = 0; i < 15 && state.volume12?.r29StageId !== 'r29_jidao_deep'; i += 1) {
+      assert.equal(attemptV12R29InternalBreakthrough(state, Date.now()).ok, true);
+    }
+    assert.equal(state.volume12?.r29StageId, 'r29_jidao_deep');
 
     const trig = triggerAltarFinalBattle(state, 'force');
     assert.equal(trig.ok, true);
@@ -340,18 +350,38 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
   it('8. Enforces 99.9% shield on XII-24 altar nodes without research break window and opens full damage with research', () => {
     const state = createPreparedV12State('祭坛破源');
     enterVolume12(state);
-    addItemToInventory(state, 'mat_v12_primordial_l1_fragment', 60);
-    addItemToInventory(state, 'mat_v12_primordial_l2_sample', 80);
+    for (const mid of VOLUME12_ALL_MAP_IDS) {
+      if (!state.unlockedMaps.includes(mid)) state.unlockedMaps.push(mid);
+    }
+    state.cultivationXp = Math.max(state.cultivationXp, 1e26);
+    addItemToInventory(state, 'mat_v12_primordial_l1_fragment', 200);
+    addItemToInventory(state, 'mat_v12_primordial_l2_sample', 400);
+    addItemToInventory(state, 'item_v12_netherworld_broken_seal', 5);
     testPrepareV12AuthorityEvidenceUpTo(state, 'P10');
-    state.unlockedMaps.push('xii_m24_primordial_ultimate_altar');
+    grantPlotFlag(state, 'flag_v12_plateau_consciousness_studied');
+    grantPlotFlag(state, 'flag_v12_revival_mechanism_cracked');
+    grantPlotFlag(state, 'flag_v12_consciousness_interference_blocked');
+    syncVolume12Progress(state);
     state.currentMapId = 'xii_m24_primordial_ultimate_altar';
+    for (let i = 0; i < 15 && state.volume12?.r29StageId !== 'r29_jidao_deep'; i += 1) {
+      assert.equal(attemptV12R29InternalBreakthrough(state, Date.now()).ok, true);
+    }
+    assert.equal(state.volume12?.r29StageId, 'r29_jidao_deep');
 
-    // Without plateau interference blocked: 99.9% shield mitigation
+    // Without plateau interference blocked (C05): triggerAltarFinalBattle strictly rejects
     state.lore.plotFlags = state.lore.plotFlags.filter(
       (fl) => fl !== 'flag_v12_consciousness_interference_blocked'
     );
     state.volume12!.primordialResearch.consciousnessInterferenceBlocked = false;
+    assert.equal(triggerAltarFinalBattle(state, 'force').ok, false);
+
+    // With research + interference blocked: start legally, verify expired break window enforces 99.9% shield mitigation
+    grantPlotFlag(state, 'flag_v12_plateau_consciousness_studied');
+    grantPlotFlag(state, 'flag_v12_revival_mechanism_cracked');
+    grantPlotFlag(state, 'flag_v12_consciousness_interference_blocked');
+    syncVolume12Progress(state);
     assert.equal(triggerAltarFinalBattle(state, 'force').ok, true);
+    state.volume12!.altarFinalBattle.sourceBreakWindowSec = 0;
     const blockedHit = attackAltarSourceNode(state, 0, 1.0e29);
     assert.equal(blockedHit.ok, true);
     assert.ok(blockedHit.effectiveDamage < 2.0e26, 'Shield must absorb 99.9% damage when window closed');
@@ -359,12 +389,6 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
 
     retreatAltarFinalBattle(state);
     state.currentMapId = 'xii_m24_primordial_ultimate_altar';
-
-    // With research + blocked plateau interference: real damage destroys all 4 nodes
-    grantPlotFlag(state, 'flag_v12_plateau_consciousness_studied');
-    grantPlotFlag(state, 'flag_v12_revival_mechanism_cracked');
-    grantPlotFlag(state, 'flag_v12_consciousness_interference_blocked');
-    syncVolume12Progress(state);
 
     assert.equal(triggerAltarFinalBattle(state, 'force').ok, true);
     for (const idx of [0, 1, 2, 3] as const) {
@@ -541,10 +565,22 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
   it('15. Enforces offline & online parity: offline combat pauses safely during active XII-24 final battle & settles V12 offline corruption cleanly', () => {
     const state = createPreparedV12State('离线在线对齐');
     enterVolume12(state);
-    addItemToInventory(state, 'mat_v12_primordial_l1_fragment', 60);
-    addItemToInventory(state, 'mat_v12_primordial_l2_sample', 80);
+    for (const mid of VOLUME12_ALL_MAP_IDS) {
+      if (!state.unlockedMaps.includes(mid)) state.unlockedMaps.push(mid);
+    }
+    state.cultivationXp = Math.max(state.cultivationXp, 1e26);
+    addItemToInventory(state, 'mat_v12_primordial_l1_fragment', 200);
+    addItemToInventory(state, 'mat_v12_primordial_l2_sample', 400);
+    addItemToInventory(state, 'item_v12_netherworld_broken_seal', 5);
     testPrepareV12AuthorityEvidenceUpTo(state, 'P10');
-    state.unlockedMaps.push('xii_m24_primordial_ultimate_altar');
+    grantPlotFlag(state, 'flag_v12_plateau_consciousness_studied');
+    grantPlotFlag(state, 'flag_v12_revival_mechanism_cracked');
+    grantPlotFlag(state, 'flag_v12_consciousness_interference_blocked');
+    syncVolume12Progress(state);
+    for (let i = 0; i < 15 && state.volume12?.r29StageId !== 'r29_jidao_deep'; i += 1) {
+      assert.equal(attemptV12R29InternalBreakthrough(state, Date.now()).ok, true);
+    }
+    assert.equal(state.volume12?.r29StageId, 'r29_jidao_deep');
     state.currentMapId = 'xii_m24_primordial_ultimate_altar';
     assert.equal(triggerAltarFinalBattle(state, 'force').ok, true);
     for (const idx of [0, 1, 2, 3] as const) attackAltarSourceNode(state, idx, 1.0e29);

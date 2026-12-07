@@ -30,6 +30,7 @@ import {
 import { computeDerivedStats } from './systems/statsSystem';
 import {
   attackAltarSourceNode,
+  attemptV12R29InternalBreakthrough,
   cloneVolume12State,
   enterVolume12,
   extractV12AuthorityEvidenceFromState,
@@ -109,6 +110,23 @@ function setupP9ReadyForM24(state: GameState): void {
   };
 }
 
+function setupP10DeepForAltar(state: GameState): void {
+  addItemToInventory(state, 'mat_v12_primordial_l1_fragment', 200);
+  addItemToInventory(state, 'mat_v12_primordial_l2_sample', 400);
+  addItemToInventory(state, 'item_v12_netherworld_broken_seal', 5);
+  testPrepareV12AuthorityEvidenceUpTo(state, 'P10');
+  grantPlotFlag(state, 'flag_v12_plateau_consciousness_studied');
+  grantPlotFlag(state, 'flag_v12_revival_mechanism_cracked');
+  grantPlotFlag(state, 'flag_v12_consciousness_interference_blocked');
+  syncVolume12Progress(state);
+  for (let step = 0; step < 15 && state.volume12?.r29StageId !== 'r29_jidao_deep'; step += 1) {
+    const res = attemptV12R29InternalBreakthrough(state, Date.now());
+    assert.equal(res.ok, true, res.message);
+  }
+  assert.equal(state.volume12?.r29StageId, 'r29_jidao_deep');
+  checkAndGrantAchievements(state);
+}
+
 function assertEndgameBlockedCleanly(
   state: GameState,
   beforeCopper: number,
@@ -149,7 +167,7 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
   it('3A3-1-01: Blocks offline AFK (3600s) on xii_m24 when altarFinalBattle.active === false', () => {
     const state = createPreparedV12EndgameActor('离线攻击01');
     setupP9ReadyForM24(state);
-    testPrepareV12AuthorityEvidenceUpTo(state, 'P10');
+    setupP10DeepForAltar(state);
     state.currentMapId = VOLUME12_ALTAR_FINAL_MAP_ID;
     assert.equal(triggerAltarFinalBattle(state, 'force', 1500).ok, true);
     for (const idx of [0, 1, 2, 3] as const) {
@@ -178,7 +196,7 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
   it('3A3-1-02: Blocks offline AFK on xii_m24 when altarFinalBattle.active === true', () => {
     const state = createPreparedV12EndgameActor('离线攻击02');
     setupP9ReadyForM24(state);
-    testPrepareV12AuthorityEvidenceUpTo(state, 'P10');
+    setupP10DeepForAltar(state);
     state.currentMapId = VOLUME12_ALTAR_FINAL_MAP_ID;
     assert.equal(triggerAltarFinalBattle(state, 'force', 2000).ok, true);
     assert.equal(state.volume12?.altarFinalBattle.active, true);
@@ -276,7 +294,7 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
   it('3A3-1-05: Offline resume -> first online frame advanceGame never leaks residual plateau_consciousness kill even with monsterHp=1', () => {
     const state = createPreparedV12EndgameActor('离线首帧恢复攻击05');
     setupP9ReadyForM24(state);
-    testPrepareV12AuthorityEvidenceUpTo(state, 'P10');
+    setupP10DeepForAltar(state);
     state.currentMapId = VOLUME12_ALTAR_FINAL_MAP_ID;
     assert.equal(triggerAltarFinalBattle(state, 'force', 2500).ok, true);
     for (const idx of [0, 1, 2, 3] as const) {
@@ -308,7 +326,7 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
   it('3A3-1-06: Blocks 24h max-cap offline settlement (86400s / 172800s) targeting v12_boss_plateau_consciousness', () => {
     const state = createPreparedV12EndgameActor('24h上限攻击06');
     setupP9ReadyForM24(state);
-    testPrepareV12AuthorityEvidenceUpTo(state, 'P10');
+    setupP10DeepForAltar(state);
     state.currentMapId = VOLUME12_ALTAR_FINAL_MAP_ID;
     state.volume12!.v12Corruption = 0;
     assert.equal(triggerAltarFinalBattle(state, 'force', 2800).ok, true);
@@ -341,7 +359,7 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
   it('3A3-1-07: Destroying 4 altar nodes alone never generates ancestor kills or permanentlyTerminated / final booleans', () => {
     const state = createPreparedV12EndgameActor('四节点破防不等于永久终止07');
     setupP9ReadyForM24(state);
-    testPrepareV12AuthorityEvidenceUpTo(state, 'P10');
+    setupP10DeepForAltar(state);
     state.currentMapId = VOLUME12_ALTAR_FINAL_MAP_ID;
     grantPlotFlag(state, 'flag_v12_plateau_consciousness_studied');
     grantPlotFlag(state, 'flag_v12_revival_mechanism_cracked');

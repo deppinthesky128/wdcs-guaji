@@ -51,6 +51,7 @@ import {
   checkV12AltarAuthority,
   checkV12CopperCoffinLordUnlock,
   checkV12OperationAuthority,
+  evaluateV12ShatterOriginReadiness,
   isV12Map,
   recordV12CombatVictory,
   retreatAltarFinalBattle,
@@ -136,15 +137,17 @@ export function checkBossAvailability(
         reason: altarAuth.reason ?? '须具备实证 P10 权能方可迎战【高原意识】！',
       };
     }
+    const readiness = evaluateV12ShatterOriginReadiness(state);
     const battle = state.volume12?.altarFinalBattle;
-    const allNodesDestroyed =
-      Array.isArray(battle?.nodesRemaining) &&
-      battle.nodesRemaining.every((rem) => !rem) &&
-      (state.lore?.plotFlags ?? []).includes('flag_v12_altar_origin_shattered');
-    if (!battle?.active || !allNodesDestroyed) {
+    if (!battle?.active || !readiness.readyForFinalBoss) {
       return {
         available: false,
-        reason: '需在【XII-24 原初终极祭坛】主动开启最终决战并击碎全部 4 枚本源节点，方能直面【高原意识】！',
+        reason:
+          readiness.conditions.find((c) => !c.met && c.id !== 'C11_ALTAR_NODES_AND_FINAL_BOSS' && c.reason)?.reason ??
+          (readiness.readyForAltarTrigger
+            ? '需在【XII-24 原初终极祭坛】主动开启最终决战并击碎全部 4 枚本源节点，方能直面【高原意识】！'
+            : readiness.unmetReasons[0]) ??
+          '需在【XII-24 原初终极祭坛】完成 C01–C10 全部前置条件、主动开启最终决战并击碎全部 4 枚本源节点，方能直面【高原意识】！',
       };
     }
   }
@@ -570,6 +573,20 @@ export function tickCombat(
     : undefined;
   if (!monster) {
     state.combat.respawnTimer = 0.5;
+    return result;
+  }
+  if (
+    monster.id === 'v12_boss_plateau_consciousness' &&
+    (!isModEnabled(state, 'perfect_zhetian') ||
+      state.activity.mapId !== VOLUME12_ALTAR_FINAL_MAP_ID ||
+      state.currentMapId !== VOLUME12_ALTAR_FINAL_MAP_ID ||
+      !state.volume12?.altarFinalBattle?.active ||
+      !evaluateV12ShatterOriginReadiness(state).readyForFinalBoss)
+  ) {
+    state.activity = { type: 'idle' };
+    state.combat.activeMonsterId = null;
+    state.combat.bossPhaseState = undefined;
+    state.combat.daoRuntime = undefined;
     return result;
   }
   if (state.combat.monsterHp <= 0) {
@@ -1316,6 +1333,20 @@ function handleMonsterDefeated(
     state.combat.respawnTimer > 0 ||
     state.combat.activeMonsterId !== monster.id
   ) {
+    return;
+  }
+  if (
+    monster.id === 'v12_boss_plateau_consciousness' &&
+    (!isModEnabled(state, 'perfect_zhetian') ||
+      state.activity.mapId !== VOLUME12_ALTAR_FINAL_MAP_ID ||
+      state.currentMapId !== VOLUME12_ALTAR_FINAL_MAP_ID ||
+      !state.volume12?.altarFinalBattle?.active ||
+      !evaluateV12ShatterOriginReadiness(state).readyForFinalBoss)
+  ) {
+    state.activity = { type: 'idle' };
+    state.combat.activeMonsterId = null;
+    state.combat.bossPhaseState = undefined;
+    state.combat.daoRuntime = undefined;
     return;
   }
   const copper = Math.floor(

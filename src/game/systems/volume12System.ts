@@ -1450,6 +1450,7 @@ function isV12ShatterOriginWorldEvidenceComplete(params: {
 }
 
 function convergeV12EndingsFromContext(params: {
+  rawEndingHistory?: unknown;
   rawBadEndingLockedReason: unknown;
   hasExternalEvidence: boolean;
   stageId: Volume12R29StageId;
@@ -1470,6 +1471,7 @@ function convergeV12EndingsFromContext(params: {
   sealDarknessVerified: boolean;
 } {
   const {
+    rawEndingHistory,
     rawBadEndingLockedReason,
     hasExternalEvidence,
     verifiedEvidence,
@@ -1489,6 +1491,12 @@ function convergeV12EndingsFromContext(params: {
       sealDarknessVerified: false,
     };
   }
+
+  const normalizedRawHistory = Array.isArray(rawEndingHistory)
+    ? rawEndingHistory
+        .map(normalizeV12EndingType)
+        .filter((e): e is Exclude<Volume12EndingType, 'none'> => e !== 'none')
+    : [];
 
   const hasCorruptionFlag =
     plotFlags.includes('flag_v12_ending_corruption') ||
@@ -1510,8 +1518,29 @@ function convergeV12EndingsFromContext(params: {
   const corruptionVerified = hasCorruptionFlag;
   const sealDarknessVerified = hasSealFlag;
 
+  // Irreversible canonical true ending ALWAYS outranks any conflicting/legacy bad-ending flag
+  if (shatterOriginVerified) {
+    const hadSealBefore =
+      sealDarknessVerified || normalizedRawHistory.includes('seal_darkness');
+    const history: Volume12EndingType[] = hadSealBefore
+      ? ['seal_darkness', 'shatter_origin']
+      : ['shatter_origin'];
+    return {
+      endingReached: 'shatter_origin',
+      endingHistory: history,
+      endingLocked: true,
+      badEndingLockedReason: null,
+      copperCoffinLordPrereqUnlocked: true,
+      shatterOriginVerified: true,
+      corruptionVerified: false,
+      sealDarknessVerified,
+    };
+  }
+
   if (corruptionVerified) {
-    const history: Volume12EndingType[] = sealDarknessVerified
+    const hadSealBefore =
+      sealDarknessVerified || normalizedRawHistory.includes('seal_darkness');
+    const history: Volume12EndingType[] = hadSealBefore
       ? ['seal_darkness', 'corruption_ending']
       : ['corruption_ending'];
     return {
@@ -1525,22 +1554,6 @@ function convergeV12EndingsFromContext(params: {
       copperCoffinLordPrereqUnlocked: false,
       shatterOriginVerified: false,
       corruptionVerified: true,
-      sealDarknessVerified,
-    };
-  }
-
-  if (shatterOriginVerified) {
-    const history: Volume12EndingType[] = sealDarknessVerified
-      ? ['seal_darkness', 'shatter_origin']
-      : ['shatter_origin'];
-    return {
-      endingReached: 'shatter_origin',
-      endingHistory: history,
-      endingLocked: true,
-      badEndingLockedReason: null,
-      copperCoffinLordPrereqUnlocked: true,
-      shatterOriginVerified: true,
-      corruptionVerified: false,
       sealDarknessVerified,
     };
   }
@@ -1794,6 +1807,7 @@ export function cloneVolume12State(
   }
 
   const convergedEnding = convergeV12EndingsFromContext({
+    rawEndingHistory: src.endingHistory,
     rawBadEndingLockedReason: src.badEndingLockedReason,
     hasExternalEvidence: Boolean(evidence),
     stageId: stageDef.id,
@@ -2378,6 +2392,7 @@ export function reconcileV12AuthorityProgress(
   // Converge endings, legacy fall_ominous migration, & forged ending flag stripping
   const stageDef = getCanonicalV12R29StageInfo(state);
   const convergedEnding = convergeV12EndingsFromContext({
+    rawEndingHistory: v12.endingHistory,
     rawBadEndingLockedReason: v12.badEndingLockedReason,
     hasExternalEvidence: true,
     stageId: stageDef.id,
@@ -2395,13 +2410,24 @@ export function reconcileV12AuthorityProgress(
   v12.copperCoffinLordPrereqUnlocked = convergedEnding.copperCoffinLordPrereqUnlocked;
 
   if (state.lore && Array.isArray(state.lore.plotFlags)) {
-    if (convergedEnding.corruptionVerified && !state.lore.plotFlags.includes('flag_v12_ending_corruption')) {
-      grantPlotFlag(state, 'flag_v12_ending_corruption');
-    }
-    if (!convergedEnding.shatterOriginVerified) {
+    if (convergedEnding.shatterOriginVerified) {
+      grantPlotFlag(state, 'flag_v12_ending_shatter_origin');
+      grantPlotFlag(state, 'flag_v12_copper_coffin_lord_prereq');
+      state.lore.plotFlags = state.lore.plotFlags.filter(
+        (fl) => fl !== 'flag_v12_ending_corruption' && fl !== 'flag_v12_ending_fall_ominous'
+      );
+    } else {
       state.lore.plotFlags = state.lore.plotFlags.filter(
         (fl) => fl !== 'flag_v12_ending_shatter_origin' && fl !== 'flag_v12_copper_coffin_lord_prereq'
       );
+      if (convergedEnding.corruptionVerified) {
+        if (!state.lore.plotFlags.includes('flag_v12_ending_corruption')) {
+          grantPlotFlag(state, 'flag_v12_ending_corruption');
+        }
+        state.lore.plotFlags = state.lore.plotFlags.filter(
+          (fl) => fl !== 'flag_v12_ending_fall_ominous'
+        );
+      }
     }
   }
 
@@ -3576,20 +3602,12 @@ export function recordV12CombatVictory(
   }
 
   if (monsterId === 'v12_boss_plateau_consciousness') {
-    const flags = state.lore?.plotFlags ?? [];
     const battle = v12.altarFinalBattle;
-    const authOk = checkV12AltarAuthority(state).ok;
-    const allNodesDestroyed =
-      Array.isArray(battle?.nodesRemaining) && battle.nodesRemaining.every((rem) => !rem);
-    const verifiedEv = resolveVerifiedV12AuthorityEvidence(extractV12AuthorityEvidenceFromState(state));
-    const allAncestorsSuppressed =
-      verifiedEv.verifiedSuppressedAncestors.length >= VOLUME12_ANCESTOR_BOSS_IDS.length;
+    const readiness = evaluateV12ShatterOriginReadiness(state);
     if (
-      authOk &&
       Boolean(battle?.active) &&
-      allNodesDestroyed &&
-      flags.includes('flag_v12_altar_origin_shattered') &&
-      allAncestorsSuppressed
+      state.currentMapId === VOLUME12_ALTAR_FINAL_MAP_ID &&
+      readiness.readyForFinalBoss
     ) {
       battle.tenAncestorsDefeatedInFinal = true;
       battle.playerDeliveredFinalShatter = true;
@@ -3622,6 +3640,7 @@ export interface Volume12ShatterOriginCondition {
 
 export interface Volume12ShatterOriginReadiness {
   ready: boolean;
+  readyForAltarTrigger: boolean;
   readyForFinalBoss: boolean;
   endingBlockedByIrreversibleState: boolean;
   currentEnding: Volume12EndingType;
@@ -3806,13 +3825,14 @@ export function evaluateV12ShatterOriginReadiness(state: GameState): Volume12Sha
 
   const unmetReasons = conditions.filter((c) => !c.met && c.reason).map((c) => c.reason!);
   const ready = conditions.every((c) => c.met);
-  const readyForFinalBoss =
+  const readyForAltarTrigger =
     c1 && c2 && c3 && c4 && c5 && c6 && c7 && c8 && c9 && c10 &&
-    suppressedCount >= VOLUME12_ANCESTOR_BOSS_IDS.length &&
-    allNodesDestroyed;
+    suppressedCount >= VOLUME12_ANCESTOR_BOSS_IDS.length;
+  const readyForFinalBoss = readyForAltarTrigger && allNodesDestroyed;
 
   return {
     ready,
+    readyForAltarTrigger,
     readyForFinalBoss,
     endingBlockedByIrreversibleState: irreversibleLocked,
     currentEnding,
@@ -3879,17 +3899,7 @@ export function triggerAltarFinalBattle(
   if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt) {
     return { ok: false, message: '第十二卷尚未开启。' };
   }
-  const altarAuth = checkV12AltarAuthority(state);
-  if (!altarAuth.ok) {
-    return { ok: false, message: altarAuth.reason ?? '需具备实证 P10 权能方可启动 XII-24 终局祭坛战斗。' };
-  }
-  if (!state.unlockedMaps.includes(VOLUME12_ALTAR_FINAL_MAP_ID)) {
-    return { ok: false, message: '需先解锁【XII-24 原初终极祭坛】方能触发终局决战。' };
-  }
-  if (state.currentMapId !== VOLUME12_ALTAR_FINAL_MAP_ID) {
-    return { ok: false, message: '请先前往【XII-24 原初终极祭坛】，再主动开启最终祭坛战斗。' };
-  }
-
+  reconcileV12AuthorityProgress(state, now);
   const v12 = state.volume12;
   const curEnding = normalizeV12EndingType(v12.endingReached);
   if (curEnding !== 'none' && isV12EndingIrreversible(curEnding)) {
@@ -3897,6 +3907,24 @@ export function triggerAltarFinalBattle(
       ok: false,
       message: `已达成不可逆结局【${VOLUME12_ENDING_RULES[curEnding]?.label ?? curEnding}】，无法重新开启 XII-24 终局决战。`,
     };
+  }
+  const altarAuth = checkV12AltarAuthority(state);
+  if (!altarAuth.ok) {
+    return { ok: false, message: altarAuth.reason ?? '需具备实证 P10 权能方可启动 XII-24 终局祭坛战斗。' };
+  }
+  const readiness = evaluateV12ShatterOriginReadiness(state);
+  if (!readiness.readyForAltarTrigger) {
+    const preReason =
+      readiness.conditions.slice(0, 10).find((c) => !c.met && c.reason)?.reason ??
+      readiness.unmetReasons[0] ??
+      '须完成 C01–C10 全部前置实证条件（P10、祭道深耕、150 道痕、三线研究 100%、十凶、安澜、六印、十祖），方可开启 XII-24 终局祭坛战斗。';
+    return { ok: false, message: preReason };
+  }
+  if (!state.unlockedMaps.includes(VOLUME12_ALTAR_FINAL_MAP_ID)) {
+    return { ok: false, message: '需先解锁【XII-24 原初终极祭坛】方能触发终局决战。' };
+  }
+  if (state.currentMapId !== VOLUME12_ALTAR_FINAL_MAP_ID) {
+    return { ok: false, message: '请先前往【XII-24 原初终极祭坛】，再主动开启最终祭坛战斗。' };
   }
 
   const verifiedEv = resolveVerifiedV12AuthorityEvidence(extractV12AuthorityEvidenceFromState(state));
@@ -3997,6 +4025,29 @@ export function attackAltarSourceNode(
       nodeDestroyed: false,
       allNodesDestroyed: false,
       message: altarAuth.reason ?? '需具备实证 P10 权能方可攻击祭坛本源节点。',
+    };
+  }
+  const readiness = evaluateV12ShatterOriginReadiness(state);
+  if (readiness.endingBlockedByIrreversibleState) {
+    return {
+      ok: false,
+      effectiveDamage: 0,
+      nodeDestroyed: false,
+      allNodesDestroyed: false,
+      message: '已达成不可逆结局，终局祭坛战斗已永久关闭。',
+    };
+  }
+  if (!readiness.readyForAltarTrigger) {
+    const preReason =
+      readiness.conditions.slice(0, 10).find((c) => !c.met && c.reason)?.reason ??
+      readiness.unmetReasons[0] ??
+      '尚未完成 C01–C10 全部前置条件，严禁直接攻击祭坛本源节点。';
+    return {
+      ok: false,
+      effectiveDamage: 0,
+      nodeDestroyed: false,
+      allNodesDestroyed: false,
+      message: preReason,
     };
   }
   const battle = state.volume12.altarFinalBattle;

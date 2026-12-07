@@ -499,19 +499,24 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
     state.currentMapId = 'xii_m22_myriad_ancestor_altar_periphery';
     assert.equal(attackAltarSourceNode(state, 0, 1e30).ok, false);
 
-    // Closed break window -> 99.9% shield
+    // Missing C05 (interference block flag) -> triggerAltarFinalBattle blocks per C01-C10 gate
     state.currentMapId = VOLUME12_ALTAR_FINAL_MAP_ID;
+    state.volume12!.altarFinalBattle.active = false;
     state.lore.plotFlags = state.lore.plotFlags.filter((f) => f !== 'flag_v12_consciousness_interference_blocked');
     state.volume12!.primordialResearch.consciousnessInterferenceBlocked = false;
+    assert.equal(triggerAltarFinalBattle(state, 'force').ok, false);
+
+    // Restore C05 -> trigger legally, then simulate expired break-window (sourceBreakWindowSec = 0) -> 99.9% shield
+    grantPlotFlag(state, 'flag_v12_consciousness_interference_blocked');
+    syncVolume12Progress(state);
     assert.equal(triggerAltarFinalBattle(state, 'force').ok, true);
+    state.volume12!.altarFinalBattle.sourceBreakWindowSec = 0;
     const shielded = attackAltarSourceNode(state, 0, Number.NaN);
     assert.equal(shielded.ok, true);
     assert.equal(shielded.effectiveDamage, 1);
     assert.equal(shielded.nodeDestroyed, false);
 
-    // Open break window -> full damage shatters node
-    grantPlotFlag(state, 'flag_v12_consciousness_interference_blocked');
-    syncVolume12Progress(state);
+    // Open break window again -> full damage shatters node
     assert.equal(triggerAltarFinalBattle(state, 'force').ok, true);
     const pierced = attackAltarSourceNode(state, 0, 1e32);
     assert.equal(pierced.ok, true);
