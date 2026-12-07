@@ -29,9 +29,11 @@ import {
   enterVolume12,
   evaluateV12PanelMultipliers,
   evaluateV12SysMultiplier,
-  setV12DaoTraceInsight,
-  setV12ResearchTrackProgress,
 } from './systems/volume12System';
+import {
+  testSetV12DaoTraceInsight as setV12DaoTraceInsight,
+  testSetV12ResearchTrackProgress as setV12ResearchTrackProgress,
+} from './testHelpers/v12TestHelpers';
 import { GameState } from './types';
 
 const originalLocalStorage = (globalThis as { localStorage?: Storage }).localStorage;

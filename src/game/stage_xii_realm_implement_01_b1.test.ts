@@ -48,14 +48,16 @@ import {
   resolveV12R29StageFromStructuredInput,
   resolveVolume12BossCategory,
   setV12AuthorityLevel,
-  setV12DaoTraceInsight,
-  setV12ResearchTrackProgress,
   validateHalfStepJidaoLayer,
   validateV12AuthorityLevel,
   validateV12DaoTraceInsight,
   validateV12R29StageTransition,
   validateV12ResearchPct,
 } from './systems/volume12System';
+import {
+  testSetV12DaoTraceInsight as setV12DaoTraceInsight,
+  testSetV12ResearchTrackProgress as setV12ResearchTrackProgress,
+} from './testHelpers/v12TestHelpers';
 
 const originalLocalStorage = (globalThis as { localStorage?: Storage }).localStorage;
 
