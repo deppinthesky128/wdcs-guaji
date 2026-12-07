@@ -9,6 +9,7 @@ import {
   VOLUME12_DAO_TRACE_MAX,
   VOLUME12_DAO_TRACE_REWARD_SOURCES,
   VOLUME12_LEGACY_RESEARCH_MIGRATION_RULES,
+  VOLUME12_MONSTERS,
   VOLUME12_NODES,
   VOLUME12_PUZZLES,
   VOLUME12_RESEARCH_MATERIAL_ACTIONS,
@@ -46,6 +47,7 @@ import {
   syncV12ResearchDualSource,
   syncVolume12Progress,
 } from './systems/volume12System';
+import { testSetV12ResearchTrackProgress } from './testHelpers/v12TestHelpers';
 import { GameState } from './types';
 
 function installMockStorage(): void {
@@ -357,8 +359,8 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
 
     // 2. Advancing percentage to 100% syncs compat boolean WITHOUT forging plotFlags or quests
     const clean = createV12BaseState('同步测试');
-    setV12ResearchTrackProgress(clean, 'consciousness', 100);
-    setV12ResearchTrackProgress(clean, 'revival', 100);
+    testSetV12ResearchTrackProgress(clean, 'consciousness', 100);
+    testSetV12ResearchTrackProgress(clean, 'revival', 100);
     syncV12ResearchDualSource(clean);
     assert.equal(clean.volume12?.primordialResearch.plateauConsciousnessStudied, true);
     assert.equal(clean.volume12?.primordialResearch.revivalMechanismCracked, true);
@@ -699,5 +701,182 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
       assert.ok(getV12ResearchActionStatus(state, act.id));
     }
     assert.equal(html.includes('权能徽章'), false, 'Must NOT include P0-P10 authority badge in 3A1');
+  });
+
+  it('3A1-R1-02: Blocks forged Boss combat credentials on public reward APIs while preserving real recordV12CombatVictory and legacy defeatedBosses', () => {
+    const state = createV12BaseState('Boss防伪造');
+    const forgedDaoCall = recordV12DaoTraceSource as unknown as (
+      s: GameState,
+      id: string,
+      opts?: { verifiedCombatVictoryMonsterId?: string }
+    ) => ReturnType<typeof recordV12DaoTraceSource>;
+    const forgedResCall = recordV12ResearchSource as unknown as (
+      s: GameState,
+      id: string,
+      opts?: { verifiedCombatVictoryMonsterId?: string }
+    ) => ReturnType<typeof recordV12ResearchSource>;
+
+    // Attempting to inject verifiedCombatVictoryMonsterId into public APIs MUST fail
+    const badDao = forgedDaoCall(state, 'dao_boss_anlan_p1', {
+      verifiedCombatVictoryMonsterId: 'v12_boss_anlan_xiandi',
+    });
+    assert.equal(badDao.ok, false);
+    assert.equal(badDao.granted, false);
+    assert.equal(state.volume12?.daoTraceInsight, 0);
+
+    const badRes = forgedResCall(state, 'res_pri_anlan_jidao', {
+      verifiedCombatVictoryMonsterId: 'v12_boss_anlan_jidao',
+    });
+    assert.equal(badRes.ok, false);
+    assert.equal(badRes.granted, false);
+    assert.equal(state.volume12?.researchProgress?.primordialPct, 0);
+
+    // Real combat settlement via recordV12CombatVictory grants once and ignores repeats
+    recordV12CombatVictory(state, 'v12_boss_anlan_xiandi');
+    assert.equal(state.volume12?.daoTraceInsight, 4);
+    recordV12CombatVictory(state, 'v12_boss_anlan_xiandi');
+    assert.equal(state.volume12?.daoTraceInsight, 4, 'Repeated kill must not double-grant');
+
+    recordV12CombatVictory(state, 'v12_boss_anlan_jidao');
+    assert.equal(state.volume12?.daoTraceInsight, 8);
+    assert.equal(state.volume12?.researchProgress?.primordialPct, 5);
+    recordV12CombatVictory(state, 'v12_boss_anlan_jidao');
+    assert.equal(state.volume12?.researchProgress?.primordialPct, 5);
+
+    // Authoritative historical defeatedBosses remains valid for legacy save reconciliation
+    const legacyState = createV12BaseState('旧档首杀');
+    legacyState.defeatedBosses.push('v12_boss_soul_river_emperor');
+    const legitLegacy = recordV12DaoTraceSource(legacyState, 'dao_boss_soul_river');
+    assert.equal(legitLegacy.ok, true);
+    assert.equal(legitLegacy.granted, true);
+    assert.equal(legacyState.volume12?.daoTraceInsight, 1);
+  });
+
+  it('3A1-R1-03: Completely locks down production setV12DaoTraceInsight & setV12ResearchTrackProgress against all callers and forged strings', () => {
+    const state = createV12BaseState('直设封禁');
+
+    // Direct calls without options, with internal_test, ui, gameplay, and arbitrary forged callers MUST ALL fail
+    const badCallers: unknown[] = [
+      undefined,
+      { caller: 'internal_test' },
+      { caller: 'ui' },
+      { caller: 'gameplay' },
+      { caller: 'admin' },
+      { caller: 'system' },
+      'internal_test',
+    ];
+    for (const opts of badCallers) {
+      const daoRes =
+        opts === undefined
+          ? setV12DaoTraceInsight(state, 150)
+          : setV12DaoTraceInsight(state, 150, opts);
+      assert.equal(daoRes.ok, false, `setV12DaoTraceInsight must reject opts=${JSON.stringify(opts)}`);
+      assert.equal(state.volume12?.daoTraceInsight, 0);
+
+      for (const track of ['consciousness', 'primordial', 'revival'] as const) {
+        const resRes =
+          opts === undefined
+            ? setV12ResearchTrackProgress(state, track, 100)
+            : setV12ResearchTrackProgress(state, track, 100, opts);
+        assert.equal(
+          resRes.ok,
+          false,
+          `setV12ResearchTrackProgress(${track}) must reject opts=${JSON.stringify(opts)}`
+        );
+      }
+    }
+    assert.equal(state.volume12?.researchProgress?.consciousnessPct, 0);
+    assert.equal(state.volume12?.researchProgress?.primordialPct, 0);
+    assert.equal(state.volume12?.researchProgress?.revivalPct, 0);
+
+    // Legitimate natural rewards still advance normally
+    completeV12NodeNaturally(state, 'node_v12_m01_ferry_anomaly');
+    completeV12NodeNaturally(state, 'node_v12_m10_grey_fog_observation');
+    assert.equal(state.volume12?.daoTraceInsight, 4);
+    assert.equal(state.volume12?.researchProgress?.consciousnessPct, 10);
+  });
+
+  it('3A1-R1-04: Verifies natural material supply along map order (ZERO direct test injection) reaches 100% on all 3 research tracks', () => {
+    const state = createV12BaseState('材料自然供给');
+
+    // Helper: simulate official monster drop table rolls strictly from VOLUME12_MONSTERS[monsterId].drops
+    const collectOfficialDropsFromMonster = (monsterId: string, kills: number) => {
+      const mon = VOLUME12_MONSTERS[monsterId];
+      assert.ok(mon, `Monster must exist: ${monsterId}`);
+      for (let k = 0; k < kills; k += 1) {
+        for (const drop of mon.drops ?? []) {
+          // Deterministic conservative roll: guaranteed if chance >= 1, or every ceil(1/chance) kills
+          const period = drop.chance >= 1 ? 1 : Math.ceil(1 / drop.chance);
+          if (k % period === 0) {
+            const qty = Math.max(1, drop.minQty ?? 1);
+            addItemToInventory(state, drop.itemId, qty);
+          }
+        }
+        if (mon.tier === 'boss') {
+          recordV12CombatVictory(state, monsterId);
+        }
+      }
+    };
+
+    // 1. Natural L1 fragments (need 18): Ch1 boss + XII-11 elite + XII-H03 quest
+    collectOfficialDropsFromMonster('v12_boss_soul_river_emperor', 1); // min 2 L1
+    claimV12QuestNaturally(state, 'q_v12_h03_transport_passage'); // 3 L1
+    collectOfficialDropsFromMonster('v12_elite_reviving_xianwang', 14); // chance 0.8, minQty 2 -> >= 14 L1
+    assert.ok(
+      getItemCount(state, 'mat_v12_primordial_l1_fragment') >= 18,
+      `Natural L1 supply should reach >= 18, got ${getItemCount(state, 'mat_v12_primordial_l1_fragment')}`
+    );
+
+    // 2. Natural L2 samples (need 22): XII-14 node + Anlan P1/P2 + XII-22 mob & Altar Protector
+    completeV12NodeNaturally(state, 'node_v12_m05_illusion_guard');
+    completeV12NodeNaturally(state, 'node_v12_m14_isolation_sampling'); // +2 L2
+    collectOfficialDropsFromMonster('v12_boss_anlan_xiandi', 1); // min 1 L2
+    collectOfficialDropsFromMonster('v12_boss_anlan_jidao', 1); // min 2 L2 (+5% primordial)
+    collectOfficialDropsFromMonster('v12_boss_anlan_altar_protector', 1); // min 3 L2
+    collectOfficialDropsFromMonster('v12_mob_altar_zealot_emperor', 45); // chance 0.4, minQty 1 -> 15 L2
+    assert.ok(
+      getItemCount(state, 'mat_v12_primordial_l2_sample') >= 22,
+      `Natural L2 supply should reach >= 22, got ${getItemCount(state, 'mat_v12_primordial_l2_sample')}`
+    );
+
+    // 3. Natural Netherworld Broken Seal (need 1): XII-H04 puzzle / quest / boss
+    completeV12NodeNaturally(state, 'node_v12_m06_duande_counsel');
+    completeV12NodeNaturally(state, 'node_v12_m11_sacrifice_cycle_audit');
+    completeV12NodeNaturally(state, 'node_v12_h01_gate_survey');
+    completeV12NodeNaturally(state, 'node_v12_h03_transport_pipeline');
+    completeV12NodeNaturally(state, 'node_v12_h04_decode_revival_proof');
+    solveV12PuzzleNaturally(state, 'puz_v12_netherworld_archive_decode'); // +1 broken seal
+    assert.ok(getItemCount(state, 'item_v12_netherworld_broken_seal') >= 1);
+
+    // 4. Complete remaining natural research sources & execute ALL 6 active material research actions
+    completeV12NodeNaturally(state, 'node_v12_m10_grey_fog_observation');
+    completeV12NodeNaturally(state, 'node_v12_m13_huang_solitary_projection');
+    completeV12NodeNaturally(state, 'node_v12_m18_legion_orders_audit');
+    completeV12NodeNaturally(state, 'node_v12_m19_palaces_survey');
+    completeV12NodeNaturally(state, 'node_v12_m21_consciousness_spectrum');
+    claimV12QuestNaturally(state, 'q_v12_ch6_04_consciousness_abyss');
+    completeV12NodeNaturally(state, 'node_v12_m24_coffin_ash_probe');
+
+    completeV12NodeNaturally(state, 'node_v12_m20_revival_circuit_study');
+    claimV12QuestNaturally(state, 'q_v12_ch6_03_slumber_court');
+    completeV12NodeNaturally(state, 'node_v12_m23_revival_trace_verify');
+
+    for (let i = 0; i < 6; i += 1) {
+      assert.equal(advanceV12ResearchTrack(state, 'act_res_pri_l1_analysis').ok, true);
+    }
+    for (let i = 0; i < 5; i += 1) {
+      assert.equal(advanceV12ResearchTrack(state, 'act_res_pri_l2_analysis').ok, true);
+    }
+    for (let i = 0; i < 2; i += 1) {
+      assert.equal(advanceV12ResearchTrack(state, 'act_res_pri_l2_deep_synthesis').ok, true);
+    }
+    assert.equal(advanceV12ResearchTrack(state, 'act_res_rev_seal_analysis').ok, true);
+    assert.equal(advanceV12ResearchTrack(state, 'act_res_rev_final_cut').ok, true);
+    assert.equal(advanceV12ResearchTrack(state, 'act_res_con_final_synthesis').ok, true);
+
+    assert.equal(state.volume12?.researchProgress?.consciousnessPct, 100);
+    assert.equal(state.volume12?.researchProgress?.primordialPct, 100);
+    assert.equal(state.volume12?.researchProgress?.revivalPct, 100);
+    assert.equal(state.volume12?.endingReached, 'none');
   });
 });
