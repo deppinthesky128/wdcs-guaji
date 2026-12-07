@@ -1,4 +1,5 @@
 import { ITEMS } from '../data/items';
+import { isV12OnlineOnlyEndgameTarget } from '../data/volume12WorldData';
 import {
   BossPhaseDefinition,
   BossPhaseRuntimeState,
@@ -248,6 +249,22 @@ export function simulateOfflineMultiPhaseBossEncounter(
   maxDurationSec: number,
   now = Date.now()
 ): OfflineMultiPhaseResult {
+  if (
+    isV12OnlineOnlyEndgameTarget(
+      state.activity.type === 'combat' ? state.activity.mapId : undefined,
+      monster.id,
+      monster.mapId
+    )
+  ) {
+    return {
+      won: false,
+      retreatedByHp: false,
+      retreatedByCorruption: false,
+      elapsedSec: 0,
+      phasesTriggered: 0,
+      healingItemsConsumed: 0,
+    };
+  }
   const runtime = initBossPhaseRuntimeState(monster);
   let monsterHp = monster.hp;
   let playerHp = Math.max(1, state.currentHp);

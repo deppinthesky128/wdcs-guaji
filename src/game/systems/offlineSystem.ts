@@ -77,7 +77,10 @@ import {
   isV11Map,
   settleV11CorruptionExposure,
 } from './v11CorruptionSystem';
-import { VOLUME12_ALTAR_FINAL_MAP_ID } from '../data/volume12WorldData';
+import {
+  isV12OnlineOnlyEndgameTarget,
+  VOLUME12_ALTAR_FINAL_MAP_ID,
+} from '../data/volume12WorldData';
 import { evaluateV12CombatMechFactor } from './v12ScalingSystem';
 import {
   checkV12OperationAuthority,
@@ -388,9 +391,16 @@ export function calculateAndApplyOfflineProgress(
     const mapUnlocked = Boolean(mapDef && state.unlockedMaps.includes(combatActivity.mapId));
     const bossCheck = monster ? checkBossAvailability(state, monster) : { available: false };
 
+    const isEndgameOnlineOnly =
+      isV12OnlineOnlyEndgameTarget(
+        combatActivity.mapId,
+        combatActivity.monsterId,
+        monster?.mapId
+      ) || isV12OnlineOnlyEndgameTarget(undefined, state.combat?.activeMonsterId, undefined);
     const activeAltarFinalLocked =
-      combatActivity.mapId === VOLUME12_ALTAR_FINAL_MAP_ID &&
-      Boolean(state.volume12?.altarFinalBattle?.active);
+      isEndgameOnlineOnly ||
+      (combatActivity.mapId === VOLUME12_ALTAR_FINAL_MAP_ID &&
+        Boolean(state.volume12?.altarFinalBattle?.active));
     const v12CombatAuth =
       isModEnabled(state, 'perfect_zhetian') &&
       (isV12Map(combatActivity.mapId) || Boolean(monster?.isV12PlateauEntity)) &&
@@ -401,6 +411,7 @@ export function calculateAndApplyOfflineProgress(
     if (
       monster &&
       mapUnlocked &&
+      !isEndgameOnlineOnly &&
       !activeAltarFinalLocked &&
       v12CombatAuth &&
       !mapDef?.restrictedReference &&
@@ -1058,7 +1069,11 @@ export function calculateAndApplyOfflineProgress(
         state.skills.defense = addSkillXp(state.skills.defense, Math.floor(combatSkillXp * 0.45)).next;
         state.skills.internalQi = addSkillXp(state.skills.internalQi, Math.floor(combatSkillXp * 0.3)).next;
 
-        if (monster.isV12PlateauEntity && kills > 0) {
+        if (
+          monster.isV12PlateauEntity &&
+          kills > 0 &&
+          !isV12OnlineOnlyEndgameTarget(combatActivity.mapId, monster.id, monster.mapId)
+        ) {
           for (let k = 0; k < Math.min(kills, 10); k++) {
             recordV12CombatVictory(state, monster.id);
           }
@@ -1101,10 +1116,16 @@ export function calculateAndApplyOfflineProgress(
     } else {
       state.activity = { type: 'idle' };
       state.combat.activeMonsterId = null;
+      state.combat.monsterHp = 0;
+      state.combat.monsterMaxHp = 0;
+      state.combat.respawnTimer = 0;
       state.combat.bossPhaseState = undefined;
-      activitySummary = monster
-        ? `目标【${monster.name}】处于锁定或冷却状态，已自动转为静坐调息`
-        : '原战斗目标已失效，已自动转为静坐调息';
+      state.combat.daoRuntime = undefined;
+      activitySummary = isEndgameOnlineOnly && monster
+        ? `目标【${monster.name}】属于【XII-24】在线终局战斗（处于锁定或冷却状态，离线不可代打），已自动转为静坐调息`
+        : monster
+          ? `目标【${monster.name}】处于锁定或冷却状态，已自动转为静坐调息`
+          : '原战斗目标已失效，已自动转为静坐调息';
     }
   }
 

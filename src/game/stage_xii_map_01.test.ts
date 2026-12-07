@@ -360,7 +360,11 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
       const hit = attackAltarSourceNode(state, idx, 1.0e29);
       assert.equal(hit.nodeDestroyed, true);
     }
-    assert.equal(state.volume12?.altarFinalBattle.ancestorsTerminated, true);
+    assert.deepEqual(state.volume12?.altarFinalBattle.nodesRemaining, [false, false, false, false]);
+    assert.equal(state.volume12?.altarFinalBattle.ancestorsTerminated, false);
+    assert.equal(state.volume12?.altarFinalBattle.tenAncestorsDefeatedInFinal, false);
+    assert.equal(state.volume12?.altarFinalBattle.playerDeliveredFinalShatter, false);
+    assert.equal(Object.keys(state.volume12?.ancestorsTracker ?? {}).length, 0);
     assert.ok(state.lore.plotFlags.includes('flag_v12_altar_origin_shattered'));
   });
 
@@ -405,7 +409,7 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
     assert.equal(state.volume12?.ancestorsTracker['v12_boss_ancestor_01_gaoyang']?.permanentlyTerminated, false);
     assert.equal(state.volume12?.ancestorsTracker['v12_boss_ancestor_01_gaoyang']?.revivalObservedCount, 1);
 
-    // After breaking all 4 XII-24 nodes: all 10 ancestors mark permanentlyTerminated
+    // Breaking 4 XII-24 nodes alone (without full final ancestor decoupling) must NEVER auto-kill or prematurely mark permanentlyTerminated
     state.unlockedMaps.push('xii_m24_primordial_ultimate_altar');
     state.currentMapId = 'xii_m24_primordial_ultimate_altar';
     grantPlotFlag(state, 'flag_v12_plateau_consciousness_studied');
@@ -414,8 +418,12 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
     syncVolume12Progress(state);
     triggerAltarFinalBattle(state, 'force');
     for (const idx of [0, 1, 2, 3] as const) attackAltarSourceNode(state, idx, 1.0e29);
-    for (const aid of VOLUME12_ANCESTOR_BOSS_IDS) {
-      assert.equal(state.volume12?.ancestorsTracker[aid]?.permanentlyTerminated, true);
+    assert.equal(state.volume12?.altarFinalBattle.ancestorsTerminated, false);
+    assert.equal(state.volume12?.ancestorsTracker['v12_boss_ancestor_01_gaoyang']?.suppressedCount, 1);
+    assert.equal(state.volume12?.ancestorsTracker['v12_boss_ancestor_01_gaoyang']?.permanentlyTerminated, false);
+    for (const aid of VOLUME12_ANCESTOR_BOSS_IDS.slice(1)) {
+      assert.equal(state.volume12?.ancestorsTracker[aid]?.suppressedCount ?? 0, 0);
+      assert.equal(Boolean(state.volume12?.ancestorsTracker[aid]?.permanentlyTerminated), false);
     }
   });
 

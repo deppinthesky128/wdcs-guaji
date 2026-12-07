@@ -1,4 +1,5 @@
 import {
+  isV12OnlineOnlyEndgameTarget,
   resolveVerifiedV12AnlanState,
   sanitizeValidV12SageMarks,
   sanitizeValidV12TenFiendIds,
@@ -310,6 +311,7 @@ export interface V12AuthorityEvidenceInput {
   completedNodes: readonly string[];
   solvedPuzzleIds: readonly string[];
   claimedQuestIds: readonly string[];
+  codexMonsterKills?: Readonly<Record<string, number>>;
   codexItems?: readonly string[];
   daoTraceInsight: number;
   daoTraceSourcesRecorded: readonly string[];
@@ -1136,6 +1138,134 @@ function resolveCanonicalStageDef(
   return { stageDef: matched, jidaoSubStage: sub };
 }
 
+function sanitizeV12AltarAndAncestors(
+  rawBattle: Partial<Volume12State['altarFinalBattle']> | undefined,
+  rawTracker: Readonly<Record<string, Partial<Volume12AncestorRecord>>> | undefined,
+  evidence?: Pick<Volume12AnlanEvidenceContext, 'plotFlags' | 'defeatedBosses' | 'codexMonsterKills'>
+): {
+  altarFinalBattle: Volume12State['altarFinalBattle'];
+  ancestorsTracker: Record<string, Volume12AncestorRecord>;
+  altarOriginShattered: boolean;
+} {
+  const nodesRemaining: [boolean, boolean, boolean, boolean] =
+    Array.isArray(rawBattle?.nodesRemaining) && rawBattle.nodesRemaining.length === 4
+      ? [
+          Boolean(rawBattle.nodesRemaining[0]),
+          Boolean(rawBattle.nodesRemaining[1]),
+          Boolean(rawBattle.nodesRemaining[2]),
+          Boolean(rawBattle.nodesRemaining[3]),
+        ]
+      : [true, true, true, true];
+  const nodeHp: [number, number, number, number] =
+    Array.isArray(rawBattle?.nodeHp) && rawBattle.nodeHp.length === 4
+      ? [
+          Math.max(0, Number(rawBattle.nodeHp[0]) || 0),
+          Math.max(0, Number(rawBattle.nodeHp[1]) || 0),
+          Math.max(0, Number(rawBattle.nodeHp[2]) || 0),
+          Math.max(0, Number(rawBattle.nodeHp[3]) || 0),
+        ]
+      : [V12_ALTAR_NODE_MAX_HP, V12_ALTAR_NODE_MAX_HP, V12_ALTAR_NODE_MAX_HP, V12_ALTAR_NODE_MAX_HP];
+
+  const allNodesDestroyed = nodesRemaining.every((rem) => !rem);
+  const hasEvidence = Boolean(evidence);
+  const evFlags = Array.isArray(evidence?.plotFlags) ? evidence.plotFlags : [];
+  const evBosses = Array.isArray(evidence?.defeatedBosses) ? evidence.defeatedBosses : [];
+  const hasCodexKills =
+    evidence?.codexMonsterKills !== undefined &&
+    evidence.codexMonsterKills !== null &&
+    typeof evidence.codexMonsterKills === 'object';
+
+  const ancestorsTerminated = hasEvidence
+    ? Boolean(rawBattle?.ancestorsTerminated) &&
+      allNodesDestroyed &&
+      evFlags.includes('flag_v12_altar_origin_shattered') &&
+      VOLUME12_ANCESTOR_BOSS_IDS.some((id) => evBosses.includes(id))
+    : Boolean(rawBattle?.ancestorsTerminated) && allNodesDestroyed;
+
+  const tenAncestorsDefeatedInFinal = hasEvidence
+    ? Boolean(rawBattle?.tenAncestorsDefeatedInFinal) &&
+      allNodesDestroyed &&
+      VOLUME12_ANCESTOR_BOSS_IDS.every((id) => evBosses.includes(id))
+    : Boolean(rawBattle?.tenAncestorsDefeatedInFinal);
+
+  const playerDeliveredFinalShatter = hasEvidence
+    ? Boolean(rawBattle?.playerDeliveredFinalShatter) &&
+      allNodesDestroyed &&
+      evFlags.includes('flag_v12_altar_origin_shattered') &&
+      evBosses.includes('v12_boss_plateau_consciousness')
+    : Boolean(rawBattle?.playerDeliveredFinalShatter);
+
+  const altarOriginShattered = hasEvidence
+    ? evFlags.includes('flag_v12_altar_origin_shattered') && ancestorsTerminated && allNodesDestroyed
+    : ancestorsTerminated && allNodesDestroyed;
+
+  const ancestorsTracker: Record<string, Volume12AncestorRecord> = {};
+  if (rawTracker && typeof rawTracker === 'object') {
+    for (const [id, rec] of Object.entries(rawTracker)) {
+      if (!VOLUME12_ANCESTOR_BOSS_ID_SET.has(id) || !rec || typeof rec !== 'object') {
+        continue;
+      }
+      const rawSup = Math.max(0, Math.floor(Number(rec.suppressedCount) || 0));
+      const rawRev = Math.max(0, Math.floor(Number(rec.revivalObservedCount) || 0));
+      const rawTerm = Boolean(rec.permanentlyTerminated);
+      if (hasEvidence) {
+        if (!evBosses.includes(id)) {
+          ancestorsTracker[id] = {
+            suppressedCount: 0,
+            revivalObservedCount: 0,
+            permanentlyTerminated: false,
+          };
+        } else {
+          const codexKills = hasCodexKills
+            ? Math.max(0, Math.floor(Number(evidence!.codexMonsterKills![id]) || 0))
+            : 0;
+          const maxCredible = hasCodexKills ? Math.max(1, codexKills) : 1;
+          const suppressedCount = Math.min(rawSup, maxCredible);
+          const revivalObservedCount = Math.min(suppressedCount, rawRev);
+          ancestorsTracker[id] = {
+            suppressedCount,
+            revivalObservedCount,
+            permanentlyTerminated: rawTerm && altarOriginShattered && suppressedCount >= 1,
+          };
+        }
+      } else {
+        const suppressedCount = rawSup;
+        const revivalObservedCount = Math.min(suppressedCount, rawRev);
+        ancestorsTracker[id] = {
+          suppressedCount,
+          revivalObservedCount,
+          permanentlyTerminated: rawTerm && altarOriginShattered && suppressedCount >= 1,
+        };
+      }
+    }
+  }
+
+  return {
+    altarOriginShattered,
+    ancestorsTracker,
+    altarFinalBattle: {
+      active: Boolean(rawBattle?.active),
+      route: rawBattle?.route === 'force' || rawBattle?.route === 'sages' ? rawBattle.route : null,
+      nodesRemaining,
+      nodeHp,
+      sourceBreakWindowSec: Math.max(0, Number(rawBattle?.sourceBreakWindowSec) || 0),
+      interferenceBlocked: Boolean(rawBattle?.interferenceBlocked),
+      ancestorsTerminated,
+      retreatCount: Math.max(0, Math.floor(Number(rawBattle?.retreatCount) || 0)),
+      triggeredAt:
+        typeof rawBattle?.triggeredAt === 'number' && Number.isFinite(rawBattle.triggeredAt)
+          ? rawBattle.triggeredAt
+          : null,
+      previousSafeReturnMapId:
+        typeof rawBattle?.previousSafeReturnMapId === 'string'
+          ? rawBattle.previousSafeReturnMapId
+          : undefined,
+      tenAncestorsDefeatedInFinal,
+      playerDeliveredFinalShatter,
+    },
+  };
+}
+
 export function cloneVolume12State(
   src?: Partial<Volume12State>,
   evidence?: Volume12AnlanEvidenceContext
@@ -1159,56 +1289,17 @@ export function cloneVolume12State(
       ? (src.xiandiInternalSubStage as Volume12XiandiInternalSubStage)
       : 'entry';
 
-  const rawBattle = src.altarFinalBattle;
-  const nodesRemaining: [boolean, boolean, boolean, boolean] = Array.isArray(rawBattle?.nodesRemaining) &&
-    rawBattle.nodesRemaining.length === 4
-    ? [
-        Boolean(rawBattle.nodesRemaining[0]),
-        Boolean(rawBattle.nodesRemaining[1]),
-        Boolean(rawBattle.nodesRemaining[2]),
-        Boolean(rawBattle.nodesRemaining[3]),
-      ]
-    : [true, true, true, true];
-  const nodeHp: [number, number, number, number] = Array.isArray(rawBattle?.nodeHp) &&
-    rawBattle.nodeHp.length === 4
-    ? [
-        Math.max(0, Number(rawBattle.nodeHp[0]) || 0),
-        Math.max(0, Number(rawBattle.nodeHp[1]) || 0),
-        Math.max(0, Number(rawBattle.nodeHp[2]) || 0),
-        Math.max(0, Number(rawBattle.nodeHp[3]) || 0),
-      ]
-    : [V12_ALTAR_NODE_MAX_HP, V12_ALTAR_NODE_MAX_HP, V12_ALTAR_NODE_MAX_HP, V12_ALTAR_NODE_MAX_HP];
-
   const evFlags = Array.isArray(evidence?.plotFlags) ? evidence.plotFlags : [];
   const evBosses = Array.isArray(evidence?.defeatedBosses) ? evidence.defeatedBosses : [];
   const evNodes = Array.isArray(evidence?.completedNodes) ? evidence.completedNodes : [];
   const evPuzzles = Array.isArray(evidence?.solvedPuzzleIds) ? evidence.solvedPuzzleIds : [];
   const evQuests = Array.isArray(evidence?.claimedQuestIds) ? evidence.claimedQuestIds : [];
 
-  const battleNodesAllDestroyed =
-    Boolean(rawBattle?.ancestorsTerminated) && nodesRemaining.every((rem) => !rem);
-  const altarOriginShattered = evidence
-    ? evFlags.includes('flag_v12_altar_origin_shattered') && battleNodesAllDestroyed
-    : battleNodesAllDestroyed;
-
-  const ancestorsTracker: Record<string, Volume12AncestorRecord> = {};
-  if (src.ancestorsTracker && typeof src.ancestorsTracker === 'object') {
-    for (const [id, rec] of Object.entries(src.ancestorsTracker)) {
-      if (!VOLUME12_ANCESTOR_BOSS_ID_SET.has(id) || !rec || typeof rec !== 'object') {
-        continue;
-      }
-      const suppressedCount = Math.max(0, Math.floor(Number(rec.suppressedCount) || 0));
-      const revivalObservedCount = Math.min(
-        suppressedCount,
-        Math.max(0, Math.floor(Number(rec.revivalObservedCount) || 0))
-      );
-      ancestorsTracker[id] = {
-        suppressedCount,
-        revivalObservedCount,
-        permanentlyTerminated: Boolean(rec.permanentlyTerminated) && altarOriginShattered,
-      };
-    }
-  }
+  const {
+    altarFinalBattle: sanitizedAltarBattle,
+    ancestorsTracker,
+    altarOriginShattered,
+  } = sanitizeV12AltarAndAncestors(src.altarFinalBattle, src.ancestorsTracker, evidence);
 
   const primordialResearch: Volume12State['primordialResearch'] = {
     l1Fragments: Math.max(0, Math.floor(Number(src.primordialResearch?.l1Fragments) || 0)),
@@ -1337,6 +1428,9 @@ export function cloneVolume12State(
     completedNodes: evNodes,
     solvedPuzzleIds: evPuzzles,
     claimedQuestIds: evQuests,
+    ...(evidence?.codexMonsterKills !== undefined
+      ? { codexMonsterKills: evidence.codexMonsterKills }
+      : {}),
     ...(Array.isArray(evidence?.codexItems) ? { codexItems: evidence.codexItems } : {}),
     daoTraceInsight,
     daoTraceSourcesRecorded,
@@ -1436,26 +1530,7 @@ export function cloneVolume12State(
     anlanState: verifiedAnlan,
     tenFiendsDefeated,
     ancestorsTracker,
-    altarFinalBattle: {
-      active: Boolean(rawBattle?.active),
-      route: rawBattle?.route === 'force' || rawBattle?.route === 'sages' ? rawBattle.route : null,
-      nodesRemaining,
-      nodeHp,
-      sourceBreakWindowSec: Math.max(0, Number(rawBattle?.sourceBreakWindowSec) || 0),
-      interferenceBlocked: Boolean(rawBattle?.interferenceBlocked),
-      ancestorsTerminated: Boolean(rawBattle?.ancestorsTerminated),
-      retreatCount: Math.max(0, Math.floor(Number(rawBattle?.retreatCount) || 0)),
-      triggeredAt:
-        typeof rawBattle?.triggeredAt === 'number' && Number.isFinite(rawBattle.triggeredAt)
-          ? rawBattle.triggeredAt
-          : null,
-      previousSafeReturnMapId:
-        typeof rawBattle?.previousSafeReturnMapId === 'string'
-          ? rawBattle.previousSafeReturnMapId
-          : undefined,
-      tenAncestorsDefeatedInFinal: Boolean(rawBattle?.tenAncestorsDefeatedInFinal),
-      playerDeliveredFinalShatter: Boolean(rawBattle?.playerDeliveredFinalShatter),
-    },
+    altarFinalBattle: sanitizedAltarBattle,
     endingReached,
     endingHistory,
     endingLocked,
@@ -1904,6 +1979,7 @@ export function extractV12AuthorityEvidenceFromState(state: GameState): V12Autho
     completedNodes: state.exploration?.completedNodes ?? [],
     solvedPuzzleIds,
     claimedQuestIds,
+    codexMonsterKills: state.codex?.monsters ?? {},
     codexItems: state.codex?.items ?? [],
     daoTraceInsight: normalizeV12DaoTraceInsight(v12.daoTraceInsight),
     daoTraceSourcesRecorded: v12.daoTraceSourcesRecorded ?? [],
@@ -1947,20 +2023,16 @@ export function reconcileV12AuthorityProgress(
   const v12 = ensureVolume12State(state);
   const evInput = extractV12AuthorityEvidenceFromState(state);
 
-  // Sanitize ancestorsTracker against whitelist & clamp forged counts/termination
-  const cleanTracker: Record<string, Volume12AncestorRecord> = {};
-  for (const [id, rec] of Object.entries(v12.ancestorsTracker ?? {})) {
-    if (!VOLUME12_ANCESTOR_BOSS_ID_SET.has(id) || !rec || typeof rec !== 'object') continue;
-    const sup = Math.max(0, Math.floor(Number(rec.suppressedCount) || 0));
-    const rev = Math.min(sup, Math.max(0, Math.floor(Number(rec.revivalObservedCount) || 0)));
-    cleanTracker[id] = {
-      suppressedCount: sup,
-      revivalObservedCount: rev,
-      permanentlyTerminated: Boolean(rec.permanentlyTerminated) && evInput.altarOriginShattered,
-    };
-  }
-  v12.ancestorsTracker = cleanTracker;
-  evInput.ancestorsTracker = cleanTracker;
+  // Sanitize altarFinalBattle & ancestorsTracker consistently against world/combat evidence
+  const sanitizedEndgame = sanitizeV12AltarAndAncestors(v12.altarFinalBattle, v12.ancestorsTracker, {
+    plotFlags: evInput.plotFlags,
+    defeatedBosses: evInput.defeatedBosses,
+    codexMonsterKills: evInput.codexMonsterKills,
+  });
+  v12.altarFinalBattle = sanitizedEndgame.altarFinalBattle;
+  v12.ancestorsTracker = sanitizedEndgame.ancestorsTracker;
+  evInput.altarOriginShattered = sanitizedEndgame.altarOriginShattered;
+  evInput.ancestorsTracker = sanitizedEndgame.ancestorsTracker;
 
   // Prune uncorroborated source IDs, invalid/duplicate/orphaned research transactions & calibrate researchActionCounts
   const verified = resolveVerifiedV12AuthorityEvidence(evInput);
@@ -3039,6 +3111,26 @@ export function useV12PurificationPill(
 // Ten Fiends, Anlan 2-Phase, Ten Ancestors Revival & XII-24 Final Altar Battle
 // =========================================================================
 
+function isV12TrueAncestorTerminationEvidenceValid(state: GameState): boolean {
+  const v12 = state.volume12;
+  if (!v12) return false;
+  const battle = v12.altarFinalBattle;
+  const flags = state.lore?.plotFlags ?? [];
+  const bosses = state.defeatedBosses ?? [];
+  return (
+    Boolean(v12.primordialResearch?.revivalMechanismCracked) &&
+    Boolean(v12.primordialResearch?.plateauConsciousnessStudied) &&
+    flags.includes('flag_v12_altar_origin_shattered') &&
+    Boolean(battle?.ancestorsTerminated) &&
+    Boolean(battle?.tenAncestorsDefeatedInFinal) &&
+    Boolean(battle?.playerDeliveredFinalShatter) &&
+    Array.isArray(battle?.nodesRemaining) &&
+    battle.nodesRemaining.every((rem) => !rem) &&
+    bosses.includes('v12_boss_plateau_consciousness') &&
+    VOLUME12_ANCESTOR_BOSS_IDS.every((id) => bosses.includes(id))
+  );
+}
+
 export function recordV12CombatVictory(
   state: GameState,
   monsterId: string,
@@ -3050,6 +3142,14 @@ export function recordV12CombatVictory(
   const monsterDef = VOLUME12_MONSTERS[monsterId];
   if (!monsterDef || !monsterDef.isV12PlateauEntity) return;
   if (!(state.defeatedBosses ?? []).includes(monsterId)) return;
+  const codexKills = Math.max(0, Math.floor(Number(state.codex?.monsters?.[monsterId]) || 0));
+  if (codexKills < 1) return;
+  if (
+    isV12OnlineOnlyEndgameTarget(monsterDef.mapId, monsterId, monsterDef.mapId) &&
+    state.currentMapId !== VOLUME12_ALTAR_FINAL_MAP_ID
+  ) {
+    return;
+  }
 
   if ((VOLUME12_TEN_FIEND_IDS as readonly string[]).includes(monsterId)) {
     if (!v12.tenFiendsDefeated.includes(monsterId)) {
@@ -3081,15 +3181,18 @@ export function recordV12CombatVictory(
       revivalObservedCount: 0,
       permanentlyTerminated: false,
     };
-    cur.suppressedCount += 1;
-    // Ancestors ONLY permanently terminate after altar nodes shattered & revival chain severed!
-    if (v12.primordialResearch.revivalMechanismCracked && v12.altarFinalBattle.ancestorsTerminated) {
-      cur.permanentlyTerminated = true;
-    } else {
-      cur.revivalObservedCount += 1;
+    if (cur.suppressedCount < codexKills) {
+      cur.suppressedCount += 1;
+      if (isV12TrueAncestorTerminationEvidenceValid(state)) {
+        cur.permanentlyTerminated = true;
+      } else {
+        cur.revivalObservedCount += 1;
+        cur.permanentlyTerminated = false;
+      }
+    } else if (!isV12TrueAncestorTerminationEvidenceValid(state)) {
+      cur.permanentlyTerminated = false;
     }
     v12.ancestorsTracker[monsterId] = cur;
-    v12.v12CorruptionLastSettledAt = now;
   }
 
   // Stage XII-BATCH3-3A1: Settle one-time boss victory Dao Trace & Research rewards (idempotent)
@@ -3205,16 +3308,6 @@ export function attackAltarSourceNode(
   }
   const allNodesDestroyed = battle.nodesRemaining.every((rem) => !rem);
   if (allNodesDestroyed) {
-    battle.ancestorsTerminated = true;
-    for (const aid of VOLUME12_ANCESTOR_BOSS_IDS) {
-      const rec = state.volume12.ancestorsTracker[aid] ?? {
-        suppressedCount: 1,
-        revivalObservedCount: 0,
-        permanentlyTerminated: false,
-      };
-      rec.permanentlyTerminated = true;
-      state.volume12.ancestorsTracker[aid] = rec;
-    }
     grantPlotFlag(state, 'flag_v12_altar_origin_shattered');
   }
 
@@ -3265,7 +3358,18 @@ export function resolveVolume12Ending(
   ) {
     v12.endingReached = 'shatter_origin';
     v12.altarFinalBattle.active = false;
-    v12.altarFinalBattle.ancestorsTerminated = true;
+    const defeated = state.defeatedBosses ?? [];
+    const hasAllAncestors = VOLUME12_ANCESTOR_BOSS_IDS.every(
+      (id) => defeated.includes(id) && (v12.ancestorsTracker[id]?.suppressedCount ?? 0) >= 1
+    );
+    if (
+      hasAllAncestors &&
+      defeated.includes('v12_boss_plateau_consciousness') &&
+      v12.altarFinalBattle.tenAncestorsDefeatedInFinal &&
+      v12.altarFinalBattle.playerDeliveredFinalShatter
+    ) {
+      v12.altarFinalBattle.ancestorsTerminated = true;
+    }
     v12.copperCoffinLordPrereqUnlocked = true;
     grantPlotFlag(state, 'flag_v12_ending_shatter_origin');
     grantPlotFlag(state, 'flag_v12_copper_coffin_lord_prereq');

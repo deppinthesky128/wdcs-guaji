@@ -42,7 +42,10 @@ import { computeDerivedStats } from './statsSystem';
 import { advanceTalentsComprehensionOnKill, grantTalentFromDrop } from './talentsSystem';
 import { getKunpengActiveBonuses, syncTenFiendsProgress } from './tenFiendsSystem';
 import { canChallengeXiNamelessProjection, recordV11CombatVictory } from './aboveHeavensSystem';
-import { VOLUME12_ALTAR_FINAL_MAP_ID } from '../data/volume12WorldData';
+import {
+  isV12OnlineOnlyEndgameTarget,
+  VOLUME12_ALTAR_FINAL_MAP_ID,
+} from '../data/volume12WorldData';
 import { evaluateV12CombatMechFactor } from './v12ScalingSystem';
 import { checkV12OperationAuthority, isV12Map, recordV12CombatVictory, retreatAltarFinalBattle } from './volume12System';
 import {
@@ -276,6 +279,15 @@ export function startCombatActivity(
     };
   }
   if (isModEnabled(state, 'perfect_zhetian') && (isV12Map(mapId) || monster.isV12PlateauEntity)) {
+    if (
+      isV12OnlineOnlyEndgameTarget(mapId, monsterId, monster.mapId) &&
+      mapId !== monster.mapId
+    ) {
+      return {
+        ok: false,
+        reason: '【高原意识】属于【XII-24 原初终极祭坛】终局决战目标，严禁在其他区域跨图锁定。',
+      };
+    }
     const mapAuth = checkV12OperationAuthority(state, 'map_travel', mapId);
     if (!mapAuth.ok) {
       return { ok: false, reason: mapAuth.reason ?? '高原权能不足，无法前往该战区。' };
@@ -373,7 +385,10 @@ function pickNextMonsterInMap(
 ): MonsterDefinition | null {
   const cb = ensureCombatBuildState(state);
   const visible = getVisibleMonsters(state, mapId).filter(
-    (m) => !m.excludeFromRandomMapPool && checkBossAvailability(state, m).available
+    (m) =>
+      !m.excludeFromRandomMapPool &&
+      !isV12OnlineOnlyEndgameTarget(m.mapId, m.id, m.mapId) &&
+      checkBossAvailability(state, m).available
   );
   if (cb.strategy.targetPriority !== 'normal_first' || cb.strategy.autoChallengeBoss) {
     const picked = pickStrategyTargetMonster(state, visible, rng);
@@ -385,7 +400,11 @@ function pickNextMonsterInMap(
     if (treasure) return treasure;
   }
   const baseMob = getDisplayMonster(state, baseMonsterId) ?? MONSTERS[baseMonsterId];
-  if (baseMob && checkBossAvailability(state, baseMob).available) {
+  if (
+    baseMob &&
+    !isV12OnlineOnlyEndgameTarget(baseMob.mapId, baseMob.id, baseMob.mapId) &&
+    checkBossAvailability(state, baseMob).available
+  ) {
     return baseMob;
   }
   return visible.find((m) => m.tier === 'normal') ?? visible[0] ?? null;
@@ -405,6 +424,34 @@ export function tickCombat(
     state.combat.bossPhaseState = undefined;
     state.combat.daoRuntime = undefined;
     return result;
+  }
+  if (
+    isV12OnlineOnlyEndgameTarget(
+      state.activity.mapId,
+      state.activity.monsterId,
+      undefined
+    ) ||
+    isV12OnlineOnlyEndgameTarget(undefined, state.combat.activeMonsterId, undefined)
+  ) {
+    const activeMonId = state.combat.activeMonsterId ?? state.activity.monsterId;
+    const endMon = getDisplayMonster(state, activeMonId) ?? MONSTERS[activeMonId];
+    const validMapMatch =
+      Boolean(endMon) &&
+      state.activity.mapId === endMon.mapId &&
+      state.currentMapId === state.activity.mapId;
+    const validAuth =
+      checkV12OperationAuthority(state, 'map_travel', state.activity.mapId).ok &&
+      checkV12OperationAuthority(state, 'boss_combat', activeMonId).ok;
+    if (!validMapMatch || !validAuth) {
+      state.activity = { type: 'idle' };
+      state.combat.activeMonsterId = null;
+      state.combat.monsterHp = 0;
+      state.combat.monsterMaxHp = 0;
+      state.combat.respawnTimer = 0;
+      state.combat.bossPhaseState = undefined;
+      state.combat.daoRuntime = undefined;
+      return result;
+    }
   }
 
   tickCombatBuffs(state, dt);

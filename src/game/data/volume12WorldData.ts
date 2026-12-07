@@ -108,6 +108,24 @@ export const VOLUME12_MAIN_CHANNEL_COMPLETION_FLAGS = [
 
 export const VOLUME12_ALTAR_FINAL_MAP_ID = 'xii_m24_primordial_ultimate_altar';
 
+export const VOLUME12_ONLINE_ONLY_ENDGAME_BOSS_IDS = ['v12_boss_plateau_consciousness'] as const;
+
+export const VOLUME12_ONLINE_ONLY_ENDGAME_BOSS_ID_SET: ReadonlySet<string> = new Set(
+  VOLUME12_ONLINE_ONLY_ENDGAME_BOSS_IDS
+);
+
+export function isV12OnlineOnlyEndgameTarget(
+  mapId?: string | null,
+  monsterId?: string | null,
+  monsterMapId?: string | null
+): boolean {
+  return (
+    mapId === VOLUME12_ALTAR_FINAL_MAP_ID ||
+    monsterMapId === VOLUME12_ALTAR_FINAL_MAP_ID ||
+    Boolean(monsterId && VOLUME12_ONLINE_ONLY_ENDGAME_BOSS_ID_SET.has(monsterId))
+  );
+}
+
 export interface Volume12R29TierConfigEntry {
   tier: Volume12R29InternalTier;
   label: string;
