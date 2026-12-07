@@ -60,6 +60,7 @@ import {
 } from './modSaveMigration';
 import {
   cloneVolume12State,
+  sanitizeV12AncestorVictoryEvents,
   sanitizeV12ResearchTransactions,
   syncVolume12Progress,
 } from './volume12System';
@@ -155,9 +156,12 @@ export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPa
           codexItems: Array.from(new Set([...(state.codex?.items ?? []), ...modCodexItems])),
           researchTransactions: state.v12ResearchTransactions,
           hasExplicitResearchTransactions: Array.isArray(state.v12ResearchTransactions),
+          ancestorVictoryEvents: state.v12AncestorVictoryEvents,
+          hasExplicitAncestorVictoryEvents: Array.isArray(state.v12AncestorVictoryEvents),
         })
       : undefined,
     v12ResearchTransactions: sanitizeV12ResearchTransactions(state.v12ResearchTransactions),
+    v12AncestorVictoryEvents: sanitizeV12AncestorVictoryEvents(state.v12AncestorVictoryEvents),
     modQuests,
     pityCounters: modPityCounters,
     modTalents,
@@ -295,13 +299,22 @@ export function toggleModPack(
     delete state.aboveHeavens;
     delete state.volume12;
     delete state.v12ResearchTransactions;
+    delete state.v12AncestorVictoryEvents;
 
     // 3. Sanitize Mod-only active map / quests / pityCounters / combat / gathering / crafting timers
     const curMap = MAPS[state.currentMapId];
     if (curMap?.modId === modId) {
       state.currentMapId = 'novice_village';
     }
-    state.unlockedMaps = state.unlockedMaps.filter((mId) => MAPS[mId]?.modId !== modId);
+    state.unlockedMaps = state.unlockedMaps.filter(
+      (mId) =>
+        MAPS[mId]?.modId !== modId &&
+        !(
+          modId === 'perfect_zhetian' &&
+          mId === 'endgame_beyond_jidao_domain' &&
+          !(state.defeatedBosses ?? []).includes('end_jidao_10')
+        )
+    );
     if (state.codex && Array.isArray(state.codex.items)) {
       state.codex.items = state.codex.items.filter((itemId) => ITEMS[itemId]?.modId !== modId);
     }
@@ -415,6 +428,9 @@ export function toggleModPack(
     state.v12ResearchTransactions = sanitizeV12ResearchTransactions(
       bucket.v12ResearchTransactions
     );
+    state.v12AncestorVictoryEvents = sanitizeV12AncestorVictoryEvents(
+      bucket.v12AncestorVictoryEvents
+    );
     if (bucket.volume12) {
       const combinedCodexItems = Array.from(
         new Set([...(state.codex?.items ?? []), ...(bucket.modCodexItems ?? [])])
@@ -433,6 +449,8 @@ export function toggleModPack(
         codexItems: combinedCodexItems,
         researchTransactions: state.v12ResearchTransactions,
         hasExplicitResearchTransactions: Array.isArray(bucket.v12ResearchTransactions),
+        ancestorVictoryEvents: state.v12AncestorVictoryEvents,
+        hasExplicitAncestorVictoryEvents: Array.isArray(bucket.v12AncestorVictoryEvents),
       });
     }
     if (!state.pityCounters) state.pityCounters = {};

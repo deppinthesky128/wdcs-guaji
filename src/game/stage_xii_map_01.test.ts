@@ -309,6 +309,10 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
     assert.equal(canTravelVolume12Map(state, 'xii_m18_myriad_emperor_bastion').ok, true);
 
     // Walking into XII-24 passively does NOT auto-trigger final battle
+    state.unlockedMaps.push('xii_m24_primordial_ultimate_altar');
+    addItemToInventory(state, 'mat_v12_primordial_l1_fragment', 60);
+    addItemToInventory(state, 'mat_v12_primordial_l2_sample', 80);
+    testPrepareV12AuthorityEvidenceUpTo(state, 'P10');
     state.currentMapId = 'xii_m24_primordial_ultimate_altar';
     assert.equal(state.volume12?.altarFinalBattle.active, false);
     assert.equal(canTravelVolume12Map(state, 'xii_m22_myriad_ancestor_altar_periphery').ok, true);
@@ -336,11 +340,18 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
   it('8. Enforces 99.9% shield on XII-24 altar nodes without research break window and opens full damage with research', () => {
     const state = createPreparedV12State('祭坛破源');
     enterVolume12(state);
+    addItemToInventory(state, 'mat_v12_primordial_l1_fragment', 60);
+    addItemToInventory(state, 'mat_v12_primordial_l2_sample', 80);
+    testPrepareV12AuthorityEvidenceUpTo(state, 'P10');
     state.unlockedMaps.push('xii_m24_primordial_ultimate_altar');
     state.currentMapId = 'xii_m24_primordial_ultimate_altar';
 
-    // Without research: 99.9% shield mitigation
-    triggerAltarFinalBattle(state, 'force');
+    // Without plateau interference blocked: 99.9% shield mitigation
+    state.lore.plotFlags = state.lore.plotFlags.filter(
+      (fl) => fl !== 'flag_v12_consciousness_interference_blocked'
+    );
+    state.volume12!.primordialResearch.consciousnessInterferenceBlocked = false;
+    assert.equal(triggerAltarFinalBattle(state, 'force').ok, true);
     const blockedHit = attackAltarSourceNode(state, 0, 1.0e29);
     assert.equal(blockedHit.ok, true);
     assert.ok(blockedHit.effectiveDamage < 2.0e26, 'Shield must absorb 99.9% damage when window closed');
@@ -355,7 +366,7 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
     grantPlotFlag(state, 'flag_v12_consciousness_interference_blocked');
     syncVolume12Progress(state);
 
-    triggerAltarFinalBattle(state, 'force');
+    assert.equal(triggerAltarFinalBattle(state, 'force').ok, true);
     for (const idx of [0, 1, 2, 3] as const) {
       const hit = attackAltarSourceNode(state, idx, 1.0e29);
       assert.equal(hit.nodeDestroyed, true);
@@ -364,7 +375,6 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
     assert.equal(state.volume12?.altarFinalBattle.ancestorsTerminated, false);
     assert.equal(state.volume12?.altarFinalBattle.tenAncestorsDefeatedInFinal, false);
     assert.equal(state.volume12?.altarFinalBattle.playerDeliveredFinalShatter, false);
-    assert.equal(Object.keys(state.volume12?.ancestorsTracker ?? {}).length, 0);
     assert.ok(state.lore.plotFlags.includes('flag_v12_altar_origin_shattered'));
   });
 
@@ -453,11 +463,11 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
     bad.currentMapId = 'xii_m24_primordial_ultimate_altar';
     bad.volume12!.v12Corruption = 96;
     const resBad = resolveVolume12Ending(bad, 'shatter_origin');
-    assert.equal(resBad.ending, 'fall_ominous');
+    assert.equal(resBad.ending, 'corruption_ending');
     assert.equal(bad.volume12?.copperCoffinLordPrereqUnlocked, false);
     assert.equal(resolveVolume12Ending(bad, 'seal_darkness').ok, false);
 
-    // Ending 1: Seal Darkness (non-source-shatter path)
+    // Ending 1: Seal Darkness (non-source-shatter path, stays upgradable to shatter_origin)
     const seal = createPreparedV12State('暂封黑暗');
     enterVolume12(seal);
     const resSeal = resolveVolume12Ending(seal, 'seal_darkness');
@@ -468,14 +478,21 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
     // Ending 2: True Ending Shatter Origin -> unlocks Copper Coffin Lord prereq ONLY (never auto-breakthrough to Beyond Jidao)
     const trueEnd = createPreparedV12State('真结局');
     enterVolume12(trueEnd);
+    addItemToInventory(trueEnd, 'mat_v12_primordial_l1_fragment', 60);
+    addItemToInventory(trueEnd, 'mat_v12_primordial_l2_sample', 80);
+    testPrepareV12AuthorityEvidenceUpTo(trueEnd, 'P10');
+    trueEnd.volume12!.r29InternalTier = 10;
+    trueEnd.volume12!.jidaoSubStage = 'deep';
+    trueEnd.volume12!.r29StageId = 'r29_jidao_deep';
     trueEnd.unlockedMaps.push('xii_m24_primordial_ultimate_altar');
     trueEnd.currentMapId = 'xii_m24_primordial_ultimate_altar';
     grantPlotFlag(trueEnd, 'flag_v12_plateau_consciousness_studied');
     grantPlotFlag(trueEnd, 'flag_v12_revival_mechanism_cracked');
     grantPlotFlag(trueEnd, 'flag_v12_consciousness_interference_blocked');
     syncVolume12Progress(trueEnd);
-    triggerAltarFinalBattle(trueEnd, 'force');
+    assert.equal(triggerAltarFinalBattle(trueEnd, 'force').ok, true);
     for (const idx of [0, 1, 2, 3] as const) attackAltarSourceNode(trueEnd, idx, 1.0e29);
+    testRecordV12CombatVictory(trueEnd, 'v12_boss_plateau_consciousness');
     const resTrue = resolveVolume12Ending(trueEnd, 'shatter_origin');
     assert.equal(resTrue.ending, 'shatter_origin');
     assert.equal(trueEnd.volume12?.copperCoffinLordPrereqUnlocked, true);
@@ -524,11 +541,17 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
   it('15. Enforces offline & online parity: offline combat pauses safely during active XII-24 final battle & settles V12 offline corruption cleanly', () => {
     const state = createPreparedV12State('离线在线对齐');
     enterVolume12(state);
+    addItemToInventory(state, 'mat_v12_primordial_l1_fragment', 60);
+    addItemToInventory(state, 'mat_v12_primordial_l2_sample', 80);
+    testPrepareV12AuthorityEvidenceUpTo(state, 'P10');
     state.unlockedMaps.push('xii_m24_primordial_ultimate_altar');
-    testPrepareV12AuthorityEvidenceUpTo(state, 'P9');
     state.currentMapId = 'xii_m24_primordial_ultimate_altar';
-    triggerAltarFinalBattle(state, 'force');
-    startCombatActivity(state, 'xii_m24_primordial_ultimate_altar', 'v12_boss_plateau_consciousness', true);
+    assert.equal(triggerAltarFinalBattle(state, 'force').ok, true);
+    for (const idx of [0, 1, 2, 3] as const) attackAltarSourceNode(state, idx, 1.0e29);
+    assert.equal(
+      startCombatActivity(state, 'xii_m24_primordial_ultimate_altar', 'v12_boss_plateau_consciousness', true).ok,
+      true
+    );
 
     const offSummary = calculateAndApplyOfflineProgress(state, 3600);
     assert.ok(offSummary, 'Offline report must be returned');

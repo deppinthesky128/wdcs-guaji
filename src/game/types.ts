@@ -3965,6 +3965,14 @@ export interface Volume12ResearchActionTransaction {
   executionSource: 'advanceV12ResearchTrack';
 }
 
+/** 3A3-2: 十大始祖单次战斗胜利凭证明细（独立存储于 GameState / ModPackSaveBucket 顶层，不存于 Volume12State） */
+export interface Volume12AncestorVictoryEvent {
+  eventId: string;
+  ancestorId: string;
+  source: 'online_combat' | 'offline_combat' | 'legacy_migration';
+  timestamp: number;
+}
+
 export interface ModPackSaveBucket {
   modId: ModPackId;
   modVersion: string;
@@ -3983,6 +3991,7 @@ export interface ModPackSaveBucket {
   aboveHeavens?: AboveHeavensState;
   volume12?: Volume12State;
   v12ResearchTransactions?: Volume12ResearchActionTransaction[];
+  v12AncestorVictoryEvents?: Volume12AncestorVictoryEvent[];
   modQuests: Record<string, QuestStateEntry>;
   pityCounters: Record<string, number>;
   modTalents?: Record<string, TalentProgress>;
@@ -4072,6 +4081,7 @@ export interface GameState {
   aboveHeavens?: AboveHeavensState;
   volume12?: Volume12State;
   v12ResearchTransactions?: Volume12ResearchActionTransaction[];
+  v12AncestorVictoryEvents?: Volume12AncestorVictoryEvent[];
   combatBuild: CombatBuildState;
   talents: TalentsState;
   /** 仙途道树 BD 构筑系统 (原版/Mod 通用常驻核心系统；旧存档缺省时自动补齐) */

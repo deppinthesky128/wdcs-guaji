@@ -47,7 +47,14 @@ import {
   VOLUME12_ALTAR_FINAL_MAP_ID,
 } from '../data/volume12WorldData';
 import { evaluateV12CombatMechFactor } from './v12ScalingSystem';
-import { checkV12OperationAuthority, isV12Map, recordV12CombatVictory, retreatAltarFinalBattle } from './volume12System';
+import {
+  checkV12AltarAuthority,
+  checkV12CopperCoffinLordUnlock,
+  checkV12OperationAuthority,
+  isV12Map,
+  recordV12CombatVictory,
+  retreatAltarFinalBattle,
+} from './volume12System';
 import {
   applyV11HardMaxHitCap,
   applyV11PhaseDamageCompression,
@@ -121,7 +128,35 @@ export function checkBossAvailability(
       reason: `需先击败前置守关首领【${prevName}】方可挑战此尊强敌！`,
     };
   }
-  if (monster.prereqBossIds && monster.prereqBossIds.length > 0) {
+  if (monster.id === 'v12_boss_plateau_consciousness') {
+    const altarAuth = checkV12AltarAuthority(state);
+    if (!altarAuth.ok) {
+      return {
+        available: false,
+        reason: altarAuth.reason ?? '须具备实证 P10 权能方可迎战【高原意识】！',
+      };
+    }
+    const battle = state.volume12?.altarFinalBattle;
+    const allNodesDestroyed =
+      Array.isArray(battle?.nodesRemaining) &&
+      battle.nodesRemaining.every((rem) => !rem) &&
+      (state.lore?.plotFlags ?? []).includes('flag_v12_altar_origin_shattered');
+    if (!battle?.active || !allNodesDestroyed) {
+      return {
+        available: false,
+        reason: '需在【XII-24 原初终极祭坛】主动开启最终决战并击碎全部 4 枚本源节点，方能直面【高原意识】！',
+      };
+    }
+  }
+  if (monster.id === 'special_boss_copper_coffin_lord') {
+    const ccUnlock = checkV12CopperCoffinLordUnlock(state);
+    if (!ccUnlock.unlocked) {
+      return {
+        available: false,
+        reason: `挑战【三世铜棺之主】须满足以下任一条件：① 击败全部 ${ccUnlock.beyondJidaoMissing.length} 尊祭道之上源主；或 ② 完成第十二卷真结局【永久破源（shatter_origin）】！`,
+      };
+    }
+  } else if (monster.prereqBossIds && monster.prereqBossIds.length > 0) {
     const missing = monster.prereqBossIds.filter((id) => !state.defeatedBosses.includes(id));
     if (missing.length > 0) {
       const nextName =
@@ -269,7 +304,10 @@ export function startCombatActivity(
   if ((map.modId && !isModEnabled(state, map.modId)) || (monster.modId && !isModEnabled(state, monster.modId))) {
     return { ok: false, reason: '该区域或敌人属于未启用的 Mod 扩展包。' };
   }
-  if (!state.unlockedMaps.includes(mapId)) {
+  const copperLordV12Access =
+    monsterId === 'special_boss_copper_coffin_lord' &&
+    checkV12CopperCoffinLordUnlock(state).unlockedViaV12TrueEnding;
+  if (!state.unlockedMaps.includes(mapId) && !copperLordV12Access) {
     return { ok: false, reason: '尚未解锁该冒险地图。' };
   }
   if (map.restrictedReference || map.zoneType === 'restricted_reference') {
@@ -1411,7 +1449,11 @@ function handleMonsterDefeated(
     recordV11CombatVictory(state, monster.id, 1);
   }
   if (monster.isV12PlateauEntity) {
-    recordV12CombatVictory(state, monster.id);
+    const defeatNow = Date.now();
+    recordV12CombatVictory(state, monster.id, defeatNow, {
+      victoryEventId: `v12_kill_online_${monster.id}_${defeatNow}_${state.statsTracker.totalKills}`,
+      victorySource: 'online_combat',
+    });
   }
   notifyQuestEvent(state, { type: 'kill', monsterId: monster.id, mapId: monster.mapId });
   recordCharacterSideQuestKill(state, monster.id, monster.mapId);

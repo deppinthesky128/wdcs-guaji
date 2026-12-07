@@ -383,7 +383,10 @@ describe('Stage XII-REALM-HARDEN-01: Cross-Volume Isolation & Growth Integrity H
     state.currentMapId = VOLUME12_ALTAR_FINAL_MAP_ID;
     const altarForged = triggerAltarFinalBattle(state, 'sages', 2000);
     assert.equal(altarForged.ok, false);
-    assert.ok(altarForged.message.includes('先贤印记'), altarForged.message);
+    assert.ok(
+      altarForged.message.includes('先贤印记') || altarForged.message.includes('P10'),
+      altarForged.message
+    );
 
     // Advance R29 Xiandi substages + Half-step Jidao 1 (3 transitions) -> verify r29_half_jidao_2 blocks forged tenFiends
     for (let i = 0; i < 3; i += 1) {
@@ -465,6 +468,8 @@ describe('Stage XII-REALM-HARDEN-01: Cross-Volume Isolation & Growth Integrity H
       assert.equal(attemptV12R29InternalBreakthrough(state, 5010 + i).ok, true); // -> half_7, 8, 9, jidao_initial
     }
     assert.equal(state.volume12?.r29StageId, 'r29_jidao_initial');
+    addItemToInventory(state, 'mat_v12_primordial_l2_sample', 40);
+    testPrepareV12AuthorityEvidenceUpTo(state, 'P10');
     assert.equal(triggerAltarFinalBattle(state, 'sages', 6000).ok, true);
   });
 

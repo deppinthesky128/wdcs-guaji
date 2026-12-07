@@ -311,6 +311,7 @@ import {
 } from './game/systems/aboveHeavensSystem';
 import { purifyV11Corruption } from './game/systems/v11CorruptionSystem';
 import {
+  attackAltarSourceNode,
   attemptV12R29InternalBreakthrough,
   advanceV12ResearchTrack,
   canTravelVolume12Map,
@@ -4058,6 +4059,15 @@ export default function App() {
             onTriggerAltarBattle={(route) => {
               mutateGame((d) => {
                 const res = triggerAltarFinalBattle(d, route);
+                persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playBreakthrough();
+            }}
+            onAttackAltarNode={(nodeIndex) => {
+              mutateGame((d) => {
+                const derived = computeDerivedStats(d);
+                const res = attackAltarSourceNode(d, nodeIndex, derived.atk);
                 persistIfFormal(d);
                 showToast(res.message);
               });

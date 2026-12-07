@@ -427,6 +427,17 @@ export function testPrepareV12AuthorityEvidenceUpTo(
 
     const anc0 = VOLUME12_ANCESTOR_BOSS_IDS[0];
     addBoss(anc0);
+    if (!state.codex) state.codex = { monsters: {}, items: [], techniques: [], pets: [] };
+    state.codex.monsters[anc0] = Math.max(1, state.codex.monsters[anc0] ?? 0);
+    if (!Array.isArray(state.v12AncestorVictoryEvents)) state.v12AncestorVictoryEvents = [];
+    if (!state.v12AncestorVictoryEvents.some((e) => e.ancestorId === anc0)) {
+      state.v12AncestorVictoryEvents.push({
+        eventId: `v12_helper_anc_0_${anc0}`,
+        ancestorId: anc0,
+        source: 'online_combat',
+        timestamp: 2001,
+      });
+    }
     if (!v12.ancestorsTracker[anc0]) {
       v12.ancestorsTracker[anc0] = {
         suppressedCount: 1,
@@ -474,9 +485,20 @@ export function testPrepareV12AuthorityEvidenceUpTo(
     setMinResearch(75, 75, 75);
   }
   if (targetOrder >= 10) {
+    if (!state.codex) state.codex = { monsters: {}, items: [], techniques: [], pets: [] };
+    if (!Array.isArray(state.v12AncestorVictoryEvents)) state.v12AncestorVictoryEvents = [];
     for (let i = 0; i < VOLUME12_ANCESTOR_BOSS_IDS.length; i += 1) {
       const aid = VOLUME12_ANCESTOR_BOSS_IDS[i];
       addBoss(aid);
+      state.codex.monsters[aid] = Math.max(1, state.codex.monsters[aid] ?? 0);
+      if (!state.v12AncestorVictoryEvents.some((e) => e.ancestorId === aid)) {
+        state.v12AncestorVictoryEvents.push({
+          eventId: `v12_helper_anc_${i}_${aid}`,
+          ancestorId: aid,
+          source: 'online_combat',
+          timestamp: 2010 + i,
+        });
+      }
       if (!v12.ancestorsTracker[aid]) {
         v12.ancestorsTracker[aid] = {
           suppressedCount: 1,
@@ -500,6 +522,7 @@ export function testPrepareV12AuthorityEvidenceUpTo(
     addResSrc('res_rev_m23_trace');
     addQuest('q_v12_ch7_02_ten_ancestors');
     addNode('node_v12_m24_coffin_ash_probe');
+    grantPlotFlag(state, 'flag_v12_consciousness_interference_blocked');
     addDaoSrc('dao_quest_ch7_02');
     addDaoSrc('dao_node_m24');
     addResSrc('res_con_m24_coffin_probe');
@@ -509,6 +532,10 @@ export function testPrepareV12AuthorityEvidenceUpTo(
     runMissingResearchAction('act_res_rev_final_cut', 1);
     runMissingResearchAction('act_res_con_final_synthesis', 1);
     setMinResearch(90, 90, 90);
+    v12.primordialResearch.plateauConsciousnessStudied = true;
+    v12.primordialResearch.revivalMechanismCracked = true;
+    v12.primordialResearch.altarNodesLocated = true;
+    v12.primordialResearch.consciousnessInterferenceBlocked = true;
   }
 
   // Ensure valid explainable Dao Trace matches source table sums if preserveExistingResearchAndDao is false

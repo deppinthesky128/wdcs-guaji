@@ -149,12 +149,17 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
   it('3A3-1-01: Blocks offline AFK (3600s) on xii_m24 when altarFinalBattle.active === false', () => {
     const state = createPreparedV12EndgameActor('离线攻击01');
     setupP9ReadyForM24(state);
+    testPrepareV12AuthorityEvidenceUpTo(state, 'P10');
     state.currentMapId = VOLUME12_ALTAR_FINAL_MAP_ID;
-    state.volume12!.altarFinalBattle.active = false;
+    assert.equal(triggerAltarFinalBattle(state, 'force', 1500).ok, true);
+    for (const idx of [0, 1, 2, 3] as const) {
+      assert.equal(attackAltarSourceNode(state, idx, 1.0e29).nodeDestroyed, true);
+    }
     assert.equal(
       startCombatActivity(state, VOLUME12_ALTAR_FINAL_MAP_ID, 'v12_boss_plateau_consciousness', true).ok,
       true
     );
+    state.volume12!.altarFinalBattle.active = false;
 
     const beforeCopper = state.copper;
     const beforeXp = state.xp;
@@ -173,9 +178,13 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
   it('3A3-1-02: Blocks offline AFK on xii_m24 when altarFinalBattle.active === true', () => {
     const state = createPreparedV12EndgameActor('离线攻击02');
     setupP9ReadyForM24(state);
+    testPrepareV12AuthorityEvidenceUpTo(state, 'P10');
     state.currentMapId = VOLUME12_ALTAR_FINAL_MAP_ID;
     assert.equal(triggerAltarFinalBattle(state, 'force', 2000).ok, true);
     assert.equal(state.volume12?.altarFinalBattle.active, true);
+    for (const idx of [0, 1, 2, 3] as const) {
+      assert.equal(attackAltarSourceNode(state, idx, 1.0e29).nodeDestroyed, true);
+    }
     assert.equal(
       startCombatActivity(state, VOLUME12_ALTAR_FINAL_MAP_ID, 'v12_boss_plateau_consciousness', false).ok,
       true
@@ -267,7 +276,12 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
   it('3A3-1-05: Offline resume -> first online frame advanceGame never leaks residual plateau_consciousness kill even with monsterHp=1', () => {
     const state = createPreparedV12EndgameActor('离线首帧恢复攻击05');
     setupP9ReadyForM24(state);
+    testPrepareV12AuthorityEvidenceUpTo(state, 'P10');
     state.currentMapId = VOLUME12_ALTAR_FINAL_MAP_ID;
+    assert.equal(triggerAltarFinalBattle(state, 'force', 2500).ok, true);
+    for (const idx of [0, 1, 2, 3] as const) {
+      assert.equal(attackAltarSourceNode(state, idx, 1.0e29).nodeDestroyed, true);
+    }
     assert.equal(
       startCombatActivity(state, VOLUME12_ALTAR_FINAL_MAP_ID, 'v12_boss_plateau_consciousness', true).ok,
       true
@@ -294,8 +308,13 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
   it('3A3-1-06: Blocks 24h max-cap offline settlement (86400s / 172800s) targeting v12_boss_plateau_consciousness', () => {
     const state = createPreparedV12EndgameActor('24h上限攻击06');
     setupP9ReadyForM24(state);
+    testPrepareV12AuthorityEvidenceUpTo(state, 'P10');
     state.currentMapId = VOLUME12_ALTAR_FINAL_MAP_ID;
     state.volume12!.v12Corruption = 0;
+    assert.equal(triggerAltarFinalBattle(state, 'force', 2800).ok, true);
+    for (const idx of [0, 1, 2, 3] as const) {
+      assert.equal(attackAltarSourceNode(state, idx, 1.0e29).nodeDestroyed, true);
+    }
     assert.equal(
       startCombatActivity(state, VOLUME12_ALTAR_FINAL_MAP_ID, 'v12_boss_plateau_consciousness', true).ok,
       true
@@ -316,24 +335,22 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
   });
 
   // =======================================================================
-  // Group B: Ten Ancestors 3-State Decoupling & Anti-Forgery (8 Scenarios)
+  // Group B: Ten Ancestors 3-State Decoupling & Tracker Anti-Forgery (6 Scenarios)
   // =======================================================================
 
   it('3A3-1-07: Destroying 4 altar nodes alone never generates ancestor kills or permanentlyTerminated / final booleans', () => {
     const state = createPreparedV12EndgameActor('四节点破防不等于永久终止07');
     setupP9ReadyForM24(state);
+    testPrepareV12AuthorityEvidenceUpTo(state, 'P10');
     state.currentMapId = VOLUME12_ALTAR_FINAL_MAP_ID;
     grantPlotFlag(state, 'flag_v12_plateau_consciousness_studied');
     grantPlotFlag(state, 'flag_v12_revival_mechanism_cracked');
     grantPlotFlag(state, 'flag_v12_consciousness_interference_blocked');
     syncVolume12Progress(state);
 
-    // Strip any P9 helper ancestor kills so ZERO ancestors are defeated before breaking nodes
-    state.defeatedBosses = state.defeatedBosses.filter(
-      (id) => !(VOLUME12_ANCESTOR_BOSS_IDS as readonly string[]).includes(id)
+    const beforeCounts = Object.fromEntries(
+      VOLUME12_ANCESTOR_BOSS_IDS.map((aid) => [aid, state.volume12?.ancestorsTracker[aid]?.suppressedCount ?? 0])
     );
-    state.volume12!.ancestorsTracker = {};
-    state.codex.monsters = {};
 
     assert.equal(triggerAltarFinalBattle(state, 'force', 3000).ok, true);
     for (const idx of [0, 1, 2, 3] as const) {
@@ -346,9 +363,8 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
     assert.equal(state.volume12?.altarFinalBattle.ancestorsTerminated, false);
     assert.equal(state.volume12?.altarFinalBattle.tenAncestorsDefeatedInFinal, false);
     assert.equal(state.volume12?.altarFinalBattle.playerDeliveredFinalShatter, false);
-    assert.equal(Object.keys(state.volume12?.ancestorsTracker ?? {}).length, 0);
     for (const aid of VOLUME12_ANCESTOR_BOSS_IDS) {
-      assert.equal(state.defeatedBosses.includes(aid), false);
+      assert.equal(state.volume12?.ancestorsTracker[aid]?.suppressedCount ?? 0, beforeCounts[aid]);
       assert.equal(Boolean(state.volume12?.ancestorsTracker[aid]?.permanentlyTerminated), false);
     }
   });

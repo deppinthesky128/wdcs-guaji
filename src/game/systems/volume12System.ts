@@ -52,6 +52,7 @@ import {
   Volume12ResearchStageMeta,
   Volume12RewardTriggerType,
 } from '../data/volume12WorldData';
+import { ENDGAME_TIER_BOSS_IDS } from '../data/endgameBossData';
 import { XI_COORDINATE_RESULT_ID } from '../data/aboveHeavensSystemsData';
 import { ITEMS } from '../data/items';
 import { MAPS } from '../data/maps';
@@ -61,6 +62,7 @@ import {
   MonsterDefinition,
   Volume12AltarFinalBattleState,
   Volume12AncestorRecord,
+  Volume12AncestorVictoryEvent,
   Volume12AuthorityLevel,
   Volume12AuthorityOperationDomain,
   Volume12AuthorityTransitionRecord,
@@ -305,6 +307,47 @@ export function sanitizeV12ResearchTransactions(
   return out;
 }
 
+const VALID_ANCESTOR_EVENT_SOURCES: ReadonlySet<string> = new Set([
+  'online_combat',
+  'offline_combat',
+  'legacy_migration',
+]);
+
+export function sanitizeV12AncestorVictoryEvents(
+  raw: unknown
+): Volume12AncestorVictoryEvent[] {
+  if (!Array.isArray(raw)) return [];
+  const seenIds = new Set<string>();
+  const out: Volume12AncestorVictoryEvent[] = [];
+  for (const entry of raw) {
+    if (!entry || typeof entry !== 'object') continue;
+    const ev = entry as Partial<Volume12AncestorVictoryEvent>;
+    if (
+      typeof ev.eventId !== 'string' ||
+      !ev.eventId.trim() ||
+      typeof ev.ancestorId !== 'string' ||
+      !VOLUME12_ANCESTOR_BOSS_ID_SET.has(ev.ancestorId) ||
+      typeof ev.source !== 'string' ||
+      !VALID_ANCESTOR_EVENT_SOURCES.has(ev.source) ||
+      typeof ev.timestamp !== 'number' ||
+      !Number.isFinite(ev.timestamp) ||
+      ev.timestamp <= 0
+    ) {
+      continue;
+    }
+    const cleanId = ev.eventId.trim();
+    if (seenIds.has(cleanId)) continue;
+    seenIds.add(cleanId);
+    out.push({
+      eventId: cleanId,
+      ancestorId: ev.ancestorId,
+      source: ev.source as Volume12AncestorVictoryEvent['source'],
+      timestamp: ev.timestamp,
+    });
+  }
+  return out;
+}
+
 export interface V12AuthorityEvidenceInput {
   plotFlags: readonly string[];
   defeatedBosses: readonly string[];
@@ -322,6 +365,8 @@ export interface V12AuthorityEvidenceInput {
   researchTransactions: readonly Volume12ResearchActionTransaction[];
   hasExplicitResearchTransactions: boolean;
   hasExplicitResearchSources: boolean;
+  ancestorVictoryEvents?: readonly Volume12AncestorVictoryEvent[];
+  hasExplicitAncestorVictoryEvents?: boolean;
   primordialResearch: Volume12State['primordialResearch'];
   altarOriginShattered: boolean;
   tenFiendsDefeated: readonly string[];
@@ -1138,14 +1183,44 @@ function resolveCanonicalStageDef(
   return { stageDef: matched, jidaoSubStage: sub };
 }
 
+export function resolveVerifiedV12AncestorVictoryEvents(
+  rawEvents: unknown,
+  defeatedBosses: readonly string[],
+  codexMonsterKills?: Readonly<Record<string, number>>
+): Volume12AncestorVictoryEvent[] {
+  const sanitized = sanitizeV12AncestorVictoryEvents(rawEvents);
+  const hasCodex =
+    codexMonsterKills !== undefined &&
+    codexMonsterKills !== null &&
+    typeof codexMonsterKills === 'object';
+  const perAncestorCount: Record<string, number> = {};
+  const verified: Volume12AncestorVictoryEvent[] = [];
+  for (const ev of sanitized) {
+    if (!defeatedBosses.includes(ev.ancestorId)) continue;
+    const codexLimit = hasCodex
+      ? Math.max(0, Math.floor(Number(codexMonsterKills[ev.ancestorId]) || 0))
+      : Number.POSITIVE_INFINITY;
+    if (codexLimit < 1) continue;
+    const curCount = perAncestorCount[ev.ancestorId] ?? 0;
+    if (curCount >= codexLimit) continue;
+    perAncestorCount[ev.ancestorId] = curCount + 1;
+    verified.push(ev);
+  }
+  return verified;
+}
+
 function sanitizeV12AltarAndAncestors(
   rawBattle: Partial<Volume12State['altarFinalBattle']> | undefined,
   rawTracker: Readonly<Record<string, Partial<Volume12AncestorRecord>>> | undefined,
-  evidence?: Pick<Volume12AnlanEvidenceContext, 'plotFlags' | 'defeatedBosses' | 'codexMonsterKills'>
+  evidence?: Pick<
+    Volume12AnlanEvidenceContext,
+    'plotFlags' | 'defeatedBosses' | 'codexMonsterKills' | 'ancestorVictoryEvents' | 'hasExplicitAncestorVictoryEvents'
+  >
 ): {
   altarFinalBattle: Volume12State['altarFinalBattle'];
   ancestorsTracker: Record<string, Volume12AncestorRecord>;
   altarOriginShattered: boolean;
+  verifiedAncestorVictoryEvents: Volume12AncestorVictoryEvent[];
 } {
   const nodesRemaining: [boolean, boolean, boolean, boolean] =
     Array.isArray(rawBattle?.nodesRemaining) && rawBattle.nodesRemaining.length === 4
@@ -1168,36 +1243,78 @@ function sanitizeV12AltarAndAncestors(
 
   const allNodesDestroyed = nodesRemaining.every((rem) => !rem);
   const hasEvidence = Boolean(evidence);
+
+  // 3A3-2 (3A3-1 Legacy P2 #1): No-evidence Fail-Closed! Never preserve uncorroborated ancestor kills or endgame shatter flags.
+  if (!hasEvidence) {
+    return {
+      altarOriginShattered: false,
+      ancestorsTracker: {},
+      verifiedAncestorVictoryEvents: [],
+      altarFinalBattle: {
+        active: Boolean(rawBattle?.active),
+        route: rawBattle?.route === 'force' || rawBattle?.route === 'sages' ? rawBattle.route : null,
+        nodesRemaining,
+        nodeHp,
+        sourceBreakWindowSec: Math.max(0, Number(rawBattle?.sourceBreakWindowSec) || 0),
+        interferenceBlocked: false,
+        ancestorsTerminated: false,
+        retreatCount: Math.max(0, Math.floor(Number(rawBattle?.retreatCount) || 0)),
+        triggeredAt:
+          typeof rawBattle?.triggeredAt === 'number' && Number.isFinite(rawBattle.triggeredAt)
+            ? rawBattle.triggeredAt
+            : null,
+        previousSafeReturnMapId:
+          typeof rawBattle?.previousSafeReturnMapId === 'string'
+            ? rawBattle.previousSafeReturnMapId
+            : undefined,
+        tenAncestorsDefeatedInFinal: false,
+        playerDeliveredFinalShatter: false,
+      },
+    };
+  }
+
   const evFlags = Array.isArray(evidence?.plotFlags) ? evidence.plotFlags : [];
   const evBosses = Array.isArray(evidence?.defeatedBosses) ? evidence.defeatedBosses : [];
   const hasCodexKills =
     evidence?.codexMonsterKills !== undefined &&
     evidence.codexMonsterKills !== null &&
     typeof evidence.codexMonsterKills === 'object';
+  const hasExplicitEvents =
+    evidence?.hasExplicitAncestorVictoryEvents !== undefined
+      ? Boolean(evidence.hasExplicitAncestorVictoryEvents)
+      : Array.isArray(evidence?.ancestorVictoryEvents);
 
-  const ancestorsTerminated = hasEvidence
-    ? Boolean(rawBattle?.ancestorsTerminated) &&
-      allNodesDestroyed &&
-      evFlags.includes('flag_v12_altar_origin_shattered') &&
-      VOLUME12_ANCESTOR_BOSS_IDS.some((id) => evBosses.includes(id))
-    : Boolean(rawBattle?.ancestorsTerminated) && allNodesDestroyed;
+  const verifiedAncestorVictoryEvents = resolveVerifiedV12AncestorVictoryEvents(
+    evidence?.ancestorVictoryEvents,
+    evBosses,
+    hasCodexKills ? evidence?.codexMonsterKills : undefined
+  );
+  const eventCountByAncestor: Record<string, number> = {};
+  for (const ev of verifiedAncestorVictoryEvents) {
+    eventCountByAncestor[ev.ancestorId] = (eventCountByAncestor[ev.ancestorId] ?? 0) + 1;
+  }
 
-  const tenAncestorsDefeatedInFinal = hasEvidence
-    ? Boolean(rawBattle?.tenAncestorsDefeatedInFinal) &&
-      allNodesDestroyed &&
-      VOLUME12_ANCESTOR_BOSS_IDS.every((id) => evBosses.includes(id))
-    : Boolean(rawBattle?.tenAncestorsDefeatedInFinal);
+  const ancestorsTerminated =
+    Boolean(rawBattle?.ancestorsTerminated) &&
+    allNodesDestroyed &&
+    evFlags.includes('flag_v12_altar_origin_shattered') &&
+    VOLUME12_ANCESTOR_BOSS_IDS.some((id) => evBosses.includes(id));
 
-  const playerDeliveredFinalShatter = hasEvidence
-    ? Boolean(rawBattle?.playerDeliveredFinalShatter) &&
-      allNodesDestroyed &&
-      evFlags.includes('flag_v12_altar_origin_shattered') &&
-      evBosses.includes('v12_boss_plateau_consciousness')
-    : Boolean(rawBattle?.playerDeliveredFinalShatter);
+  const tenAncestorsDefeatedInFinal =
+    Boolean(rawBattle?.tenAncestorsDefeatedInFinal) &&
+    allNodesDestroyed &&
+    evFlags.includes('flag_v12_altar_origin_shattered') &&
+    evBosses.includes('v12_boss_plateau_consciousness') &&
+    VOLUME12_ANCESTOR_BOSS_IDS.every((id) => evBosses.includes(id));
 
-  const altarOriginShattered = hasEvidence
-    ? evFlags.includes('flag_v12_altar_origin_shattered') && ancestorsTerminated && allNodesDestroyed
-    : ancestorsTerminated && allNodesDestroyed;
+  const playerDeliveredFinalShatter =
+    Boolean(rawBattle?.playerDeliveredFinalShatter) &&
+    allNodesDestroyed &&
+    evFlags.includes('flag_v12_altar_origin_shattered') &&
+    evBosses.includes('v12_boss_plateau_consciousness');
+
+  const altarOriginShattered =
+    evFlags.includes('flag_v12_altar_origin_shattered') && ancestorsTerminated && allNodesDestroyed;
 
   const ancestorsTracker: Record<string, Volume12AncestorRecord> = {};
   if (rawTracker && typeof rawTracker === 'object') {
@@ -1208,29 +1325,41 @@ function sanitizeV12AltarAndAncestors(
       const rawSup = Math.max(0, Math.floor(Number(rec.suppressedCount) || 0));
       const rawRev = Math.max(0, Math.floor(Number(rec.revivalObservedCount) || 0));
       const rawTerm = Boolean(rec.permanentlyTerminated);
-      if (hasEvidence) {
-        if (!evBosses.includes(id)) {
-          ancestorsTracker[id] = {
-            suppressedCount: 0,
-            revivalObservedCount: 0,
-            permanentlyTerminated: false,
-          };
-        } else {
-          const codexKills = hasCodexKills
-            ? Math.max(0, Math.floor(Number(evidence!.codexMonsterKills![id]) || 0))
-            : 0;
-          const maxCredible = hasCodexKills ? Math.max(1, codexKills) : 1;
-          const suppressedCount = Math.min(rawSup, maxCredible);
-          const revivalObservedCount = Math.min(suppressedCount, rawRev);
-          ancestorsTracker[id] = {
-            suppressedCount,
-            revivalObservedCount,
-            permanentlyTerminated: rawTerm && altarOriginShattered && suppressedCount >= 1,
-          };
-        }
+      if (!evBosses.includes(id)) {
+        ancestorsTracker[id] = {
+          suppressedCount: 0,
+          revivalObservedCount: 0,
+          permanentlyTerminated: false,
+        };
       } else {
-        const suppressedCount = rawSup;
+        const codexKills = hasCodexKills
+          ? Math.max(0, Math.floor(Number(evidence!.codexMonsterKills![id]) || 0))
+          : 0;
+        const verifiedEventsForId = eventCountByAncestor[id] ?? 0;
+        let maxCredible: number;
+        if (verifiedEventsForId > 0) {
+          maxCredible = verifiedEventsForId;
+        } else if (hasCodexKills && codexKills < 1) {
+          maxCredible = 0;
+        } else if (!hasExplicitEvents) {
+          // Legacy pre-3A3-2 save without v12AncestorVictoryEvents ledger
+          maxCredible = hasCodexKills ? Math.max(1, codexKills) : 1;
+        } else {
+          // Boolean first-kill proof from defeatedBosses ONLY -> strictly max 1 (never inflated codexKills!)
+          maxCredible = 1;
+        }
+        const suppressedCount = Math.min(rawSup, maxCredible);
         const revivalObservedCount = Math.min(suppressedCount, rawRev);
+        if (!hasExplicitEvents && verifiedEventsForId === 0 && suppressedCount > 0) {
+          for (let k = 0; k < suppressedCount; k += 1) {
+            verifiedAncestorVictoryEvents.push({
+              eventId: `v12_legacy_${id}_${k + 1}`,
+              ancestorId: id,
+              source: 'legacy_migration',
+              timestamp: 1,
+            });
+          }
+        }
         ancestorsTracker[id] = {
           suppressedCount,
           revivalObservedCount,
@@ -1243,6 +1372,7 @@ function sanitizeV12AltarAndAncestors(
   return {
     altarOriginShattered,
     ancestorsTracker,
+    verifiedAncestorVictoryEvents,
     altarFinalBattle: {
       active: Boolean(rawBattle?.active),
       route: rawBattle?.route === 'force' || rawBattle?.route === 'sages' ? rawBattle.route : null,
@@ -1263,6 +1393,180 @@ function sanitizeV12AltarAndAncestors(
       tenAncestorsDefeatedInFinal,
       playerDeliveredFinalShatter,
     },
+  };
+}
+
+export function normalizeV12EndingType(val: unknown): Volume12EndingType {
+  if (typeof val !== 'string' || !VALID_V12_ENDINGS.has(val)) return 'none';
+  if (val === 'fall_ominous') return 'corruption_ending';
+  return val as Volume12EndingType;
+}
+
+function isV12ShatterOriginWorldEvidenceComplete(params: {
+  stageId: Volume12R29StageId;
+  authorityLevel: Volume12AuthorityLevel;
+  primordialResearch: Volume12State['primordialResearch'];
+  altarFinalBattle: Volume12State['altarFinalBattle'];
+  verifiedEvidence: V12VerifiedAuthorityEvidence;
+  plotFlags: readonly string[];
+  defeatedBosses: readonly string[];
+}): boolean {
+  const {
+    stageId,
+    authorityLevel,
+    primordialResearch,
+    altarFinalBattle,
+    verifiedEvidence,
+    plotFlags,
+    defeatedBosses,
+  } = params;
+  return (
+    stageId === 'r29_jidao_deep' &&
+    authorityLevel === 'P10' &&
+    verifiedEvidence.verifiedDaoTraceInsight >= VOLUME12_DAO_TRACE_MAX &&
+    verifiedEvidence.verifiedResearchProgress.consciousnessPct >= 100 &&
+    Boolean(primordialResearch.plateauConsciousnessStudied) &&
+    Boolean(primordialResearch.consciousnessInterferenceBlocked) &&
+    plotFlags.includes('flag_v12_plateau_consciousness_studied') &&
+    plotFlags.includes('flag_v12_consciousness_interference_blocked') &&
+    verifiedEvidence.verifiedResearchProgress.primordialPct >= 100 &&
+    verifiedEvidence.verifiedResearchProgress.revivalPct >= 100 &&
+    Boolean(primordialResearch.revivalMechanismCracked) &&
+    (plotFlags.includes('flag_v12_revival_mechanism_cracked') ||
+      plotFlags.includes('flag_v12_revival_research_done')) &&
+    verifiedEvidence.verifiedTenFiends.length >= VOLUME12_TEN_FIEND_IDS.length &&
+    verifiedEvidence.verifiedAnlanState.xiandiDefeated &&
+    verifiedEvidence.verifiedAnlanState.jidaoDefeated &&
+    verifiedEvidence.verifiedAnlanState.darkMarkObtained &&
+    verifiedEvidence.verifiedAnlanState.altarProtectorCleared &&
+    verifiedEvidence.verifiedSageMarks.length >= 6 &&
+    verifiedEvidence.verifiedSuppressedAncestors.length >= VOLUME12_ANCESTOR_BOSS_IDS.length &&
+    altarFinalBattle.nodesRemaining.every((rem) => !rem) &&
+    plotFlags.includes('flag_v12_altar_origin_shattered') &&
+    Boolean(altarFinalBattle.tenAncestorsDefeatedInFinal) &&
+    Boolean(altarFinalBattle.playerDeliveredFinalShatter) &&
+    defeatedBosses.includes('v12_boss_plateau_consciousness')
+  );
+}
+
+function convergeV12EndingsFromContext(params: {
+  rawBadEndingLockedReason: unknown;
+  hasExternalEvidence: boolean;
+  stageId: Volume12R29StageId;
+  authorityLevel: Volume12AuthorityLevel;
+  primordialResearch: Volume12State['primordialResearch'];
+  altarFinalBattle: Volume12State['altarFinalBattle'];
+  verifiedEvidence: V12VerifiedAuthorityEvidence | null;
+  plotFlags: readonly string[];
+  defeatedBosses: readonly string[];
+}): {
+  endingReached: Volume12EndingType;
+  endingHistory: Volume12EndingType[];
+  endingLocked: boolean;
+  badEndingLockedReason: string | null;
+  copperCoffinLordPrereqUnlocked: boolean;
+  shatterOriginVerified: boolean;
+  corruptionVerified: boolean;
+  sealDarknessVerified: boolean;
+} {
+  const {
+    rawBadEndingLockedReason,
+    hasExternalEvidence,
+    verifiedEvidence,
+    plotFlags,
+    defeatedBosses,
+  } = params;
+
+  if (!hasExternalEvidence || !verifiedEvidence) {
+    return {
+      endingReached: 'none',
+      endingHistory: [],
+      endingLocked: false,
+      badEndingLockedReason: null,
+      copperCoffinLordPrereqUnlocked: false,
+      shatterOriginVerified: false,
+      corruptionVerified: false,
+      sealDarknessVerified: false,
+    };
+  }
+
+  const hasCorruptionFlag =
+    plotFlags.includes('flag_v12_ending_corruption') ||
+    plotFlags.includes('flag_v12_ending_fall_ominous');
+  const hasShatterFlag = plotFlags.includes('flag_v12_ending_shatter_origin');
+  const hasSealFlag = plotFlags.includes('flag_v12_ending_seal_darkness');
+
+  const shatterWorldComplete = isV12ShatterOriginWorldEvidenceComplete({
+    stageId: params.stageId,
+    authorityLevel: params.authorityLevel,
+    primordialResearch: params.primordialResearch,
+    altarFinalBattle: params.altarFinalBattle,
+    verifiedEvidence,
+    plotFlags,
+    defeatedBosses,
+  });
+
+  const shatterOriginVerified = hasShatterFlag && shatterWorldComplete;
+  const corruptionVerified = hasCorruptionFlag;
+  const sealDarknessVerified = hasSealFlag;
+
+  if (corruptionVerified) {
+    const history: Volume12EndingType[] = sealDarknessVerified
+      ? ['seal_darkness', 'corruption_ending']
+      : ['corruption_ending'];
+    return {
+      endingReached: 'corruption_ending',
+      endingHistory: history,
+      endingLocked: true,
+      badEndingLockedReason:
+        typeof rawBadEndingLockedReason === 'string' && rawBadEndingLockedReason.trim()
+          ? rawBadEndingLockedReason
+          : '在第七篇黑暗祭坛承受高浓度原初侵蚀同化（>=95），坠入不可逆侵蚀坏结局。',
+      copperCoffinLordPrereqUnlocked: false,
+      shatterOriginVerified: false,
+      corruptionVerified: true,
+      sealDarknessVerified,
+    };
+  }
+
+  if (shatterOriginVerified) {
+    const history: Volume12EndingType[] = sealDarknessVerified
+      ? ['seal_darkness', 'shatter_origin']
+      : ['shatter_origin'];
+    return {
+      endingReached: 'shatter_origin',
+      endingHistory: history,
+      endingLocked: true,
+      badEndingLockedReason: null,
+      copperCoffinLordPrereqUnlocked: true,
+      shatterOriginVerified: true,
+      corruptionVerified: false,
+      sealDarknessVerified,
+    };
+  }
+
+  if (sealDarknessVerified) {
+    return {
+      endingReached: 'seal_darkness',
+      endingHistory: ['seal_darkness'],
+      endingLocked: false,
+      badEndingLockedReason: null,
+      copperCoffinLordPrereqUnlocked: false,
+      shatterOriginVerified: false,
+      corruptionVerified: false,
+      sealDarknessVerified: true,
+    };
+  }
+
+  return {
+    endingReached: 'none',
+    endingHistory: [],
+    endingLocked: false,
+    badEndingLockedReason: null,
+    copperCoffinLordPrereqUnlocked: false,
+    shatterOriginVerified: false,
+    corruptionVerified: false,
+    sealDarknessVerified: false,
   };
 }
 
@@ -1299,6 +1603,7 @@ export function cloneVolume12State(
     altarFinalBattle: sanitizedAltarBattle,
     ancestorsTracker,
     altarOriginShattered,
+    verifiedAncestorVictoryEvents,
   } = sanitizeV12AltarAndAncestors(src.altarFinalBattle, src.ancestorsTracker, evidence);
 
   const primordialResearch: Volume12State['primordialResearch'] = {
@@ -1362,27 +1667,6 @@ export function cloneVolume12State(
     }
   }
 
-  const endingReached: Volume12EndingType =
-    typeof src.endingReached === 'string' && VALID_V12_ENDINGS.has(src.endingReached)
-      ? (src.endingReached as Volume12EndingType)
-      : 'none';
-
-  const rawHistory = Array.isArray(src.endingHistory)
-    ? src.endingHistory.filter(
-        (e): e is Volume12EndingType =>
-          typeof e === 'string' && VALID_V12_ENDINGS.has(e) && e !== 'none'
-      )
-    : [];
-  const endingHistory: Volume12EndingType[] = Array.from(new Set(rawHistory));
-  if (endingReached !== 'none' && !endingHistory.includes(endingReached)) {
-    endingHistory.push(endingReached);
-  }
-  const endingLocked =
-    Boolean(src.endingLocked) ||
-    endingReached === 'shatter_origin' ||
-    endingReached === 'corruption_ending' ||
-    endingReached === 'fall_ominous';
-
   const rawSnap = src.v11BaselineSnapshot;
   const v11BaselineSnapshot: Volume12V11BaselineSnapshot | null =
     rawSnap && typeof rawSnap === 'object'
@@ -1441,6 +1725,10 @@ export function cloneVolume12State(
     researchTransactions: evTransactions,
     hasExplicitResearchTransactions: Boolean(evidence?.hasExplicitResearchTransactions),
     hasExplicitResearchSources: hasExplicitResearchSources || researchSourcesRecorded.includes('legacy_migration:schema9_v1'),
+    ancestorVictoryEvents: verifiedAncestorVictoryEvents,
+    hasExplicitAncestorVictoryEvents:
+      Boolean(evidence?.hasExplicitAncestorVictoryEvents) ||
+      Array.isArray(evidence?.ancestorVictoryEvents),
     primordialResearch,
     altarOriginShattered,
     tenFiendsDefeated,
@@ -1449,8 +1737,10 @@ export function cloneVolume12State(
     ancestorsTracker,
   };
 
+  let resolvedEvidenceForEnding: V12VerifiedAuthorityEvidence | null = null;
   if (evidence) {
     const resolvedEvidence = resolveVerifiedV12AuthorityEvidence(authEvidenceInput);
+    resolvedEvidenceForEnding = resolvedEvidence;
     daoTraceSourcesRecorded = resolvedEvidence.verifiedDaoSourcesRecorded;
     researchSourcesRecorded = resolvedEvidence.verifiedResearchSourcesRecorded;
     researchActionCounts = { ...resolvedEvidence.verifiedActionCounts };
@@ -1503,6 +1793,18 @@ export function cloneVolume12State(
     if (logs.length > 60) logs.length = 60;
   }
 
+  const convergedEnding = convergeV12EndingsFromContext({
+    rawBadEndingLockedReason: src.badEndingLockedReason,
+    hasExternalEvidence: Boolean(evidence),
+    stageId: stageDef.id,
+    authorityLevel: authReconcile.level,
+    primordialResearch,
+    altarFinalBattle: sanitizedAltarBattle,
+    verifiedEvidence: resolvedEvidenceForEnding,
+    plotFlags: evFlags,
+    defeatedBosses: evBosses,
+  });
+
   return {
     enteredAt: typeof src.enteredAt === 'number' && Number.isFinite(src.enteredAt) ? src.enteredAt : null,
     r29InternalTier,
@@ -1531,11 +1833,11 @@ export function cloneVolume12State(
     tenFiendsDefeated,
     ancestorsTracker,
     altarFinalBattle: sanitizedAltarBattle,
-    endingReached,
-    endingHistory,
-    endingLocked,
-    badEndingLockedReason: typeof src.badEndingLockedReason === 'string' ? src.badEndingLockedReason : null,
-    copperCoffinLordPrereqUnlocked: Boolean(src.copperCoffinLordPrereqUnlocked),
+    endingReached: convergedEnding.endingReached,
+    endingHistory: convergedEnding.endingHistory,
+    endingLocked: convergedEnding.endingLocked,
+    badEndingLockedReason: convergedEnding.badEndingLockedReason,
+    copperCoffinLordPrereqUnlocked: convergedEnding.copperCoffinLordPrereqUnlocked,
     copperCoffinLordUnlockMode: 'or_beyond_jidao_or_v12_true_ending',
     v11BaselineSnapshot,
     v12BossCategoryKills,
@@ -1997,6 +2299,10 @@ export function extractV12AuthorityEvidenceFromState(state: GameState): V12Autho
     researchTransactions: sanitizeV12ResearchTransactions(state.v12ResearchTransactions),
     hasExplicitResearchTransactions: Array.isArray(state.v12ResearchTransactions),
     hasExplicitResearchSources: Array.isArray(v12.researchSourcesRecorded),
+    ancestorVictoryEvents: Array.isArray(state.v12AncestorVictoryEvents)
+      ? sanitizeV12AncestorVictoryEvents(state.v12AncestorVictoryEvents)
+      : undefined,
+    hasExplicitAncestorVictoryEvents: Array.isArray(state.v12AncestorVictoryEvents),
     primordialResearch: v12.primordialResearch,
     altarOriginShattered,
     tenFiendsDefeated: sanitizeValidV12TenFiendIds(v12.tenFiendsDefeated),
@@ -2028,11 +2334,23 @@ export function reconcileV12AuthorityProgress(
     plotFlags: evInput.plotFlags,
     defeatedBosses: evInput.defeatedBosses,
     codexMonsterKills: evInput.codexMonsterKills,
+    ancestorVictoryEvents: evInput.ancestorVictoryEvents,
+    hasExplicitAncestorVictoryEvents: evInput.hasExplicitAncestorVictoryEvents,
   });
   v12.altarFinalBattle = sanitizedEndgame.altarFinalBattle;
   v12.ancestorsTracker = sanitizedEndgame.ancestorsTracker;
+  if (
+    Array.isArray(state.v12AncestorVictoryEvents) ||
+    sanitizedEndgame.verifiedAncestorVictoryEvents.length > 0
+  ) {
+    state.v12AncestorVictoryEvents = sanitizedEndgame.verifiedAncestorVictoryEvents;
+    evInput.hasExplicitAncestorVictoryEvents = true;
+  } else {
+    evInput.hasExplicitAncestorVictoryEvents = false;
+  }
   evInput.altarOriginShattered = sanitizedEndgame.altarOriginShattered;
   evInput.ancestorsTracker = sanitizedEndgame.ancestorsTracker;
+  evInput.ancestorVictoryEvents = sanitizedEndgame.verifiedAncestorVictoryEvents;
 
   // Prune uncorroborated source IDs, invalid/duplicate/orphaned research transactions & calibrate researchActionCounts
   const verified = resolveVerifiedV12AuthorityEvidence(evInput);
@@ -2055,8 +2373,39 @@ export function reconcileV12AuthorityProgress(
   evInput.hasExplicitResearchTransactions = true;
 
   const res = reconcileV12AuthorityLevelFromContext(v12.authorityLevel, evInput, true);
+  v12.authorityLevel = res.level;
+
+  // Converge endings, legacy fall_ominous migration, & forged ending flag stripping
+  const stageDef = getCanonicalV12R29StageInfo(state);
+  const convergedEnding = convergeV12EndingsFromContext({
+    rawBadEndingLockedReason: v12.badEndingLockedReason,
+    hasExternalEvidence: true,
+    stageId: stageDef.id,
+    authorityLevel: res.level,
+    primordialResearch: v12.primordialResearch,
+    altarFinalBattle: v12.altarFinalBattle,
+    verifiedEvidence: verified,
+    plotFlags: evInput.plotFlags,
+    defeatedBosses: evInput.defeatedBosses,
+  });
+  v12.endingReached = convergedEnding.endingReached;
+  v12.endingHistory = convergedEnding.endingHistory;
+  v12.endingLocked = convergedEnding.endingLocked;
+  v12.badEndingLockedReason = convergedEnding.badEndingLockedReason;
+  v12.copperCoffinLordPrereqUnlocked = convergedEnding.copperCoffinLordPrereqUnlocked;
+
+  if (state.lore && Array.isArray(state.lore.plotFlags)) {
+    if (convergedEnding.corruptionVerified && !state.lore.plotFlags.includes('flag_v12_ending_corruption')) {
+      grantPlotFlag(state, 'flag_v12_ending_corruption');
+    }
+    if (!convergedEnding.shatterOriginVerified) {
+      state.lore.plotFlags = state.lore.plotFlags.filter(
+        (fl) => fl !== 'flag_v12_ending_shatter_origin' && fl !== 'flag_v12_copper_coffin_lord_prereq'
+      );
+    }
+  }
+
   if (res.reconciled && res.reason) {
-    v12.authorityLevel = res.level;
     if (!Array.isArray(v12.authorityHistory)) {
       v12.authorityHistory = [];
     }
@@ -2075,7 +2424,6 @@ export function reconcileV12AuthorityProgress(
       reason: res.reason,
     };
   }
-  v12.authorityLevel = res.level;
   return {
     reconciled: false,
     fromLevel: res.fromLevel,
@@ -3131,10 +3479,16 @@ function isV12TrueAncestorTerminationEvidenceValid(state: GameState): boolean {
   );
 }
 
+export interface Volume12RecordVictoryOptions {
+  victoryEventId?: string;
+  victorySource?: 'online_combat' | 'offline_combat';
+}
+
 export function recordV12CombatVictory(
   state: GameState,
   monsterId: string,
-  now = Date.now()
+  now = Date.now(),
+  options?: Volume12RecordVictoryOptions
 ): void {
   if (!isModEnabled(state, 'perfect_zhetian')) return;
   const v12 = state.volume12;
@@ -3146,7 +3500,7 @@ export function recordV12CombatVictory(
   if (codexKills < 1) return;
   if (
     isV12OnlineOnlyEndgameTarget(monsterDef.mapId, monsterId, monsterDef.mapId) &&
-    state.currentMapId !== VOLUME12_ALTAR_FINAL_MAP_ID
+    (state.currentMapId !== VOLUME12_ALTAR_FINAL_MAP_ID || options?.victorySource === 'offline_combat')
   ) {
     return;
   }
@@ -3181,12 +3535,38 @@ export function recordV12CombatVictory(
       revivalObservedCount: 0,
       permanentlyTerminated: false,
     };
-    if (cur.suppressedCount < codexKills) {
-      cur.suppressedCount += 1;
+    const existingEvents = sanitizeV12AncestorVictoryEvents(state.v12AncestorVictoryEvents);
+    const verifiedBefore = resolveVerifiedV12AncestorVictoryEvents(
+      existingEvents,
+      state.defeatedBosses ?? [],
+      state.codex?.monsters
+    );
+    const eventsForAncestor = verifiedBefore.filter((e) => e.ancestorId === monsterId);
+
+    const hasExplicitEventId =
+      typeof options?.victoryEventId === 'string' && options.victoryEventId.trim().length > 0;
+    const targetEventId = hasExplicitEventId
+      ? options!.victoryEventId!.trim()
+      : `v12_fallback_first_${monsterId}`;
+
+    const duplicateEvent = existingEvents.some((e) => e.eventId === targetEventId);
+    const fallbackBlocked =
+      !hasExplicitEventId && (eventsForAncestor.length >= 1 || cur.suppressedCount >= 1);
+
+    if (!duplicateEvent && !fallbackBlocked && eventsForAncestor.length < codexKills) {
+      const safeNow = typeof now === 'number' && Number.isFinite(now) && now > 0 ? now : Date.now();
+      const newEv: Volume12AncestorVictoryEvent = {
+        eventId: targetEventId,
+        ancestorId: monsterId,
+        source: options?.victorySource ?? 'online_combat',
+        timestamp: safeNow,
+      };
+      state.v12AncestorVictoryEvents = [...existingEvents, newEv];
+      cur.suppressedCount = Math.min(codexKills, Math.max(cur.suppressedCount + 1, eventsForAncestor.length + 1));
       if (isV12TrueAncestorTerminationEvidenceValid(state)) {
         cur.permanentlyTerminated = true;
       } else {
-        cur.revivalObservedCount += 1;
+        cur.revivalObservedCount = Math.min(cur.suppressedCount, cur.revivalObservedCount + 1);
         cur.permanentlyTerminated = false;
       }
     } else if (!isV12TrueAncestorTerminationEvidenceValid(state)) {
@@ -3195,8 +3575,300 @@ export function recordV12CombatVictory(
     v12.ancestorsTracker[monsterId] = cur;
   }
 
+  if (monsterId === 'v12_boss_plateau_consciousness') {
+    const flags = state.lore?.plotFlags ?? [];
+    const battle = v12.altarFinalBattle;
+    const authOk = checkV12AltarAuthority(state).ok;
+    const allNodesDestroyed =
+      Array.isArray(battle?.nodesRemaining) && battle.nodesRemaining.every((rem) => !rem);
+    const verifiedEv = resolveVerifiedV12AuthorityEvidence(extractV12AuthorityEvidenceFromState(state));
+    const allAncestorsSuppressed =
+      verifiedEv.verifiedSuppressedAncestors.length >= VOLUME12_ANCESTOR_BOSS_IDS.length;
+    if (
+      authOk &&
+      Boolean(battle?.active) &&
+      allNodesDestroyed &&
+      flags.includes('flag_v12_altar_origin_shattered') &&
+      allAncestorsSuppressed
+    ) {
+      battle.tenAncestorsDefeatedInFinal = true;
+      battle.playerDeliveredFinalShatter = true;
+    }
+  }
+
   // Stage XII-BATCH3-3A1: Settle one-time boss victory Dao Trace & Research rewards (idempotent)
   settleV12BossVictoryRewards(state, monsterId, now);
+}
+
+export interface Volume12ShatterOriginCondition {
+  id:
+    | 'C01_V12_AND_R29'
+    | 'C02_R29_JIDAO_DEEP'
+    | 'C03_AUTHORITY_P10'
+    | 'C04_DAO_TRACE_150'
+    | 'C05_RESEARCH_CONSCIOUSNESS_100'
+    | 'C06_RESEARCH_PRIMORDIAL_100'
+    | 'C07_RESEARCH_REVIVAL_100'
+    | 'C08_TEN_FIENDS_10'
+    | 'C09_ANLAN_ALL_CLEARED'
+    | 'C10_SAGE_MARKS_AND_ROUTE'
+    | 'C11_ALTAR_NODES_AND_FINAL_BOSS';
+  label: string;
+  met: boolean;
+  currentText: string;
+  requiredText: string;
+  reason?: string;
+}
+
+export interface Volume12ShatterOriginReadiness {
+  ready: boolean;
+  readyForFinalBoss: boolean;
+  endingBlockedByIrreversibleState: boolean;
+  currentEnding: Volume12EndingType;
+  conditions: Volume12ShatterOriginCondition[];
+  unmetReasons: string[];
+}
+
+/**
+ * 第十二卷真结局【永久破源（shatter_origin）】11 项冻结条件统一只读评估器（Fail-Closed）：
+ * 所有条件均核验连续世界/战斗实证，绝不信任未证实 UI 布尔值。
+ */
+export function evaluateV12ShatterOriginReadiness(state: GameState): Volume12ShatterOriginReadiness {
+  const v12 = state.volume12;
+  const modActive = isModEnabled(state, 'perfect_zhetian');
+  const realmR29 = state.realmIndex === 29;
+  const entered = Boolean(v12?.enteredAt);
+  const currentEnding = normalizeV12EndingType(v12?.endingReached);
+  const irreversibleLocked =
+    currentEnding === 'corruption_ending' || currentEnding === 'shatter_origin';
+
+  const stageDef = getCanonicalV12R29StageInfo(state);
+  const altarAuth = checkV12AltarAuthority(state);
+  const flags = state.lore?.plotFlags ?? [];
+  const bosses = state.defeatedBosses ?? [];
+
+  const evInput = v12 ? extractV12AuthorityEvidenceFromState(state) : null;
+  const verified = evInput ? resolveVerifiedV12AuthorityEvidence(evInput) : null;
+
+  const battle = v12?.altarFinalBattle;
+  const nodesRemaining = Array.isArray(battle?.nodesRemaining) && battle.nodesRemaining.length === 4
+    ? battle.nodesRemaining
+    : [true, true, true, true];
+  const brokenNodeCount = nodesRemaining.filter((rem) => !rem).length;
+  const allNodesDestroyed = brokenNodeCount === 4 && flags.includes('flag_v12_altar_origin_shattered');
+  const suppressedCount = verified?.verifiedSuppressedAncestors.length ?? 0;
+  const plateauBossDefeated = bosses.includes('v12_boss_plateau_consciousness');
+  const finalShatterDelivered =
+    Boolean(battle?.tenAncestorsDefeatedInFinal) && Boolean(battle?.playerDeliveredFinalShatter);
+
+  const c1 = modActive && realmR29 && entered;
+  const c2 = Boolean(v12?.enteredAt) && stageDef.id === 'r29_jidao_deep';
+  const c3 = altarAuth.ok;
+  const dao = verified?.verifiedDaoTraceInsight ?? 0;
+  const c4 = dao >= VOLUME12_DAO_TRACE_MAX;
+
+  const conPct = verified?.verifiedResearchProgress.consciousnessPct ?? 0;
+  const priPct = verified?.verifiedResearchProgress.primordialPct ?? 0;
+  const revPct = verified?.verifiedResearchProgress.revivalPct ?? 0;
+
+  const c5 =
+    conPct >= 100 &&
+    Boolean(v12?.primordialResearch?.plateauConsciousnessStudied) &&
+    Boolean(v12?.primordialResearch?.consciousnessInterferenceBlocked) &&
+    flags.includes('flag_v12_plateau_consciousness_studied') &&
+    flags.includes('flag_v12_consciousness_interference_blocked');
+  const c6 = priPct >= 100;
+  const c7 =
+    revPct >= 100 &&
+    Boolean(v12?.primordialResearch?.revivalMechanismCracked) &&
+    (flags.includes('flag_v12_revival_mechanism_cracked') ||
+      flags.includes('flag_v12_revival_research_done'));
+
+  const fiendsCount = verified?.verifiedTenFiends.length ?? 0;
+  const c8 = fiendsCount >= VOLUME12_TEN_FIEND_IDS.length;
+
+  const anlan = verified?.verifiedAnlanState;
+  const c9 = Boolean(
+    anlan?.xiandiDefeated &&
+      anlan?.jidaoDefeated &&
+      anlan?.darkMarkObtained &&
+      anlan?.altarProtectorCleared
+  );
+
+  const sageCount = verified?.verifiedSageMarks.length ?? 0;
+  const c10 = sageCount >= 6;
+
+  const c11 =
+    suppressedCount >= VOLUME12_ANCESTOR_BOSS_IDS.length &&
+    allNodesDestroyed &&
+    plateauBossDefeated &&
+    finalShatterDelivered;
+
+  const conditions: Volume12ShatterOriginCondition[] = [
+    {
+      id: 'C01_V12_AND_R29',
+      label: '① 启用《完美遮天》且踏入 R29 第十二卷高原',
+      met: c1,
+      currentText: c1 ? '已开启' : '未开启',
+      requiredText: 'Mod ON · R29 · 已入高原',
+      ...(!c1 ? { reason: '须启用《完美遮天》Mod、达到仙帝境（R29）并已踏入第十二卷。' } : {}),
+    },
+    {
+      id: 'C02_R29_JIDAO_DEEP',
+      label: '② R29 内部阶段达至【祭道深耕】',
+      met: c2,
+      currentText: stageDef.label,
+      requiredText: '祭道深耕（r29_jidao_deep）',
+      ...(!c2 ? { reason: `须突破至【祭道深耕】（当前：${stageDef.label}）。` } : {}),
+    },
+    {
+      id: 'C03_AUTHORITY_P10',
+      label: '③ 高原权能达到实证 P10',
+      met: c3,
+      currentText: altarAuth.currentLevel,
+      requiredText: 'P10',
+      ...(!c3 ? { reason: altarAuth.reason ?? '须完成连续实证并晋升至 P10 权能。' } : {}),
+    },
+    {
+      id: 'C04_DAO_TRACE_150',
+      label: '④ 可验证道痕感悟满盈',
+      met: c4,
+      currentText: `${dao} / ${VOLUME12_DAO_TRACE_MAX}`,
+      requiredText: `${VOLUME12_DAO_TRACE_MAX} / ${VOLUME12_DAO_TRACE_MAX}`,
+      ...(!c4 ? { reason: `可验证道痕感悟须达到 ${VOLUME12_DAO_TRACE_MAX}（当前 ${dao}）。` } : {}),
+    },
+    {
+      id: 'C05_RESEARCH_CONSCIOUSNESS_100',
+      label: '⑤ 高原意识研究与意识阻断 100%',
+      met: c5,
+      currentText: `${conPct}%`,
+      requiredText: '100% + 频谱/阻断实证',
+      ...(!c5 ? { reason: `高原意识研究须实证达 100% 并完成 XII-21/XII-24 阻断推演（当前 ${conPct}%）。` } : {}),
+    },
+    {
+      id: 'C06_RESEARCH_PRIMORDIAL_100',
+      label: '⑥ 原初本质研究 100%',
+      met: c6,
+      currentText: `${priPct}%`,
+      requiredText: '100%',
+      ...(!c6 ? { reason: `原初本质研究须实证达 100%（当前 ${priPct}%）。` } : {}),
+    },
+    {
+      id: 'C07_RESEARCH_REVIVAL_100',
+      label: '⑦ 始祖复活机制研究 100%',
+      met: c7,
+      currentText: `${revPct}%`,
+      requiredText: '100% + 复活机制破解实证',
+      ...(!c7 ? { reason: `复活机制研究须实证达 100% 并破解回路（当前 ${revPct}%）。` } : {}),
+    },
+    {
+      id: 'C08_TEN_FIENDS_10',
+      label: '⑧ 十凶全数实证伏诛',
+      met: c8,
+      currentText: `${fiendsCount} / ${VOLUME12_TEN_FIEND_IDS.length}`,
+      requiredText: `${VOLUME12_TEN_FIEND_IDS.length} / ${VOLUME12_TEN_FIEND_IDS.length}`,
+      ...(!c8 ? { reason: `须实证击败全部十凶（当前 ${fiendsCount} / ${VOLUME12_TEN_FIEND_IDS.length}）。` } : {}),
+    },
+    {
+      id: 'C09_ANLAN_ALL_CLEARED',
+      label: '⑨ 安澜双阶段、黑暗烙印与护道化身全清',
+      met: c9,
+      currentText: c9 ? '全数完成' : '未完成',
+      requiredText: '仙帝阶段+祭道阶段+暗印+祭坛护道',
+      ...(!c9 ? { reason: '须完成安澜两阶段、祭坛护道化身及暗之印记实证。' } : {}),
+    },
+    {
+      id: 'C10_SAGE_MARKS_AND_ROUTE',
+      label: '⑩ 六大先贤实证印记集齐',
+      met: c10,
+      currentText: `${sageCount} / 6`,
+      requiredText: '6 / 6',
+      ...(!c10 ? { reason: `须集齐全部 6 枚实证先贤印记（当前 ${sageCount} / 6）。` } : {}),
+    },
+    {
+      id: 'C11_ALTAR_NODES_AND_FINAL_BOSS',
+      label: '⑪ 十祖实证压制 + 击碎 4 枚本源节点 + 在线斩破【高原意识】',
+      met: c11,
+      currentText: `始祖 ${suppressedCount}/10 · 节点 ${brokenNodeCount}/4 · 终局战 ${plateauBossDefeated && finalShatterDelivered ? '已斩破' : '未斩破'}`,
+      requiredText: '10/10 始祖 + 4/4 节点 + 在线击败高原意识',
+      ...(!c11
+        ? {
+            reason:
+              suppressedCount < 10
+                ? `须实证压制全部 10 尊诡异始祖（当前 ${suppressedCount}/10）。`
+                : !allNodesDestroyed
+                  ? `须在 XII-24 击碎全部 4 枚本源节点（已碎 ${brokenNodeCount}/4）。`
+                  : '须在 XII-24 终局决战中在线击败【高原意识】完成破源一击。',
+          }
+        : {}),
+    },
+  ];
+
+  const unmetReasons = conditions.filter((c) => !c.met && c.reason).map((c) => c.reason!);
+  const ready = conditions.every((c) => c.met);
+  const readyForFinalBoss =
+    c1 && c2 && c3 && c4 && c5 && c6 && c7 && c8 && c9 && c10 &&
+    suppressedCount >= VOLUME12_ANCESTOR_BOSS_IDS.length &&
+    allNodesDestroyed;
+
+  return {
+    ready,
+    readyForFinalBoss,
+    endingBlockedByIrreversibleState: irreversibleLocked,
+    currentEnding,
+    conditions,
+    unmetReasons,
+  };
+}
+
+export interface Volume12CopperCoffinLordUnlockStatus {
+  unlocked: boolean;
+  unlockedViaBeyondJidao: boolean;
+  unlockedViaV12TrueEnding: boolean;
+  beyondJidaoMissing: string[];
+  v12MissingReason?: string;
+}
+
+/**
+ * 铜棺之主挑战前置 OR 门控（P1-05）：
+ * 满足以下任意一条即可解锁挑战资格（仅授予挑战资格，严禁自动破境/代战）：
+ * - 分支 A：击败全部 BEYOND_JIDAO_TIER 首领（beyond_dao_1..10）
+ * - 分支 B：完成第十二卷真结局【永久破源（shatter_origin）】且 11 项条件实证完备
+ */
+export function checkV12CopperCoffinLordUnlock(
+  state: GameState
+): Volume12CopperCoffinLordUnlockStatus {
+  const defeated = state.defeatedBosses ?? [];
+  const beyondJidaoMissing = ENDGAME_TIER_BOSS_IDS.beyond_jidao.filter(
+    (id) => !defeated.includes(id)
+  );
+  const unlockedViaBeyondJidao = beyondJidaoMissing.length === 0;
+
+  let unlockedViaV12TrueEnding = false;
+  let v12MissingReason: string | undefined;
+  if (isModEnabled(state, 'perfect_zhetian') && state.volume12?.enteredAt) {
+    const curEnding = normalizeV12EndingType(state.volume12.endingReached);
+    const hasEndingFlag = (state.lore?.plotFlags ?? []).includes('flag_v12_ending_shatter_origin');
+    const readiness = evaluateV12ShatterOriginReadiness(state);
+    if (curEnding === 'shatter_origin' && hasEndingFlag && readiness.ready) {
+      unlockedViaV12TrueEnding = true;
+    } else if (curEnding === 'corruption_ending') {
+      v12MissingReason = '当前处于【侵蚀堕化（corruption_ending）】不可逆坏结局，无法通过真结局线解锁铜棺之主。';
+    } else {
+      v12MissingReason =
+        readiness.unmetReasons[0] ?? '须正式达成第十二卷真结局【永久破源（shatter_origin）】。';
+    }
+  } else {
+    v12MissingReason = '须开启《完美遮天》Mod 并达成第十二卷真结局，或击败全部十尊祭道之上源主。';
+  }
+
+  return {
+    unlocked: unlockedViaBeyondJidao || unlockedViaV12TrueEnding,
+    unlockedViaBeyondJidao,
+    unlockedViaV12TrueEnding,
+    beyondJidaoMissing,
+    ...(!unlockedViaBeyondJidao && !unlockedViaV12TrueEnding ? { v12MissingReason } : {}),
+  };
 }
 
 export function triggerAltarFinalBattle(
@@ -3204,8 +3876,12 @@ export function triggerAltarFinalBattle(
   route: 'force' | 'sages',
   now = Date.now()
 ): { ok: boolean; message: string } {
-  if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12) {
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt) {
     return { ok: false, message: '第十二卷尚未开启。' };
+  }
+  const altarAuth = checkV12AltarAuthority(state);
+  if (!altarAuth.ok) {
+    return { ok: false, message: altarAuth.reason ?? '需具备实证 P10 权能方可启动 XII-24 终局祭坛战斗。' };
   }
   if (!state.unlockedMaps.includes(VOLUME12_ALTAR_FINAL_MAP_ID)) {
     return { ok: false, message: '需先解锁【XII-24 原初终极祭坛】方能触发终局决战。' };
@@ -3213,26 +3889,45 @@ export function triggerAltarFinalBattle(
   if (state.currentMapId !== VOLUME12_ALTAR_FINAL_MAP_ID) {
     return { ok: false, message: '请先前往【XII-24 原初终极祭坛】，再主动开启最终祭坛战斗。' };
   }
+
   const v12 = state.volume12;
-  v12.tenFiendsDefeated = sanitizeValidV12TenFiendIds(v12.tenFiendsDefeated);
-  v12.sageMarks = sanitizeValidV12SageMarks(v12.sageMarks);
-  if (route === 'sages' && v12.sageMarks.length < 3) {
-    return { ok: false, message: '需集齐至少 3 枚合法先贤印记方可发动【路线B·借先贤之力】破局。' };
+  const curEnding = normalizeV12EndingType(v12.endingReached);
+  if (curEnding !== 'none' && isV12EndingIrreversible(curEnding)) {
+    return {
+      ok: false,
+      message: `已达成不可逆结局【${VOLUME12_ENDING_RULES[curEnding]?.label ?? curEnding}】，无法重新开启 XII-24 终局决战。`,
+    };
   }
 
-  const breakWindow =
+  const verifiedEv = resolveVerifiedV12AuthorityEvidence(extractV12AuthorityEvidenceFromState(state));
+  v12.tenFiendsDefeated = verifiedEv.verifiedTenFiends;
+  v12.sageMarks = verifiedEv.verifiedSageMarks;
+  if (route === 'sages' && verifiedEv.verifiedSageMarks.length < 6) {
+    return {
+      ok: false,
+      message: `需集齐 6 枚实证先贤印记方可发动【路线B·借先贤之力】破局（当前 ${verifiedEv.verifiedSageMarks.length} / 6）。`,
+    };
+  }
+
+  const flags = state.lore?.plotFlags ?? [];
+  const studiedOk =
     v12.primordialResearch.plateauConsciousnessStudied &&
-    v12.primordialResearch.revivalMechanismCracked
-      ? route === 'sages'
-        ? 35
-        : 20
-      : 0;
+    flags.includes('flag_v12_plateau_consciousness_studied');
+  const crackedOk =
+    v12.primordialResearch.revivalMechanismCracked &&
+    (flags.includes('flag_v12_revival_mechanism_cracked') ||
+      flags.includes('flag_v12_revival_research_done'));
+  const interferenceBlockedOk =
+    v12.primordialResearch.consciousnessInterferenceBlocked &&
+    flags.includes('flag_v12_consciousness_interference_blocked');
+
+  const breakWindow = studiedOk && crackedOk ? (route === 'sages' ? 35 : 20) : 0;
 
   v12.altarFinalBattle = {
     ...v12.altarFinalBattle,
     active: true,
     route,
-    interferenceBlocked: v12.primordialResearch.consciousnessInterferenceBlocked,
+    interferenceBlocked: interferenceBlockedOk,
     sourceBreakWindowSec: breakWindow,
     triggeredAt: now,
     previousSafeReturnMapId: 'xii_m22_myriad_ancestor_altar_periphery',
@@ -3276,13 +3971,32 @@ export function attackAltarSourceNode(
   nodeIndex: 0 | 1 | 2 | 3,
   rawDamage: number
 ): { ok: boolean; effectiveDamage: number; nodeDestroyed: boolean; allNodesDestroyed: boolean; message: string } {
-  if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.altarFinalBattle?.active) {
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt || !state.volume12?.altarFinalBattle?.active) {
     return {
       ok: false,
       effectiveDamage: 0,
       nodeDestroyed: false,
       allNodesDestroyed: false,
       message: '须先在【XII-24 原初终极祭坛】主动开启最终决战状态。',
+    };
+  }
+  if (state.currentMapId !== VOLUME12_ALTAR_FINAL_MAP_ID) {
+    return {
+      ok: false,
+      effectiveDamage: 0,
+      nodeDestroyed: false,
+      allNodesDestroyed: false,
+      message: '必须在【XII-24 原初终极祭坛】境内方可攻击祭坛本源节点。',
+    };
+  }
+  const altarAuth = checkV12AltarAuthority(state);
+  if (!altarAuth.ok) {
+    return {
+      ok: false,
+      effectiveDamage: 0,
+      nodeDestroyed: false,
+      allNodesDestroyed: false,
+      message: altarAuth.reason ?? '需具备实证 P10 权能方可攻击祭坛本源节点。',
     };
   }
   const battle = state.volume12.altarFinalBattle;
@@ -3295,10 +4009,18 @@ export function attackAltarSourceNode(
       message: `第 ${nodeIndex + 1} 枚祭坛本源节点已被摧毁。`,
     };
   }
-  const windowOpen = battle.sourceBreakWindowSec > 0 && battle.interferenceBlocked;
+  const flags = state.lore?.plotFlags ?? [];
+  const windowOpen =
+    battle.sourceBreakWindowSec > 0 &&
+    battle.interferenceBlocked &&
+    flags.includes('flag_v12_consciousness_interference_blocked') &&
+    flags.includes('flag_v12_plateau_consciousness_studied') &&
+    (flags.includes('flag_v12_revival_mechanism_cracked') ||
+      flags.includes('flag_v12_revival_research_done'));
+  const safeRawDamage = Number.isFinite(rawDamage) && rawDamage > 0 ? rawDamage : 1;
   const effectiveDamage = windowOpen
-    ? Math.max(1, rawDamage)
-    : Math.max(1, Math.round(rawDamage * 0.001)); // 99.9% shield mitigation when break window closed
+    ? Math.max(1, safeRawDamage)
+    : Math.max(1, Math.round(safeRawDamage * 0.001)); // 99.9% shield mitigation when break window closed
 
   const nextHp = Math.max(0, battle.nodeHp[nodeIndex] - effectiveDamage);
   battle.nodeHp[nodeIndex] = nextHp;
@@ -3324,51 +4046,94 @@ export function attackAltarSourceNode(
 
 export function resolveVolume12Ending(
   state: GameState,
-  requestedEnding: 'seal_darkness' | 'shatter_origin' = 'shatter_origin'
+  requestedEnding: 'seal_darkness' | 'shatter_origin' = 'shatter_origin',
+  now = Date.now()
 ): { ok: boolean; ending: Volume12EndingType; message: string } {
-  if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12) {
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt) {
     return { ok: false, ending: 'none', message: '第十二卷尚未开启。' };
   }
   const v12 = state.volume12;
-  if (v12.endingReached !== 'none') {
-    return { ok: false, ending: v12.endingReached, message: `已达成结局【${v12.endingReached}】，三种结局互斥不可覆写。` };
+  reconcileV12AuthorityProgress(state, now);
+  const curEnding = normalizeV12EndingType(v12.endingReached);
+
+  // Irreversible endings never get overwritten or re-rewarded
+  if (curEnding === 'corruption_ending') {
+    return {
+      ok: false,
+      ending: 'corruption_ending',
+      message: `已达成不可逆结局【${VOLUME12_ENDING_RULES.corruption_ending.label}】，不可覆写或改判。`,
+    };
+  }
+  if (curEnding === 'shatter_origin') {
+    return {
+      ok: false,
+      ending: 'shatter_origin',
+      message:
+        requestedEnding === 'seal_darkness'
+          ? '已达成不可逆真结局【永久破源】，禁止降级退回暂封黑暗结局。'
+          : '已达成不可逆真结局【永久破源】，状态已永久锁定且绝不重复结算。',
+    };
   }
 
-  // Bad ending priority if corruption >= 95 in Chapter 7
+  // Bad ending priority when Chapter 7 corruption >= 95 (overrides none OR seal_darkness)
   const inCh7 =
     state.currentMapId === 'xii_m22_myriad_ancestor_altar_periphery' ||
     state.currentMapId === 'xii_m23_ten_ancestor_oblivion_hall' ||
     state.currentMapId === 'xii_m24_primordial_ultimate_altar';
   if (inCh7 && v12.v12Corruption >= V12_CORRUPTION_BAD_ENDING_THRESHOLD) {
-    v12.endingReached = 'fall_ominous';
+    v12.endingReached = 'corruption_ending';
+    const historySet = new Set(
+      (v12.endingHistory ?? [])
+        .map(normalizeV12EndingType)
+        .filter((e): e is Exclude<Volume12EndingType, 'none'> => e !== 'none')
+    );
+    historySet.add('corruption_ending');
+    v12.endingHistory = Array.from(historySet);
+    v12.endingLocked = true;
+    v12.badEndingLockedReason = '在第七篇黑暗祭坛承受高浓度原初侵蚀同化（>=95），坠入不可逆侵蚀坏结局。';
     v12.altarFinalBattle.active = false;
     v12.copperCoffinLordPrereqUnlocked = false;
-    grantPlotFlag(state, 'flag_v12_ending_fall_ominous');
-    const msg = '【结局③ · 堕入不祥】在黑暗祭坛受高浓度原初侵蚀同化，坠入隐藏坏结局路线。';
-    pushV12Log(state, msg);
-    return { ok: true, ending: 'fall_ominous', message: msg };
+    grantPlotFlag(state, 'flag_v12_ending_corruption');
+    const msg = '【结局③ · 侵蚀堕化】在黑暗祭坛受高浓度原初侵蚀同化，坠入不可逆终极坏结局路线。';
+    pushV12Log(state, msg, now);
+    return { ok: true, ending: 'corruption_ending', message: msg };
   }
 
-  const allNodesDestroyed = v12.altarFinalBattle.nodesRemaining.every((rem) => !rem);
-  if (
-    requestedEnding === 'shatter_origin' &&
-    allNodesDestroyed &&
-    v12.primordialResearch.revivalMechanismCracked &&
-    v12.primordialResearch.plateauConsciousnessStudied
-  ) {
+  if (requestedEnding === 'shatter_origin') {
+    const upgradeCheck = canUpgradeV12Ending(curEnding, 'shatter_origin');
+    if (!upgradeCheck.ok) {
+      return { ok: false, ending: curEnding, message: upgradeCheck.reason ?? '当前结局不允许切换为永久破源。' };
+    }
+    const readiness = evaluateV12ShatterOriginReadiness(state);
+    if (!readiness.ready) {
+      // Fail-Closed: never fall back to seal_darkness when shatter_origin was requested!
+      return {
+        ok: false,
+        ending: curEnding,
+        message: readiness.unmetReasons[0] ?? '尚未满足第十二卷真结局 11 项破源条件，禁止达成永久破源。',
+      };
+    }
+
     v12.endingReached = 'shatter_origin';
-    v12.altarFinalBattle.active = false;
-    const defeated = state.defeatedBosses ?? [];
-    const hasAllAncestors = VOLUME12_ANCESTOR_BOSS_IDS.every(
-      (id) => defeated.includes(id) && (v12.ancestorsTracker[id]?.suppressedCount ?? 0) >= 1
+    const historySet = new Set(
+      (v12.endingHistory ?? [])
+        .map(normalizeV12EndingType)
+        .filter((e): e is Exclude<Volume12EndingType, 'none'> => e !== 'none')
     );
-    if (
-      hasAllAncestors &&
-      defeated.includes('v12_boss_plateau_consciousness') &&
-      v12.altarFinalBattle.tenAncestorsDefeatedInFinal &&
-      v12.altarFinalBattle.playerDeliveredFinalShatter
-    ) {
-      v12.altarFinalBattle.ancestorsTerminated = true;
+    historySet.add('shatter_origin');
+    v12.endingHistory = Array.from(historySet);
+    v12.endingLocked = true;
+    v12.badEndingLockedReason = null;
+    v12.altarFinalBattle.active = false;
+    v12.altarFinalBattle.ancestorsTerminated = true;
+    for (const aid of VOLUME12_ANCESTOR_BOSS_IDS) {
+      const rec = v12.ancestorsTracker[aid] ?? {
+        suppressedCount: 1,
+        revivalObservedCount: 0,
+        permanentlyTerminated: true,
+      };
+      rec.permanentlyTerminated = true;
+      v12.ancestorsTracker[aid] = rec;
     }
     v12.copperCoffinLordPrereqUnlocked = true;
     grantPlotFlag(state, 'flag_v12_ending_shatter_origin');
@@ -3376,16 +4141,29 @@ export function resolveVolume12Ending(
     syncVolume12Progress(state);
     checkAndGrantAchievements(state);
     const msg =
-      '【真结局② · 重创本源】击碎四枚祭坛本源节点、彻底斩断十大始祖复活根基，正式解锁【祭道之上·三世铜棺之主】挑战前置（未自动突破或代战）！';
-    pushV12Log(state, msg);
+      '【真结局② · 永久破源】11 项终局条件实证全通，斩断十大始祖复活根基，正式解锁【祭道之上·三世铜棺之主】挑战前置（保留原著终局保护，未自动破境或代战）！';
+    pushV12Log(state, msg, now);
     return { ok: true, ending: 'shatter_origin', message: msg };
   }
 
+  // requestedEnding === 'seal_darkness'
+  if (curEnding === 'seal_darkness') {
+    return {
+      ok: false,
+      ending: 'seal_darkness',
+      message: '已达成【暂封黑暗】结局，不可重复结算；仅可在补全全部 11 项条件后单向升级为【永久破源（shatter_origin）】。',
+    };
+  }
+
   v12.endingReached = 'seal_darkness';
+  v12.endingHistory = ['seal_darkness'];
+  v12.endingLocked = false;
+  v12.badEndingLockedReason = null;
+  v12.copperCoffinLordPrereqUnlocked = false;
   v12.altarFinalBattle.active = false;
   grantPlotFlag(state, 'flag_v12_ending_seal_darkness');
-  const msg = '【结局① · 暂封黑暗】重创外围黑暗祭坛令大祭循环暂时休止，始祖退回沉眠。';
-  pushV12Log(state, msg);
+  const msg = '【结局① · 暂封黑暗】重创外围黑暗祭坛令大祭循环暂时休止，始祖退回沉眠（仍可单向升级为永久破源）。';
+  pushV12Log(state, msg, now);
   return { ok: true, ending: 'seal_darkness', message: msg };
 }
 
@@ -3442,7 +4220,35 @@ export function syncVolume12Progress(state: GameState): void {
     }
   }
 
-  // Sync V12 Achievements cleanly (guarded under perfect_zhetian Mod)
+  // Stage XII-BATCH3-3A1: Settle one-time main channel Dao Trace rewards & converge research dual-source
+  if (v12.enteredAt) {
+    if (v12.completedChannels.soulRiver) {
+      recordV12DaoTraceSource(state, 'dao_ch1_complete');
+    }
+    if (v12.completedChannels.emperorTomb) {
+      recordV12DaoTraceSource(state, 'dao_ch2_complete');
+    }
+    if (v12.completedChannels.fourPoles) {
+      recordV12DaoTraceSource(state, 'dao_ch3_complete');
+    }
+  }
+  syncV12ResearchDualSource(state);
+  reconcileV12AuthorityProgress(state);
+
+  // Unlock Copper Coffin Lord arena map ONLY when V12 true ending is corroborated (challenge eligibility only)
+  const copperStatus = checkV12CopperCoffinLordUnlock(state);
+  if (
+    copperStatus.unlockedViaV12TrueEnding &&
+    MAPS['endgame_beyond_jidao_domain'] &&
+    !state.unlockedMaps.includes('endgame_beyond_jidao_domain')
+  ) {
+    state.unlockedMaps.push('endgame_beyond_jidao_domain');
+    if (state.exploration && !state.exploration.discoveredMaps.includes('endgame_beyond_jidao_domain')) {
+      state.exploration.discoveredMaps.push('endgame_beyond_jidao_domain');
+    }
+  }
+
+  // Sync V12 Achievements cleanly AFTER reconcileV12AuthorityProgress
   const grantV12Ach = (achId: string, cond: boolean) => {
     if (!cond || state.achievements.includes(achId)) return;
     state.achievements.push(achId);
@@ -3463,21 +4269,6 @@ export function syncVolume12Progress(state: GameState): void {
       v12.anlanState.jidaoDefeated
   );
   grantV12Ach('ach_v12_true_ending_shatter_origin', v12.endingReached === 'shatter_origin');
-
-  // Stage XII-BATCH3-3A1: Settle one-time main channel Dao Trace rewards & converge research dual-source
-  if (v12.enteredAt) {
-    if (v12.completedChannels.soulRiver) {
-      recordV12DaoTraceSource(state, 'dao_ch1_complete');
-    }
-    if (v12.completedChannels.emperorTomb) {
-      recordV12DaoTraceSource(state, 'dao_ch2_complete');
-    }
-    if (v12.completedChannels.fourPoles) {
-      recordV12DaoTraceSource(state, 'dao_ch3_complete');
-    }
-  }
-  syncV12ResearchDualSource(state);
-  reconcileV12AuthorityProgress(state);
 
   v12.canonBeyondJidaoAutoBreakBlocked = true;
 }

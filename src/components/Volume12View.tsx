@@ -14,11 +14,14 @@ import {
   VOLUME12_XIANDI_INTERNAL_SUBSTAGES,
 } from '../game/data/volume12WorldData';
 import { MONSTERS } from '../game/data/maps';
+import { formatCompactCn } from '../game/format';
 import { computeDerivedStats } from '../game/systems/statsSystem';
 import {
+  checkV12CopperCoffinLordUnlock,
   checkV12R29InternalBreakthrough,
   checkVolume12EntryEligibility,
   evaluateV12PanelMultipliers,
+  evaluateV12ShatterOriginReadiness,
   getCanonicalV12R29StageInfo,
   getEffectiveRealmDisplay,
   getV12AuthorityOverview,
@@ -27,6 +30,7 @@ import {
   getV12ResearchTrackStageInfo,
   hasAllThreeMainChannelsCompleted,
   normalizeV12DaoTraceInsight,
+  normalizeV12EndingType,
   normalizeV12ResearchPct,
 } from '../game/systems/volume12System';
 import { getItemCount } from '../game/systems/inventorySystem';
@@ -42,6 +46,7 @@ interface Volume12ViewProps {
   onPurifyCorruption: () => void;
   onUsePurifyPill: (itemId: 'pill_v12_clear_origin_elixir' | 'pill_v12_pure_lotus_dew') => void;
   onTriggerAltarBattle: (route: 'force' | 'sages') => void;
+  onAttackAltarNode?: (nodeIndex: 0 | 1 | 2 | 3) => void;
   onRetreatAltarBattle: () => void;
   onResolveEnding: (preferred: 'seal_darkness' | 'shatter_origin') => void;
 }
@@ -55,6 +60,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   onPurifyCorruption,
   onUsePurifyPill,
   onTriggerAltarBattle,
+  onAttackAltarNode,
   onRetreatAltarBattle,
   onResolveEnding,
 }) => {
@@ -65,6 +71,8 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   const multEval = evaluateV12PanelMultipliers(state);
   const r29Check = checkV12R29InternalBreakthrough(state);
   const authorityOverview = getV12AuthorityOverview(state);
+  const shatterReadiness = evaluateV12ShatterOriginReadiness(state);
+  const copperCoffinStatus = checkV12CopperCoffinLordUnlock(state);
   const breakdown = computeDerivedStats(state).v12Breakdown;
   const threeChannelsDone = hasAllThreeMainChannelsCompleted(state);
   const resistPct = Math.round(getV12CorruptionResistance(state) * 100);
@@ -668,24 +676,86 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
         </div>
 
         {v12?.altarFinalBattle?.active ? (
-          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E8E2D5]/10">
-            <span className="text-xs text-[#E5A95E]">
-              独立终局战斗状态进行中（路线：{v12.altarFinalBattle.route === 'sages' ? '借先贤之力' : '强攻破源'}）
-            </span>
-            <button
-              type="button"
-              onClick={onRetreatAltarBattle}
-              className="px-3 py-1 text-xs bg-[#2A2018] text-[#F0B27A] border border-[#F0B27A]/40 rounded-xs cursor-pointer"
-            >
-              安全撤回祭坛外围
-            </button>
-            <button
-              type="button"
-              onClick={() => onResolveEnding('shatter_origin')}
-              className="px-3 py-1 text-xs bg-[#C9A96E] text-[#111317] font-semibold rounded-xs cursor-pointer"
-            >
-              结算终局破源判定
-            </button>
+          <div className="space-y-3 pt-2 border-t border-[#E8E2D5]/10">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs text-[#E5A95E]">
+                独立终局战斗状态进行中（路线：{v12.altarFinalBattle.route === 'sages' ? '借先贤之力' : '强攻破源'}）
+              </span>
+              <span
+                className={`text-[11px] px-2 py-0.5 rounded-xs border ${
+                  v12.altarFinalBattle.sourceBreakWindowSec > 0 && v12.altarFinalBattle.interferenceBlocked
+                    ? 'bg-[#12261E] border-[#67B996]/40 text-[#67B996]'
+                    : 'bg-[#2A1718] border-[#E07A68]/40 text-[#E07A68]'
+                }`}
+              >
+                {v12.altarFinalBattle.sourceBreakWindowSec > 0 && v12.altarFinalBattle.interferenceBlocked
+                  ? `破源窗口开启（${v12.altarFinalBattle.sourceBreakWindowSec}s · 真实伤害）`
+                  : '本源护盾激活（99.9% 减伤）'}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+              {([0, 1, 2, 3] as const).map((nodeIdx) => {
+                const remaining = Boolean(v12.altarFinalBattle.nodesRemaining[nodeIdx]);
+                const hp = v12.altarFinalBattle.nodeHp[nodeIdx] ?? 0;
+                return (
+                  <div
+                    key={nodeIdx}
+                    className={`p-2.5 rounded-xs border space-y-1.5 ${
+                      remaining
+                        ? 'bg-[#11141B] border-[#C9A96E]/30'
+                        : 'bg-[#101A16] border-[#67B996]/30'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-[#F5EFE3] font-medium">本源节点 {nodeIdx + 1}</span>
+                      <span className={remaining ? 'text-[#E5A95E]' : 'text-[#67B996]'}>
+                        {remaining ? '未击碎' : '已击碎'}
+                      </span>
+                    </div>
+                    <div className="text-[11px] font-num text-[#A8A090]">
+                      剩余耐久：{remaining ? formatCompactCn(hp) : '0'}
+                    </div>
+                    <button
+                      type="button"
+                      disabled={!remaining}
+                      onClick={() => onAttackAltarNode?.(nodeIdx)}
+                      className={`w-full px-2.5 py-1 text-xs rounded-xs border ${
+                        remaining
+                          ? 'bg-[#30201C] text-[#F5CBA7] border-[#E07A68]/45 hover:bg-[#3F2720] cursor-pointer'
+                          : 'bg-[#141A18] text-[#6E7773] border-[#E8E2D5]/10 cursor-not-allowed'
+                      }`}
+                    >
+                      {remaining ? `攻击第 ${nodeIdx + 1} 枚节点` : '节点已碎裂'}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={onRetreatAltarBattle}
+                className="px-3 py-1 text-xs bg-[#2A2018] text-[#F0B27A] border border-[#F0B27A]/40 rounded-xs cursor-pointer"
+              >
+                安全撤回祭坛外围
+              </button>
+              <button
+                type="button"
+                onClick={() => onResolveEnding('seal_darkness')}
+                className="px-3 py-1 text-xs bg-[#1E2330] text-[#D7DFEA] border border-[#8DA6CE]/35 rounded-xs cursor-pointer"
+              >
+                结算结局①·暂封黑暗
+              </button>
+              <button
+                type="button"
+                onClick={() => onResolveEnding('shatter_origin')}
+                className="px-3 py-1 text-xs bg-[#C9A96E] text-[#111317] font-semibold rounded-xs cursor-pointer"
+              >
+                结算真结局②·永久破源
+              </button>
+            </div>
           </div>
         ) : (
           <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E8E2D5]/10">
@@ -703,13 +773,63 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
             >
               XII-24 主动触发最终战（路线B·借先贤之力）
             </button>
-            {v12?.copperCoffinLordPrereqUnlocked && (
-              <span className="text-xs text-[#67B996]">
-                已达成真结局：解锁【祭道之上·三世铜棺之主】挑战前置（保留原著终局保护）
+            <button
+              type="button"
+              onClick={() => onResolveEnding('seal_darkness')}
+              className="px-3 py-1 text-xs bg-[#1A212E] text-[#D7DFEA] border border-[#8DA6CE]/30 rounded-xs cursor-pointer"
+            >
+              结算结局①·暂封黑暗
+            </button>
+            <button
+              type="button"
+              onClick={() => onResolveEnding('shatter_origin')}
+              className="px-3 py-1 text-xs bg-[#2A2418] text-[#E8D2A4] border border-[#C9A96E]/45 rounded-xs cursor-pointer"
+            >
+              结算真结局②·永久破源
+            </button>
+          </div>
+        )}
+
+        {/* 11-Condition True Ending Readiness & Copper Coffin OR Gate Status */}
+        <div className="pt-3 border-t border-[#E8E2D5]/10 space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="text-[#F5EFE3] font-medium">
+              XII-24 真结局 11 项破源条件核验（{shatterReadiness.conditions.filter((c) => c.met).length} / 11）
+            </span>
+            <span className="text-[#A8A090]">
+              当前结局：{normalizeV12EndingType(v12?.endingReached)}
+              {v12?.endingLocked ? '（不可逆锁定）' : ''}
+            </span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5">
+            {shatterReadiness.conditions.map((cond) => (
+              <div
+                key={cond.id}
+                className={`px-2.5 py-1.5 rounded-xs border text-[11px] flex items-center justify-between gap-2 ${
+                  cond.met
+                    ? 'bg-[#101C18] border-[#67B996]/30 text-[#CDECE0]'
+                    : 'bg-[#181416] border-[#E07A68]/25 text-[#D8B9B3]'
+                }`}
+              >
+                <span className="truncate">{cond.label}</span>
+                <span className="shrink-0 font-num">{cond.met ? '✓' : cond.currentText}</span>
+              </div>
+            ))}
+          </div>
+          <div className="text-xs pt-1">
+            {copperCoffinStatus.unlocked ? (
+              <span className="text-[#67B996]">
+                【三世铜棺之主】挑战资格已解锁（
+                {copperCoffinStatus.unlockedViaV12TrueEnding ? '第十二卷真结局线' : '祭道之上源主全清线'}
+                ，仅授予挑战资格，未自动破境或代战）
+              </span>
+            ) : (
+              <span className="text-[#A8A090]">
+                【三世铜棺之主】未解锁（OR 条件：击败十尊祭道之上源主 或 达成第十二卷真结局 shatter_origin）
               </span>
             )}
           </div>
-        )}
+        </div>
       </div>
     </div>
   );

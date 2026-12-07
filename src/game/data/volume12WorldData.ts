@@ -18,6 +18,7 @@ import {
   Volume12R29InternalTier,
   Volume12R29PhaseCategory,
   Volume12R29StageId,
+  Volume12AncestorVictoryEvent,
   Volume12ResearchActionTransaction,
   Volume12ResearchTrackKey,
   Volume12XiandiInternalSubStage,
@@ -594,6 +595,10 @@ export interface Volume12AnlanEvidenceContext {
   codexItems?: readonly string[];
   researchTransactions?: readonly Volume12ResearchActionTransaction[];
   hasExplicitResearchTransactions?: boolean;
+  ancestorVictoryEvents?: readonly Volume12AncestorVictoryEvent[];
+  hasExplicitAncestorVictoryEvents?: boolean;
+  modEnabled?: boolean;
+  realmIndex?: number;
 }
 
 export function resolveVerifiedV12AnlanState(
@@ -5031,7 +5036,7 @@ export const VOLUME12_BOSS_MIN_AUTHORITY: Readonly<Record<string, Volume12Author
   v12_boss_ancestor_08_xue: 'P8',
   v12_boss_ancestor_09_chaoji: 'P8',
   v12_boss_ancestor_10_kuihuang: 'P8',
-  v12_boss_plateau_consciousness: 'P9',
+  v12_boss_plateau_consciousness: 'P10',
 } as const;
 
 export const VOLUME12_ALTAR_FINAL_MIN_AUTHORITY: Volume12AuthorityLevel = 'P10';

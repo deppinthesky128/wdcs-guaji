@@ -3,7 +3,7 @@ import {
   XI_ERA_RELIC_BY_ITEM_ID,
   XI_ERA_RELICS_META,
 } from '../data/aboveHeavensSystemsData';
-import { cloneVolume12State } from './volume12System';
+import { cloneVolume12State, sanitizeV12AncestorVictoryEvents } from './volume12System';
 import {
   AboveHeavensState,
   GameState,
@@ -434,7 +434,14 @@ export function migrateModSaveBucket(
       codexItems: combinedCodexItems,
       researchTransactions: next.v12ResearchTransactions,
       hasExplicitResearchTransactions: Array.isArray(next.v12ResearchTransactions),
+      ancestorVictoryEvents: next.v12AncestorVictoryEvents,
+      hasExplicitAncestorVictoryEvents: Array.isArray(next.v12AncestorVictoryEvents),
     });
+    if (Array.isArray(next.v12AncestorVictoryEvents)) {
+      next.v12AncestorVictoryEvents = sanitizeV12AncestorVictoryEvents(
+        next.v12AncestorVictoryEvents
+      );
+    }
   }
 
   if (next.aboveHeavens) {
@@ -493,6 +500,8 @@ export function migrateGameStateModSchema(state: GameState): void {
           codexItems: state.codex?.items,
           researchTransactions: state.v12ResearchTransactions,
           hasExplicitResearchTransactions: Array.isArray(state.v12ResearchTransactions),
+          ancestorVictoryEvents: state.v12AncestorVictoryEvents,
+          hasExplicitAncestorVictoryEvents: Array.isArray(state.v12AncestorVictoryEvents),
         });
       }
       const knownIds = new Set<string>([

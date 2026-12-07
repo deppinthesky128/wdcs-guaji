@@ -84,7 +84,11 @@ import {
   CURRENT_MOD_SCHEMA_VERSION,
   migrateGameStateModSchema,
 } from './modSaveMigration';
-import { cloneVolume12State, syncVolume12Progress } from './volume12System';
+import {
+  cloneVolume12State,
+  sanitizeV12AncestorVictoryEvents,
+  syncVolume12Progress,
+} from './volume12System';
 import {
   decryptSavePayload,
   encryptSavePayload,
@@ -449,6 +453,7 @@ export function createInitialGameState(playerName = '无名少侠', now = Date.n
     seaOfRealms: createInitialSeaOfRealmsState(),
     ultimateAncientLand: createInitialUltimateAncientLandState(),
     v12ResearchTransactions: [],
+    v12AncestorVictoryEvents: [],
     combatBuild: createInitialCombatBuildState(),
     talents: createInitialTalentsState(),
     daoTree: createInitialDaoTreeState(0),
@@ -832,12 +837,21 @@ function parsePlainSaveJsonDetailed(raw: string): ParsedSaveDetailed | ParsedSav
                 ? (data.v12ResearchTransactions as GameState['v12ResearchTransactions'])
                 : [],
               hasExplicitResearchTransactions: Array.isArray(data.v12ResearchTransactions),
+              ancestorVictoryEvents: Array.isArray(data.v12AncestorVictoryEvents)
+                ? (data.v12AncestorVictoryEvents as GameState['v12AncestorVictoryEvents'])
+                : undefined,
+              hasExplicitAncestorVictoryEvents: Array.isArray(data.v12AncestorVictoryEvents),
             })
           : undefined,
       v12ResearchTransactions: mergedEnabledMods.perfect_zhetian
         ? (Array.isArray(data.v12ResearchTransactions)
             ? data.v12ResearchTransactions
             : []) as GameState['v12ResearchTransactions']
+        : [],
+      v12AncestorVictoryEvents: mergedEnabledMods.perfect_zhetian
+        ? Array.isArray(data.v12AncestorVictoryEvents)
+          ? sanitizeV12AncestorVictoryEvents(data.v12AncestorVictoryEvents)
+          : undefined
         : [],
       combatBuild: rawCombatBuild
         ? {

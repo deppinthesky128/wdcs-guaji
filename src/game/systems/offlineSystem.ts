@@ -1074,8 +1074,12 @@ export function calculateAndApplyOfflineProgress(
           kills > 0 &&
           !isV12OnlineOnlyEndgameTarget(combatActivity.mapId, monster.id, monster.mapId)
         ) {
+          const offTs = Date.now();
           for (let k = 0; k < Math.min(kills, 10); k++) {
-            recordV12CombatVictory(state, monster.id);
+            recordV12CombatVictory(state, monster.id, offTs, {
+              victoryEventId: `v12_kill_offline_${monster.id}_${offTs}_${state.statsTracker.totalKills}_${k}`,
+              victorySource: 'offline_combat',
+            });
           }
         }
         recordCharacterSideQuestKill(state, monster.id, monster.mapId, kills);
