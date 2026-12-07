@@ -45,6 +45,7 @@ import {
   getEffectiveRealmDisplay,
 } from './systems/volume12System';
 import {
+  testPrepareV12AuthorityEvidenceUpTo,
   testSetV12DaoTraceInsight as setV12DaoTraceInsight,
   testSetV12ResearchTrackProgress as setV12ResearchTrackProgress,
 } from './testHelpers/v12TestHelpers';
@@ -186,6 +187,7 @@ describe('Stage XII-REALM-IMPLEMENT-01-B2: R29 Breakthrough, M_panel, V11 Anti-C
     setV12ResearchTrackProgress(state, 'consciousness', 78);
     setV12ResearchTrackProgress(state, 'primordial', 80);
     setV12ResearchTrackProgress(state, 'revival', 79);
+    testPrepareV12AuthorityEvidenceUpTo(state, 'P9', { preserveExistingResearchAndDao: true });
 
     const visitedTargets: string[] = [];
     for (let step = 0; step < 12; step += 1) {
@@ -218,6 +220,7 @@ describe('Stage XII-REALM-IMPLEMENT-01-B2: R29 Breakthrough, M_panel, V11 Anti-C
     assert.equal(steadyRes.ok, true);
     assert.equal(steadyRes.targetKey, 'r29_jidao_steady');
 
+    testPrepareV12AuthorityEvidenceUpTo(state, 'P10', { preserveExistingResearchAndDao: true });
     const deepRes = attemptV12R29InternalBreakthrough(state);
     assert.equal(deepRes.ok, true);
     assert.equal(deepRes.targetKey, 'r29_jidao_deep');
@@ -399,6 +402,7 @@ describe('Stage XII-REALM-IMPLEMENT-01-B2: R29 Breakthrough, M_panel, V11 Anti-C
       equipV12Item(sOn, 'weapon', 'eq_v12_t2_ten_fiends_halberd', 'primordial', 10, 3);
       equipV12Item(sOn, 'top', 'eq_v12_t2_fiends_guard_cloak', 'primordial', 10, 3);
       sOn.unlockedMaps.push('xii_m10_grey_fog_border');
+      testPrepareV12AuthorityEvidenceUpTo(sOn, 'P3');
       const dStats = computeDerivedStats(sOn);
       sOn.currentHp = dStats.maxHp;
       sOn.currentQi = dStats.maxQi;
@@ -425,6 +429,7 @@ describe('Stage XII-REALM-IMPLEMENT-01-B2: R29 Breakthrough, M_panel, V11 Anti-C
     bossOn.volume12!.r29InternalTier = 6;
     bossOn.volume12!.r29StageId = 'r29_half_jidao_6';
     bossOn.unlockedMaps.push('xii_m16_jidao_severed_mountain');
+    testPrepareV12AuthorityEvidenceUpTo(bossOn, 'P3');
     equipV12Item(bossOn, 'weapon', 'eq_v12_t3_jidao_origin_sword', 'primordial', 12, 4);
     equipV12Item(bossOn, 'top', 'eq_v12_t3_ancestor_crown_armor', 'primordial', 12, 4);
     bossOn.currentHp = computeDerivedStats(bossOn).maxHp;

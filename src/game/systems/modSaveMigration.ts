@@ -413,6 +413,7 @@ export function migrateModSaveBucket(
     next.volume12 = cloneVolume12State(next.volume12, {
       plotFlags: next.lore?.plotFlags,
       defeatedBosses: safeDefeatedBosses,
+      completedNodes: next.exploration?.completedNodes,
     });
   }
 
@@ -459,6 +460,7 @@ export function migrateGameStateModSchema(state: GameState): void {
         state.volume12 = cloneVolume12State(state.volume12, {
           plotFlags: state.lore?.plotFlags,
           defeatedBosses: state.defeatedBosses,
+          completedNodes: state.exploration?.completedNodes,
         });
       }
       const knownIds = new Set<string>([

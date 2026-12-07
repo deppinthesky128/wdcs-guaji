@@ -80,6 +80,7 @@ import {
 import { VOLUME12_ALTAR_FINAL_MAP_ID } from '../data/volume12WorldData';
 import { evaluateV12CombatMechFactor } from './v12ScalingSystem';
 import {
+  checkV12OperationAuthority,
   isV12Map,
   recordV12CombatVictory,
   settleV12CorruptionExposure,
@@ -186,8 +187,14 @@ export function calculateAndApplyOfflineProgress(
     const currentActionId = state.activity.actionId;
     const action = GATHERING_ACTIONS.find((a) => a.id === currentActionId);
     const gatherTargetMap = MAPS[action?.reqMapId ?? state.currentMapId];
+    const gatherMapIdCheck = action?.reqMapId ?? state.currentMapId;
+    const v12GatherAuth =
+      !isV12Map(gatherMapIdCheck) ||
+      !isModEnabled(state, 'perfect_zhetian') ||
+      checkV12OperationAuthority(state, 'map_travel', gatherMapIdCheck).ok;
     if (
       action &&
+      v12GatherAuth &&
       (!action.modId || isModEnabled(state, action.modId)) &&
       !gatherTargetMap?.restrictedReference &&
       gatherTargetMap?.zoneType !== 'restricted_reference'
@@ -384,10 +391,18 @@ export function calculateAndApplyOfflineProgress(
     const activeAltarFinalLocked =
       combatActivity.mapId === VOLUME12_ALTAR_FINAL_MAP_ID &&
       Boolean(state.volume12?.altarFinalBattle?.active);
+    const v12CombatAuth =
+      isModEnabled(state, 'perfect_zhetian') &&
+      (isV12Map(combatActivity.mapId) || Boolean(monster?.isV12PlateauEntity)) &&
+      monster
+        ? checkV12OperationAuthority(state, 'map_travel', combatActivity.mapId).ok &&
+          checkV12OperationAuthority(state, 'boss_combat', monster.id).ok
+        : true;
     if (
       monster &&
       mapUnlocked &&
       !activeAltarFinalLocked &&
+      v12CombatAuth &&
       !mapDef?.restrictedReference &&
       mapDef?.zoneType !== 'restricted_reference' &&
       !monster.isProjectionOnly &&

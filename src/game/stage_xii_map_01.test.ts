@@ -80,6 +80,7 @@ import {
   triggerAltarFinalBattle,
   useV12PurificationPill,
 } from './systems/volume12System';
+import { testPrepareV12AuthorityEvidenceUpTo } from './testHelpers/v12TestHelpers';
 import { getMapGatedVolumeTab, isModVolumeMenuUnlocked } from './systems/volumeVisibilitySystem';
 
 const originalLocalStorage = (globalThis as { localStorage?: Storage }).localStorage;
@@ -281,6 +282,7 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
     ]) {
       if (!state.unlockedMaps.includes(mid)) state.unlockedMaps.push(mid);
     }
+    testPrepareV12AuthorityEvidenceUpTo(state, 'P6');
 
     state.currentMapId = 'xii_m21_plateau_consciousness_abyss';
     assert.equal(canTravelVolume12Map(state, 'xii_m10_grey_fog_border').ok, true);
@@ -298,6 +300,7 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
     ]) {
       if (!state.unlockedMaps.includes(mid)) state.unlockedMaps.push(mid);
     }
+    testPrepareV12AuthorityEvidenceUpTo(state, 'P9');
 
     // XII-22 non-locking
     state.currentMapId = 'xii_m22_myriad_ancestor_altar_periphery';
@@ -512,6 +515,7 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
     const state = createPreparedV12State('离线在线对齐');
     enterVolume12(state);
     state.unlockedMaps.push('xii_m24_primordial_ultimate_altar');
+    testPrepareV12AuthorityEvidenceUpTo(state, 'P9');
     state.currentMapId = 'xii_m24_primordial_ultimate_altar';
     triggerAltarFinalBattle(state, 'force');
     startCombatActivity(state, 'xii_m24_primordial_ultimate_altar', 'v12_boss_plateau_consciousness', true);
@@ -728,6 +732,7 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
     const state = createPreparedV12State('节点验证');
     enterVolume12(state);
     state.unlockedMaps.push('xii_m13_huang_solitary_battle_ruins');
+    testPrepareV12AuthorityEvidenceUpTo(state, 'P2');
     state.currentMapId = 'xii_m13_huang_solitary_battle_ruins';
     const start = startTimedExploration(state, 'node_v12_m13_huang_solitary_projection', 1000);
     assert.equal(start.ok, true);

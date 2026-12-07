@@ -22,7 +22,7 @@ import {
 import { addItemToInventory, createUid, getItemCount } from './inventorySystem';
 import { getDisplayMap, isModEnabled, isTechniqueActive } from './modSystem';
 import { countXiCivilizationsAtLeastTier, isSafePlainObject } from './aboveHeavensSystem';
-import { settleV12QuestRewards, syncVolume12Progress } from './volume12System';
+import { checkV12OperationAuthority, settleV12QuestRewards, syncVolume12Progress } from './volume12System';
 import {
   addPetXp,
   comparePetXp,
@@ -1044,6 +1044,12 @@ export function getQuestAcceptLockHint(state: GameState, q: QuestDefinition): st
       return '需先解锁对应地图后可接取';
     }
   }
+  if (q.id.startsWith('q_v12_') && isModEnabled(state, 'perfect_zhetian')) {
+    const auth = checkV12OperationAuthority(state, 'quest', q.id);
+    if (!auth.ok) {
+      return auth.reason ?? `权限不足：接取该任务需要 ${auth.requiredLevel}`;
+    }
+  }
   return '';
 }
 
@@ -1051,6 +1057,9 @@ export function canAcceptQuest(state: GameState, questId: string): boolean {
   const q = QUESTS.find((item) => item.id === questId);
   if (!q) return false;
   if (q.modId && !isModEnabled(state, q.modId)) return false;
+  if (q.id.startsWith('q_v12_') && !checkV12OperationAuthority(state, 'quest', q.id).ok) {
+    return false;
+  }
   if (state.quests[q.id]) return false;
   if (q.prereqQuestId && state.quests[q.prereqQuestId]?.status !== 'claimed') {
     return false;
@@ -1217,6 +1226,16 @@ export function interactNpcForQuest(
   }
   if (def.modId && !isModEnabled(state, def.modId)) {
     return { ok: false, advanced: false, message: '该任务所属 Mod 扩展包尚未启用。' };
+  }
+  if (def.id.startsWith('q_v12_')) {
+    const auth = checkV12OperationAuthority(state, 'quest', def.id);
+    if (!auth.ok) {
+      return {
+        ok: false,
+        advanced: false,
+        message: auth.reason ?? `权限不足：推进该任务交互需要 ${auth.requiredLevel}。`,
+      };
+    }
   }
 
   const entry = state.quests[questId];
@@ -1398,6 +1417,12 @@ export function claimQuestReward(
   }
   if (def.modId && !isModEnabled(state, def.modId)) {
     return { ok: false, reason: '该任务所属 Mod 扩展包尚未启用，无法领取奖励。' };
+  }
+  if (def.id.startsWith('q_v12_')) {
+    const auth = checkV12OperationAuthority(state, 'quest', def.id);
+    if (!auth.ok) {
+      return { ok: false, reason: auth.reason ?? `权限不足：结算该任务需要 ${auth.requiredLevel}。` };
+    }
   }
 
   entry.status = 'claimed';

@@ -3789,6 +3789,25 @@ export type Volume12AuthorityLevel =
   | 'P9'
   | 'P10';
 
+/** 第十二卷受 P0–P10 权限保护的核心操作域 */
+export type Volume12AuthorityOperationDomain =
+  | 'map_travel'
+  | 'r29_breakthrough'
+  | 'research_action'
+  | 'exploration_node'
+  | 'puzzle'
+  | 'quest'
+  | 'boss_combat'
+  | 'altar_final';
+
+export interface Volume12AuthorityTransitionRecord {
+  from: Volume12AuthorityLevel;
+  to: Volume12AuthorityLevel;
+  timestamp: number;
+  kind: 'advance' | 'fail_closed_reconcile';
+  reason: string;
+}
+
 export type Volume12ResearchTrackKey = 'consciousness' | 'primordial' | 'revival';
 
 /** 三条原初研究数值进度（各自严格限制在 0..100） */
@@ -3867,6 +3886,8 @@ export interface Volume12State {
   daoTraceSourcesRecorded?: string[];
   /** Batch 1: P0–P10 权威等级 */
   authorityLevel?: Volume12AuthorityLevel;
+  /** Batch 3A2: P0–P10 单向权限跃迁与 Fail-Closed 收敛审计记录 */
+  authorityHistory?: Volume12AuthorityTransitionRecord[];
   /** Batch 1: 三条原初研究数值进度条（各自 0..100） */
   researchProgress?: Volume12ResearchProgress;
   /** Batch 3A1: 已记录的自然研究产出源 ID（去重防重复发放） */

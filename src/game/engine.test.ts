@@ -245,7 +245,13 @@ import {
   VOLUME7_RECIPES,
   VOLUME7_TECHNIQUES,
 } from './data/battlefieldData';
-import { VOLUME12_NODES, VOLUME12_QUESTS } from './data/volume12WorldData';
+import {
+  VOLUME12_MAP_MIN_AUTHORITY,
+  VOLUME12_NODES,
+  VOLUME12_QUESTS,
+} from './data/volume12WorldData';
+import { ensureVolume12State } from './systems/volume12System';
+import { testPrepareV12AuthorityEvidenceUpTo } from './testHelpers/v12TestHelpers';
 import {
   adjustWarMorale,
   computeBattlefieldStatus,
@@ -9157,6 +9163,15 @@ test('Stage 15 Test 193: All V1-V11 (607) + Volume 12 Exploration Nodes Complete
     for (const mid of Object.keys(MAPS)) {
       if (!state.unlockedMaps.includes(mid)) state.unlockedMaps.push(mid);
     }
+    if (node.mapId.startsWith('xii_') || node.id.startsWith('node_v12_')) {
+      state.realmIndex = 29;
+      const v12 = ensureVolume12State(state);
+      if (!v12.enteredAt) v12.enteredAt = 1000;
+      const reqLevel = VOLUME12_MAP_MIN_AUTHORITY[node.mapId] ?? 'P0';
+      if (reqLevel !== 'P0') {
+        testPrepareV12AuthorityEvidenceUpTo(state, reqLevel);
+      }
+    }
     state.currentMapId = node.mapId;
 
     for (const fl of node.requiredFlags ?? []) state.lore.plotFlags.push(fl);
@@ -9267,6 +9282,10 @@ test('Stage 15 Test 194: All V1-V11 (128) + Volume 12 Registered Quests Progress
     state.spiritRoot.awakened = true;
     for (const mid of Object.keys(MAPS)) {
       if (!state.unlockedMaps.includes(mid)) state.unlockedMaps.push(mid);
+    }
+    if (quest.id.startsWith('q_v12_')) {
+      state.realmIndex = 29;
+      testPrepareV12AuthorityEvidenceUpTo(state, 'P10');
     }
     state.quests[quest.id] = {
       questId: quest.id,

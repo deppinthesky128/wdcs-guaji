@@ -4,14 +4,24 @@ import {
   sanitizeValidV12TenFiendIds,
   VOLUME12_ALL_MAP_IDS,
   VOLUME12_ALTAR_FINAL_MAP_ID,
+  VOLUME12_ALTAR_FINAL_MIN_AUTHORITY,
   VOLUME12_ANCESTOR_BOSS_CATEGORY,
   VOLUME12_ANCESTOR_BOSS_IDS,
   VOLUME12_AUTHORITY_LEVELS,
+  VOLUME12_AUTHORITY_ORDER,
+  VOLUME12_AUTHORITY_SPECS,
+  VOLUME12_BOSS_MIN_AUTHORITY,
   VOLUME12_DAO_TRACE_MAX,
   VOLUME12_DAO_TRACE_MIN,
   VOLUME12_DAO_TRACE_REWARD_SOURCES,
   VOLUME12_DAO_TRACE_SOURCE_MAP,
   VOLUME12_LEGACY_RESEARCH_MIGRATION_RULES,
+  VOLUME12_MAP_MIN_AUTHORITY,
+  VOLUME12_NODES,
+  VOLUME12_PUZZLES,
+  VOLUME12_QUESTS,
+  VOLUME12_R29_BREAKTHROUGH_MIN_AUTHORITY,
+  VOLUME12_RESEARCH_ACTION_MIN_AUTHORITY,
   VOLUME12_RESEARCH_MATERIAL_ACTION_MAP,
   VOLUME12_RESEARCH_MATERIAL_ACTIONS,
   VOLUME12_RESEARCH_NATURAL_SOURCE_MAP,
@@ -21,6 +31,7 @@ import {
   VOLUME12_HALF_JIDAO_MAX_LAYER,
   VOLUME12_JIDAO_SUB_STAGES,
   VOLUME12_MAPS,
+  VOLUME12_MONSTERS,
   VOLUME12_R29_CANONICAL_STAGES,
   VOLUME12_R29_INTERNAL_TIERS,
   VOLUME12_R29_STAGE_BREAKTHROUGH_REQS,
@@ -31,6 +42,7 @@ import {
   VOLUME12_XIANDI_INTERNAL_SUBSTAGES,
   VOLUME12_XIANDI_SUBSTAGE_REQS,
   Volume12AnlanEvidenceContext,
+  Volume12AuthoritySpec,
   Volume12R29BreakthroughReqSpec,
   Volume12R29CanonicalStageDef,
   Volume12R29TierConfigEntry,
@@ -48,6 +60,8 @@ import {
   Volume12AltarFinalBattleState,
   Volume12AncestorRecord,
   Volume12AuthorityLevel,
+  Volume12AuthorityOperationDomain,
+  Volume12AuthorityTransitionRecord,
   Volume12BossCategory,
   Volume12EndingType,
   Volume12JidaoSubStage,
@@ -120,6 +134,7 @@ export function createDefaultVolume12State(): Volume12State {
     daoTraceInsight: 0,
     daoTraceSourcesRecorded: [],
     authorityLevel: 'P0',
+    authorityHistory: [],
     researchProgress: {
       consciousnessPct: 0,
       primordialPct: 0,
@@ -200,6 +215,349 @@ export function isValidV12AuthorityLevel(value: unknown): value is Volume12Autho
 
 export function normalizeV12AuthorityLevel(value: unknown): Volume12AuthorityLevel {
   return isValidV12AuthorityLevel(value) ? value : 'P0';
+}
+
+export function getV12AuthorityOrder(level: Volume12AuthorityLevel): number {
+  return VOLUME12_AUTHORITY_ORDER[level] ?? 0;
+}
+
+export function isV12AuthorityAtLeast(
+  current: Volume12AuthorityLevel,
+  required: Volume12AuthorityLevel
+): boolean {
+  return getV12AuthorityOrder(current) >= getV12AuthorityOrder(required);
+}
+
+export interface V12AuthorityEvidenceInput {
+  plotFlags: readonly string[];
+  defeatedBosses: readonly string[];
+  completedNodes: readonly string[];
+  daoTraceInsight: number;
+  daoTraceSourcesRecorded: readonly string[];
+  researchProgress: Volume12ResearchProgress;
+  tenFiendsDefeated: readonly string[];
+  anlanState: Volume12State['anlanState'];
+  sageMarks: readonly string[];
+  ancestorsTracker: Readonly<Record<string, Volume12AncestorRecord>>;
+}
+
+export interface V12AuthorityCheckChecklistItem {
+  label: string;
+  met: boolean;
+  currentText: string;
+  requiredText: string;
+}
+
+export function evaluateV12AuthorityTierEvidence(
+  input: V12AuthorityEvidenceInput,
+  targetLevel: Volume12AuthorityLevel
+): {
+  met: boolean;
+  checklist: V12AuthorityCheckChecklistItem[];
+  unmetReasons: string[];
+} {
+  if (targetLevel === 'P0') {
+    return { met: true, checklist: [], unmetReasons: [] };
+  }
+
+  const flags = input.plotFlags;
+  const bosses = input.defeatedBosses;
+  const nodes = input.completedNodes;
+  const dao = normalizeV12DaoTraceInsight(input.daoTraceInsight);
+  const daoSources = input.daoTraceSourcesRecorded;
+  const rp = input.researchProgress;
+  const fiends = input.tenFiendsDefeated;
+  const anlan = input.anlanState;
+  const sageMarks = input.sageMarks;
+  const suppressedAncestors = VOLUME12_ANCESTOR_BOSS_IDS.filter(
+    (id) => (input.ancestorsTracker[id]?.suppressedCount ?? 0) >= 1
+  ).length;
+
+  const ch1Verified =
+    flags.includes('flag_v12_ch1_channel_complete') &&
+    nodes.includes('node_v12_m03_counterflow_array') &&
+    (bosses.includes('v12_boss_soul_river_emperor') || daoSources.includes('dao_boss_soul_river'));
+  const ch2Verified =
+    flags.includes('flag_v12_ch2_channel_complete') &&
+    nodes.includes('node_v12_m06_duande_counsel') &&
+    (bosses.includes('v12_boss_tomb_coffin_emperor') || daoSources.includes('dao_boss_tomb_coffin'));
+  const ch3Verified =
+    flags.includes('flag_v12_ch3_channel_complete') &&
+    nodes.includes('node_v12_m09_sever_four_chains') &&
+    (bosses.includes('v12_boss_four_poles_emperor') || daoSources.includes('dao_boss_four_poles'));
+
+  const checklist: V12AuthorityCheckChecklistItem[] = [];
+  const unmetReasons: string[] = [];
+
+  const pushReq = (
+    met: boolean,
+    label: string,
+    currentText: string,
+    requiredText: string,
+    reason: string
+  ) => {
+    checklist.push({ label, met, currentText, requiredText });
+    if (!met) unmetReasons.push(reason);
+  };
+
+  switch (targetLevel) {
+    case 'P1': {
+      const doneChannels = (ch1Verified ? 1 : 0) + (ch2Verified ? 1 : 0) + (ch3Verified ? 1 : 0);
+      pushReq(
+        doneChannels >= 1,
+        '任一主通道完整贯通（节点 + 首领 + 主线）',
+        `${doneChannels} 条`,
+        '1 条',
+        '需先完整贯通魂河、天帝葬坑或四极浮土中至少 1 条通道。'
+      );
+      pushReq(dao >= 5, '道痕感悟积累', `${dao}`, '5', `道痕感悟不足（${dao} / 5）。`);
+      break;
+    }
+    case 'P2': {
+      const doneChannels = (ch1Verified ? 1 : 0) + (ch2Verified ? 1 : 0) + (ch3Verified ? 1 : 0);
+      pushReq(
+        doneChannels === 3,
+        '三条主通道全部贯通（三道合流）',
+        `${doneChannels} / 3 条`,
+        '3 / 3 条',
+        `三大主通道尚未全部贯通（${doneChannels} / 3）。`
+      );
+      pushReq(dao >= 15, '道痕感悟积累', `${dao}`, '15', `道痕感悟不足（${dao} / 15）。`);
+      break;
+    }
+    case 'P3': {
+      const ch4Flag = flags.includes('flag_v12_ch4_periphery_complete');
+      const m13Done = nodes.includes('node_v12_m13_huang_solitary_projection');
+      const peripheryBossDone =
+        bosses.includes('v12_boss_periphery_war_emperor') || daoSources.includes('dao_boss_periphery');
+      pushReq(ch4Flag, '第四篇外围主线全通', ch4Flag ? '已达成' : '未达成', '已达成', '需先完成第四篇高原外围全部主线。');
+      pushReq(m13Done, 'XII-13 荒之独战投影印证', m13Done ? '已完成' : '未完成', '已完成', '需先完成 XII-13【荒之独战投影】探索节点。');
+      pushReq(peripheryBossDone, '击败外围终战首领', peripheryBossDone ? '已击败' : '未击败', '已击败', '需先击败【万古终战 · 高原外围战帝】。');
+      pushReq(dao >= 40, '道痕感悟积累', `${dao}`, '40', `道痕感悟不足（${dao} / 40）。`);
+      break;
+    }
+    case 'P4': {
+      const m14Done = nodes.includes('node_v12_m14_isolation_sampling');
+      const m15Done = nodes.includes('node_v12_m15_fiend_dao_analysis');
+      pushReq(
+        fiends.length >= 6,
+        '十凶试锋战绩',
+        `${fiends.length} / 10`,
+        '6 / 10',
+        `十凶击败不足 6 位（当前 ${fiends.length}）。`
+      );
+      pushReq(
+        anlan.xiandiDefeated,
+        '击退一阶段·仙帝安澜',
+        anlan.xiandiDefeated ? '已验证' : '未击破',
+        '已验证',
+        '需在实证战斗中击败【一阶段 · 仙帝安澜】。'
+      );
+      pushReq(
+        m14Done && m15Done,
+        'XII-14 / XII-15 采样与道痕解析节点',
+        `${(m14Done ? 1 : 0) + (m15Done ? 1 : 0)} / 2`,
+        '2 / 2',
+        '需先完成 XII-14 隔离采样与 XII-15 十凶道果解析节点。'
+      );
+      pushReq(dao >= 55, '道痕感悟积累', `${dao}`, '55', `道痕感悟不足（${dao} / 55）。`);
+      break;
+    }
+    case 'P5': {
+      const ch5Done = flags.includes('flag_v12_ch5_buffer_complete');
+      const m17Done = nodes.includes('node_v12_m17_unseal_core_gate');
+      pushReq(
+        fiends.length >= 10,
+        '十凶全数镇压',
+        `${fiends.length} / 10`,
+        '10 / 10',
+        `十凶尚未全数镇压（${fiends.length} / 10）。`
+      );
+      pushReq(
+        anlan.jidaoDefeated,
+        '镇压二阶段·暗雾祭道安澜',
+        anlan.jidaoDefeated ? '已镇压' : '未镇压',
+        '已镇压',
+        '需击败并验证【二阶段 · 暗雾祭道安澜】。'
+      );
+      pushReq(
+        ch5Done && m17Done,
+        '第五篇缓冲贯通与沉眠门户启封',
+        ch5Done && m17Done ? '已贯通' : '未贯通',
+        '已贯通',
+        '需完成 XII-17 启封节点及第五篇全部主线。'
+      );
+      pushReq(dao >= 80, '道痕感悟积累', `${dao}`, '80', `道痕感悟不足（${dao} / 80）。`);
+      break;
+    }
+    case 'P6': {
+      const m18Done = nodes.includes('node_v12_m18_legion_orders_audit');
+      const m19Done = nodes.includes('node_v12_m19_palaces_survey');
+      const coreBossDone =
+        bosses.includes('v12_boss_core_palace_emperor') || daoSources.includes('dao_boss_core_palace');
+      pushReq(
+        m18Done && m19Done,
+        'XII-18 / XII-19 核心外殿探查',
+        `${(m18Done ? 1 : 0) + (m19Done ? 1 : 0)} / 2`,
+        '2 / 2',
+        '需先完成 XII-18 与 XII-19 核心外殿探索节点。'
+      );
+      pushReq(
+        coreBossDone,
+        '击败黑暗古殿镇守首领',
+        coreBossDone ? '已击败' : '未击败',
+        '已击败',
+        '需先击败【黑暗古殿 · 核心仙帝首领】。'
+      );
+      pushReq(dao >= 90, '道痕感悟积累', `${dao}`, '90', `道痕感悟不足（${dao} / 90）。`);
+      break;
+    }
+    case 'P7': {
+      const m20Done = nodes.includes('node_v12_m20_revival_circuit_study');
+      const m21Done = nodes.includes('node_v12_m21_consciousness_spectrum');
+      const ch6Done = flags.includes('flag_v12_ch6_core_complete') && flags.includes('flag_v12_revival_research_done');
+      pushReq(
+        m20Done && m21Done && ch6Done,
+        '第六篇高原核心全通与频谱/回路测绘',
+        m20Done && m21Done && ch6Done ? '已达成' : '未达成',
+        '已达成',
+        '需完成 XII-20 复活回路、XII-21 意识频谱测绘及第六篇全部主线。'
+      );
+      pushReq(
+        rp.consciousnessPct >= 75,
+        '高原意识研究进度',
+        `${rp.consciousnessPct}%`,
+        '75%',
+        `高原意识研究需达到 75%（当前 ${rp.consciousnessPct}%）。`
+      );
+      pushReq(dao >= 103, '道痕感悟积累', `${dao}`, '103', `道痕感悟不足（${dao} / 103）。`);
+      break;
+    }
+    case 'P8': {
+      const m22Done = nodes.includes('node_v12_m22_sage_assembly_altar');
+      pushReq(
+        m22Done,
+        'XII-22 圣贤会盟节点',
+        m22Done ? '已完成' : '未完成',
+        '已完成',
+        '需先完成 XII-22 祭坛外围圣贤会盟节点。'
+      );
+      pushReq(
+        anlan.altarProtectorCleared,
+        '扫清护法安澜投影',
+        anlan.altarProtectorCleared ? '已扫清' : '未扫清',
+        '已扫清',
+        '需先击败【原初护道 · 安澜祭坛化身】。'
+      );
+      pushReq(
+        sageMarks.length >= 6,
+        '六大先贤真实印记',
+        `${sageMarks.length} / 6`,
+        '6 / 6',
+        `须集齐 6 枚合法先贤印记（当前 ${sageMarks.length}）。`
+      );
+      pushReq(dao >= 120, '道痕感悟积累', `${dao}`, '120', `道痕感悟不足（${dao} / 120）。`);
+      break;
+    }
+    case 'P9': {
+      const minPct = Math.min(rp.consciousnessPct, rp.primordialPct, rp.revivalPct);
+      pushReq(
+        suppressedAncestors >= 1,
+        '初镇诡异始祖战绩',
+        `${suppressedAncestors} 尊`,
+        '至少 1 尊',
+        '须在十祖遗忘殿堂中至少压制 1 尊诡异始祖。'
+      );
+      pushReq(
+        minPct >= 75,
+        '三条原初研究齐达 75%',
+        `${minPct.toFixed(1)}%`,
+        '75%',
+        `三条原初研究进度须全部达到 75%（当前最低 ${minPct.toFixed(1)}%）。`
+      );
+      pushReq(dao >= 130, '道痕感悟积累', `${dao}`, '130', `道痕感悟不足（${dao} / 130）。`);
+      break;
+    }
+    case 'P10': {
+      const m23Done = nodes.includes('node_v12_m23_revival_trace_verify');
+      const m24Done = nodes.includes('node_v12_m24_coffin_ash_probe');
+      const minPct = Math.min(rp.consciousnessPct, rp.primordialPct, rp.revivalPct);
+      pushReq(
+        suppressedAncestors >= 10,
+        '十大诡异始祖全部压制',
+        `${suppressedAncestors} / 10 尊`,
+        '10 / 10 尊',
+        `须全部压制十大诡异始祖（当前 ${suppressedAncestors} / 10）。`
+      );
+      pushReq(
+        m23Done && m24Done,
+        'XII-23 / XII-24 核心探索节点',
+        `${(m23Done ? 1 : 0) + (m24Done ? 1 : 0)} / 2`,
+        '2 / 2',
+        '需先完成 XII-23 复生溯源与 XII-24 铜棺余烬探查节点。'
+      );
+      pushReq(
+        minPct >= 90,
+        '三条原初研究齐达 90%',
+        `${minPct.toFixed(1)}%`,
+        '90%',
+        `三条原初研究进度须全部达到 90%（当前最低 ${minPct.toFixed(1)}%）。`
+      );
+      pushReq(dao >= 150, '道痕感悟满盈', `${dao}`, '150', `道痕感悟须达到满值 150（当前 ${dao}）。`);
+      break;
+    }
+  }
+
+  return {
+    met: unmetReasons.length === 0,
+    checklist,
+    unmetReasons,
+  };
+}
+
+export function computeVerifiedV12MaxAuthorityLevel(
+  input: V12AuthorityEvidenceInput,
+  hasExternalEvidence: boolean
+): Volume12AuthorityLevel {
+  if (!hasExternalEvidence) {
+    return 'P0';
+  }
+  let highest: Volume12AuthorityLevel = 'P0';
+  for (let i = 1; i < VOLUME12_AUTHORITY_LEVELS.length; i += 1) {
+    const level = VOLUME12_AUTHORITY_LEVELS[i];
+    const check = evaluateV12AuthorityTierEvidence(input, level);
+    if (!check.met) {
+      break;
+    }
+    highest = level;
+  }
+  return highest;
+}
+
+function reconcileV12AuthorityLevelFromContext(
+  rawLevel: unknown,
+  input: V12AuthorityEvidenceInput,
+  hasExternalEvidence: boolean
+): {
+  level: Volume12AuthorityLevel;
+  reconciled: boolean;
+  fromLevel: Volume12AuthorityLevel;
+  reason?: string;
+} {
+  const normalized = normalizeV12AuthorityLevel(rawLevel);
+  if (normalized === 'P0') {
+    return { level: 'P0', reconciled: false, fromLevel: 'P0' };
+  }
+  const verifiedMax = computeVerifiedV12MaxAuthorityLevel(input, hasExternalEvidence);
+  if (getV12AuthorityOrder(normalized) > getV12AuthorityOrder(verifiedMax)) {
+    return {
+      level: verifiedMax,
+      reconciled: true,
+      fromLevel: normalized,
+      reason: `[权能校验] 检测到缺少连续实证的高阶权能 ${normalized}（当前仅可核验至 ${verifiedMax}），已执行 Fail-Closed 安全收敛。`,
+    };
+  }
+  return { level: normalized, reconciled: false, fromLevel: normalized };
 }
 
 function resolveCanonicalStageDef(
@@ -421,17 +779,75 @@ export function cloneVolume12State(
       ]
     : [V12_ALTAR_NODE_MAX_HP, V12_ALTAR_NODE_MAX_HP, V12_ALTAR_NODE_MAX_HP, V12_ALTAR_NODE_MAX_HP];
 
+  const daoTraceInsight = normalizeV12DaoTraceInsight(src.daoTraceInsight);
+  const daoTraceSourcesRecorded = Array.isArray(src.daoTraceSourcesRecorded)
+    ? Array.from(new Set(src.daoTraceSourcesRecorded.filter((x) => typeof x === 'string')))
+    : [];
+  const verifiedAnlan = resolveVerifiedV12AnlanState(src.anlanState, evidence);
+  const tenFiendsDefeated = sanitizeValidV12TenFiendIds(src.tenFiendsDefeated);
+  const sageMarks = sanitizeValidV12SageMarks(src.sageMarks);
+
+  const authorityHistory: Volume12AuthorityTransitionRecord[] = Array.isArray(src.authorityHistory)
+    ? src.authorityHistory
+        .filter(
+          (entry): entry is Volume12AuthorityTransitionRecord =>
+            Boolean(entry) &&
+            typeof entry === 'object' &&
+            isValidV12AuthorityLevel(entry.from) &&
+            isValidV12AuthorityLevel(entry.to) &&
+            typeof entry.timestamp === 'number' &&
+            Number.isFinite(entry.timestamp) &&
+            (entry.kind === 'advance' || entry.kind === 'fail_closed_reconcile') &&
+            typeof entry.reason === 'string'
+        )
+        .slice(-40)
+        .map((entry) => ({ ...entry }))
+    : [];
+
+  const logs = Array.isArray(src.logs) ? src.logs.slice(0, 60).map((l) => ({ ...l })) : [];
+  const authReconcile = reconcileV12AuthorityLevelFromContext(
+    src.authorityLevel,
+    {
+      plotFlags: Array.isArray(evidence?.plotFlags) ? evidence.plotFlags : [],
+      defeatedBosses: Array.isArray(evidence?.defeatedBosses) ? evidence.defeatedBosses : [],
+      completedNodes: Array.isArray(evidence?.completedNodes) ? evidence.completedNodes : [],
+      daoTraceInsight,
+      daoTraceSourcesRecorded,
+      researchProgress,
+      tenFiendsDefeated,
+      anlanState: verifiedAnlan,
+      sageMarks,
+      ancestorsTracker,
+    },
+    Boolean(evidence)
+  );
+  if (authReconcile.reconciled && authReconcile.reason) {
+    const now = Date.now();
+    authorityHistory.push({
+      from: authReconcile.fromLevel,
+      to: authReconcile.level,
+      timestamp: now,
+      kind: 'fail_closed_reconcile',
+      reason: authReconcile.reason,
+    });
+    logs.unshift({
+      id: `v12_auth_reconcile_${now}`,
+      timestamp: now,
+      message: authReconcile.reason,
+    });
+    if (logs.length > 60) logs.length = 60;
+  }
+
   return {
     enteredAt: typeof src.enteredAt === 'number' && Number.isFinite(src.enteredAt) ? src.enteredAt : null,
     r29InternalTier,
     r29StageId: stageDef.id,
     xiandiInternalSubStage,
     jidaoSubStage,
-    daoTraceInsight: normalizeV12DaoTraceInsight(src.daoTraceInsight),
-    daoTraceSourcesRecorded: Array.isArray(src.daoTraceSourcesRecorded)
-      ? Array.from(new Set(src.daoTraceSourcesRecorded.filter((x) => typeof x === 'string')))
-      : [],
-    authorityLevel: normalizeV12AuthorityLevel(src.authorityLevel),
+    daoTraceInsight,
+    daoTraceSourcesRecorded,
+    authorityLevel: authReconcile.level,
+    authorityHistory,
     researchProgress,
     researchSourcesRecorded,
     researchActionCounts,
@@ -457,8 +873,8 @@ export function cloneVolume12State(
         ? Array.from(new Set(src.primordialResearch.studiedNodes.filter((x) => typeof x === 'string')))
         : [],
     },
-    anlanState: resolveVerifiedV12AnlanState(src.anlanState, evidence),
-    tenFiendsDefeated: sanitizeValidV12TenFiendIds(src.tenFiendsDefeated),
+    anlanState: verifiedAnlan,
+    tenFiendsDefeated,
     ancestorsTracker,
     altarFinalBattle: {
       active: Boolean(rawBattle?.active),
@@ -488,7 +904,7 @@ export function cloneVolume12State(
     copperCoffinLordUnlockMode: 'or_beyond_jidao_or_v12_true_ending',
     v11BaselineSnapshot,
     v12BossCategoryKills,
-    sageMarks: sanitizeValidV12SageMarks(src.sageMarks),
+    sageMarks,
     exploredMapIds: Array.isArray(src.exploredMapIds)
       ? Array.from(new Set(src.exploredMapIds.filter((x) => typeof x === 'string')))
       : [],
@@ -501,8 +917,13 @@ export function cloneVolume12State(
       ? Array.from(new Set(src.v12Achievements.filter((x) => typeof x === 'string')))
       : [],
     canonBeyondJidaoAutoBreakBlocked: true,
-    lastActionNote: typeof src.lastActionNote === 'string' ? src.lastActionNote : base.lastActionNote,
-    logs: Array.isArray(src.logs) ? src.logs.slice(0, 60).map((l) => ({ ...l })) : [],
+    lastActionNote:
+      authReconcile.reconciled && authReconcile.reason
+        ? authReconcile.reason
+        : typeof src.lastActionNote === 'string'
+          ? src.lastActionNote
+          : base.lastActionNote,
+    logs,
   };
 }
 
@@ -668,6 +1089,12 @@ export function canTravelVolume12Map(
       ok: false,
       reason: '当前处于【原初终极祭坛】主动开启的独立终局战斗状态，请先执行战局撤退或完成破源。',
     };
+  }
+  if (isV12Map(targetMapId)) {
+    const auth = checkV12OperationAuthority(state, 'map_travel', targetMapId);
+    if (!auth.ok) {
+      return { ok: false, reason: auth.reason };
+    }
   }
   return { ok: true };
 }
@@ -864,21 +1291,468 @@ export function validateV12AuthorityLevel(value: unknown): {
   return { ok: true, level: value };
 }
 
+/**
+ * 生产环境已封闭直接覆写权威等级的入口（Stage XII-BATCH3-3A2）。
+ * P0–P10 只能经由受控单向状态机 advanceV12AuthorityLevel 随真实世界证据逐级跃迁，严禁跳过或直接设值。
+ */
 export function setV12AuthorityLevel(
   state: GameState,
-  value: unknown
+  _value: unknown,
+  _options?: unknown
 ): { ok: boolean; level: Volume12AuthorityLevel; reason?: string } {
+  void _value;
+  void _options;
   const v12 = ensureVolume12State(state);
-  const check = validateV12AuthorityLevel(value);
-  if (!check.ok || !check.level) {
+  return {
+    ok: false,
+    level: normalizeV12AuthorityLevel(v12.authorityLevel),
+    reason: '生产环境严禁直接设置权威等级 P0–P10，请通过真实世界进度逐级晋升。',
+  };
+}
+
+export function extractV12AuthorityEvidenceFromState(state: GameState): V12AuthorityEvidenceInput {
+  const v12 = state.volume12 ?? createDefaultVolume12State();
+  const rp = v12.researchProgress ?? { consciousnessPct: 0, primordialPct: 0, revivalPct: 0 };
+  const verifiedAnlan = resolveVerifiedV12AnlanState(v12.anlanState, {
+    plotFlags: state.lore?.plotFlags,
+    defeatedBosses: state.defeatedBosses,
+  });
+  return {
+    plotFlags: state.lore?.plotFlags ?? [],
+    defeatedBosses: state.defeatedBosses ?? [],
+    completedNodes: state.exploration?.completedNodes ?? [],
+    daoTraceInsight: normalizeV12DaoTraceInsight(v12.daoTraceInsight),
+    daoTraceSourcesRecorded: v12.daoTraceSourcesRecorded ?? [],
+    researchProgress: {
+      consciousnessPct: normalizeV12ResearchPct(rp.consciousnessPct),
+      primordialPct: normalizeV12ResearchPct(rp.primordialPct),
+      revivalPct: normalizeV12ResearchPct(rp.revivalPct),
+      ...(rp.lockedBeforeJidaoPctFloor !== undefined
+        ? { lockedBeforeJidaoPctFloor: normalizeV12ResearchPct(rp.lockedBeforeJidaoPctFloor) }
+        : {}),
+    },
+    tenFiendsDefeated: sanitizeValidV12TenFiendIds(v12.tenFiendsDefeated),
+    anlanState: verifiedAnlan,
+    sageMarks: sanitizeValidV12SageMarks(v12.sageMarks),
+    ancestorsTracker: v12.ancestorsTracker ?? {},
+  };
+}
+
+/**
+ * 权威完整性收敛（Fail-Closed）：
+ * 若当前存档或内存状态的 authorityLevel 超出了真实世界连续实证所能支持的最大等级，
+ * 则立即向下回退收敛并保留可审计记录，绝不允许无证据越级权限生效。
+ */
+export function reconcileV12AuthorityProgress(
+  state: GameState,
+  now = Date.now()
+): {
+  reconciled: boolean;
+  fromLevel: Volume12AuthorityLevel;
+  currentLevel: Volume12AuthorityLevel;
+  reason?: string;
+} {
+  const v12 = ensureVolume12State(state);
+  const res = reconcileV12AuthorityLevelFromContext(
+    v12.authorityLevel,
+    extractV12AuthorityEvidenceFromState(state),
+    true
+  );
+  if (res.reconciled && res.reason) {
+    v12.authorityLevel = res.level;
+    if (!Array.isArray(v12.authorityHistory)) {
+      v12.authorityHistory = [];
+    }
+    v12.authorityHistory.push({
+      from: res.fromLevel,
+      to: res.level,
+      timestamp: now,
+      kind: 'fail_closed_reconcile',
+      reason: res.reason,
+    });
+    pushV12Log(state, res.reason, now);
     return {
-      ok: false,
-      level: normalizeV12AuthorityLevel(v12.authorityLevel),
-      reason: check.reason,
+      reconciled: true,
+      fromLevel: res.fromLevel,
+      currentLevel: res.level,
+      reason: res.reason,
     };
   }
-  v12.authorityLevel = check.level;
-  return { ok: true, level: check.level };
+  v12.authorityLevel = res.level;
+  return {
+    reconciled: false,
+    fromLevel: res.fromLevel,
+    currentLevel: res.level,
+  };
+}
+
+export interface Volume12NextAuthorityCheck {
+  currentLevel: Volume12AuthorityLevel;
+  nextLevel: Volume12AuthorityLevel | null;
+  nextSpec: Volume12AuthoritySpec | null;
+  canAdvance: boolean;
+  isMaxLevel: boolean;
+  checklist: V12AuthorityCheckChecklistItem[];
+  unmetReasons: string[];
+}
+
+export function checkV12NextAuthorityUnlock(state: GameState): Volume12NextAuthorityCheck {
+  const currentLevel = normalizeV12AuthorityLevel(state.volume12?.authorityLevel);
+  const curOrder = getV12AuthorityOrder(currentLevel);
+  if (curOrder >= VOLUME12_AUTHORITY_LEVELS.length - 1) {
+    return {
+      currentLevel: 'P10',
+      nextLevel: null,
+      nextSpec: null,
+      canAdvance: false,
+      isMaxLevel: true,
+      checklist: [],
+      unmetReasons: [],
+    };
+  }
+
+  const nextLevel = VOLUME12_AUTHORITY_LEVELS[curOrder + 1];
+  const nextSpec = VOLUME12_AUTHORITY_SPECS[nextLevel];
+
+  if (!isModEnabled(state, 'perfect_zhetian') || state.realmIndex !== 29 || !state.volume12?.enteredAt) {
+    return {
+      currentLevel,
+      nextLevel,
+      nextSpec,
+      canAdvance: false,
+      isMaxLevel: false,
+      checklist: [],
+      unmetReasons: [VOLUME12_AUTHORITY_SPECS.P0.denialReason],
+    };
+  }
+
+  const verifiedCheck = evaluateV12AuthorityTierEvidence(
+    extractV12AuthorityEvidenceFromState(state),
+    nextLevel
+  );
+  return {
+    currentLevel,
+    nextLevel,
+    nextSpec,
+    canAdvance: verifiedCheck.met,
+    isMaxLevel: false,
+    checklist: verifiedCheck.checklist,
+    unmetReasons: verifiedCheck.unmetReasons,
+  };
+}
+
+export interface Volume12AdvanceAuthorityResult {
+  ok: boolean;
+  advanced: boolean;
+  previousLevel: Volume12AuthorityLevel;
+  currentLevel: Volume12AuthorityLevel;
+  nextLevel: Volume12AuthorityLevel | null;
+  unmetReasons: string[];
+  message: string;
+}
+
+/**
+ * 单向权能状态机推进接口：
+ * - 严格从 P0 -> P1 -> ... -> P10 每次最多 +1 级（禁止跳级、降级与直接指定目标）
+ * - 达 P10 后保持幂等
+ */
+export function advanceV12AuthorityLevel(
+  state: GameState,
+  options?: { now?: number }
+): Volume12AdvanceAuthorityResult {
+  const v12 = ensureVolume12State(state);
+  const now = typeof options?.now === 'number' && Number.isFinite(options.now) ? options.now : Date.now();
+  const currentLevel = normalizeV12AuthorityLevel(v12.authorityLevel);
+
+  // Reject arbitrary options attempting to force/skip targetLevel at runtime
+  if (options && typeof options === 'object' && 'targetLevel' in options) {
+    return {
+      ok: false,
+      advanced: false,
+      previousLevel: currentLevel,
+      currentLevel,
+      nextLevel:
+        getV12AuthorityOrder(currentLevel) < VOLUME12_AUTHORITY_LEVELS.length - 1
+          ? VOLUME12_AUTHORITY_LEVELS[getV12AuthorityOrder(currentLevel) + 1]
+          : null,
+      unmetReasons: ['权能状态机严格限制单向 +1 步推进，禁止指定跳过或回退等级。'],
+      message: '权能状态机严格限制单向 +1 步推进，禁止指定跳过或回退等级。',
+    };
+  }
+
+  if (!isModEnabled(state, 'perfect_zhetian') || state.realmIndex !== 29 || !v12.enteredAt) {
+    return {
+      ok: false,
+      advanced: false,
+      previousLevel: currentLevel,
+      currentLevel,
+      nextLevel: 'P1',
+      unmetReasons: [VOLUME12_AUTHORITY_SPECS.P0.denialReason],
+      message: VOLUME12_AUTHORITY_SPECS.P0.denialReason,
+    };
+  }
+
+  reconcileV12AuthorityProgress(state, now);
+  const verifiedCur = normalizeV12AuthorityLevel(v12.authorityLevel);
+  const check = checkV12NextAuthorityUnlock(state);
+
+  if (check.isMaxLevel || verifiedCur === 'P10') {
+    const maxSpec = VOLUME12_AUTHORITY_SPECS.P10;
+    return {
+      ok: true,
+      advanced: false,
+      previousLevel: verifiedCur,
+      currentLevel: 'P10',
+      nextLevel: null,
+      unmetReasons: [],
+      message: `已达最高权能等级【${maxSpec.code} · ${maxSpec.title}】，状态保持幂等。`,
+    };
+  }
+
+  if (!check.canAdvance || !check.nextLevel || !check.nextSpec) {
+    return {
+      ok: false,
+      advanced: false,
+      previousLevel: verifiedCur,
+      currentLevel: verifiedCur,
+      nextLevel: check.nextLevel,
+      unmetReasons: check.unmetReasons,
+      message: check.unmetReasons[0] ?? check.nextSpec?.denialReason ?? '暂未满足下一权能解锁条件。',
+    };
+  }
+
+  const nextLevel = check.nextLevel;
+  const spec = check.nextSpec;
+  v12.authorityLevel = nextLevel;
+  if (!Array.isArray(v12.authorityHistory)) {
+    v12.authorityHistory = [];
+  }
+  const msg = `【高原权能晋升】${verifiedCur} -> ${nextLevel}（${spec.title}）：${spec.summary}`;
+  v12.authorityHistory.push({
+    from: verifiedCur,
+    to: nextLevel,
+    timestamp: now,
+    kind: 'advance',
+    reason: msg,
+  });
+  pushV12Log(state, msg, now);
+
+  const followingOrder = getV12AuthorityOrder(nextLevel) + 1;
+  const followingLevel =
+    followingOrder < VOLUME12_AUTHORITY_LEVELS.length ? VOLUME12_AUTHORITY_LEVELS[followingOrder] : null;
+
+  return {
+    ok: true,
+    advanced: true,
+    previousLevel: verifiedCur,
+    currentLevel: nextLevel,
+    nextLevel: followingLevel,
+    unmetReasons: [],
+    message: msg,
+  };
+}
+
+function tryAdvanceV12AuthorityStep(state: GameState, now = Date.now()): boolean {
+  if (!isModEnabled(state, 'perfect_zhetian') || state.realmIndex !== 29 || !state.volume12?.enteredAt) {
+    return false;
+  }
+  const res = advanceV12AuthorityLevel(state, { now });
+  return res.ok && res.advanced;
+}
+
+export interface Volume12OperationAuthorityResult {
+  ok: boolean;
+  domain: Volume12AuthorityOperationDomain;
+  targetId?: string;
+  currentLevel: Volume12AuthorityLevel;
+  requiredLevel: Volume12AuthorityLevel;
+  reason?: string;
+}
+
+export function getRequiredV12AuthorityForOperation(
+  domain: Volume12AuthorityOperationDomain,
+  targetId?: string
+): Volume12AuthorityLevel {
+  switch (domain) {
+    case 'map_travel': {
+      if (!targetId) return 'P10';
+      return VOLUME12_MAP_MIN_AUTHORITY[targetId] ?? (targetId.startsWith('xii_') ? 'P10' : 'P0');
+    }
+    case 'r29_breakthrough': {
+      if (!targetId) return 'P10';
+      return VOLUME12_R29_BREAKTHROUGH_MIN_AUTHORITY[targetId] ?? 'P10';
+    }
+    case 'research_action': {
+      if (!targetId) return 'P10';
+      return VOLUME12_RESEARCH_ACTION_MIN_AUTHORITY[targetId] ?? 'P10';
+    }
+    case 'exploration_node': {
+      if (!targetId) return 'P10';
+      const node = VOLUME12_NODES.find((n) => n.id === targetId);
+      if (!node) return targetId.startsWith('node_v12_') ? 'P10' : 'P0';
+      return VOLUME12_MAP_MIN_AUTHORITY[node.mapId] ?? 'P10';
+    }
+    case 'puzzle': {
+      if (!targetId) return 'P10';
+      const puz = VOLUME12_PUZZLES[targetId];
+      if (!puz) return targetId.startsWith('puz_v12_') ? 'P10' : 'P0';
+      return VOLUME12_MAP_MIN_AUTHORITY[puz.mapId] ?? 'P10';
+    }
+    case 'quest': {
+      if (!targetId) return 'P10';
+      const q = VOLUME12_QUESTS.find((item) => item.id === targetId);
+      if (!q) return targetId.startsWith('q_v12_') ? 'P10' : 'P0';
+      if (q.requiredMapId && VOLUME12_MAP_MIN_AUTHORITY[q.requiredMapId]) {
+        return VOLUME12_MAP_MIN_AUTHORITY[q.requiredMapId];
+      }
+      return 'P0';
+    }
+    case 'boss_combat': {
+      if (!targetId) return 'P10';
+      if (VOLUME12_BOSS_MIN_AUTHORITY[targetId]) {
+        return VOLUME12_BOSS_MIN_AUTHORITY[targetId];
+      }
+      const mon = VOLUME12_MONSTERS[targetId];
+      if (mon) {
+        return VOLUME12_MAP_MIN_AUTHORITY[mon.mapId] ?? 'P10';
+      }
+      return targetId.startsWith('v12_') ? 'P10' : 'P0';
+    }
+    case 'altar_final':
+      return VOLUME12_ALTAR_FINAL_MIN_AUTHORITY;
+  }
+}
+
+/**
+ * 第十二卷执行层集中鉴权入口（Fail-Closed）：
+ * 统一用于地图切换、R29内部突破、研究动作、探索节点/谜题、第十二卷任务、首领战斗及 XII-24 终局祭坛预留接口。
+ */
+export function checkV12OperationAuthority(
+  state: GameState,
+  domain: Volume12AuthorityOperationDomain,
+  targetId?: string
+): Volume12OperationAuthorityResult {
+  const requiredLevel = getRequiredV12AuthorityForOperation(domain, targetId);
+  const rawCur = normalizeV12AuthorityLevel(state.volume12?.authorityLevel);
+
+  if (!isModEnabled(state, 'perfect_zhetian') || state.realmIndex < 29 || !state.volume12?.enteredAt) {
+    return {
+      ok: false,
+      domain,
+      targetId,
+      currentLevel: rawCur,
+      requiredLevel,
+      reason: VOLUME12_AUTHORITY_SPECS.P0.denialReason,
+    };
+  }
+
+  // Verify against continuous world evidence so spoofed in-memory high level cannot bypass gates
+  const verifiedMax = computeVerifiedV12MaxAuthorityLevel(
+    extractV12AuthorityEvidenceFromState(state),
+    true
+  );
+  const effectiveLevel =
+    getV12AuthorityOrder(rawCur) > getV12AuthorityOrder(verifiedMax) ? verifiedMax : rawCur;
+
+  if (!isV12AuthorityAtLeast(effectiveLevel, requiredLevel)) {
+    const reqSpec = VOLUME12_AUTHORITY_SPECS[requiredLevel];
+    return {
+      ok: false,
+      domain,
+      targetId,
+      currentLevel: effectiveLevel,
+      requiredLevel,
+      reason: `${reqSpec.denialReason}（当前权能 ${effectiveLevel}，操作要求 ${requiredLevel}）`,
+    };
+  }
+
+  return {
+    ok: true,
+    domain,
+    targetId,
+    currentLevel: effectiveLevel,
+    requiredLevel,
+  };
+}
+
+/**
+ * 为后续 XII-24 终极祭坛系统（Batch 4）预留的高权限查询接口（不提前实现 11 条件破除状态机）。
+ */
+export function checkV12AltarAuthority(state: GameState): Volume12OperationAuthorityResult {
+  return checkV12OperationAuthority(state, 'altar_final', VOLUME12_ALTAR_FINAL_MAP_ID);
+}
+
+export interface Volume12AuthorityTierSummary extends Volume12AuthoritySpec {
+  unlocked: boolean;
+  isCurrent: boolean;
+  isNextTarget: boolean;
+}
+
+export interface Volume12AuthorityOverview {
+  currentLevel: Volume12AuthorityLevel;
+  effectiveVerifiedLevel: Volume12AuthorityLevel;
+  currentSpec: Volume12AuthoritySpec;
+  nextCheck: Volume12NextAuthorityCheck;
+  tiers: Volume12AuthorityTierSummary[];
+  restrictedOperations: {
+    label: string;
+    domain: Volume12AuthorityOperationDomain;
+    targetId: string;
+    requiredLevel: Volume12AuthorityLevel;
+    permitted: boolean;
+    reason?: string;
+  }[];
+}
+
+export function getV12AuthorityOverview(state: GameState): Volume12AuthorityOverview {
+  const rawLevel = normalizeV12AuthorityLevel(state.volume12?.authorityLevel);
+  const vMax = computeVerifiedV12MaxAuthorityLevel(
+    extractV12AuthorityEvidenceFromState(state),
+    Boolean(isModEnabled(state, 'perfect_zhetian') && state.volume12?.enteredAt)
+  );
+  const effectiveVerifiedLevel =
+    getV12AuthorityOrder(rawLevel) > getV12AuthorityOrder(vMax) ? vMax : rawLevel;
+  const effectiveOrder = getV12AuthorityOrder(effectiveVerifiedLevel);
+  const nextCheck = checkV12NextAuthorityUnlock(state);
+
+  const tiers: Volume12AuthorityTierSummary[] = VOLUME12_AUTHORITY_LEVELS.map((lvl) => {
+    const spec = VOLUME12_AUTHORITY_SPECS[lvl];
+    return {
+      ...spec,
+      unlocked: effectiveOrder >= spec.order && Boolean(state.volume12?.enteredAt),
+      isCurrent: effectiveVerifiedLevel === lvl && Boolean(state.volume12?.enteredAt),
+      isNextTarget: nextCheck.nextLevel === lvl,
+    };
+  });
+
+  const restrictedProbes: { label: string; domain: Volume12AuthorityOperationDomain; targetId: string }[] = [
+    { label: '高原外围通行（XII-10）', domain: 'map_travel', targetId: 'xii_m10_grey_fog_border' },
+    { label: '高密度 L2 原初样本解析', domain: 'research_action', targetId: 'act_res_pri_l2_analysis' },
+    { label: '古地府轮回源室与解谜（XII-H04）', domain: 'map_travel', targetId: 'xii_h04_samsara_source_chamber' },
+    { label: '深阶研究合成（L2/意识/复活终裁）', domain: 'research_action', targetId: 'act_res_con_final_synthesis' },
+    { label: '终极祭坛准入（XII-24）', domain: 'map_travel', targetId: 'xii_m24_primordial_ultimate_altar' },
+    { label: 'R29 最高阶突破（祭道深耕）', domain: 'r29_breakthrough', targetId: 'r29_jidao_deep' },
+    { label: 'XII-24 终极祭坛破源权限接口', domain: 'altar_final', targetId: VOLUME12_ALTAR_FINAL_MAP_ID },
+  ];
+
+  const restrictedOperations = restrictedProbes.map((probe) => {
+    const chk = checkV12OperationAuthority(state, probe.domain, probe.targetId);
+    return {
+      ...probe,
+      requiredLevel: chk.requiredLevel,
+      permitted: chk.ok,
+      reason: chk.reason,
+    };
+  });
+
+  return {
+    currentLevel: rawLevel,
+    effectiveVerifiedLevel,
+    currentSpec: VOLUME12_AUTHORITY_SPECS[effectiveVerifiedLevel],
+    nextCheck,
+    tiers,
+    restrictedOperations,
+  };
 }
 
 export function isV12EndingIrreversible(ending: Volume12EndingType): boolean {
@@ -1292,6 +2166,20 @@ export function checkV12R29InternalBreakthrough(
     if (!met) {
       unmetReasons.push(`三条原初研究进度须全部达到 ${req.minAllResearchPct}%（当前最低 ${minPct.toFixed(1)}%）`);
     }
+  }
+
+  // 13. Authority Gate (Batch 3A2: P0-P10 Fail-Closed Enforcement)
+  const r29Auth = checkV12OperationAuthority(state, 'r29_breakthrough', target.targetKey ?? '');
+  checklist.push({
+    label: '高原权能等级',
+    met: r29Auth.ok,
+    currentText: r29Auth.currentLevel,
+    requiredText: r29Auth.requiredLevel,
+  });
+  if (!r29Auth.ok) {
+    unmetReasons.push(
+      r29Auth.reason ?? `权限不足：该阶段突破须先取得【${r29Auth.requiredLevel}】权能。`
+    );
   }
 
   return {
@@ -1853,6 +2741,7 @@ export function syncVolume12Progress(state: GameState): void {
     }
   }
   syncV12ResearchDualSource(state);
+  reconcileV12AuthorityProgress(state);
 
   v12.canonBeyondJidaoAutoBreakBlocked = true;
 }
@@ -2211,6 +3100,17 @@ export function getV12ResearchActionStatus(
       reason: '需先启用《完美遮天》Mod 并踏入第十二卷。',
     };
   }
+  const auth = checkV12OperationAuthority(state, 'research_action', actionId);
+  if (!auth.ok) {
+    return {
+      action,
+      usedRuns,
+      remainingRuns,
+      canExecute: false,
+      missingItems,
+      reason: auth.reason ?? `权限不足，执行该研究动作需要 ${auth.requiredLevel}。`,
+    };
+  }
   if (remainingRuns <= 0) {
     return {
       action,
@@ -2377,6 +3277,7 @@ export function advanceV12ResearchTrack(
   v12.primordialResearch.l2HighDensitySamples = getItemCount(state, 'mat_v12_primordial_l2_sample');
 
   syncV12ResearchDualSource(state);
+  tryAdvanceV12AuthorityStep(state, now);
 
   const trackLabel =
     action.track === 'consciousness'
@@ -2471,6 +3372,7 @@ export function settleV12ExplorationRewards(
       }
     }
   }
+  tryAdvanceV12AuthorityStep(state);
   return parts;
 }
 
@@ -2499,6 +3401,17 @@ export function settleV12QuestRewards(state: GameState, questId: string): string
       }
     }
   }
+  const flags = state.lore?.plotFlags ?? [];
+  if (flags.includes('flag_v12_ch1_channel_complete')) {
+    recordV12DaoTraceSource(state, 'dao_ch1_complete');
+  }
+  if (flags.includes('flag_v12_ch2_channel_complete')) {
+    recordV12DaoTraceSource(state, 'dao_ch2_complete');
+  }
+  if (flags.includes('flag_v12_ch3_channel_complete')) {
+    recordV12DaoTraceSource(state, 'dao_ch3_complete');
+  }
+  tryAdvanceV12AuthorityStep(state);
   return parts;
 }
 
@@ -2524,4 +3437,5 @@ function settleV12BossVictoryRewards(
       }
     }
   }
+  tryAdvanceV12AuthorityStep(state, now);
 }

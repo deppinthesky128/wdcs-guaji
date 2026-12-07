@@ -4687,3 +4687,292 @@ export const VOLUME12_LEGACY_RESEARCH_MIGRATION_RULES: readonly Volume12LegacyRe
     note: '旧档已完成 XII-14 隔离采样，迁移原初本质最低合理进度 15%',
   },
 ] as const;
+
+// =========================================================================
+// 13. Batch 3A2: P0–P10 权能等级定义表与受保护操作矩阵
+// =========================================================================
+
+export interface Volume12AuthoritySpec {
+  level: Volume12AuthorityLevel;
+  order: number;
+  code: Volume12AuthorityLevel;
+  title: string;
+  summary: string;
+  grantedCapabilities: readonly string[];
+  prerequisiteLevel: Volume12AuthorityLevel | null;
+  evidenceSummary: string;
+  denialReason: string;
+}
+
+export const VOLUME12_AUTHORITY_ORDER: Readonly<Record<Volume12AuthorityLevel, number>> = {
+  P0: 0,
+  P1: 1,
+  P2: 2,
+  P3: 3,
+  P4: 4,
+  P5: 5,
+  P6: 6,
+  P7: 7,
+  P8: 8,
+  P9: 9,
+  P10: 10,
+} as const;
+
+export const VOLUME12_AUTHORITY_SPECS: Readonly<Record<Volume12AuthorityLevel, Volume12AuthoritySpec>> = {
+  P0: {
+    level: 'P0',
+    order: 0,
+    code: 'P0',
+    title: '基础观测权能',
+    summary: '初抵诡异高原外缘，开放三条并行主通道基础进入、探索与首领讨伐资格。',
+    grantedCapabilities: [
+      '开启第十二卷《诡异高原》',
+      '通行与探索三条并行主通道（XII-01~09）及通道谜题/主线任务',
+      '保持 R29.0 仙帝初踏高原观测态',
+    ],
+    prerequisiteLevel: null,
+    evidenceSummary: '启用《完美遮天》Mod 且达到 R29 仙帝境并正式踏入第十二卷。',
+    denialReason: '需先启用《完美遮天》Mod、登临 R29 仙帝境并正式开启第十二卷。',
+  },
+  P1: {
+    level: 'P1',
+    order: 1,
+    code: 'P1',
+    title: '通道破封权能',
+    summary: '至少彻底贯通一条黑暗通道后授予，解锁仙帝内部沉淀、L1 原初碎片研究与古地府外段通行。',
+    grantedCapabilities: [
+      '执行 R29 内部蜕变：【仙帝三道沉淀】与【仙帝极巅·半步临界】',
+      '执行原初研究主动动作：【原初碎片 L1 析出推演】',
+      '通行与探索古地府浅中层（XII-H01~H03）',
+    ],
+    prerequisiteLevel: 'P0',
+    evidenceSummary: '至少完成 1 条主通道主线并击败对应通道镇守首领，且道痕感悟 ≥ 5。',
+    denialReason: '权限不足（需 P1 通道破封权能）：请先在三条主通道中任一贯通并击败镇守首领、道痕 ≥ 5。',
+  },
+  P2: {
+    level: 'P2',
+    order: 2,
+    code: 'P2',
+    title: '外围越界权能',
+    summary: '三条主通道全数合流后授予，准许越过灰雾边界进入高原外围并冲击半步祭道一重。',
+    grantedCapabilities: [
+      '通行与探索高原外围区域（XII-10~13）及对应主线任务与节点',
+      '执行 R29 内部突破：【半步祭道一重】',
+    ],
+    prerequisiteLevel: 'P1',
+    evidenceSummary: '三条主通道全数贯通且三名镇守首领全部击败，道痕感悟 ≥ 15。',
+    denialReason: '权限不足（需 P2 外围越界权能）：须先贯通魂河/天帝葬坑/四极浮土全部三条通道，道痕 ≥ 15。',
+  },
+  P3: {
+    level: 'P3',
+    order: 3,
+    code: 'P3',
+    title: '古史印证权能',
+    summary: '清查高原外围并见证荒之投影后授予，开放缓冲地带深探、L2 样本分析与半步二/三重突破。',
+    grantedCapabilities: [
+      '通行与探索缓冲地带前段（XII-14~16）及前六名十凶与仙帝态安澜交锋',
+      '执行 R29 内部突破：【半步祭道二重】【半步祭道三重】',
+      '执行原初研究主动动作：【高密度原初样本 L2 解析】',
+    ],
+    prerequisiteLevel: 'P2',
+    evidenceSummary: '完成 XII-13 荒影节点、击败外围战帝首领、完成第四篇外围主线，且道痕感悟 ≥ 40。',
+    denialReason: '权限不足（需 P3 古史印证权能）：须完成高原外围（XII-10~13）全部主线、击败战帝且道痕 ≥ 40。',
+  },
+  P4: {
+    level: 'P4',
+    order: 4,
+    code: 'P4',
+    title: '十凶试锋权能',
+    summary: '连破六凶并击退安澜仙帝态后授予，授权迎战祭道态安澜、启封祖庭门户并冲刺半步四/五重。',
+    grantedCapabilities: [
+      '迎战【暗雾祭道 · 安澜】与剩余十凶，通行 XII-17 祖庭沉眠门户',
+      '执行 R29 内部突破：【半步祭道四重】【半步祭道五重】',
+    ],
+    prerequisiteLevel: 'P3',
+    evidenceSummary: '击败至少 6 位十凶、击退安澜仙帝态、完成 XII-14/15 采样解析节点，且道痕感悟 ≥ 55。',
+    denialReason: '权限不足（需 P4 十凶试锋权能）：须先击败 ≥6 位十凶、击退仙帝态安澜、完成采样分析且道痕 ≥ 55。',
+  },
+  P5: {
+    level: 'P5',
+    order: 5,
+    code: 'P5',
+    title: '轮回调查与核心准入权能',
+    summary: '肃清十凶与祭道安澜后授予，准入高原核心外殿、古地府轮回源室谜题及半步祭道六重。',
+    grantedCapabilities: [
+      '通行与探索古地府轮回源室（XII-H04）、破解古地府档案谜题并讨伐轮回伪主',
+      '执行复活研究主动动作：【古地府残印破译】',
+      '通行与探索高原核心前段（XII-18~19）并执行【半步祭道六重】突破',
+    ],
+    prerequisiteLevel: 'P4',
+    evidenceSummary: '十凶全部肃清（10/10）、击退祭道安澜、完成 XII-17 门户启封，且道痕感悟 ≥ 80。',
+    denialReason: '权限不足（需 P5 轮回调查与核心准入权能）：须完成十凶全部镇压、击退祭道安澜与第五篇缓冲主线。',
+  },
+  P6: {
+    level: 'P6',
+    order: 6,
+    code: 'P6',
+    title: '复活机制解析权能',
+    summary: '攻破核心古殿首领后授予，准入始祖沉眠庭与高原意识深渊并突破至半步祭道七重。',
+    grantedCapabilities: [
+      '通行与探索高原核心深段（XII-20~21）以解析复活回路与高原意识频谱',
+      '执行 R29 内部突破：【半步祭道七重】',
+    ],
+    prerequisiteLevel: 'P5',
+    evidenceSummary: '完成 XII-18/19 核心探查节点、击败核心古殿首领，且道痕感悟 ≥ 90。',
+    denialReason: '权限不足（需 P6 复活机制解析权能）：须完成核心外殿节点探查、击败核心古殿之主且道痕 ≥ 90。',
+  },
+  P7: {
+    level: 'P7',
+    order: 7,
+    code: 'P7',
+    title: '高原意识谱测与祭坛外围权能',
+    summary: '测绘意识频谱并破译复活机制后授予，解锁三条深阶研究合成动作与黑暗祭坛外围通行。',
+    grantedCapabilities: [
+      '执行三路线高阶研究合成动作（原初深阶/复活终裁/高原意识终阶合成）',
+      '通行与探索黑暗祭坛外围（XII-22）并迎战祭坛护法安澜',
+      '执行 R29 内部突破：【半步祭道八重】',
+    ],
+    prerequisiteLevel: 'P6',
+    evidenceSummary: '完成 XII-20/21 核心节点与第六篇主线、高原意识研究 ≥ 75%，且道痕感悟 ≥ 103。',
+    denialReason: '权限不足（需 P7 祭坛外围权能）：须完成核心深段（XII-20/21）测绘、意识研究 ≥ 75% 且道痕 ≥ 103。',
+  },
+  P8: {
+    level: 'P8',
+    order: 8,
+    code: 'P8',
+    title: '六印会盟与十祖殿堂权能',
+    summary: '集齐六大圣贤真印并清扫祭坛护法后授予，开放十祖遗忘殿堂与半步祭道九重极境。',
+    grantedCapabilities: [
+      '通行与探索十祖遗忘殿堂（XII-23）并直面十大始祖',
+      '执行 R29 内部突破：【半步祭道九重】',
+    ],
+    prerequisiteLevel: 'P7',
+    evidenceSummary: '完成 XII-22 圣贤会盟节点、击败护法安澜、集齐 6 枚圣贤印记，且道痕感悟 ≥ 120。',
+    denialReason: '权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。',
+  },
+  P9: {
+    level: 'P9',
+    order: 9,
+    code: 'P9',
+    title: '祭道初阶与终极祭坛准入权能',
+    summary: '研究悉数跨过 75% 且镇压初尊始祖后授予，正式踏入祭道领域并取得终极祭坛准入资格。',
+    grantedCapabilities: [
+      '执行 R29 内部突破：【祭道初成】【祭道稳固】',
+      '通行与探索终极地点【XII-24 原初终极祭坛】并探查铜棺余烬节点',
+    ],
+    prerequisiteLevel: 'P8',
+    evidenceSummary: '至少镇压 1 位十大始祖、三条研究路线均 ≥ 75%，且道痕感悟 ≥ 130。',
+    denialReason: '权限不足（需 P9 终极祭坛准入权能）：须镇压至少 1 位始祖、三项研究均 ≥ 75% 且道痕 ≥ 130。',
+  },
+  P10: {
+    level: 'P10',
+    order: 10,
+    code: 'P10',
+    title: '终极祭坛与破源统御权能',
+    summary: '十祖悉数镇压、道痕满盈 150 且三项研究齐达深阶后授予最高权能，解锁祭道深耕与祭坛破源权限接口。',
+    grantedCapabilities: [
+      '执行 R29 终阶突破：【祭道深耕】',
+      '满足未来【XII-24 原初终极祭坛】最高破源权限查询校验（待 Batch 4 祭坛状态机接入）',
+    ],
+    prerequisiteLevel: 'P9',
+    evidenceSummary: '十位始祖全数镇压、完成 XII-23/24 核心探索、三项研究均 ≥ 90%，且道痕感悟达 150。',
+    denialReason: '权限不足（需 P10 终极破源统御权能）：须十祖全数镇压、完成 XII-23/24 探查、三项研究均 ≥ 90% 且道痕达 150。',
+  },
+} as const;
+
+/** 第十二卷 28 张地图最低通行/交互权限等级 */
+export const VOLUME12_MAP_MIN_AUTHORITY: Readonly<Record<string, Volume12AuthorityLevel>> = {
+  xii_m01_wan_hun_ferry: 'P0',
+  xii_m02_jiu_qu_soul_river: 'P0',
+  xii_m03_counterflow_abyss: 'P0',
+  xii_m04_emperor_burial_waste: 'P0',
+  xii_m05_myriad_emperor_mausoleum: 'P0',
+  xii_m06_black_coffin_sacrifice_cavern: 'P0',
+  xii_m07_east_pole_sunken_star: 'P0',
+  xii_m08_four_poles_broken_plain: 'P0',
+  xii_m09_prison_pillar_abyss: 'P0',
+  xii_h01_netherworld_ancient_gate: 'P1',
+  xii_h02_dead_heavenly_city: 'P1',
+  xii_h03_corpse_transport_passage: 'P1',
+  xii_m10_grey_fog_border: 'P2',
+  xii_m11_eternal_sacrifice_war_plain: 'P2',
+  xii_m12_era_samsara_sea: 'P2',
+  xii_m13_huang_solitary_battle_ruins: 'P2',
+  xii_m14_ominous_infection_plain: 'P3',
+  xii_m15_ten_fiends_corruption_domain: 'P3',
+  xii_m16_jidao_severed_mountain: 'P3',
+  xii_m17_ancestor_slumber_gate: 'P4',
+  xii_h04_samsara_source_chamber: 'P5',
+  xii_m18_myriad_emperor_bastion: 'P5',
+  xii_m19_dark_stone_palaces: 'P5',
+  xii_m20_ancestor_slumber_court: 'P6',
+  xii_m21_plateau_consciousness_abyss: 'P6',
+  xii_m22_myriad_ancestor_altar_periphery: 'P7',
+  xii_m23_ten_ancestor_oblivion_hall: 'P8',
+  xii_m24_primordial_ultimate_altar: 'P9',
+} as const;
+
+/** R29 内部 14 个突破跃迁节点最低权限等级 */
+export const VOLUME12_R29_BREAKTHROUGH_MIN_AUTHORITY: Readonly<Record<string, Volume12AuthorityLevel>> = {
+  xiandi_refined: 'P1',
+  xiandi_peak: 'P1',
+  r29_half_jidao_1: 'P2',
+  r29_half_jidao_2: 'P3',
+  r29_half_jidao_3: 'P3',
+  r29_half_jidao_4: 'P4',
+  r29_half_jidao_5: 'P4',
+  r29_half_jidao_6: 'P5',
+  r29_half_jidao_7: 'P6',
+  r29_half_jidao_8: 'P7',
+  r29_half_jidao_9: 'P8',
+  r29_jidao_initial: 'P9',
+  r29_jidao_steady: 'P9',
+  r29_jidao_deep: 'P10',
+} as const;
+
+/** 第十二卷 6 项主动耗材研究动作最低权限等级 */
+export const VOLUME12_RESEARCH_ACTION_MIN_AUTHORITY: Readonly<Record<string, Volume12AuthorityLevel>> = {
+  act_res_pri_l1_analysis: 'P1',
+  act_res_pri_l2_analysis: 'P3',
+  act_res_rev_seal_analysis: 'P5',
+  act_res_pri_l2_deep_synthesis: 'P7',
+  act_res_rev_final_cut: 'P7',
+  act_res_con_final_synthesis: 'P7',
+} as const;
+
+/** 第十二卷重点首领战最低权威门槛 */
+export const VOLUME12_BOSS_MIN_AUTHORITY: Readonly<Record<string, Volume12AuthorityLevel>> = {
+  v12_boss_soul_river_emperor: 'P0',
+  v12_boss_tomb_coffin_emperor: 'P0',
+  v12_boss_four_poles_emperor: 'P0',
+  v12_boss_periphery_war_emperor: 'P2',
+  v12_boss_fiend_nine_nether: 'P3',
+  v12_boss_fiend_god_stone: 'P3',
+  v12_boss_fiend_horned_ant: 'P3',
+  v12_boss_fiend_kunpeng: 'P3',
+  v12_boss_fiend_true_dragon: 'P3',
+  v12_boss_fiend_heavenly_phoenix: 'P3',
+  v12_boss_anlan_xiandi: 'P3',
+  v12_boss_fiend_qilin: 'P4',
+  v12_boss_fiend_thunder_emperor: 'P4',
+  v12_boss_fiend_gu: 'P4',
+  v12_boss_fiend_nine_leaf_grass: 'P4',
+  v12_boss_anlan_jidao: 'P4',
+  v12_boss_netherworld_sovereign: 'P5',
+  v12_boss_core_palace_emperor: 'P5',
+  v12_boss_anlan_altar_protector: 'P7',
+  v12_boss_ancestor_01_gaoyang: 'P8',
+  v12_boss_ancestor_02_cangyuan: 'P8',
+  v12_boss_ancestor_03_moshu: 'P8',
+  v12_boss_ancestor_04_qijin: 'P8',
+  v12_boss_ancestor_05_huanyou: 'P8',
+  v12_boss_ancestor_06_loushang: 'P8',
+  v12_boss_ancestor_07_mingyan: 'P8',
+  v12_boss_ancestor_08_xue: 'P8',
+  v12_boss_ancestor_09_chaoji: 'P8',
+  v12_boss_ancestor_10_kuihuang: 'P8',
+  v12_boss_plateau_consciousness: 'P9',
+} as const;
+
+export const VOLUME12_ALTAR_FINAL_MIN_AUTHORITY: Volume12AuthorityLevel = 'P10';
+

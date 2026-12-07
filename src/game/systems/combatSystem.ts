@@ -44,7 +44,7 @@ import { getKunpengActiveBonuses, syncTenFiendsProgress } from './tenFiendsSyste
 import { canChallengeXiNamelessProjection, recordV11CombatVictory } from './aboveHeavensSystem';
 import { VOLUME12_ALTAR_FINAL_MAP_ID } from '../data/volume12WorldData';
 import { evaluateV12CombatMechFactor } from './v12ScalingSystem';
-import { recordV12CombatVictory, retreatAltarFinalBattle } from './volume12System';
+import { checkV12OperationAuthority, isV12Map, recordV12CombatVictory, retreatAltarFinalBattle } from './volume12System';
 import {
   applyV11HardMaxHitCap,
   applyV11PhaseDamageCompression,
@@ -274,6 +274,16 @@ export function startCombatActivity(
       ok: false,
       reason: `【${map.name}】为受限参照区域，仅支持外围只读观测，严禁战斗或挂机刷怪！`,
     };
+  }
+  if (isModEnabled(state, 'perfect_zhetian') && (isV12Map(mapId) || monster.isV12PlateauEntity)) {
+    const mapAuth = checkV12OperationAuthority(state, 'map_travel', mapId);
+    if (!mapAuth.ok) {
+      return { ok: false, reason: mapAuth.reason ?? '高原权能不足，无法前往该战区。' };
+    }
+    const bossAuth = checkV12OperationAuthority(state, 'boss_combat', monster.id);
+    if (!bossAuth.ok) {
+      return { ok: false, reason: bossAuth.reason ?? '高原权能不足，无法迎战该目标。' };
+    }
   }
   const avail = checkBossAvailability(state, monster);
   if (!avail.available) {

@@ -57,7 +57,7 @@ import { appendLog, notifyQuestEvent, syncUnlockedMaps } from './questSystem';
 import { computeDerivedStats, computeV11UnamplifiedStatsForExplore } from './statsSystem';
 import { syncTenFiendsProgress } from './tenFiendsSystem';
 import { syncUpperRealmProgress } from './upperRealmSystem';
-import { ensureVolume12State, settleV12ExplorationRewards, syncVolume12Progress } from './volume12System';
+import { checkV12OperationAuthority, ensureVolume12State, settleV12ExplorationRewards, syncVolume12Progress } from './volume12System';
 import { recordRegionalClear } from './virtualGodRealmSystem';
 
 export type PlotFlagDestination =
@@ -441,6 +441,12 @@ export function isNodePrereqMet(
     const rev = isHiddenNodeRevealed(state, node);
     if (!rev.revealed && rev.lockReason) {
       missingReasons.push(rev.lockReason);
+    }
+  }
+  if (node.mapId.startsWith('xii_') && isModEnabled(state, 'perfect_zhetian')) {
+    const auth = checkV12OperationAuthority(state, 'exploration_node', node.id);
+    if (!auth.ok && auth.reason) {
+      missingReasons.push(auth.reason);
     }
   }
 
@@ -1117,6 +1123,12 @@ export function interactNpcForExploration(
   const node = EXPLORATION_NODE_MAP[nodeId];
   const npc = NPCS[npcId];
   if (!node || !npc) return { ok: false, message: '目标节点或 NPC 不存在。' };
+  if (node.mapId.startsWith('xii_')) {
+    const auth = checkV12OperationAuthority(state, 'exploration_node', nodeId);
+    if (!auth.ok) {
+      return { ok: false, message: auth.reason ?? `权限不足：该人物交互需要 ${auth.requiredLevel}。` };
+    }
+  }
 
   if (!state.unlockedMaps.includes(npc.mapId)) {
     return { ok: false, message: '尚未解锁该 NPC 所在地图。' };
@@ -1185,6 +1197,12 @@ export function startTimedExploration(
   const node = EXPLORATION_NODE_MAP[nodeId];
   if (!node || !node.observationDurationSec) {
     return { ok: false, message: '该探索节点不支持计时观摩。' };
+  }
+  if (node.mapId.startsWith('xii_')) {
+    const auth = checkV12OperationAuthority(state, 'exploration_node', nodeId);
+    if (!auth.ok) {
+      return { ok: false, message: auth.reason ?? `权限不足：开启该探索观摩需要 ${auth.requiredLevel}。` };
+    }
   }
   const exp = ensureExplorationState(state);
   if (exp.completedNodes.includes(nodeId)) {
@@ -1453,6 +1471,12 @@ export function investigateExplorationNode(
   }
   const node = EXPLORATION_NODE_MAP[nodeId];
   if (!node) return { ok: false, message: '未找到该探索节点。' };
+  if (node.mapId.startsWith('xii_')) {
+    const auth = checkV12OperationAuthority(state, 'exploration_node', nodeId);
+    if (!auth.ok) {
+      return { ok: false, message: auth.reason ?? `权限不足：调查该节点需要 ${auth.requiredLevel}。` };
+    }
+  }
 
   const exp = ensureExplorationState(state);
   const alreadyDone = exp.completedNodes.includes(nodeId);
@@ -1694,6 +1718,18 @@ export function submitPuzzleAttempt(
   const puz = EXPLORATION_PUZZLES[puzzleId];
   if (!puz) {
     return { ok: false, solved: false, stageAdvanced: false, perfectClear: false, message: '谜题不存在。' };
+  }
+  if (puz.mapId.startsWith('xii_')) {
+    const auth = checkV12OperationAuthority(state, 'puzzle', puzzleId);
+    if (!auth.ok) {
+      return {
+        ok: false,
+        solved: false,
+        stageAdvanced: false,
+        perfectClear: false,
+        message: auth.reason ?? `权限不足：破解该谜题需要 ${auth.requiredLevel}。`,
+      };
+    }
   }
 
   const linkedNode = EXPLORATION_NODES.find((n) => n.puzzleId === puzzleId);

@@ -55,6 +55,8 @@ import {
   validateV12ResearchPct,
 } from './systems/volume12System';
 import {
+  testPrepareV12AuthorityEvidenceUpTo,
+  testSetV12AuthorityLevel,
   testSetV12DaoTraceInsight as setV12DaoTraceInsight,
   testSetV12ResearchTrackProgress as setV12ResearchTrackProgress,
 } from './testHelpers/v12TestHelpers';
@@ -246,18 +248,19 @@ describe('Stage XII-REALM-IMPLEMENT-01-B1: Foundation Data Layer & R29 Internal 
     assert.equal(normalizeV12ResearchPct(150), 100);
     assert.equal(normalizeV12ResearchPct(Number.NaN), 0);
 
-    // P0..P10 authority bounds
+    // P0..P10 authority bounds (production setV12AuthorityLevel locked; fixture uses testSetV12AuthorityLevel)
     assert.equal(VOLUME12_AUTHORITY_LEVELS.length, 11);
+    assert.equal(setV12AuthorityLevel(state, 'P5').ok, false);
     for (const lvl of VOLUME12_AUTHORITY_LEVELS) {
       assert.equal(isValidV12AuthorityLevel(lvl), true);
       assert.equal(validateV12AuthorityLevel(lvl).ok, true);
-      assert.equal(setV12AuthorityLevel(state, lvl).ok, true);
+      assert.equal(testSetV12AuthorityLevel(state, lvl).ok, true);
       assert.equal(state.volume12?.authorityLevel, lvl);
     }
     for (const badAuth of ['P11', 'P-1', 'admin', '', null, 10]) {
       assert.equal(isValidV12AuthorityLevel(badAuth), false);
       assert.equal(validateV12AuthorityLevel(badAuth).ok, false);
-      assert.equal(setV12AuthorityLevel(state, badAuth).ok, false);
+      assert.equal(testSetV12AuthorityLevel(state, badAuth).ok, false);
       assert.equal(normalizeV12AuthorityLevel(badAuth), 'P0');
       assert.equal(state.volume12?.authorityLevel, 'P10');
     }
@@ -334,11 +337,12 @@ describe('Stage XII-REALM-IMPLEMENT-01-B1: Foundation Data Layer & R29 Internal 
     state.volume12!.r29StageId = 'r29_jidao_steady';
     state.volume12!.xiandiInternalSubStage = 'peak';
     setV12DaoTraceInsight(state, 132);
-    setV12AuthorityLevel(state, 'P9');
     setV12ResearchTrackProgress(state, 'consciousness', 88);
     setV12ResearchTrackProgress(state, 'primordial', 79);
     setV12ResearchTrackProgress(state, 'revival', 91);
     state.volume12!.researchProgress!.lockedBeforeJidaoPctFloor = 79;
+    testPrepareV12AuthorityEvidenceUpTo(state, 'P9', { preserveExistingResearchAndDao: true });
+    testSetV12AuthorityLevel(state, 'P9');
     state.volume12!.v11BaselineSnapshot = createV11BaselineSnapshotCompatibility(
       state,
       1000,

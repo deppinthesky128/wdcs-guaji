@@ -1768,7 +1768,8 @@ export default function App() {
       node.requireOnMap &&
       next.unlockedMaps.includes(node.mapId) &&
       next.currentMapId !== node.mapId &&
-      isNodePrereqMet(next, node, { ignoreOnMap: true }).ok
+      isNodePrereqMet(next, node, { ignoreOnMap: true }).ok &&
+      canTravelVolume12Map(next, node.mapId).ok
     ) {
       stopActivityIfLeavingCombatMap(next, node.mapId);
       next.currentMapId = node.mapId;
@@ -1789,7 +1790,12 @@ export default function App() {
   ) => {
     const next = structuredClone(latestStateRef.current);
     const npc = NPCS[npcId];
-    if (npc && next.unlockedMaps.includes(npc.mapId) && next.currentMapId !== npc.mapId) {
+    if (
+      npc &&
+      next.unlockedMaps.includes(npc.mapId) &&
+      next.currentMapId !== npc.mapId &&
+      canTravelVolume12Map(next, npc.mapId).ok
+    ) {
       stopActivityIfLeavingCombatMap(next, npc.mapId);
       next.currentMapId = npc.mapId;
     }
@@ -1806,7 +1812,12 @@ export default function App() {
   const handleTalkQuestNpc = (npcId: string, questId: string) => {
     const next = structuredClone(latestStateRef.current);
     const npc = NPCS[npcId];
-    if (npc && next.unlockedMaps.includes(npc.mapId) && next.currentMapId !== npc.mapId) {
+    if (
+      npc &&
+      next.unlockedMaps.includes(npc.mapId) &&
+      next.currentMapId !== npc.mapId &&
+      canTravelVolume12Map(next, npc.mapId).ok
+    ) {
       stopActivityIfLeavingCombatMap(next, npc.mapId);
       next.currentMapId = npc.mapId;
     }
@@ -1828,7 +1839,8 @@ export default function App() {
       node.requireOnMap &&
       next.unlockedMaps.includes(node.mapId) &&
       next.currentMapId !== node.mapId &&
-      isNodePrereqMet(next, node, { ignoreOnMap: true }).ok
+      isNodePrereqMet(next, node, { ignoreOnMap: true }).ok &&
+      canTravelVolume12Map(next, node.mapId).ok
     ) {
       stopActivityIfLeavingCombatMap(next, node.mapId);
       next.currentMapId = node.mapId;

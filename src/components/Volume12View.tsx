@@ -21,6 +21,7 @@ import {
   evaluateV12PanelMultipliers,
   getCanonicalV12R29StageInfo,
   getEffectiveRealmDisplay,
+  getV12AuthorityOverview,
   getV12CorruptionResistance,
   getV12ResearchActionStatus,
   getV12ResearchTrackStageInfo,
@@ -63,6 +64,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   const canonicalStage = getCanonicalV12R29StageInfo(state);
   const multEval = evaluateV12PanelMultipliers(state);
   const r29Check = checkV12R29InternalBreakthrough(state);
+  const authorityOverview = getV12AuthorityOverview(state);
   const breakdown = computeDerivedStats(state).v12Breakdown;
   const threeChannelsDone = hasAllThreeMainChannelsCompleted(state);
   const resistPct = Math.round(getV12CorruptionResistance(state) * 100);
@@ -512,6 +514,123 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
                 </div>
               );
             })}
+          </div>
+        </div>
+      </div>
+
+      {/* P0-P10 Authority State Machine Overview (Read-Only Display) */}
+      <div
+        className="p-4 bg-[#151921] border border-[#C9A96E]/30 rounded-xs space-y-3"
+        data-testid="v12-authority-panel"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-sm font-semibold text-[#F5EFE3]">
+              高原权能体系（P0–P10 单向权限状态 · 只读）
+            </h2>
+            <p className="text-[11px] text-[#A8A090] mt-0.5">
+              {authorityOverview.currentSpec.summary}
+            </p>
+          </div>
+          <div className="text-right">
+            <div className="text-xs font-num font-semibold text-[#C9A96E]" data-testid="v12-authority-current">
+              当前权能：{authorityOverview.effectiveVerifiedLevel} · {authorityOverview.currentSpec.title}
+            </div>
+            <div className="text-[10px] text-[#8E8677]">
+              仅随真实世界主线、首领、探索与研究进度单向逐级晋升
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-1.5" data-testid="v12-authority-tiers-grid">
+          {authorityOverview.tiers.map((tier) => (
+            <div
+              key={tier.level}
+              data-testid={`v12-authority-tier-${tier.level}`}
+              data-authority-status={tier.isCurrent ? 'current' : tier.unlocked ? 'unlocked' : 'locked'}
+              className={`px-2 py-1.5 text-[10px] rounded-xs border ${
+                tier.isCurrent
+                  ? 'bg-[#C9A96E]/25 border-[#C9A96E] text-[#F5EFE3] font-semibold'
+                  : tier.unlocked
+                    ? 'bg-[#192822] border-[#4C9A7A]/40 text-[#7EC8A7]'
+                    : 'bg-[#11141B] border-[#E8E2D5]/8 text-[#7C766A]'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-1">
+                <span className="font-num font-semibold">{tier.code}</span>
+                <span className="text-[9px] opacity-85">
+                  {tier.isCurrent ? '当前' : tier.unlocked ? '已解锁' : '未解锁'}
+                </span>
+              </div>
+              <div className="truncate mt-0.5">{tier.title}</div>
+            </div>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-1">
+          <div className="p-2.5 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-1.5">
+            <div className="text-xs font-semibold text-[#67B996]">已解锁核心权限</div>
+            <ul className="space-y-1 text-[11px] text-[#C8C0B0]">
+              {authorityOverview.tiers
+                .filter((t) => t.unlocked)
+                .flatMap((t) =>
+                  t.grantedCapabilities.map((cap, idx) => (
+                    <li key={`${t.level}_${idx}`}>
+                      <span className="text-[#C9A96E] font-num">[{t.code}]</span> {cap}
+                    </li>
+                  ))
+                )}
+            </ul>
+          </div>
+
+          <div className="p-2.5 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-1.5" data-testid="v12-authority-next-box">
+            {authorityOverview.nextCheck.isMaxLevel ? (
+              <div className="text-xs font-semibold text-[#67B996]">
+                已臻【P10 · 终极祭坛与破源统御权能】，全部十阶高原权限已获授权。
+              </div>
+            ) : (
+              <>
+                <div className="text-xs font-semibold text-[#C9A96E]">
+                  下一权能目标：{authorityOverview.nextCheck.nextLevel} ·{' '}
+                  {authorityOverview.nextCheck.nextSpec?.title}
+                </div>
+                <div className="text-[10px] text-[#8E8677]">
+                  解锁要求：{authorityOverview.nextCheck.nextSpec?.evidenceSummary}
+                </div>
+                <ul className="space-y-1 text-[11px]">
+                  {authorityOverview.nextCheck.checklist.map((item) => (
+                    <li key={item.label} className="flex items-center justify-between gap-2">
+                      <span className="text-[#B8B0A0]">{item.label}</span>
+                      <span className={`font-num ${item.met ? 'text-[#67B996]' : 'text-[#E07A68]'}`}>
+                        {item.met ? '✓' : '✗'} {item.currentText} / {item.requiredText}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+        </div>
+
+        <div className="pt-2 border-t border-[#E8E2D5]/10 space-y-1.5" data-testid="v12-authority-ops-box">
+          <div className="text-xs font-semibold text-[#E8E2D5]">关键受限操作权限检查</div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5">
+            {authorityOverview.restrictedOperations.map((op) => (
+              <div
+                key={`${op.domain}_${op.targetId}`}
+                className="px-2.5 py-1.5 bg-[#11141B] border border-[#E8E2D5]/8 rounded-xs text-[11px] space-y-0.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[#E8E2D5]">{op.label}</span>
+                  <span className={`font-num ${op.permitted ? 'text-[#67B996]' : 'text-[#E07A68]'}`}>
+                    {op.permitted ? `✓ 已授权 (${op.requiredLevel})` : `✗ 受限 (需 ${op.requiredLevel})`}
+                  </span>
+                </div>
+                {!op.permitted && op.reason && (
+                  <div className="text-[10px] text-[#E07A68]/90">{op.reason}</div>
+                )}
+              </div>
+            ))}
           </div>
         </div>
       </div>

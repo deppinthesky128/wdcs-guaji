@@ -58,6 +58,7 @@ import {
   triggerAltarFinalBattle,
 } from './systems/volume12System';
 import {
+  testPrepareV12AuthorityEvidenceUpTo,
   testSetV12DaoTraceInsight as setV12DaoTraceInsight,
   testSetV12ResearchTrackProgress as setV12ResearchTrackProgress,
 } from './testHelpers/v12TestHelpers';
@@ -189,6 +190,7 @@ function grantV12AllMapAndResearchPrereqs(s: GameState): void {
   setV12ResearchTrackProgress(s, 'consciousness', 100);
   setV12ResearchTrackProgress(s, 'primordial', 100);
   setV12ResearchTrackProgress(s, 'revival', 100);
+  testPrepareV12AuthorityEvidenceUpTo(s, 'P3', { preserveExistingResearchAndDao: true });
 }
 
 function grantCanonicalAnlanCleared(s: GameState): void {
@@ -209,6 +211,7 @@ function advanceV12ToDeepJidao(s: GameState, nowBase = 5000): void {
   s.volume12!.tenFiendsDefeated = [...VOLUME12_TEN_FIEND_IDS];
   grantCanonicalAnlanCleared(s);
   s.volume12!.sageMarks = [...VOLUME12_SAGE_MARK_LABELS];
+  testPrepareV12AuthorityEvidenceUpTo(s, 'P10', { preserveExistingResearchAndDao: true });
   for (let i = 0; i < 14; i += 1) {
     const res = attemptV12R29InternalBreakthrough(s, nowBase + i);
     assert.equal(res.ok, true, `Breakthrough step ${i} failed: ${res.message}`);
@@ -446,12 +449,14 @@ describe('Stage XII-REALM-HARDEN-01: Cross-Volume Isolation & Growth Integrity H
     // 5. Genuine tenFiends advance to half_jidao_6, while remaining forged sageMarks STILL block half_jidao_7; genuine 6 canonical marks complete r29_jidao_initial & altar 'sages'
     state.volume12!.tenFiendsDefeated = [...VOLUME12_TEN_FIEND_IDS];
     state.volume12!.sageMarks = ['假印记1', '假印记2', '假印记3'];
+    testPrepareV12AuthorityEvidenceUpTo(state, 'P6', { preserveExistingResearchAndDao: true });
     for (let i = 0; i < 5; i += 1) {
       assert.equal(attemptV12R29InternalBreakthrough(state, 5000 + i).ok, true); // -> half_2..half_6
     }
     assert.equal(state.volume12?.r29StageId, 'r29_half_jidao_6');
     assert.equal(checkV12R29InternalBreakthrough(state).canBreakthrough, false); // half_7 requires 2 real sageMarks
     state.volume12!.sageMarks = [...VOLUME12_SAGE_MARK_LABELS];
+    testPrepareV12AuthorityEvidenceUpTo(state, 'P9', { preserveExistingResearchAndDao: true });
     assert.equal(evaluateV12SysMultiplier(state).mSys, VOLUME12_R29_MULTIPLIER_CEILINGS.M_SYS_MAX);
     for (let i = 0; i < 4; i += 1) {
       assert.equal(attemptV12R29InternalBreakthrough(state, 5010 + i).ok, true); // -> half_7, 8, 9, jidao_initial

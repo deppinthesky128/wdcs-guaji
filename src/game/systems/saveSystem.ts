@@ -805,6 +805,9 @@ function parsePlainSaveJsonDetailed(raw: string): ParsedSaveDetailed | ParsedSav
               defeatedBosses: Array.isArray(data.defeatedBosses)
                 ? (data.defeatedBosses as string[])
                 : [],
+              completedNodes: Array.isArray(rawExploration?.completedNodes)
+                ? (rawExploration.completedNodes as string[])
+                : [],
             })
           : undefined,
       combatBuild: rawCombatBuild

@@ -140,6 +140,7 @@ export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPa
       ? cloneVolume12State(state.volume12, {
           plotFlags: state.lore?.plotFlags,
           defeatedBosses: state.defeatedBosses,
+          completedNodes: state.exploration?.completedNodes,
         })
       : undefined,
     modQuests,
@@ -395,6 +396,7 @@ export function toggleModPack(
       state.volume12 = cloneVolume12State(bucket.volume12, {
         plotFlags: bucket.lore?.plotFlags,
         defeatedBosses: state.defeatedBosses,
+        completedNodes: bucket.exploration?.completedNodes,
       });
     }
     if (!state.pityCounters) state.pityCounters = {};
