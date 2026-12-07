@@ -58,12 +58,14 @@ import {
   getV12AuthorityOverview,
   getV12ResearchActionStatus,
   recordV12CombatVictory,
+  recordV12DaoTraceSource,
   reconcileV12AuthorityProgress,
   setV12AuthorityLevel,
   syncVolume12Progress,
 } from './systems/volume12System';
 import {
   testPrepareV12AuthorityEvidenceUpTo,
+  testRecordV12CombatVictory,
   testSetV12DaoTraceInsight,
   testSetV12ResearchTrackProgress,
 } from './testHelpers/v12TestHelpers';
@@ -197,8 +199,14 @@ describe('Stage XII-BATCH3-3A2: P0-P10 Authority State Machine & Execution-Layer
     grantPlotFlag(state, 'flag_v12_ch2_channel_complete');
     grantPlotFlag(state, 'flag_v12_ch3_channel_complete');
     state.exploration.completedNodes.push(
+      'node_v12_m01_ferry_anomaly',
+      'node_v12_m02_wushi_sword_trace',
       'node_v12_m03_counterflow_array',
+      'node_v12_m04_tomb_survey',
+      'node_v12_m05_illusion_guard',
       'node_v12_m06_duande_counsel',
+      'node_v12_m07_east_pole_flow',
+      'node_v12_m08_epoch_warning',
       'node_v12_m09_sever_four_chains'
     );
     state.defeatedBosses.push(
@@ -206,7 +214,25 @@ describe('Stage XII-BATCH3-3A2: P0-P10 Authority State Machine & Execution-Layer
       'v12_boss_tomb_coffin_emperor',
       'v12_boss_four_poles_emperor'
     );
-    testSetV12DaoTraceInsight(state, 20);
+    for (const sid of [
+      'dao_node_m01',
+      'dao_node_m02',
+      'dao_node_m03',
+      'dao_boss_soul_river',
+      'dao_ch1_complete',
+      'dao_node_m04',
+      'dao_node_m05',
+      'dao_node_m06',
+      'dao_boss_tomb_coffin',
+      'dao_ch2_complete',
+      'dao_node_m07',
+      'dao_node_m08',
+      'dao_node_m09',
+      'dao_boss_four_poles',
+      'dao_ch3_complete',
+    ]) {
+      recordV12DaoTraceSource(state, sid);
+    }
 
     const skipAttempt = (advanceV12AuthorityLevel as unknown as (
       s: GameState,
@@ -258,7 +284,7 @@ describe('Stage XII-BATCH3-3A2: P0-P10 Authority State Machine & Execution-Layer
     completeNodeLegit(state, 'node_v12_m01_ferry_anomaly');
     completeNodeLegit(state, 'node_v12_m02_wushi_sword_trace');
     completeNodeLegit(state, 'node_v12_m03_counterflow_array');
-    recordV12CombatVictory(state, 'v12_boss_soul_river_emperor');
+    testRecordV12CombatVictory(state, 'v12_boss_soul_river_emperor');
     claimQuestLegit(state, 'q_v12_ch1_03_counterflow_abyss');
     assert.equal(state.volume12?.authorityLevel, 'P1', 'Completing 1st channel should advance P0 -> P1');
     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'xiandi_refined at P1');
@@ -267,13 +293,13 @@ describe('Stage XII-BATCH3-3A2: P0-P10 Authority State Machine & Execution-Layer
     completeNodeLegit(state, 'node_v12_m04_tomb_survey');
     completeNodeLegit(state, 'node_v12_m05_illusion_guard');
     completeNodeLegit(state, 'node_v12_m06_duande_counsel');
-    recordV12CombatVictory(state, 'v12_boss_tomb_coffin_emperor');
+    testRecordV12CombatVictory(state, 'v12_boss_tomb_coffin_emperor');
     claimQuestLegit(state, 'q_v12_ch2_03_coffin_cavern');
 
     completeNodeLegit(state, 'node_v12_m07_east_pole_flow');
     completeNodeLegit(state, 'node_v12_m08_epoch_warning');
     completeNodeLegit(state, 'node_v12_m09_sever_four_chains');
-    recordV12CombatVictory(state, 'v12_boss_four_poles_emperor');
+    testRecordV12CombatVictory(state, 'v12_boss_four_poles_emperor');
     claimQuestLegit(state, 'q_v12_ch3_03_prison_pillar');
     syncUnlockedMaps(state);
     assert.equal(state.volume12?.authorityLevel, 'P2', 'All 3 channels -> P2');
@@ -286,7 +312,7 @@ describe('Stage XII-BATCH3-3A2: P0-P10 Authority State Machine & Execution-Layer
     claimQuestLegit(state, 'q_v12_ch4_01_grey_fog');
     completeNodeLegit(state, 'node_v12_m11_sacrifice_cycle_audit');
     completeNodeLegit(state, 'node_v12_m12_yefan_henren_and_diguan');
-    recordV12CombatVictory(state, 'v12_boss_periphery_war_emperor');
+    testRecordV12CombatVictory(state, 'v12_boss_periphery_war_emperor');
     completeNodeLegit(state, 'node_v12_m13_huang_solitary_projection');
     claimQuestLegit(state, 'q_v12_ch4_04_huang_projection');
     syncUnlockedMaps(state);
@@ -294,9 +320,9 @@ describe('Stage XII-BATCH3-3A2: P0-P10 Authority State Machine & Execution-Layer
 
     // Ch5 Buffer part 1 -> P4
     completeNodeLegit(state, 'node_v12_m14_isolation_sampling');
-    for (let i = 0; i < 6; i += 1) recordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[i]);
+    for (let i = 0; i < 6; i += 1) testRecordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[i]);
     completeNodeLegit(state, 'node_v12_m15_fiend_dao_analysis');
-    recordV12CombatVictory(state, 'v12_boss_anlan_xiandi');
+    testRecordV12CombatVictory(state, 'v12_boss_anlan_xiandi');
     assert.equal(state.volume12?.authorityLevel, 'P4', '6 Fiends + Anlan Xiandi -> P4');
     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'half_2');
     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'half_3');
@@ -304,12 +330,12 @@ describe('Stage XII-BATCH3-3A2: P0-P10 Authority State Machine & Execution-Layer
 
     // Ch5 Buffer part 2 -> Fiends 6..7 -> half_5 -> Fiends 8..9 + Anlan Jidao -> P5
     completeNodeLegit(state, 'node_v12_m16_anlan_mist_record');
-    recordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[6]);
-    recordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[7]);
+    testRecordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[6]);
+    testRecordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[7]);
     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'half_5');
-    recordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[8]);
-    recordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[9]);
-    recordV12CombatVictory(state, 'v12_boss_anlan_jidao');
+    testRecordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[8]);
+    testRecordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[9]);
+    testRecordV12CombatVictory(state, 'v12_boss_anlan_jidao');
     completeNodeLegit(state, 'node_v12_m17_unseal_core_gate');
     claimQuestLegit(state, 'q_v12_ch5_03_anlan_severed_mt');
     claimQuestLegit(state, 'q_v12_ch5_04_slumber_gate');
@@ -320,7 +346,7 @@ describe('Stage XII-BATCH3-3A2: P0-P10 Authority State Machine & Execution-Layer
     // Core m18..m19 -> P6
     completeNodeLegit(state, 'node_v12_m18_legion_orders_audit');
     completeNodeLegit(state, 'node_v12_m19_palaces_survey');
-    recordV12CombatVictory(state, 'v12_boss_core_palace_emperor');
+    testRecordV12CombatVictory(state, 'v12_boss_core_palace_emperor');
     claimQuestLegit(state, 'q_v12_ch6_02_stone_palaces');
     syncUnlockedMaps(state);
     assert.equal(state.volume12?.authorityLevel, 'P6', 'Core m18/m19 + Core Boss -> P6');
@@ -337,7 +363,7 @@ describe('Stage XII-BATCH3-3A2: P0-P10 Authority State Machine & Execution-Layer
 
     // Dark Altar Periphery XII-22 -> P8
     completeNodeLegit(state, 'node_v12_m22_sage_assembly_altar');
-    recordV12CombatVictory(state, 'v12_boss_anlan_altar_protector');
+    testRecordV12CombatVictory(state, 'v12_boss_anlan_altar_protector');
     claimQuestLegit(state, 'q_v12_ch7_01_altar_periphery');
     syncUnlockedMaps(state);
     assert.equal(state.volume12?.authorityLevel, 'P8', 'XII-22 complete -> P8');
@@ -348,16 +374,16 @@ describe('Stage XII-BATCH3-3A2: P0-P10 Authority State Machine & Execution-Layer
     completeNodeLegit(state, 'node_v12_h02_legion_roster');
     completeNodeLegit(state, 'node_v12_h03_transport_pipeline');
     completeNodeLegit(state, 'node_v12_h04_decode_revival_proof');
-    recordV12CombatVictory(state, 'v12_boss_netherworld_sovereign');
+    testRecordV12CombatVictory(state, 'v12_boss_netherworld_sovereign');
     claimQuestLegit(state, 'q_v12_h04_samsara_source');
     assert.equal(advanceV12ResearchTrack(state, 'act_res_rev_seal_analysis').ok, true);
     for (let i = 0; i < 6; i += 1) assert.equal(advanceV12ResearchTrack(state, 'act_res_pri_l1_analysis').ok, true);
     for (let i = 0; i < 5; i += 1) assert.equal(advanceV12ResearchTrack(state, 'act_res_pri_l2_analysis').ok, true);
-    recordV12CombatVictory(state, VOLUME12_ANCESTOR_BOSS_IDS[0]);
+    testRecordV12CombatVictory(state, VOLUME12_ANCESTOR_BOSS_IDS[0]);
     assert.equal(state.volume12?.authorityLevel, 'P9', '1st Ancestor + >=75% research + >=130 dao -> P9');
     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'jidao_initial at P9');
     for (let i = 1; i < 5; i += 1) {
-      recordV12CombatVictory(state, VOLUME12_ANCESTOR_BOSS_IDS[i]);
+      testRecordV12CombatVictory(state, VOLUME12_ANCESTOR_BOSS_IDS[i]);
     }
     completeNodeLegit(state, 'node_v12_m23_revival_trace_verify');
     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'jidao_steady at P9');
@@ -367,7 +393,7 @@ describe('Stage XII-BATCH3-3A2: P0-P10 Authority State Machine & Execution-Layer
 
     // Suppress remaining Ancestors + m24 -> P10
     for (let i = 5; i < VOLUME12_ANCESTOR_BOSS_IDS.length; i += 1) {
-      recordV12CombatVictory(state, VOLUME12_ANCESTOR_BOSS_IDS[i]);
+      testRecordV12CombatVictory(state, VOLUME12_ANCESTOR_BOSS_IDS[i]);
     }
     claimQuestLegit(state, 'q_v12_ch7_02_ten_ancestors');
     completeNodeLegit(state, 'node_v12_m24_coffin_ash_probe');

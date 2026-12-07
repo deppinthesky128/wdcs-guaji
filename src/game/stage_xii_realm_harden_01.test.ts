@@ -333,6 +333,9 @@ describe('Stage XII-REALM-HARDEN-01: Cross-Volume Isolation & Growth Integrity H
     // V12 xii_ exploration still computes 1% from V12 computeDerivedStats and stores in v12ExploreStatBonuses
     const v12State = imp.state;
     const v12DerivedBefore = computeDerivedStats(v12State);
+    v12State.exploration.completedNodes = v12State.exploration.completedNodes.filter(
+      (id) => id !== 'node_v12_m01_ferry_anomaly'
+    );
     const startObs = startTimedExploration(v12State, 'node_v12_m01_ferry_anomaly', 5000);
     assert.equal(startObs.ok, true, startObs.message);
     const completed = tickExplorationTimers(v12State, 3);
@@ -471,6 +474,9 @@ describe('Stage XII-REALM-HARDEN-01: Cross-Volume Isolation & Growth Integrity H
     const forged = createR29ModReadyState('伪造安澜');
     assert.equal(enterVolume12(forged, 1000).ok, true);
     grantV12AllMapAndResearchPrereqs(forged);
+    for (const fid of VOLUME12_TEN_FIEND_IDS) {
+      if (!forged.defeatedBosses.includes(fid)) forged.defeatedBosses.push(fid);
+    }
     forged.volume12!.tenFiendsDefeated = [...VOLUME12_TEN_FIEND_IDS];
     forged.volume12!.sageMarks = [...VOLUME12_SAGE_MARK_LABELS];
 

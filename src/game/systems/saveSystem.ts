@@ -808,6 +808,24 @@ function parsePlainSaveJsonDetailed(raw: string): ParsedSaveDetailed | ParsedSav
               completedNodes: Array.isArray(rawExploration?.completedNodes)
                 ? (rawExploration.completedNodes as string[])
                 : [],
+              solvedPuzzleIds:
+                rawExploration?.puzzles && typeof rawExploration.puzzles === 'object'
+                  ? Object.entries(rawExploration.puzzles)
+                      .filter(([, rec]) => Boolean((rec as { solved?: boolean } | null)?.solved))
+                      .map(([pId]) => pId)
+                  : [],
+              claimedQuestIds:
+                data.quests && typeof data.quests === 'object'
+                  ? Object.entries(data.quests as Record<string, { status?: string }>)
+                      .filter(([, q]) => q?.status === 'claimed' || q?.status === 'completed')
+                      .map(([qId]) => qId)
+                  : [],
+              codexMonsterKills:
+                data.codex &&
+                typeof data.codex === 'object' &&
+                (data.codex as { monsters?: Record<string, number> }).monsters
+                  ? (data.codex as { monsters: Record<string, number> }).monsters
+                  : undefined,
             })
           : undefined,
       combatBuild: rawCombatBuild

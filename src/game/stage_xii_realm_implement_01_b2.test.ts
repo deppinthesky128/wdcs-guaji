@@ -43,9 +43,11 @@ import {
   evaluateV12RealmMultiplier,
   evaluateV12SysMultiplier,
   getEffectiveRealmDisplay,
+  recordV12DaoTraceSource,
 } from './systems/volume12System';
 import {
   testPrepareV12AuthorityEvidenceUpTo,
+  testRecordV12CombatVictory,
   testSetV12DaoTraceInsight as setV12DaoTraceInsight,
   testSetV12ResearchTrackProgress as setV12ResearchTrackProgress,
 } from './testHelpers/v12TestHelpers';
@@ -211,7 +213,18 @@ describe('Stage XII-REALM-IMPLEMENT-01-B2: R29 Breakthrough, M_panel, V11 Anti-C
     const blockedSteady = attemptV12R29InternalBreakthrough(state);
     assert.equal(blockedSteady.ok, false);
 
-    // Raise research to 92 -> steady -> deep!
+    // Suppress Ancestors 2..5 and complete m01/m23 trace verify (+6 Dao -> 140) and raise research to 92 -> steady -> deep!
+    for (let i = 1; i < 5; i += 1) {
+      testRecordV12CombatVictory(state, VOLUME12_ANCESTOR_BOSS_IDS[i]);
+    }
+    if (!state.exploration.completedNodes.includes('node_v12_m01_ferry_anomaly')) {
+      state.exploration.completedNodes.push('node_v12_m01_ferry_anomaly');
+    }
+    if (!state.exploration.completedNodes.includes('node_v12_m23_revival_trace_verify')) {
+      state.exploration.completedNodes.push('node_v12_m23_revival_trace_verify');
+    }
+    recordV12DaoTraceSource(state, 'dao_node_m01');
+    recordV12DaoTraceSource(state, 'dao_node_m23');
     setV12ResearchTrackProgress(state, 'consciousness', 92);
     setV12ResearchTrackProgress(state, 'primordial', 92);
     setV12ResearchTrackProgress(state, 'revival', 92);

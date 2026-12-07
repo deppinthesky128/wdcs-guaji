@@ -72,7 +72,6 @@ import {
   getVolume12R29TierInfo,
   hasAllThreeMainChannelsCompleted,
   purifyV12CorruptionSafely,
-  recordV12CombatVictory,
   resolveVolume12Ending,
   retreatAltarFinalBattle,
   settleV12CorruptionExposure,
@@ -80,7 +79,10 @@ import {
   triggerAltarFinalBattle,
   useV12PurificationPill,
 } from './systems/volume12System';
-import { testPrepareV12AuthorityEvidenceUpTo } from './testHelpers/v12TestHelpers';
+import {
+  testPrepareV12AuthorityEvidenceUpTo,
+  testRecordV12CombatVictory,
+} from './testHelpers/v12TestHelpers';
 import { getMapGatedVolumeTab, isModVolumeMenuUnlocked } from './systems/volumeVisibilitySystem';
 
 const originalLocalStorage = (globalThis as { localStorage?: Storage }).localStorage;
@@ -261,7 +263,7 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
     assert.equal(state.unlockedMaps.includes('xii_m18_myriad_emperor_bastion'), false);
 
     // Complete Ch5 -> unlocks Core XII-18
-    recordV12CombatVictory(state, 'v12_boss_anlan_jidao');
+    testRecordV12CombatVictory(state, 'v12_boss_anlan_jidao');
     for (const q of VOLUME12_QUESTS.filter((item) => item.chapter === 5)) {
       state.quests[q.id] = { questId: q.id, status: 'claimed', progress: q.objectives.map((o) => o.required) };
       for (const fl of q.rewards.plotFlags ?? []) grantPlotFlag(state, fl);
@@ -369,20 +371,20 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
 
     for (const fid of VOLUME12_TEN_FIEND_IDS) {
       assert.ok(MONSTERS[fid], `Missing Ten Fiend ${fid}`);
-      recordV12CombatVictory(state, fid);
+      testRecordV12CombatVictory(state, fid);
     }
     assert.equal(state.volume12?.tenFiendsDefeated.length, 10);
     assert.ok(state.lore.plotFlags.includes('flag_v12_ten_fiends_all_cleared'));
 
-    recordV12CombatVictory(state, 'v12_boss_anlan_xiandi');
+    testRecordV12CombatVictory(state, 'v12_boss_anlan_xiandi');
     assert.equal(state.volume12?.anlanState.xiandiDefeated, true);
     assert.equal(state.volume12?.anlanState.enteredMist, true);
 
-    recordV12CombatVictory(state, 'v12_boss_anlan_jidao');
+    testRecordV12CombatVictory(state, 'v12_boss_anlan_jidao');
     assert.equal(state.volume12?.anlanState.jidaoDefeated, true);
     assert.equal(state.volume12?.anlanState.darkMarkObtained, true);
 
-    recordV12CombatVictory(state, 'v12_boss_anlan_altar_protector');
+    testRecordV12CombatVictory(state, 'v12_boss_anlan_altar_protector');
     assert.equal(state.volume12?.anlanState.altarProtectorCleared, true);
   });
 
@@ -399,7 +401,7 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
     enterVolume12(state);
 
     // Before XII-24 break: defeating an ancestor records suppression AND revivalObservedCount (cannot permanently die)
-    recordV12CombatVictory(state, 'v12_boss_ancestor_01_gaoyang');
+    testRecordV12CombatVictory(state, 'v12_boss_ancestor_01_gaoyang');
     assert.equal(state.volume12?.ancestorsTracker['v12_boss_ancestor_01_gaoyang']?.permanentlyTerminated, false);
     assert.equal(state.volume12?.ancestorsTracker['v12_boss_ancestor_01_gaoyang']?.revivalObservedCount, 1);
 

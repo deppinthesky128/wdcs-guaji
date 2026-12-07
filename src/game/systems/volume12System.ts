@@ -6,6 +6,7 @@ import {
   VOLUME12_ALTAR_FINAL_MAP_ID,
   VOLUME12_ALTAR_FINAL_MIN_AUTHORITY,
   VOLUME12_ANCESTOR_BOSS_CATEGORY,
+  VOLUME12_ANCESTOR_BOSS_ID_SET,
   VOLUME12_ANCESTOR_BOSS_IDS,
   VOLUME12_AUTHORITY_LEVELS,
   VOLUME12_AUTHORITY_ORDER,
@@ -37,7 +38,7 @@ import {
   VOLUME12_R29_STAGE_BREAKTHROUGH_REQS,
   VOLUME12_RESEARCH_PCT_MAX,
   VOLUME12_RESEARCH_PCT_MIN,
-  VOLUME12_SAGE_MARK_FLAG_ENTRIES,
+  VOLUME12_SAGE_MARK_EVIDENCE_SPECS,
   VOLUME12_TEN_FIEND_IDS,
   VOLUME12_XIANDI_INTERNAL_SUBSTAGES,
   VOLUME12_XIANDI_SUBSTAGE_REQS,
@@ -232,13 +233,369 @@ export interface V12AuthorityEvidenceInput {
   plotFlags: readonly string[];
   defeatedBosses: readonly string[];
   completedNodes: readonly string[];
+  solvedPuzzleIds: readonly string[];
+  claimedQuestIds: readonly string[];
   daoTraceInsight: number;
   daoTraceSourcesRecorded: readonly string[];
+  hasExplicitDaoSources: boolean;
   researchProgress: Volume12ResearchProgress;
+  researchSourcesRecorded: readonly string[];
+  researchActionCounts: Readonly<Record<string, number>>;
+  hasExplicitResearchSources: boolean;
+  primordialResearch: Volume12State['primordialResearch'];
+  altarOriginShattered: boolean;
   tenFiendsDefeated: readonly string[];
   anlanState: Volume12State['anlanState'];
   sageMarks: readonly string[];
   ancestorsTracker: Readonly<Record<string, Volume12AncestorRecord>>;
+}
+
+export interface V12VerifiedAuthorityEvidence {
+  verifiedTenFiends: string[];
+  verifiedSuppressedAncestors: string[];
+  verifiedSageMarks: string[];
+  verifiedDaoTraceInsight: number;
+  verifiedDaoSourcesRecorded: string[];
+  verifiedResearchProgress: Volume12ResearchProgress;
+  verifiedResearchSourcesRecorded: string[];
+  verifiedAnlanState: Volume12State['anlanState'];
+}
+
+export function isV12WorldTriggerVerified(
+  ctx: {
+    completedNodes: readonly string[];
+    solvedPuzzleIds: readonly string[];
+    claimedQuestIds: readonly string[];
+    plotFlags: readonly string[];
+    defeatedBosses: readonly string[];
+  },
+  triggerType: Volume12RewardTriggerType,
+  triggerTargetId: string
+): boolean {
+  if (triggerType === 'node') {
+    return ctx.completedNodes.includes(triggerTargetId);
+  }
+  if (triggerType === 'puzzle') {
+    return ctx.solvedPuzzleIds.includes(triggerTargetId);
+  }
+  if (triggerType === 'quest') {
+    return ctx.claimedQuestIds.includes(triggerTargetId);
+  }
+  if (triggerType === 'plot_flag') {
+    return ctx.plotFlags.includes(triggerTargetId);
+  }
+  if (triggerType === 'boss') {
+    return ctx.defeatedBosses.includes(triggerTargetId);
+  }
+  return false;
+}
+
+const LEGACY_RULE_OVERLAP_NATURAL_SOURCES: Readonly<Record<string, readonly string[]>> = {
+  legacy_con_node_m21: ['res_con_m21_spectrum'],
+  legacy_con_ch6_complete: [
+    'res_con_m10_fog_obs',
+    'res_con_m13_huang_proj',
+    'res_con_m18_legion_audit',
+    'res_con_m19_palaces_survey',
+  ],
+  legacy_rev_netherworld: [
+    'res_rev_h01_gate',
+    'res_rev_h03_pipeline',
+    'res_rev_h04_decode',
+    'res_rev_puz_netherworld',
+  ],
+  legacy_rev_cracked: [
+    'res_rev_m06_duande',
+    'res_rev_m11_cycle_audit',
+    'res_rev_m20_circuit',
+  ],
+  legacy_pri_m14_sampled: ['res_pri_m05_illusion', 'res_pri_m14_sampling'],
+};
+
+function computeCorroboratedLegacyResearchSummary(
+  primordialResearch: Partial<Volume12State['primordialResearch']> | undefined,
+  plotFlags: readonly string[],
+  completedNodes: readonly string[]
+): {
+  conFloor: number;
+  priFloor: number;
+  revFloor: number;
+  overlappingNaturalSourceIds: Set<string>;
+} {
+  let conFloor = 0;
+  let priFloor = 0;
+  let revFloor = 0;
+  let revNetherCorroborated = false;
+  let revCrackedCorroborated = false;
+  const overlappingNaturalSourceIds = new Set<string>();
+
+  for (const rule of VOLUME12_LEGACY_RESEARCH_MIGRATION_RULES) {
+    const legacyBoolOk =
+      rule.legacyBooleanKey === 'none'
+        ? true
+        : Boolean(primordialResearch?.[rule.legacyBooleanKey]);
+    if (!legacyBoolOk) continue;
+
+    const flagOk = rule.requiredCorroboratingFlags.some((fl) => plotFlags.includes(fl));
+    const nodeOk = rule.requiredCorroboratingNodes.some((nd) => completedNodes.includes(nd));
+    if (!flagOk && !nodeOk) continue;
+
+    for (const sid of LEGACY_RULE_OVERLAP_NATURAL_SOURCES[rule.id] ?? []) {
+      overlappingNaturalSourceIds.add(sid);
+    }
+
+    if (rule.track === 'consciousness') {
+      conFloor = Math.max(conFloor, rule.migratedFloorPct);
+    } else if (rule.track === 'primordial') {
+      priFloor = Math.max(priFloor, rule.migratedFloorPct);
+    } else if (rule.track === 'revival') {
+      revFloor = Math.max(revFloor, rule.migratedFloorPct);
+      if (rule.id === 'legacy_rev_netherworld') revNetherCorroborated = true;
+      if (rule.id === 'legacy_rev_cracked') revCrackedCorroborated = true;
+    }
+  }
+  if (revNetherCorroborated && revCrackedCorroborated) {
+    revFloor = Math.max(revFloor, 65);
+  }
+
+  return { conFloor, priFloor, revFloor, overlappingNaturalSourceIds };
+}
+
+export function resolveVerifiedV12AuthorityEvidence(
+  input: V12AuthorityEvidenceInput
+): V12VerifiedAuthorityEvidence {
+  const flags = input.plotFlags;
+  const bosses = input.defeatedBosses;
+  const nodes = input.completedNodes;
+  const puzzles = input.solvedPuzzleIds;
+  const quests = input.claimedQuestIds;
+  const worldCtx = {
+    completedNodes: nodes,
+    solvedPuzzleIds: puzzles,
+    claimedQuestIds: quests,
+    plotFlags: flags,
+    defeatedBosses: bosses,
+  };
+
+  // 1. Cross-verified Anlan state (flags / defeatedBosses)
+  const verifiedAnlanState = resolveVerifiedV12AnlanState(input.anlanState, {
+    plotFlags: flags,
+    defeatedBosses: bosses,
+    completedNodes: nodes,
+  });
+
+  // 2. Cross-verified Ten Fiends (MUST exist in both tenFiendsDefeated whitelist AND defeatedBosses)
+  const sanitizedFiends = sanitizeValidV12TenFiendIds(input.tenFiendsDefeated);
+  const verifiedTenFiends = sanitizedFiends.filter((id) => bosses.includes(id));
+
+  // 3. Cross-verified Ten Ancestors (suppressedCount >= 1 AND defeatedBosses; revival/termination cannot spoof)
+  const verifiedSuppressedAncestors = VOLUME12_ANCESTOR_BOSS_IDS.filter(
+    (id) => (input.ancestorsTracker[id]?.suppressedCount ?? 0) >= 1 && bosses.includes(id)
+  );
+
+  // 4. Cross-verified Six Sage Marks (sageMarks AND flagId AND originating exploration nodeId)
+  const sanitizedSageMarks = sanitizeValidV12SageMarks(input.sageMarks);
+  const verifiedSageMarks = VOLUME12_SAGE_MARK_EVIDENCE_SPECS.filter(
+    (spec) =>
+      sanitizedSageMarks.includes(spec.label) &&
+      flags.includes(spec.flagId) &&
+      nodes.includes(spec.nodeId)
+  ).map((spec) => spec.label);
+
+  // 5. Cross-verified Dao Trace Sources & Explainable Dao Trace Total
+  const rawDao = normalizeV12DaoTraceInsight(input.daoTraceInsight);
+  const verifiedDaoSourcesRecorded: string[] = [];
+  let explainableDaoTotal = 0;
+
+  if (input.hasExplicitDaoSources) {
+    const seenDao = new Set<string>();
+    for (const srcId of input.daoTraceSourcesRecorded) {
+      if (typeof srcId !== 'string' || seenDao.has(srcId)) continue;
+      const spec = VOLUME12_DAO_TRACE_SOURCE_MAP[srcId];
+      if (!spec) continue;
+      if (!isV12WorldTriggerVerified(worldCtx, spec.triggerType, spec.triggerTargetId)) continue;
+      seenDao.add(srcId);
+      verifiedDaoSourcesRecorded.push(srcId);
+      explainableDaoTotal += spec.amount;
+    }
+  } else if (rawDao > 0) {
+    // Genuine pre-3A1 legacy save without daoTraceSourcesRecorded array:
+    // conservatively credit only sources whose real world triggers exist in evidence.
+    for (const spec of VOLUME12_DAO_TRACE_REWARD_SOURCES) {
+      if (!isV12WorldTriggerVerified(worldCtx, spec.triggerType, spec.triggerTargetId)) continue;
+      verifiedDaoSourcesRecorded.push(spec.id);
+      explainableDaoTotal += spec.amount;
+    }
+  }
+  const verifiedDaoTraceInsight = Math.min(
+    rawDao,
+    Math.min(VOLUME12_DAO_TRACE_MAX, explainableDaoTotal)
+  );
+
+  // 6. Cross-verified Three Research Tracks (natural sources + corroborated legacy + tier-gated actions)
+  const legacySummary = computeCorroboratedLegacyResearchSummary(
+    input.primordialResearch,
+    flags,
+    nodes
+  );
+  const rawResearchIds = new Set(
+    input.researchSourcesRecorded.filter((x): x is string => typeof x === 'string')
+  );
+  const hasCorroboratedLegacyFlag =
+    (rawResearchIds.has('legacy_migration:schema9_v1') || !input.hasExplicitResearchSources) &&
+    (legacySummary.conFloor > 0 || legacySummary.priFloor > 0 || legacySummary.revFloor > 0);
+
+  const verifiedResearchSourcesRecorded: string[] = [];
+  if (hasCorroboratedLegacyFlag) {
+    verifiedResearchSourcesRecorded.push('legacy_migration:schema9_v1');
+  }
+
+  let naturalConAll = 0;
+  let naturalConNonOverlap = 0;
+  let naturalPriAll = 0;
+  let naturalPriNonOverlap = 0;
+  let naturalRevAll = 0;
+  let naturalRevNonOverlap = 0;
+
+  for (const srcId of rawResearchIds) {
+    if (srcId === 'legacy_migration:schema9_v1') continue;
+    const spec = VOLUME12_RESEARCH_NATURAL_SOURCE_MAP[srcId];
+    if (!spec) continue;
+    if (!isV12WorldTriggerVerified(worldCtx, spec.triggerType, spec.triggerTargetId)) continue;
+    verifiedResearchSourcesRecorded.push(srcId);
+    const nonOverlap = !legacySummary.overlappingNaturalSourceIds.has(srcId);
+    if (spec.track === 'consciousness') {
+      naturalConAll += spec.pctGain;
+      if (nonOverlap) naturalConNonOverlap += spec.pctGain;
+    } else if (spec.track === 'primordial') {
+      naturalPriAll += spec.pctGain;
+      if (nonOverlap) naturalPriNonOverlap += spec.pctGain;
+    } else {
+      naturalRevAll += spec.pctGain;
+      if (nonOverlap) naturalRevNonOverlap += spec.pctGain;
+    }
+  }
+
+  const conBase = hasCorroboratedLegacyFlag
+    ? Math.max(naturalConAll, legacySummary.conFloor + naturalConNonOverlap)
+    : naturalConAll;
+  const priBase = hasCorroboratedLegacyFlag
+    ? Math.max(naturalPriAll, legacySummary.priFloor + naturalPriNonOverlap)
+    : naturalPriAll;
+  const revBase = hasCorroboratedLegacyFlag
+    ? Math.max(naturalRevAll, legacySummary.revFloor + naturalRevNonOverlap)
+    : naturalRevAll;
+
+  // Compute non-research authority prerequisites cleanly for tier-gated research action validation
+  const ch1Ok =
+    flags.includes('flag_v12_ch1_channel_complete') &&
+    nodes.includes('node_v12_m03_counterflow_array') &&
+    bosses.includes('v12_boss_soul_river_emperor');
+  const ch2Ok =
+    flags.includes('flag_v12_ch2_channel_complete') &&
+    nodes.includes('node_v12_m06_duande_counsel') &&
+    bosses.includes('v12_boss_tomb_coffin_emperor');
+  const ch3Ok =
+    flags.includes('flag_v12_ch3_channel_complete') &&
+    nodes.includes('node_v12_m09_sever_four_chains') &&
+    bosses.includes('v12_boss_four_poles_emperor');
+  const doneChannels = (ch1Ok ? 1 : 0) + (ch2Ok ? 1 : 0) + (ch3Ok ? 1 : 0);
+
+  const p1PrereqOk = doneChannels >= 1 && verifiedDaoTraceInsight >= 5;
+  const p2PrereqOk = p1PrereqOk && doneChannels === 3 && verifiedDaoTraceInsight >= 15;
+  const p3PrereqOk =
+    p2PrereqOk &&
+    flags.includes('flag_v12_ch4_periphery_complete') &&
+    nodes.includes('node_v12_m13_huang_solitary_projection') &&
+    bosses.includes('v12_boss_periphery_war_emperor') &&
+    verifiedDaoTraceInsight >= 40;
+  const p4PrereqOk =
+    p3PrereqOk &&
+    verifiedTenFiends.length >= 6 &&
+    verifiedAnlanState.xiandiDefeated &&
+    nodes.includes('node_v12_m14_isolation_sampling') &&
+    nodes.includes('node_v12_m15_fiend_dao_analysis') &&
+    verifiedDaoTraceInsight >= 55;
+  const p5PrereqOk =
+    p4PrereqOk &&
+    verifiedTenFiends.length >= 10 &&
+    verifiedAnlanState.jidaoDefeated &&
+    flags.includes('flag_v12_ch5_buffer_complete') &&
+    nodes.includes('node_v12_m17_unseal_core_gate') &&
+    verifiedDaoTraceInsight >= 80;
+  const p6PrereqOk =
+    p5PrereqOk &&
+    nodes.includes('node_v12_m18_legion_orders_audit') &&
+    nodes.includes('node_v12_m19_palaces_survey') &&
+    bosses.includes('v12_boss_core_palace_emperor') &&
+    verifiedDaoTraceInsight >= 90;
+  const rawRp = input.researchProgress;
+  const conPreDeepVerified = Math.min(normalizeV12ResearchPct(rawRp.consciousnessPct), Math.min(100, conBase));
+  const p7PrereqOk =
+    p6PrereqOk &&
+    nodes.includes('node_v12_m20_revival_circuit_study') &&
+    nodes.includes('node_v12_m21_consciousness_spectrum') &&
+    flags.includes('flag_v12_ch6_core_complete') &&
+    flags.includes('flag_v12_revival_research_done') &&
+    conPreDeepVerified >= 75 &&
+    verifiedDaoTraceInsight >= 103;
+
+  const clampActionCount = (actionId: string): number => {
+    const spec = VOLUME12_RESEARCH_MATERIAL_ACTION_MAP[actionId];
+    if (!spec) return 0;
+    const raw = Math.floor(Number(input.researchActionCounts[actionId]) || 0);
+    return Math.max(0, Math.min(spec.maxRuns, raw));
+  };
+
+  // Consciousness action gain
+  const conFinalRuns =
+    p7PrereqOk && conBase >= 85 && nodes.includes('node_v12_m21_consciousness_spectrum')
+      ? clampActionCount('act_res_con_final_synthesis')
+      : 0;
+  const explainableCon = Math.min(VOLUME12_RESEARCH_PCT_MAX, conBase + conFinalRuns * 5);
+
+  // Primordial sequential action gain (L1 -> L2 -> Deep)
+  const l1Runs = p1PrereqOk ? clampActionCount('act_res_pri_l1_analysis') : 0;
+  const priAfterL1 = priBase + l1Runs * 5;
+  const l2Runs = p3PrereqOk && priAfterL1 >= 30 ? clampActionCount('act_res_pri_l2_analysis') : 0;
+  const priAfterL2 = priAfterL1 + l2Runs * 8;
+  const priDeepRuns =
+    p7PrereqOk && priAfterL2 >= 85 ? clampActionCount('act_res_pri_l2_deep_synthesis') : 0;
+  const explainablePri = Math.min(VOLUME12_RESEARCH_PCT_MAX, priAfterL2 + priDeepRuns * 5);
+
+  // Revival sequential action gain (Netherworld Seal -> Final Cut)
+  const hasSealSource =
+    puzzles.includes('puz_v12_netherworld_archive_decode') ||
+    bosses.includes('v12_boss_netherworld_sovereign') ||
+    quests.includes('q_v12_h04_samsara_source');
+  const sealRuns =
+    p5PrereqOk && hasSealSource ? clampActionCount('act_res_rev_seal_analysis') : 0;
+  const revAfterSeal = revBase + sealRuns * 10;
+  const revFinalRuns =
+    p7PrereqOk && revAfterSeal >= 85 && nodes.includes('node_v12_m20_revival_circuit_study')
+      ? clampActionCount('act_res_rev_final_cut')
+      : 0;
+  const explainableRev = Math.min(VOLUME12_RESEARCH_PCT_MAX, revAfterSeal + revFinalRuns * 5);
+
+  const verifiedResearchProgress: Volume12ResearchProgress = {
+    consciousnessPct: Math.min(normalizeV12ResearchPct(rawRp.consciousnessPct), explainableCon),
+    primordialPct: Math.min(normalizeV12ResearchPct(rawRp.primordialPct), explainablePri),
+    revivalPct: Math.min(normalizeV12ResearchPct(rawRp.revivalPct), explainableRev),
+    ...(rawRp.lockedBeforeJidaoPctFloor !== undefined
+      ? { lockedBeforeJidaoPctFloor: normalizeV12ResearchPct(rawRp.lockedBeforeJidaoPctFloor) }
+      : {}),
+  };
+
+  return {
+    verifiedTenFiends,
+    verifiedSuppressedAncestors,
+    verifiedSageMarks,
+    verifiedDaoTraceInsight,
+    verifiedDaoSourcesRecorded,
+    verifiedResearchProgress,
+    verifiedResearchSourcesRecorded,
+    verifiedAnlanState,
+  };
 }
 
 export interface V12AuthorityCheckChecklistItem {
@@ -260,31 +617,29 @@ export function evaluateV12AuthorityTierEvidence(
     return { met: true, checklist: [], unmetReasons: [] };
   }
 
+  const verified = resolveVerifiedV12AuthorityEvidence(input);
   const flags = input.plotFlags;
   const bosses = input.defeatedBosses;
   const nodes = input.completedNodes;
-  const dao = normalizeV12DaoTraceInsight(input.daoTraceInsight);
-  const daoSources = input.daoTraceSourcesRecorded;
-  const rp = input.researchProgress;
-  const fiends = input.tenFiendsDefeated;
-  const anlan = input.anlanState;
-  const sageMarks = input.sageMarks;
-  const suppressedAncestors = VOLUME12_ANCESTOR_BOSS_IDS.filter(
-    (id) => (input.ancestorsTracker[id]?.suppressedCount ?? 0) >= 1
-  ).length;
+  const dao = verified.verifiedDaoTraceInsight;
+  const rp = verified.verifiedResearchProgress;
+  const fiends = verified.verifiedTenFiends;
+  const anlan = verified.verifiedAnlanState;
+  const sageMarks = verified.verifiedSageMarks;
+  const suppressedAncestors = verified.verifiedSuppressedAncestors.length;
 
   const ch1Verified =
     flags.includes('flag_v12_ch1_channel_complete') &&
     nodes.includes('node_v12_m03_counterflow_array') &&
-    (bosses.includes('v12_boss_soul_river_emperor') || daoSources.includes('dao_boss_soul_river'));
+    bosses.includes('v12_boss_soul_river_emperor');
   const ch2Verified =
     flags.includes('flag_v12_ch2_channel_complete') &&
     nodes.includes('node_v12_m06_duande_counsel') &&
-    (bosses.includes('v12_boss_tomb_coffin_emperor') || daoSources.includes('dao_boss_tomb_coffin'));
+    bosses.includes('v12_boss_tomb_coffin_emperor');
   const ch3Verified =
     flags.includes('flag_v12_ch3_channel_complete') &&
     nodes.includes('node_v12_m09_sever_four_chains') &&
-    (bosses.includes('v12_boss_four_poles_emperor') || daoSources.includes('dao_boss_four_poles'));
+    bosses.includes('v12_boss_four_poles_emperor');
 
   const checklist: V12AuthorityCheckChecklistItem[] = [];
   const unmetReasons: string[] = [];
@@ -310,7 +665,7 @@ export function evaluateV12AuthorityTierEvidence(
         '1 条',
         '需先完整贯通魂河、天帝葬坑或四极浮土中至少 1 条通道。'
       );
-      pushReq(dao >= 5, '道痕感悟积累', `${dao}`, '5', `道痕感悟不足（${dao} / 5）。`);
+      pushReq(dao >= 5, '实证道痕感悟积累', `${dao}`, '5', `可验证道痕感悟不足（${dao} / 5）。`);
       break;
     }
     case 'P2': {
@@ -322,18 +677,17 @@ export function evaluateV12AuthorityTierEvidence(
         '3 / 3 条',
         `三大主通道尚未全部贯通（${doneChannels} / 3）。`
       );
-      pushReq(dao >= 15, '道痕感悟积累', `${dao}`, '15', `道痕感悟不足（${dao} / 15）。`);
+      pushReq(dao >= 15, '实证道痕感悟积累', `${dao}`, '15', `可验证道痕感悟不足（${dao} / 15）。`);
       break;
     }
     case 'P3': {
       const ch4Flag = flags.includes('flag_v12_ch4_periphery_complete');
       const m13Done = nodes.includes('node_v12_m13_huang_solitary_projection');
-      const peripheryBossDone =
-        bosses.includes('v12_boss_periphery_war_emperor') || daoSources.includes('dao_boss_periphery');
+      const peripheryBossDone = bosses.includes('v12_boss_periphery_war_emperor');
       pushReq(ch4Flag, '第四篇外围主线全通', ch4Flag ? '已达成' : '未达成', '已达成', '需先完成第四篇高原外围全部主线。');
       pushReq(m13Done, 'XII-13 荒之独战投影印证', m13Done ? '已完成' : '未完成', '已完成', '需先完成 XII-13【荒之独战投影】探索节点。');
-      pushReq(peripheryBossDone, '击败外围终战首领', peripheryBossDone ? '已击败' : '未击败', '已击败', '需先击败【万古终战 · 高原外围战帝】。');
-      pushReq(dao >= 40, '道痕感悟积累', `${dao}`, '40', `道痕感悟不足（${dao} / 40）。`);
+      pushReq(peripheryBossDone, '击败外围终战首领', peripheryBossDone ? '已击败' : '未击败', '已击败', '需先在战斗中击败【万古终战 · 高原外围战帝】。');
+      pushReq(dao >= 40, '实证道痕感悟积累', `${dao}`, '40', `可验证道痕感悟不足（${dao} / 40）。`);
       break;
     }
     case 'P4': {
@@ -341,10 +695,10 @@ export function evaluateV12AuthorityTierEvidence(
       const m15Done = nodes.includes('node_v12_m15_fiend_dao_analysis');
       pushReq(
         fiends.length >= 6,
-        '十凶试锋战绩',
+        '十凶实证战绩',
         `${fiends.length} / 10`,
         '6 / 10',
-        `十凶击败不足 6 位（当前 ${fiends.length}）。`
+        `可验证十凶击败不足 6 位（当前 ${fiends.length}）。`
       );
       pushReq(
         anlan.xiandiDefeated,
@@ -360,7 +714,7 @@ export function evaluateV12AuthorityTierEvidence(
         '2 / 2',
         '需先完成 XII-14 隔离采样与 XII-15 十凶道果解析节点。'
       );
-      pushReq(dao >= 55, '道痕感悟积累', `${dao}`, '55', `道痕感悟不足（${dao} / 55）。`);
+      pushReq(dao >= 55, '实证道痕感悟积累', `${dao}`, '55', `可验证道痕感悟不足（${dao} / 55）。`);
       break;
     }
     case 'P5': {
@@ -368,10 +722,10 @@ export function evaluateV12AuthorityTierEvidence(
       const m17Done = nodes.includes('node_v12_m17_unseal_core_gate');
       pushReq(
         fiends.length >= 10,
-        '十凶全数镇压',
+        '十凶实证全数镇压',
         `${fiends.length} / 10`,
         '10 / 10',
-        `十凶尚未全数镇压（${fiends.length} / 10）。`
+        `可验证十凶尚未全数镇压（${fiends.length} / 10）。`
       );
       pushReq(
         anlan.jidaoDefeated,
@@ -387,14 +741,13 @@ export function evaluateV12AuthorityTierEvidence(
         '已贯通',
         '需完成 XII-17 启封节点及第五篇全部主线。'
       );
-      pushReq(dao >= 80, '道痕感悟积累', `${dao}`, '80', `道痕感悟不足（${dao} / 80）。`);
+      pushReq(dao >= 80, '实证道痕感悟积累', `${dao}`, '80', `可验证道痕感悟不足（${dao} / 80）。`);
       break;
     }
     case 'P6': {
       const m18Done = nodes.includes('node_v12_m18_legion_orders_audit');
       const m19Done = nodes.includes('node_v12_m19_palaces_survey');
-      const coreBossDone =
-        bosses.includes('v12_boss_core_palace_emperor') || daoSources.includes('dao_boss_core_palace');
+      const coreBossDone = bosses.includes('v12_boss_core_palace_emperor');
       pushReq(
         m18Done && m19Done,
         'XII-18 / XII-19 核心外殿探查',
@@ -409,7 +762,7 @@ export function evaluateV12AuthorityTierEvidence(
         '已击败',
         '需先击败【黑暗古殿 · 核心仙帝首领】。'
       );
-      pushReq(dao >= 90, '道痕感悟积累', `${dao}`, '90', `道痕感悟不足（${dao} / 90）。`);
+      pushReq(dao >= 90, '实证道痕感悟积累', `${dao}`, '90', `可验证道痕感悟不足（${dao} / 90）。`);
       break;
     }
     case 'P7': {
@@ -425,12 +778,12 @@ export function evaluateV12AuthorityTierEvidence(
       );
       pushReq(
         rp.consciousnessPct >= 75,
-        '高原意识研究进度',
+        '实证高原意识研究进度',
         `${rp.consciousnessPct}%`,
         '75%',
-        `高原意识研究需达到 75%（当前 ${rp.consciousnessPct}%）。`
+        `可验证高原意识研究需达到 75%（当前 ${rp.consciousnessPct}%）。`
       );
-      pushReq(dao >= 103, '道痕感悟积累', `${dao}`, '103', `道痕感悟不足（${dao} / 103）。`);
+      pushReq(dao >= 103, '实证道痕感悟积累', `${dao}`, '103', `可验证道痕感悟不足（${dao} / 103）。`);
       break;
     }
     case 'P8': {
@@ -451,31 +804,31 @@ export function evaluateV12AuthorityTierEvidence(
       );
       pushReq(
         sageMarks.length >= 6,
-        '六大先贤真实印记',
+        '六大先贤实证印记',
         `${sageMarks.length} / 6`,
         '6 / 6',
-        `须集齐 6 枚合法先贤印记（当前 ${sageMarks.length}）。`
+        `须集齐 6 枚实证先贤印记（当前 ${sageMarks.length}）。`
       );
-      pushReq(dao >= 120, '道痕感悟积累', `${dao}`, '120', `道痕感悟不足（${dao} / 120）。`);
+      pushReq(dao >= 120, '实证道痕感悟积累', `${dao}`, '120', `可验证道痕感悟不足（${dao} / 120）。`);
       break;
     }
     case 'P9': {
       const minPct = Math.min(rp.consciousnessPct, rp.primordialPct, rp.revivalPct);
       pushReq(
         suppressedAncestors >= 1,
-        '初镇诡异始祖战绩',
+        '实证初镇诡异始祖战绩',
         `${suppressedAncestors} 尊`,
         '至少 1 尊',
-        '须在十祖遗忘殿堂中至少压制 1 尊诡异始祖。'
+        '须在实证战斗中至少镇压 1 尊诡异始祖。'
       );
       pushReq(
         minPct >= 75,
-        '三条原初研究齐达 75%',
+        '三条原初研究实证齐达 75%',
         `${minPct.toFixed(1)}%`,
         '75%',
-        `三条原初研究进度须全部达到 75%（当前最低 ${minPct.toFixed(1)}%）。`
+        `三条原初研究可验证进度须全部达到 75%（当前最低 ${minPct.toFixed(1)}%）。`
       );
-      pushReq(dao >= 130, '道痕感悟积累', `${dao}`, '130', `道痕感悟不足（${dao} / 130）。`);
+      pushReq(dao >= 130, '实证道痕感悟积累', `${dao}`, '130', `可验证道痕感悟不足（${dao} / 130）。`);
       break;
     }
     case 'P10': {
@@ -484,10 +837,10 @@ export function evaluateV12AuthorityTierEvidence(
       const minPct = Math.min(rp.consciousnessPct, rp.primordialPct, rp.revivalPct);
       pushReq(
         suppressedAncestors >= 10,
-        '十大诡异始祖全部压制',
+        '十大诡异始祖实证全数压制',
         `${suppressedAncestors} / 10 尊`,
         '10 / 10 尊',
-        `须全部压制十大诡异始祖（当前 ${suppressedAncestors} / 10）。`
+        `须在实证战斗中全部压制十大诡异始祖（当前 ${suppressedAncestors} / 10）。`
       );
       pushReq(
         m23Done && m24Done,
@@ -498,12 +851,12 @@ export function evaluateV12AuthorityTierEvidence(
       );
       pushReq(
         minPct >= 90,
-        '三条原初研究齐达 90%',
+        '三条原初研究实证齐达 90%',
         `${minPct.toFixed(1)}%`,
         '90%',
-        `三条原初研究进度须全部达到 90%（当前最低 ${minPct.toFixed(1)}%）。`
+        `三条原初研究可验证进度须全部达到 90%（当前最低 ${minPct.toFixed(1)}%）。`
       );
-      pushReq(dao >= 150, '道痕感悟满盈', `${dao}`, '150', `道痕感悟须达到满值 150（当前 ${dao}）。`);
+      pushReq(dao >= 150, '实证道痕感悟满盈', `${dao}`, '150', `可验证道痕感悟须达到满值 150（当前 ${dao}）。`);
       break;
     }
   }
@@ -597,19 +950,6 @@ export function cloneVolume12State(
   const base = createDefaultVolume12State();
   if (!src) return base;
 
-  const ancestorsTracker: Record<string, Volume12AncestorRecord> = {};
-  if (src.ancestorsTracker && typeof src.ancestorsTracker === 'object') {
-    for (const [id, rec] of Object.entries(src.ancestorsTracker)) {
-      if (rec && typeof rec === 'object') {
-        ancestorsTracker[id] = {
-          suppressedCount: Math.max(0, Math.floor(Number(rec.suppressedCount) || 0)),
-          revivalObservedCount: Math.max(0, Math.floor(Number(rec.revivalObservedCount) || 0)),
-          permanentlyTerminated: Boolean(rec.permanentlyTerminated),
-        };
-      }
-    }
-  }
-
   const rawTier = Number(src.r29InternalTier);
   const r29InternalTier = (
     Number.isInteger(rawTier) && rawTier >= 0 && rawTier <= 10 ? rawTier : 0
@@ -626,6 +966,70 @@ export function cloneVolume12State(
       ? (src.xiandiInternalSubStage as Volume12XiandiInternalSubStage)
       : 'entry';
 
+  const rawBattle = src.altarFinalBattle;
+  const nodesRemaining: [boolean, boolean, boolean, boolean] = Array.isArray(rawBattle?.nodesRemaining) &&
+    rawBattle.nodesRemaining.length === 4
+    ? [
+        Boolean(rawBattle.nodesRemaining[0]),
+        Boolean(rawBattle.nodesRemaining[1]),
+        Boolean(rawBattle.nodesRemaining[2]),
+        Boolean(rawBattle.nodesRemaining[3]),
+      ]
+    : [true, true, true, true];
+  const nodeHp: [number, number, number, number] = Array.isArray(rawBattle?.nodeHp) &&
+    rawBattle.nodeHp.length === 4
+    ? [
+        Math.max(0, Number(rawBattle.nodeHp[0]) || 0),
+        Math.max(0, Number(rawBattle.nodeHp[1]) || 0),
+        Math.max(0, Number(rawBattle.nodeHp[2]) || 0),
+        Math.max(0, Number(rawBattle.nodeHp[3]) || 0),
+      ]
+    : [V12_ALTAR_NODE_MAX_HP, V12_ALTAR_NODE_MAX_HP, V12_ALTAR_NODE_MAX_HP, V12_ALTAR_NODE_MAX_HP];
+
+  const evFlags = Array.isArray(evidence?.plotFlags) ? evidence.plotFlags : [];
+  const evBosses = Array.isArray(evidence?.defeatedBosses) ? evidence.defeatedBosses : [];
+  const evNodes = Array.isArray(evidence?.completedNodes) ? evidence.completedNodes : [];
+  const evPuzzles = Array.isArray(evidence?.solvedPuzzleIds) ? evidence.solvedPuzzleIds : [];
+  const evQuests = Array.isArray(evidence?.claimedQuestIds) ? evidence.claimedQuestIds : [];
+
+  const battleNodesAllDestroyed =
+    Boolean(rawBattle?.ancestorsTerminated) && nodesRemaining.every((rem) => !rem);
+  const altarOriginShattered = evidence
+    ? evFlags.includes('flag_v12_altar_origin_shattered') && battleNodesAllDestroyed
+    : battleNodesAllDestroyed;
+
+  const ancestorsTracker: Record<string, Volume12AncestorRecord> = {};
+  if (src.ancestorsTracker && typeof src.ancestorsTracker === 'object') {
+    for (const [id, rec] of Object.entries(src.ancestorsTracker)) {
+      if (!VOLUME12_ANCESTOR_BOSS_ID_SET.has(id) || !rec || typeof rec !== 'object') {
+        continue;
+      }
+      const suppressedCount = Math.max(0, Math.floor(Number(rec.suppressedCount) || 0));
+      const revivalObservedCount = Math.min(
+        suppressedCount,
+        Math.max(0, Math.floor(Number(rec.revivalObservedCount) || 0))
+      );
+      ancestorsTracker[id] = {
+        suppressedCount,
+        revivalObservedCount,
+        permanentlyTerminated: Boolean(rec.permanentlyTerminated) && altarOriginShattered,
+      };
+    }
+  }
+
+  const primordialResearch: Volume12State['primordialResearch'] = {
+    l1Fragments: Math.max(0, Math.floor(Number(src.primordialResearch?.l1Fragments) || 0)),
+    l2HighDensitySamples: Math.max(0, Math.floor(Number(src.primordialResearch?.l2HighDensitySamples) || 0)),
+    plateauConsciousnessStudied: Boolean(src.primordialResearch?.plateauConsciousnessStudied),
+    revivalMechanismCracked: Boolean(src.primordialResearch?.revivalMechanismCracked),
+    altarNodesLocated: Boolean(src.primordialResearch?.altarNodesLocated),
+    consciousnessInterferenceBlocked: Boolean(src.primordialResearch?.consciousnessInterferenceBlocked),
+    netherworldEvidenceFound: Boolean(src.primordialResearch?.netherworldEvidenceFound),
+    studiedNodes: Array.isArray(src.primordialResearch?.studiedNodes)
+      ? Array.from(new Set(src.primordialResearch.studiedNodes.filter((x) => typeof x === 'string')))
+      : [],
+  };
+
   const rawResearch = src.researchProgress;
   const lockedFloorNum = Number(rawResearch?.lockedBeforeJidaoPctFloor);
   const researchProgress: Volume12ResearchProgress = {
@@ -640,7 +1044,7 @@ export function cloneVolume12State(
   };
 
   const hasExplicitResearchSources = Array.isArray(src.researchSourcesRecorded);
-  const researchSourcesRecorded: string[] = hasExplicitResearchSources
+  let researchSourcesRecorded: string[] = hasExplicitResearchSources
     ? Array.from(new Set(src.researchSourcesRecorded!.filter((x) => typeof x === 'string')))
     : [];
 
@@ -657,54 +1061,19 @@ export function cloneVolume12State(
     }
   }
 
-  // Stage XII-BATCH3-3A1: One-time idempotent legacy Schema 9 research migration.
-  // Only applies when loading a pre-3A1 save (researchSourcesRecorded absent) AND corroborated evidence exists.
-  // Never interprets a single legacy boolean as 100%, never fabricates progress without evidence,
-  // never lowers existing progress, and never double-grants on subsequent loads or Mod toggles.
+  // Stage XII-BATCH3-3A1 / 3A2-R1: One-time idempotent legacy Schema 9 research migration.
   if (!hasExplicitResearchSources && evidence) {
-    const evFlags = Array.isArray(evidence.plotFlags) ? evidence.plotFlags : [];
-    const evNodes = Array.isArray(evidence.completedNodes) ? evidence.completedNodes : [];
-    let conFloor = 0;
-    let priFloor = 0;
-    let revFloor = 0;
-    let revNetherCorroborated = false;
-    let revCrackedCorroborated = false;
-
-    for (const rule of VOLUME12_LEGACY_RESEARCH_MIGRATION_RULES) {
-      const legacyBoolOk =
-        rule.legacyBooleanKey === 'none'
-          ? true
-          : Boolean(src.primordialResearch?.[rule.legacyBooleanKey]);
-      if (!legacyBoolOk) continue;
-
-      const flagOk = rule.requiredCorroboratingFlags.some((fl) => evFlags.includes(fl));
-      const nodeOk = rule.requiredCorroboratingNodes.some((nd) => evNodes.includes(nd));
-      if (!flagOk && !nodeOk) continue;
-
-      if (rule.track === 'consciousness') {
-        conFloor = Math.max(conFloor, rule.migratedFloorPct);
-      } else if (rule.track === 'primordial') {
-        priFloor = Math.max(priFloor, rule.migratedFloorPct);
-      } else if (rule.track === 'revival') {
-        revFloor = Math.max(revFloor, rule.migratedFloorPct);
-        if (rule.id === 'legacy_rev_netherworld') revNetherCorroborated = true;
-        if (rule.id === 'legacy_rev_cracked') revCrackedCorroborated = true;
-      }
+    const legacy = computeCorroboratedLegacyResearchSummary(primordialResearch, evFlags, evNodes);
+    if (legacy.conFloor > 0 && researchProgress.consciousnessPct < legacy.conFloor) {
+      researchProgress.consciousnessPct = legacy.conFloor;
     }
-    if (revNetherCorroborated && revCrackedCorroborated) {
-      revFloor = Math.max(revFloor, 65);
+    if (legacy.priFloor > 0 && researchProgress.primordialPct < legacy.priFloor) {
+      researchProgress.primordialPct = legacy.priFloor;
     }
-
-    if (conFloor > 0 && researchProgress.consciousnessPct < conFloor) {
-      researchProgress.consciousnessPct = conFloor;
+    if (legacy.revFloor > 0 && researchProgress.revivalPct < legacy.revFloor) {
+      researchProgress.revivalPct = legacy.revFloor;
     }
-    if (priFloor > 0 && researchProgress.primordialPct < priFloor) {
-      researchProgress.primordialPct = priFloor;
-    }
-    if (revFloor > 0 && researchProgress.revivalPct < revFloor) {
-      researchProgress.revivalPct = revFloor;
-    }
-    if (conFloor > 0 || priFloor > 0 || revFloor > 0) {
+    if (legacy.conFloor > 0 || legacy.priFloor > 0 || legacy.revFloor > 0) {
       researchSourcesRecorded.push('legacy_migration:schema9_v1');
     }
   }
@@ -759,33 +1128,45 @@ export function cloneVolume12State(
     }
   }
 
-  const rawBattle = src.altarFinalBattle;
-  const nodesRemaining: [boolean, boolean, boolean, boolean] = Array.isArray(rawBattle?.nodesRemaining) &&
-    rawBattle.nodesRemaining.length === 4
-    ? [
-        Boolean(rawBattle.nodesRemaining[0]),
-        Boolean(rawBattle.nodesRemaining[1]),
-        Boolean(rawBattle.nodesRemaining[2]),
-        Boolean(rawBattle.nodesRemaining[3]),
-      ]
-    : [true, true, true, true];
-  const nodeHp: [number, number, number, number] = Array.isArray(rawBattle?.nodeHp) &&
-    rawBattle.nodeHp.length === 4
-    ? [
-        Math.max(0, Number(rawBattle.nodeHp[0]) || 0),
-        Math.max(0, Number(rawBattle.nodeHp[1]) || 0),
-        Math.max(0, Number(rawBattle.nodeHp[2]) || 0),
-        Math.max(0, Number(rawBattle.nodeHp[3]) || 0),
-      ]
-    : [V12_ALTAR_NODE_MAX_HP, V12_ALTAR_NODE_MAX_HP, V12_ALTAR_NODE_MAX_HP, V12_ALTAR_NODE_MAX_HP];
-
   const daoTraceInsight = normalizeV12DaoTraceInsight(src.daoTraceInsight);
-  const daoTraceSourcesRecorded = Array.isArray(src.daoTraceSourcesRecorded)
-    ? Array.from(new Set(src.daoTraceSourcesRecorded.filter((x) => typeof x === 'string')))
+  const hasExplicitDaoSources = Array.isArray(src.daoTraceSourcesRecorded);
+  let daoTraceSourcesRecorded = hasExplicitDaoSources
+    ? Array.from(new Set(src.daoTraceSourcesRecorded!.filter((x) => typeof x === 'string')))
     : [];
   const verifiedAnlan = resolveVerifiedV12AnlanState(src.anlanState, evidence);
   const tenFiendsDefeated = sanitizeValidV12TenFiendIds(src.tenFiendsDefeated);
   const sageMarks = sanitizeValidV12SageMarks(src.sageMarks);
+
+  const authEvidenceInput: V12AuthorityEvidenceInput = {
+    plotFlags: evFlags,
+    defeatedBosses: evBosses,
+    completedNodes: evNodes,
+    solvedPuzzleIds: evPuzzles,
+    claimedQuestIds: evQuests,
+    daoTraceInsight,
+    daoTraceSourcesRecorded,
+    hasExplicitDaoSources,
+    researchProgress,
+    researchSourcesRecorded,
+    researchActionCounts,
+    hasExplicitResearchSources: hasExplicitResearchSources || researchSourcesRecorded.includes('legacy_migration:schema9_v1'),
+    primordialResearch,
+    altarOriginShattered,
+    tenFiendsDefeated,
+    anlanState: verifiedAnlan,
+    sageMarks,
+    ancestorsTracker,
+  };
+
+  if (evidence) {
+    const resolvedEvidence = resolveVerifiedV12AuthorityEvidence(authEvidenceInput);
+    daoTraceSourcesRecorded = resolvedEvidence.verifiedDaoSourcesRecorded;
+    researchSourcesRecorded = resolvedEvidence.verifiedResearchSourcesRecorded;
+    authEvidenceInput.daoTraceSourcesRecorded = daoTraceSourcesRecorded;
+    authEvidenceInput.researchSourcesRecorded = researchSourcesRecorded;
+    authEvidenceInput.hasExplicitDaoSources = true;
+    authEvidenceInput.hasExplicitResearchSources = true;
+  }
 
   const authorityHistory: Volume12AuthorityTransitionRecord[] = Array.isArray(src.authorityHistory)
     ? src.authorityHistory
@@ -807,18 +1188,7 @@ export function cloneVolume12State(
   const logs = Array.isArray(src.logs) ? src.logs.slice(0, 60).map((l) => ({ ...l })) : [];
   const authReconcile = reconcileV12AuthorityLevelFromContext(
     src.authorityLevel,
-    {
-      plotFlags: Array.isArray(evidence?.plotFlags) ? evidence.plotFlags : [],
-      defeatedBosses: Array.isArray(evidence?.defeatedBosses) ? evidence.defeatedBosses : [],
-      completedNodes: Array.isArray(evidence?.completedNodes) ? evidence.completedNodes : [],
-      daoTraceInsight,
-      daoTraceSourcesRecorded,
-      researchProgress,
-      tenFiendsDefeated,
-      anlanState: verifiedAnlan,
-      sageMarks,
-      ancestorsTracker,
-    },
+    authEvidenceInput,
     Boolean(evidence)
   );
   if (authReconcile.reconciled && authReconcile.reason) {
@@ -861,18 +1231,7 @@ export function cloneVolume12State(
       typeof src.v12CorruptionLastSettledAt === 'number' && Number.isFinite(src.v12CorruptionLastSettledAt)
         ? src.v12CorruptionLastSettledAt
         : null,
-    primordialResearch: {
-      l1Fragments: Math.max(0, Math.floor(Number(src.primordialResearch?.l1Fragments) || 0)),
-      l2HighDensitySamples: Math.max(0, Math.floor(Number(src.primordialResearch?.l2HighDensitySamples) || 0)),
-      plateauConsciousnessStudied: Boolean(src.primordialResearch?.plateauConsciousnessStudied),
-      revivalMechanismCracked: Boolean(src.primordialResearch?.revivalMechanismCracked),
-      altarNodesLocated: Boolean(src.primordialResearch?.altarNodesLocated),
-      consciousnessInterferenceBlocked: Boolean(src.primordialResearch?.consciousnessInterferenceBlocked),
-      netherworldEvidenceFound: Boolean(src.primordialResearch?.netherworldEvidenceFound),
-      studiedNodes: Array.isArray(src.primordialResearch?.studiedNodes)
-        ? Array.from(new Set(src.primordialResearch.studiedNodes.filter((x) => typeof x === 'string')))
-        : [],
-    },
+    primordialResearch,
     anlanState: verifiedAnlan,
     tenFiendsDefeated,
     ancestorsTracker,
@@ -1313,16 +1672,40 @@ export function setV12AuthorityLevel(
 export function extractV12AuthorityEvidenceFromState(state: GameState): V12AuthorityEvidenceInput {
   const v12 = state.volume12 ?? createDefaultVolume12State();
   const rp = v12.researchProgress ?? { consciousnessPct: 0, primordialPct: 0, revivalPct: 0 };
+  const solvedPuzzleIds: string[] = [];
+  if (state.exploration?.puzzles) {
+    for (const [pId, rec] of Object.entries(state.exploration.puzzles)) {
+      if (rec?.solved) solvedPuzzleIds.push(pId);
+    }
+  }
+  const claimedQuestIds: string[] = [];
+  if (state.quests) {
+    for (const [qId, qEntry] of Object.entries(state.quests)) {
+      if (qEntry?.status === 'claimed' || qEntry?.status === 'completed') {
+        claimedQuestIds.push(qId);
+      }
+    }
+  }
+  const flags = state.lore?.plotFlags ?? [];
+  const battle = v12.altarFinalBattle;
+  const altarOriginShattered =
+    flags.includes('flag_v12_altar_origin_shattered') &&
+    Boolean(battle?.ancestorsTerminated) &&
+    Array.isArray(battle?.nodesRemaining) &&
+    battle.nodesRemaining.every((rem) => !rem);
   const verifiedAnlan = resolveVerifiedV12AnlanState(v12.anlanState, {
-    plotFlags: state.lore?.plotFlags,
+    plotFlags: flags,
     defeatedBosses: state.defeatedBosses,
   });
   return {
-    plotFlags: state.lore?.plotFlags ?? [],
+    plotFlags: flags,
     defeatedBosses: state.defeatedBosses ?? [],
     completedNodes: state.exploration?.completedNodes ?? [],
+    solvedPuzzleIds,
+    claimedQuestIds,
     daoTraceInsight: normalizeV12DaoTraceInsight(v12.daoTraceInsight),
     daoTraceSourcesRecorded: v12.daoTraceSourcesRecorded ?? [],
+    hasExplicitDaoSources: Array.isArray(v12.daoTraceSourcesRecorded),
     researchProgress: {
       consciousnessPct: normalizeV12ResearchPct(rp.consciousnessPct),
       primordialPct: normalizeV12ResearchPct(rp.primordialPct),
@@ -1331,6 +1714,11 @@ export function extractV12AuthorityEvidenceFromState(state: GameState): V12Autho
         ? { lockedBeforeJidaoPctFloor: normalizeV12ResearchPct(rp.lockedBeforeJidaoPctFloor) }
         : {}),
     },
+    researchSourcesRecorded: v12.researchSourcesRecorded ?? [],
+    researchActionCounts: v12.researchActionCounts ?? {},
+    hasExplicitResearchSources: Array.isArray(v12.researchSourcesRecorded),
+    primordialResearch: v12.primordialResearch,
+    altarOriginShattered,
     tenFiendsDefeated: sanitizeValidV12TenFiendIds(v12.tenFiendsDefeated),
     anlanState: verifiedAnlan,
     sageMarks: sanitizeValidV12SageMarks(v12.sageMarks),
@@ -1341,7 +1729,7 @@ export function extractV12AuthorityEvidenceFromState(state: GameState): V12Autho
 /**
  * 权威完整性收敛（Fail-Closed）：
  * 若当前存档或内存状态的 authorityLevel 超出了真实世界连续实证所能支持的最大等级，
- * 则立即向下回退收敛并保留可审计记录，绝不允许无证据越级权限生效。
+ * 或存在无世界证据支撑的源记录/始祖越界数据，则立即清理并收敛，绝不允许无证据越级权限生效。
  */
 export function reconcileV12AuthorityProgress(
   state: GameState,
@@ -1353,11 +1741,35 @@ export function reconcileV12AuthorityProgress(
   reason?: string;
 } {
   const v12 = ensureVolume12State(state);
-  const res = reconcileV12AuthorityLevelFromContext(
-    v12.authorityLevel,
-    extractV12AuthorityEvidenceFromState(state),
-    true
-  );
+  const evInput = extractV12AuthorityEvidenceFromState(state);
+
+  // Sanitize ancestorsTracker against whitelist & clamp forged counts/termination
+  const cleanTracker: Record<string, Volume12AncestorRecord> = {};
+  for (const [id, rec] of Object.entries(v12.ancestorsTracker ?? {})) {
+    if (!VOLUME12_ANCESTOR_BOSS_ID_SET.has(id) || !rec || typeof rec !== 'object') continue;
+    const sup = Math.max(0, Math.floor(Number(rec.suppressedCount) || 0));
+    const rev = Math.min(sup, Math.max(0, Math.floor(Number(rec.revivalObservedCount) || 0)));
+    cleanTracker[id] = {
+      suppressedCount: sup,
+      revivalObservedCount: rev,
+      permanentlyTerminated: Boolean(rec.permanentlyTerminated) && evInput.altarOriginShattered,
+    };
+  }
+  v12.ancestorsTracker = cleanTracker;
+  evInput.ancestorsTracker = cleanTracker;
+
+  // Prune uncorroborated source IDs so forged source lists cannot explain forged totals or stick across syncs
+  const verified = resolveVerifiedV12AuthorityEvidence(evInput);
+  if (Array.isArray(v12.daoTraceSourcesRecorded)) {
+    v12.daoTraceSourcesRecorded = verified.verifiedDaoSourcesRecorded;
+    evInput.daoTraceSourcesRecorded = verified.verifiedDaoSourcesRecorded;
+  }
+  if (Array.isArray(v12.researchSourcesRecorded)) {
+    v12.researchSourcesRecorded = verified.verifiedResearchSourcesRecorded;
+    evInput.researchSourcesRecorded = verified.verifiedResearchSourcesRecorded;
+  }
+
+  const res = reconcileV12AuthorityLevelFromContext(v12.authorityLevel, evInput, true);
   if (res.reconciled && res.reason) {
     v12.authorityLevel = res.level;
     if (!Array.isArray(v12.authorityHistory)) {
@@ -1995,8 +2407,10 @@ export function checkV12R29InternalBreakthrough(
     }
   }
 
-  // 3. Dao Trace Insight
-  const trace = normalizeV12DaoTraceInsight(v12.daoTraceInsight);
+  const verifiedEv = resolveVerifiedV12AuthorityEvidence(extractV12AuthorityEvidenceFromState(state));
+
+  // 3. Dao Trace Insight (cross-verified)
+  const trace = verifiedEv.verifiedDaoTraceInsight;
   const traceMet = trace >= req.minDaoTraceInsight;
   checklist.push({
     label: '道痕感悟',
@@ -2073,9 +2487,9 @@ export function checkV12R29InternalBreakthrough(
     }
   }
 
-  // 8. Ten Fiends
+  // 8. Ten Fiends (cross-verified against defeatedBosses)
   if (req.minTenFiendsDefeated !== undefined) {
-    const count = sanitizeValidV12TenFiendIds(v12.tenFiendsDefeated).length;
+    const count = verifiedEv.verifiedTenFiends.length;
     const met = count >= req.minTenFiendsDefeated;
     checklist.push({
       label: '古史十凶镇压',
@@ -2089,10 +2503,7 @@ export function checkV12R29InternalBreakthrough(
   }
 
   // 9. Anlan Milestones (verified against plotFlags / defeatedBosses)
-  const verifiedAnlan = resolveVerifiedV12AnlanState(v12.anlanState, {
-    plotFlags: state.lore?.plotFlags,
-    defeatedBosses: state.defeatedBosses,
-  });
+  const verifiedAnlan = verifiedEv.verifiedAnlanState;
   if (req.requireAnlanXiandiDefeated) {
     const met = verifiedAnlan.xiandiDefeated;
     checklist.push({
@@ -2124,9 +2535,9 @@ export function checkV12R29InternalBreakthrough(
     if (!met) unmetReasons.push('须先击破【祭坛护道者 · 安澜投影】。');
   }
 
-  // 10. Sage Marks
+  // 10. Sage Marks (cross-verified against plotFlags + originating nodes)
   if (req.minSageMarks !== undefined) {
-    const cnt = sanitizeValidV12SageMarks(v12.sageMarks).length;
+    const cnt = verifiedEv.verifiedSageMarks.length;
     const met = cnt >= req.minSageMarks;
     checklist.push({
       label: '先贤大道印记',
@@ -2137,11 +2548,9 @@ export function checkV12R29InternalBreakthrough(
     if (!met) unmetReasons.push(`先贤印记不足：${cnt} / ${req.minSageMarks}`);
   }
 
-  // 11. Suppressed Ancestors
+  // 11. Suppressed Ancestors (cross-verified against defeatedBosses)
   if (req.minSuppressedAncestors !== undefined) {
-    const cnt = VOLUME12_ANCESTOR_BOSS_IDS.filter(
-      (id) => (v12.ancestorsTracker[id]?.suppressedCount ?? 0) >= 1
-    ).length;
+    const cnt = verifiedEv.verifiedSuppressedAncestors.length;
     const met = cnt >= req.minSuppressedAncestors;
     checklist.push({
       label: '压制十大诡异始祖',
@@ -2152,9 +2561,9 @@ export function checkV12R29InternalBreakthrough(
     if (!met) unmetReasons.push(`须至少压制 ${req.minSuppressedAncestors} 尊诡异始祖（当前 ${cnt} 尊）`);
   }
 
-  // 12. Research Retention Gate (preserves >=75% without auto-filling 100%)
+  // 12. Research Retention Gate (cross-verified, preserves >=75% without auto-filling 100%)
   if (req.minAllResearchPct !== undefined) {
-    const rp = v12.researchProgress ?? { consciousnessPct: 0, primordialPct: 0, revivalPct: 0 };
+    const rp = verifiedEv.verifiedResearchProgress;
     const minPct = Math.min(rp.consciousnessPct, rp.primordialPct, rp.revivalPct);
     const met = minPct >= req.minAllResearchPct;
     checklist.push({
@@ -2210,6 +2619,7 @@ export function attemptV12R29InternalBreakthrough(
   realmIndex: number;
   breakdown?: Volume12PanelBreakdown;
 } {
+  reconcileV12AuthorityProgress(state, now);
   const check = checkV12R29InternalBreakthrough(state);
   if (!check.canBreakthrough || !check.reqSpec || !check.nextTargetKind) {
     return {
@@ -2424,6 +2834,9 @@ export function recordV12CombatVictory(
   if (!isModEnabled(state, 'perfect_zhetian')) return;
   const v12 = state.volume12;
   if (!v12) return;
+  const monsterDef = VOLUME12_MONSTERS[monsterId];
+  if (!monsterDef || !monsterDef.isV12PlateauEntity) return;
+  if (!(state.defeatedBosses ?? []).includes(monsterId)) return;
 
   if ((VOLUME12_TEN_FIEND_IDS as readonly string[]).includes(monsterId)) {
     if (!v12.tenFiendsDefeated.includes(monsterId)) {
@@ -2690,14 +3103,20 @@ export function syncVolume12Progress(state: GameState): void {
 
   v12.tenFiendsDefeated = sanitizeValidV12TenFiendIds(v12.tenFiendsDefeated);
   v12.sageMarks = sanitizeValidV12SageMarks(v12.sageMarks);
-  for (const [fl, label] of VOLUME12_SAGE_MARK_FLAG_ENTRIES) {
-    if (flags.includes(fl) && !v12.sageMarks.includes(label)) {
-      v12.sageMarks.push(label);
+  const completedNodes = state.exploration?.completedNodes ?? [];
+  for (const spec of VOLUME12_SAGE_MARK_EVIDENCE_SPECS) {
+    if (
+      flags.includes(spec.flagId) &&
+      completedNodes.includes(spec.nodeId) &&
+      !v12.sageMarks.includes(spec.label)
+    ) {
+      v12.sageMarks.push(spec.label);
     }
   }
   v12.anlanState = resolveVerifiedV12AnlanState(v12.anlanState, {
     plotFlags: flags,
     defeatedBosses: state.defeatedBosses,
+    completedNodes,
   });
 
   for (const mId of VOLUME12_ALL_MAP_IDS) {
@@ -2797,16 +3216,9 @@ function verifyV12TriggerEvidence(
     return { ok: true };
   }
   if (triggerType === 'boss') {
-    const v12 = state.volume12;
     const defeated =
       options?.verifiedCombatVictoryMonsterId === triggerTargetId ||
-      (state.defeatedBosses ?? []).includes(triggerTargetId) ||
-      Boolean(v12?.tenFiendsDefeated?.includes(triggerTargetId)) ||
-      (v12?.ancestorsTracker?.[triggerTargetId]?.suppressedCount ?? 0) >= 1 ||
-      (triggerTargetId === 'v12_boss_anlan_xiandi' && Boolean(v12?.anlanState?.xiandiDefeated)) ||
-      (triggerTargetId === 'v12_boss_anlan_jidao' && Boolean(v12?.anlanState?.jidaoDefeated)) ||
-      (triggerTargetId === 'v12_boss_anlan_altar_protector' &&
-        Boolean(v12?.anlanState?.altarProtectorCleared));
+      (state.defeatedBosses ?? []).includes(triggerTargetId);
     if (!defeated) {
       return { ok: false, reason: `尚未击败对应第十二卷关键强敌（${triggerTargetId}）。` };
     }
@@ -3076,7 +3488,10 @@ export function getV12ResearchActionStatus(
   const usedRuns = Math.max(0, Math.floor(v12?.researchActionCounts?.[actionId] ?? 0));
   const remainingRuns = Math.max(0, action.maxRuns - usedRuns);
   const fieldKey = getResearchTrackFieldKey(action.track);
-  const curPct = normalizeV12ResearchPct(v12?.researchProgress?.[fieldKey] ?? 0);
+  const verifiedResearch = resolveVerifiedV12AuthorityEvidence(
+    extractV12AuthorityEvidenceFromState(state)
+  ).verifiedResearchProgress;
+  const curPct = normalizeV12ResearchPct(verifiedResearch[fieldKey] ?? 0);
 
   const missingItems = action.costItems
     .map((ci) => {

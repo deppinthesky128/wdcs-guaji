@@ -485,6 +485,39 @@ export const VOLUME12_TEN_FIEND_IDS = [
   'v12_boss_fiend_nine_leaf_grass',
 ] as const;
 
+export const VOLUME12_SAGE_MARK_EVIDENCE_SPECS = [
+  {
+    label: '无始印记',
+    flagId: 'flag_v12_sage_wushi_mark',
+    nodeId: 'node_v12_m02_wushi_sword_trace',
+  },
+  {
+    label: '段德印记',
+    flagId: 'flag_v12_sage_duande_mark',
+    nodeId: 'node_v12_m06_duande_counsel',
+  },
+  {
+    label: '四极地脉印记',
+    flagId: 'flag_v12_sage_four_poles_mark',
+    nodeId: 'node_v12_m09_sever_four_chains',
+  },
+  {
+    label: '荒天帝印记',
+    flagId: 'flag_v12_sage_huang_mark',
+    nodeId: 'node_v12_m13_huang_solitary_projection',
+  },
+  {
+    label: '叶凡·狠人印记',
+    flagId: 'flag_v12_sage_yefan_henren_mark',
+    nodeId: 'node_v12_m12_yefan_henren_and_diguan',
+  },
+  {
+    label: '帝关石昊印记',
+    flagId: 'flag_v12_sage_diguan_shihao_mark',
+    nodeId: 'node_v12_m12_yefan_henren_and_diguan',
+  },
+] as const;
+
 export const VOLUME12_SAGE_MARK_FLAG_ENTRIES = [
   ['flag_v12_sage_wushi_mark', '无始印记'],
   ['flag_v12_sage_duande_mark', '段德印记'],
@@ -536,6 +569,9 @@ export interface Volume12AnlanEvidenceContext {
   plotFlags?: readonly string[];
   defeatedBosses?: readonly string[];
   completedNodes?: readonly string[];
+  solvedPuzzleIds?: readonly string[];
+  claimedQuestIds?: readonly string[];
+  codexMonsterKills?: Readonly<Record<string, number>>;
 }
 
 export function resolveVerifiedV12AnlanState(
@@ -597,6 +633,8 @@ export const VOLUME12_ANCESTOR_BOSS_IDS = [
   'v12_boss_ancestor_09_chaoji',
   'v12_boss_ancestor_10_kuihuang',
 ] as const;
+
+export const VOLUME12_ANCESTOR_BOSS_ID_SET: ReadonlySet<string> = new Set(VOLUME12_ANCESTOR_BOSS_IDS);
 
 // =========================================================================
 // 2. Volume 12 Official 28 Maps

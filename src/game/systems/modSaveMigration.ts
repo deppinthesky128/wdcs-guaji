@@ -377,7 +377,10 @@ export function backfillV11CollectionsFromLegacyData(
  */
 export function migrateModSaveBucket(
   bucket: ModPackSaveBucket,
-  evidence?: { defeatedBosses?: readonly string[] }
+  evidence?: {
+    defeatedBosses?: readonly string[];
+    codexMonsterKills?: Readonly<Record<string, number>>;
+  }
 ): ModPackSaveBucket {
   const missingNormalRoundsBeforeClone =
     !bucket.aboveHeavens || bucket.aboveHeavens.xiNormalExplorationRounds === undefined;
@@ -414,6 +417,13 @@ export function migrateModSaveBucket(
       plotFlags: next.lore?.plotFlags,
       defeatedBosses: safeDefeatedBosses,
       completedNodes: next.exploration?.completedNodes,
+      solvedPuzzleIds: Object.entries(next.exploration?.puzzles ?? {})
+        .filter(([, rec]) => Boolean(rec?.solved))
+        .map(([pId]) => pId),
+      claimedQuestIds: Object.entries(next.modQuests ?? {})
+        .filter(([, q]) => q?.status === 'claimed' || q?.status === 'completed')
+        .map(([qId]) => qId),
+      codexMonsterKills: evidence?.codexMonsterKills,
     });
   }
 
@@ -447,6 +457,7 @@ export function migrateGameStateModSchema(state: GameState): void {
   if (state.modSaves?.perfect_zhetian) {
     state.modSaves.perfect_zhetian = migrateModSaveBucket(state.modSaves.perfect_zhetian, {
       defeatedBosses: state.defeatedBosses,
+      codexMonsterKills: state.codex?.monsters,
     });
   }
 
@@ -461,6 +472,13 @@ export function migrateGameStateModSchema(state: GameState): void {
           plotFlags: state.lore?.plotFlags,
           defeatedBosses: state.defeatedBosses,
           completedNodes: state.exploration?.completedNodes,
+          solvedPuzzleIds: Object.entries(state.exploration?.puzzles ?? {})
+            .filter(([, rec]) => Boolean(rec?.solved))
+            .map(([pId]) => pId),
+          claimedQuestIds: Object.entries(state.quests ?? {})
+            .filter(([, q]) => q?.status === 'claimed' || q?.status === 'completed')
+            .map(([qId]) => qId),
+          codexMonsterKills: state.codex?.monsters,
         });
       }
       const knownIds = new Set<string>([

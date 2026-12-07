@@ -49,7 +49,11 @@ import {
   syncV12ResearchDualSource,
   syncVolume12Progress,
 } from './systems/volume12System';
-import { testPrepareV12AuthorityEvidenceUpTo, testSetV12ResearchTrackProgress } from './testHelpers/v12TestHelpers';
+import {
+  testPrepareV12AuthorityEvidenceUpTo,
+  testRecordV12CombatVictory,
+  testSetV12ResearchTrackProgress,
+} from './testHelpers/v12TestHelpers';
 import { GameState } from './types';
 
 function installMockStorage(): void {
@@ -184,19 +188,31 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
     assert.equal(state.volume12?.daoTraceInsight, 0);
 
     // Trigger every single configured source naturally through real gameplay actions
-    for (const src of VOLUME12_DAO_TRACE_REWARD_SOURCES) {
+    // Order dao_node_m24 after Netherworld H01..H04 so P9 (>=75% verified research) unlocks purely via gameplay without setters
+    const orderedSources = [
+      ...VOLUME12_DAO_TRACE_REWARD_SOURCES.filter((entry) => entry.id !== 'dao_node_m24'),
+      ...VOLUME12_DAO_TRACE_REWARD_SOURCES.filter((entry) => entry.id === 'dao_node_m24'),
+    ];
+    for (const src of orderedSources) {
       if (src.id === 'dao_node_m17') {
         // In 3A1-A source order, m17 precedes the Ten Fiends / Anlan P1 entries; complete them legitimately first so P4 unlocks
         for (let fi = 0; fi < 6; fi += 1) {
-          recordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[fi]);
+          testRecordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[fi]);
         }
-        recordV12CombatVictory(state, 'v12_boss_anlan_xiandi');
+        testRecordV12CombatVictory(state, 'v12_boss_anlan_xiandi');
       }
       if (src.id === 'dao_node_m24') {
-        // In 3A1-A source order, m24 appears before xii_h01..h04 & material actions, so fulfill >=75% research floor to unlock P9 cleanly
-        testSetV12ResearchTrackProgress(state, 'consciousness', Math.max(75, state.volume12?.researchProgress?.consciousnessPct ?? 0));
-        testSetV12ResearchTrackProgress(state, 'primordial', Math.max(75, state.volume12?.researchProgress?.primordialPct ?? 0));
-        testSetV12ResearchTrackProgress(state, 'revival', Math.max(75, state.volume12?.researchProgress?.revivalPct ?? 0));
+        // Fulfill >=75% verified research via active L1/L2/seal actions using natural materials so P9 unlocks cleanly
+        addItemToInventory(state, 'mat_v12_primordial_l1_fragment', 18);
+        addItemToInventory(state, 'mat_v12_primordial_l2_sample', 10);
+        addItemToInventory(state, 'item_v12_netherworld_broken_seal', 1);
+        assert.equal(advanceV12ResearchTrack(state, 'act_res_rev_seal_analysis').ok, true);
+        for (let i = 0; i < 6; i += 1) {
+          assert.equal(advanceV12ResearchTrack(state, 'act_res_pri_l1_analysis').ok, true);
+        }
+        for (let i = 0; i < 5; i += 1) {
+          assert.equal(advanceV12ResearchTrack(state, 'act_res_pri_l2_analysis').ok, true);
+        }
         advanceV12AuthorityLevel(state);
       }
       const alreadyRecorded = Boolean(state.volume12!.daoTraceSourcesRecorded?.includes(src.id));
@@ -213,7 +229,7 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
           syncVolume12Progress(state);
           advanceV12AuthorityLevel(state);
         } else if (src.triggerType === 'boss') {
-          recordV12CombatVictory(state, src.triggerTargetId);
+          testRecordV12CombatVictory(state, src.triggerTargetId);
         }
       }
       const afterVal: number = state.volume12!.daoTraceInsight ?? 0;
@@ -235,9 +251,9 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
 
     // Repeated boss kills never grant extra Dao Trace
     for (let i = 0; i < 5; i += 1) {
-      recordV12CombatVictory(state, 'v12_boss_soul_river_emperor');
-      recordV12CombatVictory(state, 'v12_boss_anlan_xiandi');
-      recordV12CombatVictory(state, 'v12_boss_ancestor_01_gaoyang');
+      testRecordV12CombatVictory(state, 'v12_boss_soul_river_emperor');
+      testRecordV12CombatVictory(state, 'v12_boss_anlan_xiandi');
+      testRecordV12CombatVictory(state, 'v12_boss_ancestor_01_gaoyang');
     }
 
     assert.equal(state.volume12?.daoTraceInsight, 150);
@@ -336,7 +352,7 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
     claimV12QuestNaturally(state, 'q_v12_ch6_03_slumber_court'); // +15 -> 85
 
     // Boss Anlan Jidao (+5% -> 90%) + L2 deep synthesis x2 (+10% -> 100%)
-    recordV12CombatVictory(state, 'v12_boss_anlan_jidao');
+    testRecordV12CombatVictory(state, 'v12_boss_anlan_jidao');
     assert.equal(state.volume12?.researchProgress?.primordialPct, 90);
     addItemToInventory(state, 'mat_v12_primordial_l2_sample', 8);
     assert.equal(advanceV12ResearchTrack(state, 'act_res_pri_l2_deep_synthesis').ok, true);
@@ -548,7 +564,7 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
     completeV12NodeNaturally(state, 'node_v12_m02_wushi_sword_trace');
     completeV12NodeNaturally(state, 'node_v12_m03_counterflow_array');
     solveV12PuzzleNaturally(state, 'puz_v12_soul_counterflow_array');
-    recordV12CombatVictory(state, 'v12_boss_soul_river_emperor');
+    testRecordV12CombatVictory(state, 'v12_boss_soul_river_emperor');
     claimV12QuestNaturally(state, 'q_v12_ch1_03_counterflow_abyss');
     assert.ok((state.volume12?.daoTraceInsight ?? 0) >= 5);
     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'xiandi_refined');
@@ -559,14 +575,14 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
     completeV12NodeNaturally(state, 'node_v12_m04_tomb_survey');
     completeV12NodeNaturally(state, 'node_v12_m05_illusion_guard');
     completeV12NodeNaturally(state, 'node_v12_m06_duande_counsel');
-    recordV12CombatVictory(state, 'v12_boss_tomb_coffin_emperor');
+    testRecordV12CombatVictory(state, 'v12_boss_tomb_coffin_emperor');
     claimV12QuestNaturally(state, 'q_v12_ch2_03_coffin_cavern');
 
     completeV12NodeNaturally(state, 'node_v12_m07_east_pole_flow');
     completeV12NodeNaturally(state, 'node_v12_m08_epoch_warning');
     completeV12NodeNaturally(state, 'node_v12_m09_sever_four_chains');
     solveV12PuzzleNaturally(state, 'puz_v12_four_poles_chains');
-    recordV12CombatVictory(state, 'v12_boss_four_poles_emperor');
+    testRecordV12CombatVictory(state, 'v12_boss_four_poles_emperor');
     claimV12QuestNaturally(state, 'q_v12_ch3_03_prison_pillar');
     syncUnlockedMaps(state);
 
@@ -581,7 +597,7 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
     claimV12QuestNaturally(state, 'q_v12_ch4_01_grey_fog');
     completeV12NodeNaturally(state, 'node_v12_m11_sacrifice_cycle_audit');
     completeV12NodeNaturally(state, 'node_v12_m12_yefan_henren_and_diguan');
-    recordV12CombatVictory(state, 'v12_boss_periphery_war_emperor');
+    testRecordV12CombatVictory(state, 'v12_boss_periphery_war_emperor');
     completeV12NodeNaturally(state, 'node_v12_m13_huang_solitary_projection');
     claimV12QuestNaturally(state, 'q_v12_ch4_04_huang_projection');
     syncUnlockedMaps(state);
@@ -589,28 +605,28 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
 
     // --- Ch5: Buffer Zone (Ten Fiends + Anlan P1/P2) -> Half-step 2, 3, 4, 5, 6 ---
     completeV12NodeNaturally(state, 'node_v12_m14_isolation_sampling');
-    recordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[0]);
-    recordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[1]);
+    testRecordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[0]);
+    testRecordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[1]);
     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'r29_half_jidao_2');
 
-    recordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[2]);
-    recordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[3]);
+    testRecordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[2]);
+    testRecordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[3]);
     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'r29_half_jidao_3');
 
     completeV12NodeNaturally(state, 'node_v12_m15_fiend_dao_analysis');
-    recordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[4]);
-    recordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[5]);
-    recordV12CombatVictory(state, 'v12_boss_anlan_xiandi');
+    testRecordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[4]);
+    testRecordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[5]);
+    testRecordV12CombatVictory(state, 'v12_boss_anlan_xiandi');
     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'r29_half_jidao_4');
 
     completeV12NodeNaturally(state, 'node_v12_m16_anlan_mist_record');
-    recordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[6]);
-    recordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[7]);
+    testRecordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[6]);
+    testRecordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[7]);
     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'r29_half_jidao_5');
 
-    recordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[8]);
-    recordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[9]);
-    recordV12CombatVictory(state, 'v12_boss_anlan_jidao');
+    testRecordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[8]);
+    testRecordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[9]);
+    testRecordV12CombatVictory(state, 'v12_boss_anlan_jidao');
     completeV12NodeNaturally(state, 'node_v12_m17_unseal_core_gate');
     claimV12QuestNaturally(state, 'q_v12_ch5_03_anlan_severed_mt');
     claimV12QuestNaturally(state, 'q_v12_ch5_04_slumber_gate');
@@ -621,7 +637,7 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
     // --- Ch6: Core -> Half-step 7, 8 ---
     completeV12NodeNaturally(state, 'node_v12_m18_legion_orders_audit');
     completeV12NodeNaturally(state, 'node_v12_m19_palaces_survey');
-    recordV12CombatVictory(state, 'v12_boss_core_palace_emperor');
+    testRecordV12CombatVictory(state, 'v12_boss_core_palace_emperor');
     completeV12NodeNaturally(state, 'node_v12_m20_revival_circuit_study');
     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'r29_half_jidao_7');
 
@@ -634,7 +650,7 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
 
     // --- Ch7 XII-22 -> Half-step 9 (120) ---
     completeV12NodeNaturally(state, 'node_v12_m22_sage_assembly_altar');
-    recordV12CombatVictory(state, 'v12_boss_anlan_altar_protector');
+    testRecordV12CombatVictory(state, 'v12_boss_anlan_altar_protector');
     claimV12QuestNaturally(state, 'q_v12_ch7_01_altar_periphery');
     syncUnlockedMaps(state);
     assert.equal(state.volume12?.daoTraceInsight, 120);
@@ -646,7 +662,7 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
     completeV12NodeNaturally(state, 'node_v12_h03_transport_pipeline');
     completeV12NodeNaturally(state, 'node_v12_h04_decode_revival_proof');
     solveV12PuzzleNaturally(state, 'puz_v12_netherworld_archive_decode');
-    recordV12CombatVictory(state, 'v12_boss_netherworld_sovereign');
+    testRecordV12CombatVictory(state, 'v12_boss_netherworld_sovereign');
     claimV12QuestNaturally(state, 'q_v12_h04_samsara_source');
     assert.equal(advanceV12ResearchTrack(state, 'act_res_rev_seal_analysis').ok, true);
 
@@ -663,7 +679,7 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
     assert.equal(state.volume12?.researchProgress?.revivalPct, 85);
 
     // Suppress 1 ancestor -> Jidao Initial (130 Dao Trace + >=75% research)
-    recordV12CombatVictory(state, VOLUME12_ANCESTOR_BOSS_IDS[0]);
+    testRecordV12CombatVictory(state, VOLUME12_ANCESTOR_BOSS_IDS[0]);
     assert.ok((state.volume12?.daoTraceInsight ?? 0) >= 130);
     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'r29_jidao_initial');
     assert.equal(state.volume12?.r29StageId, 'r29_jidao_initial');
@@ -675,7 +691,7 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
 
     // Jidao Steady requires 85% all research -> currently primordial is 82%, so blocked!
     for (let i = 1; i < 5; i += 1) {
-      recordV12CombatVictory(state, VOLUME12_ANCESTOR_BOSS_IDS[i]);
+      testRecordV12CombatVictory(state, VOLUME12_ANCESTOR_BOSS_IDS[i]);
     }
     completeV12NodeNaturally(state, 'node_v12_m23_revival_trace_verify');
     assert.equal(checkV12R29InternalBreakthrough(state).canBreakthrough, false, 'Blocked at 82% < 85%');
@@ -688,7 +704,7 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
 
     // Suppress remaining 5 ancestors + Ch7-02 quest + m24 probe -> Dao Trace 150, all research >= 90%
     for (let i = 5; i < 10; i += 1) {
-      recordV12CombatVictory(state, VOLUME12_ANCESTOR_BOSS_IDS[i]);
+      testRecordV12CombatVictory(state, VOLUME12_ANCESTOR_BOSS_IDS[i]);
     }
     claimV12QuestNaturally(state, 'q_v12_ch7_02_ten_ancestors');
     completeV12NodeNaturally(state, 'node_v12_m24_coffin_ash_probe');
@@ -759,16 +775,21 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
     assert.equal(badRes.granted, false);
     assert.equal(state.volume12?.researchProgress?.primordialPct, 0);
 
-    // Real combat settlement via recordV12CombatVictory grants once and ignores repeats
+    // Forged/standalone recordV12CombatVictory without defeatedBosses combat evidence must be rejected
     recordV12CombatVictory(state, 'v12_boss_anlan_xiandi');
+    assert.equal(state.volume12?.anlanState.xiandiDefeated, false);
+    assert.equal(state.volume12?.daoTraceInsight, 0);
+
+    // Real combat settlement via testRecordV12CombatVictory grants once and ignores repeats
+    testRecordV12CombatVictory(state, 'v12_boss_anlan_xiandi');
     assert.equal(state.volume12?.daoTraceInsight, 4);
-    recordV12CombatVictory(state, 'v12_boss_anlan_xiandi');
+    testRecordV12CombatVictory(state, 'v12_boss_anlan_xiandi');
     assert.equal(state.volume12?.daoTraceInsight, 4, 'Repeated kill must not double-grant');
 
-    recordV12CombatVictory(state, 'v12_boss_anlan_jidao');
+    testRecordV12CombatVictory(state, 'v12_boss_anlan_jidao');
     assert.equal(state.volume12?.daoTraceInsight, 8);
     assert.equal(state.volume12?.researchProgress?.primordialPct, 5);
-    recordV12CombatVictory(state, 'v12_boss_anlan_jidao');
+    testRecordV12CombatVictory(state, 'v12_boss_anlan_jidao');
     assert.equal(state.volume12?.researchProgress?.primordialPct, 5);
 
     // Authoritative historical defeatedBosses remains valid for legacy save reconciliation
@@ -843,7 +864,7 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
           }
         }
         if (mon.tier === 'boss') {
-          recordV12CombatVictory(state, monsterId);
+          testRecordV12CombatVictory(state, monsterId);
         }
       }
     };

@@ -2,6 +2,8 @@ import {
   VOLUME12_ALL_MAP_IDS,
   VOLUME12_ANCESTOR_BOSS_IDS,
   VOLUME12_AUTHORITY_LEVELS,
+  VOLUME12_DAO_TRACE_SOURCE_MAP,
+  VOLUME12_SAGE_MARK_EVIDENCE_SPECS,
   VOLUME12_SAGE_MARK_LABELS,
   VOLUME12_TEN_FIEND_IDS,
 } from '../data/volume12WorldData';
@@ -13,6 +15,8 @@ import {
   normalizeV12AuthorityLevel,
   normalizeV12DaoTraceInsight,
   normalizeV12ResearchPct,
+  recordV12CombatVictory,
+  syncVolume12Progress,
   validateV12AuthorityLevel,
   validateV12DaoTraceInsight,
   validateV12ResearchPct,
@@ -90,8 +94,26 @@ export function testSetV12AuthorityLevel(
 }
 
 /**
+ * 仅供测试夹具模拟战斗胜利时同步写入战斗系统首杀与图鉴记录后再结算第十二卷首领奖励。
+ */
+export function testRecordV12CombatVictory(
+  state: GameState,
+  monsterId: string,
+  now = Date.now()
+): void {
+  if (!state.defeatedBosses.includes(monsterId)) {
+    state.defeatedBosses.push(monsterId);
+  }
+  if (!state.codex) {
+    state.codex = { monsters: {}, items: [], techniques: [], pets: [] };
+  }
+  state.codex.monsters[monsterId] = Math.max(1, state.codex.monsters[monsterId] ?? 0);
+  recordV12CombatVictory(state, monsterId, now);
+}
+
+/**
  * 仅供测试夹具使用的合法连续实证构建器：
- * 按严格前置阶梯依次注入真实剧情、节点、首领、道痕与研究前置（可选保留既有更高的研究/道痕），
+ * 按严格前置阶梯依次注入真实剧情、节点、解谜、任务、首领、道痕源记录与研究源/动作计数，
  * 并逐级调用受控状态机 advanceV12AuthorityLevel(state) 推进至目标权能等级。
  */
 export function testPrepareV12AuthorityEvidenceUpTo(
@@ -116,75 +138,144 @@ export function testPrepareV12AuthorityEvidenceUpTo(
       npcDialogueTokens: [],
     };
   }
+  if (!v12.daoTraceSourcesRecorded) v12.daoTraceSourcesRecorded = [];
+  if (!v12.researchSourcesRecorded) v12.researchSourcesRecorded = [];
+  if (!v12.researchActionCounts) v12.researchActionCounts = {};
+  if (!v12.researchProgress) {
+    v12.researchProgress = { consciousnessPct: 0, primordialPct: 0, revivalPct: 0 };
+  }
+
   const addNode = (id: string) => {
     if (!state.exploration.completedNodes.includes(id)) {
       state.exploration.completedNodes.push(id);
     }
   };
+  const addPuzzle = (id: string) => {
+    state.exploration.puzzles[id] = {
+      puzzleId: id,
+      currentStage: 1,
+      hintsUnlocked: 0,
+      solved: true,
+      attempts: 1,
+      perfectClear: false,
+    };
+  };
+  const addQuest = (id: string) => {
+    state.quests[id] = { questId: id, status: 'claimed', progress: [1] };
+  };
   const addBoss = (id: string) => {
     if (!state.defeatedBosses.includes(id)) {
       state.defeatedBosses.push(id);
     }
+    if (!state.codex) {
+      state.codex = { monsters: {}, items: [], techniques: [], pets: [] };
+    }
+    state.codex.monsters[id] = Math.max(1, state.codex.monsters[id] ?? 0);
+  };
+  const addDaoSrc = (srcId: string) => {
+    if (!v12.daoTraceSourcesRecorded!.includes(srcId)) {
+      v12.daoTraceSourcesRecorded!.push(srcId);
+    }
+  };
+  const addResSrc = (srcId: string) => {
+    if (!v12.researchSourcesRecorded!.includes(srcId)) {
+      v12.researchSourcesRecorded!.push(srcId);
+    }
+  };
+  const setMinActionRuns = (actId: string, runs: number) => {
+    v12.researchActionCounts![actId] = Math.max(v12.researchActionCounts![actId] ?? 0, runs);
   };
   const setMinDao = (minVal: number) => {
     const cur = normalizeV12DaoTraceInsight(v12.daoTraceInsight);
     if (cur < minVal) v12.daoTraceInsight = minVal;
   };
   const setMinResearch = (conMin: number, priMin: number, revMin: number) => {
-    if (!v12.researchProgress) {
-      v12.researchProgress = { consciousnessPct: 0, primordialPct: 0, revivalPct: 0 };
-    }
-    if (options?.preserveExistingResearchAndDao) {
-      v12.researchProgress.consciousnessPct = Math.max(v12.researchProgress.consciousnessPct, conMin);
-      v12.researchProgress.primordialPct = Math.max(v12.researchProgress.primordialPct, priMin);
-      v12.researchProgress.revivalPct = Math.max(v12.researchProgress.revivalPct, revMin);
-    } else {
-      v12.researchProgress.consciousnessPct = Math.max(v12.researchProgress.consciousnessPct, conMin);
-      v12.researchProgress.primordialPct = Math.max(v12.researchProgress.primordialPct, priMin);
-      v12.researchProgress.revivalPct = Math.max(v12.researchProgress.revivalPct, revMin);
-    }
+    v12.researchProgress!.consciousnessPct = Math.max(v12.researchProgress!.consciousnessPct, conMin);
+    v12.researchProgress!.primordialPct = Math.max(v12.researchProgress!.primordialPct, priMin);
+    v12.researchProgress!.revivalPct = Math.max(v12.researchProgress!.revivalPct, revMin);
   };
 
   if (targetOrder >= 1) {
-    grantPlotFlag(state, 'flag_v12_ch1_channel_complete');
     addNode('node_v12_m03_counterflow_array');
+    addPuzzle('puz_v12_soul_counterflow_array');
     addBoss('v12_boss_soul_river_emperor');
+    grantPlotFlag(state, 'flag_v12_ch1_channel_complete');
     v12.completedChannels.soulRiver = true;
-    if (options?.preserveExistingResearchAndDao) {
-      if (!v12.daoTraceSourcesRecorded) v12.daoTraceSourcesRecorded = [];
-      if (!v12.daoTraceSourcesRecorded.includes('dao_ch1_complete')) {
-        v12.daoTraceSourcesRecorded.push('dao_ch1_complete');
-      }
+    for (const sid of [
+      'dao_node_m03',
+      'dao_puz_m03',
+      'dao_boss_soul_river',
+      'dao_ch1_complete',
+    ]) {
+      addDaoSrc(sid);
     }
     setMinDao(5);
   }
   if (targetOrder >= 2) {
-    grantPlotFlag(state, 'flag_v12_ch2_channel_complete');
-    grantPlotFlag(state, 'flag_v12_ch3_channel_complete');
+    addNode('node_v12_m04_tomb_survey');
+    addNode('node_v12_m05_illusion_guard');
     addNode('node_v12_m06_duande_counsel');
-    addNode('node_v12_m09_sever_four_chains');
     addBoss('v12_boss_tomb_coffin_emperor');
-    addBoss('v12_boss_four_poles_emperor');
+    grantPlotFlag(state, 'flag_v12_ch2_channel_complete');
     v12.completedChannels.emperorTomb = true;
+
+    addNode('node_v12_m07_east_pole_flow');
+    addNode('node_v12_m08_epoch_warning');
+    addNode('node_v12_m09_sever_four_chains');
+    addPuzzle('puz_v12_four_poles_chains');
+    addBoss('v12_boss_four_poles_emperor');
+    grantPlotFlag(state, 'flag_v12_ch3_channel_complete');
     v12.completedChannels.fourPoles = true;
-    if (options?.preserveExistingResearchAndDao) {
-      if (!v12.daoTraceSourcesRecorded) v12.daoTraceSourcesRecorded = [];
-      for (const sid of ['dao_ch2_complete', 'dao_ch3_complete']) {
-        if (!v12.daoTraceSourcesRecorded.includes(sid)) v12.daoTraceSourcesRecorded.push(sid);
-      }
+
+    for (const sid of [
+      'dao_node_m04',
+      'dao_node_m05',
+      'dao_node_m06',
+      'dao_boss_tomb_coffin',
+      'dao_ch2_complete',
+      'dao_node_m07',
+      'dao_node_m08',
+      'dao_node_m09',
+      'dao_puz_m09',
+      'dao_boss_four_poles',
+      'dao_ch3_complete',
+    ]) {
+      addDaoSrc(sid);
     }
     setMinDao(15);
   }
   if (targetOrder >= 3) {
-    grantPlotFlag(state, 'flag_v12_ch4_periphery_complete');
-    addNode('node_v12_m13_huang_solitary_projection');
+    addNode('node_v12_m02_wushi_sword_trace');
+    addNode('node_v12_h01_gate_survey');
+    addNode('node_v12_m10_grey_fog_observation');
+    addQuest('q_v12_ch4_01_grey_fog');
+    addNode('node_v12_m11_sacrifice_cycle_audit');
+    addNode('node_v12_m12_yefan_henren_and_diguan');
     addBoss('v12_boss_periphery_war_emperor');
-    setMinDao(40);
+    addNode('node_v12_m13_huang_solitary_projection');
+    addQuest('q_v12_ch4_04_huang_projection');
+    grantPlotFlag(state, 'flag_v12_ch4_periphery_complete');
+    for (const sid of [
+      'dao_node_m02',
+      'dao_node_h01',
+      'dao_node_m10',
+      'dao_quest_ch4_01',
+      'dao_node_m11',
+      'dao_node_m12',
+      'dao_boss_periphery',
+      'dao_node_m13',
+      'dao_quest_ch4_04',
+    ]) {
+      addDaoSrc(sid);
+    }
+    setMinDao(42);
   }
   if (targetOrder >= 4) {
     for (let i = 0; i < 6; i += 1) {
       const fid = VOLUME12_TEN_FIEND_IDS[i];
       if (!v12.tenFiendsDefeated.includes(fid)) v12.tenFiendsDefeated.push(fid);
+      addBoss(fid);
+      addDaoSrc(`dao_boss_fiend_0${i + 1}`);
     }
     grantPlotFlag(state, 'flag_v12_anlan_p1_defeated');
     addBoss('v12_boss_anlan_xiandi');
@@ -192,61 +283,158 @@ export function testPrepareV12AuthorityEvidenceUpTo(
     v12.anlanState.enteredMist = true;
     addNode('node_v12_m14_isolation_sampling');
     addNode('node_v12_m15_fiend_dao_analysis');
+    for (const sid of ['dao_boss_anlan_p1', 'dao_node_m14', 'dao_node_m15']) {
+      addDaoSrc(sid);
+    }
     setMinDao(55);
   }
   if (targetOrder >= 5) {
-    for (const fid of VOLUME12_TEN_FIEND_IDS) {
+    for (let i = 6; i < VOLUME12_TEN_FIEND_IDS.length; i += 1) {
+      const fid = VOLUME12_TEN_FIEND_IDS[i];
       if (!v12.tenFiendsDefeated.includes(fid)) v12.tenFiendsDefeated.push(fid);
+      addBoss(fid);
+      addDaoSrc(i === 9 ? 'dao_boss_fiend_10' : `dao_boss_fiend_0${i + 1}`);
     }
     grantPlotFlag(state, 'flag_v12_ten_fiends_all_cleared');
     grantPlotFlag(state, 'flag_v12_jidao_anlan_defeated');
+    grantPlotFlag(state, 'flag_v12_anlan_dark_mark');
     grantPlotFlag(state, 'flag_v12_ch5_buffer_complete');
     addBoss('v12_boss_anlan_jidao');
     v12.anlanState.jidaoDefeated = true;
     v12.anlanState.darkMarkObtained = true;
+    addNode('node_v12_m16_anlan_mist_record');
+    addQuest('q_v12_ch5_03_anlan_severed_mt');
     addNode('node_v12_m17_unseal_core_gate');
+    addQuest('q_v12_ch5_04_slumber_gate');
+    for (const sid of [
+      'dao_node_m16',
+      'dao_node_m17',
+      'dao_boss_anlan_p2',
+      'dao_quest_ch5_03',
+      'dao_quest_ch5_04',
+    ]) {
+      addDaoSrc(sid);
+    }
     setMinDao(80);
   }
   if (targetOrder >= 6) {
     addNode('node_v12_m18_legion_orders_audit');
     addNode('node_v12_m19_palaces_survey');
     addBoss('v12_boss_core_palace_emperor');
+    for (const sid of ['dao_node_m18', 'dao_node_m19', 'dao_boss_core_palace']) {
+      addDaoSrc(sid);
+    }
     setMinDao(90);
   }
   if (targetOrder >= 7) {
     addNode('node_v12_m20_revival_circuit_study');
+    addQuest('q_v12_ch6_03_slumber_court');
     addNode('node_v12_m21_consciousness_spectrum');
+    addQuest('q_v12_ch6_04_consciousness_abyss');
     grantPlotFlag(state, 'flag_v12_ch6_core_complete');
     grantPlotFlag(state, 'flag_v12_revival_research_done');
-    setMinResearch(75, 0, 0);
+    grantPlotFlag(state, 'flag_v12_plateau_consciousness_studied');
+    grantPlotFlag(state, 'flag_v12_revival_mechanism_cracked');
+    for (const sid of [
+      'dao_node_m20',
+      'dao_quest_ch6_03',
+      'dao_node_m21',
+      'dao_quest_ch6_04',
+    ]) {
+      addDaoSrc(sid);
+    }
+    addResSrc('res_con_m10_fog_obs');
+    addResSrc('res_con_m13_huang_proj');
+    addResSrc('res_con_m18_legion_audit');
+    addResSrc('res_con_m19_palaces_survey');
+    addResSrc('res_con_m21_spectrum');
+    addResSrc('res_con_q_ch6_04');
+    if (!options?.preserveExistingResearchAndDao) {
+      addResSrc('res_rev_m20_circuit');
+      addResSrc('res_rev_q_ch6_03');
+      setMinResearch(85, 0, 30);
+    } else {
+      setMinResearch(75, 0, 0);
+    }
     setMinDao(103);
   }
   if (targetOrder >= 8) {
     addNode('node_v12_m22_sage_assembly_altar');
     grantPlotFlag(state, 'flag_v12_altar_anlan_cleared');
     addBoss('v12_boss_anlan_altar_protector');
+    addQuest('q_v12_ch7_01_altar_periphery');
     v12.anlanState.altarProtectorCleared = true;
+    for (const spec of VOLUME12_SAGE_MARK_EVIDENCE_SPECS) {
+      grantPlotFlag(state, spec.flagId);
+      addNode(spec.nodeId);
+    }
     v12.sageMarks = [...VOLUME12_SAGE_MARK_LABELS];
+    for (const sid of ['dao_node_m22', 'dao_boss_anlan_altar', 'dao_quest_ch7_01']) {
+      addDaoSrc(sid);
+    }
     setMinDao(120);
   }
   if (targetOrder >= 9) {
-    if (!v12.ancestorsTracker[VOLUME12_ANCESTOR_BOSS_IDS[0]]) {
-      v12.ancestorsTracker[VOLUME12_ANCESTOR_BOSS_IDS[0]] = {
+    // Ancient Netherworld H01..H04 + 1st Ancestor -> >=130 Dao Trace & >=75% explainable research (without pre-recording m23)
+    addNode('node_v12_h01_gate_survey');
+    addNode('node_v12_h02_legion_roster');
+    addNode('node_v12_h03_transport_pipeline');
+    addNode('node_v12_h04_decode_revival_proof');
+    addPuzzle('puz_v12_netherworld_archive_decode');
+    addBoss('v12_boss_netherworld_sovereign');
+    addQuest('q_v12_h04_samsara_source');
+
+    const anc0 = VOLUME12_ANCESTOR_BOSS_IDS[0];
+    addBoss(anc0);
+    if (!v12.ancestorsTracker[anc0]) {
+      v12.ancestorsTracker[anc0] = {
         suppressedCount: 1,
         revivalObservedCount: 0,
         permanentlyTerminated: false,
       };
     } else {
-      v12.ancestorsTracker[VOLUME12_ANCESTOR_BOSS_IDS[0]].suppressedCount = Math.max(
+      v12.ancestorsTracker[anc0].suppressedCount = Math.max(
         1,
-        v12.ancestorsTracker[VOLUME12_ANCESTOR_BOSS_IDS[0]].suppressedCount
+        v12.ancestorsTracker[anc0].suppressedCount
       );
     }
+    for (const sid of [
+      'dao_node_h01',
+      'dao_node_h02',
+      'dao_node_h03',
+      'dao_node_h04',
+      'dao_puz_h04',
+      'dao_boss_netherworld',
+      'dao_quest_h04',
+      'dao_boss_anc_01',
+    ]) {
+      addDaoSrc(sid);
+    }
+    for (const sid of [
+      'res_pri_m05_illusion',
+      'res_pri_m14_sampling',
+      'res_pri_anlan_jidao',
+      'res_rev_m06_duande',
+      'res_rev_m11_cycle_audit',
+      'res_rev_h01_gate',
+      'res_rev_h03_pipeline',
+      'res_rev_h04_decode',
+      'res_rev_puz_netherworld',
+      'res_rev_m20_circuit',
+      'res_rev_q_ch6_03',
+    ]) {
+      addResSrc(sid);
+    }
+    setMinActionRuns('act_res_pri_l1_analysis', 6);
+    setMinActionRuns('act_res_pri_l2_analysis', 5);
+    setMinActionRuns('act_res_rev_seal_analysis', 1);
     setMinResearch(75, 75, 75);
     setMinDao(130);
   }
   if (targetOrder >= 10) {
-    for (const aid of VOLUME12_ANCESTOR_BOSS_IDS) {
+    for (let i = 0; i < VOLUME12_ANCESTOR_BOSS_IDS.length; i += 1) {
+      const aid = VOLUME12_ANCESTOR_BOSS_IDS[i];
+      addBoss(aid);
       if (!v12.ancestorsTracker[aid]) {
         v12.ancestorsTracker[aid] = {
           suppressedCount: 1,
@@ -259,11 +447,37 @@ export function testPrepareV12AuthorityEvidenceUpTo(
           v12.ancestorsTracker[aid].suppressedCount
         );
       }
+      addDaoSrc(i === 9 ? 'dao_boss_anc_10' : `dao_boss_anc_0${i + 1}`);
     }
+    addNode('node_v12_m01_ferry_anomaly');
+    addDaoSrc('dao_node_m01');
+    addNode('node_v12_m02_wushi_sword_trace');
+    addDaoSrc('dao_node_m02');
     addNode('node_v12_m23_revival_trace_verify');
+    addDaoSrc('dao_node_m23');
+    addResSrc('res_rev_m23_trace');
+    addQuest('q_v12_ch7_02_ten_ancestors');
     addNode('node_v12_m24_coffin_ash_probe');
+    addDaoSrc('dao_quest_ch7_02');
+    addDaoSrc('dao_node_m24');
+    addResSrc('res_con_m24_coffin_probe');
+    setMinActionRuns('act_res_pri_l2_deep_synthesis', 2);
+    setMinActionRuns('act_res_rev_final_cut', 1);
+    setMinActionRuns('act_res_con_final_synthesis', 1);
     setMinResearch(90, 90, 90);
     setMinDao(150);
+  }
+
+  // Ensure valid explainable Dao Trace matches source table sums if preserveExistingResearchAndDao is false
+  if (!options?.preserveExistingResearchAndDao) {
+    let daoSum = 0;
+    for (const sid of v12.daoTraceSourcesRecorded!) {
+      daoSum += VOLUME12_DAO_TRACE_SOURCE_MAP[sid]?.amount ?? 0;
+    }
+    v12.daoTraceInsight = Math.max(
+      normalizeV12DaoTraceInsight(v12.daoTraceInsight),
+      Math.min(150, daoSum)
+    );
   }
 
   if (!options?.skipMapUnlock) {
@@ -274,12 +488,14 @@ export function testPrepareV12AuthorityEvidenceUpTo(
     }
   }
 
-  // Strictly step P0 -> ... -> targetLevel using the real monotonic state machine
+  // Sync V12 progress without erasing higher test floors, then advance P0 -> ... -> targetLevel monotonically
   for (const _lvl of VOLUME12_AUTHORITY_LEVELS) {
     const curOrder = getV12AuthorityOrder(normalizeV12AuthorityLevel(v12.authorityLevel));
     if (curOrder >= targetOrder) break;
     const step = advanceV12AuthorityLevel(state);
     if (!step.ok || !step.advanced) break;
   }
+  void syncVolume12Progress;
 }
+
 

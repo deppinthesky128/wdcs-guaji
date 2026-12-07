@@ -141,6 +141,13 @@ export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPa
           plotFlags: state.lore?.plotFlags,
           defeatedBosses: state.defeatedBosses,
           completedNodes: state.exploration?.completedNodes,
+          solvedPuzzleIds: Object.entries(state.exploration?.puzzles ?? {})
+            .filter(([, rec]) => Boolean(rec?.solved))
+            .map(([pId]) => pId),
+          claimedQuestIds: Object.entries(state.quests ?? {})
+            .filter(([, q]) => q?.status === 'claimed' || q?.status === 'completed')
+            .map(([qId]) => qId),
+          codexMonsterKills: state.codex?.monsters,
         })
       : undefined,
     modQuests,
@@ -358,7 +365,10 @@ export function toggleModPack(
 
   const rawBucket = state.modSaves[modId];
   const bucket = rawBucket
-    ? migrateModSaveBucket(rawBucket, { defeatedBosses: state.defeatedBosses })
+    ? migrateModSaveBucket(rawBucket, {
+        defeatedBosses: state.defeatedBosses,
+        codexMonsterKills: state.codex?.monsters,
+      })
     : undefined;
   if (bucket) {
     state.modSaves[modId] = bucket;
@@ -397,6 +407,13 @@ export function toggleModPack(
         plotFlags: bucket.lore?.plotFlags,
         defeatedBosses: state.defeatedBosses,
         completedNodes: bucket.exploration?.completedNodes,
+        solvedPuzzleIds: Object.entries(bucket.exploration?.puzzles ?? {})
+          .filter(([, rec]) => Boolean(rec?.solved))
+          .map(([pId]) => pId),
+        claimedQuestIds: Object.entries(bucket.modQuests ?? {})
+          .filter(([, q]) => q?.status === 'claimed' || q?.status === 'completed')
+          .map(([qId]) => qId),
+        codexMonsterKills: state.codex?.monsters,
       });
     }
     if (!state.pityCounters) state.pityCounters = {};
