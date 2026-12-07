@@ -3869,6 +3869,10 @@ export interface Volume12State {
   authorityLevel?: Volume12AuthorityLevel;
   /** Batch 1: 三条原初研究数值进度条（各自 0..100） */
   researchProgress?: Volume12ResearchProgress;
+  /** Batch 3A1: 已记录的自然研究产出源 ID（去重防重复发放） */
+  researchSourcesRecorded?: string[];
+  /** Batch 3A1: 主动耗材研究动作执行次数记录（防超限与防重复扣除） */
+  researchActionCounts?: Record<string, number>;
   /** All 3 main channels required before opening XII-10 */
   completedChannels: {
     soulRiver: boolean;
