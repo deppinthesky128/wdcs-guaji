@@ -1,0 +1,844 @@
+diff --git a/src/game/systems/volume12System.ts b/src/game/systems/volume12System.ts
+index f629e6d..ec823dc 100644
+--- a/src/game/systems/volume12System.ts
++++ b/src/game/systems/volume12System.ts
+@@ -9,6 +9,14 @@ import {
+   VOLUME12_AUTHORITY_LEVELS,
+   VOLUME12_DAO_TRACE_MAX,
+   VOLUME12_DAO_TRACE_MIN,
++  VOLUME12_DAO_TRACE_REWARD_SOURCES,
++  VOLUME12_DAO_TRACE_SOURCE_MAP,
++  VOLUME12_LEGACY_RESEARCH_MIGRATION_RULES,
++  VOLUME12_RESEARCH_MATERIAL_ACTION_MAP,
++  VOLUME12_RESEARCH_MATERIAL_ACTIONS,
++  VOLUME12_RESEARCH_NATURAL_SOURCE_MAP,
++  VOLUME12_RESEARCH_NATURAL_SOURCES,
++  VOLUME12_RESEARCH_TRACK_STAGES,
+   VOLUME12_ENDING_RULES,
+   VOLUME12_HALF_JIDAO_MAX_LAYER,
+   VOLUME12_JIDAO_SUB_STAGES,
+@@ -26,6 +34,9 @@ import {
+   Volume12R29BreakthroughReqSpec,
+   Volume12R29CanonicalStageDef,
+   Volume12R29TierConfigEntry,
++  Volume12ResearchMaterialAction,
++  Volume12ResearchStageMeta,
++  Volume12RewardTriggerType,
+ } from '../data/volume12WorldData';
+ import { XI_COORDINATE_RESULT_ID } from '../data/aboveHeavensSystemsData';
+ import { ITEMS } from '../data/items';
+@@ -114,6 +125,8 @@ export function createDefaultVolume12State(): Volume12State {
+       primordialPct: 0,
+       revivalPct: 0,
+     },
++    researchSourcesRecorded: [],
++    researchActionCounts: {},
+     completedChannels: {
+       soulRiver: false,
+       emperorTomb: false,
+@@ -268,6 +281,76 @@ export function cloneVolume12State(
+       : {}),
+   };
+ 
++  const hasExplicitResearchSources = Array.isArray(src.researchSourcesRecorded);
++  const researchSourcesRecorded: string[] = hasExplicitResearchSources
++    ? Array.from(new Set(src.researchSourcesRecorded!.filter((x) => typeof x === 'string')))
++    : [];
++
++  const researchActionCounts: Record<string, number> = {};
++  if (src.researchActionCounts && typeof src.researchActionCounts === 'object') {
++    for (const [actId, cnt] of Object.entries(src.researchActionCounts)) {
++      if (VOLUME12_RESEARCH_MATERIAL_ACTION_MAP[actId]) {
++        const n = Math.floor(Number(cnt) || 0);
++        const cap = VOLUME12_RESEARCH_MATERIAL_ACTION_MAP[actId].maxRuns;
++        if (n > 0) {
++          researchActionCounts[actId] = Math.min(cap, n);
++        }
++      }
++    }
++  }
++
++  // Stage XII-BATCH3-3A1: One-time idempotent legacy Schema 9 research migration.
++  // Only applies when loading a pre-3A1 save (researchSourcesRecorded absent) AND corroborated evidence exists.
++  // Never interprets a single legacy boolean as 100%, never fabricates progress without evidence,
++  // never lowers existing progress, and never double-grants on subsequent loads or Mod toggles.
++  if (!hasExplicitResearchSources && evidence) {
++    const evFlags = Array.isArray(evidence.plotFlags) ? evidence.plotFlags : [];
++    const evNodes = Array.isArray(evidence.completedNodes) ? evidence.completedNodes : [];
++    let conFloor = 0;
++    let priFloor = 0;
++    let revFloor = 0;
++    let revNetherCorroborated = false;
++    let revCrackedCorroborated = false;
++
++    for (const rule of VOLUME12_LEGACY_RESEARCH_MIGRATION_RULES) {
++      const legacyBoolOk =
++        rule.legacyBooleanKey === 'none'
++          ? true
++          : Boolean(src.primordialResearch?.[rule.legacyBooleanKey]);
++      if (!legacyBoolOk) continue;
++
++      const flagOk = rule.requiredCorroboratingFlags.some((fl) => evFlags.includes(fl));
++      const nodeOk = rule.requiredCorroboratingNodes.some((nd) => evNodes.includes(nd));
++      if (!flagOk && !nodeOk) continue;
++
++      if (rule.track === 'consciousness') {
++        conFloor = Math.max(conFloor, rule.migratedFloorPct);
++      } else if (rule.track === 'primordial') {
++        priFloor = Math.max(priFloor, rule.migratedFloorPct);
++      } else if (rule.track === 'revival') {
++        revFloor = Math.max(revFloor, rule.migratedFloorPct);
++        if (rule.id === 'legacy_rev_netherworld') revNetherCorroborated = true;
++        if (rule.id === 'legacy_rev_cracked') revCrackedCorroborated = true;
++      }
++    }
++    if (revNetherCorroborated && revCrackedCorroborated) {
++      revFloor = Math.max(revFloor, 65);
++    }
++
++    if (conFloor > 0 && researchProgress.consciousnessPct < conFloor) {
++      researchProgress.consciousnessPct = conFloor;
++    }
++    if (priFloor > 0 && researchProgress.primordialPct < priFloor) {
++      researchProgress.primordialPct = priFloor;
++    }
++    if (revFloor > 0 && researchProgress.revivalPct < revFloor) {
++      researchProgress.revivalPct = revFloor;
++    }
++    if (conFloor > 0 || priFloor > 0 || revFloor > 0) {
++      researchSourcesRecorded.push('legacy_migration:schema9_v1');
++    }
++  }
++
+   const endingReached: Volume12EndingType =
+     typeof src.endingReached === 'string' && VALID_V12_ENDINGS.has(src.endingReached)
+       ? (src.endingReached as Volume12EndingType)
+@@ -350,6 +433,8 @@ export function cloneVolume12State(
+       : [],
+     authorityLevel: normalizeV12AuthorityLevel(src.authorityLevel),
+     researchProgress,
++    researchSourcesRecorded,
++    researchActionCounts,
+     completedChannels: {
+       soulRiver: Boolean(src.completedChannels?.soulRiver),
+       emperorTomb: Boolean(src.completedChannels?.emperorTomb),
+@@ -700,9 +785,17 @@ export function validateV12DaoTraceInsight(value: unknown): {
+ 
+ export function setV12DaoTraceInsight(
+   state: GameState,
+-  value: unknown
++  value: unknown,
++  options?: { caller?: 'internal_test' | 'ui' | 'gameplay' }
+ ): { ok: boolean; value: number; reason?: string } {
+   const v12 = ensureVolume12State(state);
++  if (options?.caller === 'ui' || options?.caller === 'gameplay') {
++    return {
++      ok: false,
++      value: normalizeV12DaoTraceInsight(v12.daoTraceInsight),
++      reason: '禁止通过普通 UI 或游戏事件直接覆写道痕数值，请通过权威来源结算接口 recordV12DaoTraceSource 发放。',
++    };
++  }
+   const check = validateV12DaoTraceInsight(value);
+   if (!check.ok || check.value === undefined) {
+     return {
+@@ -735,7 +828,8 @@ export function validateV12ResearchPct(value: unknown): {
+ export function setV12ResearchTrackProgress(
+   state: GameState,
+   track: Volume12ResearchTrackKey,
+-  value: unknown
++  value: unknown,
++  options?: { caller?: 'internal_test' | 'ui' | 'gameplay' }
+ ): { ok: boolean; value: number; reason?: string } {
+   const v12 = ensureVolume12State(state);
+   const progress = v12.researchProgress ?? {
+@@ -752,6 +846,14 @@ export function setV12ResearchTrackProgress(
+         ? 'primordialPct'
+         : 'revivalPct';
+ 
++  if (options?.caller === 'ui' || options?.caller === 'gameplay') {
++    return {
++      ok: false,
++      value: progress[key],
++      reason: '禁止通过普通 UI 或游戏事件直接覆写研究进度，请通过权威研究推进接口结算。',
++    };
++  }
++
+   const check = validateV12ResearchPct(value);
+   if (!check.ok || check.value === undefined) {
+     return {
+@@ -1488,6 +1590,9 @@ export function recordV12CombatVictory(
+     v12.ancestorsTracker[monsterId] = cur;
+     v12.v12CorruptionLastSettledAt = now;
+   }
++
++  // Stage XII-BATCH3-3A1: Settle one-time boss victory Dao Trace & Research rewards (idempotent)
++  settleV12BossVictoryRewards(state, monsterId, now);
+ }
+ 
+ export function triggerAltarFinalBattle(
+@@ -1748,5 +1853,665 @@ export function syncVolume12Progress(state: GameState): void {
+   );
+   grantV12Ach('ach_v12_true_ending_shatter_origin', v12.endingReached === 'shatter_origin');
+ 
++  // Stage XII-BATCH3-3A1: Settle one-time main channel Dao Trace rewards & converge research dual-source
++  if (v12.enteredAt) {
++    if (v12.completedChannels.soulRiver) {
++      recordV12DaoTraceSource(state, 'dao_ch1_complete');
++    }
++    if (v12.completedChannels.emperorTomb) {
++      recordV12DaoTraceSource(state, 'dao_ch2_complete');
++    }
++    if (v12.completedChannels.fourPoles) {
++      recordV12DaoTraceSource(state, 'dao_ch3_complete');
++    }
++  }
++  syncV12ResearchDualSource(state);
++
+   v12.canonBeyondJidaoAutoBreakBlocked = true;
+ }
++
++// =========================================================================
++// Stage XII-BATCH3-3A1: Authoritative Dao Trace & Three Research Engines
++// =========================================================================
++
++interface V12TriggerVerifyOptions {
++  verifiedCombatVictoryMonsterId?: string;
++}
++
++function getResearchTrackFieldKey(
++  track: Volume12ResearchTrackKey
++): 'consciousnessPct' | 'primordialPct' | 'revivalPct' {
++  if (track === 'consciousness') return 'consciousnessPct';
++  if (track === 'primordial') return 'primordialPct';
++  return 'revivalPct';
++}
++
++function verifyV12TriggerEvidence(
++  state: GameState,
++  triggerType: Volume12RewardTriggerType,
++  triggerTargetId: string,
++  options?: V12TriggerVerifyOptions
++): { ok: boolean; reason?: string } {
++  if (triggerType === 'node') {
++    const completed = state.exploration?.completedNodes ?? [];
++    if (!completed.includes(triggerTargetId)) {
++      return { ok: false, reason: `尚未完成对应探索节点（${triggerTargetId}），无法发放奖励。` };
++    }
++    return { ok: true };
++  }
++  if (triggerType === 'puzzle') {
++    const solved = Boolean(state.exploration?.puzzles?.[triggerTargetId]?.solved);
++    if (!solved) {
++      return { ok: false, reason: `尚未破解对应机关解谜（${triggerTargetId}），无法发放奖励。` };
++    }
++    return { ok: true };
++  }
++  if (triggerType === 'quest') {
++    const status = state.quests?.[triggerTargetId]?.status;
++    if (status !== 'claimed' && status !== 'completed') {
++      return { ok: false, reason: `尚未完成或领取对应任务（${triggerTargetId}），无法发放奖励。` };
++    }
++    return { ok: true };
++  }
++  if (triggerType === 'plot_flag') {
++    const flags = state.lore?.plotFlags ?? [];
++    if (!flags.includes(triggerTargetId)) {
++      return { ok: false, reason: `尚未满足对应剧情里程碑标记（${triggerTargetId}）。` };
++    }
++    return { ok: true };
++  }
++  if (triggerType === 'boss') {
++    const v12 = state.volume12;
++    const defeated =
++      options?.verifiedCombatVictoryMonsterId === triggerTargetId ||
++      (state.defeatedBosses ?? []).includes(triggerTargetId) ||
++      Boolean(v12?.tenFiendsDefeated?.includes(triggerTargetId)) ||
++      (v12?.ancestorsTracker?.[triggerTargetId]?.suppressedCount ?? 0) >= 1 ||
++      (triggerTargetId === 'v12_boss_anlan_xiandi' && Boolean(v12?.anlanState?.xiandiDefeated)) ||
++      (triggerTargetId === 'v12_boss_anlan_jidao' && Boolean(v12?.anlanState?.jidaoDefeated)) ||
++      (triggerTargetId === 'v12_boss_anlan_altar_protector' &&
++        Boolean(v12?.anlanState?.altarProtectorCleared));
++    if (!defeated) {
++      return { ok: false, reason: `尚未击败对应第十二卷关键强敌（${triggerTargetId}）。` };
++    }
++    return { ok: true };
++  }
++  return { ok: false, reason: '未知触发校验类型。' };
++}
++
++export interface Volume12DaoTraceGrantResult {
++  ok: boolean;
++  granted: boolean;
++  delta: number;
++  total: number;
++  sourceId: string;
++  message: string;
++}
++
++/**
++ * 权威一次性道痕来源结算接口。
++ * 严格校验 Mod 状态、配置白名单、去重记录与权威游戏证据，不接受外部传入任意奖励数值。
++ */
++export function recordV12DaoTraceSource(
++  state: GameState,
++  sourceId: string,
++  options?: V12TriggerVerifyOptions
++): Volume12DaoTraceGrantResult {
++  if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt) {
++    return {
++      ok: false,
++      granted: false,
++      delta: 0,
++      total: normalizeV12DaoTraceInsight(state.volume12?.daoTraceInsight ?? 0),
++      sourceId: String(sourceId ?? ''),
++      message: '第十二卷尚未开启或未启用《完美遮天》Mod，无法结算道痕。',
++    };
++  }
++  if (typeof sourceId !== 'string' || !sourceId.trim()) {
++    return {
++      ok: false,
++      granted: false,
++      delta: 0,
++      total: normalizeV12DaoTraceInsight(state.volume12.daoTraceInsight),
++      sourceId: '',
++      message: '道痕来源 ID 不能为空。',
++    };
++  }
++  const spec = VOLUME12_DAO_TRACE_SOURCE_MAP[sourceId];
++  if (!spec) {
++    return {
++      ok: false,
++      granted: false,
++      delta: 0,
++      total: normalizeV12DaoTraceInsight(state.volume12.daoTraceInsight),
++      sourceId,
++      message: `非法或未登记的道痕来源 ID：${sourceId}。`,
++    };
++  }
++  if (!Number.isInteger(spec.amount) || spec.amount <= 0) {
++    return {
++      ok: false,
++      granted: false,
++      delta: 0,
++      total: normalizeV12DaoTraceInsight(state.volume12.daoTraceInsight),
++      sourceId,
++      message: '道痕奖励配置异常。',
++    };
++  }
++
++  const v12 = state.volume12;
++  if (!Array.isArray(v12.daoTraceSourcesRecorded)) {
++    v12.daoTraceSourcesRecorded = [];
++  }
++  if (v12.daoTraceSourcesRecorded.includes(sourceId)) {
++    return {
++      ok: false,
++      granted: false,
++      delta: 0,
++      total: normalizeV12DaoTraceInsight(v12.daoTraceInsight),
++      sourceId,
++      message: `一次性道痕来源【${spec.label}】已领取，不可重复发放。`,
++    };
++  }
++
++  const evCheck = verifyV12TriggerEvidence(state, spec.triggerType, spec.triggerTargetId, options);
++  if (!evCheck.ok) {
++    return {
++      ok: false,
++      granted: false,
++      delta: 0,
++      total: normalizeV12DaoTraceInsight(v12.daoTraceInsight),
++      sourceId,
++      message: evCheck.reason ?? '尚未满足道痕发放的权威游戏条件。',
++    };
++  }
++
++  const before = normalizeV12DaoTraceInsight(v12.daoTraceInsight);
++  const after = normalizeV12DaoTraceInsight(before + spec.amount);
++  const delta = after - before;
++  v12.daoTraceInsight = after;
++  v12.daoTraceSourcesRecorded.push(sourceId);
++
++  return {
++    ok: true,
++    granted: true,
++    delta,
++    total: after,
++    sourceId,
++    message: `【道痕感悟 +${delta}】来源：${spec.label}（当前 ${after} / ${VOLUME12_DAO_TRACE_MAX}）。`,
++  };
++}
++
++export interface Volume12ResearchGrantResult {
++  ok: boolean;
++  granted: boolean;
++  track?: Volume12ResearchTrackKey;
++  delta: number;
++  value: number;
++  sourceId: string;
++  message: string;
++}
++
++/**
++ * 权威一次性自然研究来源结算接口（探索节点 / 解谜 / 任务 / 关键 Boss 首杀）。
++ * 三条研究严格独立推进，互不串扰，严格限制在 0..100%，不接受外部传入任意数值。
++ */
++export function recordV12ResearchSource(
++  state: GameState,
++  sourceId: string,
++  options?: V12TriggerVerifyOptions
++): Volume12ResearchGrantResult {
++  if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt) {
++    return {
++      ok: false,
++      granted: false,
++      delta: 0,
++      value: 0,
++      sourceId: String(sourceId ?? ''),
++      message: '第十二卷尚未开启或未启用《完美遮天》Mod，无法推进研究进度。',
++    };
++  }
++  if (typeof sourceId !== 'string' || !sourceId.trim()) {
++    return {
++      ok: false,
++      granted: false,
++      delta: 0,
++      value: 0,
++      sourceId: '',
++      message: '研究来源 ID 不能为空。',
++    };
++  }
++  const spec = VOLUME12_RESEARCH_NATURAL_SOURCE_MAP[sourceId];
++  if (!spec) {
++    return {
++      ok: false,
++      granted: false,
++      delta: 0,
++      value: 0,
++      sourceId,
++      message: `非法或未登记的研究来源 ID：${sourceId}。`,
++    };
++  }
++
++  const v12 = state.volume12;
++  if (!v12.researchProgress) {
++    v12.researchProgress = { consciousnessPct: 0, primordialPct: 0, revivalPct: 0 };
++  }
++  if (!Array.isArray(v12.researchSourcesRecorded)) {
++    v12.researchSourcesRecorded = [];
++  }
++  const fieldKey = getResearchTrackFieldKey(spec.track);
++  const currentVal = normalizeV12ResearchPct(v12.researchProgress[fieldKey]);
++
++  if (v12.researchSourcesRecorded.includes(sourceId)) {
++    return {
++      ok: false,
++      granted: false,
++      track: spec.track,
++      delta: 0,
++      value: currentVal,
++      sourceId,
++      message: `一次性研究来源【${spec.label}】已记录，不可重复领取。`,
++    };
++  }
++
++  const evCheck = verifyV12TriggerEvidence(state, spec.triggerType, spec.triggerTargetId, options);
++  if (!evCheck.ok) {
++    return {
++      ok: false,
++      granted: false,
++      track: spec.track,
++      delta: 0,
++      value: currentVal,
++      sourceId,
++      message: evCheck.reason ?? '尚未满足研究推进的权威游戏条件。',
++    };
++  }
++
++  const nextVal = normalizeV12ResearchPct(currentVal + spec.pctGain);
++  const delta = Number((nextVal - currentVal).toFixed(4));
++  v12.researchProgress[fieldKey] = nextVal;
++  v12.researchSourcesRecorded.push(sourceId);
++  syncV12ResearchDualSource(state);
++
++  const trackLabel =
++    spec.track === 'consciousness'
++      ? '高原意识研究'
++      : spec.track === 'primordial'
++        ? '原初本质研究'
++        : '复活机制研究';
++
++  return {
++    ok: true,
++    granted: true,
++    track: spec.track,
++    delta,
++    value: nextVal,
++    sourceId,
++    message: `【${trackLabel} +${delta}%】来源：${spec.label}（当前 ${nextVal}%）。`,
++  };
++}
++
++export interface Volume12ResearchActionStatus {
++  action: Volume12ResearchMaterialAction;
++  usedRuns: number;
++  remainingRuns: number;
++  canExecute: boolean;
++  missingItems: { itemId: string; itemName: string; owned: number; required: number }[];
++  reason?: string;
++}
++
++export function getV12ResearchActionStatus(
++  state: GameState,
++  actionId: string
++): Volume12ResearchActionStatus | null {
++  const action = VOLUME12_RESEARCH_MATERIAL_ACTION_MAP[actionId];
++  if (!action) return null;
++
++  const v12 = state.volume12;
++  const usedRuns = Math.max(0, Math.floor(v12?.researchActionCounts?.[actionId] ?? 0));
++  const remainingRuns = Math.max(0, action.maxRuns - usedRuns);
++  const fieldKey = getResearchTrackFieldKey(action.track);
++  const curPct = normalizeV12ResearchPct(v12?.researchProgress?.[fieldKey] ?? 0);
++
++  const missingItems = action.costItems
++    .map((ci) => {
++      const owned = getItemCount(state, ci.itemId);
++      return {
++        itemId: ci.itemId,
++        itemName: ITEMS[ci.itemId]?.name ?? ci.itemId,
++        owned,
++        required: ci.count,
++      };
++    })
++    .filter((entry) => entry.owned < entry.required);
++
++  if (!isModEnabled(state, 'perfect_zhetian') || !v12?.enteredAt) {
++    return {
++      action,
++      usedRuns,
++      remainingRuns,
++      canExecute: false,
++      missingItems,
++      reason: '需先启用《完美遮天》Mod 并踏入第十二卷。',
++    };
++  }
++  if (remainingRuns <= 0) {
++    return {
++      action,
++      usedRuns,
++      remainingRuns: 0,
++      canExecute: false,
++      missingItems,
++      reason: '该阶段研究推演已达上限。',
++    };
++  }
++  if (curPct >= VOLUME12_RESEARCH_PCT_MAX) {
++    return {
++      action,
++      usedRuns,
++      remainingRuns,
++      canExecute: false,
++      missingItems,
++      reason: '该研究路线已达 100%。',
++    };
++  }
++  if (action.minTrackPct !== undefined && curPct < action.minTrackPct) {
++    return {
++      action,
++      usedRuns,
++      remainingRuns,
++      canExecute: false,
++      missingItems,
++      reason: `需先将该研究推进至 ${action.minTrackPct}%（当前 ${curPct}%）。`,
++    };
++  }
++  if (
++    action.requiredCompletedNodeId &&
++    !(state.exploration?.completedNodes ?? []).includes(action.requiredCompletedNodeId)
++  ) {
++    return {
++      action,
++      usedRuns,
++      remainingRuns,
++      canExecute: false,
++      missingItems,
++      reason: '需先完成对应核心探索节点的实地测绘。',
++    };
++  }
++  if (missingItems.length > 0) {
++    const first = missingItems[0];
++    return {
++      action,
++      usedRuns,
++      remainingRuns,
++      canExecute: false,
++      missingItems,
++      reason: `材料不足：需【${first.itemName}】×${first.required}（当前 ${first.owned}）。`,
++    };
++  }
++
++  return {
++    action,
++    usedRuns,
++    remainingRuns,
++    canExecute: true,
++    missingItems: [],
++  };
++}
++
++export interface Volume12AdvanceResearchResult {
++  ok: boolean;
++  actionId: string;
++  track?: Volume12ResearchTrackKey;
++  delta: number;
++  value: number;
++  remainingRuns: number;
++  message: string;
++}
++
++/**
++ * 主动耗材研究接口：校验合法动作与材料库存 -> 原子扣除材料 -> 推进单一研究路线 -> 写入可追踪计数 -> 收敛双真源。
++ */
++export function advanceV12ResearchTrack(
++  state: GameState,
++  actionId: string,
++  now = Date.now()
++): Volume12AdvanceResearchResult {
++  if (typeof actionId !== 'string' || !actionId.trim()) {
++    return {
++      ok: false,
++      actionId: '',
++      delta: 0,
++      value: 0,
++      remainingRuns: 0,
++      message: '研究动作 ID 不能为空。',
++    };
++  }
++  const status = getV12ResearchActionStatus(state, actionId);
++  if (!status) {
++    return {
++      ok: false,
++      actionId,
++      delta: 0,
++      value: 0,
++      remainingRuns: 0,
++      message: `非法或未登记的研究动作：${actionId}。`,
++    };
++  }
++  const { action } = status;
++  const fieldKey = getResearchTrackFieldKey(action.track);
++  const currentVal = normalizeV12ResearchPct(state.volume12?.researchProgress?.[fieldKey] ?? 0);
++
++  if (!status.canExecute) {
++    return {
++      ok: false,
++      actionId,
++      track: action.track,
++      delta: 0,
++      value: currentVal,
++      remainingRuns: status.remainingRuns,
++      message: status.reason ?? '尚未满足该项研究执行条件。',
++    };
++  }
++
++  // Verify every required material belongs to known item registry before deducting
++  for (const ci of action.costItems) {
++    if (!ITEMS[ci.itemId] || ci.count <= 0 || getItemCount(state, ci.itemId) < ci.count) {
++      return {
++        ok: false,
++        actionId,
++        track: action.track,
++        delta: 0,
++        value: currentVal,
++        remainingRuns: status.remainingRuns,
++        message: `研究材料校验失败：${ITEMS[ci.itemId]?.name ?? ci.itemId} 数量不足或非法。`,
++      };
++    }
++  }
++
++  // Atomic deduction after all validations pass
++  for (const ci of action.costItems) {
++    const removed = removeItemFromInventory(state, ci.itemId, ci.count);
++    if (!removed) {
++      return {
++        ok: false,
++        actionId,
++        track: action.track,
++        delta: 0,
++        value: currentVal,
++        remainingRuns: status.remainingRuns,
++        message: '材料扣除失败，研究操作已中止。',
++      };
++    }
++  }
++
++  const v12 = ensureVolume12State(state);
++  if (!v12.researchProgress) {
++    v12.researchProgress = { consciousnessPct: 0, primordialPct: 0, revivalPct: 0 };
++  }
++  if (!v12.researchActionCounts) {
++    v12.researchActionCounts = {};
++  }
++
++  const nextVal = normalizeV12ResearchPct(currentVal + action.pctGainPerRun);
++  const delta = Number((nextVal - currentVal).toFixed(4));
++  v12.researchProgress[fieldKey] = nextVal;
++  v12.researchActionCounts[actionId] = status.usedRuns + 1;
++  v12.primordialResearch.l1Fragments = getItemCount(state, 'mat_v12_primordial_l1_fragment');
++  v12.primordialResearch.l2HighDensitySamples = getItemCount(state, 'mat_v12_primordial_l2_sample');
++
++  syncV12ResearchDualSource(state);
++
++  const trackLabel =
++    action.track === 'consciousness'
++      ? '高原意识研究'
++      : action.track === 'primordial'
++        ? '原初本质研究'
++        : '复活机制研究';
++  const remainingRuns = Math.max(0, action.maxRuns - v12.researchActionCounts[actionId]);
++  const msg = `【${action.label}完成】${trackLabel} +${delta}%（当前 ${nextVal}%，剩余可执行 ${remainingRuns} 次）。`;
++  pushV12Log(state, msg, now);
++
++  return {
++    ok: true,
++    actionId,
++    track: action.track,
++    delta,
++    value: nextVal,
++    remainingRuns,
++    message: msg,
++  };
++}
++
++/**
++ * 研究双真源收敛：
++ * 1. researchProgress.*Pct 为唯一权威研究数值。
++ * 2. 达到正式完成条件（100%）时同步兼容布尔，绝不反向伪造 plotFlags 或任务完成状态。
++ * 3. 旧布尔绝不能反向抬高新百分比以绕过研究门槛。
++ */
++export function syncV12ResearchDualSource(state: GameState): void {
++  if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12) return;
++  const v12 = state.volume12;
++  const rp = v12.researchProgress ?? {
++    consciousnessPct: 0,
++    primordialPct: 0,
++    revivalPct: 0,
++  };
++  v12.researchProgress = {
++    ...rp,
++    consciousnessPct: normalizeV12ResearchPct(rp.consciousnessPct),
++    primordialPct: normalizeV12ResearchPct(rp.primordialPct),
++    revivalPct: normalizeV12ResearchPct(rp.revivalPct),
++  };
++
++  if (v12.researchProgress.consciousnessPct >= VOLUME12_RESEARCH_PCT_MAX) {
++    v12.primordialResearch.plateauConsciousnessStudied = true;
++  }
++  if (v12.researchProgress.revivalPct >= VOLUME12_RESEARCH_PCT_MAX) {
++    v12.primordialResearch.revivalMechanismCracked = true;
++  }
++}
++
++export function getV12ResearchTrackStageInfo(
++  track: Volume12ResearchTrackKey,
++  pct: number
++): Volume12ResearchStageMeta {
++  const safePct = normalizeV12ResearchPct(pct);
++  const stages = VOLUME12_RESEARCH_TRACK_STAGES[track];
++  let matched = stages[0];
++  for (const st of stages) {
++    if (safePct >= st.minPct) {
++      matched = st;
++    }
++  }
++  return matched;
++}
++
++export function settleV12ExplorationRewards(
++  state: GameState,
++  targetId: string
++): string[] {
++  if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt) return [];
++  const parts: string[] = [];
++  for (const src of VOLUME12_DAO_TRACE_REWARD_SOURCES) {
++    if ((src.triggerType === 'node' || src.triggerType === 'puzzle') && src.triggerTargetId === targetId) {
++      const res = recordV12DaoTraceSource(state, src.id);
++      if (res.ok && res.granted && res.delta > 0) {
++        parts.push(`道痕感悟 +${res.delta}`);
++      }
++    }
++  }
++  for (const src of VOLUME12_RESEARCH_NATURAL_SOURCES) {
++    if ((src.triggerType === 'node' || src.triggerType === 'puzzle') && src.triggerTargetId === targetId) {
++      const res = recordV12ResearchSource(state, src.id);
++      if (res.ok && res.granted && res.delta > 0) {
++        const label =
++          src.track === 'consciousness'
++            ? '高原意识研究'
++            : src.track === 'primordial'
++              ? '原初本质研究'
++              : '复活机制研究';
++        parts.push(`${label} +${res.delta}%`);
++      }
++    }
++  }
++  return parts;
++}
++
++export function settleV12QuestRewards(state: GameState, questId: string): string[] {
++  if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt) return [];
++  const parts: string[] = [];
++  for (const src of VOLUME12_DAO_TRACE_REWARD_SOURCES) {
++    if (src.triggerType === 'quest' && src.triggerTargetId === questId) {
++      const res = recordV12DaoTraceSource(state, src.id);
++      if (res.ok && res.granted && res.delta > 0) {
++        parts.push(`道痕感悟 +${res.delta}`);
++      }
++    }
++  }
++  for (const src of VOLUME12_RESEARCH_NATURAL_SOURCES) {
++    if (src.triggerType === 'quest' && src.triggerTargetId === questId) {
++      const res = recordV12ResearchSource(state, src.id);
++      if (res.ok && res.granted && res.delta > 0) {
++        const label =
++          src.track === 'consciousness'
++            ? '高原意识研究'
++            : src.track === 'primordial'
++              ? '原初本质研究'
++              : '复活机制研究';
++        parts.push(`${label} +${res.delta}%`);
++      }
++    }
++  }
++  return parts;
++}
++
++function settleV12BossVictoryRewards(
++  state: GameState,
++  monsterId: string,
++  now = Date.now()
++): void {
++  if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt) return;
++  for (const src of VOLUME12_DAO_TRACE_REWARD_SOURCES) {
++    if (src.triggerType === 'boss' && src.triggerTargetId === monsterId) {
++      const res = recordV12DaoTraceSource(state, src.id, {
++        verifiedCombatVictoryMonsterId: monsterId,
++      });
++      if (res.ok && res.granted && res.delta > 0) {
++        pushV12Log(state, res.message, now);
++      }
++    }
++  }
++  for (const src of VOLUME12_RESEARCH_NATURAL_SOURCES) {
++    if (src.triggerType === 'boss' && src.triggerTargetId === monsterId) {
++      const res = recordV12ResearchSource(state, src.id, {
++        verifiedCombatVictoryMonsterId: monsterId,
++      });
++      if (res.ok && res.granted && res.delta > 0) {
++        pushV12Log(state, res.message, now);
++      }
++    }
++  }
++}
++

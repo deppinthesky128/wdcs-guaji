@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   VOLUME12_ALL_MAP_IDS,
   VOLUME12_ANCESTOR_BOSS_IDS,
@@ -6,7 +6,9 @@ import {
   VOLUME12_FOUR_POLES_MAP_IDS,
   VOLUME12_MAPS,
   VOLUME12_NETHERWORLD_MAP_IDS,
+  VOLUME12_DAO_TRACE_MAX,
   VOLUME12_R29_CANONICAL_STAGES,
+  VOLUME12_RESEARCH_MATERIAL_ACTIONS,
   VOLUME12_SOUL_RIVER_MAP_IDS,
   VOLUME12_TEN_FIEND_IDS,
   VOLUME12_XIANDI_INTERNAL_SUBSTAGES,
@@ -20,8 +22,14 @@ import {
   getCanonicalV12R29StageInfo,
   getEffectiveRealmDisplay,
   getV12CorruptionResistance,
+  getV12ResearchActionStatus,
+  getV12ResearchTrackStageInfo,
   hasAllThreeMainChannelsCompleted,
+  normalizeV12DaoTraceInsight,
+  normalizeV12ResearchPct,
 } from '../game/systems/volume12System';
+import { getItemCount } from '../game/systems/inventorySystem';
+import { ITEMS } from '../game/data/items';
 import { GameState } from '../game/types';
 
 interface Volume12ViewProps {
@@ -29,6 +37,7 @@ interface Volume12ViewProps {
   onEnterVolume12: () => void;
   onTravelMap: (mapId: string) => void;
   onAttemptR29Breakthrough?: () => void;
+  onAdvanceResearch?: (actionId: string) => { ok: boolean; message: string } | void;
   onPurifyCorruption: () => void;
   onUsePurifyPill: (itemId: 'pill_v12_clear_origin_elixir' | 'pill_v12_pure_lotus_dew') => void;
   onTriggerAltarBattle: (route: 'force' | 'sages') => void;
@@ -41,6 +50,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   onEnterVolume12,
   onTravelMap,
   onAttemptR29Breakthrough,
+  onAdvanceResearch,
   onPurifyCorruption,
   onUsePurifyPill,
   onTriggerAltarBattle,
@@ -57,6 +67,37 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   const threeChannelsDone = hasAllThreeMainChannelsCompleted(state);
   const resistPct = Math.round(getV12CorruptionResistance(state) * 100);
   const unlockedV12Count = VOLUME12_ALL_MAP_IDS.filter((id) => state.unlockedMaps.includes(id)).length;
+  const [researchFeedback, setResearchFeedback] = useState<{ ok: boolean; message: string } | null>(null);
+
+  const daoTraceVal = normalizeV12DaoTraceInsight(v12?.daoTraceInsight ?? 0);
+  const daoTracePct = Math.min(100, Math.round((daoTraceVal / VOLUME12_DAO_TRACE_MAX) * 100));
+  const consciousnessPct = normalizeV12ResearchPct(v12?.researchProgress?.consciousnessPct ?? 0);
+  const primordialPct = normalizeV12ResearchPct(v12?.researchProgress?.primordialPct ?? 0);
+  const revivalPct = normalizeV12ResearchPct(v12?.researchProgress?.revivalPct ?? 0);
+  const l1Count = getItemCount(state, 'mat_v12_primordial_l1_fragment');
+  const l2Count = getItemCount(state, 'mat_v12_primordial_l2_sample');
+  const sealCount = getItemCount(state, 'item_v12_netherworld_broken_seal');
+
+  const researchTracks = [
+    {
+      key: 'consciousness' as const,
+      label: '高原意识研究',
+      pct: consciousnessPct,
+      stage: getV12ResearchTrackStageInfo('consciousness', consciousnessPct),
+    },
+    {
+      key: 'primordial' as const,
+      label: '原初本质研究',
+      pct: primordialPct,
+      stage: getV12ResearchTrackStageInfo('primordial', primordialPct),
+    },
+    {
+      key: 'revival' as const,
+      label: '复活机制研究',
+      pct: revivalPct,
+      stage: getV12ResearchTrackStageInfo('revival', revivalPct),
+    },
+  ];
 
   return (
     <div className="space-y-6" data-testid="volume12-view">
@@ -337,6 +378,140 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
             >
               净世莲心露 (-65)
             </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Dao Trace (0..150) & Three Research Tracks (0..100%) Panel */}
+      <div
+        className="p-4 bg-[#151921] border border-[#C9A96E]/25 rounded-xs space-y-4"
+        data-testid="v12-dao-research-panel"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-sm font-semibold text-[#E2C896]">道痕感悟与原初三线研究</h2>
+            <p className="text-[11px] text-[#9CA6B8] mt-0.5">
+              祭道初成 / 稳固 / 深耕分别要求三线研究达到 75% / 85% / 90%（破境保留实际进度，不自动补满 100%）。
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 text-xs font-num">
+            <span
+              className="px-2.5 py-1 rounded-xs bg-[#11141B] border border-[#C9A96E]/35 text-[#E2C896]"
+              data-testid="v12-dao-trace-counter"
+            >
+              道痕感悟：{daoTraceVal} / {VOLUME12_DAO_TRACE_MAX}
+            </span>
+            <span
+              className="px-2 py-1 rounded-xs bg-[#11141B] border border-[#E8E2D5]/10 text-[#C8C0B0]"
+              data-testid="v12-research-materials"
+            >
+              L1 碎片：{l1Count} · L2 样本：{l2Count} · 轮回破妄印：{sealCount}
+            </span>
+          </div>
+        </div>
+
+        {/* Dao Trace Progress Bar */}
+        <div className="space-y-1">
+          <div className="flex items-center justify-between text-[11px] text-[#B8B0A0]">
+            <span>道痕自然积累（来自 28 图探索、解谜、主线任务、三通道贯通与关键 Boss 首杀）</span>
+            <span className="font-num text-[#E2C896]">{daoTracePct}%</span>
+          </div>
+          <div className="w-full h-2 bg-[#0E1117] rounded-xs overflow-hidden border border-[#E8E2D5]/10">
+            <div
+              className="h-full bg-[#C9A96E] transition-all"
+              style={{ width: `${daoTracePct}%` }}
+            />
+          </div>
+        </div>
+
+        {/* Three Independent Research Tracks */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3" data-testid="v12-research-tracks-grid">
+          {researchTracks.map((tr) => (
+            <div
+              key={tr.key}
+              data-testid={`v12-research-track-${tr.key}`}
+              className="p-3 bg-[#11141B] border border-[#E8E2D5]/10 rounded-xs space-y-2"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-[#F5EFE3]">{tr.label}</span>
+                <span className="text-xs font-num font-semibold text-[#67B996]">
+                  {tr.pct.toFixed(0)}% / 100%
+                </span>
+              </div>
+              <div className="w-full h-1.5 bg-[#0A0C10] rounded-xs overflow-hidden">
+                <div
+                  className="h-full bg-[#67B996] transition-all"
+                  style={{ width: `${Math.min(100, tr.pct)}%` }}
+                />
+              </div>
+              <div className="text-[11px] text-[#E2C896] font-medium">
+                当前阶段：{tr.stage.title}
+              </div>
+              <p className="text-[11px] text-[#9CA6B8] leading-relaxed">{tr.stage.summary}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Active Material Research Actions */}
+        <div className="space-y-2 pt-2 border-t border-[#E8E2D5]/10">
+          <div className="text-xs font-semibold text-[#E8E2D5]">
+            主动耗材研究操作（校验库存后扣除材料并推进对应路线）
+          </div>
+          {researchFeedback && (
+            <div
+              data-testid="v12-research-feedback"
+              className={`text-xs px-3 py-2 rounded-xs border ${
+                researchFeedback.ok
+                  ? 'bg-[#17261F] text-[#7EC8A7] border-[#4C9A7A]/40'
+                  : 'bg-[#291918] text-[#E89B8C] border-[#E07A68]/40'
+              }`}
+            >
+              {researchFeedback.message}
+            </div>
+          )}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+            {VOLUME12_RESEARCH_MATERIAL_ACTIONS.map((act) => {
+              const status = getV12ResearchActionStatus(state, act.id);
+              const costText = act.costItems
+                .map((ci) => `${ITEMS[ci.itemId]?.name ?? ci.itemId}×${ci.count}`)
+                .join('、');
+              const canRun = Boolean(status?.canExecute && onAdvanceResearch);
+              return (
+                <div
+                  key={act.id}
+                  data-testid={`v12-research-action-${act.id}`}
+                  className="p-2.5 bg-[#11141B] border border-[#E8E2D5]/10 rounded-xs flex flex-col justify-between gap-2"
+                >
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-xs font-semibold text-[#F5EFE3]">{act.label}</span>
+                      <span className="text-[10px] font-num text-[#67B996]">+{act.pctGainPerRun}%</span>
+                    </div>
+                    <div className="text-[10px] text-[#D5A36A]">消耗：{costText}</div>
+                    <div className="text-[10px] text-[#8E8677]">
+                      剩余次数：{status?.remainingRuns ?? 0} / {act.maxRuns}
+                    </div>
+                    {!status?.canExecute && status?.reason && (
+                      <div className="text-[10px] text-[#E07A68]">{status.reason}</div>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    disabled={!canRun}
+                    onClick={() => {
+                      if (!onAdvanceResearch) return;
+                      const res = onAdvanceResearch(act.id);
+                      if (res && typeof res.message === 'string') {
+                        setResearchFeedback({ ok: Boolean(res.ok), message: res.message });
+                      }
+                    }}
+                    className="w-full px-2.5 py-1.5 text-[11px] font-semibold rounded-xs bg-[#1E2A23] hover:bg-[#27392F] disabled:bg-[#191D26] disabled:text-[#666056] text-[#7EC8A7] border border-[#67B996]/35 disabled:border-[#E8E2D5]/10 cursor-pointer disabled:cursor-not-allowed transition-colors"
+                  >
+                    执行研究
+                  </button>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
