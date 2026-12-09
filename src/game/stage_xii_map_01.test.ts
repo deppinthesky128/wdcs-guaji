@@ -477,7 +477,7 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
     assert.equal(state.volume12?.v12Corruption, 20);
 
     assert.equal(purifyV12CorruptionSafely(state, 15).value, 5);
-    assert.ok(getV12CorruptionResistance(state) <= 0.75);
+    assert.ok(getV12CorruptionResistance(state) <= 0.85);
   });
 
   it('12. Resolves 3 mutually exclusive endings with Ch7 >=100 bad ending priority & true ending Copper Coffin Lord prereq only', () => {

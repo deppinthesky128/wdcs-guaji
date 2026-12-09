@@ -26,14 +26,17 @@ import {
   getCanonicalV12R29StageInfo,
   getDeterministicStateNow,
   getEffectiveRealmDisplay,
+  getV12ActiveCorruptionResistance,
   getV12AuthorityOverview,
   getV12CorruptionResistance,
+  getV12PassiveRealmResistance,
   getV12ResearchActionStatus,
   getV12ResearchTrackStageInfo,
   hasAllThreeMainChannelsCompleted,
   normalizeV12DaoTraceInsight,
   normalizeV12EndingType,
   normalizeV12ResearchPct,
+  V12_CORRUPTION_RESIST_CAP,
 } from '../game/systems/volume12System';
 import { getItemCount } from '../game/systems/inventorySystem';
 import { ITEMS } from '../game/data/items';
@@ -78,7 +81,13 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   const copperCoffinStatus = checkV12CopperCoffinLordUnlock(state);
   const breakdown = computeDerivedStats(state).v12Breakdown;
   const threeChannelsDone = hasAllThreeMainChannelsCompleted(state);
-  const resistPct = Math.round(getV12CorruptionResistance(state) * 100);
+  const passiveResist = getV12PassiveRealmResistance(state);
+  const activeResist = getV12ActiveCorruptionResistance(state);
+  const totalResist = getV12CorruptionResistance(state);
+  const passiveResistPct = Math.round(passiveResist * 100);
+  const activeResistPct = Math.round(activeResist * 100);
+  const resistPct = Math.round(totalResist * 100);
+  const resistCapPct = Math.round(V12_CORRUPTION_RESIST_CAP * 100);
   const unlockedV12Count = VOLUME12_ALL_MAP_IDS.filter((id) => state.unlockedMaps.includes(id)).length;
   const [researchFeedback, setResearchFeedback] = useState<{ ok: boolean; message: string } | null>(null);
 
@@ -380,6 +389,15 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
             <span className="text-xs font-num text-[#E8E2D5]">
               {(v12?.v12Corruption ?? 0).toFixed(1)} / 100（抗性 {resistPct}%）
             </span>
+          </div>
+          <div
+            data-testid="v12-resistance-breakdown"
+            className="text-[11px] font-num text-[#C5BDAE] bg-[#0F1319] border border-[#E8E2D5]/10 px-2.5 py-1.5 rounded-xs"
+          >
+            抗蚀构成：境界被动 <strong className="text-[#E2C896]">{passiveResistPct}%</strong> + 功法先贤主动{' '}
+            <strong className="text-[#9FD6B9]">{activeResistPct}%</strong> → 合并总抗蚀{' '}
+            <strong className="text-[#E8E2D5]">{resistPct}%</strong>（上限 {resistCapPct}%
+            {passiveResist + activeResist > V12_CORRUPTION_RESIST_CAP ? ' · 已触达封顶' : ''}）
           </div>
           <p className="text-[11px] text-[#A8A090]">
             与 V9-V10 黑暗侵蚀、V11 上苍侵蚀严格隔离；离线挂机最终封顶于 60（起点 ≥60 保持原值，永不离线触发坏结局）；第十二卷全 28 张地图在线侵蚀达到 100 立即触发不可逆坏结局并进入全局只读终局态。

@@ -280,24 +280,161 @@ export interface Volume12R29CanonicalStageDef {
   nextStageId: Volume12R29StageId | null;
   /** Batch 2 frozen/calibrated M_realm target (1.00 .. 300.00 ceiling; Xiandi substages scale within 1.00..1.55) */
   realmMultiplier: number;
+  /** Batch 3-3A4-3 frozen R29 13-stage passive corruption resistance: 0.10 + 0.05 * order */
+  readonly passiveCorruptionResist: number;
 }
 
 /** Batch 2 校准 13 阶权威 R29 内部阶段定义表（1 + 9 + 3 = 13，单向递增，M_realm 上限 300） */
 export const VOLUME12_R29_CANONICAL_STAGES: readonly Volume12R29CanonicalStageDef[] = [
-  { id: 'r29_xiandi_internal', order: 0, baseRealmIndex: 29, phaseCategory: 'xiandi_internal', tier: 0, halfJidaoLayer: 0, jidaoSubStage: 'none', label: '仙帝境', nextStageId: 'r29_half_jidao_1', realmMultiplier: 1.0 },
-  { id: 'r29_half_jidao_1', order: 1, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 1, halfJidaoLayer: 1, jidaoSubStage: 'none', label: '半步祭道一重', nextStageId: 'r29_half_jidao_2', realmMultiplier: 2.4 },
-  { id: 'r29_half_jidao_2', order: 2, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 2, halfJidaoLayer: 2, jidaoSubStage: 'none', label: '半步祭道二重', nextStageId: 'r29_half_jidao_3', realmMultiplier: 4.0 },
-  { id: 'r29_half_jidao_3', order: 3, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 3, halfJidaoLayer: 3, jidaoSubStage: 'none', label: '半步祭道三重', nextStageId: 'r29_half_jidao_4', realmMultiplier: 6.8 },
-  { id: 'r29_half_jidao_4', order: 4, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 4, halfJidaoLayer: 4, jidaoSubStage: 'none', label: '半步祭道四重', nextStageId: 'r29_half_jidao_5', realmMultiplier: 11.5 },
-  { id: 'r29_half_jidao_5', order: 5, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 5, halfJidaoLayer: 5, jidaoSubStage: 'none', label: '半步祭道五重', nextStageId: 'r29_half_jidao_6', realmMultiplier: 19.0 },
-  { id: 'r29_half_jidao_6', order: 6, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 6, halfJidaoLayer: 6, jidaoSubStage: 'none', label: '半步祭道六重', nextStageId: 'r29_half_jidao_7', realmMultiplier: 31.0 },
-  { id: 'r29_half_jidao_7', order: 7, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 7, halfJidaoLayer: 7, jidaoSubStage: 'none', label: '半步祭道七重', nextStageId: 'r29_half_jidao_8', realmMultiplier: 50.0 },
-  { id: 'r29_half_jidao_8', order: 8, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 8, halfJidaoLayer: 8, jidaoSubStage: 'none', label: '半步祭道八重', nextStageId: 'r29_half_jidao_9', realmMultiplier: 80.0 },
-  { id: 'r29_half_jidao_9', order: 9, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 9, halfJidaoLayer: 9, jidaoSubStage: 'none', label: '半步祭道九重', nextStageId: 'r29_jidao_initial', realmMultiplier: 128.0 },
-  { id: 'r29_jidao_initial', order: 10, baseRealmIndex: 29, phaseCategory: 'jidao', tier: 10, halfJidaoLayer: 0, jidaoSubStage: 'initial', label: '祭道初成', nextStageId: 'r29_jidao_steady', realmMultiplier: 190.0 },
-  { id: 'r29_jidao_steady', order: 11, baseRealmIndex: 29, phaseCategory: 'jidao', tier: 10, halfJidaoLayer: 0, jidaoSubStage: 'steady', label: '祭道稳固', nextStageId: 'r29_jidao_deep', realmMultiplier: 245.0 },
-  { id: 'r29_jidao_deep', order: 12, baseRealmIndex: 29, phaseCategory: 'jidao', tier: 10, halfJidaoLayer: 0, jidaoSubStage: 'deep', label: '祭道深耕', nextStageId: null, realmMultiplier: 300.0 },
+  { id: 'r29_xiandi_internal', order: 0, baseRealmIndex: 29, phaseCategory: 'xiandi_internal', tier: 0, halfJidaoLayer: 0, jidaoSubStage: 'none', label: '仙帝境', nextStageId: 'r29_half_jidao_1', realmMultiplier: 1.0, passiveCorruptionResist: 0.10 },
+  { id: 'r29_half_jidao_1', order: 1, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 1, halfJidaoLayer: 1, jidaoSubStage: 'none', label: '半步祭道一重', nextStageId: 'r29_half_jidao_2', realmMultiplier: 2.4, passiveCorruptionResist: 0.15 },
+  { id: 'r29_half_jidao_2', order: 2, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 2, halfJidaoLayer: 2, jidaoSubStage: 'none', label: '半步祭道二重', nextStageId: 'r29_half_jidao_3', realmMultiplier: 4.0, passiveCorruptionResist: 0.20 },
+  { id: 'r29_half_jidao_3', order: 3, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 3, halfJidaoLayer: 3, jidaoSubStage: 'none', label: '半步祭道三重', nextStageId: 'r29_half_jidao_4', realmMultiplier: 6.8, passiveCorruptionResist: 0.25 },
+  { id: 'r29_half_jidao_4', order: 4, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 4, halfJidaoLayer: 4, jidaoSubStage: 'none', label: '半步祭道四重', nextStageId: 'r29_half_jidao_5', realmMultiplier: 11.5, passiveCorruptionResist: 0.30 },
+  { id: 'r29_half_jidao_5', order: 5, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 5, halfJidaoLayer: 5, jidaoSubStage: 'none', label: '半步祭道五重', nextStageId: 'r29_half_jidao_6', realmMultiplier: 19.0, passiveCorruptionResist: 0.35 },
+  { id: 'r29_half_jidao_6', order: 6, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 6, halfJidaoLayer: 6, jidaoSubStage: 'none', label: '半步祭道六重', nextStageId: 'r29_half_jidao_7', realmMultiplier: 31.0, passiveCorruptionResist: 0.40 },
+  { id: 'r29_half_jidao_7', order: 7, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 7, halfJidaoLayer: 7, jidaoSubStage: 'none', label: '半步祭道七重', nextStageId: 'r29_half_jidao_8', realmMultiplier: 50.0, passiveCorruptionResist: 0.45 },
+  { id: 'r29_half_jidao_8', order: 8, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 8, halfJidaoLayer: 8, jidaoSubStage: 'none', label: '半步祭道八重', nextStageId: 'r29_half_jidao_9', realmMultiplier: 80.0, passiveCorruptionResist: 0.50 },
+  { id: 'r29_half_jidao_9', order: 9, baseRealmIndex: 29, phaseCategory: 'half_step_jidao', tier: 9, halfJidaoLayer: 9, jidaoSubStage: 'none', label: '半步祭道九重', nextStageId: 'r29_jidao_initial', realmMultiplier: 128.0, passiveCorruptionResist: 0.55 },
+  { id: 'r29_jidao_initial', order: 10, baseRealmIndex: 29, phaseCategory: 'jidao', tier: 10, halfJidaoLayer: 0, jidaoSubStage: 'initial', label: '祭道初成', nextStageId: 'r29_jidao_steady', realmMultiplier: 190.0, passiveCorruptionResist: 0.60 },
+  { id: 'r29_jidao_steady', order: 11, baseRealmIndex: 29, phaseCategory: 'jidao', tier: 10, halfJidaoLayer: 0, jidaoSubStage: 'steady', label: '祭道稳固', nextStageId: 'r29_jidao_deep', realmMultiplier: 245.0, passiveCorruptionResist: 0.65 },
+  { id: 'r29_jidao_deep', order: 12, baseRealmIndex: 29, phaseCategory: 'jidao', tier: 10, halfJidaoLayer: 0, jidaoSubStage: 'deep', label: '祭道深耕', nextStageId: null, realmMultiplier: 300.0, passiveCorruptionResist: 0.70 },
 ] as const;
+
+export interface StructuredV12R29StageResolution {
+  ok: boolean;
+  conflict: boolean;
+  source:
+    | 'consistent'
+    | 'tier_only'
+    | 'stage_id_fallback'
+    | 'conflict_fallback'
+    | 'missing_fallback';
+  stageDef: Volume12R29CanonicalStageDef;
+  jidaoSubStage: Volume12JidaoSubStage;
+}
+
+export function resolveStructuredV12R29Stage(input: {
+  r29InternalTier?: unknown;
+  jidaoSubStage?: unknown;
+  r29StageId?: unknown;
+}): StructuredV12R29StageResolution {
+  const rawTier = input.r29InternalTier;
+  const hasRawTier =
+    rawTier !== undefined &&
+    rawTier !== null &&
+    rawTier !== '' &&
+    typeof rawTier !== 'boolean';
+  const numTier = hasRawTier ? Number(rawTier) : Number.NaN;
+  const validTier =
+    Number.isInteger(numTier) && numTier >= 0 && numTier <= 10
+      ? (numTier as Volume12R29InternalTier)
+      : null;
+
+  const rawStageIdStr =
+    typeof input.r29StageId === 'string' ? input.r29StageId.trim() : '';
+  const stageById =
+    rawStageIdStr.length > 0
+      ? VOLUME12_R29_CANONICAL_STAGES.find((s) => s.id === rawStageIdStr)
+      : undefined;
+
+  const validJidaoSub: Exclude<Volume12JidaoSubStage, 'none'> | null =
+    input.jidaoSubStage === 'initial' ||
+    input.jidaoSubStage === 'steady' ||
+    input.jidaoSubStage === 'deep'
+      ? input.jidaoSubStage
+      : null;
+
+  if (validTier !== null && stageById !== undefined) {
+    if (stageById.tier !== validTier) {
+      return {
+        ok: false,
+        conflict: true,
+        source: 'conflict_fallback',
+        stageDef: VOLUME12_R29_CANONICAL_STAGES[0],
+        jidaoSubStage: 'none',
+      };
+    }
+    if (
+      validTier === 10 &&
+      validJidaoSub !== null &&
+      validJidaoSub !== stageById.jidaoSubStage
+    ) {
+      return {
+        ok: false,
+        conflict: true,
+        source: 'conflict_fallback',
+        stageDef: VOLUME12_R29_CANONICAL_STAGES[0],
+        jidaoSubStage: 'none',
+      };
+    }
+    return {
+      ok: true,
+      conflict: false,
+      source: 'consistent',
+      stageDef: stageById,
+      jidaoSubStage: stageById.jidaoSubStage,
+    };
+  }
+
+  if (validTier === null && stageById !== undefined) {
+    if (
+      stageById.tier === 10 &&
+      validJidaoSub !== null &&
+      validJidaoSub !== stageById.jidaoSubStage
+    ) {
+      return {
+        ok: false,
+        conflict: true,
+        source: 'conflict_fallback',
+        stageDef: VOLUME12_R29_CANONICAL_STAGES[0],
+        jidaoSubStage: 'none',
+      };
+    }
+    return {
+      ok: true,
+      conflict: false,
+      source: 'stage_id_fallback',
+      stageDef: stageById,
+      jidaoSubStage: stageById.jidaoSubStage,
+    };
+  }
+
+  if (validTier !== null) {
+    if (validTier < 10) {
+      const matched =
+        VOLUME12_R29_CANONICAL_STAGES.find((entry) => entry.tier === validTier) ??
+        VOLUME12_R29_CANONICAL_STAGES[0];
+      return {
+        ok: true,
+        conflict: false,
+        source: 'tier_only',
+        stageDef: matched,
+        jidaoSubStage: 'none',
+      };
+    }
+    const sub: Exclude<Volume12JidaoSubStage, 'none'> = validJidaoSub ?? 'initial';
+    const matched =
+      VOLUME12_R29_CANONICAL_STAGES.find(
+        (entry) => entry.tier === 10 && entry.jidaoSubStage === sub
+      ) ?? VOLUME12_R29_CANONICAL_STAGES[10];
+    return {
+      ok: true,
+      conflict: false,
+      source: 'tier_only',
+      stageDef: matched,
+      jidaoSubStage: sub,
+    };
+  }
+
+  return {
+    ok: false,
+    conflict: false,
+    source: 'missing_fallback',
+    stageDef: VOLUME12_R29_CANONICAL_STAGES[0],
+    jidaoSubStage: 'none',
+  };
+}
 
 export interface Volume12R29BreakthroughReqSpec {
   targetKey: string;

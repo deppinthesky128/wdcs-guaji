@@ -1,5 +1,6 @@
 import {
   isV12OnlineOnlyEndgameTarget,
+  resolveStructuredV12R29Stage,
   resolveVerifiedV12AnlanState,
   sanitizeValidV12SageMarks,
   sanitizeValidV12TenFiendIds,
@@ -75,7 +76,6 @@ import {
   Volume12LegacyMigrationProvenance,
   Volume12LegacyOriginMarker,
   Volume12PanelBreakdown,
-  Volume12R29InternalTier,
   Volume12R29StageId,
   Volume12ResearchActionTransaction,
   Volume12ResearchProgress,
@@ -89,11 +89,11 @@ import { isModEnabled } from './modSystem';
 import { grantPlotFlag } from './plotProgressSystem';
 import { acceptQuest, appendLog, checkAndGrantAchievements, syncQuestProgress, syncUnlockedMaps } from './questSystem';
 import { computeDerivedStats, computeR29EntryV11Delta } from './statsSystem';
-import { evaluateV12PanelMultipliers, getEffectiveRealmDisplay } from './v12ScalingSystem';
+import { evaluateV12PanelMultipliers, getEffectiveRealmDisplay, resolveV12CanonicalStageDef } from './v12ScalingSystem';
 
 export const V12_CORRUPTION_OFFLINE_CAP = 60;
 export const V12_CORRUPTION_BAD_ENDING_THRESHOLD = 100;
-export const V12_CORRUPTION_RESIST_CAP = 0.75;
+export const V12_CORRUPTION_RESIST_CAP = 0.85;
 export const V12_ALTAR_NODE_MAX_HP = 9.0e28;
 export const V12_BAD_ENDING_FUTURE_CLOCK_SKEW_MS = 300_000;
 
@@ -115,7 +115,6 @@ export const V12_BAD_ENDING_REASON_PREFIXES: Record<Volume12BadEndingEvidenceKin
 } as const;
 
 const AUTHORITY_SET: ReadonlySet<string> = new Set(VOLUME12_AUTHORITY_LEVELS);
-const VALID_JIDAO_SUBSTAGES: ReadonlySet<string> = new Set(['initial', 'steady', 'deep']);
 const VALID_XIANDI_SUBSTAGES: ReadonlySet<string> = new Set(['entry', 'refined', 'peak']);
 const VALID_V12_BOSS_CATEGORIES: ReadonlySet<string> = new Set([
   'v12_ancestor',
@@ -1180,33 +1179,16 @@ function reconcileV12AuthorityLevelFromContext(
 }
 
 function resolveCanonicalStageDef(
-  tier: Volume12R29InternalTier,
+  rawTier: unknown,
   rawJidaoSubStage: unknown,
   rawStageId?: unknown
 ): { stageDef: Volume12R29CanonicalStageDef; jidaoSubStage: Volume12JidaoSubStage } {
-  if (tier < 10) {
-    const matched =
-      VOLUME12_R29_CANONICAL_STAGES.find((entry) => entry.tier === tier) ??
-      VOLUME12_R29_CANONICAL_STAGES[0];
-    return { stageDef: matched, jidaoSubStage: 'none' };
-  }
-
-  let sub: Exclude<Volume12JidaoSubStage, 'none'> = 'initial';
-  if (typeof rawJidaoSubStage === 'string' && VALID_JIDAO_SUBSTAGES.has(rawJidaoSubStage)) {
-    sub = rawJidaoSubStage as Exclude<Volume12JidaoSubStage, 'none'>;
-  } else if (typeof rawStageId === 'string') {
-    const byId = VOLUME12_R29_CANONICAL_STAGES.find(
-      (entry) => entry.id === rawStageId && entry.tier === 10
-    );
-    if (byId && byId.jidaoSubStage !== 'none') {
-      sub = byId.jidaoSubStage;
-    }
-  }
-  const matched =
-    VOLUME12_R29_CANONICAL_STAGES.find(
-      (entry) => entry.tier === 10 && entry.jidaoSubStage === sub
-    ) ?? VOLUME12_R29_CANONICAL_STAGES[10];
-  return { stageDef: matched, jidaoSubStage: sub };
+  const resolved = resolveStructuredV12R29Stage({
+    r29InternalTier: rawTier,
+    jidaoSubStage: rawJidaoSubStage,
+    r29StageId: rawStageId,
+  });
+  return { stageDef: resolved.stageDef, jidaoSubStage: resolved.jidaoSubStage };
 }
 
 export function resolveVerifiedV12AncestorVictoryEvents(
@@ -3090,16 +3072,12 @@ export function cloneVolume12State(
   const base = createDefaultVolume12State();
   if (!src) return base;
 
-  const rawTier = Number(src.r29InternalTier);
-  const r29InternalTier = (
-    Number.isInteger(rawTier) && rawTier >= 0 && rawTier <= 10 ? rawTier : 0
-  ) as Volume12R29InternalTier;
-
   const { stageDef, jidaoSubStage } = resolveCanonicalStageDef(
-    r29InternalTier,
+    src.r29InternalTier,
     src.jidaoSubStage,
     src.r29StageId
   );
+  const r29InternalTier = stageDef.tier;
 
   const xiandiInternalSubStage: Volume12XiandiInternalSubStage =
     typeof src.xiandiInternalSubStage === 'string' && VALID_XIANDI_SUBSTAGES.has(src.xiandiInternalSubStage)
@@ -3643,11 +3621,11 @@ export function resolveV12R29StageFromStructuredInput(input: {
   displayLabel?: string;
 }): Volume12R29CanonicalStageDef {
   void input.displayLabel;
-  const rawTier = Number(input.r29InternalTier);
-  const tier = (
-    Number.isInteger(rawTier) && rawTier >= 0 && rawTier <= 10 ? rawTier : 0
-  ) as Volume12R29InternalTier;
-  return resolveCanonicalStageDef(tier, input.jidaoSubStage, input.r29StageId).stageDef;
+  return resolveStructuredV12R29Stage({
+    r29InternalTier: input.r29InternalTier,
+    jidaoSubStage: input.jidaoSubStage,
+    r29StageId: input.r29StageId,
+  }).stageDef;
 }
 
 export function validateHalfStepJidaoLayer(layer: unknown): {
@@ -4978,7 +4956,20 @@ export function attemptV12R29InternalBreakthrough(
 // V12 Independent Corruption Engine (isolated from V11 & V9-V10)
 // =========================================================================
 
-export function getV12CorruptionResistance(state: GameState): number {
+export function getV12PassiveRealmResistance(state: GameState): number {
+  if (!isModEnabled(state, 'perfect_zhetian')) return 0;
+  if (state.realmIndex !== 29) return 0;
+  if (state.stage !== 'immortal') return 0;
+  const enteredAt = state.volume12?.enteredAt;
+  if (typeof enteredAt !== 'number' || !Number.isFinite(enteredAt) || enteredAt <= 0) {
+    return 0;
+  }
+  const { stageDef, resolutionOk } = resolveV12CanonicalStageDef(state);
+  if (!resolutionOk) return 0;
+  return Math.max(0, Number(stageDef.passiveCorruptionResist.toFixed(4)));
+}
+
+export function getV12ActiveCorruptionResistance(state: GameState): number {
   if (!isModEnabled(state, 'perfect_zhetian')) return 0;
   const flags = state.lore?.plotFlags ?? [];
   let resist = 0;
@@ -4996,7 +4987,14 @@ export function getV12CorruptionResistance(state: GameState): number {
   if (state.volume12?.primordialResearch?.plateauConsciousnessStudied) {
     resist += 0.05;
   }
-  return Math.max(0, Math.min(V12_CORRUPTION_RESIST_CAP, Number(resist.toFixed(4))));
+  return Math.max(0, Number(resist.toFixed(4)));
+}
+
+export function getV12CorruptionResistance(state: GameState): number {
+  if (!isModEnabled(state, 'perfect_zhetian')) return 0;
+  const passive = getV12PassiveRealmResistance(state);
+  const active = getV12ActiveCorruptionResistance(state);
+  return Math.max(0, Math.min(V12_CORRUPTION_RESIST_CAP, Number((passive + active).toFixed(4))));
 }
 
 export function settleV12CorruptionExposure(
@@ -5146,9 +5144,15 @@ export function purifyV12CorruptionSafely(
   if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12) {
     return { ok: false, value: 0, message: '第十二卷尚未开启。' };
   }
-  const safeAmt = typeof amount === 'number' && Number.isFinite(amount) ? Math.max(0, amount) : 0;
   const cur = sanitizeV12CorruptionValue(state.volume12.v12Corruption);
-  state.volume12.v12Corruption = Math.max(0, Number((cur - safeAmt).toFixed(2)));
+  if (typeof amount !== 'number' || !Number.isFinite(amount) || amount < 0) {
+    return {
+      ok: false,
+      value: cur,
+      message: '净蚀数值非法，须为非负有限数值。',
+    };
+  }
+  state.volume12.v12Corruption = Math.max(0, Number((cur - amount).toFixed(2)));
   const msg = `调息运转护道清气，第十二卷不祥侵蚀值已稳步回落至 ${state.volume12.v12Corruption.toFixed(1)}。`;
   state.volume12.lastActionNote = msg;
   return { ok: true, value: state.volume12.v12Corruption, message: msg };

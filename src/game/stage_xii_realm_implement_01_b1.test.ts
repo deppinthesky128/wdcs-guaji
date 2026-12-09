@@ -384,6 +384,7 @@ describe('Stage XII-REALM-IMPLEMENT-01-B1: Foundation Data Layer & R29 Internal 
     const sanitized = cloneVolume12State({
       ...createDefaultVolume12State(),
       r29InternalTier: 3,
+      r29StageId: 'r29_half_jidao_3',
       jidaoSubStage: 'deep',
       daoTraceInsight: 9999,
       authorityLevel: 'P99' as never,

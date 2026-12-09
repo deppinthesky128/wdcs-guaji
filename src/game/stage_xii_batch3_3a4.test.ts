@@ -1,6 +1,19 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { VOLUME12_ALL_MAP_IDS, VOLUME12_ANCESTOR_BOSS_IDS, VOLUME12_MAPS, VOLUME12_SAGE_MARK_LABELS, VOLUME12_TEN_FIEND_IDS } from './data/volume12WorldData';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { Volume12View } from '../components/Volume12View';
+import {
+  VOLUME12_ALL_MAP_IDS,
+  VOLUME12_ANCESTOR_BOSS_IDS,
+  VOLUME12_MAPS,
+  VOLUME12_R29_CANONICAL_STAGES,
+  VOLUME12_R29_INTERNAL_TIERS,
+  VOLUME12_SAGE_MARK_LABELS,
+  VOLUME12_TEN_FIEND_IDS,
+  VOLUME12_XIANDI_INTERNAL_SUBSTAGES,
+  resolveStructuredV12R29Stage,
+} from './data/volume12WorldData';
 import {
   decideAutoSaveLifecycle,
   decideUnloadLifecycleSave,
@@ -11,6 +24,7 @@ import { toggleModPack } from './systems/characterAppearanceSystem';
 import { startCombatActivity } from './systems/combatSystem';
 import { applyDarkErosion, purifyDarkErosion } from './systems/darkErosionSystem';
 import { advanceGame, startCraftingActivity, startCultivatingActivity, startGatheringActivity, stopActivity, tickGame } from './systems/engine';
+import { addItemToInventory } from './systems/inventorySystem';
 import { calculateAndApplyOfflineProgress, MAX_OFFLINE_SECONDS } from './systems/offlineSystem';
 import { grantPlotFlag } from './systems/plotProgressSystem';
 import {
@@ -35,6 +49,7 @@ import {
   trySaveGameToSlot,
 } from './systems/saveSystem';
 import { settleV11CorruptionExposure, purifyV11Corruption } from './systems/v11CorruptionSystem';
+import { resolveV12CanonicalStageDef } from './systems/v12ScalingSystem';
 import * as volume12SystemMod from './systems/volume12System';
 import {
   advanceV12AuthorityLevel,
@@ -49,17 +64,22 @@ import {
   ensureV12BadEndingAuthorityNormalized,
   enterVolume12,
   extractV12AuthorityEvidenceFromState,
+  getCanonicalV12R29StageInfo,
   getDeterministicStateNow,
+  getV12ActiveCorruptionResistance,
   getV12CorruptionResistance,
+  getV12PassiveRealmResistance,
   purifyV12CorruptionSafely,
   reconcileV12AuthorityProgress,
   resolveV12AuthoritativeEndingState,
+  resolveV12R29StageFromStructuredInput,
   resolveVerifiedV12AuthorityEvidence,
   resolveVolume12Ending,
   settleV12CorruptionExposure,
   triggerAltarFinalBattle,
   V12_CORRUPTION_BAD_ENDING_THRESHOLD,
   V12_CORRUPTION_OFFLINE_CAP,
+  V12_CORRUPTION_RESIST_CAP,
   validateV12BadEndingEvidence,
 } from './systems/volume12System';
 import {
@@ -1907,5 +1927,494 @@ describe('Stage XII-BATCH3-3A4-2-R1: 隐藏期间自动保存停推与隐藏卸�
     }
   });
 });
+
+describe('Stage XII-BATCH3-3A4-3: R29 13阶境界被动抗蚀与 0.85 总抗蚀上限专项测试', () => {
+  const noop = () => {};
+
+  function setTech(state: GameState, techId: string): void {
+    state.techniques[techId] = {
+      id: techId,
+      level: 1,
+      proficiency: 0,
+      equipped: true,
+    };
+  }
+
+  function create3A43State(name = 'R29抗蚀测试', now = ENTERED_AT): GameState {
+    const state = createInitialGameState(name, { now });
+    toggleModPack(state, 'perfect_zhetian', true, { bypassRealmLock: true });
+    state.realmIndex = 29;
+    state.stage = 'immortal';
+    state.spiritRoot.awakened = true;
+    grantPlotFlag(state, 'flag_v11_volume_completed');
+    const enterRes = enterVolume12(state, now);
+    assert.equal(enterRes.ok, true, `enterVolume12 failed: ${enterRes.message}`);
+    state.unlockedMaps.push('xii_m01_black_blood_altar', 'xii_m24_primordial_ultimate_altar');
+    state.currentMapId = 'xii_m01_black_blood_altar';
+    return state;
+  }
+
+  function renderVolume12Html(state: GameState): string {
+    return renderToStaticMarkup(
+      React.createElement(Volume12View, {
+        state,
+        onEnterVolume12: noop,
+        onTravelMap: noop,
+        onAttemptR29Breakthrough: noop,
+        onPurifyCorruption: noop,
+        onUsePurifyPill: noop,
+        onTriggerAltarBattle: noop,
+        onRetreatAltarBattle: noop,
+        onResolveEnding: noop,
+      })
+    );
+  }
+
+  it('3A4-3-01: 静态 13 阶规范表与 R(order)=0.10+0.05*order、旧 11 阶占位表隔离及 0.85 上限核验', () => {
+    assert.equal(V12_CORRUPTION_RESIST_CAP, 0.85);
+    assert.equal(VOLUME12_R29_CANONICAL_STAGES.length, 13);
+
+    const expectedResists = [
+      0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40,
+      0.45, 0.50, 0.55, 0.60, 0.65, 0.70,
+    ];
+    for (let i = 0; i < VOLUME12_R29_CANONICAL_STAGES.length; i += 1) {
+      const stage = VOLUME12_R29_CANONICAL_STAGES[i];
+      assert.equal(stage.order, i);
+      assert.equal(typeof stage.passiveCorruptionResist, 'number');
+      assert.equal(Number.isFinite(stage.passiveCorruptionResist), true);
+      assert.equal(
+        stage.passiveCorruptionResist,
+        expectedResists[i],
+        `Stage ${stage.id} (order=${i}) expected passiveCorruptionResist=${expectedResists[i]}`
+      );
+      assert.equal(
+        stage.passiveCorruptionResist,
+        Number((0.10 + 0.05 * stage.order).toFixed(4))
+      );
+    }
+
+    // Jidao 3 stages strictly independent
+    assert.equal(VOLUME12_R29_CANONICAL_STAGES[10].id, 'r29_jidao_initial');
+    assert.equal(VOLUME12_R29_CANONICAL_STAGES[10].passiveCorruptionResist, 0.60);
+    assert.equal(VOLUME12_R29_CANONICAL_STAGES[11].id, 'r29_jidao_steady');
+    assert.equal(VOLUME12_R29_CANONICAL_STAGES[11].passiveCorruptionResist, 0.65);
+    assert.equal(VOLUME12_R29_CANONICAL_STAGES[12].id, 'r29_jidao_deep');
+    assert.equal(VOLUME12_R29_CANONICAL_STAGES[12].passiveCorruptionResist, 0.70);
+
+    // Legacy 11-tier placeholder table MUST NOT carry passiveCorruptionResist
+    assert.equal(VOLUME12_R29_INTERNAL_TIERS.length, 11);
+    for (const legacyEntry of VOLUME12_R29_INTERNAL_TIERS) {
+      assert.equal('passiveCorruptionResist' in legacyEntry, false);
+    }
+
+    // Xiandi 3 internal substages MUST share 0.10 passive resistance
+    assert.equal(VOLUME12_XIANDI_INTERNAL_SUBSTAGES.length, 3);
+    const s = create3A43State('仙帝三子阶段共用');
+    for (const sub of ['entry', 'refined', 'peak'] as const) {
+      s.volume12!.xiandiInternalSubStage = sub;
+      assert.equal(getV12PassiveRealmResistance(s), 0.10);
+      assert.equal(getV12CorruptionResistance(s), 0.10);
+    }
+
+    // Walk all 13 stages verifying exact getV12PassiveRealmResistance
+    for (const stage of VOLUME12_R29_CANONICAL_STAGES) {
+      s.volume12!.r29InternalTier = stage.tier;
+      s.volume12!.r29StageId = stage.id;
+      s.volume12!.jidaoSubStage = stage.jidaoSubStage;
+      assert.equal(getV12PassiveRealmResistance(s), stage.passiveCorruptionResist);
+    }
+  });
+
+  it('3A4-3-02 (P1-01): getV12PassiveRealmResistance 严格执行四项准入门禁且隔离 V11', () => {
+    const base = create3A43State('准入门禁');
+    base.volume12!.r29InternalTier = 10;
+    base.volume12!.jidaoSubStage = 'deep';
+    base.volume12!.r29StageId = 'r29_jidao_deep';
+    assert.equal(getV12PassiveRealmResistance(base), 0.70);
+
+    // 1. Mod disabled -> 0
+    const noMod: GameState = {
+      ...base,
+      settings: {
+        ...base.settings,
+        enabledMods: { ...base.settings.enabledMods, perfect_zhetian: false },
+      },
+    };
+    assert.equal(getV12PassiveRealmResistance(noMod), 0);
+    assert.equal(getV12ActiveCorruptionResistance(noMod), 0);
+    assert.equal(getV12CorruptionResistance(noMod), 0);
+
+    // 2. realmIndex !== 29 (R0..R28 or Beyond Jidao 30) -> 0
+    for (const rIdx of [0, 15, 28, 30]) {
+      const wrongRealm: GameState = { ...base, realmIndex: rIdx };
+      assert.equal(getV12PassiveRealmResistance(wrongRealm), 0, `realmIndex=${rIdx} must return 0`);
+    }
+
+    // 3. stage !== 'immortal' -> 0
+    const wrongStage: GameState = { ...base, stage: 'mortal' };
+    assert.equal(getV12PassiveRealmResistance(wrongStage), 0);
+
+    // 4. volume12.enteredAt missing / 0 / invalid -> 0 passive (while active techs still apply)
+    for (const badEnteredAt of [null, undefined, 0, -100, Number.NaN]) {
+      const notEntered: GameState = {
+        ...base,
+        volume12: { ...base.volume12!, enteredAt: badEnteredAt as number | null },
+      };
+      assert.equal(getV12PassiveRealmResistance(notEntered), 0);
+    }
+    const notEnteredWithActive: GameState = {
+      ...base,
+      techniques: {
+        ...base.techniques,
+        tech_immortal_sutra: {
+          id: 'tech_immortal_sutra',
+          level: 1,
+          proficiency: 0,
+          equipped: true,
+        },
+      },
+      volume12: { ...base.volume12!, enteredAt: null },
+    };
+    assert.equal(getV12PassiveRealmResistance(notEnteredWithActive), 0);
+    assert.equal(getV12ActiveCorruptionResistance(notEnteredWithActive), 0.25);
+    assert.equal(getV12CorruptionResistance(notEnteredWithActive), 0.25);
+
+    // V11 isolation check: R29 V12 resistance changes do NOT alter V11 corruption engine
+    const v11Before = createInitialGameState('V11隔离', { now: ENTERED_AT });
+    toggleModPack(v11Before, 'perfect_zhetian', true, { bypassRealmLock: true });
+    v11Before.realmIndex = 27;
+    v11Before.stage = 'immortal';
+    v11Before.unlockedMaps.push('xi_m01_ember_wasteland');
+    const v11Out = settleV11CorruptionExposure(v11Before, 30, 'xi_m01_ember_wasteland', { now: ENTERED_AT });
+    assert.ok(v11Out.appliedDelta > 0);
+    assert.equal(v11Out.startCorruption, 0);
+    assert.ok(v11Out.endCorruption > 0);
+    v11Before.currentMapId = 'v11_above_sanctuary_anchor';
+    const v11Purify = purifyV11Corruption(v11Before, 'sanctuary_meditation', ENTERED_AT + 1000);
+    assert.equal(v11Purify.ok, true);
+  });
+
+  it('3A4-3-03 (P1-02): 两个规范阶段解析器与 cloneVolume12State 字段缺失恢复及冲突安全回退严格一致', () => {
+    const state = create3A43State('解析器一致');
+
+    // A. r29InternalTier missing/NaN/non-integer/out-of-range + valid r29StageId -> MUST recover via r29StageId (NOT tier=0)
+    for (const badTier of [undefined, null, Number.NaN, 1.5, -1, 11, 'abc']) {
+      state.volume12!.r29InternalTier = badTier as never;
+      state.volume12!.r29StageId = 'r29_half_jidao_5';
+      state.volume12!.jidaoSubStage = 'none';
+
+      const fromScaling = resolveV12CanonicalStageDef(state);
+      const fromV12Info = getCanonicalV12R29StageInfo(state);
+      const fromStructured = resolveV12R29StageFromStructuredInput({
+        r29InternalTier: badTier,
+        r29StageId: 'r29_half_jidao_5',
+        jidaoSubStage: 'none',
+      });
+      const fromShared = resolveStructuredV12R29Stage({
+        r29InternalTier: badTier,
+        r29StageId: 'r29_half_jidao_5',
+        jidaoSubStage: 'none',
+      });
+
+      assert.equal(fromShared.ok, true);
+      assert.equal(fromScaling.resolutionOk, true);
+      assert.equal(fromScaling.stageDef.id, 'r29_half_jidao_5');
+      assert.equal(fromV12Info.id, 'r29_half_jidao_5');
+      assert.equal(fromStructured.id, 'r29_half_jidao_5');
+      assert.equal(getV12PassiveRealmResistance(state), 0.35);
+
+      const cloned = cloneVolume12State(state.volume12);
+      assert.equal(cloned.r29InternalTier, 5);
+      assert.equal(cloned.r29StageId, 'r29_half_jidao_5');
+    }
+
+    // Jidao steady recovery when tier missing
+    state.volume12!.r29InternalTier = undefined as never;
+    state.volume12!.r29StageId = 'r29_jidao_steady';
+    state.volume12!.jidaoSubStage = 'steady';
+    assert.equal(resolveV12CanonicalStageDef(state).stageDef.id, 'r29_jidao_steady');
+    assert.equal(getCanonicalV12R29StageInfo(state).id, 'r29_jidao_steady');
+    assert.equal(getV12PassiveRealmResistance(state), 0.65);
+
+    // B. Both r29InternalTier and r29StageId missing or invalid -> MUST return 0 passive resistance (NOT 0.10!)
+    for (const [badTier, badId] of [
+      [undefined, undefined],
+      [Number.NaN, ''],
+      [99, 'unknown_stage_id'],
+      [-1, undefined],
+      [undefined, 'bad_stage'],
+    ] as const) {
+      state.volume12!.r29InternalTier = badTier as never;
+      state.volume12!.r29StageId = badId as never;
+      state.volume12!.jidaoSubStage = 'deep'; // stale jidaoSubStage alone must NOT elevate!
+
+      const fromScaling = resolveV12CanonicalStageDef(state);
+      assert.equal(fromScaling.resolutionOk, false);
+      assert.equal(fromScaling.resolutionConflict, false);
+      assert.equal(getV12PassiveRealmResistance(state), 0);
+    }
+
+    // C. Both valid but contradictory (tier vs r29StageId, OR tier 10 jidaoSubStage vs r29StageId)
+    // MUST NEVER silently pick the higher stage -> passive returns 0 & safe base fallback on both resolvers
+    const conflicts: Array<{
+      r29InternalTier: number;
+      r29StageId: Volume12R29StageId;
+      jidaoSubStage: 'none' | 'initial' | 'steady' | 'deep';
+    }> = [
+      { r29InternalTier: 1, r29StageId: 'r29_jidao_deep', jidaoSubStage: 'none' },
+      { r29InternalTier: 9, r29StageId: 'r29_half_jidao_2', jidaoSubStage: 'none' },
+      { r29InternalTier: 0, r29StageId: 'r29_half_jidao_8', jidaoSubStage: 'none' },
+      { r29InternalTier: 10, r29StageId: 'r29_xiandi_internal', jidaoSubStage: 'deep' },
+      { r29InternalTier: 10, r29StageId: 'r29_jidao_deep', jidaoSubStage: 'initial' },
+    ];
+    for (const c of conflicts) {
+      state.volume12!.r29InternalTier = c.r29InternalTier as never;
+      state.volume12!.r29StageId = c.r29StageId;
+      state.volume12!.jidaoSubStage = c.jidaoSubStage;
+
+      const fromScaling = resolveV12CanonicalStageDef(state);
+      const fromV12Info = getCanonicalV12R29StageInfo(state);
+      const fromStructured = resolveV12R29StageFromStructuredInput(c);
+
+      assert.equal(fromScaling.resolutionOk, false);
+      assert.equal(fromScaling.resolutionConflict, true);
+      assert.equal(fromScaling.stageDef.id, 'r29_xiandi_internal');
+      assert.equal(fromV12Info.id, 'r29_xiandi_internal');
+      assert.equal(fromStructured.id, 'r29_xiandi_internal');
+      assert.equal(getV12PassiveRealmResistance(state), 0);
+    }
+  });
+
+  it('3A4-3-04: 被动 + 主动四互斥槽位先加后封顶 0.85，且不因 clone/Mod 迁移重复叠加', () => {
+    const s = create3A43State('主被动叠加与封顶');
+
+    // Verify all 4 active slots retain mutual exclusion & add up to 0.75
+    setTech(s, 'tech_immortal_sutra');
+    setTech(s, 'tech_v10_origin_stele_sutra'); // slot 1 mutual exclusion -> still 0.25
+    assert.equal(getV12ActiveCorruptionResistance(s), 0.25);
+
+    setTech(s, 'tech_eternal_immortality');
+    grantPlotFlag(s, 'flag_v12_sage_diguan_shihao_mark'); // slot 2 mutual exclusion -> still +0.25 = 0.50
+    assert.equal(getV12ActiveCorruptionResistance(s), 0.50);
+
+    setTech(s, 'tech_tahua_free_method');
+    grantPlotFlag(s, 'flag_v12_sage_huang_mark'); // slot 3 mutual exclusion -> still +0.20 = 0.70
+    assert.equal(getV12ActiveCorruptionResistance(s), 0.70);
+
+    s.volume12!.primordialResearch.plateauConsciousnessStudied = true; // slot 4 -> +0.05 = 0.75
+    assert.equal(getV12ActiveCorruptionResistance(s), 0.75);
+
+    // At Xiandi tier 0: passive 0.10 + active 0.75 = 0.85
+    assert.equal(getV12PassiveRealmResistance(s), 0.10);
+    assert.equal(getV12CorruptionResistance(s), 0.85);
+
+    // At Jidao initial (0.60) + single slot 0.25 = 0.85 (no pre-clamp of active before passive)
+    const sPartial = create3A43State('部分主动+祭道初成');
+    sPartial.volume12!.r29InternalTier = 10;
+    sPartial.volume12!.jidaoSubStage = 'initial';
+    sPartial.volume12!.r29StageId = 'r29_jidao_initial';
+    setTech(sPartial, 'tech_immortal_sutra');
+    assert.equal(getV12PassiveRealmResistance(sPartial), 0.60);
+    assert.equal(getV12ActiveCorruptionResistance(sPartial), 0.25);
+    assert.equal(getV12CorruptionResistance(sPartial), 0.85);
+
+    // At Jidao deep (0.70) + max active (0.75) -> raw sum 1.45, total clamped ONCE at 0.85
+    s.volume12!.r29InternalTier = 10;
+    s.volume12!.jidaoSubStage = 'deep';
+    s.volume12!.r29StageId = 'r29_jidao_deep';
+    assert.equal(getV12PassiveRealmResistance(s), 0.70);
+    assert.equal(getV12ActiveCorruptionResistance(s), 0.75);
+    assert.equal(getV12CorruptionResistance(s), 0.85);
+
+    // Repeated calls, cloneVolume12State & Mod OFF->ON NEVER double passive or write persistent resistance field
+    assert.equal(getV12CorruptionResistance(s), 0.85);
+    assert.equal('passiveCorruptionResist' in s.volume12!, false);
+    const clonedV12 = cloneVolume12State(s.volume12);
+    assert.equal('passiveCorruptionResist' in clonedV12, false);
+    assert.equal(toggleModPack(s, 'perfect_zhetian', false, { bypassRealmLock: true }).ok, true);
+    assert.equal(getV12CorruptionResistance(s), 0);
+    assert.equal(toggleModPack(s, 'perfect_zhetian', true, { bypassRealmLock: true }).ok, true);
+    assert.equal(getV12PassiveRealmResistance(s), 0.70);
+    assert.equal(getV12CorruptionResistance(s), 0.85);
+  });
+
+  it('3A4-3-05: 在线与离线共用总抗蚀率，离线 60 封顶/高起点保持原值/永不离线坏结局与在线 100 终局锁定不变', () => {
+    const makePair = (order: number) => {
+      const st = create3A43State(`暴露对照_${order}`);
+      st.currentMapId = 'xii_m24_primordial_ultimate_altar';
+      const stage = VOLUME12_R29_CANONICAL_STAGES[order];
+      st.volume12!.r29InternalTier = stage.tier;
+      st.volume12!.r29StageId = stage.id;
+      st.volume12!.jidaoSubStage = stage.jidaoSubStage;
+      return st;
+    };
+
+    // Online exposure parity check across Xiandi (0.10), Half-Jidao 7 (0.45), Jidao Deep (0.70), Max Cap (0.85)
+    const s0 = makePair(0);
+    const s7 = makePair(7);
+    const s12 = makePair(12);
+    const sMax = makePair(12);
+    setTech(sMax, 'tech_immortal_sutra');
+
+    assert.equal(getV12CorruptionResistance(s0), 0.10);
+    assert.equal(getV12CorruptionResistance(s7), 0.45);
+    assert.equal(getV12CorruptionResistance(s12), 0.70);
+    assert.equal(getV12CorruptionResistance(sMax), 0.85);
+
+    const r0 = settleV12CorruptionExposure(s0, 100, 'xii_m24_primordial_ultimate_altar', { isOffline: false, now: ENTERED_AT + 10_000 });
+    const r7 = settleV12CorruptionExposure(s7, 100, 'xii_m24_primordial_ultimate_altar', { isOffline: false, now: ENTERED_AT + 10_000 });
+    const r12 = settleV12CorruptionExposure(s12, 100, 'xii_m24_primordial_ultimate_altar', { isOffline: false, now: ENTERED_AT + 10_000 });
+    const rMax = settleV12CorruptionExposure(sMax, 100, 'xii_m24_primordial_ultimate_altar', { isOffline: false, now: ENTERED_AT + 10_000 });
+
+    assert.ok(r0.delta > r7.delta && r7.delta > r12.delta && r12.delta > rMax.delta);
+    assert.ok(Math.abs(rMax.delta / r0.delta - (1 - 0.85) / (1 - 0.10)) < 1e-3);
+
+    // Online vs offline growth rate matches for sub-cap delta
+    const onSub = makePair(7);
+    const offSub = makePair(7);
+    const onOut = settleV12CorruptionExposure(onSub, 10, 'xii_m24_primordial_ultimate_altar', { isOffline: false, now: ENTERED_AT + 5_000 });
+    const offOut = settleV12CorruptionExposure(offSub, 10, 'xii_m24_primordial_ultimate_altar', { isOffline: true, now: ENTERED_AT + 5_000 });
+    assert.equal(onOut.delta, offOut.delta);
+
+    // Offline final value capped at 60 & never triggers corruption_ending
+    const offLong = makePair(12);
+    offLong.volume12!.v12Corruption = 20;
+    const offCapRes = calculateAndApplyOfflineProgress(offLong, MAX_OFFLINE_SECONDS, {
+      windowStartAt: ENTERED_AT + 1_000,
+      now: ENTERED_AT + 1_000 + MAX_OFFLINE_SECONDS * 1000,
+    });
+    assert.ok(offCapRes !== null);
+    assert.ok((offLong.volume12?.v12Corruption ?? 0) <= V12_CORRUPTION_OFFLINE_CAP);
+    assert.equal(offLong.volume12?.endingReached, 'none');
+    assert.equal(offLong.volume12?.endingLocked, false);
+
+    // Offline starting >= 60 stays exact (no increase and no decrease)
+    const offHigh = makePair(12);
+    offHigh.volume12!.v12Corruption = 78;
+    const offHighRes = calculateAndApplyOfflineProgress(offHigh, 600, {
+      windowStartAt: ENTERED_AT + 1_000,
+      now: ENTERED_AT + 601_000,
+    });
+    assert.ok(offHighRes !== null);
+    assert.equal(offHigh.volume12?.v12Corruption, 78);
+    assert.equal(offHigh.volume12?.endingReached, 'none');
+
+    // Online reaching 100 triggers irreversible corruption_ending and global read-only lock
+    const onFatal = makePair(0);
+    onFatal.volume12!.v12Corruption = 99;
+    const fatalOut = settleV12CorruptionExposure(onFatal, 10, 'xii_m24_primordial_ultimate_altar', { isOffline: false, now: ENTERED_AT + 20_000 });
+    assert.equal(fatalOut.endCorruption, V12_CORRUPTION_BAD_ENDING_THRESHOLD);
+    assert.equal(fatalOut.terminalTriggered, true);
+    assert.equal(fatalOut.terminalTransitioned, true);
+    assert.equal(onFatal.volume12?.endingReached, 'corruption_ending');
+    assert.equal(onFatal.volume12?.endingLocked, true);
+    assert.equal(checkGlobalSaveWriteAccess(onFatal, ENTERED_AT + 25_000, '继续推进').allowed, false);
+  });
+
+  it('3A4-3-06 (P2-03 E19): purifyV12CorruptionSafely 拒绝 NaN / Infinity / 负数且零副作用，保留 0 与终局锁定拒写', () => {
+    const s = create3A43State('净蚀输入校验');
+    s.volume12!.v12Corruption = 42.5;
+    const initNote = '初始净蚀记录';
+    s.volume12!.lastActionNote = initNote;
+
+    for (const badAmt of [Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY, -1, -0.01]) {
+      const res = purifyV12CorruptionSafely(s, badAmt, ENTERED_AT + 2_000);
+      assert.equal(res.ok, false, `amount=${String(badAmt)} must be rejected`);
+      assert.equal(res.value, 42.5);
+      assert.equal(s.volume12?.v12Corruption, 42.5);
+      assert.equal(s.volume12?.lastActionNote, initNote);
+    }
+
+    // Valid 0 succeeds safely
+    const zeroRes = purifyV12CorruptionSafely(s, 0, ENTERED_AT + 3_000);
+    assert.equal(zeroRes.ok, true);
+    assert.equal(zeroRes.value, 42.5);
+    assert.equal(s.volume12?.v12Corruption, 42.5);
+
+    // Valid positive amount purifies cleanly
+    const posRes = purifyV12CorruptionSafely(s, 20, ENTERED_AT + 4_000);
+    assert.equal(posRes.ok, true);
+    assert.equal(posRes.value, 22.5);
+
+    // Locked corruption_ending state rejects purification
+    s.currentMapId = 'xii_m24_primordial_ultimate_altar';
+    s.volume12!.v12Corruption = 99.5;
+    settleV12CorruptionExposure(s, 10, 'xii_m24_primordial_ultimate_altar', { isOffline: false, now: ENTERED_AT + 5_000 });
+    assert.equal(s.volume12?.endingLocked, true);
+    const lockedPurify = purifyV12CorruptionSafely(s, 40, ENTERED_AT + 6_000);
+    assert.equal(lockedPurify.ok, false);
+    assert.equal(s.volume12?.v12Corruption, 100);
+  });
+
+  it('3A4-3-07 (P2-02 UI): Volume12View 正确展示境界被动、功法先贤主动（非差值）、合并总抗蚀及 85% 上限并在突破后实时刷新', () => {
+    const s = create3A43State('UI抗蚀拆分渲染');
+    setTech(s, 'tech_immortal_sutra'); // active = 25%
+    const htmlStage0 = renderVolume12Html(s);
+    assert.ok(htmlStage0.includes('抗性 35%'));
+    assert.ok(htmlStage0.includes('境界被动'));
+    assert.ok(htmlStage0.includes('10%'));
+    assert.ok(htmlStage0.includes('功法先贤主动'));
+    assert.ok(htmlStage0.includes('25%'));
+    assert.ok(htmlStage0.includes('合并总抗蚀'));
+    assert.ok(htmlStage0.includes('35%'));
+    assert.ok(htmlStage0.includes('上限 85%'));
+
+    // Prepare full active slots (75%) + breakthrough to Jidao Deep (passive 70%, active+passive=145% -> capped 85%)
+    setTech(s, 'tech_eternal_immortality');
+    setTech(s, 'tech_tahua_free_method');
+    s.volume12!.primordialResearch.plateauConsciousnessStudied = true;
+    s.cultivationXp = 5e20;
+    addItemToInventory(s, 'mat_v12_primordial_l2_sample', 50);
+    testSetV12ResearchTrackProgress(s, 'consciousness', 100);
+    testSetV12ResearchTrackProgress(s, 'primordial', 100);
+    testSetV12ResearchTrackProgress(s, 'revival', 100);
+    s.volume12!.daoTraceInsight = 150;
+    s.volume12!.completedChannels = { soulRiver: true, emperorTomb: true, fourPoles: true };
+    s.volume12!.tenFiendsDefeated = [...VOLUME12_TEN_FIEND_IDS];
+    s.volume12!.anlanState.xiandiDefeated = true;
+    s.volume12!.anlanState.jidaoDefeated = true;
+    s.volume12!.anlanState.altarProtectorCleared = true;
+    s.volume12!.sageMarks = [...VOLUME12_SAGE_MARK_LABELS];
+    for (const ancId of VOLUME12_ANCESTOR_BOSS_IDS) {
+      s.volume12!.ancestorsTracker[ancId] = {
+        suppressedCount: 1,
+        revivalObservedCount: 0,
+        permanentlyTerminated: false,
+      };
+      if (!s.defeatedBosses.includes(ancId)) s.defeatedBosses.push(ancId);
+    }
+    testPrepareV12AuthorityEvidenceUpTo(s, 'P10');
+    s.volume12!.authorityLevel = 'P10';
+    for (const mid of VOLUME12_ALL_MAP_IDS) {
+      if (!s.unlockedMaps.includes(mid)) s.unlockedMaps.push(mid);
+      if (!s.exploration.completedNodes.includes(mid)) s.exploration.completedNodes.push(mid);
+    }
+    const htmlXiandiCap = renderVolume12Html(s);
+    assert.ok(htmlXiandiCap.includes('境界被动 <strong class="text-[#E2C896]">10%</strong>'));
+    assert.ok(htmlXiandiCap.includes('功法先贤主动 <strong class="text-[#9FD6B9]">75%</strong>'));
+    assert.ok(htmlXiandiCap.includes('合并总抗蚀 <strong class="text-[#E8E2D5]">85%</strong>'));
+
+    // Perform real breakthrough from Jidao steady -> Jidao deep via attemptV12R29InternalBreakthrough
+    s.volume12!.r29InternalTier = 10;
+    s.volume12!.jidaoSubStage = 'steady';
+    s.volume12!.r29StageId = 'r29_jidao_steady';
+    const bRes = attemptV12R29InternalBreakthrough(s, ENTERED_AT + 9_000);
+    assert.equal(bRes.ok, true, `breakthrough failed: ${bRes.message}`);
+    assert.equal(s.volume12?.r29StageId, 'r29_jidao_deep');
+    assert.equal(getV12PassiveRealmResistance(s), 0.70);
+    assert.equal(getV12ActiveCorruptionResistance(s), 0.75);
+    assert.equal(getV12CorruptionResistance(s), 0.85);
+
+    const htmlDeepCap = renderVolume12Html(s);
+    assert.ok(htmlDeepCap.includes('境界被动 <strong class="text-[#E2C896]">70%</strong>'), 'UI must show real 70% passive resistance');
+    assert.ok(htmlDeepCap.includes('功法先贤主动 <strong class="text-[#9FD6B9]">75%</strong>'), 'UI must show real 75% active resistance (NEVER 85%-70%=15%)');
+    assert.ok(htmlDeepCap.includes('合并总抗蚀 <strong class="text-[#E8E2D5]">85%</strong>'), 'UI must show capped 85% total resistance');
+    assert.ok(htmlDeepCap.includes('已触达封顶'));
+    assert.equal(htmlDeepCap.includes('功法先贤主动 <strong class="text-[#9FD6B9]">15%</strong>'), false);
+  });
+});
+
+
 
 

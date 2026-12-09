@@ -1,5 +1,6 @@
 import { ITEMS, RARITY_META } from '../data/items';
 import {
+  resolveStructuredV12R29Stage,
   resolveVerifiedV12AnlanState,
   sanitizeValidV12SageMarks,
   sanitizeValidV12TenFiendIds,
@@ -16,7 +17,6 @@ import {
   ItemDefinition,
   MonsterDefinition,
   Volume12JidaoSubStage,
-  Volume12R29InternalTier,
   Volume12XiandiInternalSubStage,
 } from '../types';
 import { getDisplayRealm, isModEnabled } from './modSystem';
@@ -64,7 +64,6 @@ export interface EffectiveRealmDisplayInfo {
   isR29V12Active: boolean;
 }
 
-const VALID_JIDAO_SUBS: ReadonlySet<string> = new Set(['initial', 'steady', 'deep']);
 const VALID_XIANDI_SUBS: ReadonlySet<string> = new Set(['entry', 'refined', 'peak']);
 
 const VALID_EQUIPMENT_AFFIX_STAT_LIST: readonly EquipmentAffix['stat'][] = [
@@ -141,6 +140,8 @@ export function resolveV12CanonicalStageDef(state: GameState): {
   stageDef: Volume12R29CanonicalStageDef;
   xiandiSubStage: Volume12XiandiInternalSubStage;
   jidaoSubStage: Volume12JidaoSubStage;
+  resolutionOk: boolean;
+  resolutionConflict: boolean;
 } {
   const v12 = state.volume12;
   if (!v12) {
@@ -148,41 +149,28 @@ export function resolveV12CanonicalStageDef(state: GameState): {
       stageDef: VOLUME12_R29_CANONICAL_STAGES[0],
       xiandiSubStage: 'entry',
       jidaoSubStage: 'none',
+      resolutionOk: false,
+      resolutionConflict: false,
     };
   }
-  const rawTier = Number(v12.r29InternalTier);
-  const tier = (
-    Number.isInteger(rawTier) && rawTier >= 0 && rawTier <= 10 ? rawTier : 0
-  ) as Volume12R29InternalTier;
-
   const xiandiSubStage: Volume12XiandiInternalSubStage =
     typeof v12.xiandiInternalSubStage === 'string' && VALID_XIANDI_SUBS.has(v12.xiandiInternalSubStage)
       ? (v12.xiandiInternalSubStage as Volume12XiandiInternalSubStage)
       : 'entry';
 
-  if (tier < 10) {
-    const matched =
-      VOLUME12_R29_CANONICAL_STAGES.find((s) => s.tier === tier) ??
-      VOLUME12_R29_CANONICAL_STAGES[0];
-    return { stageDef: matched, xiandiSubStage, jidaoSubStage: 'none' };
-  }
+  const resolved = resolveStructuredV12R29Stage({
+    r29InternalTier: v12.r29InternalTier,
+    jidaoSubStage: v12.jidaoSubStage,
+    r29StageId: v12.r29StageId,
+  });
 
-  let sub: Exclude<Volume12JidaoSubStage, 'none'> = 'initial';
-  if (typeof v12.jidaoSubStage === 'string' && VALID_JIDAO_SUBS.has(v12.jidaoSubStage)) {
-    sub = v12.jidaoSubStage as Exclude<Volume12JidaoSubStage, 'none'>;
-  } else if (typeof v12.r29StageId === 'string') {
-    const byId = VOLUME12_R29_CANONICAL_STAGES.find(
-      (s) => s.id === v12.r29StageId && s.tier === 10
-    );
-    if (byId && byId.jidaoSubStage !== 'none') {
-      sub = byId.jidaoSubStage;
-    }
-  }
-  const matched =
-    VOLUME12_R29_CANONICAL_STAGES.find(
-      (s) => s.tier === 10 && s.jidaoSubStage === sub
-    ) ?? VOLUME12_R29_CANONICAL_STAGES[10];
-  return { stageDef: matched, xiandiSubStage, jidaoSubStage: sub };
+  return {
+    stageDef: resolved.stageDef,
+    xiandiSubStage,
+    jidaoSubStage: resolved.jidaoSubStage,
+    resolutionOk: resolved.ok,
+    resolutionConflict: resolved.conflict,
+  };
 }
 
 /**
