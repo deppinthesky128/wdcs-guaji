@@ -3845,6 +3845,48 @@ export type Volume12EndingType =
   | 'fall_ominous'
   | 'corruption_ending';
 
+export type Volume12BadEndingEvidenceKind =
+  | 'online_corruption_100'
+  | 'legacy_fall_ominous_migrated'
+  | 'legacy_corruption_100_normalized';
+
+export type Volume12LegacyFallOminousSource =
+  | 'dual_fall_ominous_markers'
+  | 'flag_v12_ending_fall_ominous'
+  | 'ending_reached_fall_ominous'
+  | 'ending_history_fall_ominous'
+  | '3a3_2_r1_legacy_triad';
+
+export type Volume12LegacyOriginMarker =
+  | 'flag_v12_ending_fall_ominous'
+  | 'ending_reached_fall_ominous'
+  | 'ending_history_fall_ominous'
+  | 'legacy_3a3_2_r1_bad_ending'
+  | 'v12Corruption>=95'
+  | 'endingLocked'
+  | 'endingReached'
+  | 'flag_v12_ending_corruption';
+
+export interface Volume12LegacyMigrationProvenance {
+  sourceType: Volume12LegacyFallOminousSource;
+  /** 仅当存在真实可恢复的历史实测侵蚀值 (0..100) 时记录；绝不人为伪造 95 或填充推测值 */
+  historicalCorruptionAtMigration?: number;
+  /** 迁移时确实观察到的原始遗留来源标记列表（绝不伪造写入迁移产物） */
+  preservedOriginMarkers: readonly Volume12LegacyOriginMarker[];
+  migratedAt: number;
+}
+
+export interface Volume12BadEndingEvidence {
+  kind: Volume12BadEndingEvidenceKind;
+  /** online_corruption_100 / legacy_corruption_100_normalized 必为 100；legacy_fall_ominous_migrated 为实测值 (0..100) */
+  corruptionAtTrigger: number;
+  triggerMapId: string | null;
+  triggeredAt: number;
+  reason: string;
+  /** 仅 kind === 'legacy_fall_ominous_migrated' 时必填且受严格校验 */
+  legacyMigrationProvenance?: Volume12LegacyMigrationProvenance;
+}
+
 export interface Volume12AltarFinalBattleState {
   /** Only true after player explicitly triggers final altar combat in XII-24; entering XII-22 NEVER auto-locks */
   active: boolean;
@@ -3900,7 +3942,7 @@ export interface Volume12State {
     emperorTomb: boolean;
     fourPoles: boolean;
   };
-  /** Independent Volume 12 corruption meter (0..100; offline hard cap 60; bad ending >=95 in Ch7 only) */
+  /** Independent Volume 12 corruption meter (0..100; offline hard cap 60; online bad ending === 100) */
   v12Corruption: number;
   v12CorruptionLastSettledAt: number | null;
   /** Primordial matter L1..L4 & ending research state */
@@ -3929,6 +3971,10 @@ export interface Volume12State {
   endingHistory?: Volume12EndingType[];
   endingLocked?: boolean;
   badEndingLockedReason?: string | null;
+  /** 3A4-1: 结构化坏结局权威锁定凭证（在线 100 / 历史 100 归一化 / legacy 迁移） */
+  badEndingEvidence?: Volume12BadEndingEvidence | null;
+  /** 3A4-1: 当存档证据存在矛盾或不可验证时的只读隔离原因（仅运行时/隔离保护） */
+  authorityConflictReason?: string | null;
   /** True Ending grants challenge prerequisite for 【祭道之上·三世铜棺之主】 without auto-breaking or auto-clearing */
   copperCoffinLordPrereqUnlocked: boolean;
   /** Batch 1 groundwork: 铜棺之主挑战前置模式（与 BEYOND_JIDAO_TIER 呈 OR 关系，Batch 4 接入） */

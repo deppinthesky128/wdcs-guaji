@@ -66,9 +66,14 @@ import {
   Volume12AuthorityLevel,
   Volume12AuthorityOperationDomain,
   Volume12AuthorityTransitionRecord,
+  Volume12BadEndingEvidence,
+  Volume12BadEndingEvidenceKind,
   Volume12BossCategory,
   Volume12EndingType,
   Volume12JidaoSubStage,
+  Volume12LegacyFallOminousSource,
+  Volume12LegacyMigrationProvenance,
+  Volume12LegacyOriginMarker,
   Volume12PanelBreakdown,
   Volume12R29InternalTier,
   Volume12R29StageId,
@@ -87,9 +92,27 @@ import { computeDerivedStats, computeR29EntryV11Delta } from './statsSystem';
 import { evaluateV12PanelMultipliers, getEffectiveRealmDisplay } from './v12ScalingSystem';
 
 export const V12_CORRUPTION_OFFLINE_CAP = 60;
-export const V12_CORRUPTION_BAD_ENDING_THRESHOLD = 95;
+export const V12_CORRUPTION_BAD_ENDING_THRESHOLD = 100;
 export const V12_CORRUPTION_RESIST_CAP = 0.75;
 export const V12_ALTAR_NODE_MAX_HP = 9.0e28;
+export const V12_BAD_ENDING_FUTURE_CLOCK_SKEW_MS = 300_000;
+
+export const V12_BAD_ENDING_EVIDENCE_KINDS = [
+  'online_corruption_100',
+  'legacy_fall_ominous_migrated',
+  'legacy_corruption_100_normalized',
+] as const;
+
+export const V12_BAD_ENDING_REASON_PREFIXES: Record<Volume12BadEndingEvidenceKind, readonly string[]> = {
+  online_corruption_100: ['在第十二卷【', 'ONLINE_CORRUPTION_100:'],
+  legacy_fall_ominous_migrated: [
+    '在第七篇黑暗祭坛承受高浓度原初侵蚀同化',
+    '由旧版 fall_ominous 坏结局存档迁移为不可逆侵蚀坏结局',
+  ],
+  legacy_corruption_100_normalized: [
+    '历史存档第十二卷侵蚀值已达到 100（缺少坏结局标记），已自动归一化锁定为不可逆侵蚀坏结局',
+  ],
+} as const;
 
 const AUTHORITY_SET: ReadonlySet<string> = new Set(VOLUME12_AUTHORITY_LEVELS);
 const VALID_JIDAO_SUBSTAGES: ReadonlySet<string> = new Set(['initial', 'steady', 'deep']);
@@ -178,6 +201,8 @@ export function createDefaultVolume12State(): Volume12State {
     endingHistory: [],
     endingLocked: false,
     badEndingLockedReason: null,
+    badEndingEvidence: null,
+    authorityConflictReason: null,
     copperCoffinLordPrereqUnlocked: false,
     copperCoffinLordUnlockMode: 'or_beyond_jidao_or_v12_true_ending',
     v11BaselineSnapshot: null,
@@ -1402,6 +1427,1557 @@ export function normalizeV12EndingType(val: unknown): Volume12EndingType {
   return val as Volume12EndingType;
 }
 
+export function sanitizeV12CorruptionValue(v: unknown): number {
+  if (typeof v !== 'number' || !Number.isFinite(v)) return 0;
+  return Math.max(0, Math.min(100, v));
+}
+
+export function inspectRawV12Corruption(v: unknown): {
+  value: number;
+  rawWasFinite: boolean;
+} {
+  if (typeof v !== 'number' || !Number.isFinite(v)) {
+    return { value: 0, rawWasFinite: false };
+  }
+  return {
+    value: Math.max(0, Math.min(100, v)),
+    rawWasFinite: true,
+  };
+}
+
+export function isValidNowTimestamp(ts: unknown): ts is number {
+  return typeof ts === 'number' && Number.isFinite(ts) && ts > 0;
+}
+
+export function matchesLegacyReasonTemplate(reason: unknown): boolean {
+  if (typeof reason !== 'string') return false;
+  const trimmed = reason.trim();
+  if (!trimmed || reason.length > 240) return false;
+  for (const kind of V12_BAD_ENDING_EVIDENCE_KINDS) {
+    const prefixes = V12_BAD_ENDING_REASON_PREFIXES[kind];
+    for (const p of prefixes) {
+      if (reason.startsWith(p)) {
+        if (kind === 'online_corruption_100' && p === '在第十二卷【') {
+          return reason.includes('在线侵蚀达到 100');
+        }
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+const VALID_LEGACY_ORIGIN_MARKERS: ReadonlySet<string> = new Set([
+  'flag_v12_ending_fall_ominous',
+  'ending_reached_fall_ominous',
+  'ending_history_fall_ominous',
+  'legacy_3a3_2_r1_bad_ending',
+  'v12Corruption>=95',
+  'endingLocked',
+  'endingReached',
+  'flag_v12_ending_corruption',
+]);
+
+const VALID_LEGACY_SOURCE_TYPES: ReadonlySet<string> = new Set([
+  'dual_fall_ominous_markers',
+  'flag_v12_ending_fall_ominous',
+  'ending_reached_fall_ominous',
+  'ending_history_fall_ominous',
+  '3a3_2_r1_legacy_triad',
+]);
+
+export interface V12BadEndingEvidenceValidationContext {
+  enteredAt?: unknown;
+  plotFlags?: readonly string[];
+  rawEndingReached?: unknown;
+  rawEndingLocked?: unknown;
+  rawEndingHistory?: unknown;
+  rawBadEndingLockedReason?: unknown;
+  enforceCorroboration?: boolean;
+}
+
+export interface V12BadEndingEvidenceValidationResult {
+  valid: boolean;
+  reason?: string;
+  normalizedEvidence?: Volume12BadEndingEvidence;
+}
+
+export function validateV12BadEndingEvidence(
+  evidence: unknown,
+  expectedSaveId: string,
+  now: number,
+  ctx?: V12BadEndingEvidenceValidationContext
+): V12BadEndingEvidenceValidationResult {
+  if (!isValidNowTimestamp(now)) {
+    return { valid: false, reason: 'invalid_now_timestamp' };
+  }
+  if (typeof expectedSaveId !== 'string' || !expectedSaveId.trim()) {
+    return { valid: false, reason: 'missing_expected_save_id' };
+  }
+  if (!evidence || typeof evidence !== 'object' || Array.isArray(evidence)) {
+    return { valid: false, reason: 'invalid_evidence_object' };
+  }
+
+  const raw = evidence as Record<string, unknown>;
+  const kind = raw.kind;
+  if (
+    typeof kind !== 'string' ||
+    !(V12_BAD_ENDING_EVIDENCE_KINDS as readonly string[]).includes(kind)
+  ) {
+    return { valid: false, reason: 'invalid_evidence_kind' };
+  }
+  const typedKind = kind as Volume12BadEndingEvidenceKind;
+
+  if (typeof raw.corruptionAtTrigger !== 'number' || !Number.isFinite(raw.corruptionAtTrigger)) {
+    return { valid: false, reason: 'invalid_corruption_at_trigger' };
+  }
+  if (typedKind === 'online_corruption_100' || typedKind === 'legacy_corruption_100_normalized') {
+    if (raw.corruptionAtTrigger !== 100) {
+      return { valid: false, reason: 'corruption_at_trigger_must_be_100' };
+    }
+  } else if (raw.corruptionAtTrigger < 0 || raw.corruptionAtTrigger > 100) {
+    return { valid: false, reason: 'corruption_at_trigger_out_of_range' };
+  }
+
+  if (!isValidNowTimestamp(raw.triggeredAt)) {
+    return { valid: false, reason: 'invalid_triggered_at' };
+  }
+  if (raw.triggeredAt > now + V12_BAD_ENDING_FUTURE_CLOCK_SKEW_MS) {
+    return { valid: false, reason: 'triggered_at_in_future' };
+  }
+
+  let enteredAtNum: number | null = null;
+  if (ctx && ctx.enteredAt !== undefined) {
+    if (!isValidNowTimestamp(ctx.enteredAt)) {
+      return { valid: false, reason: 'invalid_v12_entered_at' };
+    }
+    enteredAtNum = ctx.enteredAt;
+    if (raw.triggeredAt < enteredAtNum) {
+      return { valid: false, reason: 'triggered_at_before_entered_at' };
+    }
+  }
+
+  if (typedKind === 'online_corruption_100') {
+    if (typeof raw.triggerMapId !== 'string' || !isV12Map(raw.triggerMapId)) {
+      return { valid: false, reason: 'online_evidence_requires_valid_v12_map' };
+    }
+  } else {
+    if (
+      raw.triggerMapId !== null &&
+      (typeof raw.triggerMapId !== 'string' || !isV12Map(raw.triggerMapId))
+    ) {
+      return { valid: false, reason: 'legacy_evidence_invalid_trigger_map' };
+    }
+  }
+
+  if (typeof raw.reason !== 'string' || !raw.reason.trim() || raw.reason.length > 240) {
+    return { valid: false, reason: 'invalid_reason_string' };
+  }
+  const prefixes = V12_BAD_ENDING_REASON_PREFIXES[typedKind];
+  const prefixMatched = prefixes.some((p) => (raw.reason as string).startsWith(p));
+  if (!prefixMatched) {
+    return { valid: false, reason: 'reason_prefix_mismatch' };
+  }
+  if (
+    typedKind === 'online_corruption_100' &&
+    (raw.reason as string).startsWith('在第十二卷【') &&
+    !(raw.reason as string).includes('在线侵蚀达到 100')
+  ) {
+    return { valid: false, reason: 'online_reason_missing_100_marker' };
+  }
+
+  let normalizedProvenance: Volume12LegacyMigrationProvenance | undefined;
+  if (typedKind !== 'legacy_fall_ominous_migrated') {
+    if (raw.legacyMigrationProvenance !== undefined) {
+      return { valid: false, reason: 'unexpected_legacy_migration_provenance' };
+    }
+  } else {
+    const rawProv = raw.legacyMigrationProvenance;
+    if (!rawProv || typeof rawProv !== 'object' || Array.isArray(rawProv)) {
+      return { valid: false, reason: 'missing_legacy_migration_provenance' };
+    }
+    const prov = rawProv as Record<string, unknown>;
+    if (
+      typeof prov.sourceType !== 'string' ||
+      !VALID_LEGACY_SOURCE_TYPES.has(prov.sourceType)
+    ) {
+      return { valid: false, reason: 'invalid_legacy_provenance_source_type' };
+    }
+    const sourceType = prov.sourceType as Volume12LegacyFallOminousSource;
+    if (!isValidNowTimestamp(prov.migratedAt)) {
+      return { valid: false, reason: 'invalid_legacy_migrated_at' };
+    }
+    if (prov.migratedAt > now + V12_BAD_ENDING_FUTURE_CLOCK_SKEW_MS) {
+      return { valid: false, reason: 'legacy_migrated_at_in_future' };
+    }
+    if (enteredAtNum !== null && prov.migratedAt < enteredAtNum) {
+      return { valid: false, reason: 'legacy_migrated_at_before_entered_at' };
+    }
+    if ((raw.triggeredAt as number) > prov.migratedAt + V12_BAD_ENDING_FUTURE_CLOCK_SKEW_MS) {
+      return { valid: false, reason: 'triggered_at_after_migrated_at' };
+    }
+
+    let histCorrAtMig: number | undefined;
+    if (prov.historicalCorruptionAtMigration !== undefined) {
+      if (
+        typeof prov.historicalCorruptionAtMigration !== 'number' ||
+        !Number.isFinite(prov.historicalCorruptionAtMigration) ||
+        prov.historicalCorruptionAtMigration < 0 ||
+        prov.historicalCorruptionAtMigration > 100
+      ) {
+        return { valid: false, reason: 'invalid_historical_corruption_at_migration' };
+      }
+      if (prov.historicalCorruptionAtMigration !== raw.corruptionAtTrigger) {
+        return { valid: false, reason: 'historical_corruption_mismatch_with_trigger' };
+      }
+      if (sourceType === '3a3_2_r1_legacy_triad' && prov.historicalCorruptionAtMigration < 95) {
+        return { valid: false, reason: 'triad_historical_corruption_below_95' };
+      }
+      histCorrAtMig = prov.historicalCorruptionAtMigration;
+    } else if (sourceType === '3a3_2_r1_legacy_triad') {
+      return { valid: false, reason: 'triad_requires_historical_corruption' };
+    }
+
+    if (!Array.isArray(prov.preservedOriginMarkers) || prov.preservedOriginMarkers.length === 0) {
+      return { valid: false, reason: 'missing_preserved_origin_markers' };
+    }
+    const markerSet = new Set<Volume12LegacyOriginMarker>();
+    for (const m of prov.preservedOriginMarkers) {
+      if (typeof m !== 'string' || !VALID_LEGACY_ORIGIN_MARKERS.has(m)) {
+        return { valid: false, reason: 'invalid_origin_marker_entry' };
+      }
+      if (markerSet.has(m as Volume12LegacyOriginMarker)) {
+        return { valid: false, reason: 'duplicate_origin_marker' };
+      }
+      markerSet.add(m as Volume12LegacyOriginMarker);
+    }
+
+    if (sourceType !== '3a3_2_r1_legacy_triad') {
+      if (
+        markerSet.has('flag_v12_ending_corruption') ||
+        markerSet.has('endingLocked') ||
+        markerSet.has('v12Corruption>=95') ||
+        markerSet.has('endingReached') ||
+        markerSet.has('legacy_3a3_2_r1_bad_ending')
+      ) {
+        return { valid: false, reason: 'derived_marker_forbidden_in_fo_provenance' };
+      }
+      if (sourceType === 'flag_v12_ending_fall_ominous' && !markerSet.has('flag_v12_ending_fall_ominous')) {
+        return { valid: false, reason: 'provenance_source_marker_mismatch' };
+      }
+      if (sourceType === 'ending_reached_fall_ominous' && !markerSet.has('ending_reached_fall_ominous')) {
+        return { valid: false, reason: 'provenance_source_marker_mismatch' };
+      }
+      if (sourceType === 'ending_history_fall_ominous' && !markerSet.has('ending_history_fall_ominous')) {
+        return { valid: false, reason: 'provenance_source_marker_mismatch' };
+      }
+      if (sourceType === 'dual_fall_ominous_markers' && markerSet.size < 2) {
+        return { valid: false, reason: 'dual_fo_provenance_requires_at_least_2_markers' };
+      }
+    } else {
+      if (markerSet.size < 3) {
+        return { valid: false, reason: 'triad_provenance_requires_at_least_3_markers' };
+      }
+    }
+
+    if (ctx && ctx.enforceCorroboration !== false && ctx.plotFlags !== undefined) {
+      const pf = ctx.plotFlags;
+      const rh = Array.isArray(ctx.rawEndingHistory) ? ctx.rawEndingHistory : [];
+      const a1 =
+        ctx.rawEndingReached === 'corruption_ending' ||
+        (sourceType !== '3a3_2_r1_legacy_triad' && ctx.rawEndingReached === 'fall_ominous');
+      const a2 = ctx.rawEndingLocked === true;
+      const a3 =
+        pf.includes('flag_v12_ending_corruption') ||
+        (sourceType !== '3a3_2_r1_legacy_triad' && pf.includes('flag_v12_ending_fall_ominous'));
+      const a4 =
+        rh.includes('corruption_ending') ||
+        (sourceType !== '3a3_2_r1_legacy_triad' && rh.includes('fall_ominous'));
+      const a5 = matchesLegacyReasonTemplate(ctx.rawBadEndingLockedReason);
+      const corroborationCount = Number(a1) + Number(a2) + Number(a3) + Number(a4) + Number(a5);
+      if (corroborationCount < 3) {
+        return { valid: false, reason: 'insufficient_legacy_corroboration_anchors' };
+      }
+    }
+
+    normalizedProvenance = {
+      sourceType,
+      ...(histCorrAtMig !== undefined ? { historicalCorruptionAtMigration: histCorrAtMig } : {}),
+      preservedOriginMarkers: Array.from(markerSet),
+      migratedAt: prov.migratedAt,
+    };
+  }
+
+  return {
+    valid: true,
+    normalizedEvidence: {
+      kind: typedKind,
+      corruptionAtTrigger: raw.corruptionAtTrigger,
+      triggerMapId: raw.triggerMapId as string | null,
+      triggeredAt: raw.triggeredAt as number,
+      reason: raw.reason as string,
+      ...(normalizedProvenance ? { legacyMigrationProvenance: normalizedProvenance } : {}),
+    },
+  };
+}
+
+export function checkStep2BCrossFieldConsistency(params: {
+  evidence: Volume12BadEndingEvidence;
+  rawEndingReached: unknown;
+  rawEndingHistory: unknown;
+  rawEndingLocked: unknown;
+  rawBadEndingLockedReason: unknown;
+  plotFlags: readonly string[];
+}): { allowed: boolean; isolationReason?: string } {
+  const {
+    evidence,
+    rawEndingReached,
+    rawEndingHistory,
+    rawEndingLocked,
+    rawBadEndingLockedReason,
+    plotFlags,
+  } = params;
+
+  // 1.1 Generic top-level enum gate
+  if (
+    rawEndingReached !== 'corruption_ending' &&
+    rawEndingReached !== 'fall_ominous' &&
+    rawEndingReached !== 'none'
+  ) {
+    return {
+      allowed: false,
+      isolationReason: 'step2b_invalid_or_conflicting_ending_reached',
+    };
+  }
+
+  // 1.2 R16 P1-01: kind-specific top-level origin consistency gate
+  if (
+    rawEndingReached === 'fall_ominous' &&
+    evidence.kind !== 'legacy_fall_ominous_migrated'
+  ) {
+    return {
+      allowed: false,
+      isolationReason: 'step2b_non_legacy_kind_with_fall_ominous_ending_reached',
+    };
+  }
+  if (
+    rawEndingReached === 'fall_ominous' &&
+    evidence.kind === 'legacy_fall_ominous_migrated' &&
+    evidence.legacyMigrationProvenance?.sourceType === '3a3_2_r1_legacy_triad'
+  ) {
+    return {
+      allowed: false,
+      isolationReason: 'step2b_triad_kind_with_fall_ominous_ending_reached',
+    };
+  }
+
+  const hasSealFlag = plotFlags.includes('flag_v12_ending_seal_darkness');
+  const hasShatterFlag = plotFlags.includes('flag_v12_ending_shatter_origin');
+  const hasCorruptionFlag = plotFlags.includes('flag_v12_ending_corruption');
+  const hasFallFlag = plotFlags.includes('flag_v12_ending_fall_ominous');
+  const hasDualBadFlags = hasCorruptionFlag && hasFallFlag;
+
+  const historyState: 'absent' | 'empty' | 'populated' =
+    rawEndingHistory === undefined
+      ? 'absent'
+      : Array.isArray(rawEndingHistory) && rawEndingHistory.length === 0
+        ? 'empty'
+        : 'populated';
+  const hist: readonly string[] = Array.isArray(rawEndingHistory) ? rawEndingHistory : [];
+
+  // 1.3 Generic shatter/seal cross-field conflict gate
+  if (hasShatterFlag || hist.includes('shatter_origin')) {
+    return {
+      allowed: false,
+      isolationReason: 'step2b_conflicting_shatter_origin_flag_or_history',
+    };
+  }
+  if (hasSealFlag && hasDualBadFlags) {
+    return {
+      allowed: false,
+      isolationReason: 'step2b_seal_flag_with_dual_bad_flags_conflict',
+    };
+  }
+
+  // Branch I: legacy_fall_ominous_migrated (fall_ominous origin vs 3a3_2_r1_legacy_triad)
+  if (
+    evidence.kind === 'legacy_fall_ominous_migrated' &&
+    evidence.legacyMigrationProvenance?.sourceType !== '3a3_2_r1_legacy_triad'
+  ) {
+    if (hasSealFlag || hist.includes('seal_darkness')) {
+      return {
+        allowed: false,
+        isolationReason: 'step2b_legacy_fo_seal_darkness_conflict',
+      };
+    }
+
+    const a1CoreReached =
+      rawEndingReached === 'corruption_ending' || rawEndingReached === 'fall_ominous';
+    const a2Locked = rawEndingLocked === true;
+    const a3BadFlag = hasCorruptionFlag || hasFallFlag;
+    const a5Reason = matchesLegacyReasonTemplate(rawBadEndingLockedReason);
+    const externalAnchorCount =
+      Number(a1CoreReached) + Number(a2Locked) + Number(a3BadFlag) + Number(a5Reason);
+
+    if (historyState === 'populated') {
+      if (
+        hist.length === 2 &&
+        hist[0] === 'fall_ominous' &&
+        hist[1] === 'corruption_ending'
+      ) {
+        return externalAnchorCount >= 3
+          ? { allowed: true }
+          : {
+              allowed: false,
+              isolationReason: 'step2b_case_a_insufficient_external_anchors',
+            };
+      }
+      if (
+        hist.length === 1 &&
+        hist[0] === 'fall_ominous' &&
+        a1CoreReached &&
+        a2Locked &&
+        a3BadFlag
+      ) {
+        return { allowed: true };
+      }
+      return {
+        allowed: false,
+        isolationReason: 'step2b_legacy_fo_history_origin_mismatch',
+      };
+    }
+
+    if (historyState === 'empty') {
+      return a1CoreReached && a2Locked && a3BadFlag
+        ? { allowed: true }
+        : {
+            allowed: false,
+            isolationReason: 'step2b_legacy_fo_empty_history_insufficient_anchors',
+          };
+    }
+
+    return externalAnchorCount >= 3
+      ? { allowed: true }
+      : {
+          allowed: false,
+          isolationReason: 'step2b_legacy_fo_missing_history_insufficient_anchors',
+        };
+  }
+
+  // Branch II: online_corruption_100, legacy_corruption_100_normalized, or 3a3_2_r1_legacy_triad
+  if (hist.includes('fall_ominous')) {
+    return {
+      allowed: false,
+      isolationReason: 'step2b_non_legacy_fo_has_fall_ominous_history',
+    };
+  }
+  if (hist.length === 1 && hist[0] === 'seal_darkness') {
+    return {
+      allowed: false,
+      isolationReason: 'step2b_history_only_seal_darkness_without_corruption',
+    };
+  }
+
+  const isSealThenCorruptionHistory =
+    historyState === 'populated' &&
+    hist.length === 2 &&
+    hist[0] === 'seal_darkness' &&
+    hist[1] === 'corruption_ending';
+
+  if (hasSealFlag && !isSealThenCorruptionHistory) {
+    return {
+      allowed: false,
+      isolationReason: 'step2b_seal_flag_without_seal_to_corruption_history',
+    };
+  }
+
+  return { allowed: true };
+}
+
+export type V12AuthoritativeEndingStatus =
+  | 'PLAYABLE'
+  | 'TERMINAL_LOCKED'
+  | 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE';
+
+export interface AuthoritativeV12EndingResolution {
+  status: V12AuthoritativeEndingStatus;
+  authoritativeEnding: Volume12EndingType;
+  endingHistory: Volume12EndingType[];
+  endingLocked: boolean;
+  isGlobalReadOnly: boolean;
+  lockedByBadEnding: boolean;
+  badEndingLockedReason: string | null;
+  copperCoffinLordPrereqUnlocked: boolean;
+  badEndingEvidence: Volume12BadEndingEvidence | null;
+  isolationReason: string | null;
+  shatterOriginVerified: boolean;
+  corruptionVerified: boolean;
+  sealDarknessVerified: boolean;
+  sanitizedCorruption: number;
+  migratedOrNormalized: boolean;
+  keepBadFlags?: 'corruption_only';
+  stripAllBadFlags?: boolean;
+  stripForgedTrueFlags?: boolean;
+  stripSealFlag?: boolean;
+}
+
+function isStep0HistoryStructureValid(rawEndingHistory: unknown): {
+  valid: boolean;
+  history: Exclude<Volume12EndingType, 'none'>[];
+  reason?: string;
+} {
+  if (rawEndingHistory === undefined) {
+    return { valid: true, history: [] };
+  }
+  if (!Array.isArray(rawEndingHistory)) {
+    return { valid: false, history: [], reason: 'step0_ending_history_not_array' };
+  }
+  const allowedEntries = new Set(['seal_darkness', 'shatter_origin', 'corruption_ending', 'fall_ominous']);
+  const arr: Exclude<Volume12EndingType, 'none'>[] = [];
+  for (const item of rawEndingHistory) {
+    if (typeof item !== 'string' || !allowedEntries.has(item)) {
+      return { valid: false, history: [], reason: 'step0_unknown_or_invalid_history_entry' };
+    }
+    arr.push(item as Exclude<Volume12EndingType, 'none'>);
+  }
+  if (arr.length === 0) return { valid: true, history: [] };
+  if (arr.length === 1) return { valid: true, history: arr };
+  if (arr.length === 2) {
+    const [a, b] = arr;
+    if (
+      (a === 'seal_darkness' && b === 'shatter_origin') ||
+      (a === 'seal_darkness' && b === 'corruption_ending') ||
+      (a === 'fall_ominous' && b === 'corruption_ending')
+    ) {
+      return { valid: true, history: arr };
+    }
+  }
+  return { valid: false, history: [], reason: 'step0_illegal_history_sequence_or_duplicates' };
+}
+
+function makeConflictResolution(
+  sanitizedCorruption: number,
+  reason: string,
+  _rawEndingReached?: Volume12EndingType,
+  rawEndingHistory?: Volume12EndingType[],
+  rawBadReason?: unknown,
+  rawEvidence?: unknown
+): AuthoritativeV12EndingResolution {
+  return {
+    status: 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE',
+    authoritativeEnding: 'none',
+    endingHistory: rawEndingHistory ?? [],
+    endingLocked: true,
+    isGlobalReadOnly: true,
+    lockedByBadEnding: true,
+    badEndingLockedReason:
+      typeof rawBadReason === 'string' && rawBadReason.trim()
+        ? rawBadReason
+        : `坏结局/终局历史存在不可验证或相互冲突证据（${reason}），存档已进入全局只读安全隔离态。`,
+    copperCoffinLordPrereqUnlocked: false,
+    badEndingEvidence:
+      rawEvidence && typeof rawEvidence === 'object' ? (rawEvidence as Volume12BadEndingEvidence) : null,
+    isolationReason: reason,
+    shatterOriginVerified: false,
+    corruptionVerified: false,
+    sealDarknessVerified: false,
+    sanitizedCorruption,
+    migratedOrNormalized: false,
+  };
+}
+
+export function resolveV12AuthoritativeEndingState(
+  rawV12: unknown,
+  rawPlotFlags: unknown,
+  context: {
+    saveId: string;
+    now: number;
+    currentMapId?: string;
+    hasExternalEvidence: boolean;
+    stageId: Volume12R29StageId;
+    authorityLevel: Volume12AuthorityLevel;
+    primordialResearch: Volume12State['primordialResearch'];
+    altarFinalBattle: Volume12State['altarFinalBattle'];
+    verifiedEvidence: V12VerifiedAuthorityEvidence | null;
+    defeatedBosses: readonly string[];
+  }
+): AuthoritativeV12EndingResolution {
+  const src = rawV12 && typeof rawV12 === 'object' ? (rawV12 as Record<string, unknown>) : {};
+  const corrInfo = inspectRawV12Corruption(src.v12Corruption);
+  const sanitizedCorr = corrInfo.value;
+  const plotFlags = Array.isArray(rawPlotFlags)
+    ? rawPlotFlags.filter((x): x is string => typeof x === 'string')
+    : [];
+
+  if (!isValidNowTimestamp(context.now)) {
+    return makeConflictResolution(sanitizedCorr, 'invalid_now_timestamp');
+  }
+
+  if (!context.hasExternalEvidence || !context.verifiedEvidence) {
+    return {
+      status: 'PLAYABLE',
+      authoritativeEnding: 'none',
+      endingHistory: [],
+      endingLocked: false,
+      isGlobalReadOnly: false,
+      lockedByBadEnding: false,
+      badEndingLockedReason: null,
+      copperCoffinLordPrereqUnlocked: false,
+      badEndingEvidence: null,
+      isolationReason: null,
+      shatterOriginVerified: false,
+      corruptionVerified: false,
+      sealDarknessVerified: false,
+      sanitizedCorruption: sanitizedCorr,
+      migratedOrNormalized: false,
+      stripAllBadFlags: true,
+      stripForgedTrueFlags: true,
+      stripSealFlag: true,
+    };
+  }
+
+  const rawEndingReached = src.endingReached;
+  if (
+    rawEndingReached !== undefined &&
+    rawEndingReached !== null &&
+    (typeof rawEndingReached !== 'string' || !VALID_V12_ENDINGS.has(rawEndingReached))
+  ) {
+    return makeConflictResolution(
+      sanitizedCorr,
+      'step0_malformed_ending_reached',
+      'none',
+      [],
+      src.badEndingLockedReason,
+      src.badEndingEvidence
+    );
+  }
+  const typedRawReached: Volume12EndingType =
+    typeof rawEndingReached === 'string' && VALID_V12_ENDINGS.has(rawEndingReached)
+      ? (rawEndingReached as Volume12EndingType)
+      : 'none';
+
+  const histCheck = isStep0HistoryStructureValid(src.endingHistory);
+  if (!histCheck.valid) {
+    return makeConflictResolution(
+      sanitizedCorr,
+      histCheck.reason ?? 'step0_invalid_ending_history',
+      typedRawReached,
+      [],
+      src.badEndingLockedReason,
+      src.badEndingEvidence
+    );
+  }
+  const hist = histCheck.history;
+  const hasAnyBadEvidence = src.badEndingEvidence !== undefined && src.badEndingEvidence !== null;
+
+  const hasCorruptionFlag = plotFlags.includes('flag_v12_ending_corruption');
+  const hasFallFlag = plotFlags.includes('flag_v12_ending_fall_ominous');
+  const hasDualBadFlags = hasCorruptionFlag && hasFallFlag;
+  const hasShatterFlag = plotFlags.includes('flag_v12_ending_shatter_origin');
+  const hasSealFlag = plotFlags.includes('flag_v12_ending_seal_darkness');
+
+  const shatterWorldComplete = isV12ShatterOriginWorldEvidenceComplete({
+    stageId: context.stageId,
+    authorityLevel: context.authorityLevel,
+    primordialResearch: context.primordialResearch,
+    altarFinalBattle: context.altarFinalBattle,
+    verifiedEvidence: context.verifiedEvidence,
+    plotFlags,
+    defeatedBosses: context.defeatedBosses,
+  });
+  const P1_World = hasShatterFlag && shatterWorldComplete;
+
+  const hasBadHistory = hist.includes('corruption_ending') || hist.includes('fall_ominous');
+  const hasBadCoreReached = typedRawReached === 'corruption_ending' || typedRawReached === 'fall_ominous';
+  const isNoneVsSealHistory =
+    typedRawReached === 'none' && hist.length === 1 && hist[0] === 'seal_darkness';
+  const isSealVsShatterHistoryOnly =
+    typedRawReached === 'seal_darkness' && hist.length === 1 && hist[0] === 'shatter_origin';
+
+  if (P1_World) {
+    if (hasAnyBadEvidence) {
+      return makeConflictResolution(
+        sanitizedCorr,
+        'step1a_p1_world_with_bad_ending_evidence',
+        typedRawReached,
+        hist,
+        src.badEndingLockedReason,
+        src.badEndingEvidence
+      );
+    }
+    if (hasBadHistory) {
+      return makeConflictResolution(
+        sanitizedCorr,
+        'step1b_p1_world_with_bad_ending_history',
+        typedRawReached,
+        hist,
+        src.badEndingLockedReason
+      );
+    }
+    if (hasBadCoreReached) {
+      return makeConflictResolution(
+        sanitizedCorr,
+        'step1c_p1_world_with_bad_ending_reached',
+        typedRawReached,
+        hist,
+        src.badEndingLockedReason
+      );
+    }
+    if (hasDualBadFlags) {
+      return makeConflictResolution(
+        sanitizedCorr,
+        'step1d_dual_bad_flags_with_p1_world',
+        typedRawReached,
+        hist,
+        src.badEndingLockedReason
+      );
+    }
+    if (isNoneVsSealHistory || isSealVsShatterHistoryOnly) {
+      return makeConflictResolution(
+        sanitizedCorr,
+        'step1e_p1_world_seal_shatter_history_contradiction',
+        typedRawReached,
+        hist,
+        src.badEndingLockedReason
+      );
+    }
+
+    const hadSealBefore = hasSealFlag || hist.includes('seal_darkness');
+    return {
+      status: 'PLAYABLE',
+      authoritativeEnding: 'shatter_origin',
+      endingHistory: hadSealBefore ? ['seal_darkness', 'shatter_origin'] : ['shatter_origin'],
+      endingLocked: true,
+      isGlobalReadOnly: false,
+      lockedByBadEnding: false,
+      badEndingLockedReason: null,
+      copperCoffinLordPrereqUnlocked: true,
+      badEndingEvidence: null,
+      isolationReason: null,
+      shatterOriginVerified: true,
+      corruptionVerified: false,
+      sealDarknessVerified: hasSealFlag,
+      sanitizedCorruption: sanitizedCorr,
+      migratedOrNormalized: false,
+      stripAllBadFlags: true,
+    };
+  }
+
+  if (hasAnyBadEvidence) {
+    const step2ARes = validateV12BadEndingEvidence(src.badEndingEvidence, context.saveId, context.now, {
+      enteredAt: src.enteredAt,
+      plotFlags,
+      rawEndingReached: typedRawReached,
+      rawEndingLocked: src.endingLocked,
+      rawEndingHistory: src.endingHistory,
+      rawBadEndingLockedReason: src.badEndingLockedReason,
+    });
+    if (!step2ARes.valid || !step2ARes.normalizedEvidence) {
+      return makeConflictResolution(
+        sanitizedCorr,
+        `step2a_${step2ARes.reason ?? 'invalid_evidence'}`,
+        typedRawReached,
+        hist,
+        src.badEndingLockedReason,
+        src.badEndingEvidence
+      );
+    }
+
+    const ev = step2ARes.normalizedEvidence;
+    const step2BRes = checkStep2BCrossFieldConsistency({
+      evidence: ev,
+      rawEndingReached: typedRawReached,
+      rawEndingHistory: src.endingHistory,
+      rawEndingLocked: src.endingLocked,
+      rawBadEndingLockedReason: src.badEndingLockedReason,
+      plotFlags,
+    });
+    if (!step2BRes.allowed) {
+      return makeConflictResolution(
+        sanitizedCorr,
+        step2BRes.isolationReason ?? 'step2b_cross_field_conflict',
+        typedRawReached,
+        hist,
+        src.badEndingLockedReason,
+        ev
+      );
+    }
+
+    let finalHistory: Volume12EndingType[];
+    if (
+      ev.kind === 'legacy_fall_ominous_migrated' &&
+      ev.legacyMigrationProvenance?.sourceType !== '3a3_2_r1_legacy_triad'
+    ) {
+      finalHistory = ['fall_ominous', 'corruption_ending'];
+    } else if (hist.includes('seal_darkness') || hasSealFlag) {
+      finalHistory = ['seal_darkness', 'corruption_ending'];
+    } else {
+      finalHistory = ['corruption_ending'];
+    }
+
+    const finalCorruption =
+      ev.kind === 'online_corruption_100' || ev.kind === 'legacy_corruption_100_normalized'
+        ? 100
+        : Math.max(sanitizedCorr, ev.corruptionAtTrigger);
+
+    return {
+      status: 'TERMINAL_LOCKED',
+      authoritativeEnding: 'corruption_ending',
+      endingHistory: finalHistory,
+      endingLocked: true,
+      isGlobalReadOnly: true,
+      lockedByBadEnding: true,
+      badEndingLockedReason: ev.reason,
+      copperCoffinLordPrereqUnlocked: false,
+      badEndingEvidence: ev,
+      isolationReason: null,
+      shatterOriginVerified: false,
+      corruptionVerified: true,
+      sealDarknessVerified: false,
+      sanitizedCorruption: finalCorruption,
+      migratedOrNormalized: false,
+      keepBadFlags: 'corruption_only',
+      stripForgedTrueFlags: true,
+    };
+  }
+
+  const enteredAtValid = isValidNowTimestamp(src.enteredAt);
+  const enteredAtNum = enteredAtValid ? (src.enteredAt as number) : 0;
+
+  const m1ReachedFo = typedRawReached === 'fall_ominous';
+  const m2FlagFo = hasFallFlag;
+  const m3HistFo = hist.includes('fall_ominous');
+  const hasAnyFoOrigin = m1ReachedFo || m2FlagFo || m3HistFo;
+
+  if (
+    enteredAtValid &&
+    corrInfo.rawWasFinite &&
+    sanitizedCorr >= 100 &&
+    !hasShatterFlag &&
+    typedRawReached !== 'shatter_origin' &&
+    !hist.includes('shatter_origin') &&
+    !hasDualBadFlags &&
+    !hasAnyFoOrigin
+  ) {
+    const hadSealBefore = hasSealFlag || hist.includes('seal_darkness');
+    const triggerMap =
+      typeof context.currentMapId === 'string' && isV12Map(context.currentMapId)
+        ? context.currentMapId
+        : null;
+    const normReason =
+      '历史存档第十二卷侵蚀值已达到 100（缺少坏结局标记），已自动归一化锁定为不可逆侵蚀坏结局。';
+    const normEv: Volume12BadEndingEvidence = {
+      kind: 'legacy_corruption_100_normalized',
+      corruptionAtTrigger: 100,
+      triggerMapId: triggerMap,
+      triggeredAt: context.now,
+      reason: normReason,
+    };
+    return {
+      status: 'TERMINAL_LOCKED',
+      authoritativeEnding: 'corruption_ending',
+      endingHistory: hadSealBefore ? ['seal_darkness', 'corruption_ending'] : ['corruption_ending'],
+      endingLocked: true,
+      isGlobalReadOnly: true,
+      lockedByBadEnding: true,
+      badEndingLockedReason: normReason,
+      copperCoffinLordPrereqUnlocked: false,
+      badEndingEvidence: normEv,
+      isolationReason: null,
+      shatterOriginVerified: false,
+      corruptionVerified: true,
+      sealDarknessVerified: false,
+      sanitizedCorruption: 100,
+      migratedOrNormalized: true,
+      keepBadFlags: 'corruption_only',
+      stripForgedTrueFlags: true,
+    };
+  }
+
+  if (hasAnyFoOrigin) {
+    const has4AConflict =
+      !enteredAtValid ||
+      hasShatterFlag ||
+      hasSealFlag ||
+      hasCorruptionFlag ||
+      typedRawReached === 'shatter_origin' ||
+      typedRawReached === 'seal_darkness' ||
+      hist.includes('shatter_origin') ||
+      hist.includes('seal_darkness') ||
+      hist.includes('corruption_ending');
+
+    const foSourceCount = Number(m1ReachedFo) + Number(m2FlagFo) + Number(m3HistFo);
+    const foValidPair = !has4AConflict && foSourceCount >= 2;
+
+    if (foValidPair) {
+      const originMarkers: Volume12LegacyOriginMarker[] = [];
+      if (m2FlagFo) originMarkers.push('flag_v12_ending_fall_ominous');
+      if (m1ReachedFo) originMarkers.push('ending_reached_fall_ominous');
+      if (m3HistFo) originMarkers.push('ending_history_fall_ominous');
+      const sourceType: Volume12LegacyFallOminousSource = 'dual_fall_ominous_markers';
+      const triggerMap =
+        typeof context.currentMapId === 'string' && isV12Map(context.currentMapId)
+          ? context.currentMapId
+          : null;
+      const foReason = '由旧版 fall_ominous 坏结局存档迁移为不可逆侵蚀坏结局。';
+      const foEv: Volume12BadEndingEvidence = {
+        kind: 'legacy_fall_ominous_migrated',
+        corruptionAtTrigger: sanitizedCorr,
+        triggerMapId: triggerMap,
+        triggeredAt: context.now,
+        reason: foReason,
+        legacyMigrationProvenance: {
+          sourceType,
+          ...(corrInfo.rawWasFinite ? { historicalCorruptionAtMigration: sanitizedCorr } : {}),
+          preservedOriginMarkers: originMarkers,
+          migratedAt: context.now,
+        },
+      };
+      return {
+        status: 'TERMINAL_LOCKED',
+        authoritativeEnding: 'corruption_ending',
+        endingHistory: ['fall_ominous', 'corruption_ending'],
+        endingLocked: true,
+        isGlobalReadOnly: true,
+        lockedByBadEnding: true,
+        badEndingLockedReason: foReason,
+        copperCoffinLordPrereqUnlocked: false,
+        badEndingEvidence: foEv,
+        isolationReason: null,
+        shatterOriginVerified: false,
+        corruptionVerified: true,
+        sealDarknessVerified: false,
+        sanitizedCorruption: sanitizedCorr,
+        migratedOrNormalized: true,
+        keepBadFlags: 'corruption_only',
+        stripForgedTrueFlags: true,
+      };
+    }
+
+    if (!has4AConflict && m2FlagFo && !m1ReachedFo && !m3HistFo && src.endingLocked !== true) {
+      // Fall through to Step 6B isolated single flag strip
+    } else {
+      return makeConflictResolution(
+        sanitizedCorr,
+        'step4a_unverified_or_conflicting_fall_ominous',
+        typedRawReached,
+        hist,
+        src.badEndingLockedReason
+      );
+    }
+  }
+
+  const aCorrHigh = corrInfo.rawWasFinite && sanitizedCorr >= 95;
+  const bLocked = src.endingLocked === true;
+  const cReachedCorr = typedRawReached === 'corruption_ending';
+  const dCorrFlag = hasCorruptionFlag;
+  const lastSettledAt = src.v12CorruptionLastSettledAt;
+  const h2Watermark =
+    enteredAtValid &&
+    isValidNowTimestamp(lastSettledAt) &&
+    lastSettledAt >= enteredAtNum;
+  const hasSealThenCorrHist =
+    hist.length === 2 && hist[0] === 'seal_darkness' && hist[1] === 'corruption_ending';
+  const hasCorrHist = hist.includes('corruption_ending');
+  const rawReachedStr = typedRawReached as string;
+  const h3NoConflict =
+    !hasShatterFlag &&
+    !hasFallFlag &&
+    rawReachedStr !== 'shatter_origin' &&
+    rawReachedStr !== 'seal_darkness' &&
+    rawReachedStr !== 'fall_ominous' &&
+    !hist.includes('shatter_origin') &&
+    !hist.includes('fall_ominous') &&
+    (!hasSealFlag || hasSealThenCorrHist) &&
+    (!hist.includes('seal_darkness') || hasSealThenCorrHist);
+  const hasReasonTemplate = matchesLegacyReasonTemplate(src.badEndingLockedReason);
+  const hasIndependentHistOrReason = hasCorrHist || hasReasonTemplate;
+
+  const bcdCount = Number(bLocked) + Number(cReachedCorr) + Number(dCorrFlag);
+  if (aCorrHigh && bcdCount >= 2 && h2Watermark && h3NoConflict && hasIndependentHistOrReason) {
+    const markers: Volume12LegacyOriginMarker[] = ['v12Corruption>=95'];
+    if (bLocked) markers.push('endingLocked');
+    if (cReachedCorr) markers.push('endingReached');
+    if (dCorrFlag) markers.push('flag_v12_ending_corruption');
+    if (hasReasonTemplate) markers.push('legacy_3a3_2_r1_bad_ending');
+    const triggerMap =
+      typeof context.currentMapId === 'string' && isV12Map(context.currentMapId)
+        ? context.currentMapId
+        : null;
+    const triadReason =
+      typeof src.badEndingLockedReason === 'string' &&
+      matchesLegacyReasonTemplate(src.badEndingLockedReason)
+        ? src.badEndingLockedReason
+        : '在第七篇黑暗祭坛承受高浓度原初侵蚀同化（3A3-2-R1 历史坏结局迁移锁定）。';
+    const triadEv: Volume12BadEndingEvidence = {
+      kind: 'legacy_fall_ominous_migrated',
+      corruptionAtTrigger: sanitizedCorr,
+      triggerMapId: triggerMap,
+      triggeredAt: context.now,
+      reason: triadReason,
+      legacyMigrationProvenance: {
+        sourceType: '3a3_2_r1_legacy_triad',
+        historicalCorruptionAtMigration: sanitizedCorr,
+        preservedOriginMarkers: markers,
+        migratedAt: context.now,
+      },
+    };
+    return {
+      status: 'TERMINAL_LOCKED',
+      authoritativeEnding: 'corruption_ending',
+      endingHistory: hasSealThenCorrHist ? ['seal_darkness', 'corruption_ending'] : ['corruption_ending'],
+      endingLocked: true,
+      isGlobalReadOnly: true,
+      lockedByBadEnding: true,
+      badEndingLockedReason: triadReason,
+      copperCoffinLordPrereqUnlocked: false,
+      badEndingEvidence: triadEv,
+      isolationReason: null,
+      shatterOriginVerified: false,
+      corruptionVerified: true,
+      sealDarknessVerified: false,
+      sanitizedCorruption: sanitizedCorr,
+      migratedOrNormalized: true,
+      keepBadFlags: 'corruption_only',
+      stripForgedTrueFlags: true,
+    };
+  }
+
+  if (!aCorrHigh && (bLocked || cReachedCorr || hasCorrHist)) {
+    return makeConflictResolution(
+      sanitizedCorr,
+      'step4b_damaged_historical_corruption_cannot_fabricate_95',
+      typedRawReached,
+      hist,
+      src.badEndingLockedReason
+    );
+  }
+
+  if (src.endingLocked === true || hasBadCoreReached || hasBadHistory) {
+    return makeConflictResolution(
+      sanitizedCorr,
+      'step5a_unverified_bad_ending_core_or_lock',
+      typedRawReached,
+      hist,
+      src.badEndingLockedReason
+    );
+  }
+
+  if (
+    (typedRawReached === 'shatter_origin' &&
+      (hasSealFlag || hasCorruptionFlag || hasFallFlag || hist.length > 0)) ||
+    hist.includes('shatter_origin') ||
+    (hasShatterFlag &&
+      (hasSealFlag || hasCorruptionFlag || hasFallFlag || typedRawReached !== 'none'))
+  ) {
+    return makeConflictResolution(
+      sanitizedCorr,
+      'step5b_unauthenticated_shatter_origin_conflict',
+      typedRawReached,
+      hist,
+      src.badEndingLockedReason
+    );
+  }
+
+  if (hasDualBadFlags) {
+    return makeConflictResolution(
+      sanitizedCorr,
+      'step5c_dual_bad_flags_conflict',
+      typedRawReached,
+      hist,
+      src.badEndingLockedReason
+    );
+  }
+
+  if (hist.includes('seal_darkness') && typedRawReached !== 'seal_darkness') {
+    return makeConflictResolution(
+      sanitizedCorr,
+      'step5c_seal_history_without_seal_ending_reached',
+      typedRawReached,
+      hist,
+      src.badEndingLockedReason
+    );
+  }
+
+  if (
+    typedRawReached === 'seal_darkness' &&
+    ((hist.length === 0 && !hasSealFlag) || hasCorruptionFlag || hasFallFlag || hasShatterFlag)
+  ) {
+    return makeConflictResolution(
+      sanitizedCorr,
+      'step5c_conflicting_seal_darkness_state',
+      typedRawReached,
+      hist,
+      src.badEndingLockedReason
+    );
+  }
+
+  const totalFlagsCount =
+    Number(hasSealFlag) + Number(hasShatterFlag) + Number(hasCorruptionFlag) + Number(hasFallFlag);
+  if (typedRawReached === 'none' && totalFlagsCount >= 2) {
+    return makeConflictResolution(
+      sanitizedCorr,
+      'step5c_multiple_conflicting_flags_on_none',
+      typedRawReached,
+      hist,
+      src.badEndingLockedReason
+    );
+  }
+
+  if (typedRawReached === 'shatter_origin' && hist.length === 0 && !hasSealFlag && !hasCorruptionFlag && !hasFallFlag) {
+    return {
+      status: 'PLAYABLE',
+      authoritativeEnding: 'none',
+      endingHistory: [],
+      endingLocked: false,
+      isGlobalReadOnly: false,
+      lockedByBadEnding: false,
+      badEndingLockedReason: null,
+      copperCoffinLordPrereqUnlocked: false,
+      badEndingEvidence: null,
+      isolationReason: null,
+      shatterOriginVerified: false,
+      corruptionVerified: false,
+      sealDarknessVerified: false,
+      sanitizedCorruption: sanitizedCorr,
+      migratedOrNormalized: false,
+      stripForgedTrueFlags: true,
+    };
+  }
+
+  if (typedRawReached === 'none' && totalFlagsCount === 1 && hist.length === 0) {
+    return {
+      status: 'PLAYABLE',
+      authoritativeEnding: 'none',
+      endingHistory: [],
+      endingLocked: false,
+      isGlobalReadOnly: false,
+      lockedByBadEnding: false,
+      badEndingLockedReason: null,
+      copperCoffinLordPrereqUnlocked: false,
+      badEndingEvidence: null,
+      isolationReason: null,
+      shatterOriginVerified: false,
+      corruptionVerified: false,
+      sealDarknessVerified: false,
+      sanitizedCorruption: sanitizedCorr,
+      migratedOrNormalized: false,
+      stripAllBadFlags: true,
+      stripForgedTrueFlags: true,
+      stripSealFlag: true,
+    };
+  }
+
+  if (typedRawReached === 'seal_darkness' && (hasSealFlag || hist.includes('seal_darkness'))) {
+    return {
+      status: 'PLAYABLE',
+      authoritativeEnding: 'seal_darkness',
+      endingHistory: ['seal_darkness'],
+      endingLocked: false,
+      isGlobalReadOnly: false,
+      lockedByBadEnding: false,
+      badEndingLockedReason: null,
+      copperCoffinLordPrereqUnlocked: false,
+      badEndingEvidence: null,
+      isolationReason: null,
+      shatterOriginVerified: false,
+      corruptionVerified: false,
+      sealDarknessVerified: true,
+      sanitizedCorruption: sanitizedCorr,
+      migratedOrNormalized: false,
+    };
+  }
+
+  return {
+    status: 'PLAYABLE',
+    authoritativeEnding: 'none',
+    endingHistory: [],
+    endingLocked: false,
+    isGlobalReadOnly: false,
+    lockedByBadEnding: false,
+    badEndingLockedReason: null,
+    copperCoffinLordPrereqUnlocked: false,
+    badEndingEvidence: null,
+    isolationReason: null,
+    shatterOriginVerified: false,
+    corruptionVerified: false,
+    sealDarknessVerified: false,
+    sanitizedCorruption: sanitizedCorr,
+    migratedOrNormalized: false,
+  };
+}
+
+function applyAuthoritativeResolutionToState(
+  state: GameState,
+  res: AuthoritativeV12EndingResolution
+): void {
+  const v12 = state.volume12;
+  if (!v12) return;
+  v12.v12Corruption = res.sanitizedCorruption;
+  if (res.status === 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE') {
+    v12.endingReached = res.authoritativeEnding;
+    v12.endingHistory = [...res.endingHistory];
+    v12.endingLocked = true;
+    v12.copperCoffinLordPrereqUnlocked = false;
+    v12.badEndingLockedReason = res.badEndingLockedReason;
+    v12.authorityConflictReason = res.isolationReason;
+    v12.altarFinalBattle.active = false;
+    if (state.lore && Array.isArray(state.lore.plotFlags)) {
+      state.lore.plotFlags = state.lore.plotFlags.filter(
+        (flag) =>
+          flag !== 'flag_v12_ending_shatter_origin' &&
+          flag !== 'flag_v12_copper_coffin_lord_prereq'
+      );
+    }
+    if (state.activity.type !== 'idle') {
+      state.activity = { type: 'idle' };
+      state.combat.activeMonsterId = null;
+      state.combat.bossPhaseState = undefined;
+    }
+    return;
+  }
+
+  v12.authorityConflictReason = null;
+  v12.endingReached = res.authoritativeEnding;
+  v12.endingHistory = [...res.endingHistory];
+  v12.endingLocked = res.endingLocked;
+  v12.badEndingLockedReason = res.badEndingLockedReason;
+  v12.badEndingEvidence = res.badEndingEvidence ? { ...res.badEndingEvidence } : null;
+  v12.copperCoffinLordPrereqUnlocked = res.copperCoffinLordPrereqUnlocked;
+
+  if (res.isGlobalReadOnly) {
+    v12.altarFinalBattle.active = false;
+    if (state.activity.type !== 'idle') {
+      state.activity = { type: 'idle' };
+      state.combat.activeMonsterId = null;
+      state.combat.bossPhaseState = undefined;
+    }
+  }
+
+  if (state.lore && Array.isArray(state.lore.plotFlags)) {
+    if (res.shatterOriginVerified) {
+      grantPlotFlag(state, 'flag_v12_ending_shatter_origin');
+      grantPlotFlag(state, 'flag_v12_copper_coffin_lord_prereq');
+      state.lore.plotFlags = state.lore.plotFlags.filter(
+        (fl) => fl !== 'flag_v12_ending_corruption' && fl !== 'flag_v12_ending_fall_ominous'
+      );
+    } else {
+      state.lore.plotFlags = state.lore.plotFlags.filter(
+        (fl) =>
+          fl !== 'flag_v12_ending_shatter_origin' &&
+          fl !== 'flag_v12_copper_coffin_lord_prereq'
+      );
+      if (res.corruptionVerified || res.keepBadFlags === 'corruption_only') {
+        if (!state.lore.plotFlags.includes('flag_v12_ending_corruption')) {
+          grantPlotFlag(state, 'flag_v12_ending_corruption');
+        }
+        state.lore.plotFlags = state.lore.plotFlags.filter(
+          (fl) => fl !== 'flag_v12_ending_fall_ominous'
+        );
+      } else if (res.stripAllBadFlags) {
+        state.lore.plotFlags = state.lore.plotFlags.filter(
+          (fl) =>
+            fl !== 'flag_v12_ending_corruption' && fl !== 'flag_v12_ending_fall_ominous'
+        );
+      }
+      if (res.stripSealFlag) {
+        state.lore.plotFlags = state.lore.plotFlags.filter(
+          (fl) => fl !== 'flag_v12_ending_seal_darkness'
+        );
+      }
+      if (res.sealDarknessVerified && !state.lore.plotFlags.includes('flag_v12_ending_seal_darkness')) {
+        grantPlotFlag(state, 'flag_v12_ending_seal_darkness');
+      }
+    }
+  }
+}
+
+export interface Volume12AuthorityNormalizationResult {
+  lockedByBadEnding: boolean;
+  isGlobalReadOnly: boolean;
+  status: V12AuthoritativeEndingStatus;
+  authoritativeEnding: Volume12EndingType;
+  isolationReason: string | null;
+  resolution: AuthoritativeV12EndingResolution;
+}
+
+export function ensureV12BadEndingAuthorityNormalized(
+  state: GameState,
+  now: number
+): Volume12AuthorityNormalizationResult {
+  if (!isValidNowTimestamp(now)) {
+    const corr = sanitizeV12CorruptionValue(state.volume12?.v12Corruption);
+    const conflictRes = makeConflictResolution(
+      corr,
+      'invalid_now_timestamp',
+      normalizeV12EndingType(state.volume12?.endingReached),
+      state.volume12?.endingHistory ?? [],
+      state.volume12?.badEndingLockedReason,
+      state.volume12?.badEndingEvidence
+    );
+    return {
+      lockedByBadEnding: true,
+      isGlobalReadOnly: true,
+      status: 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE',
+      authoritativeEnding: conflictRes.authoritativeEnding,
+      isolationReason: 'invalid_now_timestamp',
+      resolution: conflictRes,
+    };
+  }
+
+  const rawV12 = state.volume12;
+  const modBucket = !rawV12 ? state.modSaves?.perfect_zhetian : undefined;
+  const bucketV12 = modBucket?.volume12;
+  const rawFlags = state.lore?.plotFlags ?? [];
+  const hasAnyConflictSuspect =
+    !rawV12 &&
+    (rawFlags.includes('flag_v12_ending_corruption') ||
+      rawFlags.includes('flag_v12_ending_fall_ominous'));
+
+  if (!rawV12 && !bucketV12 && !hasAnyConflictSuspect) {
+    const playableRes: AuthoritativeV12EndingResolution = {
+      status: 'PLAYABLE',
+      authoritativeEnding: 'none',
+      endingHistory: [],
+      endingLocked: false,
+      isGlobalReadOnly: false,
+      lockedByBadEnding: false,
+      badEndingLockedReason: null,
+      copperCoffinLordPrereqUnlocked: false,
+      badEndingEvidence: null,
+      isolationReason: null,
+      shatterOriginVerified: false,
+      corruptionVerified: false,
+      sealDarknessVerified: false,
+      sanitizedCorruption: 0,
+      migratedOrNormalized: false,
+    };
+    return {
+      lockedByBadEnding: false,
+      isGlobalReadOnly: false,
+      status: 'PLAYABLE',
+      authoritativeEnding: 'none',
+      isolationReason: null,
+      resolution: playableRes,
+    };
+  }
+
+  const evalState: GameState =
+    !rawV12 && bucketV12 && modBucket
+      ? {
+          ...state,
+          settings: {
+            ...state.settings,
+            enabledMods: {
+              ...(state.settings?.enabledMods ?? { perfect_zhetian: true }),
+              perfect_zhetian: true,
+            },
+          },
+          lore: modBucket.lore ?? state.lore,
+          exploration: modBucket.exploration ?? state.exploration,
+          codex: state.codex
+            ? {
+                ...state.codex,
+                items: Array.from(
+                  new Set([...(state.codex.items ?? []), ...(modBucket.modCodexItems ?? [])])
+                ),
+              }
+            : state.codex,
+          quests: modBucket.modQuests ? { ...(state.quests ?? {}), ...modBucket.modQuests } : state.quests,
+          v12ResearchTransactions: modBucket.v12ResearchTransactions ?? state.v12ResearchTransactions,
+          v12AncestorVictoryEvents: modBucket.v12AncestorVictoryEvents ?? state.v12AncestorVictoryEvents,
+          volume12: bucketV12,
+        }
+      : state;
+  const effectiveRawV12 = rawV12 ?? bucketV12;
+  const effectiveFlags = !rawV12 && bucketV12 ? (evalState.lore?.plotFlags ?? []) : rawFlags;
+
+  const evInput = extractV12AuthorityEvidenceFromState(evalState);
+  const sanitizedEndgame = sanitizeV12AltarAndAncestors(
+    effectiveRawV12?.altarFinalBattle,
+    effectiveRawV12?.ancestorsTracker,
+    {
+      plotFlags: evInput.plotFlags,
+      defeatedBosses: evInput.defeatedBosses,
+      codexMonsterKills: evInput.codexMonsterKills,
+      ancestorVictoryEvents: evInput.ancestorVictoryEvents,
+      hasExplicitAncestorVictoryEvents: evInput.hasExplicitAncestorVictoryEvents,
+    }
+  );
+  evInput.altarOriginShattered = sanitizedEndgame.altarOriginShattered;
+  evInput.ancestorsTracker = sanitizedEndgame.ancestorsTracker;
+  evInput.ancestorVictoryEvents = sanitizedEndgame.verifiedAncestorVictoryEvents;
+  const verifiedEv = resolveVerifiedV12AuthorityEvidence(evInput);
+  const stageDef = getCanonicalV12R29StageInfo(evalState);
+  const authReconcile = reconcileV12AuthorityLevelFromContext(
+    effectiveRawV12?.authorityLevel,
+    evInput,
+    true
+  );
+
+  const resolution = resolveV12AuthoritativeEndingState(effectiveRawV12 ?? {}, effectiveFlags, {
+    saveId: typeof state.saveId === 'string' && state.saveId.trim() ? state.saveId : 'unknown_save',
+    now,
+    currentMapId: state.currentMapId,
+    hasExternalEvidence: true,
+    stageId: stageDef.id,
+    authorityLevel: authReconcile.level,
+    primordialResearch: effectiveRawV12?.primordialResearch ?? createDefaultVolume12State().primordialResearch,
+    altarFinalBattle: sanitizedEndgame.altarFinalBattle,
+    verifiedEvidence: verifiedEv,
+    defeatedBosses: evInput.defeatedBosses,
+  });
+
+  if (rawV12) {
+    applyAuthoritativeResolutionToState(state, resolution);
+  } else if (
+    !bucketV12 &&
+    resolution.stripAllBadFlags &&
+    state.lore &&
+    Array.isArray(state.lore.plotFlags)
+  ) {
+    state.lore.plotFlags = state.lore.plotFlags.filter(
+      (fl) => fl !== 'flag_v12_ending_corruption' && fl !== 'flag_v12_ending_fall_ominous'
+    );
+  }
+
+  return {
+    lockedByBadEnding: resolution.lockedByBadEnding,
+    isGlobalReadOnly: resolution.isGlobalReadOnly,
+    status: resolution.status,
+    authoritativeEnding: resolution.authoritativeEnding,
+    isolationReason: resolution.isolationReason,
+    resolution,
+  };
+}
+
+export function checkGlobalSaveWriteAccess(
+  state: GameState,
+  now: number,
+  operationLabel?: string
+): {
+  allowed: boolean;
+  lockedByBadEnding: boolean;
+  status: V12AuthoritativeEndingStatus;
+  reason?: string;
+} {
+  if (!isValidNowTimestamp(now)) {
+    return {
+      allowed: false,
+      lockedByBadEnding: true,
+      status: 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE',
+      reason: '系统时钟参数非法，已拒绝状态修改。',
+    };
+  }
+  const auth = ensureV12BadEndingAuthorityNormalized(state, now);
+  if (auth.isGlobalReadOnly) {
+    const labelStr = operationLabel ? `【${operationLabel}】` : '';
+    const prefix =
+      auth.status === 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE'
+        ? '存档终局证据存在冲突或不可验证，已进入全局只读安全隔离态'
+        : '当前存档已永久锁入【侵蚀堕化（corruption_ending）】全局只读终局态';
+    return {
+      allowed: false,
+      lockedByBadEnding: true,
+      status: auth.status,
+      reason: `${prefix}，禁止执行${labelStr}或继续推进游戏进度；仅允许查看、导出快照、切换其他槽位或创建独立新档。`,
+    };
+  }
+  return {
+    allowed: true,
+    lockedByBadEnding: false,
+    status: auth.status,
+  };
+}
+
+export function checkGlobalStateMutationAllowed(
+  state: GameState,
+  operationLabel?: string,
+  explicitNow?: number
+) {
+  const effectiveNow =
+    explicitNow !== undefined ? explicitNow : getDeterministicStateNow(state);
+  return checkGlobalSaveWriteAccess(state, effectiveNow, operationLabel);
+}
+
+export function lockV12CorruptionBadEnding(
+  state: GameState,
+  evidence: Volume12BadEndingEvidence,
+  now: number
+): {
+  ok: boolean;
+  ending: Volume12EndingType;
+  message: string;
+} {
+  if (!isValidNowTimestamp(now)) {
+    return { ok: false, ending: 'none', message: '系统时间参数非法，无法锁定终局。' };
+  }
+  const norm = ensureV12BadEndingAuthorityNormalized(state, now);
+  if (norm.isGlobalReadOnly) {
+    return {
+      ok: false,
+      ending: norm.authoritativeEnding,
+      message: '当前存档已处于全局只读终局态，不可重复触发或改写。',
+    };
+  }
+  if (norm.authoritativeEnding === 'shatter_origin') {
+    return {
+      ok: false,
+      ending: 'shatter_origin',
+      message: '已达成不可逆真结局【永久破源】，禁止被侵蚀坏结局覆盖。',
+    };
+  }
+  const check = validateV12BadEndingEvidence(
+    evidence,
+    typeof state.saveId === 'string' && state.saveId.trim() ? state.saveId : 'unknown_save',
+    now,
+    { enteredAt: state.volume12?.enteredAt }
+  );
+  if (!check.valid || !check.normalizedEvidence) {
+    return {
+      ok: false,
+      ending: norm.authoritativeEnding,
+      message: `坏结局证据未通过运行时验证：${check.reason ?? 'unknown'}`,
+    };
+  }
+
+  const v12 = ensureVolume12State(state);
+  const validEv = check.normalizedEvidence;
+  const prevHistory = (v12.endingHistory ?? []).filter(
+    (e): e is Exclude<Volume12EndingType, 'none'> => e !== 'none'
+  );
+  const nextHistory: Volume12EndingType[] = prevHistory.includes('seal_darkness')
+    ? ['seal_darkness', 'corruption_ending']
+    : ['corruption_ending'];
+
+  v12.v12Corruption = validEv.kind === 'online_corruption_100' ? 100 : validEv.corruptionAtTrigger;
+  v12.endingReached = 'corruption_ending';
+  v12.endingHistory = nextHistory;
+  v12.endingLocked = true;
+  v12.badEndingLockedReason = validEv.reason;
+  v12.badEndingEvidence = { ...validEv };
+  v12.authorityConflictReason = null;
+  v12.altarFinalBattle.active = false;
+  v12.copperCoffinLordPrereqUnlocked = false;
+  state.activity = { type: 'idle' };
+  state.combat.activeMonsterId = null;
+  state.combat.bossPhaseState = undefined;
+  state.combat.respawnTimer = 0;
+
+  if (state.lore && Array.isArray(state.lore.plotFlags)) {
+    if (!state.lore.plotFlags.includes('flag_v12_ending_corruption')) {
+      grantPlotFlag(state, 'flag_v12_ending_corruption');
+    }
+    state.lore.plotFlags = state.lore.plotFlags.filter(
+      (fl) => fl !== 'flag_v12_ending_fall_ominous' && fl !== 'flag_v12_ending_shatter_origin' && fl !== 'flag_v12_copper_coffin_lord_prereq'
+    );
+  }
+
+  const msg = '【结局③ · 侵蚀堕化】在线侵蚀达到 100，触发不可逆终极坏结局，当前存档已永久进入全局只读终局态。';
+  pushV12Log(state, msg, now);
+  return { ok: true, ending: 'corruption_ending', message: msg };
+}
+
 function isV12ShatterOriginWorldEvidenceComplete(params: {
   stageId: Volume12R29StageId;
   authorityLevel: Volume12AuthorityLevel;
@@ -1447,140 +3023,6 @@ function isV12ShatterOriginWorldEvidenceComplete(params: {
     Boolean(altarFinalBattle.playerDeliveredFinalShatter) &&
     defeatedBosses.includes('v12_boss_plateau_consciousness')
   );
-}
-
-function convergeV12EndingsFromContext(params: {
-  rawEndingHistory?: unknown;
-  rawBadEndingLockedReason: unknown;
-  hasExternalEvidence: boolean;
-  stageId: Volume12R29StageId;
-  authorityLevel: Volume12AuthorityLevel;
-  primordialResearch: Volume12State['primordialResearch'];
-  altarFinalBattle: Volume12State['altarFinalBattle'];
-  verifiedEvidence: V12VerifiedAuthorityEvidence | null;
-  plotFlags: readonly string[];
-  defeatedBosses: readonly string[];
-}): {
-  endingReached: Volume12EndingType;
-  endingHistory: Volume12EndingType[];
-  endingLocked: boolean;
-  badEndingLockedReason: string | null;
-  copperCoffinLordPrereqUnlocked: boolean;
-  shatterOriginVerified: boolean;
-  corruptionVerified: boolean;
-  sealDarknessVerified: boolean;
-} {
-  const {
-    rawEndingHistory,
-    rawBadEndingLockedReason,
-    hasExternalEvidence,
-    verifiedEvidence,
-    plotFlags,
-    defeatedBosses,
-  } = params;
-
-  if (!hasExternalEvidence || !verifiedEvidence) {
-    return {
-      endingReached: 'none',
-      endingHistory: [],
-      endingLocked: false,
-      badEndingLockedReason: null,
-      copperCoffinLordPrereqUnlocked: false,
-      shatterOriginVerified: false,
-      corruptionVerified: false,
-      sealDarknessVerified: false,
-    };
-  }
-
-  const normalizedRawHistory = Array.isArray(rawEndingHistory)
-    ? rawEndingHistory
-        .map(normalizeV12EndingType)
-        .filter((e): e is Exclude<Volume12EndingType, 'none'> => e !== 'none')
-    : [];
-
-  const hasCorruptionFlag =
-    plotFlags.includes('flag_v12_ending_corruption') ||
-    plotFlags.includes('flag_v12_ending_fall_ominous');
-  const hasShatterFlag = plotFlags.includes('flag_v12_ending_shatter_origin');
-  const hasSealFlag = plotFlags.includes('flag_v12_ending_seal_darkness');
-
-  const shatterWorldComplete = isV12ShatterOriginWorldEvidenceComplete({
-    stageId: params.stageId,
-    authorityLevel: params.authorityLevel,
-    primordialResearch: params.primordialResearch,
-    altarFinalBattle: params.altarFinalBattle,
-    verifiedEvidence,
-    plotFlags,
-    defeatedBosses,
-  });
-
-  const shatterOriginVerified = hasShatterFlag && shatterWorldComplete;
-  const corruptionVerified = hasCorruptionFlag;
-  const sealDarknessVerified = hasSealFlag;
-
-  // Irreversible canonical true ending ALWAYS outranks any conflicting/legacy bad-ending flag
-  if (shatterOriginVerified) {
-    const hadSealBefore =
-      sealDarknessVerified || normalizedRawHistory.includes('seal_darkness');
-    const history: Volume12EndingType[] = hadSealBefore
-      ? ['seal_darkness', 'shatter_origin']
-      : ['shatter_origin'];
-    return {
-      endingReached: 'shatter_origin',
-      endingHistory: history,
-      endingLocked: true,
-      badEndingLockedReason: null,
-      copperCoffinLordPrereqUnlocked: true,
-      shatterOriginVerified: true,
-      corruptionVerified: false,
-      sealDarknessVerified,
-    };
-  }
-
-  if (corruptionVerified) {
-    const hadSealBefore =
-      sealDarknessVerified || normalizedRawHistory.includes('seal_darkness');
-    const history: Volume12EndingType[] = hadSealBefore
-      ? ['seal_darkness', 'corruption_ending']
-      : ['corruption_ending'];
-    return {
-      endingReached: 'corruption_ending',
-      endingHistory: history,
-      endingLocked: true,
-      badEndingLockedReason:
-        typeof rawBadEndingLockedReason === 'string' && rawBadEndingLockedReason.trim()
-          ? rawBadEndingLockedReason
-          : '在第七篇黑暗祭坛承受高浓度原初侵蚀同化（>=95），坠入不可逆侵蚀坏结局。',
-      copperCoffinLordPrereqUnlocked: false,
-      shatterOriginVerified: false,
-      corruptionVerified: true,
-      sealDarknessVerified,
-    };
-  }
-
-  if (sealDarknessVerified) {
-    return {
-      endingReached: 'seal_darkness',
-      endingHistory: ['seal_darkness'],
-      endingLocked: false,
-      badEndingLockedReason: null,
-      copperCoffinLordPrereqUnlocked: false,
-      shatterOriginVerified: false,
-      corruptionVerified: false,
-      sealDarknessVerified: true,
-    };
-  }
-
-  return {
-    endingReached: 'none',
-    endingHistory: [],
-    endingLocked: false,
-    badEndingLockedReason: null,
-    copperCoffinLordPrereqUnlocked: false,
-    shatterOriginVerified: false,
-    corruptionVerified: false,
-    sealDarknessVerified: false,
-  };
 }
 
 export function cloneVolume12State(
@@ -1789,33 +3231,42 @@ export function cloneVolume12State(
     authEvidenceInput,
     Boolean(evidence)
   );
+  const evidenceNow = evidence?.now;
   if (authReconcile.reconciled && authReconcile.reason) {
-    const now = Date.now();
+    const ts = isValidNowTimestamp(evidenceNow) ? evidenceNow : 1;
     authorityHistory.push({
       from: authReconcile.fromLevel,
       to: authReconcile.level,
-      timestamp: now,
+      timestamp: ts,
       kind: 'fail_closed_reconcile',
       reason: authReconcile.reason,
     });
     logs.unshift({
-      id: `v12_auth_reconcile_${now}`,
-      timestamp: now,
+      id: `v12_auth_reconcile_${ts}`,
+      timestamp: ts,
       message: authReconcile.reason,
     });
     if (logs.length > 60) logs.length = 60;
   }
 
-  const convergedEnding = convergeV12EndingsFromContext({
-    rawEndingHistory: src.endingHistory,
-    rawBadEndingLockedReason: src.badEndingLockedReason,
+  const effectiveNow = evidence
+    ? isValidNowTimestamp(evidenceNow)
+      ? evidenceNow
+      : -1
+    : 1;
+  const authoritativeEndingRes = resolveV12AuthoritativeEndingState(src, evFlags, {
+    saveId:
+      typeof evidence?.saveId === 'string' && evidence.saveId.trim()
+        ? evidence.saveId
+        : 'unknown_save',
+    now: effectiveNow,
+    currentMapId: evidence?.currentMapId,
     hasExternalEvidence: Boolean(evidence),
     stageId: stageDef.id,
     authorityLevel: authReconcile.level,
     primordialResearch,
     altarFinalBattle: sanitizedAltarBattle,
     verifiedEvidence: resolvedEvidenceForEnding,
-    plotFlags: evFlags,
     defeatedBosses: evBosses,
   });
 
@@ -1837,7 +3288,7 @@ export function cloneVolume12State(
       emperorTomb: Boolean(src.completedChannels?.emperorTomb),
       fourPoles: Boolean(src.completedChannels?.fourPoles),
     },
-    v12Corruption: Math.max(0, Math.min(100, Number(src.v12Corruption) || 0)),
+    v12Corruption: authoritativeEndingRes.sanitizedCorruption,
     v12CorruptionLastSettledAt:
       typeof src.v12CorruptionLastSettledAt === 'number' && Number.isFinite(src.v12CorruptionLastSettledAt)
         ? src.v12CorruptionLastSettledAt
@@ -1847,11 +3298,15 @@ export function cloneVolume12State(
     tenFiendsDefeated,
     ancestorsTracker,
     altarFinalBattle: sanitizedAltarBattle,
-    endingReached: convergedEnding.endingReached,
-    endingHistory: convergedEnding.endingHistory,
-    endingLocked: convergedEnding.endingLocked,
-    badEndingLockedReason: convergedEnding.badEndingLockedReason,
-    copperCoffinLordPrereqUnlocked: convergedEnding.copperCoffinLordPrereqUnlocked,
+    endingReached: authoritativeEndingRes.authoritativeEnding,
+    endingHistory: authoritativeEndingRes.endingHistory,
+    endingLocked: authoritativeEndingRes.endingLocked,
+    badEndingLockedReason: authoritativeEndingRes.badEndingLockedReason,
+    badEndingEvidence: authoritativeEndingRes.badEndingEvidence
+      ? { ...authoritativeEndingRes.badEndingEvidence }
+      : null,
+    authorityConflictReason: authoritativeEndingRes.isolationReason,
+    copperCoffinLordPrereqUnlocked: authoritativeEndingRes.copperCoffinLordPrereqUnlocked,
     copperCoffinLordUnlockMode: 'or_beyond_jidao_or_v12_true_ending',
     v11BaselineSnapshot,
     v12BossCategoryKills,
@@ -1890,16 +3345,32 @@ export function isV12Map(mapId: string | undefined | null): boolean {
   return Boolean(VOLUME12_MAPS[mapId]);
 }
 
-function pushV12Log(state: GameState, message: string, now = Date.now()): void {
+export function getDeterministicStateNow(state: GameState): number {
+  const candidates = [
+    state.lastSavedAt,
+    state.createdAt,
+    state.volume12?.v12CorruptionLastSettledAt,
+    state.volume12?.enteredAt,
+    state.volume12?.badEndingEvidence?.triggeredAt,
+  ];
+  let best = 0;
+  for (const c of candidates) {
+    if (isValidNowTimestamp(c) && c > best) best = c;
+  }
+  return best > 0 ? best : 1_700_000_000_000;
+}
+
+function pushV12Log(state: GameState, message: string, now: number): void {
   const v12 = ensureVolume12State(state);
+  const ts = isValidNowTimestamp(now) ? now : getDeterministicStateNow(state);
   v12.lastActionNote = message;
   v12.logs.unshift({
-    id: `v12_${now}_${Math.random().toString(36).slice(2, 6)}`,
-    timestamp: now,
+    id: `v12_${ts}_${v12.logs.length + 1}`,
+    timestamp: ts,
     message,
   });
   if (v12.logs.length > 60) v12.logs.length = 60;
-  appendLog(state, 'system', message, 'jade');
+  appendLog(state, 'system', message, 'jade', ts);
 }
 
 export interface Volume12EntryEligibility {
@@ -1958,8 +3429,16 @@ export function captureV11BaselineSnapshotOnR29Entry(state: GameState): Volume12
 
 export function enterVolume12(
   state: GameState,
-  now = Date.now()
+  now?: number
 ): { ok: boolean; message: string } {
+  const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
+  if (!isValidNowTimestamp(effectiveNow)) {
+    return { ok: false, message: '系统时间参数非法，无法开启第十二卷。' };
+  }
+  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '开启第十二卷');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+  }
   const gate = checkVolume12EntryEligibility(state);
   if (!gate.eligible) {
     return { ok: false, message: gate.reason ?? '尚未满足第十二卷开启条件。' };
@@ -1967,8 +3446,8 @@ export function enterVolume12(
   const v12 = ensureVolume12State(state);
   captureV11BaselineSnapshotOnR29Entry(state);
   if (!v12.enteredAt) {
-    v12.enteredAt = now;
-    v12.v12CorruptionLastSettledAt = now;
+    v12.enteredAt = effectiveNow;
+    v12.v12CorruptionLastSettledAt = effectiveNow;
   }
 
   grantPlotFlag(state, 'flag_v12_entered_plateau_routes');
@@ -1997,10 +3476,10 @@ export function enterVolume12(
     }
   }
   syncQuestProgress(state);
-  syncVolume12Progress(state);
+  syncVolume12Progress(state, effectiveNow);
 
   const msg = '【第十二卷·诡异高原开启】三条黑暗通道（魂河 / 天帝葬坑 / 四极浮土）同时开启，须全部贯通方可入高原外围！';
-  pushV12Log(state, msg, now);
+  pushV12Log(state, msg, effectiveNow);
   return { ok: true, message: msg };
 }
 
@@ -2021,8 +3500,14 @@ export function hasAllThreeMainChannelsCompleted(state: GameState): boolean {
  */
 export function canTravelVolume12Map(
   state: GameState,
-  targetMapId: string
+  targetMapId: string,
+  now?: number
 ): { ok: boolean; reason?: string } {
+  const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
+  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '前往第十二卷区域');
+  if (!writeGate.allowed) {
+    return { ok: false, reason: writeGate.reason };
+  }
   const map = MAPS[targetMapId];
   if (!map) return { ok: false, reason: '目标地图不存在。' };
   if (map.modId && !isModEnabled(state, map.modId)) {
@@ -2042,7 +3527,7 @@ export function canTravelVolume12Map(
     };
   }
   if (isV12Map(targetMapId)) {
-    const auth = checkV12OperationAuthority(state, 'map_travel', targetMapId);
+    const auth = checkV12OperationAuthority(state, 'map_travel', targetMapId, effectiveNow);
     if (!auth.ok) {
       return { ok: false, reason: auth.reason };
     }
@@ -2333,13 +3818,14 @@ export function extractV12AuthorityEvidenceFromState(state: GameState): V12Autho
  */
 export function reconcileV12AuthorityProgress(
   state: GameState,
-  now = Date.now()
+  now?: number
 ): {
   reconciled: boolean;
   fromLevel: Volume12AuthorityLevel;
   currentLevel: Volume12AuthorityLevel;
   reason?: string;
 } {
+  const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
   const v12 = ensureVolume12State(state);
   const evInput = extractV12AuthorityEvidenceFromState(state);
 
@@ -2389,47 +3875,21 @@ export function reconcileV12AuthorityProgress(
   const res = reconcileV12AuthorityLevelFromContext(v12.authorityLevel, evInput, true);
   v12.authorityLevel = res.level;
 
-  // Converge endings, legacy fall_ominous migration, & forged ending flag stripping
+  // Authoritative ending resolution & migration (Step 0 -> Step 7)
   const stageDef = getCanonicalV12R29StageInfo(state);
-  const convergedEnding = convergeV12EndingsFromContext({
-    rawEndingHistory: v12.endingHistory,
-    rawBadEndingLockedReason: v12.badEndingLockedReason,
+  const authEndingRes = resolveV12AuthoritativeEndingState(v12, evInput.plotFlags, {
+    saveId: typeof state.saveId === 'string' && state.saveId.trim() ? state.saveId : 'unknown_save',
+    now: effectiveNow,
+    currentMapId: state.currentMapId,
     hasExternalEvidence: true,
     stageId: stageDef.id,
     authorityLevel: res.level,
     primordialResearch: v12.primordialResearch,
     altarFinalBattle: v12.altarFinalBattle,
     verifiedEvidence: verified,
-    plotFlags: evInput.plotFlags,
     defeatedBosses: evInput.defeatedBosses,
   });
-  v12.endingReached = convergedEnding.endingReached;
-  v12.endingHistory = convergedEnding.endingHistory;
-  v12.endingLocked = convergedEnding.endingLocked;
-  v12.badEndingLockedReason = convergedEnding.badEndingLockedReason;
-  v12.copperCoffinLordPrereqUnlocked = convergedEnding.copperCoffinLordPrereqUnlocked;
-
-  if (state.lore && Array.isArray(state.lore.plotFlags)) {
-    if (convergedEnding.shatterOriginVerified) {
-      grantPlotFlag(state, 'flag_v12_ending_shatter_origin');
-      grantPlotFlag(state, 'flag_v12_copper_coffin_lord_prereq');
-      state.lore.plotFlags = state.lore.plotFlags.filter(
-        (fl) => fl !== 'flag_v12_ending_corruption' && fl !== 'flag_v12_ending_fall_ominous'
-      );
-    } else {
-      state.lore.plotFlags = state.lore.plotFlags.filter(
-        (fl) => fl !== 'flag_v12_ending_shatter_origin' && fl !== 'flag_v12_copper_coffin_lord_prereq'
-      );
-      if (convergedEnding.corruptionVerified) {
-        if (!state.lore.plotFlags.includes('flag_v12_ending_corruption')) {
-          grantPlotFlag(state, 'flag_v12_ending_corruption');
-        }
-        state.lore.plotFlags = state.lore.plotFlags.filter(
-          (fl) => fl !== 'flag_v12_ending_fall_ominous'
-        );
-      }
-    }
-  }
+  applyAuthoritativeResolutionToState(state, authEndingRes);
 
   if (res.reconciled && res.reason) {
     if (!Array.isArray(v12.authorityHistory)) {
@@ -2438,11 +3898,11 @@ export function reconcileV12AuthorityProgress(
     v12.authorityHistory.push({
       from: res.fromLevel,
       to: res.level,
-      timestamp: now,
+      timestamp: isValidNowTimestamp(effectiveNow) ? effectiveNow : 1,
       kind: 'fail_closed_reconcile',
       reason: res.reason,
     });
-    pushV12Log(state, res.reason, now);
+    pushV12Log(state, res.reason, effectiveNow);
     return {
       reconciled: true,
       fromLevel: res.fromLevel,
@@ -2532,8 +3992,33 @@ export function advanceV12AuthorityLevel(
   options?: { now?: number }
 ): Volume12AdvanceAuthorityResult {
   const v12 = ensureVolume12State(state);
-  const now = typeof options?.now === 'number' && Number.isFinite(options.now) ? options.now : Date.now();
+  const now = options?.now !== undefined ? options.now : getDeterministicStateNow(state);
   const currentLevel = normalizeV12AuthorityLevel(v12.authorityLevel);
+
+  if (!isValidNowTimestamp(now)) {
+    return {
+      ok: false,
+      advanced: false,
+      previousLevel: currentLevel,
+      currentLevel,
+      nextLevel: null,
+      unmetReasons: ['系统时间参数非法，已拒绝权能晋升。'],
+      message: '系统时间参数非法，已拒绝权能晋升。',
+    };
+  }
+
+  const writeGate = checkGlobalSaveWriteAccess(state, now, '晋升高原权能');
+  if (!writeGate.allowed) {
+    return {
+      ok: false,
+      advanced: false,
+      previousLevel: currentLevel,
+      currentLevel,
+      nextLevel: null,
+      unmetReasons: [writeGate.reason ?? '当前存档处于全局只读终局态。'],
+      message: writeGate.reason ?? '当前存档处于全局只读终局态。',
+    };
+  }
 
   // Reject arbitrary options attempting to force/skip targetLevel at runtime
   if (options && typeof options === 'object' && 'targetLevel' in options) {
@@ -2623,11 +4108,12 @@ export function advanceV12AuthorityLevel(
   };
 }
 
-function tryAdvanceV12AuthorityStep(state: GameState, now = Date.now()): boolean {
+function tryAdvanceV12AuthorityStep(state: GameState, now?: number): boolean {
   if (!isModEnabled(state, 'perfect_zhetian') || state.realmIndex !== 29 || !state.volume12?.enteredAt) {
     return false;
   }
-  const res = advanceV12AuthorityLevel(state, { now });
+  const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
+  const res = advanceV12AuthorityLevel(state, { now: effectiveNow });
   return res.ok && res.advanced;
 }
 
@@ -2701,10 +4187,23 @@ export function getRequiredV12AuthorityForOperation(
 export function checkV12OperationAuthority(
   state: GameState,
   domain: Volume12AuthorityOperationDomain,
-  targetId?: string
+  targetId?: string,
+  now?: number
 ): Volume12OperationAuthorityResult {
   const requiredLevel = getRequiredV12AuthorityForOperation(domain, targetId);
   const rawCur = normalizeV12AuthorityLevel(state.volume12?.authorityLevel);
+  const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
+  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '第十二卷操作');
+  if (!writeGate.allowed) {
+    return {
+      ok: false,
+      domain,
+      targetId,
+      currentLevel: rawCur,
+      requiredLevel,
+      reason: writeGate.reason,
+    };
+  }
 
   if (!isModEnabled(state, 'perfect_zhetian') || state.realmIndex < 29 || !state.volume12?.enteredAt) {
     return {
@@ -2749,8 +4248,11 @@ export function checkV12OperationAuthority(
 /**
  * 为后续 XII-24 终极祭坛系统（Batch 4）预留的高权限查询接口（不提前实现 11 条件破除状态机）。
  */
-export function checkV12AltarAuthority(state: GameState): Volume12OperationAuthorityResult {
-  return checkV12OperationAuthority(state, 'altar_final', VOLUME12_ALTAR_FINAL_MAP_ID);
+export function checkV12AltarAuthority(
+  state: GameState,
+  now?: number
+): Volume12OperationAuthorityResult {
+  return checkV12OperationAuthority(state, 'altar_final', VOLUME12_ALTAR_FINAL_MAP_ID, now);
 }
 
 export interface Volume12AuthorityTierSummary extends Volume12AuthoritySpec {
@@ -3268,7 +4770,7 @@ export function checkV12R29InternalBreakthrough(
 
 export function attemptV12R29InternalBreakthrough(
   state: GameState,
-  now = Date.now()
+  now?: number
 ): {
   ok: boolean;
   targetKey: string | null;
@@ -3278,7 +4780,29 @@ export function attemptV12R29InternalBreakthrough(
   realmIndex: number;
   breakdown?: Volume12PanelBreakdown;
 } {
-  reconcileV12AuthorityProgress(state, now);
+  const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
+  if (!isValidNowTimestamp(effectiveNow)) {
+    return {
+      ok: false,
+      targetKey: null,
+      targetLabel: null,
+      message: '系统时间参数非法，已拒绝 R29 内部突破。',
+      unmetReasons: ['系统时间参数非法，已拒绝 R29 内部突破。'],
+      realmIndex: state.realmIndex,
+    };
+  }
+  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, 'R29 内部蜕变');
+  if (!writeGate.allowed) {
+    return {
+      ok: false,
+      targetKey: null,
+      targetLabel: null,
+      message: writeGate.reason ?? '当前存档处于全局只读终局态。',
+      unmetReasons: [writeGate.reason ?? '当前存档处于全局只读终局态。'],
+      realmIndex: state.realmIndex,
+    };
+  }
+  reconcileV12AuthorityProgress(state, effectiveNow);
   const check = checkV12R29InternalBreakthrough(state);
   if (!check.canBreakthrough || !check.reqSpec || !check.nextTargetKind) {
     return {
@@ -3366,7 +4890,7 @@ export function attemptV12R29InternalBreakthrough(
   }
 
   state.statsTracker.totalBreakthroughs += 1;
-  syncVolume12Progress(state);
+  syncVolume12Progress(state, effectiveNow);
 
   // Recompute derived stats & restore HP / Qi cleanly
   const nextStats = computeDerivedStats(state);
@@ -3375,7 +4899,7 @@ export function attemptV12R29InternalBreakthrough(
 
   const multEval = evaluateV12PanelMultipliers(state);
   const msg = `【R29 内部蜕变成功】步入【${req.targetLabel}】！当前境界倍率 M_realm = ${multEval.mRealm.toFixed(2)}×，总倍率 M_panel = ${multEval.mPanel.toFixed(2)}×（基础境界仍保持 R29·仙帝底座）。`;
-  pushV12Log(state, msg, now);
+  pushV12Log(state, msg, effectiveNow);
   appendLog(state, 'realm', msg, 'gold');
 
   return {
@@ -3418,46 +4942,130 @@ export function settleV12CorruptionExposure(
   state: GameState,
   elapsedSec: number,
   mapId: string,
-  options?: { isOffline?: boolean; now?: number }
-): { delta: number; endCorruption: number } {
+  options: { isOffline?: boolean; now: number }
+): {
+  delta: number;
+  endCorruption: number;
+  terminalTriggered: boolean;
+  terminalTransitioned: boolean;
+} {
+  const safeCurrent = sanitizeV12CorruptionValue(state.volume12?.v12Corruption);
+  if (!isValidNowTimestamp(options?.now)) {
+    return {
+      delta: 0,
+      endCorruption: safeCurrent,
+      terminalTriggered: Boolean(state.volume12?.endingLocked && state.volume12?.endingReached !== 'shatter_origin'),
+      terminalTransitioned: false,
+    };
+  }
+  const norm = ensureV12BadEndingAuthorityNormalized(state, options.now);
+  if (norm.isGlobalReadOnly) {
+    return {
+      delta: 0,
+      endCorruption: norm.resolution.sanitizedCorruption,
+      terminalTriggered: true,
+      terminalTransitioned: false,
+    };
+  }
   if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt) {
-    return { delta: 0, endCorruption: state.volume12?.v12Corruption ?? 0 };
+    return {
+      delta: 0,
+      endCorruption: sanitizeV12CorruptionValue(state.volume12?.v12Corruption),
+      terminalTriggered: false,
+      terminalTransitioned: false,
+    };
   }
   const map = VOLUME12_MAPS[mapId];
   if (!map || !Number.isFinite(elapsedSec) || elapsedSec <= 0) {
-    return { delta: 0, endCorruption: state.volume12.v12Corruption };
+    return {
+      delta: 0,
+      endCorruption: sanitizeV12CorruptionValue(state.volume12.v12Corruption),
+      terminalTriggered: false,
+      terminalTransitioned: false,
+    };
   }
   const ratePerMin = Math.max(0, map.v12CorruptionRatePerMin ?? 0);
   if (ratePerMin <= 0) {
-    return { delta: 0, endCorruption: state.volume12.v12Corruption };
+    return {
+      delta: 0,
+      endCorruption: sanitizeV12CorruptionValue(state.volume12.v12Corruption),
+      terminalTriggered: false,
+      terminalTransitioned: false,
+    };
   }
 
   const resist = getV12CorruptionResistance(state);
   const envMult = map.v12CorruptionEnvMult ?? 1.0;
   const rawDelta = (elapsedSec / 60) * ratePerMin * (1 - resist) * envMult;
-  const start = state.volume12.v12Corruption;
+  const start = sanitizeV12CorruptionValue(state.volume12.v12Corruption);
 
   let nextVal = start + rawDelta;
-  if (options?.isOffline) {
+  if (options.isOffline) {
     // Hard offline cap 60: offline AFK never triggers critical failure or bad ending
     nextVal = start < V12_CORRUPTION_OFFLINE_CAP ? Math.min(V12_CORRUPTION_OFFLINE_CAP, nextVal) : start;
   } else {
     nextVal = Math.min(100, nextVal);
   }
   nextVal = Number(nextVal.toFixed(4));
+  const delta = Number((nextVal - start).toFixed(4));
+  state.volume12.v12CorruptionLastSettledAt = options.now;
+
+  if (
+    !options.isOffline &&
+    nextVal >= V12_CORRUPTION_BAD_ENDING_THRESHOLD &&
+    norm.authoritativeEnding !== 'shatter_origin'
+  ) {
+    const lockRes = lockV12CorruptionBadEnding(
+      state,
+      {
+        kind: 'online_corruption_100',
+        corruptionAtTrigger: 100,
+        triggerMapId: mapId,
+        triggeredAt: options.now,
+        reason: `在第十二卷【${map.name}】在线侵蚀达到 ${V12_CORRUPTION_BAD_ENDING_THRESHOLD}，触发不可逆侵蚀坏结局。`,
+      },
+      options.now
+    );
+    if (!lockRes.ok) {
+      state.volume12.v12Corruption = nextVal;
+    }
+    return {
+      delta,
+      endCorruption: sanitizeV12CorruptionValue(state.volume12.v12Corruption),
+      terminalTriggered: lockRes.ok || state.volume12.endingLocked === true,
+      terminalTransitioned: lockRes.ok,
+    };
+  }
+
   state.volume12.v12Corruption = nextVal;
-  state.volume12.v12CorruptionLastSettledAt = options?.now ?? Date.now();
-  return { delta: Number((nextVal - start).toFixed(4)), endCorruption: nextVal };
+  return {
+    delta,
+    endCorruption: nextVal,
+    terminalTriggered: false,
+    terminalTransitioned: false,
+  };
 }
 
 export function purifyV12CorruptionSafely(
   state: GameState,
-  amount = 40
+  amount = 40,
+  now?: number
 ): { ok: boolean; value: number; message: string } {
+  const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
+  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '护道清气净蚀');
+  if (!writeGate.allowed) {
+    return {
+      ok: false,
+      value: sanitizeV12CorruptionValue(state.volume12?.v12Corruption),
+      message: writeGate.reason ?? '当前存档处于全局只读终局态。',
+    };
+  }
   if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12) {
     return { ok: false, value: 0, message: '第十二卷尚未开启。' };
   }
-  state.volume12.v12Corruption = Math.max(0, Number((state.volume12.v12Corruption - Math.max(0, amount)).toFixed(2)));
+  const safeAmt = typeof amount === 'number' && Number.isFinite(amount) ? Math.max(0, amount) : 0;
+  const cur = sanitizeV12CorruptionValue(state.volume12.v12Corruption);
+  state.volume12.v12Corruption = Math.max(0, Number((cur - safeAmt).toFixed(2)));
   const msg = `调息运转护道清气，第十二卷不祥侵蚀值已稳步回落至 ${state.volume12.v12Corruption.toFixed(1)}。`;
   state.volume12.lastActionNote = msg;
   return { ok: true, value: state.volume12.v12Corruption, message: msg };
@@ -3465,8 +5073,14 @@ export function purifyV12CorruptionSafely(
 
 export function useV12PurificationPill(
   state: GameState,
-  itemId: 'pill_v12_clear_origin_elixir' | 'pill_v12_pure_lotus_dew'
+  itemId: 'pill_v12_clear_origin_elixir' | 'pill_v12_pure_lotus_dew',
+  now?: number
 ): { ok: boolean; message: string } {
+  const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
+  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '服食净蚀丹药');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12) {
     return { ok: false, message: '第十二卷尚未开启。' };
   }
@@ -3475,9 +5089,10 @@ export function useV12PurificationPill(
   }
   removeItemFromInventory(state, itemId, 1);
   const drop = itemId === 'pill_v12_pure_lotus_dew' ? 65 : 40;
-  state.volume12.v12Corruption = Math.max(0, Number((state.volume12.v12Corruption - drop).toFixed(2)));
+  const cur = sanitizeV12CorruptionValue(state.volume12.v12Corruption);
+  state.volume12.v12Corruption = Math.max(0, Number((cur - drop).toFixed(2)));
   const msg = `服食【${ITEMS[itemId]?.name}】，驱散 ${drop} 点侵蚀，当前侵蚀：${state.volume12.v12Corruption.toFixed(1)}。`;
-  pushV12Log(state, msg);
+  pushV12Log(state, msg, effectiveNow);
   return { ok: true, message: msg };
 }
 
@@ -3513,9 +5128,13 @@ export interface Volume12RecordVictoryOptions {
 export function recordV12CombatVictory(
   state: GameState,
   monsterId: string,
-  now = Date.now(),
+  now?: number,
   options?: Volume12RecordVictoryOptions
 ): void {
+  const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
+  if (!checkGlobalSaveWriteAccess(state, effectiveNow, '记录第十二卷首领胜果').allowed) {
+    return;
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) return;
   const v12 = state.volume12;
   if (!v12) return;
@@ -3580,7 +5199,7 @@ export function recordV12CombatVictory(
       !hasExplicitEventId && (eventsForAncestor.length >= 1 || cur.suppressedCount >= 1);
 
     if (!duplicateEvent && !fallbackBlocked && eventsForAncestor.length < codexKills) {
-      const safeNow = typeof now === 'number' && Number.isFinite(now) && now > 0 ? now : Date.now();
+      const safeNow = isValidNowTimestamp(effectiveNow) ? effectiveNow : getDeterministicStateNow(state);
       const newEv: Volume12AncestorVictoryEvent = {
         eventId: targetEventId,
         ancestorId: monsterId,
@@ -3894,12 +5513,17 @@ export function checkV12CopperCoffinLordUnlock(
 export function triggerAltarFinalBattle(
   state: GameState,
   route: 'force' | 'sages',
-  now = Date.now()
+  now?: number
 ): { ok: boolean; message: string } {
+  const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
+  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '开启终局祭坛决战');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt) {
     return { ok: false, message: '第十二卷尚未开启。' };
   }
-  reconcileV12AuthorityProgress(state, now);
+  reconcileV12AuthorityProgress(state, effectiveNow);
   const v12 = state.volume12;
   const curEnding = normalizeV12EndingType(v12.endingReached);
   if (curEnding !== 'none' && isV12EndingIrreversible(curEnding)) {
@@ -3908,7 +5532,7 @@ export function triggerAltarFinalBattle(
       message: `已达成不可逆结局【${VOLUME12_ENDING_RULES[curEnding]?.label ?? curEnding}】，无法重新开启 XII-24 终局决战。`,
     };
   }
-  const altarAuth = checkV12AltarAuthority(state);
+  const altarAuth = checkV12OperationAuthority(state, 'altar_final', VOLUME12_ALTAR_FINAL_MAP_ID, effectiveNow);
   if (!altarAuth.ok) {
     return { ok: false, message: altarAuth.reason ?? '需具备实证 P10 权能方可启动 XII-24 终局祭坛战斗。' };
   }
@@ -3957,18 +5581,23 @@ export function triggerAltarFinalBattle(
     route,
     interferenceBlocked: interferenceBlockedOk,
     sourceBreakWindowSec: breakWindow,
-    triggeredAt: now,
+    triggeredAt: effectiveNow,
     previousSafeReturnMapId: 'xii_m22_myriad_ancestor_altar_periphery',
   };
   const msg = `【原初终极祭坛决战启动（${route === 'sages' ? '路线B·先贤共鸣' : '路线A·强攻破源'}）】进入独立终局战斗状态，可击碎四枚本源节点斩断始祖复活根基！`;
-  pushV12Log(state, msg, now);
+  pushV12Log(state, msg, effectiveNow);
   return { ok: true, message: msg };
 }
 
 export function retreatAltarFinalBattle(
   state: GameState,
-  now = Date.now()
+  now?: number
 ): { ok: boolean; message: string } {
+  const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
+  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '撤出终局祭坛战斗');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12) {
     return { ok: false, message: '第十二卷尚未开启。' };
   }
@@ -3990,15 +5619,27 @@ export function retreatAltarFinalBattle(
     state.currentMapId = targetReturnMap;
   }
   const msg = `已安全撤出终局祭坛独立战斗状态并返回【${MAPS[state.currentMapId]?.name ?? state.currentMapId}】，完整保留研究进度与战备状态以供重试。`;
-  pushV12Log(state, msg, now);
+  pushV12Log(state, msg, effectiveNow);
   return { ok: true, message: msg };
 }
 
 export function attackAltarSourceNode(
   state: GameState,
   nodeIndex: 0 | 1 | 2 | 3,
-  rawDamage: number
+  rawDamage: number,
+  now?: number
 ): { ok: boolean; effectiveDamage: number; nodeDestroyed: boolean; allNodesDestroyed: boolean; message: string } {
+  const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
+  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '攻击本源节点');
+  if (!writeGate.allowed) {
+    return {
+      ok: false,
+      effectiveDamage: 0,
+      nodeDestroyed: false,
+      allNodesDestroyed: false,
+      message: writeGate.reason ?? '当前存档处于全局只读终局态。',
+    };
+  }
   if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt || !state.volume12?.altarFinalBattle?.active) {
     return {
       ok: false,
@@ -4017,7 +5658,7 @@ export function attackAltarSourceNode(
       message: '必须在【XII-24 原初终极祭坛】境内方可攻击祭坛本源节点。',
     };
   }
-  const altarAuth = checkV12AltarAuthority(state);
+  const altarAuth = checkV12OperationAuthority(state, 'altar_final', VOLUME12_ALTAR_FINAL_MAP_ID, effectiveNow);
   if (!altarAuth.ok) {
     return {
       ok: false,
@@ -4098,13 +5739,25 @@ export function attackAltarSourceNode(
 export function resolveVolume12Ending(
   state: GameState,
   requestedEnding: 'seal_darkness' | 'shatter_origin' = 'shatter_origin',
-  now = Date.now()
+  now?: number
 ): { ok: boolean; ending: Volume12EndingType; message: string } {
+  const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
   if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt) {
     return { ok: false, ending: 'none', message: '第十二卷尚未开启。' };
   }
   const v12 = state.volume12;
-  reconcileV12AuthorityProgress(state, now);
+  const norm = ensureV12BadEndingAuthorityNormalized(state, effectiveNow);
+  if (norm.isGlobalReadOnly) {
+    return {
+      ok: false,
+      ending: norm.authoritativeEnding,
+      message:
+        norm.status === 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE'
+          ? '存档终局证据存在冲突或不可验证，已进入全局只读安全隔离态，禁止决议结局。'
+          : `已达成不可逆结局【${VOLUME12_ENDING_RULES.corruption_ending.label}】，不可覆写或改判。`,
+    };
+  }
+  reconcileV12AuthorityProgress(state, effectiveNow);
   const curEnding = normalizeV12EndingType(v12.endingReached);
 
   // Irreversible endings never get overwritten or re-rewarded
@@ -4126,28 +5779,26 @@ export function resolveVolume12Ending(
     };
   }
 
-  // Bad ending priority when Chapter 7 corruption >= 95 (overrides none OR seal_darkness)
-  const inCh7 =
-    state.currentMapId === 'xii_m22_myriad_ancestor_altar_periphery' ||
-    state.currentMapId === 'xii_m23_ten_ancestor_oblivion_hall' ||
-    state.currentMapId === 'xii_m24_primordial_ultimate_altar';
-  if (inCh7 && v12.v12Corruption >= V12_CORRUPTION_BAD_ENDING_THRESHOLD) {
-    v12.endingReached = 'corruption_ending';
-    const historySet = new Set(
-      (v12.endingHistory ?? [])
-        .map(normalizeV12EndingType)
-        .filter((e): e is Exclude<Volume12EndingType, 'none'> => e !== 'none')
+  // Bad ending priority when online V12 corruption reaches 100 across ANY of the 28 V12 maps
+  const currentCorr = sanitizeV12CorruptionValue(v12.v12Corruption);
+  if (isV12Map(state.currentMapId) && currentCorr >= V12_CORRUPTION_BAD_ENDING_THRESHOLD) {
+    const mapName = VOLUME12_MAPS[state.currentMapId]?.name ?? state.currentMapId;
+    const lockRes = lockV12CorruptionBadEnding(
+      state,
+      {
+        kind: 'online_corruption_100',
+        corruptionAtTrigger: 100,
+        triggerMapId: state.currentMapId,
+        triggeredAt: effectiveNow,
+        reason: `在第十二卷【${mapName}】在线侵蚀达到 ${V12_CORRUPTION_BAD_ENDING_THRESHOLD}，触发不可逆侵蚀坏结局。`,
+      },
+      effectiveNow
     );
-    historySet.add('corruption_ending');
-    v12.endingHistory = Array.from(historySet);
-    v12.endingLocked = true;
-    v12.badEndingLockedReason = '在第七篇黑暗祭坛承受高浓度原初侵蚀同化（>=95），坠入不可逆侵蚀坏结局。';
-    v12.altarFinalBattle.active = false;
-    v12.copperCoffinLordPrereqUnlocked = false;
-    grantPlotFlag(state, 'flag_v12_ending_corruption');
-    const msg = '【结局③ · 侵蚀堕化】在黑暗祭坛受高浓度原初侵蚀同化，坠入不可逆终极坏结局路线。';
-    pushV12Log(state, msg, now);
-    return { ok: true, ending: 'corruption_ending', message: msg };
+    return {
+      ok: lockRes.ok,
+      ending: lockRes.ending,
+      message: lockRes.message,
+    };
   }
 
   if (requestedEnding === 'shatter_origin') {
@@ -4189,11 +5840,11 @@ export function resolveVolume12Ending(
     v12.copperCoffinLordPrereqUnlocked = true;
     grantPlotFlag(state, 'flag_v12_ending_shatter_origin');
     grantPlotFlag(state, 'flag_v12_copper_coffin_lord_prereq');
-    syncVolume12Progress(state);
+    syncVolume12Progress(state, effectiveNow);
     checkAndGrantAchievements(state);
     const msg =
       '【真结局② · 永久破源】11 项终局条件实证全通，斩断十大始祖复活根基，正式解锁【祭道之上·三世铜棺之主】挑战前置（保留原著终局保护，未自动破境或代战）！';
-    pushV12Log(state, msg, now);
+    pushV12Log(state, msg, effectiveNow);
     return { ok: true, ending: 'shatter_origin', message: msg };
   }
 
@@ -4214,11 +5865,16 @@ export function resolveVolume12Ending(
   v12.altarFinalBattle.active = false;
   grantPlotFlag(state, 'flag_v12_ending_seal_darkness');
   const msg = '【结局① · 暂封黑暗】重创外围黑暗祭坛令大祭循环暂时休止，始祖退回沉眠（仍可单向升级为永久破源）。';
-  pushV12Log(state, msg, now);
+  pushV12Log(state, msg, effectiveNow);
   return { ok: true, ending: 'seal_darkness', message: msg };
 }
 
-export function syncVolume12Progress(state: GameState): void {
+export function syncVolume12Progress(state: GameState, now?: number): void {
+  const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
+  const norm = ensureV12BadEndingAuthorityNormalized(state, effectiveNow);
+  if (norm.isGlobalReadOnly) {
+    return;
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) return;
   const v12 = state.volume12;
   if (!v12) return;
@@ -4284,7 +5940,7 @@ export function syncVolume12Progress(state: GameState): void {
     }
   }
   syncV12ResearchDualSource(state);
-  reconcileV12AuthorityProgress(state);
+  reconcileV12AuthorityProgress(state, effectiveNow);
 
   // Unlock Copper Coffin Lord arena map ONLY when V12 true ending is corroborated (challenge eligibility only)
   const copperStatus = checkV12CopperCoffinLordUnlock(state);
@@ -4404,6 +6060,18 @@ function recordV12DaoTraceSourceInternal(
   sourceId: string,
   internalCombatVictoryMonsterId?: string
 ): Volume12DaoTraceGrantResult {
+  const effectiveNow = getDeterministicStateNow(state);
+  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '结算第十二卷道痕');
+  if (!writeGate.allowed) {
+    return {
+      ok: false,
+      granted: false,
+      delta: 0,
+      total: normalizeV12DaoTraceInsight(state.volume12?.daoTraceInsight ?? 0),
+      sourceId: String(sourceId ?? ''),
+      message: writeGate.reason ?? '当前存档处于全局只读终局态。',
+    };
+  }
   const options: V12TriggerVerifyOptions | undefined = internalCombatVictoryMonsterId
     ? { verifiedCombatVictoryMonsterId: internalCombatVictoryMonsterId }
     : undefined;
@@ -4522,6 +6190,18 @@ function recordV12ResearchSourceInternal(
   sourceId: string,
   internalCombatVictoryMonsterId?: string
 ): Volume12ResearchGrantResult {
+  const effectiveNow = getDeterministicStateNow(state);
+  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '推进第十二卷自然研究');
+  if (!writeGate.allowed) {
+    return {
+      ok: false,
+      granted: false,
+      delta: 0,
+      value: 0,
+      sourceId: String(sourceId ?? ''),
+      message: writeGate.reason ?? '当前存档处于全局只读终局态。',
+    };
+  }
   const options: V12TriggerVerifyOptions | undefined = internalCombatVictoryMonsterId
     ? { verifiedCombatVictoryMonsterId: internalCombatVictoryMonsterId }
     : undefined;
@@ -4768,8 +6448,20 @@ export interface Volume12AdvanceResearchResult {
 export function advanceV12ResearchTrack(
   state: GameState,
   actionId: string,
-  now = Date.now()
+  now: number | undefined = undefined
 ): Volume12AdvanceResearchResult {
+  const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
+  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '推进第十二卷原初研究');
+  if (!writeGate.allowed) {
+    return {
+      ok: false,
+      actionId: typeof actionId === 'string' ? actionId : '',
+      delta: 0,
+      value: 0,
+      remainingRuns: 0,
+      message: writeGate.reason ?? '当前存档处于全局只读终局态。',
+    };
+  }
   if (typeof actionId !== 'string' || !actionId.trim()) {
     return {
       ok: false,
@@ -4953,7 +6645,7 @@ export function advanceV12ResearchTrack(
       };
     }
 
-    const baseTs = typeof now === 'number' && Number.isFinite(now) && now > 0 ? Math.floor(now) : Date.now();
+    const baseTs = isValidNowTimestamp(effectiveNow) ? Math.floor(effectiveNow) : getDeterministicStateNow(state);
     const maxActionPrevTs = baseList
       .filter((tx) => tx.actionId === actionId)
       .reduce((mx, tx) => Math.max(mx, tx.timestamp), 0);
@@ -5097,8 +6789,13 @@ export function getV12ResearchTrackStageInfo(
 
 export function settleV12ExplorationRewards(
   state: GameState,
-  targetId: string
+  targetId: string,
+  now?: number
 ): string[] {
+  const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
+  if (!checkGlobalSaveWriteAccess(state, effectiveNow, '结算第十二卷探索奖励').allowed) {
+    return [];
+  }
   if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt) return [];
   const parts: string[] = [];
   for (const src of VOLUME12_DAO_TRACE_REWARD_SOURCES) {
@@ -5123,11 +6820,15 @@ export function settleV12ExplorationRewards(
       }
     }
   }
-  tryAdvanceV12AuthorityStep(state);
+  tryAdvanceV12AuthorityStep(state, effectiveNow);
   return parts;
 }
 
-export function settleV12QuestRewards(state: GameState, questId: string): string[] {
+export function settleV12QuestRewards(state: GameState, questId: string, now?: number): string[] {
+  const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
+  if (!checkGlobalSaveWriteAccess(state, effectiveNow, '结算第十二卷任务奖励').allowed) {
+    return [];
+  }
   if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt) return [];
   const parts: string[] = [];
   for (const src of VOLUME12_DAO_TRACE_REWARD_SOURCES) {
@@ -5162,21 +6863,25 @@ export function settleV12QuestRewards(state: GameState, questId: string): string
   if (flags.includes('flag_v12_ch3_channel_complete')) {
     recordV12DaoTraceSource(state, 'dao_ch3_complete');
   }
-  tryAdvanceV12AuthorityStep(state);
+  tryAdvanceV12AuthorityStep(state, effectiveNow);
   return parts;
 }
 
 function settleV12BossVictoryRewards(
   state: GameState,
   monsterId: string,
-  now = Date.now()
+  now?: number
 ): void {
+  const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
+  if (!checkGlobalSaveWriteAccess(state, effectiveNow, '结算第十二卷首领奖励').allowed) {
+    return;
+  }
   if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt) return;
   for (const src of VOLUME12_DAO_TRACE_REWARD_SOURCES) {
     if (src.triggerType === 'boss' && src.triggerTargetId === monsterId) {
       const res = recordV12DaoTraceSourceInternal(state, src.id, monsterId);
       if (res.ok && res.granted && res.delta > 0) {
-        pushV12Log(state, res.message, now);
+        pushV12Log(state, res.message, effectiveNow);
       }
     }
   }
@@ -5184,9 +6889,9 @@ function settleV12BossVictoryRewards(
     if (src.triggerType === 'boss' && src.triggerTargetId === monsterId) {
       const res = recordV12ResearchSourceInternal(state, src.id, monsterId);
       if (res.ok && res.granted && res.delta > 0) {
-        pushV12Log(state, res.message, now);
+        pushV12Log(state, res.message, effectiveNow);
       }
     }
   }
-  tryAdvanceV12AuthorityStep(state, now);
+  tryAdvanceV12AuthorityStep(state, effectiveNow);
 }

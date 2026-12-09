@@ -40,6 +40,7 @@ import { isModEnabled } from './modSystem';
 import { grantPlotFlag } from './plotProgressSystem';
 import { acceptQuest, appendLog, syncQuestProgress, syncUnlockedMaps } from './questSystem';
 import { computeDerivedStats } from './statsSystem';
+import { checkGlobalStateMutationAllowed } from './volume12System';
 
 const COMMISSION_CYCLE_WINDOW_MS = 10 * 60 * 1000;
 export const MAX_ACTIVE_BURIAL_IMPRINTS = 2;
@@ -229,6 +230,10 @@ export function enterImmortalDomain(
   state: GameState,
   now = Date.now()
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '进入仙域', now);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   const gate = checkImmortalDomainEntry(state);
   if (!gate.eligible) {
     const firstUnmet = gate.checks.find((c) => !c.met);
@@ -263,6 +268,10 @@ export function enterBurialGroundBranch(
   state: GameState,
   now = Date.now()
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '进入葬土支线', now);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, message: '请先启用《完美世界 × 遮天》独立 Mod。' };
   }
@@ -302,6 +311,10 @@ export function advanceImmortalChapter(
   state: GameState,
   now = Date.now()
 ): { ok: boolean; chapter: ImmortalChapterId; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '推进仙域章节', now);
+  if (!writeGate.allowed) {
+    return { ok: false, chapter: 1, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, chapter: 1, message: '请先启用《完美世界 × 遮天》独立 Mod。' };
   }
@@ -434,6 +447,10 @@ export function studyImmortalLaw(
   lawId: ImmortalLawId,
   now = Date.now()
 ): { ok: boolean; newLevel: number; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '参悟仙道法则', now);
+  if (!writeGate.allowed) {
+    return { ok: false, newLevel: 0, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, newLevel: 0, message: '请先启用独立 Mod。' };
   }
@@ -483,6 +500,10 @@ export function unlockOrToggleBurialImprint(
   imprintId: BurialImprintId,
   now = Date.now()
 ): { ok: boolean; active: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '切换葬道古印', now);
+  if (!writeGate.allowed) {
+    return { ok: false, active: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, active: false, message: '请先启用独立 Mod。' };
   }
@@ -547,6 +568,10 @@ export function advanceImmortalArtifactStage(
   artifactId: string,
   now = Date.now()
 ): { ok: boolean; newStage: ImmortalArtifactStage; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '培养仙域秘宝', now);
+  if (!writeGate.allowed) {
+    return { ok: false, newStage: 0, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, newStage: 0, message: '请先启用独立 Mod。' };
   }
@@ -604,6 +629,10 @@ export function performImmortalFactionCommission(
   factionId: ImmortalFactionId,
   now = Date.now()
 ): { ok: boolean; repGained: number; tokensGained: number; diminishingFactor: number; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '完成仙域势力委托', now);
+  if (!writeGate.allowed) {
+    return { ok: false, repGained: 0, tokensGained: 0, diminishingFactor: 1, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, repGained: 0, tokensGained: 0, diminishingFactor: 1, message: '请先启用独立 Mod。' };
   }
@@ -657,6 +686,10 @@ export function purchaseImmortalDomainShopItem(
   shopItemId: string,
   now = Date.now()
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '购买仙域宝库物品', now);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, message: '请先启用独立 Mod。' };
   }
@@ -713,6 +746,10 @@ export function runImmortalDomainTrial(
   trialId: string,
   now = Date.now()
 ): { ok: boolean; won: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '挑战仙域试炼', now);
+  if (!writeGate.allowed) {
+    return { ok: false, won: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, won: false, message: '请先启用独立 Mod。' };
   }
@@ -813,6 +850,10 @@ export function observeImmortalKingProjection(
   message: string;
   pressureEncounter?: AuraPressureEncounter;
 } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '观摩仙域残道投影', now);
+  if (!writeGate.allowed) {
+    return { ok: false, projectionId, challengeable: false, attackable: false, farmable: false, showCombatPanel: false, isTrueSovereign: false, dropsTopKingWeapon: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   const proj = VOLUME8_SOVEREIGN_PROJECTIONS[projectionId];
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return {
@@ -882,6 +923,10 @@ export function advanceVolume8HistoricalArchive(
   archiveId: string,
   now = Date.now()
 ): { ok: boolean; stage: number; preservesCanonDestiny: true; replacesShiHao: false; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '查阅第八卷历史档案', now);
+  if (!writeGate.allowed) {
+    return { ok: false, stage: 0, preservesCanonDestiny: true, replacesShiHao: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, stage: 0, preservesCanonDestiny: true, replacesShiHao: false, message: '请先启用独立 Mod。' };
   }
@@ -971,6 +1016,10 @@ export function unlockLongevityRoad(
   state: GameState,
   now = Date.now()
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '开启长生路', now);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, message: '请先启用独立 Mod。' };
   }
@@ -1044,6 +1093,10 @@ export function advanceLongevityRoadStage(
   ultimateAncientLandSealed: true;
   message: string;
 } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '推进长生路', now);
+  if (!writeGate.allowed) {
+    return { ok: false, stage: 0, seaOfRealmsCoordsDiscovered: false, fullSeaOfRealmsSealed: true, ultimateAncientLandSealed: true, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return {
       ok: false,

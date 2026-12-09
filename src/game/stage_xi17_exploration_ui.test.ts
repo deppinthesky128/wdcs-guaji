@@ -30,7 +30,7 @@ import { computeDerivedStats } from './systems/statsSystem';
 import { GameState } from './types';
 
 function createV11ExplorationTestState(extraFlags: string[] = [], extraMaps: string[] = []): GameState {
-  const state = createInitialGameState('上苍探索测试号');
+  const state = createInitialGameState('上苍探索测试号', { now: Date.now() });
   state.realmIndex = 29;
   toggleModPack(state, 'perfect_zhetian', true, { bypassRealmLock: true });
 

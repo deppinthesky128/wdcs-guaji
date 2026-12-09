@@ -22,7 +22,12 @@ import {
 import { addItemToInventory, createUid, getItemCount } from './inventorySystem';
 import { getDisplayMap, isModEnabled, isTechniqueActive } from './modSystem';
 import { countXiCivilizationsAtLeastTier, isSafePlainObject } from './aboveHeavensSystem';
-import { checkV12OperationAuthority, settleV12QuestRewards, syncVolume12Progress } from './volume12System';
+import {
+  checkGlobalStateMutationAllowed,
+  checkV12OperationAuthority,
+  settleV12QuestRewards,
+  syncVolume12Progress,
+} from './volume12System';
 import {
   addPetXp,
   comparePetXp,
@@ -101,11 +106,21 @@ export function appendLog(
   state: GameState,
   category: CombatLogEntry['category'],
   message: string,
-  highlight?: CombatLogEntry['highlight']
+  highlight?: CombatLogEntry['highlight'],
+  now?: number
 ): void {
+  const pickTs = (candidate: unknown): number | null =>
+    typeof candidate === 'number' && Number.isFinite(candidate) && candidate > 0 ? candidate : null;
+  const ts =
+    pickTs(now) ??
+    pickTs(state.volume12?.v12CorruptionLastSettledAt) ??
+    pickTs(state.offlineMeta?.lastSettledAt) ??
+    pickTs(state.lastSavedAt) ??
+    pickTs(state.createdAt) ??
+    Date.now();
   state.logs.unshift({
-    id: createUid('log'),
-    timestamp: Date.now(),
+    id: createUid('log', ts),
+    timestamp: ts,
     category,
     message,
     highlight,
@@ -739,6 +754,10 @@ export function setActivePet(
   state: GameState,
   petId: string | null
 ): { ok: boolean; reason?: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '切换出战灵兽');
+  if (!writeGate.allowed) {
+    return { ok: false, reason: writeGate.reason };
+  }
   normalizePetsState(state);
   if (petId === null) {
     state.pets.activePetId = null;
@@ -780,6 +799,16 @@ export function grantActivePetXpFromKill(
   playerXpReward?: number | bigint | string,
   killCount = 1
 ): GrantPetXpFromKillResult {
+  const writeGate = checkGlobalStateMutationAllowed(state, '结算灵兽经验');
+  if (!writeGate.allowed) {
+    return {
+      petId: null,
+      xpGained: 0,
+      xpGainedBigInt: 0n,
+      levelsGained: 0,
+      blockedReason: writeGate.status,
+    };
+  }
   const activeId = state.pets?.activePetId;
   if (typeof activeId !== 'string' || activeId.length === 0) {
     return { petId: null, xpGained: 0, xpGainedBigInt: 0n, levelsGained: 0, blockedReason: 'no_active_pet' };
@@ -1410,6 +1439,10 @@ export function claimQuestReward(
   state: GameState,
   questId: string
 ): { ok: boolean; reason?: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '领取任务奖励');
+  if (!writeGate.allowed) {
+    return { ok: false, reason: writeGate.reason };
+  }
   const def = QUESTS.find((q) => q.id === questId);
   const entry = state.quests[questId];
   if (!def || !entry || entry.status !== 'completed') {
@@ -1679,6 +1712,10 @@ export function buyFromNpcShop(
   itemId: string,
   qty = 1
 ): { ok: boolean; reason?: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '商铺购买');
+  if (!writeGate.allowed) {
+    return { ok: false, reason: writeGate.reason };
+  }
   const npc = NPCS[npcId];
   const entry = npc?.shopItems?.find((s) => s.itemId === itemId);
   if (!npc || !entry) return { ok: false, reason: '商铺暂无此货物。' };
@@ -1706,6 +1743,9 @@ export function buyFromNpcShop(
 }
 
 export function restAtSafeZone(state: GameState): void {
+  if (!checkGlobalStateMutationAllowed(state, '安全区调息').allowed) {
+    return;
+  }
   const stats = computeDerivedStats(state);
   state.currentHp = stats.maxHp;
   state.currentQi = stats.maxQi;
@@ -1713,6 +1753,10 @@ export function restAtSafeZone(state: GameState): void {
 }
 
 export function joinSect(state: GameState, sectId: string): { ok: boolean; reason?: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '拜入宗门');
+  if (!writeGate.allowed) {
+    return { ok: false, reason: writeGate.reason };
+  }
   const sect = SECTS[sectId];
   if (!sect) return { ok: false, reason: '宗门不存在。' };
   if (state.realmIndex < sect.reqRealmIndex) {
@@ -1732,6 +1776,10 @@ export function joinSect(state: GameState, sectId: string): { ok: boolean; reaso
 }
 
 export function doSectContributionTask(state: GameState): { ok: boolean; reason?: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '宗门差事');
+  if (!writeGate.allowed) {
+    return { ok: false, reason: writeGate.reason };
+  }
   if (!state.sect.sectId || !SECTS[state.sect.sectId]) {
     return { ok: false, reason: '尚未加入任何宗门。' };
   }
@@ -1757,6 +1805,10 @@ export function buyFromSectShop(
   state: GameState,
   itemId: string
 ): { ok: boolean; reason?: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '宗门藏宝阁兑换');
+  if (!writeGate.allowed) {
+    return { ok: false, reason: writeGate.reason };
+  }
   const sect = state.sect.sectId ? SECTS[state.sect.sectId] : undefined;
   if (!sect) return { ok: false, reason: '尚未加入宗门。' };
   const entry = sect.shopItems.find((s) => s.itemId === itemId);

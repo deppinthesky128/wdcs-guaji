@@ -9,6 +9,7 @@ import { grantPlotFlag, syncPlotMilestones } from './plotProgressSystem';
 import { evaluatePowerGap } from './powerTierSystem';
 import { appendLog, syncUnlockedMaps } from './questSystem';
 import { syncUnlockedEras } from './timelineUnlockSystem';
+import { checkGlobalStateMutationAllowed } from './volume12System';
 
 export interface AuraPressureEncounter {
   characterId: string;
@@ -168,6 +169,10 @@ export function acceptHistoricalClue(
   state: GameState,
   clueId: string
 ): { ok: boolean; reason?: string; mapId?: string; message?: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '接取古史线索');
+  if (!writeGate.allowed) {
+    return { ok: false, reason: writeGate.reason };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, reason: '请先在【系统设置】中启用《完美世界 × 遮天》Mod 扩展包。' };
   }
@@ -200,6 +205,10 @@ export function investigateAcceptedClueOnMap(
   clueId: string,
   rng: () => number = Math.random
 ): ClueDiscoveryResult {
+  const writeGate = checkGlobalStateMutationAllowed(state, '勘察古史异象');
+  if (!writeGate.allowed) {
+    return { ok: false, reason: writeGate.reason };
+  }
   const clue = HISTORICAL_CLUE_MAP[clueId];
   if (!clue) return { ok: false, reason: '未找到该处历史伏笔。' };
   if (state.currentMapId !== clue.mapId) {
@@ -215,6 +224,10 @@ export function discoverHistoricalClue(
   rng: () => number = Math.random,
   grantFortune = false
 ): ClueDiscoveryResult {
+  const writeGate = checkGlobalStateMutationAllowed(state, '发掘历史线索');
+  if (!writeGate.allowed) {
+    return { ok: false, reason: writeGate.reason };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, reason: '请先在【系统设置】中启用《完美世界 × 遮天》Mod 扩展包。' };
   }

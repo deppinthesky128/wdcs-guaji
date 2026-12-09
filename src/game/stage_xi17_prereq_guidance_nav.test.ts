@@ -26,7 +26,7 @@ import { createInitialGameState } from './systems/saveSystem';
 import { GameState } from './types';
 
 function createV11TestState(extraFlags: string[] = [], extraMaps: string[] = []): GameState {
-  const state = createInitialGameState('前置引导测试号');
+  const state = createInitialGameState('前置引导测试号', { now: Date.now() });
   state.realmIndex = 29;
   toggleModPack(state, 'perfect_zhetian', true, { bypassRealmLock: true });
   for (const flag of ['flag_v11_above_heavens_coords', 'flag_v11_entered_above_heavens', ...extraFlags]) {
@@ -141,7 +141,7 @@ test('V11 Prereq Guidance: isNodePrereqMet & submitPuzzleAttempt format flag_xi_
   assert.ok(!desc.includes('flag_xi_'));
 
   // Sweep all exploration nodes with clean initial flags: zero raw flag_xi_ / flag_v11_ leakage
-  const bareState = createInitialGameState('裸标记检查');
+  const bareState = createInitialGameState('裸标记检查', { now: Date.now() });
   bareState.realmIndex = 29;
   for (const node of EXPLORATION_NODES) {
     const res = isNodePrereqMet(bareState, node, { ignoreItemsAndKills: true, ignoreOnMap: true });

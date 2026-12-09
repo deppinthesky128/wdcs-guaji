@@ -146,7 +146,7 @@ function makeCombatCapableR29State(name: string, playerLv: number, activePetId: 
 }
 
 test('B34-T1: Verify all 11 R29 special boss independent petXpReward decimal strings & BigInt parity', () => {
-  const modProbe = createInitialGameState('B34_ModProbe', 1_700_000_000_000);
+  const modProbe = createInitialGameState('B34_ModProbe', { now: 1_700_000_000_000 });
   toggleModPack(modProbe, 'perfect_zhetian', true);
 
   for (const spec of APPROVED_SPECIAL_REWARDS) {
@@ -409,7 +409,7 @@ test('B34-T5 & T6: Offline settlement & 100% Online/Offline exact parity across 
   {
     const sMultiOff = makeCombatCapableR29State('B34_Off_MultiBatch', 41_700_000, 'pet_flame_qilin');
     assert.equal(startCombatActivity(sMultiOff, 'bamboo_forest', 'wild_rabbit', true).ok, true);
-    const rep = calculateAndApplyOfflineProgress(sMultiOff, 60, createSeededRng(55));
+    const rep = calculateAndApplyOfflineProgress(sMultiOff, 60, { now: Date.now(), rng: createSeededRng(55) });
     assert.ok(rep && rep.kills >= 20, `Expected >=20 batch offline kills on wild_rabbit, got ${rep?.kills}`);
     const p = sMultiOff.pets.owned.pet_flame_qilin;
     const totalCum = getPetCumulativeXpBigInt(p.level) + getPetXpBigInt(p);
@@ -419,7 +419,7 @@ test('B34-T5 & T6: Offline settlement & 100% Online/Offline exact parity across 
     const sCapOff = makeCombatCapableR29State('B34_Off_CapOver', 100_000, 'pet_flame_qilin');
     sCapOff.pets.owned.pet_flame_qilin.level = 100_000;
     assert.equal(startCombatActivity(sCapOff, 'bamboo_forest', 'wild_rabbit', true).ok, true);
-    const repCap = calculateAndApplyOfflineProgress(sCapOff, 60, createSeededRng(55));
+    const repCap = calculateAndApplyOfflineProgress(sCapOff, 60, { now: Date.now(), rng: createSeededRng(55) });
     assert.ok(repCap && repCap.kills >= 20);
     const pCap = sCapOff.pets.owned.pet_flame_qilin;
     assert.equal(sCapOff.level, 100_000);
@@ -445,7 +445,7 @@ test('B34-T5 & T6: Offline settlement & 100% Online/Offline exact parity across 
     assert.equal(onKills, 1, `Online kill failed for ${spec.id}`);
 
     assert.equal(startCombatActivity(sOff, 'endgame_beyond_jidao_domain', spec.id, false).ok, true);
-    const offRep = calculateAndApplyOfflineProgress(sOff, 60, createSeededRng(99));
+    const offRep = calculateAndApplyOfflineProgress(sOff, 60, { now: Date.now(), rng: createSeededRng(99) });
     assert.equal(offRep?.kills, 1, `Offline kill failed for ${spec.id}`);
 
     const petOn = sOn.pets.owned.pet_flame_qilin;
@@ -492,7 +492,7 @@ test('B34-T7, T8, T9 & T10: Large bounds (1e15..MAX_PET_XP_BIGINT+1), save compa
   // T7: 1e15..1e40, MAX_PET_XP_BIGINT, MAX_PET_XP_BIGINT + 1n fail-closed
   clearPetXpAnomalyLog();
   for (const mag of [10n ** 15n, 10n ** 18n, 10n ** 19n, 10n ** 20n, 10n ** 21n, 10n ** 40n, MAX_PET_XP_BIGINT - 5n, MAX_PET_XP_BIGINT]) {
-    const s = createInitialGameState('B34_Mag', 1_700_000_000_000);
+    const s = createInitialGameState('B34_Mag', { now: 1_700_000_000_000 });
     s.level = 41_700_000;
     s.pets.owned.pet_flame_qilin = { id: 'pet_flame_qilin', level: 1, xp: 0n, stageTier: 1 };
     s.pets.activePetId = 'pet_flame_qilin';
@@ -502,14 +502,14 @@ test('B34-T7, T8, T9 & T10: Large bounds (1e15..MAX_PET_XP_BIGINT+1), save compa
     const pet = s.pets.owned.pet_flame_qilin;
     const totalAfter = getPetCumulativeXpBigInt(pet.level) + getPetXpBigInt(pet);
     assert.equal(totalAfter, mag);
-    const jsonRound = parseSaveJson(serializeGameStateToJson(s));
+    const jsonRound = parseSaveJson(serializeGameStateToJson(s), Date.now());
     assert.ok(jsonRound);
     assert.equal(getPetXpBigInt(jsonRound.pets.owned.pet_flame_qilin), getPetXpBigInt(pet));
   }
 
   // Exceed MAX_PET_XP_BIGINT -> fail-closed: preserves existing XP & level untouched, records anomaly
   {
-    const sOver = createInitialGameState('B34_OverflowReject', 1_700_000_000_000);
+    const sOver = createInitialGameState('B34_OverflowReject', { now: 1_700_000_000_000 });
     sOver.level = 100;
     sOver.pets.owned.pet_flame_qilin = { id: 'pet_flame_qilin', level: 50, xp: 777n, stageTier: 1 };
     sOver.pets.activePetId = 'pet_flame_qilin';
@@ -535,7 +535,7 @@ test('B34-T7, T8, T9 & T10: Large bounds (1e15..MAX_PET_XP_BIGINT+1), save compa
 
   // T8: Save compatibility (B-3-1 / B-3-2 / B-3-3 legacy + malformed activePetId + idempotency + missing petXpReward 50%)
   {
-    const base = createInitialGameState('B34_LegacyCompat', 1_700_000_000_000);
+    const base = createInitialGameState('B34_LegacyCompat', { now: 1_700_000_000_000 });
     base.level = 200;
     const rawJson = JSON.parse(serializeGameStateToJson(base));
     rawJson.pets = {
@@ -546,7 +546,7 @@ test('B34-T7, T8, T9 & T10: Large bounds (1e15..MAX_PET_XP_BIGINT+1), save compa
       },
     };
     delete rawJson.petXpFormatVersion;
-    const loaded1 = parseSaveJson(JSON.stringify(rawJson));
+    const loaded1 = parseSaveJson(JSON.stringify(rawJson), Date.now());
     assert.ok(loaded1);
     assert.equal(loaded1.pets.activePetId, null);
     assert.equal(loaded1.pets.owned.bad_key, undefined);
@@ -554,15 +554,15 @@ test('B34-T7, T8, T9 & T10: Large bounds (1e15..MAX_PET_XP_BIGINT+1), save compa
     const snap1 = serializeGameStateToJson(loaded1);
     normalizePetsState(loaded1);
     assert.equal(serializeGameStateToJson(loaded1), snap1);
-    const wdcs = exportEncryptedSave(loaded1);
-    const wdcsRes = importEncryptedSave(wdcs);
+    const wdcs = exportEncryptedSave(loaded1, Date.now());
+    const wdcsRes = importEncryptedSave(wdcs, Date.now());
     assert.equal(wdcsRes.ok, true);
     assert.equal(deserializePetXp('125000000000000000000'), 125_000_000_000_000_000_000n);
   }
 
   // T9: BigInt conservation across multiple reward types & level transitions
   {
-    const sCons = createInitialGameState('B34_Conserve', 1_700_000_000_000);
+    const sCons = createInitialGameState('B34_Conserve', { now: 1_700_000_000_000 });
     sCons.level = 50_000;
     sCons.pets.owned.pet_flame_qilin = { id: 'pet_flame_qilin', level: 1, xp: 333n, stageTier: 1 };
     sCons.pets.activePetId = 'pet_flame_qilin';
@@ -590,7 +590,7 @@ test('B34-T7, T8, T9 & T10: Large bounds (1e15..MAX_PET_XP_BIGINT+1), save compa
 
   // T10: V11 canon boundary & Mod realm lock quick invariant check
   {
-    const sV11 = createInitialGameState('B34_V11Canon', 1_700_000_000_000);
+    const sV11 = createInitialGameState('B34_V11Canon', { now: 1_700_000_000_000 });
     toggleModPack(sV11, 'perfect_zhetian', true);
     assert.equal(sV11.aboveHeavens?.canonUltimateTrueBodiesUntouched, true);
     assert.equal(sV11.ultimateAncientLand?.playerReplacesShiHaoFinalBattle, false);
@@ -636,7 +636,7 @@ test('B34-PERF: Separate O(1) reward resolution timing vs batch settlement & cat
 
   // 2) 1x R29 special boss batch settlement
   runPerf('PERF-SINGLE-R29-SETTLE', 'batch_settlement_solve', 1, 50, () => {
-    const s = createInitialGameState('Perf_SingleR29', 1_700_000_000_000);
+    const s = createInitialGameState('Perf_SingleR29', { now: 1_700_000_000_000 });
     s.level = 41_700_000;
     s.pets.owned.pet_flame_qilin = { id: 'pet_flame_qilin', level: 1, xp: 0n, stageTier: 1 };
     s.pets.activePetId = 'pet_flame_qilin';
@@ -645,7 +645,7 @@ test('B34-PERF: Separate O(1) reward resolution timing vs batch settlement & cat
 
   // 3) 100x batch reward settlements on beyond_dao_10
   runPerf('PERF-BATCH-100X-BD10', 'batch_settlement_solve', 100, 150, () => {
-    const s = createInitialGameState('Perf_Batch100', 1_700_000_000_000);
+    const s = createInitialGameState('Perf_Batch100', { now: 1_700_000_000_000 });
     s.level = 41_700_000;
     s.pets.owned.pet_flame_qilin = { id: 'pet_flame_qilin', level: 1, xp: 0n, stageTier: 1 };
     s.pets.activePetId = 'pet_flame_qilin';
@@ -654,7 +654,7 @@ test('B34-PERF: Separate O(1) reward resolution timing vs batch settlement & cat
 
   // 4) 3-pet catch-up settlement at Lv.41.7M
   runPerf('PERF-3PETS-CATCHUP-50X', 'catchup_all_pets', 50, 250, () => {
-    const s = createInitialGameState('Perf_3Pets', 1_700_000_000_000);
+    const s = createInitialGameState('Perf_3Pets', { now: 1_700_000_000_000 });
     s.level = 1;
     s.pets.owned.pet_bamboo_hound = { id: 'pet_bamboo_hound', level: 1, xp: BigInt(SPECIAL_PET_XP_REWARDS.beyond_dao_1), stageTier: 1 };
     s.pets.owned.pet_iron_ape = { id: 'pet_iron_ape', level: 1, xp: BigInt(SPECIAL_PET_XP_REWARDS.beyond_dao_4), stageTier: 2 };
@@ -666,7 +666,7 @@ test('B34-PERF: Separate O(1) reward resolution timing vs batch settlement & cat
 
   // 5) Near Number.MAX_SAFE_INTEGER level-domain reward + solve
   runPerf('PERF-MAX-SAFE-LEVEL-10X', 'batch_settlement_solve', 10, 100, () => {
-    const s = createInitialGameState('Perf_MaxSafe', 1_700_000_000_000);
+    const s = createInitialGameState('Perf_MaxSafe', { now: 1_700_000_000_000 });
     s.level = Number.MAX_SAFE_INTEGER;
     s.pets.owned.pet_flame_qilin = { id: 'pet_flame_qilin', level: 1, xp: 0n, stageTier: 1 };
     s.pets.activePetId = 'pet_flame_qilin';

@@ -49,6 +49,7 @@ import {
   evaluateOldSystemRevitalization,
   getRealmSeaCapabilities,
 } from './worldLawAnomalySystem';
+import { checkGlobalStateMutationAllowed } from './volume12System';
 
 export { createInitialSeaOfRealmsState, cloneSeaOfRealmsState, ensureSeaOfRealmsState };
 
@@ -202,6 +203,10 @@ export function enterSeaOfRealms(
   state: GameState,
   now = Date.now()
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '进入界海', now);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   const gate = checkSeaOfRealmsEntry(state);
   if (!gate.eligible) {
     return { ok: false, message: gate.reasons.join(' ') };
@@ -243,6 +248,10 @@ export function craftOrUpgradeVoyageBoat(
   state: GameState,
   now = Date.now()
 ): { ok: boolean; level: number; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '建造/升级界海渡舟', now);
+  if (!writeGate.allowed) {
+    return { ok: false, level: 0, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, level: 0, message: '请先启用 Mod。' };
   }
@@ -296,6 +305,10 @@ export function repairVoyageBoat(
   mode: 'kit' | 'harbor_copper' = 'kit',
   now = Date.now()
 ): { ok: boolean; stability: number; maxStability: number; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '修缮界海渡舟', now);
+  if (!writeGate.allowed) {
+    return { ok: false, stability: 0, maxStability: 0, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, stability: 0, maxStability: 0, message: '请先启用 Mod。' };
   }
@@ -344,6 +357,10 @@ export function advanceSeaChapter(
   state: GameState,
   now = Date.now()
 ): { ok: boolean; chapter: SeaChapterId; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '推进界海章节', now);
+  if (!writeGate.allowed) {
+    return { ok: false, chapter: 1, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, chapter: 1, message: '请先启用 Mod。' };
   }
@@ -424,6 +441,10 @@ export function prepareAndEmbarkVoyage(
   safeRetreatTriggered: boolean;
   message: string;
 } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '筹备并出航界海', now);
+  if (!writeGate.allowed) {
+    return { ok: false, targetRouteId, safeRetreatTriggered: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, targetRouteId, safeRetreatTriggered: false, message: '请先启用 Mod。' };
   }
@@ -624,6 +645,10 @@ export function fastTravelStabilizedRoute(
   targetRouteId: string,
   now = Date.now()
 ): { ok: boolean; targetRouteId: string; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '界海稳固航道快传', now);
+  if (!writeGate.allowed) {
+    return { ok: false, targetRouteId, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, targetRouteId, message: '请先启用 Mod。' };
   }
@@ -657,6 +682,10 @@ export function repairGuidingPalace(
   palaceId: string,
   now = Date.now()
 ): { ok: boolean; palaceId: string; stabilizedRoutes: string[]; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '修复接引古殿', now);
+  if (!writeGate.allowed) {
+    return { ok: false, palaceId, stabilizedRoutes: [], message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, palaceId, stabilizedRoutes: [], message: '请先启用 Mod。' };
   }
@@ -756,6 +785,10 @@ export function runSeaTrial(
   safeRetreat: boolean;
   message: string;
 } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '挑战界海试炼', now);
+  if (!writeGate.allowed) {
+    return { ok: false, won: false, trialId, styleUsed: 'standard', safeRetreat: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, won: false, trialId, styleUsed: 'sword', safeRetreat: false, message: '请先启用 Mod。' };
   }
@@ -831,6 +864,11 @@ export function observeSeaSovereignBoundary(
   pressureEncounter: AuraPressureEncounter;
   message: string;
 } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '观摩界海巨头遗痕', now);
+  if (!writeGate.allowed) {
+    const def = SEA_SOVEREIGN_BOUNDARIES[boundaryId];
+    return { ok: false, challengeable: false, revealsCorpseEmperorIdentity: false, pressureEncounter: { characterId: def.id, locationLabel: VOLUME9_MAPS[def.locationMapId]?.name ?? '界海深处', warningHeadline: def.badge, lines: [writeGate.reason ?? '当前存档已进入全局只读状态。'], playerTier: Math.min(5, Math.max(1, Math.floor(state.realmIndex / 5))), targetTier: 6 }, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   const def = SEA_SOVEREIGN_BOUNDARIES[boundaryId];
   const sea = ensureSeaOfRealmsState(state);
   if (isModEnabled(state, 'perfect_zhetian') && sea.enteredAt) {
@@ -880,6 +918,10 @@ export function runDamStormOuterEvent(
   corpseEmperorIdentityLocked: true;
   message: string;
 } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '探索堤坝外风暴', now);
+  if (!writeGate.allowed) {
+    return { ok: false, stage: 0, damFarSideCoordsFound: false, damFarSideSealed: true, ultimateAncientLandSealed: true, aboveHeavensSealed: true, corpseEmperorIdentityLocked: true, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   const sealedResult = (ok: boolean, stage: number, coordsFound: boolean, message: string) => ({
     ok,
     stage,
@@ -1006,6 +1048,10 @@ export function advanceSeaArchive(
   archiveId: string,
   now = Date.now()
 ): { ok: boolean; stage: number; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '查阅界海航海档案', now);
+  if (!writeGate.allowed) {
+    return { ok: false, stage: 0, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, stage: 0, message: '请先启用 Mod。' };
   }
@@ -1040,6 +1086,10 @@ export function purchaseSeaShopItem(
   shopItemId: string,
   now = Date.now()
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '购买界海港口物资', now);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, message: '请先启用 Mod。' };
   }

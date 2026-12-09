@@ -23,7 +23,7 @@ import {
 } from './systems/saveSystem';
 
 function prepareTrueImmortalReadyForGoldenBreakthrough(name: string, modEnabled: boolean) {
-  const s = createInitialGameState(name, 1_700_000_000_000);
+  const s = createInitialGameState(name, { now: 1_700_000_000_000 });
   s.stage = 'immortal';
   s.spiritRoot.awakened = true;
   s.realmIndex = 22; // 第23个境界：真仙
@@ -52,7 +52,7 @@ test('Scheme B Config: locks both enabling and disabling strictly when realmInde
 
 test('Scheme B Tests 1-2: 真仙 (realmIndex=22) and below allow free Mod ON->OFF and OFF->ON toggling', () => {
   for (const rIdx of [0, 14, 22]) {
-    const s = createInitialGameState(`真仙自由切换_${rIdx}`, 1_700_000_000_000);
+    const s = createInitialGameState(`真仙自由切换_${rIdx}`, { now: 1_700_000_000_000 });
     s.realmIndex = rIdx;
 
     // OFF -> ON allowed
@@ -146,12 +146,12 @@ test('Scheme B Tests 8-9: Persisted freeze state survives page reload (JSON) and
   assert.equal(attemptRealmBreakthrough(sOn).ok, true);
   const freezeOnBefore = structuredClone(sOn.modConfig.installedMods.perfect_zhetian.realmFreeze);
 
-  const plainLoadedOn = parseSaveJson(exportSaveJson(sOn));
+  const plainLoadedOn = parseSaveJson(exportSaveJson(sOn, Date.now()), Date.now());
   assert.ok(plainLoadedOn);
   assert.deepEqual(plainLoadedOn!.modConfig.installedMods.perfect_zhetian.realmFreeze, freezeOnBefore);
   assert.equal(toggleModPack(plainLoadedOn!, 'perfect_zhetian', false).ok, false);
 
-  const encResOn = importEncryptedSave(exportEncryptedSave(sOn));
+  const encResOn = importEncryptedSave(exportEncryptedSave(sOn, Date.now()), Date.now());
   assert.equal(encResOn.ok, true);
   assert.deepEqual(encResOn.state!.modConfig.installedMods.perfect_zhetian.realmFreeze, freezeOnBefore);
   assert.equal(toggleModPack(encResOn.state!, 'perfect_zhetian', false).ok, false);
@@ -161,12 +161,12 @@ test('Scheme B Tests 8-9: Persisted freeze state survives page reload (JSON) and
   assert.equal(attemptRealmBreakthrough(sOff).ok, true);
   const freezeOffBefore = structuredClone(sOff.modConfig.installedMods.perfect_zhetian.realmFreeze);
 
-  const plainLoadedOff = parseSaveJson(exportSaveJson(sOff));
+  const plainLoadedOff = parseSaveJson(exportSaveJson(sOff, Date.now()), Date.now());
   assert.ok(plainLoadedOff);
   assert.deepEqual(plainLoadedOff!.modConfig.installedMods.perfect_zhetian.realmFreeze, freezeOffBefore);
   assert.equal(toggleModPack(plainLoadedOff!, 'perfect_zhetian', true).ok, false);
 
-  const encResOff = importEncryptedSave(exportEncryptedSave(sOff));
+  const encResOff = importEncryptedSave(exportEncryptedSave(sOff, Date.now()), Date.now());
   assert.equal(encResOff.ok, true);
   assert.deepEqual(encResOff.state!.modConfig.installedMods.perfect_zhetian.realmFreeze, freezeOffBefore);
   assert.equal(toggleModPack(encResOff.state!, 'perfect_zhetian', true).ok, false);
@@ -174,34 +174,34 @@ test('Scheme B Tests 8-9: Persisted freeze state survives page reload (JSON) and
 
 test('Scheme B Tests 10-12: Legacy saves initialize accurately by realm and Mod state', () => {
   // Test 10: Legacy Golden Immortal+ save with Mod ON initializes to frozen_enabled
-  const rawLegacyOn = structuredClone(createInitialGameState('旧金仙开', 1_700_000_000_000)) as unknown as Record<string, any>;
+  const rawLegacyOn = structuredClone(createInitialGameState('旧金仙开', { now: 1_700_000_000_000 })) as unknown as Record<string, any>;
   rawLegacyOn.realmIndex = 23;
   rawLegacyOn.stage = 'immortal';
   rawLegacyOn.settings.enabledMods.perfect_zhetian = true;
   delete rawLegacyOn.modConfig.installedMods.perfect_zhetian.realmFreeze;
-  const loadedLegacyOn = parseSaveJson(JSON.stringify(rawLegacyOn));
+  const loadedLegacyOn = parseSaveJson(JSON.stringify(rawLegacyOn), Date.now());
   assert.ok(loadedLegacyOn);
   assert.equal(loadedLegacyOn!.modConfig.installedMods.perfect_zhetian.realmFreeze?.status, 'frozen_enabled');
   assert.equal(toggleModPack(loadedLegacyOn!, 'perfect_zhetian', false).ok, false);
 
   // Test 11: Legacy Golden Immortal+ save with Mod OFF initializes to frozen_disabled
-  const rawLegacyOff = structuredClone(createInitialGameState('旧金仙关', 1_700_000_000_000)) as unknown as Record<string, any>;
+  const rawLegacyOff = structuredClone(createInitialGameState('旧金仙关', { now: 1_700_000_000_000 })) as unknown as Record<string, any>;
   rawLegacyOff.realmIndex = 25;
   rawLegacyOff.stage = 'immortal';
   rawLegacyOff.settings.enabledMods.perfect_zhetian = false;
   delete rawLegacyOff.modConfig.installedMods.perfect_zhetian.realmFreeze;
-  const loadedLegacyOff = parseSaveJson(JSON.stringify(rawLegacyOff));
+  const loadedLegacyOff = parseSaveJson(JSON.stringify(rawLegacyOff), Date.now());
   assert.ok(loadedLegacyOff);
   assert.equal(loadedLegacyOff!.modConfig.installedMods.perfect_zhetian.realmFreeze?.status, 'frozen_disabled');
   assert.equal(toggleModPack(loadedLegacyOff!, 'perfect_zhetian', true).ok, false);
 
   // Test 12: Legacy True Immortal (index 22) save must NOT freeze early and stays toggleable
-  const rawLegacy22 = structuredClone(createInitialGameState('旧真仙', 1_700_000_000_000)) as unknown as Record<string, any>;
+  const rawLegacy22 = structuredClone(createInitialGameState('旧真仙', { now: 1_700_000_000_000 })) as unknown as Record<string, any>;
   rawLegacy22.realmIndex = 22;
   rawLegacy22.stage = 'immortal';
   rawLegacy22.settings.enabledMods.perfect_zhetian = true;
   delete rawLegacy22.modConfig.installedMods.perfect_zhetian.realmFreeze;
-  const loadedLegacy22 = parseSaveJson(JSON.stringify(rawLegacy22));
+  const loadedLegacy22 = parseSaveJson(JSON.stringify(rawLegacy22), Date.now());
   assert.ok(loadedLegacy22);
   assert.equal(loadedLegacy22!.modConfig.installedMods.perfect_zhetian.realmFreeze?.status, 'unfrozen');
   assert.equal(toggleModPack(loadedLegacy22!, 'perfect_zhetian', false).ok, true);
@@ -238,7 +238,7 @@ test('Scheme B Tests 13-14: Repeated normalization is idempotent and missing/cor
   // Test 14c: Tampering settings.enabledMods=true while persisted realmFreeze is frozen_disabled is rejected in-memory & repaired on load
   const tamperedSave = structuredClone(s) as unknown as Record<string, any>;
   tamperedSave.settings.enabledMods.perfect_zhetian = true;
-  const reloaded = parseSaveJson(JSON.stringify(tamperedSave));
+  const reloaded = parseSaveJson(JSON.stringify(tamperedSave), Date.now());
   assert.ok(reloaded);
   assert.equal(reloaded!.modConfig.installedMods.perfect_zhetian.realmFreeze?.status, 'frozen_disabled');
   assert.equal(isModEnabled(reloaded!, 'perfect_zhetian'), false);

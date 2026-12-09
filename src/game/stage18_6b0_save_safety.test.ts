@@ -118,7 +118,7 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
   });
 
   it('9.1 Normal save write/read loop preserves state and keeps SAVE_STORAGE_KEY first on empty storage', () => {
-    const s = createInitialGameState('石昊');
+    const s = createInitialGameState('石昊', { now: Date.now() });
     s.realmIndex = 5;
     s.copper = 12345;
     s.unspentAttrPoints = 18;
@@ -129,6 +129,7 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
       isSandboxMode: false,
       expectedSaveId: s.saveId,
       allowSaveIdChange: true,
+      now: Date.now(),
     });
     assert.equal(res.ok, true);
     assert.equal(mockCtx.store.keys().next().value, SAVE_STORAGE_KEY);
@@ -147,14 +148,14 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
   });
 
   it('9.2 Inspecting & reading save does NOT mutate lastSavedAt or write storage, protecting 24h offline gains', () => {
-    const s = createInitialGameState('清风剑修');
+    const s = createInitialGameState('清风剑修', { now: Date.now() });
     s.realmIndex = 3;
     s.copper = 500;
-    const savedRes = trySaveGameToStorage(s);
+    const savedRes = trySaveGameToStorage(s, { now: Date.now() });
     assert.equal(savedRes.ok, true);
 
     const rawBefore = mockCtx.store.get(SAVE_STORAGE_KEY)!;
-    const parsedBefore = parseSaveJson(rawBefore)!;
+    const parsedBefore = parseSaveJson(rawBefore, Date.now())!;
     const t0 = parsedBefore.lastSavedAt;
     const now24h = t0 + 24 * 3600 * 1000;
 
@@ -163,8 +164,8 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
     // Inspect twice + legacy loadGameFromStorage + inspectSaveBackup
     const first = inspectAndLoadSaveFromStorage(now24h);
     const second = inspectAndLoadSaveFromStorage(now24h);
-    const legacy = loadGameFromStorage();
-    const bak = inspectSaveBackup();
+    const legacy = loadGameFromStorage(Date.now());
+    const bak = inspectSaveBackup(Date.now());
 
     const writeOps = mockCtx.ops.filter(
       (o) => o.op === 'setItem' || o.op === 'removeItem' || o.op === 'clear'
@@ -185,7 +186,7 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
     const settledState = structuredClone(first.state);
     const prevCultivationXp = settledState.cultivationXp;
     const prevCopper = settledState.copper;
-    const report = calculateAndApplyOfflineProgress(settledState, first.elapsedSec);
+    const report = calculateAndApplyOfflineProgress(settledState, first.elapsedSec, { now: Date.now() });
     assert.ok(report, 'Expected non-null offline report for 24h elapsed time');
     assert.ok(
       settledState.cultivationXp > prevCultivationXp || settledState.copper > prevCopper,
@@ -197,10 +198,11 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
       gameStateInitialized: true,
       isSandboxMode: false,
       expectedSaveId: settledState.saveId,
+      now: Date.now(),
     });
     assert.equal(persistRes.ok, true);
 
-    const afterSave = inspectAndLoadSaveFromStorage();
+    const afterSave = inspectAndLoadSaveFromStorage(Date.now());
     assert.equal(afterSave.status, 'VALID');
     assert.ok(afterSave.elapsedSec < 5, 'Repeat load immediately after save must not re-settle offline time');
   });
@@ -234,7 +236,7 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
       {
         name: 'unsupported higher JSON save version',
         payload: (() => {
-          const obj = JSON.parse(serializeGameStateToJson(createInitialGameState('高版本'))) as Record<
+          const obj = JSON.parse(serializeGameStateToJson(createInitialGameState('高版本', { now: Date.now() }))) as Record<
             string,
             unknown
           >;
@@ -246,7 +248,7 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
       {
         name: 'legacy v1 migration failure (corrupted tenFiends array field during v1->v2 normalization)',
         payload: (() => {
-          const obj = JSON.parse(serializeGameStateToJson(createInitialGameState('旧版迁移异常'))) as {
+          const obj = JSON.parse(serializeGameStateToJson(createInitialGameState('旧版迁移异常', { now: Date.now() }))) as {
             version: number;
             tenFiends?: { entries?: Record<string, { discoveredClues?: unknown }> };
           };
@@ -261,7 +263,7 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
       {
         name: 'out-of-range realmIndex',
         payload: (() => {
-          const obj = JSON.parse(serializeGameStateToJson(createInitialGameState('越界'))) as Record<
+          const obj = JSON.parse(serializeGameStateToJson(createInitialGameState('越界', { now: Date.now() }))) as Record<
             string,
             unknown
           >;
@@ -287,13 +289,14 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
         0,
         `No storage writes allowed while inspecting ${c.name}`
       );
-      assert.equal(loadGameFromStorage(), null);
+      assert.equal(loadGameFromStorage(Date.now()), null);
 
-      const guardAttempt = guardedSaveGameToStorage(createInitialGameState('试图覆盖'), {
+      const guardAttempt = guardedSaveGameToStorage(createInitialGameState('试图覆盖', { now: Date.now() }), {
         loadStatus: inspected.status,
         gameStateInitialized: true,
         isSandboxMode: false,
         expectedSaveId: null,
+        now: Date.now(),
       });
       assert.equal(guardAttempt.ok, false);
       assert.equal(guardAttempt.blockedByGuard, true);
@@ -302,14 +305,14 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
   });
 
   it('9.4 Auto-save guard fuses (R2-03 fail-closed expectedSaveId included) block writes across all invalid conditions', () => {
-    const valid = createInitialGameState('守门员');
+    const valid = createInitialGameState('守门员', { now: Date.now() });
     const corruptedRaw = '{bad_json_save';
     mockCtx.store.set(SAVE_STORAGE_KEY, corruptedRaw);
 
     const guardCases: Array<{
       label: string;
       state: GameState;
-      ctx: Parameters<typeof guardedSaveGameToStorage>[1];
+      ctx: Omit<Parameters<typeof guardedSaveGameToStorage>[1], 'now'>;
     }> = [
       {
         label: 'NOT_CHECKED',
@@ -434,32 +437,32 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
     ];
 
     for (const gc of guardCases) {
-      const res = guardedSaveGameToStorage(gc.state, gc.ctx);
+      const res = guardedSaveGameToStorage(gc.state, { ...gc.ctx, now: Date.now() });
       assert.equal(res.ok, false, `Expected guard block for ${gc.label}`);
       assert.equal(res.blockedByGuard, true, `Expected blockedByGuard=true for ${gc.label}`);
       assert.equal(mockCtx.store.get(SAVE_STORAGE_KEY), corruptedRaw);
     }
 
     // Even direct trySaveGameToStorage refuses to overwrite abnormal primary by default
-    const directRes = trySaveGameToStorage(valid);
+    const directRes = trySaveGameToStorage(valid, { now: Date.now() });
     assert.equal(directRes.ok, false);
     assert.equal(mockCtx.store.get(SAVE_STORAGE_KEY), corruptedRaw);
   });
 
   it('9.5 Safe write order, backup failure abort, readback corruption failure injection, and recovery rollback', () => {
-    const s1 = createInitialGameState('韩立');
+    const s1 = createInitialGameState('韩立', { now: Date.now() });
     s1.copper = 111;
-    assert.equal(trySaveGameToStorage(s1).ok, true);
+    assert.equal(trySaveGameToStorage(s1, { now: Date.now() }).ok, true);
     const rawS1 = mockCtx.store.get(SAVE_STORAGE_KEY)!;
 
     const s2 = structuredClone(s1);
     s2.copper = 222;
-    const res2 = trySaveGameToStorage(s2);
+    const res2 = trySaveGameToStorage(s2, { now: Date.now() });
     assert.equal(res2.ok, true);
     assert.equal(res2.backupUpdated, true);
     const rawS2 = mockCtx.store.get(SAVE_STORAGE_KEY)!;
     assert.equal(mockCtx.store.get(SAVE_BACKUP_STORAGE_KEY), rawS1, 'Backup must hold prior valid save S1');
-    assert.equal(parseSaveJson(rawS2)?.copper, 222);
+    assert.equal(parseSaveJson(rawS2, Date.now())?.copper, 222);
 
     // 1) Simulate backup write failure: primary overwrite MUST abort and stay untouched
     const failingBackupMock = createMockLocalStorage({
@@ -475,7 +478,7 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
 
     const s3 = structuredClone(s2);
     s3.copper = 333;
-    const abortRes = trySaveGameToStorage(s3);
+    const abortRes = trySaveGameToStorage(s3, { now: Date.now() });
     assert.equal(abortRes.ok, false);
     assert.equal(failingBackupMock.store.get(SAVE_STORAGE_KEY), rawS2);
     assert.equal(failingBackupMock.store.get(SAVE_BACKUP_STORAGE_KEY), rawS1);
@@ -491,7 +494,7 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
       writable: true,
       value: corruptBakReadbackMock.storage,
     });
-    assert.equal(trySaveGameToStorage(s3).ok, false);
+    assert.equal(trySaveGameToStorage(s3, { now: Date.now() }).ok, false);
     assert.equal(corruptBakReadbackMock.store.get(SAVE_STORAGE_KEY), rawS2, 'Primary untouched on backup readback error');
 
     // 3) R2-06 (8.2): Primary readback corruption rolls back primary to rawS2 cleanly
@@ -505,11 +508,11 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
       writable: true,
       value: corruptPrimReadbackMock.storage,
     });
-    const primCorruptRes = trySaveGameToStorage(s3);
+    const primCorruptRes = trySaveGameToStorage(s3, { now: Date.now() });
     assert.equal(primCorruptRes.ok, false);
     assert.equal(corruptPrimReadbackMock.store.get(SAVE_BACKUP_STORAGE_KEY), rawS2);
     // Note rollback attempted on SAVE_STORAGE_KEY (under corruptReadbackOnKeys mock, recovery key still holds S2)
-    assert.equal(inspectSaveBackup().valid, true);
+    assert.equal(inspectSaveBackup(Date.now()).valid, true);
 
     // 4) R2-06 (8.2): Recovery readback failure rolls back SAVE_STORAGE_KEY to prior state
     const corruptRecReadbackMock = createMockLocalStorage({
@@ -522,7 +525,7 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
       writable: true,
       value: corruptRecReadbackMock.storage,
     });
-    const badReadbackRec = recoverSaveFromBackup();
+    const badReadbackRec = recoverSaveFromBackup(Date.now());
     assert.equal(badReadbackRec.ok, false);
     assert.equal(corruptRecReadbackMock.store.get(SAVE_BACKUP_STORAGE_KEY), rawS1);
 
@@ -533,11 +536,11 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
       value: mockCtx.storage,
     });
     mockCtx.store.delete(SAVE_STORAGE_KEY);
-    const missingPrim = inspectAndLoadSaveFromStorage();
+    const missingPrim = inspectAndLoadSaveFromStorage(Date.now());
     assert.equal(missingPrim.status, 'RECOVERY_REQUIRED');
     assert.equal(missingPrim.backup.valid, true);
 
-    const rec1 = recoverSaveFromBackup();
+    const rec1 = recoverSaveFromBackup(Date.now());
     assert.equal(rec1.ok, true);
     if (rec1.ok) {
       assert.equal(rec1.state.playerName, '韩立');
@@ -545,24 +548,24 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
     }
 
     mockCtx.store.set(SAVE_STORAGE_KEY, 'CORRUPTED_BY_POWER_LOSS');
-    const rec2 = recoverSaveFromBackup();
+    const rec2 = recoverSaveFromBackup(Date.now());
     assert.equal(rec2.ok, true);
     assert.equal(mockCtx.store.get(SAVE_PRE_RECOVERY_BACKUP_KEY), 'CORRUPTED_BY_POWER_LOSS');
-    assert.equal(inspectAndLoadSaveFromStorage().status, 'VALID');
-    assert.equal(recoverSaveFromBackup().ok, true);
+    assert.equal(inspectAndLoadSaveFromStorage(Date.now()).status, 'VALID');
+    assert.equal(recoverSaveFromBackup(Date.now()).ok, true);
 
     mockCtx.store.set(SAVE_BACKUP_STORAGE_KEY, 'BROKEN_BACKUP');
-    assert.equal(recoverSaveFromBackup().ok, false);
-    assert.equal(inspectAndLoadSaveFromStorage().status, 'VALID');
+    assert.equal(recoverSaveFromBackup(Date.now()).ok, false);
+    assert.equal(inspectAndLoadSaveFromStorage(Date.now()).status, 'VALID');
   });
 
   it('9.6 DEV_BACKUP_STORAGE_KEY sandbox isolation & R2-04 strict cipher reuse validation', () => {
-    const sA = createInitialGameState('正式角色A');
+    const sA = createInitialGameState('正式角色A', { now: Date.now() });
     sA.copper = 888;
-    const sB = createInitialGameState('正式角色B');
+    const sB = createInitialGameState('正式角色B', { now: Date.now() });
     sB.copper = 999;
 
-    assert.equal(trySaveGameToStorage(sA).ok, true);
+    assert.equal(trySaveGameToStorage(sA, { now: Date.now() }).ok, true);
     const formalRaw = mockCtx.store.get(SAVE_STORAGE_KEY)!;
 
     // 1) Write & valid reuse for same saveId
@@ -655,7 +658,7 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
     mockCtx.store.set(DEV_BACKUP_STORAGE_KEY, '{"arbitrary":"invalid_object"}');
     assert.equal(saveSandboxBackup(sA).ok, false);
     assert.equal(restoreSandboxBackup(), null);
-    assert.equal(inspectAndLoadSaveFromStorage().status, 'VALID');
+    assert.equal(inspectAndLoadSaveFromStorage(Date.now()).status, 'VALID');
 
     // 10) Legacy plaintext valid backup still supported safely
     clearSandboxBackup();
@@ -666,15 +669,15 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
   });
 
   it('R2-01 Protected reset transaction: protect-before-replace, rollback on failure, abandon corrupted snapshot & crash recovery', () => {
-    const oldSave = createInitialGameState('旧角色');
+    const oldSave = createInitialGameState('旧角色', { now: Date.now() });
     oldSave.realmIndex = 8;
     oldSave.copper = 9999;
-    assert.equal(trySaveGameToStorage(oldSave).ok, true);
+    assert.equal(trySaveGameToStorage(oldSave, { now: Date.now() }).ok, true);
     const oldPrimaryRaw = mockCtx.store.get(SAVE_STORAGE_KEY)!;
 
     const oldSave2 = structuredClone(oldSave);
     oldSave2.copper = 10500;
-    assert.equal(trySaveGameToStorage(oldSave2).ok, true);
+    assert.equal(trySaveGameToStorage(oldSave2, { now: Date.now() }).ok, true);
     const oldPrimaryRaw2 = mockCtx.store.get(SAVE_STORAGE_KEY)!;
     const oldBackupRaw = mockCtx.store.get(SAVE_BACKUP_STORAGE_KEY)!;
 
@@ -689,7 +692,7 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
       writable: true,
       value: failSnapMock.storage,
     });
-    const txSnapFail = performProtectedResetTransaction({ newPlayerName: '新角色', mode: 'normal_reset' });
+    const txSnapFail = performProtectedResetTransaction({  newPlayerName: '新角色', mode: 'normal_reset', now: Date.now() });
     assert.equal(txSnapFail.ok, false);
     if (!txSnapFail.ok) assert.equal(txSnapFail.oldSavePreserved, true);
     assert.equal(failSnapMock.store.get(SAVE_STORAGE_KEY), oldPrimaryRaw2);
@@ -706,7 +709,7 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
       writable: true,
       value: corruptSnapMock.storage,
     });
-    const txSnapCorrupt = performProtectedResetTransaction({ newPlayerName: '新角色', mode: 'normal_reset' });
+    const txSnapCorrupt = performProtectedResetTransaction({  newPlayerName: '新角色', mode: 'normal_reset', now: Date.now() });
     assert.equal(txSnapCorrupt.ok, false);
     assert.equal(corruptSnapCorruptOrCheck(corruptSnapMock.store), true);
     assert.equal(corruptSnapMock.store.get(SAVE_STORAGE_KEY), oldPrimaryRaw2);
@@ -727,12 +730,12 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
       writable: true,
       value: failNewPrimMock.storage,
     });
-    const txPrimFail = performProtectedResetTransaction({ newPlayerName: '失败新档', mode: 'normal_reset' });
+    const txPrimFail = performProtectedResetTransaction({  newPlayerName: '失败新档', mode: 'normal_reset', now: Date.now() });
     assert.equal(txPrimFail.ok, false);
     if (!txPrimFail.ok) assert.equal(txPrimFail.oldSavePreserved, true);
     assert.equal(failNewPrimMock.store.get(SAVE_STORAGE_KEY), oldPrimaryRaw2);
     assert.equal(failNewPrimMock.store.get(SAVE_BACKUP_STORAGE_KEY), oldBackupRaw);
-    assert.equal(parseSaveJson(failNewPrimMock.store.get(SAVE_PRE_RECOVERY_BACKUP_KEY)!)?.copper, 10500);
+    assert.equal(parseSaveJson(failNewPrimMock.store.get(SAVE_PRE_RECOVERY_BACKUP_KEY)!, Date.now())?.copper, 10500);
 
     // 4) Auto-save & re-entrant reset transaction blocked during active transaction
     Object.defineProperty(globalThis, 'localStorage', {
@@ -750,10 +753,12 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
             gameStateInitialized: true,
             isSandboxMode: false,
             expectedSaveId: oldSave2.saveId,
+            now: Date.now(),
           });
           nestedResetResult = performProtectedResetTransaction({
             newPlayerName: '重复触发',
             mode: 'normal_reset',
+            now: Date.now(),
           });
         }
       },
@@ -765,13 +770,13 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
       writable: true,
       value: racingMock.storage,
     });
-    const txRaceWin = performProtectedResetTransaction({ newPlayerName: '无双新档', mode: 'normal_reset' });
+    const txRaceWin = performProtectedResetTransaction({  newPlayerName: '无双新档', mode: 'normal_reset', now: Date.now() });
     assert.equal(txRaceWin.ok, true);
     assert.ok(nestedAutoSaveResult && (nestedAutoSaveResult as { ok: boolean }).ok === false);
     assert.equal((nestedAutoSaveResult as { blockedByGuard?: boolean }).blockedByGuard, true);
     assert.ok(nestedResetResult && (nestedResetResult as { ok: boolean }).ok === false);
     assert.equal(racingMock.store.get(SAVE_RESET_TX_KEY), undefined);
-    assert.equal(inspectAndLoadSaveFromStorage().state?.playerName, '无双新档');
+    assert.equal(inspectAndLoadSaveFromStorage(Date.now()).state?.playerName, '无双新档');
 
     // 5) abandon_corrupted preserves FULL (>2000 chars) corrupted payload in SAVE_PRE_RECOVERY_BACKUP_KEY
     Object.defineProperty(globalThis, 'localStorage', {
@@ -787,6 +792,7 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
     const txAbandon = performProtectedResetTransaction({
       newPlayerName: '重铸新档',
       mode: 'abandon_corrupted',
+      now: Date.now(),
     });
     assert.equal(txAbandon.ok, true);
     if (txAbandon.ok) assert.equal(txAbandon.preservedCorruptedSnapshot, true);
@@ -796,7 +802,7 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
       'Full un-truncated corrupted payload (>2500 chars) must be preserved in SAVE_PRE_RECOVERY_BACKUP_KEY'
     );
     assert.equal(mockCtx.store.get(SAVE_RESET_BACKUP_ARCHIVE_KEY), oldPrimaryRaw);
-    assert.equal(inspectAndLoadSaveFromStorage().state?.playerName, '重铸新档');
+    assert.equal(inspectAndLoadSaveFromStorage(Date.now()).state?.playerName, '重铸新档');
 
     // 6) Mid-transaction interrupted crash/refresh startup detection & recovery
     mockCtx.store.clear();
@@ -816,16 +822,16 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
       })
     );
 
-    const crashedInspect = inspectAndLoadSaveFromStorage();
+    const crashedInspect = inspectAndLoadSaveFromStorage(Date.now());
     assert.equal(crashedInspect.status, 'RECOVERY_REQUIRED');
     assert.equal(crashedInspect.backup.valid, true);
     assert.equal(crashedInspect.interruptedResetTx?.phase, 'SNAPSHOT_READY');
 
-    const recoveredFromTx = recoverSaveFromBackup();
+    const recoveredFromTx = recoverSaveFromBackup(Date.now());
     assert.equal(recoveredFromTx.ok, true);
     assert.equal(mockCtx.store.get(SAVE_RESET_TX_KEY), undefined);
-    assert.equal(inspectAndLoadSaveFromStorage().status, 'VALID');
-    assert.equal(inspectAndLoadSaveFromStorage().state?.copper, 10500);
+    assert.equal(inspectAndLoadSaveFromStorage(Date.now()).status, 'VALID');
+    assert.equal(inspectAndLoadSaveFromStorage(Date.now()).state?.copper, 10500);
   });
 
   it('R2-02 & R2-05 React UI wiring: TitleScreen abnormal lock, Enter/Space alignment, full export info, and ProgressionViews manual save', () => {
@@ -912,7 +918,7 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
     assert.equal(htmlUnsupported.includes('复制原始数据备份'), false);
 
     // 4) Render ProgressionViews settings tab: verifies manual save control renders cleanly
-    const sSettings = createInitialGameState('设置测试');
+    const sSettings = createInitialGameState('设置测试', { now: Date.now() });
     const htmlSettings = renderToStaticMarkup(
       React.createElement(ProgressionViews, {
         tab: 'settings',
@@ -938,7 +944,7 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
     assert.equal(htmlSettings.includes('立即保存'), true);
 
     // 5) R2-02: Imported older save returns fresh updatedLastSavedAt > old timestamp & resists state rollback
-    const oldExportState = createInitialGameState('导入角色');
+    const oldExportState = createInitialGameState('导入角色', { now: Date.now() });
     oldExportState.lastSavedAt = Date.now() - 72 * 3600 * 1000;
     const importRes = guardedSaveGameToStorage(oldExportState, {
       loadStatus: 'VALID',
@@ -946,6 +952,7 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
       isSandboxMode: false,
       expectedSaveId: oldExportState.saveId,
       allowSaveIdChange: true,
+      now: Date.now(),
     });
     assert.equal(importRes.ok, true);
     if (importRes.ok) {
@@ -959,7 +966,7 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
   });
 
   it('System regression: Pet BigInt, Mod freeze, Boss cooldowns, DaoTree, and Quests survive backup/recovery intact', () => {
-    const s = createInitialGameState('荒天帝');
+    const s = createInitialGameState('荒天帝', { now: Date.now() });
     s.realmIndex = 12;
     toggleModPack(s, 'perfect_zhetian', true);
     s.modConfig!.installedMods.perfect_zhetian.realmFreeze = {
@@ -981,9 +988,9 @@ describe('Stage 18.6-B0 + R2: Single-Save Safety Hardening & Regression Suite', 
       s.quests['q_main_1_first_weapon'].status = 'claimed';
     }
 
-    assert.equal(trySaveGameToStorage(s).ok, true);
+    assert.equal(trySaveGameToStorage(s, { now: Date.now() }).ok, true);
     mockCtx.store.delete(SAVE_STORAGE_KEY);
-    const recovered = recoverSaveFromBackup();
+    const recovered = recoverSaveFromBackup(Date.now());
     assert.equal(recovered.ok, true);
     if (recovered.ok) {
       assert.equal(recovered.state.pets.owned.pet_bamboo_hound?.xp, 1234567890123456789n);

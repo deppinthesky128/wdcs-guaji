@@ -93,7 +93,8 @@ export function getRealmDisplayNameForLeaderboard(realmIndex: number): string {
  */
 export function syncLeaderboardPeakCombatPower(
   state: GameState,
-  derivedCombatPower?: number
+  derivedCombatPower?: number,
+  _now?: number
 ): number {
   const currentPower =
     typeof derivedCombatPower === 'number'
@@ -310,8 +311,11 @@ export function buildLeaderboardSubmission(
 
 export function getLeaderboardCooldownRemainingSec(
   state: GameState,
-  now = Date.now()
+  now: number
 ): number {
+  if (typeof now !== 'number' || !Number.isFinite(now) || now <= 0) {
+    return 0;
+  }
   const lastAt = state.leaderboard?.lastSubmittedAt;
   if (typeof lastAt !== 'number' || !Number.isFinite(lastAt) || lastAt <= 0) {
     return 0;

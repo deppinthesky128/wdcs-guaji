@@ -311,7 +311,7 @@ test('R1-02 & R1-03: Unified MAX_SAFE_INTEGER level domain, >1e9 reachability, f
 
   // 2) Verify Decision 2: 1e9 clamp removed -> MAX_COMPUTABLE_PET_LEVEL === Number.MAX_SAFE_INTEGER
   assert.equal(MAX_COMPUTABLE_PET_LEVEL, Number.MAX_SAFE_INTEGER);
-  const sHighPlayer = createInitialGameState('R1_Over1e9', 1_700_000_000_000);
+  const sHighPlayer = createInitialGameState('R1_Over1e9', { now: 1_700_000_000_000 });
   sHighPlayer.level = after200.nextLevel; // 1,074,132,800
   assert.equal(getPlayerPetMaxLevel(sHighPlayer), 1_074_132_800);
 
@@ -330,7 +330,7 @@ test('R1-02 & R1-03: Unified MAX_SAFE_INTEGER level domain, >1e9 reachability, f
       },
     },
   });
-  const parsedOver = parseSaveJson(rawOver1e9);
+  const parsedOver = parseSaveJson(rawOver1e9, Date.now());
   assert.ok(parsedOver);
   assert.equal(parsedOver.pets.owned.pet_flame_qilin.level, 1_500_000_000);
   assert.equal(getPetXpBigInt(parsedOver.pets.owned.pet_flame_qilin), 12345n);
@@ -357,7 +357,7 @@ test('R1-02 & R1-03: Unified MAX_SAFE_INTEGER level domain, >1e9 reachability, f
       },
     },
   });
-  const parsedExceeds = parseSaveJson(rawExceedsPlayer);
+  const parsedExceeds = parseSaveJson(rawExceedsPlayer, Date.now());
   assert.ok(parsedExceeds);
   assert.equal(parsedExceeds.pets.owned.pet_bamboo_hound.level, 500_000_000);
   assert.equal(
@@ -381,7 +381,7 @@ test('R1-02 & R1-03: Unified MAX_SAFE_INTEGER level domain, >1e9 reachability, f
       },
     },
   });
-  const parsedDomain = parseSaveJson(rawDomainOverflow);
+  const parsedDomain = parseSaveJson(rawDomainOverflow, Date.now());
   assert.ok(parsedDomain);
   assert.equal(parsedDomain.pets.owned.pet_iron_ape.level, Number.MAX_SAFE_INTEGER);
   assert.ok(getPetXpAnomalyLog().some((e) => e.strategy === 'level_domain_overflow'));
@@ -395,7 +395,7 @@ test('R1-02 & R1-03: Unified MAX_SAFE_INTEGER level domain, >1e9 reachability, f
   // 1) Without browser localStorage in Node, B0 fails closed with 'localStorage_unavailable'.
   // 2) With scoped in-memory localStorage mock restored in finally, unsanitized pet level > MAX_SAFE_INTEGER is rejected
   //    with 'pet_level_exceeds_max_safe_domain', and a valid pet save writes cleanly without weakening B0 security.
-  const unsanitizedSaveState = createInitialGameState('R1_FailClosed', 1_700_000_000_000);
+  const unsanitizedSaveState = createInitialGameState('R1_FailClosed', { now: 1_700_000_000_000 });
   unsanitizedSaveState.pets.owned.pet_bamboo_hound = {
     id: 'pet_bamboo_hound',
     level: 1e18,
@@ -404,7 +404,7 @@ test('R1-02 & R1-03: Unified MAX_SAFE_INTEGER level domain, >1e9 reachability, f
   };
   const prevStorageDesc = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
   if (!prevStorageDesc) {
-    const noStorageRes = trySaveGameToStorage(unsanitizedSaveState);
+    const noStorageRes = trySaveGameToStorage(unsanitizedSaveState, { now: Date.now() });
     assert.equal(noStorageRes.ok, false);
     if (!noStorageRes.ok) {
       assert.equal(noStorageRes.reason, 'localStorage_unavailable');
@@ -437,19 +437,19 @@ test('R1-02 & R1-03: Unified MAX_SAFE_INTEGER level domain, >1e9 reachability, f
     writable: true,
   });
   try {
-    const failClosedRes = trySaveGameToStorage(unsanitizedSaveState);
+    const failClosedRes = trySaveGameToStorage(unsanitizedSaveState, { now: Date.now() });
     assert.equal(failClosedRes.ok, false);
     if (!failClosedRes.ok) {
       assert.equal(failClosedRes.reason, 'pet_level_exceeds_max_safe_domain');
     }
-    const validSaveState = createInitialGameState('R1_ValidPetSave', 1_700_000_000_000);
+    const validSaveState = createInitialGameState('R1_ValidPetSave', { now: 1_700_000_000_000 });
     validSaveState.pets.owned.pet_bamboo_hound = {
       id: 'pet_bamboo_hound',
       level: 50,
       xp: 0n,
       stageTier: 1,
     };
-    const validRes = trySaveGameToStorage(validSaveState);
+    const validRes = trySaveGameToStorage(validSaveState, { now: Date.now() });
     assert.equal(validRes.ok, true);
   } finally {
     if (prevStorageDesc) {
@@ -460,7 +460,7 @@ test('R1-02 & R1-03: Unified MAX_SAFE_INTEGER level domain, >1e9 reachability, f
   }
 
   // 6) R1-03 boundary tests within valid domain (pet == player, pet > player, catchup conservation & idempotency)
-  const eqState = createInitialGameState('R1_EqCap', 1_700_000_000_000);
+  const eqState = createInitialGameState('R1_EqCap', { now: 1_700_000_000_000 });
   eqState.level = 250;
   eqState.pets.owned.pet_bamboo_hound = { id: 'pet_bamboo_hound', level: 250, xp: 888888n, stageTier: 1 };
   eqState.pets.activePetId = 'pet_bamboo_hound';
@@ -469,7 +469,7 @@ test('R1-02 & R1-03: Unified MAX_SAFE_INTEGER level domain, >1e9 reachability, f
   assert.equal(eqState.pets.owned.pet_bamboo_hound.level, 250);
   assert.equal(getPetXpBigInt(eqState.pets.owned.pet_bamboo_hound), 888888n);
 
-  const gtState = createInitialGameState('R1_GtCap', 1_700_000_000_000);
+  const gtState = createInitialGameState('R1_GtCap', { now: 1_700_000_000_000 });
   gtState.level = 120;
   gtState.pets.owned.pet_iron_ape = { id: 'pet_iron_ape', level: 250, xp: 4242n, stageTier: 2 };
   const totalBeforeGt = xpBetweenPetLevelsBigInt(120, 250) + 4242n;
@@ -498,7 +498,7 @@ test('R1-04: Measure implemented Option A vs candidate algorithms performance & 
   for (let i = 0; i < 500; i++) solvePetLevelUpBigInt(1, xp417m, BigInt(i), 41_700_000);
   const ms417Bin = (performance.now() - t417_0) / 500;
 
-  const pState = createInitialGameState('R1_Perf3', 1_700_000_000_000);
+  const pState = createInitialGameState('R1_Perf3', { now: 1_700_000_000_000 });
   pState.level = 41_700_000;
   const iters3 = 200;
   const t3_0 = performance.now();
@@ -568,8 +568,8 @@ test('R1-04: Measure implemented Option A vs candidate algorithms performance & 
 
 test('R1-05: R23-R29 stage attribution errata (B-3-4) & online/offline parity non-regression', () => {
   // Confirm online vs offline uses same grantPlayerXp + grantActivePetXp rules on baseline
-  const sOn = createInitialGameState('R1_ParityOn', 1_700_000_000_000);
-  const sOff = createInitialGameState('R1_ParityOff', 1_700_000_000_000);
+  const sOn = createInitialGameState('R1_ParityOn', { now: 1_700_000_000_000 });
+  const sOff = createInitialGameState('R1_ParityOff', { now: 1_700_000_000_000 });
   for (const s of [sOn, sOff]) {
     s.stage = 'immortal';
     s.level = 99;
@@ -586,13 +586,13 @@ test('R1-05: R23-R29 stage attribution errata (B-3-4) & online/offline parity no
     s.pets.activePetId = 'pet_flame_qilin';
   }
   assert.equal(startCombatActivity(sOff, 'crimson_mountain', 'crimson_beast', false).ok, true);
-  const rep = calculateAndApplyOfflineProgress(sOff, 10, createSeededRng(7));
+  const rep = calculateAndApplyOfflineProgress(sOff, 10, { now: Date.now(), rng: createSeededRng(7) });
   assert.ok(rep && rep.kills >= 1);
   assert.equal(startCombatActivity(sOn, 'crimson_mountain', 'crimson_beast', false).ok, true);
   let won = 0;
   const rngOn = createSeededRng(7);
   while (won < rep.kills) {
-    const ev = advanceGame(sOn, 0.2, 1, rngOn);
+    const ev = advanceGame(sOn, 0.2, { now: Date.now(), speedMultiplier: 1, rng: rngOn });
     if (ev.killed) won++;
     if (sOn.activity.type !== 'combat' && won < rep.kills) {
       startCombatActivity(sOn, 'crimson_mountain', 'crimson_beast', false);
@@ -621,7 +621,7 @@ test('R1-05: R23-R29 stage attribution errata (B-3-4) & online/offline parity no
   for (const sp of sims) {
     const m = MONSTERS[sp.bossId];
     assert.ok(m);
-    const s = createInitialGameState(`R1Sim_${sp.bossId}`, 1_700_000_000_000);
+    const s = createInitialGameState(`R1Sim_${sp.bossId}`, { now: 1_700_000_000_000 });
     s.level = sp.playerCap;
     s.pets.owned.pet_bamboo_hound = { id: 'pet_bamboo_hound', level: 1, xp: 0n, stageTier: 1 };
     s.pets.activePetId = 'pet_bamboo_hound';

@@ -47,6 +47,7 @@ import {
   grantWarMeritAndContribution,
   MIN_WAR_MORALE,
 } from './warResourceSystems';
+import { checkGlobalStateMutationAllowed } from './volume12System';
 
 // =========================================================================
 // 1. State Lifecycle (Mod-Scoped Bucket Compatible)
@@ -228,6 +229,10 @@ export function enterBorderWar(
   state: GameState,
   now = Date.now()
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '进入界域大战', now);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   const check = checkBorderWarEntry(state);
   if (!check.eligible) {
     const missing = check.checks.find((c) => !c.met);
@@ -271,6 +276,10 @@ export function advanceWarChapter(
   state: GameState,
   now = Date.now()
 ): { ok: boolean; chapter: WarChapterId; message: string; volume8PreludeUnlocked?: boolean } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '推进界域大战章节', now);
+  if (!writeGate.allowed) {
+    return { ok: false, chapter: state.borderWar?.currentChapter ?? 1, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, chapter: 1, message: '请先启用《完美世界 × 遮天》独立 Mod。' };
   }
@@ -418,6 +427,10 @@ export function executeWarMission(
   message: string;
   safetyNote?: string;
 } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '执行界域战役任务', now);
+  if (!writeGate.allowed) {
+    return { ok: false, won: false, rating: 'C', meritGained: 0, contributionGained: 0, moraleDelta: 0, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return {
       ok: false,
@@ -705,6 +718,10 @@ export function performWarRecoveryAction(
   action: 'rally_garrison' | 'emergency_supplies' | 'field_triage',
   now = Date.now()
 ): { ok: boolean; morale: number; warSupplies: number; battlefieldStatus: WarBattlefieldStatus; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '执行战线整备', now);
+  if (!writeGate.allowed) {
+    return { ok: false, morale: 0, warSupplies: 0, battlefieldStatus: 'critical', message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return {
       ok: false,
@@ -767,6 +784,10 @@ export function repairWarFormation(
   formationId: string,
   now = Date.now()
 ): { ok: boolean; formationIntegrity: number; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '修复战线大阵', now);
+  if (!writeGate.allowed) {
+    return { ok: false, formationIntegrity: 0, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, formationIntegrity: 0, message: '请先启用《完美世界 × 遮天》独立 Mod。' };
   }
@@ -841,6 +862,10 @@ export function respondToWarCrisis(
   choiceId: string,
   now = Date.now()
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '应对战场危机', now);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, message: '请先启用《完美世界 × 遮天》独立 Mod。' };
   }
@@ -882,6 +907,10 @@ export function advanceSinProvinceEvent(
   preservesCanonDestiny: true;
   replacesShiHao: false;
 } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '推进罪州战事', now);
+  if (!writeGate.allowed) {
+    return { ok: false, step: 0, message: writeGate.reason ?? '当前存档已进入全局只读状态。', preservesCanonDestiny: true, replacesShiHao: false };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, step: 0, message: '请先启用《完美世界 × 遮天》独立 Mod。', preservesCanonDestiny: true, replacesShiHao: false };
   }
@@ -933,6 +962,10 @@ export function advanceWarLegendArc(
   arcId: string,
   now = Date.now()
 ): { ok: boolean; stage: number; message: string; preservesCanonDestiny: true } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '推进传记线', now);
+  if (!writeGate.allowed) {
+    return { ok: false, stage: 0, message: writeGate.reason ?? '当前存档已进入全局只读状态。', preservesCanonDestiny: true };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, stage: 0, message: '请先启用《完美世界 × 遮天》独立 Mod。', preservesCanonDestiny: true };
   }
@@ -995,6 +1028,10 @@ export function confirmImmortalKingTrueIdentity(
   message: string;
   pressureEncounter?: AuraPressureEncounter;
 } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '印证不朽之王真名', now);
+  if (!writeGate.allowed) {
+    return { ok: false, trueCharacterId: IMMORTAL_KING_TRUE_PROFILES[king].trueCharacterId, trueIdentityRevealed: false, challengeable: false, attackable: false, farmable: false, showCombatPanel: false, replacesCanonHero: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   const profile = IMMORTAL_KING_TRUE_PROFILES[king];
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return {
@@ -1092,6 +1129,10 @@ export function runImmortalKingImprintTrial(
   meritGained: number;
   message: string;
 } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '挑战不朽之王战争印记试炼', now);
+  if (!writeGate.allowed) {
+    return { ok: false, survived: false, imprintId, isIncompleteHistoricalProjection: true, isTrueSovereign: false, dropsCompleteKingArtifact: false, meritGained: 0, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   const trial = IMMORTAL_KING_WAR_IMPRINT_TRIALS[imprintId];
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return {
@@ -1201,6 +1242,10 @@ export function purchaseWarExchangeItem(
   state: GameState,
   shopItemId: string
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '兑换战争军功物资');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, message: '请先启用《完美世界 × 遮天》独立 Mod。' };
   }

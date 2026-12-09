@@ -25,7 +25,12 @@ import {
 } from './skillSystem';
 import { computeDerivedStats } from './statsSystem';
 import { isV11Map, settleV11CorruptionExposure } from './v11CorruptionSystem';
-import { isV12Map, settleV12CorruptionExposure } from './volume12System';
+import {
+  checkGlobalSaveWriteAccess,
+  isV12Map,
+  isValidNowTimestamp,
+  settleV12CorruptionExposure,
+} from './volume12System';
 
 export interface TickEvents {
   playerHit: boolean;
@@ -33,6 +38,37 @@ export interface TickEvents {
   killed: boolean;
   gathered: boolean;
   crafted: boolean;
+  terminalTriggered: boolean;
+  terminalTransitionedThisTick: boolean;
+}
+
+function getEngineStateNow(state: GameState): number {
+  const candidates = [
+    state.lastSavedAt,
+    state.createdAt,
+    state.volume12?.v12CorruptionLastSettledAt,
+    state.volume12?.enteredAt,
+  ];
+  let best = 0;
+  for (const c of candidates) {
+    if (isValidNowTimestamp(c) && c > best) best = c;
+  }
+  return best > 0 ? best : 1_700_000_000_000;
+}
+
+function makeIdleTickEvents(state?: GameState, terminalTriggeredOverride?: boolean): TickEvents {
+  const defaultLocked = Boolean(
+    state?.volume12?.endingLocked && state?.volume12?.endingReached !== 'shatter_origin'
+  );
+  return {
+    playerHit: false,
+    monsterHit: false,
+    killed: false,
+    gathered: false,
+    crafted: false,
+    terminalTriggered: terminalTriggeredOverride ?? defaultLocked,
+    terminalTransitionedThisTick: false,
+  };
 }
 
 function isActiveBossCombat(state: GameState): boolean {
@@ -55,8 +91,14 @@ function clearBossCombatPhaseResidue(state: GameState): void {
 
 export function startGatheringActivity(
   state: GameState,
-  actionId: string
+  actionId: string,
+  now?: number
 ): { ok: boolean; reason?: string } {
+  const effectiveNow = now !== undefined ? now : getEngineStateNow(state);
+  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '开始采集');
+  if (!writeGate.allowed) {
+    return { ok: false, reason: writeGate.reason };
+  }
   const action = GATHERING_ACTIONS.find((a) => a.id === actionId);
   if (!action) return { ok: false, reason: '采集项目不存在。' };
   if (action.modId && !isModEnabled(state, action.modId)) {
@@ -94,8 +136,14 @@ export function startGatheringActivity(
 
 export function startCraftingActivity(
   state: GameState,
-  recipeId: string
+  recipeId: string,
+  now?: number
 ): { ok: boolean; reason?: string } {
+  const effectiveNow = now !== undefined ? now : getEngineStateNow(state);
+  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '开始炼制');
+  if (!writeGate.allowed) {
+    return { ok: false, reason: writeGate.reason };
+  }
   const recipe = CRAFTING_RECIPES.find((r) => r.id === recipeId);
   if (!recipe) return { ok: false, reason: '配方不存在。' };
   if (recipe.modId && !isModEnabled(state, recipe.modId)) {
@@ -137,7 +185,11 @@ export function startCraftingActivity(
   return { ok: true };
 }
 
-export function startCultivatingActivity(state: GameState): void {
+export function startCultivatingActivity(state: GameState, now?: number): void {
+  const effectiveNow = now !== undefined ? now : getEngineStateNow(state);
+  if (!checkGlobalSaveWriteAccess(state, effectiveNow, '闭关修炼').allowed) {
+    return;
+  }
   if (state.activity.type === 'combat' || state.combat.bossPhaseState) {
     clearBossCombatPhaseResidue(state);
     state.combat.activeMonsterId = null;
@@ -158,8 +210,14 @@ export function startCultivatingActivity(state: GameState): void {
 
 export function startImmortalBranchTraining(
   state: GameState,
-  mode: 'qiBreathingTrain' | 'fiveElementsTrain'
+  mode: 'qiBreathingTrain' | 'fiveElementsTrain',
+  now?: number
 ): { ok: boolean; reason?: string } {
+  const effectiveNow = now !== undefined ? now : getEngineStateNow(state);
+  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '仙道专修');
+  if (!writeGate.allowed) {
+    return { ok: false, reason: writeGate.reason };
+  }
   if (state.stage !== 'immortal') {
     return { ok: false, reason: '需先破武入道踏入修仙阶段，方可挂机修炼仙道秘法。' };
   }
@@ -178,7 +236,11 @@ export function startImmortalBranchTraining(
   return { ok: true };
 }
 
-export function stopActivity(state: GameState): void {
+export function stopActivity(state: GameState, now?: number): void {
+  const effectiveNow = now !== undefined ? now : getEngineStateNow(state);
+  if (!checkGlobalSaveWriteAccess(state, effectiveNow, '变更挂机状态').allowed) {
+    return;
+  }
   const wasBossCombat = isActiveBossCombat(state);
   state.activity = { type: 'idle' };
   state.combat.activeMonsterId = null;
@@ -200,36 +262,50 @@ export const GAME_SPEED_OPTIONS = [1, 2, 5, 10] as const;
 export function advanceGame(
   state: GameState,
   rawDt: number,
-  speedMultiplier = 1,
-  rng: () => number = Math.random
+  options: {
+    now: number;
+    speedMultiplier?: number;
+    rng?: () => number;
+  }
 ): TickEvents {
+  if (!options || !isValidNowTimestamp(options.now)) {
+    return makeIdleTickEvents(state);
+  }
+  const writeGate = checkGlobalSaveWriteAccess(state, options.now, '引擎步进');
+  if (!writeGate.allowed) {
+    return makeIdleTickEvents(state, true);
+  }
+
+  const speedMultiplier = options.speedMultiplier ?? 1;
+  const rng = options.rng ?? Math.random;
   const clampedRealDt = Math.max(0, Math.min(rawDt, 0.5));
   const safeSpeed = Math.max(1, Math.min(10, speedMultiplier));
   let remaining = clampedRealDt * safeSpeed;
   const maxStep = 0.2;
 
-  const agg: TickEvents = {
-    playerHit: false,
-    monsterHit: false,
-    killed: false,
-    gathered: false,
-    crafted: false,
-  };
+  const agg: TickEvents = makeIdleTickEvents(state, false);
 
   while (remaining > 0.0001) {
     const step = Math.min(remaining, maxStep);
     remaining -= step;
-    const ev = tickGame(state, step, rng);
+    const ev = tickGame(state, step, { now: options.now, rng });
     if (ev.playerHit) agg.playerHit = true;
     if (ev.monsterHit) agg.monsterHit = true;
     if (ev.killed) agg.killed = true;
     if (ev.gathered) agg.gathered = true;
     if (ev.crafted) agg.crafted = true;
+    if (ev.terminalTriggered) {
+      agg.terminalTriggered = true;
+      if (ev.terminalTransitionedThisTick) {
+        agg.terminalTransitionedThisTick = true;
+      }
+      break;
+    }
   }
 
-  if (safeSpeed > 1 && state.bossRespawns) {
+  if (!agg.terminalTriggered && safeSpeed > 1 && state.bossRespawns) {
     const extraMs = (safeSpeed - 1) * clampedRealDt * 1000;
-    const nowMs = Date.now();
+    const nowMs = options.now;
     for (const [mid, untilMs] of Object.entries(state.bossRespawns)) {
       if (untilMs > nowMs) {
         const nextUntil = untilMs - extraMs;
@@ -252,17 +328,37 @@ export function advanceGame(
 export function tickGame(
   state: GameState,
   rawDt: number,
-  rng: () => number = Math.random
+  options: {
+    now: number;
+    rng?: () => number;
+    _v12FrameBudgetSec?: number;
+  }
 ): TickEvents {
+  if (!options || !isValidNowTimestamp(options.now)) {
+    return makeIdleTickEvents(state);
+  }
+  const writeGate = checkGlobalSaveWriteAccess(state, options.now, '单帧模拟');
+  if (!writeGate.allowed) {
+    return makeIdleTickEvents(state, true);
+  }
+
+  const rng = options.rng ?? Math.random;
   const dt = Math.max(0, Math.min(rawDt, 1.0));
-  const events: TickEvents = {
-    playerHit: false,
-    monsterHit: false,
-    killed: false,
-    gathered: false,
-    crafted: false,
-  };
+  const events: TickEvents = makeIdleTickEvents(state, false);
   if (dt <= 0) return events;
+
+  // Volume 12: Online corruption exposure settled FIRST; hitting 100 aborts ALL remaining tick progress & rewards!
+  if (isModEnabled(state, 'perfect_zhetian') && isV12Map(state.currentMapId)) {
+    const v12Res = settleV12CorruptionExposure(state, dt, state.currentMapId, {
+      isOffline: false,
+      now: options.now,
+    });
+    if (v12Res.terminalTriggered) {
+      events.terminalTriggered = true;
+      events.terminalTransitionedThisTick = v12Res.terminalTransitioned;
+      return events;
+    }
+  }
 
   state.statsTracker.totalPlaySeconds += dt;
   tickExplorationTimers(state, dt);
@@ -274,13 +370,9 @@ export function tickGame(
       return events;
     }
   }
-  // Volume 12: Independent plateau corruption exposure (strictly isolated from V11)
-  if (isModEnabled(state, 'perfect_zhetian') && isV12Map(state.currentMapId)) {
-    settleV12CorruptionExposure(state, dt, state.currentMapId, { isOffline: false });
-  }
 
   const stats = computeDerivedStats(state);
-  syncLeaderboardPeakCombatPower(state, stats.combatPower);
+  syncLeaderboardPeakCombatPower(state, stats.combatPower, options.now);
 
   // Out-of-combat passive regeneration
   if (state.activity.type !== 'combat') {
@@ -289,12 +381,12 @@ export function tickGame(
   }
 
   if (state.activity.type === 'combat') {
-    const cRes = tickCombat(state, dt, rng);
+    const cRes = tickCombat(state, dt, rng, options.now);
     events.playerHit = cRes.playerHit;
     events.monsterHit = cRes.monsterHit;
     events.killed = cRes.killed;
     if (cRes.killed) {
-      syncLeaderboardPeakCombatPower(state);
+      syncLeaderboardPeakCombatPower(state, undefined, options.now);
     }
     return events;
   }

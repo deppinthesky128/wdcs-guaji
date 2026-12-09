@@ -49,7 +49,7 @@ import { ensureUltimateAncientLandState } from './systems/ultimateAncientLandSys
 import { GameState } from './types';
 
 function createP1ReadyState(name = 'XI17P1测试仙王'): GameState {
-  const state = createInitialGameState(name, 1_766_000_000_000);
+  const state = createInitialGameState(name, { now: 1_766_000_000_000 });
   state.stage = 'immortal';
   state.realmIndex = 29;
   state.cultivationXp = 1e20;
@@ -169,7 +169,7 @@ describe('Stage XI-17-P1: 16+1 Map Topology, XI-M17 Restricted Reference, 3 NPCs
       targetTier: 'normal',
       autoContinue: true,
     };
-    const offCombat = calculateAndApplyOfflineProgress(state, 600, () => 0.5);
+    const offCombat = calculateAndApplyOfflineProgress(state, 600, { now: Date.now(), rng: () => 0.5 });
     assert.ok(offCombat);
     assert.equal(offCombat!.kills, 0);
     assert.equal(state.activity.type, 'idle');
@@ -429,9 +429,9 @@ describe('Stage XI-17-P1: 16+1 Map Topology, XI-M17 Restricted Reference, 3 NPCs
     assert.equal(state.aboveHeavens?.observedM17Peripheral, true);
 
     // WDCS1 Encrypted Save round-trip preserves everything
-    const encoded = exportEncryptedSave(state);
+    const encoded = exportEncryptedSave(state, Date.now());
     assert.ok(encoded.length > 20);
-    const imported = importEncryptedSave(encoded);
+    const imported = importEncryptedSave(encoded, Date.now());
     if (!imported.ok) throw new Error(imported.reason);
     const restored = imported.state;
     assert.equal(restored.aboveHeavens?.xiKeyEvents?.length, 16);

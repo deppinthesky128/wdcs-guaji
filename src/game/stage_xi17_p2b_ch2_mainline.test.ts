@@ -101,7 +101,7 @@ afterEach(() => {
 });
 
 function createCh2ReadyState(name = '第二篇检验修士'): GameState {
-  const state = createInitialGameState(name);
+  const state = createInitialGameState(name, { now: Date.now() });
   toggleModPack(state, 'perfect_zhetian', true);
   state.realmIndex = 27;
   state.stage = 'immortal';
@@ -512,7 +512,7 @@ describe('Stage XI-17-P2-B: Chapter 2《失落的文明》Complete 7-Stage Mainl
     assert.equal(investigateExplorationNode(s1, 'node_xi_m05_staggered_shutdown').ok, true);
     s1.currentMapId = 'xi_m05_lost_sky_city';
     s1.activity = { type: 'combat', mapId: 'xi_m05_lost_sky_city', monsterId: 'v11_mob_banner_sentinel', targetTier: 'normal', autoContinue: true };
-    calculateAndApplyOfflineProgress(s1, 3600, () => 0.5);
+    calculateAndApplyOfflineProgress(s1, 3600, { now: Date.now(), rng: () => 0.5 });
     assert.equal(s1.quests.q_v11_ch2_01_lost_sky_city.progress[3], 0);
     assert.equal(s1.quests.q_v11_ch2_01_lost_sky_city.progress[4], 0);
 
@@ -540,6 +540,7 @@ describe('Stage XI-17-P2-B: Chapter 2《失落的文明》Complete 7-Stage Mainl
         allowSaveIdChange: false,
         slotId: 'slot_1',
         enforceActiveSession: true,
+        now: Date.now(),
       }).ok,
       false
     );
@@ -554,6 +555,7 @@ describe('Stage XI-17-P2-B: Chapter 2《失落的文明》Complete 7-Stage Mainl
         slotId: 'slot_1',
         capturedSession: activeCtx,
         enforceActiveSession: true,
+        now: Date.now(),
       }).ok,
       false
     );
@@ -574,13 +576,13 @@ describe('Stage XI-17-P2-B: Chapter 2《失落的文明》Complete 7-Stage Mainl
     assert.ok(s1Restored.lore.discoveredClues.includes('clue_xi_m05_sky_city_multi_civ'));
 
     // WDCS1 roundtrip + legacy v9 bucket migration without xiCivilizationProgress
-    const enc = exportEncryptedSave(s1);
-    const imp = importEncryptedSave(enc);
+    const enc = exportEncryptedSave(s1, Date.now());
+    const imp = importEncryptedSave(enc, Date.now());
     if (!imp.ok) throw new Error(imp.reason);
     assert.equal(imp.state.aboveHeavens?.xiCivilizationProgress?.forging.indexUnlocked, true);
     assert.equal(imp.state.codex.items.includes('relic_xi_tr01_artisan_gold_rule'), true);
 
-    const legacyBucket = JSON.parse(JSON.stringify(s1.modSaves?.perfect_zhetian ?? createInitialGameState().modSaves));
+    const legacyBucket = JSON.parse(JSON.stringify(s1.modSaves?.perfect_zhetian ?? createInitialGameState('无名少侠', { now: Date.now() }).modSaves));
     if (legacyBucket?.aboveHeavens) {
       delete legacyBucket.aboveHeavens.xiCivilizationProgress;
       const migrated = migrateModSaveBucket(legacyBucket);

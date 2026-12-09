@@ -48,14 +48,24 @@ import {
 } from '../data/volume12WorldData';
 import { evaluateV12CombatMechFactor } from './v12ScalingSystem';
 import {
+  checkGlobalSaveWriteAccess,
   checkV12AltarAuthority,
   checkV12CopperCoffinLordUnlock,
   checkV12OperationAuthority,
   evaluateV12ShatterOriginReadiness,
   isV12Map,
+  isValidNowTimestamp,
   recordV12CombatVictory,
   retreatAltarFinalBattle,
 } from './volume12System';
+
+function resolveCombatNow(state: GameState, explicitNow?: number): number | null {
+  if (explicitNow !== undefined) {
+    return isValidNowTimestamp(explicitNow) ? explicitNow : null;
+  }
+  const savedNow = state.lastSavedAt;
+  return isValidNowTimestamp(savedNow) && savedNow > 0 ? savedNow : 1_700_000_000_000;
+}
 import {
   applyV11HardMaxHitCap,
   applyV11PhaseDamageCompression,
@@ -108,8 +118,16 @@ export function getEffectiveRespawnSec(monster: MonsterDefinition): number {
 export function checkBossAvailability(
   state: GameState,
   monster: MonsterDefinition,
-  now = Date.now()
+  now?: number
 ): { available: boolean; reason?: string; respawnRemainingSec?: number } {
+  const resolvedNow = resolveCombatNow(state, now);
+  if (resolvedNow === null) {
+    return { available: false, reason: '非法时间参数，无法验证首领挑战状态。' };
+  }
+  const writeGate = checkGlobalSaveWriteAccess(state, resolvedNow, '检查首领挑战');
+  if (!writeGate.allowed) {
+    return { available: false, reason: writeGate.reason };
+  }
   if (monster.modId && !isModEnabled(state, monster.modId)) {
     return { available: false, reason: '该敌人属于未启用的 Mod 扩展包。' };
   }
@@ -130,7 +148,7 @@ export function checkBossAvailability(
     };
   }
   if (monster.id === 'v12_boss_plateau_consciousness') {
-    const altarAuth = checkV12AltarAuthority(state);
+    const altarAuth = checkV12AltarAuthority(state, resolvedNow);
     if (!altarAuth.ok) {
       return {
         available: false,
@@ -183,8 +201,8 @@ export function checkBossAvailability(
     }
   }
   const respawnAt = state.bossRespawns?.[monster.id] ?? 0;
-  if (respawnAt > now) {
-    const remSec = Math.ceil((respawnAt - now) / 1000);
+  if (respawnAt > resolvedNow) {
+    const remSec = Math.ceil((respawnAt - resolvedNow) / 1000);
     return {
       available: false,
       respawnRemainingSec: remSec,
@@ -298,8 +316,17 @@ export function startCombatActivity(
   state: GameState,
   mapId: string,
   monsterId: string,
-  autoContinue = true
+  autoContinue = true,
+  now?: number
 ): { ok: boolean; reason?: string } {
+  const resolvedNow = resolveCombatNow(state, now);
+  if (resolvedNow === null) {
+    return { ok: false, reason: '非法时间参数，无法发起战斗。' };
+  }
+  const writeGate = checkGlobalSaveWriteAccess(state, resolvedNow, '开始战斗');
+  if (!writeGate.allowed) {
+    return { ok: false, reason: writeGate.reason };
+  }
   const map = MAPS[mapId];
   const rawMonster = MONSTERS[monsterId];
   const monster = getDisplayMonster(state, monsterId) ?? rawMonster;
@@ -329,16 +356,16 @@ export function startCombatActivity(
         reason: '【高原意识】属于【XII-24 原初终极祭坛】终局决战目标，严禁在其他区域跨图锁定。',
       };
     }
-    const mapAuth = checkV12OperationAuthority(state, 'map_travel', mapId);
+    const mapAuth = checkV12OperationAuthority(state, 'map_travel', mapId, resolvedNow);
     if (!mapAuth.ok) {
       return { ok: false, reason: mapAuth.reason ?? '高原权能不足，无法前往该战区。' };
     }
-    const bossAuth = checkV12OperationAuthority(state, 'boss_combat', monster.id);
+    const bossAuth = checkV12OperationAuthority(state, 'boss_combat', monster.id, resolvedNow);
     if (!bossAuth.ok) {
       return { ok: false, reason: bossAuth.reason ?? '高原权能不足，无法迎战该目标。' };
     }
   }
-  const avail = checkBossAvailability(state, monster);
+  const avail = checkBossAvailability(state, monster, resolvedNow);
   if (!avail.available) {
     return { ok: false, reason: avail.reason ?? '当前无法挑战该目标。' };
   }
@@ -422,14 +449,15 @@ function pickNextMonsterInMap(
   mapId: string,
   baseMonsterId: string,
   tier: MonsterTier,
-  rng: () => number
+  rng: () => number,
+  now?: number
 ): MonsterDefinition | null {
   const cb = ensureCombatBuildState(state);
   const visible = getVisibleMonsters(state, mapId).filter(
     (m) =>
       !m.excludeFromRandomMapPool &&
       !isV12OnlineOnlyEndgameTarget(m.mapId, m.id, m.mapId) &&
-      checkBossAvailability(state, m).available
+      checkBossAvailability(state, m, now).available
   );
   if (cb.strategy.targetPriority !== 'normal_first' || cb.strategy.autoChallengeBoss) {
     const picked = pickStrategyTargetMonster(state, visible, rng);
@@ -444,7 +472,7 @@ function pickNextMonsterInMap(
   if (
     baseMob &&
     !isV12OnlineOnlyEndgameTarget(baseMob.mapId, baseMob.id, baseMob.mapId) &&
-    checkBossAvailability(state, baseMob).available
+    checkBossAvailability(state, baseMob, now).available
   ) {
     return baseMob;
   }
@@ -454,9 +482,27 @@ function pickNextMonsterInMap(
 export function tickCombat(
   state: GameState,
   dt: number,
-  rng: () => number = Math.random
+  rng: () => number = Math.random,
+  now?: number
 ): { playerHit: boolean; monsterHit: boolean; killed: boolean } {
   const result = { playerHit: false, monsterHit: false, killed: false };
+  const resolvedNow = resolveCombatNow(state, now);
+  if (resolvedNow === null) {
+    return result;
+  }
+  const writeGate = checkGlobalSaveWriteAccess(state, resolvedNow, '在线战斗推进');
+  if (!writeGate.allowed) {
+    if (state.activity.type === 'combat') {
+      state.activity = { type: 'idle' };
+      state.combat.activeMonsterId = null;
+      state.combat.monsterHp = 0;
+      state.combat.monsterMaxHp = 0;
+      state.combat.respawnTimer = 0;
+      state.combat.bossPhaseState = undefined;
+      state.combat.daoRuntime = undefined;
+    }
+    return result;
+  }
   if (state.activity.type !== 'combat') return result;
   const activeCombatMap = MAPS[state.activity.mapId];
   if (activeCombatMap?.restrictedReference || activeCombatMap?.zoneType === 'restricted_reference') {
@@ -481,8 +527,8 @@ export function tickCombat(
       state.activity.mapId === endMon.mapId &&
       state.currentMapId === state.activity.mapId;
     const validAuth =
-      checkV12OperationAuthority(state, 'map_travel', state.activity.mapId).ok &&
-      checkV12OperationAuthority(state, 'boss_combat', activeMonId).ok;
+      checkV12OperationAuthority(state, 'map_travel', state.activity.mapId, resolvedNow).ok &&
+      checkV12OperationAuthority(state, 'boss_combat', activeMonId, resolvedNow).ok;
     if (!validMapMatch || !validAuth) {
       state.activity = { type: 'idle' };
       state.combat.activeMonsterId = null;
@@ -542,7 +588,8 @@ export function tickCombat(
         state.activity.mapId,
         state.activity.monsterId,
         state.activity.targetTier,
-        rng
+        rng,
+        resolvedNow
       );
       if (!nextMob) {
         state.activity = { type: 'idle' };
@@ -619,7 +666,7 @@ export function tickCombat(
     if (skillTick.triggeredSkill) {
       const sk = skillTick.triggeredSkill;
       result.monsterHit = true;
-      state.combat.lastMonsterHitAt = Date.now();
+      state.combat.lastMonsterHitAt = resolvedNow;
       const rawIgnoreDef = Math.max(0, Math.min(0.95, effBossStats.ignoreDefRate + (sk.ignoreDefBonus ?? 0)));
       const ignoreDef = rawIgnoreDef * (1 - (stats.daoIgnoreEnemyPen ?? 0));
       const effectivePlayerDef = Math.max(0, stats.def * (1 - ignoreDef));
@@ -693,7 +740,7 @@ export function tickCombat(
   if (state.combat.playerAttackTimer >= playerInterval) {
     state.combat.playerAttackTimer -= playerInterval;
     result.playerHit = true;
-    state.combat.lastPlayerHitAt = Date.now();
+    state.combat.lastPlayerHitAt = resolvedNow;
 
     // Check active technique cast via Stage 6 strategy priority & conditions
     let skillUsed: {
@@ -1029,7 +1076,7 @@ export function tickCombat(
     // Check Monster Death
     if (state.combat.monsterHp <= 0) {
       result.killed = true;
-      handleMonsterDefeated(state, monster, rng);
+      handleMonsterDefeated(state, monster, rng, resolvedNow);
       return result;
     }
   }
@@ -1040,7 +1087,7 @@ export function tickCombat(
   if (state.combat.monsterAttackTimer >= monsterInterval) {
     state.combat.monsterAttackTimer -= monsterInterval;
     result.monsterHit = true;
-    state.combat.lastMonsterHitAt = Date.now();
+    state.combat.lastMonsterHitAt = resolvedNow;
 
     const rawIgnoreDodge = Math.max(0, Math.min(0.95, monster.ignoreDodgeRate ?? 0));
     const ignoreDodge = hasDao
@@ -1326,8 +1373,17 @@ export function tickCombat(
 function handleMonsterDefeated(
   state: GameState,
   monster: MonsterDefinition,
-  rng: () => number
+  rng: () => number,
+  now?: number
 ): void {
+  const resolvedNow = resolveCombatNow(state, now);
+  if (resolvedNow === null) {
+    return;
+  }
+  const writeGate = checkGlobalSaveWriteAccess(state, resolvedNow, '结算击杀收益');
+  if (!writeGate.allowed) {
+    return;
+  }
   if (
     state.activity.type !== 'combat' ||
     state.combat.respawnTimer > 0 ||
@@ -1372,7 +1428,7 @@ function handleMonsterDefeated(
   const effRespawnSec = getEffectiveRespawnSec(monster);
   if (effRespawnSec > 0) {
     if (!state.bossRespawns) state.bossRespawns = {};
-    state.bossRespawns[monster.id] = Date.now() + effRespawnSec * 1000;
+    state.bossRespawns[monster.id] = resolvedNow + effRespawnSec * 1000;
   }
 
   let spiritStoneDrop = 0;
@@ -1480,7 +1536,7 @@ function handleMonsterDefeated(
     recordV11CombatVictory(state, monster.id, 1);
   }
   if (monster.isV12PlateauEntity) {
-    const defeatNow = Date.now();
+    const defeatNow = resolvedNow;
     recordV12CombatVictory(state, monster.id, defeatNow, {
       victoryEventId: `v12_kill_online_${monster.id}_${defeatNow}_${state.statsTracker.totalKills}`,
       victorySource: 'online_combat',

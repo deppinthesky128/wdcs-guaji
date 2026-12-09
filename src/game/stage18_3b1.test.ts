@@ -108,7 +108,7 @@ function runOfflineFight(base: GameState, bossId: string, sec = 30, allowSkills 
     targetTier: mob.tier,
     autoContinue: false,
   };
-  const rep = calculateAndApplyOfflineProgress(s, sec, FIXED_RNG);
+  const rep = calculateAndApplyOfflineProgress(s, sec, { now: Date.now(), rng: FIXED_RNG });
   return {
     won: Boolean(rep && rep.kills >= 1),
     retreatedSafely: Boolean(rep?.retreatedSafely),
@@ -260,9 +260,9 @@ function buildSimulatedStressR28State(
 // =========================================================================
 
 test('Stage 18.3-B-1 B1-1 Test 1: Jidao & Beyond-Jidao Runtime Calibration Monotonicity, No Inversion & Idempotency', () => {
-  const modOn = createInitialGameState('b1_mod_on', 1000);
+  const modOn = createInitialGameState('b1_mod_on', { now: 1000 });
   toggleModPack(modOn, 'perfect_zhetian', true);
-  const modOff = createInitialGameState('b1_mod_off', 1000);
+  const modOff = createInitialGameState('b1_mod_off', { now: 1000 });
 
   // 1. All 10 Jidao & 10 Beyond-Jidao bosses get calibrated in Mod ON and remain strictly increasing
   let prevJidaoHp = getDisplayMonster(modOn, 'end_xiandi_10')!.hp;
@@ -334,7 +334,7 @@ test('Stage 18.3-B-1 B1-1 Test 1: Jidao & Beyond-Jidao Runtime Calibration Monot
 });
 
 test('Stage 18.3-B-1 B1-1 Test 2: Special Bosses, V11 Entities, Drops, Prereqs & Canon Locks Untouched', () => {
-  const modOn = createInitialGameState('b1_iso', 1000);
+  const modOn = createInitialGameState('b1_iso', { now: 1000 });
   toggleModPack(modOn, 'perfect_zhetian', true);
 
   // Special bosses preserve exact SPECIAL_BOSS_CALIBRATION_TABLE stats
@@ -586,7 +586,7 @@ test('Stage 18.3-B-1 B1-2 Test 6: 4-Tier Pure Real-Reachable R28 Progression, R2
 
   // 3. Save serialization round-trip with new R28 armor items works cleanly
   const saveState = buildRealReachableR28State('opening', 'blade');
-  const parsed = parseSaveJson(serializeGameStateToJson(saveState));
+  const parsed = parseSaveJson(serializeGameStateToJson(saveState), Date.now());
   assert.ok(parsed);
   assert.equal(parsed.equipment.top?.itemId, 'eq_quasidi_astral_armor');
   assert.equal(parsed.equipment.shoes?.itemId, 'eq_quasidi_void_greaves');

@@ -32,7 +32,7 @@ import { computeDerivedStats } from './systems/statsSystem';
 import { GameState } from './types';
 
 function createV11StatRewardState(): GameState {
-  const state = createInitialGameState('上苍探索属性测试');
+  const state = createInitialGameState('上苍探索属性测试', { now: Date.now() });
   state.realmIndex = 29;
   toggleModPack(state, 'perfect_zhetian', true, { bypassRealmLock: true });
   for (const flag of ['flag_v11_above_heavens_coords', 'flag_v11_entered_above_heavens']) {
@@ -227,19 +227,19 @@ test('V11 Explore Stat Reward Guards: repeatable patrol gives zero stat snapshot
   assert.equal(computeDerivedStats(state).atk, statsModOn.atk);
 
   // JSON + WDCS1 roundtrip preserves xiExploreStatBonuses
-  const jsonParsed = parseSaveJson(serializeGameStateToJson(state));
+  const jsonParsed = parseSaveJson(serializeGameStateToJson(state), Date.now());
   assert.ok(jsonParsed);
   assert.equal(jsonParsed.aboveHeavens?.xiExploreStatBonuses?.atk, atkAfterPuzzle);
 
-  const wdcs1 = exportEncryptedSave(state);
-  const imported = importEncryptedSave(wdcs1);
+  const wdcs1 = exportEncryptedSave(state, Date.now());
+  const imported = importEncryptedSave(wdcs1, Date.now());
   assert.equal(imported.ok, true);
   assert.equal(imported.state?.aboveHeavens?.xiExploreStatBonuses?.atk, atkAfterPuzzle);
 
   // Legacy save missing xiExploreStatBonuses sanitizes to zeros safely
   const legacyRaw = JSON.parse(serializeGameStateToJson(state)) as GameState;
   delete legacyRaw.aboveHeavens!.xiExploreStatBonuses;
-  const legacyParsed = parseSaveJson(JSON.stringify(legacyRaw));
+  const legacyParsed = parseSaveJson(JSON.stringify(legacyRaw), Date.now());
   assert.ok(legacyParsed);
   assert.deepEqual(legacyParsed.aboveHeavens?.xiExploreStatBonuses, {
     atk: 0,

@@ -101,7 +101,7 @@ function installMockStorage(): void {
 }
 
 function createV12Actor(name = '3A2验证者'): GameState {
-  const state = createInitialGameState(name);
+  const state = createInitialGameState(name, { now: Date.now() });
   toggleModPack(state, 'perfect_zhetian', true);
   state.realmIndex = 29;
   state.stage = 'immortal';
@@ -500,7 +500,7 @@ describe('Stage XII-BATCH3-3A2: P0-P10 Authority State Machine & Execution-Layer
       targetTier: 'boss',
       autoContinue: false,
     };
-    const offRes = calculateAndApplyOfflineProgress(state, 3600, () => 0.5);
+    const offRes = calculateAndApplyOfflineProgress(state, 3600, { now: Date.now(), rng: () => 0.5 });
     assert.equal(offRes?.kills ?? 0, 0);
     assert.equal(state.activity.type, 'idle');
     assert.equal(state.defeatedBosses.includes('v12_boss_plateau_consciousness'), false);
@@ -515,7 +515,7 @@ describe('Stage XII-BATCH3-3A2: P0-P10 Authority State Machine & Execution-Layer
     const legacyRaw = JSON.parse(serializeGameStateToJson(legacyState));
     delete legacyRaw.volume12.authorityLevel;
     delete legacyRaw.volume12.authorityHistory;
-    const loadedLegacy = parseSaveJson(JSON.stringify(legacyRaw));
+    const loadedLegacy = parseSaveJson(JSON.stringify(legacyRaw), Date.now());
     assert.ok(loadedLegacy);
     assert.equal(loadedLegacy.modConfig.installedMods.perfect_zhetian?.schemaVersion, CURRENT_MOD_SCHEMA_VERSION);
     assert.equal(loadedLegacy.volume12?.authorityLevel, 'P0');
@@ -537,12 +537,12 @@ describe('Stage XII-BATCH3-3A2: P0-P10 Authority State Machine & Execution-Layer
     // JSON / WDCS1 tamper clamp
     const rawTamper = JSON.parse(serializeGameStateToJson(forgedState));
     rawTamper.volume12.authorityLevel = 'P9';
-    const loadedTamper = parseSaveJson(JSON.stringify(rawTamper));
+    const loadedTamper = parseSaveJson(JSON.stringify(rawTamper), Date.now());
     assert.equal(loadedTamper?.volume12?.authorityLevel, 'P0');
 
     rawTamper.volume12.authorityLevel = 'P8';
-    const token = exportEncryptedSave(rawTamper);
-    const imp = importEncryptedSave(token);
+    const token = exportEncryptedSave(rawTamper, Date.now());
+    const imp = importEncryptedSave(token, Date.now());
     assert.equal(imp.ok, true);
     if (imp.ok) {
       assert.equal(imp.state.volume12?.authorityLevel, 'P0');
@@ -560,8 +560,8 @@ describe('Stage XII-BATCH3-3A2: P0-P10 Authority State Machine & Execution-Layer
     const legitState = createV12Actor('真实P6保存');
     testPrepareV12AuthorityEvidenceUpTo(legitState, 'P6');
     assert.equal(legitState.volume12?.authorityLevel, 'P6');
-    assert.equal(trySaveGameToSlot('slot_3', legitState).ok, true);
-    const slotLoaded = loadSaveSlot('slot_3');
+    assert.equal(trySaveGameToSlot('slot_3', legitState, { now: Date.now() }).ok, true);
+    const slotLoaded = loadSaveSlot('slot_3', Date.now());
     assert.equal(slotLoaded.ok, true);
     if (slotLoaded.ok) {
       assert.equal(slotLoaded.state.volume12?.authorityLevel, 'P6');

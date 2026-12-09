@@ -635,7 +635,7 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
   // SETTINGS & SAVE MANAGEMENT
   const handleCopyExport = () => {
     try {
-      const token = exportEncryptedSave(state);
+      const token = exportEncryptedSave(state, Date.now());
       setImportText(token);
       setConfirmImportOverwrite(false);
       if (navigator.clipboard?.writeText) {

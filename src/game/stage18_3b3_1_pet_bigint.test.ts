@@ -100,7 +100,7 @@ function toCsv<T extends object>(headers: (keyof T)[], rows: T[]): string {
 }
 
 function makeBaseState(name = 'B31测试者'): GameState {
-  const s = createInitialGameState(name, 1_700_000_000_000);
+  const s = createInitialGameState(name, { now: 1_700_000_000_000 });
   s.stage = 'immortal';
   s.level = 80;
   s.realmIndex = 15;
@@ -118,7 +118,7 @@ function buildRawLegacySaveJson(
   petsPayload: unknown,
   petXpFormatVersion?: unknown
 ): string {
-  const base = createInitialGameState('旧存档兼容验证', 1_700_000_000_000);
+  const base = createInitialGameState('旧存档兼容验证', { now: 1_700_000_000_000 });
   const rawObj: Record<string, unknown> = {
     playerName: base.playerName,
     level: 99,
@@ -148,7 +148,7 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
     buildRawLegacySaveJson({
       activePetId: 'pet_bamboo_hound',
       owned: { pet_bamboo_hound: { id: 'pet_bamboo_hound', level: 1, xp: 0, stageTier: 1 } },
-    })
+    }), Date.now()
   );
   assert.ok(s01);
   assert.equal(getPetXpBigInt(s01.pets.owned.pet_bamboo_hound), 0n);
@@ -183,7 +183,7 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
     buildRawLegacySaveJson({
       activePetId: 'pet_bamboo_hound',
       owned: { pet_bamboo_hound: { id: 'pet_bamboo_hound', level: 2, xp: 125, stageTier: 1 } },
-    })
+    }), Date.now()
   );
   assert.ok(s02);
   assert.equal(getPetXpBigInt(s02.pets.owned.pet_bamboo_hound), 125n);
@@ -231,7 +231,7 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
     })
   ) as Record<string, unknown>;
   rawS03.level = LEGACY_FROZEN_PET_LEVEL_CAP;
-  const s03 = parseSaveJson(JSON.stringify(rawS03));
+  const s03 = parseSaveJson(JSON.stringify(rawS03), Date.now());
   assert.ok(s03);
   assert.equal(s03.pets.owned.pet_bamboo_hound.level, LEGACY_FROZEN_PET_LEVEL_CAP);
   assert.equal(s03.petXpMigrationSummary?.records[0]?.migratedDecimal, String(Number.MAX_SAFE_INTEGER));
@@ -271,7 +271,7 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
     buildRawLegacySaveJson({
       activePetId: 'pet_iron_ape',
       owned: { pet_iron_ape: { id: 'pet_iron_ape', level: 10, xp: unsafeNum, stageTier: 1 } },
-    })
+    }), Date.now()
   );
   assert.ok(s04);
   assert.equal(s04.petXpMigrationSummary?.unsafeNumberCount, 1);
@@ -309,7 +309,7 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
     buildRawLegacySaveJson({
       activePetId: 'pet_bamboo_hound',
       owned: { pet_bamboo_hound: { id: 'pet_bamboo_hound', level: 10, xp: 987.99, stageTier: 1 } },
-    })
+    }), Date.now()
   );
   assert.ok(s05);
   assert.equal(getPetXpBigInt(s05.pets.owned.pet_bamboo_hound), 987n);
@@ -350,7 +350,7 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
     buildRawLegacySaveJson({
       activePetId: 'pet_flame_qilin',
       owned: { pet_flame_qilin: { id: 'pet_flame_qilin', level: 1, xp: sciStr, stageTier: 1 } },
-    })
+    }), Date.now()
   );
   assert.ok(s06);
   assert.equal(s06.petXpMigrationSummary?.records[0]?.migratedDecimal, '125000000000000000000');
@@ -393,7 +393,7 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
         owned: { pet_flame_qilin: { id: 'pet_flame_qilin', level: 5, xp: '500', stageTier: 1 } },
       },
       CURRENT_PET_XP_FORMAT_VERSION
-    )
+    ), Date.now()
   );
   assert.ok(s07);
   assert.equal(getPetXpBigInt(s07.pets.owned.pet_flame_qilin), 500n);
@@ -429,7 +429,7 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
     buildRawLegacySaveJson({
       activePetId: 'pet_bamboo_hound',
       owned: { pet_bamboo_hound: { id: 'pet_bamboo_hound', level: 4, xp: -999, stageTier: 1 } },
-    })
+    }), Date.now()
   );
   assert.ok(s08);
   assert.equal(getPetXpBigInt(s08.pets.owned.pet_bamboo_hound), 0n);
@@ -466,7 +466,7 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
     buildRawLegacySaveJson({
       activePetId: 'pet_iron_ape',
       owned: { pet_iron_ape: { id: 'pet_iron_ape', level: 3, xp: 'corrupt_abc', stageTier: 1 } },
-    })
+    }), Date.now()
   );
   assert.ok(s09);
   assert.equal(getPetXpBigInt(s09.pets.owned.pet_iron_ape), 0n);
@@ -497,9 +497,9 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
     buildRawLegacySaveJson({
       activePetId: null,
       owned: { pet_bamboo_hound: { id: 'pet_bamboo_hound', level: 4 } },
-    })
+    }), Date.now()
   );
-  const s10b = parseSaveJson(buildRawLegacySaveJson({ activePetId: null, owned: {} }));
+  const s10b = parseSaveJson(buildRawLegacySaveJson({ activePetId: null, owned: {} }), Date.now());
   assert.ok(s10a && s10b);
   assert.equal(getPetXpBigInt(s10a.pets.owned.pet_bamboo_hound), 0n);
   assert.equal(s10a.petXpMigrationSummary?.records[0]?.strategy, 'missing_default_zero');
@@ -534,7 +534,7 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
         pet_iron_ape: { id: 'pet_iron_ape', level: 4, xp: '120', stageTier: 1 },
         pet_flame_qilin: { id: 'wrong_pet_id', level: 8, xp: 999, stageTier: 2 },
       },
-    })
+    }), Date.now()
   );
   assert.ok(s11);
   assert.equal(s11.pets.activePetId, null);
@@ -563,12 +563,12 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
 
   // MIG-12: Full WDCS1 + JSON + localStorage persistence cycle idempotency
   clearPetXpAnomalyLog();
-  const token12 = exportEncryptedSave(s11);
-  const imp12a = importEncryptedSave(token12);
+  const token12 = exportEncryptedSave(s11, Date.now());
+  const imp12a = importEncryptedSave(token12, Date.now());
   assert.equal(imp12a.ok, true);
   if (!imp12a.ok) throw new Error('Expected imp12a.ok');
-  const token12b = exportEncryptedSave(imp12a.state);
-  const imp12b = importEncryptedSave(token12b);
+  const token12b = exportEncryptedSave(imp12a.state, Date.now());
+  const imp12b = importEncryptedSave(token12b, Date.now());
   assert.equal(imp12b.ok, true);
   if (!imp12b.ok) throw new Error('Expected imp12b.ok');
   assert.deepEqual(imp12b.state.pets, imp12a.state.pets);
@@ -586,8 +586,8 @@ test('B31-MIG-01..12: Legacy compatibility, precision-loss flagging, invalid dat
   };
   let storageOk = false;
   try {
-    assert.equal(saveGameToStorage(imp12b.state), true);
-    const loaded = loadGameFromStorage();
+    assert.equal(saveGameToStorage(imp12b.state, Date.now()), true);
+    const loaded = loadGameFromStorage(Date.now());
     assert.ok(loaded);
     assert.deepEqual(loaded.state.pets, imp12b.state.pets);
     storageOk = true;
@@ -808,15 +808,15 @@ test('B31-R1-OVERFLOW-01..07: Overflow protection across add/set/serialize/local
     const goodState = makeBaseState('正常大数保存');
     checkAndGrantPets(goodState);
     setPetXpBigInt(goodState.pets.owned.pet_flame_qilin, 10n ** 40n + 1n);
-    assert.equal(trySaveGameToStorage(goodState).ok, true);
-    assert.equal(saveGameToStorage(goodState), true);
+    assert.equal(trySaveGameToStorage(goodState, { now: Date.now() }).ok, true);
+    assert.equal(saveGameToStorage(goodState, Date.now()), true);
     const prevSavedCipher = memStorage.get('wudao_changshenglu_save_v1');
     assert.ok(prevSavedCipher && prevSavedCipher.startsWith('WDCS1.'));
 
     // Now attempt to persist overflow state -> must fail explicitly without touching localStorage or runtime state
     clearPetXpAnomalyLog();
-    assert.equal(saveGameToStorage(badState), false);
-    const tryRes = trySaveGameToStorage(badState);
+    assert.equal(saveGameToStorage(badState, Date.now()), false);
+    const tryRes = trySaveGameToStorage(badState, { now: Date.now() });
     assert.equal(tryRes.ok, false);
     if (!tryRes.ok) {
       assert.ok(tryRes.reason.includes(overflowXp.toString(10)));
@@ -827,10 +827,10 @@ test('B31-R1-OVERFLOW-01..07: Overflow protection across add/set/serialize/local
 
     // 5. Overflow into WDCS1 export path (exportEncryptedSave & exportEncryptedSaveDetailed)
     assert.throws(
-      () => exportEncryptedSave(badState),
+      () => exportEncryptedSave(badState, Date.now()),
       (err: unknown) => err instanceof PetXpPersistenceOverflowError
     );
-    const expDetailed = exportEncryptedSaveDetailed(badState);
+    const expDetailed = exportEncryptedSaveDetailed(badState, Date.now());
     assert.equal(expDetailed.ok, false);
     if (!expDetailed.ok) {
       assert.ok(expDetailed.reason.includes(overflowXp.toString(10)));
@@ -845,7 +845,7 @@ test('B31-R1-OVERFLOW-01..07: Overflow protection across add/set/serialize/local
     assert.ok(rejectEntries.every((e) => e.rawRepresentation.includes(overflowXp.toString(10)) && e.maxAllowed === MAX_PET_XP_BIGINT.toString(10)));
 
     // 7. Confirm 1e40 + 1 exports & roundtrips completely unaffected
-    const validExport = exportEncryptedSaveDetailed(goodState);
+    const validExport = exportEncryptedSaveDetailed(goodState, Date.now());
     assert.equal(validExport.ok, true);
     if (validExport.ok) {
       const dec = decryptSavePayload(validExport.token);
@@ -1059,7 +1059,7 @@ test('B31-PARITY-FREEZE: Scheme B curve consistency, dynamic cap & online vs off
   const onRng = createSeededRng(seed);
   let onKills = 0;
   for (let i = 0; i < 150 && onState.activity.type === 'combat'; i++) {
-    const ev = advanceGame(onState, 0.2, 1, onRng);
+    const ev = advanceGame(onState, 0.2, { now: Date.now(), speedMultiplier: 1, rng: onRng });
     if (ev.killed) {
       onKills += 1;
       break;
@@ -1068,7 +1068,7 @@ test('B31-PARITY-FREEZE: Scheme B curve consistency, dynamic cap & online vs off
   assert.equal(onKills, 1);
 
   assert.equal(startCombatActivity(offState, 'crimson_mountain', 'crimson_demon_lord', false).ok, true);
-  const offRep = calculateAndApplyOfflineProgress(offState, 30, createSeededRng(seed));
+  const offRep = calculateAndApplyOfflineProgress(offState, 30, { now: Date.now(), rng: createSeededRng(seed) });
   assert.ok(offRep && offRep.kills >= 1);
 
   const onPet = onState.pets.owned.pet_flame_qilin;

@@ -187,10 +187,15 @@ export function runLongTermIdleSimulation(
   let killsGained = 0;
   let itemsDroppedCount = 0;
   let retreatedCount = 0;
+  let simNow = Number.isFinite(sim.lastSavedAt) && sim.lastSavedAt > 0 ? sim.lastSavedAt : 1_700_000_000_000;
 
   const stylesCycle: CombatStyleId[] = ['sword', 'blade', 'body', 'agility', 'five_elements'];
 
   preset.sessions.forEach((sessionSec, sessionIdx) => {
+    const nextSimNow = (sec: number) => {
+      simNow += Math.max(1000, Math.round(sec * 1000));
+      return simNow;
+    };
     if (archetype === 'A') {
       const target = pickSafeCombatTarget(sim);
       if (target) {
@@ -203,7 +208,7 @@ export function runLongTermIdleSimulation(
           autoContinue: true,
         };
       }
-      const rep = calculateAndApplyOfflineProgress(sim, sessionSec, rng);
+      const rep = calculateAndApplyOfflineProgress(sim, sessionSec, { now: nextSimNow(sessionSec), rng });
       if (rep) {
         killsGained += rep.kills;
         itemsDroppedCount += rep.itemsGained.reduce((s, i) => s + i.count, 0);
@@ -222,7 +227,8 @@ export function runLongTermIdleSimulation(
           targetTier: MONSTERS[target.monsterId]?.tier ?? 'normal',
           autoContinue: true,
         };
-        const r1 = calculateAndApplyOfflineProgress(sim, Math.floor(sessionSec * 0.45), rng);
+        const d1 = Math.floor(sessionSec * 0.45);
+        const r1 = calculateAndApplyOfflineProgress(sim, d1, { now: nextSimNow(d1), rng });
         if (r1) {
           killsGained += r1.kills;
           itemsDroppedCount += r1.itemsGained.reduce((s, i) => s + i.count, 0);
@@ -237,10 +243,12 @@ export function runLongTermIdleSimulation(
           skillId: gAct.skillId,
           progressSec: 0,
         };
-        const r2 = calculateAndApplyOfflineProgress(sim, Math.floor(sessionSec * 0.35), rng);
+        const d2 = Math.floor(sessionSec * 0.35);
+        const r2 = calculateAndApplyOfflineProgress(sim, d2, { now: nextSimNow(d2), rng });
         if (r2) itemsDroppedCount += r2.itemsGained.reduce((s, i) => s + i.count, 0);
       }
       const cRec = pickSafeCraftingRecipe(sim);
+      const d3 = Math.floor(sessionSec * 0.2);
       if (cRec) {
         sim.activity = {
           type: 'crafting',
@@ -248,11 +256,11 @@ export function runLongTermIdleSimulation(
           skillId: cRec.skillId,
           progressSec: 0,
         };
-        const r3 = calculateAndApplyOfflineProgress(sim, Math.floor(sessionSec * 0.2), rng);
+        const r3 = calculateAndApplyOfflineProgress(sim, d3, { now: nextSimNow(d3), rng });
         if (r3) itemsDroppedCount += r3.itemsGained.reduce((s, i) => s + i.count, 0);
       } else {
         sim.activity = { type: 'cultivating', mode: sim.stage === 'immortal' ? 'spiritAbsorption' : 'mortalMeditation' };
-        calculateAndApplyOfflineProgress(sim, Math.floor(sessionSec * 0.2), rng);
+        calculateAndApplyOfflineProgress(sim, d3, { now: nextSimNow(d3), rng });
       }
       autoEquipBestGear(sim);
     } else if (archetype === 'C') {
@@ -261,7 +269,7 @@ export function runLongTermIdleSimulation(
         type: 'cultivating',
         mode: sim.stage === 'immortal' ? 'spiritAbsorption' : 'mortalMeditation',
       };
-      const rep = calculateAndApplyOfflineProgress(sim, sessionSec, rng);
+      const rep = calculateAndApplyOfflineProgress(sim, sessionSec, { now: nextSimNow(sessionSec), rng });
       if (rep) {
         itemsDroppedCount += rep.itemsGained.reduce((s, i) => s + i.count, 0);
       }
@@ -275,14 +283,16 @@ export function runLongTermIdleSimulation(
           skillId: gAct.skillId,
           progressSec: 0,
         };
-        const r1 = calculateAndApplyOfflineProgress(sim, Math.floor(sessionSec * 0.6), rng);
+        const d1 = Math.floor(sessionSec * 0.6);
+        const r1 = calculateAndApplyOfflineProgress(sim, d1, { now: nextSimNow(d1), rng });
         if (r1) itemsDroppedCount += r1.itemsGained.reduce((s, i) => s + i.count, 0);
       }
       sim.activity = {
         type: 'cultivating',
         mode: sim.stage === 'immortal' ? 'spiritAbsorption' : 'mortalMeditation',
       };
-      calculateAndApplyOfflineProgress(sim, Math.floor(sessionSec * 0.4), rng);
+      const d2 = Math.floor(sessionSec * 0.4);
+      calculateAndApplyOfflineProgress(sim, d2, { now: nextSimNow(d2), rng });
     } else {
       // Archetype E: Multi-style build rotation + style-weighted auto-equip + combat
       const styleId = stylesCycle[sessionIdx % stylesCycle.length];
@@ -299,7 +309,7 @@ export function runLongTermIdleSimulation(
           autoContinue: true,
         };
       }
-      const rep = calculateAndApplyOfflineProgress(sim, sessionSec, rng);
+      const rep = calculateAndApplyOfflineProgress(sim, sessionSec, { now: nextSimNow(sessionSec), rng });
       if (rep) {
         killsGained += rep.kills;
         itemsDroppedCount += rep.itemsGained.reduce((s, i) => s + i.count, 0);

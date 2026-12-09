@@ -86,7 +86,7 @@ afterEach(() => {
 });
 
 function createPreparedV12Actor(name = '祭道求索者') {
-  const state = createInitialGameState(name);
+  const state = createInitialGameState(name, { now: Date.now() });
   toggleModPack(state, 'perfect_zhetian', true);
   state.realmIndex = 29;
   state.stage = 'immortal';
@@ -339,8 +339,8 @@ describe('Stage XII-REALM-IMPLEMENT-01-B2: R29 Breakthrough, M_panel, V11 Anti-C
     const statsAgain = computeDerivedStats(state);
     assert.equal(statsAgain.atk, statsAtDeep.atk);
 
-    const token = exportEncryptedSave(state);
-    const imported = importEncryptedSave(token);
+    const token = exportEncryptedSave(state, Date.now());
+    const imported = importEncryptedSave(token, Date.now());
     assert.equal(imported.ok, true);
     if (imported.ok) {
       const reloadedStats = computeDerivedStats(imported.state);
@@ -348,8 +348,8 @@ describe('Stage XII-REALM-IMPLEMENT-01-B2: R29 Breakthrough, M_panel, V11 Anti-C
       assert.equal(reloadedStats.v12Breakdown?.v11FixedDelta.atk, fixedDeltaAtk);
     }
 
-    assert.equal(trySaveGameToSlot('slot_3', state).ok, true);
-    const slotRes = loadSaveSlot('slot_3');
+    assert.equal(trySaveGameToSlot('slot_3', state, { now: Date.now() }).ok, true);
+    const slotRes = loadSaveSlot('slot_3', Date.now());
     assert.equal(slotRes.ok, true);
     if (slotRes.ok) {
       assert.equal(computeDerivedStats(slotRes.state).atk, statsAtDeep.atk);
@@ -359,7 +359,7 @@ describe('Stage XII-REALM-IMPLEMENT-01-B2: R29 Breakthrough, M_panel, V11 Anti-C
     const rawOld = JSON.parse(serializeGameStateToJson(state));
     delete rawOld.volume12.v11BaselineSnapshot;
     rawOld.aboveHeavens.xiExploreStatBonuses = { atk: 0, def: 0, maxHp: 0 };
-    const parsedOld = parseSaveJson(JSON.stringify(rawOld))!;
+    const parsedOld = parseSaveJson(JSON.stringify(rawOld), Date.now())!;
     const oldStats = computeDerivedStats(parsedOld);
     assert.equal(oldStats.v12Breakdown?.snapshotStatus, 'missing_safe_zero');
     assert.equal(oldStats.v12Breakdown?.v11FixedDelta.atk, 0);
@@ -379,7 +379,7 @@ describe('Stage XII-REALM-IMPLEMENT-01-B2: R29 Breakthrough, M_panel, V11 Anti-C
 
   it('B2-TEST-04: Enforces η_mech combat isolation, bounded output, R28/R29 boundary, and Online/Offline parity', () => {
     // 1. R28 unaffected
-    const r28State = createInitialGameState('二十八境');
+    const r28State = createInitialGameState('二十八境', { now: Date.now() });
     toggleModPack(r28State, 'perfect_zhetian', true);
     r28State.realmIndex = 28;
     const mechR28 = evaluateV12CombatMechFactor(r28State, MONSTERS.v12_mob_grey_fog_trooper);
@@ -420,7 +420,7 @@ describe('Stage XII-REALM-IMPLEMENT-01-B2: R29 Breakthrough, M_panel, V11 Anti-C
       sOn.currentHp = dStats.maxHp;
       sOn.currentQi = dStats.maxQi;
 
-      const sOff = parseSaveJson(serializeGameStateToJson(sOn))!;
+      const sOff = parseSaveJson(serializeGameStateToJson(sOn), Date.now())!;
 
       // Online victory on XII-10 mob
       assert.equal(startCombatActivity(sOn, 'xii_m10_grey_fog_border', 'v12_mob_grey_fog_trooper', false).ok, true);
@@ -432,7 +432,7 @@ describe('Stage XII-REALM-IMPLEMENT-01-B2: R29 Breakthrough, M_panel, V11 Anti-C
 
       // Offline parity on XII-10 mob
       assert.equal(startCombatActivity(sOff, 'xii_m10_grey_fog_border', 'v12_mob_grey_fog_trooper', true).ok, true);
-      const offReport = calculateAndApplyOfflineProgress(sOff, 120, () => 0.5);
+      const offReport = calculateAndApplyOfflineProgress(sOff, 120, { now: Date.now(), rng: () => 0.5 });
       assert.ok((offReport?.kills ?? 0) > 0, `Offline combat failed for style ${styleId}`);
     }
 
@@ -446,7 +446,7 @@ describe('Stage XII-REALM-IMPLEMENT-01-B2: R29 Breakthrough, M_panel, V11 Anti-C
     equipV12Item(bossOn, 'weapon', 'eq_v12_t3_jidao_origin_sword', 'primordial', 12, 4);
     equipV12Item(bossOn, 'top', 'eq_v12_t3_ancestor_crown_armor', 'primordial', 12, 4);
     bossOn.currentHp = computeDerivedStats(bossOn).maxHp;
-    const bossOff = parseSaveJson(serializeGameStateToJson(bossOn))!;
+    const bossOff = parseSaveJson(serializeGameStateToJson(bossOn), Date.now())!;
 
     assert.equal(startCombatActivity(bossOn, 'xii_m16_jidao_severed_mountain', 'v12_boss_anlan_xiandi', false).ok, true);
     let bossKilled = false;
@@ -456,7 +456,7 @@ describe('Stage XII-REALM-IMPLEMENT-01-B2: R29 Breakthrough, M_panel, V11 Anti-C
     assert.equal(bossKilled, true, 'Online Anlan Boss kill should succeed at Tier 6 with V12 T3 gear');
 
     assert.equal(startCombatActivity(bossOff, 'xii_m16_jidao_severed_mountain', 'v12_boss_anlan_xiandi', false).ok, true);
-    const offBossReport = calculateAndApplyOfflineProgress(bossOff, 120, () => 0.5);
+    const offBossReport = calculateAndApplyOfflineProgress(bossOff, 120, { now: Date.now(), rng: () => 0.5 });
     assert.equal(offBossReport?.kills, 1, 'Offline Anlan Boss single-clear parity should win');
   });
 
@@ -602,7 +602,7 @@ describe('Stage XII-REALM-IMPLEMENT-01-B2: R29 Breakthrough, M_panel, V11 Anti-C
     assert.ok(v12Html.includes('data-stage-status="locked"'));
 
     // R00-R28 display untouched
-    const mortalState = createInitialGameState('凡胎测试');
+    const mortalState = createInitialGameState('凡胎测试', { now: Date.now() });
     mortalState.realmIndex = 5;
     assert.equal(getEffectiveRealmDisplay(mortalState).fullName, REALMS[5].fullName);
     assert.equal(getEffectiveRealmDisplay(mortalState).isR29V12Active, false);

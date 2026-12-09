@@ -599,6 +599,9 @@ export interface Volume12AnlanEvidenceContext {
   hasExplicitAncestorVictoryEvents?: boolean;
   modEnabled?: boolean;
   realmIndex?: number;
+  saveId?: string;
+  currentMapId?: string;
+  now?: number;
 }
 
 export function resolveVerifiedV12AnlanState(

@@ -12,6 +12,7 @@ import { getItemCount, removeItemFromInventory } from './inventorySystem';
 import { isModEnabled } from './modSystem';
 import { grantPlotFlag } from './plotProgressSystem';
 import { appendLog, syncQuestProgress } from './questSystem';
+import { checkGlobalStateMutationAllowed } from './volume12System';
 
 // =========================================================================
 // 1. Sea of Realms State Lifecycle & Seal Invariants (Mod Bucket Schema v7)
@@ -327,6 +328,16 @@ export function applyDarkErosion(
   safeMaxHp?: number
 ): DarkErosionApplyResult {
   const sea = ensureSeaOfRealmsState(state);
+  const writeGate = checkGlobalStateMutationAllowed(state, '累计黑暗侵蚀', now);
+  if (!writeGate.allowed) {
+    return {
+      appliedGain: 0,
+      newErosion: sea.darkErosion,
+      tier: getDarkErosionTier(sea.darkErosion),
+      safeRetreatTriggered: false,
+      message: writeGate.reason ?? '当前存档已进入全局只读状态。',
+    };
+  }
   if (!isModEnabled(state, 'perfect_zhetian') || rawGain <= 0) {
     return {
       appliedGain: 0,
@@ -460,6 +471,18 @@ export function purifyDarkErosion(
   tier: DarkErosionTier;
   message: string;
 } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '净化黑暗侵蚀', now);
+  if (!writeGate.allowed) {
+    const sea = ensureSeaOfRealmsState(state);
+    return {
+      ok: false,
+      method,
+      reducedBy: 0,
+      remainingErosion: sea.darkErosion,
+      tier: getDarkErosionTier(sea.darkErosion),
+      message: writeGate.reason ?? '当前存档已进入全局只读状态。',
+    };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return {
       ok: false,
@@ -636,6 +659,15 @@ export function advanceDarkResearchStage(
   grantsDarkEmperorPower: false;
   message: string;
 } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '推进暗黑研究', now);
+  if (!writeGate.allowed) {
+    return {
+      ok: false,
+      stage: state.seaOfRealms?.darkResearchStage ?? 0,
+      grantsDarkEmperorPower: false,
+      message: writeGate.reason ?? '当前存档已进入全局只读状态。',
+    };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, stage: 0, grantsDarkEmperorPower: false, message: '请先启用 Mod。' };
   }

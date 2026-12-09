@@ -86,7 +86,7 @@ function installMockStorage(): void {
 }
 
 function createV12BaseState(name = '3A1验证者'): GameState {
-  const state = createInitialGameState(name);
+  const state = createInitialGameState(name, { now: Date.now() });
   toggleModPack(state, 'perfect_zhetian', true);
   state.realmIndex = 29;
   state.stage = 'immortal';
@@ -511,7 +511,7 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
     // JSON roundtrip x3
     let reloaded = live;
     for (let i = 0; i < 3; i += 1) {
-      const parsed = parseSaveJson(serializeGameStateToJson(reloaded));
+      const parsed = parseSaveJson(serializeGameStateToJson(reloaded), Date.now());
       assert.ok(parsed);
       reloaded = parsed;
     }
@@ -522,9 +522,9 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
     assert.equal(reloaded.volume12?.researchActionCounts?.['act_res_pri_l1_analysis'], 1);
 
     // WDCS1 roundtrip
-    const token = exportEncryptedSave(reloaded);
+    const token = exportEncryptedSave(reloaded, Date.now());
     assert.ok(token.startsWith('WDCS1'));
-    const imported = importEncryptedSave(token);
+    const imported = importEncryptedSave(token, Date.now());
     assert.equal(imported.ok, true);
     assert.equal(imported.state?.volume12?.daoTraceInsight, snapDao);
     assert.equal(imported.state?.volume12?.researchProgress?.primordialPct, snapPri);
@@ -533,9 +533,9 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
     // 6-slot storage roundtrip
     const slotIds = ['slot_1', 'slot_2', 'slot_3', 'slot_4', 'slot_5', 'slot_6'] as const;
     for (const slotId of slotIds) {
-      const saved = trySaveGameToSlot(slotId, reloaded);
+      const saved = trySaveGameToSlot(slotId, reloaded, { now: Date.now() });
       assert.equal(saved.ok, true);
-      const slotLoaded = loadSaveSlot(slotId);
+      const slotLoaded = loadSaveSlot(slotId, Date.now());
       assert.equal(slotLoaded.ok, true);
       if (slotLoaded.ok) {
         assert.equal(slotLoaded.state.volume12?.daoTraceInsight, snapDao);

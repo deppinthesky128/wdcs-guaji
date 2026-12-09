@@ -77,7 +77,7 @@ afterEach(() => {
 });
 
 function createPreparedR29V12Actor(name = 'H02测试者'): GameState {
-  const s = createInitialGameState(name);
+  const s = createInitialGameState(name, { now: Date.now() });
   toggleModPack(s, 'perfect_zhetian', true);
   s.realmIndex = 29;
   s.stage = 'immortal';
@@ -257,8 +257,8 @@ describe('Stage XII-REALM-HARDEN-02: NEW-AUD3-01 Mod Migration defeatedBosses Ev
     for (let cycle = 0; cycle < 3; cycle += 1) {
       assert.equal(toggleModPack(fullBoss, 'perfect_zhetian', false, { bypassRealmLock: true }).ok, true);
       // Save while Mod is dormant -> load -> migrateGameStateModSchema preserves bucket cleanly
-      assert.equal(trySaveGameToSlot('slot_2', fullBoss).ok, true);
-      const loadedDormant = loadSaveSlot('slot_2');
+      assert.equal(trySaveGameToSlot('slot_2', fullBoss, { now: Date.now() }).ok, true);
+      const loadedDormant = loadSaveSlot('slot_2', Date.now());
       assert.equal(loadedDormant.ok, true);
       if (!loadedDormant.ok) throw new Error('Expected dormant slot load ok');
       migrateGameStateModSchema(loadedDormant.state);
@@ -274,7 +274,7 @@ describe('Stage XII-REALM-HARDEN-02: NEW-AUD3-01 Mod Migration defeatedBosses Ev
       assert.equal(loadedDormant.state.volume12?.anlanState.altarProtectorCleared, true);
 
       // WDCS1 export/import roundtrip + toggle back OFF/ON on fullBoss
-      const imp = importEncryptedSave(exportEncryptedSave(loadedDormant.state));
+      const imp = importEncryptedSave(exportEncryptedSave(loadedDormant.state, Date.now()), Date.now());
       assert.equal(imp.ok, true);
       if (!imp.ok) throw new Error('Expected encrypted import ok');
       assert.deepEqual(imp.state.defeatedBosses, fullBoss.defeatedBosses);
@@ -290,14 +290,14 @@ describe('Stage XII-REALM-HARDEN-02: NEW-AUD3-01 Mod Migration defeatedBosses Ev
     assert.equal(lockedOff.ok, false);
 
     // 4. R00..R28 & pre-V12 R29 untouched
-    const r12 = createInitialGameState('十二境');
+    const r12 = createInitialGameState('十二境', { now: Date.now() });
     r12.realmIndex = 12;
     const r12Stats = computeDerivedStats(r12);
     migrateGameStateModSchema(r12);
     assert.equal(r12.settings.enabledMods.perfect_zhetian, false);
     assert.deepEqual(computeDerivedStats(r12), r12Stats);
 
-    const preV12R29 = createInitialGameState('未入V12仙帝');
+    const preV12R29 = createInitialGameState('未入V12仙帝', { now: Date.now() });
     toggleModPack(preV12R29, 'perfect_zhetian', true);
     preV12R29.realmIndex = 29;
     migrateGameStateModSchema(preV12R29);

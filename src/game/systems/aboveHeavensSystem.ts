@@ -56,6 +56,7 @@ import {
   getV11CorruptionTierInfo,
   isV11HazardMap,
 } from './v11CorruptionSystem';
+import { checkGlobalStateMutationAllowed } from './volume12System';
 
 export { cloneAboveHeavensState, createDefaultAboveHeavensState };
 
@@ -127,6 +128,10 @@ export function enterAboveHeavens(
   state: GameState,
   now = Date.now()
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '进入第十一卷上苍之上', now);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   const check = checkAboveHeavensEntryEligibility(state);
   if (!check.eligible) {
     return { ok: false, message: check.reason ?? '尚未满足第十一卷开启条件。' };
@@ -169,6 +174,10 @@ export function refineV11Source(
   pathId: V11SourceRefinementId,
   now = Date.now()
 ): { ok: boolean; level: number; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '提炼V11本源道韵', now);
+  if (!writeGate.allowed) {
+    return { ok: false, level: 0, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens?.enteredAt) {
     return { ok: false, level: 0, message: '请先开启第十一卷【上苍之上】通道。' };
   }
@@ -217,6 +226,10 @@ export function purifyV11Region(
   mapId: string,
   now = Date.now()
 ): { ok: boolean; progress: number; unlockedMapId?: string; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '净化V11地域', now);
+  if (!writeGate.allowed) {
+    return { ok: false, progress: 0, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens?.enteredAt) {
     return { ok: false, progress: 0, message: '请先开启第十一卷【上苍之上】通道。' };
   }
@@ -277,6 +290,10 @@ export function discoverV11SourceNode(
   nodeId: string,
   now = Date.now()
 ): { ok: boolean; unlockedHiddenGap?: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '探索V11本源节点', now);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens?.enteredAt) {
     return { ok: false, message: '请先开启第十一卷【上苍之上】通道。' };
   }
@@ -328,6 +345,10 @@ export function observeM17Periphery(
   state: GameState,
   now = Date.now()
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '观测M17外围异常', now);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens?.enteredAt) {
     return { ok: false, message: '请先开启第十一卷【上苍之上】通道。' };
   }
@@ -366,6 +387,10 @@ export function reviseCh1HistoricalClue(
   revision: { stageCode: string; note: string; confidence: string; source?: string },
   now = Date.now()
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '修正V11历史线索', now);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens?.enteredAt) {
     return { ok: false, message: '请先开启第十一卷【上苍之上】通道。' };
   }
@@ -546,6 +571,10 @@ export function advanceXiAnomalyObservation(
   action: 'observe' | 'identify' | 'investigate' | { strategy: XiAnomalyStrategy },
   now = Date.now()
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '推进V11异常观测', now);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens?.enteredAt) {
     return { ok: false, message: '请先开启第十一卷【上苍之上】通道。' };
   }
@@ -655,6 +684,7 @@ export function syncV11CollectionAchievements(
   state: GameState,
   now = Date.now()
 ): string[] {
+  if (!checkGlobalStateMutationAllowed(state, '同步V11收集成就', now).allowed) { return []; }
   if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens) return [];
   const ah = state.aboveHeavens;
   const before = new Set(ah.xiCollectionAchievements ?? []);
@@ -679,6 +709,7 @@ export function grantUniqueV11EraRelic(
   sourceId: string,
   now = Date.now()
 ): { granted: boolean; recorded: boolean; record?: XiEraRelicRecord } {
+  if (!checkGlobalStateMutationAllowed(state, '授予V11纪元遗宝', now).allowed) { return { granted: false, recorded: false }; }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { granted: false, recorded: false };
   }
@@ -721,6 +752,7 @@ export function syncV11EraRelicsFromInventoryAndCodex(
   state: GameState,
   now = Date.now()
 ): void {
+  if (!checkGlobalStateMutationAllowed(state, '同步V11纪元遗宝', now).allowed) { return; }
   if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens) return;
   const ah = state.aboveHeavens;
   const knownIds = new Set<string>([
@@ -875,6 +907,7 @@ export function syncXiCh1ExplorationSideEffects(
   nodeId: string,
   now = Date.now()
 ): void {
+  if (!checkGlobalStateMutationAllowed(state, '同步V11探索副作用', now).allowed) { return; }
   if (!isModEnabled(state, 'perfect_zhetian')) return;
   const ah = ensureAboveHeavensState(state);
   if (!ah.xiAnomalyRecords) ah.xiAnomalyRecords = {};
@@ -1480,6 +1513,10 @@ export function advanceV11SealStage(
   stage: number,
   now = Date.now()
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '推进V11封印阶段', now);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens?.enteredAt) {
     return { ok: false, message: '请先开启第十一卷【上苍之上】通道。' };
   }
@@ -1553,6 +1590,10 @@ export function purchaseV11ShopItem(
   shopItemId: string,
   now = Date.now()
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '购买V11商店物品', now);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens?.enteredAt) {
     return { ok: false, message: '请先开启第十一卷【上苍之上】通道。' };
   }
@@ -1587,6 +1628,7 @@ export function recordV11CombatVictory(
   kills = 1,
   now = Date.now()
 ): void {
+  if (!checkGlobalStateMutationAllowed(state, '记录V11战斗胜利', now).allowed) { return; }
   if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens?.enteredAt) return;
   const monster = MONSTERS[monsterId];
   if (!monster || !monster.isV11WeirdEntity) return;

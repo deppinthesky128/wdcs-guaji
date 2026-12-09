@@ -8,12 +8,18 @@ import { appendLog } from './questSystem';
 import {
   getSaveSlotIndex,
   getSlotStorageKeys,
+  inspectSlotBadEndingProtection,
   isValidSaveSlotId,
   parseSaveJson,
   SaveSlotId,
   serializeGameStateToJson,
 } from './saveSystem';
 import { decryptSavePayload, encryptSavePayload, isEncryptedSaveToken } from './saveCrypto';
+import {
+  checkGlobalStateMutationAllowed,
+  getDeterministicStateNow,
+  isValidNowTimestamp,
+} from './volume12System';
 
 export interface CdkDefinition {
   code: string;
@@ -78,7 +84,8 @@ export const DEV_BACKUP_STORAGE_KEY = 'wudao_changshenglu_dev_sandbox_backup_v1'
 
 export function redeemCdkCode(
   state: GameState,
-  rawCode: string
+  rawCode: string,
+  now?: number
 ): {
   ok: boolean;
   unlockedDevMode?: boolean;
@@ -86,6 +93,10 @@ export function redeemCdkCode(
   unlockedOfflineDemo?: boolean;
   message: string;
 } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '兑换礼码', now);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+  }
   const trimmed = rawCode.trim();
   if (!trimmed) {
     return { ok: false, message: '请输入有效的兑换码。' };
@@ -280,7 +291,8 @@ function getDiagStorageOrNull(): Storage | null {
 
 function inspectSandboxBackupRaw(
   raw: string,
-  requiredSlotId?: SaveSlotId
+  requiredSlotId?: SaveSlotId,
+  now?: number
 ): SandboxEnvelopeCheckResult {
   try {
     const trimmed = raw.trim();
@@ -354,7 +366,12 @@ function inspectSandboxBackupRaw(
             reason: `sandbox_decrypt_failed:${dec.reason}`,
           };
         }
-        const restored = parseSaveJson(dec.plainJson);
+        const resolvedNow = isValidNowTimestamp(now)
+          ? now
+          : isValidNowTimestamp(parsedObj.createdAt)
+            ? parsedObj.createdAt
+            : 1_700_000_000_000;
+        const restored = parseSaveJson(dec.plainJson, resolvedNow);
         if (!restored) {
           return {
             kind: 'invalid_envelope',
@@ -385,7 +402,8 @@ function inspectSandboxBackupRaw(
     }
 
     // Legacy compatibility fallback: strictly validate via parseSaveJson (never raw cast)
-    const legacy = parseSaveJson(trimmed);
+    const legacyNow = isValidNowTimestamp(now) ? now : 1_700_000_000_000;
+    const legacy = parseSaveJson(trimmed, legacyNow);
     if (legacy) {
       return { kind: 'legacy_valid', state: legacy };
     }
@@ -481,6 +499,7 @@ function saveSandboxBackupAtKey(
       };
     }
 
+    const createdTs = getDeterministicStateNow(state);
     const plainJson = serializeGameStateToJson(state);
     const encryptedPayload = encryptSavePayload(plainJson);
     const envelope: DevSandboxBackupEnvelope = slotId
@@ -489,14 +508,14 @@ function saveSandboxBackupAtKey(
           backupVersion: 3,
           slotId,
           sourceSaveId: state.saveId,
-          createdAt: Date.now(),
+          createdAt: createdTs,
           payload: encryptedPayload,
         }
       : {
           kind: 'wdcs_dev_sandbox_backup',
           backupVersion: 2,
           sourceSaveId: state.saveId,
-          createdAt: Date.now(),
+          createdAt: createdTs,
           payload: encryptedPayload,
         };
     const serialized = JSON.stringify(envelope);
@@ -522,7 +541,8 @@ function saveSandboxBackupAtKey(
 function restoreSandboxBackupAtKey(
   storageKey: string,
   expectedSaveId?: string,
-  requiredSlotId?: SaveSlotId
+  requiredSlotId?: SaveSlotId,
+  now?: number
 ): GameState | null {
   try {
     const storage = getDiagStorageOrNull();
@@ -530,13 +550,26 @@ function restoreSandboxBackupAtKey(
     const raw = storage.getItem(storageKey);
     if (!raw) return null;
 
-    const inspected = inspectSandboxBackupRaw(raw, requiredSlotId);
+    const inspected = inspectSandboxBackupRaw(raw, requiredSlotId, now);
     if (inspected.kind === 'valid_envelope') {
       if (requiredSlotId && inspected.envelope.slotId !== requiredSlotId) {
         return null;
       }
       if (expectedSaveId && inspected.envelope.sourceSaveId !== expectedSaveId) {
         return null;
+      }
+      if (requiredSlotId) {
+        const resolvedNow = isValidNowTimestamp(now)
+          ? now
+          : Math.max(
+              inspected.envelope.createdAt ?? 0,
+              getDeterministicStateNow(inspected.state),
+              1
+            );
+        const protection = inspectSlotBadEndingProtection(requiredSlotId, resolvedNow);
+        if (!protection.canRestoreSandboxInPlace) {
+          return null;
+        }
       }
       storage.removeItem(storageKey);
       return inspected.state;
@@ -602,13 +635,15 @@ export function saveSlotSandboxBackup(
 
 export function restoreSlotSandboxBackup(
   slotId: SaveSlotId,
-  expectedSaveId?: string
+  expectedSaveId?: string,
+  now?: number
 ): GameState | null {
   if (!isValidSaveSlotId(slotId)) return null;
   return restoreSandboxBackupAtKey(
     getSlotStorageKeys(slotId).devSandboxBackup,
     expectedSaveId,
-    slotId
+    slotId,
+    now
   );
 }
 

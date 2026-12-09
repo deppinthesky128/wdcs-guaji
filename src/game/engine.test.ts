@@ -768,7 +768,7 @@ import { UpperFactionType } from './types';
 const fixedRng = () => 0.25;
 
 function exportPlainSaveForMigrationTest(state: ReturnType<typeof createInitialGameState>): any {
-  const token = exportSaveJson(state);
+  const token = exportSaveJson(state, Date.now());
   assert.equal(isEncryptedSaveToken(token), true, 'exportSaveJson must return encrypted WDCS1 token');
   const dec = decryptSavePayload(token);
   if (!dec.ok) {
@@ -778,7 +778,7 @@ function exportPlainSaveForMigrationTest(state: ReturnType<typeof createInitialG
 }
 
 test('initial state boots in mortal stage with starter items and quests', () => {
-  const state = createInitialGameState('林轩', 1000);
+  const state = createInitialGameState('林轩', { now: 1000 });
   assert.equal(state.stage, 'mortal');
   assert.equal(state.realmIndex, 0);
   assert.equal(state.playerName, '林轩');
@@ -790,7 +790,7 @@ test('initial state boots in mortal stage with starter items and quests', () => 
 });
 
 test('equipping starter sword raises attack and completes first quest', () => {
-  const state = createInitialGameState('林轩', 1000);
+  const state = createInitialGameState('林轩', { now: 1000 });
   const beforeAtk = computeDerivedStats(state).atk;
   const sword = state.inventory.find((i) => i.itemId === 'eq_bamboo_sword');
   assert.ok(sword);
@@ -833,7 +833,7 @@ test('five elements overcoming and spirit root cultivation synergy work as desig
 });
 
 test('auto-combat kills wild rabbit, grants xp/copper/loot, and updates codex', () => {
-  const state = createInitialGameState('林轩', 1000);
+  const state = createInitialGameState('林轩', { now: 1000 });
   const sword = state.inventory.find((i) => i.itemId === 'eq_bamboo_sword')!;
   equipInventoryItem(state, sword.uid);
 
@@ -843,7 +843,7 @@ test('auto-combat kills wild rabbit, grants xp/copper/loot, and updates codex', 
   const copperBefore = state.copper;
   let killed = false;
   for (let i = 0; i < 60; i++) {
-    const ev = tickGame(state, 0.25, fixedRng);
+    const ev = tickGame(state, 0.25, { now: Date.now(), rng: fixedRng });
     if (ev.killed) {
       killed = true;
       break;
@@ -856,7 +856,7 @@ test('auto-combat kills wild rabbit, grants xp/copper/loot, and updates codex', 
 });
 
 test('combat view map tab follow key stays stable across game ticks while a combat target is selected', () => {
-  let state = createInitialGameState('林轩', 1000);
+  let state = createInitialGameState('林轩', { now: 1000 });
   const sword = state.inventory.find((i) => i.itemId === 'eq_bamboo_sword')!;
   equipInventoryItem(state, sword.uid);
   state.unlockedMaps.push('blackwind_camp');
@@ -870,7 +870,7 @@ test('combat view map tab follow key stays stable across game ticks while a comb
   for (let i = 0; i < 40; i++) {
     const prevActivity = state.activity;
     const next = structuredClone(state);
-    tickGame(next, 0.1, fixedRng);
+    tickGame(next, 0.1, { now: Date.now(), rng: fixedRng });
     assert.notEqual(next.activity, prevActivity);
     assert.equal(getCombatViewFollowMapId(next), 'bamboo_forest');
     state = next;
@@ -888,13 +888,13 @@ test('combat view map tab follow key stays stable across game ticks while a comb
 });
 
 test('gathering and crafting consume materials, grant skill & mastery XP, and create output', () => {
-  const state = createInitialGameState('林轩', 1000);
+  const state = createInitialGameState('林轩', { now: 1000 });
   const gStart = startGatheringActivity(state, 'mine_copper');
   assert.equal(gStart.ok, true);
 
   // Tick enough seconds to mine multiple times
   for (let i = 0; i < 40; i++) {
-    tickGame(state, 0.5, fixedRng);
+    tickGame(state, 0.5, { now: Date.now(), rng: fixedRng });
   }
   const oreCount = getItemCount(state, 'ore_copper');
   assert.ok(oreCount >= 3);
@@ -906,14 +906,14 @@ test('gathering and crafting consume materials, grant skill & mastery XP, and cr
   assert.equal(cStart.ok, true);
 
   for (let i = 0; i < 15; i++) {
-    tickGame(state, 0.5, fixedRng);
+    tickGame(state, 0.5, { now: Date.now(), rng: fixedRng });
   }
   assert.ok(getItemCount(state, 'eq_copper_ring') >= 1);
   assert.ok(state.statsTracker.totalCrafted >= 1);
 });
 
 test('realm breakthrough validates requirements, unlocks maps & ring slots, and supports mortal-to-immortal ascension', () => {
-  const state = createInitialGameState('林轩', 1000);
+  const state = createInitialGameState('林轩', { now: 1000 });
   const initialCheck = checkBreakthroughRequirements(state);
   assert.equal(initialCheck.canBreakthrough, false);
 
@@ -949,9 +949,9 @@ test('realm breakthrough validates requirements, unlocks maps & ring slots, and 
 });
 
 test('offline calculation caps at 24h, simulates combat & cultivation, and safely retreats on lethal enemies', () => {
-  const state = createInitialGameState('林轩', 1000);
+  const state = createInitialGameState('林轩', { now: 1000 });
   startCultivatingActivity(state);
-  const report = calculateAndApplyOfflineProgress(state, 30 * 3600, fixedRng);
+  const report = calculateAndApplyOfflineProgress(state, 30 * 3600, { now: Date.now(), rng: fixedRng });
   assert.ok(report);
   assert.equal(report.cappedAt24h, true);
   assert.equal(report.durationSec, MAX_OFFLINE_SECONDS);
@@ -960,7 +960,7 @@ test('offline calculation caps at 24h, simulates combat & cultivation, and safel
   // Lethal combat test -> should retreat safely instead of dying infinitely
   state.unlockedMaps.push('crimson_mountain');
   startCombatActivity(state, 'crimson_mountain', 'crimson_demon_lord', true);
-  const combatReport = calculateAndApplyOfflineProgress(state, 3600, fixedRng);
+  const combatReport = calculateAndApplyOfflineProgress(state, 3600, { now: Date.now(), rng: fixedRng });
   assert.ok(combatReport);
   assert.equal(combatReport.retreatedSafely, true);
   assert.equal(state.currentMapId, 'novice_village');
@@ -968,7 +968,7 @@ test('offline calculation caps at 24h, simulates combat & cultivation, and safel
 });
 
 test('save export and import round-trip preserves full state, unequip and sell work', () => {
-  const state = createInitialGameState('叶尘', 1000);
+  const state = createInitialGameState('叶尘', { now: 1000 });
   const sword = state.inventory.find((i) => i.itemId === 'eq_bamboo_sword')!;
   equipInventoryItem(state, sword.uid);
   assert.equal(unequipSlot(state, 'weapon'), true);
@@ -978,35 +978,35 @@ test('save export and import round-trip preserves full state, unequip and sell w
   assert.equal(sell.ok, true);
   assert.ok(sell.copperGained > 0);
 
-  const json = exportSaveJson(state);
-  const restored = parseSaveJson(json);
+  const json = exportSaveJson(state, Date.now());
+  const restored = parseSaveJson(json, Date.now());
   assert.ok(restored);
   assert.equal(restored.playerName, '叶尘');
   assert.equal(restored.copper, state.copper);
-  assert.equal(parseSaveJson('not-valid-json'), null);
+  assert.equal(parseSaveJson('not-valid-json', Date.now()), null);
 });
 
 test('advanceGame speed multipliers (1X/2X/5X/10X) scale cultivation and gathering accurately', () => {
-  const s1 = createInitialGameState('测试甲', 1000);
-  const s10 = createInitialGameState('测试乙', 1000);
+  const s1 = createInitialGameState('测试甲', { now: 1000 });
+  const s10 = createInitialGameState('测试乙', { now: 1000 });
   startCultivatingActivity(s1);
   startCultivatingActivity(s10);
 
   // Run 10 ticks of 0.1s each (= 1s real time)
   for (let i = 0; i < 10; i++) {
-    advanceGame(s1, 0.1, 1, fixedRng);
-    advanceGame(s10, 0.1, 10, fixedRng);
+    advanceGame(s1, 0.1, { now: Date.now(), speedMultiplier: 1, rng: fixedRng });
+    advanceGame(s10, 0.1, { now: Date.now(), speedMultiplier: 10, rng: fixedRng });
   }
   assert.ok(s10.cultivationXp > s1.cultivationXp * 9.5);
 
-  const g1 = createInitialGameState('采集甲', 1000);
-  const g10 = createInitialGameState('采集乙', 1000);
+  const g1 = createInitialGameState('采集甲', { now: 1000 });
+  const g10 = createInitialGameState('采集乙', { now: 1000 });
   startGatheringActivity(g1, 'mine_copper');
   startGatheringActivity(g10, 'mine_copper');
 
   for (let i = 0; i < 10; i++) {
-    advanceGame(g1, 0.1, 1, fixedRng);
-    advanceGame(g10, 0.1, 10, fixedRng);
+    advanceGame(g1, 0.1, { now: Date.now(), speedMultiplier: 1, rng: fixedRng });
+    advanceGame(g10, 0.1, { now: Date.now(), speedMultiplier: 10, rng: fixedRng });
   }
   // 1s at 1X hasn't completed 2.6s mining; 1s at 10X (=10s) completes multiple gathers
   assert.equal(g1.statsTracker.totalGathered, 0);
@@ -1014,7 +1014,7 @@ test('advanceGame speed multipliers (1X/2X/5X/10X) scale cultivation and gatheri
 });
 
 test('autoEquipBestGear equips highest-benefit eligible gear across slots and unlocked rings', () => {
-  const state = createInitialGameState('配装侠', 1000);
+  const state = createInitialGameState('配装侠', { now: 1000 });
   state.realmIndex = 1; // Unlocks eq_iron_sword (req 1) and eq_jade_ring (req 1), still blocks eq_silver_sword (req 3)
 
   // Add multiple weapons (common bamboo sword already in bag) + iron sword + locked-realm silver sword
@@ -1047,7 +1047,7 @@ test('autoEquipBestGear equips highest-benefit eligible gear across slots and un
 });
 
 test('dismantle and batch sell equipment respect locked items and rarity scope', () => {
-  const state = createInitialGameState('铁匠侠', 1000);
+  const state = createInitialGameState('铁匠侠', { now: 1000 });
   const lockedSword = addItemToInventory(state, 'eq_copper_blade', 1, {
     rarityOverride: 'common',
     rng: fixedRng,
@@ -1094,7 +1094,7 @@ test('dismantle and batch sell equipment respect locked items and rarity scope',
 });
 
 test('resolveQuestDestination routes each quest objective to the right screen and advances multi-step quests', () => {
-  const state = createInitialGameState('追踪侠', 1000);
+  const state = createInitialGameState('追踪侠', { now: 1000 });
 
   // Equip quest -> equipment tab
   assert.equal(resolveQuestDestination(state, 'q_main_1_first_weapon')?.tab, 'equipment');
@@ -1124,7 +1124,7 @@ test('resolveQuestDestination routes each quest objective to the right screen an
 });
 
 test('checkBreakthroughRequirements exposes itemId and resolveItemAcquisition routes directly to sources', () => {
-  const state = createInitialGameState('破境侠', 1000);
+  const state = createInitialGameState('破境侠', { now: 1000 });
 
   // Realm 0 -> 1 requires herb_blood_grass -> routes to skills (herbalism)
   const chk0 = checkBreakthroughRequirements(state);
@@ -1167,7 +1167,7 @@ test('exhaustive supply-chain audit: every realm breakthrough item and sub-ingre
     if (reqItems.length === 0) continue;
 
     // Simulate a player standing at currentIdx trying to break into nextRealm
-    const state = createInitialGameState('审计侠', 1000);
+    const state = createInitialGameState('审计侠', { now: 1000 });
     state.realmIndex = currentIdx;
     state.stage = REALMS[currentIdx].stage;
     if (state.stage === 'immortal') {
@@ -1223,7 +1223,7 @@ test('exhaustive supply-chain audit: every realm breakthrough item and sub-ingre
   }
 
   // Verify immortal crafting recipes reject mortal stage and allow immortal stage
-  const mortalState = createInitialGameState('凡人测试', 1000);
+  const mortalState = createInitialGameState('凡人测试', { now: 1000 });
   addItemToInventory(mortalState, 'ore_spirit_jade', 5);
   addItemToInventory(mortalState, 'herb_fire_lotus', 5);
   addItemToInventory(mortalState, 'mat_demon_core', 5);
@@ -1284,7 +1284,7 @@ test('complete 30-realm ladder from 元婴 to 仙帝 satisfies >=5x True Immorta
 });
 
 test('anti-spoiler character codex hides Stage-0 legends at start and aura pressure blocks weak players from probing supremes', () => {
-  const state = createInitialGameState('初入江湖', 1000);
+  const state = createInitialGameState('初入江湖', { now: 1000 });
   toggleModPack(state, 'perfect_zhetian', true);
 
   // Only Tier-1 village chief should be known at Lv.1; future legends must NOT leak into Codex
@@ -1338,7 +1338,7 @@ test('anti-spoiler character codex hides Stage-0 legends at start and aura press
 });
 
 test('progressive era unlock gates Zhetian behind Chaotic Ancient, advances 5-stage character reveals, and enforces dual-gate inheritances', () => {
-  const state = createInitialGameState('古史行者', 1000);
+  const state = createInitialGameState('古史行者', { now: 1000 });
   toggleModPack(state, 'perfect_zhetian', true);
   state.stage = 'immortal';
   state.spiritRoot.awakened = true;
@@ -1410,14 +1410,14 @@ test('progressive era unlock gates Zhetian behind Chaotic Ancient, advances 5-st
   // Backward compatibility: legacy save without `lore` parses and initializes cleanly
   const legacyRaw = exportPlainSaveForMigrationTest(state);
   delete legacyRaw.lore;
-  const migrated = parseSaveJson(JSON.stringify(legacyRaw));
+  const migrated = parseSaveJson(JSON.stringify(legacyRaw), Date.now());
   assert.ok(migrated);
   assert.ok(migrated.lore.unlockedEras.includes('mortal_jianghu'));
   assert.equal(WORLD_ERAS.length, 6);
 });
 
 test('vanilla default mode keeps Perfect World & Zhetian Mod Pack OFF with zero IP leakage and full 30-realm progression', () => {
-  const state = createInitialGameState('纯粹武者', 1000);
+  const state = createInitialGameState('纯粹武者', { now: 1000 });
   assert.equal(isModEnabled(state, 'perfect_zhetian'), false);
 
   // No map clues, no appearing legend characters, and Mod techniques are hidden
@@ -1492,7 +1492,7 @@ test('vanilla default mode keeps Perfect World & Zhetian Mod Pack OFF with zero 
 });
 
 test('hot-toggling Mod Pack ON and OFF switches presentation, suspends/restores Mod techniques, and preserves lore progress', () => {
-  const state = createInitialGameState('双界旅人', 1000);
+  const state = createInitialGameState('双界旅人', { now: 1000 });
   state.stage = 'immortal';
   state.spiritRoot.awakened = true;
   state.realmIndex = 25;
@@ -1539,26 +1539,26 @@ test('hot-toggling Mod Pack ON and OFF switches presentation, suspends/restores 
 
 test('legacy save migration auto-enables Mod Pack only for saves with prior lore progress', () => {
   // 1. Legacy save with lore progress -> auto-enables perfect_zhetian
-  const withLore = createInitialGameState('旧日古史者', 1000);
+  const withLore = createInitialGameState('旧日古史者', { now: 1000 });
   withLore.lore.discoveredClues.push('clue_novice_sword_scar');
   const rawWithLore = exportPlainSaveForMigrationTest(withLore);
   delete rawWithLore.settings.enabledMods;
-  const parsedWithLore = parseSaveJson(JSON.stringify(rawWithLore));
+  const parsedWithLore = parseSaveJson(JSON.stringify(rawWithLore), Date.now());
   assert.ok(parsedWithLore);
   assert.equal(isModEnabled(parsedWithLore, 'perfect_zhetian'), true);
 
   // 2. Clean legacy save without lore progress -> defaults to pure vanilla (false)
-  const cleanLegacy = createInitialGameState('旧日凡人', 1000);
+  const cleanLegacy = createInitialGameState('旧日凡人', { now: 1000 });
   const rawClean = exportPlainSaveForMigrationTest(cleanLegacy);
   delete rawClean.settings.enabledMods;
-  const parsedClean = parseSaveJson(JSON.stringify(rawClean));
+  const parsedClean = parseSaveJson(JSON.stringify(rawClean), Date.now());
   assert.ok(parsedClean);
   assert.equal(isModEnabled(parsedClean, 'perfect_zhetian'), false);
 });
 
 test('Phase 4 Mod Compatibility Matrix A-F: strict save separation, safe hot-toggle sanitization, lossless restore, and reload persistence', () => {
   // Case A: Fresh save, Mod OFF -> zero Mod-only maps/monsters/quests/items visible
-  const caseA = createInitialGameState('兼容A', 1000);
+  const caseA = createInitialGameState('兼容A', { now: 1000 });
   assert.equal(isModEnabled(caseA, 'perfect_zhetian'), false);
   assert.equal(getVisibleMaps(caseA).some((m) => m.id === 'stone_village'), false);
   assert.equal(getVisibleMaps(caseA).some((m) => m.id === 'kunpeng_nest'), false);
@@ -1566,14 +1566,14 @@ test('Phase 4 Mod Compatibility Matrix A-F: strict save separation, safe hot-tog
   assert.equal(startGatheringActivity(caseA, 'gather_wilderness_bone').ok, false);
 
   // Case B: Fresh save, Mod ON -> loads all Mod expansion maps/quests/gathering cleanly
-  const caseB = createInitialGameState('兼容B', 1000);
+  const caseB = createInitialGameState('兼容B', { now: 1000 });
   assert.equal(toggleModPack(caseB, 'perfect_zhetian', true).ok, true);
   assert.equal(getVisibleMaps(caseB).some((m) => m.id === 'stone_village'), true);
   assert.equal(getVisibleMaps(caseB).some((m) => m.id === 'kunpeng_nest'), true);
   assert.equal(getVisibleQuests(caseB).some((q) => q.id === 'q_mod_v1_0_relic'), true);
 
   // Case C: Existing base save with copper/realm/equipment enables Mod mid-game without corrupting base fields
-  const caseC = createInitialGameState('兼容C', 1000);
+  const caseC = createInitialGameState('兼容C', { now: 1000 });
   caseC.copper = 12345;
   caseC.realmIndex = 5;
   caseC.statsTracker.totalKills = 42;
@@ -1585,7 +1585,7 @@ test('Phase 4 Mod Compatibility Matrix A-F: strict save separation, safe hot-tog
   assert.ok(caseC.modConfig?.installedMods.perfect_zhetian.enabled);
 
   // Case D: Mod ON -> earn Mod items, complete exploration/puzzles/quests, stand in Mod map & run Mod gathering -> disable Mod
-  const caseD = createInitialGameState('兼容D', 1000);
+  const caseD = createInitialGameState('兼容D', { now: 1000 });
   toggleModPack(caseD, 'perfect_zhetian', true);
   caseD.stage = 'immortal';
   caseD.spiritRoot.awakened = true;
@@ -1623,20 +1623,20 @@ test('Phase 4 Mod Compatibility Matrix A-F: strict save separation, safe hot-tog
   assert.equal(caseD.copper, copperBeforeDup);
 
   // Case F: Reload round-trip with Mod ON preserves save version v2, modConfig, modSaves, exploration, pity & prevents double offline settlement
-  const json = exportSaveJson(caseD);
-  const reloaded = parseSaveJson(json);
+  const json = exportSaveJson(caseD, Date.now());
+  const reloaded = parseSaveJson(json, Date.now());
   assert.ok(reloaded);
   assert.equal(reloaded.version, 2);
   assert.equal(isModEnabled(reloaded, 'perfect_zhetian'), true);
   assert.equal(reloaded.exploration?.puzzles['puz_v1_relic_resonance']?.solved, true);
   assert.equal(reloaded.pityCounters['wilderness_golden_lion:mat_wilderness_bone'], 3);
-  const offReport = calculateAndApplyOfflineProgress(reloaded, 120, fixedRng);
+  const offReport = calculateAndApplyOfflineProgress(reloaded, 120, { now: Date.now(), rng: fixedRng });
   assert.ok(offReport);
   assert.equal(reloaded.offlineMeta?.lastDurationSec, 120);
 });
 
 test('Phase 4 Volume 1 Complete Playable Storyline (Prologue -> Stone Village -> Great Wilderness -> Baiduan Mountain -> Kunpeng Nest)', () => {
-  const state = createInitialGameState('大荒行者', 1000);
+  const state = createInitialGameState('大荒行者', { now: 1000 });
   toggleModPack(state, 'perfect_zhetian', true);
   state.stage = 'immortal';
   state.spiritRoot.awakened = true;
@@ -1771,7 +1771,7 @@ test('Phase 4 Volume 1 Complete Playable Storyline (Prologue -> Stone Village ->
 });
 
 test('Phase 5 Deterministic Drop Pity guarantees drops at exact thresholds and persists counters', () => {
-  const state = createInitialGameState('保底测试', 1000);
+  const state = createInitialGameState('保底测试', { now: 1000 });
   toggleModPack(state, 'perfect_zhetian', true);
   const eliteMob = MONSTERS.wilderness_golden_lion;
   const eliteDrop = eliteMob.drops.find((d) => d.chance < 0.99)!;
@@ -1801,7 +1801,7 @@ test('Phase 5 Deterministic Drop Pity guarantees drops at exact thresholds and p
 
 test('Phase 5 Automated Diagnostics Audits (Supply Chain, Exploration Graph, Power Curve, Save Integrity) report zero critical errors', () => {
   for (const modOn of [false, true]) {
-    const state = createInitialGameState('巡检侠', 1000);
+    const state = createInitialGameState('巡检侠', { now: 1000 });
     if (modOn) toggleModPack(state, 'perfect_zhetian', true);
 
     const supply = auditMaterialSupplyChain(state);
@@ -1827,7 +1827,7 @@ test('Phase 5 Automated Diagnostics Audits (Supply Chain, Exploration Graph, Pow
 });
 
 test('Phase 5 CDK Redemption, hidden eccoo developer mode unlock, and sandbox clone isolation', () => {
-  const state = createInitialGameState('礼包侠', 1000);
+  const state = createInitialGameState('礼包侠', { now: 1000 });
   const initialCopper = state.copper;
 
   // Normal CDK works once and rejects duplicate
@@ -1860,7 +1860,7 @@ test('Phase 5 CDK Redemption, hidden eccoo developer mode unlock, and sandbox cl
   assert.equal(FORCE_ENABLE_MOD_CDK_CODE, '三十年河东三十年河西，莫欺少年穷');
 
   // 1) Works in unfrozen early realm without leaking into redeemedCdks UI list
-  const earlyVanilla = createInitialGameState('萧炎初入', 1000);
+  const earlyVanilla = createInitialGameState('萧炎初入', { now: 1000 });
   assert.equal(isModEnabled(earlyVanilla, 'perfect_zhetian'), false);
   const earlyRes = redeemCdkCode(earlyVanilla, '  三十年河东三十年河西，莫欺少年穷  ');
   assert.equal(earlyRes.ok, true);
@@ -1869,7 +1869,7 @@ test('Phase 5 CDK Redemption, hidden eccoo developer mode unlock, and sandbox cl
   assert.equal(earlyVanilla.redeemedCdks.includes(FORCE_ENABLE_MOD_CDK_CODE), false);
 
   // 2) Works even when realmIndex > 22 and Mod is frozen_disabled (locked OFF)
-  const lockedOff = createInitialGameState('老祖逆天', 2000);
+  const lockedOff = createInitialGameState('老祖逆天', { now: 2000 });
   lockedOff.realmIndex = 25;
   freezeModRealmStatusOnBreakthrough(lockedOff, 'perfect_zhetian');
   assert.equal(isModEnabled(lockedOff, 'perfect_zhetian'), false);
@@ -1886,7 +1886,7 @@ test('Phase 5 CDK Redemption, hidden eccoo developer mode unlock, and sandbox cl
 
   // Persists as enabled across save serialization and reload (normalizeModRealmFreezeState)
   const savedJson = serializeGameStateToJson(lockedOff);
-  const reloaded = parseSaveJson(savedJson);
+  const reloaded = parseSaveJson(savedJson, Date.now());
   assert.ok(reloaded);
   assert.equal(isModEnabled(reloaded, 'perfect_zhetian'), true);
   assert.equal(reloaded.modConfig?.installedMods.perfect_zhetian?.realmFreeze?.status, 'frozen_enabled');
@@ -1899,8 +1899,8 @@ test('Phase 5 CDK Redemption, hidden eccoo developer mode unlock, and sandbox cl
 
   // Hidden 1-hour offline demo CDK: '冰菓！！！' (archive-scoped button visibility)
   assert.equal(OFFLINE_DEMO_CDK_CODE, '冰菓！！！');
-  const saveA = createInitialGameState('折木奉太郎', 1000);
-  const saveB = createInitialGameState('千反田爱瑠', 1000);
+  const saveA = createInitialGameState('折木奉太郎', { now: 1000 });
+  const saveB = createInitialGameState('千反田爱瑠', { now: 1000 });
   assert.equal(saveA.offlineDemoUnlocked, false);
   assert.equal(saveB.offlineDemoUnlocked, false);
 
@@ -1942,7 +1942,7 @@ test('Phase 5 CDK Redemption, hidden eccoo developer mode unlock, and sandbox cl
   assert.equal(renderSettingsHtml(saveB).includes('体验 1 小时闭关速演'), false);
 
   // Persists across save/reload ONLY for unlocked save
-  const reloadedA = parseSaveJson(serializeGameStateToJson(saveA));
+  const reloadedA = parseSaveJson(serializeGameStateToJson(saveA), Date.now());
   assert.ok(reloadedA);
   assert.equal(reloadedA.offlineDemoUnlocked, true);
   assert.equal(renderSettingsHtml(reloadedA).includes('体验 1 小时闭关速演'), true);
@@ -1963,7 +1963,7 @@ test('Attribute bulk allocation tiers (>1000/+100, >10000/+1000, >100000/+10000)
   assert.deepEqual(getAttributeAllocateIncrements(100001), [1, 5, 100, 1000, 10000]);
 
   // 2. Normal bulk allocations preserve exact conservation
-  const state = createInitialGameState('校验侠', 1000);
+  const state = createInitialGameState('校验侠', { now: 1000 });
   state.unspentAttrPoints = 150000;
   const startStr = state.baseAttributes.strength;
   assert.equal(allocateAttributePoint(state, 'strength', 10000), true);
@@ -2023,7 +2023,7 @@ test('Attribute bulk allocation tiers (>1000/+100, >10000/+1000, >100000/+10000)
       comprehension: 20,
     },
   });
-  const parsed = parseSaveJson(tamperedJson);
+  const parsed = parseSaveJson(tamperedJson, Date.now());
   assert.ok(parsed);
   assert.equal(parsed.unspentAttrPoints, 0);
   assert.equal(parsed.baseAttributes.strength, MAX_SINGLE_BASE_ATTRIBUTE);
@@ -2034,7 +2034,7 @@ test('Attribute bulk allocation tiers (>1000/+100, >10000/+1000, >100000/+10000)
 });
 
 test('Interactive Exploration Gameplay: NPC dialogue/item rituals, >10x Shi Hao sparring, Lv.15/16 gathering hand-in, 10-min timed auto-complete, A+B gated cross-map hidden chain, and repeatable patrol cooldowns', () => {
-  const state = createInitialGameState('交互探索侠', 1000);
+  const state = createInitialGameState('交互探索侠', { now: 1000 });
   toggleModPack(state, 'perfect_zhetian', true);
   state.stage = 'immortal';
   state.spiritRoot.awakened = true;
@@ -2209,7 +2209,7 @@ test('Interactive Exploration Gameplay: NPC dialogue/item rituals, >10x Shi Hao 
 });
 
 test('Stage 6 Volume 2《北海鲲鹏巢》: 5-layer progressive unlock, marine gathering, puzzles, 5-wave Agility Trial, Strength & Comprehension Trials', () => {
-  const state = createInitialGameState('北海行者', 1000);
+  const state = createInitialGameState('北海行者', { now: 1000 });
   toggleModPack(state, 'perfect_zhetian', true);
   state.stage = 'immortal';
   state.spiritRoot.awakened = true;
@@ -2390,7 +2390,7 @@ test('Stage 6 Volume 2《北海鲲鹏巢》: 5-layer progressive unlock, marine 
 });
 
 test('Stage 6 Ten Fiends Long-Term Inheritance: Kunpeng 5-stage growth (Stage 3 techniques, Stage 5 locked) & other 9 fiends strictly veiled', () => {
-  const state = createInitialGameState('十凶传人', 1000);
+  const state = createInitialGameState('十凶传人', { now: 1000 });
   toggleModPack(state, 'perfect_zhetian', true);
   state.stage = 'immortal';
   state.spiritRoot.awakened = true;
@@ -2453,7 +2453,7 @@ test('Stage 6 Ten Fiends Long-Term Inheritance: Kunpeng 5-stage growth (Stage 3 
 });
 
 test('Stage 6 Five Combat Styles, Auto-Combat Strategy, Presets, Buff Pills, and Style-Weighted Auto-Equip', () => {
-  const state = createInitialGameState('流派宗师', 1000);
+  const state = createInitialGameState('流派宗师', { now: 1000 });
   state.realmIndex = 10;
   state.baseAttributes.strength = 80;
   state.baseAttributes.constitution = 80;
@@ -2542,7 +2542,7 @@ test('Stage 6 Five Combat Styles, Auto-Combat Strategy, Presets, Buff Pills, and
 
 test('Stage 6 Offline Boundary, Long-Term Idle Simulator (5 Archetypes x 8h/24h/72h), Supply/Cycle Audit, Mod Hot-Toggle & Legacy Save', () => {
   // 1. Offline settlement includes clear boundary note & never skips exploration/puzzles
-  const state = createInitialGameState('长线挂机侠', 1000);
+  const state = createInitialGameState('长线挂机侠', { now: 1000 });
   toggleModPack(state, 'perfect_zhetian', true);
   state.stage = 'immortal';
   state.spiritRoot.awakened = true;
@@ -2552,7 +2552,7 @@ test('Stage 6 Offline Boundary, Long-Term Idle Simulator (5 Archetypes x 8h/24h/
   syncUnlockedMaps(state);
 
   startCultivatingActivity(state);
-  const off24 = calculateAndApplyOfflineProgress(state, 86400, fixedRng);
+  const off24 = calculateAndApplyOfflineProgress(state, 86400, { now: Date.now(), rng: fixedRng });
   assert.ok(off24);
   assert.ok(off24.offlineBoundaryNote && off24.offlineBoundaryNote.includes('完整保留供在线亲历'));
   assert.equal(state.exploration!.completedNodes.length, 0);
@@ -2604,14 +2604,14 @@ test('Stage 6 Offline Boundary, Long-Term Idle Simulator (5 Archetypes x 8h/24h/
   const rawSave = exportPlainSaveForMigrationTest(state);
   delete rawSave.tenFiends;
   delete rawSave.combatBuild;
-  const migrated = parseSaveJson(JSON.stringify(rawSave));
+  const migrated = parseSaveJson(JSON.stringify(rawSave), Date.now());
   assert.ok(migrated);
   assert.ok(migrated.tenFiends && migrated.tenFiends.entries.kunpeng);
   assert.ok(migrated.combatBuild && migrated.combatBuild.activeStyleId === 'sword');
 });
 
 test('Stage 7 Interactive Exploration: npc_gw_herb_elder hand-in, Historical Clue accept -> on-map fortune, Legend Character visit -> kill quest -> claim', () => {
-  const state = createInitialGameState('大荒探秘侠', 1000);
+  const state = createInitialGameState('大荒探秘侠', { now: 1000 });
   toggleModPack(state, 'perfect_zhetian', true);
   state.stage = 'immortal';
   state.spiritRoot.awakened = true;
@@ -2697,7 +2697,7 @@ test('Stage 7 Interactive Exploration: npc_gw_herb_elder hand-in, Historical Clu
 });
 
 test('Stage 7 Talents (天赋神通) 414 Catalog Counts, Zero Realm-Only >SR, 柳神宝术 Stone Village Gate, 13-Step 他化自在 Evolution & Mod Hot-Toggle', () => {
-  const state = createInitialGameState('荒天帝传人', 1000);
+  const state = createInitialGameState('荒天帝传人', { now: 1000 });
 
   // 1. Exact target counts across core 9-tier catalog (414) + 4 new 11-tier Mod chains (44) = 458 total + zero duplicate names
   const extraChainIdSet = new Set(Object.keys(EXTRA_CHAIN_TALENTS));
@@ -2949,7 +2949,7 @@ test('Stage 7 Talents (天赋神通) 414 Catalog Counts, Zero Realm-Only >SR, �
 });
 
 test('Stage 7 Endgame 6 Boss Maps (60 Sequential + 12 Mod Special Bosses), Respawns, Hidden Stats, 20x/50x Drop Reduction & Beyond-Dao +1% Batch Pills', () => {
-  const state = createInitialGameState('祭道试炼者', 1000);
+  const state = createInitialGameState('祭道试炼者', { now: 1000 });
   toggleModPack(state, 'perfect_zhetian', true);
   state.stage = 'immortal';
   state.spiritRoot.awakened = true;
@@ -3025,7 +3025,7 @@ test('Stage 7 Endgame 6 Boss Maps (60 Sequential + 12 Mod Special Bosses), Respa
 });
 
 test('Stage 7 Technique 100-Level Escalation, Exact 240h Qi/Five-Elements Training, Gathering-Woven Realms & Immortal Emperor Full Gates', () => {
-  const state = createInitialGameState('登仙问道者', 1000);
+  const state = createInitialGameState('登仙问道者', { now: 1000 });
 
   // 1. All techniques maxLevel === 100 and Lv.50/60/70/80/90 cost multipliers scale sharply
   for (const tech of Object.values(TECHNIQUES)) {
@@ -3060,7 +3060,7 @@ test('Stage 7 Technique 100-Level Escalation, Exact 240h Qi/Five-Elements Traini
 
   // 10 offline chunks of 24h (= 240h total) should reach Lv.99 cleanly at 1x speed
   for (let d = 0; d < 10; d += 1) {
-    calculateAndApplyOfflineProgress(state, 86400, fixedRng);
+    calculateAndApplyOfflineProgress(state, 86400, { now: Date.now(), rng: fixedRng });
   }
   assert.equal(state.skills.qiBreathing.level, 99, '10 x 24h = 240h offline must hit Lv.99');
 
@@ -3164,7 +3164,7 @@ test('Stage 7 Technique 100-Level Escalation, Exact 240h Qi/Five-Elements Traini
 
 test('Stage 7 Standard 6-Slot Equipment Ladder (helmet/earring/eyewear/gloves/belt/bottom): crafting, monster drops, supply chain & zero vanilla IP leakage', () => {
   const sixSlots = ['helmet', 'earring', 'eyewear', 'gloves', 'belt', 'bottom'] as const;
-  const vanillaState = createInitialGameState('装备锻造师', 1000);
+  const vanillaState = createInitialGameState('装备锻造师', { now: 1000 });
   assert.equal(isModEnabled(vanillaState, 'perfect_zhetian'), false);
 
   // 1. Verify >= 5 progressive vanilla pieces per slot in ITEMS + matching workshop crafting recipes
@@ -3226,7 +3226,7 @@ test('Stage 7 Standard 6-Slot Equipment Ladder (helmet/earring/eyewear/gloves/be
 });
 
 test('Stage 7 Virtual God Realm (虚神界): entry gate, 7 zones, 6 trial mechanics, standardized projection, failure safety & permanent records', () => {
-  const state = createInitialGameState('虚神试炼者', 1000);
+  const state = createInitialGameState('虚神试炼者', { now: 1000 });
   toggleModPack(state, 'perfect_zhetian', true);
   state.stage = 'immortal';
   state.spiritRoot.awakened = true;
@@ -3350,7 +3350,7 @@ test('Stage 7 Virtual God Realm (虚神界): entry gate, 7 zones, 6 trial mechan
 });
 
 test('Stage 7 Virtual God Realm: once-per-realm projection record, 6 genius rivals, 6-category leaderboards & ethical exchange shop', () => {
-  const state = createInitialGameState('破极天骄', 1000);
+  const state = createInitialGameState('破极天骄', { now: 1000 });
   toggleModPack(state, 'perfect_zhetian', true);
   state.stage = 'immortal';
   state.spiritRoot.awakened = true;
@@ -3456,7 +3456,7 @@ test('Stage 7 Lower Realm Eight Regions (下界八域): full 8-region database, 
   }
 
   // Verify exploration chain transition Vol2 tail -> region_huang -> region_huo -> ... -> region_xuan
-  const state = createInitialGameState('八域行者', 1000);
+  const state = createInitialGameState('八域行者', { now: 1000 });
   toggleModPack(state, 'perfect_zhetian', true);
   assert.equal(getMapExplorationStatus(state, 'kunpeng_trial_sanctum').nextMapId, 'region_huang');
   assert.equal(getMapExplorationStatus(state, 'region_huang').nextMapId, 'region_huo');
@@ -3489,7 +3489,7 @@ test('Stage 7 Integrity Audits: 414 Talents Audit, Kunpeng 1-4 Synergy + Stage 5
   assert.equal(talentAudit.aboveSrRealmOnlyCount, 0);
 
   // 2. Kunpeng Stages 1-4 x 5 Combat Styles Synergy Drill + Stage 5 strictly sealed
-  const state = createInitialGameState('全栈审计者', 1000);
+  const state = createInitialGameState('全栈审计者', { now: 1000 });
   toggleModPack(state, 'perfect_zhetian', true);
   state.stage = 'immortal';
   state.spiritRoot.awakened = true;
@@ -3537,13 +3537,13 @@ test('Stage 7 Integrity Audits: 414 Talents Audit, Kunpeng 1-4 Synergy + Stage 5
   // 5. Legacy Save Migration (without virtualGodRealm field) + Offline 24h boundary never completes VGR trials/exploration
   const rawSave = exportPlainSaveForMigrationTest(state);
   delete rawSave.virtualGodRealm;
-  const migrated = parseSaveJson(JSON.stringify(rawSave));
+  const migrated = parseSaveJson(JSON.stringify(rawSave), Date.now());
   assert.ok(migrated && migrated.virtualGodRealm);
   assert.equal(migrated.virtualGodRealm.maxFatigue, 100);
 
   const clearedBeforeOffline = migrated.virtualGodRealm.clearedTrials.length;
   startCultivatingActivity(migrated);
-  calculateAndApplyOfflineProgress(migrated, 86400, fixedRng);
+  calculateAndApplyOfflineProgress(migrated, 86400, { now: Date.now(), rng: fixedRng });
   assert.equal(migrated.virtualGodRealm.clearedTrials.length, clearedBeforeOffline);
   assert.equal(migrated.exploration.completedNodes.length, 0);
 });
@@ -3553,7 +3553,7 @@ test('Stage 7 Integrity Audits: 414 Talents Audit, Kunpeng 1-4 Synergy + Stage 5
 // =========================================================================
 
 function prepareVolume4EnteredState(name = '上界道子') {
-  const state = createInitialGameState(name, 1000);
+  const state = createInitialGameState(name, { now: 1000 });
   toggleModPack(state, 'perfect_zhetian', true);
   state.stage = 'immortal';
   state.spiritRoot.awakened = true;
@@ -3585,7 +3585,7 @@ function prepareVolume4EnteredState(name = '上界道子') {
 }
 
 test('Stage 8 Test 41: Volume 4 Entry Gate enforces Mod, Realm>=19, Eight Regions clear, Kunpeng mark & VGR trials', () => {
-  const state = createInitialGameState('跨界修士', 1000);
+  const state = createInitialGameState('跨界修士', { now: 1000 });
 
   // 1. Mod OFF -> blocked
   assert.equal(checkUpperRealmEntry(state).eligible, false);
@@ -4115,7 +4115,7 @@ test('Stage 8 Test 48: 5 High-Tier Combat Synergies wire into statsSystem & all 
     assert.equal(startRes.ok, true, `${styleId} startCombat failed: ${startRes.reason}`);
     let defeated = false;
     for (let t = 0; t < 300; t += 1) {
-      tickGame(sim, 0.5, fixedRng);
+      tickGame(sim, 0.5, { now: Date.now(), rng: fixedRng });
       if (sim.defeatedBosses.includes('boss_v4_gate_warden')) {
         defeated = true;
         break;
@@ -4212,7 +4212,7 @@ test('Stage 8 Test 50: Mod Bucket Isolation (OFF/ON lossless), Legacy Save Migra
   // 3. Legacy save without `upperRealm` field parses & migrates cleanly without crashing
   const rawSave = exportPlainSaveForMigrationTest(state);
   delete rawSave.upperRealm;
-  const migrated = parseSaveJson(JSON.stringify(rawSave));
+  const migrated = parseSaveJson(JSON.stringify(rawSave), Date.now());
   assert.ok(migrated && migrated.upperRealm);
   assert.equal(Object.keys(migrated.upperRealm.factions).length, 8);
   assert.equal(migrated.upperRealm.academy.admitted, false);
@@ -4220,7 +4220,7 @@ test('Stage 8 Test 50: Mod Bucket Isolation (OFF/ON lossless), Legacy Save Migra
   // 4. 24h Offline & 72h Long-Term Idle Simulation safety on Volume 4 (never skips exploration/puzzles)
   const nodesBefore = state.exploration!.completedNodes.length;
   startCultivatingActivity(state);
-  const off24 = calculateAndApplyOfflineProgress(state, 86400, fixedRng);
+  const off24 = calculateAndApplyOfflineProgress(state, 86400, { now: Date.now(), rng: fixedRng });
   assert.ok(off24);
   assert.equal(state.exploration!.completedNodes.length, nodesBefore);
 
@@ -4239,7 +4239,7 @@ test('Stage 8 Test 50: Mod Bucket Isolation (OFF/ON lossless), Legacy Save Migra
 // =========================================================================
 
 function prepareVolume5ReadyState(name = '九天行者') {
-  const state = createInitialGameState(name, 1000);
+  const state = createInitialGameState(name, { now: 1000 });
   toggleModPack(state, 'perfect_zhetian', true);
   state.stage = 'immortal';
   state.spiritRoot.awakened = true;
@@ -4289,12 +4289,12 @@ test('Stage 9 Test 51: Gathering Lv.999 Cap, WDCS1 Save Encryption Tamper Reject
   assert.ok(b999.rareDropBonusPct > b99.rareDropBonusPct);
 
   // 2. Encrypted WDCS1 Save Export/Import & Tamper Rejection
-  const st = createInitialGameState('密文守护者', 1000);
+  const st = createInitialGameState('密文守护者', { now: 1000 });
   st.copper = 123456;
-  const token = exportSaveJson(st);
+  const token = exportSaveJson(st, Date.now());
   assert.equal(isEncryptedSaveToken(token), true);
   assert.equal(token.includes('123456'), false, 'Numeric values must not appear in plaintext');
-  const impOk = importEncryptedSave(token);
+  const impOk = importEncryptedSave(token, Date.now());
   assert.equal(impOk.ok, true);
   if (impOk.ok) {
     assert.equal(impOk.state.copper, 123456);
@@ -4303,8 +4303,8 @@ test('Stage 9 Test 51: Gathering Lv.999 Cap, WDCS1 Save Encryption Tamper Reject
   const mid = Math.floor(token.length / 2);
   const flipped = token[mid] === 'A' ? 'B' : 'A';
   const tampered = token.slice(0, mid) + flipped + token.slice(mid + 1);
-  assert.equal(importEncryptedSave(tampered).ok, false, 'Tampered WDCS1 save must be rejected');
-  assert.equal(importEncryptedSave(JSON.stringify(st)).ok, false, 'Plaintext JSON import must be rejected');
+  assert.equal(importEncryptedSave(tampered, Date.now()).ok, false, 'Tampered WDCS1 save must be rejected');
+  assert.equal(importEncryptedSave(JSON.stringify(st), Date.now()).ok, false, 'Plaintext JSON import must be rejected');
 
   // 3. 4 New 11-Tier Talent Chains (all Mod-scoped, 11 steps each)
   assert.equal(YUANSHI_CHAIN_IDS.length, 11);
@@ -4747,7 +4747,7 @@ test('Stage 9 Test 60: Mod OFF Equipment/State Isolation, Mod ON Lossless Restor
   // 3. Legacy save without `nineHeavens` field migrates cleanly without resetting any data
   const legacyRaw = exportPlainSaveForMigrationTest(state);
   delete legacyRaw.nineHeavens;
-  const migrated = parseSaveJson(JSON.stringify(legacyRaw));
+  const migrated = parseSaveJson(JSON.stringify(legacyRaw), Date.now());
   assert.ok(migrated && migrated.nineHeavens);
   assert.equal(Object.keys(migrated.nineHeavens.remnantClans).length, 4);
   assert.equal(migrated.copper, state.copper);
@@ -4757,7 +4757,7 @@ test('Stage 9 Test 60: Mod OFF Equipment/State Isolation, Mod ON Lossless Restor
   const oicStageBefore = state.nineHeavens!.originalImperialCityStage;
   const nodesBefore = state.exploration!.completedNodes.length;
   startCultivatingActivity(state);
-  const off24 = calculateAndApplyOfflineProgress(state, 86400, fixedRng);
+  const off24 = calculateAndApplyOfflineProgress(state, 86400, { now: Date.now(), rng: fixedRng });
   assert.ok(off24);
   assert.equal(state.exploration!.completedNodes.length, nodesBefore);
   assert.equal(state.nineHeavens!.originalImperialCityStage, oicStageBefore);
@@ -4859,7 +4859,7 @@ test('Stage 10 Test 61: Volume 6 Manifest v6.0.0+, Strict Mod-Only Isolation (Ze
   }
 
   // 3. Vanilla mode (Mod OFF) sees ZERO Volume 6 maps, monsters, items, quests, or techniques
-  const vanilla = createInitialGameState('纯净原版测试者');
+  const vanilla = createInitialGameState('纯净原版测试者', { now: Date.now() });
   assert.equal(isModEnabled(vanilla, 'perfect_zhetian'), false);
   assert.equal(getVisibleMaps(vanilla).some((m) => m.id.startsWith('v6_')), false);
   assert.equal(getVisibleItems(vanilla).some((i) => i.id.includes('_v6_')), false);
@@ -4872,7 +4872,7 @@ test('Stage 10 Test 61: Volume 6 Manifest v6.0.0+, Strict Mod-Only Isolation (Ze
 
 test('Stage 10 Test 62: Chapter 1 Crossing the Sky Abyss (7-Step Gate, Mechanics, Channel Stabilization & Two-Way Travel Preserving Vol 1–5)', () => {
   // Entry gate blocks vanilla or under-progressed players
-  const fresh = createInitialGameState('未入天渊者');
+  const fresh = createInitialGameState('未入天渊者', { now: Date.now() });
   assert.equal(checkExoticRealmEntry(fresh).eligible, false);
   assert.equal(enterExoticRealmPrelude(fresh).ok, false);
 
@@ -5215,7 +5215,7 @@ test('Stage 10 Test 69: Growth System Invariants — 491 Strictly Passive Mod Ta
 
   // All 491 talents (301 base + 190 Mod) NEVER enter combat techniques, skill bar, or have cooldowns
   const techIds = new Set(Object.keys(TECHNIQUES));
-  const vanillaState = createInitialGameState('原版神通校验');
+  const vanillaState = createInitialGameState('原版神通校验', { now: Date.now() });
   const vanillaVisibleTalents = getVisibleTalents(vanillaState);
   assert.equal(vanillaVisibleTalents.length, 301, 'Vanilla sees only 301 base talents, zero Mod talents');
   assert.equal(TALENT_LIST.filter((t) => t.modId === 'perfect_zhetian').length, 190);
@@ -5300,9 +5300,9 @@ test('Stage 10 Test 71: Mod OFF/ON Lossless Hot-Toggle, Mod Gear Stat Exclusion,
   assert.ok(evaluateExoticRealmBonuses(state).atkPct > 0);
 
   // 1. WDCS1 encrypted export/import preserves 100% of Volume 6 state and rejects tampering!
-  const encrypted = exportSaveJson(state);
+  const encrypted = exportSaveJson(state, Date.now());
   assert.equal(isEncryptedSaveToken(encrypted), true);
-  const impOk = importEncryptedSave(encrypted);
+  const impOk = importEncryptedSave(encrypted, Date.now());
   assert.equal(impOk.ok, true);
   if (!impOk.ok) assert.fail('Encrypted roundtrip should succeed');
   assert.equal(impOk.state.exoticRealm!.skyAbyssStep, 7);
@@ -5310,7 +5310,7 @@ test('Stage 10 Test 71: Mod OFF/ON Lossless Hot-Toggle, Mod Gear Stat Exclusion,
   assert.equal(impOk.state.exoticRealm!.stablePassageUnlocked, true);
 
   const tampered = encrypted.slice(0, -4) + 'AAAA';
-  assert.equal(importEncryptedSave(tampered).ok, false, 'Tampered WDCS1 save must be rejected');
+  assert.equal(importEncryptedSave(tampered, Date.now()).ok, false, 'Tampered WDCS1 save must be rejected');
 
   // 2. Mod OFF -> evacuates V6 map, hides all V6 maps, zeroes V6 bonuses, EXCLUDES V6 gear stats WITHOUT deleting gear!
   toggleModPack(state, 'perfect_zhetian', false, { bypassRealmLock: true });
@@ -5332,7 +5332,7 @@ test('Stage 10 Test 71: Mod OFF/ON Lossless Hot-Toggle, Mod Gear Stat Exclusion,
   // 4. Legacy Volume 5 save (without exoticRealm field) migrates cleanly without resetting any data!
   const legacyObj = exportPlainSaveForMigrationTest(state);
   delete legacyObj.exoticRealm;
-  const migrated = parseSaveJson(JSON.stringify(legacyObj));
+  const migrated = parseSaveJson(JSON.stringify(legacyObj), Date.now());
   assert.ok(migrated && migrated.exoticRealm);
   assert.equal(migrated.exoticRealm.skyAbyssStep, 0);
   assert.equal(migrated.nineHeavens!.imperialPassQualified, true);
@@ -5359,7 +5359,7 @@ test('Stage 10 Test 72: 24h/72h Offline Idle Safety on Volume 6 Maps & Sandbox I
   const anlanBefore = formal.exoticRealm!.anlanRevealStage;
   const secretBefore = formal.exoticRealm!.artifactSecretStage;
   startCultivatingActivity(formal);
-  const off24 = calculateAndApplyOfflineProgress(formal, 86400, fixedRng);
+  const off24 = calculateAndApplyOfflineProgress(formal, 86400, { now: Date.now(), rng: fixedRng });
   assert.ok(off24);
   assert.equal(formal.exploration!.completedNodes.length, nodesBefore);
   assert.equal(formal.exoticRealm!.anlanRevealStage, anlanBefore);
@@ -5462,7 +5462,7 @@ test('Stage 11 Test 73: Volume 7 Manifest v7.0.0 / Schema v5, Strict Mod-Only Is
   }
 
   // 3. Vanilla mode MUST have ZERO Volume 7 maps, monsters, NPCs, quests, or bonuses!
-  const vanilla = createInitialGameState('纯净原版测试者');
+  const vanilla = createInitialGameState('纯净原版测试者', { now: Date.now() });
   assert.equal(isModEnabled(vanilla, 'perfect_zhetian'), false);
   assert.equal(getVisibleMaps(vanilla).some((m) => VOLUME7_MAP_CHAIN.includes(m.id)), false);
   for (const mapId of VOLUME7_MAP_CHAIN) {
@@ -5486,7 +5486,7 @@ test('Stage 11 Test 73: Volume 7 Manifest v7.0.0 / Schema v5, Strict Mod-Only Is
 
 test('Stage 11 Test 74: Volume 7 Entry Prerequisite Enforcement & Initial Frontline Unlock', () => {
   // 1. Vanilla blocked
-  const vanilla = createInitialGameState('无Mod玩家');
+  const vanilla = createInitialGameState('无Mod玩家', { now: Date.now() });
   assert.equal(checkBorderWarEntry(vanilla).eligible, false);
   assert.equal(enterBorderWar(vanilla).ok, false);
 
@@ -6249,16 +6249,16 @@ test('Stage 11 Test 91: Mod OFF/ON Lossless Hot-Toggle, Mod Gear Stat Exclusion,
   const meritBefore = state.borderWar!.resources.warMerit;
 
   // 1. WDCS1 encrypted export/import roundtrip + tamper rejection
-  const encrypted = exportSaveJson(state);
+  const encrypted = exportSaveJson(state, Date.now());
   assert.equal(isEncryptedSaveToken(encrypted), true);
-  const impOk = importEncryptedSave(encrypted);
+  const impOk = importEncryptedSave(encrypted, Date.now());
   assert.equal(impOk.ok, true);
   assert.equal(impOk.state.borderWar!.anlanTrueIdentityConfirmed, true);
   assert.equal(impOk.state.borderWar!.resources.warMerit, meritBefore);
   assert.equal(impOk.state.borderWar!.repairedFormations.includes('wf_citadel_beacon_array'), true);
 
   const tampered = encrypted.slice(0, -4) + 'ZZZZ';
-  assert.equal(importEncryptedSave(tampered).ok, false, 'Tampered WDCS1 save must be rejected');
+  assert.equal(importEncryptedSave(tampered, Date.now()).ok, false, 'Tampered WDCS1 save must be rejected');
 
   // 2. Mod OFF -> evacuates V7 map, hides all V7 maps, zeroes V7 bonuses, EXCLUDES V7 weapon stats WITHOUT deleting weapon!
   toggleModPack(state, 'perfect_zhetian', false, { bypassRealmLock: true });
@@ -6280,7 +6280,7 @@ test('Stage 11 Test 91: Mod OFF/ON Lossless Hot-Toggle, Mod Gear Stat Exclusion,
   // 4. Legacy Volume 6 save (without borderWar field) migrates cleanly without losing Vol 1–6 progress!
   const legacyObj = exportPlainSaveForMigrationTest(state);
   delete legacyObj.borderWar;
-  const migrated = parseSaveJson(JSON.stringify(legacyObj));
+  const migrated = parseSaveJson(JSON.stringify(legacyObj), Date.now());
   assert.ok(migrated && migrated.borderWar);
   assert.equal(migrated.borderWar.enteredAt, null);
   assert.equal(migrated.exoticRealm!.stablePassageUnlocked, true);
@@ -6309,7 +6309,7 @@ test('Stage 11 Test 92: 24h/72h Offline Idle Safety on Volume 7 Battlefields & S
   const anlanBefore = formal.borderWar!.anlanTrueIdentityConfirmed;
   const nodesBefore = formal.exploration!.completedNodes.length;
   startCultivatingActivity(formal);
-  const off24 = calculateAndApplyOfflineProgress(formal, 86400, fixedRng);
+  const off24 = calculateAndApplyOfflineProgress(formal, 86400, { now: Date.now(), rng: fixedRng });
   assert.ok(off24);
   assert.equal(formal.borderWar!.currentChapter, chapterBefore);
   assert.equal(formal.borderWar!.sinProvinceStep, sinBefore);
@@ -6425,7 +6425,7 @@ test('Stage 12 Test 93: Volume 8 Manifest v8.0.0 / Schema v6, Strict Mod-Only Is
   assert.equal(VOLUME8_LEGEND_CHARACTERS.length, 3);
 
   // Vanilla game has ZERO leakage of Volume 8 maps, items, monsters, NPCs, quests, techniques, or bonuses!
-  const vanilla = createInitialGameState('纯净原版验证者', 1000);
+  const vanilla = createInitialGameState('纯净原版验证者', { now: 1000 });
   assert.equal(isModEnabled(vanilla, 'perfect_zhetian'), false);
   assert.equal(getVisibleMaps(vanilla).some((m) => VOLUME8_ALL_MAP_CHAIN.includes(m.id)), false);
   assert.equal(getVisibleItems(vanilla).some((i) => Boolean(VOLUME8_ITEMS[i.id])), false);
@@ -6454,13 +6454,13 @@ test('Stage 12 Test 93: Volume 8 Manifest v8.0.0 / Schema v6, Strict Mod-Only Is
 });
 
 test('Stage 12 Test 94: Volume 8 Entry Prerequisite Enforcement (Vanilla & Incomplete Vol 7 Blocked; Completed Vol 7 Passes)', () => {
-  const vanilla = createInitialGameState('原版阻拦测试', 1000);
+  const vanilla = createInitialGameState('原版阻拦测试', { now: 1000 });
   vanilla.realmIndex = 25;
   assert.equal(checkImmortalDomainEntry(vanilla).eligible, false);
   assert.equal(enterImmortalDomain(vanilla).ok, false);
 
   // Mod ON + Realm 22+ but missing Vol 7 completion flag -> still blocked!
-  const incomplete = createInitialGameState('未完七卷测试', 1000);
+  const incomplete = createInitialGameState('未完七卷测试', { now: 1000 });
   toggleModPack(incomplete, 'perfect_zhetian', true);
   incomplete.realmIndex = 23;
   assert.equal(checkImmortalDomainEntry(incomplete).eligible, false);
@@ -7189,9 +7189,9 @@ test('Stage 12 Test 116: WDCS1 Encrypted Save Roundtrip, Tamper Rejection & Lega
   advanceImmortalArtifactStage(state, 'art_v8_burial_jade_mirror');
   observeImmortalKingProjection(state, 'v8_ruined_dao_king_echo');
 
-  const token = exportSaveJson(state);
+  const token = exportSaveJson(state, Date.now());
   assert.equal(isEncryptedSaveToken(token), true);
-  const imp = importEncryptedSave(token);
+  const imp = importEncryptedSave(token, Date.now());
   assert.equal(imp.ok, true);
   if (imp.ok) {
     assert.equal(imp.state.immortalDomain!.lawLevels.life_death, 1);
@@ -7201,12 +7201,12 @@ test('Stage 12 Test 116: WDCS1 Encrypted Save Roundtrip, Tamper Rejection & Lega
   }
 
   // Tamper rejection
-  assert.equal(importEncryptedSave(token.slice(0, -5) + 'XXXXX').ok, false);
+  assert.equal(importEncryptedSave(token.slice(0, -5) + 'XXXXX', Date.now()).ok, false);
 
   // Legacy Volume 7 save without immortalDomain migrates cleanly preserving all Volumes 1–7 state
   const legacyObj = exportPlainSaveForMigrationTest(state);
   delete legacyObj.immortalDomain;
-  const migrated = parseSaveJson(JSON.stringify(legacyObj));
+  const migrated = parseSaveJson(JSON.stringify(legacyObj), Date.now());
   assert.ok(migrated && migrated.immortalDomain);
   assert.equal(migrated.immortalDomain.enteredAt, null);
   assert.equal(migrated.immortalDomain.fullSeaOfRealmsSealed, true);
@@ -7227,7 +7227,7 @@ test('Stage 12 Test 117: 24h & 72h Offline Idle Safety on Volume 8 Maps (Never A
   const puzzlesBefore = Object.values(state.exploration!.puzzles).filter((p) => p.solved).length;
 
   startCultivatingActivity(state);
-  const off24 = calculateAndApplyOfflineProgress(state, 86400, fixedRng);
+  const off24 = calculateAndApplyOfflineProgress(state, 86400, { now: Date.now(), rng: fixedRng });
   assert.ok(off24);
   assert.equal(state.immortalDomain!.currentChapter, chBefore);
   assert.equal(state.immortalDomain!.observedProjections.length, projBefore);
@@ -7275,7 +7275,7 @@ test('Stage 12 Test 118: Sandbox Isolation & Dual-Bucket Architecture Integrity 
 // =========================================================================
 
 function prepareVolume9ReadyState(name = '界海远航者') {
-  const state = createInitialGameState(name);
+  const state = createInitialGameState(name, { now: Date.now() });
   toggleModPack(state, 'perfect_zhetian', true);
   state.stage = 'immortal';
   state.realmIndex = 27; // 仙王境：解锁全界海层级与堤坝前沿外围权限
@@ -7396,7 +7396,7 @@ test('Stage 13 Test 120: Lossless Migration from Legacy Volume 8 Save (Schema v6
     delete rawObj.modSaves.perfect_zhetian.seaOfRealms;
   }
 
-  const migrated = parseSaveJson(JSON.stringify(rawObj));
+  const migrated = parseSaveJson(JSON.stringify(rawObj), Date.now());
   assert.ok(migrated);
   assert.ok(migrated!.seaOfRealms);
   assert.equal(migrated!.seaOfRealms!.damFarSideSealed, true);
@@ -7408,7 +7408,7 @@ test('Stage 13 Test 120: Lossless Migration from Legacy Volume 8 Save (Schema v6
 });
 
 test('Stage 13 Test 121: Vanilla Mode (Mod OFF) Zero Sea of Realms Leakage Across Maps, NPCs, Gathering, Recipes & Bonuses', () => {
-  const vanilla = createInitialGameState('纯净原版侠客');
+  const vanilla = createInitialGameState('纯净原版侠客', { now: Date.now() });
   assert.equal(isModEnabled(vanilla, 'perfect_zhetian'), false);
   assert.equal(getVisibleMaps(vanilla).some((m) => VOLUME9_MAP_CHAIN.includes(m.id)), false);
   assert.equal(getVisibleNpcs(vanilla, 'v9_sea_harbor_prep').length, 0);
@@ -7428,7 +7428,7 @@ test('Stage 13 Test 121: Vanilla Mode (Mod OFF) Zero Sea of Realms Leakage Acros
 });
 
 test('Stage 13 Test 122: Sea of Realms Entry Gate (Mod + 金仙 Realm + Vol 8 Preliminary Coords)', () => {
-  const s = createInitialGameState('门槛校验者');
+  const s = createInitialGameState('门槛校验者', { now: Date.now() });
   assert.equal(checkSeaOfRealmsEntry(s).eligible, false);
   toggleModPack(s, 'perfect_zhetian', true);
   s.realmIndex = 22; // 真仙 — still blocked
@@ -8008,9 +8008,9 @@ test('Stage 13 Test 150: WDCS1 Encrypted Save Export/Import Roundtrip, Tamper Re
   repairGuidingPalace(state, 'palace_v9_azure_beacon');
   interactFragmentAnomaly(state, 'frag_withered_law', 'adapt_style');
 
-  const token = exportSaveJson(state);
+  const token = exportSaveJson(state, Date.now());
   assert.equal(isEncryptedSaveToken(token), true);
-  const loaded = importEncryptedSave(token);
+  const loaded = importEncryptedSave(token, Date.now());
   assert.equal(loaded.ok, true);
   assert.equal(loaded.state!.seaOfRealms!.boat.level, 2);
   assert.ok(loaded.state!.seaOfRealms!.repairedPalaces.includes('palace_v9_azure_beacon'));
@@ -8020,7 +8020,7 @@ test('Stage 13 Test 150: WDCS1 Encrypted Save Export/Import Roundtrip, Tamper Re
 
   // Tamper rejection
   const tampered = token.slice(0, -4) + 'XXXX';
-  assert.equal(importEncryptedSave(tampered).ok, false);
+  assert.equal(importEncryptedSave(tampered, Date.now()).ok, false);
 });
 
 test('Stage 13 Test 151: Mod Hot-Toggle OFF/ON Lossless Restore (Schema v7) & Volume 9 Gear Stat Exclusion Without Deletion', () => {
@@ -8063,7 +8063,7 @@ test('Stage 13 Test 152: 24h Offline Cap, Offline Voyage Boundary Safety & 72h 5
     autoContinue: true,
   };
 
-  const report = calculateAndApplyOfflineProgress(state, 48 * 3600, () => 0.5);
+  const report = calculateAndApplyOfflineProgress(state, 48 * 3600, { now: Date.now(), rng: () => 0.5 });
   assert.ok(report);
   assert.equal(report!.cappedAt24h, true);
   assert.equal(report!.durationSec, 24 * 3600);
@@ -8089,7 +8089,7 @@ test('Stage 13 Test 153: Auto-Save / Offline Settlement Deduplication Guard & Sa
   formal.autoSaveMeta.saveCount = 1;
 
   // Trivial <10s elapsed reload produces null (prevents duplicate offline settlement!)
-  assert.equal(calculateAndApplyOfflineProgress(formal, 5, () => 0.5), null);
+  assert.equal(calculateAndApplyOfflineProgress(formal, 5, { now: Date.now(), rng: () => 0.5 }), null);
 
   // Sandbox clone isolation
   const sandbox = cloneStateForSandbox(formal);
@@ -8263,7 +8263,7 @@ test('Stage 14 Test 154: Volume 10 Manifest v10.0.0 / Schema v8, Strict Mod-Only
   for (const n of VOLUME10_NODES) assert.equal(n.modId, 'perfect_zhetian');
 
   // Strict zero vanilla leakage when Mod is OFF
-  const vanilla = createInitialGameState('纯净测试者');
+  const vanilla = createInitialGameState('纯净测试者', { now: Date.now() });
   assert.equal(isModEnabled(vanilla, 'perfect_zhetian'), false);
   assert.equal(getVisibleMaps(vanilla).some((m) => VOLUME10_ALL_MAP_CHAIN.includes(m.id)), false);
   assert.equal(getVisibleMonsters(vanilla).some((m) => Boolean(VOLUME10_MONSTERS[m.id])), false);
@@ -8288,7 +8288,7 @@ test('Stage 14 Test 155: Lossless Migration From Volume 9 Save (Schema v7 -> v8)
     delete rawObj.modSaves.perfect_zhetian.ultimateAncientLand;
   }
 
-  const migrated = parseSaveJson(JSON.stringify(rawObj));
+  const migrated = parseSaveJson(JSON.stringify(rawObj), Date.now());
   assert.ok(migrated);
   assert.equal(migrated!.seaOfRealms!.voyageMarks, 777);
   assert.equal(migrated!.seaOfRealms!.damOverlookSurveyed, true);
@@ -8300,7 +8300,7 @@ test('Stage 14 Test 155: Lossless Migration From Volume 9 Save (Schema v7 -> v8)
 });
 
 test('Stage 14 Test 156: Dam Crossing Eligibility Gate Rejects Unprepared Players & Explains Missing Requirements', () => {
-  const state = createInitialGameState('未备渡坝者');
+  const state = createInitialGameState('未备渡坝者', { now: Date.now() });
   toggleModPack(state, 'perfect_zhetian', true);
   const gate = checkDamCrossingEligibility(state);
   assert.equal(gate.eligible, false);
@@ -8869,16 +8869,16 @@ test('Stage 14 Test 187: WDCS1 Encrypted Save Export/Import Roundtrip, Tamper Re
   advanceYuanshiUltimateStage(state);
   advanceDarkOriginBranch(state, 'matter_structure');
 
-  const token = exportSaveJson(state);
+  const token = exportSaveJson(state, Date.now());
   assert.equal(isEncryptedSaveToken(token), true);
 
   // Tampering with ciphertext MUST be rejected!
   const tampered = token.slice(0, -4) + (token.endsWith('AAAA') ? 'BBBB' : 'AAAA');
-  const bad = importEncryptedSave(tampered);
+  const bad = importEncryptedSave(tampered, Date.now());
   assert.equal(bad.ok, false);
 
   // Clean decrypt preserves 100% of Volume 10 state & hard seals!
-  const good = importEncryptedSave(token);
+  const good = importEncryptedSave(token, Date.now());
   assert.equal(good.ok, true);
   if (good.ok) {
     const ual = good.state.ultimateAncientLand!;
@@ -8934,7 +8934,7 @@ test('Stage 14 Test 189: 24h Offline Cap, Offline Volume 10 Boundary Safety & 72
     autoContinue: true,
   };
 
-  const report = calculateAndApplyOfflineProgress(state, 48 * 3600, () => 0.5);
+  const report = calculateAndApplyOfflineProgress(state, 48 * 3600, { now: Date.now(), rng: () => 0.5 });
   assert.ok(report);
   assert.equal(report!.cappedAt24h, true);
   assert.equal(report!.durationSec, 24 * 3600);
@@ -9110,7 +9110,7 @@ test('Stage 15 Test 191: Global Data Reference Integrity Audit (112 Maps, 118 NP
 
 test('Stage 15 Test 192: Map Prerequisite Chain Enforcement, Vanilla Mod-OFF Independence & Single-Call Transitive Fixed-Point Unlock', () => {
   // 1. With Mod ON, Great Wilderness MUST NOT unlock from high realm alone while Stone Village is locked
-  const state = createInitialGameState('地图链审计');
+  const state = createInitialGameState('地图链审计', { now: Date.now() });
   toggleModPack(state, 'perfect_zhetian', true);
   state.realmIndex = 30;
   state.stage = 'immortal';
@@ -9124,7 +9124,7 @@ test('Stage 15 Test 192: Map Prerequisite Chain Enforcement, Vanilla Mod-OFF Ind
   // Even though stone_village (index 2) precedes crimson_mountain (index 7) in MAPS,
   // granting flag_v1_relic_resonance on a fresh state with realm >= 14 unlocks
   // crimson_mountain -> stone_village -> great_wilderness in ONE syncUnlockedMaps pass!
-  const fresh = createInitialGameState('传递解锁验证');
+  const fresh = createInitialGameState('传递解锁验证', { now: Date.now() });
   toggleModPack(fresh, 'perfect_zhetian', true);
   fresh.realmIndex = 14;
   fresh.stage = 'immortal';
@@ -9137,7 +9137,7 @@ test('Stage 15 Test 192: Map Prerequisite Chain Enforcement, Vanilla Mod-OFF Ind
   assert.equal(fresh.unlockedMaps.includes('great_wilderness'), true);
 
   // 3. With Mod OFF, Mod-only prerequisite stone_village MUST NOT block vanilla great_wilderness chain
-  const vanilla = createInitialGameState('原版地图链验证');
+  const vanilla = createInitialGameState('原版地图链验证', { now: Date.now() });
   toggleModPack(vanilla, 'perfect_zhetian', false);
   vanilla.realmIndex = 24;
   vanilla.stage = 'immortal';
@@ -9155,7 +9155,7 @@ test('Stage 15 Test 193: All V1-V11 (607) + Volume 12 Exploration Nodes Complete
   assert.equal(EXPLORATION_NODES.filter((n) => !n.id.startsWith('node_v12_')).length, 607);
   assert.equal(EXPLORATION_NODES.length, 607 + VOLUME12_NODES.length);
   for (const node of EXPLORATION_NODES) {
-    const state = createInitialGameState(`节点闭环-${node.id}`);
+    const state = createInitialGameState(`节点闭环-${node.id}`, { now: Date.now() });
     toggleModPack(state, 'perfect_zhetian', true);
     state.realmIndex = 30;
     state.stage = 'immortal';
@@ -9275,7 +9275,7 @@ test('Stage 15 Test 194: All V1-V11 (128) + Volume 12 Registered Quests Progress
   assert.equal(QUESTS.filter((q) => !q.id.startsWith('q_v12_')).length, 128);
   assert.equal(QUESTS.length, 128 + VOLUME12_QUESTS.length);
   for (const quest of QUESTS) {
-    const state = createInitialGameState(`任务闭环-${quest.id}`);
+    const state = createInitialGameState(`任务闭环-${quest.id}`, { now: Date.now() });
     toggleModPack(state, 'perfect_zhetian', true);
     state.realmIndex = 30;
     state.stage = 'immortal';
@@ -9368,7 +9368,7 @@ test('Stage 15 Test 194: All V1-V11 (128) + Volume 12 Registered Quests Progress
 
 test('Stage 15 Test 195: Volume 9 Chapter 6 Properly Offers q_v9_main_3_dam_overlook & Locked Mod-Map Quests Never Prematurely Auto-Accept', () => {
   // 1. Premature auto-accept guard: high realm player without unlocked Vol 3–10 maps must NOT see those quests in getAvailableQuests
-  const early = createInitialGameState('防提前接取验证');
+  const early = createInitialGameState('防提前接取验证', { now: Date.now() });
   toggleModPack(early, 'perfect_zhetian', true);
   early.realmIndex = 27;
   early.stage = 'immortal';
@@ -9389,7 +9389,7 @@ test('Stage 15 Test 195: Volume 9 Chapter 6 Properly Offers q_v9_main_3_dam_over
 });
 
 test('Stage 15 Test 196: Volume 3 Eight Regions Guide NPC Shops All Sell Registered potion_major_heal Cleanly', () => {
-  const state = createInitialGameState('八域商铺验证');
+  const state = createInitialGameState('八域商铺验证', { now: Date.now() });
   toggleModPack(state, 'perfect_zhetian', true);
   state.copper = 1_000_000;
   const guideIds = [
@@ -9419,14 +9419,14 @@ test('Stage 15 Test 196: Volume 3 Eight Regions Guide NPC Shops All Sell Registe
 test('Stage 15 Test 197: Cross-Volume Continuous Real-Player Save & Legacy Pre-Audit Save Compatibility (Vol 1 -> Vol 10 + WDCS1 + Mod Hot-Toggle)', () => {
   // 1. Legacy pre-audit player save (already unlocked great_wilderness without stone_village):
   // Enforcing prereqMapIds must NEVER revoke maps already unlocked in an existing player save!
-  const legacy = createInitialGameState('老玩家存档兼容');
+  const legacy = createInitialGameState('老玩家存档兼容', { now: Date.now() });
   toggleModPack(legacy, 'perfect_zhetian', true);
   legacy.realmIndex = 17;
   legacy.stage = 'immortal';
   legacy.spiritRoot.awakened = true;
   legacy.unlockedMaps.push('crimson_mountain', 'great_wilderness');
-  const legacyToken = exportEncryptedSave(legacy);
-  const importedLegacy = importEncryptedSave(legacyToken);
+  const legacyToken = exportEncryptedSave(legacy, Date.now());
+  const importedLegacy = importEncryptedSave(legacyToken, Date.now());
   assert.equal(importedLegacy.ok, true);
   assert.ok(importedLegacy.state);
   syncUnlockedMaps(importedLegacy.state);
@@ -9446,9 +9446,9 @@ test('Stage 15 Test 197: Cross-Volume Continuous Real-Player Save & Legacy Pre-A
   assert.ok(player.exploration!.completedNodes.includes('node_v10_storm_altar'));
 
   // Roundtrip through WDCS1 encrypted export/import + Mod OFF -> ON hot toggle
-  const token = exportEncryptedSave(player);
+  const token = exportEncryptedSave(player, Date.now());
   assert.equal(isEncryptedSaveToken(token), true);
-  const loaded = importEncryptedSave(token);
+  const loaded = importEncryptedSave(token, Date.now());
   assert.equal(loaded.ok, true);
   assert.ok(loaded.state);
   assert.ok(loaded.state.exploration!.completedNodes.includes('node_v10_storm_altar'));
@@ -9473,7 +9473,7 @@ test('Stage 15 Test 198: All 34 gather_handin Nodes (Including node_bd_side_medi
 
   // 1. Verify all 15 targetNpcId-less gather_handin nodes (including 支线：分神药园遗株) complete directly via investigateExplorationNode
   for (const node of withoutNpc) {
-    const state = createInitialGameState(`自交付-${node.id}`);
+    const state = createInitialGameState(`自交付-${node.id}`, { now: Date.now() });
     toggleModPack(state, 'perfect_zhetian', true);
     state.realmIndex = 30;
     state.stage = 'immortal';
@@ -9491,7 +9491,7 @@ test('Stage 15 Test 198: All 34 gather_handin Nodes (Including node_bd_side_medi
   }
 
   // Specific regression check on 支线：分神药园遗株 (node_bd_side_medicine_garden)
-  const bdState = createInitialGameState('分神药园遗株测试');
+  const bdState = createInitialGameState('分神药园遗株测试', { now: Date.now() });
   toggleModPack(bdState, 'perfect_zhetian', true);
   bdState.realmIndex = 17;
   bdState.stage = 'immortal';
@@ -9523,7 +9523,7 @@ test('Stage 15 Test 198: All 34 gather_handin Nodes (Including node_bd_side_medi
 
 test('Stage 15 Test 199: Nine Heavens Atlas Chinese Map Names, Breakthrough Trial Boss Navigation Metadata & All Legend Character Visit Quests Claim Cleanly', () => {
   // 1. Nine Heavens Atlas branches must resolve localized Chinese map names (never raw IDs like upper_ascension_gate)
-  const nhState = createInitialGameState('九天星图校验');
+  const nhState = createInitialGameState('九天星图校验', { now: Date.now() });
   toggleModPack(nhState, 'perfect_zhetian', true);
   nhState.realmIndex = 24;
   nhState.stage = 'immortal';
@@ -9541,7 +9541,7 @@ test('Stage 15 Test 199: Nine Heavens Atlas Chinese Map Names, Breakthrough Tria
   assert.ok(bossRealms.length >= 13);
   for (const nextRealm of bossRealms) {
     const rIdx = nextRealm.index - 1;
-    const bossState = createInitialGameState(`破境试炼-${nextRealm.id}`);
+    const bossState = createInitialGameState(`破境试炼-${nextRealm.id}`, { now: Date.now() });
     toggleModPack(bossState, 'perfect_zhetian', true);
     bossState.realmIndex = rIdx;
     bossState.stage = rIdx >= 13 ? 'immortal' : 'mortal';
@@ -9564,7 +9564,7 @@ test('Stage 15 Test 199: Nine Heavens Atlas Chinese Map Names, Breakthrough Tria
   }
 
   // 3. All Legend Characters (specifically 玄机散人 char_xuanji_daoist & all revealed characters) start, kill & claim cleanly
-  const xjState = createInitialGameState('玄机支线校验');
+  const xjState = createInitialGameState('玄机支线校验', { now: Date.now() });
   toggleModPack(xjState, 'perfect_zhetian', true);
   xjState.realmIndex = 13;
   xjState.stage = 'immortal';
@@ -9588,7 +9588,7 @@ test('Stage 15 Test 199: Nine Heavens Atlas Chinese Map Names, Breakthrough Tria
 
   // Verify ALL legend characters with valid primaryMapId complete their visit quest lifecycle
   for (const ch of LEGEND_CHARACTERS) {
-    const chState = createInitialGameState(`人物支线-${ch.id}`);
+    const chState = createInitialGameState(`人物支线-${ch.id}`, { now: Date.now() });
     toggleModPack(chState, 'perfect_zhetian', true);
     chState.realmIndex = 30;
     chState.stage = 'immortal';
@@ -9619,7 +9619,7 @@ test('Stage 15 Test 199: Nine Heavens Atlas Chinese Map Names, Breakthrough Tria
 
 test('Stage 16 Test 200: P0-1 & P0-2 离线结算防刷BOSS、保底/天赋/多杀任务与稀有采集任务推进', () => {
   // 1) Offline boss kill caps at 1 when respawnSec >= 60 or autoContinue === false, records defeatedBosses & stops combat
-  const bossState = createInitialGameState('离线首领校验');
+  const bossState = createInitialGameState('离线首领校验', { now: Date.now() });
   bossState.realmIndex = 20;
   bossState.stage = 'immortal';
   bossState.spiritRoot.awakened = true;
@@ -9638,14 +9638,14 @@ test('Stage 16 Test 200: P0-1 & P0-2 离线结算防刷BOSS、保底/天赋/多�
   };
   const now = Date.now();
   bossState.lastSavedAt = now - 3600_000;
-  const bossReport = calculateAndApplyOfflineProgress(bossState, now);
+  const bossReport = calculateAndApplyOfflineProgress(bossState, now, { now: Date.now() });
   assert.ok(bossReport, 'expected offline report for boss fight');
   assert.equal(bossReport!.kills, 1, 'boss with autoContinue=false / respawnSec>=60 must cap at 1 offline kill');
   assert.ok(bossState.defeatedBosses.includes(boss.id), 'offline boss kill must record defeatedBosses');
   assert.equal(bossState.activity.type, 'idle', 'non-autoContinue / long-respawn boss must stop combat after 1 offline kill');
 
   // 2) Offline multi-kill advances talent comprehension proportionally and passes full kill count to notifyQuestEvent
-  const multiState = createInitialGameState('离线多杀同步');
+  const multiState = createInitialGameState('离线多杀同步', { now: Date.now() });
   toggleModPack(multiState, 'perfect_zhetian', true);
   multiState.realmIndex = 12;
   multiState.stage = 'immortal';
@@ -9676,7 +9676,7 @@ test('Stage 16 Test 200: P0-1 & P0-2 离线结算防刷BOSS、保底/天赋/多�
     autoContinue: true,
   };
   multiState.lastSavedAt = now - 1200_000;
-  const multiReport = calculateAndApplyOfflineProgress(multiState, now);
+  const multiReport = calculateAndApplyOfflineProgress(multiState, now, { now: Date.now() });
   assert.ok(multiReport && multiReport.kills > 1, `expected >1 offline kills, got ${multiReport?.kills}`);
   assert.ok(
     multiState.talents.entries[tDef.id].comprehension > compAfter5,
@@ -9684,7 +9684,7 @@ test('Stage 16 Test 200: P0-1 & P0-2 离线结算防刷BOSS、保底/天赋/多�
   );
 
   // 3) Locked map offline combat must produce 0 kills and reset activity to idle
-  const lockedState = createInitialGameState('未解锁离线防刷');
+  const lockedState = createInitialGameState('未解锁离线防刷', { now: Date.now() });
   lockedState.unlockedMaps = ['qingfeng_town'];
   lockedState.activity = {
     type: 'combat',
@@ -9694,7 +9694,7 @@ test('Stage 16 Test 200: P0-1 & P0-2 离线结算防刷BOSS、保底/天赋/多�
     autoContinue: true,
   };
   lockedState.lastSavedAt = now - 600_000;
-  const lockedReport = calculateAndApplyOfflineProgress(lockedState, now);
+  const lockedReport = calculateAndApplyOfflineProgress(lockedState, now, { now: Date.now() });
   assert.equal(lockedReport?.kills ?? 0, 0, 'locked map offline combat must yield 0 kills');
   assert.equal(lockedState.activity.type, 'idle');
 
@@ -9706,7 +9706,7 @@ test('Stage 16 Test 200: P0-1 & P0-2 离线结算防刷BOSS、保底/天赋/多�
       q.objectives.some((o) => o.type === 'gather' && o.targetId === rareItemId)
     );
     if (gatherQuest) {
-      const gState = createInitialGameState('稀有采集校验');
+      const gState = createInitialGameState('稀有采集校验', { now: Date.now() });
       gState.quests[gatherQuest.id] = {
         questId: gatherQuest.id,
         status: 'active',
@@ -9727,7 +9727,7 @@ test('Stage 16 Test 201: P0-3/P0-4/P0-5/P0-6 卷八节点耗材、第五章一�
   assert.ok(reqItem, 'expected requiredItems[0] on node_v8_id_elixir_gather');
   assert.equal(reqItem!.consume, true, 'node_v8_id_elixir_gather must set consume: true');
 
-  const s = createInitialGameState('卷八九十章节修复');
+  const s = createInitialGameState('卷八九十章节修复', { now: Date.now() });
   toggleModPack(s, 'perfect_zhetian', true);
   s.realmIndex = 27;
   s.stage = 'immortal';
@@ -9828,7 +9828,7 @@ test('Stage 16 Test 201: P0-3/P0-4/P0-5/P0-6 卷八节点耗材、第五章一�
 });
 
 test('Stage 16 Test 202: P1-1/P1-2/P1-3/P1-12 自动推送主线、接取校验、部分采集同步、Mod禁用隔离与预设过滤', () => {
-  const s = createInitialGameState('任务与Mod隔离校验');
+  const s = createInitialGameState('任务与Mod隔离校验', { now: Date.now() });
   // P1-2: acceptQuest enforces prereqs unless bypassPrereqs is true
   const prereqQuest = Object.values(QUESTS).find((q) => !q.modId && q.prereqQuestId);
   assert.ok(prereqQuest, 'expected a vanilla quest with prereqQuestId');
@@ -9854,12 +9854,12 @@ test('Stage 16 Test 202: P1-1/P1-2/P1-3/P1-12 自动推送主线、接取校验�
   }
 
   // P1-1: autoOfferMainQuests adds eligible main/breakthrough quests cleanly
-  const sOffer = createInitialGameState('自动接取校验');
+  const sOffer = createInitialGameState('自动接取校验', { now: Date.now() });
   const offered = autoOfferMainQuests(sOffer);
   assert.ok(offered >= 0, 'autoOfferMainQuests should run cleanly');
 
   // P1-3 & P1-12: Mod-OFF blocks claimQuestReward on Mod quests, filters Mod techniques in presets & equip, and isolates pityCounters
-  const mState = createInitialGameState('Mod隔离与预设校验');
+  const mState = createInitialGameState('Mod隔离与预设校验', { now: Date.now() });
   toggleModPack(mState, 'perfect_zhetian', true);
   const modQuest = Object.values(QUESTS).find((q) => q.modId === 'perfect_zhetian')!;
   const modTech = Object.values(TECHNIQUES).find((t) => t.modId === 'perfect_zhetian')!;
@@ -9916,7 +9916,7 @@ test('Stage 16 Test 202: P1-1/P1-2/P1-3/P1-12 自动推送主线、接取校验�
 
 test('Stage 16 Test 203: P1-4/P1-5/P1-6/P1-7/P1-8 人物拜访999击杀与无图拒绝、线索真实道具、解谜联动防重复与秘境掉落', () => {
   // P1-4 + Appendix 1: LegendCharacter visit quest requires 999 kills and rejects when no unlocked adventure map exists
-  const noMapState = createInitialGameState('无冒险图校验');
+  const noMapState = createInitialGameState('无冒险图校验', { now: Date.now() });
   toggleModPack(noMapState, 'perfect_zhetian', true);
   noMapState.realmIndex = 13;
   noMapState.stage = 'immortal';
@@ -9937,7 +9937,7 @@ test('Stage 16 Test 203: P1-4/P1-5/P1-6/P1-7/P1-8 人物拜访999击杀与无图
   );
 
   // P1-7: Clue fortune investigation only ever produces valid ITEMS IDs
-  const clueState = createInitialGameState('线索真实物品校验');
+  const clueState = createInitialGameState('线索真实物品校验', { now: Date.now() });
   toggleModPack(clueState, 'perfect_zhetian', true);
   clueState.realmIndex = 20;
   clueState.stage = 'immortal';
@@ -9955,7 +9955,7 @@ test('Stage 16 Test 203: P1-4/P1-5/P1-6/P1-7/P1-8 人物拜访999击杀与无图
   }
 
   // P1-8: submitPuzzleAttempt solves with valid answer & rejects duplicate submission; getMapExplorationStatus handles empty-main maps
-  const expState = createInitialGameState('探索解谜防重校验');
+  const expState = createInitialGameState('探索解谜防重校验', { now: Date.now() });
   toggleModPack(expState, 'perfect_zhetian', true);
   expState.realmIndex = 20;
   expState.stage = 'immortal';
@@ -9988,7 +9988,7 @@ test('Stage 16 Test 203: P1-4/P1-5/P1-6/P1-7/P1-8 人物拜访999击杀与无图
     'v9_sea_initial_channel',
     'v10_dam_landing_anchor',
   ]) {
-    const encState = createInitialGameState(`秘境-${mapId}`);
+    const encState = createInitialGameState(`秘境-${mapId}`, { now: Date.now() });
     toggleModPack(encState, 'perfect_zhetian', true);
     encState.realmIndex = 27;
     encState.stage = 'immortal';
@@ -10006,7 +10006,7 @@ test('Stage 16 Test 203: P1-4/P1-5/P1-6/P1-7/P1-8 人物拜访999击杀与无图
 });
 
 test('Stage 16 Test 204: P1-9/P1-10/P1-11 渡海前置扣材保护、卷十步7侵蚀退却不覆写位置、卷十10分钟周期重置、卷七前置战役、切图停战与存档无副作用', () => {
-  const s = createInitialGameState('卷七九十稳定性校验');
+  const s = createInitialGameState('卷七九十稳定性校验', { now: Date.now() });
   toggleModPack(s, 'perfect_zhetian', true);
   s.realmIndex = 28;
   s.stage = 'immortal';
@@ -10108,13 +10108,13 @@ test('Stage 16 Test 204: P1-9/P1-10/P1-11 渡海前置扣材保护、卷十步7�
   // P1-11: saveGameToStorage does not mutate caller state reference
   const prevSavedAt = s.lastSavedAt;
   const origActivityRef = s.activity;
-  saveGameToStorage(s);
+  saveGameToStorage(s, Date.now());
   assert.equal(s.activity, origActivityRef);
   assert.equal(s.lastSavedAt, prevSavedAt);
 });
 
 test('Stage 16 Test 205: P2-1/P2-3/P2-4 虚神界纯函数疲劳与固定24h窗口、异域警戒0防浪费、月婵好感封顶与地图发现同步', () => {
-  const s = createInitialGameState('系统一致性校验');
+  const s = createInitialGameState('系统一致性校验', { now: Date.now() });
   toggleModPack(s, 'perfect_zhetian', true);
   s.realmIndex = 26;
   s.stage = 'immortal';
@@ -10196,7 +10196,7 @@ test('Stage 16 Test 205: P2-1/P2-3/P2-4 虚神界纯函数疲劳与固定24h窗�
   assert.equal(s.cultivationXp, xpBeforeCap, 'Yuechan/Qingyi at 100% resonance must not grant infinite cultivationXp');
 
   // P2-3: purchaseFactionShopItem blocks when upperRealm not entered
-  const unentered = createInitialGameState('上界商店校验');
+  const unentered = createInitialGameState('上界商店校验', { now: Date.now() });
   toggleModPack(unentered, 'perfect_zhetian', true);
   const shopBlocked = purchaseFactionShopItem(unentered, UPPER_FACTION_SHOP_ITEMS[0].id);
   assert.equal(shopBlocked.ok, false, 'purchaseFactionShopItem must require upperRealm.enteredAt');
@@ -10247,7 +10247,7 @@ test('Stage 16 Test 206: 附录1 四张纯精英图低强度试炼小怪 + 附�
   assert.ok(quasi.hp > seaKing.hp * 10, 'dark_quasi_emperor_echo HP must stay >10x sea_king_remnant');
   assert.ok(corpse.hp > quasi.hp * 15, 'corpse_emperor_remnant HP must stay >15x dark_quasi_emperor_echo');
 
-  const auditState = createInitialGameState('战力曲线审计');
+  const auditState = createInitialGameState('战力曲线审计', { now: Date.now() });
   toggleModPack(auditState, 'perfect_zhetian', true);
   const curve = auditCombatPowerCurve(auditState);
   const cliffs = curve.filter((e) => e.status === 'cliff');
@@ -10257,7 +10257,7 @@ test('Stage 16 Test 206: 附录1 四张纯精英图低强度试炼小怪 + 附�
 test('Stage 16 Test 207: 附录3 渐进式古迹探索突破门槛（仅Mod生效，原版30境零影响，无死锁）', () => {
   // 1) Vanilla (Mod OFF) must have ZERO exploration gates across realms 14..28
   for (let r = 14; r <= 28; r++) {
-    const vState = createInitialGameState(`原版境界-${r}`);
+    const vState = createInitialGameState(`原版境界-${r}`, { now: Date.now() });
     vState.realmIndex = r;
     vState.stage = 'immortal';
     vState.spiritRoot.awakened = true;
@@ -10275,7 +10275,7 @@ test('Stage 16 Test 207: 附录3 渐进式古迹探索突破门槛（仅Mod生�
   for (const [targetRealmStr, gateMapId] of gateEntries) {
     const targetRealm = Number(targetRealmStr);
     assert.ok(MAPS[gateMapId], `gate map ${gateMapId} must exist in MAPS`);
-    const mState = createInitialGameState(`Mod探索门槛-${targetRealm}`);
+    const mState = createInitialGameState(`Mod探索门槛-${targetRealm}`, { now: Date.now() });
     toggleModPack(mState, 'perfect_zhetian', true);
     mState.realmIndex = targetRealm - 1;
     mState.stage = 'immortal';
@@ -10308,7 +10308,7 @@ test('Stage 16 Test 207: 附录3 渐进式古迹探索突破门槛（仅Mod生�
 // =========================================================================
 
 function prepareVolume11ReadyState(name = '上苍封源者'): GameState {
-  const state = createInitialGameState(name, 2000);
+  const state = createInitialGameState(name, { now: 2000 });
   toggleModPack(state, 'perfect_zhetian', true);
   state.stage = 'immortal';
   state.realmIndex = 27; // 仙王境
@@ -10362,7 +10362,7 @@ test('Stage 17 Test 208: Schema 8->9 Explicit Migration, WDCS1 Roundtrip, V9/V10
 
   // 1) Explicit migration upgrades 8 -> 9 while strictly keeping V9/V10 aboveHeavensSealed === true
   const rawV8 = JSON.stringify(v8State);
-  const parsed = parseSaveJson(rawV8);
+  const parsed = parseSaveJson(rawV8, Date.now());
   assert.ok(parsed, 'v8 save must parse cleanly');
   assert.equal(parsed!.modConfig.installedMods.perfect_zhetian.schemaVersion, 9);
   assert.ok(parsed!.aboveHeavens, 'active Mod state must receive default aboveHeavens on 8->9 migration');
@@ -10385,9 +10385,9 @@ test('Stage 17 Test 208: Schema 8->9 Explicit Migration, WDCS1 Roundtrip, V9/V10
   assert.equal(enterAboveHeavens(entered, 5000).ok, true);
   entered.aboveHeavens!.v11SourceEssence = 777;
   entered.aboveHeavens!.v11Corruption = 33.5;
-  const token = exportSaveJson(entered);
+  const token = exportSaveJson(entered, Date.now());
   assert.equal(isEncryptedSaveToken(token), true);
-  const imported = importEncryptedSave(token);
+  const imported = importEncryptedSave(token, Date.now());
   assert.equal(imported.ok, true);
   assert.equal(imported.state.aboveHeavens!.enteredAt, 5000);
   assert.equal(imported.state.aboveHeavens!.v11SourceEssence, 777);
@@ -10396,7 +10396,7 @@ test('Stage 17 Test 208: Schema 8->9 Explicit Migration, WDCS1 Roundtrip, V9/V10
 });
 
 test('Stage 17 Test 209: Volume 11 Strict Mod Isolation, Hot-Toggle OFF/ON Lossless Restore & Zero Vanilla Leakage', () => {
-  const vanilla = createInitialGameState('纯净原版V11核验', 1000);
+  const vanilla = createInitialGameState('纯净原版V11核验', { now: 1000 });
   assert.equal(isModEnabled(vanilla, 'perfect_zhetian'), false);
   assert.equal(getVisibleMaps(vanilla).some((m) => VOLUME11_ALL_MAP_CHAIN.includes(m.id)), false);
   assert.equal(getVisibleItems(vanilla).some((i) => Boolean(VOLUME11_ITEMS[i.id])), false);
@@ -10534,7 +10534,7 @@ test('Stage 17 Test 211: Unified Online & Offline v11Corruption Engine (Formula,
   const uncapped3600Completions = Math.floor(3600 / effDur);
   assert.ok(expectedTruncatedCompletions > 0 && expectedTruncatedCompletions < uncapped3600Completions);
 
-  const offReport = calculateAndApplyOfflineProgress(state, 3600, () => 0.5);
+  const offReport = calculateAndApplyOfflineProgress(state, 3600, { now: Date.now(), rng: () => 0.5 });
   assert.ok(offReport);
   assert.ok(
     offReport!.activitySummary.includes(gatherAction.name),
@@ -10657,7 +10657,7 @@ test('Stage 17 Test 212: Unified Online & Offline Multi-Phase Boss Engine (Phase
   strongState.aboveHeavens!.v11Corruption = 0;
   strongState.currentHp = strongStats.maxHp;
   startCombatActivity(strongState, 'xi_m16_source_echo_land', V11_FINAL_BOSS_ID, false);
-  const offBossReport = calculateAndApplyOfflineProgress(strongState, 600, () => 0.5);
+  const offBossReport = calculateAndApplyOfflineProgress(strongState, 600, { now: Date.now(), rng: () => 0.5 });
   assert.ok(offBossReport);
   assert.equal(offBossReport!.kills, 1);
   assert.ok(strongState.defeatedBosses.includes(V11_FINAL_BOSS_ID));
@@ -10666,7 +10666,7 @@ test('Stage 17 Test 212: Unified Online & Offline Multi-Phase Boss Engine (Phase
 
 test('Stage 17 Test 213: Full V11 Progression Loop (Entry Gate -> 9 Purifications -> 5 Refinements -> 9 Nodes & Hidden Gap -> 5 Local Seals & Canon Boundary)', () => {
   // 1) Entry gate blocks without V10 coords flag
-  const blocked = createInitialGameState('无坐标阻拦测试');
+  const blocked = createInitialGameState('无坐标阻拦测试', { now: Date.now() });
   toggleModPack(blocked, 'perfect_zhetian', true);
   blocked.stage = 'immortal';
   blocked.realmIndex = 27;
@@ -10828,7 +10828,7 @@ test('Stage 17 V11-R1 Test 215: Online & Offline V11 Corruption Critical Retreat
   const expected300Comp = Math.floor(300 / gEffDur);
   const expected3600Comp = Math.floor(3600 / gEffDur);
 
-  const gReport = calculateAndApplyOfflineProgress(gatherState, 3600, () => 0.5);
+  const gReport = calculateAndApplyOfflineProgress(gatherState, 3600, { now: Date.now(), rng: () => 0.5 });
   assert.ok(gReport);
   assert.equal(gatherState.statsTracker.totalGathered, expected300Comp);
   assert.ok(gatherState.statsTracker.totalGathered < expected3600Comp);
@@ -10866,8 +10866,8 @@ test('Stage 17 V11-R1 Test 215: Online & Offline V11 Corruption Critical Retreat
   combatShort.aboveHeavens!.v11Corruption = 74;
   combatLong.aboveHeavens!.v11Corruption = 0;
 
-  const repShort = calculateAndApplyOfflineProgress(combatShort, 3600, () => 0.5);
-  const repLong = calculateAndApplyOfflineProgress(combatLong, 3600, () => 0.5);
+  const repShort = calculateAndApplyOfflineProgress(combatShort, 3600, { now: Date.now(), rng: () => 0.5 });
+  const repLong = calculateAndApplyOfflineProgress(combatLong, 3600, { now: Date.now(), rng: () => 0.5 });
   assert.ok(repShort && repLong);
   assert.ok(repShort!.kills > 0, 'Must record valid pre-retreat kills during 600s window');
   assert.ok(
@@ -10891,7 +10891,7 @@ test('Stage 17 V11-R1 Test 215: Online & Offline V11 Corruption Critical Retreat
   const bStart = startCombatActivity(bossCorrState, 'xi_m04_fractured_stone_plain', 'v11_boss_ashen_ferryman', false);
   assert.equal(bStart.ok, true);
   assert.equal(bossCorrState.activity.type, 'combat');
-  const bReport = calculateAndApplyOfflineProgress(bossCorrState, 600, () => 0.5);
+  const bReport = calculateAndApplyOfflineProgress(bossCorrState, 600, { now: Date.now(), rng: () => 0.5 });
   assert.ok(bReport);
   assert.equal(bReport!.kills, 0);
   assert.equal(bReport!.retreatedSafely, true);
@@ -10910,7 +10910,7 @@ test('Stage 17 V11-R1 Test 215: Online & Offline V11 Corruption Critical Retreat
 
   // 5) Below 80 (< 80) MUST NOT retreat prematurely (online & offline)
   for (let i = 0; i < 40; i += 1) {
-    tickGame(onlineState, 1.0, () => 0.5); // +40s => 79.9 < 80
+    tickGame(onlineState, 1.0, { now: Date.now(), rng: () => 0.5 }); // +40s => 79.9 < 80
   }
   assert.equal(onlineState.currentMapId, 'xi_m01_ember_wasteland', 'Online below 80 must NOT retreat');
   assert.equal(onlineState.activity.type, 'gathering');
@@ -10918,7 +10918,7 @@ test('Stage 17 V11-R1 Test 215: Online & Offline V11 Corruption Critical Retreat
 
   // Cross 80 online -> immediate safe retreat to V11 hub & retained 68 on the exact trigger tick
   for (let i = 0; i < 15; i += 1) {
-    tickGame(onlineState, 1.0, () => 0.5);
+    tickGame(onlineState, 1.0, { now: Date.now(), rng: () => 0.5 });
     if ((onlineState.currentMapId as string) === V11_SAFE_HUB_MAP_ID) break;
   }
   assert.equal(onlineState.currentMapId, V11_SAFE_HUB_MAP_ID);
@@ -10932,7 +10932,7 @@ test('Stage 17 V11-R1 Test 215: Online & Offline V11 Corruption Critical Retreat
   belowOff.currentMapId = 'xi_m01_ember_wasteland';
   belowOff.aboveHeavens!.v11Corruption = 74;
   assert.equal(startGatheringActivity(belowOff, 'gather_v11_pure_jade_ash').ok, true);
-  const belowRep = calculateAndApplyOfflineProgress(belowOff, 500, () => 0.5); // 74 + 5 = 79 < 80
+  const belowRep = calculateAndApplyOfflineProgress(belowOff, 500, { now: Date.now(), rng: () => 0.5 }); // 74 + 5 = 79 < 80
   assert.ok(belowRep);
   assert.equal(belowRep!.retreatedSafely, false);
   assert.equal(belowRep!.v11CorruptionSummary?.triggeredCriticalRetreat, false);
@@ -10946,7 +10946,7 @@ test('Stage 17 V11-R1 Test 215: Online & Offline V11 Corruption Critical Retreat
   exactOff.currentMapId = 'xi_m01_ember_wasteland';
   exactOff.aboveHeavens!.v11Corruption = 74;
   assert.equal(startGatheringActivity(exactOff, 'gather_v11_pure_jade_ash').ok, true);
-  const exactOffRep = calculateAndApplyOfflineProgress(exactOff, 600, () => 0.5);
+  const exactOffRep = calculateAndApplyOfflineProgress(exactOff, 600, { now: Date.now(), rng: () => 0.5 });
   assert.ok(exactOffRep);
   assert.equal(exactOffRep!.retreatedSafely, true);
   assert.equal(exactOffRep!.v11CorruptionSummary?.triggeredCriticalRetreat, true);
@@ -10959,7 +10959,7 @@ test('Stage 17 V11-R1 Test 215: Online & Offline V11 Corruption Critical Retreat
   exactOnline.currentMapId = 'xi_m01_ember_wasteland';
   exactOnline.aboveHeavens!.v11Corruption = 79.99; // 80 - 79.99 = 0.010000000000005116 in IEEE-754!
   assert.equal(startGatheringActivity(exactOnline, 'gather_v11_pure_jade_ash').ok, true);
-  tickGame(exactOnline, 1.0, () => 0.5); // +0.01 => exact 80.00 boundary
+  tickGame(exactOnline, 1.0, { now: Date.now(), rng: () => 0.5 }); // +0.01 => exact 80.00 boundary
   assert.equal(exactOnline.currentMapId, V11_SAFE_HUB_MAP_ID, 'Exact 80.00 floating-point boundary MUST retreat');
   assert.equal(exactOnline.activity.type, 'idle');
   assert.equal(exactOnline.aboveHeavens!.v11Corruption, V11_CORRUPTION_RETREAT_RETAINED);
@@ -11079,7 +11079,7 @@ test('Stage 17 V11-R1 Test 216: Boss Combat stopActivity Cleanup Across Phases 1
   assert.equal(startCombatActivity(winState, 'xi_m16_source_echo_land', V11_FINAL_BOSS_ID, false).ok, true);
   let defeated = false;
   for (let i = 0; i < 400; i += 1) {
-    const ev = advanceGame(winState, 0.2, 1, () => 0.5);
+    const ev = advanceGame(winState, 0.2, { now: Date.now(), speedMultiplier: 1, rng: () => 0.5 });
     if (ev.killed) {
       defeated = true;
       break;
@@ -11111,7 +11111,7 @@ test('Stage 17 V11-R1 Test 217: Unified Combat Defeat Safe Retreat Destination (
   const runUntilOnlineDefeat = (st: GameState, maxSteps = 200): void => {
     for (let i = 0; i < maxSteps; i += 1) {
       if (st.activity.type !== 'combat') break;
-      tickGame(st, 0.5, () => 0.99); // rng=0.99 prevents player dodge so enemy hit lands deterministically
+      tickGame(st, 0.5, { now: Date.now(), rng: () => 0.99 }); // rng=0.99 prevents player dodge so enemy hit lands deterministically
     }
   };
 
@@ -11130,7 +11130,7 @@ test('Stage 17 V11-R1 Test 217: Unified Combat Defeat Safe Retreat Destination (
   // Set Boss skill cooldown to 0.1s so the Boss active skill delivers the lethal blow (combatSystem.ts:339 path)
   v11RegSkill.combat.bossPhaseState!.bossSkillCooldowns.ferry_ash_oar = 0.05;
   v11RegSkill.combat.monsterAttackTimer = -10;
-  tickGame(v11RegSkill, 0.2, () => 0.99);
+  tickGame(v11RegSkill, 0.2, { now: Date.now(), rng: () => 0.99 });
   assert.equal(v11RegSkill.activity.type, 'idle');
   assert.equal(v11RegSkill.currentMapId, V11_SAFE_HUB_MAP_ID);
   assert.equal(v11RegSkill.combat.bossPhaseState, undefined);
@@ -11161,7 +11161,7 @@ test('Stage 17 V11-R1 Test 217: Unified Combat Defeat Safe Retreat Destination (
   // 5) V11 offline combat HP defeat (both regular V11 mob & multi-phase V11 Boss) -> v11_above_sanctuary_anchor
   const v11OffMob = createFragileV11State('V11离线普怪战败', 'xi_m16_source_echo_land');
   assert.equal(startCombatActivity(v11OffMob, 'xi_m16_source_echo_land', 'v11_mob_reflection_echo', true).ok, true);
-  const offMobRep = calculateAndApplyOfflineProgress(v11OffMob, 3600, () => 0.5);
+  const offMobRep = calculateAndApplyOfflineProgress(v11OffMob, 3600, { now: Date.now(), rng: () => 0.5 });
   assert.ok(offMobRep);
   assert.equal(offMobRep!.kills, 0);
   assert.equal(offMobRep!.retreatedSafely, true);
@@ -11172,7 +11172,7 @@ test('Stage 17 V11-R1 Test 217: Unified Combat Defeat Safe Retreat Destination (
 
   const v11OffBoss = createFragileV11State('V11离线首领战败', 'xi_m16_source_echo_land');
   assert.equal(startCombatActivity(v11OffBoss, 'xi_m16_source_echo_land', V11_FINAL_BOSS_ID, false).ok, true);
-  const offBossRep = calculateAndApplyOfflineProgress(v11OffBoss, 600, () => 0.5);
+  const offBossRep = calculateAndApplyOfflineProgress(v11OffBoss, 600, { now: Date.now(), rng: () => 0.5 });
   assert.ok(offBossRep);
   assert.equal(offBossRep!.kills, 0);
   assert.equal(offBossRep!.retreatedSafely, true);
@@ -11193,14 +11193,14 @@ test('Stage 17 V11-R1 Test 217: Unified Combat Defeat Safe Retreat Destination (
 
   const v10Offline = createFragileV11State('V10离线战败回归', v10Mob!.mapId);
   assert.equal(startCombatActivity(v10Offline, v10Mob!.mapId, v10Mob!.id, true).ok, true);
-  const v10OffRep = calculateAndApplyOfflineProgress(v10Offline, 600, () => 0.5);
+  const v10OffRep = calculateAndApplyOfflineProgress(v10Offline, 600, { now: Date.now(), rng: () => 0.5 });
   assert.ok(v10OffRep && v10OffRep.retreatedSafely);
   assert.equal(v10Offline.currentMapId, 'novice_village', 'V10 offline defeat MUST still retreat to novice_village');
 
   // 7) V1-V8 combat defeat MUST keep legacy novice_village retreat (online & offline)
   const v1Mob = Object.values(MONSTERS).find((m) => m.mapId === 'bamboo_forest' && m.tier === 'normal');
   assert.ok(v1Mob, 'Must find a registered V1 bamboo_forest monster');
-  const v1State = createInitialGameState('V1战败回归', 5000);
+  const v1State = createInitialGameState('V1战败回归', { now: 5000 });
   v1State.inventory = [];
   v1State.currentHp = 1;
   assert.equal(startCombatActivity(v1State, v1Mob!.mapId, v1Mob!.id, true).ok, true);
@@ -11218,7 +11218,7 @@ test('Stage 17 V11-R1 Test 217: Unified Combat Defeat Safe Retreat Destination (
 
   const v8Offline = createFragileV11State('V8离线战败回归', v8Mob!.mapId);
   assert.equal(startCombatActivity(v8Offline, v8Mob!.mapId, v8Mob!.id, true).ok, true);
-  const v8OffRep = calculateAndApplyOfflineProgress(v8Offline, 600, () => 0.5);
+  const v8OffRep = calculateAndApplyOfflineProgress(v8Offline, 600, { now: Date.now(), rng: () => 0.5 });
   assert.ok(v8OffRep && v8OffRep.retreatedSafely);
   assert.equal(v8Offline.currentMapId, 'novice_village', 'V8 offline defeat MUST still retreat to novice_village');
 
@@ -11246,7 +11246,7 @@ function makeV11R2SeededRng(seed: number): () => number {
 }
 
 function buildV11R2SampleState(kind: 'A0' | 'A+' | 'B' | 'C0' | 'C+'): GameState {
-  const s = createInitialGameState(`v11_r2_sample_${kind}`, 2000);
+  const s = createInitialGameState(`v11_r2_sample_${kind}`, { now: 2000 });
   toggleModPack(s, 'perfect_zhetian', true);
   s.stage = 'immortal';
   s.realmIndex = kind === 'C0' || kind === 'C+' ? 28 : 27;
@@ -11358,7 +11358,7 @@ function runV11R2OnlineEncounter(
   let t = 0;
   let phasesTriggered = 1;
   while (t < 240) {
-    tickGame(s, 0.25, rng);
+    tickGame(s, 0.25, { now: Date.now(), rng: rng });
     t += 0.25;
     const bp = s.combat?.bossPhaseState;
     if (bp && bp.triggeredPhaseIndices.length > phasesTriggered) {
@@ -11617,7 +11617,7 @@ test('Stage 17 V11-R2 Test 221: Online vs Offline Multi-Phase Parity, Zero Dupli
   // 2) Offline Final Boss defeat awards plot flag & kill cleanly without duplicates
   const offClear = buildV11R2SampleState('A+');
   assert.equal(startCombatActivity(offClear, MONSTERS[V11_FINAL_BOSS_ID].mapId, V11_FINAL_BOSS_ID, false).ok, true);
-  const offRep = calculateAndApplyOfflineProgress(offClear, 300, () => 0.5);
+  const offRep = calculateAndApplyOfflineProgress(offClear, 300, { now: Date.now(), rng: () => 0.5 });
   assert.ok(offRep && offRep.kills === 1, 'Offline multi-phase Boss kill must settle exactly 1 victory');
   const flagCount = offClear.lore.plotFlags.filter((f) => f === 'flag_v11_boss_source_reflection_sealed').length;
   assert.equal(flagCount, 1, 'onDefeatPlotFlags must never duplicate');
@@ -11646,7 +11646,7 @@ test('Map Unlock Adjustments: Baiduan Mountain unlocks at 元婴期 (R16) & Lowe
   assert.equal(MOD_REALM_EXPLORATION_GATES[17], 'baiduan_mountain');
 
   // 2. Baiduan Mountain stays locked at R15 (金丹期) even after completing Great Wilderness, then unlocks at R16 (元婴期)
-  const bd = createInitialGameState('百断元婴验证', 1000);
+  const bd = createInitialGameState('百断元婴验证', { now: 1000 });
   toggleModPack(bd, 'perfect_zhetian', true);
   bd.stage = 'immortal';
   bd.spiritRoot.awakened = true;
@@ -11671,7 +11671,7 @@ test('Map Unlock Adjustments: Baiduan Mountain unlocks at 元婴期 (R16) & Lowe
   const v2FinalQuest = QUESTS.find((q) => q.id === 'q_mod_v2_3_inheritance_trial');
   assert.equal(v2FinalQuest?.reqRealmIndex, 18);
 
-  const r18 = createInitialGameState('八域炼虚验证', 1000);
+  const r18 = createInitialGameState('八域炼虚验证', { now: 1000 });
   toggleModPack(r18, 'perfect_zhetian', true);
   r18.stage = 'immortal';
   r18.spiritRoot.awakened = true;
@@ -11742,7 +11742,7 @@ test('Three Emperor UEX Chains (tiandi_chain, bumie_tiangong_chain, wushi_chain)
   assert.notEqual(TALENTS.tal_ws_11_xiandao_wushijing.name, '无始经');
 
   // Mod isolation: invisible & inert when Mod OFF
-  const vanilla = createInitialGameState('三帝隔离校验', 1000);
+  const vanilla = createInitialGameState('三帝隔离校验', { now: 1000 });
   vanilla.stage = 'immortal';
   vanilla.spiritRoot.awakened = true;
   vanilla.realmIndex = 29;
@@ -11762,7 +11762,7 @@ test('Three Emperor UEX Chains (tiandi_chain, bumie_tiangong_chain, wushi_chain)
   assert.equal(vanillaAfterInject.maxHp, vanillaBaseStats.maxHp, 'Disabled Mod talents must not apply MaxHP');
 
   // Gate enforcement & full step-by-step evolution with Mod ON
-  const state = createInitialGameState('三帝传人', 1000);
+  const state = createInitialGameState('三帝传人', { now: 1000 });
   toggleModPack(state, 'perfect_zhetian', true);
   state.stage = 'immortal';
   state.spiritRoot.awakened = true;
@@ -11926,7 +11926,7 @@ test('Dao Tree topology: 309 unique nodes, total cost 1052, min path 84, pairwis
 });
 
 test('Dao Tree 2-of-1 pyramid lock, single refund anti-breakage, and full reset', () => {
-  const state = createInitialGameState('道树测试');
+  const state = createInitialGameState('道树测试', { now: Date.now() });
   state.realmIndex = 10;
   syncDaoTreePointsForRealm(state);
 
@@ -11973,11 +11973,11 @@ test('Dao Tree 30-realm point accumulation = 465, breakthrough sync, and legacy 
   }
 
   // Legacy save without daoTree field loads cleanly and auto-grants points for realmIndex
-  const legacy = createInitialGameState('旧档道友');
+  const legacy = createInitialGameState('旧档道友', { now: Date.now() });
   legacy.realmIndex = 12;
   delete legacy.daoTree;
   const raw = JSON.stringify(legacy);
-  const parsed = parseSaveJson(raw);
+  const parsed = parseSaveJson(raw, Date.now());
   assert.ok(parsed, 'Legacy save without daoTree must parse cleanly');
   assert.ok(parsed.daoTree, 'Parsed legacy save must initialize daoTree');
   assert.equal(parsed.daoTree.totalPoints, getDaoTreePointsForRealm(12));
@@ -11985,7 +11985,7 @@ test('Dao Tree 30-realm point accumulation = 465, breakthrough sync, and legacy 
   assert.equal(parsed.daoTree.spentPoints, 0);
 
   // Breakthrough updates totalPoints automatically
-  const btState = createInitialGameState('突破测试');
+  const btState = createInitialGameState('突破测试', { now: Date.now() });
   btState.realmIndex = 0;
   syncDaoTreePointsForRealm(btState);
   assert.equal(btState.daoTree!.totalPoints, 1);
@@ -12003,7 +12003,7 @@ test('Dao Tree 30-realm point accumulation = 465, breakthrough sync, and legacy 
 });
 
 test('Dao Tree extreme negative-stat keystones stay strictly finite and positive', () => {
-  const state = createInitialGameState('负面代价测试');
+  const state = createInitialGameState('负面代价测试', { now: Date.now() });
   state.realmIndex = 29;
   state.level = 100;
   syncDaoTreePointsForRealm(state);
@@ -12042,11 +12042,11 @@ test('Dao Tree extreme negative-stat keystones stay strictly finite and positive
 
 test('Dao Tree combat keystones fire cleanly in online tickCombat and offline settlement', () => {
   // 1) Blade 一刀斩 (speed lock 0.5, 8x forced crit) vs baseline
-  const baseState = createInitialGameState('基线测试');
+  const baseState = createInitialGameState('基线测试', { now: Date.now() });
   baseState.realmIndex = 20;
   baseState.level = 60;
   syncDaoTreePointsForRealm(baseState);
-  const bladeState = createInitialGameState('刀道基石测试');
+  const bladeState = createInitialGameState('刀道基石测试', { now: Date.now() });
   bladeState.realmIndex = 20;
   bladeState.level = 60;
   syncDaoTreePointsForRealm(bladeState);
@@ -12073,7 +12073,7 @@ test('Dao Tree combat keystones fire cleanly in online tickCombat and offline se
   assert.ok(bladeDmg > baseDmg * 4, `一刀斩 8x crit should deal >4x baseline dmg (${bladeDmg} vs ${baseDmg})`);
 
   // 2) Body 万劫不磨 (10% maxHp hit cap) + 不灭金身 (no crit & HP reflect)
-  const bodyState = createInitialGameState('肉身基石测试');
+  const bodyState = createInitialGameState('肉身基石测试', { now: Date.now() });
   bodyState.realmIndex = 20;
   bodyState.level = 60;
   syncDaoTreePointsForRealm(bodyState);
@@ -12100,7 +12100,7 @@ test('Dao Tree combat keystones fire cleanly in online tickCombat and offline se
   );
 
   // 3) Sword 血魔剑心 (crit leech)
-  const swordState = createInitialGameState('剑道基石测试');
+  const swordState = createInitialGameState('剑道基石测试', { now: Date.now() });
   swordState.realmIndex = 29;
   swordState.level = 60;
   syncDaoTreePointsForRealm(swordState);
@@ -12116,7 +12116,7 @@ test('Dao Tree combat keystones fire cleanly in online tickCombat and offline se
   assert.ok(swordState.currentHp > hpBeforeCrit, '血魔剑心 must leech HP on crit');
 
   // 4) Agility 三影反杀 (3rd dodge triggers 240% atk strike)
-  const agiState = createInitialGameState('身法基石测试');
+  const agiState = createInitialGameState('身法基石测试', { now: Date.now() });
   agiState.realmIndex = 29;
   agiState.level = 60;
   syncDaoTreePointsForRealm(agiState);
@@ -12135,14 +12135,14 @@ test('Dao Tree combat keystones fire cleanly in online tickCombat and offline se
   // 5) Offline progression runs smoothly with Dao Tree keystones (no NaN / crash)
   const offlineState = structuredClone(bladeState);
   offlineState.currentHp = bladeStats.maxHp;
-  const report = calculateAndApplyOfflineProgress(offlineState, 600, () => 0.5);
+  const report = calculateAndApplyOfflineProgress(offlineState, 600, { now: Date.now(), rng: () => 0.5 });
   assert.ok(report !== null, 'Offline progression should return a valid report');
   assert.ok(Number.isFinite(report.kills) && report.kills >= 0);
   assert.ok(Number.isFinite(offlineState.currentHp) && offlineState.currentHp > 0);
 });
 
 test('Dao Tree presets: legacy save without presets migrates losslessly into slot 0', () => {
-  const legacy = createInitialGameState('老档预设迁移');
+  const legacy = createInitialGameState('老档预设迁移', { now: Date.now() });
   legacy.realmIndex = 12;
   syncDaoTreePointsForRealm(legacy);
   unlockNodeWithPrereqs(legacy, 'dao_sword_core_t2_0');
@@ -12155,7 +12155,7 @@ test('Dao Tree presets: legacy save without presets migrates losslessly into slo
   delete stripped.daoTree.presets;
   delete stripped.daoTree.activePresetIndex;
 
-  const parsed = parseSaveJson(JSON.stringify(stripped));
+  const parsed = parseSaveJson(JSON.stringify(stripped), Date.now());
   assert.ok(parsed && parsed.daoTree, 'Legacy save must parse with daoTree');
   assert.equal(parsed.daoTree.activePresetIndex, 0);
   assert.equal(parsed.daoTree.spentPoints, expectedSpent);
@@ -12169,7 +12169,7 @@ test('Dao Tree presets: legacy save without presets migrates losslessly into slo
   assert.deepEqual(parsed.daoTree.presets[2].unlockedNodeIds, [DAO_ROOT_ID]);
 
   // Direct ensureDaoTreePresets call on in-memory legacy object also migrates identically
-  const memLegacy = createInitialGameState('内存迁移');
+  const memLegacy = createInitialGameState('内存迁移', { now: Date.now() });
   memLegacy.realmIndex = 12;
   memLegacy.daoTree = {
     unlockedNodeIds: [...expectedNodes],
@@ -12184,7 +12184,7 @@ test('Dao Tree presets: legacy save without presets migrates losslessly into slo
 });
 
 test('Dao Tree presets: 3 independent slots, instant stats & spentPoints switch, auto-sync, reset isolation, and over-budget guard', () => {
-  const state = createInitialGameState('三套方案测试');
+  const state = createInitialGameState('三套方案测试', { now: Date.now() });
   state.realmIndex = 20;
   state.level = 60;
   syncDaoTreePointsForRealm(state);
@@ -12272,7 +12272,7 @@ test('Dao Tree presets: 3 independent slots, instant stats & spentPoints switch,
 });
 
 test('Dao Tree presets: rename enforces 7-char Unicode truncation and empty fallback', () => {
-  const state = createInitialGameState('重命名测试');
+  const state = createInitialGameState('重命名测试', { now: Date.now() });
   ensureDaoTreePresets(state);
 
   // Chinese 9 chars -> truncated to 7 chars
@@ -12298,7 +12298,7 @@ test('Dao Tree presets: rename enforces 7-char Unicode truncation and empty fall
 });
 
 test('Dao Tree presets: WDCS_DAO1 share code round-trip, anti-cheat topology check, and point-cap guard', () => {
-  const donor = createInitialGameState('分享源道友');
+  const donor = createInitialGameState('分享源道友', { now: Date.now() });
   donor.realmIndex = 20; // 231 points
   syncDaoTreePointsForRealm(donor);
   renameDaoTreePreset(donor, 0, '刀道一刀斩');
@@ -12313,7 +12313,7 @@ test('Dao Tree presets: WDCS_DAO1 share code round-trip, anti-cheat topology che
   assert.ok(code.startsWith(DAO_PRESET_CODE_PREFIX), 'Share code must start with WDCS_DAO1:');
 
   // 1) Round-trip import into high-realm receiver slot 1
-  const receiver = createInitialGameState('接收道友');
+  const receiver = createInitialGameState('接收道友', { now: Date.now() });
   receiver.realmIndex = 20;
   syncDaoTreePointsForRealm(receiver);
   switchDaoTreePreset(receiver, 1);
@@ -12366,7 +12366,7 @@ test('Dao Tree presets: WDCS_DAO1 share code round-trip, anti-cheat topology che
   assert.equal(importDaoTreePresetCode(receiver, `${DAO_PRESET_CODE_PREFIX}@@@bad@@@`).ok, false);
 
   // 5) Over-budget import into low-realm player must be rejected with clear deficit message
-  const newbie = createInitialGameState('低阶道友');
+  const newbie = createInitialGameState('低阶道友', { now: Date.now() });
   newbie.realmIndex = 5; // totalPoints = 21 < 85
   syncDaoTreePointsForRealm(newbie);
   const impTooHigh = importDaoTreePresetCode(newbie, code);
@@ -13023,7 +13023,7 @@ test('R22-R28 10.2: Breakthrough gates R23-R28, UI React SSR guidance, and R29 9
   });
 
   const prepareReadyForTarget = (targetIdx: number, modEnabled: boolean) => {
-    const s = createInitialGameState(`破境验证_${targetIdx}_${modEnabled ? 'Mod' : 'Vanilla'}`, 1_700_000_000_000);
+    const s = createInitialGameState(`破境验证_${targetIdx}_${modEnabled ? 'Mod' : 'Vanilla'}`, { now: 1_700_000_000_000 });
     s.stage = 'immortal';
     s.spiritRoot.awakened = true;
     s.realmIndex = targetIdx - 1;
@@ -13142,7 +13142,7 @@ test('R22-R28 10.2: Breakthrough gates R23-R28, UI React SSR guidance, and R29 9
   assert.ok(html99.includes('已达成 · 99 / 99'));
 
   // R29 preserves independent 999x3 AND gate (1/3 or 2/3 fails, 3/3 passes)
-  const r29 = createInitialGameState('仙帝三重门槛', 1_700_000_000_000);
+  const r29 = createInitialGameState('仙帝三重门槛', { now: 1_700_000_000_000 });
   r29.stage = 'immortal';
   r29.spiritRoot.awakened = true;
   r29.realmIndex = 28;
@@ -13193,7 +13193,7 @@ test('R22-R28 10.3: Dual-mode (Vanilla Mod OFF & Mod ON) R22-R27 reachable & rep
 
   for (const modEnabled of [false, true]) {
     for (const [realmIdx, reqCat] of requirementsByRealm) {
-      const s = createInitialGameState(`可达性_${modEnabled ? 'Mod' : 'Vanilla'}_${realmIdx}`, 1_700_000_000_000);
+      const s = createInitialGameState(`可达性_${modEnabled ? 'Mod' : 'Vanilla'}_${realmIdx}`, { now: 1_700_000_000_000 });
       s.stage = 'immortal';
       s.spiritRoot.awakened = true;
       s.realmIndex = realmIdx;
@@ -13235,7 +13235,7 @@ test('R22-R28 10.3: Dual-mode (Vanilla Mod OFF & Mod ON) R22-R27 reachable & rep
 
 test('R22-R28 10.4: Online and Offline unified counting, dedup, defeat guard, and multi-boss summation', () => {
   const prepareHunter = (name: string) => {
-    const s = createInitialGameState(name, 1_700_000_000_000);
+    const s = createInitialGameState(name, { now: 1_700_000_000_000 });
     s.stage = 'immortal';
     s.spiritRoot.awakened = true;
     s.realmIndex = 24;
@@ -13300,11 +13300,11 @@ test('R22-R28 10.4: Online and Offline unified counting, dedup, defeat guard, an
     offlinePar.bossRespawns.exotic_supreme_projection = 0;
     offlinePar.currentHp = computeDerivedStats(offlinePar).maxHp;
     assert.equal(startCombatActivity(offlinePar, 'imperial_pass', 'exotic_supreme_projection', true).ok, true);
-    const rep = calculateAndApplyOfflineProgress(offlinePar, 3600, () => 0.5);
+    const rep = calculateAndApplyOfflineProgress(offlinePar, 3600, { now: Date.now(), rng: () => 0.5 });
     assert.equal(rep?.kills, 1);
     const beforeDup = offlinePar.bossCategoryKills.zhenxian;
     // Immediate repeat offline call without restarting cannot double-apply kills
-    const repDup = calculateAndApplyOfflineProgress(offlinePar, 3600, () => 0.5);
+    const repDup = calculateAndApplyOfflineProgress(offlinePar, 3600, { now: Date.now(), rng: () => 0.5 });
     assert.equal(repDup?.kills, 0);
     assert.equal(offlinePar.bossCategoryKills.zhenxian, beforeDup);
   }
@@ -13322,7 +13322,7 @@ test('R22-R28 10.4: Online and Offline unified counting, dedup, defeat guard, an
     syncUnlockedMaps(offlinePar);
     offlinePar.bossRespawns[bossId] = 0;
     assert.equal(startCombatActivity(offlinePar, mapId, bossId, false).ok, true);
-    const rep = calculateAndApplyOfflineProgress(offlinePar, 3600, () => 0.5);
+    const rep = calculateAndApplyOfflineProgress(offlinePar, 3600, { now: Date.now(), rng: () => 0.5 });
     assert.equal(rep?.kills, 1, `Expected offline 1 kill for ${bossId}, got ${rep?.kills} (${rep?.retreatReason ?? rep?.activitySummary})`);
     assert.equal(offlinePar.bossCategoryKills[cat], 1);
   }
@@ -13342,14 +13342,14 @@ test('R22-R28 10.4: Online and Offline unified counting, dedup, defeat guard, an
 
 test('R22-R28 10.5 & 10.6: Idempotent legacy save migration, 10-category defaults, BigInt pets, and Mod freeze regression', () => {
   // 1. Fresh state initializes all 10 keys to 0
-  const fresh = createInitialGameState('新档初始化', 1_700_000_000_000);
+  const fresh = createInitialGameState('新档初始化', { now: 1_700_000_000_000 });
   assert.deepEqual(fresh.bossCategoryKills, createInitialBossCategoryKills());
   for (const cat of ALL_BOSS_CATEGORIES) {
     assert.equal(fresh.bossCategoryKills[cat], 0);
   }
 
   // 2. Legacy save missing entire bossCategoryKills + mixed codex.monsters (normal + multiple same-cat bosses)
-  const rawObj = JSON.parse(serializeGameStateToJson(createInitialGameState('极老档', 1_700_000_000_000)));
+  const rawObj = JSON.parse(serializeGameStateToJson(createInitialGameState('极老档', { now: 1_700_000_000_000 })));
   rawObj.realmIndex = 22;
   delete rawObj.bossCategoryKills;
   rawObj.codex.monsters = {
@@ -13359,7 +13359,7 @@ test('R22-R28 10.5 & 10.6: Idempotent legacy save migration, 10-category default
     forbidden_zone_shadow: 17,
     xiangu_war_remnant: 88, // unclassified vanilla boss -> not mapped
   };
-  const mig1 = parseSaveJson(JSON.stringify(rawObj))!;
+  const mig1 = parseSaveJson(JSON.stringify(rawObj), Date.now())!;
   assert.ok(mig1);
   assert.equal(mig1.realmIndex, 22); // migration never alters realm
   assert.equal(mig1.bossCategoryKills.zhenxian, 99);
@@ -13368,11 +13368,11 @@ test('R22-R28 10.5 & 10.6: Idempotent legacy save migration, 10-category default
   assert.equal(mig1.bossCategoryKills.daluo, 0);
 
   // 3. Idempotent reload twice -> exact same counts (no double addition!)
-  const mig2 = parseSaveJson(serializeGameStateToJson(mig1))!;
+  const mig2 = parseSaveJson(serializeGameStateToJson(mig1), Date.now())!;
   assert.deepEqual(mig2.bossCategoryKills, mig1.bossCategoryKills);
 
   // 4. Existing count > codex total stays high; existing count < codex total takes Math.max; partial keys + corrupt values sanitized
-  const partialObj = JSON.parse(serializeGameStateToJson(createInitialGameState('半迁移老档', 1_700_000_000_000)));
+  const partialObj = JSON.parse(serializeGameStateToJson(createInitialGameState('半迁移老档', { now: 1_700_000_000_000 })));
   partialObj.bossCategoryKills = {
     zhenxian: -7,
     jinxian: Number.NaN,
@@ -13393,7 +13393,7 @@ test('R22-R28 10.5 & 10.6: Idempotent legacy save migration, 10-category default
       pet_iron_ape: { id: 'pet_iron_ape', level: 5, xp: '1234567890123456789012345', stageTier: 1 },
     },
   };
-  const migPartial = parseSaveJson(JSON.stringify(partialObj))!;
+  const migPartial = parseSaveJson(JSON.stringify(partialObj), Date.now())!;
   assert.equal(migPartial.bossCategoryKills.zhenxian, 0);
   assert.equal(migPartial.bossCategoryKills.jinxian, 0);
   assert.equal(migPartial.bossCategoryKills.taiyi, 66);
@@ -13405,8 +13405,8 @@ test('R22-R28 10.5 & 10.6: Idempotent legacy save migration, 10-category default
   assert.ok(migPartial.pets.owned.pet_iron_ape.xp > BigInt(Number.MAX_SAFE_INTEGER));
 
   // Encrypted save round-trip preserves all 10 categories & idempotent migration
-  const enc = exportEncryptedSave(migPartial);
-  const imp = importEncryptedSave(enc);
+  const enc = exportEncryptedSave(migPartial, Date.now());
+  const imp = importEncryptedSave(enc, Date.now());
   assert.equal(imp.ok, true);
   if (imp.ok) {
     assert.deepEqual(imp.state.bossCategoryKills, migPartial.bossCategoryKills);
@@ -13420,7 +13420,7 @@ test('R22-R28 10.5 & 10.6: Idempotent legacy save migration, 10-category default
   );
 
   // Mod toggle OFF/ON at R22 does NOT clear bossCategoryKills, and breakthrough to R23 still freezes Mod
-  const modState = createInitialGameState('Mod开关守恒', 1_700_000_000_000);
+  const modState = createInitialGameState('Mod开关守恒', { now: 1_700_000_000_000 });
   modState.stage = 'immortal';
   modState.spiritRoot.awakened = true;
   modState.realmIndex = 22;
@@ -13472,7 +13472,7 @@ test('Ascension Gear Chain 1: Registry integrity (126 equip, 126 recipes, 45 gat
   }
 
   // Strict Mod-OFF isolation: invisible in vanilla & rejected by startGathering/startCrafting
-  const vanilla = createInitialGameState('原版隔离检查', 1_700_000_000_000);
+  const vanilla = createInitialGameState('原版隔离检查', { now: 1_700_000_000_000 });
   vanilla.stage = 'immortal';
   vanilla.realmIndex = 27;
   for (const sk of ['mining', 'woodcutting', 'herbalism', 'hunting', 'fishing', 'artifactForging'] as const) {
@@ -13495,7 +13495,7 @@ test('Ascension Gear Chain 1: Registry integrity (126 equip, 126 recipes, 45 gat
   assert.equal(startCraftingActivity(vanilla, 'forge_asc_t1_weapon').ok, false);
 
   // Mod-ON supply chain audit: 0 unreachable_error & 0 recipe cycles
-  const modOn = createInitialGameState('Mod供应链审计', 1_700_000_000_000);
+  const modOn = createInitialGameState('Mod供应链审计', { now: 1_700_000_000_000 });
   toggleModPack(modOn, 'perfect_zhetian', true);
   const supply = auditMaterialSupplyChain(modOn);
   const unreachable = supply.filter((s) => s.status === 'unreachable_error');
@@ -13580,7 +13580,7 @@ test('Ascension Gear Chain 3: Lv.100-Lv.500 gathering durations (60s-140s) and l
   assert.equal(ITEMS['mat_g350_mining'].name, '万古仙王玉');
   assert.equal(ITEMS['mat_g500_fish'].name, '超脱混沌鱼');
 
-  const modState = createInitialGameState('采集校验', 1_700_000_000_000);
+  const modState = createInitialGameState('采集校验', { now: 1_700_000_000_000 });
   toggleModPack(modState, 'perfect_zhetian', true);
   modState.skills.mining.level = 99;
   assert.equal(startGatheringActivity(modState, 'gather_g100_mining').ok, false);
@@ -13601,7 +13601,7 @@ test('Ascension Gear Chain 4: Guaranteed 1 boss marrow drop across all 8 tiers (
   ];
 
   const makeGodHunter = (modEnabled: boolean) => {
-    const s = createInitialGameState('道髓猎手', 1_700_000_000_000);
+    const s = createInitialGameState('道髓猎手', { now: 1_700_000_000_000 });
     toggleModPack(s, 'perfect_zhetian', modEnabled);
     s.stage = 'immortal';
     s.spiritRoot.awakened = true;
@@ -13661,7 +13661,7 @@ test('Ascension Gear Chain 4: Guaranteed 1 boss marrow drop across all 8 tiers (
     const sOff = makeGodHunter(true);
     sOff.bossRespawns[sample.bossId] = 0;
     assert.equal(startCombatActivity(sOff, sample.mapId, sample.bossId, false).ok, true);
-    const rep = calculateAndApplyOfflineProgress(sOff, 3600, fixedRng);
+    const rep = calculateAndApplyOfflineProgress(sOff, 3600, { now: Date.now(), rng: fixedRng });
     assert.equal(rep?.kills, 1, `Offline kill failed for ${sample.bossId}`);
     assert.equal(getItemCount(sOff, marrowId), 1, `Offline kill of ${sample.bossId} must grant 1 ${marrowId}`);
   }
@@ -13684,7 +13684,7 @@ test('Ascension Gear Chain 4: Guaranteed 1 boss marrow drop across all 8 tiers (
 
 test('Ascension Gear Chain 5: R26->R27 bootstrap loop & direct in-place equipped gear upgrade (Online, Offline, Ring6 & UI)', () => {
   const setupR26AscensionTester = () => {
-    const s = createInitialGameState('仙王自举侠', 1_700_000_000_000);
+    const s = createInitialGameState('仙王自举侠', { now: 1_700_000_000_000 });
     toggleModPack(s, 'perfect_zhetian', true);
     s.stage = 'immortal';
     s.spiritRoot.awakened = true;
@@ -13702,7 +13702,7 @@ test('Ascension Gear Chain 5: R26->R27 bootstrap loop & direct in-place equipped
   }
   assert.equal(startCraftingActivity(sBoot, 'forge_asc_t6_weapon').ok, true);
   for (let i = 0; i < 120 && sBoot.activity.type === 'crafting'; i++) {
-    advanceGame(sBoot, 0.5, 1, fixedRng);
+    advanceGame(sBoot, 0.5, { now: Date.now(), speedMultiplier: 1, rng: fixedRng });
   }
   assert.equal(getItemCount(sBoot, 'eq_asc_t5_weapon'), 0);
   assert.equal(getItemCount(sBoot, 'mat_marrow_xianzun'), 0);
@@ -13725,7 +13725,7 @@ test('Ascension Gear Chain 5: R26->R27 bootstrap loop & direct in-place equipped
   }
   assert.equal(startCraftingActivity(sBagFirst, 'forge_asc_t6_weapon').ok, true);
   for (let i = 0; i < 120 && sBagFirst.activity.type === 'crafting'; i++) {
-    advanceGame(sBagFirst, 0.5, 1, fixedRng);
+    advanceGame(sBagFirst, 0.5, { now: Date.now(), speedMultiplier: 1, rng: fixedRng });
   }
   assert.equal(sBagFirst.equipment.weapon?.uid, 'worn_t5');
   assert.equal(sBagFirst.equipment.weapon?.itemId, 'eq_asc_t5_weapon');
@@ -13767,7 +13767,7 @@ test('Ascension Gear Chain 5: R26->R27 bootstrap loop & direct in-place equipped
 
   assert.equal(startCraftingActivity(sInPlace, 'forge_asc_t6_weapon').ok, true);
   for (let i = 0; i < 120 && sInPlace.activity.type === 'crafting'; i++) {
-    advanceGame(sInPlace, 0.5, 1, fixedRng);
+    advanceGame(sInPlace, 0.5, { now: Date.now(), speedMultiplier: 1, rng: fixedRng });
   }
   assert.equal(sInPlace.equipment.weapon?.itemId, 'eq_asc_t6_weapon');
   assert.equal(sInPlace.equipment.weapon?.locked, true, 'In-place upgrade should preserve lock state');
@@ -13792,7 +13792,7 @@ test('Ascension Gear Chain 5: R26->R27 bootstrap loop & direct in-place equipped
   }
   assert.equal(startCraftingActivity(sRing, 'forge_asc_t6_ring1').ok, true);
   for (let i = 0; i < 120 && sRing.activity.type === 'crafting'; i++) {
-    advanceGame(sRing, 0.5, 1, fixedRng);
+    advanceGame(sRing, 0.5, { now: Date.now(), speedMultiplier: 1, rng: fixedRng });
   }
   assert.equal(sRing.equipment.ring4?.itemId, 'eq_asc_t6_ring1');
   assert.equal(sRing.equipment.ring1, undefined);
@@ -13813,7 +13813,7 @@ test('Ascension Gear Chain 5: R26->R27 bootstrap loop & direct in-place equipped
     addItemToInventory(sOffline, getAscensionGatherItemId(350, sk), 11110);
   }
   assert.equal(startCraftingActivity(sOffline, 'forge_asc_t6_weapon').ok, true);
-  const offRep = calculateAndApplyOfflineProgress(sOffline, 3600, fixedRng);
+  const offRep = calculateAndApplyOfflineProgress(sOffline, 3600, { now: Date.now(), rng: fixedRng });
   assert.ok(offRep);
   assert.equal(sOffline.equipment.weapon?.itemId, 'eq_asc_t6_weapon');
   assert.equal(getItemCount(sOffline, 'eq_asc_t6_weapon'), 0, 'Single worn T5 must produce exactly 1 in-place T6');
@@ -13822,13 +13822,13 @@ test('Ascension Gear Chain 5: R26->R27 bootstrap loop & direct in-place equipped
 
 test('Qianlong Leaderboard: peakCombatPower monotonic tracking, log10 large-number sort, mode routing, legacy backfill & validation guards', () => {
   // 1. Historical peakCombatPower strictly monotonic (never drops on unequip)
-  const sPeak = createInitialGameState('潜龙剑修', 1_700_000_000_000);
+  const sPeak = createInitialGameState('潜龙剑修', { now: 1_700_000_000_000 });
   const initialPeak = sPeak.leaderboard?.peakCombatPower ?? 0;
   assert.ok(initialPeak > 0);
   const swordUid = sPeak.inventory.find((it) => it.itemId === 'eq_bamboo_sword')!.uid;
   const equipRes = equipInventoryItem(sPeak, swordUid);
   assert.equal(equipRes.ok, true);
-  advanceGame(sPeak, 0.5, 1, () => 0.5);
+  advanceGame(sPeak, 0.5, { now: Date.now(), speedMultiplier: 1, rng: () => 0.5 });
   const equippedPeak = sPeak.leaderboard!.peakCombatPower;
   assert.ok(equippedPeak > initialPeak, `Equipped peak (${equippedPeak}) should exceed initial (${initialPeak})`);
 
@@ -13836,7 +13836,7 @@ test('Qianlong Leaderboard: peakCombatPower monotonic tracking, log10 large-numb
   sPeak.equipment.weapon = undefined;
   const droppedNow = computeDerivedStats(sPeak).combatPower;
   assert.ok(droppedNow < equippedPeak);
-  advanceGame(sPeak, 0.5, 1, () => 0.5);
+  advanceGame(sPeak, 0.5, { now: Date.now(), speedMultiplier: 1, rng: () => 0.5 });
   assert.equal(sPeak.leaderboard!.peakCombatPower, equippedPeak, 'peakCombatPower must not drop after unequip');
 
   // 2. log10 precision & sorting at 1e25 vs 1e26 vs 1e30 (avoiding float/string precision errors)
@@ -13907,7 +13907,7 @@ test('Qianlong Leaderboard: peakCombatPower monotonic tracking, log10 large-numb
   assert.equal(parsedRaw.explorationPct, 83.2);
 
   // 3. Vanilla vs Mod mode routing & exploration progress snapshot
-  const sMode = createInitialGameState('分榜校验', 1_700_000_000_000);
+  const sMode = createInitialGameState('分榜校验', { now: 1_700_000_000_000 });
   assert.equal(getLeaderboardMode(sMode), 'vanilla');
   const vanExp = computeExplorationProgressSnapshot(sMode);
   assert.equal(vanExp.total, 20);
@@ -13919,11 +13919,11 @@ test('Qianlong Leaderboard: peakCombatPower monotonic tracking, log10 large-numb
   assert.ok(modExp.total > 400, `Mod exploration total (${modExp.total}) includes nodes + maps`);
 
   // 4. Legacy save migration smoothly backfills leaderboard.peakCombatPower
-  const legacySave = createInitialGameState('旧档修士', 1_700_000_000_000);
+  const legacySave = createInitialGameState('旧档修士', { now: 1_700_000_000_000 });
   legacySave.realmIndex = 14;
   delete legacySave.leaderboard;
   const legacyJson = JSON.stringify(legacySave);
-  const migrated = parseSaveJson(legacyJson);
+  const migrated = parseSaveJson(legacyJson, Date.now());
   assert.ok(migrated);
   assert.ok((migrated.leaderboard?.peakCombatPower ?? 0) >= computeDerivedStats(migrated).combatPower);
 
@@ -13981,7 +13981,7 @@ test('Qianlong Leaderboard: peakCombatPower monotonic tracking, log10 large-numb
   );
 
   // Submission build & 60s cooldown check
-  const sSub = createInitialGameState('叶凡', 1_700_000_000_000);
+  const sSub = createInitialGameState('叶凡', { now: 1_700_000_000_000 });
   const subBuilt = buildLeaderboardSubmission(sSub, '叶天帝');
   assert.equal(subBuilt.ok, true);
   sSub.leaderboard = {

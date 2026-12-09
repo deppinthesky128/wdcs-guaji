@@ -18,6 +18,7 @@ import type {
 } from '../types';
 import { BOSS_CATEGORY_LABELS } from './bossCategorySystem';
 import { getDisplayMap, getDisplayMonster, isModEnabled } from './modSystem';
+import { checkGlobalStateMutationAllowed } from './volume12System';
 
 export interface TalentRequirementCheckItem {
   label: string;
@@ -302,6 +303,10 @@ export function unlockTalent(
   state: GameState,
   talentId: string
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '觉醒神通');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+  }
   const check = canUnlockTalent(state, talentId);
   if (!check.canUnlock) {
     return { ok: false, message: check.reasons[0] ?? '尚未满足觉醒条件' };
@@ -327,6 +332,9 @@ export function grantTalentFromDrop(
   state: GameState,
   talentId: string
 ): { granted: boolean; message?: string } {
+  if (!checkGlobalStateMutationAllowed(state, '领悟掉落神通').allowed) {
+    return { granted: false };
+  }
   ensureTalentsState(state);
   const def = TALENTS[talentId];
   if (!def || !isTalentVisible(state, def)) return { granted: false };
@@ -357,6 +365,10 @@ export function toggleTalentActive(
   state: GameState,
   talentId: string
 ): { ok: boolean; active: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '切换神通运转');
+  if (!writeGate.allowed) {
+    return { ok: false, active: false, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+  }
   ensureTalentsState(state);
   const entry = state.talents.entries[talentId];
   const def = TALENTS[talentId];
@@ -387,6 +399,10 @@ export function comprehendTalent(
   talentId: string,
   amountPct = 20
 ): { ok: boolean; message: string; comprehension?: number } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '参悟神通');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+  }
   ensureTalentsState(state);
   const entry = state.talents.entries[talentId];
   const def = TALENTS[talentId];

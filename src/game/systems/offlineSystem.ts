@@ -83,8 +83,10 @@ import {
 } from '../data/volume12WorldData';
 import { evaluateV12CombatMechFactor } from './v12ScalingSystem';
 import {
+  checkGlobalSaveWriteAccess,
   checkV12OperationAuthority,
   isV12Map,
+  isValidNowTimestamp,
   recordV12CombatVictory,
   settleV12CorruptionExposure,
   syncVolume12Progress,
@@ -99,9 +101,20 @@ export const MAX_OFFLINE_SECONDS = 24 * 60 * 60; // 24 hours cap
 export function calculateAndApplyOfflineProgress(
   state: GameState,
   elapsedSecondsRaw: number,
-  rng: () => number = Math.random
+  options: {
+    now: number;
+    rng?: () => number;
+  }
 ): OfflineReport | null {
-  if (elapsedSecondsRaw < 10) return null; // Ignore trivial <10s reloads
+  if (!options || !isValidNowTimestamp(options.now)) {
+    return null;
+  }
+  const writeGate = checkGlobalSaveWriteAccess(state, options.now, '离线历练结算');
+  if (!writeGate.allowed) {
+    return null;
+  }
+  const rng = options.rng ?? Math.random;
+  if (!Number.isFinite(elapsedSecondsRaw) || elapsedSecondsRaw < 10) return null; // Ignore trivial <10s reloads
 
   const cappedAt24h = elapsedSecondsRaw > MAX_OFFLINE_SECONDS;
   const durationSec = Math.min(MAX_OFFLINE_SECONDS, Math.floor(elapsedSecondsRaw));
@@ -389,7 +402,7 @@ export function calculateAndApplyOfflineProgress(
     const monster = getDisplayMonster(state, combatActivity.monsterId) ?? MONSTERS[combatActivity.monsterId];
     const mapDef = MAPS[combatActivity.mapId];
     const mapUnlocked = Boolean(mapDef && state.unlockedMaps.includes(combatActivity.mapId));
-    const bossCheck = monster ? checkBossAvailability(state, monster) : { available: false };
+    const bossCheck = monster ? checkBossAvailability(state, monster, options.now) : { available: false };
 
     const isEndgameOnlineOnly =
       isV12OnlineOnlyEndgameTarget(
@@ -405,8 +418,8 @@ export function calculateAndApplyOfflineProgress(
       isModEnabled(state, 'perfect_zhetian') &&
       (isV12Map(combatActivity.mapId) || Boolean(monster?.isV12PlateauEntity)) &&
       monster
-        ? checkV12OperationAuthority(state, 'map_travel', combatActivity.mapId).ok &&
-          checkV12OperationAuthority(state, 'boss_combat', monster.id).ok
+        ? checkV12OperationAuthority(state, 'map_travel', combatActivity.mapId, options.now).ok &&
+          checkV12OperationAuthority(state, 'boss_combat', monster.id, options.now).ok
         : true;
     if (
       monster &&
@@ -964,7 +977,7 @@ export function calculateAndApplyOfflineProgress(
 
         if (effRespawnSec > 0) {
           if (!state.bossRespawns) state.bossRespawns = {};
-          state.bossRespawns[monster.id] = Date.now() + effRespawnSec * 1000;
+          state.bossRespawns[monster.id] = options.now + effRespawnSec * 1000;
         }
 
         recordBossCategoryKill(state, monster, kills);
@@ -1074,7 +1087,7 @@ export function calculateAndApplyOfflineProgress(
           kills > 0 &&
           !isV12OnlineOnlyEndgameTarget(combatActivity.mapId, monster.id, monster.mapId)
         ) {
-          const offTs = Date.now();
+          const offTs = options.now;
           for (let k = 0; k < Math.min(kills, 10); k++) {
             recordV12CombatVictory(state, monster.id, offTs, {
               victoryEventId: `v12_kill_offline_${monster.id}_${offTs}_${state.statsTracker.totalKills}_${k}`,
@@ -1136,7 +1149,10 @@ export function calculateAndApplyOfflineProgress(
   state.statsTracker.totalPlaySeconds += durationSec;
   tickExplorationTimers(state, durationSec);
   if (isModEnabled(state, 'perfect_zhetian') && isV12Map(state.currentMapId)) {
-    settleV12CorruptionExposure(state, durationSec, state.currentMapId, { isOffline: true });
+    settleV12CorruptionExposure(state, durationSec, state.currentMapId, {
+      isOffline: true,
+      now: options.now,
+    });
   }
   syncUnlockedMaps(state);
   syncQuestProgress(state);
@@ -1149,7 +1165,7 @@ export function calculateAndApplyOfflineProgress(
   }
   checkAndGrantPets(state);
   checkAndGrantAchievements(state);
-  syncLeaderboardPeakCombatPower(state);
+  syncLeaderboardPeakCombatPower(state, undefined, options.now);
 
   const skillChanges: OfflineReport['skillChanges'] = [];
   (Object.keys(state.skills) as SkillId[]).forEach((k) => {
@@ -1164,7 +1180,7 @@ export function calculateAndApplyOfflineProgress(
 
   const itemsGained = Object.entries(itemTotals).map(([itemId, count]) => ({ itemId, count }));
   state.offlineMeta = {
-    lastSettledAt: Date.now(),
+    lastSettledAt: options.now,
     lastDurationSec: durationSec,
     lastActivitySummary: activitySummary,
   };

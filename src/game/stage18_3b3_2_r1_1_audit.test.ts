@@ -340,7 +340,7 @@ test('R1.1-01B: Honest R23-R29 independent oracle parity verification (exact <=1
     const monster = MONSTERS[sc.bossId];
     assert.ok(monster, `Monster missing: ${sc.bossId}`);
 
-    const state = createInitialGameState(`R11_${sc.bossId}_${sc.kills}`, 1_700_000_000_000);
+    const state = createInitialGameState(`R11_${sc.bossId}_${sc.kills}`, { now: 1_700_000_000_000 });
     state.level = sc.cap;
     state.pets.owned.pet_bamboo_hound = { id: 'pet_bamboo_hound', level: 1, xp: 0n, stageTier: 1 };
     state.pets.activePetId = 'pet_bamboo_hound';
@@ -810,7 +810,7 @@ test('R1.1-02: Bounded local repair limit (MAX_SOLVER_LOCAL_REPAIR_STEPS=16), fa
     assert.ok(anomalies.length >= 4, `Expected >= 4 solver_repair_bound_exceeded anomalies, got ${anomalies.length}`);
 
     // Sanity-check player catch-up helper does not lose XP even under large spans
-    const stCatch = createInitialGameState('R11_CatchSafe', 1_700_000_000_000);
+    const stCatch = createInitialGameState('R11_CatchSafe', { now: 1_700_000_000_000 });
     stCatch.level = 50_000;
     stCatch.pets.owned.pet_bamboo_hound = { id: 'pet_bamboo_hound', level: 1, xp: getPetCumulativeXpBigInt(25_000), stageTier: 1 };
     const catchRes = catchUpOwnedPetsToPlayerLevel(stCatch);

@@ -141,7 +141,7 @@ function equipV12ApexGear(state: GameState): void {
  * active research transactions, P0->P10 advancements, and 13 R29 breakthroughs.
  */
 function buildCompleteC10StateViaProduction(name = '3A3-2-R1纯生产主角'): GameState {
-  const state = createInitialGameState(name);
+  const state = createInitialGameState(name, { now: Date.now() });
   toggleModPack(state, 'perfect_zhetian', true);
   state.realmIndex = 29;
   state.stage = 'immortal';
@@ -218,7 +218,7 @@ function buildCompleteC10StateViaProduction(name = '3A3-2-R1纯生产主角'): G
     assert.equal(startCombatActivity(state, mDef.mapId, bossId, false).ok, true, `Failed start ${bossId}`);
     let killed = false;
     for (let t = 0; t < 400; t += 1) {
-      if (advanceGame(state, 0.5, 1, () => 0.5).killed) {
+      if (advanceGame(state, 0.5, { now: Date.now(), speedMultiplier: 1, rng: () => 0.5 }).killed) {
         killed = true;
         break;
       }
@@ -426,7 +426,7 @@ describe('Stage XII-BATCH3-3A3-2-R1: Complete C01-C10 Final Boss Admission & Irr
   it('R1-A-02: Missing ANY single condition C01..C10 blocks triggerAltarFinalBattle, attackAltarSourceNode, checkBossAvailability & startCombatActivity', () => {
     const base = buildCompleteC10StateViaProduction('单条件逐一剥离基准');
     base.currentMapId = VOLUME12_ALTAR_FINAL_MAP_ID;
-    const cloneActor = (): GameState => parseSaveJson(serializeGameStateToJson(base))!;
+    const cloneActor = (): GameState => parseSaveJson(serializeGameStateToJson(base), Date.now())!;
     const boss = MONSTERS['v12_boss_plateau_consciousness'];
 
     const cases: Array<{ label: string; mutate: (s: GameState) => void }> = [
@@ -608,7 +608,7 @@ describe('Stage XII-BATCH3-3A3-2-R1: Complete C01-C10 Final Boss Admission & Irr
       startCombatActivity(state, VOLUME12_ALTAR_FINAL_MAP_ID, 'v12_boss_plateau_consciousness', false).ok,
       true
     );
-    const offRes = calculateAndApplyOfflineProgress(state, 3600, () => 0.5);
+    const offRes = calculateAndApplyOfflineProgress(state, 3600, { now: Date.now(), rng: () => 0.5 });
     assert.ok(offRes);
     assert.equal(offRes.kills, 0);
     assert.equal(state.defeatedBosses.includes('v12_boss_plateau_consciousness'), false);
@@ -623,7 +623,7 @@ describe('Stage XII-BATCH3-3A3-2-R1: Complete C01-C10 Final Boss Admission & Irr
     const baseTrue = buildCompleteTrueEndingStateViaProduction('真结局冲突优先收敛');
 
     // Case 1: Dual flags shatter_origin + corruption_ending
-    const withCorruption: GameState = parseSaveJson(serializeGameStateToJson(baseTrue))!;
+    const withCorruption: GameState = parseSaveJson(serializeGameStateToJson(baseTrue), Date.now())!;
     grantPlotFlag(withCorruption, 'flag_v12_ending_corruption');
     withCorruption.volume12!.badEndingLockedReason = '伪造/冲突堕化锁定';
     withCorruption.volume12!.copperCoffinLordPrereqUnlocked = false;
@@ -640,11 +640,11 @@ describe('Stage XII-BATCH3-3A3-2-R1: Complete C01-C10 Final Boss Admission & Irr
     assert.equal(checkV12CopperCoffinLordUnlock(withCorruption).unlockedViaV12TrueEnding, true);
 
     // Case 2: Valid shatter_origin + legacy fall_ominous + endingReached='fall_ominous'
-    const withLegacyOminous: GameState = parseSaveJson(serializeGameStateToJson(baseTrue))!;
+    const withLegacyOminous: GameState = parseSaveJson(serializeGameStateToJson(baseTrue), Date.now())!;
     grantPlotFlag(withLegacyOminous, 'flag_v12_ending_fall_ominous');
     (withLegacyOminous.volume12 as unknown as { endingReached: string }).endingReached = 'fall_ominous';
     withLegacyOminous.volume12!.copperCoffinLordPrereqUnlocked = false;
-    const loadedLegacy = parseSaveJson(serializeGameStateToJson(withLegacyOminous));
+    const loadedLegacy = parseSaveJson(serializeGameStateToJson(withLegacyOminous), Date.now());
     assert.ok(loadedLegacy);
     assert.equal(loadedLegacy.volume12?.endingReached, 'shatter_origin');
     assert.equal(loadedLegacy.volume12?.endingLocked, true);
@@ -654,17 +654,20 @@ describe('Stage XII-BATCH3-3A3-2-R1: Complete C01-C10 Final Boss Admission & Irr
     assert.equal(checkV12CopperCoffinLordUnlock(loadedLegacy).unlockedViaV12TrueEnding, true);
   });
 
-  it('R1-B-03 & R1-B-04: Unverified corruption_ending and legacy fall_ominous converge to irreversible corruption_ending without Copper Coffin unlock', () => {
-    // 1. No true-ending evidence + corruption_ending + residual seal_darkness flag
-    const sCorr = createInitialGameState('无真结局证据坏结局');
+  it('R1-B-03 & R1-B-04: Genuine corruption_ending and legacy fall_ominous converge to irreversible corruption_ending, while single-flag forgery fails closed without Copper Coffin unlock', () => {
+    // 1. Genuine bad-ending antecedents + seal_darkness upgrade path -> irreversible corruption_ending (never grants Copper Coffin)
+    const sCorr = createInitialGameState('真实坏结局前因与防篡改', { now: Date.now() });
     toggleModPack(sCorr, 'perfect_zhetian', true);
     sCorr.realmIndex = 29;
     sCorr.stage = 'immortal';
     grantPlotFlag(sCorr, 'flag_v11_volume_completed');
     enterVolume12(sCorr, 1000);
-    grantPlotFlag(sCorr, 'flag_v12_ending_seal_darkness');
-    grantPlotFlag(sCorr, 'flag_v12_ending_corruption');
-    grantPlotFlag(sCorr, 'flag_v12_ending_shatter_origin');
+    sCorr.currentMapId = 'xii_m23_ten_ancestor_oblivion_hall';
+    assert.equal(resolveVolume12Ending(sCorr, 'seal_darkness', 1500).ok, true);
+    sCorr.volume12!.v12Corruption = 100;
+    const badTrigger = resolveVolume12Ending(sCorr, 'shatter_origin', 2000);
+    assert.equal(badTrigger.ending, 'corruption_ending');
+    // Tampering copperCoffinLordPrereqUnlocked on an authentic corruption_ending is stripped on reconcile
     sCorr.volume12!.copperCoffinLordPrereqUnlocked = true;
     reconcileV12AuthorityProgress(sCorr);
 
@@ -677,8 +680,28 @@ describe('Stage XII-BATCH3-3A3-2-R1: Complete C01-C10 Final Boss Admission & Irr
     assert.equal(resolveVolume12Ending(sCorr, 'shatter_origin').ok, false);
     assert.equal(resolveVolume12Ending(sCorr, 'seal_darkness').ok, false);
 
+    // 1b (D03): Single-flag forgery (flag_v12_ending_corruption, corruption=0, no structured evidence) MUST Fail-Closed
+    const sSingleFlagForge = createInitialGameState('单标记伪造反例', { now: Date.now() });
+    toggleModPack(sSingleFlagForge, 'perfect_zhetian', true);
+    sSingleFlagForge.realmIndex = 29;
+    sSingleFlagForge.stage = 'immortal';
+    grantPlotFlag(sSingleFlagForge, 'flag_v11_volume_completed');
+    enterVolume12(sSingleFlagForge, 1000);
+    grantPlotFlag(sSingleFlagForge, 'flag_v12_ending_corruption');
+    grantPlotFlag(sSingleFlagForge, 'flag_v12_ending_shatter_origin');
+    sSingleFlagForge.volume12!.v12Corruption = 0;
+    sSingleFlagForge.volume12!.copperCoffinLordPrereqUnlocked = true;
+    reconcileV12AuthorityProgress(sSingleFlagForge);
+
+    assert.equal(sSingleFlagForge.volume12?.endingReached, 'none');
+    assert.equal(sSingleFlagForge.volume12?.endingLocked, true);
+    assert.ok(sSingleFlagForge.volume12?.authorityConflictReason);
+    assert.equal(sSingleFlagForge.volume12?.copperCoffinLordPrereqUnlocked, false);
+    assert.equal(sSingleFlagForge.lore.plotFlags.includes('flag_v12_ending_shatter_origin'), false);
+    assert.equal(checkV12CopperCoffinLordUnlock(sSingleFlagForge).unlocked, false);
+
     // 2. Legacy fall_ominous without true ending evidence migrates cleanly to corruption_ending
-    const sLegacy = createInitialGameState('旧版不祥迁移');
+    const sLegacy = createInitialGameState('旧版不祥迁移', { now: Date.now() });
     toggleModPack(sLegacy, 'perfect_zhetian', true);
     sLegacy.realmIndex = 29;
     sLegacy.stage = 'immortal';
@@ -686,7 +709,7 @@ describe('Stage XII-BATCH3-3A3-2-R1: Complete C01-C10 Final Boss Admission & Irr
     enterVolume12(sLegacy, 1000);
     (sLegacy.volume12 as unknown as { endingReached: string }).endingReached = 'fall_ominous';
     grantPlotFlag(sLegacy, 'flag_v12_ending_fall_ominous');
-    const migrated = parseSaveJson(serializeGameStateToJson(sLegacy));
+    const migrated = parseSaveJson(serializeGameStateToJson(sLegacy), Date.now());
     assert.ok(migrated);
     assert.equal(migrated.volume12?.endingReached, 'corruption_ending');
     assert.equal(migrated.volume12?.endingLocked, true);
@@ -698,7 +721,7 @@ describe('Stage XII-BATCH3-3A3-2-R1: Complete C01-C10 Final Boss Admission & Irr
 
   it('R1-B-05 & R1-B-06: Forged endingReached / flag_v12_ending_shatter_origin / copperCoffinLordPrereqUnlocked never unlock Copper Coffin Lord', () => {
     const mkBase = () => {
-      const s = createInitialGameState('伪造真结局测试');
+      const s = createInitialGameState('伪造真结局测试', { now: Date.now() });
       toggleModPack(s, 'perfect_zhetian', true);
       s.realmIndex = 29;
       s.stage = 'immortal';
@@ -731,7 +754,7 @@ describe('Stage XII-BATCH3-3A3-2-R1: Complete C01-C10 Final Boss Admission & Irr
     assert.equal(f2.lore.plotFlags.includes('flag_v12_copper_coffin_lord_prereq'), false);
   });
 
-  it('R1-B-07..12: Valid shatter_origin (with seal_darkness upgrade history & conflicting bad flag) survives JSON, WDCS1, 6-slot & Mod toggle and preserves Copper Coffin eligibility only', () => {
+  it('R1-B-07..12: Valid shatter_origin (with seal_darkness upgrade history & single conflicting bad flag) survives JSON, WDCS1, 6-slot & Mod toggle and preserves Copper Coffin eligibility only', () => {
     installMockStorage();
     // Build seal_darkness -> shatter_origin path via production APIs
     const s = buildCompleteC10StateViaProduction('四路往返收敛');
@@ -746,9 +769,8 @@ describe('Stage XII-BATCH3-3A3-2-R1: Complete C01-C10 Final Boss Admission & Irr
       if (tickCombat(s, 0.5, () => 0.5).killed) break;
     }
     assert.equal(resolveVolume12Ending(s, 'shatter_origin', 30_000).ok, true);
-    // Inject conflicting corruption flag before persistence roundtrips
+    // Inject single isolated conflicting corruption flag before persistence roundtrips (T-R10-01)
     grantPlotFlag(s, 'flag_v12_ending_corruption');
-    grantPlotFlag(s, 'flag_v12_ending_fall_ominous');
 
     const assertPreserved = (st: GameState, tag: string) => {
       assert.equal(st.volume12?.endingReached, 'shatter_origin', `${tag}: endingReached`);
@@ -767,19 +789,19 @@ describe('Stage XII-BATCH3-3A3-2-R1: Complete C01-C10 Final Boss Admission & Irr
     };
 
     // 7. JSON roundtrip
-    const jsonLoaded = parseSaveJson(serializeGameStateToJson(s));
+    const jsonLoaded = parseSaveJson(serializeGameStateToJson(s), Date.now());
     assert.ok(jsonLoaded);
     assertPreserved(jsonLoaded, 'JSON');
 
     // 8. WDCS1 encrypted roundtrip
-    const encRes = importEncryptedSave(exportEncryptedSave(jsonLoaded));
+    const encRes = importEncryptedSave(exportEncryptedSave(jsonLoaded, Date.now()), Date.now());
     assert.equal(encRes.ok, true);
     if (!encRes.ok) throw new Error('expected WDCS1 ok');
     assertPreserved(encRes.state, 'WDCS1');
 
     // 9. Six-slot save/load
-    assert.equal(trySaveGameToSlot('slot_5', encRes.state).ok, true);
-    const slotRes = loadSaveSlot('slot_5');
+    assert.equal(trySaveGameToSlot('slot_5', encRes.state, { now: Date.now() }).ok, true);
+    const slotRes = loadSaveSlot('slot_5', Date.now());
     assert.equal(slotRes.ok, true);
     if (!slotRes.ok) throw new Error('expected slot_5 ok');
     assertPreserved(slotRes.state, 'SixSlot');
@@ -794,7 +816,7 @@ describe('Stage XII-BATCH3-3A3-2-R1: Complete C01-C10 Final Boss Admission & Irr
     // Also verify startCombatActivity opens Copper Coffin Lord after migration
     assert.equal(startCombatActivity(modState, 'endgame_beyond_jidao_domain', 'special_boss_copper_coffin_lord', false).ok, true);
 
-    // Direct migrateModSaveBucket sanity on clean forged bucket (negative control alongside preserved lore)
+    // Direct migrateModSaveBucket sanity on clean forged bucket (negative control without world evidence: fails closed)
     const bucket: ModPackSaveBucket = {
       modId: 'perfect_zhetian',
       modVersion: '11.0.0',
@@ -813,6 +835,9 @@ describe('Stage XII-BATCH3-3A3-2-R1: Complete C01-C10 Final Boss Admission & Irr
       volume12: modState.volume12,
     };
     const sanitizedBucket = migrateModSaveBucket(bucket);
-    assert.equal(sanitizedBucket.volume12?.endingReached, 'corruption_ending');
+    assert.equal(sanitizedBucket.volume12?.endingReached, 'none');
+    assert.equal(sanitizedBucket.volume12?.endingLocked, true);
+    assert.equal(sanitizedBucket.volume12?.copperCoffinLordPrereqUnlocked, false);
+    assert.ok(sanitizedBucket.volume12?.authorityConflictReason);
   });
 });

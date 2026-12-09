@@ -164,7 +164,7 @@ function equipV12ApexGear(state: GameState): void {
 }
 
 function createV12BaseActor(name = '3A3-2测试角色'): GameState {
-  const state = createInitialGameState(name);
+  const state = createInitialGameState(name, { now: Date.now() });
   toggleModPack(state, 'perfect_zhetian', true);
   state.realmIndex = 29;
   state.stage = 'immortal';
@@ -396,7 +396,7 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
       startCombatActivity(state, VOLUME12_ALTAR_FINAL_MAP_ID, 'v12_boss_plateau_consciousness', false).ok,
       true
     );
-    const offReport = calculateAndApplyOfflineProgress(state, 3600, () => 0.5);
+    const offReport = calculateAndApplyOfflineProgress(state, 3600, { now: Date.now(), rng: () => 0.5 });
     assert.equal(offReport?.kills ?? -1, 0);
     assert.equal(state.defeatedBosses.includes('v12_boss_plateau_consciousness'), false);
     assert.equal(state.volume12?.altarFinalBattle.playerDeliveredFinalShatter, false);
@@ -621,11 +621,19 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
 
   it('3A3-2-15: P2-03 fixes bad ending enum to corruption_ending (not fall_ominous) and locks permanently', () => {
     const state = createV12BaseActor('侵蚀坏结局规范枚举');
+    setupFullP10DeepState(state);
     state.currentMapId = 'xii_m23_ten_ancestor_oblivion_hall';
-    state.volume12!.v12Corruption = 95;
+    state.volume12!.v12Corruption = 99;
+    const triggerNow = (state.volume12?.enteredAt ?? 1000) + 5000;
 
-    const badRes = resolveVolume12Ending(state, 'shatter_origin', 5000);
-    assert.equal(badRes.ok, true);
+    const expRes = settleV12CorruptionExposure(state, 1000, 'xii_m23_ten_ancestor_oblivion_hall', {
+      isOffline: false,
+      now: triggerNow,
+    });
+    assert.equal(expRes.terminalTransitioned, true);
+
+    const badRes = resolveVolume12Ending(state, 'shatter_origin', triggerNow);
+    assert.equal(badRes.ok, false);
     assert.equal(badRes.ending, 'corruption_ending');
     assert.equal(state.volume12?.endingReached, 'corruption_ending');
     assert.equal(state.volume12?.endingLocked, true);
@@ -634,21 +642,28 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
     assert.equal(state.lore.plotFlags.includes('flag_v12_ending_fall_ominous'), false);
     assert.equal(state.volume12?.copperCoffinLordPrereqUnlocked, false);
 
-    // Locked forever against both seal_darkness and shatter_origin
-    setupFullP10DeepState(state);
-    assert.equal(resolveVolume12Ending(state, 'seal_darkness').ok, false);
-    assert.equal(resolveVolume12Ending(state, 'shatter_origin').ok, false);
+    // Locked forever against both seal_darkness and shatter_origin (even with full P10 prereqs)
+    assert.equal(resolveVolume12Ending(state, 'seal_darkness', triggerNow + 100).ok, false);
+    assert.equal(resolveVolume12Ending(state, 'shatter_origin', triggerNow + 200).ok, false);
+    assert.equal(advanceV12ResearchTrack(state, 'act_res_rev_seal_analysis', triggerNow + 300).ok, false);
     assert.equal(state.volume12?.endingReached, 'corruption_ending');
   });
 
   it('3A3-2-16: Ch7 high corruption transitions seal_darkness -> corruption_ending, NEVER overwrites irreversible shatter_origin', () => {
-    // 1. seal_darkness + Ch7 >= 95 -> corruption_ending
+    // 1. seal_darkness + online 100 -> corruption_ending
     const s1 = createV12BaseActor('暂封堕化');
-    assert.equal(resolveVolume12Ending(s1, 'seal_darkness', 1000).ok, true);
+    const t1 = (s1.volume12?.enteredAt ?? 1000) + 1000;
+    const t2 = t1 + 1000;
+    assert.equal(resolveVolume12Ending(s1, 'seal_darkness', t1).ok, true);
     s1.currentMapId = 'xii_m24_primordial_ultimate_altar';
-    s1.volume12!.v12Corruption = 98;
-    const cRes = resolveVolume12Ending(s1, 'shatter_origin', 2000);
-    assert.equal(cRes.ok, true);
+    s1.volume12!.v12Corruption = 99;
+    const expRes = settleV12CorruptionExposure(s1, 1000, 'xii_m24_primordial_ultimate_altar', {
+      isOffline: false,
+      now: t2,
+    });
+    assert.equal(expRes.terminalTransitioned, true);
+    const cRes = resolveVolume12Ending(s1, 'shatter_origin', t2);
+    assert.equal(cRes.ok, false);
     assert.equal(cRes.ending, 'corruption_ending');
     assert.deepEqual(s1.volume12?.endingHistory, ['seal_darkness', 'corruption_ending']);
     assert.equal(s1.volume12?.endingLocked, true);
@@ -684,7 +699,7 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
     const s2 = createV12BaseActor('终局战禁止重开_坏');
     setupFullP10DeepState(s2);
     s2.currentMapId = VOLUME12_ALTAR_FINAL_MAP_ID;
-    s2.volume12!.v12Corruption = 97;
+    s2.volume12!.v12Corruption = 100;
     assert.equal(resolveVolume12Ending(s2, 'shatter_origin', 2000).ending, 'corruption_ending');
     assert.equal(triggerAltarFinalBattle(s2, 'sages', 3000).ok, false);
   });
@@ -694,7 +709,7 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
   // =========================================================================
 
   it('3A3-2-19: Branch A preserves BEYOND_JIDAO_TIER (beyond_dao_1..10) Copper Coffin unlock with Mod ON or OFF', () => {
-    const state = createInitialGameState('原版超界线');
+    const state = createInitialGameState('原版超界线', { now: Date.now() });
     state.realmIndex = 29;
     state.stage = 'immortal';
     state.unlockedMaps.push('endgame_beyond_jidao_domain');
@@ -893,15 +908,15 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
     state.volume12!.copperCoffinLordPrereqUnlocked = true;
     grantPlotFlag(state, 'flag_v12_ending_fall_ominous');
 
-    // JSON + WDCS1 + 6-slot all converge cleanly to canonical corruption_ending
-    const jsonLoaded = parseSaveJson(serializeGameStateToJson(state));
+    // JSON + WDCS1 + 6-slot all converge cleanly to canonical corruption_ending while preserving 'fall_ominous' origin (R7-FIX-04)
+    const jsonLoaded = parseSaveJson(serializeGameStateToJson(state), Date.now());
     assert.ok(jsonLoaded);
     assert.equal(jsonLoaded.volume12?.endingReached, 'corruption_ending');
-    assert.deepEqual(jsonLoaded.volume12?.endingHistory, ['corruption_ending']);
+    assert.deepEqual(jsonLoaded.volume12?.endingHistory, ['fall_ominous', 'corruption_ending']);
     assert.equal(jsonLoaded.volume12?.endingLocked, true);
     assert.equal(jsonLoaded.volume12?.copperCoffinLordPrereqUnlocked, false);
 
-    const imp = importEncryptedSave(exportEncryptedSave(jsonLoaded));
+    const imp = importEncryptedSave(exportEncryptedSave(jsonLoaded, Date.now()), Date.now());
     assert.equal(imp.ok, true);
     if (!imp.ok) throw new Error('expected WDCS1 import ok');
     assert.equal(imp.state.volume12?.endingReached, 'corruption_ending');
@@ -915,7 +930,7 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
   it('3A3-2-27: Converges contradictory ending fields/flags/locks by safety & irreversibility priority across reload', () => {
     installMockStorage();
 
-    // Case 1: corruption flag present + tampered endingReached='shatter_origin' -> converges to corruption_ending
+    // Case 1: Unverified corruption flag + tampered endingReached='shatter_origin' -> Fail-Closed conflict isolation (strips shatter_origin, locks read-only)
     const c1 = createV12BaseActor('矛盾篡改_堕化被改破源');
     setupFullP10DeepState(c1);
     grantPlotFlag(c1, 'flag_v12_ending_corruption');
@@ -923,11 +938,13 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
     c1.volume12!.endingHistory = ['shatter_origin'];
     c1.volume12!.copperCoffinLordPrereqUnlocked = true;
     reconcileV12AuthorityProgress(c1);
-    assert.equal(c1.volume12?.endingReached, 'corruption_ending');
+    assert.equal(c1.volume12?.endingReached, 'none');
+    assert.equal(c1.volume12?.endingLocked, true);
+    assert.ok(c1.volume12?.authorityConflictReason);
     assert.equal(c1.volume12?.copperCoffinLordPrereqUnlocked, false);
     assert.equal(c1.lore.plotFlags.includes('flag_v12_ending_shatter_origin'), false);
 
-    // Case 2: seal_darkness flag + forged endingLocked=true & forged shatter_origin in history -> restores seal_darkness unlocked!
+    // Case 2 (R9-FIX-03): seal_darkness flag + forged endingLocked=true & forged shatter_origin in history -> Fail-Closed isolation (no unverified rollback)
     const c2 = createV12BaseActor('矛盾篡改_暂封锁死+伪真历史');
     grantPlotFlag(c2, 'flag_v12_ending_seal_darkness');
     grantPlotFlag(c2, 'flag_v12_ending_shatter_origin');
@@ -935,11 +952,12 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
     c2.volume12!.endingHistory = ['seal_darkness', 'shatter_origin'];
     c2.volume12!.endingLocked = true;
     c2.volume12!.copperCoffinLordPrereqUnlocked = true;
-    const loadedC2 = parseSaveJson(serializeGameStateToJson(c2));
-    assert.equal(loadedC2?.volume12?.endingReached, 'seal_darkness');
-    assert.deepEqual(loadedC2?.volume12?.endingHistory, ['seal_darkness']);
-    assert.equal(loadedC2?.volume12?.endingLocked, false);
+    const loadedC2 = parseSaveJson(serializeGameStateToJson(c2), Date.now());
+    assert.equal(loadedC2?.volume12?.endingReached, 'none');
+    assert.equal(loadedC2?.volume12?.endingLocked, true);
+    assert.ok(loadedC2?.volume12?.authorityConflictReason);
     assert.equal(loadedC2?.volume12?.copperCoffinLordPrereqUnlocked, false);
+    assert.equal(loadedC2?.lore.plotFlags.includes('flag_v12_ending_shatter_origin'), false);
 
     // Case 3: Genuine shatter_origin downgraded in JSON to endingReached='none' -> converges UP back to shatter_origin!
     const c3 = createV12BaseActor('矛盾篡改_真实破源被降级');
@@ -949,7 +967,7 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
     raw3.volume12.endingReached = 'none';
     raw3.volume12.endingLocked = false;
     raw3.volume12.copperCoffinLordPrereqUnlocked = false;
-    const loadedC3 = parseSaveJson(JSON.stringify(raw3));
+    const loadedC3 = parseSaveJson(JSON.stringify(raw3), Date.now());
     assert.equal(loadedC3?.volume12?.endingReached, 'shatter_origin');
     assert.equal(loadedC3?.volume12?.endingLocked, true);
     assert.equal(loadedC3?.volume12?.copperCoffinLordPrereqUnlocked, true);
@@ -965,21 +983,21 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
     runCompleteTrueEndingViaProductionApis(state, 'sages');
 
     // JSON
-    const jLoaded = parseSaveJson(serializeGameStateToJson(state));
+    const jLoaded = parseSaveJson(serializeGameStateToJson(state), Date.now());
     assert.ok(jLoaded);
     assert.equal(jLoaded.volume12?.endingReached, 'shatter_origin');
     assert.deepEqual(jLoaded.volume12?.endingHistory, ['seal_darkness', 'shatter_origin']);
     assert.equal(jLoaded.volume12?.copperCoffinLordPrereqUnlocked, true);
 
     // WDCS1
-    const imp = importEncryptedSave(exportEncryptedSave(jLoaded));
+    const imp = importEncryptedSave(exportEncryptedSave(jLoaded, Date.now()), Date.now());
     assert.equal(imp.ok, true);
     if (!imp.ok) throw new Error('expected import ok');
     assert.equal(imp.state.volume12?.endingReached, 'shatter_origin');
 
     // 6-slot
-    assert.equal(trySaveGameToSlot('slot_4', imp.state).ok, true);
-    const slotLoaded = loadSaveSlot('slot_4');
+    assert.equal(trySaveGameToSlot('slot_4', imp.state, { now: Date.now() }).ok, true);
+    const slotLoaded = loadSaveSlot('slot_4', Date.now());
     assert.equal(slotLoaded.ok, true);
     if (!slotLoaded.ok) throw new Error('expected slot load ok');
     assert.deepEqual(slotLoaded.state.volume12?.endingHistory, ['seal_darkness', 'shatter_origin']);
@@ -1041,7 +1059,8 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
       codexMonsterKills: {},
     });
     assert.equal(migrated.volume12?.endingReached, 'none');
-    assert.equal(migrated.volume12?.endingLocked, false);
+    assert.equal(migrated.volume12?.endingLocked, true);
+    assert.ok(migrated.volume12?.authorityConflictReason);
     assert.equal(migrated.volume12?.copperCoffinLordPrereqUnlocked, false);
     assert.equal(migrated.volume12?.authorityLevel, 'P0');
     assert.equal(migrated.seaOfRealms?.aboveHeavensSealed, true);
@@ -1130,14 +1149,14 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
     // 1. Online combat victory
     assert.equal(startCombatActivity(state, 'xii_m23_ten_ancestor_oblivion_hall', anc4, false).ok, true);
     for (let t = 0; t < 200; t += 1) {
-      if (advanceGame(state, 0.5, 1, () => 0.5).killed) break;
+      if (advanceGame(state, 0.5, { now: Date.now(), speedMultiplier: 1, rng: () => 0.5 }).killed) break;
     }
     assert.equal(state.volume12?.ancestorsTracker[anc4]?.suppressedCount, 1);
 
     // 2. Offline combat victory (after CD expiry)
     state.bossRespawns[anc4] = Date.now() - 1000;
     assert.equal(startCombatActivity(state, 'xii_m23_ten_ancestor_oblivion_hall', anc4, false).ok, true);
-    const offRes = calculateAndApplyOfflineProgress(state, 120, () => 0.5);
+    const offRes = calculateAndApplyOfflineProgress(state, 120, { now: Date.now(), rng: () => 0.5 });
     assert.equal(offRes?.kills, 1);
     assert.equal(state.volume12?.ancestorsTracker[anc4]?.suppressedCount, 2);
 
@@ -1146,11 +1165,11 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
     assert.notEqual(eventsForAnc4[0].eventId, eventsForAnc4[1].eventId);
 
     // JSON -> WDCS1 -> 6-slot -> Mod OFF/ON preserves count = 2
-    const imp = importEncryptedSave(exportEncryptedSave(parseSaveJson(serializeGameStateToJson(state))!));
+    const imp = importEncryptedSave(exportEncryptedSave(parseSaveJson(serializeGameStateToJson(state), Date.now())!, Date.now()), Date.now());
     assert.equal(imp.ok, true);
     if (!imp.ok) throw new Error('expected import ok');
-    assert.equal(trySaveGameToSlot('slot_5', imp.state).ok, true);
-    const sl = loadSaveSlot('slot_5');
+    assert.equal(trySaveGameToSlot('slot_5', imp.state, { now: Date.now() }).ok, true);
+    const sl = loadSaveSlot('slot_5', Date.now());
     assert.equal(sl.ok, true);
     if (!sl.ok) throw new Error('expected slot load ok');
     assert.equal(toggleModPack(sl.state, 'perfect_zhetian', false, { bypassRealmLock: true }).ok, true);
@@ -1202,14 +1221,14 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
     delete rawJson.v12AncestorVictoryEvents;
 
     // Legacy missing property respects corroborated codex=3
-    const legacyLoaded = parseSaveJson(JSON.stringify(rawJson));
+    const legacyLoaded = parseSaveJson(JSON.stringify(rawJson), Date.now());
     assert.equal(legacyLoaded?.volume12?.ancestorsTracker[anc0]?.suppressedCount, 3);
 
     // Explicit empty v12AncestorVictoryEvents=[] with inflated codex=99 clamps down to single boolean proof (max 1)
     rawJson.v12AncestorVictoryEvents = [];
     rawJson.codex.monsters[anc0] = 99;
     rawJson.volume12.ancestorsTracker[anc0].suppressedCount = 99;
-    const tamperedLoaded = parseSaveJson(JSON.stringify(rawJson));
+    const tamperedLoaded = parseSaveJson(JSON.stringify(rawJson), Date.now());
     assert.equal(tamperedLoaded?.volume12?.ancestorsTracker[anc0]?.suppressedCount, 1);
   });
 
@@ -1228,7 +1247,7 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
       assert.equal(attackAltarSourceNode(state, idx, 1e32).nodeDestroyed, true);
     }
     assert.equal(startCombatActivity(state, VOLUME12_ALTAR_FINAL_MAP_ID, 'v12_boss_plateau_consciousness', false).ok, true);
-    const offBlocked = calculateAndApplyOfflineProgress(state, 1800, () => 0.5);
+    const offBlocked = calculateAndApplyOfflineProgress(state, 1800, { now: Date.now(), rng: () => 0.5 });
     assert.equal(offBlocked?.kills, 0);
 
     // 2. Forging research transaction breaks active count on reconcile
@@ -1256,7 +1275,7 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
       targetTier: 'boss',
       autoContinue: false,
     };
-    const beforeUnlockOff = calculateAndApplyOfflineProgress(state, 300, () => 0.5);
+    const beforeUnlockOff = calculateAndApplyOfflineProgress(state, 300, { now: Date.now(), rng: () => 0.5 });
     assert.equal(beforeUnlockOff?.kills, 0);
 
     // After true ending -> offline fight succeeds cleanly
@@ -1266,14 +1285,14 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
       startCombatActivity(state, 'endgame_beyond_jidao_domain', 'special_boss_copper_coffin_lord', false).ok,
       true
     );
-    const afterUnlockOff = calculateAndApplyOfflineProgress(state, 300, () => 0.5);
+    const afterUnlockOff = calculateAndApplyOfflineProgress(state, 300, { now: Date.now(), rng: () => 0.5 });
     assert.equal(afterUnlockOff?.kills, 1);
     assert.equal(state.defeatedBosses.includes('special_boss_copper_coffin_lord'), true);
   });
 
   it('3A3-2-39: Complete PURE PRODUCTION-ENTRY End-to-End Flow without testHelpers (explore/puzzle/quest/research/P0->P10/deep/XII-24/Copper Coffin)', () => {
     installMockStorage();
-    const state = createInitialGameState('纯生产端到端主角');
+    const state = createInitialGameState('纯生产端到端主角', { now: Date.now() });
     toggleModPack(state, 'perfect_zhetian', true);
     state.realmIndex = 29;
     state.stage = 'immortal';
@@ -1353,7 +1372,7 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
       assert.equal(startCombatActivity(state, mDef.mapId, bossId, false).ok, true, `Failed start ${bossId}`);
       let killed = false;
       for (let t = 0; t < 400; t += 1) {
-        if (advanceGame(state, 0.5, 1, () => 0.5).killed) {
+        if (advanceGame(state, 0.5, { now: Date.now(), speedMultiplier: 1, rng: () => 0.5 }).killed) {
           killed = true;
           break;
         }
@@ -1494,8 +1513,8 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
     assert.equal(state.realmIndex, 29);
 
     // Save/Reload/WDCS1/Slot integrity
-    assert.equal(trySaveGameToSlot('slot_1', state).ok, true);
-    const loaded = loadSaveSlot('slot_1');
+    assert.equal(trySaveGameToSlot('slot_1', state, { now: Date.now() }).ok, true);
+    const loaded = loadSaveSlot('slot_1', Date.now());
     assert.equal(loaded.ok, true);
     if (!loaded.ok) throw new Error('expected load ok');
     assert.equal(loaded.state.volume12?.endingReached, 'shatter_origin');

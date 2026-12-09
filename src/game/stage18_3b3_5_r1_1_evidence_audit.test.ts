@@ -121,7 +121,7 @@ test('B35-R1.1-01: Audit R29 skill bridge & bossCategoryKills bridge exact befor
       while ((r29ProbeState.skills[act.skillId]?.level ?? 1) < reqLv && gl < 40) {
         gl += 1;
         startGatheringActivity(r29ProbeState, actId);
-        calculateAndApplyOfflineProgress(r29ProbeState, 86400, rng);
+        calculateAndApplyOfflineProgress(r29ProbeState, 86400, { now: Date.now(), rng: rng });
         advanceClockMs(86400 * 1000);
       }
     }
@@ -134,7 +134,7 @@ test('B35-R1.1-01: Audit R29 skill bridge & bossCategoryKills bridge exact befor
       ) {
         il += 1;
         startImmortalBranchTraining(r29ProbeState, mode);
-        calculateAndApplyOfflineProgress(r29ProbeState, 86400, rng);
+        calculateAndApplyOfflineProgress(r29ProbeState, 86400, { now: Date.now(), rng: rng });
         advanceClockMs(86400 * 1000);
       }
     }
@@ -148,7 +148,7 @@ test('B35-R1.1-01: Audit R29 skill bridge & bossCategoryKills bridge exact befor
         while ((r29ProbeState.skills[sk as SkillId]?.level ?? 1) < 99 && cl < 45) {
           cl += 1;
           startCraftingActivity(r29ProbeState, recId);
-          calculateAndApplyOfflineProgress(r29ProbeState, 86400, rng);
+          calculateAndApplyOfflineProgress(r29ProbeState, 86400, { now: Date.now(), rng: rng });
           advanceClockMs(86400 * 1000);
         }
       }
@@ -167,13 +167,13 @@ test('B35-R1.1-01: Audit R29 skill bridge & bossCategoryKills bridge exact befor
         );
         if (wItem) equipInventoryItem(r29ProbeState, wItem.uid);
         startCombatActivity(r29ProbeState, 'sea_of_realms', 'sea_dark_creature', true);
-        calculateAndApplyOfflineProgress(r29ProbeState, 86400, rng);
+        calculateAndApplyOfflineProgress(r29ProbeState, 86400, { now: Date.now(), rng: rng });
         advanceClockMs(86400 * 1000);
       }
     }
     while (r29ProbeState.cultivationXp < REALMS[29].breakthroughReq.cultivationXp) {
       startCultivatingActivity(r29ProbeState);
-      calculateAndApplyOfflineProgress(r29ProbeState, 86400, rng);
+      calculateAndApplyOfflineProgress(r29ProbeState, 86400, { now: Date.now(), rng: rng });
       advanceClockMs(86400 * 1000);
     }
     const ceMob = MONSTERS.corpse_emperor_remnant;
@@ -313,7 +313,7 @@ test('B35-R1.1-02: Audit R1 ledger & R1.1 legitimacy matrix reclassification cou
 });
 
 test('B35-R1.1-03: Verify production tickCombat does not reset HP/Qi & triggers unified BigInt pet XP settlement', () => {
-  const s = createInitialGameState('AuditFixture', 1_700_000_000_000);
+  const s = createInitialGameState('AuditFixture', { now: 1_700_000_000_000 });
   syncUnlockedMaps(s);
   s.level = 10;
   allocateAttributePoint(s, 'constitution', 20);
@@ -350,7 +350,7 @@ test('B35-R1.1-03: Verify production tickCombat does not reset HP/Qi & triggers 
   assert.equal(petAfterXp - petBeforeXp, expectedXp, 'handleMonsterDefeated -> grantActivePetXpFromKill exact BigInt gain');
 
   // Verify offline combat uses same per-kill BigInt pet XP entrypoint
-  const offClone = createInitialGameState('AuditOffline', 1_700_000_000_000);
+  const offClone = createInitialGameState('AuditOffline', { now: 1_700_000_000_000 });
   syncUnlockedMaps(offClone);
   offClone.level = 10;
   allocateAttributePoint(offClone, 'constitution', 20);
@@ -358,7 +358,7 @@ test('B35-R1.1-03: Verify production tickCombat does not reset HP/Qi & triggers 
   checkAndGrantPets(offClone);
   assert.equal(setActivePet(offClone, 'pet_bamboo_hound').ok, true);
   assert.equal(startCombatActivity(offClone, 'bamboo_forest', 'wild_rabbit', true).ok, true);
-  const rep = calculateAndApplyOfflineProgress(offClone, 60, createSeededRng(12345));
+  const rep = calculateAndApplyOfflineProgress(offClone, 60, { now: Date.now(), rng: createSeededRng(12345) });
   assert.ok(rep && rep.kills >= 1);
   const offPet = offClone.pets.owned.pet_bamboo_hound;
   assert.equal(getPetCumulativeXpBigInt(offPet.level) + getPetXpBigInt(offPet), expectedXp * BigInt(rep.kills));

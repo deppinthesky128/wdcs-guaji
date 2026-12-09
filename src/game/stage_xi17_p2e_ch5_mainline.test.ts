@@ -124,7 +124,7 @@ afterEach(() => {
 });
 
 function createCh5ReadyState(name = '第五篇检验修士'): GameState {
-  const state = createInitialGameState(name, 1_769_000_000_000);
+  const state = createInitialGameState(name, { now: 1_769_000_000_000 });
   state.stage = 'immortal';
   state.realmIndex = 29;
   state.cultivationXp = 1e20;
@@ -682,7 +682,7 @@ describe('Stage XI-17-P2-E: Chapter 5《源头的回响》Mainline, 4 Prerequisi
     };
     state.beyondDaoBonuses.atkPct = 1e13;
     state.beyondDaoBonuses.maxHpPct = 1e14;
-    calculateAndApplyOfflineProgress(state, 3600);
+    calculateAndApplyOfflineProgress(state, 3600, { now: Date.now() });
     assert.equal(state.defeatedBosses.includes(XI_PROJECTION_BOSS_ID), false);
     assert.equal(state.lore.plotFlags.includes('flag_xi_e16_plateau_coords_manifested'), false);
     assert.equal(state.quests['q_v11_ch5_08_source_coordinates']?.status, 'active');
@@ -773,10 +773,10 @@ describe('Stage XI-17-P2-E: Chapter 5《源头的回响》Mainline, 4 Prerequisi
     driveCh5QuestsThrough(state1);
     const state2 = createCh5ReadyState('六槽位2');
 
-    assert.equal(createNewSaveInSlot('slot_1', { playerName: 'P2E槽1' }).ok, true);
-    assert.equal(createNewSaveInSlot('slot_2', { playerName: 'P2E槽2' }).ok, true);
-    assert.equal(trySaveGameToSlot('slot_1', state1).ok, true);
-    assert.equal(trySaveGameToSlot('slot_2', state2).ok, true);
+    assert.equal(createNewSaveInSlot('slot_1', {  playerName: 'P2E槽1', now: Date.now() }).ok, true);
+    assert.equal(createNewSaveInSlot('slot_2', {  playerName: 'P2E槽2', now: Date.now() }).ok, true);
+    assert.equal(trySaveGameToSlot('slot_1', state1, { now: Date.now() }).ok, true);
+    assert.equal(trySaveGameToSlot('slot_2', state2, { now: Date.now() }).ok, true);
 
     setActiveSlotSession({ slotId: 'slot_1', expectedSaveId: state1.saveId, sessionEpoch: 1 });
     assert.equal(
@@ -788,12 +788,13 @@ describe('Stage XI-17-P2-E: Chapter 5《源头的回响》Mainline, 4 Prerequisi
         allowSaveIdChange: false,
         slotId: 'slot_1',
         enforceActiveSession: true,
+        now: Date.now(),
       }).ok,
       false
     );
     setActiveSlotSession(null);
 
-    const loaded2 = loadSaveSlot('slot_2');
+    const loaded2 = loadSaveSlot('slot_2', Date.now());
     assert.equal(loaded2.ok, true);
     if (loaded2.ok) {
       assert.equal(loaded2.state.aboveHeavens?.xiCoordinateManifestation, undefined);
@@ -806,8 +807,8 @@ describe('Stage XI-17-P2-E: Chapter 5《源头的回响》Mainline, 4 Prerequisi
     advanceMainlineThroughCh4(state);
     driveCh5QuestsThrough(state);
 
-    const encoded = exportEncryptedSave(state);
-    const imported = importEncryptedSave(encoded);
+    const encoded = exportEncryptedSave(state, Date.now());
+    const imported = importEncryptedSave(encoded, Date.now());
     assert.equal(imported.ok, true);
     if (!imported.ok) return;
     const restored = imported.state;

@@ -28,6 +28,7 @@ import { appendLog, syncQuestProgress } from './questSystem';
 import { computeDerivedStats } from './statsSystem';
 import { ensureTalentsState } from './talentsSystem';
 import { getKunpengActiveBonuses } from './tenFiendsSystem';
+import { checkGlobalStateMutationAllowed } from './volume12System';
 
 const SIX_STANDARD_SLOTS: EquipmentSlot[] = [
   'helmet',
@@ -151,6 +152,10 @@ export function enterVirtualGodRealm(
   state: GameState,
   now = Date.now()
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '进入虚神界', now);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   const gate = checkVirtualGodEntry(state);
   if (!gate.eligible) {
     const missing = gate.checks.find((c) => !c.met);
@@ -188,6 +193,7 @@ export function getEffectiveVirtualGodFatigue(state: GameState, now = Date.now()
  * Passive spiritual fatigue decay: recovers 1 fatigue every 30 seconds.
  */
 export function refreshVirtualGodFatigue(state: GameState, now = Date.now()): void {
+  if (!checkGlobalStateMutationAllowed(state, '刷新虚神界疲惫值', now).allowed) { return; }
   const vgr = ensureVirtualGodRealmState(state);
   if (vgr.lastFatigueUpdateAt && now < vgr.lastFatigueUpdateAt) {
     vgr.lastFatigueUpdateAt = now;
@@ -217,6 +223,10 @@ export function restVirtualGodSpirit(
   state: GameState,
   now = Date.now()
 ): { ok: boolean; message: string; cooldownRemainingSec?: number } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '虚神界凝神休整', now);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   const vgr = ensureVirtualGodRealmState(state);
   refreshVirtualGodFatigue(state, now);
   const cdSec = getVirtualGodRestCooldownRemainingSec(state, now);
@@ -595,6 +605,10 @@ export function runVirtualGodTrial(
   trialId: string,
   options: { puzzleAnswerId?: string; now?: number } = {}
 ): VirtualGodTrialRunResult {
+  const writeGate = checkGlobalStateMutationAllowed(state, '挑战虚神界试炼', options.now);
+  if (!writeGate.allowed) {
+    return { ok: false, won: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   const now = options.now ?? Date.now();
   const entry = checkVirtualGodEntry(state);
   if (!entry.eligible) {
@@ -888,6 +902,10 @@ export function challengeGeniusRival(
   rivalId: string,
   now = Date.now()
 ): VirtualGodTrialRunResult {
+  const writeGate = checkGlobalStateMutationAllowed(state, '挑战虚神界天骄', now);
+  if (!writeGate.allowed) {
+    return { ok: false, won: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   const entry = checkVirtualGodEntry(state);
   if (!entry.eligible) {
     return { ok: false, won: false, message: '尚未满足虚神界准入条件。' };
@@ -1000,6 +1018,10 @@ export function leaveRealmRecordProjection(
   state: GameState,
   now = Date.now()
 ): { ok: boolean; message: string; record?: VirtualGodRealmProjectionRecord } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '留存虚神界境界碑影', now);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   const entry = checkVirtualGodEntry(state);
   if (!entry.eligible) {
     return { ok: false, message: '需先满足虚神界进入条件方可铭刻境界石碑纪录。' };
@@ -1062,6 +1084,10 @@ export function challengeRealmRecordProjection(
   targetRealmIndex: number,
   now = Date.now()
 ): VirtualGodTrialRunResult {
+  const writeGate = checkGlobalStateMutationAllowed(state, '挑战虚神界境界碑影', now);
+  if (!writeGate.allowed) {
+    return { ok: false, won: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   const vgr = ensureVirtualGodRealmState(state);
   const rec = vgr.realmRecords[targetRealmIndex];
   if (!rec) {
@@ -1135,6 +1161,10 @@ export function runKunpengStyleSynergyDrill(
   styleId: CombatStyleId,
   now = Date.now()
 ): { ok: boolean; message: string; score?: number; synergyBonusPct?: number } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '鲲鹏战法协同演练', now);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   const entry = checkVirtualGodEntry(state);
   if (!entry.eligible) {
     return { ok: false, message: '请先满足虚神界进入条件后再开启鲲鹏流派协同演武。' };
@@ -1226,6 +1256,10 @@ export function purchaseVirtualGodShopItem(
   shopItemId: string,
   targetTalentId?: string
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '购买虚神界宝阁物品');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   const entry = checkVirtualGodEntry(state);
   if (!entry.eligible) {
     return { ok: false, message: '需先满足虚神界进入条件方可在兑换殿兑换。' };
@@ -1388,6 +1422,10 @@ export function recordRegionalClear(
   regionMapId: string,
   now = Date.now()
 ): { multiplierApplied: number; nextCount: number } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '记录虚神界地域首通', now);
+  if (!writeGate.allowed) {
+    return { multiplierApplied: 1, nextCount: state.virtualGodRealm?.regionalClearCounts[regionMapId]?.count ?? 0 };
+  }
   const vgr = ensureVirtualGodRealmState(state);
   const existing = vgr.regionalClearCounts[regionMapId];
   const info = getRegionalDiminishingMultiplier(state, regionMapId, now);

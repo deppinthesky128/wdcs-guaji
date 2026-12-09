@@ -86,7 +86,7 @@ test('Stage 18 Test 1: Special Boss Registry Integrity, 20-ID Audit & Canon Prot
   // Canon protection invariants
   assert.equal(IMMORTAL_KING_TRUE_PROFILES.anlan.challengeable, false);
   assert.equal(IMMORTAL_KING_TRUE_PROFILES.yutuo.challengeable, false);
-  const fresh = createInitialGameState('canon_check', 1000);
+  const fresh = createInitialGameState('canon_check', { now: 1000 });
   toggleModPack(fresh, 'perfect_zhetian', true);
   assert.equal(fresh.seaOfRealms?.aboveHeavensSealed, true);
   assert.equal(fresh.ultimateAncientLand?.aboveHeavensSealed, true);
@@ -134,12 +134,12 @@ test('Stage 18 Test 3: Title Library 1/4 Passive Bonus Across All 8 Required Sce
   const d2 = getTitleDefinition(t2).equippedBonuses;
 
   // 1. No title
-  const s1 = createInitialGameState('s1', 1000);
+  const s1 = createInitialGameState('s1', { now: 1000 });
   const baseStats = computeDerivedStats(s1);
   assert.equal(computeTitleStatBonuses(s1).total.atkPct, 0);
 
   // 2. 1 unequipped title -> exact 1/4 passive
-  const s2 = createInitialGameState('s2', 1000);
+  const s2 = createInitialGameState('s2', { now: 1000 });
   s2.combatBuild.unlockedTitles = [t1];
   const b2 = computeTitleStatBonuses(s2);
   assert.ok(Math.abs(b2.passive.atkPct - (d1.atkPct ?? 0) * 0.25) < 1e-9);
@@ -147,7 +147,7 @@ test('Stage 18 Test 3: Title Library 1/4 Passive Bonus Across All 8 Required Sce
   assert.ok(computeDerivedStats(s2).atk > baseStats.atk);
 
   // 3. 2 unequipped titles -> exact sum of 1/4 passives
-  const s3 = createInitialGameState('s3', 1000);
+  const s3 = createInitialGameState('s3', { now: 1000 });
   s3.combatBuild.unlockedTitles = [t1, t2];
   const b3 = computeTitleStatBonuses(s3);
   assert.ok(
@@ -180,10 +180,10 @@ test('Stage 18 Test 3: Title Library 1/4 Passive Bonus Across All 8 Required Sce
   assert.deepEqual(deduped, [t1, t2]);
 
   // 8. Legacy save migration (missing unlockedTitles, only activeTitle)
-  const legacyRaw = structuredClone(createInitialGameState('legacy_title', 1000)) as any;
+  const legacyRaw = structuredClone(createInitialGameState('legacy_title', { now: 1000 })) as any;
   delete legacyRaw.combatBuild.unlockedTitles;
   legacyRaw.combatBuild.activeTitle = t1;
-  const migrated = parseSaveJson(JSON.stringify(legacyRaw));
+  const migrated = parseSaveJson(JSON.stringify(legacyRaw), Date.now());
   assert.ok(migrated);
   assert.deepEqual(migrated.combatBuild.unlockedTitles, [t1]);
   assert.equal(migrated.combatBuild.activeTitle, t1);
@@ -191,7 +191,7 @@ test('Stage 18 Test 3: Title Library 1/4 Passive Bonus Across All 8 Required Sce
 });
 
 function buildEquippedOne(titleName: string) {
-  const s = createInitialGameState('legacy_title', 1000);
+  const s = createInitialGameState('legacy_title', { now: 1000 });
   s.combatBuild.unlockedTitles = [titleName];
   equipTitle(s, titleName);
   return s;
@@ -199,7 +199,7 @@ function buildEquippedOne(titleName: string) {
 
 test('Stage 18 Test 4: Online/Offline Elemental Parity, ArmorPen Floor & Mod-OFF Skill Isolation', () => {
   // 1) Mod-OFF must isolate Mod active skills even if marked equipped in techniques
-  const modOffState = createInitialGameState('mod_off_skill', 1000);
+  const modOffState = createInitialGameState('mod_off_skill', { now: 1000 });
   toggleModPack(modOffState, 'perfect_zhetian', true);
   modOffState.techniques['tech_six_reincarnation'] = {
     id: 'tech_six_reincarnation',
@@ -207,7 +207,7 @@ test('Stage 18 Test 4: Online/Offline Elemental Parity, ArmorPen Floor & Mod-OFF
     proficiency: 0,
     equipped: true,
   };
-  const vanillaBaseline = createInitialGameState('vanilla_baseline', 1000);
+  const vanillaBaseline = createInitialGameState('vanilla_baseline', { now: 1000 });
   const stVanilla = computeDerivedStats(vanillaBaseline);
   // Force Mod flag OFF directly to simulate legacy/unsanitized state
   modOffState.settings.enabledMods.perfect_zhetian = false;
@@ -277,7 +277,7 @@ test('Stage 18 Test 4: Online/Offline Elemental Parity, ArmorPen Floor & Mod-OFF
         targetTier: mob.tier,
         autoContinue: false,
       };
-      const rep = calculateAndApplyOfflineProgress(sOff, sec, FIXED_RNG);
+      const rep = calculateAndApplyOfflineProgress(sOff, sec, { now: Date.now(), rng: FIXED_RNG });
       return Boolean(rep && rep.kills >= 1);
     };
 
@@ -296,7 +296,7 @@ test('Stage 18 Test 4: Online/Offline Elemental Parity, ArmorPen Floor & Mod-OFF
 });
 
 test('Stage 18 Test 5: V11-R2 Protection, 15 Weird Entities Isolation & Entry Gate Integrity', () => {
-  const probe = createInitialGameState('v11_guard', 1000);
+  const probe = createInitialGameState('v11_guard', { now: 1000 });
   toggleModPack(probe, 'perfect_zhetian', true);
 
   const v11List = Object.values(VOLUME11_MONSTERS);
@@ -396,7 +396,7 @@ test('Stage 18.1 Test 6: R17 Proposal B + Boss Level Scaling (1+118%/125%) Diffe
     targetTier: 'boss',
     autoContinue: false,
   };
-  const offRep = calculateAndApplyOfflineProgress(offPlayer, 60, FIXED_RNG);
+  const offRep = calculateAndApplyOfflineProgress(offPlayer, 60, { now: Date.now(), rng: FIXED_RNG });
   assert.ok(offRep && offRep.kills >= 1, 'Offline R17 max-cap legal blade must also clear scaled baiduan_stone_ape within 60s');
 });
 
@@ -626,7 +626,7 @@ test('Stage 18.2 Test 8: R17 Proposal B Full 3-Config × 3-Style Feasibility & O
         sOff.currentHp = st.maxHp;
         sOff.currentQi = st.maxQi;
         sOff.activity = { type: 'combat', mapId: 'baiduan_mountain', monsterId: mobId, targetTier: mob.tier, autoContinue: false };
-        const rep = calculateAndApplyOfflineProgress(sOff, 120, FIXED_RNG);
+        const rep = calculateAndApplyOfflineProgress(sOff, 120, { now: Date.now(), rng: FIXED_RNG });
 
         if (
           mobId !== 'baiduan_stone_ape' ||
@@ -733,7 +733,7 @@ test('Stage 18.2 Test 10: Step-by-Step R28->R29->Jidao->Beyond Progression & Hon
     s.currentHp = st.maxHp;
     s.currentQi = st.maxQi;
     s.activity = { type: 'combat', mapId: mob.mapId, monsterId: mobId, targetTier: mob.tier, autoContinue: false };
-    return calculateAndApplyOfflineProgress(s, sec, FIXED_RNG);
+    return calculateAndApplyOfflineProgress(s, sec, { now: Date.now(), rng: FIXED_RNG });
   };
 
   // R28 strictly pre-SpecialBoss & pre-R28-Boss drops (0 pills, no cloak/rings from R28 bosses)

@@ -94,7 +94,7 @@ afterEach(() => {
 });
 
 function createPreparedV12Tester(name = '基石审计者') {
-  const state = createInitialGameState(name);
+  const state = createInitialGameState(name, { now: Date.now() });
   toggleModPack(state, 'perfect_zhetian', true);
   state.realmIndex = 29;
   state.stage = 'immortal';
@@ -291,7 +291,7 @@ describe('Stage XII-REALM-IMPLEMENT-01-B1: Foundation Data Layer & R29 Internal 
     delete rawObj.volume12.altarFinalBattle.tenAncestorsDefeatedInFinal;
     delete rawObj.volume12.altarFinalBattle.playerDeliveredFinalShatter;
 
-    const loaded = parseSaveJson(JSON.stringify(rawObj));
+    const loaded = parseSaveJson(JSON.stringify(rawObj), Date.now());
     assert.ok(loaded, 'Legacy Schema 9 save missing Batch 1 fields must load cleanly');
     assert.equal(loaded.modConfig.installedMods.perfect_zhetian?.schemaVersion, CURRENT_MOD_SCHEMA_VERSION);
     assert.equal(CURRENT_MOD_SCHEMA_VERSION, 9);
@@ -352,8 +352,8 @@ describe('Stage XII-REALM-IMPLEMENT-01-B1: Foundation Data Layer & R29 Internal 
     state.volume12!.v12BossCategoryKills = { v12_ancestor: 4 };
 
     // 1. WDCS1 encrypted export/import roundtrip
-    const token = exportEncryptedSave(state);
-    const imported = importEncryptedSave(token);
+    const token = exportEncryptedSave(state, Date.now());
+    const imported = importEncryptedSave(token, Date.now());
     assert.equal(imported.ok, true);
     if (imported.ok) {
       assert.equal(imported.state.realmIndex, 29);
@@ -368,8 +368,8 @@ describe('Stage XII-REALM-IMPLEMENT-01-B1: Foundation Data Layer & R29 Internal 
     }
 
     // 2. Slot save/load + Mod toggle OFF/ON preservation
-    assert.equal(trySaveGameToSlot('slot_2', state).ok, true);
-    const slotLoaded = loadSaveSlot('slot_2');
+    assert.equal(trySaveGameToSlot('slot_2', state, { now: Date.now() }).ok, true);
+    const slotLoaded = loadSaveSlot('slot_2', Date.now());
     assert.equal(slotLoaded.ok, true);
     if (slotLoaded.ok) {
       assert.equal(toggleModPack(slotLoaded.state, 'perfect_zhetian', false, { bypassRealmLock: true }).ok, true);

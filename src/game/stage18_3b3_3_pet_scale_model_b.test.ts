@@ -219,7 +219,7 @@ test('B33-T2 & T3: 4D parameter differentiation, non-confusion & independent sta
   assert.equal(bT3.dropRatePct, 0.2);
 
   // Confirm breakthroughs & level catch-ups never auto-promote stageTier
-  const s = createInitialGameState('B33_TierFreeze', 1_700_000_000_000);
+  const s = createInitialGameState('B33_TierFreeze', { now: 1_700_000_000_000 });
   s.level = 5000;
   s.pets.owned.pet_flame_qilin = { id: 'pet_flame_qilin', level: 1, xp: getPetCumulativeXpBigInt(5000), stageTier: 1 };
   s.pets.activePetId = 'pet_flame_qilin';
@@ -419,7 +419,7 @@ test('B33-T5: R23-R29 approved anchor verification with real pet_flame_qilin T1 
 test('B33-T6 & T7: Online/Offline/UI consistency and legacy save compatibility (Lv.99 / 100 / >100 / missing stageTier)', () => {
   // T6: Online vs Offline vs computePetBonuses exact parity across combat and meditation
   const makeParityState = (name: string): GameState => {
-    const s = createInitialGameState(name, 1_700_000_000_000);
+    const s = createInitialGameState(name, { now: 1_700_000_000_000 });
     toggleModPack(s, 'perfect_zhetian', true);
     s.stage = 'immortal';
     s.level = 1500;
@@ -452,21 +452,21 @@ test('B33-T6 & T7: Online/Offline/UI consistency and legacy save compatibility (
   sMedOn.activity = { type: 'cultivating', mode: 'qiBreathingTrain' };
   sMedOff.activity = { type: 'cultivating', mode: 'qiBreathingTrain' };
   for (let t = 0; t < 120; t++) {
-    advanceGame(sMedOn, 0.5, 1, createSeededRng(11));
+    advanceGame(sMedOn, 0.5, { now: Date.now(), speedMultiplier: 1, rng: createSeededRng(11) });
   }
-  calculateAndApplyOfflineProgress(sMedOff, 60, createSeededRng(11));
+  calculateAndApplyOfflineProgress(sMedOff, 60, { now: Date.now(), rng: createSeededRng(11) });
   assert.equal(Math.round(sMedOn.cultivationXp), Math.round(sMedOff.cultivationXp));
 
   const sComOn = makeParityState('ComOn');
   const sComOff = makeParityState('ComOff');
   assert.equal(startCombatActivity(sComOff, 'crimson_mountain', 'crimson_beast', false).ok, true);
-  const offReport = calculateAndApplyOfflineProgress(sComOff, 15, createSeededRng(19));
+  const offReport = calculateAndApplyOfflineProgress(sComOff, 15, { now: Date.now(), rng: createSeededRng(19) });
   assert.ok(offReport && offReport.kills >= 1);
   assert.equal(startCombatActivity(sComOn, 'crimson_mountain', 'crimson_beast', false).ok, true);
   let killsOn = 0;
   const rngOn = createSeededRng(19);
   for (let i = 0; i < 1000 && killsOn < offReport.kills; i++) {
-    const ev = advanceGame(sComOn, 0.2, 1, rngOn);
+    const ev = advanceGame(sComOn, 0.2, { now: Date.now(), speedMultiplier: 1, rng: rngOn });
     if (ev.killed) killsOn++;
     if (sComOn.activity.type !== 'combat' && killsOn < offReport.kills) {
       startCombatActivity(sComOn, 'crimson_mountain', 'crimson_beast', false);
@@ -493,7 +493,7 @@ test('B33-T6 & T7: Online/Offline/UI consistency and legacy save compatibility (
   ];
 
   for (const lc of legacyCases) {
-    const base = createInitialGameState(`Legacy_${lc.id}`, 1_700_000_000_000);
+    const base = createInitialGameState(`Legacy_${lc.id}`, { now: 1_700_000_000_000 });
     base.level = lc.playerLv;
     const rawObj = JSON.parse(serializeGameStateToJson(base));
     rawObj.pets = {
@@ -508,7 +508,7 @@ test('B33-T6 & T7: Online/Offline/UI consistency and legacy save compatibility (
       },
     };
     delete rawObj.petXpFormatVersion;
-    const parsed = parseSaveJson(JSON.stringify(rawObj));
+    const parsed = parseSaveJson(JSON.stringify(rawObj), Date.now());
     assert.ok(parsed, `Failed parsing ${lc.id}`);
     const pet = parsed.pets.owned[lc.petId];
     assert.ok(pet);
@@ -518,19 +518,19 @@ test('B33-T6 & T7: Online/Offline/UI consistency and legacy save compatibility (
     const st = computeDerivedStats(parsed);
     assert.ok(Number.isFinite(st.atk) && Number.isFinite(st.def) && Number.isFinite(st.maxHp) && Number.isFinite(st.cultivationRate));
     // Verify WDCS1 roundtrip preserves normalized pet level/xp/tier and identical Model B stats
-    const wdcs = exportEncryptedSave(parsed);
-    const reimp = importEncryptedSave(wdcs);
+    const wdcs = exportEncryptedSave(parsed, Date.now());
+    const reimp = importEncryptedSave(wdcs, Date.now());
     assert.equal(reimp.ok, true);
     assert.ok(reimp.state);
     assert.equal(computeDerivedStats(reimp.state).cultivationRate, st.cultivationRate);
   }
 
   // Also test runtime BigInt XP preservation on Lv.150 state roundtrip via parseSaveJson
-  const bigBase = createInitialGameState('Legacy_BigInt_Direct', 1_700_000_000_000);
+  const bigBase = createInitialGameState('Legacy_BigInt_Direct', { now: 1_700_000_000_000 });
   bigBase.level = 150;
   bigBase.pets.owned.pet_flame_qilin = { id: 'pet_flame_qilin', level: 150, xp: 500_000n, stageTier: 2 };
   bigBase.pets.activePetId = 'pet_flame_qilin';
-  const bigReimp = parseSaveJson(serializeGameStateToJson(bigBase));
+  const bigReimp = parseSaveJson(serializeGameStateToJson(bigBase), Date.now());
   assert.ok(bigReimp);
   assert.equal(bigReimp.pets.owned.pet_flame_qilin.level, 150);
   assert.equal(getPetXpBigInt(bigReimp.pets.owned.pet_flame_qilin), 500_000n);
@@ -548,7 +548,7 @@ test('B33-T8: R23-R29 combat balance regression across builds, tiers, online/off
     state.currentQi = st.maxQi;
 
     // Clone fresh offline benchmark state BEFORE mutating online combat timers
-    const sOff = parseSaveJson(serializeGameStateToJson(state))!;
+    const sOff = parseSaveJson(serializeGameStateToJson(state), Date.now())!;
     sOff.defeatedBosses = Object.keys(MONSTERS);
     const mobOff = getDisplayMonster(sOff, bossId)!;
     if (!sOff.unlockedMaps.includes(mobOff.mapId)) sOff.unlockedMaps.push(mobOff.mapId);
@@ -556,7 +556,7 @@ test('B33-T8: R23-R29 combat balance regression across builds, tiers, online/off
     sOff.currentQi = computeDerivedStats(sOff).maxQi;
     startCombatActivity(sOff, mobOff.mapId, bossId, false);
     const offWindowSec = 1800;
-    const repOff = calculateAndApplyOfflineProgress(sOff, offWindowSec, createSeededRng(777));
+    const repOff = calculateAndApplyOfflineProgress(sOff, offWindowSec, { now: Date.now(), rng: createSeededRng(777) });
     const offKills = repOff?.kills ?? 0;
     const offTtkEst = offKills > 0 ? offWindowSec / offKills : 0;
 

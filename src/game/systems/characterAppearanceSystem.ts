@@ -59,7 +59,10 @@ import {
   migrateModSaveBucket,
 } from './modSaveMigration';
 import {
+  checkGlobalStateMutationAllowed,
   cloneVolume12State,
+  getDeterministicStateNow,
+  isValidNowTimestamp,
   sanitizeV12AncestorVictoryEvents,
   sanitizeV12ResearchTransactions,
   syncVolume12Progress,
@@ -84,7 +87,13 @@ export function createInitialWorldLoreState(): WorldLoreState {
 /**
  * Snapshots Mod-specific state into state.modSaves[modId] so base save & mod save stay separated.
  */
-export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPackSaveBucket {
+export function snapshotModSaveBucket(
+  state: GameState,
+  modId: ModPackId,
+  now?: number
+): ModPackSaveBucket {
+  const resolvedNow =
+    now !== undefined && isValidNowTimestamp(now) ? now : getDeterministicStateNow(state);
   const modQuestIds = new Set(QUESTS.filter((q) => q.modId === modId).map((q) => q.id));
   const modQuests: Record<string, QuestStateEntry> = {};
   for (const [qid, qp] of Object.entries(state.quests)) {
@@ -127,8 +136,8 @@ export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPa
     modId,
     modVersion: MOD_PACKS[modId].version,
     schemaVersion: CURRENT_MOD_SCHEMA_VERSION,
-    savedAt: Date.now(),
-    updatedAt: Date.now(),
+    savedAt: resolvedNow,
+    updatedAt: resolvedNow,
     lore: JSON.parse(JSON.stringify(state.lore ?? createInitialWorldLoreState())),
     exploration: JSON.parse(JSON.stringify(state.exploration ?? createInitialExplorationState())),
     tenFiends: cloneTenFiendsState(state.tenFiends),
@@ -143,6 +152,8 @@ export function snapshotModSaveBucket(state: GameState, modId: ModPackId): ModPa
     aboveHeavens: state.aboveHeavens ? cloneAboveHeavensState(state.aboveHeavens) : undefined,
     volume12: state.volume12
       ? cloneVolume12State(state.volume12, {
+          saveId: state.saveId,
+          now: resolvedNow,
           plotFlags: state.lore?.plotFlags,
           defeatedBosses: state.defeatedBosses,
           completedNodes: state.exploration?.completedNodes,
@@ -213,8 +224,16 @@ export function toggleModPack(
   state: GameState,
   modId: ModPackId,
   enabled: boolean,
-  options?: { bypassRealmLock?: boolean }
+  options?: { bypassRealmLock?: boolean; now?: number }
 ): { ok: boolean; message: string } {
+  const resolvedNow =
+    options?.now !== undefined && isValidNowTimestamp(options.now)
+      ? options.now
+      : getDeterministicStateNow(state);
+  const writeGate = checkGlobalStateMutationAllowed(state, '切换 Mod 扩展包', resolvedNow);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+  }
   const def = MOD_PACKS[modId];
   if (!def) {
     return { ok: false, message: '未找到对应的 Mod 扩展包。' };
@@ -239,7 +258,7 @@ export function toggleModPack(
         perfect_zhetian: {
           enabled: false,
           version: def.version,
-          lastToggledAt: Date.now(),
+          lastToggledAt: resolvedNow,
           realmFreeze: { status: 'unfrozen' },
         },
       },
@@ -264,7 +283,7 @@ export function toggleModPack(
           ...(existingFreeze ?? {}),
           status: enabled ? ('frozen_enabled' as const) : ('frozen_disabled' as const),
           frozenAtRealmIndex: existingFreeze?.frozenAtRealmIndex ?? state.realmIndex,
-          frozenAtTimestamp: existingFreeze?.frozenAtTimestamp ?? Date.now(),
+          frozenAtTimestamp: existingFreeze?.frozenAtTimestamp ?? resolvedNow,
         }
       : existingFreeze;
 
@@ -276,7 +295,7 @@ export function toggleModPack(
         enabled,
         version: def.version,
         schemaVersion: CURRENT_MOD_SCHEMA_VERSION,
-        lastToggledAt: Date.now(),
+        lastToggledAt: resolvedNow,
         realmFreeze: nextFreeze,
       };
     }
@@ -285,7 +304,7 @@ export function toggleModPack(
 
   if (!enabled) {
     // 1. Snapshot all Mod progress before disabling
-    snapshotModSaveBucket(state, modId);
+    snapshotModSaveBucket(state, modId, resolvedNow);
 
     // 2. Flip Mod flags OFF
     state.settings.enabledMods[modId] = false;
@@ -293,7 +312,7 @@ export function toggleModPack(
       enabled: false,
       version: def.version,
       schemaVersion: CURRENT_MOD_SCHEMA_VERSION,
-      lastToggledAt: Date.now(),
+      lastToggledAt: resolvedNow,
       ...(nextFreeze ? { realmFreeze: nextFreeze } : {}),
     };
     delete state.aboveHeavens;
@@ -367,7 +386,7 @@ export function toggleModPack(
     const vanillaStats = computeDerivedStats(state);
     state.currentHp = Math.min(state.currentHp, vanillaStats.maxHp);
     state.currentQi = Math.min(state.currentQi, vanillaStats.maxQi);
-    state.lastSavedAt = Date.now();
+    state.lastSavedAt = resolvedNow;
     syncUnlockedMaps(state);
 
     const msg = `已停用 Mod 扩展包：【${def.name}】${stoppedModActivity ? '（已安全中止扩展挂机活动）' : ''}，已切回纯净原版。所有 Mod 物品、探索、解谜与人物进度均已安全封存！`;
@@ -381,13 +400,15 @@ export function toggleModPack(
     enabled: true,
     version: def.version,
     schemaVersion: CURRENT_MOD_SCHEMA_VERSION,
-    lastToggledAt: Date.now(),
+    lastToggledAt: resolvedNow,
     ...(nextFreeze ? { realmFreeze: nextFreeze } : {}),
   };
 
   const rawBucket = state.modSaves[modId];
   const bucket = rawBucket
     ? migrateModSaveBucket(rawBucket, {
+        saveId: state.saveId,
+        now: resolvedNow,
         defeatedBosses: state.defeatedBosses,
         codexMonsterKills: state.codex?.monsters,
         codexItems: state.codex?.items,
@@ -436,6 +457,8 @@ export function toggleModPack(
         new Set([...(state.codex?.items ?? []), ...(bucket.modCodexItems ?? [])])
       );
       state.volume12 = cloneVolume12State(bucket.volume12, {
+        saveId: state.saveId,
+        now: resolvedNow,
         plotFlags: bucket.lore?.plotFlags,
         defeatedBosses: state.defeatedBosses,
         completedNodes: bucket.exploration?.completedNodes,
@@ -499,7 +522,7 @@ export function toggleModPack(
     acceptQuest(state, 'q_mod_v1_0_relic', { bypassPrereqs: true });
   }
 
-  state.lastSavedAt = Date.now();
+  state.lastSavedAt = resolvedNow;
   syncAllWorldLore(state);
 
   const msg = bucket

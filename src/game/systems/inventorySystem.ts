@@ -12,11 +12,13 @@ import {
 } from '../types';
 import { addSkillXp } from './skillSystem';
 import { computeDerivedStats, getUnlockedRingCount } from './statsSystem';
+import { checkGlobalStateMutationAllowed } from './volume12System';
 
 let uidSeq = 1;
-export function createUid(prefix = 'it'): string {
+export function createUid(prefix = 'it', now?: number): string {
   uidSeq += 1;
-  return `${prefix}_${Date.now().toString(36)}_${uidSeq.toString(36)}`;
+  const ts = typeof now === 'number' && Number.isFinite(now) ? now : Date.now();
+  return `${prefix}_${ts.toString(36)}_${uidSeq.toString(36)}`;
 }
 
 const AFFIX_POOL: {
@@ -362,6 +364,10 @@ export function equipInventoryItem(
   state: GameState,
   uid: string
 ): { ok: boolean; reason?: string; slot?: EquipmentSlot } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '穿戴装备');
+  if (!writeGate.allowed) {
+    return { ok: false, reason: writeGate.reason };
+  }
   const idx = state.inventory.findIndex((i) => i.uid === uid);
   if (idx === -1) return { ok: false, reason: '未在行囊中找到该物品。' };
 
@@ -387,6 +393,8 @@ export function equipInventoryItem(
 }
 
 export function unequipSlot(state: GameState, slot: EquipmentSlot): boolean {
+  const writeGate = checkGlobalStateMutationAllowed(state, '卸下装备');
+  if (!writeGate.allowed) return false;
   const eq = state.equipment[slot];
   if (!eq) return false;
   delete state.equipment[slot];
@@ -399,6 +407,10 @@ export function sellInventoryItem(
   uid: string,
   count = 1
 ): { ok: boolean; copperGained: number; reason?: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '出售物品');
+  if (!writeGate.allowed) {
+    return { ok: false, copperGained: 0, reason: writeGate.reason };
+  }
   const idx = state.inventory.findIndex((i) => i.uid === uid);
   if (idx === -1) return { ok: false, copperGained: 0, reason: '物品不存在。' };
   const entry = state.inventory[idx];
@@ -454,6 +466,9 @@ export function batchSellUnlockedEquipment(
   soldCount: number;
   copperGained: number;
 } {
+  if (!checkGlobalStateMutationAllowed(state, '批量出售装备').allowed) {
+    return { soldCount: 0, copperGained: 0 };
+  }
   let soldCount = 0;
   let copperGained = 0;
   for (let i = state.inventory.length - 1; i >= 0; i--) {
@@ -545,6 +560,10 @@ export function dismantleEquipmentItem(
   xpGained: number;
   reason?: string;
 } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '分解装备');
+  if (!writeGate.allowed) {
+    return { ok: false, materialsGained: [], xpGained: 0, reason: writeGate.reason };
+  }
   const idx = state.inventory.findIndex((i) => i.uid === uid);
   if (idx === -1) return { ok: false, materialsGained: [], xpGained: 0, reason: '物品不存在。' };
   const entry = state.inventory[idx];
@@ -586,6 +605,9 @@ export function batchDismantleUnlockedEquipment(
   materialsGained: { itemId: string; name: string; quantity: number }[];
   xpGained: number;
 } {
+  if (!checkGlobalStateMutationAllowed(state, '批量分解装备').allowed) {
+    return { dismantledCount: 0, materialsGained: [], xpGained: 0 };
+  }
   let dismantledCount = 0;
   let xpGained = 0;
   const matTotals = new Map<string, number>();
@@ -714,6 +736,9 @@ export function autoEquipBestGear(
 } {
   const effectiveStyle: CombatStyleId = styleId ?? state.combatBuild?.activeStyleId ?? 'sword';
   const powerBefore = computeDerivedStats(state).combatPower;
+  if (!checkGlobalStateMutationAllowed(state, '一键换装').allowed) {
+    return { changedCount: 0, powerBefore, powerAfter: powerBefore, equippedSlots: [] };
+  }
   const equippedSlots: EquipmentSlot[] = [];
   let changedCount = 0;
 

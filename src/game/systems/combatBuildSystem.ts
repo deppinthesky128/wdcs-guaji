@@ -18,6 +18,7 @@ import {
 import { countItemInInventory, removeItemFromInventory } from './inventorySystem';
 import { isModEnabled, isTechniqueActive } from './modSystem';
 import { getUnlockedTechniqueSlots } from './statsSystem';
+import { checkGlobalStateMutationAllowed } from './volume12System';
 
 export function createInitialCombatBuildState(): CombatBuildState {
   return {
@@ -89,6 +90,10 @@ export function setActiveCombatStyle(
   state: GameState,
   styleId: CombatStyleId,
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '切换战斗流派');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+  }
   const def = COMBAT_STYLES[styleId];
   if (!def) return { ok: false, message: '未知的战斗流派' };
   const cb = ensureCombatBuildState(state);
@@ -101,6 +106,10 @@ export function updateAutoCombatStrategy(
   state: GameState,
   patch: Partial<AutoCombatStrategy>,
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '修改自动战斗策略');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+  }
   const cb = ensureCombatBuildState(state);
   const next: AutoCombatStrategy = {
     ...cb.strategy,
@@ -119,6 +128,9 @@ export function reorderSkillRule(
   techniqueId: string,
   direction: 'up' | 'down',
 ): boolean {
+  if (!checkGlobalStateMutationAllowed(state, '调整技能顺序').allowed) {
+    return false;
+  }
   const cb = ensureCombatBuildState(state);
   const list = getActiveSkillsForStrategy(state);
   const idx = list.findIndex((r) => r.techniqueId === techniqueId);
@@ -138,6 +150,9 @@ export function updateSkillRule(
   techniqueId: string,
   patch: Partial<Pick<SkillRuleEntry, 'enabled' | 'condition'>>,
 ): boolean {
+  if (!checkGlobalStateMutationAllowed(state, '修改技能策略').allowed) {
+    return false;
+  }
   const cb = ensureCombatBuildState(state);
   const list = getActiveSkillsForStrategy(state);
   const next = list.map((r) =>
@@ -152,6 +167,10 @@ export function saveCombatPreset(
   name: string,
   overwriteId?: string,
 ): { ok: boolean; preset?: CombatBuildPreset; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '保存战斗方案');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+  }
   const cb = ensureCombatBuildState(state);
   const cleanName = name.trim() || `${COMBAT_STYLES[cb.activeStyleId].name}方案`;
   const equippedTechs = Object.values(state.techniques)
@@ -187,6 +206,10 @@ export function applyCombatPreset(
   state: GameState,
   presetId: string,
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '应用战斗方案');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+  }
   const cb = ensureCombatBuildState(state);
   const preset = cb.presets.find((p) => p.id === presetId);
   if (!preset) return { ok: false, message: '未找到指定战斗方案' };

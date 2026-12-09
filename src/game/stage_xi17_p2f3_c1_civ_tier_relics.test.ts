@@ -73,7 +73,7 @@ function installMockStorage(): void {
 }
 
 function createV11TestState(name = 'C1测试行者'): GameState {
-  const state = createInitialGameState(name);
+  const state = createInitialGameState(name, { now: Date.now() });
   toggleModPack(state, 'perfect_zhetian', true);
   state.realmIndex = 28;
   state.stage = 'immortal';
@@ -668,7 +668,7 @@ describe('Stage XI-17-P2-F3-C1: Civilization Tier Gate, Safe Plain-Object Guards
     assert.equal(countXiCivilizationsAtLeastTier(slot1State, 2), 3);
 
     assert.equal(trySaveGameToSlot('slot_1', slot1State, { now: 50_000 }).ok, true);
-    const slot2Clean = createInitialGameState('槽位2普通');
+    const slot2Clean = createInitialGameState('槽位2普通', { now: Date.now() });
     assert.equal(trySaveGameToSlot('slot_2', slot2Clean, { now: 50_000 }).ok, true);
 
     // Mod OFF strips aboveHeavens safely & Mod ON restores without data loss
@@ -678,15 +678,15 @@ describe('Stage XI-17-P2-F3-C1: Civilization Tier Gate, Safe Plain-Object Guards
     assert.equal(toggleModPack(slot1State, 'perfect_zhetian', true, { bypassRealmLock: true }).ok, true);
     assert.equal(countXiCivilizationsAtLeastTier(slot1State, 2), 3);
 
-    const token = exportEncryptedSave(slot1State);
-    const imp = importEncryptedSave(token);
+    const token = exportEncryptedSave(slot1State, Date.now());
+    const imp = importEncryptedSave(token, Date.now());
     assert.equal(imp.ok, true);
     if (imp.ok) {
       assert.equal(countXiCivilizationsAtLeastTier(imp.state, 2), 3);
       assert.equal(countXiCivilizationsAtLeastTier(imp.state, 1), 4);
     }
 
-    const loaded2 = loadSaveSlot('slot_2');
+    const loaded2 = loadSaveSlot('slot_2', Date.now());
     assert.equal(loaded2.ok, true);
     if (loaded2.ok) {
       assert.equal(loaded2.state.aboveHeavens, undefined);

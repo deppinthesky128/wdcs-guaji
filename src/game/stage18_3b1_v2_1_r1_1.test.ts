@@ -19,7 +19,7 @@ import { readHistoricalCsvReadOnly } from './testReportIsolation';
 const LEDGER_CSV_FILENAME = 'STAGE18_3B1_V2_1_RESOURCE_EVENT_LEDGER.csv';
 
 test('R1.1 Test A: Valid pet with matching owned key and internal id deploys cleanly without altering level/xp', () => {
-  const s = createInitialGameState('宠物测试A', 1_700_000_000_000);
+  const s = createInitialGameState('宠物测试A', { now: 1_700_000_000_000 });
   s.level = 10;
   s.pets.owned['pet_bamboo_hound'] = { id: 'pet_bamboo_hound', level: 4, xp: 88n, stageTier: 1 };
   const res = setActivePet(s, 'pet_bamboo_hound');
@@ -34,7 +34,7 @@ test('R1.1 Test A: Valid pet with matching owned key and internal id deploys cle
 });
 
 test('R1.1 Test B: Owned key mismatching internal valid pet id is purged rather than masked or activated', () => {
-  const s = createInitialGameState('宠物测试B', 1_700_000_000_000);
+  const s = createInitialGameState('宠物测试B', { now: 1_700_000_000_000 });
   s.level = 10;
   s.pets.owned['pet_flame_qilin'] = { id: 'pet_bamboo_hound', level: 5, xp: 10n, stageTier: 1 };
   normalizePetsState(s);
@@ -50,7 +50,7 @@ test('R1.1 Test B: Owned key mismatching internal valid pet id is purged rather 
 });
 
 test('R1.1 Test C: Invalid or empty internal pet id under valid owned key is rejected with zero dangling activePetId', () => {
-  const s = createInitialGameState('宠物测试C', 1_700_000_000_000);
+  const s = createInitialGameState('宠物测试C', { now: 1_700_000_000_000 });
   s.level = 10;
   s.pets.owned['pet_flame_qilin'] = { id: 'pet_nonexistent_dragon', level: 3, xp: 5n, stageTier: 1 };
   s.pets.owned['pet_iron_ape'] = { id: '', level: 2, xp: 0n, stageTier: 1 };
@@ -64,7 +64,7 @@ test('R1.1 Test C: Invalid or empty internal pet id under valid owned key is rej
 });
 
 test('R1.1 Test D: Corrupted activePetId is safely cleared during normalization and when switching/attempting deployment', () => {
-  const s = createInitialGameState('宠物测试D', 1_700_000_000_000);
+  const s = createInitialGameState('宠物测试D', { now: 1_700_000_000_000 });
   s.level = 10;
   s.pets.owned['pet_flame_qilin'] = { id: 'pet_bamboo_hound', level: 2, xp: 0n, stageTier: 1 };
   s.pets.owned['pet_iron_ape'] = { id: 'pet_iron_ape', level: 3, xp: 40n, stageTier: 1 };
@@ -86,7 +86,7 @@ test('R1.1 Test D: Corrupted activePetId is safely cleared during normalization 
 });
 
 test('R1.1 Test E: Legacy save missing xp/stageTier normalizes cleanly while preserving valid pets', () => {
-  const base = createInitialGameState('旧存档兼容', 1_700_000_000_000);
+  const base = createInitialGameState('旧存档兼容', { now: 1_700_000_000_000 });
   const legacyJson = JSON.stringify({
     playerName: '旧存档兼容',
     realmIndex: 8,
@@ -101,7 +101,7 @@ test('R1.1 Test E: Legacy save missing xp/stageTier normalizes cleanly while pre
       },
     },
   });
-  const parsed = parseSaveJson(legacyJson);
+  const parsed = parseSaveJson(legacyJson, Date.now());
   assert.ok(parsed);
   assert.equal(parsed!.pets.activePetId, 'pet_bamboo_hound');
   assert.deepEqual(parsed!.pets.owned['pet_bamboo_hound'], {
@@ -120,7 +120,7 @@ test('R1.1 Test E: Legacy save missing xp/stageTier normalizes cleanly while pre
 });
 
 test('R1.1 Test F: normalizePetsState is strictly idempotent on repeated calls over mixed valid/corrupted data', () => {
-  const s = createInitialGameState('幂等测试F', 1_700_000_000_000);
+  const s = createInitialGameState('幂等测试F', { now: 1_700_000_000_000 });
   s.level = 10;
   s.pets.owned['pet_bamboo_hound'] = { id: 'pet_bamboo_hound', level: 2, xp: 500n, stageTier: 1 };
   s.pets.owned['pet_flame_qilin'] = { id: 'pet_iron_ape', level: 9, xp: 0n, stageTier: 1 };
@@ -142,7 +142,7 @@ test('R1.1 Verification: Exact Lv.1->Lv.99 cumulative XP matches Scheme B grantA
   assert.equal(cumXp, getPetCumulativeXpBigInt(99));
   assert.equal(BigInt(xpForPetLevel(99)), xpForPetLevelBigInt(99));
 
-  const s = createInitialGameState('累计经验核验', 1_700_000_000_000);
+  const s = createInitialGameState('累计经验核验', { now: 1_700_000_000_000 });
   s.level = LEGACY_FROZEN_PET_LEVEL_CAP;
   s.pets.owned['pet_flame_qilin'] = { id: 'pet_flame_qilin', level: 1, xp: 0n, stageTier: 1 };
   assert.equal(setActivePet(s, 'pet_flame_qilin').ok, true);

@@ -148,7 +148,7 @@ function segmentLabel(level: number): string {
 }
 
 function makePlayerAtLevel(name: string, level: number, realmIndex = 15): GameState {
-  const s = createInitialGameState(name, 1_700_000_000_000);
+  const s = createInitialGameState(name, { now: 1_700_000_000_000 });
   s.stage = 'immortal';
   s.level = level;
   s.realmIndex = realmIndex;
@@ -385,7 +385,7 @@ test('B32-CATCHUP-01..08: Dynamic cap, overflow retention, single-pass batch cat
 
 test('B32-LEGACY-01..12: Legacy save compatibility, upward catch-up, down-cap XP conservation & corruption guards', () => {
   const wrapLegacySaveJson = (extra: Record<string, unknown>): string => {
-    const base = createInitialGameState(String(extra.playerName ?? 'LegacyCase'), 1_700_000_000_000);
+    const base = createInitialGameState(String(extra.playerName ?? 'LegacyCase'), { now: 1_700_000_000_000 });
     return JSON.stringify({
       playerName: base.playerName,
       realmIndex: 10,
@@ -402,7 +402,7 @@ test('B32-LEGACY-01..12: Legacy save compatibility, upward catch-up, down-cap XP
       playerName: 'Case1',
       level: 1,
       pets: { activePetId: 'pet_bamboo_hound', owned: { pet_bamboo_hound: { id: 'pet_bamboo_hound', level: 1, xp: 0 } } },
-    })
+    }), Date.now()
   );
   assert.ok(c1);
   assert.equal(c1.pets.owned.pet_bamboo_hound.level, 1);
@@ -415,7 +415,7 @@ test('B32-LEGACY-01..12: Legacy save compatibility, upward catch-up, down-cap XP
       playerName: 'Case2',
       level: 99,
       pets: { activePetId: 'pet_bamboo_hound', owned: { pet_bamboo_hound: { id: 'pet_bamboo_hound', level: 99, xp: 0 } } },
-    })
+    }), Date.now()
   );
   assert.ok(c2);
   assert.equal(c2.pets.owned.pet_bamboo_hound.level, 99);
@@ -431,7 +431,7 @@ test('B32-LEGACY-01..12: Legacy save compatibility, upward catch-up, down-cap XP
         activePetId: 'pet_bamboo_hound',
         owned: { pet_bamboo_hound: { id: 'pet_bamboo_hound', level: 99, xp: Number(req99 - 1n) } },
       },
-    })
+    }), Date.now()
   );
   assert.ok(c3);
   assert.equal(c3.pets.owned.pet_bamboo_hound.level, 99);
@@ -446,7 +446,7 @@ test('B32-LEGACY-01..12: Legacy save compatibility, upward catch-up, down-cap XP
         activePetId: 'pet_bamboo_hound',
         owned: { pet_bamboo_hound: { id: 'pet_bamboo_hound', level: 99, xp: Number(req99 + 500n) } },
       },
-    })
+    }), Date.now()
   );
   assert.ok(c4);
   assert.equal(c4.pets.owned.pet_bamboo_hound.level, 100);
@@ -461,7 +461,7 @@ test('B32-LEGACY-01..12: Legacy save compatibility, upward catch-up, down-cap XP
         activePetId: 'pet_iron_ape',
         owned: { pet_iron_ape: { id: 'pet_iron_ape', level: 99, xp: 1_000_000_000, stageTier: 2 } },
       },
-    })
+    }), Date.now()
   );
   assert.ok(c5);
   assert.ok(c5.pets.owned.pet_iron_ape.level > 99 && c5.pets.owned.pet_iron_ape.level <= 150);
@@ -479,7 +479,7 @@ test('B32-LEGACY-01..12: Legacy save compatibility, upward catch-up, down-cap XP
         activePetId: 'pet_bamboo_hound',
         owned: { pet_bamboo_hound: { id: 'pet_bamboo_hound', level: 50, xp: 5000 } },
       },
-    })
+    }), Date.now()
   );
   assert.ok(c6);
   assert.equal(c6.pets.owned.pet_bamboo_hound.level, 10);
@@ -499,7 +499,7 @@ test('B32-LEGACY-01..12: Legacy save compatibility, upward catch-up, down-cap XP
         activePetId: 'pet_flame_qilin',
         owned: { pet_flame_qilin: { id: 'pet_flame_qilin', level: 120, xp: '5000000', stageTier: 3 } },
       },
-    })
+    }), Date.now()
   );
   assert.ok(c7);
   assert.equal(c7.pets.owned.pet_flame_qilin.level, 99);
@@ -518,7 +518,7 @@ test('B32-LEGACY-01..12: Legacy save compatibility, upward catch-up, down-cap XP
         activePetId: 'pet_bamboo_hound',
         owned: { pet_bamboo_hound: { id: 'pet_bamboo_hound', level: 5, xp: '999999999999' } },
       },
-    })
+    }), Date.now()
   );
   assert.ok(c8);
   assert.equal(c8.pets.owned.pet_bamboo_hound.level, 500);
@@ -537,7 +537,7 @@ test('B32-LEGACY-01..12: Legacy save compatibility, upward catch-up, down-cap XP
         activePetId: 'pet_flame_qilin',
         owned: { pet_flame_qilin: { id: 'pet_flame_qilin', level: 99, xp: '100000000000000000000', stageTier: 3 } },
       },
-    })
+    }), Date.now()
   );
   assert.ok(c9);
   assert.equal(c9.pets.owned.pet_flame_qilin.level, 3_500_000);
@@ -557,7 +557,7 @@ test('B32-LEGACY-01..12: Legacy save compatibility, upward catch-up, down-cap XP
           pet_iron_ape: { id: 'wrong_id', level: 10, xp: '100' },
         },
       },
-    })
+    }), Date.now()
   );
   assert.ok(c10);
   assert.equal(c10.pets.activePetId, null);
@@ -578,7 +578,7 @@ test('B32-LEGACY-01..12: Legacy save compatibility, upward catch-up, down-cap XP
           pet_flame_qilin: { id: 'pet_flame_qilin', level: 99, xp: '1000000000000', stageTier: 3 },
         },
       },
-    })
+    }), Date.now()
   );
   assert.ok(c11);
   assert.equal(c11.pets.owned.pet_bamboo_hound.level, 1);
@@ -589,8 +589,8 @@ test('B32-LEGACY-01..12: Legacy save compatibility, upward catch-up, down-cap XP
   const jsonBefore = serializeGameStateToJson(c11);
   normalizePetsState(c11);
   assert.equal(serializeGameStateToJson(c11), jsonBefore);
-  const encToken = exportSaveJson(c11);
-  const dec = importEncryptedSave(encToken);
+  const encToken = exportSaveJson(c11, Date.now());
+  const dec = importEncryptedSave(encToken, Date.now());
   assert.equal(dec.ok, true);
   if (dec.ok) {
     assert.deepEqual(dec.state.pets, c11.pets);
@@ -683,7 +683,7 @@ function fightOnlineOnce(
   assert.equal(start.ok, true, `Failed to start combat on ${monsterId}: ${start.reason}`);
   let elapsed = 0;
   while (state.activity.type === 'combat' && elapsed < maxSec) {
-    const ev = advanceGame(state, 0.2, 1, rng);
+    const ev = advanceGame(state, 0.2, { now: Date.now(), speedMultiplier: 1, rng: rng });
     elapsed = Number((elapsed + 0.2).toFixed(2));
     if (ev.killed) return { won: true, elapsedSec: elapsed };
   }
@@ -740,7 +740,7 @@ test('B32-PARITY-01: Online vs Offline identical player XP + active pet XP + mul
 
     const rngOff = createSeededRng(18332);
     assert.equal(startCombatActivity(offState, mapId, monsterId, false).ok, true);
-    const rep = calculateAndApplyOfflineProgress(offState, offlineSec, rngOff);
+    const rep = calculateAndApplyOfflineProgress(offState, offlineSec, { now: Date.now(), rng: rngOff });
     assert.ok(rep && rep.kills >= 1, `${scenarioId} offline must achieve >= 1 kill`);
 
     const rngOn = createSeededRng(18332);

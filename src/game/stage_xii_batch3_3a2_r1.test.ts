@@ -88,7 +88,7 @@ afterEach(() => {
 });
 
 function createV12ReadyActor(name = '反伪造测试者'): GameState {
-  const state = createInitialGameState(name);
+  const state = createInitialGameState(name, { now: Date.now() });
   toggleModPack(state, 'perfect_zhetian', true);
   state.realmIndex = 29;
   state.stage = 'immortal';
@@ -184,7 +184,7 @@ describe('Stage XII-BATCH3-3A2-R1: P0-P10 Authority Evidence Authenticity & Anti
         .ok,
       true
     );
-    const offReport = calculateAndApplyOfflineProgress(state, 120, () => 0.5);
+    const offReport = calculateAndApplyOfflineProgress(state, 120, { now: Date.now(), rng: () => 0.5 });
     assert.equal(offReport?.kills, 1);
     assert.ok(state.defeatedBosses.includes(VOLUME12_TEN_FIEND_IDS[1]));
 
@@ -333,7 +333,7 @@ describe('Stage XII-BATCH3-3A2-R1: P0-P10 Authority Evidence Authenticity & Anti
       startCombatActivity(state, 'xii_m23_ten_ancestor_oblivion_hall', anc1, false).ok,
       true
     );
-    const offRes = calculateAndApplyOfflineProgress(state, 120, () => 0.5);
+    const offRes = calculateAndApplyOfflineProgress(state, 120, { now: Date.now(), rng: () => 0.5 });
     assert.equal(offRes?.kills, 1);
     assert.ok(state.defeatedBosses.includes(anc1));
     assert.equal(state.volume12?.ancestorsTracker[anc1]?.suppressedCount, 1);
@@ -562,7 +562,7 @@ describe('Stage XII-BATCH3-3A2-R1: P0-P10 Authority Evidence Authenticity & Anti
     legacyRaw.volume12.daoTraceInsight = 20;
     legacyRaw.volume12.researchProgress = { consciousnessPct: 0, primordialPct: 5, revivalPct: 5 };
 
-    const parsed = parseSaveJson(JSON.stringify(legacyRaw));
+    const parsed = parseSaveJson(JSON.stringify(legacyRaw), Date.now());
     assert.ok(parsed);
     assert.equal(parsed.volume12?.authorityLevel, 'P2');
     assert.equal((parsed.volume12?.daoTraceInsight ?? 0) >= 15, true);
@@ -612,22 +612,22 @@ describe('Stage XII-BATCH3-3A2-R1: P0-P10 Authority Evidence Authenticity & Anti
     };
 
     // 1. JSON roundtrip
-    const parsedJson = parseSaveJson(serializeGameStateToJson(state));
+    const parsedJson = parseSaveJson(serializeGameStateToJson(state), Date.now());
     assert.ok(parsedJson);
     assert.equal(parsedJson.volume12?.authorityLevel, 'P0');
     assert.equal(parsedJson.volume12?.daoTraceSourcesRecorded?.length, 0);
     assert.equal(parsedJson.volume12?.researchSourcesRecorded?.length, 0);
 
     // 2. WDCS1 encrypted roundtrip
-    const token = exportEncryptedSave(state);
-    const imp = importEncryptedSave(token);
+    const token = exportEncryptedSave(state, Date.now());
+    const imp = importEncryptedSave(token, Date.now());
     assert.equal(imp.ok, true);
     if (!imp.ok) throw new Error('Expected encrypted import ok');
     assert.equal(imp.state.volume12?.authorityLevel, 'P0');
 
     // 3. 6-slot storage roundtrip
-    assert.equal(trySaveGameToSlot('slot_1', state).ok, true);
-    const loaded = loadSaveSlot('slot_1');
+    assert.equal(trySaveGameToSlot('slot_1', state, { now: Date.now() }).ok, true);
+    const loaded = loadSaveSlot('slot_1', Date.now());
     assert.equal(loaded.ok, true);
     if (!loaded.ok) throw new Error('Expected slot load ok');
     assert.equal(loaded.state.volume12?.authorityLevel, 'P0');
@@ -635,14 +635,14 @@ describe('Stage XII-BATCH3-3A2-R1: P0-P10 Authority Evidence Authenticity & Anti
   });
 
   it('3A2-R1-09: Preserves Schema 9 legacy save compatibility without altering pre-V12 realm/stats or auto-granting authority', () => {
-    const legacy = createInitialGameState('schema9角色');
+    const legacy = createInitialGameState('schema9角色', { now: Date.now() });
     legacy.realmIndex = 18;
     toggleModPack(legacy, 'perfect_zhetian', true);
     legacy.modConfig.installedMods.perfect_zhetian!.schemaVersion = 9;
     delete (legacy as Partial<GameState>).volume12;
     const baseAtk = computeDerivedStats(legacy).atk;
 
-    const parsed = parseSaveJson(JSON.stringify(legacy));
+    const parsed = parseSaveJson(JSON.stringify(legacy), Date.now());
     assert.ok(parsed);
     assert.equal(parsed.realmIndex, 18);
     assert.equal(

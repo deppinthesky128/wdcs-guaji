@@ -37,6 +37,7 @@ import { getDisplayMap, isModEnabled } from './modSystem';
 import { grantPlotFlag } from './plotProgressSystem';
 import { acceptQuest, appendLog, syncQuestProgress, syncUnlockedMaps } from './questSystem';
 import { computeDerivedStats } from './statsSystem';
+import { checkGlobalStateMutationAllowed } from './volume12System';
 
 const CONTRIBUTION_CYCLE_WINDOW_MS = 10 * 60 * 1000; // 10-minute anti-exploit cycle window
 
@@ -255,6 +256,10 @@ export function enterNineHeavens(
   state: GameState,
   now = Date.now()
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '进入九天十地', now);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   const check = checkNineHeavensEntry(state);
   if (!check.eligible) {
     const missing = check.checks.find((c) => !c.met);
@@ -388,6 +393,10 @@ export function performRemnantClanAction(
   clanId: string,
   actionId: RemnantClanActionId
 ): { ok: boolean; message: string; trust?: number; sinBloodStage?: number } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '仙古遗族交涉行动');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, message: '请先启用《完美世界 × 遮天》独立 Mod。' };
   }
@@ -472,6 +481,10 @@ export function chooseRemnantStanceDialogue(
   clanId: string,
   choiceId: string
 ): { ok: boolean; message: string; replyLine?: string; trust?: number } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '选择仙古遗族对话立场');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, message: '请先启用《完美世界 × 遮天》独立 Mod。' };
   }
@@ -532,6 +545,10 @@ export function repairAncientFormation(
   formationId: string,
   now = Date.now()
 ): { ok: boolean; message: string; contributionGained?: number } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '修复上古边关大阵', now);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, message: '请先启用《完美世界 × 遮天》独立 Mod。' };
   }
@@ -602,6 +619,7 @@ export function grantImperialContribution(
   kind: 'milestone' | 'repeatable',
   now = Date.now()
 ): number {
+  if (!checkGlobalStateMutationAllowed(state, '发放帝关战功', now).allowed) { return 0; }
   const nh = ensureNineHeavensState(state);
   if (baseAmount <= 0) return 0;
 
@@ -629,6 +647,10 @@ export function grantImperialContribution(
 export function qualifyForImperialPass(
   state: GameState
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '核验帝关战备资格');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, message: '请先启用《完美世界 × 遮天》独立 Mod。' };
   }
@@ -683,6 +705,10 @@ export function visitImperialPassZone(
   zoneId: string,
   now = Date.now()
 ): { ok: boolean; message: string; contributionGained?: number } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '巡查帝关防区', now);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, message: '请先启用《完美世界 × 遮天》独立 Mod。' };
   }
@@ -736,6 +762,10 @@ export function purchaseImperialPassShopItem(
   state: GameState,
   shopItemId: string
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '兑换帝关军需');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, message: '请先启用《完美世界 × 遮天》独立 Mod。' };
   }
@@ -798,6 +828,10 @@ export function runBorderlandCampaign(
   roundsUsed: number;
   failureSafetyNote?: string;
 } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '执行九天边关战役', now);
+  if (!writeGate.allowed) {
+    return { ok: false, won: false, contributionGained: 0, roundsUsed: 0, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return {
       ok: false,
@@ -958,6 +992,10 @@ export function runBorderlandCampaign(
 export function advanceOriginalImperialCityStage(
   state: GameState
 ): { ok: boolean; stage: number; message: string; unlockedMapId?: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '推进原始帝城探索');
+  if (!writeGate.allowed) {
+    return { ok: false, stage: 0, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, stage: 0, message: '请先启用《完美世界 × 遮天》独立 Mod。' };
   }
@@ -1072,6 +1110,10 @@ const MENG_TIANZHENG_STEPS = [
 export function interactMengTianzhengGuidance(
   state: GameState
 ): { ok: boolean; stage: number; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '领受孟天正指点');
+  if (!writeGate.allowed) {
+    return { ok: false, stage: 0, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, stage: 0, message: '请先启用《完美世界 × 遮天》独立 Mod。' };
   }
@@ -1136,6 +1178,10 @@ const SHI_HAO_BORDERLAND_STEPS = [
 export function interactShiHaoBorderland(
   state: GameState
 ): { ok: boolean; stage: number; message: string; replacesCanonStory: false } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '边荒共战剧情推进');
+  if (!writeGate.allowed) {
+    return { ok: false, stage: 0, replacesCanonStory: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return {
       ok: false,
@@ -1192,6 +1238,10 @@ export function probeVolume5ExoticKing(
   message: string;
   pressureEncounter?: AuraPressureEncounter;
 } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '窥探异域巨头异象');
+  if (!writeGate.allowed) {
+    return { ok: false, challengeable: false, lockedUntilVolume6: true, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   const vision = VOLUME5_EXOTIC_KING_VISIONS[king];
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return {

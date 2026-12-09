@@ -69,7 +69,7 @@ afterEach(() => {
 });
 
 function createV12ReadyActor(name = '研究实证测试者'): GameState {
-  const state = createInitialGameState(name);
+  const state = createInitialGameState(name, { now: Date.now() });
   toggleModPack(state, 'perfect_zhetian', true);
   state.realmIndex = 29;
   state.stage = 'immortal';
@@ -491,7 +491,7 @@ describe('Stage XII-BATCH3-3A2-R2: Active Research Transaction Proof & Anti-Forg
     assert.equal(originalTxIds.length, 12);
 
     // 1. JSON save -> parse roundtrip
-    const parsedJson = parseSaveJson(serializeGameStateToJson(state));
+    const parsedJson = parseSaveJson(serializeGameStateToJson(state), Date.now());
     if (!parsedJson) throw new Error('Expected parsedJson not null');
     assert.equal(parsedJson.v12ResearchTransactions?.length, 12);
     assert.equal(parsedJson.volume12?.authorityLevel, 'P9');
@@ -502,16 +502,16 @@ describe('Stage XII-BATCH3-3A2-R2: Active Research Transaction Proof & Anti-Forg
     );
 
     // 2. WDCS1 encrypted roundtrip
-    const token = exportEncryptedSave(parsedJson);
-    const imp = importEncryptedSave(token);
+    const token = exportEncryptedSave(parsedJson, Date.now());
+    const imp = importEncryptedSave(token, Date.now());
     assert.equal(imp.ok, true);
     if (!imp.ok) throw new Error('Expected WDCS1 import ok');
     assert.equal(imp.state.v12ResearchTransactions?.length, 12);
     assert.equal(imp.state.volume12?.authorityLevel, 'P9');
 
     // 3. 6-slot roundtrip
-    assert.equal(trySaveGameToSlot('slot_2', imp.state).ok, true);
-    const loaded = loadSaveSlot('slot_2');
+    assert.equal(trySaveGameToSlot('slot_2', imp.state, { now: Date.now() }).ok, true);
+    const loaded = loadSaveSlot('slot_2', Date.now());
     assert.equal(loaded.ok, true);
     if (!loaded.ok) throw new Error('Expected slot_2 load ok');
     const slotState = loaded.state as GameState;
@@ -548,7 +548,7 @@ describe('Stage XII-BATCH3-3A2-R2: Active Research Transaction Proof & Anti-Forg
       revivalPct: 85,
     };
     rawTampered.v12ResearchTransactions = [];
-    const parsedTampered = parseSaveJson(JSON.stringify(rawTampered));
+    const parsedTampered = parseSaveJson(JSON.stringify(rawTampered), Date.now());
     if (!parsedTampered) throw new Error('Expected parsedTampered not null');
     assert.equal(parsedTampered.volume12?.researchActionCounts?.['act_res_pri_l1_analysis'] ?? 0, 0);
     assert.equal(checkV12NextAuthorityUnlock(parsedTampered).canAdvance, false);
@@ -570,7 +570,7 @@ describe('Stage XII-BATCH3-3A2-R2: Active Research Transaction Proof & Anti-Forg
     rawSchema9.modSaves['perfect_zhetian'].schemaVersion = 9;
     delete rawSchema9.v12ResearchTransactions;
 
-    const migratedSchema9 = parseSaveJson(JSON.stringify(rawSchema9));
+    const migratedSchema9 = parseSaveJson(JSON.stringify(rawSchema9), Date.now());
     if (!migratedSchema9) throw new Error('Expected migratedSchema9 not null');
     assert.equal(
       migratedSchema9.modSaves['perfect_zhetian']?.schemaVersion,
@@ -663,7 +663,7 @@ describe('Stage XII-BATCH3-3A2-R2: Active Research Transaction Proof & Anti-Forg
     assert.equal(state.realmIndex, 29);
 
     // Non-V12 character clean check
-    const r28 = createInitialGameState('非十二卷角色');
+    const r28 = createInitialGameState('非十二卷角色', { now: Date.now() });
     r28.realmIndex = 28;
     syncVolume12Progress(r28);
     assert.equal(r28.v12ResearchTransactions?.length ?? 0, 0);

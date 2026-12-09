@@ -10,6 +10,7 @@ import {
 import { countItemInInventory, removeItemFromInventory } from './inventorySystem';
 import { isModEnabled } from './modSystem';
 import { unlockTechnique } from './realmSystem';
+import { checkGlobalStateMutationAllowed } from './volume12System';
 
 export const KUNPENG_INHERITOR_TITLE = '北海踏浪·鲲鹏传人';
 
@@ -289,6 +290,10 @@ export function checkKunpengNextStage(state: GameState): KunpengAdvanceCheck {
 export function advanceKunpengStage(
   state: GameState,
 ): { ok: boolean; message: string; newStage?: TenFiendStage } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '推进十凶鲲鹏传承');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+  }
   syncTenFiendsProgress(state);
   const check = checkKunpengNextStage(state);
   if (!check.canAdvance || !check.nextStageSpec) {

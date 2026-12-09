@@ -17,12 +17,14 @@ import { MONSTERS } from '../game/data/maps';
 import { formatCompactCn } from '../game/format';
 import { computeDerivedStats } from '../game/systems/statsSystem';
 import {
+  checkGlobalSaveWriteAccess,
   checkV12CopperCoffinLordUnlock,
   checkV12R29InternalBreakthrough,
   checkVolume12EntryEligibility,
   evaluateV12PanelMultipliers,
   evaluateV12ShatterOriginReadiness,
   getCanonicalV12R29StageInfo,
+  getDeterministicStateNow,
   getEffectiveRealmDisplay,
   getV12AuthorityOverview,
   getV12CorruptionResistance,
@@ -65,6 +67,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   onResolveEnding,
 }) => {
   const entryGate = checkVolume12EntryEligibility(state);
+  const writeAccess = checkGlobalSaveWriteAccess(state, getDeterministicStateNow(state), '第十二卷');
   const v12 = state.volume12;
   const realmDisplay = getEffectiveRealmDisplay(state);
   const canonicalStage = getCanonicalV12R29StageInfo(state);
@@ -111,6 +114,21 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
 
   return (
     <div className="space-y-6" data-testid="volume12-view">
+      {!writeAccess.allowed && (
+        <div
+          data-testid="v12-global-readonly-banner"
+          className="p-4 bg-[#2A1416] border border-[#D46B6B]/65 text-xs text-[#F5C6C6] rounded-xs space-y-1"
+        >
+          <div className="font-semibold text-[#FFE0E0]">
+            {writeAccess.status === 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE'
+              ? '第十二卷终局证据存在冲突或不可验证 · 当前存档已进入全局只读隔离态'
+              : '第十二卷坏结局【永寂堕化】已锁定 · 当前存档已进入全局只读终局态'}
+          </div>
+          <p className="text-[#E6B8B8]">
+            {writeAccess.reason ?? '所有游戏进度推进、奖励结算与状态修改入口已禁用，仅保留查看统计、导出加密存档与切换其他独立槽位。'}
+          </p>
+        </div>
+      )}
       <div className="p-5 bg-[#151921] border border-[#C9A96E]/35 rounded-xs space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -364,7 +382,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
             </span>
           </div>
           <p className="text-[11px] text-[#A8A090]">
-            与 V9-V10 黑暗侵蚀、V11 上苍侵蚀严格隔离；离线挂机自动封顶于 60（永不离线强制堕化），仅第七篇主动临界态 ≥95 触发堕入不祥坏结局。
+            与 V9-V10 黑暗侵蚀、V11 上苍侵蚀严格隔离；离线挂机最终封顶于 60（起点 ≥60 保持原值，永不离线触发坏结局）；第十二卷全 28 张地图在线侵蚀达到 100 立即触发不可逆坏结局并进入全局只读终局态。
           </p>
           <div className="flex flex-wrap gap-2">
             <button

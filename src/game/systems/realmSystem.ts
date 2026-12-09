@@ -46,6 +46,7 @@ import {
   VALID_BASE_ATTRIBUTES,
 } from './statsSystem';
 import { countOwnedTalentsByTier } from './talentsSystem';
+import { checkGlobalStateMutationAllowed } from './volume12System';
 
 const ALL_GATHERING_SKILLS: SkillId[] = [
   'mining',
@@ -489,6 +490,14 @@ export function attemptRealmBreakthrough(
   state: GameState,
   rng: () => number = Math.random
 ): { ok: boolean; awakenedImmortal: boolean; newRealmName?: string; reason?: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '境界突破');
+  if (!writeGate.allowed) {
+    return {
+      ok: false,
+      awakenedImmortal: false,
+      reason: writeGate.reason,
+    };
+  }
   const check = checkBreakthroughRequirements(state);
   if (!check.canBreakthrough) {
     return {
@@ -578,6 +587,9 @@ export function allocateAttributePoint(
   attr: keyof BaseAttributes,
   amount = 1
 ): boolean {
+  if (!checkGlobalStateMutationAllowed(state, '分配属性点').allowed) {
+    return false;
+  }
   // 1. Validate attribute key against explicit whitelist (prevents prototype pollution / invalid keys)
   if (
     typeof attr !== 'string' ||
@@ -650,6 +662,10 @@ export function useConsumableItem(
   uid: string,
   qty = 1
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '使用消耗品');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+  }
   const entry = state.inventory.find((i) => i.uid === uid);
   if (!entry) return { ok: false, message: '未找到该物品。' };
   const def = ITEMS[entry.itemId];
@@ -777,6 +793,8 @@ export function useConsumableItem(
 }
 
 export function unlockTechnique(state: GameState, techId: string): boolean {
+  const writeGate = checkGlobalStateMutationAllowed(state, '习得功法');
+  if (!writeGate.allowed) return false;
   if (!TECHNIQUES[techId]) return false;
   if (state.techniques[techId]) return false;
   const maxSlots = getUnlockedTechniqueSlots(state.realmIndex);
@@ -799,6 +817,10 @@ export function toggleTechniqueEquip(
   state: GameState,
   techId: string
 ): { ok: boolean; reason?: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '运转/卸下功法');
+  if (!writeGate.allowed) {
+    return { ok: false, reason: writeGate.reason };
+  }
   const tp = state.techniques[techId];
   if (!tp) return { ok: false, reason: '尚未习得此功法。' };
   if (!isTechniqueActive(state, techId)) {
@@ -823,6 +845,10 @@ export function upgradeTechniqueLevel(
   state: GameState,
   techId: string
 ): { ok: boolean; reason?: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '提升功法重数');
+  if (!writeGate.allowed) {
+    return { ok: false, reason: writeGate.reason };
+  }
   const tp = state.techniques[techId];
   const def = TECHNIQUES[techId];
   if (!tp || !def) return { ok: false, reason: '功法不存在。' };
@@ -846,6 +872,10 @@ export function refineSpiritRoot(
   state: GameState,
   element: ElementType
 ): { ok: boolean; reason?: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '温养灵根');
+  if (!writeGate.allowed) {
+    return { ok: false, reason: writeGate.reason };
+  }
   if (!state.spiritRoot.awakened) {
     return { ok: false, reason: '尚未觉醒五行灵根。' };
   }

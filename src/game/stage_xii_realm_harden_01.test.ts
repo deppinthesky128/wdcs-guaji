@@ -105,7 +105,7 @@ afterEach(() => {
 });
 
 function createR29ModReadyState(name = '稳固测试者'): GameState {
-  const s = createInitialGameState(name);
+  const s = createInitialGameState(name, { now: Date.now() });
   toggleModPack(s, 'perfect_zhetian', true);
   s.realmIndex = 29;
   s.stage = 'immortal';
@@ -311,8 +311,8 @@ describe('Stage XII-REALM-HARDEN-01: Cross-Volume Isolation & Growth Integrity H
 
     // Save + encrypted export/import + reload idempotence check (flat add, zero M_panel multiplication or compounding)
     const statsAfterV11Claim = computeDerivedStats(state);
-    assert.equal(trySaveGameToSlot('slot_1', state).ok, true);
-    const loaded1 = loadSaveSlot('slot_1');
+    assert.equal(trySaveGameToSlot('slot_1', state, { now: Date.now() }).ok, true);
+    const loaded1 = loadSaveSlot('slot_1', Date.now());
     assert.equal(loaded1.ok, true);
     if (!loaded1.ok) throw new Error('Expected slot_1 load to succeed');
     assert.equal(computeDerivedStats(loaded1.state).atk, statsAfterV11Claim.atk);
@@ -322,9 +322,9 @@ describe('Stage XII-REALM-HARDEN-01: Cross-Volume Isolation & Growth Integrity H
       expectedPuzDef
     );
 
-    const encToken = exportEncryptedSave(loaded1.state);
+    const encToken = exportEncryptedSave(loaded1.state, Date.now());
     assert.equal(typeof encToken, 'string');
-    const imp = importEncryptedSave(encToken);
+    const imp = importEncryptedSave(encToken, Date.now());
     assert.equal(imp.ok, true);
     if (!imp.ok) throw new Error('Expected encrypted import to succeed');
     assert.equal(computeDerivedStats(imp.state).atk, statsAfterV11Claim.atk);
@@ -441,8 +441,8 @@ describe('Stage XII-REALM-HARDEN-01: Cross-Volume Isolation & Growth Integrity H
     syncVolume12Progress(state);
     assert.deepEqual(state.volume12!.tenFiendsDefeated, [VOLUME12_TEN_FIEND_IDS[0], VOLUME12_TEN_FIEND_IDS[1]]);
 
-    const encToken = exportEncryptedSave(state);
-    const imp = importEncryptedSave(encToken);
+    const encToken = exportEncryptedSave(state, Date.now());
+    const imp = importEncryptedSave(encToken, Date.now());
     assert.equal(imp.ok, true);
     if (!imp.ok) throw new Error('Expected encrypted import to succeed');
     assert.deepEqual(imp.state.volume12!.tenFiendsDefeated, [VOLUME12_TEN_FIEND_IDS[0], VOLUME12_TEN_FIEND_IDS[1]]);
@@ -552,8 +552,8 @@ describe('Stage XII-REALM-HARDEN-01: Cross-Volume Isolation & Growth Integrity H
     assert.equal(byBoss.volume12!.anlanState.jidaoDefeated, true);
     assert.equal(byBoss.volume12!.anlanState.altarProtectorCleared, true);
 
-    assert.equal(trySaveGameToSlot('slot_2', byBoss).ok, true);
-    const loadedBoss = loadSaveSlot('slot_2');
+    assert.equal(trySaveGameToSlot('slot_2', byBoss, { now: Date.now() }).ok, true);
+    const loadedBoss = loadSaveSlot('slot_2', Date.now());
     assert.equal(loadedBoss.ok, true);
     if (!loadedBoss.ok) throw new Error('Expected slot_2 load to succeed');
     assert.equal(loadedBoss.state.volume12!.anlanState.xiandiDefeated, true);
@@ -633,7 +633,7 @@ describe('Stage XII-REALM-HARDEN-01: Cross-Volume Isolation & Growth Integrity H
     installMockStorage();
     // 1. Verify getEffectiveRealmDisplay parity for R00..R28 and pre-V12 R29
     for (let idx = 0; idx <= 28; idx += 1) {
-      const s = createInitialGameState(`R${idx}`);
+      const s = createInitialGameState(`R${idx}`, { now: Date.now() });
       s.realmIndex = idx;
       const disp = getEffectiveRealmDisplay(s);
       assert.equal(disp.isR29V12Active, false);
@@ -641,21 +641,21 @@ describe('Stage XII-REALM-HARDEN-01: Cross-Volume Isolation & Growth Integrity H
     }
 
     // 2. Build states for R00 (slot_1), R29 entry (slot_2), and R29 祭道深耕 (slot_3 + RECOVERY_REQUIRED backup)
-    const slot1State = createInitialGameState('凡人甲');
-    assert.equal(trySaveGameToSlot('slot_1', slot1State).ok, true);
+    const slot1State = createInitialGameState('凡人甲', { now: Date.now() });
+    assert.equal(trySaveGameToSlot('slot_1', slot1State, { now: Date.now() }).ok, true);
 
     const slot2State = createR29ModReadyState('仙帝乙');
     assert.equal(enterVolume12(slot2State, 1000).ok, true);
     assert.equal(getEffectiveRealmDisplay(slot2State).fullName, `仙帝境 · ${VOLUME12_XIANDI_INTERNAL_SUBSTAGES[0].label}`);
-    assert.equal(trySaveGameToSlot('slot_2', slot2State).ok, true);
+    assert.equal(trySaveGameToSlot('slot_2', slot2State, { now: Date.now() }).ok, true);
 
     const slot3State = createR29ModReadyState('祭道丙');
     assert.equal(enterVolume12(slot3State, 1000).ok, true);
     advanceV12ToDeepJidao(slot3State, 3000);
     assert.equal(getEffectiveRealmDisplay(slot3State).fullName, '祭道深耕');
-    assert.equal(trySaveGameToSlot('slot_3', slot3State).ok, true);
+    assert.equal(trySaveGameToSlot('slot_3', slot3State, { now: Date.now() }).ok, true);
 
-    const entries = listSaveSlots();
+    const entries = listSaveSlots(Date.now());
     const titleHtml = renderToStaticMarkup(
       React.createElement(TitleScreen, {
         slots: entries,
@@ -671,14 +671,14 @@ describe('Stage XII-REALM-HARDEN-01: Cross-Volume Isolation & Growth Integrity H
 
     // Simulate RECOVERY_REQUIRED with backup state at 祭道深耕
     const store = installMockStorage();
-    assert.equal(trySaveGameToSlot('slot_4', slot3State).ok, true);
+    assert.equal(trySaveGameToSlot('slot_4', slot3State, { now: Date.now() }).ok, true);
     slot3State.copper += 1;
-    assert.equal(trySaveGameToSlot('slot_4', slot3State).ok, true);
+    assert.equal(trySaveGameToSlot('slot_4', slot3State, { now: Date.now() }).ok, true);
     const mainKey = Array.from(store.keys()).find((k) => k.includes('slot_4') && !k.includes('backup'));
     assert.ok(mainKey, 'Must locate slot_4 main storage key');
     store.delete(mainKey!);
 
-    const recoveryEntries = listSaveSlots();
+    const recoveryEntries = listSaveSlots(Date.now());
     const recoveryHtml = renderToStaticMarkup(
       React.createElement(TitleScreen, {
         slots: recoveryEntries,

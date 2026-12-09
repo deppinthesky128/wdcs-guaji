@@ -632,13 +632,18 @@ class V2AuditRecorder {
 // =========================================================================
 
 export function runStage18_3b1_V2RealProgression(
-  advanceClockMs: (ms: number) => void,
+  rawAdvanceClockMs: (ms: number) => void,
   options: { vanillaPreP0?: boolean; breakthroughRuleMode?: BreakthroughRuleMode } = {}
 ): V2VerificationRunResult {
   const breakthroughRuleMode: BreakthroughRuleMode = options.breakthroughRuleMode ?? 'current';
   const rng = createSeededRng(20261130);
   const rec = new V2AuditRecorder();
-  const state = createInitialGameState('v2_real_r27', 1_700_000_000_000);
+  let runnerNowMs = 1_700_000_000_000;
+  const advanceClockMs = (ms: number) => {
+    runnerNowMs += ms;
+    rawAdvanceClockMs(ms);
+  };
+  const state = createInitialGameState('v2_real_r27', { now: runnerNowMs });
   toggleModPack(state, 'perfect_zhetian', !options.vanillaPreP0);
   state.combatBuild.activeStyleId = 'blade';
   state.settings.autoCastSkills = true;
@@ -670,7 +675,7 @@ export function runStage18_3b1_V2RealProgression(
     if (!mob) throw new Error(`Unknown monster ${monsterId}`);
     if (!state.unlockedMaps.includes(mob.mapId)) syncUnlockedMaps(state);
 
-    const avail = checkBossAvailability(state, mob, Date.now());
+    const avail = checkBossAvailability(state, mob, runnerNowMs);
     if (!avail.available && avail.respawnRemainingSec && avail.respawnRemainingSec > 0) {
       advanceClockMs((avail.respawnRemainingSec + 2) * 1000);
     }
@@ -700,9 +705,9 @@ export function runStage18_3b1_V2RealProgression(
       const offClone = structuredClone(state);
       offClone.currentHp = stPre.maxHp;
       offClone.currentQi = stPre.maxQi;
-      const offStart = startCombatActivity(offClone, mob.mapId, monsterId, false);
+      const offStart = startCombatActivity(offClone, mob.mapId, monsterId, false, runnerNowMs);
       const potBeforeOff = offClone.inventory.filter((i) => (ITEMS[i.itemId]?.consumeEffect?.healHp ?? 0) > 0).reduce((s, i) => s + i.quantity, 0);
-      const offRep = offStart.ok ? calculateAndApplyOfflineProgress(offClone, 30, offlineFightRng) : null;
+      const offRep = offStart.ok ? calculateAndApplyOfflineProgress(offClone, 30, { now: runnerNowMs + (30) * 1000, rng: offlineFightRng }) : null;
       const potAfterOff = offClone.inventory.filter((i) => (ITEMS[i.itemId]?.consumeEffect?.healHp ?? 0) > 0).reduce((s, i) => s + i.quantity, 0);
       offWon = Boolean(offRep && offRep.kills >= 1);
       offRetreated = Boolean(offRep?.retreatedSafely);
@@ -734,7 +739,7 @@ export function runStage18_3b1_V2RealProgression(
     let died = false;
 
     rec.recordAction(state, stage, 'COMBAT_KILL', monsterId, 'combatSystem.startCombatActivity+tickCombat', `map=${mob.mapId}`, () => {
-      const start = startCombatActivity(state, mob.mapId, monsterId, false);
+      const start = startCombatActivity(state, mob.mapId, monsterId, false, runnerNowMs);
       if (!start.ok) {
         return { ok: false, outputSummary: start.reason ?? 'start failed' };
       }
@@ -745,7 +750,7 @@ export function runStage18_3b1_V2RealProgression(
         const qiBefore = state.currentQi;
         const mHpBefore = state.combat.monsterHp;
         const phaseBefore = state.combat.bossPhaseState?.currentPhaseIndex ?? 0;
-        const ev = tickCombat(state, 0.05, onlineFightRng);
+        const ev = tickCombat(state, 0.05, onlineFightRng, runnerNowMs);
         const phaseAfter = state.combat.bossPhaseState?.currentPhaseIndex ?? 0;
         if (phaseAfter > phaseBefore) phaseTransitions += 1;
         if (ev.playerHit) {
@@ -925,7 +930,7 @@ export function runStage18_3b1_V2RealProgression(
       rec.recordAction(state, stage, 'GATHER_OFFLINE', actionId, 'engine.startGatheringActivity+offlineSystem', `need=${targetQty},reqLv=${targetSkillLv}`, () => {
         const st = startGatheringActivity(state, actionId);
         if (!st.ok) return { ok: false, outputSummary: st.reason ?? 'gather start fail' };
-        const rep = calculateAndApplyOfflineProgress(state, durSec, rng);
+        const rep = calculateAndApplyOfflineProgress(state, durSec, { now: runnerNowMs + (durSec) * 1000, rng: rng });
         advanceClockMs(durSec * 1000);
         return { ok: Boolean(rep), outputSummary: `qty=${getItemCount(state, itemId)},${act.skillId}=Lv.${state.skills[act.skillId]?.level}` };
       });
@@ -980,7 +985,7 @@ export function runStage18_3b1_V2RealProgression(
         }
       }
       startCraftingActivity(state, lowerRec.id);
-      calculateAndApplyOfflineProgress(state, 3600, rng);
+      calculateAndApplyOfflineProgress(state, 3600, { now: runnerNowMs + (3600) * 1000, rng: rng });
       advanceClockMs(3600 * 1000);
     }
   };
@@ -998,7 +1003,7 @@ export function runStage18_3b1_V2RealProgression(
       if (!st.ok) return { ok: false, outputSummary: st.reason ?? 'craft start fail' };
       let crafted = false;
       for (let i = 0; i < 400; i++) {
-        const ev = advanceGame(state, stepSec, 1, rng);
+        const ev = advanceGame(state, stepSec, { now: runnerNowMs, speedMultiplier: 1, rng });
         advanceClockMs(Math.round(stepSec * 1000));
         if (ev.crafted) {
           crafted = true;
@@ -1178,9 +1183,9 @@ export function runStage18_3b1_V2RealProgression(
     rec.recordAction(state, stage, 'COMBAT_GRIND_OFFLINE', target.id, 'combatSystem.startCombatActivity+offlineSystem', `dur=${durationSec}s`, () => {
       state.currentHp = st.maxHp;
       state.currentQi = st.maxQi;
-      const start = startCombatActivity(state, target.mapId, target.id, true);
+      const start = startCombatActivity(state, target.mapId, target.id, true, runnerNowMs);
       if (!start.ok) return { ok: false, outputSummary: start.reason ?? 'fail' };
-      const rep = calculateAndApplyOfflineProgress(state, durationSec, rng);
+      const rep = calculateAndApplyOfflineProgress(state, durationSec, { now: runnerNowMs + (durationSec) * 1000, rng: rng });
       advanceClockMs(durationSec * 1000);
       return { ok: Boolean(rep && rep.kills > 0), outputSummary: `kills=${rep?.kills ?? 0},lv=${state.level}` };
     });
@@ -1276,8 +1281,8 @@ export function runStage18_3b1_V2RealProgression(
           for (const { disp: hm } of accessibleHighMob) {
             if (hm.hp < computeDerivedStats(state).atk * 2000) {
               if (hm.tier === 'normal') {
-                startCombatActivity(state, hm.mapId, hm.id, true);
-                const cRep = calculateAndApplyOfflineProgress(state, 86400, rng);
+                startCombatActivity(state, hm.mapId, hm.id, true, runnerNowMs);
+                const cRep = calculateAndApplyOfflineProgress(state, 86400, { now: runnerNowMs + (86400) * 1000, rng: rng });
                 advanceClockMs(86400 * 1000);
                 if (cRep && cRep.kills > 0) {
                   beatOne = true;
@@ -1292,7 +1297,7 @@ export function runStage18_3b1_V2RealProgression(
           if (beatOne) continue;
         }
         startCultivatingActivity(state);
-        calculateAndApplyOfflineProgress(state, 86400, rng);
+        calculateAndApplyOfflineProgress(state, 86400, { now: runnerNowMs + (86400) * 1000, rng: rng });
         advanceClockMs(86400 * 1000);
       }
 
@@ -1301,7 +1306,7 @@ export function runStage18_3b1_V2RealProgression(
         while ((state.skills.internalQi?.level ?? 1) < req.minInternalQiLevel && iqLoops < 30) {
           iqLoops += 1;
           startCultivatingActivity(state);
-          calculateAndApplyOfflineProgress(state, 86400, rng);
+          calculateAndApplyOfflineProgress(state, 86400, { now: runnerNowMs + (86400) * 1000, rng: rng });
           advanceClockMs(86400 * 1000);
         }
       }
@@ -1340,7 +1345,7 @@ export function runStage18_3b1_V2RealProgression(
           qbG += 1;
           const tr = startImmortalBranchTraining(state, 'qiBreathingTrain');
           if (!tr.ok) break;
-          calculateAndApplyOfflineProgress(state, 36000, rng);
+          calculateAndApplyOfflineProgress(state, 36000, { now: runnerNowMs + (36000) * 1000, rng: rng });
           advanceClockMs(36000 * 1000);
         }
         let feG = 0;
@@ -1348,14 +1353,14 @@ export function runStage18_3b1_V2RealProgression(
           feG += 1;
           const tr = startImmortalBranchTraining(state, 'fiveElementsTrain');
           if (!tr.ok) break;
-          calculateAndApplyOfflineProgress(state, 36000, rng);
+          calculateAndApplyOfflineProgress(state, 36000, { now: runnerNowMs + (36000) * 1000, rng: rng });
           advanceClockMs(36000 * 1000);
         }
         let dG = 0;
         while ((state.skills.defense?.level ?? 1) < 95 && dG < 15) {
           dG += 1;
-          startCombatActivity(state, 'sea_of_realms', 'sea_dark_creature', true);
-          calculateAndApplyOfflineProgress(state, 36000, rng);
+          startCombatActivity(state, 'sea_of_realms', 'sea_dark_creature', true, runnerNowMs);
+          calculateAndApplyOfflineProgress(state, 36000, { now: runnerNowMs + (36000) * 1000, rng: rng });
           advanceClockMs(36000 * 1000);
         }
         let fG = 0;
@@ -1511,7 +1516,7 @@ export function runStage18_3b1_V2RealProgression(
 
       while (state.cultivationXp < req.cultivationXp) {
         startCultivatingActivity(state);
-        calculateAndApplyOfflineProgress(state, 86400, rng);
+        calculateAndApplyOfflineProgress(state, 86400, { now: runnerNowMs + (86400) * 1000, rng: rng });
         advanceClockMs(86400 * 1000);
       }
       allocEvenly(curStage);
@@ -2211,7 +2216,7 @@ export function runStage18_3b1_V2RealProgression(
           }
         }
         startCraftingActivity(state, trainRec.id);
-        calculateAndApplyOfflineProgress(state, 3600, rng);
+        calculateAndApplyOfflineProgress(state, 3600, { now: runnerNowMs + (3600) * 1000, rng: rng });
         advanceClockMs(3600 * 1000);
       }
     }
@@ -2327,7 +2332,7 @@ export function runStage18_3b1_V2RealProgression(
       qbGuard += 1;
       const tr = startImmortalBranchTraining(state, 'qiBreathingTrain');
       if (!tr.ok) break;
-      calculateAndApplyOfflineProgress(state, 36000, rng);
+      calculateAndApplyOfflineProgress(state, 36000, { now: runnerNowMs + (36000) * 1000, rng: rng });
       advanceClockMs(36000 * 1000);
     }
     let feGuard = 0;
@@ -2335,14 +2340,14 @@ export function runStage18_3b1_V2RealProgression(
       feGuard += 1;
       const tr = startImmortalBranchTraining(state, 'fiveElementsTrain');
       if (!tr.ok) break;
-      calculateAndApplyOfflineProgress(state, 36000, rng);
+      calculateAndApplyOfflineProgress(state, 36000, { now: runnerNowMs + (36000) * 1000, rng: rng });
       advanceClockMs(36000 * 1000);
     }
     let defGuard = 0;
     while (((state.skills.defense?.level ?? 1) < 95 || (state.skills.bladecraft?.level ?? 1) < 95) && defGuard < 30) {
       defGuard += 1;
-      startCombatActivity(state, 'sea_of_realms', 'sea_dark_creature', true);
-      calculateAndApplyOfflineProgress(state, 36000, rng);
+      startCombatActivity(state, 'sea_of_realms', 'sea_dark_creature', true, runnerNowMs);
+      calculateAndApplyOfflineProgress(state, 36000, { now: runnerNowMs + (36000) * 1000, rng: rng });
       advanceClockMs(36000 * 1000);
     }
     if ((state.skills.swordsmanship?.level ?? 1) < 95) {
@@ -2357,8 +2362,8 @@ export function runStage18_3b1_V2RealProgression(
         let swGuard = 0;
         while ((state.skills.swordsmanship?.level ?? 1) < 95 && swGuard < 12) {
           swGuard += 1;
-          startCombatActivity(state, 'sea_of_realms', 'sea_dark_creature', true);
-          calculateAndApplyOfflineProgress(state, 36000, rng);
+          startCombatActivity(state, 'sea_of_realms', 'sea_dark_creature', true, runnerNowMs);
+          calculateAndApplyOfflineProgress(state, 36000, { now: runnerNowMs + (36000) * 1000, rng: rng });
           advanceClockMs(36000 * 1000);
         }
         if (prevWpn) equipInventoryItem(state, prevWpn);
@@ -2438,9 +2443,9 @@ export function runStage18_3b1_V2RealProgression(
     const qStage = `Q${idx}`;
 
     // Verify strict sequential unlock condition & zero future boss/talent leakage
-    const availCur = checkBossAvailability(state, MONSTERS[bossId], Date.now());
+    const availCur = checkBossAvailability(state, MONSTERS[bossId], runnerNowMs);
     const nextBossId = idx < 10 ? `end_quasidi_${idx + 1}` : null;
-    const availNext = nextBossId ? checkBossAvailability(state, MONSTERS[nextBossId], Date.now()) : { available: false };
+    const availNext = nextBossId ? checkBossAvailability(state, MONSTERS[nextBossId], runnerNowMs) : { available: false };
     rec.recordAction(state, qStage, 'PREREQ_GATE_CHECK', bossId, 'combatSystem.checkBossAvailability', `defeated=${state.defeatedBosses.filter((b) => b.startsWith('end_quasidi_')).length}`, () => {
       const ok = availCur.available && (!nextBossId || !availNext.available);
       return { ok, outputSummary: `curAvail=${availCur.available},nextBlocked=${!availNext.available}` };

@@ -95,7 +95,7 @@ afterEach(() => {
 });
 
 function createCh3ReadyState(name = '第三篇检验修士'): GameState {
-  const state = createInitialGameState(name);
+  const state = createInitialGameState(name, { now: Date.now() });
   toggleModPack(state, 'perfect_zhetian', true);
   state.realmIndex = 27;
   state.stage = 'immortal';
@@ -576,7 +576,7 @@ describe('Stage XI-17-P2-C: Chapter 3《黑暗战争的另一面》7-Stage Mainl
       targetTier: 'normal',
       autoContinue: true,
     };
-    calculateAndApplyOfflineProgress(s1, 3600, () => 0.5);
+    calculateAndApplyOfflineProgress(s1, 3600, { now: Date.now(), rng: () => 0.5 });
     assert.equal(s1.quests.q_v11_ch3_01_enter_battlefield.progress[2], 0);
     assert.ok(s1.lore.discoveredClues.includes('clue_xi_m10_frontline_scale'));
 
@@ -600,6 +600,7 @@ describe('Stage XI-17-P2-C: Chapter 3《黑暗战争的另一面》7-Stage Mainl
         allowSaveIdChange: false,
         slotId: 'slot_1',
         enforceActiveSession: true,
+        now: Date.now(),
       }).ok,
       false
     );
@@ -620,8 +621,8 @@ describe('Stage XI-17-P2-C: Chapter 3《黑暗战争的另一面》7-Stage Mainl
     assert.deepEqual(s1Restored.codex.monsters, monsterCodexSnap);
 
     // WDCS1 roundtrip preserves Ch3 clues & quest progress losslessly
-    const enc = exportEncryptedSave(s1);
-    const imp = importEncryptedSave(enc);
+    const enc = exportEncryptedSave(s1, Date.now());
+    const imp = importEncryptedSave(enc, Date.now());
     if (!imp.ok) throw new Error(imp.reason);
     assert.equal(imp.state.quests.q_v11_ch3_01_enter_battlefield.status, 'claimed');
     assert.ok(imp.state.lore.discoveredClues.includes('clue_xi_m10_frontline_scale'));

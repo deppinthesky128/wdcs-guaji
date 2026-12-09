@@ -52,7 +52,7 @@ afterEach(() => {
 });
 
 function createPreparedV12EndgameActor(name = '3A3-1测试角色'): GameState {
-  const state = createInitialGameState(name);
+  const state = createInitialGameState(name, { now: Date.now() });
   toggleModPack(state, 'perfect_zhetian', true);
   state.realmIndex = 29;
   state.stage = 'immortal';
@@ -184,7 +184,7 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
     const beforeItems = state.inventory.reduce((s, i) => s + i.quantity, 0);
     const beforeAncestors = VOLUME12_ANCESTOR_BOSS_IDS.filter((id) => state.defeatedBosses.includes(id));
 
-    const report = calculateAndApplyOfflineProgress(state, 3600, () => 0.5);
+    const report = calculateAndApplyOfflineProgress(state, 3600, { now: Date.now(), rng: () => 0.5 });
     assert.ok(report);
     assert.equal(report.kills, 0);
     assert.equal(report.copperGained, 0);
@@ -213,7 +213,7 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
     const beforeItems = state.inventory.reduce((s, i) => s + i.quantity, 0);
     const beforeAncestors = VOLUME12_ANCESTOR_BOSS_IDS.filter((id) => state.defeatedBosses.includes(id));
 
-    const report = calculateAndApplyOfflineProgress(state, 3600, () => 0.5);
+    const report = calculateAndApplyOfflineProgress(state, 3600, { now: Date.now(), rng: () => 0.5 });
     assert.ok(report);
     assert.equal(report.kills, 0);
     assertEndgameBlockedCleanly(state, beforeCopper, beforeXp, beforeItems, beforeAncestors);
@@ -248,7 +248,7 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
     const beforeItems = state.inventory.reduce((s, i) => s + i.quantity, 0);
     const beforeAncestors = VOLUME12_ANCESTOR_BOSS_IDS.filter((id) => state.defeatedBosses.includes(id));
 
-    const report = calculateAndApplyOfflineProgress(state, 3600, () => 0.5);
+    const report = calculateAndApplyOfflineProgress(state, 3600, { now: Date.now(), rng: () => 0.5 });
     assert.ok(report);
     assert.equal(report.kills, 0);
     assertEndgameBlockedCleanly(state, beforeCopper, beforeXp, beforeItems, beforeAncestors);
@@ -285,7 +285,7 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
     const beforeItems = state.inventory.reduce((s, i) => s + i.quantity, 0);
     const beforeAncestors = VOLUME12_ANCESTOR_BOSS_IDS.filter((id) => state.defeatedBosses.includes(id));
 
-    const report = calculateAndApplyOfflineProgress(state, 7200, () => 0.5);
+    const report = calculateAndApplyOfflineProgress(state, 7200, { now: Date.now(), rng: () => 0.5 });
     assert.ok(report);
     assert.equal(report.kills, 0);
     assertEndgameBlockedCleanly(state, beforeCopper, beforeXp, beforeItems, beforeAncestors);
@@ -314,11 +314,11 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
     const beforeAncestors = VOLUME12_ANCESTOR_BOSS_IDS.filter((id) => state.defeatedBosses.includes(id));
 
     // Offline settlement followed immediately by first online frame (as App.tsx lifecycle does)
-    const report = calculateAndApplyOfflineProgress(state, 1800, () => 0.5);
+    const report = calculateAndApplyOfflineProgress(state, 1800, { now: Date.now(), rng: () => 0.5 });
     assert.ok(report);
     assert.equal(report.kills, 0);
 
-    const frame1 = advanceGame(state, 0.5, 1, () => 0.5);
+    const frame1 = advanceGame(state, 0.5, { now: Date.now(), speedMultiplier: 1, rng: () => 0.5 });
     assert.equal(frame1.killed, false);
     assertEndgameBlockedCleanly(state, beforeCopper, beforeXp, beforeItems, beforeAncestors);
   });
@@ -343,7 +343,7 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
     const beforeItems = state.inventory.reduce((s, i) => s + i.quantity, 0);
     const beforeAncestors = VOLUME12_ANCESTOR_BOSS_IDS.filter((id) => state.defeatedBosses.includes(id));
 
-    const report = calculateAndApplyOfflineProgress(state, MAX_OFFLINE_SECONDS * 2, () => 0.5);
+    const report = calculateAndApplyOfflineProgress(state, MAX_OFFLINE_SECONDS * 2, { now: Date.now(), rng: () => 0.5 });
     assert.ok(report);
     assert.equal(report.cappedAt24h, true);
     assert.equal(report.durationSec, MAX_OFFLINE_SECONDS);
@@ -521,7 +521,7 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
     rawObj.volume12.altarFinalBattle.ancestorsTerminated = true;
     rawObj.volume12.altarFinalBattle.tenAncestorsDefeatedInFinal = true;
 
-    const jsonLoaded = parseSaveJson(JSON.stringify(rawObj));
+    const jsonLoaded = parseSaveJson(JSON.stringify(rawObj), Date.now());
     assert.ok(jsonLoaded);
     assert.equal(jsonLoaded.volume12?.ancestorsTracker[anc5]?.suppressedCount ?? 0, 0);
     assert.equal(jsonLoaded.volume12?.ancestorsTracker[anc5]?.permanentlyTerminated, false);
@@ -530,8 +530,8 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
     assert.equal(jsonLoaded.volume12?.ancestorsTracker[anc0]?.suppressedCount, 1);
 
     // WDCS1 roundtrip + Mod OFF -> ON migration
-    const token = exportEncryptedSave(jsonLoaded);
-    const imp = importEncryptedSave(token);
+    const token = exportEncryptedSave(jsonLoaded, Date.now());
+    const imp = importEncryptedSave(token, Date.now());
     assert.equal(imp.ok, true);
     if (!imp.ok) throw new Error('Expected WDCS1 import ok');
     assert.equal(toggleModPack(imp.state, 'perfect_zhetian', false, { bypassRealmLock: true }).ok, true);
@@ -553,7 +553,7 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
     assert.equal(startCombatActivity(state, 'xii_m23_ten_ancestor_oblivion_hall', anc0, false).ok, true);
     let killed = false;
     for (let tick = 0; tick < 200; tick += 1) {
-      const ev = advanceGame(state, 0.5, 1, () => 0.5);
+      const ev = advanceGame(state, 0.5, { now: Date.now(), speedMultiplier: 1, rng: () => 0.5 });
       if (ev.killed) {
         killed = true;
         break;
@@ -567,7 +567,7 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
     assert.equal(state.volume12?.ancestorsTracker[anc0]?.permanentlyTerminated, false);
 
     // Persists accurately through JSON + reconcile
-    const reloaded = parseSaveJson(serializeGameStateToJson(state));
+    const reloaded = parseSaveJson(serializeGameStateToJson(state), Date.now());
     assert.ok(reloaded);
     reconcileV12AuthorityProgress(reloaded);
     assert.equal(reloaded.volume12?.ancestorsTracker[anc0]?.suppressedCount, 1);
@@ -590,7 +590,7 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
       assert.equal(startCombatActivity(state, 'xii_m23_ten_ancestor_oblivion_hall', anc1, false).ok, true);
       let killed = false;
       for (let tick = 0; tick < 200; tick += 1) {
-        const ev = advanceGame(state, 0.5, 1, () => 0.5);
+        const ev = advanceGame(state, 0.5, { now: Date.now(), speedMultiplier: 1, rng: () => 0.5 });
         if (ev.killed) {
           killed = true;
           break;
@@ -626,7 +626,7 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
     assert.equal(startCombatActivity(state, 'xii_m14_ominous_infection_plain', fiendId, false).ok, true);
     let killed = false;
     for (let tick = 0; tick < 200; tick += 1) {
-      const ev = advanceGame(state, 0.5, 1, () => 0.5);
+      const ev = advanceGame(state, 0.5, { now: Date.now(), speedMultiplier: 1, rng: () => 0.5 });
       if (ev.killed) {
         killed = true;
         break;
@@ -651,7 +651,7 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
     const copperBefore = state.copper;
 
     assert.equal(startCombatActivity(state, 'xii_m23_ten_ancestor_oblivion_hall', anc2, false).ok, true);
-    const offReport = calculateAndApplyOfflineProgress(state, 300, () => 0.5);
+    const offReport = calculateAndApplyOfflineProgress(state, 300, { now: Date.now(), rng: () => 0.5 });
     assert.ok(offReport);
     assert.equal(offReport.kills, 1);
     assert.ok(state.copper > copperBefore);
@@ -723,7 +723,7 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
 
     // Also confirm advanceGame on V12 map ticks corruption exposure normally
     const beforeAdvance = state.volume12!.v12Corruption;
-    advanceGame(state, 1.0, 1, () => 0.5);
+    advanceGame(state, 1.0, { now: Date.now(), speedMultiplier: 1, rng: () => 0.5 });
     assert.ok(state.volume12!.v12Corruption > beforeAdvance);
     assert.ok((state.volume12!.v12CorruptionLastSettledAt ?? 0) >= tOffline);
   });
@@ -741,7 +741,7 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
     );
     let bossKilled = false;
     for (let t = 0; t < 200; t += 1) {
-      if (advanceGame(state, 0.5, 1, () => 0.5).killed) {
+      if (advanceGame(state, 0.5, { now: Date.now(), speedMultiplier: 1, rng: () => 0.5 }).killed) {
         bossKilled = true;
         break;
       }
@@ -755,7 +755,7 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
       startCombatActivity(state, 'xii_m01_wan_hun_ferry', 'v12_mob_soul_river_spirit', true).ok,
       true
     );
-    const mobReport = calculateAndApplyOfflineProgress(state, 120, () => 0.5);
+    const mobReport = calculateAndApplyOfflineProgress(state, 120, { now: Date.now(), rng: () => 0.5 });
     assert.ok(mobReport);
     assert.ok(mobReport.kills >= 1);
 
@@ -772,14 +772,14 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
       targetTier: 'boss',
       autoContinue: true,
     };
-    const blockedEndgameReport = calculateAndApplyOfflineProgress(state, 3600, () => 0.5);
+    const blockedEndgameReport = calculateAndApplyOfflineProgress(state, 3600, { now: Date.now(), rng: () => 0.5 });
     assert.ok(blockedEndgameReport);
     assert.equal(blockedEndgameReport.kills, 0);
     assert.equal(state.defeatedBosses.includes('v12_boss_plateau_consciousness'), false);
     assert.equal(state.volume12?.altarFinalBattle.ancestorsTerminated, false);
 
     // 4. Persistence roundtrip preserves legitimate P0 victory & zero endgame leak
-    const roundtrip = parseSaveJson(serializeGameStateToJson(state));
+    const roundtrip = parseSaveJson(serializeGameStateToJson(state), Date.now());
     assert.ok(roundtrip);
     assert.equal(roundtrip.defeatedBosses.includes('v12_boss_soul_river_emperor'), true);
     assert.equal(roundtrip.defeatedBosses.includes('v12_boss_plateau_consciousness'), false);

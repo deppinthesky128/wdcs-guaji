@@ -3,7 +3,12 @@ import {
   XI_ERA_RELIC_BY_ITEM_ID,
   XI_ERA_RELICS_META,
 } from '../data/aboveHeavensSystemsData';
-import { cloneVolume12State, sanitizeV12AncestorVictoryEvents } from './volume12System';
+import {
+  cloneVolume12State,
+  getDeterministicStateNow,
+  isValidNowTimestamp,
+  sanitizeV12AncestorVictoryEvents,
+} from './volume12System';
 import {
   AboveHeavensState,
   GameState,
@@ -298,10 +303,11 @@ export function backfillV11CollectionsFromLegacyData(
   itemIds: Iterable<string>,
   completedNodes: readonly string[],
   plotFlags: readonly string[],
-  now = Date.now(),
+  now?: number,
   secretRealmEncounters?: Record<string, number>,
   repeatableCooldowns?: Record<string, number>
 ): void {
+  const resolvedNow = isValidNowTimestamp(now) ? now : 1_700_000_000_000;
   if (!ah.xiEraRelics) ah.xiEraRelics = {};
   if (!ah.xiCrossMapChains) ah.xiCrossMapChains = {};
   if (!ah.xiNormalExplorationRounds) ah.xiNormalExplorationRounds = {};
@@ -313,7 +319,7 @@ export function backfillV11CollectionsFromLegacyData(
         itemId: meta.itemId,
         code: meta.code,
         category: meta.category,
-        acquiredAt: now,
+        acquiredAt: resolvedNow,
         sourceId: 'legacy_backfill',
       };
     }
@@ -330,7 +336,7 @@ export function backfillV11CollectionsFromLegacyData(
         completedStations: Array.from(
           new Set([...(existing?.completedStations ?? []), ...completedStations])
         ),
-        firstCompletedAt: existing?.firstCompletedAt ?? (allDone ? now : undefined),
+        firstCompletedAt: existing?.firstCompletedAt ?? (allDone ? resolvedNow : undefined),
         repeatClears: existing?.repeatClears ?? 0,
       };
     }
@@ -381,8 +387,17 @@ export function migrateModSaveBucket(
     defeatedBosses?: readonly string[];
     codexMonsterKills?: Readonly<Record<string, number>>;
     codexItems?: readonly string[];
+    saveId?: string;
+    now?: number;
   }
 ): ModPackSaveBucket {
+  const resolvedNow = isValidNowTimestamp(evidence?.now)
+    ? evidence.now
+    : isValidNowTimestamp(bucket.updatedAt)
+      ? bucket.updatedAt
+      : isValidNowTimestamp(bucket.savedAt)
+        ? bucket.savedAt
+        : 1_700_000_000_000;
   const missingNormalRoundsBeforeClone =
     !bucket.aboveHeavens || bucket.aboveHeavens.xiNormalExplorationRounds === undefined;
   const safeDefeatedBosses = Array.isArray(evidence?.defeatedBosses)
@@ -421,6 +436,8 @@ export function migrateModSaveBucket(
   );
   if (next.volume12) {
     next.volume12 = cloneVolume12State(next.volume12, {
+      saveId: evidence?.saveId,
+      now: resolvedNow,
       plotFlags: next.lore?.plotFlags,
       defeatedBosses: safeDefeatedBosses,
       completedNodes: next.exploration?.completedNodes,
@@ -450,7 +467,7 @@ export function migrateModSaveBucket(
       next.modCodexItems ?? [],
       next.exploration?.completedNodes ?? [],
       next.lore?.plotFlags ?? [],
-      Date.now(),
+      resolvedNow,
       missingNormalRoundsBeforeClone ? (next.exploration?.secretRealmEncounters ?? {}) : undefined,
       missingNormalRoundsBeforeClone ? (next.exploration?.repeatableCooldowns ?? {}) : undefined
     );
@@ -470,9 +487,12 @@ export function migrateModSaveBucket(
 /**
  * Migrates both top-level Mod state and dormant modSaves buckets to CURRENT_MOD_SCHEMA_VERSION (9).
  */
-export function migrateGameStateModSchema(state: GameState): void {
+export function migrateGameStateModSchema(state: GameState, now?: number): void {
+  const resolvedNow = isValidNowTimestamp(now) ? now : getDeterministicStateNow(state);
   if (state.modSaves?.perfect_zhetian) {
     state.modSaves.perfect_zhetian = migrateModSaveBucket(state.modSaves.perfect_zhetian, {
+      saveId: state.saveId,
+      now: resolvedNow,
       defeatedBosses: state.defeatedBosses,
       codexMonsterKills: state.codex?.monsters,
       codexItems: state.codex?.items,
@@ -487,6 +507,8 @@ export function migrateGameStateModSchema(state: GameState): void {
       state.aboveHeavens = cloneAboveHeavensState(state.aboveHeavens);
       if (state.volume12) {
         state.volume12 = cloneVolume12State(state.volume12, {
+          saveId: state.saveId,
+          now: resolvedNow,
           plotFlags: state.lore?.plotFlags,
           defeatedBosses: state.defeatedBosses,
           completedNodes: state.exploration?.completedNodes,
@@ -514,7 +536,7 @@ export function migrateGameStateModSchema(state: GameState): void {
         knownIds,
         state.exploration?.completedNodes ?? [],
         state.lore?.plotFlags ?? [],
-        Date.now(),
+        resolvedNow,
         missingNormalRoundsBeforeClone ? (state.exploration?.secretRealmEncounters ?? {}) : undefined,
         missingNormalRoundsBeforeClone ? (state.exploration?.repeatableCooldowns ?? {}) : undefined
       );

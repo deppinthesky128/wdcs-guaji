@@ -50,6 +50,7 @@ import { isSeaRouteGraphAcyclic } from './seaVoyageSystem';
 import { computeDerivedStats } from './statsSystem';
 import { auditTalentsIntegrity } from './talentsSystem';
 import { evaluateOldSystemRevitalization } from './worldLawAnomalySystem';
+import { checkGlobalStateMutationAllowed } from './volume12System';
 
 const DARK_SURVEY_CYCLE_MS = 10 * 60 * 1000;
 
@@ -310,6 +311,10 @@ export function enterVolume10Prelude(
   state: GameState,
   now = Date.now()
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '进入第十卷终极古地', now);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   const gate = checkDamCrossingEligibility(state);
   if (!gate.eligible) {
     return { ok: false, message: `尚未满足跨越堤坝前置：${gate.reasons.join('；')}` };
@@ -338,6 +343,10 @@ export function executeDamCrossingStep(
   safeRecoveryTriggered: boolean;
   message: string;
 } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '横渡界海堤坝', now);
+  if (!writeGate.allowed) {
+    return { ok: false, succeeded: false, step: 0, anchorEstablished: false, safeRecoveryTriggered: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, succeeded: false, step: 0, anchorEstablished: false, safeRecoveryTriggered: false, message: '请先启用 Mod。' };
   }
@@ -455,6 +464,10 @@ export function travelBetweenDamSides(
   destination: 'harbor' | 'dam_beyond',
   now = Date.now()
 ): { ok: boolean; mapId: string; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '穿梭堤坝彼岸', now);
+  if (!writeGate.allowed) {
+    return { ok: false, mapId: state.currentMapId, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, mapId: state.currentMapId, message: '请先启用 Mod。' };
   }
@@ -485,6 +498,10 @@ export function investigateCorpseSite(
   siteId: string,
   now = Date.now()
 ): { ok: boolean; grantsCompleteKingWeapon: false; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '勘查尸骸古迹', now);
+  if (!writeGate.allowed) {
+    return { ok: false, grantsCompleteKingWeapon: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, grantsCompleteKingWeapon: false, message: '请先启用 Mod。' };
   }
@@ -536,6 +553,10 @@ export function exploreDarkLandZone(
   safeRetreatTriggered: boolean;
   message: string;
 } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '探索黑暗禁地', now);
+  if (!writeGate.allowed) {
+    return { ok: false, rewardGranted: false, safeRetreatTriggered: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, rewardGranted: false, safeRetreatTriggered: false, message: '请先启用 Mod。' };
   }
@@ -615,6 +636,10 @@ export function repairDeepGuidingPalace(
   palaceId: string,
   now = Date.now()
 ): { ok: boolean; preventsUnreturnableTeleport: true; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '修复深空接引古殿', now);
+  if (!writeGate.allowed) {
+    return { ok: false, preventsUnreturnableTeleport: true, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, preventsUnreturnableTeleport: true, message: '请先启用 Mod。' };
   }
@@ -687,6 +712,10 @@ export function advanceUltimateLandLayer(
   state: GameState,
   now = Date.now()
 ): { ok: boolean; layer: number; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '推进终极古地层级', now);
+  if (!writeGate.allowed) {
+    return { ok: false, layer: 0, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, layer: 0, message: '请先启用 Mod。' };
   }
@@ -734,6 +763,10 @@ export function advanceYuanshiUltimateStage(
   state: GameState,
   now = Date.now()
 ): { ok: boolean; stage: number; addsActiveSkillToBar: false; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '参悟原始真解终极篇', now);
+  if (!writeGate.allowed) {
+    return { ok: false, stage: 0, addsActiveSkillToBar: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, stage: 0, addsActiveSkillToBar: false, message: '请先启用 Mod。' };
   }
@@ -778,6 +811,10 @@ export function advanceDarkOriginBranch(
   branchId: DarkOriginBranchId,
   now = Date.now()
 ): { ok: boolean; level: number; grantsEmperorPower: false; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '研究黑暗本源分支', now);
+  if (!writeGate.allowed) {
+    return { ok: false, level: 0, grantsEmperorPower: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, level: 0, grantsEmperorPower: false, message: '请先启用 Mod。' };
   }
@@ -823,6 +860,10 @@ export function advanceCorpseEmperorReveal(
   pressureEncounter?: AuraPressureEncounter;
   message: string;
 } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '推进尸骸仙帝揭示', now);
+  if (!writeGate.allowed) {
+    return { ok: false, stage: 0, identityRevealed: false, challengeable: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, stage: 0, identityRevealed: false, challengeable: false, message: '请先启用 Mod。' };
   }
@@ -907,6 +948,10 @@ export function triggerImmortalEmperorEcho(
   pressureEncounter?: AuraPressureEncounter;
   message: string;
 } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '触发仙帝历史回响', now);
+  if (!writeGate.allowed) {
+    return { ok: false, isCombatBossFight: false, replacesShiHaoFinalBattle: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, isCombatBossFight: false, replacesShiHaoFinalBattle: false, message: '请先启用 Mod。' };
   }
@@ -961,6 +1006,10 @@ export function advanceQuasiArchive(
   archiveId: string,
   now = Date.now()
 ): { ok: boolean; stage: number; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '查阅准仙帝档案', now);
+  if (!writeGate.allowed) {
+    return { ok: false, stage: 0, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, stage: 0, message: '请先启用 Mod。' };
   }
@@ -999,6 +1048,10 @@ export function observeAboveHeavensChannel(
   pressureEncounter?: AuraPressureEncounter;
   message: string;
 } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '观测上苍通道', now);
+  if (!writeGate.allowed) {
+    return { ok: false, aboveHeavensCoordsFound: false, aboveHeavensSealed: true, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, aboveHeavensCoordsFound: false, aboveHeavensSealed: true, message: '请先启用 Mod。' };
   }
@@ -1079,6 +1132,10 @@ export function advanceVol10Chapter(
   state: GameState,
   now = Date.now()
 ): { ok: boolean; chapter: Vol10ChapterId; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '推进第十卷章节', now);
+  if (!writeGate.allowed) {
+    return { ok: false, chapter: 1, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, chapter: 1, message: '请先启用 Mod。' };
   }
@@ -1136,6 +1193,10 @@ export function runVol10Trial(
   safeRetreat: boolean;
   message: string;
 } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '挑战第十卷试炼', now);
+  if (!writeGate.allowed) {
+    return { ok: false, won: false, trialId, styleUsed: 'standard', safeRetreat: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, won: false, trialId, styleUsed: 'sword', safeRetreat: false, message: '请先启用 Mod。' };
   }
@@ -1196,6 +1257,10 @@ export function purchaseVol10ShopItem(
   shopItemId: string,
   now = Date.now()
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '购买第十卷秘库物品', now);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, message: '请先启用 Mod。' };
   }

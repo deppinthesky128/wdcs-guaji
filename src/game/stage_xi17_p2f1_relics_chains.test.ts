@@ -96,7 +96,7 @@ afterEach(() => {
 });
 
 function createF1ReadyState(name = '器物典藏行者'): GameState {
-  const state = createInitialGameState(name, 1_770_000_000_000);
+  const state = createInitialGameState(name, { now: 1_770_000_000_000 });
   state.stage = 'immortal';
   state.realmIndex = 29;
   state.cultivationXp = 1e20;
@@ -409,8 +409,8 @@ describe('Stage XI-17-P2-F1: 54 Era Relics, 16 Special Explorations & 8 Cross-Ma
       assert.equal(loaded.state.ultimateAncientLand?.aboveHeavensSealed, true);
     }
 
-    const token = exportEncryptedSave(state);
-    const wdcsParsed = importEncryptedSave(token);
+    const token = exportEncryptedSave(state, Date.now());
+    const wdcsParsed = importEncryptedSave(token, Date.now());
     assert.equal(wdcsParsed.ok, true);
     if (wdcsParsed.ok) {
       assert.equal(Object.keys(wdcsParsed.state.aboveHeavens?.xiEraRelics ?? {}).length, 54);
@@ -424,7 +424,7 @@ describe('Stage XI-17-P2-F1: 54 Era Relics, 16 Special Explorations & 8 Cross-Ma
     delete legacy.aboveHeavens!.xiCrossMapChains;
     delete legacy.aboveHeavens!.xiCollectionAchievements;
     assert.equal(toggleModPack(legacy, 'perfect_zhetian', false, { bypassRealmLock: true }).ok, true);
-    const parsedLegacy = parseSaveJson(JSON.stringify(legacy));
+    const parsedLegacy = parseSaveJson(JSON.stringify(legacy), Date.now());
     assert.ok(parsedLegacy);
     parsedLegacy.modSaves.perfect_zhetian = migrateModSaveBucket(parsedLegacy.modSaves.perfect_zhetian!);
     migrateGameStateModSchema(parsedLegacy);

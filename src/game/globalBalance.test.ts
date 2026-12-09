@@ -114,8 +114,8 @@ test('Group A Test 2: Elite & Boss Respawn Cooldowns extended via getEffectiveRe
   assert.ok(getEffectiveRespawnSec(endgameBoss) > endgameBoss.respawnSec!, 'Endgame boss effective respawn extended');
 
   // Game speed acceleration: 10x speed drains bossRespawns 10x faster than 1x
-  const state1x = createInitialGameState('速测1X', 1000);
-  const state10x = createInitialGameState('速测10X', 1000);
+  const state1x = createInitialGameState('速测1X', { now: 1000 });
+  const state10x = createInitialGameState('速测10X', { now: 1000 });
   state1x.settings.gameSpeed = 1;
   state10x.settings.gameSpeed = 10;
   const baseNow = Date.now();
@@ -123,8 +123,8 @@ test('Group A Test 2: Elite & Boss Respawn Cooldowns extended via getEffectiveRe
   state1x.bossRespawns = { [elite.id]: targetRespawnAt };
   state10x.bossRespawns = { [elite.id]: targetRespawnAt };
 
-  advanceGame(state1x, 0.5, 1, FIXED_RNG);
-  advanceGame(state10x, 0.5, 10, FIXED_RNG);
+  advanceGame(state1x, 0.5, { now: Date.now(), speedMultiplier: 1, rng: FIXED_RNG });
+  advanceGame(state10x, 0.5, { now: Date.now(), speedMultiplier: 10, rng: FIXED_RNG });
 
   const delta1x = targetRespawnAt - state1x.bossRespawns[elite.id];
   const delta10x = targetRespawnAt - state10x.bossRespawns[elite.id];
@@ -132,12 +132,12 @@ test('Group A Test 2: Elite & Boss Respawn Cooldowns extended via getEffectiveRe
   assert.equal(delta10x, 4500, 'At 10x speed, 0.5 real second subtracts 4.5s extra (+0.5s wall-clock = 10x)');
 
   // After 34 real seconds (68 * 0.5s) of advanceGame at 10x, a 300s respawn finishes (> 300s drained)
-  const sFast = createInitialGameState('十倍重生', 1000);
+  const sFast = createInitialGameState('十倍重生', { now: 1000 });
   sFast.settings.gameSpeed = 10;
   const now0 = Date.now();
   sFast.bossRespawns = { [elite.id]: now0 + 300_000 };
   for (let i = 0; i < 68; i++) {
-    advanceGame(sFast, 0.5, 10, FIXED_RNG);
+    advanceGame(sFast, 0.5, { now: Date.now(), speedMultiplier: 10, rng: FIXED_RNG });
   }
   assert.equal(
     checkBossAvailability(sFast, elite, now0 + 34_000).available,
@@ -148,7 +148,7 @@ test('Group A Test 2: Elite & Boss Respawn Cooldowns extended via getEffectiveRe
 
 test('Group A Test 3: Virtual God Realm restVirtualGodSpirit enforces 30-minute (1800s) cooldown', () => {
   assert.equal(VIRTUAL_GOD_REST_COOLDOWN_SEC, 1800);
-  const state = createInitialGameState('虚神试炼者', 1000);
+  const state = createInitialGameState('虚神试炼者', { now: 1000 });
   toggleModPack(state, 'perfect_zhetian', true);
   state.realmIndex = 5;
   enterVirtualGodRealm(state, 10_000);
@@ -187,7 +187,7 @@ test('Group A Test 4: Left Sidebar 8 Later Mod Volumes & World Map Visibility Ga
   const gatedTabs: GatedModVolumeTabId[] = [...GATED_MOD_VOLUME_TABS];
 
   // 1. Mod OFF -> all 8 locked
-  const baseState = createInitialGameState('门禁测试', 1000);
+  const baseState = createInitialGameState('门禁测试', { now: 1000 });
   for (const tab of gatedTabs) {
     assert.equal(isModVolumeMenuUnlocked(baseState, tab), false, `Mod OFF must hide ${tab}`);
   }
@@ -205,42 +205,42 @@ test('Group A Test 4: Left Sidebar 8 Later Mod Volumes & World Map Visibility Ga
   // 3. Each volume unlocks when ANY ONE of its specific non-Mod prerequisites is met
   // upperRealm (4 OR conditions)
   {
-    const s = createInitialGameState('v4', 1000);
+    const s = createInitialGameState('v4', { now: 1000 });
     toggleModPack(s, 'perfect_zhetian', true);
     s.virtualGodRealm!.clearedTrials = ['vgr_trial_arena_1', 'vgr_trial_beast_gauntlet'];
     assert.equal(isModVolumeMenuUnlocked(s, 'upperRealm'), true, 'upperRealm unlocks via >=2 VGR trials');
   }
   // nineHeavens (realm >= 20 OR xiangu/academy)
   {
-    const s = createInitialGameState('v5', 1000);
+    const s = createInitialGameState('v5', { now: 1000 });
     toggleModPack(s, 'perfect_zhetian', true);
     s.realmIndex = 20;
     assert.equal(isModVolumeMenuUnlocked(s, 'nineHeavens'), true, 'nineHeavens unlocks via realm >= 20');
   }
   // exoticRealm (realm >= 21 OR V5 imperial pass/clue)
   {
-    const s = createInitialGameState('v6', 1000);
+    const s = createInitialGameState('v6', { now: 1000 });
     toggleModPack(s, 'perfect_zhetian', true);
     s.lore.plotFlags.push('flag_v5_exotic_history_clue');
     assert.equal(isModVolumeMenuUnlocked(s, 'exoticRealm'), true, 'exoticRealm unlocks via V5 clue');
   }
   // borderWar (realm >= 22 OR V6 crossing OR flag_v7_exotic_war_prelude)
   {
-    const s = createInitialGameState('v7', 1000);
+    const s = createInitialGameState('v7', { now: 1000 });
     toggleModPack(s, 'perfect_zhetian', true);
     s.lore.plotFlags.push('flag_v7_exotic_war_prelude');
     assert.equal(isModVolumeMenuUnlocked(s, 'borderWar'), true, 'borderWar unlocks via V7 prelude flag');
   }
   // immortalDomain (realm >= 22 OR flag_v8_sea_of_realms_prelude)
   {
-    const s = createInitialGameState('v8', 1000);
+    const s = createInitialGameState('v8', { now: 1000 });
     toggleModPack(s, 'perfect_zhetian', true);
     s.lore.plotFlags.push('flag_v8_sea_of_realms_prelude');
     assert.equal(isModVolumeMenuUnlocked(s, 'immortalDomain'), true, 'immortalDomain unlocks via V8 prelude flag');
   }
   // seaOfRealms (flag_v9_sea_of_realms_coords)
   {
-    const s = createInitialGameState('v9', 1000);
+    const s = createInitialGameState('v9', { now: 1000 });
     toggleModPack(s, 'perfect_zhetian', true);
     s.realmIndex = 27; // Realm alone does NOT unlock seaOfRealms without coords!
     assert.equal(isModVolumeMenuUnlocked(s, 'seaOfRealms'), false, 'seaOfRealms requires coords flag');
@@ -249,21 +249,21 @@ test('Group A Test 4: Left Sidebar 8 Later Mod Volumes & World Map Visibility Ga
   }
   // ultimateAncientLand (ANY 1 of 7 dam-crossing prerequisites)
   {
-    const s = createInitialGameState('v10', 1000);
+    const s = createInitialGameState('v10', { now: 1000 });
     toggleModPack(s, 'perfect_zhetian', true);
     s.lore.plotFlags.push('flag_v10_dam_far_side_coords');
     assert.equal(isModVolumeMenuUnlocked(s, 'ultimateAncientLand'), true, 'ultimateAncientLand unlocks via 1/7 dam prereq');
   }
   // aboveHeavens (realm >= 27 OR flag_v11_above_heavens_coords)
   {
-    const s = createInitialGameState('v11', 1000);
+    const s = createInitialGameState('v11', { now: 1000 });
     toggleModPack(s, 'perfect_zhetian', true);
     s.lore.plotFlags.push('flag_v11_above_heavens_coords');
     assert.equal(isModVolumeMenuUnlocked(s, 'aboveHeavens'), true, 'aboveHeavens unlocks via V10 coords');
   }
 
   // 4. World Map visibility hides all un-unlocked maps and maps in locked Mod volumes
-  const mapTestState = createInitialGameState('地图可见', 1000);
+  const mapTestState = createInitialGameState('地图可见', { now: 1000 });
   toggleModPack(mapTestState, 'perfect_zhetian', true);
   assert.equal(isMapVisibleInWorldMap(mapTestState, MAPS.novice_village), true, 'Unlocked starter map visible');
   const lockedVanillaMap = Object.values(MAPS).find((m) => !mapTestState.unlockedMaps.includes(m.id) && !m.modId);
@@ -287,7 +287,7 @@ test('Group A Test 4: Left Sidebar 8 Later Mod Volumes & World Map Visibility Ga
 
 test('Group A Test 5: Title Library System grants 100% equipped bonus + 1/4 (25%) passive bonus per owned title', () => {
   assert.equal(TITLE_PASSIVE_RATIO, 0.25);
-  const state = createInitialGameState('称号宗师', 1000);
+  const state = createInitialGameState('称号宗师', { now: 1000 });
   const baseStats = computeDerivedStats(state);
 
   // Empty title library -> strictly zero bonus
@@ -390,7 +390,7 @@ test('Group B Test 7: Stage C & D R00–R29 Monster Calibration, 2X:5X:50X Ratio
   assert.ok(modMonsters.length >= 380);
 
   // Verify starter & sparring monsters protected in Mod ON
-  const modState = createInitialGameState('梯度测试', 1000);
+  const modState = createInitialGameState('梯度测试', { now: 1000 });
   toggleModPack(modState, 'perfect_zhetian', true);
   assert.equal(getDisplayMonster(modState, 'wild_rabbit')?.hp, 55, 'wild_rabbit must stay gentle');
 
@@ -453,7 +453,7 @@ test('Group B Test 7: Stage C & D R00–R29 Monster Calibration, 2X:5X:50X Ratio
 
 test('Group B Test 8: Stage E 14 Special Bosses Individual Verification & V11-R2 Preservation', () => {
   assert.equal(SPECIAL_BOSS_CALIBRATION_TABLE.length, 14);
-  const modState = createInitialGameState('特殊首领测试', 1000);
+  const modState = createInitialGameState('特殊首领测试', { now: 1000 });
   toggleModPack(modState, 'perfect_zhetian', true);
 
   let appliedCount = 0;
@@ -564,7 +564,7 @@ test('Group B Test 9: Stage F Online vs Offline Combat Parity <= 5% Across Non-V
         targetTier: monster.tier,
         autoContinue: false,
       };
-      const rep = calculateAndApplyOfflineProgress(sOff, sec, FIXED_RNG);
+      const rep = calculateAndApplyOfflineProgress(sOff, sec, { now: Date.now(), rng: FIXED_RNG });
       return Boolean(rep && rep.kills >= 1);
     };
 
@@ -593,7 +593,7 @@ test('Group B Test 9: Stage F Online vs Offline Combat Parity <= 5% Across Non-V
 
 test('Group B Test 10: Vanilla / Mod / V11 Isolation, Canon Locks & Legacy Save Compatibility', () => {
   // 1. Mod OFF returns raw vanilla MONSTERS untouched
-  const state = createInitialGameState('隔离检验', 1000);
+  const state = createInitialGameState('隔离检验', { now: 1000 });
   const vanillaSampleIds = ['wild_rabbit', 'bamboo_wolf', 'bandit_chief', 'exotic_warlord', 'sea_king_remnant'];
   for (const id of vanillaSampleIds) {
     assert.deepEqual(getDisplayMonster(state, id), MONSTERS[id], `Mod OFF ${id} must match vanilla exactly`);
@@ -625,7 +625,7 @@ test('Group B Test 10: Vanilla / Mod / V11 Isolation, Canon Locks & Legacy Save 
   const legacyObj = structuredClone(state) as Record<string, any>;
   if (legacyObj.virtualGodRealm) delete legacyObj.virtualGodRealm.lastRestAt;
   if (legacyObj.combatBuild) delete legacyObj.combatBuild.unlockedTitles;
-  const loaded = parseSaveJson(JSON.stringify(legacyObj));
+  const loaded = parseSaveJson(JSON.stringify(legacyObj), Date.now());
   assert.ok(loaded, 'Legacy save without new optional fields must load cleanly');
   assert.equal(getVirtualGodRestCooldownRemainingSec(loaded, Date.now()), 0);
   assert.equal(computeTitleStatBonuses(loaded).ownedTitles.length, 0);

@@ -1156,7 +1156,7 @@ test('B35-PHASE5: Chronological V2 pipeline (historical-stage18.3) + R23-R29 rea
     const disp = getDisplayMonster(modOnState, v11.id);
     assert.ok(disp && disp.hp === v11.hp && disp.atk === v11.atk && disp.def === v11.def);
   }
-  const modOffState = createInitialGameState('VanillaOnly', 1_700_000_000_000);
+  const modOffState = createInitialGameState('VanillaOnly', { now: 1_700_000_000_000 });
   toggleModPack(modOffState, 'perfect_zhetian', false);
   assert.equal(isModEnabled(modOffState, 'perfect_zhetian'), false);
 
@@ -1219,7 +1219,7 @@ test('B35-PHASE6: Combined Online vs Offline 7-metric parity (regular, catchup, 
 
     // Run offline first so we match exact kill count online on repeatable wild_rabbit
     assert.equal(startCombatActivity(sOff, mob.mapId, sc.monsterId, !sc.isTimedBoss).ok, true);
-    const offRep = calculateAndApplyOfflineProgress(sOff, sc.isTimedBoss ? 60 : 30, createSeededRng(101));
+    const offRep = calculateAndApplyOfflineProgress(sOff, sc.isTimedBoss ? 60 : 30, { now: Date.now(), rng: createSeededRng(101) });
     assert.ok(offRep && offRep.kills >= 1, `Offline failed kills for ${sc.caseId}`);
 
     assert.equal(startCombatActivity(sOn, mob.mapId, sc.monsterId, !sc.isTimedBoss).ok, true);
@@ -1296,14 +1296,14 @@ test('B35-PHASE7: 12 save compatibility scenarios, WDCS1 encryption & Mod/Vanill
   const ls = ensureMockLocalStorage();
   try {
     // 1. Vanilla legacy pre-BigInt save (Mod OFF)
-    const s1 = createInitialGameState('S1_Vanilla', 1_700_000_000_000);
+    const s1 = createInitialGameState('S1_Vanilla', { now: 1_700_000_000_000 });
     toggleModPack(s1, 'perfect_zhetian', false);
     s1.level = 60;
     const raw1 = JSON.parse(serializeGameStateToJson(s1));
     delete raw1.petXpFormatVersion;
     raw1.pets.owned = { pet_bamboo_hound: { id: 'pet_bamboo_hound', level: 40, xp: 12345, stageTier: 1 } };
     raw1.pets.activePetId = 'pet_bamboo_hound';
-    const p1 = parseSaveJson(JSON.stringify(raw1))!;
+    const p1 = parseSaveJson(JSON.stringify(raw1), Date.now())!;
     assert.ok(p1);
     assert.equal(isModEnabled(p1, 'perfect_zhetian'), false);
     assert.equal(p1.pets.owned.pet_bamboo_hound.level, 40);
@@ -1312,7 +1312,7 @@ test('B35-PHASE7: 12 save compatibility scenarios, WDCS1 encryption & Mod/Vanill
     // 2. B-3-1 Number -> BigInt migration save (conserves exact total XP across Lv.40 -> Lv.60 catch-up!)
     const raw2 = JSON.parse(JSON.stringify(raw1));
     raw2.pets.owned.pet_bamboo_hound.xp = 9_007_199_254_740_991;
-    const p2 = parseSaveJson(JSON.stringify(raw2))!;
+    const p2 = parseSaveJson(JSON.stringify(raw2), Date.now())!;
     assert.equal(p2.pets.owned.pet_bamboo_hound.level, 60);
     assert.equal(
       getPetCumulativeXpBigInt(p2.pets.owned.pet_bamboo_hound.level) +
@@ -1328,13 +1328,13 @@ test('B35-PHASE7: 12 save compatibility scenarios, WDCS1 encryption & Mod/Vanill
       xp: getPetCumulativeXpBigInt(500).toString(10),
       stageTier: 1,
     };
-    const p3 = parseSaveJson(JSON.stringify(raw3))!;
+    const p3 = parseSaveJson(JSON.stringify(raw3), Date.now())!;
     assert.ok(p3.pets.owned.pet_flame_qilin.level > 99 && p3.pets.owned.pet_flame_qilin.level <= 5000);
 
     // 4. B-3-3 Model B multi-tier save
     const s4 = makeCleanR29CombatState('S4_ModelB', 3_500_000, 'pet_flame_qilin');
     s4.pets.owned.pet_flame_qilin = { id: 'pet_flame_qilin', level: 2_500_000, xp: 424242n, stageTier: 3 };
-    const p4 = parseSaveJson(serializeGameStateToJson(s4))!;
+    const p4 = parseSaveJson(serializeGameStateToJson(s4), Date.now())!;
     assert.deepEqual(
       computePetBonuses(PETS.pet_flame_qilin, p4.pets.owned.pet_flame_qilin.level, p4.pets.owned.pet_flame_qilin.stageTier),
       computePetBonuses(PETS.pet_flame_qilin, 2_500_000, 3)
@@ -1343,7 +1343,7 @@ test('B35-PHASE7: 12 save compatibility scenarios, WDCS1 encryption & Mod/Vanill
     // 5. B-3-4 Special pet XP post-kill save
     const s5 = makeCleanR29CombatState('S5_SpecSave', 41_700_000, 'pet_flame_qilin');
     grantActivePetXpFromKill(s5, MONSTERS.special_boss_copper_coffin_lord, MONSTERS.special_boss_copper_coffin_lord.xpReward, 1);
-    const p5 = parseSaveJson(serializeGameStateToJson(s5))!;
+    const p5 = parseSaveJson(serializeGameStateToJson(s5), Date.now())!;
     assert.equal(
       getPetCumulativeXpBigInt(p5.pets.owned.pet_flame_qilin.level) + getPetXpBigInt(p5.pets.owned.pet_flame_qilin),
       125000000000000000000n
@@ -1352,7 +1352,7 @@ test('B35-PHASE7: 12 save compatibility scenarios, WDCS1 encryption & Mod/Vanill
     // 6. WDCS1 encrypted save round-trip
     const cipher = encryptSavePayload(serializeGameStateToJson(s5));
     assert.ok(cipher.startsWith(SAVE_CIPHER_PREFIX));
-    const decRes = importEncryptedSave(cipher);
+    const decRes = importEncryptedSave(cipher, Date.now());
     assert.equal(decRes.ok, true);
     if (decRes.ok) {
       assert.equal(decRes.state.pets.owned.pet_flame_qilin.level, s5.pets.owned.pet_flame_qilin.level);
@@ -1364,7 +1364,7 @@ test('B35-PHASE7: 12 save compatibility scenarios, WDCS1 encryption & Mod/Vanill
     const expLv = s5.pets.owned.pet_flame_qilin.level;
     const expRem = getPetXpBigInt(s5.pets.owned.pet_flame_qilin);
     for (let i = 0; i < 3; i++) {
-      const parsed = parseSaveJson(cur)!;
+      const parsed = parseSaveJson(cur, Date.now())!;
       assert.ok(parsed);
       assert.equal(parsed.pets.owned.pet_flame_qilin.level, expLv);
       assert.equal(getPetXpBigInt(parsed.pets.owned.pet_flame_qilin), expRem);
@@ -1375,24 +1375,24 @@ test('B35-PHASE7: 12 save compatibility scenarios, WDCS1 encryption & Mod/Vanill
     const raw9 = JSON.parse(serializeGameStateToJson(s5));
     raw9.pets.owned.pet_fake_dragon = { id: 'pet_fake_dragon', level: 10, xp: '500', stageTier: 1 };
     raw9.pets.activePetId = 'pet_fake_dragon';
-    const p9 = parseSaveJson(JSON.stringify(raw9))!;
+    const p9 = parseSaveJson(JSON.stringify(raw9), Date.now())!;
     assert.equal(p9.pets.owned.pet_fake_dragon, undefined);
     assert.equal(p9.pets.activePetId, null);
 
     // 11. Over-limit pet XP save fail-closed rejection (localStorage preserves prior valid save!)
-    assert.equal(trySaveGameToStorage(s5).ok, true);
+    assert.equal(trySaveGameToStorage(s5, { now: Date.now() }).ok, true);
     const prevSavedCipher = ls.store.values().next().value;
     const sOver = makeCleanR29CombatState('S11_Over', 41_700_000, 'pet_flame_qilin');
     (sOver.pets.owned.pet_flame_qilin as { xp: unknown }).xp = MAX_PET_XP_BIGINT + 1n;
-    const overSaveRes = trySaveGameToStorage(sOver);
+    const overSaveRes = trySaveGameToStorage(sOver, { now: Date.now() });
     assert.equal(overSaveRes.ok, false);
     assert.equal(ls.store.values().next().value, prevSavedCipher, 'Failed save must never corrupt existing localStorage save');
 
     // 12. Mod ON -> Mod OFF freeze isolation: Mod OFF yields vanilla maps/monsters cleanly
-    const s12 = createInitialGameState('S12_ModToggle', 1_700_000_000_000);
+    const s12 = createInitialGameState('S12_ModToggle', { now: 1_700_000_000_000 });
     toggleModPack(s12, 'perfect_zhetian', true);
     toggleModPack(s12, 'perfect_zhetian', false);
-    const p12 = parseSaveJson(serializeGameStateToJson(s12))!;
+    const p12 = parseSaveJson(serializeGameStateToJson(s12), Date.now())!;
     assert.equal(isModEnabled(p12, 'perfect_zhetian'), false);
     assert.equal(MOD_PACKS.perfect_zhetian.id, 'perfect_zhetian');
 

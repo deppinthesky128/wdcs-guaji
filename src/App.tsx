@@ -150,6 +150,7 @@ import {
   ActiveSlotSessionContext,
   createInitialGameState,
   createNewSaveInSlot,
+  exportEncryptedSave,
   getSaveSlotIndex,
   GuardedSaveResult,
   guardedSaveGameToSlot,
@@ -159,6 +160,7 @@ import {
   listSaveSlots,
   loadSaveSlot,
   performProtectedSlotResetTransaction,
+  recoverSaveSlotBackupIntoEmptySlot,
   recoverSaveSlotFromBackup,
   ResetTransactionMode,
   SaveLoadStatus,
@@ -315,6 +317,8 @@ import {
   attemptV12R29InternalBreakthrough,
   advanceV12ResearchTrack,
   canTravelVolume12Map,
+  checkGlobalSaveWriteAccess,
+  ensureV12BadEndingAuthorityNormalized,
   enterVolume12,
   getEffectiveRealmDisplay,
   purifyV12CorruptionSafely,
@@ -459,7 +463,10 @@ export default function App() {
     slot1Inspection.status === 'DECRYPT_FAILED' ||
     slot1Inspection.status === 'UNSUPPORTED_VERSION' ||
     slot1Inspection.status === 'MIGRATION_FAILED' ||
-    slot1Inspection.status === 'RECOVERY_REQUIRED';
+    slot1Inspection.status === 'RECOVERY_REQUIRED' ||
+    slot1Inspection.status === 'TERMINAL_LOCKED_WITH_STATE' ||
+    slot1Inspection.status === 'TERMINAL_LOCKED_NO_RECOVERABLE_STATE' ||
+    slot1Inspection.status === 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE';
 
   const autostartPlaying = autostart && !slot1IsAbnormal;
 
@@ -470,7 +477,7 @@ export default function App() {
     if (slot1Inspection.status === 'VALID' && slot1Inspection.state) {
       return structuredClone(slot1Inspection.state);
     }
-    return createInitialGameState('无名少侠');
+    return createInitialGameState('无名少侠', { now: Date.now() });
   });
 
   const initialActiveSlot: SaveSlotId | null = autostartPlaying ? 'slot_1' : null;
@@ -565,6 +572,12 @@ export default function App() {
   const resetInFlightRef = useRef<boolean>(false);
   const lastSaveWarnAtRef = useRef<number>(0);
   const hiddenAtRef = useRef<number | null>(null);
+  const [terminalPersistStatus, setTerminalPersistStatus] = useState<{
+    slotId: SaveSlotId | null;
+    saveId: string;
+    persisted: boolean;
+    errorReason?: string;
+  } | null>(null);
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
@@ -580,6 +593,7 @@ export default function App() {
       options?: {
         syncReactState?: boolean;
         capturedSession?: ActiveSlotSessionContext | null;
+        now?: number;
       }
     ): GuardedSaveResult => {
       if (resetInFlightRef.current) {
@@ -618,6 +632,7 @@ export default function App() {
         expectedSaveId: expectedSaveIdRef.current ?? '',
         sessionEpoch: currentEpoch,
       };
+      const writeNow = options?.now ?? Date.now();
 
       const res = guardedSaveGameToSlot(targetSlotId, st, {
         loadStatus: saveLoadStatusRef.current,
@@ -628,8 +643,10 @@ export default function App() {
         slotId: targetSlotId,
         capturedSession: sessionToCheck,
         enforceActiveSession: true,
+        now: writeNow,
       });
       if (res.ok) {
+        const postAuth = ensureV12BadEndingAuthorityNormalized(structuredClone(st), writeNow);
         if (
           activeSlotIdRef.current === targetSlotId &&
           sessionEpochRef.current === currentEpoch &&
@@ -640,7 +657,15 @@ export default function App() {
             saveId: st.saveId,
             lastSavedAt: res.updatedLastSavedAt,
           };
-          if (options?.syncReactState !== false) {
+          if (postAuth.lockedByBadEnding) {
+            saveLoadStatusRef.current = 'TERMINAL_LOCKED_WITH_STATE';
+            setSaveLoadStatus('TERMINAL_LOCKED_WITH_STATE');
+            setTerminalPersistStatus({
+              slotId: targetSlotId,
+              saveId: st.saveId,
+              persisted: true,
+            });
+          } else if (options?.syncReactState !== false) {
             if (latestStateRef.current.saveId === st.saveId) {
               latestStateRef.current = {
                 ...latestStateRef.current,
@@ -659,9 +684,8 @@ export default function App() {
           }
         }
       } else if (!res.blockedByGuard && options?.syncReactState !== false) {
-        const now = Date.now();
-        if (now - lastSaveWarnAtRef.current >= 30_000) {
-          lastSaveWarnAtRef.current = now;
+        if (writeNow - lastSaveWarnAtRef.current >= 30_000) {
+          lastSaveWarnAtRef.current = writeNow;
           showToast('本地存档写入失败（可能浏览器空间不足或处于无痕模式），请及时导出加密存档备份。');
         }
       }
@@ -690,9 +714,22 @@ export default function App() {
   const latestStateRef = useRef(gameState);
   latestStateRef.current = gameState;
 
-  // R2-02 (R1-ISSUE-03): Pure synchronous mutation outside any React state updater
+  // R2-02 (R1-ISSUE-03) + 3A4-1 Two-Stage Global Read-Only Gate:
+  // Stage A checks committed/authoritative read-only status BEFORE mutation;
+  // Stage B commits first-time online-100 terminal transitions and forces persistence.
   const applyStateAction = useCallback(
     (fn: (draft: GameState) => boolean | void, options?: { persist?: boolean }): boolean => {
+      const actionNow = Date.now();
+      const preGate = checkGlobalSaveWriteAccess(
+        latestStateRef.current,
+        actionNow,
+        '修改游戏进度'
+      );
+      if (!preGate.allowed) {
+        showToast(preGate.reason ?? '当前存档已进入全局只读状态，禁止修改进度。');
+        return false;
+      }
+
       const next = structuredClone(latestStateRef.current);
       if (
         lastConfirmedSaveRef.current &&
@@ -703,10 +740,50 @@ export default function App() {
         next.lastSavedAt = lastConfirmedSaveRef.current.lastSavedAt;
       }
       const resFlag = fn(next);
+
+      const postAuth = ensureV12BadEndingAuthorityNormalized(next, actionNow);
+      if (postAuth.status === 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE') {
+        latestStateRef.current = next;
+        setGameState(next);
+        showToast(
+          postAuth.isolationReason ?? '第十二卷终局证据冲突或不可验证，已进入只读隔离态。'
+        );
+        return false;
+      }
+
+      if (postAuth.lockedByBadEnding) {
+        syncLeaderboardPeakCombatPower(next, actionNow);
+        const saveRes = persistIfFormal(next, { syncReactState: false, now: actionNow });
+        if (saveRes.ok) {
+          next.lastSavedAt = saveRes.updatedLastSavedAt;
+          saveLoadStatusRef.current = 'TERMINAL_LOCKED_WITH_STATE';
+          setSaveLoadStatus('TERMINAL_LOCKED_WITH_STATE');
+          setTerminalPersistStatus({
+            slotId: activeSlotIdRef.current,
+            saveId: next.saveId,
+            persisted: true,
+          });
+        } else {
+          setTerminalPersistStatus({
+            slotId: activeSlotIdRef.current,
+            saveId: next.saveId,
+            persisted: false,
+            errorReason: saveRes.reason,
+          });
+          showToast(
+            `已触发【永寂堕化】全局只读终局态，但本地存档持久化失败（${saveRes.reason ?? '未知错误'}），请立即重试或紧急导出备份！`
+          );
+        }
+        latestStateRef.current = next;
+        setGameState(next);
+        refreshSlotsSnapshot();
+        return true;
+      }
+
       if (resFlag === false) return false;
-      syncLeaderboardPeakCombatPower(next);
+      syncLeaderboardPeakCombatPower(next, actionNow);
       if (options?.persist) {
-        const saveRes = persistIfFormal(next, { syncReactState: false });
+        const saveRes = persistIfFormal(next, { syncReactState: false, now: actionNow });
         if (saveRes.ok) {
           next.lastSavedAt = saveRes.updatedLastSavedAt;
           if (saveLoadStatusRef.current === 'NEW_INITIALIZED') {
@@ -719,7 +796,7 @@ export default function App() {
       setGameState(next);
       return true;
     },
-    [persistIfFormal]
+    [persistIfFormal, refreshSlotsSnapshot, showToast]
   );
 
   // Helper to apply mutation cleanly to GameState without impure React updaters
@@ -747,12 +824,17 @@ export default function App() {
       };
       const elapsed = pendingOfflineSecRef.current;
       pendingOfflineSecRef.current = 0;
+      const offlineNow = Date.now();
+      if (!checkGlobalSaveWriteAccess(latestStateRef.current, offlineNow, '离线收益结算').allowed) {
+        return;
+      }
       const next = structuredClone(latestStateRef.current);
       if (next.saveId !== capturedSession.expectedSaveId) return;
-      const report = calculateAndApplyOfflineProgress(next, elapsed);
+      const report = calculateAndApplyOfflineProgress(next, elapsed, { now: offlineNow });
       const saveRes = persistIfFormal(next, {
         syncReactState: false,
         capturedSession,
+        now: offlineNow,
       });
       if (
         activeSlotIdRef.current !== capturedSession.slotId ||
@@ -790,6 +872,10 @@ export default function App() {
       ) {
         return;
       }
+      const frameWallNow = Date.now();
+      if (!checkGlobalSaveWriteAccess(latestStateRef.current, frameWallNow, '自动修行循环').allowed) {
+        return;
+      }
       const now = performance.now();
       const dt = Math.min((now - lastTime) / 1000, 0.5);
       lastTime = now;
@@ -804,17 +890,54 @@ export default function App() {
         next.lastSavedAt = lastConfirmedSaveRef.current.lastSavedAt;
       }
       const speed = next.settings.gameSpeed ?? 1;
-      const ev = advanceGame(next, dt, speed);
+      const ev = advanceGame(next, dt, { now: frameWallNow, speedMultiplier: speed });
       if (ev.killed) soundEngine.playKill();
       else if (ev.playerHit) soundEngine.playHit();
       else if (ev.crafted) soundEngine.playCraft();
       else if (ev.gathered) soundEngine.playGather();
+
+      const postAuth = ensureV12BadEndingAuthorityNormalized(next, frameWallNow);
+      if (ev.terminalTriggered || postAuth.lockedByBadEnding) {
+        const saveRes = persistIfFormal(next, { syncReactState: false, now: frameWallNow });
+        if (saveRes.ok) {
+          next.lastSavedAt = saveRes.updatedLastSavedAt;
+          saveLoadStatusRef.current = 'TERMINAL_LOCKED_WITH_STATE';
+          setSaveLoadStatus('TERMINAL_LOCKED_WITH_STATE');
+          setTerminalPersistStatus({
+            slotId: capturedSlotId,
+            saveId: next.saveId,
+            persisted: true,
+          });
+        } else {
+          setTerminalPersistStatus({
+            slotId: capturedSlotId,
+            saveId: next.saveId,
+            persisted: false,
+            errorReason: saveRes.reason,
+          });
+          showToast(
+            `在线侵蚀达 100 触发不可逆坏结局，但终局持久化失败（${saveRes.reason ?? '未知错误'}），已冻结进度，请重试保存或导出存档！`
+          );
+        }
+        latestStateRef.current = next;
+        setGameState(next);
+        refreshSlotsSnapshot();
+        return;
+      }
+
+      if (postAuth.status === 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE') {
+        latestStateRef.current = next;
+        setGameState(next);
+        refreshSlotsSnapshot();
+        return;
+      }
+
       latestStateRef.current = next;
       setGameState(next);
     }, 100);
 
     return () => window.clearInterval(timer);
-  }, [shellState, activeSlotId]);
+  }, [shellState, activeSlotId, persistIfFormal, refreshSlotsSnapshot, showToast]);
 
   // Auto-save every 10 seconds, on page hide, and settle background tab offline progress on return (strictly bound to captured slot session)
   useEffect(() => {
@@ -826,9 +949,11 @@ export default function App() {
     };
 
     const saveInterval = window.setInterval(() => {
+      const saveNow = Date.now();
       persistIfFormal(latestStateRef.current, {
         syncReactState: true,
         capturedSession,
+        now: saveNow,
       });
     }, 10000);
 
@@ -836,6 +961,7 @@ export default function App() {
       persistIfFormal(latestStateRef.current, {
         syncReactState: false,
         capturedSession,
+        now: Date.now(),
       });
     };
 
@@ -843,6 +969,7 @@ export default function App() {
       persistIfFormal(latestStateRef.current, {
         syncReactState: false,
         capturedSession,
+        now: Date.now(),
       });
     };
 
@@ -853,22 +980,28 @@ export default function App() {
       ) {
         return;
       }
+      const visNow = Date.now();
       if (document.hidden) {
-        hiddenAtRef.current = Date.now();
+        hiddenAtRef.current = visNow;
         persistIfFormal(latestStateRef.current, {
           syncReactState: true,
           capturedSession,
+          now: visNow,
         });
       } else if (hiddenAtRef.current !== null) {
-        const elapsedSec = Math.max(0, Math.floor((Date.now() - hiddenAtRef.current) / 1000));
+        const elapsedSec = Math.max(0, Math.floor((visNow - hiddenAtRef.current) / 1000));
         hiddenAtRef.current = null;
         if (elapsedSec >= 10) {
+          if (!checkGlobalSaveWriteAccess(latestStateRef.current, visNow, '切回离线结算').allowed) {
+            return;
+          }
           const next = structuredClone(latestStateRef.current);
           if (next.saveId !== capturedSession.expectedSaveId) return;
-          const report = calculateAndApplyOfflineProgress(next, elapsedSec);
+          const report = calculateAndApplyOfflineProgress(next, elapsedSec, { now: visNow });
           const saveRes = persistIfFormal(next, {
             syncReactState: false,
             capturedSession,
+            now: visNow,
           });
           if (
             activeSlotIdRef.current !== capturedSession.slotId ||
@@ -945,18 +1078,21 @@ export default function App() {
       expectedSaveIdRef.current = state.saveId;
       setExpectedSaveId(state.saveId);
       lastConfirmedSaveRef.current =
-        status === 'VALID'
+        status === 'VALID' || status === 'TERMINAL_LOCKED_WITH_STATE'
           ? { slotId, saveId: state.saveId, lastSavedAt: state.lastSavedAt }
           : null;
       isSandboxRef.current = false;
       setIsSandboxMode(false);
       sandboxOriginSaveIdRef.current = null;
       sandboxOriginSlotIdRef.current = null;
-      pendingOfflineSecRef.current = elapsedSec;
+      pendingOfflineSecRef.current = status === 'TERMINAL_LOCKED_WITH_STATE' ? 0 : elapsedSec;
       hiddenAtRef.current = null;
       setOfflineReport(null);
       setBreakthroughInfo(null);
       setAuraPressure(null);
+      if (status !== 'TERMINAL_LOCKED_WITH_STATE') {
+        setTerminalPersistStatus(null);
+      }
       setActiveSlotSession({
         slotId,
         expectedSaveId: state.saveId,
@@ -983,6 +1119,7 @@ export default function App() {
     setOfflineReport(null);
     setBreakthroughInfo(null);
     setAuraPressure(null);
+    setTerminalPersistStatus(null);
   }, []);
 
   // Title Screen handlers (Slot-scoped Protect-Before-Replace & Read-Only Load)
@@ -1000,12 +1137,14 @@ export default function App() {
       }
       resetInFlightRef.current = true;
       try {
+        const txNow = Date.now();
         const txRes =
           mode === 'start_new'
-            ? createNewSaveInSlot(slotId, { playerName: name })
+            ? createNewSaveInSlot(slotId, { playerName: name, now: txNow })
             : performProtectedSlotResetTransaction(slotId, {
                 newPlayerName: name,
                 mode,
+                now: txNow,
               });
         if (!txRes.ok) {
           const msg = `重开/建档失败（原存档已受保护未丢失）：${txRes.reason}`;
@@ -1044,6 +1183,19 @@ export default function App() {
       showToast(loaded.reason);
       return { ok: false, message: loaded.reason };
     }
+    if (loaded.kind === 'TERMINAL_LOCKED_WITH_STATE') {
+      activateSlotSession(slotId, loaded.state, 'TERMINAL_LOCKED_WITH_STATE', 0);
+      setTerminalPersistStatus({
+        slotId,
+        saveId: loaded.state.saveId,
+        persisted: loaded.terminalPersisted,
+      });
+      setActiveTab('home');
+      setShellState('playing');
+      showToast('已进入第十二卷坏结局全局只读浏览模式：仅支持查看与导出，不可推进进度。');
+      soundEngine.playClick();
+      return { ok: true };
+    }
     activateSlotSession(slotId, loaded.state, 'VALID', loaded.elapsedSec);
     setActiveTab('home');
     setShellState('playing');
@@ -1069,6 +1221,21 @@ export default function App() {
     return { ok: true, message: res.message };
   };
 
+  const handleRecoverSlotBackupToEmptySlot = (
+    srcSlotId: SaveSlotId,
+    targetEmptySlotId: SaveSlotId
+  ): { ok: boolean; message: string } => {
+    const res = recoverSaveSlotBackupIntoEmptySlot(srcSlotId, targetEmptySlotId, Date.now());
+    refreshSlotsSnapshot();
+    if (!res.ok) {
+      showToast(res.reason);
+      return { ok: false, message: res.reason };
+    }
+    setSelectedSlotId(targetEmptySlotId);
+    showToast(res.message);
+    return { ok: true, message: res.message };
+  };
+
   if (shellState === 'title') {
     return (
       <TitleScreen
@@ -1084,6 +1251,7 @@ export default function App() {
         onCreateNewSlot={handleCreateNewSlot}
         onResetSlot={handleResetSlot}
         onRecoverSlotBackup={handleRecoverSlotBackup}
+        onRecoverSlotBackupToEmptySlot={handleRecoverSlotBackupToEmptySlot}
         onOverwriteCorruptedSlot={handleOverwriteCorruptedSlot}
       />
     );
@@ -1415,8 +1583,9 @@ export default function App() {
   };
 
   const handleImportJson = (raw: string): { ok: boolean; message: string } => {
+    const importNow = Date.now();
     if (isSandboxRef.current) {
-      const res = importEncryptedSave(raw);
+      const res = importEncryptedSave(raw, importNow);
       if (!res.ok) {
         return { ok: false, message: res.reason };
       }
@@ -1438,6 +1607,7 @@ export default function App() {
     const res = importEncryptedSaveIntoSlot(targetSlotId, raw, {
       confirmOverwrite: true,
       expectedExistingSaveId: expectedSaveIdRef.current,
+      now: importNow,
     });
     if (!res.ok) {
       return { ok: false, message: res.reason };
@@ -1446,7 +1616,21 @@ export default function App() {
       ...res.state,
       lastSavedAt: res.updatedLastSavedAt,
     };
-    activateSlotSession(targetSlotId, committedState, 'VALID', 0);
+    const importedAuth = ensureV12BadEndingAuthorityNormalized(
+      structuredClone(committedState),
+      importNow
+    );
+    const importedStatus: SaveLoadStatus = importedAuth.lockedByBadEnding
+      ? 'TERMINAL_LOCKED_WITH_STATE'
+      : 'VALID';
+    activateSlotSession(targetSlotId, committedState, importedStatus, 0);
+    if (importedAuth.lockedByBadEnding) {
+      setTerminalPersistStatus({
+        slotId: targetSlotId,
+        saveId: committedState.saveId,
+        persisted: true,
+      });
+    }
     refreshSlotsSnapshot();
     if (!isModEnabled(committedState, 'perfect_zhetian') && MOD_ONLY_TABS.has(activeTab)) {
       setActiveTab('home');
@@ -1456,7 +1640,7 @@ export default function App() {
       ok: true,
       message: `成功导入加密存档至【存档槽位 ${slotNum}】：【${committedState.playerName}】${
         res.reassignedSaveId ? '（已为目标槽位分配独立 saveId）' : ''
-      }！`,
+      }${importedAuth.lockedByBadEnding ? '（含有效坏结局终局锁，已以只读模式载入）' : ''}！`,
     };
   };
 
@@ -1464,7 +1648,7 @@ export default function App() {
     applyStateAction(
       (next) => {
         if (!next.offlineDemoUnlocked) return false;
-        const report = calculateAndApplyOfflineProgress(next, seconds);
+        const report = calculateAndApplyOfflineProgress(next, seconds, { now: Date.now() });
         if (report) setOfflineReport(report);
       },
       { persist: true }
@@ -1654,6 +1838,17 @@ export default function App() {
   };
 
   const handleImportDaoPreset = (code: string): { ok: boolean; message: string } => {
+    const actionNow = Date.now();
+    const writeGate = checkGlobalSaveWriteAccess(
+      latestStateRef.current,
+      actionNow,
+      '导入道树预设'
+    );
+    if (!writeGate.allowed) {
+      const msg = writeGate.reason ?? '当前存档已进入全局只读状态，禁止导入修改。';
+      showToast(msg);
+      return { ok: false, message: msg };
+    }
     const next = structuredClone(latestStateRef.current);
     const res = importDaoTreePresetCode(next, code);
     showToast(res.message);
@@ -2080,12 +2275,23 @@ export default function App() {
   };
 
   const handleRedeemCdk = (rawCode: string): { ok: boolean; message: string } => {
+    const actionNow = Date.now();
+    const writeGate = checkGlobalSaveWriteAccess(
+      latestStateRef.current,
+      actionNow,
+      '兑换CDK礼包'
+    );
+    if (!writeGate.allowed) {
+      const msg = writeGate.reason ?? '当前存档已进入全局只读状态，禁止兑换修改。';
+      showToast(msg);
+      return { ok: false, message: msg };
+    }
     const next = structuredClone(latestStateRef.current);
     const res = redeemCdkCode(next, rawCode);
     if (res.ok) {
       latestStateRef.current = next;
       setGameState(next);
-      persistIfFormal(next);
+      persistIfFormal(next, { now: actionNow });
       soundEngine.playBreakthrough();
       showToast(res.message);
     } else {
@@ -2096,6 +2302,16 @@ export default function App() {
 
   const handleEnterSandbox = () => {
     if (isSandboxMode) return;
+    const actionNow = Date.now();
+    const writeGate = checkGlobalSaveWriteAccess(
+      latestStateRef.current,
+      actionNow,
+      '进入调试沙盒'
+    );
+    if (!writeGate.allowed) {
+      showToast(writeGate.reason ?? '当前存档已进入全局只读终局态，禁止启用沙盒修改。');
+      return;
+    }
     const targetSlotId = activeSlotIdRef.current;
     if (!targetSlotId) {
       showToast('进入沙盒失败：当前未绑定有效存档槽位。');
@@ -2120,15 +2336,24 @@ export default function App() {
   };
 
   const handleExitSandbox = () => {
+    const exitNow = Date.now();
     const targetSlotId = sandboxOriginSlotIdRef.current ?? activeSlotIdRef.current;
     const targetSaveId = sandboxOriginSaveIdRef.current ?? expectedSaveIdRef.current ?? undefined;
-    const restored = targetSlotId ? restoreSlotSandboxBackup(targetSlotId, targetSaveId) : null;
+    const restored = targetSlotId
+      ? restoreSlotSandboxBackup(targetSlotId, targetSaveId, exitNow)
+      : null;
     sandboxOriginSlotIdRef.current = null;
     sandboxOriginSaveIdRef.current = null;
     isSandboxRef.current = false;
     setIsSandboxMode(false);
     if (restored && targetSlotId) {
-      activateSlotSession(targetSlotId, restored, 'VALID', 0);
+      const auth = ensureV12BadEndingAuthorityNormalized(structuredClone(restored), exitNow);
+      activateSlotSession(
+        targetSlotId,
+        restored,
+        auth.lockedByBadEnding ? 'TERMINAL_LOCKED_WITH_STATE' : 'VALID',
+        0
+      );
       showToast(`已退出沙盒并无损恢复【存档 ${getSaveSlotIndex(targetSlotId)}】正式存档！`);
     } else {
       showToast('已退出沙盒模式。');
@@ -3104,6 +3329,120 @@ export default function App() {
 
       {/* Center Primary Workspace */}
       <main className="flex-1 min-w-0 lg:h-full lg:overflow-y-auto px-4 sm:px-6 lg:px-8 py-5 pb-20 lg:pb-8">
+        {terminalPersistStatus && !terminalPersistStatus.persisted && (
+          <div
+            data-testid="terminal-persist-failure-banner"
+            className="mb-4 p-3.5 bg-[#321214] border border-[#E06C6C]/80 text-xs text-[#FFD6D6] rounded-xs space-y-2"
+          >
+            <div className="font-semibold text-[#FFEBEB]">
+              【终局持久化失败警告】已触发第十二卷【永寂堕化】并冻结内存全局只读，但本地存储写入失败（{terminalPersistStatus.errorReason ?? '存储不可写'}）
+            </div>
+            <p className="text-[#F4BDBD]">
+              在成功落盘或导出前请勿直接关闭页面！游戏进度推进已停止，您可以立即重试写入终局锁，或紧急导出当前加密存档：
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                data-testid="retry-terminal-persist-btn"
+                onClick={() => {
+                  const retryNow = Date.now();
+                  const retryRes = persistIfFormal(latestStateRef.current, {
+                    syncReactState: false,
+                    now: retryNow,
+                  });
+                  if (retryRes.ok) {
+                    const committed = {
+                      ...latestStateRef.current,
+                      lastSavedAt: retryRes.updatedLastSavedAt,
+                    };
+                    latestStateRef.current = committed;
+                    setGameState(committed);
+                    saveLoadStatusRef.current = 'TERMINAL_LOCKED_WITH_STATE';
+                    setSaveLoadStatus('TERMINAL_LOCKED_WITH_STATE');
+                    setTerminalPersistStatus({
+                      slotId: activeSlotIdRef.current,
+                      saveId: committed.saveId,
+                      persisted: true,
+                    });
+                    refreshSlotsSnapshot();
+                    showToast('终局锁已成功补写入本地存档槽位！');
+                  } else {
+                    setTerminalPersistStatus((prev) =>
+                      prev ? { ...prev, persisted: false, errorReason: retryRes.reason } : prev
+                    );
+                    showToast(`终局持久化重试仍失败：${retryRes.reason ?? '未知错误'}`);
+                  }
+                }}
+                className="px-3 py-1.5 bg-[#C9A96E] hover:bg-[#D8BC87] text-[#111317] font-semibold rounded-xs cursor-pointer"
+              >
+                立即重试写入终局锁
+              </button>
+              <button
+                type="button"
+                data-testid="emergency-export-terminal-btn"
+                onClick={() => {
+                  try {
+                    const token = exportEncryptedSave(latestStateRef.current, Date.now());
+                    if (navigator.clipboard?.writeText) {
+                      navigator.clipboard.writeText(token).catch(() => {});
+                    }
+                    showToast(`已紧急导出当前加密存档码（${token.length} 字符，已尝试复制至剪贴板）。`);
+                  } catch (err) {
+                    showToast(err instanceof Error ? err.message : '紧急导出失败');
+                  }
+                }}
+                className="px-3 py-1.5 border border-[#FFD6D6]/45 text-[#FFEBEB] rounded-xs cursor-pointer"
+              >
+                紧急导出加密存档
+              </button>
+            </div>
+          </div>
+        )}
+
+        {(saveLoadStatus === 'TERMINAL_LOCKED_WITH_STATE' ||
+          !checkGlobalSaveWriteAccess(
+            gameState,
+            Math.max(
+              gameState.lastSavedAt || 0,
+              gameState.createdAt || 0,
+              gameState.volume12?.badEndingEvidence?.triggeredAt || 0,
+              1
+            ),
+            '界面状态'
+          ).allowed) && (
+          <div
+            data-testid="global-readonly-terminal-banner"
+            className="mb-4 p-3.5 bg-[#261417] border border-[#D46B6B]/65 text-xs text-[#F5C6C6] rounded-xs flex flex-wrap items-center justify-between gap-2"
+          >
+            <div>
+              <strong>当前存档已处于全局只读终局/隔离态</strong> · V1–V12 全部进度推进与奖励结算已锁定停止，可正常查看统计与导出存档，或切换/新建其他独立槽位。
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setActiveTab('settings')}
+                className="px-2.5 py-1 border border-[#C9A96E]/45 text-[#E2C896] rounded-xs cursor-pointer"
+              >
+                前往导出存档
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const prevSlot = activeSlotIdRef.current;
+                  deactivateSlotSession();
+                  refreshSlotsSnapshot();
+                  if (prevSlot) setSelectedSlotId(prevSlot);
+                  setActiveTab('home');
+                  setShellState('title');
+                }}
+                className="px-2.5 py-1 bg-[#C9A96E] text-[#111317] font-semibold rounded-xs cursor-pointer"
+              >
+                切换/新建其他槽位
+              </button>
+            </div>
+          </div>
+        )}
+
         {isSandboxMode && (
           <div className="mb-4 px-4 py-2.5 bg-[#2A191B] border border-[#B84A39]/60 text-xs text-[#F3B5AB] rounded-xs flex flex-wrap items-center justify-between gap-2">
             <span>

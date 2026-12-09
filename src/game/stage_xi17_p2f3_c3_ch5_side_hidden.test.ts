@@ -254,7 +254,7 @@ function renderQuestListHtml(state: GameState): string {
 }
 
 function createC3BaseState(name = '第五篇支线行者', unlockM16 = true): GameState {
-  const state = createInitialGameState(name, 1_773_000_000_000);
+  const state = createInitialGameState(name, { now: 1_773_000_000_000 });
   state.stage = 'immortal';
   state.realmIndex = 29;
   state.cultivationXp = 1e20;
@@ -405,7 +405,7 @@ describe('Stage XI-17-P2-F3-C3: Ch5 6 Side Quests, 7 Hidden Events, and DV35-DV3
     // Fake triggers that MUST NOT add normal rounds
     state.exploration!.secretRealmEncounters['xi_m16_source_echo_land'] = 5;
     assert.equal(canAcceptQuest(state, 'q_v11_s28_final_interrupted_records'), false);
-    calculateAndApplyOfflineProgress(state, 3600, () => 0.5);
+    calculateAndApplyOfflineProgress(state, 3600, { now: Date.now(), rng: () => 0.5 });
     assert.equal(state.aboveHeavens?.xiNormalExplorationRounds?.['xi_m16_source_echo_land'] ?? 0, 0);
     // Check UI renders 2 rounds requirement dynamically
     assert.ok(renderQuestListHtml(state).includes('2 轮'));
@@ -499,7 +499,7 @@ describe('Stage XI-17-P2-F3-C3: Ch5 6 Side Quests, 7 Hidden Events, and DV35-DV3
 
       const talkIdx = state.quests[sq.questId].progress.length - 1;
       assert.equal(state.quests[sq.questId].progress[talkIdx], 0);
-      calculateAndApplyOfflineProgress(state, 3600, () => 0.5);
+      calculateAndApplyOfflineProgress(state, 3600, { now: Date.now(), rng: () => 0.5 });
       assert.equal(state.quests[sq.questId].progress[talkIdx], 0);
 
       state.currentMapId = 'v11_above_sanctuary_anchor';
@@ -533,7 +533,7 @@ describe('Stage XI-17-P2-F3-C3: Ch5 6 Side Quests, 7 Hidden Events, and DV35-DV3
     assert.equal(indState.lore.plotFlags.includes('flag_xi_h28_completed'), true);
 
     // Offline settlement never auto-completes remaining hidden events & hidden events never increment M16 normal rounds
-    calculateAndApplyOfflineProgress(indState, 3600, () => 0.5);
+    calculateAndApplyOfflineProgress(indState, 3600, { now: Date.now(), rng: () => 0.5 });
     assert.equal(indState.lore.plotFlags.includes('flag_xi_h26_completed'), false);
     assert.equal(indState.aboveHeavens?.xiNormalExplorationRounds?.['xi_m16_source_echo_land'] ?? 0, 0);
 
@@ -648,7 +648,7 @@ describe('Stage XI-17-P2-F3-C3: Ch5 6 Side Quests, 7 Hidden Events, and DV35-DV3
 
     // Backfill idempotency & 6-slot isolation + WDCS1 roundtrip + Mod OFF/ON
     assert.equal(trySaveGameToSlot('slot_1', state, { now: 1_773_100_000_000 }).ok, true);
-    const slot2 = createInitialGameState('二号槽旅人', 1_773_100_000_000);
+    const slot2 = createInitialGameState('二号槽旅人', { now: 1_773_100_000_000 });
     assert.equal(trySaveGameToSlot('slot_2', slot2, { now: 1_773_100_000_000 }).ok, true);
     const l1 = loadSaveSlot('slot_1', 1_773_100_010_000);
     const l2 = loadSaveSlot('slot_2', 1_773_100_010_000);
@@ -678,15 +678,15 @@ describe('Stage XI-17-P2-F3-C3: Ch5 6 Side Quests, 7 Hidden Events, and DV35-DV3
     assert.equal(toggleModPack(restored, 'perfect_zhetian', true, { bypassRealmLock: true }).ok, true);
     assert.equal(restored.aboveHeavens?.xiEraRelics?.relic_xi_dv36_above_periphery_archive?.code, 'XI-DV36');
 
-    const token = exportEncryptedSave(restored);
-    const wdcs = importEncryptedSave(token);
+    const token = exportEncryptedSave(restored, Date.now());
+    const wdcs = importEncryptedSave(token, Date.now());
     assert.equal(wdcs.ok, true);
     if (wdcs.ok) {
       assert.equal(wdcs.state.aboveHeavens?.xiEraRelics?.relic_xi_dv35_ash_alliance_master_map?.code, 'XI-DV35');
       assert.equal(wdcs.state.seaOfRealms?.aboveHeavensSealed, true);
       assert.equal(wdcs.state.ultimateAncientLand?.aboveHeavensSealed, true);
     }
-    const rawCopy = parseSaveJson(JSON.stringify(restored))!;
+    const rawCopy = parseSaveJson(JSON.stringify(restored), Date.now())!;
     migrateGameStateModSchema(rawCopy);
     assert.equal(rawCopy.modConfig?.installedMods?.perfect_zhetian?.schemaVersion, CURRENT_MOD_SCHEMA_VERSION);
   });

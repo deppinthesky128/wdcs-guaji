@@ -12,6 +12,7 @@ import { addItemToInventory, getItemCount } from './inventorySystem';
 import { isModEnabled } from './modSystem';
 import { grantPlotFlag } from './plotProgressSystem';
 import { appendLog, syncQuestProgress } from './questSystem';
+import { checkGlobalStateMutationAllowed } from './volume12System';
 
 // =========================================================================
 // 1. Principle 1: Realm Breakthroughs Unlock Real Mechanical Capabilities
@@ -311,6 +312,17 @@ export function interactFragmentAnomaly(
   action: string,
   now = Date.now()
 ): FragmentInteractionResult {
+  const writeGate = checkGlobalStateMutationAllowed(state, '残界法则异象交互', now);
+  if (!writeGate.allowed) {
+    return {
+      ok: false,
+      fragmentId,
+      completedNow: false,
+      alreadyCompleted: false,
+      rewardGranted: false,
+      message: writeGate.reason ?? '当前存档处于全局只读终局态。',
+    };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return {
       ok: false,

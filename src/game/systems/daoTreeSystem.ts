@@ -18,6 +18,7 @@ import type {
   GameState,
 } from '../types';
 import { DAO_ROOT_ID, DAO_TREE_CHILDREN, DAO_TREE_NODE_MAP } from '../data/daoTreeData';
+import { checkGlobalStateMutationAllowed } from './volume12System';
 
 export const DAO_MAX_REALM_INDEX = 29;
 export const DAO_PRESET_DEFAULT_NAMES: readonly [string, string, string] = [
@@ -252,6 +253,10 @@ export function unlockDaoNode(
   state: GameState,
   nodeId: string
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '点亮道树节点');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+  }
   const check = canUnlockDaoNode(state, nodeId);
   if (!check.ok) return { ok: false, message: check.reason ?? '无法点亮。' };
   const tree = state.daoTree!;
@@ -288,6 +293,10 @@ export function refundDaoNode(
   state: GameState,
   nodeId: string
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '退还道树节点');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+  }
   const check = canRefundDaoNode(state, nodeId);
   if (!check.ok) return { ok: false, message: check.reason ?? '无法退还。' };
   const tree = state.daoTree!;
@@ -299,6 +308,10 @@ export function refundDaoNode(
 }
 
 export function resetDaoTree(state: GameState): { ok: boolean; message: string; refunded: number } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '重置道树');
+  if (!writeGate.allowed) {
+    return { ok: false, refunded: 0, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+  }
   const tree = ensureDaoTreePresets(state);
   const refunded = tree.spentPoints;
   tree.unlockedNodeIds = [DAO_ROOT_ID];
@@ -407,6 +420,10 @@ export function switchDaoTreePreset(
   state: GameState,
   index: DaoTreePresetIndex
 ): { ok: boolean; changed: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '切换道树方案');
+  if (!writeGate.allowed) {
+    return { ok: false, changed: false, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+  }
   if (!isValidPresetIndex(index)) {
     return { ok: false, changed: false, message: '无效的方案槽位。' };
   }
@@ -449,6 +466,10 @@ export function renameDaoTreePreset(
   index: DaoTreePresetIndex,
   rawName: string
 ): { ok: boolean; name: string; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '重命名道树方案');
+  if (!writeGate.allowed) {
+    return { ok: false, name: '', message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+  }
   if (!isValidPresetIndex(index)) {
     return { ok: false, name: '', message: '无效的方案槽位。' };
   }
@@ -610,6 +631,10 @@ export function importDaoTreePresetCode(
   code: string,
   targetIndex?: DaoTreePresetIndex
 ): { ok: boolean; message: string; name?: string; nodeCount?: number; needPoints?: number } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '导入道树方案');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+  }
   const tree = ensureDaoTreePresets(state);
   const activeIdx = tree.activePresetIndex ?? 0;
   const slot = targetIndex !== undefined ? targetIndex : activeIdx;

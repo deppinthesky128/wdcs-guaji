@@ -79,7 +79,7 @@ describe('Stage XI-17-P0-R1 Specialty C: Mod codex.items bucket isolation & six-
   });
 
   it('C-1..C-4: isolates Mod codex.items on Mod OFF, preserves vanilla + unknown IDs, resists empty snapshot overwrite, and union-restores on Mod ON', () => {
-    const state = createInitialGameState('图鉴侠C', 1_765_000_000_000);
+    const state = createInitialGameState('图鉴侠C', { now: 1_765_000_000_000 });
     // Preserve custom/unknown historical codex id + monsters + techniques
     state.codex.items.push('unknown_legacy_item_999');
     state.codex.monsters['wild_rabbit'] = 7;
@@ -193,6 +193,7 @@ describe('Stage XI-17-P0-R1 Specialty C: Mod codex.items bucket isolation & six-
       slotId: 'slot_2',
       capturedSession: activeCtx,
       enforceActiveSession: true,
+      now: Date.now(),
     });
     assert.equal(crossSlot.ok, false);
     if (!crossSlot.ok) assert.equal(crossSlot.blockedByGuard, true);
@@ -206,6 +207,7 @@ describe('Stage XI-17-P0-R1 Specialty C: Mod codex.items bucket isolation & six-
       allowSaveIdChange: false,
       slotId: 'slot_1',
       enforceActiveSession: true,
+      now: Date.now(),
     });
     assert.equal(wrongSaveId.ok, false);
     if (!wrongSaveId.ok) assert.equal(wrongSaveId.blockedByGuard, true);
@@ -221,13 +223,14 @@ describe('Stage XI-17-P0-R1 Specialty C: Mod codex.items bucket isolation & six-
       slotId: 'slot_1',
       capturedSession: activeCtx,
       enforceActiveSession: true,
+      now: Date.now(),
     });
     assert.equal(staleEpoch.ok, false);
     if (!staleEpoch.ok) assert.equal(staleEpoch.blockedByGuard, true);
   });
 
   it('C-7 & C-8: migrates legacy saves missing modCodexItems cleanly and recovers modCodexItems from corrupted primary backup', () => {
-    const legacy = createInitialGameState('老档C', 1_765_000_000_000);
+    const legacy = createInitialGameState('老档C', { now: 1_765_000_000_000 });
     toggleModPack(legacy, 'perfect_zhetian', true);
     addItemToInventory(legacy, 'ore_copper', 1);
     addItemToInventory(legacy, 'mat_wilderness_bone', 1);
@@ -242,7 +245,7 @@ describe('Stage XI-17-P0-R1 Specialty C: Mod codex.items bucket isolation & six-
     assert.deepEqual(migratedBucket.modCodexItems, []);
 
     // Mod ON legacy load automatically preserves top-level codex.items and syncs modCodexItems cleanly
-    const reparsedModOn = parseSaveJson(JSON.stringify(rawObj));
+    const reparsedModOn = parseSaveJson(JSON.stringify(rawObj), Date.now());
     assert.ok(reparsedModOn);
     assert.equal(reparsedModOn?.codex.items.includes('ore_copper'), true);
     assert.equal(reparsedModOn?.codex.items.includes('mat_wilderness_bone'), true);
@@ -255,7 +258,7 @@ describe('Stage XI-17-P0-R1 Specialty C: Mod codex.items bucket isolation & six-
     const rawModOff = structuredClone(rawObj);
     rawModOff.settings.enabledMods.perfect_zhetian = false;
     rawModOff.codex.items = ['ore_copper'];
-    const reparsedModOff = parseSaveJson(JSON.stringify(rawModOff));
+    const reparsedModOff = parseSaveJson(JSON.stringify(rawModOff), Date.now());
     assert.ok(reparsedModOff);
     assert.deepEqual(reparsedModOff?.codex.items, ['ore_copper']);
     assert.deepEqual(reparsedModOff?.modSaves?.perfect_zhetian?.modCodexItems, []);
@@ -283,8 +286,8 @@ describe('Stage XI-17-P0-R1 Specialty C: Mod codex.items bucket isolation & six-
         rec.state.modSaves?.perfect_zhetian?.modCodexItems?.includes('mat_v11_pure_jade_ash'),
         true
       );
-      const exported = exportEncryptedSave(rec.state);
-      const reimported = importEncryptedSave(exported);
+      const exported = exportEncryptedSave(rec.state, Date.now());
+      const reimported = importEncryptedSave(exported, Date.now());
       assert.equal(reimported.ok, true);
     }
   });
@@ -318,7 +321,7 @@ describe('Stage XI-17-P0-R1 Specialty C: Mod codex.items bucket isolation & six-
       autoContinue: true,
     };
 
-    const report = calculateAndApplyOfflineProgress(s4, 3600, makeSeededRng());
+    const report = calculateAndApplyOfflineProgress(s4, 3600, { now: Date.now(), rng: makeSeededRng() });
     assert.ok(report);
     assert.ok(report.kills > 0, `Expected offline combat to defeat wilderness_iron_ape, got: ${report.activitySummary}`);
     assert.equal(trySaveGameToSlot('slot_4', s4, { now: now + 3600_000 }).ok, true);

@@ -85,9 +85,16 @@ import {
   migrateGameStateModSchema,
 } from './modSaveMigration';
 import {
+  checkGlobalSaveWriteAccess,
   cloneVolume12State,
+  ensureV12BadEndingAuthorityNormalized,
+  getDeterministicStateNow,
+  isV12Map,
+  isValidNowTimestamp,
+  resolveV12AuthoritativeEndingState,
   sanitizeV12AncestorVictoryEvents,
   syncVolume12Progress,
+  validateV12BadEndingEvidence,
 } from './volume12System';
 import {
   decryptSavePayload,
@@ -129,6 +136,7 @@ export interface SaveKeyNamespace {
   preRecovery: string;
   resetTx: string;
   resetBackupArchive: string;
+  terminalLock: string;
   devSandboxBackup?: string;
 }
 
@@ -144,6 +152,7 @@ const LEGACY_SINGLE_SAVE_KEYS: Readonly<SaveKeyNamespace> = Object.freeze({
   preRecovery: SAVE_PRE_RECOVERY_BACKUP_KEY,
   resetTx: SAVE_RESET_TX_KEY,
   resetBackupArchive: SAVE_RESET_BACKUP_ARCHIVE_KEY,
+  terminalLock: 'wdcs_v12_terminal_lock_legacy_single',
 });
 
 function buildSlotKeys(slotId: SaveSlotId): Readonly<SlotStorageKeyNamespace> {
@@ -155,6 +164,7 @@ function buildSlotKeys(slotId: SaveSlotId): Readonly<SlotStorageKeyNamespace> {
     preRecovery: `wdcs_save_pre_recovery_${slotId}`,
     resetTx: `wdcs_save_reset_tx_${slotId}`,
     resetBackupArchive: `wdcs_save_reset_backup_archive_${slotId}`,
+    terminalLock: `wdcs_v12_terminal_lock_${slotId}`,
     devSandboxBackup: `wdcs_dev_sandbox_backup_${slotId}`,
   });
 }
@@ -217,6 +227,9 @@ export interface SaveSlotMeta {
   playerLevel: number | null;
   storageHealth: SaveLoadStatus;
   migrationStatus: SlotMigrationStatus;
+  badEndingLocked?: boolean;
+  v12Touched?: boolean;
+  v12CorruptionWatermark?: number;
 }
 
 export interface SaveSlotsIndexRecord {
@@ -285,6 +298,10 @@ export type SaveLoadStatus =
   | 'NOT_CHECKED'
   | 'LOADING'
   | 'VALID'
+  | 'TERMINAL_LOCKED_WITH_STATE'
+  | 'TERMINAL_LOCKED_NO_RECOVERABLE_STATE'
+  | 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE'
+  | 'CORRUPTED_UNRECOVERABLE'
   | 'NEW_INITIALIZED'
   | 'MISSING'
   | 'CORRUPTED'
@@ -292,6 +309,52 @@ export type SaveLoadStatus =
   | 'UNSUPPORTED_VERSION'
   | 'MIGRATION_FAILED'
   | 'RECOVERY_REQUIRED';
+
+export interface V12TerminalLockRecord {
+  lockVersion: 1;
+  saveId: string;
+  namespaceId: string;
+  slotId?: SaveSlotId;
+  ending: 'corruption_ending';
+  badEndingEvidence: NonNullable<NonNullable<GameState['volume12']>['badEndingEvidence']>;
+  badEndingLockedReason: string;
+  triggeredAt: number;
+  triggerMapId: string | null;
+  recordedAt: number;
+  playerName?: string;
+  realmIndex?: number;
+}
+
+export interface SlotBadEndingProtectionResult {
+  namespaceId: string;
+  slotId?: SaveSlotId;
+  badEndingDetected: boolean;
+  conflictDetected: boolean;
+  hasV12Risk: boolean;
+  canInPlaceRecover: boolean;
+  canRecoverToEmptySlot: boolean;
+  canResetOrOverwriteInPlace: boolean;
+  canAbandonCorrupted: boolean;
+  canImportOverwrite: boolean;
+  canRestoreSandboxInPlace: boolean;
+  blockingSaveId: string | null;
+  blockingReason: string | null;
+  authoritativeBadEndingSource: string | null;
+  terminalLockRecord: V12TerminalLockRecord | null;
+  badEndingEvidence: NonNullable<NonNullable<GameState['volume12']>['badEndingEvidence']> | null;
+  badEndingLockedReason: string | null;
+  diagnosticPayload: string;
+  scannedCopies: {
+    copy: string;
+    present: boolean;
+    valid: boolean;
+    hasBadEnding: boolean;
+    hasConflict: boolean;
+    hasV12Touch: boolean;
+    saveId: string | null;
+    reason?: string;
+  }[];
+}
 
 export interface SaveBackupInspection {
   exists: boolean;
@@ -314,12 +377,71 @@ export interface SaveLoadInspectionResult {
   backup: SaveBackupInspection;
   interruptedResetTx?: SaveResetTransactionRecord | null;
   slotId?: SaveSlotId;
+  terminalLockRecord?: V12TerminalLockRecord | null;
+  canInPlaceRecover?: boolean;
+  canRecoverToEmptySlot?: boolean;
+  hasV12Risk?: boolean;
+  diagnosticPayload?: string;
+  protection?: SlotBadEndingProtectionResult;
 }
+
+export type LoadSaveSlotResult =
+  | {
+      ok: true;
+      kind: 'PLAYABLE';
+      state: GameState;
+      elapsedSec: number;
+      inspection: SaveLoadInspectionResult;
+    }
+  | {
+      ok: true;
+      kind: 'TERMINAL_LOCKED_WITH_STATE';
+      state: GameState;
+      elapsedSec: 0;
+      terminalPersisted: boolean;
+      inspection: SaveLoadInspectionResult;
+    }
+  | {
+      ok: false;
+      kind: 'TERMINAL_LOCKED_NO_RECOVERABLE_STATE';
+      status: 'TERMINAL_LOCKED_NO_RECOVERABLE_STATE';
+      reason: string;
+      terminalLockRecord: V12TerminalLockRecord;
+      canExportDiagnosticEvidence: true;
+      inspection: SaveLoadInspectionResult;
+    }
+  | {
+      ok: false;
+      kind: 'RECOVERY_REQUIRED';
+      status: 'RECOVERY_REQUIRED';
+      reason: string;
+      canInPlaceRecover: boolean;
+      canRecoverToEmptySlot: boolean;
+      inspection: SaveLoadInspectionResult;
+    }
+  | {
+      ok: false;
+      kind: 'CORRUPTED_UNRECOVERABLE';
+      status: SaveLoadStatus;
+      reason: string;
+      hasV12Risk: boolean;
+      inspection: SaveLoadInspectionResult;
+    }
+  | {
+      ok: false;
+      kind: 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE';
+      status: 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE';
+      reason: string;
+      state?: GameState | null;
+      diagnosticPayload: string;
+      inspection: SaveLoadInspectionResult;
+    };
 
 export interface SaveWriteGuardContext {
   loadStatus: SaveLoadStatus;
   expectedSaveId: string | null;
   isSandboxMode: boolean;
+  now: number;
   gameStateInitialized?: boolean;
   allowSaveIdChange?: boolean;
   slotId?: SaveSlotId;
@@ -333,7 +455,7 @@ export type GuardedSaveResult =
 
 export type RecoverBackupResult =
   | { ok: true; state: GameState; elapsedSec: number; message: string }
-  | { ok: false; reason: string };
+  | { ok: false; reason: string; canRecoverToEmptySlot?: boolean };
 
 export interface SaveSlotInspectionEntry {
   slotId: SaveSlotId;
@@ -370,7 +492,18 @@ export function createUniqueSaveId(): string {
   return `${createUid('save')}_${Math.floor(Math.random() * 1e9).toString(36)}`;
 }
 
-export function createInitialGameState(playerName = '无名少侠', now = Date.now()): GameState {
+export function createInitialGameState(
+  playerName: string,
+  options: { now: number }
+): GameState {
+  if (!options || !isValidNowTimestamp(options.now)) {
+    throw new TypeError('createInitialGameState: invalid_now_timestamp');
+  }
+  const now = options.now;
+  const safeName =
+    typeof playerName === 'string' && playerName.trim().length > 0
+      ? playerName.trim()
+      : '无名少侠';
   const skills = {} as Record<SkillId, SkillProgress>;
   for (const sk of SKILL_LIST) {
     skills[sk.id] = { level: 1, xp: 0 };
@@ -381,7 +514,7 @@ export function createInitialGameState(playerName = '无名少侠', now = Date.n
     version: CURRENT_SAVE_VERSION,
     createdAt: now,
     lastSavedAt: now,
-    playerName: playerName.trim() || '无名少侠',
+    playerName: safeName,
     stage: 'mortal',
     level: 1,
     xp: 0,
@@ -593,12 +726,30 @@ interface ParsedSaveDetailed {
 
 interface ParsedSaveError {
   ok: false;
-  status: Extract<SaveLoadStatus, 'CORRUPTED' | 'DECRYPT_FAILED' | 'UNSUPPORTED_VERSION' | 'MIGRATION_FAILED'>;
+  status: Extract<
+    SaveLoadStatus,
+    | 'CORRUPTED'
+    | 'DECRYPT_FAILED'
+    | 'UNSUPPORTED_VERSION'
+    | 'MIGRATION_FAILED'
+    | 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE'
+  >;
   detectedVersion: number | null;
   reason: string;
 }
 
-function parsePlainSaveJsonDetailed(raw: string): ParsedSaveDetailed | ParsedSaveError {
+function parsePlainSaveJsonDetailed(
+  raw: string,
+  now: number
+): ParsedSaveDetailed | ParsedSaveError {
+  if (!isValidNowTimestamp(now)) {
+    return {
+      ok: false,
+      status: 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE',
+      detectedVersion: null,
+      reason: '解析存档时传入了非法时间参数，已拒绝读取。',
+    };
+  }
   let data: Record<string, unknown>;
   try {
     const parsed = JSON.parse(raw);
@@ -667,7 +818,9 @@ function parsePlainSaveJsonDetailed(raw: string): ParsedSaveDetailed | ParsedSav
 
   try {
     // Merge with fresh defaults to ensure forward compatibility with v1 -> v2 & future Mod versions
-    const fallback = createInitialGameState(data.playerName);
+    const fallback = createInitialGameState(data.playerName, { now });
+    const resolvedSaveId =
+      typeof data.saveId === 'string' && data.saveId ? data.saveId : fallback.saveId;
     const preservedLastSavedAt =
       typeof data.lastSavedAt === 'number' && Number.isFinite(data.lastSavedAt) && data.lastSavedAt >= 0
         ? data.lastSavedAt
@@ -807,6 +960,8 @@ function parsePlainSaveJsonDetailed(raw: string): ParsedSaveDetailed | ParsedSav
       volume12:
         mergedEnabledMods.perfect_zhetian && data.volume12
           ? cloneVolume12State(data.volume12 as GameState['volume12'], {
+              saveId: resolvedSaveId,
+              now,
               plotFlags: Array.isArray(rawLore?.plotFlags) ? rawLore.plotFlags : [],
               defeatedBosses: Array.isArray(data.defeatedBosses)
                 ? (data.defeatedBosses as string[])
@@ -898,7 +1053,7 @@ function parsePlainSaveJsonDetailed(raw: string): ParsedSaveDetailed | ParsedSav
               rawModConfig?.installedMods?.perfect_zhetian?.schemaVersion ??
               CURRENT_MOD_SCHEMA_VERSION,
             lastToggledAt:
-              rawModConfig?.installedMods?.perfect_zhetian?.lastToggledAt ?? Date.now(),
+              rawModConfig?.installedMods?.perfect_zhetian?.lastToggledAt ?? now,
             ...(rawModConfig?.installedMods?.perfect_zhetian?.realmFreeze
               ? { realmFreeze: rawModConfig.installedMods.perfect_zhetian.realmFreeze }
               : {}),
@@ -928,7 +1083,7 @@ function parsePlainSaveJsonDetailed(raw: string): ParsedSaveDetailed | ParsedSav
     ensureCombatBuildState(merged);
     syncUnlockedTitles(merged);
     normalizeModRealmFreezeState(merged);
-    migrateGameStateModSchema(merged);
+    migrateGameStateModSchema(merged, now);
     syncDaoTreePointsForRealm(merged);
     ensureDaoTreePresets(merged);
 
@@ -941,10 +1096,30 @@ function parsePlainSaveJsonDetailed(raw: string): ParsedSaveDetailed | ParsedSav
       syncImmortalDomainProgress(merged);
       syncSeaOfRealmsProgress(merged);
       syncUltimateAncientLandProgress(merged);
-      syncVolume12Progress(merged);
+      syncVolume12Progress(merged, now);
     } else {
       syncUnlockedMaps(merged);
     }
+
+    if (!merged.volume12 && !merged.modSaves?.perfect_zhetian?.volume12 && data.volume12) {
+      const clonedDisabledV12 = cloneVolume12State(data.volume12 as GameState['volume12'], {
+        saveId: merged.saveId,
+        now,
+        plotFlags: Array.isArray(rawLore?.plotFlags) ? rawLore.plotFlags : [],
+        defeatedBosses: Array.isArray(data.defeatedBosses) ? (data.defeatedBosses as string[]) : [],
+      });
+      if (
+        clonedDisabledV12.endingReached !== 'shatter_origin' &&
+        (clonedDisabledV12.endingLocked ||
+          clonedDisabledV12.authorityConflictReason !== null ||
+          clonedDisabledV12.badEndingEvidence !== null ||
+          clonedDisabledV12.v12Corruption >= 100)
+      ) {
+        merged.volume12 = clonedDisabledV12;
+      }
+    }
+
+    ensureV12BadEndingAuthorityNormalized(merged, now);
 
     const rawLeaderboard = (data as { leaderboard?: Partial<GameState['leaderboard']> }).leaderboard;
     const savedDisplayName =
@@ -968,7 +1143,7 @@ function parsePlainSaveJsonDetailed(raw: string): ParsedSaveDetailed | ParsedSav
       peakCombatPower: savedPeak,
       ...(savedLastSubmitted !== undefined ? { lastSubmittedAt: savedLastSubmitted } : {}),
     };
-    syncLeaderboardPeakCombatPower(merged);
+    syncLeaderboardPeakCombatPower(merged, undefined, now);
 
     return { ok: true, state: merged, detectedVersion };
   } catch (err) {
@@ -981,7 +1156,18 @@ function parsePlainSaveJsonDetailed(raw: string): ParsedSaveDetailed | ParsedSav
   }
 }
 
-export function inspectRawSavePayload(raw: string | null): ParsedSaveDetailed | ParsedSaveError | { ok: false; status: 'MISSING'; detectedVersion: null; reason: string } {
+export function inspectRawSavePayload(
+  raw: string | null,
+  now: number
+): ParsedSaveDetailed | ParsedSaveError | { ok: false; status: 'MISSING'; detectedVersion: null; reason: string } {
+  if (!isValidNowTimestamp(now)) {
+    return {
+      ok: false,
+      status: 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE',
+      detectedVersion: null,
+      reason: '解析存档时传入了非法时间参数，已拒绝读取。',
+    };
+  }
   if (raw === null || raw === undefined) {
     return { ok: false, status: 'MISSING', detectedVersion: null, reason: '本地未检测到存档。' };
   }
@@ -1003,9 +1189,9 @@ export function inspectRawSavePayload(raw: string | null): ParsedSaveDetailed | 
         reason: dec.reason,
       };
     }
-    return parsePlainSaveJsonDetailed(dec.plainJson);
+    return parsePlainSaveJsonDetailed(dec.plainJson, now);
   }
-  return parsePlainSaveJsonDetailed(trimmed);
+  return parsePlainSaveJsonDetailed(trimmed, now);
 }
 
 function parseResetTransactionRecordWithKeys(
@@ -1045,7 +1231,19 @@ export function getFullPreRecoveryRawPayload(slotId?: SaveSlotId): string | null
   }
 }
 
-function inspectSaveBackupWithKeys(keys: Readonly<SaveKeyNamespace>): SaveBackupInspection {
+function inspectSaveBackupWithKeys(
+  keys: Readonly<SaveKeyNamespace>,
+  now: number
+): SaveBackupInspection {
+  if (!isValidNowTimestamp(now)) {
+    return {
+      exists: false,
+      valid: false,
+      status: 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE',
+      rawPayload: null,
+      reason: '备份检查时钟参数非法。',
+    };
+  }
   const storage = getStorageOrNull();
   if (!storage) {
     return { exists: false, valid: false, status: 'MISSING', rawPayload: null };
@@ -1060,7 +1258,7 @@ function inspectSaveBackupWithKeys(keys: Readonly<SaveKeyNamespace>): SaveBackup
     for (const key of candidateKeys) {
       const rawCandidate = storage.getItem(key);
       if (rawCandidate === null) continue;
-      const inspected = inspectRawSavePayload(rawCandidate);
+      const inspected = inspectRawSavePayload(rawCandidate, now);
       if (inspected.ok) {
         return {
           exists: true,
@@ -1095,23 +1293,561 @@ function inspectSaveBackupWithKeys(keys: Readonly<SaveKeyNamespace>): SaveBackup
   }
 }
 
-export function inspectSaveBackup(): SaveBackupInspection {
-  return inspectSaveBackupWithKeys(LEGACY_SINGLE_SAVE_KEYS);
+export function inspectSaveBackup(now: number): SaveBackupInspection {
+  return inspectSaveBackupWithKeys(LEGACY_SINGLE_SAVE_KEYS, now);
 }
 
-export function inspectSaveSlotBackup(slotId: SaveSlotId): SaveBackupInspection {
-  return inspectSaveBackupWithKeys(getSlotStorageKeys(slotId));
+export function inspectSaveSlotBackup(slotId: SaveSlotId, now: number): SaveBackupInspection {
+  return inspectSaveBackupWithKeys(getSlotStorageKeys(slotId), now);
+}
+
+function readTerminalLockWithKeys(
+  keys: Readonly<SaveKeyNamespace>,
+  now: number
+):
+  | { exists: false }
+  | { exists: true; valid: true; record: V12TerminalLockRecord }
+  | { exists: true; valid: false; reason: string; raw: string } {
+  const storage = getStorageOrNull();
+  if (!storage) return { exists: false };
+  try {
+    const raw = storage.getItem(keys.terminalLock);
+    if (raw === null) return { exists: false };
+    const parsed = JSON.parse(raw) as Partial<V12TerminalLockRecord> | null;
+    if (
+      !parsed ||
+      typeof parsed !== 'object' ||
+      parsed.lockVersion !== 1 ||
+      typeof parsed.saveId !== 'string' ||
+      !parsed.saveId.trim() ||
+      parsed.ending !== 'corruption_ending' ||
+      !isValidNowTimestamp(parsed.recordedAt)
+    ) {
+      return { exists: true, valid: false, reason: 'terminal_lock_schema_invalid', raw };
+    }
+    const evCheck = validateV12BadEndingEvidence(parsed.badEndingEvidence, parsed.saveId, now);
+    if (!evCheck.valid || !evCheck.normalizedEvidence) {
+      return {
+        exists: true,
+        valid: false,
+        reason: `terminal_lock_evidence_invalid:${evCheck.reason ?? 'unknown'}`,
+        raw,
+      };
+    }
+    return {
+      exists: true,
+      valid: true,
+      record: {
+        ...(parsed as V12TerminalLockRecord),
+        badEndingEvidence: evCheck.normalizedEvidence,
+      },
+    };
+  } catch (err) {
+    return {
+      exists: true,
+      valid: false,
+      reason: err instanceof Error ? err.message : 'terminal_lock_parse_failed',
+      raw: '',
+    };
+  }
+}
+
+export function readSlotTerminalLock(slotId: SaveSlotId, now: number) {
+  return readTerminalLockWithKeys(getSlotStorageKeys(slotId), now);
+}
+
+function writeTerminalLockWithKeys(
+  keys: Readonly<SaveKeyNamespace>,
+  state: GameState,
+  now: number
+): { ok: true; record: V12TerminalLockRecord } | { ok: false; reason: string } {
+  if (!isValidNowTimestamp(now)) {
+    return { ok: false, reason: 'invalid_now_timestamp' };
+  }
+  const storage = getStorageOrNull();
+  if (!storage) {
+    return { ok: false, reason: 'localStorage_unavailable' };
+  }
+  const norm = ensureV12BadEndingAuthorityNormalized(structuredClone(state), now);
+  if (
+    !norm.lockedByBadEnding ||
+    norm.status !== 'TERMINAL_LOCKED' ||
+    !norm.resolution.badEndingEvidence
+  ) {
+    return { ok: false, reason: 'state_has_no_authoritative_bad_ending_evidence' };
+  }
+  const ev = norm.resolution.badEndingEvidence;
+  const record: V12TerminalLockRecord = {
+    lockVersion: 1,
+    saveId: state.saveId,
+    namespaceId: keys.namespaceId,
+    ...(keys.slotId ? { slotId: keys.slotId } : {}),
+    ending: 'corruption_ending',
+    badEndingEvidence: ev,
+    badEndingLockedReason: norm.resolution.badEndingLockedReason ?? ev.reason,
+    triggeredAt: ev.triggeredAt,
+    triggerMapId: ev.triggerMapId,
+    recordedAt: now,
+    playerName: state.playerName,
+    realmIndex: state.realmIndex,
+  };
+  try {
+    const serialized = JSON.stringify(record);
+    storage.setItem(keys.terminalLock, serialized);
+    if (storage.getItem(keys.terminalLock) !== serialized) {
+      return { ok: false, reason: 'terminal_lock_readback_mismatch' };
+    }
+    return { ok: true, record };
+  } catch (err) {
+    return {
+      ok: false,
+      reason: err instanceof Error ? err.message : 'terminal_lock_write_failed',
+    };
+  }
+}
+
+export function writeSlotTerminalLock(
+  slotId: SaveSlotId,
+  state: GameState,
+  now: number
+): { ok: true; record: V12TerminalLockRecord } | { ok: false; reason: string } {
+  if (!isValidSaveSlotId(slotId)) {
+    return { ok: false, reason: 'invalid_slot_id' };
+  }
+  return writeTerminalLockWithKeys(getSlotStorageKeys(slotId), state, now);
+}
+
+function didStateTouchV12(state: GameState): boolean {
+  const v12 = state.volume12;
+  const modOn = isModEnabled(state, 'perfect_zhetian');
+  return Boolean(
+    isV12Map(state.currentMapId) ||
+      (v12 &&
+        ((typeof v12.enteredAt === 'number' && v12.enteredAt > 0) ||
+          (typeof v12.v12Corruption === 'number' && v12.v12Corruption > 0) ||
+          v12.endingLocked ||
+          v12.endingReached !== 'none' ||
+          Boolean(v12.badEndingEvidence))) ||
+      (modOn && (state.realmIndex ?? 0) >= 29)
+  );
+}
+
+function extractSandboxCandidatePayload(raw: string): string {
+  const trimmed = raw.trim();
+  if (trimmed.startsWith('{')) {
+    try {
+      const parsed = JSON.parse(trimmed) as {
+        kind?: unknown;
+        payload?: unknown;
+      } | null;
+      if (
+        parsed &&
+        typeof parsed === 'object' &&
+        parsed.kind === 'wdcs_dev_sandbox_backup' &&
+        typeof parsed.payload === 'string'
+      ) {
+        return parsed.payload;
+      }
+    } catch {
+      return raw;
+    }
+  }
+  return raw;
+}
+
+function applyAuthoritativeBadEndingOverlay(
+  target: GameState,
+  record: V12TerminalLockRecord,
+  now: number
+): GameState {
+  const next = structuredClone(target);
+  if (!next.settings.enabledMods) {
+    next.settings.enabledMods = createDefaultEnabledMods();
+  }
+  next.settings.enabledMods.perfect_zhetian = true;
+  if (!next.volume12) {
+    next.volume12 = cloneVolume12State(undefined, { saveId: next.saveId, now });
+  }
+  next.volume12.endingReached = 'corruption_ending';
+  next.volume12.endingLocked = true;
+  next.volume12.badEndingLockedReason = record.badEndingLockedReason;
+  next.volume12.badEndingEvidence = structuredClone(record.badEndingEvidence);
+  const hist = Array.isArray(next.volume12.endingHistory)
+    ? [...next.volume12.endingHistory]
+    : [];
+  if (!hist.includes('corruption_ending')) {
+    hist.push('corruption_ending');
+  }
+  next.volume12.endingHistory = hist;
+  next.volume12.authorityConflictReason = null;
+  if (!next.lore.plotFlags.includes('flag_v12_ending_corruption')) {
+    next.lore.plotFlags.push('flag_v12_ending_corruption');
+  }
+  next.activity = { type: 'idle' };
+  return next;
+}
+
+function inspectBadEndingProtectionWithKeys(
+  keys: Readonly<SaveKeyNamespace>,
+  now: number
+): SlotBadEndingProtectionResult {
+  const storage = getStorageOrNull();
+  const scannedCopies: SlotBadEndingProtectionResult['scannedCopies'] = [];
+  let badEndingDetected = false;
+  let conflictDetected = false;
+  let hasV12Risk = false;
+  let blockingSaveId: string | null = null;
+  let blockingReason: string | null = null;
+  let authoritativeBadEndingSource: string | null = null;
+  let terminalLockRecord: V12TerminalLockRecord | null = null;
+  let badEndingEvidence: SlotBadEndingProtectionResult['badEndingEvidence'] = null;
+  let badEndingLockedReason: string | null = null;
+
+  if (!isValidNowTimestamp(now)) {
+    const diagnosticPayload = JSON.stringify(
+      { error: 'invalid_now_timestamp', namespaceId: keys.namespaceId, slotId: keys.slotId },
+      null,
+      2
+    );
+    return {
+      namespaceId: keys.namespaceId,
+      ...(keys.slotId ? { slotId: keys.slotId } : {}),
+      badEndingDetected: false,
+      conflictDetected: true,
+      hasV12Risk: true,
+      canInPlaceRecover: false,
+      canRecoverToEmptySlot: false,
+      canResetOrOverwriteInPlace: false,
+      canAbandonCorrupted: false,
+      canImportOverwrite: false,
+      canRestoreSandboxInPlace: false,
+      blockingSaveId: null,
+      blockingReason: 'invalid_now_timestamp',
+      authoritativeBadEndingSource: null,
+      terminalLockRecord: null,
+      badEndingEvidence: null,
+      badEndingLockedReason: null,
+      diagnosticPayload,
+      scannedCopies,
+    };
+  }
+
+  const tl = readTerminalLockWithKeys(keys, now);
+  if (tl.exists) {
+    if (tl.valid) {
+      badEndingDetected = true;
+      hasV12Risk = true;
+      terminalLockRecord = tl.record;
+      blockingSaveId = tl.record.saveId;
+      blockingReason = tl.record.badEndingLockedReason;
+      authoritativeBadEndingSource = 'terminalLock';
+      badEndingEvidence = tl.record.badEndingEvidence;
+      badEndingLockedReason = tl.record.badEndingLockedReason;
+      scannedCopies.push({
+        copy: 'terminalLock',
+        present: true,
+        valid: true,
+        hasBadEnding: true,
+        hasConflict: false,
+        hasV12Touch: true,
+        saveId: tl.record.saveId,
+      });
+    } else {
+      conflictDetected = true;
+      hasV12Risk = true;
+      blockingReason = blockingReason ?? tl.reason;
+      scannedCopies.push({
+        copy: 'terminalLock',
+        present: true,
+        valid: false,
+        hasBadEnding: false,
+        hasConflict: true,
+        hasV12Touch: true,
+        saveId: null,
+        reason: tl.reason,
+      });
+    }
+  } else {
+    scannedCopies.push({
+      copy: 'terminalLock',
+      present: false,
+      valid: false,
+      hasBadEnding: false,
+      hasConflict: false,
+      hasV12Touch: false,
+      saveId: null,
+    });
+  }
+
+  const copySpecs: Array<{ label: string; key: string | undefined; isSandbox?: boolean }> = [
+    { label: 'primary', key: keys.primary },
+    { label: 'backup', key: keys.backup },
+    { label: 'preRecovery', key: keys.preRecovery },
+    { label: 'resetBackupArchive', key: keys.resetBackupArchive },
+    { label: 'devSandboxBackup', key: keys.devSandboxBackup, isSandbox: true },
+  ];
+
+  const parsedByLabel = new Map<string, { state: GameState; auth: ReturnType<typeof ensureV12BadEndingAuthorityNormalized> }>();
+  for (const spec of copySpecs) {
+    if (!storage || !spec.key) {
+      scannedCopies.push({
+        copy: spec.label,
+        present: false,
+        valid: false,
+        hasBadEnding: false,
+        hasConflict: false,
+        hasV12Touch: false,
+        saveId: null,
+      });
+      continue;
+    }
+    let raw: string | null = null;
+    try {
+      raw = storage.getItem(spec.key);
+    } catch {
+      raw = null;
+    }
+    if (raw === null) {
+      scannedCopies.push({
+        copy: spec.label,
+        present: false,
+        valid: false,
+        hasBadEnding: false,
+        hasConflict: false,
+        hasV12Touch: false,
+        saveId: null,
+      });
+      continue;
+    }
+    const payloadToInspect = spec.isSandbox ? extractSandboxCandidatePayload(raw) : raw;
+    const insp = inspectRawSavePayload(payloadToInspect, now);
+    if (!insp.ok) {
+      const isConflict = insp.status === 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE';
+      if (isConflict) {
+        conflictDetected = true;
+        hasV12Risk = true;
+        blockingReason = blockingReason ?? insp.reason;
+      }
+      scannedCopies.push({
+        copy: spec.label,
+        present: true,
+        valid: false,
+        hasBadEnding: false,
+        hasConflict: isConflict,
+        hasV12Touch: isConflict,
+        saveId: null,
+        reason: insp.reason,
+      });
+      continue;
+    }
+
+    const auth = ensureV12BadEndingAuthorityNormalized(insp.state, now);
+    const hasBad = auth.lockedByBadEnding && auth.status === 'TERMINAL_LOCKED';
+    const hasConf = auth.status === 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE';
+    const v12Touch = didStateTouchV12(insp.state);
+    if (v12Touch) hasV12Risk = true;
+    if (hasBad) {
+      badEndingDetected = true;
+      blockingSaveId = blockingSaveId ?? insp.state.saveId;
+      authoritativeBadEndingSource = authoritativeBadEndingSource ?? spec.label;
+      if (!badEndingEvidence && insp.state.volume12?.badEndingEvidence) {
+        badEndingEvidence = insp.state.volume12.badEndingEvidence;
+      }
+      if (!badEndingLockedReason) {
+        badEndingLockedReason =
+          auth.resolution.badEndingLockedReason ??
+          auth.isolationReason ??
+          insp.state.volume12?.badEndingLockedReason ??
+          '侵蚀堕化不可逆终局锁';
+      }
+      if (!terminalLockRecord && insp.state.volume12?.badEndingEvidence) {
+        terminalLockRecord = {
+          lockVersion: 1,
+          saveId: insp.state.saveId,
+          namespaceId: keys.namespaceId,
+          ...(keys.slotId ? { slotId: keys.slotId } : {}),
+          ending: 'corruption_ending',
+          badEndingEvidence: insp.state.volume12.badEndingEvidence,
+          badEndingLockedReason:
+            insp.state.volume12.badEndingLockedReason ??
+            insp.state.volume12.badEndingEvidence.reason,
+          triggeredAt: insp.state.volume12.badEndingEvidence.triggeredAt,
+          triggerMapId: insp.state.volume12.badEndingEvidence.triggerMapId,
+          recordedAt: now,
+          playerName: insp.state.playerName,
+          realmIndex: insp.state.realmIndex,
+        };
+      }
+    }
+    if (hasConf) {
+      conflictDetected = true;
+      blockingSaveId = blockingSaveId ?? insp.state.saveId;
+      blockingReason = blockingReason ?? auth.isolationReason ?? 'evidence_conflict_or_unverifiable';
+    }
+    parsedByLabel.set(spec.label, { state: insp.state, auth });
+    scannedCopies.push({
+      copy: spec.label,
+      present: true,
+      valid: true,
+      hasBadEnding: hasBad,
+      hasConflict: hasConf,
+      hasV12Touch: v12Touch,
+      saveId: insp.state.saveId,
+    });
+  }
+
+  // Check interruptedResetTx & SaveSlotMeta
+  let existingSlotMeta: SaveSlotMeta | null = null;
+  if (storage && keys.slotId) {
+    const idx = readSaveSlotsIndex(storage);
+    existingSlotMeta = idx?.slots?.[keys.slotId] ?? null;
+    if (existingSlotMeta) {
+      if (existingSlotMeta.badEndingLocked) {
+        badEndingDetected = true;
+        hasV12Risk = true;
+        blockingSaveId = blockingSaveId ?? existingSlotMeta.saveId;
+        blockingReason = blockingReason ?? 'slot_meta_bad_ending_locked';
+      }
+      if (
+        existingSlotMeta.v12Touched ||
+        (existingSlotMeta.v12CorruptionWatermark ?? 0) > 0 ||
+        (existingSlotMeta.realmIndex ?? 0) >= 29
+      ) {
+        hasV12Risk = true;
+      }
+    }
+  }
+  const interruptedTx = storage ? parseResetTransactionRecordWithKeys(storage, keys) : null;
+  if (interruptedTx && blockingSaveId === null) {
+    // preserve interruptedTx awareness without forcing lock unless backup/preRecovery had bad ending
+  }
+
+  // Detect same-saveId disagreement between valid true ending and valid bad ending
+  for (const [lbl, entry] of parsedByLabel.entries()) {
+    if (
+      entry.auth.resolution.shatterOriginVerified &&
+      badEndingDetected &&
+      (!blockingSaveId || blockingSaveId === entry.state.saveId)
+    ) {
+      conflictDetected = true;
+      blockingReason = blockingReason ?? `cross_copy_true_vs_bad_conflict:${lbl}`;
+    }
+  }
+
+  const primaryParsed = parsedByLabel.get('primary');
+  const backupParsed = parsedByLabel.get('backup');
+  const preRecoveryParsed = parsedByLabel.get('preRecovery');
+  const backupScan = scannedCopies.find((c) => c.copy === 'backup');
+  const primaryScan = scannedCopies.find((c) => c.copy === 'primary');
+
+  const primaryDamagedOrMissing = !primaryParsed;
+  const hasValidBackup = Boolean(backupParsed && !backupScan?.hasBadEnding && !backupScan?.hasConflict);
+
+  const canInPlaceRecover =
+    !badEndingDetected &&
+    !conflictDetected &&
+    !hasV12Risk &&
+    Boolean(backupParsed || preRecoveryParsed);
+
+  const canRecoverToEmptySlot =
+    !badEndingDetected &&
+    !conflictDetected &&
+    hasValidBackup &&
+    primaryDamagedOrMissing;
+
+  const canResetOrOverwriteInPlace = !badEndingDetected && !conflictDetected;
+  const canImportOverwrite = !badEndingDetected && !conflictDetected;
+  const canRestoreSandboxInPlace = !badEndingDetected && !conflictDetected;
+  const canAbandonCorrupted =
+    !badEndingDetected &&
+    !conflictDetected &&
+    Boolean(primaryScan?.present ? !primaryScan.valid : true) &&
+    !hasV12Risk;
+
+  const diagnosticPayload = JSON.stringify(
+    {
+      namespaceId: keys.namespaceId,
+      slotId: keys.slotId ?? null,
+      checkedAt: now,
+      badEndingDetected,
+      conflictDetected,
+      hasV12Risk,
+      blockingSaveId,
+      blockingReason,
+      authoritativeBadEndingSource,
+      terminalLockRecord,
+      badEndingEvidence,
+      scannedCopies,
+    },
+    null,
+    2
+  );
+
+  return {
+    namespaceId: keys.namespaceId,
+    ...(keys.slotId ? { slotId: keys.slotId } : {}),
+    badEndingDetected,
+    conflictDetected,
+    hasV12Risk,
+    canInPlaceRecover,
+    canRecoverToEmptySlot,
+    canResetOrOverwriteInPlace,
+    canAbandonCorrupted,
+    canImportOverwrite,
+    canRestoreSandboxInPlace,
+    blockingSaveId,
+    blockingReason,
+    authoritativeBadEndingSource,
+    terminalLockRecord,
+    badEndingEvidence,
+    badEndingLockedReason,
+    diagnosticPayload,
+    scannedCopies,
+  };
+}
+
+export function inspectSlotBadEndingProtection(
+  slotId: SaveSlotId,
+  now: number
+): SlotBadEndingProtectionResult {
+  if (!isValidSaveSlotId(slotId)) {
+    return {
+      namespaceId: String(slotId),
+      badEndingDetected: false,
+      conflictDetected: true,
+      hasV12Risk: true,
+      canInPlaceRecover: false,
+      canRecoverToEmptySlot: false,
+      canResetOrOverwriteInPlace: false,
+      canAbandonCorrupted: false,
+      canImportOverwrite: false,
+      canRestoreSandboxInPlace: false,
+      blockingSaveId: null,
+      blockingReason: 'invalid_slot_id',
+      authoritativeBadEndingSource: null,
+      terminalLockRecord: null,
+      badEndingEvidence: null,
+      badEndingLockedReason: null,
+      diagnosticPayload: JSON.stringify({ error: 'invalid_slot_id', slotId }, null, 2),
+      scannedCopies: [],
+    };
+  }
+  return inspectBadEndingProtectionWithKeys(getSlotStorageKeys(slotId), now);
 }
 
 function createRawSaveBackupWithKeys(
   keys: Readonly<SaveKeyNamespace>,
+  now: number,
   rawOverride?: string
 ): { ok: true } | { ok: false; reason: string } {
+  if (!isValidNowTimestamp(now)) {
+    return { ok: false, reason: 'invalid_now_timestamp' };
+  }
   const storage = getStorageOrNull();
   if (!storage) return { ok: false, reason: 'localStorage_unavailable' };
   try {
     const raw = rawOverride ?? storage.getItem(keys.primary);
-    const inspected = inspectRawSavePayload(raw);
+    const inspected = inspectRawSavePayload(raw, now);
     if (!inspected.ok || typeof raw !== 'string') {
       return { ok: false, reason: inspected.ok ? 'invalid_raw' : inspected.reason };
     }
@@ -1127,23 +1863,48 @@ function createRawSaveBackupWithKeys(
 }
 
 export function createRawSaveBackup(
+  now: number,
   rawOverride?: string
 ): { ok: true } | { ok: false; reason: string } {
-  return createRawSaveBackupWithKeys(LEGACY_SINGLE_SAVE_KEYS, rawOverride);
+  return createRawSaveBackupWithKeys(LEGACY_SINGLE_SAVE_KEYS, now, rawOverride);
 }
 
 export function createSlotRawSaveBackup(
   slotId: SaveSlotId,
+  now: number,
   rawOverride?: string
 ): { ok: true } | { ok: false; reason: string } {
-  return createRawSaveBackupWithKeys(getSlotStorageKeys(slotId), rawOverride);
+  return createRawSaveBackupWithKeys(getSlotStorageKeys(slotId), now, rawOverride);
 }
 
 function inspectAndLoadSaveWithKeys(
   keys: Readonly<SaveKeyNamespace>,
-  now = Date.now()
+  now: number
 ): SaveLoadInspectionResult {
-  const backup = inspectSaveBackupWithKeys(keys);
+  if (!isValidNowTimestamp(now)) {
+    return {
+      status: 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE',
+      state: null,
+      elapsedSec: 0,
+      rawDataPresent: false,
+      rawPayload: null,
+      detectedVersion: null,
+      errorReason: '系统时钟参数非法，拒绝加载存档。',
+      backup: {
+        exists: false,
+        valid: false,
+        status: 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE',
+        rawPayload: null,
+      },
+      interruptedResetTx: null,
+      canInPlaceRecover: false,
+      canRecoverToEmptySlot: false,
+      hasV12Risk: true,
+      ...(keys.slotId ? { slotId: keys.slotId } : {}),
+    };
+  }
+  const backup = inspectSaveBackupWithKeys(keys, now);
+  const protection = inspectBadEndingProtectionWithKeys(keys, now);
   const storage = getStorageOrNull();
   if (!storage) {
     return {
@@ -1156,6 +1917,7 @@ function inspectAndLoadSaveWithKeys(
       errorReason: null,
       backup,
       interruptedResetTx: null,
+      protection,
       ...(keys.slotId ? { slotId: keys.slotId } : {}),
     };
   }
@@ -1167,7 +1929,9 @@ function inspectAndLoadSaveWithKeys(
     raw = storage.getItem(keys.primary);
   } catch (err) {
     return {
-      status: 'CORRUPTED',
+      status: protection.conflictDetected
+        ? 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE'
+        : 'CORRUPTED',
       state: null,
       elapsedSec: 0,
       rawDataPresent: false,
@@ -1176,11 +1940,94 @@ function inspectAndLoadSaveWithKeys(
       errorReason: err instanceof Error ? err.message : 'storage_read_failed',
       backup,
       interruptedResetTx,
+      protection,
+      terminalLockRecord: protection.terminalLockRecord,
+      canInPlaceRecover: false,
+      canRecoverToEmptySlot: protection.canRecoverToEmptySlot,
+      hasV12Risk: protection.hasV12Risk,
+      diagnosticPayload: protection.diagnosticPayload,
       ...(keys.slotId ? { slotId: keys.slotId } : {}),
     };
   }
 
   if (raw === null) {
+    if (protection.conflictDetected) {
+      return {
+        status: 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE',
+        state: backup.valid && backup.state ? backup.state : null,
+        elapsedSec: 0,
+        rawDataPresent: false,
+        rawPayload: null,
+        detectedVersion: null,
+        errorReason:
+          protection.blockingReason ??
+          '槽位副本或终局锁证据存在冲突，已隔离为全局只读状态。',
+        backup,
+        interruptedResetTx,
+        protection,
+        terminalLockRecord: protection.terminalLockRecord,
+        canInPlaceRecover: false,
+        canRecoverToEmptySlot: false,
+        hasV12Risk: true,
+        diagnosticPayload: protection.diagnosticPayload,
+        ...(keys.slotId ? { slotId: keys.slotId } : {}),
+      };
+    }
+    if (protection.badEndingDetected) {
+      const candidateState =
+        backup.valid &&
+        backup.state &&
+        (!protection.blockingSaveId || backup.state.saveId === protection.blockingSaveId)
+          ? backup.state
+          : null;
+      if (candidateState && protection.terminalLockRecord) {
+        const overlaid = applyAuthoritativeBadEndingOverlay(
+          candidateState,
+          protection.terminalLockRecord,
+          now
+        );
+        return {
+          status: 'TERMINAL_LOCKED_WITH_STATE',
+          state: overlaid,
+          elapsedSec: 0,
+          rawDataPresent: false,
+          rawPayload: null,
+          detectedVersion: overlaid.version ?? null,
+          errorReason: protection.badEndingLockedReason,
+          backup,
+          interruptedResetTx,
+          protection,
+          terminalLockRecord: protection.terminalLockRecord,
+          canInPlaceRecover: false,
+          canRecoverToEmptySlot: false,
+          hasV12Risk: true,
+          diagnosticPayload: protection.diagnosticPayload,
+          ...(keys.slotId ? { slotId: keys.slotId } : {}),
+        };
+      }
+      if (protection.terminalLockRecord) {
+        return {
+          status: 'TERMINAL_LOCKED_NO_RECOVERABLE_STATE',
+          state: null,
+          elapsedSec: 0,
+          rawDataPresent: false,
+          rawPayload: null,
+          detectedVersion: null,
+          errorReason:
+            protection.badEndingLockedReason ??
+            '原存档正文缺失或已损坏，但坏结局终局锁仍然有效。',
+          backup,
+          interruptedResetTx,
+          protection,
+          terminalLockRecord: protection.terminalLockRecord,
+          canInPlaceRecover: false,
+          canRecoverToEmptySlot: false,
+          hasV12Risk: true,
+          diagnosticPayload: protection.diagnosticPayload,
+          ...(keys.slotId ? { slotId: keys.slotId } : {}),
+        };
+      }
+    }
     if (backup.exists && backup.valid) {
       return {
         status: 'RECOVERY_REQUIRED',
@@ -1194,6 +2041,11 @@ function inspectAndLoadSaveWithKeys(
           : '主存档已缺失，但检测到完整有效的原始备份可供恢复。',
         backup,
         interruptedResetTx,
+        protection,
+        canInPlaceRecover: protection.canInPlaceRecover,
+        canRecoverToEmptySlot: protection.canRecoverToEmptySlot,
+        hasV12Risk: protection.hasV12Risk,
+        diagnosticPayload: protection.diagnosticPayload,
         ...(keys.slotId ? { slotId: keys.slotId } : {}),
       };
     }
@@ -1210,6 +2062,11 @@ function inspectAndLoadSaveWithKeys(
           : '主存档缺失且本地备份数据异常，已锁定防止覆盖。',
         backup,
         interruptedResetTx,
+        protection,
+        canInPlaceRecover: false,
+        canRecoverToEmptySlot: false,
+        hasV12Risk: protection.hasV12Risk,
+        diagnosticPayload: protection.diagnosticPayload,
         ...(keys.slotId ? { slotId: keys.slotId } : {}),
       };
     }
@@ -1223,12 +2080,91 @@ function inspectAndLoadSaveWithKeys(
       errorReason: null,
       backup,
       interruptedResetTx,
+      protection,
+      canInPlaceRecover: false,
+      canRecoverToEmptySlot: false,
+      hasV12Risk: false,
       ...(keys.slotId ? { slotId: keys.slotId } : {}),
     };
   }
 
-  const inspected = inspectRawSavePayload(raw);
+  const inspected = inspectRawSavePayload(raw, now);
   if (!inspected.ok) {
+    if (protection.conflictDetected || inspected.status === 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE') {
+      return {
+        status: 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE',
+        state: null,
+        elapsedSec: 0,
+        rawDataPresent: true,
+        rawPayload: raw,
+        detectedVersion: inspected.detectedVersion,
+        errorReason: protection.blockingReason ?? inspected.reason,
+        backup,
+        interruptedResetTx,
+        protection,
+        terminalLockRecord: protection.terminalLockRecord,
+        canInPlaceRecover: false,
+        canRecoverToEmptySlot: false,
+        hasV12Risk: true,
+        diagnosticPayload: protection.diagnosticPayload,
+        ...(keys.slotId ? { slotId: keys.slotId } : {}),
+      };
+    }
+    if (protection.badEndingDetected) {
+      const candidateState =
+        backup.valid &&
+        backup.state &&
+        (!protection.blockingSaveId || backup.state.saveId === protection.blockingSaveId)
+          ? backup.state
+          : null;
+      if (candidateState && protection.terminalLockRecord) {
+        const overlaid = applyAuthoritativeBadEndingOverlay(
+          candidateState,
+          protection.terminalLockRecord,
+          now
+        );
+        return {
+          status: 'TERMINAL_LOCKED_WITH_STATE',
+          state: overlaid,
+          elapsedSec: 0,
+          rawDataPresent: true,
+          rawPayload: raw,
+          detectedVersion: overlaid.version ?? null,
+          errorReason: protection.badEndingLockedReason,
+          backup,
+          interruptedResetTx,
+          protection,
+          terminalLockRecord: protection.terminalLockRecord,
+          canInPlaceRecover: false,
+          canRecoverToEmptySlot: false,
+          hasV12Risk: true,
+          diagnosticPayload: protection.diagnosticPayload,
+          ...(keys.slotId ? { slotId: keys.slotId } : {}),
+        };
+      }
+      if (protection.terminalLockRecord) {
+        return {
+          status: 'TERMINAL_LOCKED_NO_RECOVERABLE_STATE',
+          state: null,
+          elapsedSec: 0,
+          rawDataPresent: true,
+          rawPayload: raw,
+          detectedVersion: inspected.detectedVersion,
+          errorReason:
+            protection.badEndingLockedReason ??
+            '原存档正文已损坏/不可恢复，但终局锁仍然有效。',
+          backup,
+          interruptedResetTx,
+          protection,
+          terminalLockRecord: protection.terminalLockRecord,
+          canInPlaceRecover: false,
+          canRecoverToEmptySlot: false,
+          hasV12Risk: true,
+          diagnosticPayload: protection.diagnosticPayload,
+          ...(keys.slotId ? { slotId: keys.slotId } : {}),
+        };
+      }
+    }
     return {
       status: inspected.status === 'MISSING' ? 'CORRUPTED' : inspected.status,
       state: null,
@@ -1241,11 +2177,77 @@ function inspectAndLoadSaveWithKeys(
         : inspected.reason,
       backup,
       interruptedResetTx,
+      protection,
+      canInPlaceRecover: protection.canInPlaceRecover,
+      canRecoverToEmptySlot: protection.canRecoverToEmptySlot,
+      hasV12Risk: protection.hasV12Risk,
+      diagnosticPayload: protection.diagnosticPayload,
       ...(keys.slotId ? { slotId: keys.slotId } : {}),
     };
   }
 
-  const parsed = inspected.state;
+  let parsed = inspected.state;
+  const primaryAuth = ensureV12BadEndingAuthorityNormalized(parsed, now);
+  if (protection.conflictDetected || primaryAuth.status === 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE') {
+    return {
+      status: 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE',
+      state: parsed,
+      elapsedSec: 0,
+      rawDataPresent: true,
+      rawPayload: raw,
+      detectedVersion: inspected.detectedVersion,
+      errorReason:
+        primaryAuth.isolationReason ??
+        protection.blockingReason ??
+        '第十二卷终局证据存在冲突或不可验证，已进入全局只读隔离态。',
+      backup,
+      interruptedResetTx,
+      protection,
+      terminalLockRecord: protection.terminalLockRecord,
+      canInPlaceRecover: false,
+      canRecoverToEmptySlot: false,
+      hasV12Risk: true,
+      diagnosticPayload: protection.diagnosticPayload,
+      ...(keys.slotId ? { slotId: keys.slotId } : {}),
+    };
+  }
+
+  // OR-elevation: if same-saveId sibling copy or terminalLock holds a valid bad ending, re-impose it read-only
+  if (
+    !(primaryAuth.lockedByBadEnding && primaryAuth.status === 'TERMINAL_LOCKED') &&
+    protection.badEndingDetected &&
+    protection.terminalLockRecord &&
+    (!protection.blockingSaveId || protection.blockingSaveId === parsed.saveId)
+  ) {
+    parsed = applyAuthoritativeBadEndingOverlay(parsed, protection.terminalLockRecord, now);
+  }
+
+  const finalAuth = ensureV12BadEndingAuthorityNormalized(parsed, now);
+  if (finalAuth.lockedByBadEnding && finalAuth.status === 'TERMINAL_LOCKED') {
+    return {
+      status: 'TERMINAL_LOCKED_WITH_STATE',
+      state: parsed,
+      elapsedSec: 0,
+      rawDataPresent: true,
+      rawPayload: raw,
+      detectedVersion: inspected.detectedVersion,
+      errorReason:
+        finalAuth.resolution.badEndingLockedReason ??
+        finalAuth.isolationReason ??
+        protection.badEndingLockedReason ??
+        '已锁定侵蚀堕化全局只读终局态。',
+      backup,
+      interruptedResetTx,
+      protection,
+      terminalLockRecord: protection.terminalLockRecord,
+      canInPlaceRecover: false,
+      canRecoverToEmptySlot: false,
+      hasV12Risk: true,
+      diagnosticPayload: protection.diagnosticPayload,
+      ...(keys.slotId ? { slotId: keys.slotId } : {}),
+    };
+  }
+
   const elapsedSec =
     typeof parsed.lastSavedAt === 'number' && Number.isFinite(parsed.lastSavedAt) && parsed.lastSavedAt > 0
       ? Math.max(0, (now - parsed.lastSavedAt) / 1000)
@@ -1261,6 +2263,10 @@ function inspectAndLoadSaveWithKeys(
     errorReason: null,
     backup,
     interruptedResetTx,
+    protection,
+    canInPlaceRecover: false,
+    canRecoverToEmptySlot: false,
+    hasV12Risk: protection.hasV12Risk,
     ...(keys.slotId ? { slotId: keys.slotId } : {}),
   };
 }
@@ -1269,27 +2275,60 @@ function inspectAndLoadSaveWithKeys(
  * Stage 18.6-B0 / B0-R2: Strictly read-only save inspection and loading.
  * - NEVER modifies lastSavedAt.
  * - NEVER writes or overwrites localStorage.
- * - Distinguishes MISSING / CORRUPTED / DECRYPT_FAILED / UNSUPPORTED_VERSION / MIGRATION_FAILED / RECOVERY_REQUIRED.
+ * - Distinguishes MISSING / CORRUPTED / DECRYPT_FAILED / UNSUPPORTED_VERSION / MIGRATION_FAILED / RECOVERY_REQUIRED
+ *   as well as TERMINAL_LOCKED_WITH_STATE / TERMINAL_LOCKED_NO_RECOVERABLE_STATE / EVIDENCE_CONFLICT_OR_UNVERIFIABLE.
  * - Detects unfinished reset transactions without mutating storage.
  */
-export function inspectAndLoadSaveFromStorage(now = Date.now()): SaveLoadInspectionResult {
+export function inspectAndLoadSaveFromStorage(now: number): SaveLoadInspectionResult {
   return inspectAndLoadSaveWithKeys(LEGACY_SINGLE_SAVE_KEYS, now);
 }
 
-export function inspectSaveSlot(slotId: SaveSlotId, now = Date.now()): SaveLoadInspectionResult {
+export function inspectSaveSlot(slotId: SaveSlotId, now: number): SaveLoadInspectionResult {
   return inspectAndLoadSaveWithKeys(getSlotStorageKeys(slotId), now);
 }
 
 function recoverSaveFromBackupWithKeys(
   keys: Readonly<SaveKeyNamespace>,
-  now = Date.now()
+  now: number
 ): RecoverBackupResult {
+  if (!isValidNowTimestamp(now)) {
+    return { ok: false, reason: '系统时钟参数非法，已拒绝执行备份恢复。' };
+  }
   const storage = getStorageOrNull();
   if (!storage) {
     return { ok: false, reason: '本地存储不可用，无法执行备份恢复。' };
   }
 
-  const backup = inspectSaveBackupWithKeys(keys);
+  const protection = inspectBadEndingProtectionWithKeys(keys, now);
+  if (protection.badEndingDetected || protection.conflictDetected) {
+    return {
+      ok: false,
+      reason:
+        protection.blockingReason ??
+        '当前槽位存在第十二卷坏结局终局锁或证据冲突，禁止同槽恢复解锁。',
+      canRecoverToEmptySlot: false,
+    };
+  }
+  if (!protection.canInPlaceRecover) {
+    const backupCheck = inspectSaveBackupWithKeys(keys, now);
+    if (!backupCheck.exists || !backupCheck.valid) {
+      return {
+        ok: false,
+        reason: backupCheck.exists
+          ? `备份校验失败（${backupCheck.reason ?? backupCheck.status}），已终止恢复，原始数据未受破坏。`
+          : '未找到可用的本地备份。',
+        canRecoverToEmptySlot: false,
+      };
+    }
+    return {
+      ok: false,
+      reason:
+        '该槽位涉及第十二卷进度，无法证明原损坏存档未触发坏结局，禁止同槽覆盖恢复；可恢复到其他完全空槽位。',
+      canRecoverToEmptySlot: protection.canRecoverToEmptySlot,
+    };
+  }
+
+  const backup = inspectSaveBackupWithKeys(keys, now);
   if (!backup.exists || !backup.valid || !backup.rawPayload || !backup.state) {
     return {
       ok: false,
@@ -1331,7 +2370,7 @@ function recoverSaveFromBackupWithKeys(
       rollbackPrimary();
       return { ok: false, reason: '恢复写入后回读校验不一致，已尝试回滚，请导出备份以防丢失。' };
     }
-    const reinspected = inspectRawSavePayload(readback);
+    const reinspected = inspectRawSavePayload(readback, now);
     if (!reinspected.ok) {
       rollbackPrimary();
       return { ok: false, reason: `恢复后校验异常：${reinspected.reason}` };
@@ -1365,7 +2404,7 @@ function recoverSaveFromBackupWithKeys(
   }
 }
 
-export function recoverSaveFromBackup(now = Date.now()): RecoverBackupResult {
+export function recoverSaveFromBackup(now: number): RecoverBackupResult {
   return recoverSaveFromBackupWithKeys(LEGACY_SINGLE_SAVE_KEYS, now);
 }
 
@@ -1394,8 +2433,17 @@ export function getActiveSlotSession(): ActiveSlotSessionContext | null {
 function trySaveGameWithKeys(
   keys: Readonly<SaveKeyNamespace>,
   state: GameState,
-  options?: { allowOverwriteAbnormal?: boolean; now?: number }
+  options: {
+    allowOverwriteAbnormal?: boolean;
+    allowTerminalTransitionPersist?: boolean;
+    now: number;
+  }
 ): { ok: true; updatedLastSavedAt: number; backupUpdated: boolean } | { ok: false; reason: string } {
+  if (!options || !isValidNowTimestamp(options.now)) {
+    setNamespaceFailureReason(keys.namespaceId, 'invalid_now_timestamp');
+    return { ok: false, reason: 'invalid_now_timestamp' };
+  }
+  const now = options.now;
   const storage = getStorageOrNull();
   if (!storage) {
     setNamespaceFailureReason(keys.namespaceId, 'localStorage_unavailable');
@@ -1416,11 +2464,10 @@ function trySaveGameWithKeys(
   }
 
   try {
-    const now = options?.now ?? Date.now();
     const nextSaveCount = (state.autoSaveMeta?.saveCount ?? 0) + 1;
     const toSave: GameState = structuredClone(state);
     if (isModEnabled(toSave, 'perfect_zhetian')) {
-      snapshotModSaveBucket(toSave, 'perfect_zhetian');
+      snapshotModSaveBucket(toSave, 'perfect_zhetian', now);
     }
     toSave.version = CURRENT_SAVE_VERSION;
     toSave.lastSavedAt = now;
@@ -1429,11 +2476,46 @@ function trySaveGameWithKeys(
       saveCount: nextSaveCount,
       lastResult: 'ok',
     };
+
+    const nextAuth = ensureV12BadEndingAuthorityNormalized(toSave, now);
+    if (nextAuth.status === 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE') {
+      const reason = `evidence_conflict_refused_save:${nextAuth.isolationReason ?? 'unknown'}`;
+      setNamespaceFailureReason(keys.namespaceId, reason);
+      return { ok: false, reason };
+    }
+
+    const protection = inspectBadEndingProtectionWithKeys(keys, now);
+    if (protection.conflictDetected) {
+      const reason = `existing_slot_conflict_refused_save:${protection.blockingReason ?? 'unknown'}`;
+      setNamespaceFailureReason(keys.namespaceId, reason);
+      return { ok: false, reason };
+    }
+    if (protection.badEndingDetected) {
+      const sameBadEndingSave =
+        (!protection.blockingSaveId || protection.blockingSaveId === toSave.saveId) &&
+        nextAuth.lockedByBadEnding &&
+        nextAuth.status === 'TERMINAL_LOCKED' &&
+        Boolean(options.allowTerminalTransitionPersist);
+      if (!sameBadEndingSave) {
+        const reason = 'existing_slot_bad_ending_terminal_locked';
+        setNamespaceFailureReason(keys.namespaceId, reason);
+        return { ok: false, reason };
+      }
+    }
+
+    if (nextAuth.lockedByBadEnding && nextAuth.status === 'TERMINAL_LOCKED') {
+      const lockWriteRes = writeTerminalLockWithKeys(keys, toSave, now);
+      if (!lockWriteRes.ok) {
+        setNamespaceFailureReason(keys.namespaceId, lockWriteRes.reason);
+        return { ok: false, reason: lockWriteRes.reason };
+      }
+    }
+
     const plainJson = serializeGameStateToJson(toSave);
     const nextPayload = encryptSavePayload(plainJson);
 
     // Verify generated payload is cleanly reversible before touching storage
-    const selfCheck = inspectRawSavePayload(nextPayload);
+    const selfCheck = inspectRawSavePayload(nextPayload, now);
     if (!selfCheck.ok) {
       const reason = `save_self_check_failed:${selfCheck.reason}`;
       setNamespaceFailureReason(keys.namespaceId, reason);
@@ -1443,8 +2525,8 @@ function trySaveGameWithKeys(
     const prevRaw = storage.getItem(keys.primary);
     let backupUpdated = false;
     if (prevRaw !== null) {
-      const prevInsp = inspectRawSavePayload(prevRaw);
-      if (!prevInsp.ok && !options?.allowOverwriteAbnormal) {
+      const prevInsp = inspectRawSavePayload(prevRaw, now);
+      if (!prevInsp.ok && !options.allowOverwriteAbnormal) {
         const reason = `existing_save_${prevInsp.status.toLowerCase()}_refused_overwrite`;
         setNamespaceFailureReason(keys.namespaceId, reason);
         return { ok: false, reason };
@@ -1524,11 +2606,15 @@ function trySaveGameWithKeys(
 
 export function trySaveGameToStorage(
   state: GameState,
-  options?: { allowOverwriteAbnormal?: boolean; slotId?: SaveSlotId }
+  options: { allowOverwriteAbnormal?: boolean; slotId?: SaveSlotId; now: number }
 ): { ok: true; updatedLastSavedAt: number; backupUpdated: boolean } | { ok: false; reason: string } {
-  if (options?.slotId) {
+  if (!options || !isValidNowTimestamp(options.now)) {
+    return { ok: false, reason: 'invalid_now_timestamp' };
+  }
+  if (options.slotId) {
     return trySaveGameToSlot(options.slotId, state, {
       allowOverwriteAbnormal: options.allowOverwriteAbnormal,
+      now: options.now,
     });
   }
   return trySaveGameWithKeys(LEGACY_SINGLE_SAVE_KEYS, state, options);
@@ -1546,11 +2632,20 @@ function performProtectedResetTransactionWithKeys(
   options: {
     newPlayerName: string;
     mode: ResetTransactionMode;
-    now?: number;
+    now: number;
     prevalidatedState?: GameState;
     requireIndexCommitOnSuccess?: boolean;
   }
 ): ProtectedResetResult {
+  if (!options || !isValidNowTimestamp(options.now)) {
+    return {
+      ok: false,
+      reason: 'invalid_now_timestamp',
+      rolledBack: false,
+      oldSavePreserved: true,
+    };
+  }
+  const now = options.now;
   if (activeResetTxByNamespace.has(keys.namespaceId)) {
     return {
       ok: false,
@@ -1570,14 +2665,33 @@ function performProtectedResetTransactionWithKeys(
     };
   }
 
-  const txId = createUid('reset_tx');
+  const protection = inspectBadEndingProtectionWithKeys(keys, now);
+  if (protection.badEndingDetected || protection.conflictDetected) {
+    return {
+      ok: false,
+      reason:
+        protection.blockingReason ??
+        'slot_protected_by_bad_ending_or_conflict',
+      rolledBack: false,
+      oldSavePreserved: true,
+    };
+  }
+  if (options.mode === 'abandon_corrupted' && !protection.canAbandonCorrupted) {
+    return {
+      ok: false,
+      reason: 'slot_has_v12_risk_abandon_corrupted_blocked',
+      rolledBack: false,
+      oldSavePreserved: true,
+    };
+  }
+
+  const txId = `reset_tx_${now.toString(36)}`;
   activeResetTxByNamespace.set(keys.namespaceId, txId);
 
   try {
-    const now = options.now ?? Date.now();
     const fresh = options.prevalidatedState
       ? structuredClone(options.prevalidatedState)
-      : createInitialGameState(options.newPlayerName, now);
+      : createInitialGameState(options.newPlayerName, { now });
 
     const petXpCheck = validatePetXpPersistence(fresh.pets?.owned, 'performProtectedResetTransaction');
     if (!petXpCheck.ok) {
@@ -1601,11 +2715,21 @@ function performProtectedResetTransactionWithKeys(
       };
     }
 
+    const freshAuth = ensureV12BadEndingAuthorityNormalized(fresh, now);
+    if (freshAuth.status === 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE') {
+      return {
+        ok: false,
+        reason: `incoming_state_evidence_conflict:${freshAuth.isolationReason ?? 'unknown'}`,
+        rolledBack: false,
+        oldSavePreserved: true,
+      };
+    }
+
     let nextPayload: string;
     try {
       const toSave: GameState = structuredClone(fresh);
       if (isModEnabled(toSave, 'perfect_zhetian')) {
-        snapshotModSaveBucket(toSave, 'perfect_zhetian');
+        snapshotModSaveBucket(toSave, 'perfect_zhetian', now);
       }
       toSave.version = CURRENT_SAVE_VERSION;
       toSave.lastSavedAt = now;
@@ -1625,7 +2749,7 @@ function performProtectedResetTransactionWithKeys(
       };
     }
 
-    const preCheck = inspectRawSavePayload(nextPayload);
+    const preCheck = inspectRawSavePayload(nextPayload, now);
     if (
       !preCheck.ok ||
       preCheck.state.saveId !== fresh.saveId ||
@@ -1642,8 +2766,8 @@ function performProtectedResetTransactionWithKeys(
     // Read existing primary & backup BEFORE writing anything
     const prevPrimary = storage.getItem(keys.primary);
     const prevBackup = storage.getItem(keys.backup);
-    const prevPrimaryValid = prevPrimary !== null ? inspectRawSavePayload(prevPrimary).ok : false;
-    const prevBackupValid = prevBackup !== null ? inspectRawSavePayload(prevBackup).ok : false;
+    const prevPrimaryValid = prevPrimary !== null ? inspectRawSavePayload(prevPrimary, now).ok : false;
+    const prevBackupValid = prevBackup !== null ? inspectRawSavePayload(prevBackup, now).ok : false;
 
     // Step 1: Stage full pre-reset snapshots with strict readback verification
     if (prevPrimary !== null) {
@@ -1774,7 +2898,7 @@ function performProtectedResetTransactionWithKeys(
         };
       }
 
-      const verified = inspectRawSavePayload(readback);
+      const verified = inspectRawSavePayload(readback, now);
       if (
         !verified.ok ||
         verified.state.saveId !== fresh.saveId ||
@@ -1797,6 +2921,20 @@ function performProtectedResetTransactionWithKeys(
           rolledBack,
           oldSavePreserved: rolledBack || prevPrimaryValid || prevBackupValid,
         };
+      }
+
+      // If imported/reset state itself contains valid bad ending, write terminalLock too
+      if (freshAuth.lockedByBadEnding && freshAuth.status === 'TERMINAL_LOCKED') {
+        const lockRes = writeTerminalLockWithKeys(keys, verified.state, now);
+        if (!lockRes.ok) {
+          const rolledBack = rollbackAll();
+          return {
+            ok: false,
+            reason: `terminal_lock_write_failed:${lockRes.reason}`,
+            rolledBack,
+            oldSavePreserved: rolledBack || prevPrimaryValid || prevBackupValid,
+          };
+        }
       }
 
       // Step 4: New primary is verified! Mark PRIMARY_WRITTEN then reconcile backups
@@ -1869,12 +3007,21 @@ function performProtectedResetTransactionWithKeys(
 
       // Step 5: If slot-scoped, commit slot index before clearing resetTx (mandatory for start_new)
       if (keys.slotId) {
-        const indexRes = syncSingleSlotInIndex(storage, keys.slotId, {
-          state: verified.state,
-          storageHealth: 'VALID',
-          lastActiveSlotId: keys.slotId,
-          lastPlayedAt: now,
-        });
+        const indexStatus: SaveLoadStatus =
+          freshAuth.lockedByBadEnding && freshAuth.status === 'TERMINAL_LOCKED'
+            ? 'TERMINAL_LOCKED_WITH_STATE'
+            : 'VALID';
+        const indexRes = syncSingleSlotInIndex(
+          storage,
+          keys.slotId,
+          {
+            state: verified.state,
+            storageHealth: indexStatus,
+            lastActiveSlotId: keys.slotId,
+            lastPlayedAt: now,
+          },
+          now
+        );
         if (!indexRes.ok && options.requireIndexCommitOnSuccess) {
           const rolledBack = rollbackAll();
           if (rolledBack) {
@@ -1935,7 +3082,7 @@ function performProtectedResetTransactionWithKeys(
 export function performProtectedResetTransaction(options: {
   newPlayerName: string;
   mode: ResetTransactionMode;
-  now?: number;
+  now: number;
   slotId?: SaveSlotId;
 }): ProtectedResetResult {
   if (options.slotId) {
@@ -1949,6 +3096,12 @@ function guardedSaveGameWithKeys(
   state: GameState,
   context: SaveWriteGuardContext
 ): GuardedSaveResult {
+  if (!context || !isValidNowTimestamp(context.now)) {
+    const reason = 'guard_blocked_invalid_now_timestamp';
+    setNamespaceFailureReason(keys.namespaceId, reason);
+    return { ok: false, reason, blockedByGuard: true };
+  }
+  const now = context.now;
   if (legacyMigrationInProgress) {
     const reason = 'guard_blocked_legacy_migration_in_progress';
     setNamespaceFailureReason(keys.namespaceId, reason);
@@ -1969,11 +3122,57 @@ function guardedSaveGameWithKeys(
     setNamespaceFailureReason(keys.namespaceId, reason);
     return { ok: false, reason, blockedByGuard: true };
   }
-  if (context.loadStatus !== 'VALID' && context.loadStatus !== 'NEW_INITIALIZED') {
-    const reason = `guard_blocked_abnormal_save_status:${context.loadStatus}`;
+
+  // Evaluate incoming state's V12 terminal authority BEFORE checking loadStatus so first-time
+  // or retried terminal transitions can persist while routine auto-saves on locked states stay blocked.
+  const stateAuth = ensureV12BadEndingAuthorityNormalized(state, now);
+  if (stateAuth.status === 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE') {
+    const reason = `guard_blocked_evidence_conflict:${stateAuth.isolationReason ?? 'unknown'}`;
     setNamespaceFailureReason(keys.namespaceId, reason);
     return { ok: false, reason, blockedByGuard: true };
   }
+
+  const protection = inspectBadEndingProtectionWithKeys(keys, now);
+  if (protection.conflictDetected) {
+    const reason = `guard_blocked_existing_slot_conflict:${protection.blockingReason ?? 'unknown'}`;
+    setNamespaceFailureReason(keys.namespaceId, reason);
+    return { ok: false, reason, blockedByGuard: true };
+  }
+
+  let allowTerminalTransitionPersist = false;
+  if (stateAuth.lockedByBadEnding && stateAuth.status === 'TERMINAL_LOCKED') {
+    // Allow first-time terminal persist OR persisting when disk hasn't recorded terminal state yet
+    const alreadyPersistedSameSave =
+      protection.badEndingDetected &&
+      (!protection.blockingSaveId || protection.blockingSaveId === state.saveId);
+    if (alreadyPersistedSameSave && context.loadStatus === 'TERMINAL_LOCKED_WITH_STATE') {
+      const reason = 'guard_blocked_terminal_locked_read_only';
+      setNamespaceFailureReason(keys.namespaceId, reason);
+      return { ok: false, reason, blockedByGuard: true };
+    }
+    if (
+      context.loadStatus !== 'VALID' &&
+      context.loadStatus !== 'NEW_INITIALIZED' &&
+      context.loadStatus !== 'TERMINAL_LOCKED_WITH_STATE'
+    ) {
+      const reason = `guard_blocked_abnormal_save_status:${context.loadStatus}`;
+      setNamespaceFailureReason(keys.namespaceId, reason);
+      return { ok: false, reason, blockedByGuard: true };
+    }
+    allowTerminalTransitionPersist = true;
+  } else {
+    if (protection.badEndingDetected) {
+      const reason = 'guard_blocked_existing_slot_terminal_locked';
+      setNamespaceFailureReason(keys.namespaceId, reason);
+      return { ok: false, reason, blockedByGuard: true };
+    }
+    if (context.loadStatus !== 'VALID' && context.loadStatus !== 'NEW_INITIALIZED') {
+      const reason = `guard_blocked_abnormal_save_status:${context.loadStatus}`;
+      setNamespaceFailureReason(keys.namespaceId, reason);
+      return { ok: false, reason, blockedByGuard: true };
+    }
+  }
+
   if (context.gameStateInitialized === false) {
     const reason = 'guard_blocked_gamestate_uninitialized';
     setNamespaceFailureReason(keys.namespaceId, reason);
@@ -2056,7 +3255,11 @@ function guardedSaveGameWithKeys(
     }
   }
 
-  const res = trySaveGameWithKeys(keys, state, { allowOverwriteAbnormal: context.allowSaveIdChange });
+  const res = trySaveGameWithKeys(keys, state, {
+    allowOverwriteAbnormal: context.allowSaveIdChange,
+    allowTerminalTransitionPersist,
+    now,
+  });
   if (!res.ok) {
     return { ok: false, reason: res.reason, blockedByGuard: false };
   }
@@ -2077,8 +3280,8 @@ export function guardedSaveGameToStorage(
   return guardedSaveGameWithKeys(LEGACY_SINGLE_SAVE_KEYS, state, context);
 }
 
-export function saveGameToStorage(state: GameState): boolean {
-  return trySaveGameToStorage(state).ok;
+export function saveGameToStorage(state: GameState, now: number): boolean {
+  return trySaveGameToStorage(state, { now }).ok;
 }
 
 export function hasSavedGame(): boolean {
@@ -2091,9 +3294,12 @@ export function hasSavedGame(): boolean {
   }
 }
 
-export function loadGameFromStorage(): { state: GameState; elapsedSec: number } | null {
+export function loadGameFromStorage(
+  now: number
+): { state: GameState; elapsedSec: number } | null {
   try {
-    const res = inspectAndLoadSaveFromStorage(Date.now());
+    if (!isValidNowTimestamp(now)) return null;
+    const res = inspectAndLoadSaveFromStorage(now);
     if (res.status !== 'VALID' || !res.state) return null;
     return { state: res.state, elapsedSec: res.elapsedSec };
   } catch {
@@ -2192,8 +3398,18 @@ function buildSlotMetaFromInspection(
   const migrationStatus: SlotMigrationStatus =
     existingMeta?.migrationStatus ?? (slotId === 'slot_1' ? 'none' : 'not_needed');
 
-  if (inspection.status === 'VALID' && inspection.state) {
+  if (
+    (inspection.status === 'VALID' || inspection.status === 'TERMINAL_LOCKED_WITH_STATE') &&
+    inspection.state
+  ) {
     const st = inspection.state;
+    const v12Touch = didStateTouchV12(st);
+    const v12Water = Math.max(
+      existingMeta?.v12CorruptionWatermark ?? 0,
+      typeof st.volume12?.v12Corruption === 'number' && Number.isFinite(st.volume12.v12Corruption)
+        ? st.volume12.v12Corruption
+        : 0
+    );
     return {
       slotId,
       slotIndex,
@@ -2206,8 +3422,11 @@ function buildSlotMetaFromInspection(
       displayName: st.playerName,
       realmIndex: st.realmIndex,
       playerLevel: st.level,
-      storageHealth: 'VALID',
+      storageHealth: inspection.status,
       migrationStatus,
+      badEndingLocked: inspection.status === 'TERMINAL_LOCKED_WITH_STATE' || Boolean(existingMeta?.badEndingLocked),
+      v12Touched: v12Touch || Boolean(existingMeta?.v12Touched),
+      v12CorruptionWatermark: v12Water,
     };
   }
 
@@ -2215,35 +3434,45 @@ function buildSlotMetaFromInspection(
     return createEmptySlotMeta(slotId, migrationStatus);
   }
 
-  // Abnormal or RECOVERY_REQUIRED: NEVER treat as empty!
-  const backupSt = inspection.backup.state;
+  // Abnormal or RECOVERY_REQUIRED or TERMINAL_LOCKED_NO_RECOVERABLE_STATE or EVIDENCE_CONFLICT_OR_UNVERIFIABLE: NEVER treat as empty!
+  const backupSt = inspection.backup.state ?? inspection.state ?? undefined;
+  const tlRec = inspection.terminalLockRecord;
   return {
     slotId,
     slotIndex,
     occupied: true,
-    saveId: backupSt?.saveId ?? existingMeta?.saveId ?? null,
+    saveId: tlRec?.saveId ?? backupSt?.saveId ?? existingMeta?.saveId ?? null,
     createdAt: backupSt?.createdAt ?? existingMeta?.createdAt ?? null,
     lastSavedAt: backupSt?.lastSavedAt ?? existingMeta?.lastSavedAt ?? null,
     lastPlayedAt: existingMeta?.lastPlayedAt ?? null,
     saveVersion: inspection.detectedVersion ?? backupSt?.version ?? existingMeta?.saveVersion ?? null,
-    displayName: backupSt?.playerName ?? existingMeta?.displayName ?? null,
-    realmIndex: backupSt?.realmIndex ?? existingMeta?.realmIndex ?? null,
+    displayName: tlRec?.playerName ?? backupSt?.playerName ?? existingMeta?.displayName ?? null,
+    realmIndex: tlRec?.realmIndex ?? backupSt?.realmIndex ?? existingMeta?.realmIndex ?? null,
     playerLevel: backupSt?.level ?? existingMeta?.playerLevel ?? null,
     storageHealth: inspection.status,
     migrationStatus,
+    badEndingLocked:
+      Boolean(inspection.protection?.badEndingDetected) ||
+      inspection.status === 'TERMINAL_LOCKED_NO_RECOVERABLE_STATE' ||
+      Boolean(existingMeta?.badEndingLocked),
+    v12Touched:
+      Boolean(inspection.hasV12Risk) ||
+      Boolean(inspection.protection?.hasV12Risk) ||
+      Boolean(existingMeta?.v12Touched),
+    v12CorruptionWatermark: existingMeta?.v12CorruptionWatermark ?? 0,
   };
 }
 
 function buildReconciledIndexFromStorage(
   storage: Storage,
   existingIndex: SaveSlotsIndexRecord | null,
+  now: number,
   overrides?: {
     legacyMigration?: SaveSlotsIndexRecord['legacyMigration'];
     lastActiveSlotId?: SaveSlotId | null;
     slotMetaPatches?: Partial<Record<SaveSlotId, Partial<SaveSlotMeta>>>;
   }
 ): SaveSlotsIndexRecord {
-  const now = Date.now();
   const slots = {} as Record<SaveSlotId, SaveSlotMeta>;
   for (const slotId of SAVE_SLOT_IDS) {
     const insp = inspectAndLoadSaveWithKeys(getSlotStorageKeys(slotId), now);
@@ -2276,10 +3505,11 @@ function syncSingleSlotInIndex(
     storageHealth?: SaveLoadStatus;
     lastActiveSlotId?: SaveSlotId | null;
     lastPlayedAt?: number;
-  }
+  },
+  now: number
 ): { ok: true } | { ok: false; reason: string } {
   const existing = readSaveSlotsIndex(storage);
-  const insp = inspectAndLoadSaveWithKeys(getSlotStorageKeys(slotId));
+  const insp = inspectAndLoadSaveWithKeys(getSlotStorageKeys(slotId), now);
   const updatedMeta = buildSlotMetaFromInspection(
     slotId,
     insp,
@@ -2294,13 +3524,28 @@ function syncSingleSlotInIndex(
     updatedMeta.displayName = patch.state.playerName;
     updatedMeta.realmIndex = patch.state.realmIndex;
     updatedMeta.playerLevel = patch.state.level;
-    updatedMeta.storageHealth = patch.storageHealth ?? 'VALID';
+    updatedMeta.storageHealth = patch.storageHealth ?? insp.status;
+    updatedMeta.badEndingLocked =
+      updatedMeta.badEndingLocked ||
+      patch.storageHealth === 'TERMINAL_LOCKED_WITH_STATE' ||
+      (patch.state.volume12?.endingReached === 'corruption_ending' &&
+        Boolean(patch.state.volume12?.endingLocked));
+    updatedMeta.v12Touched = updatedMeta.v12Touched || didStateTouchV12(patch.state);
+    if (
+      typeof patch.state.volume12?.v12Corruption === 'number' &&
+      Number.isFinite(patch.state.volume12.v12Corruption)
+    ) {
+      updatedMeta.v12CorruptionWatermark = Math.max(
+        updatedMeta.v12CorruptionWatermark ?? 0,
+        patch.state.volume12.v12Corruption
+      );
+    }
   }
   if (patch.lastPlayedAt !== undefined) {
     updatedMeta.lastPlayedAt = patch.lastPlayedAt;
   }
 
-  const nextIndex = buildReconciledIndexFromStorage(storage, existing, {
+  const nextIndex = buildReconciledIndexFromStorage(storage, existing, now, {
     lastActiveSlotId:
       patch.lastActiveSlotId !== undefined
         ? patch.lastActiveSlotId
@@ -2320,7 +3565,8 @@ function hasAnySlotStorageArtifacts(storage: Storage, slotId: SaveSlotId): boole
     storage.getItem(keys.backup) !== null ||
     storage.getItem(keys.preRecovery) !== null ||
     storage.getItem(keys.resetBackupArchive) !== null ||
-    storage.getItem(keys.resetTx) !== null
+    storage.getItem(keys.resetTx) !== null ||
+    storage.getItem(keys.terminalLock) !== null
   );
 }
 
@@ -2354,6 +3600,7 @@ function rollbackSlot1MigrationArtifacts(storage: Storage): void {
     s1Keys.preRecovery,
     s1Keys.resetBackupArchive,
     s1Keys.resetTx,
+    s1Keys.terminalLock,
     LEGACY_MIGRATION_TX_KEY,
   ]) {
     try {
@@ -2364,12 +3611,20 @@ function rollbackSlot1MigrationArtifacts(storage: Storage): void {
   }
 }
 
-export function migrateLegacySingleSaveToSlot1(now = Date.now()): {
+export function migrateLegacySingleSaveToSlot1(now: number): {
   ok: boolean;
   migrated: boolean;
   status: LegacyMigrationOverallStatus;
   errorReason: string | null;
 } {
+  if (!isValidNowTimestamp(now)) {
+    return {
+      ok: false,
+      migrated: false,
+      status: 'failed',
+      errorReason: 'invalid_now_timestamp',
+    };
+  }
   if (legacyMigrationInProgress) {
     return {
       ok: false,
@@ -2393,7 +3648,7 @@ export function migrateLegacySingleSaveToSlot1(now = Date.now()): {
     const existingIndex = readSaveSlotsIndex(storage);
     const pendingTx = parseLegacyMigrationTx(storage);
 
-    // 1) Strict idempotency FIRST: once index committed completed_*, stale LEGACY_MIGRATION_TX_KEY (e.g. if removeItem failed) must NEVER roll back or re-migrate slot_1
+    // 1) Strict idempotency FIRST: once index committed completed_*, stale LEGACY_MIGRATION_TX_KEY must NEVER roll back or re-migrate slot_1
     const doneStatuses: ReadonlySet<LegacyMigrationOverallStatus> = new Set([
       'completed_migrated',
       'completed_empty',
@@ -2420,16 +3675,16 @@ export function migrateLegacySingleSaveToSlot1(now = Date.now()): {
       const s1Keys = getSlotStorageKeys('slot_1');
       if (!pendingTx.hadPreExistingSlot1) {
         const s1Insp = inspectAndLoadSaveWithKeys(s1Keys, now);
-        const s1BakInsp = inspectSaveBackupWithKeys(s1Keys);
+        const s1BakInsp = inspectSaveBackupWithKeys(s1Keys, now);
         if (
           pendingTx.sourceKind === 'valid_primary' &&
-          s1Insp.status === 'VALID' &&
+          (s1Insp.status === 'VALID' || s1Insp.status === 'TERMINAL_LOCKED_WITH_STATE') &&
           s1Insp.state &&
           s1Insp.state.saveId === pendingTx.targetSaveId &&
           s1BakInsp.valid
         ) {
           // Migration payload & backup already verified; finish committing index & clear tx
-          const reconciled = buildReconciledIndexFromStorage(storage, existingIndex, {
+          const reconciled = buildReconciledIndexFromStorage(storage, existingIndex, now, {
             lastActiveSlotId: 'slot_1',
             legacyMigration: {
               status: 'completed_migrated',
@@ -2465,9 +3720,9 @@ export function migrateLegacySingleSaveToSlot1(now = Date.now()): {
             errorReason: null,
           };
         }
-        // Identity guard: never wipe slot_1 if it already holds a valid save with a distinct saveId
+        // Identity guard: never wipe slot_1 if it already holds a valid or terminal-locked save with a distinct saveId
         if (
-          s1Insp.status === 'VALID' &&
+          (s1Insp.status === 'VALID' || s1Insp.status === 'TERMINAL_LOCKED_WITH_STATE') &&
           s1Insp.state &&
           pendingTx.targetSaveId &&
           s1Insp.state.saveId !== pendingTx.targetSaveId
@@ -2478,7 +3733,6 @@ export function migrateLegacySingleSaveToSlot1(now = Date.now()): {
             // non-fatal cleanup; step 3 will reconcile index without overwriting slot_1
           }
         } else {
-          // Incomplete or unverified partial migration -> roll back partial slot_1 artifacts cleanly (legacy keys untouched!)
           rollbackSlot1MigrationArtifacts(storage);
         }
       } else {
@@ -2494,8 +3748,10 @@ export function migrateLegacySingleSaveToSlot1(now = Date.now()): {
     if (hasAnySlotStorageArtifacts(storage, 'slot_1')) {
       const s1Insp = inspectSaveSlot('slot_1', now);
       const inferredStatus: LegacyMigrationOverallStatus =
-        s1Insp.status === 'VALID' ? 'completed_migrated' : 'completed_abnormal';
-      const reconciled = buildReconciledIndexFromStorage(storage, existingIndex, {
+        s1Insp.status === 'VALID' || s1Insp.status === 'TERMINAL_LOCKED_WITH_STATE'
+          ? 'completed_migrated'
+          : 'completed_abnormal';
+      const reconciled = buildReconciledIndexFromStorage(storage, existingIndex, now, {
         lastActiveSlotId: existingIndex?.lastActiveSlotId ?? 'slot_1',
         legacyMigration: {
           status: inferredStatus,
@@ -2507,7 +3763,10 @@ export function migrateLegacySingleSaveToSlot1(now = Date.now()): {
         },
         slotMetaPatches: {
           slot_1: {
-            migrationStatus: s1Insp.status === 'VALID' ? 'migrated' : 'migrated_abnormal',
+            migrationStatus:
+              s1Insp.status === 'VALID' || s1Insp.status === 'TERMINAL_LOCKED_WITH_STATE'
+                ? 'migrated'
+                : 'migrated_abnormal',
           },
         },
       });
@@ -2526,16 +3785,18 @@ export function migrateLegacySingleSaveToSlot1(now = Date.now()): {
     const legacyPreRecovery = storage.getItem(SAVE_PRE_RECOVERY_BACKUP_KEY);
     const legacyResetArchive = storage.getItem(SAVE_RESET_BACKUP_ARCHIVE_KEY);
     const legacyResetTx = storage.getItem(SAVE_RESET_TX_KEY);
+    const legacyTerminalLock = storage.getItem(LEGACY_SINGLE_SAVE_KEYS.terminalLock);
 
     const hasAnyLegacy =
       legacyPrimary !== null ||
       legacyBackup !== null ||
       legacyPreRecovery !== null ||
       legacyResetArchive !== null ||
-      legacyResetTx !== null;
+      legacyResetTx !== null ||
+      legacyTerminalLock !== null;
 
     if (!hasAnyLegacy) {
-      const emptyIndex = buildReconciledIndexFromStorage(storage, existingIndex, {
+      const emptyIndex = buildReconciledIndexFromStorage(storage, existingIndex, now, {
         lastActiveSlotId: null,
         legacyMigration: {
           status: 'completed_empty',
@@ -2563,8 +3824,12 @@ export function migrateLegacySingleSaveToSlot1(now = Date.now()): {
     const legacyInspection = inspectAndLoadSaveWithKeys(LEGACY_SINGLE_SAVE_KEYS, now);
     const s1Keys = getSlotStorageKeys('slot_1');
 
-    // Case A: Valid legacy save (WDCS1, plaintext JSON, or v1) -> migrate cleanly to slot_1
-    if (legacyInspection.status === 'VALID' && legacyInspection.state) {
+    // Case A: Valid or terminally-locked legacy save -> migrate cleanly to slot_1 preserving bad ending locks
+    if (
+      (legacyInspection.status === 'VALID' ||
+        legacyInspection.status === 'TERMINAL_LOCKED_WITH_STATE') &&
+      legacyInspection.state
+    ) {
       const migratedState = structuredClone(legacyInspection.state);
       const petXpCheck = validatePetXpPersistence(migratedState.pets?.owned, 'migrateLegacySingleSave');
       if (!petXpCheck.ok) {
@@ -2589,7 +3854,7 @@ export function migrateLegacySingleSaveToSlot1(now = Date.now()): {
       }
 
       if (isModEnabled(migratedState, 'perfect_zhetian')) {
-        snapshotModSaveBucket(migratedState, 'perfect_zhetian');
+        snapshotModSaveBucket(migratedState, 'perfect_zhetian', now);
       }
       migratedState.version = CURRENT_SAVE_VERSION;
 
@@ -2608,7 +3873,7 @@ export function migrateLegacySingleSaveToSlot1(now = Date.now()): {
         };
       }
 
-      const selfCheck = inspectRawSavePayload(slot1PrimaryPayload);
+      const selfCheck = inspectRawSavePayload(slot1PrimaryPayload, now);
       if (
         !selfCheck.ok ||
         selfCheck.state.saveId !== migratedState.saveId ||
@@ -2623,7 +3888,7 @@ export function migrateLegacySingleSaveToSlot1(now = Date.now()): {
         };
       }
 
-      const txId = createUid('mig_tx');
+      const txId = `mig_tx_${now.toString(36)}`;
       const txBase: LegacyMigrationTransactionRecord = {
         txId,
         phase: 'STARTED',
@@ -2658,7 +3923,7 @@ export function migrateLegacySingleSaveToSlot1(now = Date.now()): {
             errorReason: 'migration_slot1_primary_readback_mismatch',
           };
         }
-        const primaryReinsp = inspectRawSavePayload(primaryReadback);
+        const primaryReinsp = inspectRawSavePayload(primaryReadback, now);
         if (!primaryReinsp.ok || primaryReinsp.state.saveId !== migratedState.saveId) {
           rollbackSlot1MigrationArtifacts(storage);
           return {
@@ -2667,6 +3932,19 @@ export function migrateLegacySingleSaveToSlot1(now = Date.now()): {
             status: 'failed',
             errorReason: 'migration_slot1_primary_verify_failed',
           };
+        }
+
+        if (legacyInspection.status === 'TERMINAL_LOCKED_WITH_STATE') {
+          const lockRes = writeTerminalLockWithKeys(s1Keys, migratedState, now);
+          if (!lockRes.ok) {
+            rollbackSlot1MigrationArtifacts(storage);
+            return {
+              ok: false,
+              migrated: false,
+              status: 'failed',
+              errorReason: `migration_terminal_lock_failed:${lockRes.reason}`,
+            };
+          }
         }
 
         storage.setItem(
@@ -2691,7 +3969,7 @@ export function migrateLegacySingleSaveToSlot1(now = Date.now()): {
           JSON.stringify({ ...txBase, phase: 'SLOT1_BACKUP_WRITTEN' } satisfies LegacyMigrationTransactionRecord)
         );
 
-        const nextIndex = buildReconciledIndexFromStorage(storage, existingIndex, {
+        const nextIndex = buildReconciledIndexFromStorage(storage, existingIndex, now, {
           lastActiveSlotId: 'slot_1',
           legacyMigration: {
             status: 'completed_migrated',
@@ -2740,14 +4018,14 @@ export function migrateLegacySingleSaveToSlot1(now = Date.now()): {
       }
     }
 
-    // Case B: Abnormal / RECOVERY_REQUIRED legacy save -> copy raw artifacts verbatim to slot_1 and lock slot_1
-    const txId = createUid('mig_tx');
+    // Case B: Abnormal / RECOVERY_REQUIRED / CONFLICT legacy save -> copy raw artifacts verbatim to slot_1 and lock slot_1
+    const txId = `mig_tx_${now.toString(36)}`;
     const txAbn: LegacyMigrationTransactionRecord = {
       txId,
       phase: 'STARTED',
       startedAt: now,
       targetSlotId: 'slot_1',
-      targetSaveId: legacyInspection.backup.state?.saveId ?? null,
+      targetSaveId: legacyInspection.backup.state?.saveId ?? legacyInspection.terminalLockRecord?.saveId ?? null,
       sourceKind: 'abnormal_or_recovery',
       hadPreExistingSlot1: false,
     };
@@ -2771,6 +4049,7 @@ export function migrateLegacySingleSaveToSlot1(now = Date.now()): {
         [s1Keys.preRecovery, legacyPreRecovery],
         [s1Keys.resetBackupArchive, legacyResetArchive],
         [s1Keys.resetTx, legacyResetTx],
+        [s1Keys.terminalLock, legacyTerminalLock],
       ];
 
       for (const [targetKey, rawVal] of copyPairs) {
@@ -2787,7 +4066,7 @@ export function migrateLegacySingleSaveToSlot1(now = Date.now()): {
         }
       }
 
-      const abnIndex = buildReconciledIndexFromStorage(storage, existingIndex, {
+      const abnIndex = buildReconciledIndexFromStorage(storage, existingIndex, now, {
         lastActiveSlotId: 'slot_1',
         legacyMigration: {
           status: 'completed_abnormal',
@@ -2795,7 +4074,10 @@ export function migrateLegacySingleSaveToSlot1(now = Date.now()): {
           completedAt: now,
           sourceKey: SAVE_STORAGE_KEY,
           migratedSlotId: 'slot_1',
-          migratedSaveId: legacyInspection.backup.state?.saveId ?? null,
+          migratedSaveId:
+            legacyInspection.backup.state?.saveId ??
+            legacyInspection.terminalLockRecord?.saveId ??
+            null,
           lastError: legacyInspection.errorReason,
         },
         slotMetaPatches: {
@@ -2839,7 +4121,7 @@ export function migrateLegacySingleSaveToSlot1(now = Date.now()): {
   }
 }
 
-export function listSaveSlots(now = Date.now()): SaveSlotInspectionEntry[] {
+export function listSaveSlots(now: number): SaveSlotInspectionEntry[] {
   const storage = getStorageOrNull();
   const index = storage ? readSaveSlotsIndex(storage) : null;
   return SAVE_SLOT_IDS.map((slotId) => {
@@ -2854,7 +4136,18 @@ export function listSaveSlots(now = Date.now()): SaveSlotInspectionEntry[] {
   });
 }
 
-export function initializeSaveSlotSystem(now = Date.now()): SaveSlotSystemInitResult {
+export function initializeSaveSlotSystem(now: number): SaveSlotSystemInitResult {
+  if (!isValidNowTimestamp(now)) {
+    const slots = listSaveSlots(now);
+    return {
+      ok: false,
+      migratedFromLegacy: false,
+      legacyMigrationStatus: 'failed',
+      migrationError: 'invalid_now_timestamp',
+      slots,
+      lastActiveSlotId: null,
+    };
+  }
   const mig = migrateLegacySingleSaveToSlot1(now);
   const storage = getStorageOrNull();
   const index = storage ? readSaveSlotsIndex(storage) : null;
@@ -2871,40 +4164,139 @@ export function initializeSaveSlotSystem(now = Date.now()): SaveSlotSystemInitRe
 
 export function loadSaveSlot(
   slotId: SaveSlotId,
-  now = Date.now()
-):
-  | { ok: true; state: GameState; elapsedSec: number; inspection: SaveLoadInspectionResult }
-  | { ok: false; reason: string; inspection: SaveLoadInspectionResult } {
+  now: number
+): LoadSaveSlotResult {
+  if (!isValidNowTimestamp(now)) {
+    const fallbackInsp = inspectAndLoadSaveWithKeys(getSlotStorageKeys('slot_1'), now);
+    return {
+      ok: false,
+      kind: 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE',
+      status: 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE',
+      reason: '系统时钟参数非法，已拒绝加载存档槽位。',
+      diagnosticPayload: JSON.stringify({ error: 'invalid_now_timestamp', slotId }, null, 2),
+      inspection: fallbackInsp,
+    };
+  }
   if (!isValidSaveSlotId(slotId)) {
     const fallbackInsp = inspectAndLoadSaveWithKeys(getSlotStorageKeys('slot_1'), now);
-    return { ok: false, reason: 'invalid_slot_id', inspection: fallbackInsp };
+    return {
+      ok: false,
+      kind: 'CORRUPTED_UNRECOVERABLE',
+      status: 'CORRUPTED',
+      reason: 'invalid_slot_id',
+      hasV12Risk: false,
+      inspection: fallbackInsp,
+    };
   }
   const inspection = inspectSaveSlot(slotId, now);
+
+  if (inspection.status === 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE') {
+    return {
+      ok: false,
+      kind: 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE',
+      status: 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE',
+      reason:
+        inspection.errorReason ??
+        '槽位终局证据存在冲突或不可验证，已隔离为全局只读状态。',
+      state: inspection.state,
+      diagnosticPayload:
+        inspection.diagnosticPayload ??
+        inspection.protection?.diagnosticPayload ??
+        JSON.stringify({ status: inspection.status, slotId, error: inspection.errorReason }, null, 2),
+      inspection,
+    };
+  }
+
+  if (inspection.status === 'TERMINAL_LOCKED_NO_RECOVERABLE_STATE') {
+    return {
+      ok: false,
+      kind: 'TERMINAL_LOCKED_NO_RECOVERABLE_STATE',
+      status: 'TERMINAL_LOCKED_NO_RECOVERABLE_STATE',
+      reason:
+        inspection.errorReason ??
+        '原存档正文缺失或已损坏，但坏结局终局锁仍然有效，禁止恢复或重置该槽位。',
+      terminalLockRecord: inspection.terminalLockRecord!,
+      canExportDiagnosticEvidence: true,
+      inspection,
+    };
+  }
+
+  if (inspection.status === 'TERMINAL_LOCKED_WITH_STATE' && inspection.state) {
+    const storage = getStorageOrNull();
+    if (storage) {
+      try {
+        syncSingleSlotInIndex(
+          storage,
+          slotId,
+          {
+            state: inspection.state,
+            storageHealth: 'TERMINAL_LOCKED_WITH_STATE',
+            lastActiveSlotId: slotId,
+            lastPlayedAt: now,
+          },
+          now
+        );
+      } catch {
+        // non-fatal
+      }
+    }
+    return {
+      ok: true,
+      kind: 'TERMINAL_LOCKED_WITH_STATE',
+      state: inspection.state,
+      elapsedSec: 0,
+      terminalPersisted: true,
+      inspection,
+    };
+  }
+
+  if (inspection.status === 'RECOVERY_REQUIRED') {
+    return {
+      ok: false,
+      kind: 'RECOVERY_REQUIRED',
+      status: 'RECOVERY_REQUIRED',
+      reason: inspection.errorReason ?? '主存档已缺失，请先从备份恢复。',
+      canInPlaceRecover: Boolean(inspection.canInPlaceRecover),
+      canRecoverToEmptySlot: Boolean(inspection.canRecoverToEmptySlot),
+      inspection,
+    };
+  }
+
   if (inspection.status !== 'VALID' || !inspection.state) {
     return {
       ok: false,
+      kind: 'CORRUPTED_UNRECOVERABLE',
+      status: inspection.status,
       reason:
         inspection.status === 'MISSING'
           ? '该存档槽位为空槽位，请先新建存档。'
           : (inspection.errorReason ?? `存档状态异常：${inspection.status}`),
+      hasV12Risk: Boolean(inspection.hasV12Risk),
       inspection,
     };
   }
+
   const storage = getStorageOrNull();
   if (storage) {
     try {
-      syncSingleSlotInIndex(storage, slotId, {
-        state: inspection.state,
-        storageHealth: 'VALID',
-        lastActiveSlotId: slotId,
-        lastPlayedAt: now,
-      });
+      syncSingleSlotInIndex(
+        storage,
+        slotId,
+        {
+          state: inspection.state,
+          storageHealth: 'VALID',
+          lastActiveSlotId: slotId,
+          lastPlayedAt: now,
+        },
+        now
+      );
     } catch {
       // non-fatal index refresh on load
     }
   }
   return {
     ok: true,
+    kind: 'PLAYABLE',
     state: inspection.state,
     elapsedSec: inspection.elapsedSec,
     inspection,
@@ -2913,12 +4305,20 @@ export function loadSaveSlot(
 
 export function createNewSaveInSlot(
   slotId: SaveSlotId,
-  options: { playerName: string; now?: number }
+  options: { playerName: string; now: number }
 ): ProtectedResetResult {
   if (!isValidSaveSlotId(slotId)) {
     return {
       ok: false,
       reason: 'invalid_slot_id',
+      rolledBack: false,
+      oldSavePreserved: true,
+    };
+  }
+  if (!options || !isValidNowTimestamp(options.now)) {
+    return {
+      ok: false,
+      reason: 'invalid_now_timestamp',
       rolledBack: false,
       oldSavePreserved: true,
     };
@@ -2932,7 +4332,7 @@ export function createNewSaveInSlot(
       oldSavePreserved: true,
     };
   }
-  const current = inspectSaveSlot(slotId, options.now ?? Date.now());
+  const current = inspectSaveSlot(slotId, options.now);
   if (
     current.status !== 'MISSING' ||
     current.rawDataPresent ||
@@ -2943,7 +4343,7 @@ export function createNewSaveInSlot(
     return {
       ok: false,
       reason:
-        current.status === 'VALID'
+        current.status === 'VALID' || current.status === 'TERMINAL_LOCKED_WITH_STATE'
           ? 'target_slot_already_occupied'
           : `target_slot_not_empty_abnormal:${current.status}`,
       rolledBack: false,
@@ -2962,10 +4362,17 @@ export function createNewSaveInSlot(
 export function trySaveGameToSlot(
   slotId: SaveSlotId,
   state: GameState,
-  options?: { allowOverwriteAbnormal?: boolean; now?: number }
+  options: {
+    allowOverwriteAbnormal?: boolean;
+    allowTerminalTransitionPersist?: boolean;
+    now: number;
+  }
 ): { ok: true; updatedLastSavedAt: number; backupUpdated: boolean } | { ok: false; reason: string } {
   if (!isValidSaveSlotId(slotId)) {
     return { ok: false, reason: 'invalid_slot_id' };
+  }
+  if (!options || !isValidNowTimestamp(options.now)) {
+    return { ok: false, reason: 'invalid_now_timestamp' };
   }
   const keys = getSlotStorageKeys(slotId);
   const res = trySaveGameWithKeys(keys, state, options);
@@ -2973,11 +4380,20 @@ export function trySaveGameToSlot(
     const storage = getStorageOrNull();
     if (storage) {
       try {
-        syncSingleSlotInIndex(storage, slotId, {
-          state: { ...state, lastSavedAt: res.updatedLastSavedAt },
-          storageHealth: 'VALID',
-          lastActiveSlotId: slotId,
-        });
+        const savedAuth = ensureV12BadEndingAuthorityNormalized(structuredClone(state), options.now);
+        syncSingleSlotInIndex(
+          storage,
+          slotId,
+          {
+            state: { ...state, lastSavedAt: res.updatedLastSavedAt },
+            storageHealth:
+              savedAuth.lockedByBadEnding && savedAuth.status === 'TERMINAL_LOCKED'
+                ? 'TERMINAL_LOCKED_WITH_STATE'
+                : 'VALID',
+            lastActiveSlotId: slotId,
+          },
+          options.now
+        );
       } catch {
         // non-fatal index refresh after primary + backup already verified
       }
@@ -2994,17 +4410,29 @@ export function guardedSaveGameToSlot(
   if (!isValidSaveSlotId(slotId)) {
     return { ok: false, reason: 'guard_blocked_invalid_slot_id', blockedByGuard: true };
   }
+  if (!context || !isValidNowTimestamp(context.now)) {
+    return { ok: false, reason: 'guard_blocked_invalid_now_timestamp', blockedByGuard: true };
+  }
   const keys = getSlotStorageKeys(slotId);
   const res = guardedSaveGameWithKeys(keys, state, { ...context, slotId });
   if (res.ok) {
     const storage = getStorageOrNull();
     if (storage) {
       try {
-        syncSingleSlotInIndex(storage, slotId, {
-          state: { ...state, lastSavedAt: res.updatedLastSavedAt },
-          storageHealth: 'VALID',
-          lastActiveSlotId: slotId,
-        });
+        const savedAuth = ensureV12BadEndingAuthorityNormalized(structuredClone(state), context.now);
+        syncSingleSlotInIndex(
+          storage,
+          slotId,
+          {
+            state: { ...state, lastSavedAt: res.updatedLastSavedAt },
+            storageHealth:
+              savedAuth.lockedByBadEnding && savedAuth.status === 'TERMINAL_LOCKED'
+                ? 'TERMINAL_LOCKED_WITH_STATE'
+                : 'VALID',
+            lastActiveSlotId: slotId,
+          },
+          context.now
+        );
       } catch {
         // non-fatal
       }
@@ -3015,21 +4443,29 @@ export function guardedSaveGameToSlot(
 
 export function recoverSaveSlotFromBackup(
   slotId: SaveSlotId,
-  now = Date.now()
+  now: number
 ): RecoverBackupResult {
   if (!isValidSaveSlotId(slotId)) {
     return { ok: false, reason: '无效的存档槽位标识。' };
+  }
+  if (!isValidNowTimestamp(now)) {
+    return { ok: false, reason: '系统时钟参数非法，已拒绝执行槽位恢复。' };
   }
   const res = recoverSaveFromBackupWithKeys(getSlotStorageKeys(slotId), now);
   if (res.ok) {
     const storage = getStorageOrNull();
     if (storage) {
       try {
-        syncSingleSlotInIndex(storage, slotId, {
-          state: res.state,
-          storageHealth: 'VALID',
-          lastActiveSlotId: slotId,
-        });
+        syncSingleSlotInIndex(
+          storage,
+          slotId,
+          {
+            state: res.state,
+            storageHealth: 'VALID',
+            lastActiveSlotId: slotId,
+          },
+          now
+        );
       } catch {
         // non-fatal
       }
@@ -3038,18 +4474,104 @@ export function recoverSaveSlotFromBackup(
   return res;
 }
 
+export function recoverSaveSlotBackupIntoEmptySlot(
+  srcSlotId: SaveSlotId,
+  targetEmptySlotId: SaveSlotId,
+  now: number
+):
+  | { ok: true; state: GameState; targetSlotId: SaveSlotId; message: string }
+  | { ok: false; reason: string } {
+  if (!isValidSaveSlotId(srcSlotId) || !isValidSaveSlotId(targetEmptySlotId)) {
+    return { ok: false, reason: '无效的源槽位或目标槽位标识。' };
+  }
+  if (srcSlotId === targetEmptySlotId) {
+    return { ok: false, reason: '禁止在原损坏槽位执行“空槽位恢复”，请选择一个完全空的独立槽位。' };
+  }
+  if (!isValidNowTimestamp(now)) {
+    return { ok: false, reason: '系统时钟参数非法，已拒绝执行空槽位备份恢复。' };
+  }
+  const storage = getStorageOrNull();
+  if (!storage) {
+    return { ok: false, reason: '本地存储不可用。' };
+  }
+
+  const srcProtection = inspectSlotBadEndingProtection(srcSlotId, now);
+  if (srcProtection.badEndingDetected || srcProtection.conflictDetected) {
+    return {
+      ok: false,
+      reason:
+        srcProtection.blockingReason ??
+        '源槽位存在第十二卷坏结局终局锁或证据冲突，禁止恢复。',
+    };
+  }
+  const srcBackup = inspectSaveSlotBackup(srcSlotId, now);
+  if (!srcBackup.exists || !srcBackup.valid || !srcBackup.state) {
+    return { ok: false, reason: '源槽位不存在完整有效的备份可供恢复。' };
+  }
+  const backupAuth = ensureV12BadEndingAuthorityNormalized(structuredClone(srcBackup.state), now);
+  if (
+    (backupAuth.lockedByBadEnding && backupAuth.status === 'TERMINAL_LOCKED') ||
+    backupAuth.status === 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE'
+  ) {
+    return { ok: false, reason: '源槽位备份本身含坏结局或冲突证据，禁止恢复。' };
+  }
+
+  const targetInsp = inspectSaveSlot(targetEmptySlotId, now);
+  if (
+    targetInsp.status !== 'MISSING' ||
+    targetInsp.rawDataPresent ||
+    targetInsp.backup.exists ||
+    targetInsp.interruptedResetTx ||
+    hasAnySlotStorageArtifacts(storage, targetEmptySlotId)
+  ) {
+    return { ok: false, reason: `目标槽位 ${targetEmptySlotId} 非空，仅允许恢复至完全空槽位。` };
+  }
+
+  const recoveredState = structuredClone(srcBackup.state);
+  recoveredState.saveId = createUniqueSaveId();
+  recoveredState.lastSavedAt = now;
+
+  const txRes = performProtectedResetTransactionWithKeys(
+    getSlotStorageKeys(targetEmptySlotId),
+    {
+      newPlayerName: recoveredState.playerName,
+      mode: 'start_new',
+      now,
+      prevalidatedState: recoveredState,
+      requireIndexCommitOnSuccess: true,
+    }
+  );
+  if (!txRes.ok) {
+    return { ok: false, reason: `写入目标空槽位失败：${txRes.reason}` };
+  }
+  return {
+    ok: true,
+    state: txRes.state,
+    targetSlotId: targetEmptySlotId,
+    message: `已将原槽位干净备份作为独立新档恢复至槽位 ${getSaveSlotIndex(targetEmptySlotId)}，原槽位数据保留未动。`,
+  };
+}
+
 export function performProtectedSlotResetTransaction(
   slotId: SaveSlotId,
   options: {
     newPlayerName: string;
     mode: ResetTransactionMode;
-    now?: number;
+    now: number;
   }
 ): ProtectedResetResult {
   if (!isValidSaveSlotId(slotId)) {
     return {
       ok: false,
       reason: 'invalid_slot_id',
+      rolledBack: false,
+      oldSavePreserved: true,
+    };
+  }
+  if (!options || !isValidNowTimestamp(options.now)) {
+    return {
+      ok: false,
+      reason: 'invalid_now_timestamp',
       rolledBack: false,
       oldSavePreserved: true,
     };
@@ -3071,10 +4593,10 @@ export function performProtectedSlotResetTransaction(
 export function importEncryptedSaveIntoSlot(
   slotId: SaveSlotId,
   raw: string,
-  options?: {
+  options: {
     confirmOverwrite?: boolean;
     expectedExistingSaveId?: string | null;
-    now?: number;
+    now: number;
   }
 ):
   | { ok: true; state: GameState; updatedLastSavedAt: number; reassignedSaveId: boolean }
@@ -3082,19 +4604,33 @@ export function importEncryptedSaveIntoSlot(
   if (!isValidSaveSlotId(slotId)) {
     return { ok: false, reason: '目标存档槽位无效。' };
   }
-  const imp = importEncryptedSave(raw);
+  if (!options || !isValidNowTimestamp(options.now)) {
+    return { ok: false, reason: '系统时钟参数非法，已拒绝导入存档。' };
+  }
+  const now = options.now;
+  const imp = importEncryptedSave(raw, now);
   if (!imp.ok) {
     return { ok: false, reason: imp.reason };
   }
 
-  const currentSlot = inspectSaveSlot(slotId, options?.now ?? Date.now());
+  const protection = inspectSlotBadEndingProtection(slotId, now);
+  if (protection.badEndingDetected || protection.conflictDetected) {
+    return {
+      ok: false,
+      reason:
+        protection.blockingReason ??
+        '当前槽位已锁入坏结局或处于证据冲突隔离态，禁止导入覆盖该槽位；可导入到其他空槽位或正常槽位。',
+    };
+  }
+
+  const currentSlot = inspectSaveSlot(slotId, now);
   const isOccupied =
     currentSlot.status !== 'MISSING' ||
     currentSlot.rawDataPresent ||
     currentSlot.backup.exists ||
     Boolean(currentSlot.interruptedResetTx);
 
-  if (isOccupied && !options?.confirmOverwrite) {
+  if (isOccupied && !options.confirmOverwrite) {
     return {
       ok: false,
       reason: '目标槽位已有存档数据，必须二次确认后方可导入覆盖。',
@@ -3103,7 +4639,7 @@ export function importEncryptedSaveIntoSlot(
   if (
     currentSlot.status === 'VALID' &&
     currentSlot.state &&
-    options?.expectedExistingSaveId &&
+    options.expectedExistingSaveId &&
     currentSlot.state.saveId !== options.expectedExistingSaveId
   ) {
     return {
@@ -3115,7 +4651,7 @@ export function importEncryptedSaveIntoSlot(
   // Ensure imported save never shares a saveId with another occupied slot
   const importedState = structuredClone(imp.state);
   let reassignedSaveId = false;
-  const allSlots = listSaveSlots(options?.now ?? Date.now());
+  const allSlots = listSaveSlots(now);
   const conflictingSlot = allSlots.find(
     (entry) =>
       entry.slotId !== slotId &&
@@ -3134,10 +4670,17 @@ export function importEncryptedSaveIntoSlot(
         ? 'normal_reset'
         : 'abandon_corrupted';
 
+  if (mode === 'abandon_corrupted' && !protection.canAbandonCorrupted) {
+    return {
+      ok: false,
+      reason: '目标异常槽位存在第十二卷风险或终局锁，禁止通过覆盖/放弃清理导入该槽位。',
+    };
+  }
+
   const txRes = performProtectedResetTransactionWithKeys(getSlotStorageKeys(slotId), {
     newPlayerName: importedState.playerName,
     mode,
-    now: options?.now,
+    now,
     prevalidatedState: importedState,
     requireIndexCommitOnSuccess: mode === 'start_new',
   });
@@ -3157,7 +4700,10 @@ export function importEncryptedSaveIntoSlot(
  * Any modification to the token breaks HMAC-SHA256 verification on import.
  * Refuses to silently truncate pet XP exceeding MAX_PET_XP_BIGINT (throws PetXpPersistenceOverflowError).
  */
-export function exportEncryptedSave(state: GameState): string {
+export function exportEncryptedSave(state: GameState, now: number): string {
+  if (!isValidNowTimestamp(now)) {
+    throw new TypeError('exportEncryptedSave: invalid_now_timestamp');
+  }
   const check = validatePetXpPersistence(state.pets?.owned, 'exportEncryptedSave');
   if (!check.ok) {
     throw new PetXpPersistenceOverflowError(
@@ -3166,22 +4712,24 @@ export function exportEncryptedSave(state: GameState): string {
       'exportEncryptedSave'
     );
   }
-  if (isModEnabled(state, 'perfect_zhetian')) {
-    snapshotModSaveBucket(state, 'perfect_zhetian');
+  const cloned = structuredClone(state);
+  if (isModEnabled(cloned, 'perfect_zhetian')) {
+    snapshotModSaveBucket(cloned, 'perfect_zhetian', now);
   }
   const plainJson = serializeGameStateToJson({
-    ...state,
+    ...cloned,
     version: CURRENT_SAVE_VERSION,
-    lastSavedAt: Date.now(),
+    lastSavedAt: now,
   });
   return encryptSavePayload(plainJson);
 }
 
 export function exportEncryptedSaveDetailed(
-  state: GameState
+  state: GameState,
+  now: number
 ): { ok: true; token: string } | { ok: false; reason: string } {
   try {
-    return { ok: true, token: exportEncryptedSave(state) };
+    return { ok: true, token: exportEncryptedSave(state, now) };
   } catch (err) {
     return {
       ok: false,
@@ -3193,8 +4741,8 @@ export function exportEncryptedSaveDetailed(
 /**
  * Primary export function (returns authenticated encrypted WDCS1 token).
  */
-export function exportSaveJson(state: GameState): string {
-  return exportEncryptedSave(state);
+export function exportSaveJson(state: GameState, now: number): string {
+  return exportEncryptedSave(state, now);
 }
 
 /**
@@ -3202,13 +4750,17 @@ export function exportSaveJson(state: GameState): string {
  * Rejects plaintext JSON and any tampered/corrupted ciphertext.
  */
 export function importEncryptedSave(
-  raw: string
+  raw: string,
+  now: number
 ): { ok: true; state: GameState } | { ok: false; reason: string } {
+  if (!isValidNowTimestamp(now)) {
+    return { ok: false, reason: '系统时钟参数非法，已拒绝导入存档。' };
+  }
   const dec = decryptSavePayload(raw);
   if (!dec.ok) {
     return dec;
   }
-  const detailed = parsePlainSaveJsonDetailed(dec.plainJson);
+  const detailed = parsePlainSaveJsonDetailed(dec.plainJson, now);
   if (!detailed.ok) {
     return { ok: false, reason: detailed.reason };
   }
@@ -3220,21 +4772,23 @@ export function importEncryptedSave(
  * (used for internal migration of pre-encryption localStorage saves and compatibility tests).
  * Note: Any tampered WDCS1 token or unsupported higher version is strictly rejected (returns null).
  */
-export function parseSaveJson(raw: string): GameState | null {
+export function parseSaveJson(raw: string, now: number): GameState | null {
+  if (!isValidNowTimestamp(now)) return null;
   if (typeof raw !== 'string') return null;
   const trimmed = raw.trim();
   if (!trimmed) return null;
   if (isEncryptedSaveToken(trimmed)) {
     const dec = decryptSavePayload(trimmed);
     if (!dec.ok) return null;
-    const res = parsePlainSaveJsonDetailed(dec.plainJson);
+    const res = parsePlainSaveJsonDetailed(dec.plainJson, now);
     return res.ok ? res.state : null;
   }
-  const res = parsePlainSaveJsonDetailed(trimmed);
+  const res = parsePlainSaveJsonDetailed(trimmed, now);
   return res.ok ? res.state : null;
 }
 
-function parsePlainSaveJson(raw: string): GameState | null {
-  const res = parsePlainSaveJsonDetailed(raw);
+function parsePlainSaveJson(raw: string, now: number): GameState | null {
+  if (!isValidNowTimestamp(now)) return null;
+  const res = parsePlainSaveJsonDetailed(raw, now);
   return res.ok ? res.state : null;
 }

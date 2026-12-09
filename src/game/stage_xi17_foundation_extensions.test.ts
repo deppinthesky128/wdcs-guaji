@@ -136,7 +136,7 @@ describe('Stage XI-17 Combat & Map Foundation Extensions', () => {
       },
     });
 
-    const state = createInitialGameState('极道测试', 1_765_000_100_000);
+    const state = createInitialGameState('极道测试', { now: 1_765_000_100_000 });
     state.stage = 'immortal';
     state.realmIndex = 29;
     state.baseAttributes.strength = 500;
@@ -223,7 +223,7 @@ describe('Stage XI-17 Combat & Map Foundation Extensions', () => {
       },
     });
 
-    const state = createInitialGameState('单hit封顶测试', 1_765_000_200_000);
+    const state = createInitialGameState('单hit封顶测试', { now: 1_765_000_200_000 });
     state.stage = 'immortal';
     state.realmIndex = 29;
     state.equipment.weapon = {
@@ -333,7 +333,7 @@ describe('Stage XI-17 Combat & Map Foundation Extensions', () => {
     assert.equal(resolveBossCategory(mapBoss), undefined);
     assert.equal(resolveBossCategory(nonExcludedBoss), 'xianwang');
 
-    const state = createInitialGameState('归类隔离测试', 1_765_000_400_000);
+    const state = createInitialGameState('归类隔离测试', { now: 1_765_000_400_000 });
     const recordedExcluded = recordBossCategoryKill(state, mapBoss, 5);
     assert.equal(recordedExcluded, undefined);
     assert.equal(state.bossCategoryKills?.xianwang ?? 0, 0);
@@ -363,7 +363,7 @@ describe('Stage XI-17 Combat & Map Foundation Extensions', () => {
       })
     );
 
-    const state = createInitialGameState('剧情门控测试', 1_765_000_500_000);
+    const state = createInitialGameState('剧情门控测试', { now: 1_765_000_500_000 });
     state.lore.plotFlags = ['flag_xi17_test_clue_a'];
 
     const availMissing = checkBossAvailability(state, gatedBoss);
@@ -450,7 +450,7 @@ describe('Stage XI-17 Combat & Map Foundation Extensions', () => {
       )
     );
 
-    const state = createInitialGameState('分支地图测试', 1_765_000_600_000);
+    const state = createInitialGameState('分支地图测试', { now: 1_765_000_600_000 });
     toggleModPack(state, 'perfect_zhetian', true);
     state.realmIndex = 1;
     state.quests['q_xi17_ext5_top_quest'] = {
@@ -475,7 +475,7 @@ describe('Stage XI-17 Combat & Map Foundation Extensions', () => {
     syncUnlockedMaps(state);
     assert.equal(state.unlockedMaps.includes(mapOr.id), true);
 
-    const state2 = createInitialGameState('分支任务测试', 1_765_000_700_000);
+    const state2 = createInitialGameState('分支任务测试', { now: 1_765_000_700_000 });
     state2.realmIndex = 1;
     state2.quests['q_xi17_ext5_top_quest'] = {
       questId: 'q_xi17_ext5_top_quest',

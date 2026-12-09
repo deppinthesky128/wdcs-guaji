@@ -333,7 +333,7 @@ const C2_RELIC_IDS = [
 ] as const;
 
 function createC2BaseState(name = '一二篇支线行者', unlockAllCh1Ch2Maps = true): GameState {
-  const state = createInitialGameState(name, 1_772_000_000_000);
+  const state = createInitialGameState(name, { now: 1_772_000_000_000 });
   state.stage = 'immortal';
   state.realmIndex = 29;
   state.cultivationXp = 1e20;
@@ -497,7 +497,7 @@ describe('Stage XI-17-P2-F3-C2: Ch1/Ch2 13 Side Quests, 10 Hidden Events, and DV
 
       // Offline 3600s settlement MUST NOT auto-complete talk objective (index 2)
       assert.equal(state.quests[spec.questId].progress[2], 0, `${spec.questId} talk must still be 0 before offline`);
-      calculateAndApplyOfflineProgress(state, 3600, () => 0.5);
+      calculateAndApplyOfflineProgress(state, 3600, { now: Date.now(), rng: () => 0.5 });
       assert.equal(state.quests[spec.questId].progress[2], 0, `${spec.questId} talk auto-completed offline!`);
       assert.equal(state.quests[spec.questId].status, 'active');
 
@@ -528,7 +528,7 @@ describe('Stage XI-17-P2-F3-C2: Ch1/Ch2 13 Side Quests, 10 Hidden Events, and DV
     assert.equal(indState.lore.plotFlags.includes('flag_xi_h10_completed'), false);
 
     // Offline settlement does NOT auto-complete remaining hidden events
-    calculateAndApplyOfflineProgress(indState, 3600, () => 0.5);
+    calculateAndApplyOfflineProgress(indState, 3600, { now: Date.now(), rng: () => 0.5 });
     assert.equal(indState.lore.plotFlags.includes('flag_xi_h02_completed'), false);
     assert.equal(indState.lore.plotFlags.includes('flag_xi_h05_completed'), false);
 
@@ -664,7 +664,7 @@ describe('Stage XI-17-P2-F3-C2: Ch1/Ch2 13 Side Quests, 10 Hidden Events, and DV
 
     // 6-slot isolation & WDCS1 roundtrip + Mod OFF/ON isolation
     assert.equal(trySaveGameToSlot('slot_1', state, { now: 1_772_100_000_000 }).ok, true);
-    const slot2Fresh = createInitialGameState('第二槽路人', 1_772_100_000_000);
+    const slot2Fresh = createInitialGameState('第二槽路人', { now: 1_772_100_000_000 });
     assert.equal(trySaveGameToSlot('slot_2', slot2Fresh, { now: 1_772_100_000_000 }).ok, true);
     const loaded1 = loadSaveSlot('slot_1', 1_772_100_010_000);
     const loaded2 = loadSaveSlot('slot_2', 1_772_100_010_000);
@@ -684,8 +684,8 @@ describe('Stage XI-17-P2-F3-C2: Ch1/Ch2 13 Side Quests, 10 Hidden Events, and DV
       'XI-DV25'
     );
 
-    const token = exportEncryptedSave(restoredState);
-    const parsedWdcs = importEncryptedSave(token);
+    const token = exportEncryptedSave(restoredState, Date.now());
+    const parsedWdcs = importEncryptedSave(token, Date.now());
     assert.equal(parsedWdcs.ok, true);
     if (parsedWdcs.ok) {
       assert.equal(parsedWdcs.state.aboveHeavens?.xiEraRelics?.relic_xi_dv28_kunpeng_nest_stone?.code, 'XI-DV28');
@@ -694,7 +694,7 @@ describe('Stage XI-17-P2-F3-C2: Ch1/Ch2 13 Side Quests, 10 Hidden Events, and DV
     }
 
     // Legacy migrateGameStateModSchema preserves schema 9 cleanly
-    const rawCopy = parseSaveJson(JSON.stringify(restoredState))!;
+    const rawCopy = parseSaveJson(JSON.stringify(restoredState), Date.now())!;
     migrateGameStateModSchema(rawCopy);
     assert.equal(rawCopy.modConfig?.installedMods?.perfect_zhetian?.schemaVersion, CURRENT_MOD_SCHEMA_VERSION);
 

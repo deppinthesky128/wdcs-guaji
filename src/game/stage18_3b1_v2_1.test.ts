@@ -120,7 +120,7 @@ function wrapRngWithCounter(seed: number): { rng: () => number; getCalls: () => 
 }
 
 function makeEarlyFighterState(modEnabled = false): GameState {
-  const s = createInitialGameState('灵兽测试者', 1_700_000_000_000);
+  const s = createInitialGameState('灵兽测试者', { now: 1_700_000_000_000 });
   if (modEnabled) toggleModPack(s, 'perfect_zhetian', true);
   s.stage = 'immortal';
   s.level = 80;
@@ -147,7 +147,7 @@ function fightOnlineOnce(
   assert.equal(start.ok, true, `Failed to start combat on ${monsterId}: ${start.reason}`);
   let elapsed = 0;
   while (state.activity.type === 'combat' && elapsed < maxSec) {
-    const ev = advanceGame(state, 0.2, 1, rng);
+    const ev = advanceGame(state, 0.2, { now: Date.now(), speedMultiplier: 1, rng: rng });
     elapsed = Number((elapsed + 0.2).toFixed(2));
     if (ev.killed) return { won: true, elapsedSec: elapsed };
   }
@@ -241,7 +241,7 @@ test('PET-04: Offline combat grants active pet XP and matches online XP per kill
   const atkBefore = computeDerivedStats(s).atk;
 
   assert.equal(startCombatActivity(s, 'mountain_mine', 'mine_rat', true).ok, true);
-  const rep = calculateAndApplyOfflineProgress(s, 3600, rng);
+  const rep = calculateAndApplyOfflineProgress(s, 3600, { now: Date.now(), rng: rng });
   assert.ok(rep && rep.kills >= 10);
   const ape = s.pets.owned.pet_iron_ape;
   assert.ok(ape.level >= 2);
@@ -309,7 +309,7 @@ test('PET-07 & PET-08: Fresh R27 crimson_demon_lord unlock->setActivePet->level-
   for (const modOn of [false, true]) {
     const s = modOn
       ? buildBenchmarkPlayerStateForRealm(27, { modEnabled: true, mode: 'reachable' })
-      : createInitialGameState('隔离测试_Vanilla', 1_700_000_000_000);
+      : createInitialGameState('隔离测试_Vanilla', { now: 1_700_000_000_000 });
     if (!modOn) {
       s.stage = 'immortal';
       s.level = 120;
@@ -346,7 +346,7 @@ test('PET-07 & PET-08: Fresh R27 crimson_demon_lord unlock->setActivePet->level-
     const atkLv1 = computeDerivedStats(s).atk;
 
     assert.equal(startCombatActivity(s, 'crimson_mountain', 'crimson_beast', true).ok, true);
-    const rep = calculateAndApplyOfflineProgress(s, 3600, rng);
+    const rep = calculateAndApplyOfflineProgress(s, 3600, { now: Date.now(), rng: rng });
     assert.ok(rep && rep.kills > 0);
     assert.ok(s.pets.owned.pet_flame_qilin.level >= 2, `Expected level up with modOn=${modOn}`);
     const atkAfter = computeDerivedStats(s).atk;
@@ -380,7 +380,7 @@ test('PET-09 & PET-10: Stat scaling uplift + recall removal + encrypted & legacy
   const statsLv1 = computeDerivedStats(s);
   const rng = createSeededRng(505);
   assert.equal(startCombatActivity(s, 'crimson_mountain', 'crimson_beast', true).ok, true);
-  calculateAndApplyOfflineProgress(s, 3600, rng);
+  calculateAndApplyOfflineProgress(s, 3600, { now: Date.now(), rng: rng });
   const qilin = s.pets.owned.pet_flame_qilin;
   assert.ok(qilin.level >= 2);
   const statsAfter = computeDerivedStats(s);
@@ -395,8 +395,8 @@ test('PET-09 & PET-10: Stat scaling uplift + recall removal + encrypted & legacy
   assert.ok(statsRecalled.atk < statsAfter.atk, 'Recalling leveled active pet must remove pet ATK bonus');
   assert.equal(setActivePet(s, 'pet_flame_qilin').ok, true);
 
-  const token = exportSaveJson(s);
-  const imported = importEncryptedSave(token);
+  const token = exportSaveJson(s, Date.now());
+  const imported = importEncryptedSave(token, Date.now());
   assert.equal(imported.ok, true);
   if (imported.ok) {
     assert.equal(imported.state.pets.activePetId, 'pet_flame_qilin');
@@ -417,7 +417,7 @@ test('PET-09 & PET-10: Stat scaling uplift + recall removal + encrypted & legacy
       },
     },
   });
-  const parsedLegacy = parseSaveJson(legacyRaw);
+  const parsedLegacy = parseSaveJson(legacyRaw, Date.now());
   assert.ok(parsedLegacy);
   assert.equal(parsedLegacy!.pets.activePetId, null);
   assert.equal(parsedLegacy!.pets.owned.pet_bamboo_hound.level, 3);
@@ -463,17 +463,17 @@ test('V2.1 Runner Integrity: zero direct training/pet writes & official startImm
   assert.equal(tr1.ok, true);
   assert.deepEqual(s.activity, { type: 'cultivating', mode: 'qiBreathingTrain' });
   const qbBefore = s.skills.qiBreathing.xp + s.skills.qiBreathing.level * 1000;
-  advanceGame(s, 0.5, 10, createSeededRng(1));
+  advanceGame(s, 0.5, { now: Date.now(), speedMultiplier: 10, rng: createSeededRng(1) });
   assert.ok(s.skills.qiBreathing.xp + s.skills.qiBreathing.level * 1000 > qbBefore);
 
   const tr2 = startImmortalBranchTraining(s, 'fiveElementsTrain');
   assert.equal(tr2.ok, true);
   const feBefore = s.skills.fiveElements.xp + s.skills.fiveElements.level * 1000;
-  calculateAndApplyOfflineProgress(s, 3600, createSeededRng(2));
+  calculateAndApplyOfflineProgress(s, 3600, { now: Date.now(), rng: createSeededRng(2) });
   assert.ok(s.skills.fiveElements.xp + s.skills.fiveElements.level * 1000 > feBefore);
 
   // Mortal stage must reject immortal branch training
-  const mortal = createInitialGameState('凡人');
+  const mortal = createInitialGameState('凡人', { now: Date.now() });
   assert.equal(startImmortalBranchTraining(mortal, 'qiBreathingTrain').ok, false);
 
   // stopActivityIfLeavingCombatMap cleans combat before map transition
@@ -573,7 +573,7 @@ test('V2.1 Independent Same-Seed Online vs Offline RNG Matrix + Q1-Q10 Non-Regre
 
       const onRes = fightOnlineOnce(onState, mapId, monsterId, onWrapped.rng, 30);
       assert.equal(startCombatActivity(offState, mapId, monsterId, false).ok, true);
-      const offRep = calculateAndApplyOfflineProgress(offState, 30, offWrapped.rng);
+      const offRep = calculateAndApplyOfflineProgress(offState, 30, { now: Date.now(), rng: offWrapped.rng });
       const offWon = Boolean(offRep && offRep.kills >= 1);
       assert.equal(onRes.won, true);
       assert.equal(offWon, true);
@@ -647,7 +647,7 @@ test('V2.1 Independent Same-Seed Online vs Offline RNG Matrix + Q1-Q10 Non-Regre
 
     const onRes = fightOnlineOnce(r28, mob.mapId, bossId, onWrapped.rng, 60);
     assert.equal(startCombatActivity(offClone, mob.mapId, bossId, false).ok, true);
-    const offRep = calculateAndApplyOfflineProgress(offClone, 60, offWrapped.rng);
+    const offRep = calculateAndApplyOfflineProgress(offClone, 60, { now: Date.now(), rng: offWrapped.rng });
     const offWon = Boolean(offRep && offRep.kills >= 1);
     assert.equal(onRes.won, true, `${bossId} failed online in R28 non-regression`);
     assert.equal(offWon, true, `${bossId} failed offline in R28 non-regression`);
@@ -681,9 +681,9 @@ test('V2.1 Independent Same-Seed Online vs Offline RNG Matrix + Q1-Q10 Non-Regre
   }
 
   // 3. Re-confirm R00 Mod Calibration Wall untouched
-  const modR00 = createInitialGameState('模组开荒验证');
+  const modR00 = createInitialGameState('模组开荒验证', { now: Date.now() });
   toggleModPack(modR00, 'perfect_zhetian', true);
-  const vanillaR00 = createInitialGameState('原版对照');
+  const vanillaR00 = createInitialGameState('原版对照', { now: Date.now() });
   const modBandit = getDisplayMonster(modR00, 'bandit_chief')!;
   const vanBandit = getDisplayMonster(vanillaR00, 'bandit_chief')!;
   assert.ok(modBandit.atk > vanBandit.atk * 2 && modBandit.hp > vanBandit.hp * 2, 'R00 Mod Calibration Wall remains intact and untouched');
@@ -708,11 +708,11 @@ test('V2.1 Resource Ledger Closure Micro-Chain: shop, gather, craft, talent, tit
 
   // Gather & Craft
   assert.equal(startGatheringActivity(s, 'mine_copper').ok, true);
-  calculateAndApplyOfflineProgress(s, 1200, createSeededRng(11));
+  calculateAndApplyOfflineProgress(s, 1200, { now: Date.now(), rng: createSeededRng(11) });
   assert.ok(getItemCount(s, 'ore_copper') >= 3);
   const craftRes = startCraftingActivity(s, 'forge_copper_ring');
   assert.equal(craftRes.ok, true, craftRes.reason);
-  calculateAndApplyOfflineProgress(s, 600, createSeededRng(12));
+  calculateAndApplyOfflineProgress(s, 600, { now: Date.now(), rng: createSeededRng(12) });
   assert.ok(getItemCount(s, 'eq_copper_ring') >= 1);
 
   // Title & Talent

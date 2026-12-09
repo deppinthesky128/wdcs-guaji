@@ -7,6 +7,7 @@ import {
 } from '../data/titlesData';
 import { GameState } from '../types';
 import { ensureCombatBuildState } from './combatBuildSystem';
+import { checkGlobalStateMutationAllowed } from './volume12System';
 
 export interface TitleBonusSummary {
   ownedTitles: string[];
@@ -70,6 +71,10 @@ export function equipTitle(
   state: GameState,
   titleName: string | null
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '佩戴/卸下称号');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+  }
   const owned = syncUnlockedTitles(state);
   const cb = ensureCombatBuildState(state);
 

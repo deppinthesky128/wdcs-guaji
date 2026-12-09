@@ -15,6 +15,7 @@ import { AboveHeavensState, GameState, V11PurifyMethodId } from '../types';
 import { getItemCount, removeItemFromInventory } from './inventorySystem';
 import { isModEnabled } from './modSystem';
 import { appendLog } from './questSystem';
+import { checkGlobalStateMutationAllowed } from './volume12System';
 
 /**
  * Independent Volume 11 Corruption Engine (v11Corruption: 0..100)
@@ -150,6 +151,9 @@ export function triggerV11CriticalSafeRetreat(
   sourceLabel: string,
   now = Date.now()
 ): string {
+  if (!checkGlobalStateMutationAllowed(state, 'V11临界撤离', now).allowed) {
+    return '';
+  }
   const ah = state.aboveHeavens;
   if (!ah) return '';
   const safeHubMap = MAPS[V11_SAFE_HUB_MAP_ID];
@@ -194,6 +198,9 @@ export function applyV11CorruptionBurst(
   sourceLabel: string,
   now = Date.now()
 ): { appliedGain: number; triggeredCriticalRetreat: boolean; retreatMessage?: string } {
+  if (!checkGlobalStateMutationAllowed(state, 'V11瞬间侵蚀', now).allowed) {
+    return { appliedGain: 0, triggeredCriticalRetreat: false };
+  }
   const ah = ensureAhBucketForCorruption(state);
   if (!ah || rawGain <= 0) {
     return { appliedGain: 0, triggeredCriticalRetreat: false };
@@ -227,7 +234,7 @@ export function settleV11CorruptionExposure(
   const safeElapsed = Number.isFinite(elapsedSec) ? Math.max(0, elapsedSec) : 0;
   const now = options?.now ?? Date.now();
 
-  if (!ah || safeElapsed <= 0 || !isV11Map(mapId)) {
+  if (!ah || safeElapsed <= 0 || !isV11Map(mapId) || !checkGlobalStateMutationAllowed(state, 'V11侵蚀结算', now).allowed) {
     return {
       appliedDelta: 0,
       startCorruption,
@@ -309,6 +316,15 @@ export function purifyV11Corruption(
   methodId: V11PurifyMethodId,
   now = Date.now()
 ): { ok: boolean; reduced: number; remaining: number; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '净化V11侵蚀', now);
+  if (!writeGate.allowed) {
+    return {
+      ok: false,
+      reduced: 0,
+      remaining: state.aboveHeavens?.v11Corruption ?? 0,
+      message: writeGate.reason ?? '当前存档已进入全局只读状态。',
+    };
+  }
   if (!isModEnabled(state, 'perfect_zhetian') || !state.aboveHeavens) {
     return { ok: false, reduced: 0, remaining: 0, message: '请先启用 Mod 并开启第十一卷上苍通道。' };
   }

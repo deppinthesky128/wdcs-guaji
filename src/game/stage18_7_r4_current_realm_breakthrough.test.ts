@@ -81,7 +81,7 @@ function buildReadyStateForRealmBreakthrough(
   assert.ok(nextRealm, `Missing next realm for R${fromRealmIndex}`);
   const req = nextRealm.breakthroughReq;
 
-  const state = createInitialGameState(`CurrentGate_R${fromRealmIndex}`, 1_700_000_000_000);
+  const state = createInitialGameState(`CurrentGate_R${fromRealmIndex}`, { now: 1_700_000_000_000 });
   if (modEnabled) {
     toggleModPack(state, 'perfect_zhetian', true);
   }
@@ -171,15 +171,16 @@ function runOneOnlineKill(
   state: GameState,
   mapId: string,
   bossId: string,
-  rng: () => number
+  rng: () => number,
+  now = Date.now()
 ): { won: boolean; steps: number } {
   const stats = computeDerivedStats(state);
   state.currentHp = stats.maxHp;
   state.currentQi = stats.maxQi;
-  const start = startCombatActivity(state, mapId, bossId, false);
+  const start = startCombatActivity(state, mapId, bossId, false, now);
   assert.equal(start.ok, true, `startCombatActivity failed for ${bossId}: ${start.reason}`);
   for (let step = 1; step <= 2400; step++) {
-    const tick = tickCombat(state, 0.05, rng);
+    const tick = tickCombat(state, 0.05, rng, now);
     if (tick.killed) {
       return { won: true, steps: step };
     }
@@ -295,14 +296,14 @@ test('R4-GATE-02: R23-R28 boundary gates (0/1/98 blocked, 99/100 pass), cross-ca
       assert.equal(passState.bossCategoryKills[cat], goodCount);
 
       // Encrypted WDCS1 & plain JSON save roundtrip must preserve counts & frozen state
-      const token = exportEncryptedSave(passState);
-      const dec = importEncryptedSave(token);
+      const token = exportEncryptedSave(passState, Date.now());
+      const dec = importEncryptedSave(token, Date.now());
       assert.equal(dec.ok, true);
       if (dec.ok) {
         assert.equal(dec.state.realmIndex, targetIdx);
         assert.equal(dec.state.bossCategoryKills[cat], goodCount);
       }
-      const parsedPlain = parseSaveJson(serializeGameStateToJson(passState));
+      const parsedPlain = parseSaveJson(serializeGameStateToJson(passState), Date.now());
       assert.equal(parsedPlain?.bossCategoryKills[cat], goodCount);
     }
   }
@@ -317,7 +318,7 @@ test('R4-GATE-02: R23-R28 boundary gates (0/1/98 blocked, 99/100 pass), cross-ca
   assert.equal(toggleState.bossCategoryKills.jinxian, 12);
 
   // Corrupted / negative values fail closed to 0
-  const corruptBase = createInitialGameState('CorruptBossKills', 1_700_000_000_000);
+  const corruptBase = createInitialGameState('CorruptBossKills', { now: 1_700_000_000_000 });
   const corruptRaw = JSON.parse(serializeGameStateToJson(corruptBase));
   corruptRaw.bossCategoryKills = {
     zhenxian: -99,
@@ -325,7 +326,7 @@ test('R4-GATE-02: R23-R28 boundary gates (0/1/98 blocked, 99/100 pass), cross-ca
     taiyi: null,
     daluo: 42.9,
   };
-  const parsedCorrupt = parseSaveJson(JSON.stringify(corruptRaw));
+  const parsedCorrupt = parseSaveJson(JSON.stringify(corruptRaw), Date.now());
   assert.ok(parsedCorrupt);
   assert.equal(parsedCorrupt.bossCategoryKills.zhenxian, 0);
   assert.equal(parsedCorrupt.bossCategoryKills.jinxian, 0);
@@ -362,7 +363,7 @@ test('R4-GATE-03: Online/Offline bossCategoryKills parity, non-boss exclusion, c
   try {
     // Normal / elite monsters must not classify or increment bossCategoryKills
     assert.equal(resolveBossCategory(MONSTERS.wild_wolf), undefined);
-    const guardState = createInitialGameState('NonBossGuard', simNow);
+    const guardState = createInitialGameState('NonBossGuard', { now: simNow });
     assert.equal(recordBossCategoryKill(guardState, MONSTERS.wild_wolf, 1), undefined);
     assert.equal(guardState.bossCategoryKills.zhenxian, 0);
 
@@ -374,7 +375,7 @@ test('R4-GATE-03: Online/Offline bossCategoryKills parity, non-boss exclusion, c
     const offlineState = structuredClone(onlineState);
 
     const onlineRng = createSeededRng(1870403);
-    const onKill = runOneOnlineKill(onlineState, 'imperial_pass', 'exotic_supreme_projection', onlineRng);
+    const onKill = runOneOnlineKill(onlineState, 'imperial_pass', 'exotic_supreme_projection', onlineRng, simNow);
     assert.equal(onKill.won, true, 'Reachable R22 Vanilla should defeat exotic_supreme_projection online');
     assert.equal(onlineState.bossCategoryKills.zhenxian, 1);
 
@@ -384,26 +385,26 @@ test('R4-GATE-03: Online/Offline bossCategoryKills parity, non-boss exclusion, c
     const availDuringCd = checkBossAvailability(onlineState, MONSTERS.exotic_supreme_projection, simNow);
     assert.equal(availDuringCd.available, false);
     assert.ok((availDuringCd.respawnRemainingSec ?? 0) > 0);
-    assert.equal(startCombatActivity(onlineState, 'imperial_pass', 'exotic_supreme_projection', false).ok, false);
+    assert.equal(startCombatActivity(onlineState, 'imperial_pass', 'exotic_supreme_projection', false, simNow).ok, false);
 
     // Offline single kill on exact cloned starting state must also yield +1 zhenxian
     const offlineRng = createSeededRng(1870403);
-    assert.equal(startCombatActivity(offlineState, 'imperial_pass', 'exotic_supreme_projection', false).ok, true);
-    const rep = calculateAndApplyOfflineProgress(offlineState, 60, offlineRng);
+    assert.equal(startCombatActivity(offlineState, 'imperial_pass', 'exotic_supreme_projection', false, simNow).ok, true);
+    const rep = calculateAndApplyOfflineProgress(offlineState, 60, { now: simNow, rng: offlineRng });
     assert.ok(rep);
     assert.equal(rep.kills, 1);
     assert.equal(offlineState.bossCategoryKills.zhenxian, onlineState.bossCategoryKills.zhenxian);
     assert.equal(offlineState.codex.monsters.exotic_supreme_projection, 1);
 
     // Defeat in Vanilla retreats safely without incrementing bossCategoryKills
-    const weakState = createInitialGameState('SafeRetreatVerify', simNow);
+    const weakState = createInitialGameState('SafeRetreatVerify', { now: simNow });
     weakState.unlockedMaps.push('imperial_pass');
     weakState.currentHp = 1;
-    assert.equal(startCombatActivity(weakState, 'imperial_pass', 'exotic_supreme_projection', false).ok, true);
+    assert.equal(startCombatActivity(weakState, 'imperial_pass', 'exotic_supreme_projection', false, simNow).ok, true);
     const failRng = createSeededRng(99);
     let defeated = false;
     for (let i = 0; i < 400; i++) {
-      tickCombat(weakState, 0.25, failRng);
+      tickCombat(weakState, 0.25, failRng, simNow);
       if (weakState.activity.type === 'idle' && weakState.currentMapId === 'novice_village') {
         defeated = true;
         break;
@@ -447,7 +448,7 @@ test('R4-GATE-04: Vanilla (Mod OFF) legal R22->R23 path completes 0->99 real com
       if (!av.available && av.respawnRemainingSec) {
         simNow += (av.respawnRemainingSec + 2) * 1000;
       }
-      const killRes = runOneOnlineKill(vanilla, 'imperial_pass', 'exotic_supreme_projection', rng);
+      const killRes = runOneOnlineKill(vanilla, 'imperial_pass', 'exotic_supreme_projection', rng, simNow);
       assert.equal(killRes.won, true, `Online Vanilla kill #${i + 1} (exotic_supreme_projection) should succeed`);
     }
     assert.equal(vanilla.bossCategoryKills.zhenxian, 50);
@@ -457,8 +458,8 @@ test('R4-GATE-04: Vanilla (Mod OFF) legal R22->R23 path completes 0->99 real com
       simNow += 1205 * 1000;
       vanilla.currentHp = computeDerivedStats(vanilla).maxHp;
       vanilla.currentQi = computeDerivedStats(vanilla).maxQi;
-      assert.equal(startCombatActivity(vanilla, 'imperial_pass', 'exotic_supreme_projection', true).ok, true);
-      const offRep = calculateAndApplyOfflineProgress(vanilla, 120, rng);
+      assert.equal(startCombatActivity(vanilla, 'imperial_pass', 'exotic_supreme_projection', true, simNow).ok, true);
+      const offRep = calculateAndApplyOfflineProgress(vanilla, 120, { now: simNow, rng: rng });
       assert.ok(offRep);
       assert.equal(offRep.kills, 1, `Offline Vanilla kill #${i + 51} must yield 1 kill`);
     }
@@ -527,7 +528,7 @@ test('R4-GATE-05: Mod ON (perfect_zhetian) multi-source V5/V6 R22->R23 path reac
         if (!av.available && av.respawnRemainingSec) {
           simNow += (av.respawnRemainingSec + 2) * 1000;
         }
-        const kRes = runOneOnlineKill(modState, mapId, bossId, rng);
+        const kRes = runOneOnlineKill(modState, mapId, bossId, rng, simNow);
         assert.equal(kRes.won, true, `Mod online wave=${wave} boss=${bossId} must succeed`);
       }
       simNow += 1205 * 1000;
@@ -543,8 +544,8 @@ test('R4-GATE-05: Mod ON (perfect_zhetian) multi-source V5/V6 R22->R23 path reac
       }
       modState.currentHp = computeDerivedStats(modState).maxHp;
       modState.currentQi = computeDerivedStats(modState).maxQi;
-      assert.equal(startCombatActivity(modState, mapId, bossId, true).ok, true);
-      const offRep = calculateAndApplyOfflineProgress(modState, 120, rng);
+      assert.equal(startCombatActivity(modState, mapId, bossId, true, simNow).ok, true);
+      const offRep = calculateAndApplyOfflineProgress(modState, 120, { now: simNow, rng: rng });
       assert.ok(offRep);
       assert.equal(offRep.kills, 1, `Mod offline kill #${i + 41} (${bossId}) must yield 1 kill`);
     }
@@ -583,7 +584,7 @@ test('R4-GATE-06: Honest non-mutating combat viability audit documents Vanilla R
     // Vanilla R25 (`daluo` -> `xianzun`) against fallback daluo boss `dark_quasi_emperor_echo`
     const vanillaR25 = buildBenchmarkPlayerStateForRealm(25, { modEnabled: false, mode: 'reachable' });
     vanillaR25.unlockedMaps.push('endgame_quasidi_domain');
-    const vanillaR25Kill = runOneOnlineKill(vanillaR25, 'endgame_quasidi_domain', 'dark_quasi_emperor_echo', rng);
+    const vanillaR25Kill = runOneOnlineKill(vanillaR25, 'endgame_quasidi_domain', 'dark_quasi_emperor_echo', rng, simNow);
     assert.equal(
       vanillaR25Kill.won,
       false,
@@ -611,7 +612,7 @@ test('R4-GATE-06: Honest non-mutating combat viability audit documents Vanilla R
       assert.ok(bossDef, `Expected Mod boss ${bossId} to exist`);
       mState.currentHp = computeDerivedStats(mState).maxHp;
       mState.currentQi = computeDerivedStats(mState).maxQi;
-      const res = runOneOnlineKill(mState, mapId, bossId, rng);
+      const res = runOneOnlineKill(mState, mapId, bossId, rng, simNow);
       assert.equal(res.won, true, `Mod ON R${realmIdx} (${bossId}) should win cleanly`);
       assert.equal(mState.bossCategoryKills[expectedCat], 1);
     }

@@ -38,6 +38,7 @@ import { grantPlotFlag } from './plotProgressSystem';
 import { appendLog, syncQuestProgress } from './questSystem';
 import { computeDerivedStats } from './statsSystem';
 import { ensureTalentsState } from './talentsSystem';
+import { checkGlobalStateMutationAllowed } from './volume12System';
 
 export const STANDING_ORDER: FactionStandingTier[] = [
   'hostile',
@@ -267,6 +268,10 @@ export function checkUpperRealmEntry(state: GameState): UpperRealmCheckResult {
 }
 
 export function enterUpperRealm(state: GameState): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '进入三千道州');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   const check = checkUpperRealmEntry(state);
   if (!check.eligible) {
     const missing = check.checks.filter((c) => !c.met).map((c) => c.label).join('、');
@@ -408,6 +413,10 @@ export function checkAcademyAdmission(state: GameState): UpperRealmCheckResult {
 }
 
 export function enrollCelestialAcademy(state: GameState): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '加入天神书院');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   const ur = ensureUpperRealmState(state);
   if (ur.academy.admitted) {
     return { ok: true, message: '你已是天神书院正式学子。' };
@@ -438,6 +447,10 @@ export function selectAcademyMentor(
   state: GameState,
   mentorId: string
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '择师天神书院');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, message: '扩展 Mod 未开启。' };
   }
@@ -459,6 +472,10 @@ export function visitAcademyZone(
   state: GameState,
   zoneId: string
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '参访天神书院区域');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   const ur = ensureUpperRealmState(state);
   if (!ur.academy.admitted) {
     return { ok: false, message: '请先正式入学天神书院。' };
@@ -508,6 +525,10 @@ export function completeAcademyQuest(
   state: GameState,
   questId: string
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '完成天神书院历练');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   const ur = ensureUpperRealmState(state);
   if (!ur.academy.admitted) return { ok: false, message: '请先正式入学天神书院。' };
   const quest = ACADEMY_QUESTS.find((q) => q.id === questId);
@@ -576,6 +597,10 @@ export function purchaseAcademyShopItem(
   state: GameState,
   shopId: string
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '购买书院宝库物品');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   const ur = ensureUpperRealmState(state);
   if (!ur.academy.admitted) return { ok: false, message: '请先正式入学天神书院。' };
   const item = ACADEMY_SHOP_ITEMS.find((i) => i.id === shopId);
@@ -616,6 +641,10 @@ export function purchaseAcademyShopItem(
 export function challengeAcademyRanking(
   state: GameState
 ): { ok: boolean; newRank: number; score: number; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '挑战天神书院榜');
+  if (!writeGate.allowed) {
+    return { ok: false, newRank: 100, score: 0, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   const ur = ensureUpperRealmState(state);
   if (!ur.academy.admitted) {
     return { ok: false, newRank: 100, score: 0, message: '请先正式入学天神书院。' };
@@ -660,6 +689,10 @@ export function completeFactionCommission(
   state: GameState,
   commissionId: string
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '完成上界势力委托');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, message: '扩展 Mod 未开启。' };
   }
@@ -721,6 +754,10 @@ export function makeFactionDiplomaticChoice(
   choiceId: string,
   optionId: string
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '做出上界外交抉择');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, message: '扩展 Mod 未开启。' };
   }
@@ -756,6 +793,10 @@ export function purchaseFactionShopItem(
   state: GameState,
   shopId: string
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '购买上界势力宝库');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, message: '扩展 Mod 未开启。' };
   }
@@ -819,6 +860,10 @@ export function runGeniusCompetitionEvent(
   eventId: string,
   answerOptionId?: string
 ): GeniusCompetitionResult {
+  const writeGate = checkGlobalStateMutationAllowed(state, '参与三千州天骄竞争');
+  if (!writeGate.allowed) {
+    return { ok: false, won: false, score: 0, rank: 99, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, won: false, score: 0, rank: 99, message: '扩展 Mod 未开启。' };
   }
@@ -1045,6 +1090,10 @@ export function triggerYuechanQingyiInteraction(
   state: GameState,
   stance: 'respect_both' | 'visit_qingyi' | 'consult_yuechan'
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '触发月婵清漪交互');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) return { ok: false, message: '扩展 Mod 未开启。' };
   const ur = ensureUpperRealmState(state);
   if (!ur.enteredAt) return { ok: false, message: '需先踏入三千道州。' };
@@ -1077,6 +1126,10 @@ export function triggerYuechanQingyiInteraction(
 export function advanceSkyHornAntTrial(
   state: GameState
 ): { ok: boolean; stage: number; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '推进天角蚁试炼');
+  if (!writeGate.allowed) {
+    return { ok: false, stage: 0, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, stage: 0, message: '扩展 Mod 未开启。' };
   }
@@ -1126,6 +1179,10 @@ export function recordCaoYushengClue(
   state: GameState,
   clueId: string
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '记录曹雨生线索');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) return { ok: false, message: '扩展 Mod 未开启。' };
   const ur = ensureUpperRealmState(state);
   if (!ur.enteredAt) return { ok: false, message: '需先踏入三千道州。' };

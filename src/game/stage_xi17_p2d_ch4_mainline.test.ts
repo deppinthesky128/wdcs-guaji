@@ -98,7 +98,7 @@ afterEach(() => {
 });
 
 function createCh4ReadyState(name = '第四篇检验修士'): GameState {
-  const state = createInitialGameState(name);
+  const state = createInitialGameState(name, { now: Date.now() });
   toggleModPack(state, 'perfect_zhetian', true);
   state.realmIndex = 27;
   state.stage = 'immortal';
@@ -508,7 +508,7 @@ describe('Stage XI-17-P2-D: Chapter 4《彼岸的痕迹》Mainline, Evidence Cha
     // 1) At safe hub even with Ch4 anomalies active, offline produces 0 v11Corruption (anomalies have no offline pollution timer)
     state.currentMapId = V11_SAFE_HUB_MAP_ID;
     state.aboveHeavens!.v11Corruption = 0;
-    calculateAndApplyOfflineProgress(state, 3600, () => 0.5);
+    calculateAndApplyOfflineProgress(state, 3600, { now: Date.now(), rng: () => 0.5 });
     assert.equal(state.aboveHeavens?.v11Corruption ?? 0, 0, 'Ch4 anomalies add zero offline pollution');
 
     // 2) On M15 hazard map offline progress, standard V11 ambient retreat caps cleanly (<= 68) without rolling back clues/anomalies or auto-talking
@@ -516,7 +516,7 @@ describe('Stage XI-17-P2-D: Chapter 4《彼岸的痕迹》Mainline, Evidence Cha
     const clueCountBeforeOffline = state.lore.discoveredClues.length;
     const revCountBeforeOffline =
       state.aboveHeavens?.xiClueRevisions?.['clue_xi_m15_beyond_obs_synthesis']?.length ?? 0;
-    calculateAndApplyOfflineProgress(state, 3600, () => 0.5);
+    calculateAndApplyOfflineProgress(state, 3600, { now: Date.now(), rng: () => 0.5 });
     assert.ok((state.aboveHeavens?.v11Corruption ?? 0) <= 68, 'Safe V11 ambient retreat cap <= 68');
     assert.equal(state.lore.discoveredClues.length, clueCountBeforeOffline, 'Zero clue loss offline');
     assert.equal(
@@ -554,10 +554,10 @@ describe('Stage XI-17-P2-D: Chapter 4《彼岸的痕迹》Mainline, Evidence Cha
 
     // 6-slot collision guard + WDCS1 export/import roundtrip
     const otherState = createCh4ReadyState('第四篇旁路槽2');
-    assert.equal(createNewSaveInSlot('slot_1', { playerName: '第四篇测试槽1' }).ok, true);
-    assert.equal(createNewSaveInSlot('slot_2', { playerName: '第四篇测试槽2' }).ok, true);
-    assert.equal(trySaveGameToSlot('slot_1', state).ok, true);
-    assert.equal(trySaveGameToSlot('slot_2', otherState).ok, true);
+    assert.equal(createNewSaveInSlot('slot_1', {  playerName: '第四篇测试槽1', now: Date.now() }).ok, true);
+    assert.equal(createNewSaveInSlot('slot_2', {  playerName: '第四篇测试槽2', now: Date.now() }).ok, true);
+    assert.equal(trySaveGameToSlot('slot_1', state, { now: Date.now() }).ok, true);
+    assert.equal(trySaveGameToSlot('slot_2', otherState, { now: Date.now() }).ok, true);
     setActiveSlotSession({ slotId: 'slot_1', expectedSaveId: state.saveId, sessionEpoch: 1 });
     assert.equal(
       guardedSaveGameToSlot('slot_1', otherState, {
@@ -568,13 +568,14 @@ describe('Stage XI-17-P2-D: Chapter 4《彼岸的痕迹》Mainline, Evidence Cha
         allowSaveIdChange: false,
         slotId: 'slot_1',
         enforceActiveSession: true,
+        now: Date.now(),
       }).ok,
       false
     );
     setActiveSlotSession(null);
 
-    const encoded = exportEncryptedSave(state);
-    const imported = importEncryptedSave(encoded);
+    const encoded = exportEncryptedSave(state, Date.now());
+    const imported = importEncryptedSave(encoded, Date.now());
     if (!imported.ok) throw new Error(imported.reason);
     const restored = imported.state;
     assert.equal(restored.modSaves?.perfect_zhetian?.schemaVersion, CURRENT_MOD_SCHEMA_VERSION);

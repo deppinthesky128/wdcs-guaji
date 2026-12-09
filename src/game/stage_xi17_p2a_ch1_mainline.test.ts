@@ -77,7 +77,7 @@ function createMockLocalStorage(): Storage {
 }
 
 function createCh1ReadyState(name = '第一篇余烬测试仙王'): GameState {
-  const state = createInitialGameState(name, 1_767_000_000_000);
+  const state = createInitialGameState(name, { now: 1_767_000_000_000 });
   state.stage = 'immortal';
   state.realmIndex = 29;
   state.cultivationXp = 1e20;
@@ -148,7 +148,7 @@ describe('Stage XI-17-P2-A: Chapter 1《余烬之境》Complete 6-Stage Mainline
     assert.equal(state.quests.q_v11_ch1_01_enter_ember?.progress[shenTalkIdx], 0);
 
     // Offline tick NEVER auto-completes talk objectives
-    calculateAndApplyOfflineProgress(state, 1800, () => 0.5);
+    calculateAndApplyOfflineProgress(state, 1800, { now: Date.now(), rng: () => 0.5 });
     assert.equal(state.quests.q_v11_ch1_01_enter_ember?.progress[shenTalkIdx], 0);
 
     // Explicit talk succeeds once with stage-specific dialogue; repeated talk does not overflow or duplicate
@@ -328,7 +328,7 @@ describe('Stage XI-17-P2-A: Chapter 1《余烬之境》Complete 6-Stage Mainline
     assert.equal(startCombatActivity(state, 'xi_m01_ember_wasteland', 'v11_mob_mist_puppet', true).ok, true);
     for (let i = 0; i < 60; i += 1) {
       if (state.activity.type !== 'combat') break;
-      tickGame(state, 0.5, () => 0.99);
+      tickGame(state, 0.5, { now: Date.now(), rng: () => 0.99 });
     }
     assert.equal(state.currentMapId, V11_SAFE_HUB_MAP_ID);
     assert.ok(state.lore.discoveredClues.includes('clue_xi_m01_ember_cataclysm'));
@@ -418,6 +418,7 @@ describe('Stage XI-17-P2-A: Chapter 1《余烬之境》Complete 6-Stage Mainline
       allowSaveIdChange: false,
       slotId: 'slot_1',
       enforceActiveSession: true,
+      now: Date.now(),
     });
     assert.equal(wrongSaveIdGuard.ok, false);
     setActiveSlotSession({ ...activeCtx, sessionEpoch: 2 });
@@ -430,6 +431,7 @@ describe('Stage XI-17-P2-A: Chapter 1《余烬之境》Complete 6-Stage Mainline
       slotId: 'slot_1',
       capturedSession: activeCtx,
       enforceActiveSession: true,
+      now: Date.now(),
     });
     assert.equal(staleEpochGuard.ok, false);
     setActiveSlotSession(null);
@@ -471,8 +473,8 @@ describe('Stage XI-17-P2-A: Chapter 1《余烬之境》Complete 6-Stage Mainline
       'study'
     );
 
-    const token = exportEncryptedSave(loaded1);
-    const imported = importEncryptedSave(token);
+    const token = exportEncryptedSave(loaded1, Date.now());
+    const imported = importEncryptedSave(token, Date.now());
     if (!imported.ok) throw new Error(imported.reason);
     assert.ok(imported.state.lore.discoveredClues.includes('clue_xi_m01_ember_cataclysm'));
     assert.ok(imported.state.codex.items.includes('relic_xi_ac02_nameless_bell'));

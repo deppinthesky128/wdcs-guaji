@@ -57,7 +57,13 @@ import { appendLog, notifyQuestEvent, syncUnlockedMaps } from './questSystem';
 import { computeDerivedStats, computeV11UnamplifiedStatsForExplore } from './statsSystem';
 import { syncTenFiendsProgress } from './tenFiendsSystem';
 import { syncUpperRealmProgress } from './upperRealmSystem';
-import { checkV12OperationAuthority, ensureVolume12State, settleV12ExplorationRewards, syncVolume12Progress } from './volume12System';
+import {
+  checkGlobalStateMutationAllowed,
+  checkV12OperationAuthority,
+  ensureVolume12State,
+  settleV12ExplorationRewards,
+  syncVolume12Progress,
+} from './volume12System';
 import { recordRegionalClear } from './virtualGodRealmSystem';
 
 export type PlotFlagDestination =
@@ -1191,6 +1197,10 @@ export function startTimedExploration(
   nodeId: string,
   now = Date.now()
 ): { ok: boolean; message: string; durationSec?: number } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '开启探索观摩', now);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, message: '请先启用《完美世界 × 遮天》Mod 扩展包。' };
   }
@@ -1354,6 +1364,10 @@ export function startRepeatablePatrol(
   nodeId: string,
   now = Date.now()
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '接取巡查任务', now);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, message: '请先启用 Mod 扩展包。' };
   }
@@ -1406,6 +1420,10 @@ export function claimRepeatablePatrol(
   nodeId: string,
   now = Date.now()
 ): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '领取巡查奖励', now);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, message: '请先启用 Mod 扩展包。' };
   }
@@ -1466,6 +1484,10 @@ export function investigateExplorationNode(
   now = Date.now(),
   rng: () => number = Math.random
 ): InvestigateNodeResult {
+  const writeGate = checkGlobalStateMutationAllowed(state, '探查探索节点', now);
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, message: '请先在系统设置中启用《完美世界 × 遮天》Mod 扩展包。' };
   }
@@ -1665,6 +1687,10 @@ export function revealPuzzleHint(
   puzzleId: string,
   tier: 1 | 2 | 3
 ): { ok: boolean; hintText?: string; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '开启谜题提示');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+  }
   const puz = EXPLORATION_PUZZLES[puzzleId];
   if (!puz) return { ok: false, message: '谜题不存在。' };
   const prog = getPuzzleProgress(state, puzzleId);
@@ -1706,6 +1732,16 @@ export function submitPuzzleAttempt(
   perfectClear: boolean;
   message: string;
 } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '解谜推演');
+  if (!writeGate.allowed) {
+    return {
+      ok: false,
+      solved: false,
+      stageAdvanced: false,
+      perfectClear: false,
+      message: writeGate.reason ?? '当前存档处于全局只读终局态。',
+    };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return {
       ok: false,
@@ -1885,6 +1921,15 @@ export function triggerSecretRealmEncounter(
   rng: () => number = Math.random,
   now = Date.now()
 ): { ok: boolean; title: string; message: string; progress: number; cooldownRemainingSec?: number } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '秘境探索', now);
+  if (!writeGate.allowed) {
+    return {
+      ok: false,
+      title: '终局只读',
+      message: writeGate.reason ?? '当前存档已进入全局只读状态。',
+      progress: 0,
+    };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, title: '未启用扩展', message: '请先启用 Mod 扩展包。', progress: 0 };
   }
@@ -2071,6 +2116,10 @@ export function triggerSecretRealmEncounter(
 // =========================================================================
 
 export function startKunpengAgilityTrial(state: GameState): { ok: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '鲲鹏身法试炼');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档已进入全局只读状态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, message: '请先启用《完美世界 × 遮天》Mod 扩展包。' };
   }
@@ -2109,6 +2158,15 @@ export function submitKunpengAgilityWave(
   state: GameState,
   optionId: string
 ): { ok: boolean; cleared: boolean; failed: boolean; message: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, '提交鲲鹏身法试炼波次');
+  if (!writeGate.allowed) {
+    return {
+      ok: false,
+      cleared: false,
+      failed: false,
+      message: writeGate.reason ?? '当前存档已进入全局只读状态。',
+    };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, cleared: false, failed: false, message: '请先启用 Mod 扩展包。' };
   }

@@ -117,7 +117,7 @@ test('Stage 18.3-A P0 Test 2: Massive Endgame XP Performance & Side-Effect Parit
   ];
 
   for (const tc of hugeAmounts) {
-    const state = createInitialGameState();
+    const state = createInitialGameState('无名少侠', { now: Date.now() });
     state.level = 300;
     state.xp = 0;
     state.currentHp = 1;
@@ -151,7 +151,7 @@ test('Stage 18.3-A P0 Test 2: Massive Endgame XP Performance & Side-Effect Parit
   }
 
   // Scenario J: 20 consecutive massive grants
-  const repeatState = createInitialGameState();
+  const repeatState = createInitialGameState('无名少侠', { now: Date.now() });
   const tRepeat = performance.now();
   for (let i = 0; i < 20; i++) {
     grantPlayerXp(repeatState, bd10.xpReward);
@@ -162,10 +162,10 @@ test('Stage 18.3-A P0 Test 2: Massive Endgame XP Performance & Side-Effect Parit
   assert.equal(repeatState.unspentAttrPoints, MAX_UNSPENT_ATTR_POINTS);
 
   // Scenario O: Save roundtrip + moderate huge XP (unspent below cap so +3*levels is strictly checked)
-  const baseState = createInitialGameState();
+  const baseState = createInitialGameState('无名少侠', { now: Date.now() });
   grantPlayerXp(baseState, bd1.xpReward);
-  const savedJson = exportSaveJson(baseState);
-  const loadedState = parseSaveJson(savedJson);
+  const savedJson = exportSaveJson(baseState, Date.now());
+  const loadedState = parseSaveJson(savedJson, Date.now());
   assert.ok(loadedState, 'Saved state with post-massive-XP level must parse cleanly');
 
   const prevLevelO = loadedState.level;
@@ -253,7 +253,7 @@ test('Stage 18.3-A P1 Test 3: Eliminate 0HP Post-Lethal Potion Resurrection Onli
       targetTier: off.mob.tier,
       autoContinue: false,
     };
-    const rep = calculateAndApplyOfflineProgress(off.state, 20, FIXED_RNG);
+    const rep = calculateAndApplyOfflineProgress(off.state, 20, { now: Date.now(), rng: FIXED_RNG });
     assert.ok(rep);
     assert.equal(rep!.kills, 0);
     assert.equal(rep!.retreatedSafely, true);
@@ -319,7 +319,7 @@ test('Stage 18.3-A P1 Test 4: Discrete Attack Timing, Opening Skill Burst, Tie-B
       targetTier: mob.tier,
       autoContinue: false,
     };
-    return calculateAndApplyOfflineProgress(s, sec, FIXED_RNG);
+    return calculateAndApplyOfflineProgress(s, sec, { now: Date.now(), rng: FIXED_RNG });
   };
 
   // A. R28 honest online & offline parity: unarmored retreats cleanly; B1-2 crafted armor clears cleanly
@@ -370,7 +370,7 @@ test('Stage 18.3-A P1 Test 4: Discrete Attack Timing, Opening Skill Burst, Tie-B
   }
 
   // Explicitly test low-HP pre-monsterInterval lethal strike parity (player kills at 0.35s before boss 0.60s swing)
-  const glass = createInitialGameState('玻璃大炮时序验证', 1000);
+  const glass = createInitialGameState('玻璃大炮时序验证', { now: 1000 });
   glass.level = 50;
   glass.unlockedMaps.push('bamboo_forest');
   glass.currentMapId = 'bamboo_forest';
@@ -406,7 +406,7 @@ test('Stage 18.3-A P1 Test 4: Discrete Attack Timing, Opening Skill Burst, Tie-B
     targetTier: weakMob.tier,
     autoContinue: false,
   };
-  const glassOffRep = calculateAndApplyOfflineProgress(sGlassOff, 10, FIXED_RNG);
+  const glassOffRep = calculateAndApplyOfflineProgress(sGlassOff, 10, { now: Date.now(), rng: FIXED_RNG });
   assert.ok(glassOffRep && glassOffRep.kills === 1 && !glassOffRep.retreatedSafely);
 
   // C. R29Beyond discrete consistency
@@ -445,7 +445,7 @@ test('Stage 18.3-A P1 Test 5: 24-Hour Multi-Kill Offline Projection Bounded Runt
   };
 
   const t0 = performance.now();
-  const rep24h = calculateAndApplyOfflineProgress(r17, 86_400, FIXED_RNG);
+  const rep24h = calculateAndApplyOfflineProgress(r17, 86_400, { now: Date.now(), rng: FIXED_RNG });
   const dt = performance.now() - t0;
 
   assert.ok(dt < 50, `24h offline simulation took ${dt.toFixed(2)}ms (expected < 50ms)`);

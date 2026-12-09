@@ -108,7 +108,7 @@ function fightOnlineOnce(
   if (!start.ok) return false;
   let elapsed = 0;
   while (state.activity.type === 'combat' && elapsed < maxSec) {
-    const ev = advanceGame(state, 0.2, 1, rng);
+    const ev = advanceGame(state, 0.2, { now: Date.now(), speedMultiplier: 1, rng: rng });
     elapsed += 0.2;
     if (ev.killed) return true;
   }
@@ -122,7 +122,7 @@ test('R1-PET-ROB-01 & R1-PET-ROB-02: checkAndGrantPets routes via setActivePet a
   assert.equal(xpForPetLevel(2), 333);
 
   // 2. checkAndGrantPets sets activePetId via official setActivePet even if prior activePetId was stale/dangling
-  const s = createInitialGameState('宠物健壮性校验', 1_700_000_000_000);
+  const s = createInitialGameState('宠物健壮性校验', { now: 1_700_000_000_000 });
   s.level = 10;
   s.pets.activePetId = 'stale_deleted_pet';
   s.codex.monsters['bamboo_wolf'] = 15;
@@ -148,7 +148,7 @@ test('R1-PET-ROB-01 & R1-PET-ROB-02: checkAndGrantPets routes via setActivePet a
 });
 
 test('R1-PET-03-SPLIT: Corrected PET-03 splits actual_combat_kills (12) from synthetic_xp_injections (1)', () => {
-  const s = createInitialGameState('PET03口径校验', 1_700_000_000_000);
+  const s = createInitialGameState('PET03口径校验', { now: 1_700_000_000_000 });
   s.stage = 'immortal';
   s.level = 80;
   s.realmIndex = 15;
@@ -220,7 +220,7 @@ test('R1-PET-03-SPLIT: Corrected PET-03 splits actual_combat_kills (12) from syn
 test('R1-HASH-01..04: hashKeyProgressionState covers progression fields, ignores order, separates stages, and leaves uncovered runtime/UI fields untracked', () => {
   assert.equal(hashState, hashKeyProgressionState, 'hashState must remain an exact alias of hashKeyProgressionState');
 
-  const r00 = createInitialGameState('哈希阶段对比', 1_700_000_000_000);
+  const r00 = createInitialGameState('哈希阶段对比', { now: 1_700_000_000_000 });
   const r27 = buildBenchmarkPlayerStateForRealm(27, { modEnabled: true, mode: 'reachable' });
   const r28 = buildBenchmarkPlayerStateForRealm(28, { modEnabled: true, mode: 'reachable' });
 
@@ -487,7 +487,7 @@ test('R1-LEDGER-01 & R1-LEDGER-02: End-to-end Resource Event Ledger closure & ex
   const trainOk = recordLedgerAction('P1', 'SKILL_TRAIN', 'engine.startImmortalBranchTraining+offline', 'qiBreathingTrain', 'OFFICIAL_GAME_ACTION', () => {
     const st = startImmortalBranchTraining(state, 'qiBreathingTrain');
     if (!st.ok) return { ok: false, failureReason: st.reason };
-    calculateAndApplyOfflineProgress(state, 3600, createSeededRng(1001));
+    calculateAndApplyOfflineProgress(state, 3600, { now: Date.now(), rng: createSeededRng(1001) });
     return { ok: true };
   });
   assert.equal(trainOk, true);
@@ -543,7 +543,7 @@ test('R1-LEDGER-01 & R1-LEDGER-02: End-to-end Resource Event Ledger closure & ex
         if (!ga) return { ok: false, failureReason: 'missing gathering action' };
         const st = startGatheringActivity(state, actionId);
         if (!st.ok) return { ok: false, failureReason: st.reason };
-        calculateAndApplyOfflineProgress(state, 3600, createSeededRng(seed + guard));
+        calculateAndApplyOfflineProgress(state, 3600, { now: Date.now(), rng: createSeededRng(seed + guard) });
         return { ok: getItemCount(state, itemId) > 0, failureReason: 'zero gathered' };
       });
       if (!gOk) break;
@@ -586,7 +586,7 @@ test('R1-LEDGER-01 & R1-LEDGER-02: End-to-end Resource Event Ledger closure & ex
       if (!st.ok) return { ok: false, failureReason: st.reason };
       let crafted = false;
       for (let i = 0; i < 400; i++) {
-        const ev = advanceGame(state, 0.25, 1, createSeededRng(3400 + i));
+        const ev = advanceGame(state, 0.25, { now: Date.now(), speedMultiplier: 1, rng: createSeededRng(3400 + i) });
         if (ev.crafted) {
           crafted = true;
           break;

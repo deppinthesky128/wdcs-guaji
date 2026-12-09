@@ -52,7 +52,7 @@ function buildRealisticR17Player(options: {
   withDaoTree?: 'body' | 'blade' | 'sword' | null;
   withHealPills?: boolean;
 }) {
-  const s = createInitialGameState(options.name, 1_700_000_000_000);
+  const s = createInitialGameState(options.name, { now: 1_700_000_000_000 });
   toggleModPack(s, 'perfect_zhetian', true);
   s.realmIndex = 17;
   s.level = options.level;
@@ -151,7 +151,7 @@ test('Stage 18.5-B Test 1 (ISSUE-02): R13 spirit_mist_peaks metadata, R12/R13 un
 
   // Verify R12 stays locked and R13 unlocks in BOTH Vanilla and Mod ON
   for (const modOn of [false, true]) {
-    const s = createInitialGameState(`r13_unlock_${modOn}`, 1_700_000_000_000);
+    const s = createInitialGameState(`r13_unlock_${modOn}`, { now: 1_700_000_000_000 });
     toggleModPack(s, 'perfect_zhetian', modOn);
     s.realmIndex = 12;
     s.stage = 'mortal';
@@ -181,9 +181,9 @@ test('Stage 18.5-B Test 1 (ISSUE-02): R13 spirit_mist_peaks metadata, R12/R13 un
   }
 
   // Verify calibration under Mod ON uses R13 (no R00 fallback) and exceeds R12 boss
-  const sOn = createInitialGameState('r13_cal_on', 1_700_000_000_000);
+  const sOn = createInitialGameState('r13_cal_on', { now: 1_700_000_000_000 });
   toggleModPack(sOn, 'perfect_zhetian', true);
-  const sOff = createInitialGameState('r13_cal_off', 1_700_000_000_000);
+  const sOff = createInitialGameState('r13_cal_off', { now: 1_700_000_000_000 });
 
   const treantOn = getDisplayMonster(sOn, 'spirit_wood_treant')!;
   const dragonOn = getDisplayMonster(sOn, 'mist_jade_dragon')!;
@@ -241,9 +241,9 @@ test('Stage 18.5-B Test 2 (ISSUE-03): kunpeng_nest R17 entry preserved, smooth t
   }
 
   // 2. Smooth monotonic bridge calibration: Baiduan(R17) < kunpeng_nest(R17->R18) < BeihaiOuter(R18)
-  const sOn = createInitialGameState('kp_cal', 1_700_000_000_000);
+  const sOn = createInitialGameState('kp_cal', { now: 1_700_000_000_000 });
   toggleModPack(sOn, 'perfect_zhetian', true);
-  const sOff = createInitialGameState('kp_off', 1_700_000_000_000);
+  const sOff = createInitialGameState('kp_off', { now: 1_700_000_000_000 });
 
   const kpBench = getKunpengNestTransitionBenchmark();
   const baiduanBoss = getDisplayMonster(sOn, 'kunpeng_remnant')!;
@@ -365,7 +365,7 @@ test('Stage 18.5-B Test 2 (ISSUE-03): kunpeng_nest R17 entry preserved, smooth t
       fOffLine.currentHp = ds.maxHp;
       fOffLine.currentQi = ds.maxQi;
       assert.equal(startCombatActivity(fOffLine, 'kunpeng_nest', mobId, true).ok, true);
-      const report = calculateAndApplyOfflineProgress(fOffLine, 600, makeSeededRng(77));
+      const report = calculateAndApplyOfflineProgress(fOffLine, 600, { now: Date.now(), rng: makeSeededRng(77) });
       assert.ok(report && report.kills >= 1, `Offline ${bLabel} must defeat ${mobId}`);
       assert.equal(report.retreatedSafely, false);
     }

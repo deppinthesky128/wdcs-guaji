@@ -127,7 +127,7 @@ function buildReadyPreR29State(
   kills: Record<'xianzun' | 'xianwang' | 'quasidi', number>,
   options?: { modEnabled?: boolean }
 ): GameState {
-  const state = createInitialGameState('R2BoundaryTester', 1_700_000_000_000);
+  const state = createInitialGameState('R2BoundaryTester', { now: 1_700_000_000_000 });
   if (options?.modEnabled) {
     toggleModPack(state, 'perfect_zhetian', true);
   }
@@ -470,7 +470,7 @@ test('B35-R2-03: Old/new save compatibility (<999, 998/999/1000/99998/99999/1000
   try {
     // 6.1 Below 999 counts preserved across full 10 categories, safe integer constraints, codex backfill & idempotent reload
     const lowSave = buildReadyPreR29State({ xianzun: 10, xianwang: 100, quasidi: 500 });
-    const parsedLow = parseSaveJson(serializeGameStateToJson(lowSave))!;
+    const parsedLow = parseSaveJson(serializeGameStateToJson(lowSave), Date.now())!;
     assert.ok(parsedLow);
     assert.deepEqual(parsedLow.bossCategoryKills, {
       zhenxian: 0,
@@ -494,24 +494,24 @@ test('B35-R2-03: Old/new save compatibility (<999, 998/999/1000/99998/99999/1000
       exotic_supreme_projection: 12,
       end_xianzun_1: 25,
     };
-    const parsedLowBackfilled = parseSaveJson(JSON.stringify(lowWithCodexObj))!;
+    const parsedLowBackfilled = parseSaveJson(JSON.stringify(lowWithCodexObj), Date.now())!;
     assert.equal(parsedLowBackfilled.bossCategoryKills.zhenxian, 12);
     assert.equal(parsedLowBackfilled.bossCategoryKills.xianzun, 25); // Math.max(10, 25)
     assert.equal(parsedLowBackfilled.bossCategoryKills.xianwang, 100); // preserves > codex
-    const parsedLowIdem = parseSaveJson(serializeGameStateToJson(parsedLowBackfilled))!;
+    const parsedLowIdem = parseSaveJson(serializeGameStateToJson(parsedLowBackfilled), Date.now())!;
     assert.deepEqual(parsedLowIdem.bossCategoryKills, parsedLowBackfilled.bossCategoryKills);
     assert.equal(checkBreakthroughRequirements(parsedLow).canBreakthrough, false);
 
     // 6.2 Boundary values preserved without clamping >= 999 down to 999
     for (const val of [998, 999, 1000, 99998, 99999, 100000]) {
       const s = buildReadyPreR29State({ xianzun: val, xianwang: val, quasidi: val });
-      const jsonParsed = parseSaveJson(serializeGameStateToJson(s))!;
+      const jsonParsed = parseSaveJson(serializeGameStateToJson(s), Date.now())!;
       assert.equal(jsonParsed.bossCategoryKills.xianzun, val);
       assert.equal(jsonParsed.bossCategoryKills.xianwang, val);
       assert.equal(jsonParsed.bossCategoryKills.quasidi, val);
 
-      const enc = exportEncryptedSave(s);
-      const decParsed = importEncryptedSave(enc);
+      const enc = exportEncryptedSave(s, Date.now());
+      const decParsed = importEncryptedSave(enc, Date.now());
       assert.equal(decParsed.ok, true);
       if (decParsed.ok) {
         assert.equal(decParsed.state.bossCategoryKills.xianzun, val);
@@ -524,7 +524,7 @@ test('B35-R2-03: Old/new save compatibility (<999, 998/999/1000/99998/99999/1000
     const r29Save = buildReadyPreR29State({ xianzun: 99999, xianwang: 99999, quasidi: 99999 });
     attemptRealmBreakthrough(r29Save);
     assert.equal(r29Save.realmIndex, 29);
-    const r29Imp = importEncryptedSave(exportEncryptedSave(r29Save));
+    const r29Imp = importEncryptedSave(exportEncryptedSave(r29Save, Date.now()), Date.now());
     assert.equal(r29Imp.ok, true);
     if (r29Imp.ok) {
       assert.equal(r29Imp.state.realmIndex, 29);
@@ -534,19 +534,19 @@ test('B35-R2-03: Old/new save compatibility (<999, 998/999/1000/99998/99999/1000
 
     // 6.4 localStorage + raw crypto payload + missing bossCategoryKills legacy migration
     const storageSample = buildReadyPreR29State({ xianzun: 999, xianwang: 1234, quasidi: 99999 });
-    assert.equal(saveGameToStorage(storageSample), true);
-    const loadedStorage = loadGameFromStorage();
+    assert.equal(saveGameToStorage(storageSample, Date.now()), true);
+    const loadedStorage = loadGameFromStorage(Date.now());
     assert.ok(loadedStorage);
     assert.deepEqual(loadedStorage.state.bossCategoryKills, storageSample.bossCategoryKills);
 
     const rawCipher = encryptSavePayload(serializeGameStateToJson(storageSample));
     const rawPlain = decryptSavePayload(rawCipher);
     assert.equal(rawPlain.ok, true);
-    assert.equal(parseSaveJson(rawPlain.plainJson!)?.bossCategoryKills.xianwang, 1234);
+    assert.equal(parseSaveJson(rawPlain.plainJson!, Date.now())?.bossCategoryKills.xianwang, 1234);
 
-    const legacyObj = JSON.parse(serializeGameStateToJson(createInitialGameState('VeryOld', 1000)));
+    const legacyObj = JSON.parse(serializeGameStateToJson(createInitialGameState('VeryOld', { now: 1000 })));
     delete legacyObj.bossCategoryKills;
-    const migrated = parseSaveJson(JSON.stringify(legacyObj))!;
+    const migrated = parseSaveJson(JSON.stringify(legacyObj), Date.now())!;
     assert.deepEqual(migrated.bossCategoryKills, {
       zhenxian: 0,
       jinxian: 0,
@@ -563,7 +563,7 @@ test('B35-R2-03: Old/new save compatibility (<999, 998/999/1000/99998/99999/1000
     // Partial/corrupted legacy migration: fills missing keys, preserves higher valid values,
     // backfills from recognized codex bosses only, ignores normal mobs & unclassified bosses,
     // sanitizes invalid counts without passing breakthrough, stays idempotent, & keeps Pet BigInt intact
-    const partialLegacy = JSON.parse(serializeGameStateToJson(createInitialGameState('LegacyR22', 1000)));
+    const partialLegacy = JSON.parse(serializeGameStateToJson(createInitialGameState('LegacyR22', { now: 1000 })));
     partialLegacy.stage = 'immortal';
     partialLegacy.spiritRoot.awakened = true;
     partialLegacy.realmIndex = 22;
@@ -589,7 +589,7 @@ test('B35-R2-03: Old/new save compatibility (<999, 998/999/1000/99998/99999/1000
         pet_iron_ape: { id: 'pet_iron_ape', level: 5, xp: '90071992547409931234', stageTier: 1 },
       },
     };
-    const migRich1 = parseSaveJson(JSON.stringify(partialLegacy))!;
+    const migRich1 = parseSaveJson(JSON.stringify(partialLegacy), Date.now())!;
     addItemToInventory(migRich1, 'pill_golden_immortal', 1);
     assert.deepEqual(migRich1.bossCategoryKills, {
       zhenxian: 30,
@@ -607,7 +607,7 @@ test('B35-R2-03: Old/new save compatibility (<999, 998/999/1000/99998/99999/1000
     assert.equal(checkBreakthroughRequirements(migRich1).canBreakthrough, false);
     assert.equal(typeof migRich1.pets.owned.pet_iron_ape.xp, 'bigint');
     assert.ok(migRich1.pets.owned.pet_iron_ape.xp > BigInt(Number.MAX_SAFE_INTEGER));
-    const migRichEnc = importEncryptedSave(exportEncryptedSave(migRich1));
+    const migRichEnc = importEncryptedSave(exportEncryptedSave(migRich1, Date.now()), Date.now());
     assert.equal(migRichEnc.ok, true);
     if (migRichEnc.ok) {
       assert.equal(migRichEnc.state.pets.owned.pet_iron_ape.xp, migRich1.pets.owned.pet_iron_ape.xp);
@@ -615,19 +615,19 @@ test('B35-R2-03: Old/new save compatibility (<999, 998/999/1000/99998/99999/1000
     }
 
     // Invalid value without codex kills cannot accidentally satisfy breakthrough
-    const corruptNoCodex = JSON.parse(serializeGameStateToJson(createInitialGameState('CorruptNoCodex', 1000)));
+    const corruptNoCodex = JSON.parse(serializeGameStateToJson(createInitialGameState('CorruptNoCodex', { now: 1000 })));
     corruptNoCodex.stage = 'immortal';
     corruptNoCodex.spiritRoot.awakened = true;
     corruptNoCodex.realmIndex = 22;
     corruptNoCodex.cultivationXp = REALMS[23].breakthroughReq.cultivationXp;
     corruptNoCodex.bossCategoryKills = { zhenxian: -999 };
-    const migCorrupt = parseSaveJson(JSON.stringify(corruptNoCodex))!;
+    const migCorrupt = parseSaveJson(JSON.stringify(corruptNoCodex), Date.now())!;
     addItemToInventory(migCorrupt, 'pill_golden_immortal', 1);
     assert.equal(migCorrupt.bossCategoryKills.zhenxian, 0);
     assert.equal(checkBreakthroughRequirements(migCorrupt).canBreakthrough, false);
 
     // Migration round-trip is strictly idempotent
-    const migRich2 = parseSaveJson(serializeGameStateToJson(migRich1))!;
+    const migRich2 = parseSaveJson(serializeGameStateToJson(migRich1), Date.now())!;
     assert.deepEqual(migRich2.bossCategoryKills, migRich1.bossCategoryKills);
   } finally {
     if (prevStorage === undefined) {
@@ -676,7 +676,7 @@ test('B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s 
       const mob = MONSTERS[bossId];
       const beforeK = offClone.bossCategoryKills[cat];
       assert.equal(startCombatActivity(offClone, mob.mapId, bossId, true).ok, true);
-      const offRep1 = calculateAndApplyOfflineProgress(offClone, 3600, rng);
+      const offRep1 = calculateAndApplyOfflineProgress(offClone, 3600, { now: Date.now(), rng: rng });
       assert.equal(offRep1?.kills, 1, `Offline settlement on ${bossId} must respect single-clear cooldown`);
       assert.equal(offClone.bossCategoryKills[cat], beforeK + 1);
 
@@ -685,7 +685,7 @@ test('B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s 
       assert.equal(cdCheck.available, false);
       assert.ok((cdCheck.respawnRemainingSec ?? 0) >= 5399);
       assert.equal(startCombatActivity(offClone, mob.mapId, bossId, true).ok, false);
-      const offBlocked = calculateAndApplyOfflineProgress(offClone, 3600, rng);
+      const offBlocked = calculateAndApplyOfflineProgress(offClone, 3600, { now: Date.now(), rng: rng });
       assert.equal(offBlocked?.kills ?? 0, 0);
 
       r2KillLedgerRows.push({
@@ -725,7 +725,7 @@ test('B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s 
       const stCheck = computeDerivedStats(r2Real);
       if (r2Real.currentHp < stCheck.maxHp || r2Real.currentQi < stCheck.maxQi) {
         startCultivatingActivity(r2Real);
-        calculateAndApplyOfflineProgress(r2Real, 60, rng);
+        calculateAndApplyOfflineProgress(r2Real, 60, { now: Date.now(), rng: rng });
         advanceClockMs(60 * 1000);
       }
       const avail = checkBossAvailability(r2Real, mob, Date.now());
@@ -826,7 +826,7 @@ test('B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s 
       while ((r2Real.skills[act.skillId]?.level ?? 1) < reqLv && gl < 40) {
         gl += 1;
         startGatheringActivity(r2Real, actId);
-        calculateAndApplyOfflineProgress(r2Real, 86400, rng);
+        calculateAndApplyOfflineProgress(r2Real, 86400, { now: Date.now(), rng: rng });
         advanceClockMs(86400 * 1000);
       }
     }
@@ -839,7 +839,7 @@ test('B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s 
       ) {
         il += 1;
         startImmortalBranchTraining(r2Real, mode);
-        calculateAndApplyOfflineProgress(r2Real, 86400, rng);
+        calculateAndApplyOfflineProgress(r2Real, 86400, { now: Date.now(), rng: rng });
         advanceClockMs(86400 * 1000);
       }
     }
@@ -851,7 +851,7 @@ test('B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s 
       while ((r2Real.skills[sk as SkillId]?.level ?? 1) < 99 && cl < 45) {
         cl += 1;
         startCraftingActivity(r2Real, recId);
-        calculateAndApplyOfflineProgress(r2Real, 86400, rng);
+        calculateAndApplyOfflineProgress(r2Real, 86400, { now: Date.now(), rng: rng });
         advanceClockMs(86400 * 1000);
       }
     }
@@ -867,7 +867,7 @@ test('B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s 
         const wItem = r2Real.inventory.find((i) => ITEMS[i.itemId]?.weaponType === wpType);
         if (wItem) equipInventoryItem(r2Real, wItem.uid);
         startCombatActivity(r2Real, 'sea_of_realms', 'sea_dark_creature', true);
-        calculateAndApplyOfflineProgress(r2Real, 86400, rng);
+        calculateAndApplyOfflineProgress(r2Real, 86400, { now: Date.now(), rng: rng });
         advanceClockMs(86400 * 1000);
       }
     }
@@ -893,7 +893,7 @@ test('B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s 
 
     while (r2Real.cultivationXp < REALMS[29].breakthroughReq.cultivationXp) {
       startCultivatingActivity(r2Real);
-      calculateAndApplyOfflineProgress(r2Real, 86400, rng);
+      calculateAndApplyOfflineProgress(r2Real, 86400, { now: Date.now(), rng: rng });
       advanceClockMs(86400 * 1000);
     }
 
@@ -984,7 +984,7 @@ test('B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s 
           tries += 1;
           if (ga) {
             startGatheringActivity(r2Real, ga.id);
-            calculateAndApplyOfflineProgress(r2Real, 28800, rng);
+            calculateAndApplyOfflineProgress(r2Real, 28800, { now: Date.now(), rng: rng });
             advanceClockMs(28800 * 1000);
           } else {
             const av = checkBossAvailability(r2Real, MONSTERS[dropBoss], Date.now());
@@ -997,7 +997,7 @@ test('B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s 
       }
       assert.equal(startCraftingActivity(r2Real, rec.id).ok, true);
       for (let cs = 0; cs < 240; cs++) {
-        const ev = advanceGame(r2Real, 0.25, 1, rng);
+        const ev = advanceGame(r2Real, 0.25, { now: Date.now(), speedMultiplier: 1, rng: rng });
         advanceClockMs(250);
         if (ev.crafted || r2Real.activity.type !== 'crafting') break;
       }
@@ -1094,7 +1094,7 @@ test('B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s 
       if (i === 10) {
         const offPar = structuredClone(r2Real);
         assert.equal(startCombatActivity(offPar, 'endgame_beyond_jidao_domain', bId, false).ok, true);
-        const oRep = calculateAndApplyOfflineProgress(offPar, 120, createSeededRng(20261201));
+        const oRep = calculateAndApplyOfflineProgress(offPar, 120, { now: Date.now(), rng: createSeededRng(20261201) });
         assert.equal(oRep?.kills, 1);
 
         const rngOnline = createSeededRng(20261201);
@@ -1128,7 +1128,7 @@ test('B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s 
     const stCcCheck = computeDerivedStats(r2Real);
     if (r2Real.currentHp < stCcCheck.maxHp || r2Real.currentQi < stCcCheck.maxQi) {
       startCultivatingActivity(r2Real);
-      calculateAndApplyOfflineProgress(r2Real, 60, rng);
+      calculateAndApplyOfflineProgress(r2Real, 60, { now: Date.now(), rng: rng });
       advanceClockMs(60 * 1000);
     }
     const petLvBeforeCc = r2Real.pets.owned.pet_flame_qilin.level;
@@ -1155,7 +1155,7 @@ test('B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s 
       startCombatActivity(ccOffClone, 'endgame_beyond_jidao_domain', 'special_boss_copper_coffin_lord', false).ok,
       true
     );
-    const ccOffRep = calculateAndApplyOfflineProgress(ccOffClone, 120, rng);
+    const ccOffRep = calculateAndApplyOfflineProgress(ccOffClone, 120, { now: Date.now(), rng: rng });
     assert.equal(ccOffRep?.kills, 1);
     assert.equal(petAfterCc.level, ccOffClone.pets.owned.pet_flame_qilin.level);
     assert.equal(getPetXpBigInt(petAfterCc), getPetXpBigInt(ccOffClone.pets.owned.pet_flame_qilin));
@@ -1170,7 +1170,7 @@ test('B35-R2-04: Genuine Lv.1->P7(R28)->999x3 real boss kills (respecting 5400s 
     assert.equal(getModToggleLockStatus(r2Real, 'perfect_zhetian', false).locked, true);
 
     // Toggle rules verified on fresh realm <= 21 vs >= 22 (frozen on transition to 22)
-    const freshMod = createInitialGameState('ModLockVerify', simNow);
+    const freshMod = createInitialGameState('ModLockVerify', { now: simNow });
     assert.equal(toggleModPack(freshMod, 'perfect_zhetian', true).ok, true);
     assert.equal(toggleModPack(freshMod, 'perfect_zhetian', false).ok, true);
     assert.equal(toggleModPack(freshMod, 'perfect_zhetian', true).ok, true);

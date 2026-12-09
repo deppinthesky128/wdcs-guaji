@@ -69,7 +69,7 @@ describe('Stage XI-17-P0-R1 Specialty B: Native talk quest objective', () => {
       rewards: { copper: 100 },
     });
 
-    const state = createInitialGameState('话侠B1', 1_765_000_000_000);
+    const state = createInitialGameState('话侠B1', { now: 1_765_000_000_000 });
     assert.equal(acceptQuest(state, 'q_test_talk_b1'), true);
     assert.equal(state.quests['q_test_talk_b1']?.progress[0], 0);
 
@@ -118,7 +118,7 @@ describe('Stage XI-17-P0-R1 Specialty B: Native talk quest objective', () => {
       rewards: { copper: 50 },
     });
 
-    const state = createInitialGameState('校验侠B2', 1_765_000_000_000);
+    const state = createInitialGameState('校验侠B2', { now: 1_765_000_000_000 });
     assert.equal(acceptQuest(state, 'q_test_talk_b2_vanilla'), true);
 
     // 1. Wrong NPC on current map
@@ -157,7 +157,7 @@ describe('Stage XI-17-P0-R1 Specialty B: Native talk quest objective', () => {
       rewards: { copper: 80 },
     });
 
-    const state = createInitialGameState('请教侠B3', 1_765_000_000_000);
+    const state = createInitialGameState('请教侠B3', { now: 1_765_000_000_000 });
     acceptQuest(state, 'q_test_talk_b3');
 
     assert.equal(interactNpcForQuest(state, 'npc_village_smith', 'q_test_talk_b3').ok, true);
@@ -199,7 +199,7 @@ describe('Stage XI-17-P0-R1 Specialty B: Native talk quest objective', () => {
       rewards: { copper: 40 },
     });
 
-    const state = createInitialGameState('双任侠B4', 1_765_000_000_000);
+    const state = createInitialGameState('双任侠B4', { now: 1_765_000_000_000 });
     acceptQuest(state, 'q_test_talk_b4_alpha');
     acceptQuest(state, 'q_test_talk_b4_beta');
 
@@ -223,7 +223,7 @@ describe('Stage XI-17-P0-R1 Specialty B: Native talk quest objective', () => {
       rewards: { copper: 50 },
     });
 
-    const state = createInitialGameState('导航侠B5', 1_765_000_000_000);
+    const state = createInitialGameState('导航侠B5', { now: 1_765_000_000_000 });
     acceptQuest(state, 'q_test_talk_b5');
 
     // Before qingfeng_town unlocked -> mapLocked true
@@ -279,7 +279,7 @@ describe('Stage XI-17-P0-R1 Specialty B: Native talk quest objective', () => {
       rewards: { copper: 50 },
     });
 
-    const state = createInitialGameState('隔离侠B6', 1_765_000_000_000);
+    const state = createInitialGameState('隔离侠B6', { now: 1_765_000_000_000 });
     toggleModPack(state, 'perfect_zhetian', true);
     state.stage = 'immortal';
     state.spiritRoot.awakened = true;
@@ -313,7 +313,7 @@ describe('Stage XI-17-P0-R1 Specialty B: Native talk quest objective', () => {
       rewards: { copper: 120 },
     });
 
-    const state = createInitialGameState('组合侠B7', 1_765_000_000_000);
+    const state = createInitialGameState('组合侠B7', { now: 1_765_000_000_000 });
     acceptQuest(state, 'q_test_talk_b7');
 
     assert.equal(interactNpcForQuest(state, 'npc_village_smith', 'q_test_talk_b7').ok, true);
@@ -340,20 +340,20 @@ describe('Stage XI-17-P0-R1 Specialty B: Native talk quest objective', () => {
       rewards: { copper: 90 },
     });
 
-    const state = createInitialGameState('存档侠B8', 1_765_000_000_000);
+    const state = createInitialGameState('存档侠B8', { now: 1_765_000_000_000 });
     acceptQuest(state, 'q_test_talk_b8');
     assert.equal(interactNpcForQuest(state, 'npc_village_chief', 'q_test_talk_b8').ok, true);
     assert.equal(state.quests['q_test_talk_b8']?.progress[0], 1);
 
     // Offline settlement MUST NOT auto-complete talk
-    calculateAndApplyOfflineProgress(state, 3600, makeSeededRng());
+    calculateAndApplyOfflineProgress(state, 3600, { now: Date.now(), rng: makeSeededRng() });
     syncQuestProgress(state);
     assert.equal(state.quests['q_test_talk_b8']?.progress[0], 1);
     assert.equal(state.quests['q_test_talk_b8']?.status, 'active');
 
     // WDCS1 round-trip preserves exact 1/2 talk progress, and second online talk completes it
-    const token = exportEncryptedSave(state);
-    const imported = importEncryptedSave(token);
+    const token = exportEncryptedSave(state, Date.now());
+    const imported = importEncryptedSave(token, Date.now());
     assert.equal(imported.ok, true);
     if (imported.ok) {
       assert.equal(imported.state.quests['q_test_talk_b8']?.progress[0], 1);

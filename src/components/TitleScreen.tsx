@@ -81,7 +81,17 @@ function isAbnormalSaveStatus(status: SaveLoadStatus | undefined): boolean {
     status === 'DECRYPT_FAILED' ||
     status === 'UNSUPPORTED_VERSION' ||
     status === 'MIGRATION_FAILED' ||
-    status === 'RECOVERY_REQUIRED'
+    status === 'RECOVERY_REQUIRED' ||
+    status === 'TERMINAL_LOCKED_NO_RECOVERABLE_STATE' ||
+    status === 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE'
+  );
+}
+
+function isTerminalLockedSaveStatus(status: SaveLoadStatus | undefined): boolean {
+  return (
+    status === 'TERMINAL_LOCKED_WITH_STATE' ||
+    status === 'TERMINAL_LOCKED_NO_RECOVERABLE_STATE' ||
+    status === 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE'
   );
 }
 
@@ -111,6 +121,24 @@ function getSlotStatusBadge(status: SaveLoadStatus): {
     return {
       label: '已有存档 · 正常',
       cls: 'bg-[#4C9A7A]/18 border-[#4C9A7A]/45 text-[#7EC8A7]',
+    };
+  }
+  if (status === 'TERMINAL_LOCKED_WITH_STATE') {
+    return {
+      label: '终局锁定 · 全局只读',
+      cls: 'bg-[#8B2E2E]/28 border-[#D46B6B]/65 text-[#F4B8B8]',
+    };
+  }
+  if (status === 'TERMINAL_LOCKED_NO_RECOVERABLE_STATE') {
+    return {
+      label: '终局封存 · 缺可恢复态',
+      cls: 'bg-[#7A2222]/30 border-[#D46B6B]/70 text-[#F4B8B8]',
+    };
+  }
+  if (status === 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE') {
+    return {
+      label: '证据冲突 · 只读隔离',
+      cls: 'bg-[#7D4B1D]/30 border-[#D99B52]/65 text-[#F4D0A4]',
     };
   }
   if (status === 'MISSING') {
@@ -161,6 +189,10 @@ export interface TitleScreenProps {
   onCreateNewSlot?: (slotId: SaveSlotId, playerName: string) => { ok: boolean; message?: string } | void;
   onResetSlot?: (slotId: SaveSlotId, playerName: string) => { ok: boolean; message?: string } | void;
   onRecoverSlotBackup?: (slotId: SaveSlotId) => { ok: boolean; message: string } | void;
+  onRecoverSlotBackupToEmptySlot?: (
+    srcSlotId: SaveSlotId,
+    targetEmptySlotId: SaveSlotId
+  ) => { ok: boolean; message: string } | void;
   onOverwriteCorruptedSlot?: (
     slotId: SaveSlotId,
     playerName: string
@@ -190,6 +222,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   onCreateNewSlot,
   onResetSlot,
   onRecoverSlotBackup,
+  onRecoverSlotBackupToEmptySlot,
   onOverwriteCorruptedSlot,
 }) => {
   const isSixSlotMode = Array.isArray(slots) && slots.length === 6;
@@ -213,10 +246,16 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   const effectiveStatus: SaveLoadStatus = selectedEntry
     ? selectedEntry.inspection.status
     : saveLoadStatus;
+  const effectiveIsTerminalReadOnlyView = effectiveStatus === 'TERMINAL_LOCKED_WITH_STATE';
   const effectiveHasSave = selectedEntry
-    ? effectiveStatus === 'VALID' || effectiveStatus === 'NEW_INITIALIZED'
+    ? effectiveStatus === 'VALID' ||
+      effectiveStatus === 'NEW_INITIALIZED' ||
+      effectiveStatus === 'TERMINAL_LOCKED_WITH_STATE'
     : hasSave;
   const effectiveIsAbnormal = isAbnormalSaveStatus(effectiveStatus);
+  const emptySlotEntries = isSixSlotMode
+    ? slots.filter((s) => s.inspection.status === 'MISSING')
+    : [];
   const effectiveErrorReason = selectedEntry
     ? selectedEntry.inspection.errorReason
     : saveErrorReason;
@@ -343,8 +382,12 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         key: e.key,
         isInput,
         isAbnormalSave: effectiveIsAbnormal,
-        confirmNew,
-        confirmCorruptedReset,
+        confirmNew: effectiveIsTerminalReadOnlyView ? false : confirmNew,
+        confirmCorruptedReset:
+          isTerminalLockedSaveStatus(effectiveStatus) ||
+          selectedEntry?.inspection.protection?.canAbandonCorrupted === false
+            ? false
+            : confirmCorruptedReset,
         hasSave: effectiveHasSave,
         nameInput,
       });
@@ -364,145 +407,237 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
     return () => window.removeEventListener('keydown', handleKey);
   });
 
-  const renderAbnormalPanel = (slotLabelPrefix?: string) => (
-    <div
-      data-testid="abnormal-save-panel"
-      className="space-y-4 p-4 bg-[#171214]/95 border border-[#C76C63]/55 rounded-sm"
-    >
-      <div className="space-y-1.5">
-        <div className="text-sm font-semibold text-[#F2B8B2]">
-          {effectiveStatus === 'RECOVERY_REQUIRED'
-            ? `${slotLabelPrefix ? `${slotLabelPrefix} · ` : ''}检测到主存档缺失，已定位到本地原始备份`
-            : `${slotLabelPrefix ? `${slotLabelPrefix} · ` : ''}检测到本地存档异常，已自动锁定防止覆盖`}
+  const renderAbnormalPanel = (slotLabelPrefix?: string) => {
+    const protection = selectedEntry?.inspection.protection;
+    const canInPlaceRecover = protection ? protection.canInPlaceRecover : true;
+    const canRecoverToEmptySlot = Boolean(protection?.canRecoverToEmptySlot);
+    const canAbandonCorrupted =
+      !isTerminalLockedSaveStatus(effectiveStatus) &&
+      (protection ? protection.canAbandonCorrupted : true);
+    const diagnosticPayload = selectedEntry?.inspection.diagnosticPayload ?? null;
+
+    return (
+      <div
+        data-testid="abnormal-save-panel"
+        className="space-y-4 p-4 bg-[#171214]/95 border border-[#C76C63]/55 rounded-sm"
+      >
+        <div className="space-y-1.5">
+          <div className="text-sm font-semibold text-[#F2B8B2]">
+            {effectiveStatus === 'RECOVERY_REQUIRED'
+              ? `${slotLabelPrefix ? `${slotLabelPrefix} · ` : ''}检测到主存档缺失，已定位到本地原始备份`
+              : effectiveStatus === 'TERMINAL_LOCKED_NO_RECOVERABLE_STATE'
+                ? `${slotLabelPrefix ? `${slotLabelPrefix} · ` : ''}已锁定第十二卷坏结局（缺可恢复主档状态）`
+                : effectiveStatus === 'EVIDENCE_CONFLICT_OR_UNVERIFIABLE'
+                  ? `${slotLabelPrefix ? `${slotLabelPrefix} · ` : ''}第十二卷终局证据冲突或不可验证（只读隔离）`
+                  : `${slotLabelPrefix ? `${slotLabelPrefix} · ` : ''}检测到本地存档异常，已自动锁定防止覆盖`}
+          </div>
+          <p className="text-xs text-[#D6CEBE] leading-relaxed">
+            {effectiveErrorReason ?? `异常状态：${effectiveStatus}`}
+          </p>
+          <p className="text-[11px] text-[#A8A090]">
+            {isTerminalLockedSaveStatus(effectiveStatus)
+              ? '本槽位已进入不可逆终局保护，禁止通过应用内恢复、导入或重置解锁；您可导出诊断载荷，或切换至其他独立空槽位新建档案。'
+              : '系统已严格禁止自动保存到原始存档槽，不会静默覆写或重置您的数据（其他槽位不受影响）。'}
+          </p>
         </div>
-        <p className="text-xs text-[#D6CEBE] leading-relaxed">
-          {effectiveErrorReason ?? `异常状态：${effectiveStatus}`}
-        </p>
-        <p className="text-[11px] text-[#A8A090]">
-          系统已严格禁止自动保存到原始存档槽，不会静默覆写或重置您的数据（其他槽位不受影响）。
-        </p>
-      </div>
 
-      {recoveryNotice && (
-        <div
-          className={`px-3 py-2 text-xs rounded-xs border ${
-            recoveryNotice.ok
-              ? 'bg-[#13241D] border-[#4C9A7A]/50 text-[#7EC8A7]'
-              : 'bg-[#281515] border-[#C76C63]/50 text-[#F2B8B2]'
-          }`}
-        >
-          {recoveryNotice.text}
-        </div>
-      )}
+        {recoveryNotice && (
+          <div
+            className={`px-3 py-2 text-xs rounded-xs border ${
+              recoveryNotice.ok
+                ? 'bg-[#13241D] border-[#4C9A7A]/50 text-[#7EC8A7]'
+                : 'bg-[#281515] border-[#C76C63]/50 text-[#F2B8B2]'
+            }`}
+          >
+            {recoveryNotice.text}
+          </div>
+        )}
 
-      {!confirmCorruptedReset ? (
-        <div className="space-y-2.5">
-          {effectiveHasBackup && (onRecoverSlotBackup || onRecoverBackup) && (
-            <button
-              type="button"
-              data-testid="slot-recover-backup-btn"
-              onClick={triggerRecoverBackup}
-              className="w-full px-5 py-3 bg-[#C9A96E] hover:bg-[#D8BC87] text-[#111317] font-semibold text-sm rounded-sm transition-colors cursor-pointer"
-            >
-              {effectiveBackupPreview
-                ? `从本槽备份恢复（${effectiveBackupPreview.playerName} · ${effectiveBackupPreview.realmName}）`
-                : '从本槽本地备份恢复存档'}
-            </button>
-          )}
-
-          {(diagInfo.hasFullPayload || displayTruncatedPreview) && (
-            <div className="space-y-1.5 p-2.5 bg-[#0F1218]/90 border border-[#C9A96E]/20 rounded-xs">
-              {displayTruncatedPreview && (
-                <div className="text-[11px] text-[#8E8677] break-all font-mono">
-                  <span className="text-[#A8A090]">
-                    {diagInfo.isTruncated || !diagInfo.hasFullPayload
-                      ? `诊断截断预览（仅展示前 ${displayTruncatedPreview.length} / 总 ${diagInfo.totalLength || displayTruncatedPreview.length} 字符，非完整存档）：`
-                      : `原始异常数据（共 ${diagInfo.totalLength} 字符）：`}
-                  </span>
-                  {displayTruncatedPreview}
-                </div>
-              )}
-            </div>
-          )}
-
-          <div className="flex flex-wrap gap-2">
-            {diagInfo.hasFullPayload && diagInfo.fullPayload && (
+        {!confirmCorruptedReset ? (
+          <div className="space-y-2.5">
+            {effectiveHasBackup && canInPlaceRecover && (onRecoverSlotBackup || onRecoverBackup) && (
               <button
                 type="button"
-                data-testid="slot-export-abnormal-btn"
-                onClick={() => {
-                  const fullText = diagInfo.fullPayload!;
-                  if (navigator.clipboard?.writeText) {
-                    navigator.clipboard.writeText(fullText).catch(() => {});
-                  }
-                  try {
-                    if (typeof Blob !== 'undefined' && typeof URL !== 'undefined' && URL.createObjectURL) {
-                      const blob = new Blob([fullText], { type: 'text/plain;charset=utf-8' });
-                      const url = URL.createObjectURL(blob);
-                      const a = document.createElement('a');
-                      a.href = url;
-                      a.download = `wdcs_abnormal_${selectedEntry?.slotId ?? 'save'}_raw_${Date.now()}.txt`;
-                      a.click();
-                      URL.revokeObjectURL(url);
-                    }
-                  } catch {
-                    // fallback clipboard only in non-DOM test environments
-                  }
-                  setRecoveryNotice({
-                    ok: true,
-                    text: `已导出完整异常原始载荷（共 ${fullText.length} 字符，未截断；仅用于离线排查/手工恢复，非正常导入备份）。`,
-                  });
-                }}
-                className="flex-1 px-3 py-2.5 border border-[#C9A96E]/35 text-[#E2C896] text-xs rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+                data-testid="slot-recover-backup-btn"
+                onClick={triggerRecoverBackup}
+                className="w-full px-5 py-3 bg-[#C9A96E] hover:bg-[#D8BC87] text-[#111317] font-semibold text-sm rounded-sm transition-colors cursor-pointer"
               >
-                导出完整异常原始载荷
+                {effectiveBackupPreview
+                  ? `从本槽备份恢复（${effectiveBackupPreview.playerName} · ${effectiveBackupPreview.realmName}）`
+                  : '从本槽本地备份恢复存档'}
               </button>
             )}
-            <button
-              type="button"
-              data-testid="slot-abandon-abnormal-btn"
-              onClick={() => setConfirmCorruptedReset(true)}
-              className="flex-1 px-3 py-2.5 border border-[#C76C63]/45 text-[#E5988E] hover:text-[#F8C8C2] text-xs rounded-sm transition-colors cursor-pointer whitespace-nowrap"
-            >
-              放弃异常存档并重开
-            </button>
+
+            {effectiveHasBackup && effectiveBackupPreview && !canInPlaceRecover && (
+              <div
+                data-testid="slot-backup-preview-readonly"
+                className="p-2.5 bg-[#121922] border border-[#C9A96E]/30 rounded-xs text-xs text-[#E2C896]"
+              >
+                已定位到本地原始备份：{effectiveBackupPreview.playerName} · {effectiveBackupPreview.realmName}
+              </div>
+            )}
+
+            {effectiveHasBackup &&
+              !canInPlaceRecover &&
+              canRecoverToEmptySlot &&
+              selectedEntry &&
+              onRecoverSlotBackupToEmptySlot &&
+              emptySlotEntries.length > 0 && (
+                <div className="space-y-1.5 p-2.5 bg-[#121922] border border-[#C9A96E]/35 rounded-xs">
+                  <div className="text-[11px] text-[#E2C896]">
+                    由于原槽位存在受保护的坏结局锁或高风险痕迹，禁止原地覆盖；可将验证清白的备份安全迁移至独立空槽位：
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {emptySlotEntries.map((emptySlot) => (
+                      <button
+                        key={emptySlot.slotId}
+                        type="button"
+                        data-testid={`slot-recover-to-empty-${emptySlot.slotId}`}
+                        onClick={() => {
+                          const res = onRecoverSlotBackupToEmptySlot(
+                            selectedEntry.slotId,
+                            emptySlot.slotId
+                          );
+                          if (res) {
+                            setRecoveryNotice({ ok: res.ok, text: res.message });
+                          }
+                        }}
+                        className="px-3 py-1.5 bg-[#C9A96E] hover:bg-[#D8BC87] text-[#111317] font-semibold text-xs rounded-xs cursor-pointer"
+                      >
+                        恢复备份至空槽【存档 {emptySlot.slotIndex}】
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+            {(diagInfo.hasFullPayload || displayTruncatedPreview) && (
+              <div className="space-y-1.5 p-2.5 bg-[#0F1218]/90 border border-[#C9A96E]/20 rounded-xs">
+                {displayTruncatedPreview && (
+                  <div className="text-[11px] text-[#8E8677] break-all font-mono">
+                    <span className="text-[#A8A090]">
+                      {diagInfo.isTruncated || !diagInfo.hasFullPayload
+                        ? `诊断截断预览（仅展示前 ${displayTruncatedPreview.length} / 总 ${diagInfo.totalLength || displayTruncatedPreview.length} 字符，非完整存档）：`
+                        : `原始异常数据（共 ${diagInfo.totalLength} 字符）：`}
+                    </span>
+                    {displayTruncatedPreview}
+                  </div>
+                )}
+              </div>
+            )}
+
+            <div className="flex flex-wrap gap-2">
+              {diagnosticPayload && (
+                <button
+                  type="button"
+                  data-testid="slot-export-diagnostic-btn"
+                  onClick={() => {
+                    if (navigator.clipboard?.writeText) {
+                      navigator.clipboard.writeText(diagnosticPayload).catch(() => {});
+                    }
+                    try {
+                      if (typeof Blob !== 'undefined' && typeof URL !== 'undefined' && URL.createObjectURL) {
+                        const blob = new Blob([diagnosticPayload], { type: 'application/json;charset=utf-8' });
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `wdcs_v12_diag_${selectedEntry?.slotId ?? 'save'}_${Date.now()}.json`;
+                        a.click();
+                        URL.revokeObjectURL(url);
+                      }
+                    } catch {
+                      // ignore in non-DOM test envs
+                    }
+                    setRecoveryNotice({
+                      ok: true,
+                      text: `已导出终局/冲突只读诊断信息（共 ${diagnosticPayload.length} 字符）。`,
+                    });
+                  }}
+                  className="flex-1 px-3 py-2.5 border border-[#C9A96E]/45 text-[#E2C896] text-xs rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  导出终局冲突诊断记录
+                </button>
+              )}
+              {diagInfo.hasFullPayload && diagInfo.fullPayload && (
+                <button
+                  type="button"
+                  data-testid="slot-export-abnormal-btn"
+                  onClick={() => {
+                    const fullText = diagInfo.fullPayload!;
+                    if (navigator.clipboard?.writeText) {
+                      navigator.clipboard.writeText(fullText).catch(() => {});
+                    }
+                    try {
+                      if (typeof Blob !== 'undefined' && typeof URL !== 'undefined' && URL.createObjectURL) {
+                        const blob = new Blob([fullText], { type: 'text/plain;charset=utf-8' });
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `wdcs_abnormal_${selectedEntry?.slotId ?? 'save'}_raw_${Date.now()}.txt`;
+                        a.click();
+                        URL.revokeObjectURL(url);
+                      }
+                    } catch {
+                      // fallback clipboard only in non-DOM test environments
+                    }
+                    setRecoveryNotice({
+                      ok: true,
+                      text: `已导出完整异常原始载荷（共 ${fullText.length} 字符，未截断；仅用于离线排查/手工恢复，非正常导入备份）。`,
+                    });
+                  }}
+                  className="flex-1 px-3 py-2.5 border border-[#C9A96E]/35 text-[#E2C896] text-xs rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  导出完整异常原始载荷
+                </button>
+              )}
+              {canAbandonCorrupted && (
+                <button
+                  type="button"
+                  data-testid="slot-abandon-abnormal-btn"
+                  onClick={() => setConfirmCorruptedReset(true)}
+                  className="flex-1 px-3 py-2.5 border border-[#C76C63]/45 text-[#E5988E] hover:text-[#F8C8C2] text-xs rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  放弃异常存档并重开
+                </button>
+              )}
+            </div>
           </div>
-        </div>
-      ) : (
-        <div className="space-y-3 pt-1 border-t border-[#C76C63]/30">
-          <p className="text-xs text-[#F2B8B2]">
-            二次确认：此操作将先完整留存{slotLabelPrefix ? `【${slotLabelPrefix}】` : ''}当前异常主档至恢复保护槽，并在新档写入且回读校验成功后开启新角色（不影响其他槽位）。
-          </p>
-          <input
-            id="corrupted-reset-name-input"
-            type="text"
-            maxLength={12}
-            value={nameInput}
-            onChange={(e) => setNameInput(e.target.value)}
-            placeholder="请输入新角色名号"
-            className="w-full px-3 py-2.5 bg-[#111317] border border-[#C9A96E]/30 focus:border-[#C9A96E] focus:outline-none text-[#F5EFE3] text-sm rounded-sm"
-          />
-          <div className="flex gap-2">
-            <button
-              type="button"
-              data-testid="slot-abandon-abnormal-confirm-btn"
-              onClick={() => triggerOverwriteCorrupted(nameInput)}
-              className="flex-1 px-4 py-2.5 bg-[#9E3326] hover:bg-[#B43D2E] text-[#F7EFE4] font-semibold text-xs rounded-sm cursor-pointer"
-            >
-              确认放弃原档并开启新档
-            </button>
-            <button
-              type="button"
-              onClick={() => setConfirmCorruptedReset(false)}
-              className="px-4 py-2.5 border border-[#E8E2D5]/20 text-[#A8A090] text-xs rounded-sm cursor-pointer"
-            >
-              取消返回
-            </button>
+        ) : (
+          <div className="space-y-3 pt-1 border-t border-[#C76C63]/30">
+            <p className="text-xs text-[#F2B8B2]">
+              二次确认：此操作将先完整留存{slotLabelPrefix ? `【${slotLabelPrefix}】` : ''}当前异常主档至恢复保护槽，并在新档写入且回读校验成功后开启新角色（不影响其他槽位）。
+            </p>
+            <input
+              id="corrupted-reset-name-input"
+              type="text"
+              maxLength={12}
+              value={nameInput}
+              onChange={(e) => setNameInput(e.target.value)}
+              placeholder="请输入新角色名号"
+              className="w-full px-3 py-2.5 bg-[#111317] border border-[#C9A96E]/30 focus:border-[#C9A96E] focus:outline-none text-[#F5EFE3] text-sm rounded-sm"
+            />
+            <div className="flex gap-2">
+              <button
+                type="button"
+                data-testid="slot-abandon-abnormal-confirm-btn"
+                onClick={() => triggerOverwriteCorrupted(nameInput)}
+                className="flex-1 px-4 py-2.5 bg-[#9E3326] hover:bg-[#B43D2E] text-[#F7EFE4] font-semibold text-xs rounded-sm cursor-pointer"
+              >
+                确认放弃原档并开启新档
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirmCorruptedReset(false)}
+                className="px-4 py-2.5 border border-[#E8E2D5]/20 text-[#A8A090] text-xs rounded-sm cursor-pointer"
+              >
+                取消返回
+              </button>
+            </div>
           </div>
-        </div>
-      )}
-    </div>
-  );
+        )}
+      </div>
+    );
+  };
 
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden bg-[#0A0C10] flex flex-col justify-between select-none">
@@ -676,7 +811,10 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                     const isSelected = slot.slotId === selectedEntry?.slotId;
                     const st = slot.inspection.status;
                     const badge = getSlotStatusBadge(st);
-                    const isValid = st === 'VALID' || st === 'NEW_INITIALIZED';
+                    const isValid =
+                      st === 'VALID' ||
+                      st === 'NEW_INITIALIZED' ||
+                      st === 'TERMINAL_LOCKED_WITH_STATE';
                     const isMissing = st === 'MISSING';
                     const realmName =
                       slot.inspection.state
@@ -829,6 +967,12 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                         </div>
                       </div>
 
+                      {effectiveIsTerminalReadOnlyView && (
+                        <div className="p-2.5 bg-[#2A1416] border border-[#D46B6B]/50 rounded-xs text-[11px] text-[#F4B8B8]">
+                          此槽位已触发第十二卷坏结局全局只读锁：可进入查看角色、背包、地图与历史结局并导出存档，禁止重置、覆盖或继续推进进度。
+                        </div>
+                      )}
+
                       <div className="flex flex-col sm:flex-row gap-3">
                         <button
                           type="button"
@@ -837,16 +981,19 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                           onClick={triggerContinue}
                           className="flex-1 px-6 py-3.5 bg-[#C9A96E] hover:bg-[#D8BC87] text-[#111317] font-semibold tracking-wider text-base rounded-sm transition-colors cursor-pointer whitespace-nowrap"
                         >
-                          继续修行
+                          {effectiveIsTerminalReadOnlyView ? '只读查看存档（终局锁定）' : '继续修行'}
                         </button>
-                        <button
-                          type="button"
-                          data-testid={`slot-reset-open-${selectedEntry.slotId}`}
-                          onClick={() => setConfirmNew(true)}
-                          className="px-4 py-3.5 border border-[#C9A96E]/35 hover:border-[#C9A96E]/70 text-[#D6CEBE] hover:text-[#F5EFE3] text-xs rounded-sm transition-colors cursor-pointer whitespace-nowrap"
-                        >
-                          重置此槽位
-                        </button>
+                        {!effectiveIsTerminalReadOnlyView &&
+                          selectedEntry.inspection.protection?.canResetOrOverwriteInPlace !== false && (
+                            <button
+                              type="button"
+                              data-testid={`slot-reset-open-${selectedEntry.slotId}`}
+                              onClick={() => setConfirmNew(true)}
+                              className="px-4 py-3.5 border border-[#C9A96E]/35 hover:border-[#C9A96E]/70 text-[#D6CEBE] hover:text-[#F5EFE3] text-xs rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+                            >
+                              重置此槽位
+                            </button>
+                          )}
                       </div>
                     </div>
                   ) : (

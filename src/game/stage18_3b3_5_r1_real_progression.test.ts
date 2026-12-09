@@ -255,13 +255,13 @@ function executeGenuineOnlineKill(
   const petCumBefore = petObjBefore ? getPetCumulativeXpBigInt(petLvBefore) + petXpBefore : 0n;
   const playerLvBefore = state.level;
 
-  const start = startCombatActivity(state, mob.mapId, monsterId, false);
+  const start = startCombatActivity(state, mob.mapId, monsterId, false, Date.now());
   if (!start.ok) return { won: false, ttkSec: -1, deathSec: -1 };
 
   const dt = options?.dt ?? 0.05;
   const maxSteps = Math.round((options?.maxSec ?? 120) / dt);
   for (let step = 1; step <= maxSteps; step++) {
-    const ev = tickCombat(state, dt, rng);
+    const ev = tickCombat(state, dt, rng, Date.now());
     if (ev.killed) {
       killSeq += 1;
       const petObjAfter = activeBefore ? state.pets.owned[activeBefore] : undefined;
@@ -409,7 +409,7 @@ function evaluateCombatProbe(
   if (mob.prereqBossId && !fightState.defeatedBosses.includes(mob.prereqBossId)) {
     fightState.defeatedBosses.push(mob.prereqBossId);
   }
-  const stRes = startCombatActivity(fightState, mob.mapId, targetBossId, false);
+  const stRes = startCombatActivity(fightState, mob.mapId, targetBossId, false, Date.now());
   assert.equal(stRes.ok, true, `Combat probe failed to start for ${targetBossId}: ${stRes.reason}`);
 
   let killed = false;
@@ -419,7 +419,7 @@ function evaluateCombatProbe(
   const dt = 0.05;
   for (let step = 1; step <= 3600; step++) {
     fightState.currentQi = dsFight.maxQi;
-    const ev = tickCombat(fightState, dt, rng);
+    const ev = tickCombat(fightState, dt, rng, Date.now());
     if (ev.killed) {
       killed = true;
       ttkSec = Number((step * dt).toFixed(2));
@@ -620,7 +620,7 @@ test('B35-R1-02: Genuine zero-injection progression R00 -> R23..R27 with active 
   const restoredRand = mock.method(Math, 'random', rng);
 
   try {
-    const state = createInitialGameState('R1纯实推道徒', simNow);
+    const state = createInitialGameState('R1纯实推道徒', { now: simNow });
     toggleModPack(state, 'perfect_zhetian', false); // Genuine vanilla early-to-R27 journey
     state.combatBuild.activeStyleId = 'blade';
     state.settings.autoCastSkills = true;
@@ -635,12 +635,12 @@ test('B35-R1-02: Genuine zero-injection progression R00 -> R23..R27 with active 
     while ((getItemCount(state, 'ore_copper') < 10 || (state.skills.mining?.level ?? 1) < 10) && cLoop < 15) {
       cLoop += 1;
       startGatheringActivity(state, 'mine_copper');
-      calculateAndApplyOfflineProgress(state, 3600, rng);
+      calculateAndApplyOfflineProgress(state, 3600, { now: Date.now(), rng: rng });
       advanceClockMs(3600 * 1000);
     }
     startCraftingActivity(state, 'forge_copper_blade');
     for (let cStep = 0; cStep < 80; cStep++) {
-      const cEv = advanceGame(state, 0.25, 1, rng);
+      const cEv = advanceGame(state, 0.25, { now: Date.now(), speedMultiplier: 1, rng: rng });
       advanceClockMs(250);
       if (cEv.crafted || state.activity.type !== 'crafting') break;
     }
@@ -692,7 +692,7 @@ test('B35-R1-02: Genuine zero-injection progression R00 -> R23..R27 with active 
       while (((state.skills[act.skillId]?.level ?? 1) < reqLv || getItemCount(state, outId) < 4) && gl < 45) {
         gl += 1;
         startGatheringActivity(state, actId);
-        calculateAndApplyOfflineProgress(state, 86400, rng);
+        calculateAndApplyOfflineProgress(state, 86400, { now: Date.now(), rng: rng });
         advanceClockMs(86400 * 1000);
       }
     }
@@ -725,8 +725,8 @@ test('B35-R1-02: Genuine zero-injection progression R00 -> R23..R27 with active 
         const mobs = Object.values(MONSTERS).filter((m) => m.tier === 'normal' && state.unlockedMaps.includes(m.mapId) && !m.modId);
         const st = computeDerivedStats(state);
         const pick = mobs.filter((m) => m.hp <= st.atk * 25).sort((a, b) => b.xpReward - a.xpReward)[0] ?? MONSTERS.wild_rabbit;
-        startCombatActivity(state, pick.mapId, pick.id, true);
-        calculateAndApplyOfflineProgress(state, 7200, rng);
+        startCombatActivity(state, pick.mapId, pick.id, true, Date.now());
+        calculateAndApplyOfflineProgress(state, 7200, { now: Date.now(), rng: rng });
         advanceClockMs(7200 * 1000);
         allocateAllViaOfficialEntry(state);
         equipBestLegalFromBag(state);
@@ -744,8 +744,8 @@ test('B35-R1-02: Genuine zero-injection progression R00 -> R23..R27 with active 
           const pick = mobs.find((m) => m.hp <= st.atk * 1500 && m.atk <= st.maxHp * 0.4 + st.def);
           if (pick) {
             if (pick.tier === 'normal') {
-              startCombatActivity(state, pick.mapId, pick.id, true);
-              calculateAndApplyOfflineProgress(state, 86400, rng);
+              startCombatActivity(state, pick.mapId, pick.id, true, Date.now());
+              calculateAndApplyOfflineProgress(state, 86400, { now: Date.now(), rng: rng });
               advanceClockMs(86400 * 1000);
               continue;
             } else {
@@ -755,7 +755,7 @@ test('B35-R1-02: Genuine zero-injection progression R00 -> R23..R27 with active 
           }
         }
         startCultivatingActivity(state);
-        calculateAndApplyOfflineProgress(state, 86400, rng);
+        calculateAndApplyOfflineProgress(state, 86400, { now: Date.now(), rng: rng });
         advanceClockMs(86400 * 1000);
       }
 
@@ -763,7 +763,7 @@ test('B35-R1-02: Genuine zero-injection progression R00 -> R23..R27 with active 
       while (req.minInternalQiLevel && (state.skills.internalQi?.level ?? 1) < req.minInternalQiLevel && iqg < 25) {
         iqg += 1;
         startCultivatingActivity(state);
-        calculateAndApplyOfflineProgress(state, 86400, rng);
+        calculateAndApplyOfflineProgress(state, 86400, { now: Date.now(), rng: rng });
         advanceClockMs(86400 * 1000);
       }
 
@@ -786,7 +786,7 @@ test('B35-R1-02: Genuine zero-injection progression R00 -> R23..R27 with active 
           equipBestLegalFromBag(state);
           if (tb.won) break;
           startCultivatingActivity(state);
-          calculateAndApplyOfflineProgress(state, 28800, rng);
+          calculateAndApplyOfflineProgress(state, 28800, { now: Date.now(), rng: rng });
           advanceClockMs(28800 * 1000);
         }
       }
@@ -824,7 +824,7 @@ test('B35-R1-02: Genuine zero-injection progression R00 -> R23..R27 with active 
                   executeGenuineOnlineKill(state, advanceClockMs, 'R1_CHRONO_R00_R27', `GRIND_R${nextR}`, 'purple_mountain_ancient_king', rng, { maxSec: 60 });
                 }
                 startCultivatingActivity(state);
-                calculateAndApplyOfflineProgress(state, 28800, rng);
+                calculateAndApplyOfflineProgress(state, 28800, { now: Date.now(), rng: rng });
                 advanceClockMs(28800 * 1000);
                 allocateAllViaOfficialEntry(state);
                 equipBestLegalFromBag(state);
@@ -855,13 +855,13 @@ test('B35-R1-02: Genuine zero-injection progression R00 -> R23..R27 with active 
                     while ((getItemCount(state, ing.itemId) < ing.count * 60 || (state.skills[ga.skillId]?.level ?? 1) < ga.reqLevel) && gTrain < 20) {
                       gTrain += 1;
                       startGatheringActivity(state, ga.id);
-                      calculateAndApplyOfflineProgress(state, 28800, rng);
+                      calculateAndApplyOfflineProgress(state, 28800, { now: Date.now(), rng: rng });
                       advanceClockMs(28800 * 1000);
                     }
                   }
                 }
                 startCraftingActivity(state, trainRec.id);
-                calculateAndApplyOfflineProgress(state, 3600, rng);
+                calculateAndApplyOfflineProgress(state, 3600, { now: Date.now(), rng: rng });
                 advanceClockMs(3600 * 1000);
               }
               for (const ing of rec.ingredients) {
@@ -871,7 +871,7 @@ test('B35-R1-02: Genuine zero-injection progression R00 -> R23..R27 with active 
                   while ((getItemCount(state, ing.itemId) < ing.count * need || (state.skills[ga.skillId]?.level ?? 1) < ga.reqLevel) && g2 < 25) {
                     g2 += 1;
                     startGatheringActivity(state, ga.id);
-                    calculateAndApplyOfflineProgress(state, 28800, rng);
+                    calculateAndApplyOfflineProgress(state, 28800, { now: Date.now(), rng: rng });
                     advanceClockMs(28800 * 1000);
                   }
                 } else if (getItemCount(state, ing.itemId) < ing.count * need) {
@@ -883,7 +883,7 @@ test('B35-R1-02: Genuine zero-injection progression R00 -> R23..R27 with active 
               }
               startCraftingActivity(state, rec.id);
               for (let cStep = 0; cStep < 200; cStep++) {
-                const cEv = advanceGame(state, 0.25, 1, rng);
+                const cEv = advanceGame(state, 0.25, { now: Date.now(), speedMultiplier: 1, rng: rng });
                 advanceClockMs(250);
                 if (cEv.crafted || state.activity.type !== 'crafting') break;
               }
@@ -902,7 +902,7 @@ test('B35-R1-02: Genuine zero-injection progression R00 -> R23..R27 with active 
 
       while (state.cultivationXp < req.cultivationXp) {
         startCultivatingActivity(state);
-        calculateAndApplyOfflineProgress(state, 86400, rng);
+        calculateAndApplyOfflineProgress(state, 86400, { now: Date.now(), rng: rng });
         advanceClockMs(86400 * 1000);
       }
 
@@ -1093,7 +1093,7 @@ test('B35-R1-03: Genuine R28 Q1..Q10, honest R28->R29 99999 gate, & R29 beyond_d
       while ((r29ProbeState.skills[act.skillId]?.level ?? 1) < reqLv && gl < 40) {
         gl += 1;
         startGatheringActivity(r29ProbeState, actId);
-        calculateAndApplyOfflineProgress(r29ProbeState, 86400, rng);
+        calculateAndApplyOfflineProgress(r29ProbeState, 86400, { now: Date.now(), rng: rng });
         advanceClockMs(86400 * 1000);
       }
     }
@@ -1102,7 +1102,7 @@ test('B35-R1-03: Genuine R28 Q1..Q10, honest R28->R29 99999 gate, & R29 beyond_d
       while (((r29ProbeState.skills.qiBreathing?.level ?? 1) < 99 || (r29ProbeState.skills.fiveElements?.level ?? 1) < 99) && il < 35) {
         il += 1;
         startImmortalBranchTraining(r29ProbeState, mode);
-        calculateAndApplyOfflineProgress(r29ProbeState, 86400, rng);
+        calculateAndApplyOfflineProgress(r29ProbeState, 86400, { now: Date.now(), rng: rng });
         advanceClockMs(86400 * 1000);
       }
     }
@@ -1117,7 +1117,7 @@ test('B35-R1-03: Genuine R28 Q1..Q10, honest R28->R29 99999 gate, & R29 beyond_d
         while ((r29ProbeState.skills[sk as keyof typeof r29ProbeState.skills]?.level ?? 1) < 99 && cl < 45) {
           cl += 1;
           startCraftingActivity(r29ProbeState, recId);
-          calculateAndApplyOfflineProgress(r29ProbeState, 86400, rng);
+          calculateAndApplyOfflineProgress(r29ProbeState, 86400, { now: Date.now(), rng: rng });
           advanceClockMs(86400 * 1000);
         }
       }
@@ -1134,8 +1134,8 @@ test('B35-R1-03: Genuine R28 Q1..Q10, honest R28->R29 99999 gate, & R29 beyond_d
       for (const wpId of ['forge_five_element_sword', 'forge_quasidi_abyss_halberd'] as const) {
         const wItem = r29ProbeState.inventory.find((i) => ITEMS[i.itemId]?.weaponType === (wpId.includes('sword') ? 'sword' : 'blade'));
         if (wItem) equipInventoryItem(r29ProbeState, wItem.uid);
-        startCombatActivity(r29ProbeState, 'sea_of_realms', 'sea_dark_creature', true);
-        calculateAndApplyOfflineProgress(r29ProbeState, 86400, rng);
+        startCombatActivity(r29ProbeState, 'sea_of_realms', 'sea_dark_creature', true, Date.now());
+        calculateAndApplyOfflineProgress(r29ProbeState, 86400, { now: Date.now(), rng: rng });
         advanceClockMs(86400 * 1000);
       }
     }
@@ -1146,7 +1146,7 @@ test('B35-R1-03: Genuine R28 Q1..Q10, honest R28->R29 99999 gate, & R29 beyond_d
     }
     while (r29ProbeState.cultivationXp < REALMS[29].breakthroughReq.cultivationXp) {
       startCultivatingActivity(r29ProbeState);
-      calculateAndApplyOfflineProgress(r29ProbeState, 86400, rng);
+      calculateAndApplyOfflineProgress(r29ProbeState, 86400, { now: Date.now(), rng: rng });
       advanceClockMs(86400 * 1000);
     }
     for (const t of Object.values(TALENTS)) {
@@ -1232,7 +1232,7 @@ test('B35-R1-03: Genuine R28 Q1..Q10, honest R28->R29 99999 gate, & R29 beyond_d
     }
     while (r29Derived.cultivationXp < REALMS[29].breakthroughReq.cultivationXp) {
       startCultivatingActivity(r29Derived);
-      calculateAndApplyOfflineProgress(r29Derived, 86400, rng);
+      calculateAndApplyOfflineProgress(r29Derived, 86400, { now: Date.now(), rng: rng });
       advanceClockMs(86400 * 1000);
     }
     const br29 = attemptRealmBreakthrough(r29Derived, rng);
@@ -1270,7 +1270,7 @@ test('B35-R1-03: Genuine R28 Q1..Q10, honest R28->R29 99999 gate, & R29 beyond_d
           tries += 1;
           if (ga) {
             startGatheringActivity(r29Derived, ga.id);
-            calculateAndApplyOfflineProgress(r29Derived, 28800, rng);
+            calculateAndApplyOfflineProgress(r29Derived, 28800, { now: Date.now(), rng: rng });
             advanceClockMs(28800 * 1000);
           } else {
             const fk = executeGenuineOnlineKill(r29Derived, advanceClockMs, 'R1_PARTIAL_R29', `MAT_${recipeId}_${tries}`, dropBoss, rng, { maxSec: 60 });
@@ -1288,7 +1288,7 @@ test('B35-R1-03: Genuine R28 Q1..Q10, honest R28->R29 99999 gate, & R29 beyond_d
       const cr = startCraftingActivity(r29Derived, rec.id);
       assert.equal(cr.ok, true, `startCraftingActivity(${recipeId}) failed: ${cr.reason}`);
       for (let cs = 0; cs < 240; cs++) {
-        const ev = advanceGame(r29Derived, 0.25, 1, rng);
+        const ev = advanceGame(r29Derived, 0.25, { now: Date.now(), speedMultiplier: 1, rng: rng });
         advanceClockMs(250);
         if (ev.crafted || r29Derived.activity.type !== 'crafting') break;
       }
@@ -1387,8 +1387,8 @@ test('B35-R1-03: Genuine R28 Q1..Q10, honest R28->R29 99999 gate, & R29 beyond_d
       // Capture pre-kill offline parity test on beyond_dao_10 cleanly from clone
       if (i === 10) {
         const offClone = structuredClone(r29Derived);
-        assert.equal(startCombatActivity(offClone, 'endgame_beyond_jidao_domain', 'beyond_dao_10', false).ok, true);
-        const offRep = calculateAndApplyOfflineProgress(offClone, 120, createSeededRng(20261201));
+        assert.equal(startCombatActivity(offClone, 'endgame_beyond_jidao_domain', 'beyond_dao_10', false, Date.now()).ok, true);
+        const offRep = calculateAndApplyOfflineProgress(offClone, 120, { now: Date.now(), rng: createSeededRng(20261201) });
         assert.equal(offRep?.kills, 1, 'Offline beyond_dao_10 must match 1 kill');
         const onRes = executeGenuineOnlineKill(r29Derived, advanceClockMs, 'R1_PARTIAL_R29', `BEYOND_DAO_${i}`, bId, createSeededRng(20261201), { maxSec: 120 });
         assert.equal(onRes.won, true, `Failed online ${bId}`);
@@ -1409,8 +1409,8 @@ test('B35-R1-03: Genuine R28 Q1..Q10, honest R28->R29 99999 gate, & R29 beyond_d
     const ccOffClone = structuredClone(r29Derived);
     const ccRes = executeGenuineOnlineKill(r29Derived, advanceClockMs, 'R1_PARTIAL_R29', 'COPPER_COFFIN_LORD', 'special_boss_copper_coffin_lord', createSeededRng(888), { maxSec: 120 });
     assert.equal(ccRes.won, true, 'Partially derived R29 character must defeat Copper Coffin Lord online');
-    assert.equal(startCombatActivity(ccOffClone, 'endgame_beyond_jidao_domain', 'special_boss_copper_coffin_lord', false).ok, true);
-    const ccOffRep = calculateAndApplyOfflineProgress(ccOffClone, 120, createSeededRng(888));
+    assert.equal(startCombatActivity(ccOffClone, 'endgame_beyond_jidao_domain', 'special_boss_copper_coffin_lord', false, Date.now()).ok, true);
+    const ccOffRep = calculateAndApplyOfflineProgress(ccOffClone, 120, { now: Date.now(), rng: createSeededRng(888) });
     assert.equal(ccOffRep?.kills, 1);
     assert.equal(r29Derived.pets.owned.pet_flame_qilin.level, ccOffClone.pets.owned.pet_flame_qilin.level);
     assert.equal(getPetXpBigInt(r29Derived.pets.owned.pet_flame_qilin), getPetXpBigInt(ccOffClone.pets.owned.pet_flame_qilin));
@@ -1493,7 +1493,7 @@ test('B35-R1-03: Genuine R28 Q1..Q10, honest R28->R29 99999 gate, & R29 beyond_d
       const disp = getDisplayMonster(r29Derived, v11.id);
       assert.ok(disp && disp.hp === v11.hp && disp.atk === v11.atk && disp.def === v11.def);
     }
-    const modOffFresh = createInitialGameState('VanillaIso', 1_700_000_000_000);
+    const modOffFresh = createInitialGameState('VanillaIso', { now: 1_700_000_000_000 });
     toggleModPack(modOffFresh, 'perfect_zhetian', false);
     assert.equal(isModEnabled(modOffFresh, 'perfect_zhetian'), false);
     r1Summary.v11ModIsolationOk = true;

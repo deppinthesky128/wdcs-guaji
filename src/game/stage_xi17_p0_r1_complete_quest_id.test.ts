@@ -73,7 +73,7 @@ describe('Stage XI-17-P0-R1 Specialty A: MapDefinition.unlockCondition.completeQ
       },
     });
 
-    const state = createInitialGameState('甲一侠', 1_765_000_000_000);
+    const state = createInitialGameState('甲一侠', { now: 1_765_000_000_000 });
     // Quest not accepted yet (delete initial auto-accepted if present)
     delete state.quests['q_main_1_first_weapon'];
     syncUnlockedMaps(state);
@@ -122,7 +122,7 @@ describe('Stage XI-17-P0-R1 Specialty A: MapDefinition.unlockCondition.completeQ
       },
     });
 
-    const state = createInitialGameState('联合侠', 1_765_000_000_000);
+    const state = createInitialGameState('联合侠', { now: 1_765_000_000_000 });
     toggleModPack(state, 'perfect_zhetian', true);
     state.quests['q_main_1_first_weapon'] = {
       questId: 'q_main_1_first_weapon',
@@ -167,7 +167,7 @@ describe('Stage XI-17-P0-R1 Specialty A: MapDefinition.unlockCondition.completeQ
       },
     });
 
-    const state = createInitialGameState('去重侠', 1_765_000_000_000);
+    const state = createInitialGameState('去重侠', { now: 1_765_000_000_000 });
     state.quests['q_main_1_first_weapon'] = {
       questId: 'q_main_1_first_weapon',
       status: 'claimed',
@@ -205,7 +205,7 @@ describe('Stage XI-17-P0-R1 Specialty A: MapDefinition.unlockCondition.completeQ
       },
     });
 
-    const legacy = createInitialGameState('老档侠', 1_765_000_000_000);
+    const legacy = createInitialGameState('老档侠', { now: 1_765_000_000_000 });
     legacy.quests['q_main_1_first_weapon'] = {
       questId: 'q_main_1_first_weapon',
       status: 'claimed',
@@ -213,14 +213,14 @@ describe('Stage XI-17-P0-R1 Specialty A: MapDefinition.unlockCondition.completeQ
     };
     // Simulate legacy save exported before test_map_quest_gate_a5 existed
     assert.equal(legacy.unlockedMaps.includes('test_map_quest_gate_a5'), false);
-    const token = exportEncryptedSave(legacy);
-    const imported = importEncryptedSave(token);
+    const token = exportEncryptedSave(legacy, Date.now());
+    const imported = importEncryptedSave(token, Date.now());
     assert.equal(imported.ok, true);
     if (imported.ok) {
       // parsePlainSaveJsonDetailed / syncUnlockedMaps backfills newly gated map automatically
       assert.equal(imported.state.unlockedMaps.includes('test_map_quest_gate_a5'), true);
-      const token2 = exportEncryptedSave(imported.state);
-      const imported2 = importEncryptedSave(token2);
+      const token2 = exportEncryptedSave(imported.state, Date.now());
+      const imported2 = importEncryptedSave(token2, Date.now());
       assert.equal(imported2.ok, true);
       if (imported2.ok) {
         assert.equal(imported2.state.unlockedMaps.includes('test_map_quest_gate_a5'), true);
@@ -245,7 +245,7 @@ describe('Stage XI-17-P0-R1 Specialty A: MapDefinition.unlockCondition.completeQ
       },
     });
 
-    const state = createInitialGameState('离线侠', 1_765_000_000_000);
+    const state = createInitialGameState('离线侠', { now: 1_765_000_000_000 });
     state.quests['q_main_1_first_weapon'] = {
       questId: 'q_main_1_first_weapon',
       status: 'claimed',
@@ -262,7 +262,7 @@ describe('Stage XI-17-P0-R1 Specialty A: MapDefinition.unlockCondition.completeQ
       autoContinue: true,
     };
 
-    calculateAndApplyOfflineProgress(state, 300, makeSeededRng());
+    calculateAndApplyOfflineProgress(state, 300, { now: Date.now(), rng: makeSeededRng() });
     assert.equal(state.quests['q_main_2_bamboo_hunt']?.status, 'completed');
     assert.equal(state.unlockedMaps.includes('test_map_quest_gate_a6'), false);
 
@@ -335,14 +335,14 @@ describe('Stage XI-17-P0-R1 Specialty A: MapDefinition.unlockCondition.completeQ
       },
     });
 
-    const state = createInitialGameState('稳健侠', 1_765_000_000_000);
+    const state = createInitialGameState('稳健侠', { now: 1_765_000_000_000 });
     // Already unlocked map must never be removed even if completeQuestId is unclaimed
     state.unlockedMaps.push('test_map_missing_quest');
     syncUnlockedMaps(state);
     assert.equal(state.unlockedMaps.includes('test_map_missing_quest'), true);
 
     // Fresh state without pre-unlock -> fail-closed
-    const fresh = createInitialGameState('新侠', 1_765_000_000_000);
+    const fresh = createInitialGameState('新侠', { now: 1_765_000_000_000 });
     syncUnlockedMaps(fresh);
     assert.equal(fresh.unlockedMaps.includes('test_map_missing_quest'), false);
     const missingDiag = diagnoseMapQuestUnlockCondition(fresh, MAPS['test_map_missing_quest']);
@@ -374,7 +374,7 @@ describe('Stage XI-17-P0-R1 Specialty A: MapDefinition.unlockCondition.completeQ
     assert.equal(fresh.unlockedMaps.includes('test_map_mod_quest_gate'), false);
 
     // Mod ON -> blocks until q_test_mod_gate is claimed & UI renders locked quest title; once claimed -> unlocks
-    const modFresh = createInitialGameState('遮天侠', 1_765_000_000_000);
+    const modFresh = createInitialGameState('遮天侠', { now: 1_765_000_000_000 });
     toggleModPack(modFresh, 'perfect_zhetian', true);
     syncUnlockedMaps(modFresh);
     assert.equal(modFresh.unlockedMaps.includes('test_map_mod_quest_gate'), false);

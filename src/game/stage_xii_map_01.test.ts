@@ -120,7 +120,7 @@ afterEach(() => {
 });
 
 function createPreparedV12State(name = '高原行者') {
-  const state = createInitialGameState(name);
+  const state = createInitialGameState(name, { now: Date.now() });
   toggleModPack(state, 'perfect_zhetian', true);
   state.realmIndex = 29;
   state.stage = 'immortal';
@@ -157,7 +157,7 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
   });
 
   it('2. Enforces V12 entry prerequisites (Mod ON + R29 + V11 coords) and unlocks all 3 channels simultaneously', () => {
-    const blockedState = createInitialGameState('未达标');
+    const blockedState = createInitialGameState('未达标', { now: Date.now() });
     assert.equal(checkVolume12EntryEligibility(blockedState).eligible, false);
     assert.equal(enterVolume12(blockedState).ok, false);
 
@@ -466,7 +466,7 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
     enterVolume12(state);
 
     // Offline exposure MUST hard cap at V12_CORRUPTION_OFFLINE_CAP (60), never 95+
-    const offRes = settleV12CorruptionExposure(state, 7200, 'xii_m24_primordial_ultimate_altar', { isOffline: true });
+    const offRes = settleV12CorruptionExposure(state, 7200, 'xii_m24_primordial_ultimate_altar', { isOffline: true, now: Date.now() });
     assert.equal(offRes.endCorruption, V12_CORRUPTION_OFFLINE_CAP);
     assert.ok(offRes.endCorruption < V12_CORRUPTION_BAD_ENDING_THRESHOLD);
 
@@ -480,12 +480,12 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
     assert.ok(getV12CorruptionResistance(state) <= 0.75);
   });
 
-  it('12. Resolves 3 mutually exclusive endings with Ch7 >=95 bad ending priority & true ending Copper Coffin Lord prereq only', () => {
-    // Ending 3: Bad Ending priority when corruption >= 95 in Ch7
+  it('12. Resolves 3 mutually exclusive endings with Ch7 >=100 bad ending priority & true ending Copper Coffin Lord prereq only', () => {
+    // Ending 3: Bad Ending priority when corruption >= 100 in Ch7
     const bad = createPreparedV12State('堕入不祥');
     enterVolume12(bad);
     bad.currentMapId = 'xii_m24_primordial_ultimate_altar';
-    bad.volume12!.v12Corruption = 96;
+    bad.volume12!.v12Corruption = 100;
     const resBad = resolveVolume12Ending(bad, 'shatter_origin');
     assert.equal(resBad.ending, 'corruption_ending');
     assert.equal(bad.volume12?.copperCoffinLordPrereqUnlocked, false);
@@ -589,7 +589,7 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
       true
     );
 
-    const offSummary = calculateAndApplyOfflineProgress(state, 3600);
+    const offSummary = calculateAndApplyOfflineProgress(state, 3600, { now: Date.now() });
     assert.ok(offSummary, 'Offline report must be returned');
     assert.equal(offSummary.kills, 0, 'Offline combat must pause safely when XII-24 final battle active');
     assert.ok(offSummary.activitySummary.includes('处于锁定或冷却状态'));
@@ -600,7 +600,7 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
     state.volume12!.v12Corruption = 0;
     state.currentMapId = 'xii_m10_grey_fog_border';
     for (let i = 0; i < 6; i++) {
-      advanceGame(state, 0.5, 10);
+      advanceGame(state, 0.5, { now: Date.now(), speedMultiplier: 10 });
     }
     assert.ok((state.volume12?.v12Corruption ?? 0) > 0);
   });
@@ -655,9 +655,9 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
     syncVolume12Progress(state);
 
     // Export / Import WDCS1 encrypted string
-    const wdcs1 = exportEncryptedSave(state);
+    const wdcs1 = exportEncryptedSave(state, Date.now());
     assert.ok(wdcs1.startsWith('WDCS1'));
-    const imported = importEncryptedSave(wdcs1);
+    const imported = importEncryptedSave(wdcs1, Date.now());
     assert.equal(imported.ok, true);
     if (imported.ok) {
       assert.ok(imported.state.volume12);
@@ -666,8 +666,8 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
     }
 
     // Save into slot 5 & reload
-    assert.equal(trySaveGameToSlot('slot_5', state).ok, true);
-    const loaded = loadSaveSlot('slot_5');
+    assert.equal(trySaveGameToSlot('slot_5', state, { now: Date.now() }).ok, true);
+    const loaded = loadSaveSlot('slot_5', Date.now());
     assert.equal(loaded.ok, true);
     if (loaded.ok) {
       assert.equal(loaded.state.volume12?.v12Corruption, 28.5);
@@ -677,8 +677,8 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
       assert.equal(toggleModPack(loaded.state, 'perfect_zhetian', false, { bypassRealmLock: true }).ok, true);
       assert.equal(loaded.state.volume12, undefined);
       assert.equal(isModVolumeMenuUnlocked(loaded.state, 'volume12'), false);
-      assert.equal(trySaveGameToSlot('slot_5', loaded.state).ok, true);
-      const loadedVanilla = loadSaveSlot('slot_5');
+      assert.equal(trySaveGameToSlot('slot_5', loaded.state, { now: Date.now() }).ok, true);
+      const loadedVanilla = loadSaveSlot('slot_5', Date.now());
       assert.equal(loadedVanilla.ok, true);
       if (loadedVanilla.ok) {
         const vanillaCopy: typeof loadedVanilla.state = loadedVanilla.state;
