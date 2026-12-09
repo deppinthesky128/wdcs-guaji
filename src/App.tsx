@@ -763,6 +763,9 @@ export default function App() {
             saveId: next.saveId,
             persisted: true,
           });
+          if (saveRes.fallbackUsed === 'primary') {
+            showToast('终局锁键写入受阻，已通过主存档保护协议回退落盘完整不可逆坏结局终局态。');
+          }
         } else {
           setTerminalPersistStatus({
             slotId: activeSlotIdRef.current,
@@ -771,7 +774,7 @@ export default function App() {
             errorReason: saveRes.reason,
           });
           showToast(
-            `已触发【永寂堕化】全局只读终局态，但本地存档持久化失败（${saveRes.reason ?? '未知错误'}），请立即重试或紧急导出备份！`
+            `已触发【侵蚀堕化】全局只读终局态，但本地存档持久化失败（${saveRes.reason ?? '未知错误'}），请立即重试或紧急导出备份！`
           );
         }
         latestStateRef.current = next;

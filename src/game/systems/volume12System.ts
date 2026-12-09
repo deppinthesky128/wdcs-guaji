@@ -2900,19 +2900,68 @@ export function checkGlobalStateMutationAllowed(
   return checkGlobalSaveWriteAccess(state, effectiveNow, operationLabel);
 }
 
-export function lockV12CorruptionBadEnding(
+function commitV12OnlineCorruption100Lock(
   state: GameState,
-  evidence: Volume12BadEndingEvidence,
-  now: number
+  proof: {
+    settledEndCorruption: number;
+    mapId: string;
+    isOffline: boolean;
+    now: number;
+  }
 ): {
   ok: boolean;
   ending: Volume12EndingType;
   message: string;
 } {
-  if (!isValidNowTimestamp(now)) {
+  if (!isValidNowTimestamp(proof.now)) {
     return { ok: false, ending: 'none', message: '系统时间参数非法，无法锁定终局。' };
   }
-  const norm = ensureV12BadEndingAuthorityNormalized(state, now);
+  if (proof.isOffline) {
+    return {
+      ok: false,
+      ending: normalizeV12EndingType(state.volume12?.endingReached),
+      message: '离线结算路径严禁生成在线侵蚀 100 坏结局证据或锁定存档。',
+    };
+  }
+  if (
+    typeof proof.settledEndCorruption !== 'number' ||
+    !Number.isFinite(proof.settledEndCorruption) ||
+    proof.settledEndCorruption < V12_CORRUPTION_BAD_ENDING_THRESHOLD
+  ) {
+    return {
+      ok: false,
+      ending: normalizeV12EndingType(state.volume12?.endingReached),
+      message: '本次在线侵蚀结算未达到 100，禁止触发在线侵蚀坏结局。',
+    };
+  }
+  if (
+    typeof proof.mapId !== 'string' ||
+    !isV12Map(proof.mapId) ||
+    state.currentMapId !== proof.mapId
+  ) {
+    return {
+      ok: false,
+      ending: normalizeV12EndingType(state.volume12?.endingReached),
+      message: '真实当前地图与结算触发地图不一致，禁止生成在线侵蚀坏结局证据。',
+    };
+  }
+  const mapDef = VOLUME12_MAPS[proof.mapId];
+  if (!mapDef) {
+    return {
+      ok: false,
+      ending: normalizeV12EndingType(state.volume12?.endingReached),
+      message: '触发地图不属于第十二卷有效地图，禁止生成在线坏结局证据。',
+    };
+  }
+  if (!isModEnabled(state, 'perfect_zhetian') || !isValidNowTimestamp(state.volume12?.enteredAt)) {
+    return {
+      ok: false,
+      ending: normalizeV12EndingType(state.volume12?.endingReached),
+      message: '第十二卷未开启或缺少合法入卷时间戳，禁止生成在线坏结局证据。',
+    };
+  }
+
+  const norm = ensureV12BadEndingAuthorityNormalized(state, proof.now);
   if (norm.isGlobalReadOnly) {
     return {
       ok: false,
@@ -2927,10 +2976,18 @@ export function lockV12CorruptionBadEnding(
       message: '已达成不可逆真结局【永久破源】，禁止被侵蚀坏结局覆盖。',
     };
   }
+
+  const evidence: Volume12BadEndingEvidence = {
+    kind: 'online_corruption_100',
+    corruptionAtTrigger: 100,
+    triggerMapId: proof.mapId,
+    triggeredAt: proof.now,
+    reason: `在第十二卷【${mapDef.name}】在线侵蚀达到 ${V12_CORRUPTION_BAD_ENDING_THRESHOLD}，触发不可逆侵蚀坏结局。`,
+  };
   const check = validateV12BadEndingEvidence(
     evidence,
     typeof state.saveId === 'string' && state.saveId.trim() ? state.saveId : 'unknown_save',
-    now,
+    proof.now,
     { enteredAt: state.volume12?.enteredAt }
   );
   if (!check.valid || !check.normalizedEvidence) {
@@ -2950,7 +3007,7 @@ export function lockV12CorruptionBadEnding(
     ? ['seal_darkness', 'corruption_ending']
     : ['corruption_ending'];
 
-  v12.v12Corruption = validEv.kind === 'online_corruption_100' ? 100 : validEv.corruptionAtTrigger;
+  v12.v12Corruption = 100;
   v12.endingReached = 'corruption_ending';
   v12.endingHistory = nextHistory;
   v12.endingLocked = true;
@@ -2974,7 +3031,7 @@ export function lockV12CorruptionBadEnding(
   }
 
   const msg = '【结局③ · 侵蚀堕化】在线侵蚀达到 100，触发不可逆终极坏结局，当前存档已永久进入全局只读终局态。';
-  pushV12Log(state, msg, now);
+  pushV12Log(state, msg, proof.now);
   return { ok: true, ending: 'corruption_ending', message: msg };
 }
 
@@ -4984,6 +5041,14 @@ export function settleV12CorruptionExposure(
       terminalTransitioned: false,
     };
   }
+  if (!options.isOffline && state.currentMapId !== mapId) {
+    return {
+      delta: 0,
+      endCorruption: sanitizeV12CorruptionValue(state.volume12.v12Corruption),
+      terminalTriggered: false,
+      terminalTransitioned: false,
+    };
+  }
   const ratePerMin = Math.max(0, map.v12CorruptionRatePerMin ?? 0);
   if (ratePerMin <= 0) {
     return {
@@ -5015,17 +5080,12 @@ export function settleV12CorruptionExposure(
     nextVal >= V12_CORRUPTION_BAD_ENDING_THRESHOLD &&
     norm.authoritativeEnding !== 'shatter_origin'
   ) {
-    const lockRes = lockV12CorruptionBadEnding(
-      state,
-      {
-        kind: 'online_corruption_100',
-        corruptionAtTrigger: 100,
-        triggerMapId: mapId,
-        triggeredAt: options.now,
-        reason: `在第十二卷【${map.name}】在线侵蚀达到 ${V12_CORRUPTION_BAD_ENDING_THRESHOLD}，触发不可逆侵蚀坏结局。`,
-      },
-      options.now
-    );
+    const lockRes = commitV12OnlineCorruption100Lock(state, {
+      settledEndCorruption: nextVal,
+      mapId,
+      isOffline: false,
+      now: options.now,
+    });
     if (!lockRes.ok) {
       state.volume12.v12Corruption = nextVal;
     }
@@ -5779,25 +5839,14 @@ export function resolveVolume12Ending(
     };
   }
 
-  // Bad ending priority when online V12 corruption reaches 100 across ANY of the 28 V12 maps
+  // Bad ending priority when V12 corruption >= 100: online_corruption_100 is exclusively generated by settleV12CorruptionExposure;
+  // historical >= 100 saves were already normalized/isolated by ensureV12BadEndingAuthorityNormalized above.
   const currentCorr = sanitizeV12CorruptionValue(v12.v12Corruption);
   if (isV12Map(state.currentMapId) && currentCorr >= V12_CORRUPTION_BAD_ENDING_THRESHOLD) {
-    const mapName = VOLUME12_MAPS[state.currentMapId]?.name ?? state.currentMapId;
-    const lockRes = lockV12CorruptionBadEnding(
-      state,
-      {
-        kind: 'online_corruption_100',
-        corruptionAtTrigger: 100,
-        triggerMapId: state.currentMapId,
-        triggeredAt: effectiveNow,
-        reason: `在第十二卷【${mapName}】在线侵蚀达到 ${V12_CORRUPTION_BAD_ENDING_THRESHOLD}，触发不可逆侵蚀坏结局。`,
-      },
-      effectiveNow
-    );
     return {
-      ok: lockRes.ok,
-      ending: lockRes.ending,
-      message: lockRes.message,
+      ok: false,
+      ending: curEnding,
+      message: '在线侵蚀达到 100 的坏结局证据只能由真实在线侵蚀结算链生成，禁止旁路直接锁定或覆写结局。',
     };
   }
 

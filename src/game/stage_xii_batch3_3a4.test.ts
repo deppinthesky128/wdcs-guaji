@@ -27,6 +27,7 @@ import {
   trySaveGameToSlot,
 } from './systems/saveSystem';
 import { settleV11CorruptionExposure, purifyV11Corruption } from './systems/v11CorruptionSystem';
+import * as volume12SystemMod from './systems/volume12System';
 import {
   advanceV12AuthorityLevel,
   advanceV12ResearchTrack,
@@ -41,7 +42,6 @@ import {
   enterVolume12,
   extractV12AuthorityEvidenceFromState,
   getDeterministicStateNow,
-  lockV12CorruptionBadEnding,
   purifyV12CorruptionSafely,
   reconcileV12AuthorityProgress,
   resolveV12AuthoritativeEndingState,
@@ -64,7 +64,9 @@ import {
   Volume12R29StageId,
 } from './types';
 
-function installMockStorage(): Map<string, string> {
+function installMockStorage(options?: {
+  onSetItem?: (key: string, value: string, store: Map<string, string>) => void;
+}): Map<string, string> {
   const store = new Map<string, string>();
   const mockStorage = {
     get length() {
@@ -83,6 +85,7 @@ function installMockStorage(): Map<string, string> {
       store.delete(key);
     },
     setItem(key: string, value: string) {
+      options?.onSetItem?.(key, String(value), store);
       store.set(key, String(value));
     },
   };
@@ -854,8 +857,14 @@ describe('Stage XII-BATCH3-3A4-1: Bad Ending Authority Consolidation, Global Rea
     assert.equal(validateV12BadEndingEvidence({ ...makeOnline100Evidence(), triggerMapId: null }, svId, BASE_NOW, { enteredAt: ENTERED_AT }).valid, false);
     assert.equal(validateV12BadEndingEvidence({ ...makeOnline100Evidence(), triggeredAt: ENTERED_AT - 10 }, svId, BASE_NOW, { enteredAt: ENTERED_AT }).valid, false);
     assert.equal(validateV12BadEndingEvidence({ ...makeOnline100Evidence(), reason: '任意自造理由' }, svId, BASE_NOW, { enteredAt: ENTERED_AT }).valid, false);
+    assert.equal('lockV12CorruptionBadEnding' in volume12SystemMod, false);
+    const badNowState = createV12TestState('bad_now', ENTERED_AT);
+    badNowState.volume12!.v12Corruption = 99.5;
     assert.equal(
-      lockV12CorruptionBadEnding(createV12TestState('bad_now', ENTERED_AT), makeOnline100Evidence(), Number.NaN).ok,
+      settleV12CorruptionExposure(badNowState, 600, 'xii_m24_primordial_ultimate_altar', {
+        isOffline: false,
+        now: Number.NaN,
+      }).terminalTransitioned,
       false
     );
 
@@ -992,5 +1001,293 @@ describe('Stage XII-BATCH3-3A4-1: Bad Ending Authority Consolidation, Global Rea
     if (!slot3.ok) throw new Error('expected slot_3 ok');
     assert.equal(slot3.kind, 'PLAYABLE');
     assert.equal(checkGlobalSaveWriteAccess(slot3.state, BASE_NOW + 1100).allowed, true);
+  });
+
+  it('R1-01-A..H: mints online_corruption_100 strictly through real online settleV12CorruptionExposure path', () => {
+    // Public export lockV12CorruptionBadEnding must NOT exist on volume12System module boundary
+    assert.equal('lockV12CorruptionBadEnding' in volume12SystemMod, false);
+    assert.equal(
+      typeof (volume12SystemMod as Record<string, unknown>).lockV12CorruptionBadEnding,
+      'undefined'
+    );
+
+    // R1-01-A: v12Corruption=0 -> production entry points cannot mint online_corruption_100 or lock
+    const s0 = createV12TestState('R1-01-A', ENTERED_AT);
+    s0.currentMapId = 'xii_m24_primordial_ultimate_altar';
+    s0.volume12!.v12Corruption = 0;
+    assert.equal(
+      settleV12CorruptionExposure(s0, 0, 'xii_m24_primordial_ultimate_altar', {
+        isOffline: false,
+        now: BASE_NOW,
+      }).terminalTriggered,
+      false
+    );
+    advanceGame(s0, 0.1, { now: BASE_NOW + 100, speedMultiplier: 1, rng: () => 0.5 });
+    assert.equal(s0.volume12?.endingReached, 'none');
+    assert.equal(s0.volume12?.endingLocked, false);
+    assert.equal(s0.volume12?.badEndingEvidence ?? null, null);
+    assert.equal(resolveVolume12Ending(s0, 'shatter_origin', BASE_NOW + 200).ending, 'none');
+
+    // R1-01-B: v12Corruption=50 -> short settlement / resolveVolume12Ending stays playable without bad evidence
+    const s50 = createV12TestState('R1-01-B', ENTERED_AT);
+    s50.currentMapId = 'xii_m24_primordial_ultimate_altar';
+    s50.volume12!.v12Corruption = 50;
+    const r50 = settleV12CorruptionExposure(s50, 5, 'xii_m24_primordial_ultimate_altar', {
+      isOffline: false,
+      now: BASE_NOW,
+    });
+    assert.ok(r50.endCorruption > 50 && r50.endCorruption < 100);
+    assert.equal(r50.terminalTriggered, false);
+    assert.equal(s50.volume12?.endingReached, 'none');
+    assert.equal(s50.volume12?.badEndingEvidence ?? null, null);
+
+    // R1-01-C: v12Corruption=99 -> sub-threshold settlement & resolveVolume12Ending cannot force online lock
+    const s99 = createV12TestState('R1-01-C', ENTERED_AT);
+    s99.currentMapId = 'xii_m24_primordial_ultimate_altar';
+    s99.volume12!.v12Corruption = 99;
+    const r99 = settleV12CorruptionExposure(s99, 1, 'xii_m24_primordial_ultimate_altar', {
+      isOffline: false,
+      now: BASE_NOW,
+    });
+    assert.ok(r99.endCorruption >= 99 && r99.endCorruption < 100);
+    assert.equal(r99.terminalTriggered, false);
+    assert.equal(s99.volume12?.endingReached, 'none');
+    assert.equal(s99.volume12?.endingLocked, false);
+    assert.equal(s99.volume12?.badEndingEvidence ?? null, null);
+
+    // R1-01-D: map mismatch between state.currentMapId and settleV12CorruptionExposure mapId -> rejected
+    const sMapMismatch = createV12TestState('R1-01-D', ENTERED_AT);
+    sMapMismatch.currentMapId = 'xii_m1_wasteland_border';
+    sMapMismatch.volume12!.v12Corruption = 99.5;
+    const rMismatch = settleV12CorruptionExposure(
+      sMapMismatch,
+      3600,
+      'xii_m24_primordial_ultimate_altar',
+      { isOffline: false, now: BASE_NOW }
+    );
+    assert.equal(rMismatch.delta, 0);
+    assert.equal(rMismatch.endCorruption, 99.5);
+    assert.equal(rMismatch.terminalTriggered, false);
+    assert.equal(rMismatch.terminalTransitioned, false);
+    assert.equal(sMapMismatch.volume12?.endingReached, 'none');
+    assert.equal(sMapMismatch.volume12?.endingLocked, false);
+    assert.equal(sMapMismatch.volume12?.badEndingEvidence ?? null, null);
+
+    // R1-01-E: offline paths NEVER generate online_corruption_100 or lock even at 99 or large duration
+    const sOffline = createV12TestState('R1-01-E', ENTERED_AT);
+    sOffline.currentMapId = 'xii_m24_primordial_ultimate_altar';
+    sOffline.volume12!.v12Corruption = 99;
+    calculateAndApplyOfflineProgress(sOffline, 7200, { now: BASE_NOW, rng: () => 0.5 });
+    assert.equal(sOffline.volume12?.v12Corruption, 99);
+    assert.equal(sOffline.volume12?.endingReached, 'none');
+    assert.equal(sOffline.volume12?.endingLocked, false);
+    assert.equal(sOffline.volume12?.badEndingEvidence ?? null, null);
+
+    // R1-01-F: genuine online progression 99 -> 100 via advanceGame generates exact evidence & locks
+    const sReal = createV12TestState('R1-01-F', ENTERED_AT);
+    sReal.currentMapId = 'xii_m24_primordial_ultimate_altar';
+    sReal.volume12!.v12Corruption = 99;
+    let triggerNow = BASE_NOW + 5000;
+    let tickEv = advanceGame(sReal, 0.5, { now: triggerNow, speedMultiplier: 10, rng: () => 0.5 });
+    for (let step = 0; step < 10 && !tickEv.terminalTriggered; step++) {
+      triggerNow += 500;
+      tickEv = advanceGame(sReal, 0.5, { now: triggerNow, speedMultiplier: 10, rng: () => 0.5 });
+    }
+    assert.equal(tickEv.terminalTriggered, true);
+    assert.equal(tickEv.terminalTransitionedThisTick, true);
+    assert.equal(sReal.volume12?.v12Corruption, 100);
+    assert.equal(sReal.volume12?.endingReached, 'corruption_ending');
+    assert.equal(sReal.volume12?.endingLocked, true);
+    assert.equal(sReal.volume12?.badEndingEvidence?.kind, 'online_corruption_100');
+    assert.equal(sReal.volume12?.badEndingEvidence?.triggerMapId, 'xii_m24_primordial_ultimate_altar');
+    assert.equal(sReal.volume12?.badEndingEvidence?.triggeredAt, triggerNow);
+    const snapshotEv = { ...sReal.volume12!.badEndingEvidence! };
+
+    // R1-01-G: genuine online settlement that remains <100 never mints badEndingEvidence
+    const sSub100 = createV12TestState('R1-01-G', ENTERED_AT);
+    sSub100.currentMapId = 'xii_m24_primordial_ultimate_altar';
+    sSub100.volume12!.v12Corruption = 20;
+    const rSub = settleV12CorruptionExposure(sSub100, 10, 'xii_m24_primordial_ultimate_altar', {
+      isOffline: false,
+      now: BASE_NOW,
+    });
+    assert.ok(rSub.endCorruption > 20 && rSub.endCorruption < 100);
+    assert.equal(sSub100.volume12?.badEndingEvidence ?? null, null);
+    assert.equal(sSub100.volume12?.endingLocked, false);
+
+    // R1-01-H: repeated calls after genuine trigger remain strictly idempotent
+    const repSettle = settleV12CorruptionExposure(sReal, 600, 'xii_m24_primordial_ultimate_altar', {
+      isOffline: false,
+      now: triggerNow + 10_000,
+    });
+    assert.equal(repSettle.delta, 0);
+    assert.equal(repSettle.terminalTriggered, true);
+    assert.equal(repSettle.terminalTransitioned, false);
+    assert.deepEqual(sReal.volume12?.badEndingEvidence, snapshotEv);
+    const repResolve = resolveVolume12Ending(sReal, 'shatter_origin', triggerNow + 10_500);
+    assert.equal(repResolve.ok, false);
+    assert.equal(repResolve.ending, 'corruption_ending');
+    assert.deepEqual(sReal.volume12?.badEndingEvidence, snapshotEv);
+  });
+
+  it('R1-02-A..G: falls back cleanly to protected primary on terminalLock write failure and enforces key-level storage semantics', () => {
+    let failTerminalLock = false;
+    let failPrimary = false;
+    const store = installMockStorage({
+      onSetItem(key) {
+        if (failTerminalLock && key.startsWith('wdcs_v12_terminal_lock_')) {
+          throw new Error('injected_terminal_lock_quota_error');
+        }
+        if (failPrimary && /^wdcs_save_slot_\d+$/.test(key)) {
+          throw new Error('injected_primary_write_error');
+        }
+      },
+    });
+
+    const findPrimaryRaw = (slotId: string): string | null =>
+      store.get(`wdcs_save_${slotId}`) ?? null;
+    const findBackupRaw = (slotId: string): string | null =>
+      store.get(`wdcs_save_backup_${slotId}`) ?? null;
+
+    // R1-02-A & R1-02-B & R1-02-E: Seed valid pre-lock save, inject terminalLock failure, primary fallback succeeds + preserves backup + survives restart
+    const preLock = createV12TestState('回退测试角色', ENTERED_AT);
+    assert.equal(trySaveGameToSlot('slot_1', preLock, { now: BASE_NOW - 10_000 }).ok, true);
+    const originalPrimaryRaw = findPrimaryRaw('slot_1');
+    assert.ok(originalPrimaryRaw);
+
+    const terminalA = createV12TestState('回退测试角色', ENTERED_AT);
+    terminalA.saveId = preLock.saveId;
+    terminalA.currentMapId = 'xii_m24_primordial_ultimate_altar';
+    terminalA.volume12!.v12Corruption = 99.5;
+    settleV12CorruptionExposure(terminalA, 600, 'xii_m24_primordial_ultimate_altar', {
+      isOffline: false,
+      now: BASE_NOW,
+    });
+    assert.equal(terminalA.volume12?.endingReached, 'corruption_ending');
+
+    failTerminalLock = true;
+    failPrimary = false;
+    const fallbackSave = trySaveGameToSlot('slot_1', terminalA, {
+      allowTerminalTransitionPersist: true,
+      now: BASE_NOW + 100,
+    });
+    assert.equal(fallbackSave.ok, true);
+    if (!fallbackSave.ok) throw new Error('expected primary fallback to succeed');
+    assert.equal(fallbackSave.terminalLockPersisted, false);
+    assert.equal(fallbackSave.primaryPersisted, true);
+    assert.equal(fallbackSave.fallbackUsed, 'primary');
+    assert.equal(readSlotTerminalLock('slot_1', BASE_NOW + 120).exists, false);
+    // Original valid save MUST remain preserved in rolling backup
+    assert.equal(findBackupRaw('slot_1'), originalPrimaryRaw);
+
+    // R1-02-E: Browser restart / reload still loads TERMINAL_LOCKED_WITH_STATE via primary fallback
+    failTerminalLock = false;
+    const reloadedFallback = loadSaveSlot('slot_1', BASE_NOW + 200);
+    assert.equal(reloadedFallback.ok, true);
+    if (!reloadedFallback.ok || reloadedFallback.kind !== 'TERMINAL_LOCKED_WITH_STATE') {
+      throw new Error('expected TERMINAL_LOCKED_WITH_STATE after primary fallback restart');
+    }
+    assert.equal(checkGlobalSaveWriteAccess(reloadedFallback.state, BASE_NOW + 210, 'post_restart').allowed, false);
+    assert.equal(recoverSaveSlotFromBackup('slot_1', BASE_NOW + 220).ok, false);
+    assert.equal(
+      performProtectedSlotResetTransaction('slot_1', { newPlayerName: '越狱测试', mode: 'normal_reset', now: BASE_NOW + 230 }).ok,
+      false
+    );
+
+    // R1-02-C & R1-02-F: Both terminalLock & primary fail -> honest unpersisted failure, emergency export remains intact, restart does NOT fabricate persisted lock
+    store.clear();
+    const preDualFail = createV12TestState('双写失败角色', ENTERED_AT);
+    assert.equal(trySaveGameToSlot('slot_1', preDualFail, { now: BASE_NOW - 10_000 }).ok, true);
+
+    const terminalC = createV12TestState('双写失败角色', ENTERED_AT);
+    terminalC.saveId = preDualFail.saveId;
+    terminalC.currentMapId = 'xii_m24_primordial_ultimate_altar';
+    terminalC.volume12!.v12Corruption = 99.5;
+    settleV12CorruptionExposure(terminalC, 600, 'xii_m24_primordial_ultimate_altar', {
+      isOffline: false,
+      now: BASE_NOW,
+    });
+
+    failTerminalLock = true;
+    failPrimary = true;
+    const dualFailRes = trySaveGameToSlot('slot_1', terminalC, {
+      allowTerminalTransitionPersist: true,
+      now: BASE_NOW + 300,
+    });
+    assert.equal(dualFailRes.ok, false);
+    if (dualFailRes.ok) throw new Error('expected dual failure to return ok=false');
+    assert.equal(dualFailRes.terminalLockPersisted, false);
+    assert.equal(dualFailRes.primaryPersisted, false);
+    assert.ok(dualFailRes.reason.startsWith('terminal_lock_and_primary_persist_failed:'));
+    // In-memory state stays read-only & emergency export remains available
+    assert.equal(checkGlobalSaveWriteAccess(terminalC, BASE_NOW + 310, 'in_memory_locked').allowed, false);
+    assert.ok(exportEncryptedSave(terminalC, BASE_NOW + 320).startsWith('WDCS1.'));
+
+    // R1-02-F: Restart after total write failure only sees pre-failure disk state (honest client storage limit)
+    failTerminalLock = false;
+    failPrimary = false;
+    const reloadAfterDualFail = loadSaveSlot('slot_1', BASE_NOW + 400);
+    assert.equal(reloadAfterDualFail.ok, true);
+    if (!reloadAfterDualFail.ok) throw new Error('expected reload ok');
+    assert.equal(reloadAfterDualFail.kind, 'PLAYABLE');
+    assert.equal(readSlotTerminalLock('slot_1', BASE_NOW + 410).exists, false);
+
+    // R1-02-D: terminalLock succeeds, primary fails -> terminalLock protects slot across rollback and reload
+    store.clear();
+    const prePrimaryFail = createV12TestState('锁成主败角色', ENTERED_AT);
+    assert.equal(trySaveGameToSlot('slot_2', prePrimaryFail, { now: BASE_NOW - 10_000 }).ok, true);
+    const terminalD = createV12TestState('锁成主败角色', ENTERED_AT);
+    terminalD.saveId = prePrimaryFail.saveId;
+    terminalD.currentMapId = 'xii_m24_primordial_ultimate_altar';
+    terminalD.volume12!.v12Corruption = 99.5;
+    settleV12CorruptionExposure(terminalD, 600, 'xii_m24_primordial_ultimate_altar', {
+      isOffline: false,
+      now: BASE_NOW,
+    });
+
+    failTerminalLock = false;
+    failPrimary = true;
+    const primaryFailRes = trySaveGameToSlot('slot_2', terminalD, {
+      allowTerminalTransitionPersist: true,
+      now: BASE_NOW + 500,
+    });
+    assert.equal(primaryFailRes.ok, false);
+    if (primaryFailRes.ok) throw new Error('expected ok=false when primary write failed');
+    assert.equal(primaryFailRes.terminalLockPersisted, true);
+    assert.equal(primaryFailRes.primaryPersisted, false);
+
+    failPrimary = false;
+    const tlD = readSlotTerminalLock('slot_2', BASE_NOW + 520);
+    assert.equal(tlD.exists && tlD.valid, true);
+    assert.equal(recoverSaveSlotFromBackup('slot_2', BASE_NOW + 530).ok, false);
+    assert.equal(
+      guardedSaveGameToSlot('slot_2', prePrimaryFail, {
+        loadStatus: 'VALID',
+        isSandboxMode: false,
+        expectedSaveId: prePrimaryFail.saveId,
+        now: BASE_NOW + 540,
+      }).ok,
+      false
+    );
+    const reloadD = loadSaveSlot('slot_2', BASE_NOW + 560);
+    assert.equal(reloadD.ok, true);
+    if (!reloadD.ok || reloadD.kind !== 'TERMINAL_LOCKED_WITH_STATE') {
+      throw new Error('expected terminalLock OR-elevation to lock slot_2 on restart');
+    }
+
+    // R1-02-G: Normal playable save/backup flow continues without regression
+    const cleanSlot3 = createInitialGameState('正常存档角色', { now: BASE_NOW + 600 });
+    assert.equal(trySaveGameToSlot('slot_3', cleanSlot3, { now: BASE_NOW + 610 }).ok, true);
+    const firstRaw = findPrimaryRaw('slot_3');
+    assert.ok(firstRaw);
+    cleanSlot3.cultivationXp += 1234;
+    assert.equal(trySaveGameToSlot('slot_3', cleanSlot3, { now: BASE_NOW + 620 }).ok, true);
+    assert.equal(findBackupRaw('slot_3'), firstRaw);
+    const reloadNormal = loadSaveSlot('slot_3', BASE_NOW + 630);
+    assert.equal(reloadNormal.ok, true);
+    if (!reloadNormal.ok || reloadNormal.kind !== 'PLAYABLE') {
+      throw new Error('expected PLAYABLE normal save reload');
+    }
+    assert.equal(reloadNormal.state.cultivationXp, cleanSlot3.cultivationXp);
   });
 });

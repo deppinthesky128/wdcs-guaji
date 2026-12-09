@@ -450,8 +450,22 @@ export interface SaveWriteGuardContext {
 }
 
 export type GuardedSaveResult =
-  | { ok: true; updatedLastSavedAt: number; backupUpdated: boolean }
-  | { ok: false; reason: string; blockedByGuard: boolean };
+  | {
+      ok: true;
+      updatedLastSavedAt: number;
+      backupUpdated: boolean;
+      terminalLockPersisted?: boolean;
+      primaryPersisted?: boolean;
+      fallbackUsed?: 'primary';
+      terminalLockError?: string;
+    }
+  | {
+      ok: false;
+      reason: string;
+      blockedByGuard: boolean;
+      terminalLockPersisted?: boolean;
+      primaryPersisted?: boolean;
+    };
 
 export type RecoverBackupResult =
   | { ok: true; state: GameState; elapsedSec: number; message: string }
@@ -2430,6 +2444,23 @@ export function getActiveSlotSession(): ActiveSlotSessionContext | null {
   return activeSlotSession ? { ...activeSlotSession } : null;
 }
 
+export type TrySaveGameResult =
+  | {
+      ok: true;
+      updatedLastSavedAt: number;
+      backupUpdated: boolean;
+      terminalLockPersisted?: boolean;
+      primaryPersisted?: boolean;
+      fallbackUsed?: 'primary';
+      terminalLockError?: string;
+    }
+  | {
+      ok: false;
+      reason: string;
+      terminalLockPersisted?: boolean;
+      primaryPersisted?: boolean;
+    };
+
 function trySaveGameWithKeys(
   keys: Readonly<SaveKeyNamespace>,
   state: GameState,
@@ -2438,7 +2469,7 @@ function trySaveGameWithKeys(
     allowTerminalTransitionPersist?: boolean;
     now: number;
   }
-): { ok: true; updatedLastSavedAt: number; backupUpdated: boolean } | { ok: false; reason: string } {
+): TrySaveGameResult {
   if (!options || !isValidNowTimestamp(options.now)) {
     setNamespaceFailureReason(keys.namespaceId, 'invalid_now_timestamp');
     return { ok: false, reason: 'invalid_now_timestamp' };
@@ -2462,6 +2493,27 @@ function trySaveGameWithKeys(
     setNamespaceFailureReason(keys.namespaceId, reason);
     return { ok: false, reason };
   }
+
+  let isTerminalSave = false;
+  let terminalLockPersisted = false;
+  let terminalLockError: string | null = null;
+
+  const formatTerminalPrimaryFailure = (primaryReason: string): TrySaveGameResult => {
+    if (!isTerminalSave) {
+      setNamespaceFailureReason(keys.namespaceId, primaryReason);
+      return { ok: false, reason: primaryReason };
+    }
+    const composed = terminalLockPersisted
+      ? `primary_persist_failed_while_terminal_lock_preserved:${primaryReason}`
+      : `terminal_lock_and_primary_persist_failed:lock=${terminalLockError ?? 'unknown'};primary=${primaryReason}`;
+    setNamespaceFailureReason(keys.namespaceId, composed);
+    return {
+      ok: false,
+      reason: composed,
+      terminalLockPersisted,
+      primaryPersisted: false,
+    };
+  };
 
   try {
     const nextSaveCount = (state.autoSaveMeta?.saveCount ?? 0) + 1;
@@ -2503,12 +2555,12 @@ function trySaveGameWithKeys(
       }
     }
 
-    if (nextAuth.lockedByBadEnding && nextAuth.status === 'TERMINAL_LOCKED') {
+    isTerminalSave = nextAuth.lockedByBadEnding && nextAuth.status === 'TERMINAL_LOCKED';
+    if (isTerminalSave) {
+      // Priority 1: attempt dedicated terminalLock key first, but NEVER skip primary fallback if terminalLock write fails.
       const lockWriteRes = writeTerminalLockWithKeys(keys, toSave, now);
-      if (!lockWriteRes.ok) {
-        setNamespaceFailureReason(keys.namespaceId, lockWriteRes.reason);
-        return { ok: false, reason: lockWriteRes.reason };
-      }
+      terminalLockPersisted = lockWriteRes.ok;
+      terminalLockError = lockWriteRes.ok ? null : lockWriteRes.reason;
     }
 
     const plainJson = serializeGameStateToJson(toSave);
@@ -2517,9 +2569,7 @@ function trySaveGameWithKeys(
     // Verify generated payload is cleanly reversible before touching storage
     const selfCheck = inspectRawSavePayload(nextPayload, now);
     if (!selfCheck.ok) {
-      const reason = `save_self_check_failed:${selfCheck.reason}`;
-      setNamespaceFailureReason(keys.namespaceId, reason);
-      return { ok: false, reason };
+      return formatTerminalPrimaryFailure(`save_self_check_failed:${selfCheck.reason}`);
     }
 
     const prevRaw = storage.getItem(keys.primary);
@@ -2527,17 +2577,16 @@ function trySaveGameWithKeys(
     if (prevRaw !== null) {
       const prevInsp = inspectRawSavePayload(prevRaw, now);
       if (!prevInsp.ok && !options.allowOverwriteAbnormal) {
-        const reason = `existing_save_${prevInsp.status.toLowerCase()}_refused_overwrite`;
-        setNamespaceFailureReason(keys.namespaceId, reason);
-        return { ok: false, reason };
+        return formatTerminalPrimaryFailure(
+          `existing_save_${prevInsp.status.toLowerCase()}_refused_overwrite`
+        );
       }
       if (prevInsp.ok && prevRaw !== nextPayload) {
         // Safe write protocol: persist rolling backup of prior valid save BEFORE overwriting primary
         try {
           storage.setItem(keys.backup, prevRaw);
           if (storage.getItem(keys.backup) !== prevRaw) {
-            setNamespaceFailureReason(keys.namespaceId, 'backup_readback_verification_failed');
-            return { ok: false, reason: 'backup_readback_verification_failed' };
+            return formatTerminalPrimaryFailure('backup_readback_verification_failed');
           }
           backupUpdated = true;
         } catch (bakErr) {
@@ -2545,15 +2594,12 @@ function trySaveGameWithKeys(
             bakErr instanceof Error
               ? `backup_write_failed_aborted_primary_overwrite:${bakErr.message}`
               : 'backup_write_failed_aborted_primary_overwrite';
-          setNamespaceFailureReason(keys.namespaceId, reason);
-          return { ok: false, reason };
+          return formatTerminalPrimaryFailure(reason);
         }
       }
     }
 
-    storage.setItem(keys.primary, nextPayload);
-    const readback = storage.getItem(keys.primary);
-    if (readback !== nextPayload) {
+    const rollbackPrimary = () => {
       if (prevRaw !== null) {
         try {
           storage.setItem(keys.primary, prevRaw);
@@ -2567,8 +2613,35 @@ function trySaveGameWithKeys(
           // ignore rollback error
         }
       }
-      setNamespaceFailureReason(keys.namespaceId, 'primary_save_readback_verification_failed');
-      return { ok: false, reason: 'primary_save_readback_verification_failed' };
+    };
+
+    storage.setItem(keys.primary, nextPayload);
+    const readback = storage.getItem(keys.primary);
+    if (readback !== nextPayload) {
+      rollbackPrimary();
+      return formatTerminalPrimaryFailure('primary_save_readback_verification_failed');
+    }
+
+    if (isTerminalSave) {
+      // Re-run full decode + authoritative ending verification on primary readback before accepting terminal persistence
+      const postPrimaryInsp = inspectRawSavePayload(readback, now);
+      const postPrimaryAuth = postPrimaryInsp.ok
+        ? ensureV12BadEndingAuthorityNormalized(structuredClone(postPrimaryInsp.state), now)
+        : null;
+      if (
+        !postPrimaryInsp.ok ||
+        postPrimaryInsp.state.saveId !== toSave.saveId ||
+        !postPrimaryAuth ||
+        !postPrimaryAuth.lockedByBadEnding ||
+        postPrimaryAuth.status !== 'TERMINAL_LOCKED'
+      ) {
+        rollbackPrimary();
+        return formatTerminalPrimaryFailure(
+          postPrimaryInsp.ok
+            ? 'primary_readback_authoritative_terminal_verification_failed'
+            : `primary_readback_decode_failed:${postPrimaryInsp.reason}`
+        );
+      }
     }
 
     // Create initial backup copy AFTER primary key is established on first save
@@ -2591,6 +2664,26 @@ function trySaveGameWithKeys(
     }
 
     setNamespaceFailureReason(keys.namespaceId, null);
+    if (isTerminalSave) {
+      if (terminalLockPersisted) {
+        return {
+          ok: true,
+          updatedLastSavedAt: now,
+          backupUpdated,
+          terminalLockPersisted: true,
+          primaryPersisted: true,
+        };
+      }
+      return {
+        ok: true,
+        updatedLastSavedAt: now,
+        backupUpdated,
+        terminalLockPersisted: false,
+        primaryPersisted: true,
+        fallbackUsed: 'primary',
+        terminalLockError: terminalLockError ?? 'terminal_lock_write_failed',
+      };
+    }
     return { ok: true, updatedLastSavedAt: now, backupUpdated };
   } catch (err) {
     const reason =
@@ -2599,15 +2692,14 @@ function trySaveGameWithKeys(
         : err instanceof Error
           ? err.message
           : 'storage_write_failed';
-    setNamespaceFailureReason(keys.namespaceId, reason);
-    return { ok: false, reason };
+    return formatTerminalPrimaryFailure(reason);
   }
 }
 
 export function trySaveGameToStorage(
   state: GameState,
   options: { allowOverwriteAbnormal?: boolean; slotId?: SaveSlotId; now: number }
-): { ok: true; updatedLastSavedAt: number; backupUpdated: boolean } | { ok: false; reason: string } {
+): TrySaveGameResult {
   if (!options || !isValidNowTimestamp(options.now)) {
     return { ok: false, reason: 'invalid_now_timestamp' };
   }
@@ -3261,12 +3353,22 @@ function guardedSaveGameWithKeys(
     now,
   });
   if (!res.ok) {
-    return { ok: false, reason: res.reason, blockedByGuard: false };
+    return {
+      ok: false,
+      reason: res.reason,
+      blockedByGuard: false,
+      ...(res.terminalLockPersisted !== undefined ? { terminalLockPersisted: res.terminalLockPersisted } : {}),
+      ...(res.primaryPersisted !== undefined ? { primaryPersisted: res.primaryPersisted } : {}),
+    };
   }
   return {
     ok: true,
     updatedLastSavedAt: res.updatedLastSavedAt,
     backupUpdated: res.backupUpdated,
+    ...(res.terminalLockPersisted !== undefined ? { terminalLockPersisted: res.terminalLockPersisted } : {}),
+    ...(res.primaryPersisted !== undefined ? { primaryPersisted: res.primaryPersisted } : {}),
+    ...(res.fallbackUsed ? { fallbackUsed: res.fallbackUsed } : {}),
+    ...(res.terminalLockError ? { terminalLockError: res.terminalLockError } : {}),
   };
 }
 
@@ -4367,7 +4469,7 @@ export function trySaveGameToSlot(
     allowTerminalTransitionPersist?: boolean;
     now: number;
   }
-): { ok: true; updatedLastSavedAt: number; backupUpdated: boolean } | { ok: false; reason: string } {
+): TrySaveGameResult {
   if (!isValidSaveSlotId(slotId)) {
     return { ok: false, reason: 'invalid_slot_id' };
   }
