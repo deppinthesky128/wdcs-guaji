@@ -309,6 +309,7 @@ export interface StructuredV12R29StageResolution {
     | 'tier_only'
     | 'stage_id_fallback'
     | 'conflict_fallback'
+    | 'invalid_stage_id_fallback'
     | 'missing_fallback';
   stageDef: Volume12R29CanonicalStageDef;
   jidaoSubStage: Volume12JidaoSubStage;
@@ -331,12 +332,26 @@ export function resolveStructuredV12R29Stage(input: {
       ? (numTier as Volume12R29InternalTier)
       : null;
 
-  const rawStageIdStr =
-    typeof input.r29StageId === 'string' ? input.r29StageId.trim() : '';
+  const rawStageId = input.r29StageId;
+  const isStageIdMissing =
+    rawStageId === undefined ||
+    rawStageId === null ||
+    (typeof rawStageId === 'string' && rawStageId.length === 0);
+  const rawStageIdStr = typeof rawStageId === 'string' ? rawStageId.trim() : '';
   const stageById =
     rawStageIdStr.length > 0
       ? VOLUME12_R29_CANONICAL_STAGES.find((s) => s.id === rawStageIdStr)
       : undefined;
+
+  if (!isStageIdMissing && stageById === undefined) {
+    return {
+      ok: false,
+      conflict: false,
+      source: 'invalid_stage_id_fallback',
+      stageDef: VOLUME12_R29_CANONICAL_STAGES[0],
+      jidaoSubStage: 'none',
+    };
+  }
 
   const validJidaoSub: Exclude<Volume12JidaoSubStage, 'none'> | null =
     input.jidaoSubStage === 'initial' ||

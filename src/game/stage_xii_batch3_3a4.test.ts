@@ -2413,7 +2413,167 @@ describe('Stage XII-BATCH3-3A4-3: R29 13阶境界被动抗蚀与 0.85 总抗蚀�
     assert.ok(htmlDeepCap.includes('已触达封顶'));
     assert.equal(htmlDeepCap.includes('功法先贤主动 <strong class="text-[#9FD6B9]">15%</strong>'), false);
   });
+
+  it('3A4-3-R1-01 (R1-A): 非法非空 r29StageId 不得静默按缺失处理，合法 tier 也拒绝且 cloneVolume12State 安全归一', () => {
+    // 1. Missing r29StageId (undefined / null / '') + valid tier -> legacy tier-only compatibility preserved
+    for (const missingStageId of [undefined, null, '']) {
+      const legacyCompat = resolveStructuredV12R29Stage({
+        r29InternalTier: 5,
+        r29StageId: missingStageId,
+        jidaoSubStage: 'none',
+      });
+      assert.equal(legacyCompat.ok, true);
+      assert.equal(legacyCompat.source, 'tier_only');
+      assert.equal(legacyCompat.stageDef.id, 'r29_half_jidao_5');
+      assert.equal(legacyCompat.stageDef.passiveCorruptionResist, 0.35);
+
+      const sLegacy = create3A43State('旧档缺省stageId兼容');
+      sLegacy.volume12!.r29InternalTier = 5;
+      sLegacy.volume12!.r29StageId = missingStageId as never;
+      sLegacy.volume12!.jidaoSubStage = 'none';
+      assert.equal(getV12PassiveRealmResistance(sLegacy), 0.35);
+    }
+
+    // 2. Non-empty invalid r29StageId (with EITHER valid tier OR missing/invalid tier) -> ok: false, passive: 0, clone normalizes safely
+    const invalidNonEmptyIds: unknown[] = ['invalid_stage_id', 'r29_jidao_fake', '   ', 123, { id: 'r29_jidao_deep' }];
+    for (const badId of invalidNonEmptyIds) {
+      // 2a. Valid tier + non-empty invalid r29StageId -> MUST fail safely (NOT tier_only!)
+      const withValidTier = resolveStructuredV12R29Stage({
+        r29InternalTier: 5,
+        r29StageId: badId,
+        jidaoSubStage: 'none',
+      });
+      assert.equal(withValidTier.ok, false, `badId=${String(badId)} with valid tier must fail`);
+      assert.equal(withValidTier.source, 'invalid_stage_id_fallback');
+      assert.equal(withValidTier.stageDef.id, 'r29_xiandi_internal');
+
+      const sValidTierBadId = create3A43State('合法tier+非法stageId');
+      sValidTierBadId.volume12!.r29InternalTier = 5;
+      sValidTierBadId.volume12!.r29StageId = badId as never;
+      sValidTierBadId.volume12!.jidaoSubStage = 'none';
+
+      assert.equal(resolveV12CanonicalStageDef(sValidTierBadId).resolutionOk, false);
+      assert.equal(getV12PassiveRealmResistance(sValidTierBadId), 0);
+
+      // cloneVolume12State MUST safely normalize without granting tier-5 passive resistance
+      const cloned = cloneVolume12State(sValidTierBadId.volume12);
+      assert.equal(cloned.r29InternalTier, 0);
+      assert.equal(cloned.r29StageId, 'r29_xiandi_internal');
+      assert.equal(cloned.jidaoSubStage, 'none');
+      sValidTierBadId.volume12 = cloned;
+      assert.equal(getV12PassiveRealmResistance(sValidTierBadId), 0.10);
+
+      // 2b. Missing tier + non-empty invalid r29StageId -> invalid_stage_id_fallback, passive: 0
+      const withMissingTier = resolveStructuredV12R29Stage({
+        r29InternalTier: undefined,
+        r29StageId: badId,
+        jidaoSubStage: 'deep',
+      });
+      assert.equal(withMissingTier.ok, false);
+      assert.equal(withMissingTier.source, 'invalid_stage_id_fallback');
+    }
+  });
+
+  it('3A4-3-R1-02 (R1-B): advanceGame 在线真实生产入口与 calculateAndApplyOfflineProgress 离线入口单位时间侵蚀增长一致', () => {
+    const regimes: Array<{ label: string; order: number; addActiveSutra: boolean; expectedResist: number }> = [
+      { label: '仙帝锚点_order0', order: 0, addActiveSutra: false, expectedResist: 0.10 },
+      { label: '半步祭道中阶_order5', order: 5, addActiveSutra: false, expectedResist: 0.35 },
+      { label: '半步祭道九重_order9', order: 9, addActiveSutra: false, expectedResist: 0.55 },
+      { label: '祭道深耕_order12', order: 12, addActiveSutra: false, expectedResist: 0.70 },
+      { label: '主动叠加封顶_0.85', order: 12, addActiveSutra: true, expectedResist: 0.85 },
+    ];
+
+    const WINDOW_START = ENTERED_AT + 1_000;
+    const DURATION_SEC = 60;
+    const WINDOW_END = WINDOW_START + DURATION_SEC * 1_000;
+    const MAP_ID = 'xii_m24_primordial_ultimate_altar';
+
+    const onlineDeltas: number[] = [];
+    const offlineDeltas: number[] = [];
+
+    for (const reg of regimes) {
+      const setupActor = (tag: string): GameState => {
+        const st = create3A43State(`${reg.label}_${tag}`, ENTERED_AT);
+        const stage = VOLUME12_R29_CANONICAL_STAGES[reg.order];
+        st.volume12!.r29InternalTier = stage.tier;
+        st.volume12!.r29StageId = stage.id;
+        st.volume12!.jidaoSubStage = stage.jidaoSubStage;
+        st.currentMapId = MAP_ID;
+        st.activity = { type: 'idle' };
+        st.volume12!.v12Corruption = 10;
+        st.volume12!.v12CorruptionLastSettledAt = null;
+        st.volume12!.v12CorruptionLastSettledSource = null;
+        st.lastSavedAt = WINDOW_START;
+        if (reg.addActiveSutra) {
+          setTech(st, 'tech_immortal_sutra');
+        }
+        assert.equal(getV12CorruptionResistance(st), reg.expectedResist);
+        return st;
+      };
+
+      const onState = setupActor('online');
+      const offState = setupActor('offline');
+
+      // Online production entry: advanceGame for 60s (120 steps * 0.5s wall-clock step at 1x speed)
+      for (let step = 0; step < 120; step += 1) {
+        const stepNow = WINDOW_START + (step + 1) * 500;
+        const ev = advanceGame(onState, 0.5, {
+          now: stepNow,
+          speedMultiplier: 1,
+          rng: () => 0.5,
+        });
+        assert.equal(ev.terminalTriggered, false);
+      }
+
+      // Offline production entry: calculateAndApplyOfflineProgress for exact 60s window
+      const offReport = calculateAndApplyOfflineProgress(offState, DURATION_SEC, {
+        windowStartAt: WINDOW_START,
+        now: WINDOW_END,
+        rng: () => 0.5,
+      });
+      assert.ok(offReport !== null);
+
+      const onEnd = onState.volume12!.v12Corruption;
+      const offEnd = offState.volume12!.v12Corruption;
+      assert.ok(onEnd < V12_CORRUPTION_OFFLINE_CAP && offEnd < V12_CORRUPTION_OFFLINE_CAP);
+      assert.equal(onState.volume12?.endingReached, 'none');
+      assert.equal(offState.volume12?.endingReached, 'none');
+      assert.equal(onState.volume12?.v12CorruptionLastSettledAt, WINDOW_END);
+      assert.equal(offState.volume12?.v12CorruptionLastSettledAt, WINDOW_END);
+      assert.equal(onState.volume12?.v12CorruptionLastSettledSource, 'online');
+      assert.equal(offState.volume12?.v12CorruptionLastSettledSource, 'offline');
+
+      const onDelta = Number((onEnd - 10).toFixed(4));
+      const offDelta = Number((offEnd - 10).toFixed(4));
+      assert.ok(onDelta > 0 && offDelta > 0);
+
+      // Per-second rate equivalence (difference strictly bounded by multi-substep 0.2s toFixed(4) rounding <= 0.025)
+      const onRate = onDelta / DURATION_SEC;
+      const offRate = offDelta / DURATION_SEC;
+      assert.ok(
+        Math.abs(onDelta - offDelta) <= 0.025,
+        `${reg.label}: online delta=${onDelta}, offline delta=${offDelta}`
+      );
+      assert.ok(
+        Math.abs(onRate - offRate) / offRate < 0.005,
+        `${reg.label}: online rate=${onRate}, offline rate=${offRate}`
+      );
+
+      onlineDeltas.push(onDelta);
+      offlineDeltas.push(offDelta);
+    }
+
+    // Monotonic resistance attenuation across both production paths & exact (1 - R)/(1 - 0.10) ratio
+    for (let i = 1; i < regimes.length; i += 1) {
+      assert.ok(onlineDeltas[i] < onlineDeltas[i - 1]);
+      assert.ok(offlineDeltas[i] < offlineDeltas[i - 1]);
+      const expectedRatio = (1 - regimes[i].expectedResist) / (1 - regimes[0].expectedResist);
+      assert.ok(Math.abs(onlineDeltas[i] / onlineDeltas[0] - expectedRatio) < 0.005);
+      assert.ok(Math.abs(offlineDeltas[i] / offlineDeltas[0] - expectedRatio) < 0.001);
+    }
+  });
 });
+
 
 
 
