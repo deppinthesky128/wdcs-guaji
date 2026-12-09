@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { VOLUME12_ALL_MAP_IDS, VOLUME12_ANCESTOR_BOSS_IDS, VOLUME12_MAPS, VOLUME12_SAGE_MARK_LABELS, VOLUME12_TEN_FIEND_IDS } from './data/volume12WorldData';
+import {
+  decideAutoSaveLifecycle,
+  decideUnloadLifecycleSave,
+  decideVisibilityHiddenEntry,
+  resolveHiddenAnchorTimestamp,
+} from './systems/appLifecycle';
 import { toggleModPack } from './systems/characterAppearanceSystem';
 import { startCombatActivity } from './systems/combatSystem';
 import { applyDarkErosion, purifyDarkErosion } from './systems/darkErosionSystem';
@@ -25,6 +31,7 @@ import {
   recoverSaveSlotFromBackup,
   SAVE_STORAGE_KEY,
   serializeGameStateToJson,
+  setActiveSlotSession,
   trySaveGameToSlot,
 } from './systems/saveSystem';
 import { settleV11CorruptionExposure, purifyV11Corruption } from './systems/v11CorruptionSystem';
@@ -1690,4 +1697,215 @@ describe('Stage XII-BATCH3-3A4-2: 离线时间窗口幂等、水位线、在线�
     assert.equal(sCult.volume12?.v12Corruption, expectedSeaDelta);
   });
 });
+
+describe('Stage XII-BATCH3-3A4-2-R1: 隐藏期间自动保存停推与隐藏卸载时间锚点保护', () => {
+  it('R1-A & R1-B: 隐藏进入锚定 lastSavedAt，隐藏期自动保存跳过，隐藏期 pagehide/beforeunload 不推进卸载时间，重开完整结算隐藏+关闭全窗', () => {
+    installMockStorage();
+    const T_INIT = BASE_NOW + 5_000_000;
+    const T_HIDE = T_INIT + 10_000;
+    const T_AUTO_1 = T_HIDE + 10_000;
+    const T_AUTO_2 = T_HIDE + 20_000;
+    const T_UNLOAD = T_HIDE + 30_000;
+    const T_REOPEN = T_UNLOAD + 15_000;
+
+    const state = createOfflineReadyV12State(T_INIT, 'xii_m18_myriad_emperor_bastion');
+    state.volume12!.v12Corruption = 10;
+    startCultivatingActivity(state, T_INIT);
+    assert.equal(trySaveGameToSlot('slot_1', state, { now: T_INIT }).ok, true);
+
+    const session = { slotId: 'slot_1' as const, expectedSaveId: state.saveId, sessionEpoch: 1 };
+    setActiveSlotSession(session);
+    try {
+      let confirmedAt: number | null = T_INIT;
+
+      // 1) 可见期 10s 自动保存正常执行
+      const visibleAuto = decideAutoSaveLifecycle({
+        documentHidden: false,
+        hiddenAt: null,
+        now: T_INIT + 5_000,
+      });
+      assert.equal(visibleAuto.shouldPersist, true);
+      assert.equal(visibleAuto.persistNow, T_INIT + 5_000);
+      assert.equal(visibleAuto.reason, 'visible_autosave');
+
+      // 2) 进入隐藏状态：在 T_HIDE 锚定隐藏起点并刷盘一次
+      const hideEntry = decideVisibilityHiddenEntry({
+        existingHiddenAt: null,
+        visNow: T_HIDE,
+        stateLastSavedAt: state.lastSavedAt,
+        confirmedLastSavedAt: confirmedAt,
+      });
+      assert.equal(hideEntry.nextHiddenAt, T_HIDE);
+      assert.equal(hideEntry.persistDecision.shouldPersist, true);
+      assert.equal(hideEntry.persistDecision.persistNow, T_HIDE);
+      const hideSaveRes = guardedSaveGameToSlot('slot_1', state, {
+        loadStatus: 'VALID',
+        gameStateInitialized: true,
+        isSandboxMode: false,
+        expectedSaveId: state.saveId,
+        allowSaveIdChange: false,
+        slotId: 'slot_1',
+        capturedSession: session,
+        enforceActiveSession: true,
+        now: hideEntry.persistDecision.persistNow!,
+      });
+      assert.equal(hideSaveRes.ok, true);
+      if (hideSaveRes.ok) {
+        state.lastSavedAt = hideSaveRes.updatedLastSavedAt;
+        confirmedAt = hideSaveRes.updatedLastSavedAt;
+      }
+      assert.equal(state.lastSavedAt, T_HIDE);
+
+      // 3) 隐藏期间跨越多个 10s 自动保存周期：均必须跳过，不得推进 lastSavedAt 或改动状态
+      for (const autoTs of [T_AUTO_1, T_AUTO_2]) {
+        const hiddenAuto = decideAutoSaveLifecycle({
+          documentHidden: true,
+          hiddenAt: hideEntry.nextHiddenAt,
+          now: autoTs,
+        });
+        assert.equal(hiddenAuto.shouldPersist, false);
+        assert.equal(hiddenAuto.persistNow, null);
+        assert.equal(hiddenAuto.reason, 'hidden_autosave_skipped');
+      }
+
+      // 4) 隐藏状态下连续触发 beforeunload / pagehide（T_UNLOAD = T_HIDE + 30s）：
+      //    因已于 T_HIDE 成功持久化，必须保留磁盘 lastSavedAt === T_HIDE，绝不推进到 T_UNLOAD
+      for (const phaseNow of [T_UNLOAD, T_UNLOAD + 5]) {
+        const unloadDecision = decideUnloadLifecycleSave({
+          documentHidden: true,
+          hiddenAt: hideEntry.nextHiddenAt,
+          unloadNow: phaseNow,
+          stateLastSavedAt: state.lastSavedAt,
+          confirmedLastSavedAt: confirmedAt,
+        });
+        assert.equal(unloadDecision.shouldPersist, false);
+        assert.equal(unloadDecision.persistNow, null);
+        assert.equal(unloadDecision.reason, 'hidden_unload_preserved_existing');
+      }
+
+      // 5) 重新加载存档（T_REOPEN = T_UNLOAD + 15s）：
+      //    离线时长必须完整包含 30s 隐藏 + 15s 关闭 = 45s
+      setActiveSlotSession(null);
+      const reopened = loadSaveSlot('slot_1', T_REOPEN);
+      assert.equal(reopened.ok, true);
+      if (!reopened.ok || reopened.kind !== 'PLAYABLE') {
+        throw new Error('expected PLAYABLE reopen after hidden close');
+      }
+      assert.equal(reopened.state.lastSavedAt, T_HIDE);
+      assert.equal(reopened.elapsedSec, 45);
+      const offlineRep = calculateAndApplyOfflineProgress(reopened.state, reopened.elapsedSec, {
+        now: T_REOPEN,
+        windowStartAt: reopened.state.lastSavedAt,
+      });
+      assert.ok(offlineRep);
+      assert.equal(offlineRep.durationSec, 45);
+      assert.ok(reopened.state.volume12!.v12Corruption > 10);
+
+      // 6) 若首次 hide-entry 写入失败（confirmedAt 仍停留在更早时刻），隐藏态卸载仍须以 T_HIDE（绝非 T_UNLOAD）刷盘补救
+      setActiveSlotSession(session);
+      const pendingState = createOfflineReadyV12State(T_INIT, 'xii_m18_myriad_emperor_bastion');
+      pendingState.saveId = state.saveId;
+      pendingState.lastSavedAt = T_INIT;
+      assert.equal(trySaveGameToSlot('slot_1', pendingState, { now: T_INIT }).ok, true);
+      const recoveryUnload = decideUnloadLifecycleSave({
+        documentHidden: true,
+        hiddenAt: T_HIDE,
+        unloadNow: T_UNLOAD,
+        stateLastSavedAt: pendingState.lastSavedAt,
+        confirmedLastSavedAt: T_INIT,
+      });
+      assert.equal(recoveryUnload.shouldPersist, true);
+      assert.equal(recoveryUnload.persistNow, T_HIDE);
+      assert.equal(recoveryUnload.reason, 'hidden_unload_flush_at_anchor');
+      const recSave = guardedSaveGameToSlot('slot_1', pendingState, {
+        loadStatus: 'VALID',
+        gameStateInitialized: true,
+        isSandboxMode: false,
+        expectedSaveId: pendingState.saveId,
+        allowSaveIdChange: false,
+        slotId: 'slot_1',
+        capturedSession: session,
+        enforceActiveSession: true,
+        now: recoveryUnload.persistNow!,
+      });
+      assert.equal(recSave.ok, true);
+      if (recSave.ok) {
+        assert.equal(recSave.updatedLastSavedAt, T_HIDE);
+      }
+
+      // 7) 可见状态关闭沿用 unloadNow，且隐藏锚点绝不回退早于 confirmedLastSavedAt
+      const visibleUnload = decideUnloadLifecycleSave({
+        documentHidden: false,
+        hiddenAt: null,
+        unloadNow: T_UNLOAD,
+        stateLastSavedAt: T_HIDE,
+        confirmedLastSavedAt: T_HIDE,
+      });
+      assert.equal(visibleUnload.shouldPersist, true);
+      assert.equal(visibleUnload.persistNow, T_UNLOAD);
+      assert.equal(visibleUnload.reason, 'visible_unload_save');
+
+      const monotonicAnchor = resolveHiddenAnchorTimestamp({
+        hiddenAt: T_HIDE - 5_000,
+        stateLastSavedAt: T_HIDE,
+        confirmedLastSavedAt: T_HIDE + 2_000,
+        fallbackNow: T_UNLOAD,
+      });
+      assert.equal(monotonicAnchor, T_HIDE + 2_000);
+    } finally {
+      setActiveSlotSession(null);
+    }
+  });
+
+  it('R1-C & 终局只读保护: 隐藏入场/卸载与重开路径下，已锁定 corruption_ending 存档始终只读且拒绝离线推进', () => {
+    installMockStorage();
+    const T0 = BASE_NOW + 6_000_000;
+    const T_HIDE = T0 + 10_000;
+    const T_REOPEN = T_HIDE + 60_000;
+
+    const locked = createOfflineReadyV12State(T0, 'xii_m24_primordial_ultimate_altar');
+    locked.volume12!.v12Corruption = 99.95;
+    tickGame(locked, 1.0, { now: T0 + 1000 });
+    assert.equal(locked.volume12?.endingLocked, true);
+    assert.equal(locked.volume12?.endingReached, 'corruption_ending');
+    assert.equal(trySaveGameToSlot('slot_2', locked, { now: T0 + 1000 }).ok, true);
+
+    const session = { slotId: 'slot_2' as const, expectedSaveId: locked.saveId, sessionEpoch: 2 };
+    setActiveSlotSession(session);
+    try {
+      const preXp = locked.cultivationXp;
+      // guardedSaveGameToSlot 对已持久化的终局只读槽位返回 guard_blocked_terminal_locked_read_only
+      const guardBlock = guardedSaveGameToSlot('slot_2', locked, {
+        loadStatus: 'TERMINAL_LOCKED_WITH_STATE',
+        gameStateInitialized: true,
+        isSandboxMode: false,
+        expectedSaveId: locked.saveId,
+        allowSaveIdChange: false,
+        slotId: 'slot_2',
+        capturedSession: session,
+        enforceActiveSession: true,
+        now: T_HIDE,
+      });
+      assert.equal(guardBlock.ok, false);
+      assert.equal(guardBlock.blockedByGuard, true);
+
+      setActiveSlotSession(null);
+      const reloadLocked = loadSaveSlot('slot_2', T_REOPEN);
+      assert.equal(reloadLocked.ok, true);
+      if (!reloadLocked.ok || reloadLocked.kind !== 'TERMINAL_LOCKED_WITH_STATE') {
+        throw new Error('expected TERMINAL_LOCKED_WITH_STATE on slot_2');
+      }
+      const offRes = calculateAndApplyOfflineProgress(reloadLocked.state, 60, {
+        now: T_REOPEN,
+        windowStartAt: T0 + 1000,
+      });
+      assert.equal(offRes, null);
+      assert.equal(reloadLocked.state.cultivationXp, preXp);
+      assert.equal(reloadLocked.state.volume12?.v12Corruption, 100);
+    } finally {
+      setActiveSlotSession(null);
+    }
+  });
+});
+
 

@@ -168,6 +168,11 @@ import {
   SaveSlotInspectionEntry,
   setActiveSlotSession,
 } from './game/systems/saveSystem';
+import {
+  decideAutoSaveLifecycle,
+  decideUnloadLifecycleSave,
+  decideVisibilityHiddenEntry,
+} from './game/systems/appLifecycle';
 import { computeDerivedStats } from './game/systems/statsSystem';
 import {
   comprehendTalent,
@@ -975,27 +980,58 @@ export default function App() {
 
     const saveInterval = window.setInterval(() => {
       const saveNow = Date.now();
+      const decision = decideAutoSaveLifecycle({
+        documentHidden: typeof document !== 'undefined' ? document.hidden : false,
+        hiddenAt: hiddenAtRef.current,
+        now: saveNow,
+      });
+      if (!decision.shouldPersist || decision.persistNow === null) {
+        return;
+      }
       persistIfFormal(latestStateRef.current, {
         syncReactState: true,
         capturedSession,
-        now: saveNow,
+        now: decision.persistNow,
       });
     }, 10000);
 
-    const onBeforeUnload = () => {
+    const handleUnloadPersist = () => {
+      if (
+        activeSlotIdRef.current !== capturedSession.slotId ||
+        sessionEpochRef.current !== capturedSession.sessionEpoch
+      ) {
+        return;
+      }
+      const unloadNow = Date.now();
+      const confirmedAt =
+        lastConfirmedSaveRef.current &&
+        lastConfirmedSaveRef.current.slotId === capturedSession.slotId &&
+        lastConfirmedSaveRef.current.saveId === capturedSession.expectedSaveId
+          ? lastConfirmedSaveRef.current.lastSavedAt
+          : null;
+      const decision = decideUnloadLifecycleSave({
+        documentHidden: typeof document !== 'undefined' ? document.hidden : false,
+        hiddenAt: hiddenAtRef.current,
+        unloadNow,
+        stateLastSavedAt: latestStateRef.current.lastSavedAt,
+        confirmedLastSavedAt: confirmedAt,
+      });
+      if (!decision.shouldPersist || decision.persistNow === null) {
+        return;
+      }
       persistIfFormal(latestStateRef.current, {
         syncReactState: false,
         capturedSession,
-        now: Date.now(),
+        now: decision.persistNow,
       });
     };
 
+    const onBeforeUnload = () => {
+      handleUnloadPersist();
+    };
+
     const onPageHide = () => {
-      persistIfFormal(latestStateRef.current, {
-        syncReactState: false,
-        capturedSession,
-        now: Date.now(),
-      });
+      handleUnloadPersist();
     };
 
     const onVisibilityChange = () => {
@@ -1007,15 +1043,27 @@ export default function App() {
       }
       const visNow = Date.now();
       if (document.hidden) {
-        if (hiddenAtRef.current === null) {
-          hiddenAtRef.current = visNow;
-        }
-        mainLoopLastTimeRef.current = performance.now();
-        persistIfFormal(latestStateRef.current, {
-          syncReactState: true,
-          capturedSession,
-          now: visNow,
+        const confirmedAt =
+          lastConfirmedSaveRef.current &&
+          lastConfirmedSaveRef.current.slotId === capturedSession.slotId &&
+          lastConfirmedSaveRef.current.saveId === capturedSession.expectedSaveId
+            ? lastConfirmedSaveRef.current.lastSavedAt
+            : null;
+        const entry = decideVisibilityHiddenEntry({
+          existingHiddenAt: hiddenAtRef.current,
+          visNow,
+          stateLastSavedAt: latestStateRef.current.lastSavedAt,
+          confirmedLastSavedAt: confirmedAt,
         });
+        hiddenAtRef.current = entry.nextHiddenAt;
+        mainLoopLastTimeRef.current = performance.now();
+        if (entry.persistDecision.shouldPersist && entry.persistDecision.persistNow !== null) {
+          persistIfFormal(latestStateRef.current, {
+            syncReactState: true,
+            capturedSession,
+            now: entry.persistDecision.persistNow,
+          });
+        }
       } else {
         const hiddenAt = hiddenAtRef.current;
         hiddenAtRef.current = null;
