@@ -599,8 +599,10 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
     retreatAltarFinalBattle(state);
     state.volume12!.v12Corruption = 0;
     state.currentMapId = 'xii_m10_grey_fog_border';
+    let simNow = Date.now();
     for (let i = 0; i < 6; i++) {
-      advanceGame(state, 0.5, { now: Date.now(), speedMultiplier: 10 });
+      simNow += 500;
+      advanceGame(state, 0.5, { now: simNow, speedMultiplier: 10 });
     }
     assert.ok((state.volume12?.v12Corruption ?? 0) > 0);
   });

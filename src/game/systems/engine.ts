@@ -266,6 +266,7 @@ export function advanceGame(
     now: number;
     speedMultiplier?: number;
     rng?: () => number;
+    timeMode?: 'wall_clock' | 'simulated';
   }
 ): TickEvents {
   if (!options || !isValidNowTimestamp(options.now)) {
@@ -283,12 +284,35 @@ export function advanceGame(
   let remaining = clampedRealDt * safeSpeed;
   const maxStep = 0.2;
 
+  let remainingV12BudgetSec = remaining;
+  if (options.timeMode !== 'simulated') {
+    const v12LastAt = state.volume12?.v12CorruptionLastSettledAt;
+    if (typeof v12LastAt === 'number' && Number.isFinite(v12LastAt)) {
+      if (options.now <= v12LastAt) {
+        remainingV12BudgetSec = 0;
+      } else {
+        remainingV12BudgetSec = Math.min(
+          remaining,
+          ((options.now - v12LastAt) / 1000) * safeSpeed
+        );
+      }
+    }
+  }
+
   const agg: TickEvents = makeIdleTickEvents(state, false);
 
   while (remaining > 0.0001) {
     const step = Math.min(remaining, maxStep);
     remaining -= step;
-    const ev = tickGame(state, step, { now: options.now, rng });
+    const stepV12Budget =
+      remainingV12BudgetSec > 0 ? Math.min(step, remainingV12BudgetSec) : 0;
+    remainingV12BudgetSec = Math.max(0, remainingV12BudgetSec - stepV12Budget);
+    const ev = tickGame(state, step, {
+      now: options.now,
+      rng,
+      timeMode: options.timeMode,
+      _v12FrameBudgetSec: stepV12Budget,
+    });
     if (ev.playerHit) agg.playerHit = true;
     if (ev.monsterHit) agg.monsterHit = true;
     if (ev.killed) agg.killed = true;
@@ -331,6 +355,7 @@ export function tickGame(
   options: {
     now: number;
     rng?: () => number;
+    timeMode?: 'wall_clock' | 'simulated';
     _v12FrameBudgetSec?: number;
   }
 ): TickEvents {
@@ -347,16 +372,31 @@ export function tickGame(
   const events: TickEvents = makeIdleTickEvents(state, false);
   if (dt <= 0) return events;
 
-  // Volume 12: Online corruption exposure settled FIRST; hitting 100 aborts ALL remaining tick progress & rewards!
+  // Volume 12: Online corruption exposure settled FIRST; wall-clock dedup skips already-settled offline window.
   if (isModEnabled(state, 'perfect_zhetian') && isV12Map(state.currentMapId)) {
-    const v12Res = settleV12CorruptionExposure(state, dt, state.currentMapId, {
-      isOffline: false,
-      now: options.now,
-    });
-    if (v12Res.terminalTriggered) {
-      events.terminalTriggered = true;
-      events.terminalTransitionedThisTick = v12Res.terminalTransitioned;
-      return events;
+    let v12Dt = dt;
+    if (options._v12FrameBudgetSec !== undefined) {
+      v12Dt = Math.max(0, Math.min(dt, options._v12FrameBudgetSec));
+    } else if (options.timeMode !== 'simulated') {
+      const v12LastAt = state.volume12?.v12CorruptionLastSettledAt;
+      if (typeof v12LastAt === 'number' && Number.isFinite(v12LastAt)) {
+        v12Dt =
+          options.now <= v12LastAt
+            ? 0
+            : Math.max(0, Math.min(dt, (options.now - v12LastAt) / 1000));
+      }
+    }
+    if (v12Dt > 0) {
+      const v12Res = settleV12CorruptionExposure(state, v12Dt, state.currentMapId, {
+        isOffline: false,
+        now: options.now,
+        timeMode: options.timeMode,
+      });
+      if (v12Res.terminalTriggered) {
+        events.terminalTriggered = true;
+        events.terminalTransitionedThisTick = v12Res.terminalTransitioned;
+        return events;
+      }
     }
   }
 

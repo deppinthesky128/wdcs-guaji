@@ -177,6 +177,7 @@ export function createDefaultVolume12State(): Volume12State {
     },
     v12Corruption: 0,
     v12CorruptionLastSettledAt: null,
+    v12CorruptionLastSettledSource: null,
     primordialResearch: {
       l1Fragments: 0,
       l2HighDensitySamples: 0,
@@ -3350,6 +3351,10 @@ export function cloneVolume12State(
       typeof src.v12CorruptionLastSettledAt === 'number' && Number.isFinite(src.v12CorruptionLastSettledAt)
         ? src.v12CorruptionLastSettledAt
         : null,
+    v12CorruptionLastSettledSource:
+      src.v12CorruptionLastSettledSource === 'online' || src.v12CorruptionLastSettledSource === 'offline'
+        ? src.v12CorruptionLastSettledSource
+        : null,
     primordialResearch,
     anlanState: verifiedAnlan,
     tenFiendsDefeated,
@@ -3504,7 +3509,6 @@ export function enterVolume12(
   captureV11BaselineSnapshotOnR29Entry(state);
   if (!v12.enteredAt) {
     v12.enteredAt = effectiveNow;
-    v12.v12CorruptionLastSettledAt = effectiveNow;
   }
 
   grantPlotFlag(state, 'flag_v12_entered_plateau_routes');
@@ -4999,7 +5003,7 @@ export function settleV12CorruptionExposure(
   state: GameState,
   elapsedSec: number,
   mapId: string,
-  options: { isOffline?: boolean; now: number }
+  options: { isOffline?: boolean; now: number; timeMode?: 'wall_clock' | 'simulated' }
 ): {
   delta: number;
   endCorruption: number;
@@ -5073,7 +5077,26 @@ export function settleV12CorruptionExposure(
   }
   nextVal = Number(nextVal.toFixed(4));
   const delta = Number((nextVal - start).toFixed(4));
-  state.volume12.v12CorruptionLastSettledAt = options.now;
+
+  const prevWatermark =
+    typeof state.volume12.v12CorruptionLastSettledAt === 'number' &&
+    Number.isFinite(state.volume12.v12CorruptionLastSettledAt)
+      ? state.volume12.v12CorruptionLastSettledAt
+      : 0;
+  let settledAtTs = options.now;
+  if (!options.isOffline && options.timeMode === 'simulated') {
+    const simBase =
+      prevWatermark > 0
+        ? prevWatermark
+        : isValidNowTimestamp(state.lastSavedAt)
+          ? state.lastSavedAt
+          : options.now;
+    settledAtTs = Math.max(options.now, simBase + Math.max(1, Math.round(elapsedSec * 1000)));
+  }
+  state.volume12.v12CorruptionLastSettledAt = Math.max(prevWatermark, settledAtTs);
+  if (settledAtTs >= prevWatermark) {
+    state.volume12.v12CorruptionLastSettledSource = options.isOffline ? 'offline' : 'online';
+  }
 
   if (
     !options.isOffline &&

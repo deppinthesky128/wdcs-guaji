@@ -556,6 +556,11 @@ export default function App() {
   const pendingOfflineSecRef = useRef<number>(
     autostartPlaying && slot1Inspection.status === 'VALID' ? slot1Inspection.elapsedSec : 0
   );
+  const pendingOfflineWindowStartRef = useRef<number | null>(
+    autostartPlaying && slot1Inspection.status === 'VALID' && slot1Inspection.state
+      ? slot1Inspection.state.lastSavedAt
+      : null
+  );
   const lastConfirmedSaveRef = useRef<{
     slotId: SaveSlotId;
     saveId: string;
@@ -572,6 +577,7 @@ export default function App() {
   const resetInFlightRef = useRef<boolean>(false);
   const lastSaveWarnAtRef = useRef<number>(0);
   const hiddenAtRef = useRef<number | null>(null);
+  const mainLoopLastTimeRef = useRef<number>(typeof performance !== 'undefined' ? performance.now() : 0);
   const [terminalPersistStatus, setTerminalPersistStatus] = useState<{
     slotId: SaveSlotId | null;
     saveId: string;
@@ -826,19 +832,34 @@ export default function App() {
         sessionEpoch: sessionEpochRef.current,
       };
       const elapsed = pendingOfflineSecRef.current;
+      const capturedWindowStart = pendingOfflineWindowStartRef.current;
       pendingOfflineSecRef.current = 0;
+      pendingOfflineWindowStartRef.current = null;
       const offlineNow = Date.now();
       if (!checkGlobalSaveWriteAccess(latestStateRef.current, offlineNow, '离线收益结算').allowed) {
+        mainLoopLastTimeRef.current = performance.now();
         return;
       }
       const next = structuredClone(latestStateRef.current);
       if (next.saveId !== capturedSession.expectedSaveId) return;
-      const report = calculateAndApplyOfflineProgress(next, elapsed, { now: offlineNow });
+      const windowStartAt =
+        typeof capturedWindowStart === 'number' && Number.isFinite(capturedWindowStart) && capturedWindowStart >= 0
+          ? capturedWindowStart
+          : next.lastSavedAt;
+      const report = calculateAndApplyOfflineProgress(next, elapsed, {
+        now: offlineNow,
+        windowStartAt,
+      });
+      mainLoopLastTimeRef.current = performance.now();
+      if (!report) {
+        return;
+      }
       const saveRes = persistIfFormal(next, {
         syncReactState: false,
         capturedSession,
         now: offlineNow,
       });
+      mainLoopLastTimeRef.current = performance.now();
       if (
         activeSlotIdRef.current !== capturedSession.slotId ||
         sessionEpochRef.current !== capturedSession.sessionEpoch
@@ -854,9 +875,7 @@ export default function App() {
         saveLoadStatusRef.current = 'VALID';
         setSaveLoadStatus('VALID');
       }
-      if (report) {
-        setOfflineReport(report);
-      }
+      setOfflineReport(report);
     }
   }, [shellState, activeSlotId, expectedSaveId, persistIfFormal]);
 
@@ -866,8 +885,11 @@ export default function App() {
 
     const capturedSlotId = activeSlotId;
     const capturedEpoch = sessionEpochRef.current;
-    let lastTime = performance.now();
+    mainLoopLastTimeRef.current = performance.now();
     const timer = window.setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) {
+        return;
+      }
       if (
         resetInFlightRef.current ||
         activeSlotIdRef.current !== capturedSlotId ||
@@ -879,9 +901,9 @@ export default function App() {
       if (!checkGlobalSaveWriteAccess(latestStateRef.current, frameWallNow, '自动修行循环').allowed) {
         return;
       }
-      const now = performance.now();
-      const dt = Math.min((now - lastTime) / 1000, 0.5);
-      lastTime = now;
+      const perfNow = performance.now();
+      const dt = Math.min(Math.max(0, (perfNow - mainLoopLastTimeRef.current) / 1000), 0.5);
+      mainLoopLastTimeRef.current = perfNow;
 
       const next = structuredClone(latestStateRef.current);
       if (
@@ -985,39 +1007,52 @@ export default function App() {
       }
       const visNow = Date.now();
       if (document.hidden) {
-        hiddenAtRef.current = visNow;
+        if (hiddenAtRef.current === null) {
+          hiddenAtRef.current = visNow;
+        }
+        mainLoopLastTimeRef.current = performance.now();
         persistIfFormal(latestStateRef.current, {
           syncReactState: true,
           capturedSession,
           now: visNow,
         });
-      } else if (hiddenAtRef.current !== null) {
-        const elapsedSec = Math.max(0, Math.floor((visNow - hiddenAtRef.current) / 1000));
+      } else {
+        const hiddenAt = hiddenAtRef.current;
         hiddenAtRef.current = null;
-        if (elapsedSec >= 10) {
-          if (!checkGlobalSaveWriteAccess(latestStateRef.current, visNow, '切回离线结算').allowed) {
-            return;
-          }
-          const next = structuredClone(latestStateRef.current);
-          if (next.saveId !== capturedSession.expectedSaveId) return;
-          const report = calculateAndApplyOfflineProgress(next, elapsedSec, { now: visNow });
-          const saveRes = persistIfFormal(next, {
-            syncReactState: false,
-            capturedSession,
-            now: visNow,
-          });
-          if (
-            activeSlotIdRef.current !== capturedSession.slotId ||
-            sessionEpochRef.current !== capturedSession.sessionEpoch
-          ) {
-            return;
-          }
-          const committed = saveRes.ok
-            ? { ...next, lastSavedAt: saveRes.updatedLastSavedAt }
-            : next;
-          latestStateRef.current = committed;
-          setGameState(committed);
-          if (report) {
+        mainLoopLastTimeRef.current = performance.now();
+        if (hiddenAt !== null) {
+          const elapsedSec = Math.max(0, Math.floor((visNow - hiddenAt) / 1000));
+          if (elapsedSec >= 10) {
+            if (!checkGlobalSaveWriteAccess(latestStateRef.current, visNow, '切回离线结算').allowed) {
+              return;
+            }
+            const next = structuredClone(latestStateRef.current);
+            if (next.saveId !== capturedSession.expectedSaveId) return;
+            const report = calculateAndApplyOfflineProgress(next, elapsedSec, {
+              now: visNow,
+              windowStartAt: hiddenAt,
+            });
+            mainLoopLastTimeRef.current = performance.now();
+            if (!report) {
+              return;
+            }
+            const saveRes = persistIfFormal(next, {
+              syncReactState: false,
+              capturedSession,
+              now: visNow,
+            });
+            mainLoopLastTimeRef.current = performance.now();
+            if (
+              activeSlotIdRef.current !== capturedSession.slotId ||
+              sessionEpochRef.current !== capturedSession.sessionEpoch
+            ) {
+              return;
+            }
+            const committed = saveRes.ok
+              ? { ...next, lastSavedAt: saveRes.updatedLastSavedAt }
+              : next;
+            latestStateRef.current = committed;
+            setGameState(committed);
             setOfflineReport(report);
           }
         }
@@ -1089,7 +1124,10 @@ export default function App() {
       sandboxOriginSaveIdRef.current = null;
       sandboxOriginSlotIdRef.current = null;
       pendingOfflineSecRef.current = status === 'TERMINAL_LOCKED_WITH_STATE' ? 0 : elapsedSec;
+      pendingOfflineWindowStartRef.current =
+        status === 'TERMINAL_LOCKED_WITH_STATE' ? null : state.lastSavedAt;
       hiddenAtRef.current = null;
+      mainLoopLastTimeRef.current = performance.now();
       setOfflineReport(null);
       setBreakthroughInfo(null);
       setAuraPressure(null);
@@ -1118,7 +1156,9 @@ export default function App() {
     setExpectedSaveId(null);
     lastConfirmedSaveRef.current = null;
     pendingOfflineSecRef.current = 0;
+    pendingOfflineWindowStartRef.current = null;
     hiddenAtRef.current = null;
+    mainLoopLastTimeRef.current = performance.now();
     setOfflineReport(null);
     setBreakthroughInfo(null);
     setAuraPressure(null);

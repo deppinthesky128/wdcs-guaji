@@ -103,21 +103,63 @@ export function calculateAndApplyOfflineProgress(
   elapsedSecondsRaw: number,
   options: {
     now: number;
+    windowStartAt?: number;
     rng?: () => number;
   }
 ): OfflineReport | null {
   if (!options || !isValidNowTimestamp(options.now)) {
     return null;
   }
-  const writeGate = checkGlobalSaveWriteAccess(state, options.now, '离线历练结算');
+  const settlementNow = options.now;
+  const writeGate = checkGlobalSaveWriteAccess(state, settlementNow, '离线历练结算');
   if (!writeGate.allowed) {
     return null;
   }
   const rng = options.rng ?? Math.random;
-  if (!Number.isFinite(elapsedSecondsRaw) || elapsedSecondsRaw < 10) return null; // Ignore trivial <10s reloads
+  if (!Number.isFinite(elapsedSecondsRaw) || elapsedSecondsRaw <= 0) {
+    return null;
+  }
 
-  const cappedAt24h = elapsedSecondsRaw > MAX_OFFLINE_SECONDS;
-  const durationSec = Math.min(MAX_OFFLINE_SECONDS, Math.floor(elapsedSecondsRaw));
+  const hasExplicitWindow = options.windowStartAt !== undefined;
+  let effectiveStart = 0;
+  let durationSec = 0;
+  let cappedAt24h = false;
+
+  if (hasExplicitWindow) {
+    const windowStart = options.windowStartAt!;
+    if (
+      typeof windowStart !== 'number' ||
+      !Number.isFinite(windowStart) ||
+      windowStart < 0 ||
+      windowStart > settlementNow
+    ) {
+      return null;
+    }
+    const prevGlobalWatermark =
+      typeof state.offlineMeta?.lastSettledAt === 'number' &&
+      Number.isFinite(state.offlineMeta.lastSettledAt) &&
+      state.offlineMeta.lastSettledAt > 0
+        ? state.offlineMeta.lastSettledAt
+        : 0;
+    effectiveStart = Math.max(windowStart, prevGlobalWatermark);
+    const unconsumedMs = settlementNow - effectiveStart;
+    if (unconsumedMs < 10_000) {
+      return null;
+    }
+    const unconsumedSecRaw = Math.floor(unconsumedMs / 1000);
+    cappedAt24h = unconsumedSecRaw > MAX_OFFLINE_SECONDS;
+    durationSec = Math.min(MAX_OFFLINE_SECONDS, unconsumedSecRaw);
+  } else {
+    if (elapsedSecondsRaw < 10) return null; // Ignore trivial <10s reloads
+    cappedAt24h = elapsedSecondsRaw > MAX_OFFLINE_SECONDS;
+    durationSec = Math.min(MAX_OFFLINE_SECONDS, Math.floor(elapsedSecondsRaw));
+    effectiveStart = Math.max(0, settlementNow - durationSec * 1000);
+  }
+
+  const initialMapId = state.currentMapId;
+  let v12ExposureMapId = initialMapId;
+  let v12ExposureSec = durationSec;
+
   const stats = computeDerivedStats(state);
 
   const skillBefore: Record<string, number> = {};
@@ -143,7 +185,7 @@ export function calculateAndApplyOfflineProgress(
 
   const v11StartCorruption = state.aboveHeavens?.v11Corruption ?? 0;
   const modActiveV11 = isModEnabled(state, 'perfect_zhetian') && Boolean(state.aboveHeavens?.enteredAt);
-  const onV11SafeHub = modActiveV11 && isV11Map(state.currentMapId) && !isV11HazardMap(state.currentMapId);
+  const onV11SafeHub = modActiveV11 && isV11Map(initialMapId) && !isV11HazardMap(initialMapId);
 
   if (state.activity.type === 'cultivating' || state.activity.type === 'idle') {
     if (
@@ -217,7 +259,7 @@ export function calculateAndApplyOfflineProgress(
     ) {
       activitySummary = `${SKILLS[action.skillId].name}：${action.name}`;
       let effectiveGatherSec = durationSec;
-      const gatherMapId = action.reqMapId ?? state.currentMapId;
+      const gatherMapId = action.reqMapId ?? initialMapId;
       if (modActiveV11 && isV11HazardMap(gatherMapId)) {
         const ratePerSec = computeV11CorruptionRatePerSec(state, gatherMapId);
         const timeToRetreat = computeTimeToCriticalRetreat(v11StartCorruption, ratePerSec);
@@ -237,6 +279,8 @@ export function calculateAndApplyOfflineProgress(
           retreatMapName = MAPS[V11_SAFE_HUB_MAP_ID]?.name ?? '上苍·白玉锚界台';
         }
       }
+      v12ExposureMapId = gatherMapId;
+      v12ExposureSec = effectiveGatherSec;
       const masteryLvl = state.mastery[action.id]?.level ?? 1;
       const mBonus = getMasteryBonuses(masteryLvl);
       const gBonus = getGatheringSkillBonuses(state.skills[action.skillId]?.level ?? 1);
@@ -437,6 +481,8 @@ export function calculateAndApplyOfflineProgress(
     ) {
       activitySummary = `自动挂机讨伐：${monster.name}`;
       let fightDuration = 1;
+      let combatActualExposureSec = durationSec;
+      v12ExposureMapId = combatActivity.mapId;
       const effRespawnSec = getEffectiveRespawnSec(monster);
       let isSingleClearTarget =
         combatActivity.autoContinue === false ||
@@ -448,6 +494,7 @@ export function calculateAndApplyOfflineProgress(
         isSingleClearTarget = true;
         const sim = simulateOfflineMultiPhaseBossEncounter(state, monster, stats, durationSec);
         fightDuration = Math.max(1, sim.elapsedSec);
+        combatActualExposureSec = Math.max(0, Math.min(durationSec, sim.elapsedSec));
         if (sim.won) {
           kills = 1;
           activitySummary = `离线多阶段首领讨伐胜利：${monster.name}（历经 ${sim.phasesTriggered} 阶段）`;
@@ -457,9 +504,11 @@ export function calculateAndApplyOfflineProgress(
           retreatedByV11Corruption = true;
           retreatReason = sim.retreatMessage;
           retreatMapName = MAPS[V11_SAFE_HUB_MAP_ID]?.name ?? '上苍·白玉锚界台';
+          v12ExposureSec = combatActualExposureSec;
         } else {
           kills = 0;
           retreatedSafely = true;
+          v12ExposureSec = combatActualExposureSec;
           const retreatTarget = resolveCombatDefeatRetreatTarget(state, combatActivity.mapId);
           retreatReason = `离线挑战多阶段首领【${monster.name}】未能击破防线，已自动安全撤回【${retreatTarget.mapName}】休整。`;
           retreatMapName = retreatTarget.mapName;
@@ -945,6 +994,8 @@ export function calculateAndApplyOfflineProgress(
             retreatMapName = MAPS[V11_SAFE_HUB_MAP_ID]?.name ?? '上苍·白玉锚界台';
           }
         }
+        combatActualExposureSec = actualExposureSec;
+        v12ExposureSec = retreatedSafely ? combatActualExposureSec : durationSec;
       }
 
       if (kills > 0) {
@@ -1148,10 +1199,28 @@ export function calculateAndApplyOfflineProgress(
 
   state.statsTracker.totalPlaySeconds += durationSec;
   tickExplorationTimers(state, durationSec);
-  if (isModEnabled(state, 'perfect_zhetian') && isV12Map(state.currentMapId)) {
-    settleV12CorruptionExposure(state, durationSec, state.currentMapId, {
+  const v12PrevWatermark =
+    typeof state.volume12?.v12CorruptionLastSettledAt === 'number' &&
+    Number.isFinite(state.volume12.v12CorruptionLastSettledAt) &&
+    state.volume12.v12CorruptionLastSettledAt > 0
+      ? state.volume12.v12CorruptionLastSettledAt
+      : 0;
+  const v12UnconsumedSec =
+    hasExplicitWindow && v12PrevWatermark > 0
+      ? Math.min(
+          v12ExposureSec,
+          Math.max(0, (settlementNow - Math.max(effectiveStart, v12PrevWatermark)) / 1000)
+        )
+      : v12ExposureSec;
+  if (
+    isModEnabled(state, 'perfect_zhetian') &&
+    Boolean(state.volume12?.enteredAt) &&
+    isV12Map(v12ExposureMapId) &&
+    v12UnconsumedSec > 0
+  ) {
+    settleV12CorruptionExposure(state, v12UnconsumedSec, v12ExposureMapId, {
       isOffline: true,
-      now: options.now,
+      now: settlementNow,
     });
   }
   syncUnlockedMaps(state);
@@ -1165,7 +1234,7 @@ export function calculateAndApplyOfflineProgress(
   }
   checkAndGrantPets(state);
   checkAndGrantAchievements(state);
-  syncLeaderboardPeakCombatPower(state, undefined, options.now);
+  syncLeaderboardPeakCombatPower(state, undefined, settlementNow);
 
   const skillChanges: OfflineReport['skillChanges'] = [];
   (Object.keys(state.skills) as SkillId[]).forEach((k) => {
@@ -1179,8 +1248,13 @@ export function calculateAndApplyOfflineProgress(
   });
 
   const itemsGained = Object.entries(itemTotals).map(([itemId, count]) => ({ itemId, count }));
+  const prevMetaAt =
+    typeof state.offlineMeta?.lastSettledAt === 'number' &&
+    Number.isFinite(state.offlineMeta.lastSettledAt)
+      ? state.offlineMeta.lastSettledAt
+      : 0;
   state.offlineMeta = {
-    lastSettledAt: options.now,
+    lastSettledAt: Math.max(prevMetaAt, settlementNow),
     lastDurationSec: durationSec,
     lastActivitySummary: activitySummary,
   };

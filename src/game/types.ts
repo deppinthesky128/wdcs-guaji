@@ -3945,6 +3945,8 @@ export interface Volume12State {
   /** Independent Volume 12 corruption meter (0..100; offline hard cap 60; online bad ending === 100) */
   v12Corruption: number;
   v12CorruptionLastSettledAt: number | null;
+  /** 3A4-2-A: 最近一次 V12 侵蚀水位线来源诊断标记（不参与侵蚀计算与终局判定） */
+  v12CorruptionLastSettledSource?: 'online' | 'offline' | null;
   /** Primordial matter L1..L4 & ending research state */
   primordialResearch: {
     l1Fragments: number;

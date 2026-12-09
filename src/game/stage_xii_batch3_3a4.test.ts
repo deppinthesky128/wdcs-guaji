@@ -2,9 +2,10 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { VOLUME12_ALL_MAP_IDS, VOLUME12_ANCESTOR_BOSS_IDS, VOLUME12_MAPS, VOLUME12_SAGE_MARK_LABELS, VOLUME12_TEN_FIEND_IDS } from './data/volume12WorldData';
 import { toggleModPack } from './systems/characterAppearanceSystem';
+import { startCombatActivity } from './systems/combatSystem';
 import { applyDarkErosion, purifyDarkErosion } from './systems/darkErosionSystem';
 import { advanceGame, startCraftingActivity, startCultivatingActivity, startGatheringActivity, stopActivity, tickGame } from './systems/engine';
-import { calculateAndApplyOfflineProgress } from './systems/offlineSystem';
+import { calculateAndApplyOfflineProgress, MAX_OFFLINE_SECONDS } from './systems/offlineSystem';
 import { grantPlotFlag } from './systems/plotProgressSystem';
 import {
   createInitialGameState,
@@ -42,6 +43,7 @@ import {
   enterVolume12,
   extractV12AuthorityEvidenceFromState,
   getDeterministicStateNow,
+  getV12CorruptionResistance,
   purifyV12CorruptionSafely,
   reconcileV12AuthorityProgress,
   resolveV12AuthoritativeEndingState,
@@ -1291,3 +1293,401 @@ describe('Stage XII-BATCH3-3A4-1: Bad Ending Authority Consolidation, Global Rea
     assert.equal(reloadNormal.state.cultivationXp, cleanSlot3.cultivationXp);
   });
 });
+
+function createOfflineReadyV12State(
+  now = BASE_NOW,
+  mapId = 'xii_m14_ominous_infection_plain'
+): GameState {
+  const state = createInitialGameState('3A4-2测试角色', { now: ENTERED_AT });
+  toggleModPack(state, 'perfect_zhetian', true);
+  state.realmIndex = 29;
+  state.stage = 'immortal';
+  grantPlotFlag(state, 'flag_v11_volume_completed');
+  enterVolume12(state, ENTERED_AT);
+  testPrepareV12AuthorityEvidenceUpTo(state, 'P10');
+  for (const id of VOLUME12_ALL_MAP_IDS) {
+    if (!state.unlockedMaps.includes(id)) {
+      state.unlockedMaps.push(id);
+    }
+  }
+  state.currentMapId = mapId;
+  state.lastSavedAt = now;
+  state.offlineMeta = { lastSettledAt: now, lastDurationSec: 0 };
+  return state;
+}
+
+describe('Stage XII-BATCH3-3A4-2: 离线时间窗口幂等、水位线、在线首帧去重与暴露纠偏', () => {
+  it('3A4-2-A: enterVolume12 不预消费时间水位线，单调性与旧档缺省字段兼容成立', () => {
+    const state = createInitialGameState('水位线角色', { now: ENTERED_AT });
+    toggleModPack(state, 'perfect_zhetian', true);
+    state.realmIndex = 29;
+    state.stage = 'immortal';
+    grantPlotFlag(state, 'flag_v11_volume_completed');
+    enterVolume12(state, ENTERED_AT);
+
+    // enterVolume12 不提前消费或预写入 v12CorruptionLastSettledAt
+    assert.equal(state.volume12?.v12CorruptionLastSettledAt ?? 0, 0);
+    assert.equal(state.volume12?.v12CorruptionLastSettledSource ?? null, null);
+
+    for (const id of VOLUME12_ALL_MAP_IDS) {
+      if (!state.unlockedMaps.includes(id)) state.unlockedMaps.push(id);
+    }
+    state.currentMapId = 'xii_m12_era_samsara_sea';
+    state.offlineMeta = { lastSettledAt: ENTERED_AT, lastDurationSec: 0 };
+
+    // 刚进入 V12 立即经历离线窗口 [ENTERED_AT, ENTERED_AT + 120_000]，必须完整消费 120s
+    const rep = calculateAndApplyOfflineProgress(state, 120, {
+      windowStartAt: ENTERED_AT,
+      now: ENTERED_AT + 120_000,
+    });
+    assert.ok(rep);
+    assert.equal(rep.durationSec, 120);
+    assert.ok((state.volume12?.v12Corruption ?? 0) > 0);
+    assert.equal(state.volume12?.v12CorruptionLastSettledAt, ENTERED_AT + 120_000);
+    assert.equal(state.volume12?.v12CorruptionLastSettledSource, 'offline');
+
+    // 旧档兼容：反序列化不含 v12CorruptionLastSettledSource 的 JSON，读取正常且后续结算补写来源
+    const rawObj = JSON.parse(serializeGameStateToJson(state)) as Record<string, unknown>;
+    const rawV12 = rawObj.volume12 as Record<string, unknown>;
+    delete rawV12.v12CorruptionLastSettledSource;
+    const parsed = parseSaveJson(JSON.stringify(rawObj), ENTERED_AT + 130_000);
+    assert.ok(parsed);
+    assert.equal(parsed.volume12?.v12CorruptionLastSettledSource ?? null, null);
+    assert.equal(parsed.volume12?.v12CorruptionLastSettledAt, ENTERED_AT + 120_000);
+
+    // 单调不减：早于当前水位线的在线调用不会回退水位线
+    const beforeAt = parsed.volume12?.v12CorruptionLastSettledAt ?? 0;
+    const staleRes = settleV12CorruptionExposure(parsed, 10, 'xii_m12_era_samsara_sea', {
+      isOffline: false,
+      now: ENTERED_AT + 110_000,
+    });
+    assert.equal(parsed.volume12?.v12CorruptionLastSettledAt, beforeAt);
+    assert.ok(staleRes.endCorruption >= (state.volume12?.v12Corruption ?? 0));
+  });
+
+  it('E08 & 3A4-2-C: 离线结算后在线首帧同毫秒零双算、跨步不超窗、simulated 模拟时间完整结算且不依赖 Date.now', () => {
+    const T0 = BASE_NOW + 600_000;
+    const state = createOfflineReadyV12State(T0 - 120_000, 'xii_m14_ominous_infection_plain');
+    state.volume12!.v12Corruption = 10;
+
+    const simState = createOfflineReadyV12State(T0, 'xii_m14_ominous_infection_plain');
+    simState.volume12!.v12Corruption = 0;
+    simState.volume12!.v12CorruptionLastSettledAt = T0;
+    simState.activity = { type: 'cultivating', mode: 'mortalMeditation' };
+
+    const rep = calculateAndApplyOfflineProgress(state, 120, {
+      windowStartAt: T0 - 120_000,
+      now: T0,
+    });
+    assert.ok(rep);
+
+    const origDateNow = Date.now;
+    Date.now = () => {
+      throw new Error('Date.now must not be called in deterministic simulation');
+    };
+    try {
+      assert.equal(state.volume12?.v12CorruptionLastSettledAt, T0);
+      assert.equal(state.volume12?.v12CorruptionLastSettledSource, 'offline');
+      const afterOfflineCorruption = state.volume12!.v12Corruption;
+      assert.ok(afterOfflineCorruption > 10);
+
+      // 首帧同毫秒在线 tick (now === T0)：V12 侵蚀零双算，常规修炼仍正常推进
+      const xpBefore = state.cultivationXp;
+      state.activity = { type: 'cultivating', mode: 'mortalMeditation' };
+      const evSameMs = tickGame(state, 0.5, { now: T0 });
+      assert.equal(evSameMs.terminalTriggered, false);
+      assert.equal(state.volume12?.v12Corruption, afterOfflineCorruption);
+      assert.equal(state.volume12?.v12CorruptionLastSettledAt, T0);
+      assert.ok(state.cultivationXp > xpBefore);
+
+      // 下一帧 now = T0 + 500ms，dt = 1.0s 时只能按水位线差 0.5s 结算
+      const resist = getV12CorruptionResistance(state);
+      const mapDef = VOLUME12_MAPS.xii_m14_ominous_infection_plain;
+      const expectedHalfSecDelta = Number(
+        ((0.5 / 60) * (mapDef.v12CorruptionRatePerMin ?? 0) * (1 - resist) * (mapDef.v12CorruptionEnvMult ?? 1)).toFixed(4)
+      );
+      tickGame(state, 1.0, { now: T0 + 500 });
+      assert.equal(
+        Number((state.volume12!.v12Corruption - afterOfflineCorruption).toFixed(4)),
+        expectedHalfSecDelta
+      );
+      assert.equal(state.volume12?.v12CorruptionLastSettledAt, T0 + 500);
+      assert.equal(state.volume12?.v12CorruptionLastSettledSource, 'online');
+
+      // timeMode: 'simulated' 在循环中完整结算全部步长且不受固定 wall-clock now 截断（advanceGame 单帧上限 0.5s，20×0.5s=10s）
+      for (let i = 0; i < 20; i++) {
+        advanceGame(simState, 0.5, { now: T0, timeMode: 'simulated', speedMultiplier: 1 });
+      }
+      const expectedTenSec = Number(
+        ((10 / 60) * (mapDef.v12CorruptionRatePerMin ?? 0) * (1 - getV12CorruptionResistance(simState)) * (mapDef.v12CorruptionEnvMult ?? 1)).toFixed(4)
+      );
+      assert.ok(Math.abs(simState.volume12!.v12Corruption - expectedTenSec) <= 0.002);
+      assert.ok((simState.volume12?.v12CorruptionLastSettledAt ?? 0) >= T0 + 10_000);
+    } finally {
+      Date.now = origDateNow;
+    }
+  });
+
+  it('E09 & R1-FIX-02: 相同窗口重放幂等、部分重叠仅结算未消费段、<10s 阈值独立零变更、连续无重叠完整结算与非 V12 不污染水位线', () => {
+    const W0 = BASE_NOW + 1_000_000;
+
+    // 1) 完全相同窗口重复调用（即使后续调用相隔再久、传相同 windowStartAt 与 now）
+    const sSame = createOfflineReadyV12State(W0, 'xii_m12_era_samsara_sea');
+    sSame.volume12!.v12Corruption = 5;
+    const r1 = calculateAndApplyOfflineProgress(sSame, 180, { windowStartAt: W0, now: W0 + 180_000 });
+    assert.ok(r1);
+    assert.equal(r1.durationSec, 180);
+    const snapXp = sSame.cultivationXp;
+    const snapCorr = sSame.volume12!.v12Corruption;
+
+    const r1Replay = calculateAndApplyOfflineProgress(sSame, 180, { windowStartAt: W0, now: W0 + 180_000 });
+    assert.equal(r1Replay, null);
+    assert.equal(sSame.cultivationXp, snapXp);
+    assert.equal(sSame.volume12!.v12Corruption, snapCorr);
+
+    // 2) 部分重叠窗口：[W0, W0+120s] 后再调用 [W0+60s, W0+240s] -> 仅消费剩余 120s
+    const sOverlap = createOfflineReadyV12State(W0, 'xii_m12_era_samsara_sea');
+    const rOv1 = calculateAndApplyOfflineProgress(sOverlap, 120, { windowStartAt: W0, now: W0 + 120_000 });
+    assert.ok(rOv1);
+    assert.equal(rOv1.durationSec, 120);
+    const rOv2 = calculateAndApplyOfflineProgress(sOverlap, 180, { windowStartAt: W0 + 60_000, now: W0 + 240_000 });
+    assert.ok(rOv2);
+    assert.equal(rOv2.durationSec, 120);
+    assert.equal(sOverlap.offlineMeta?.lastSettledAt, W0 + 240_000);
+    assert.equal(sOverlap.volume12?.v12CorruptionLastSettledAt, W0 + 240_000);
+
+    // 3) 剩余未消费区间 < 10s：不结算且零状态变更
+    const rOvShort = calculateAndApplyOfflineProgress(sOverlap, 45, {
+      windowStartAt: W0 + 200_000,
+      now: W0 + 245_000,
+    });
+    assert.equal(rOvShort, null);
+    assert.equal(sOverlap.offlineMeta?.lastSettledAt, W0 + 240_000);
+    assert.equal(sOverlap.volume12?.v12CorruptionLastSettledAt, W0 + 240_000);
+
+    // 4) 连续不重叠窗口：[W0, W0+60s] -> [W0+60s, W0+120s]
+    const sSeq = createOfflineReadyV12State(W0, 'xii_m12_era_samsara_sea');
+    const seq1 = calculateAndApplyOfflineProgress(sSeq, 60, { windowStartAt: W0, now: W0 + 60_000 });
+    const seq2 = calculateAndApplyOfflineProgress(sSeq, 60, { windowStartAt: W0 + 60_000, now: W0 + 120_000 });
+    assert.equal(seq1?.durationSec, 60);
+    assert.equal(seq2?.durationSec, 60);
+    assert.equal(sSeq.offlineMeta?.lastSettledAt, W0 + 120_000);
+
+    // 5) 非法时间参数（now < windowStartAt / NaN）与 <10s 原生短窗口：零消费
+    assert.equal(calculateAndApplyOfflineProgress(sSeq, 10, { windowStartAt: W0 + 150_000, now: W0 + 140_000 }), null);
+    assert.equal(calculateAndApplyOfflineProgress(sSeq, 10, { windowStartAt: W0 + 120_000, now: Number.NaN }), null);
+    assert.equal(calculateAndApplyOfflineProgress(sSeq, 5, { windowStartAt: W0 + 120_000, now: W0 + 125_000 }), null);
+    assert.equal(sSeq.offlineMeta?.lastSettledAt, W0 + 120_000);
+
+    // 6) 非 V12 地图离线结算成功时，仅推进全局 offlineMeta.lastSettledAt，不得消费 V12 水位线
+    const sNonV12 = createOfflineReadyV12State(W0, 'novice_village');
+    sNonV12.volume12!.v12CorruptionLastSettledAt = W0;
+    sNonV12.activity = { type: 'cultivating', mode: 'mortalMeditation' };
+    const rNonV12 = calculateAndApplyOfflineProgress(sNonV12, 120, {
+      windowStartAt: W0,
+      now: W0 + 120_000,
+    });
+    assert.ok(rNonV12);
+    assert.equal(rNonV12.durationSec, 120);
+    assert.equal(sNonV12.offlineMeta?.lastSettledAt, W0 + 120_000);
+    assert.equal(sNonV12.volume12?.v12Corruption, 0);
+    assert.equal(sNonV12.volume12?.v12CorruptionLastSettledAt, W0);
+  });
+
+  it('3A4-2-F: 持久化失败保护——同会话幂等且重读磁盘仅重算一次（0 -> X，绝不 0 -> X -> 2X）', () => {
+    const W0 = BASE_NOW + 2_000_000;
+    const W1 = W0 + 180_000;
+    let blockPrimaryWrites = false;
+    installMockStorage({
+      onSetItem: (key) => {
+        if (blockPrimaryWrites && /^wdcs_save_(?:backup_)?slot_1$/.test(key)) {
+          throw new Error('Injected disk quota failure');
+        }
+      },
+    });
+
+    const initial = createOfflineReadyV12State(W0, 'xii_m14_ominous_infection_plain');
+    initial.volume12!.v12Corruption = 0;
+    assert.equal(trySaveGameToSlot('slot_1', initial, { now: W0 }).ok, true);
+
+    // 首次离线结算后尝试落盘，但磁盘写入被注入失败
+    blockPrimaryWrites = true;
+    const loadedSessionA = loadSaveSlot('slot_1', W1);
+    assert.equal(loadedSessionA.ok, true);
+    if (!loadedSessionA.ok || loadedSessionA.kind !== 'PLAYABLE') {
+      throw new Error('expected PLAYABLE slot_1');
+    }
+    const repA = calculateAndApplyOfflineProgress(loadedSessionA.state, 180, {
+      windowStartAt: W0,
+      now: W1,
+    });
+    assert.ok(repA);
+    const onceCorr = loadedSessionA.state.volume12!.v12Corruption;
+    assert.ok(onceCorr > 0);
+    const failedSave = trySaveGameToSlot('slot_1', loadedSessionA.state, { now: W1 });
+    assert.equal(failedSave.ok, false);
+
+    // 同会话再次用相同窗口结算：因内存已更新水位线，必须返回 null（绝不变成 2X）
+    const replayInSessionA = calculateAndApplyOfflineProgress(loadedSessionA.state, 180, {
+      windowStartAt: W0,
+      now: W1,
+    });
+    assert.equal(replayInSessionA, null);
+    assert.equal(loadedSessionA.state.volume12!.v12Corruption, onceCorr);
+
+    // 恢复磁盘后模拟重开页面：磁盘仍是 0，新会话读取并重算同一窗口 [W0, W1] 后，结果精确为 X 而非 2X
+    blockPrimaryWrites = false;
+    const reloadedSessionB = loadSaveSlot('slot_1', W1 + 1000);
+    assert.equal(reloadedSessionB.ok, true);
+    if (!reloadedSessionB.ok || reloadedSessionB.kind !== 'PLAYABLE') {
+      throw new Error('expected PLAYABLE slot_1 reload');
+    }
+    assert.equal(reloadedSessionB.state.volume12!.v12Corruption, 0);
+    const repB = calculateAndApplyOfflineProgress(reloadedSessionB.state, 180, {
+      windowStartAt: W0,
+      now: W1,
+    });
+    assert.ok(repB);
+    assert.equal(reloadedSessionB.state.volume12!.v12Corruption, onceCorr);
+    assert.equal(trySaveGameToSlot('slot_1', reloadedSessionB.state, { now: W1 + 1000 }).ok, true);
+  });
+
+  it('E10–E13 & 终局只读拒绝: 30天上限截断、离线封顶60、>=60高起点保持、99永不离线破100、XII-24离线拦截及坏结局槽位离线拒绝', () => {
+    const W0 = BASE_NOW + 3_000_000;
+
+    // E10: 30 天（30 * 86400s）离线截断为 24h 且最高仅 60
+    const sE10 = createOfflineReadyV12State(W0, 'xii_m18_myriad_emperor_bastion');
+    sE10.volume12!.v12Corruption = 0;
+    const repE10 = calculateAndApplyOfflineProgress(sE10, 30 * 86_400, {
+      windowStartAt: W0,
+      now: W0 + 30 * 86_400 * 1000,
+    });
+    assert.ok(repE10);
+    assert.equal(repE10.durationSec, MAX_OFFLINE_SECONDS);
+    assert.equal(sE10.volume12?.v12Corruption, V12_CORRUPTION_OFFLINE_CAP);
+    assert.equal(sE10.volume12?.endingReached, 'none');
+
+    // E11: 起点 50 -> 封顶 60；起点 60 -> 保持 60
+    const sE11a = createOfflineReadyV12State(W0, 'xii_m18_myriad_emperor_bastion');
+    sE11a.volume12!.v12Corruption = 50;
+    calculateAndApplyOfflineProgress(sE11a, 7200, { windowStartAt: W0, now: W0 + 7200_000 });
+    assert.equal(sE11a.volume12?.v12Corruption, 60);
+
+    const sE11b = createOfflineReadyV12State(W0, 'xii_m18_myriad_emperor_bastion');
+    sE11b.volume12!.v12Corruption = 60;
+    calculateAndApplyOfflineProgress(sE11b, 7200, { windowStartAt: W0, now: W0 + 7200_000 });
+    assert.equal(sE11b.volume12?.v12Corruption, 60);
+
+    // E12: 高侵蚀起点 65 / 75 / 90 离线保持原值不跌回 60 也不破 100
+    for (const highStart of [65, 75, 90]) {
+      const sHigh = createOfflineReadyV12State(W0, 'xii_m18_myriad_emperor_bastion');
+      sHigh.volume12!.v12Corruption = highStart;
+      calculateAndApplyOfflineProgress(sHigh, 3600, { windowStartAt: W0, now: W0 + 3600_000 });
+      assert.equal(sHigh.volume12?.v12Corruption, highStart);
+      assert.equal(sHigh.volume12?.endingLocked, false);
+    }
+
+    // E13: 起点 99 离线永不触发坏结局，且 XII-24 原初祭坛目标离线不予代打并回退静修
+    const sE13 = createOfflineReadyV12State(W0, 'xii_m24_primordial_ultimate_altar');
+    sE13.volume12!.v12Corruption = 99;
+    sE13.activity = {
+      type: 'combat',
+      mapId: 'xii_m24_primordial_ultimate_altar',
+      monsterId: 'v12_boss_plateau_consciousness',
+      targetTier: 'boss',
+      autoContinue: true,
+    };
+    const repE13 = calculateAndApplyOfflineProgress(sE13, 3600, { windowStartAt: W0, now: W0 + 3600_000 });
+    assert.ok(repE13);
+    assert.equal(repE13.kills, 0);
+    assert.equal(sE13.volume12?.v12Corruption, 99);
+    assert.equal(sE13.volume12?.endingReached, 'none');
+    assert.equal(sE13.volume12?.endingLocked, false);
+    assert.equal(sE13.volume12?.badEndingEvidence ?? null, null);
+    assert.equal(sE13.activity.type, 'idle');
+
+    // 已锁定 corruption_ending 存档：离线结算必须直接拒绝并零推进
+    const sLocked = createOfflineReadyV12State(W0, 'xii_m24_primordial_ultimate_altar');
+    sLocked.volume12!.v12Corruption = 99.95;
+    tickGame(sLocked, 1.0, { now: W0 + 1000 });
+    assert.equal(sLocked.volume12?.endingLocked, true);
+    assert.equal(sLocked.volume12?.endingReached, 'corruption_ending');
+    const lockedXp = sLocked.cultivationXp;
+    const lockedWatermark = sLocked.volume12?.v12CorruptionLastSettledAt;
+    const lockedOffline = calculateAndApplyOfflineProgress(sLocked, 120, {
+      windowStartAt: W0 + 2000,
+      now: W0 + 122_000,
+    });
+    assert.equal(lockedOffline, null);
+    assert.equal(sLocked.cultivationXp, lockedXp);
+    assert.equal(sLocked.volume12?.v12CorruptionLastSettledAt, lockedWatermark);
+  });
+
+  it('3A4-2-E: 离线活动地图与实际暴露时长纠偏——战败撤回非V12安全区、采集取reqMapId、静修/空闲取起始地图', () => {
+    const W0 = BASE_NOW + 4_000_000;
+    const W1 = W0 + 600_000; // 600s 窗口
+
+    // 1) 战斗在 xii_m14 战败并自动撤回非 V12 安全区 novice_village：
+    //    仍必须按 combatActivity.mapId ('xii_m14_ominous_infection_plain') 结算 actualExposureSec（> 0 且 < 600s 全窗）
+    const sCombat = createOfflineReadyV12State(W0, 'xii_m14_ominous_infection_plain');
+    sCombat.currentHp = 1;
+    sCombat.inventory = [];
+    const startRes = startCombatActivity(
+      sCombat,
+      'xii_m14_ominous_infection_plain',
+      'v12_boss_fiend_nine_nether',
+      true,
+      W0
+    );
+    assert.equal(startRes.ok, true);
+    const combatMapDef = VOLUME12_MAPS.xii_m14_ominous_infection_plain;
+    const combatResist = getV12CorruptionResistance(sCombat);
+    const full600Delta = Number(
+      ((600 / 60) * (combatMapDef.v12CorruptionRatePerMin ?? 0) * (1 - combatResist) * (combatMapDef.v12CorruptionEnvMult ?? 1)).toFixed(4)
+    );
+    const combatRep = calculateAndApplyOfflineProgress(sCombat, 600, { windowStartAt: W0, now: W1 });
+    assert.ok(combatRep);
+    assert.equal(combatRep.retreatedSafely, true);
+    assert.equal(sCombat.currentMapId, 'novice_village');
+    assert.ok(
+      (sCombat.volume12?.v12Corruption ?? 0) > 0,
+      '战败撤出至非 V12 地图后仍应按原战斗区 xii_m14 结算实际暴露侵蚀'
+    );
+    assert.ok(
+      (sCombat.volume12?.v12Corruption ?? 0) < full600Delta,
+      '战败后只按实际战斗暴露时长结算，不得按完整 600s 结算'
+    );
+
+    // 2) 采集处于低侵蚀图（xii_m01）但动作 reqMapId 为高侵蚀 xii_m14：按 action.reqMapId 结算
+    const sGather = createOfflineReadyV12State(W0, 'xii_m01_wan_hun_ferry');
+    sGather.skills.hunting = { ...sGather.skills.hunting, level: 120, xp: 0 };
+    const gatherStart = startGatheringActivity(sGather, 'gather_v12_demon_core_hunt', W0);
+    assert.equal(gatherStart.ok, true);
+    const gatherResist = getV12CorruptionResistance(sGather);
+    const expectedGatherDelta = Math.min(
+      V12_CORRUPTION_OFFLINE_CAP,
+      Number(((600 / 60) * (combatMapDef.v12CorruptionRatePerMin ?? 0) * (1 - gatherResist) * (combatMapDef.v12CorruptionEnvMult ?? 1)).toFixed(4))
+    );
+    const ferryMapDef = VOLUME12_MAPS.xii_m01_wan_hun_ferry;
+    const ferryDelta = Number(
+      ((600 / 60) * (ferryMapDef.v12CorruptionRatePerMin ?? 0) * (1 - gatherResist) * (ferryMapDef.v12CorruptionEnvMult ?? 1)).toFixed(4)
+    );
+    assert.ok(expectedGatherDelta > ferryDelta);
+    const gatherRep = calculateAndApplyOfflineProgress(sGather, 600, { windowStartAt: W0, now: W1 });
+    assert.ok(gatherRep);
+    assert.equal(sGather.volume12?.v12Corruption, expectedGatherDelta);
+
+    // 3) 静修 / 空闲：按起始 V12 地图 xii_m12 完整结算
+    const sCult = createOfflineReadyV12State(W0, 'xii_m12_era_samsara_sea');
+    startCultivatingActivity(sCult, W0);
+    const seaMapDef = VOLUME12_MAPS.xii_m12_era_samsara_sea;
+    const expectedSeaDelta = Math.min(
+      V12_CORRUPTION_OFFLINE_CAP,
+      Number(((600 / 60) * (seaMapDef.v12CorruptionRatePerMin ?? 0) * (1 - getV12CorruptionResistance(sCult)) * (seaMapDef.v12CorruptionEnvMult ?? 1)).toFixed(4))
+    );
+    const cultRep = calculateAndApplyOfflineProgress(sCult, 600, { windowStartAt: W0, now: W1 });
+    assert.ok(cultRep);
+    assert.equal(sCult.volume12?.v12Corruption, expectedSeaDelta);
+  });
+});
+
