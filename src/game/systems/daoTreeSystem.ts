@@ -115,7 +115,11 @@ export function createInitialDaoTreeState(realmIndex = 0): DaoTreeState {
  * 规范化道树状态：补齐缺失字段、迁移老存档预设槽位、剔除非法/重复节点、确保道根常亮、
  * 移除前置约束已失效的节点，并按节点表重算已花费点数。
  */
-export function normalizeDaoTreeState(raw: unknown, realmIndex: number): DaoTreeState {
+export function normalizeDaoTreeState(
+  raw: unknown,
+  realmIndex: number,
+  options?: { preservePersistedTotalPoints?: boolean }
+): DaoTreeState {
   const src = (raw && typeof raw === 'object' ? raw : {}) as Partial<DaoTreeState>;
   const hasPresets = Array.isArray(src.presets) && src.presets.length > 0;
   const activePresetIndex: DaoTreePresetIndex =
@@ -128,7 +132,13 @@ export function normalizeDaoTreeState(raw: unknown, realmIndex: number): DaoTree
       : [];
 
   const sanitizedActive = sanitizePresetNodeIds(rawActiveNodes);
-  const totalPoints = getDaoTreePointsForRealm(realmIndex);
+  const totalPoints =
+    options?.preservePersistedTotalPoints &&
+    typeof src.totalPoints === 'number' &&
+    Number.isFinite(src.totalPoints) &&
+    src.totalPoints >= 0
+      ? Math.floor(src.totalPoints)
+      : getDaoTreePointsForRealm(realmIndex);
   let ordered = sanitizedActive.unlockedNodeIds;
   let spent = sanitizedActive.spentPoints;
 
@@ -200,6 +210,9 @@ export function ensureDaoTreePresets(state: GameState): DaoTreeState {
 
 /** 按当前境界同步应得总点数（突破、加载、迁移时调用） */
 export function syncDaoTreePointsForRealm(state: GameState): DaoTreeState {
+  if (!checkGlobalStateMutationAllowed(state, '同步道树点数').allowed) {
+    return state.daoTree ?? createInitialDaoTreeState();
+  }
   return ensureDaoTreePresets(state);
 }
 

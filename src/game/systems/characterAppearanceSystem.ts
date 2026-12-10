@@ -190,6 +190,9 @@ export function snapshotModSaveBucket(
  * Master synchronization hook called after breakthroughs, boss kills, and save loads.
  */
 export function syncAllWorldLore(state: GameState): void {
+  if (!checkGlobalStateMutationAllowed(state, '同步纪元古史进度').allowed) {
+    return;
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     syncUnlockedMaps(state);
     return;
