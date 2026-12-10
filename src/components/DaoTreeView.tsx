@@ -18,6 +18,7 @@ import {
   canUnlockDaoNode,
   computeDaoNodeListCost,
   countUnlockedPrereqs,
+  createReadOnlyDaoTreeView,
   DAO_PRESET_MAX_NAME_LENGTH,
   evaluateDaoTreeBonuses,
   exportDaoTreePresetCode,
@@ -25,6 +26,7 @@ import {
   normalizeDaoTreeState,
   parseDaoTreePresetCode,
 } from '../game/systems/daoTreeSystem';
+import { checkGlobalStateMutationAllowed } from '../game/systems/volume12System';
 import type {
   DaoNodeKind,
   DaoTreeNode,
@@ -102,8 +104,11 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({
   onToast,
 }) => {
   const tree = useMemo(
-    () => normalizeDaoTreeState(state.daoTree, state.realmIndex),
-    [state.daoTree, state.realmIndex]
+    () =>
+      checkGlobalStateMutationAllowed(state, '查看道树').allowed
+        ? normalizeDaoTreeState(state.daoTree, state.realmIndex)
+        : createReadOnlyDaoTreeView(state.daoTree),
+    [state]
   );
   const unlockedSet = useMemo(() => new Set(tree.unlockedNodeIds), [tree.unlockedNodeIds]);
   const availablePoints = getDaoAvailablePoints(tree);
