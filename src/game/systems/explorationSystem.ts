@@ -1123,6 +1123,10 @@ export function interactNpcForExploration(
   nodeId: string,
   kind: 'grant_item' | 'complete_dialogue' | 'handin_items'
 ): { ok: boolean; message: string; dialogueText?: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, 'NPC探索交互');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+  }
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return { ok: false, message: '请先启用《完美世界 × 遮天》Mod 扩展包。' };
   }
@@ -1256,6 +1260,9 @@ export function startTimedExploration(
  * Auto-completes any ritual whose elapsedSec >= durationSec!
  */
 export function tickExplorationTimers(state: GameState, dt: number): string[] {
+  if (!checkGlobalStateMutationAllowed(state, '推进探索计时').allowed) {
+    return [];
+  }
   if (!isModEnabled(state, 'perfect_zhetian') || dt <= 0) return [];
   const exp = ensureExplorationState(state);
   const timers = exp.activeTimers ?? {};
