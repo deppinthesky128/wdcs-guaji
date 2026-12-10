@@ -46,6 +46,9 @@ function addInto(target: Required<TitleStatBonus>, src: TitleStatBonus): void {
  * without duplicates (idempotent, safe for legacy saves).
  */
 export function syncUnlockedTitles(state: GameState): string[] {
+  if (!checkGlobalStateMutationAllowed(state, '同步已解锁称号').allowed) {
+    return [...(state.combatBuild?.unlockedTitles ?? [])];
+  }
   const cb = ensureCombatBuildState(state);
   const seen = new Set<string>();
   const deduped: string[] = [];
