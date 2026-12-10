@@ -173,6 +173,13 @@ import {
   decideUnloadLifecycleSave,
   decideVisibilityHiddenEntry,
 } from './game/systems/appLifecycle';
+import {
+  executeInvestigateNodeTransaction,
+  executeNpcExplorationTransaction,
+  executeStartTimedExplorationTransaction,
+  executeTalkQuestNpcTransaction,
+  type GuardedStateActionOptions,
+} from './game/systems/appActionTransaction';
 import { computeDerivedStats } from './game/systems/statsSystem';
 import {
   comprehendTalent,
@@ -729,15 +736,17 @@ export default function App() {
   // Stage A checks committed/authoritative read-only status BEFORE mutation;
   // Stage B commits first-time online-100 terminal transitions and forces persistence.
   const applyStateAction = useCallback(
-    (fn: (draft: GameState) => boolean | void, options?: { persist?: boolean }): boolean => {
+    (fn: (draft: GameState) => boolean | void, options?: GuardedStateActionOptions): boolean => {
       const actionNow = Date.now();
       const preGate = checkGlobalSaveWriteAccess(
         latestStateRef.current,
         actionNow,
-        '修改游戏进度'
+        options?.operationLabel ?? '修改游戏进度'
       );
       if (!preGate.allowed) {
-        showToast(preGate.reason ?? '当前存档已进入全局只读状态，禁止修改进度。');
+        const reason = preGate.reason ?? '当前存档已进入全局只读状态，禁止修改进度。';
+        options?.onBlocked?.(reason);
+        showToast(reason);
         return false;
       }
 
@@ -2046,26 +2055,39 @@ export default function App() {
     soundEngine.playClick();
   };
 
-  const handleInvestigateNode = (nodeId: string) => {
-    const next = structuredClone(latestStateRef.current);
-    const node = EXPLORATION_NODE_MAP[nodeId];
-    if (
-      node &&
-      !node.targetNpcId &&
-      node.requireOnMap &&
-      next.unlockedMaps.includes(node.mapId) &&
-      next.currentMapId !== node.mapId &&
-      isNodePrereqMet(next, node, { ignoreOnMap: true }).ok &&
-      canTravelVolume12Map(next, node.mapId).ok
-    ) {
-      stopActivityIfLeavingCombatMap(next, node.mapId);
-      next.currentMapId = node.mapId;
+  const runGuardedActionResult = <T,>(
+    operationLabel: string,
+    action: (next: GameState) => T,
+    fallbackOnBlocked: (reason: string) => T
+  ): { result: T; blocked: boolean } => {
+    let result: T | undefined;
+    let blockedReason: string | undefined;
+    applyStateAction(
+      (next) => {
+        result = action(next);
+      },
+      {
+        persist: true,
+        operationLabel,
+        onBlocked: (reason) => {
+          blockedReason = reason;
+        },
+      }
+    );
+    if (blockedReason !== undefined) {
+      return { result: fallbackOnBlocked(blockedReason), blocked: true };
     }
-    const res = investigateExplorationNode(next, nodeId);
-    latestStateRef.current = next;
-    setGameState(next);
-    persistIfFormal(next);
-    showToast(res.message);
+    return {
+      result: result ?? fallbackOnBlocked('当前操作未执行。'),
+      blocked: false,
+    };
+  };
+
+  const handleInvestigateNode = (nodeId: string) => {
+    const res = executeInvestigateNodeTransaction(applyStateAction, nodeId);
+    if (!res.blockedByReadOnly) {
+      showToast(res.message);
+    }
     soundEngine.playClick();
     return res;
   };
@@ -2075,230 +2097,199 @@ export default function App() {
     nodeId: string,
     kind: 'grant_item' | 'complete_dialogue' | 'handin_items'
   ) => {
-    const next = structuredClone(latestStateRef.current);
-    const npc = NPCS[npcId];
-    if (
-      npc &&
-      next.unlockedMaps.includes(npc.mapId) &&
-      next.currentMapId !== npc.mapId &&
-      canTravelVolume12Map(next, npc.mapId).ok
-    ) {
-      stopActivityIfLeavingCombatMap(next, npc.mapId);
-      next.currentMapId = npc.mapId;
+    const res = executeNpcExplorationTransaction(applyStateAction, npcId, nodeId, kind);
+    if (!res.blockedByReadOnly) {
+      showToast(res.message);
     }
-    const res = interactNpcForExploration(next, npcId, nodeId, kind);
-    latestStateRef.current = next;
-    setGameState(next);
-    persistIfFormal(next);
-    showToast(res.message);
     if (res.ok) soundEngine.playBreakthrough();
     else soundEngine.playClick();
     return res;
   };
 
   const handleTalkQuestNpc = (npcId: string, questId: string) => {
-    const next = structuredClone(latestStateRef.current);
-    const npc = NPCS[npcId];
-    if (
-      npc &&
-      next.unlockedMaps.includes(npc.mapId) &&
-      next.currentMapId !== npc.mapId &&
-      canTravelVolume12Map(next, npc.mapId).ok
-    ) {
-      stopActivityIfLeavingCombatMap(next, npc.mapId);
-      next.currentMapId = npc.mapId;
+    const res = executeTalkQuestNpcTransaction(applyStateAction, npcId, questId);
+    if (!res.blockedByReadOnly) {
+      showToast(res.message);
     }
-    const res = interactNpcForQuest(next, npcId, questId);
-    latestStateRef.current = next;
-    setGameState(next);
-    persistIfFormal(next);
-    showToast(res.message);
     if (res.ok) soundEngine.playBreakthrough();
     else soundEngine.playClick();
     return res;
   };
 
   const handleStartTimedExploration = (nodeId: string) => {
-    const next = structuredClone(latestStateRef.current);
-    const node = EXPLORATION_NODE_MAP[nodeId];
-    if (
-      node &&
-      node.requireOnMap &&
-      next.unlockedMaps.includes(node.mapId) &&
-      next.currentMapId !== node.mapId &&
-      isNodePrereqMet(next, node, { ignoreOnMap: true }).ok &&
-      canTravelVolume12Map(next, node.mapId).ok
-    ) {
-      stopActivityIfLeavingCombatMap(next, node.mapId);
-      next.currentMapId = node.mapId;
+    const res = executeStartTimedExplorationTransaction(applyStateAction, nodeId);
+    if (!res.blockedByReadOnly) {
+      showToast(res.message);
     }
-    const res = startTimedExploration(next, nodeId);
-    latestStateRef.current = next;
-    setGameState(next);
-    persistIfFormal(next);
-    showToast(res.message);
     soundEngine.playClick();
     return res;
   };
 
   const handleSubmitPuzzle = (puzzleId: string, selectedIds: string[]) => {
-    const next = structuredClone(latestStateRef.current);
-    const res = submitPuzzleAttempt(next, puzzleId, selectedIds);
-    latestStateRef.current = next;
-    setGameState(next);
-    persistIfFormal(next);
+    const { result: res, blocked } = runGuardedActionResult(
+      '解谜推演',
+      (next) => submitPuzzleAttempt(next, puzzleId, selectedIds),
+      (reason) => ({
+        ok: false,
+        solved: false,
+        stageAdvanced: false,
+        perfectClear: false,
+        message: reason,
+      })
+    );
     if (res.solved) soundEngine.playBreakthrough();
     else soundEngine.playClick();
-    showToast(res.message);
+    if (!blocked) showToast(res.message);
     return res;
   };
 
   const handleRevealPuzzleHint = (puzzleId: string, tier: 1 | 2 | 3) => {
-    const next = structuredClone(latestStateRef.current);
-    const res = revealPuzzleHint(next, puzzleId, tier);
-    latestStateRef.current = next;
-    setGameState(next);
-    persistIfFormal(next);
+    const { result: res } = runGuardedActionResult(
+      '开启谜题提示',
+      (next) => revealPuzzleHint(next, puzzleId, tier),
+      (reason) => ({ ok: false, message: reason })
+    );
     soundEngine.playClick();
     return res;
   };
 
   const handleSecretRealmEncounter = (mapId: string) => {
-    const next = structuredClone(latestStateRef.current);
-    const res = triggerSecretRealmEncounter(next, mapId);
-    latestStateRef.current = next;
-    setGameState(next);
-    persistIfFormal(next);
-    showToast(res.message);
-    soundEngine.playGather();
+    const { result: res, blocked } = runGuardedActionResult(
+      '秘境探索',
+      (next) => triggerSecretRealmEncounter(next, mapId),
+      (reason) => ({ ok: false, title: '全局只读终局态', message: reason, progress: 0 })
+    );
+    if (!blocked) showToast(res.message);
+    if (res.ok) soundEngine.playGather();
+    else soundEngine.playClick();
     return res;
   };
 
   const handleStartAgilityTrial = () => {
-    const next = structuredClone(latestStateRef.current);
-    const res = startKunpengAgilityTrial(next);
-    latestStateRef.current = next;
-    setGameState(next);
-    persistIfFormal(next);
-    showToast(res.message);
+    const { result: res, blocked } = runGuardedActionResult(
+      '鲲鹏身法试炼',
+      (next) => startKunpengAgilityTrial(next),
+      (reason) => ({ ok: false, message: reason })
+    );
+    if (!blocked) showToast(res.message);
     soundEngine.playClick();
     return res;
   };
 
   const handleSubmitAgilityWave = (optionId: string) => {
-    const next = structuredClone(latestStateRef.current);
-    const res = submitKunpengAgilityWave(next, optionId);
-    latestStateRef.current = next;
-    setGameState(next);
-    persistIfFormal(next);
-    showToast(res.message);
+    const { result: res, blocked } = runGuardedActionResult(
+      '提交鲲鹏身法试炼波次',
+      (next) => submitKunpengAgilityWave(next, optionId),
+      (reason) => ({ ok: false, cleared: false, failed: false, message: reason })
+    );
+    if (!blocked) showToast(res.message);
     if (res.cleared) soundEngine.playBreakthrough();
     else soundEngine.playClick();
     return res;
   };
 
   const handleAdvanceKunpengStage = () => {
-    const next = structuredClone(latestStateRef.current);
-    const res = advanceKunpengStage(next);
-    latestStateRef.current = next;
-    setGameState(next);
-    persistIfFormal(next);
-    showToast(res.message);
+    const { result: res, blocked } = runGuardedActionResult(
+      '推进十凶鲲鹏传承',
+      (next) => advanceKunpengStage(next),
+      (reason) => ({ ok: false, message: reason })
+    );
+    if (!blocked) showToast(res.message);
     if (res.ok) soundEngine.playBreakthrough();
     else soundEngine.playClick();
     return res;
   };
 
   const handleEnterVirtualGodRealm = () => {
-    const next = structuredClone(latestStateRef.current);
-    const res = enterVirtualGodRealm(next);
-    latestStateRef.current = next;
-    setGameState(next);
-    persistIfFormal(next);
-    showToast(res.message);
+    const { result: res, blocked } = runGuardedActionResult(
+      '进入虚神界',
+      (next) => enterVirtualGodRealm(next),
+      (reason) => ({ ok: false, message: reason })
+    );
+    if (!blocked) showToast(res.message);
     if (res.ok) soundEngine.playBreakthrough();
     else soundEngine.playClick();
     return res;
   };
 
   const handleRestVirtualGodSpirit = () => {
-    const next = structuredClone(latestStateRef.current);
-    const res = restVirtualGodSpirit(next);
-    latestStateRef.current = next;
-    setGameState(next);
-    persistIfFormal(next);
-    showToast(res.message);
+    const { result: res, blocked } = runGuardedActionResult(
+      '虚神界凝神休整',
+      (next) => restVirtualGodSpirit(next),
+      (reason) => ({ ok: false, message: reason })
+    );
+    if (!blocked) showToast(res.message);
     soundEngine.playClick();
     return res;
   };
 
   const handleRunVirtualGodTrial = (trialId: string, puzzleAnswerId?: string) => {
-    const next = structuredClone(latestStateRef.current);
-    const res = runVirtualGodTrial(next, trialId, { puzzleAnswerId });
-    latestStateRef.current = next;
-    setGameState(next);
-    persistIfFormal(next);
-    showToast(res.message);
+    const { result: res, blocked } = runGuardedActionResult(
+      '挑战虚神界试炼',
+      (next) => runVirtualGodTrial(next, trialId, { puzzleAnswerId }),
+      (reason) => ({ ok: false, won: false, message: reason })
+    );
+    if (!blocked) showToast(res.message);
     if (res.won) soundEngine.playBreakthrough();
     else soundEngine.playClick();
     return res;
   };
 
   const handleChallengeGeniusRival = (rivalId: string) => {
-    const next = structuredClone(latestStateRef.current);
-    const res = challengeGeniusRival(next, rivalId);
-    latestStateRef.current = next;
-    setGameState(next);
-    persistIfFormal(next);
-    showToast(res.message);
+    const { result: res, blocked } = runGuardedActionResult(
+      '挑战虚神界天骄',
+      (next) => challengeGeniusRival(next, rivalId),
+      (reason) => ({ ok: false, won: false, message: reason })
+    );
+    if (!blocked) showToast(res.message);
     if (res.won) soundEngine.playBreakthrough();
     else soundEngine.playClick();
     return res;
   };
 
   const handleLeaveRealmRecord = () => {
-    const next = structuredClone(latestStateRef.current);
-    const res = leaveRealmRecordProjection(next);
-    latestStateRef.current = next;
-    setGameState(next);
-    persistIfFormal(next);
-    showToast(res.message);
+    const { result: res, blocked } = runGuardedActionResult(
+      '留存虚神界境界碑影',
+      (next) => leaveRealmRecordProjection(next),
+      (reason) => ({ ok: false, message: reason })
+    );
+    if (!blocked) showToast(res.message);
     if (res.ok) soundEngine.playBreakthrough();
     else soundEngine.playClick();
     return res;
   };
 
   const handleChallengeRealmRecord = (targetRealmIndex: number) => {
-    const next = structuredClone(latestStateRef.current);
-    const res = challengeRealmRecordProjection(next, targetRealmIndex);
-    latestStateRef.current = next;
-    setGameState(next);
-    persistIfFormal(next);
-    showToast(res.message);
+    const { result: res, blocked } = runGuardedActionResult(
+      '挑战虚神界境界碑影',
+      (next) => challengeRealmRecordProjection(next, targetRealmIndex),
+      (reason) => ({ ok: false, won: false, message: reason })
+    );
+    if (!blocked) showToast(res.message);
     if (res.won) soundEngine.playBreakthrough();
     else soundEngine.playClick();
     return res;
   };
 
   const handleRunKunpengDrill = (styleId: CombatStyleId) => {
-    const next = structuredClone(latestStateRef.current);
-    const res = runKunpengStyleSynergyDrill(next, styleId);
-    latestStateRef.current = next;
-    setGameState(next);
-    persistIfFormal(next);
-    showToast(res.message);
+    const { result: res, blocked } = runGuardedActionResult(
+      '鲲鹏战法协同演练',
+      (next) => runKunpengStyleSynergyDrill(next, styleId),
+      (reason) => ({ ok: false, message: reason })
+    );
+    if (!blocked) showToast(res.message);
     if (res.ok) soundEngine.playBreakthrough();
     else soundEngine.playClick();
     return res;
   };
 
   const handlePurchaseVgrShopItem = (shopItemId: string, targetTalentId?: string) => {
-    const next = structuredClone(latestStateRef.current);
-    const res = purchaseVirtualGodShopItem(next, shopItemId, targetTalentId);
-    latestStateRef.current = next;
-    setGameState(next);
-    persistIfFormal(next);
-    showToast(res.message);
+    const { result: res, blocked } = runGuardedActionResult(
+      '购买虚神界宝阁物品',
+      (next) => purchaseVirtualGodShopItem(next, shopItemId, targetTalentId),
+      (reason) => ({ ok: false, message: reason })
+    );
+    if (!blocked) showToast(res.message);
     if (res.ok) soundEngine.playCraft();
     else soundEngine.playClick();
     return res;
