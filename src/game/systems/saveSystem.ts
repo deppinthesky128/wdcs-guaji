@@ -30,6 +30,7 @@ import { acceptQuest, appendLog, normalizePetsState, syncUnlockedMaps } from './
 import { computeDerivedStats, sanitizePlayerAttributes } from './statsSystem';
 import { cloneTalentsState, createInitialTalentsState } from './talentsSystem';
 import {
+  clonePersistedDaoTree,
   createInitialDaoTreeState,
   ensureDaoTreePresets,
   normalizeDaoTreeState,
@@ -1047,7 +1048,9 @@ function parsePlainSaveJsonDetailed(
           }
         : createInitialCombatBuildState(),
       talents: cloneTalentsState(data.talents as GameState['talents']),
-      daoTree: normalizeDaoTreeState(data.daoTree as GameState['daoTree'], data.realmIndex),
+      ...(Object.prototype.hasOwnProperty.call(data, 'daoTree') && data.daoTree !== undefined
+        ? { daoTree: clonePersistedDaoTree(data.daoTree) }
+        : {}),
       beyondDaoBonuses: {
         ...fallback.beyondDaoBonuses,
         ...(data.beyondDaoBonuses as Partial<GameState['beyondDaoBonuses']>),
@@ -1140,13 +1143,15 @@ function parsePlainSaveJsonDetailed(
     // R3-A/B/C/D: Resolve authoritative V12 bad-ending state BEFORE any progression/derived syncs.
     const v12Authority = ensureV12BadEndingAuthorityNormalized(merged, now);
     if (v12Authority.isGlobalReadOnly) {
-      // Preserve persisted daoTree.totalPoints without recalculating from realmIndex on locked saves.
-      merged.daoTree = normalizeDaoTreeState(
-        data.daoTree as GameState['daoTree'],
-        data.realmIndex,
-        { preservePersistedTotalPoints: true }
-      );
+      // R3-R1: Preserve persisted daoTree verbatim (including missing/legacy shapes)
+      // without recalculating realm points, pruning nodes, or rebuilding presets.
+      if (!Object.prototype.hasOwnProperty.call(data, 'daoTree') || data.daoTree === undefined) {
+        delete merged.daoTree;
+      } else {
+        merged.daoTree = clonePersistedDaoTree(data.daoTree);
+      }
     } else {
+      merged.daoTree = normalizeDaoTreeState(data.daoTree as GameState['daoTree'], data.realmIndex);
       syncUnlockedTitles(merged);
       normalizeModRealmFreezeState(merged);
       migrateGameStateModSchema(merged, now);
