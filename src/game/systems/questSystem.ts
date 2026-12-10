@@ -131,6 +131,9 @@ export function appendLog(
 }
 
 export function grantPlayerXp(state: GameState, amount: number): number {
+  if (!checkGlobalStateMutationAllowed(state, '发放角色经验').allowed) {
+    return 0;
+  }
   if (typeof amount !== 'number' || !Number.isFinite(amount) || amount <= 0) return 0;
   const { nextLevel, nextXp, levelsGained } = computeBatchPlayerLevelUp(
     state.level,
@@ -322,6 +325,9 @@ export function auditMapCompleteQuestReferences(
 }
 
 export function syncUnlockedMaps(state: GameState): void {
+  if (!checkGlobalStateMutationAllowed(state, '同步已解锁地图').allowed) {
+    return;
+  }
   const modActive = isModEnabled(state, 'perfect_zhetian');
   const completedNodes = state.exploration?.completedNodes ?? [];
   const plotFlags = state.lore?.plotFlags ?? [];
@@ -403,6 +409,9 @@ export function syncUnlockedMaps(state: GameState): void {
 }
 
 export function checkAndGrantAchievements(state: GameState): void {
+  if (!checkGlobalStateMutationAllowed(state, '结算成就奖励').allowed) {
+    return;
+  }
   const tryUnlock = (achId: string, cond: boolean) => {
     if (!cond || state.achievements.includes(achId)) return;
     const def = ACHIEVEMENTS.find((a) => a.id === achId);
@@ -427,6 +436,9 @@ export function checkAndGrantAchievements(state: GameState): void {
 }
 
 export function checkAndGrantPets(state: GameState): void {
+  if (!checkGlobalStateMutationAllowed(state, '收服灵兽').allowed) {
+    return;
+  }
   const grantPet = (petId: string, cond: boolean) => {
     if (!cond || state.pets.owned[petId]) return;
     const def = PETS[petId];
@@ -497,6 +509,14 @@ export interface PetCatchUpResult {
  * overflow XP cleanly via batch BigInt binary search. Strictly idempotent; never grants new kill XP.
  */
 export function catchUpOwnedPetsToPlayerLevel(state: GameState): PetCatchUpResult {
+  if (!checkGlobalStateMutationAllowed(state, '灵兽等级追赶').allowed) {
+    return {
+      playerCap: getPlayerPetMaxLevel(state),
+      petsUpdated: 0,
+      totalLevelsGained: 0,
+      details: [],
+    };
+  }
   const playerCap = getPlayerPetMaxLevel(state);
   const owned = state.pets?.owned;
   if (!owned || typeof owned !== 'object') {
@@ -944,6 +964,14 @@ export function grantActivePetXp(
   monsterXpPerKill: number,
   kills = 1
 ): { petId: string | null; xpGained: number; xpGainedBigInt: bigint; levelsGained: number } {
+  if (!checkGlobalStateMutationAllowed(state, '发放灵兽经验').allowed) {
+    return {
+      petId: null,
+      xpGained: 0,
+      xpGainedBigInt: 0n,
+      levelsGained: 0,
+    };
+  }
   const res = grantActivePetXpFromKill(state, null, monsterXpPerKill, kills);
   return {
     petId: res.petId,
@@ -1155,6 +1183,9 @@ export function getAvailableQuests(state: GameState): QuestDefinition[] {
 }
 
 export function autoOfferMainQuests(state: GameState): number {
+  if (!checkGlobalStateMutationAllowed(state, '自动接取主线任务').allowed) {
+    return 0;
+  }
   const nextAvailable = getAvailableQuests(state).filter(
     (q) => q.type === 'main' || q.type === 'breakthrough'
   );
@@ -1172,6 +1203,9 @@ export function acceptQuest(
   questId: string,
   options?: { bypassPrereqs?: boolean }
 ): boolean {
+  if (!checkGlobalStateMutationAllowed(state, '接取任务').allowed) {
+    return false;
+  }
   const def = QUESTS.find((q) => q.id === questId);
   if (!def || state.quests[questId]) return false;
   if (def.modId && !isModEnabled(state, def.modId)) return false;
@@ -1229,6 +1263,14 @@ export function interactNpcForQuest(
   npcId: string,
   questId: string
 ): { ok: boolean; advanced: boolean; message: string; dialogueText?: string } {
+  const writeGate = checkGlobalStateMutationAllowed(state, 'NPC任务交谈');
+  if (!writeGate.allowed) {
+    return {
+      ok: false,
+      advanced: false,
+      message: writeGate.reason ?? '当前存档处于全局只读终局态。',
+    };
+  }
   const npc = NPCS[npcId];
   if (!npc) {
     return { ok: false, advanced: false, message: '目标人物不存在。' };
@@ -1334,6 +1376,9 @@ export function notifyQuestEvent(
     | { type: 'explore'; nodeId: string }
     | { type: 'puzzle'; puzzleId: string }
 ): void {
+  if (!checkGlobalStateMutationAllowed(state, '推进任务事件').allowed) {
+    return;
+  }
   for (const q of QUESTS) {
     if (q.modId && !isModEnabled(state, q.modId)) continue;
     if (event.type === 'talk' && event.questId && q.id !== event.questId) continue;
@@ -1397,6 +1442,9 @@ export function notifyQuestEvent(
 }
 
 export function syncQuestProgress(state: GameState): void {
+  if (!checkGlobalStateMutationAllowed(state, '同步任务进度').allowed) {
+    return;
+  }
   const completedNodes = state.exploration?.completedNodes ?? [];
   const puzzles = state.exploration?.puzzles ?? {};
   for (const q of QUESTS) {
