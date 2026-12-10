@@ -13,11 +13,17 @@ import {
   VOLUME12_R29_MULTIPLIER_CEILINGS,
 } from './data/volume12WorldData';
 import { GameState, ItemRarity, Volume12AncestorVictoryEvent } from './types';
+import {
+  ALL_BOSS_CATEGORIES,
+  getBreakthroughBossSourcesForCategory,
+  recordBossCategoryKill,
+  resolveBossCategory,
+} from './systems/bossCategorySystem';
 import { simulateOfflineMultiPhaseBossEncounter } from './systems/bossPhaseEngine';
 import { toggleModPack } from './systems/characterAppearanceSystem';
 import { startCombatActivity, tickCombat } from './systems/combatSystem';
 import { advanceGame } from './systems/engine';
-import { addItemToInventory } from './systems/inventorySystem';
+import { addItemToInventory, getItemCount } from './systems/inventorySystem';
 import { calculateAndApplyOfflineProgress } from './systems/offlineSystem';
 import { grantPlotFlag } from './systems/plotProgressSystem';
 import { syncUnlockedMaps } from './systems/questSystem';
@@ -44,6 +50,7 @@ import {
   resolveVolume12BossCategory,
   resolveVolume12Ending,
   retreatAltarFinalBattle,
+  sanitizeV12WindowLastTickAt,
   settleV12CorruptionExposure,
   syncVolume12Progress,
   triggerAltarFinalBattle,
@@ -162,16 +169,23 @@ function createV12ReadyActor(name = 'Batch4B测试角色', now = 1_700_000_000_0
 }
 
 describe('Stage XII-BATCH4-B: Ten Ancestors Multi-Phase, Plateau Consciousness & XII-24 Source-Break Window', () => {
-  it('B4B-01: All Ten Ancestors carry explicit v12_ancestor category and differentiated 3-phase configs', () => {
+  it('B4B-01: All Ten Ancestors carry explicit v12_ancestor category, exclude old Jidao/spark leaks, and define 3 phases', () => {
     const phaseNameSets: string[] = [];
     const skillIds = new Set<string>();
 
     for (const ancestorId of VOLUME12_ANCESTOR_BOSS_IDS) {
       const mob = VOLUME12_MONSTERS[ancestorId];
       assert.ok(mob, `${ancestorId} missing from VOLUME12_MONSTERS`);
-      assert.equal(mob.bossCategory, 'jidao', `${ancestorId} retains jidao marrow category`);
+      assert.equal(mob.bossCategory, undefined, `${ancestorId} must NOT define old bossCategory`);
+      assert.equal(mob.excludeFromBossCategory, true, `${ancestorId} must exclude legacy boss category`);
+      assert.equal(resolveBossCategory(mob), undefined, `${ancestorId} must resolve undefined in old bossCategorySystem`);
       assert.equal(mob.v12BossCategory, VOLUME12_ANCESTOR_BOSS_CATEGORY);
       assert.equal(resolveVolume12BossCategory(mob), 'v12_ancestor');
+      assert.equal(
+        (mob.drops ?? []).some((d) => d.itemId === 'mat_beyond_jidao_spark'),
+        false,
+        `${ancestorId} must NOT drop mat_beyond_jidao_spark`
+      );
       assert.ok(Array.isArray(mob.phases) && mob.phases.length === 3, `${ancestorId} needs 3 phases`);
 
       const [p1, p2, p3] = mob.phases!;
@@ -473,7 +487,7 @@ describe('Stage XII-BATCH4-B: Ten Ancestors Multi-Phase, Plateau Consciousness &
     assert.ok(state.currentHp < hpBeforeClose && state.currentHp >= 1);
     assert.equal(state.volume12!.altarFinalBattle.interferenceBlocked, false);
     assert.equal(state.volume12!.altarFinalBattle.windowCloseCounterCount, 1);
-    assert.ok((state.volume12!.altarFinalBattle.windowReopenCooldownSec ?? 0) >= 5);
+    assert.equal(state.volume12!.altarFinalBattle.windowReopenCooldownSec, 1);
     assert.equal(state.volume12!.altarFinalBattle.nodesRemaining[0], false);
     assert.equal(state.volume12!.altarFinalBattle.nodeHp[0], 0);
     assert.equal(
@@ -513,12 +527,12 @@ describe('Stage XII-BATCH4-B: Ten Ancestors Multi-Phase, Plateau Consciousness &
     const openFail = reopenAltarBreakWindowWithSageResonance(state, 1_700_000_011_000);
     assert.equal(openFail.ok, false);
 
-    advanceAltarBreakWindow(state, 40, { now: 1_700_000_050_000 });
-    const cdFail = reopenAltarBreakWindowWithSageResonance(state, 1_700_000_051_000);
+    advanceAltarBreakWindow(state, 37, { now: 1_700_000_047_000 });
+    const cdFail = reopenAltarBreakWindowWithSageResonance(state, 1_700_000_048_000);
     assert.equal(cdFail.ok, false);
     assert.ok(cdFail.message.includes('冷却'));
 
-    advanceAltarBreakWindow(state, 6, { now: 1_700_000_057_000 });
+    advanceAltarBreakWindow(state, 4, { now: 1_700_000_052_000 });
     const r1 = reopenAltarBreakWindowWithSageResonance(state, 1_700_000_058_000, { eventId: 'sage_reopen_1' });
     assert.equal(r1.ok, true);
     assert.equal(r1.windowSec, V12_ALTAR_SAGE_REOPEN_WINDOW_SEC);
@@ -776,5 +790,272 @@ describe('Stage XII-BATCH4-B: Ten Ancestors Multi-Phase, Plateau Consciousness &
     assert.equal(state.ultimateAncientLand!.aboveHeavensSealed, true);
     assert.equal(state.ultimateAncientLand!.ultimateCoreDeepSealed, true);
     assert.equal(state.ultimateAncientLand!.playerReplacesShiHaoFinalBattle, false);
+  });
+
+  it('B4B-FIX01: Ten Ancestors online/offline kills produce V12 credentials without old Jidao kills, breakthrough counts, marrow, or sparks', () => {
+    const state = createV12ReadyActor('FIX01十祖隔离');
+    state.inventory = [];
+    state.bossCategoryKills = {
+      zhenxian: 0,
+      jinxian: 0,
+      taiyi: 0,
+      daluo: 0,
+      xianzun: 0,
+      xianwang: 0,
+      quasidi: 0,
+      xiandi: 0,
+      jidao: 0,
+      beyond_jidao: 0,
+    };
+
+    const jidaoSources = getBreakthroughBossSourcesForCategory(state, 'jidao');
+    for (const aid of VOLUME12_ANCESTOR_BOSS_IDS) {
+      assert.equal(
+        jidaoSources.some((src) => src.bossId === aid),
+        false,
+        `${aid} must not appear in Jidao breakthrough sources`
+      );
+      assert.equal(recordBossCategoryKill(state, VOLUME12_MONSTERS[aid]), undefined);
+    }
+    for (const cat of ALL_BOSS_CATEGORIES) {
+      assert.equal(state.bossCategoryKills![cat], 0);
+    }
+
+    // Online kill of ancestor #01 and #10 through real combatSystem reward pipeline
+    for (const aid of ['v12_boss_ancestor_01_gaoyang', 'v12_boss_ancestor_10_kuihuang'] as const) {
+      state.defeatedBosses = state.defeatedBosses.filter((id) => id !== aid);
+      delete state.bossRespawns[aid];
+      state.v12AncestorVictoryEvents = (state.v12AncestorVictoryEvents ?? []).filter(
+        (ev) => ev.ancestorId !== aid
+      );
+      state.currentMapId = 'xii_m23_ten_ancestor_oblivion_hall';
+      assert.equal(
+        startCombatActivity(state, 'xii_m23_ten_ancestor_oblivion_hall', aid, false, 1_700_000_020_000).ok,
+        true
+      );
+      let killed = false;
+      for (let i = 0; i < 400; i += 1) {
+        if (tickCombat(state, 0.5, () => 0.1, 1_700_000_020_000 + (i + 1) * 500).killed) {
+          killed = true;
+          break;
+        }
+      }
+      assert.equal(killed, true);
+      assert.equal(
+        state.v12AncestorVictoryEvents!.some((ev) => ev.ancestorId === aid),
+        true
+      );
+    }
+
+    // Offline kill of ancestor #02
+    const offAid = 'v12_boss_ancestor_02_cangyuan';
+    state.defeatedBosses = state.defeatedBosses.filter((id) => id !== offAid);
+    delete state.bossRespawns[offAid];
+    state.v12AncestorVictoryEvents = (state.v12AncestorVictoryEvents ?? []).filter(
+      (ev) => ev.ancestorId !== offAid
+    );
+    assert.equal(
+      startCombatActivity(state, 'xii_m23_ten_ancestor_oblivion_hall', offAid, false, 1_700_000_100_000).ok,
+      true
+    );
+    calculateAndApplyOfflineProgress(state, 180, { now: 1_700_000_280_000 });
+    assert.equal(
+      state.v12AncestorVictoryEvents!.some((ev) => ev.ancestorId === offAid),
+      true
+    );
+
+    assert.equal(state.bossCategoryKills!.jidao, 0, 'Ten Ancestors never increment Jidao kills');
+    assert.equal(state.bossCategoryKills!.xiandi, 0, 'Ten Ancestors never fallback to Xiandi kills');
+    assert.equal(getItemCount(state, 'mat_beyond_jidao_spark'), 0, 'No old spark dropped');
+    assert.equal(getItemCount(state, 'mat_boss_jidao_marrow'), 0, 'No old Jidao marrow dropped');
+  });
+
+  it('B4B-FIX02: Window close accurately consumes post-close cooldown and matches continuous advanceGame/tickCombat online vs offline', () => {
+    const setupScenario = (winSec: number, cdSec: number, nowBase = 1_700_000_010_000): GameState => {
+      const s = createV12ReadyActor('FIX02冷却时空', nowBase);
+      s.currentMapId = VOLUME12_ALTAR_FINAL_MAP_ID;
+      s.lastSavedAt = nowBase;
+      assert.equal(triggerAltarFinalBattle(s, 'force', nowBase).ok, true);
+      assert.equal(attackAltarSourceNode(s, 0, 1.0e32, nowBase + 500).nodeDestroyed, true);
+      s.volume12!.altarFinalBattle.sourceBreakWindowSec = winSec;
+      s.volume12!.altarFinalBattle.windowReopenCooldownSec = cdSec;
+      s.volume12!.altarFinalBattle.windowLastTickAt = nowBase + 1000;
+      s.lastSavedAt = nowBase + 1000;
+      return s;
+    };
+
+    // Case A: window 5s, cooldown 0s, offline +12s -> 5s close (cd->5s) + 7s remaining (cd->0s)
+    const caseA = setupScenario(5, 0);
+    calculateAndApplyOfflineProgress(caseA, 12, {
+      now: 1_700_000_023_000,
+      windowStartAt: 1_700_000_011_000,
+    });
+    assert.equal(caseA.volume12!.altarFinalBattle.sourceBreakWindowSec, 0);
+    assert.equal(caseA.volume12!.altarFinalBattle.windowReopenCooldownSec, 0);
+    assert.equal(caseA.volume12!.altarFinalBattle.windowCloseCounterCount, 1);
+
+    // Case B: window 5s, cooldown 0s, offline +7s? (<10s skipped if elapsed<10 unless simulated/explicit check — use offline 10s? Wait test 7s via windowStartAt! Oh offlineSystem line 149 rejects unconsumedMs < 10_000! Wait let's check!)
+    // Verify exact 7s post-close cooldown = 3s via advanceAltarBreakWindow AND advanceGame continuous frames AND test 10s offline case too:
+    const caseBWin = setupScenario(5, 0);
+    const resB = advanceAltarBreakWindow(caseBWin, 7, { now: 1_700_000_018_000 });
+    assert.equal(resB.windowClosedThisTick, true);
+    assert.equal(caseBWin.volume12!.altarFinalBattle.sourceBreakWindowSec, 0);
+    assert.equal(caseBWin.volume12!.altarFinalBattle.windowReopenCooldownSec, 3);
+
+    // Also test offline >= 10s where post-close cooldown is partially consumed (window 8s, cd 0s, offline 10s -> 8s close -> 2s post-close -> cd=3s!)
+    const caseBOffline = setupScenario(8, 0);
+    calculateAndApplyOfflineProgress(caseBOffline, 10, {
+      now: 1_700_000_021_000,
+      windowStartAt: 1_700_000_011_000,
+    });
+    assert.equal(caseBOffline.volume12!.altarFinalBattle.sourceBreakWindowSec, 0);
+    assert.equal(caseBOffline.volume12!.altarFinalBattle.windowReopenCooldownSec, 3);
+    assert.equal(caseBOffline.volume12!.altarFinalBattle.windowCloseCounterCount, 1);
+
+    // Case C: window 5s, advance 3s -> window 2s, cooldown 0s, no close countermeasure
+    const caseC = setupScenario(5, 0);
+    const resC = advanceAltarBreakWindow(caseC, 3, { now: 1_700_000_014_000 });
+    assert.equal(resC.windowClosedThisTick, false);
+    assert.equal(caseC.volume12!.altarFinalBattle.sourceBreakWindowSec, 2);
+    assert.equal(caseC.volume12!.altarFinalBattle.windowReopenCooldownSec, 0);
+    assert.equal(caseC.volume12!.altarFinalBattle.windowCloseCounterCount, 0);
+
+    // Case D: window already 0, cooldown 4s -> advance 2s -> cooldown 2s
+    const caseD = setupScenario(0, 4);
+    const resD = advanceAltarBreakWindow(caseD, 2, { now: 1_700_000_013_000 });
+    assert.equal(resD.windowClosedThisTick, false);
+    assert.equal(caseD.volume12!.altarFinalBattle.sourceBreakWindowSec, 0);
+    assert.equal(caseD.volume12!.altarFinalBattle.windowReopenCooldownSec, 2);
+
+    // Case E: TRUE continuous advanceGame (via tickCombat respawn-wait in XII-24) vs single-shot offline progress over 11s (window 8s -> close at 8s, cd 5->2s)
+    const nowBase = 1_700_000_010_000;
+    const onlineState = setupScenario(8, 0, nowBase);
+    const offlineState = setupScenario(8, 0, nowBase);
+    for (const s of [onlineState, offlineState]) {
+      s.activity = {
+        type: 'combat',
+        mapId: VOLUME12_ALTAR_FINAL_MAP_ID,
+        monsterId: 'v12_boss_plateau_consciousness',
+        targetTier: 'boss',
+        autoContinue: false,
+      };
+      s.combat.activeMonsterId = 'v12_boss_plateau_consciousness';
+      s.combat.respawnTimer = 60; // In active XII-24 combat state awaiting respawn (routes advanceGame -> tickCombat cleanly)
+    }
+
+    // Online: 22 x 0.5s continuous engine ticks = 11.0s
+    for (let i = 0; i < 22; i += 1) {
+      advanceGame(onlineState, 0.5, {
+        now: nowBase + 1000 + (i + 1) * 500,
+        timeMode: 'simulated',
+        rng: () => 0.5,
+      });
+    }
+    // Offline: single 11.0s settlement
+    calculateAndApplyOfflineProgress(offlineState, 11, {
+      now: nowBase + 12_000,
+      windowStartAt: nowBase + 1000,
+    });
+
+    assert.equal(
+      offlineState.volume12!.altarFinalBattle.sourceBreakWindowSec,
+      onlineState.volume12!.altarFinalBattle.sourceBreakWindowSec
+    );
+    assert.equal(
+      onlineState.volume12!.altarFinalBattle.windowReopenCooldownSec,
+      2,
+      `ON=${JSON.stringify(onlineState.volume12!.altarFinalBattle)} act=${onlineState.activity.type}`
+    );
+    assert.equal(
+      offlineState.volume12!.altarFinalBattle.windowReopenCooldownSec,
+      onlineState.volume12!.altarFinalBattle.windowReopenCooldownSec
+    );
+    assert.equal(
+      offlineState.volume12!.altarFinalBattle.windowCloseCounterCount,
+      onlineState.volume12!.altarFinalBattle.windowCloseCounterCount
+    );
+    assert.equal(
+      offlineState.volume12!.altarFinalBattle.interferenceBlocked,
+      onlineState.volume12!.altarFinalBattle.interferenceBlocked
+    );
+    assert.deepEqual(
+      offlineState.volume12!.altarFinalBattle.nodesRemaining,
+      onlineState.volume12!.altarFinalBattle.nodesRemaining
+    );
+    assert.deepEqual(
+      offlineState.volume12!.altarFinalBattle.nodeHp,
+      onlineState.volume12!.altarFinalBattle.nodeHp
+    );
+    assert.equal(offlineState.currentHp, onlineState.currentHp);
+  });
+
+  it('B4B-FIX03: Future or corrupted windowLastTickAt cannot freeze offline countdown or trigger duplicate closes', () => {
+    const startNow = 1_700_000_000_000;
+    const settlementNow = startNow + 15_000;
+
+    // Static sanitizer checks for NaN, Infinity, <=0, non-number, huge finite & future bounds
+    assert.equal(sanitizeV12WindowLastTickAt(Number.NaN, { now: settlementNow }), null);
+    assert.equal(sanitizeV12WindowLastTickAt(Number.POSITIVE_INFINITY, { now: settlementNow }), null);
+    assert.equal(sanitizeV12WindowLastTickAt(-100, { now: settlementNow }), null);
+    assert.equal(sanitizeV12WindowLastTickAt('1700000000000', { now: settlementNow }), null);
+    assert.equal(sanitizeV12WindowLastTickAt(9e15, { now: settlementNow }), null);
+    assert.equal(sanitizeV12WindowLastTickAt(settlementNow + 3_600_000, { now: settlementNow }), null);
+    assert.equal(sanitizeV12WindowLastTickAt(settlementNow + 86_400_000, { now: settlementNow }), null);
+    assert.equal(
+      sanitizeV12WindowLastTickAt(settlementNow + 1000, { now: settlementNow, strictNowCeiling: true }),
+      null
+    );
+    assert.equal(sanitizeV12WindowLastTickAt(startNow, { now: settlementNow, strictNowCeiling: true }), startNow);
+
+    // Offline settlement with tampered future windowLastTickAt (+1h, +24h, huge finite) MUST NOT freeze window
+    for (const tamperedTs of [
+      settlementNow + 3_600_000,
+      settlementNow + 86_400_000,
+      9e15,
+      Number.NaN,
+      Number.POSITIVE_INFINITY,
+      -500,
+    ]) {
+      const s = createV12ReadyActor('FIX03未来水位线', startNow);
+      s.currentMapId = VOLUME12_ALTAR_FINAL_MAP_ID;
+      s.lastSavedAt = startNow;
+      assert.equal(triggerAltarFinalBattle(s, 'force', startNow).ok, true);
+      s.volume12!.altarFinalBattle.sourceBreakWindowSec = 5;
+      s.volume12!.altarFinalBattle.windowLastTickAt = tamperedTs as unknown as number;
+
+      // Also test save roundtrip heals tampered future timestamp to null without masking elapsed duration
+      if (Number.isFinite(tamperedTs) && (tamperedTs as number) > 0) {
+        const parsed = parseSaveJson(serializeGameStateToJson(s), startNow)!;
+        assert.equal(parsed.volume12!.altarFinalBattle.windowLastTickAt, null);
+      }
+
+      calculateAndApplyOfflineProgress(s, 15, {
+        now: settlementNow,
+        windowStartAt: startNow,
+      });
+      assert.equal(
+        s.volume12!.altarFinalBattle.sourceBreakWindowSec,
+        0,
+        `Future/corrupt watermark ${String(tamperedTs)} must not freeze window`
+      );
+      assert.equal(s.volume12!.altarFinalBattle.windowCloseCounterCount, 1);
+      assert.equal(s.volume12!.altarFinalBattle.windowReopenCooldownSec, 0);
+      assert.equal(s.volume12!.altarFinalBattle.windowLastTickAt, settlementNow);
+
+      // Replay with exact same settlementNow remains strictly idempotent
+      calculateAndApplyOfflineProgress(s, 15, {
+        now: settlementNow,
+        windowStartAt: startNow,
+      });
+      assert.equal(s.volume12!.altarFinalBattle.windowCloseCounterCount, 1);
+    }
+
+    // Valid historical timestamp survives save roundtrip cleanly
+    const validState = createV12ReadyActor('FIX03合法历史水位线', startNow);
+    validState.currentMapId = VOLUME12_ALTAR_FINAL_MAP_ID;
+    assert.equal(triggerAltarFinalBattle(validState, 'force', startNow).ok, true);
+    advanceAltarBreakWindow(validState, 2, { now: startNow + 2000 });
+    const reloaded = parseSaveJson(serializeGameStateToJson(validState), settlementNow)!;
+    assert.equal(reloaded.volume12!.altarFinalBattle.windowLastTickAt, startNow + 2000);
   });
 });

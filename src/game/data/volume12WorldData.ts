@@ -3196,7 +3196,7 @@ export const VOLUME12_MONSTERS: Record<string, MonsterDefinition> = {
     ignoreDodgeRate: 0.65,
     critDmgReduction: 0.65,
     respawnSec: 3600,
-    bossCategory: 'jidao',
+    excludeFromBossCategory: true,
     v12BossCategory: 'v12_ancestor',
     bossRealmLabel: '祭道境·第一席',
     v12MechanismTag: '灰阳焚道：未斩断祭坛复活锁链前击杀仍可依灰雾重聚',
@@ -3204,7 +3204,7 @@ export const VOLUME12_MONSTERS: Record<string, MonsterDefinition> = {
     xpReward: 5e22,
     cultivationReward: 1e24,
     copperReward: [500000000, 750000000],
-    drops: [{ itemId: 'mat_beyond_jidao_spark', chance: 0.9, minQty: 2, maxQty: 4 }],
+    drops: [],
     phases: [
       {
         phaseIndex: 1,
@@ -3280,7 +3280,7 @@ export const VOLUME12_MONSTERS: Record<string, MonsterDefinition> = {
     ignoreDodgeRate: 0.65,
     critDmgReduction: 0.65,
     respawnSec: 3600,
-    bossCategory: 'jidao',
+    excludeFromBossCategory: true,
     v12BossCategory: 'v12_ancestor',
     bossRealmLabel: '祭道境·第二席',
     v12MechanismTag: '渊潮吞灵：周期吸收灵力转化为渊潮护盾',
@@ -3288,7 +3288,7 @@ export const VOLUME12_MONSTERS: Record<string, MonsterDefinition> = {
     xpReward: 6e22,
     cultivationReward: 1.2e24,
     copperReward: [520000000, 780000000],
-    drops: [{ itemId: 'mat_beyond_jidao_spark', chance: 0.9, minQty: 2, maxQty: 4 }],
+    drops: [],
     phases: [
       {
         phaseIndex: 1,
@@ -3361,7 +3361,7 @@ export const VOLUME12_MONSTERS: Record<string, MonsterDefinition> = {
     ignoreDodgeRate: 0.66,
     critDmgReduction: 0.66,
     respawnSec: 3600,
-    bossCategory: 'jidao',
+    excludeFromBossCategory: true,
     v12BossCategory: 'v12_ancestor',
     bossRealmLabel: '祭道境·第三席',
     v12MechanismTag: '墨域改则：短暂反转暴击与闪避效益',
@@ -3369,7 +3369,7 @@ export const VOLUME12_MONSTERS: Record<string, MonsterDefinition> = {
     xpReward: 7e22,
     cultivationReward: 1.4e24,
     copperReward: [550000000, 820000000],
-    drops: [{ itemId: 'mat_beyond_jidao_spark', chance: 0.9, minQty: 2, maxQty: 4 }],
+    drops: [],
     phases: [
       {
         phaseIndex: 1,
@@ -3443,7 +3443,7 @@ export const VOLUME12_MONSTERS: Record<string, MonsterDefinition> = {
     ignoreDodgeRate: 0.66,
     critDmgReduction: 0.66,
     respawnSec: 3600,
-    bossCategory: 'jidao',
+    excludeFromBossCategory: true,
     v12BossCategory: 'v12_ancestor',
     bossRealmLabel: '祭道境·第四席',
     v12MechanismTag: '烬火叠爆：灰烬受骨灰本源牵引蓄势反扑',
@@ -3451,7 +3451,7 @@ export const VOLUME12_MONSTERS: Record<string, MonsterDefinition> = {
     xpReward: 8e22,
     cultivationReward: 1.6e24,
     copperReward: [580000000, 850000000],
-    drops: [{ itemId: 'mat_beyond_jidao_spark', chance: 0.9, minQty: 2, maxQty: 4 }],
+    drops: [],
     phases: [
       {
         phaseIndex: 1,
@@ -3523,7 +3523,7 @@ export const VOLUME12_MONSTERS: Record<string, MonsterDefinition> = {
     ignoreDodgeRate: 0.66,
     critDmgReduction: 0.66,
     respawnSec: 3600,
-    bossCategory: 'jidao',
+    excludeFromBossCategory: true,
     v12BossCategory: 'v12_ancestor',
     bossRealmLabel: '祭道境·第五席',
     v12MechanismTag: '幽影分身：召唤幽影替命分摊伤害',
@@ -3531,7 +3531,7 @@ export const VOLUME12_MONSTERS: Record<string, MonsterDefinition> = {
     xpReward: 9e22,
     cultivationReward: 1.8e24,
     copperReward: [600000000, 900000000],
-    drops: [{ itemId: 'mat_beyond_jidao_spark', chance: 0.9, minQty: 3, maxQty: 5 }],
+    drops: [],
     phases: [
       {
         phaseIndex: 1,
@@ -3605,7 +3605,7 @@ export const VOLUME12_MONSTERS: Record<string, MonsterDefinition> = {
     ignoreDodgeRate: 0.67,
     critDmgReduction: 0.67,
     respawnSec: 3600,
-    bossCategory: 'jidao',
+    excludeFromBossCategory: true,
     v12BossCategory: 'v12_ancestor',
     bossRealmLabel: '祭道境·第六席',
     v12MechanismTag: '殇鸣削防：高频祭道音浪削弱护御与回复',
@@ -3613,7 +3613,7 @@ export const VOLUME12_MONSTERS: Record<string, MonsterDefinition> = {
     xpReward: 1e23,
     cultivationReward: 2e24,
     copperReward: [640000000, 940000000],
-    drops: [{ itemId: 'mat_beyond_jidao_spark', chance: 0.9, minQty: 3, maxQty: 5 }],
+    drops: [],
     phases: [
       {
         phaseIndex: 1,
@@ -3685,7 +3685,7 @@ export const VOLUME12_MONSTERS: Record<string, MonsterDefinition> = {
     ignoreDodgeRate: 0.67,
     critDmgReduction: 0.67,
     respawnSec: 3600,
-    bossCategory: 'jidao',
+    excludeFromBossCategory: true,
     v12BossCategory: 'v12_ancestor',
     bossRealmLabel: '祭道境·第七席',
     v12MechanismTag: '冥衍推演：每 20s 适应高输出道法获得局部抗性',
@@ -3693,7 +3693,7 @@ export const VOLUME12_MONSTERS: Record<string, MonsterDefinition> = {
     xpReward: 1.1e23,
     cultivationReward: 2.2e24,
     copperReward: [680000000, 960000000],
-    drops: [{ itemId: 'mat_beyond_jidao_spark', chance: 0.9, minQty: 3, maxQty: 5 }],
+    drops: [],
     phases: [
       {
         phaseIndex: 1,
@@ -3767,7 +3767,7 @@ export const VOLUME12_MONSTERS: Record<string, MonsterDefinition> = {
     ignoreDodgeRate: 0.68,
     critDmgReduction: 0.67,
     respawnSec: 3600,
-    bossCategory: 'jidao',
+    excludeFromBossCategory: true,
     v12BossCategory: 'v12_ancestor',
     bossRealmLabel: '祭道境·第八席',
     v12MechanismTag: '厄运诅咒：周期施加减益，依托厄茧破茧重生',
@@ -3775,7 +3775,7 @@ export const VOLUME12_MONSTERS: Record<string, MonsterDefinition> = {
     xpReward: 1.2e23,
     cultivationReward: 2.4e24,
     copperReward: [700000000, 980000000],
-    drops: [{ itemId: 'mat_beyond_jidao_spark', chance: 0.95, minQty: 4, maxQty: 6 }],
+    drops: [],
     phases: [
       {
         phaseIndex: 1,
@@ -3850,7 +3850,7 @@ export const VOLUME12_MONSTERS: Record<string, MonsterDefinition> = {
     ignoreDodgeRate: 0.68,
     critDmgReduction: 0.68,
     respawnSec: 3600,
-    bossCategory: 'jidao',
+    excludeFromBossCategory: true,
     v12BossCategory: 'v12_ancestor',
     bossRealmLabel: '祭道境·第九席',
     v12MechanismTag: '万寂领域：周期展开寂灭域降速抑疗',
@@ -3858,7 +3858,7 @@ export const VOLUME12_MONSTERS: Record<string, MonsterDefinition> = {
     xpReward: 1.4e23,
     cultivationReward: 2.6e24,
     copperReward: [750000000, 990000000],
-    drops: [{ itemId: 'mat_beyond_jidao_spark', chance: 0.95, minQty: 4, maxQty: 6 }],
+    drops: [],
     phases: [
       {
         phaseIndex: 1,
@@ -3935,7 +3935,7 @@ export const VOLUME12_MONSTERS: Record<string, MonsterDefinition> = {
     critDmgReduction: 0.68,
     v11HardMaxHitPct: 0.04,
     respawnSec: 3600,
-    bossCategory: 'jidao',
+    excludeFromBossCategory: true,
     v12BossCategory: 'v12_ancestor',
     bossRealmLabel: '祭道境·第十席压轴',
     v12MechanismTag: '荒古原初震荡（4% 单击上限）：须至 XII-24 击碎本源彻底终结',
@@ -3944,7 +3944,6 @@ export const VOLUME12_MONSTERS: Record<string, MonsterDefinition> = {
     cultivationReward: 3.2e24,
     copperReward: [800000000, 999999999],
     drops: [
-      { itemId: 'mat_beyond_jidao_spark', chance: 1.0, minQty: 5, maxQty: 8 },
       { itemId: 'eq_v12_t3_ancestor_crown_armor', chance: 0.35, minQty: 1, maxQty: 1 },
     ],
     phases: [

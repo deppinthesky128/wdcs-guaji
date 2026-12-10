@@ -106,6 +106,40 @@ export const V12_ALTAR_SAGE_REOPEN_MAX_USES = 2;
 export const V12_ALTAR_SAGE_REOPEN_COOLDOWN_SEC = 12;
 export const V12_ALTAR_CLOSE_COOLDOWN_FLOOR_SEC = 5;
 export const V12_BAD_ENDING_FUTURE_CLOCK_SKEW_MS = 300_000;
+export const V12_WINDOW_MAX_CREDIBLE_CLOCK_MS = 4_102_444_800_000;
+
+/**
+ * 校验并归一化 XII-24 破源窗口水位线时间戳：
+ * - 拒绝 NaN、Infinity、<= 0 及超出 2100-01-01 的极大未来时间戳；
+ * - 严格或按可信偏斜校验其不超过当前结算/读档时间上限；
+ * - 非法或未来时间戳统一归零为 null（绝不覆盖成当前 now 以防掩盖已逝窗口时间）。
+ */
+export function sanitizeV12WindowLastTickAt(
+  rawTs: unknown,
+  options?: {
+    now?: number | null;
+    strictNowCeiling?: boolean;
+  }
+): number | null {
+  if (
+    typeof rawTs !== 'number' ||
+    !Number.isFinite(rawTs) ||
+    rawTs <= 0 ||
+    rawTs > V12_WINDOW_MAX_CREDIBLE_CLOCK_MS
+  ) {
+    return null;
+  }
+  const skewAllowance = options?.strictNowCeiling ? 0 : V12_BAD_ENDING_FUTURE_CLOCK_SKEW_MS;
+  if (
+    typeof options?.now === 'number' &&
+    Number.isFinite(options.now) &&
+    options.now > 0 &&
+    rawTs > options.now + skewAllowance
+  ) {
+    return null;
+  }
+  return rawTs;
+}
 
 export const V12_BAD_ENDING_EVIDENCE_KINDS = [
   'online_corruption_100',
@@ -1238,7 +1272,7 @@ function sanitizeV12AltarAndAncestors(
   rawTracker: Readonly<Record<string, Partial<Volume12AncestorRecord>>> | undefined,
   evidence?: Pick<
     Volume12AnlanEvidenceContext,
-    'plotFlags' | 'defeatedBosses' | 'codexMonsterKills' | 'ancestorVictoryEvents' | 'hasExplicitAncestorVictoryEvents'
+    'now' | 'plotFlags' | 'defeatedBosses' | 'codexMonsterKills' | 'ancestorVictoryEvents' | 'hasExplicitAncestorVictoryEvents'
   >
 ): {
   altarFinalBattle: Volume12State['altarFinalBattle'];
@@ -1293,12 +1327,9 @@ function sanitizeV12AltarAndAncestors(
   const windowReopenCooldownSec = Number.isFinite(rawCooldownVal)
     ? Math.min(V12_ALTAR_SAGE_REOPEN_COOLDOWN_SEC, Math.max(0, rawCooldownVal))
     : 0;
-  const windowLastTickAt =
-    typeof rawBattle?.windowLastTickAt === 'number' &&
-    Number.isFinite(rawBattle.windowLastTickAt) &&
-    rawBattle.windowLastTickAt > 0
-      ? rawBattle.windowLastTickAt
-      : null;
+  const windowLastTickAt = sanitizeV12WindowLastTickAt(rawBattle?.windowLastTickAt, {
+    now: evidence?.now,
+  });
   const rawCloseCount = Number(rawBattle?.windowCloseCounterCount);
   const windowCloseCounterCount = Number.isFinite(rawCloseCount)
     ? Math.max(0, Math.floor(rawCloseCount))
@@ -3937,6 +3968,7 @@ export function reconcileV12AuthorityProgress(
 
   // Sanitize altarFinalBattle & ancestorsTracker consistently against world/combat evidence
   const sanitizedEndgame = sanitizeV12AltarAndAncestors(v12.altarFinalBattle, v12.ancestorsTracker, {
+    now: effectiveNow,
     plotFlags: evInput.plotFlags,
     defeatedBosses: evInput.defeatedBosses,
     codexMonsterKills: evInput.codexMonsterKills,
@@ -5974,24 +6006,40 @@ export function advanceAltarBreakWindow(
       ? Math.max(0, battle.windowReopenCooldownSec)
       : 0;
 
-  const nextWindowSec = Math.max(0, Number((prevWindowSec - safeDt).toFixed(4)));
-  const nextCooldownSec = Math.max(0, Number((prevCooldownSec - safeDt).toFixed(4)));
+  let nextWindowSec = prevWindowSec;
+  let nextCooldownSec = prevCooldownSec;
+  let windowClosedThisTick = false;
+
+  if (prevWindowSec > 0) {
+    const rawNextWindow = prevWindowSec - safeDt;
+    const roundedNextWindow = rawNextWindow <= 1e-6 ? 0 : Number(rawNextWindow.toFixed(4));
+    if (roundedNextWindow <= 0) {
+      const timeUntilClose = prevWindowSec;
+      const postCloseDt = Math.max(0, Number((safeDt - timeUntilClose).toFixed(4)));
+      const cooldownAtClose = Math.max(0, Number((prevCooldownSec - timeUntilClose).toFixed(4)));
+      const cooldownAfterCloseFloor = Math.max(cooldownAtClose, V12_ALTAR_CLOSE_COOLDOWN_FLOOR_SEC);
+      nextWindowSec = 0;
+      nextCooldownSec = Math.max(0, Number((cooldownAfterCloseFloor - postCloseDt).toFixed(4)));
+      windowClosedThisTick = true;
+    } else {
+      nextWindowSec = roundedNextWindow;
+      nextCooldownSec = Math.max(0, Number((prevCooldownSec - safeDt).toFixed(4)));
+    }
+  } else {
+    nextWindowSec = 0;
+    nextCooldownSec = Math.max(0, Number((prevCooldownSec - safeDt).toFixed(4)));
+  }
 
   battle.sourceBreakWindowSec = nextWindowSec;
   battle.windowReopenCooldownSec = nextCooldownSec;
   battle.windowLastTickAt = effectiveNow;
 
-  const windowClosedThisTick = prevWindowSec > 0 && nextWindowSec <= 0;
   let counterDamage = 0;
   let nodesRecoveredCount = 0;
 
   if (windowClosedThisTick) {
     battle.windowCloseCounterCount = Math.max(0, Math.floor(Number(battle.windowCloseCounterCount) || 0)) + 1;
     battle.interferenceBlocked = false;
-    battle.windowReopenCooldownSec = Math.max(
-      battle.windowReopenCooldownSec,
-      V12_ALTAR_CLOSE_COOLDOWN_FLOOR_SEC
-    );
 
     // 未毁节点修复 +10%（绝不复活已毁节点）
     for (let i = 0; i < 4; i += 1) {

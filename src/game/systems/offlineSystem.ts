@@ -91,6 +91,7 @@ import {
   isV12Map,
   isValidNowTimestamp,
   recordV12CombatVictory,
+  sanitizeV12WindowLastTickAt,
   settleV12CorruptionExposure,
   syncVolume12Progress,
 } from './volume12System';
@@ -1234,12 +1235,16 @@ export function calculateAndApplyOfflineProgress(
       now: settlementNow,
     });
   }
-  const v12WinPrevWatermark =
-    typeof state.volume12?.altarFinalBattle?.windowLastTickAt === 'number' &&
-    Number.isFinite(state.volume12.altarFinalBattle.windowLastTickAt) &&
-    state.volume12.altarFinalBattle.windowLastTickAt > 0
-      ? state.volume12.altarFinalBattle.windowLastTickAt
-      : 0;
+  const sanitizedWinWatermark = state.volume12?.altarFinalBattle
+    ? sanitizeV12WindowLastTickAt(state.volume12.altarFinalBattle.windowLastTickAt, {
+        now: settlementNow,
+        strictNowCeiling: true,
+      })
+    : null;
+  if (state.volume12?.altarFinalBattle && sanitizedWinWatermark === null) {
+    state.volume12.altarFinalBattle.windowLastTickAt = null;
+  }
+  const v12WinPrevWatermark = sanitizedWinWatermark ?? 0;
   const v12UnconsumedWindowSec =
     hasExplicitWindow && v12WinPrevWatermark > 0
       ? Math.min(
