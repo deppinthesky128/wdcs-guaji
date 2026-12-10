@@ -59,6 +59,9 @@ const TECHNIQUE_REAL_MIN_REALM: Record<string, number> = {
   tech_six_reincarnation: 26,
   tech_wushi_scripture: 27,
   tech_swallow_heaven: 27,
+  tech_immortal_sutra: 29,
+  tech_eternal_immortality: 29,
+  tech_tahua_free_method: 29,
 };
 
 function getTechniqueEffectiveMinRealm(techId: string): number {
@@ -72,6 +75,7 @@ function getTechniqueEffectiveMinRealm(techId: string): number {
   if (techId.startsWith('tech_v8_')) return 23;
   if (techId.startsWith('tech_v9_')) return 24;
   if (techId.startsWith('tech_v10_')) return 25;
+  if (techId.startsWith('tech_v12_')) return 29;
   return 13;
 }
 

@@ -59,7 +59,9 @@ import { ITEMS } from '../data/items';
 import { MAPS } from '../data/maps';
 import { formatCompactCn } from '../format';
 import {
+  CraftingRecipe,
   GameState,
+  GatheringAction,
   MonsterDefinition,
   Volume12AltarFinalBattleState,
   Volume12AncestorRecord,
@@ -4292,6 +4294,111 @@ export function checkV12AltarAuthority(
   now?: number
 ): Volume12OperationAuthorityResult {
   return checkV12OperationAuthority(state, 'altar_final', VOLUME12_ALTAR_FINAL_MAP_ID, now);
+}
+
+/**
+ * 第十二卷配方权能只读鉴权（D-B4-01）：
+ * 复用与 checkV12OperationAuthority 相同的真实世界证据校验，绝不修改状态。
+ */
+export function checkV12RecipeAuthority(
+  state: GameState,
+  recipe: Pick<CraftingRecipe, 'id' | 'name' | 'modId' | 'requiredV12Authority'>
+): {
+  ok: boolean;
+  requiredLevel?: Volume12AuthorityLevel;
+  currentLevel?: Volume12AuthorityLevel;
+  reason?: string;
+} {
+  if (!recipe.requiredV12Authority) {
+    return { ok: true };
+  }
+  const req = recipe.requiredV12Authority;
+  const rawCur = normalizeV12AuthorityLevel(state.volume12?.authorityLevel);
+  if (!isModEnabled(state, 'perfect_zhetian') || state.realmIndex < 29 || !state.volume12?.enteredAt) {
+    return {
+      ok: false,
+      requiredLevel: req,
+      currentLevel: rawCur,
+      reason: `需要进入第十二卷并取得权能 ${req}（${VOLUME12_AUTHORITY_SPECS[req].title}）方可炼制【${recipe.name}】。`,
+    };
+  }
+  const verifiedMax = computeVerifiedV12MaxAuthorityLevel(
+    extractV12AuthorityEvidenceFromState(state),
+    true
+  );
+  const effectiveLevel =
+    getV12AuthorityOrder(rawCur) > getV12AuthorityOrder(verifiedMax) ? verifiedMax : rawCur;
+  if (!isV12AuthorityAtLeast(effectiveLevel, req)) {
+    const reqSpec = VOLUME12_AUTHORITY_SPECS[req];
+    return {
+      ok: false,
+      requiredLevel: req,
+      currentLevel: effectiveLevel,
+      reason: `${reqSpec.denialReason}（当前权能 ${effectiveLevel}，炼制【${recipe.name}】要求 ${req}）`,
+    };
+  }
+  return {
+    ok: true,
+    requiredLevel: req,
+    currentLevel: effectiveLevel,
+  };
+}
+
+/**
+ * 第十二卷采集区域与权能只读鉴权（R-B4-02）：
+ * 对齐在线 startGatheringActivity、离线 calculateAndApplyOfflineProgress 与 UI 展示。
+ */
+export function checkV12GatheringAccess(
+  state: GameState,
+  action: Pick<GatheringAction, 'id' | 'name' | 'reqMapId' | 'modId'>
+): {
+  ok: boolean;
+  requiredLevel?: Volume12AuthorityLevel;
+  currentLevel?: Volume12AuthorityLevel;
+  reason?: string;
+} {
+  if (!action.reqMapId || !isV12Map(action.reqMapId)) {
+    return { ok: true };
+  }
+  const requiredLevel = getRequiredV12AuthorityForOperation('map_travel', action.reqMapId);
+  const rawCur = normalizeV12AuthorityLevel(state.volume12?.authorityLevel);
+  if (!isModEnabled(state, 'perfect_zhetian') || state.realmIndex < 29 || !state.volume12?.enteredAt) {
+    return {
+      ok: false,
+      requiredLevel,
+      currentLevel: rawCur,
+      reason: VOLUME12_AUTHORITY_SPECS.P0.denialReason,
+    };
+  }
+  const verifiedMax = computeVerifiedV12MaxAuthorityLevel(
+    extractV12AuthorityEvidenceFromState(state),
+    true
+  );
+  const effectiveLevel =
+    getV12AuthorityOrder(rawCur) > getV12AuthorityOrder(verifiedMax) ? verifiedMax : rawCur;
+  if (!isV12AuthorityAtLeast(effectiveLevel, requiredLevel)) {
+    const reqSpec = VOLUME12_AUTHORITY_SPECS[requiredLevel];
+    return {
+      ok: false,
+      requiredLevel,
+      currentLevel: effectiveLevel,
+      reason: `${reqSpec.denialReason}（当前权能 ${effectiveLevel}，采集【${action.name}】要求 ${requiredLevel}）`,
+    };
+  }
+  if (!state.unlockedMaps.includes(action.reqMapId)) {
+    const mapName = MAPS[action.reqMapId]?.name ?? action.reqMapId;
+    return {
+      ok: false,
+      requiredLevel,
+      currentLevel: effectiveLevel,
+      reason: `【${mapName}】尚未解锁，无法采集【${action.name}】。`,
+    };
+  }
+  return {
+    ok: true,
+    requiredLevel,
+    currentLevel: effectiveLevel,
+  };
 }
 
 export interface Volume12AuthorityTierSummary extends Volume12AuthoritySpec {

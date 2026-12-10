@@ -19,6 +19,12 @@ import {
   xpForMasteryLevel,
   xpForSkillLevel,
 } from '../game/systems/skillSystem';
+import {
+  checkGlobalSaveWriteAccess,
+  checkV12GatheringAccess,
+  checkV12RecipeAuthority,
+  getDeterministicStateNow,
+} from '../game/systems/volume12System';
 import { GameState, SkillId } from '../game/types';
 
 interface SkillsCraftingViewProps {
@@ -152,6 +158,12 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
             {actions.map((act) => {
               const unlocked = activeSkillProg.level >= act.reqLevel;
+              const v12GatherAccess = checkV12GatheringAccess(state, act);
+              const isTerminalReadOnly = !checkGlobalSaveWriteAccess(
+                state,
+                getDeterministicStateNow(state),
+                '生活采集'
+              ).allowed;
               const mastery = state.mastery[act.id] ?? { level: 1, xp: 0 };
               const mReq = xpForMasteryLevel(mastery.level);
               const mBonus = getMasteryBonuses(mastery.level);
@@ -209,19 +221,33 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
                     {isRunning ? (
                       <button
                         type="button"
+                        disabled={isTerminalReadOnly}
                         onClick={onStopActivity}
-                        className="w-full py-2 text-xs font-semibold border border-[#B84A39]/50 text-[#E08A7C] hover:bg-[#B84A39]/15 rounded-xs cursor-pointer"
+                        className="w-full py-2 text-xs font-semibold border border-[#B84A39]/50 text-[#E08A7C] hover:bg-[#B84A39]/15 disabled:opacity-50 disabled:cursor-not-allowed rounded-xs cursor-pointer"
                       >
-                        停止采集
+                        {isTerminalReadOnly ? '终局只读已锁定' : '停止采集'}
                       </button>
                     ) : (
                       <button
                         type="button"
-                        disabled={!unlocked}
+                        disabled={isTerminalReadOnly || !v12GatherAccess.ok || !unlocked}
+                        title={
+                          isTerminalReadOnly
+                            ? '终局只读已锁定'
+                            : !v12GatherAccess.ok
+                              ? v12GatherAccess.reason
+                              : undefined
+                        }
                         onClick={() => onStartGather(act.id)}
-                        className="w-full py-2 text-xs font-semibold bg-[#C9A96E] hover:bg-[#D8BC87] disabled:bg-[#242934] disabled:text-[#6E685D] text-[#111317] rounded-xs transition-colors cursor-pointer"
+                        className="w-full py-2 text-xs font-semibold bg-[#C9A96E] hover:bg-[#D8BC87] disabled:bg-[#242934] disabled:text-[#6E685D] disabled:cursor-not-allowed text-[#111317] rounded-xs transition-colors cursor-pointer"
                       >
-                        {unlocked ? '开始挂机采集' : `需要 ${activeSkillDef.name} Lv.${act.reqLevel}`}
+                        {isTerminalReadOnly
+                          ? '终局只读已锁定'
+                          : !v12GatherAccess.ok
+                            ? `需第十二卷权能 ${v12GatherAccess.requiredLevel ?? 'P0'} 及区域解锁`
+                            : unlocked
+                              ? '开始挂机采集'
+                              : `需要 ${activeSkillDef.name} Lv.${act.reqLevel}`}
                       </button>
                     )}
                   </div>
@@ -397,6 +423,12 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {recipes.map((rec) => {
             const levelOk = craftSkillProg.level >= rec.reqLevel;
+            const v12RecipeAuth = checkV12RecipeAuthority(state, rec);
+            const isTerminalReadOnly = !checkGlobalSaveWriteAccess(
+              state,
+              getDeterministicStateNow(state),
+              '炼制生产'
+            ).allowed;
             const matsOk = rec.ingredients.every(
               (ing) => getCraftingAvailableItemCount(state, ing.itemId).total >= ing.count
             );
@@ -430,6 +462,7 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
                     </span>
                     <span className="font-num text-xs text-[#A8A090]">
                       {rec.categoryLabel} · Lv.{rec.reqLevel}
+                      {rec.requiredV12Authority ? ` · 权能 ${rec.requiredV12Authority}` : ''}
                     </span>
                   </div>
                   <p className="text-xs text-[#8E8677]">{rec.description}</p>
@@ -493,27 +526,39 @@ export const SkillsCraftingView: React.FC<SkillsCraftingViewProps> = ({
                   {isRunning ? (
                     <button
                       type="button"
+                      disabled={isTerminalReadOnly}
                       onClick={onStopActivity}
-                      className="w-full py-2 text-xs font-semibold border border-[#B84A39]/50 text-[#E08A7C] hover:bg-[#B84A39]/15 rounded-xs cursor-pointer"
+                      className="w-full py-2 text-xs font-semibold border border-[#B84A39]/50 text-[#E08A7C] hover:bg-[#B84A39]/15 disabled:opacity-50 disabled:cursor-not-allowed rounded-xs cursor-pointer"
                     >
-                      停止制作
+                      {isTerminalReadOnly ? '终局只读已锁定' : '停止制作'}
                     </button>
                   ) : (
                     <button
                       type="button"
-                      disabled={stageLocked || !levelOk || !matsOk}
+                      disabled={isTerminalReadOnly || stageLocked || !v12RecipeAuth.ok || !levelOk || !matsOk}
+                      title={
+                        isTerminalReadOnly
+                          ? '终局只读已锁定'
+                          : !v12RecipeAuth.ok
+                            ? v12RecipeAuth.reason
+                            : undefined
+                      }
                       onClick={() => onStartCraft(rec.id)}
-                      className="w-full py-2 text-xs font-semibold bg-[#C9A96E] hover:bg-[#D8BC87] disabled:bg-[#242934] disabled:text-[#6E685D] text-[#111317] rounded-xs transition-colors cursor-pointer"
+                      className="w-full py-2 text-xs font-semibold bg-[#C9A96E] hover:bg-[#D8BC87] disabled:bg-[#242934] disabled:text-[#6E685D] disabled:cursor-not-allowed text-[#111317] rounded-xs transition-colors cursor-pointer"
                     >
-                      {stageLocked
-                        ? '破武入道后解锁'
-                        : !levelOk
-                          ? `需 ${craftSkillDef.name} Lv.${rec.reqLevel}`
-                          : !matsOk
-                            ? '材料不足'
-                            : willConsumeEquipped
-                              ? '原地进阶并自动换装'
-                              : '开始连续制作'}
+                      {isTerminalReadOnly
+                        ? '终局只读已锁定'
+                        : stageLocked
+                          ? '破武入道后解锁'
+                          : !v12RecipeAuth.ok
+                            ? `需第十二卷权能 ${v12RecipeAuth.requiredLevel}`
+                            : !levelOk
+                              ? `需 ${craftSkillDef.name} Lv.${rec.reqLevel}`
+                              : !matsOk
+                                ? '材料不足'
+                                : willConsumeEquipped
+                                  ? '原地进阶并自动换装'
+                                  : '开始连续制作'}
                     </button>
                   )}
                 </div>

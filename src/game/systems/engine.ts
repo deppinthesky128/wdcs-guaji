@@ -27,6 +27,8 @@ import { computeDerivedStats } from './statsSystem';
 import { isV11Map, settleV11CorruptionExposure } from './v11CorruptionSystem';
 import {
   checkGlobalSaveWriteAccess,
+  checkV12GatheringAccess,
+  checkV12RecipeAuthority,
   isV12Map,
   isValidNowTimestamp,
   settleV12CorruptionExposure,
@@ -113,6 +115,10 @@ export function startGatheringActivity(
   ) {
     return { ok: false, reason: '受限参照区域严禁任何常规采集或挂机产出。' };
   }
+  const v12GatherCheck = checkV12GatheringAccess(state, action);
+  if (!v12GatherCheck.ok) {
+    return { ok: false, reason: v12GatherCheck.reason };
+  }
   const skillLvl = state.skills[action.skillId]?.level ?? 1;
   if (skillLvl < action.reqLevel) {
     return {
@@ -155,6 +161,10 @@ export function startCraftingActivity(
       ok: false,
       reason: '需先破武入道踏入修仙阶段，方可动用灵火进行仙道炼制。',
     };
+  }
+  const v12RecipeCheck = checkV12RecipeAuthority(state, recipe);
+  if (!v12RecipeCheck.ok) {
+    return { ok: false, reason: v12RecipeCheck.reason };
   }
   const skillLvl = state.skills[recipe.skillId]?.level ?? 1;
   if (skillLvl < recipe.reqLevel) {
@@ -473,7 +483,7 @@ export function tickGame(
   if (state.activity.type === 'gathering') {
     const currentActionId = state.activity.actionId;
     const action = GATHERING_ACTIONS.find((a) => a.id === currentActionId);
-    if (!action) {
+    if (!action || !checkV12GatheringAccess(state, action).ok) {
       state.activity = { type: 'idle' };
       return events;
     }
@@ -540,7 +550,7 @@ export function tickGame(
   if (state.activity.type === 'crafting') {
     const currentRecipeId = state.activity.recipeId;
     const recipe = CRAFTING_RECIPES.find((r) => r.id === currentRecipeId);
-    if (!recipe) {
+    if (!recipe || !checkV12RecipeAuthority(state, recipe).ok) {
       state.activity = { type: 'idle' };
       return events;
     }

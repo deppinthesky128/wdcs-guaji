@@ -84,7 +84,9 @@ import {
 import { evaluateV12CombatMechFactor } from './v12ScalingSystem';
 import {
   checkGlobalSaveWriteAccess,
+  checkV12GatheringAccess,
   checkV12OperationAuthority,
+  checkV12RecipeAuthority,
   isV12Map,
   isValidNowTimestamp,
   recordV12CombatVictory,
@@ -247,9 +249,11 @@ export function calculateAndApplyOfflineProgress(
     const gatherTargetMap = MAPS[action?.reqMapId ?? state.currentMapId];
     const gatherMapIdCheck = action?.reqMapId ?? state.currentMapId;
     const v12GatherAuth =
-      !isV12Map(gatherMapIdCheck) ||
-      !isModEnabled(state, 'perfect_zhetian') ||
-      checkV12OperationAuthority(state, 'map_travel', gatherMapIdCheck).ok;
+      !!action &&
+      checkV12GatheringAccess(state, action).ok &&
+      (!isV12Map(gatherMapIdCheck) ||
+        !isModEnabled(state, 'perfect_zhetian') ||
+        checkV12OperationAuthority(state, 'map_travel', gatherMapIdCheck).ok);
     if (
       action &&
       v12GatherAuth &&
@@ -335,7 +339,13 @@ export function calculateAndApplyOfflineProgress(
   } else if (state.activity.type === 'crafting') {
     const currentRecipeId = state.activity.recipeId;
     const recipe = CRAFTING_RECIPES.find((r) => r.id === currentRecipeId);
-    if (recipe && (!recipe.modId || isModEnabled(state, recipe.modId))) {
+    const craftSkillLvl = recipe ? (state.skills[recipe.skillId]?.level ?? 1) : 1;
+    if (
+      recipe &&
+      (!recipe.modId || isModEnabled(state, recipe.modId)) &&
+      craftSkillLvl >= recipe.reqLevel &&
+      checkV12RecipeAuthority(state, recipe).ok
+    ) {
       activitySummary = `${SKILLS[recipe.skillId].name}：制作${recipe.name}`;
       const masteryLvl = state.mastery[recipe.id]?.level ?? 1;
       const mBonus = getMasteryBonuses(masteryLvl);

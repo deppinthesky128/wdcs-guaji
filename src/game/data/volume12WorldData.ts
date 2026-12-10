@@ -11,6 +11,7 @@ import {
   NpcDefinition,
   PuzzleDefinition,
   QuestDefinition,
+  TechniqueDefinition,
   Volume12AuthorityLevel,
   Volume12BossCategory,
   Volume12EndingType,
@@ -2161,6 +2162,7 @@ export const VOLUME12_RECIPES: CraftingRecipe[] = [
     outputItemId: 'pill_v12_clear_origin_elixir',
     outputQty: 1,
     modId: MOD_ID,
+    requiredV12Authority: 'P0',
   },
   {
     id: 'craft_v12_pure_lotus_dew',
@@ -2168,7 +2170,7 @@ export const VOLUME12_RECIPES: CraftingRecipe[] = [
     categoryLabel: '第十二卷 · 净蚀丹道',
     name: '合炼净世莲心露',
     description: '以镇魂清心草与普通污染碎片催化提纯高阶净蚀圣露（降蚀 65 点）。',
-    reqLevel: 100,
+    reqLevel: 95,
     durationSec: 6.0,
     xpGain: 4000,
     masteryXpGain: 150,
@@ -2179,6 +2181,7 @@ export const VOLUME12_RECIPES: CraftingRecipe[] = [
     outputItemId: 'pill_v12_pure_lotus_dew',
     outputQty: 1,
     modId: MOD_ID,
+    requiredV12Authority: 'P2',
   },
   {
     id: 'craft_v12_t1_soul_river_blade',
@@ -2198,6 +2201,7 @@ export const VOLUME12_RECIPES: CraftingRecipe[] = [
     outputItemId: 'eq_v12_t1_soul_river_blade',
     outputQty: 1,
     modId: MOD_ID,
+    requiredV12Authority: 'P1',
   },
   {
     id: 'craft_v12_t2_ten_fiends_halberd',
@@ -2205,7 +2209,7 @@ export const VOLUME12_RECIPES: CraftingRecipe[] = [
     categoryLabel: '第十二卷 · 破源炼器',
     name: '锻造 V12-T2·十凶破劫戟',
     description: '融合十凶扭曲道骨与驱雾灵木，炼成缓冲地带二阶战戟。',
-    reqLevel: 105,
+    reqLevel: 97,
     durationSec: 9.0,
     xpGain: 6200,
     masteryXpGain: 240,
@@ -2216,6 +2220,7 @@ export const VOLUME12_RECIPES: CraftingRecipe[] = [
     outputItemId: 'eq_v12_t2_ten_fiends_halberd',
     outputQty: 1,
     modId: MOD_ID,
+    requiredV12Authority: 'P3',
   },
   {
     id: 'craft_v12_t3_jidao_origin_sword',
@@ -2223,7 +2228,7 @@ export const VOLUME12_RECIPES: CraftingRecipe[] = [
     categoryLabel: '第十二卷 · 破源炼器',
     name: '锻造 V12-T3·断源祭道剑',
     description: '融汇万帝黑金与十凶残骨锻成三阶断源终局剑胚。',
-    reqLevel: 115,
+    reqLevel: 99,
     durationSec: 10.0,
     xpGain: 7800,
     masteryXpGain: 300,
@@ -2234,6 +2239,7 @@ export const VOLUME12_RECIPES: CraftingRecipe[] = [
     outputItemId: 'eq_v12_t3_jidao_origin_sword',
     outputQty: 1,
     modId: MOD_ID,
+    requiredV12Authority: 'P5',
   },
   {
     id: 'craft_v12_t3_void_step_greaves',
@@ -2241,7 +2247,7 @@ export const VOLUME12_RECIPES: CraftingRecipe[] = [
     categoryLabel: '第十二卷 · 破源炼器',
     name: '锻造 V12-T3·踏雾断界靴',
     description: '炼成具备平坦身法增速（+112）的三阶断界战靴。',
-    reqLevel: 115,
+    reqLevel: 99,
     durationSec: 9.5,
     xpGain: 7200,
     masteryXpGain: 280,
@@ -2252,6 +2258,7 @@ export const VOLUME12_RECIPES: CraftingRecipe[] = [
     outputItemId: 'eq_v12_t3_void_step_greaves',
     outputQty: 1,
     modId: MOD_ID,
+    requiredV12Authority: 'P5',
   },
 ];
 
@@ -3975,6 +3982,7 @@ export const VOLUME12_QUESTS: QuestDefinition[] = [
     ],
     rewards: {
       copper: 6000000,
+      techniqueId: 'tech_immortal_sutra',
       plotFlags: ['flag_v12_ch1_channel_complete'],
     },
   },
@@ -4149,6 +4157,7 @@ export const VOLUME12_QUESTS: QuestDefinition[] = [
     ],
     rewards: {
       copper: 12000000,
+      techniqueId: 'tech_eternal_immortality',
       items: [{ itemId: 'pill_v12_pure_lotus_dew', count: 1 }],
     },
   },
@@ -4167,6 +4176,7 @@ export const VOLUME12_QUESTS: QuestDefinition[] = [
     ],
     rewards: {
       copper: 15000000,
+      techniqueId: 'tech_tahua_free_method',
       plotFlags: ['flag_v12_ch4_periphery_complete'],
     },
   },
@@ -5195,4 +5205,95 @@ export const VOLUME12_BOSS_MIN_AUTHORITY: Readonly<Record<string, Volume12Author
 } as const;
 
 export const VOLUME12_ALTAR_FINAL_MIN_AUTHORITY: Volume12AuthorityLevel = 'P10';
+
+export const VOLUME12_TECHNIQUES: Record<string, TechniqueDefinition> = {
+  tech_immortal_sutra: {
+    id: 'tech_immortal_sutra',
+    name: '天帝经·渡厄古篇',
+    category: 'internal',
+    stage: 'immortal',
+    rarity: 'primordial',
+    element: 'fire',
+    maxLevel: 100,
+    description: '叶天帝镇压黑暗动乱、横推万古的无上天帝心经，可显著抵御第十二卷不祥侵蚀（主动抗蚀 +25%）。',
+    passivePerLevel: {
+      atk: 6500000,
+      def: 5000000,
+      maxHp: 50000000,
+      maxQi: 18000000,
+      cultivationMult: 5.5,
+      elementDmg: 1800000,
+    },
+    activeSkill: {
+      name: '天帝拳·万古独尊',
+      qiCost: 2200,
+      cooldownSec: 6.2,
+      dmgMultiplier: 6.8,
+      healRatio: 0.25,
+      element: 'fire',
+      description: '拳意横贯诸天万域，造成 680% 帝道破厄伤害并稳固 25% 气血。',
+    },
+    unlockSource: '第十二卷第一篇终局任务【魂河终局·击破逆流古阵】奖励解锁',
+    modId: MOD_ID,
+  },
+  tech_eternal_immortality: {
+    id: 'tech_eternal_immortality',
+    name: '不灭经·残缺秘卷',
+    category: 'internal',
+    stage: 'immortal',
+    rarity: 'primordial',
+    element: 'earth',
+    maxLevel: 100,
+    description: '纪元轮回尽头留存的不灭经残卷与帝关护道真意共振，淬炼不朽元神以抗衡高原灰雾（主动抗蚀 +25%）。',
+    passivePerLevel: {
+      atk: 5800000,
+      def: 6200000,
+      maxHp: 64000000,
+      maxQi: 20000000,
+      cultivationMult: 5.8,
+      elementDmg: 1600000,
+    },
+    activeSkill: {
+      name: '不灭金身镇高原',
+      qiCost: 2400,
+      cooldownSec: 6.5,
+      dmgMultiplier: 6.4,
+      healRatio: 0.32,
+      element: 'earth',
+      description: '不灭道躯镇压诡异波澜，造成 640% 厚重反震伤害并回复 32% 气血。',
+    },
+    unlockSource: '第十二卷第四篇任务【纪元轮回·叶凡狠人帝关残影】奖励解锁',
+    modId: MOD_ID,
+  },
+  tech_tahua_free_method: {
+    id: 'tech_tahua_free_method',
+    name: '他化自在大法·高原真意',
+    category: 'spell',
+    stage: 'immortal',
+    rarity: 'primordial',
+    element: 'metal',
+    maxLevel: 100,
+    description: '荒天帝独战八祖所留他化自在无上大法真意，万法皆可映照破妄，守御本我灵台不受始祖灰雾同化（主动抗蚀 +20%）。',
+    passivePerLevel: {
+      atk: 7200000,
+      def: 5400000,
+      maxHp: 56000000,
+      maxQi: 22000000,
+      cultivationMult: 6.2,
+      elementDmg: 2000000,
+    },
+    activeSkill: {
+      name: '一剑独断万古',
+      qiCost: 2600,
+      cooldownSec: 6.0,
+      dmgMultiplier: 7.2,
+      healRatio: 0.28,
+      element: 'metal',
+      description: '唤动跨纪元自在他化剑意斩断灰雾因果，造成 720% 绝世伤害并重塑 28% 气血。',
+    },
+    unlockSource: '第十二卷第四篇终局任务【外围终局·荒帝独战八祖实证】奖励解锁',
+    modId: MOD_ID,
+  },
+};
+
 

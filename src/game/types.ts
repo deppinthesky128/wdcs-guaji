@@ -484,6 +484,7 @@ export interface CraftingRecipe {
   outputQty: number;
   categoryLabel: string;
   modId?: ModPackId;
+  requiredV12Authority?: Volume12AuthorityLevel;
 }
 
 export type MonsterTier = 'normal' | 'elite' | 'boss' | 'treasure';
