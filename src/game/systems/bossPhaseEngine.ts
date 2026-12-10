@@ -167,6 +167,11 @@ export function applyDamageWithPhaseLocks(
       runtime.shieldHp = newShield;
       runtime.shieldMaxHp = newShield;
       runtime.invulnerableRemainingSec = nextPhase.invulnerableSec ?? 0;
+      if (typeof nextPhase.onEnterHealRatio === 'number' && Number.isFinite(nextPhase.onEnterHealRatio) && nextPhase.onEnterHealRatio > 0) {
+        const clampedHealRatio = Math.min(0.35, Math.max(0, nextPhase.onEnterHealRatio));
+        const healAmount = Math.round(monster.hp * clampedHealRatio);
+        nextHp = Math.min(monster.hp, nextHp + healAmount);
+      }
       for (const sk of nextPhase.skills ?? []) {
         runtime.bossSkillCooldowns[sk.id] = sk.cooldownSec * 0.6;
       }

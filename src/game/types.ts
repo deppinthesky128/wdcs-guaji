@@ -530,6 +530,8 @@ export interface BossPhaseDefinition {
   shieldHpRatio?: number;
   /** Temporary invulnerability window in seconds upon entering this phase */
   invulnerableSec?: number;
+  /** Optional percentage of monster maxHp healed upon entering this phase */
+  onEnterHealRatio?: number;
   /** Direct v11Corruption burst applied upon phase transition */
   onEnterCorruptionGain?: number;
   onEnterNarrative?: string;
@@ -3905,6 +3907,13 @@ export interface Volume12AltarFinalBattleState {
   /** Batch 1 groundwork: XII-24 final combat ancestor defeat & interactive actor flags (enforced in Batch 4) */
   tenAncestorsDefeatedInFinal?: boolean;
   playerDeliveredFinalShatter?: boolean;
+  /** Batch 4-B: XII-24 source-break window extension & sage reopen guards */
+  nodeWindowExtended?: [boolean, boolean, boolean, boolean];
+  sageReopenUsedCount?: number;
+  sageReopenEventIds?: string[];
+  windowReopenCooldownSec?: number;
+  windowLastTickAt?: number | null;
+  windowCloseCounterCount?: number;
 }
 
 export interface Volume12AncestorRecord {

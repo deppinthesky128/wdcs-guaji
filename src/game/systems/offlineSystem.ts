@@ -83,6 +83,7 @@ import {
 } from '../data/volume12WorldData';
 import { evaluateV12CombatMechFactor } from './v12ScalingSystem';
 import {
+  advanceAltarBreakWindow,
   checkGlobalSaveWriteAccess,
   checkV12GatheringAccess,
   checkV12OperationAuthority,
@@ -1231,6 +1232,33 @@ export function calculateAndApplyOfflineProgress(
     settleV12CorruptionExposure(state, v12UnconsumedSec, v12ExposureMapId, {
       isOffline: true,
       now: settlementNow,
+    });
+  }
+  const v12WinPrevWatermark =
+    typeof state.volume12?.altarFinalBattle?.windowLastTickAt === 'number' &&
+    Number.isFinite(state.volume12.altarFinalBattle.windowLastTickAt) &&
+    state.volume12.altarFinalBattle.windowLastTickAt > 0
+      ? state.volume12.altarFinalBattle.windowLastTickAt
+      : 0;
+  const v12UnconsumedWindowSec =
+    hasExplicitWindow && v12WinPrevWatermark > 0
+      ? Math.min(
+          durationSec,
+          Math.max(0, (settlementNow - Math.max(effectiveStart, v12WinPrevWatermark)) / 1000)
+        )
+      : durationSec;
+  if (
+    isModEnabled(state, 'perfect_zhetian') &&
+    Boolean(state.volume12?.enteredAt) &&
+    v12ExposureMapId === VOLUME12_ALTAR_FINAL_MAP_ID &&
+    state.volume12?.altarFinalBattle?.active &&
+    v12UnconsumedWindowSec > 0
+  ) {
+    advanceAltarBreakWindow(state, v12UnconsumedWindowSec, {
+      now: settlementNow,
+      isOffline: true,
+      source: 'offline_sim',
+      inActiveBattleOverride: true,
     });
   }
   syncUnlockedMaps(state);

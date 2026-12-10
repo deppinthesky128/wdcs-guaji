@@ -48,6 +48,7 @@ import {
 } from '../data/volume12WorldData';
 import { evaluateV12CombatMechFactor } from './v12ScalingSystem';
 import {
+  advanceAltarBreakWindow,
   checkGlobalSaveWriteAccess,
   checkV12AltarAuthority,
   checkV12CopperCoffinLordUnlock,
@@ -542,6 +543,15 @@ export function tickCombat(
   }
 
   tickCombatBuffs(state, dt);
+  if (
+    state.currentMapId === VOLUME12_ALTAR_FINAL_MAP_ID &&
+    state.volume12?.altarFinalBattle?.active
+  ) {
+    advanceAltarBreakWindow(state, dt, {
+      now: resolvedNow ?? undefined,
+      source: 'combat_tick',
+    });
+  }
   const stats = computeDerivedStats(state);
 
   // Tick skill cooldowns
@@ -956,9 +966,18 @@ export function tickCombat(
       if (comboTriggered) tags.push('连击');
       if (executeTriggered) tags.push('斩杀');
 
-      let dealtForLeech = finalDmg;
+      const isPlateauBoss = monster.id === 'v12_boss_plateau_consciousness';
+      const plateauWindowOpen =
+        !isPlateauBoss ||
+        ((state.volume12?.altarFinalBattle?.sourceBreakWindowSec ?? 0) > 0 &&
+          Boolean(state.volume12?.altarFinalBattle?.interferenceBlocked));
+      const effectiveAttackDmg = plateauWindowOpen
+        ? finalDmg
+        : Math.max(1, Math.round(finalDmg * 0.001));
+
+      let dealtForLeech = effectiveAttackDmg;
       if (isMultiPhase && state.combat.bossPhaseState) {
-        const compressed = applyV11PhaseDamageCompression(finalDmg, monster);
+        const compressed = applyV11PhaseDamageCompression(effectiveAttackDmg, monster);
         const compressedDmg = Math.max(
           1,
           Math.round(applyV11HardMaxHitCap(compressed, monster))
@@ -969,7 +988,9 @@ export function tickCombat(
           state.combat.monsterHp,
           compressedDmg
         );
-        state.combat.monsterHp = pRes.nextMonsterHp;
+        state.combat.monsterHp = !plateauWindowOpen
+          ? Math.max(1, pRes.nextMonsterHp)
+          : pRes.nextMonsterHp;
         if (pRes.blockedByInvulnerable) {
           dealtForLeech = 0;
           state.combat.lastDamageText = '法则无敌';
@@ -983,8 +1004,9 @@ export function tickCombat(
           const totalDealt = pRes.hpDamageDealt + pRes.shieldDamageDealt;
           dealtForLeech = totalDealt;
           const shieldTag = pRes.shieldDamageDealt > 0 ? `（破盾 ${formatCompactCn(pRes.shieldDamageDealt)}）` : '';
-          state.combat.lastDamageText =
-            tags.length > 0
+          state.combat.lastDamageText = !plateauWindowOpen
+            ? `本源99.9%减伤 -${formatCompactCn(totalDealt)}`
+            : tags.length > 0
               ? `${tags.join('·')} -${formatCompactCn(totalDealt)}`
               : `-${formatCompactCn(totalDealt)}`;
           const elTag =
@@ -995,8 +1017,16 @@ export function tickCombat(
           appendLog(
             state,
             'combat',
-            `你${moveLabel}命中 ${monster.name}${elTag}，造成 ${formatCompactCn(totalDealt)} 点${tags.length > 0 ? tags.join('/') : ''}伤害${shieldTag}。`,
-            isCrit || executeTriggered ? 'cinnabar' : comboTriggered ? 'gold' : undefined
+            !plateauWindowOpen
+              ? `【本源护盾（99.9%减伤）】破源窗口已闭，${moveLabel}仅对 ${monster.name} 造成 ${formatCompactCn(totalDealt)} 点伤害（须重开破源窗口方能完成终结一击）${shieldTag}。`
+              : `你${moveLabel}命中 ${monster.name}${elTag}，造成 ${formatCompactCn(totalDealt)} 点${tags.length > 0 ? tags.join('/') : ''}伤害${shieldTag}。`,
+            !plateauWindowOpen
+              ? 'gold'
+              : isCrit || executeTriggered
+                ? 'cinnabar'
+                : comboTriggered
+                  ? 'gold'
+                  : undefined
           );
           if (pRes.enteredPhase) {
             appendLog(
@@ -1018,9 +1048,13 @@ export function tickCombat(
           }
         }
       } else {
-        const cappedFinalDmg = Math.max(1, Math.round(applyV11HardMaxHitCap(finalDmg, monster)));
+        const cappedFinalDmg = Math.max(
+          1,
+          Math.round(applyV11HardMaxHitCap(effectiveAttackDmg, monster))
+        );
         dealtForLeech = cappedFinalDmg;
-        state.combat.monsterHp = Math.max(0, state.combat.monsterHp - cappedFinalDmg);
+        const rawNextHp = Math.max(0, state.combat.monsterHp - cappedFinalDmg);
+        state.combat.monsterHp = !plateauWindowOpen ? Math.max(1, rawNextHp) : rawNextHp;
         state.combat.lastDamageText =
           tags.length > 0
             ? `${tags.join('·')} -${formatCompactCn(cappedFinalDmg)}`

@@ -36,6 +36,7 @@ import {
   normalizeV12DaoTraceInsight,
   normalizeV12EndingType,
   normalizeV12ResearchPct,
+  V12_ALTAR_SAGE_REOPEN_MAX_USES,
   V12_CORRUPTION_RESIST_CAP,
 } from '../game/systems/volume12System';
 import { getItemCount } from '../game/systems/inventorySystem';
@@ -52,6 +53,7 @@ interface Volume12ViewProps {
   onUsePurifyPill: (itemId: 'pill_v12_clear_origin_elixir' | 'pill_v12_pure_lotus_dew') => void;
   onTriggerAltarBattle: (route: 'force' | 'sages') => void;
   onAttackAltarNode?: (nodeIndex: 0 | 1 | 2 | 3) => void;
+  onReopenAltarWindow?: () => void;
   onRetreatAltarBattle: () => void;
   onResolveEnding: (preferred: 'seal_darkness' | 'shatter_origin') => void;
 }
@@ -66,6 +68,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   onUsePurifyPill,
   onTriggerAltarBattle,
   onAttackAltarNode,
+  onReopenAltarWindow,
   onRetreatAltarBattle,
   onResolveEnding,
 }) => {
@@ -736,29 +739,48 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
           })}
         </div>
 
-        {v12?.altarFinalBattle?.active ? (
+        {v12?.altarFinalBattle?.active ? (() => {
+          const battle = v12.altarFinalBattle;
+          const sageUsed = Math.min(
+            V12_ALTAR_SAGE_REOPEN_MAX_USES,
+            Math.max(
+              Math.floor(Number(battle.sageReopenUsedCount) || 0),
+              (battle.sageReopenEventIds ?? []).length
+            )
+          );
+          const sageRemaining = Math.max(0, V12_ALTAR_SAGE_REOPEN_MAX_USES - sageUsed);
+          const reopenCooldown = Math.max(0, Number(battle.windowReopenCooldownSec) || 0);
+          const windowIsOpen = battle.sourceBreakWindowSec > 0 && battle.interferenceBlocked;
+          const canReopenWindow =
+            !isTerminalReadOnly &&
+            battle.sourceBreakWindowSec <= 0 &&
+            reopenCooldown <= 0 &&
+            sageRemaining > 0;
+          return (
           <div className="space-y-3 pt-2 border-t border-[#E8E2D5]/10">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs text-[#E5A95E]">
-                独立终局战斗状态进行中（路线：{v12.altarFinalBattle.route === 'sages' ? '借先贤之力' : '强攻破源'}）
+                独立终局战斗状态进行中（路线：{battle.route === 'sages' ? '借先贤之力' : '强攻破源'}）
               </span>
               <span
                 className={`text-[11px] px-2 py-0.5 rounded-xs border ${
-                  v12.altarFinalBattle.sourceBreakWindowSec > 0 && v12.altarFinalBattle.interferenceBlocked
+                  windowIsOpen
                     ? 'bg-[#12261E] border-[#67B996]/40 text-[#67B996]'
                     : 'bg-[#2A1718] border-[#E07A68]/40 text-[#E07A68]'
                 }`}
               >
-                {v12.altarFinalBattle.sourceBreakWindowSec > 0 && v12.altarFinalBattle.interferenceBlocked
-                  ? `破源窗口开启（${v12.altarFinalBattle.sourceBreakWindowSec}s · 真实伤害）`
-                  : '本源护盾激活（99.9% 减伤）'}
+                {windowIsOpen
+                  ? `破源窗口开启（${battle.sourceBreakWindowSec.toFixed(1)}s · 真实伤害）`
+                  : reopenCooldown > 0
+                    ? `本源护盾激活（99.9% 减伤 · 重开冷却 ${reopenCooldown.toFixed(1)}s）`
+                    : '本源护盾激活（99.9% 减伤）'}
               </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
               {([0, 1, 2, 3] as const).map((nodeIdx) => {
-                const remaining = Boolean(v12.altarFinalBattle.nodesRemaining[nodeIdx]);
-                const hp = v12.altarFinalBattle.nodeHp[nodeIdx] ?? 0;
+                const remaining = Boolean(battle.nodesRemaining[nodeIdx]);
+                const hp = battle.nodeHp[nodeIdx] ?? 0;
                 return (
                   <div
                     key={nodeIdx}
@@ -798,6 +820,21 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                disabled={!canReopenWindow}
+                onClick={() => {
+                  if (!canReopenWindow) return;
+                  onReopenAltarWindow?.();
+                }}
+                className={`px-3 py-1 text-xs rounded-xs border ${
+                  canReopenWindow
+                    ? 'bg-[#16272B] text-[#8CE6D4] border-[#5AC8B8]/45 hover:bg-[#1E353A] cursor-pointer'
+                    : 'bg-[#171B22] text-[#6E685D] border-[#E8E2D5]/10 opacity-50 cursor-not-allowed'
+                }`}
+              >
+                先贤共鸣重开窗口（{sageRemaining}/{V12_ALTAR_SAGE_REOPEN_MAX_USES}）
+              </button>
               <button
                 type="button"
                 disabled={isTerminalReadOnly}
@@ -845,7 +882,8 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
               </button>
             </div>
           </div>
-        ) : (
+          );
+        })() : (
           <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E8E2D5]/10">
             <button
               type="button"

@@ -97,6 +97,14 @@ export const V12_CORRUPTION_OFFLINE_CAP = 60;
 export const V12_CORRUPTION_BAD_ENDING_THRESHOLD = 100;
 export const V12_CORRUPTION_RESIST_CAP = 0.85;
 export const V12_ALTAR_NODE_MAX_HP = 9.0e28;
+export const V12_ALTAR_FORCE_WINDOW_SEC = 20;
+export const V12_ALTAR_SAGES_WINDOW_SEC = 35;
+export const V12_ALTAR_NODE_EXTEND_SEC = 6;
+export const V12_ALTAR_WINDOW_MAX_SEC = 55;
+export const V12_ALTAR_SAGE_REOPEN_WINDOW_SEC = 18;
+export const V12_ALTAR_SAGE_REOPEN_MAX_USES = 2;
+export const V12_ALTAR_SAGE_REOPEN_COOLDOWN_SEC = 12;
+export const V12_ALTAR_CLOSE_COOLDOWN_FLOOR_SEC = 5;
 export const V12_BAD_ENDING_FUTURE_CLOCK_SKEW_MS = 300_000;
 
 export const V12_BAD_ENDING_EVIDENCE_KINDS = [
@@ -150,6 +158,12 @@ export function createDefaultAltarFinalBattleState(): Volume12AltarFinalBattleSt
     triggeredAt: null,
     tenAncestorsDefeatedInFinal: false,
     playerDeliveredFinalShatter: false,
+    nodeWindowExtended: [false, false, false, false],
+    sageReopenUsedCount: 0,
+    sageReopenEventIds: [],
+    windowReopenCooldownSec: 0,
+    windowLastTickAt: null,
+    windowCloseCounterCount: 0,
   };
 }
 
@@ -1244,12 +1258,51 @@ function sanitizeV12AltarAndAncestors(
   const nodeHp: [number, number, number, number] =
     Array.isArray(rawBattle?.nodeHp) && rawBattle.nodeHp.length === 4
       ? [
-          Math.max(0, Number(rawBattle.nodeHp[0]) || 0),
-          Math.max(0, Number(rawBattle.nodeHp[1]) || 0),
-          Math.max(0, Number(rawBattle.nodeHp[2]) || 0),
-          Math.max(0, Number(rawBattle.nodeHp[3]) || 0),
+          Number.isFinite(Number(rawBattle.nodeHp[0])) ? Math.max(0, Number(rawBattle.nodeHp[0])) : 0,
+          Number.isFinite(Number(rawBattle.nodeHp[1])) ? Math.max(0, Number(rawBattle.nodeHp[1])) : 0,
+          Number.isFinite(Number(rawBattle.nodeHp[2])) ? Math.max(0, Number(rawBattle.nodeHp[2])) : 0,
+          Number.isFinite(Number(rawBattle.nodeHp[3])) ? Math.max(0, Number(rawBattle.nodeHp[3])) : 0,
         ]
       : [V12_ALTAR_NODE_MAX_HP, V12_ALTAR_NODE_MAX_HP, V12_ALTAR_NODE_MAX_HP, V12_ALTAR_NODE_MAX_HP];
+
+  const rawWindowVal = Number(rawBattle?.sourceBreakWindowSec);
+  const sanitizedSourceBreakWindowSec = Number.isFinite(rawWindowVal)
+    ? Math.min(V12_ALTAR_WINDOW_MAX_SEC, Math.max(0, rawWindowVal))
+    : 0;
+  const nodeWindowExtended: [boolean, boolean, boolean, boolean] = [0, 1, 2, 3].map(
+    (i) =>
+      Boolean(Array.isArray(rawBattle?.nodeWindowExtended) ? rawBattle.nodeWindowExtended[i] : false) &&
+      !nodesRemaining[i]
+  ) as [boolean, boolean, boolean, boolean];
+  const sageReopenEventIds: string[] = Array.isArray(rawBattle?.sageReopenEventIds)
+    ? Array.from(
+        new Set(
+          rawBattle.sageReopenEventIds.filter(
+            (id): id is string => typeof id === 'string' && id.trim().length > 0
+          )
+        )
+      ).slice(0, V12_ALTAR_SAGE_REOPEN_MAX_USES)
+    : [];
+  const rawReopenUsed = Number(rawBattle?.sageReopenUsedCount);
+  const flooredReopenUsed = Number.isFinite(rawReopenUsed) ? Math.max(0, Math.floor(rawReopenUsed)) : 0;
+  const sageReopenUsedCount = Math.min(
+    V12_ALTAR_SAGE_REOPEN_MAX_USES,
+    Math.max(flooredReopenUsed, sageReopenEventIds.length)
+  );
+  const rawCooldownVal = Number(rawBattle?.windowReopenCooldownSec);
+  const windowReopenCooldownSec = Number.isFinite(rawCooldownVal)
+    ? Math.min(V12_ALTAR_SAGE_REOPEN_COOLDOWN_SEC, Math.max(0, rawCooldownVal))
+    : 0;
+  const windowLastTickAt =
+    typeof rawBattle?.windowLastTickAt === 'number' &&
+    Number.isFinite(rawBattle.windowLastTickAt) &&
+    rawBattle.windowLastTickAt > 0
+      ? rawBattle.windowLastTickAt
+      : null;
+  const rawCloseCount = Number(rawBattle?.windowCloseCounterCount);
+  const windowCloseCounterCount = Number.isFinite(rawCloseCount)
+    ? Math.max(0, Math.floor(rawCloseCount))
+    : 0;
 
   const allNodesDestroyed = nodesRemaining.every((rem) => !rem);
   const hasEvidence = Boolean(evidence);
@@ -1265,7 +1318,7 @@ function sanitizeV12AltarAndAncestors(
         route: rawBattle?.route === 'force' || rawBattle?.route === 'sages' ? rawBattle.route : null,
         nodesRemaining,
         nodeHp,
-        sourceBreakWindowSec: Math.max(0, Number(rawBattle?.sourceBreakWindowSec) || 0),
+        sourceBreakWindowSec: sanitizedSourceBreakWindowSec,
         interferenceBlocked: false,
         ancestorsTerminated: false,
         retreatCount: Math.max(0, Math.floor(Number(rawBattle?.retreatCount) || 0)),
@@ -1279,6 +1332,12 @@ function sanitizeV12AltarAndAncestors(
             : undefined,
         tenAncestorsDefeatedInFinal: false,
         playerDeliveredFinalShatter: false,
+        nodeWindowExtended,
+        sageReopenUsedCount,
+        sageReopenEventIds,
+        windowReopenCooldownSec,
+        windowLastTickAt,
+        windowCloseCounterCount,
       },
     };
   }
@@ -1388,7 +1447,7 @@ function sanitizeV12AltarAndAncestors(
       route: rawBattle?.route === 'force' || rawBattle?.route === 'sages' ? rawBattle.route : null,
       nodesRemaining,
       nodeHp,
-      sourceBreakWindowSec: Math.max(0, Number(rawBattle?.sourceBreakWindowSec) || 0),
+      sourceBreakWindowSec: sanitizedSourceBreakWindowSec,
       interferenceBlocked: Boolean(rawBattle?.interferenceBlocked),
       ancestorsTerminated,
       retreatCount: Math.max(0, Math.floor(Number(rawBattle?.retreatCount) || 0)),
@@ -1402,6 +1461,12 @@ function sanitizeV12AltarAndAncestors(
           : undefined,
       tenAncestorsDefeatedInFinal,
       playerDeliveredFinalShatter,
+      nodeWindowExtended,
+      sageReopenUsedCount,
+      sageReopenEventIds,
+      windowReopenCooldownSec,
+      windowLastTickAt,
+      windowCloseCounterCount,
     },
   };
 }
@@ -5767,18 +5832,41 @@ export function triggerAltarFinalBattle(
     v12.primordialResearch.consciousnessInterferenceBlocked &&
     flags.includes('flag_v12_consciousness_interference_blocked');
 
-  const breakWindow = studiedOk && crackedOk ? (route === 'sages' ? 35 : 20) : 0;
+  const breakWindow =
+    studiedOk && crackedOk
+      ? route === 'sages'
+        ? V12_ALTAR_SAGES_WINDOW_SEC
+        : V12_ALTAR_FORCE_WINDOW_SEC
+      : 0;
+  const existingBattle = v12.altarFinalBattle;
+  const prevNodesRemaining = existingBattle?.nodesRemaining ?? [true, true, true, true];
+  const prevExtended = existingBattle?.nodeWindowExtended ?? [false, false, false, false];
+  const nodeWindowExtended: [boolean, boolean, boolean, boolean] = [0, 1, 2, 3].map(
+    (i) => Boolean(prevExtended[i]) && !prevNodesRemaining[i]
+  ) as [boolean, boolean, boolean, boolean];
 
   v12.altarFinalBattle = {
-    ...v12.altarFinalBattle,
+    ...existingBattle,
     active: true,
     route,
     interferenceBlocked: interferenceBlockedOk,
     sourceBreakWindowSec: breakWindow,
     triggeredAt: effectiveNow,
     previousSafeReturnMapId: 'xii_m22_myriad_ancestor_altar_periphery',
+    nodeWindowExtended,
+    sageReopenUsedCount: Math.min(
+      V12_ALTAR_SAGE_REOPEN_MAX_USES,
+      Math.max(
+        Math.floor(Number(existingBattle?.sageReopenUsedCount) || 0),
+        (existingBattle?.sageReopenEventIds ?? []).length
+      )
+    ),
+    sageReopenEventIds: [...(existingBattle?.sageReopenEventIds ?? [])],
+    windowReopenCooldownSec: Math.max(0, Number(existingBattle?.windowReopenCooldownSec) || 0),
+    windowLastTickAt: effectiveNow,
+    windowCloseCounterCount: Math.max(0, Math.floor(Number(existingBattle?.windowCloseCounterCount) || 0)),
   };
-  const msg = `【原初终极祭坛决战启动（${route === 'sages' ? '路线B·先贤共鸣' : '路线A·强攻破源'}）】进入独立终局战斗状态，可击碎四枚本源节点斩断始祖复活根基！`;
+  const msg = `【原初终极祭坛决战启动（${route === 'sages' ? '路线B·先贤共鸣' : '路线A·强攻破源'}）】进入独立终局战斗状态，开启 ${breakWindow}s 破源窗口！`;
   pushV12Log(state, msg, effectiveNow);
   return { ok: true, message: msg };
 }
@@ -5817,12 +5905,325 @@ export function retreatAltarFinalBattle(
   return { ok: true, message: msg };
 }
 
+export interface AltarBreakWindowAdvanceResult {
+  ticked: boolean;
+  windowClosedThisTick: boolean;
+  prevWindowSec: number;
+  nextWindowSec: number;
+  counterDamage: number;
+  nodesRecoveredCount: number;
+}
+
+/**
+ * 权威推进 XII-24 终局祭坛破源窗口计时（在线与离线统一规则）：
+ * - 仅在激活状态且处于 XII-24（或显式传入 inActiveBattleOverride）时递减；
+ * - sourceBreakWindowSec = max(0, sourceBreakWindowSec - dt)；
+ * - 窗口由正转零瞬间触发高原意识反制（恢复 99.9% 本源干扰、未碎节点 +10% 修复、在战高原意识补 15% 护盾、施加 8% 震荡反击），
+ *   同时保留已破坏节点与已消耗的先贤共鸣重开次数。
+ */
+export function advanceAltarBreakWindow(
+  state: GameState,
+  dt: number,
+  options?: {
+    now?: number;
+    isOffline?: boolean;
+    source?: 'online_tick' | 'combat_tick' | 'offline_sim';
+    inActiveBattleOverride?: boolean;
+  }
+): AltarBreakWindowAdvanceResult {
+  const effectiveNow = options?.now !== undefined ? options.now : getDeterministicStateNow(state);
+  const v12 = state.volume12;
+  const battle = v12?.altarFinalBattle;
+  const currentWin =
+    battle && typeof battle.sourceBreakWindowSec === 'number' && Number.isFinite(battle.sourceBreakWindowSec)
+      ? Math.max(0, battle.sourceBreakWindowSec)
+      : 0;
+  const noop: AltarBreakWindowAdvanceResult = {
+    ticked: false,
+    windowClosedThisTick: false,
+    prevWindowSec: currentWin,
+    nextWindowSec: currentWin,
+    counterDamage: 0,
+    nodesRecoveredCount: 0,
+  };
+
+  if (!isModEnabled(state, 'perfect_zhetian') || !v12?.enteredAt || !battle?.active) {
+    return noop;
+  }
+  const inAltarMap =
+    options?.inActiveBattleOverride === true || state.currentMapId === VOLUME12_ALTAR_FINAL_MAP_ID;
+  if (!inAltarMap) {
+    return noop;
+  }
+  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, 'XII-24 破源窗口计时');
+  if (!writeGate.allowed) {
+    return noop;
+  }
+  const curEnding = normalizeV12EndingType(v12.endingReached);
+  if (curEnding !== 'none' && isV12EndingIrreversible(curEnding)) {
+    return noop;
+  }
+  if (typeof dt !== 'number' || !Number.isFinite(dt) || dt <= 0) {
+    return noop;
+  }
+
+  const safeDt = Math.min(86400, Math.max(0, dt));
+  const prevWindowSec = Math.min(V12_ALTAR_WINDOW_MAX_SEC, currentWin);
+  const prevCooldownSec =
+    typeof battle.windowReopenCooldownSec === 'number' && Number.isFinite(battle.windowReopenCooldownSec)
+      ? Math.max(0, battle.windowReopenCooldownSec)
+      : 0;
+
+  const nextWindowSec = Math.max(0, Number((prevWindowSec - safeDt).toFixed(4)));
+  const nextCooldownSec = Math.max(0, Number((prevCooldownSec - safeDt).toFixed(4)));
+
+  battle.sourceBreakWindowSec = nextWindowSec;
+  battle.windowReopenCooldownSec = nextCooldownSec;
+  battle.windowLastTickAt = effectiveNow;
+
+  const windowClosedThisTick = prevWindowSec > 0 && nextWindowSec <= 0;
+  let counterDamage = 0;
+  let nodesRecoveredCount = 0;
+
+  if (windowClosedThisTick) {
+    battle.windowCloseCounterCount = Math.max(0, Math.floor(Number(battle.windowCloseCounterCount) || 0)) + 1;
+    battle.interferenceBlocked = false;
+    battle.windowReopenCooldownSec = Math.max(
+      battle.windowReopenCooldownSec,
+      V12_ALTAR_CLOSE_COOLDOWN_FLOOR_SEC
+    );
+
+    // 未毁节点修复 +10%（绝不复活已毁节点）
+    for (let i = 0; i < 4; i += 1) {
+      if (battle.nodesRemaining[i] && battle.nodeHp[i] > 0 && battle.nodeHp[i] < V12_ALTAR_NODE_MAX_HP) {
+        battle.nodeHp[i] = Math.min(
+          V12_ALTAR_NODE_MAX_HP,
+          battle.nodeHp[i] + Math.round(V12_ALTAR_NODE_MAX_HP * 0.1)
+        );
+        nodesRecoveredCount += 1;
+      }
+    }
+
+    // 若正在与高原意识本体交战，为其补充 15% 本源反制护盾
+    if (state.combat?.activeMonsterId === 'v12_boss_plateau_consciousness' && state.combat.bossPhaseState) {
+      const shieldAdd = Math.max(1, Math.round((state.combat.monsterMaxHp || 3.6e29) * 0.15));
+      const maxShieldCap = Math.max(shieldAdd, Math.round((state.combat.monsterMaxHp || 3.6e29) * 0.35));
+      const nextShield = Math.min(maxShieldCap, state.combat.bossPhaseState.shieldHp + shieldAdd);
+      state.combat.bossPhaseState.shieldHp = nextShield;
+      state.combat.bossPhaseState.shieldMaxHp = Math.max(
+        state.combat.bossPhaseState.shieldMaxHp,
+        nextShield
+      );
+      state.combat.bossPhaseState.lastPhaseBanner =
+        '破源窗口耗尽！高原意识重聚 99.9% 本源防护并震荡反噬！';
+    }
+
+    // 施加一次确定性震荡反击（在线与离线统一规则，封顶保留至少 1 点生命以免状态割裂）
+    const derived = computeDerivedStats(state);
+    const rawCounter = Math.max(1, Math.round(derived.maxHp * 0.08));
+    counterDamage = Math.min(Math.max(0, Math.floor(state.currentHp) - 1), rawCounter);
+    if (counterDamage > 0) {
+      state.currentHp = Math.max(1, state.currentHp - counterDamage);
+    }
+
+    pushV12Log(
+      state,
+      '【破源窗口关闭反制】破源窗口归零，高原意识恢复 99.9% 本源减伤并震荡反噬，须等待冷却后借先贤共鸣重开窗口。',
+      effectiveNow
+    );
+  }
+
+  return {
+    ticked: true,
+    windowClosedThisTick,
+    prevWindowSec,
+    nextWindowSec,
+    counterDamage,
+    nodesRecoveredCount,
+  };
+}
+
+export function reopenAltarBreakWindowWithSageResonance(
+  state: GameState,
+  now?: number,
+  options?: { eventId?: string }
+): {
+  ok: boolean;
+  windowSec: number;
+  remainingUses: number;
+  message: string;
+} {
+  const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
+  const v12 = state.volume12;
+  const battle = v12?.altarFinalBattle;
+  const curUsed = battle
+    ? Math.min(
+        V12_ALTAR_SAGE_REOPEN_MAX_USES,
+        Math.max(
+          Math.floor(Number(battle.sageReopenUsedCount) || 0),
+          (battle.sageReopenEventIds ?? []).length
+        )
+      )
+    : 0;
+  const curRemaining = Math.max(0, V12_ALTAR_SAGE_REOPEN_MAX_USES - curUsed);
+
+  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '先贤共鸣重开破源窗口');
+  if (!writeGate.allowed) {
+    return {
+      ok: false,
+      windowSec: 0,
+      remainingUses: curRemaining,
+      message: writeGate.reason ?? '当前存档处于全局只读终局态。',
+    };
+  }
+  if (!isModEnabled(state, 'perfect_zhetian') || !v12?.enteredAt || !battle?.active) {
+    return {
+      ok: false,
+      windowSec: 0,
+      remainingUses: curRemaining,
+      message: '须在【XII-24 原初终极祭坛】已启动终局决战时方可发动先贤共鸣。',
+    };
+  }
+  if (state.currentMapId !== VOLUME12_ALTAR_FINAL_MAP_ID) {
+    return {
+      ok: false,
+      windowSec: 0,
+      remainingUses: curRemaining,
+      message: '必须在【XII-24 原初终极祭坛】境内方可发动先贤共鸣。',
+    };
+  }
+  const curEnding = normalizeV12EndingType(v12.endingReached);
+  if (curEnding !== 'none' && isV12EndingIrreversible(curEnding)) {
+    return {
+      ok: false,
+      windowSec: 0,
+      remainingUses: curRemaining,
+      message: '已达成不可逆结局，无法重开破源窗口。',
+    };
+  }
+  const altarAuth = checkV12OperationAuthority(state, 'altar_final', VOLUME12_ALTAR_FINAL_MAP_ID, effectiveNow);
+  if (!altarAuth.ok) {
+    return {
+      ok: false,
+      windowSec: 0,
+      remainingUses: curRemaining,
+      message: altarAuth.reason ?? '需具备实证 P10 权能方可发动先贤共鸣。',
+    };
+  }
+  const readiness = evaluateV12ShatterOriginReadiness(state);
+  if (!readiness.readyForAltarTrigger) {
+    return {
+      ok: false,
+      windowSec: 0,
+      remainingUses: curRemaining,
+      message: readiness.unmetReasons[0] ?? '须完成 C01–C10 全部前置条件方能发动先贤共鸣。',
+    };
+  }
+
+  const verifiedEv = resolveVerifiedV12AuthorityEvidence(extractV12AuthorityEvidenceFromState(state));
+  v12.tenFiendsDefeated = verifiedEv.verifiedTenFiends;
+  v12.sageMarks = verifiedEv.verifiedSageMarks;
+  if (verifiedEv.verifiedSageMarks.length < 6) {
+    return {
+      ok: false,
+      windowSec: 0,
+      remainingUses: curRemaining,
+      message: `需集齐 6 枚实证先贤印记方可发动先贤共鸣重开窗口（当前 ${verifiedEv.verifiedSageMarks.length} / 6）。`,
+    };
+  }
+  const flags = state.lore?.plotFlags ?? [];
+  const researchOk =
+    v12.primordialResearch.plateauConsciousnessStudied &&
+    flags.includes('flag_v12_plateau_consciousness_studied') &&
+    v12.primordialResearch.revivalMechanismCracked &&
+    (flags.includes('flag_v12_revival_mechanism_cracked') ||
+      flags.includes('flag_v12_revival_research_done')) &&
+    v12.primordialResearch.consciousnessInterferenceBlocked &&
+    flags.includes('flag_v12_consciousness_interference_blocked');
+  if (!researchOk) {
+    return {
+      ok: false,
+      windowSec: 0,
+      remainingUses: curRemaining,
+      message: '须先完成原初祭坛研究并取得干扰阻断实证方能重开窗口。',
+    };
+  }
+
+  if (battle.sourceBreakWindowSec > 0) {
+    return {
+      ok: false,
+      windowSec: battle.sourceBreakWindowSec,
+      remainingUses: curRemaining,
+      message: `当前破源窗口仍余 ${battle.sourceBreakWindowSec.toFixed(1)}s，无需重复开启。`,
+    };
+  }
+  const cdRemaining =
+    typeof battle.windowReopenCooldownSec === 'number' && Number.isFinite(battle.windowReopenCooldownSec)
+      ? Math.max(0, battle.windowReopenCooldownSec)
+      : 0;
+  if (cdRemaining > 0) {
+    return {
+      ok: false,
+      windowSec: 0,
+      remainingUses: curRemaining,
+      message: `先贤共鸣尚在调息冷却中（剩余 ${cdRemaining.toFixed(1)}s）。`,
+    };
+  }
+  if (curUsed >= V12_ALTAR_SAGE_REOPEN_MAX_USES) {
+    return {
+      ok: false,
+      windowSec: 0,
+      remainingUses: 0,
+      message: `先贤共鸣重开次数已耗尽（${curUsed} / ${V12_ALTAR_SAGE_REOPEN_MAX_USES}）。`,
+    };
+  }
+
+  const existingIds = Array.isArray(battle.sageReopenEventIds) ? [...battle.sageReopenEventIds] : [];
+  const nextIndex = curUsed + 1;
+  const eventId =
+    options?.eventId && options.eventId.trim().length > 0
+      ? options.eventId.trim()
+      : `v12_sage_reopen_${effectiveNow}_${nextIndex}`;
+  if (existingIds.includes(eventId)) {
+    return {
+      ok: false,
+      windowSec: 0,
+      remainingUses: curRemaining,
+      message: '检测到重复的先贤共鸣重开凭证，已拒绝再次消费。',
+    };
+  }
+
+  battle.sageReopenEventIds = [...existingIds, eventId];
+  battle.sageReopenUsedCount = nextIndex;
+  battle.sourceBreakWindowSec = V12_ALTAR_SAGE_REOPEN_WINDOW_SEC;
+  battle.windowReopenCooldownSec = V12_ALTAR_SAGE_REOPEN_COOLDOWN_SEC;
+  battle.interferenceBlocked = true;
+  battle.windowLastTickAt = effectiveNow;
+
+  const remainingAfter = Math.max(0, V12_ALTAR_SAGE_REOPEN_MAX_USES - nextIndex);
+  const msg = `【先贤共鸣·重开破源窗口】六位先贤残意合鸣，撕开 ${V12_ALTAR_SAGE_REOPEN_WINDOW_SEC}s 破源窗口（剩余可重开 ${remainingAfter} 次）！`;
+  pushV12Log(state, msg, effectiveNow);
+  return {
+    ok: true,
+    windowSec: V12_ALTAR_SAGE_REOPEN_WINDOW_SEC,
+    remainingUses: remainingAfter,
+    message: msg,
+  };
+}
+
 export function attackAltarSourceNode(
   state: GameState,
   nodeIndex: 0 | 1 | 2 | 3,
   rawDamage: number,
   now?: number
-): { ok: boolean; effectiveDamage: number; nodeDestroyed: boolean; allNodesDestroyed: boolean; message: string } {
+): {
+  ok: boolean;
+  effectiveDamage: number;
+  nodeDestroyed: boolean;
+  allNodesDestroyed: boolean;
+  windowExtendedSec: number;
+  message: string;
+} {
   const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
   const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '攻击本源节点');
   if (!writeGate.allowed) {
@@ -5831,6 +6232,7 @@ export function attackAltarSourceNode(
       effectiveDamage: 0,
       nodeDestroyed: false,
       allNodesDestroyed: false,
+      windowExtendedSec: 0,
       message: writeGate.reason ?? '当前存档处于全局只读终局态。',
     };
   }
@@ -5840,6 +6242,7 @@ export function attackAltarSourceNode(
       effectiveDamage: 0,
       nodeDestroyed: false,
       allNodesDestroyed: false,
+      windowExtendedSec: 0,
       message: '须先在【XII-24 原初终极祭坛】主动开启最终决战状态。',
     };
   }
@@ -5849,6 +6252,7 @@ export function attackAltarSourceNode(
       effectiveDamage: 0,
       nodeDestroyed: false,
       allNodesDestroyed: false,
+      windowExtendedSec: 0,
       message: '必须在【XII-24 原初终极祭坛】境内方可攻击祭坛本源节点。',
     };
   }
@@ -5859,6 +6263,7 @@ export function attackAltarSourceNode(
       effectiveDamage: 0,
       nodeDestroyed: false,
       allNodesDestroyed: false,
+      windowExtendedSec: 0,
       message: altarAuth.reason ?? '需具备实证 P10 权能方可攻击祭坛本源节点。',
     };
   }
@@ -5869,6 +6274,7 @@ export function attackAltarSourceNode(
       effectiveDamage: 0,
       nodeDestroyed: false,
       allNodesDestroyed: false,
+      windowExtendedSec: 0,
       message: '已达成不可逆结局，终局祭坛战斗已永久关闭。',
     };
   }
@@ -5882,6 +6288,7 @@ export function attackAltarSourceNode(
       effectiveDamage: 0,
       nodeDestroyed: false,
       allNodesDestroyed: false,
+      windowExtendedSec: 0,
       message: preReason,
     };
   }
@@ -5892,6 +6299,7 @@ export function attackAltarSourceNode(
       effectiveDamage: 0,
       nodeDestroyed: true,
       allNodesDestroyed: battle.nodesRemaining.every((r) => !r),
+      windowExtendedSec: 0,
       message: `第 ${nodeIndex + 1} 枚祭坛本源节点已被摧毁。`,
     };
   }
@@ -5911,8 +6319,19 @@ export function attackAltarSourceNode(
   const nextHp = Math.max(0, battle.nodeHp[nodeIndex] - effectiveDamage);
   battle.nodeHp[nodeIndex] = nextHp;
   const nodeDestroyed = nextHp <= 0;
+  let windowExtendedSec = 0;
   if (nodeDestroyed) {
     battle.nodesRemaining[nodeIndex] = false;
+    if (!battle.nodeWindowExtended) {
+      battle.nodeWindowExtended = [false, false, false, false];
+    }
+    if (windowOpen && !battle.nodeWindowExtended[nodeIndex]) {
+      battle.nodeWindowExtended[nodeIndex] = true;
+      const beforeWin = Math.max(0, battle.sourceBreakWindowSec);
+      const afterWin = Math.min(V12_ALTAR_WINDOW_MAX_SEC, beforeWin + V12_ALTAR_NODE_EXTEND_SEC);
+      battle.sourceBreakWindowSec = afterWin;
+      windowExtendedSec = Number((afterWin - beforeWin).toFixed(4));
+    }
   }
   const allNodesDestroyed = battle.nodesRemaining.every((rem) => !rem);
   if (allNodesDestroyed) {
@@ -5924,9 +6343,12 @@ export function attackAltarSourceNode(
     effectiveDamage,
     nodeDestroyed,
     allNodesDestroyed,
+    windowExtendedSec,
     message: windowOpen
-      ? `破源重击命中第 ${nodeIndex + 1} 枚本源节点，造成真实伤害！`
-      : `本源护盾激活（99.9% 减伤），请先完成破源研究并阻断高原意识修复！`,
+      ? windowExtendedSec > 0
+        ? `破源重击摧毁第 ${nodeIndex + 1} 枚本源节点，破源窗口延长 +${windowExtendedSec}s！`
+        : `破源重击命中第 ${nodeIndex + 1} 枚本源节点，造成真实伤害！`
+      : `本源护盾激活（99.9% 减伤），请先开启破源窗口并阻断高原意识修复！`,
   };
 }
 

@@ -334,6 +334,7 @@ import {
   enterVolume12,
   getEffectiveRealmDisplay,
   purifyV12CorruptionSafely,
+  reopenAltarBreakWindowWithSageResonance,
   resolveVolume12Ending,
   retreatAltarFinalBattle,
   triggerAltarFinalBattle,
@@ -4489,6 +4490,14 @@ export default function App() {
               mutateGame((d) => {
                 const derived = computeDerivedStats(d);
                 const res = attackAltarSourceNode(d, nodeIndex, derived.atk);
+                persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playBreakthrough();
+            }}
+            onReopenAltarWindow={() => {
+              mutateGame((d) => {
+                const res = reopenAltarBreakWindowWithSageResonance(d);
                 persistIfFormal(d);
                 showToast(res.message);
               });

@@ -25,7 +25,9 @@ import {
 } from './skillSystem';
 import { computeDerivedStats } from './statsSystem';
 import { isV11Map, settleV11CorruptionExposure } from './v11CorruptionSystem';
+import { VOLUME12_ALTAR_FINAL_MAP_ID } from '../data/volume12WorldData';
 import {
+  advanceAltarBreakWindow,
   checkGlobalSaveWriteAccess,
   checkV12GatheringAccess,
   checkV12RecipeAuthority,
@@ -424,10 +426,19 @@ export function tickGame(
   const stats = computeDerivedStats(state);
   syncLeaderboardPeakCombatPower(state, stats.combatPower, options.now);
 
-  // Out-of-combat passive regeneration
+  // Out-of-combat passive regeneration & non-combat XII-24 break-window countdown
   if (state.activity.type !== 'combat') {
     state.currentHp = Math.min(stats.maxHp, state.currentHp + stats.maxHp * 0.06 * dt);
     state.currentQi = Math.min(stats.maxQi, state.currentQi + stats.maxQi * 0.08 * dt);
+    if (
+      state.currentMapId === VOLUME12_ALTAR_FINAL_MAP_ID &&
+      state.volume12?.altarFinalBattle?.active
+    ) {
+      advanceAltarBreakWindow(state, dt, {
+        now: options.now,
+        source: 'online_tick',
+      });
+    }
   }
 
   if (state.activity.type === 'combat') {
