@@ -71,6 +71,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
 }) => {
   const entryGate = checkVolume12EntryEligibility(state);
   const writeAccess = checkGlobalSaveWriteAccess(state, getDeterministicStateNow(state), '第十二卷');
+  const isTerminalReadOnly = !writeAccess.allowed;
   const v12 = state.volume12;
   const realmDisplay = getEffectiveRealmDisplay(state);
   const canonicalStage = getCanonicalV12R29StageInfo(state);
@@ -405,22 +406,46 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
-              onClick={onPurifyCorruption}
-              className="px-3 py-1.5 text-xs bg-[#1E2A23] text-[#67B996] border border-[#67B996]/40 rounded-xs cursor-pointer hover:bg-[#25372D]"
+              disabled={isTerminalReadOnly}
+              onClick={() => {
+                if (isTerminalReadOnly) return;
+                onPurifyCorruption();
+              }}
+              className={`px-3 py-1.5 text-xs border rounded-xs transition-colors ${
+                isTerminalReadOnly
+                  ? 'bg-[#171B22] text-[#6E685D] border-[#E8E2D5]/10 opacity-50 cursor-not-allowed'
+                  : 'bg-[#1E2A23] text-[#67B996] border-[#67B996]/40 cursor-pointer hover:bg-[#25372D]'
+              }`}
             >
               免费静心净蚀 (-40)
             </button>
             <button
               type="button"
-              onClick={() => onUsePurifyPill('pill_v12_clear_origin_elixir')}
-              className="px-3 py-1.5 text-xs bg-[#1A202D] text-[#DFD3FA] border border-[#B496EC]/35 rounded-xs cursor-pointer hover:bg-[#232B3D]"
+              disabled={isTerminalReadOnly}
+              onClick={() => {
+                if (isTerminalReadOnly) return;
+                onUsePurifyPill('pill_v12_clear_origin_elixir');
+              }}
+              className={`px-3 py-1.5 text-xs border rounded-xs transition-colors ${
+                isTerminalReadOnly
+                  ? 'bg-[#171B22] text-[#6E685D] border-[#E8E2D5]/10 opacity-50 cursor-not-allowed'
+                  : 'bg-[#1A202D] text-[#DFD3FA] border-[#B496EC]/35 cursor-pointer hover:bg-[#232B3D]'
+              }`}
             >
               清源稳神丹 (-40)
             </button>
             <button
               type="button"
-              onClick={() => onUsePurifyPill('pill_v12_pure_lotus_dew')}
-              className="px-3 py-1.5 text-xs bg-[#1A202D] text-[#E2C896] border border-[#C9A96E]/35 rounded-xs cursor-pointer hover:bg-[#232B3D]"
+              disabled={isTerminalReadOnly}
+              onClick={() => {
+                if (isTerminalReadOnly) return;
+                onUsePurifyPill('pill_v12_pure_lotus_dew');
+              }}
+              className={`px-3 py-1.5 text-xs border rounded-xs transition-colors ${
+                isTerminalReadOnly
+                  ? 'bg-[#171B22] text-[#6E685D] border-[#E8E2D5]/10 opacity-50 cursor-not-allowed'
+                  : 'bg-[#1A202D] text-[#E2C896] border-[#C9A96E]/35 cursor-pointer hover:bg-[#232B3D]'
+              }`}
             >
               净世莲心露 (-65)
             </button>
@@ -754,12 +779,15 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
                     </div>
                     <button
                       type="button"
-                      disabled={!remaining}
-                      onClick={() => onAttackAltarNode?.(nodeIdx)}
+                      disabled={!remaining || isTerminalReadOnly}
+                      onClick={() => {
+                        if (!remaining || isTerminalReadOnly) return;
+                        onAttackAltarNode?.(nodeIdx);
+                      }}
                       className={`w-full px-2.5 py-1 text-xs rounded-xs border ${
-                        remaining
+                        remaining && !isTerminalReadOnly
                           ? 'bg-[#30201C] text-[#F5CBA7] border-[#E07A68]/45 hover:bg-[#3F2720] cursor-pointer'
-                          : 'bg-[#141A18] text-[#6E7773] border-[#E8E2D5]/10 cursor-not-allowed'
+                          : 'bg-[#141A18] text-[#6E7773] border-[#E8E2D5]/10 opacity-50 cursor-not-allowed'
                       }`}
                     >
                       {remaining ? `攻击第 ${nodeIdx + 1} 枚节点` : '节点已碎裂'}
@@ -772,22 +800,46 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={onRetreatAltarBattle}
-                className="px-3 py-1 text-xs bg-[#2A2018] text-[#F0B27A] border border-[#F0B27A]/40 rounded-xs cursor-pointer"
+                disabled={isTerminalReadOnly}
+                onClick={() => {
+                  if (isTerminalReadOnly) return;
+                  onRetreatAltarBattle();
+                }}
+                className={`px-3 py-1 text-xs rounded-xs border ${
+                  isTerminalReadOnly
+                    ? 'bg-[#171B22] text-[#6E685D] border-[#E8E2D5]/10 opacity-50 cursor-not-allowed'
+                    : 'bg-[#2A2018] text-[#F0B27A] border-[#F0B27A]/40 cursor-pointer'
+                }`}
               >
                 安全撤回祭坛外围
               </button>
               <button
                 type="button"
-                onClick={() => onResolveEnding('seal_darkness')}
-                className="px-3 py-1 text-xs bg-[#1E2330] text-[#D7DFEA] border border-[#8DA6CE]/35 rounded-xs cursor-pointer"
+                disabled={isTerminalReadOnly}
+                onClick={() => {
+                  if (isTerminalReadOnly) return;
+                  onResolveEnding('seal_darkness');
+                }}
+                className={`px-3 py-1 text-xs rounded-xs border ${
+                  isTerminalReadOnly
+                    ? 'bg-[#171B22] text-[#6E685D] border-[#E8E2D5]/10 opacity-50 cursor-not-allowed'
+                    : 'bg-[#1E2330] text-[#D7DFEA] border-[#8DA6CE]/35 cursor-pointer'
+                }`}
               >
                 结算结局①·暂封黑暗
               </button>
               <button
                 type="button"
-                onClick={() => onResolveEnding('shatter_origin')}
-                className="px-3 py-1 text-xs bg-[#C9A96E] text-[#111317] font-semibold rounded-xs cursor-pointer"
+                disabled={isTerminalReadOnly}
+                onClick={() => {
+                  if (isTerminalReadOnly) return;
+                  onResolveEnding('shatter_origin');
+                }}
+                className={`px-3 py-1 text-xs rounded-xs ${
+                  isTerminalReadOnly
+                    ? 'bg-[#171B22] text-[#6E685D] border border-[#E8E2D5]/10 opacity-50 cursor-not-allowed'
+                    : 'bg-[#C9A96E] text-[#111317] font-semibold cursor-pointer'
+                }`}
               >
                 结算真结局②·永久破源
               </button>
@@ -797,29 +849,61 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
           <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E8E2D5]/10">
             <button
               type="button"
-              onClick={() => onTriggerAltarBattle('force')}
-              className="px-3 py-1 text-xs bg-[#1E2330] text-[#E8E2D5] border border-[#E8E2D5]/20 rounded-xs cursor-pointer"
+              disabled={isTerminalReadOnly}
+              onClick={() => {
+                if (isTerminalReadOnly) return;
+                onTriggerAltarBattle('force');
+              }}
+              className={`px-3 py-1 text-xs rounded-xs border ${
+                isTerminalReadOnly
+                  ? 'bg-[#171B22] text-[#6E685D] border-[#E8E2D5]/10 opacity-50 cursor-not-allowed'
+                  : 'bg-[#1E2330] text-[#E8E2D5] border-[#E8E2D5]/20 cursor-pointer'
+              }`}
             >
               XII-24 主动触发最终战（路线A·强攻破源）
             </button>
             <button
               type="button"
-              onClick={() => onTriggerAltarBattle('sages')}
-              className="px-3 py-1 text-xs bg-[#212738] text-[#DFD3FA] border border-[#B496EC]/35 rounded-xs cursor-pointer"
+              disabled={isTerminalReadOnly}
+              onClick={() => {
+                if (isTerminalReadOnly) return;
+                onTriggerAltarBattle('sages');
+              }}
+              className={`px-3 py-1 text-xs rounded-xs border ${
+                isTerminalReadOnly
+                  ? 'bg-[#171B22] text-[#6E685D] border-[#E8E2D5]/10 opacity-50 cursor-not-allowed'
+                  : 'bg-[#212738] text-[#DFD3FA] border-[#B496EC]/35 cursor-pointer'
+              }`}
             >
               XII-24 主动触发最终战（路线B·借先贤之力）
             </button>
             <button
               type="button"
-              onClick={() => onResolveEnding('seal_darkness')}
-              className="px-3 py-1 text-xs bg-[#1A212E] text-[#D7DFEA] border border-[#8DA6CE]/30 rounded-xs cursor-pointer"
+              disabled={isTerminalReadOnly}
+              onClick={() => {
+                if (isTerminalReadOnly) return;
+                onResolveEnding('seal_darkness');
+              }}
+              className={`px-3 py-1 text-xs rounded-xs border ${
+                isTerminalReadOnly
+                  ? 'bg-[#171B22] text-[#6E685D] border-[#E8E2D5]/10 opacity-50 cursor-not-allowed'
+                  : 'bg-[#1A212E] text-[#D7DFEA] border-[#8DA6CE]/30 cursor-pointer'
+              }`}
             >
               结算结局①·暂封黑暗
             </button>
             <button
               type="button"
-              onClick={() => onResolveEnding('shatter_origin')}
-              className="px-3 py-1 text-xs bg-[#2A2418] text-[#E8D2A4] border border-[#C9A96E]/45 rounded-xs cursor-pointer"
+              disabled={isTerminalReadOnly}
+              onClick={() => {
+                if (isTerminalReadOnly) return;
+                onResolveEnding('shatter_origin');
+              }}
+              className={`px-3 py-1 text-xs rounded-xs border ${
+                isTerminalReadOnly
+                  ? 'bg-[#171B22] text-[#6E685D] border-[#E8E2D5]/10 opacity-50 cursor-not-allowed'
+                  : 'bg-[#2A2418] text-[#E8D2A4] border-[#C9A96E]/45 cursor-pointer'
+              }`}
             >
               结算真结局②·永久破源
             </button>

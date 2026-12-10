@@ -687,7 +687,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
             <div className="space-y-4">
               {effectiveIsAbnormal ? (
                 renderAbnormalPanel()
-              ) : effectiveHasSave && !confirmNew ? (
+              ) : effectiveHasSave && (!confirmNew || effectiveIsTerminalReadOnlyView || isTerminalLockedSaveStatus(effectiveStatus)) ? (
                 <div className="space-y-4">
                   <div className="border-t border-b border-[#C9A96E]/20 py-3.5 text-sm text-[#D6CEBE] flex items-center justify-between">
                     <div>
@@ -696,6 +696,15 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                     </div>
                     <span className="text-[#C9A96E] font-medium">{savedRealmName}</span>
                   </div>
+
+                  {effectiveIsTerminalReadOnlyView && (
+                    <div
+                      data-testid="legacy-terminal-readonly-banner"
+                      className="p-2.5 bg-[#2A1416] border border-[#D46B6B]/50 rounded-xs text-[11px] text-[#F4B8B8]"
+                    >
+                      当前存档已触发第十二卷坏结局全局只读锁：可点击「继续修行」只读查看，禁止重开并覆盖当前存档。
+                    </div>
+                  )}
 
                   <div className="flex flex-col sm:flex-row gap-3">
                     <button
@@ -706,13 +715,20 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                     >
                       继续修行
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => setConfirmNew(true)}
-                      className="px-5 py-3.5 border border-[#C9A96E]/35 hover:border-[#C9A96E]/70 text-[#D6CEBE] hover:text-[#F5EFE3] text-sm rounded-sm transition-colors cursor-pointer whitespace-nowrap"
-                    >
-                      重开江湖
-                    </button>
+                    {!effectiveIsTerminalReadOnlyView && !isTerminalLockedSaveStatus(effectiveStatus) && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (effectiveIsTerminalReadOnlyView || isTerminalLockedSaveStatus(effectiveStatus)) {
+                            return;
+                          }
+                          setConfirmNew(true);
+                        }}
+                        className="px-5 py-3.5 border border-[#C9A96E]/35 hover:border-[#C9A96E]/70 text-[#D6CEBE] hover:text-[#F5EFE3] text-sm rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+                      >
+                        重开江湖
+                      </button>
+                    )}
                   </div>
                 </div>
               ) : (
