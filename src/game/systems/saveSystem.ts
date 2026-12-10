@@ -1095,25 +1095,6 @@ function parsePlainSaveJsonDetailed(
     sanitizePlayerAttributes(merged);
     normalizePetsState(merged);
     ensureCombatBuildState(merged);
-    syncUnlockedTitles(merged);
-    normalizeModRealmFreezeState(merged);
-    migrateGameStateModSchema(merged, now);
-    syncDaoTreePointsForRealm(merged);
-    ensureDaoTreePresets(merged);
-
-    if (isModEnabled(merged, 'perfect_zhetian')) {
-      syncAllWorldLore(merged);
-      syncTenFiendsProgress(merged);
-      syncNineHeavensProgress(merged);
-      syncExoticRealmProgress(merged);
-      syncBorderWarProgress(merged);
-      syncImmortalDomainProgress(merged);
-      syncSeaOfRealmsProgress(merged);
-      syncUltimateAncientLandProgress(merged);
-      syncVolume12Progress(merged, now);
-    } else {
-      syncUnlockedMaps(merged);
-    }
 
     if (!merged.volume12 && !merged.modSaves?.perfect_zhetian?.volume12 && data.volume12) {
       const clonedDisabledV12 = cloneVolume12State(data.volume12 as GameState['volume12'], {
@@ -1132,8 +1113,6 @@ function parsePlainSaveJsonDetailed(
         merged.volume12 = clonedDisabledV12;
       }
     }
-
-    ensureV12BadEndingAuthorityNormalized(merged, now);
 
     const rawLeaderboard = (data as { leaderboard?: Partial<GameState['leaderboard']> }).leaderboard;
     const savedDisplayName =
@@ -1157,7 +1136,40 @@ function parsePlainSaveJsonDetailed(
       peakCombatPower: savedPeak,
       ...(savedLastSubmitted !== undefined ? { lastSubmittedAt: savedLastSubmitted } : {}),
     };
-    syncLeaderboardPeakCombatPower(merged, undefined, now);
+
+    // R3-A/B/C/D: Resolve authoritative V12 bad-ending state BEFORE any progression/derived syncs.
+    const v12Authority = ensureV12BadEndingAuthorityNormalized(merged, now);
+    if (v12Authority.isGlobalReadOnly) {
+      // Preserve persisted daoTree.totalPoints without recalculating from realmIndex on locked saves.
+      merged.daoTree = normalizeDaoTreeState(
+        data.daoTree as GameState['daoTree'],
+        data.realmIndex,
+        { preservePersistedTotalPoints: true }
+      );
+    } else {
+      syncUnlockedTitles(merged);
+      normalizeModRealmFreezeState(merged);
+      migrateGameStateModSchema(merged, now);
+      syncDaoTreePointsForRealm(merged);
+      ensureDaoTreePresets(merged);
+
+      if (isModEnabled(merged, 'perfect_zhetian')) {
+        syncAllWorldLore(merged);
+        syncTenFiendsProgress(merged);
+        syncNineHeavensProgress(merged);
+        syncExoticRealmProgress(merged);
+        syncBorderWarProgress(merged);
+        syncImmortalDomainProgress(merged);
+        syncSeaOfRealmsProgress(merged);
+        syncUltimateAncientLandProgress(merged);
+        syncVolume12Progress(merged, now);
+      } else {
+        syncUnlockedMaps(merged);
+      }
+
+      ensureV12BadEndingAuthorityNormalized(merged, now);
+      syncLeaderboardPeakCombatPower(merged, undefined, now);
+    }
 
     return { ok: true, state: merged, detectedVersion };
   } catch (err) {
@@ -2820,7 +2832,9 @@ function performProtectedResetTransactionWithKeys(
     let nextPayload: string;
     try {
       const toSave: GameState = structuredClone(fresh);
-      if (isModEnabled(toSave, 'perfect_zhetian')) {
+      const preserveLockedModBucket =
+        freshAuth.isGlobalReadOnly && Boolean(toSave.modSaves?.perfect_zhetian?.volume12);
+      if (isModEnabled(toSave, 'perfect_zhetian') && !preserveLockedModBucket) {
         snapshotModSaveBucket(toSave, 'perfect_zhetian', now);
       }
       toSave.version = CURRENT_SAVE_VERSION;
@@ -4815,6 +4829,12 @@ export function exportEncryptedSave(state: GameState, now: number): string {
     );
   }
   const cloned = structuredClone(state);
+  const exportAuth = ensureV12BadEndingAuthorityNormalized(structuredClone(cloned), now);
+  if (exportAuth.isGlobalReadOnly) {
+    // R3-D: Locked save export is strictly read-only — do not mutate lastSavedAt or modSaves bucket.
+    const plainJson = serializeGameStateToJson(cloned);
+    return encryptSavePayload(plainJson);
+  }
   if (isModEnabled(cloned, 'perfect_zhetian')) {
     snapshotModSaveBucket(cloned, 'perfect_zhetian', now);
   }
