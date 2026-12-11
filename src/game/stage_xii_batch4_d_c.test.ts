@@ -652,8 +652,9 @@ describe('Stage XII-BATCH4-D-C｜五件关键装备、打造配方与戒指槽�
       gearedState,
       VOLUME12_MONSTERS['v12_boss_core_palace_emperor']
     );
+    // Batch4-D-D activates eq_v12_t3_celestial_origin_pendant (-0.04 defenseTakenMult when 3 slots unlocked & >=2 equipped)
     assert.equal(mechGeared.offenseMult, mechBare.offenseMult);
-    assert.equal(mechGeared.defenseTakenMult, mechBare.defenseTakenMult);
+    assert.equal(mechGeared.defenseTakenMult, Number((mechBare.defenseTakenMult - 0.04).toFixed(4)));
 
     bareState.currentMapId = 'xii_m01_wan_hun_ferry';
     gearedState.currentMapId = 'xii_m01_wan_hun_ferry';

@@ -94,6 +94,7 @@ import {
   runWithV12OfflineSettlementContext,
   sanitizeV12WindowLastTickAt,
   settleV12CorruptionExposure,
+  settleV12GatherResonanceBonus,
   syncVolume12Progress,
 } from './volume12System';
 
@@ -322,6 +323,21 @@ function calculateAndApplyOfflineProgressInternal(
         addItemToInventory(state, action.outputItemId, totalOut);
         recordItem(action.outputItemId, totalOut);
         notifyQuestEvent(state, { type: 'gather', itemId: action.outputItemId, count: totalOut });
+
+        const resonanceBonus = settleV12GatherResonanceBonus(
+          state,
+          action,
+          completions,
+          settlementNow
+        );
+        if (resonanceBonus.triggered && resonanceBonus.itemId && resonanceBonus.bonusCount > 0) {
+          recordItem(resonanceBonus.itemId, resonanceBonus.bonusCount);
+          notifyQuestEvent(state, {
+            type: 'gather',
+            itemId: resonanceBonus.itemId,
+            count: resonanceBonus.bonusCount,
+          });
+        }
 
         if (action.rareDrop) {
           const rareCount = Math.floor(
@@ -690,9 +706,14 @@ function calculateAndApplyOfflineProgressInternal(
         const counterDpsSteady = counterPerMonsterSwing * effectiveMonsterRate;
         const respawnGap = effRespawnSec > 0 ? Math.max(0.8, effRespawnSec) : 0.8;
 
-        // Track healing consumables cleanly without pre-death resurrection
+        // Track healing consumables cleanly without pre-death resurrection (never auto-consume V12 purification pills)
         const healItems = state.inventory
-          .filter((i) => (ITEMS[i.itemId]?.consumeEffect?.healHp ?? 0) > 0)
+          .filter(
+            (i) =>
+              i.itemId !== 'pill_v12_clear_origin_elixir' &&
+              i.itemId !== 'pill_v12_pure_lotus_dew' &&
+              (ITEMS[i.itemId]?.consumeEffect?.healHp ?? 0) > 0
+          )
           .map((i) => ({
             itemId: i.itemId,
             qty: i.quantity,

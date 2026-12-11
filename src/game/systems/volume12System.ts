@@ -17,13 +17,16 @@ import {
   VOLUME12_CORE_DEPTH_LAYERS,
   VOLUME12_CORE_EVIDENCE_SPEC_MAP,
   VOLUME12_CORE_EVIDENCE_SPECS,
+  VOLUME12_CORE_MAP_IDS,
   VOLUME12_DAO_TRACE_MAX,
   VOLUME12_DAO_TRACE_MIN,
   VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID,
   VOLUME12_DAO_TRACE_REWARD_SOURCES,
   VOLUME12_DAO_TRACE_SOURCE_MAP,
+  VOLUME12_DARK_ALTAR_MAP_IDS,
   VOLUME12_LEGACY_RESEARCH_MIGRATION_RULES,
   VOLUME12_MAP_MIN_AUTHORITY,
+  VOLUME12_NETHERWORLD_MAP_IDS,
   VOLUME12_NETHERWORLD_STAGE_SPECS,
   VOLUME12_NODE_MIN_AUTHORITY,
   VOLUME12_NODES,
@@ -72,7 +75,9 @@ import { ITEMS } from '../data/items';
 import { MAPS } from '../data/maps';
 import { formatCompactCn } from '../format';
 import {
+  BossPhaseRuntimeState,
   CraftingRecipe,
+  EquipmentSlot,
   GameState,
   GatheringAction,
   MonsterDefinition,
@@ -110,8 +115,13 @@ import { addItemToInventory, getItemCount, removeItemFromInventory } from './inv
 import { isModEnabled } from './modSystem';
 import { grantPlotFlag } from './plotProgressSystem';
 import { acceptQuest, appendLog, checkAndGrantAchievements, syncQuestProgress, syncUnlockedMaps } from './questSystem';
-import { computeDerivedStats, computeR29EntryV11Delta } from './statsSystem';
-import { evaluateV12PanelMultipliers, getEffectiveRealmDisplay, resolveV12CanonicalStageDef } from './v12ScalingSystem';
+import { computeDerivedStats, computeR29EntryV11Delta, getUnlockedRingCount } from './statsSystem';
+import {
+  evaluateV12PanelMultipliers,
+  getEffectiveRealmDisplay,
+  resolveV12CanonicalStageDef,
+  V12CombatMechFactorResult,
+} from './v12ScalingMath';
 
 export const V12_CORRUPTION_OFFLINE_CAP = 60;
 export const V12_CORRUPTION_BAD_ENDING_THRESHOLD = 100;
@@ -310,10 +320,20 @@ export function createDefaultVolume12State(): Volume12State {
       evidenceSummary: '尚未涉足古地府 XII-H01~H04 暗线。',
     },
     resonance: createDefaultVolume12ResonanceState(),
+    v12GatherResonanceProgress: 0,
     canonBeyondJidaoAutoBreakBlocked: true,
     lastActionNote: '循第十一卷【诡异高原空间坐标】可并行开辟魂河、天帝葬坑与四极浮土三条主通道。',
     logs: [],
   };
+}
+
+export function sanitizeV12GatherResonanceProgress(raw: unknown): number {
+  if (typeof raw !== 'number' || !Number.isFinite(raw) || raw <= 0) {
+    return 0;
+  }
+  const floored = Math.floor(raw);
+  if (floored <= 0) return 0;
+  return Math.min(4, floored);
 }
 
 function createEmptyBatch4CCoreProgression(): NonNullable<Volume12State['coreProgression']> {
@@ -4123,6 +4143,7 @@ export function cloneVolume12State(
         resonance: createDefaultVolume12ResonanceState(),
       };
     })(),
+    v12GatherResonanceProgress: sanitizeV12GatherResonanceProgress(src.v12GatherResonanceProgress),
     canonBeyondJidaoAutoBreakBlocked: true,
     lastActionNote:
       authReconcile.reconciled && authReconcile.reason
@@ -4704,6 +4725,7 @@ export function reconcileV12AuthorityProgress(
     modEnabled: true,
   };
   v12.resonance = sanitizeV12ResonanceState(v12.resonance, resonancePersistCtx);
+  v12.v12GatherResonanceProgress = sanitizeV12GatherResonanceProgress(v12.v12GatherResonanceProgress);
 
   if (res.reconciled && res.reason) {
     if (!Array.isArray(v12.authorityHistory)) {
@@ -5380,13 +5402,12 @@ export function createV11BaselineSnapshotCompatibility(
 // =========================================================================
 
 export {
-  evaluateV12CombatMechFactor,
   evaluateV12GearMultiplier,
   evaluateV12PanelMultipliers,
   evaluateV12RealmMultiplier,
   evaluateV12SysMultiplier,
   getEffectiveRealmDisplay,
-} from './v12ScalingSystem';
+} from './v12ScalingMath';
 
 export interface Volume12BreakthroughChecklistItem {
   label: string;
@@ -5944,6 +5965,79 @@ export function getV12CorruptionResistance(state: GameState): number {
   return Math.max(0, Math.min(V12_CORRUPTION_RESIST_CAP, Number((passive + active).toFixed(4))));
 }
 
+export function evaluateV12CorruptionEnvMultiplier(
+  state: GameState,
+  mapId: string
+): {
+  baseEnvMult: number;
+  l1Factor: number;
+  inscEnvFactor: number;
+  beltEnvFactor: number;
+  ringEnvFactor: number;
+  calculatedEnvMult: number;
+  finalEnvMult: number;
+} {
+  const map = VOLUME12_MAPS[mapId];
+  const baseEnvMult = map?.v12CorruptionEnvMult ?? 1.0;
+
+  if (!isModEnabled(state, 'perfect_zhetian') || state.realmIndex < 29 || !state.volume12?.enteredAt) {
+    const calculatedEnvMult = baseEnvMult;
+    return {
+      baseEnvMult,
+      l1Factor: 1.0,
+      inscEnvFactor: 1.0,
+      beltEnvFactor: 1.0,
+      ringEnvFactor: 1.0,
+      calculatedEnvMult,
+      finalEnvMult: Math.max(0.55, Number(calculatedEnvMult.toFixed(4))),
+    };
+  }
+
+  const completedNodesSet = new Set(state.exploration?.completedNodes ?? []);
+  const isCorePeripheryMap =
+    mapId === 'xii_m18_myriad_emperor_bastion' || mapId === 'xii_m19_dark_stone_palaces';
+  const verifiedL1Suppression =
+    isCorePeripheryMap &&
+    completedNodesSet.has('node_v12_m18_legion_orders_audit') &&
+    completedNodesSet.has('node_v12_m18_perimeter_seal_telemetry') &&
+    completedNodesSet.has('node_v12_m19_palaces_survey') &&
+    completedNodesSet.has('node_v12_m19_palace_anomaly_array');
+  const l1Factor = verifiedL1Suppression ? 0.75 : 1.0;
+
+  const snap = getVerifiedV12RuntimeResonanceSnapshot(state);
+  const isAmberSealMap =
+    (VOLUME12_CORE_MAP_IDS as readonly string[]).includes(mapId) ||
+    (VOLUME12_DARK_ALTAR_MAP_IDS as readonly string[]).includes(mapId) ||
+    mapId === 'xii_h04_samsara_source_chamber';
+  const inscEnvFactor =
+    snap.equipped.slot_corruption === 'insc_cor_amber_seal' && isAmberSealMap ? 0.82 : 1.0;
+
+  const beltEnvFactor = hasVerifiedV12KeyEquipment(state, 'eq_v12_t2_samsara_purify_belt')
+    ? 0.9
+    : 1.0;
+
+  const isRingEnvMap =
+    (VOLUME12_NETHERWORLD_MAP_IDS as readonly string[]).includes(mapId) ||
+    mapId === 'xii_m20_ancestor_slumber_court' ||
+    mapId === 'xii_m21_plateau_consciousness_abyss';
+  const ringEnvFactor =
+    hasVerifiedV12KeyEquipment(state, 'eq_v12_t2_nether_account_ring') && isRingEnvMap ? 0.92 : 1.0;
+
+  const calculatedEnvMult =
+    baseEnvMult * l1Factor * inscEnvFactor * beltEnvFactor * ringEnvFactor;
+  const finalEnvMult = Math.max(0.55, Number(calculatedEnvMult.toFixed(4)));
+
+  return {
+    baseEnvMult,
+    l1Factor,
+    inscEnvFactor,
+    beltEnvFactor,
+    ringEnvFactor,
+    calculatedEnvMult,
+    finalEnvMult,
+  };
+}
+
 export function settleV12CorruptionExposure(
   state: GameState,
   elapsedSec: number,
@@ -6009,16 +6103,7 @@ export function settleV12CorruptionExposure(
   }
 
   const resist = getV12CorruptionResistance(state);
-  const completedNodesSet = new Set(state.exploration?.completedNodes ?? []);
-  const isCorePeripheryMap =
-    mapId === 'xii_m18_myriad_emperor_bastion' || mapId === 'xii_m19_dark_stone_palaces';
-  const verifiedL1Suppression =
-    isCorePeripheryMap &&
-    completedNodesSet.has('node_v12_m18_legion_orders_audit') &&
-    completedNodesSet.has('node_v12_m18_perimeter_seal_telemetry') &&
-    completedNodesSet.has('node_v12_m19_palaces_survey') &&
-    completedNodesSet.has('node_v12_m19_palace_anomaly_array');
-  const envMult = (map.v12CorruptionEnvMult ?? 1.0) * (verifiedL1Suppression ? 0.75 : 1.0);
+  const { finalEnvMult: envMult } = evaluateV12CorruptionEnvMultiplier(state, mapId);
   const rawDelta = (elapsedSec / 60) * ratePerMin * (1 - resist) * envMult;
   const start = sanitizeV12CorruptionValue(state.volume12.v12Corruption);
 
@@ -6118,25 +6203,105 @@ export function useV12PurificationPill(
   state: GameState,
   itemId: 'pill_v12_clear_origin_elixir' | 'pill_v12_pure_lotus_dew',
   now?: number
-): { ok: boolean; message: string } {
+): {
+  ok: boolean;
+  message: string;
+  baseCorruptionDrop?: number;
+  echoBonusDrop?: number;
+  hpHealed?: number;
+} {
+  if (itemId !== 'pill_v12_clear_origin_elixir' && itemId !== 'pill_v12_pure_lotus_dew') {
+    return {
+      ok: false,
+      message: `非法的第十二卷净蚀丹药 ID：${String(itemId)}。`,
+      baseCorruptionDrop: 0,
+      echoBonusDrop: 0,
+      hpHealed: 0,
+    };
+  }
+  if (isV12OfflineSettlementInProgress(state)) {
+    return {
+      ok: false,
+      message: '离线结算期间严禁自动或代用净蚀丹药。',
+      baseCorruptionDrop: 0,
+      echoBonusDrop: 0,
+      hpHealed: 0,
+    };
+  }
   const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
   const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '服食净蚀丹药');
   if (!writeGate.allowed) {
-    return { ok: false, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+    return {
+      ok: false,
+      message: writeGate.reason ?? '当前存档处于全局只读终局态。',
+      baseCorruptionDrop: 0,
+      echoBonusDrop: 0,
+      hpHealed: 0,
+    };
   }
   if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12) {
-    return { ok: false, message: '第十二卷尚未开启。' };
+    return {
+      ok: false,
+      message: '第十二卷尚未开启。',
+      baseCorruptionDrop: 0,
+      echoBonusDrop: 0,
+      hpHealed: 0,
+    };
   }
   if (getItemCount(state, itemId) < 1) {
-    return { ok: false, message: `背包中缺少【${ITEMS[itemId]?.name ?? itemId}】。` };
+    return {
+      ok: false,
+      message: `背包中缺少【${ITEMS[itemId]?.name ?? itemId}】。`,
+      baseCorruptionDrop: 0,
+      echoBonusDrop: 0,
+      hpHealed: 0,
+    };
   }
-  removeItemFromInventory(state, itemId, 1);
-  const drop = itemId === 'pill_v12_pure_lotus_dew' ? 65 : 40;
+  const deducted = removeItemFromInventory(state, itemId, 1);
+  if (!deducted) {
+    return {
+      ok: false,
+      message: `扣除【${ITEMS[itemId]?.name ?? itemId}】失败。`,
+      baseCorruptionDrop: 0,
+      echoBonusDrop: 0,
+      hpHealed: 0,
+    };
+  }
+
+  const baseDrop = itemId === 'pill_v12_pure_lotus_dew' ? 65 : 40;
+  const snap = getVerifiedV12RuntimeResonanceSnapshot(state);
+  const echoBonusDrop = snap.equipped.slot_corruption === 'insc_cor_elixir_echo' ? 8 : 0;
+  const totalDrop = baseDrop + echoBonusDrop;
+
   const cur = sanitizeV12CorruptionValue(state.volume12.v12Corruption);
-  state.volume12.v12Corruption = Math.max(0, Number((cur - drop).toFixed(2)));
-  const msg = `服食【${ITEMS[itemId]?.name}】，驱散 ${drop} 点侵蚀，当前侵蚀：${state.volume12.v12Corruption.toFixed(1)}。`;
+  state.volume12.v12Corruption = Math.max(0, Number((cur - totalDrop).toFixed(2)));
+
+  let hpHealed = 0;
+  if (hasVerifiedV12KeyEquipment(state, 'eq_v12_t2_samsara_purify_belt')) {
+    const derived = computeDerivedStats(state);
+    const maxHp = Math.max(0, Math.floor(Number.isFinite(derived.maxHp) ? derived.maxHp : 0));
+    if (maxHp > 0) {
+      const rawHeal = Math.max(1, Math.round(maxHp * 0.05));
+      const baseHp = Number.isFinite(state.currentHp) ? Math.max(0, state.currentHp) : 0;
+      const nextHp = baseHp >= maxHp ? maxHp : Math.min(maxHp, baseHp + rawHeal);
+      hpHealed = Math.max(0, nextHp - baseHp);
+      state.currentHp = nextHp;
+    }
+  }
+
+  const extras: string[] = [];
+  if (echoBonusDrop > 0) extras.push(`清源回甘印额外清降 ${echoBonusDrop} 点`);
+  if (hpHealed > 0) extras.push(`净世束心带稳固气血 +${formatCompactCn(hpHealed)}`);
+  const extraSuffix = extras.length > 0 ? `（${extras.join('，')}）` : '';
+  const msg = `服食【${ITEMS[itemId]?.name}】，驱散 ${totalDrop} 点侵蚀${extraSuffix}，当前侵蚀：${state.volume12.v12Corruption.toFixed(1)}。`;
   pushV12Log(state, msg, effectiveNow);
-  return { ok: true, message: msg };
+  return {
+    ok: true,
+    message: msg,
+    baseCorruptionDrop: baseDrop,
+    echoBonusDrop,
+    hpHealed,
+  };
 }
 
 // =========================================================================
@@ -6821,8 +6986,14 @@ export function advanceAltarBreakWindow(
     }
 
     // 施加一次确定性震荡反击（在线与离线统一规则，封顶保留至少 1 点生命以免状态割裂）
+    // Batch4-D-D: 刹那锚源印在线合法激活时，窗口闭合震荡反击由 8% 降至 6%
+    const windowAnchorActive =
+      options?.isOffline !== true &&
+      !isV12OfflineSettlementInProgress(state) &&
+      getVerifiedV12RuntimeResonanceSnapshot(state).equipped.slot_combat === 'insc_cmb_window_anchor';
+    const recoilRatio = windowAnchorActive ? 0.06 : 0.08;
     const derived = computeDerivedStats(state);
-    const rawCounter = Math.max(1, Math.round(derived.maxHp * 0.08));
+    const rawCounter = Math.max(1, Math.round(derived.maxHp * recoilRatio));
     counterDamage = Math.min(Math.max(0, Math.floor(state.currentHp) - 1), rawCounter);
     if (counterDamage > 0) {
       state.currentHp = Math.max(1, state.currentHp - counterDamage);
@@ -7114,8 +7285,13 @@ export function attackAltarSourceNode(
     (flags.includes('flag_v12_revival_mechanism_cracked') ||
       flags.includes('flag_v12_revival_research_done'));
   const safeRawDamage = Number.isFinite(rawDamage) && rawDamage > 0 ? rawDamage : 1;
+  const windowAnchorActive =
+    windowOpen &&
+    !isV12OfflineSettlementInProgress(state) &&
+    getVerifiedV12RuntimeResonanceSnapshot(state).equipped.slot_combat === 'insc_cmb_window_anchor';
+  const ashDamageMult = windowAnchorActive ? 1.18 : 1;
   const effectiveDamage = windowOpen
-    ? Math.max(1, safeRawDamage)
+    ? Math.max(1, Math.round(safeRawDamage * ashDamageMult))
     : Math.max(1, Math.round(safeRawDamage * 0.001)); // 99.9% shield mitigation when break window closed
 
   const nextHp = Math.max(0, battle.nodeHp[nodeIndex] - effectiveDamage);
@@ -9063,6 +9239,372 @@ export function unequipV12ResonanceInscription(
     inscriptionId: null,
     equipped: finalEquipped,
     message: `已从【${slotSpec.name}】卸下当前印刻。`,
+  };
+}
+
+// =========================================================================
+// Batch4-D-D: 运行时联动机制（探索加速、战斗机制系数、十祖削弱、采集确定性计数器）
+// =========================================================================
+
+const V12_NETHER_COMPASS_COMBAT_MAPS: ReadonlySet<string> = new Set([
+  ...VOLUME12_NETHERWORLD_MAP_IDS,
+  ...VOLUME12_CORE_MAP_IDS,
+]);
+
+const V12_NETHER_RING_COMBAT_MAPS: ReadonlySet<string> = new Set([
+  ...VOLUME12_NETHERWORLD_MAP_IDS,
+  'xii_m20_ancestor_slumber_court',
+  'xii_m21_plateau_consciousness_abyss',
+]);
+
+export function hasVerifiedV12KeyEquipment(state: GameState, itemId: string): boolean {
+  if (!isModEnabled(state, 'perfect_zhetian') || state.realmIndex < 29 || !state.volume12?.enteredAt) {
+    return false;
+  }
+  const def = ITEMS[itemId];
+  if (!def || def.category !== 'equipment' || !def.slot) return false;
+  if (state.realmIndex < (def.reqRealmIndex ?? 29)) return false;
+  if (def.modId && !isModEnabled(state, def.modId)) return false;
+
+  if (def.slot.startsWith('ring')) {
+    const unlockedCount = getUnlockedRingCount(state.realmIndex);
+    const ringSlots: EquipmentSlot[] = ['ring1', 'ring2', 'ring3', 'ring4', 'ring5', 'ring6'];
+    return ringSlots
+      .slice(0, unlockedCount)
+      .some((slot) => state.equipment?.[slot]?.itemId === itemId);
+  }
+
+  return state.equipment?.[def.slot]?.itemId === itemId;
+}
+
+export function getVerifiedV12RuntimeResonanceSnapshot(state: GameState): {
+  ctx: V12ResonanceVerifiedContext;
+  equipped: Record<V12ResonanceSlotId, V12ResonanceInscriptionId | null>;
+  slotExploreUnlocked: boolean;
+  slotCorruptionUnlocked: boolean;
+  slotCombatUnlocked: boolean;
+  equippedCount: number;
+} {
+  const ctx = resolveV12ResonanceVerifiedContext(state);
+  const sanitized = sanitizeV12ResonanceState(state.volume12?.resonance, ctx);
+  const equipped: Record<V12ResonanceSlotId, V12ResonanceInscriptionId | null> = {
+    slot_explore: sanitized.equipped.slot_explore ?? null,
+    slot_corruption: sanitized.equipped.slot_corruption ?? null,
+    slot_combat: sanitized.equipped.slot_combat ?? null,
+  };
+  const slotExploreUnlocked = evaluateResonanceSlotUnlockFromContext(
+    VOLUME12_RESONANCE_SLOT_MAP.slot_explore,
+    ctx
+  ).unlocked;
+  const slotCorruptionUnlocked = evaluateResonanceSlotUnlockFromContext(
+    VOLUME12_RESONANCE_SLOT_MAP.slot_corruption,
+    ctx
+  ).unlocked;
+  const slotCombatUnlocked = evaluateResonanceSlotUnlockFromContext(
+    VOLUME12_RESONANCE_SLOT_MAP.slot_combat,
+    ctx
+  ).unlocked;
+  const equippedCount = VOLUME12_RESONANCE_SLOT_IDS.filter(
+    (s) => equipped[s] !== null
+  ).length;
+  return {
+    ctx,
+    equipped,
+    slotExploreUnlocked,
+    slotCorruptionUnlocked,
+    slotCombatUnlocked,
+    equippedCount,
+  };
+}
+
+export function getV12ExplorationSpeedMultiplier(
+  state: GameState,
+  node: { mapId?: string } | undefined | null
+): number {
+  if (!node || typeof node.mapId !== 'string' || !node.mapId.startsWith('xii_')) {
+    return 1.0;
+  }
+  if (!isModEnabled(state, 'perfect_zhetian') || state.realmIndex < 29 || !state.volume12?.enteredAt) {
+    return 1.0;
+  }
+  const snap = getVerifiedV12RuntimeResonanceSnapshot(state);
+  const hasExploreVeilStep = snap.equipped.slot_explore === 'insc_exp_veil_step';
+  const hasAbyssGazeCrownWithExploreSlot =
+    snap.equipped.slot_explore !== null &&
+    hasVerifiedV12KeyEquipment(state, 'eq_v12_t2_abyss_gaze_crown');
+  const rawMult =
+    1 +
+    (hasExploreVeilStep ? 0.15 : 0) +
+    (hasAbyssGazeCrownWithExploreSlot ? 0.08 : 0);
+  return Math.min(1.25, Number(rawMult.toFixed(4)));
+}
+
+export interface V12AncestorCounterAttenuation {
+  shieldMult: number;
+  dmgReductionMult: number;
+  healMult: number;
+}
+
+export function evaluateV12AncestorCounterAttenuation(
+  state: GameState,
+  monster: MonsterDefinition | undefined | null
+): V12AncestorCounterAttenuation {
+  if (
+    !monster ||
+    !VOLUME12_ANCESTOR_BOSS_ID_SET.has(monster.id) ||
+    !isModEnabled(state, 'perfect_zhetian') ||
+    state.realmIndex < 29 ||
+    !state.volume12?.enteredAt
+  ) {
+    return { shieldMult: 1, dmgReductionMult: 1, healMult: 1 };
+  }
+  const snap = getVerifiedV12RuntimeResonanceSnapshot(state);
+  if (snap.equipped.slot_combat === 'insc_cmb_ancestor_counter') {
+    return { shieldMult: 0.85, dmgReductionMult: 0.85, healMult: 0.85 };
+  }
+  return { shieldMult: 1, dmgReductionMult: 1, healMult: 1 };
+}
+
+/**
+ * B2-06 + Batch4-D-D: 统一独立战斗机制系数 η_mech（绝不写入 computeDerivedStats 静态面板或 M_sys）。
+ * 先计算全部合法机制修正项，再统一收束至 offenseMult ∈ [0.55, 1.20]、defenseTakenMult ∈ [0.80, 1.15]。
+ */
+export function evaluateV12CombatMechFactor(
+  state: GameState,
+  monster: MonsterDefinition | undefined,
+  options?: { bossPhaseRuntime?: BossPhaseRuntimeState }
+): V12CombatMechFactorResult {
+  if (
+    !monster?.isV12PlateauEntity ||
+    state.realmIndex < 29 ||
+    !isModEnabled(state, 'perfect_zhetian') ||
+    !state.volume12?.enteredAt
+  ) {
+    return {
+      active: false,
+      offenseMult: 1.0,
+      defenseTakenMult: 1.0,
+      reasonTag: 'non_v12',
+    };
+  }
+
+  const v12 = state.volume12;
+  const { stageDef } = resolveV12CanonicalStageDef(state);
+  const isAncestor = VOLUME12_ANCESTOR_BOSS_ID_SET.has(monster.id);
+  const isCoreOrAltarBoss =
+    monster.id === 'v12_boss_core_palace_emperor' ||
+    monster.id === 'v12_boss_anlan_altar_protector' ||
+    monster.id === 'v12_boss_plateau_consciousness';
+
+  let targetOrder = 0;
+  if (monster.id === 'v12_boss_plateau_consciousness') {
+    targetOrder = 11;
+  } else if (isAncestor) {
+    targetOrder = 10;
+  } else if (isCoreOrAltarBoss) {
+    targetOrder = 8;
+  } else if (monster.level >= 340) {
+    targetOrder = 5;
+  } else if (monster.level >= 325) {
+    targetOrder = 2;
+  }
+
+  const orderDelta = stageDef.order - targetOrder;
+  let baseOffense = 1.0;
+  let baseDefenseTaken = 1.0;
+  let reasonTag = '机制平衡';
+
+  if (orderDelta >= 0) {
+    baseOffense = Math.min(1.2, 1.0 + orderDelta * 0.04);
+    baseDefenseTaken = Math.max(0.84, 1.0 - orderDelta * 0.025);
+    reasonTag = '祭道机制适应';
+  } else {
+    const gap = Math.min(6, Math.abs(orderDelta));
+    baseOffense = Math.max(0.55, 1.0 - gap * 0.065);
+    baseDefenseTaken = Math.min(1.15, 1.0 + gap * 0.025);
+    reasonTag = '高原机制压制';
+  }
+
+  let offenseDelta = 0;
+  let defenseTakenDelta = 0;
+
+  if ((isAncestor || monster.id === 'v12_boss_plateau_consciousness') && v12.primordialResearch.revivalMechanismCracked) {
+    offenseDelta += 0.08;
+    defenseTakenDelta -= 0.04;
+  }
+  if (sanitizeValidV12SageMarks(v12.sageMarks).length >= 3) {
+    offenseDelta += 0.03;
+  }
+
+  // Batch4-D-D: 已验证道痕印刻与关键装备 η_mech 机制项（先求和，最后统一裁剪硬边界）
+  const snap = getVerifiedV12RuntimeResonanceSnapshot(state);
+  const isEndgameAltarTarget =
+    isV12OnlineOnlyEndgameTarget(monster.mapId, monster.id, monster.mapId) ||
+    monster.id === 'v12_boss_plateau_consciousness';
+
+  // 1. 幽冥定盘印：限定区域（XII-H01~H04 与 XII-M18~M21）普通/精英敌人 offenseMult +0.10
+  if (
+    snap.equipped.slot_explore === 'insc_exp_nether_compass' &&
+    (monster.tier === 'normal' || monster.tier === 'elite') &&
+    !isAncestor &&
+    !isEndgameAltarTarget &&
+    V12_NETHER_COMPASS_COMBAT_MAPS.has(monster.mapId)
+  ) {
+    offenseDelta += 0.1;
+  }
+
+  // 2. 厄境淬体印：V12 危险侵蚀区间 [35, 75] 时 defenseTakenMult -0.06
+  const curCorruption = sanitizeV12CorruptionValue(v12.v12Corruption);
+  if (
+    snap.equipped.slot_corruption === 'insc_cor_adversity_ward' &&
+    curCorruption >= 35 &&
+    curCorruption <= 75
+  ) {
+    defenseTakenDelta -= 0.06;
+  }
+
+  // 3. 断脉裂穹印：非 XII-24 高难首领 offenseMult +0.08（不写静态 armorPen）
+  if (
+    snap.equipped.slot_combat === 'insc_cmb_jidao_pierce' &&
+    monster.tier === 'boss' &&
+    !isEndgameAltarTarget
+  ) {
+    offenseDelta += 0.08;
+  }
+
+  // 4. V12-T2·幽冥归流戒：XII-H01~H04、XII-M20、XII-M21 战斗减伤 defenseTakenMult -0.05
+  if (
+    hasVerifiedV12KeyEquipment(state, 'eq_v12_t2_nether_account_ring') &&
+    V12_NETHER_RING_COMBAT_MAPS.has(monster.mapId)
+  ) {
+    defenseTakenDelta -= 0.05;
+  }
+
+  // 5. V12-T3·震源裂岳腕：穿戴且战斗槽激活时，对多阶段首领护盾态 offenseMult +0.06
+  const isMultiPhaseTarget = Array.isArray(monster.phases) && monster.phases.length > 0;
+  const activeBossRuntime =
+    options?.bossPhaseRuntime && options.bossPhaseRuntime.monsterId === monster.id
+      ? options.bossPhaseRuntime
+      : state.combat?.activeMonsterId === monster.id &&
+          state.combat?.bossPhaseState?.monsterId === monster.id
+        ? state.combat.bossPhaseState
+        : undefined;
+  if (
+    hasVerifiedV12KeyEquipment(state, 'eq_v12_t3_primal_shatter_gauntlets') &&
+    snap.equipped.slot_combat !== null &&
+    isMultiPhaseTarget &&
+    (activeBossRuntime?.shieldHp ?? 0) > 0
+  ) {
+    offenseDelta += 0.06;
+  }
+
+  // 6. V12-T3·源初共鸣珏：三槽全部解锁且至少装配两枚合法印刻时，defenseTakenMult -0.04
+  if (
+    hasVerifiedV12KeyEquipment(state, 'eq_v12_t3_celestial_origin_pendant') &&
+    snap.slotExploreUnlocked &&
+    snap.slotCorruptionUnlocked &&
+    snap.slotCombatUnlocked &&
+    snap.equippedCount >= 2
+  ) {
+    defenseTakenDelta -= 0.04;
+  }
+
+  const finalOffense = Math.max(0.55, Math.min(1.2, baseOffense + offenseDelta));
+  const finalDefenseTaken = Math.max(0.8, Math.min(1.15, baseDefenseTaken + defenseTakenDelta));
+
+  return {
+    active: true,
+    offenseMult: Number(finalOffense.toFixed(4)),
+    defenseTakenMult: Number(finalDefenseTaken.toFixed(4)),
+    reasonTag,
+  };
+}
+
+function resolveWhitelistedV12GatherBonusItemId(action: GatheringAction): string {
+  const candidate = action.outputItemId;
+  const def = ITEMS[candidate];
+  if (
+    def &&
+    def.stackable &&
+    candidate !== 'mat_v12_primordial_l2_sample' &&
+    candidate !== VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID &&
+    !candidate.includes('l2') &&
+    !candidate.includes('dao_trace') &&
+    (def.category === 'material' || def.category === 'herb')
+  ) {
+    return candidate;
+  }
+  return 'mat_v12_primordial_l1_fragment';
+}
+
+export function settleV12GatherResonanceBonus(
+  state: GameState,
+  action: GatheringAction | undefined | null,
+  completionsCount: number,
+  now?: number
+): {
+  triggered: boolean;
+  bonusCount: number;
+  itemId: string | null;
+  prevProgress: number;
+  nextProgress: number;
+} {
+  const prevProgress = sanitizeV12GatherResonanceProgress(state.volume12?.v12GatherResonanceProgress);
+  const noop = {
+    triggered: false,
+    bonusCount: 0,
+    itemId: null,
+    prevProgress,
+    nextProgress: prevProgress,
+  };
+  if (
+    !action ||
+    !Number.isInteger(completionsCount) ||
+    completionsCount <= 0 ||
+    !isModEnabled(state, 'perfect_zhetian') ||
+    state.realmIndex < 29 ||
+    !state.volume12?.enteredAt
+  ) {
+    return noop;
+  }
+  const isV12Action =
+    action.modId === 'perfect_zhetian' &&
+    (action.id.startsWith('gather_v12_') ||
+      (typeof action.reqMapId === 'string' && Boolean(VOLUME12_MAPS[action.reqMapId])));
+  if (!isV12Action) {
+    return noop;
+  }
+  const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
+  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '玄渊析矿印采集共鸣结算');
+  if (!writeGate.allowed) {
+    return noop;
+  }
+  const snap = getVerifiedV12RuntimeResonanceSnapshot(state);
+  if (snap.equipped.slot_explore !== 'insc_exp_abyss_miner') {
+    return noop;
+  }
+
+  const bonusItemId = resolveWhitelistedV12GatherBonusItemId(action);
+  const totalTicks = prevProgress + completionsCount;
+  const bonusCount = Math.floor(totalTicks / 5);
+  const nextProgress = totalTicks % 5;
+
+  if (bonusCount > 0) {
+    const beforeQty = getItemCount(state, bonusItemId);
+    const added = addItemToInventory(state, bonusItemId, bonusCount);
+    const afterQty = getItemCount(state, bonusItemId);
+    if (!added || afterQty < beforeQty + bonusCount) {
+      return noop;
+    }
+  }
+
+  state.volume12.v12GatherResonanceProgress = nextProgress;
+  return {
+    triggered: bonusCount > 0,
+    bonusCount,
+    itemId: bonusCount > 0 ? bonusItemId : null,
+    prevProgress,
+    nextProgress,
   };
 }
 

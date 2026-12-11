@@ -61,6 +61,7 @@ import {
   checkGlobalStateMutationAllowed,
   checkV12OperationAuthority,
   ensureVolume12State,
+  getV12ExplorationSpeedMultiplier,
   settleV12ExplorationRewards,
   syncVolume12Progress,
 } from './volume12System';
@@ -1315,7 +1316,10 @@ export function tickExplorationTimers(
         continue;
       }
     }
-    entry.elapsedSec += dt;
+    const speedMult = node.mapId.startsWith('xii_')
+      ? getV12ExplorationSpeedMultiplier(state, node)
+      : 1;
+    entry.elapsedSec += dt * speedMult;
     if (entry.elapsedSec >= entry.durationSec) {
       delete timers[nodeId];
       // Items were already consumed when starting the timed ritual

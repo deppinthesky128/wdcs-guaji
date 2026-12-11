@@ -53,6 +53,7 @@ import {
   checkV12AltarAuthority,
   checkV12CopperCoffinLordUnlock,
   checkV12OperationAuthority,
+  evaluateV12AncestorCounterAttenuation,
   evaluateV12ShatterOriginReadiness,
   isV12Map,
   isValidNowTimestamp,
@@ -386,7 +387,9 @@ export function startCombatActivity(
   state.combat.monsterAttackTimer = 0;
   state.combat.respawnTimer = 0;
   state.combat.bossPhaseState = isMultiPhaseMonster(monster)
-    ? initBossPhaseRuntimeState(monster)
+    ? initBossPhaseRuntimeState(monster, {
+        v12AncestorAttenuation: evaluateV12AncestorCounterAttenuation(state, monster),
+      })
     : undefined;
   state.combat.daoRuntime = undefined;
 
@@ -616,7 +619,9 @@ export function tickCombat(
       state.combat.monsterAttackTimer = 0;
       state.combat.lastDamageText = '';
       state.combat.bossPhaseState = isMultiPhaseMonster(nextMob)
-        ? initBossPhaseRuntimeState(nextMob)
+        ? initBossPhaseRuntimeState(nextMob, {
+            v12AncestorAttenuation: evaluateV12AncestorCounterAttenuation(state, nextMob),
+          })
         : undefined;
       if (nextMob.tier === 'treasure') {
         appendLog(state, 'combat', `奇遇！遭遇珍宝怪物【${nextMob.name}】！`, 'rare');
@@ -655,7 +660,9 @@ export function tickCombat(
   const isMultiPhase = isMultiPhaseMonster(monster);
   if (isMultiPhase) {
     if (!state.combat.bossPhaseState || state.combat.bossPhaseState.monsterId !== monster.id) {
-      state.combat.bossPhaseState = initBossPhaseRuntimeState(monster);
+      state.combat.bossPhaseState = initBossPhaseRuntimeState(monster, {
+        v12AncestorAttenuation: evaluateV12AncestorCounterAttenuation(state, monster),
+      });
     }
   } else if (state.combat.bossPhaseState) {
     state.combat.bossPhaseState = undefined;
@@ -986,7 +993,8 @@ export function tickCombat(
           monster,
           state.combat.bossPhaseState,
           state.combat.monsterHp,
-          compressedDmg
+          compressedDmg,
+          { v12AncestorAttenuation: evaluateV12AncestorCounterAttenuation(state, monster) }
         );
         state.combat.monsterHp = !plateauWindowOpen
           ? Math.max(1, pRes.nextMonsterHp)
@@ -1175,7 +1183,8 @@ export function tickCombat(
                 monster,
                 state.combat.bossPhaseState,
                 state.combat.monsterHp,
-                compressed
+                compressed,
+                { v12AncestorAttenuation: evaluateV12AncestorCounterAttenuation(state, monster) }
               );
               state.combat.monsterHp = sRes.nextMonsterHp;
               if (sRes.phaseCorruptionBurst > 0) {
@@ -1218,7 +1227,13 @@ export function tickCombat(
             1,
             Math.round(applyV11HardMaxHitCap(applyV11PhaseDamageCompression(counterHit, monster), monster))
           );
-          const cRes = applyDamageWithPhaseLocks(monster, state.combat.bossPhaseState, state.combat.monsterHp, compressedCounter);
+          const cRes = applyDamageWithPhaseLocks(
+            monster,
+            state.combat.bossPhaseState,
+            state.combat.monsterHp,
+            compressedCounter,
+            { v12AncestorAttenuation: evaluateV12AncestorCounterAttenuation(state, monster) }
+          );
           state.combat.monsterHp = cRes.nextMonsterHp;
           if (cRes.phaseCorruptionBurst > 0) {
             const burst = applyV11CorruptionBurst(state, cRes.phaseCorruptionBurst, `${monster.name}·换阶`);
@@ -1308,7 +1323,8 @@ export function tickCombat(
             monster,
             state.combat.bossPhaseState,
             state.combat.monsterHp,
-            compressed
+            compressed,
+            { v12AncestorAttenuation: evaluateV12AncestorCounterAttenuation(state, monster) }
           );
           state.combat.monsterHp = rRes.nextMonsterHp;
           if (rRes.phaseCorruptionBurst > 0) {
@@ -1347,7 +1363,13 @@ export function tickCombat(
             1,
             Math.round(applyV11HardMaxHitCap(applyV11PhaseDamageCompression(retal, monster), monster))
           );
-          const rRes = applyDamageWithPhaseLocks(monster, state.combat.bossPhaseState, state.combat.monsterHp, compressedRetal);
+          const rRes = applyDamageWithPhaseLocks(
+            monster,
+            state.combat.bossPhaseState,
+            state.combat.monsterHp,
+            compressedRetal,
+            { v12AncestorAttenuation: evaluateV12AncestorCounterAttenuation(state, monster) }
+          );
           state.combat.monsterHp = rRes.nextMonsterHp;
           if (rRes.phaseCorruptionBurst > 0) {
             const burst = applyV11CorruptionBurst(state, rRes.phaseCorruptionBurst, `${monster.name}·换阶`);

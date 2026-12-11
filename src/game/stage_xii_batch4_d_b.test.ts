@@ -709,7 +709,8 @@ describe('Stage XII-BATCH4-D-B: 3-Slot 9-Inscription Resonance & Safe Switching'
       fullRes,
       VOLUME12_MONSTERS['v12_boss_core_palace_emperor']
     );
-    assert.equal(mechFull.offenseMult, mechEmpty.offenseMult);
+    // Batch4-D-D activates insc_cmb_jidao_pierce (+0.08 offenseMult vs non-XII-24 boss) while defenseTakenMult stays unchanged
+    assert.equal(mechFull.offenseMult, Number((mechEmpty.offenseMult + 0.08).toFixed(4)));
     assert.equal(mechFull.defenseTakenMult, mechEmpty.defenseTakenMult);
 
     // Also verify insc_exp_veil_step does NOT accelerate timed exploration timers in Batch4-D-B

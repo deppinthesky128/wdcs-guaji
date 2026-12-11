@@ -34,6 +34,7 @@ import {
   isV12Map,
   isValidNowTimestamp,
   settleV12CorruptionExposure,
+  settleV12GatherResonanceBonus,
 } from './volume12System';
 
 export interface TickEvents {
@@ -521,6 +522,17 @@ export function tickGame(
       addItemToInventory(state, action.outputItemId, finalQty);
       notifyQuestEvent(state, { type: 'gather', itemId: action.outputItemId, count: finalQty });
 
+      const resonanceBonus = settleV12GatherResonanceBonus(state, action, 1, options.now);
+      let resonanceMsg = '';
+      if (resonanceBonus.triggered && resonanceBonus.itemId && resonanceBonus.bonusCount > 0) {
+        notifyQuestEvent(state, {
+          type: 'gather',
+          itemId: resonanceBonus.itemId,
+          count: resonanceBonus.bonusCount,
+        });
+        resonanceMsg = `，【玄渊析矿印】共鸣析出【${ITEMS[resonanceBonus.itemId]?.name}】×${resonanceBonus.bonusCount}！`;
+      }
+
       let rareMsg = '';
       if (
         action.rareDrop &&
@@ -543,7 +555,7 @@ export function tickGame(
       appendLog(
         state,
         'skill',
-        `${action.name}完成：获得【${ITEMS[action.outputItemId]?.name}】×${finalQty}${isDouble ? '(双倍)' : ''}${rareMsg}`,
+        `${action.name}完成：获得【${ITEMS[action.outputItemId]?.name}】×${finalQty}${isDouble ? '(双倍)' : ''}${resonanceMsg}${rareMsg}`,
         skRes.levelsGained > 0 ? 'gold' : undefined
       );
       if (skRes.levelsGained > 0) {

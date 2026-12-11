@@ -4022,6 +4022,8 @@ export interface Volume12State {
   netherworldDarkLine?: Volume12NetherworldDarkLineState;
   /** Batch4-D-B: 道痕印刻共鸣三槽当前装配状态（仅保存当前装配 ID，解锁状态由权威进度实时派生） */
   resonance?: Volume12ResonanceState;
+  /** Batch4-D-D: 玄渊析矿印确定性余数计数器（严格整数 0..4，满 5 进 1 发放合法副产） */
+  v12GatherResonanceProgress?: number;
   canonBeyondJidaoAutoBreakBlocked: true;
   lastActionNote: string;
   logs: { id: string; timestamp: number; message: string }[];

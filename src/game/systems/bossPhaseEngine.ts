@@ -22,6 +22,10 @@ import {
   settleV11CorruptionExposure,
 } from './v11CorruptionSystem';
 import { evaluateV12CombatMechFactor } from './v12ScalingSystem';
+import {
+  evaluateV12AncestorCounterAttenuation,
+  V12AncestorCounterAttenuation,
+} from './volume12System';
 
 /**
  * Shared Deterministic Multi-Phase Boss Engine (Online + Offline Unified Core)
@@ -40,20 +44,25 @@ export function getSortedPhases(monster: MonsterDefinition): BossPhaseDefinition
   return [...monster.phases].sort((a, b) => a.phaseIndex - b.phaseIndex);
 }
 
-export function initBossPhaseRuntimeState(monster: MonsterDefinition): BossPhaseRuntimeState {
+export function initBossPhaseRuntimeState(
+  monster: MonsterDefinition,
+  options?: { v12AncestorAttenuation?: V12AncestorCounterAttenuation }
+): BossPhaseRuntimeState {
   const sorted = getSortedPhases(monster);
   const first = sorted[0];
   const initialCooldowns: Record<string, number> = {};
   for (const sk of first?.skills ?? []) {
     initialCooldowns[sk.id] = sk.cooldownSec * 0.5;
   }
+  const shieldMult = options?.v12AncestorAttenuation?.shieldMult ?? 1;
+  const rawShield = first?.shieldHpRatio ? Math.round(monster.hp * first.shieldHpRatio * shieldMult) : 0;
   return {
     monsterId: monster.id,
     currentPhaseIndex: first?.phaseIndex ?? 1,
     currentPhaseName: first?.name ?? '阶段一',
     triggeredPhaseIndices: first ? [first.phaseIndex] : [1],
-    shieldHp: first?.shieldHpRatio ? Math.round(monster.hp * first.shieldHpRatio) : 0,
-    shieldMaxHp: first?.shieldHpRatio ? Math.round(monster.hp * first.shieldHpRatio) : 0,
+    shieldHp: rawShield,
+    shieldMaxHp: rawShield,
     invulnerableRemainingSec: first?.invulnerableSec ?? 0,
     bossSkillCooldowns: initialCooldowns,
     lastPhaseBanner: first?.onEnterNarrative,
@@ -111,7 +120,8 @@ export function applyDamageWithPhaseLocks(
   monster: MonsterDefinition,
   runtime: BossPhaseRuntimeState,
   currentHp: number,
-  rawDamage: number
+  rawDamage: number,
+  options?: { v12AncestorAttenuation?: V12AncestorCounterAttenuation }
 ): PhaseDamageResult {
   if (runtime.invulnerableRemainingSec > 0) {
     return {
@@ -123,8 +133,15 @@ export function applyDamageWithPhaseLocks(
     };
   }
 
+  const shieldMult = options?.v12AncestorAttenuation?.shieldMult ?? 1;
+  const dmgReductionMult = options?.v12AncestorAttenuation?.dmgReductionMult ?? 1;
+  const healMult = options?.v12AncestorAttenuation?.healMult ?? 1;
+
   const phase = getActiveBossPhaseDef(monster, runtime);
-  const dmgAfterPhaseRes = Math.max(1, Math.round(rawDamage * (1 - (phase?.dmgReductionBonus ?? 0))));
+  const dmgAfterPhaseRes = Math.max(
+    1,
+    Math.round(rawDamage * (1 - (phase?.dmgReductionBonus ?? 0) * dmgReductionMult))
+  );
   let remaining = dmgAfterPhaseRes;
   let shieldDamageDealt = 0;
 
@@ -163,13 +180,15 @@ export function applyDamageWithPhaseLocks(
       runtime.triggeredPhaseIndices.push(nextPhase.phaseIndex);
       runtime.currentPhaseIndex = nextPhase.phaseIndex;
       runtime.currentPhaseName = nextPhase.name;
-      const newShield = nextPhase.shieldHpRatio ? Math.round(monster.hp * nextPhase.shieldHpRatio) : 0;
+      const newShield = nextPhase.shieldHpRatio
+        ? Math.round(monster.hp * nextPhase.shieldHpRatio * shieldMult)
+        : 0;
       runtime.shieldHp = newShield;
       runtime.shieldMaxHp = newShield;
       runtime.invulnerableRemainingSec = nextPhase.invulnerableSec ?? 0;
       if (typeof nextPhase.onEnterHealRatio === 'number' && Number.isFinite(nextPhase.onEnterHealRatio) && nextPhase.onEnterHealRatio > 0) {
         const clampedHealRatio = Math.min(0.35, Math.max(0, nextPhase.onEnterHealRatio));
-        const healAmount = Math.round(monster.hp * clampedHealRatio);
+        const healAmount = Math.round(monster.hp * clampedHealRatio * healMult);
         nextHp = Math.min(monster.hp, nextHp + healAmount);
       }
       for (const sk of nextPhase.skills ?? []) {
@@ -270,7 +289,8 @@ export function simulateOfflineMultiPhaseBossEncounter(
       healingItemsConsumed: 0,
     };
   }
-  const runtime = initBossPhaseRuntimeState(monster);
+  const ancestorAttn = evaluateV12AncestorCounterAttenuation(state, monster);
+  const runtime = initBossPhaseRuntimeState(monster, { v12AncestorAttenuation: ancestorAttn });
   let monsterHp = monster.hp;
   let playerHp = Math.max(1, state.currentHp);
   let playerAtkTimer = 0;
@@ -282,7 +302,6 @@ export function simulateOfflineMultiPhaseBossEncounter(
   const simCapSec = Math.min(Math.max(1, maxDurationSec), 1800);
   const playerInterval = Math.max(0.35, 1 / Math.max(0.3, stats.attackSpeed));
   const v11WeirdMult = computeV11WeirdDamageMultiplier(stats.v11WeirdDmgBonus ?? 0, monster);
-  const v12Mech = evaluateV12CombatMechFactor(state, monster);
   const critReduction = clampMonsterCritDmgReduction(monster);
   const effectiveCritMult = 1 + Math.max(0, stats.critDmg - 1) * (1 - critReduction);
   const expectedCritMult = 1 + Math.max(0, Math.min(1, stats.critRate)) * (effectiveCritMult - 1);
@@ -300,7 +319,11 @@ export function simulateOfflineMultiPhaseBossEncounter(
     const threshold = state.combatBuild?.strategy?.healThreshold ?? state.settings.autoEatThreshold ?? 0.5;
     if (playerHp > stats.maxHp * threshold) return false;
     const healItem = state.inventory.find(
-      (i) => i.quantity > 0 && (ITEMS[i.itemId]?.consumeEffect?.healHp ?? 0) > 0
+      (i) =>
+        i.quantity > 0 &&
+        i.itemId !== 'pill_v12_clear_origin_elixir' &&
+        i.itemId !== 'pill_v12_pure_lotus_dew' &&
+        (ITEMS[i.itemId]?.consumeEffect?.healHp ?? 0) > 0
     );
     if (!healItem) return false;
     const healAmt = ITEMS[healItem.itemId]?.consumeEffect?.healHp ?? 0;
@@ -318,6 +341,7 @@ export function simulateOfflineMultiPhaseBossEncounter(
   while (elapsed < simCapSec && monsterHp > 0 && playerHp > 0) {
     const dt = Math.min(stepSec, simCapSec - elapsed);
     elapsed += dt;
+    const v12Mech = evaluateV12CombatMechFactor(state, monster, { bossPhaseRuntime: runtime });
 
     // 1. Ambient V11 corruption exposure during encounter
     if (mapRatePerSec > 0) {
@@ -381,6 +405,7 @@ export function simulateOfflineMultiPhaseBossEncounter(
     playerAtkTimer += dt;
     while (playerAtkTimer >= playerInterval && monsterHp > 0) {
       playerAtkTimer -= playerInterval;
+      const stepMech = evaluateV12CombatMechFactor(state, monster, { bossPhaseRuntime: runtime });
       const physicalPart = Math.max(
         1,
         stats.atk * v11CorruptPenalty * expectedSkillMult - effStats.def * 0.65 * effectiveDefFactor
@@ -389,8 +414,8 @@ export function simulateOfflineMultiPhaseBossEncounter(
       if (hasSwordQi) {
         baseMitigated += stats.swordQiDmg * (expectedSkillMult > 1.05 ? 1.2 : 1.0) * v11WeirdMult;
       }
-      if (v12Mech.active) {
-        baseMitigated *= v12Mech.offenseMult;
+      if (stepMech.active) {
+        baseMitigated *= stepMech.offenseMult;
       }
       if (stats.waterAdaptBonus > 0) {
         baseMitigated *= 1 + stats.waterAdaptBonus;
@@ -402,7 +427,9 @@ export function simulateOfflineMultiPhaseBossEncounter(
       );
       const compressed = applyV11PhaseDamageCompression(rawHitDmg, monster);
       const hitDmg = Math.max(1, Math.round(applyV11HardMaxHitCap(compressed, monster)));
-      const dmgRes = applyDamageWithPhaseLocks(monster, runtime, monsterHp, hitDmg);
+      const dmgRes = applyDamageWithPhaseLocks(monster, runtime, monsterHp, hitDmg, {
+        v12AncestorAttenuation: ancestorAttn,
+      });
       monsterHp = dmgRes.nextMonsterHp;
 
       if (dmgRes.phaseCorruptionBurst > 0) {
