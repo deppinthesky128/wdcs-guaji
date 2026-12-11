@@ -6,6 +6,7 @@ import {
 import {
   cloneVolume12State,
   getDeterministicStateNow,
+  hasVerifiedV12ClearOriginElixirCrafted,
   isValidNowTimestamp,
   sanitizeV12AncestorVictoryEvents,
 } from './volume12System';
@@ -387,6 +388,8 @@ export function migrateModSaveBucket(
     defeatedBosses?: readonly string[];
     codexMonsterKills?: Readonly<Record<string, number>>;
     codexItems?: readonly string[];
+    clearOriginElixirCraftedVerified?: boolean;
+    realmIndex?: number;
     saveId?: string;
     now?: number;
   }
@@ -453,6 +456,8 @@ export function migrateModSaveBucket(
       hasExplicitResearchTransactions: Array.isArray(next.v12ResearchTransactions),
       ancestorVictoryEvents: next.v12AncestorVictoryEvents,
       hasExplicitAncestorVictoryEvents: Array.isArray(next.v12AncestorVictoryEvents),
+      clearOriginElixirCraftedVerified: Boolean(evidence?.clearOriginElixirCraftedVerified),
+      ...(evidence?.realmIndex !== undefined ? { realmIndex: evidence.realmIndex } : {}),
     });
     if (Array.isArray(next.v12AncestorVictoryEvents)) {
       next.v12AncestorVictoryEvents = sanitizeV12AncestorVictoryEvents(
@@ -496,6 +501,8 @@ export function migrateGameStateModSchema(state: GameState, now?: number): void 
       defeatedBosses: state.defeatedBosses,
       codexMonsterKills: state.codex?.monsters,
       codexItems: state.codex?.items,
+      clearOriginElixirCraftedVerified: hasVerifiedV12ClearOriginElixirCrafted(state),
+      realmIndex: state.realmIndex,
     });
   }
 
@@ -524,6 +531,8 @@ export function migrateGameStateModSchema(state: GameState, now?: number): void 
           hasExplicitResearchTransactions: Array.isArray(state.v12ResearchTransactions),
           ancestorVictoryEvents: state.v12AncestorVictoryEvents,
           hasExplicitAncestorVictoryEvents: Array.isArray(state.v12AncestorVictoryEvents),
+          clearOriginElixirCraftedVerified: hasVerifiedV12ClearOriginElixirCrafted(state),
+          realmIndex: state.realmIndex,
         });
       }
       const knownIds = new Set<string>([

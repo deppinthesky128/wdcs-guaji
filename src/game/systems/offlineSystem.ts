@@ -91,6 +91,7 @@ import {
   isV12Map,
   isValidNowTimestamp,
   recordV12CombatVictory,
+  runWithV12OfflineSettlementContext,
   sanitizeV12WindowLastTickAt,
   settleV12CorruptionExposure,
   syncVolume12Progress,
@@ -103,6 +104,20 @@ export const MAX_OFFLINE_SECONDS = 24 * 60 * 60; // 24 hours cap
  * Prevents infinite death loops by calculating survival time and retreating safely if needed.
  */
 export function calculateAndApplyOfflineProgress(
+  state: GameState,
+  elapsedSecondsRaw: number,
+  options: {
+    now: number;
+    windowStartAt?: number;
+    rng?: () => number;
+  }
+): OfflineReport | null {
+  return runWithV12OfflineSettlementContext(state, () =>
+    calculateAndApplyOfflineProgressInternal(state, elapsedSecondsRaw, options)
+  );
+}
+
+function calculateAndApplyOfflineProgressInternal(
   state: GameState,
   elapsedSecondsRaw: number,
   options: {

@@ -12,6 +12,10 @@ import {
   PuzzleDefinition,
   QuestDefinition,
   TechniqueDefinition,
+  V12ResonanceInscriptionId,
+  V12ResonanceInscriptionSpec,
+  V12ResonanceSlotId,
+  V12ResonanceSlotSpec,
   Volume12AuthorityLevel,
   Volume12BossCategory,
   Volume12CoreLayerId,
@@ -752,6 +756,7 @@ export interface Volume12AnlanEvidenceContext {
   hasExplicitResearchTransactions?: boolean;
   ancestorVictoryEvents?: readonly Volume12AncestorVictoryEvent[];
   hasExplicitAncestorVictoryEvents?: boolean;
+  clearOriginElixirCraftedVerified?: boolean;
   modEnabled?: boolean;
   realmIndex?: number;
   saveId?: string;
@@ -6287,5 +6292,221 @@ export const VOLUME12_TECHNIQUES: Record<string, TechniqueDefinition> = {
     modId: MOD_ID,
   },
 };
+
+// =========================================================================
+// 9. Batch4-D-B: Dao Trace Resonance Slots (3) & Inscriptions (9) Registry
+// =========================================================================
+
+export const VOLUME12_RESONANCE_SLOT_IDS: readonly V12ResonanceSlotId[] = Object.freeze([
+  'slot_explore',
+  'slot_corruption',
+  'slot_combat',
+]);
+
+export const VOLUME12_RESONANCE_SLOTS: readonly V12ResonanceSlotSpec[] = Object.freeze([
+  Object.freeze({
+    id: 'slot_explore',
+    name: '行道巡域槽',
+    minDaoTrace: 30,
+    minAuthority: 'P2',
+    unlockSummary: '道痕感悟 >= 30 且权威阶段 >= P2（只读校验，不消耗道痕）',
+    roleSummary: '专注探索节奏、V12 采掘周期副产与外域巡猎清杂取舍。',
+  }),
+  Object.freeze({
+    id: 'slot_corruption',
+    name: '澄源抗蚀槽',
+    minDaoTrace: 70,
+    minAuthority: 'P5',
+    requiresLayer1Completed: true,
+    unlockSummary: '道痕感悟 >= 70 且权威阶段 >= P5 且高原核心外围 L1 完成（只读校验，不消耗道痕）',
+    roleSummary: '专注核心高压环境抑蚀、在线净蚀丹回甘与危险侵蚀带承伤平衡。',
+  }),
+  Object.freeze({
+    id: 'slot_combat',
+    name: '破源祭道槽',
+    minDaoTrace: 103,
+    minAuthority: 'P7',
+    requiresLayer2Completed: true,
+    requiresCoreReturnVerified: true,
+    unlockSummary: '道痕感悟 >= 103 且权威阶段 >= P7 且核心深层 L2 完成且古地府归流实证（只读校验，不消耗道痕）',
+    roleSummary: '专注十祖压制、非祭坛高难破防与 XII-24 破源窗口协同取舍。',
+  }),
+]);
+
+export const VOLUME12_RESONANCE_SLOT_MAP: Readonly<
+  Record<V12ResonanceSlotId, V12ResonanceSlotSpec>
+> = Object.freeze(
+  Object.fromEntries(VOLUME12_RESONANCE_SLOTS.map((s) => [s.id, s])) as Record<
+    V12ResonanceSlotId,
+    V12ResonanceSlotSpec
+  >
+);
+
+export const VOLUME12_RESONANCE_INSCRIPTIONS: readonly V12ResonanceInscriptionSpec[] =
+  Object.freeze([
+    // ---------- 探索槽（slot_explore） ----------
+    Object.freeze({
+      id: 'insc_exp_veil_step',
+      name: '影步溯源印',
+      slot: 'slot_explore',
+      minDaoTrace: 30,
+      minAuthority: 'P2',
+      unlockSummary: '道痕 >= 30，P2',
+      mechanismSummary:
+        'V12 计时观摩节点加速 +15%，与 V12-T2·深渊洞微冠共享同一探索总加速上限 +25%。',
+      mechanismParams: Object.freeze({
+        timedObserveSpeedBonus: 0.15,
+        sharedExploreSpeedCapBonus: 0.25,
+      }),
+    }),
+    Object.freeze({
+      id: 'insc_exp_abyss_miner',
+      name: '玄渊析矿印',
+      slot: 'slot_explore',
+      minDaoTrace: 45,
+      minAuthority: 'P4',
+      requiredNodeId: 'node_v12_m14_isolation_sampling',
+      unlockSummary: '道痕 >= 45，P4，完成 node_v12_m14_isolation_sampling',
+      mechanismSummary:
+        '有效 V12 采集每满 5 次额外产出 1 份合法副产；仅允许本图普通产出或 mat_v12_primordial_l1_fragment，严禁产出 L2 样本与道痕。',
+      mechanismParams: Object.freeze({
+        gatherInterval: 5,
+        bonusOutputCount: 1,
+        allowL1Fragment: true,
+        forbidL2Sample: true,
+        forbidDaoTrace: true,
+      }),
+    }),
+    Object.freeze({
+      id: 'insc_exp_nether_compass',
+      name: '幽冥定盘印',
+      slot: 'slot_explore',
+      minDaoTrace: 60,
+      minAuthority: 'P5',
+      requiredPlotFlag: 'flag_v12_netherworld_chain_complete',
+      scopeMaps: Object.freeze([...VOLUME12_NETHERWORLD_MAP_IDS, ...VOLUME12_CORE_MAP_IDS]),
+      unlockSummary: '道痕 >= 60，P5，完成 flag_v12_netherworld_chain_complete',
+      mechanismSummary:
+        '限定区域（XII-H01~H04 与 XII-M18~M21）普通/精英敌人 offenseMult +0.10，不影响首领与十祖。',
+      mechanismParams: Object.freeze({
+        nonBossOffenseMultBonus: 0.1,
+        excludesBossAndAncestor: true,
+      }),
+    }),
+
+    // ---------- 侵蚀槽（slot_corruption） ----------
+    Object.freeze({
+      id: 'insc_cor_amber_seal',
+      name: '镇渊滤雾印',
+      slot: 'slot_corruption',
+      minDaoTrace: 70,
+      minAuthority: 'P5',
+      requiresLayer1Completed: true,
+      scopeMaps: Object.freeze([
+        ...VOLUME12_CORE_MAP_IDS,
+        ...VOLUME12_DARK_ALTAR_MAP_IDS,
+        'xii_h04_samsara_source_chamber',
+      ]),
+      unlockSummary: '道痕 >= 70，P5，L1 完成',
+      mechanismSummary:
+        '限定区域（XII-M18~M24 与 XII-H04）环境乘区 0.82，统一乘算后封底 max(0.55, calculatedEnvMult)。',
+      mechanismParams: Object.freeze({
+        envMult: 0.82,
+        envMultFloor: 0.55,
+      }),
+    }),
+    Object.freeze({
+      id: 'insc_cor_elixir_echo',
+      name: '清源回甘印',
+      slot: 'slot_corruption',
+      minDaoTrace: 82,
+      minAuthority: 'P5',
+      requiresClearOriginElixirCrafted: true,
+      unlockSummary: '道痕 >= 82，P5，曾合法炼制清源丹',
+      mechanismSummary:
+        '在线合法使用指定净蚀丹时额外清降 8 点侵蚀；离线不生效、不自动使用丹药。',
+      mechanismParams: Object.freeze({
+        onlinePurifyBonusReduce: 8,
+        offlineDisabled: true,
+        forbidAutoUse: true,
+      }),
+    }),
+    Object.freeze({
+      id: 'insc_cor_adversity_ward',
+      name: '厄境淬体印',
+      slot: 'slot_corruption',
+      minDaoTrace: 90,
+      minAuthority: 'P6',
+      requiresLayer1Completed: true,
+      unlockSummary: '道痕 >= 90，P6，L1 完成',
+      mechanismSummary:
+        'V12 危险侵蚀区间 [35, 75] 时 defenseTakenMult -0.06，硬下限 0.80。',
+      mechanismParams: Object.freeze({
+        corruptionRange: Object.freeze([35, 75]) as readonly [number, number],
+        defenseTakenMultDelta: -0.06,
+        defenseTakenFloor: 0.8,
+      }),
+    }),
+
+    // ---------- 战斗槽（slot_combat） ----------
+    Object.freeze({
+      id: 'insc_cmb_ancestor_counter',
+      name: '镇祖定岳印',
+      slot: 'slot_combat',
+      minDaoTrace: 103,
+      minAuthority: 'P7',
+      requiresCoreReturnVerified: true,
+      scopeMaps: Object.freeze(['xii_m23_ten_ancestor_oblivion_hall']),
+      unlockSummary: '道痕 >= 103，P7，coreReturnVerified === true',
+      mechanismSummary:
+        '对十祖阶段护盾减伤/回血效能削弱 15%，不改变十祖分类、阶段、胜利凭证。',
+      mechanismParams: Object.freeze({
+        ancestorShieldMitigationAndHealWeakenPct: 0.15,
+        preserveAncestorMetaAndPhases: true,
+      }),
+    }),
+    Object.freeze({
+      id: 'insc_cmb_window_anchor',
+      name: '刹那锚源印',
+      slot: 'slot_combat',
+      minDaoTrace: 120,
+      minAuthority: 'P8',
+      scopeMaps: Object.freeze(['xii_m24_primordial_ultimate_altar']),
+      unlockSummary: '道痕 >= 120，P8',
+      mechanismSummary:
+        '仅 XII-24 窗口内骨灰节点受击伤害 ×1.18，窗口闭合震荡反击从 8% 降至 6%；不得改变窗口时间、冷却、重开次数或最后一击规则。',
+      mechanismParams: Object.freeze({
+        altarWindowAshNodeDmgMult: 1.18,
+        windowCloseCounterPctFrom: 0.08,
+        windowCloseCounterPctTo: 0.06,
+        onlineOnly: true,
+        preserveWindowTimersAndFinalBlow: true,
+      }),
+    }),
+    Object.freeze({
+      id: 'insc_cmb_jidao_pierce',
+      name: '断脉裂穹印',
+      slot: 'slot_combat',
+      minDaoTrace: 103,
+      minAuthority: 'P7',
+      requiredPlotFlag: 'flag_v12_core_l3_severed_vein_mapped',
+      unlockSummary: '道痕 >= 103，P7，完成 flag_v12_core_l3_severed_vein_mapped',
+      mechanismSummary: '非 XII-24 高难首领 offenseMult +0.08，不写静态 armorPen。',
+      mechanismParams: Object.freeze({
+        nonAltarHighBossOffenseMultBonus: 0.08,
+        excludesXii24: true,
+        forbidStaticArmorPen: true,
+      }),
+    }),
+  ]);
+
+export const VOLUME12_RESONANCE_INSCRIPTION_MAP: Readonly<
+  Record<V12ResonanceInscriptionId, V12ResonanceInscriptionSpec>
+> = Object.freeze(
+  Object.fromEntries(VOLUME12_RESONANCE_INSCRIPTIONS.map((i) => [i.id, i])) as Record<
+    V12ResonanceInscriptionId,
+    V12ResonanceInscriptionSpec
+  >
+);
 
 

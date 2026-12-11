@@ -90,6 +90,7 @@ import {
   cloneVolume12State,
   ensureV12BadEndingAuthorityNormalized,
   getDeterministicStateNow,
+  hasVerifiedV12ClearOriginElixirCraftedFromParts,
   isV12Map,
   isValidNowTimestamp,
   resolveV12AuthoritativeEndingState,
@@ -1011,6 +1012,15 @@ function parsePlainSaveJsonDetailed(
                 ? (data.v12AncestorVictoryEvents as GameState['v12AncestorVictoryEvents'])
                 : undefined,
               hasExplicitAncestorVictoryEvents: Array.isArray(data.v12AncestorVictoryEvents),
+              clearOriginElixirCraftedVerified: hasVerifiedV12ClearOriginElixirCraftedFromParts(
+                data.mastery,
+                (data.skills as Record<string, { level?: unknown }> | undefined)?.pillRefining?.level,
+                (data.statsTracker as { totalCrafted?: unknown } | undefined)?.totalCrafted
+              ),
+              realmIndex:
+                typeof data.realmIndex === 'number' && Number.isFinite(data.realmIndex)
+                  ? data.realmIndex
+                  : fallback.realmIndex,
             })
           : undefined,
       v12ResearchTransactions: mergedEnabledMods.perfect_zhetian

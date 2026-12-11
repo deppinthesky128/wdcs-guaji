@@ -62,6 +62,8 @@ import {
   checkGlobalStateMutationAllowed,
   cloneVolume12State,
   getDeterministicStateNow,
+  hasVerifiedV12ClearOriginElixirCrafted,
+  hasVerifiedV12ClearOriginElixirCraftedFromParts,
   isValidNowTimestamp,
   sanitizeV12AncestorVictoryEvents,
   sanitizeV12ResearchTransactions,
@@ -169,6 +171,8 @@ export function snapshotModSaveBucket(
           hasExplicitResearchTransactions: Array.isArray(state.v12ResearchTransactions),
           ancestorVictoryEvents: state.v12AncestorVictoryEvents,
           hasExplicitAncestorVictoryEvents: Array.isArray(state.v12AncestorVictoryEvents),
+          clearOriginElixirCraftedVerified: hasVerifiedV12ClearOriginElixirCrafted(state),
+          realmIndex: state.realmIndex,
         })
       : undefined,
     v12ResearchTransactions: sanitizeV12ResearchTransactions(state.v12ResearchTransactions),
@@ -415,6 +419,8 @@ export function toggleModPack(
         defeatedBosses: state.defeatedBosses,
         codexMonsterKills: state.codex?.monsters,
         codexItems: state.codex?.items,
+        clearOriginElixirCraftedVerified: hasVerifiedV12ClearOriginElixirCrafted(state),
+        realmIndex: state.realmIndex,
       })
     : undefined;
   if (bucket) {
@@ -477,6 +483,8 @@ export function toggleModPack(
         hasExplicitResearchTransactions: Array.isArray(bucket.v12ResearchTransactions),
         ancestorVictoryEvents: state.v12AncestorVictoryEvents,
         hasExplicitAncestorVictoryEvents: Array.isArray(bucket.v12AncestorVictoryEvents),
+        clearOriginElixirCraftedVerified: hasVerifiedV12ClearOriginElixirCrafted(state),
+        realmIndex: state.realmIndex,
       });
     }
     if (!state.pityCounters) state.pityCounters = {};

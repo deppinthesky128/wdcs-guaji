@@ -47,6 +47,11 @@ import {
   VOLUME12_R29_STAGE_BREAKTHROUGH_REQS,
   VOLUME12_RESEARCH_PCT_MAX,
   VOLUME12_RESEARCH_PCT_MIN,
+  VOLUME12_RESONANCE_INSCRIPTIONS,
+  VOLUME12_RESONANCE_INSCRIPTION_MAP,
+  VOLUME12_RESONANCE_SLOT_IDS,
+  VOLUME12_RESONANCE_SLOT_MAP,
+  VOLUME12_RESONANCE_SLOTS,
   VOLUME12_SAGE_MARK_EVIDENCE_SPECS,
   VOLUME12_TEN_FIEND_IDS,
   VOLUME12_XIANDI_INTERNAL_SUBSTAGES,
@@ -71,6 +76,10 @@ import {
   GameState,
   GatheringAction,
   MonsterDefinition,
+  V12ResonanceInscriptionId,
+  V12ResonanceInscriptionSpec,
+  V12ResonanceSlotId,
+  V12ResonanceSlotSpec,
   Volume12AltarFinalBattleState,
   Volume12AncestorRecord,
   Volume12AncestorVictoryEvent,
@@ -92,6 +101,7 @@ import {
   Volume12ResearchActionTransaction,
   Volume12ResearchProgress,
   Volume12ResearchTrackKey,
+  Volume12ResonanceState,
   Volume12State,
   Volume12V11BaselineSnapshot,
   Volume12XiandiInternalSubStage,
@@ -211,6 +221,16 @@ export function createDefaultAltarFinalBattleState(): Volume12AltarFinalBattleSt
   };
 }
 
+export function createDefaultVolume12ResonanceState(): Volume12ResonanceState {
+  return {
+    equipped: {
+      slot_explore: null,
+      slot_corruption: null,
+      slot_combat: null,
+    },
+  };
+}
+
 export function createDefaultVolume12State(): Volume12State {
   return {
     enteredAt: null,
@@ -289,6 +309,7 @@ export function createDefaultVolume12State(): Volume12State {
       coreReturnVerified: false,
       evidenceSummary: '尚未涉足古地府 XII-H01~H04 暗线。',
     },
+    resonance: createDefaultVolume12ResonanceState(),
     canonBeyondJidaoAutoBreakBlocked: true,
     lastActionNote: '循第十一卷【诡异高原空间坐标】可并行开辟魂河、天帝葬坑与四极浮土三条主通道。',
     logs: [],
@@ -539,6 +560,198 @@ export function sanitizeV12DaoTraceOverflowRecords(
       recordedAt,
       settledVia,
     });
+  }
+  return sanitized;
+}
+
+// =========================================================================
+// Batch4-D-B: 道痕印刻共鸣只读解锁、禁切锁与 Fail-Closed 归一化
+// =========================================================================
+
+const offlineResonanceLockDepthByState = new WeakMap<GameState, number>();
+let globalOfflineResonanceLockDepth = 0;
+
+/**
+ * 不可由外部参数伪造的离线结算执行上下文查询：
+ * 仅当真实运行在 calculateAndApplyOfflineProgress -> runWithV12OfflineSettlementContext 内时返回 true。
+ */
+export function isV12OfflineSettlementInProgress(state?: GameState): boolean {
+  if (state && (offlineResonanceLockDepthByState.get(state) ?? 0) > 0) {
+    return true;
+  }
+  return globalOfflineResonanceLockDepth > 0;
+}
+
+export function runWithV12OfflineSettlementContext<T>(state: GameState, fn: () => T): T {
+  const prev = offlineResonanceLockDepthByState.get(state) ?? 0;
+  offlineResonanceLockDepthByState.set(state, prev + 1);
+  globalOfflineResonanceLockDepth += 1;
+  try {
+    return fn();
+  } finally {
+    const cur = offlineResonanceLockDepthByState.get(state) ?? 1;
+    if (cur <= 1) {
+      offlineResonanceLockDepthByState.delete(state);
+    } else {
+      offlineResonanceLockDepthByState.set(state, cur - 1);
+    }
+    globalOfflineResonanceLockDepth = Math.max(0, globalOfflineResonanceLockDepth - 1);
+  }
+}
+
+export function hasVerifiedV12ClearOriginElixirCraftedFromParts(
+  mastery: unknown,
+  pillRefiningLevel: unknown,
+  totalCrafted: unknown
+): boolean {
+  if (!mastery || typeof mastery !== 'object') return false;
+  const entry = (mastery as Record<string, { level?: unknown; xp?: unknown }>)[
+    'craft_v12_clear_origin_elixir'
+  ];
+  if (!entry || typeof entry !== 'object') return false;
+  const lvl = typeof entry.level === 'number' && Number.isFinite(entry.level) ? entry.level : 1;
+  const xp = typeof entry.xp === 'number' && Number.isFinite(entry.xp) ? entry.xp : 0;
+  const pillLvl =
+    typeof pillRefiningLevel === 'number' && Number.isFinite(pillRefiningLevel)
+      ? pillRefiningLevel
+      : 1;
+  const craftedCnt =
+    typeof totalCrafted === 'number' && Number.isFinite(totalCrafted) ? totalCrafted : 0;
+  return (lvl > 1 || xp > 0) && pillLvl >= 90 && craftedCnt >= 1;
+}
+
+export function hasVerifiedV12ClearOriginElixirCrafted(state: GameState): boolean {
+  return hasVerifiedV12ClearOriginElixirCraftedFromParts(
+    state.mastery,
+    state.skills?.pillRefining?.level,
+    state.statsTracker?.totalCrafted
+  );
+}
+
+export interface V12ResonanceVerifiedContext {
+  modEnabled: boolean;
+  entered: boolean;
+  realmIndex: number;
+  verifiedDaoTrace: number;
+  effectiveAuthority: Volume12AuthorityLevel;
+  layer1Completed: boolean;
+  layer2Completed: boolean;
+  coreReturnVerified: boolean;
+  completedNodes: ReadonlySet<string>;
+  plotFlags: ReadonlySet<string>;
+  clearOriginElixirCrafted: boolean;
+}
+
+function evaluateResonanceSlotUnlockFromContext(
+  spec: V12ResonanceSlotSpec,
+  ctx: V12ResonanceVerifiedContext
+): { unlocked: boolean; missingReasons: string[] } {
+  const missingReasons: string[] = [];
+  if (!ctx.modEnabled || !ctx.entered || ctx.realmIndex < 29) {
+    missingReasons.push('须启用《完美遮天》Mod、达到 R29 仙帝境并正式开启第十二卷。');
+  }
+  if (ctx.verifiedDaoTrace < spec.minDaoTrace) {
+    missingReasons.push(`需要可验证道痕感悟 >= ${spec.minDaoTrace}（当前 ${ctx.verifiedDaoTrace}）。`);
+  }
+  if (!isV12AuthorityAtLeast(ctx.effectiveAuthority, spec.minAuthority)) {
+    missingReasons.push(
+      `需要可验证权威等级 >= ${spec.minAuthority}（当前 ${ctx.effectiveAuthority}）。`
+    );
+  }
+  if (spec.requiresLayer1Completed && !ctx.layer1Completed) {
+    missingReasons.push('需要先完成高原核心第一层（外围 L1）结构实证。');
+  }
+  if (spec.requiresLayer2Completed && !ctx.layer2Completed) {
+    missingReasons.push('需要先完成高原核心第二层（深层 L2）结构实证。');
+  }
+  if (spec.requiresCoreReturnVerified && !ctx.coreReturnVerified) {
+    missingReasons.push('需要先完成古地府暗线 XII-H04 归流主线实证。');
+  }
+  return {
+    unlocked: missingReasons.length === 0,
+    missingReasons,
+  };
+}
+
+function evaluateResonanceInscriptionUnlockFromContext(
+  spec: V12ResonanceInscriptionSpec,
+  ctx: V12ResonanceVerifiedContext
+): { unlocked: boolean; missingReasons: string[] } {
+  const missingReasons: string[] = [];
+  if (!ctx.modEnabled || !ctx.entered || ctx.realmIndex < 29) {
+    missingReasons.push('须启用《完美遮天》Mod、达到 R29 仙帝境并正式开启第十二卷。');
+  }
+  if (ctx.verifiedDaoTrace < spec.minDaoTrace) {
+    missingReasons.push(`需要可验证道痕感悟 >= ${spec.minDaoTrace}（当前 ${ctx.verifiedDaoTrace}）。`);
+  }
+  if (!isV12AuthorityAtLeast(ctx.effectiveAuthority, spec.minAuthority)) {
+    missingReasons.push(
+      `需要可验证权威等级 >= ${spec.minAuthority}（当前 ${ctx.effectiveAuthority}）。`
+    );
+  }
+  if (spec.requiredNodeId && !ctx.completedNodes.has(spec.requiredNodeId)) {
+    missingReasons.push(`需要先完成前置探索节点（${spec.requiredNodeId}）。`);
+  }
+  if (spec.requiredPlotFlag && !ctx.plotFlags.has(spec.requiredPlotFlag)) {
+    missingReasons.push(`需要先达成剧情里程碑标记（${spec.requiredPlotFlag}）。`);
+  }
+  if (spec.requiresLayer1Completed && !ctx.layer1Completed) {
+    missingReasons.push('需要先完成高原核心第一层（外围 L1）结构实证。');
+  }
+  if (spec.requiresCoreReturnVerified && !ctx.coreReturnVerified) {
+    missingReasons.push('需要先完成古地府暗线 XII-H04 归流主线实证。');
+  }
+  if (spec.requiresClearOriginElixirCrafted && !ctx.clearOriginElixirCrafted) {
+    missingReasons.push('需要先在丹道 Lv.90+ 下合法炼制过【清源稳神丹】（craft_v12_clear_origin_elixir）。');
+  }
+  return {
+    unlocked: missingReasons.length === 0,
+    missingReasons,
+  };
+}
+
+export function sanitizeV12ResonanceState(
+  rawResonance: unknown,
+  authCtx: V12ResonanceVerifiedContext | null
+): Volume12ResonanceState {
+  const sanitized = createDefaultVolume12ResonanceState();
+  if (!rawResonance || typeof rawResonance !== 'object') {
+    return sanitized;
+  }
+  const rawEquipped = (rawResonance as { equipped?: unknown }).equipped;
+  if (!rawEquipped || typeof rawEquipped !== 'object') {
+    return sanitized;
+  }
+  const seenInscriptions = new Set<V12ResonanceInscriptionId>();
+  const rawMap = rawEquipped as Record<string, unknown>;
+  for (const slotId of VOLUME12_RESONANCE_SLOT_IDS) {
+    const rawId = rawMap[slotId];
+    if (typeof rawId !== 'string') {
+      sanitized.equipped[slotId] = null;
+      continue;
+    }
+    const cleanId = rawId.trim() as V12ResonanceInscriptionId;
+    const inscSpec = VOLUME12_RESONANCE_INSCRIPTION_MAP[cleanId];
+    if (!inscSpec || inscSpec.slot !== slotId || seenInscriptions.has(cleanId)) {
+      sanitized.equipped[slotId] = null;
+      continue;
+    }
+    if (authCtx) {
+      // Mod 临时关闭时不得清空已有合法存档记录；仍强制校验道痕/权威/L1-L2/归流/节点/旗标/炼丹凭证
+      const persistCheckCtx: V12ResonanceVerifiedContext = {
+        ...authCtx,
+        modEnabled: true,
+      };
+      const slotSpec = VOLUME12_RESONANCE_SLOT_MAP[slotId];
+      const slotOk = evaluateResonanceSlotUnlockFromContext(slotSpec, persistCheckCtx).unlocked;
+      const inscOk = evaluateResonanceInscriptionUnlockFromContext(inscSpec, persistCheckCtx).unlocked;
+      if (!slotOk || !inscOk) {
+        sanitized.equipped[slotId] = null;
+        continue;
+      }
+    }
+    seenInscriptions.add(cleanId);
+    sanitized.equipped[slotId] = cleanId;
   }
   return sanitized;
 }
@@ -3789,7 +4002,7 @@ export function cloneVolume12State(
       : [],
     ...(() => {
       if (evidence) {
-        return resolveVerifiedBatch4CCoreAndNetherworld({
+        const batch4CRes = resolveVerifiedBatch4CCoreAndNetherworld({
           completedNodes: evNodes,
           solvedPuzzleIds: evPuzzles,
           defeatedBosses: evBosses,
@@ -3798,6 +4011,27 @@ export function cloneVolume12State(
           now: effectiveNow > 0 ? effectiveNow : 1,
           defaultSettledVia: 'online',
         });
+        const resonanceAuthCtx: V12ResonanceVerifiedContext = {
+          modEnabled: evidence.modEnabled !== false,
+          entered:
+            typeof src.enteredAt === 'number' && Number.isFinite(src.enteredAt) && src.enteredAt > 0,
+          realmIndex:
+            typeof evidence.realmIndex === 'number' && Number.isFinite(evidence.realmIndex)
+              ? evidence.realmIndex
+              : 29,
+          verifiedDaoTrace: resolvedEvidenceForEnding?.verifiedDaoTraceInsight ?? daoTraceInsight,
+          effectiveAuthority: authReconcile.level,
+          layer1Completed: batch4CRes.coreProgression.layer1Completed,
+          layer2Completed: batch4CRes.coreProgression.layer2Completed,
+          coreReturnVerified: batch4CRes.netherworldDarkLine.coreReturnVerified,
+          completedNodes: new Set(evNodes),
+          plotFlags: new Set(evFlags),
+          clearOriginElixirCrafted: Boolean(evidence.clearOriginElixirCraftedVerified),
+        };
+        return {
+          ...batch4CRes,
+          resonance: sanitizeV12ResonanceState(src.resonance, resonanceAuthCtx),
+        };
       }
       // Without external GameState evidence (e.g. lightweight snapshot clone), sanitize types/whitelist safely without inventing completion
       const rawCp = src.coreProgression;
@@ -3885,6 +4119,7 @@ export function cloneVolume12State(
                     : emptyNw.evidenceSummary,
               }
             : emptyNw,
+        resonance: sanitizeV12ResonanceState(src.resonance, null),
       };
     })(),
     canonBeyondJidaoAutoBreakBlocked: true,
@@ -4461,6 +4696,14 @@ export function reconcileV12AuthorityProgress(
     defeatedBosses: evInput.defeatedBosses,
   });
   applyAuthoritativeResolutionToState(state, authEndingRes);
+
+  // Batch4-D-B: Fail-Closed 归一化共鸣槽（基于真实道痕/权威/L1-L2/归流/炼丹凭证，保留结构与暂存 Mod 合法记录）
+  const resonancePersistCtx: V12ResonanceVerifiedContext = {
+    ...resolveV12ResonanceVerifiedContext(state),
+    modEnabled: true,
+    realmIndex: Math.max(29, state.realmIndex),
+  };
+  v12.resonance = sanitizeV12ResonanceState(v12.resonance, resonancePersistCtx);
 
   if (res.reconciled && res.reason) {
     if (!Array.isArray(v12.authorityHistory)) {
@@ -8387,3 +8630,396 @@ export function getV12CoreAndNetherworldOverview(state: GameState): V12CoreAndNe
     coreProgression: verified.coreProgression,
   };
 }
+
+// =========================================================================
+// Batch4-D-B: 道痕印刻共鸣只读查询、硬禁切锁与装配/卸下 API（仅结构与切换安全，不接入机制生效）
+// =========================================================================
+
+export function resolveV12ResonanceVerifiedContext(state: GameState): V12ResonanceVerifiedContext {
+  const modEnabled = isModEnabled(state, 'perfect_zhetian');
+  const entered = Boolean(state.volume12?.enteredAt);
+  const realmIndex = typeof state.realmIndex === 'number' && Number.isFinite(state.realmIndex)
+    ? state.realmIndex
+    : 0;
+  const evInput = extractV12AuthorityEvidenceFromState(state);
+  const verified = resolveVerifiedV12AuthorityEvidence(evInput);
+  const verifiedMaxAuth =
+    modEnabled && entered && realmIndex >= 29
+      ? computeVerifiedV12MaxAuthorityLevel(evInput, true)
+      : 'P0';
+  const rawAuth = normalizeV12AuthorityLevel(state.volume12?.authorityLevel);
+  const effectiveAuthority =
+    getV12AuthorityOrder(rawAuth) > getV12AuthorityOrder(verifiedMaxAuth)
+      ? verifiedMaxAuth
+      : rawAuth;
+
+  const solvedPuzzleIds = state.exploration?.puzzles
+    ? Object.entries(state.exploration.puzzles)
+        .filter(([, rec]) => Boolean(rec?.solved))
+        .map(([pId]) => pId)
+    : [];
+  const batch4C = resolveVerifiedBatch4CCoreAndNetherworld({
+    completedNodes: evInput.completedNodes,
+    solvedPuzzleIds,
+    defeatedBosses: evInput.defeatedBosses,
+    plotFlags: evInput.plotFlags,
+    existingCoreProgression: state.volume12?.coreProgression,
+    now: getDeterministicStateNow(state),
+    defaultSettledVia: 'online',
+  });
+
+  return {
+    modEnabled,
+    entered,
+    realmIndex,
+    verifiedDaoTrace: modEnabled && entered ? verified.verifiedDaoTraceInsight : 0,
+    effectiveAuthority,
+    layer1Completed: modEnabled && entered ? batch4C.coreProgression.layer1Completed : false,
+    layer2Completed: modEnabled && entered ? batch4C.coreProgression.layer2Completed : false,
+    coreReturnVerified: modEnabled && entered ? batch4C.netherworldDarkLine.coreReturnVerified : false,
+    completedNodes: new Set(evInput.completedNodes),
+    plotFlags: new Set(evInput.plotFlags),
+    clearOriginElixirCrafted: hasVerifiedV12ClearOriginElixirCrafted(state),
+  };
+}
+
+export interface V12ResonanceSwitchCheckResult {
+  allowed: boolean;
+  reason?: string;
+}
+
+export function checkV12ResonanceSwitchAllowed(
+  state: GameState,
+  now?: number
+): V12ResonanceSwitchCheckResult {
+  const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
+  if (!isModEnabled(state, 'perfect_zhetian')) {
+    return { allowed: false, reason: '《完美遮天》Mod 当前未启用，禁止装配或切换道痕印刻。' };
+  }
+  if (!state.volume12?.enteredAt || state.realmIndex < 29) {
+    return { allowed: false, reason: '尚未进入第十二卷《诡异高原》，无法操作道痕印刻共鸣槽。' };
+  }
+  if (isV12OfflineSettlementInProgress(state)) {
+    return { allowed: false, reason: '离线结算执行期间严禁切换道痕印刻共鸣。' };
+  }
+  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '切换道痕印刻共鸣');
+  if (!writeGate.allowed) {
+    return { allowed: false, reason: writeGate.reason ?? '当前存档处于全局只读态，禁止切换印刻。' };
+  }
+  if (state.volume12?.altarFinalBattle?.active) {
+    return {
+      allowed: false,
+      reason: 'XII-24 原初终极祭坛终局战进行中，禁止切换道痕印刻共鸣。',
+    };
+  }
+  if (state.activity?.type === 'combat' || Boolean(state.combat?.activeMonsterId)) {
+    return { allowed: false, reason: '战斗进行中禁止切换道痕印刻共鸣，请先退出战斗。' };
+  }
+  const activeTimers = state.exploration?.activeTimers;
+  if (activeTimers && Object.keys(activeTimers).length > 0) {
+    return { allowed: false, reason: '存在进行中的探索计时器，禁止切换道痕印刻共鸣。' };
+  }
+  return { allowed: true };
+}
+
+export interface V12ResonanceSlotUnlockStatus {
+  ok: boolean;
+  slotId: V12ResonanceSlotId;
+  spec: V12ResonanceSlotSpec | null;
+  unlocked: boolean;
+  missingReasons: string[];
+  equippedInscriptionId: V12ResonanceInscriptionId | null;
+}
+
+export function getV12ResonanceSlotUnlockStatus(
+  state: GameState,
+  slotId: V12ResonanceSlotId
+): V12ResonanceSlotUnlockStatus {
+  const spec = VOLUME12_RESONANCE_SLOT_MAP[slotId] ?? null;
+  if (!spec) {
+    return {
+      ok: false,
+      slotId,
+      spec: null,
+      unlocked: false,
+      missingReasons: [`未知共鸣槽位：${String(slotId)}`],
+      equippedInscriptionId: null,
+    };
+  }
+  const ctx = resolveV12ResonanceVerifiedContext(state);
+  const evalRes = evaluateResonanceSlotUnlockFromContext(spec, ctx);
+  const sanitized = sanitizeV12ResonanceState(state.volume12?.resonance, ctx);
+  return {
+    ok: true,
+    slotId,
+    spec,
+    unlocked: evalRes.unlocked,
+    missingReasons: evalRes.missingReasons,
+    equippedInscriptionId: sanitized.equipped[slotId] ?? null,
+  };
+}
+
+export interface V12ResonanceInscriptionUnlockStatus {
+  ok: boolean;
+  inscriptionId: V12ResonanceInscriptionId;
+  spec: V12ResonanceInscriptionSpec | null;
+  slotId: V12ResonanceSlotId | null;
+  unlocked: boolean;
+  slotUnlocked: boolean;
+  equippable: boolean;
+  equipped: boolean;
+  missingReasons: string[];
+}
+
+export function getV12ResonanceInscriptionUnlockStatus(
+  state: GameState,
+  inscriptionId: V12ResonanceInscriptionId
+): V12ResonanceInscriptionUnlockStatus {
+  const spec = VOLUME12_RESONANCE_INSCRIPTION_MAP[inscriptionId] ?? null;
+  if (!spec) {
+    return {
+      ok: false,
+      inscriptionId,
+      spec: null,
+      slotId: null,
+      unlocked: false,
+      slotUnlocked: false,
+      equippable: false,
+      equipped: false,
+      missingReasons: [`未知共鸣印刻：${String(inscriptionId)}`],
+    };
+  }
+  const ctx = resolveV12ResonanceVerifiedContext(state);
+  const slotSpec = VOLUME12_RESONANCE_SLOT_MAP[spec.slot];
+  const slotEval = evaluateResonanceSlotUnlockFromContext(slotSpec, ctx);
+  const inscEval = evaluateResonanceInscriptionUnlockFromContext(spec, ctx);
+  const sanitized = sanitizeV12ResonanceState(state.volume12?.resonance, ctx);
+  const equipped = sanitized.equipped[spec.slot] === spec.id;
+  const combinedMissing = Array.from(
+    new Set([...inscEval.missingReasons, ...slotEval.missingReasons])
+  );
+  return {
+    ok: true,
+    inscriptionId,
+    spec,
+    slotId: spec.slot,
+    unlocked: inscEval.unlocked,
+    slotUnlocked: slotEval.unlocked,
+    equippable: inscEval.unlocked && slotEval.unlocked,
+    equipped,
+    missingReasons: combinedMissing,
+  };
+}
+
+export interface V12ResonanceOverview {
+  modEnabled: boolean;
+  entered: boolean;
+  switchAllowed: boolean;
+  switchBlockedReason?: string;
+  verifiedContext: V12ResonanceVerifiedContext;
+  slots: V12ResonanceSlotUnlockStatus[];
+  inscriptions: V12ResonanceInscriptionUnlockStatus[];
+  equipped: Record<V12ResonanceSlotId, V12ResonanceInscriptionId | null>;
+  equippedCount: number;
+}
+
+export function getV12ResonanceOverview(state: GameState, now?: number): V12ResonanceOverview {
+  const ctx = resolveV12ResonanceVerifiedContext(state);
+  const switchCheck = checkV12ResonanceSwitchAllowed(state, now);
+  const sanitized = sanitizeV12ResonanceState(state.volume12?.resonance, ctx);
+  const equipped: Record<V12ResonanceSlotId, V12ResonanceInscriptionId | null> = {
+    slot_explore: sanitized.equipped.slot_explore ?? null,
+    slot_corruption: sanitized.equipped.slot_corruption ?? null,
+    slot_combat: sanitized.equipped.slot_combat ?? null,
+  };
+  const slots = VOLUME12_RESONANCE_SLOTS.map((s) => getV12ResonanceSlotUnlockStatus(state, s.id));
+  const inscriptions = VOLUME12_RESONANCE_INSCRIPTIONS.map((i) =>
+    getV12ResonanceInscriptionUnlockStatus(state, i.id)
+  );
+  const equippedCount = VOLUME12_RESONANCE_SLOT_IDS.reduce(
+    (cnt, sid) => cnt + (equipped[sid] ? 1 : 0),
+    0
+  );
+  return {
+    modEnabled: ctx.modEnabled,
+    entered: ctx.entered,
+    switchAllowed: switchCheck.allowed,
+    ...(switchCheck.reason ? { switchBlockedReason: switchCheck.reason } : {}),
+    verifiedContext: ctx,
+    slots,
+    inscriptions,
+    equipped,
+    equippedCount,
+  };
+}
+
+export interface V12ResonanceEquipResult {
+  ok: boolean;
+  slotId: V12ResonanceSlotId;
+  inscriptionId: V12ResonanceInscriptionId | null;
+  equipped: Record<V12ResonanceSlotId, V12ResonanceInscriptionId | null>;
+  message: string;
+}
+
+function readCurrentEquippedSnapshot(
+  state: GameState
+): Record<V12ResonanceSlotId, V12ResonanceInscriptionId | null> {
+  const raw = state.volume12?.resonance?.equipped;
+  return {
+    slot_explore: raw?.slot_explore ?? null,
+    slot_corruption: raw?.slot_corruption ?? null,
+    slot_combat: raw?.slot_combat ?? null,
+  };
+}
+
+export function equipV12ResonanceInscription(
+  state: GameState,
+  slotId: V12ResonanceSlotId,
+  inscriptionId: V12ResonanceInscriptionId,
+  now?: number
+): V12ResonanceEquipResult {
+  const prevEquipped = readCurrentEquippedSnapshot(state);
+  const switchCheck = checkV12ResonanceSwitchAllowed(state, now);
+  if (!switchCheck.allowed) {
+    return {
+      ok: false,
+      slotId,
+      inscriptionId,
+      equipped: prevEquipped,
+      message: switchCheck.reason ?? '当前状态禁止切换道痕印刻共鸣。',
+    };
+  }
+  const slotSpec = VOLUME12_RESONANCE_SLOT_MAP[slotId];
+  if (!slotSpec) {
+    return {
+      ok: false,
+      slotId,
+      inscriptionId,
+      equipped: prevEquipped,
+      message: `非法的共鸣槽位 ID：${String(slotId)}。`,
+    };
+  }
+  if (typeof inscriptionId !== 'string' || !inscriptionId.trim()) {
+    return {
+      ok: false,
+      slotId,
+      inscriptionId,
+      equipped: prevEquipped,
+      message: '印刻 ID 不能为空。',
+    };
+  }
+  const cleanId = inscriptionId.trim() as V12ResonanceInscriptionId;
+  const inscSpec = VOLUME12_RESONANCE_INSCRIPTION_MAP[cleanId];
+  if (!inscSpec) {
+    return {
+      ok: false,
+      slotId,
+      inscriptionId: cleanId,
+      equipped: prevEquipped,
+      message: `未登记的道痕印刻 ID：${cleanId}。`,
+    };
+  }
+  if (inscSpec.slot !== slotId) {
+    return {
+      ok: false,
+      slotId,
+      inscriptionId: cleanId,
+      equipped: prevEquipped,
+      message: `印刻【${inscSpec.name}】归属于【${VOLUME12_RESONANCE_SLOT_MAP[inscSpec.slot].name}】，不可装配至【${slotSpec.name}】。`,
+    };
+  }
+
+  const ctx = resolveV12ResonanceVerifiedContext(state);
+  const slotEval = evaluateResonanceSlotUnlockFromContext(slotSpec, ctx);
+  if (!slotEval.unlocked) {
+    return {
+      ok: false,
+      slotId,
+      inscriptionId: cleanId,
+      equipped: prevEquipped,
+      message: `共鸣槽【${slotSpec.name}】尚未解锁：${slotEval.missingReasons.join(' ')}`,
+    };
+  }
+  const inscEval = evaluateResonanceInscriptionUnlockFromContext(inscSpec, ctx);
+  if (!inscEval.unlocked) {
+    return {
+      ok: false,
+      slotId,
+      inscriptionId: cleanId,
+      equipped: prevEquipped,
+      message: `印刻【${inscSpec.name}】尚未解锁：${inscEval.missingReasons.join(' ')}`,
+    };
+  }
+
+  // 跨槽去重后写入目标槽位
+  const sanitizedBefore = sanitizeV12ResonanceState(state.volume12?.resonance, ctx);
+  for (const otherSlotId of VOLUME12_RESONANCE_SLOT_IDS) {
+    if (otherSlotId !== slotId && sanitizedBefore.equipped[otherSlotId] === cleanId) {
+      sanitizedBefore.equipped[otherSlotId] = null;
+    }
+  }
+  sanitizedBefore.equipped[slotId] = cleanId;
+  const finalResonance = sanitizeV12ResonanceState(sanitizedBefore, ctx);
+  const v12 = ensureVolume12State(state);
+  v12.resonance = finalResonance;
+
+  const finalEquipped: Record<V12ResonanceSlotId, V12ResonanceInscriptionId | null> = {
+    slot_explore: finalResonance.equipped.slot_explore ?? null,
+    slot_corruption: finalResonance.equipped.slot_corruption ?? null,
+    slot_combat: finalResonance.equipped.slot_combat ?? null,
+  };
+  return {
+    ok: true,
+    slotId,
+    inscriptionId: cleanId,
+    equipped: finalEquipped,
+    message: `已将【${inscSpec.name}】装配至【${slotSpec.name}】（道痕零消耗）。`,
+  };
+}
+
+export function unequipV12ResonanceInscription(
+  state: GameState,
+  slotId: V12ResonanceSlotId,
+  now?: number
+): V12ResonanceEquipResult {
+  const prevEquipped = readCurrentEquippedSnapshot(state);
+  const switchCheck = checkV12ResonanceSwitchAllowed(state, now);
+  if (!switchCheck.allowed) {
+    return {
+      ok: false,
+      slotId,
+      inscriptionId: prevEquipped[slotId] ?? null,
+      equipped: prevEquipped,
+      message: switchCheck.reason ?? '当前状态禁止卸下道痕印刻共鸣。',
+    };
+  }
+  const slotSpec = VOLUME12_RESONANCE_SLOT_MAP[slotId];
+  if (!slotSpec) {
+    return {
+      ok: false,
+      slotId,
+      inscriptionId: null,
+      equipped: prevEquipped,
+      message: `非法的共鸣槽位 ID：${String(slotId)}。`,
+    };
+  }
+  const ctx = resolveV12ResonanceVerifiedContext(state);
+  const sanitized = sanitizeV12ResonanceState(state.volume12?.resonance, ctx);
+  sanitized.equipped[slotId] = null;
+  const v12 = ensureVolume12State(state);
+  v12.resonance = sanitized;
+
+  const finalEquipped: Record<V12ResonanceSlotId, V12ResonanceInscriptionId | null> = {
+    slot_explore: sanitized.equipped.slot_explore ?? null,
+    slot_corruption: sanitized.equipped.slot_corruption ?? null,
+    slot_combat: sanitized.equipped.slot_combat ?? null,
+  };
+  return {
+    ok: true,
+    slotId,
+    inscriptionId: null,
+    equipped: finalEquipped,
+    message: `已从【${slotSpec.name}】卸下当前印刻。`,
+  };
+}
+

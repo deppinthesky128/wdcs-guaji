@@ -4018,9 +4018,57 @@ export interface Volume12State {
   coreProgression?: Volume12CoreProgressionState;
   /** Batch4-C: 古地府 XII-H04 暗线推进阶段与回流主线实证 */
   netherworldDarkLine?: Volume12NetherworldDarkLineState;
+  /** Batch4-D-B: 道痕印刻共鸣三槽当前装配状态（仅保存当前装配 ID，解锁状态由权威进度实时派生） */
+  resonance?: Volume12ResonanceState;
   canonBeyondJidaoAutoBreakBlocked: true;
   lastActionNote: string;
   logs: { id: string; timestamp: number; message: string }[];
+}
+
+export type V12ResonanceSlotId = 'slot_explore' | 'slot_corruption' | 'slot_combat';
+
+export type V12ResonanceInscriptionId =
+  | 'insc_exp_veil_step'
+  | 'insc_exp_abyss_miner'
+  | 'insc_exp_nether_compass'
+  | 'insc_cor_amber_seal'
+  | 'insc_cor_elixir_echo'
+  | 'insc_cor_adversity_ward'
+  | 'insc_cmb_ancestor_counter'
+  | 'insc_cmb_window_anchor'
+  | 'insc_cmb_jidao_pierce';
+
+export interface V12ResonanceSlotSpec {
+  id: V12ResonanceSlotId;
+  name: string;
+  minDaoTrace: number;
+  minAuthority: Volume12AuthorityLevel;
+  requiresLayer1Completed?: boolean;
+  requiresLayer2Completed?: boolean;
+  requiresCoreReturnVerified?: boolean;
+  unlockSummary: string;
+  roleSummary: string;
+}
+
+export interface V12ResonanceInscriptionSpec {
+  id: V12ResonanceInscriptionId;
+  name: string;
+  slot: V12ResonanceSlotId;
+  minDaoTrace: number;
+  minAuthority: Volume12AuthorityLevel;
+  requiredNodeId?: string;
+  requiredPlotFlag?: string;
+  requiresLayer1Completed?: boolean;
+  requiresClearOriginElixirCrafted?: boolean;
+  requiresCoreReturnVerified?: boolean;
+  unlockSummary: string;
+  mechanismSummary: string;
+  scopeMaps?: readonly string[];
+  mechanismParams: Readonly<Record<string, number | boolean | string | readonly [number, number]>>;
+}
+
+export interface Volume12ResonanceState {
+  equipped: Partial<Record<V12ResonanceSlotId, V12ResonanceInscriptionId | null>>;
 }
 
 export type Volume12CoreLayerId =
