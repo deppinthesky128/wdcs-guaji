@@ -19,6 +19,7 @@ import {
   VOLUME12_CORE_EVIDENCE_SPECS,
   VOLUME12_DAO_TRACE_MAX,
   VOLUME12_DAO_TRACE_MIN,
+  VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID,
   VOLUME12_DAO_TRACE_REWARD_SOURCES,
   VOLUME12_DAO_TRACE_SOURCE_MAP,
   VOLUME12_LEGACY_RESEARCH_MIGRATION_RULES,
@@ -53,6 +54,7 @@ import {
   Volume12AnlanEvidenceContext,
   Volume12AuthoritySpec,
   Volume12CoreDepthLayerConfig,
+  Volume12DaoTraceRewardSource,
   Volume12R29BreakthroughReqSpec,
   Volume12R29CanonicalStageDef,
   Volume12R29TierConfigEntry,
@@ -79,6 +81,7 @@ import {
   Volume12BadEndingEvidence,
   Volume12BadEndingEvidenceKind,
   Volume12BossCategory,
+  Volume12DaoTraceOverflowRecord,
   Volume12EndingType,
   Volume12JidaoSubStage,
   Volume12LegacyFallOminousSource,
@@ -94,7 +97,7 @@ import {
   Volume12V11BaselineSnapshot,
   Volume12XiandiInternalSubStage,
 } from '../types';
-import { getItemCount, removeItemFromInventory } from './inventorySystem';
+import { addItemToInventory, getItemCount, removeItemFromInventory } from './inventorySystem';
 import { isModEnabled } from './modSystem';
 import { grantPlotFlag } from './plotProgressSystem';
 import { acceptQuest, appendLog, checkAndGrantAchievements, syncQuestProgress, syncUnlockedMaps } from './questSystem';
@@ -218,6 +221,7 @@ export function createDefaultVolume12State(): Volume12State {
     jidaoSubStage: 'none',
     daoTraceInsight: 0,
     daoTraceSourcesRecorded: [],
+    daoTraceOverflowSourcesRecorded: [],
     authorityLevel: 'P0',
     authorityHistory: [],
     researchProgress: {
@@ -489,6 +493,55 @@ export function normalizeV12DaoTraceInsight(value: unknown): number {
     return VOLUME12_DAO_TRACE_MAX;
   }
   return Math.floor(num);
+}
+
+/**
+ * Batch4-D-A：单向溢出账本 Fail-Closed 归一化。
+ * 仅保留正式白名单内、且在真实道痕来源凭证中已登记、overflowAmount 为合法正整数且不超过来源额度的唯一记录；
+ * 绝不追溯补发、绝不篡改已存在合法记录、绝不产生材料入库副作用。
+ */
+export function sanitizeV12DaoTraceOverflowRecords(
+  rawRecords: unknown,
+  validRecordedSourceIds: ReadonlySet<string>
+): Volume12DaoTraceOverflowRecord[] {
+  if (!Array.isArray(rawRecords) || validRecordedSourceIds.size === 0) {
+    return [];
+  }
+  const seen = new Set<string>();
+  const sanitized: Volume12DaoTraceOverflowRecord[] = [];
+  for (const raw of rawRecords) {
+    if (!raw || typeof raw !== 'object') continue;
+    const rec = raw as Partial<Volume12DaoTraceOverflowRecord>;
+    if (typeof rec.sourceId !== 'string') continue;
+    const sourceId = rec.sourceId.trim();
+    if (!sourceId || seen.has(sourceId)) continue;
+    const spec = VOLUME12_DAO_TRACE_SOURCE_MAP[sourceId];
+    if (!spec) continue;
+    if (!validRecordedSourceIds.has(sourceId)) continue;
+    if (
+      typeof rec.overflowAmount !== 'number' ||
+      !Number.isFinite(rec.overflowAmount) ||
+      !Number.isInteger(rec.overflowAmount) ||
+      rec.overflowAmount < 1 ||
+      rec.overflowAmount > spec.amount ||
+      rec.overflowAmount > VOLUME12_DAO_TRACE_MAX
+    ) {
+      continue;
+    }
+    const recordedAt =
+      typeof rec.recordedAt === 'number' && Number.isFinite(rec.recordedAt) && rec.recordedAt > 0
+        ? Math.floor(rec.recordedAt)
+        : 1;
+    const settledVia: 'online' | 'offline' = rec.settledVia === 'offline' ? 'offline' : 'online';
+    seen.add(sourceId);
+    sanitized.push({
+      sourceId,
+      overflowAmount: rec.overflowAmount,
+      recordedAt,
+      settledVia,
+    });
+  }
+  return sanitized;
 }
 
 export function normalizeV12ResearchPct(value: unknown): number {
@@ -3609,6 +3662,12 @@ export function cloneVolume12State(
     authEvidenceInput.hasExplicitResearchSources = true;
     authEvidenceInput.hasExplicitResearchTransactions = true;
   }
+  const daoTraceOverflowSourcesRecorded = hasExplicitDaoSources
+    ? sanitizeV12DaoTraceOverflowRecords(
+        src.daoTraceOverflowSourcesRecorded,
+        new Set(daoTraceSourcesRecorded)
+      )
+    : [];
 
   const authorityHistory: Volume12AuthorityTransitionRecord[] = Array.isArray(src.authorityHistory)
     ? src.authorityHistory
@@ -3680,6 +3739,7 @@ export function cloneVolume12State(
     jidaoSubStage,
     daoTraceInsight,
     daoTraceSourcesRecorded,
+    daoTraceOverflowSourcesRecorded,
     authorityLevel: authReconcile.level,
     authorityHistory,
     researchProgress,
@@ -4363,6 +4423,12 @@ export function reconcileV12AuthorityProgress(
   if (Array.isArray(v12.daoTraceSourcesRecorded)) {
     v12.daoTraceSourcesRecorded = verified.verifiedDaoSourcesRecorded;
     evInput.daoTraceSourcesRecorded = verified.verifiedDaoSourcesRecorded;
+    v12.daoTraceOverflowSourcesRecorded = sanitizeV12DaoTraceOverflowRecords(
+      v12.daoTraceOverflowSourcesRecorded,
+      new Set(verified.verifiedDaoSourcesRecorded)
+    );
+  } else {
+    v12.daoTraceOverflowSourcesRecorded = [];
   }
   if (Array.isArray(v12.researchSourcesRecorded)) {
     v12.researchSourcesRecorded = verified.verifiedResearchSourcesRecorded;
@@ -5926,7 +5992,9 @@ export function recordV12CombatVictory(
   }
 
   // Stage XII-BATCH3-3A1: Settle one-time boss victory Dao Trace & Research rewards (idempotent)
-  settleV12BossVictoryRewards(state, monsterId, now);
+  const bossSettledVia: 'online' | 'offline' =
+    options?.victorySource === 'offline_combat' ? 'offline' : 'online';
+  settleV12BossVictoryRewards(state, monsterId, { now, settledVia: bossSettledVia });
 }
 
 export interface Volume12ShatterOriginCondition {
@@ -6996,13 +7064,13 @@ export function syncVolume12Progress(
   // Stage XII-BATCH3-3A1: Settle one-time main channel Dao Trace rewards & converge research dual-source
   if (v12.enteredAt) {
     if (v12.completedChannels.soulRiver) {
-      recordV12DaoTraceSource(state, 'dao_ch1_complete');
+      recordV12DaoTraceSource(state, 'dao_ch1_complete', { settledVia, now: effectiveNow });
     }
     if (v12.completedChannels.emperorTomb) {
-      recordV12DaoTraceSource(state, 'dao_ch2_complete');
+      recordV12DaoTraceSource(state, 'dao_ch2_complete', { settledVia, now: effectiveNow });
     }
     if (v12.completedChannels.fourPoles) {
-      recordV12DaoTraceSource(state, 'dao_ch3_complete');
+      recordV12DaoTraceSource(state, 'dao_ch3_complete', { settledVia, now: effectiveNow });
     }
   }
   const solvedPuzzleIds = state.exploration?.puzzles
@@ -7129,8 +7197,272 @@ export interface Volume12DaoTraceGrantResult {
   granted: boolean;
   delta: number;
   total: number;
+  overflowAmount?: number;
+  residueGranted?: number;
+  settledVia?: 'online' | 'offline';
   sourceId: string;
   message: string;
+}
+
+export interface Volume12DaoTraceSettleOptions {
+  settledVia?: 'online' | 'offline';
+  now?: number;
+}
+
+export interface Volume12ControlledDaoTraceTestOptions extends Volume12DaoTraceSettleOptions {
+  internalCombatVictoryMonsterId?: string;
+  itemAdder?: (
+    targetState: GameState,
+    itemId: string,
+    quantity: number
+  ) => ReturnType<typeof addItemToInventory>;
+}
+
+/**
+ * Batch4-D-A：道痕感悟 + 150 封顶单向溢出余痕原子纯状态事务。
+ * 统一服务于正式白名单来源与隔离的测试专用受控来源注入：
+ * - 先校验全局写门、Mod/进入状态、来源唯一凭证与权威触发证据；
+ * - 再同步完成道痕增长、来源凭证写入、溢出账本写入及 mat_v12_dao_trace_residue 入库；
+ * - 任一步失败（含材料入库失败或账本写入异常）立即回滚，绝不产生半完成状态。
+ */
+function settleV12DaoTraceCoreTransaction(
+  state: GameState,
+  spec: Volume12DaoTraceRewardSource,
+  options?: {
+    settledVia?: 'online' | 'offline';
+    now?: number;
+    internalCombatVictoryMonsterId?: string;
+    itemAdder?: (
+      targetState: GameState,
+      itemId: string,
+      quantity: number
+    ) => ReturnType<typeof addItemToInventory>;
+  }
+): Volume12DaoTraceGrantResult {
+  const effectiveNow = options?.now !== undefined ? options.now : getDeterministicStateNow(state);
+  const safeRecordedAt =
+    typeof effectiveNow === 'number' && Number.isFinite(effectiveNow) && effectiveNow > 0
+      ? Math.floor(effectiveNow)
+      : 1;
+  const settledVia: 'online' | 'offline' = options?.settledVia === 'offline' ? 'offline' : 'online';
+  const sourceId = typeof spec?.id === 'string' ? spec.id : '';
+
+  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '结算第十二卷道痕');
+  if (!writeGate.allowed) {
+    return {
+      ok: false,
+      granted: false,
+      delta: 0,
+      overflowAmount: 0,
+      residueGranted: 0,
+      settledVia,
+      total: normalizeV12DaoTraceInsight(state.volume12?.daoTraceInsight ?? 0),
+      sourceId,
+      message: writeGate.reason ?? '当前存档处于全局只读终局态。',
+    };
+  }
+  const verifyOpts: V12TriggerVerifyOptions | undefined = options?.internalCombatVictoryMonsterId
+    ? { verifiedCombatVictoryMonsterId: options.internalCombatVictoryMonsterId }
+    : undefined;
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt) {
+    return {
+      ok: false,
+      granted: false,
+      delta: 0,
+      overflowAmount: 0,
+      residueGranted: 0,
+      settledVia,
+      total: normalizeV12DaoTraceInsight(state.volume12?.daoTraceInsight ?? 0),
+      sourceId,
+      message: '第十二卷尚未开启或未启用《完美遮天》Mod，无法结算道痕。',
+    };
+  }
+  if (!sourceId.trim()) {
+    return {
+      ok: false,
+      granted: false,
+      delta: 0,
+      overflowAmount: 0,
+      residueGranted: 0,
+      settledVia,
+      total: normalizeV12DaoTraceInsight(state.volume12.daoTraceInsight),
+      sourceId: '',
+      message: '道痕来源 ID 不能为空。',
+    };
+  }
+  if (!Number.isInteger(spec.amount) || spec.amount <= 0 || spec.amount > VOLUME12_DAO_TRACE_MAX) {
+    return {
+      ok: false,
+      granted: false,
+      delta: 0,
+      overflowAmount: 0,
+      residueGranted: 0,
+      settledVia,
+      total: normalizeV12DaoTraceInsight(state.volume12.daoTraceInsight),
+      sourceId,
+      message: '道痕奖励配置异常。',
+    };
+  }
+
+  const v12 = state.volume12;
+  const currentSources = Array.isArray(v12.daoTraceSourcesRecorded)
+    ? v12.daoTraceSourcesRecorded
+    : [];
+  const currentOverflow = Array.isArray(v12.daoTraceOverflowSourcesRecorded)
+    ? v12.daoTraceOverflowSourcesRecorded
+    : [];
+  if (
+    currentSources.includes(sourceId) ||
+    currentOverflow.some((rec) => rec && rec.sourceId === sourceId)
+  ) {
+    return {
+      ok: false,
+      granted: false,
+      delta: 0,
+      overflowAmount: 0,
+      residueGranted: 0,
+      settledVia,
+      total: normalizeV12DaoTraceInsight(v12.daoTraceInsight),
+      sourceId,
+      message: `一次性道痕来源【${spec.label}】已领取，不可重复发放。`,
+    };
+  }
+
+  const evCheck = verifyV12TriggerEvidence(state, spec.triggerType, spec.triggerTargetId, verifyOpts);
+  if (!evCheck.ok) {
+    return {
+      ok: false,
+      granted: false,
+      delta: 0,
+      overflowAmount: 0,
+      residueGranted: 0,
+      settledVia,
+      total: normalizeV12DaoTraceInsight(v12.daoTraceInsight),
+      sourceId,
+      message: evCheck.reason ?? '尚未满足道痕发放的权威游戏条件。',
+    };
+  }
+
+  const before = normalizeV12DaoTraceInsight(v12.daoTraceInsight);
+  const rawAfter = before + spec.amount;
+  const after = normalizeV12DaoTraceInsight(rawAfter);
+  const delta = Math.max(0, after - before);
+  const overflow = Math.max(0, rawAfter - VOLUME12_DAO_TRACE_MAX);
+  const residueGranted = overflow;
+
+  const hadExplicitSources = Array.isArray(v12.daoTraceSourcesRecorded);
+  const hadExplicitOverflow = Array.isArray(v12.daoTraceOverflowSourcesRecorded);
+  const prevDaoTraceInsight = v12.daoTraceInsight;
+  const prevSources = hadExplicitSources ? [...v12.daoTraceSourcesRecorded!] : undefined;
+  const prevOverflow = hadExplicitOverflow
+    ? v12.daoTraceOverflowSourcesRecorded!.map((rec) => ({ ...rec }))
+    : undefined;
+  const prevInventory = Array.isArray(state.inventory)
+    ? state.inventory.map((it) => ({
+        ...it,
+        ...(it.affixes ? { affixes: [...it.affixes] } : {}),
+      }))
+    : state.inventory;
+  const prevCodexItems =
+    state.codex && Array.isArray(state.codex.items) ? [...state.codex.items] : undefined;
+
+  const rollback = () => {
+    try {
+      v12.daoTraceInsight = prevDaoTraceInsight;
+    } catch {
+      // ignore if read-only
+    }
+    try {
+      if (hadExplicitSources && prevSources) {
+        v12.daoTraceSourcesRecorded = prevSources;
+      } else if (!hadExplicitSources) {
+        delete v12.daoTraceSourcesRecorded;
+      }
+    } catch {
+      // ignore if read-only
+    }
+    try {
+      if (hadExplicitOverflow && prevOverflow) {
+        v12.daoTraceOverflowSourcesRecorded = prevOverflow;
+      } else if (!hadExplicitOverflow) {
+        delete v12.daoTraceOverflowSourcesRecorded;
+      }
+    } catch {
+      // ignore if read-only
+    }
+    try {
+      if (Array.isArray(prevInventory)) {
+        state.inventory = prevInventory;
+      }
+    } catch {
+      // ignore if read-only
+    }
+    try {
+      if (state.codex && prevCodexItems) {
+        state.codex.items = prevCodexItems;
+      }
+    } catch {
+      // ignore if read-only
+    }
+  };
+
+  try {
+    if (!Array.isArray(v12.daoTraceSourcesRecorded)) {
+      v12.daoTraceSourcesRecorded = [];
+    }
+    v12.daoTraceSourcesRecorded.push(sourceId);
+    v12.daoTraceInsight = after;
+
+    if (overflow > 0) {
+      if (!Array.isArray(v12.daoTraceOverflowSourcesRecorded)) {
+        v12.daoTraceOverflowSourcesRecorded = [];
+      }
+      v12.daoTraceOverflowSourcesRecorded.push({
+        sourceId,
+        overflowAmount: overflow,
+        recordedAt: safeRecordedAt,
+        settledVia,
+      });
+      const beforeResidue = getItemCount(state, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID);
+      const itemAdder =
+        options?.itemAdder ??
+        ((targetState: GameState, itemId: string, qty: number) =>
+          addItemToInventory(targetState, itemId, qty));
+      const added = itemAdder(state, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID, overflow);
+      const afterResidue = getItemCount(state, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID);
+      if (!added || afterResidue - beforeResidue !== overflow) {
+        throw new Error('余痕精魄入库失败，已回滚本次道痕与溢出账本结算。');
+      }
+    }
+  } catch (err) {
+    rollback();
+    return {
+      ok: false,
+      granted: false,
+      delta: 0,
+      overflowAmount: 0,
+      residueGranted: 0,
+      settledVia,
+      total: normalizeV12DaoTraceInsight(prevDaoTraceInsight),
+      sourceId,
+      message: err instanceof Error ? err.message : '道痕结算事务异常，已安全回滚。',
+    };
+  }
+
+  return {
+    ok: true,
+    granted: true,
+    delta,
+    total: after,
+    overflowAmount: overflow,
+    residueGranted,
+    settledVia,
+    sourceId,
+    message:
+      overflow > 0
+        ? `【道痕感悟 +${delta}｜余痕精魄 +${residueGranted}】来源：${spec.label}（当前道痕 ${after} / ${VOLUME12_DAO_TRACE_MAX}）。`
+        : `【道痕感悟 +${delta}】来源：${spec.label}（当前 ${after} / ${VOLUME12_DAO_TRACE_MAX}）。`,
+  };
 }
 
 /**
@@ -7140,39 +7472,19 @@ export interface Volume12DaoTraceGrantResult {
 function recordV12DaoTraceSourceInternal(
   state: GameState,
   sourceId: string,
-  internalCombatVictoryMonsterId?: string
+  internalCombatVictoryMonsterId?: string,
+  options?: Volume12DaoTraceSettleOptions
 ): Volume12DaoTraceGrantResult {
-  const effectiveNow = getDeterministicStateNow(state);
-  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '结算第十二卷道痕');
-  if (!writeGate.allowed) {
-    return {
-      ok: false,
-      granted: false,
-      delta: 0,
-      total: normalizeV12DaoTraceInsight(state.volume12?.daoTraceInsight ?? 0),
-      sourceId: String(sourceId ?? ''),
-      message: writeGate.reason ?? '当前存档处于全局只读终局态。',
-    };
-  }
-  const options: V12TriggerVerifyOptions | undefined = internalCombatVictoryMonsterId
-    ? { verifiedCombatVictoryMonsterId: internalCombatVictoryMonsterId }
-    : undefined;
-  if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt) {
-    return {
-      ok: false,
-      granted: false,
-      delta: 0,
-      total: normalizeV12DaoTraceInsight(state.volume12?.daoTraceInsight ?? 0),
-      sourceId: String(sourceId ?? ''),
-      message: '第十二卷尚未开启或未启用《完美遮天》Mod，无法结算道痕。',
-    };
-  }
+  const settledVia: 'online' | 'offline' = options?.settledVia === 'offline' ? 'offline' : 'online';
   if (typeof sourceId !== 'string' || !sourceId.trim()) {
     return {
       ok: false,
       granted: false,
       delta: 0,
-      total: normalizeV12DaoTraceInsight(state.volume12.daoTraceInsight),
+      overflowAmount: 0,
+      residueGranted: 0,
+      settledVia,
+      total: normalizeV12DaoTraceInsight(state.volume12?.daoTraceInsight ?? 0),
       sourceId: '',
       message: '道痕来源 ID 不能为空。',
     };
@@ -7183,74 +7495,72 @@ function recordV12DaoTraceSourceInternal(
       ok: false,
       granted: false,
       delta: 0,
-      total: normalizeV12DaoTraceInsight(state.volume12.daoTraceInsight),
+      overflowAmount: 0,
+      residueGranted: 0,
+      settledVia,
+      total: normalizeV12DaoTraceInsight(state.volume12?.daoTraceInsight ?? 0),
       sourceId,
       message: `非法或未登记的道痕来源 ID：${sourceId}。`,
     };
   }
-  if (!Number.isInteger(spec.amount) || spec.amount <= 0) {
-    return {
-      ok: false,
-      granted: false,
-      delta: 0,
-      total: normalizeV12DaoTraceInsight(state.volume12.daoTraceInsight),
-      sourceId,
-      message: '道痕奖励配置异常。',
-    };
-  }
-
-  const v12 = state.volume12;
-  if (!Array.isArray(v12.daoTraceSourcesRecorded)) {
-    v12.daoTraceSourcesRecorded = [];
-  }
-  if (v12.daoTraceSourcesRecorded.includes(sourceId)) {
-    return {
-      ok: false,
-      granted: false,
-      delta: 0,
-      total: normalizeV12DaoTraceInsight(v12.daoTraceInsight),
-      sourceId,
-      message: `一次性道痕来源【${spec.label}】已领取，不可重复发放。`,
-    };
-  }
-
-  const evCheck = verifyV12TriggerEvidence(state, spec.triggerType, spec.triggerTargetId, options);
-  if (!evCheck.ok) {
-    return {
-      ok: false,
-      granted: false,
-      delta: 0,
-      total: normalizeV12DaoTraceInsight(v12.daoTraceInsight),
-      sourceId,
-      message: evCheck.reason ?? '尚未满足道痕发放的权威游戏条件。',
-    };
-  }
-
-  const before = normalizeV12DaoTraceInsight(v12.daoTraceInsight);
-  const after = normalizeV12DaoTraceInsight(before + spec.amount);
-  const delta = after - before;
-  v12.daoTraceInsight = after;
-  v12.daoTraceSourcesRecorded.push(sourceId);
-
-  return {
-    ok: true,
-    granted: true,
-    delta,
-    total: after,
-    sourceId,
-    message: `【道痕感悟 +${delta}】来源：${spec.label}（当前 ${after} / ${VOLUME12_DAO_TRACE_MAX}）。`,
-  };
+  return settleV12DaoTraceCoreTransaction(state, spec, {
+    settledVia,
+    now: options?.now,
+    internalCombatVictoryMonsterId,
+  });
 }
 
 /**
- * 对外公开的一次性道痕来源结算接口（Stage XII-BATCH3-3A1-R1）。
- * 不接受调用方自行传入任何 Boss 战斗凭证参数，仅信任权威游戏状态。
+ * 对外公开的一次性道痕来源结算接口（Stage XII-BATCH3-3A1-R1 / Batch4-D-A）。
+ * 仅允许消费 VOLUME12_DAO_TRACE_REWARD_SOURCES 白名单来源，不接受外部自定义奖励对象。
  */
 export function recordV12DaoTraceSource(
   state: GameState,
-  sourceId: string
+  sourceId: string,
+  options?: Volume12DaoTraceSettleOptions
 ): Volume12DaoTraceGrantResult {
-  return recordV12DaoTraceSourceInternal(state, sourceId);
+  return recordV12DaoTraceSourceInternal(state, sourceId, undefined, options);
+}
+
+/**
+ * Batch4-D-A 测试专用受控来源注入接口（严禁用于生产业务逻辑）。
+ * 调用与正式来源完全一致的核心事务函数 settleV12DaoTraceCoreTransaction，
+ * 但绝不写入 VOLUME12_DAO_TRACE_REWARD_SOURCES 且禁止冒用正式生产来源 ID。
+ */
+export function testOnlySettleControlledV12DaoTraceSource(
+  state: GameState,
+  controlledSpec: Volume12DaoTraceRewardSource,
+  options?: Volume12ControlledDaoTraceTestOptions
+): Volume12DaoTraceGrantResult {
+  const settledVia: 'online' | 'offline' = options?.settledVia === 'offline' ? 'offline' : 'online';
+  const sid = typeof controlledSpec?.id === 'string' ? controlledSpec.id.trim() : '';
+  if (!sid) {
+    return {
+      ok: false,
+      granted: false,
+      delta: 0,
+      overflowAmount: 0,
+      residueGranted: 0,
+      settledVia,
+      total: normalizeV12DaoTraceInsight(state.volume12?.daoTraceInsight ?? 0),
+      sourceId: '',
+      message: '受控测试道痕来源 ID 不能为空。',
+    };
+  }
+  if (VOLUME12_DAO_TRACE_SOURCE_MAP[sid]) {
+    return {
+      ok: false,
+      granted: false,
+      delta: 0,
+      overflowAmount: 0,
+      residueGranted: 0,
+      settledVia,
+      total: normalizeV12DaoTraceInsight(state.volume12?.daoTraceInsight ?? 0),
+      sourceId: sid,
+      message: `受控测试注入接口禁止使用正式白名单来源 ID：${sid}。`,
+    };
+  }
+  return settleV12DaoTraceCoreTransaction(state, controlledSpec, options);
 }
 
 export interface Volume12ResearchGrantResult {
@@ -7891,9 +8201,10 @@ export function settleV12ExplorationRewards(
   const parts: string[] = [];
   for (const src of VOLUME12_DAO_TRACE_REWARD_SOURCES) {
     if ((src.triggerType === 'node' || src.triggerType === 'puzzle') && src.triggerTargetId === targetId) {
-      const res = recordV12DaoTraceSource(state, src.id);
-      if (res.ok && res.granted && res.delta > 0) {
-        parts.push(`道痕感悟 +${res.delta}`);
+      const res = recordV12DaoTraceSource(state, src.id, { settledVia, now: effectiveNow });
+      if (res.ok && res.granted) {
+        if (res.delta > 0) parts.push(`道痕感悟 +${res.delta}`);
+        if ((res.residueGranted ?? 0) > 0) parts.push(`余痕精魄 +${res.residueGranted}`);
       }
     }
   }
@@ -7940,8 +8251,21 @@ export function settleV12ExplorationRewards(
   return parts;
 }
 
-export function settleV12QuestRewards(state: GameState, questId: string, now?: number): string[] {
-  const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
+export function settleV12QuestRewards(
+  state: GameState,
+  questId: string,
+  nowOrOptions?: number | { now?: number; settledVia?: 'online' | 'offline' }
+): string[] {
+  const effectiveNow =
+    typeof nowOrOptions === 'number'
+      ? nowOrOptions
+      : nowOrOptions?.now !== undefined
+        ? nowOrOptions.now
+        : getDeterministicStateNow(state);
+  const settledVia: 'online' | 'offline' =
+    typeof nowOrOptions === 'object' && nowOrOptions?.settledVia === 'offline'
+      ? 'offline'
+      : 'online';
   if (!checkGlobalSaveWriteAccess(state, effectiveNow, '结算第十二卷任务奖励').allowed) {
     return [];
   }
@@ -7949,9 +8273,10 @@ export function settleV12QuestRewards(state: GameState, questId: string, now?: n
   const parts: string[] = [];
   for (const src of VOLUME12_DAO_TRACE_REWARD_SOURCES) {
     if (src.triggerType === 'quest' && src.triggerTargetId === questId) {
-      const res = recordV12DaoTraceSource(state, src.id);
-      if (res.ok && res.granted && res.delta > 0) {
-        parts.push(`道痕感悟 +${res.delta}`);
+      const res = recordV12DaoTraceSource(state, src.id, { settledVia, now: effectiveNow });
+      if (res.ok && res.granted) {
+        if (res.delta > 0) parts.push(`道痕感悟 +${res.delta}`);
+        if ((res.residueGranted ?? 0) > 0) parts.push(`余痕精魄 +${res.residueGranted}`);
       }
     }
   }
@@ -7971,13 +8296,13 @@ export function settleV12QuestRewards(state: GameState, questId: string, now?: n
   }
   const flags = state.lore?.plotFlags ?? [];
   if (flags.includes('flag_v12_ch1_channel_complete')) {
-    recordV12DaoTraceSource(state, 'dao_ch1_complete');
+    recordV12DaoTraceSource(state, 'dao_ch1_complete', { settledVia, now: effectiveNow });
   }
   if (flags.includes('flag_v12_ch2_channel_complete')) {
-    recordV12DaoTraceSource(state, 'dao_ch2_complete');
+    recordV12DaoTraceSource(state, 'dao_ch2_complete', { settledVia, now: effectiveNow });
   }
   if (flags.includes('flag_v12_ch3_channel_complete')) {
-    recordV12DaoTraceSource(state, 'dao_ch3_complete');
+    recordV12DaoTraceSource(state, 'dao_ch3_complete', { settledVia, now: effectiveNow });
   }
   tryAdvanceV12AuthorityStep(state, effectiveNow);
   return parts;
@@ -7986,17 +8311,29 @@ export function settleV12QuestRewards(state: GameState, questId: string, now?: n
 function settleV12BossVictoryRewards(
   state: GameState,
   monsterId: string,
-  now?: number
+  nowOrOptions?: number | { now?: number; settledVia?: 'online' | 'offline' }
 ): void {
-  const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
+  const effectiveNow =
+    typeof nowOrOptions === 'number'
+      ? nowOrOptions
+      : nowOrOptions?.now !== undefined
+        ? nowOrOptions.now
+        : getDeterministicStateNow(state);
+  const settledVia: 'online' | 'offline' =
+    typeof nowOrOptions === 'object' && nowOrOptions?.settledVia === 'offline'
+      ? 'offline'
+      : 'online';
   if (!checkGlobalSaveWriteAccess(state, effectiveNow, '结算第十二卷首领奖励').allowed) {
     return;
   }
   if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt) return;
   for (const src of VOLUME12_DAO_TRACE_REWARD_SOURCES) {
     if (src.triggerType === 'boss' && src.triggerTargetId === monsterId) {
-      const res = recordV12DaoTraceSourceInternal(state, src.id, monsterId);
-      if (res.ok && res.granted && res.delta > 0) {
+      const res = recordV12DaoTraceSourceInternal(state, src.id, monsterId, {
+        settledVia,
+        now: effectiveNow,
+      });
+      if (res.ok && res.granted && (res.delta > 0 || (res.residueGranted ?? 0) > 0)) {
         pushV12Log(state, res.message, effectiveNow);
       }
     }
@@ -8021,7 +8358,7 @@ function settleV12BossVictoryRewards(
     plotFlags: state.lore?.plotFlags ?? [],
     existingCoreProgression: state.volume12.coreProgression,
     now: effectiveNow,
-    defaultSettledVia: 'online',
+    defaultSettledVia: settledVia,
   });
   state.volume12.coreProgression = nextBatch4C.coreProgression;
   state.volume12.netherworldDarkLine = nextBatch4C.netherworldDarkLine;

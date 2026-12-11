@@ -2038,6 +2038,27 @@ export const VOLUME12_ITEMS: Record<string, ItemDefinition> = {
   },
 };
 
+export const VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID = 'mat_v12_dao_trace_residue' as const;
+
+/**
+ * Batch4-D-A：道痕 150 点封顶后单向溢出材料定义（独立导出以保持历史 VOLUME12_ITEMS 19 项基线不变）。
+ * 严禁反向兑换为道痕，亦不作为五件关键装备的必需锻材。
+ */
+export const VOLUME12_DAO_TRACE_OVERFLOW_ITEMS: Record<string, ItemDefinition> = {
+  [VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID]: {
+    id: VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID,
+    name: '余痕精魄',
+    category: 'material',
+    rarity: 'primordial',
+    description:
+      '道痕感悟达到 150 点权威上限后，由合法未领取权威来源单向溢出凝成的精魄（只增不逆转、不可反兑道痕、非关键装备必需材料）。',
+    sellPrice: 0,
+    stackable: true,
+    sourceHint: '第十二卷道痕 150 点封顶后合法溢出单向转化（预留）',
+    modId: MOD_ID,
+  },
+};
+
 // =========================================================================
 // 5. Volume 12 Gathering & Crafting / Array Recipes
 // =========================================================================

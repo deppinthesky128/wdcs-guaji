@@ -3924,6 +3924,13 @@ export interface Volume12AncestorRecord {
   permanentlyTerminated: boolean;
 }
 
+export interface Volume12DaoTraceOverflowRecord {
+  sourceId: string;
+  overflowAmount: number;
+  recordedAt: number;
+  settledVia: 'online' | 'offline';
+}
+
 export interface Volume12State {
   enteredAt: number | null;
   /** R29 internal stage skeleton: 0 = 仙帝境, 1..9 = 半步祭道一重..九重, 10 = 祭道境 */
@@ -3938,6 +3945,8 @@ export interface Volume12State {
   daoTraceInsight?: number;
   /** Batch 1: 已记录道痕采集来源 ID（去重防重复刷取） */
   daoTraceSourcesRecorded?: string[];
+  /** Batch4-D-A: 道痕 150 封顶后单向溢出余痕幂等账本（不追溯补发、不反兑道痕） */
+  daoTraceOverflowSourcesRecorded?: Volume12DaoTraceOverflowRecord[];
   /** Batch 1: P0–P10 权威等级 */
   authorityLevel?: Volume12AuthorityLevel;
   /** Batch 3A2: P0–P10 单向权限跃迁与 Fail-Closed 收敛审计记录 */
