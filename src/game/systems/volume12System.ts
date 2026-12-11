@@ -4018,8 +4018,8 @@ export function cloneVolume12State(
           realmIndex:
             typeof evidence.realmIndex === 'number' && Number.isFinite(evidence.realmIndex)
               ? evidence.realmIndex
-              : 29,
-          verifiedDaoTrace: resolvedEvidenceForEnding?.verifiedDaoTraceInsight ?? daoTraceInsight,
+              : 0,
+          verifiedDaoTrace: resolvedEvidenceForEnding?.verifiedDaoTraceInsight ?? 0,
           effectiveAuthority: authReconcile.level,
           layer1Completed: batch4CRes.coreProgression.layer1Completed,
           layer2Completed: batch4CRes.coreProgression.layer2Completed,
@@ -4119,7 +4119,8 @@ export function cloneVolume12State(
                     : emptyNw.evidenceSummary,
               }
             : emptyNw,
-        resonance: sanitizeV12ResonanceState(src.resonance, null),
+        // 无外部可信证据时 Fail-Closed 清空共鸣装配态，防止结构合法但未解锁的印刻经克隆进入持久化或运行态
+        resonance: createDefaultVolume12ResonanceState(),
       };
     })(),
     canonBeyondJidaoAutoBreakBlocked: true,
@@ -4697,11 +4698,10 @@ export function reconcileV12AuthorityProgress(
   });
   applyAuthoritativeResolutionToState(state, authEndingRes);
 
-  // Batch4-D-B: Fail-Closed 归一化共鸣槽（基于真实道痕/权威/L1-L2/归流/炼丹凭证，保留结构与暂存 Mod 合法记录）
+  // Batch4-D-B: Fail-Closed 归一化共鸣槽（基于真实道痕/权威/L1-L2/归流/炼丹凭证与真实境界，保留暂存 Mod 合法记录）
   const resonancePersistCtx: V12ResonanceVerifiedContext = {
     ...resolveV12ResonanceVerifiedContext(state),
     modEnabled: true,
-    realmIndex: Math.max(29, state.realmIndex),
   };
   v12.resonance = sanitizeV12ResonanceState(v12.resonance, resonancePersistCtx);
 
