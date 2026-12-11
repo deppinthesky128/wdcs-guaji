@@ -7872,9 +7872,18 @@ export function getV12ResearchTrackStageInfo(
 export function settleV12ExplorationRewards(
   state: GameState,
   targetId: string,
-  now?: number
+  nowOrOptions?: number | { now?: number; settledVia?: 'online' | 'offline' }
 ): string[] {
-  const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
+  const effectiveNow =
+    typeof nowOrOptions === 'number'
+      ? nowOrOptions
+      : nowOrOptions?.now !== undefined
+        ? nowOrOptions.now
+        : getDeterministicStateNow(state);
+  const settledVia: 'online' | 'offline' =
+    typeof nowOrOptions === 'object' && nowOrOptions?.settledVia === 'offline'
+      ? 'offline'
+      : 'online';
   if (!checkGlobalSaveWriteAccess(state, effectiveNow, '结算第十二卷探索奖励').allowed) {
     return [];
   }
@@ -7915,7 +7924,7 @@ export function settleV12ExplorationRewards(
     plotFlags: state.lore?.plotFlags ?? [],
     existingCoreProgression: state.volume12.coreProgression,
     now: effectiveNow,
-    defaultSettledVia: 'online',
+    defaultSettledVia: settledVia,
   });
   state.volume12.coreProgression = nextBatch4C.coreProgression;
   state.volume12.netherworldDarkLine = nextBatch4C.netherworldDarkLine;

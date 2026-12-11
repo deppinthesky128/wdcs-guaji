@@ -413,7 +413,7 @@ export function tickGame(
   }
 
   state.statsTracker.totalPlaySeconds += dt;
-  tickExplorationTimers(state, dt);
+  tickExplorationTimers(state, dt, { settledVia: 'online', now: options.now });
 
   // Volume 11: Unified deterministic corruption exposure (T = simulation dt * gameSpeed)
   if (isModEnabled(state, 'perfect_zhetian') && isV11Map(state.currentMapId)) {

@@ -823,7 +823,12 @@ function consumeRequiredItemsIfNeeded(
 function finalizeNodeCompletion(
   state: GameState,
   node: ExplorationNodeDefinition,
-  options?: { skipItemConsume?: boolean; rng?: () => number }
+  options?: {
+    skipItemConsume?: boolean;
+    rng?: () => number;
+    settledVia?: 'online' | 'offline';
+    now?: number;
+  }
 ): { ok: boolean; message: string } {
   const exp = ensureExplorationState(state);
   const alreadyDone = exp.completedNodes.includes(node.id);
@@ -852,8 +857,17 @@ function finalizeNodeCompletion(
     options?.rng ?? Math.random
   );
   if (node.mapId.startsWith('xii_') && isModEnabled(state, 'perfect_zhetian')) {
-    rewardParts.push(...settleV12ExplorationRewards(state, node.id));
-    syncVolume12Progress(state);
+    const settledVia = options?.settledVia ?? 'online';
+    rewardParts.push(
+      ...settleV12ExplorationRewards(state, node.id, {
+        now: options?.now,
+        settledVia,
+      })
+    );
+    syncVolume12Progress(state, {
+      now: options?.now,
+      settledVia,
+    });
   }
 
   const mapDef = MAPS[node.mapId];
@@ -1271,7 +1285,11 @@ export function startTimedExploration(
  * Advances all active timed exploration rituals (called from tickGame & offline settlement).
  * Auto-completes any ritual whose elapsedSec >= durationSec!
  */
-export function tickExplorationTimers(state: GameState, dt: number): string[] {
+export function tickExplorationTimers(
+  state: GameState,
+  dt: number,
+  options?: { settledVia?: 'online' | 'offline'; now?: number }
+): string[] {
   if (!checkGlobalStateMutationAllowed(state, '推进探索计时').allowed) {
     return [];
   }
@@ -1301,7 +1319,11 @@ export function tickExplorationTimers(state: GameState, dt: number): string[] {
     if (entry.elapsedSec >= entry.durationSec) {
       delete timers[nodeId];
       // Items were already consumed when starting the timed ritual
-      const fin = finalizeNodeCompletion(state, node, { skipItemConsume: true });
+      const fin = finalizeNodeCompletion(state, node, {
+        skipItemConsume: true,
+        settledVia: options?.settledVia,
+        now: options?.now,
+      });
       if (fin.ok) {
         completedIds.push(nodeId);
       }

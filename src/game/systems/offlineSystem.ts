@@ -1210,7 +1210,7 @@ export function calculateAndApplyOfflineProgress(
   }
 
   state.statsTracker.totalPlaySeconds += durationSec;
-  tickExplorationTimers(state, durationSec);
+  tickExplorationTimers(state, durationSec, { settledVia: 'offline', now: settlementNow });
   const v12PrevWatermark =
     typeof state.volume12?.v12CorruptionLastSettledAt === 'number' &&
     Number.isFinite(state.volume12.v12CorruptionLastSettledAt) &&
