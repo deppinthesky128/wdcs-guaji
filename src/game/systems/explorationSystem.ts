@@ -718,8 +718,10 @@ function grantExplorationRewards(
   const rewardMapId = srcNode?.mapId ?? srcPuzzle?.mapId;
   const isV12ExploreTarget = Boolean(rewardMapId?.startsWith('xii_'));
   const isRepeatableSrc = Boolean(srcNode?.repeatable || srcNode?.category === 'repeatable');
+  const skipStatBonus = Boolean(srcNode?.skipV12StatSnapshotBonus);
   if (
     !isRepeatableSrc &&
+    !skipStatBonus &&
     rewards.randomStatBonusPct &&
     rewards.randomStatBonusPct > 0 &&
     isModEnabled(state, 'perfect_zhetian')
@@ -1273,6 +1275,17 @@ export function tickExplorationTimers(state: GameState, dt: number): string[] {
     if (!node || exp.completedNodes.includes(nodeId)) {
       delete timers[nodeId];
       continue;
+    }
+    if (node.mapId.startsWith('xii_')) {
+      const auth = checkV12OperationAuthority(state, 'exploration_node', nodeId);
+      const prereq = isNodePrereqMet(state, node, {
+        ignoreItemsAndKills: true,
+        ignoreOnMap: true,
+      });
+      if (!auth.ok || !prereq.ok) {
+        delete timers[nodeId];
+        continue;
+      }
     }
     entry.elapsedSec += dt;
     if (entry.elapsedSec >= entry.durationSec) {

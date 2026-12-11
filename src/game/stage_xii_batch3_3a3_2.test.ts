@@ -1454,28 +1454,32 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
     grantPlotFlag(state, 'flag_v12_ch5_buffer_complete');
     assert.equal(advanceV12AuthorityLevel(state).currentLevel, 'P5');
 
-    // Ch6 Core -> P6 -> P7
+    // Ch6 Core + L1 + XII-H04 core return -> P6 -> P7
     completeNodeViaProduction('node_v12_m18_legion_orders_audit', 'xii_m18_myriad_emperor_bastion');
+    completeNodeViaProduction('node_v12_m18_perimeter_seal_telemetry', 'xii_m18_myriad_emperor_bastion');
     completeNodeViaProduction('node_v12_m19_palaces_survey', 'xii_m19_dark_stone_palaces');
+    completeNodeViaProduction('node_v12_m19_palace_anomaly_array', 'xii_m19_dark_stone_palaces');
     killBossViaProduction('v12_boss_core_palace_emperor');
     assert.equal(advanceV12AuthorityLevel(state).currentLevel, 'P6');
 
     completeNodeViaProduction('node_v12_m20_revival_circuit_study', 'xii_m20_ancestor_slumber_court');
     completeNodeViaProduction('node_v12_m21_consciousness_spectrum', 'xii_m21_plateau_consciousness_abyss');
-    claimAllV12QuestsReady();
-    grantPlotFlag(state, 'flag_v12_ch6_core_complete');
-    grantPlotFlag(state, 'flag_v12_revival_research_done');
-    assert.equal(advanceV12AuthorityLevel(state).currentLevel, 'P7');
-
-    // Ch7 Periphery + Anlan Altar Protector + Netherworld H01..H04 + 6 Sage Marks -> P8
-    completeNodeViaProduction('node_v12_m22_sage_assembly_altar', 'xii_m22_myriad_ancestor_altar_periphery');
-    killBossViaProduction('v12_boss_anlan_altar_protector');
     completeNodeViaProduction('node_v12_h01_gate_survey', 'xii_h01_netherworld_ancient_gate');
     completeNodeViaProduction('node_v12_h02_legion_roster', 'xii_h02_dead_heavenly_city');
     completeNodeViaProduction('node_v12_h03_transport_pipeline', 'xii_h03_corpse_transport_passage');
     completeNodeViaProduction('node_v12_h04_decode_revival_proof', 'xii_h04_samsara_source_chamber');
     solvePuzzleViaProduction('puz_v12_netherworld_archive_decode', 'xii_h04_samsara_source_chamber');
     killBossViaProduction('v12_boss_netherworld_sovereign');
+    completeNodeViaProduction('node_v12_h04_netherworld_core_conduit', 'xii_h04_samsara_source_chamber');
+    completeNodeViaProduction('node_v12_m21_deep_vein_cross_verify', 'xii_m21_plateau_consciousness_abyss');
+    claimAllV12QuestsReady();
+    grantPlotFlag(state, 'flag_v12_ch6_core_complete');
+    grantPlotFlag(state, 'flag_v12_revival_research_done');
+    assert.equal(advanceV12AuthorityLevel(state).currentLevel, 'P7');
+
+    // Ch7 Periphery + Anlan Altar Protector + 6 Sage Marks -> P8
+    completeNodeViaProduction('node_v12_m22_sage_assembly_altar', 'xii_m22_myriad_ancestor_altar_periphery');
+    killBossViaProduction('v12_boss_anlan_altar_protector');
     claimAllV12QuestsReady();
     assert.equal(advanceV12AuthorityLevel(state).currentLevel, 'P8');
 

@@ -1272,7 +1272,7 @@ export function calculateAndApplyOfflineProgress(
   if (isModEnabled(state, 'perfect_zhetian')) {
     syncAllWorldLore(state);
     syncTenFiendsProgress(state);
-    syncVolume12Progress(state);
+    syncVolume12Progress(state, { now: settlementNow, settledVia: 'offline' });
     refreshVirtualGodFatigue(state);
   }
   checkAndGrantPets(state);

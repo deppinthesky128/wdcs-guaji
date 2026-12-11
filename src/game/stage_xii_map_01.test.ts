@@ -761,13 +761,13 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
     assert.equal(VOLUME11_MAIN_MAP_CHAIN.length, 17);
   });
 
-  it('20. Validates integrity across all 28 V12 quests, 28 nodes, 3 puzzles, 4 NPCs, 3 clues & 4 achievements', () => {
+  it('20. Validates integrity across all V12 quests, nodes, 3 puzzles, 4 NPCs, 3 clues & 4 achievements', () => {
     assert.equal(Object.keys(VOLUME12_NPCS).length, 4);
     assert.equal(Object.keys(VOLUME12_ITEMS).length, 19);
     assert.equal(VOLUME12_RECIPES.length, 6);
     assert.equal(Object.keys(VOLUME12_PUZZLES).length, 3);
-    assert.equal(VOLUME12_NODES.length, 28);
-    assert.equal(VOLUME12_QUESTS.length, 28);
+    assert.equal(VOLUME12_NODES.length, 33);
+    assert.equal(VOLUME12_QUESTS.length, 30);
     assert.equal(VOLUME12_HISTORICAL_CLUES.length, 3);
     assert.equal(VOLUME12_ACHIEVEMENTS.length, 4);
 

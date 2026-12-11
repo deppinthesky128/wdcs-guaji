@@ -1348,6 +1348,8 @@ export interface ExplorationNodeDefinition {
     randomStatBonusPct?: number;
   };
   isOriginalExtension?: boolean;
+  skipV12StatSnapshotBonus?: boolean;
+  requiredAuthority?: Volume12AuthorityLevel;
   modId?: ModPackId;
 }
 
@@ -4003,9 +4005,56 @@ export interface Volume12State {
     maxHp: number;
   };
   v12Achievements: string[];
+  /** Batch4-C: 高原核心三层探索纵深与可追溯证据记录 */
+  coreProgression?: Volume12CoreProgressionState;
+  /** Batch4-C: 古地府 XII-H04 暗线推进阶段与回流主线实证 */
+  netherworldDarkLine?: Volume12NetherworldDarkLineState;
   canonBeyondJidaoAutoBreakBlocked: true;
   lastActionNote: string;
   logs: { id: string; timestamp: number; message: string }[];
+}
+
+export type Volume12CoreLayerId =
+  | 'layer1_periphery'
+  | 'layer2_deep'
+  | 'layer3_severed_vein';
+
+export type Volume12NetherworldStage =
+  | 'unstarted'
+  | 'h01_gate_breached'
+  | 'h02_roster_audited'
+  | 'h03_pipeline_traced'
+  | 'h04_archive_decoded'
+  | 'returned_to_core';
+
+export interface Volume12CoreEvidenceRecord {
+  id: string;
+  layer: Volume12CoreLayerId | 'netherworld_h04';
+  sourceType: 'node' | 'quest' | 'puzzle' | 'boss';
+  sourceId: string;
+  linkedTrack: Volume12ResearchTrackKey;
+  researchPctDelta: 0;
+  recordedAt: number;
+  settledVia: 'online' | 'offline';
+}
+
+export interface Volume12CoreProgressionState {
+  layer1Completed: boolean;
+  layer2Completed: boolean;
+  layer3Completed: boolean;
+  envSuppressionActive: boolean;
+  evidenceIds: string[];
+  evidenceRecords: Volume12CoreEvidenceRecord[];
+}
+
+export interface Volume12NetherworldDarkLineState {
+  entered: boolean;
+  stage: Volume12NetherworldStage;
+  completedStages: Volume12NetherworldStage[];
+  archiveDecoded: boolean;
+  sovereignDefeated: boolean;
+  coreReturnVerified: boolean;
+  evidenceSummary: string;
 }
 
 /** 3A2-R2: 主动耗材研究交易完成凭证（独立存储于 GameState / ModPackSaveBucket 顶层，不存于 Volume12State） */

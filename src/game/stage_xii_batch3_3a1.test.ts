@@ -201,6 +201,20 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
         }
         testRecordV12CombatVictory(state, 'v12_boss_anlan_xiandi');
       }
+      if (src.id === 'dao_node_m20') {
+        completeV12NodeNaturally(state, 'node_v12_m18_perimeter_seal_telemetry');
+        completeV12NodeNaturally(state, 'node_v12_m19_palace_anomaly_array');
+      }
+      if (src.id === 'dao_node_m22') {
+        completeV12NodeNaturally(state, 'node_v12_h01_gate_survey');
+        completeV12NodeNaturally(state, 'node_v12_h02_legion_roster');
+        completeV12NodeNaturally(state, 'node_v12_h03_transport_pipeline');
+        completeV12NodeNaturally(state, 'node_v12_h04_decode_revival_proof');
+        solveV12PuzzleNaturally(state, 'puz_v12_netherworld_archive_decode');
+        testRecordV12CombatVictory(state, 'v12_boss_netherworld_sovereign');
+        completeV12NodeNaturally(state, 'node_v12_h04_netherworld_core_conduit');
+        completeV12NodeNaturally(state, 'node_v12_m21_deep_vein_cross_verify');
+      }
       if (src.id === 'dao_node_m24') {
         // Fulfill >=75% verified research via active L1/L2/seal actions using natural materials so P9 unlocks cleanly
         addItemToInventory(state, 'mat_v12_primordial_l1_fragment', 18);
@@ -343,13 +357,19 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
     completeV12NodeNaturally(state, 'node_v12_m06_duande_counsel'); // +5
     completeV12NodeNaturally(state, 'node_v12_m11_sacrifice_cycle_audit'); // +10
     completeV12NodeNaturally(state, 'node_v12_h01_gate_survey'); // +5
+    completeV12NodeNaturally(state, 'node_v12_h02_legion_roster');
     completeV12NodeNaturally(state, 'node_v12_h03_transport_pipeline'); // +5
     completeV12NodeNaturally(state, 'node_v12_h04_decode_revival_proof'); // +10
     solveV12PuzzleNaturally(state, 'puz_v12_netherworld_archive_decode'); // +10 (also gives seal)
+    testRecordV12CombatVictory(state, 'v12_boss_netherworld_sovereign');
     assert.equal(state.volume12?.researchProgress?.revivalPct, 45);
     assert.equal(advanceV12ResearchTrack(state, 'act_res_rev_seal_analysis').ok, true); // +10 -> 55
-    completeV12NodeNaturally(state, 'node_v12_m20_revival_circuit_study'); // +15 -> 70 (triggers P6->P7!)
+    completeV12NodeNaturally(state, 'node_v12_m20_revival_circuit_study'); // +15 -> 70
     claimV12QuestNaturally(state, 'q_v12_ch6_03_slumber_court'); // +15 -> 85
+    completeV12NodeNaturally(state, 'node_v12_m18_perimeter_seal_telemetry');
+    completeV12NodeNaturally(state, 'node_v12_m19_palace_anomaly_array');
+    completeV12NodeNaturally(state, 'node_v12_h04_netherworld_core_conduit');
+    completeV12NodeNaturally(state, 'node_v12_m21_deep_vein_cross_verify'); // triggers P6->P7 cleanly!
 
     // Boss Anlan Jidao (+5% -> 90%) + L2 deep synthesis x2 (+10% -> 100%)
     testRecordV12CombatVictory(state, 'v12_boss_anlan_jidao');
@@ -634,9 +654,11 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
     assert.equal(state.volume12?.daoTraceInsight, 82);
     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'r29_half_jidao_6');
 
-    // --- Ch6: Core -> Half-step 7, 8 ---
+    // --- Ch6: Core -> Half-step 7, Netherworld -> Half-step 8 ---
     completeV12NodeNaturally(state, 'node_v12_m18_legion_orders_audit');
+    completeV12NodeNaturally(state, 'node_v12_m18_perimeter_seal_telemetry');
     completeV12NodeNaturally(state, 'node_v12_m19_palaces_survey');
+    completeV12NodeNaturally(state, 'node_v12_m19_palace_anomaly_array');
     testRecordV12CombatVictory(state, 'v12_boss_core_palace_emperor');
     completeV12NodeNaturally(state, 'node_v12_m20_revival_circuit_study');
     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'r29_half_jidao_7');
@@ -644,19 +666,8 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
     claimV12QuestNaturally(state, 'q_v12_ch6_03_slumber_court');
     completeV12NodeNaturally(state, 'node_v12_m21_consciousness_spectrum');
     claimV12QuestNaturally(state, 'q_v12_ch6_04_consciousness_abyss');
-    syncUnlockedMaps(state);
-    assert.equal(state.volume12?.daoTraceInsight, 106);
-    assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'r29_half_jidao_8');
 
-    // --- Ch7 XII-22 -> Half-step 9 (120) ---
-    completeV12NodeNaturally(state, 'node_v12_m22_sage_assembly_altar');
-    testRecordV12CombatVictory(state, 'v12_boss_anlan_altar_protector');
-    claimV12QuestNaturally(state, 'q_v12_ch7_01_altar_periphery');
-    syncUnlockedMaps(state);
-    assert.equal(state.volume12?.daoTraceInsight, 120);
-    assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'r29_half_jidao_9');
-
-    // --- Ancient Netherworld + Active Material Research to >= 85% (still < 100%!) ---
+    // --- Ancient Netherworld H01..H04 + Core Return -> P7 -> Half-step 8 ---
     completeV12NodeNaturally(state, 'node_v12_h01_gate_survey');
     completeV12NodeNaturally(state, 'node_v12_h02_legion_roster');
     completeV12NodeNaturally(state, 'node_v12_h03_transport_pipeline');
@@ -664,6 +675,21 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
     solveV12PuzzleNaturally(state, 'puz_v12_netherworld_archive_decode');
     testRecordV12CombatVictory(state, 'v12_boss_netherworld_sovereign');
     claimV12QuestNaturally(state, 'q_v12_h04_samsara_source');
+    completeV12NodeNaturally(state, 'node_v12_h04_netherworld_core_conduit');
+    completeV12NodeNaturally(state, 'node_v12_m21_deep_vein_cross_verify');
+    syncUnlockedMaps(state);
+    assert.equal(state.volume12?.daoTraceInsight, 116);
+    assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'r29_half_jidao_8');
+
+    // --- Ch7 XII-22 -> Half-step 9 (130) ---
+    completeV12NodeNaturally(state, 'node_v12_m22_sage_assembly_altar');
+    testRecordV12CombatVictory(state, 'v12_boss_anlan_altar_protector');
+    claimV12QuestNaturally(state, 'q_v12_ch7_01_altar_periphery');
+    syncUnlockedMaps(state);
+    assert.equal(state.volume12?.daoTraceInsight, 130);
+    assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'r29_half_jidao_9');
+
+    // --- Active Material Research to >= 85% (still < 100%!) ---
     assert.equal(advanceV12ResearchTrack(state, 'act_res_rev_seal_analysis').ok, true);
 
     // Primordial L1 (x6 -> 45%) + L2 (x4 -> 77%, +5 from Anlan Jidao = 82%!)
@@ -897,20 +923,26 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
     completeV12NodeNaturally(state, 'node_v12_m06_duande_counsel');
     completeV12NodeNaturally(state, 'node_v12_m11_sacrifice_cycle_audit');
     completeV12NodeNaturally(state, 'node_v12_h01_gate_survey');
+    completeV12NodeNaturally(state, 'node_v12_h02_legion_roster');
     completeV12NodeNaturally(state, 'node_v12_h03_transport_pipeline');
     completeV12NodeNaturally(state, 'node_v12_h04_decode_revival_proof');
     solveV12PuzzleNaturally(state, 'puz_v12_netherworld_archive_decode'); // +1 broken seal
+    testRecordV12CombatVictory(state, 'v12_boss_netherworld_sovereign');
     assert.ok(getItemCount(state, 'item_v12_netherworld_broken_seal') >= 1);
 
     // 4. Complete remaining natural research sources & execute ALL 6 active material research actions
     completeV12NodeNaturally(state, 'node_v12_m10_grey_fog_observation');
     completeV12NodeNaturally(state, 'node_v12_m13_huang_solitary_projection');
     completeV12NodeNaturally(state, 'node_v12_m18_legion_orders_audit');
+    completeV12NodeNaturally(state, 'node_v12_m18_perimeter_seal_telemetry');
     completeV12NodeNaturally(state, 'node_v12_m19_palaces_survey');
+    completeV12NodeNaturally(state, 'node_v12_m19_palace_anomaly_array');
     completeV12NodeNaturally(state, 'node_v12_m21_consciousness_spectrum');
     claimV12QuestNaturally(state, 'q_v12_ch6_04_consciousness_abyss');
     completeV12NodeNaturally(state, 'node_v12_m20_revival_circuit_study');
-    claimV12QuestNaturally(state, 'q_v12_ch6_03_slumber_court'); // triggers P6 -> P7 cleanly
+    claimV12QuestNaturally(state, 'q_v12_ch6_03_slumber_court');
+    completeV12NodeNaturally(state, 'node_v12_h04_netherworld_core_conduit');
+    completeV12NodeNaturally(state, 'node_v12_m21_deep_vein_cross_verify'); // triggers P6 -> P7 cleanly
 
     for (let i = 0; i < 6; i += 1) {
       assert.equal(advanceV12ResearchTrack(state, 'act_res_pri_l1_analysis').ok, true);

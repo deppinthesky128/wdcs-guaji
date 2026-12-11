@@ -2020,11 +2020,11 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                                 奖励：
                                 {[
                                   node.rewards.copper ? `铜钱+${node.rewards.copper}` : '',
-                                  node.rewards.randomStatBonusPct
+                                  node.rewards.randomStatBonusPct && !node.skipV12StatSnapshotBonus
                                     ? `随机属性+${Math.round(node.rewards.randomStatBonusPct * 100)}%（当前人物ATK/DEF/HP 3选1）`
                                     : '',
                                   node.rewards.cultivationXp
-                                    ? node.rewards.randomStatBonusPct
+                                    ? node.rewards.randomStatBonusPct && !node.skipV12StatSnapshotBonus
                                       ? `少量修为+${formatCompactCn(node.rewards.cultivationXp)}`
                                       : `修为+${node.rewards.cultivationXp}`
                                     : '',

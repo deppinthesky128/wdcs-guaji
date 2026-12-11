@@ -360,7 +360,11 @@ export function testPrepareV12AuthorityEvidenceUpTo(
   }
   if (targetOrder >= 6) {
     addNode('node_v12_m18_legion_orders_audit');
+    addNode('node_v12_m18_perimeter_seal_telemetry');
+    grantPlotFlag(state, 'flag_v12_core_l1_seal_mapped');
     addNode('node_v12_m19_palaces_survey');
+    addNode('node_v12_m19_palace_anomaly_array');
+    grantPlotFlag(state, 'flag_v12_core_l1_anomaly_calibrated');
     addBoss('v12_boss_core_palace_emperor');
     for (const sid of ['dao_node_m18', 'dao_node_m19', 'dao_boss_core_palace']) {
       addDaoSrc(sid);
@@ -372,6 +376,18 @@ export function testPrepareV12AuthorityEvidenceUpTo(
     addQuest('q_v12_ch6_03_slumber_court');
     addNode('node_v12_m21_consciousness_spectrum');
     addQuest('q_v12_ch6_04_consciousness_abyss');
+    addNode('node_v12_h01_gate_survey');
+    addNode('node_v12_h02_legion_roster');
+    addNode('node_v12_h03_transport_pipeline');
+    addNode('node_v12_h04_decode_revival_proof');
+    addPuzzle('puz_v12_netherworld_archive_decode');
+    grantPlotFlag(state, 'flag_v12_netherworld_evidence_verified');
+    addBoss('v12_boss_netherworld_sovereign');
+    addQuest('q_v12_h04_samsara_source');
+    addNode('node_v12_h04_netherworld_core_conduit');
+    grantPlotFlag(state, 'flag_v12_netherworld_returned_to_core');
+    addNode('node_v12_m21_deep_vein_cross_verify');
+    grantPlotFlag(state, 'flag_v12_core_l2_cross_verified');
     grantPlotFlag(state, 'flag_v12_ch6_core_complete');
     grantPlotFlag(state, 'flag_v12_revival_research_done');
     grantPlotFlag(state, 'flag_v12_plateau_consciousness_studied');
@@ -390,12 +406,21 @@ export function testPrepareV12AuthorityEvidenceUpTo(
     addResSrc('res_con_m19_palaces_survey');
     addResSrc('res_con_m21_spectrum');
     addResSrc('res_con_q_ch6_04');
+    addResSrc('res_pri_m05_illusion');
+    addResSrc('res_pri_m14_sampling');
+    addResSrc('res_pri_anlan_jidao');
+    addResSrc('res_rev_h01_gate');
+    addResSrc('res_rev_h03_pipeline');
+    addResSrc('res_rev_h04_decode');
+    addResSrc('res_rev_puz_netherworld');
     if (!options?.preserveExistingResearchAndDao) {
       addResSrc('res_rev_m20_circuit');
       addResSrc('res_rev_q_ch6_03');
-      setMinResearch(85, 0, 30);
+      setMinResearch(85, 20, 60);
     } else {
-      setMinResearch(75, 0, 0);
+      addResSrc('res_rev_m20_circuit');
+      addResSrc('res_rev_q_ch6_03');
+      setMinResearch(75, 20, 60);
     }
     setMinDao(103);
   }
@@ -416,14 +441,7 @@ export function testPrepareV12AuthorityEvidenceUpTo(
     setMinDao(120);
   }
   if (targetOrder >= 9) {
-    // Ancient Netherworld H01..H04 + 1st Ancestor -> >=130 Dao Trace & >=75% explainable research (without pre-recording m23)
-    addNode('node_v12_h01_gate_survey');
-    addNode('node_v12_h02_legion_roster');
-    addNode('node_v12_h03_transport_pipeline');
-    addNode('node_v12_h04_decode_revival_proof');
-    addPuzzle('puz_v12_netherworld_archive_decode');
-    addBoss('v12_boss_netherworld_sovereign');
-    addQuest('q_v12_h04_samsara_source');
+    // 1st Ancestor -> >=130 Dao Trace & >=75% explainable research (without pre-recording m23)
 
     const anc0 = VOLUME12_ANCESTOR_BOSS_IDS[0];
     addBoss(anc0);

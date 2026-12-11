@@ -14,14 +14,20 @@ import {
   VOLUME12_AUTHORITY_ORDER,
   VOLUME12_AUTHORITY_SPECS,
   VOLUME12_BOSS_MIN_AUTHORITY,
+  VOLUME12_CORE_DEPTH_LAYERS,
+  VOLUME12_CORE_EVIDENCE_SPEC_MAP,
+  VOLUME12_CORE_EVIDENCE_SPECS,
   VOLUME12_DAO_TRACE_MAX,
   VOLUME12_DAO_TRACE_MIN,
   VOLUME12_DAO_TRACE_REWARD_SOURCES,
   VOLUME12_DAO_TRACE_SOURCE_MAP,
   VOLUME12_LEGACY_RESEARCH_MIGRATION_RULES,
   VOLUME12_MAP_MIN_AUTHORITY,
+  VOLUME12_NETHERWORLD_STAGE_SPECS,
+  VOLUME12_NODE_MIN_AUTHORITY,
   VOLUME12_NODES,
   VOLUME12_PUZZLES,
+  VOLUME12_QUEST_MIN_AUTHORITY,
   VOLUME12_QUESTS,
   VOLUME12_R29_BREAKTHROUGH_MIN_AUTHORITY,
   VOLUME12_RESEARCH_ACTION_MIN_AUTHORITY,
@@ -46,6 +52,7 @@ import {
   VOLUME12_XIANDI_SUBSTAGE_REQS,
   Volume12AnlanEvidenceContext,
   Volume12AuthoritySpec,
+  Volume12CoreDepthLayerConfig,
   Volume12R29BreakthroughReqSpec,
   Volume12R29CanonicalStageDef,
   Volume12R29TierConfigEntry,
@@ -77,6 +84,7 @@ import {
   Volume12LegacyFallOminousSource,
   Volume12LegacyMigrationProvenance,
   Volume12LegacyOriginMarker,
+  Volume12NetherworldStage,
   Volume12PanelBreakdown,
   Volume12R29StageId,
   Volume12ResearchActionTransaction,
@@ -261,9 +269,214 @@ export function createDefaultVolume12State(): Volume12State {
     exploredMapIds: [],
     v12ExploreStatBonuses: { atk: 0, def: 0, maxHp: 0 },
     v12Achievements: [],
+    coreProgression: {
+      layer1Completed: false,
+      layer2Completed: false,
+      layer3Completed: false,
+      envSuppressionActive: false,
+      evidenceIds: [],
+      evidenceRecords: [],
+    },
+    netherworldDarkLine: {
+      entered: false,
+      stage: 'unstarted',
+      completedStages: [],
+      archiveDecoded: false,
+      sovereignDefeated: false,
+      coreReturnVerified: false,
+      evidenceSummary: '尚未涉足古地府 XII-H01~H04 暗线。',
+    },
     canonBeyondJidaoAutoBreakBlocked: true,
     lastActionNote: '循第十一卷【诡异高原空间坐标】可并行开辟魂河、天帝葬坑与四极浮土三条主通道。',
     logs: [],
+  };
+}
+
+function createEmptyBatch4CCoreProgression(): NonNullable<Volume12State['coreProgression']> {
+  return {
+    layer1Completed: false,
+    layer2Completed: false,
+    layer3Completed: false,
+    envSuppressionActive: false,
+    evidenceIds: [],
+    evidenceRecords: [],
+  };
+}
+
+function createEmptyBatch4CNetherworldState(): NonNullable<Volume12State['netherworldDarkLine']> {
+  return {
+    entered: false,
+    stage: 'unstarted',
+    completedStages: [],
+    archiveDecoded: false,
+    sovereignDefeated: false,
+    coreReturnVerified: false,
+    evidenceSummary: '尚未涉足古地府 XII-H01~H04 暗线。',
+  };
+}
+
+function resolveVerifiedBatch4CCoreAndNetherworld(context: {
+  completedNodes: readonly string[];
+  solvedPuzzleIds: readonly string[];
+  defeatedBosses: readonly string[];
+  plotFlags: readonly string[];
+  existingCoreProgression?: Partial<Volume12State['coreProgression']> | null;
+  now: number;
+  defaultSettledVia: 'online' | 'offline';
+}): {
+  coreProgression: NonNullable<Volume12State['coreProgression']>;
+  netherworldDarkLine: NonNullable<Volume12State['netherworldDarkLine']>;
+} {
+  const nodes = new Set(context.completedNodes);
+  const puzzles = new Set(context.solvedPuzzleIds);
+  const bosses = new Set(context.defeatedBosses);
+  const flags = new Set(context.plotFlags);
+
+  // Layer 1 (Core Periphery P5)
+  const l1SealOk =
+    nodes.has('node_v12_m18_legion_orders_audit') &&
+    nodes.has('node_v12_m18_perimeter_seal_telemetry');
+  const l1AnomalyOk =
+    l1SealOk &&
+    nodes.has('node_v12_m19_palaces_survey') &&
+    nodes.has('node_v12_m19_palace_anomaly_array');
+  const layer1Completed = l1AnomalyOk;
+
+  // Ancient Netherworld Dark Line (XII-H01 ~ XII-H04 -> Return to Core)
+  const h01Ok = nodes.has('node_v12_h01_gate_survey');
+  const h02Ok = h01Ok && nodes.has('node_v12_h02_legion_roster');
+  const h03Ok = h02Ok && nodes.has('node_v12_h03_transport_pipeline');
+  const archiveDecoded =
+    nodes.has('node_v12_h04_decode_revival_proof') &&
+    puzzles.has('puz_v12_netherworld_archive_decode');
+  const sovereignDefeated = bosses.has('v12_boss_netherworld_sovereign');
+  const h04Ok = h03Ok && archiveDecoded && sovereignDefeated;
+  const coreReturnVerified =
+    h04Ok &&
+    l1AnomalyOk &&
+    nodes.has('node_v12_h04_netherworld_core_conduit');
+
+  // Layer 2 (Core Deep P6)
+  const deepNodesOk =
+    layer1Completed &&
+    nodes.has('node_v12_m20_revival_circuit_study') &&
+    nodes.has('node_v12_m21_consciousness_spectrum');
+  const l2CrossVerifyOk =
+    deepNodesOk &&
+    coreReturnVerified &&
+    nodes.has('node_v12_m21_deep_vein_cross_verify');
+  const layer2Completed = l2CrossVerifyOk;
+
+  // Layer 3 (Core Severed-Vein P7)
+  const l3SeveredVeinOk =
+    layer2Completed &&
+    nodes.has('node_v12_m21_severed_vein_topology');
+  const layer3Completed = l3SeveredVeinOk;
+
+  const eligibilityByEvidenceId: Record<string, boolean> = {
+    ev_core_l1_seal_matrix: l1SealOk,
+    ev_core_l1_anomaly_vector: l1AnomalyOk,
+    ev_netherworld_h04_revival_origin: archiveDecoded && sovereignDefeated,
+    ev_netherworld_core_return_sync: coreReturnVerified,
+    ev_core_l2_deep_cross_verify: l2CrossVerifyOk,
+    ev_core_l3_severed_vein_map: l3SeveredVeinOk,
+  };
+
+  // Preserve valid, already-recorded immutable evidence timestamps (one-time dedup, fail-closed on forged entries)
+  const existingMap = new Map<
+    string,
+    NonNullable<Volume12State['coreProgression']>['evidenceRecords'][number]
+  >();
+  const rawRecords = context.existingCoreProgression?.evidenceRecords;
+  if (Array.isArray(rawRecords)) {
+    for (const raw of rawRecords) {
+      if (!raw || typeof raw !== 'object') continue;
+      if (typeof raw.id !== 'string' || !eligibilityByEvidenceId[raw.id]) continue;
+      const spec = VOLUME12_CORE_EVIDENCE_SPEC_MAP[raw.id];
+      if (!spec || existingMap.has(raw.id)) continue;
+      const recTs =
+        typeof raw.recordedAt === 'number' && Number.isFinite(raw.recordedAt) && raw.recordedAt > 0
+          ? raw.recordedAt
+          : context.now;
+      const recVia =
+        raw.settledVia === 'offline' || raw.settledVia === 'online'
+          ? raw.settledVia
+          : context.defaultSettledVia;
+      existingMap.set(raw.id, {
+        id: spec.id,
+        layer: spec.layer,
+        sourceType: spec.sourceType,
+        sourceId: spec.sourceId,
+        linkedTrack: spec.linkedTrack,
+        researchPctDelta: 0,
+        recordedAt: recTs,
+        settledVia: recVia,
+      });
+    }
+  }
+
+  const evidenceRecords: NonNullable<Volume12State['coreProgression']>['evidenceRecords'] = [];
+  const evidenceIds: string[] = [];
+  for (const spec of VOLUME12_CORE_EVIDENCE_SPECS) {
+    if (!eligibilityByEvidenceId[spec.id]) continue;
+    const rec = existingMap.get(spec.id) ?? {
+      id: spec.id,
+      layer: spec.layer,
+      sourceType: spec.sourceType,
+      sourceId: spec.sourceId,
+      linkedTrack: spec.linkedTrack,
+      researchPctDelta: 0 as const,
+      recordedAt: context.now,
+      settledVia: context.defaultSettledVia,
+    };
+    evidenceRecords.push(rec);
+    evidenceIds.push(spec.id);
+  }
+
+  const completedStages: NonNullable<Volume12State['netherworldDarkLine']>['completedStages'] = [];
+  if (h01Ok) completedStages.push('h01_gate_breached');
+  if (h02Ok) completedStages.push('h02_roster_audited');
+  if (h03Ok) completedStages.push('h03_pipeline_traced');
+  if (h04Ok) completedStages.push('h04_archive_decoded');
+  if (coreReturnVerified) completedStages.push('returned_to_core');
+
+  const stage: NonNullable<Volume12State['netherworldDarkLine']>['stage'] =
+    completedStages.length > 0
+      ? completedStages[completedStages.length - 1]
+      : 'unstarted';
+  const entered =
+    completedStages.length > 0 ||
+    flags.has('flag_v12_netherworld_clue_found') ||
+    flags.has('flag_v12_h01_gate_checked') ||
+    flags.has('flag_v12_netherworld_evidence_verified');
+
+  const evidenceSummary =
+    stage === 'returned_to_core'
+      ? '古地府 H01–H04 暗线全通且已归流高原核心脉图，正式纳入 P6→P7 主线证据链。'
+      : stage === 'h04_archive_decoded'
+        ? '已完成轮回源室破译与轮回镇魂帝镇压，可启动【轮回残账并入核心脉图】反哺主线。'
+        : stage === 'unstarted'
+          ? '尚未涉足古地府 XII-H01~H04 暗线。'
+          : `古地府暗线推进中（已完成 ${completedStages.length}/5 阶段）。`;
+
+  return {
+    coreProgression: {
+      layer1Completed,
+      layer2Completed,
+      layer3Completed,
+      envSuppressionActive: layer1Completed,
+      evidenceIds,
+      evidenceRecords,
+    },
+    netherworldDarkLine: {
+      entered,
+      stage,
+      completedStages,
+      archiveDecoded,
+      sovereignDefeated,
+      coreReturnVerified,
+      evidenceSummary,
+    },
   };
 }
 
@@ -728,18 +941,35 @@ export function resolveVerifiedV12AuthorityEvidence(
   const p6PrereqOk =
     p5PrereqOk &&
     nodes.includes('node_v12_m18_legion_orders_audit') &&
+    nodes.includes('node_v12_m18_perimeter_seal_telemetry') &&
     nodes.includes('node_v12_m19_palaces_survey') &&
+    nodes.includes('node_v12_m19_palace_anomaly_array') &&
     bosses.includes('v12_boss_core_palace_emperor') &&
     verifiedDaoTraceInsight >= 90;
   const rawRp = input.researchProgress;
   const conPreDeepVerified = Math.min(normalizeV12ResearchPct(rawRp.consciousnessPct), Math.min(100, conBase));
+  const priPreDeepVerified = Math.min(normalizeV12ResearchPct(rawRp.primordialPct), Math.min(100, priBase));
+  const revPreDeepVerified = Math.min(normalizeV12ResearchPct(rawRp.revivalPct), Math.min(100, revBase));
+  const netherworldCoreReturnedOk =
+    nodes.includes('node_v12_h01_gate_survey') &&
+    nodes.includes('node_v12_h02_legion_roster') &&
+    nodes.includes('node_v12_h03_transport_pipeline') &&
+    nodes.includes('node_v12_h04_decode_revival_proof') &&
+    puzzles.includes('puz_v12_netherworld_archive_decode') &&
+    bosses.includes('v12_boss_netherworld_sovereign') &&
+    flags.includes('flag_v12_netherworld_evidence_verified') &&
+    nodes.includes('node_v12_h04_netherworld_core_conduit');
   const p7PrereqOk =
     p6PrereqOk &&
     nodes.includes('node_v12_m20_revival_circuit_study') &&
     nodes.includes('node_v12_m21_consciousness_spectrum') &&
+    netherworldCoreReturnedOk &&
+    nodes.includes('node_v12_m21_deep_vein_cross_verify') &&
     flags.includes('flag_v12_ch6_core_complete') &&
     flags.includes('flag_v12_revival_research_done') &&
     conPreDeepVerified >= 75 &&
+    priPreDeepVerified >= 20 &&
+    revPreDeepVerified >= 60 &&
     verifiedDaoTraceInsight >= 103;
 
   // Active Research Actions: NEVER trust mutable researchActionCounts; verify ONLY top-level material-consumption transactions
@@ -1061,14 +1291,21 @@ export function evaluateV12AuthorityTierEvidence(
     }
     case 'P6': {
       const m18Done = nodes.includes('node_v12_m18_legion_orders_audit');
+      const m18Telemetry = nodes.includes('node_v12_m18_perimeter_seal_telemetry');
       const m19Done = nodes.includes('node_v12_m19_palaces_survey');
+      const m19Anomaly = nodes.includes('node_v12_m19_palace_anomaly_array');
       const coreBossDone = bosses.includes('v12_boss_core_palace_emperor');
+      const l1Count =
+        (m18Done ? 1 : 0) +
+        (m18Telemetry ? 1 : 0) +
+        (m19Done ? 1 : 0) +
+        (m19Anomaly ? 1 : 0);
       pushReq(
-        m18Done && m19Done,
-        'XII-18 / XII-19 核心外殿探查',
-        `${(m18Done ? 1 : 0) + (m19Done ? 1 : 0)} / 2`,
-        '2 / 2',
-        '需先完成 XII-18 与 XII-19 核心外殿探索节点。'
+        l1Count === 4,
+        'XII-18 / XII-19 核心外围全四项探查与校准',
+        `${l1Count} / 4`,
+        '4 / 4',
+        '需先完成核心外围调令核查、封锁阵网遥测、石殿测绘及异常矢谱标定。'
       );
       pushReq(
         coreBossDone,
@@ -1084,6 +1321,23 @@ export function evaluateV12AuthorityTierEvidence(
       const m20Done = nodes.includes('node_v12_m20_revival_circuit_study');
       const m21Done = nodes.includes('node_v12_m21_consciousness_spectrum');
       const ch6Done = flags.includes('flag_v12_ch6_core_complete') && flags.includes('flag_v12_revival_research_done');
+      const h01To04Done =
+        nodes.includes('node_v12_h01_gate_survey') &&
+        nodes.includes('node_v12_h02_legion_roster') &&
+        nodes.includes('node_v12_h03_transport_pipeline') &&
+        nodes.includes('node_v12_h04_decode_revival_proof') &&
+        input.solvedPuzzleIds.includes('puz_v12_netherworld_archive_decode') &&
+        bosses.includes('v12_boss_netherworld_sovereign') &&
+        flags.includes('flag_v12_netherworld_evidence_verified');
+      const h04Returned =
+        h01To04Done &&
+        nodes.includes('node_v12_h04_netherworld_core_conduit');
+      const l2CrossVerified =
+        h04Returned &&
+        m20Done &&
+        m21Done &&
+        nodes.includes('node_v12_m21_deep_vein_cross_verify');
+
       pushReq(
         m20Done && m21Done && ch6Done,
         '第六篇高原核心全通与频谱/回路测绘',
@@ -1092,11 +1346,25 @@ export function evaluateV12AuthorityTierEvidence(
         '需完成 XII-20 复活回路、XII-21 意识频谱测绘及第六篇全部主线。'
       );
       pushReq(
-        rp.consciousnessPct >= 75,
-        '实证高原意识研究进度',
-        `${rp.consciousnessPct}%`,
-        '75%',
-        `可验证高原意识研究需达到 75%（当前 ${rp.consciousnessPct}%）。`
+        h04Returned,
+        '古地府 XII-H04 暗线全通并归流核心',
+        h04Returned ? '已归流' : h01To04Done ? '待归流并入核心' : '未完成',
+        '已归流',
+        '需先完成古地府 H01–H04 探查、破译档案谜题、击败轮回镇魂帝并完成【轮回残账并入核心脉图】。'
+      );
+      pushReq(
+        l2CrossVerified,
+        '核心深层双极互证闭环',
+        l2CrossVerified ? '已互证' : '未互证',
+        '已互证',
+        '需结合古地府归流实证完成 XII-21【回流与沉渊双极互证】。'
+      );
+      pushReq(
+        rp.consciousnessPct >= 75 && rp.primordialPct >= 20 && rp.revivalPct >= 60,
+        '三项研究实证前置（意识≥75% / 原初≥20% / 复活≥60%）',
+        `${rp.consciousnessPct}% / ${rp.primordialPct}% / ${rp.revivalPct}%`,
+        '75% / 20% / 60%',
+        `可验证三研究未达 P7 阈值（当前 ${rp.consciousnessPct}% / ${rp.primordialPct}% / ${rp.revivalPct}%，要求 75% / 20% / 60%）。`
       );
       pushReq(dao >= 103, '实证道痕感悟积累', `${dao}`, '103', `可验证道痕感悟不足（${dao} / 103）。`);
       break;
@@ -3460,6 +3728,106 @@ export function cloneVolume12State(
     v12Achievements: Array.isArray(src.v12Achievements)
       ? Array.from(new Set(src.v12Achievements.filter((x) => typeof x === 'string')))
       : [],
+    ...(() => {
+      if (evidence) {
+        return resolveVerifiedBatch4CCoreAndNetherworld({
+          completedNodes: evNodes,
+          solvedPuzzleIds: evPuzzles,
+          defeatedBosses: evBosses,
+          plotFlags: evFlags,
+          existingCoreProgression: src.coreProgression,
+          now: effectiveNow > 0 ? effectiveNow : 1,
+          defaultSettledVia: 'online',
+        });
+      }
+      // Without external GameState evidence (e.g. lightweight snapshot clone), sanitize types/whitelist safely without inventing completion
+      const rawCp = src.coreProgression;
+      const sanitizedRecords: NonNullable<Volume12State['coreProgression']>['evidenceRecords'] = [];
+      const seenEv = new Set<string>();
+      if (rawCp && Array.isArray(rawCp.evidenceRecords)) {
+        for (const r of rawCp.evidenceRecords) {
+          if (!r || typeof r !== 'object' || typeof r.id !== 'string') continue;
+          const spec = VOLUME12_CORE_EVIDENCE_SPEC_MAP[r.id];
+          if (!spec || seenEv.has(r.id)) continue;
+          seenEv.add(r.id);
+          sanitizedRecords.push({
+            id: spec.id,
+            layer: spec.layer,
+            sourceType: spec.sourceType,
+            sourceId: spec.sourceId,
+            linkedTrack: spec.linkedTrack,
+            researchPctDelta: 0,
+            recordedAt:
+              typeof r.recordedAt === 'number' && Number.isFinite(r.recordedAt) && r.recordedAt > 0
+                ? r.recordedAt
+                : 1,
+            settledVia: r.settledVia === 'offline' ? 'offline' : 'online',
+          });
+        }
+      }
+      const evIds = sanitizedRecords.map((r) => r.id);
+      const l1Ok =
+        Boolean(rawCp?.layer1Completed) &&
+        evIds.includes('ev_core_l1_seal_matrix') &&
+        evIds.includes('ev_core_l1_anomaly_vector');
+      const l2Ok =
+        l1Ok &&
+        Boolean(rawCp?.layer2Completed) &&
+        evIds.includes('ev_netherworld_core_return_sync') &&
+        evIds.includes('ev_core_l2_deep_cross_verify');
+      const l3Ok =
+        l2Ok &&
+        Boolean(rawCp?.layer3Completed) &&
+        evIds.includes('ev_core_l3_severed_vein_map');
+      const emptyNw = createEmptyBatch4CNetherworldState();
+      const rawNw = src.netherworldDarkLine;
+      const validNwStages = new Set([
+        'unstarted',
+        'h01_gate_breached',
+        'h02_roster_audited',
+        'h03_pipeline_traced',
+        'h04_archive_decoded',
+        'returned_to_core',
+      ]);
+      const completedStages: NonNullable<Volume12State['netherworldDarkLine']>['completedStages'] =
+        Array.isArray(rawNw?.completedStages)
+          ? rawNw.completedStages.filter(
+              (s): s is Exclude<Volume12NetherworldStage, 'unstarted'> =>
+                typeof s === 'string' && validNwStages.has(s) && s !== 'unstarted'
+            )
+          : [];
+      const coreRet =
+        Boolean(rawNw?.coreReturnVerified) &&
+        evIds.includes('ev_netherworld_core_return_sync');
+      return {
+        coreProgression: {
+          layer1Completed: l1Ok,
+          layer2Completed: l2Ok,
+          layer3Completed: l3Ok,
+          envSuppressionActive: l1Ok,
+          evidenceIds: evIds,
+          evidenceRecords: sanitizedRecords,
+        },
+        netherworldDarkLine:
+          rawNw && typeof rawNw === 'object'
+            ? {
+                entered: Boolean(rawNw.entered) || completedStages.length > 0,
+                stage:
+                  typeof rawNw.stage === 'string' && validNwStages.has(rawNw.stage)
+                    ? (rawNw.stage as Volume12NetherworldStage)
+                    : emptyNw.stage,
+                completedStages: Array.from(new Set(completedStages)),
+                archiveDecoded: Boolean(rawNw.archiveDecoded),
+                sovereignDefeated: Boolean(rawNw.sovereignDefeated),
+                coreReturnVerified: coreRet,
+                evidenceSummary:
+                  typeof rawNw.evidenceSummary === 'string'
+                    ? rawNw.evidenceSummary
+                    : emptyNw.evidenceSummary,
+              }
+            : emptyNw,
+      };
+    })(),
     canonBeyondJidaoAutoBreakBlocked: true,
     lastActionNote:
       authReconcile.reconciled && authReconcile.reason
@@ -4283,6 +4651,9 @@ export function getRequiredV12AuthorityForOperation(
     }
     case 'exploration_node': {
       if (!targetId) return 'P10';
+      if (VOLUME12_NODE_MIN_AUTHORITY[targetId]) {
+        return VOLUME12_NODE_MIN_AUTHORITY[targetId];
+      }
       const node = VOLUME12_NODES.find((n) => n.id === targetId);
       if (!node) return targetId.startsWith('node_v12_') ? 'P10' : 'P0';
       return VOLUME12_MAP_MIN_AUTHORITY[node.mapId] ?? 'P10';
@@ -4295,6 +4666,9 @@ export function getRequiredV12AuthorityForOperation(
     }
     case 'quest': {
       if (!targetId) return 'P10';
+      if (VOLUME12_QUEST_MIN_AUTHORITY[targetId]) {
+        return VOLUME12_QUEST_MIN_AUTHORITY[targetId];
+      }
       const q = VOLUME12_QUESTS.find((item) => item.id === targetId);
       if (!q) return targetId.startsWith('q_v12_') ? 'P10' : 'P0';
       if (q.requiredMapId && VOLUME12_MAP_MIN_AUTHORITY[q.requiredMapId]) {
@@ -4372,6 +4746,24 @@ export function checkV12OperationAuthority(
       requiredLevel,
       reason: `${reqSpec.denialReason}（当前权能 ${effectiveLevel}，操作要求 ${requiredLevel}）`,
     };
+  }
+
+  if (
+    domain === 'exploration_node' &&
+    (targetId === 'node_v12_m21_deep_vein_cross_verify' ||
+      targetId === 'node_v12_m21_severed_vein_topology')
+  ) {
+    const overview = getV12CoreAndNetherworldOverview(state);
+    if (!overview.netherworld.coreReturnVerified) {
+      return {
+        ok: false,
+        domain,
+        targetId,
+        currentLevel: effectiveLevel,
+        requiredLevel,
+        reason: '需先完成古地府 XII-H04 全链实证并归流核心（node_v12_h04_netherworld_core_conduit）。',
+      };
+    }
   }
 
   return {
@@ -5266,7 +5658,16 @@ export function settleV12CorruptionExposure(
   }
 
   const resist = getV12CorruptionResistance(state);
-  const envMult = map.v12CorruptionEnvMult ?? 1.0;
+  const completedNodesSet = new Set(state.exploration?.completedNodes ?? []);
+  const isCorePeripheryMap =
+    mapId === 'xii_m18_myriad_emperor_bastion' || mapId === 'xii_m19_dark_stone_palaces';
+  const verifiedL1Suppression =
+    isCorePeripheryMap &&
+    completedNodesSet.has('node_v12_m18_legion_orders_audit') &&
+    completedNodesSet.has('node_v12_m18_perimeter_seal_telemetry') &&
+    completedNodesSet.has('node_v12_m19_palaces_survey') &&
+    completedNodesSet.has('node_v12_m19_palace_anomaly_array');
+  const envMult = (map.v12CorruptionEnvMult ?? 1.0) * (verifiedL1Suppression ? 0.75 : 1.0);
   const rawDelta = (elapsedSec / 60) * ratePerMin * (1 - resist) * envMult;
   const start = sanitizeV12CorruptionValue(state.volume12.v12Corruption);
 
@@ -6522,8 +6923,20 @@ export function resolveVolume12Ending(
   return { ok: true, ending: 'seal_darkness', message: msg };
 }
 
-export function syncVolume12Progress(state: GameState, now?: number): void {
-  const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
+export function syncVolume12Progress(
+  state: GameState,
+  nowOrOptions?: number | { now?: number; settledVia?: 'online' | 'offline' }
+): void {
+  const effectiveNow =
+    typeof nowOrOptions === 'number'
+      ? nowOrOptions
+      : nowOrOptions?.now !== undefined
+        ? nowOrOptions.now
+        : getDeterministicStateNow(state);
+  const settledVia: 'online' | 'offline' =
+    typeof nowOrOptions === 'object' && nowOrOptions?.settledVia === 'offline'
+      ? 'offline'
+      : 'online';
   const norm = ensureV12BadEndingAuthorityNormalized(state, effectiveNow);
   if (norm.isGlobalReadOnly) {
     return;
@@ -6592,6 +7005,22 @@ export function syncVolume12Progress(state: GameState, now?: number): void {
       recordV12DaoTraceSource(state, 'dao_ch3_complete');
     }
   }
+  const solvedPuzzleIds = state.exploration?.puzzles
+    ? Object.entries(state.exploration.puzzles)
+        .filter(([, rec]) => Boolean(rec?.solved))
+        .map(([pId]) => pId)
+    : [];
+  const batch4CVerified = resolveVerifiedBatch4CCoreAndNetherworld({
+    completedNodes,
+    solvedPuzzleIds,
+    defeatedBosses: state.defeatedBosses ?? [],
+    plotFlags: flags,
+    existingCoreProgression: v12.coreProgression,
+    now: effectiveNow,
+    defaultSettledVia: settledVia,
+  });
+  v12.coreProgression = batch4CVerified.coreProgression;
+  v12.netherworldDarkLine = batch4CVerified.netherworldDarkLine;
   syncV12ResearchDualSource(state);
   reconcileV12AuthorityProgress(state, effectiveNow);
 
@@ -7473,6 +7902,31 @@ export function settleV12ExplorationRewards(
       }
     }
   }
+  const priorEvIds = new Set(state.volume12.coreProgression?.evidenceIds ?? []);
+  const solvedPuzzleIds = state.exploration?.puzzles
+    ? Object.entries(state.exploration.puzzles)
+        .filter(([, rec]) => Boolean(rec?.solved))
+        .map(([pId]) => pId)
+    : [];
+  const nextBatch4C = resolveVerifiedBatch4CCoreAndNetherworld({
+    completedNodes: state.exploration?.completedNodes ?? [],
+    solvedPuzzleIds,
+    defeatedBosses: state.defeatedBosses ?? [],
+    plotFlags: state.lore?.plotFlags ?? [],
+    existingCoreProgression: state.volume12.coreProgression,
+    now: effectiveNow,
+    defaultSettledVia: 'online',
+  });
+  state.volume12.coreProgression = nextBatch4C.coreProgression;
+  state.volume12.netherworldDarkLine = nextBatch4C.netherworldDarkLine;
+  for (const rec of nextBatch4C.coreProgression.evidenceRecords) {
+    if (!priorEvIds.has(rec.id)) {
+      const spec = VOLUME12_CORE_EVIDENCE_SPEC_MAP[rec.id];
+      if (spec) {
+        parts.push(`研究实证归档【${spec.title}】`);
+      }
+    }
+  }
   tryAdvanceV12AuthorityStep(state, effectiveNow);
   return parts;
 }
@@ -7546,5 +8000,130 @@ function settleV12BossVictoryRewards(
       }
     }
   }
+  const solvedPuzzleIds = state.exploration?.puzzles
+    ? Object.entries(state.exploration.puzzles)
+        .filter(([, rec]) => Boolean(rec?.solved))
+        .map(([pId]) => pId)
+    : [];
+  const nextBatch4C = resolveVerifiedBatch4CCoreAndNetherworld({
+    completedNodes: state.exploration?.completedNodes ?? [],
+    solvedPuzzleIds,
+    defeatedBosses: state.defeatedBosses ?? [],
+    plotFlags: state.lore?.plotFlags ?? [],
+    existingCoreProgression: state.volume12.coreProgression,
+    now: effectiveNow,
+    defaultSettledVia: 'online',
+  });
+  state.volume12.coreProgression = nextBatch4C.coreProgression;
+  state.volume12.netherworldDarkLine = nextBatch4C.netherworldDarkLine;
   tryAdvanceV12AuthorityStep(state, effectiveNow);
+}
+
+export interface V12CoreAndNetherworldOverview {
+  layers: {
+    id: Volume12CoreDepthLayerConfig['id'];
+    order: 1 | 2 | 3;
+    title: string;
+    requiredAuthority: Volume12AuthorityLevel;
+    unlocked: boolean;
+    completed: boolean;
+    mechanicRule: string;
+    advancesGoalSummary: string;
+    nodeStatuses: { id: string; title: string; completed: boolean }[];
+  }[];
+  netherworld: {
+    entered: boolean;
+    stage: Volume12NetherworldStage;
+    completedStages: Volume12NetherworldStage[];
+    archiveDecoded: boolean;
+    sovereignDefeated: boolean;
+    coreReturnVerified: boolean;
+    evidenceSummary: string;
+    stageStatuses: {
+      stage: Exclude<Volume12NetherworldStage, 'unstarted'>;
+      title: string;
+      mapId: string;
+      minAuthority: Volume12AuthorityLevel;
+      done: boolean;
+      unlocked: boolean;
+    }[];
+  };
+  coreProgression: NonNullable<Volume12State['coreProgression']>;
+}
+
+export function getV12CoreAndNetherworldOverview(state: GameState): V12CoreAndNetherworldOverview {
+  const effectiveNow = getDeterministicStateNow(state);
+  const completedNodes = state.exploration?.completedNodes ?? [];
+  const solvedPuzzleIds = state.exploration?.puzzles
+    ? Object.entries(state.exploration.puzzles)
+        .filter(([, rec]) => Boolean(rec?.solved))
+        .map(([pId]) => pId)
+    : [];
+  const verified = resolveVerifiedBatch4CCoreAndNetherworld({
+    completedNodes,
+    solvedPuzzleIds,
+    defeatedBosses: state.defeatedBosses ?? [],
+    plotFlags: state.lore?.plotFlags ?? [],
+    existingCoreProgression: state.volume12?.coreProgression,
+    now: effectiveNow,
+    defaultSettledVia: 'online',
+  });
+  const verifiedMaxAuth =
+    isModEnabled(state, 'perfect_zhetian') && state.realmIndex >= 29 && state.volume12?.enteredAt
+      ? computeVerifiedV12MaxAuthorityLevel(extractV12AuthorityEvidenceFromState(state), true)
+      : 'P0';
+  const curAuth = normalizeV12AuthorityLevel(state.volume12?.authorityLevel);
+  const effectiveAuth =
+    getV12AuthorityOrder(curAuth) > getV12AuthorityOrder(verifiedMaxAuth) ? verifiedMaxAuth : curAuth;
+
+  const layers = VOLUME12_CORE_DEPTH_LAYERS.map((layer) => {
+    const authOk =
+      Boolean(state.volume12?.enteredAt) &&
+      isV12AuthorityAtLeast(effectiveAuth, layer.requiredAuthority);
+    const completed =
+      layer.id === 'layer1_periphery'
+        ? verified.coreProgression.layer1Completed
+        : layer.id === 'layer2_deep'
+          ? verified.coreProgression.layer2Completed
+          : verified.coreProgression.layer3Completed;
+    const nodeStatuses = layer.requiredNodeIds.map((nid) => {
+      const def = VOLUME12_NODES.find((n) => n.id === nid);
+      return {
+        id: nid,
+        title: def?.title ?? nid,
+        completed: completedNodes.includes(nid),
+      };
+    });
+    return {
+      id: layer.id,
+      order: layer.order,
+      title: layer.title,
+      requiredAuthority: layer.requiredAuthority,
+      unlocked: authOk,
+      completed,
+      mechanicRule: layer.mechanicRule,
+      advancesGoalSummary: layer.advancesGoalSummary,
+      nodeStatuses,
+    };
+  });
+
+  const stageStatuses = VOLUME12_NETHERWORLD_STAGE_SPECS.map((sp) => ({
+    stage: sp.stage,
+    title: sp.title,
+    mapId: sp.mapId,
+    minAuthority: sp.minAuthority,
+    done: verified.netherworldDarkLine.completedStages.includes(sp.stage),
+    unlocked:
+      Boolean(state.volume12?.enteredAt) &&
+      isV12AuthorityAtLeast(effectiveAuth, sp.minAuthority),
+  }));
+
+  return {
+    layers,
+    netherworld: {
+      ...verified.netherworldDarkLine,
+      stageStatuses,
+    },
+    coreProgression: verified.coreProgression,
+  };
 }

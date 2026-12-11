@@ -14,8 +14,10 @@ import {
   TechniqueDefinition,
   Volume12AuthorityLevel,
   Volume12BossCategory,
+  Volume12CoreLayerId,
   Volume12EndingType,
   Volume12JidaoSubStage,
+  Volume12NetherworldStage,
   Volume12R29InternalTier,
   Volume12R29PhaseCategory,
   Volume12R29StageId,
@@ -4265,6 +4267,49 @@ function makeV12SurveyNode(
   };
 }
 
+function makeV12CoreDepthNode(
+  id: string,
+  mapId: string,
+  title: string,
+  summary: string,
+  narrative: string,
+  opts: {
+    category?: 'main' | 'side' | 'hidden';
+    requiredAuthority: Volume12AuthorityLevel;
+    observationDurationSec: number;
+    plotFlags?: string[];
+    requiredNodes?: string[];
+    requiredFlags?: string[];
+    requiredDefeatedBossId?: string;
+    requiredQuestsClaimed?: string[];
+  }
+): ExplorationNodeDefinition {
+  return {
+    id,
+    mapId,
+    title,
+    category: opts.category ?? 'main',
+    actionType: 'timed_observation',
+    observationDurationSec: opts.observationDurationSec,
+    requiredNodes: opts.requiredNodes,
+    requiredFlags: opts.requiredFlags,
+    requiredDefeatedBossId: opts.requiredDefeatedBossId,
+    requiredQuestsClaimed: opts.requiredQuestsClaimed,
+    requiredAuthority: opts.requiredAuthority,
+    // Runtime stat snapshot remains 0 via skipV12StatSnapshotBonus; 0.01 metadata preserves XI.17 V12-node schema invariant.
+    skipV12StatSnapshotBonus: true,
+    summary,
+    narrative,
+    rewards: {
+      copper: 0,
+      cultivationXp: 0,
+      randomStatBonusPct: 0.01,
+      plotFlags: opts.plotFlags,
+    },
+    modId: MOD_ID,
+  };
+}
+
 export const VOLUME12_NODES: ExplorationNodeDefinition[] = [
   // Channel 1: Soul River (XII-01 ~ XII-03)
   makeV12SurveyNode(
@@ -4445,6 +4490,19 @@ export const VOLUME12_NODES: ExplorationNodeDefinition[] = [
     '军团力量的隐形支撑果然源自高原深处那股无形意志。',
     { plotFlags: ['flag_v12_m18_legion_audited'] }
   ),
+  makeV12CoreDepthNode(
+    'node_v12_m18_perimeter_seal_telemetry',
+    'xii_m18_myriad_emperor_bastion',
+    '核心外围 · 封锁阵网遥测校准',
+    '测绘万帝镇守城外围压制阵纹与侵蚀折减回路，构建第一层核心外围抑蚀阵列。',
+    '封锁阵网的拓扑脉络被成功剥离，高原核心外围环境侵蚀增压得到有效遏制，并指向黑暗石殿内的异常标定节点。',
+    {
+      requiredAuthority: 'P5',
+      observationDurationSec: 15,
+      requiredNodes: ['node_v12_m18_legion_orders_audit'],
+      plotFlags: ['flag_v12_core_l1_seal_mapped'],
+    }
+  ),
   makeV12SurveyNode(
     'node_v12_m19_palaces_survey',
     'xii_m19_dark_stone_palaces',
@@ -4452,6 +4510,19 @@ export const VOLUME12_NODES: ExplorationNodeDefinition[] = [
     '记下十座黑暗石殿各自的护卫体系与本源流向。',
     '十殿分别连接高阳至夔荒十位始祖的古棺位置。',
     { plotFlags: ['flag_v12_m19_palaces_mapped'] }
+  ),
+  makeV12CoreDepthNode(
+    'node_v12_m19_palace_anomaly_array',
+    'xii_m19_dark_stone_palaces',
+    '核心外围 · 石殿异常规则矢谱标定',
+    '结合石殿护卫体系与要塞封锁阵网，完成高原核心外围异常规则双点印证。',
+    '核心外围第一层探查闭环！十座石殿的异化波谱与外围封锁线合一，正式开启通往高原核心深层（XII-20/21）与古地府归流印证的前路。',
+    {
+      requiredAuthority: 'P5',
+      observationDurationSec: 18,
+      requiredNodes: ['node_v12_m19_palaces_survey', 'node_v12_m18_perimeter_seal_telemetry'],
+      plotFlags: ['flag_v12_core_l1_anomaly_calibrated'],
+    }
   ),
   makeV12SurveyNode(
     'node_v12_m20_revival_circuit_study',
@@ -4466,8 +4537,39 @@ export const VOLUME12_NODES: ExplorationNodeDefinition[] = [
     'xii_m21_plateau_consciousness_abyss',
     '测绘高原朦胧意识波谱',
     '系统分析高原深渊聚合意识对祭坛修复和始祖复活的干预规律。',
-    '完成【高原意识研究】与【原初物质本源研究】，第七篇黑暗祭坛的通路彻底敞开！',
+    '高原深渊意识频谱记录完成，尚需与古地府 XII-H04 轮回实证交叉互证方能定位核心断脉！',
     { plotFlags: ['flag_v12_plateau_consciousness_studied', 'flag_v12_altar_nodes_located'] }
+  ),
+  makeV12CoreDepthNode(
+    'node_v12_m21_deep_vein_cross_verify',
+    'xii_m21_plateau_consciousness_abyss',
+    '核心深层 · 回流与沉渊双极互证',
+    '将沉眠之庭复活回路、意识深渊波谱与古地府 XII-H04 归流铁证交叉核验，确认核心断脉所在。',
+    '三条核心线索终于在同一坐标重合！原初回路、高原意识与古地府暗渠实为同源共震，核心断脉区域（第三层）测绘权限随之明晰。',
+    {
+      requiredAuthority: 'P6',
+      observationDurationSec: 20,
+      requiredNodes: [
+        'node_v12_m20_revival_circuit_study',
+        'node_v12_m21_consciousness_spectrum',
+      ],
+      requiredFlags: ['flag_v12_netherworld_returned_to_core'],
+      plotFlags: ['flag_v12_core_l2_cross_verified'],
+    }
+  ),
+  makeV12CoreDepthNode(
+    'node_v12_m21_severed_vein_topology',
+    'xii_m21_plateau_consciousness_abyss',
+    '核心断脉区域 · 断脉坐标与封锁枢纽测绘',
+    '以 P7 权能深入高原核心断脉区域，完整记录核心网络结构、断脉节点与外围封锁枢机（止步于破网前夕，不提前惊动终极祭坛）。',
+    '断脉枢纽的完整结构图已铭刻于核心研究档案，后续高阶突破与祭坛外围通行再无阻塞；然终极破源仍待聚齐先贤印记与十祖试炼。',
+    {
+      requiredAuthority: 'P7',
+      observationDurationSec: 25,
+      requiredNodes: ['node_v12_m21_deep_vein_cross_verify'],
+      requiredFlags: ['flag_v12_core_l2_cross_verified', 'flag_v12_netherworld_returned_to_core'],
+      plotFlags: ['flag_v12_core_l3_severed_vein_mapped'],
+    }
   ),
 
   // Chapter 7: Dark Altar (XII-22 ~ XII-24)
@@ -4532,6 +4634,28 @@ export const VOLUME12_NODES: ExplorationNodeDefinition[] = [
       actionType: 'puzzle_trial',
       puzzleId: 'puz_v12_netherworld_archive_decode',
       plotFlags: ['flag_v12_netherworld_chain_complete'],
+    }
+  ),
+  makeV12CoreDepthNode(
+    'node_v12_h04_netherworld_core_conduit',
+    'xii_h04_samsara_source_chamber',
+    '古地府暗线归流 · 轮回残账并入核心脉图',
+    '将 H01–H04 全链实证与轮回镇魂帝遗留密钥并入高原核心研究档案，反哺第六篇核心深层推演。',
+    '古地府历经数个纪元建立的尸骸回流账册，竟与高原核心石殿下的原初脉管首尾相衔；暗线铁证正式回归主线，成为解锁 P7 断脉区域的关键凭证！',
+    {
+      category: 'side',
+      requiredAuthority: 'P6',
+      observationDurationSec: 20,
+      requiredNodes: [
+        'node_v12_h01_gate_survey',
+        'node_v12_h02_legion_roster',
+        'node_v12_h03_transport_pipeline',
+        'node_v12_h04_decode_revival_proof',
+        'node_v12_m19_palace_anomaly_array',
+      ],
+      requiredDefeatedBossId: 'v12_boss_netherworld_sovereign',
+      requiredFlags: ['flag_v12_netherworld_evidence_verified'],
+      plotFlags: ['flag_v12_netherworld_returned_to_core'],
     }
   ),
 ];
@@ -4955,6 +5079,26 @@ export const VOLUME12_QUESTS: QuestDefinition[] = [
       plotFlags: ['flag_v12_ch6_core_complete'],
     },
   },
+  {
+    id: 'q_v12_ch6_05_severed_vein_survey',
+    title: '高原核心 · 断脉坐标与封锁枢纽定标',
+    type: 'main',
+    chapter: 6,
+    modId: MOD_ID,
+    giverNpcId: 'npc_v12_plateau_envoy',
+    prereqQuestId: 'q_v12_ch6_04_consciousness_abyss',
+    prereqQuestIds: ['q_v12_ch6_04_consciousness_abyss', 'q_v12_h04_core_return'],
+    requiredMapId: 'xii_m21_plateau_consciousness_abyss',
+    requiredPlotFlags: ['flag_v12_core_l2_cross_verified', 'flag_v12_netherworld_returned_to_core'],
+    description: '于 P7 权能下进入高原核心第三层断脉区域，完整测绘断脉结构枢纽并归档核心研究（不提前惊动终极祭坛与 P8 印记会盟）。',
+    objectives: [
+      { type: 'explore', targetId: 'node_v12_m21_severed_vein_topology', targetName: '完成核心断脉坐标测绘', required: 1 },
+    ],
+    rewards: {
+      copper: 0,
+      plotFlags: ['flag_v12_core_l3_survey_archived'],
+    },
+  },
 
   // Ch7 Dark Altar Endgame (XII-22 ~ XII-24)
   {
@@ -5085,6 +5229,24 @@ export const VOLUME12_QUESTS: QuestDefinition[] = [
       copper: 15000000,
       items: [{ itemId: 'item_v12_netherworld_broken_seal', count: 1 }],
       plotFlags: ['flag_v12_netherworld_evidence_found'],
+    },
+  },
+  {
+    id: 'q_v12_h04_core_return',
+    title: '古地府暗线归流 · 轮回铁证并入核心',
+    type: 'side',
+    modId: MOD_ID,
+    giverNpcId: 'npc_v12_netherworld_scribe',
+    prereqQuestId: 'q_v12_h04_samsara_source',
+    requiredMapId: 'xii_h04_samsara_source_chamber',
+    requiredPlotFlags: ['flag_v12_netherworld_evidence_verified', 'flag_v12_core_l1_anomaly_calibrated'],
+    description: '将古地府 H01–H04 全线档案与轮回源室实证并入高原核心脉图，使暗线成果正式汇入第六篇 P6→P7 主线推演。',
+    objectives: [
+      { type: 'explore', targetId: 'node_v12_h04_netherworld_core_conduit', targetName: '轮回残账并入核心脉图', required: 1 },
+    ],
+    rewards: {
+      copper: 0,
+      plotFlags: ['flag_v12_netherworld_core_quest_returned'],
     },
   },
 ];
@@ -5655,29 +5817,30 @@ export const VOLUME12_AUTHORITY_SPECS: Readonly<Record<Volume12AuthorityLevel, V
     order: 6,
     code: 'P6',
     title: '复活机制解析权能',
-    summary: '攻破核心古殿首领后授予，准入始祖沉眠庭与高原意识深渊并突破至半步祭道七重。',
+    summary: '完成核心外围双层测绘并攻破核心古殿首领后授予，准入核心深层（XII-20/21）与古地府归流互证。',
     grantedCapabilities: [
-      '通行与探索高原核心深段（XII-20~21）以解析复活回路与高原意识频谱',
+      '通行与探索高原核心深层（XII-20~21）以解析复活回路与高原意识频谱',
+      '执行古地府暗线归流并入核心脉图（XII-H04）与核心双极互证',
       '执行 R29 内部突破：【半步祭道七重】',
     ],
     prerequisiteLevel: 'P5',
-    evidenceSummary: '完成 XII-18/19 核心探查节点、击败核心古殿首领，且道痕感悟 ≥ 90。',
-    denialReason: '权限不足（需 P6 复活机制解析权能）：须完成核心外殿节点探查、击败核心古殿之主且道痕 ≥ 90。',
+    evidenceSummary: '完成 XII-18/19 核心外围全节点（含封锁阵网遥测与石殿矢谱标定）、击败核心古殿首领、主线 CH6 前段通关，且道痕感悟 ≥ 90。',
+    denialReason: '权限不足（需 P6 复活机制解析权能）：须完成核心外围全探查闭环、击败核心古殿之主且道痕 ≥ 90。',
   },
   P7: {
     level: 'P7',
     order: 7,
     code: 'P7',
-    title: '高原意识谱测与祭坛外围权能',
-    summary: '测绘意识频谱并破译复活机制后授予，解锁三条深阶研究合成动作与黑暗祭坛外围通行。',
+    title: '核心断脉认知与祭坛外围权能',
+    summary: '核心深层探索与古地府 XII-H04 暗线双极互证后授予，开放核心第三层断脉区域与祭坛外围通行（绝不提前破网或授予 P8）。',
     grantedCapabilities: [
+      '深入高原核心第三层【核心断脉区域】完成断脉坐标与封锁枢纽测绘',
       '执行三路线高阶研究合成动作（原初深阶/复活终裁/高原意识终阶合成）',
-      '通行与探索黑暗祭坛外围（XII-22）并迎战祭坛护法安澜',
-      '执行 R29 内部突破：【半步祭道八重】',
+      '通行与探索黑暗祭坛外围（XII-22）并迎战祭坛护法安澜；执行【半步祭道八重】突破',
     ],
     prerequisiteLevel: 'P6',
-    evidenceSummary: '完成 XII-20/21 核心节点与第六篇主线、高原意识研究 ≥ 75%，且道痕感悟 ≥ 103。',
-    denialReason: '权限不足（需 P7 祭坛外围权能）：须完成核心深段（XII-20/21）测绘、意识研究 ≥ 75% 且道痕 ≥ 103。',
+    evidenceSummary: '完成 XII-20/21 核心深层及双极互证、古地府 H01–H04 破译并归流核心（击败轮回镇魂帝）、第六篇主线通关、意识 ≥ 75%、原初 ≥ 20%、复活 ≥ 60% 且道痕 ≥ 103。',
+    denialReason: '权限不足（需 P7 核心断脉与祭坛外围权能）：须完成核心深层互证与古地府 XII-H04 暗线归流实证、第六篇主线及研究门槛且道痕 ≥ 103。',
   },
   P8: {
     level: 'P8',
@@ -5754,6 +5917,201 @@ export const VOLUME12_MAP_MIN_AUTHORITY: Readonly<Record<string, Volume12Authori
   xii_m23_ten_ancestor_oblivion_hall: 'P8',
   xii_m24_primordial_ultimate_altar: 'P9',
 } as const;
+
+/** Batch4-C: 精细到节点级的高原核心与古地府归流权限覆盖（优先于地图默认权能） */
+export const VOLUME12_NODE_MIN_AUTHORITY: Readonly<Record<string, Volume12AuthorityLevel>> = {
+  node_v12_m18_perimeter_seal_telemetry: 'P5',
+  node_v12_m19_palace_anomaly_array: 'P5',
+  node_v12_h04_netherworld_core_conduit: 'P6',
+  node_v12_m21_deep_vein_cross_verify: 'P6',
+  node_v12_m21_severed_vein_topology: 'P7',
+} as const;
+
+/** Batch4-C: 任务级权限覆盖（确保核心断脉任务严格要求 P7、古地府归流严格要求 P6） */
+export const VOLUME12_QUEST_MIN_AUTHORITY: Readonly<Record<string, Volume12AuthorityLevel>> = {
+  q_v12_h04_core_return: 'P6',
+  q_v12_ch6_05_severed_vein_survey: 'P7',
+} as const;
+
+export interface Volume12CoreEvidenceSpec {
+  id: string;
+  layer: Volume12CoreLayerId | 'netherworld_h04';
+  title: string;
+  sourceType: 'node' | 'quest' | 'puzzle' | 'boss';
+  sourceId: string;
+  linkedTrack: Volume12ResearchTrackKey;
+  researchPctDelta: 0;
+  summary: string;
+}
+
+/** Batch4-C: 一次性核心与古地府研究证据注册表（仅产出认知/剧情证据，绝不绕过研究百分比账本） */
+export const VOLUME12_CORE_EVIDENCE_SPECS: readonly Volume12CoreEvidenceSpec[] = [
+  {
+    id: 'ev_core_l1_seal_matrix',
+    layer: 'layer1_periphery',
+    title: '核心外围 · 封锁阵网拓扑实证',
+    sourceType: 'node',
+    sourceId: 'node_v12_m18_perimeter_seal_telemetry',
+    linkedTrack: 'consciousness',
+    researchPctDelta: 0,
+    summary: '测绘万帝镇守城封锁纹路并构建外围抑蚀阵列（核心外围环境侵蚀率折减 25%）。',
+  },
+  {
+    id: 'ev_core_l1_anomaly_vector',
+    layer: 'layer1_periphery',
+    title: '核心外围 · 石殿异常规则矢谱实证',
+    sourceType: 'node',
+    sourceId: 'node_v12_m19_palace_anomaly_array',
+    linkedTrack: 'primordial',
+    researchPctDelta: 0,
+    summary: '完成十座黑暗石殿异常规则与核心外围封锁线的双点校准，开启核心深层与古地府归流入口。',
+  },
+  {
+    id: 'ev_netherworld_h04_revival_origin',
+    layer: 'netherworld_h04',
+    title: '古地府暗线 · 轮回源室复生档案实证',
+    sourceType: 'node',
+    sourceId: 'node_v12_h04_decode_revival_proof',
+    linkedTrack: 'revival',
+    researchPctDelta: 0,
+    summary: '破译古地府轮回源室档案并镇压轮回镇魂帝，坐实尸骸暗渠与原初复生回路的历史联系。',
+  },
+  {
+    id: 'ev_netherworld_core_return_sync',
+    layer: 'netherworld_h04',
+    title: '古地府暗线归流 · 轮回核心并网凭证',
+    sourceType: 'node',
+    sourceId: 'node_v12_h04_netherworld_core_conduit',
+    linkedTrack: 'revival',
+    researchPctDelta: 0,
+    summary: '将古地府 H01–H04 实证反哺汇入第六篇核心脉图，使暗线成果可被主线与 P7 门控正式读取。',
+  },
+  {
+    id: 'ev_core_l2_deep_cross_verify',
+    layer: 'layer2_deep',
+    title: '核心深层 · 回流与沉渊双极互证实证',
+    sourceType: 'node',
+    sourceId: 'node_v12_m21_deep_vein_cross_verify',
+    linkedTrack: 'consciousness',
+    researchPctDelta: 0,
+    summary: '将始祖复活回路、意识深渊波谱与古地府归流实证三向互证，锁定核心断脉坐标。',
+  },
+  {
+    id: 'ev_core_l3_severed_vein_map',
+    layer: 'layer3_severed_vein',
+    title: '核心断脉 · 核心断脉结构与封锁枢机图谱',
+    sourceType: 'node',
+    sourceId: 'node_v12_m21_severed_vein_topology',
+    linkedTrack: 'primordial',
+    researchPctDelta: 0,
+    summary: '于 P7 阶段完成核心断脉结构测绘与关键认知归档（严守边界，不破坏核心网络且不提前授 P8）。',
+  },
+] as const;
+
+export const VOLUME12_CORE_EVIDENCE_SPEC_MAP: Readonly<Record<string, Volume12CoreEvidenceSpec>> =
+  Object.fromEntries(VOLUME12_CORE_EVIDENCE_SPECS.map((spec) => [spec.id, spec]));
+
+export interface Volume12CoreDepthLayerConfig {
+  id: Volume12CoreLayerId;
+  order: 1 | 2 | 3;
+  title: string;
+  requiredAuthority: Volume12AuthorityLevel;
+  mapIds: readonly string[];
+  requiredNodeIds: readonly string[];
+  requiredEvidenceIds: readonly string[];
+  mechanicRule: string;
+  advancesGoalSummary: string;
+}
+
+/** Batch4-C: 高原核心三层探索结构定义（核心外围 P5 -> 核心深层 P6 -> 核心断脉区域 P7） */
+export const VOLUME12_CORE_DEPTH_LAYERS: readonly Volume12CoreDepthLayerConfig[] = [
+  {
+    id: 'layer1_periphery',
+    order: 1,
+    title: '第一层 · 核心外围（P5）',
+    requiredAuthority: 'P5',
+    mapIds: ['xii_m18_myriad_emperor_bastion', 'xii_m19_dark_stone_palaces'],
+    requiredNodeIds: [
+      'node_v12_m18_legion_orders_audit',
+      'node_v12_m18_perimeter_seal_telemetry',
+      'node_v12_m19_palaces_survey',
+      'node_v12_m19_palace_anomaly_array',
+    ],
+    requiredEvidenceIds: ['ev_core_l1_seal_matrix', 'ev_core_l1_anomaly_vector'],
+    mechanicRule: '封锁遥测校准：完成外围遥测与石殿矢谱标定后激活外围抑蚀阵列（核心外围环境侵蚀率折减 25%）。',
+    advancesGoalSummary: '形成进入核心深层（P6）及启动古地府归流印证的必要结构前置。',
+  },
+  {
+    id: 'layer2_deep',
+    order: 2,
+    title: '第二层 · 核心深层（P6）',
+    requiredAuthority: 'P6',
+    mapIds: ['xii_m20_ancestor_slumber_court', 'xii_m21_plateau_consciousness_abyss'],
+    requiredNodeIds: [
+      'node_v12_m20_revival_circuit_study',
+      'node_v12_m21_consciousness_spectrum',
+      'node_v12_m21_deep_vein_cross_verify',
+    ],
+    requiredEvidenceIds: ['ev_netherworld_core_return_sync', 'ev_core_l2_deep_cross_verify'],
+    mechanicRule: '双极多线互证：必须联合复活回路、高原意识波谱与古地府 XII-H04 归流证据交叉验真。',
+    advancesGoalSummary: '形成进入核心断脉区域（P7）的闭环依据，推动 P6→P7 权威晋升。',
+  },
+  {
+    id: 'layer3_severed_vein',
+    order: 3,
+    title: '第三层 · 核心断脉区域（P7）',
+    requiredAuthority: 'P7',
+    mapIds: ['xii_m21_plateau_consciousness_abyss'],
+    requiredNodeIds: ['node_v12_m21_severed_vein_topology'],
+    requiredEvidenceIds: ['ev_core_l3_severed_vein_map'],
+    mechanicRule: '断脉拓扑认知：严格限定于 P7 权能下测绘断脉节点与封锁机制，不破坏核心网络且绝不提前授予 P8。',
+    advancesGoalSummary: '圆满收束 Batch4-C 核心认知成果，为后续高阶进程保留结构接口。',
+  },
+] as const;
+
+export const VOLUME12_NETHERWORLD_STAGE_SPECS: readonly {
+  stage: Exclude<Volume12NetherworldStage, 'unstarted'>;
+  title: string;
+  mapId: string;
+  minAuthority: Volume12AuthorityLevel;
+  description: string;
+}[] = [
+  {
+    stage: 'h01_gate_breached',
+    title: '阶段一 · 幽冥古门异常勘破',
+    mapId: 'xii_h01_netherworld_ancient_gate',
+    minAuthority: 'P1',
+    description: '由主线分岔踏入古地府幽门，勘察大祭隐秘副道与复生潮痕。',
+  },
+  {
+    stage: 'h02_roster_audited',
+    title: '阶段二 · 亡者天城兵册校核',
+    mapId: 'xii_h02_dead_heavenly_city',
+    minAuthority: 'P1',
+    description: '查明历代诡异军团跨界调度名册，还原古地府在黑暗大祭中的军需枢纽角色。',
+  },
+  {
+    stage: 'h03_pipeline_traced',
+    title: '阶段三 · 尸骸转运暗渠溯源',
+    mapId: 'xii_h03_corpse_transport_passage',
+    minAuthority: 'P1',
+    description: '追踪战死强敌尸骸如何顺暗渠回流至高原重塑，印证原初供能管线。',
+  },
+  {
+    stage: 'h04_archive_decoded',
+    title: '阶段四 · 轮回源室破译与镇魂帝镇压',
+    mapId: 'xii_h04_samsara_source_chamber',
+    minAuthority: 'P5',
+    description: '完成轮回源室节点、破译古地府档案谜题并击败古地府·轮回镇魂帝。',
+  },
+  {
+    stage: 'returned_to_core',
+    title: '阶段五 · 暗线归流反哺高原核心主线',
+    mapId: 'xii_h04_samsara_source_chamber',
+    minAuthority: 'P6',
+    description: '将古地府实证并入高原核心脉图，形成 P6→P7 主线判定的独立核心证据（暗线单独不授 P7/P8）。',
+  },
+] as const;
 
 /** R29 内部 14 个突破跃迁节点最低权限等级 */
 export const VOLUME12_R29_BREAKTHROUGH_MIN_AUTHORITY: Readonly<Record<string, Volume12AuthorityLevel>> = {

@@ -28,6 +28,7 @@ import {
   getEffectiveRealmDisplay,
   getV12ActiveCorruptionResistance,
   getV12AuthorityOverview,
+  getV12CoreAndNetherworldOverview,
   getV12CorruptionResistance,
   getV12PassiveRealmResistance,
   getV12ResearchActionStatus,
@@ -103,6 +104,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   const l1Count = getItemCount(state, 'mat_v12_primordial_l1_fragment');
   const l2Count = getItemCount(state, 'mat_v12_primordial_l2_sample');
   const sealCount = getItemCount(state, 'item_v12_netherworld_broken_seal');
+  const coreOverview = getV12CoreAndNetherworldOverview(state);
 
   const researchTracks = [
     {
@@ -198,8 +200,8 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
             maps: VOLUME12_FOUR_POLES_MAP_IDS,
           },
           {
-            title: '独立隐藏线 · 古地府',
-            done: Boolean(v12?.primordialResearch.netherworldEvidenceFound),
+            title: '暗线 · 古地府轮回线',
+            done: coreOverview.netherworld.coreReturnVerified,
             maps: VOLUME12_NETHERWORLD_MAP_IDS,
             isOptional: true,
           },
@@ -216,7 +218,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
                       : 'bg-[#221D18] text-[#D9A76A]'
                 }`}
               >
-                {ch.done ? '已完成' : ch.isOptional ? '独立非必选' : '进行中'}
+                {ch.done ? (ch.isOptional ? '已归流核心' : '已完成') : ch.isOptional ? 'P6→P7实证暗线' : '进行中'}
               </span>
             </div>
             <div className="space-y-1">
@@ -244,6 +246,111 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
             </div>
           </div>
         ))}
+      </div>
+
+      {/* Batch4-C: Core 3-Layer Depth Progression & Ancient Netherworld XII-H04 Dark Line */}
+      <div
+        data-testid="v12-core-depth-panel"
+        className="p-4 bg-[#151921] border border-[#C9A96E]/20 rounded-xs space-y-3"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-sm font-semibold text-[#E2C896]">
+              高原核心三层探索纵深与古地府 XII-H04 暗线归流
+            </h2>
+            <p className="text-[11px] text-[#A8A090]">
+              严格遵循 P5 外围校准 → 古地府暗线取证与 P6 深层互证 → P7 核心断脉认知（止步于 P7，不越权开放 P8+ 或祭坛破源）
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 text-[11px]">
+            <span
+              className={`px-2 py-0.5 rounded-xs border ${
+                coreOverview.coreProgression.envSuppressionActive
+                  ? 'bg-[#172821] text-[#67B996] border-[#67B996]/35'
+                  : 'bg-[#171A21] text-[#8E877B] border-[#E8E2D5]/10'
+              }`}
+            >
+              外围抑蚀阵列：{coreOverview.coreProgression.envSuppressionActive ? '已激活（核心外围侵蚀×0.75）' : '未校准'}
+            </span>
+            <span className="px-2 py-0.5 rounded-xs bg-[#191E28] text-[#D7DFEA] border border-[#E8E2D5]/10">
+              实证档案：{coreOverview.coreProgression.evidenceIds.length} / 6
+            </span>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+          {coreOverview.layers.map((layer) => (
+            <div
+              key={layer.id}
+              data-testid={`v12-core-layer-${layer.id}`}
+              className={`p-3 rounded-xs border space-y-2 ${
+                layer.completed
+                  ? 'bg-[#15201B] border-[#67B996]/35'
+                  : layer.unlocked
+                    ? 'bg-[#181C26] border-[#C9A96E]/35'
+                    : 'bg-[#12151C] border-[#E8E2D5]/10 opacity-80'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-[#F5EFE3]">{layer.title}</span>
+                <span
+                  className={`text-[10px] px-1.5 py-0.5 rounded-xs ${
+                    layer.completed
+                      ? 'bg-[#1B2B23] text-[#67B996]'
+                      : layer.unlocked
+                        ? 'bg-[#292218] text-[#E2C896]'
+                        : 'bg-[#22181A] text-[#C87E74]'
+                  }`}
+                >
+                  {layer.completed ? '已贯通' : layer.unlocked ? '可推进' : `需 ${layer.requiredAuthority}`}
+                </span>
+              </div>
+              <p className="text-[11px] text-[#A8A090] leading-relaxed">{layer.mechanicRule}</p>
+              <div className="space-y-1">
+                {layer.nodeStatuses.map((ns) => (
+                  <div
+                    key={ns.id}
+                    className="flex items-center justify-between gap-2 text-[11px] px-2 py-0.5 rounded-xs bg-[#101319]"
+                  >
+                    <span className={ns.completed ? 'text-[#DCEBE3]' : 'text-[#8E877B]'}>{ns.title}</span>
+                    <span className={ns.completed ? 'text-[#67B996]' : 'text-[#7F786C]'}>
+                      {ns.completed ? '✓' : '待探'}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="p-3 bg-[#12151E] border border-[#E8E2D5]/10 rounded-xs space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs font-semibold text-[#D7DFEA]">
+              古地府 XII-H04 暗线链（{coreOverview.netherworld.completedStages.length}/5 阶段）
+            </span>
+            <span className="text-[11px] text-[#9EB2EC]">{coreOverview.netherworld.evidenceSummary}</span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-2">
+            {coreOverview.netherworld.stageStatuses.map((st) => (
+              <div
+                key={st.stage}
+                className={`p-2 rounded-xs border text-[11px] space-y-0.5 ${
+                  st.done
+                    ? 'bg-[#15201B] border-[#67B996]/35 text-[#DCEBE3]'
+                    : st.unlocked
+                      ? 'bg-[#181C26] border-[#9EB2EC]/30 text-[#CBD4E6]'
+                      : 'bg-[#11141B] border-[#E8E2D5]/10 text-[#6A655B]'
+                }`}
+              >
+                <div className="font-semibold flex items-center justify-between gap-1">
+                  <span>{st.minAuthority}</span>
+                  <span>{st.done ? '✓' : st.unlocked ? '开放' : '锁定'}</span>
+                </div>
+                <div className="leading-snug">{st.title}</div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* R29 Internal Tiers & Independent V12 Corruption */}

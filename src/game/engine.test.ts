@@ -9167,9 +9167,36 @@ test('Stage 15 Test 193: All V1-V11 (607) + Volume 12 Exploration Nodes Complete
       state.realmIndex = 29;
       const v12 = ensureVolume12State(state);
       if (!v12.enteredAt) v12.enteredAt = 1000;
-      const reqLevel = VOLUME12_MAP_MIN_AUTHORITY[node.mapId] ?? 'P0';
+      const reqLevel = node.requiredAuthority ?? VOLUME12_MAP_MIN_AUTHORITY[node.mapId] ?? 'P0';
       if (reqLevel !== 'P0') {
         testPrepareV12AuthorityEvidenceUpTo(state, reqLevel);
+      }
+      if (node.requiredFlags?.includes('flag_v12_netherworld_returned_to_core')) {
+        for (const hNode of [
+          'node_v12_h01_gate_survey',
+          'node_v12_h02_legion_roster',
+          'node_v12_h03_transport_pipeline',
+          'node_v12_h04_decode_revival_proof',
+          'node_v12_h04_netherworld_core_conduit',
+        ]) {
+          if (!state.exploration!.completedNodes.includes(hNode)) {
+            state.exploration!.completedNodes.push(hNode);
+          }
+        }
+        state.exploration!.puzzles.puz_v12_netherworld_archive_decode = {
+          puzzleId: 'puz_v12_netherworld_archive_decode',
+          currentStage: 1,
+          hintsUnlocked: 0,
+          solved: true,
+          attempts: 1,
+          perfectClear: true,
+        };
+        if (!state.defeatedBosses.includes('v12_boss_netherworld_sovereign')) {
+          state.defeatedBosses.push('v12_boss_netherworld_sovereign');
+        }
+        if (!state.lore.plotFlags.includes('flag_v12_netherworld_evidence_verified')) {
+          state.lore.plotFlags.push('flag_v12_netherworld_evidence_verified');
+        }
       }
     }
     state.currentMapId = node.mapId;

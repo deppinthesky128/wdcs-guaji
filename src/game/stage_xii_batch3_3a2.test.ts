@@ -343,22 +343,32 @@ describe('Stage XII-BATCH3-3A2: P0-P10 Authority State Machine & Execution-Layer
     assert.equal(state.volume12?.authorityLevel, 'P5', 'Ch5 complete -> P5');
     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'half_6 at P5');
 
-    // Core m18..m19 -> P6
+    // Core m18..m19 + L1 calibration -> P6
     completeNodeLegit(state, 'node_v12_m18_legion_orders_audit');
+    completeNodeLegit(state, 'node_v12_m18_perimeter_seal_telemetry');
     completeNodeLegit(state, 'node_v12_m19_palaces_survey');
+    completeNodeLegit(state, 'node_v12_m19_palace_anomaly_array');
     testRecordV12CombatVictory(state, 'v12_boss_core_palace_emperor');
     claimQuestLegit(state, 'q_v12_ch6_02_stone_palaces');
     syncUnlockedMaps(state);
-    assert.equal(state.volume12?.authorityLevel, 'P6', 'Core m18/m19 + Core Boss -> P6');
+    assert.equal(state.volume12?.authorityLevel, 'P6', 'Core m18/m19 + L1 calibration + Core Boss -> P6');
     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'half_7 at P6');
 
-    // Core m20..m21 -> P7
+    // Netherworld H01..H04 + Core Return Conduit + Core Deep m20..m21 cross-verify -> P7
     completeNodeLegit(state, 'node_v12_m20_revival_circuit_study');
     claimQuestLegit(state, 'q_v12_ch6_03_slumber_court');
     completeNodeLegit(state, 'node_v12_m21_consciousness_spectrum');
     claimQuestLegit(state, 'q_v12_ch6_04_consciousness_abyss');
+    completeNodeLegit(state, 'node_v12_h01_gate_survey');
+    completeNodeLegit(state, 'node_v12_h02_legion_roster');
+    completeNodeLegit(state, 'node_v12_h03_transport_pipeline');
+    completeNodeLegit(state, 'node_v12_h04_decode_revival_proof');
+    testRecordV12CombatVictory(state, 'v12_boss_netherworld_sovereign');
+    claimQuestLegit(state, 'q_v12_h04_samsara_source');
+    completeNodeLegit(state, 'node_v12_h04_netherworld_core_conduit');
+    completeNodeLegit(state, 'node_v12_m21_deep_vein_cross_verify');
     syncUnlockedMaps(state);
-    assert.equal(state.volume12?.authorityLevel, 'P7', 'Core complete -> P7');
+    assert.equal(state.volume12?.authorityLevel, 'P7', 'Core Deep + XII-H04 core return -> P7');
     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'half_8 at P7');
 
     // Dark Altar Periphery XII-22 -> P8
@@ -369,13 +379,7 @@ describe('Stage XII-BATCH3-3A2: P0-P10 Authority State Machine & Execution-Layer
     assert.equal(state.volume12?.authorityLevel, 'P8', 'XII-22 complete -> P8');
     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'half_9 at P8');
 
-    // Netherworld H01..H04 + L1/L2 + 1st Ancestor -> P9
-    completeNodeLegit(state, 'node_v12_h01_gate_survey');
-    completeNodeLegit(state, 'node_v12_h02_legion_roster');
-    completeNodeLegit(state, 'node_v12_h03_transport_pipeline');
-    completeNodeLegit(state, 'node_v12_h04_decode_revival_proof');
-    testRecordV12CombatVictory(state, 'v12_boss_netherworld_sovereign');
-    claimQuestLegit(state, 'q_v12_h04_samsara_source');
+    // L1/L2 Research + 1st Ancestor -> P9
     assert.equal(advanceV12ResearchTrack(state, 'act_res_rev_seal_analysis').ok, true);
     for (let i = 0; i < 6; i += 1) assert.equal(advanceV12ResearchTrack(state, 'act_res_pri_l1_analysis').ok, true);
     for (let i = 0; i < 5; i += 1) assert.equal(advanceV12ResearchTrack(state, 'act_res_pri_l2_analysis').ok, true);
