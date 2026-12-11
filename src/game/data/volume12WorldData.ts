@@ -2064,6 +2064,125 @@ export const VOLUME12_DAO_TRACE_OVERFLOW_ITEMS: Record<string, ItemDefinition> =
   },
 };
 
+/**
+ * Batch4-D-C：第十二卷严格限定的五件关键装备（3 T2 + 2 T3，独立导出以保持历史 VOLUME12_ITEMS 19 项基线不变）。
+ * 本阶段仅定义基础属性、合法打造获取与安全穿戴，D-D 阶段再接入探索/侵蚀/战斗机制联动。
+ */
+export const VOLUME12_BATCH4_D_KEY_EQUIPMENT_ITEMS: Record<string, ItemDefinition> = {
+  eq_v12_t2_abyss_gaze_crown: {
+    id: 'eq_v12_t2_abyss_gaze_crown',
+    name: 'V12-T2·深渊洞微冠',
+    category: 'equipment',
+    slot: 'helmet',
+    rarity: 'primordial',
+    reqRealmIndex: 29,
+    v12GearResonanceTier: 2,
+    baseStats: {
+      atk: 1.3e22,
+      def: 1.25e23,
+      maxHp: 1.25e24,
+      dmgReduction: 0.24,
+      comprehension: 4200,
+    },
+    description:
+      '第十二卷二阶探索道冠（副攻 ≤20% 同阶武器）。【D-D 联动预留】穿戴且探索共鸣槽激活时，V12 探索计时加速 +8%（与影步溯源印共享 +25% 封顶）。',
+    sourceHint: '第十二卷炼器 Lv.97（需 P5 权能｜万帝黑金 + 驱雾灵木）',
+    sellPrice: 78000000,
+    stackable: false,
+    modId: MOD_ID,
+  },
+  eq_v12_t2_nether_account_ring: {
+    id: 'eq_v12_t2_nether_account_ring',
+    name: 'V12-T2·幽冥归流戒',
+    category: 'equipment',
+    slot: 'ring2',
+    rarity: 'primordial',
+    reqRealmIndex: 29,
+    v12GearResonanceTier: 2,
+    baseStats: {
+      atk: 1.5e22,
+      def: 8.5e22,
+      maxHp: 8.5e23,
+      critRate: 0.24,
+      armorPen: 0.28,
+    },
+    description:
+      '第十二卷二阶古地府秘戒（自动优先入 ring2/ring5/ring6，严禁覆盖历史关键戒）。【D-D 联动预留】古地府与核心深层环境乘区 0.92 与机制减伤 -0.05。',
+    sourceHint: '第十二卷炼器 Lv.97（需 P6 权能 + 古地府归流实证｜沉魂砂 + 葬土玄铁 + 沉星地脉金）',
+    sellPrice: 84000000,
+    stackable: false,
+    modId: MOD_ID,
+  },
+  eq_v12_t2_samsara_purify_belt: {
+    id: 'eq_v12_t2_samsara_purify_belt',
+    name: 'V12-T2·净世束心带',
+    category: 'equipment',
+    slot: 'belt',
+    rarity: 'primordial',
+    reqRealmIndex: 29,
+    v12GearResonanceTier: 2,
+    baseStats: {
+      atk: 1.1e22,
+      def: 1.35e23,
+      maxHp: 1.35e24,
+      dmgReduction: 0.28,
+      maxQi: 9.0e23,
+    },
+    description:
+      '第十二卷二阶净蚀束心腰带（副攻 ≤17% 同阶武器）。【D-D 联动预留】危险 V12 地图统一环境乘区 0.90（先乘后封底 >=0.55）及在线净蚀丹额外稳固气血。',
+    sourceHint: '第十二卷炼器 Lv.96（需 P4 权能｜驱雾灵木 + 镇魂清心草）',
+    sellPrice: 74000000,
+    stackable: false,
+    modId: MOD_ID,
+  },
+  eq_v12_t3_primal_shatter_gauntlets: {
+    id: 'eq_v12_t3_primal_shatter_gauntlets',
+    name: 'V12-T3·震源裂岳腕',
+    category: 'equipment',
+    slot: 'gloves',
+    rarity: 'primordial',
+    reqRealmIndex: 29,
+    v12GearResonanceTier: 3,
+    baseStats: {
+      atk: 9.8e22,
+      def: 5.2e23,
+      maxHp: 4.8e24,
+      critRate: 0.32,
+      armorPen: 0.36,
+      attackSpeed: 0.26,
+    },
+    description:
+      '第十二卷三阶裂岳重腕（副攻 9.8e22 严格 ≤ 同阶武器 25%）。【D-D 联动预留】穿戴且战斗槽激活时，对多阶段首领护盾态提供 offenseMult +0.06。',
+    sourceHint: '第十二卷炼器 Lv.99（需 P7 权能｜万帝黑金 + 十凶扭曲道骨）',
+    sellPrice: 260000000,
+    stackable: false,
+    modId: MOD_ID,
+  },
+  eq_v12_t3_celestial_origin_pendant: {
+    id: 'eq_v12_t3_celestial_origin_pendant',
+    name: 'V12-T3·源初共鸣珏',
+    category: 'equipment',
+    slot: 'necklace',
+    rarity: 'primordial',
+    reqRealmIndex: 29,
+    v12GearResonanceTier: 3,
+    baseStats: {
+      atk: 9.2e22,
+      def: 4.8e23,
+      maxHp: 6.2e24,
+      maxQi: 4.5e24,
+      critRate: 0.3,
+      comboRate: 0.2,
+    },
+    description:
+      '第十二卷三阶源初共鸣圣珏（副攻 ≤22% 同阶武器）。【D-D 联动预留】三槽全解锁且已装配至少两枚合法印刻时，η_mech.defenseTakenMult -0.04（不改 M_sys 与祭坛窗口）。',
+    sourceHint: '第十二卷炼器 Lv.99（需 P8 权能｜万帝黑金 + 沉星地脉金）',
+    sellPrice: 290000000,
+    stackable: false,
+    modId: MOD_ID,
+  },
+};
+
 // =========================================================================
 // 5. Volume 12 Gathering & Crafting / Array Recipes
 // =========================================================================
@@ -2287,6 +2406,111 @@ export const VOLUME12_RECIPES: CraftingRecipe[] = [
     outputQty: 1,
     modId: MOD_ID,
     requiredV12Authority: 'P5',
+  },
+];
+
+/**
+ * Batch4-D-C：五件关键装备打造配方（独立导出以保持历史 VOLUME12_RECIPES 6 项基线不变，并统一并入 CRAFTING_RECIPES）。
+ * 严禁依赖 mat_v12_dao_trace_residue 作为必需材料；幽冥归流戒严格验证 P6 + 古地府归流双条件。
+ */
+export const VOLUME12_BATCH4_D_KEY_EQUIPMENT_RECIPES: CraftingRecipe[] = [
+  {
+    id: 'craft_v12_t2_samsara_purify_belt',
+    skillId: 'artifactForging',
+    categoryLabel: '第十二卷 · 破源炼器',
+    name: '锻造 V12-T2·净世束心带',
+    description: '以驱雾灵木与镇魂清心草编织二阶净蚀束心腰带。',
+    reqLevel: 96,
+    durationSec: 8.5,
+    xpGain: 5600,
+    masteryXpGain: 220,
+    ingredients: [
+      { itemId: 'mat_v12_grey_fog_wood', count: 6 },
+      { itemId: 'herb_v12_soul_calming_grass', count: 6 },
+    ],
+    outputItemId: 'eq_v12_t2_samsara_purify_belt',
+    outputQty: 1,
+    modId: MOD_ID,
+    requiredV12Authority: 'P4',
+  },
+  {
+    id: 'craft_v12_t2_abyss_gaze_crown',
+    skillId: 'artifactForging',
+    categoryLabel: '第十二卷 · 破源炼器',
+    name: '锻造 V12-T2·深渊洞微冠',
+    description: '以万帝黑金与驱雾灵木锻铸二阶探索洞察道冠。',
+    reqLevel: 97,
+    durationSec: 9.0,
+    xpGain: 6400,
+    masteryXpGain: 250,
+    ingredients: [
+      { itemId: 'mat_v12_core_black_gold', count: 6 },
+      { itemId: 'mat_v12_grey_fog_wood', count: 8 },
+    ],
+    outputItemId: 'eq_v12_t2_abyss_gaze_crown',
+    outputQty: 1,
+    modId: MOD_ID,
+    requiredV12Authority: 'P5',
+  },
+  {
+    id: 'craft_v12_t2_nether_account_ring',
+    skillId: 'artifactForging',
+    categoryLabel: '第十二卷 · 破源炼器',
+    name: '锻造 V12-T2·幽冥归流戒',
+    description: '熔炼沉魂砂、葬土玄铁与沉星地脉金，铸就古地府归流二阶秘戒。',
+    reqLevel: 97,
+    durationSec: 9.2,
+    xpGain: 6600,
+    masteryXpGain: 260,
+    ingredients: [
+      { itemId: 'mat_v12_soul_sand', count: 8 },
+      { itemId: 'mat_v12_burial_iron', count: 6 },
+      { itemId: 'mat_v12_star_vein_gold', count: 6 },
+    ],
+    outputItemId: 'eq_v12_t2_nether_account_ring',
+    outputQty: 1,
+    modId: MOD_ID,
+    requiredV12Authority: 'P6',
+    requiredV12PlotFlags: ['flag_v12_netherworld_returned_to_core'],
+    requiredV12CoreReturnVerified: true,
+  },
+  {
+    id: 'craft_v12_t3_primal_shatter_gauntlets',
+    skillId: 'artifactForging',
+    categoryLabel: '第十二卷 · 破源炼器',
+    name: '锻造 V12-T3·震源裂岳腕',
+    description: '融汇万帝黑金与十凶扭曲道骨铸成三阶破盾重腕。',
+    reqLevel: 99,
+    durationSec: 10.0,
+    xpGain: 7800,
+    masteryXpGain: 300,
+    ingredients: [
+      { itemId: 'mat_v12_core_black_gold', count: 9 },
+      { itemId: 'mat_v12_fiend_bone_shard', count: 8 },
+    ],
+    outputItemId: 'eq_v12_t3_primal_shatter_gauntlets',
+    outputQty: 1,
+    modId: MOD_ID,
+    requiredV12Authority: 'P7',
+  },
+  {
+    id: 'craft_v12_t3_celestial_origin_pendant',
+    skillId: 'artifactForging',
+    categoryLabel: '第十二卷 · 破源炼器',
+    name: '锻造 V12-T3·源初共鸣珏',
+    description: '凝铸万帝黑金与沉星地脉金，炼成三阶共鸣圣珏。',
+    reqLevel: 99,
+    durationSec: 10.5,
+    xpGain: 8200,
+    masteryXpGain: 320,
+    ingredients: [
+      { itemId: 'mat_v12_core_black_gold', count: 10 },
+      { itemId: 'mat_v12_star_vein_gold', count: 8 },
+    ],
+    outputItemId: 'eq_v12_t3_celestial_origin_pendant',
+    outputQty: 1,
+    modId: MOD_ID,
+    requiredV12Authority: 'P8',
   },
 ];
 

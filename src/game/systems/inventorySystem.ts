@@ -344,6 +344,35 @@ export function placeCraftedEquipmentInSlot(
   return true;
 }
 
+const ALL_VALID_EQUIPMENT_SLOTS: ReadonlySet<string> = new Set([
+  ...INITIAL_15_SLOTS,
+  ...EXTRA_RING_SLOTS,
+]);
+
+export const V12_RING_AUTO_EQUIP_PRIORITY: readonly EquipmentSlot[] = [
+  'ring2',
+  'ring5',
+  'ring6',
+  'ring1',
+  'ring3',
+  'ring4',
+];
+
+export const V12_PROTECTED_RING_ITEM_IDS: readonly string[] = [
+  'eq_v11_beginningless_ring',
+  'eq_mod_bone_seal_ring',
+  'eq_mod_bone_ruler_ring',
+];
+
+export function isProtectedRingItemId(itemId: string | undefined | null): boolean {
+  return typeof itemId === 'string' && V12_PROTECTED_RING_ITEM_IDS.includes(itemId);
+}
+
+export interface EquipInventoryItemOptions {
+  targetSlot?: EquipmentSlot;
+  allowProtectedOverride?: boolean;
+}
+
 export function resolveEquipmentTargetSlot(
   state: GameState,
   itemSlot: EquipmentSlot
@@ -353,16 +382,20 @@ export function resolveEquipmentTargetSlot(
 
   const unlockedCount = getUnlockedRingCount(state.realmIndex);
   const allRingSlots: EquipmentSlot[] = ['ring1', 'ring2', ...EXTRA_RING_SLOTS];
-  const available = allRingSlots.slice(0, unlockedCount);
+  const unlockedSet = new Set<EquipmentSlot>(allRingSlots.slice(0, unlockedCount));
 
-  // Prefer empty ring slot first
-  const empty = available.find((slot) => !state.equipment[slot]);
-  return empty ?? 'ring1';
+  // Prefer empty unlocked ring slots in safe priority: ring2 -> ring5 -> ring6 -> ring1 -> ring3 -> ring4
+  // Never fall back to overwriting ring1 or any occupied ring slot.
+  const empty = V12_RING_AUTO_EQUIP_PRIORITY.find(
+    (slot) => unlockedSet.has(slot) && !state.equipment[slot]
+  );
+  return empty ?? null;
 }
 
 export function equipInventoryItem(
   state: GameState,
-  uid: string
+  uid: string,
+  options?: EquipInventoryItemOptions
 ): { ok: boolean; reason?: string; slot?: EquipmentSlot } {
   const writeGate = checkGlobalStateMutationAllowed(state, '穿戴装备');
   if (!writeGate.allowed) {
@@ -380,8 +413,58 @@ export function equipInventoryItem(
     return { ok: false, reason: '当前境界不足，尚无法驾驭此件装备。' };
   }
 
-  const targetSlot = resolveEquipmentTargetSlot(state, def.slot);
-  if (!targetSlot) return { ok: false, reason: '暂无可用装备槽位。' };
+  const isRing = def.slot.startsWith('ring');
+  let targetSlot: EquipmentSlot | null = null;
+
+  if (options?.targetSlot !== undefined) {
+    const requestedSlot = options.targetSlot;
+    if (!ALL_VALID_EQUIPMENT_SLOTS.has(requestedSlot)) {
+      return { ok: false, reason: `目标装备槽位非法：${String(requestedSlot)}。` };
+    }
+    if (isRing) {
+      if (!requestedSlot.startsWith('ring')) {
+        return { ok: false, reason: `装备类型不匹配：【${def.name}】仅可装备至戒孔，不可放入 ${requestedSlot}。` };
+      }
+      const unlockedCount = getUnlockedRingCount(state.realmIndex);
+      const allRingSlots: EquipmentSlot[] = ['ring1', 'ring2', ...EXTRA_RING_SLOTS];
+      const unlockedSet = new Set<EquipmentSlot>(allRingSlots.slice(0, unlockedCount));
+      if (!unlockedSet.has(requestedSlot)) {
+        return { ok: false, reason: `目标戒孔【${requestedSlot}】当前境界尚未解锁，无法穿戴。` };
+      }
+    } else if (requestedSlot !== def.slot) {
+      return {
+        ok: false,
+        reason: `装备类型不匹配：【${def.name}】所属槽位为 ${def.slot}，不可放入 ${requestedSlot}。`,
+      };
+    }
+
+    const existing = state.equipment[requestedSlot];
+    if (existing && isProtectedRingItemId(existing.itemId) && options.allowProtectedOverride !== true) {
+      return {
+        ok: false,
+        reason: `目标戒孔【${requestedSlot}】当前装备受保护历史关键戒指【${ITEMS[existing.itemId]?.name ?? existing.itemId}】，必须显式确认覆盖方能替换。`,
+      };
+    }
+    targetSlot = requestedSlot;
+  } else {
+    targetSlot = resolveEquipmentTargetSlot(state, def.slot);
+    if (!targetSlot) {
+      if (isRing) {
+        const unlockedCount = getUnlockedRingCount(state.realmIndex);
+        const allRingSlots: EquipmentSlot[] = ['ring1', 'ring2', ...EXTRA_RING_SLOTS];
+        const hasProtectedEquipped = allRingSlots
+          .slice(0, unlockedCount)
+          .some((rs) => isProtectedRingItemId(state.equipment[rs]?.itemId));
+        return {
+          ok: false,
+          reason: hasProtectedEquipped
+            ? '所有已解锁戒孔均已满员，自动穿戴已拦截（禁止静默覆盖已装备及受保护历史关键戒指），请先卸下或显式指定替换目标戒孔。'
+            : '所有已解锁戒孔均已满员，无法自动穿戴新戒指，请先卸下某戒孔或显式指定替换目标。',
+        };
+      }
+      return { ok: false, reason: '暂无可用装备槽位。' };
+    }
+  }
 
   state.inventory.splice(idx, 1);
   const prev = state.equipment[targetSlot];
@@ -780,14 +863,19 @@ export function autoEquipBestGear(
     }
   }
 
-  // 2. Optimize all unlocked ring slots collectively (any ring fits any unlocked ring slot)
+  // 2. Optimize mutable unlocked ring slots collectively (pinned protected rings are never silently evicted)
   const unlockedRingCount = getUnlockedRingCount(state.realmIndex);
   const allRingSlots: EquipmentSlot[] = ['ring1', 'ring2', ...EXTRA_RING_SLOTS];
   const unlockedRingSlots = allRingSlots.slice(0, unlockedRingCount);
+  const unlockedRingSet = new Set<EquipmentSlot>(unlockedRingSlots);
+
+  const mutableRingSlots = V12_RING_AUTO_EQUIP_PRIORITY.filter(
+    (slot) => unlockedRingSet.has(slot) && !isProtectedRingItemId(state.equipment[slot]?.itemId)
+  );
 
   const currentlyEquippedRings: InventoryItem[] = [];
   const equippedRingUids = new Set<string>();
-  for (const slot of unlockedRingSlots) {
+  for (const slot of mutableRingSlots) {
     const eq = state.equipment[slot];
     if (eq) {
       currentlyEquippedRings.push(eq);
@@ -806,10 +894,10 @@ export function autoEquipBestGear(
   });
 
   const ringPool = [...currentlyEquippedRings, ...eligibleBagRings];
-  if (ringPool.length > 0) {
+  if (ringPool.length > 0 && mutableRingSlots.length > 0) {
     // Score each ring cleanly against an empty ring1 slot
     const eqNoRings = { ...state.equipment };
-    for (const rs of unlockedRingSlots) {
+    for (const rs of mutableRingSlots) {
       delete eqNoRings[rs];
     }
     const baseRingState: GameState = { ...state, equipment: eqNoRings };
@@ -826,7 +914,7 @@ export function autoEquipBestGear(
         return Number(b.wasEquipped) - Number(a.wasEquipped);
       });
 
-    const chosen = scoredRings.slice(0, unlockedRingCount).map((s) => s.item);
+    const chosen = scoredRings.slice(0, mutableRingSlots.length).map((s) => s.item);
     const chosenUids = new Set(chosen.map((c) => c.uid));
 
     const hasDifference =
@@ -834,7 +922,7 @@ export function autoEquipBestGear(
       chosen.some((c) => !equippedRingUids.has(c.uid));
 
     if (hasDifference) {
-      // Return replaced rings to inventory
+      // Return replaced non-protected rings to inventory
       for (const oldRing of currentlyEquippedRings) {
         if (!chosenUids.has(oldRing.uid)) {
           state.inventory.push(oldRing);
@@ -848,9 +936,9 @@ export function autoEquipBestGear(
           changedCount += 1;
         }
       }
-      // Assign chosen rings into unlocked ring slots
-      for (let i = 0; i < unlockedRingSlots.length; i++) {
-        const slot = unlockedRingSlots[i];
+      // Assign chosen rings into mutable unlocked ring slots (protected rings remain untouched)
+      for (let i = 0; i < mutableRingSlots.length; i++) {
+        const slot = mutableRingSlots[i];
         const prevUid = state.equipment[slot]?.uid;
         if (chosen[i]) {
           state.equipment[slot] = chosen[i];

@@ -12,7 +12,11 @@ import { VOLUME8_ITEMS } from './immortalDomainWorldData';
 import { VOLUME9_ITEMS } from './seaOfRealmsWorldData';
 import { VOLUME10_ITEMS } from './ultimateAncientLandWorldData';
 import { VOLUME11_ITEMS } from './aboveHeavensWorldData';
-import { VOLUME12_ITEMS, VOLUME12_DAO_TRACE_OVERFLOW_ITEMS } from './volume12WorldData';
+import {
+  VOLUME12_BATCH4_D_KEY_EQUIPMENT_ITEMS,
+  VOLUME12_DAO_TRACE_OVERFLOW_ITEMS,
+  VOLUME12_ITEMS,
+} from './volume12WorldData';
 import {
   ASCENSION_BOSS_MARROW_ITEMS,
   ASCENSION_CHAIN_EQUIPMENT,
@@ -1525,6 +1529,7 @@ export const ITEMS: Record<string, ItemDefinition> = {
   ...VOLUME11_ITEMS,
   ...VOLUME12_ITEMS,
   ...VOLUME12_DAO_TRACE_OVERFLOW_ITEMS,
+  ...VOLUME12_BATCH4_D_KEY_EQUIPMENT_ITEMS,
   ...VOLUME2_ITEMS,
   ...ENDGAME_ITEMS,
   ...ASCENSION_BOSS_MARROW_ITEMS,

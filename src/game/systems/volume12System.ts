@@ -5094,22 +5094,29 @@ export function checkV12AltarAuthority(
 }
 
 /**
- * 第十二卷配方权能只读鉴权（D-B4-01）：
+ * 第十二卷配方权能与世界实证只读鉴权（D-B4-01 / D-C）：
  * 复用与 checkV12OperationAuthority 相同的真实世界证据校验，绝不修改状态。
  */
 export function checkV12RecipeAuthority(
   state: GameState,
-  recipe: Pick<CraftingRecipe, 'id' | 'name' | 'modId' | 'requiredV12Authority'>
+  recipe: Pick<
+    CraftingRecipe,
+    'id' | 'name' | 'modId' | 'requiredV12Authority' | 'requiredV12PlotFlags' | 'requiredV12CoreReturnVerified'
+  >
 ): {
   ok: boolean;
   requiredLevel?: Volume12AuthorityLevel;
   currentLevel?: Volume12AuthorityLevel;
   reason?: string;
 } {
-  if (!recipe.requiredV12Authority) {
+  const needsCoreReturn =
+    Boolean(recipe.requiredV12CoreReturnVerified) ||
+    recipe.id === 'craft_v12_t2_nether_account_ring';
+  const requiredFlags = recipe.requiredV12PlotFlags ?? [];
+  if (!recipe.requiredV12Authority && requiredFlags.length === 0 && !needsCoreReturn) {
     return { ok: true };
   }
-  const req = recipe.requiredV12Authority;
+  const req = recipe.requiredV12Authority ?? 'P0';
   const rawCur = normalizeV12AuthorityLevel(state.volume12?.authorityLevel);
   if (!isModEnabled(state, 'perfect_zhetian') || state.realmIndex < 29 || !state.volume12?.enteredAt) {
     return {
@@ -5119,10 +5126,8 @@ export function checkV12RecipeAuthority(
       reason: `需要进入第十二卷并取得权能 ${req}（${VOLUME12_AUTHORITY_SPECS[req].title}）方可炼制【${recipe.name}】。`,
     };
   }
-  const verifiedMax = computeVerifiedV12MaxAuthorityLevel(
-    extractV12AuthorityEvidenceFromState(state),
-    true
-  );
+  const evInput = extractV12AuthorityEvidenceFromState(state);
+  const verifiedMax = computeVerifiedV12MaxAuthorityLevel(evInput, true);
   const effectiveLevel =
     getV12AuthorityOrder(rawCur) > getV12AuthorityOrder(verifiedMax) ? verifiedMax : rawCur;
   if (!isV12AuthorityAtLeast(effectiveLevel, req)) {
@@ -5133,6 +5138,44 @@ export function checkV12RecipeAuthority(
       currentLevel: effectiveLevel,
       reason: `${reqSpec.denialReason}（当前权能 ${effectiveLevel}，炼制【${recipe.name}】要求 ${req}）`,
     };
+  }
+  const flagSet = new Set(evInput.plotFlags);
+  for (const flagId of requiredFlags) {
+    if (!flagSet.has(flagId)) {
+      return {
+        ok: false,
+        requiredLevel: req,
+        currentLevel: effectiveLevel,
+        reason: `炼制【${recipe.name}】须先达成真实世界里程碑【${flagId}】。`,
+      };
+    }
+  }
+  if (needsCoreReturn) {
+    const solvedPuzzleIds = state.exploration?.puzzles
+      ? Object.entries(state.exploration.puzzles)
+          .filter(([, rec]) => Boolean(rec?.solved))
+          .map(([pId]) => pId)
+      : [];
+    const batch4CVerified = resolveVerifiedBatch4CCoreAndNetherworld({
+      completedNodes: evInput.completedNodes,
+      solvedPuzzleIds,
+      defeatedBosses: evInput.defeatedBosses,
+      plotFlags: evInput.plotFlags,
+      existingCoreProgression: state.volume12?.coreProgression,
+      now: getDeterministicStateNow(state),
+      defaultSettledVia: 'online',
+    });
+    if (
+      !flagSet.has('flag_v12_netherworld_returned_to_core') ||
+      !batch4CVerified.netherworldDarkLine.coreReturnVerified
+    ) {
+      return {
+        ok: false,
+        requiredLevel: req,
+        currentLevel: effectiveLevel,
+        reason: `炼制【${recipe.name}】须先完成古地府 XII-H04 暗线归流实证（coreReturnVerified 与 flag_v12_netherworld_returned_to_core）。`,
+      };
+    }
   }
   return {
     ok: true,
