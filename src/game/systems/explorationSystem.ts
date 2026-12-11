@@ -438,7 +438,12 @@ export function isHiddenNodeRevealed(
 export function isNodePrereqMet(
   state: GameState,
   node: ExplorationNodeDefinition,
-  options?: { ignoreItemsAndKills?: boolean; ignoreOnMap?: boolean }
+  options?: {
+    ignoreItemsAndKills?: boolean;
+    ignoreItems?: boolean;
+    ignoreKills?: boolean;
+    ignoreOnMap?: boolean;
+  }
 ): { ok: boolean; missingReasons: string[] } {
   const exp = ensureExplorationState(state);
   const missingReasons: string[] = [];
@@ -501,7 +506,10 @@ export function isNodePrereqMet(
     }
   }
 
-  if (!options?.ignoreItemsAndKills) {
+  const skipKillsAndBoss = Boolean(options?.ignoreItemsAndKills || options?.ignoreKills);
+  const skipItems = Boolean(options?.ignoreItemsAndKills || options?.ignoreItems);
+
+  if (!skipKillsAndBoss) {
     if (
       node.requiredDefeatedBossId &&
       !state.defeatedBosses.includes(node.requiredDefeatedBossId)
@@ -529,7 +537,9 @@ export function isNodePrereqMet(
         );
       }
     }
+  }
 
+  if (!skipItems) {
     for (const reqIt of node.requiredItems ?? []) {
       const owned = getItemCount(state, reqIt.itemId);
       if (owned < reqIt.count) {
@@ -1279,7 +1289,7 @@ export function tickExplorationTimers(state: GameState, dt: number): string[] {
     if (node.mapId.startsWith('xii_')) {
       const auth = checkV12OperationAuthority(state, 'exploration_node', nodeId);
       const prereq = isNodePrereqMet(state, node, {
-        ignoreItemsAndKills: true,
+        ignoreItems: true,
         ignoreOnMap: true,
       });
       if (!auth.ok || !prereq.ok) {
