@@ -54,7 +54,6 @@ import {
   Volume12AnlanEvidenceContext,
   Volume12AuthoritySpec,
   Volume12CoreDepthLayerConfig,
-  Volume12DaoTraceRewardSource,
   Volume12R29BreakthroughReqSpec,
   Volume12R29CanonicalStageDef,
   Volume12R29TierConfigEntry,
@@ -7209,35 +7208,17 @@ export interface Volume12DaoTraceSettleOptions {
   now?: number;
 }
 
-export interface Volume12ControlledDaoTraceTestOptions extends Volume12DaoTraceSettleOptions {
-  internalCombatVictoryMonsterId?: string;
-  itemAdder?: (
-    targetState: GameState,
-    itemId: string,
-    quantity: number
-  ) => ReturnType<typeof addItemToInventory>;
-}
-
 /**
- * Batch4-D-A：道痕感悟 + 150 封顶单向溢出余痕原子纯状态事务。
- * 统一服务于正式白名单来源与隔离的测试专用受控来源注入：
- * - 先校验全局写门、Mod/进入状态、来源唯一凭证与权威触发证据；
- * - 再同步完成道痕增长、来源凭证写入、溢出账本写入及 mat_v12_dao_trace_residue 入库；
- * - 任一步失败（含材料入库失败或账本写入异常）立即回滚，绝不产生半完成状态。
+ * 权威一次性道痕来源结算接口（Batch3-3A1 / Batch4-D-A-FIX-01）。
+ * 严格校验 Mod 状态、VOLUME12_DAO_TRACE_SOURCE_MAP 正式白名单、去重凭证、权威触发证据，
+ * 并在纯状态事务内完成道痕封顶（0–150）、单向溢出账本写入与余痕精魄入库（失败完整回滚）；
+ * 严禁任何外部自定义来源对象、回调或材料注入器接入。
  */
-function settleV12DaoTraceCoreTransaction(
+function recordV12DaoTraceSourceInternal(
   state: GameState,
-  spec: Volume12DaoTraceRewardSource,
-  options?: {
-    settledVia?: 'online' | 'offline';
-    now?: number;
-    internalCombatVictoryMonsterId?: string;
-    itemAdder?: (
-      targetState: GameState,
-      itemId: string,
-      quantity: number
-    ) => ReturnType<typeof addItemToInventory>;
-  }
+  sourceId: string,
+  internalCombatVictoryMonsterId?: string,
+  options?: Volume12DaoTraceSettleOptions
 ): Volume12DaoTraceGrantResult {
   const effectiveNow = options?.now !== undefined ? options.now : getDeterministicStateNow(state);
   const safeRecordedAt =
@@ -7245,7 +7226,7 @@ function settleV12DaoTraceCoreTransaction(
       ? Math.floor(effectiveNow)
       : 1;
   const settledVia: 'online' | 'offline' = options?.settledVia === 'offline' ? 'offline' : 'online';
-  const sourceId = typeof spec?.id === 'string' ? spec.id : '';
+  const normalizedId = typeof sourceId === 'string' ? sourceId.trim() : '';
 
   const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '结算第十二卷道痕');
   if (!writeGate.allowed) {
@@ -7257,12 +7238,12 @@ function settleV12DaoTraceCoreTransaction(
       residueGranted: 0,
       settledVia,
       total: normalizeV12DaoTraceInsight(state.volume12?.daoTraceInsight ?? 0),
-      sourceId,
+      sourceId: normalizedId,
       message: writeGate.reason ?? '当前存档处于全局只读终局态。',
     };
   }
-  const verifyOpts: V12TriggerVerifyOptions | undefined = options?.internalCombatVictoryMonsterId
-    ? { verifiedCombatVictoryMonsterId: options.internalCombatVictoryMonsterId }
+  const verifyOpts: V12TriggerVerifyOptions | undefined = internalCombatVictoryMonsterId
+    ? { verifiedCombatVictoryMonsterId: internalCombatVictoryMonsterId }
     : undefined;
   if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt) {
     return {
@@ -7273,11 +7254,11 @@ function settleV12DaoTraceCoreTransaction(
       residueGranted: 0,
       settledVia,
       total: normalizeV12DaoTraceInsight(state.volume12?.daoTraceInsight ?? 0),
-      sourceId,
+      sourceId: normalizedId,
       message: '第十二卷尚未开启或未启用《完美遮天》Mod，无法结算道痕。',
     };
   }
-  if (!sourceId.trim()) {
+  if (!normalizedId) {
     return {
       ok: false,
       granted: false,
@@ -7290,6 +7271,20 @@ function settleV12DaoTraceCoreTransaction(
       message: '道痕来源 ID 不能为空。',
     };
   }
+  const spec = VOLUME12_DAO_TRACE_SOURCE_MAP[normalizedId];
+  if (!spec) {
+    return {
+      ok: false,
+      granted: false,
+      delta: 0,
+      overflowAmount: 0,
+      residueGranted: 0,
+      settledVia,
+      total: normalizeV12DaoTraceInsight(state.volume12.daoTraceInsight),
+      sourceId: normalizedId,
+      message: `非法或未登记的道痕来源 ID：${normalizedId}。`,
+    };
+  }
   if (!Number.isInteger(spec.amount) || spec.amount <= 0 || spec.amount > VOLUME12_DAO_TRACE_MAX) {
     return {
       ok: false,
@@ -7299,7 +7294,7 @@ function settleV12DaoTraceCoreTransaction(
       residueGranted: 0,
       settledVia,
       total: normalizeV12DaoTraceInsight(state.volume12.daoTraceInsight),
-      sourceId,
+      sourceId: normalizedId,
       message: '道痕奖励配置异常。',
     };
   }
@@ -7312,8 +7307,8 @@ function settleV12DaoTraceCoreTransaction(
     ? v12.daoTraceOverflowSourcesRecorded
     : [];
   if (
-    currentSources.includes(sourceId) ||
-    currentOverflow.some((rec) => rec && rec.sourceId === sourceId)
+    currentSources.includes(normalizedId) ||
+    currentOverflow.some((rec) => rec && rec.sourceId === normalizedId)
   ) {
     return {
       ok: false,
@@ -7323,7 +7318,7 @@ function settleV12DaoTraceCoreTransaction(
       residueGranted: 0,
       settledVia,
       total: normalizeV12DaoTraceInsight(v12.daoTraceInsight),
-      sourceId,
+      sourceId: normalizedId,
       message: `一次性道痕来源【${spec.label}】已领取，不可重复发放。`,
     };
   }
@@ -7338,7 +7333,7 @@ function settleV12DaoTraceCoreTransaction(
       residueGranted: 0,
       settledVia,
       total: normalizeV12DaoTraceInsight(v12.daoTraceInsight),
-      sourceId,
+      sourceId: normalizedId,
       message: evCheck.reason ?? '尚未满足道痕发放的权威游戏条件。',
     };
   }
@@ -7410,7 +7405,7 @@ function settleV12DaoTraceCoreTransaction(
     if (!Array.isArray(v12.daoTraceSourcesRecorded)) {
       v12.daoTraceSourcesRecorded = [];
     }
-    v12.daoTraceSourcesRecorded.push(sourceId);
+    v12.daoTraceSourcesRecorded.push(normalizedId);
     v12.daoTraceInsight = after;
 
     if (overflow > 0) {
@@ -7418,17 +7413,13 @@ function settleV12DaoTraceCoreTransaction(
         v12.daoTraceOverflowSourcesRecorded = [];
       }
       v12.daoTraceOverflowSourcesRecorded.push({
-        sourceId,
+        sourceId: normalizedId,
         overflowAmount: overflow,
         recordedAt: safeRecordedAt,
         settledVia,
       });
       const beforeResidue = getItemCount(state, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID);
-      const itemAdder =
-        options?.itemAdder ??
-        ((targetState: GameState, itemId: string, qty: number) =>
-          addItemToInventory(targetState, itemId, qty));
-      const added = itemAdder(state, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID, overflow);
+      const added = addItemToInventory(state, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID, overflow);
       const afterResidue = getItemCount(state, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID);
       if (!added || afterResidue - beforeResidue !== overflow) {
         throw new Error('余痕精魄入库失败，已回滚本次道痕与溢出账本结算。');
@@ -7444,7 +7435,7 @@ function settleV12DaoTraceCoreTransaction(
       residueGranted: 0,
       settledVia,
       total: normalizeV12DaoTraceInsight(prevDaoTraceInsight),
-      sourceId,
+      sourceId: normalizedId,
       message: err instanceof Error ? err.message : '道痕结算事务异常，已安全回滚。',
     };
   }
@@ -7457,7 +7448,7 @@ function settleV12DaoTraceCoreTransaction(
     overflowAmount: overflow,
     residueGranted,
     settledVia,
-    sourceId,
+    sourceId: normalizedId,
     message:
       overflow > 0
         ? `【道痕感悟 +${delta}｜余痕精魄 +${residueGranted}】来源：${spec.label}（当前道痕 ${after} / ${VOLUME12_DAO_TRACE_MAX}）。`
@@ -7466,101 +7457,24 @@ function settleV12DaoTraceCoreTransaction(
 }
 
 /**
- * 权威一次性道痕来源结算接口。
- * 严格校验 Mod 状态、配置白名单、去重记录与权威游戏证据，不接受外部传入任意奖励数值。
- */
-function recordV12DaoTraceSourceInternal(
-  state: GameState,
-  sourceId: string,
-  internalCombatVictoryMonsterId?: string,
-  options?: Volume12DaoTraceSettleOptions
-): Volume12DaoTraceGrantResult {
-  const settledVia: 'online' | 'offline' = options?.settledVia === 'offline' ? 'offline' : 'online';
-  if (typeof sourceId !== 'string' || !sourceId.trim()) {
-    return {
-      ok: false,
-      granted: false,
-      delta: 0,
-      overflowAmount: 0,
-      residueGranted: 0,
-      settledVia,
-      total: normalizeV12DaoTraceInsight(state.volume12?.daoTraceInsight ?? 0),
-      sourceId: '',
-      message: '道痕来源 ID 不能为空。',
-    };
-  }
-  const spec = VOLUME12_DAO_TRACE_SOURCE_MAP[sourceId];
-  if (!spec) {
-    return {
-      ok: false,
-      granted: false,
-      delta: 0,
-      overflowAmount: 0,
-      residueGranted: 0,
-      settledVia,
-      total: normalizeV12DaoTraceInsight(state.volume12?.daoTraceInsight ?? 0),
-      sourceId,
-      message: `非法或未登记的道痕来源 ID：${sourceId}。`,
-    };
-  }
-  return settleV12DaoTraceCoreTransaction(state, spec, {
-    settledVia,
-    now: options?.now,
-    internalCombatVictoryMonsterId,
-  });
-}
-
-/**
- * 对外公开的一次性道痕来源结算接口（Stage XII-BATCH3-3A1-R1 / Batch4-D-A）。
- * 仅允许消费 VOLUME12_DAO_TRACE_REWARD_SOURCES 白名单来源，不接受外部自定义奖励对象。
+ * 对外公开的唯一正式一次性道痕来源结算接口（Stage XII-BATCH3-3A1-R1 / Batch4-D-A-FIX-01）。
+ * 仅允许消费 VOLUME12_DAO_TRACE_REWARD_SOURCES 正式白名单来源，绝不接受外部自定义来源对象、战斗凭证或材料注入器。
  */
 export function recordV12DaoTraceSource(
   state: GameState,
   sourceId: string,
   options?: Volume12DaoTraceSettleOptions
 ): Volume12DaoTraceGrantResult {
-  return recordV12DaoTraceSourceInternal(state, sourceId, undefined, options);
-}
-
-/**
- * Batch4-D-A 测试专用受控来源注入接口（严禁用于生产业务逻辑）。
- * 调用与正式来源完全一致的核心事务函数 settleV12DaoTraceCoreTransaction，
- * 但绝不写入 VOLUME12_DAO_TRACE_REWARD_SOURCES 且禁止冒用正式生产来源 ID。
- */
-export function testOnlySettleControlledV12DaoTraceSource(
-  state: GameState,
-  controlledSpec: Volume12DaoTraceRewardSource,
-  options?: Volume12ControlledDaoTraceTestOptions
-): Volume12DaoTraceGrantResult {
-  const settledVia: 'online' | 'offline' = options?.settledVia === 'offline' ? 'offline' : 'online';
-  const sid = typeof controlledSpec?.id === 'string' ? controlledSpec.id.trim() : '';
-  if (!sid) {
-    return {
-      ok: false,
-      granted: false,
-      delta: 0,
-      overflowAmount: 0,
-      residueGranted: 0,
-      settledVia,
-      total: normalizeV12DaoTraceInsight(state.volume12?.daoTraceInsight ?? 0),
-      sourceId: '',
-      message: '受控测试道痕来源 ID 不能为空。',
-    };
-  }
-  if (VOLUME12_DAO_TRACE_SOURCE_MAP[sid]) {
-    return {
-      ok: false,
-      granted: false,
-      delta: 0,
-      overflowAmount: 0,
-      residueGranted: 0,
-      settledVia,
-      total: normalizeV12DaoTraceInsight(state.volume12?.daoTraceInsight ?? 0),
-      sourceId: sid,
-      message: `受控测试注入接口禁止使用正式白名单来源 ID：${sid}。`,
-    };
-  }
-  return settleV12DaoTraceCoreTransaction(state, controlledSpec, options);
+  const safeOptions: Volume12DaoTraceSettleOptions | undefined =
+    options && typeof options === 'object'
+      ? {
+          ...(options.settledVia === 'offline' || options.settledVia === 'online'
+            ? { settledVia: options.settledVia }
+            : {}),
+          ...(typeof options.now === 'number' ? { now: options.now } : {}),
+        }
+      : undefined;
+  return recordV12DaoTraceSourceInternal(state, sourceId, undefined, safeOptions);
 }
 
 export interface Volume12ResearchGrantResult {

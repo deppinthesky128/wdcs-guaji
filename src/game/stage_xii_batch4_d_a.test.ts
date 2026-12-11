@@ -16,7 +16,7 @@ import {
 import { GameState } from './types';
 import { toggleModPack } from './systems/characterAppearanceSystem';
 import { advanceGame } from './systems/engine';
-import { investigateExplorationNode } from './systems/explorationSystem';
+import { investigateExplorationNode, startTimedExploration } from './systems/explorationSystem';
 import { addItemToInventory, getItemCount } from './systems/inventorySystem';
 import { calculateAndApplyOfflineProgress } from './systems/offlineSystem';
 import { grantPlotFlag } from './systems/plotProgressSystem';
@@ -41,9 +41,11 @@ import {
   sanitizeV12DaoTraceOverflowRecords,
   setV12DaoTraceInsight,
   syncVolume12Progress,
-  testOnlySettleControlledV12DaoTraceSource,
 } from './systems/volume12System';
-import { testPrepareV12AuthorityEvidenceUpTo } from './testHelpers/v12TestHelpers';
+import {
+  testPrepareV12AuthorityEvidenceUpTo,
+  testSetV12DaoTraceInsight,
+} from './testHelpers/v12TestHelpers';
 
 const TEST_NOW = 1_700_200_000_000;
 const originalLocalStorageDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
@@ -143,23 +145,25 @@ function grantTriggerForSource(state: GameState, spec: Volume12DaoTraceRewardSou
   }
 }
 
-function createCorroboratedDaoState(name: string, targetDao: number): GameState {
+function createCorroboratedDaoState(
+  name: string,
+  targetDao: number,
+  excludeSourceIds: readonly string[] = []
+): GameState {
   assert.ok(targetDao >= 0 && targetDao <= VOLUME12_DAO_TRACE_MAX);
   const state = createBaseV12EnteredState(name);
   if (targetDao === 0) return state;
 
-  // Subset sum selection over the real 72 sources so every point is world-corroborated
-  const sources = [...VOLUME12_DAO_TRACE_REWARD_SOURCES];
+  const excluded = new Set(excludeSourceIds);
+  const sources = VOLUME12_DAO_TRACE_REWARD_SOURCES.filter((s) => !excluded.has(s.id));
   const n = sources.length;
   const dp: number[] = Array(targetDao + 1).fill(-1);
   dp[0] = -2;
-  const choice: number[][] = Array.from({ length: n + 1 }, () => []);
   for (let i = 0; i < n; i += 1) {
     const amt = sources[i].amount;
     for (let s = targetDao; s >= amt; s -= 1) {
       if (dp[s] === -1 && dp[s - amt] !== -1) {
         dp[s] = i;
-        choice[i] = [...choice[i], s];
       }
     }
   }
@@ -177,39 +181,25 @@ function createCorroboratedDaoState(name: string, targetDao: number): GameState 
   for (const idx of pickedIndices.reverse()) {
     const spec = sources[idx];
     grantTriggerForSource(state, spec);
-    const grant = recordV12DaoTraceSource(state, spec.id, { settledVia: 'online', now: TEST_NOW + 2_000 });
+    const grant = recordV12DaoTraceSource(state, spec.id, {
+      settledVia: 'online',
+      now: TEST_NOW + 2_000,
+    });
     assert.equal(grant.ok, true, `Failed recording formal source ${spec.id}: ${grant.message}`);
   }
   assert.equal(state.volume12?.daoTraceInsight, targetDao);
   return state;
 }
 
-function makeControlledTestSpec(
-  id: string,
-  amount: number,
-  triggerTargetId = 'node_v12_m01_ferry_anomaly'
-): Volume12DaoTraceRewardSource {
-  return {
-    id,
-    category: 'exploration_node',
-    amount,
-    triggerType: 'node',
-    triggerTargetId,
-    oneTime: true,
-    chapterOrStage: 'Batch4-D-A-ControlledTestOnly',
-    mapId: 'xii_m01_wan_hun_ferry',
-    label: `受控测试道痕来源(${id})`,
-  };
-}
-
 describe('Stage XII-BATCH4-D-A: Dao Trace Cap (150) & One-Way Overflow Ledger', () => {
   it('D-A-01: Grants Dao Trace normally below 150 with zero overflow and zero ledger write', () => {
-    const state = createCorroboratedDaoState('DA-01', 140);
-    // Grant world evidence for controlled node trigger without consuming formal source amount
-    const ctrlSpec = makeControlledTestSpec('test_ctrl_da01_sub150', 3, 'node_v12_test_da01_ok');
-    state.exploration!.completedNodes.push('node_v12_test_da01_ok');
+    // Prepare corroborated 140 excluding dao_quest_ch4_04 (amount=3) and settle via production API
+    const formal3 = VOLUME12_DAO_TRACE_SOURCE_MAP['dao_quest_ch4_04'];
+    assert.equal(formal3.amount, 3);
+    const state = createCorroboratedDaoState('DA-01', 140, [formal3.id]);
+    grantTriggerForSource(state, formal3);
 
-    const res = testOnlySettleControlledV12DaoTraceSource(state, ctrlSpec, {
+    const res = recordV12DaoTraceSource(state, formal3.id, {
       settledVia: 'online',
       now: TEST_NOW + 5_000,
     });
@@ -222,24 +212,16 @@ describe('Stage XII-BATCH4-D-A: Dao Trace Cap (150) & One-Way Overflow Ledger', 
     assert.equal(state.volume12?.daoTraceInsight, 143);
     assert.equal(state.volume12?.daoTraceOverflowSourcesRecorded?.length ?? 0, 0);
     assert.equal(getItemCount(state, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID), 0);
-
-    // Also verify formal source below 150 increases normally with 0 overflow
-    const formalState = createBaseV12EnteredState('DA-01-Formal');
-    grantTriggerForSource(formalState, VOLUME12_DAO_TRACE_SOURCE_MAP['dao_node_m01']);
-    const formalRes = recordV12DaoTraceSource(formalState, 'dao_node_m01');
-    assert.equal(formalRes.ok, true);
-    assert.equal(formalRes.delta, 1);
-    assert.equal(formalRes.overflowAmount, 0);
-    assert.equal(formalRes.residueGranted, 0);
-    assert.equal(formalState.volume12?.daoTraceOverflowSourcesRecorded?.length ?? 0, 0);
   });
 
   it('D-A-02: Splits crossing source cleanly at 149 + 3 => +1 Dao (150) & +2 Residue', () => {
-    const state = createCorroboratedDaoState('DA-02', 149);
-    state.exploration!.completedNodes.push('node_v12_test_da02_ok');
-    const ctrlSpec = makeControlledTestSpec('test_ctrl_da02_cross150', 3, 'node_v12_test_da02_ok');
+    const formal3 = VOLUME12_DAO_TRACE_SOURCE_MAP['dao_quest_ch4_04'];
+    assert.equal(formal3.amount, 3);
+    const state = createCorroboratedDaoState('DA-02', 140, [formal3.id]);
+    testSetV12DaoTraceInsight(state, 149);
+    grantTriggerForSource(state, formal3);
 
-    const res = testOnlySettleControlledV12DaoTraceSource(state, ctrlSpec, {
+    const res = recordV12DaoTraceSource(state, formal3.id, {
       settledVia: 'online',
       now: TEST_NOW + 6_000,
     });
@@ -253,7 +235,7 @@ describe('Stage XII-BATCH4-D-A: Dao Trace Cap (150) & One-Way Overflow Ledger', 
     assert.equal(getItemCount(state, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID), 2);
     assert.equal(state.volume12?.daoTraceOverflowSourcesRecorded?.length, 1);
     assert.deepEqual(state.volume12?.daoTraceOverflowSourcesRecorded?.[0], {
-      sourceId: 'test_ctrl_da02_cross150',
+      sourceId: formal3.id,
       overflowAmount: 2,
       recordedAt: TEST_NOW + 6_000,
       settledVia: 'online',
@@ -261,11 +243,13 @@ describe('Stage XII-BATCH4-D-A: Dao Trace Cap (150) & One-Way Overflow Ledger', 
   });
 
   it('D-A-03: Converts full 150 + 4 source => +0 Dao & +4 Residue', () => {
-    const state = createCorroboratedDaoState('DA-03', 150);
-    state.exploration!.completedNodes.push('node_v12_test_da03_ok');
-    const ctrlSpec = makeControlledTestSpec('test_ctrl_da03_full150', 4, 'node_v12_test_da03_ok');
+    const formal4 = VOLUME12_DAO_TRACE_SOURCE_MAP['dao_node_m13'];
+    assert.equal(formal4.amount, 4);
+    const state = createCorroboratedDaoState('DA-03', 146, [formal4.id]);
+    testSetV12DaoTraceInsight(state, 150);
+    grantTriggerForSource(state, formal4);
 
-    const res = testOnlySettleControlledV12DaoTraceSource(state, ctrlSpec, {
+    const res = recordV12DaoTraceSource(state, formal4.id, {
       settledVia: 'online',
       now: TEST_NOW + 7_000,
     });
@@ -278,22 +262,28 @@ describe('Stage XII-BATCH4-D-A: Dao Trace Cap (150) & One-Way Overflow Ledger', 
     assert.equal(state.volume12?.daoTraceInsight, 150);
     assert.equal(getItemCount(state, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID), 4);
     assert.equal(state.volume12?.daoTraceOverflowSourcesRecorded?.length, 1);
-    assert.equal(state.volume12?.daoTraceOverflowSourcesRecorded?.[0].overflowAmount, 4);
+    assert.deepEqual(state.volume12?.daoTraceOverflowSourcesRecorded?.[0], {
+      sourceId: formal4.id,
+      overflowAmount: 4,
+      recordedAt: TEST_NOW + 7_000,
+      settledVia: 'online',
+    });
   });
 
   it('D-A-04: Rejects duplicate call of the same overflowing source without double-issuing residue', () => {
-    const state = createCorroboratedDaoState('DA-04', 150);
-    state.exploration!.completedNodes.push('node_v12_test_da04_ok');
-    const ctrlSpec = makeControlledTestSpec('test_ctrl_da04_dup', 4, 'node_v12_test_da04_ok');
+    const formal4 = VOLUME12_DAO_TRACE_SOURCE_MAP['dao_node_m13'];
+    const state = createCorroboratedDaoState('DA-04', 146, [formal4.id]);
+    testSetV12DaoTraceInsight(state, 150);
+    grantTriggerForSource(state, formal4);
 
-    const first = testOnlySettleControlledV12DaoTraceSource(state, ctrlSpec, {
+    const first = recordV12DaoTraceSource(state, formal4.id, {
       settledVia: 'online',
       now: TEST_NOW + 8_000,
     });
     assert.equal(first.ok, true);
     assert.equal(first.residueGranted, 4);
 
-    const second = testOnlySettleControlledV12DaoTraceSource(state, ctrlSpec, {
+    const second = recordV12DaoTraceSource(state, formal4.id, {
       settledVia: 'online',
       now: TEST_NOW + 9_000,
     });
@@ -307,7 +297,7 @@ describe('Stage XII-BATCH4-D-A: Dao Trace Cap (150) & One-Way Overflow Ledger', 
     assert.equal(state.volume12?.daoTraceOverflowSourcesRecorded?.length, 1);
   });
 
-  it('D-A-05: Production API strictly rejects non-whitelist sources and test injector refuses formal IDs', () => {
+  it('D-A-05: Production API strictly rejects non-whitelist, empty, or malformed source IDs', () => {
     const state = createBaseV12EnteredState('DA-05');
     state.exploration!.completedNodes.push('node_v12_m01_ferry_anomaly');
 
@@ -317,99 +307,82 @@ describe('Stage XII-BATCH4-D-A: Dao Trace Cap (150) & One-Way Overflow Ledger', 
     assert.equal(state.volume12?.daoTraceInsight, 0);
     assert.equal(getItemCount(state, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID), 0);
 
-    // Controlled test source ID cannot sneak through production API
-    const ctrlSpec = makeControlledTestSpec('test_ctrl_da05_nonprod', 5, 'node_v12_m01_ferry_anomaly');
-    const prodWithTestId = recordV12DaoTraceSource(state, ctrlSpec.id);
-    assert.equal(prodWithTestId.ok, false);
-    assert.equal(prodWithTestId.granted, false);
+    const testPrefixedId = recordV12DaoTraceSource(state, 'test_ctrl_nonprod');
+    assert.equal(testPrefixedId.ok, false);
+    assert.equal(testPrefixedId.granted, false);
 
-    // Test injector cannot hijack any formal registered ID
-    const formalTarget = VOLUME12_DAO_TRACE_REWARD_SOURCES[0];
-    const spoofFormalViaTest = testOnlySettleControlledV12DaoTraceSource(state, formalTarget);
-    assert.equal(spoofFormalViaTest.ok, false);
-    assert.equal(spoofFormalViaTest.granted, false);
-
-    // Production registry remains uncontaminated
-    assert.equal(VOLUME12_DAO_TRACE_SOURCE_MAP[ctrlSpec.id], undefined);
-    assert.equal(
-      VOLUME12_DAO_TRACE_REWARD_SOURCES.some((s) => s.id === ctrlSpec.id),
-      false
-    );
+    const emptyId = recordV12DaoTraceSource(state, '   ');
+    assert.equal(emptyId.ok, false);
+    assert.equal(emptyId.granted, false);
+    assert.equal(state.volume12?.daoTraceOverflowSourcesRecorded?.length ?? 0, 0);
   });
 
   it('D-A-06: Refuses Dao Trace and overflow when authoritative trigger evidence is missing', () => {
-    const state = createCorroboratedDaoState('DA-06', 149);
-    // Missing node_v12_test_da06_missing in state.exploration.completedNodes
-    const ctrlMissing = makeControlledTestSpec('test_ctrl_da06_no_ev', 3, 'node_v12_test_da06_missing');
-    const resCtrl = testOnlySettleControlledV12DaoTraceSource(state, ctrlMissing);
-    assert.equal(resCtrl.ok, false);
-    assert.equal(resCtrl.granted, false);
-    assert.equal(state.volume12?.daoTraceInsight, 149);
-    assert.equal(getItemCount(state, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID), 0);
-    assert.equal(state.volume12?.daoTraceSourcesRecorded?.includes(ctrlMissing.id), false);
-    assert.equal(state.volume12?.daoTraceOverflowSourcesRecorded?.length ?? 0, 0);
+    const formal4 = VOLUME12_DAO_TRACE_SOURCE_MAP['dao_node_m13'];
+    const state = createCorroboratedDaoState('DA-06', 146, [formal4.id]);
+    testSetV12DaoTraceInsight(state, 150);
+    // Deliberately omit node_v12_m13_huang_solitary_projection from completedNodes
+    assert.equal(
+      state.exploration!.completedNodes.includes(formal4.triggerTargetId),
+      false
+    );
 
-    // Also test a formal source lacking world evidence
-    const unrecordedFormal = VOLUME12_DAO_TRACE_REWARD_SOURCES.find(
-      (s) => !state.volume12!.daoTraceSourcesRecorded!.includes(s.id)
-    )!;
-    assert.ok(unrecordedFormal);
-    const resFormal = recordV12DaoTraceSource(state, unrecordedFormal.id);
+    const resFormal = recordV12DaoTraceSource(state, formal4.id);
     assert.equal(resFormal.ok, false);
     assert.equal(resFormal.granted, false);
-    assert.equal(state.volume12?.daoTraceInsight, 149);
+    assert.equal(state.volume12?.daoTraceInsight, 150);
+    assert.equal(getItemCount(state, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID), 0);
+    assert.equal(state.volume12?.daoTraceSourcesRecorded?.includes(formal4.id), false);
+    assert.equal(state.volume12?.daoTraceOverflowSourcesRecorded?.length ?? 0, 0);
   });
 
   it('D-A-07: Rolls back Dao Trace, source voucher, and overflow ledger atomically if inventory add fails', () => {
-    const state = createCorroboratedDaoState('DA-07', 149);
-    state.exploration!.completedNodes.push('node_v12_test_da07_ok');
-    const sourcesBefore = [...state.volume12!.daoTraceSourcesRecorded!];
+    // Path A: Frozen inventory array breaks real addItemToInventory push -> full rollback
+    const formal3 = VOLUME12_DAO_TRACE_SOURCE_MAP['dao_quest_ch4_04'];
+    const stateA = createCorroboratedDaoState('DA-07-A', 140, [formal3.id]);
+    testSetV12DaoTraceInsight(stateA, 149);
+    grantTriggerForSource(stateA, formal3);
+    const sourcesBeforeA = [...stateA.volume12!.daoTraceSourcesRecorded!];
+    Object.freeze(stateA.inventory);
 
-    // Path A: itemAdder returns null
-    const ctrlSpecA = makeControlledTestSpec('test_ctrl_da07_null_add', 3, 'node_v12_test_da07_ok');
-    const resNull = testOnlySettleControlledV12DaoTraceSource(state, ctrlSpecA, {
-      itemAdder: () => null,
-    });
-    assert.equal(resNull.ok, false);
-    assert.equal(resNull.granted, false);
-    assert.equal(state.volume12?.daoTraceInsight, 149);
-    assert.deepEqual(state.volume12?.daoTraceSourcesRecorded, sourcesBefore);
-    assert.equal(state.volume12?.daoTraceOverflowSourcesRecorded?.length ?? 0, 0);
-    assert.equal(getItemCount(state, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID), 0);
-    assert.equal(state.codex?.items.includes(VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID) ?? false, false);
+    const resA = recordV12DaoTraceSource(stateA, formal3.id, { settledVia: 'online', now: TEST_NOW + 10_000 });
+    assert.equal(resA.ok, false);
+    assert.equal(resA.granted, false);
+    assert.equal(stateA.volume12?.daoTraceInsight, 149);
+    assert.deepEqual(stateA.volume12?.daoTraceSourcesRecorded, sourcesBeforeA);
+    assert.equal(stateA.volume12?.daoTraceOverflowSourcesRecorded?.length ?? 0, 0);
+    assert.equal(getItemCount(stateA, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID), 0);
+    assert.equal(stateA.codex?.items.includes(VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID) ?? false, false);
 
-    // Path B: itemAdder throws
-    const ctrlSpecB = makeControlledTestSpec('test_ctrl_da07_throw_add', 3, 'node_v12_test_da07_ok');
-    const resThrow = testOnlySettleControlledV12DaoTraceSource(state, ctrlSpecB, {
-      itemAdder: () => {
-        throw new Error('模拟背包写入崩溃');
-      },
-    });
-    assert.equal(resThrow.ok, false);
-    assert.equal(state.volume12?.daoTraceInsight, 149);
-    assert.deepEqual(state.volume12?.daoTraceSourcesRecorded, sourcesBefore);
-    assert.equal(state.volume12?.daoTraceOverflowSourcesRecorded?.length ?? 0, 0);
-    assert.equal(getItemCount(state, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID), 0);
+    // Path B: Existing frozen stack item breaks real addItemToInventory increment -> full rollback
+    const formal4 = VOLUME12_DAO_TRACE_SOURCE_MAP['dao_node_m13'];
+    const stateB = createCorroboratedDaoState('DA-07-B', 146, [formal4.id]);
+    testSetV12DaoTraceInsight(stateB, 149);
+    grantTriggerForSource(stateB, formal4);
+    const existingItem = addItemToInventory(stateB, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID, 1);
+    assert.ok(existingItem);
+    Object.freeze(existingItem);
+    const sourcesBeforeB = [...stateB.volume12!.daoTraceSourcesRecorded!];
 
-    // Path C: real addItemToInventory fails due to frozen inventory array
-    Object.freeze(state.inventory);
-    const ctrlSpecC = makeControlledTestSpec('test_ctrl_da07_frozen_inv', 3, 'node_v12_test_da07_ok');
-    const resFrozen = testOnlySettleControlledV12DaoTraceSource(state, ctrlSpecC);
-    assert.equal(resFrozen.ok, false);
-    assert.equal(state.volume12?.daoTraceInsight, 149);
-    assert.deepEqual(state.volume12?.daoTraceSourcesRecorded, sourcesBefore);
-    assert.equal(state.volume12?.daoTraceOverflowSourcesRecorded?.length ?? 0, 0);
-    assert.equal(getItemCount(state, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID), 0);
+    const resB = recordV12DaoTraceSource(stateB, formal4.id, { settledVia: 'online', now: TEST_NOW + 10_500 });
+    assert.equal(resB.ok, false);
+    assert.equal(resB.granted, false);
+    assert.equal(stateB.volume12?.daoTraceInsight, 149);
+    assert.deepEqual(stateB.volume12?.daoTraceSourcesRecorded, sourcesBeforeB);
+    assert.equal(stateB.volume12?.daoTraceOverflowSourcesRecorded?.length ?? 0, 0);
+    assert.equal(getItemCount(stateB, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID), 1);
   });
 
   it('D-A-08: Grants zero residue and rolls back if source ledger or overflow ledger write fails', () => {
-    // 1. Frozen daoTraceSourcesRecorded
-    const stateA = createCorroboratedDaoState('DA-08-A', 150);
-    stateA.exploration!.completedNodes.push('node_v12_test_da08_a');
-    Object.freeze(stateA.volume12!.daoTraceSourcesRecorded);
-    const ctrlSpecA = makeControlledTestSpec('test_ctrl_da08_frozen_src', 4, 'node_v12_test_da08_a');
+    const formal4 = VOLUME12_DAO_TRACE_SOURCE_MAP['dao_node_m13'];
 
-    const resA = testOnlySettleControlledV12DaoTraceSource(stateA, ctrlSpecA);
+    // 1. Frozen daoTraceSourcesRecorded
+    const stateA = createCorroboratedDaoState('DA-08-A', 146, [formal4.id]);
+    testSetV12DaoTraceInsight(stateA, 150);
+    grantTriggerForSource(stateA, formal4);
+    Object.freeze(stateA.volume12!.daoTraceSourcesRecorded);
+
+    const resA = recordV12DaoTraceSource(stateA, formal4.id);
     assert.equal(resA.ok, false);
     assert.equal(resA.granted, false);
     assert.equal(getItemCount(stateA, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID), 0);
@@ -417,14 +390,14 @@ describe('Stage XII-BATCH4-D-A: Dao Trace Cap (150) & One-Way Overflow Ledger', 
     assert.equal(stateA.volume12?.daoTraceInsight, 150);
 
     // 2. Frozen daoTraceOverflowSourcesRecorded
-    const stateB = createCorroboratedDaoState('DA-08-B', 150);
-    stateB.exploration!.completedNodes.push('node_v12_test_da08_b');
+    const stateB = createCorroboratedDaoState('DA-08-B', 146, [formal4.id]);
+    testSetV12DaoTraceInsight(stateB, 150);
+    grantTriggerForSource(stateB, formal4);
     stateB.volume12!.daoTraceOverflowSourcesRecorded = [];
     Object.freeze(stateB.volume12!.daoTraceOverflowSourcesRecorded);
     const sourcesBeforeB = [...stateB.volume12!.daoTraceSourcesRecorded!];
-    const ctrlSpecB = makeControlledTestSpec('test_ctrl_da08_frozen_ov', 4, 'node_v12_test_da08_b');
 
-    const resB = testOnlySettleControlledV12DaoTraceSource(stateB, ctrlSpecB);
+    const resB = recordV12DaoTraceSource(stateB, formal4.id);
     assert.equal(resB.ok, false);
     assert.equal(resB.granted, false);
     assert.equal(getItemCount(stateB, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID), 0);
@@ -463,10 +436,9 @@ describe('Stage XII-BATCH4-D-A: Dao Trace Cap (150) & One-Way Overflow Ledger', 
     const withOverflow = createCorroboratedDaoState('DA-09-WithLedger', 150);
     const formalSpec = VOLUME12_DAO_TRACE_REWARD_SOURCES.find((s) => s.amount >= 2)!;
     assert.ok(formalSpec);
-    const formalRecId = formalSpec.id;
     withOverflow.volume12!.daoTraceOverflowSourcesRecorded = [
       {
-        sourceId: formalRecId,
+        sourceId: formalSpec.id,
         overflowAmount: Math.min(2, formalSpec.amount),
         recordedAt: TEST_NOW + 1_500,
         settledVia: 'offline',
@@ -495,53 +467,79 @@ describe('Stage XII-BATCH4-D-A: Dao Trace Cap (150) & One-Way Overflow Ledger', 
     );
   });
 
-  it('D-A-10: Produces identical Dao/Residue amounts across online and offline settlement paths', () => {
-    const onlineState = createCorroboratedDaoState('DA-10-Online', 149);
-    const offlineState = createCorroboratedDaoState('DA-10-Offline', 149);
-    onlineState.exploration!.completedNodes.push('node_v12_test_da10');
-    offlineState.exploration!.completedNodes.push('node_v12_test_da10');
-    const ctrlSpec = makeControlledTestSpec('test_ctrl_da10_sync', 3, 'node_v12_test_da10');
+  it('D-A-10: Produces identical Dao/Residue amounts across real online advanceGame and offline timed exploration paths', () => {
+    const setupP5BastionState = (label: string): GameState => {
+      const st = createBaseV12EnteredState(label);
+      testPrepareV12AuthorityEvidenceUpTo(st, 'P5');
+      if (!st.unlockedMaps.includes('xii_m18_myriad_emperor_bastion')) {
+        st.unlockedMaps.push('xii_m18_myriad_emperor_bastion');
+      }
+      st.currentMapId = 'xii_m18_myriad_emperor_bastion';
+      syncUnlockedMaps(st);
+      syncVolume12Progress(st, TEST_NOW + 2_000);
+      testSetV12DaoTraceInsight(st, 149);
+      const startRes = startTimedExploration(st, 'node_v12_m18_legion_orders_audit', TEST_NOW + 3_000);
+      assert.equal(startRes.ok, true, startRes.message);
+      return st;
+    };
 
-    const resOn = testOnlySettleControlledV12DaoTraceSource(onlineState, ctrlSpec, {
-      settledVia: 'online',
-      now: TEST_NOW + 12_000,
-    });
-    const resOff = testOnlySettleControlledV12DaoTraceSource(offlineState, ctrlSpec, {
-      settledVia: 'offline',
-      now: TEST_NOW + 12_000,
+    const onlineState = setupP5BastionState('DA-10-Online');
+    const offlineState = setupP5BastionState('DA-10-Offline');
+
+    // Online completion via advanceGame
+    for (let i = 0; i < 20; i += 1) {
+      advanceGame(onlineState, 0.5, {
+        now: TEST_NOW + 3_000 + Math.round((i + 1) * 500),
+        rng: () => 0.5,
+      });
+    }
+
+    // Offline completion via calculateAndApplyOfflineProgress
+    calculateAndApplyOfflineProgress(offlineState, 15, {
+      now: TEST_NOW + 18_000,
+      rng: () => 0.5,
     });
 
-    assert.equal(resOn.ok, true);
-    assert.equal(resOff.ok, true);
-    assert.equal(resOn.delta, resOff.delta);
-    assert.equal(resOn.total, resOff.total);
-    assert.equal(resOn.overflowAmount, resOff.overflowAmount);
-    assert.equal(resOn.residueGranted, resOff.residueGranted);
-    assert.equal(onlineState.volume12?.daoTraceInsight, offlineState.volume12?.daoTraceInsight);
-    assert.equal(
-      getItemCount(onlineState, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID),
-      getItemCount(offlineState, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID)
-    );
+    assert.equal(onlineState.volume12?.daoTraceInsight, 150);
+    assert.equal(offlineState.volume12?.daoTraceInsight, 150);
+    assert.equal(getItemCount(onlineState, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID), 2);
+    assert.equal(getItemCount(offlineState, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID), 2);
+    assert.equal(onlineState.volume12?.daoTraceOverflowSourcesRecorded?.length, 1);
+    assert.equal(offlineState.volume12?.daoTraceOverflowSourcesRecorded?.length, 1);
+    assert.equal(onlineState.volume12?.daoTraceOverflowSourcesRecorded?.[0].sourceId, 'dao_node_m18');
+    assert.equal(offlineState.volume12?.daoTraceOverflowSourcesRecorded?.[0].sourceId, 'dao_node_m18');
+    assert.equal(onlineState.volume12?.daoTraceOverflowSourcesRecorded?.[0].overflowAmount, 2);
+    assert.equal(offlineState.volume12?.daoTraceOverflowSourcesRecorded?.[0].overflowAmount, 2);
     assert.equal(onlineState.volume12?.daoTraceOverflowSourcesRecorded?.[0].settledVia, 'online');
     assert.equal(offlineState.volume12?.daoTraceOverflowSourcesRecorded?.[0].settledVia, 'offline');
   });
 
   it('D-A-11: Repeated offline settlement & sync remain strictly idempotent with zero double-grant', () => {
-    const state = createCorroboratedDaoState('DA-11-OfflineRepeat', 150);
-    const formalSpec = VOLUME12_DAO_TRACE_REWARD_SOURCES.find((s) => s.amount >= 2)!;
-    assert.ok(formalSpec);
-    const formalRecId = formalSpec.id;
-    state.volume12!.daoTraceOverflowSourcesRecorded = [
-      {
-        sourceId: formalRecId,
-        overflowAmount: Math.min(2, formalSpec.amount),
-        recordedAt: TEST_NOW + 500,
-        settledVia: 'offline',
-      },
-    ];
-    addItemToInventory(state, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID, 2);
+    const state = createBaseV12EnteredState('DA-11-OfflineRepeat');
+    testPrepareV12AuthorityEvidenceUpTo(state, 'P5');
+    if (!state.unlockedMaps.includes('xii_m18_myriad_emperor_bastion')) {
+      state.unlockedMaps.push('xii_m18_myriad_emperor_bastion');
+    }
+    state.currentMapId = 'xii_m18_myriad_emperor_bastion';
+    syncUnlockedMaps(state);
+    syncVolume12Progress(state, TEST_NOW + 2_000);
+    testSetV12DaoTraceInsight(state, 149);
+    assert.equal(startTimedExploration(state, 'node_v12_m18_legion_orders_audit', TEST_NOW + 3_000).ok, true);
 
-    // Run repeated offline ticks & syncs
+    // First offline settlement completes node_v12_m18_legion_orders_audit (+3 -> +1 dao, +2 residue)
+    calculateAndApplyOfflineProgress(state, 20, {
+      now: TEST_NOW + 23_000,
+      rng: () => 0.5,
+    });
+    assert.equal(state.volume12?.daoTraceInsight, 150);
+    assert.equal(getItemCount(state, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID), 2);
+    assert.equal(state.volume12?.daoTraceOverflowSourcesRecorded?.length, 1);
+    const snapRecord = { ...state.volume12!.daoTraceOverflowSourcesRecorded![0] };
+    assert.equal(snapRecord.sourceId, 'dao_node_m18');
+    assert.equal(snapRecord.overflowAmount, 2);
+    assert.equal(snapRecord.settledVia, 'offline');
+
+    // Run repeated offline ticks & syncs + repeated direct settlement calls
     for (let i = 0; i < 3; i += 1) {
       calculateAndApplyOfflineProgress(state, 60, {
         now: TEST_NOW + 60_000 * (i + 1),
@@ -556,33 +554,17 @@ describe('Stage XII-BATCH4-D-A: Dao Trace Cap (150) & One-Way Overflow Ledger', 
         settledVia: 'online',
       });
     }
+    const repeatCall = recordV12DaoTraceSource(state, 'dao_node_m18', {
+      settledVia: 'offline',
+      now: TEST_NOW + 300_000,
+    });
+    assert.equal(repeatCall.ok, false);
+    assert.equal(repeatCall.residueGranted, 0);
 
     assert.equal(state.volume12?.daoTraceInsight, 150);
     assert.equal(getItemCount(state, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID), 2);
     assert.equal(state.volume12?.daoTraceOverflowSourcesRecorded?.length, 1);
-    assert.deepEqual(state.volume12?.daoTraceOverflowSourcesRecorded?.[0], {
-      sourceId: formalRecId,
-      overflowAmount: Math.min(2, formalSpec.amount),
-      recordedAt: TEST_NOW + 500,
-      settledVia: 'offline',
-    });
-
-    // Also verify repeated controlled offline call is idempotent
-    state.exploration!.completedNodes.push('node_v12_test_da11');
-    const ctrlSpec = makeControlledTestSpec('test_ctrl_da11_off', 4, 'node_v12_test_da11');
-    const first = testOnlySettleControlledV12DaoTraceSource(state, ctrlSpec, {
-      settledVia: 'offline',
-      now: TEST_NOW + 300_000,
-    });
-    const second = testOnlySettleControlledV12DaoTraceSource(state, ctrlSpec, {
-      settledVia: 'offline',
-      now: TEST_NOW + 360_000,
-    });
-    assert.equal(first.ok, true);
-    assert.equal(first.residueGranted, 4);
-    assert.equal(second.ok, false);
-    assert.equal(second.residueGranted, 0);
-    assert.equal(getItemCount(state, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID), 6);
+    assert.deepEqual(state.volume12?.daoTraceOverflowSourcesRecorded?.[0], snapRecord);
   });
 
   it('D-A-12: Safely sanitizes illegal, duplicate, negative, float, non-existent, and out-of-range ledger data', () => {
@@ -594,14 +576,14 @@ describe('Stage XII-BATCH4-D-A: Dao Trace Cap (150) & One-Way Overflow Ledger', 
         'not_an_object',
         { sourceId: '', overflowAmount: 1, recordedAt: 100, settledVia: 'online' },
         { sourceId: 'unknown_forged_id', overflowAmount: 2, recordedAt: 100, settledVia: 'offline' },
-        { sourceId: 'dao_node_m02', overflowAmount: 1, recordedAt: 100, settledVia: 'online' }, // missing from recorded set
+        { sourceId: 'dao_node_m02', overflowAmount: 1, recordedAt: 100, settledVia: 'online' },
         { sourceId: validFormalId, overflowAmount: 0, recordedAt: 100, settledVia: 'online' },
         { sourceId: validFormalId, overflowAmount: -3, recordedAt: 100, settledVia: 'online' },
         { sourceId: validFormalId, overflowAmount: 0.5, recordedAt: 100, settledVia: 'online' },
         { sourceId: validFormalId, overflowAmount: Number.NaN, recordedAt: 100, settledVia: 'online' },
-        { sourceId: validFormalId, overflowAmount: 999, recordedAt: 100, settledVia: 'online' }, // exceeds spec.amount (1)
-        { sourceId: validFormalId, overflowAmount: 1, recordedAt: -5, settledVia: 'bad' }, // valid sourceId & amount; bad metadata normalized
-        { sourceId: validFormalId, overflowAmount: 1, recordedAt: 200, settledVia: 'offline' }, // duplicate
+        { sourceId: validFormalId, overflowAmount: 999, recordedAt: 100, settledVia: 'online' },
+        { sourceId: validFormalId, overflowAmount: 1, recordedAt: -5, settledVia: 'bad' },
+        { sourceId: validFormalId, overflowAmount: 1, recordedAt: 200, settledVia: 'offline' },
       ],
       validSet
     );
@@ -614,7 +596,6 @@ describe('Stage XII-BATCH4-D-A: Dao Trace Cap (150) & One-Way Overflow Ledger', 
       },
     ]);
 
-    // End-to-end tampered save load & reconcile strips corrupted overflow ledger and keeps Dao Trace <= 150
     const state = createCorroboratedDaoState('DA-12-Tampered', 149);
     (state.volume12 as unknown as Record<string, unknown>).daoTraceInsight = 9999;
     (state.volume12 as unknown as Record<string, unknown>).daoTraceOverflowSourcesRecorded = [
@@ -650,7 +631,6 @@ describe('Stage XII-BATCH4-D-A: Dao Trace Cap (150) & One-Way Overflow Ledger', 
       assert.equal(VOLUME12_DAO_TRACE_SOURCE_MAP[s.id], s);
     }
 
-    // Legacy VOLUME12_ITEMS remains exact 19 items; residue item lives in ITEMS via dedicated export
     assert.equal(Object.keys(VOLUME12_ITEMS).length, 19);
     assert.ok(VOLUME12_DAO_TRACE_OVERFLOW_ITEMS[VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID]);
     assert.ok(ITEMS[VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID]);
@@ -659,7 +639,6 @@ describe('Stage XII-BATCH4-D-A: Dao Trace Cap (150) & One-Way Overflow Ledger', 
   });
 
   it('D-A-14: Exposes zero reverse residue->Dao conversion and preserves real online/offline provenance propagation', () => {
-    // 1. Zero crafting or research references converting residue back to Dao Trace or gating gear
     const allRecipes = [...CRAFTING_RECIPES, ...VOLUME12_RECIPES];
     for (const recipe of allRecipes) {
       assert.equal(
@@ -681,7 +660,6 @@ describe('Stage XII-BATCH4-D-A: Dao Trace Cap (150) & One-Way Overflow Ledger', 
       );
     }
 
-    // 2. Direct overwrite remains closed and real online/offline combat settlement executes cleanly
     const onlineCheck = createBaseV12EnteredState('DA-14-OnlineReal');
     assert.equal(setV12DaoTraceInsight(onlineCheck, 150).ok, false);
     onlineCheck.currentMapId = 'xii_m01_wan_hun_ferry';
@@ -692,7 +670,6 @@ describe('Stage XII-BATCH4-D-A: Dao Trace Cap (150) & One-Way Overflow Ledger', 
     }
     assert.equal(onlineCheck.volume12?.daoTraceInsight, 1);
 
-    // Offline tick via advanceGame & recordV12CombatVictory provenance sanity
     testPrepareV12AuthorityEvidenceUpTo(onlineCheck, 'P1');
     onlineCheck.volume12!.daoTraceSourcesRecorded = onlineCheck.volume12!.daoTraceSourcesRecorded!.filter(
       (id) => id !== 'dao_boss_soul_river'
@@ -704,8 +681,6 @@ describe('Stage XII-BATCH4-D-A: Dao Trace Cap (150) & One-Way Overflow Ledger', 
     });
     assert.ok(onlineCheck.volume12?.daoTraceSourcesRecorded?.includes('dao_boss_soul_river'));
     assert.equal(onlineCheck.volume12?.daoTraceOverflowSourcesRecorded?.length ?? 0, 0);
-
-    // Authority P0-P10 & endgame untouched sanity check
     assert.notEqual(onlineCheck.volume12?.authorityLevel, 'P10');
     assert.equal(onlineCheck.volume12?.endingReached, 'none');
   });
