@@ -4032,6 +4032,8 @@ export interface Volume12State {
   v12GatherResonanceLastSettledSeq?: number;
   /** Batch4-D-D-FIX-03: 已结算采集副产最高时间戳水位线（200条淘汰后仍阻止旧离线窗口重放） */
   v12GatherResonanceLastSettledAt?: number;
+  /** Batch4-D-D-FIX-04: 在线 V12 采集真实时钟水位线（wall_clock 模式阻止同一时间戳重复推进） */
+  v12GatherOnlineLastTickAt?: number;
   canonBeyondJidaoAutoBreakBlocked: true;
   lastActionNote: string;
   logs: { id: string; timestamp: number; message: string }[];

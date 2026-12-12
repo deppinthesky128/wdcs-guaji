@@ -28,8 +28,6 @@ import * as volume12System from './systems/volume12System';
 import {
   enterVolume12,
   equipV12ResonanceInscription,
-  executeOfflineGatheringBatch,
-  executeOnlineGatheringStep,
   MAX_V12_GATHER_SETTLED_IDS,
   reconcileV12AuthorityProgress,
   resolveUnifiedOfflineWindow,
@@ -111,10 +109,12 @@ describe('Stage XII-BATCH4-D-D-FIX-03｜可信采集签发与离线结算水位�
   it('FIX03-A: 可信签发边界（移除公开铸造入口、拒绝伪造上下文/activity/参数、主副产原子绑定与全权限约束）', () => {
     const state = createPreparedV12GatherState('FIX03-A', officialAction);
 
-    // 1. volume12System 不得对外导出公开凭证签发器或在线上下文 wrapper
+    // 1. volume12System 不得对外导出公开凭证签发器、上下文 wrapper 或高权限采集执行器
     assert.equal('issueV12GatherCompletionCredential' in volume12System, false);
     assert.equal('runWithV12OnlineGatherContext' in volume12System, false);
     assert.equal('isV12OnlineGatherInProgress' in volume12System, false);
+    assert.equal('executeOnlineGatheringStep' in volume12System, false);
+    assert.equal('executeOfflineGatheringBatch' in volume12System, false);
 
     // 2. runWithV12OfflineSettlementContext 仅作禁用锁，不能铸造任何副产凭证
     state.activity = {
@@ -145,9 +145,9 @@ describe('Stage XII-BATCH4-D-D-FIX-03｜可信采集签发与离线结算水位�
     assert.equal(insideOfflineDenial.triggered, false);
     assert.equal(state.volume12!.v12GatherResonanceProgress, 0);
 
-    // 3. 伪造 state/activity（progressSec=0 或 actionId/skillId 不匹配）不能通过 executeOnlineGatheringStep 生成凭证
+    // 3. 伪造 state/activity（progressSec=0 或 actionId/skillId 不匹配）不能通过 advanceGame 生成凭证
     assert.equal(
-      executeOnlineGatheringStep(state, 0.1, { now: TEST_NOW + 3_100, rng: () => 0.5 }).completed,
+      advanceGame(state, 0.1, { now: TEST_NOW + 3_100, rng: () => 0.5 }).gathered,
       false
     );
     assert.equal(state.volume12!.v12GatherResonanceProgress, 0);
@@ -161,19 +161,19 @@ describe('Stage XII-BATCH4-D-D-FIX-03｜可信采集签发与离线结算水位�
       progressSec: 999,
     };
     assert.equal(
-      executeOnlineGatheringStep(mismatchedActivity, 0.5, { now: TEST_NOW + 3_200 }).valid,
+      advanceGame(mismatchedActivity, 0.5, { now: TEST_NOW + 3_200 }).gathered,
       false
     );
+    assert.equal(mismatchedActivity.activity.type, 'idle');
     assert.equal(mismatchedActivity.volume12!.v12GatherResonanceProgress, 0);
 
-    // 4. executeOfflineGatheringBatch 不接受外部 arbitrary completions / offlineBatchId，遵循统一水位线
+    // 4. calculateAndApplyOfflineProgress 严格拒绝不足 10s 或外部篡改参数且遵循统一水位线
     const beforeQty = getItemCount(state, officialAction.outputItemId);
-    const badBatch = executeOfflineGatheringBatch(state, {
+    const badBatch = calculateAndApplyOfflineProgress(state, 5, {
       now: TEST_NOW + 5_000,
-      elapsedSecondsRaw: 5, // < 10s
       ...({ verifiedCompletions: 999, offlineBatchId: 'hijacked_batch' } as Record<string, unknown>),
     });
-    assert.equal(badBatch.settled, false);
+    assert.equal(badBatch, null);
     assert.equal(getItemCount(state, officialAction.outputItemId), beforeQty);
 
     // 5. 正式在线 advanceGame 与正式离线 calculateAndApplyOfflineProgress 各自真实发放主产物 + 副产
@@ -380,12 +380,11 @@ describe('Stage XII-BATCH4-D-D-FIX-03｜可信采集签发与离线结算水位�
     const progBeforeEvictedReplay = state.volume12!.v12GatherResonanceProgress;
     const replayState = parseSaveJson(serializeGameStateToJson(state), t + 1_000)!;
     replayState.offlineMeta.lastSettledAt = 0; // 模拟外部仅恢复较早离线元水位线
-    const oldBatchRetry = executeOfflineGatheringBatch(replayState, {
+    const oldBatchRetry = calculateAndApplyOfflineProgress(replayState, 20, {
       now: firstBatchNow,
       windowStartAt: firstBatchStart,
-      elapsedSecondsRaw: 20,
     });
-    assert.equal(oldBatchRetry.settled, false);
+    assert.ok(oldBatchRetry !== null);
     assert.equal(getItemCount(replayState, officialAction.outputItemId), qtyBeforeEvictedReplay);
     assert.equal(replayState.volume12!.v12GatherResonanceProgress, progBeforeEvictedReplay);
 
@@ -433,13 +432,13 @@ describe('Stage XII-BATCH4-D-D-FIX-03｜可信采集签发与离线结算水位�
     reconcileV12AuthorityProgress(seqCapState, t + 7_000);
     assert.equal(seqCapState.volume12!.v12GatherResonanceNextSeq, Number.MAX_SAFE_INTEGER);
     const qtyAtSeqCap = getItemCount(seqCapState, officialAction.outputItemId);
-    const capRes = executeOfflineGatheringBatch(seqCapState, {
+    const capRes = calculateAndApplyOfflineProgress(seqCapState, 80, {
       now: t + 100_000,
       windowStartAt: t + 20_000,
-      elapsedSecondsRaw: 80,
     });
-    assert.equal(capRes.settled, false);
+    assert.ok(capRes !== null);
     assert.equal(getItemCount(seqCapState, officialAction.outputItemId), qtyAtSeqCap);
+    assert.equal(seqCapState.volume12!.v12GatherResonanceNextSeq, Number.MAX_SAFE_INTEGER);
   });
 
   it('FIX03-D: P2-01 库存原子性（溢出或非法入库时库存、图鉴 codex.items、余数计数器均零修改）', () => {

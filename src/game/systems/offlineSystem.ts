@@ -5,7 +5,13 @@ import { MAPS, MONSTERS } from '../data/maps';
 import { CRAFTING_RECIPES, GATHERING_ACTIONS, SKILLS } from '../data/skills';
 import { TALENTS } from '../data/talentsData';
 import { TECHNIQUES } from '../data/techniques';
-import { GameState, OfflineReport, SkillId } from '../types';
+import {
+  GameState,
+  GatheringAction,
+  OfflineReport,
+  SkillId,
+  V12GatherCompletionCredential,
+} from '../types';
 import { recordBossCategoryKill, resolveBossCategory } from './bossCategorySystem';
 import { recordCharacterSideQuestKill, syncAllWorldLore } from './characterAppearanceSystem';
 import { ensureCombatBuildState, getActiveSkillsForStrategy } from './combatBuildSystem';
@@ -88,18 +94,400 @@ import {
   checkV12OperationAuthority,
   checkV12RecipeAuthority,
   evaluateV12CombatMechFactor,
-  executeOfflineGatheringBatch,
+  isOfficialV12GatheringAction,
   isV12Map,
   isValidNowTimestamp,
+  MAX_V12_OFFLINE_GATHER_COMPLETIONS,
+  prepareV12GatherResonancePlan,
+  PreparedV12GatherResonancePlan,
   recordV12CombatVictory,
   resolveUnifiedOfflineWindow,
   runWithV12OfflineSettlementContext,
+  sanitizeV12GatherResonanceLastSettledAt,
+  sanitizeV12GatherResonanceProgress,
   sanitizeV12WindowLastTickAt,
   settleV12CorruptionExposure,
   syncVolume12Progress,
+  UnifiedOfflineWindowResult,
+  V12_WINDOW_MAX_CREDIBLE_CLOCK_MS,
+  validateV12GatherSettlePermissions,
 } from './volume12System';
 
 export const MAX_OFFLINE_SECONDS = 24 * 60 * 60; // 24 hours cap
+
+const issuedOfflineV12GatherCredentials = new WeakMap<
+  V12GatherCompletionCredential,
+  {
+    readonly plan: PreparedV12GatherResonancePlan;
+    consumed: boolean;
+  }
+>();
+
+interface OfflineGatherBatchInternalResult {
+  valid: boolean;
+  settled: boolean;
+  action?: GatheringAction;
+  completions: number;
+  totalOut: number;
+  mBonus?: ReturnType<typeof getMasteryBonuses>;
+  gBonus?: ReturnType<typeof getGatheringSkillBonuses>;
+  resonanceBonus: {
+    triggered: boolean;
+    bonusCount: number;
+    itemId: string | null;
+    prevProgress: number;
+    nextProgress: number;
+  };
+}
+
+function commitOfflineV12GatherPlanAtomic(
+  state: GameState,
+  action: GatheringAction,
+  params: {
+    completions: number;
+    offlineBatchId: string;
+    batchEndAt: number;
+    now: number;
+  }
+): {
+  ok: boolean;
+  triggered: boolean;
+  bonusCount: number;
+  itemId: string | null;
+  prevProgress: number;
+  nextProgress: number;
+} {
+  const prevProgress = sanitizeV12GatherResonanceProgress(
+    state.volume12?.v12GatherResonanceProgress
+  );
+  const noop = {
+    ok: false,
+    triggered: false,
+    bonusCount: 0,
+    itemId: null,
+    prevProgress,
+    nextProgress: prevProgress,
+  };
+  const plan = prepareV12GatherResonancePlan(state, action, {
+    source: 'offline',
+    verifiedCompletions: params.completions,
+    offlineBatchId: params.offlineBatchId,
+    batchEndAt: params.batchEndAt,
+    now: params.now,
+  });
+  if (!plan) {
+    return noop;
+  }
+
+  const credential: V12GatherCompletionCredential = Object.freeze({
+    credentialId: plan.credentialId,
+    saveId: plan.saveId,
+    saveVersion: plan.saveVersion,
+    modId: 'perfect_zhetian',
+    modEnabled: true,
+    actionId: plan.actionId,
+    actionModId: plan.actionModId,
+    mapId: plan.mapId,
+    outputItemId: plan.outputItemId,
+    source: 'offline',
+    offlineBatchId: plan.offlineBatchId,
+    verifiedCompletions: plan.verifiedCompletions,
+    issuedAt: plan.issuedAt,
+    consumed: false,
+  });
+  issuedOfflineV12GatherCredentials.set(credential, { plan, consumed: false });
+
+  const reg = issuedOfflineV12GatherCredentials.get(credential);
+  if (
+    !reg ||
+    reg.consumed ||
+    credential.consumed ||
+    reg.plan.credentialId !== credential.credentialId ||
+    state.saveId?.trim() !== reg.plan.saveId ||
+    (typeof state.version === 'number' ? state.version : 0) !== reg.plan.saveVersion ||
+    !validateV12GatherSettlePermissions(state, action, params.now).ok
+  ) {
+    return noop;
+  }
+
+  const v12 = state.volume12!;
+  const beforeQty = getItemCount(state, reg.plan.bonusItemId);
+  if (
+    !Number.isSafeInteger(beforeQty) ||
+    beforeQty < 0 ||
+    reg.plan.bonusCount > Number.MAX_SAFE_INTEGER - beforeQty
+  ) {
+    return noop;
+  }
+  if (reg.plan.bonusCount > 0) {
+    const added = addItemToInventory(state, reg.plan.bonusItemId, reg.plan.bonusCount);
+    const afterQty = getItemCount(state, reg.plan.bonusItemId);
+    if (!added || !Number.isSafeInteger(afterQty) || afterQty !== beforeQty + reg.plan.bonusCount) {
+      return noop;
+    }
+  }
+
+  v12.v12GatherResonanceProgress = reg.plan.nextProgress;
+  reg.consumed = true;
+  v12.v12GatherResonanceNextSeq = Math.max(reg.plan.prevNextSeq, reg.plan.seq);
+  v12.v12GatherResonanceLastSettledSeq = Math.max(reg.plan.prevLastSettledSeq, reg.plan.seq);
+  if (reg.plan.watermarkAdvance <= V12_WINDOW_MAX_CREDIBLE_CLOCK_MS) {
+    v12.v12GatherResonanceLastSettledAt = Math.max(
+      reg.plan.prevLastSettledAt,
+      reg.plan.watermarkAdvance
+    );
+  }
+  v12.v12GatherResonanceSettledIds = [...reg.plan.nextSettledIds];
+
+  return {
+    ok: true,
+    triggered: reg.plan.bonusCount > 0,
+    bonusCount: reg.plan.bonusCount,
+    itemId: reg.plan.bonusCount > 0 ? reg.plan.bonusItemId : null,
+    prevProgress: reg.plan.prevProgress,
+    nextProgress: reg.plan.nextProgress,
+  };
+}
+
+function executeOfflineGatheringBatchInternal(
+  state: GameState,
+  options: {
+    now: number;
+    win: UnifiedOfflineWindowResult;
+    maxGatherSec?: number;
+  }
+): OfflineGatherBatchInternalResult {
+  const prevProgress = sanitizeV12GatherResonanceProgress(
+    state.volume12?.v12GatherResonanceProgress
+  );
+  const emptyResonance: {
+    triggered: boolean;
+    bonusCount: number;
+    itemId: string | null;
+    prevProgress: number;
+    nextProgress: number;
+  } = {
+    triggered: false,
+    bonusCount: 0,
+    itemId: null,
+    prevProgress,
+    nextProgress: prevProgress,
+  };
+  if (
+    !options ||
+    !options.win ||
+    !isValidNowTimestamp(options.now) ||
+    options.now > V12_WINDOW_MAX_CREDIBLE_CLOCK_MS
+  ) {
+    return {
+      valid: false,
+      settled: false,
+      completions: 0,
+      totalOut: 0,
+      resonanceBonus: emptyResonance,
+    };
+  }
+  if (!checkGlobalSaveWriteAccess(state, options.now, '离线采集结算').allowed) {
+    return {
+      valid: false,
+      settled: false,
+      completions: 0,
+      totalOut: 0,
+      resonanceBonus: emptyResonance,
+    };
+  }
+  if (state.activity?.type !== 'gathering') {
+    return {
+      valid: false,
+      settled: false,
+      completions: 0,
+      totalOut: 0,
+      resonanceBonus: emptyResonance,
+    };
+  }
+
+  const gatherActivity = state.activity;
+  const currentActionId = gatherActivity.actionId;
+  const action = GATHERING_ACTIONS.find(
+    (a) => a.id === currentActionId && a.skillId === gatherActivity.skillId
+  );
+  const gatherTargetMap = MAPS[action?.reqMapId ?? state.currentMapId];
+  const gatherMapIdCheck = action?.reqMapId ?? state.currentMapId;
+  const v12GatherAuth =
+    !!action &&
+    checkV12GatheringAccess(state, action).ok &&
+    (!isV12Map(gatherMapIdCheck) ||
+      !isModEnabled(state, 'perfect_zhetian') ||
+      checkV12OperationAuthority(state, 'map_travel', gatherMapIdCheck, options.now).ok);
+  if (
+    !action ||
+    !v12GatherAuth ||
+    (action.modId && !isModEnabled(state, action.modId)) ||
+    gatherTargetMap?.restrictedReference ||
+    gatherTargetMap?.zoneType === 'restricted_reference'
+  ) {
+    return {
+      valid: false,
+      settled: false,
+      completions: 0,
+      totalOut: 0,
+      resonanceBonus: emptyResonance,
+    };
+  }
+
+  let effectiveGatherSec = options.win.durationSec;
+  if (typeof options.maxGatherSec === 'number' && Number.isFinite(options.maxGatherSec)) {
+    effectiveGatherSec = Math.max(0, Math.min(effectiveGatherSec, Math.floor(options.maxGatherSec)));
+  }
+
+  const isOfficialV12Action = isOfficialV12GatheringAction(action);
+  let effectiveBatchStart = options.win.effectiveStart;
+  if (isOfficialV12Action) {
+    const v12GatherWatermark = sanitizeV12GatherResonanceLastSettledAt(
+      state.volume12?.v12GatherResonanceLastSettledAt
+    );
+    effectiveBatchStart = Math.max(options.win.effectiveStart, v12GatherWatermark);
+    const unconsumedV12Sec = Math.max(0, Math.floor((options.now - effectiveBatchStart) / 1000));
+    effectiveGatherSec = Math.min(effectiveGatherSec, unconsumedV12Sec);
+  }
+
+  const masteryLvl = state.mastery[action.id]?.level ?? 1;
+  const mBonus = getMasteryBonuses(masteryLvl);
+  const gBonus = getGatheringSkillBonuses(state.skills[action.skillId]?.level ?? 1);
+  const effectiveDur = Math.max(
+    0.6,
+    action.durationSec / (mBonus.speedMult * (1 + gBonus.speedBonusPct))
+  );
+  const completions = Math.min(
+    MAX_V12_OFFLINE_GATHER_COMPLETIONS,
+    Math.floor(effectiveGatherSec / effectiveDur)
+  );
+  if (completions <= 0 || !Number.isSafeInteger(completions)) {
+    return {
+      valid: true,
+      settled: false,
+      action,
+      completions: 0,
+      totalOut: 0,
+      mBonus,
+      gBonus,
+      resonanceBonus: emptyResonance,
+    };
+  }
+
+  const avgQty = (action.outputQty[0] + action.outputQty[1]) / 2;
+  const totalOut = Math.max(
+    1,
+    Math.round(completions * avgQty * (1 + gBonus.yieldBonusPct) * (1 + mBonus.doubleYieldChance))
+  );
+  if (!Number.isSafeInteger(totalOut) || totalOut <= 0) {
+    return {
+      valid: true,
+      settled: false,
+      action,
+      completions: 0,
+      totalOut: 0,
+      mBonus,
+      gBonus,
+      resonanceBonus: emptyResonance,
+    };
+  }
+
+  const inventorySnapshot = state.inventory.map((entry) => ({
+    ...entry,
+    ...(entry.affixes ? { affixes: entry.affixes.map((af) => ({ ...af })) } : {}),
+  }));
+  const prevCodexItems = Array.isArray(state.codex?.items) ? [...state.codex.items] : undefined;
+  const prevV12 = state.volume12
+    ? {
+        progress: state.volume12.v12GatherResonanceProgress,
+        settledIds: Array.isArray(state.volume12.v12GatherResonanceSettledIds)
+          ? [...state.volume12.v12GatherResonanceSettledIds]
+          : undefined,
+        nextSeq: state.volume12.v12GatherResonanceNextSeq,
+        lastSettledSeq: state.volume12.v12GatherResonanceLastSettledSeq,
+        lastSettledAt: state.volume12.v12GatherResonanceLastSettledAt,
+      }
+    : null;
+
+  const rollbackFullBatch = () => {
+    state.inventory = inventorySnapshot;
+    if (prevCodexItems && state.codex) {
+      state.codex.items = prevCodexItems;
+    }
+    if (state.volume12 && prevV12) {
+      state.volume12.v12GatherResonanceProgress = prevV12.progress;
+      state.volume12.v12GatherResonanceSettledIds = prevV12.settledIds;
+      state.volume12.v12GatherResonanceNextSeq = prevV12.nextSeq;
+      state.volume12.v12GatherResonanceLastSettledSeq = prevV12.lastSettledSeq;
+      state.volume12.v12GatherResonanceLastSettledAt = prevV12.lastSettledAt;
+    }
+  };
+
+  const beforeMainQty = getItemCount(state, action.outputItemId);
+  const mainAdded = addItemToInventory(state, action.outputItemId, totalOut);
+  const afterMainQty = getItemCount(state, action.outputItemId);
+  if (
+    !mainAdded ||
+    !Number.isSafeInteger(beforeMainQty) ||
+    !Number.isSafeInteger(afterMainQty) ||
+    afterMainQty !== beforeMainQty + totalOut
+  ) {
+    rollbackFullBatch();
+    return {
+      valid: true,
+      settled: false,
+      action,
+      completions: 0,
+      totalOut: 0,
+      mBonus,
+      gBonus,
+      resonanceBonus: emptyResonance,
+    };
+  }
+
+  let resonanceBonus = emptyResonance;
+  if (validateV12GatherSettlePermissions(state, action, options.now).ok) {
+    const offlineBatchId = `v12_off_gather_${state.saveId}_${effectiveBatchStart}_${Math.floor(options.now)}_${action.id}`;
+    const res = commitOfflineV12GatherPlanAtomic(state, action, {
+      completions,
+      offlineBatchId,
+      batchEndAt: options.now,
+      now: options.now,
+    });
+    if (!res.ok) {
+      rollbackFullBatch();
+      return {
+        valid: true,
+        settled: false,
+        action,
+        completions: 0,
+        totalOut: 0,
+        mBonus,
+        gBonus,
+        resonanceBonus: emptyResonance,
+      };
+    }
+    resonanceBonus = {
+      triggered: res.triggered,
+      bonusCount: res.bonusCount,
+      itemId: res.itemId,
+      prevProgress: res.prevProgress,
+      nextProgress: res.nextProgress,
+    };
+  }
+
+  return {
+    valid: true,
+    settled: true,
+    action,
+    completions,
+    totalOut,
+    mBonus,
+    gBonus,
+    resonanceBonus,
+  };
+}
 
 /**
  * Statistical offline progress simulation (fast O(1) math, never runs 50k frame ticks).
@@ -128,7 +516,11 @@ function calculateAndApplyOfflineProgressInternal(
     rng?: () => number;
   }
 ): OfflineReport | null {
-  if (!options || !isValidNowTimestamp(options.now)) {
+  if (
+    !options ||
+    !isValidNowTimestamp(options.now) ||
+    options.now > V12_WINDOW_MAX_CREDIBLE_CLOCK_MS
+  ) {
     return null;
   }
   const settlementNow = options.now;
@@ -267,10 +659,9 @@ function calculateAndApplyOfflineProgressInternal(
       v12ExposureMapId = gatherMapId;
       v12ExposureSec = effectiveGatherSec;
 
-      const batchRes = executeOfflineGatheringBatch(state, {
+      const batchRes = executeOfflineGatheringBatchInternal(state, {
         now: settlementNow,
-        windowStartAt: options.windowStartAt,
-        elapsedSecondsRaw,
+        win,
         maxGatherSec: effectiveGatherSec,
       });
 

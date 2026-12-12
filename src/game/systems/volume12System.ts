@@ -119,7 +119,6 @@ import { isModEnabled } from './modSystem';
 import { grantPlotFlag } from './plotProgressSystem';
 import { acceptQuest, appendLog, checkAndGrantAchievements, syncQuestProgress, syncUnlockedMaps } from './questSystem';
 import { computeDerivedStats, computeR29EntryV11Delta, getUnlockedRingCount } from './statsSystem';
-import { getGatheringSkillBonuses, getMasteryBonuses } from './skillSystem';
 import {
   evaluateV12PanelMultipliers,
   getEffectiveRealmDisplay,
@@ -329,6 +328,7 @@ export function createDefaultVolume12State(): Volume12State {
     v12GatherResonanceNextSeq: 0,
     v12GatherResonanceLastSettledSeq: 0,
     v12GatherResonanceLastSettledAt: 0,
+    v12GatherOnlineLastTickAt: 0,
     canonBeyondJidaoAutoBreakBlocked: true,
     lastActionNote: '循第十一卷【诡异高原空间坐标】可并行开辟魂河、天帝葬坑与四极浮土三条主通道。',
     logs: [],
@@ -395,6 +395,18 @@ export function sanitizeV12GatherResonanceLastSettledSeq(raw: unknown, maxSeq?: 
 }
 
 export function sanitizeV12GatherResonanceLastSettledAt(raw: unknown): number {
+  if (
+    typeof raw !== 'number' ||
+    !Number.isFinite(raw) ||
+    raw <= 0 ||
+    raw > V12_WINDOW_MAX_CREDIBLE_CLOCK_MS
+  ) {
+    return 0;
+  }
+  return Math.floor(raw);
+}
+
+export function sanitizeV12GatherOnlineLastTickAt(raw: unknown): number {
   if (
     typeof raw !== 'number' ||
     !Number.isFinite(raw) ||
@@ -4229,6 +4241,9 @@ export function cloneVolume12State(
         v12GatherResonanceLastSettledAt: sanitizeV12GatherResonanceLastSettledAt(
           src.v12GatherResonanceLastSettledAt
         ),
+        v12GatherOnlineLastTickAt: sanitizeV12GatherOnlineLastTickAt(
+          src.v12GatherOnlineLastTickAt
+        ),
       };
     })(),
     canonBeyondJidaoAutoBreakBlocked: true,
@@ -4826,6 +4841,9 @@ export function reconcileV12AuthorityProgress(
   );
   v12.v12GatherResonanceLastSettledAt = sanitizeV12GatherResonanceLastSettledAt(
     v12.v12GatherResonanceLastSettledAt
+  );
+  v12.v12GatherOnlineLastTickAt = sanitizeV12GatherOnlineLastTickAt(
+    v12.v12GatherOnlineLastTickAt
   );
 
   if (res.reconciled && res.reason) {
@@ -9696,31 +9714,21 @@ function resolveWhitelistedV12GatherBonusItemId(action: GatheringAction): string
   return 'mat_v12_primordial_l1_fragment';
 }
 
-interface IssuedV12GatherCredentialRecord {
-  readonly credentialId: string;
-  readonly seq: number;
-  readonly saveId: string;
-  readonly saveVersion: number;
-  readonly modId: 'perfect_zhetian';
-  readonly modEnabled: true;
-  readonly actionId: string;
-  readonly actionModId: 'perfect_zhetian';
-  readonly mapId: string;
-  readonly outputItemId: string;
-  readonly source: V12GatherCompletionSource;
-  readonly offlineBatchId: string | null;
-  readonly batchEndAt: number | null;
-  readonly verifiedCompletions: number;
-  readonly issuedAt: number;
-  consumed: boolean;
+export function isOfficialV12GatheringAction(action: GatheringAction | undefined | null): boolean {
+  if (!action || typeof action.id !== 'string') return false;
+  const officialAction = V12_OFFICIAL_GATHERING_ACTION_MAP.get(action.id);
+  return (
+    !!officialAction &&
+    officialAction.id === action.id &&
+    action.modId === 'perfect_zhetian' &&
+    typeof officialAction.reqMapId === 'string' &&
+    isV12Map(officialAction.reqMapId)
+  );
 }
 
-const issuedV12GatherCredentials = new WeakMap<
-  V12GatherCompletionCredential,
-  IssuedV12GatherCredentialRecord
->();
+const unpopulatedV12GatherCredentials = new WeakMap<V12GatherCompletionCredential, never>();
 
-function validateV12GatherSettlePermissions(
+export function validateV12GatherSettlePermissions(
   state: GameState,
   action: GatheringAction | undefined | null,
   effectiveNow: number
@@ -9728,6 +9736,8 @@ function validateV12GatherSettlePermissions(
   if (
     !action ||
     typeof action.id !== 'string' ||
+    !isValidNowTimestamp(effectiveNow) ||
+    effectiveNow > V12_WINDOW_MAX_CREDIBLE_CLOCK_MS ||
     !isModEnabled(state, 'perfect_zhetian') ||
     state.realmIndex < 29 ||
     !state.volume12?.enteredAt
@@ -9771,11 +9781,36 @@ function validateV12GatherSettlePermissions(
   return { ok: true, officialAction };
 }
 
+export interface PreparedV12GatherResonancePlan {
+  readonly credentialId: string;
+  readonly seq: number;
+  readonly saveId: string;
+  readonly saveVersion: number;
+  readonly actionId: string;
+  readonly actionModId: 'perfect_zhetian';
+  readonly mapId: string;
+  readonly outputItemId: string;
+  readonly source: V12GatherCompletionSource;
+  readonly offlineBatchId: string | null;
+  readonly batchEndAt: number | null;
+  readonly verifiedCompletions: number;
+  readonly issuedAt: number;
+  readonly bonusItemId: string;
+  readonly bonusCount: number;
+  readonly prevProgress: number;
+  readonly nextProgress: number;
+  readonly nextSettledIds: readonly string[];
+  readonly prevNextSeq: number;
+  readonly prevLastSettledSeq: number;
+  readonly prevLastSettledAt: number;
+  readonly watermarkAdvance: number;
+}
+
 /**
- * 内部模块私有凭证签发函数（不对外导出）：
- * 仅允许由本模块内置的真实主产物→副产原子采集结算管线同步调用。
+ * 严格纯只读共鸣结算规划计算函数（不修改任何存档状态、不入库、不签发凭证）：
+ * 仅在内部计算所有边界、防重放序号、时间水位线与余数校验通过后返回不可变计划。
  */
-function issueV12GatherCompletionCredentialInternal(
+export function prepareV12GatherResonancePlan(
   state: GameState,
   action: GatheringAction | undefined | null,
   params: {
@@ -9785,12 +9820,12 @@ function issueV12GatherCompletionCredentialInternal(
     batchEndAt?: number | null;
     now: number;
   }
-): V12GatherCompletionCredential | null {
+): PreparedV12GatherResonancePlan | null {
   if (!params || (params.source !== 'online' && params.source !== 'offline')) {
     return null;
   }
   const effectiveNow = params.now;
-  if (!isValidNowTimestamp(effectiveNow)) {
+  if (!isValidNowTimestamp(effectiveNow) || effectiveNow > V12_WINDOW_MAX_CREDIBLE_CLOCK_MS) {
     return null;
   }
   if (
@@ -9830,189 +9865,55 @@ function issueV12GatherCompletionCredentialInternal(
     typeof state.version === 'number' && Number.isSafeInteger(state.version) ? state.version : 0;
 
   const v12 = state.volume12!;
-  const settledIds = sanitizeV12GatherResonanceSettledIds(v12.v12GatherResonanceSettledIds);
+  const prevSettledIds = sanitizeV12GatherResonanceSettledIds(v12.v12GatherResonanceSettledIds);
   const offlineBatchId =
     params.source === 'offline' ? params.offlineBatchId!.trim() : null;
-  if (offlineBatchId && settledIds.includes(`batch:${offlineBatchId}`)) {
+  const batchMarker = offlineBatchId ? `batch:${offlineBatchId}` : null;
+  if (batchMarker !== null && prevSettledIds.includes(batchMarker)) {
     return null;
   }
 
-  const curNextSeq = sanitizeV12GatherResonanceNextSeq(v12.v12GatherResonanceNextSeq);
-  const settledSeqFloor = sanitizeV12GatherResonanceLastSettledSeq(
+  const prevNextSeq = sanitizeV12GatherResonanceNextSeq(v12.v12GatherResonanceNextSeq);
+  const prevLastSettledSeq = sanitizeV12GatherResonanceLastSettledSeq(
     v12.v12GatherResonanceLastSettledSeq,
-    curNextSeq
+    prevNextSeq
   );
-  const seqBase = Math.max(curNextSeq, settledSeqFloor);
+  const seqBase = Math.max(prevNextSeq, prevLastSettledSeq);
   if (seqBase >= Number.MAX_SAFE_INTEGER || !Number.isSafeInteger(seqBase + 1)) {
     return null;
   }
   const seq = seqBase + 1;
 
-  const batchEndAt =
+  const rawBatchEndAt =
     params.source === 'offline'
       ? Math.floor(params.batchEndAt !== undefined && params.batchEndAt !== null ? params.batchEndAt : effectiveNow)
       : null;
-  const settledAtFloor = sanitizeV12GatherResonanceLastSettledAt(v12.v12GatherResonanceLastSettledAt);
-  if (params.source === 'offline' && batchEndAt !== null && batchEndAt <= settledAtFloor) {
+  if (
+    rawBatchEndAt !== null &&
+    (!Number.isFinite(rawBatchEndAt) || rawBatchEndAt > V12_WINDOW_MAX_CREDIBLE_CLOCK_MS)
+  ) {
+    return null;
+  }
+  const prevLastSettledAt = sanitizeV12GatherResonanceLastSettledAt(v12.v12GatherResonanceLastSettledAt);
+  if (params.source === 'offline' && rawBatchEndAt !== null && rawBatchEndAt <= prevLastSettledAt) {
     return null;
   }
 
   const credentialId = `v12gc_${params.source}_${saveId}_${seq}_${Math.floor(effectiveNow)}`;
-  if (settledIds.includes(credentialId)) {
+  if (prevSettledIds.includes(credentialId) || seq <= prevLastSettledSeq) {
     return null;
   }
 
-  const record: IssuedV12GatherCredentialRecord = {
-    credentialId,
-    seq,
-    saveId,
-    saveVersion,
-    modId: 'perfect_zhetian',
-    modEnabled: true,
-    actionId: officialAction.id,
-    actionModId: 'perfect_zhetian',
-    mapId: officialAction.reqMapId!,
-    outputItemId: officialAction.outputItemId,
-    source: params.source,
-    offlineBatchId,
-    batchEndAt,
-    verifiedCompletions: params.verifiedCompletions,
-    issuedAt: Math.floor(effectiveNow),
-    consumed: false,
-  };
-
-  const credential: V12GatherCompletionCredential = Object.freeze({
-    credentialId: record.credentialId,
-    saveId: record.saveId,
-    saveVersion: record.saveVersion,
-    modId: record.modId,
-    modEnabled: record.modEnabled,
-    actionId: record.actionId,
-    actionModId: record.actionModId,
-    mapId: record.mapId,
-    outputItemId: record.outputItemId,
-    source: record.source,
-    offlineBatchId: record.offlineBatchId,
-    verifiedCompletions: record.verifiedCompletions,
-    issuedAt: record.issuedAt,
-    consumed: false,
-  });
-
-  issuedV12GatherCredentials.set(credential, record);
-  return credential;
-}
-
-function consumeV12GatherCredentialAtomic(
-  state: GameState,
-  action: GatheringAction | undefined | null,
-  credential: V12GatherCompletionCredential | null | undefined,
-  now?: number
-): {
-  ok: boolean;
-  triggered: boolean;
-  bonusCount: number;
-  itemId: string | null;
-  prevProgress: number;
-  nextProgress: number;
-} {
-  const prevProgress = sanitizeV12GatherResonanceProgress(state.volume12?.v12GatherResonanceProgress);
-  const noop = {
-    ok: false,
-    triggered: false,
-    bonusCount: 0,
-    itemId: null,
-    prevProgress,
-    nextProgress: prevProgress,
-  };
-  if (!credential || typeof credential !== 'object') {
-    return noop;
-  }
-  const record = issuedV12GatherCredentials.get(credential);
-  if (!record || record.consumed || credential.consumed) {
-    return noop;
-  }
-  if (
-    credential.credentialId !== record.credentialId ||
-    credential.saveId !== record.saveId ||
-    credential.saveVersion !== record.saveVersion ||
-    credential.modId !== record.modId ||
-    credential.modEnabled !== record.modEnabled ||
-    credential.actionId !== record.actionId ||
-    credential.actionModId !== record.actionModId ||
-    credential.mapId !== record.mapId ||
-    credential.outputItemId !== record.outputItemId ||
-    credential.source !== record.source ||
-    credential.offlineBatchId !== record.offlineBatchId ||
-    credential.verifiedCompletions !== record.verifiedCompletions ||
-    credential.issuedAt !== record.issuedAt
-  ) {
-    return noop;
-  }
-
-  const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
-  const perm = validateV12GatherSettlePermissions(state, action, effectiveNow);
-  if (!perm.ok) {
-    return noop;
-  }
-  const { officialAction } = perm;
-  if (
-    officialAction.id !== record.actionId ||
-    officialAction.modId !== record.actionModId ||
-    officialAction.reqMapId !== record.mapId ||
-    officialAction.outputItemId !== record.outputItemId
-  ) {
-    return noop;
-  }
-
-  const stateSaveId =
-    typeof state.saveId === 'string' && state.saveId.trim() ? state.saveId.trim() : '';
-  const stateSaveVersion =
-    typeof state.version === 'number' && Number.isSafeInteger(state.version) ? state.version : 0;
-  if (!stateSaveId || stateSaveId !== record.saveId || stateSaveVersion !== record.saveVersion) {
-    return noop;
-  }
-
-  if (
-    typeof record.verifiedCompletions !== 'number' ||
-    !Number.isSafeInteger(record.verifiedCompletions) ||
-    record.verifiedCompletions < 1 ||
-    record.verifiedCompletions > MAX_V12_OFFLINE_GATHER_COMPLETIONS ||
-    (record.source === 'online' && record.verifiedCompletions !== 1) ||
-    (record.source === 'offline' && (!record.offlineBatchId || !record.offlineBatchId.trim()))
-  ) {
-    return noop;
-  }
-
-  const v12 = state.volume12!;
-  const prevSettledIds = sanitizeV12GatherResonanceSettledIds(v12.v12GatherResonanceSettledIds);
-  const prevNextSeq = sanitizeV12GatherResonanceNextSeq(v12.v12GatherResonanceNextSeq);
-  const prevLastSettledSeq = sanitizeV12GatherResonanceLastSettledSeq(
-    v12.v12GatherResonanceLastSettledSeq,
-    Math.max(prevNextSeq, record.seq)
-  );
-  const prevLastSettledAt = sanitizeV12GatherResonanceLastSettledAt(v12.v12GatherResonanceLastSettledAt);
-  const batchMarker = record.offlineBatchId ? `batch:${record.offlineBatchId}` : null;
-
-  if (
-    prevSettledIds.includes(record.credentialId) ||
-    (batchMarker !== null && prevSettledIds.includes(batchMarker)) ||
-    record.seq <= prevLastSettledSeq ||
-    (record.source === 'offline' &&
-      record.batchEndAt !== null &&
-      record.batchEndAt <= prevLastSettledAt)
-  ) {
-    return noop;
-  }
-
+  const prevProgress = sanitizeV12GatherResonanceProgress(v12.v12GatherResonanceProgress);
   const bonusItemId = resolveWhitelistedV12GatherBonusItemId(officialAction);
-  const totalTicks = prevProgress + record.verifiedCompletions;
+  const totalTicks = prevProgress + params.verifiedCompletions;
   if (!Number.isSafeInteger(totalTicks) || totalTicks < 1) {
-    return noop;
+    return null;
   }
   const bonusCount = Math.floor(totalTicks / 5);
   const nextProgress = totalTicks % 5;
   if (!Number.isSafeInteger(bonusCount) || bonusCount < 0) {
-    return noop;
+    return null;
   }
 
   const beforeQty = getItemCount(state, bonusItemId);
@@ -10021,80 +9922,56 @@ function consumeV12GatherCredentialAtomic(
     beforeQty < 0 ||
     bonusCount > Number.MAX_SAFE_INTEGER - beforeQty
   ) {
-    return noop;
+    return null;
   }
 
-  // Pre-mutation atomic snapshots for zero-leak rollback
-  const inventorySnapshot = state.inventory.map((entry) => ({
-    ...entry,
-    ...(entry.affixes ? { affixes: entry.affixes.map((af) => ({ ...af })) } : {}),
-  }));
-  const prevCodexItems = Array.isArray(state.codex?.items) ? [...state.codex.items] : undefined;
-
-  const rollback = () => {
-    record.consumed = false;
-    state.inventory = inventorySnapshot;
-    if (prevCodexItems && state.codex) {
-      state.codex.items = prevCodexItems;
-    }
-    v12.v12GatherResonanceProgress = prevProgress;
-    v12.v12GatherResonanceSettledIds = prevSettledIds;
-    v12.v12GatherResonanceNextSeq = prevNextSeq;
-    v12.v12GatherResonanceLastSettledSeq = prevLastSettledSeq;
-    v12.v12GatherResonanceLastSettledAt = prevLastSettledAt;
-  };
-
-  try {
-    if (bonusCount > 0) {
-      const added = addItemToInventory(state, bonusItemId, bonusCount);
-      const afterQty = getItemCount(state, bonusItemId);
-      if (!added || !Number.isSafeInteger(afterQty) || afterQty !== beforeQty + bonusCount) {
-        rollback();
-        return noop;
-      }
-    }
-
-    v12.v12GatherResonanceProgress = nextProgress;
-    record.consumed = true;
-    v12.v12GatherResonanceNextSeq = Math.max(prevNextSeq, record.seq);
-    v12.v12GatherResonanceLastSettledSeq = Math.max(prevLastSettledSeq, record.seq);
-    const watermarkAdvance = record.batchEndAt ?? record.issuedAt;
-    if (watermarkAdvance <= V12_WINDOW_MAX_CREDIBLE_CLOCK_MS) {
-      v12.v12GatherResonanceLastSettledAt = Math.max(prevLastSettledAt, watermarkAdvance);
-    }
-
-    const nextSettledIds = [...prevSettledIds, record.credentialId];
-    if (batchMarker !== null) {
-      nextSettledIds.push(batchMarker);
-    }
-    v12.v12GatherResonanceSettledIds =
-      nextSettledIds.length > MAX_V12_GATHER_SETTLED_IDS
-        ? nextSettledIds.slice(nextSettledIds.length - MAX_V12_GATHER_SETTLED_IDS)
-        : nextSettledIds;
-
-    return {
-      ok: true,
-      triggered: bonusCount > 0,
-      bonusCount,
-      itemId: bonusCount > 0 ? bonusItemId : null,
-      prevProgress,
-      nextProgress,
-    };
-  } catch {
-    rollback();
-    return noop;
+  const nextIds = [...prevSettledIds, credentialId];
+  if (batchMarker !== null) {
+    nextIds.push(batchMarker);
   }
+  const boundedNextIds =
+    nextIds.length > MAX_V12_GATHER_SETTLED_IDS
+      ? nextIds.slice(nextIds.length - MAX_V12_GATHER_SETTLED_IDS)
+      : nextIds;
+
+  const issuedAt = Math.floor(effectiveNow);
+  const watermarkAdvance = rawBatchEndAt ?? issuedAt;
+
+  return Object.freeze({
+    credentialId,
+    seq,
+    saveId,
+    saveVersion,
+    actionId: officialAction.id,
+    actionModId: 'perfect_zhetian',
+    mapId: officialAction.reqMapId!,
+    outputItemId: officialAction.outputItemId,
+    source: params.source,
+    offlineBatchId,
+    batchEndAt: rawBatchEndAt,
+    verifiedCompletions: params.verifiedCompletions,
+    issuedAt,
+    bonusItemId,
+    bonusCount,
+    prevProgress,
+    nextProgress,
+    nextSettledIds: Object.freeze(boundedNextIds),
+    prevNextSeq,
+    prevLastSettledSeq,
+    prevLastSettledAt,
+    watermarkAdvance,
+  });
 }
 
 /**
- * 对外仅暴露严格 fail-closed 的凭证消费/校验接口；
- * 不导出任何公开凭证签发器或上下文 wrapper，外部构造/伪造对象一律拒绝。
+ * 对外仅暴露严格 fail-closed 的凭证核销防绕过检测口：
+ * 本模块不导出也不内部填充任何外部可获取凭证，所有外部构造/伪造/数字入参一律安全拒绝（零状态修改）。
  */
 export function settleV12GatherResonanceBonus(
   state: GameState,
-  action: GatheringAction | undefined | null,
+  _action: GatheringAction | undefined | null,
   credential: V12GatherCompletionCredential | null | undefined,
-  now?: number
+  _now?: number
 ): {
   triggered: boolean;
   bonusCount: number;
@@ -10102,13 +9979,16 @@ export function settleV12GatherResonanceBonus(
   prevProgress: number;
   nextProgress: number;
 } {
-  const res = consumeV12GatherCredentialAtomic(state, action, credential, now);
+  const prevProgress = sanitizeV12GatherResonanceProgress(state.volume12?.v12GatherResonanceProgress);
+  if (credential && typeof credential === 'object') {
+    void unpopulatedV12GatherCredentials.get(credential);
+  }
   return {
-    triggered: res.triggered,
-    bonusCount: res.bonusCount,
-    itemId: res.itemId,
-    prevProgress: res.prevProgress,
-    nextProgress: res.nextProgress,
+    triggered: false,
+    bonusCount: 0,
+    itemId: null,
+    prevProgress,
+    nextProgress: prevProgress,
   };
 }
 
@@ -10133,7 +10013,11 @@ export function resolveUnifiedOfflineWindow(
     windowStartAt?: number;
   }
 ): UnifiedOfflineWindowResult | null {
-  if (!options || !isValidNowTimestamp(options.now)) {
+  if (
+    !options ||
+    !isValidNowTimestamp(options.now) ||
+    options.now > V12_WINDOW_MAX_CREDIBLE_CLOCK_MS
+  ) {
     return null;
   }
   const settlementNow = options.now;
@@ -10184,466 +10068,3 @@ export function resolveUnifiedOfflineWindow(
     prevGlobalWatermark,
   };
 }
-
-export interface OnlineGatherStepResult {
-  valid: boolean;
-  completed: boolean;
-  action?: GatheringAction;
-  finalQty: number;
-  isDouble: boolean;
-  mBonus?: ReturnType<typeof getMasteryBonuses>;
-  gBonus?: ReturnType<typeof getGatheringSkillBonuses>;
-  resonanceBonus: {
-    triggered: boolean;
-    bonusCount: number;
-    itemId: string | null;
-    prevProgress: number;
-    nextProgress: number;
-  };
-}
-
-/**
- * 权威在线采集推进与“主产物入库 -> 内部凭证 -> 副产结算”原子管线（由 engine.ts tickGame 调用）。
- */
-export function executeOnlineGatheringStep(
-  state: GameState,
-  dt: number,
-  options: {
-    now: number;
-    rng?: () => number;
-  }
-): OnlineGatherStepResult {
-  const prevProgress = sanitizeV12GatherResonanceProgress(state.volume12?.v12GatherResonanceProgress);
-  const emptyResonance: {
-    triggered: boolean;
-    bonusCount: number;
-    itemId: string | null;
-    prevProgress: number;
-    nextProgress: number;
-  } = {
-    triggered: false,
-    bonusCount: 0,
-    itemId: null,
-    prevProgress,
-    nextProgress: prevProgress,
-  };
-  if (
-    !options ||
-    !isValidNowTimestamp(options.now) ||
-    typeof dt !== 'number' ||
-    !Number.isFinite(dt) ||
-    dt <= 0
-  ) {
-    return { valid: false, completed: false, finalQty: 0, isDouble: false, resonanceBonus: emptyResonance };
-  }
-  if (!checkGlobalSaveWriteAccess(state, options.now, '在线采集结算').allowed) {
-    return { valid: false, completed: false, finalQty: 0, isDouble: false, resonanceBonus: emptyResonance };
-  }
-  if (state.activity?.type !== 'gathering') {
-    return { valid: false, completed: false, finalQty: 0, isDouble: false, resonanceBonus: emptyResonance };
-  }
-  const activity = state.activity;
-  const action = GATHERING_ACTIONS.find(
-    (a) => a.id === activity.actionId && a.skillId === activity.skillId
-  );
-  const reqMap = action?.reqMapId ? MAPS[action.reqMapId] : undefined;
-  const curMap = MAPS[state.currentMapId];
-  const skillLvl = action ? (state.skills[action.skillId]?.level ?? 1) : 0;
-  if (
-    !action ||
-    (action.modId && !isModEnabled(state, action.modId)) ||
-    reqMap?.restrictedReference ||
-    reqMap?.zoneType === 'restricted_reference' ||
-    curMap?.restrictedReference ||
-    curMap?.zoneType === 'restricted_reference' ||
-    !checkV12GatheringAccess(state, action).ok ||
-    skillLvl < action.reqLevel
-  ) {
-    return { valid: false, completed: false, finalQty: 0, isDouble: false, resonanceBonus: emptyResonance };
-  }
-
-  const masteryLvl = state.mastery[action.id]?.level ?? 1;
-  const mBonus = getMasteryBonuses(masteryLvl);
-  const gBonus = getGatheringSkillBonuses(skillLvl);
-  const effectiveDuration = Math.max(
-    0.6,
-    action.durationSec / (mBonus.speedMult * (1 + gBonus.speedBonusPct))
-  );
-
-  const curProgressSec =
-    typeof activity.progressSec === 'number' && Number.isFinite(activity.progressSec) && activity.progressSec >= 0
-      ? activity.progressSec
-      : 0;
-  const nextProgressSec = curProgressSec + dt;
-  activity.progressSec = nextProgressSec;
-
-  if (nextProgressSec < effectiveDuration) {
-    return {
-      valid: true,
-      completed: false,
-      action,
-      finalQty: 0,
-      isDouble: false,
-      mBonus,
-      gBonus,
-      resonanceBonus: emptyResonance,
-    };
-  }
-
-  const rng = options.rng ?? Math.random;
-  const baseQty = Math.floor(
-    action.outputQty[0] + rng() * (action.outputQty[1] - action.outputQty[0] + 1)
-  );
-  const scaledQty = Math.max(1, Math.round(baseQty * (1 + gBonus.yieldBonusPct)));
-  const isDouble = rng() < mBonus.doubleYieldChance;
-  const finalQty = isDouble ? scaledQty * 2 : scaledQty;
-  if (!Number.isSafeInteger(finalQty) || finalQty <= 0) {
-    return {
-      valid: true,
-      completed: false,
-      action,
-      finalQty: 0,
-      isDouble: false,
-      mBonus,
-      gBonus,
-      resonanceBonus: emptyResonance,
-    };
-  }
-
-  const inventorySnapshot = state.inventory.map((entry) => ({
-    ...entry,
-    ...(entry.affixes ? { affixes: entry.affixes.map((af) => ({ ...af })) } : {}),
-  }));
-  const prevCodexItems = Array.isArray(state.codex?.items) ? [...state.codex.items] : undefined;
-  const prevV12 = state.volume12
-    ? {
-        progress: state.volume12.v12GatherResonanceProgress,
-        settledIds: Array.isArray(state.volume12.v12GatherResonanceSettledIds)
-          ? [...state.volume12.v12GatherResonanceSettledIds]
-          : undefined,
-        nextSeq: state.volume12.v12GatherResonanceNextSeq,
-        lastSettledSeq: state.volume12.v12GatherResonanceLastSettledSeq,
-        lastSettledAt: state.volume12.v12GatherResonanceLastSettledAt,
-      }
-    : null;
-
-  const rollbackFullCycle = () => {
-    activity.progressSec = curProgressSec;
-    state.inventory = inventorySnapshot;
-    if (prevCodexItems && state.codex) {
-      state.codex.items = prevCodexItems;
-    }
-    if (state.volume12 && prevV12) {
-      state.volume12.v12GatherResonanceProgress = prevV12.progress;
-      state.volume12.v12GatherResonanceSettledIds = prevV12.settledIds;
-      state.volume12.v12GatherResonanceNextSeq = prevV12.nextSeq;
-      state.volume12.v12GatherResonanceLastSettledSeq = prevV12.lastSettledSeq;
-      state.volume12.v12GatherResonanceLastSettledAt = prevV12.lastSettledAt;
-    }
-  };
-
-  activity.progressSec = nextProgressSec - effectiveDuration;
-  const beforeMainQty = getItemCount(state, action.outputItemId);
-  const mainAdded = addItemToInventory(state, action.outputItemId, finalQty);
-  const afterMainQty = getItemCount(state, action.outputItemId);
-  if (
-    !mainAdded ||
-    !Number.isSafeInteger(beforeMainQty) ||
-    !Number.isSafeInteger(afterMainQty) ||
-    afterMainQty !== beforeMainQty + finalQty
-  ) {
-    rollbackFullCycle();
-    return {
-      valid: true,
-      completed: false,
-      action,
-      finalQty: 0,
-      isDouble: false,
-      mBonus,
-      gBonus,
-      resonanceBonus: emptyResonance,
-    };
-  }
-
-  let resonanceBonus = emptyResonance;
-  if (validateV12GatherSettlePermissions(state, action, options.now).ok) {
-    const cred = issueV12GatherCompletionCredentialInternal(state, action, {
-      source: 'online',
-      verifiedCompletions: 1,
-      batchEndAt: null,
-      now: options.now,
-    });
-    const res = consumeV12GatherCredentialAtomic(state, action, cred, options.now);
-    if (!cred || !res.ok) {
-      rollbackFullCycle();
-      return {
-        valid: true,
-        completed: false,
-        action,
-        finalQty: 0,
-        isDouble: false,
-        mBonus,
-        gBonus,
-        resonanceBonus: emptyResonance,
-      };
-    }
-    resonanceBonus = {
-      triggered: res.triggered,
-      bonusCount: res.bonusCount,
-      itemId: res.itemId,
-      prevProgress: res.prevProgress,
-      nextProgress: res.nextProgress,
-    };
-  }
-
-  return {
-    valid: true,
-    completed: true,
-    action,
-    finalQty,
-    isDouble,
-    mBonus,
-    gBonus,
-    resonanceBonus,
-  };
-}
-
-export interface OfflineGatherBatchResult {
-  valid: boolean;
-  settled: boolean;
-  action?: GatheringAction;
-  completions: number;
-  totalOut: number;
-  mBonus?: ReturnType<typeof getMasteryBonuses>;
-  gBonus?: ReturnType<typeof getGatheringSkillBonuses>;
-  resonanceBonus: {
-    triggered: boolean;
-    bonusCount: number;
-    itemId: string | null;
-    prevProgress: number;
-    nextProgress: number;
-  };
-}
-
-/**
- * 权威离线采集“统一水位线窗口计算 -> 主产物入库 -> 内部凭证 -> 副产结算”原子管线（由 offlineSystem.ts 调用）。
- */
-export function executeOfflineGatheringBatch(
-  state: GameState,
-  options: {
-    now: number;
-    windowStartAt?: number;
-    elapsedSecondsRaw: number;
-    maxGatherSec?: number;
-  }
-): OfflineGatherBatchResult {
-  const prevProgress = sanitizeV12GatherResonanceProgress(state.volume12?.v12GatherResonanceProgress);
-  const emptyResonance: {
-    triggered: boolean;
-    bonusCount: number;
-    itemId: string | null;
-    prevProgress: number;
-    nextProgress: number;
-  } = {
-    triggered: false,
-    bonusCount: 0,
-    itemId: null,
-    prevProgress,
-    nextProgress: prevProgress,
-  };
-  if (!options || !isValidNowTimestamp(options.now)) {
-    return { valid: false, settled: false, completions: 0, totalOut: 0, resonanceBonus: emptyResonance };
-  }
-  if (!checkGlobalSaveWriteAccess(state, options.now, '离线采集结算').allowed) {
-    return { valid: false, settled: false, completions: 0, totalOut: 0, resonanceBonus: emptyResonance };
-  }
-  const win = resolveUnifiedOfflineWindow(state, options.elapsedSecondsRaw, {
-    now: options.now,
-    windowStartAt: options.windowStartAt,
-  });
-  if (!win || state.activity?.type !== 'gathering') {
-    return { valid: false, settled: false, completions: 0, totalOut: 0, resonanceBonus: emptyResonance };
-  }
-
-  const gatherActivity = state.activity;
-  const currentActionId = gatherActivity.actionId;
-  const action = GATHERING_ACTIONS.find(
-    (a) => a.id === currentActionId && a.skillId === gatherActivity.skillId
-  );
-  const gatherTargetMap = MAPS[action?.reqMapId ?? state.currentMapId];
-  const gatherMapIdCheck = action?.reqMapId ?? state.currentMapId;
-  const v12GatherAuth =
-    !!action &&
-    checkV12GatheringAccess(state, action).ok &&
-    (!isV12Map(gatherMapIdCheck) ||
-      !isModEnabled(state, 'perfect_zhetian') ||
-      checkV12OperationAuthority(state, 'map_travel', gatherMapIdCheck, options.now).ok);
-  if (
-    !action ||
-    !v12GatherAuth ||
-    (action.modId && !isModEnabled(state, action.modId)) ||
-    gatherTargetMap?.restrictedReference ||
-    gatherTargetMap?.zoneType === 'restricted_reference'
-  ) {
-    return { valid: false, settled: false, completions: 0, totalOut: 0, resonanceBonus: emptyResonance };
-  }
-
-  let effectiveGatherSec = win.durationSec;
-  if (typeof options.maxGatherSec === 'number' && Number.isFinite(options.maxGatherSec)) {
-    effectiveGatherSec = Math.max(0, Math.min(effectiveGatherSec, Math.floor(options.maxGatherSec)));
-  }
-
-  const isOfficialV12Action =
-    action.modId === 'perfect_zhetian' &&
-    typeof action.reqMapId === 'string' &&
-    isV12Map(action.reqMapId);
-  let effectiveBatchStart = win.effectiveStart;
-  if (isOfficialV12Action) {
-    const v12GatherWatermark = sanitizeV12GatherResonanceLastSettledAt(
-      state.volume12?.v12GatherResonanceLastSettledAt
-    );
-    effectiveBatchStart = Math.max(win.effectiveStart, v12GatherWatermark);
-    const unconsumedV12Sec = Math.max(0, Math.floor((options.now - effectiveBatchStart) / 1000));
-    effectiveGatherSec = Math.min(effectiveGatherSec, unconsumedV12Sec);
-  }
-
-  const masteryLvl = state.mastery[action.id]?.level ?? 1;
-  const mBonus = getMasteryBonuses(masteryLvl);
-  const gBonus = getGatheringSkillBonuses(state.skills[action.skillId]?.level ?? 1);
-  const effectiveDur = Math.max(
-    0.6,
-    action.durationSec / (mBonus.speedMult * (1 + gBonus.speedBonusPct))
-  );
-  const completions = Math.min(
-    MAX_V12_OFFLINE_GATHER_COMPLETIONS,
-    Math.floor(effectiveGatherSec / effectiveDur)
-  );
-  if (completions <= 0 || !Number.isSafeInteger(completions)) {
-    return {
-      valid: true,
-      settled: false,
-      action,
-      completions: 0,
-      totalOut: 0,
-      mBonus,
-      gBonus,
-      resonanceBonus: emptyResonance,
-    };
-  }
-
-  const avgQty = (action.outputQty[0] + action.outputQty[1]) / 2;
-  const totalOut = Math.max(
-    1,
-    Math.round(completions * avgQty * (1 + gBonus.yieldBonusPct) * (1 + mBonus.doubleYieldChance))
-  );
-  if (!Number.isSafeInteger(totalOut) || totalOut <= 0) {
-    return {
-      valid: true,
-      settled: false,
-      action,
-      completions: 0,
-      totalOut: 0,
-      mBonus,
-      gBonus,
-      resonanceBonus: emptyResonance,
-    };
-  }
-
-  const inventorySnapshot = state.inventory.map((entry) => ({
-    ...entry,
-    ...(entry.affixes ? { affixes: entry.affixes.map((af) => ({ ...af })) } : {}),
-  }));
-  const prevCodexItems = Array.isArray(state.codex?.items) ? [...state.codex.items] : undefined;
-  const prevV12 = state.volume12
-    ? {
-        progress: state.volume12.v12GatherResonanceProgress,
-        settledIds: Array.isArray(state.volume12.v12GatherResonanceSettledIds)
-          ? [...state.volume12.v12GatherResonanceSettledIds]
-          : undefined,
-        nextSeq: state.volume12.v12GatherResonanceNextSeq,
-        lastSettledSeq: state.volume12.v12GatherResonanceLastSettledSeq,
-        lastSettledAt: state.volume12.v12GatherResonanceLastSettledAt,
-      }
-    : null;
-
-  const rollbackFullBatch = () => {
-    state.inventory = inventorySnapshot;
-    if (prevCodexItems && state.codex) {
-      state.codex.items = prevCodexItems;
-    }
-    if (state.volume12 && prevV12) {
-      state.volume12.v12GatherResonanceProgress = prevV12.progress;
-      state.volume12.v12GatherResonanceSettledIds = prevV12.settledIds;
-      state.volume12.v12GatherResonanceNextSeq = prevV12.nextSeq;
-      state.volume12.v12GatherResonanceLastSettledSeq = prevV12.lastSettledSeq;
-      state.volume12.v12GatherResonanceLastSettledAt = prevV12.lastSettledAt;
-    }
-  };
-
-  const beforeMainQty = getItemCount(state, action.outputItemId);
-  const mainAdded = addItemToInventory(state, action.outputItemId, totalOut);
-  const afterMainQty = getItemCount(state, action.outputItemId);
-  if (
-    !mainAdded ||
-    !Number.isSafeInteger(beforeMainQty) ||
-    !Number.isSafeInteger(afterMainQty) ||
-    afterMainQty !== beforeMainQty + totalOut
-  ) {
-    rollbackFullBatch();
-    return {
-      valid: true,
-      settled: false,
-      action,
-      completions: 0,
-      totalOut: 0,
-      mBonus,
-      gBonus,
-      resonanceBonus: emptyResonance,
-    };
-  }
-
-  let resonanceBonus = emptyResonance;
-  if (validateV12GatherSettlePermissions(state, action, options.now).ok) {
-    const offlineBatchId = `v12_off_gather_${state.saveId}_${effectiveBatchStart}_${Math.floor(options.now)}_${action.id}`;
-    const cred = issueV12GatherCompletionCredentialInternal(state, action, {
-      source: 'offline',
-      verifiedCompletions: completions,
-      offlineBatchId,
-      batchEndAt: options.now,
-      now: options.now,
-    });
-    const res = consumeV12GatherCredentialAtomic(state, action, cred, options.now);
-    if (!cred || !res.ok) {
-      rollbackFullBatch();
-      return {
-        valid: true,
-        settled: false,
-        action,
-        completions: 0,
-        totalOut: 0,
-        mBonus,
-        gBonus,
-        resonanceBonus: emptyResonance,
-      };
-    }
-    resonanceBonus = {
-      triggered: res.triggered,
-      bonusCount: res.bonusCount,
-      itemId: res.itemId,
-      prevProgress: res.prevProgress,
-      nextProgress: res.nextProgress,
-    };
-  }
-
-  return {
-    valid: true,
-    settled: true,
-    action,
-    completions,
-    totalOut,
-    mBonus,
-    gBonus,
-    resonanceBonus,
-  };
-}
-

@@ -1,7 +1,11 @@
 import { ITEMS, RARITY_META } from '../data/items';
 import { MAPS, MONSTERS } from '../data/maps';
 import { CRAFTING_RECIPES, GATHERING_ACTIONS, SKILLS } from '../data/skills';
-import { GameState } from '../types';
+import {
+  GameState,
+  GatheringAction,
+  V12GatherCompletionCredential,
+} from '../types';
 import { isMultiPhaseMonster } from './bossPhaseEngine';
 import { tickCombat } from './combatSystem';
 import { tickExplorationTimers } from './explorationSystem';
@@ -9,6 +13,7 @@ import {
   addItemToInventory,
   areSlotsCompatibleForInPlaceUpgrade,
   consumeCraftingIngredients,
+  getItemCount,
   hasCraftingIngredients,
   placeCraftedEquipmentInSlot,
 } from './inventorySystem';
@@ -31,10 +36,17 @@ import {
   checkGlobalSaveWriteAccess,
   checkV12GatheringAccess,
   checkV12RecipeAuthority,
-  executeOnlineGatheringStep,
+  isOfficialV12GatheringAction,
   isV12Map,
   isValidNowTimestamp,
+  prepareV12GatherResonancePlan,
+  PreparedV12GatherResonancePlan,
+  sanitizeV12GatherOnlineLastTickAt,
+  sanitizeV12GatherResonanceLastSettledAt,
+  sanitizeV12GatherResonanceProgress,
   settleV12CorruptionExposure,
+  V12_WINDOW_MAX_CREDIBLE_CLOCK_MS,
+  validateV12GatherSettlePermissions,
 } from './volume12System';
 
 export interface TickEvents {
@@ -267,6 +279,424 @@ export function stopActivity(state: GameState, now?: number): void {
 
 export const GAME_SPEED_OPTIONS = [1, 2, 5, 10] as const;
 
+const advanceGameOnlineGatherContextByState = new WeakMap<
+  GameState,
+  { now: number; timeMode?: 'wall_clock' | 'simulated' }
+>();
+
+const issuedOnlineV12GatherCredentials = new WeakMap<
+  V12GatherCompletionCredential,
+  {
+    readonly plan: PreparedV12GatherResonancePlan;
+    consumed: boolean;
+  }
+>();
+
+function commitOnlineV12GatherPlanAtomic(
+  state: GameState,
+  action: GatheringAction,
+  now: number
+): {
+  ok: boolean;
+  triggered: boolean;
+  bonusCount: number;
+  itemId: string | null;
+  prevProgress: number;
+  nextProgress: number;
+} {
+  const prevProgress = sanitizeV12GatherResonanceProgress(
+    state.volume12?.v12GatherResonanceProgress
+  );
+  const noop = {
+    ok: false,
+    triggered: false,
+    bonusCount: 0,
+    itemId: null,
+    prevProgress,
+    nextProgress: prevProgress,
+  };
+  const ctx = advanceGameOnlineGatherContextByState.get(state);
+  if (!ctx || ctx.now !== now) {
+    return noop;
+  }
+  const plan = prepareV12GatherResonancePlan(state, action, {
+    source: 'online',
+    verifiedCompletions: 1,
+    offlineBatchId: null,
+    batchEndAt: null,
+    now,
+  });
+  if (!plan) {
+    return noop;
+  }
+
+  const credential: V12GatherCompletionCredential = Object.freeze({
+    credentialId: plan.credentialId,
+    saveId: plan.saveId,
+    saveVersion: plan.saveVersion,
+    modId: 'perfect_zhetian',
+    modEnabled: true,
+    actionId: plan.actionId,
+    actionModId: plan.actionModId,
+    mapId: plan.mapId,
+    outputItemId: plan.outputItemId,
+    source: 'online',
+    offlineBatchId: null,
+    verifiedCompletions: 1,
+    issuedAt: plan.issuedAt,
+    consumed: false,
+  });
+  issuedOnlineV12GatherCredentials.set(credential, { plan, consumed: false });
+
+  const reg = issuedOnlineV12GatherCredentials.get(credential);
+  if (
+    !reg ||
+    reg.consumed ||
+    credential.consumed ||
+    reg.plan.credentialId !== credential.credentialId ||
+    state.saveId?.trim() !== reg.plan.saveId ||
+    (typeof state.version === 'number' ? state.version : 0) !== reg.plan.saveVersion ||
+    !validateV12GatherSettlePermissions(state, action, now).ok
+  ) {
+    return noop;
+  }
+
+  const v12 = state.volume12!;
+  const beforeQty = getItemCount(state, reg.plan.bonusItemId);
+  if (
+    !Number.isSafeInteger(beforeQty) ||
+    beforeQty < 0 ||
+    reg.plan.bonusCount > Number.MAX_SAFE_INTEGER - beforeQty
+  ) {
+    return noop;
+  }
+  if (reg.plan.bonusCount > 0) {
+    const added = addItemToInventory(state, reg.plan.bonusItemId, reg.plan.bonusCount);
+    const afterQty = getItemCount(state, reg.plan.bonusItemId);
+    if (!added || !Number.isSafeInteger(afterQty) || afterQty !== beforeQty + reg.plan.bonusCount) {
+      return noop;
+    }
+  }
+
+  v12.v12GatherResonanceProgress = reg.plan.nextProgress;
+  reg.consumed = true;
+  v12.v12GatherResonanceNextSeq = Math.max(reg.plan.prevNextSeq, reg.plan.seq);
+  v12.v12GatherResonanceLastSettledSeq = Math.max(reg.plan.prevLastSettledSeq, reg.plan.seq);
+  if (reg.plan.watermarkAdvance <= V12_WINDOW_MAX_CREDIBLE_CLOCK_MS) {
+    v12.v12GatherResonanceLastSettledAt = Math.max(
+      reg.plan.prevLastSettledAt,
+      reg.plan.watermarkAdvance
+    );
+  }
+  v12.v12GatherResonanceSettledIds = [...reg.plan.nextSettledIds];
+
+  return {
+    ok: true,
+    triggered: reg.plan.bonusCount > 0,
+    bonusCount: reg.plan.bonusCount,
+    itemId: reg.plan.bonusCount > 0 ? reg.plan.bonusItemId : null,
+    prevProgress: reg.plan.prevProgress,
+    nextProgress: reg.plan.nextProgress,
+  };
+}
+
+interface OnlineGatherStepInternalResult {
+  valid: boolean;
+  completed: boolean;
+  action?: GatheringAction;
+  finalQty: number;
+  isDouble: boolean;
+  mBonus?: ReturnType<typeof getMasteryBonuses>;
+  gBonus?: ReturnType<typeof getGatheringSkillBonuses>;
+  resonanceBonus: {
+    triggered: boolean;
+    bonusCount: number;
+    itemId: string | null;
+    prevProgress: number;
+    nextProgress: number;
+  };
+}
+
+function executeOnlineGatheringStepInternal(
+  state: GameState,
+  dt: number,
+  options: {
+    now: number;
+    rng?: () => number;
+    timeMode?: 'wall_clock' | 'simulated';
+    frameBudgetSec?: number;
+  }
+): OnlineGatherStepInternalResult {
+  const prevProgress = sanitizeV12GatherResonanceProgress(
+    state.volume12?.v12GatherResonanceProgress
+  );
+  const emptyResonance: {
+    triggered: boolean;
+    bonusCount: number;
+    itemId: string | null;
+    prevProgress: number;
+    nextProgress: number;
+  } = {
+    triggered: false,
+    bonusCount: 0,
+    itemId: null,
+    prevProgress,
+    nextProgress: prevProgress,
+  };
+  if (
+    !options ||
+    !isValidNowTimestamp(options.now) ||
+    options.now > V12_WINDOW_MAX_CREDIBLE_CLOCK_MS ||
+    typeof dt !== 'number' ||
+    !Number.isFinite(dt) ||
+    dt <= 0
+  ) {
+    return {
+      valid: false,
+      completed: false,
+      finalQty: 0,
+      isDouble: false,
+      resonanceBonus: emptyResonance,
+    };
+  }
+  if (!checkGlobalSaveWriteAccess(state, options.now, '在线采集结算').allowed) {
+    return {
+      valid: false,
+      completed: false,
+      finalQty: 0,
+      isDouble: false,
+      resonanceBonus: emptyResonance,
+    };
+  }
+  if (state.activity?.type !== 'gathering') {
+    return {
+      valid: false,
+      completed: false,
+      finalQty: 0,
+      isDouble: false,
+      resonanceBonus: emptyResonance,
+    };
+  }
+  const activity = state.activity;
+  const action = GATHERING_ACTIONS.find(
+    (a) => a.id === activity.actionId && a.skillId === activity.skillId
+  );
+  const reqMap = action?.reqMapId ? MAPS[action.reqMapId] : undefined;
+  const curMap = MAPS[state.currentMapId];
+  const skillLvl = action ? (state.skills[action.skillId]?.level ?? 1) : 0;
+  if (
+    !action ||
+    (action.modId && !isModEnabled(state, action.modId)) ||
+    reqMap?.restrictedReference ||
+    reqMap?.zoneType === 'restricted_reference' ||
+    curMap?.restrictedReference ||
+    curMap?.zoneType === 'restricted_reference' ||
+    !checkV12GatheringAccess(state, action).ok ||
+    skillLvl < action.reqLevel
+  ) {
+    return {
+      valid: false,
+      completed: false,
+      finalQty: 0,
+      isDouble: false,
+      resonanceBonus: emptyResonance,
+    };
+  }
+
+  const isV12Official = isOfficialV12GatheringAction(action);
+  if (isV12Official) {
+    const authCtx = advanceGameOnlineGatherContextByState.get(state);
+    if (!authCtx || authCtx.now !== options.now) {
+      return {
+        valid: false,
+        completed: false,
+        finalQty: 0,
+        isDouble: false,
+        resonanceBonus: emptyResonance,
+      };
+    }
+  }
+
+  const masteryLvl = state.mastery[action.id]?.level ?? 1;
+  const mBonus = getMasteryBonuses(masteryLvl);
+  const gBonus = getGatheringSkillBonuses(skillLvl);
+  const effectiveDuration = Math.max(
+    0.6,
+    action.durationSec / (mBonus.speedMult * (1 + gBonus.speedBonusPct))
+  );
+
+  let effectiveDt = dt;
+  if (isV12Official && options.timeMode !== 'simulated') {
+    if (options.frameBudgetSec !== undefined) {
+      effectiveDt = Math.max(0, Math.min(dt, options.frameBudgetSec));
+    } else if (state.volume12) {
+      const prevGatherAt = sanitizeV12GatherOnlineLastTickAt(
+        state.volume12.v12GatherOnlineLastTickAt
+      );
+      if (prevGatherAt > 0) {
+        effectiveDt =
+          options.now <= prevGatherAt
+            ? 0
+            : Math.max(0, Math.min(dt, (options.now - prevGatherAt) / 1000));
+      }
+    }
+    if (effectiveDt <= 0) {
+      return {
+        valid: true,
+        completed: false,
+        action,
+        finalQty: 0,
+        isDouble: false,
+        mBonus,
+        gBonus,
+        resonanceBonus: emptyResonance,
+      };
+    }
+    if (state.volume12) {
+      const prevGatherAt = sanitizeV12GatherOnlineLastTickAt(
+        state.volume12.v12GatherOnlineLastTickAt
+      );
+      state.volume12.v12GatherOnlineLastTickAt = Math.max(
+        prevGatherAt,
+        Math.floor(options.now)
+      );
+    }
+  }
+
+  const curProgressSec =
+    typeof activity.progressSec === 'number' &&
+    Number.isFinite(activity.progressSec) &&
+    activity.progressSec >= 0
+      ? activity.progressSec
+      : 0;
+  const nextProgressSec = curProgressSec + effectiveDt;
+  activity.progressSec = nextProgressSec;
+
+  if (nextProgressSec < effectiveDuration) {
+    return {
+      valid: true,
+      completed: false,
+      action,
+      finalQty: 0,
+      isDouble: false,
+      mBonus,
+      gBonus,
+      resonanceBonus: emptyResonance,
+    };
+  }
+
+  const rng = options.rng ?? Math.random;
+  const baseQty = Math.floor(
+    action.outputQty[0] + rng() * (action.outputQty[1] - action.outputQty[0] + 1)
+  );
+  const scaledQty = Math.max(1, Math.round(baseQty * (1 + gBonus.yieldBonusPct)));
+  const isDouble = rng() < mBonus.doubleYieldChance;
+  const finalQty = isDouble ? scaledQty * 2 : scaledQty;
+  if (!Number.isSafeInteger(finalQty) || finalQty <= 0) {
+    return {
+      valid: true,
+      completed: false,
+      action,
+      finalQty: 0,
+      isDouble: false,
+      mBonus,
+      gBonus,
+      resonanceBonus: emptyResonance,
+    };
+  }
+
+  const inventorySnapshot = state.inventory.map((entry) => ({
+    ...entry,
+    ...(entry.affixes ? { affixes: entry.affixes.map((af) => ({ ...af })) } : {}),
+  }));
+  const prevCodexItems = Array.isArray(state.codex?.items) ? [...state.codex.items] : undefined;
+  const prevV12 = state.volume12
+    ? {
+        progress: state.volume12.v12GatherResonanceProgress,
+        settledIds: Array.isArray(state.volume12.v12GatherResonanceSettledIds)
+          ? [...state.volume12.v12GatherResonanceSettledIds]
+          : undefined,
+        nextSeq: state.volume12.v12GatherResonanceNextSeq,
+        lastSettledSeq: state.volume12.v12GatherResonanceLastSettledSeq,
+        lastSettledAt: state.volume12.v12GatherResonanceLastSettledAt,
+      }
+    : null;
+
+  const rollbackFullCycle = () => {
+    activity.progressSec = curProgressSec;
+    state.inventory = inventorySnapshot;
+    if (prevCodexItems && state.codex) {
+      state.codex.items = prevCodexItems;
+    }
+    if (state.volume12 && prevV12) {
+      state.volume12.v12GatherResonanceProgress = prevV12.progress;
+      state.volume12.v12GatherResonanceSettledIds = prevV12.settledIds;
+      state.volume12.v12GatherResonanceNextSeq = prevV12.nextSeq;
+      state.volume12.v12GatherResonanceLastSettledSeq = prevV12.lastSettledSeq;
+      state.volume12.v12GatherResonanceLastSettledAt = prevV12.lastSettledAt;
+    }
+  };
+
+  activity.progressSec = nextProgressSec - effectiveDuration;
+  const beforeMainQty = getItemCount(state, action.outputItemId);
+  const mainAdded = addItemToInventory(state, action.outputItemId, finalQty);
+  const afterMainQty = getItemCount(state, action.outputItemId);
+  if (
+    !mainAdded ||
+    !Number.isSafeInteger(beforeMainQty) ||
+    !Number.isSafeInteger(afterMainQty) ||
+    afterMainQty !== beforeMainQty + finalQty
+  ) {
+    rollbackFullCycle();
+    return {
+      valid: true,
+      completed: false,
+      action,
+      finalQty: 0,
+      isDouble: false,
+      mBonus,
+      gBonus,
+      resonanceBonus: emptyResonance,
+    };
+  }
+
+  let resonanceBonus = emptyResonance;
+  if (validateV12GatherSettlePermissions(state, action, options.now).ok) {
+    const res = commitOnlineV12GatherPlanAtomic(state, action, options.now);
+    if (!res.ok) {
+      rollbackFullCycle();
+      return {
+        valid: true,
+        completed: false,
+        action,
+        finalQty: 0,
+        isDouble: false,
+        mBonus,
+        gBonus,
+        resonanceBonus: emptyResonance,
+      };
+    }
+    resonanceBonus = {
+      triggered: res.triggered,
+      bonusCount: res.bonusCount,
+      itemId: res.itemId,
+      prevProgress: res.prevProgress,
+      nextProgress: res.nextProgress,
+    };
+  }
+
+  return {
+    valid: true,
+    completed: true,
+    action,
+    finalQty,
+    isDouble,
+    mBonus,
+    gBonus,
+    resonanceBonus,
+  };
+}
+
 /**
  * Advances the simulation at 1X / 2X / 5X / 10X speed by subdividing into
  * accurate <= 0.2s sub-steps so high-speed combat, gathering, crafting, and
@@ -282,7 +712,11 @@ export function advanceGame(
     timeMode?: 'wall_clock' | 'simulated';
   }
 ): TickEvents {
-  if (!options || !isValidNowTimestamp(options.now)) {
+  if (
+    !options ||
+    !isValidNowTimestamp(options.now) ||
+    options.now > V12_WINDOW_MAX_CREDIBLE_CLOCK_MS
+  ) {
     return makeIdleTickEvents(state);
   }
   const writeGate = checkGlobalSaveWriteAccess(state, options.now, '引擎步进');
@@ -298,6 +732,7 @@ export function advanceGame(
   const maxStep = 0.2;
 
   let remainingV12BudgetSec = remaining;
+  let remainingV12GatherBudgetSec = remaining;
   if (options.timeMode !== 'simulated') {
     const v12LastAt = state.volume12?.v12CorruptionLastSettledAt;
     if (typeof v12LastAt === 'number' && Number.isFinite(v12LastAt)) {
@@ -310,34 +745,74 @@ export function advanceGame(
         );
       }
     }
+
+    const prevGatherOnlineAt = sanitizeV12GatherOnlineLastTickAt(
+      state.volume12?.v12GatherOnlineLastTickAt
+    );
+    const settledAtFloor = sanitizeV12GatherResonanceLastSettledAt(
+      state.volume12?.v12GatherResonanceLastSettledAt
+    );
+    const prevOfflineMetaAt =
+      typeof state.offlineMeta?.lastSettledAt === 'number' &&
+      Number.isFinite(state.offlineMeta.lastSettledAt) &&
+      state.offlineMeta.lastSettledAt > 0 &&
+      state.offlineMeta.lastSettledAt <= V12_WINDOW_MAX_CREDIBLE_CLOCK_MS
+        ? state.offlineMeta.lastSettledAt
+        : 0;
+    const gatherFloor = Math.max(prevGatherOnlineAt, settledAtFloor, prevOfflineMetaAt);
+    if (gatherFloor > 0) {
+      if (options.now <= gatherFloor) {
+        remainingV12GatherBudgetSec = 0;
+      } else {
+        remainingV12GatherBudgetSec = Math.min(
+          remaining,
+          ((options.now - gatherFloor) / 1000) * safeSpeed
+        );
+      }
+    }
   }
 
   const agg: TickEvents = makeIdleTickEvents(state, false);
 
-  while (remaining > 0.0001) {
-    const step = Math.min(remaining, maxStep);
-    remaining -= step;
-    const stepV12Budget =
-      remainingV12BudgetSec > 0 ? Math.min(step, remainingV12BudgetSec) : 0;
-    remainingV12BudgetSec = Math.max(0, remainingV12BudgetSec - stepV12Budget);
-    const ev = tickGame(state, step, {
-      now: options.now,
-      rng,
-      timeMode: options.timeMode,
-      _v12FrameBudgetSec: stepV12Budget,
-    });
-    if (ev.playerHit) agg.playerHit = true;
-    if (ev.monsterHit) agg.monsterHit = true;
-    if (ev.killed) agg.killed = true;
-    if (ev.gathered) agg.gathered = true;
-    if (ev.crafted) agg.crafted = true;
-    if (ev.terminalTriggered) {
-      agg.terminalTriggered = true;
-      if (ev.terminalTransitionedThisTick) {
-        agg.terminalTransitionedThisTick = true;
+  advanceGameOnlineGatherContextByState.set(state, {
+    now: options.now,
+    timeMode: options.timeMode,
+  });
+  try {
+    while (remaining > 0.0001) {
+      const step = Math.min(remaining, maxStep);
+      remaining -= step;
+      const stepV12Budget =
+        remainingV12BudgetSec > 0 ? Math.min(step, remainingV12BudgetSec) : 0;
+      remainingV12BudgetSec = Math.max(0, remainingV12BudgetSec - stepV12Budget);
+      const stepV12GatherBudget =
+        remainingV12GatherBudgetSec > 0 ? Math.min(step, remainingV12GatherBudgetSec) : 0;
+      remainingV12GatherBudgetSec = Math.max(
+        0,
+        remainingV12GatherBudgetSec - stepV12GatherBudget
+      );
+      const ev = tickGame(state, step, {
+        now: options.now,
+        rng,
+        timeMode: options.timeMode,
+        _v12FrameBudgetSec: stepV12Budget,
+        _v12GatherFrameBudgetSec: stepV12GatherBudget,
+      });
+      if (ev.playerHit) agg.playerHit = true;
+      if (ev.monsterHit) agg.monsterHit = true;
+      if (ev.killed) agg.killed = true;
+      if (ev.gathered) agg.gathered = true;
+      if (ev.crafted) agg.crafted = true;
+      if (ev.terminalTriggered) {
+        agg.terminalTriggered = true;
+        if (ev.terminalTransitionedThisTick) {
+          agg.terminalTransitionedThisTick = true;
+        }
+        break;
       }
-      break;
     }
+  } finally {
+    advanceGameOnlineGatherContextByState.delete(state);
   }
 
   if (!agg.terminalTriggered && safeSpeed > 1 && state.bossRespawns) {
@@ -370,9 +845,14 @@ export function tickGame(
     rng?: () => number;
     timeMode?: 'wall_clock' | 'simulated';
     _v12FrameBudgetSec?: number;
+    _v12GatherFrameBudgetSec?: number;
   }
 ): TickEvents {
-  if (!options || !isValidNowTimestamp(options.now)) {
+  if (
+    !options ||
+    !isValidNowTimestamp(options.now) ||
+    options.now > V12_WINDOW_MAX_CREDIBLE_CLOCK_MS
+  ) {
     return makeIdleTickEvents(state);
   }
   const writeGate = checkGlobalSaveWriteAccess(state, options.now, '单帧模拟');
@@ -493,9 +973,13 @@ export function tickGame(
   }
 
   if (state.activity.type === 'gathering') {
-    const stepRes = executeOnlineGatheringStep(state, dt, {
+    const stepRes = executeOnlineGatheringStepInternal(state, dt, {
       now: options.now,
       rng,
+      timeMode: options.timeMode,
+      frameBudgetSec: advanceGameOnlineGatherContextByState.has(state)
+        ? options._v12GatherFrameBudgetSec
+        : undefined,
     });
     if (!stepRes.valid || !stepRes.action) {
       state.activity = { type: 'idle' };
