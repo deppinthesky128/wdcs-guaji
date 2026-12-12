@@ -31,8 +31,10 @@ import {
   checkGlobalSaveWriteAccess,
   checkV12GatheringAccess,
   checkV12RecipeAuthority,
+  issueV12GatherCompletionCredential,
   isV12Map,
   isValidNowTimestamp,
+  runWithV12OnlineGatherContext,
   settleV12CorruptionExposure,
   settleV12GatherResonanceBonus,
 } from './volume12System';
@@ -519,10 +521,28 @@ export function tickGame(
       const isDouble = rng() < mBonus.doubleYieldChance;
       const finalQty = isDouble ? scaledQty * 2 : scaledQty;
 
-      addItemToInventory(state, action.outputItemId, finalQty);
-      notifyQuestEvent(state, { type: 'gather', itemId: action.outputItemId, count: finalQty });
+      const mainAdded = addItemToInventory(state, action.outputItemId, finalQty);
+      if (mainAdded) {
+        notifyQuestEvent(state, { type: 'gather', itemId: action.outputItemId, count: finalQty });
+      }
 
-      const resonanceBonus = settleV12GatherResonanceBonus(state, action, 1, options.now);
+      const resonanceBonus =
+        mainAdded && Number.isSafeInteger(finalQty) && finalQty > 0
+          ? runWithV12OnlineGatherContext(state, () => {
+              const cred = issueV12GatherCompletionCredential(state, action, {
+                source: 'online',
+                verifiedCompletions: 1,
+                now: options.now,
+              });
+              return settleV12GatherResonanceBonus(state, action, cred, options.now);
+            })
+          : {
+              triggered: false,
+              bonusCount: 0,
+              itemId: null,
+              prevProgress: state.volume12?.v12GatherResonanceProgress ?? 0,
+              nextProgress: state.volume12?.v12GatherResonanceProgress ?? 0,
+            };
       let resonanceMsg = '';
       if (resonanceBonus.triggered && resonanceBonus.itemId && resonanceBonus.bonusCount > 0) {
         notifyQuestEvent(state, {

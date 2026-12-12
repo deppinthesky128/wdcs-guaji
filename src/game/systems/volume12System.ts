@@ -82,6 +82,8 @@ import {
   GameState,
   GatheringAction,
   MonsterDefinition,
+  V12GatherCompletionCredential,
+  V12GatherCompletionSource,
   V12ResonanceInscriptionId,
   V12ResonanceInscriptionSpec,
   V12ResonanceSlotId,
@@ -322,11 +324,16 @@ export function createDefaultVolume12State(): Volume12State {
     },
     resonance: createDefaultVolume12ResonanceState(),
     v12GatherResonanceProgress: 0,
+    v12GatherResonanceSettledIds: [],
+    v12GatherResonanceNextSeq: 0,
     canonBeyondJidaoAutoBreakBlocked: true,
     lastActionNote: '循第十一卷【诡异高原空间坐标】可并行开辟魂河、天帝葬坑与四极浮土三条主通道。',
     logs: [],
   };
 }
+
+export const MAX_V12_OFFLINE_GATHER_COMPLETIONS = Math.floor(86400 / 0.6);
+export const MAX_V12_GATHER_SETTLED_IDS = 200;
 
 export function sanitizeV12GatherResonanceProgress(raw: unknown): number {
   if (typeof raw !== 'number' || !Number.isFinite(raw) || raw <= 0) {
@@ -335,6 +342,30 @@ export function sanitizeV12GatherResonanceProgress(raw: unknown): number {
   const floored = Math.floor(raw);
   if (floored <= 0) return 0;
   return Math.min(4, floored);
+}
+
+export function sanitizeV12GatherResonanceSettledIds(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const item of raw) {
+    if (typeof item !== 'string') continue;
+    const trimmed = item.trim();
+    if (!trimmed || seen.has(trimmed)) continue;
+    seen.add(trimmed);
+    out.push(trimmed);
+  }
+  if (out.length > MAX_V12_GATHER_SETTLED_IDS) {
+    return out.slice(out.length - MAX_V12_GATHER_SETTLED_IDS);
+  }
+  return out;
+}
+
+export function sanitizeV12GatherResonanceNextSeq(raw: unknown): number {
+  if (typeof raw !== 'number' || !Number.isSafeInteger(raw) || raw < 0) {
+    return 0;
+  }
+  return raw;
 }
 
 function createEmptyBatch4CCoreProgression(): NonNullable<Volume12State['coreProgression']> {
@@ -4145,6 +4176,8 @@ export function cloneVolume12State(
       };
     })(),
     v12GatherResonanceProgress: sanitizeV12GatherResonanceProgress(src.v12GatherResonanceProgress),
+    v12GatherResonanceSettledIds: sanitizeV12GatherResonanceSettledIds(src.v12GatherResonanceSettledIds),
+    v12GatherResonanceNextSeq: sanitizeV12GatherResonanceNextSeq(src.v12GatherResonanceNextSeq),
     canonBeyondJidaoAutoBreakBlocked: true,
     lastActionNote:
       authReconcile.reconciled && authReconcile.reason
@@ -4727,6 +4760,12 @@ export function reconcileV12AuthorityProgress(
   };
   v12.resonance = sanitizeV12ResonanceState(v12.resonance, resonancePersistCtx);
   v12.v12GatherResonanceProgress = sanitizeV12GatherResonanceProgress(v12.v12GatherResonanceProgress);
+  v12.v12GatherResonanceSettledIds = sanitizeV12GatherResonanceSettledIds(
+    v12.v12GatherResonanceSettledIds
+  );
+  v12.v12GatherResonanceNextSeq = sanitizeV12GatherResonanceNextSeq(
+    v12.v12GatherResonanceNextSeq
+  );
 
   if (res.reconciled && res.reason) {
     if (!Array.isArray(v12.authorityHistory)) {
@@ -9596,10 +9635,218 @@ function resolveWhitelistedV12GatherBonusItemId(action: GatheringAction): string
   return 'mat_v12_primordial_l1_fragment';
 }
 
+const onlineGatherLockDepthByState = new WeakMap<GameState, number>();
+
+export function isV12OnlineGatherInProgress(state: GameState): boolean {
+  return (onlineGatherLockDepthByState.get(state) ?? 0) > 0;
+}
+
+export function runWithV12OnlineGatherContext<T>(state: GameState, fn: () => T): T {
+  const prev = onlineGatherLockDepthByState.get(state) ?? 0;
+  onlineGatherLockDepthByState.set(state, prev + 1);
+  try {
+    return fn();
+  } finally {
+    const cur = onlineGatherLockDepthByState.get(state) ?? 1;
+    if (cur <= 1) {
+      onlineGatherLockDepthByState.delete(state);
+    } else {
+      onlineGatherLockDepthByState.set(state, cur - 1);
+    }
+  }
+}
+
+interface IssuedV12GatherCredentialRecord {
+  readonly credentialId: string;
+  readonly saveId: string;
+  readonly saveVersion: number;
+  readonly modId: 'perfect_zhetian';
+  readonly modEnabled: true;
+  readonly actionId: string;
+  readonly actionModId: 'perfect_zhetian';
+  readonly mapId: string;
+  readonly outputItemId: string;
+  readonly source: V12GatherCompletionSource;
+  readonly offlineBatchId: string | null;
+  readonly verifiedCompletions: number;
+  readonly issuedAt: number;
+  consumed: boolean;
+}
+
+const issuedV12GatherCredentials = new WeakMap<
+  V12GatherCompletionCredential,
+  IssuedV12GatherCredentialRecord
+>();
+
+function validateV12GatherSettlePermissions(
+  state: GameState,
+  action: GatheringAction | undefined | null,
+  effectiveNow: number
+): { ok: true; officialAction: GatheringAction } | { ok: false } {
+  if (
+    !action ||
+    typeof action.id !== 'string' ||
+    !isModEnabled(state, 'perfect_zhetian') ||
+    state.realmIndex < 29 ||
+    !state.volume12?.enteredAt
+  ) {
+    return { ok: false };
+  }
+  const officialAction = V12_OFFICIAL_GATHERING_ACTION_MAP.get(action.id);
+  if (
+    !officialAction ||
+    officialAction.id !== action.id ||
+    action.modId !== officialAction.modId ||
+    action.reqMapId !== officialAction.reqMapId ||
+    action.outputItemId !== officialAction.outputItemId ||
+    officialAction.modId !== 'perfect_zhetian' ||
+    typeof officialAction.reqMapId !== 'string' ||
+    !isV12Map(officialAction.reqMapId)
+  ) {
+    return { ok: false };
+  }
+  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '玄渊析矿印采集共鸣结算');
+  if (!writeGate.allowed) {
+    return { ok: false };
+  }
+  const gatherAccess = checkV12GatheringAccess(state, officialAction);
+  if (!gatherAccess.ok) {
+    return { ok: false };
+  }
+  const mapAuth = checkV12OperationAuthority(
+    state,
+    'map_travel',
+    officialAction.reqMapId,
+    effectiveNow
+  );
+  if (!mapAuth.ok || !state.unlockedMaps.includes(officialAction.reqMapId)) {
+    return { ok: false };
+  }
+  const snap = getVerifiedV12RuntimeResonanceSnapshot(state);
+  if (snap.equipped.slot_explore !== 'insc_exp_abyss_miner') {
+    return { ok: false };
+  }
+  return { ok: true, officialAction };
+}
+
+export function issueV12GatherCompletionCredential(
+  state: GameState,
+  action: GatheringAction | undefined | null,
+  params: {
+    source: V12GatherCompletionSource;
+    verifiedCompletions: number;
+    offlineBatchId?: string | null;
+    now?: number;
+  }
+): V12GatherCompletionCredential | null {
+  if (!params || (params.source !== 'online' && params.source !== 'offline')) {
+    return null;
+  }
+  const effectiveNow = params.now !== undefined ? params.now : getDeterministicStateNow(state);
+  if (!isValidNowTimestamp(effectiveNow)) {
+    return null;
+  }
+  if (
+    typeof params.verifiedCompletions !== 'number' ||
+    !Number.isSafeInteger(params.verifiedCompletions) ||
+    params.verifiedCompletions < 1 ||
+    params.verifiedCompletions > MAX_V12_OFFLINE_GATHER_COMPLETIONS
+  ) {
+    return null;
+  }
+  if (params.source === 'online') {
+    if (
+      !isV12OnlineGatherInProgress(state) ||
+      params.verifiedCompletions !== 1 ||
+      params.offlineBatchId != null ||
+      state.activity?.type !== 'gathering' ||
+      state.activity.actionId !== action?.id
+    ) {
+      return null;
+    }
+  } else {
+    if (
+      (offlineResonanceLockDepthByState.get(state) ?? 0) <= 0 ||
+      typeof params.offlineBatchId !== 'string' ||
+      !params.offlineBatchId.trim()
+    ) {
+      return null;
+    }
+  }
+
+  const perm = validateV12GatherSettlePermissions(state, action, effectiveNow);
+  if (!perm.ok) {
+    return null;
+  }
+  const { officialAction } = perm;
+  const saveId =
+    typeof state.saveId === 'string' && state.saveId.trim() ? state.saveId.trim() : '';
+  if (!saveId) {
+    return null;
+  }
+  const saveVersion =
+    typeof state.version === 'number' && Number.isSafeInteger(state.version) ? state.version : 0;
+
+  const v12 = state.volume12!;
+  const settledIds = sanitizeV12GatherResonanceSettledIds(v12.v12GatherResonanceSettledIds);
+  const offlineBatchId =
+    params.source === 'offline' ? params.offlineBatchId!.trim() : null;
+  if (offlineBatchId && settledIds.includes(`batch:${offlineBatchId}`)) {
+    return null;
+  }
+
+  const nextSeq = sanitizeV12GatherResonanceNextSeq(v12.v12GatherResonanceNextSeq) + 1;
+  if (!Number.isSafeInteger(nextSeq)) {
+    return null;
+  }
+  const credentialId = `v12gc_${params.source}_${saveId}_${nextSeq}_${Math.floor(effectiveNow)}`;
+  if (settledIds.includes(credentialId)) {
+    return null;
+  }
+  v12.v12GatherResonanceNextSeq = nextSeq;
+
+  const record: IssuedV12GatherCredentialRecord = {
+    credentialId,
+    saveId,
+    saveVersion,
+    modId: 'perfect_zhetian',
+    modEnabled: true,
+    actionId: officialAction.id,
+    actionModId: 'perfect_zhetian',
+    mapId: officialAction.reqMapId!,
+    outputItemId: officialAction.outputItemId,
+    source: params.source,
+    offlineBatchId,
+    verifiedCompletions: params.verifiedCompletions,
+    issuedAt: Math.floor(effectiveNow),
+    consumed: false,
+  };
+
+  const credential: V12GatherCompletionCredential = Object.freeze({
+    credentialId: record.credentialId,
+    saveId: record.saveId,
+    saveVersion: record.saveVersion,
+    modId: record.modId,
+    modEnabled: record.modEnabled,
+    actionId: record.actionId,
+    actionModId: record.actionModId,
+    mapId: record.mapId,
+    outputItemId: record.outputItemId,
+    source: record.source,
+    offlineBatchId: record.offlineBatchId,
+    verifiedCompletions: record.verifiedCompletions,
+    issuedAt: record.issuedAt,
+    consumed: false,
+  });
+
+  issuedV12GatherCredentials.set(credential, record);
+  return credential;
+}
+
 export function settleV12GatherResonanceBonus(
   state: GameState,
   action: GatheringAction | undefined | null,
-  completionsCount: number,
+  credential: V12GatherCompletionCredential | null | undefined,
   now?: number
 ): {
   triggered: boolean;
@@ -9616,74 +9863,145 @@ export function settleV12GatherResonanceBonus(
     prevProgress,
     nextProgress: prevProgress,
   };
+  if (!credential || typeof credential !== 'object') {
+    return noop;
+  }
+  const record = issuedV12GatherCredentials.get(credential);
+  if (!record || record.consumed || credential.consumed) {
+    return noop;
+  }
   if (
-    !action ||
-    typeof action.id !== 'string' ||
-    !Number.isInteger(completionsCount) ||
-    completionsCount <= 0 ||
-    !isModEnabled(state, 'perfect_zhetian') ||
-    state.realmIndex < 29 ||
-    !state.volume12?.enteredAt
+    credential.credentialId !== record.credentialId ||
+    credential.saveId !== record.saveId ||
+    credential.saveVersion !== record.saveVersion ||
+    credential.modId !== record.modId ||
+    credential.modEnabled !== record.modEnabled ||
+    credential.actionId !== record.actionId ||
+    credential.actionModId !== record.actionModId ||
+    credential.mapId !== record.mapId ||
+    credential.outputItemId !== record.outputItemId ||
+    credential.source !== record.source ||
+    credential.offlineBatchId !== record.offlineBatchId ||
+    credential.verifiedCompletions !== record.verifiedCompletions ||
+    credential.issuedAt !== record.issuedAt
   ) {
     return noop;
   }
-  const officialAction = V12_OFFICIAL_GATHERING_ACTION_MAP.get(action.id);
-  if (
-    !officialAction ||
-    officialAction.id !== action.id ||
-    action.modId !== officialAction.modId ||
-    action.reqMapId !== officialAction.reqMapId ||
-    action.outputItemId !== officialAction.outputItemId ||
-    officialAction.modId !== 'perfect_zhetian' ||
-    typeof officialAction.reqMapId !== 'string' ||
-    !isV12Map(officialAction.reqMapId)
-  ) {
-    return noop;
-  }
+
   const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
-  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '玄渊析矿印采集共鸣结算');
-  if (!writeGate.allowed) {
+  const perm = validateV12GatherSettlePermissions(state, action, effectiveNow);
+  if (!perm.ok) {
     return noop;
   }
-  const gatherAccess = checkV12GatheringAccess(state, officialAction);
-  if (!gatherAccess.ok) {
+  const { officialAction } = perm;
+  if (
+    officialAction.id !== record.actionId ||
+    officialAction.modId !== record.actionModId ||
+    officialAction.reqMapId !== record.mapId ||
+    officialAction.outputItemId !== record.outputItemId
+  ) {
     return noop;
   }
-  const mapAuth = checkV12OperationAuthority(
-    state,
-    'map_travel',
-    officialAction.reqMapId,
-    effectiveNow
-  );
-  if (!mapAuth.ok || !state.unlockedMaps.includes(officialAction.reqMapId)) {
+
+  const stateSaveId =
+    typeof state.saveId === 'string' && state.saveId.trim() ? state.saveId.trim() : '';
+  const stateSaveVersion =
+    typeof state.version === 'number' && Number.isSafeInteger(state.version) ? state.version : 0;
+  if (!stateSaveId || stateSaveId !== record.saveId || stateSaveVersion !== record.saveVersion) {
     return noop;
   }
-  const snap = getVerifiedV12RuntimeResonanceSnapshot(state);
-  if (snap.equipped.slot_explore !== 'insc_exp_abyss_miner') {
+
+  if (
+    typeof record.verifiedCompletions !== 'number' ||
+    !Number.isSafeInteger(record.verifiedCompletions) ||
+    record.verifiedCompletions < 1 ||
+    record.verifiedCompletions > MAX_V12_OFFLINE_GATHER_COMPLETIONS ||
+    (record.source === 'online' && record.verifiedCompletions !== 1) ||
+    (record.source === 'offline' && (!record.offlineBatchId || !record.offlineBatchId.trim()))
+  ) {
+    return noop;
+  }
+
+  const v12 = state.volume12!;
+  const prevSettledIds = sanitizeV12GatherResonanceSettledIds(v12.v12GatherResonanceSettledIds);
+  const batchMarker = record.offlineBatchId ? `batch:${record.offlineBatchId}` : null;
+  if (
+    prevSettledIds.includes(record.credentialId) ||
+    (batchMarker !== null && prevSettledIds.includes(batchMarker))
+  ) {
     return noop;
   }
 
   const bonusItemId = resolveWhitelistedV12GatherBonusItemId(officialAction);
-  const totalTicks = prevProgress + completionsCount;
+  const totalTicks = prevProgress + record.verifiedCompletions;
+  if (!Number.isSafeInteger(totalTicks) || totalTicks < 1) {
+    return noop;
+  }
   const bonusCount = Math.floor(totalTicks / 5);
   const nextProgress = totalTicks % 5;
-
-  if (bonusCount > 0) {
-    const beforeQty = getItemCount(state, bonusItemId);
-    const added = addItemToInventory(state, bonusItemId, bonusCount);
-    const afterQty = getItemCount(state, bonusItemId);
-    if (!added || afterQty < beforeQty + bonusCount) {
-      return noop;
-    }
+  if (!Number.isSafeInteger(bonusCount) || bonusCount < 0) {
+    return noop;
   }
 
-  state.volume12.v12GatherResonanceProgress = nextProgress;
-  return {
-    triggered: bonusCount > 0,
-    bonusCount,
-    itemId: bonusCount > 0 ? bonusItemId : null,
-    prevProgress,
-    nextProgress,
+  const beforeQty = getItemCount(state, bonusItemId);
+  if (
+    !Number.isSafeInteger(beforeQty) ||
+    beforeQty < 0 ||
+    bonusCount > Number.MAX_SAFE_INTEGER - beforeQty
+  ) {
+    return noop;
+  }
+
+  // Pre-mutation atomic snapshots for zero-leak rollback
+  const inventorySnapshot = state.inventory.map((entry) => ({
+    ...entry,
+    ...(entry.affixes ? { affixes: entry.affixes.map((af) => ({ ...af })) } : {}),
+  }));
+  const prevCodexItems = Array.isArray(state.codex?.items) ? [...state.codex.items] : undefined;
+  const prevNextSeq = v12.v12GatherResonanceNextSeq;
+
+  const rollback = () => {
+    record.consumed = false;
+    state.inventory = inventorySnapshot;
+    if (prevCodexItems && state.codex) {
+      state.codex.items = prevCodexItems;
+    }
+    v12.v12GatherResonanceProgress = prevProgress;
+    v12.v12GatherResonanceSettledIds = prevSettledIds;
+    v12.v12GatherResonanceNextSeq = prevNextSeq;
   };
+
+  try {
+    if (bonusCount > 0) {
+      const added = addItemToInventory(state, bonusItemId, bonusCount);
+      const afterQty = getItemCount(state, bonusItemId);
+      if (!added || !Number.isSafeInteger(afterQty) || afterQty !== beforeQty + bonusCount) {
+        rollback();
+        return noop;
+      }
+    }
+
+    v12.v12GatherResonanceProgress = nextProgress;
+    record.consumed = true;
+    const nextSettledIds = [...prevSettledIds, record.credentialId];
+    if (batchMarker !== null) {
+      nextSettledIds.push(batchMarker);
+    }
+    v12.v12GatherResonanceSettledIds =
+      nextSettledIds.length > MAX_V12_GATHER_SETTLED_IDS
+        ? nextSettledIds.slice(nextSettledIds.length - MAX_V12_GATHER_SETTLED_IDS)
+        : nextSettledIds;
+
+    return {
+      triggered: bonusCount > 0,
+      bonusCount,
+      itemId: bonusCount > 0 ? bonusItemId : null,
+      prevProgress,
+      nextProgress,
+    };
+  } catch {
+    rollback();
+    return noop;
+  }
 }
 

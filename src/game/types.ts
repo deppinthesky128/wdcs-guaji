@@ -4024,9 +4024,32 @@ export interface Volume12State {
   resonance?: Volume12ResonanceState;
   /** Batch4-D-D: 玄渊析矿印确定性余数计数器（严格整数 0..4，满 5 进 1 发放合法副产） */
   v12GatherResonanceProgress?: number;
+  /** Batch4-D-D-FIX-02: 已结算采集副产凭证与离线批次防重放流水 ID 列表 */
+  v12GatherResonanceSettledIds?: string[];
+  /** Batch4-D-D-FIX-02: 采集副产完成凭证单调递增序列号 */
+  v12GatherResonanceNextSeq?: number;
   canonBeyondJidaoAutoBreakBlocked: true;
   lastActionNote: string;
   logs: { id: string; timestamp: number; message: string }[];
+}
+
+export type V12GatherCompletionSource = 'online' | 'offline';
+
+export interface V12GatherCompletionCredential {
+  readonly credentialId: string;
+  readonly saveId: string;
+  readonly saveVersion: number;
+  readonly modId: 'perfect_zhetian';
+  readonly modEnabled: true;
+  readonly actionId: string;
+  readonly actionModId: 'perfect_zhetian';
+  readonly mapId: string;
+  readonly outputItemId: string;
+  readonly source: V12GatherCompletionSource;
+  readonly offlineBatchId: string | null;
+  readonly verifiedCompletions: number;
+  readonly issuedAt: number;
+  readonly consumed: boolean;
 }
 
 export type V12ResonanceSlotId = 'slot_explore' | 'slot_corruption' | 'slot_combat';

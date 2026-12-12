@@ -37,6 +37,7 @@ import {
   enterVolume12,
   equipV12ResonanceInscription,
   evaluateV12AncestorCounterAttenuation,
+  issueV12GatherCompletionCredential,
   runWithV12OfflineSettlementContext,
   settleV12GatherResonanceBonus,
   syncVolume12Progress,
@@ -506,9 +507,27 @@ describe('Stage XII-BATCH4-D-D-FIX-01 Regression & Verification Suite', () => {
       state.unlockedMaps.push(officialAction.reqMapId!);
     }
 
+    const issueOfflineTestCred = (
+      targetState: GameState,
+      act: GatheringAction,
+      completions: number,
+      batchSuffix: string,
+      ts: number
+    ) =>
+      runWithV12OfflineSettlementContext(targetState, () =>
+        issueV12GatherCompletionCredential(targetState, act, {
+          source: 'offline',
+          verifiedCompletions: completions,
+          offlineBatchId: `fix01_d_${batchSuffix}_${ts}`,
+          now: ts,
+        })
+      );
+
     // 1. Valid 5 completions grant +1 bonus item & progress 0..4
     const qtyStart = getItemCount(state, officialAction.outputItemId);
-    const okRes = settleV12GatherResonanceBonus(state, officialAction, 5, TEST_NOW + 3_000);
+    const cred1 = issueOfflineTestCred(state, officialAction, 5, 'ok', TEST_NOW + 3_000);
+    assert.ok(cred1 !== null);
+    const okRes = settleV12GatherResonanceBonus(state, officialAction, cred1, TEST_NOW + 3_000);
     assert.equal(okRes.triggered, true);
     assert.equal(okRes.bonusCount, 1);
     assert.equal(okRes.itemId, officialAction.outputItemId);
@@ -519,6 +538,8 @@ describe('Stage XII-BATCH4-D-D-FIX-01 Regression & Verification Suite', () => {
     state.volume12!.v12GatherResonanceProgress = 3;
     const beforeTamperQty = getItemCount(state, officialAction.outputItemId);
     const beforeL1Frag = getItemCount(state, 'mat_v12_primordial_l1_fragment');
+    const validCredForTamper = issueOfflineTestCred(state, officialAction, 5, 'tamper', TEST_NOW + 4_000);
+    assert.ok(validCredForTamper !== null);
     const tamperedCases: GatheringAction[] = [
       { ...officialAction, id: 'gather_v12_forged_fake' },
       { ...officialAction, modId: undefined },
@@ -527,7 +548,7 @@ describe('Stage XII-BATCH4-D-D-FIX-01 Regression & Verification Suite', () => {
       { ...officialAction, outputItemId: VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID },
     ];
     for (const badAct of tamperedCases) {
-      const r = settleV12GatherResonanceBonus(state, badAct, 5, TEST_NOW + 4_000);
+      const r = settleV12GatherResonanceBonus(state, badAct, validCredForTamper, TEST_NOW + 4_000);
       assert.equal(r.triggered, false);
       assert.equal(r.bonusCount, 0);
       assert.equal(state.volume12!.v12GatherResonanceProgress, 3);
@@ -539,8 +560,10 @@ describe('Stage XII-BATCH4-D-D-FIX-01 Regression & Verification Suite', () => {
 
     // 3. Rejects disabled mod
     const sNoMod = parseSaveJson(serializeGameStateToJson(state), TEST_NOW + 5_000)!;
+    const credForStateChecks = issueOfflineTestCred(state, officialAction, 5, 'checks', TEST_NOW + 5_200);
+    assert.ok(credForStateChecks !== null);
     toggleModPack(sNoMod, 'perfect_zhetian', false, { bypassRealmLock: true, now: TEST_NOW + 5_100 });
-    assert.equal(settleV12GatherResonanceBonus(sNoMod, officialAction, 5, TEST_NOW + 5_200).triggered, false);
+    assert.equal(settleV12GatherResonanceBonus(sNoMod, officialAction, credForStateChecks, TEST_NOW + 5_200).triggered, false);
     assert.equal(Boolean(sNoMod.volume12), false);
     toggleModPack(sNoMod, 'perfect_zhetian', true, { bypassRealmLock: true, now: TEST_NOW + 5_250 });
     assert.equal(sNoMod.volume12?.v12GatherResonanceProgress, 3);
@@ -548,19 +571,19 @@ describe('Stage XII-BATCH4-D-D-FIX-01 Regression & Verification Suite', () => {
     // 4. Rejects realmIndex < 29
     const sLowRealm = parseSaveJson(serializeGameStateToJson(state), TEST_NOW + 5_000)!;
     sLowRealm.realmIndex = 28;
-    assert.equal(settleV12GatherResonanceBonus(sLowRealm, officialAction, 5, TEST_NOW + 5_300).triggered, false);
+    assert.equal(settleV12GatherResonanceBonus(sLowRealm, officialAction, credForStateChecks, TEST_NOW + 5_300).triggered, false);
     assert.equal(sLowRealm.volume12!.v12GatherResonanceProgress, 3);
 
     // 5. Rejects !enteredAt
     const sNoEnter = parseSaveJson(serializeGameStateToJson(state), TEST_NOW + 5_000)!;
     sNoEnter.volume12!.enteredAt = null;
-    assert.equal(settleV12GatherResonanceBonus(sNoEnter, officialAction, 5, TEST_NOW + 5_400).triggered, false);
+    assert.equal(settleV12GatherResonanceBonus(sNoEnter, officialAction, credForStateChecks, TEST_NOW + 5_400).triggered, false);
     assert.equal(sNoEnter.volume12!.v12GatherResonanceProgress, 3);
 
     // 6. Rejects read-only global save write access
     const sReadOnly = parseSaveJson(serializeGameStateToJson(state), TEST_NOW + 5_000)!;
     sReadOnly.volume12!.endingReached = 'corruption_ending';
-    assert.equal(settleV12GatherResonanceBonus(sReadOnly, officialAction, 5, TEST_NOW + 5_500).triggered, false);
+    assert.equal(settleV12GatherResonanceBonus(sReadOnly, officialAction, credForStateChecks, TEST_NOW + 5_500).triggered, false);
     assert.equal(sReadOnly.volume12!.v12GatherResonanceProgress, 3);
 
     // 7. Rejects insufficient V12 authority level (P0/P1 cannot settle M18 which requires higher authority)
@@ -569,24 +592,30 @@ describe('Stage XII-BATCH4-D-D-FIX-01 Regression & Verification Suite', () => {
     sLowAuth.volume12!.resonance = {
       equipped: { slot_explore: 'insc_exp_abyss_miner', slot_corruption: null, slot_combat: null },
     };
-    assert.equal(settleV12GatherResonanceBonus(sLowAuth, officialAction, 5, TEST_NOW + 5_600).triggered, false);
+    assert.equal(issueOfflineTestCred(sLowAuth, officialAction, 5, 'lowAuth', TEST_NOW + 5_600), null);
+    assert.equal(settleV12GatherResonanceBonus(sLowAuth, officialAction, credForStateChecks, TEST_NOW + 5_600).triggered, false);
     assert.equal(sLowAuth.volume12!.v12GatherResonanceProgress, 0);
 
     // 8. Rejects locked map even with P5 authority
     const sLockedMap = parseSaveJson(serializeGameStateToJson(state), TEST_NOW + 5_000)!;
     sLockedMap.unlockedMaps = sLockedMap.unlockedMaps.filter((m) => m !== officialAction.reqMapId);
-    assert.equal(settleV12GatherResonanceBonus(sLockedMap, officialAction, 5, TEST_NOW + 5_700).triggered, false);
+    assert.equal(issueOfflineTestCred(sLockedMap, officialAction, 5, 'lockedMap', TEST_NOW + 5_700), null);
+    assert.equal(settleV12GatherResonanceBonus(sLockedMap, officialAction, credForStateChecks, TEST_NOW + 5_700).triggered, false);
     assert.equal(sLockedMap.volume12!.v12GatherResonanceProgress, 3);
 
     // 9. Rejects when insc_exp_abyss_miner is not equipped or unverified
     const sNoMiner = parseSaveJson(serializeGameStateToJson(state), TEST_NOW + 5_000)!;
     assert.equal(equipV12ResonanceInscription(sNoMiner, 'slot_explore', 'insc_exp_veil_step').ok, true);
-    assert.equal(settleV12GatherResonanceBonus(sNoMiner, officialAction, 5, TEST_NOW + 5_800).triggered, false);
+    assert.equal(issueOfflineTestCred(sNoMiner, officialAction, 5, 'noMiner', TEST_NOW + 5_800), null);
+    assert.equal(settleV12GatherResonanceBonus(sNoMiner, officialAction, credForStateChecks, TEST_NOW + 5_800).triggered, false);
     assert.equal(sNoMiner.volume12!.v12GatherResonanceProgress, 3);
 
-    // 10. Rejects bad completionsCount (0, -5, 1.5, NaN) & preserves online/offline/save parity
-    for (const badCnt of [0, -5, 1.5, Number.NaN]) {
-      assert.equal(settleV12GatherResonanceBonus(state, officialAction, badCnt, TEST_NOW + 5_900).triggered, false);
+    // 10. Rejects bad completionsCount (0, -5, 1.5, NaN) & raw legacy number bypass
+    for (const badCnt of [0, -5, 1.5, Number.NaN, 5]) {
+      assert.equal(
+        settleV12GatherResonanceBonus(state, officialAction, badCnt as any, TEST_NOW + 5_900).triggered,
+        false
+      );
       assert.equal(state.volume12!.v12GatherResonanceProgress, 3);
     }
 

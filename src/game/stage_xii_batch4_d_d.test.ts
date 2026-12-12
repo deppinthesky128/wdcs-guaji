@@ -53,7 +53,9 @@ import {
   getV12ExplorationSpeedMultiplier,
   reconcileV12AuthorityProgress,
   reopenAltarBreakWindowWithSageResonance,
+  issueV12GatherCompletionCredential,
   runWithV12OfflineSettlementContext,
+  runWithV12OnlineGatherContext,
   sanitizeV12GatherResonanceProgress,
   settleV12CorruptionExposure,
   settleV12GatherResonanceBonus,
@@ -920,16 +922,31 @@ describe('Stage XII-BATCH4-D-D｜探索加速、统一环境乘区、战斗机�
     assert.equal(shortOff.volume12!.v12GatherResonanceProgress, 0);
     assert.equal(longOff.volume12!.v12GatherResonanceProgress, 0);
 
-    // Direct parity check on deterministic counter helper
+    // Direct parity check on deterministic counter helper (via trusted online gather credentials)
     const ctrState = parseSaveJson(serializeGameStateToJson(shortOff), TEST_NOW + 50_000)!;
+    ctrState.activity = { type: 'gathering', actionId: action.id, skillId: action.skillId, progressSec: 0 };
     const itemBefore = getItemCount(ctrState, action.outputItemId);
     for (let i = 0; i < 4; i += 1) {
-      const r = settleV12GatherResonanceBonus(ctrState, action, 1, TEST_NOW + 51_000 + i);
+      const r = runWithV12OnlineGatherContext(ctrState, () => {
+        const cred = issueV12GatherCompletionCredential(ctrState, action, {
+          source: 'online',
+          verifiedCompletions: 1,
+          now: TEST_NOW + 51_000 + i,
+        });
+        return settleV12GatherResonanceBonus(ctrState, action, cred, TEST_NOW + 51_000 + i);
+      });
       assert.equal(r.triggered, false);
       assert.equal(r.nextProgress, i + 1);
     }
     assert.equal(getItemCount(ctrState, action.outputItemId), itemBefore);
-    const r5 = settleV12GatherResonanceBonus(ctrState, action, 1, TEST_NOW + 52_000);
+    const r5 = runWithV12OnlineGatherContext(ctrState, () => {
+      const cred = issueV12GatherCompletionCredential(ctrState, action, {
+        source: 'online',
+        verifiedCompletions: 1,
+        now: TEST_NOW + 52_000,
+      });
+      return settleV12GatherResonanceBonus(ctrState, action, cred, TEST_NOW + 52_000);
+    });
     assert.equal(r5.triggered, true);
     assert.equal(r5.bonusCount, 1);
     assert.equal(r5.nextProgress, 0);
@@ -939,7 +956,15 @@ describe('Stage XII-BATCH4-D-D｜探索加速、统一环境乘区、战斗机�
     const nonV12Gather = GATHERING_ACTIONS.find((a) => !a.modId && a.id !== action.id)!;
     assert.ok(nonV12Gather);
     ctrState.volume12!.v12GatherResonanceProgress = 3;
-    const nonV12Res = settleV12GatherResonanceBonus(ctrState, nonV12Gather, 5, TEST_NOW + 53_000);
+    const nonV12Res = runWithV12OfflineSettlementContext(ctrState, () => {
+      const cred = issueV12GatherCompletionCredential(ctrState, nonV12Gather, {
+        source: 'offline',
+        verifiedCompletions: 5,
+        offlineBatchId: 'dd07_non_v12',
+        now: TEST_NOW + 53_000,
+      });
+      return settleV12GatherResonanceBonus(ctrState, nonV12Gather, cred, TEST_NOW + 53_000);
+    });
     assert.equal(nonV12Res.triggered, false);
     assert.equal(ctrState.volume12!.v12GatherResonanceProgress, 3);
 

@@ -120,7 +120,7 @@ export function addItemToInventory(
   options?: { rarityOverride?: ItemRarity; upgradeChance?: number; rng?: () => number }
 ): InventoryItem | null {
   const def = ITEMS[itemId];
-  if (!def || quantity <= 0) return null;
+  if (!def || typeof quantity !== 'number' || !Number.isFinite(quantity) || quantity <= 0) return null;
 
   if (!state.codex.items.includes(itemId)) {
     state.codex.items.push(itemId);
@@ -129,8 +129,18 @@ export function addItemToInventory(
   if (def.stackable) {
     const existing = state.inventory.find((i) => i.itemId === itemId);
     if (existing) {
+      if (
+        !Number.isFinite(existing.quantity) ||
+        existing.quantity < 0 ||
+        existing.quantity + quantity > Number.MAX_SAFE_INTEGER
+      ) {
+        return null;
+      }
       existing.quantity += quantity;
       return existing;
+    }
+    if (quantity > Number.MAX_SAFE_INTEGER) {
+      return null;
     }
     const created: InventoryItem = {
       uid: createUid('st'),

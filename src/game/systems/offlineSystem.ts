@@ -88,8 +88,10 @@ import {
   checkV12OperationAuthority,
   checkV12RecipeAuthority,
   evaluateV12CombatMechFactor,
+  issueV12GatherCompletionCredential,
   isV12Map,
   isValidNowTimestamp,
+  MAX_V12_OFFLINE_GATHER_COMPLETIONS,
   recordV12CombatVictory,
   runWithV12OfflineSettlementContext,
   sanitizeV12WindowLastTickAt,
@@ -310,9 +312,12 @@ function calculateAndApplyOfflineProgressInternal(
         0.6,
         action.durationSec / (mBonus.speedMult * (1 + gBonus.speedBonusPct))
       );
-      const completions = Math.floor(effectiveGatherSec / effectiveDur);
+      const completions = Math.min(
+        MAX_V12_OFFLINE_GATHER_COMPLETIONS,
+        Math.floor(effectiveGatherSec / effectiveDur)
+      );
 
-      if (completions > 0) {
+      if (completions > 0 && Number.isSafeInteger(completions)) {
         const avgQty = (action.outputQty[0] + action.outputQty[1]) / 2;
         const totalOut = Math.max(
           1,
@@ -320,14 +325,26 @@ function calculateAndApplyOfflineProgressInternal(
             completions * avgQty * (1 + gBonus.yieldBonusPct) * (1 + mBonus.doubleYieldChance)
           )
         );
-        addItemToInventory(state, action.outputItemId, totalOut);
-        recordItem(action.outputItemId, totalOut);
-        notifyQuestEvent(state, { type: 'gather', itemId: action.outputItemId, count: totalOut });
+        const mainAdded = addItemToInventory(state, action.outputItemId, totalOut);
+        if (mainAdded) {
+          recordItem(action.outputItemId, totalOut);
+          notifyQuestEvent(state, { type: 'gather', itemId: action.outputItemId, count: totalOut });
+        }
 
+        const offlineBatchId = `v12_off_gather_${state.saveId}_${effectiveStart}_${settlementNow}_${action.id}`;
+        const gatherCred =
+          mainAdded && Number.isSafeInteger(totalOut) && totalOut > 0
+            ? issueV12GatherCompletionCredential(state, action, {
+                source: 'offline',
+                verifiedCompletions: completions,
+                offlineBatchId,
+                now: settlementNow,
+              })
+            : null;
         const resonanceBonus = settleV12GatherResonanceBonus(
           state,
           action,
-          completions,
+          gatherCred,
           settlementNow
         );
         if (resonanceBonus.triggered && resonanceBonus.itemId && resonanceBonus.bonusCount > 0) {
