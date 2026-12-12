@@ -708,11 +708,12 @@ test('V2.1 Resource Ledger Closure Micro-Chain: shop, gather, craft, talent, tit
 
   // Gather & Craft
   assert.equal(startGatheringActivity(s, 'mine_copper').ok, true);
-  calculateAndApplyOfflineProgress(s, 1200, { now: Date.now(), rng: createSeededRng(11) });
+  const ledgerNow = Date.now();
+  calculateAndApplyOfflineProgress(s, 1200, { now: ledgerNow, rng: createSeededRng(11) });
   assert.ok(getItemCount(s, 'ore_copper') >= 3);
   const craftRes = startCraftingActivity(s, 'forge_copper_ring');
   assert.equal(craftRes.ok, true, craftRes.reason);
-  calculateAndApplyOfflineProgress(s, 600, { now: Date.now(), rng: createSeededRng(12) });
+  calculateAndApplyOfflineProgress(s, 600, { now: ledgerNow + 600_000, rng: createSeededRng(12) });
   assert.ok(getItemCount(s, 'eq_copper_ring') >= 1);
 
   // Title & Talent

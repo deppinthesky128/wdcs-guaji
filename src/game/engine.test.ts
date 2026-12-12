@@ -951,7 +951,8 @@ test('realm breakthrough validates requirements, unlocks maps & ring slots, and 
 test('offline calculation caps at 24h, simulates combat & cultivation, and safely retreats on lethal enemies', () => {
   const state = createInitialGameState('林轩', { now: 1000 });
   startCultivatingActivity(state);
-  const report = calculateAndApplyOfflineProgress(state, 30 * 3600, { now: Date.now(), rng: fixedRng });
+  const t1 = Date.now();
+  const report = calculateAndApplyOfflineProgress(state, 30 * 3600, { now: t1, rng: fixedRng });
   assert.ok(report);
   assert.equal(report.cappedAt24h, true);
   assert.equal(report.durationSec, MAX_OFFLINE_SECONDS);
@@ -960,7 +961,7 @@ test('offline calculation caps at 24h, simulates combat & cultivation, and safel
   // Lethal combat test -> should retreat safely instead of dying infinitely
   state.unlockedMaps.push('crimson_mountain');
   startCombatActivity(state, 'crimson_mountain', 'crimson_demon_lord', true);
-  const combatReport = calculateAndApplyOfflineProgress(state, 3600, { now: Date.now(), rng: fixedRng });
+  const combatReport = calculateAndApplyOfflineProgress(state, 3600, { now: t1 + 3600_000, rng: fixedRng });
   assert.ok(combatReport);
   assert.equal(combatReport.retreatedSafely, true);
   assert.equal(state.currentMapId, 'novice_village');
@@ -3059,8 +3060,9 @@ test('Stage 7 Technique 100-Level Escalation, Exact 240h Qi/Five-Elements Traini
   assert.equal(state.activity.mode, 'qiBreathingTrain');
 
   // 10 offline chunks of 24h (= 240h total) should reach Lv.99 cleanly at 1x speed
+  const branchBaseNow = Date.now();
   for (let d = 0; d < 10; d += 1) {
-    calculateAndApplyOfflineProgress(state, 86400, { now: Date.now(), rng: fixedRng });
+    calculateAndApplyOfflineProgress(state, 86400, { now: branchBaseNow + (d + 1) * 86400 * 1000, rng: fixedRng });
   }
   assert.equal(state.skills.qiBreathing.level, 99, '10 x 24h = 240h offline must hit Lv.99');
 
@@ -13315,6 +13317,7 @@ test('R22-R28 10.4: Online and Offline unified counting, dedup, defeat guard, an
   // 4. Direct online vs offline parity across R22-R25 bosses (10 kills each -> exact +10)
   const onlinePar = prepareHunter('在线10次');
   const offlinePar = prepareHunter('离线10次');
+  let offParNow = Date.now();
   for (let k = 0; k < 10; k++) {
     onlinePar.bossRespawns.exotic_supreme_projection = 0;
     assert.equal(startCombatActivity(onlinePar, 'imperial_pass', 'exotic_supreme_projection', false).ok, true);
@@ -13327,12 +13330,13 @@ test('R22-R28 10.4: Online and Offline unified counting, dedup, defeat guard, an
     offlinePar.bossRespawns.exotic_supreme_projection = 0;
     offlinePar.currentHp = computeDerivedStats(offlinePar).maxHp;
     assert.equal(startCombatActivity(offlinePar, 'imperial_pass', 'exotic_supreme_projection', true).ok, true);
-    const rep = calculateAndApplyOfflineProgress(offlinePar, 3600, { now: Date.now(), rng: () => 0.5 });
+    offParNow += 3600_000;
+    const rep = calculateAndApplyOfflineProgress(offlinePar, 3600, { now: offParNow, rng: () => 0.5 });
     assert.equal(rep?.kills, 1);
     const beforeDup = offlinePar.bossCategoryKills.zhenxian;
     // Immediate repeat offline call without restarting cannot double-apply kills
-    const repDup = calculateAndApplyOfflineProgress(offlinePar, 3600, { now: Date.now(), rng: () => 0.5 });
-    assert.equal(repDup?.kills, 0);
+    const repDup = calculateAndApplyOfflineProgress(offlinePar, 3600, { now: offParNow, rng: () => 0.5 });
+    assert.equal(repDup?.kills ?? 0, 0);
     assert.equal(offlinePar.bossCategoryKills.zhenxian, beforeDup);
   }
   assert.equal(onlinePar.bossCategoryKills.zhenxian, 10);
@@ -13349,7 +13353,8 @@ test('R22-R28 10.4: Online and Offline unified counting, dedup, defeat guard, an
     syncUnlockedMaps(offlinePar);
     offlinePar.bossRespawns[bossId] = 0;
     assert.equal(startCombatActivity(offlinePar, mapId, bossId, false).ok, true);
-    const rep = calculateAndApplyOfflineProgress(offlinePar, 3600, { now: Date.now(), rng: () => 0.5 });
+    offParNow += 3600_000;
+    const rep = calculateAndApplyOfflineProgress(offlinePar, 3600, { now: offParNow, rng: () => 0.5 });
     assert.equal(rep?.kills, 1, `Expected offline 1 kill for ${bossId}, got ${rep?.kills} (${rep?.retreatReason ?? rep?.activitySummary})`);
     assert.equal(offlinePar.bossCategoryKills[cat], 1);
   }

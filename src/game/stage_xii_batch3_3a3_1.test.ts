@@ -772,14 +772,18 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
       targetTier: 'boss',
       autoContinue: true,
     };
-    const blockedEndgameReport = calculateAndApplyOfflineProgress(state, 3600, { now: Date.now(), rng: () => 0.5 });
+    const offlineEndNow = Date.now() + 3_600_000;
+    const blockedEndgameReport = calculateAndApplyOfflineProgress(state, 3600, {
+      now: offlineEndNow,
+      rng: () => 0.5,
+    });
     assert.ok(blockedEndgameReport);
     assert.equal(blockedEndgameReport.kills, 0);
     assert.equal(state.defeatedBosses.includes('v12_boss_plateau_consciousness'), false);
     assert.equal(state.volume12?.altarFinalBattle.ancestorsTerminated, false);
 
     // 4. Persistence roundtrip preserves legitimate P0 victory & zero endgame leak
-    const roundtrip = parseSaveJson(serializeGameStateToJson(state), Date.now());
+    const roundtrip = parseSaveJson(serializeGameStateToJson(state), offlineEndNow + 1000);
     assert.ok(roundtrip);
     assert.equal(roundtrip.defeatedBosses.includes('v12_boss_soul_river_emperor'), true);
     assert.equal(roundtrip.defeatedBosses.includes('v12_boss_plateau_consciousness'), false);

@@ -53,12 +53,9 @@ import {
   getV12ExplorationSpeedMultiplier,
   reconcileV12AuthorityProgress,
   reopenAltarBreakWindowWithSageResonance,
-  issueV12GatherCompletionCredential,
   runWithV12OfflineSettlementContext,
-  runWithV12OnlineGatherContext,
   sanitizeV12GatherResonanceProgress,
   settleV12CorruptionExposure,
-  settleV12GatherResonanceBonus,
   syncVolume12Progress,
   triggerAltarFinalBattle,
   useV12PurificationPill,
@@ -922,50 +919,44 @@ describe('Stage XII-BATCH4-D-D｜探索加速、统一环境乘区、战斗机�
     assert.equal(shortOff.volume12!.v12GatherResonanceProgress, 0);
     assert.equal(longOff.volume12!.v12GatherResonanceProgress, 0);
 
-    // Direct parity check on deterministic counter helper (via trusted online gather credentials)
+    // Genuine incremental online counter check (0->1->2->3->4->0 +1 bonus) & non-V12 offline gather isolation
     const ctrState = parseSaveJson(serializeGameStateToJson(shortOff), TEST_NOW + 50_000)!;
-    ctrState.activity = { type: 'gathering', actionId: action.id, skillId: action.skillId, progressSec: 0 };
+    ctrState.volume12!.v12GatherResonanceProgress = 0;
     const itemBefore = getItemCount(ctrState, action.outputItemId);
-    for (let i = 0; i < 4; i += 1) {
-      const r = runWithV12OnlineGatherContext(ctrState, () => {
-        const cred = issueV12GatherCompletionCredential(ctrState, action, {
-          source: 'online',
-          verifiedCompletions: 1,
-          now: TEST_NOW + 51_000 + i,
-        });
-        return settleV12GatherResonanceBonus(ctrState, action, cred, TEST_NOW + 51_000 + i);
-      });
-      assert.equal(r.triggered, false);
-      assert.equal(r.nextProgress, i + 1);
+    assert.equal(startGatheringActivity(ctrState, action.id).ok, true);
+    let stepTs = TEST_NOW + 51_000;
+    let cyc = 0;
+    while (cyc < 4) {
+      const ev = advanceGame(ctrState, 0.5, { now: stepTs, rng: () => 0.99 });
+      stepTs += 500;
+      if (ev.gathered) {
+        cyc += 1;
+        assert.equal(ctrState.volume12!.v12GatherResonanceProgress, cyc);
+      }
     }
-    assert.equal(getItemCount(ctrState, action.outputItemId), itemBefore);
-    const r5 = runWithV12OnlineGatherContext(ctrState, () => {
-      const cred = issueV12GatherCompletionCredential(ctrState, action, {
-        source: 'online',
-        verifiedCompletions: 1,
-        now: TEST_NOW + 52_000,
-      });
-      return settleV12GatherResonanceBonus(ctrState, action, cred, TEST_NOW + 52_000);
-    });
-    assert.equal(r5.triggered, true);
-    assert.equal(r5.bonusCount, 1);
-    assert.equal(r5.nextProgress, 0);
-    assert.equal(getItemCount(ctrState, action.outputItemId), itemBefore + 1);
+    const expectedSingleOut = Math.floor(
+      action.outputQty[0] + 0.99 * (action.outputQty[1] - action.outputQty[0] + 1)
+    );
+    assert.equal(getItemCount(ctrState, action.outputItemId), itemBefore + 4 * expectedSingleOut);
+    while (cyc < 5) {
+      const ev = advanceGame(ctrState, 0.5, { now: stepTs, rng: () => 0.99 });
+      stepTs += 500;
+      if (ev.gathered) cyc += 1;
+    }
+    assert.equal(ctrState.volume12!.v12GatherResonanceProgress, 0);
+    assert.equal(getItemCount(ctrState, action.outputItemId), itemBefore + 5 * expectedSingleOut + 1);
 
-    // Non-V12 gather must NOT advance counter
+    // Non-V12 gather must NOT advance counter via offline or online settlement
     const nonV12Gather = GATHERING_ACTIONS.find((a) => !a.modId && a.id !== action.id)!;
     assert.ok(nonV12Gather);
     ctrState.volume12!.v12GatherResonanceProgress = 3;
-    const nonV12Res = runWithV12OfflineSettlementContext(ctrState, () => {
-      const cred = issueV12GatherCompletionCredential(ctrState, nonV12Gather, {
-        source: 'offline',
-        verifiedCompletions: 5,
-        offlineBatchId: 'dd07_non_v12',
-        now: TEST_NOW + 53_000,
-      });
-      return settleV12GatherResonanceBonus(ctrState, nonV12Gather, cred, TEST_NOW + 53_000);
-    });
-    assert.equal(nonV12Res.triggered, false);
+    if (nonV12Gather.reqMapId && !ctrState.unlockedMaps.includes(nonV12Gather.reqMapId)) {
+      ctrState.unlockedMaps.push(nonV12Gather.reqMapId);
+    }
+    ctrState.currentMapId = nonV12Gather.reqMapId ?? ctrState.currentMapId;
+    ctrState.skills[nonV12Gather.skillId] = { xp: 0, level: Math.max(100, nonV12Gather.reqLevel) };
+    assert.equal(startGatheringActivity(ctrState, nonV12Gather.id).ok, true);
+    calculateAndApplyOfflineProgress(ctrState, 60, { now: TEST_NOW + 120_000 });
     assert.equal(ctrState.volume12!.v12GatherResonanceProgress, 3);
 
     // Sanitizer / clone / reconcile / 6-slot save / WDCS1 / Mod OFF-ON preserve progress safely 0..4 with zero side-effect items

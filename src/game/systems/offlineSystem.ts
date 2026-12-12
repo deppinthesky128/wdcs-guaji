@@ -88,15 +88,14 @@ import {
   checkV12OperationAuthority,
   checkV12RecipeAuthority,
   evaluateV12CombatMechFactor,
-  issueV12GatherCompletionCredential,
+  executeOfflineGatheringBatch,
   isV12Map,
   isValidNowTimestamp,
-  MAX_V12_OFFLINE_GATHER_COMPLETIONS,
   recordV12CombatVictory,
+  resolveUnifiedOfflineWindow,
   runWithV12OfflineSettlementContext,
   sanitizeV12WindowLastTickAt,
   settleV12CorruptionExposure,
-  settleV12GatherResonanceBonus,
   syncVolume12Progress,
 } from './volume12System';
 
@@ -142,41 +141,14 @@ function calculateAndApplyOfflineProgressInternal(
     return null;
   }
 
-  const hasExplicitWindow = options.windowStartAt !== undefined;
-  let effectiveStart = 0;
-  let durationSec = 0;
-  let cappedAt24h = false;
-
-  if (hasExplicitWindow) {
-    const windowStart = options.windowStartAt!;
-    if (
-      typeof windowStart !== 'number' ||
-      !Number.isFinite(windowStart) ||
-      windowStart < 0 ||
-      windowStart > settlementNow
-    ) {
-      return null;
-    }
-    const prevGlobalWatermark =
-      typeof state.offlineMeta?.lastSettledAt === 'number' &&
-      Number.isFinite(state.offlineMeta.lastSettledAt) &&
-      state.offlineMeta.lastSettledAt > 0
-        ? state.offlineMeta.lastSettledAt
-        : 0;
-    effectiveStart = Math.max(windowStart, prevGlobalWatermark);
-    const unconsumedMs = settlementNow - effectiveStart;
-    if (unconsumedMs < 10_000) {
-      return null;
-    }
-    const unconsumedSecRaw = Math.floor(unconsumedMs / 1000);
-    cappedAt24h = unconsumedSecRaw > MAX_OFFLINE_SECONDS;
-    durationSec = Math.min(MAX_OFFLINE_SECONDS, unconsumedSecRaw);
-  } else {
-    if (elapsedSecondsRaw < 10) return null; // Ignore trivial <10s reloads
-    cappedAt24h = elapsedSecondsRaw > MAX_OFFLINE_SECONDS;
-    durationSec = Math.min(MAX_OFFLINE_SECONDS, Math.floor(elapsedSecondsRaw));
-    effectiveStart = Math.max(0, settlementNow - durationSec * 1000);
+  const win = resolveUnifiedOfflineWindow(state, elapsedSecondsRaw, {
+    now: settlementNow,
+    windowStartAt: options.windowStartAt,
+  });
+  if (!win) {
+    return null;
   }
+  const { effectiveStart, durationSec, cappedAt24h } = win;
 
   const initialMapId = state.currentMapId;
   let v12ExposureMapId = initialMapId;
@@ -264,8 +236,11 @@ function calculateAndApplyOfflineProgressInternal(
       }
     }
   } else if (state.activity.type === 'gathering') {
-    const currentActionId = state.activity.actionId;
-    const action = GATHERING_ACTIONS.find((a) => a.id === currentActionId);
+    const gatherActivity = state.activity;
+    const currentActionId = gatherActivity.actionId;
+    const action = GATHERING_ACTIONS.find(
+      (a) => a.id === currentActionId && a.skillId === gatherActivity.skillId
+    );
     const gatherTargetMap = MAPS[action?.reqMapId ?? state.currentMapId];
     const gatherMapIdCheck = action?.reqMapId ?? state.currentMapId;
     const v12GatherAuth =
@@ -288,6 +263,18 @@ function calculateAndApplyOfflineProgressInternal(
         const ratePerSec = computeV11CorruptionRatePerSec(state, gatherMapId);
         const timeToRetreat = computeTimeToCriticalRetreat(v11StartCorruption, ratePerSec);
         effectiveGatherSec = Math.max(0, Math.min(durationSec, Math.floor(timeToRetreat + 1e-9)));
+      }
+      v12ExposureMapId = gatherMapId;
+      v12ExposureSec = effectiveGatherSec;
+
+      const batchRes = executeOfflineGatheringBatch(state, {
+        now: settlementNow,
+        windowStartAt: options.windowStartAt,
+        elapsedSecondsRaw,
+        maxGatherSec: effectiveGatherSec,
+      });
+
+      if (modActiveV11 && isV11HazardMap(gatherMapId)) {
         const exp = settleV11CorruptionExposure(state, durationSec, gatherMapId, {
           sourceLabel: `离线采集·${action.name}`,
         });
@@ -303,56 +290,26 @@ function calculateAndApplyOfflineProgressInternal(
           retreatMapName = MAPS[V11_SAFE_HUB_MAP_ID]?.name ?? '上苍·白玉锚界台';
         }
       }
-      v12ExposureMapId = gatherMapId;
-      v12ExposureSec = effectiveGatherSec;
-      const masteryLvl = state.mastery[action.id]?.level ?? 1;
-      const mBonus = getMasteryBonuses(masteryLvl);
-      const gBonus = getGatheringSkillBonuses(state.skills[action.skillId]?.level ?? 1);
-      const effectiveDur = Math.max(
-        0.6,
-        action.durationSec / (mBonus.speedMult * (1 + gBonus.speedBonusPct))
-      );
-      const completions = Math.min(
-        MAX_V12_OFFLINE_GATHER_COMPLETIONS,
-        Math.floor(effectiveGatherSec / effectiveDur)
-      );
 
-      if (completions > 0 && Number.isSafeInteger(completions)) {
-        const avgQty = (action.outputQty[0] + action.outputQty[1]) / 2;
-        const totalOut = Math.max(
-          1,
-          Math.round(
-            completions * avgQty * (1 + gBonus.yieldBonusPct) * (1 + mBonus.doubleYieldChance)
-          )
-        );
-        const mainAdded = addItemToInventory(state, action.outputItemId, totalOut);
-        if (mainAdded) {
-          recordItem(action.outputItemId, totalOut);
-          notifyQuestEvent(state, { type: 'gather', itemId: action.outputItemId, count: totalOut });
-        }
+      if (batchRes.settled && batchRes.completions > 0) {
+        const completions = batchRes.completions;
+        const totalOut = batchRes.totalOut;
+        const mBonus = batchRes.mBonus!;
+        const gBonus = batchRes.gBonus!;
 
-        const offlineBatchId = `v12_off_gather_${state.saveId}_${effectiveStart}_${settlementNow}_${action.id}`;
-        const gatherCred =
-          mainAdded && Number.isSafeInteger(totalOut) && totalOut > 0
-            ? issueV12GatherCompletionCredential(state, action, {
-                source: 'offline',
-                verifiedCompletions: completions,
-                offlineBatchId,
-                now: settlementNow,
-              })
-            : null;
-        const resonanceBonus = settleV12GatherResonanceBonus(
-          state,
-          action,
-          gatherCred,
-          settlementNow
-        );
-        if (resonanceBonus.triggered && resonanceBonus.itemId && resonanceBonus.bonusCount > 0) {
-          recordItem(resonanceBonus.itemId, resonanceBonus.bonusCount);
+        recordItem(action.outputItemId, totalOut);
+        notifyQuestEvent(state, { type: 'gather', itemId: action.outputItemId, count: totalOut });
+
+        if (
+          batchRes.resonanceBonus.triggered &&
+          batchRes.resonanceBonus.itemId &&
+          batchRes.resonanceBonus.bonusCount > 0
+        ) {
+          recordItem(batchRes.resonanceBonus.itemId, batchRes.resonanceBonus.bonusCount);
           notifyQuestEvent(state, {
             type: 'gather',
-            itemId: resonanceBonus.itemId,
-            count: resonanceBonus.bonusCount,
+            itemId: batchRes.resonanceBonus.itemId,
+            count: batchRes.resonanceBonus.bonusCount,
           });
         }
 
@@ -360,8 +317,7 @@ function calculateAndApplyOfflineProgressInternal(
           const rareCount = Math.floor(
             completions * (action.rareDrop.chance + mBonus.rareDropBonus + gBonus.rareDropBonusPct)
           );
-          if (rareCount > 0) {
-            addItemToInventory(state, action.rareDrop.itemId, rareCount);
+          if (rareCount > 0 && addItemToInventory(state, action.rareDrop.itemId, rareCount)) {
             recordItem(action.rareDrop.itemId, rareCount);
             notifyQuestEvent(state, {
               type: 'gather',
@@ -1134,12 +1090,14 @@ function calculateAndApplyOfflineProgressInternal(
           const totalQty = Math.max(1, Math.round(totalProcs * avgQty));
 
           if (def.stackable) {
-            addItemToInventory(state, d.itemId, totalQty);
-            recordItem(d.itemId, totalQty);
+            if (addItemToInventory(state, d.itemId, totalQty)) {
+              recordItem(d.itemId, totalQty);
+            }
           } else {
             const keep = Math.min(6, totalQty);
-            addItemToInventory(state, d.itemId, keep, { rng });
-            recordItem(d.itemId, keep);
+            if (addItemToInventory(state, d.itemId, keep, { rng })) {
+              recordItem(d.itemId, keep);
+            }
             if (totalQty > keep) {
               const autoSold = (totalQty - keep) * def.sellPrice;
               state.copper += autoSold;
@@ -1152,8 +1110,9 @@ function calculateAndApplyOfflineProgressInternal(
           const bossCategory = resolveBossCategory(monster);
           const marrowId = bossCategory ? BOSS_CATEGORY_TO_MARROW_ID[bossCategory] : undefined;
           if (marrowId && ITEMS[marrowId]) {
-            addItemToInventory(state, marrowId, kills);
-            recordItem(marrowId, kills);
+            if (addItemToInventory(state, marrowId, kills)) {
+              recordItem(marrowId, kills);
+            }
           }
         }
 
@@ -1271,7 +1230,7 @@ function calculateAndApplyOfflineProgressInternal(
       ? state.volume12.v12CorruptionLastSettledAt
       : 0;
   const v12UnconsumedSec =
-    hasExplicitWindow && v12PrevWatermark > 0
+    v12PrevWatermark > 0
       ? Math.min(
           v12ExposureSec,
           Math.max(0, (settlementNow - Math.max(effectiveStart, v12PrevWatermark)) / 1000)
@@ -1299,7 +1258,7 @@ function calculateAndApplyOfflineProgressInternal(
   }
   const v12WinPrevWatermark = sanitizedWinWatermark ?? 0;
   const v12UnconsumedWindowSec =
-    hasExplicitWindow && v12WinPrevWatermark > 0
+    v12WinPrevWatermark > 0
       ? Math.min(
           durationSec,
           Math.max(0, (settlementNow - Math.max(effectiveStart, v12WinPrevWatermark)) / 1000)

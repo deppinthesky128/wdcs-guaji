@@ -360,6 +360,7 @@ describe('Stage XII-BATCH4-D-C｜五件关键装备、打造配方与戒指槽�
     const remainingRecipes = VOLUME12_BATCH4_D_KEY_EQUIPMENT_RECIPES.filter(
       (r) => r.id !== 'craft_v12_t2_samsara_purify_belt'
     );
+    let dcCraftNow = TEST_NOW + 60_000;
     for (const rec of remainingRecipes) {
       for (const ing of rec.ingredients) {
         addItemToInventory(state, ing.itemId, ing.count);
@@ -370,22 +371,23 @@ describe('Stage XII-BATCH4-D-C｜五件关键装备、打造配方与戒指槽�
         skillId: 'artifactForging',
         progressSec: 0,
       };
-      calculateAndApplyOfflineProgress(state, 60, { now: TEST_NOW + 60_000, rng: () => 0.99 });
+      calculateAndApplyOfflineProgress(state, 60, { now: dcCraftNow, rng: () => 0.99 });
+      dcCraftNow += 61_000;
       assert.equal(getItemCount(state, rec.outputItemId), 1);
       const crafted = state.inventory.find((i) => i.itemId === rec.outputItemId)!;
       assert.equal(crafted.enhanceLevel ?? 0, 0);
     }
 
     // Save/load roundtrip preserves crafted items & unlocked recipes
-    assert.equal(trySaveGameToSlot('slot_1', state, { now: TEST_NOW + 70_000 }).ok, true);
-    const loaded = loadSaveSlot('slot_1', TEST_NOW + 71_000);
+    assert.equal(trySaveGameToSlot('slot_1', state, { now: dcCraftNow + 10_000 }).ok, true);
+    const loaded = loadSaveSlot('slot_1', dcCraftNow + 11_000);
     assert.equal(loaded.ok, true);
     if (loaded.ok) {
       for (const rec of VOLUME12_BATCH4_D_KEY_EQUIPMENT_RECIPES) {
         assert.equal(getItemCount(loaded.state, rec.outputItemId), 1);
       }
     }
-    const reparsed = parseSaveJson(serializeGameStateToJson(state), TEST_NOW + 72_000);
+    const reparsed = parseSaveJson(serializeGameStateToJson(state), dcCraftNow + 12_000);
     assert.ok(reparsed);
     for (const rec of VOLUME12_BATCH4_D_KEY_EQUIPMENT_RECIPES) {
       assert.equal(getItemCount(reparsed, rec.outputItemId), 1);

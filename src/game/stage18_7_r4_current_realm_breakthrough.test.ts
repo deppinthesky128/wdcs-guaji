@@ -545,6 +545,7 @@ test('R4-GATE-05: Mod ON (perfect_zhetian) multi-source V5/V6 R22->R23 path reac
       modState.currentHp = computeDerivedStats(modState).maxHp;
       modState.currentQi = computeDerivedStats(modState).maxQi;
       assert.equal(startCombatActivity(modState, mapId, bossId, true, simNow).ok, true);
+      simNow += 120 * 1000;
       const offRep = calculateAndApplyOfflineProgress(modState, 120, { now: simNow, rng: rng });
       assert.ok(offRep);
       assert.equal(offRep.kills, 1, `Mod offline kill #${i + 41} (${bossId}) must yield 1 kill`);

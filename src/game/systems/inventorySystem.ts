@@ -119,28 +119,40 @@ export function addItemToInventory(
   quantity = 1,
   options?: { rarityOverride?: ItemRarity; upgradeChance?: number; rng?: () => number }
 ): InventoryItem | null {
+  if (!state || !Array.isArray(state.inventory)) return null;
   const def = ITEMS[itemId];
-  if (!def || typeof quantity !== 'number' || !Number.isFinite(quantity) || quantity <= 0) return null;
-
-  if (!state.codex.items.includes(itemId)) {
-    state.codex.items.push(itemId);
+  if (!def || typeof quantity !== 'number' || !Number.isSafeInteger(quantity) || quantity <= 0) {
+    return null;
   }
+
+  const commitCodexRegistration = () => {
+    if (Array.isArray(state.codex?.items) && !state.codex.items.includes(itemId)) {
+      state.codex.items.push(itemId);
+    }
+  };
 
   if (def.stackable) {
     const existing = state.inventory.find((i) => i.itemId === itemId);
+    const currentTotal = getItemCount(state, itemId);
+    if (
+      !Number.isSafeInteger(currentTotal) ||
+      currentTotal < 0 ||
+      quantity > Number.MAX_SAFE_INTEGER - currentTotal
+    ) {
+      return null;
+    }
     if (existing) {
       if (
-        !Number.isFinite(existing.quantity) ||
+        typeof existing.quantity !== 'number' ||
+        !Number.isSafeInteger(existing.quantity) ||
         existing.quantity < 0 ||
-        existing.quantity + quantity > Number.MAX_SAFE_INTEGER
+        quantity > Number.MAX_SAFE_INTEGER - existing.quantity
       ) {
         return null;
       }
+      commitCodexRegistration();
       existing.quantity += quantity;
       return existing;
-    }
-    if (quantity > Number.MAX_SAFE_INTEGER) {
-      return null;
     }
     const created: InventoryItem = {
       uid: createUid('st'),
@@ -149,18 +161,22 @@ export function addItemToInventory(
       rarity: def.rarity,
       locked: false,
     };
+    commitCodexRegistration();
     state.inventory.push(created);
     return created;
   }
 
-  // Non-stackable equipment (generate per piece with rarity & affixes)
-  let lastCreated: InventoryItem | null = null;
+  // Non-stackable equipment (bound batch size & pre-build before mutating codex/inventory)
+  if (quantity > 10_000) {
+    return null;
+  }
+  const batch: InventoryItem[] = [];
   for (let i = 0; i < quantity; i++) {
     const rarity =
       options?.rarityOverride ??
       rollEquipmentRarity(def.rarity, options?.upgradeChance ?? 0.08, options?.rng);
     const affixes = generateEquipmentAffixes(rarity, def.reqRealmIndex ?? 0, options?.rng);
-    const eq: InventoryItem = {
+    batch.push({
       uid: createUid('eq'),
       itemId,
       quantity: 1,
@@ -168,11 +184,12 @@ export function addItemToInventory(
       locked: false,
       affixes,
       enhanceLevel: 0,
-    };
-    state.inventory.push(eq);
-    lastCreated = eq;
+    });
   }
-  return lastCreated;
+  if (batch.length === 0) return null;
+  commitCodexRegistration();
+  state.inventory.push(...batch);
+  return batch[batch.length - 1];
 }
 
 export function getItemCount(state: GameState, itemId: string): number {

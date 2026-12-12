@@ -1750,7 +1750,8 @@ export default function App() {
       (next) => {
         if (!next.offlineDemoUnlocked) return false;
         const report = calculateAndApplyOfflineProgress(next, seconds, { now: Date.now() });
-        if (report) setOfflineReport(report);
+        if (!report) return false;
+        setOfflineReport(report);
       },
       { persist: true }
     );

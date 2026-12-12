@@ -1285,7 +1285,10 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
       startCombatActivity(state, 'endgame_beyond_jidao_domain', 'special_boss_copper_coffin_lord', false).ok,
       true
     );
-    const afterUnlockOff = calculateAndApplyOfflineProgress(state, 300, { now: Date.now(), rng: () => 0.5 });
+    const afterUnlockOff = calculateAndApplyOfflineProgress(state, 300, {
+      now: Date.now() + 310_000,
+      rng: () => 0.5,
+    });
     assert.equal(afterUnlockOff?.kills, 1);
     assert.equal(state.defeatedBosses.includes('special_boss_copper_coffin_lord'), true);
   });

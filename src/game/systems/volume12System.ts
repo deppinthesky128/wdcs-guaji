@@ -119,6 +119,7 @@ import { isModEnabled } from './modSystem';
 import { grantPlotFlag } from './plotProgressSystem';
 import { acceptQuest, appendLog, checkAndGrantAchievements, syncQuestProgress, syncUnlockedMaps } from './questSystem';
 import { computeDerivedStats, computeR29EntryV11Delta, getUnlockedRingCount } from './statsSystem';
+import { getGatheringSkillBonuses, getMasteryBonuses } from './skillSystem';
 import {
   evaluateV12PanelMultipliers,
   getEffectiveRealmDisplay,
@@ -326,6 +327,8 @@ export function createDefaultVolume12State(): Volume12State {
     v12GatherResonanceProgress: 0,
     v12GatherResonanceSettledIds: [],
     v12GatherResonanceNextSeq: 0,
+    v12GatherResonanceLastSettledSeq: 0,
+    v12GatherResonanceLastSettledAt: 0,
     canonBeyondJidaoAutoBreakBlocked: true,
     lastActionNote: '循第十一卷【诡异高原空间坐标】可并行开辟魂河、天帝葬坑与四极浮土三条主通道。',
     logs: [],
@@ -362,10 +365,45 @@ export function sanitizeV12GatherResonanceSettledIds(raw: unknown): string[] {
 }
 
 export function sanitizeV12GatherResonanceNextSeq(raw: unknown): number {
-  if (typeof raw !== 'number' || !Number.isSafeInteger(raw) || raw < 0) {
+  if (typeof raw !== 'number' || !Number.isFinite(raw) || raw < 0) {
+    return 0;
+  }
+  if (raw >= Number.MAX_SAFE_INTEGER) {
+    return Number.MAX_SAFE_INTEGER;
+  }
+  if (!Number.isSafeInteger(raw)) {
     return 0;
   }
   return raw;
+}
+
+export function sanitizeV12GatherResonanceLastSettledSeq(raw: unknown, maxSeq?: number): number {
+  if (typeof raw !== 'number' || !Number.isFinite(raw) || raw < 0) {
+    return 0;
+  }
+  const cap =
+    typeof maxSeq === 'number' && Number.isSafeInteger(maxSeq) && maxSeq >= 0
+      ? maxSeq
+      : Number.MAX_SAFE_INTEGER;
+  if (raw >= Number.MAX_SAFE_INTEGER) {
+    return cap;
+  }
+  if (!Number.isSafeInteger(raw)) {
+    return 0;
+  }
+  return Math.min(cap, raw);
+}
+
+export function sanitizeV12GatherResonanceLastSettledAt(raw: unknown): number {
+  if (
+    typeof raw !== 'number' ||
+    !Number.isFinite(raw) ||
+    raw <= 0 ||
+    raw > V12_WINDOW_MAX_CREDIBLE_CLOCK_MS
+  ) {
+    return 0;
+  }
+  return Math.floor(raw);
 }
 
 function createEmptyBatch4CCoreProgression(): NonNullable<Volume12State['coreProgression']> {
@@ -4177,7 +4215,22 @@ export function cloneVolume12State(
     })(),
     v12GatherResonanceProgress: sanitizeV12GatherResonanceProgress(src.v12GatherResonanceProgress),
     v12GatherResonanceSettledIds: sanitizeV12GatherResonanceSettledIds(src.v12GatherResonanceSettledIds),
-    v12GatherResonanceNextSeq: sanitizeV12GatherResonanceNextSeq(src.v12GatherResonanceNextSeq),
+    ...(() => {
+      const settledSeq = sanitizeV12GatherResonanceLastSettledSeq(
+        src.v12GatherResonanceLastSettledSeq
+      );
+      const nextSeq = Math.max(
+        settledSeq,
+        sanitizeV12GatherResonanceNextSeq(src.v12GatherResonanceNextSeq)
+      );
+      return {
+        v12GatherResonanceNextSeq: nextSeq,
+        v12GatherResonanceLastSettledSeq: settledSeq,
+        v12GatherResonanceLastSettledAt: sanitizeV12GatherResonanceLastSettledAt(
+          src.v12GatherResonanceLastSettledAt
+        ),
+      };
+    })(),
     canonBeyondJidaoAutoBreakBlocked: true,
     lastActionNote:
       authReconcile.reconciled && authReconcile.reason
@@ -4763,8 +4816,16 @@ export function reconcileV12AuthorityProgress(
   v12.v12GatherResonanceSettledIds = sanitizeV12GatherResonanceSettledIds(
     v12.v12GatherResonanceSettledIds
   );
-  v12.v12GatherResonanceNextSeq = sanitizeV12GatherResonanceNextSeq(
-    v12.v12GatherResonanceNextSeq
+  const cleanSettledSeq = sanitizeV12GatherResonanceLastSettledSeq(
+    v12.v12GatherResonanceLastSettledSeq
+  );
+  v12.v12GatherResonanceLastSettledSeq = cleanSettledSeq;
+  v12.v12GatherResonanceNextSeq = Math.max(
+    cleanSettledSeq,
+    sanitizeV12GatherResonanceNextSeq(v12.v12GatherResonanceNextSeq)
+  );
+  v12.v12GatherResonanceLastSettledAt = sanitizeV12GatherResonanceLastSettledAt(
+    v12.v12GatherResonanceLastSettledAt
   );
 
   if (res.reconciled && res.reason) {
@@ -9635,29 +9696,9 @@ function resolveWhitelistedV12GatherBonusItemId(action: GatheringAction): string
   return 'mat_v12_primordial_l1_fragment';
 }
 
-const onlineGatherLockDepthByState = new WeakMap<GameState, number>();
-
-export function isV12OnlineGatherInProgress(state: GameState): boolean {
-  return (onlineGatherLockDepthByState.get(state) ?? 0) > 0;
-}
-
-export function runWithV12OnlineGatherContext<T>(state: GameState, fn: () => T): T {
-  const prev = onlineGatherLockDepthByState.get(state) ?? 0;
-  onlineGatherLockDepthByState.set(state, prev + 1);
-  try {
-    return fn();
-  } finally {
-    const cur = onlineGatherLockDepthByState.get(state) ?? 1;
-    if (cur <= 1) {
-      onlineGatherLockDepthByState.delete(state);
-    } else {
-      onlineGatherLockDepthByState.set(state, cur - 1);
-    }
-  }
-}
-
 interface IssuedV12GatherCredentialRecord {
   readonly credentialId: string;
+  readonly seq: number;
   readonly saveId: string;
   readonly saveVersion: number;
   readonly modId: 'perfect_zhetian';
@@ -9668,6 +9709,7 @@ interface IssuedV12GatherCredentialRecord {
   readonly outputItemId: string;
   readonly source: V12GatherCompletionSource;
   readonly offlineBatchId: string | null;
+  readonly batchEndAt: number | null;
   readonly verifiedCompletions: number;
   readonly issuedAt: number;
   consumed: boolean;
@@ -9729,20 +9771,25 @@ function validateV12GatherSettlePermissions(
   return { ok: true, officialAction };
 }
 
-export function issueV12GatherCompletionCredential(
+/**
+ * 内部模块私有凭证签发函数（不对外导出）：
+ * 仅允许由本模块内置的真实主产物→副产原子采集结算管线同步调用。
+ */
+function issueV12GatherCompletionCredentialInternal(
   state: GameState,
   action: GatheringAction | undefined | null,
   params: {
     source: V12GatherCompletionSource;
     verifiedCompletions: number;
     offlineBatchId?: string | null;
-    now?: number;
+    batchEndAt?: number | null;
+    now: number;
   }
 ): V12GatherCompletionCredential | null {
   if (!params || (params.source !== 'online' && params.source !== 'offline')) {
     return null;
   }
-  const effectiveNow = params.now !== undefined ? params.now : getDeterministicStateNow(state);
+  const effectiveNow = params.now;
   if (!isValidNowTimestamp(effectiveNow)) {
     return null;
   }
@@ -9756,7 +9803,6 @@ export function issueV12GatherCompletionCredential(
   }
   if (params.source === 'online') {
     if (
-      !isV12OnlineGatherInProgress(state) ||
       params.verifiedCompletions !== 1 ||
       params.offlineBatchId != null ||
       state.activity?.type !== 'gathering' ||
@@ -9765,11 +9811,7 @@ export function issueV12GatherCompletionCredential(
       return null;
     }
   } else {
-    if (
-      (offlineResonanceLockDepthByState.get(state) ?? 0) <= 0 ||
-      typeof params.offlineBatchId !== 'string' ||
-      !params.offlineBatchId.trim()
-    ) {
+    if (typeof params.offlineBatchId !== 'string' || !params.offlineBatchId.trim()) {
       return null;
     }
   }
@@ -9795,18 +9837,34 @@ export function issueV12GatherCompletionCredential(
     return null;
   }
 
-  const nextSeq = sanitizeV12GatherResonanceNextSeq(v12.v12GatherResonanceNextSeq) + 1;
-  if (!Number.isSafeInteger(nextSeq)) {
+  const curNextSeq = sanitizeV12GatherResonanceNextSeq(v12.v12GatherResonanceNextSeq);
+  const settledSeqFloor = sanitizeV12GatherResonanceLastSettledSeq(
+    v12.v12GatherResonanceLastSettledSeq,
+    curNextSeq
+  );
+  const seqBase = Math.max(curNextSeq, settledSeqFloor);
+  if (seqBase >= Number.MAX_SAFE_INTEGER || !Number.isSafeInteger(seqBase + 1)) {
     return null;
   }
-  const credentialId = `v12gc_${params.source}_${saveId}_${nextSeq}_${Math.floor(effectiveNow)}`;
+  const seq = seqBase + 1;
+
+  const batchEndAt =
+    params.source === 'offline'
+      ? Math.floor(params.batchEndAt !== undefined && params.batchEndAt !== null ? params.batchEndAt : effectiveNow)
+      : null;
+  const settledAtFloor = sanitizeV12GatherResonanceLastSettledAt(v12.v12GatherResonanceLastSettledAt);
+  if (params.source === 'offline' && batchEndAt !== null && batchEndAt <= settledAtFloor) {
+    return null;
+  }
+
+  const credentialId = `v12gc_${params.source}_${saveId}_${seq}_${Math.floor(effectiveNow)}`;
   if (settledIds.includes(credentialId)) {
     return null;
   }
-  v12.v12GatherResonanceNextSeq = nextSeq;
 
   const record: IssuedV12GatherCredentialRecord = {
     credentialId,
+    seq,
     saveId,
     saveVersion,
     modId: 'perfect_zhetian',
@@ -9817,6 +9875,7 @@ export function issueV12GatherCompletionCredential(
     outputItemId: officialAction.outputItemId,
     source: params.source,
     offlineBatchId,
+    batchEndAt,
     verifiedCompletions: params.verifiedCompletions,
     issuedAt: Math.floor(effectiveNow),
     consumed: false,
@@ -9843,12 +9902,13 @@ export function issueV12GatherCompletionCredential(
   return credential;
 }
 
-export function settleV12GatherResonanceBonus(
+function consumeV12GatherCredentialAtomic(
   state: GameState,
   action: GatheringAction | undefined | null,
   credential: V12GatherCompletionCredential | null | undefined,
   now?: number
 ): {
+  ok: boolean;
   triggered: boolean;
   bonusCount: number;
   itemId: string | null;
@@ -9857,6 +9917,7 @@ export function settleV12GatherResonanceBonus(
 } {
   const prevProgress = sanitizeV12GatherResonanceProgress(state.volume12?.v12GatherResonanceProgress);
   const noop = {
+    ok: false,
     triggered: false,
     bonusCount: 0,
     itemId: null,
@@ -9924,10 +9985,21 @@ export function settleV12GatherResonanceBonus(
 
   const v12 = state.volume12!;
   const prevSettledIds = sanitizeV12GatherResonanceSettledIds(v12.v12GatherResonanceSettledIds);
+  const prevNextSeq = sanitizeV12GatherResonanceNextSeq(v12.v12GatherResonanceNextSeq);
+  const prevLastSettledSeq = sanitizeV12GatherResonanceLastSettledSeq(
+    v12.v12GatherResonanceLastSettledSeq,
+    Math.max(prevNextSeq, record.seq)
+  );
+  const prevLastSettledAt = sanitizeV12GatherResonanceLastSettledAt(v12.v12GatherResonanceLastSettledAt);
   const batchMarker = record.offlineBatchId ? `batch:${record.offlineBatchId}` : null;
+
   if (
     prevSettledIds.includes(record.credentialId) ||
-    (batchMarker !== null && prevSettledIds.includes(batchMarker))
+    (batchMarker !== null && prevSettledIds.includes(batchMarker)) ||
+    record.seq <= prevLastSettledSeq ||
+    (record.source === 'offline' &&
+      record.batchEndAt !== null &&
+      record.batchEndAt <= prevLastSettledAt)
   ) {
     return noop;
   }
@@ -9958,7 +10030,6 @@ export function settleV12GatherResonanceBonus(
     ...(entry.affixes ? { affixes: entry.affixes.map((af) => ({ ...af })) } : {}),
   }));
   const prevCodexItems = Array.isArray(state.codex?.items) ? [...state.codex.items] : undefined;
-  const prevNextSeq = v12.v12GatherResonanceNextSeq;
 
   const rollback = () => {
     record.consumed = false;
@@ -9969,6 +10040,8 @@ export function settleV12GatherResonanceBonus(
     v12.v12GatherResonanceProgress = prevProgress;
     v12.v12GatherResonanceSettledIds = prevSettledIds;
     v12.v12GatherResonanceNextSeq = prevNextSeq;
+    v12.v12GatherResonanceLastSettledSeq = prevLastSettledSeq;
+    v12.v12GatherResonanceLastSettledAt = prevLastSettledAt;
   };
 
   try {
@@ -9983,6 +10056,13 @@ export function settleV12GatherResonanceBonus(
 
     v12.v12GatherResonanceProgress = nextProgress;
     record.consumed = true;
+    v12.v12GatherResonanceNextSeq = Math.max(prevNextSeq, record.seq);
+    v12.v12GatherResonanceLastSettledSeq = Math.max(prevLastSettledSeq, record.seq);
+    const watermarkAdvance = record.batchEndAt ?? record.issuedAt;
+    if (watermarkAdvance <= V12_WINDOW_MAX_CREDIBLE_CLOCK_MS) {
+      v12.v12GatherResonanceLastSettledAt = Math.max(prevLastSettledAt, watermarkAdvance);
+    }
+
     const nextSettledIds = [...prevSettledIds, record.credentialId];
     if (batchMarker !== null) {
       nextSettledIds.push(batchMarker);
@@ -9993,6 +10073,7 @@ export function settleV12GatherResonanceBonus(
         : nextSettledIds;
 
     return {
+      ok: true,
       triggered: bonusCount > 0,
       bonusCount,
       itemId: bonusCount > 0 ? bonusItemId : null,
@@ -10003,5 +10084,566 @@ export function settleV12GatherResonanceBonus(
     rollback();
     return noop;
   }
+}
+
+/**
+ * 对外仅暴露严格 fail-closed 的凭证消费/校验接口；
+ * 不导出任何公开凭证签发器或上下文 wrapper，外部构造/伪造对象一律拒绝。
+ */
+export function settleV12GatherResonanceBonus(
+  state: GameState,
+  action: GatheringAction | undefined | null,
+  credential: V12GatherCompletionCredential | null | undefined,
+  now?: number
+): {
+  triggered: boolean;
+  bonusCount: number;
+  itemId: string | null;
+  prevProgress: number;
+  nextProgress: number;
+} {
+  const res = consumeV12GatherCredentialAtomic(state, action, credential, now);
+  return {
+    triggered: res.triggered,
+    bonusCount: res.bonusCount,
+    itemId: res.itemId,
+    prevProgress: res.prevProgress,
+    nextProgress: res.nextProgress,
+  };
+}
+
+export interface UnifiedOfflineWindowResult {
+  effectiveStart: number;
+  durationSec: number;
+  cappedAt24h: boolean;
+  prevGlobalWatermark: number;
+}
+
+const UNIFIED_MAX_OFFLINE_SECONDS = 24 * 60 * 60;
+
+/**
+ * 统一在线/离线全局水位线有效窗口计算（有显式 windowStartAt 与无显式窗口共享同一规则）：
+ * effectiveStart = Math.max(requestedStart, previousGlobalWatermark)
+ */
+export function resolveUnifiedOfflineWindow(
+  state: GameState,
+  elapsedSecondsRaw: number,
+  options: {
+    now: number;
+    windowStartAt?: number;
+  }
+): UnifiedOfflineWindowResult | null {
+  if (!options || !isValidNowTimestamp(options.now)) {
+    return null;
+  }
+  const settlementNow = options.now;
+  if (!Number.isFinite(elapsedSecondsRaw) || elapsedSecondsRaw <= 0) {
+    return null;
+  }
+
+  const prevGlobalWatermark =
+    typeof state.offlineMeta?.lastSettledAt === 'number' &&
+    Number.isFinite(state.offlineMeta.lastSettledAt) &&
+    state.offlineMeta.lastSettledAt > 0 &&
+    state.offlineMeta.lastSettledAt <= V12_WINDOW_MAX_CREDIBLE_CLOCK_MS
+      ? state.offlineMeta.lastSettledAt
+      : 0;
+
+  const hasExplicitWindow = options.windowStartAt !== undefined;
+  let effectiveStart = 0;
+
+  if (hasExplicitWindow) {
+    const windowStart = options.windowStartAt!;
+    if (
+      typeof windowStart !== 'number' ||
+      !Number.isFinite(windowStart) ||
+      windowStart < 0 ||
+      windowStart > settlementNow
+    ) {
+      return null;
+    }
+    effectiveStart = Math.max(windowStart, prevGlobalWatermark);
+  } else {
+    if (elapsedSecondsRaw < 10) return null; // Ignore trivial <10s reloads
+    const requestedSec = Math.floor(elapsedSecondsRaw);
+    const requestedStart = Math.max(0, settlementNow - requestedSec * 1000);
+    effectiveStart = Math.max(requestedStart, prevGlobalWatermark);
+  }
+
+  const unconsumedMs = settlementNow - effectiveStart;
+  if (unconsumedMs < 10_000) {
+    return null;
+  }
+  const unconsumedSecRaw = Math.floor(unconsumedMs / 1000);
+  const cappedAt24h = unconsumedSecRaw > UNIFIED_MAX_OFFLINE_SECONDS;
+  const durationSec = Math.min(UNIFIED_MAX_OFFLINE_SECONDS, unconsumedSecRaw);
+  return {
+    effectiveStart,
+    durationSec,
+    cappedAt24h,
+    prevGlobalWatermark,
+  };
+}
+
+export interface OnlineGatherStepResult {
+  valid: boolean;
+  completed: boolean;
+  action?: GatheringAction;
+  finalQty: number;
+  isDouble: boolean;
+  mBonus?: ReturnType<typeof getMasteryBonuses>;
+  gBonus?: ReturnType<typeof getGatheringSkillBonuses>;
+  resonanceBonus: {
+    triggered: boolean;
+    bonusCount: number;
+    itemId: string | null;
+    prevProgress: number;
+    nextProgress: number;
+  };
+}
+
+/**
+ * 权威在线采集推进与“主产物入库 -> 内部凭证 -> 副产结算”原子管线（由 engine.ts tickGame 调用）。
+ */
+export function executeOnlineGatheringStep(
+  state: GameState,
+  dt: number,
+  options: {
+    now: number;
+    rng?: () => number;
+  }
+): OnlineGatherStepResult {
+  const prevProgress = sanitizeV12GatherResonanceProgress(state.volume12?.v12GatherResonanceProgress);
+  const emptyResonance: {
+    triggered: boolean;
+    bonusCount: number;
+    itemId: string | null;
+    prevProgress: number;
+    nextProgress: number;
+  } = {
+    triggered: false,
+    bonusCount: 0,
+    itemId: null,
+    prevProgress,
+    nextProgress: prevProgress,
+  };
+  if (
+    !options ||
+    !isValidNowTimestamp(options.now) ||
+    typeof dt !== 'number' ||
+    !Number.isFinite(dt) ||
+    dt <= 0
+  ) {
+    return { valid: false, completed: false, finalQty: 0, isDouble: false, resonanceBonus: emptyResonance };
+  }
+  if (!checkGlobalSaveWriteAccess(state, options.now, '在线采集结算').allowed) {
+    return { valid: false, completed: false, finalQty: 0, isDouble: false, resonanceBonus: emptyResonance };
+  }
+  if (state.activity?.type !== 'gathering') {
+    return { valid: false, completed: false, finalQty: 0, isDouble: false, resonanceBonus: emptyResonance };
+  }
+  const activity = state.activity;
+  const action = GATHERING_ACTIONS.find(
+    (a) => a.id === activity.actionId && a.skillId === activity.skillId
+  );
+  const reqMap = action?.reqMapId ? MAPS[action.reqMapId] : undefined;
+  const curMap = MAPS[state.currentMapId];
+  const skillLvl = action ? (state.skills[action.skillId]?.level ?? 1) : 0;
+  if (
+    !action ||
+    (action.modId && !isModEnabled(state, action.modId)) ||
+    reqMap?.restrictedReference ||
+    reqMap?.zoneType === 'restricted_reference' ||
+    curMap?.restrictedReference ||
+    curMap?.zoneType === 'restricted_reference' ||
+    !checkV12GatheringAccess(state, action).ok ||
+    skillLvl < action.reqLevel
+  ) {
+    return { valid: false, completed: false, finalQty: 0, isDouble: false, resonanceBonus: emptyResonance };
+  }
+
+  const masteryLvl = state.mastery[action.id]?.level ?? 1;
+  const mBonus = getMasteryBonuses(masteryLvl);
+  const gBonus = getGatheringSkillBonuses(skillLvl);
+  const effectiveDuration = Math.max(
+    0.6,
+    action.durationSec / (mBonus.speedMult * (1 + gBonus.speedBonusPct))
+  );
+
+  const curProgressSec =
+    typeof activity.progressSec === 'number' && Number.isFinite(activity.progressSec) && activity.progressSec >= 0
+      ? activity.progressSec
+      : 0;
+  const nextProgressSec = curProgressSec + dt;
+  activity.progressSec = nextProgressSec;
+
+  if (nextProgressSec < effectiveDuration) {
+    return {
+      valid: true,
+      completed: false,
+      action,
+      finalQty: 0,
+      isDouble: false,
+      mBonus,
+      gBonus,
+      resonanceBonus: emptyResonance,
+    };
+  }
+
+  const rng = options.rng ?? Math.random;
+  const baseQty = Math.floor(
+    action.outputQty[0] + rng() * (action.outputQty[1] - action.outputQty[0] + 1)
+  );
+  const scaledQty = Math.max(1, Math.round(baseQty * (1 + gBonus.yieldBonusPct)));
+  const isDouble = rng() < mBonus.doubleYieldChance;
+  const finalQty = isDouble ? scaledQty * 2 : scaledQty;
+  if (!Number.isSafeInteger(finalQty) || finalQty <= 0) {
+    return {
+      valid: true,
+      completed: false,
+      action,
+      finalQty: 0,
+      isDouble: false,
+      mBonus,
+      gBonus,
+      resonanceBonus: emptyResonance,
+    };
+  }
+
+  const inventorySnapshot = state.inventory.map((entry) => ({
+    ...entry,
+    ...(entry.affixes ? { affixes: entry.affixes.map((af) => ({ ...af })) } : {}),
+  }));
+  const prevCodexItems = Array.isArray(state.codex?.items) ? [...state.codex.items] : undefined;
+  const prevV12 = state.volume12
+    ? {
+        progress: state.volume12.v12GatherResonanceProgress,
+        settledIds: Array.isArray(state.volume12.v12GatherResonanceSettledIds)
+          ? [...state.volume12.v12GatherResonanceSettledIds]
+          : undefined,
+        nextSeq: state.volume12.v12GatherResonanceNextSeq,
+        lastSettledSeq: state.volume12.v12GatherResonanceLastSettledSeq,
+        lastSettledAt: state.volume12.v12GatherResonanceLastSettledAt,
+      }
+    : null;
+
+  const rollbackFullCycle = () => {
+    activity.progressSec = curProgressSec;
+    state.inventory = inventorySnapshot;
+    if (prevCodexItems && state.codex) {
+      state.codex.items = prevCodexItems;
+    }
+    if (state.volume12 && prevV12) {
+      state.volume12.v12GatherResonanceProgress = prevV12.progress;
+      state.volume12.v12GatherResonanceSettledIds = prevV12.settledIds;
+      state.volume12.v12GatherResonanceNextSeq = prevV12.nextSeq;
+      state.volume12.v12GatherResonanceLastSettledSeq = prevV12.lastSettledSeq;
+      state.volume12.v12GatherResonanceLastSettledAt = prevV12.lastSettledAt;
+    }
+  };
+
+  activity.progressSec = nextProgressSec - effectiveDuration;
+  const beforeMainQty = getItemCount(state, action.outputItemId);
+  const mainAdded = addItemToInventory(state, action.outputItemId, finalQty);
+  const afterMainQty = getItemCount(state, action.outputItemId);
+  if (
+    !mainAdded ||
+    !Number.isSafeInteger(beforeMainQty) ||
+    !Number.isSafeInteger(afterMainQty) ||
+    afterMainQty !== beforeMainQty + finalQty
+  ) {
+    rollbackFullCycle();
+    return {
+      valid: true,
+      completed: false,
+      action,
+      finalQty: 0,
+      isDouble: false,
+      mBonus,
+      gBonus,
+      resonanceBonus: emptyResonance,
+    };
+  }
+
+  let resonanceBonus = emptyResonance;
+  if (validateV12GatherSettlePermissions(state, action, options.now).ok) {
+    const cred = issueV12GatherCompletionCredentialInternal(state, action, {
+      source: 'online',
+      verifiedCompletions: 1,
+      batchEndAt: null,
+      now: options.now,
+    });
+    const res = consumeV12GatherCredentialAtomic(state, action, cred, options.now);
+    if (!cred || !res.ok) {
+      rollbackFullCycle();
+      return {
+        valid: true,
+        completed: false,
+        action,
+        finalQty: 0,
+        isDouble: false,
+        mBonus,
+        gBonus,
+        resonanceBonus: emptyResonance,
+      };
+    }
+    resonanceBonus = {
+      triggered: res.triggered,
+      bonusCount: res.bonusCount,
+      itemId: res.itemId,
+      prevProgress: res.prevProgress,
+      nextProgress: res.nextProgress,
+    };
+  }
+
+  return {
+    valid: true,
+    completed: true,
+    action,
+    finalQty,
+    isDouble,
+    mBonus,
+    gBonus,
+    resonanceBonus,
+  };
+}
+
+export interface OfflineGatherBatchResult {
+  valid: boolean;
+  settled: boolean;
+  action?: GatheringAction;
+  completions: number;
+  totalOut: number;
+  mBonus?: ReturnType<typeof getMasteryBonuses>;
+  gBonus?: ReturnType<typeof getGatheringSkillBonuses>;
+  resonanceBonus: {
+    triggered: boolean;
+    bonusCount: number;
+    itemId: string | null;
+    prevProgress: number;
+    nextProgress: number;
+  };
+}
+
+/**
+ * 权威离线采集“统一水位线窗口计算 -> 主产物入库 -> 内部凭证 -> 副产结算”原子管线（由 offlineSystem.ts 调用）。
+ */
+export function executeOfflineGatheringBatch(
+  state: GameState,
+  options: {
+    now: number;
+    windowStartAt?: number;
+    elapsedSecondsRaw: number;
+    maxGatherSec?: number;
+  }
+): OfflineGatherBatchResult {
+  const prevProgress = sanitizeV12GatherResonanceProgress(state.volume12?.v12GatherResonanceProgress);
+  const emptyResonance: {
+    triggered: boolean;
+    bonusCount: number;
+    itemId: string | null;
+    prevProgress: number;
+    nextProgress: number;
+  } = {
+    triggered: false,
+    bonusCount: 0,
+    itemId: null,
+    prevProgress,
+    nextProgress: prevProgress,
+  };
+  if (!options || !isValidNowTimestamp(options.now)) {
+    return { valid: false, settled: false, completions: 0, totalOut: 0, resonanceBonus: emptyResonance };
+  }
+  if (!checkGlobalSaveWriteAccess(state, options.now, '离线采集结算').allowed) {
+    return { valid: false, settled: false, completions: 0, totalOut: 0, resonanceBonus: emptyResonance };
+  }
+  const win = resolveUnifiedOfflineWindow(state, options.elapsedSecondsRaw, {
+    now: options.now,
+    windowStartAt: options.windowStartAt,
+  });
+  if (!win || state.activity?.type !== 'gathering') {
+    return { valid: false, settled: false, completions: 0, totalOut: 0, resonanceBonus: emptyResonance };
+  }
+
+  const gatherActivity = state.activity;
+  const currentActionId = gatherActivity.actionId;
+  const action = GATHERING_ACTIONS.find(
+    (a) => a.id === currentActionId && a.skillId === gatherActivity.skillId
+  );
+  const gatherTargetMap = MAPS[action?.reqMapId ?? state.currentMapId];
+  const gatherMapIdCheck = action?.reqMapId ?? state.currentMapId;
+  const v12GatherAuth =
+    !!action &&
+    checkV12GatheringAccess(state, action).ok &&
+    (!isV12Map(gatherMapIdCheck) ||
+      !isModEnabled(state, 'perfect_zhetian') ||
+      checkV12OperationAuthority(state, 'map_travel', gatherMapIdCheck, options.now).ok);
+  if (
+    !action ||
+    !v12GatherAuth ||
+    (action.modId && !isModEnabled(state, action.modId)) ||
+    gatherTargetMap?.restrictedReference ||
+    gatherTargetMap?.zoneType === 'restricted_reference'
+  ) {
+    return { valid: false, settled: false, completions: 0, totalOut: 0, resonanceBonus: emptyResonance };
+  }
+
+  let effectiveGatherSec = win.durationSec;
+  if (typeof options.maxGatherSec === 'number' && Number.isFinite(options.maxGatherSec)) {
+    effectiveGatherSec = Math.max(0, Math.min(effectiveGatherSec, Math.floor(options.maxGatherSec)));
+  }
+
+  const isOfficialV12Action =
+    action.modId === 'perfect_zhetian' &&
+    typeof action.reqMapId === 'string' &&
+    isV12Map(action.reqMapId);
+  let effectiveBatchStart = win.effectiveStart;
+  if (isOfficialV12Action) {
+    const v12GatherWatermark = sanitizeV12GatherResonanceLastSettledAt(
+      state.volume12?.v12GatherResonanceLastSettledAt
+    );
+    effectiveBatchStart = Math.max(win.effectiveStart, v12GatherWatermark);
+    const unconsumedV12Sec = Math.max(0, Math.floor((options.now - effectiveBatchStart) / 1000));
+    effectiveGatherSec = Math.min(effectiveGatherSec, unconsumedV12Sec);
+  }
+
+  const masteryLvl = state.mastery[action.id]?.level ?? 1;
+  const mBonus = getMasteryBonuses(masteryLvl);
+  const gBonus = getGatheringSkillBonuses(state.skills[action.skillId]?.level ?? 1);
+  const effectiveDur = Math.max(
+    0.6,
+    action.durationSec / (mBonus.speedMult * (1 + gBonus.speedBonusPct))
+  );
+  const completions = Math.min(
+    MAX_V12_OFFLINE_GATHER_COMPLETIONS,
+    Math.floor(effectiveGatherSec / effectiveDur)
+  );
+  if (completions <= 0 || !Number.isSafeInteger(completions)) {
+    return {
+      valid: true,
+      settled: false,
+      action,
+      completions: 0,
+      totalOut: 0,
+      mBonus,
+      gBonus,
+      resonanceBonus: emptyResonance,
+    };
+  }
+
+  const avgQty = (action.outputQty[0] + action.outputQty[1]) / 2;
+  const totalOut = Math.max(
+    1,
+    Math.round(completions * avgQty * (1 + gBonus.yieldBonusPct) * (1 + mBonus.doubleYieldChance))
+  );
+  if (!Number.isSafeInteger(totalOut) || totalOut <= 0) {
+    return {
+      valid: true,
+      settled: false,
+      action,
+      completions: 0,
+      totalOut: 0,
+      mBonus,
+      gBonus,
+      resonanceBonus: emptyResonance,
+    };
+  }
+
+  const inventorySnapshot = state.inventory.map((entry) => ({
+    ...entry,
+    ...(entry.affixes ? { affixes: entry.affixes.map((af) => ({ ...af })) } : {}),
+  }));
+  const prevCodexItems = Array.isArray(state.codex?.items) ? [...state.codex.items] : undefined;
+  const prevV12 = state.volume12
+    ? {
+        progress: state.volume12.v12GatherResonanceProgress,
+        settledIds: Array.isArray(state.volume12.v12GatherResonanceSettledIds)
+          ? [...state.volume12.v12GatherResonanceSettledIds]
+          : undefined,
+        nextSeq: state.volume12.v12GatherResonanceNextSeq,
+        lastSettledSeq: state.volume12.v12GatherResonanceLastSettledSeq,
+        lastSettledAt: state.volume12.v12GatherResonanceLastSettledAt,
+      }
+    : null;
+
+  const rollbackFullBatch = () => {
+    state.inventory = inventorySnapshot;
+    if (prevCodexItems && state.codex) {
+      state.codex.items = prevCodexItems;
+    }
+    if (state.volume12 && prevV12) {
+      state.volume12.v12GatherResonanceProgress = prevV12.progress;
+      state.volume12.v12GatherResonanceSettledIds = prevV12.settledIds;
+      state.volume12.v12GatherResonanceNextSeq = prevV12.nextSeq;
+      state.volume12.v12GatherResonanceLastSettledSeq = prevV12.lastSettledSeq;
+      state.volume12.v12GatherResonanceLastSettledAt = prevV12.lastSettledAt;
+    }
+  };
+
+  const beforeMainQty = getItemCount(state, action.outputItemId);
+  const mainAdded = addItemToInventory(state, action.outputItemId, totalOut);
+  const afterMainQty = getItemCount(state, action.outputItemId);
+  if (
+    !mainAdded ||
+    !Number.isSafeInteger(beforeMainQty) ||
+    !Number.isSafeInteger(afterMainQty) ||
+    afterMainQty !== beforeMainQty + totalOut
+  ) {
+    rollbackFullBatch();
+    return {
+      valid: true,
+      settled: false,
+      action,
+      completions: 0,
+      totalOut: 0,
+      mBonus,
+      gBonus,
+      resonanceBonus: emptyResonance,
+    };
+  }
+
+  let resonanceBonus = emptyResonance;
+  if (validateV12GatherSettlePermissions(state, action, options.now).ok) {
+    const offlineBatchId = `v12_off_gather_${state.saveId}_${effectiveBatchStart}_${Math.floor(options.now)}_${action.id}`;
+    const cred = issueV12GatherCompletionCredentialInternal(state, action, {
+      source: 'offline',
+      verifiedCompletions: completions,
+      offlineBatchId,
+      batchEndAt: options.now,
+      now: options.now,
+    });
+    const res = consumeV12GatherCredentialAtomic(state, action, cred, options.now);
+    if (!cred || !res.ok) {
+      rollbackFullBatch();
+      return {
+        valid: true,
+        settled: false,
+        action,
+        completions: 0,
+        totalOut: 0,
+        mBonus,
+        gBonus,
+        resonanceBonus: emptyResonance,
+      };
+    }
+    resonanceBonus = {
+      triggered: res.triggered,
+      bonusCount: res.bonusCount,
+      itemId: res.itemId,
+      prevProgress: res.prevProgress,
+      nextProgress: res.nextProgress,
+    };
+  }
+
+  return {
+    valid: true,
+    settled: true,
+    action,
+    completions,
+    totalOut,
+    mBonus,
+    gBonus,
+    resonanceBonus,
+  };
 }
 

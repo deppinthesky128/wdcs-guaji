@@ -4028,6 +4028,10 @@ export interface Volume12State {
   v12GatherResonanceSettledIds?: string[];
   /** Batch4-D-D-FIX-02: 采集副产完成凭证单调递增序列号 */
   v12GatherResonanceNextSeq?: number;
+  /** Batch4-D-D-FIX-03: 已消费采集副产凭证最高序号底线（200条淘汰后仍永久防重放） */
+  v12GatherResonanceLastSettledSeq?: number;
+  /** Batch4-D-D-FIX-03: 已结算采集副产最高时间戳水位线（200条淘汰后仍阻止旧离线窗口重放） */
+  v12GatherResonanceLastSettledAt?: number;
   canonBeyondJidaoAutoBreakBlocked: true;
   lastActionNote: string;
   logs: { id: string; timestamp: number; message: string }[];

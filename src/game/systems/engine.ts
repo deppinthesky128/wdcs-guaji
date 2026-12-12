@@ -31,12 +31,10 @@ import {
   checkGlobalSaveWriteAccess,
   checkV12GatheringAccess,
   checkV12RecipeAuthority,
-  issueV12GatherCompletionCredential,
+  executeOnlineGatheringStep,
   isV12Map,
   isValidNowTimestamp,
-  runWithV12OnlineGatherContext,
   settleV12CorruptionExposure,
-  settleV12GatherResonanceBonus,
 } from './volume12System';
 
 export interface TickEvents {
@@ -495,97 +493,74 @@ export function tickGame(
   }
 
   if (state.activity.type === 'gathering') {
-    const currentActionId = state.activity.actionId;
-    const action = GATHERING_ACTIONS.find((a) => a.id === currentActionId);
-    if (!action || !checkV12GatheringAccess(state, action).ok) {
+    const stepRes = executeOnlineGatheringStep(state, dt, {
+      now: options.now,
+      rng,
+    });
+    if (!stepRes.valid || !stepRes.action) {
       state.activity = { type: 'idle' };
       return events;
     }
-    const masteryLvl = state.mastery[action.id]?.level ?? 1;
-    const mBonus = getMasteryBonuses(masteryLvl);
-    const gBonus = getGatheringSkillBonuses(state.skills[action.skillId]?.level ?? 1);
-    const effectiveDuration = Math.max(
-      0.6,
-      action.durationSec / (mBonus.speedMult * (1 + gBonus.speedBonusPct))
-    );
-    state.activity.progressSec += dt;
+    if (!stepRes.completed) {
+      return events;
+    }
 
-    if (state.activity.progressSec >= effectiveDuration) {
-      state.activity.progressSec -= effectiveDuration;
-      events.gathered = true;
+    const action = stepRes.action;
+    const mBonus = stepRes.mBonus!;
+    const gBonus = stepRes.gBonus!;
+    const finalQty = stepRes.finalQty;
+    const isDouble = stepRes.isDouble;
+    events.gathered = true;
 
-      const baseQty = Math.floor(
-        action.outputQty[0] + rng() * (action.outputQty[1] - action.outputQty[0] + 1)
-      );
-      const scaledQty = Math.max(1, Math.round(baseQty * (1 + gBonus.yieldBonusPct)));
-      const isDouble = rng() < mBonus.doubleYieldChance;
-      const finalQty = isDouble ? scaledQty * 2 : scaledQty;
+    notifyQuestEvent(state, { type: 'gather', itemId: action.outputItemId, count: finalQty });
 
-      const mainAdded = addItemToInventory(state, action.outputItemId, finalQty);
-      if (mainAdded) {
-        notifyQuestEvent(state, { type: 'gather', itemId: action.outputItemId, count: finalQty });
-      }
+    let resonanceMsg = '';
+    if (
+      stepRes.resonanceBonus.triggered &&
+      stepRes.resonanceBonus.itemId &&
+      stepRes.resonanceBonus.bonusCount > 0
+    ) {
+      notifyQuestEvent(state, {
+        type: 'gather',
+        itemId: stepRes.resonanceBonus.itemId,
+        count: stepRes.resonanceBonus.bonusCount,
+      });
+      resonanceMsg = `，【玄渊析矿印】共鸣析出【${ITEMS[stepRes.resonanceBonus.itemId]?.name}】×${stepRes.resonanceBonus.bonusCount}！`;
+    }
 
-      const resonanceBonus =
-        mainAdded && Number.isSafeInteger(finalQty) && finalQty > 0
-          ? runWithV12OnlineGatherContext(state, () => {
-              const cred = issueV12GatherCompletionCredential(state, action, {
-                source: 'online',
-                verifiedCompletions: 1,
-                now: options.now,
-              });
-              return settleV12GatherResonanceBonus(state, action, cred, options.now);
-            })
-          : {
-              triggered: false,
-              bonusCount: 0,
-              itemId: null,
-              prevProgress: state.volume12?.v12GatherResonanceProgress ?? 0,
-              nextProgress: state.volume12?.v12GatherResonanceProgress ?? 0,
-            };
-      let resonanceMsg = '';
-      if (resonanceBonus.triggered && resonanceBonus.itemId && resonanceBonus.bonusCount > 0) {
-        notifyQuestEvent(state, {
-          type: 'gather',
-          itemId: resonanceBonus.itemId,
-          count: resonanceBonus.bonusCount,
-        });
-        resonanceMsg = `，【玄渊析矿印】共鸣析出【${ITEMS[resonanceBonus.itemId]?.name}】×${resonanceBonus.bonusCount}！`;
-      }
-
-      let rareMsg = '';
-      if (
-        action.rareDrop &&
-        rng() < action.rareDrop.chance + mBonus.rareDropBonus + gBonus.rareDropBonusPct
-      ) {
-        addItemToInventory(state, action.rareDrop.itemId, 1);
+    let rareMsg = '';
+    if (
+      action.rareDrop &&
+      rng() < action.rareDrop.chance + mBonus.rareDropBonus + gBonus.rareDropBonusPct
+    ) {
+      if (addItemToInventory(state, action.rareDrop.itemId, 1)) {
         notifyQuestEvent(state, { type: 'gather', itemId: action.rareDrop.itemId, count: 1 });
         rareMsg = `，额外发现稀有材料【${ITEMS[action.rareDrop.itemId]?.name}】！`;
       }
+    }
 
-      const currentSkillLvl = state.skills[action.skillId]?.level ?? 1;
-      const effGatherMult = getEffectiveGatheringXpMult(stats.skillXpMult, currentSkillLvl);
-      const xpGain = Math.round(action.xpGain * effGatherMult);
-      const skRes = addSkillXp(state.skills[action.skillId], xpGain, action.skillId);
-      state.skills[action.skillId] = skRes.next;
-      const mRes = addMasteryXp(state.mastery[action.id], action.masteryXpGain);
-      state.mastery[action.id] = mRes.next;
-      state.statsTracker.totalGathered += 1;
+    const currentSkillLvl = state.skills[action.skillId]?.level ?? 1;
+    const effGatherMult = getEffectiveGatheringXpMult(stats.skillXpMult, currentSkillLvl);
+    const xpGain = Math.round(action.xpGain * effGatherMult);
+    const skRes = addSkillXp(state.skills[action.skillId], xpGain, action.skillId);
+    state.skills[action.skillId] = skRes.next;
+    const mRes = addMasteryXp(state.mastery[action.id], action.masteryXpGain);
+    state.mastery[action.id] = mRes.next;
+    state.statsTracker.totalGathered += 1;
 
+    appendLog(
+      state,
+      'skill',
+      `${action.name}完成：获得【${ITEMS[action.outputItemId]?.name}】×${finalQty}${isDouble ? '(双倍)' : ''}${resonanceMsg}${rareMsg}`,
+      skRes.levelsGained > 0 ? 'gold' : undefined
+    );
+    if (skRes.levelsGained > 0) {
       appendLog(
         state,
         'skill',
-        `${action.name}完成：获得【${ITEMS[action.outputItemId]?.name}】×${finalQty}${isDouble ? '(双倍)' : ''}${resonanceMsg}${rareMsg}`,
-        skRes.levelsGained > 0 ? 'gold' : undefined
+        `【${SKILLS[action.skillId].name}】提升至 Lv.${skRes.next.level}！`,
+        'gold'
       );
-      if (skRes.levelsGained > 0) {
-        appendLog(
-          state,
-          'skill',
-          `【${SKILLS[action.skillId].name}】提升至 Lv.${skRes.next.level}！`,
-          'gold'
-        );
-      }
     }
     return events;
   }
