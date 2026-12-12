@@ -46,7 +46,6 @@ import {
   isV12OnlineOnlyEndgameTarget,
   VOLUME12_ALTAR_FINAL_MAP_ID,
 } from '../data/volume12WorldData';
-import { evaluateV12CombatMechFactor } from './v12ScalingSystem';
 import {
   advanceAltarBreakWindow,
   checkGlobalSaveWriteAccess,
@@ -54,6 +53,7 @@ import {
   checkV12CopperCoffinLordUnlock,
   checkV12OperationAuthority,
   evaluateV12AncestorCounterAttenuation,
+  evaluateV12CombatMechFactor,
   evaluateV12ShatterOriginReadiness,
   isV12Map,
   isValidNowTimestamp,
@@ -414,11 +414,20 @@ export function startCombatActivity(
   return { ok: true };
 }
 
+const V12_PURIFICATION_PILL_IDS = new Set([
+  'pill_v12_clear_origin_elixir',
+  'pill_v12_pure_lotus_dew',
+]);
+
 function tryAutoHeal(state: GameState, maxHp: number, maxQi: number): boolean {
   const threshold = state.combatBuild?.strategy?.healThreshold ?? state.settings.autoEatThreshold;
   if (state.currentHp / maxHp > threshold) return false;
 
   const preferred = state.settings.autoPotionItemId;
+  if (preferred && preferred !== 'auto' && V12_PURIFICATION_PILL_IDS.has(preferred)) {
+    return false;
+  }
+
   let candidate =
     preferred && preferred !== 'auto'
       ? state.inventory.find((i) => i.itemId === preferred && i.quantity > 0)
@@ -427,7 +436,12 @@ function tryAutoHeal(state: GameState, maxHp: number, maxQi: number): boolean {
   if (!candidate) {
     // Pick best healing food/potion available
     const healables = state.inventory
-      .filter((i) => (ITEMS[i.itemId]?.consumeEffect?.healHp ?? 0) > 0 && i.quantity > 0)
+      .filter(
+        (i) =>
+          !V12_PURIFICATION_PILL_IDS.has(i.itemId) &&
+          (ITEMS[i.itemId]?.consumeEffect?.healHp ?? 0) > 0 &&
+          i.quantity > 0
+      )
       .sort(
         (a, b) =>
           (ITEMS[b.itemId]?.consumeEffect?.healHp ?? 0) -
@@ -436,7 +450,7 @@ function tryAutoHeal(state: GameState, maxHp: number, maxQi: number): boolean {
     candidate = healables[0];
   }
 
-  if (!candidate) return false;
+  if (!candidate || V12_PURIFICATION_PILL_IDS.has(candidate.itemId)) return false;
   const def = ITEMS[candidate.itemId];
   const eff = def?.consumeEffect;
   if (!def || !eff) return false;

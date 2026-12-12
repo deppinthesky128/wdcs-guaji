@@ -18,7 +18,7 @@ import { evaluateUltimateAncientLandBonuses } from './ultimateAncientLandSystem'
 import { evaluateAboveHeavensBonuses } from './aboveHeavensSystem';
 import { computeTitleStatBonuses } from './titlesSystem';
 import { DAO_KS, evaluateDaoTreeBonuses } from './daoTreeSystem';
-import { evaluateV12PanelMultipliers } from './v12ScalingSystem';
+import { evaluateV12PanelMultipliers } from './v12ScalingMath';
 
 export const MIN_SINGLE_BASE_ATTRIBUTE = 1;
 export const MAX_SINGLE_BASE_ATTRIBUTE = 100_000_000;

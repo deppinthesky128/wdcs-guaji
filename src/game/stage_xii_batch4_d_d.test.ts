@@ -480,25 +480,36 @@ describe('Stage XII-BATCH4-D-D｜探索加速、统一环境乘区、战斗机�
     const stats = computeDerivedStats(state);
     const maxHp = Math.floor(stats.maxHp);
 
-    // 1. Both pills with insc_cor_elixir_echo only (40->48, 65->73), no belt -> 0 hp heal
+    // 1. Both pills with insc_cor_elixir_echo only (40->48, 65->73), no belt -> base consumeEffect.healHp restored
     assert.equal(equipV12ResonanceInscription(state, 'slot_corruption', 'insc_cor_elixir_echo').ok, true);
     addItemToInventory(state, 'pill_v12_clear_origin_elixir', 1);
     addItemToInventory(state, 'pill_v12_pure_lotus_dew', 1);
+    const elixirBaseHeal = Math.floor(ITEMS.pill_v12_clear_origin_elixir.consumeEffect?.healHp ?? 0);
+    const dewBaseHeal = Math.floor(ITEMS.pill_v12_pure_lotus_dew.consumeEffect?.healHp ?? 0);
+    assert.ok(elixirBaseHeal > 0 && dewBaseHeal > 0);
     state.volume12!.v12Corruption = 80;
-    state.currentHp = Math.floor(maxHp * 0.5);
+    const r1StartHp = Math.floor(maxHp * 0.5);
+    state.currentHp = r1StartHp;
     const r1 = useV12PurificationPill(state, 'pill_v12_clear_origin_elixir', TEST_NOW + 3_000);
     assert.equal(r1.ok, true);
     assert.equal(r1.echoBonusDrop, 8);
-    assert.equal(r1.hpHealed, 0);
+    assert.equal(r1.baseHealHp, Math.min(elixirBaseHeal, maxHp - r1StartHp));
+    assert.equal(r1.beltBonusHealHp, 0);
+    assert.equal(r1.hpHealed, Math.min(elixirBaseHeal, maxHp - r1StartHp));
+    assert.equal(state.currentHp, Math.min(maxHp, r1StartHp + elixirBaseHeal));
     assert.equal(state.volume12!.v12Corruption, 32);
     assert.equal(getItemCount(state, 'pill_v12_clear_origin_elixir'), 0);
 
     state.volume12!.v12Corruption = 90;
+    const r2StartHp = Math.floor(maxHp * 0.5);
+    state.currentHp = r2StartHp;
     const r2 = useV12PurificationPill(state, 'pill_v12_pure_lotus_dew', TEST_NOW + 4_000);
     assert.equal(r2.ok, true);
+    assert.equal(r2.baseHealHp, Math.min(dewBaseHeal, maxHp - r2StartHp));
+    assert.equal(r2.hpHealed, Math.min(dewBaseHeal, maxHp - r2StartHp));
     assert.equal(state.volume12!.v12Corruption, 17);
 
-    // 2. Belt only (+5% maxHp heal clamped <= maxHp), no echo -> base 40 drop
+    // 2. Belt only (base heal + 5% maxHp heal clamped <= maxHp), no echo -> base 40 drop
     assert.equal(equipV12ResonanceInscription(state, 'slot_corruption', 'insc_cor_amber_seal').ok, true);
     state.equipment.belt = makeGear('eq_v12_t2_samsara_purify_belt');
     const maxHpWithBelt = Math.floor(computeDerivedStats(state).maxHp);
@@ -510,7 +521,10 @@ describe('Stage XII-BATCH4-D-D｜探索加速、统一环境乘区、战斗机�
     assert.equal(r3.ok, true);
     assert.equal(r3.echoBonusDrop, 0);
     assert.equal(state.volume12!.v12Corruption, 10);
-    const expectedNextHp = Math.min(maxHpWithBelt, hpBefore + Math.round(maxHpWithBelt * 0.05));
+    const expectedNextHp = Math.min(
+      maxHpWithBelt,
+      hpBefore + (elixirBaseHeal + Math.round(maxHpWithBelt * 0.05))
+    );
     assert.equal(state.currentHp, expectedNextHp);
     assert.equal(r3.hpHealed, expectedNextHp - hpBefore);
 
@@ -676,7 +690,7 @@ describe('Stage XII-BATCH4-D-D｜探索加速、统一环境乘区、战斗机�
     assert.ok(maxed.defenseTakenMult >= 0.8 && maxed.defenseTakenMult <= 1.15);
   });
 
-  it('DD-05: insc_cmb_ancestor_counter weakens ancestor phase shield/dmgReduction/heal by 15% online & offline while preserving metadata', () => {
+  it('DD-05: insc_cmb_ancestor_counter weakens ancestor phase dmgReduction & heal by 15% (without shrinking phaseShieldHp) online & offline while preserving metadata', () => {
     const baseState = createPreparedV12State('DD-05-Base', 'P8');
     grantH04CoreReturnEvidence(baseState);
     const counterState = parseSaveJson(serializeGameStateToJson(baseState), TEST_NOW + 2_000)!;
@@ -688,9 +702,9 @@ describe('Stage XII-BATCH4-D-D｜探索加速、统一环境乘区、战斗机�
     const anc = VOLUME12_MONSTERS['v12_boss_ancestor_01_gaoyang'];
     const nonAnc = VOLUME12_MONSTERS['v12_boss_core_palace_emperor'];
 
-    // Only Ten Ancestors get 0.85 attenuation
+    // Only Ten Ancestors get 0.85 dmgReduction & heal attenuation; phaseShieldHp pool stays 1.0x
     assert.deepEqual(evaluateV12AncestorCounterAttenuation(counterState, anc), {
-      shieldMult: 0.85,
+      shieldMult: 1,
       dmgReductionMult: 0.85,
       healMult: 0.85,
     });
@@ -715,7 +729,7 @@ describe('Stage XII-BATCH4-D-D｜探索加速、统一环境乘区、战斗机�
     });
     assert.equal(basePhase2.enteredPhase?.phaseIndex, 2);
     assert.equal(ctrPhase2.enteredPhase?.phaseIndex, 2);
-    assert.equal(ctrRt.shieldHp, Math.round(anc.hp * 0.14 * 0.85));
+    assert.equal(ctrRt.shieldHp, Math.round(anc.hp * 0.14));
     assert.equal(baseRt.shieldHp, Math.round(anc.hp * 0.14));
 
     // Break shield to enter Phase 3 (healRatio=0.06, dmgReductionBonus=0.08, shield=0.16)
@@ -732,7 +746,7 @@ describe('Stage XII-BATCH4-D-D｜探索加速、统一环境乘区、战斗机�
     const p3Threshold = Math.max(1, Math.floor(anc.hp * 0.28));
     assert.equal(baseP3.nextMonsterHp, p3Threshold + Math.round(anc.hp * 0.06));
     assert.equal(ctrP3.nextMonsterHp, p3Threshold + Math.round(anc.hp * 0.06 * 0.85));
-    assert.equal(ctrRt.shieldHp, Math.round(anc.hp * 0.16 * 0.85));
+    assert.equal(ctrRt.shieldHp, Math.round(anc.hp * 0.16));
 
     // In Phase 3, dmgReductionBonus (0.08) is weakened by 15% (0.08 * 0.85 = 0.068)
     ctrRt.invulnerableRemainingSec = 0;

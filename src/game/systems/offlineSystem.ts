@@ -81,13 +81,13 @@ import {
   isV12OnlineOnlyEndgameTarget,
   VOLUME12_ALTAR_FINAL_MAP_ID,
 } from '../data/volume12WorldData';
-import { evaluateV12CombatMechFactor } from './v12ScalingSystem';
 import {
   advanceAltarBreakWindow,
   checkGlobalSaveWriteAccess,
   checkV12GatheringAccess,
   checkV12OperationAuthority,
   checkV12RecipeAuthority,
+  evaluateV12CombatMechFactor,
   isV12Map,
   isValidNowTimestamp,
   recordV12CombatVictory,

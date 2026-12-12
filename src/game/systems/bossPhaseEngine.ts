@@ -21,9 +21,9 @@ import {
   computeV11CorruptionRatePerSec,
   settleV11CorruptionExposure,
 } from './v11CorruptionSystem';
-import { evaluateV12CombatMechFactor } from './v12ScalingSystem';
 import {
   evaluateV12AncestorCounterAttenuation,
+  evaluateV12CombatMechFactor,
   V12AncestorCounterAttenuation,
 } from './volume12System';
 

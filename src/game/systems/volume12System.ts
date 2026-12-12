@@ -73,6 +73,7 @@ import { ENDGAME_TIER_BOSS_IDS } from '../data/endgameBossData';
 import { XI_COORDINATE_RESULT_ID } from '../data/aboveHeavensSystemsData';
 import { ITEMS } from '../data/items';
 import { MAPS } from '../data/maps';
+import { GATHERING_ACTIONS } from '../data/skills';
 import { formatCompactCn } from '../format';
 import {
   BossPhaseRuntimeState,
@@ -6208,6 +6209,8 @@ export function useV12PurificationPill(
   message: string;
   baseCorruptionDrop?: number;
   echoBonusDrop?: number;
+  baseHealHp?: number;
+  beltBonusHealHp?: number;
   hpHealed?: number;
 } {
   if (itemId !== 'pill_v12_clear_origin_elixir' && itemId !== 'pill_v12_pure_lotus_dew') {
@@ -6216,6 +6219,8 @@ export function useV12PurificationPill(
       message: `非法的第十二卷净蚀丹药 ID：${String(itemId)}。`,
       baseCorruptionDrop: 0,
       echoBonusDrop: 0,
+      baseHealHp: 0,
+      beltBonusHealHp: 0,
       hpHealed: 0,
     };
   }
@@ -6225,6 +6230,8 @@ export function useV12PurificationPill(
       message: '离线结算期间严禁自动或代用净蚀丹药。',
       baseCorruptionDrop: 0,
       echoBonusDrop: 0,
+      baseHealHp: 0,
+      beltBonusHealHp: 0,
       hpHealed: 0,
     };
   }
@@ -6236,6 +6243,8 @@ export function useV12PurificationPill(
       message: writeGate.reason ?? '当前存档处于全局只读终局态。',
       baseCorruptionDrop: 0,
       echoBonusDrop: 0,
+      baseHealHp: 0,
+      beltBonusHealHp: 0,
       hpHealed: 0,
     };
   }
@@ -6245,61 +6254,105 @@ export function useV12PurificationPill(
       message: '第十二卷尚未开启。',
       baseCorruptionDrop: 0,
       echoBonusDrop: 0,
+      baseHealHp: 0,
+      beltBonusHealHp: 0,
+      hpHealed: 0,
+    };
+  }
+  const itemDef = ITEMS[itemId];
+  if (!itemDef || !itemDef.consumeEffect) {
+    return {
+      ok: false,
+      message: `未找到合法的第十二卷净蚀丹药定义：${itemId}。`,
+      baseCorruptionDrop: 0,
+      echoBonusDrop: 0,
+      baseHealHp: 0,
+      beltBonusHealHp: 0,
       hpHealed: 0,
     };
   }
   if (getItemCount(state, itemId) < 1) {
     return {
       ok: false,
-      message: `背包中缺少【${ITEMS[itemId]?.name ?? itemId}】。`,
+      message: `背包中缺少【${itemDef.name}】。`,
       baseCorruptionDrop: 0,
       echoBonusDrop: 0,
-      hpHealed: 0,
-    };
-  }
-  const deducted = removeItemFromInventory(state, itemId, 1);
-  if (!deducted) {
-    return {
-      ok: false,
-      message: `扣除【${ITEMS[itemId]?.name ?? itemId}】失败。`,
-      baseCorruptionDrop: 0,
-      echoBonusDrop: 0,
+      baseHealHp: 0,
+      beltBonusHealHp: 0,
       hpHealed: 0,
     };
   }
 
+  // Pre-compute derived maxHp and base heal before deducting inventory so settlement cannot fail half-way.
   const baseDrop = itemId === 'pill_v12_pure_lotus_dew' ? 65 : 40;
   const snap = getVerifiedV12RuntimeResonanceSnapshot(state);
   const echoBonusDrop = snap.equipped.slot_corruption === 'insc_cor_elixir_echo' ? 8 : 0;
   const totalDrop = baseDrop + echoBonusDrop;
 
+  const rawBaseHeal = itemDef.consumeEffect.healHp ?? 0;
+  const configuredBaseHealHp =
+    Number.isFinite(rawBaseHeal) && rawBaseHeal > 0 ? Math.floor(rawBaseHeal) : 0;
+  const beltEquipped = hasVerifiedV12KeyEquipment(state, 'eq_v12_t2_samsara_purify_belt');
+  const derived = computeDerivedStats(state);
+  const maxHp = Math.max(0, Math.floor(Number.isFinite(derived.maxHp) ? derived.maxHp : 0));
+  const configuredBeltBonusHealHp =
+    beltEquipped && maxHp > 0 ? Math.max(1, Math.round(maxHp * 0.05)) : 0;
+
+  const deducted = removeItemFromInventory(state, itemId, 1);
+  if (!deducted) {
+    return {
+      ok: false,
+      message: `扣除【${itemDef.name}】失败。`,
+      baseCorruptionDrop: 0,
+      echoBonusDrop: 0,
+      baseHealHp: 0,
+      beltBonusHealHp: 0,
+      hpHealed: 0,
+    };
+  }
+
   const cur = sanitizeV12CorruptionValue(state.volume12.v12Corruption);
   state.volume12.v12Corruption = Math.max(0, Number((cur - totalDrop).toFixed(2)));
 
   let hpHealed = 0;
-  if (hasVerifiedV12KeyEquipment(state, 'eq_v12_t2_samsara_purify_belt')) {
-    const derived = computeDerivedStats(state);
-    const maxHp = Math.max(0, Math.floor(Number.isFinite(derived.maxHp) ? derived.maxHp : 0));
-    if (maxHp > 0) {
-      const rawHeal = Math.max(1, Math.round(maxHp * 0.05));
-      const baseHp = Number.isFinite(state.currentHp) ? Math.max(0, state.currentHp) : 0;
-      const nextHp = baseHp >= maxHp ? maxHp : Math.min(maxHp, baseHp + rawHeal);
-      hpHealed = Math.max(0, nextHp - baseHp);
-      state.currentHp = nextHp;
+  let actualBaseHealHp = 0;
+  let actualBeltBonusHealHp = 0;
+  if (maxHp > 0 && (configuredBaseHealHp > 0 || configuredBeltBonusHealHp > 0)) {
+    const baseHp = Number.isFinite(state.currentHp) ? Math.max(0, state.currentHp) : 0;
+    const totalRawHeal = configuredBaseHealHp + configuredBeltBonusHealHp;
+    const nextHp = baseHp >= maxHp ? maxHp : Math.min(maxHp, baseHp + totalRawHeal);
+    hpHealed = Math.max(0, nextHp - baseHp);
+    if (configuredBeltBonusHealHp <= 0) {
+      actualBaseHealHp = hpHealed;
+      actualBeltBonusHealHp = 0;
+    } else {
+      actualBaseHealHp = Math.min(hpHealed, configuredBaseHealHp);
+      actualBeltBonusHealHp = Math.max(0, hpHealed - actualBaseHealHp);
     }
+    state.currentHp = nextHp;
   }
 
   const extras: string[] = [];
   if (echoBonusDrop > 0) extras.push(`清源回甘印额外清降 ${echoBonusDrop} 点`);
-  if (hpHealed > 0) extras.push(`净世束心带稳固气血 +${formatCompactCn(hpHealed)}`);
+  if (hpHealed > 0) {
+    if (actualBeltBonusHealHp > 0) {
+      extras.push(
+        `丹药基础回血 +${formatCompactCn(actualBaseHealHp)}，净世束心带额外稳固气血 +${formatCompactCn(actualBeltBonusHealHp)}`
+      );
+    } else {
+      extras.push(`恢复气血 +${formatCompactCn(hpHealed)}`);
+    }
+  }
   const extraSuffix = extras.length > 0 ? `（${extras.join('，')}）` : '';
-  const msg = `服食【${ITEMS[itemId]?.name}】，驱散 ${totalDrop} 点侵蚀${extraSuffix}，当前侵蚀：${state.volume12.v12Corruption.toFixed(1)}。`;
+  const msg = `服食【${itemDef.name}】，驱散 ${totalDrop} 点侵蚀${extraSuffix}，当前侵蚀：${state.volume12.v12Corruption.toFixed(1)}。`;
   pushV12Log(state, msg, effectiveNow);
   return {
     ok: true,
     message: msg,
     baseCorruptionDrop: baseDrop,
     echoBonusDrop,
+    baseHealHp: actualBaseHealHp,
+    beltBonusHealHp: actualBeltBonusHealHp,
     hpHealed,
   };
 }
@@ -9360,7 +9413,9 @@ export function evaluateV12AncestorCounterAttenuation(
   }
   const snap = getVerifiedV12RuntimeResonanceSnapshot(state);
   if (snap.equipped.slot_combat === 'insc_cmb_ancestor_counter') {
-    return { shieldMult: 0.85, dmgReductionMult: 0.85, healMult: 0.85 };
+    // Section 三 复核：phaseShieldHp (shieldHpRatio) 为护盾生命值池而非百分比减伤，
+    // 镇祖定岳印仅对十祖阶段百分比减伤 (dmgReductionBonus) 与转阶段回血 (onEnterHealRatio) 削弱 15%，不额外叠加削减护盾生命值。
+    return { shieldMult: 1, dmgReductionMult: 0.85, healMult: 0.85 };
   }
   return { shieldMult: 1, dmgReductionMult: 1, healMult: 1 };
 }
@@ -9520,6 +9575,10 @@ export function evaluateV12CombatMechFactor(
   };
 }
 
+const V12_OFFICIAL_GATHERING_ACTION_MAP: ReadonlyMap<string, GatheringAction> = new Map(
+  GATHERING_ACTIONS.filter((a) => a.modId === 'perfect_zhetian').map((a) => [a.id, a])
+);
+
 function resolveWhitelistedV12GatherBonusItemId(action: GatheringAction): string {
   const candidate = action.outputItemId;
   const def = ITEMS[candidate];
@@ -9559,6 +9618,7 @@ export function settleV12GatherResonanceBonus(
   };
   if (
     !action ||
+    typeof action.id !== 'string' ||
     !Number.isInteger(completionsCount) ||
     completionsCount <= 0 ||
     !isModEnabled(state, 'perfect_zhetian') ||
@@ -9567,11 +9627,17 @@ export function settleV12GatherResonanceBonus(
   ) {
     return noop;
   }
-  const isV12Action =
-    action.modId === 'perfect_zhetian' &&
-    (action.id.startsWith('gather_v12_') ||
-      (typeof action.reqMapId === 'string' && Boolean(VOLUME12_MAPS[action.reqMapId])));
-  if (!isV12Action) {
+  const officialAction = V12_OFFICIAL_GATHERING_ACTION_MAP.get(action.id);
+  if (
+    !officialAction ||
+    officialAction.id !== action.id ||
+    action.modId !== officialAction.modId ||
+    action.reqMapId !== officialAction.reqMapId ||
+    action.outputItemId !== officialAction.outputItemId ||
+    officialAction.modId !== 'perfect_zhetian' ||
+    typeof officialAction.reqMapId !== 'string' ||
+    !isV12Map(officialAction.reqMapId)
+  ) {
     return noop;
   }
   const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
@@ -9579,12 +9645,25 @@ export function settleV12GatherResonanceBonus(
   if (!writeGate.allowed) {
     return noop;
   }
+  const gatherAccess = checkV12GatheringAccess(state, officialAction);
+  if (!gatherAccess.ok) {
+    return noop;
+  }
+  const mapAuth = checkV12OperationAuthority(
+    state,
+    'map_travel',
+    officialAction.reqMapId,
+    effectiveNow
+  );
+  if (!mapAuth.ok || !state.unlockedMaps.includes(officialAction.reqMapId)) {
+    return noop;
+  }
   const snap = getVerifiedV12RuntimeResonanceSnapshot(state);
   if (snap.equipped.slot_explore !== 'insc_exp_abyss_miner') {
     return noop;
   }
 
-  const bonusItemId = resolveWhitelistedV12GatherBonusItemId(action);
+  const bonusItemId = resolveWhitelistedV12GatherBonusItemId(officialAction);
   const totalTicks = prevProgress + completionsCount;
   const bonusCount = Math.floor(totalTicks / 5);
   const nextProgress = totalTicks % 5;

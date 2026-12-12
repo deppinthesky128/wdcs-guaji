@@ -670,6 +670,12 @@ export function useConsumableItem(
   if (!entry) return { ok: false, message: '未找到该物品。' };
   const def = ITEMS[entry.itemId];
   if (!def?.consumeEffect) return { ok: false, message: '该物品不可直接使用。' };
+  if (
+    def.id === 'pill_v12_clear_origin_elixir' ||
+    def.id === 'pill_v12_pure_lotus_dew'
+  ) {
+    return { ok: false, message: '第十二卷净蚀丹药请通过专用服药入口使用。' };
+  }
 
   const eff = def.consumeEffect;
   const stats = computeDerivedStats(state);
