@@ -4034,9 +4034,18 @@ export interface Volume12State {
   v12GatherResonanceLastSettledAt?: number;
   /** Batch4-D-D-FIX-04: 在线 V12 采集真实时钟水位线（wall_clock 模式阻止同一时间戳重复推进） */
   v12GatherOnlineLastTickAt?: number;
+  /** Batch4-D-E: V12 采集次数、主产物、共鸣副产物与稀有掉落只读账本（由引擎/离线结算内部写入） */
+  v12GatherLedger?: V12GatherLedgerState;
   canonBeyondJidaoAutoBreakBlocked: true;
   lastActionNote: string;
   logs: { id: string; timestamp: number; message: string }[];
+}
+
+export interface V12GatherLedgerState {
+  totalV12Gathers: number;
+  mainOutputs: Record<string, number>;
+  byproducts: Record<string, number>;
+  rareDrops: Record<string, number>;
 }
 
 export type V12GatherCompletionSource = 'online' | 'offline';

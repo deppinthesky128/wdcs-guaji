@@ -704,11 +704,13 @@ function calculateAndApplyOfflineProgressInternal(
           });
         }
 
+        let rareAddedOffline = 0;
         if (action.rareDrop) {
           const rareCount = Math.floor(
             completions * (action.rareDrop.chance + mBonus.rareDropBonus + gBonus.rareDropBonusPct)
           );
           if (rareCount > 0 && addItemToInventory(state, action.rareDrop.itemId, rareCount)) {
+            rareAddedOffline = rareCount;
             recordItem(action.rareDrop.itemId, rareCount);
             notifyQuestEvent(state, {
               type: 'gather',
@@ -731,6 +733,32 @@ function calculateAndApplyOfflineProgressInternal(
           completions * action.masteryXpGain
         ).next;
         state.statsTracker.totalGathered += completions;
+
+        if (isOfficialV12GatheringAction(action) && state.volume12) {
+          const prevLedger = state.volume12.v12GatherLedger ?? {
+            totalV12Gathers: 0,
+            mainOutputs: {},
+            byproducts: {},
+            rareDrops: {},
+          };
+          prevLedger.totalV12Gathers = (prevLedger.totalV12Gathers ?? 0) + completions;
+          prevLedger.mainOutputs[action.outputItemId] =
+            (prevLedger.mainOutputs[action.outputItemId] ?? 0) + totalOut;
+          if (
+            batchRes.resonanceBonus.triggered &&
+            batchRes.resonanceBonus.itemId &&
+            batchRes.resonanceBonus.bonusCount > 0
+          ) {
+            prevLedger.byproducts[batchRes.resonanceBonus.itemId] =
+              (prevLedger.byproducts[batchRes.resonanceBonus.itemId] ?? 0) +
+              batchRes.resonanceBonus.bonusCount;
+          }
+          if (rareAddedOffline > 0 && action.rareDrop) {
+            prevLedger.rareDrops[action.rareDrop.itemId] =
+              (prevLedger.rareDrops[action.rareDrop.itemId] ?? 0) + rareAddedOffline;
+          }
+          state.volume12.v12GatherLedger = prevLedger;
+        }
       }
     }
   } else if (state.activity.type === 'crafting') {

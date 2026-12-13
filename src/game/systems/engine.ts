@@ -1060,11 +1060,13 @@ export function tickGame(
     }
 
     let rareMsg = '';
+    let rareAddedQty = 0;
     if (
       action.rareDrop &&
       rng() < action.rareDrop.chance + mBonus.rareDropBonus + gBonus.rareDropBonusPct
     ) {
       if (addItemToInventory(state, action.rareDrop.itemId, 1)) {
+        rareAddedQty = 1;
         notifyQuestEvent(state, { type: 'gather', itemId: action.rareDrop.itemId, count: 1 });
         rareMsg = `，额外发现稀有材料【${ITEMS[action.rareDrop.itemId]?.name}】！`;
       }
@@ -1078,6 +1080,32 @@ export function tickGame(
     const mRes = addMasteryXp(state.mastery[action.id], action.masteryXpGain);
     state.mastery[action.id] = mRes.next;
     state.statsTracker.totalGathered += 1;
+
+    if (isOfficialV12GatheringAction(action) && state.volume12) {
+      const prevLedger = state.volume12.v12GatherLedger ?? {
+        totalV12Gathers: 0,
+        mainOutputs: {},
+        byproducts: {},
+        rareDrops: {},
+      };
+      prevLedger.totalV12Gathers = (prevLedger.totalV12Gathers ?? 0) + 1;
+      prevLedger.mainOutputs[action.outputItemId] =
+        (prevLedger.mainOutputs[action.outputItemId] ?? 0) + finalQty;
+      if (
+        stepRes.resonanceBonus.triggered &&
+        stepRes.resonanceBonus.itemId &&
+        stepRes.resonanceBonus.bonusCount > 0
+      ) {
+        prevLedger.byproducts[stepRes.resonanceBonus.itemId] =
+          (prevLedger.byproducts[stepRes.resonanceBonus.itemId] ?? 0) +
+          stepRes.resonanceBonus.bonusCount;
+      }
+      if (rareAddedQty > 0 && action.rareDrop) {
+        prevLedger.rareDrops[action.rareDrop.itemId] =
+          (prevLedger.rareDrops[action.rareDrop.itemId] ?? 0) + rareAddedQty;
+      }
+      state.volume12.v12GatherLedger = prevLedger;
+    }
 
     appendLog(
       state,

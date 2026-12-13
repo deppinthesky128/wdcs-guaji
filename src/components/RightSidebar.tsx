@@ -4,7 +4,9 @@ import { formatCompactCn } from '../game/format';
 import { GAME_SPEED_OPTIONS } from '../game/systems/engine';
 import { getDisplayMap, getDisplayMonster } from '../game/systems/modSystem';
 import { getMasteryBonuses } from '../game/systems/skillSystem';
+import { VOLUME12_DAO_TRACE_MAX } from '../game/data/volume12WorldData';
 import { getEffectiveRealmDisplay } from '../game/systems/v12ScalingSystem';
+import { isV12Map, normalizeV12DaoTraceInsight } from '../game/systems/volume12System';
 import { DerivedStats, GameSpeed, GameState } from '../game/types';
 
 interface RightSidebarProps {
@@ -244,6 +246,31 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
           </button>
         </div>
       </div>
+
+      {isV12Map(state.currentMapId) && state.volume12?.enteredAt && (
+        <div
+          data-testid="right-sidebar-v12-status"
+          className="px-4 py-2 border-b border-[#E8E2D5]/8 bg-[#181C24]/90 flex items-center justify-between gap-2 text-[11px]"
+        >
+          <span className="text-[#C8BEE8] truncate">
+            V12 侵蚀{' '}
+            <strong className="font-num text-[#E8E2D5]">
+              {state.volume12.v12Corruption.toFixed(1)}/100
+            </strong>{' '}
+            · 道痕{' '}
+            <strong className="font-num text-[#E2C896]">
+              {normalizeV12DaoTraceInsight(state.volume12.daoTraceInsight)}/{VOLUME12_DAO_TRACE_MAX}
+            </strong>
+          </span>
+          <button
+            type="button"
+            onClick={() => onNavigate('volume12')}
+            className="text-[#C9A96E] hover:underline shrink-0 cursor-pointer"
+          >
+            高原终端
+          </button>
+        </div>
+      )}
 
       {/* Live Chronicle / Combat Log */}
       <div className="flex-1 flex flex-col min-h-0">

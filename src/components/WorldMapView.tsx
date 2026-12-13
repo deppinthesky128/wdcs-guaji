@@ -45,6 +45,7 @@ import {
 import { DerivedStats, GameState, MapDefinition, MapZoneType } from '../game/types';
 
 interface WorldMapViewProps {
+  onOpenVolume12?: () => void;
   state: GameState;
   stats: DerivedStats;
   preferredNpcId?: string | null;
@@ -83,6 +84,7 @@ const ZONE_TYPE_LABELS: Record<MapZoneType, string> = {
 };
 
 export const WorldMapView: React.FC<WorldMapViewProps> = ({
+  onOpenVolume12,
   state,
   stats,
   preferredNpcId,
@@ -1066,10 +1068,22 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({
             <h2 className="text-xs font-semibold text-[#F0B27A] tracking-wider">
               第十二卷 · 诡异高原（三条主通道 · 高原外围/缓冲/核心 · 黑暗祭坛 · 古地府隐藏 4 图）
             </h2>
-            <span className="text-[11px] font-num text-[#A8A090]">
-              已解锁 {volume12Maps.filter((m) => state.unlockedMaps.includes(m.id)).length} /{' '}
-              {volume12Maps.length} 区域
-            </span>
+            <div className="flex items-center gap-2.5">
+              <span className="text-[11px] font-num text-[#A8A090]">
+                已解锁 {volume12Maps.filter((m) => state.unlockedMaps.includes(m.id)).length} /{' '}
+                {volume12Maps.length} 区域
+              </span>
+              {onOpenVolume12 && (
+                <button
+                  type="button"
+                  data-testid="worldmap-open-v12-terminal"
+                  onClick={onOpenVolume12}
+                  className="px-2 py-0.5 text-[11px] bg-[#C9A96E]/15 border border-[#C9A96E]/45 text-[#E2C896] hover:bg-[#C9A96E]/25 rounded-xs cursor-pointer"
+                >
+                  高原终端
+                </button>
+              )}
+            </div>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
             {volume12Maps.map((m) => {

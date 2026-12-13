@@ -106,6 +106,7 @@ interface ExplorationViewProps {
   onNavigateToChronicle?: (subTab?: 'codex' | 'eras' | 'clues') => void;
   onNavigateToQuests?: () => void;
   onNavigateToAboveHeavens?: () => void;
+  onNavigateToVolume12?: () => void;
 }
 
 const ACTION_TYPE_LABELS: Record<ExplorationActionType, string> = {
@@ -216,6 +217,7 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
   onNavigateToChronicle,
   onNavigateToQuests,
   onNavigateToAboveHeavens,
+  onNavigateToVolume12,
 }) => {
   const exp = ensureExplorationState(state);
   const tenFiends = ensureTenFiendsState(state);
@@ -1283,6 +1285,16 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                   </>
                 )}
               </span>
+              {subTab === 'vol12' && onNavigateToVolume12 && (
+                <button
+                  type="button"
+                  data-testid="exploration-open-v12-terminal"
+                  onClick={onNavigateToVolume12}
+                  className="px-2.5 py-1 text-[11px] bg-[#C9A96E]/15 border border-[#C9A96E]/45 text-[#E2C896] hover:bg-[#C9A96E]/25 rounded-xs cursor-pointer"
+                >
+                  前往诡异高原终端
+                </button>
+              )}
             </div>
 
             <div

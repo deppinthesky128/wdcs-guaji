@@ -10,8 +10,11 @@ import {
 import { getRealmByIndex } from '../game/data/realms';
 import {
   countMatchingUnlockedEquipment,
+  EquipInventoryItemOptions,
   evaluateEquipmentMarginalScore,
   getDismantleYield,
+  isProtectedRingItemId,
+  resolveEquipmentTargetSlot,
 } from '../game/systems/inventorySystem';
 import { getDisplayItem, isItemVisibleInCurrentMode } from '../game/systems/modSystem';
 import { getUnlockedRingCount } from '../game/systems/statsSystem';
@@ -22,13 +25,14 @@ import {
   ItemCategory,
   ItemRarity,
 } from '../game/types';
+import { RingReplaceModal } from './RingReplaceModal';
 
 export type BatchEquipmentRarityScope = 'all' | 'common' | 'uncommon' | 'fine' | 'rare';
 
 interface EquipmentInventoryViewProps {
   mode: 'equipment' | 'inventory';
   state: GameState;
-  onEquip: (uid: string) => void;
+  onEquip: (uid: string, options?: EquipInventoryItemOptions) => void;
   onUnequip: (slot: EquipmentSlot) => void;
   onAutoEquipBest: () => void;
   onUseItem: (uid: string, qty?: number) => void;
@@ -70,6 +74,21 @@ export const EquipmentInventoryView: React.FC<EquipmentInventoryViewProps> = ({
   const [sortBy, setSortBy] = useState<'rarity' | 'price' | 'qty'>('rarity');
   const [batchScope, setBatchScope] = useState<BatchEquipmentRarityScope>('all');
   const [selectedUid, setSelectedUid] = useState<string | null>(null);
+  const [pendingRingReplaceItem, setPendingRingReplaceItem] = useState<InventoryItem | null>(null);
+
+  const handleRequestEquip = (item: InventoryItem) => {
+    const def = ITEMS[item.itemId];
+    if (
+      def?.category === 'equipment' &&
+      def.slot?.startsWith('ring') &&
+      (def.reqRealmIndex ?? 0) <= state.realmIndex &&
+      resolveEquipmentTargetSlot(state, def.slot) === null
+    ) {
+      setPendingRingReplaceItem(item);
+      return;
+    }
+    onEquip(item.uid);
+  };
 
   const unlockedRings = getUnlockedRingCount(state.realmIndex);
   const allSlots: EquipmentSlot[] = [...INITIAL_15_SLOTS, ...EXTRA_RING_SLOTS];
@@ -197,6 +216,11 @@ export const EquipmentInventoryView: React.FC<EquipmentInventoryViewProps> = ({
                         <span className="text-sm font-bold" style={{ color: rMeta?.color }}>
                           {def.name}
                         </span>
+                        {slot.startsWith('ring') && isProtectedRingItemId(equipped.itemId) && (
+                          <span className="text-[10px] text-[#F2A090] border border-[#E07A68]/45 px-1 py-0.2 rounded-xs">
+                            受保护关键戒
+                          </span>
+                        )}
                         {def.styleAffinity && COMBAT_STYLES[def.styleAffinity] && (
                           <span className="text-[10px] text-[#E2C896] border border-[#C9A96E]/35 px-1 py-0.2 rounded-xs">
                             {COMBAT_STYLES[def.styleAffinity].name}特化
@@ -304,7 +328,7 @@ export const EquipmentInventoryView: React.FC<EquipmentInventoryViewProps> = ({
                       <button
                         type="button"
                         disabled={!canEquip}
-                        onClick={() => onEquip(item.uid)}
+                        onClick={() => handleRequestEquip(item)}
                         className="px-3 py-1.5 text-xs bg-[#C9A96E] hover:bg-[#D8BC87] disabled:bg-[#242934] disabled:text-[#6E685D] text-[#111317] font-semibold rounded-xs cursor-pointer whitespace-nowrap"
                       >
                         穿戴
@@ -324,6 +348,18 @@ export const EquipmentInventoryView: React.FC<EquipmentInventoryViewProps> = ({
             </div>
           )}
         </section>
+
+        {pendingRingReplaceItem && (
+          <RingReplaceModal
+            state={state}
+            candidateItem={pendingRingReplaceItem}
+            onConfirmReplace={(targetSlot, allowProtectedOverride) => {
+              onEquip(pendingRingReplaceItem.uid, { targetSlot, allowProtectedOverride });
+              setPendingRingReplaceItem(null);
+            }}
+            onCancel={() => setPendingRingReplaceItem(null)}
+          />
+        )}
       </div>
     );
   }
@@ -523,7 +559,7 @@ export const EquipmentInventoryView: React.FC<EquipmentInventoryViewProps> = ({
                     {def.category === 'equipment' && (
                       <button
                         type="button"
-                        onClick={() => onEquip(selectedItem.uid)}
+                        onClick={() => handleRequestEquip(selectedItem)}
                         className="w-full py-2 text-xs font-semibold bg-[#C9A96E] hover:bg-[#D8BC87] text-[#111317] rounded-xs cursor-pointer"
                       >
                         穿戴此装备
@@ -620,6 +656,18 @@ export const EquipmentInventoryView: React.FC<EquipmentInventoryViewProps> = ({
           )}
         </div>
       </div>
+
+      {pendingRingReplaceItem && (
+        <RingReplaceModal
+          state={state}
+          candidateItem={pendingRingReplaceItem}
+          onConfirmReplace={(targetSlot, allowProtectedOverride) => {
+            onEquip(pendingRingReplaceItem.uid, { targetSlot, allowProtectedOverride });
+            setPendingRingReplaceItem(null);
+          }}
+          onCancel={() => setPendingRingReplaceItem(null)}
+        />
+      )}
     </div>
   );
 };

@@ -332,15 +332,21 @@ import {
   checkGlobalSaveWriteAccess,
   ensureV12BadEndingAuthorityNormalized,
   enterVolume12,
+  equipV12ResonanceInscription,
+  evaluateV12ShatterOriginReadiness,
   getEffectiveRealmDisplay,
+  isV12EndingIrreversible,
+  normalizeV12EndingType,
   purifyV12CorruptionSafely,
   reopenAltarBreakWindowWithSageResonance,
   resolveVolume12Ending,
   retreatAltarFinalBattle,
   triggerAltarFinalBattle,
+  unequipV12ResonanceInscription,
   useV12PurificationPill,
 } from './game/systems/volume12System';
 import { equipTitle } from './game/systems/titlesSystem';
+import type { EquipInventoryItemOptions } from './game/systems/inventorySystem';
 import {
   GATED_MOD_VOLUME_TABS,
   GatedModVolumeTabId,
@@ -543,6 +549,9 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('home');
   const [preferredSkillId, setPreferredSkillId] = useState<SkillId | null>(null);
   const [preferredNpcId, setPreferredNpcId] = useState<string | null>(null);
+  const [pendingV12EndingConfirm, setPendingV12EndingConfirm] = useState<'shatter_origin' | null>(
+    null
+  );
   const [preferredExplorationMapId, setPreferredExplorationMapId] = useState<string | undefined>(
     undefined
   );
@@ -1456,9 +1465,9 @@ export default function App() {
     );
   };
 
-  const handleEquip = (uid: string) => {
+  const handleEquip = (uid: string, options?: EquipInventoryItemOptions) => {
     mutateGame((d) => {
-      const res = equipInventoryItem(d, uid);
+      const res = equipInventoryItem(d, uid, options);
       if (!res.ok) {
         showToast(res.reason ?? '无法穿戴');
       } else {
@@ -3591,6 +3600,7 @@ export default function App() {
             onNpcExplorationAction={handleNpcExplorationAction}
             onTalkQuestNpc={handleTalkQuestNpc}
             onStartTimedExploration={handleStartTimedExploration}
+            onOpenVolume12={() => setActiveTab('volume12')}
           />
         )}
 
@@ -3634,6 +3644,9 @@ export default function App() {
             }}
             onNavigateToAboveHeavens={() => {
               setActiveTab('aboveHeavens');
+            }}
+            onNavigateToVolume12={() => {
+              setActiveTab('volume12');
             }}
           />
         )}
@@ -4512,7 +4525,79 @@ export default function App() {
               });
               soundEngine.playClick();
             }}
+            onEquipResonance={(slotId, inscriptionId) => {
+              let result: { ok: boolean; message: string } = { ok: false, message: '印刻操作未执行。' };
+              mutateGame((d) => {
+                const res = equipV12ResonanceInscription(d, slotId, inscriptionId);
+                result = { ok: res.ok, message: res.message };
+                persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playClick();
+              return result;
+            }}
+            onUnequipResonance={(slotId) => {
+              let result: { ok: boolean; message: string } = { ok: false, message: '卸下印刻未执行。' };
+              mutateGame((d) => {
+                const res = unequipV12ResonanceInscription(d, slotId);
+                result = { ok: res.ok, message: res.message };
+                persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playClick();
+              return result;
+            }}
+            onStartCraft={(recipeId) => {
+              let result: { ok: boolean; reason?: string } = { ok: false, reason: '未能启动炼制。' };
+              mutateGame((d) => {
+                const res = startCraftingActivity(d, recipeId);
+                result = res;
+                if (!res.ok) {
+                  showToast(res.reason ?? '无法启动炼制');
+                } else {
+                  appendLog(d, 'system', '已开始十二卷神兵炼制。');
+                  showToast('已开始炼制。');
+                }
+              });
+              soundEngine.playClick();
+              return result;
+            }}
+            onStopActivity={() => {
+              mutateGame((d) => {
+                d.activity = { type: 'idle' };
+              });
+              soundEngine.playClick();
+            }}
+            onEquipItem={handleEquip}
+            onUnequipSlot={handleUnequip}
+            onStartGather={(actionId) => {
+              let result: { ok: boolean; reason?: string } = { ok: false, reason: '未能启动采集。' };
+              mutateGame((d) => {
+                const res = startGatheringActivity(d, actionId);
+                result = res;
+                if (!res.ok) {
+                  showToast(res.reason ?? '无法启动采集');
+                } else {
+                  appendLog(d, 'system', '已开始十二卷材料采集。');
+                  showToast('已开始采集。');
+                }
+              });
+              soundEngine.playClick();
+              return result;
+            }}
+            onGoToItemSource={handleGoToItemSource}
             onResolveEnding={(preferred) => {
+              const target = normalizeV12EndingType(preferred);
+              if (
+                target === 'shatter_origin' &&
+                isV12EndingIrreversible(target) &&
+                checkGlobalSaveWriteAccess(gameState, Date.now(), '第十二卷').allowed &&
+                evaluateV12ShatterOriginReadiness(gameState).ready
+              ) {
+                setPendingV12EndingConfirm('shatter_origin');
+                soundEngine.playClick();
+                return;
+              }
               mutateGame((d) => {
                 const res = resolveVolume12Ending(d, preferred);
                 persistIfFormal(d);
@@ -4537,6 +4622,7 @@ export default function App() {
             onSaveCombatPreset={handleSaveCombatPreset}
             onApplyCombatPreset={handleApplyCombatPreset}
             onDeleteCombatPreset={handleDeleteCombatPreset}
+            onOpenVolume12={() => setActiveTab('volume12')}
           />
         )}
 
@@ -4911,6 +4997,63 @@ export default function App() {
           encounter={auraPressure}
           onClose={() => setAuraPressure(null)}
         />
+      )}
+
+      {pendingV12EndingConfirm === 'shatter_origin' && (
+        <div
+          data-testid="v12-ending-confirm-modal"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+        >
+          <div className="w-full max-w-md bg-[#151921] border border-[#E07A68]/50 rounded-xs p-5 space-y-4 shadow-2xl">
+            <div className="space-y-1">
+              <div className="text-xs tracking-wider text-[#E07A68] font-semibold">
+                不可逆终局确认 · 十二卷真结局
+              </div>
+              <h3 className="text-base font-semibold text-[#F5EFE3]">
+                确认结算【真结局② · 永久破源（重创本源）】？
+              </h3>
+            </div>
+            <div className="p-3 bg-[#101319] border border-[#E07A68]/30 rounded-xs text-xs text-[#D6CEBE] space-y-1.5 leading-relaxed">
+              <p>
+                · 此结局一经结算<strong className="text-[#E07A68]">永久不可逆</strong>，无法回退或改选结局①。
+              </p>
+              <p>
+                · 结算后本存档将立即进入<strong className="text-[#E2C896]">终局只读锁定状态</strong>
+                ，不再允许继续修改玩法进度。
+              </p>
+              <p className="text-[#A8A090]">
+                · 正史既定约束保持：重创高原黑雾本源，不替代石昊最终战，不解封高原终极与上苍之上手封印。
+              </p>
+            </div>
+            <div className="flex items-center justify-end gap-2.5 pt-1">
+              <button
+                type="button"
+                data-testid="v12-ending-confirm-cancel"
+                onClick={() => setPendingV12EndingConfirm(null)}
+                className="px-3 py-1.5 text-xs bg-[#1E2430] border border-[#E8E2D5]/15 text-[#D6CEBE] hover:text-[#F5EFE3] rounded-xs cursor-pointer"
+              >
+                取消返回
+              </button>
+              <button
+                type="button"
+                data-testid="v12-ending-confirm-submit"
+                onClick={() => {
+                  const target = pendingV12EndingConfirm;
+                  setPendingV12EndingConfirm(null);
+                  mutateGame((d) => {
+                    const res = resolveVolume12Ending(d, target);
+                    persistIfFormal(d);
+                    showToast(res.message);
+                  });
+                  soundEngine.playBreakthrough();
+                }}
+                className="px-3.5 py-1.5 text-xs font-semibold bg-[#E07A68]/20 border border-[#E07A68]/60 text-[#F5EFE3] hover:bg-[#E07A68]/30 rounded-xs cursor-pointer"
+              >
+                确认永久破源（不可逆）
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       {shellState === 'paused' && (

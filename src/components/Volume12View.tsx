@@ -9,30 +9,43 @@ import {
   VOLUME12_DAO_TRACE_MAX,
   VOLUME12_R29_CANONICAL_STAGES,
   VOLUME12_RESEARCH_MATERIAL_ACTIONS,
+  VOLUME12_RESONANCE_INSCRIPTION_MAP,
   VOLUME12_SOUL_RIVER_MAP_IDS,
   VOLUME12_TEN_FIEND_IDS,
   VOLUME12_XIANDI_INTERNAL_SUBSTAGES,
 } from '../game/data/volume12WorldData';
+import { ITEMS, RARITY_META, SLOT_LABELS } from '../game/data/items';
 import { MONSTERS } from '../game/data/maps';
+import { SKILLS } from '../game/data/skills';
 import { formatCompactCn } from '../game/format';
+import {
+  EquipInventoryItemOptions,
+  getItemCount,
+  resolveEquipmentTargetSlot,
+} from '../game/systems/inventorySystem';
+import { getMasteryBonuses } from '../game/systems/skillSystem';
 import { computeDerivedStats } from '../game/systems/statsSystem';
 import {
   checkGlobalSaveWriteAccess,
-  checkV12CopperCoffinLordUnlock,
   checkV12R29InternalBreakthrough,
   checkVolume12EntryEligibility,
   evaluateV12PanelMultipliers,
-  evaluateV12ShatterOriginReadiness,
   getCanonicalV12R29StageInfo,
   getDeterministicStateNow,
   getEffectiveRealmDisplay,
   getV12ActiveCorruptionResistance,
   getV12AuthorityOverview,
   getV12CoreAndNetherworldOverview,
+  getV12CorruptionBreakdownOverview,
   getV12CorruptionResistance,
+  getV12DaoTraceLedgerOverview,
+  getV12EndgameOverview,
+  getV12GatheringLedgerOverview,
+  getV12KeyGearOverview,
   getV12PassiveRealmResistance,
   getV12ResearchActionStatus,
   getV12ResearchTrackStageInfo,
+  getV12ResonanceOverview,
   hasAllThreeMainChannelsCompleted,
   normalizeV12DaoTraceInsight,
   normalizeV12EndingType,
@@ -40,9 +53,14 @@ import {
   V12_ALTAR_SAGE_REOPEN_MAX_USES,
   V12_CORRUPTION_RESIST_CAP,
 } from '../game/systems/volume12System';
-import { getItemCount } from '../game/systems/inventorySystem';
-import { ITEMS } from '../game/data/items';
-import { GameState } from '../game/types';
+import {
+  EquipmentSlot,
+  GameState,
+  InventoryItem,
+  V12ResonanceInscriptionId,
+  V12ResonanceSlotId,
+} from '../game/types';
+import { RingReplaceModal } from './RingReplaceModal';
 
 interface Volume12ViewProps {
   state: GameState;
@@ -57,6 +75,17 @@ interface Volume12ViewProps {
   onReopenAltarWindow?: () => void;
   onRetreatAltarBattle: () => void;
   onResolveEnding: (preferred: 'seal_darkness' | 'shatter_origin') => void;
+  onEquipResonance?: (
+    slotId: V12ResonanceSlotId,
+    inscriptionId: V12ResonanceInscriptionId
+  ) => { ok: boolean; message: string } | void;
+  onUnequipResonance?: (slotId: V12ResonanceSlotId) => { ok: boolean; message: string } | void;
+  onStartCraft?: (recipeId: string) => { ok: boolean; reason?: string } | void;
+  onStopActivity?: () => void;
+  onEquipItem?: (uid: string, options?: EquipInventoryItemOptions) => void;
+  onUnequipSlot?: (slot: EquipmentSlot) => void;
+  onStartGather?: (actionId: string) => { ok: boolean; reason?: string } | void;
+  onGoToItemSource?: (itemId: string) => void;
 }
 
 export const Volume12View: React.FC<Volume12ViewProps> = ({
@@ -72,6 +101,14 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   onReopenAltarWindow,
   onRetreatAltarBattle,
   onResolveEnding,
+  onEquipResonance,
+  onUnequipResonance,
+  onStartCraft,
+  onStopActivity,
+  onEquipItem,
+  onUnequipSlot,
+  onStartGather,
+  onGoToItemSource,
 }) => {
   const entryGate = checkVolume12EntryEligibility(state);
   const writeAccess = checkGlobalSaveWriteAccess(state, getDeterministicStateNow(state), '第十二卷');
@@ -82,8 +119,6 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   const multEval = evaluateV12PanelMultipliers(state);
   const r29Check = checkV12R29InternalBreakthrough(state);
   const authorityOverview = getV12AuthorityOverview(state);
-  const shatterReadiness = evaluateV12ShatterOriginReadiness(state);
-  const copperCoffinStatus = checkV12CopperCoffinLordUnlock(state);
   const breakdown = computeDerivedStats(state).v12Breakdown;
   const threeChannelsDone = hasAllThreeMainChannelsCompleted(state);
   const passiveResist = getV12PassiveRealmResistance(state);
@@ -94,7 +129,30 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   const resistPct = Math.round(totalResist * 100);
   const resistCapPct = Math.round(V12_CORRUPTION_RESIST_CAP * 100);
   const unlockedV12Count = VOLUME12_ALL_MAP_IDS.filter((id) => state.unlockedMaps.includes(id)).length;
+
+  const daoLedger = getV12DaoTraceLedgerOverview(state);
+  const resonanceOverview = getV12ResonanceOverview(state, getDeterministicStateNow(state));
+  const keyGearOverview = getV12KeyGearOverview(state);
+  const gatherLedger = getV12GatheringLedgerOverview(state);
+  const endgameOverview = getV12EndgameOverview(state);
+  const shatterReadiness = endgameOverview.shatterReadiness;
+  const copperCoffinStatus = endgameOverview.copperCoffinStatus;
+
+  const [selectedEnvMapId, setSelectedEnvMapId] = useState<string>(() =>
+    VOLUME12_MAPS[state.currentMapId] ? state.currentMapId : 'xii_m01_wan_hun_ferry'
+  );
+  const corruptionBreakdown = getV12CorruptionBreakdownOverview(
+    state,
+    VOLUME12_MAPS[state.currentMapId] ? state.currentMapId : selectedEnvMapId
+  );
+
   const [researchFeedback, setResearchFeedback] = useState<{ ok: boolean; message: string } | null>(null);
+  const [resonanceFeedback, setResonanceFeedback] = useState<{ ok: boolean; message: string } | null>(null);
+  const [gearFeedback, setGearFeedback] = useState<{ ok: boolean; message: string } | null>(null);
+  const [gatherFeedback, setGatherFeedback] = useState<{ ok: boolean; message: string } | null>(null);
+  const [daoSourceFilter, setDaoSourceFilter] = useState<'all' | 'unrecorded' | 'recorded' | 'overflow'>('unrecorded');
+  const [showAllDaoSources, setShowAllDaoSources] = useState(false);
+  const [pendingRingReplaceItem, setPendingRingReplaceItem] = useState<InventoryItem | null>(null);
 
   const daoTraceVal = normalizeV12DaoTraceInsight(v12?.daoTraceInsight ?? 0);
   const daoTracePct = Math.min(100, Math.round((daoTraceVal / VOLUME12_DAO_TRACE_MAX) * 100));
@@ -105,6 +163,13 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   const l2Count = getItemCount(state, 'mat_v12_primordial_l2_sample');
   const sealCount = getItemCount(state, 'item_v12_netherworld_broken_seal');
   const coreOverview = getV12CoreAndNetherworldOverview(state);
+
+  const currentMapObj = VOLUME12_MAPS[state.currentMapId];
+  const currentV12ChapterLabel = currentMapObj
+    ? currentMapObj.regionTheme?.split('·')[0]?.trim() || currentMapObj.v12MapCode || currentMapObj.name
+    : v12?.enteredAt
+      ? '已开启第十二卷（当前未驻留高原图）'
+      : '尚未开启';
 
   const researchTracks = [
     {
@@ -127,6 +192,32 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
     },
   ];
 
+  const filteredDaoSources = daoLedger.sources.filter((src) => {
+    if (daoSourceFilter === 'unrecorded') return !src.recorded;
+    if (daoSourceFilter === 'recorded') return src.recorded;
+    if (daoSourceFilter === 'overflow') return src.overflowed;
+    return true;
+  });
+  const visibleDaoSources = showAllDaoSources
+    ? filteredDaoSources
+    : filteredDaoSources.slice(0, 12);
+
+  const handleRequestEquipKeyGear = (bagUid: string, itemId: string) => {
+    if (isTerminalReadOnly || !onEquipItem) return;
+    const item = state.inventory.find((i) => i.uid === bagUid);
+    if (!item) return;
+    const def = ITEMS[itemId];
+    if (def?.slot?.startsWith('ring') && resolveEquipmentTargetSlot(state, def.slot) === null) {
+      setPendingRingReplaceItem(item);
+      return;
+    }
+    onEquipItem(bagUid);
+    setGearFeedback({
+      ok: true,
+      message: `已穿戴【${def?.name ?? itemId}】并刷新面板属性。`,
+    });
+  };
+
   return (
     <div className="space-y-6" data-testid="volume12-view">
       {!writeAccess.allowed && (
@@ -144,11 +235,13 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
           </p>
         </div>
       )}
+
+      {/* Header */}
       <div className="p-5 bg-[#151921] border border-[#C9A96E]/35 rounded-xs space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="text-[11px] tracking-[0.2em] text-[#C9A96E]">
-              第十二卷《诡异高原》 · 28 张正式地图（七篇主线 24 图 + 古地府隐藏 4 图）
+              第十二卷《诡异高原》 · 统一操作终端（28 张正式地图 · 三槽印刻 · 五件关键装备 · 终局闭环）
             </div>
             <h1 className="font-serif-title text-2xl font-bold text-[#F5EFE3] mt-1">
               诡异高原总览 · 三道合流至终极破源
@@ -157,12 +250,12 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
           {!v12?.enteredAt ? (
             <button
               type="button"
-              disabled={!entryGate.eligible}
+              disabled={!entryGate.eligible || isTerminalReadOnly}
               onClick={onEnterVolume12}
               className={`px-4 py-2 text-xs font-semibold rounded-xs border transition-colors ${
-                entryGate.eligible
+                entryGate.eligible && !isTerminalReadOnly
                   ? 'bg-[#C9A96E] text-[#111317] border-[#C9A96E] cursor-pointer hover:bg-[#DFC18A]'
-                  : 'bg-[#1D222D] text-[#7D7668] border-[#E8E2D5]/10 cursor-not-allowed'
+                  : 'bg-[#1D222D] text-[#7D7668] border-[#E8E2D5]/10 cursor-not-allowed opacity-50'
               }`}
             >
               循坐标开启三条主通道
@@ -179,7 +272,155 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
             开启条件提示：{entryGate.reason}
           </div>
         )}
+
+        {/* Quick Section Anchors */}
+        <div className="flex flex-wrap gap-1.5 pt-1 border-t border-[#E8E2D5]/8 text-[11px]">
+          {[
+            { href: '#v12-sec-overview', label: '终端总览' },
+            { href: '#v12-sec-resonance', label: '道痕与印刻' },
+            { href: '#v12-sec-gear', label: 'V12装备与打造' },
+            { href: '#v12-sec-corruption', label: '抗蚀与探索' },
+            { href: '#v12-sec-gather', label: '采集与材料账本' },
+            { href: '#v12-sec-endgame', label: '十祖与XII-24终局' },
+          ].map((anc) => (
+            <a
+              key={anc.href}
+              href={anc.href}
+              className="px-2.5 py-1 rounded-xs bg-[#10141C] border border-[#E8E2D5]/12 text-[#D6CEBE] hover:border-[#C9A96E]/60 hover:text-[#E2C896]"
+            >
+              {anc.label}
+            </a>
+          ))}
+        </div>
       </div>
+
+      {/* D-E-A: Unified V12 Terminal Overview (All 9 Required Live Metrics) */}
+      <section
+        id="v12-sec-overview"
+        data-testid="v12-terminal-overview"
+        className="p-4 bg-[#151921] border border-[#C9A96E]/30 rounded-xs space-y-3"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-sm font-semibold text-[#E2C896]">
+            D-E-A · 第十二卷终端全局态势（实时生产数据）
+          </h2>
+          <span className="text-[11px] font-num text-[#9CA6B8]">
+            当前：{realmDisplay.fullName}（baseRealmIndex={state.realmIndex} · 30 基础境界冻结）
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+          {/* 1. R29 Internal Stage */}
+          <div className="p-2.5 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-1">
+            <div className="text-[10px] text-[#8E8677]">1. 当前 R29 内部阶段</div>
+            <div className="font-semibold text-[#E2C896]">{canonicalStage.label}</div>
+            <div className="text-[11px] font-num text-[#A8A090]">
+              总倍率 {multEval.mPanel.toFixed(2)}×（境界 {multEval.mRealm.toFixed(1)}× · 装备 {multEval.mGear.toFixed(2)}×）
+            </div>
+          </div>
+
+          {/* 2. V12 Map & Chapter Progress */}
+          <div className="p-2.5 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-1">
+            <div className="text-[10px] text-[#8E8677]">2. 当前十二卷地图与章节进度</div>
+            <div className="font-semibold text-[#F5EFE3] truncate">
+              {currentMapObj ? currentMapObj.name : `当前不在高原图（驻留：${state.currentMapId}）`}
+            </div>
+            <div className="text-[11px] text-[#9CA6B8]">
+              {currentV12ChapterLabel} · 已解锁 {unlockedV12Count}/28 图 · 三通道 {threeChannelsDone ? '已合流' : '推进中'}
+            </div>
+          </div>
+
+          {/* 3. Dao Trace & 150 Cap */}
+          <div className="p-2.5 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-1">
+            <div className="text-[10px] text-[#8E8677]">3. 道痕感悟及 150 上限</div>
+            <div className="font-semibold font-num text-[#E2C896]">
+              {daoLedger.verifiedDaoTrace} / {daoLedger.maxDaoTrace}（已实证 {daoLedger.recordedCount}/{daoLedger.totalOfficialSources} 来源）
+            </div>
+            <div className="text-[11px] text-[#9CA6B8]">只用于解锁共鸣槽与印刻，永久只增不减</div>
+          </div>
+
+          {/* 4. Overflow Material Stock */}
+          <div className="p-2.5 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-1">
+            <div className="text-[10px] text-[#8E8677]">4. 溢出材料库存</div>
+            <div className="font-semibold font-num text-[#67B996]">
+              {daoLedger.residueItemName} ×{daoLedger.residueCount}
+            </div>
+            <div className="text-[11px] text-[#9CA6B8]">
+              单向溢出账本 {daoLedger.overflowRecords.length} 条（不可反兑道痕）
+            </div>
+          </div>
+
+          {/* 5. 3-Slot Resonance Status */}
+          <div className="p-2.5 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-1">
+            <div className="text-[10px] text-[#8E8677]">5. 三槽印刻共鸣状态</div>
+            <div className="font-semibold text-[#F5EFE3]">
+              已装配 {resonanceOverview.equippedCount} / 3 枚印刻
+            </div>
+            <div className="text-[11px] text-[#9CA6B8] truncate">
+              {resonanceOverview.slots
+                .map((s) => {
+                  const inscName = s.equippedInscriptionId
+                    ? VOLUME12_RESONANCE_INSCRIPTION_MAP[s.equippedInscriptionId]?.name ?? '未知'
+                    : s.unlocked
+                      ? '空置'
+                      : '未解锁';
+                  return `${s.spec?.name.slice(0, 2)}:${inscName}`;
+                })
+                .join(' · ')}
+            </div>
+          </div>
+
+          {/* 6. V12 Key Gear Equipped Status */}
+          <div className="p-2.5 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-1">
+            <div className="text-[10px] text-[#8E8677]">6. V12 五件关键装备穿戴状态</div>
+            <div className="font-semibold font-num text-[#E2C896]">
+              已穿戴 {keyGearOverview.gearCountEquipped} / {keyGearOverview.totalKeyGearCount} 件 · M_gear {keyGearOverview.mGear.toFixed(2)}/{keyGearOverview.mGearMax}
+            </div>
+            <div className="text-[11px] text-[#9CA6B8] truncate">
+              已开戒孔 {keyGearOverview.unlockedRingCount}/6（保护戒防自动覆盖）
+            </div>
+          </div>
+
+          {/* 7. Corruption Resistance & Env Mult */}
+          <div className="p-2.5 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-1">
+            <div className="text-[10px] text-[#8E8677]">7. 抗蚀能力与环境乘区</div>
+            <div className="font-semibold font-num text-[#9FD6B9]">
+              总抗蚀 {resistPct}% / {resistCapPct}% · 环境 {corruptionBreakdown.envMultEval.finalEnvMult.toFixed(2)}×（下限 0.55×）
+            </div>
+            <div className="text-[11px] text-[#A8A090]">
+              当前侵蚀 {corruptionBreakdown.currentCorruption.toFixed(1)}/100 · 探索加速 +{corruptionBreakdown.explorationSpeed.bonusPct}%/{corruptionBreakdown.explorationSpeed.capPct}%
+            </div>
+          </div>
+
+          {/* 8. Research, Altar & Endgame Progress */}
+          <div className="p-2.5 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-1">
+            <div className="text-[10px] text-[#8E8677]">8. 研究、祭坛与终局进度</div>
+            <div className="font-semibold font-num text-[#F5EFE3]">
+              研究 {consciousnessPct}%/{primordialPct}%/{revivalPct}% · 十祖 {endgameOverview.suppressedAncestorCount}/10
+            </div>
+            <div className="text-[11px] text-[#9CA6B8]">
+              祭坛条件 {shatterReadiness.conditions.filter((c) => c.met).length}/11 · 结局：{endgameOverview.endingStatus.endingLabel}
+            </div>
+          </div>
+
+          {/* 9. Authority & Operation Lock Status */}
+          <div className="p-2.5 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-1">
+            <div className="text-[10px] text-[#8E8677]">9. 关键权限与不可操作原因</div>
+            <div className={`font-semibold ${isTerminalReadOnly ? 'text-[#E07A68]' : 'text-[#C9A96E]'}`}>
+              权能 {authorityOverview.effectiveVerifiedLevel}（{authorityOverview.currentSpec.title}） · {isTerminalReadOnly ? '全局只读锁定' : '正常可操作'}
+            </div>
+            <div className="text-[11px] text-[#E07A68]/90 truncate">
+              {isTerminalReadOnly
+                ? writeAccess.reason ?? '终局只读态锁定所有写操作'
+                : !resonanceOverview.switchAllowed
+                  ? resonanceOverview.switchBlockedReason
+                  : !v12?.enteredAt
+                    ? entryGate.reason ?? '尚未进入第十二卷'
+                    : '印刻切换/打造/采集等操作就绪'}
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Main Channels & Ancient Netherworld Gate Status */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -353,8 +594,8 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
         </div>
       </div>
 
-      {/* R29 Internal Tiers & Independent V12 Corruption */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      {/* R29 Internal Tiers & D-E-D Independent V12 Corruption + Resistance Panel */}
+      <div id="v12-sec-corruption" className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="p-4 bg-[#151921] border border-[#E8E2D5]/10 rounded-xs space-y-3">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-sm font-semibold text-[#E2C896]">R29 内部高阶进阶骨架（保留 30 基础境界）</h2>
@@ -363,7 +604,6 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
             </span>
           </div>
 
-          {/* Live Multiplier Strip */}
           <div
             className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-num"
             data-testid="v12-multiplier-strip"
@@ -395,7 +635,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
             </div>
           )}
 
-          {/* Xiandi 3 Internal Substages (within stage 0) */}
+          {/* Xiandi 3 Internal Substages */}
           <div className="space-y-1">
             <div className="text-[11px] text-[#A8A090]">仙帝 R29.0 内部沉淀子阶：</div>
             <div className="grid grid-cols-3 gap-1.5">
@@ -448,7 +688,6 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
             })}
           </div>
 
-          {/* Formal Next Stage Breakthrough Checklist & Action Button */}
           {v12?.enteredAt && (
             <div className="p-3 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-2">
               {r29Check.isMaxInternalStage ? (
@@ -464,9 +703,16 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
                     <button
                       type="button"
                       data-testid="v12-r29-breakthrough-btn"
-                      disabled={!r29Check.canBreakthrough || !onAttemptR29Breakthrough}
-                      onClick={() => onAttemptR29Breakthrough?.()}
-                      className="px-3 py-1.5 text-xs font-semibold rounded-xs bg-[#C9A96E] hover:bg-[#DFC18A] disabled:bg-[#232833] disabled:text-[#6E685D] text-[#111317] cursor-pointer disabled:cursor-not-allowed transition-colors"
+                      disabled={isTerminalReadOnly || !r29Check.canBreakthrough || !onAttemptR29Breakthrough}
+                      onClick={() => {
+                        if (isTerminalReadOnly) return;
+                        onAttemptR29Breakthrough?.();
+                      }}
+                      className={`px-3 py-1.5 text-xs font-semibold rounded-xs transition-colors ${
+                        isTerminalReadOnly || !r29Check.canBreakthrough || !onAttemptR29Breakthrough
+                          ? 'bg-[#232833] text-[#6E685D] opacity-50 cursor-not-allowed'
+                          : 'bg-[#C9A96E] hover:bg-[#DFC18A] text-[#111317] cursor-pointer'
+                      }`}
                     >
                       正式内部破境 · {r29Check.nextTargetLabel}
                     </button>
@@ -494,13 +740,18 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
           </div>
         </div>
 
-        <div className="p-4 bg-[#151921] border border-[#E8E2D5]/10 rounded-xs space-y-2.5">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-[#E2C896]">第十二卷独立不祥侵蚀监测</h2>
+        {/* D-E-D: Detailed Corruption Resistance, Env Multiplier, Pills & Exploration Speed */}
+        <div
+          data-testid="v12-corruption-env-panel"
+          className="p-4 bg-[#151921] border border-[#E8E2D5]/10 rounded-xs space-y-3"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-sm font-semibold text-[#E2C896]">第十二卷独立不祥侵蚀与抗蚀拆解</h2>
             <span className="text-xs font-num text-[#E8E2D5]">
               {(v12?.v12Corruption ?? 0).toFixed(1)} / 100（抗性 {resistPct}%）
             </span>
           </div>
+
           <div
             data-testid="v12-resistance-breakdown"
             className="text-[11px] font-num text-[#C5BDAE] bg-[#0F1319] border border-[#E8E2D5]/10 px-2.5 py-1.5 rounded-xs"
@@ -510,9 +761,157 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
             <strong className="text-[#E8E2D5]">{resistPct}%</strong>（上限 {resistCapPct}%
             {passiveResist + activeResist > V12_CORRUPTION_RESIST_CAP ? ' · 已触达封顶' : ''}）
           </div>
-          <p className="text-[11px] text-[#A8A090]">
-            与 V9-V10 黑暗侵蚀、V11 上苍侵蚀严格隔离；离线挂机最终封顶于 60（起点 ≥60 保持原值，永不离线触发坏结局）；第十二卷全 28 张地图在线侵蚀达到 100 立即触发不可逆坏结局并进入全局只读终局态。
-          </p>
+
+          {/* Current Environment Hazard Pressure Banner */}
+          <div
+            data-testid="v12-corruption-pressure-box"
+            className={`p-2.5 rounded-xs border text-[11px] space-y-1 ${
+              corruptionBreakdown.currentCorruption >= 80
+                ? 'bg-[#2B1516] border-[#E07A68]/65 text-[#F5C6C6]'
+                : corruptionBreakdown.hasExtraCorruptionPressure
+                  ? 'bg-[#231D15] border-[#D5A36A]/45 text-[#EAD2B0]'
+                  : 'bg-[#10151E] border-[#E8E2D5]/10 text-[#C5BDAE]'
+            }`}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-semibold">
+                当前环境侵蚀压力（{corruptionBreakdown.targetMapName}）：
+              </span>
+              <span className="font-num">
+                {corruptionBreakdown.hasExtraCorruptionPressure ? '存在额外高压侵蚀' : '常规可控压力'}
+              </span>
+            </div>
+            <div>{corruptionBreakdown.pressureLabel}</div>
+            <div className="text-[10px] opacity-85">
+              离线挂机最终封顶于 {corruptionBreakdown.offlineCap}（起点 ≥60 保持原值，永不离线触发坏结局，且离线绝不自动服药）；在线达 100 触发不可逆坏结局并全局只读。
+            </div>
+          </div>
+
+          {/* Permanent Resistance Sources */}
+          <div className="p-2.5 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-1.5">
+            <div className="text-[11px] font-semibold text-[#9FD6B9]">
+              【一 · 永久能力贡献】（R29 阶段 + 功法/先贤/研究 · 合计上限 85%）
+            </div>
+            <div className="space-y-1 text-[11px]">
+              {corruptionBreakdown.permanentContributors.map((c) => (
+                <div key={c.id} className="flex items-center justify-between gap-2">
+                  <span className={c.active ? 'text-[#DCEBE3]' : 'text-[#7C766A]'}>
+                    {c.active ? '✓' : '○'} {c.label}
+                  </span>
+                  <span className={`font-num ${c.active ? 'text-[#67B996]' : 'text-[#6E685D]'}`}>
+                    +{c.bonusPct}%
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Unified Environment Multiplier Breakdown */}
+          <div className="p-2.5 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-1.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[11px] font-semibold text-[#E2C896]">
+                【二 · 统一环境折减乘区】（下限 0.55× · 在线离线一致）
+              </span>
+              <select
+                aria-label="选择V12环境乘区预览地图"
+                value={VOLUME12_MAPS[state.currentMapId] ? state.currentMapId : selectedEnvMapId}
+                onChange={(e) => setSelectedEnvMapId(e.target.value)}
+                disabled={Boolean(VOLUME12_MAPS[state.currentMapId])}
+                className="px-2 py-0.5 text-[10px] bg-[#151921] border border-[#E8E2D5]/15 text-[#E8E2D5] rounded-xs"
+              >
+                {VOLUME12_ALL_MAP_IDS.map((mid) => (
+                  <option key={mid} value={mid}>
+                    {VOLUME12_MAPS[mid]?.name ?? mid}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-[10px] font-num">
+              <div className="p-1.5 bg-[#151921] rounded-xs">
+                <div className="text-[#8E8677]">基础环境</div>
+                <div className="text-[#E8E2D5]">{corruptionBreakdown.envMultEval.baseEnvMult.toFixed(2)}×</div>
+              </div>
+              <div className="p-1.5 bg-[#151921] rounded-xs">
+                <div className="text-[#8E8677]">L1 抑蚀阵</div>
+                <div className={corruptionBreakdown.envMultEval.l1Factor < 1 ? 'text-[#67B996]' : 'text-[#8E8677]'}>
+                  {corruptionBreakdown.envMultEval.l1Factor.toFixed(2)}×
+                </div>
+              </div>
+              <div className="p-1.5 bg-[#151921] rounded-xs">
+                <div className="text-[#8E8677]">镇渊滤雾印</div>
+                <div className={corruptionBreakdown.envMultEval.inscEnvFactor < 1 ? 'text-[#67B996]' : 'text-[#8E8677]'}>
+                  {corruptionBreakdown.envMultEval.inscEnvFactor.toFixed(2)}×
+                </div>
+              </div>
+              <div className="p-1.5 bg-[#151921] rounded-xs">
+                <div className="text-[#8E8677]">净世束心带</div>
+                <div className={corruptionBreakdown.envMultEval.beltEnvFactor < 1 ? 'text-[#67B996]' : 'text-[#8E8677]'}>
+                  {corruptionBreakdown.envMultEval.beltEnvFactor.toFixed(2)}×
+                </div>
+              </div>
+              <div className="p-1.5 bg-[#151921] rounded-xs">
+                <div className="text-[#8E8677]">幽冥归流戒</div>
+                <div className={corruptionBreakdown.envMultEval.ringEnvFactor < 1 ? 'text-[#67B996]' : 'text-[#8E8677]'}>
+                  {corruptionBreakdown.envMultEval.ringEnvFactor.toFixed(2)}×
+                </div>
+              </div>
+            </div>
+            <div className="text-[11px] font-num text-[#D6CEBE]">
+              连乘：{corruptionBreakdown.envMultEval.calculatedEnvMult.toFixed(4)}× → 最终生效环境乘区：
+              <strong className="text-[#67B996] ml-1">
+                {corruptionBreakdown.envMultEval.finalEnvMult.toFixed(4)}×
+              </strong>
+              {corruptionBreakdown.isEnvFloored ? '（已触及 0.55× 保底）' : '（下限 0.55×）'}
+            </div>
+          </div>
+
+          {/* Gear & Inscription Mechanics + Exploration Speed */}
+          <div className="p-2.5 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-1.5">
+            <div className="text-[11px] font-semibold text-[#C9A96E]">
+              【三 · 装备/印刻抗蚀与探索加速】（探索加速 +{corruptionBreakdown.explorationSpeed.bonusPct}% / +{corruptionBreakdown.explorationSpeed.capPct}% 上限）
+            </div>
+            <div className="space-y-1 text-[11px]">
+              {corruptionBreakdown.mechanisms.map((m) => (
+                <div key={m.id} className="flex flex-wrap items-center justify-between gap-1">
+                  <span className={m.active ? 'text-[#DCEBE3]' : 'text-[#8E8677]'}>
+                    {m.active ? '●' : '○'} {m.name}
+                  </span>
+                  <span className={`text-[10px] ${m.active ? 'text-[#67B996]' : 'text-[#7C766A]'}`}>
+                    {m.statusReason}
+                  </span>
+                </div>
+              ))}
+              <div className="pt-1 border-t border-[#E8E2D5]/8 flex flex-wrap items-center justify-between gap-1 text-[10px] text-[#9CA6B8]">
+                <span>
+                  探索计时倍速：{corruptionBreakdown.explorationSpeed.multiplier.toFixed(2)}×
+                  （影步印 {corruptionBreakdown.explorationSpeed.veilStepActive ? '+15%' : '未装'} · 洞微冠 {corruptionBreakdown.explorationSpeed.crownActive && corruptionBreakdown.explorationSpeed.exploreSlotActive ? '+8%' : '未激活'}）
+                </span>
+                <span className="font-num text-[#E2C896]">上限 +25% (1.25×)</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Consumable Pills Status & Action Buttons */}
+          <div className="p-2.5 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-2">
+            <div className="text-[11px] font-semibold text-[#DFD3FA]">
+              【四 · 一次性消耗品 · 净蚀丹药状态】（仅限在线主动使用，离线永不自动消耗）
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
+              {corruptionBreakdown.consumables.map((pill) => (
+                <div key={pill.itemId} className="px-2 py-1.5 bg-[#151921] rounded-xs space-y-0.5">
+                  <div className="flex items-center justify-between font-num">
+                    <span className="text-[#F5EFE3]">{pill.name}</span>
+                    <span className="text-[#E2C896]">库存 ×{pill.count}</span>
+                  </div>
+                  <div className="text-[10px] text-[#9CA6B8]">
+                    在线降蚀 -{pill.effectiveOnlineReduce}
+                    {pill.beltBonusHealActive ? ' · 束心带额外回血 +5%' : ''}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
@@ -563,16 +962,17 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
         </div>
       </div>
 
-      {/* Dao Trace (0..150) & Three Research Tracks (0..100%) Panel */}
+      {/* D-E-B: Dao Trace Ledger (72 Sources / 150 Cap / Overflow) & 3-Slot 9-Inscription Resonance */}
       <div
-        className="p-4 bg-[#151921] border border-[#C9A96E]/25 rounded-xs space-y-4"
+        id="v12-sec-resonance"
+        className="p-4 bg-[#151921] border border-[#C9A96E]/25 rounded-xs space-y-5"
         data-testid="v12-dao-research-panel"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-semibold text-[#E2C896]">道痕感悟与原初三线研究</h2>
+            <h2 className="text-sm font-semibold text-[#E2C896]">道痕感悟账本、三槽九印刻共鸣与原初三线研究</h2>
             <p className="text-[11px] text-[#9CA6B8] mt-0.5">
-              祭道初成 / 稳固 / 深耕分别要求三线研究达到 75% / 85% / 90%（破境保留实际进度，不自动补满 100%）。
+              正式道痕来源共 {daoLedger.totalOfficialSources} 条、总上限 {daoLedger.maxDaoTrace}；道痕只用于解锁印刻，解锁与切换严格 0 消耗道痕。
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 text-xs font-num">
@@ -581,6 +981,12 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
               data-testid="v12-dao-trace-counter"
             >
               道痕感悟：{daoTraceVal} / {VOLUME12_DAO_TRACE_MAX}
+            </span>
+            <span
+              className="px-2.5 py-1 rounded-xs bg-[#11141B] border border-[#67B996]/35 text-[#67B996]"
+              data-testid="v12-dao-residue-counter"
+            >
+              {daoLedger.residueItemName}（溢出）：{daoLedger.residueCount}
             </span>
             <span
               className="px-2 py-1 rounded-xs bg-[#11141B] border border-[#E8E2D5]/10 text-[#C8C0B0]"
@@ -594,14 +1000,311 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
         {/* Dao Trace Progress Bar */}
         <div className="space-y-1">
           <div className="flex items-center justify-between text-[11px] text-[#B8B0A0]">
-            <span>道痕自然积累（来自 28 图探索、解谜、主线任务、三通道贯通与关键 Boss 首杀）</span>
+            <span>
+              道痕自然积累（已领取 {daoLedger.recordedCount} / {daoLedger.totalOfficialSources} 条正式来源 · 实证道痕 {daoLedger.verifiedDaoTrace} / {daoLedger.maxDaoTrace} · 超出部分单向转化为 {daoLedger.residueItemName}）
+            </span>
             <span className="font-num text-[#E2C896]">{daoTracePct}%</span>
           </div>
           <div className="w-full h-2 bg-[#0E1117] rounded-xs overflow-hidden border border-[#E8E2D5]/10">
+            <div className="h-full bg-[#C9A96E] transition-all" style={{ width: `${daoTracePct}%` }} />
+          </div>
+        </div>
+
+        {/* 72 Official Sources & Overflow Ledger Viewer */}
+        <div className="p-3 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-2.5" data-testid="v12-dao-sources-ledger">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs font-semibold text-[#F5EFE3]">
+              72 条正式道痕来源与单向溢出台账
+            </span>
+            <div className="flex flex-wrap gap-1.5 text-[11px]">
+              {(
+                [
+                  { id: 'unrecorded', label: `待获取 (${daoLedger.totalOfficialSources - daoLedger.recordedCount})` },
+                  { id: 'recorded', label: `已领取 (${daoLedger.recordedCount})` },
+                  { id: 'overflow', label: `溢出记录 (${daoLedger.overflowRecords.length})` },
+                  { id: 'all', label: `全部 (${daoLedger.totalOfficialSources})` },
+                ] as const
+              ).map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => setDaoSourceFilter(f.id)}
+                  className={`px-2 py-0.5 rounded-xs border cursor-pointer ${
+                    daoSourceFilter === f.id
+                      ? 'bg-[#C9A96E] text-[#111317] border-[#C9A96E] font-semibold'
+                      : 'bg-[#151921] text-[#A8A090] border-[#E8E2D5]/10 hover:text-[#F5EFE3]'
+                  }`}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {filteredDaoSources.length === 0 ? (
+            <div className="text-[11px] text-[#7C766A] py-2">当前筛选下暂无道痕来源记录。</div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1.5">
+              {visibleDaoSources.map((src) => (
+                <div
+                  key={src.id}
+                  className={`px-2.5 py-1.5 rounded-xs border text-[11px] space-y-0.5 ${
+                    src.overflowed
+                      ? 'bg-[#172129] border-[#67B996]/35'
+                      : src.recorded
+                        ? 'bg-[#15201B] border-[#4C9A7A]/35'
+                        : 'bg-[#141821] border-[#E8E2D5]/8'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[#F5EFE3] truncate">{src.label}</span>
+                    <span className={`font-num shrink-0 ${src.recorded ? 'text-[#67B996]' : 'text-[#E2C896]'}`}>
+                      {src.recorded ? '✓ ' : ''}+{src.amount}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 text-[10px] text-[#8E8677]">
+                    <span className="truncate">{src.chapterOrStage}</span>
+                    {src.overflowed && (
+                      <span className="text-[#7EC8A7] shrink-0">
+                        溢出 +{src.overflowAmount} ({src.settledVia === 'offline' ? '离线' : '在线'})
+                      </span>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {filteredDaoSources.length > 12 && (
+            <button
+              type="button"
+              onClick={() => setShowAllDaoSources((v) => !v)}
+              className="text-[11px] text-[#C9A96E] hover:underline cursor-pointer"
+            >
+              {showAllDaoSources
+                ? '收起部分来源'
+                : `展开全部 ${filteredDaoSources.length} 条记录`}
+            </button>
+          )}
+        </div>
+
+        {/* D-E-B: 3 Resonance Slots & 9 Inscriptions Interactive Panel */}
+        <div className="space-y-3 pt-2 border-t border-[#E8E2D5]/10" data-testid="v12-resonance-panel">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="text-xs font-semibold text-[#E2C896]">
+                道痕印刻共鸣（三槽结构 · 九枚注册印刻 · 至多同时装备 3 枚）
+              </h3>
+              <p className="text-[11px] text-[#9CA6B8]">
+                道痕消耗：<strong className="text-[#67B996]">0（永久只增不减，达标即永久解锁）</strong>；当前可信校验上下文：道痕 {resonanceOverview.verifiedContext.verifiedDaoTrace} · 权能 {resonanceOverview.verifiedContext.effectiveAuthority}。
+              </p>
+            </div>
+            <span
+              data-testid="v12-resonance-switch-status"
+              className={`text-[11px] px-2.5 py-1 rounded-xs border ${
+                resonanceOverview.switchAllowed
+                  ? 'bg-[#172821] text-[#67B996] border-[#67B996]/35'
+                  : 'bg-[#2B1516] text-[#F2A090] border-[#E07A68]/50'
+              }`}
+            >
+              {resonanceOverview.switchAllowed
+                ? `可自由装配/切换（已装 ${resonanceOverview.equippedCount}/3）`
+                : `切换已禁止：${resonanceOverview.switchBlockedReason ?? '当前状态不可切换'}`}
+            </span>
+          </div>
+
+          {resonanceFeedback && (
             <div
-              className="h-full bg-[#C9A96E] transition-all"
-              style={{ width: `${daoTracePct}%` }}
-            />
+              data-testid="v12-resonance-feedback"
+              className={`text-xs px-3 py-2 rounded-xs border ${
+                resonanceFeedback.ok
+                  ? 'bg-[#17261F] text-[#7EC8A7] border-[#4C9A7A]/40'
+                  : 'bg-[#291918] text-[#E89B8C] border-[#E07A68]/40'
+              }`}
+            >
+              {resonanceFeedback.message}
+            </div>
+          )}
+
+          {/* 3 Slots */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+            {resonanceOverview.slots.map((slotInfo) => {
+              const slotSpec = slotInfo.spec;
+              if (!slotSpec) return null;
+              const equippedSpec = slotInfo.equippedInscriptionId
+                ? VOLUME12_RESONANCE_INSCRIPTION_MAP[slotInfo.equippedInscriptionId]
+                : null;
+              const slotInscriptions = resonanceOverview.inscriptions.filter(
+                (ins) => ins.slotId === slotInfo.slotId
+              );
+
+              return (
+                <div
+                  key={slotInfo.slotId}
+                  data-testid={`v12-resonance-slot-${slotInfo.slotId}`}
+                  className={`p-3 rounded-xs border space-y-2.5 ${
+                    slotInfo.unlocked
+                      ? 'bg-[#11151E] border-[#C9A96E]/35'
+                      : 'bg-[#101218] border-[#E8E2D5]/10 opacity-85'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-[#F5EFE3]">{slotSpec.name}</span>
+                    <span
+                      className={`text-[10px] px-1.5 py-0.5 rounded-xs ${
+                        slotInfo.unlocked
+                          ? 'bg-[#1B2B23] text-[#67B996]'
+                          : 'bg-[#261B1A] text-[#E07A68]'
+                      }`}
+                    >
+                      {slotInfo.unlocked ? '槽位已解锁' : '槽位未解锁'}
+                    </span>
+                  </div>
+                  <p className="text-[10px] text-[#9CA6B8]">{slotSpec.roleSummary}</p>
+
+                  {!slotInfo.unlocked && slotInfo.missingReasons.length > 0 && (
+                    <div className="p-2 rounded-xs bg-[#1E1516] border border-[#E07A68]/30 text-[10px] text-[#F2A090] space-y-0.5">
+                      <div className="font-semibold">槽位缺失条件：</div>
+                      {slotInfo.missingReasons.map((r, idx) => (
+                        <div key={idx}>• {r}</div>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Currently Equipped in This Slot */}
+                  <div className="p-2 rounded-xs bg-[#0E1117] border border-[#E8E2D5]/10 space-y-1">
+                    <div className="flex items-center justify-between gap-2 text-[11px]">
+                      <span className="text-[#8E8677]">当前槽位占用：</span>
+                      <span className={equippedSpec ? 'text-[#67B996] font-semibold' : 'text-[#7C766A]'}>
+                        {equippedSpec ? equippedSpec.name : '空槽（未装配）'}
+                      </span>
+                    </div>
+                    {equippedSpec && (
+                      <>
+                        <div className="text-[10px] text-[#C5BDAE] leading-relaxed">
+                          生效效果：{equippedSpec.mechanismSummary}
+                        </div>
+                        {onUnequipResonance && (
+                          <button
+                            type="button"
+                            data-testid={`v12-unequip-slot-${slotInfo.slotId}`}
+                            disabled={isTerminalReadOnly || !resonanceOverview.switchAllowed}
+                            onClick={() => {
+                              if (isTerminalReadOnly || !resonanceOverview.switchAllowed) return;
+                              const res = onUnequipResonance(slotInfo.slotId);
+                              if (res && typeof res.message === 'string') {
+                                setResonanceFeedback({ ok: Boolean(res.ok), message: res.message });
+                              }
+                            }}
+                            className={`mt-1 px-2.5 py-1 text-[10px] rounded-xs border ${
+                              isTerminalReadOnly || !resonanceOverview.switchAllowed
+                                ? 'bg-[#171B22] text-[#6E685D] border-[#E8E2D5]/10 opacity-50 cursor-not-allowed'
+                                : 'bg-[#251A19] text-[#E89B8C] border-[#E07A68]/40 hover:bg-[#342220] cursor-pointer'
+                            }`}
+                          >
+                            卸下当前印刻
+                          </button>
+                        )}
+                      </>
+                    )}
+                  </div>
+
+                  {/* 3 Candidate Inscriptions for This Slot */}
+                  <div className="space-y-2">
+                    {slotInscriptions.map((ins) => {
+                      const spec = ins.spec;
+                      if (!spec) return null;
+                      const canEquipThis =
+                        !isTerminalReadOnly &&
+                        resonanceOverview.switchAllowed &&
+                        ins.equippable &&
+                        !ins.equipped &&
+                        Boolean(onEquipResonance);
+
+                      return (
+                        <div
+                          key={ins.inscriptionId}
+                          data-testid={`v12-inscription-${ins.inscriptionId}`}
+                          className={`p-2 rounded-xs border space-y-1 ${
+                            ins.equipped
+                              ? 'bg-[#15241D] border-[#67B996]/55'
+                              : ins.equippable
+                                ? 'bg-[#161B25] border-[#C9A96E]/30'
+                                : 'bg-[#12151C] border-[#E8E2D5]/8'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2 text-[11px]">
+                            <span className="font-semibold text-[#F5EFE3]">{spec.name}</span>
+                            <span
+                              className={`text-[10px] font-num ${
+                                ins.equipped
+                                  ? 'text-[#67B996]'
+                                  : ins.equippable
+                                    ? 'text-[#E2C896]'
+                                    : 'text-[#E07A68]'
+                              }`}
+                            >
+                              {ins.equipped
+                                ? '已装备生效中'
+                                : ins.equippable
+                                  ? '已解锁 · 消耗 0 道痕'
+                                  : '未解锁'}
+                            </span>
+                          </div>
+                          <div className="text-[10px] text-[#9CA6B8]">门槛：{spec.unlockSummary}</div>
+                          <div className="text-[10px] text-[#C5BDAE] leading-relaxed">
+                            效果：{spec.mechanismSummary}
+                          </div>
+                          {!ins.equippable && ins.missingReasons.length > 0 && (
+                            <div className="text-[10px] text-[#E07A68]">
+                              缺失条件：{ins.missingReasons.join('；')}
+                            </div>
+                          )}
+                          <button
+                            type="button"
+                            data-testid={`v12-equip-inscription-${ins.inscriptionId}`}
+                            disabled={!canEquipThis}
+                            title={
+                              isTerminalReadOnly
+                                ? '终局只读已锁定'
+                                : !resonanceOverview.switchAllowed
+                                  ? resonanceOverview.switchBlockedReason
+                                  : !ins.equippable
+                                    ? ins.missingReasons.join('；')
+                                    : undefined
+                            }
+                            onClick={() => {
+                              if (!canEquipThis || !onEquipResonance) return;
+                              const res = onEquipResonance(slotInfo.slotId, ins.inscriptionId);
+                              if (res && typeof res.message === 'string') {
+                                setResonanceFeedback({ ok: Boolean(res.ok), message: res.message });
+                              }
+                            }}
+                            className={`w-full py-1 text-[11px] font-semibold rounded-xs border transition-colors ${
+                              ins.equipped
+                                ? 'bg-[#182B22] text-[#67B996] border-[#67B996]/40 opacity-80 cursor-default'
+                                : canEquipThis
+                                  ? 'bg-[#C9A96E] text-[#111317] border-[#C9A96E] hover:bg-[#DFC18A] cursor-pointer'
+                                  : 'bg-[#171B22] text-[#6E685D] border-[#E8E2D5]/10 opacity-50 cursor-not-allowed'
+                            }`}
+                          >
+                            {ins.equipped
+                              ? '已装备于此槽位'
+                              : !resonanceOverview.switchAllowed
+                                ? '当前状态禁止切换'
+                                : !ins.equippable
+                                  ? '条件未满足（0消耗解锁）'
+                                  : slotInfo.equippedInscriptionId
+                                    ? `切换替换为【${spec.name}】（消耗0道痕）`
+                                    : `装配【${spec.name}】（消耗0道痕）`}
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
 
@@ -620,14 +1323,9 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
                 </span>
               </div>
               <div className="w-full h-1.5 bg-[#0A0C10] rounded-xs overflow-hidden">
-                <div
-                  className="h-full bg-[#67B996] transition-all"
-                  style={{ width: `${Math.min(100, tr.pct)}%` }}
-                />
+                <div className="h-full bg-[#67B996] transition-all" style={{ width: `${Math.min(100, tr.pct)}%` }} />
               </div>
-              <div className="text-[11px] text-[#E2C896] font-medium">
-                当前阶段：{tr.stage.title}
-              </div>
+              <div className="text-[11px] text-[#E2C896] font-medium">当前阶段：{tr.stage.title}</div>
               <p className="text-[11px] text-[#9CA6B8] leading-relaxed">{tr.stage.summary}</p>
             </div>
           ))}
@@ -656,7 +1354,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
               const costText = act.costItems
                 .map((ci) => `${ITEMS[ci.itemId]?.name ?? ci.itemId}×${ci.count}`)
                 .join('、');
-              const canRun = Boolean(status?.canExecute && onAdvanceResearch);
+              const canRun = Boolean(!isTerminalReadOnly && status?.canExecute && onAdvanceResearch);
               return (
                 <div
                   key={act.id}
@@ -680,13 +1378,17 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
                     type="button"
                     disabled={!canRun}
                     onClick={() => {
-                      if (!onAdvanceResearch) return;
+                      if (!canRun || !onAdvanceResearch) return;
                       const res = onAdvanceResearch(act.id);
                       if (res && typeof res.message === 'string') {
                         setResearchFeedback({ ok: Boolean(res.ok), message: res.message });
                       }
                     }}
-                    className="w-full px-2.5 py-1.5 text-[11px] font-semibold rounded-xs bg-[#1E2A23] hover:bg-[#27392F] disabled:bg-[#191D26] disabled:text-[#666056] text-[#7EC8A7] border border-[#67B996]/35 disabled:border-[#E8E2D5]/10 cursor-pointer disabled:cursor-not-allowed transition-colors"
+                    className={`w-full px-2.5 py-1.5 text-[11px] font-semibold rounded-xs border transition-colors ${
+                      canRun
+                        ? 'bg-[#1E2A23] hover:bg-[#27392F] text-[#7EC8A7] border-[#67B996]/35 cursor-pointer'
+                        : 'bg-[#191D26] text-[#666056] border-[#E8E2D5]/10 opacity-50 cursor-not-allowed'
+                    }`}
                   >
                     执行研究
                   </button>
@@ -696,6 +1398,544 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
           </div>
         </div>
       </div>
+
+      {/* D-E-C: Five Key V12 Equipments, Crafting & Ring Protection Interaction */}
+      <section
+        id="v12-sec-gear"
+        data-testid="v12-key-gear-panel"
+        className="p-4 bg-[#151921] border border-[#C9A96E]/25 rounded-xs space-y-4"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-sm font-semibold text-[#E2C896]">
+              第十二卷五件核心装备 · 打造、属性对比与戒孔保护交互
+            </h2>
+            <p className="text-[11px] text-[#9CA6B8] mt-0.5">
+              严格限定 5 件正式注册装备（3 T2 + 2 T3，无第六件披风），M_gear 上限 12.5；戒孔自动优先空槽序：{keyGearOverview.ringAutoPriority.join(' → ')}，严禁自动覆盖受保护历史关键戒。
+            </p>
+          </div>
+          <div className="text-xs font-num px-2.5 py-1 rounded-xs bg-[#10141C] border border-[#C9A96E]/30 text-[#E2C896]">
+            M_gear：{keyGearOverview.mGear.toFixed(2)}× / {keyGearOverview.mGearMax} · 戒孔 {keyGearOverview.unlockedRingCount}/6
+          </div>
+        </div>
+
+        {/* Ring Slots Strip */}
+        <div className="p-3 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-2">
+          <div className="text-xs font-semibold text-[#F5EFE3]">
+            当前灵戒六孔占用与保护状态（优先空槽序：{keyGearOverview.ringAutoPriority.join(' → ')}）
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-[11px]">
+            {keyGearOverview.ringSlots.map((rs) => (
+              <div
+                key={rs.slot}
+                data-testid={`v12-ring-slot-${rs.slot}`}
+                className={`p-2 rounded-xs border space-y-0.5 ${
+                  !rs.unlocked
+                    ? 'bg-[#0E1117] border-[#E8E2D5]/5 text-[#6A655B]'
+                    : rs.isProtected
+                      ? 'bg-[#251718] border-[#E07A68]/45 text-[#F5EFE3]'
+                      : rs.equippedName
+                        ? 'bg-[#171C26] border-[#C9A96E]/30 text-[#E8E2D5]'
+                        : 'bg-[#131F1A] border-[#67B996]/35 text-[#9FD6B9]'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-1 text-[10px]">
+                  <span className="font-num font-semibold">{rs.slot}</span>
+                  <span>
+                    {!rs.unlocked ? '未解锁' : rs.isProtected ? '受保护' : rs.equippedName ? '已占用' : '安全空槽'}
+                  </span>
+                </div>
+                <div className="truncate font-medium">
+                  {!rs.unlocked ? '待突破开启' : rs.equippedName ?? '空置'}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {gearFeedback && (
+          <div
+            data-testid="v12-gear-feedback"
+            className={`text-xs px-3 py-2 rounded-xs border ${
+              gearFeedback.ok
+                ? 'bg-[#17261F] text-[#7EC8A7] border-[#4C9A7A]/40'
+                : 'bg-[#291918] text-[#E89B8C] border-[#E07A68]/40'
+            }`}
+          >
+            {gearFeedback.message}
+          </div>
+        )}
+
+        {/* 5 Key Equipment Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+          {keyGearOverview.items.map((g) => {
+            const isCraftingThis =
+              state.activity.type === 'crafting' && state.activity.recipeId === g.recipe.id;
+            const mastery = state.mastery[g.recipe.id] ?? { level: 1, xp: 0 };
+            const mBonus = getMasteryBonuses(mastery.level);
+            const effDur = Math.max(0.8, g.recipe.durationSec / mBonus.speedMult);
+            const craftPct = isCraftingThis && state.activity.type === 'crafting'
+              ? Math.min(100, (state.activity.progressSec / effDur) * 100)
+              : 0;
+            const canCraft =
+              !isTerminalReadOnly &&
+              g.recipeAuthority.ok &&
+              g.levelOk &&
+              g.matsOk &&
+              Boolean(onStartCraft);
+            const canEquipBag =
+              !isTerminalReadOnly &&
+              Boolean(g.bagItemUid) &&
+              state.realmIndex >= (g.item.reqRealmIndex ?? 29) &&
+              Boolean(onEquipItem);
+
+            return (
+              <div
+                key={g.itemId}
+                data-testid={`v12-key-gear-${g.itemId}`}
+                className={`p-3.5 rounded-xs border space-y-2.5 flex flex-col justify-between ${
+                  g.equippedSlot
+                    ? 'bg-[#15201B] border-[#67B996]/45'
+                    : 'bg-[#11141B] border-[#E8E2D5]/12'
+                }`}
+              >
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <span
+                        className="text-sm font-bold"
+                        style={{ color: RARITY_META[g.item.rarity]?.color ?? '#E2C896' }}
+                      >
+                        {g.item.name}
+                      </span>
+                      <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-xs bg-[#1C212C] text-[#E2C896]">
+                        {g.tierLabel} · {g.isRing ? '戒孔' : SLOT_LABELS[g.item.slot!]}
+                      </span>
+                    </div>
+                    <div className="text-[11px] font-num">
+                      {g.equippedSlot ? (
+                        <span className="text-[#67B996] font-semibold">
+                          已穿戴于【{g.equippedSlotLabel} ({g.equippedSlot})】
+                        </span>
+                      ) : g.bagCount > 0 ? (
+                        <span className="text-[#E2C896]">行囊持有 ×{g.bagCount}</span>
+                      ) : (
+                        <span className="text-[#8E8677]">尚未拥有</span>
+                      )}
+                    </div>
+                  </div>
+
+                  <p className="text-[11px] text-[#9FD6B9] leading-relaxed">{g.mechanismEffectText}</p>
+
+                  {/* Stat Comparison vs Currently Equipped */}
+                  <div className="p-2 bg-[#0D1017] border border-[#E8E2D5]/8 rounded-xs space-y-1">
+                    <div className="text-[10px] text-[#A8A090]">
+                      属性与当前槽位（{g.compareSlotLabel}：{g.currentlyEquippedItemName ?? '空置'}
+                      {g.currentlyEquippedProtected ? ' · 受保护关键戒' : ''}）对比：
+                    </div>
+                    <div className="grid grid-cols-2 gap-x-3 gap-y-0.5 text-[10px] font-num">
+                      {g.statDiffs.map((d) => (
+                        <div key={d.label} className="flex items-center justify-between gap-1">
+                          <span className="text-[#8E8677]">{d.label}</span>
+                          <span>
+                            <span className="text-[#E8E2D5]">{d.candidateText}</span>{' '}
+                            <span
+                              className={
+                                d.neutral
+                                  ? 'text-[#8E8677]'
+                                  : d.positive
+                                    ? 'text-[#67B996]'
+                                    : 'text-[#E07A68]'
+                              }
+                            >
+                              ({d.deltaText})
+                            </span>
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Official Recipe, Materials & Authority Prerequisites */}
+                  <div className="p-2 bg-[#0D1017] border border-[#E8E2D5]/8 rounded-xs space-y-1 text-[11px]">
+                    <div className="flex flex-wrap items-center justify-between gap-1">
+                      <span className="font-semibold text-[#D6CEBE]">配方：{g.recipe.name}</span>
+                      <span className="font-num text-[10px] text-[#A8A090]">
+                        炼器 Lv.{g.recipe.reqLevel}（当前 Lv.{g.forgingSkillLevel}） · 权能 {g.recipe.requiredV12Authority}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap gap-x-3 gap-y-1 font-num text-[11px]">
+                      {g.ingredients.map((ing) =>
+                        !ing.ok && onGoToItemSource ? (
+                          <button
+                            key={ing.itemId}
+                            type="button"
+                            onClick={() => onGoToItemSource(ing.itemId)}
+                            className="text-[#E07A68] hover:text-[#F2A090] underline underline-offset-2 cursor-pointer"
+                          >
+                            {ing.name} {ing.have}/{ing.required}
+                          </button>
+                        ) : (
+                          <span key={ing.itemId} className={ing.ok ? 'text-[#67B996]' : 'text-[#E07A68]'}>
+                            {ing.name} {ing.have}/{ing.required}
+                          </span>
+                        )
+                      )}
+                    </div>
+                    {!g.recipeAuthority.ok && g.recipeAuthority.reason && (
+                      <div className="text-[10px] text-[#E07A68]">前置未满足：{g.recipeAuthority.reason}</div>
+                    )}
+                    {!g.levelOk && (
+                      <div className="text-[10px] text-[#E07A68]">
+                        需炼器达到 Lv.{g.recipe.reqLevel}（当前 Lv.{g.forgingSkillLevel}）
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                <div className="space-y-2 pt-1">
+                  {isCraftingThis && (
+                    <div className="h-1.5 bg-[#0A0C10] rounded-xs overflow-hidden">
+                      <div
+                        className="h-full bg-[#C9A96E] transition-transform duration-100 origin-left"
+                        style={{ transform: `scaleX(${craftPct / 100})` }}
+                      />
+                    </div>
+                  )}
+                  <div className="flex flex-wrap gap-2">
+                    {isCraftingThis && onStopActivity ? (
+                      <button
+                        type="button"
+                        disabled={isTerminalReadOnly}
+                        onClick={() => {
+                          if (isTerminalReadOnly) return;
+                          onStopActivity();
+                        }}
+                        className={`flex-1 py-1.5 px-3 text-xs font-semibold rounded-xs border ${
+                          isTerminalReadOnly
+                            ? 'bg-[#171B22] text-[#6E685D] border-[#E8E2D5]/10 opacity-50 cursor-not-allowed'
+                            : 'border-[#B84A39]/50 text-[#E08A7C] hover:bg-[#B84A39]/15 cursor-pointer'
+                        }`}
+                      >
+                        停止锻造
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        data-testid={`v12-craft-btn-${g.itemId}`}
+                        disabled={!canCraft}
+                        onClick={() => {
+                          if (!canCraft || !onStartCraft) return;
+                          const res = onStartCraft(g.recipe.id);
+                          setGearFeedback({
+                            ok: res ? res.ok : true,
+                            message: res?.reason ?? `已开启炼器制作【${g.item.name}】（需 ${g.recipe.durationSec}s）。`,
+                          });
+                        }}
+                        className={`flex-1 py-1.5 px-3 text-xs font-semibold rounded-xs transition-colors ${
+                          canCraft
+                            ? 'bg-[#C9A96E] hover:bg-[#DFC18A] text-[#111317] cursor-pointer'
+                            : 'bg-[#1B1F2A] text-[#6E685D] opacity-50 cursor-not-allowed'
+                        }`}
+                      >
+                        {!g.recipeAuthority.ok
+                          ? `需权能 ${g.recipeAuthority.requiredLevel ?? 'P0'} 及实证`
+                          : !g.levelOk
+                            ? `需炼器 Lv.${g.recipe.reqLevel}`
+                            : !g.matsOk
+                              ? '材料不足'
+                              : '开始锻造'}
+                      </button>
+                    )}
+
+                    {g.bagItemUid && (
+                      <button
+                        type="button"
+                        data-testid={`v12-equip-btn-${g.itemId}`}
+                        disabled={!canEquipBag}
+                        onClick={() => handleRequestEquipKeyGear(g.bagItemUid!, g.itemId)}
+                        className={`flex-1 py-1.5 px-3 text-xs font-semibold rounded-xs border transition-colors ${
+                          canEquipBag
+                            ? g.requiresRingReplaceChoice
+                              ? 'bg-[#2A2018] text-[#E2C896] border-[#C9A96E]/55 hover:bg-[#382A1E] cursor-pointer'
+                              : 'bg-[#1E2A23] text-[#7EC8A7] border-[#67B996]/45 hover:bg-[#27382F] cursor-pointer'
+                            : 'bg-[#171B22] text-[#6E685D] border-[#E8E2D5]/10 opacity-50 cursor-not-allowed'
+                        }`}
+                      >
+                        {g.requiresRingReplaceChoice
+                          ? '选择戒孔替换穿戴'
+                          : g.ringAutoTargetSlot
+                            ? `穿戴至空槽 ${g.ringAutoTargetSlot}`
+                            : '穿戴此装备'}
+                      </button>
+                    )}
+
+                    {g.equippedSlot && onUnequipSlot && (
+                      <button
+                        type="button"
+                        data-testid={`v12-unequip-btn-${g.itemId}`}
+                        disabled={isTerminalReadOnly}
+                        onClick={() => {
+                          if (isTerminalReadOnly) return;
+                          onUnequipSlot(g.equippedSlot!);
+                          setGearFeedback({
+                            ok: true,
+                            message: `已从【${g.equippedSlotLabel}】卸下【${g.item.name}】。`,
+                          });
+                        }}
+                        className={`py-1.5 px-3 text-xs rounded-xs border ${
+                          isTerminalReadOnly
+                            ? 'bg-[#171B22] text-[#6E685D] border-[#E8E2D5]/10 opacity-50 cursor-not-allowed'
+                            : 'border-[#E8E2D5]/15 text-[#A8A090] hover:text-[#E07A68] cursor-pointer'
+                        }`}
+                      >
+                        卸下
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* D-E-E: V12 Gathering Byproduct & Material Ledger */}
+      <section
+        id="v12-sec-gather"
+        data-testid="v12-gathering-ledger-panel"
+        className="p-4 bg-[#151921] border border-[#C9A96E]/25 rounded-xs space-y-4"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-sm font-semibold text-[#E2C896]">
+              第十二卷采集副产与材料账本（只读统计 · 正常生产触发）
+            </h2>
+            <p className="text-[11px] text-[#9CA6B8] mt-0.5">
+              在线与离线共享同一 20% 确定性副产余数计数器（每满 5 次有效 V12 采集析出 1 份合法副产，绝不产出 L2 样本或道痕）。
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 text-xs font-num">
+            <span className="px-2.5 py-1 rounded-xs bg-[#10141C] border border-[#E8E2D5]/12 text-[#F5EFE3]">
+              V12 采集次数：{gatherLedger.totalV12Gathers}
+            </span>
+            <span
+              data-testid="v12-byproduct-progress-badge"
+              className="px-2.5 py-1 rounded-xs bg-[#10141C] border border-[#67B996]/35 text-[#67B996]"
+            >
+              副产余数进度：{gatherLedger.byproductProgress} / {gatherLedger.byproductInterval}
+            </span>
+            <span className="px-2.5 py-1 rounded-xs bg-[#10141C] border border-[#C9A96E]/35 text-[#E2C896]">
+              余痕精魄：{gatherLedger.residueCount}
+            </span>
+          </div>
+        </div>
+
+        {/* 5-step Byproduct Remainder Meter + Records Summary */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+          <div className="p-3 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-2">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-semibold text-[#F5EFE3]">20% 副产余数进度</span>
+              <span className={gatherLedger.abyssMinerEquipped ? 'text-[#67B996]' : 'text-[#D5A36A]'}>
+                {gatherLedger.abyssMinerEquipped ? '玄渊析矿印已激活' : '未装备玄渊析矿印'}
+              </span>
+            </div>
+            <div className="grid grid-cols-5 gap-1.5" data-testid="v12-byproduct-meter">
+              {[0, 1, 2, 3, 4].map((idx) => (
+                <div
+                  key={idx}
+                  className={`h-2.5 rounded-xs border ${
+                    idx < gatherLedger.byproductProgress
+                      ? 'bg-[#67B996] border-[#67B996]'
+                      : 'bg-[#171C26] border-[#E8E2D5]/10'
+                  }`}
+                />
+              ))}
+            </div>
+            <div className="text-[10px] text-[#9CA6B8]">
+              当前累计 {gatherLedger.byproductProgress} / 5 次；满 5 次自动进位 +1 合法副产并归零余数（禁止手动修改）。
+            </div>
+          </div>
+
+          <div className="p-3 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-1.5">
+            <div className="text-xs font-semibold text-[#E2C896]">主产物获取记录</div>
+            {gatherLedger.mainOutputs.length === 0 ? (
+              <div className="text-[11px] text-[#7C766A]">暂未记录 V12 主产物采集。</div>
+            ) : (
+              <div className="space-y-1 text-[11px] font-num">
+                {gatherLedger.mainOutputs.map((m) => (
+                  <div key={m.itemId} className="flex items-center justify-between">
+                    <span className="text-[#D6CEBE]">{m.name}</span>
+                    <span className="text-[#E2C896]">累计 +{m.count}（库存 {m.currentOwned}）</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="p-3 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-1.5">
+            <div className="text-xs font-semibold text-[#67B996]">已获取副产物与稀有发现</div>
+            {gatherLedger.byproducts.length === 0 && gatherLedger.rareDrops.length === 0 ? (
+              <div className="text-[11px] text-[#7C766A]">暂无共鸣副产物或稀有碎片记录。</div>
+            ) : (
+              <div className="space-y-1 text-[11px] font-num">
+                {gatherLedger.byproducts.map((b) => (
+                  <div key={`bp_${b.itemId}`} className="flex items-center justify-between">
+                    <span className="text-[#9FD6B9]">[共鸣副产] {b.name}</span>
+                    <span className="text-[#67B996]">+{b.count}（库存 {b.currentOwned}）</span>
+                  </div>
+                ))}
+                {gatherLedger.rareDrops.map((r) => (
+                  <div key={`rd_${r.itemId}`} className="flex items-center justify-between">
+                    <span className="text-[#DFD3FA]">[稀有发现] {r.name}</span>
+                    <span className="text-[#C8B2F5]">+{r.count}（库存 {r.currentOwned}）</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {gatherFeedback && (
+          <div
+            data-testid="v12-gather-feedback"
+            className={`text-xs px-3 py-2 rounded-xs border ${
+              gatherFeedback.ok
+                ? 'bg-[#17261F] text-[#7EC8A7] border-[#4C9A7A]/40'
+                : 'bg-[#291918] text-[#E89B8C] border-[#E07A68]/40'
+            }`}
+          >
+            {gatherFeedback.message}
+          </div>
+        )}
+
+        {/* 7 Official V12 Gathering Triggers */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2">
+          {gatherLedger.actions.map((entry) => {
+            const canStart =
+              !isTerminalReadOnly &&
+              entry.access.ok &&
+              entry.skillOk &&
+              Boolean(onStartGather);
+            return (
+              <div
+                key={entry.action.id}
+                data-testid={`v12-gather-action-${entry.action.id}`}
+                className={`p-2.5 rounded-xs border flex flex-col justify-between gap-2 ${
+                  entry.isRunning
+                    ? 'bg-[#1B212C] border-[#C9A96E]'
+                    : 'bg-[#10141C] border-[#E8E2D5]/10'
+                }`}
+              >
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between gap-1 text-xs">
+                    <span className="font-semibold text-[#F5EFE3] truncate">{entry.action.name}</span>
+                    <span className="text-[10px] font-num text-[#8E8677] shrink-0">
+                      {SKILLS[entry.action.skillId]?.name} Lv.{entry.action.reqLevel}
+                    </span>
+                  </div>
+                  <div className="text-[10px] text-[#9CA6B8]">
+                    区域：{entry.mapName} · 主产：{entry.outputName}（库存 {entry.outputOwned}）
+                  </div>
+                  {!entry.access.ok && entry.access.reason && (
+                    <div className="text-[10px] text-[#E07A68]">{entry.access.reason}</div>
+                  )}
+                  {entry.access.ok && !entry.skillOk && (
+                    <div className="text-[10px] text-[#E07A68]">
+                      需 {SKILLS[entry.action.skillId]?.name} Lv.{entry.action.reqLevel}（当前 Lv.{entry.skillLevel}）
+                    </div>
+                  )}
+                </div>
+                {entry.isRunning && onStopActivity ? (
+                  <button
+                    type="button"
+                    disabled={isTerminalReadOnly}
+                    onClick={() => {
+                      if (isTerminalReadOnly) return;
+                      onStopActivity();
+                    }}
+                    className={`w-full py-1 text-[11px] font-semibold rounded-xs border ${
+                      isTerminalReadOnly
+                        ? 'bg-[#171B22] text-[#6E685D] border-[#E8E2D5]/10 opacity-50 cursor-not-allowed'
+                        : 'border-[#B84A39]/50 text-[#E08A7C] hover:bg-[#B84A39]/15 cursor-pointer'
+                    }`}
+                  >
+                    采集中 · 点击停止
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={!canStart}
+                    onClick={() => {
+                      if (!canStart || !onStartGather) return;
+                      const res = onStartGather(entry.action.id);
+                      setGatherFeedback({
+                        ok: res ? res.ok : true,
+                        message: res?.reason ?? `已开启正常生产采集【${entry.action.name}】。`,
+                      });
+                    }}
+                    className={`w-full py-1 text-[11px] font-semibold rounded-xs transition-colors ${
+                      canStart
+                        ? 'bg-[#C9A96E] hover:bg-[#DFC18A] text-[#111317] cursor-pointer'
+                        : 'bg-[#191D26] text-[#6E685D] opacity-50 cursor-not-allowed'
+                    }`}
+                  >
+                    {!entry.access.ok
+                      ? `需权能 ${entry.access.requiredLevel ?? 'P0'} 及地图解锁`
+                      : !entry.skillOk
+                        ? `需技能 Lv.${entry.action.reqLevel}`
+                        : '开始正常采集'}
+                  </button>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Material Usage & Craftable Recipe Guide */}
+        <div className="p-3 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-2">
+          <div className="text-xs font-semibold text-[#F5EFE3]">
+            主要材料用途与可制作配方明细
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 text-[11px]">
+            {gatherLedger.materialUsageGuide.map((mat) => (
+              <div key={mat.itemId} className="p-2 bg-[#141821] border border-[#E8E2D5]/8 rounded-xs space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-semibold text-[#E2C896]">{mat.name}</span>
+                  <span className="font-num text-[#67B996]">库存 {mat.owned}</span>
+                </div>
+                <div className="text-[10px] text-[#8E8677]">{mat.sourceHint}</div>
+                {mat.usedInRecipes.length > 0 && (
+                  <div className="text-[10px] text-[#C5BDAE] space-y-0.5">
+                    {mat.usedInRecipes.map((r) => (
+                      <div key={r.recipeId} className="flex items-center justify-between gap-1">
+                        <span className="truncate">
+                          配方：{r.recipeName} (×{r.requiredCount})
+                        </span>
+                        <span className={r.authorityOk && r.matsOk ? 'text-[#67B996]' : 'text-[#8E8677]'}>
+                          {r.authorityOk && r.matsOk
+                            ? '可制作'
+                            : r.authorityOk
+                              ? '缺材'
+                              : `需${r.requiredAuthority ?? 'P0'}`}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {mat.usedInResearch.length > 0 && (
+                  <div className="text-[10px] text-[#9EB2EC]">
+                    研究：{mat.usedInResearch.map((ur) => `${ur.actionLabel}(×${ur.requiredCount})`).join('、')}
+                  </div>
+                )}
+                {mat.usedInRecipes.length === 0 && mat.usedInResearch.length === 0 && (
+                  <div className="text-[10px] text-[#7C766A]">预留单向承接材料（无逆向或打造消耗）</div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* P0-P10 Authority State Machine Overview (Read-Only Display) */}
       <div
@@ -814,36 +2054,161 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
         </div>
       </div>
 
-      {/* Ten Fiends / Anlan / 10 Ancestors & Final Altar Control */}
-      <div className="p-4 bg-[#151921] border border-[#C9A96E]/25 rounded-xs space-y-3">
+      {/* D-E-F: Ten Fiends / Anlan / 10 Ancestors / Live Boss Phase & Final Altar Control */}
+      <div
+        id="v12-sec-endgame"
+        data-testid="v12-endgame-panel"
+        className="p-4 bg-[#151921] border border-[#C9A96E]/25 rounded-xs space-y-4"
+      >
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-sm font-semibold text-[#F5EFE3]">十凶 · 安澜 · 十大始祖与终极破源控制</h2>
-          <span className="text-xs text-[#A8A090]">
-            十凶：{v12?.tenFiendsDefeated.length ?? 0} / {VOLUME12_TEN_FIEND_IDS.length} · 始祖：
-            {VOLUME12_ANCESTOR_BOSS_IDS.filter((id) => v12?.ancestorsTracker[id]?.permanentlyTerminated).length} / 10 寂灭
+          <div>
+            <h2 className="text-sm font-semibold text-[#F5EFE3]">
+              十凶 · 安澜 · 十大始祖 · 当前 Boss 阶段与 XII-24 终极破源控制
+            </h2>
+            <p className="text-[11px] text-[#9CA6B8]">
+              严格只读展示实证战斗与终局状态，禁止跳过前置或通过 UI 篡改击杀/结局状态。
+            </p>
+          </div>
+          <span className="text-xs text-[#A8A090] font-num">
+            十凶：{endgameOverview.tenFiendsDefeatedCount} / {VOLUME12_TEN_FIEND_IDS.length} · 始祖压制：
+            {endgameOverview.suppressedAncestorCount} / 10 · 彻底寂灭：{endgameOverview.terminatedAncestorCount} / 10
           </span>
         </div>
 
+        {/* Live Boss Phase & η_mech Readout + Anlan + 6 Sage Marks */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 text-[11px]">
+          <div className="p-2.5 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-1">
+            <div className="font-semibold text-[#E2C896]">当前首领战斗与机制阶段</div>
+            {endgameOverview.activeBossCombat.inCombat ? (
+              <>
+                <div className="text-[#F5EFE3] font-semibold">
+                  交战目标：{endgameOverview.activeBossCombat.monsterName}
+                  {endgameOverview.activeBossCombat.phaseIndex !== null
+                    ? `（第 ${endgameOverview.activeBossCombat.phaseIndex} 阶段）`
+                    : ''}
+                </div>
+                {endgameOverview.activeBossCombat.shieldMaxHp > 0 && (
+                  <div className="font-num text-[#E5A95E]">
+                    阶段护盾：{formatCompactCn(endgameOverview.activeBossCombat.shieldHp)} /{' '}
+                    {formatCompactCn(endgameOverview.activeBossCombat.shieldMaxHp)}
+                  </div>
+                )}
+                {endgameOverview.activeBossCombat.mechFactor && (
+                  <div className="font-num text-[#9FD6B9]">
+                    η_mech：攻势 {endgameOverview.activeBossCombat.mechFactor.offenseMult.toFixed(2)}× · 承伤{' '}
+                    {endgameOverview.activeBossCombat.mechFactor.defenseTakenMult.toFixed(2)}×
+                    {endgameOverview.activeBossCombat.ancestorAttenuationActive ? ' · 镇祖印15%削弱生效' : ''}
+                  </div>
+                )}
+              </>
+            ) : (
+              <div className="text-[#8E8677]">
+                当前未在 XII 战斗中（可前往 XII-16/19/22/23/24 或古地府迎战）。
+              </div>
+            )}
+          </div>
+
+          <div className="p-2.5 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-1">
+            <div className="font-semibold text-[#E2C896]">安澜两阶段与护法实证</div>
+            <div className="grid grid-cols-2 gap-1 text-[10px]">
+              <span className={endgameOverview.anlanStatus.xiandiDefeated ? 'text-[#67B996]' : 'text-[#8E8677]'}>
+                {endgameOverview.anlanStatus.xiandiDefeated ? '✓' : '○'} 仙帝·安澜
+              </span>
+              <span className={endgameOverview.anlanStatus.jidaoDefeated ? 'text-[#67B996]' : 'text-[#8E8677]'}>
+                {endgameOverview.anlanStatus.jidaoDefeated ? '✓' : '○'} 祭道·安澜
+              </span>
+              <span className={endgameOverview.anlanStatus.darkMarkObtained ? 'text-[#67B996]' : 'text-[#8E8677]'}>
+                {endgameOverview.anlanStatus.darkMarkObtained ? '✓' : '○'} 安澜黑暗烙印
+              </span>
+              <span className={endgameOverview.anlanStatus.altarProtectorCleared ? 'text-[#67B996]' : 'text-[#8E8677]'}>
+                {endgameOverview.anlanStatus.altarProtectorCleared ? '✓' : '○'} XII-22 祭坛护法
+              </span>
+            </div>
+          </div>
+
+          <div className="p-2.5 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-1">
+            <div className="font-semibold text-[#E2C896]">
+              六大先贤实证印记（{endgameOverview.sageMarks.filter((s) => s.obtained).length} / 6）
+            </div>
+            <div className="grid grid-cols-2 gap-1 text-[10px]">
+              {endgameOverview.sageMarks.map((sm) => (
+                <span key={sm.label} className={sm.obtained ? 'text-[#67B996]' : 'text-[#8E8677]'}>
+                  {sm.obtained ? '✓' : '○'} {sm.label}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* 10 Ancestors Status Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
           {VOLUME12_ANCESTOR_BOSS_IDS.map((aid) => {
             const mon = MONSTERS[aid];
             const rec = v12?.ancestorsTracker[aid];
+            const supCount = rec?.suppressedCount ?? 0;
             return (
               <div
                 key={aid}
-                className="px-2 py-1.5 text-[11px] bg-[#11141B] border border-[#E8E2D5]/8 rounded-xs"
+                className={`px-2 py-1.5 text-[11px] rounded-xs border ${
+                  rec?.permanentlyTerminated
+                    ? 'bg-[#13201B] border-[#67B996]/40'
+                    : supCount > 0
+                      ? 'bg-[#181C26] border-[#C9A96E]/30'
+                      : 'bg-[#11141B] border-[#E8E2D5]/8'
+                }`}
               >
-                <div className="text-[#E8E2D5] truncate">{mon?.name ?? aid}</div>
+                <div className="text-[#E8E2D5] truncate font-medium">{mon?.name ?? aid}</div>
                 <div className="text-[10px] text-[#8E8677]">
                   {rec?.permanentlyTerminated
                     ? '已彻底寂灭'
                     : rec?.revivalObservedCount
-                      ? `已复生 ${rec.revivalObservedCount} 次`
-                      : '待迎战'}
+                      ? `已压制 ${supCount} 次 · 复生 ${rec.revivalObservedCount} 次`
+                      : supCount > 0
+                        ? `已压制 ${supCount} 次`
+                        : '待迎战'}
                 </div>
               </div>
             );
           })}
+        </div>
+
+        {/* Final Altar Readiness & Irreversible Notice */}
+        <div
+          data-testid="v12-endgame-trigger-status"
+          className={`p-3 rounded-xs border text-xs space-y-1.5 ${
+            endgameOverview.endingStatus.isTerminalReadOnly
+              ? 'bg-[#2A1416] border-[#E07A68]/60 text-[#F5C6C6]'
+              : endgameOverview.endingStatus.isIrreversible
+                ? 'bg-[#15241D] border-[#67B996]/50 text-[#CDECE0]'
+                : shatterReadiness.readyForAltarTrigger
+                  ? 'bg-[#1A201A] border-[#67B996]/40 text-[#DCEBE3]'
+                  : 'bg-[#1B1618] border-[#D5A36A]/35 text-[#E8D2B0]'
+          }`}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 font-semibold">
+            <span>
+              最终战触发资格：
+              {shatterReadiness.readyForAltarTrigger
+                ? state.currentMapId === 'xii_m24_primordial_ultimate_altar'
+                  ? '✓ 已满足 C01–C10 全部前置，可主动触发 XII-24 终局决战'
+                  : '✓ 已满足 C01–C10 前置（请先前往 XII-24 原初终极祭坛）'
+                : `✗ 暂未满足（缺失 ${shatterReadiness.conditions.slice(0, 10).filter((c) => !c.met).length} 项前置条件）`}
+            </span>
+            <span className="font-num">
+              当前结局：{endgameOverview.endingStatus.endingLabel} · 终局只读：{isTerminalReadOnly ? '是（已锁定）' : '否'}
+            </span>
+          </div>
+          {shatterReadiness.unmetReasons.length > 0 && !endgameOverview.endingStatus.isIrreversible && (
+            <div className="text-[11px] text-[#E07A68] space-y-0.5">
+              <div className="font-semibold">当前具体缺失项：</div>
+              {shatterReadiness.unmetReasons.slice(0, 5).map((r, i) => (
+                <div key={i}>• {r}</div>
+              ))}
+            </div>
+          )}
+          <div className="text-[10px] opacity-90">
+            不可逆终局警示：【永久破源 (shatter_origin)】与【永寂堕化 (corruption_ending)】均为不可逆锁定状态（完成后不可回退）；真结局后仍保留 R29 境界封顶与正史终局保护，不自动替代石昊决战或突破祭道之上。
+          </div>
         </div>
 
         {v12?.altarFinalBattle?.active ? (() => {
@@ -1070,14 +2435,21 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
             {shatterReadiness.conditions.map((cond) => (
               <div
                 key={cond.id}
-                className={`px-2.5 py-1.5 rounded-xs border text-[11px] flex items-center justify-between gap-2 ${
+                className={`px-2.5 py-1.5 rounded-xs border text-[11px] space-y-0.5 ${
                   cond.met
                     ? 'bg-[#101C18] border-[#67B996]/30 text-[#CDECE0]'
                     : 'bg-[#181416] border-[#E07A68]/25 text-[#D8B9B3]'
                 }`}
               >
-                <span className="truncate">{cond.label}</span>
-                <span className="shrink-0 font-num">{cond.met ? '✓' : cond.currentText}</span>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="truncate font-medium">{cond.label}</span>
+                  <span className="shrink-0 font-num">
+                    {cond.met ? '✓' : `${cond.currentText} / ${cond.requiredText}`}
+                  </span>
+                </div>
+                {!cond.met && cond.reason && (
+                  <div className="text-[10px] text-[#E07A68]">{cond.reason}</div>
+                )}
               </div>
             ))}
           </div>
@@ -1096,6 +2468,22 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
           </div>
         </div>
       </div>
+
+      {pendingRingReplaceItem && onEquipItem && (
+        <RingReplaceModal
+          state={state}
+          candidateItem={pendingRingReplaceItem}
+          onConfirmReplace={(targetSlot, allowProtectedOverride) => {
+            onEquipItem(pendingRingReplaceItem.uid, { targetSlot, allowProtectedOverride });
+            setGearFeedback({
+              ok: true,
+              message: `已完成戒孔替换：装备已穿戴至【${SLOT_LABELS[targetSlot] ?? targetSlot}】。`,
+            });
+            setPendingRingReplaceItem(null);
+          }}
+          onCancel={() => setPendingRingReplaceItem(null)}
+        />
+      )}
     </div>
   );
 };

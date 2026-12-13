@@ -62,6 +62,16 @@ import {
   Volume12AnlanEvidenceContext,
   Volume12AuthoritySpec,
   Volume12CoreDepthLayerConfig,
+  VOLUME12_BATCH4_D_KEY_EQUIPMENT_ITEMS,
+  VOLUME12_BATCH4_D_KEY_EQUIPMENT_RECIPES,
+  VOLUME12_BUFFER_MAP_IDS,
+  VOLUME12_EMPEROR_TOMB_MAP_IDS,
+  VOLUME12_FOUR_POLES_MAP_IDS,
+  VOLUME12_GATHERING_ACTIONS,
+  VOLUME12_ITEMS,
+  VOLUME12_PERIPHERY_MAP_IDS,
+  VOLUME12_RECIPES,
+  VOLUME12_SOUL_RIVER_MAP_IDS,
   Volume12R29BreakthroughReqSpec,
   Volume12R29CanonicalStageDef,
   Volume12R29TierConfigEntry,
@@ -71,7 +81,7 @@ import {
 } from '../data/volume12WorldData';
 import { ENDGAME_TIER_BOSS_IDS } from '../data/endgameBossData';
 import { XI_COORDINATE_RESULT_ID } from '../data/aboveHeavensSystemsData';
-import { ITEMS } from '../data/items';
+import { EXTRA_RING_SLOTS, ITEMS, RARITY_META, SLOT_LABELS } from '../data/items';
 import { MAPS } from '../data/maps';
 import { GATHERING_ACTIONS } from '../data/skills';
 import { formatCompactCn } from '../format';
@@ -81,9 +91,11 @@ import {
   EquipmentSlot,
   GameState,
   GatheringAction,
+  ItemDefinition,
   MonsterDefinition,
   V12GatherCompletionCredential,
   V12GatherCompletionSource,
+  V12GatherLedgerState,
   V12ResonanceInscriptionId,
   V12ResonanceInscriptionSpec,
   V12ResonanceSlotId,
@@ -114,7 +126,17 @@ import {
   Volume12V11BaselineSnapshot,
   Volume12XiandiInternalSubStage,
 } from '../types';
-import { addItemToInventory, getItemCount, removeItemFromInventory } from './inventorySystem';
+import {
+  addItemToInventory,
+  findEquippedSlotByItemId,
+  getCraftingAvailableItemCount,
+  getItemCount,
+  isProtectedRingItemId,
+  removeItemFromInventory,
+  resolveEquipmentTargetSlot,
+  V12_PROTECTED_RING_ITEM_IDS,
+  V12_RING_AUTO_EQUIP_PRIORITY,
+} from './inventorySystem';
 import { isModEnabled } from './modSystem';
 import { grantPlotFlag } from './plotProgressSystem';
 import { acceptQuest, appendLog, checkAndGrantAchievements, syncQuestProgress, syncUnlockedMaps } from './questSystem';
@@ -329,9 +351,48 @@ export function createDefaultVolume12State(): Volume12State {
     v12GatherResonanceLastSettledSeq: 0,
     v12GatherResonanceLastSettledAt: 0,
     v12GatherOnlineLastTickAt: 0,
+    v12GatherLedger: createDefaultV12GatherLedgerState(),
     canonBeyondJidaoAutoBreakBlocked: true,
     lastActionNote: '循第十一卷【诡异高原空间坐标】可并行开辟魂河、天帝葬坑与四极浮土三条主通道。',
     logs: [],
+  };
+}
+
+export function createDefaultV12GatherLedgerState(): V12GatherLedgerState {
+  return {
+    totalV12Gathers: 0,
+    mainOutputs: {},
+    byproducts: {},
+    rareDrops: {},
+  };
+}
+
+export function sanitizeV12GatherLedger(raw: unknown): V12GatherLedgerState {
+  const empty = createDefaultV12GatherLedgerState();
+  if (!raw || typeof raw !== 'object') return empty;
+  const src = raw as Partial<V12GatherLedgerState>;
+  const sanitizeMap = (m: unknown): Record<string, number> => {
+    if (!m || typeof m !== 'object' || Array.isArray(m)) return {};
+    const out: Record<string, number> = {};
+    for (const [k, v] of Object.entries(m as Record<string, unknown>)) {
+      if (typeof k !== 'string' || !ITEMS[k]) continue;
+      if (typeof v !== 'number' || !Number.isFinite(v) || v <= 0) continue;
+      const safe = Math.min(Number.MAX_SAFE_INTEGER, Math.floor(v));
+      if (safe > 0) out[k] = safe;
+    }
+    return out;
+  };
+  const totalV12Gathers =
+    typeof src.totalV12Gathers === 'number' &&
+    Number.isFinite(src.totalV12Gathers) &&
+    src.totalV12Gathers > 0
+      ? Math.min(Number.MAX_SAFE_INTEGER, Math.floor(src.totalV12Gathers))
+      : 0;
+  return {
+    totalV12Gathers,
+    mainOutputs: sanitizeMap(src.mainOutputs),
+    byproducts: sanitizeMap(src.byproducts),
+    rareDrops: sanitizeMap(src.rareDrops),
   };
 }
 
@@ -4246,6 +4307,7 @@ export function cloneVolume12State(
         ),
       };
     })(),
+    v12GatherLedger: sanitizeV12GatherLedger(src.v12GatherLedger),
     canonBeyondJidaoAutoBreakBlocked: true,
     lastActionNote:
       authReconcile.reconciled && authReconcile.reason
@@ -10068,3 +10130,858 @@ export function resolveUnifiedOfflineWindow(
     prevGlobalWatermark,
   };
 }
+
+// =========================================================================
+// Batch4-D-E: Read-only UI Overview Builders (reuse D-A..D-D authoritative rules)
+// =========================================================================
+
+export interface V12DaoTraceSourceEntryView {
+  id: string;
+  category: string;
+  amount: number;
+  chapterOrStage: string;
+  mapId?: string;
+  label: string;
+  recorded: boolean;
+  overflowed: boolean;
+  overflowAmount: number;
+  settledVia?: 'online' | 'offline';
+}
+
+export interface V12DaoTraceLedgerOverview {
+  rawDaoTrace: number;
+  verifiedDaoTrace: number;
+  maxDaoTrace: number;
+  pct: number;
+  residueItemId: string;
+  residueItemName: string;
+  residueCount: number;
+  recordedCount: number;
+  totalOfficialSources: number;
+  overflowRecords: (Volume12DaoTraceOverflowRecord & { label: string })[];
+  sources: V12DaoTraceSourceEntryView[];
+}
+
+export function getV12DaoTraceLedgerOverview(state: GameState): V12DaoTraceLedgerOverview {
+  const v12 = state.volume12;
+  const rawDaoTrace = normalizeV12DaoTraceInsight(v12?.daoTraceInsight ?? 0);
+  const evInput = v12 ? extractV12AuthorityEvidenceFromState(state) : null;
+  const verified = evInput ? resolveVerifiedV12AuthorityEvidence(evInput) : null;
+  const verifiedDaoTrace =
+    isModEnabled(state, 'perfect_zhetian') && v12?.enteredAt
+      ? normalizeV12DaoTraceInsight(verified?.verifiedDaoTraceInsight ?? 0)
+      : 0;
+  const recordedSet = new Set(v12?.daoTraceSourcesRecorded ?? []);
+  const overflowBySource = new Map<string, Volume12DaoTraceOverflowRecord>();
+  const overflowRecords: (Volume12DaoTraceOverflowRecord & { label: string })[] = [];
+
+  for (const rec of v12?.daoTraceOverflowSourcesRecorded ?? []) {
+    if (!rec || typeof rec.sourceId !== 'string') continue;
+    const spec = VOLUME12_DAO_TRACE_SOURCE_MAP[rec.sourceId];
+    if (!spec) continue;
+    overflowBySource.set(rec.sourceId, rec);
+    overflowRecords.push({
+      ...rec,
+      label: spec.label,
+    });
+  }
+
+  const sources: V12DaoTraceSourceEntryView[] = VOLUME12_DAO_TRACE_REWARD_SOURCES.map((spec) => {
+    const ov = overflowBySource.get(spec.id);
+    return {
+      id: spec.id,
+      category: spec.category,
+      amount: spec.amount,
+      chapterOrStage: spec.chapterOrStage,
+      mapId: spec.mapId,
+      label: spec.label,
+      recorded: recordedSet.has(spec.id),
+      overflowed: Boolean(ov),
+      overflowAmount: ov?.overflowAmount ?? 0,
+      settledVia: ov?.settledVia,
+    };
+  });
+
+  const residueItemId = VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID;
+  const residueItemName = ITEMS[residueItemId]?.name ?? '余痕精魄';
+  const residueCount = getItemCount(state, residueItemId);
+
+  return {
+    rawDaoTrace,
+    verifiedDaoTrace,
+    maxDaoTrace: VOLUME12_DAO_TRACE_MAX,
+    pct: Math.min(100, Math.round((verifiedDaoTrace / VOLUME12_DAO_TRACE_MAX) * 100)),
+    residueItemId,
+    residueItemName,
+    residueCount,
+    recordedCount: sources.filter((s) => s.recorded).length,
+    totalOfficialSources: VOLUME12_DAO_TRACE_REWARD_SOURCES.length,
+    overflowRecords,
+    sources,
+  };
+}
+
+export interface V12KeyGearStatDiffLine {
+  label: string;
+  candidateText: string;
+  currentText: string;
+  deltaText: string;
+  positive: boolean;
+  neutral: boolean;
+}
+
+export interface V12KeyGearEntryView {
+  itemId: string;
+  item: ItemDefinition;
+  tierLabel: 'T2' | 'T3';
+  mechanismEffectText: string;
+  recipe: CraftingRecipe;
+  recipeAuthority: ReturnType<typeof checkV12RecipeAuthority>;
+  forgingSkillLevel: number;
+  levelOk: boolean;
+  ingredients: {
+    itemId: string;
+    name: string;
+    have: number;
+    required: number;
+    ok: boolean;
+  }[];
+  matsOk: boolean;
+  equippedSlot: EquipmentSlot | null;
+  equippedSlotLabel: string | null;
+  bagItemUid: string | null;
+  bagCount: number;
+  isRing: boolean;
+  ringAutoTargetSlot: EquipmentSlot | null;
+  requiresRingReplaceChoice: boolean;
+  compareSlot: EquipmentSlot;
+  compareSlotLabel: string;
+  currentlyEquippedItemName: string | null;
+  currentlyEquippedProtected: boolean;
+  statDiffs: V12KeyGearStatDiffLine[];
+}
+
+export interface V12KeyGearOverview {
+  gearCountEquipped: number;
+  totalKeyGearCount: number;
+  mGear: number;
+  mGearMax: number;
+  unlockedRingCount: number;
+  ringSlots: {
+    slot: EquipmentSlot;
+    label: string;
+    unlocked: boolean;
+    equippedItemId: string | null;
+    equippedName: string | null;
+    isProtected: boolean;
+  }[];
+  ringAutoPriority: readonly EquipmentSlot[];
+  protectedRingIds: readonly string[];
+  items: V12KeyGearEntryView[];
+}
+
+const V12_KEY_GEAR_MECHANISM_TEXT: Record<string, string> = {
+  eq_v12_t2_samsara_purify_belt:
+    'D-D 机制：危险 V12 地图统一环境乘区 0.90（先乘后封底 ≥0.55）；在线使用净蚀丹药额外恢复 5% 最大气血（离线不自动消耗）。',
+  eq_v12_t2_abyss_gaze_crown:
+    'D-D 机制：穿戴且探索共鸣槽激活时，V12 计时观摩探索加速 +8%（与影步溯源印共享 +25% 封顶）。',
+  eq_v12_t2_nether_account_ring:
+    'D-D 机制：古地府（XII-H01~H04）与深渊核心（XII-M20/M21）环境乘区 0.92，且战斗机制减伤 defenseTakenMult -0.05。',
+  eq_v12_t3_primal_shatter_gauntlets:
+    'D-D 机制：穿戴且战斗共鸣槽激活时，对多阶段首领护盾态提供 offenseMult +0.06。',
+  eq_v12_t3_celestial_origin_pendant:
+    'D-D 机制：三槽全解锁且已装配 ≥2 枚合法印刻时，战斗机制减伤 defenseTakenMult -0.04（不改 M_sys 与祭坛窗口）。',
+};
+
+function buildGearDiffLines(
+  candidateDef: ItemDefinition,
+  currentItem: { itemId: string; rarity: keyof typeof RARITY_META; enhanceLevel?: number } | undefined
+): V12KeyGearStatDiffLine[] {
+  const candMult = RARITY_META[candidateDef.rarity]?.statMult ?? 1;
+  const curDef = currentItem ? ITEMS[currentItem.itemId] : undefined;
+  const curMult = currentItem
+    ? (RARITY_META[currentItem.rarity]?.statMult ?? 1) * (1 + (currentItem.enhanceLevel ?? 0) * 0.1)
+    : 0;
+
+  const specs: {
+    key: keyof NonNullable<ItemDefinition['baseStats']>;
+    label: string;
+    isPct?: boolean;
+    scaled?: boolean;
+  }[] = [
+    { key: 'atk', label: '攻击力', scaled: true },
+    { key: 'def', label: '防御力', scaled: true },
+    { key: 'maxHp', label: '气血上限', scaled: true },
+    { key: 'maxQi', label: '内力上限', scaled: true },
+    { key: 'dmgReduction', label: '伤害减免', isPct: true },
+    { key: 'critRate', label: '暴击率', isPct: true },
+    { key: 'armorPen', label: '破甲率', isPct: true },
+    { key: 'attackSpeed', label: '攻速加成', isPct: true },
+    { key: 'comboRate', label: '连击率', isPct: true },
+    { key: 'comprehension', label: '悟性', scaled: true },
+  ];
+
+  const lines: V12KeyGearStatDiffLine[] = [];
+  for (const sp of specs) {
+    const rawCand = candidateDef.baseStats?.[sp.key];
+    const rawCur = curDef?.baseStats?.[sp.key];
+    const candRaw = typeof rawCand === 'number' ? rawCand : 0;
+    const curRaw = typeof rawCur === 'number' ? rawCur : 0;
+    if (candRaw === 0 && curRaw === 0) continue;
+
+    const candVal = sp.scaled ? Math.round(candRaw * candMult) : candRaw;
+    const curVal = curDef ? (sp.scaled ? Math.round(curRaw * curMult) : curRaw) : 0;
+    const diff = candVal - curVal;
+
+    const fmt = (v: number): string =>
+      sp.isPct ? `${(v * 100).toFixed(1)}%` : formatCompactCn(v);
+    const fmtDelta = (d: number): string => {
+      if (Math.abs(d) < 1e-9) return '持平';
+      const sign = d > 0 ? '+' : '-';
+      return sp.isPct
+        ? `${sign}${(Math.abs(d) * 100).toFixed(1)}%`
+        : `${sign}${formatCompactCn(Math.abs(d))}`;
+    };
+
+    lines.push({
+      label: sp.label,
+      candidateText: fmt(candVal),
+      currentText: curDef ? fmt(curVal) : '空位 (0)',
+      deltaText: fmtDelta(diff),
+      positive: diff > 0,
+      neutral: Math.abs(diff) < 1e-9,
+    });
+  }
+  return lines;
+}
+
+export function getV12KeyGearOverview(state: GameState): V12KeyGearOverview {
+  const unlockedRingCount = getUnlockedRingCount(state.realmIndex);
+  const allRingSlots: EquipmentSlot[] = ['ring1', 'ring2', ...EXTRA_RING_SLOTS];
+  const ringSlots = allRingSlots.map((slot, idx) => {
+    const unlocked = idx < unlockedRingCount;
+    const eq = state.equipment[slot];
+    const def = eq ? ITEMS[eq.itemId] : undefined;
+    return {
+      slot,
+      label: SLOT_LABELS[slot] ?? slot,
+      unlocked,
+      equippedItemId: eq?.itemId ?? null,
+      equippedName: def?.name ?? null,
+      isProtected: isProtectedRingItemId(eq?.itemId),
+    };
+  });
+
+  const multEval = evaluateV12PanelMultipliers(state);
+  const forgingSkillLevel = state.skills.artifactForging?.level ?? 1;
+
+  const items: V12KeyGearEntryView[] = VOLUME12_BATCH4_D_KEY_EQUIPMENT_RECIPES.map((recipe) => {
+    const itemId = recipe.outputItemId;
+    const item = VOLUME12_BATCH4_D_KEY_EQUIPMENT_ITEMS[itemId] ?? ITEMS[itemId];
+    const isRing = Boolean(item.slot?.startsWith('ring'));
+    const equippedSlot = findEquippedSlotByItemId(state, itemId);
+    const bagMatches = state.inventory.filter((i) => i.itemId === itemId);
+    const bagItemUid = bagMatches[0]?.uid ?? null;
+    const ringAutoTargetSlot = isRing ? resolveEquipmentTargetSlot(state, 'ring2') : null;
+    const compareSlot: EquipmentSlot =
+      equippedSlot ??
+      (isRing ? ringAutoTargetSlot ?? 'ring2' : (item.slot ?? 'helmet'));
+    const currentEq = state.equipment[compareSlot];
+    const currentEqDef = currentEq ? ITEMS[currentEq.itemId] : undefined;
+
+    const recipeAuthority = checkV12RecipeAuthority(state, recipe);
+    const ingredients = recipe.ingredients.map((ing) => {
+      const avail = getCraftingAvailableItemCount(state, ing.itemId);
+      return {
+        itemId: ing.itemId,
+        name: ITEMS[ing.itemId]?.name ?? ing.itemId,
+        have: avail.total,
+        required: ing.count,
+        ok: avail.total >= ing.count,
+      };
+    });
+
+    return {
+      itemId,
+      item,
+      tierLabel: item.v12GearResonanceTier === 3 ? 'T3' : 'T2',
+      mechanismEffectText: V12_KEY_GEAR_MECHANISM_TEXT[itemId] ?? item.description,
+      recipe,
+      recipeAuthority,
+      forgingSkillLevel,
+      levelOk: forgingSkillLevel >= recipe.reqLevel,
+      ingredients,
+      matsOk: ingredients.every((i) => i.ok),
+      equippedSlot,
+      equippedSlotLabel: equippedSlot ? SLOT_LABELS[equippedSlot] ?? equippedSlot : null,
+      bagItemUid,
+      bagCount: bagMatches.reduce((sum, e) => sum + e.quantity, 0),
+      isRing,
+      ringAutoTargetSlot,
+      requiresRingReplaceChoice: isRing && ringAutoTargetSlot === null,
+      compareSlot,
+      compareSlotLabel: SLOT_LABELS[compareSlot] ?? compareSlot,
+      currentlyEquippedItemName: currentEqDef?.name ?? null,
+      currentlyEquippedProtected: isProtectedRingItemId(currentEq?.itemId),
+      statDiffs: buildGearDiffLines(item, currentEq),
+    };
+  });
+
+  return {
+    gearCountEquipped: items.filter((i) => i.equippedSlot !== null).length,
+    totalKeyGearCount: items.length,
+    mGear: multEval.mGear,
+    mGearMax: 12.5,
+    unlockedRingCount,
+    ringSlots,
+    ringAutoPriority: V12_RING_AUTO_EQUIP_PRIORITY,
+    protectedRingIds: V12_PROTECTED_RING_ITEM_IDS,
+    items,
+  };
+}
+
+export interface V12CorruptionBreakdownOverview {
+  currentCorruption: number;
+  offlineCap: number;
+  badEndingThreshold: number;
+  resistCap: number;
+  passiveResist: number;
+  passiveStageLabel: string;
+  activeResist: number;
+  uncappedTotalResist: number;
+  totalResist: number;
+  isResistCapped: boolean;
+  permanentContributors: {
+    id: string;
+    label: string;
+    kind: 'realm_passive' | 'technique_or_sage';
+    bonusPct: number;
+    active: boolean;
+    sourceNote: string;
+  }[];
+  targetMapId: string;
+  targetMapName: string;
+  isTargetMapV12: boolean;
+  baseRatePerMin: number;
+  envMultEval: ReturnType<typeof evaluateV12CorruptionEnvMultiplier>;
+  isEnvFloored: boolean;
+  effectiveRatePerMin: number;
+  hasExtraCorruptionPressure: boolean;
+  pressureLabel: string;
+  mechanisms: {
+    id: string;
+    name: string;
+    category: 'inscription' | 'equipment';
+    active: boolean;
+    effectText: string;
+    statusReason: string;
+  }[];
+  consumables: {
+    itemId: 'pill_v12_clear_origin_elixir' | 'pill_v12_pure_lotus_dew';
+    name: string;
+    count: number;
+    baseReduce: number;
+    effectiveOnlineReduce: number;
+    beltBonusHealActive: boolean;
+    offlineAutoConsume: false;
+  }[];
+  explorationSpeed: {
+    multiplier: number;
+    bonusPct: number;
+    capPct: number;
+    veilStepActive: boolean;
+    crownActive: boolean;
+    exploreSlotActive: boolean;
+  };
+}
+
+export function getV12CorruptionBreakdownOverview(
+  state: GameState,
+  targetMapId?: string
+): V12CorruptionBreakdownOverview {
+  const v12 = state.volume12;
+  const currentCorruption = sanitizeV12CorruptionValue(v12?.v12Corruption ?? 0);
+  const { stageDef } = resolveV12CanonicalStageDef(state);
+  const passiveResist = getV12PassiveRealmResistance(state);
+  const activeResist = getV12ActiveCorruptionResistance(state);
+  const uncappedTotalResist = Number((passiveResist + activeResist).toFixed(4));
+  const totalResist = getV12CorruptionResistance(state);
+  const isResistCapped = uncappedTotalResist > V12_CORRUPTION_RESIST_CAP + 1e-6;
+
+  const flags = state.lore?.plotFlags ?? [];
+  const permanentContributors: V12CorruptionBreakdownOverview['permanentContributors'] = [
+    {
+      id: 'r29_passive',
+      label: `R29 境界被动抗蚀（${stageDef.label}）`,
+      kind: 'realm_passive',
+      bonusPct: Math.round(passiveResist * 100),
+      active: passiveResist > 0,
+      sourceNote: '随 R29 内部 13 阶突破永久提升（最高 25%）',
+    },
+    {
+      id: 'tech_immortal_sutra',
+      label: '《天帝经》 / 《源碑真经》',
+      kind: 'technique_or_sage',
+      bonusPct: 25,
+      active: Boolean(
+        state.techniques['tech_immortal_sutra'] || state.techniques['tech_v10_origin_stele_sutra']
+      ),
+      sourceNote: '功法永久抗蚀 +25%',
+    },
+    {
+      id: 'tech_eternal_immortality',
+      label: '《不灭经》 / 帝关石昊先贤印记',
+      kind: 'technique_or_sage',
+      bonusPct: 25,
+      active: Boolean(
+        state.techniques['tech_eternal_immortality'] ||
+          flags.includes('flag_v12_sage_diguan_shihao_mark')
+      ),
+      sourceNote: '功法或先贤印记永久抗蚀 +25%',
+    },
+    {
+      id: 'tech_tahua_free_method',
+      label: '《他化自在法》 / 荒天帝印记',
+      kind: 'technique_or_sage',
+      bonusPct: 20,
+      active: Boolean(
+        state.techniques['tech_tahua_free_method'] || flags.includes('flag_v12_sage_huang_mark')
+      ),
+      sourceNote: '功法或先贤印记永久抗蚀 +20%',
+    },
+    {
+      id: 'research_consciousness',
+      label: '高原意识研究实证',
+      kind: 'technique_or_sage',
+      bonusPct: 5,
+      active: Boolean(v12?.primordialResearch?.plateauConsciousnessStudied),
+      sourceNote: '研究里程碑永久抗蚀 +5%',
+    },
+  ];
+
+  const resolvedMapId =
+    targetMapId && VOLUME12_MAPS[targetMapId]
+      ? targetMapId
+      : isV12Map(state.currentMapId)
+        ? state.currentMapId
+        : 'xii_m01_wan_hun_ferry';
+  const mapDef = VOLUME12_MAPS[resolvedMapId];
+  const isTargetMapV12 = Boolean(mapDef);
+  const baseRatePerMin = mapDef?.v12CorruptionRatePerMin ?? 0;
+  const envMultEval = evaluateV12CorruptionEnvMultiplier(state, resolvedMapId);
+  const isEnvFloored = envMultEval.calculatedEnvMult < 0.55 - 1e-6;
+  const effectiveRatePerMin = Number(
+    (baseRatePerMin * (1 - totalResist) * envMultEval.finalEnvMult).toFixed(4)
+  );
+
+  const inDangerZone = currentCorruption >= 35 && currentCorruption <= 75;
+  const hasExtraCorruptionPressure =
+    baseRatePerMin >= 3.6 || currentCorruption >= 35 || envMultEval.baseEnvMult > 1;
+  const pressureLabel =
+    currentCorruption >= 80
+      ? '极危警戒（接近在线 100 永寂堕化线，请立即净蚀！）'
+      : baseRatePerMin >= 5.0
+        ? `核心高压侵蚀带（基础 ${baseRatePerMin.toFixed(1)}/min，折减后 ${effectiveRatePerMin.toFixed(2)}/min）`
+        : baseRatePerMin >= 3.6
+          ? `缓冲高浓侵蚀带（基础 ${baseRatePerMin.toFixed(1)}/min，折减后 ${effectiveRatePerMin.toFixed(2)}/min）`
+          : inDangerZone
+            ? '处于 [35, 75] 危险侵蚀区间'
+            : `常规高原侵蚀压力（折减后 ${effectiveRatePerMin.toFixed(2)}/min）`;
+
+  const snap = getVerifiedV12RuntimeResonanceSnapshot(state);
+  const beltEquipped = hasVerifiedV12KeyEquipment(state, 'eq_v12_t2_samsara_purify_belt');
+  const ringEquipped = hasVerifiedV12KeyEquipment(state, 'eq_v12_t2_nether_account_ring');
+  const crownEquipped = hasVerifiedV12KeyEquipment(state, 'eq_v12_t2_abyss_gaze_crown');
+  const echoEquipped = snap.equipped.slot_corruption === 'insc_cor_elixir_echo';
+
+  const mechanisms: V12CorruptionBreakdownOverview['mechanisms'] = [
+    {
+      id: 'insc_cor_amber_seal',
+      name: '镇渊滤雾印（侵蚀共鸣槽）',
+      category: 'inscription',
+      active: envMultEval.inscEnvFactor < 1,
+      effectText: 'XII-M18~M24 与 XII-H04 环境乘区 ×0.82（统一连乘后封底 0.55）',
+      statusReason:
+        snap.equipped.slot_corruption === 'insc_cor_amber_seal'
+          ? envMultEval.inscEnvFactor < 1
+            ? '当前地图已生效（×0.82）'
+            : '已装备，但仅在核心/祭坛/XII-H04 生效'
+          : '未在澄源抗蚀槽装备',
+    },
+    {
+      id: 'insc_cor_elixir_echo',
+      name: '清源回甘印（侵蚀共鸣槽）',
+      category: 'inscription',
+      active: echoEquipped,
+      effectText: '在线主动服用净蚀丹药额外降蚀 +8（离线不生效、不自动使用）',
+      statusReason: echoEquipped ? '已装备 · 在线服用丹药额外 -8' : '未在澄源抗蚀槽装备',
+    },
+    {
+      id: 'insc_cor_adversity_ward',
+      name: '厄境淬体印（侵蚀共鸣槽）',
+      category: 'inscription',
+      active: snap.equipped.slot_corruption === 'insc_cor_adversity_ward' && inDangerZone,
+      effectText: '侵蚀值位于 [35, 75] 区间时，战斗受击倍率 defenseTakenMult -0.06',
+      statusReason:
+        snap.equipped.slot_corruption === 'insc_cor_adversity_ward'
+          ? inDangerZone
+            ? `已触发（当前侵蚀 ${currentCorruption.toFixed(1)} ∈ [35, 75]）`
+            : `已装备待机（当前侵蚀 ${currentCorruption.toFixed(1)} 不在 [35, 75]）`
+          : '未在澄源抗蚀槽装备',
+    },
+    {
+      id: 'eq_v12_t2_samsara_purify_belt',
+      name: 'V12-T2·净世束心带（腰带）',
+      category: 'equipment',
+      active: beltEquipped,
+      effectText: '全 V12 环境乘区 ×0.90；在线服用净蚀丹额外恢复 5% 最大气血',
+      statusReason: beltEquipped ? '已穿戴于腰带 · 环境 ×0.90 & 丹药回血生效' : '未穿戴',
+    },
+    {
+      id: 'eq_v12_t2_nether_account_ring',
+      name: 'V12-T2·幽冥归流戒（戒孔）',
+      category: 'equipment',
+      active: envMultEval.ringEnvFactor < 1,
+      effectText: 'XII-H01~H04 与 XII-M20/M21 环境乘区 ×0.92，战斗机制减伤 -0.05',
+      statusReason: ringEquipped
+        ? envMultEval.ringEnvFactor < 1
+          ? '当前地图已生效（×0.92 & -0.05）'
+          : '已穿戴，仅在古地府及 XII-M20/M21 生效'
+        : '未穿戴于已解锁戒孔',
+    },
+  ];
+
+  const consumables: V12CorruptionBreakdownOverview['consumables'] = [
+    {
+      itemId: 'pill_v12_clear_origin_elixir',
+      name: ITEMS.pill_v12_clear_origin_elixir?.name ?? '清源稳神丹',
+      count: getItemCount(state, 'pill_v12_clear_origin_elixir'),
+      baseReduce: 40,
+      effectiveOnlineReduce: 40 + (echoEquipped ? 8 : 0),
+      beltBonusHealActive: beltEquipped,
+      offlineAutoConsume: false,
+    },
+    {
+      itemId: 'pill_v12_pure_lotus_dew',
+      name: ITEMS.pill_v12_pure_lotus_dew?.name ?? '净世莲心露',
+      count: getItemCount(state, 'pill_v12_pure_lotus_dew'),
+      baseReduce: 65,
+      effectiveOnlineReduce: 65 + (echoEquipped ? 8 : 0),
+      beltBonusHealActive: beltEquipped,
+      offlineAutoConsume: false,
+    },
+  ];
+
+  const speedMult = getV12ExplorationSpeedMultiplier(state, { mapId: resolvedMapId });
+  const veilStepActive = snap.equipped.slot_explore === 'insc_exp_veil_step';
+  const exploreSlotActive = snap.equipped.slot_explore !== null;
+
+  return {
+    currentCorruption,
+    offlineCap: V12_CORRUPTION_OFFLINE_CAP,
+    badEndingThreshold: V12_CORRUPTION_BAD_ENDING_THRESHOLD,
+    resistCap: V12_CORRUPTION_RESIST_CAP,
+    passiveResist,
+    passiveStageLabel: stageDef.label,
+    activeResist,
+    uncappedTotalResist,
+    totalResist,
+    isResistCapped,
+    permanentContributors,
+    targetMapId: resolvedMapId,
+    targetMapName: mapDef?.name ?? resolvedMapId,
+    isTargetMapV12,
+    baseRatePerMin,
+    envMultEval,
+    isEnvFloored,
+    effectiveRatePerMin,
+    hasExtraCorruptionPressure,
+    pressureLabel,
+    mechanisms,
+    consumables,
+    explorationSpeed: {
+      multiplier: speedMult,
+      bonusPct: Math.round((speedMult - 1) * 100),
+      capPct: 25,
+      veilStepActive,
+      crownActive: crownEquipped,
+      exploreSlotActive,
+    },
+  };
+}
+
+export interface V12MaterialUsageEntryView {
+  itemId: string;
+  name: string;
+  owned: number;
+  sourceHint: string;
+  usedInRecipes: {
+    recipeId: string;
+    recipeName: string;
+    requiredCount: number;
+    authorityOk: boolean;
+    requiredAuthority?: Volume12AuthorityLevel;
+    matsOk: boolean;
+  }[];
+  usedInResearch: {
+    actionId: string;
+    actionLabel: string;
+    requiredCount: number;
+  }[];
+}
+
+export interface V12GatheringLedgerOverview {
+  totalV12Gathers: number;
+  byproductProgress: number;
+  byproductInterval: 5;
+  abyssMinerEquipped: boolean;
+  residueCount: number;
+  mainOutputs: { itemId: string; name: string; count: number; currentOwned: number }[];
+  byproducts: { itemId: string; name: string; count: number; currentOwned: number }[];
+  rareDrops: { itemId: string; name: string; count: number; currentOwned: number }[];
+  actions: {
+    action: GatheringAction;
+    mapName: string;
+    outputName: string;
+    outputOwned: number;
+    access: ReturnType<typeof checkV12GatheringAccess>;
+    skillLevel: number;
+    skillOk: boolean;
+    isRunning: boolean;
+  }[];
+  materialUsageGuide: V12MaterialUsageEntryView[];
+}
+
+export function getV12GatheringLedgerOverview(state: GameState): V12GatheringLedgerOverview {
+  const v12 = state.volume12;
+  const ledger = sanitizeV12GatherLedger(v12?.v12GatherLedger);
+  const byproductProgress = sanitizeV12GatherResonanceProgress(v12?.v12GatherResonanceProgress);
+  const snap = getVerifiedV12RuntimeResonanceSnapshot(state);
+  const abyssMinerEquipped = snap.equipped.slot_explore === 'insc_exp_abyss_miner';
+  const residueCount = getItemCount(state, VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID);
+
+  const mapLedgerEntries = (rec: Record<string, number>) =>
+    Object.entries(rec).map(([itemId, count]) => ({
+      itemId,
+      name: ITEMS[itemId]?.name ?? itemId,
+      count,
+      currentOwned: getItemCount(state, itemId),
+    }));
+
+  const actions = VOLUME12_GATHERING_ACTIONS.map((action) => {
+    const access = checkV12GatheringAccess(state, action);
+    const skillLevel = state.skills[action.skillId]?.level ?? 1;
+    const isRunning =
+      state.activity.type === 'gathering' && state.activity.actionId === action.id;
+    return {
+      action,
+      mapName: MAPS[action.reqMapId ?? '']?.name ?? action.reqMapId ?? '未知区域',
+      outputName: ITEMS[action.outputItemId]?.name ?? action.outputItemId,
+      outputOwned: getItemCount(state, action.outputItemId),
+      access,
+      skillLevel,
+      skillOk: skillLevel >= action.reqLevel,
+      isRunning,
+    };
+  });
+
+  const allV12Recipes: CraftingRecipe[] = [
+    ...VOLUME12_RECIPES,
+    ...VOLUME12_BATCH4_D_KEY_EQUIPMENT_RECIPES,
+  ];
+  const trackedMaterialIds = [
+    'mat_v12_soul_sand',
+    'mat_v12_burial_iron',
+    'mat_v12_star_vein_gold',
+    'mat_v12_grey_fog_wood',
+    'herb_v12_soul_calming_grass',
+    'mat_v12_fiend_bone_shard',
+    'mat_v12_core_black_gold',
+    'mat_v12_primordial_l1_fragment',
+    'mat_v12_primordial_l2_sample',
+    'item_v12_netherworld_broken_seal',
+    VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID,
+  ];
+
+  const materialUsageGuide: V12MaterialUsageEntryView[] = trackedMaterialIds.map((itemId) => {
+    const def = ITEMS[itemId] ?? VOLUME12_ITEMS[itemId];
+    const usedInRecipes = allV12Recipes
+      .filter((r) => r.ingredients.some((ing) => ing.itemId === itemId))
+      .map((r) => {
+        const ing = r.ingredients.find((i) => i.itemId === itemId)!;
+        const auth = checkV12RecipeAuthority(state, r);
+        const matsOk = r.ingredients.every(
+          (i) => getCraftingAvailableItemCount(state, i.itemId).total >= i.count
+        );
+        return {
+          recipeId: r.id,
+          recipeName: r.name,
+          requiredCount: ing.count,
+          authorityOk: auth.ok,
+          requiredAuthority: r.requiredV12Authority,
+          matsOk,
+        };
+      });
+    const usedInResearch = VOLUME12_RESEARCH_MATERIAL_ACTIONS.filter((act) =>
+      act.costItems.some((c) => c.itemId === itemId)
+    ).map((act) => {
+      const ci = act.costItems.find((c) => c.itemId === itemId)!;
+      return {
+        actionId: act.id,
+        actionLabel: act.label,
+        requiredCount: ci.count,
+      };
+    });
+
+    return {
+      itemId,
+      name: def?.name ?? itemId,
+      owned: getItemCount(state, itemId),
+      sourceHint: def?.sourceHint ?? '第十二卷产出材料',
+      usedInRecipes,
+      usedInResearch,
+    };
+  });
+
+  return {
+    totalV12Gathers: ledger.totalV12Gathers,
+    byproductProgress,
+    byproductInterval: 5,
+    abyssMinerEquipped,
+    residueCount,
+    mainOutputs: mapLedgerEntries(ledger.mainOutputs),
+    byproducts: mapLedgerEntries(ledger.byproducts),
+    rareDrops: mapLedgerEntries(ledger.rareDrops),
+    actions,
+    materialUsageGuide,
+  };
+}
+
+export interface V12EndgameOverview {
+  ancestors: {
+    id: string;
+    name: string;
+    suppressedCount: number;
+    revivalObservedCount: number;
+    permanentlyTerminated: boolean;
+    verifiedVictoryRecorded: boolean;
+  }[];
+  suppressedAncestorCount: number;
+  terminatedAncestorCount: number;
+  tenFiendsDefeatedCount: number;
+  tenFiendsTotal: number;
+  anlanStatus: {
+    xiandiDefeated: boolean;
+    jidaoDefeated: boolean;
+    darkMarkObtained: boolean;
+    altarProtectorCleared: boolean;
+  };
+  sageMarks: {
+    label: string;
+    obtained: boolean;
+  }[];
+  activeBossCombat: {
+    inCombat: boolean;
+    monsterId: string | null;
+    monsterName: string | null;
+    phaseIndex: number | null;
+    phaseLabel: string | null;
+    shieldHp: number;
+    shieldMaxHp: number;
+    mechFactor: ReturnType<typeof evaluateV12CombatMechFactor> | null;
+    ancestorAttenuationActive: boolean;
+  };
+  endingStatus: {
+    endingReached: Volume12EndingType;
+    endingLabel: string;
+    endingLocked: boolean;
+    isTerminalReadOnly: boolean;
+    readOnlyReason?: string;
+    isIrreversible: boolean;
+  };
+  shatterReadiness: ReturnType<typeof evaluateV12ShatterOriginReadiness>;
+  copperCoffinStatus: ReturnType<typeof checkV12CopperCoffinLordUnlock>;
+}
+
+export function getV12EndgameOverview(state: GameState): V12EndgameOverview {
+  const v12 = state.volume12;
+  const evInput = v12 ? extractV12AuthorityEvidenceFromState(state) : null;
+  const verified = evInput ? resolveVerifiedV12AuthorityEvidence(evInput) : null;
+  const verifiedAncestorSet = new Set(verified?.verifiedSuppressedAncestors ?? []);
+
+  const ancestors = VOLUME12_ANCESTOR_BOSS_IDS.map((id) => {
+    const mon = VOLUME12_MONSTERS[id];
+    const rec = v12?.ancestorsTracker[id];
+    return {
+      id,
+      name: mon?.name ?? id,
+      suppressedCount: rec?.suppressedCount ?? 0,
+      revivalObservedCount: rec?.revivalObservedCount ?? 0,
+      permanentlyTerminated: Boolean(rec?.permanentlyTerminated),
+      verifiedVictoryRecorded: verifiedAncestorSet.has(id),
+    };
+  });
+
+  const verifiedSageSet = new Set(verified?.verifiedSageMarks ?? []);
+  const sageMarks = VOLUME12_SAGE_MARK_EVIDENCE_SPECS.map((sp) => ({
+    label: sp.label,
+    obtained: verifiedSageSet.has(sp.label),
+  }));
+
+  const anlan = verified?.verifiedAnlanState ?? {
+    xiandiDefeated: Boolean(v12?.anlanState?.xiandiDefeated),
+    jidaoDefeated: Boolean(v12?.anlanState?.jidaoDefeated),
+    darkMarkObtained: Boolean(v12?.anlanState?.darkMarkObtained),
+    altarProtectorCleared: Boolean(v12?.anlanState?.altarProtectorCleared),
+  };
+
+  const activeMonId =
+    state.activity?.type === 'combat' ? (state.combat?.activeMonsterId ?? state.activity.monsterId) : null;
+  const activeMon = activeMonId ? VOLUME12_MONSTERS[activeMonId] : undefined;
+  const bossPhase = state.combat?.bossPhaseState;
+  const mechFactor = activeMon ? evaluateV12CombatMechFactor(state, activeMon) : null;
+  const atten = activeMon ? evaluateV12AncestorCounterAttenuation(state, activeMon) : null;
+
+  const writeAccess = checkGlobalSaveWriteAccess(state, getDeterministicStateNow(state), '第十二卷终局');
+  const endingReached = normalizeV12EndingType(v12?.endingReached);
+  const endingLabel =
+    endingReached === 'none' ? '尚未决议' : (VOLUME12_ENDING_RULES[endingReached]?.label ?? '尚未决议');
+  const isIrreversible = isV12EndingIrreversible(endingReached);
+
+  return {
+    ancestors,
+    suppressedAncestorCount: ancestors.filter((a) => a.verifiedVictoryRecorded || a.suppressedCount > 0).length,
+    terminatedAncestorCount: ancestors.filter((a) => a.permanentlyTerminated).length,
+    tenFiendsDefeatedCount: verified?.verifiedTenFiends.length ?? 0,
+    tenFiendsTotal: VOLUME12_TEN_FIEND_IDS.length,
+    anlanStatus: {
+      xiandiDefeated: Boolean(anlan.xiandiDefeated),
+      jidaoDefeated: Boolean(anlan.jidaoDefeated),
+      darkMarkObtained: Boolean(anlan.darkMarkObtained),
+      altarProtectorCleared: Boolean(anlan.altarProtectorCleared),
+    },
+    sageMarks,
+    activeBossCombat: {
+      inCombat: Boolean(activeMon),
+      monsterId: activeMon?.id ?? null,
+      monsterName: activeMon?.name ?? null,
+      phaseIndex: bossPhase ? bossPhase.currentPhaseIndex + 1 : null,
+      phaseLabel: bossPhase?.lastPhaseBanner ?? null,
+      shieldHp: bossPhase?.shieldHp ?? 0,
+      shieldMaxHp: bossPhase?.shieldMaxHp ?? 0,
+      mechFactor,
+      ancestorAttenuationActive: Boolean(atten && atten.dmgReductionMult < 1),
+    },
+    endingStatus: {
+      endingReached,
+      endingLabel,
+      endingLocked: Boolean(v12?.endingLocked),
+      isTerminalReadOnly: !writeAccess.allowed,
+      readOnlyReason: writeAccess.reason,
+      isIrreversible,
+    },
+    shatterReadiness: evaluateV12ShatterOriginReadiness(state),
+    copperCoffinStatus: checkV12CopperCoffinLordUnlock(state),
+  };
+}
+
