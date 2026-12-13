@@ -38,11 +38,16 @@ import {
   settleV12GatherResonanceBonus,
   syncVolume12Progress,
 } from './systems/volume12System';
-import { testPrepareV12AuthorityEvidenceUpTo } from './testHelpers/v12TestHelpers';
+import {
+  installTestWallClock,
+  testPrepareV12AuthorityEvidenceUpTo,
+  TestWallClockController,
+} from './testHelpers/v12TestHelpers';
 import { GameState, GatheringAction, V12GatherCompletionCredential } from './types';
 
 const TEST_NOW = 1_701_000_000_000;
 const originalLocalStorageDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+let activeTestWallClock: TestWallClockController | null = null;
 
 function installMockLocalStorage(): void {
   const store = new Map<string, string>();
@@ -68,6 +73,8 @@ function installMockLocalStorage(): void {
 }
 
 afterEach(() => {
+  activeTestWallClock?.restore();
+  activeTestWallClock = null;
   if (originalLocalStorageDescriptor) {
     Object.defineProperty(globalThis, 'localStorage', originalLocalStorageDescriptor);
   } else {
@@ -107,6 +114,7 @@ describe('Stage XII-BATCH4-D-D-FIX-03｜可信采集签发与离线结算水位�
   const officialAction = VOLUME12_GATHERING_ACTIONS[6]; // gather_v12_core_black_gold (xii_m18)
 
   it('FIX03-A: 可信签发边界（移除公开铸造入口、拒绝伪造上下文/activity/参数、主副产原子绑定与全权限约束）', () => {
+    activeTestWallClock = installTestWallClock(TEST_NOW + 3_000);
     const state = createPreparedV12GatherState('FIX03-A', officialAction);
 
     // 1. volume12System 不得对外导出公开凭证签发器、上下文 wrapper 或高权限采集执行器
@@ -146,6 +154,7 @@ describe('Stage XII-BATCH4-D-D-FIX-03｜可信采集签发与离线结算水位�
     assert.equal(state.volume12!.v12GatherResonanceProgress, 0);
 
     // 3. 伪造 state/activity（progressSec=0 或 actionId/skillId 不匹配）不能通过 advanceGame 生成凭证
+    activeTestWallClock.setNow(TEST_NOW + 3_100);
     assert.equal(
       advanceGame(state, 0.1, { now: TEST_NOW + 3_100, rng: () => 0.5 }).gathered,
       false
@@ -160,6 +169,7 @@ describe('Stage XII-BATCH4-D-D-FIX-03｜可信采集签发与离线结算水位�
       skillId: 'fishing',
       progressSec: 999,
     };
+    activeTestWallClock.setNow(TEST_NOW + 3_200);
     assert.equal(
       advanceGame(mismatchedActivity, 0.5, { now: TEST_NOW + 3_200 }).gathered,
       false
@@ -181,6 +191,7 @@ describe('Stage XII-BATCH4-D-D-FIX-03｜可信采集签发与离线结算水位�
     let t = TEST_NOW + 4_500;
     let onlineGathers = 0;
     while (onlineGathers < 5) {
+      activeTestWallClock.setNow(t);
       const ev = advanceGame(state, 0.5, { now: t, rng: () => 0.99 });
       t += 500;
       if (ev.gathered) onlineGathers += 1;
@@ -313,7 +324,9 @@ describe('Stage XII-BATCH4-D-D-FIX-03｜可信采集签发与离线结算水位�
     assert.equal(startGatheringActivity(sPar, officialAction.id, TEST_NOW + 5_000).ok, true);
     let tickNow = TEST_NOW + 6_000;
     let g3 = 0;
+    activeTestWallClock = installTestWallClock(tickNow);
     while (g3 < 3) {
+      activeTestWallClock.setNow(tickNow);
       const ev = advanceGame(sPar, 0.5, { now: tickNow, rng: () => 0.99 });
       tickNow += 500;
       if (ev.gathered) g3 += 1;
@@ -516,7 +529,9 @@ describe('Stage XII-BATCH4-D-D-FIX-03｜可信采集签发与离线结算水位�
     // 在线推进使主产物 +1 刚好到达 MAX_SAFE_INTEGER，但此时 progress=4+1=5 触发 +1 副产将溢出 -> 整笔回滚！
     let tStep = TEST_NOW + 11_000;
     let prevProgress = 0;
+    activeTestWallClock = installTestWallClock(tStep);
     for (let i = 0; i < 40; i += 1) {
+      activeTestWallClock.setNow(tStep);
       advanceGame(atomicState, 0.5, { now: tStep, rng: () => 0.0 });
       tStep += 500;
       prevProgress = atomicState.activity.type === 'gathering' ? atomicState.activity.progressSec : 0;

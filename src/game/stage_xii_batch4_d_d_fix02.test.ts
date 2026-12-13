@@ -29,11 +29,16 @@ import {
   settleV12GatherResonanceBonus,
   syncVolume12Progress,
 } from './systems/volume12System';
-import { testPrepareV12AuthorityEvidenceUpTo } from './testHelpers/v12TestHelpers';
+import {
+  installTestWallClock,
+  testPrepareV12AuthorityEvidenceUpTo,
+  TestWallClockController,
+} from './testHelpers/v12TestHelpers';
 import { GameState, GatheringAction, V12GatherCompletionCredential } from './types';
 
 const TEST_NOW = 1_700_800_000_000;
 const originalLocalStorageDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+let activeTestWallClock: TestWallClockController | null = null;
 
 function installMockLocalStorage(): void {
   const store = new Map<string, string>();
@@ -59,6 +64,8 @@ function installMockLocalStorage(): void {
 }
 
 afterEach(() => {
+  activeTestWallClock?.restore();
+  activeTestWallClock = null;
   if (originalLocalStorageDescriptor) {
     Object.defineProperty(globalThis, 'localStorage', originalLocalStorageDescriptor);
   } else {
@@ -151,7 +158,9 @@ describe('Stage XII-BATCH4-D-D-FIX-02｜采集副产完成凭证与数量边界�
     assert.equal(startGatheringActivity(state, officialAction.id).ok, true);
     let t = TEST_NOW + 10_000;
     let gathered = 0;
+    activeTestWallClock = installTestWallClock(t);
     while (gathered < 5) {
+      activeTestWallClock.setNow(t);
       const ev = advanceGame(state, 0.5, { now: t, rng: () => 0.99 });
       t += 500;
       if (ev.gathered) gathered += 1;

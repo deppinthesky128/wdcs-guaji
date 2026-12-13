@@ -42,11 +42,16 @@ import {
   syncVolume12Progress,
   useV12PurificationPill,
 } from './systems/volume12System';
-import { testPrepareV12AuthorityEvidenceUpTo } from './testHelpers/v12TestHelpers';
+import {
+  installTestWallClock,
+  testPrepareV12AuthorityEvidenceUpTo,
+  TestWallClockController,
+} from './testHelpers/v12TestHelpers';
 import { GameState, GatheringAction, InventoryItem, Volume12AuthorityLevel } from './types';
 
 const TEST_NOW = 1_700_800_000_000;
 const originalLocalStorageDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+let activeTestWallClock: TestWallClockController | null = null;
 
 function installMockLocalStorage(): void {
   const store = new Map<string, string>();
@@ -72,6 +77,8 @@ function installMockLocalStorage(): void {
 }
 
 afterEach(() => {
+  activeTestWallClock?.restore();
+  activeTestWallClock = null;
   if (originalLocalStorageDescriptor) {
     Object.defineProperty(globalThis, 'localStorage', originalLocalStorageDescriptor);
   } else {
@@ -514,7 +521,9 @@ describe('Stage XII-BATCH4-D-D-FIX-01 Regression & Verification Suite', () => {
     assert.equal(startGatheringActivity(state, officialAction.id, TEST_NOW + 2_600).ok, true);
     let gathered1 = 0;
     let tNow = TEST_NOW + 3_000;
+    activeTestWallClock = installTestWallClock(tNow);
     while (gathered1 < 5) {
+      activeTestWallClock.setNow(tNow);
       const ev = advanceGame(state, 0.5, { now: tNow, rng: () => 0.99 });
       tNow += 500;
       if (ev.gathered) gathered1 += 1;
@@ -637,6 +646,7 @@ describe('Stage XII-BATCH4-D-D-FIX-01 Regression & Verification Suite', () => {
     let gathered = 0;
     let t = TEST_NOW + 10_000;
     while (gathered < 2) {
+      activeTestWallClock.setNow(t);
       const ev = advanceGame(state, 0.5, { now: t, rng: () => 0.99 });
       t += 500;
       if (ev.gathered) gathered += 1;

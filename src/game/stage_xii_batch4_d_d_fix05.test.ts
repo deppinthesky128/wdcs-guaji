@@ -39,11 +39,16 @@ import {
   triggerAltarFinalBattle,
   V12_WINDOW_MAX_CREDIBLE_CLOCK_MS,
 } from './systems/volume12System';
-import { testPrepareV12AuthorityEvidenceUpTo } from './testHelpers/v12TestHelpers';
+import {
+  installTestWallClock,
+  testPrepareV12AuthorityEvidenceUpTo,
+  TestWallClockController,
+} from './testHelpers/v12TestHelpers';
 import { GameState, GatheringAction, V12GatherCompletionCredential } from './types';
 
 const TEST_NOW = 1_703_000_000_000;
 const originalLocalStorageDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+let activeTestWallClock: TestWallClockController | null = null;
 
 function installMockLocalStorage(): void {
   const store = new Map<string, string>();
@@ -69,6 +74,8 @@ function installMockLocalStorage(): void {
 }
 
 afterEach(() => {
+  activeTestWallClock?.restore();
+  activeTestWallClock = null;
   if (originalLocalStorageDescriptor) {
     Object.defineProperty(globalThis, 'localStorage', originalLocalStorageDescriptor);
   } else {
@@ -111,6 +118,7 @@ describe('Stage XII-BATCH4-D-D-FIX-05｜模拟时间模式与在线采集权限�
     // 1. 已有时间水位线 T0：连续 25 次调用 simulated + 10x + dt=0.5 -> 0 完成、0 主产物、0 副产、水位线不变
     const stateSeeded = createPreparedV12GatherState('FIX05-A-Seeded', officialAction);
     assert.equal(startGatheringActivity(stateSeeded, officialAction.id, TEST_NOW + 3_000).ok, true);
+    activeTestWallClock = installTestWallClock(TEST_NOW + 3_400);
     const coldSeedEv = advanceGame(stateSeeded, 0.1, {
       now: TEST_NOW + 3_400,
       speedMultiplier: 1,
@@ -122,6 +130,7 @@ describe('Stage XII-BATCH4-D-D-FIX-05｜模拟时间模式与在线采集权限�
     assert.equal(stateSeeded.activity.type === 'gathering' ? stateSeeded.activity.progressSec : -1, 0);
 
     const T0 = TEST_NOW + 3_500;
+    activeTestWallClock.setNow(T0);
     const initEv = advanceGame(stateSeeded, 0.1, {
       now: T0,
       speedMultiplier: 1,
@@ -207,6 +216,7 @@ describe('Stage XII-BATCH4-D-D-FIX-05｜模拟时间模式与在线采集权限�
     assert.equal(startGatheringActivity(state, officialAction.id, TEST_NOW + 3_000).ok, true);
 
     let t = TEST_NOW + 4_000;
+    activeTestWallClock = installTestWallClock(t);
     advanceGame(state, 0.2, { now: t, speedMultiplier: 1, rng: () => 0.99 });
     assert.equal(state.volume12!.v12GatherOnlineLastTickAt, t);
     const qtySnap1 = getItemCount(state, officialAction.outputItemId);
@@ -253,6 +263,7 @@ describe('Stage XII-BATCH4-D-D-FIX-05｜模拟时间模式与在线采集权限�
 
     // 3. 极大时间差 (+86400s) 搭配巨大 dt=1000 与 simulated，仍受单帧真实步长 0.5s * speedMultiplier 封顶
     const jumpState = parseSaveJson(serializeGameStateToJson(state), t + 100)!;
+    activeTestWallClock.setNow(t + 86_400_000);
     advanceGame(jumpState, 1000, {
       now: t + 86_400_000,
       speedMultiplier: 1,
@@ -317,7 +328,9 @@ describe('Stage XII-BATCH4-D-D-FIX-05｜模拟时间模式与在线采集权限�
     assert.equal(startGatheringActivity(gState, officialAction.id, TEST_NOW + 3_000).ok, true);
     let nowCursor = TEST_NOW + 4_000;
     let count3 = 0;
+    activeTestWallClock = installTestWallClock(nowCursor);
     while (count3 < 3) {
+      activeTestWallClock.setNow(nowCursor);
       const ev = advanceGame(gState, 0.5, { now: nowCursor, rng: () => 0.99 });
       nowCursor += 500;
       if (ev.gathered) count3 += 1;

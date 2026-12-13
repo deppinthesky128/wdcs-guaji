@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { describe, it } from 'node:test';
+import { afterEach, describe, it } from 'node:test';
 import React from 'react';
 import { SkillsCraftingView } from '../components/SkillsCraftingView';
 import { CRAFTING_RECIPES, GATHERING_ACTIONS } from './data/skills';
@@ -31,8 +31,18 @@ import {
   getV12ActiveCorruptionResistance,
   syncVolume12Progress,
 } from './systems/volume12System';
-import { testPrepareV12AuthorityEvidenceUpTo } from './testHelpers/v12TestHelpers';
+import {
+  installTestWallClock,
+  testPrepareV12AuthorityEvidenceUpTo,
+  TestWallClockController,
+} from './testHelpers/v12TestHelpers';
 import { GameState, Volume12AuthorityLevel } from './types';
+
+let activeTestWallClock: TestWallClockController | null = null;
+afterEach(() => {
+  activeTestWallClock?.restore();
+  activeTestWallClock = null;
+});
 
 interface RenderedButtonInfo {
   text: string;
@@ -281,8 +291,11 @@ describe('Stage XII-BATCH4-A｜V12 配方解锁、采集权能对称与抗蚀功
     state.unlockedMaps.push('xii_m18_myriad_emperor_bastion');
     assert.equal(startGatheringActivity(state, 'gather_v12_core_black_gold', W0 + 340_000).ok, true);
     let gathered = false;
+    activeTestWallClock = installTestWallClock(W0 + 340_000);
     for (let step = 1; step <= 20 && !gathered; step++) {
-      const ev = advanceGame(state, 1, { now: W0 + 340_000 + step * 1000, rng: () => 0.5 });
+      const stepNow = W0 + 340_000 + step * 1000;
+      activeTestWallClock.setNow(stepNow);
+      const ev = advanceGame(state, 1, { now: stepNow, rng: () => 0.5 });
       if (ev.gathered) gathered = true;
     }
     assert.equal(gathered, true);

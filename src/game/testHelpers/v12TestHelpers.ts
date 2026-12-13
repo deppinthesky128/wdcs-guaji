@@ -581,4 +581,40 @@ export function testPrepareV12AuthorityEvidenceUpTo(
   void syncVolume12Progress;
 }
 
+const REAL_DATE_NOW = Date.now;
+const ORIGINAL_DATE_NOW_DESCRIPTOR = Object.getOwnPropertyDescriptor(Date, 'now');
+
+export interface TestWallClockController {
+  getNow(): number;
+  setNow(nextNowMs: number): number;
+  advance(deltaMs: number): number;
+  restore(): void;
+}
+
+export function installTestWallClock(initialNowMs = REAL_DATE_NOW()): TestWallClockController {
+  let currentNowMs = initialNowMs;
+  Object.defineProperty(Date, 'now', {
+    configurable: true,
+    writable: true,
+    value: () => currentNowMs,
+  });
+  return {
+    getNow: () => currentNowMs,
+    setNow: (nextNowMs: number) => {
+      currentNowMs = nextNowMs;
+      return currentNowMs;
+    },
+    advance: (deltaMs: number) => {
+      currentNowMs += deltaMs;
+      return currentNowMs;
+    },
+    restore: () => {
+      if (ORIGINAL_DATE_NOW_DESCRIPTOR) {
+        Object.defineProperty(Date, 'now', ORIGINAL_DATE_NOW_DESCRIPTOR);
+      } else {
+        Date.now = REAL_DATE_NOW;
+      }
+    },
+  };
+}
 

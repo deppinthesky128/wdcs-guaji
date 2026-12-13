@@ -31,11 +31,16 @@ import {
   triggerAltarFinalBattle,
   V12_WINDOW_MAX_CREDIBLE_CLOCK_MS,
 } from './systems/volume12System';
-import { testPrepareV12AuthorityEvidenceUpTo } from './testHelpers/v12TestHelpers';
+import {
+  installTestWallClock,
+  testPrepareV12AuthorityEvidenceUpTo,
+  TestWallClockController,
+} from './testHelpers/v12TestHelpers';
 import { GameState, GatheringAction } from './types';
 
 const TEST_NOW = 1_701_100_000_000;
 const originalLocalStorageDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+let activeTestWallClock: TestWallClockController | null = null;
 
 function installMockLocalStorage(): void {
   const store = new Map<string, string>();
@@ -61,6 +66,8 @@ function installMockLocalStorage(): void {
 }
 
 afterEach(() => {
+  activeTestWallClock?.restore();
+  activeTestWallClock = null;
   if (originalLocalStorageDescriptor) {
     Object.defineProperty(globalThis, 'localStorage', originalLocalStorageDescriptor);
   } else {
@@ -106,6 +113,7 @@ describe('Stage XII-BATCH4-D-D-FIX-06｜冷启动采集预算与旧存档重放�
   it('FIX06-A: 无水位线冷启动严格零预算（仅建立可信基准，不推进采集/不完成/不签发共鸣凭证）', () => {
     const state = createNoWatermarkV12GatherState('FIX06-A', officialAction);
     const coldNow = TEST_NOW + 10_000;
+    activeTestWallClock = installTestWallClock(coldNow);
 
     const ev = advanceGame(state, 0.5, {
       now: coldNow,
@@ -126,6 +134,7 @@ describe('Stage XII-BATCH4-D-D-FIX-06｜冷启动采集预算与旧存档重放�
 
     // 紧接着同时间戳重放或时间回退同样零收益
     for (const replayNow of [coldNow, coldNow - 1, coldNow - 50_000]) {
+      activeTestWallClock.setNow(replayNow);
       const evReplay = advanceGame(state, 0.5, {
         now: replayNow,
         speedMultiplier: 10,
@@ -149,6 +158,7 @@ describe('Stage XII-BATCH4-D-D-FIX-06｜冷启动采集预算与旧存档重放�
     // 1. 同一无水位线原始 JSON 快照重复恢复 20 次
     const rawJsonSnapshot = serializeGameStateToJson(baseState);
     const attackNow = TEST_NOW + 50_000;
+    activeTestWallClock = installTestWallClock(attackNow);
     for (let i = 0; i < 20; i += 1) {
       const restored = parseSaveJson(rawJsonSnapshot, attackNow);
       assert.ok(restored !== null);
@@ -156,7 +166,7 @@ describe('Stage XII-BATCH4-D-D-FIX-06｜冷启动采集预算与旧存档重放�
       assert.equal(restored!.volume12!.v12GatherOnlineLastTickAt ?? 0, 0);
       assert.equal(restored!.volume12!.v12GatherResonanceLastSettledAt ?? 0, 0);
 
-      // 即使跨恢复传递不同 now 或相同 now + simulated + 10x，每次首帧冷启动都必须严格 0 收益
+      // 即使跨恢复传递不同 now 或相同 now + simulated + 10x，每次首帧冷启动都必须严格 0 收益，且水位线只取可信墙钟 attackNow
       const callNow = i % 2 === 0 ? attackNow : attackNow + i * 5_000;
       const ev = advanceGame(restored!, 0.5, {
         now: callNow,
@@ -170,7 +180,7 @@ describe('Stage XII-BATCH4-D-D-FIX-06｜冷启动采集预算与旧存档重放�
       assert.equal(getItemCount(restored!, officialAction.outputItemId), 0);
       assert.equal(restored!.volume12!.v12GatherResonanceProgress, 0);
       assert.equal(restored!.volume12!.v12GatherResonanceNextSeq, 0);
-      assert.equal(restored!.volume12!.v12GatherOnlineLastTickAt, callNow);
+      assert.equal(restored!.volume12!.v12GatherOnlineLastTickAt, attackNow);
     }
 
     // 2. 同一 WDCS1 原始密文重复导入 20 次
@@ -206,6 +216,7 @@ describe('Stage XII-BATCH4-D-D-FIX-06｜冷启动采集预算与旧存档重放�
     // 1. 初始化基准后推进墙钟时间可正常完成采集与共鸣计数
     const state = createNoWatermarkV12GatherState('FIX06-C-Normal', officialAction);
     const t0 = TEST_NOW + 10_000;
+    activeTestWallClock = installTestWallClock(t0);
     const initEv = advanceGame(state, 0.5, { now: t0, speedMultiplier: 1, rng: () => 0.99 });
     assert.equal(initEv.gathered, false);
     assert.equal(state.volume12!.v12GatherOnlineLastTickAt, t0);
@@ -214,6 +225,7 @@ describe('Stage XII-BATCH4-D-D-FIX-06｜冷启动采集预算与旧存档重放�
     let cursor = t0 + 500;
     let completions = 0;
     while (completions < 5) {
+      activeTestWallClock.setNow(cursor);
       const ev = advanceGame(state, 0.5, { now: cursor, speedMultiplier: 1, rng: () => 0.99 });
       cursor += 500;
       if (ev.gathered) completions += 1;
@@ -230,6 +242,7 @@ describe('Stage XII-BATCH4-D-D-FIX-06｜冷启动采集预算与旧存档重放�
     const sMix = parseSaveJson(serializeGameStateToJson(baseMode), TEST_NOW + 5_000)!;
     for (let i = 0; i < 10; i += 1) {
       const tickTs = TEST_NOW + 10_000 + i * 500;
+      activeTestWallClock.setNow(tickTs);
       advanceGame(sWall, 0.5, { now: tickTs, timeMode: 'wall_clock', speedMultiplier: 2, rng: () => 0.99 });
       advanceGame(sMix, 0.5, {
         now: tickTs,
@@ -245,6 +258,7 @@ describe('Stage XII-BATCH4-D-D-FIX-06｜冷启动采集预算与旧存档重放�
     assert.equal(sMix.volume12!.v12GatherOnlineLastTickAt, sWall.volume12!.v12GatherOnlineLastTickAt);
 
     // 3. 异常水位线（负值/NaN/超过上限）退化为冷启动零预算，未来水位线(> now)与未来时钟(> MAX)均 fail-closed
+    activeTestWallClock.setNow(TEST_NOW + 12_000);
     for (const badFloor of [-100, Number.NaN, V12_WINDOW_MAX_CREDIBLE_CLOCK_MS + 100, 9e15]) {
       const badState = createNoWatermarkV12GatherState('FIX06-C-BadFloor', officialAction);
       (badState.volume12 as unknown as Record<string, unknown>).v12GatherOnlineLastTickAt = badFloor;
@@ -262,6 +276,7 @@ describe('Stage XII-BATCH4-D-D-FIX-06｜冷启动采集预算与旧存档重放�
     }
 
     // 合法未来水位线 (now < watermark <= MAX) 拦截为 0 预算且不回退水位线
+    activeTestWallClock.setNow(TEST_NOW + 20_000);
     const aheadFloorState = createNoWatermarkV12GatherState('FIX06-C-AheadFloor', officialAction);
     aheadFloorState.volume12!.v12GatherOnlineLastTickAt = TEST_NOW + 60_000;
     const evAhead = advanceGame(aheadFloorState, 0.5, {
@@ -286,6 +301,7 @@ describe('Stage XII-BATCH4-D-D-FIX-06｜冷启动采集预算与旧存档重放�
     assert.equal(futureCallState.statsTracker.totalGathered, 0);
 
     // 存在有效 offlineMeta.lastSettledAt / v12GatherResonanceLastSettledAt 时不视为冷启动并按差值正常限流
+    activeTestWallClock.setNow(TEST_NOW + 10_200);
     const offFloorState = createNoWatermarkV12GatherState('FIX06-C-OffFloor', officialAction);
     offFloorState.offlineMeta.lastSettledAt = TEST_NOW + 10_000;
     const evOffFloor = advanceGame(offFloorState, 0.5, {
@@ -319,12 +335,14 @@ describe('Stage XII-BATCH4-D-D-FIX-06｜冷启动采集预算与旧存档重放�
     contState.skills[officialAction.skillId] = { xp: 0, level: officialAction.reqLevel };
     contState.mastery[officialAction.id] = { xp: 0, level: 1 };
     let cursor = TEST_NOW + 10_000;
+    activeTestWallClock = installTestWallClock(cursor);
     // 冷启动建基 + 推进至 3 次在线完成
     advanceGame(contState, 0.5, { now: cursor, rng: () => 0.99 });
     assert.equal(contState.statsTracker.totalGathered, 0);
     let onlineGathers = 0;
     while (onlineGathers < 3) {
       cursor += 500;
+      activeTestWallClock.setNow(cursor);
       const ev = advanceGame(contState, 0.5, { now: cursor, rng: () => 0.99 });
       if (ev.gathered) onlineGathers += 1;
     }

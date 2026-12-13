@@ -279,8 +279,16 @@ export function stopActivity(state: GameState, now?: number): void {
 
 export const GAME_SPEED_OPTIONS = [1, 2, 5, 10] as const;
 
+function readTrustedV12OnlineWallClockNowMs(): number {
+  const rawNow = Date.now();
+  if (!isValidNowTimestamp(rawNow) || rawNow > V12_WINDOW_MAX_CREDIBLE_CLOCK_MS) {
+    return 0;
+  }
+  return Math.floor(rawNow);
+}
+
 interface TrustedV12OnlineGatherContext {
-  readonly now: number;
+  readonly trustedWallNowMs: number;
   readonly totalBudgetSec: number;
   remainingBudgetSec: number;
   consumedBudgetSec: number;
@@ -302,8 +310,7 @@ const issuedOnlineV12GatherCredentials = new WeakMap<
 
 function commitOnlineV12GatherPlanAtomic(
   state: GameState,
-  action: GatheringAction,
-  now: number
+  action: GatheringAction
 ): {
   ok: boolean;
   triggered: boolean;
@@ -326,7 +333,8 @@ function commitOnlineV12GatherPlanAtomic(
   const ctx = advanceGameOnlineGatherContextByState.get(state);
   if (
     !ctx ||
-    ctx.now !== now ||
+    !isValidNowTimestamp(ctx.trustedWallNowMs) ||
+    ctx.trustedWallNowMs > V12_WINDOW_MAX_CREDIBLE_CLOCK_MS ||
     !Number.isFinite(ctx.gatherFloorMs) ||
     ctx.gatherFloorMs <= 0 ||
     !Number.isFinite(ctx.totalBudgetSec) ||
@@ -336,12 +344,13 @@ function commitOnlineV12GatherPlanAtomic(
   ) {
     return noop;
   }
+  const trustedNow = ctx.trustedWallNowMs;
   const plan = prepareV12GatherResonancePlan(state, action, {
     source: 'online',
     verifiedCompletions: 1,
     offlineBatchId: null,
     batchEndAt: null,
-    now,
+    now: trustedNow,
   });
   if (!plan) {
     return noop;
@@ -373,7 +382,7 @@ function commitOnlineV12GatherPlanAtomic(
     reg.plan.credentialId !== credential.credentialId ||
     state.saveId?.trim() !== reg.plan.saveId ||
     (typeof state.version === 'number' ? state.version : 0) !== reg.plan.saveVersion ||
-    !validateV12GatherSettlePermissions(state, action, now).ok
+    !validateV12GatherSettlePermissions(state, action, trustedNow).ok
   ) {
     return noop;
   }
@@ -520,7 +529,22 @@ function executeOnlineGatheringStepInternal(
 
   const isV12Official = isOfficialV12GatheringAction(action);
   const authCtx = isV12Official ? advanceGameOnlineGatherContextByState.get(state) : undefined;
-  if (isV12Official && (!authCtx || authCtx.now !== options.now)) {
+  if (isV12Official && !authCtx) {
+    return {
+      valid: false,
+      completed: false,
+      finalQty: 0,
+      isDouble: false,
+      resonanceBonus: emptyResonance,
+    };
+  }
+  if (
+    isV12Official &&
+    authCtx &&
+    isValidNowTimestamp(authCtx.trustedWallNowMs) &&
+    authCtx.trustedWallNowMs <= V12_WINDOW_MAX_CREDIBLE_CLOCK_MS &&
+    !checkGlobalSaveWriteAccess(state, authCtx.trustedWallNowMs, '在线采集结算').allowed
+  ) {
     return {
       valid: false,
       completed: false,
@@ -561,7 +585,7 @@ function executeOnlineGatheringStepInternal(
       );
       state.volume12.v12GatherOnlineLastTickAt = Math.max(
         prevGatherAt,
-        Math.floor(options.now)
+        authCtx.trustedWallNowMs
       );
     }
   }
@@ -664,8 +688,9 @@ function executeOnlineGatheringStepInternal(
   }
 
   let resonanceBonus = emptyResonance;
-  if (validateV12GatherSettlePermissions(state, action, options.now).ok) {
-    const res = commitOnlineV12GatherPlanAtomic(state, action, options.now);
+  const settleCheckNow = authCtx ? authCtx.trustedWallNowMs : options.now;
+  if (validateV12GatherSettlePermissions(state, action, settleCheckNow).ok) {
+    const res = commitOnlineV12GatherPlanAtomic(state, action);
     if (!res.ok) {
       rollbackFullCycle();
       return {
@@ -754,47 +779,63 @@ export function advanceGame(
   }
 
   // Independent authoritative V12 online gathering budget:
-  // ALWAYS derived strictly from wall-clock elapsed delta & persisted watermarks;
-  // caller timeMode ('simulated' | 'wall_clock') NEVER grants extra V12 gathering budget.
-  // Cold start without any valid watermark gets strict 0 budget and only establishes initial baseline.
-  let trustedV12GatherBudgetSec = 0;
-  const prevGatherOnlineAt = sanitizeV12GatherOnlineLastTickAt(
-    state.volume12?.v12GatherOnlineLastTickAt
-  );
-  const settledAtFloor = sanitizeV12GatherResonanceLastSettledAt(
-    state.volume12?.v12GatherResonanceLastSettledAt
-  );
-  const prevOfflineMetaAt =
-    typeof state.offlineMeta?.lastSettledAt === 'number' &&
-    Number.isFinite(state.offlineMeta.lastSettledAt) &&
-    state.offlineMeta.lastSettledAt > 0 &&
-    state.offlineMeta.lastSettledAt <= V12_WINDOW_MAX_CREDIBLE_CLOCK_MS
-      ? Math.floor(state.offlineMeta.lastSettledAt)
-      : 0;
-  const gatherFloor = Math.max(prevGatherOnlineAt, settledAtFloor, prevOfflineMetaAt);
-  if (gatherFloor <= 0) {
-    trustedV12GatherBudgetSec = 0;
-    if (state.volume12) {
-      state.volume12.v12GatherOnlineLastTickAt = Math.floor(options.now);
-    }
-  } else if (options.now <= gatherFloor) {
-    trustedV12GatherBudgetSec = 0;
-  } else {
-    trustedV12GatherBudgetSec = Math.min(
-      remaining,
-      ((options.now - gatherFloor) / 1000) * safeSpeed
+  // ALWAYS derived strictly from engine-internal trusted wall clock (Date.now())
+  // & persisted watermarks; caller options.now / timeMode NEVER affect V12 gathering budget.
+  // Only invoked when the current activity is an official V12 gathering action so
+  // non-gathering deterministic simulation systems never touch Date.now().
+  const gatherAct = state.activity?.type === 'gathering' ? state.activity : null;
+  const activeGatherAction = gatherAct
+    ? GATHERING_ACTIONS.find(
+        (a) => a.id === gatherAct.actionId && a.skillId === gatherAct.skillId
+      )
+    : undefined;
+  const isV12OfficialGatheringActive = isOfficialV12GatheringAction(activeGatherAction);
+
+  if (isV12OfficialGatheringActive) {
+    const trustedV12GatherWallNowMs = readTrustedV12OnlineWallClockNowMs();
+    let trustedV12GatherBudgetSec = 0;
+    const prevGatherOnlineAt = sanitizeV12GatherOnlineLastTickAt(
+      state.volume12?.v12GatherOnlineLastTickAt
     );
+    const settledAtFloor = sanitizeV12GatherResonanceLastSettledAt(
+      state.volume12?.v12GatherResonanceLastSettledAt
+    );
+    const prevOfflineMetaAt =
+      typeof state.offlineMeta?.lastSettledAt === 'number' &&
+      Number.isFinite(state.offlineMeta.lastSettledAt) &&
+      state.offlineMeta.lastSettledAt > 0 &&
+      state.offlineMeta.lastSettledAt <= V12_WINDOW_MAX_CREDIBLE_CLOCK_MS
+        ? Math.floor(state.offlineMeta.lastSettledAt)
+        : 0;
+    const gatherFloor = Math.max(prevGatherOnlineAt, settledAtFloor, prevOfflineMetaAt);
+    if (trustedV12GatherWallNowMs <= 0) {
+      trustedV12GatherBudgetSec = 0;
+    } else if (gatherFloor <= 0) {
+      trustedV12GatherBudgetSec = 0;
+      if (state.volume12) {
+        state.volume12.v12GatherOnlineLastTickAt = trustedV12GatherWallNowMs;
+      }
+    } else if (trustedV12GatherWallNowMs <= gatherFloor) {
+      trustedV12GatherBudgetSec = 0;
+    } else {
+      trustedV12GatherBudgetSec = Math.min(
+        remaining,
+        ((trustedV12GatherWallNowMs - gatherFloor) / 1000) * safeSpeed
+      );
+    }
+
+    advanceGameOnlineGatherContextByState.set(state, {
+      trustedWallNowMs: trustedV12GatherWallNowMs,
+      totalBudgetSec: trustedV12GatherBudgetSec,
+      remainingBudgetSec: trustedV12GatherBudgetSec,
+      consumedBudgetSec: 0,
+      gatherFloorMs: gatherFloor,
+    });
+  } else {
+    advanceGameOnlineGatherContextByState.delete(state);
   }
 
   const agg: TickEvents = makeIdleTickEvents(state, false);
-
-  advanceGameOnlineGatherContextByState.set(state, {
-    now: options.now,
-    totalBudgetSec: trustedV12GatherBudgetSec,
-    remainingBudgetSec: trustedV12GatherBudgetSec,
-    consumedBudgetSec: 0,
-    gatherFloorMs: gatherFloor,
-  });
   try {
     while (remaining > 0.0001) {
       const step = Math.min(remaining, maxStep);

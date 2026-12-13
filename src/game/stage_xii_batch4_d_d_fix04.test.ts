@@ -34,11 +34,16 @@ import {
   syncVolume12Progress,
   V12_WINDOW_MAX_CREDIBLE_CLOCK_MS,
 } from './systems/volume12System';
-import { testPrepareV12AuthorityEvidenceUpTo } from './testHelpers/v12TestHelpers';
+import {
+  installTestWallClock,
+  testPrepareV12AuthorityEvidenceUpTo,
+  TestWallClockController,
+} from './testHelpers/v12TestHelpers';
 import { GameState, GatheringAction, V12GatherCompletionCredential } from './types';
 
 const TEST_NOW = 1_702_000_000_000;
 const originalLocalStorageDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+let activeTestWallClock: TestWallClockController | null = null;
 
 function installMockLocalStorage(): void {
   const store = new Map<string, string>();
@@ -64,6 +69,8 @@ function installMockLocalStorage(): void {
 }
 
 afterEach(() => {
+  activeTestWallClock?.restore();
+  activeTestWallClock = null;
   if (originalLocalStorageDescriptor) {
     Object.defineProperty(globalThis, 'localStorage', originalLocalStorageDescriptor);
   } else {
@@ -169,11 +176,13 @@ describe('Stage XII-BATCH4-D-D-FIX-04｜在线与离线采集执行边界封闭'
 
     // 4. 先完成 FIX-06 冷启动基准建立，再通过 advanceGame 直接传入巨大 dt=1000 严格受限于 0.5s 上限（< 0.6s 最小周期 -> 0 次完成）
     const hugeDtState = parseSaveJson(serializeGameStateToJson(state), TEST_NOW + 3_200)!;
+    activeTestWallClock = installTestWallClock(TEST_NOW + 3_200);
     const coldInitEv = advanceGame(hugeDtState, 0.5, { now: TEST_NOW + 3_200, rng: () => 0.99 });
     assert.equal(coldInitEv.gathered, false);
     assert.equal(hugeDtState.volume12!.v12GatherOnlineLastTickAt, TEST_NOW + 3_200);
     assert.equal(hugeDtState.activity.type === 'gathering' ? hugeDtState.activity.progressSec : -1, 0);
 
+    activeTestWallClock.setNow(TEST_NOW + 3_700);
     const hugeEv = advanceGame(hugeDtState, 1000, { now: TEST_NOW + 3_700, rng: () => 0.99 });
     assert.equal(hugeEv.gathered, false);
     assert.equal(getItemCount(hugeDtState, officialAction.outputItemId), 0);
@@ -226,6 +235,7 @@ describe('Stage XII-BATCH4-D-D-FIX-04｜在线与离线采集执行边界封闭'
     let t = TEST_NOW + 5_000;
     let gathered = 0;
     while (gathered < 5) {
+      activeTestWallClock.setNow(t);
       const ev = advanceGame(state, 0.5, { now: t, rng: () => 0.99 });
       t += 500;
       if (ev.gathered) gathered += 1;
@@ -321,7 +331,9 @@ describe('Stage XII-BATCH4-D-D-FIX-04｜在线与离线采集执行边界封闭'
     assert.equal(startGatheringActivity(sParity, officialAction.id, TEST_NOW + 1_000).ok, true);
     let pNow = TEST_NOW + 2_000;
     let g3 = 0;
+    activeTestWallClock = installTestWallClock(pNow);
     while (g3 < 3) {
+      activeTestWallClock.setNow(pNow);
       const ev = advanceGame(sParity, 0.5, { now: pNow, rng: () => 0.99 });
       pNow += 500;
       if (ev.gathered) g3 += 1;

@@ -66,11 +66,16 @@ import {
   V12_CORRUPTION_OFFLINE_CAP,
   V12_CORRUPTION_RESIST_CAP,
 } from './systems/volume12System';
-import { testPrepareV12AuthorityEvidenceUpTo } from './testHelpers/v12TestHelpers';
+import {
+  installTestWallClock,
+  testPrepareV12AuthorityEvidenceUpTo,
+  TestWallClockController,
+} from './testHelpers/v12TestHelpers';
 import { EquipmentSlot, GameState, InventoryItem, Volume12AuthorityLevel } from './types';
 
 const TEST_NOW = 1_700_700_000_000;
 const originalLocalStorageDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+let activeTestWallClock: TestWallClockController | null = null;
 
 function installMockLocalStorage(): void {
   const store = new Map<string, string>();
@@ -96,6 +101,8 @@ function installMockLocalStorage(): void {
 }
 
 afterEach(() => {
+  activeTestWallClock?.restore();
+  activeTestWallClock = null;
   if (originalLocalStorageDescriptor) {
     Object.defineProperty(globalThis, 'localStorage', originalLocalStorageDescriptor);
   } else {
@@ -864,7 +871,9 @@ describe('Stage XII-BATCH4-D-D｜探索加速、统一环境乘区、战斗机�
     state.skills[action.skillId] = { xp: 0, level: action.reqLevel };
     let onlineCompletions = 0;
     let tickTs = TEST_NOW + 5_000;
+    activeTestWallClock = installTestWallClock(tickTs);
     while (onlineCompletions < 3) {
+      activeTestWallClock.setNow(tickTs);
       const ev = advanceGame(state, 0.5, { now: tickTs, rng: () => 0.99 });
       tickTs += 500;
       if (ev.gathered) onlineCompletions += 1;
@@ -927,6 +936,7 @@ describe('Stage XII-BATCH4-D-D｜探索加速、统一环境乘区、战斗机�
     let stepTs = TEST_NOW + 51_000;
     let cyc = 0;
     while (cyc < 4) {
+      activeTestWallClock.setNow(stepTs);
       const ev = advanceGame(ctrState, 0.5, { now: stepTs, rng: () => 0.99 });
       stepTs += 500;
       if (ev.gathered) {
@@ -939,6 +949,7 @@ describe('Stage XII-BATCH4-D-D｜探索加速、统一环境乘区、战斗机�
     );
     assert.equal(getItemCount(ctrState, action.outputItemId), itemBefore + 4 * expectedSingleOut);
     while (cyc < 5) {
+      activeTestWallClock.setNow(stepTs);
       const ev = advanceGame(ctrState, 0.5, { now: stepTs, rng: () => 0.99 });
       stepTs += 500;
       if (ev.gathered) cyc += 1;
