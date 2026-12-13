@@ -111,6 +111,16 @@ describe('Stage XII-BATCH4-D-D-FIX-05｜模拟时间模式与在线采集权限�
     // 1. 已有时间水位线 T0：连续 25 次调用 simulated + 10x + dt=0.5 -> 0 完成、0 主产物、0 副产、水位线不变
     const stateSeeded = createPreparedV12GatherState('FIX05-A-Seeded', officialAction);
     assert.equal(startGatheringActivity(stateSeeded, officialAction.id, TEST_NOW + 3_000).ok, true);
+    const coldSeedEv = advanceGame(stateSeeded, 0.1, {
+      now: TEST_NOW + 3_400,
+      speedMultiplier: 1,
+      timeMode: 'wall_clock',
+      rng: () => 0.99,
+    });
+    assert.equal(coldSeedEv.gathered, false);
+    assert.equal(stateSeeded.volume12!.v12GatherOnlineLastTickAt, TEST_NOW + 3_400);
+    assert.equal(stateSeeded.activity.type === 'gathering' ? stateSeeded.activity.progressSec : -1, 0);
+
     const T0 = TEST_NOW + 3_500;
     const initEv = advanceGame(stateSeeded, 0.1, {
       now: T0,

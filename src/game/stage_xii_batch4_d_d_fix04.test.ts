@@ -167,8 +167,13 @@ describe('Stage XII-BATCH4-D-D-FIX-04｜在线与离线采集执行边界封闭'
     assert.equal(directTickState.volume12!.v12GatherResonanceProgress, 0);
     assert.equal(directTickState.activity.type, 'idle');
 
-    // 4. 通过 advanceGame 直接传入巨大 dt=1000 严格受限于 0.5s 上限（< 0.6s 最小周期 -> 0 次完成）
-    const hugeDtState = parseSaveJson(serializeGameStateToJson(state), TEST_NOW + 3_700)!;
+    // 4. 先完成 FIX-06 冷启动基准建立，再通过 advanceGame 直接传入巨大 dt=1000 严格受限于 0.5s 上限（< 0.6s 最小周期 -> 0 次完成）
+    const hugeDtState = parseSaveJson(serializeGameStateToJson(state), TEST_NOW + 3_200)!;
+    const coldInitEv = advanceGame(hugeDtState, 0.5, { now: TEST_NOW + 3_200, rng: () => 0.99 });
+    assert.equal(coldInitEv.gathered, false);
+    assert.equal(hugeDtState.volume12!.v12GatherOnlineLastTickAt, TEST_NOW + 3_200);
+    assert.equal(hugeDtState.activity.type === 'gathering' ? hugeDtState.activity.progressSec : -1, 0);
+
     const hugeEv = advanceGame(hugeDtState, 1000, { now: TEST_NOW + 3_700, rng: () => 0.99 });
     assert.equal(hugeEv.gathered, false);
     assert.equal(getItemCount(hugeDtState, officialAction.outputItemId), 0);

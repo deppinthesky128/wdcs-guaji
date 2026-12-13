@@ -327,6 +327,8 @@ function commitOnlineV12GatherPlanAtomic(
   if (
     !ctx ||
     ctx.now !== now ||
+    !Number.isFinite(ctx.gatherFloorMs) ||
+    ctx.gatherFloorMs <= 0 ||
     !Number.isFinite(ctx.totalBudgetSec) ||
     ctx.totalBudgetSec <= 0 ||
     !Number.isFinite(ctx.consumedBudgetSec) ||
@@ -754,7 +756,8 @@ export function advanceGame(
   // Independent authoritative V12 online gathering budget:
   // ALWAYS derived strictly from wall-clock elapsed delta & persisted watermarks;
   // caller timeMode ('simulated' | 'wall_clock') NEVER grants extra V12 gathering budget.
-  let trustedV12GatherBudgetSec = remaining;
+  // Cold start without any valid watermark gets strict 0 budget and only establishes initial baseline.
+  let trustedV12GatherBudgetSec = 0;
   const prevGatherOnlineAt = sanitizeV12GatherOnlineLastTickAt(
     state.volume12?.v12GatherOnlineLastTickAt
   );
@@ -766,18 +769,21 @@ export function advanceGame(
     Number.isFinite(state.offlineMeta.lastSettledAt) &&
     state.offlineMeta.lastSettledAt > 0 &&
     state.offlineMeta.lastSettledAt <= V12_WINDOW_MAX_CREDIBLE_CLOCK_MS
-      ? state.offlineMeta.lastSettledAt
+      ? Math.floor(state.offlineMeta.lastSettledAt)
       : 0;
   const gatherFloor = Math.max(prevGatherOnlineAt, settledAtFloor, prevOfflineMetaAt);
-  if (gatherFloor > 0) {
-    if (options.now <= gatherFloor) {
-      trustedV12GatherBudgetSec = 0;
-    } else {
-      trustedV12GatherBudgetSec = Math.min(
-        remaining,
-        ((options.now - gatherFloor) / 1000) * safeSpeed
-      );
+  if (gatherFloor <= 0) {
+    trustedV12GatherBudgetSec = 0;
+    if (state.volume12) {
+      state.volume12.v12GatherOnlineLastTickAt = Math.floor(options.now);
     }
+  } else if (options.now <= gatherFloor) {
+    trustedV12GatherBudgetSec = 0;
+  } else {
+    trustedV12GatherBudgetSec = Math.min(
+      remaining,
+      ((options.now - gatherFloor) / 1000) * safeSpeed
+    );
   }
 
   const agg: TickEvents = makeIdleTickEvents(state, false);
