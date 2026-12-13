@@ -279,9 +279,17 @@ export function stopActivity(state: GameState, now?: number): void {
 
 export const GAME_SPEED_OPTIONS = [1, 2, 5, 10] as const;
 
+interface TrustedV12OnlineGatherContext {
+  readonly now: number;
+  readonly totalBudgetSec: number;
+  remainingBudgetSec: number;
+  consumedBudgetSec: number;
+  readonly gatherFloorMs: number;
+}
+
 const advanceGameOnlineGatherContextByState = new WeakMap<
   GameState,
-  { now: number; timeMode?: 'wall_clock' | 'simulated' }
+  TrustedV12OnlineGatherContext
 >();
 
 const issuedOnlineV12GatherCredentials = new WeakMap<
@@ -316,7 +324,14 @@ function commitOnlineV12GatherPlanAtomic(
     nextProgress: prevProgress,
   };
   const ctx = advanceGameOnlineGatherContextByState.get(state);
-  if (!ctx || ctx.now !== now) {
+  if (
+    !ctx ||
+    ctx.now !== now ||
+    !Number.isFinite(ctx.totalBudgetSec) ||
+    ctx.totalBudgetSec <= 0 ||
+    !Number.isFinite(ctx.consumedBudgetSec) ||
+    ctx.consumedBudgetSec <= 0
+  ) {
     return noop;
   }
   const plan = prepareV12GatherResonancePlan(state, action, {
@@ -423,8 +438,6 @@ function executeOnlineGatheringStepInternal(
   options: {
     now: number;
     rng?: () => number;
-    timeMode?: 'wall_clock' | 'simulated';
-    frameBudgetSec?: number;
   }
 ): OnlineGatherStepInternalResult {
   const prevProgress = sanitizeV12GatherResonanceProgress(
@@ -504,17 +517,15 @@ function executeOnlineGatheringStepInternal(
   }
 
   const isV12Official = isOfficialV12GatheringAction(action);
-  if (isV12Official) {
-    const authCtx = advanceGameOnlineGatherContextByState.get(state);
-    if (!authCtx || authCtx.now !== options.now) {
-      return {
-        valid: false,
-        completed: false,
-        finalQty: 0,
-        isDouble: false,
-        resonanceBonus: emptyResonance,
-      };
-    }
+  const authCtx = isV12Official ? advanceGameOnlineGatherContextByState.get(state) : undefined;
+  if (isV12Official && (!authCtx || authCtx.now !== options.now)) {
+    return {
+      valid: false,
+      completed: false,
+      finalQty: 0,
+      isDouble: false,
+      resonanceBonus: emptyResonance,
+    };
   }
 
   const masteryLvl = state.mastery[action.id]?.level ?? 1;
@@ -526,20 +537,8 @@ function executeOnlineGatheringStepInternal(
   );
 
   let effectiveDt = dt;
-  if (isV12Official && options.timeMode !== 'simulated') {
-    if (options.frameBudgetSec !== undefined) {
-      effectiveDt = Math.max(0, Math.min(dt, options.frameBudgetSec));
-    } else if (state.volume12) {
-      const prevGatherAt = sanitizeV12GatherOnlineLastTickAt(
-        state.volume12.v12GatherOnlineLastTickAt
-      );
-      if (prevGatherAt > 0) {
-        effectiveDt =
-          options.now <= prevGatherAt
-            ? 0
-            : Math.max(0, Math.min(dt, (options.now - prevGatherAt) / 1000));
-      }
-    }
+  if (isV12Official && authCtx) {
+    effectiveDt = Math.max(0, Math.min(dt, authCtx.remainingBudgetSec));
     if (effectiveDt <= 0) {
       return {
         valid: true,
@@ -552,6 +551,8 @@ function executeOnlineGatheringStepInternal(
         resonanceBonus: emptyResonance,
       };
     }
+    authCtx.remainingBudgetSec = Math.max(0, authCtx.remainingBudgetSec - effectiveDt);
+    authCtx.consumedBudgetSec += effectiveDt;
     if (state.volume12) {
       const prevGatherAt = sanitizeV12GatherOnlineLastTickAt(
         state.volume12.v12GatherOnlineLastTickAt
@@ -724,15 +725,18 @@ export function advanceGame(
     return makeIdleTickEvents(state, true);
   }
 
-  const speedMultiplier = options.speedMultiplier ?? 1;
+  const safeRawDt = typeof rawDt === 'number' && Number.isFinite(rawDt) ? rawDt : 0;
+  const speedMultiplier =
+    typeof options.speedMultiplier === 'number' && Number.isFinite(options.speedMultiplier)
+      ? options.speedMultiplier
+      : 1;
   const rng = options.rng ?? Math.random;
-  const clampedRealDt = Math.max(0, Math.min(rawDt, 0.5));
+  const clampedRealDt = Math.max(0, Math.min(safeRawDt, 0.5));
   const safeSpeed = Math.max(1, Math.min(10, speedMultiplier));
   let remaining = clampedRealDt * safeSpeed;
   const maxStep = 0.2;
 
   let remainingV12BudgetSec = remaining;
-  let remainingV12GatherBudgetSec = remaining;
   if (options.timeMode !== 'simulated') {
     const v12LastAt = state.volume12?.v12CorruptionLastSettledAt;
     if (typeof v12LastAt === 'number' && Number.isFinite(v12LastAt)) {
@@ -745,30 +749,34 @@ export function advanceGame(
         );
       }
     }
+  }
 
-    const prevGatherOnlineAt = sanitizeV12GatherOnlineLastTickAt(
-      state.volume12?.v12GatherOnlineLastTickAt
-    );
-    const settledAtFloor = sanitizeV12GatherResonanceLastSettledAt(
-      state.volume12?.v12GatherResonanceLastSettledAt
-    );
-    const prevOfflineMetaAt =
-      typeof state.offlineMeta?.lastSettledAt === 'number' &&
-      Number.isFinite(state.offlineMeta.lastSettledAt) &&
-      state.offlineMeta.lastSettledAt > 0 &&
-      state.offlineMeta.lastSettledAt <= V12_WINDOW_MAX_CREDIBLE_CLOCK_MS
-        ? state.offlineMeta.lastSettledAt
-        : 0;
-    const gatherFloor = Math.max(prevGatherOnlineAt, settledAtFloor, prevOfflineMetaAt);
-    if (gatherFloor > 0) {
-      if (options.now <= gatherFloor) {
-        remainingV12GatherBudgetSec = 0;
-      } else {
-        remainingV12GatherBudgetSec = Math.min(
-          remaining,
-          ((options.now - gatherFloor) / 1000) * safeSpeed
-        );
-      }
+  // Independent authoritative V12 online gathering budget:
+  // ALWAYS derived strictly from wall-clock elapsed delta & persisted watermarks;
+  // caller timeMode ('simulated' | 'wall_clock') NEVER grants extra V12 gathering budget.
+  let trustedV12GatherBudgetSec = remaining;
+  const prevGatherOnlineAt = sanitizeV12GatherOnlineLastTickAt(
+    state.volume12?.v12GatherOnlineLastTickAt
+  );
+  const settledAtFloor = sanitizeV12GatherResonanceLastSettledAt(
+    state.volume12?.v12GatherResonanceLastSettledAt
+  );
+  const prevOfflineMetaAt =
+    typeof state.offlineMeta?.lastSettledAt === 'number' &&
+    Number.isFinite(state.offlineMeta.lastSettledAt) &&
+    state.offlineMeta.lastSettledAt > 0 &&
+    state.offlineMeta.lastSettledAt <= V12_WINDOW_MAX_CREDIBLE_CLOCK_MS
+      ? state.offlineMeta.lastSettledAt
+      : 0;
+  const gatherFloor = Math.max(prevGatherOnlineAt, settledAtFloor, prevOfflineMetaAt);
+  if (gatherFloor > 0) {
+    if (options.now <= gatherFloor) {
+      trustedV12GatherBudgetSec = 0;
+    } else {
+      trustedV12GatherBudgetSec = Math.min(
+        remaining,
+        ((options.now - gatherFloor) / 1000) * safeSpeed
+      );
     }
   }
 
@@ -776,7 +784,10 @@ export function advanceGame(
 
   advanceGameOnlineGatherContextByState.set(state, {
     now: options.now,
-    timeMode: options.timeMode,
+    totalBudgetSec: trustedV12GatherBudgetSec,
+    remainingBudgetSec: trustedV12GatherBudgetSec,
+    consumedBudgetSec: 0,
+    gatherFloorMs: gatherFloor,
   });
   try {
     while (remaining > 0.0001) {
@@ -785,18 +796,11 @@ export function advanceGame(
       const stepV12Budget =
         remainingV12BudgetSec > 0 ? Math.min(step, remainingV12BudgetSec) : 0;
       remainingV12BudgetSec = Math.max(0, remainingV12BudgetSec - stepV12Budget);
-      const stepV12GatherBudget =
-        remainingV12GatherBudgetSec > 0 ? Math.min(step, remainingV12GatherBudgetSec) : 0;
-      remainingV12GatherBudgetSec = Math.max(
-        0,
-        remainingV12GatherBudgetSec - stepV12GatherBudget
-      );
       const ev = tickGame(state, step, {
         now: options.now,
         rng,
         timeMode: options.timeMode,
         _v12FrameBudgetSec: stepV12Budget,
-        _v12GatherFrameBudgetSec: stepV12GatherBudget,
       });
       if (ev.playerHit) agg.playerHit = true;
       if (ev.monsterHit) agg.monsterHit = true;
@@ -845,7 +849,6 @@ export function tickGame(
     rng?: () => number;
     timeMode?: 'wall_clock' | 'simulated';
     _v12FrameBudgetSec?: number;
-    _v12GatherFrameBudgetSec?: number;
   }
 ): TickEvents {
   if (
@@ -861,7 +864,8 @@ export function tickGame(
   }
 
   const rng = options.rng ?? Math.random;
-  const dt = Math.max(0, Math.min(rawDt, 1.0));
+  const safeRawDt = typeof rawDt === 'number' && Number.isFinite(rawDt) ? rawDt : 0;
+  const dt = Math.max(0, Math.min(safeRawDt, 1.0));
   const events: TickEvents = makeIdleTickEvents(state, false);
   if (dt <= 0) return events;
 
@@ -976,10 +980,6 @@ export function tickGame(
     const stepRes = executeOnlineGatheringStepInternal(state, dt, {
       now: options.now,
       rng,
-      timeMode: options.timeMode,
-      frameBudgetSec: advanceGameOnlineGatherContextByState.has(state)
-        ? options._v12GatherFrameBudgetSec
-        : undefined,
     });
     if (!stepRes.valid || !stepRes.action) {
       state.activity = { type: 'idle' };
