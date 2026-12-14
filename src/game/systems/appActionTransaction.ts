@@ -114,7 +114,8 @@ export function createGuardedStateActionExecutor(
 
 export function executeInvestigateNodeTransaction(
   runAction: GuardedStateActionFn,
-  nodeId: string
+  nodeId: string,
+  reply?: string
 ): InvestigateNodeResult & { blockedByReadOnly?: boolean } {
   let result: InvestigateNodeResult | null = null;
   let blockedReason: string | undefined;
@@ -133,7 +134,7 @@ export function executeInvestigateNodeTransaction(
         stopActivityIfLeavingCombatMap(next, node.mapId);
         next.currentMapId = node.mapId;
       }
-      result = investigateExplorationNode(next, nodeId);
+      result = investigateExplorationNode(next, nodeId, Date.now(), Math.random, reply);
     },
     {
       persist: true,

@@ -1,3 +1,4 @@
+import { soulRiverPhases, soulRiverNodes, soulRiverQuests, jiuqu } from './soulRiverData';
 import {
   AchievementDefinition,
   CraftingRecipe,
@@ -2817,6 +2818,8 @@ export const VOLUME12_MONSTERS: Record<string, MonsterDefinition> = {
     id: 'v12_boss_soul_river_emperor',
     name: '魂河守御仙帝',
     title: '第一篇·魂河守关仙帝（仙帝初期）',
+    v12MechanismTag: 'v12_mech_soul_river_convergence',
+    phases: soulRiverPhases,
     tier: 'boss',
     mapId: 'xii_m03_counterflow_abyss',
     level: 315,
@@ -4493,6 +4496,7 @@ export const VOLUME12_PUZZLES: Record<string, PuzzleDefinition> = {
     },
     modId: MOD_ID,
   },
+  [jiuqu.id]: jiuqu,
 };
 
 function makeV12SurveyNode(
@@ -4582,38 +4586,7 @@ function makeV12CoreDepthNode(
 
 export const VOLUME12_NODES: ExplorationNodeDefinition[] = [
   // Channel 1: Soul River (XII-01 ~ XII-03)
-  makeV12SurveyNode(
-    'node_v12_m01_ferry_anomaly',
-    'xii_m01_wan_hun_ferry',
-    '调查魂河摆渡人异常',
-    '在万魂渡口核查灵魂引渡名册，并察觉古地府分岔的幽冥潮痕。',
-    '黑水载舟前行，魂河果然将诸天生灵本源源源不断地输往诡异高原；角落残碑亦露出了古地府幽冥门户之隙。',
-    {
-      plotFlags: ['flag_v12_m01_ferry_checked', 'flag_v12_netherworld_clue_found'],
-      items: [{ itemId: 'mat_v12_soul_sand', count: 2 }],
-    }
-  ),
-  makeV12SurveyNode(
-    'node_v12_m02_wushi_sword_trace',
-    'xii_m02_jiu_qu_soul_river',
-    '先贤痕迹·无始断剑残痕',
-    '打捞九曲沉魂河漩涡中留存的帝剑残意，重现昔日无始断后之战。',
-    '昔年天庭血战画面在剑意中一闪而逝，你获授第一枚先贤印记【无始印记】，确认献祭流向指向高原。',
-    { plotFlags: ['flag_v12_sage_wushi_mark', 'flag_v12_m02_flow_verified'] }
-  ),
-  makeV12SurveyNode(
-    'node_v12_m03_counterflow_array',
-    'xii_m03_counterflow_abyss',
-    '破除魂河上游逆流古阵',
-    '解开逆流古阵渊三阶阵眼校准，打通魂河主通道。',
-    '阵纹咔嚓断裂，黑水逆流受阻，第一条主通道【魂河】探索彻底贯通！',
-    {
-      actionType: 'puzzle_trial',
-      puzzleId: 'puz_v12_soul_counterflow_array',
-      plotFlags: ['flag_v12_m03_array_cleared'],
-    }
-  ),
-
+  ...soulRiverNodes.filter(n => n.rewards.randomStatBonusPct), // preserve historical survey order
   // Channel 2: Emperor Tomb (XII-04 ~ XII-06)
   makeV12SurveyNode(
     'node_v12_m04_tomb_survey',
@@ -4942,6 +4915,7 @@ export const VOLUME12_NODES: ExplorationNodeDefinition[] = [
       plotFlags: ['flag_v12_netherworld_returned_to_core'],
     }
   ),
+  ...soulRiverNodes.filter(n => !n.rewards.randomStatBonusPct),
 ];
 
 // =========================================================================
@@ -4977,10 +4951,11 @@ export const VOLUME12_QUESTS: QuestDefinition[] = [
     giverNpcId: 'npc_v12_ferry_watcher',
     prereqQuestId: 'q_v12_ch1_01_wan_hun_ferry',
     requiredMapId: 'xii_m02_jiu_qu_soul_river',
-    description: '深入【XII-02 九曲沉魂河】，收复无始断剑残痕先贤印记并击败诡异摆渡使。',
+    description: '深入【XII-02 九曲沉魂河】，收复无始断剑残痕先贤印记、破解九曲回流阵并击败诡异摆渡使。',
     objectives: [
       { type: 'explore', targetId: 'node_v12_m02_wushi_sword_trace', targetName: '寻访无始断剑残痕', required: 1 },
       { type: 'kill', targetId: 'v12_elite_soul_ferry_envoy', targetName: '击败诡异摆渡使', required: 1 },
+      { type: 'explore', targetId: 'node_v12_m02_jiuqu_return_array', targetName: '沉魂回流阵', required: 1 },
     ],
     rewards: {
       copper: 4000000,
@@ -4996,10 +4971,11 @@ export const VOLUME12_QUESTS: QuestDefinition[] = [
     giverNpcId: 'npc_v12_ferry_watcher',
     prereqQuestId: 'q_v12_ch1_02_jiu_qu_river',
     requiredMapId: 'xii_m03_counterflow_abyss',
-    description: '校准关闭【XII-03 逆流古阵渊】古阵阵眼并击败【魂河守御仙帝】，贯通第一条主通道。',
+    description: '校准关闭【XII-03 逆流古阵渊】古阵阵眼、切断分流枢纽并击败【魂河守御仙帝】，贯通第一条主通道。',
     objectives: [
       { type: 'explore', targetId: 'node_v12_m03_counterflow_array', targetName: '破除逆流古阵', required: 1 },
       { type: 'boss', targetId: 'v12_boss_soul_river_emperor', targetName: '击败魂河守御仙帝', required: 1 },
+      { type: 'explore', targetId: 'node_v12_m03_array_control_hub', targetName: '古阵控制枢纽', required: 1 },
     ],
     rewards: {
       copper: 6000000,
@@ -5536,6 +5512,7 @@ export const VOLUME12_QUESTS: QuestDefinition[] = [
       plotFlags: ['flag_v12_netherworld_core_quest_returned'],
     },
   },
+  ...soulRiverQuests,
 ];
 
 // =========================================================================

@@ -25,6 +25,7 @@ import { countXiCivilizationsAtLeastTier, isSafePlainObject } from './aboveHeave
 import {
   checkGlobalStateMutationAllowed,
   checkV12OperationAuthority,
+  grantUniqueV12Relic,
   settleV12QuestRewards,
   syncVolume12Progress,
 } from './volume12System';
@@ -1594,6 +1595,9 @@ export function claimQuestReward(
     syncAllWorldLore(state);
   }
   if (def.id.startsWith('q_v12_') && isModEnabled(state, 'perfect_zhetian')) {
+    if (def.type === 'side' && def.id.startsWith('q_v12_side_')) {
+      grantUniqueV12Relic(state, def.id, Date.now());
+    }
     settleV12QuestRewards(state, def.id);
     syncVolume12Progress(state);
   }

@@ -3851,8 +3851,8 @@ function isV12ShatterOriginWorldEvidenceComplete(params: {
   );
 }
 
-// Only future, registered and claimed XII side quests may issue these records.
-const channelRelics = [
+// Only registered and claimed XII side quests may issue these records.
+export const channelRelics = [
   { itemId: 'relic_xii_c01_broken_soul_lantern', code: 'XII-C01', channel: 'soul_river', sourceId: 'q_v12_side_m01_unreturned_ferry' },
   { itemId: 'relic_xii_c02_jiuqu_soul_stone', code: 'XII-C02', channel: 'soul_river', sourceId: 'q_v12_side_m02_forgotten_epoch' },
   { itemId: 'relic_xii_c03_counterflow_stele', code: 'XII-C03', channel: 'soul_river', sourceId: 'q_v12_side_m03_upstream_walker' },
@@ -3864,7 +3864,7 @@ const channelRelics = [
   { itemId: 'relic_xii_c09_four_poles_pillar_chart', code: 'XII-C09', channel: 'four_poles', sourceId: 'q_v12_side_m09_pillar_end_coords' },
 ] as const;
 
-const channelCollections = [
+export const channelCollections = [
   { id: 'ach_v12_soul_river_seeker', relics: channelRelics.slice(0, 3), copper: 10000000,
     items: [['mat_v12_soul_sand', 10], ['pill_v12_clear_origin_elixir', 2]] },
   { id: 'ach_v12_tomb_guardian', relics: channelRelics.slice(3, 6), copper: 12000000,

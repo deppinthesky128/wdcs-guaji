@@ -422,6 +422,9 @@ export function isHiddenNodeRevealed(
   const exp = ensureExplorationState(state);
   if (exp.completedNodes.includes(node.id)) return { revealed: true };
 
+  if (node.requireMapABComplete === false && /^node_v12_m0[123]_/.test(node.id) && node.requiredFlags?.some(f => !state.lore.plotFlags.includes(f))) {
+    return { revealed: false, lockReason: '尚未发现此处魂流的异动，请先完成本图主线调查。' };
+  }
   if (node.requireMapABComplete !== false && !isMapABComplete(state, node.mapId)) {
     const mapName = getDisplayMap(state, node.mapId).name;
     return {
@@ -451,6 +454,9 @@ export function isNodePrereqMet(
 ): { ok: boolean; missingReasons: string[] } {
   const exp = ensureExplorationState(state);
   const missingReasons: string[] = [];
+  if (node.requiredQuestStarted && !state.quests[node.requiredQuestStarted]) {
+    missingReasons.push('需先接取关联任务。');
+  }
 
   if (node.category === 'hidden') {
     const rev = isHiddenNodeRevealed(state, node);
@@ -1302,6 +1308,11 @@ export function startTimedExploration(
     }
   }
   const exp = ensureExplorationState(state);
+  const soulSurvey = node.requireOnMap && /^node_v12_m0[123]_/.test(node.id);
+  if (soulSurvey && (!onAuthorizedNodeMap(state, node) || state.activity.type !== 'idle' ||
+      Object.keys(exp.activeTimers!).length || isV12OfflineSettlementInProgress(state))) {
+    return { ok: false, message: '请在所属地图空闲时开始调查。' };
+  }
   if (node.repeatRewards) {
     if (!node.repeatable || !onAuthorizedNodeMap(state, node) || !now ||
         !(now >= (exp.repeatableCooldowns![nodeId] ?? 0)) || state.activity.type !== 'idle' ||
@@ -1333,7 +1344,7 @@ export function startTimedExploration(
     return { ok: false, message: consumeRes.missingText ?? '所需材料不足。' };
   }
 
-  if (node.repeatRewards) state.activity = { type: 'exploration', nodeId, mapId: node.mapId };
+  if (node.repeatRewards || soulSurvey) state.activity = { type: 'exploration', nodeId, mapId: node.mapId };
   exp.activeTimers![nodeId] = {
     nodeId,
     startedAt: now,
@@ -1393,6 +1404,15 @@ export function tickExplorationTimers(
       if (settleTimedRepeat(state, node, completedAt)) completedIds.push(nodeId);
       continue;
     }
+    if (node?.requireOnMap && /^node_v12_m0[123]_/.test(node.id)) {
+      const owns = state.activity.type === 'exploration' && state.activity.nodeId === nodeId;
+      if (!owns || !onAuthorizedNodeMap(state,node) || !isNodePrereqMet(state,node).ok ||
+          exp.completedNodes.includes(nodeId)) {
+        if (owns) state.activity = { type: 'idle' };
+        delete timers[nodeId];
+        continue;
+      }
+    }
     if (!node || exp.completedNodes.includes(nodeId)) {
       delete timers[nodeId];
       continue;
@@ -1414,6 +1434,7 @@ export function tickExplorationTimers(
     entry.elapsedSec += dt * speedMult;
     if (entry.elapsedSec >= entry.durationSec) {
       delete timers[nodeId];
+      if (state.activity.type === 'exploration' && state.activity.nodeId === nodeId) state.activity = { type: 'idle' };
       // Items were already consumed when starting the timed ritual
       const fin = finalizeNodeCompletion(state, node, {
         skipItemConsume: true,
@@ -1630,7 +1651,8 @@ export function investigateExplorationNode(
   state: GameState,
   nodeId: string,
   now = Date.now(),
-  rng: () => number = Math.random
+  rng: () => number = Math.random,
+  reply?: string
 ): InvestigateNodeResult {
   const writeGate = checkGlobalStateMutationAllowed(state, '探查探索节点', now);
   if (!writeGate.allowed) {
@@ -1654,6 +1676,17 @@ export function investigateExplorationNode(
     return { ok: false, message: '该探索事件已完成，记录已收入探索日志。' };
   }
 
+  if (node.encounterReplies) {
+    if (!reply || !Object.hasOwn(node.encounterReplies, reply) || !onAuthorizedNodeMap(state,node) ||
+        !isNodePrereqMet(state,node).ok || isV12OfflineSettlementInProgress(state)) {
+      return { ok: false, message: '请在异动出现后亲赴现场选择回应。' };
+    }
+    const res = finalizeNodeCompletion(state, node, { now, rng });
+    if (!res.ok) return res;
+    const line = node.encounterReplies[reply];
+    appendLog(state, 'quest', line, 'jade');
+    return { ok: true, message: line + ' ' + res.message };
+  }
   if (node.repeatRewards) return startTimedExploration(state, nodeId);
   // 1. Repeatable patrol flow (accept -> defeat monsters -> claim -> 30~60m cooldown)
   if (node.actionType === 'repeatable_patrol' || node.repeatable) {
@@ -1919,9 +1952,9 @@ export function submitPuzzleAttempt(
 
   const linkedNode = EXPLORATION_NODES.find((n) => n.puzzleId === puzzleId);
   const staged = puz.stages.some(s => s.stageFlag);
-  if (staged && (isV12OfflineSettlementInProgress(state) || !linkedNode || linkedNode.mapId !== puz.mapId ||
+  if ((staged || linkedNode?.requiredQuestStarted) && (isV12OfflineSettlementInProgress(state) || !linkedNode || linkedNode.mapId !== puz.mapId ||
       !onAuthorizedNodeMap(state, linkedNode) || !isNodePrereqMet(state, linkedNode).ok ||
-      state.exploration?.completedNodes.includes(linkedNode.id))) {
+      (staged && state.exploration?.completedNodes.includes(linkedNode.id)))) {
     return { ok: false, solved: false, stageAdvanced: false, perfectClear: false, message: '请在机关所在地满足前置后主动解谜。' };
   }
   if (linkedNode) {

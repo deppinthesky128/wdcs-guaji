@@ -1263,6 +1263,7 @@ export type PuzzleType =
   | 'multistage';
 
 export interface PuzzleStageConfig {
+  id?: string;
   stageFlag?: string;
   wrongFeedback?: string;
   title?: string;
@@ -1323,6 +1324,8 @@ export interface ExplorationNpcDialogueConfig {
 }
 
 export interface ExplorationNodeDefinition {
+  requiredQuestStarted?: string;
+  encounterReplies?: Record<string, string>;
   id: string;
   mapId: string;
   subAreaId?: string;
