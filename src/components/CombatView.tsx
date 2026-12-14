@@ -301,6 +301,23 @@ export const CombatView: React.FC<CombatViewProps> = ({
                               ? '魂河侵袭，输出受压制' : '侵袭间歇，趁隙出手'}
                       </div>
                     )}
+                    {state.combat.bossPhaseState.monsterId === 'v12_boss_tomb_coffin_emperor' && (
+                      <div className="text-xs text-[#E2C896] space-y-0.5" data-testid="combat-v12-tomb-mechanic">
+                        <div>
+                          帝尸回生 · {state.combat.bossPhaseState.currentPhaseIndex === 1
+                            ? '葬灭帝躯减伤中，每 10 秒回复生命（首次回血需满 10 秒）'
+                            : state.combat.bossPhaseState.currentPhaseIndex === 2
+                              ? '黑棺回生：单次复苏已触发，无敌 0 秒，复苏期可正常受伤'
+                              : '回生断绝：击至生命真实归零方可结算击败奖励'}
+                        </div>
+                        <div>
+                          复苏次数 {state.combat.bossPhaseState.channelTotals?.revivals ?? 0} / 1
+                          {state.combat.bossPhaseState.channelTotals && state.combat.bossPhaseState.channelTotals.periodicHeal > 0
+                            ? ` · 累计周期回血 ${formatCompactCn(state.combat.bossPhaseState.channelTotals.periodicHeal)}`
+                            : ''}
+                        </div>
+                      </div>
+                    )}
                     {state.combat.bossPhaseState.shieldMaxHp > 0 &&
                       state.combat.bossPhaseState.shieldHp > 0 && (
                         <div>

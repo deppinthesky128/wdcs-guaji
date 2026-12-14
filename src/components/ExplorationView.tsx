@@ -79,6 +79,7 @@ export type ExplorationSubTab =
   | 'journal';
 
 import { soulRiverQuests } from '../game/data/soulRiverData';
+import { tombCryptQuests } from '../game/data/tombCryptData';
 import { canAcceptQuest } from '../game/systems/questSystem';
 
 interface ExplorationViewProps {
@@ -420,9 +421,13 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
   );
   const isMapUnlocked = state.unlockedMaps.includes(effectiveSelectedMapId);
 
-  const soulQuest = soulRiverQuests.find(q => q.requiredMapId === effectiveSelectedMapId);
+  const soulQuest = soulRiverQuests.find(q => q.requiredMapId === effectiveSelectedMapId)
+    ?? tombCryptQuests.find(q => q.requiredMapId === effectiveSelectedMapId);
   const soulStatus = soulQuest && state.quests[soulQuest.id]?.status;
-  const soulRelics = Object.values(state.volume12?.xiiRelics ?? {}).filter(r => r.channel === 'soul_river');
+  const sideChannel = soulQuest && tombCryptQuests.some(q => q.id === soulQuest.id) ? 'emperor_tomb' : 'soul_river';
+  const sideChannelLabel = sideChannel === 'emperor_tomb' ? '葬坑' : '魂河';
+  const sideCollectionId = sideChannel === 'emperor_tomb' ? 'ach_v12_tomb_guardian' : 'ach_v12_soul_river_seeker';
+  const soulRelics = Object.values(state.volume12?.xiiRelics ?? {}).filter(r => r.channel === sideChannel);
   const activePuzzle: PuzzleDefinition | undefined = activePuzzleId
     ? EXPLORATION_PUZZLES[activePuzzleId]
     : undefined;
@@ -1759,11 +1764,11 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
           {soulQuest && isMapUnlocked && (
             <section className="border border-[#C9A96E]/30 bg-[#151921] p-4 space-y-2 text-xs text-[#BDB5A5]">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-serif-title text-[#E2C896]">魂河支线 · {soulQuest.title}</h3>
-                <span>魂河遗物 {soulRelics.length}/3</span>
+                <h3 className="font-serif-title text-[#E2C896]">{sideChannelLabel}支线 · {soulQuest.title}</h3>
+                <span>{sideChannelLabel}遗物 {soulRelics.length}/3</span>
               </div>
               <p>{soulQuest.description}</p>
-              {soulStatus === 'claimed' ? <span className="text-[#7EC8A7]">已领取 · {state.volume12?.xiiCollectionAchievements?.ach_v12_soul_river_seeker?.rewarded ? '魂河收藏奖励已到账' : '遗物已收录'}</span>
+              {soulStatus === 'claimed' ? <span className="text-[#7EC8A7]">已领取 · {state.volume12?.xiiCollectionAchievements?.[sideCollectionId]?.rewarded ? `${sideChannelLabel}收藏奖励已到账` : '遗物已收录'}</span>
                 : soulStatus === 'completed' ? <button type="button" className="text-[#E2C896] underline" onClick={() => onClaimQuest?.(soulQuest.id)}>领取支线奖励</button>
                 : soulStatus === 'active' ? <span>已接取 · 依次完成下方支线调查</span>
                 : canAcceptQuest(state, soulQuest.id) ? <button type="button" className="text-[#E2C896] underline" onClick={() => onAcceptQuest?.(soulQuest.id)}>接取支线</button>
