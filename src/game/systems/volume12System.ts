@@ -163,14 +163,6 @@ export const V12_ALTAR_SAGE_REOPEN_MAX_USES = 2;
 export const V12_ALTAR_SAGE_REOPEN_COOLDOWN_SEC = 12;
 export const V12_ALTAR_CLOSE_COOLDOWN_FLOOR_SEC = 5;
 export const V12_BAD_ENDING_FUTURE_CLOCK_SKEW_MS = 300_000;
-export function readTrustedV12OnlineWallClockNowMs(): number {
-  const rawNow = Date.now();
-  if (!isValidNowTimestamp(rawNow) || rawNow > V12_WINDOW_MAX_CREDIBLE_CLOCK_MS) {
-    return 0;
-  }
-  return Math.floor(rawNow);
-}
-
 export const V12_WINDOW_MAX_CREDIBLE_CLOCK_MS = 4_102_444_800_000;
 
 /**
@@ -3900,7 +3892,11 @@ function cloneChannelCollections(src: Partial<Volume12State>) {
         unlockedAt: isValidNowTimestamp(rec.unlockedAt) ? rec.unlockedAt : 0 };
     }
   }
-  return { xiiRelics, xiiCollectionAchievements };
+  // Do not materialize absent optional fields in old or read-only saves.
+  return {
+    ...(src.xiiRelics && { xiiRelics }),
+    ...(src.xiiCollectionAchievements && { xiiCollectionAchievements }),
+  };
 }
 
 function claimedRelicSource(state: GameState, sourceId: string) {
@@ -3929,7 +3925,7 @@ export function syncV12CollectionAchievements(state: GameState, now: number): st
   const paid: string[] = [];
   for (const { id, relics, copper, items } of channelCollections) {
     if (v.xiiCollectionAchievements?.[id]?.rewarded ||
-        !relics.every(r => verified.xiiRelics[r.itemId] && claimedRelicSource(state, r.sourceId))) continue;
+        !relics.every(r => verified.xiiRelics?.[r.itemId] && claimedRelicSource(state, r.sourceId))) continue;
     const draft = { ...state, inventory: structuredClone(state.inventory),
       codex: { ...state.codex, items: [...state.codex.items] } };
     if (!items.every(([itemId, qty]) => addItemToInventory(draft, itemId, qty))) continue;
@@ -3943,7 +3939,10 @@ export function syncV12CollectionAchievements(state: GameState, now: number): st
 }
 
 export function getV12CollectionTitle(state: GameState) {
-  return state.volume12?.xiiCollectionAchievements?.ach_v12_three_channels_origin?.rewarded
+  const v = state.volume12;
+  if (!v?.xiiCollectionAchievements?.ach_v12_three_channels_origin?.rewarded) return undefined;
+  const { xiiRelics } = cloneChannelCollections(v);
+  return channelRelics.every(r => xiiRelics?.[r.itemId] && claimedRelicSource(state, r.sourceId))
     ? '三道溯源者' : undefined;
 }
 

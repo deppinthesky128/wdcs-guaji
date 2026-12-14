@@ -1480,7 +1480,8 @@ export function simulatePeriodicEncounter(state: GameState, monster: MonsterDefi
       elapsedSec = Math.min(limit, (j + 1) / 10);
       won = combatFrame(s, dt, rng, now, snapshot).killed;
       defeated = !won && (s.activity.type !== 'combat' || s.currentHp <= 0);
-      minHp = Math.min(minHp, defeated ? 0 : s.currentHp);
+      // Kill settlement recalculates the persistent panel. Sample combat HP before that clamp.
+      if (!won) minHp = Math.min(minHp, defeated ? 0 : s.currentHp);
       if (won || defeated) break;
     }
     if (won || defeated) break;

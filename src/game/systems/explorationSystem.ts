@@ -59,7 +59,8 @@ import { syncTenFiendsProgress } from './tenFiendsSystem';
 import { syncUpperRealmProgress } from './upperRealmSystem';
 import {
   checkGlobalStateMutationAllowed,
-  readTrustedV12OnlineWallClockNowMs,
+  isValidNowTimestamp,
+  V12_WINDOW_MAX_CREDIBLE_CLOCK_MS,
   isV12OfflineSettlementInProgress,
   checkV12OperationAuthority,
   ensureVolume12State,
@@ -1233,6 +1234,15 @@ export function interactNpcForExploration(
 // Timed Observation / Ritual System (e.g. 10-min 青铜药鼎洗礼观摩)
 // =========================================================================
 
+// Same wall-clock bounds as engine.ts. Do not expose the gathering budget or accept a caller clock.
+function readTrustedV12OnlineWallClockNowMs(): number {
+  const rawNow = Date.now();
+  if (!isValidNowTimestamp(rawNow) || rawNow > V12_WINDOW_MAX_CREDIBLE_CLOCK_MS) {
+    return 0;
+  }
+  return Math.floor(rawNow);
+}
+
 function onAuthorizedNodeMap(state: GameState, node: ExplorationNodeDefinition) {
   return state.currentMapId === node.mapId && state.unlockedMaps.includes(node.mapId) &&
     checkV12OperationAuthority(state, 'map_travel', node.mapId).ok;
@@ -1349,7 +1359,7 @@ export function tickExplorationTimers(
   if (!checkGlobalStateMutationAllowed(state, '推进探索计时').allowed) {
     return [];
   }
-  if (!isModEnabled(state, 'perfect_zhetian') || dt <= 0) return [];
+  if (!isModEnabled(state, 'perfect_zhetian') || !Number.isFinite(dt) || dt <= 0) return [];
   const exp = ensureExplorationState(state);
   const timers = exp.activeTimers ?? {};
   const completedIds: string[] = [];

@@ -39,7 +39,6 @@ import {
   isOfficialV12GatheringAction,
   isV12Map,
   isValidNowTimestamp,
-  readTrustedV12OnlineWallClockNowMs,
   prepareV12GatherResonancePlan,
   PreparedV12GatherResonancePlan,
   sanitizeV12GatherOnlineLastTickAt,
@@ -284,6 +283,14 @@ export function stopActivity(state: GameState, now?: number): void {
 }
 
 export const GAME_SPEED_OPTIONS = [1, 2, 5, 10] as const;
+
+function readTrustedV12OnlineWallClockNowMs(): number {
+  const rawNow = Date.now();
+  if (!isValidNowTimestamp(rawNow) || rawNow > V12_WINDOW_MAX_CREDIBLE_CLOCK_MS) {
+    return 0;
+  }
+  return Math.floor(rawNow);
+}
 
 interface TrustedV12OnlineGatherContext {
   readonly trustedWallNowMs: number;

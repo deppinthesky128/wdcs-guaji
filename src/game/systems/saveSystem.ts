@@ -1,3 +1,4 @@
+import { MONSTERS } from '../data/maps';
 import { REALMS } from '../data/realms';
 import { SKILL_LIST } from '../data/skills';
 import { BossCategory, GameState, SkillId, SkillProgress } from '../types';
@@ -1106,6 +1107,12 @@ function parsePlainSaveJsonDetailed(
     }
 
     // Decision 3A: Reset ephemeral multi-phase Boss runtime state on fresh load to prevent mid-invulnerability lock
+    const active = merged.combat.activeMonsterId && MONSTERS[merged.combat.activeMonsterId];
+    if (active && active.phases?.some(p => p.periodicHeal || p.playerOutputDebuff)) {
+      // A fresh phase clock must not inherit a depleted shield or a post-revival HP pool.
+      merged.combat.monsterHp = merged.combat.monsterMaxHp = active.hp;
+      merged.combat.playerAttackTimer = merged.combat.monsterAttackTimer = 0;
+    }
     merged.combat.bossPhaseState = undefined;
     merged.combat.daoRuntime = undefined;
 
