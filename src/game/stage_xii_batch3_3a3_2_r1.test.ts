@@ -1,3 +1,4 @@
+import { finishPriorSoulQuest } from './testHelpers/soulRiverPrereqs';
 import assert from 'node:assert/strict';
 import { afterEach, describe, it } from 'node:test';
 import { MONSTERS, NPCS } from './data/maps';
@@ -157,6 +158,7 @@ function buildCompleteC10StateViaProduction(name = '3A3-2-R1纯生产主角'): G
   addItemToInventory(state, 'mat_v12_primordial_l2_sample', 450);
 
   const completeNodeViaProduction = (nodeId: string, mapId: string) => {
+    finishPriorSoulQuest(state, nodeId);
     if (!state.unlockedMaps.includes(mapId)) state.unlockedMaps.push(mapId);
     state.currentMapId = mapId;
     if (state.exploration.completedNodes.includes(nodeId)) return;

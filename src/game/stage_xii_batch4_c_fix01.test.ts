@@ -371,7 +371,7 @@ describe('Stage XII-BATCH4-C-FIX-01: Timed Exploration Boss/Kill Prereq Hardenin
     grantPlotFlag(flowState, 'flag_v11_volume_completed');
     syncUnlockedMaps(flowState);
     assert.equal(enterVolume12(flowState, BASE_NOW + 1_000).ok, true);
-    flowState.currentMapId = 'xii_m01_soul_river_ferry';
+    flowState.currentMapId = 'xii_m01_wan_hun_ferry';
     assert.equal(startTimedExploration(flowState, 'node_v12_m01_ferry_anomaly', BASE_NOW + 2_000).ok, true);
     tickExplorationTimers(flowState, 5);
     assert.equal(flowState.exploration!.completedNodes.includes('node_v12_m01_ferry_anomaly'), true);
@@ -471,6 +471,6 @@ describe('Stage XII-BATCH4-C-FIX-01: Timed Exploration Boss/Kill Prereq Hardenin
     advanceOnlineSeconds(coreState, 27);
     assert.equal(coreState.exploration!.completedNodes.includes(l3Id), true);
     assert.equal(coreState.volume12?.authorityLevel, 'P7');
-    assert.equal(VOLUME12_NODES.length, 34);
+    assert.equal(VOLUME12_NODES.length, 34 + 15);
   });
 });

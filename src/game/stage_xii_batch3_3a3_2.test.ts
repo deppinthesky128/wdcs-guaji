@@ -1,3 +1,4 @@
+import { finishPriorSoulQuest } from './testHelpers/soulRiverPrereqs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -1311,6 +1312,7 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
     addItemToInventory(state, 'mat_v12_primordial_l2_sample', 450);
 
     const completeNodeViaProduction = (nodeId: string, mapId: string) => {
+      finishPriorSoulQuest(state, nodeId);
       if (!state.unlockedMaps.includes(mapId)) state.unlockedMaps.push(mapId);
       state.currentMapId = mapId;
       if (state.exploration.completedNodes.includes(nodeId)) return;

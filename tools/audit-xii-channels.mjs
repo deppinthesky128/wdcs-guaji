@@ -11,7 +11,9 @@ const section = (s,a,b) => s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)+a.lengt
 const rows = (s,re) => s.replaceAll('\x60','').split('\n').filter(l=>re.test(l))
   .map(l=>l.split('|').slice(1,-1).map(x=>x.trim()))
 const maps = Object.values(v.VOLUME12_MAPS).slice(0,9)
-const main = Object.values(v.VOLUME12_QUESTS).slice(0,9)
+// Preserve the original/added split in FINAL. The full runtime objectives are checked below.
+const productionMain = v.VOLUME12_QUESTS.slice(0,9)
+const main = productionMain.map((q,i)=>i===1||i===2?{...q,objectives:q.objectives.slice(0,2)}:q)
 const old = Object.values(v.VOLUME12_NODES).slice(0,9)
 const puzzles = Object.values(v.VOLUME12_PUZZLES).slice(0,2)
 const monsters = Object.values(v.VOLUME12_MONSTERS).filter(m=>maps.some(x=>x.id===m.mapId))
@@ -196,7 +198,11 @@ const doc=[
   ...puzzles.map(p=>p.title+' · '+v.VOLUME12_DAO_TRACE_REWARD_SOURCES.find(x=>x.triggerTargetId===p.id).id+'\n\n'+json(p)),
   section(design,'### 6.1','## 7.'),
   '## 守关实体与击杀奖励',
-  ...monsters.filter(m=>m.tier==='boss').map(json),
+  ...monsters.filter(m=>m.tier==='boss').map(m=>{
+    if(m.id!=='v12_boss_soul_river_emperor')return json(m)
+    const {phases,v12MechanismTag,...original}=m
+    return json(original)
+  }),
   section(frozen,'## 3.','## 6.').replaceAll('候选','').replaceAll('推荐冻结值','冻结值'),
   '## 新增一次性奖励（A 机关、B 枢纽、C 支线探索、D 隐藏、E 重复首领、F 支线任务、G 成就）',
   md(['组','条目','铜',...items],totals.map(row=>row.map(String))),
@@ -209,3 +215,80 @@ for(const [file,s] of [[prefix+'FROZEN-CONFIG-FINAL.md',doc],['tools/xii-channel
   else assert(read(file)===s,'configuration drift: '+file)
 }
 console.log('IMPL-0A PASS',graph.size,'reachable, including 9 hidden events. Main routes independent of optional content.')
+
+/** Compare live registries, including the merged application data, with the approved ledger. */
+const { EXPLORATION_NODES, EXPLORATION_NODE_MAP, EXPLORATION_PUZZLES } = await import('../src/game/data/explorationData.ts')
+const { QUESTS } = await import('../src/game/data/techniques.ts')
+const { MONSTERS } = await import('../src/game/data/maps.ts')
+const { channelRelics, channelCollections } = await import('../src/game/systems/volume12System.ts')
+const soul = nodes.slice(0,18)
+const registered = EXPLORATION_NODES.filter(n=>maps.slice(0,3).some(m=>m.id===n.mapId))
+assert.equal(registered.length,18)
+assert.equal(soul.filter(n=>n.group!=='old').length,15)
+const normalize = r => {
+  const items=ids.filter(id=>r[id]).map(itemId=>({itemId,count:r[itemId]}))
+  return {copper:r.copper,...(items.length && {items}),...(r.flags && {plotFlags:r.flags})}
+}
+for(const n of soul){
+  const x = EXPLORATION_NODE_MAP[n.id]
+  assert.equal(registered.filter(y=>y.id===n.id).length,1)
+  assert.equal(v.VOLUME12_NODES.find(y=>y.id===n.id),x)
+  assert.equal(x.modId,'perfect_zhetian')
+  assert(x.requireOnMap)
+  assert.deepEqual([x.mapId,x.title,x.summary,x.narrative,x.requiredFlags??[],x.requiredQuestStarted,x.puzzleId],
+    [n.map,n.name,n.condition,n.story,n.requires,n.pre,n.puzzle],n.id)
+  assert.equal(x.category,({C:'side',D:'hidden',E:'repeatable'})[n.group]??'main')
+  assert.equal(x.actionType??'investigate',n.action.split(/[ （]/)[0])
+  assert.equal(x.observationDurationSec,Number(n.action.match(/(\d+)s/)?.[1])||undefined)
+  assert.deepEqual(x.rewards,n.group==='old'?n.first:normalize(n.first),n.id)
+  assert.equal(Boolean(x.skipV12StatSnapshotBonus),n.group!=='old')
+  if(n.group==='D')assert.equal(x.requireMapABComplete,false)
+  if(n.repeat){
+    const r=n.repeat
+    assert(x.repeatable)
+    assert.equal(x.cooldownSec,r.cooldownSec)
+    const items=[{itemId:r.material,count:r.qty}]
+    if(r.L1Chance)items.push({itemId:ids[3],count:1,chance:r.L1Chance})
+    assert.deepEqual(x.repeatRewards,{copper:r.copper,items})
+  }else assert(!x.repeatable && !x.repeatRewards)
+}
+assert.deepEqual(Object.keys(EXPLORATION_NODE_MAP[soul[4].id].encounterReplies),['安抚','询问','静观'])
+for(const [i,q] of productionMain.slice(0,3).entries()){
+  assert.equal(QUESTS.find(y=>y.id===q.id),q)
+  assert.equal(q.type,'main')
+  assert.deepEqual(q.objectives,[...main[i].objectives,...additions(q).map(n=>({
+    type:'explore',targetId:n.id,targetName:n.name,required:1}))])
+}
+for(const [i,x] of extra.slice(0,3).entries()){
+  const q = QUESTS.find(q=>q.id===x.id), sources=soul.filter(n=>n.quest===x.id)
+  assert.equal(q.type,'side')
+  assert.equal(q.title,x.title)
+  assert.equal(q.requiredMapId,x.map)
+  assert.deepEqual(q.requiredPlotFlags,[...sources[0].requires,...(i?sources[0].first.flags:[])])
+  assert.deepEqual(q.objectives,sources.map(n=>({type:'explore',targetId:n.id,targetName:n.name,required:1})))
+  assert.deepEqual(q.rewards,normalize(x.first))
+  assert.equal(channelRelics.find(r=>r.sourceId===q.id).itemId,x.first.relic)
+}
+const ach=channelCollections[0]
+assert.deepEqual(ach.relics.map(x=>x.itemId),extra.slice(0,3).map(x=>x.first.relic))
+assert.equal(ach.id,extra[9].id)
+assert.deepEqual({copper:ach.copper,...Object.fromEntries(ach.items)},extra[9].first)
+const puzzle=EXPLORATION_PUZZLES[soul[7].puzzle]
+assert.equal(EXPLORATION_PUZZLES[soul[12].puzzle].stages.length,1)
+assert.equal(puzzle.stages.length,3)
+assert.deepEqual(puzzle.rewards,{})
+for(const [i,s] of puzzle.stages.entries()){
+  const [id,title,,question,answer,feedback,flag]=stages[i]
+  assert.deepEqual([s.id,s.title,s.prompt+s.options.map(o=>o.id+'.'+o.label).join(' / '),s.solution,s.wrongFeedback,s.stageFlag],
+    [id,title,question,[answer.replaceAll('*','')[0]],feedback,flag])
+}
+const boss=MONSTERS.v12_boss_soul_river_emperor
+assert.equal(boss.v12MechanismTag,'v12_mech_soul_river_convergence')
+const window={cycleSec:10,durationSec:5,baseDropRatio:.24,startImmediately:true,label:'魂河侵袭'}
+assert.deepEqual(boss.phases,[
+  {phaseIndex:1,name:'魂河侵袭',hpThresholdPct:1,atkMult:1,lockHpAtThreshold:true,playerOutputDebuff:window},
+  {phaseIndex:2,name:'万魂护体',hpThresholdPct:.6,atkMult:1.1,lockHpAtThreshold:true,shieldHpRatio:.4,
+    playerOutputDebuff:{...window,activeWhileShieldOnly:true}},
+  {phaseIndex:3,name:'逆流反噬',hpThresholdPct:.25,atkMult:1.22,lockHpAtThreshold:true}
+])
+console.log('IMPL-A PASS · 18 nodes, 3 main + 3 side, 2 arrays, 3 relics, 1 collection, 3 phases')

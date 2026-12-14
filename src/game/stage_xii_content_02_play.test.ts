@@ -183,6 +183,7 @@ it('C6 · all 3 staged arrays, required node, retry, stage flags, offline, persi
     at(s,node);
     assert(!answer(s,pid,stages[0].solution).ok);
     s.lore.plotFlags.push(...n.requires);
+    if (n.pre) s.quests[n.pre] = {questId:n.pre,status:'active',progress:[]};
     const bad=structuredClone(s);
     ending(bad,true);
     assert(!answer(bad,pid,stages[0].solution).ok);
@@ -230,7 +231,8 @@ function claimFixture(s:GameState,i:number) {
 }
 it('C6 · authoritative relics, no inventory, atomic failure/retry, all four achievements and terminal guards',()=>{
   const s=entry();
-  assert(!claimFixture(s,0));
+  assert(!claimFixture(s,3)); // first still-unregistered channel
+  delete s.quests[sources[3]];
   registerSideFixtures();
   assert(!grant(s,sources[1],now));
   const bad=structuredClone(s);

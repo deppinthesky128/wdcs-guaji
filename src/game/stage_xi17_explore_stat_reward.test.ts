@@ -88,6 +88,8 @@ test('V11 Explore Stat Reward Scope: 234 non-repeatable nodes + 1 puzzle have ra
         undefined,
         `Pre-V11 node ${n.id} must not have randomStatBonusPct`
       );
+    } else if (n.id.startsWith('node_v12_') && n.skipV12StatSnapshotBonus && /^node_v12_m0[123]_/.test(n.id)) {
+      assert.equal(n.rewards.randomStatBonusPct, undefined, n.id + ' must not create a new stat source');
     } else if (n.id.startsWith('node_v12_')) {
       assert.equal(n.rewards.randomStatBonusPct, 0.01, `V12 node ${n.id} should grant 0.01`);
     }

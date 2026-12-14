@@ -332,6 +332,7 @@ describe('Stage XII-REALM-HARDEN-01: Cross-Volume Isolation & Growth Integrity H
 
     // V12 xii_ exploration still computes 1% from V12 computeDerivedStats and stores in v12ExploreStatBonuses
     const v12State = imp.state;
+    v12State.currentMapId = 'xii_m01_wan_hun_ferry';
     const v12DerivedBefore = computeDerivedStats(v12State);
     v12State.exploration.completedNodes = v12State.exploration.completedNodes.filter(
       (id) => id !== 'node_v12_m01_ferry_anomaly'

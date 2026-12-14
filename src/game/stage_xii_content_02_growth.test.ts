@@ -1,94 +1,28 @@
 import assert from 'node:assert/strict';
 import { it } from 'node:test';
-import { readFileSync } from 'node:fs';
-import { stripTypeScriptTypes } from 'node:module';
-import { runInNewContext } from 'node:vm';
-import type { GameState } from './types';
 import * as quest from './systems/questSystem';
-import * as xi from './systems/aboveHeavensSystem';
-import { VOLUME11_QUESTS } from './data/aboveHeavensWorldData';
-import { V11_SAFE_HUB_MAP_ID, XI_PROJECTION_BOSS_ID } from './data/aboveHeavensSystemsData';
 import { VOLUME12_QUESTS, VOLUME12_PUZZLES } from './data/volume12WorldData';
-import { MAPS, MONSTERS } from './data/maps';
 import { EXPLORATION_NODE_MAP } from './data/explorationData';
-import { createInitialGameState } from './systems/saveSystem';
-import { toggleModPack } from './systems/characterAppearanceSystem';
 import { grantPlotFlag } from './systems/plotProgressSystem';
-import { ensureSeaOfRealmsState } from './systems/darkErosionSystem';
-import { ensureUltimateAncientLandState } from './systems/ultimateAncientLandSystem';
-import { enterVolume12, canTravelVolume12Map, syncVolume12Progress, advanceV12AuthorityLevel,
+import { enterVolume12, syncVolume12Progress, advanceV12AuthorityLevel,
   getV12CorruptionResistance, attemptV12R29InternalBreakthrough } from './systems/volume12System';
-import { simulatePeriodicEncounter, startCombatActivity, stopActivityIfLeavingCombatMap, tickCombat } from './systems/combatSystem';
+import { simulatePeriodicEncounter } from './systems/combatSystem';
 import { advanceGame, startCraftingActivity, startGatheringActivity, stopActivity } from './systems/engine';
-import { investigateExplorationNode, startTimedExploration, submitPuzzleAttempt } from './systems/explorationSystem';
+import { startTimedExploration, submitPuzzleAttempt } from './systems/explorationSystem';
 import { computeDerivedStats } from './systems/statsSystem';
 import { evaluateV12PanelMultipliers, evaluateV12SysMultiplier } from './systems/v12ScalingMath';
-import { addItemToInventory, getItemCount, equipInventoryItem } from './systems/inventorySystem';
+import { getItemCount, equipInventoryItem } from './systems/inventorySystem';
 import { bosses, prep, seeded } from './stage_xii_content_02_fixtures';
 
-// Reuse XI-17 quest drivers only. Reject their fallback plot writes and replace their
-// projection slayer with actual registered, unenhanced pre-XII equipment.
-function previousVolume() {
-  const src = readFileSync(new URL('./stage_xi17_p2e_ch5_mainline.test.ts',import.meta.url),'utf8');
-  const drivers = src.slice(src.indexOf('function createCh5ReadyState'),src.indexOf('function equipProjectionSlayerBuild'))+
-    src.slice(src.indexOf('function driveCh5QuestsThrough'),src.indexOf("describe('Stage XI-17-P2-E"));
-  const {createCh5ReadyState,advanceMainlineThroughCh4,driveCh5QuestsThrough} =
-    runInNewContext(stripTypeScriptTypes(drivers)+'\n({createCh5ReadyState,advanceMainlineThroughCh4,driveCh5QuestsThrough})',{
-      ...quest,...xi, VOLUME11_QUESTS,V11_SAFE_HUB_MAP_ID,assert,createInitialGameState,toggleModPack,
-      ensureSeaOfRealmsState,ensureUltimateAncientLandState,investigateExplorationNode,addItemToInventory,
-      grantPlotFlag(s:GameState,id:string) {
-        assert(!id.startsWith('flag_xi_') && !id.startsWith('flag_v12_'),id);
-        grantPlotFlag(s,id);
-      },
-      defeatProjectionOnline(s:GameState){fight(s,XI_PROJECTION_BOSS_ID); bindTravel(s)(V11_SAFE_HUB_MAP_ID);},
-    });
-  const s:GameState=createCh5ReadyState();
-  s.level=315;
-  s.skills.artifactForging.level=s.skills.mining.level=s.skills.fishing.level=95;
-  const rng=seeded(20261214);
-  for(const id of ['xiandi_dawn_halberd','xiandi_eternal_robe','jidao_origin_armor',
-    'beyond_origin_warcloak','beyond_origin_greaves','beyond_origin_talisman']){
-    const item=addItemToInventory(s,'eq_'+id,1,{rng})!;
-    const equip=equipInventoryItem(s,item.uid);
-    assert(equip.ok,equip.reason);
-  }
-  advanceMainlineThroughCh4(s);
-  driveCh5QuestsThrough(s);
-  assert(s.defeatedBosses.includes(XI_PROJECTION_BOSS_ID));
-  assert(s.lore.plotFlags.includes('flag_v11_volume_completed'));
-  return s;
-}
-function bindTravel(s:GameState){
-  const app=readFileSync(new URL('../App.tsx',import.meta.url),'utf8');
-  const callback=app.match(/^  const handleTravelMap = [\s\S]*?^  \};/m)![0];
-  const travel=runInNewContext(stripTypeScriptTypes(callback)+'\nhandleTravelMap',{
-    MAPS,canTravelVolume12Map,stopActivityIfLeavingCombatMap,gameState:s,
-    mutateGame:(fn:(d:GameState)=>void)=>fn(s), showToast:assert.fail,soundEngine:{playClick(){}}
-  });
-  return travel;
-}
-let clock=1769001000000;
-function fight(s:GameState,id:string) {
-  const m=MONSTERS[id];
-  const idle=()=>advanceGame(s,.5,{now:clock+=500,rng:()=>.5});
-  stopActivity(s);
-  for(let k=0;k<35 && s.currentHp<computeDerivedStats(s).maxHp;k++) idle();
-  const start=startCombatActivity(s,m.mapId,id,false,clock);
-  assert(start.ok,id+' '+start.reason);
-  const rng=seeded(20261214);
-  for(let i=0;i<6000;i++) {
-    if(tickCombat(s,.1,rng,clock+=100).killed) { console.log('kill',id,(i+1)/10); return; }
-    if(s.activity.type!=='combat') break;
-  }
-  assert.fail(id+' remaining '+s.combat.monsterHp+' '+s.combat.lastDamageText);
-}
+import { previousVolume, fight, bindTravel, clock, stepClock } from './stage_xii_content_02_player';
+
 it('C3 · XI projection, soul channel, refined and pre-convergence forging',t=>{
   t.mock.method(Date,'now',()=>clock);
   t.mock.method(Math,'random',seeded(20261214));
   const s=previousVolume();
   assert(enterVolume12(s,clock).ok);
   const travel=bindTravel(s);
-  const tick=()=>advanceGame(s,.5,{now:clock+=500,rng:()=>.5});
+  const tick=()=>advanceGame(s,.5,{now:stepClock(500),rng:()=>.5});
   for(const q of VOLUME12_QUESTS.slice(0,3)){
     quest.syncUnlockedMaps(s);
     assert(s.unlockedMaps.includes(q.requiredMapId!));
@@ -103,7 +37,7 @@ it('C3 · XI projection, soul channel, refined and pre-convergence forging',t=>{
           for(const stage of VOLUME12_PUZZLES[n.puzzleId].stages) assert(submitPuzzleAttempt(s,n.puzzleId,stage.solution).ok);
         } else {
           assert(startTimedExploration(s,n.id,clock).ok);
-          for(let i=0;i<6;i++)tick();
+          for(let i=0;i<2*n.observationDurationSec!;i++)tick();
         }
         assert(s.exploration!.completedNodes.includes(n.id));
       } else for(let i=0;i<o.required;i++) fight(s,o.targetId);

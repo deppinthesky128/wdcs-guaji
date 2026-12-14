@@ -1,3 +1,4 @@
+import { finishPriorSoulQuest } from './testHelpers/soulRiverPrereqs';
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import React from 'react';
@@ -113,6 +114,7 @@ function createV12Actor(name = '3A2验证者'): GameState {
 }
 
 function completeNodeLegit(state: GameState, nodeId: string): void {
+  finishPriorSoulQuest(state, nodeId);
   const node = VOLUME12_NODES.find((n) => n.id === nodeId);
   assert.ok(node, `Missing node ${nodeId}`);
   if (!state.unlockedMaps.includes(node.mapId)) {

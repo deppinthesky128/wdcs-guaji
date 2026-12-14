@@ -1,3 +1,4 @@
+import { finishPriorSoulQuest } from './testHelpers/soulRiverPrereqs';
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import React from 'react';
@@ -97,6 +98,7 @@ function createV12BaseState(name = '3A1验证者'): GameState {
 }
 
 function completeV12NodeNaturally(state: GameState, nodeId: string): void {
+  finishPriorSoulQuest(state, nodeId);
   const node = VOLUME12_NODES.find((n) => n.id === nodeId);
   assert.ok(node, `V12 node must exist: ${nodeId}`);
   if (!state.unlockedMaps.includes(node.mapId)) {
@@ -591,6 +593,7 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
     completeV12NodeNaturally(state, 'node_v12_m02_wushi_sword_trace');
     completeV12NodeNaturally(state, 'node_v12_m03_counterflow_array');
     solveV12PuzzleNaturally(state, 'puz_v12_soul_counterflow_array');
+    completeV12NodeNaturally(state, 'node_v12_m03_array_control_hub');
     testRecordV12CombatVictory(state, 'v12_boss_soul_river_emperor');
     claimV12QuestNaturally(state, 'q_v12_ch1_03_counterflow_abyss');
     assert.ok((state.volume12?.daoTraceInsight ?? 0) >= 5);

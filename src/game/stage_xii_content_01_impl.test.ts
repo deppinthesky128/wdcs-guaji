@@ -1,3 +1,4 @@
+import { finishPriorSoulQuest } from './testHelpers/soulRiverPrereqs';
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import React from 'react';
@@ -132,6 +133,7 @@ function makeRunner(state: GameState, startNow = BASE_NOW) {
   let cursor = startNow;
 
   const completeNode = (nodeId: string, mapId?: string) => {
+    finishPriorSoulQuest(state, nodeId);
     const def = EXPLORATION_NODE_MAP[nodeId];
     assert.ok(def, `Missing node definition: ${nodeId}`);
     const targetMap = mapId ?? def.mapId;
@@ -267,6 +269,7 @@ function buildZeroHMainlineState(
   runner.completeNode('node_v12_m01_ferry_anomaly');
   runner.completeNode('node_v12_m02_wushi_sword_trace');
   runner.completeNode('node_v12_m03_counterflow_array');
+  runner.completeNode('node_v12_m03_array_control_hub');
   runner.completeNode('node_v12_m04_tomb_survey');
   runner.completeNode('node_v12_m05_illusion_guard');
   runner.killMonster('v12_boss_soul_river_emperor');
@@ -384,7 +387,7 @@ describe('Stage XII-CONTENT-01-IMPL-01: Ancient Netherworld Side-Line Decoupling
       10
     );
 
-    assert.equal(VOLUME12_NODES.length, 34);
+    assert.equal(VOLUME12_NODES.length, 34 + 15); // Original registry + XII soul river additions
     assert.ok(VOLUME12_NODES.some((n) => n.id === 'node_v12_m20_coffin_reunion_dissection'));
     assert.ok(EXPLORATION_NODE_MAP['node_v12_m20_coffin_reunion_dissection']);
 
@@ -454,6 +457,7 @@ describe('Stage XII-CONTENT-01-IMPL-01: Ancient Netherworld Side-Line Decoupling
     runner.completeNode('node_v12_m01_ferry_anomaly');
     runner.completeNode('node_v12_m02_wushi_sword_trace');
     runner.completeNode('node_v12_m03_counterflow_array');
+    runner.completeNode('node_v12_m03_array_control_hub');
     runner.completeNode('node_v12_m04_tomb_survey');
     runner.completeNode('node_v12_m05_illusion_guard');
     runner.killMonster('v12_boss_soul_river_emperor');
@@ -679,6 +683,7 @@ describe('Stage XII-CONTENT-01-IMPL-01: Ancient Netherworld Side-Line Decoupling
     runner.completeNode('node_v12_m01_ferry_anomaly');
     runner.completeNode('node_v12_m02_wushi_sword_trace');
     runner.completeNode('node_v12_m03_counterflow_array');
+    runner.completeNode('node_v12_m03_array_control_hub');
     runner.completeNode('node_v12_m04_tomb_survey');
     runner.completeNode('node_v12_m05_illusion_guard');
     runner.killMonster('v12_boss_soul_river_emperor');
