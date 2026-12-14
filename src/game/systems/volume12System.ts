@@ -163,6 +163,14 @@ export const V12_ALTAR_SAGE_REOPEN_MAX_USES = 2;
 export const V12_ALTAR_SAGE_REOPEN_COOLDOWN_SEC = 12;
 export const V12_ALTAR_CLOSE_COOLDOWN_FLOOR_SEC = 5;
 export const V12_BAD_ENDING_FUTURE_CLOCK_SKEW_MS = 300_000;
+export function readTrustedV12OnlineWallClockNowMs(): number {
+  const rawNow = Date.now();
+  if (!isValidNowTimestamp(rawNow) || rawNow > V12_WINDOW_MAX_CREDIBLE_CLOCK_MS) {
+    return 0;
+  }
+  return Math.floor(rawNow);
+}
+
 export const V12_WINDOW_MAX_CREDIBLE_CLOCK_MS = 4_102_444_800_000;
 
 /**

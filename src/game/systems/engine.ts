@@ -39,6 +39,7 @@ import {
   isOfficialV12GatheringAction,
   isV12Map,
   isValidNowTimestamp,
+  readTrustedV12OnlineWallClockNowMs,
   prepareV12GatherResonancePlan,
   PreparedV12GatherResonancePlan,
   sanitizeV12GatherOnlineLastTickAt,
@@ -145,6 +146,7 @@ export function startGatheringActivity(
     clearBossCombatPhaseResidue(state);
     state.combat.activeMonsterId = null;
   }
+  if (state.activity.type === 'exploration') delete state.exploration?.activeTimers?.[state.activity.nodeId];
   state.activity = {
     type: 'gathering',
     actionId: action.id,
@@ -200,6 +202,7 @@ export function startCraftingActivity(
     clearBossCombatPhaseResidue(state);
     state.combat.activeMonsterId = null;
   }
+  if (state.activity.type === 'exploration') delete state.exploration?.activeTimers?.[state.activity.nodeId];
   state.activity = {
     type: 'crafting',
     recipeId: recipe.id,
@@ -219,6 +222,7 @@ export function startCultivatingActivity(state: GameState, now?: number): void {
     clearBossCombatPhaseResidue(state);
     state.combat.activeMonsterId = null;
   }
+  if (state.activity.type === 'exploration') delete state.exploration?.activeTimers?.[state.activity.nodeId];
   state.activity = {
     type: 'cultivating',
     mode: state.stage === 'immortal' ? 'spiritAbsorption' : 'mortalMeditation',
@@ -250,6 +254,7 @@ export function startImmortalBranchTraining(
     clearBossCombatPhaseResidue(state);
     state.combat.activeMonsterId = null;
   }
+  if (state.activity.type === 'exploration') delete state.exploration?.activeTimers?.[state.activity.nodeId];
   state.activity = { type: 'cultivating', mode };
   const label = mode === 'qiBreathingTrain' ? '灵气吐纳' : '五行修炼';
   appendLog(
@@ -266,6 +271,7 @@ export function stopActivity(state: GameState, now?: number): void {
   if (!checkGlobalSaveWriteAccess(state, effectiveNow, '变更挂机状态').allowed) {
     return;
   }
+  if (state.activity.type === 'exploration') delete state.exploration?.activeTimers?.[state.activity.nodeId];
   const wasBossCombat = isActiveBossCombat(state);
   state.activity = { type: 'idle' };
   state.combat.activeMonsterId = null;
@@ -278,14 +284,6 @@ export function stopActivity(state: GameState, now?: number): void {
 }
 
 export const GAME_SPEED_OPTIONS = [1, 2, 5, 10] as const;
-
-function readTrustedV12OnlineWallClockNowMs(): number {
-  const rawNow = Date.now();
-  if (!isValidNowTimestamp(rawNow) || rawNow > V12_WINDOW_MAX_CREDIBLE_CLOCK_MS) {
-    return 0;
-  }
-  return Math.floor(rawNow);
-}
 
 interface TrustedV12OnlineGatherContext {
   readonly trustedWallNowMs: number;

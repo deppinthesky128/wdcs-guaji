@@ -293,6 +293,11 @@ export function resolveCombatDefeatRetreatTarget(
 }
 
 export function stopActivityIfLeavingCombatMap(state: GameState, nextMapId: string): boolean {
+  if (state.activity.type === 'exploration' && state.activity.mapId !== nextMapId) {
+    delete state.exploration?.activeTimers?.[state.activity.nodeId];
+    state.activity = { type: 'idle' };
+    return true;
+  }
   if (state.activity.type === 'combat' && state.activity.mapId !== nextMapId) {
     state.activity = { type: 'idle' };
     state.combat.activeMonsterId = null;
@@ -373,6 +378,7 @@ export function startCombatActivity(
     return { ok: false, reason: avail.reason ?? '当前无法挑战该目标。' };
   }
 
+  if (state.activity.type === 'exploration') delete state.exploration?.activeTimers?.[state.activity.nodeId];
   state.currentMapId = mapId;
   state.activity = {
     type: 'combat',

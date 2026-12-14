@@ -993,6 +993,7 @@ export interface AchievementDefinition {
 }
 
 export type ActiveActivity =
+  | { type: 'exploration'; nodeId: string; mapId: string }
   | { type: 'idle' }
   | {
       type: 'combat';
@@ -1347,6 +1348,10 @@ export interface ExplorationNodeDefinition {
   targetNpcId?: string;
   npcDialogue?: ExplorationNpcDialogueConfig;
   observationDurationSec?: number;
+  repeatRewards?: {
+    copper: number;
+    items: { itemId: string; count: number | [number, number]; chance?: number }[];
+  };
   cooldownSec?: number;
   /** C-class hidden gate: entry only appears after ALL A+B nodes on this map are completed */
   requireMapABComplete?: boolean;

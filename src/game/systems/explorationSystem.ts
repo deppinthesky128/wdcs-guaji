@@ -59,6 +59,8 @@ import { syncTenFiendsProgress } from './tenFiendsSystem';
 import { syncUpperRealmProgress } from './upperRealmSystem';
 import {
   checkGlobalStateMutationAllowed,
+  readTrustedV12OnlineWallClockNowMs,
+  isV12OfflineSettlementInProgress,
   checkV12OperationAuthority,
   ensureVolume12State,
   getV12ExplorationSpeedMultiplier,
@@ -837,6 +839,8 @@ function finalizeNodeCompletion(
     return { ok: false, message: '该探索事件已完成，记录已收入探索日志。' };
   }
 
+  // Timed repeats have a separate, restricted payout path. Patrol/NPC calls cannot claim them.
+  if (node.repeatRewards) return { ok: false, message: '请完成定时探索。' };
   if (!options?.skipItemConsume) {
     const consumeRes = consumeRequiredItemsIfNeeded(state, node);
     if (!consumeRes.ok) {
@@ -1223,11 +1227,47 @@ export function interactNpcForExploration(
 // Timed Observation / Ritual System (e.g. 10-min 青铜药鼎洗礼观摩)
 // =========================================================================
 
+function onRepeatMap(state: GameState, node: ExplorationNodeDefinition) {
+  return state.currentMapId === node.mapId && state.unlockedMaps.includes(node.mapId) &&
+    checkV12OperationAuthority(state, 'map_travel', node.mapId).ok;
+}
+
+// Only the configured copper and channel materials can leave this settlement.
+const repeatItems = new Set(['mat_v12_soul_sand', 'mat_v12_burial_iron',
+  'mat_v12_star_vein_gold', 'mat_v12_primordial_l1_fragment']);
+
+function settleTimedRepeat(state: GameState, node: ExplorationNodeDefinition, completedAt: number) {
+  const exp = ensureExplorationState(state);
+  const cd = exp.repeatableCooldowns!;
+  const first = !exp.completedNodes.includes(node.id);
+  const rewards = first ? node.rewards : node.repeatRewards!;
+  if (!completedAt || !(completedAt >= (cd[node.id] ?? 0)) || !Number.isFinite(node.cooldownSec) ||
+      !(node.cooldownSec! > 0) || !Number.isSafeInteger(rewards.copper) || rewards.copper! < 0) return false;
+  const draft = { ...state, inventory: structuredClone(state.inventory),
+    codex: { ...state.codex, items: [...state.codex.items] } };
+  for (const item of rewards.items ?? []) {
+    if (!repeatItems.has(item.itemId)) return false;
+    if ('chance' in item && item.chance !== undefined && Math.random() >= item.chance) continue;
+    const n = item.count;
+    const qty = Array.isArray(n) ? n[0] + Math.floor(Math.random() * (n[1] - n[0] + 1)) : n;
+    if (!addItemToInventory(draft, item.itemId, qty)) return false;
+  }
+  state.inventory = draft.inventory;
+  state.codex.items = draft.codex.items;
+  state.copper += rewards.copper!;
+  if (first) exp.completedNodes.push(node.id);
+  if (!exp.discoveredMaps.includes(node.mapId)) exp.discoveredMaps.push(node.mapId);
+  cd[node.id] = completedAt + node.cooldownSec! * 1000;
+  appendLog(state, 'quest', '探索完成【' + node.title + '】', 'jade');
+  return true;
+}
+
 export function startTimedExploration(
   state: GameState,
   nodeId: string,
   now = Date.now()
 ): { ok: boolean; message: string; durationSec?: number } {
+  if (EXPLORATION_NODE_MAP[nodeId]?.repeatRewards) now = readTrustedV12OnlineWallClockNowMs();
   const writeGate = checkGlobalStateMutationAllowed(state, '开启探索观摩', now);
   if (!writeGate.allowed) {
     return { ok: false, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
@@ -1246,7 +1286,15 @@ export function startTimedExploration(
     }
   }
   const exp = ensureExplorationState(state);
-  if (exp.completedNodes.includes(nodeId)) {
+  if (node.repeatRewards) {
+    if (!node.repeatable || !onRepeatMap(state, node) || !now ||
+        !(now >= (exp.repeatableCooldowns![nodeId] ?? 0)) || state.activity.type !== 'idle' ||
+        Object.keys(exp.activeTimers!).length > 0 || isV12OfflineSettlementInProgress(state)) {
+      return { ok: false, message: '请在所属地图空闲且冷却结束后探索。' };
+    }
+  } else if (state.activity.type === 'exploration') {
+    return { ok: false, message: '已有探索正在进行。' };
+  } else if (exp.completedNodes.includes(nodeId)) {
     return { ok: false, message: '该观摩任务已经完成。' };
   }
   if (exp.activeTimers![nodeId]) {
@@ -1269,6 +1317,7 @@ export function startTimedExploration(
     return { ok: false, message: consumeRes.missingText ?? '所需材料不足。' };
   }
 
+  if (node.repeatRewards) state.activity = { type: 'exploration', nodeId, mapId: node.mapId };
   exp.activeTimers![nodeId] = {
     nodeId,
     startedAt: now,
@@ -1301,6 +1350,33 @@ export function tickExplorationTimers(
 
   for (const [nodeId, entry] of Object.entries(timers)) {
     const node = EXPLORATION_NODE_MAP[nodeId];
+    if (node?.repeatRewards) {
+      const owns = state.activity.type === 'exploration' && state.activity.nodeId === nodeId;
+      const cancel = () => {
+        delete timers[nodeId];
+        if (owns) state.activity = { type: 'idle' };
+      };
+      const wall = readTrustedV12OnlineWallClockNowMs();
+      const offline = isV12OfflineSettlementInProgress(state);
+      const now = offline ? Math.min(wall, options?.now ?? 0) : wall;
+      if (!owns || !onRepeatMap(state, node) || !isNodePrereqMet(state, node).ok ||
+          !Number.isFinite(dt) || !now || !(entry.startedAt > 0 && entry.startedAt <= now) ||
+          !(entry.startedAt >= (exp.repeatableCooldowns![nodeId] ?? 0)) ||
+          entry.durationSec !== node.observationDurationSec || !(entry.elapsedSec >= 0 && entry.elapsedSec < entry.durationSec)) {
+        cancel();
+        continue;
+      }
+      const speed = getV12ExplorationSpeedMultiplier(state, node);
+      const remaining = (entry.durationSec - entry.elapsedSec) / speed;
+      if (dt + 1e-9 < remaining) {
+        entry.elapsedSec += dt * speed;
+        continue;
+      }
+      const completedAt = offline ? Math.max(entry.startedAt, now - Math.floor(Math.max(0, dt - remaining) * 1000)) : now;
+      cancel();
+      if (settleTimedRepeat(state, node, completedAt)) completedIds.push(nodeId);
+      continue;
+    }
     if (!node || exp.completedNodes.includes(nodeId)) {
       delete timers[nodeId];
       continue;
@@ -1562,6 +1638,7 @@ export function investigateExplorationNode(
     return { ok: false, message: '该探索事件已完成，记录已收入探索日志。' };
   }
 
+  if (node.repeatRewards) return startTimedExploration(state, nodeId);
   // 1. Repeatable patrol flow (accept -> defeat monsters -> claim -> 30~60m cooldown)
   if (node.actionType === 'repeatable_patrol' || node.repeatable) {
     const rStatus = getRepeatableNodeStatus(state, nodeId, now);
