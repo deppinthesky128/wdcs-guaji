@@ -1,0 +1,2519 @@
+{
+  "nodes": [
+    {
+      "id": "node_v12_m01_ferry_anomaly",
+      "map": "xii_m01_wan_hun_ferry",
+      "name": "渡口魂流观测",
+      "type": "主线",
+      "group": "old",
+      "pre": "q_v12_ch1_01_wan_hun_ferry",
+      "requires": [],
+      "action": "timed_observation / 2s",
+      "condition": "观测完毕",
+      "first": {
+        "copper": 1500000,
+        "items": [
+          {
+            "itemId": "mat_v12_soul_sand",
+            "count": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_m01_ferry_checked",
+          "flag_v12_netherworld_clue_found"
+        ],
+        "cultivationXp": 0,
+        "randomStatBonusPct": 0.01
+      },
+      "story": "黑雾倒吸渡口残魂，流向直指河底深处。",
+      "quest": "q_v12_ch1_01_wan_hun_ferry",
+      "links": "q_v12_ch1_01_wan_hun_ferry / 无 / 无",
+      "dao": [
+        "dao_node_m01"
+      ],
+      "research": []
+    },
+    {
+      "id": "node_v12_m01_abandoned_ferry",
+      "map": "xii_m01_wan_hun_ferry",
+      "name": "无主古渡船",
+      "type": "支线",
+      "group": "C",
+      "requires": [
+        "flag_v12_m01_ferry_checked"
+      ],
+      "action": "timed_observation / 4s",
+      "condition": "勘查渡船",
+      "first": {
+        "copper": 800000,
+        "mat_v12_soul_sand": 2,
+        "flags": [
+          "flag_v12_m01_ferry_boat_inspected"
+        ]
+      },
+      "story": "船舷刻满失踪摆渡人的焦急记号。",
+      "quest": "q_v12_side_m01_unreturned_ferry",
+      "links": "q_v12_side_m01_unreturned_ferry / 无 / 无",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m01_lost_soul_lantern",
+      "map": "xii_m01_wan_hun_ferry",
+      "name": "失落的引魂灯",
+      "type": "支线",
+      "group": "C",
+      "pre": "q_v12_side_m01_unreturned_ferry",
+      "requires": [
+        "flag_v12_m01_ferry_boat_inspected"
+      ],
+      "action": "timed_observation / 5s",
+      "condition": "修复灯芯",
+      "first": {
+        "copper": 1000000,
+        "mat_v12_soul_sand": 2,
+        "flags": [
+          "flag_v12_m01_lantern_repaired"
+        ]
+      },
+      "story": "灯火重燃，照出被强行牵引的亡魂轨迹。",
+      "quest": "q_v12_side_m01_unreturned_ferry",
+      "links": "q_v12_side_m01_unreturned_ferry / 无 / 无",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m01_ferryman_soul_imprint",
+      "map": "xii_m01_wan_hun_ferry",
+      "name": "渡者遗留的魂印",
+      "type": "支线(补)",
+      "group": "C",
+      "pre": "q_v12_side_m01_unreturned_ferry",
+      "requires": [
+        "flag_v12_m01_lantern_repaired"
+      ],
+      "action": "investigate / 即时",
+      "condition": "读取遗言",
+      "first": {
+        "copper": 1200000,
+        "flags": [
+          "flag_v12_m01_ferryman_testament"
+        ]
+      },
+      "story": "渡者临终留印：魂河并非归墟，而是转运通道。",
+      "quest": "q_v12_side_m01_unreturned_ferry",
+      "links": "q_v12_side_m01_unreturned_ferry / 机关线索A / 无",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m01_nameless_remnant",
+      "map": "xii_m01_wan_hun_ferry",
+      "name": "无名残魂",
+      "type": "隐藏",
+      "group": "D",
+      "requires": [
+        "flag_v12_m01_ferry_checked"
+      ],
+      "action": "npc_dialogue（3分支） / 即时",
+      "condition": "任选安抚/询问/静观",
+      "first": {
+        "copper": 1500000,
+        "mat_v12_soul_sand": 3,
+        "flags": [
+          "flag_v12_hid_m01_homeland_done"
+        ]
+      },
+      "story": "隐藏事件《仍记得故乡的人》，三分支均不锁遗物。",
+      "links": "独立隐藏 / 无 / 无",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m01_soul_sand_shoal",
+      "map": "xii_m01_wan_hun_ferry",
+      "name": "沉魂砂浅滩",
+      "type": "可重复",
+      "group": "E",
+      "requires": [
+        "flag_v12_m01_ferry_checked"
+      ],
+      "action": "timed_observation / 15s (CD 60s)",
+      "condition": "完成采集",
+      "first": {
+        "copper": 800000,
+        "mat_v12_soul_sand": 3
+      },
+      "story": "潮汐退去后显露的沉魂砂沉积浅滩。",
+      "links": "无 / 无 / 无",
+      "dao": [],
+      "research": [],
+      "repeat": {
+        "durationSec": 15,
+        "cooldownSec": 60,
+        "copper": 350000,
+        "material": "mat_v12_soul_sand",
+        "qty": [
+          2,
+          3
+        ],
+        "L1Chance": 0
+      }
+    },
+    {
+      "id": "node_v12_m02_wushi_sword_trace",
+      "map": "xii_m02_jiu_qu_soul_river",
+      "name": "九曲魂流观测（无始剑痕）",
+      "type": "主线",
+      "group": "old",
+      "pre": "q_v12_ch1_02_jiu_qu_river",
+      "requires": [],
+      "action": "timed_observation / 2s",
+      "condition": "观测完毕",
+      "first": {
+        "copper": 1500000,
+        "plotFlags": [
+          "flag_v12_sage_wushi_mark",
+          "flag_v12_m02_flow_verified"
+        ],
+        "cultivationXp": 0,
+        "randomStatBonusPct": 0.01
+      },
+      "story": "河道九折处残存古帝剑痕，勉强挡住部分逆流。",
+      "quest": "q_v12_ch1_02_jiu_qu_river",
+      "links": "q_v12_ch1_02_jiu_qu_river / 机关线索B / 无",
+      "dao": [
+        "dao_node_m02"
+      ],
+      "research": []
+    },
+    {
+      "id": "node_v12_m02_jiuqu_return_array",
+      "map": "xii_m02_jiu_qu_soul_river",
+      "name": "沉魂回流阵",
+      "type": "主线(机)",
+      "group": "A",
+      "pre": "q_v12_ch1_02_jiu_qu_river",
+      "requires": [
+        "flag_v12_m02_flow_verified"
+      ],
+      "action": "puzzle_trial / 多阶在线",
+      "condition": "破3阶段机关",
+      "first": {
+        "copper": 2000000,
+        "mat_v12_soul_sand": 3,
+        "flags": [
+          "flag_v12_puz_m02_jiuqu_cleared"
+        ]
+      },
+      "story": "校准引魂/沉魂/逆流三阵眼，削弱守关护盾。",
+      "quest": "q_v12_ch1_02_jiu_qu_river",
+      "puzzle": "puz_v12_m02_jiuqu_return_array",
+      "links": "q_v12_ch1_02_jiu_qu_river(深化) / puz_v12_m02_jiuqu_return_array / 魂河Boss削弱",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m02_epoch_echo_stone",
+      "map": "xii_m02_jiu_qu_soul_river",
+      "name": "纪元残响石",
+      "type": "支线",
+      "group": "C",
+      "requires": [
+        "flag_v12_m02_flow_verified"
+      ],
+      "action": "timed_observation / 5s",
+      "condition": "录存残响",
+      "first": {
+        "copper": 1000000,
+        "mat_v12_soul_sand": 2,
+        "flags": [
+          "flag_v12_m02_epoch_echo_logged"
+        ]
+      },
+      "story": "残响石内封存着三个不同纪元的失魂呼救。",
+      "quest": "q_v12_side_m02_forgotten_epoch",
+      "links": "q_v12_side_m02_forgotten_epoch / 机关线索C / 无",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m02_three_epoch_flow_compare",
+      "map": "xii_m02_jiu_qu_soul_river",
+      "name": "三纪元魂流对照",
+      "type": "支线(补)",
+      "group": "C",
+      "pre": "q_v12_side_m02_forgotten_epoch",
+      "requires": [
+        "flag_v12_m02_epoch_echo_logged"
+      ],
+      "action": "timed_observation / 6s",
+      "condition": "完成对照",
+      "first": {
+        "copper": 1200000,
+        "mat_v12_primordial_l1_fragment": 1,
+        "flags": [
+          "flag_v12_m02_epoch_flow_compared"
+        ]
+      },
+      "story": "对比三纪元流向，证实收割周期高度一致。",
+      "quest": "q_v12_side_m02_forgotten_epoch",
+      "links": "q_v12_side_m02_forgotten_epoch / 无 / 无",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m02_counterflow_islet",
+      "map": "xii_m02_jiu_qu_soul_river",
+      "name": "逆流孤岛",
+      "type": "隐藏",
+      "group": "D",
+      "requires": [
+        "flag_v12_puz_m02_jiuqu_cleared"
+      ],
+      "action": "investigate / 即时",
+      "condition": "登岛探查",
+      "first": {
+        "copper": 1600000,
+        "mat_v12_soul_sand": 3,
+        "flags": [
+          "flag_v12_hid_m02_islet_done"
+        ]
+      },
+      "story": "孤岛阵碑刻着前代修士抵御魂流消解的短诗。",
+      "links": "独立隐藏 / 无 / 无",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m02_remnant_cluster",
+      "map": "xii_m02_jiu_qu_soul_river",
+      "name": "残魂凝聚区",
+      "type": "可重复",
+      "group": "E",
+      "requires": [
+        "flag_v12_m02_flow_verified"
+      ],
+      "action": "timed_observation / 18s (CD 75s)",
+      "condition": "采集残砂",
+      "first": {
+        "copper": 900000,
+        "mat_v12_soul_sand": 3
+      },
+      "story": "九曲回旋处积聚的浓密魂砂与微弱污染碎屑。",
+      "links": "无 / 无 / 无",
+      "dao": [],
+      "research": [],
+      "repeat": {
+        "durationSec": 18,
+        "cooldownSec": 75,
+        "copper": 450000,
+        "material": "mat_v12_soul_sand",
+        "qty": [
+          2,
+          3
+        ],
+        "L1Chance": 0.12
+      }
+    },
+    {
+      "id": "node_v12_m03_counterflow_array",
+      "map": "xii_m03_counterflow_abyss",
+      "name": "逆流古阵观测",
+      "type": "主线",
+      "group": "old",
+      "pre": "q_v12_ch1_03_counterflow_abyss",
+      "requires": [],
+      "action": "puzzle_trial（既有单阶） / 在线",
+      "condition": "破既有单阶阵",
+      "first": {
+        "copper": 1500000,
+        "plotFlags": [
+          "flag_v12_m03_array_cleared"
+        ],
+        "cultivationXp": 0,
+        "randomStatBonusPct": 0.01
+      },
+      "story": "既有逆流古阵渊主阵眼观测与破解。",
+      "quest": "q_v12_ch1_03_counterflow_abyss",
+      "puzzle": "puz_v12_soul_counterflow_array",
+      "links": "q_v12_ch1_03_counterflow_abyss / puz_v12_soul_counterflow_array / 无",
+      "dao": [
+        "dao_node_m03"
+      ],
+      "research": []
+    },
+    {
+      "id": "node_v12_m03_array_control_hub",
+      "map": "xii_m03_counterflow_abyss",
+      "name": "古阵控制枢纽",
+      "type": "主线",
+      "group": "B",
+      "pre": "q_v12_ch1_03_counterflow_abyss",
+      "requires": [
+        "flag_v12_m03_array_cleared"
+      ],
+      "action": "timed_observation / 6s",
+      "condition": "切断分流枢纽",
+      "first": {
+        "copper": 1800000,
+        "mat_v12_soul_sand": 3,
+        "flags": [
+          "flag_v12_m03_hub_suppressed"
+        ]
+      },
+      "story": "强行压制古阵渊中枢，削弱守御仙帝万魂护盾。",
+      "quest": "q_v12_ch1_03_counterflow_abyss",
+      "links": "q_v12_ch1_03_counterflow_abyss(深化) / 无 / 魂河Boss削弱",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m03_soul_stele_shard",
+      "map": "xii_m03_counterflow_abyss",
+      "name": "镇魂碑残片",
+      "type": "支线",
+      "group": "C",
+      "requires": [
+        "flag_v12_m03_array_cleared"
+      ],
+      "action": "timed_observation / 5s",
+      "condition": "收集碑片",
+      "first": {
+        "copper": 1100000,
+        "mat_v12_soul_sand": 2,
+        "flags": [
+          "flag_v12_m03_stele_shard_found"
+        ]
+      },
+      "story": "残碑铭文记载了稳固神魂抵抗侵袭的法门。",
+      "quest": "q_v12_side_m03_upstream_walker",
+      "links": "q_v12_side_m03_upstream_walker / 无 / 战前准备前置",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m03_walker_final_record",
+      "map": "xii_m03_counterflow_abyss",
+      "name": "逆行者的最终记录",
+      "type": "支线(补)",
+      "group": "C",
+      "pre": "q_v12_side_m03_upstream_walker",
+      "requires": [
+        "flag_v12_m03_stele_shard_found"
+      ],
+      "action": "investigate / 即时",
+      "condition": "破译遗录",
+      "first": {
+        "copper": 1400000,
+        "mat_v12_primordial_l1_fragment": 1,
+        "flags": [
+          "flag_v12_m03_walker_record_read"
+        ]
+      },
+      "story": "古代逆行者止步于古阵渊前，留下破盾要点。",
+      "quest": "q_v12_side_m03_upstream_walker",
+      "links": "q_v12_side_m03_upstream_walker / 无 / 魂河Boss支线削弱",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m03_abyss_upstream_walker",
+      "map": "xii_m03_counterflow_abyss",
+      "name": "深渊中的逆行者",
+      "type": "隐藏",
+      "group": "D",
+      "requires": [
+        "flag_v12_m03_hub_suppressed"
+      ],
+      "action": "npc_dialogue / 即时",
+      "condition": "与残影对话",
+      "first": {
+        "copper": 1800000,
+        "pill_v12_clear_origin_elixir": 1,
+        "flags": [
+          "flag_v12_hid_m03_walker_done"
+        ]
+      },
+      "story": "深渊边沿一缕不灭残影向后来者致意。",
+      "links": "独立隐藏 / 无 / 无",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m03_array_rune_residue",
+      "map": "xii_m03_counterflow_abyss",
+      "name": "魂河阵纹残留",
+      "type": "可重复",
+      "group": "E",
+      "requires": [
+        "flag_v12_m03_array_cleared"
+      ],
+      "action": "timed_observation / 20s (CD 90s)",
+      "condition": "收集阵屑",
+      "first": {
+        "copper": 1000000,
+        "mat_v12_soul_sand": 3
+      },
+      "story": "古阵溃散后不断析出的沉魂砂与阵纹微屑。",
+      "links": "无 / 无 / 无",
+      "dao": [],
+      "research": [],
+      "repeat": {
+        "durationSec": 20,
+        "cooldownSec": 90,
+        "copper": 550000,
+        "material": "mat_v12_soul_sand",
+        "qty": 3,
+        "L1Chance": 0.18
+      }
+    },
+    {
+      "id": "node_v12_m04_tomb_survey",
+      "map": "xii_m04_emperor_burial_waste",
+      "name": "帝尸异常调查",
+      "type": "主线",
+      "group": "old",
+      "pre": "q_v12_ch2_01_burial_waste",
+      "requires": [],
+      "action": "timed_observation / 2s",
+      "condition": "调查完毕",
+      "first": {
+        "copper": 1500000,
+        "items": [
+          {
+            "itemId": "mat_v12_burial_iron",
+            "count": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_m04_tomb_surveyed",
+          "flag_v12_netherworld_clue_found"
+        ],
+        "cultivationXp": 0,
+        "randomStatBonusPct": 0.01
+      },
+      "story": "荒原帝尸并未自然腐朽，反而呈现被收容转化迹象。",
+      "quest": "q_v12_ch2_01_burial_waste",
+      "links": "q_v12_ch2_01_burial_waste / 无 / 无",
+      "dao": [
+        "dao_node_m04"
+      ],
+      "research": []
+    },
+    {
+      "id": "node_v12_m04_nameless_tomb_stele",
+      "map": "xii_m04_emperor_burial_waste",
+      "name": "无名葬碑",
+      "type": "支线",
+      "group": "C",
+      "requires": [
+        "flag_v12_m04_tomb_surveyed"
+      ],
+      "action": "timed_observation / 4s",
+      "condition": "拓印残碑",
+      "first": {
+        "copper": 900000,
+        "mat_v12_burial_iron": 2,
+        "flags": [
+          "flag_v12_m04_stele_rubbed"
+        ]
+      },
+      "story": "残碑刻意抹去了帝号，仅留守土不退四字。",
+      "quest": "q_v12_side_m04_nameless_emperor",
+      "links": "q_v12_side_m04_nameless_emperor / 无 / 无",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m04_emperor_bone_deposit",
+      "map": "xii_m04_emperor_burial_waste",
+      "name": "帝骨沉积区",
+      "type": "支线",
+      "group": "C",
+      "pre": "q_v12_side_m04_nameless_emperor",
+      "requires": [
+        "flag_v12_m04_stele_rubbed"
+      ],
+      "action": "timed_observation / 5s",
+      "condition": "鉴别遗骨",
+      "first": {
+        "copper": 1100000,
+        "mat_v12_burial_iron": 2,
+        "flags": [
+          "flag_v12_m04_bones_identified"
+        ]
+      },
+      "story": "辨识原创古帝战甲与断戟，确认为自封防堕者。",
+      "quest": "q_v12_side_m04_nameless_emperor",
+      "links": "q_v12_side_m04_nameless_emperor / 机关线索A / 无",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m04_ancient_war_scars",
+      "map": "xii_m04_emperor_burial_waste",
+      "name": "古代帝战残痕",
+      "type": "支线(补)",
+      "group": "C",
+      "pre": "q_v12_side_m04_nameless_emperor",
+      "requires": [
+        "flag_v12_m04_bones_identified"
+      ],
+      "action": "investigate / 即时",
+      "condition": "还原生平",
+      "first": {
+        "copper": 1300000,
+        "flags": [
+          "flag_v12_m04_emperor_life_restored"
+        ]
+      },
+      "story": "拼合无名古帝生平，明确葬坑实为收容转化场。",
+      "quest": "q_v12_side_m04_nameless_emperor",
+      "links": "q_v12_side_m04_nameless_emperor / 无 / 无",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m04_untainted_remains",
+      "map": "xii_m04_emperor_burial_waste",
+      "name": "未被侵染的遗骸",
+      "type": "隐藏",
+      "group": "D",
+      "requires": [
+        "flag_v12_m04_tomb_surveyed"
+      ],
+      "action": "npc_dialogue / 即时",
+      "condition": "礼敬遗骸",
+      "first": {
+        "copper": 1600000,
+        "mat_v12_burial_iron": 3,
+        "flags": [
+          "flag_v12_hid_m04_untainted_done"
+        ]
+      },
+      "story": "一具以纯粹道火自焚防侵染的原创无名古帝遗骸。",
+      "links": "独立隐藏 / 无 / 无",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m04_burial_soil_stratum",
+      "map": "xii_m04_emperor_burial_waste",
+      "name": "葬土沉积层",
+      "type": "可重复",
+      "group": "E",
+      "requires": [
+        "flag_v12_m04_tomb_surveyed"
+      ],
+      "action": "timed_observation / 15s (CD 60s)",
+      "condition": "采集玄铁",
+      "first": {
+        "copper": 900000,
+        "mat_v12_burial_iron": 3
+      },
+      "story": "帝血浸染亿万年而成的葬土玄铁浅层矿脉。",
+      "links": "无 / 无 / 无",
+      "dao": [],
+      "research": [],
+      "repeat": {
+        "durationSec": 15,
+        "cooldownSec": 60,
+        "copper": 400000,
+        "material": "mat_v12_burial_iron",
+        "qty": [
+          2,
+          3
+        ],
+        "L1Chance": 0
+      }
+    },
+    {
+      "id": "node_v12_m05_illusion_guard",
+      "map": "xii_m05_myriad_emperor_mausoleum",
+      "name": "沉眠古棺调查",
+      "type": "主线",
+      "group": "old",
+      "pre": "q_v12_ch2_02_emperor_mausoleum",
+      "requires": [],
+      "action": "timed_observation / 2s",
+      "condition": "调查完毕",
+      "first": {
+        "copper": 1500000,
+        "plotFlags": [
+          "flag_v12_m05_illusion_resisted"
+        ],
+        "cultivationXp": 0,
+        "randomStatBonusPct": 0.01
+      },
+      "story": "探查万帝沉眠陵棺群，辨别三类截然不同的古棺状态。",
+      "quest": "q_v12_ch2_02_emperor_mausoleum",
+      "links": "q_v12_ch2_02_emperor_mausoleum / 机关线索B / 无",
+      "dao": [
+        "dao_node_m05"
+      ],
+      "research": [
+        "res_pri_m05_illusion"
+      ]
+    },
+    {
+      "id": "node_v12_m05_three_coffin_seal",
+      "map": "xii_m05_myriad_emperor_mausoleum",
+      "name": "三棺封印阵",
+      "type": "主线(机)",
+      "group": "A",
+      "pre": "q_v12_ch2_02_emperor_mausoleum",
+      "requires": [
+        "flag_v12_m05_illusion_resisted"
+      ],
+      "action": "puzzle_trial / 多阶在线",
+      "condition": "破3阶段机关",
+      "first": {
+        "copper": 2200000,
+        "mat_v12_burial_iron": 3,
+        "flags": [
+          "flag_v12_puz_m05_coffins_sealed"
+        ]
+      },
+      "story": "依证据分别处置寂灭/回生/黑祭三棺，削弱守棺复苏。",
+      "quest": "q_v12_ch2_02_emperor_mausoleum",
+      "puzzle": "puz_v12_m05_three_coffin_seal",
+      "links": "q_v12_ch2_02_emperor_mausoleum(深化) / puz_v12_m05_three_coffin_seal / 葬坑Boss削弱",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m05_coffin_eulogy",
+      "map": "xii_m05_myriad_emperor_mausoleum",
+      "name": "古棺祭文",
+      "type": "支线",
+      "group": "C",
+      "requires": [
+        "flag_v12_m05_illusion_resisted"
+      ],
+      "action": "timed_observation / 5s",
+      "condition": "译读祭文",
+      "first": {
+        "copper": 1100000,
+        "mat_v12_burial_iron": 2,
+        "flags": [
+          "flag_v12_m05_eulogy_decoded"
+        ]
+      },
+      "story": "祭文揭露部分古棺并非自然入殓，而是被外力封存。",
+      "quest": "q_v12_side_m05_last_voice_in_coffin",
+      "links": "q_v12_side_m05_last_voice_in_coffin / 机关线索C / 无",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m05_mausoleum_seal_log",
+      "map": "xii_m05_myriad_emperor_mausoleum",
+      "name": "沉眠陵封棺记录",
+      "type": "支线(补)",
+      "group": "C",
+      "pre": "q_v12_side_m05_last_voice_in_coffin",
+      "requires": [
+        "flag_v12_m05_eulogy_decoded"
+      ],
+      "action": "timed_observation / 6s",
+      "condition": "核对封棺录",
+      "first": {
+        "copper": 1300000,
+        "mat_v12_primordial_l1_fragment": 1,
+        "flags": [
+          "flag_v12_m05_seal_log_checked"
+        ]
+      },
+      "story": "封棺录标明了三类古棺的正确压制与断流手法。",
+      "quest": "q_v12_side_m05_last_voice_in_coffin",
+      "links": "q_v12_side_m05_last_voice_in_coffin / 无 / 无",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m05_sealed_emperor_will",
+      "map": "xii_m05_myriad_emperor_mausoleum",
+      "name": "被封存的帝念",
+      "type": "隐藏",
+      "group": "D",
+      "requires": [
+        "flag_v12_puz_m05_coffins_sealed"
+      ],
+      "action": "npc_dialogue / 即时",
+      "condition": "承接帝念",
+      "first": {
+        "copper": 1700000,
+        "mat_v12_burial_iron": 3,
+        "flags": [
+          "flag_v12_hid_m05_will_done"
+        ]
+      },
+      "story": "一缕清醒帝念警示黑棺窟的回生祭阵尚未停歇。",
+      "links": "独立隐藏 / 无 / 无",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m05_coffin_periphery",
+      "map": "xii_m05_myriad_emperor_mausoleum",
+      "name": "沉眠棺群外围",
+      "type": "可重复",
+      "group": "E",
+      "requires": [
+        "flag_v12_m05_illusion_resisted"
+      ],
+      "action": "timed_observation / 18s (CD 75s)",
+      "condition": "采集外围材",
+      "first": {
+        "copper": 1000000,
+        "mat_v12_burial_iron": 3
+      },
+      "story": "棺群外围剥落的封棺铁屑与微弱污染尘埃。",
+      "links": "无 / 无 / 无",
+      "dao": [],
+      "research": [],
+      "repeat": {
+        "durationSec": 18,
+        "cooldownSec": 75,
+        "copper": 500000,
+        "material": "mat_v12_burial_iron",
+        "qty": [
+          2,
+          3
+        ],
+        "L1Chance": 0.12
+      }
+    },
+    {
+      "id": "node_v12_m06_duande_counsel",
+      "map": "xii_m06_black_coffin_sacrifice_cavern",
+      "name": "黑棺献祭阵（段德示警）",
+      "type": "主线",
+      "group": "old",
+      "pre": "q_v12_ch2_03_coffin_cavern",
+      "requires": [],
+      "action": "npc_dialogue / 即时",
+      "condition": "与段德残影对话",
+      "first": {
+        "copper": 1500000,
+        "plotFlags": [
+          "flag_v12_sage_duande_mark",
+          "flag_v12_m06_altar_broken"
+        ],
+        "cultivationXp": 0,
+        "randomStatBonusPct": 0.01
+      },
+      "story": "段德残影点破黑棺献祭窟正在抽取帝尸余温。",
+      "quest": "q_v12_ch2_03_coffin_cavern",
+      "links": "q_v12_ch2_03_coffin_cavern / 无 / 无",
+      "dao": [
+        "dao_node_m06"
+      ],
+      "research": [
+        "res_rev_m06_duande"
+      ]
+    },
+    {
+      "id": "node_v12_m06_revival_altar_hub",
+      "map": "xii_m06_black_coffin_sacrifice_cavern",
+      "name": "回生祭阵枢纽",
+      "type": "主线",
+      "group": "B",
+      "pre": "q_v12_ch2_03_coffin_cavern",
+      "requires": [
+        "flag_v12_m06_altar_broken"
+      ],
+      "action": "timed_observation / 6s",
+      "condition": "阻断回生脉",
+      "first": {
+        "copper": 2000000,
+        "mat_v12_burial_iron": 3,
+        "flags": [
+          "flag_v12_m06_revival_hub_cut"
+        ]
+      },
+      "story": "斩断祭阵外围输液支脉，削弱守棺仙帝回生比例。",
+      "quest": "q_v12_ch2_03_coffin_cavern",
+      "links": "q_v12_ch2_03_coffin_cavern(深化) / 无 / 葬坑Boss削弱",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m06_emperor_seal_ruins",
+      "map": "xii_m06_black_coffin_sacrifice_cavern",
+      "name": "帝尸封禁遗迹",
+      "type": "支线",
+      "group": "C",
+      "requires": [
+        "flag_v12_m06_altar_broken"
+      ],
+      "action": "timed_observation / 5s",
+      "condition": "查勘封禁阵",
+      "first": {
+        "copper": 1200000,
+        "mat_v12_burial_iron": 2,
+        "flags": [
+          "flag_v12_m06_seal_ruins_checked"
+        ]
+      },
+      "story": "封禁遗迹显示多具古棺的能量被定向抽离。",
+      "quest": "q_v12_side_m06_beyond_black_coffin",
+      "links": "q_v12_side_m06_beyond_black_coffin / 无 / 战前准备前置",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m06_altar_power_outflow",
+      "map": "xii_m06_black_coffin_sacrifice_cavern",
+      "name": "祭阵力量去向",
+      "type": "支线(补)",
+      "group": "C",
+      "pre": "q_v12_side_m06_beyond_black_coffin",
+      "requires": [
+        "flag_v12_m06_seal_ruins_checked"
+      ],
+      "action": "investigate / 即时",
+      "condition": "追踪去向",
+      "first": {
+        "copper": 1500000,
+        "mat_v12_primordial_l1_fragment": 1,
+        "flags": [
+          "flag_v12_m06_outflow_traced"
+        ]
+      },
+      "story": "确认力量流向未知深处，并掌握压制局部回生的诀窍。",
+      "quest": "q_v12_side_m06_beyond_black_coffin",
+      "links": "q_v12_side_m06_beyond_black_coffin / 无 / 葬坑Boss支线削弱",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m06_empty_coffin_outside",
+      "map": "xii_m06_black_coffin_sacrifice_cavern",
+      "name": "祭阵之外的空棺",
+      "type": "隐藏",
+      "group": "D",
+      "requires": [
+        "flag_v12_m06_revival_hub_cut"
+      ],
+      "action": "investigate / 即时",
+      "condition": "查验空棺",
+      "first": {
+        "copper": 1900000,
+        "pill_v12_clear_origin_elixir": 1,
+        "flags": [
+          "flag_v12_hid_m06_empty_coffin_done"
+        ]
+      },
+      "story": "一口完好无损却早已空置的古棺，内壁刻有外移坐标。",
+      "links": "独立隐藏 / 无 / 无",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m06_black_coffin_residue",
+      "map": "xii_m06_black_coffin_sacrifice_cavern",
+      "name": "黑棺残留物",
+      "type": "可重复",
+      "group": "E",
+      "requires": [
+        "flag_v12_m06_altar_broken"
+      ],
+      "action": "timed_observation / 20s (CD 90s)",
+      "condition": "收集残铁",
+      "first": {
+        "copper": 1100000,
+        "mat_v12_burial_iron": 3
+      },
+      "story": "献祭窟边缘凝结的葬土玄铁块与黑雾碎屑。",
+      "links": "无 / 无 / 无",
+      "dao": [],
+      "research": [],
+      "repeat": {
+        "durationSec": 20,
+        "cooldownSec": 90,
+        "copper": 600000,
+        "material": "mat_v12_burial_iron",
+        "qty": 3,
+        "L1Chance": 0.18
+      }
+    },
+    {
+      "id": "node_v12_m07_east_pole_flow",
+      "map": "xii_m07_east_pole_sunken_star",
+      "name": "东极法则观测",
+      "type": "主线",
+      "group": "old",
+      "pre": "q_v12_ch3_01_east_pole",
+      "requires": [],
+      "action": "timed_observation / 2s",
+      "condition": "观测完毕",
+      "first": {
+        "copper": 1500000,
+        "items": [
+          {
+            "itemId": "mat_v12_star_vein_gold",
+            "count": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_m07_east_mapped"
+        ],
+        "cultivationXp": 0,
+        "randomStatBonusPct": 0.01
+      },
+      "story": "东极浮土星辰法则呈人工锚定特征，牵引周天坐标。",
+      "quest": "q_v12_ch3_01_east_pole",
+      "links": "q_v12_ch3_01_east_pole / 无 / 无",
+      "dao": [
+        "dao_node_m07"
+      ],
+      "research": []
+    },
+    {
+      "id": "node_v12_m07_sunken_star_ruins",
+      "map": "xii_m07_east_pole_sunken_star",
+      "name": "沉星遗迹",
+      "type": "支线",
+      "group": "C",
+      "requires": [
+        "flag_v12_m07_east_mapped"
+      ],
+      "action": "timed_observation / 4s",
+      "condition": "勘测遗迹",
+      "first": {
+        "copper": 1000000,
+        "mat_v12_star_vein_gold": 2,
+        "flags": [
+          "flag_v12_m07_star_ruins_checked"
+        ]
+      },
+      "story": "遗迹星轨铭文记录着浮土被改作空间锚的始末。",
+      "quest": "q_v12_side_m07_unfalling_star",
+      "links": "q_v12_side_m07_unfalling_star / 无 / 无",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m07_ancient_boundary_stele",
+      "map": "xii_m07_east_pole_sunken_star",
+      "name": "古代定界碑",
+      "type": "支线",
+      "group": "C",
+      "pre": "q_v12_side_m07_unfalling_star",
+      "requires": [
+        "flag_v12_m07_star_ruins_checked"
+      ],
+      "action": "timed_observation / 5s",
+      "condition": "校对碑文",
+      "first": {
+        "copper": 1200000,
+        "mat_v12_star_vein_gold": 2,
+        "flags": [
+          "flag_v12_m07_boundary_stele_read"
+        ]
+      },
+      "story": "定界碑标注了“东极定位”的原始基准方位。",
+      "quest": "q_v12_side_m07_unfalling_star",
+      "links": "q_v12_side_m07_unfalling_star / 机关线索A / 无",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m07_star_rune_restore",
+      "map": "xii_m07_east_pole_sunken_star",
+      "name": "沉星阵纹复原",
+      "type": "支线(补)",
+      "group": "C",
+      "pre": "q_v12_side_m07_unfalling_star",
+      "requires": [
+        "flag_v12_m07_boundary_stele_read"
+      ],
+      "action": "investigate / 即时",
+      "condition": "复原阵纹",
+      "first": {
+        "copper": 1400000,
+        "flags": [
+          "flag_v12_m07_star_rune_restored"
+        ]
+      },
+      "story": "复原沉星古纹，确认东极锚点曾用来抵御空间崩塌。",
+      "quest": "q_v12_side_m07_unfalling_star",
+      "links": "q_v12_side_m07_unfalling_star / 无 / 无",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m07_immovable_star",
+      "map": "xii_m07_east_pole_sunken_star",
+      "name": "不动之星",
+      "type": "隐藏",
+      "group": "D",
+      "requires": [
+        "flag_v12_m07_east_mapped"
+      ],
+      "action": "investigate / 即时",
+      "condition": "观测星核",
+      "first": {
+        "copper": 1700000,
+        "mat_v12_star_vein_gold": 3,
+        "flags": [
+          "flag_v12_hid_m07_star_done"
+        ]
+      },
+      "story": "唯一抗拒牵引的微光星核，记录着远古定界誓言。",
+      "links": "独立隐藏 / 无 / 无",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m07_sunken_star_ore",
+      "map": "xii_m07_east_pole_sunken_star",
+      "name": "沉星矿层",
+      "type": "可重复",
+      "group": "E",
+      "requires": [
+        "flag_v12_m07_east_mapped"
+      ],
+      "action": "timed_observation / 15s (CD 60s)",
+      "condition": "采集星金",
+      "first": {
+        "copper": 1000000,
+        "mat_v12_star_vein_gold": 3
+      },
+      "story": "沉星碎裂处析出的高纯度沉星地脉金矿层。",
+      "links": "无 / 无 / 无",
+      "dao": [],
+      "research": [],
+      "repeat": {
+        "durationSec": 15,
+        "cooldownSec": 60,
+        "copper": 450000,
+        "material": "mat_v12_star_vein_gold",
+        "qty": [
+          2,
+          3
+        ],
+        "L1Chance": 0
+      }
+    },
+    {
+      "id": "node_v12_m08_epoch_warning",
+      "map": "xii_m08_four_poles_broken_plain",
+      "name": "断界坐标调查",
+      "type": "主线",
+      "group": "old",
+      "pre": "q_v12_ch3_02_four_poles_plain",
+      "requires": [],
+      "action": "timed_observation / 2s",
+      "condition": "调查完毕",
+      "first": {
+        "copper": 1500000,
+        "plotFlags": [
+          "flag_v12_m08_warning_seen"
+        ],
+        "cultivationXp": 0,
+        "randomStatBonusPct": 0.01
+      },
+      "story": "断界原空间裂谷密布，四极坐标呈系统性偏移。",
+      "quest": "q_v12_ch3_02_four_poles_plain",
+      "links": "q_v12_ch3_02_four_poles_plain / 机关线索B / 无",
+      "dao": [
+        "dao_node_m08"
+      ],
+      "research": []
+    },
+    {
+      "id": "node_v12_m08_four_poles_coord_array",
+      "map": "xii_m08_four_poles_broken_plain",
+      "name": "四极坐标阵",
+      "type": "主线(机)",
+      "group": "A",
+      "pre": "q_v12_ch3_02_four_poles_plain",
+      "requires": [
+        "flag_v12_m08_warning_seen"
+      ],
+      "action": "puzzle_trial / 4阶在线",
+      "condition": "破4阶段机关",
+      "first": {
+        "copper": 2500000,
+        "mat_v12_star_vein_gold": 3,
+        "flags": [
+          "flag_v12_puz_m08_coords_calibrated"
+        ]
+      },
+      "story": "依次校准东/南/西/北四极阵位，削弱镇狱仙帝压制。",
+      "quest": "q_v12_ch3_02_four_poles_plain",
+      "puzzle": "puz_v12_m08_four_poles_coord_array",
+      "links": "q_v12_ch3_02_four_poles_plain(深化) / puz_v12_m08_four_poles_coord_array / 四极Boss削弱",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m08_shattered_boundary_stele",
+      "map": "xii_m08_four_poles_broken_plain",
+      "name": "破碎界碑",
+      "type": "支线",
+      "group": "C",
+      "requires": [
+        "flag_v12_m08_warning_seen"
+      ],
+      "action": "timed_observation / 5s",
+      "condition": "拼合界碑",
+      "first": {
+        "copper": 1200000,
+        "mat_v12_star_vein_gold": 2,
+        "flags": [
+          "flag_v12_m08_broken_stele_read"
+        ]
+      },
+      "story": "碎碑记载着南极维系与西极阻隔的古老刻度。",
+      "quest": "q_v12_side_m08_beyond_broken_plain",
+      "links": "q_v12_side_m08_beyond_broken_plain / 机关线索C / 无",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m08_lost_realm_coords",
+      "map": "xii_m08_four_poles_broken_plain",
+      "name": "失落界域坐标",
+      "type": "支线(补)",
+      "group": "C",
+      "pre": "q_v12_side_m08_beyond_broken_plain",
+      "requires": [
+        "flag_v12_m08_broken_stele_read"
+      ],
+      "action": "timed_observation / 6s",
+      "condition": "推演坐标",
+      "first": {
+        "copper": 1400000,
+        "mat_v12_primordial_l1_fragment": 1,
+        "flags": [
+          "flag_v12_m08_lost_coords_mapped"
+        ]
+      },
+      "story": "还原断界彼端失落古界残存坐标，证实外围空间被重编。",
+      "quest": "q_v12_side_m08_beyond_broken_plain",
+      "links": "q_v12_side_m08_beyond_broken_plain / 无 / 无",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m08_rift_interlayer_ruins",
+      "map": "xii_m08_four_poles_broken_plain",
+      "name": "夹层中的遗迹",
+      "type": "隐藏",
+      "group": "D",
+      "requires": [
+        "flag_v12_puz_m08_coords_calibrated"
+      ],
+      "action": "investigate / 即时",
+      "condition": "探查夹层",
+      "first": {
+        "copper": 1800000,
+        "mat_v12_star_vein_gold": 3,
+        "flags": [
+          "flag_v12_hid_m08_interlayer_done"
+        ]
+      },
+      "story": "空间夹层封存着一块未受污染的古界星图碎片。",
+      "links": "独立隐藏 / 无 / 无",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m08_domain_rift",
+      "map": "xii_m08_four_poles_broken_plain",
+      "name": "界域裂隙",
+      "type": "可重复",
+      "group": "E",
+      "requires": [
+        "flag_v12_m08_warning_seen"
+      ],
+      "action": "timed_observation / 18s (CD 75s)",
+      "condition": "采集裂隙材",
+      "first": {
+        "copper": 1100000,
+        "mat_v12_star_vein_gold": 3
+      },
+      "story": "裂隙边缘周期性喷吐的地脉金砂与空间碎屑。",
+      "links": "无 / 无 / 无",
+      "dao": [],
+      "research": [],
+      "repeat": {
+        "durationSec": 18,
+        "cooldownSec": 75,
+        "copper": 550000,
+        "material": "mat_v12_star_vein_gold",
+        "qty": [
+          2,
+          3
+        ],
+        "L1Chance": 0.12
+      }
+    },
+    {
+      "id": "node_v12_m09_sever_four_chains",
+      "map": "xii_m09_prison_pillar_abyss",
+      "name": "天柱镇锁调查",
+      "type": "主线",
+      "group": "old",
+      "pre": "q_v12_ch3_03_prison_pillar",
+      "requires": [],
+      "action": "puzzle_trial（既有单阶） / 在线",
+      "condition": "破既有单阶锁",
+      "first": {
+        "copper": 1500000,
+        "plotFlags": [
+          "flag_v12_sage_four_poles_mark",
+          "flag_v12_m09_chains_cut"
+        ],
+        "cultivationXp": 0,
+        "randomStatBonusPct": 0.01
+      },
+      "story": "既有镇狱天柱渊主锁链解封与调查。",
+      "quest": "q_v12_ch3_03_prison_pillar",
+      "puzzle": "puz_v12_four_poles_chains",
+      "links": "q_v12_ch3_03_prison_pillar / puz_v12_four_poles_chains / 无",
+      "dao": [
+        "dao_node_m09"
+      ],
+      "research": []
+    },
+    {
+      "id": "node_v12_m09_four_poles_law_hub",
+      "map": "xii_m09_prison_pillar_abyss",
+      "name": "四极法则枢纽",
+      "type": "主线",
+      "group": "B",
+      "pre": "q_v12_ch3_03_prison_pillar",
+      "requires": [
+        "flag_v12_m09_chains_cut"
+      ],
+      "action": "timed_observation / 6s",
+      "condition": "泄压法则枢纽",
+      "first": {
+        "copper": 2200000,
+        "mat_v12_star_vein_gold": 3,
+        "flags": [
+          "flag_v12_m09_law_hub_vented"
+        ]
+      },
+      "story": "卸载天柱核心法则压制，削弱守关Boss护界减伤。",
+      "quest": "q_v12_ch3_03_prison_pillar",
+      "links": "q_v12_ch3_03_prison_pillar(深化) / 无 / 四极Boss削弱",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m09_pillar_rune_carving",
+      "map": "xii_m09_prison_pillar_abyss",
+      "name": "天柱阵纹遗刻",
+      "type": "支线",
+      "group": "C",
+      "requires": [
+        "flag_v12_m09_chains_cut"
+      ],
+      "action": "timed_observation / 5s",
+      "condition": "临摹阵纹",
+      "first": {
+        "copper": 1300000,
+        "mat_v12_star_vein_gold": 2,
+        "flags": [
+          "flag_v12_m09_pillar_carving_read"
+        ]
+      },
+      "story": "天柱底部的古老遗刻记录着四极合流的几何法门。",
+      "quest": "q_v12_side_m09_pillar_end_coords",
+      "links": "q_v12_side_m09_pillar_end_coords / 无 / 战前准备前置",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m09_pillar_seal_history",
+      "map": "xii_m09_prison_pillar_abyss",
+      "name": "天柱镇锁历史记录",
+      "type": "支线(补)",
+      "group": "C",
+      "pre": "q_v12_side_m09_pillar_end_coords",
+      "requires": [
+        "flag_v12_m09_pillar_carving_read"
+      ],
+      "action": "investigate / 即时",
+      "condition": "归档历史",
+      "first": {
+        "copper": 1600000,
+        "mat_v12_primordial_l1_fragment": 1,
+        "flags": [
+          "flag_v12_m09_seal_history_logged"
+        ]
+      },
+      "story": "查明四极原本用于定界，后被外力改作三道门户。",
+      "quest": "q_v12_side_m09_pillar_end_coords",
+      "links": "q_v12_side_m09_pillar_end_coords / 无 / 四极Boss支线削弱",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m09_coords_beyond_poles",
+      "map": "xii_m09_prison_pillar_abyss",
+      "name": "四极之外的坐标",
+      "type": "隐藏",
+      "group": "D",
+      "requires": [
+        "flag_v12_m09_law_hub_vented"
+      ],
+      "action": "investigate / 即时",
+      "condition": "解析远方坐标",
+      "first": {
+        "copper": 2000000,
+        "pill_v12_clear_origin_elixir": 1,
+        "flags": [
+          "flag_v12_hid_m09_beyond_done"
+        ]
+      },
+      "story": "四极坐标之外出现一处灰雾边境的微弱共振点。",
+      "links": "独立隐藏 / 无 / 无",
+      "dao": [],
+      "research": []
+    },
+    {
+      "id": "node_v12_m09_pillar_law_residue",
+      "map": "xii_m09_prison_pillar_abyss",
+      "name": "天柱法则残片",
+      "type": "可重复",
+      "group": "E",
+      "requires": [
+        "flag_v12_m09_chains_cut"
+      ],
+      "action": "timed_observation / 20s (CD 90s)",
+      "condition": "采集法则屑",
+      "first": {
+        "copper": 1200000,
+        "mat_v12_star_vein_gold": 3
+      },
+      "story": "天柱锁链松动后周期落下的地脉金与微弱污染碎屑。",
+      "links": "无 / 无 / 无",
+      "dao": [],
+      "research": [],
+      "repeat": {
+        "durationSec": 20,
+        "cooldownSec": 90,
+        "copper": 650000,
+        "material": "mat_v12_star_vein_gold",
+        "qty": 3,
+        "L1Chance": 0.18
+      }
+    }
+  ],
+  "extra": [
+    {
+      "id": "q_v12_side_m01_unreturned_ferry",
+      "group": "F",
+      "map": "xii_m01_wan_hun_ferry",
+      "title": "《无人归来的渡口》（XII-01）",
+      "trigger": "地图面板/调查 node_v12_m01_abandoned_ferry 触发；前置 flag_v12_m01_ferry_checked",
+      "objective": "1. 勘查无主古渡船 → 2. 修复失落引魂灯 → 3. 读取渡者遗留魂印",
+      "code": "XII-C01 【残缺引魂灯】",
+      "first": {
+        "copper": 3000000,
+        "mat_v12_soul_sand": 4,
+        "relic": "relic_xii_c01_broken_soul_lantern"
+      }
+    },
+    {
+      "id": "q_v12_side_m02_forgotten_epoch",
+      "group": "F",
+      "map": "xii_m02_jiu_qu_soul_river",
+      "title": "《被遗忘的纪元》（XII-02）",
+      "trigger": "调查 node_v12_m02_epoch_echo_stone 触发；前置 flag_v12_m02_flow_verified",
+      "objective": "1. 录存纪元残响石 → 2. 完成三纪元魂流对照",
+      "code": "XII-C02 【九曲魂纹石】",
+      "first": {
+        "copper": 3500000,
+        "mat_v12_soul_sand": 4,
+        "mat_v12_primordial_l1_fragment": 1,
+        "relic": "relic_xii_c02_jiuqu_soul_stone"
+      }
+    },
+    {
+      "id": "q_v12_side_m03_upstream_walker",
+      "group": "F",
+      "map": "xii_m03_counterflow_abyss",
+      "title": "《逆流而上的人》（XII-03）",
+      "trigger": "调查 node_v12_m03_soul_stele_shard 触发；前置 flag_v12_m03_array_cleared",
+      "objective": "1. 收集镇魂碑残片 → 2. 破译逆行者的最终记录",
+      "code": "XII-C03 【逆流镇魂碑】",
+      "first": {
+        "copper": 4000000,
+        "pill_v12_clear_origin_elixir": 1,
+        "flags": [
+          "flag_v12_prep_soul_river_ready"
+        ],
+        "relic": "relic_xii_c03_counterflow_stele"
+      }
+    },
+    {
+      "id": "q_v12_side_m04_nameless_emperor",
+      "group": "F",
+      "map": "xii_m04_emperor_burial_waste",
+      "title": "《没有名字的帝者》（XII-04）",
+      "trigger": "调查 node_v12_m04_nameless_tomb_stele 触发；前置 flag_v12_m04_tomb_surveyed",
+      "objective": "1. 拓印无名葬碑 → 2. 鉴别帝骨沉积区 → 3. 还原古代帝战残痕",
+      "code": "XII-C04 【无名帝碑拓片】",
+      "first": {
+        "copper": 3500000,
+        "mat_v12_burial_iron": 4,
+        "relic": "relic_xii_c04_nameless_emperor_rubbing"
+      }
+    },
+    {
+      "id": "q_v12_side_m05_last_voice_in_coffin",
+      "group": "F",
+      "map": "xii_m05_myriad_emperor_mausoleum",
+      "title": "《棺中最后的声音》（XII-05）",
+      "trigger": "调查 node_v12_m05_coffin_eulogy 触发；前置 flag_v12_m05_illusion_resisted",
+      "objective": "1. 译读古棺祭文 → 2. 核对沉眠陵封棺记录",
+      "code": "XII-C05 【沉眠古棺祭文】",
+      "first": {
+        "copper": 4000000,
+        "mat_v12_burial_iron": 4,
+        "mat_v12_primordial_l1_fragment": 1,
+        "relic": "relic_xii_c05_slumber_coffin_eulogy"
+      }
+    },
+    {
+      "id": "q_v12_side_m06_beyond_black_coffin",
+      "group": "F",
+      "map": "xii_m06_black_coffin_sacrifice_cavern",
+      "title": "《黑棺之外》（XII-06）",
+      "trigger": "调查 node_v12_m06_emperor_seal_ruins 触发；前置 flag_v12_m06_altar_broken",
+      "objective": "1. 查勘帝尸封禁遗迹 → 2. 追踪祭阵力量去向",
+      "code": "XII-C06 【黑棺封禁残印】",
+      "first": {
+        "copper": 4500000,
+        "pill_v12_clear_origin_elixir": 1,
+        "flags": [
+          "flag_v12_prep_tomb_coffin_ready"
+        ],
+        "relic": "relic_xii_c06_black_coffin_seal_shard"
+      }
+    },
+    {
+      "id": "q_v12_side_m07_unfalling_star",
+      "group": "F",
+      "map": "xii_m07_east_pole_sunken_star",
+      "title": "《永不坠落的星辰》（XII-07）",
+      "trigger": "调查 node_v12_m07_sunken_star_ruins 触发；前置 flag_v12_m07_east_mapped",
+      "objective": "1. 勘测沉星遗迹 → 2. 校对古代定界碑 → 3. 复原沉星阵纹",
+      "code": "XII-C07 【东极定界石】",
+      "first": {
+        "copper": 4000000,
+        "mat_v12_star_vein_gold": 4,
+        "relic": "relic_xii_c07_east_pole_boundary_stone"
+      }
+    },
+    {
+      "id": "q_v12_side_m08_beyond_broken_plain",
+      "group": "F",
+      "map": "xii_m08_four_poles_broken_plain",
+      "title": "《断界之外》（XII-08）",
+      "trigger": "调查 node_v12_m08_shattered_boundary_stele 触发；前置 flag_v12_m08_warning_seen",
+      "objective": "1. 拼合破碎界碑 → 2. 推演失落界域坐标",
+      "code": "XII-C08 【断界古碑残片】",
+      "first": {
+        "copper": 4500000,
+        "mat_v12_star_vein_gold": 4,
+        "mat_v12_primordial_l1_fragment": 1,
+        "relic": "relic_xii_c08_broken_plain_stele_shard"
+      }
+    },
+    {
+      "id": "q_v12_side_m09_pillar_end_coords",
+      "group": "F",
+      "map": "xii_m09_prison_pillar_abyss",
+      "title": "《天柱尽头的坐标》（XII-09）",
+      "trigger": "调查 node_v12_m09_pillar_rune_carving 触发；前置 flag_v12_m09_chains_cut",
+      "objective": "1. 临摹天柱阵纹遗刻 → 2. 归档天柱镇锁历史记录",
+      "code": "XII-C09 【四极天柱阵图】",
+      "first": {
+        "copper": 5000000,
+        "pill_v12_clear_origin_elixir": 1,
+        "flags": [
+          "flag_v12_prep_four_poles_ready"
+        ],
+        "relic": "relic_xii_c09_four_poles_pillar_chart"
+      }
+    },
+    {
+      "id": "ach_v12_soul_river_seeker",
+      "group": "G",
+      "requires": [
+        "relic_xii_c01_broken_soul_lantern",
+        "relic_xii_c02_jiuqu_soul_stone",
+        "relic_xii_c03_counterflow_stele"
+      ],
+      "first": {
+        "copper": 10000000,
+        "mat_v12_soul_sand": 10,
+        "pill_v12_clear_origin_elixir": 2
+      }
+    },
+    {
+      "id": "ach_v12_tomb_guardian",
+      "group": "G",
+      "requires": [
+        "relic_xii_c04_nameless_emperor_rubbing",
+        "relic_xii_c05_slumber_coffin_eulogy",
+        "relic_xii_c06_black_coffin_seal_shard"
+      ],
+      "first": {
+        "copper": 12000000,
+        "mat_v12_burial_iron": 10,
+        "pill_v12_clear_origin_elixir": 2
+      }
+    },
+    {
+      "id": "ach_v12_four_poles_anchor",
+      "group": "G",
+      "requires": [
+        "relic_xii_c07_east_pole_boundary_stone",
+        "relic_xii_c08_broken_plain_stele_shard",
+        "relic_xii_c09_four_poles_pillar_chart"
+      ],
+      "first": {
+        "copper": 15000000,
+        "mat_v12_star_vein_gold": 10,
+        "pill_v12_clear_origin_elixir": 2
+      }
+    },
+    {
+      "id": "ach_v12_three_channels_origin",
+      "group": "G",
+      "requires": [
+        "relic_xii_c01_broken_soul_lantern",
+        "relic_xii_c02_jiuqu_soul_stone",
+        "relic_xii_c03_counterflow_stele",
+        "relic_xii_c04_nameless_emperor_rubbing",
+        "relic_xii_c05_slumber_coffin_eulogy",
+        "relic_xii_c06_black_coffin_seal_shard",
+        "relic_xii_c07_east_pole_boundary_stone",
+        "relic_xii_c08_broken_plain_stele_shard",
+        "relic_xii_c09_four_poles_pillar_chart"
+      ],
+      "first": {
+        "copper": 30000000,
+        "mat_v12_primordial_l1_fragment": 10,
+        "pill_v12_pure_lotus_dew": 2,
+        "title": "三道溯源者"
+      }
+    }
+  ],
+  "stages": [
+    [
+      "stg_jiuqu_1_guide",
+      "引魂阵眼",
+      "node_v12_m01_ferry_anomaly + node_v12_m02_wushi_sword_trace",
+      "判定神魂进入魂河的主牵引方向：A.顺流东归 / B.河底倒吸聚拢 / C.散逸虚空 / D.直冲天穹",
+      "**B（河底倒吸聚拢）**；由渡口黑雾倒吸观测与无始剑痕阻截方向直接推导",
+      "“阵纹轻震：渡口观测显示残魂并非顺流散逸，请重审渡口记录。”",
+      "flag_v12_puz_m02_s1"
+    ],
+    [
+      "stg_jiuqu_2_sink",
+      "沉魂阵眼",
+      "node_v12_m02_wushi_sword_trace + node_v12_m02_epoch_echo_stone",
+      "判定亡魂记忆开始消解的关键河段：A.渡口浅滩 / B.九曲回旋暗涡 / C.上游清泉 / D.岸边荒碑",
+      "**B（九曲回旋暗涡）**；九曲剑痕处与残响石均指明记忆在九曲暗涡处被剥离",
+      "“魂雾未散：记忆并非在渡口即刻消亡，请留意九曲回旋处的线索。”",
+      "flag_v12_puz_m02_s2"
+    ],
+    [
+      "stg_jiuqu_3_reverse",
+      "逆流阵眼",
+      "node_v12_m01_ferryman_soul_imprint + 前两阶线索",
+      "判定经消解后的纯净神魂最终转运方向：A.原地消散 / B.返还诸天 / C.沿逆流古阵渊向深处输送 / D.沉入渡口砂层",
+      "**C（沿逆流古阵渊向深处输送）**；三纪元失魂流向与渡者遗言共同指向古阵渊深处",
+      "“阵眼反震：魂河并非终点，请结合逆流方向确认最终输送通道。”",
+      "flag_v12_puz_m02_s3"
+    ],
+    [
+      "stg_coffin_1_silent",
+      "寂灭之棺",
+      "node_v12_m05_illusion_guard + node_v12_m04_emperor_bone_deposit",
+      "面对毫无生机、完全沉寂的寂灭之棺应如何处置：A.强行开棺 / B.保持原状加固封存 / C.引流灌注 / D.焚毁棺椁",
+      "**B（保持原状加固封存）**；沉眠陵调查表明寂灭之棺处于安全沉寂态，扰动反生异变",
+      "“棺盖微颤：完全沉寂的古棺不宜强行破坏或扰动，请重审沉眠陵调查。”",
+      "flag_v12_puz_m05_s1"
+    ],
+    [
+      "stg_coffin_2_revive",
+      "回生之棺",
+      "node_v12_m05_illusion_guard + node_v12_m05_coffin_eulogy",
+      "面对周期性搏动、吸纳地脉生机的回生之棺应如何处置：A.置之不理 / B.加速供能 / C.阻断生命回流脉络 / D.移至荒原",
+      "**C（阻断生命回流脉络）**；古棺祭文指出周期复苏依赖外部生命回流，断流即可止息",
+      "“脉动未止：仅靠静观无法阻止周期性复苏，须针对其生命回流下手。”",
+      "flag_v12_puz_m05_s2"
+    ],
+    [
+      "stg_coffin_3_sacrifice",
+      "黑祭之棺",
+      "node_v12_m05_coffin_eulogy + node_v12_m05_mausoleum_seal_log",
+      "面对持续向外输送黑暗波动的黑祭之棺应如何处置：A.切断对外祭祀连接 / B.封入寂灭之棺 / C.保留外输通道 / D.转移至渡口",
+      "**A（切断对外祭祀连接）**；封棺录与祭文确认黑祭之棺正充当外部献祭节点，必须断链",
+      "“黑雾反涌：该棺正向外部持续输送力量，请切断其祭祀连接。”",
+      "flag_v12_puz_m05_s3"
+    ],
+    [
+      "stg_poles_1_east",
+      "东极阵位",
+      "node_v12_m07_east_pole_flow + node_v12_m07_ancient_boundary_stele",
+      "校准东极阵位的核心职能：A.定位空间基准 / B.切断通道 / C.吸收神魂 / D.引爆裂隙",
+      "**A（定位空间基准）**；东极法则观测与定界碑明确东极司职空间定位",
+      "“星轨偏移：东极沉星土的核心在于确立空间基准，请重审东极线索。”",
+      "flag_v12_puz_m08_s1"
+    ],
+    [
+      "stg_poles_2_south",
+      "南极阵位",
+      "node_v12_m08_epoch_warning + node_v12_m08_shattered_boundary_stele",
+      "校准南极阵位的核心职能：A.空间坍缩 / B.维系界域稳定 / C.反转方向 / D.封存帝尸",
+      "**B（维系界域稳定）**；破碎界碑记载南极负责维系断界两侧的法则平衡",
+      "“南极失衡：请依据破碎界碑中关于南极维系职能的刻度重新校准。”",
+      "flag_v12_puz_m08_s2"
+    ],
+    [
+      "stg_poles_3_west",
+      "西极阵位",
+      "node_v12_m08_shattered_boundary_stele + node_v12_m08_lost_realm_coords",
+      "校准西极阵位的核心职能：A.完全敞开 / B.阻隔外部空间乱流 / C.指引残魂 / D.加速侵蚀",
+      "**B（阻隔外部空间乱流）**；碎碑与失落坐标证实西极用于阻隔断层乱流侵入",
+      "“乱流倒灌：西极阵位应承担阻隔职能，请重审界碑残片。”",
+      "flag_v12_puz_m08_s3"
+    ],
+    [
+      "stg_poles_4_north",
+      "北极阵位",
+      "前三阶汇总 + node_v12_m08_epoch_warning",
+      "校准北极阵位的核心职能：A.归流汇总三道坐标 / B.彻底毁灭浮土 / C.封锁渡口 / D.断开东极",
+      "**A（归流汇总三道坐标）**；四极联动最终由北极完成归流指向天柱渊",
+      "“坐标未合：北极须承担归流汇总之责，方可与天柱渊共振。”",
+      "flag_v12_puz_m08_s4"
+    ]
+  ],
+  "dependencies": {
+    "flag_v12_entered_plateau_routes": [],
+    "xii_m01_wan_hun_ferry": [
+      "flag_v12_entered_plateau_routes"
+    ],
+    "xii_m02_jiu_qu_soul_river": [
+      "q_v12_ch1_01_wan_hun_ferry"
+    ],
+    "xii_m03_counterflow_abyss": [
+      "q_v12_ch1_02_jiu_qu_river"
+    ],
+    "xii_m04_emperor_burial_waste": [
+      "flag_v12_entered_plateau_routes"
+    ],
+    "xii_m05_myriad_emperor_mausoleum": [
+      "q_v12_ch2_01_burial_waste"
+    ],
+    "xii_m06_black_coffin_sacrifice_cavern": [
+      "q_v12_ch2_02_emperor_mausoleum"
+    ],
+    "xii_m07_east_pole_sunken_star": [
+      "flag_v12_entered_plateau_routes"
+    ],
+    "xii_m08_four_poles_broken_plain": [
+      "q_v12_ch3_01_east_pole"
+    ],
+    "xii_m09_prison_pillar_abyss": [
+      "q_v12_ch3_02_four_poles_plain"
+    ],
+    "v12_mob_soul_river_spirit": [
+      "xii_m01_wan_hun_ferry"
+    ],
+    "v12_elite_soul_ferry_envoy": [
+      "xii_m02_jiu_qu_soul_river"
+    ],
+    "v12_mob_tomb_corpse_puppet": [
+      "xii_m04_emperor_burial_waste"
+    ],
+    "v12_elite_tomb_corpse_king": [
+      "xii_m05_myriad_emperor_mausoleum"
+    ],
+    "v12_mob_pole_vein_puppet": [
+      "xii_m07_east_pole_sunken_star"
+    ],
+    "v12_elite_pole_ominous_dao": [
+      "xii_m08_four_poles_broken_plain"
+    ],
+    "v12_boss_soul_river_emperor": [
+      "xii_m03_counterflow_abyss"
+    ],
+    "v12_boss_tomb_coffin_emperor": [
+      "xii_m06_black_coffin_sacrifice_cavern"
+    ],
+    "v12_boss_four_poles_emperor": [
+      "xii_m09_prison_pillar_abyss"
+    ],
+    "accept:q_v12_ch1_01_wan_hun_ferry": [
+      "xii_m01_wan_hun_ferry"
+    ],
+    "q_v12_ch1_01_wan_hun_ferry": [
+      "accept:q_v12_ch1_01_wan_hun_ferry",
+      "node_v12_m01_ferry_anomaly",
+      "v12_mob_soul_river_spirit"
+    ],
+    "accept:q_v12_ch1_02_jiu_qu_river": [
+      "xii_m02_jiu_qu_soul_river",
+      "q_v12_ch1_01_wan_hun_ferry"
+    ],
+    "q_v12_ch1_02_jiu_qu_river": [
+      "accept:q_v12_ch1_02_jiu_qu_river",
+      "node_v12_m02_wushi_sword_trace",
+      "v12_elite_soul_ferry_envoy",
+      "node_v12_m02_jiuqu_return_array"
+    ],
+    "accept:q_v12_ch1_03_counterflow_abyss": [
+      "xii_m03_counterflow_abyss",
+      "q_v12_ch1_02_jiu_qu_river"
+    ],
+    "q_v12_ch1_03_counterflow_abyss": [
+      "accept:q_v12_ch1_03_counterflow_abyss",
+      "node_v12_m03_counterflow_array",
+      "v12_boss_soul_river_emperor",
+      "node_v12_m03_array_control_hub"
+    ],
+    "accept:q_v12_ch2_01_burial_waste": [
+      "xii_m04_emperor_burial_waste"
+    ],
+    "q_v12_ch2_01_burial_waste": [
+      "accept:q_v12_ch2_01_burial_waste",
+      "node_v12_m04_tomb_survey",
+      "v12_mob_tomb_corpse_puppet"
+    ],
+    "accept:q_v12_ch2_02_emperor_mausoleum": [
+      "xii_m05_myriad_emperor_mausoleum",
+      "q_v12_ch2_01_burial_waste"
+    ],
+    "q_v12_ch2_02_emperor_mausoleum": [
+      "accept:q_v12_ch2_02_emperor_mausoleum",
+      "node_v12_m05_illusion_guard",
+      "v12_elite_tomb_corpse_king",
+      "node_v12_m05_three_coffin_seal"
+    ],
+    "accept:q_v12_ch2_03_coffin_cavern": [
+      "xii_m06_black_coffin_sacrifice_cavern",
+      "q_v12_ch2_02_emperor_mausoleum"
+    ],
+    "q_v12_ch2_03_coffin_cavern": [
+      "accept:q_v12_ch2_03_coffin_cavern",
+      "node_v12_m06_duande_counsel",
+      "v12_boss_tomb_coffin_emperor",
+      "node_v12_m06_revival_altar_hub"
+    ],
+    "accept:q_v12_ch3_01_east_pole": [
+      "xii_m07_east_pole_sunken_star"
+    ],
+    "q_v12_ch3_01_east_pole": [
+      "accept:q_v12_ch3_01_east_pole",
+      "node_v12_m07_east_pole_flow",
+      "v12_mob_pole_vein_puppet"
+    ],
+    "accept:q_v12_ch3_02_four_poles_plain": [
+      "xii_m08_four_poles_broken_plain",
+      "q_v12_ch3_01_east_pole"
+    ],
+    "q_v12_ch3_02_four_poles_plain": [
+      "accept:q_v12_ch3_02_four_poles_plain",
+      "node_v12_m08_epoch_warning",
+      "v12_elite_pole_ominous_dao",
+      "node_v12_m08_four_poles_coord_array"
+    ],
+    "accept:q_v12_ch3_03_prison_pillar": [
+      "xii_m09_prison_pillar_abyss",
+      "q_v12_ch3_02_four_poles_plain"
+    ],
+    "q_v12_ch3_03_prison_pillar": [
+      "accept:q_v12_ch3_03_prison_pillar",
+      "node_v12_m09_sever_four_chains",
+      "v12_boss_four_poles_emperor",
+      "node_v12_m09_four_poles_law_hub"
+    ],
+    "accept:q_v12_side_m01_unreturned_ferry": [
+      "xii_m01_wan_hun_ferry",
+      "node_v12_m01_abandoned_ferry",
+      "flag_v12_m01_ferry_checked"
+    ],
+    "q_v12_side_m01_unreturned_ferry": [
+      "accept:q_v12_side_m01_unreturned_ferry",
+      "node_v12_m01_abandoned_ferry",
+      "node_v12_m01_lost_soul_lantern",
+      "node_v12_m01_ferryman_soul_imprint"
+    ],
+    "relic_xii_c01_broken_soul_lantern": [
+      "q_v12_side_m01_unreturned_ferry"
+    ],
+    "accept:q_v12_side_m02_forgotten_epoch": [
+      "xii_m02_jiu_qu_soul_river",
+      "node_v12_m02_epoch_echo_stone",
+      "flag_v12_m02_flow_verified"
+    ],
+    "q_v12_side_m02_forgotten_epoch": [
+      "accept:q_v12_side_m02_forgotten_epoch",
+      "node_v12_m02_epoch_echo_stone",
+      "node_v12_m02_three_epoch_flow_compare"
+    ],
+    "relic_xii_c02_jiuqu_soul_stone": [
+      "q_v12_side_m02_forgotten_epoch"
+    ],
+    "accept:q_v12_side_m03_upstream_walker": [
+      "xii_m03_counterflow_abyss",
+      "node_v12_m03_soul_stele_shard",
+      "flag_v12_m03_array_cleared"
+    ],
+    "q_v12_side_m03_upstream_walker": [
+      "accept:q_v12_side_m03_upstream_walker",
+      "node_v12_m03_soul_stele_shard",
+      "node_v12_m03_walker_final_record"
+    ],
+    "relic_xii_c03_counterflow_stele": [
+      "q_v12_side_m03_upstream_walker"
+    ],
+    "flag_v12_prep_soul_river_ready": [
+      "q_v12_side_m03_upstream_walker"
+    ],
+    "accept:q_v12_side_m04_nameless_emperor": [
+      "xii_m04_emperor_burial_waste",
+      "node_v12_m04_nameless_tomb_stele",
+      "flag_v12_m04_tomb_surveyed"
+    ],
+    "q_v12_side_m04_nameless_emperor": [
+      "accept:q_v12_side_m04_nameless_emperor",
+      "node_v12_m04_nameless_tomb_stele",
+      "node_v12_m04_emperor_bone_deposit",
+      "node_v12_m04_ancient_war_scars"
+    ],
+    "relic_xii_c04_nameless_emperor_rubbing": [
+      "q_v12_side_m04_nameless_emperor"
+    ],
+    "accept:q_v12_side_m05_last_voice_in_coffin": [
+      "xii_m05_myriad_emperor_mausoleum",
+      "node_v12_m05_coffin_eulogy",
+      "flag_v12_m05_illusion_resisted"
+    ],
+    "q_v12_side_m05_last_voice_in_coffin": [
+      "accept:q_v12_side_m05_last_voice_in_coffin",
+      "node_v12_m05_coffin_eulogy",
+      "node_v12_m05_mausoleum_seal_log"
+    ],
+    "relic_xii_c05_slumber_coffin_eulogy": [
+      "q_v12_side_m05_last_voice_in_coffin"
+    ],
+    "accept:q_v12_side_m06_beyond_black_coffin": [
+      "xii_m06_black_coffin_sacrifice_cavern",
+      "node_v12_m06_emperor_seal_ruins",
+      "flag_v12_m06_altar_broken"
+    ],
+    "q_v12_side_m06_beyond_black_coffin": [
+      "accept:q_v12_side_m06_beyond_black_coffin",
+      "node_v12_m06_emperor_seal_ruins",
+      "node_v12_m06_altar_power_outflow"
+    ],
+    "relic_xii_c06_black_coffin_seal_shard": [
+      "q_v12_side_m06_beyond_black_coffin"
+    ],
+    "flag_v12_prep_tomb_coffin_ready": [
+      "q_v12_side_m06_beyond_black_coffin"
+    ],
+    "accept:q_v12_side_m07_unfalling_star": [
+      "xii_m07_east_pole_sunken_star",
+      "node_v12_m07_sunken_star_ruins",
+      "flag_v12_m07_east_mapped"
+    ],
+    "q_v12_side_m07_unfalling_star": [
+      "accept:q_v12_side_m07_unfalling_star",
+      "node_v12_m07_sunken_star_ruins",
+      "node_v12_m07_ancient_boundary_stele",
+      "node_v12_m07_star_rune_restore"
+    ],
+    "relic_xii_c07_east_pole_boundary_stone": [
+      "q_v12_side_m07_unfalling_star"
+    ],
+    "accept:q_v12_side_m08_beyond_broken_plain": [
+      "xii_m08_four_poles_broken_plain",
+      "node_v12_m08_shattered_boundary_stele",
+      "flag_v12_m08_warning_seen"
+    ],
+    "q_v12_side_m08_beyond_broken_plain": [
+      "accept:q_v12_side_m08_beyond_broken_plain",
+      "node_v12_m08_shattered_boundary_stele",
+      "node_v12_m08_lost_realm_coords"
+    ],
+    "relic_xii_c08_broken_plain_stele_shard": [
+      "q_v12_side_m08_beyond_broken_plain"
+    ],
+    "accept:q_v12_side_m09_pillar_end_coords": [
+      "xii_m09_prison_pillar_abyss",
+      "node_v12_m09_pillar_rune_carving",
+      "flag_v12_m09_chains_cut"
+    ],
+    "q_v12_side_m09_pillar_end_coords": [
+      "accept:q_v12_side_m09_pillar_end_coords",
+      "node_v12_m09_pillar_rune_carving",
+      "node_v12_m09_pillar_seal_history"
+    ],
+    "relic_xii_c09_four_poles_pillar_chart": [
+      "q_v12_side_m09_pillar_end_coords"
+    ],
+    "flag_v12_prep_four_poles_ready": [
+      "q_v12_side_m09_pillar_end_coords"
+    ],
+    "ach_v12_soul_river_seeker": [
+      "relic_xii_c01_broken_soul_lantern",
+      "relic_xii_c02_jiuqu_soul_stone",
+      "relic_xii_c03_counterflow_stele"
+    ],
+    "ach_v12_tomb_guardian": [
+      "relic_xii_c04_nameless_emperor_rubbing",
+      "relic_xii_c05_slumber_coffin_eulogy",
+      "relic_xii_c06_black_coffin_seal_shard"
+    ],
+    "ach_v12_four_poles_anchor": [
+      "relic_xii_c07_east_pole_boundary_stone",
+      "relic_xii_c08_broken_plain_stele_shard",
+      "relic_xii_c09_four_poles_pillar_chart"
+    ],
+    "ach_v12_three_channels_origin": [
+      "relic_xii_c01_broken_soul_lantern",
+      "relic_xii_c02_jiuqu_soul_stone",
+      "relic_xii_c03_counterflow_stele",
+      "relic_xii_c04_nameless_emperor_rubbing",
+      "relic_xii_c05_slumber_coffin_eulogy",
+      "relic_xii_c06_black_coffin_seal_shard",
+      "relic_xii_c07_east_pole_boundary_stone",
+      "relic_xii_c08_broken_plain_stele_shard",
+      "relic_xii_c09_four_poles_pillar_chart"
+    ],
+    "node_v12_m01_ferry_anomaly": [
+      "xii_m01_wan_hun_ferry",
+      "accept:q_v12_ch1_01_wan_hun_ferry"
+    ],
+    "flag_v12_m01_ferry_checked": [
+      "node_v12_m01_ferry_anomaly"
+    ],
+    "node_v12_m01_abandoned_ferry": [
+      "xii_m01_wan_hun_ferry",
+      "flag_v12_m01_ferry_checked"
+    ],
+    "flag_v12_m01_ferry_boat_inspected": [
+      "node_v12_m01_abandoned_ferry"
+    ],
+    "node_v12_m01_lost_soul_lantern": [
+      "xii_m01_wan_hun_ferry",
+      "accept:q_v12_side_m01_unreturned_ferry",
+      "flag_v12_m01_ferry_boat_inspected"
+    ],
+    "flag_v12_m01_lantern_repaired": [
+      "node_v12_m01_lost_soul_lantern"
+    ],
+    "node_v12_m01_ferryman_soul_imprint": [
+      "xii_m01_wan_hun_ferry",
+      "accept:q_v12_side_m01_unreturned_ferry",
+      "flag_v12_m01_lantern_repaired"
+    ],
+    "flag_v12_m01_ferryman_testament": [
+      "node_v12_m01_ferryman_soul_imprint"
+    ],
+    "node_v12_m01_nameless_remnant": [
+      "xii_m01_wan_hun_ferry",
+      "flag_v12_m01_ferry_checked"
+    ],
+    "flag_v12_hid_m01_homeland_done": [
+      "node_v12_m01_nameless_remnant"
+    ],
+    "node_v12_m01_soul_sand_shoal": [
+      "xii_m01_wan_hun_ferry",
+      "flag_v12_m01_ferry_checked"
+    ],
+    "node_v12_m02_wushi_sword_trace": [
+      "xii_m02_jiu_qu_soul_river",
+      "accept:q_v12_ch1_02_jiu_qu_river"
+    ],
+    "flag_v12_sage_wushi_mark": [
+      "node_v12_m02_wushi_sword_trace"
+    ],
+    "flag_v12_m02_flow_verified": [
+      "node_v12_m02_wushi_sword_trace"
+    ],
+    "stg_jiuqu_1_guide": [
+      "xii_m02_jiu_qu_soul_river",
+      "accept:q_v12_ch1_02_jiu_qu_river",
+      "flag_v12_m02_flow_verified"
+    ],
+    "flag_v12_puz_m02_s1": [
+      "stg_jiuqu_1_guide"
+    ],
+    "stg_jiuqu_2_sink": [
+      "xii_m02_jiu_qu_soul_river",
+      "accept:q_v12_ch1_02_jiu_qu_river",
+      "flag_v12_m02_flow_verified",
+      "flag_v12_puz_m02_s1"
+    ],
+    "flag_v12_puz_m02_s2": [
+      "stg_jiuqu_2_sink"
+    ],
+    "stg_jiuqu_3_reverse": [
+      "xii_m02_jiu_qu_soul_river",
+      "accept:q_v12_ch1_02_jiu_qu_river",
+      "flag_v12_m02_flow_verified",
+      "flag_v12_puz_m02_s1",
+      "flag_v12_puz_m02_s2"
+    ],
+    "flag_v12_puz_m02_s3": [
+      "stg_jiuqu_3_reverse"
+    ],
+    "puz_v12_m02_jiuqu_return_array": [
+      "xii_m02_jiu_qu_soul_river",
+      "accept:q_v12_ch1_02_jiu_qu_river",
+      "flag_v12_m02_flow_verified",
+      "flag_v12_puz_m02_s1",
+      "flag_v12_puz_m02_s2",
+      "flag_v12_puz_m02_s3"
+    ],
+    "node_v12_m02_jiuqu_return_array": [
+      "xii_m02_jiu_qu_soul_river",
+      "accept:q_v12_ch1_02_jiu_qu_river",
+      "flag_v12_m02_flow_verified",
+      "flag_v12_puz_m02_s1",
+      "flag_v12_puz_m02_s2",
+      "flag_v12_puz_m02_s3",
+      "puz_v12_m02_jiuqu_return_array"
+    ],
+    "flag_v12_puz_m02_jiuqu_cleared": [
+      "node_v12_m02_jiuqu_return_array"
+    ],
+    "node_v12_m02_epoch_echo_stone": [
+      "xii_m02_jiu_qu_soul_river",
+      "flag_v12_m02_flow_verified"
+    ],
+    "flag_v12_m02_epoch_echo_logged": [
+      "node_v12_m02_epoch_echo_stone"
+    ],
+    "node_v12_m02_three_epoch_flow_compare": [
+      "xii_m02_jiu_qu_soul_river",
+      "accept:q_v12_side_m02_forgotten_epoch",
+      "flag_v12_m02_epoch_echo_logged"
+    ],
+    "flag_v12_m02_epoch_flow_compared": [
+      "node_v12_m02_three_epoch_flow_compare"
+    ],
+    "node_v12_m02_counterflow_islet": [
+      "xii_m02_jiu_qu_soul_river",
+      "flag_v12_puz_m02_jiuqu_cleared"
+    ],
+    "flag_v12_hid_m02_islet_done": [
+      "node_v12_m02_counterflow_islet"
+    ],
+    "node_v12_m02_remnant_cluster": [
+      "xii_m02_jiu_qu_soul_river",
+      "flag_v12_m02_flow_verified"
+    ],
+    "puz_v12_soul_counterflow_array": [
+      "xii_m03_counterflow_abyss",
+      "accept:q_v12_ch1_03_counterflow_abyss"
+    ],
+    "node_v12_m03_counterflow_array": [
+      "xii_m03_counterflow_abyss",
+      "accept:q_v12_ch1_03_counterflow_abyss",
+      "puz_v12_soul_counterflow_array"
+    ],
+    "flag_v12_m03_array_cleared": [
+      "node_v12_m03_counterflow_array"
+    ],
+    "node_v12_m03_array_control_hub": [
+      "xii_m03_counterflow_abyss",
+      "accept:q_v12_ch1_03_counterflow_abyss",
+      "flag_v12_m03_array_cleared"
+    ],
+    "flag_v12_m03_hub_suppressed": [
+      "node_v12_m03_array_control_hub"
+    ],
+    "node_v12_m03_soul_stele_shard": [
+      "xii_m03_counterflow_abyss",
+      "flag_v12_m03_array_cleared"
+    ],
+    "flag_v12_m03_stele_shard_found": [
+      "node_v12_m03_soul_stele_shard"
+    ],
+    "node_v12_m03_walker_final_record": [
+      "xii_m03_counterflow_abyss",
+      "accept:q_v12_side_m03_upstream_walker",
+      "flag_v12_m03_stele_shard_found"
+    ],
+    "flag_v12_m03_walker_record_read": [
+      "node_v12_m03_walker_final_record"
+    ],
+    "node_v12_m03_abyss_upstream_walker": [
+      "xii_m03_counterflow_abyss",
+      "flag_v12_m03_hub_suppressed"
+    ],
+    "flag_v12_hid_m03_walker_done": [
+      "node_v12_m03_abyss_upstream_walker"
+    ],
+    "node_v12_m03_array_rune_residue": [
+      "xii_m03_counterflow_abyss",
+      "flag_v12_m03_array_cleared"
+    ],
+    "node_v12_m04_tomb_survey": [
+      "xii_m04_emperor_burial_waste",
+      "accept:q_v12_ch2_01_burial_waste"
+    ],
+    "flag_v12_m04_tomb_surveyed": [
+      "node_v12_m04_tomb_survey"
+    ],
+    "node_v12_m04_nameless_tomb_stele": [
+      "xii_m04_emperor_burial_waste",
+      "flag_v12_m04_tomb_surveyed"
+    ],
+    "flag_v12_m04_stele_rubbed": [
+      "node_v12_m04_nameless_tomb_stele"
+    ],
+    "node_v12_m04_emperor_bone_deposit": [
+      "xii_m04_emperor_burial_waste",
+      "accept:q_v12_side_m04_nameless_emperor",
+      "flag_v12_m04_stele_rubbed"
+    ],
+    "flag_v12_m04_bones_identified": [
+      "node_v12_m04_emperor_bone_deposit"
+    ],
+    "node_v12_m04_ancient_war_scars": [
+      "xii_m04_emperor_burial_waste",
+      "accept:q_v12_side_m04_nameless_emperor",
+      "flag_v12_m04_bones_identified"
+    ],
+    "flag_v12_m04_emperor_life_restored": [
+      "node_v12_m04_ancient_war_scars"
+    ],
+    "node_v12_m04_untainted_remains": [
+      "xii_m04_emperor_burial_waste",
+      "flag_v12_m04_tomb_surveyed"
+    ],
+    "flag_v12_hid_m04_untainted_done": [
+      "node_v12_m04_untainted_remains"
+    ],
+    "node_v12_m04_burial_soil_stratum": [
+      "xii_m04_emperor_burial_waste",
+      "flag_v12_m04_tomb_surveyed"
+    ],
+    "node_v12_m05_illusion_guard": [
+      "xii_m05_myriad_emperor_mausoleum",
+      "accept:q_v12_ch2_02_emperor_mausoleum"
+    ],
+    "flag_v12_m05_illusion_resisted": [
+      "node_v12_m05_illusion_guard"
+    ],
+    "stg_coffin_1_silent": [
+      "xii_m05_myriad_emperor_mausoleum",
+      "accept:q_v12_ch2_02_emperor_mausoleum",
+      "flag_v12_m05_illusion_resisted"
+    ],
+    "flag_v12_puz_m05_s1": [
+      "stg_coffin_1_silent"
+    ],
+    "stg_coffin_2_revive": [
+      "xii_m05_myriad_emperor_mausoleum",
+      "accept:q_v12_ch2_02_emperor_mausoleum",
+      "flag_v12_m05_illusion_resisted",
+      "flag_v12_puz_m05_s1"
+    ],
+    "flag_v12_puz_m05_s2": [
+      "stg_coffin_2_revive"
+    ],
+    "stg_coffin_3_sacrifice": [
+      "xii_m05_myriad_emperor_mausoleum",
+      "accept:q_v12_ch2_02_emperor_mausoleum",
+      "flag_v12_m05_illusion_resisted",
+      "flag_v12_puz_m05_s1",
+      "flag_v12_puz_m05_s2"
+    ],
+    "flag_v12_puz_m05_s3": [
+      "stg_coffin_3_sacrifice"
+    ],
+    "puz_v12_m05_three_coffin_seal": [
+      "xii_m05_myriad_emperor_mausoleum",
+      "accept:q_v12_ch2_02_emperor_mausoleum",
+      "flag_v12_m05_illusion_resisted",
+      "flag_v12_puz_m05_s1",
+      "flag_v12_puz_m05_s2",
+      "flag_v12_puz_m05_s3"
+    ],
+    "node_v12_m05_three_coffin_seal": [
+      "xii_m05_myriad_emperor_mausoleum",
+      "accept:q_v12_ch2_02_emperor_mausoleum",
+      "flag_v12_m05_illusion_resisted",
+      "flag_v12_puz_m05_s1",
+      "flag_v12_puz_m05_s2",
+      "flag_v12_puz_m05_s3",
+      "puz_v12_m05_three_coffin_seal"
+    ],
+    "flag_v12_puz_m05_coffins_sealed": [
+      "node_v12_m05_three_coffin_seal"
+    ],
+    "node_v12_m05_coffin_eulogy": [
+      "xii_m05_myriad_emperor_mausoleum",
+      "flag_v12_m05_illusion_resisted"
+    ],
+    "flag_v12_m05_eulogy_decoded": [
+      "node_v12_m05_coffin_eulogy"
+    ],
+    "node_v12_m05_mausoleum_seal_log": [
+      "xii_m05_myriad_emperor_mausoleum",
+      "accept:q_v12_side_m05_last_voice_in_coffin",
+      "flag_v12_m05_eulogy_decoded"
+    ],
+    "flag_v12_m05_seal_log_checked": [
+      "node_v12_m05_mausoleum_seal_log"
+    ],
+    "node_v12_m05_sealed_emperor_will": [
+      "xii_m05_myriad_emperor_mausoleum",
+      "flag_v12_puz_m05_coffins_sealed"
+    ],
+    "flag_v12_hid_m05_will_done": [
+      "node_v12_m05_sealed_emperor_will"
+    ],
+    "node_v12_m05_coffin_periphery": [
+      "xii_m05_myriad_emperor_mausoleum",
+      "flag_v12_m05_illusion_resisted"
+    ],
+    "node_v12_m06_duande_counsel": [
+      "xii_m06_black_coffin_sacrifice_cavern",
+      "accept:q_v12_ch2_03_coffin_cavern"
+    ],
+    "flag_v12_sage_duande_mark": [
+      "node_v12_m06_duande_counsel"
+    ],
+    "flag_v12_m06_altar_broken": [
+      "node_v12_m06_duande_counsel"
+    ],
+    "node_v12_m06_revival_altar_hub": [
+      "xii_m06_black_coffin_sacrifice_cavern",
+      "accept:q_v12_ch2_03_coffin_cavern",
+      "flag_v12_m06_altar_broken"
+    ],
+    "flag_v12_m06_revival_hub_cut": [
+      "node_v12_m06_revival_altar_hub"
+    ],
+    "node_v12_m06_emperor_seal_ruins": [
+      "xii_m06_black_coffin_sacrifice_cavern",
+      "flag_v12_m06_altar_broken"
+    ],
+    "flag_v12_m06_seal_ruins_checked": [
+      "node_v12_m06_emperor_seal_ruins"
+    ],
+    "node_v12_m06_altar_power_outflow": [
+      "xii_m06_black_coffin_sacrifice_cavern",
+      "accept:q_v12_side_m06_beyond_black_coffin",
+      "flag_v12_m06_seal_ruins_checked"
+    ],
+    "flag_v12_m06_outflow_traced": [
+      "node_v12_m06_altar_power_outflow"
+    ],
+    "node_v12_m06_empty_coffin_outside": [
+      "xii_m06_black_coffin_sacrifice_cavern",
+      "flag_v12_m06_revival_hub_cut"
+    ],
+    "flag_v12_hid_m06_empty_coffin_done": [
+      "node_v12_m06_empty_coffin_outside"
+    ],
+    "node_v12_m06_black_coffin_residue": [
+      "xii_m06_black_coffin_sacrifice_cavern",
+      "flag_v12_m06_altar_broken"
+    ],
+    "node_v12_m07_east_pole_flow": [
+      "xii_m07_east_pole_sunken_star",
+      "accept:q_v12_ch3_01_east_pole"
+    ],
+    "flag_v12_m07_east_mapped": [
+      "node_v12_m07_east_pole_flow"
+    ],
+    "node_v12_m07_sunken_star_ruins": [
+      "xii_m07_east_pole_sunken_star",
+      "flag_v12_m07_east_mapped"
+    ],
+    "flag_v12_m07_star_ruins_checked": [
+      "node_v12_m07_sunken_star_ruins"
+    ],
+    "node_v12_m07_ancient_boundary_stele": [
+      "xii_m07_east_pole_sunken_star",
+      "accept:q_v12_side_m07_unfalling_star",
+      "flag_v12_m07_star_ruins_checked"
+    ],
+    "flag_v12_m07_boundary_stele_read": [
+      "node_v12_m07_ancient_boundary_stele"
+    ],
+    "node_v12_m07_star_rune_restore": [
+      "xii_m07_east_pole_sunken_star",
+      "accept:q_v12_side_m07_unfalling_star",
+      "flag_v12_m07_boundary_stele_read"
+    ],
+    "flag_v12_m07_star_rune_restored": [
+      "node_v12_m07_star_rune_restore"
+    ],
+    "node_v12_m07_immovable_star": [
+      "xii_m07_east_pole_sunken_star",
+      "flag_v12_m07_east_mapped"
+    ],
+    "flag_v12_hid_m07_star_done": [
+      "node_v12_m07_immovable_star"
+    ],
+    "node_v12_m07_sunken_star_ore": [
+      "xii_m07_east_pole_sunken_star",
+      "flag_v12_m07_east_mapped"
+    ],
+    "node_v12_m08_epoch_warning": [
+      "xii_m08_four_poles_broken_plain",
+      "accept:q_v12_ch3_02_four_poles_plain"
+    ],
+    "flag_v12_m08_warning_seen": [
+      "node_v12_m08_epoch_warning"
+    ],
+    "stg_poles_1_east": [
+      "xii_m08_four_poles_broken_plain",
+      "accept:q_v12_ch3_02_four_poles_plain",
+      "flag_v12_m08_warning_seen"
+    ],
+    "flag_v12_puz_m08_s1": [
+      "stg_poles_1_east"
+    ],
+    "stg_poles_2_south": [
+      "xii_m08_four_poles_broken_plain",
+      "accept:q_v12_ch3_02_four_poles_plain",
+      "flag_v12_m08_warning_seen",
+      "flag_v12_puz_m08_s1"
+    ],
+    "flag_v12_puz_m08_s2": [
+      "stg_poles_2_south"
+    ],
+    "stg_poles_3_west": [
+      "xii_m08_four_poles_broken_plain",
+      "accept:q_v12_ch3_02_four_poles_plain",
+      "flag_v12_m08_warning_seen",
+      "flag_v12_puz_m08_s1",
+      "flag_v12_puz_m08_s2"
+    ],
+    "flag_v12_puz_m08_s3": [
+      "stg_poles_3_west"
+    ],
+    "stg_poles_4_north": [
+      "xii_m08_four_poles_broken_plain",
+      "accept:q_v12_ch3_02_four_poles_plain",
+      "flag_v12_m08_warning_seen",
+      "flag_v12_puz_m08_s1",
+      "flag_v12_puz_m08_s2",
+      "flag_v12_puz_m08_s3"
+    ],
+    "flag_v12_puz_m08_s4": [
+      "stg_poles_4_north"
+    ],
+    "puz_v12_m08_four_poles_coord_array": [
+      "xii_m08_four_poles_broken_plain",
+      "accept:q_v12_ch3_02_four_poles_plain",
+      "flag_v12_m08_warning_seen",
+      "flag_v12_puz_m08_s1",
+      "flag_v12_puz_m08_s2",
+      "flag_v12_puz_m08_s3",
+      "flag_v12_puz_m08_s4"
+    ],
+    "node_v12_m08_four_poles_coord_array": [
+      "xii_m08_four_poles_broken_plain",
+      "accept:q_v12_ch3_02_four_poles_plain",
+      "flag_v12_m08_warning_seen",
+      "flag_v12_puz_m08_s1",
+      "flag_v12_puz_m08_s2",
+      "flag_v12_puz_m08_s3",
+      "flag_v12_puz_m08_s4",
+      "puz_v12_m08_four_poles_coord_array"
+    ],
+    "flag_v12_puz_m08_coords_calibrated": [
+      "node_v12_m08_four_poles_coord_array"
+    ],
+    "node_v12_m08_shattered_boundary_stele": [
+      "xii_m08_four_poles_broken_plain",
+      "flag_v12_m08_warning_seen"
+    ],
+    "flag_v12_m08_broken_stele_read": [
+      "node_v12_m08_shattered_boundary_stele"
+    ],
+    "node_v12_m08_lost_realm_coords": [
+      "xii_m08_four_poles_broken_plain",
+      "accept:q_v12_side_m08_beyond_broken_plain",
+      "flag_v12_m08_broken_stele_read"
+    ],
+    "flag_v12_m08_lost_coords_mapped": [
+      "node_v12_m08_lost_realm_coords"
+    ],
+    "node_v12_m08_rift_interlayer_ruins": [
+      "xii_m08_four_poles_broken_plain",
+      "flag_v12_puz_m08_coords_calibrated"
+    ],
+    "flag_v12_hid_m08_interlayer_done": [
+      "node_v12_m08_rift_interlayer_ruins"
+    ],
+    "node_v12_m08_domain_rift": [
+      "xii_m08_four_poles_broken_plain",
+      "flag_v12_m08_warning_seen"
+    ],
+    "puz_v12_four_poles_chains": [
+      "xii_m09_prison_pillar_abyss",
+      "accept:q_v12_ch3_03_prison_pillar"
+    ],
+    "node_v12_m09_sever_four_chains": [
+      "xii_m09_prison_pillar_abyss",
+      "accept:q_v12_ch3_03_prison_pillar",
+      "puz_v12_four_poles_chains"
+    ],
+    "flag_v12_sage_four_poles_mark": [
+      "node_v12_m09_sever_four_chains"
+    ],
+    "flag_v12_m09_chains_cut": [
+      "node_v12_m09_sever_four_chains"
+    ],
+    "node_v12_m09_four_poles_law_hub": [
+      "xii_m09_prison_pillar_abyss",
+      "accept:q_v12_ch3_03_prison_pillar",
+      "flag_v12_m09_chains_cut"
+    ],
+    "flag_v12_m09_law_hub_vented": [
+      "node_v12_m09_four_poles_law_hub"
+    ],
+    "node_v12_m09_pillar_rune_carving": [
+      "xii_m09_prison_pillar_abyss",
+      "flag_v12_m09_chains_cut"
+    ],
+    "flag_v12_m09_pillar_carving_read": [
+      "node_v12_m09_pillar_rune_carving"
+    ],
+    "node_v12_m09_pillar_seal_history": [
+      "xii_m09_prison_pillar_abyss",
+      "accept:q_v12_side_m09_pillar_end_coords",
+      "flag_v12_m09_pillar_carving_read"
+    ],
+    "flag_v12_m09_seal_history_logged": [
+      "node_v12_m09_pillar_seal_history"
+    ],
+    "node_v12_m09_coords_beyond_poles": [
+      "xii_m09_prison_pillar_abyss",
+      "flag_v12_m09_law_hub_vented"
+    ],
+    "flag_v12_hid_m09_beyond_done": [
+      "node_v12_m09_coords_beyond_poles"
+    ],
+    "node_v12_m09_pillar_law_residue": [
+      "xii_m09_prison_pillar_abyss",
+      "flag_v12_m09_chains_cut"
+    ]
+  }
+}
