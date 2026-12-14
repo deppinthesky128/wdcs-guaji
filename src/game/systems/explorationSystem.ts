@@ -839,6 +839,12 @@ function finalizeNodeCompletion(
     return { ok: false, message: '该探索事件已完成，记录已收入探索日志。' };
   }
 
+  const stages = node.puzzleId && EXPLORATION_PUZZLES[node.puzzleId]?.stages;
+  if (node.puzzleId && stages && stages.some(s => s.stageFlag) &&
+      (!exp.puzzles[node.puzzleId]?.solved || exp.puzzles[node.puzzleId].currentStage !== stages.length ||
+       stages.some(s => s.stageFlag && !state.lore.plotFlags.includes(s.stageFlag)))) {
+    return { ok: false, message: '请按顺序完成全部机关。' };
+  }
   // Timed repeats have a separate, restricted payout path. Patrol/NPC calls cannot claim them.
   if (node.repeatRewards) return { ok: false, message: '请完成定时探索。' };
   if (!options?.skipItemConsume) {
@@ -1227,7 +1233,7 @@ export function interactNpcForExploration(
 // Timed Observation / Ritual System (e.g. 10-min 青铜药鼎洗礼观摩)
 // =========================================================================
 
-function onRepeatMap(state: GameState, node: ExplorationNodeDefinition) {
+function onAuthorizedNodeMap(state: GameState, node: ExplorationNodeDefinition) {
   return state.currentMapId === node.mapId && state.unlockedMaps.includes(node.mapId) &&
     checkV12OperationAuthority(state, 'map_travel', node.mapId).ok;
 }
@@ -1287,7 +1293,7 @@ export function startTimedExploration(
   }
   const exp = ensureExplorationState(state);
   if (node.repeatRewards) {
-    if (!node.repeatable || !onRepeatMap(state, node) || !now ||
+    if (!node.repeatable || !onAuthorizedNodeMap(state, node) || !now ||
         !(now >= (exp.repeatableCooldowns![nodeId] ?? 0)) || state.activity.type !== 'idle' ||
         Object.keys(exp.activeTimers!).length > 0 || isV12OfflineSettlementInProgress(state)) {
       return { ok: false, message: '请在所属地图空闲且冷却结束后探索。' };
@@ -1359,7 +1365,7 @@ export function tickExplorationTimers(
       const wall = readTrustedV12OnlineWallClockNowMs();
       const offline = isV12OfflineSettlementInProgress(state);
       const now = offline ? Math.min(wall, options?.now ?? 0) : wall;
-      if (!owns || !onRepeatMap(state, node) || !isNodePrereqMet(state, node).ok ||
+      if (!owns || !onAuthorizedNodeMap(state, node) || !isNodePrereqMet(state, node).ok ||
           !Number.isFinite(dt) || !now || !(entry.startedAt > 0 && entry.startedAt <= now) ||
           !(entry.startedAt >= (exp.repeatableCooldowns![nodeId] ?? 0)) ||
           entry.durationSec !== node.observationDurationSec || !(entry.elapsedSec >= 0 && entry.elapsedSec < entry.durationSec)) {
@@ -1902,6 +1908,12 @@ export function submitPuzzleAttempt(
   }
 
   const linkedNode = EXPLORATION_NODES.find((n) => n.puzzleId === puzzleId);
+  const staged = puz.stages.some(s => s.stageFlag);
+  if (staged && (isV12OfflineSettlementInProgress(state) || !linkedNode || linkedNode.mapId !== puz.mapId ||
+      !onAuthorizedNodeMap(state, linkedNode) || !isNodePrereqMet(state, linkedNode).ok ||
+      state.exploration?.completedNodes.includes(linkedNode.id))) {
+    return { ok: false, solved: false, stageAdvanced: false, perfectClear: false, message: '请在机关所在地满足前置后主动解谜。' };
+  }
   if (linkedNode) {
     if (linkedNode.category === 'hidden') {
       const pre = isNodePrereqMet(state, linkedNode, { ignoreOnMap: true });
@@ -1969,6 +1981,10 @@ export function submitPuzzleAttempt(
     };
   }
 
+  if (staged && (!Number.isInteger(prog.currentStage) || prog.currentStage < 0 || prog.currentStage >= puz.stages.length ||
+      puz.stages.some((s, i) => s.stageFlag && state.lore.plotFlags.includes(s.stageFlag) !== (i < prog.currentStage)))) {
+    return { ok: false, solved: false, stageAdvanced: false, perfectClear: false, message: '机关进度与已解阶段不符。' };
+  }
   const stageIdx = Math.min(prog.currentStage, puz.stages.length - 1);
   const stage = puz.stages[stageIdx];
   prog.attempts += 1;
@@ -1980,10 +1996,11 @@ export function submitPuzzleAttempt(
       solved: false,
       stageAdvanced: false,
       perfectClear: false,
-      message: '古纹轻轻震颤后复归原位（机关完好无损）。请结合线索记录或开启分级提示后重新尝试！',
+      message: stage.wrongFeedback ?? '古纹轻轻震颤后复归原位（机关完好无损）。请结合线索记录或开启分级提示后重新尝试！',
     };
   }
 
+  if (stage.stageFlag) grantPlotFlag(state, stage.stageFlag);
   // Stage succeeded
   if (stageIdx + 1 < puz.stages.length) {
     prog.currentStage = stageIdx + 1;
@@ -2003,12 +2020,13 @@ export function submitPuzzleAttempt(
   prog.currentStage = puz.stages.length;
   prog.perfectClear = prog.hintsUnlocked === 0;
 
-  const rewardParts = grantExplorationRewards(state, puz.rewards, puzzleId, rng);
+  // New staged arrays share one reward source with their linked node.
+  const rewardParts = staged ? [] : grantExplorationRewards(state, puz.rewards, puzzleId, rng);
   if (puz.mapId.startsWith('xii_') && isModEnabled(state, 'perfect_zhetian')) {
     rewardParts.push(...settleV12ExplorationRewards(state, puzzleId));
     syncVolume12Progress(state);
   }
-  if (prog.perfectClear && puz.rewards.perfectBonusCopper) {
+  if (!staged && prog.perfectClear && puz.rewards.perfectBonusCopper) {
     state.copper += puz.rewards.perfectBonusCopper;
     rewardParts.push(`无提示完美解谜额外铜钱 +${puz.rewards.perfectBonusCopper}`);
   }

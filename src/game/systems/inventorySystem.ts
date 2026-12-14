@@ -119,7 +119,7 @@ export function addItemToInventory(
   quantity = 1,
   options?: { rarityOverride?: ItemRarity; upgradeChance?: number; rng?: () => number }
 ): InventoryItem | null {
-  if (!state || !Array.isArray(state.inventory)) return null;
+  if (!state || !Array.isArray(state.inventory) || itemId?.startsWith?.('relic_xii_')) return null;
   const def = ITEMS[itemId];
   if (!def || typeof quantity !== 'number' || !Number.isSafeInteger(quantity) || quantity <= 0) {
     return null;
@@ -524,7 +524,7 @@ export function sellInventoryItem(
   const idx = state.inventory.findIndex((i) => i.uid === uid);
   if (idx === -1) return { ok: false, copperGained: 0, reason: '物品不存在。' };
   const entry = state.inventory[idx];
-  if (entry.locked) return { ok: false, copperGained: 0, reason: '物品已锁定，请先解锁。' };
+  if (entry.itemId.startsWith('relic_xii_') || entry.locked) return { ok: false, copperGained: 0, reason: '物品已锁定，请先解锁。' };
 
   const def = ITEMS[entry.itemId];
   if (!def) return { ok: false, copperGained: 0, reason: '无效物品。' };

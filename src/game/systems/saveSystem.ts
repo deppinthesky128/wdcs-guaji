@@ -1101,6 +1101,10 @@ function parsePlainSaveJsonDetailed(
       },
     };
 
+    if (Array.isArray(merged.inventory)) {
+      merged.inventory = merged.inventory.filter(item => !item?.itemId?.startsWith?.('relic_xii_'));
+    }
+
     // Decision 3A: Reset ephemeral multi-phase Boss runtime state on fresh load to prevent mid-invulnerability lock
     merged.combat.bossPhaseState = undefined;
     merged.combat.daoRuntime = undefined;

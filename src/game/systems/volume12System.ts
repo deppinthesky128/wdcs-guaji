@@ -3859,6 +3859,94 @@ function isV12ShatterOriginWorldEvidenceComplete(params: {
   );
 }
 
+// Only future, registered and claimed XII side quests may issue these records.
+const channelRelics = [
+  { itemId: 'relic_xii_c01_broken_soul_lantern', code: 'XII-C01', channel: 'soul_river', sourceId: 'q_v12_side_m01_unreturned_ferry' },
+  { itemId: 'relic_xii_c02_jiuqu_soul_stone', code: 'XII-C02', channel: 'soul_river', sourceId: 'q_v12_side_m02_forgotten_epoch' },
+  { itemId: 'relic_xii_c03_counterflow_stele', code: 'XII-C03', channel: 'soul_river', sourceId: 'q_v12_side_m03_upstream_walker' },
+  { itemId: 'relic_xii_c04_nameless_emperor_rubbing', code: 'XII-C04', channel: 'emperor_tomb', sourceId: 'q_v12_side_m04_nameless_emperor' },
+  { itemId: 'relic_xii_c05_slumber_coffin_eulogy', code: 'XII-C05', channel: 'emperor_tomb', sourceId: 'q_v12_side_m05_last_voice_in_coffin' },
+  { itemId: 'relic_xii_c06_black_coffin_seal_shard', code: 'XII-C06', channel: 'emperor_tomb', sourceId: 'q_v12_side_m06_beyond_black_coffin' },
+  { itemId: 'relic_xii_c07_east_pole_boundary_stone', code: 'XII-C07', channel: 'four_poles', sourceId: 'q_v12_side_m07_unfalling_star' },
+  { itemId: 'relic_xii_c08_broken_plain_stele_shard', code: 'XII-C08', channel: 'four_poles', sourceId: 'q_v12_side_m08_beyond_broken_plain' },
+  { itemId: 'relic_xii_c09_four_poles_pillar_chart', code: 'XII-C09', channel: 'four_poles', sourceId: 'q_v12_side_m09_pillar_end_coords' },
+] as const;
+
+const channelCollections = [
+  { id: 'ach_v12_soul_river_seeker', relics: channelRelics.slice(0, 3), copper: 10000000,
+    items: [['mat_v12_soul_sand', 10], ['pill_v12_clear_origin_elixir', 2]] },
+  { id: 'ach_v12_tomb_guardian', relics: channelRelics.slice(3, 6), copper: 12000000,
+    items: [['mat_v12_burial_iron', 10], ['pill_v12_clear_origin_elixir', 2]] },
+  { id: 'ach_v12_four_poles_anchor', relics: channelRelics.slice(6, 9), copper: 15000000,
+    items: [['mat_v12_star_vein_gold', 10], ['pill_v12_clear_origin_elixir', 2]] },
+  { id: 'ach_v12_three_channels_origin', relics: channelRelics.slice(0, 9), copper: 30000000,
+    items: [['mat_v12_primordial_l1_fragment', 10], ['pill_v12_pure_lotus_dew', 2]] },
+] as const;
+
+function cloneChannelCollections(src: Partial<Volume12State>) {
+  const xiiRelics: NonNullable<Volume12State['xiiRelics']> = {};
+  const xiiCollectionAchievements: NonNullable<Volume12State['xiiCollectionAchievements']> = {};
+  for (const def of channelRelics) {
+    const r = src.xiiRelics?.[def.itemId];
+    if (r && r.itemId === def.itemId && r.code === def.code && r.sourceId === def.sourceId &&
+        r.channel === def.channel && isValidNowTimestamp(r.acquiredAt)) {
+      xiiRelics[def.itemId] = { ...def, acquiredAt: r.acquiredAt };
+    }
+  }
+  for (const { id } of channelCollections) {
+    const rec = src.xiiCollectionAchievements?.[id];
+    if (rec && (rec.rewarded === true || isValidNowTimestamp(rec.unlockedAt))) {
+      xiiCollectionAchievements[id] = { rewarded: rec.rewarded === true,
+        unlockedAt: isValidNowTimestamp(rec.unlockedAt) ? rec.unlockedAt : 0 };
+    }
+  }
+  return { xiiRelics, xiiCollectionAchievements };
+}
+
+function claimedRelicSource(state: GameState, sourceId: string) {
+  return state.quests[sourceId]?.status === 'claimed' &&
+    VOLUME12_QUESTS.some(q => q.type === 'side' && q.id === sourceId);
+}
+
+export function grantUniqueV12Relic(state: GameState, sourceId: string, now: number): boolean {
+  const def = channelRelics.find(x => x.sourceId === sourceId);
+  if (!def || !isValidNowTimestamp(now) || !state.volume12?.enteredAt ||
+      !isModEnabled(state, 'perfect_zhetian') || !claimedRelicSource(state, sourceId) ||
+      !checkGlobalSaveWriteAccess(state, now, '收藏遗物').allowed) return false;
+  const records = state.volume12.xiiRelics ??= {};
+  if (records[def.itemId] || state.inventory.some(i => i.itemId === def.itemId)) return false;
+  records[def.itemId] = { ...def, acquiredAt: now };
+  if (!state.codex.items.includes(def.itemId)) state.codex.items.push(def.itemId);
+  syncV12CollectionAchievements(state, now);
+  return true;
+}
+
+export function syncV12CollectionAchievements(state: GameState, now: number): string[] {
+  const v = state.volume12;
+  if (!v?.enteredAt || !v.xiiRelics || !isValidNowTimestamp(now) || !isModEnabled(state, 'perfect_zhetian') ||
+      !checkGlobalSaveWriteAccess(state, now, '收藏成就').allowed) return [];
+  const verified = cloneChannelCollections(v);
+  const paid: string[] = [];
+  for (const { id, relics, copper, items } of channelCollections) {
+    if (v.xiiCollectionAchievements?.[id]?.rewarded ||
+        !relics.every(r => verified.xiiRelics[r.itemId] && claimedRelicSource(state, r.sourceId))) continue;
+    const draft = { ...state, inventory: structuredClone(state.inventory),
+      codex: { ...state.codex, items: [...state.codex.items] } };
+    if (!items.every(([itemId, qty]) => addItemToInventory(draft, itemId, qty))) continue;
+    state.inventory = draft.inventory;
+    state.codex.items = draft.codex.items;
+    state.copper += copper;
+    (v.xiiCollectionAchievements ??= {})[id] = { unlockedAt: now, rewarded: true };
+    paid.push(id);
+  }
+  return paid;
+}
+
+export function getV12CollectionTitle(state: GameState) {
+  return state.volume12?.xiiCollectionAchievements?.ach_v12_three_channels_origin?.rewarded
+    ? '三道溯源者' : undefined;
+}
+
 export function cloneVolume12State(
   src?: Partial<Volume12State>,
   evidence?: Volume12AnlanEvidenceContext
@@ -4160,6 +4248,7 @@ export function cloneVolume12State(
       def: Math.max(0, Number(src.v12ExploreStatBonuses?.def) || 0),
       maxHp: Math.max(0, Number(src.v12ExploreStatBonuses?.maxHp) || 0),
     },
+    ...cloneChannelCollections(src),
     v12Achievements: Array.isArray(src.v12Achievements)
       ? Array.from(new Set(src.v12Achievements.filter((x) => typeof x === 'string')))
       : [],
@@ -7726,6 +7815,7 @@ export function syncVolume12Progress(
   if (!v12) return;
 
   const flags = state.lore?.plotFlags ?? [];
+  if (v12.xiiRelics && Object.keys(v12.xiiRelics).length) syncV12CollectionAchievements(state, effectiveNow);
   v12.completedChannels.soulRiver = flags.includes('flag_v12_ch1_channel_complete');
   v12.completedChannels.emperorTomb = flags.includes('flag_v12_ch2_channel_complete');
   v12.completedChannels.fourPoles = flags.includes('flag_v12_ch3_channel_complete');

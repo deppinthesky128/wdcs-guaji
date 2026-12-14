@@ -1263,6 +1263,8 @@ export type PuzzleType =
   | 'multistage';
 
 export interface PuzzleStageConfig {
+  stageFlag?: string;
+  wrongFeedback?: string;
   title?: string;
   prompt: string;
   mode: 'select' | 'sequence' | 'elements' | 'combine';
@@ -3953,6 +3955,11 @@ export interface Volume12DaoTraceOverflowRecord {
 }
 
 export interface Volume12State {
+  xiiRelics?: Record<string, {
+    itemId: string; code: string; channel: 'soul_river' | 'emperor_tomb' | 'four_poles';
+    acquiredAt: number; sourceId: string;
+  }>;
+  xiiCollectionAchievements?: Record<string, { unlockedAt: number; rewarded: boolean }>;
   enteredAt: number | null;
   /** R29 internal stage skeleton: 0 = 仙帝境, 1..9 = 半步祭道一重..九重, 10 = 祭道境 */
   r29InternalTier: Volume12R29InternalTier;
