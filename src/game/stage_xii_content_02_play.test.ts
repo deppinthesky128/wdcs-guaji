@@ -231,8 +231,8 @@ function claimFixture(s:GameState,i:number) {
 }
 it('C6 · authoritative relics, no inventory, atomic failure/retry, all four achievements and terminal guards',()=>{
   const s=entry();
-  assert(!claimFixture(s,3)); // first still-unregistered channel
-  delete s.quests[sources[3]];
+  assert(!claimFixture(s,6)); // first still-unregistered channel (four poles, IMPL-C pending)
+  delete s.quests[sources[6]];
   registerSideFixtures();
   assert(!grant(s,sources[1],now));
   const bad=structuredClone(s);

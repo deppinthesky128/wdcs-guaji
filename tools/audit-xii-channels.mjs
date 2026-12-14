@@ -13,7 +13,7 @@ const rows = (s,re) => s.replaceAll('\x60','').split('\n').filter(l=>re.test(l))
 const maps = Object.values(v.VOLUME12_MAPS).slice(0,9)
 // Preserve the original/added split in FINAL. The full runtime objectives are checked below.
 const productionMain = v.VOLUME12_QUESTS.slice(0,9)
-const main = productionMain.map((q,i)=>i===1||i===2?{...q,objectives:q.objectives.slice(0,2)}:q)
+const main = productionMain.map((q,i)=>[1,2,4,5].includes(i)?{...q,objectives:q.objectives.slice(0,2)}:q)
 const old = Object.values(v.VOLUME12_NODES).slice(0,9)
 const puzzles = Object.values(v.VOLUME12_PUZZLES).slice(0,2)
 const monsters = Object.values(v.VOLUME12_MONSTERS).filter(m=>maps.some(x=>x.id===m.mapId))
@@ -131,7 +131,7 @@ const additions=q=>nodes.filter(n=>n.quest===q.id && ['A','B'].includes(n.group)
 for(const q of main){
   assert(Object.values(v.VOLUME12_NPCS).some(x=>x.id===q.giverNpcId))
   add('accept:'+q.id,[q.requiredMapId,q.prereqQuestId])
-  for(const {targetId} of q.objectives) assert.equal([...old,...monsters].find(x=>x.id===targetId)?.mapId,q.requiredMapId)
+  for(const {targetId} of q.objectives) assert.equal([...old,...nodes,...monsters].find(x=>x.id===targetId)?.mapId,q.requiredMapId)
   add(q.id,['accept:'+q.id,...q.objectives.map(o=>o.targetId),...additions(q).map(n=>n.id)])
 }
 for(const x of extra){
@@ -199,7 +199,6 @@ const doc=[
   section(design,'### 6.1','## 7.'),
   '## 守关实体与击杀奖励',
   ...monsters.filter(m=>m.tier==='boss').map(m=>{
-    if(m.id!=='v12_boss_soul_river_emperor')return json(m)
     const {phases,v12MechanismTag,...original}=m
     return json(original)
   }),
@@ -221,6 +220,7 @@ const { EXPLORATION_NODES, EXPLORATION_NODE_MAP, EXPLORATION_PUZZLES } = await i
 const { QUESTS } = await import('../src/game/data/techniques.ts')
 const { MONSTERS } = await import('../src/game/data/maps.ts')
 const { channelRelics, channelCollections } = await import('../src/game/systems/volume12System.ts')
+const { tombCryptPhases } = await import('../src/game/data/tombCryptData.ts')
 const soul = nodes.slice(0,18)
 const registered = EXPLORATION_NODES.filter(n=>maps.slice(0,3).some(m=>m.id===n.mapId))
 assert.equal(registered.length,18)
@@ -253,7 +253,7 @@ for(const n of soul){
   }else assert(!x.repeatable && !x.repeatRewards)
 }
 assert.deepEqual(Object.keys(EXPLORATION_NODE_MAP[soul[4].id].encounterReplies),['安抚','询问','静观'])
-for(const [i,q] of productionMain.slice(0,3).entries()){
+for(const [i,q] of productionMain.slice(0,6).entries()){
   assert.equal(QUESTS.find(y=>y.id===q.id),q)
   assert.equal(q.type,'main')
   assert.deepEqual(q.objectives,[...main[i].objectives,...additions(q).map(n=>({
@@ -291,4 +291,66 @@ assert.deepEqual(boss.phases,[
     playerOutputDebuff:{...window,activeWhileShieldOnly:true}},
   {phaseIndex:3,name:'逆流反噬',hpThresholdPct:.25,atkMult:1.22,lockHpAtThreshold:true}
 ])
+// ---------------- IMPL-B: Emperor Tomb (XII-04 ~ XII-06) ----------------
+const tomb = nodes.slice(18,36)
+const tombRegistered = EXPLORATION_NODES.filter(n=>maps.slice(3,6).some(m=>m.id===n.mapId))
+assert.equal(tombRegistered.length,18)
+assert.equal(tomb.filter(n=>n.group!=='old').length,15)
+for(const n of tomb){
+  const x = EXPLORATION_NODE_MAP[n.id]
+  assert.equal(tombRegistered.filter(y=>y.id===n.id).length,1)
+  assert.equal(v.VOLUME12_NODES.find(y=>y.id===n.id),x)
+  assert.equal(x.modId,'perfect_zhetian')
+  if(n.group!=='old') assert(x.requireOnMap)
+  // Legacy tomb survey nodes are gated by map unlock + quest objective recognition, not a node-level quest gate.
+  const expectedPre = n.group==='old' ? undefined : n.pre
+  assert.deepEqual([x.mapId,x.title,x.summary,x.narrative,x.requiredFlags??[],x.requiredQuestStarted,x.puzzleId],
+    [n.map,n.name,n.condition,n.story,n.requires,expectedPre,n.puzzle],n.id)
+  assert.equal(x.category,({C:'side',D:'hidden',E:'repeatable'})[n.group]??'main')
+  assert.equal(x.actionType??'investigate',n.action.split(/[ （]/)[0])
+  assert.equal(x.observationDurationSec,Number(n.action.match(/(\d+)s/)?.[1])||undefined)
+  assert.deepEqual(x.rewards,n.group==='old'?n.first:normalize(n.first),n.id)
+  assert.equal(Boolean(x.skipV12StatSnapshotBonus),n.group!=='old')
+  if(n.group==='D')assert.equal(x.requireMapABComplete,false)
+  if(n.repeat){
+    const r=n.repeat
+    assert(x.repeatable)
+    assert.equal(x.cooldownSec,r.cooldownSec)
+    const items=[{itemId:r.material,count:r.qty}]
+    if(r.L1Chance)items.push({itemId:ids[3],count:1,chance:r.L1Chance})
+    assert.deepEqual(x.repeatRewards,{copper:r.copper,items})
+  }else assert(!x.repeatable && !x.repeatRewards)
+}
+for(const x of extra.slice(3,6)){
+  const q = QUESTS.find(q=>q.id===x.id), sources=tomb.filter(n=>n.quest===x.id)
+  assert.equal(q.type,'side')
+  assert.equal(q.title,x.title)
+  assert.equal(q.requiredMapId,x.map)
+  assert(Object.values(v.VOLUME12_NPCS).some(y=>y.id===q.giverNpcId))
+  assert.deepEqual(q.requiredPlotFlags,[...sources[0].requires,...sources[0].first.flags])
+  assert.deepEqual(q.objectives,sources.map(n=>({type:'explore',targetId:n.id,targetName:n.name,required:1})))
+  assert.deepEqual(q.rewards,normalize(x.first))
+  assert.equal(channelRelics.find(r=>r.sourceId===q.id).itemId,x.first.relic)
+}
+const tombAch=channelCollections[1]
+assert.deepEqual(tombAch.relics.map(x=>x.itemId),extra.slice(3,6).map(x=>x.first.relic))
+assert.equal(tombAch.id,extra[10].id)
+assert.deepEqual({copper:tombAch.copper,...Object.fromEntries(tombAch.items)},extra[10].first)
+const tombPuzzle=EXPLORATION_PUZZLES[tomb[7].puzzle]
+assert.equal(tomb[7].puzzle,'puz_v12_m05_three_coffin_seal')
+assert.equal(tombPuzzle.stages.length,3)
+assert.deepEqual(tombPuzzle.rewards,{})
+for(const [i,s] of tombPuzzle.stages.entries()){
+  const [id,title,,question,answer,feedback,flag]=stages[3+i]
+  assert.deepEqual([s.id,s.title,s.prompt+s.options.map(o=>o.id+'.'+o.label).join(' / '),s.solution,s.wrongFeedback,s.stageFlag],
+    [id,title,question,[answer.replaceAll('*','')[0]],feedback,flag])
+}
+const tombBoss=MONSTERS.v12_boss_tomb_coffin_emperor
+assert.equal(tombBoss.v12MechanismTag,'v12_mech_tomb_coffin_revival')
+assert.deepEqual(tombBoss.phases,tombCryptPhases)
+assert.equal(tombBoss.level,320)
+assert.equal(tombBoss.hp,1.3e25)
+assert.equal(tombBoss.atk,4.4e23)
+assert.equal(tombBoss.def,2.6e23)
+console.log('IMPL-B PASS · 18 tomb nodes, 3 main + 3 side, 1 array, 3 relics, 1 collection, 3 phases')
 console.log('IMPL-A PASS · 18 nodes, 3 main + 3 side, 2 arrays, 3 relics, 1 collection, 3 phases')

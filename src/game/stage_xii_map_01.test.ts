@@ -765,9 +765,9 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
     assert.equal(Object.keys(VOLUME12_NPCS).length, 4);
     assert.equal(Object.keys(VOLUME12_ITEMS).length, 19);
     assert.equal(VOLUME12_RECIPES.length, 7);
-    assert.equal(Object.keys(VOLUME12_PUZZLES).length, 3 + 1); // Original registry + XII soul river additions
-    assert.equal(VOLUME12_NODES.length, 34 + 15); // Original registry + XII soul river additions
-    assert.equal(VOLUME12_QUESTS.length, 30 + 3); // Original registry + XII soul river additions
+    assert.equal(Object.keys(VOLUME12_PUZZLES).length, 3 + 2); // Original registry + soul river + emperor tomb arrays
+    assert.equal(VOLUME12_NODES.length, 34 + 15 + 15); // Original registry + XII soul river + emperor tomb additions
+    assert.equal(VOLUME12_QUESTS.length, 30 + 6); // Original registry + soul river + emperor tomb side quests
     assert.equal(VOLUME12_HISTORICAL_CLUES.length, 3);
     assert.equal(VOLUME12_ACHIEVEMENTS.length, 4);
 
