@@ -22,11 +22,11 @@ import { getItemCount, sellInventoryItem } from './systems/inventorySystem';
 import { calculateAndApplyOfflineProgress } from './systems/offlineSystem';
 import { previousVolume, fight, bindTravel, clock, stepClock } from './stage_xii_content_02_player';
 import { manifest, seeded } from './stage_xii_content_02_fixtures';
-import type { GameState } from './types';
+import type { GameState, ExplorationNodeDefinition } from './types';
 
 const boss = MONSTERS.v12_boss_tomb_coffin_emperor;
-const tombNodes = manifest.nodes.slice(18, 36).map((n: { id: string }) => EXPLORATION_NODE_MAP[n.id]);
-const nodeMap = new Map(tombNodes.map(n => [n.id, n]));
+const tombNodes: ExplorationNodeDefinition[] = manifest.nodes.slice(18, 36).map((n: { id: string }) => EXPLORATION_NODE_MAP[n.id]);
+const nodeMap = new Map<string, ExplorationNodeDefinition>(tombNodes.map(n => [n.id, n]));
 const side = manifest.extra.slice(3, 6);
 const puzzle = VOLUME12_PUZZLES['puz_v12_m05_three_coffin_seal'];
 const close = (a: number, b: number, eps = 1e10) => { assert(Math.abs(a - b) <= eps, `${a} != ${b}`); };
@@ -356,7 +356,7 @@ it('B5 · Natural production flow reaches the guardian and records an honest ret
   assert(iso.lore.plotFlags.includes('flag_v12_ch2_channel_complete'));
   assert.equal(iso.lore.plotFlags.filter(f => f === 'flag_v12_ch2_channel_complete').length, 1);
   assert.equal(advanceV12AuthorityLevel(iso).currentLevel, 'P1');
-  assert.equal(iso.volume12!.researchProgress.revivalPct, 5);
+  assert.equal(iso.volume12!.researchProgress?.revivalPct, 5);
 });
 
 it('B6 · Tomb side quests issue three unique relics, prep flag, achievement and pay once', () => {
@@ -416,7 +416,7 @@ it('B7 · Repeatable tomb nodes keep frozen duration, cooldown, first/repeat rew
       assert(startTimedExploration(s, n.id).ok);
       const again = s.copper;
       tick(s, n.observationDurationSec!);
-      assert.equal(s.copper - again, n.repeatRewards.copper);
+      assert.equal(s.copper - again, n.repeatRewards!.copper);
       stepClock(n.cooldownSec! * 1000);
       assert(startTimedExploration(s, n.id).ok);
       const start = clock;
@@ -424,7 +424,7 @@ it('B7 · Repeatable tomb nodes keep frozen duration, cooldown, first/repeat rew
       stopActivity(control);
       stepClock(180000);
       for (const x of [s, control]) calculateAndApplyOfflineProgress(x, 180, { now: clock, windowStartAt: start, rng: () => .5 });
-      assert.equal(s.copper - control.copper, n.repeatRewards.copper);
+      assert.equal(s.copper - control.copper, n.repeatRewards!.copper);
       stepClock(n.cooldownSec! * 1000);
     } else {
       // First completion already paid by the natural route; cooldown is authoritative.
@@ -433,7 +433,7 @@ it('B7 · Repeatable tomb nodes keep frozen duration, cooldown, first/repeat rew
       assert(startTimedExploration(s, n.id).ok);
       const again = s.copper;
       tick(s, n.observationDurationSec!);
-      assert.equal(s.copper - again, n.repeatRewards.copper);
+      assert.equal(s.copper - again, n.repeatRewards!.copper);
     }
   }
   assert.equal(s.volume12!.daoTraceInsight, 3);
