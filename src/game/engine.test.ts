@@ -9205,6 +9205,11 @@ test('Stage 15 Test 193: All V1-V11 (607) + Volume 12 Exploration Nodes Complete
 
     for (const fl of node.requiredFlags ?? []) state.lore.plotFlags.push(fl);
     for (const dep of node.requiredNodes ?? []) state.exploration!.completedNodes.push(dep);
+    if (node.requiredQuestStarted) {
+      const questId = node.requiredQuestStarted;
+      assert(QUESTS.some(q => q.id === questId));
+      state.quests[questId] = { questId, status: 'active', progress: [] };
+    }
     for (const reqQid of node.requiredQuestsClaimed ?? []) {
       state.quests[reqQid] = { questId: reqQid, status: 'claimed', progress: [1] };
     }
@@ -9257,6 +9262,13 @@ test('Stage 15 Test 193: All V1-V11 (607) + Volume 12 Exploration Nodes Complete
         const opt = wave.options.find((o) => o.isOptimal)!;
         assert.equal(submitKunpengAgilityWave(state, opt.id).ok, true);
       }
+    } else if (node.encounterReplies) {
+      const reply = Object.keys(node.encounterReplies)[0];
+      assert(investigateExplorationNode(state, node.id, Date.now(), Math.random, reply).ok);
+    } else if (node.repeatRewards) {
+      assert.equal(startTimedExploration(state, node.id).ok, true);
+      tickExplorationTimers(state, node.observationDurationSec!);
+      assert(state.exploration!.repeatableCooldowns![node.id] > 0);
     } else if (node.repeatable || node.actionType === 'repeatable_patrol') {
       assert.equal(startRepeatablePatrol(state, node.id, 1000).ok, true);
       state.codex.monsters[node.requiredKills!.monsterId] =
