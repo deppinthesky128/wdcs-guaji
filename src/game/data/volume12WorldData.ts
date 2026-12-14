@@ -1,4 +1,5 @@
 import { soulRiverPhases, soulRiverNodes, soulRiverQuests, jiuqu } from './soulRiverData';
+import { tombCryptPhases, tombCryptNodes, tombCryptQuests, threeCoffinSeal } from './tombCryptData';
 import {
   AchievementDefinition,
   CraftingRecipe,
@@ -2853,6 +2854,8 @@ export const VOLUME12_MONSTERS: Record<string, MonsterDefinition> = {
     id: 'v12_boss_tomb_coffin_emperor',
     name: '葬坑守棺仙帝',
     title: '第二篇·天帝葬坑守关仙帝（仙帝中期）',
+    v12MechanismTag: 'v12_mech_tomb_coffin_revival',
+    phases: tombCryptPhases,
     tier: 'boss',
     mapId: 'xii_m06_black_coffin_sacrifice_cavern',
     level: 320,
@@ -4497,6 +4500,7 @@ export const VOLUME12_PUZZLES: Record<string, PuzzleDefinition> = {
     modId: MOD_ID,
   },
   [jiuqu.id]: jiuqu,
+  [threeCoffinSeal.id]: threeCoffinSeal,
 };
 
 function makeV12SurveyNode(
@@ -4513,6 +4517,7 @@ function makeV12SurveyNode(
     targetNpcId?: string;
     puzzleId?: string;
     actionType?: ExplorationNodeDefinition['actionType'];
+    requiredQuestStarted?: string;
     items?: { itemId: string; count: number }[];
   }
 ): ExplorationNodeDefinition {
@@ -4526,6 +4531,7 @@ function makeV12SurveyNode(
     puzzleId: opts?.puzzleId,
     targetNpcId: opts?.targetNpcId,
     requiredNodes: opts?.requiredNodes,
+    requiredQuestStarted: opts?.requiredQuestStarted,
     requiredDefeatedBossId: opts?.requiredDefeatedBossId,
     summary,
     narrative,
@@ -4591,9 +4597,9 @@ export const VOLUME12_NODES: ExplorationNodeDefinition[] = [
   makeV12SurveyNode(
     'node_v12_m04_tomb_survey',
     'xii_m04_emperor_burial_waste',
-    '勘测葬帝荒原尸骸年代',
-    '验证诸纪元陨落强者遗骸沾染的原初黑雾微粒。',
-    '不同纪元的战骨皆缠绕同一缕暗灰脉息，且可见葬土古径隐通往昔幽冥。',
+    '帝尸异常调查',
+    '调查完毕',
+    '荒原帝尸并未自然腐朽，反而呈现被收容转化迹象。',
     {
       plotFlags: ['flag_v12_m04_tomb_surveyed', 'flag_v12_netherworld_clue_found'],
       items: [{ itemId: 'mat_v12_burial_iron', count: 2 }],
@@ -4602,17 +4608,19 @@ export const VOLUME12_NODES: ExplorationNodeDefinition[] = [
   makeV12SurveyNode(
     'node_v12_m05_illusion_guard',
     'xii_m05_myriad_emperor_mausoleum',
-    '帝陵幻梦解析与抗侵蚀定心',
-    '抵御万帝沉眠陵的历史幻象拉扯，记录原初物质对尸骸的异化过程。',
-    '识破幻象后，你明白诡异强者被杀并不等于彻底寂灭，死后残骸仍可沦为大祭养料。',
-    { plotFlags: ['flag_v12_m05_illusion_resisted'] }
+    '沉眠古棺调查',
+    '调查完毕',
+    '探查万帝沉眠陵棺群，辨别三类截然不同的古棺状态。',
+    {
+      plotFlags: ['flag_v12_m05_illusion_resisted'],
+    }
   ),
   makeV12SurveyNode(
     'node_v12_m06_duande_counsel',
     'xii_m06_black_coffin_sacrifice_cavern',
-    '段德残魂留话·破毁帝骨祭台',
-    '于黑棺献祭窟倾听段德寻三生药遗留的残音提示，破坏四角封门。',
-    '段德印记入识海：“真正棘手的不是这一具帝尸，而是依托高原与原初物质的复生根基。”',
+    '黑棺献祭阵（段德示警）',
+    '与段德残影对话',
+    '段德残影点破黑棺献祭窟正在抽取帝尸余温。',
     {
       actionType: 'npc_dialogue',
       targetNpcId: 'npc_v12_duande_remnant',
@@ -4916,6 +4924,7 @@ export const VOLUME12_NODES: ExplorationNodeDefinition[] = [
     }
   ),
   ...soulRiverNodes.filter(n => !n.rewards.randomStatBonusPct),
+  ...tombCryptNodes,
 ];
 
 // =========================================================================
@@ -5016,6 +5025,7 @@ export const VOLUME12_QUESTS: QuestDefinition[] = [
     objectives: [
       { type: 'explore', targetId: 'node_v12_m05_illusion_guard', targetName: '解析帝陵幻梦', required: 1 },
       { type: 'kill', targetId: 'v12_elite_tomb_corpse_king', targetName: '击败尸道诡异仙王', required: 1 },
+      { type: 'explore', targetId: 'node_v12_m05_three_coffin_seal', targetName: '三棺封印阵', required: 1 },
     ],
     rewards: {
       copper: 4500000,
@@ -5035,6 +5045,7 @@ export const VOLUME12_QUESTS: QuestDefinition[] = [
     objectives: [
       { type: 'explore', targetId: 'node_v12_m06_duande_counsel', targetName: '对话段德残魂', required: 1 },
       { type: 'boss', targetId: 'v12_boss_tomb_coffin_emperor', targetName: '击败葬坑守棺仙帝', required: 1 },
+      { type: 'explore', targetId: 'node_v12_m06_revival_altar_hub', targetName: '回生祭阵枢纽', required: 1 },
     ],
     rewards: {
       copper: 7000000,
@@ -5513,6 +5524,7 @@ export const VOLUME12_QUESTS: QuestDefinition[] = [
     },
   },
   ...soulRiverQuests,
+  ...tombCryptQuests,
 ];
 
 // =========================================================================
