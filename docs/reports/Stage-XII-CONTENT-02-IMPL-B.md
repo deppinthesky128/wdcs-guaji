@@ -10,6 +10,7 @@
   - `ef64ba952bcabc974a6901f75cb1d1fe9ee1d63c` feat(v12): register emperor tomb maps, quests, array and guardian phases
   - `608c4f295edb597252daff55b6550665b7104f0a` feat(ui): surface tomb side quest, relics, guardian revival and heal feedback
   - `671e88906be55f590a0522e25ebe83028ed10e54` test(v12): verify tomb registration, P0 revival safety and production audit
+  - `7c527cdb08a03ad980970136c42a8397ed56913e` fix(test): type tomb registry assertions under strict TypeScript（仅类型标注，不改断言）
   - 本报告为最终提交，SHA 见发布回执。
 - `main` 在实施前后均为 `c795116671eca35e4986c8c38813f89dac7d8079`；未合并、未强推、未创建 PR、未启动 IMPL-C。
 
