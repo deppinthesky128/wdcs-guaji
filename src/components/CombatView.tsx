@@ -291,6 +291,16 @@ export const CombatView: React.FC<CombatViewProps> = ({
                         </span>
                       )}
                     </div>
+                    {state.combat.bossPhaseState.monsterId === 'v12_boss_soul_river_emperor' && (
+                      <div className="text-xs text-[#E2C896]">
+                        万魂归流 · {state.combat.bossPhaseState.currentPhaseIndex === 3
+                          ? '逆流反噬，侵袭已解除'
+                          : state.combat.bossPhaseState.currentPhaseIndex === 2 && state.combat.bossPhaseState.shieldHp <= 0
+                            ? '护盾已破，侵袭已解除'
+                            : (state.combat.bossPhaseState.mechElapsedSec ?? 0) % 10 < 5
+                              ? '魂河侵袭，输出受压制' : '侵袭间歇，趁隙出手'}
+                      </div>
+                    )}
                     {state.combat.bossPhaseState.shieldMaxHp > 0 &&
                       state.combat.bossPhaseState.shieldHp > 0 && (
                         <div>

@@ -2094,8 +2094,8 @@ export default function App() {
     };
   };
 
-  const handleInvestigateNode = (nodeId: string) => {
-    const res = executeInvestigateNodeTransaction(applyStateAction, nodeId);
+  const handleInvestigateNode = (nodeId: string, reply?: string) => {
+    const res = executeInvestigateNodeTransaction(applyStateAction, nodeId, reply);
     if (!res.blockedByReadOnly) {
       showToast(res.message);
     }
@@ -3608,6 +3608,9 @@ export default function App() {
           <ExplorationView
             state={gameState}
             initialMapId={preferredExplorationMapId}
+            onAcceptQuest={handleAcceptQuest}
+            onClaimQuest={handleClaimQuest}
+            onCancelSurvey={handleStopActivity}
             onInvestigateNode={handleInvestigateNode}
             onStartTimedExploration={handleStartTimedExploration}
             onSubmitPuzzle={handleSubmitPuzzle}

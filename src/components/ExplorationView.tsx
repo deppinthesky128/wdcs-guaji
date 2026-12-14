@@ -78,11 +78,17 @@ export type ExplorationSubTab =
   | 'ten_fiends'
   | 'journal';
 
+import { soulRiverQuests } from '../game/data/soulRiverData';
+import { canAcceptQuest } from '../game/systems/questSystem';
+
 interface ExplorationViewProps {
+  onAcceptQuest?: (id: string) => void;
+  onClaimQuest?: (id: string) => void;
+  onCancelSurvey?: () => void;
   state: GameState;
   initialMapId?: string;
   initialSubTab?: ExplorationSubTab;
-  onInvestigateNode: (nodeId: string) => InvestigateNodeResult;
+  onInvestigateNode: (nodeId: string, reply?: string) => InvestigateNodeResult;
   onStartTimedExploration: (nodeId: string) => { ok: boolean; message: string };
   onSubmitPuzzle: (
     puzzleId: string,
@@ -203,7 +209,7 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
   state,
   initialMapId,
   initialSubTab,
-  onInvestigateNode,
+  onInvestigateNode, onAcceptQuest, onClaimQuest, onCancelSurvey,
   onStartTimedExploration,
   onSubmitPuzzle,
   onRevealPuzzleHint,
@@ -414,6 +420,9 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
   );
   const isMapUnlocked = state.unlockedMaps.includes(effectiveSelectedMapId);
 
+  const soulQuest = soulRiverQuests.find(q => q.requiredMapId === effectiveSelectedMapId);
+  const soulStatus = soulQuest && state.quests[soulQuest.id]?.status;
+  const soulRelics = Object.values(state.volume12?.xiiRelics ?? {}).filter(r => r.channel === 'soul_river');
   const activePuzzle: PuzzleDefinition | undefined = activePuzzleId
     ? EXPLORATION_PUZZLES[activePuzzleId]
     : undefined;
@@ -1747,6 +1756,20 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
             </section>
           )}
 
+          {soulQuest && isMapUnlocked && (
+            <section className="border border-[#C9A96E]/30 bg-[#151921] p-4 space-y-2 text-xs text-[#BDB5A5]">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-serif-title text-[#E2C896]">魂河支线 · {soulQuest.title}</h3>
+                <span>魂河遗物 {soulRelics.length}/3</span>
+              </div>
+              <p>{soulQuest.description}</p>
+              {soulStatus === 'claimed' ? <span className="text-[#7EC8A7]">已领取 · {state.volume12?.xiiCollectionAchievements?.ach_v12_soul_river_seeker?.rewarded ? '魂河收藏奖励已到账' : '遗物已收录'}</span>
+                : soulStatus === 'completed' ? <button type="button" className="text-[#E2C896] underline" onClick={() => onClaimQuest?.(soulQuest.id)}>领取支线奖励</button>
+                : soulStatus === 'active' ? <span>已接取 · 依次完成下方支线调查</span>
+                : canAcceptQuest(state, soulQuest.id) ? <button type="button" className="text-[#E2C896] underline" onClick={() => onAcceptQuest?.(soulQuest.id)}>接取支线</button>
+                : <span>先完成本图主线观测，再调查支线起点。</span>}
+            </section>
+          )}
           {/* Exploration Nodes Grouped by A / B / C / D */}
           <div className="space-y-5">
             {CATEGORY_META.map((cat) => {
@@ -1788,7 +1811,12 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                       </h3>
                     </div>
                     <span className="text-[11px] text-[#8E8677]">
-                      {cat.id === 'hidden'
+                      {soulQuest ? ({
+                        main: '按本篇任务推进观测与破阵。',
+                        side: '调查线索后可接取独立支线，收集魂河遗物。',
+                        hidden: '完成对应调查即可发现，无需清空支线。',
+                        repeatable: '采集完成后单独冷却，离线不会自动重开。',
+                      })[cat.id] : cat.id === 'hidden'
                         ? '需先完成本区全部 A 类主线与 B 类支线方可感应入口，且跨图隐藏一环扣一环'
                         : cat.note}
                     </span>
@@ -1842,10 +1870,11 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                           : 0;
 
                         const rStatus =
-                          node.actionType === 'repeatable_patrol' || node.repeatable
+                          node.actionType === 'repeatable_patrol' || (node.repeatable && !node.repeatRewards)
                             ? getRepeatableNodeStatus(state, node.id, nowMs)
                             : null;
 
+                        const cooldown = Math.max(0, Math.ceil(((exp.repeatableCooldowns?.[node.id] ?? 0) - nowMs) / 1000));
                         const grantCfg = node.npcDialogue?.grantItemBeforeComplete;
                         const hasGrantItem = grantCfg
                           ? getItemCount(state, grantCfg.itemId) >= grantCfg.count
@@ -2029,7 +2058,7 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
 
                               {/* Reward preview */}
                               <div className="text-[11px] text-[#8E8677] font-num">
-                                奖励：
+                                {node.repeatRewards ? '首次奖励 · ' : '奖励：'}
                                 {[
                                   node.rewards.copper ? `铜钱+${node.rewards.copper}` : '',
                                   node.rewards.randomStatBonusPct && !node.skipV12StatSnapshotBonus
@@ -2050,6 +2079,17 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                                 ]
                                   .filter(Boolean)
                                   .join(' · ') || '剧情推进'}
+                                {node.repeatRewards && (
+                                  <div className="mt-1 text-[#7EC8A7]">
+                                    重复采集 · 铜钱+{node.repeatRewards.copper}
+                                    {node.repeatRewards.items.map(item => (
+                                      <span key={item.itemId}> · {getDisplayItem(state,item.itemId)?.name ?? item.itemId}
+                                        ×{Array.isArray(item.count) ? item.count.join('–') : item.count}
+                                        {item.chance !== undefined && `（${Math.round(item.chance*100)}%）`}
+                                      </span>
+                                    ))}
+                                  </div>
+                                )}
                               </div>
                             </div>
 
@@ -2077,7 +2117,17 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                                 </button>
                               )}
 
-                              {!done && (node.actionType === 'npc_dialogue' || node.actionType === 'npc_item_ritual') && (
+                              {!done && node.encounterReplies && Object.keys(node.encounterReplies).map(reply => (
+                                <button key={reply} type="button" disabled={!fullPrereq.ok || !isMapUnlocked}
+                                  onClick={() => {
+                                    const res = onInvestigateNode(node.id, reply);
+                                    setFeedback({ ok: res.ok, text: res.message });
+                                  }}
+                                  className="px-3 py-1.5 text-xs border border-[#C9A96E]/50 text-[#E2C896] hover:bg-[#C9A96E]/15 disabled:opacity-40">
+                                  {reply}
+                                </button>
+                              ))}
+                              {!done && !node.encounterReplies && (node.actionType === 'npc_dialogue' || node.actionType === 'npc_item_ritual') && (
                                 <button
                                   type="button"
                                   data-testid={basePrereq.ok && isMapUnlocked ? `exploration-node-goto-${node.id}` : undefined}
@@ -2167,14 +2217,17 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                                 </>
                               )}
 
-                              {!done && node.actionType === 'timed_observation' && (() => {
+                              {activeTimer && state.activity.type === 'exploration' && state.activity.nodeId === node.id && (
+                                <button type="button" className="text-xs text-[#E2C896] underline" onClick={onCancelSurvey}>取消调查</button>
+                              )}
+                              {(!done || node.repeatRewards) && node.actionType === 'timed_observation' && (() => {
                                 const durText = formatObservationDuration(
                                   node.observationDurationSec ?? 600
                                 );
                                 return (
                                   <button
                                     type="button"
-                                    disabled={!fullPrereq.ok || !isMapUnlocked || Boolean(activeTimer)}
+                                    disabled={!fullPrereq.ok || !isMapUnlocked || Boolean(activeTimer) || cooldown > 0}
                                     onClick={() => {
                                       if (node.targetNpcId && state.currentMapId !== node.mapId) {
                                         onNavigateToMap(node.mapId, node.targetNpcId);
@@ -2187,6 +2240,8 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                                   >
                                     {activeTimer
                                       ? `观摩中 ${formatCountdownMmSs(timerRem)}`
+                                      : cooldown > 0 ? `冷却中 ${formatCountdownMmSs(cooldown)}`
+                                      : node.repeatRewards ? `${done ? '再次采集' : '首次采集'}（${durText} · 冷却 ${node.cooldownSec}秒）`
                                       : node.targetNpcId
                                         ? `前往【${targetNpcName}】开启观摩（${durText}）`
                                         : node.requireOnMap && state.currentMapId !== node.mapId
