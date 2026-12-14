@@ -9619,6 +9619,45 @@ export interface V12AncestorCounterAttenuation {
   healMult: number;
 }
 
+export function evaluateV12ChannelBossAttenuation(state: GameState, monster: MonsterDefinition) {
+  const has = (id: string) => state.lore.plotFlags.includes('flag_v12_' + id);
+  const m = { shieldMult: 1, debuffMult: 1, reviveMult: 1, periodicHealMult: 1,
+    dmgReductionMult: 1, debuffDurationMult: 1 };
+  switch (monster.id) {
+    case 'v12_boss_soul_river_emperor':
+      if (has('puz_m02_jiuqu_cleared')) {
+        m.shieldMult *= 0.70;
+        m.debuffMult *= 0.55;
+      }
+      if (has('m03_hub_suppressed')) m.shieldMult *= 0.85;
+      if (has('prep_soul_river_ready')) m.debuffMult *= 0.70;
+      m.shieldMult = Math.max(0.45, m.shieldMult);
+      m.debuffMult = Math.max(0.30, m.debuffMult);
+      break;
+    case 'v12_boss_tomb_coffin_emperor':
+      if (has('puz_m05_coffins_sealed')) {
+        m.reviveMult *= 0.65;
+        m.periodicHealMult *= 0.55;
+      }
+      if (has('m06_revival_hub_cut')) m.reviveMult *= 0.80;
+      if (has('prep_tomb_coffin_ready')) m.dmgReductionMult *= 0.65;
+      m.reviveMult = Math.max(0.45, m.reviveMult);
+      m.periodicHealMult = Math.max(0.40, m.periodicHealMult);
+      m.dmgReductionMult = Math.max(0.50, m.dmgReductionMult);
+      break;
+    case 'v12_boss_four_poles_emperor':
+      if (has('puz_m08_coords_calibrated')) {
+        m.debuffMult *= 0.60;
+        m.dmgReductionMult *= 0.70;
+      }
+      if (has('m09_law_hub_vented')) m.dmgReductionMult *= 0.80;
+      if (has('prep_four_poles_ready')) m.debuffDurationMult *= 0.70;
+      m.debuffMult = Math.max(0.35, m.debuffMult);
+      m.dmgReductionMult = Math.max(0.45, m.dmgReductionMult);
+  }
+  return m;
+}
+
 export function evaluateV12AncestorCounterAttenuation(
   state: GameState,
   monster: MonsterDefinition | undefined | null

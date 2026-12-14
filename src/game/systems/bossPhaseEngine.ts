@@ -1,3 +1,4 @@
+import { simulatePeriodicEncounter } from './combatSystem';
 import { ITEMS } from '../data/items';
 import { isV12OnlineOnlyEndgameTarget } from '../data/volume12WorldData';
 import {
@@ -23,6 +24,8 @@ import {
 } from './v11CorruptionSystem';
 import {
   evaluateV12AncestorCounterAttenuation,
+  evaluateV12ChannelBossAttenuation,
+  checkGlobalSaveWriteAccess,
   evaluateV12CombatMechFactor,
   V12AncestorCounterAttenuation,
 } from './volume12System';
@@ -57,6 +60,10 @@ export function initBossPhaseRuntimeState(
   const shieldMult = options?.v12AncestorAttenuation?.shieldMult ?? 1;
   const rawShield = first?.shieldHpRatio ? Math.round(monster.hp * first.shieldHpRatio * shieldMult) : 0;
   return {
+    ...(sorted.some(p => p.periodicHeal || p.playerOutputDebuff) && {
+      mechElapsedSec: 0, periodicHealTimerSec: 0,
+      channelTotals: { hpDamage: 0, shieldDamage: 0, periodicHeal: 0, revivalHeal: 0, revivals: 0 },
+    }),
     monsterId: monster.id,
     currentPhaseIndex: first?.phaseIndex ?? 1,
     currentPhaseName: first?.name ?? '阶段一',
@@ -121,7 +128,7 @@ export function applyDamageWithPhaseLocks(
   runtime: BossPhaseRuntimeState,
   currentHp: number,
   rawDamage: number,
-  options?: { v12AncestorAttenuation?: V12AncestorCounterAttenuation }
+  options?: { state?: GameState; v12AncestorAttenuation?: V12AncestorCounterAttenuation }
 ): PhaseDamageResult {
   if (runtime.invulnerableRemainingSec > 0) {
     return {
@@ -133,11 +140,24 @@ export function applyDamageWithPhaseLocks(
     };
   }
 
-  const shieldMult = options?.v12AncestorAttenuation?.shieldMult ?? 1;
-  const dmgReductionMult = options?.v12AncestorAttenuation?.dmgReductionMult ?? 1;
-  const healMult = options?.v12AncestorAttenuation?.healMult ?? 1;
+  const channel = options?.state && runtime.mechElapsedSec !== undefined
+    ? evaluateV12ChannelBossAttenuation(options.state, monster) : undefined;
+  const shieldMult = (options?.v12AncestorAttenuation?.shieldMult ?? 1) * (channel?.shieldMult ?? 1);
+  const dmgReductionMult = (options?.v12AncestorAttenuation?.dmgReductionMult ?? 1) * (channel?.dmgReductionMult ?? 1);
+  const healMult = (options?.v12AncestorAttenuation?.healMult ?? 1) * (channel?.reviveMult ?? 1);
 
   const phase = getActiveBossPhaseDef(monster, runtime);
+  const window = phase?.playerOutputDebuff;
+  if (window && (!window.activeWhileShieldOnly || runtime.shieldHp > 0)) {
+    const t = runtime.mechElapsedSec ?? 0;
+    const cycle = window.cycleSec;
+    const duration = Math.max(monster.id === 'v12_boss_four_poles_emperor' ? 3 : 0,
+      window.durationSec * (channel?.debuffDurationMult ?? 1));
+    if (Number.isFinite(cycle) && cycle > 0 && (window.startImmediately || t >= cycle)
+        && t % cycle < duration && Number.isFinite(window.baseDropRatio)) {
+      rawDamage *= 1 - Math.min(1, Math.max(0, window.baseDropRatio * (channel?.debuffMult ?? 1)));
+    }
+  }
   const dmgAfterPhaseRes = Math.max(
     1,
     Math.round(rawDamage * (1 - (phase?.dmgReductionBonus ?? 0) * dmgReductionMult))
@@ -149,6 +169,7 @@ export function applyDamageWithPhaseLocks(
     shieldDamageDealt = Math.min(runtime.shieldHp, remaining);
     runtime.shieldHp = Math.max(0, runtime.shieldHp - shieldDamageDealt);
     remaining -= shieldDamageDealt;
+    if (runtime.channelTotals) runtime.channelTotals.shieldDamage += shieldDamageDealt;
   }
 
   if (remaining <= 0) {
@@ -168,6 +189,7 @@ export function applyDamageWithPhaseLocks(
   );
 
   let nextHp = Math.max(0, currentHp - remaining);
+  let revivalHeal = 0;
   let enteredPhase: BossPhaseDefinition | undefined;
   let phaseCorruptionBurst = 0;
 
@@ -179,6 +201,7 @@ export function applyDamageWithPhaseLocks(
       }
       runtime.triggeredPhaseIndices.push(nextPhase.phaseIndex);
       runtime.currentPhaseIndex = nextPhase.phaseIndex;
+      if (runtime.periodicHealTimerSec !== undefined) runtime.periodicHealTimerSec = 0;
       runtime.currentPhaseName = nextPhase.name;
       const newShield = nextPhase.shieldHpRatio
         ? Math.round(monster.hp * nextPhase.shieldHpRatio * shieldMult)
@@ -189,6 +212,11 @@ export function applyDamageWithPhaseLocks(
       if (typeof nextPhase.onEnterHealRatio === 'number' && Number.isFinite(nextPhase.onEnterHealRatio) && nextPhase.onEnterHealRatio > 0) {
         const clampedHealRatio = Math.min(0.35, Math.max(0, nextPhase.onEnterHealRatio));
         const healAmount = Math.round(monster.hp * clampedHealRatio * healMult);
+        if (runtime.channelTotals) {
+          revivalHeal = Math.min(monster.hp - nextHp, healAmount);
+          runtime.channelTotals.revivalHeal += revivalHeal;
+          runtime.channelTotals.revivals++;
+        }
         nextHp = Math.min(monster.hp, nextHp + healAmount);
       }
       for (const sk of nextPhase.skills ?? []) {
@@ -202,7 +230,8 @@ export function applyDamageWithPhaseLocks(
     }
   }
 
-  const hpDamageDealt = Math.max(0, currentHp - nextHp);
+  const hpDamageDealt = Math.max(0, currentHp - nextHp + revivalHeal);
+  if (runtime.channelTotals) runtime.channelTotals.hpDamage += hpDamageDealt;
   return {
     nextMonsterHp: nextHp,
     hpDamageDealt,
@@ -212,6 +241,28 @@ export function applyDamageWithPhaseLocks(
     phaseNarrative: enteredPhase?.onEnterNarrative,
     phaseCorruptionBurst,
   };
+}
+
+// Count whole cycles in constant time. Round the clock, never the duration of a window.
+export function advanceBossMechanics(state: GameState, monster: MonsterDefinition,
+  runtime: BossPhaseRuntimeState, hp: number, dt: number): number {
+  if (runtime.mechElapsedSec === undefined || !Number.isFinite(dt) || dt <= 0 || hp <= 0) return hp;
+  const seconds = (n: number) => Math.round(n * 1e9) / 1e9;
+  const t = seconds(runtime.mechElapsedSec + dt);
+  if (!Number.isFinite(t)) return hp;
+  runtime.mechElapsedSec = t;
+  const heal = getActiveBossPhaseDef(monster, runtime)?.periodicHeal;
+  if (!heal || !Number.isFinite(heal.cycleSec) || heal.cycleSec <= 0 ||
+      !Number.isFinite(heal.hpRatio) || heal.hpRatio <= 0) return hp;
+  const elapsed = seconds((runtime.periodicHealTimerSec ?? 0) + dt);
+  const cycles = Math.floor(elapsed / heal.cycleSec + 1e-10);
+  if (!Number.isSafeInteger(cycles)) return hp;
+  runtime.periodicHealTimerSec = Math.max(0, seconds(elapsed - cycles * heal.cycleSec));
+  if (!cycles) return hp;
+  const mult = evaluateV12ChannelBossAttenuation(state, monster).periodicHealMult;
+  const next = Math.min(monster.hp, hp + cycles * Math.round(monster.hp * heal.hpRatio * mult));
+  if (runtime.channelTotals) runtime.channelTotals.periodicHeal += next - hp;
+  return next;
 }
 
 export interface BossSkillTickResult {
@@ -256,6 +307,7 @@ export interface OfflineMultiPhaseResult {
   elapsedSec: number;
   phasesTriggered: number;
   healingItemsConsumed: number;
+  totals?: BossPhaseRuntimeState['channelTotals'];
   retreatMessage?: string;
 }
 
@@ -271,7 +323,8 @@ export function simulateOfflineMultiPhaseBossEncounter(
   monster: MonsterDefinition,
   stats: DerivedStats,
   maxDurationSec: number,
-  now = Date.now()
+  now = Date.now(),
+  rng: () => number = Math.random
 ): OfflineMultiPhaseResult {
   if (
     isV12OnlineOnlyEndgameTarget(
@@ -288,6 +341,17 @@ export function simulateOfflineMultiPhaseBossEncounter(
       phasesTriggered: 0,
       healingItemsConsumed: 0,
     };
+  }
+  if (monster.phases?.some(p => p.periodicHeal || p.playerOutputDebuff)) {
+    if (!checkGlobalSaveWriteAccess(state, now, '周期首领离线结算').allowed) {
+      return { won: false, retreatedByHp: false, retreatedByCorruption: false,
+        elapsedSec: 0, phasesTriggered: 0, healingItemsConsumed: 0 };
+    }
+    const { hp, qi, inventory, ...result } = simulatePeriodicEncounter(state, monster, stats, maxDurationSec, now, rng, 'offline');
+    state.currentHp = hp;
+    state.currentQi = qi;
+    state.inventory = inventory;
+    return result;
   }
   const ancestorAttn = evaluateV12AncestorCounterAttenuation(state, monster);
   const runtime = initBossPhaseRuntimeState(monster, { v12AncestorAttenuation: ancestorAttn });

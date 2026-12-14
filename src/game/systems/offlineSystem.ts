@@ -927,7 +927,7 @@ function calculateAndApplyOfflineProgressInternal(
       if (isMultiPhaseMonster(monster)) {
         // Shared Online/Offline Full Multi-Phase Boss Simulation (Decision Q2 & 6A)
         isSingleClearTarget = true;
-        const sim = simulateOfflineMultiPhaseBossEncounter(state, monster, stats, durationSec);
+        const sim = simulateOfflineMultiPhaseBossEncounter(state, monster, stats, durationSec, settlementNow, rng);
         fightDuration = Math.max(1, sim.elapsedSec);
         combatActualExposureSec = Math.max(0, Math.min(durationSec, sim.elapsedSec));
         if (sim.won) {

@@ -518,6 +518,15 @@ export interface BossSkillDefinition {
 }
 
 export interface BossPhaseDefinition {
+  playerOutputDebuff?: {
+    cycleSec: number;
+    durationSec: number;
+    baseDropRatio: number;
+    activeWhileShieldOnly?: boolean;
+    startImmediately?: boolean;
+    label: string;
+  };
+  periodicHeal?: { cycleSec: number; hpRatio: number; label: string };
   phaseIndex: number;
   name: string;
   /** Phase triggers when HP% drops to or below this ratio (1.0 for initial phase, e.g. 0.7 / 0.4 / 0.15) */
@@ -541,6 +550,11 @@ export interface BossPhaseDefinition {
 }
 
 export interface BossPhaseRuntimeState {
+  mechElapsedSec?: number;
+  periodicHealTimerSec?: number;
+  channelTotals?: {
+    hpDamage: number; shieldDamage: number; periodicHeal: number; revivalHeal: number; revivals: number;
+  };
   monsterId: string;
   currentPhaseIndex: number;
   currentPhaseName: string;

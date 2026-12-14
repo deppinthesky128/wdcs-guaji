@@ -6,7 +6,7 @@ import { ELEMENT_LABELS } from '../data/realms';
 import { PETS, TECHNIQUES } from '../data/techniques';
 import { TALENTS } from '../data/talentsData';
 import { formatCompactCn } from '../format';
-import { GameState, MapDefinition, MonsterDefinition, MonsterTier } from '../types';
+import { DerivedStats, GameState, MapDefinition, MonsterDefinition, MonsterTier } from '../types';
 import { recordBossCategoryKill, resolveBossCategory } from './bossCategorySystem';
 import { recordCharacterSideQuestKill, syncAllWorldLore } from './characterAppearanceSystem';
 import {
@@ -76,6 +76,7 @@ import {
   getV11CorruptionDamageTakenMult,
 } from './v11CombatBalance';
 import {
+  advanceBossMechanics,
   applyDamageWithPhaseLocks,
   getEffectiveBossStats,
   initBossPhaseRuntimeState,
@@ -503,6 +504,12 @@ export function tickCombat(
   rng: () => number = Math.random,
   now?: number
 ): { playerHit: boolean; monsterHit: boolean; killed: boolean } {
+  return combatFrame(state, dt, rng, now);
+}
+
+// A snapshot is only accepted inside an isolated encounter. The caller owns offline loot.
+function combatFrame(state: GameState, dt: number, rng: () => number, now?: number,
+  snapshot?: { monster: MonsterDefinition; stats: DerivedStats; deferLoot: boolean }) {
   const result = { playerHit: false, monsterHit: false, killed: false };
   const resolvedNow = resolveCombatNow(state, now);
   if (resolvedNow === null) {
@@ -569,7 +576,7 @@ export function tickCombat(
       source: 'combat_tick',
     });
   }
-  const stats = computeDerivedStats(state);
+  const stats = snapshot?.stats ?? computeDerivedStats(state);
 
   // Tick skill cooldowns
   for (const key of Object.keys(state.combat.skillCooldowns)) {
@@ -645,7 +652,7 @@ export function tickCombat(
   }
 
   const monster = state.combat.activeMonsterId
-    ? getDisplayMonster(state, state.combat.activeMonsterId)
+    ? snapshot?.monster ?? getDisplayMonster(state, state.combat.activeMonsterId)
     : undefined;
   if (!monster) {
     state.combat.respawnTimer = 0.5;
@@ -693,6 +700,7 @@ export function tickCombat(
       };
 
   if (isMultiPhase && state.combat.bossPhaseState) {
+    state.combat.monsterHp = advanceBossMechanics(state, monster, state.combat.bossPhaseState, state.combat.monsterHp, dt);
     const skillTick = tickBossPhaseTimers(monster, state.combat.bossPhaseState, dt);
     if (skillTick.triggeredSkill) {
       const sk = skillTick.triggeredSkill;
@@ -1008,7 +1016,7 @@ export function tickCombat(
           state.combat.bossPhaseState,
           state.combat.monsterHp,
           compressedDmg,
-          { v12AncestorAttenuation: evaluateV12AncestorCounterAttenuation(state, monster) }
+          { state, v12AncestorAttenuation: evaluateV12AncestorCounterAttenuation(state, monster) }
         );
         state.combat.monsterHp = !plateauWindowOpen
           ? Math.max(1, pRes.nextMonsterHp)
@@ -1132,7 +1140,7 @@ export function tickCombat(
     // Check Monster Death
     if (state.combat.monsterHp <= 0) {
       result.killed = true;
-      handleMonsterDefeated(state, monster, rng, resolvedNow);
+      if (!snapshot?.deferLoot) handleMonsterDefeated(state, monster, rng, resolvedNow);
       return result;
     }
   }
@@ -1198,7 +1206,7 @@ export function tickCombat(
                 state.combat.bossPhaseState,
                 state.combat.monsterHp,
                 compressed,
-                { v12AncestorAttenuation: evaluateV12AncestorCounterAttenuation(state, monster) }
+                { state, v12AncestorAttenuation: evaluateV12AncestorCounterAttenuation(state, monster) }
               );
               state.combat.monsterHp = sRes.nextMonsterHp;
               if (sRes.phaseCorruptionBurst > 0) {
@@ -1216,7 +1224,7 @@ export function tickCombat(
             );
             if (state.combat.monsterHp <= 0) {
               result.killed = true;
-              handleMonsterDefeated(state, monster, rng);
+              if (!snapshot?.deferLoot) handleMonsterDefeated(state, monster, rng);
               return result;
             }
           }
@@ -1246,7 +1254,7 @@ export function tickCombat(
             state.combat.bossPhaseState,
             state.combat.monsterHp,
             compressedCounter,
-            { v12AncestorAttenuation: evaluateV12AncestorCounterAttenuation(state, monster) }
+            { state, v12AncestorAttenuation: evaluateV12AncestorCounterAttenuation(state, monster) }
           );
           state.combat.monsterHp = cRes.nextMonsterHp;
           if (cRes.phaseCorruptionBurst > 0) {
@@ -1265,7 +1273,7 @@ export function tickCombat(
         );
         if (state.combat.monsterHp <= 0) {
           result.killed = true;
-          handleMonsterDefeated(state, monster, rng);
+          if (!snapshot?.deferLoot) handleMonsterDefeated(state, monster, rng);
           return result;
         }
       } else {
@@ -1338,7 +1346,7 @@ export function tickCombat(
             state.combat.bossPhaseState,
             state.combat.monsterHp,
             compressed,
-            { v12AncestorAttenuation: evaluateV12AncestorCounterAttenuation(state, monster) }
+            { state, v12AncestorAttenuation: evaluateV12AncestorCounterAttenuation(state, monster) }
           );
           state.combat.monsterHp = rRes.nextMonsterHp;
           if (rRes.phaseCorruptionBurst > 0) {
@@ -1356,7 +1364,7 @@ export function tickCombat(
         );
         if (state.combat.monsterHp <= 0) {
           result.killed = true;
-          handleMonsterDefeated(state, monster, rng);
+          if (!snapshot?.deferLoot) handleMonsterDefeated(state, monster, rng);
           return result;
         }
       }
@@ -1382,7 +1390,7 @@ export function tickCombat(
             state.combat.bossPhaseState,
             state.combat.monsterHp,
             compressedRetal,
-            { v12AncestorAttenuation: evaluateV12AncestorCounterAttenuation(state, monster) }
+            { state, v12AncestorAttenuation: evaluateV12AncestorCounterAttenuation(state, monster) }
           );
           state.combat.monsterHp = rRes.nextMonsterHp;
           if (rRes.phaseCorruptionBurst > 0) {
@@ -1400,7 +1408,7 @@ export function tickCombat(
         );
         if (state.combat.monsterHp <= 0) {
           result.killed = true;
-          handleMonsterDefeated(state, monster, rng);
+          if (!snapshot?.deferLoot) handleMonsterDefeated(state, monster, rng);
           return result;
         }
       }
@@ -1438,6 +1446,45 @@ export function tickCombat(
   }
 
   return result;
+}
+
+/** Replay only on a private draft. Offline batches use the same 100 ms event order
+ * as the live tick, including skill costs, counters, phase locks and potion checks. */
+export function simulatePeriodicEncounter(state: GameState, monster: MonsterDefinition,
+  stats: DerivedStats, seconds: number, now: number, rng: () => number, mode: 'online' | 'offline') {
+  const s = structuredClone(state);
+  const live = s.activity.type === 'combat' && s.combat.activeMonsterId === monster.id &&
+    s.combat.bossPhaseState?.monsterId === monster.id && s.combat.monsterHp > 0;
+  if (!live) {
+    s.activity = { type: 'combat', mapId: monster.mapId, monsterId: monster.id, targetTier: monster.tier, autoContinue: false };
+    Object.assign(s.combat, { activeMonsterId: monster.id, monsterHp: monster.hp, monsterMaxHp: monster.hp,
+      respawnTimer: 0, playerAttackTimer: 0, monsterAttackTimer: 0, bossPhaseState: initBossPhaseRuntimeState(monster) });
+  }
+  const runtime = s.combat.bossPhaseState!;
+  const deferLoot = mode === 'offline';
+  const snapshot = { monster, stats, deferLoot };
+  const count = () => s.inventory.reduce((n, item) => n + item.quantity, 0);
+  const before = count();
+  let minHp = s.currentHp, elapsedSec = 0, won = false, defeated = false;
+  const limit = Number.isFinite(seconds) ? Math.min(seconds, 1800) : 0;
+  const batch = deferLoot ? 5 : 1;
+  for (let i = 0; i < Math.ceil(limit * 10); i += batch) {
+    for (let j = i; j < Math.min(i + batch, Math.ceil(limit * 10)); j++) {
+      const dt = Math.min(0.1, limit - j / 10);
+      elapsedSec = Math.min(limit, (j + 1) / 10);
+      won = combatFrame(s, dt, rng, now, snapshot).killed;
+      defeated = !won && (s.activity.type !== 'combat' || s.currentHp <= 0);
+      minHp = Math.min(minHp, defeated ? 0 : s.currentHp);
+      if (won || defeated) break;
+    }
+    if (won || defeated) break;
+  }
+  const healingItemsConsumed = deferLoot ? before - count() : state.inventory.reduce((n, item) =>
+    n + Math.max(0, item.quantity - (s.inventory.find(x => x.uid === item.uid)?.quantity ?? 0)), 0);
+  return { hp: Math.max(1, s.currentHp), qi: s.currentQi, inventory: s.inventory, won, retreatedByHp: !won, retreatedByCorruption: false, elapsedSec, healingItemsConsumed,
+    phasesTriggered: runtime.triggeredPhaseIndices.length, totals: runtime.channelTotals,
+    minHp, remaining: s.combat.monsterHp, killDelta: (s.codex.monsters[monster.id] ?? 0)
+      - (state.codex.monsters[monster.id] ?? 0) };
 }
 
 function handleMonsterDefeated(
