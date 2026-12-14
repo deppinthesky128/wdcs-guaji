@@ -471,6 +471,6 @@ describe('Stage XII-BATCH4-C-FIX-01: Timed Exploration Boss/Kill Prereq Hardenin
     advanceOnlineSeconds(coreState, 27);
     assert.equal(coreState.exploration!.completedNodes.includes(l3Id), true);
     assert.equal(coreState.volume12?.authorityLevel, 'P7');
-    assert.equal(VOLUME12_NODES.length, 33);
+    assert.equal(VOLUME12_NODES.length, 34);
   });
 });

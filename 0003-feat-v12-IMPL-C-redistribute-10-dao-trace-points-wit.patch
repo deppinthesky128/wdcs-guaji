@@ -1,0 +1,357 @@
+From bd4b5f3ea347261d3755d9b39aa7ec90b26951b6 Mon Sep 17 00:00:00 2001
+From: deppinthesky128 <48561765+deppinthesky128@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 13:15:07 +0000
+Subject: [PATCH 3/5] feat(v12): IMPL-C redistribute 10 dao trace points with
+ legacy compat, add craft_v12_h_mingxin_lotus_pill, and finalize H04 rewards
+
+---
+ src/game/data/volume12WorldData.ts    | 66 +++++++++++++++++++++------
+ src/game/stage_xii_batch3_3a1.test.ts | 36 ++++++++++-----
+ src/game/stage_xii_batch4_c.test.ts   |  2 +-
+ src/game/stage_xii_map_01.test.ts     |  4 +-
+ src/game/systems/volume12System.ts    | 26 +++++++++--
+ 5 files changed, 103 insertions(+), 31 deletions(-)
+
+diff --git a/src/game/data/volume12WorldData.ts b/src/game/data/volume12WorldData.ts
+index b33a446..6a4c0ad 100644
+--- a/src/game/data/volume12WorldData.ts
++++ b/src/game/data/volume12WorldData.ts
+@@ -2330,6 +2330,26 @@ export const VOLUME12_RECIPES: CraftingRecipe[] = [
+     modId: MOD_ID,
+     requiredV12Authority: 'P2',
+   },
++  {
++    id: 'craft_v12_h_mingxin_lotus_pill',
++    skillId: 'pillRefining',
++    categoryLabel: '第十二卷 · 净蚀丹道',
++    name: '炼制幽冥定魂清露',
++    description: '古地府支线独家秘方：以沉魂砂与镇魂清心草合炼既有【净世莲心露】（降蚀 65 点），完全省去 L1 污染碎片消耗。',
++    reqLevel: 95,
++    durationSec: 7.5,
++    xpGain: 4200,
++    masteryXpGain: 160,
++    ingredients: [
++      { itemId: 'mat_v12_soul_sand', count: 4 },
++      { itemId: 'herb_v12_soul_calming_grass', count: 2 },
++    ],
++    outputItemId: 'pill_v12_pure_lotus_dew',
++    outputQty: 1,
++    modId: MOD_ID,
++    requiredV12Authority: 'P5',
++    requiredV12PlotFlags: ['flag_v12_netherworld_evidence_found'],
++  },
+   {
+     id: 'craft_v12_t1_soul_river_blade',
+     skillId: 'artifactForging',
+@@ -2917,7 +2937,7 @@ export const VOLUME12_MONSTERS: Record<string, MonsterDefinition> = {
+     copperReward: [40000000, 60000000],
+     spiritStoneChance: 1.0,
+     drops: [
+-      { itemId: 'item_v12_netherworld_broken_seal', chance: 1.0, minQty: 1, maxQty: 1, noPity: true },
++      { itemId: 'mat_v12_primordial_l1_fragment', chance: 1.0, minQty: 2, maxQty: 3 },
+       { itemId: 'pill_v12_pure_lotus_dew', chance: 0.9, minQty: 1, maxQty: 2 },
+     ],
+     onDefeatPlotFlags: ['flag_v12_netherworld_boss_defeated'],
+@@ -5491,7 +5511,6 @@ export const VOLUME12_QUESTS: QuestDefinition[] = [
+     ],
+     rewards: {
+       copper: 15000000,
+-      items: [{ itemId: 'item_v12_netherworld_broken_seal', count: 1 }],
+       plotFlags: ['flag_v12_netherworld_evidence_found'],
+     },
+   },
+@@ -5504,12 +5523,16 @@ export const VOLUME12_QUESTS: QuestDefinition[] = [
+     prereqQuestId: 'q_v12_h04_samsara_source',
+     requiredMapId: 'xii_h04_samsara_source_chamber',
+     requiredPlotFlags: ['flag_v12_netherworld_evidence_verified', 'flag_v12_core_l1_anomaly_calibrated'],
+-    description: '将古地府 H01–H04 全线档案与轮回源室实证并入高原核心脉图，使暗线成果正式汇入第六篇 P6→P7 主线推演。',
++    description: '将古地府 H01–H04 全线档案与轮回源室实证并入高原核心脉图，解锁【幽冥归流戒】【镇祖定岳印】与归流实惠（可选支线，不阻塞 P7 主线）。',
+     objectives: [
+       { type: 'explore', targetId: 'node_v12_h04_netherworld_core_conduit', targetName: '轮回残账并入核心脉图', required: 1 },
+     ],
+     rewards: {
+-      copper: 0,
++      copper: 30000000,
++      items: [
++        { itemId: 'pill_v12_pure_lotus_dew', count: 2 },
++        { itemId: 'mat_v12_dao_trace_residue', count: 3 },
++      ],
+       plotFlags: ['flag_v12_netherworld_core_quest_returned'],
+     },
+   },
+@@ -5664,6 +5687,7 @@ export const VOLUME12_DAO_TRACE_REWARD_SOURCES: readonly Volume12DaoTraceRewardS
+   { id: 'dao_node_m11', category: 'exploration_node', amount: 3, triggerType: 'node', triggerTargetId: 'node_v12_m11_sacrifice_cycle_audit', oneTime: true, chapterOrStage: '第四篇·高原外围（半步祭道二至三重）', mapId: 'xii_m11_eternal_sacrifice_war_plain', label: '万古祭战原·复生周期考证' },
+   { id: 'dao_node_m12', category: 'exploration_node', amount: 4, triggerType: 'node', triggerTargetId: 'node_v12_m12_yefan_henren_and_diguan', oneTime: true, chapterOrStage: '第四篇·高原外围（半步祭道二至三重）', mapId: 'xii_m12_era_samsara_sea', label: '纪元轮回海·叶凡狠人帝关残影' },
+   { id: 'dao_boss_periphery', category: 'boss_victory', amount: 3, triggerType: 'boss', triggerTargetId: 'v12_boss_periphery_war_emperor', oneTime: true, chapterOrStage: '第四篇·高原外围（半步祭道二至三重）', mapId: 'xii_m12_era_samsara_sea', label: '首破·万古祭战诡异仙帝' },
++  { id: 'dao_quest_ch4_03', category: 'quest', amount: 1, triggerType: 'quest', triggerTargetId: 'q_v12_ch4_03_samsara_sea', oneTime: true, chapterOrStage: '第四篇·高原外围（半步祭道二至三重）', mapId: 'xii_m12_era_samsara_sea', label: '主线·纪元轮回海先贤残影印证' },
+   { id: 'dao_node_m13', category: 'exploration_node', amount: 4, triggerType: 'node', triggerTargetId: 'node_v12_m13_huang_solitary_projection', oneTime: true, chapterOrStage: '第四篇·高原外围（半步祭道三重）', mapId: 'xii_m13_huang_solitary_battle_ruins', label: '荒帝独战遗墟·他化自在残响' },
+   { id: 'dao_quest_ch4_04', category: 'quest', amount: 3, triggerType: 'quest', triggerTargetId: 'q_v12_ch4_04_huang_projection', oneTime: true, chapterOrStage: '第四篇·高原外围（半步祭道三重）', mapId: 'xii_m13_huang_solitary_battle_ruins', label: '主线·外围终局荒帝独战八祖实证' },
+ 
+@@ -5684,17 +5708,23 @@ export const VOLUME12_DAO_TRACE_REWARD_SOURCES: readonly Volume12DaoTraceRewardS
+   { id: 'dao_boss_fiend_10', category: 'boss_victory', amount: 2, triggerType: 'boss', triggerTargetId: 'v12_boss_fiend_nine_leaf_grass', oneTime: true, chapterOrStage: '第五篇·十凶镇压（半步祭道六重）', mapId: 'xii_m16_jidao_severed_mountain', label: '首破·诡异九叶剑草' },
+   { id: 'dao_boss_anlan_p1', category: 'boss_victory', amount: 4, triggerType: 'boss', triggerTargetId: 'v12_boss_anlan_xiandi', oneTime: true, chapterOrStage: '第五篇·安澜一阶段（半步祭道四重）', mapId: 'xii_m16_jidao_severed_mountain', label: '首破·仙帝安澜' },
+   { id: 'dao_boss_anlan_p2', category: 'boss_victory', amount: 4, triggerType: 'boss', triggerTargetId: 'v12_boss_anlan_jidao', oneTime: true, chapterOrStage: '第五篇·安澜二阶段（半步祭道六重）', mapId: 'xii_m16_jidao_severed_mountain', label: '首破·祭道安澜' },
++  { id: 'dao_quest_ch5_01', category: 'quest', amount: 1, triggerType: 'quest', triggerTargetId: 'q_v12_ch5_01_infection_plain', oneTime: true, chapterOrStage: '第五篇·缓冲地带（半步祭道四重）', mapId: 'xii_m14_ominous_infection_plain', label: '主线·不祥感染原首批十凶清剿' },
++  { id: 'dao_quest_ch5_02', category: 'quest', amount: 1, triggerType: 'quest', triggerTargetId: 'q_v12_ch5_02_ten_fiends_domain', oneTime: true, chapterOrStage: '第五篇·缓冲地带（半步祭道五重）', mapId: 'xii_m15_ten_fiends_corruption_domain', label: '主线·十凶堕化域中段破阵' },
+   { id: 'dao_quest_ch5_03', category: 'quest', amount: 2, triggerType: 'quest', triggerTargetId: 'q_v12_ch5_03_anlan_severed_mt', oneTime: true, chapterOrStage: '第五篇·缓冲地带（半步祭道六重）', mapId: 'xii_m16_jidao_severed_mountain', label: '主线·祭道断界山十凶与安澜终战' },
+   { id: 'dao_quest_ch5_04', category: 'quest', amount: 2, triggerType: 'quest', triggerTargetId: 'q_v12_ch5_04_slumber_gate', oneTime: true, chapterOrStage: '第五篇·缓冲地带（半步祭道六重）', mapId: 'xii_m17_ancestor_slumber_gate', label: '主线·始祖沉眠门庭启封高原核心' },
+ 
+-  // ---------- 第六篇：诡异高原核心（XII-18 ~ XII-21，小计 24；累计 106） ----------
++  // ---------- 第六篇：诡异高原核心（XII-18 ~ XII-21，小计 31；累计 116） ----------
+   { id: 'dao_node_m18', category: 'exploration_node', amount: 3, triggerType: 'node', triggerTargetId: 'node_v12_m18_legion_orders_audit', oneTime: true, chapterOrStage: '第六篇·高原核心（半步祭道七重）', mapId: 'xii_m18_myriad_emperor_bastion', label: '万帝镇守城·调兵令核查' },
++  { id: 'dao_quest_ch6_01', category: 'quest', amount: 1, triggerType: 'quest', triggerTargetId: 'q_v12_ch6_01_bastion', oneTime: true, chapterOrStage: '第六篇·高原核心（半步祭道七重）', mapId: 'xii_m18_myriad_emperor_bastion', label: '主线·万帝镇守城外围贯通' },
+   { id: 'dao_node_m19', category: 'exploration_node', amount: 3, triggerType: 'node', triggerTargetId: 'node_v12_m19_palaces_survey', oneTime: true, chapterOrStage: '第六篇·高原核心（半步祭道七重）', mapId: 'xii_m19_dark_stone_palaces', label: '黑暗石殿·始祖宫阙测绘' },
+   { id: 'dao_boss_core_palace', category: 'boss_victory', amount: 4, triggerType: 'boss', triggerTargetId: 'v12_boss_core_palace_emperor', oneTime: true, chapterOrStage: '第六篇·高原核心（半步祭道七重）', mapId: 'xii_m19_dark_stone_palaces', label: '首破·始祖亲随镇殿仙帝' },
++  { id: 'dao_quest_ch6_02', category: 'quest', amount: 1, triggerType: 'quest', triggerTargetId: 'q_v12_ch6_02_stone_palaces', oneTime: true, chapterOrStage: '第六篇·高原核心（半步祭道七重）', mapId: 'xii_m19_dark_stone_palaces', label: '主线·黑暗石殿群外围闭环' },
+   { id: 'dao_node_m20', category: 'exploration_node', amount: 4, triggerType: 'node', triggerTargetId: 'node_v12_m20_revival_circuit_study', oneTime: true, chapterOrStage: '第六篇·高原核心（半步祭道七至八重）', mapId: 'xii_m20_ancestor_slumber_court', label: '始祖沉眠庭·复活回路解析' },
++  { id: 'dao_node_m20_dissect', category: 'exploration_node', amount: 3, triggerType: 'node', triggerTargetId: 'node_v12_m20_coffin_reunion_dissection', oneTime: true, chapterOrStage: '第六篇·高原核心（半步祭道八重）', mapId: 'xii_m20_ancestor_slumber_court', label: '始祖沉眠庭·古棺复活回路深剖' },
+   { id: 'dao_quest_ch6_03', category: 'quest', amount: 3, triggerType: 'quest', triggerTargetId: 'q_v12_ch6_03_slumber_court', oneTime: true, chapterOrStage: '第六篇·高原核心（半步祭道八重）', mapId: 'xii_m20_ancestor_slumber_court', label: '主线·始祖沉眠庭破解复活回路' },
+   { id: 'dao_node_m21', category: 'exploration_node', amount: 4, triggerType: 'node', triggerTargetId: 'node_v12_m21_consciousness_spectrum', oneTime: true, chapterOrStage: '第六篇·高原核心（半步祭道八重）', mapId: 'xii_m21_plateau_consciousness_abyss', label: '高原深渊·聚合意识频谱测绘' },
+   { id: 'dao_quest_ch6_04', category: 'quest', amount: 3, triggerType: 'quest', triggerTargetId: 'q_v12_ch6_04_consciousness_abyss', oneTime: true, chapterOrStage: '第六篇·高原核心（半步祭道八重）', mapId: 'xii_m21_plateau_consciousness_abyss', label: '主线·高原深渊洞悉聚合意识本源' },
++  { id: 'dao_quest_ch6_05', category: 'quest', amount: 2, triggerType: 'quest', triggerTargetId: 'q_v12_ch6_05_severed_vein_survey', oneTime: true, chapterOrStage: '第六篇·高原核心（半步祭道八重）', mapId: 'xii_m21_plateau_consciousness_abyss', label: '主线·P7 断脉坐标与封锁枢纽定标' },
+ 
+   // ---------- 第七篇：黑暗祭坛与十祖寂灭殿（XII-22 ~ XII-24，小计 34；主线累计 140） ----------
+   { id: 'dao_node_m22', category: 'exploration_node', amount: 4, triggerType: 'node', triggerTargetId: 'node_v12_m22_sage_assembly_altar', oneTime: true, chapterOrStage: '第七篇·祭坛外围（半步祭道九重）', mapId: 'xii_m22_myriad_ancestor_altar_periphery', label: '万祖祭坛外围·先贤共鸣备战' },
+@@ -5714,19 +5744,29 @@ export const VOLUME12_DAO_TRACE_REWARD_SOURCES: readonly Volume12DaoTraceRewardS
+   { id: 'dao_quest_ch7_02', category: 'quest', amount: 3, triggerType: 'quest', triggerTargetId: 'q_v12_ch7_02_ten_ancestors', oneTime: true, chapterOrStage: '第七篇·十祖寂灭殿（祭道深耕）', mapId: 'xii_m23_ten_ancestor_oblivion_hall', label: '主线·十祖寂灭殿迎战十大始祖本体' },
+   { id: 'dao_node_m24', category: 'exploration_node', amount: 2, triggerType: 'node', triggerTargetId: 'node_v12_m24_coffin_ash_probe', oneTime: true, chapterOrStage: '第七篇·祭坛战前探察（祭道深耕）', mapId: 'xii_m24_primordial_ultimate_altar', label: '原初终极祭坛·骨灰盒外围探察' },
+ 
+-  // ---------- 隐藏篇：古地府（XII-H01 ~ XII-H04，小计 10；全 28 图总计 150） ----------
+-  { id: 'dao_node_h01', category: 'exploration_node', amount: 1, triggerType: 'node', triggerTargetId: 'node_v12_h01_gate_survey', oneTime: true, chapterOrStage: '隐藏篇·古地府（跨阶段可探）', mapId: 'xii_h01_netherworld_ancient_gate', label: '古地府幽门勘察' },
+-  { id: 'dao_node_h02', category: 'exploration_node', amount: 1, triggerType: 'node', triggerTargetId: 'node_v12_h02_legion_roster', oneTime: true, chapterOrStage: '隐藏篇·古地府（跨阶段可探）', mapId: 'xii_h02_dead_heavenly_city', label: '亡者天城·调兵名册拓印' },
+-  { id: 'dao_node_h03', category: 'exploration_node', amount: 1, triggerType: 'node', triggerTargetId: 'node_v12_h03_transport_pipeline', oneTime: true, chapterOrStage: '隐藏篇·古地府（跨阶段可探）', mapId: 'xii_h03_corpse_transport_passage', label: '尸骸转运道·原初暗渠追踪' },
+-  { id: 'dao_node_h04', category: 'exploration_node', amount: 2, triggerType: 'node', triggerTargetId: 'node_v12_h04_decode_revival_proof', oneTime: true, chapterOrStage: '隐藏篇·古地府（跨阶段可探）', mapId: 'xii_h04_samsara_source_chamber', label: '轮回源室·始祖复生铁证破译' },
+-  { id: 'dao_puz_h04', category: 'puzzle', amount: 2, triggerType: 'puzzle', triggerTargetId: 'puz_v12_netherworld_archive_decode', oneTime: true, chapterOrStage: '隐藏篇·古地府（跨阶段可探）', mapId: 'xii_h04_samsara_source_chamber', label: '解谜·轮回源室始祖复生档案破译' },
+-  { id: 'dao_boss_netherworld', category: 'boss_victory', amount: 2, triggerType: 'boss', triggerTargetId: 'v12_boss_netherworld_sovereign', oneTime: true, chapterOrStage: '隐藏篇·古地府（跨阶段可探）', mapId: 'xii_h04_samsara_source_chamber', label: '首破·古地府轮回镇魂帝' },
+-  { id: 'dao_quest_h04', category: 'quest', amount: 1, triggerType: 'quest', triggerTargetId: 'q_v12_h04_samsara_source', oneTime: true, chapterOrStage: '隐藏篇·古地府（跨阶段可探）', mapId: 'xii_h04_samsara_source_chamber', label: '支线·轮回源室古地府隐藏线终章' },
+ ] as const;
+ 
+ export const VOLUME12_DAO_TRACE_SOURCE_MAP: Readonly<Record<string, Volume12DaoTraceRewardSource>> =
+   Object.fromEntries(VOLUME12_DAO_TRACE_REWARD_SOURCES.map((entry) => [entry.id, entry]));
+ 
++/**
++ * 只读历史兼容映射（Stage XII-CONTENT-01）：
++ * 仅用于在 resolveVerifiedV12AuthorityEvidence / 溢出账本校验中承认旧存档已合法获得的古地府 7 条（10 点）历史道痕，
++ * 绝不加入 VOLUME12_DAO_TRACE_REWARD_SOURCES 或 VOLUME12_DAO_TRACE_SOURCE_MAP，新存档完成 H 地图不再发放这些道痕。
++ */
++export const VOLUME12_LEGACY_H_DAO_COMPAT_SOURCES: readonly Volume12DaoTraceRewardSource[] = [
++  { id: 'dao_node_h01', category: 'exploration_node', amount: 1, triggerType: 'node', triggerTargetId: 'node_v12_h01_gate_survey', oneTime: true, chapterOrStage: '历史兼容·古地府（只读）', mapId: 'xii_h01_netherworld_ancient_gate', label: '古地府幽门勘察（历史兼容）' },
++  { id: 'dao_node_h02', category: 'exploration_node', amount: 1, triggerType: 'node', triggerTargetId: 'node_v12_h02_legion_roster', oneTime: true, chapterOrStage: '历史兼容·古地府（只读）', mapId: 'xii_h02_dead_heavenly_city', label: '亡者天城·调兵名册拓印（历史兼容）' },
++  { id: 'dao_node_h03', category: 'exploration_node', amount: 1, triggerType: 'node', triggerTargetId: 'node_v12_h03_transport_pipeline', oneTime: true, chapterOrStage: '历史兼容·古地府（只读）', mapId: 'xii_h03_corpse_transport_passage', label: '尸骸转运道·原初暗渠追踪（历史兼容）' },
++  { id: 'dao_node_h04', category: 'exploration_node', amount: 2, triggerType: 'node', triggerTargetId: 'node_v12_h04_decode_revival_proof', oneTime: true, chapterOrStage: '历史兼容·古地府（只读）', mapId: 'xii_h04_samsara_source_chamber', label: '轮回源室·始祖复生铁证破译（历史兼容）' },
++  { id: 'dao_puz_h04', category: 'puzzle', amount: 2, triggerType: 'puzzle', triggerTargetId: 'puz_v12_netherworld_archive_decode', oneTime: true, chapterOrStage: '历史兼容·古地府（只读）', mapId: 'xii_h04_samsara_source_chamber', label: '解谜·轮回源室始祖复生档案破译（历史兼容）' },
++  { id: 'dao_boss_netherworld', category: 'boss_victory', amount: 2, triggerType: 'boss', triggerTargetId: 'v12_boss_netherworld_sovereign', oneTime: true, chapterOrStage: '历史兼容·古地府（只读）', mapId: 'xii_h04_samsara_source_chamber', label: '首破·古地府轮回镇魂帝（历史兼容）' },
++  { id: 'dao_quest_h04', category: 'quest', amount: 1, triggerType: 'quest', triggerTargetId: 'q_v12_h04_samsara_source', oneTime: true, chapterOrStage: '历史兼容·古地府（只读）', mapId: 'xii_h04_samsara_source_chamber', label: '支线·轮回源室古地府隐藏线终章（历史兼容）' },
++] as const;
++
++export const VOLUME12_LEGACY_H_DAO_COMPAT_MAP: Readonly<Record<string, Volume12DaoTraceRewardSource>> =
++  Object.fromEntries(VOLUME12_LEGACY_H_DAO_COMPAT_SOURCES.map((entry) => [entry.id, entry]));
++
+ export interface Volume12ResearchNaturalSource {
+   id: string;
+   track: Volume12ResearchTrackKey;
+diff --git a/src/game/stage_xii_batch3_3a1.test.ts b/src/game/stage_xii_batch3_3a1.test.ts
+index da4c2f8..f4d845b 100644
+--- a/src/game/stage_xii_batch3_3a1.test.ts
++++ b/src/game/stage_xii_batch3_3a1.test.ts
+@@ -215,12 +215,17 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
+         completeV12NodeNaturally(state, 'node_v12_h04_netherworld_core_conduit');
+         completeV12NodeNaturally(state, 'node_v12_m21_deep_vein_cross_verify');
+       }
++      if (src.id === 'dao_quest_ch6_05') {
++        completeV12NodeNaturally(state, 'node_v12_m18_perimeter_seal_telemetry');
++        completeV12NodeNaturally(state, 'node_v12_m19_palace_anomaly_array');
++        completeV12NodeNaturally(state, 'node_v12_m21_deep_vein_cross_verify');
++        advanceV12AuthorityLevel(state);
++        completeV12NodeNaturally(state, 'node_v12_m21_severed_vein_topology');
++      }
+       if (src.id === 'dao_node_m24') {
+-        // Fulfill >=75% verified research via active L1/L2/seal actions using natural materials so P9 unlocks cleanly
++        // Fulfill >=75% verified research via natural + active L1/L2 actions (zero H04 required!) so P9 unlocks cleanly
+         addItemToInventory(state, 'mat_v12_primordial_l1_fragment', 18);
+         addItemToInventory(state, 'mat_v12_primordial_l2_sample', 10);
+-        addItemToInventory(state, 'item_v12_netherworld_broken_seal', 1);
+-        assert.equal(advanceV12ResearchTrack(state, 'act_res_rev_seal_analysis').ok, true);
+         for (let i = 0; i < 6; i += 1) {
+           assert.equal(advanceV12ResearchTrack(state, 'act_res_pri_l1_analysis').ok, true);
+         }
+@@ -620,10 +625,11 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
+     completeV12NodeNaturally(state, 'node_v12_m11_sacrifice_cycle_audit');
+     completeV12NodeNaturally(state, 'node_v12_m12_yefan_henren_and_diguan');
+     testRecordV12CombatVictory(state, 'v12_boss_periphery_war_emperor');
++    claimV12QuestNaturally(state, 'q_v12_ch4_03_samsara_sea');
+     completeV12NodeNaturally(state, 'node_v12_m13_huang_solitary_projection');
+     claimV12QuestNaturally(state, 'q_v12_ch4_04_huang_projection');
+     syncUnlockedMaps(state);
+-    assert.equal(state.volume12?.daoTraceInsight, 42);
++    assert.equal(state.volume12?.daoTraceInsight, 43);
+ 
+     // --- Ch5: Buffer Zone (Ten Fiends + Anlan P1/P2) -> Half-step 2, 3, 4, 5, 6 ---
+     completeV12NodeNaturally(state, 'node_v12_m14_isolation_sampling');
+@@ -650,26 +656,31 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
+     testRecordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[9]);
+     testRecordV12CombatVictory(state, 'v12_boss_anlan_jidao');
+     completeV12NodeNaturally(state, 'node_v12_m17_unseal_core_gate');
++    claimV12QuestNaturally(state, 'q_v12_ch5_01_infection_plain');
++    claimV12QuestNaturally(state, 'q_v12_ch5_02_ten_fiends_domain');
+     claimV12QuestNaturally(state, 'q_v12_ch5_03_anlan_severed_mt');
+     claimV12QuestNaturally(state, 'q_v12_ch5_04_slumber_gate');
+     syncUnlockedMaps(state);
+-    assert.equal(state.volume12?.daoTraceInsight, 82);
++    assert.equal(state.volume12?.daoTraceInsight, 85);
+     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'r29_half_jidao_6');
+ 
+-    // --- Ch6: Core -> Half-step 7, Netherworld -> Half-step 8 ---
++    // --- Ch6: Core -> Half-step 7 -> P7 -> Half-step 8 ---
+     completeV12NodeNaturally(state, 'node_v12_m18_legion_orders_audit');
+     completeV12NodeNaturally(state, 'node_v12_m18_perimeter_seal_telemetry');
++    claimV12QuestNaturally(state, 'q_v12_ch6_01_bastion');
+     completeV12NodeNaturally(state, 'node_v12_m19_palaces_survey');
+     completeV12NodeNaturally(state, 'node_v12_m19_palace_anomaly_array');
+     testRecordV12CombatVictory(state, 'v12_boss_core_palace_emperor');
++    claimV12QuestNaturally(state, 'q_v12_ch6_02_stone_palaces');
+     completeV12NodeNaturally(state, 'node_v12_m20_revival_circuit_study');
++    completeV12NodeNaturally(state, 'node_v12_m20_coffin_reunion_dissection');
+     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'r29_half_jidao_7');
+ 
+     claimV12QuestNaturally(state, 'q_v12_ch6_03_slumber_court');
+     completeV12NodeNaturally(state, 'node_v12_m21_consciousness_spectrum');
+     claimV12QuestNaturally(state, 'q_v12_ch6_04_consciousness_abyss');
+ 
+-    // --- Ancient Netherworld H01..H04 + Core Return -> P7 -> Half-step 8 ---
++    // --- Optional Ancient Netherworld H01..H04 + Core Return + L2/L3 -> P7 -> Half-step 8 ---
+     completeV12NodeNaturally(state, 'node_v12_h01_gate_survey');
+     completeV12NodeNaturally(state, 'node_v12_h02_legion_roster');
+     completeV12NodeNaturally(state, 'node_v12_h03_transport_pipeline');
+@@ -679,6 +690,9 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
+     claimV12QuestNaturally(state, 'q_v12_h04_samsara_source');
+     completeV12NodeNaturally(state, 'node_v12_h04_netherworld_core_conduit');
+     completeV12NodeNaturally(state, 'node_v12_m21_deep_vein_cross_verify');
++    advanceV12AuthorityLevel(state);
++    completeV12NodeNaturally(state, 'node_v12_m21_severed_vein_topology');
++    claimV12QuestNaturally(state, 'q_v12_ch6_05_severed_vein_survey');
+     syncUnlockedMaps(state);
+     assert.equal(state.volume12?.daoTraceInsight, 116);
+     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'r29_half_jidao_8');
+@@ -701,12 +715,12 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
+     for (let i = 0; i < 4; i += 1) {
+       assert.equal(advanceV12ResearchTrack(state, 'act_res_pri_l2_analysis').ok, true);
+     }
+-    // Now consciousness=85%, primordial=82%, revival=90% (+5% from core_palace_emperor; all >= 75%, NONE at 100%!)
++    // Now consciousness=85%, primordial=82%, revival=100% (Route B + m20_dissect capped at 100%; con/pri still < 100%!)
+     assert.equal(state.volume12?.researchProgress?.consciousnessPct, 85);
+     assert.equal(state.volume12?.researchProgress?.primordialPct, 82);
+-    assert.equal(state.volume12?.researchProgress?.revivalPct, 90);
++    assert.equal(state.volume12?.researchProgress?.revivalPct, 100);
+ 
+-    // Suppress 1 ancestor -> Jidao Initial (130 Dao Trace + >=75% research; gaoyang grants +5% revival -> 95%, still < 100%)
++    // Suppress 1 ancestor -> Jidao Initial (130 Dao Trace + >=75% research)
+     testRecordV12CombatVictory(state, VOLUME12_ANCESTOR_BOSS_IDS[0]);
+     assert.ok((state.volume12?.daoTraceInsight ?? 0) >= 130);
+     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'r29_jidao_initial');
+@@ -714,7 +728,7 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
+     // Research MUST be preserved, NOT auto-filled to 100%!
+     assert.equal(state.volume12?.researchProgress?.consciousnessPct, 85);
+     assert.equal(state.volume12?.researchProgress?.primordialPct, 82);
+-    assert.equal(state.volume12?.researchProgress?.revivalPct, 95);
++    assert.equal(state.volume12?.researchProgress?.revivalPct, 100);
+     assert.equal(state.volume12?.researchProgress?.lockedBeforeJidaoPctFloor, 82);
+ 
+     // Jidao Steady requires 85% all research -> currently primordial is 82%, so blocked!
+diff --git a/src/game/stage_xii_batch4_c.test.ts b/src/game/stage_xii_batch4_c.test.ts
+index e7a50b5..a182deb 100644
+--- a/src/game/stage_xii_batch4_c.test.ts
++++ b/src/game/stage_xii_batch4_c.test.ts
+@@ -750,7 +750,7 @@ describe('Stage XII-BATCH4-C: Core Depth Progression & Ancient Netherworld XII-H
+       VOLUME12_DAO_TRACE_REWARD_SOURCES.reduce((sum, s) => sum + s.amount, 0),
+       150
+     );
+-    assert.equal(VOLUME12_RECIPES.length, 6);
++    assert.equal(VOLUME12_RECIPES.length, 7);
+     assert.equal(VOLUME12_R29_MULTIPLIER_CEILINGS.M_GEAR_MAX, 12.5);
+     assert.equal(VOLUME12_CORE_DEPTH_LAYERS.length, 3);
+ 
+diff --git a/src/game/stage_xii_map_01.test.ts b/src/game/stage_xii_map_01.test.ts
+index bb0d009..993c56e 100644
+--- a/src/game/stage_xii_map_01.test.ts
++++ b/src/game/stage_xii_map_01.test.ts
+@@ -764,9 +764,9 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
+   it('20. Validates integrity across all V12 quests, nodes, 3 puzzles, 4 NPCs, 3 clues & 4 achievements', () => {
+     assert.equal(Object.keys(VOLUME12_NPCS).length, 4);
+     assert.equal(Object.keys(VOLUME12_ITEMS).length, 19);
+-    assert.equal(VOLUME12_RECIPES.length, 6);
++    assert.equal(VOLUME12_RECIPES.length, 7);
+     assert.equal(Object.keys(VOLUME12_PUZZLES).length, 3);
+-    assert.equal(VOLUME12_NODES.length, 33);
++    assert.equal(VOLUME12_NODES.length, 34);
+     assert.equal(VOLUME12_QUESTS.length, 30);
+     assert.equal(VOLUME12_HISTORICAL_CLUES.length, 3);
+     assert.equal(VOLUME12_ACHIEVEMENTS.length, 4);
+diff --git a/src/game/systems/volume12System.ts b/src/game/systems/volume12System.ts
+index 14bd632..2efae54 100644
+--- a/src/game/systems/volume12System.ts
++++ b/src/game/systems/volume12System.ts
+@@ -23,6 +23,8 @@ import {
+   VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID,
+   VOLUME12_DAO_TRACE_REWARD_SOURCES,
+   VOLUME12_DAO_TRACE_SOURCE_MAP,
++  VOLUME12_LEGACY_H_DAO_COMPAT_SOURCES,
++  VOLUME12_LEGACY_H_DAO_COMPAT_MAP,
+   VOLUME12_DARK_ALTAR_MAP_IDS,
+   VOLUME12_LEGACY_RESEARCH_MIGRATION_RULES,
+   VOLUME12_MAP_MIN_AUTHORITY,
+@@ -697,7 +699,7 @@ export function sanitizeV12DaoTraceOverflowRecords(
+     if (typeof rec.sourceId !== 'string') continue;
+     const sourceId = rec.sourceId.trim();
+     if (!sourceId || seen.has(sourceId)) continue;
+-    const spec = VOLUME12_DAO_TRACE_SOURCE_MAP[sourceId];
++    const spec = VOLUME12_DAO_TRACE_SOURCE_MAP[sourceId] ?? VOLUME12_LEGACY_H_DAO_COMPAT_MAP[sourceId];
+     if (!spec) continue;
+     if (!validRecordedSourceIds.has(sourceId)) continue;
+     if (
+@@ -1253,7 +1255,7 @@ export function resolveVerifiedV12AuthorityEvidence(
+     const seenDao = new Set<string>();
+     for (const srcId of input.daoTraceSourcesRecorded) {
+       if (typeof srcId !== 'string' || seenDao.has(srcId)) continue;
+-      const spec = VOLUME12_DAO_TRACE_SOURCE_MAP[srcId];
++      const spec = VOLUME12_DAO_TRACE_SOURCE_MAP[srcId] ?? VOLUME12_LEGACY_H_DAO_COMPAT_MAP[srcId];
+       if (!spec) continue;
+       if (!isV12WorldTriggerVerified(worldCtx, spec.triggerType, spec.triggerTargetId)) continue;
+       seenDao.add(srcId);
+@@ -1262,8 +1264,8 @@ export function resolveVerifiedV12AuthorityEvidence(
+     }
+   } else if (rawDao > 0) {
+     // Genuine pre-3A1 legacy save without daoTraceSourcesRecorded array:
+-    // conservatively credit only sources whose real world triggers exist in evidence.
+-    for (const spec of VOLUME12_DAO_TRACE_REWARD_SOURCES) {
++    // conservatively credit only sources whose real world triggers exist in evidence (including legacy H compat).
++    for (const spec of [...VOLUME12_DAO_TRACE_REWARD_SOURCES, ...VOLUME12_LEGACY_H_DAO_COMPAT_SOURCES]) {
+       if (!isV12WorldTriggerVerified(worldCtx, spec.triggerType, spec.triggerTargetId)) continue;
+       verifiedDaoSourcesRecorded.push(spec.id);
+       explainableDaoTotal += spec.amount;
+@@ -7789,6 +7791,22 @@ export function syncVolume12Progress(
+     ) {
+       recordV12ResearchSourceInternal(state, 'res_rev_anc_first_revival', 'v12_boss_ancestor_01_gaoyang');
+     }
++    // Stage XII-CONTENT-01: One-time idempotent backfill for the 7 redistributed mainline dao trace sources on legacy saves
++    const claimedQuests = state.quests ?? {};
++    const redistributedMainlineDaoBackfills: readonly [string, boolean][] = [
++      ['dao_quest_ch4_03', claimedQuests['q_v12_ch4_03_samsara_sea']?.status === 'claimed'],
++      ['dao_quest_ch5_01', claimedQuests['q_v12_ch5_01_infection_plain']?.status === 'claimed'],
++      ['dao_quest_ch5_02', claimedQuests['q_v12_ch5_02_ten_fiends_domain']?.status === 'claimed'],
++      ['dao_quest_ch6_01', claimedQuests['q_v12_ch6_01_bastion']?.status === 'claimed'],
++      ['dao_quest_ch6_02', claimedQuests['q_v12_ch6_02_stone_palaces']?.status === 'claimed'],
++      ['dao_node_m20_dissect', completedNodes.includes('node_v12_m20_coffin_reunion_dissection')],
++      ['dao_quest_ch6_05', claimedQuests['q_v12_ch6_05_severed_vein_survey']?.status === 'claimed'],
++    ];
++    for (const [daoSrcId, isEligible] of redistributedMainlineDaoBackfills) {
++      if (isEligible && !(v12.daoTraceSourcesRecorded ?? []).includes(daoSrcId)) {
++        recordV12DaoTraceSource(state, daoSrcId, { settledVia, now: effectiveNow });
++      }
++    }
+   }
+   const solvedPuzzleIds = state.exploration?.puzzles
+     ? Object.entries(state.exploration.puzzles)
+-- 
+2.39.5
+

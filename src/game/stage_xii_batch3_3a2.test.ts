@@ -314,6 +314,7 @@ describe('Stage XII-BATCH3-3A2: P0-P10 Authority State Machine & Execution-Layer
     completeNodeLegit(state, 'node_v12_m12_yefan_henren_and_diguan');
     testRecordV12CombatVictory(state, 'v12_boss_periphery_war_emperor');
     completeNodeLegit(state, 'node_v12_m13_huang_solitary_projection');
+    claimQuestLegit(state, 'q_v12_ch4_03_samsara_sea');
     claimQuestLegit(state, 'q_v12_ch4_04_huang_projection');
     syncUnlockedMaps(state);
     assert.equal(state.volume12?.authorityLevel, 'P3', 'Ch4 complete -> P3');
@@ -337,6 +338,8 @@ describe('Stage XII-BATCH3-3A2: P0-P10 Authority State Machine & Execution-Layer
     testRecordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[9]);
     testRecordV12CombatVictory(state, 'v12_boss_anlan_jidao');
     completeNodeLegit(state, 'node_v12_m17_unseal_core_gate');
+    claimQuestLegit(state, 'q_v12_ch5_01_infection_plain');
+    claimQuestLegit(state, 'q_v12_ch5_02_ten_fiends_domain');
     claimQuestLegit(state, 'q_v12_ch5_03_anlan_severed_mt');
     claimQuestLegit(state, 'q_v12_ch5_04_slumber_gate');
     syncUnlockedMaps(state);
@@ -349,6 +352,7 @@ describe('Stage XII-BATCH3-3A2: P0-P10 Authority State Machine & Execution-Layer
     completeNodeLegit(state, 'node_v12_m19_palaces_survey');
     completeNodeLegit(state, 'node_v12_m19_palace_anomaly_array');
     testRecordV12CombatVictory(state, 'v12_boss_core_palace_emperor');
+    claimQuestLegit(state, 'q_v12_ch6_01_bastion');
     claimQuestLegit(state, 'q_v12_ch6_02_stone_palaces');
     syncUnlockedMaps(state);
     assert.equal(state.volume12?.authorityLevel, 'P6', 'Core m18/m19 + L1 calibration + Core Boss -> P6');
@@ -356,6 +360,7 @@ describe('Stage XII-BATCH3-3A2: P0-P10 Authority State Machine & Execution-Layer
 
     // Netherworld H01..H04 + Core Return Conduit + Core Deep m20..m21 cross-verify -> P7
     completeNodeLegit(state, 'node_v12_m20_revival_circuit_study');
+    completeNodeLegit(state, 'node_v12_m20_coffin_reunion_dissection');
     claimQuestLegit(state, 'q_v12_ch6_03_slumber_court');
     completeNodeLegit(state, 'node_v12_m21_consciousness_spectrum');
     claimQuestLegit(state, 'q_v12_ch6_04_consciousness_abyss');
@@ -367,6 +372,8 @@ describe('Stage XII-BATCH3-3A2: P0-P10 Authority State Machine & Execution-Layer
     claimQuestLegit(state, 'q_v12_h04_samsara_source');
     completeNodeLegit(state, 'node_v12_h04_netherworld_core_conduit');
     completeNodeLegit(state, 'node_v12_m21_deep_vein_cross_verify');
+    completeNodeLegit(state, 'node_v12_m21_severed_vein_topology');
+    claimQuestLegit(state, 'q_v12_ch6_05_severed_vein_survey');
     syncUnlockedMaps(state);
     assert.equal(state.volume12?.authorityLevel, 'P7', 'Core Deep + XII-H04 core return -> P7');
     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'half_8 at P7');

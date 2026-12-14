@@ -226,14 +226,14 @@ describe('Stage XII-BATCH3-3A2-R1: P0-P10 Authority Evidence Authenticity & Anti
       status: 'claimed',
       progress: [1],
     };
+    state.quests['q_v12_ch6_05_severed_vein_survey'] = {
+      questId: 'q_v12_ch6_05_severed_vein_survey',
+      status: 'claimed',
+      progress: [1],
+    };
     for (const sid of [
-      'dao_node_h01',
-      'dao_node_h02',
-      'dao_node_h03',
-      'dao_node_h04',
-      'dao_puz_h04',
-      'dao_boss_netherworld',
-      'dao_quest_h04',
+      'dao_node_m20_dissect',
+      'dao_quest_ch6_05',
     ]) {
       recordV12DaoTraceSource(state, sid);
     }

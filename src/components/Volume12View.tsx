@@ -161,6 +161,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   const revivalPct = normalizeV12ResearchPct(v12?.researchProgress?.revivalPct ?? 0);
   const l1Count = getItemCount(state, 'mat_v12_primordial_l1_fragment');
   const l2Count = getItemCount(state, 'mat_v12_primordial_l2_sample');
+  const blackGoldCount = getItemCount(state, 'mat_v12_core_black_gold');
   const sealCount = getItemCount(state, 'item_v12_netherworld_broken_seal');
   const coreOverview = getV12CoreAndNetherworldOverview(state);
 
@@ -459,7 +460,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
                       : 'bg-[#221D18] text-[#D9A76A]'
                 }`}
               >
-                {ch.done ? (ch.isOptional ? '已归流核心' : '已完成') : ch.isOptional ? 'P6→P7实证暗线' : '进行中'}
+                {ch.done ? (ch.isOptional ? '已归流核心' : '已完成') : ch.isOptional ? '可选高价值暗线' : '进行中'}
               </span>
             </div>
             <div className="space-y-1">
@@ -500,7 +501,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
               高原核心三层探索纵深与古地府 XII-H04 暗线归流
             </h2>
             <p className="text-[11px] text-[#A8A090]">
-              严格遵循 P5 外围校准 → 古地府暗线取证与 P6 深层互证 → P7 核心断脉认知（止步于 P7，不越权开放 P8+ 或祭坛破源）
+              严格遵循 P5 外围校准 → P6 深层互证 → P7 核心断脉认知；古地府 XII-H04 为独立可选高价值暗线（归流可加速研究并解锁秘戒/镇祖印，不阻塞 P7 与终局）
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 text-[11px]">
@@ -567,10 +568,13 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
         <div className="p-3 bg-[#12151E] border border-[#E8E2D5]/10 rounded-xs space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-semibold text-[#D7DFEA]">
-              古地府 XII-H04 暗线链（{coreOverview.netherworld.completedStages.length}/5 阶段）
+              古地府 XII-H01~H04 独立可选支线（{coreOverview.netherworld.completedStages.length}/5 阶段）
             </span>
             <span className="text-[11px] text-[#9EB2EC]">{coreOverview.netherworld.evidenceSummary}</span>
           </div>
+          <p className="text-[11px] text-[#A8A090]">
+            不探索古地府亦可完整推进主线、达成 P7–P10 与真结局；完成古地府可获得 40% 先发复活研究加速、《幽冥定魂清露》免 L1 丹方、【幽冥归流戒】与【镇祖定岳印】等专属优势。
+          </p>
           <div className="grid grid-cols-1 md:grid-cols-5 gap-2">
             {coreOverview.netherworld.stageStatuses.map((st) => (
               <div
@@ -992,7 +996,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
               className="px-2 py-1 rounded-xs bg-[#11141B] border border-[#E8E2D5]/10 text-[#C8C0B0]"
               data-testid="v12-research-materials"
             >
-              L1 碎片：{l1Count} · L2 样本：{l2Count} · 轮回破妄印：{sealCount}
+              L1 碎片：{l1Count} · L2 样本：{l2Count} · 万帝黑金：{blackGoldCount} · 轮回破妄印：{sealCount}
             </span>
           </div>
         </div>

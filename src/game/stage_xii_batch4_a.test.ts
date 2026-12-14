@@ -152,7 +152,7 @@ function grantAuthority(state: GameState, target: Volume12AuthorityLevel, now: n
 describe('Stage XII-BATCH4-A｜V12 配方解锁、采集权能对称与抗蚀功法落地', () => {
   it('D-B4-01：MAX_SKILL_LEVEL=99 保持冻结且所有 6 条 VOLUME12_RECIPES 均可达，受权能门禁保护', () => {
     assert.equal(MAX_SKILL_LEVEL, 99);
-    assert.equal(VOLUME12_RECIPES.length, 6);
+    assert.equal(VOLUME12_RECIPES.length, 7);
 
     for (const rec of VOLUME12_RECIPES) {
       assert.ok(

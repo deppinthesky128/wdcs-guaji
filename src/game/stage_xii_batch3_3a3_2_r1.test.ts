@@ -302,6 +302,9 @@ function buildCompleteC10StateViaProduction(name = '3A3-2-R1纯生产主角'): G
 
   // Ch6 -> P6 -> XII-H04 core return -> P7
   completeNodeViaProduction('node_v12_m18_legion_orders_audit', 'xii_m18_myriad_emperor_bastion');
+    claimAllV12QuestsReady();
+    killBossViaProduction('v12_mob_core_legion_xianwang');
+    killBossViaProduction('v12_mob_core_legion_xianwang');
   completeNodeViaProduction('node_v12_m18_perimeter_seal_telemetry', 'xii_m18_myriad_emperor_bastion');
   completeNodeViaProduction('node_v12_m19_palaces_survey', 'xii_m19_dark_stone_palaces');
   completeNodeViaProduction('node_v12_m19_palace_anomaly_array', 'xii_m19_dark_stone_palaces');
@@ -309,6 +312,7 @@ function buildCompleteC10StateViaProduction(name = '3A3-2-R1纯生产主角'): G
   assert.equal(advanceV12AuthorityLevel(state).currentLevel, 'P6');
 
   completeNodeViaProduction('node_v12_m20_revival_circuit_study', 'xii_m20_ancestor_slumber_court');
+    completeNodeViaProduction('node_v12_m20_coffin_reunion_dissection', 'xii_m20_ancestor_slumber_court');
   completeNodeViaProduction('node_v12_m21_consciousness_spectrum', 'xii_m21_plateau_consciousness_abyss');
   completeNodeViaProduction('node_v12_h01_gate_survey', 'xii_h01_netherworld_ancient_gate');
   completeNodeViaProduction('node_v12_h02_legion_roster', 'xii_h02_dead_heavenly_city');
@@ -318,6 +322,9 @@ function buildCompleteC10StateViaProduction(name = '3A3-2-R1纯生产主角'): G
   killBossViaProduction('v12_boss_netherworld_sovereign');
   completeNodeViaProduction('node_v12_h04_netherworld_core_conduit', 'xii_h04_samsara_source_chamber');
   completeNodeViaProduction('node_v12_m21_deep_vein_cross_verify', 'xii_m21_plateau_consciousness_abyss');
+  claimAllV12QuestsReady();
+  assert.equal(advanceV12AuthorityLevel(state).currentLevel, 'P7');
+  completeNodeViaProduction('node_v12_m21_severed_vein_topology', 'xii_m21_plateau_consciousness_abyss');
   claimAllV12QuestsReady();
   grantPlotFlag(state, 'flag_v12_ch6_core_complete');
   grantPlotFlag(state, 'flag_v12_revival_research_done');
@@ -331,7 +338,7 @@ function buildCompleteC10StateViaProduction(name = '3A3-2-R1纯生产主角'): G
 
   // XII-23 + 5 Ancestors + Research -> P9
   completeNodeViaProduction('node_v12_m23_revival_trace_verify', 'xii_m23_ten_ancestor_oblivion_hall');
-  assert.equal(advanceV12ResearchTrack(state, 'act_res_rev_seal_analysis').ok, true);
+  if ((state.volume12?.researchProgress?.revivalPct ?? 0) < 100) { assert.equal(advanceV12ResearchTrack(state, 'act_res_rev_seal_analysis').ok, true); } else { assert.equal(state.volume12?.researchProgress?.revivalPct, 100); }
   for (let r = 0; r < 6; r += 1) assert.equal(advanceV12ResearchTrack(state, 'act_res_pri_l1_analysis').ok, true);
   for (let r = 0; r < 5; r += 1) assert.equal(advanceV12ResearchTrack(state, 'act_res_pri_l2_analysis').ok, true);
   for (let i = 0; i < 5; i += 1) killBossViaProduction(VOLUME12_ANCESTOR_BOSS_IDS[i]);
@@ -343,7 +350,7 @@ function buildCompleteC10StateViaProduction(name = '3A3-2-R1纯生产主角'): G
   completeNodeViaProduction('node_v12_m24_coffin_ash_probe', VOLUME12_ALTAR_FINAL_MAP_ID);
   claimAllV12QuestsReady();
   for (let r = 0; r < 2; r += 1) assert.equal(advanceV12ResearchTrack(state, 'act_res_pri_l2_deep_synthesis').ok, true);
-  assert.equal(advanceV12ResearchTrack(state, 'act_res_rev_final_cut').ok, true);
+  if ((state.volume12?.researchProgress?.revivalPct ?? 0) < 100) { assert.equal(advanceV12ResearchTrack(state, 'act_res_rev_final_cut').ok, true); } else { assert.equal(state.volume12?.researchProgress?.revivalPct, 100); }
   assert.equal(advanceV12ResearchTrack(state, 'act_res_con_final_synthesis').ok, true);
   assert.equal(advanceV12AuthorityLevel(state).currentLevel, 'P10');
 

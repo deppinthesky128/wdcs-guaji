@@ -1,0 +1,299 @@
+From 0b3bcda28b297ed9f492f8419bbd1c8702961ac6 Mon Sep 17 00:00:00 2001
+From: deppinthesky128 <48561765+deppinthesky128@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 13:04:49 +0000
+Subject: [PATCH 1/5] feat(v12): IMPL-A decouple P7, core L2/L3, M21 nodes,
+ ch6_05 quest, and slot_combat from H04
+
+---
+ src/components/Volume12View.tsx    |  4 +-
+ src/game/data/volume12WorldData.ts | 33 +++++++------
+ src/game/systems/volume12System.ts | 74 +++++++++++++-----------------
+ 3 files changed, 50 insertions(+), 61 deletions(-)
+
+diff --git a/src/components/Volume12View.tsx b/src/components/Volume12View.tsx
+index 748bfa6..a31c45c 100644
+--- a/src/components/Volume12View.tsx
++++ b/src/components/Volume12View.tsx
+@@ -459,7 +459,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
+                       : 'bg-[#221D18] text-[#D9A76A]'
+                 }`}
+               >
+-                {ch.done ? (ch.isOptional ? '已归流核心' : '已完成') : ch.isOptional ? 'P6→P7实证暗线' : '进行中'}
++                {ch.done ? (ch.isOptional ? '已归流核心' : '已完成') : ch.isOptional ? '可选高价值暗线' : '进行中'}
+               </span>
+             </div>
+             <div className="space-y-1">
+@@ -500,7 +500,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
+               高原核心三层探索纵深与古地府 XII-H04 暗线归流
+             </h2>
+             <p className="text-[11px] text-[#A8A090]">
+-              严格遵循 P5 外围校准 → 古地府暗线取证与 P6 深层互证 → P7 核心断脉认知（止步于 P7，不越权开放 P8+ 或祭坛破源）
++              严格遵循 P5 外围校准 → P6 深层互证 → P7 核心断脉认知；古地府 XII-H04 为独立可选高价值暗线（归流可加速研究并解锁秘戒/镇祖印，不阻塞 P7 与终局）
+             </p>
+           </div>
+           <div className="flex flex-wrap items-center gap-2 text-[11px]">
+diff --git a/src/game/data/volume12WorldData.ts b/src/game/data/volume12WorldData.ts
+index a7e2da9..3dabbac 100644
+--- a/src/game/data/volume12WorldData.ts
++++ b/src/game/data/volume12WorldData.ts
+@@ -4787,15 +4787,15 @@ export const VOLUME12_NODES: ExplorationNodeDefinition[] = [
+     'xii_m21_plateau_consciousness_abyss',
+     '测绘高原朦胧意识波谱',
+     '系统分析高原深渊聚合意识对祭坛修复和始祖复活的干预规律。',
+-    '高原深渊意识频谱记录完成，尚需与古地府 XII-H04 轮回实证交叉互证方能定位核心断脉！',
++    '高原深渊意识频谱记录完成，已可与 XII-20 复活回路交叉互证以定位核心断脉（若已探古地府暗线亦可额外印证）！',
+     { plotFlags: ['flag_v12_plateau_consciousness_studied', 'flag_v12_altar_nodes_located'] }
+   ),
+   makeV12CoreDepthNode(
+     'node_v12_m21_deep_vein_cross_verify',
+     'xii_m21_plateau_consciousness_abyss',
+     '核心深层 · 回流与沉渊双极互证',
+-    '将沉眠之庭复活回路、意识深渊波谱与古地府 XII-H04 归流铁证交叉核验，确认核心断脉所在。',
+-    '三条核心线索终于在同一坐标重合！原初回路、高原意识与古地府暗渠实为同源共震，核心断脉区域（第三层）测绘权限随之明晰。',
++    '将外围 L1 标定数据、沉眠之庭复活回路与意识深渊波谱交叉核验，确认核心断脉所在（不要求古地府支线前置）。',
++    '主线核心线索终于在同一坐标重合！原初回路与高原意识深渊实为同源共震，核心断脉区域（第三层）测绘权限随之明晰。',
+     {
+       requiredAuthority: 'P6',
+       observationDurationSec: 20,
+@@ -4803,7 +4803,7 @@ export const VOLUME12_NODES: ExplorationNodeDefinition[] = [
+         'node_v12_m20_revival_circuit_study',
+         'node_v12_m21_consciousness_spectrum',
+       ],
+-      requiredFlags: ['flag_v12_netherworld_returned_to_core'],
++      requiredFlags: ['flag_v12_core_l1_anomaly_calibrated'],
+       plotFlags: ['flag_v12_core_l2_cross_verified'],
+     }
+   ),
+@@ -4817,7 +4817,7 @@ export const VOLUME12_NODES: ExplorationNodeDefinition[] = [
+       requiredAuthority: 'P7',
+       observationDurationSec: 25,
+       requiredNodes: ['node_v12_m21_deep_vein_cross_verify'],
+-      requiredFlags: ['flag_v12_core_l2_cross_verified', 'flag_v12_netherworld_returned_to_core'],
++      requiredFlags: ['flag_v12_core_l2_cross_verified'],
+       plotFlags: ['flag_v12_core_l3_severed_vein_mapped'],
+     }
+   ),
+@@ -5337,9 +5337,9 @@ export const VOLUME12_QUESTS: QuestDefinition[] = [
+     modId: MOD_ID,
+     giverNpcId: 'npc_v12_plateau_envoy',
+     prereqQuestId: 'q_v12_ch6_04_consciousness_abyss',
+-    prereqQuestIds: ['q_v12_ch6_04_consciousness_abyss', 'q_v12_h04_core_return'],
++    prereqQuestIds: ['q_v12_ch6_04_consciousness_abyss'],
+     requiredMapId: 'xii_m21_plateau_consciousness_abyss',
+-    requiredPlotFlags: ['flag_v12_core_l2_cross_verified', 'flag_v12_netherworld_returned_to_core'],
++    requiredPlotFlags: ['flag_v12_core_l2_cross_verified'],
+     description: '于 P7 权能下进入高原核心第三层断脉区域，完整测绘断脉结构枢纽并归档核心研究（不提前惊动终极祭坛与 P8 印记会盟）。',
+     objectives: [
+       { type: 'explore', targetId: 'node_v12_m21_severed_vein_topology', targetName: '完成核心断脉坐标测绘', required: 1 },
+@@ -6082,15 +6082,15 @@ export const VOLUME12_AUTHORITY_SPECS: Readonly<Record<Volume12AuthorityLevel, V
+     order: 7,
+     code: 'P7',
+     title: '核心断脉认知与祭坛外围权能',
+-    summary: '核心深层探索与古地府 XII-H04 暗线双极互证后授予，开放核心第三层断脉区域与祭坛外围通行（绝不提前破网或授予 P8）。',
++    summary: '完成核心外围 L1 与核心深层 L2 双极互证后授予，开放核心第三层断脉区域与祭坛外围通行（古地府为独立可选支线，不阻塞 P7）。',
+     grantedCapabilities: [
+       '深入高原核心第三层【核心断脉区域】完成断脉坐标与封锁枢纽测绘',
+       '执行三路线高阶研究合成动作（原初深阶/复活终裁/高原意识终阶合成）',
+       '通行与探索黑暗祭坛外围（XII-22）并迎战祭坛护法安澜；执行【半步祭道八重】突破',
+     ],
+     prerequisiteLevel: 'P6',
+-    evidenceSummary: '完成 XII-20/21 核心深层及双极互证、古地府 H01–H04 破译并归流核心（击败轮回镇魂帝）、第六篇主线通关、意识 ≥ 75%、原初 ≥ 20%、复活 ≥ 60% 且道痕 ≥ 103。',
+-    denialReason: '权限不足（需 P7 核心断脉与祭坛外围权能）：须完成核心深层互证与古地府 XII-H04 暗线归流实证、第六篇主线及研究门槛且道痕 ≥ 103。',
++    evidenceSummary: '完成 XII-18/19 核心外围 L1、XII-20/21 核心深层及双极互证、第六篇主线通关、意识 ≥ 75%、原初 ≥ 20%、复活 ≥ 60% 且道痕 ≥ 103（古地府支线可选）。',
++    denialReason: '权限不足（需 P7 核心断脉与祭坛外围权能）：须完成核心外围 L1 与核心深层 L2 双极互证、第六篇主线、研究门槛且道痕 ≥ 103。',
+   },
+   P8: {
+     level: 'P8',
+@@ -6234,7 +6234,7 @@ export const VOLUME12_CORE_EVIDENCE_SPECS: readonly Volume12CoreEvidenceSpec[] =
+     sourceId: 'node_v12_h04_netherworld_core_conduit',
+     linkedTrack: 'revival',
+     researchPctDelta: 0,
+-    summary: '将古地府 H01–H04 实证反哺汇入第六篇核心脉图，使暗线成果可被主线与 P7 门控正式读取。',
++    summary: '将古地府 H01–H04 实证反哺汇入第六篇核心脉图，解锁幽冥归流戒、镇祖定岳印与可选研究加速收益（不阻塞 P7）。',
+   },
+   {
+     id: 'ev_core_l2_deep_cross_verify',
+@@ -6244,7 +6244,7 @@ export const VOLUME12_CORE_EVIDENCE_SPECS: readonly Volume12CoreEvidenceSpec[] =
+     sourceId: 'node_v12_m21_deep_vein_cross_verify',
+     linkedTrack: 'consciousness',
+     researchPctDelta: 0,
+-    summary: '将始祖复活回路、意识深渊波谱与古地府归流实证三向互证，锁定核心断脉坐标。',
++    summary: '将外围 L1 标定、始祖复活回路与意识深渊波谱交叉互证，锁定核心断脉坐标。',
+   },
+   {
+     id: 'ev_core_l3_severed_vein_map',
+@@ -6302,8 +6302,8 @@ export const VOLUME12_CORE_DEPTH_LAYERS: readonly Volume12CoreDepthLayerConfig[]
+       'node_v12_m21_consciousness_spectrum',
+       'node_v12_m21_deep_vein_cross_verify',
+     ],
+-    requiredEvidenceIds: ['ev_netherworld_core_return_sync', 'ev_core_l2_deep_cross_verify'],
+-    mechanicRule: '双极多线互证：必须联合复活回路、高原意识波谱与古地府 XII-H04 归流证据交叉验真。',
++    requiredEvidenceIds: ['ev_core_l2_deep_cross_verify'],
++    mechanicRule: '主线双极互证：联合核心外围 L1、XII-20 复活回路与 XII-21 高原意识波谱交叉验真（古地府暗线为可选加速支线）。',
+     advancesGoalSummary: '形成进入核心断脉区域（P7）的闭环依据，推动 P6→P7 权威晋升。',
+   },
+   {
+@@ -6359,7 +6359,7 @@ export const VOLUME12_NETHERWORLD_STAGE_SPECS: readonly {
+     title: '阶段五 · 暗线归流反哺高原核心主线',
+     mapId: 'xii_h04_samsara_source_chamber',
+     minAuthority: 'P6',
+-    description: '将古地府实证并入高原核心脉图，形成 P6→P7 主线判定的独立核心证据（暗线单独不授 P7/P8）。',
++    description: '将古地府实证并入高原核心脉图，解锁幽冥归流戒与镇祖定岳印等可选高价值收益（不阻塞 P7，暗线单独不授 P6/P7/P8）。',
+   },
+ ] as const;
+ 
+@@ -6551,8 +6551,7 @@ export const VOLUME12_RESONANCE_SLOTS: readonly V12ResonanceSlotSpec[] = Object.
+     minDaoTrace: 103,
+     minAuthority: 'P7',
+     requiresLayer2Completed: true,
+-    requiresCoreReturnVerified: true,
+-    unlockSummary: '道痕感悟 >= 103 且权威阶段 >= P7 且核心深层 L2 完成且古地府归流实证（只读校验，不消耗道痕）',
++    unlockSummary: '道痕感悟 >= 103 且权威阶段 >= P7 且核心深层 L2 完成（只读校验，不消耗道痕）',
+     roleSummary: '专注十祖压制、非祭坛高难破防与 XII-24 破源窗口协同取舍。',
+   }),
+ ]);
+diff --git a/src/game/systems/volume12System.ts b/src/game/systems/volume12System.ts
+index 8ffed7f..c236cb3 100644
+--- a/src/game/systems/volume12System.ts
++++ b/src/game/systems/volume12System.ts
+@@ -550,7 +550,6 @@ function resolveVerifiedBatch4CCoreAndNetherworld(context: {
+     nodes.has('node_v12_m21_consciousness_spectrum');
+   const l2CrossVerifyOk =
+     deepNodesOk &&
+-    coreReturnVerified &&
+     nodes.has('node_v12_m21_deep_vein_cross_verify');
+   const layer2Completed = l2CrossVerifyOk;
+ 
+@@ -639,12 +638,12 @@ function resolveVerifiedBatch4CCoreAndNetherworld(context: {
+ 
+   const evidenceSummary =
+     stage === 'returned_to_core'
+-      ? '古地府 H01–H04 暗线全通且已归流高原核心脉图，正式纳入 P6→P7 主线证据链。'
++      ? '古地府 H01–H04 可选暗线已全通并归流核心脉图，已解锁幽冥归流戒、镇祖定岳印与研究加速收益。'
+       : stage === 'h04_archive_decoded'
+-        ? '已完成轮回源室破译与轮回镇魂帝镇压，可启动【轮回残账并入核心脉图】反哺主线。'
++        ? '已完成轮回源室破译与轮回镇魂帝镇压，可启动【轮回残账并入核心脉图】解锁归流专属奖励（不阻塞主线）。'
+         : stage === 'unstarted'
+-          ? '尚未涉足古地府 XII-H01~H04 暗线。'
+-          : `古地府暗线推进中（已完成 ${completedStages.length}/5 阶段）。`;
++          ? '尚未涉足古地府 XII-H01~H04 可选暗线（不影响主线推进与 P7–P10 晋升）。'
++          : `古地府可选暗线推进中（已完成 ${completedStages.length}/5 阶段，不阻塞主线）。`;
+ 
+   return {
+     coreProgression: {
+@@ -1378,20 +1377,10 @@ export function resolveVerifiedV12AuthorityEvidence(
+   const conPreDeepVerified = Math.min(normalizeV12ResearchPct(rawRp.consciousnessPct), Math.min(100, conBase));
+   const priPreDeepVerified = Math.min(normalizeV12ResearchPct(rawRp.primordialPct), Math.min(100, priBase));
+   const revPreDeepVerified = Math.min(normalizeV12ResearchPct(rawRp.revivalPct), Math.min(100, revBase));
+-  const netherworldCoreReturnedOk =
+-    nodes.includes('node_v12_h01_gate_survey') &&
+-    nodes.includes('node_v12_h02_legion_roster') &&
+-    nodes.includes('node_v12_h03_transport_pipeline') &&
+-    nodes.includes('node_v12_h04_decode_revival_proof') &&
+-    puzzles.includes('puz_v12_netherworld_archive_decode') &&
+-    bosses.includes('v12_boss_netherworld_sovereign') &&
+-    flags.includes('flag_v12_netherworld_evidence_verified') &&
+-    nodes.includes('node_v12_h04_netherworld_core_conduit');
+   const p7PrereqOk =
+     p6PrereqOk &&
+     nodes.includes('node_v12_m20_revival_circuit_study') &&
+     nodes.includes('node_v12_m21_consciousness_spectrum') &&
+-    netherworldCoreReturnedOk &&
+     nodes.includes('node_v12_m21_deep_vein_cross_verify') &&
+     flags.includes('flag_v12_ch6_core_complete') &&
+     flags.includes('flag_v12_revival_research_done') &&
+@@ -1746,22 +1735,16 @@ export function evaluateV12AuthorityTierEvidence(
+       break;
+     }
+     case 'P7': {
++      const l1Done =
++        nodes.includes('node_v12_m18_legion_orders_audit') &&
++        nodes.includes('node_v12_m18_perimeter_seal_telemetry') &&
++        nodes.includes('node_v12_m19_palaces_survey') &&
++        nodes.includes('node_v12_m19_palace_anomaly_array');
+       const m20Done = nodes.includes('node_v12_m20_revival_circuit_study');
+       const m21Done = nodes.includes('node_v12_m21_consciousness_spectrum');
+       const ch6Done = flags.includes('flag_v12_ch6_core_complete') && flags.includes('flag_v12_revival_research_done');
+-      const h01To04Done =
+-        nodes.includes('node_v12_h01_gate_survey') &&
+-        nodes.includes('node_v12_h02_legion_roster') &&
+-        nodes.includes('node_v12_h03_transport_pipeline') &&
+-        nodes.includes('node_v12_h04_decode_revival_proof') &&
+-        input.solvedPuzzleIds.includes('puz_v12_netherworld_archive_decode') &&
+-        bosses.includes('v12_boss_netherworld_sovereign') &&
+-        flags.includes('flag_v12_netherworld_evidence_verified');
+-      const h04Returned =
+-        h01To04Done &&
+-        nodes.includes('node_v12_h04_netherworld_core_conduit');
+       const l2CrossVerified =
+-        h04Returned &&
++        l1Done &&
+         m20Done &&
+         m21Done &&
+         nodes.includes('node_v12_m21_deep_vein_cross_verify');
+@@ -1773,19 +1756,12 @@ export function evaluateV12AuthorityTierEvidence(
+         '已达成',
+         '需完成 XII-20 复活回路、XII-21 意识频谱测绘及第六篇全部主线。'
+       );
+-      pushReq(
+-        h04Returned,
+-        '古地府 XII-H04 暗线全通并归流核心',
+-        h04Returned ? '已归流' : h01To04Done ? '待归流并入核心' : '未完成',
+-        '已归流',
+-        '需先完成古地府 H01–H04 探查、破译档案谜题、击败轮回镇魂帝并完成【轮回残账并入核心脉图】。'
+-      );
+       pushReq(
+         l2CrossVerified,
+         '核心深层双极互证闭环',
+         l2CrossVerified ? '已互证' : '未互证',
+         '已互证',
+-        '需结合古地府归流实证完成 XII-21【回流与沉渊双极互证】。'
++        '需完成核心外围 L1、XII-20 复活回路、XII-21 意识频谱测绘并完成 XII-21【回流与沉渊双极互证】。'
+       );
+       pushReq(
+         rp.consciousnessPct >= 75 && rp.primordialPct >= 20 && rp.revivalPct >= 60,
+@@ -5259,20 +5235,34 @@ export function checkV12OperationAuthority(
+     };
+   }
+ 
+-  if (
+-    domain === 'exploration_node' &&
+-    (targetId === 'node_v12_m21_deep_vein_cross_verify' ||
+-      targetId === 'node_v12_m21_severed_vein_topology')
+-  ) {
++  if (domain === 'exploration_node' && targetId === 'node_v12_m21_deep_vein_cross_verify') {
++    const overview = getV12CoreAndNetherworldOverview(state);
++    const completedNodes = state.exploration?.completedNodes ?? [];
++    const hasCoreL2Prereqs =
++      overview.coreProgression.layer1Completed &&
++      completedNodes.includes('node_v12_m20_revival_circuit_study') &&
++      completedNodes.includes('node_v12_m21_consciousness_spectrum');
++    if (!hasCoreL2Prereqs) {
++      return {
++        ok: false,
++        domain,
++        targetId,
++        currentLevel: effectiveLevel,
++        requiredLevel,
++        reason: '需先完成高原核心外围 L1、XII-20 复活回路与 XII-21 意识频谱测绘。',
++      };
++    }
++  }
++  if (domain === 'exploration_node' && targetId === 'node_v12_m21_severed_vein_topology') {
+     const overview = getV12CoreAndNetherworldOverview(state);
+-    if (!overview.netherworld.coreReturnVerified) {
++    if (!overview.coreProgression.layer2Completed) {
+       return {
+         ok: false,
+         domain,
+         targetId,
+         currentLevel: effectiveLevel,
+         requiredLevel,
+-        reason: '需先完成古地府 XII-H04 全链实证并归流核心（node_v12_h04_netherworld_core_conduit）。',
++        reason: '需先完成高原核心深层 L2 互证（node_v12_m21_deep_vein_cross_verify）。',
+       };
+     }
+   }
+-- 
+2.39.5
+

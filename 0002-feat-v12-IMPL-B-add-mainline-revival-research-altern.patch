@@ -1,0 +1,352 @@
+From 218340187e329fd88fd30b181054d1a26a18a771 Mon Sep 17 00:00:00 2001
+From: deppinthesky128 <48561765+deppinthesky128@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 13:10:27 +0000
+Subject: [PATCH 2/5] feat(v12): IMPL-B add mainline revival research
+ alternatives and P8 act_res_rev_ancestor_ash_decode
+
+---
+ src/game/data/volume12WorldData.ts       | 43 ++++++++++++++++++++++--
+ src/game/stage_xii_batch3_3a1.test.ts    | 36 +++++++++++---------
+ src/game/stage_xii_batch3_3a2_r2.test.ts |  2 +-
+ src/game/systems/volume12System.ts       | 41 +++++++++++++++++++---
+ 4 files changed, 98 insertions(+), 24 deletions(-)
+
+diff --git a/src/game/data/volume12WorldData.ts b/src/game/data/volume12WorldData.ts
+index 3dabbac..b33a446 100644
+--- a/src/game/data/volume12WorldData.ts
++++ b/src/game/data/volume12WorldData.ts
+@@ -4782,6 +4782,20 @@ export const VOLUME12_NODES: ExplorationNodeDefinition[] = [
+     '你正式拼接完成关键研究【破解始祖复活机制】，距真结局破源仅一步之遥！',
+     { plotFlags: ['flag_v12_revival_mechanism_cracked'] }
+   ),
++  makeV12CoreDepthNode(
++    'node_v12_m20_coffin_reunion_dissection',
++    'xii_m20_ancestor_slumber_court',
++    '始祖沉眠庭 · 十棺原初输液脉管与骨灰重聚剖解',
++    '顶着高原腹地高压侵蚀耗时 25 秒，实地剖解古棺阵中「残骸—原初输液管—骨灰凝核」三段重聚结构，取得主线独立复活研究实证。',
++    '你直接从十口沉眠古棺的输液脉管中测出了骨灰重聚的完整物理链路！即便未涉足古地府暗线，复活机制研究也已取得主线级独立闭环凭证。',
++    {
++      category: 'main',
++      requiredAuthority: 'P6',
++      observationDurationSec: 25,
++      requiredNodes: ['node_v12_m20_revival_circuit_study'],
++      plotFlags: ['flag_v12_m20_coffin_dissected'],
++    }
++  ),
+   makeV12SurveyNode(
+     'node_v12_m21_consciousness_spectrum',
+     'xii_m21_plateau_consciousness_abyss',
+@@ -5744,16 +5758,19 @@ export const VOLUME12_RESEARCH_NATURAL_SOURCES: readonly Volume12ResearchNatural
+   { id: 'res_pri_m14_sampling', track: 'primordial', pctGain: 10, triggerType: 'node', triggerTargetId: 'node_v12_m14_isolation_sampling', oneTime: true, phase: 'early_discovery', chapterOrStage: '第五篇·不祥感染原', label: '原初物质 L1/L2 隔离采样建档' },
+   { id: 'res_pri_anlan_jidao', track: 'primordial', pctGain: 5, triggerType: 'boss', triggerTargetId: 'v12_boss_anlan_jidao', oneTime: true, phase: 'pre_endgame', chapterOrStage: '第五篇·祭道断界山', label: '解析祭道安澜高阶原初污染印记' },
+ 
+-  // ---------- 3. 复活机制研究 revivalPct（自然来源合计 85% + 残印/终局主动研究 15% = 100%） ----------
++  // ---------- 3. 复活机制研究 revivalPct（主线自然 80% + 主线主动 20% = 100%；古地府额外池 40%，双线严格封顶 100%） ----------
+   { id: 'res_rev_m06_duande', track: 'revival', pctGain: 5, triggerType: 'node', triggerTargetId: 'node_v12_m06_duande_counsel', oneTime: true, phase: 'early_discovery', chapterOrStage: '第二篇·黑棺献祭窟', label: '段德留话：始祖复生初阶线索' },
+   { id: 'res_rev_m11_cycle_audit', track: 'revival', pctGain: 10, triggerType: 'node', triggerTargetId: 'node_v12_m11_sacrifice_cycle_audit', oneTime: true, phase: 'early_discovery', chapterOrStage: '第四篇·万古祭战原', label: '考证万古祭战诡异周期复生' },
++  { id: 'res_rev_boss_core_palace', track: 'revival', pctGain: 5, triggerType: 'boss', triggerTargetId: 'v12_boss_core_palace_emperor', oneTime: true, phase: 'mid_analysis', chapterOrStage: '第六篇·黑暗石殿', label: '解析镇殿仙帝残躯回灌古棺供能符纹' },
+   { id: 'res_rev_h01_gate', track: 'revival', pctGain: 5, triggerType: 'node', triggerTargetId: 'node_v12_h01_gate_survey', oneTime: true, phase: 'early_discovery', chapterOrStage: '隐藏篇·古地府幽门', label: '古地府幽门复生潮痕勘察' },
+   { id: 'res_rev_h03_pipeline', track: 'revival', pctGain: 5, triggerType: 'node', triggerTargetId: 'node_v12_h03_transport_pipeline', oneTime: true, phase: 'early_discovery', chapterOrStage: '隐藏篇·尸骸转运道', label: '追踪尸骸与原初供能暗渠' },
+   { id: 'res_rev_h04_decode', track: 'revival', pctGain: 10, triggerType: 'node', triggerTargetId: 'node_v12_h04_decode_revival_proof', oneTime: true, phase: 'mid_analysis', chapterOrStage: '隐藏篇·轮回源室', label: '破译古地府始祖复生铁证' },
+   { id: 'res_rev_puz_netherworld', track: 'revival', pctGain: 10, triggerType: 'puzzle', triggerTargetId: 'puz_v12_netherworld_archive_decode', oneTime: true, phase: 'mid_analysis', chapterOrStage: '隐藏篇·轮回源室解谜', label: '解开轮回源室始祖复生档案机关' },
+   { id: 'res_rev_m20_circuit', track: 'revival', pctGain: 15, triggerType: 'node', triggerTargetId: 'node_v12_m20_revival_circuit_study', oneTime: true, phase: 'late_research', chapterOrStage: '第六篇·始祖沉眠庭', label: '测绘始祖沉眠庭复活滋养回路' },
+   { id: 'res_rev_q_ch6_03', track: 'revival', pctGain: 15, triggerType: 'quest', triggerTargetId: 'q_v12_ch6_03_slumber_court', oneTime: true, phase: 'late_research', chapterOrStage: '第六篇·始祖沉眠庭主线', label: '完成复活滋养回路主线解析' },
++  { id: 'res_rev_m20_coffin_dissect', track: 'revival', pctGain: 15, triggerType: 'node', triggerTargetId: 'node_v12_m20_coffin_reunion_dissection', oneTime: true, phase: 'late_research', chapterOrStage: '第六篇·始祖沉眠庭深剖', label: '实地剖解十棺原初输液脉管与骨灰重聚' },
+   { id: 'res_rev_m23_trace', track: 'revival', pctGain: 10, triggerType: 'node', triggerTargetId: 'node_v12_m23_revival_trace_verify', oneTime: true, phase: 'pre_endgame', chapterOrStage: '第七篇·十祖寂灭殿', label: '实测十大始祖复生溯源链路' },
++  { id: 'res_rev_anc_first_revival', track: 'revival', pctGain: 5, triggerType: 'boss', triggerTargetId: 'v12_boss_ancestor_01_gaoyang', oneTime: true, phase: 'late_research', chapterOrStage: '第七篇·十祖寂灭殿', label: '目击高阳始祖灰雾重聚并取样实证' },
+ ] as const;
+ 
+ export const VOLUME12_RESEARCH_NATURAL_SOURCE_MAP: Readonly<Record<string, Volume12ResearchNaturalSource>> =
+@@ -5770,6 +5787,7 @@ export interface Volume12ResearchMaterialAction {
+   maxRuns: number;
+   minTrackPct?: number;
+   requiredCompletedNodeId?: string;
++  requiredAuthority?: Volume12AuthorityLevel;
+ }
+ 
+ /**
+@@ -5815,11 +5833,28 @@ export const VOLUME12_RESEARCH_MATERIAL_ACTIONS: readonly Volume12ResearchMateri
+     id: 'act_res_rev_seal_analysis',
+     track: 'revival',
+     label: '剖析轮回破妄印',
+-    description: '消耗 1 枚【轮回破妄印】逆向解析古地府复生纹路，推进复活机制研究 +10%（限 1 次）。',
++    description: '消耗 1 枚【轮回破妄印】逆向解析古地府复生纹路，推进复活机制研究 +10%（限 1 次，古地府可选加速）。',
+     phase: 'mid_analysis',
+     costItems: [{ itemId: 'item_v12_netherworld_broken_seal', count: 1 }],
+     pctGainPerRun: 10,
+     maxRuns: 1,
++    requiredAuthority: 'P5',
++  },
++  {
++    id: 'act_res_rev_ancestor_ash_decode',
++    track: 'revival',
++    label: '逆推十祖源灰重聚纹路',
++    description: '消耗 4 枚【万帝黑金】与 5 枚【普通污染碎片（L1）】逆向解析十祖骨灰重聚纹路，推进复活机制研究 +5%（上限 3 次，需 P8、复活研究 ≥60% 且完成始祖沉眠庭回路测绘）。',
++    phase: 'late_research',
++    costItems: [
++      { itemId: 'mat_v12_core_black_gold', count: 4 },
++      { itemId: 'mat_v12_primordial_l1_fragment', count: 5 },
++    ],
++    pctGainPerRun: 5,
++    maxRuns: 3,
++    minTrackPct: 60,
++    requiredCompletedNodeId: 'node_v12_m20_revival_circuit_study',
++    requiredAuthority: 'P8',
+   },
+   {
+     id: 'act_res_rev_final_cut',
+@@ -6173,6 +6208,7 @@ export const VOLUME12_NODE_MIN_AUTHORITY: Readonly<Record<string, Volume12Author
+   node_v12_m18_perimeter_seal_telemetry: 'P5',
+   node_v12_m19_palace_anomaly_array: 'P5',
+   node_v12_h04_netherworld_core_conduit: 'P6',
++  node_v12_m20_coffin_reunion_dissection: 'P6',
+   node_v12_m21_deep_vein_cross_verify: 'P6',
+   node_v12_m21_severed_vein_topology: 'P7',
+ } as const;
+@@ -6381,7 +6417,7 @@ export const VOLUME12_R29_BREAKTHROUGH_MIN_AUTHORITY: Readonly<Record<string, Vo
+   r29_jidao_deep: 'P10',
+ } as const;
+ 
+-/** 第十二卷 6 项主动耗材研究动作最低权限等级 */
++/** 第十二卷 7 项主动耗材研究动作最低权限等级 */
+ export const VOLUME12_RESEARCH_ACTION_MIN_AUTHORITY: Readonly<Record<string, Volume12AuthorityLevel>> = {
+   act_res_pri_l1_analysis: 'P1',
+   act_res_pri_l2_analysis: 'P3',
+@@ -6389,6 +6425,7 @@ export const VOLUME12_RESEARCH_ACTION_MIN_AUTHORITY: Readonly<Record<string, Vol
+   act_res_pri_l2_deep_synthesis: 'P7',
+   act_res_rev_final_cut: 'P7',
+   act_res_con_final_synthesis: 'P7',
++  act_res_rev_ancestor_ash_decode: 'P8',
+ } as const;
+ 
+ /** 第十二卷重点首领战最低权威门槛 */
+diff --git a/src/game/stage_xii_batch3_3a1.test.ts b/src/game/stage_xii_batch3_3a1.test.ts
+index ca0dce3..da4c2f8 100644
+--- a/src/game/stage_xii_batch3_3a1.test.ts
++++ b/src/game/stage_xii_batch3_3a1.test.ts
+@@ -298,15 +298,18 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
+     // Prepare P6 evidence (zero research progress touched yet) -> consciousness nodes up to XII-21
+     testPrepareV12AuthorityEvidenceUpTo(state, 'P6');
+     // Single node / single quest must NOT jump consciousness to 100%
++    // Note: P6 prep defeated v12_boss_core_palace_emperor (+5% revival backfilled on first sync); consciousness nodes must cause 0 cross-talk.
+     completeV12NodeNaturally(state, 'node_v12_m21_consciousness_spectrum');
++    const revBaselineAfterP6Prep = state.volume12?.researchProgress?.revivalPct ?? 0;
++    assert.equal(revBaselineAfterP6Prep, 5, 'Core palace boss grants +5% revival source');
+     assert.equal(state.volume12?.researchProgress?.consciousnessPct, 15);
+     assert.equal(state.volume12?.researchProgress?.primordialPct, 0, 'No cross-talk to primordial');
+-    assert.equal(state.volume12?.researchProgress?.revivalPct, 0, 'No cross-talk to revival');
++    assert.equal(state.volume12?.researchProgress?.revivalPct, revBaselineAfterP6Prep, 'No cross-talk to revival');
+ 
+     claimV12QuestNaturally(state, 'q_v12_ch6_04_consciousness_abyss');
+     assert.equal(state.volume12?.researchProgress?.consciousnessPct, 30);
+     assert.equal(state.volume12?.researchProgress?.primordialPct, 0);
+-    assert.equal(state.volume12?.researchProgress?.revivalPct, 0);
++    assert.equal(state.volume12?.researchProgress?.revivalPct, revBaselineAfterP6Prep);
+ 
+     // Complete natural consciousness sources through m19 (still zero primordial & revival cross-talk)
+     completeV12NodeNaturally(state, 'node_v12_m10_grey_fog_observation');
+@@ -315,7 +318,7 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
+     completeV12NodeNaturally(state, 'node_v12_m19_palaces_survey');
+     assert.equal(state.volume12?.researchProgress?.consciousnessPct, 85);
+     assert.equal(state.volume12?.researchProgress?.primordialPct, 0, 'Still zero cross-talk');
+-    assert.equal(state.volume12?.researchProgress?.revivalPct, 0, 'Still zero cross-talk');
++    assert.equal(state.volume12?.researchProgress?.revivalPct, revBaselineAfterP6Prep, 'Still zero cross-talk');
+ 
+     // Track 2: Primordial L1 -> L2 active consumption loop (zero cross-talk to revival)
+     completeV12NodeNaturally(state, 'node_v12_m05_illusion_guard'); // +5% -> 5%
+@@ -349,11 +352,11 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
+     }
+     assert.equal(state.volume12?.researchProgress?.primordialPct, 85);
+     assert.equal(getItemCount(state, 'mat_v12_primordial_l2_sample'), 0);
+-    assert.equal(state.volume12?.researchProgress?.revivalPct, 0, 'Still zero cross-talk to revival');
++    assert.equal(state.volume12?.researchProgress?.revivalPct, revBaselineAfterP6Prep, 'Still zero cross-talk to revival');
+ 
+     // Track 3: Revival track (receiving seal alone does NOT crack revival)
+     addItemToInventory(state, 'item_v12_netherworld_broken_seal', 1);
+-    assert.equal(state.volume12?.researchProgress?.revivalPct, 0);
++    assert.equal(state.volume12?.researchProgress?.revivalPct, revBaselineAfterP6Prep);
+     completeV12NodeNaturally(state, 'node_v12_m06_duande_counsel'); // +5
+     completeV12NodeNaturally(state, 'node_v12_m11_sacrifice_cycle_audit'); // +10
+     completeV12NodeNaturally(state, 'node_v12_h01_gate_survey'); // +5
+@@ -362,8 +365,8 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
+     completeV12NodeNaturally(state, 'node_v12_h04_decode_revival_proof'); // +10
+     solveV12PuzzleNaturally(state, 'puz_v12_netherworld_archive_decode'); // +10 (also gives seal)
+     testRecordV12CombatVictory(state, 'v12_boss_netherworld_sovereign');
+-    assert.equal(state.volume12?.researchProgress?.revivalPct, 45);
+-    assert.equal(advanceV12ResearchTrack(state, 'act_res_rev_seal_analysis').ok, true); // +10 -> 55
++    assert.equal(state.volume12?.researchProgress?.revivalPct, 50);
++    assert.equal(advanceV12ResearchTrack(state, 'act_res_rev_seal_analysis').ok, true); // +10 -> 60
+     completeV12NodeNaturally(state, 'node_v12_m20_revival_circuit_study'); // +15 -> 70
+     claimV12QuestNaturally(state, 'q_v12_ch6_03_slumber_court'); // +15 -> 85
+     completeV12NodeNaturally(state, 'node_v12_m18_perimeter_seal_telemetry');
+@@ -382,10 +385,9 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
+ 
+     // Advance P7 -> P8 -> P9 to test m23, m24, final cut & final synthesis to 100%
+     testPrepareV12AuthorityEvidenceUpTo(state, 'P9', { preserveExistingResearchAndDao: true });
+-    completeV12NodeNaturally(state, 'node_v12_m23_revival_trace_verify'); // +10 -> 95
+-    addItemToInventory(state, 'mat_v12_primordial_l2_sample', 2);
+-    assert.equal(advanceV12ResearchTrack(state, 'act_res_rev_final_cut').ok, true); // +5 -> 100
++    completeV12NodeNaturally(state, 'node_v12_m23_revival_trace_verify'); // +10 -> 100 (Route B caps at 100%)
+     assert.equal(state.volume12?.researchProgress?.revivalPct, 100);
++    assert.equal(advanceV12ResearchTrack(state, 'act_res_rev_final_cut').ok, false, 'At 100% revival cap, final cut is blocked without wasting materials');
+ 
+     completeV12NodeNaturally(state, 'node_v12_m24_coffin_ash_probe'); // +10 -> 95 consciousness
+     assert.equal(state.volume12?.researchProgress?.consciousnessPct, 95);
+@@ -699,12 +701,12 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
+     for (let i = 0; i < 4; i += 1) {
+       assert.equal(advanceV12ResearchTrack(state, 'act_res_pri_l2_analysis').ok, true);
+     }
+-    // Now consciousness=85%, primordial=82%, revival=85% (all >= 75%, NONE at 100%!)
++    // Now consciousness=85%, primordial=82%, revival=90% (+5% from core_palace_emperor; all >= 75%, NONE at 100%!)
+     assert.equal(state.volume12?.researchProgress?.consciousnessPct, 85);
+     assert.equal(state.volume12?.researchProgress?.primordialPct, 82);
+-    assert.equal(state.volume12?.researchProgress?.revivalPct, 85);
++    assert.equal(state.volume12?.researchProgress?.revivalPct, 90);
+ 
+-    // Suppress 1 ancestor -> Jidao Initial (130 Dao Trace + >=75% research)
++    // Suppress 1 ancestor -> Jidao Initial (130 Dao Trace + >=75% research; gaoyang grants +5% revival -> 95%, still < 100%)
+     testRecordV12CombatVictory(state, VOLUME12_ANCESTOR_BOSS_IDS[0]);
+     assert.ok((state.volume12?.daoTraceInsight ?? 0) >= 130);
+     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'r29_jidao_initial');
+@@ -712,7 +714,7 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
+     // Research MUST be preserved, NOT auto-filled to 100%!
+     assert.equal(state.volume12?.researchProgress?.consciousnessPct, 85);
+     assert.equal(state.volume12?.researchProgress?.primordialPct, 82);
+-    assert.equal(state.volume12?.researchProgress?.revivalPct, 85);
++    assert.equal(state.volume12?.researchProgress?.revivalPct, 95);
+     assert.equal(state.volume12?.researchProgress?.lockedBeforeJidaoPctFloor, 82);
+ 
+     // Jidao Steady requires 85% all research -> currently primordial is 82%, so blocked!
+@@ -737,7 +739,7 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
+     assert.equal(state.volume12?.daoTraceInsight, 150);
+     assert.equal(state.volume12?.researchProgress?.consciousnessPct, 95);
+     assert.equal(state.volume12?.researchProgress?.primordialPct, 90);
+-    assert.equal(state.volume12?.researchProgress?.revivalPct, 95);
++    assert.equal(state.volume12?.researchProgress?.revivalPct, 100);
+ 
+     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'r29_jidao_deep');
+     assert.equal(state.volume12?.r29StageId, 'r29_jidao_deep');
+@@ -961,7 +963,9 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
+     completeV12NodeNaturally(state, 'node_v12_m23_revival_trace_verify');
+     completeV12NodeNaturally(state, 'node_v12_m24_coffin_ash_probe');
+ 
+-    assert.equal(advanceV12ResearchTrack(state, 'act_res_rev_final_cut').ok, true);
++    // Route B (H04 40% + mainline natural 65%) already caps revival at 100%, saving act_res_rev_final_cut (2x L2)
++    assert.equal(state.volume12?.researchProgress?.revivalPct, 100);
++    assert.equal(advanceV12ResearchTrack(state, 'act_res_rev_final_cut').ok, false);
+     assert.equal(advanceV12ResearchTrack(state, 'act_res_con_final_synthesis').ok, true);
+ 
+     assert.equal(state.volume12?.researchProgress?.consciousnessPct, 100);
+diff --git a/src/game/stage_xii_batch3_3a2_r2.test.ts b/src/game/stage_xii_batch3_3a2_r2.test.ts
+index 8906eab..adfcd92 100644
+--- a/src/game/stage_xii_batch3_3a2_r2.test.ts
++++ b/src/game/stage_xii_batch3_3a2_r2.test.ts
+@@ -584,7 +584,7 @@ describe('Stage XII-BATCH3-3A2-R2: Active Research Transaction Proof & Anti-Forg
+     // Corroborated natural research remains intact & never auto-fills 100%
+     assert.equal(migratedSchema9.volume12?.researchProgress?.consciousnessPct, 85);
+     assert.equal(migratedSchema9.volume12?.researchProgress?.primordialPct, 20);
+-    assert.equal(migratedSchema9.volume12?.researchProgress?.revivalPct, 75);
++    assert.equal(migratedSchema9.volume12?.researchProgress?.revivalPct, 85);
+     assert.ok((migratedSchema9.volume12?.researchProgress?.primordialPct ?? 0) < 100);
+   });
+ 
+diff --git a/src/game/systems/volume12System.ts b/src/game/systems/volume12System.ts
+index c236cb3..14bd632 100644
+--- a/src/game/systems/volume12System.ts
++++ b/src/game/systems/volume12System.ts
+@@ -1388,6 +1388,12 @@ export function resolveVerifiedV12AuthorityEvidence(
+     priPreDeepVerified >= 20 &&
+     revPreDeepVerified >= 60 &&
+     verifiedDaoTraceInsight >= 103;
++  const p8PrereqOk =
++    p7PrereqOk &&
++    nodes.includes('node_v12_m22_sage_assembly_altar') &&
++    verifiedAnlanState.altarProtectorCleared &&
++    verifiedSageMarks.length >= 6 &&
++    verifiedDaoTraceInsight >= 120;
+ 
+   // Active Research Actions: NEVER trust mutable researchActionCounts; verify ONLY top-level material-consumption transactions
+   const sanitizedTxs = sanitizeV12ResearchTransactions(input.researchTransactions);
+@@ -1505,7 +1511,7 @@ export function resolveVerifiedV12AuthorityEvidence(
+   const priDeepRuns = priDeepTxs.length;
+   const explainablePri = Math.min(VOLUME12_RESEARCH_PCT_MAX, priAfterL2 + priDeepRuns * 5);
+ 
+-  // Revival sequential action gain (Netherworld Seal -> Final Cut)
++  // Revival sequential action gain (Netherworld Seal -> Ancestor Ash Decode [P8] -> Final Cut)
+   const hasSealSource =
+     puzzles.includes('puz_v12_netherworld_archive_decode') ||
+     bosses.includes('v12_boss_netherworld_sovereign') ||
+@@ -1513,18 +1519,25 @@ export function resolveVerifiedV12AuthorityEvidence(
+   const sealTxs = takeContiguousTxs('act_res_rev_seal_analysis', p5PrereqOk && hasSealSource);
+   const sealRuns = sealTxs.length;
+   const revAfterSeal = revBase + sealRuns * 10;
++  const ashTxs = takeContiguousTxs(
++    'act_res_rev_ancestor_ash_decode',
++    p8PrereqOk && revAfterSeal >= 60 && nodes.includes('node_v12_m20_revival_circuit_study')
++  );
++  const ashRuns = ashTxs.length;
++  const revAfterAsh = revAfterSeal + ashRuns * 5;
+   const revFinalTxs = takeContiguousTxs(
+     'act_res_rev_final_cut',
+-    p7PrereqOk && revAfterSeal >= 85 && nodes.includes('node_v12_m20_revival_circuit_study')
++    p7PrereqOk && revAfterAsh >= 85 && nodes.includes('node_v12_m20_revival_circuit_study')
+   );
+   const revFinalRuns = revFinalTxs.length;
+-  const explainableRev = Math.min(VOLUME12_RESEARCH_PCT_MAX, revAfterSeal + revFinalRuns * 5);
++  const explainableRev = Math.min(VOLUME12_RESEARCH_PCT_MAX, revAfterAsh + revFinalRuns * 5);
+ 
+   const verifiedActionCounts: Record<string, number> = {};
+   if (l1Runs > 0) verifiedActionCounts['act_res_pri_l1_analysis'] = l1Runs;
+   if (l2Runs > 0) verifiedActionCounts['act_res_pri_l2_analysis'] = l2Runs;
+   if (priDeepRuns > 0) verifiedActionCounts['act_res_pri_l2_deep_synthesis'] = priDeepRuns;
+   if (sealRuns > 0) verifiedActionCounts['act_res_rev_seal_analysis'] = sealRuns;
++  if (ashRuns > 0) verifiedActionCounts['act_res_rev_ancestor_ash_decode'] = ashRuns;
+   if (revFinalRuns > 0) verifiedActionCounts['act_res_rev_final_cut'] = revFinalRuns;
+   if (conFinalRuns > 0) verifiedActionCounts['act_res_con_final_synthesis'] = conFinalRuns;
+ 
+@@ -1533,6 +1546,7 @@ export function resolveVerifiedV12AuthorityEvidence(
+     ...l2Txs,
+     ...priDeepTxs,
+     ...sealTxs,
++    ...ashTxs,
+     ...revFinalTxs,
+     ...conFinalTxs,
+   ].sort((a, b) => a.timestamp - b.timestamp || a.actionId.localeCompare(b.actionId) || a.runIndex - b.runIndex);
+@@ -5134,7 +5148,11 @@ export function getRequiredV12AuthorityForOperation(
+     }
+     case 'research_action': {
+       if (!targetId) return 'P10';
+-      return VOLUME12_RESEARCH_ACTION_MIN_AUTHORITY[targetId] ?? 'P10';
++      return (
++        VOLUME12_RESEARCH_ACTION_MIN_AUTHORITY[targetId] ??
++        VOLUME12_RESEARCH_MATERIAL_ACTION_MAP[targetId]?.requiredAuthority ??
++        'P10'
++      );
+     }
+     case 'exploration_node': {
+       if (!targetId) return 'P10';
+@@ -7756,6 +7774,21 @@ export function syncVolume12Progress(
+     if (v12.completedChannels.fourPoles) {
+       recordV12DaoTraceSource(state, 'dao_ch3_complete', { settledVia, now: effectiveNow });
+     }
++    // Stage XII-CONTENT-01: One-time idempotent backfill for newly added mainline boss revival sources on legacy saves
++    const defeatedBosses = state.defeatedBosses ?? [];
++    const recordedRes = v12.researchSourcesRecorded ?? [];
++    if (
++      defeatedBosses.includes('v12_boss_core_palace_emperor') &&
++      !recordedRes.includes('res_rev_boss_core_palace')
++    ) {
++      recordV12ResearchSourceInternal(state, 'res_rev_boss_core_palace', 'v12_boss_core_palace_emperor');
++    }
++    if (
++      defeatedBosses.includes('v12_boss_ancestor_01_gaoyang') &&
++      !(v12.researchSourcesRecorded ?? []).includes('res_rev_anc_first_revival')
++    ) {
++      recordV12ResearchSourceInternal(state, 'res_rev_anc_first_revival', 'v12_boss_ancestor_01_gaoyang');
++    }
+   }
+   const solvedPuzzleIds = state.exploration?.puzzles
+     ? Object.entries(state.exploration.puzzles)
+-- 
+2.39.5
+

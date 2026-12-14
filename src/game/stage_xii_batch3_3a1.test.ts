@@ -215,12 +215,17 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
         completeV12NodeNaturally(state, 'node_v12_h04_netherworld_core_conduit');
         completeV12NodeNaturally(state, 'node_v12_m21_deep_vein_cross_verify');
       }
+      if (src.id === 'dao_quest_ch6_05') {
+        completeV12NodeNaturally(state, 'node_v12_m18_perimeter_seal_telemetry');
+        completeV12NodeNaturally(state, 'node_v12_m19_palace_anomaly_array');
+        completeV12NodeNaturally(state, 'node_v12_m21_deep_vein_cross_verify');
+        advanceV12AuthorityLevel(state);
+        completeV12NodeNaturally(state, 'node_v12_m21_severed_vein_topology');
+      }
       if (src.id === 'dao_node_m24') {
-        // Fulfill >=75% verified research via active L1/L2/seal actions using natural materials so P9 unlocks cleanly
+        // Fulfill >=75% verified research via natural + active L1/L2 actions (zero H04 required!) so P9 unlocks cleanly
         addItemToInventory(state, 'mat_v12_primordial_l1_fragment', 18);
         addItemToInventory(state, 'mat_v12_primordial_l2_sample', 10);
-        addItemToInventory(state, 'item_v12_netherworld_broken_seal', 1);
-        assert.equal(advanceV12ResearchTrack(state, 'act_res_rev_seal_analysis').ok, true);
         for (let i = 0; i < 6; i += 1) {
           assert.equal(advanceV12ResearchTrack(state, 'act_res_pri_l1_analysis').ok, true);
         }
@@ -298,15 +303,18 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
     // Prepare P6 evidence (zero research progress touched yet) -> consciousness nodes up to XII-21
     testPrepareV12AuthorityEvidenceUpTo(state, 'P6');
     // Single node / single quest must NOT jump consciousness to 100%
+    // Note: P6 prep defeated v12_boss_core_palace_emperor (+5% revival backfilled on first sync); consciousness nodes must cause 0 cross-talk.
     completeV12NodeNaturally(state, 'node_v12_m21_consciousness_spectrum');
+    const revBaselineAfterP6Prep = state.volume12?.researchProgress?.revivalPct ?? 0;
+    assert.equal(revBaselineAfterP6Prep, 5, 'Core palace boss grants +5% revival source');
     assert.equal(state.volume12?.researchProgress?.consciousnessPct, 15);
     assert.equal(state.volume12?.researchProgress?.primordialPct, 0, 'No cross-talk to primordial');
-    assert.equal(state.volume12?.researchProgress?.revivalPct, 0, 'No cross-talk to revival');
+    assert.equal(state.volume12?.researchProgress?.revivalPct, revBaselineAfterP6Prep, 'No cross-talk to revival');
 
     claimV12QuestNaturally(state, 'q_v12_ch6_04_consciousness_abyss');
     assert.equal(state.volume12?.researchProgress?.consciousnessPct, 30);
     assert.equal(state.volume12?.researchProgress?.primordialPct, 0);
-    assert.equal(state.volume12?.researchProgress?.revivalPct, 0);
+    assert.equal(state.volume12?.researchProgress?.revivalPct, revBaselineAfterP6Prep);
 
     // Complete natural consciousness sources through m19 (still zero primordial & revival cross-talk)
     completeV12NodeNaturally(state, 'node_v12_m10_grey_fog_observation');
@@ -315,7 +323,7 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
     completeV12NodeNaturally(state, 'node_v12_m19_palaces_survey');
     assert.equal(state.volume12?.researchProgress?.consciousnessPct, 85);
     assert.equal(state.volume12?.researchProgress?.primordialPct, 0, 'Still zero cross-talk');
-    assert.equal(state.volume12?.researchProgress?.revivalPct, 0, 'Still zero cross-talk');
+    assert.equal(state.volume12?.researchProgress?.revivalPct, revBaselineAfterP6Prep, 'Still zero cross-talk');
 
     // Track 2: Primordial L1 -> L2 active consumption loop (zero cross-talk to revival)
     completeV12NodeNaturally(state, 'node_v12_m05_illusion_guard'); // +5% -> 5%
@@ -349,11 +357,11 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
     }
     assert.equal(state.volume12?.researchProgress?.primordialPct, 85);
     assert.equal(getItemCount(state, 'mat_v12_primordial_l2_sample'), 0);
-    assert.equal(state.volume12?.researchProgress?.revivalPct, 0, 'Still zero cross-talk to revival');
+    assert.equal(state.volume12?.researchProgress?.revivalPct, revBaselineAfterP6Prep, 'Still zero cross-talk to revival');
 
     // Track 3: Revival track (receiving seal alone does NOT crack revival)
     addItemToInventory(state, 'item_v12_netherworld_broken_seal', 1);
-    assert.equal(state.volume12?.researchProgress?.revivalPct, 0);
+    assert.equal(state.volume12?.researchProgress?.revivalPct, revBaselineAfterP6Prep);
     completeV12NodeNaturally(state, 'node_v12_m06_duande_counsel'); // +5
     completeV12NodeNaturally(state, 'node_v12_m11_sacrifice_cycle_audit'); // +10
     completeV12NodeNaturally(state, 'node_v12_h01_gate_survey'); // +5
@@ -362,8 +370,8 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
     completeV12NodeNaturally(state, 'node_v12_h04_decode_revival_proof'); // +10
     solveV12PuzzleNaturally(state, 'puz_v12_netherworld_archive_decode'); // +10 (also gives seal)
     testRecordV12CombatVictory(state, 'v12_boss_netherworld_sovereign');
-    assert.equal(state.volume12?.researchProgress?.revivalPct, 45);
-    assert.equal(advanceV12ResearchTrack(state, 'act_res_rev_seal_analysis').ok, true); // +10 -> 55
+    assert.equal(state.volume12?.researchProgress?.revivalPct, 50);
+    assert.equal(advanceV12ResearchTrack(state, 'act_res_rev_seal_analysis').ok, true); // +10 -> 60
     completeV12NodeNaturally(state, 'node_v12_m20_revival_circuit_study'); // +15 -> 70
     claimV12QuestNaturally(state, 'q_v12_ch6_03_slumber_court'); // +15 -> 85
     completeV12NodeNaturally(state, 'node_v12_m18_perimeter_seal_telemetry');
@@ -382,10 +390,9 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
 
     // Advance P7 -> P8 -> P9 to test m23, m24, final cut & final synthesis to 100%
     testPrepareV12AuthorityEvidenceUpTo(state, 'P9', { preserveExistingResearchAndDao: true });
-    completeV12NodeNaturally(state, 'node_v12_m23_revival_trace_verify'); // +10 -> 95
-    addItemToInventory(state, 'mat_v12_primordial_l2_sample', 2);
-    assert.equal(advanceV12ResearchTrack(state, 'act_res_rev_final_cut').ok, true); // +5 -> 100
+    completeV12NodeNaturally(state, 'node_v12_m23_revival_trace_verify'); // +10 -> 100 (Route B caps at 100%)
     assert.equal(state.volume12?.researchProgress?.revivalPct, 100);
+    assert.equal(advanceV12ResearchTrack(state, 'act_res_rev_final_cut').ok, false, 'At 100% revival cap, final cut is blocked without wasting materials');
 
     completeV12NodeNaturally(state, 'node_v12_m24_coffin_ash_probe'); // +10 -> 95 consciousness
     assert.equal(state.volume12?.researchProgress?.consciousnessPct, 95);
@@ -618,10 +625,11 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
     completeV12NodeNaturally(state, 'node_v12_m11_sacrifice_cycle_audit');
     completeV12NodeNaturally(state, 'node_v12_m12_yefan_henren_and_diguan');
     testRecordV12CombatVictory(state, 'v12_boss_periphery_war_emperor');
+    claimV12QuestNaturally(state, 'q_v12_ch4_03_samsara_sea');
     completeV12NodeNaturally(state, 'node_v12_m13_huang_solitary_projection');
     claimV12QuestNaturally(state, 'q_v12_ch4_04_huang_projection');
     syncUnlockedMaps(state);
-    assert.equal(state.volume12?.daoTraceInsight, 42);
+    assert.equal(state.volume12?.daoTraceInsight, 43);
 
     // --- Ch5: Buffer Zone (Ten Fiends + Anlan P1/P2) -> Half-step 2, 3, 4, 5, 6 ---
     completeV12NodeNaturally(state, 'node_v12_m14_isolation_sampling');
@@ -648,26 +656,31 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
     testRecordV12CombatVictory(state, VOLUME12_TEN_FIEND_IDS[9]);
     testRecordV12CombatVictory(state, 'v12_boss_anlan_jidao');
     completeV12NodeNaturally(state, 'node_v12_m17_unseal_core_gate');
+    claimV12QuestNaturally(state, 'q_v12_ch5_01_infection_plain');
+    claimV12QuestNaturally(state, 'q_v12_ch5_02_ten_fiends_domain');
     claimV12QuestNaturally(state, 'q_v12_ch5_03_anlan_severed_mt');
     claimV12QuestNaturally(state, 'q_v12_ch5_04_slumber_gate');
     syncUnlockedMaps(state);
-    assert.equal(state.volume12?.daoTraceInsight, 82);
+    assert.equal(state.volume12?.daoTraceInsight, 85);
     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'r29_half_jidao_6');
 
-    // --- Ch6: Core -> Half-step 7, Netherworld -> Half-step 8 ---
+    // --- Ch6: Core -> Half-step 7 -> P7 -> Half-step 8 ---
     completeV12NodeNaturally(state, 'node_v12_m18_legion_orders_audit');
     completeV12NodeNaturally(state, 'node_v12_m18_perimeter_seal_telemetry');
+    claimV12QuestNaturally(state, 'q_v12_ch6_01_bastion');
     completeV12NodeNaturally(state, 'node_v12_m19_palaces_survey');
     completeV12NodeNaturally(state, 'node_v12_m19_palace_anomaly_array');
     testRecordV12CombatVictory(state, 'v12_boss_core_palace_emperor');
+    claimV12QuestNaturally(state, 'q_v12_ch6_02_stone_palaces');
     completeV12NodeNaturally(state, 'node_v12_m20_revival_circuit_study');
+    completeV12NodeNaturally(state, 'node_v12_m20_coffin_reunion_dissection');
     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'r29_half_jidao_7');
 
     claimV12QuestNaturally(state, 'q_v12_ch6_03_slumber_court');
     completeV12NodeNaturally(state, 'node_v12_m21_consciousness_spectrum');
     claimV12QuestNaturally(state, 'q_v12_ch6_04_consciousness_abyss');
 
-    // --- Ancient Netherworld H01..H04 + Core Return -> P7 -> Half-step 8 ---
+    // --- Optional Ancient Netherworld H01..H04 + Core Return + L2/L3 -> P7 -> Half-step 8 ---
     completeV12NodeNaturally(state, 'node_v12_h01_gate_survey');
     completeV12NodeNaturally(state, 'node_v12_h02_legion_roster');
     completeV12NodeNaturally(state, 'node_v12_h03_transport_pipeline');
@@ -677,6 +690,9 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
     claimV12QuestNaturally(state, 'q_v12_h04_samsara_source');
     completeV12NodeNaturally(state, 'node_v12_h04_netherworld_core_conduit');
     completeV12NodeNaturally(state, 'node_v12_m21_deep_vein_cross_verify');
+    advanceV12AuthorityLevel(state);
+    completeV12NodeNaturally(state, 'node_v12_m21_severed_vein_topology');
+    claimV12QuestNaturally(state, 'q_v12_ch6_05_severed_vein_survey');
     syncUnlockedMaps(state);
     assert.equal(state.volume12?.daoTraceInsight, 116);
     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'r29_half_jidao_8');
@@ -699,10 +715,10 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
     for (let i = 0; i < 4; i += 1) {
       assert.equal(advanceV12ResearchTrack(state, 'act_res_pri_l2_analysis').ok, true);
     }
-    // Now consciousness=85%, primordial=82%, revival=85% (all >= 75%, NONE at 100%!)
+    // Now consciousness=85%, primordial=82%, revival=100% (Route B + m20_dissect capped at 100%; con/pri still < 100%!)
     assert.equal(state.volume12?.researchProgress?.consciousnessPct, 85);
     assert.equal(state.volume12?.researchProgress?.primordialPct, 82);
-    assert.equal(state.volume12?.researchProgress?.revivalPct, 85);
+    assert.equal(state.volume12?.researchProgress?.revivalPct, 100);
 
     // Suppress 1 ancestor -> Jidao Initial (130 Dao Trace + >=75% research)
     testRecordV12CombatVictory(state, VOLUME12_ANCESTOR_BOSS_IDS[0]);
@@ -712,7 +728,7 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
     // Research MUST be preserved, NOT auto-filled to 100%!
     assert.equal(state.volume12?.researchProgress?.consciousnessPct, 85);
     assert.equal(state.volume12?.researchProgress?.primordialPct, 82);
-    assert.equal(state.volume12?.researchProgress?.revivalPct, 85);
+    assert.equal(state.volume12?.researchProgress?.revivalPct, 100);
     assert.equal(state.volume12?.researchProgress?.lockedBeforeJidaoPctFloor, 82);
 
     // Jidao Steady requires 85% all research -> currently primordial is 82%, so blocked!
@@ -737,7 +753,7 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
     assert.equal(state.volume12?.daoTraceInsight, 150);
     assert.equal(state.volume12?.researchProgress?.consciousnessPct, 95);
     assert.equal(state.volume12?.researchProgress?.primordialPct, 90);
-    assert.equal(state.volume12?.researchProgress?.revivalPct, 95);
+    assert.equal(state.volume12?.researchProgress?.revivalPct, 100);
 
     assert.equal(attemptV12R29InternalBreakthrough(state).ok, true, 'r29_jidao_deep');
     assert.equal(state.volume12?.r29StageId, 'r29_jidao_deep');
@@ -961,7 +977,9 @@ describe('Stage XII-BATCH3-3A1: Dao Trace & Three Research Natural Progression C
     completeV12NodeNaturally(state, 'node_v12_m23_revival_trace_verify');
     completeV12NodeNaturally(state, 'node_v12_m24_coffin_ash_probe');
 
-    assert.equal(advanceV12ResearchTrack(state, 'act_res_rev_final_cut').ok, true);
+    // Route B (H04 40% + mainline natural 65%) already caps revival at 100%, saving act_res_rev_final_cut (2x L2)
+    assert.equal(state.volume12?.researchProgress?.revivalPct, 100);
+    assert.equal(advanceV12ResearchTrack(state, 'act_res_rev_final_cut').ok, false);
     assert.equal(advanceV12ResearchTrack(state, 'act_res_con_final_synthesis').ok, true);
 
     assert.equal(state.volume12?.researchProgress?.consciousnessPct, 100);

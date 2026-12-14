@@ -23,6 +23,8 @@ import {
   VOLUME12_DAO_TRACE_RESIDUE_ITEM_ID,
   VOLUME12_DAO_TRACE_REWARD_SOURCES,
   VOLUME12_DAO_TRACE_SOURCE_MAP,
+  VOLUME12_LEGACY_H_DAO_COMPAT_SOURCES,
+  VOLUME12_LEGACY_H_DAO_COMPAT_MAP,
   VOLUME12_DARK_ALTAR_MAP_IDS,
   VOLUME12_LEGACY_RESEARCH_MIGRATION_RULES,
   VOLUME12_MAP_MIN_AUTHORITY,
@@ -550,7 +552,6 @@ function resolveVerifiedBatch4CCoreAndNetherworld(context: {
     nodes.has('node_v12_m21_consciousness_spectrum');
   const l2CrossVerifyOk =
     deepNodesOk &&
-    coreReturnVerified &&
     nodes.has('node_v12_m21_deep_vein_cross_verify');
   const layer2Completed = l2CrossVerifyOk;
 
@@ -639,12 +640,12 @@ function resolveVerifiedBatch4CCoreAndNetherworld(context: {
 
   const evidenceSummary =
     stage === 'returned_to_core'
-      ? '古地府 H01–H04 暗线全通且已归流高原核心脉图，正式纳入 P6→P7 主线证据链。'
+      ? '古地府 H01–H04 可选暗线已全通并归流核心脉图，已解锁幽冥归流戒、镇祖定岳印与研究加速收益。'
       : stage === 'h04_archive_decoded'
-        ? '已完成轮回源室破译与轮回镇魂帝镇压，可启动【轮回残账并入核心脉图】反哺主线。'
+        ? '已完成轮回源室破译与轮回镇魂帝镇压，可启动【轮回残账并入核心脉图】解锁归流专属奖励（不阻塞主线）。'
         : stage === 'unstarted'
-          ? '尚未涉足古地府 XII-H01~H04 暗线。'
-          : `古地府暗线推进中（已完成 ${completedStages.length}/5 阶段）。`;
+          ? '尚未涉足古地府 XII-H01~H04 可选暗线（不影响主线推进与 P7–P10 晋升）。'
+          : `古地府可选暗线推进中（已完成 ${completedStages.length}/5 阶段，不阻塞主线）。`;
 
   return {
     coreProgression: {
@@ -698,7 +699,7 @@ export function sanitizeV12DaoTraceOverflowRecords(
     if (typeof rec.sourceId !== 'string') continue;
     const sourceId = rec.sourceId.trim();
     if (!sourceId || seen.has(sourceId)) continue;
-    const spec = VOLUME12_DAO_TRACE_SOURCE_MAP[sourceId];
+    const spec = VOLUME12_DAO_TRACE_SOURCE_MAP[sourceId] ?? VOLUME12_LEGACY_H_DAO_COMPAT_MAP[sourceId];
     if (!spec) continue;
     if (!validRecordedSourceIds.has(sourceId)) continue;
     if (
@@ -1254,7 +1255,7 @@ export function resolveVerifiedV12AuthorityEvidence(
     const seenDao = new Set<string>();
     for (const srcId of input.daoTraceSourcesRecorded) {
       if (typeof srcId !== 'string' || seenDao.has(srcId)) continue;
-      const spec = VOLUME12_DAO_TRACE_SOURCE_MAP[srcId];
+      const spec = VOLUME12_DAO_TRACE_SOURCE_MAP[srcId] ?? VOLUME12_LEGACY_H_DAO_COMPAT_MAP[srcId];
       if (!spec) continue;
       if (!isV12WorldTriggerVerified(worldCtx, spec.triggerType, spec.triggerTargetId)) continue;
       seenDao.add(srcId);
@@ -1263,8 +1264,8 @@ export function resolveVerifiedV12AuthorityEvidence(
     }
   } else if (rawDao > 0) {
     // Genuine pre-3A1 legacy save without daoTraceSourcesRecorded array:
-    // conservatively credit only sources whose real world triggers exist in evidence.
-    for (const spec of VOLUME12_DAO_TRACE_REWARD_SOURCES) {
+    // conservatively credit only sources whose real world triggers exist in evidence (including legacy H compat).
+    for (const spec of [...VOLUME12_DAO_TRACE_REWARD_SOURCES, ...VOLUME12_LEGACY_H_DAO_COMPAT_SOURCES]) {
       if (!isV12WorldTriggerVerified(worldCtx, spec.triggerType, spec.triggerTargetId)) continue;
       verifiedDaoSourcesRecorded.push(spec.id);
       explainableDaoTotal += spec.amount;
@@ -1378,20 +1379,10 @@ export function resolveVerifiedV12AuthorityEvidence(
   const conPreDeepVerified = Math.min(normalizeV12ResearchPct(rawRp.consciousnessPct), Math.min(100, conBase));
   const priPreDeepVerified = Math.min(normalizeV12ResearchPct(rawRp.primordialPct), Math.min(100, priBase));
   const revPreDeepVerified = Math.min(normalizeV12ResearchPct(rawRp.revivalPct), Math.min(100, revBase));
-  const netherworldCoreReturnedOk =
-    nodes.includes('node_v12_h01_gate_survey') &&
-    nodes.includes('node_v12_h02_legion_roster') &&
-    nodes.includes('node_v12_h03_transport_pipeline') &&
-    nodes.includes('node_v12_h04_decode_revival_proof') &&
-    puzzles.includes('puz_v12_netherworld_archive_decode') &&
-    bosses.includes('v12_boss_netherworld_sovereign') &&
-    flags.includes('flag_v12_netherworld_evidence_verified') &&
-    nodes.includes('node_v12_h04_netherworld_core_conduit');
   const p7PrereqOk =
     p6PrereqOk &&
     nodes.includes('node_v12_m20_revival_circuit_study') &&
     nodes.includes('node_v12_m21_consciousness_spectrum') &&
-    netherworldCoreReturnedOk &&
     nodes.includes('node_v12_m21_deep_vein_cross_verify') &&
     flags.includes('flag_v12_ch6_core_complete') &&
     flags.includes('flag_v12_revival_research_done') &&
@@ -1399,6 +1390,12 @@ export function resolveVerifiedV12AuthorityEvidence(
     priPreDeepVerified >= 20 &&
     revPreDeepVerified >= 60 &&
     verifiedDaoTraceInsight >= 103;
+  const p8PrereqOk =
+    p7PrereqOk &&
+    nodes.includes('node_v12_m22_sage_assembly_altar') &&
+    verifiedAnlanState.altarProtectorCleared &&
+    verifiedSageMarks.length >= 6 &&
+    verifiedDaoTraceInsight >= 120;
 
   // Active Research Actions: NEVER trust mutable researchActionCounts; verify ONLY top-level material-consumption transactions
   const sanitizedTxs = sanitizeV12ResearchTransactions(input.researchTransactions);
@@ -1516,7 +1513,7 @@ export function resolveVerifiedV12AuthorityEvidence(
   const priDeepRuns = priDeepTxs.length;
   const explainablePri = Math.min(VOLUME12_RESEARCH_PCT_MAX, priAfterL2 + priDeepRuns * 5);
 
-  // Revival sequential action gain (Netherworld Seal -> Final Cut)
+  // Revival sequential action gain (Netherworld Seal -> Ancestor Ash Decode [P8] -> Final Cut)
   const hasSealSource =
     puzzles.includes('puz_v12_netherworld_archive_decode') ||
     bosses.includes('v12_boss_netherworld_sovereign') ||
@@ -1524,18 +1521,25 @@ export function resolveVerifiedV12AuthorityEvidence(
   const sealTxs = takeContiguousTxs('act_res_rev_seal_analysis', p5PrereqOk && hasSealSource);
   const sealRuns = sealTxs.length;
   const revAfterSeal = revBase + sealRuns * 10;
+  const ashTxs = takeContiguousTxs(
+    'act_res_rev_ancestor_ash_decode',
+    p8PrereqOk && revAfterSeal >= 60 && nodes.includes('node_v12_m20_revival_circuit_study')
+  );
+  const ashRuns = ashTxs.length;
+  const revAfterAsh = revAfterSeal + ashRuns * 5;
   const revFinalTxs = takeContiguousTxs(
     'act_res_rev_final_cut',
-    p7PrereqOk && revAfterSeal >= 85 && nodes.includes('node_v12_m20_revival_circuit_study')
+    p7PrereqOk && revAfterAsh >= 85 && nodes.includes('node_v12_m20_revival_circuit_study')
   );
   const revFinalRuns = revFinalTxs.length;
-  const explainableRev = Math.min(VOLUME12_RESEARCH_PCT_MAX, revAfterSeal + revFinalRuns * 5);
+  const explainableRev = Math.min(VOLUME12_RESEARCH_PCT_MAX, revAfterAsh + revFinalRuns * 5);
 
   const verifiedActionCounts: Record<string, number> = {};
   if (l1Runs > 0) verifiedActionCounts['act_res_pri_l1_analysis'] = l1Runs;
   if (l2Runs > 0) verifiedActionCounts['act_res_pri_l2_analysis'] = l2Runs;
   if (priDeepRuns > 0) verifiedActionCounts['act_res_pri_l2_deep_synthesis'] = priDeepRuns;
   if (sealRuns > 0) verifiedActionCounts['act_res_rev_seal_analysis'] = sealRuns;
+  if (ashRuns > 0) verifiedActionCounts['act_res_rev_ancestor_ash_decode'] = ashRuns;
   if (revFinalRuns > 0) verifiedActionCounts['act_res_rev_final_cut'] = revFinalRuns;
   if (conFinalRuns > 0) verifiedActionCounts['act_res_con_final_synthesis'] = conFinalRuns;
 
@@ -1544,6 +1548,7 @@ export function resolveVerifiedV12AuthorityEvidence(
     ...l2Txs,
     ...priDeepTxs,
     ...sealTxs,
+    ...ashTxs,
     ...revFinalTxs,
     ...conFinalTxs,
   ].sort((a, b) => a.timestamp - b.timestamp || a.actionId.localeCompare(b.actionId) || a.runIndex - b.runIndex);
@@ -1746,22 +1751,16 @@ export function evaluateV12AuthorityTierEvidence(
       break;
     }
     case 'P7': {
+      const l1Done =
+        nodes.includes('node_v12_m18_legion_orders_audit') &&
+        nodes.includes('node_v12_m18_perimeter_seal_telemetry') &&
+        nodes.includes('node_v12_m19_palaces_survey') &&
+        nodes.includes('node_v12_m19_palace_anomaly_array');
       const m20Done = nodes.includes('node_v12_m20_revival_circuit_study');
       const m21Done = nodes.includes('node_v12_m21_consciousness_spectrum');
       const ch6Done = flags.includes('flag_v12_ch6_core_complete') && flags.includes('flag_v12_revival_research_done');
-      const h01To04Done =
-        nodes.includes('node_v12_h01_gate_survey') &&
-        nodes.includes('node_v12_h02_legion_roster') &&
-        nodes.includes('node_v12_h03_transport_pipeline') &&
-        nodes.includes('node_v12_h04_decode_revival_proof') &&
-        input.solvedPuzzleIds.includes('puz_v12_netherworld_archive_decode') &&
-        bosses.includes('v12_boss_netherworld_sovereign') &&
-        flags.includes('flag_v12_netherworld_evidence_verified');
-      const h04Returned =
-        h01To04Done &&
-        nodes.includes('node_v12_h04_netherworld_core_conduit');
       const l2CrossVerified =
-        h04Returned &&
+        l1Done &&
         m20Done &&
         m21Done &&
         nodes.includes('node_v12_m21_deep_vein_cross_verify');
@@ -1774,18 +1773,11 @@ export function evaluateV12AuthorityTierEvidence(
         '需完成 XII-20 复活回路、XII-21 意识频谱测绘及第六篇全部主线。'
       );
       pushReq(
-        h04Returned,
-        '古地府 XII-H04 暗线全通并归流核心',
-        h04Returned ? '已归流' : h01To04Done ? '待归流并入核心' : '未完成',
-        '已归流',
-        '需先完成古地府 H01–H04 探查、破译档案谜题、击败轮回镇魂帝并完成【轮回残账并入核心脉图】。'
-      );
-      pushReq(
         l2CrossVerified,
         '核心深层双极互证闭环',
         l2CrossVerified ? '已互证' : '未互证',
         '已互证',
-        '需结合古地府归流实证完成 XII-21【回流与沉渊双极互证】。'
+        '需完成核心外围 L1、XII-20 复活回路、XII-21 意识频谱测绘并完成 XII-21【回流与沉渊双极互证】。'
       );
       pushReq(
         rp.consciousnessPct >= 75 && rp.primordialPct >= 20 && rp.revivalPct >= 60,
@@ -5158,7 +5150,11 @@ export function getRequiredV12AuthorityForOperation(
     }
     case 'research_action': {
       if (!targetId) return 'P10';
-      return VOLUME12_RESEARCH_ACTION_MIN_AUTHORITY[targetId] ?? 'P10';
+      return (
+        VOLUME12_RESEARCH_ACTION_MIN_AUTHORITY[targetId] ??
+        VOLUME12_RESEARCH_MATERIAL_ACTION_MAP[targetId]?.requiredAuthority ??
+        'P10'
+      );
     }
     case 'exploration_node': {
       if (!targetId) return 'P10';
@@ -5259,20 +5255,34 @@ export function checkV12OperationAuthority(
     };
   }
 
-  if (
-    domain === 'exploration_node' &&
-    (targetId === 'node_v12_m21_deep_vein_cross_verify' ||
-      targetId === 'node_v12_m21_severed_vein_topology')
-  ) {
+  if (domain === 'exploration_node' && targetId === 'node_v12_m21_deep_vein_cross_verify') {
     const overview = getV12CoreAndNetherworldOverview(state);
-    if (!overview.netherworld.coreReturnVerified) {
+    const completedNodes = state.exploration?.completedNodes ?? [];
+    const hasCoreL2Prereqs =
+      overview.coreProgression.layer1Completed &&
+      completedNodes.includes('node_v12_m20_revival_circuit_study') &&
+      completedNodes.includes('node_v12_m21_consciousness_spectrum');
+    if (!hasCoreL2Prereqs) {
       return {
         ok: false,
         domain,
         targetId,
         currentLevel: effectiveLevel,
         requiredLevel,
-        reason: '需先完成古地府 XII-H04 全链实证并归流核心（node_v12_h04_netherworld_core_conduit）。',
+        reason: '需先完成高原核心外围 L1、XII-20 复活回路与 XII-21 意识频谱测绘。',
+      };
+    }
+  }
+  if (domain === 'exploration_node' && targetId === 'node_v12_m21_severed_vein_topology') {
+    const overview = getV12CoreAndNetherworldOverview(state);
+    if (!overview.coreProgression.layer2Completed) {
+      return {
+        ok: false,
+        domain,
+        targetId,
+        currentLevel: effectiveLevel,
+        requiredLevel,
+        reason: '需先完成高原核心深层 L2 互证（node_v12_m21_deep_vein_cross_verify）。',
       };
     }
   }
@@ -7765,6 +7775,37 @@ export function syncVolume12Progress(
     }
     if (v12.completedChannels.fourPoles) {
       recordV12DaoTraceSource(state, 'dao_ch3_complete', { settledVia, now: effectiveNow });
+    }
+    // Stage XII-CONTENT-01: One-time idempotent backfill for newly added mainline boss revival sources on legacy saves
+    const defeatedBosses = state.defeatedBosses ?? [];
+    const recordedRes = v12.researchSourcesRecorded ?? [];
+    if (
+      defeatedBosses.includes('v12_boss_core_palace_emperor') &&
+      !recordedRes.includes('res_rev_boss_core_palace')
+    ) {
+      recordV12ResearchSourceInternal(state, 'res_rev_boss_core_palace', 'v12_boss_core_palace_emperor');
+    }
+    if (
+      defeatedBosses.includes('v12_boss_ancestor_01_gaoyang') &&
+      !(v12.researchSourcesRecorded ?? []).includes('res_rev_anc_first_revival')
+    ) {
+      recordV12ResearchSourceInternal(state, 'res_rev_anc_first_revival', 'v12_boss_ancestor_01_gaoyang');
+    }
+    // Stage XII-CONTENT-01: One-time idempotent backfill for the 7 redistributed mainline dao trace sources on legacy saves
+    const claimedQuests = state.quests ?? {};
+    const redistributedMainlineDaoBackfills: readonly [string, boolean][] = [
+      ['dao_quest_ch4_03', claimedQuests['q_v12_ch4_03_samsara_sea']?.status === 'claimed'],
+      ['dao_quest_ch5_01', claimedQuests['q_v12_ch5_01_infection_plain']?.status === 'claimed'],
+      ['dao_quest_ch5_02', claimedQuests['q_v12_ch5_02_ten_fiends_domain']?.status === 'claimed'],
+      ['dao_quest_ch6_01', claimedQuests['q_v12_ch6_01_bastion']?.status === 'claimed'],
+      ['dao_quest_ch6_02', claimedQuests['q_v12_ch6_02_stone_palaces']?.status === 'claimed'],
+      ['dao_node_m20_dissect', completedNodes.includes('node_v12_m20_coffin_reunion_dissection')],
+      ['dao_quest_ch6_05', claimedQuests['q_v12_ch6_05_severed_vein_survey']?.status === 'claimed'],
+    ];
+    for (const [daoSrcId, isEligible] of redistributedMainlineDaoBackfills) {
+      if (isEligible && !(v12.daoTraceSourcesRecorded ?? []).includes(daoSrcId)) {
+        recordV12DaoTraceSource(state, daoSrcId, { settledVia, now: effectiveNow });
+      }
     }
   }
   const solvedPuzzleIds = state.exploration?.puzzles

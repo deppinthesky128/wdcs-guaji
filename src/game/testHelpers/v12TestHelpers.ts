@@ -214,7 +214,14 @@ export function testPrepareV12AuthorityEvidenceUpTo(
     const existingVerified =
       resolveVerifiedV12AuthorityEvidence(extractV12AuthorityEvidenceFromState(state))
         .verifiedActionCounts[actionId] ?? 0;
+    const getTrackPct = () => {
+      const vr = resolveVerifiedV12AuthorityEvidence(extractV12AuthorityEvidenceFromState(state)).verifiedResearchProgress;
+      if (def.track === 'consciousness') return vr.consciousnessPct;
+      if (def.track === 'primordial') return vr.primordialPct;
+      return vr.revivalPct;
+    };
     for (let r = existingVerified; r < targetRuns; r += 1) {
+      if (getTrackPct() >= 100) break;
       for (const ci of def.costItems) {
         addItemToInventory(state, ci.itemId, ci.count);
       }
@@ -294,11 +301,12 @@ export function testPrepareV12AuthorityEvidenceUpTo(
     addNode('node_v12_m12_yefan_henren_and_diguan');
     addBoss('v12_boss_periphery_war_emperor');
     addNode('node_v12_m13_huang_solitary_projection');
+    addQuest('q_v12_ch4_03_samsara_sea');
     addQuest('q_v12_ch4_04_huang_projection');
     grantPlotFlag(state, 'flag_v12_ch4_periphery_complete');
     for (const sid of [
       'dao_node_m02',
-      'dao_node_h01',
+      'dao_quest_ch4_03',
       'dao_node_m10',
       'dao_quest_ch4_01',
       'dao_node_m11',
@@ -344,6 +352,8 @@ export function testPrepareV12AuthorityEvidenceUpTo(
     v12.anlanState.jidaoDefeated = true;
     v12.anlanState.darkMarkObtained = true;
     addNode('node_v12_m16_anlan_mist_record');
+    addQuest('q_v12_ch5_01_infection_plain');
+    addQuest('q_v12_ch5_02_ten_fiends_domain');
     addQuest('q_v12_ch5_03_anlan_severed_mt');
     addNode('node_v12_m17_unseal_core_gate');
     addQuest('q_v12_ch5_04_slumber_gate');
@@ -351,6 +361,8 @@ export function testPrepareV12AuthorityEvidenceUpTo(
       'dao_node_m16',
       'dao_node_m17',
       'dao_boss_anlan_p2',
+      'dao_quest_ch5_01',
+      'dao_quest_ch5_02',
       'dao_quest_ch5_03',
       'dao_quest_ch5_04',
     ]) {
@@ -366,13 +378,17 @@ export function testPrepareV12AuthorityEvidenceUpTo(
     addNode('node_v12_m19_palace_anomaly_array');
     grantPlotFlag(state, 'flag_v12_core_l1_anomaly_calibrated');
     addBoss('v12_boss_core_palace_emperor');
-    for (const sid of ['dao_node_m18', 'dao_node_m19', 'dao_boss_core_palace']) {
+    addQuest('q_v12_ch6_01_bastion');
+    addQuest('q_v12_ch6_02_stone_palaces');
+    for (const sid of ['dao_node_m18', 'dao_node_m19', 'dao_boss_core_palace', 'dao_quest_ch6_01', 'dao_quest_ch6_02']) {
       addDaoSrc(sid);
     }
     setMinDao(90);
   }
   if (targetOrder >= 7) {
     addNode('node_v12_m20_revival_circuit_study');
+    addNode('node_v12_m20_coffin_reunion_dissection');
+    grantPlotFlag(state, 'flag_v12_m20_coffin_dissected');
     addQuest('q_v12_ch6_03_slumber_court');
     addNode('node_v12_m21_consciousness_spectrum');
     addQuest('q_v12_ch6_04_consciousness_abyss');
@@ -468,14 +484,10 @@ export function testPrepareV12AuthorityEvidenceUpTo(
         v12.ancestorsTracker[anc0].suppressedCount
       );
     }
+    addQuest('q_v12_ch6_05_severed_vein_survey');
     for (const sid of [
-      'dao_node_h01',
-      'dao_node_h02',
-      'dao_node_h03',
-      'dao_node_h04',
-      'dao_puz_h04',
-      'dao_boss_netherworld',
-      'dao_quest_h04',
+      'dao_node_m20_dissect',
+      'dao_quest_ch6_05',
       'dao_boss_anc_01',
     ]) {
       addDaoSrc(sid);

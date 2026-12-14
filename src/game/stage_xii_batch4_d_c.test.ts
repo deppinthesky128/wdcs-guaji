@@ -154,7 +154,7 @@ describe('Stage XII-BATCH4-D-C｜五件关键装备、打造配方与戒指槽�
     const itemEntries = Object.values(VOLUME12_BATCH4_D_KEY_EQUIPMENT_ITEMS);
     assert.equal(itemEntries.length, 5);
     assert.equal(Object.keys(VOLUME12_ITEMS).length, 19);
-    assert.equal(VOLUME12_RECIPES.length, 6);
+    assert.equal(VOLUME12_RECIPES.length, 7);
     assert.equal(VOLUME12_BATCH4_D_KEY_EQUIPMENT_RECIPES.length, 5);
 
     const expectedItems: Array<{

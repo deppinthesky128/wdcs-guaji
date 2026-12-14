@@ -584,7 +584,7 @@ describe('Stage XII-BATCH3-3A2-R2: Active Research Transaction Proof & Anti-Forg
     // Corroborated natural research remains intact & never auto-fills 100%
     assert.equal(migratedSchema9.volume12?.researchProgress?.consciousnessPct, 85);
     assert.equal(migratedSchema9.volume12?.researchProgress?.primordialPct, 20);
-    assert.equal(migratedSchema9.volume12?.researchProgress?.revivalPct, 75);
+    assert.equal(migratedSchema9.volume12?.researchProgress?.revivalPct, 85);
     assert.ok((migratedSchema9.volume12?.researchProgress?.primordialPct ?? 0) < 100);
   });
 

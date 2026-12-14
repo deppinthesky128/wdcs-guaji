@@ -750,7 +750,7 @@ describe('Stage XII-BATCH4-C: Core Depth Progression & Ancient Netherworld XII-H
       VOLUME12_DAO_TRACE_REWARD_SOURCES.reduce((sum, s) => sum + s.amount, 0),
       150
     );
-    assert.equal(VOLUME12_RECIPES.length, 6);
+    assert.equal(VOLUME12_RECIPES.length, 7);
     assert.equal(VOLUME12_R29_MULTIPLIER_CEILINGS.M_GEAR_MAX, 12.5);
     assert.equal(VOLUME12_CORE_DEPTH_LAYERS.length, 3);
 
