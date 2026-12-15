@@ -1,0 +1,175 @@
+{
+  "reference": {
+    "sources": 19,
+    "copper": 44000000,
+    "mat_v12_burial_iron": 47,
+    "mat_v12_primordial_l1_fragment": 3,
+    "pill_v12_clear_origin_elixir": 4,
+    "relics": 3,
+    "prepFlags": 1,
+    "daoTrace": 0,
+    "research": 0
+  },
+  "actual": {
+    "sources": 19,
+    "copper": 44800000,
+    "mat_v12_burial_iron": 47,
+    "mat_v12_primordial_l1_fragment": 3,
+    "pill_v12_clear_origin_elixir": 4,
+    "relics": 3,
+    "prepFlags": [
+      "flag_v12_prep_tomb_coffin_ready"
+    ],
+    "daoTrace": 0,
+    "research": 0
+  },
+  "diff": {
+    "copper": 800000,
+    "iron": 0,
+    "L1": 0,
+    "pill": 0
+  },
+  "perSource": [
+    {
+      "id": "node_v12_m04_nameless_tomb_stele",
+      "kind": "node",
+      "copper": 900000,
+      "items": "mat_v12_burial_ironx2",
+      "flags": "flag_v12_m04_stele_rubbed"
+    },
+    {
+      "id": "node_v12_m04_emperor_bone_deposit",
+      "kind": "node",
+      "copper": 1100000,
+      "items": "mat_v12_burial_ironx2",
+      "flags": "flag_v12_m04_bones_identified"
+    },
+    {
+      "id": "node_v12_m04_ancient_war_scars",
+      "kind": "node",
+      "copper": 1300000,
+      "items": "",
+      "flags": "flag_v12_m04_emperor_life_restored"
+    },
+    {
+      "id": "node_v12_m04_untainted_remains",
+      "kind": "node",
+      "copper": 1600000,
+      "items": "mat_v12_burial_ironx3",
+      "flags": "flag_v12_hid_m04_untainted_done"
+    },
+    {
+      "id": "node_v12_m04_burial_soil_stratum",
+      "kind": "node",
+      "copper": 900000,
+      "items": "mat_v12_burial_ironx3",
+      "flags": ""
+    },
+    {
+      "id": "node_v12_m05_three_coffin_seal",
+      "kind": "node",
+      "copper": 2200000,
+      "items": "mat_v12_burial_ironx3",
+      "flags": "flag_v12_puz_m05_coffins_sealed"
+    },
+    {
+      "id": "node_v12_m05_coffin_eulogy",
+      "kind": "node",
+      "copper": 1100000,
+      "items": "mat_v12_burial_ironx2",
+      "flags": "flag_v12_m05_eulogy_decoded"
+    },
+    {
+      "id": "node_v12_m05_mausoleum_seal_log",
+      "kind": "node",
+      "copper": 1300000,
+      "items": "mat_v12_primordial_l1_fragmentx1",
+      "flags": "flag_v12_m05_seal_log_checked"
+    },
+    {
+      "id": "node_v12_m05_sealed_emperor_will",
+      "kind": "node",
+      "copper": 1700000,
+      "items": "mat_v12_burial_ironx3",
+      "flags": "flag_v12_hid_m05_will_done"
+    },
+    {
+      "id": "node_v12_m05_coffin_periphery",
+      "kind": "node",
+      "copper": 1000000,
+      "items": "mat_v12_burial_ironx3",
+      "flags": ""
+    },
+    {
+      "id": "node_v12_m06_revival_altar_hub",
+      "kind": "node",
+      "copper": 2000000,
+      "items": "mat_v12_burial_ironx3",
+      "flags": "flag_v12_m06_revival_hub_cut"
+    },
+    {
+      "id": "node_v12_m06_emperor_seal_ruins",
+      "kind": "node",
+      "copper": 1200000,
+      "items": "mat_v12_burial_ironx2",
+      "flags": "flag_v12_m06_seal_ruins_checked"
+    },
+    {
+      "id": "node_v12_m06_altar_power_outflow",
+      "kind": "node",
+      "copper": 1500000,
+      "items": "mat_v12_primordial_l1_fragmentx1",
+      "flags": "flag_v12_m06_outflow_traced"
+    },
+    {
+      "id": "node_v12_m06_empty_coffin_outside",
+      "kind": "node",
+      "copper": 1900000,
+      "items": "pill_v12_clear_origin_elixirx1",
+      "flags": "flag_v12_hid_m06_empty_coffin_done"
+    },
+    {
+      "id": "node_v12_m06_black_coffin_residue",
+      "kind": "node",
+      "copper": 1100000,
+      "items": "mat_v12_burial_ironx3",
+      "flags": ""
+    },
+    {
+      "id": "q_v12_side_m04_nameless_emperor",
+      "kind": "side_quest",
+      "copper": 3500000,
+      "items": "mat_v12_burial_ironx4",
+      "flags": ""
+    },
+    {
+      "id": "q_v12_side_m05_last_voice_in_coffin",
+      "kind": "side_quest",
+      "copper": 4000000,
+      "items": "mat_v12_burial_ironx4;mat_v12_primordial_l1_fragmentx1",
+      "flags": ""
+    },
+    {
+      "id": "q_v12_side_m06_beyond_black_coffin",
+      "kind": "side_quest",
+      "copper": 4500000,
+      "items": "pill_v12_clear_origin_elixirx1",
+      "flags": "flag_v12_prep_tomb_coffin_ready"
+    },
+    {
+      "id": "ach_v12_tomb_guardian",
+      "kind": "achievement",
+      "copper": 12000000,
+      "items": "mat_v12_burial_ironx10;pill_v12_clear_origin_elixirx2",
+      "flags": ""
+    }
+  ],
+  "frozenManifest": {
+    "manifestExtra": 13,
+    "manifestNonOldNodes": 45
+  },
+  "globalFrozenTargets": {
+    "sources": 58,
+    "copper": 165500000
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "environment": {
+    "node": "v22.23.4",
+    "npm": "10.9.9",
+    "git": "2.55.0.windows.3",
+    "typescript": "7.0.2",
+    "vite": "8.4.3",
+    "tsx": "4.23.16",
+    "esbuild": "0.25.12"
+  },
+  "commands": [
+    {
+      "name": "IMPL-0 public engine",
+      "cmd": "node --import tsx --test src/game/stage_xii_content_02_play.test.ts",
+      "tests": 6,
+      "pass": 6,
+      "fail": 0
+    },
+    {
+      "name": "IMPL-A soul river",
+      "cmd": "node --import tsx --test src/game/stage_xii_content_02_impl_a.test.ts",
+      "tests": 2,
+      "pass": 2,
+      "fail": 0
+    },
+    {
+      "name": "IMPL-B tomb",
+      "cmd": "node --import tsx --test src/game/stage_xii_content_02_impl_b.test.ts",
+      "tests": 9,
+      "pass": 9,
+      "fail": 0
+    },
+    {
+      "name": "VERIFY-01",
+      "cmd": "node --import tsx --test src/game/stage_xii_content_02_impl_b_verify.test.ts",
+      "tests": 6,
+      "pass": 6,
+      "fail": 0
+    },
+    {
+      "name": "XII all",
+      "cmd": "node --import tsx --test src/game/stage_xii_*.test.ts",
+      "tests": 364,
+      "pass": 364,
+      "fail": 0
+    },
+    {
+      "name": "XI-17 all",
+      "cmd": "node --import tsx --test src/game/stage_xi17*.test.ts",
+      "tests": 111,
+      "pass": 110,
+      "fail": 1,
+      "note": "same single V11 stat-scope failure in parent"
+    },
+    {
+      "name": "save-safety+six slots",
+      "cmd": "npm run test:save-safety",
+      "tests": 17,
+      "pass": 17,
+      "fail": 0
+    },
+    {
+      "name": "zero-H mainline",
+      "cmd": "node --import tsx --test src/game/stage_xii_content_01_impl.test.ts",
+      "tests": 9,
+      "pass": 9,
+      "fail": 0
+    },
+    {
+      "name": "Test 193 all-node",
+      "cmd": "node --import tsx --test --test-name-pattern \"Stage 15 Test 193\" src/game/engine.test.ts",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0
+    },
+    {
+      "name": "config audit",
+      "cmd": "node --import tsx tools/audit-xii-channels.mjs",
+      "exit": 0
+    },
+    {
+      "name": "lint",
+      "cmd": "npm run lint",
+      "exit": 0
+    },
+    {
+      "name": "build",
+      "cmd": "npm run build",
+      "exit": 0
+    },
+    {
+      "name": "full npm test (verify)",
+      "cmd": "npm test",
+      "tests": 405,
+      "pass": 377,
+      "fail": 28,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    {
+      "name": "full npm test (parent)",
+      "cmd": "npm test",
+      "tests": 405,
+      "pass": 376,
+      "fail": 29,
+      "skipped": 0,
+      "cancelled": 0,
+      "note": "extra failure is B33-PERF wall-clock flake"
+    },
+    {
+      "name": "git diff --check",
+      "cmd": "git diff --check HEAD",
+      "exit": 0
+    }
+  ],
+  "b34": {
+    "standaloneParentMs": [
+      229.8215,
+      235.5462,
+      249.6223
+    ],
+    "standaloneVerifyMs": [
+      246.6609,
+      246.6352,
+      230.5031
+    ],
+    "thresholdMs": 250,
+    "fullRunParentMs": 732.9485,
+    "fullRunVerifyMs": 330.1077
+  },
+  "xiiTestCountExplanation": {
+    "baseAfterImplA": 349,
+    "implBFile": 9,
+    "verifyFile": 6,
+    "currentGlobTotal": 364
+  },
+  "ui": {
+    "browserCheck": "DEFERRED_TO_CONTENT_02_FINAL",
+    "ssrCheck": "covered by IMPL-A/B tests"
+  }
+}
