@@ -87,6 +87,7 @@ import { EXTRA_RING_SLOTS, ITEMS, RARITY_META, SLOT_LABELS } from '../data/items
 import { MAPS } from '../data/maps';
 import { GATHERING_ACTIONS } from '../data/skills';
 import { formatCompactCn } from '../format';
+import { TITLE_CATALOG, V12_THREE_CHANNELS_TITLE_NAME } from '../data/titlesData';
 import {
   BossPhaseRuntimeState,
   CraftingRecipe,
@@ -3917,6 +3918,29 @@ export function grantUniqueV12Relic(state: GameState, sourceId: string, now: num
   return true;
 }
 
+/**
+ * Ensures the formal zero-attribute memorial title entitlement for the three-channel total collection.
+ * This is a pure entitlement backfill/idempotent sync: it never pays copper/items/achievement rewards again,
+ * never replaces an existing activeTitle, respects global read-only (bad ending) and Mod isolation, and
+ * requires both the authoritative rewarded total achievement record and all 9 verified claimed-relic records.
+ */
+export function syncV12CollectionTitle(state: GameState, now?: number): boolean {
+  const v = state.volume12;
+  const effectiveNow = now ?? getDeterministicStateNow(state);
+  if (!v?.enteredAt || !isValidNowTimestamp(effectiveNow) || !isModEnabled(state, 'perfect_zhetian')) return false;
+  if (!checkGlobalSaveWriteAccess(state, effectiveNow, '同步收藏称号权益').allowed) return false;
+  if (!v.xiiCollectionAchievements?.ach_v12_three_channels_origin?.rewarded) return false;
+  if (!Object.prototype.hasOwnProperty.call(TITLE_CATALOG, V12_THREE_CHANNELS_TITLE_NAME)) return false;
+  const { xiiRelics } = cloneChannelCollections(v);
+  if (!channelRelics.every(r => xiiRelics?.[r.itemId] && claimedRelicSource(state, r.sourceId))) return false;
+  const cb = state.combatBuild;
+  if (!cb) return false;
+  if (!Array.isArray(cb.unlockedTitles)) cb.unlockedTitles = [];
+  if (cb.unlockedTitles.includes(V12_THREE_CHANNELS_TITLE_NAME)) return false;
+  cb.unlockedTitles = [...cb.unlockedTitles, V12_THREE_CHANNELS_TITLE_NAME];
+  return true;
+}
+
 export function syncV12CollectionAchievements(state: GameState, now: number): string[] {
   const v = state.volume12;
   if (!v?.enteredAt || !v.xiiRelics || !isValidNowTimestamp(now) || !isModEnabled(state, 'perfect_zhetian') ||
@@ -3935,15 +3959,18 @@ export function syncV12CollectionAchievements(state: GameState, now: number): st
     (v.xiiCollectionAchievements ??= {})[id] = { unlockedAt: now, rewarded: true };
     paid.push(id);
   }
+  // Backfill/attach the formal title entitlement after any legal achievement payout (or for already-paid old saves).
+  syncV12CollectionTitle(state, now);
   return paid;
 }
 
 export function getV12CollectionTitle(state: GameState) {
   const v = state.volume12;
   if (!v?.xiiCollectionAchievements?.ach_v12_three_channels_origin?.rewarded) return undefined;
+  if (!state.combatBuild?.unlockedTitles?.includes(V12_THREE_CHANNELS_TITLE_NAME)) return undefined;
   const { xiiRelics } = cloneChannelCollections(v);
   return channelRelics.every(r => xiiRelics?.[r.itemId] && claimedRelicSource(state, r.sourceId))
-    ? '三道溯源者' : undefined;
+    ? V12_THREE_CHANNELS_TITLE_NAME : undefined;
 }
 
 export function cloneVolume12State(

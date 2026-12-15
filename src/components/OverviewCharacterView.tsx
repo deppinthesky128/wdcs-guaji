@@ -426,10 +426,10 @@ export const OverviewCharacterView: React.FC<OverviewCharacterViewProps> = ({
                   </div>
                   <p className="text-[11px] text-[#9A9386] leading-relaxed">{def.description}</p>
                   <div className="text-[11px] font-num text-[#E2C896] pt-1">
-                    佩戴属性：{formatTitleBonusText(def.equippedBonuses)}
+                    佩戴属性：{formatTitleBonusText(def.equippedBonuses) || '无（零属性纪念称号）'}
                   </div>
                   <div className="text-[11px] font-num text-[#7EC8A7]">
-                    额外属性 (1/4)：{formatTitleBonusText(passiveBonuses)}
+                    额外属性 (1/4)：{formatTitleBonusText(passiveBonuses) || '无（零属性纪念称号）'}
                   </div>
                 </div>
                 {onEquipTitle && (

@@ -18,6 +18,8 @@ export interface TitleStatBonus {
 }
 
 export interface TitleDefinition {
+  /** Optional canonical title id for entitlement-keyed titles (existing catalog titles stay keyed by display name). */
+  id?: string;
   name: string;
   tier: 'common' | 'rare' | 'epic' | 'legendary' | 'mythic';
   source: string;
@@ -27,6 +29,9 @@ export interface TitleDefinition {
 }
 
 export const TITLE_PASSIVE_RATIO = 0.25; // 额外属性 = 佩戴属性的 1/4
+/** Canonical id/name for the zero-attribute three-channel total-collection memorial title. */
+export const V12_THREE_CHANNELS_TITLE_ID = 'title_v12_three_channels_origin';
+export const V12_THREE_CHANNELS_TITLE_NAME = '三道溯源者';
 
 export const TITLE_CATALOG: Record<string, TitleDefinition> = {
   '北海踏浪·鲲鹏传人': {
@@ -245,6 +250,14 @@ export const TITLE_CATALOG: Record<string, TitleDefinition> = {
     source: '第九卷 · 界海补给兑换',
     description: '驾舟横渡残界星海，寻遍古纪元遗泽。',
     equippedBonuses: { atkPct: 0.14, defPct: 0.14, dodgeRate: 0.04 },
+  },
+  '三道溯源者': {
+    id: V12_THREE_CHANNELS_TITLE_ID,
+    name: '三道溯源者',
+    tier: 'legendary',
+    source: '第十二卷 · 三通道总收藏（集齐9件纪元遗物并完成总收藏结算）',
+    description: '遍历魂河、天帝葬坑与四极浮土，集齐九件纪元遗物，追溯三条古老通道的隐秘源流。零属性纪念称号。',
+    equippedBonuses: {},
   },
   '堤坝跨越先行者': {
     name: '堤坝跨越先行者',
