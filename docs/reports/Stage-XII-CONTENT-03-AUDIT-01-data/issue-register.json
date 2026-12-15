@@ -1,0 +1,167 @@
+{
+  "generatedAt": "2026-12-15",
+  "scope": "Stage XII-CONTENT-03-AUDIT-01 read-only audit of XII-10~XII-16 (periphery/buffer) + XII-17 gate",
+  "summary": {
+    "P0": 0,
+    "P1": 4,
+    "P2": 8,
+    "INFO": 2
+  },
+  "p0Statement": "No P0 (no permission bypass, no reward duplication, no save corruption, no bad-ending read-only failure, no mainline blocking).",
+  "issues": [
+    {
+      "id": "C3-AUDIT-P1-01",
+      "severity": "P1",
+      "area": "AUDIT-C 外围复生机制",
+      "title": "世界观宣称的“诡异生灵倒下后借灰雾重组复生”在 m10~m16 无任何实际执行实现；仅名称/描述文本",
+      "evidence": "map description m10 (volume12WorldData.ts:1142) & node m10 narrative; v12_elite_reviving_xianwang no phases (monster-mechanism-inventory.json); grep v12MechanismTag only in data/types/test fixture; revival-mechanism-audit.json",
+      "impact": "复生/重生玩法为设计缺口；不影响现有主线可完成性",
+      "repro": "查看 v12_elite_reviving_xianwang 定义：无 phases/v12MechanismTag；击败后仅常规 respawn 300s",
+      "suggestion": "GPT 设计后，在公共阶段引擎增加死亡触发复生或使用 lock+onEnterHealRatio，并给出冻结参数；不得改动十祖账本",
+      "blocking": false
+    },
+    {
+      "id": "C3-AUDIT-P1-02",
+      "severity": "P1",
+      "area": "AUDIT-D 十凶机制",
+      "title": "10 位十凶仅 1 位（天凤）有可执行 phases；其余 9 位只有描述文本 v12MechanismTag 未被任何生产代码读取",
+      "evidence": "monster-mechanism-inventory.json / ten-fiends-and-anlan-audit.json；bossPhaseEngine only consumes phases; grep v12MechanismTag 仅命中类型/数据/测试夹具",
+      "impact": "十凶试炼的“各自独立机制”尚未实现；十凶目前为纯数值 Boss + 1 个二段形态",
+      "repro": "MONSTERS.v12_boss_fiend_nine_nether.phases === undefined",
+      "suggestion": "CONTENT-03 设计并逐一定义 phases（或引擎扩展）；保持既有基础属性与身份设定",
+      "blocking": false
+    },
+    {
+      "id": "C3-AUDIT-P1-03",
+      "severity": "P1",
+      "area": "AUDIT-G 净蚀漏洞",
+      "title": "“免费静心净蚀 (-40)”仍存在：无消耗、无冷却、无权限/地图限制，可无限点击将侵蚀清零",
+      "evidence": "volume12System.ts:6485-6514 purifyV12CorruptionSafely; App.tsx:4482-4489; Volume12View.tsx:925-934; runtime probe: 85→45→5→0 inventoryUnchanged=true, no cooldown",
+      "impact": "在线侵蚀压力被完全消除（可无限点击），削弱净蚀丹药/抗蚀成长价值；非存档/权限类安全缺陷",
+      "repro": "进入第十二卷视图，点击“免费静心净蚀 (-40)”三次：侵蚀 85→45→5→0，背包与冷却均无变化",
+      "suggestion": "GPT 决定是否加冷却/次数/消耗或移除按钮；本阶段未修复",
+      "blocking": false
+    },
+    {
+      "id": "C3-AUDIT-P1-04",
+      "severity": "P1",
+      "area": "AUDIT-E L2资源",
+      "title": "L2 原初样本累计需求199（突破177+研究22），一次性供给仅2（XII-14节点）；其余均依赖 Boss 反复击杀（有效重生 60/90 分钟）",
+      "evidence": "l2-resource-supply-demand.csv; l2-resource-analysis-raw.json; getEffectiveRespawnSec: boss raw2400→3600s, raw3600→5400s",
+      "impact": "并非循环锁死（P3 安澜仙帝、P4 祭道安澜等可反复击杀），但 P9 祭道初成 30 L2 与 R29 后期 120 L2 形成显著时间门槛/重度刷取",
+      "repro": "合计 VOLUME12_R29_STAGE_BREAKTHROUGH_REQS 中 L2 需求=177，研究动作=22，供给中仅 m14 节点一次性 2",
+      "suggestion": "GPT 在 CONTENT-03 设计阶段评估是否给外围/缓冲新增一次性或稳定 L2 来源、或调整刷新时间（本阶段不改数值）",
+      "blocking": false
+    },
+    {
+      "id": "C3-AUDIT-P2-01",
+      "severity": "P2",
+      "area": "AUDIT-A 采集声明不一致",
+      "title": "三张地图 gatheringIds 声明的采集动作 reqMapId 指向别图，当前地图不可执行",
+      "evidence": "m11 declares gather_v12_grey_fog_wood(req xii_m10); m15 declares gather_v12_demon_core_hunt(req xii_m14); m14 declares gather_v12_spirit_herb(req xii_m12)",
+      "impact": "仅数据/提示不一致，非阻断",
+      "repro": "map.gatheringIds vs VOLUME12_GATHERING_ACTIONS[].reqMapId",
+      "suggestion": "设计阶段统一",
+      "blocking": false
+    },
+    {
+      "id": "C3-AUDIT-P2-02",
+      "severity": "P2",
+      "area": "AUDIT-A 内容密度",
+      "title": "XII-13 荒帝独战遗址完全无怪物；XII-10~16 每图仅 1 个主线观测节点；无支线/隐藏/机关/重复节点",
+      "evidence": "map-content-inventory.json counts; content-maturity-matrix.csv (0 A / 3 B / 2 C / 2 D)",
+      "impact": "成熟度不足，属 CONTENT-03 设计任务",
+      "repro": "VOLUME12_NODES filter mapId=xii_m13 → 1 node; MONSTERS filter mapId=xii_m13 → 0",
+      "suggestion": "按 GPT 设计补充",
+      "blocking": false
+    },
+    {
+      "id": "C3-AUDIT-P2-03",
+      "severity": "P2",
+      "area": "AUDIT-A 采集点缺失",
+      "title": "m13/m16 无采集点，m17 亦无 gathering；m11/m15 声明的采集不可用",
+      "evidence": "map-content-inventory.json gatheringActionsActuallyOnMap=[] for m13/m16",
+      "impact": "缓冲后段无常规素材/圣药补给（但商店/旧地图可补）",
+      "repro": "同上",
+      "suggestion": "设计阶段确认",
+      "blocking": false
+    },
+    {
+      "id": "C3-AUDIT-P2-04",
+      "severity": "P2",
+      "area": "AUDIT-A 剧情文本/任务文案",
+      "title": "任务对话为空（giverNpc npc_v12_plateau_envoy 无 dialogue 字段，任务无完成对话），主线文本为单句 description；主线故事与历史关系需 CONTENT-03 扩写",
+      "evidence": "quest-and-story-inventory.json (quests description only; NPC greeting one line)",
+      "impact": "叙事深度不足",
+      "repro": "查看 q_v12_ch4_01_grey_fog keys 无 dialogue",
+      "suggestion": "由 GPT 制定 CONTENT-03 剧情大纲",
+      "blocking": false
+    },
+    {
+      "id": "C3-AUDIT-P2-05",
+      "severity": "P2",
+      "area": "AUDIT-B/成就",
+      "title": "VDaoTrace 注释小计与逐条合计不一致（第四篇22 vs 23、第五篇40 vs 42等），实际合计仍为150",
+      "evidence": "volume12WorldData.ts comments lines 5681/5691 vs amounts; computed 20+23+42+31+34=150",
+      "impact": "仅注释陈旧，运行时正确",
+      "repro": "按 amount 求和=150",
+      "suggestion": "后续批次修正注释",
+      "blocking": false
+    },
+    {
+      "id": "C3-AUDIT-P2-06",
+      "severity": "P2",
+      "area": "AUDIT-D 安澜机制边界",
+      "title": "祭道·安澜仅有 2 个阶段（15%护盾/55%锁血+攻速)，v12MechanismTag 描述“不朽盾再生+裂界矛印记+不灭遗痕”未实现；“转作祭坛护法”仅以独立的 m22 Boss v12_boss_anlan_altar_protector 存在（该 Boss 亦无 phases）",
+      "evidence": "ten-fiends-and-anlan-audit.json anlan 与 altarRelation",
+      "impact": "安澜二阶段与后续再战的关系目前只是独立 Boss 与剧情旗标，无运行时联动",
+      "repro": "查看 v12_boss_anlan_jidao.phases(2) 与 v12_boss_anlan_altar_protector.phases(undefined)",
+      "suggestion": "GPT 设计统一“再战/护法”机制",
+      "blocking": false
+    },
+    {
+      "id": "C3-AUDIT-P2-07",
+      "severity": "P2",
+      "area": "AUDIT-D 机制验证缺口",
+      "title": "安澜二阶段/天凤二阶段虽具备 phases，但 CONTENT-02 专项未覆盖其战斗行为（仅覆盖三守关仙帝、四极相位等）",
+      "evidence": "search stage_xii_*.test.ts for v12_boss_fiend_heavenly_phoenix / v12_boss_anlan → only data existence/reward assertions in IMPL-C data tests",
+      "impact": "外围 Boss 阶段运行未经独立验收",
+      "repro": "grep tests",
+      "suggestion": "CONTENT-03 实施时纳入专项测试",
+      "blocking": false
+    },
+    {
+      "id": "C3-AUDIT-P2-08",
+      "severity": "P2",
+      "area": "AUDIT-A 说明性资源名称",
+      "title": "地图 specialResources 中多数名称（灰雾凝晶、万古战骨金、大祭纪年残碑、涅槃清灰露、异域帝道残片、原初转化样本、断界寂雷晶、安澜黑暗印记等）未在 ITEMS 注册，仅为说明性文本",
+      "evidence": "volume12WorldData.ts VOLUME12_MAPS.specialResources vs Object.keys(VOLUME12_ITEMS) (19 items)",
+      "impact": "玩家不能获得这些名称对应的物品；仅影响文本/掉落预期",
+      "repro": "对比 VOLUME12_ITEMS 与地图 specialResources",
+      "suggestion": "GPT 决定是否物化或修订文本",
+      "blocking": false
+    },
+    {
+      "id": "C3-AUDIT-INFO-01",
+      "severity": "INFO",
+      "area": "AUDIT-A 主线深化",
+      "title": "XII-10~16 无既有独立支线/机关/隐藏/重复；主线只有 7 条 ch4/ch5 主任务与 1 个观测节点/图；XII-17 有 q_v12_ch5_04 与节点 node_v12_m17_unseal_core_gate",
+      "evidence": "map-content-inventory.json",
+      "impact": "设计空白（非缺陷）",
+      "repro": "-",
+      "suggestion": "由 GPT 制定",
+      "blocking": false
+    },
+    {
+      "id": "C3-AUDIT-INFO-02",
+      "severity": "INFO",
+      "area": "AUDIT-D 安澜与十凶身份",
+      "title": "十凶名单完整（10/10）：九幽獓、打神石、天角蚁、鲲鹏、真龙、天凤、麒麟、雷帝、蛄、九叶剑草；序号 #01..#10 与 data 标题一致；未发现缺位或自造替代",
+      "evidence": "ten-fiends-and-anlan-audit.json tenFiends",
+      "impact": "无",
+      "repro": "-",
+      "suggestion": "保持",
+      "blocking": false
+    }
+  ]
+}

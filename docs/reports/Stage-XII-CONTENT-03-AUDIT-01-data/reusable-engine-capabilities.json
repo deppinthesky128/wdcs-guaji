@@ -1,0 +1,217 @@
+{
+  "generatedFrom": "static source audit of production systems (read-only)",
+  "capabilities": [
+    {
+      "id": "generic-multiphase-boss",
+      "name": "通用多阶段Boss引擎",
+      "files": [
+        "src/game/systems/bossPhaseEngine.ts",
+        "src/game/systems/combatSystem.ts"
+      ],
+      "entryPoints": [
+        "isMultiPhaseMonster",
+        "initBossPhaseRuntimeState",
+        "applyDamageWithPhaseLocks",
+        "advanceBossMechanics",
+        "tickBossPhaseTimers",
+        "simulateOfflineMultiPhaseBossEncounter"
+      ],
+      "features": [
+        "hpThresholdPct 阶段阈值",
+        "lockHpAtThreshold 锁血",
+        "shieldHpRatio 护盾",
+        "invulnerableSec 无敌窗",
+        "dmgReductionBonus 阶段减伤",
+        "atkMult/defMult/attackSpeedMult",
+        "onEnterHealRatio 阶段回血(=复苏类机制)",
+        "onEnterNarrative",
+        "playerOutputDebuff 周期输出压制(含 activeWhileShieldOnly/startImmediately)",
+        "periodicHeal 周期回血",
+        "skills 阶段技能"
+      ],
+      "limits": [
+        "此引擎仅对 xii_m10~m16 中定义了 phases 的 3 个 Boss（天凤、安澜仙帝、祭道安澜）生效",
+        "其余7位十凶仅有 v12MechanismTag 描述文本，无任何生产代码读取该字段",
+        "通道专属削弱 evaluateV12ChannelBossAttenuation 仅覆盖前三篇3位守关仙帝"
+      ],
+      "reuseConditions": "CONTENT-03 新增 Boss 只需在生产注册的 MonsterDefinition.phases 填写冻结阶段定义即可自动在线/离线生效；若要标签化机制（十凶风格）必须新增阶段或专用钩子，不能只写 v12MechanismTag"
+    },
+    {
+      "id": "periodic-heal",
+      "name": "周期回血机制",
+      "files": [
+        "src/game/systems/bossPhaseEngine.ts"
+      ],
+      "entryPoints": [
+        "advanceBossMechanics"
+      ],
+      "features": [
+        "periodicHeal.cycleSec / hpRatio",
+        "上限 monster.hp 截断",
+        "通道衰减 periodicHealMult（仅通道Boss）"
+      ],
+      "limits": [
+        "非通道Boss无削弱乘区"
+      ],
+      "reuseConditions": "可直接为 CONTENT-03 Boss 配 periodicHeal；如需削弱需扩展 attenuations（当前只覆盖3个通道Boss id）"
+    },
+    {
+      "id": "revival-by-phase-lock",
+      "name": "锁血+阶段回血式“复苏”",
+      "files": [
+        "src/game/systems/bossPhaseEngine.ts"
+      ],
+      "entryPoints": [
+        "applyDamageWithPhaseLocks"
+      ],
+      "features": [
+        "phase.hpThresholdPct<1 + lockHpAtThreshold=true → 强制锁血到阈值",
+        "同阶段 onEnterHealRatio ≤0.35 → 立即回复",
+        "channelTotals.revivals 计数（仅当 runtime.channelTotals 初始化）"
+      ],
+      "limits": [
+        "仅支持锁血后即时回血，不支持“死亡后强制复活到百分比并继续战斗”的独立语义（需 phases 阈值>0 且目标血量必须仍≥1）",
+        "无独立 revivalCount 上限字段；单次性依赖仅有一个回血阶段",
+        "channelTotals 仅在存在 periodicHeal 或 playerOutputDebuff 的阶段时初始化（bossPhaseEngine.ts:63）"
+      ],
+      "reuseConditions": "十凶/复制类外围复生可复用“1% 锁血+onEnterHealRatio”实现一次性重生；若要求“击杀后原地复活并保留阶段”，需新增少量引擎字段（GPT 设计决策）"
+    },
+    {
+      "id": "repeatable-node-cooldown",
+      "name": "可重复探索节点与独立冷却",
+      "files": [
+        "src/game/systems/explorationSystem.ts",
+        "src/game/data/soulRiverData.ts",
+        "src/game/data/tombCryptData.ts",
+        "src/game/data/fourPolesData.ts"
+      ],
+      "features": [
+        "node.repeatable + cooldownSec + repeatRewards",
+        "repeatableCooldowns 每节点独立",
+        "startTimedExploration + 离线结算上一次已启动探索"
+      ],
+      "limits": [
+        "xii_m10~m16 无任何 repeatable 节点（全部仅1个主线 timed_observation）"
+      ],
+      "reuseConditions": "可直接复用；数据驱动，不需改引擎"
+    },
+    {
+      "id": "multistage-puzzle-engine",
+      "name": "多阶段机关/谜题引擎",
+      "files": [
+        "src/game/systems/explorationSystem.ts",
+        "src/game/data/fourPolesData.ts",
+        "src/game/data/soulRiverData.ts",
+        "src/game/data/tombCryptData.ts"
+      ],
+      "features": [
+        "stages[] 顺序推进、错答反馈、重试",
+        "跨图拒绝、WDCS1 进度保存",
+        "唯一完成奖励，stage false 检查"
+      ],
+      "limits": [
+        "xii_m10~m16 无任何 puzzle；已有 6 个 puzzle 仅覆盖前三篇/古地府"
+      ],
+      "reuseConditions": "数据驱动；CONTENT-03 若设机关可直接注册"
+    },
+    {
+      "id": "hidden-event-dialogue",
+      "name": "隐藏事件/NPC 对话节点",
+      "files": [
+        "src/game/systems/explorationSystem.ts",
+        "src/game/data/soulRiverData.ts",
+        "src/game/data/tombCryptData.ts",
+        "src/game/data/fourPolesData.ts"
+      ],
+      "features": [
+        "category hidden + npc_dialogue + encounterReplies + requiredFlags",
+        "节点一次性 plotFlags"
+      ],
+      "limits": [
+        "xii_m10~m16 无 hidden 节点"
+      ],
+      "reuseConditions": "可直接复用"
+    },
+    {
+      "id": "quest-recognition",
+      "name": "先探后接/任务追认",
+      "files": [
+        "src/game/systems/questSystem.ts"
+      ],
+      "features": [
+        "syncQuestProgress 对已完成节点/击杀追认",
+        "acceptQuest 前置检测"
+      ],
+      "limits": [
+        "老节点无节点级任务门（历史兼容）"
+      ],
+      "reuseConditions": "可直接复用；建议新内容显式填前置"
+    },
+    {
+      "id": "unique-relic-and-collection",
+      "name": "唯一遗物与收藏成就",
+      "files": [
+        "src/game/systems/volume12System.ts",
+        "src/game/data/*Data.ts"
+      ],
+      "features": [
+        "xiiRelics 唯一账本、channelCollections、syncV12CollectionAchievements、零属性称号 syncV12CollectionTitle"
+      ],
+      "limits": [
+        "仅覆盖9件三通道遗物；外围无遗物/收藏定义"
+      ],
+      "reuseConditions": "可扩展 channelCollections 或新增独立收藏分组（GPT 设计决策）"
+    },
+    {
+      "id": "corruption-and-purification",
+      "name": "侵蚀/净蚀系统",
+      "files": [
+        "src/game/systems/volume12System.ts",
+        "src/components/Volume12View.tsx",
+        "src/App.tsx"
+      ],
+      "features": [
+        "settleV12CorruptionExposure（在线 0-100、离线封顶60）",
+        "getV12CorruptionResistance（被动+功法+印记+研究，封顶0.85）",
+        "evaluateV12CorruptionEnvMultiplier（L1封网/铭文/腰带/戒指乘区，封底0.55）",
+        "useV12PurificationPill（消耗品，40/65点，在线专属）",
+        "purifyV12CorruptionSafely（免费-40，无冷却无消耗）"
+      ],
+      "limits": [
+        "purifyV12CorruptionSafely 无冷却/消耗/权限限制 → 免费无限净蚀"
+      ],
+      "reuseConditions": "各图只需配置 v12CorruptionRatePerMin/v12CorruptionEnvMult 即生效；免费净蚀缺口需 GPT 决定是否收紧"
+    },
+    {
+      "id": "offline-settlement",
+      "name": "离线结算",
+      "files": [
+        "src/game/systems/offlineSystem.ts"
+      ],
+      "features": [
+        "calculateAndApplyOfflineProgress、simulateOfflineMultiPhaseBossEncounter、isV12OnlineOnlyEndgameTarget(仅 v12_boss_plateau_consciousness)",
+        "离线侵蚀封顶60",
+        "离线不自动消耗净蚀丹药"
+      ],
+      "limits": [
+        "前置 Boss/安澜二阶段等允许离线？需权限层 checkV12OperationAuthority 与 onlineOnly 名单判定"
+      ],
+      "reuseConditions": "新 Boss 若不进 ONLINE_ONLY 名单即可离线结算（沿用本卷规则）"
+    },
+    {
+      "id": "growth-authority-dao-research",
+      "name": "R29成长/道痕/研究权威账本",
+      "files": [
+        "src/game/data/volume12WorldData.ts",
+        "src/game/systems/volume12System.ts"
+      ],
+      "features": [
+        "VOLUME12_R29_STAGE_BREAKTHROUGH_REQS、VOLUME12_DAO_TRACE_REWARD_SOURCES(150)、VOLUME12_RESEARCH_NATURAL_SOURCES、VOLUME12_RESEARCH_MATERIAL_ACTIONS、resolveVerifiedV12AuthorityEvidence 防伪造"
+      ],
+      "limits": [
+        "道痕总和已封顶150；新增内容不得再发道痕/研究百分比否则破坏权威账本"
+      ],
+      "reuseConditions": "CONTENT-03 不得新增权威道痕或研究百分比来源"
+    }
+  ]
+}

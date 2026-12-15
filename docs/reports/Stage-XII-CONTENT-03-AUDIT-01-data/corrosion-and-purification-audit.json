@@ -1,0 +1,118 @@
+{
+  "generatedFrom": "production config + static source scan",
+  "constants": {
+    "V12_CORRUPTION_OFFLINE_CAP": 60,
+    "V12_CORRUPTION_BAD_ENDING_THRESHOLD": 100,
+    "V12_CORRUPTION_RESIST_CAP": 0.85,
+    "envMultFloor": 0.55
+  },
+  "formula": "rawDelta = (elapsedSec/60) * map.v12CorruptionRatePerMin * (1 - resist) * envMult; online clamp [0,100], offline clamp to <=60 (never crosses 100)",
+  "maps": [
+    {
+      "id": "xii_m10_grey_fog_border",
+      "code": "XII-10",
+      "name": "XII-10 灰雾边境",
+      "ratePerMin": 2.2,
+      "envMult": 1,
+      "minAuthority": "P2"
+    },
+    {
+      "id": "xii_m11_eternal_sacrifice_war_plain",
+      "code": "XII-11",
+      "name": "XII-11 万古祭战原",
+      "ratePerMin": 2.5,
+      "envMult": 1,
+      "minAuthority": "P2"
+    },
+    {
+      "id": "xii_m12_era_samsara_sea",
+      "code": "XII-12",
+      "name": "XII-12 纪元轮回海",
+      "ratePerMin": 2.9,
+      "envMult": 1,
+      "minAuthority": "P2"
+    },
+    {
+      "id": "xii_m13_huang_solitary_battle_ruins",
+      "code": "XII-13",
+      "name": "XII-13 荒帝独战遗址",
+      "ratePerMin": 3.2,
+      "envMult": 1,
+      "minAuthority": "P2"
+    },
+    {
+      "id": "xii_m14_ominous_infection_plain",
+      "code": "XII-14",
+      "name": "XII-14 不祥侵染原",
+      "ratePerMin": 3.6,
+      "envMult": 1,
+      "minAuthority": "P3"
+    },
+    {
+      "id": "xii_m15_ten_fiends_corruption_domain",
+      "code": "XII-15",
+      "name": "XII-15 十凶堕化域",
+      "ratePerMin": 4,
+      "envMult": 1,
+      "minAuthority": "P3"
+    },
+    {
+      "id": "xii_m16_jidao_severed_mountain",
+      "code": "XII-16",
+      "name": "XII-16 祭道断界山",
+      "ratePerMin": 4.5,
+      "envMult": 1,
+      "minAuthority": "P3"
+    },
+    {
+      "id": "xii_m17_ancestor_slumber_gate",
+      "code": "XII-17",
+      "name": "XII-17 始祖沉眠门庭",
+      "ratePerMin": 4.8,
+      "envMult": 1,
+      "minAuthority": "P4"
+    }
+  ],
+  "resistance": {
+    "passive": "R29 canonical stage passiveCorruptionResist (volume12System.getV12PassiveRealmResistance)",
+    "active": [
+      "tech_immortal_sutra/tech_v10_origin_stele_sutra +0.25",
+      "tech_eternal_immortality 或 flag_v12_sage_diguan_shihao_mark +0.25",
+      "tech_tahua_free_method 或 flag_v12_sage_huang_mark +0.20",
+      "primordialResearch.plateauConsciousnessStudied +0.05"
+    ],
+    "cap": 0.85
+  },
+  "envMultFactors": [
+    "L1封网 verified (m18/m19 4 nodes) x0.75",
+    "铭文 insc_cor_amber_seal on core/altar/h04 maps x0.82",
+    "腰带 eq_v12_t2_samsara_purify_belt x0.90",
+    "戒指 eq_v12_t2_nether_account_ring on netherworld/m20/m21 x0.92",
+    "floor 0.55"
+  ],
+  "purification": {
+    "pills": [
+      "pill_v12_clear_origin_elixir (-40, recipe P0: herb x2 + soul_sand x2; shop 5,000,000 copper)",
+      "pill_v12_pure_lotus_dew (-65, recipe P2: herb x3 + L1 x2; shop 800 spirit stones)",
+      "useV12PurificationPill: online only, refuses during offline settlement, writeGate respected"
+    ],
+    "freePurify": {
+      "function": "purifyV12CorruptionSafely(state, amount=40, now?) @ src/game/systems/volume12System.ts:6485",
+      "caller": "src/App.tsx:4484 onPurifyCorruption → purifyV12CorruptionSafely(d, 40)",
+      "uiButton": "src/components/Volume12View.tsx:933 \"免费静心净蚀 (-40)\" (enabled whenever not terminal read-only)",
+      "gateAudit": {
+        "requiresMod": true,
+        "requiresWriteAccess": true,
+        "consumesItem": false,
+        "cooldown": false,
+        "authority": false,
+        "mapRestriction": false,
+        "dailyCap": false
+      },
+      "verdict": "STILL_EXISTS — unlimited free -40 corruption reduction with no cost/cooldown/authority limit",
+      "repro": "In Volume12View (not terminal read-only), click 免费静心净蚀 repeatedly: each click calls purifyV12CorruptionSafely(state,40) → v12Corruption = max(0, cur-40), no inventory deduction, no cooldown."
+    }
+  },
+  "offline": "offline settlement uses settleV12CorruptionExposure with isOffline=true → capped at 60, cannot trigger bad ending; offline never auto-uses purification pills",
+  "badEndingProtection": "settleV12CorruptionExposure online when nextVal>=100 & no shatter_origin → commitV12OnlineCorruption100Lock; terminal read-only enforced via checkGlobalSaveWriteAccess; synthesize T? (bad-ending write protection verified in CONTENT-02 FINAL)"
+}

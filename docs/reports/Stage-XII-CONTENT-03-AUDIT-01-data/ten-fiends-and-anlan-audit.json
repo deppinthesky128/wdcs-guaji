@@ -1,0 +1,610 @@
+{
+  "tenFiendIdsRegistered": [
+    "v12_boss_fiend_nine_nether",
+    "v12_boss_fiend_god_stone",
+    "v12_boss_fiend_horned_ant",
+    "v12_boss_fiend_kunpeng",
+    "v12_boss_fiend_true_dragon",
+    "v12_boss_fiend_heavenly_phoenix",
+    "v12_boss_fiend_qilin",
+    "v12_boss_fiend_thunder_emperor",
+    "v12_boss_fiend_gu",
+    "v12_boss_fiend_nine_leaf_grass"
+  ],
+  "tenFiendSetSize": 10,
+  "tenFiends": [
+    {
+      "ordinal": 1,
+      "id": "v12_boss_fiend_nine_nether",
+      "name": "诡异·九幽獓",
+      "title": "堕化十凶 #01 · 血煞狂躁（仙帝巅峰 / 半步祭道）",
+      "mapId": "xii_m14_ominous_infection_plain",
+      "level": 335,
+      "hp": 3e+26,
+      "atk": 6.2e+24,
+      "def": 3.5e+24,
+      "attackSpeed": 1.32,
+      "ignoreDefRate": 0.57,
+      "ignoreDodgeRate": 0.54,
+      "critDmgReduction": 0.59,
+      "respawnSec": 2400,
+      "effectiveRespawnSec": 3600,
+      "mechanismTag": "杀戮叠层：每 8s 叠加血煞狂躁（高闪避与爆发打断可克制）",
+      "phases": [],
+      "mechanismExecuted": false,
+      "minAuthority": "P3",
+      "prereqBossId": null,
+      "requiredPlotFlags": [],
+      "onDefeatPlotFlags": [],
+      "drops": [
+        {
+          "itemId": "mat_v12_fiend_bone_shard",
+          "chance": 1,
+          "minQty": 4,
+          "maxQty": 6
+        }
+      ],
+      "questRefs": [
+        "q_v12_ch5_01_infection_plain"
+      ],
+      "daoSource": "dao_boss_fiend_01",
+      "isV12TenFiendFlagDefinedOnMonster": null
+    },
+    {
+      "ordinal": 2,
+      "id": "v12_boss_fiend_god_stone",
+      "name": "诡异·打神石",
+      "title": "堕化十凶 #02 · 陨石镇压（仙帝巅峰 / 半步祭道）",
+      "mapId": "xii_m14_ominous_infection_plain",
+      "level": 336,
+      "hp": 3.3e+26,
+      "atk": 6.5e+24,
+      "def": 4.1e+24,
+      "attackSpeed": 1.15,
+      "ignoreDefRate": 0.57,
+      "ignoreDodgeRate": 0.52,
+      "critDmgReduction": 0.6,
+      "respawnSec": 2400,
+      "effectiveRespawnSec": 3600,
+      "mechanismTag": "陨石镇压：每 12s 降下不祥陨石压制攻速",
+      "phases": [],
+      "mechanismExecuted": false,
+      "minAuthority": "P3",
+      "prereqBossId": null,
+      "requiredPlotFlags": [],
+      "onDefeatPlotFlags": [],
+      "drops": [
+        {
+          "itemId": "mat_v12_fiend_bone_shard",
+          "chance": 1,
+          "minQty": 4,
+          "maxQty": 7
+        }
+      ],
+      "questRefs": [
+        "q_v12_ch5_01_infection_plain"
+      ],
+      "daoSource": "dao_boss_fiend_02",
+      "isV12TenFiendFlagDefinedOnMonster": null
+    },
+    {
+      "ordinal": 3,
+      "id": "v12_boss_fiend_horned_ant",
+      "name": "诡异·天角蚁",
+      "title": "堕化十凶 #03 · 极力崩星（仙帝巅峰 / 半步祭道）",
+      "mapId": "xii_m15_ten_fiends_corruption_domain",
+      "level": 338,
+      "hp": 3.6e+26,
+      "atk": 7e+24,
+      "def": 4e+24,
+      "attackSpeed": 1.25,
+      "ignoreDefRate": 0.58,
+      "ignoreDodgeRate": 0.54,
+      "critDmgReduction": 0.6,
+      "respawnSec": 2400,
+      "effectiveRespawnSec": 3600,
+      "mechanismTag": "极力崩星：每第 4 击无视额外 15% 防御",
+      "phases": [],
+      "mechanismExecuted": false,
+      "minAuthority": "P3",
+      "prereqBossId": null,
+      "requiredPlotFlags": [],
+      "onDefeatPlotFlags": [],
+      "drops": [
+        {
+          "itemId": "mat_v12_fiend_bone_shard",
+          "chance": 1,
+          "minQty": 5,
+          "maxQty": 8
+        }
+      ],
+      "questRefs": [
+        "q_v12_ch5_02_ten_fiends_domain"
+      ],
+      "daoSource": "dao_boss_fiend_03",
+      "isV12TenFiendFlagDefinedOnMonster": null
+    },
+    {
+      "ordinal": 4,
+      "id": "v12_boss_fiend_kunpeng",
+      "name": "诡异·鲲鹏",
+      "title": "堕化十凶 #04 · 阴阳暗暴（仙帝巅峰 / 半步祭道）",
+      "mapId": "xii_m15_ten_fiends_corruption_domain",
+      "level": 339,
+      "hp": 4.2e+26,
+      "atk": 8e+24,
+      "def": 4.6e+24,
+      "attackSpeed": 1.38,
+      "ignoreDefRate": 0.58,
+      "ignoreDodgeRate": 0.56,
+      "critDmgReduction": 0.6,
+      "respawnSec": 2400,
+      "effectiveRespawnSec": 3600,
+      "mechanismTag": "阴阳暗暴：周期于阴守（反伤高闪）与阳伐（高破甲）间切换",
+      "phases": [],
+      "mechanismExecuted": false,
+      "minAuthority": "P3",
+      "prereqBossId": null,
+      "requiredPlotFlags": [],
+      "onDefeatPlotFlags": [],
+      "drops": [
+        {
+          "itemId": "mat_v12_fiend_bone_shard",
+          "chance": 1,
+          "minQty": 5,
+          "maxQty": 8
+        }
+      ],
+      "questRefs": [
+        "q_v12_ch5_02_ten_fiends_domain"
+      ],
+      "daoSource": "dao_boss_fiend_04",
+      "isV12TenFiendFlagDefinedOnMonster": null
+    },
+    {
+      "ordinal": 5,
+      "id": "v12_boss_fiend_true_dragon",
+      "name": "诡异·真龙",
+      "title": "堕化十凶 #05 · 腐朽龙威（仙帝巅峰 / 半步祭道）",
+      "mapId": "xii_m15_ten_fiends_corruption_domain",
+      "level": 340,
+      "hp": 4.8e+26,
+      "atk": 9e+24,
+      "def": 5.2e+24,
+      "attackSpeed": 1.3,
+      "ignoreDefRate": 0.59,
+      "ignoreDodgeRate": 0.56,
+      "critDmgReduction": 0.6,
+      "respawnSec": 2400,
+      "effectiveRespawnSec": 3600,
+      "mechanismTag": "腐朽龙威：附带龙血侵蚀（持续累加侵蚀值）",
+      "phases": [],
+      "mechanismExecuted": false,
+      "minAuthority": "P3",
+      "prereqBossId": null,
+      "requiredPlotFlags": [],
+      "onDefeatPlotFlags": [],
+      "drops": [
+        {
+          "itemId": "mat_v12_fiend_bone_shard",
+          "chance": 1,
+          "minQty": 6,
+          "maxQty": 9
+        }
+      ],
+      "questRefs": [
+        "q_v12_ch5_02_ten_fiends_domain"
+      ],
+      "daoSource": "dao_boss_fiend_05",
+      "isV12TenFiendFlagDefinedOnMonster": null
+    },
+    {
+      "ordinal": 6,
+      "id": "v12_boss_fiend_heavenly_phoenix",
+      "name": "诡异·天凤",
+      "title": "堕化十凶 #06 · 不祥涅槃（仙帝巅峰 / 半步祭道）",
+      "mapId": "xii_m15_ten_fiends_corruption_domain",
+      "level": 341,
+      "hp": 5.4e+26,
+      "atk": 9.8e+24,
+      "def": 5.6e+24,
+      "attackSpeed": 1.34,
+      "ignoreDefRate": 0.59,
+      "ignoreDodgeRate": 0.56,
+      "critDmgReduction": 0.6,
+      "respawnSec": 2400,
+      "effectiveRespawnSec": 3600,
+      "mechanismTag": "不祥涅槃：触发黑炎重生二段形态",
+      "phases": [
+        {
+          "phaseIndex": 1,
+          "name": "黑羽焚宙",
+          "hpThresholdPct": 1,
+          "atkMult": 1,
+          "defMult": 1
+        },
+        {
+          "phaseIndex": 2,
+          "name": "不祥涅槃·黑炎重生",
+          "hpThresholdPct": 0.35,
+          "lockHpAtThreshold": true,
+          "atkMult": 1.2,
+          "attackSpeedMult": 1.2,
+          "shieldHpRatio": 0.2,
+          "onEnterNarrative": "黑炎卷天而起，堕化天凤借不祥灰雾完成畸变涅槃！"
+        }
+      ],
+      "mechanismExecuted": true,
+      "minAuthority": "P3",
+      "prereqBossId": null,
+      "requiredPlotFlags": [],
+      "onDefeatPlotFlags": [],
+      "drops": [
+        {
+          "itemId": "mat_v12_fiend_bone_shard",
+          "chance": 1,
+          "minQty": 6,
+          "maxQty": 10
+        },
+        {
+          "itemId": "eq_v12_t2_fiends_guard_cloak",
+          "chance": 0.25,
+          "minQty": 1,
+          "maxQty": 1
+        }
+      ],
+      "questRefs": [
+        "q_v12_ch5_02_ten_fiends_domain"
+      ],
+      "daoSource": "dao_boss_fiend_06",
+      "isV12TenFiendFlagDefinedOnMonster": null
+    },
+    {
+      "ordinal": 7,
+      "id": "v12_boss_fiend_qilin",
+      "name": "诡异·麒麟",
+      "title": "堕化十凶 #07 · 祥瑞反转（仙帝巅峰 / 半步祭道）",
+      "mapId": "xii_m16_jidao_severed_mountain",
+      "level": 342,
+      "hp": 6.2e+26,
+      "atk": 1.12e+25,
+      "def": 6.4e+24,
+      "attackSpeed": 1.3,
+      "ignoreDefRate": 0.59,
+      "ignoreDodgeRate": 0.57,
+      "critDmgReduction": 0.6,
+      "respawnSec": 2400,
+      "effectiveRespawnSec": 3600,
+      "mechanismTag": "祥瑞反转：将正向赐福扭曲转化为护体黑盾",
+      "phases": [],
+      "mechanismExecuted": false,
+      "minAuthority": "P4",
+      "prereqBossId": null,
+      "requiredPlotFlags": [],
+      "onDefeatPlotFlags": [],
+      "drops": [
+        {
+          "itemId": "mat_v12_fiend_bone_shard",
+          "chance": 1,
+          "minQty": 7,
+          "maxQty": 10
+        }
+      ],
+      "questRefs": [
+        "q_v12_ch5_03_anlan_severed_mt"
+      ],
+      "daoSource": "dao_boss_fiend_07",
+      "isV12TenFiendFlagDefinedOnMonster": null
+    },
+    {
+      "ordinal": 8,
+      "id": "v12_boss_fiend_thunder_emperor",
+      "name": "诡异·雷帝",
+      "title": "堕化十凶 #08 · 寂灭黑雷（仙帝巅峰 / 半步祭道）",
+      "mapId": "xii_m16_jidao_severed_mountain",
+      "level": 343,
+      "hp": 6.8e+26,
+      "atk": 1.22e+25,
+      "def": 6.9e+24,
+      "attackSpeed": 1.4,
+      "ignoreDefRate": 0.6,
+      "ignoreDodgeRate": 0.58,
+      "critDmgReduction": 0.6,
+      "respawnSec": 2400,
+      "effectiveRespawnSec": 3600,
+      "mechanismTag": "寂灭黑雷：每 10s 降三道黑雷劫附麻痹",
+      "phases": [],
+      "mechanismExecuted": false,
+      "minAuthority": "P4",
+      "prereqBossId": null,
+      "requiredPlotFlags": [],
+      "onDefeatPlotFlags": [],
+      "drops": [
+        {
+          "itemId": "mat_v12_fiend_bone_shard",
+          "chance": 1,
+          "minQty": 7,
+          "maxQty": 10
+        }
+      ],
+      "questRefs": [
+        "q_v12_ch5_03_anlan_severed_mt"
+      ],
+      "daoSource": "dao_boss_fiend_08",
+      "isV12TenFiendFlagDefinedOnMonster": null
+    },
+    {
+      "ordinal": 9,
+      "id": "v12_boss_fiend_gu",
+      "name": "诡异·蛄",
+      "title": "堕化十凶 #09 · 错乱光阴（仙帝巅峰 / 半步祭道）",
+      "mapId": "xii_m16_jidao_severed_mountain",
+      "level": 344,
+      "hp": 7.4e+26,
+      "atk": 1.28e+25,
+      "def": 7.3e+24,
+      "attackSpeed": 1.38,
+      "ignoreDefRate": 0.6,
+      "ignoreDodgeRate": 0.58,
+      "critDmgReduction": 0.6,
+      "respawnSec": 2400,
+      "effectiveRespawnSec": 3600,
+      "mechanismTag": "错乱光阴：周期倒流部分伤势（《他化自在》可压制）",
+      "phases": [],
+      "mechanismExecuted": false,
+      "minAuthority": "P4",
+      "prereqBossId": null,
+      "requiredPlotFlags": [],
+      "onDefeatPlotFlags": [],
+      "drops": [
+        {
+          "itemId": "mat_v12_fiend_bone_shard",
+          "chance": 1,
+          "minQty": 8,
+          "maxQty": 12
+        }
+      ],
+      "questRefs": [
+        "q_v12_ch5_03_anlan_severed_mt"
+      ],
+      "daoSource": "dao_boss_fiend_09",
+      "isV12TenFiendFlagDefinedOnMonster": null
+    },
+    {
+      "ordinal": 10,
+      "id": "v12_boss_fiend_nine_leaf_grass",
+      "name": "诡异·九叶剑草",
+      "title": "堕化十凶 #10 · 斩道邪剑（仙帝巅峰 / 半步祭道）",
+      "mapId": "xii_m16_jidao_severed_mountain",
+      "level": 345,
+      "hp": 8e+26,
+      "atk": 1.35e+25,
+      "def": 7.8e+24,
+      "attackSpeed": 1.45,
+      "ignoreDefRate": 0.6,
+      "ignoreDodgeRate": 0.6,
+      "critDmgReduction": 0.6,
+      "respawnSec": 2400,
+      "effectiveRespawnSec": 3600,
+      "mechanismTag": "斩道邪剑：暴击削弱防御（《不灭经》可抵御道伤）",
+      "phases": [],
+      "mechanismExecuted": false,
+      "minAuthority": "P4",
+      "prereqBossId": null,
+      "requiredPlotFlags": [],
+      "onDefeatPlotFlags": [],
+      "drops": [
+        {
+          "itemId": "mat_v12_fiend_bone_shard",
+          "chance": 1,
+          "minQty": 8,
+          "maxQty": 12
+        },
+        {
+          "itemId": "eq_v12_t2_ten_fiends_halberd",
+          "chance": 0.3,
+          "minQty": 1,
+          "maxQty": 1
+        }
+      ],
+      "questRefs": [
+        "q_v12_ch5_03_anlan_severed_mt"
+      ],
+      "daoSource": "dao_boss_fiend_10",
+      "isV12TenFiendFlagDefinedOnMonster": null
+    }
+  ],
+  "anlan": {
+    "v12_boss_anlan_xiandi": {
+      "name": "仙帝·安澜",
+      "title": "独立特殊首领一阶段 · 异域帝道（仙帝巅峰）",
+      "mapId": "xii_m16_jidao_severed_mountain",
+      "level": 346,
+      "hp": 9.5e+26,
+      "atk": 1.45e+25,
+      "def": 8.2e+24,
+      "attackSpeed": 1.38,
+      "respawnSec": 2400,
+      "effectiveRespawnSec": 3600,
+      "bossCategory": "xiandi",
+      "bossRealmLabel": "仙帝巅峰（独立一阶段）",
+      "mechanismTag": "赤锋矛与不朽盾态势切换；战败后主动投身原初灰雾！",
+      "phases": [
+        {
+          "phaseIndex": 1,
+          "name": "不朽盾守态势",
+          "hpThresholdPct": 1,
+          "dmgReductionBonus": 0.35
+        },
+        {
+          "phaseIndex": 2,
+          "name": "赤锋矛绝伐",
+          "hpThresholdPct": 0.5,
+          "lockHpAtThreshold": true,
+          "atkMult": 1.25,
+          "onEnterNarrative": "“赤锋矛，不朽盾，斩尽仙王灭九天！”安澜切换矛伐强攻！"
+        }
+      ],
+      "mechanismExecuted": true,
+      "prereqBossId": null,
+      "requiredPlotFlags": [],
+      "requiredPlotFlagLabels": {},
+      "onDefeatPlotFlags": [
+        "flag_v12_anlan_p1_defeated",
+        "flag_v12_anlan_entered_mist"
+      ],
+      "drops": [
+        {
+          "itemId": "mat_v12_primordial_l2_sample",
+          "chance": 1,
+          "minQty": 1,
+          "maxQty": 2
+        }
+      ],
+      "minAuthority": "P3",
+      "description": "保留昔年绝世风采的异域仙帝·安澜。一旦落败，将不甘投身高原灰雾。",
+      "daoSource": "dao_boss_anlan_p1",
+      "researchSource": null,
+      "questRefs": [
+        "q_v12_ch5_03_anlan_severed_mt"
+      ]
+    },
+    "v12_boss_anlan_jidao": {
+      "name": "祭道·安澜",
+      "title": "独立特殊首领二阶段 · 原初转化（祭道初期）",
+      "mapId": "xii_m16_jidao_severed_mountain",
+      "level": 348,
+      "hp": 2.1e+27,
+      "atk": 2.85e+25,
+      "def": 1.6e+25,
+      "attackSpeed": 1.45,
+      "respawnSec": 2400,
+      "effectiveRespawnSec": 3600,
+      "bossCategory": "jidao",
+      "bossRealmLabel": "祭道初期（原初转化）",
+      "mechanismTag": "原初不朽盾再生 + 原初裂界矛印记 + 不灭遗痕（转作祭坛护法）",
+      "phases": [
+        {
+          "phaseIndex": 1,
+          "name": "原初不朽再生盾",
+          "hpThresholdPct": 1,
+          "shieldHpRatio": 0.15,
+          "onEnterNarrative": "灰雾灌入安澜神魂，原初不朽盾吸纳骨灰雾气成型！"
+        },
+        {
+          "phaseIndex": 2,
+          "name": "原初裂界矛·祭道之威",
+          "hpThresholdPct": 0.55,
+          "lockHpAtThreshold": true,
+          "atkMult": 1.3,
+          "onEnterNarrative": "祭道·安澜引爆黑暗印记：“高原不灭，我便不灭！”"
+        }
+      ],
+      "mechanismExecuted": true,
+      "prereqBossId": "v12_boss_anlan_xiandi",
+      "requiredPlotFlags": [
+        "flag_v12_anlan_p1_defeated"
+      ],
+      "requiredPlotFlagLabels": {
+        "flag_v12_anlan_p1_defeated": "需先击败一阶段【仙帝·安澜】触发其投身高原灰雾"
+      },
+      "onDefeatPlotFlags": [
+        "flag_v12_jidao_anlan_defeated",
+        "flag_v12_anlan_dark_mark"
+      ],
+      "drops": [
+        {
+          "itemId": "mat_v12_primordial_l2_sample",
+          "chance": 1,
+          "minQty": 2,
+          "maxQty": 4
+        }
+      ],
+      "minAuthority": "P4",
+      "description": "自愿献祭承接原初物质后蜕变的祭道·安澜；战败化作黑暗印记，于最终祭坛护法再战。",
+      "daoSource": "dao_boss_anlan_p2",
+      "researchSource": "res_pri_anlan_jidao",
+      "questRefs": [
+        "q_v12_ch5_03_anlan_severed_mt"
+      ]
+    },
+    "v12_boss_anlan_altar_protector": {
+      "name": "祭道·安澜（祭坛护法）",
+      "title": "第七篇·万祖祭坛护法再战",
+      "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+      "level": 350,
+      "hp": 2.1e+27,
+      "atk": 2.85e+25,
+      "def": 1.6e+25,
+      "attackSpeed": 1.48,
+      "respawnSec": 2400,
+      "effectiveRespawnSec": 3600,
+      "bossCategory": "jidao",
+      "bossRealmLabel": "祭道境·祭坛护法",
+      "mechanismTag": "于黑暗祭坛外围再临围攻，须至终局破源方真正消逝",
+      "phases": [],
+      "mechanismExecuted": false,
+      "prereqBossId": null,
+      "requiredPlotFlags": [],
+      "requiredPlotFlagLabels": {},
+      "onDefeatPlotFlags": [
+        "flag_v12_altar_anlan_cleared"
+      ],
+      "drops": [
+        {
+          "itemId": "mat_v12_primordial_l2_sample",
+          "chance": 1,
+          "minQty": 3,
+          "maxQty": 5
+        }
+      ],
+      "minAuthority": "P7",
+      "description": "借黑暗印记于十二章万祖祭坛外围复苏的祭坛护法。",
+      "daoSource": "dao_boss_anlan_altar",
+      "researchSource": null,
+      "questRefs": [
+        "q_v12_ch7_01_altar_periphery"
+      ]
+    }
+  },
+  "altarRelation": {
+    "m22MapId": "xii_m22_myriad_ancestor_altar_periphery",
+    "m22MinAuthority": "P7",
+    "altarProtectorId": "v12_boss_anlan_altar_protector",
+    "altarProtectorRespawnSec": 2400,
+    "altarProtectorMechanismTag": "于黑暗祭坛外围再临围攻，须至终局破源方真正消逝",
+    "altarProtectorPhases": [],
+    "altarProtectorNoPhaseDefined": true,
+    "relatedFlags": {
+      "xiandi": [
+        "flag_v12_anlan_p1_defeated",
+        "flag_v12_anlan_entered_mist"
+      ],
+      "jidao": [
+        "flag_v12_jidao_anlan_defeated",
+        "flag_v12_anlan_dark_mark"
+      ],
+      "altar": [
+        "flag_v12_altar_anlan_cleared"
+      ]
+    },
+    "verifiedAnlanStateFn": "resolveVerifiedV12AnlanState (volume12WorldData.ts:770) requires flags or defeatedBosses evidence for P1/P2/altar",
+    "note": "XII-22 altar protector is a separate boss entry (v12_boss_anlan_altar_protector) reusing the 安澜 motif; there is no runtime link from m16 anlan_jidao to the m22 protector beyond narrative/flags."
+  },
+  "completionFlags": {
+    "tenFiendsAllCleared": {
+      "flag": "flag_v12_ten_fiends_all_cleared",
+      "grantSite": "volume12System.recordV12CombatVictory (all 10 in tenFiendsDefeated)",
+      "alsoQuestReward": "q_v12_ch5_03_anlan_severed_mt rewards.plotFlags"
+    },
+    "jidaoAnlanDefeated": {
+      "flag": "flag_v12_jidao_anlan_defeated",
+      "grantSite": "v12_boss_anlan_jidao.onDefeatPlotFlags + recordV12CombatVictory branch"
+    },
+    "ch5BufferComplete": {
+      "flag": "flag_v12_ch5_buffer_complete",
+      "grantSite": "q_v12_ch5_04_slumber_gate rewards.plotFlags (map xii_m17)"
+    },
+    "achievement": "ach_v12_ten_fiends_and_anlan (VOLUME12_ACHIEVEMENTS)"
+  }
+}

@@ -1,0 +1,307 @@
+{
+  "item": {
+    "id": "mat_v12_primordial_l2_sample",
+    "name": "高浓度原初物质样本（L2）",
+    "description": "须隔绝封印采集的高浓度原初物质（L2），不可当普通矿材滥采，仅作破源关键研究之用。",
+    "sourceHint": "缓冲地带/高原核心研究节点与安澜/十凶战"
+  },
+  "breakthroughDemandTotal": 177,
+  "breakthrough": [
+    {
+      "key": "r29_half_jidao_4",
+      "label": "半步祭道四重",
+      "l2": 2,
+      "minAuthority": "P4",
+      "conditions": {
+        "targetKey": "r29_half_jidao_4",
+        "targetLabel": "半步祭道四重",
+        "cultivationXp": 500000000000000000,
+        "requiredItems": [
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "count": 2
+          }
+        ],
+        "minDaoTraceInsight": 55,
+        "minTenFiendsDefeated": 6,
+        "requireAnlanXiandiDefeated": true
+      }
+    },
+    {
+      "key": "r29_half_jidao_5",
+      "label": "半步祭道五重",
+      "l2": 4,
+      "minAuthority": "P4",
+      "conditions": {
+        "targetKey": "r29_half_jidao_5",
+        "targetLabel": "半步祭道五重",
+        "cultivationXp": 1000000000000000000,
+        "requiredItems": [
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "count": 4
+          }
+        ],
+        "minDaoTraceInsight": 68,
+        "minTenFiendsDefeated": 8
+      }
+    },
+    {
+      "key": "r29_half_jidao_6",
+      "label": "半步祭道六重",
+      "l2": 6,
+      "minAuthority": "P5",
+      "conditions": {
+        "targetKey": "r29_half_jidao_6",
+        "targetLabel": "半步祭道六重",
+        "cultivationXp": 2500000000000000000,
+        "requiredItems": [
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "count": 6
+          }
+        ],
+        "minDaoTraceInsight": 80,
+        "minTenFiendsDefeated": 10,
+        "requireAnlanJidaoDefeated": true,
+        "requiredUnlockedMapId": "xii_m18_myriad_emperor_bastion"
+      }
+    },
+    {
+      "key": "r29_half_jidao_7",
+      "label": "半步祭道七重",
+      "l2": 10,
+      "minAuthority": "P6",
+      "conditions": {
+        "targetKey": "r29_half_jidao_7",
+        "targetLabel": "半步祭道七重",
+        "cultivationXp": 5000000000000000000,
+        "requiredItems": [
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "count": 10
+          }
+        ],
+        "minDaoTraceInsight": 92,
+        "minSageMarks": 2,
+        "requiredUnlockedMapId": "xii_m20_ancestor_slumber_court"
+      }
+    },
+    {
+      "key": "r29_half_jidao_8",
+      "label": "半步祭道八重",
+      "l2": 15,
+      "minAuthority": "P7",
+      "conditions": {
+        "targetKey": "r29_half_jidao_8",
+        "targetLabel": "半步祭道八重",
+        "cultivationXp": 10000000000000000000,
+        "requiredItems": [
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "count": 15
+          }
+        ],
+        "minDaoTraceInsight": 105,
+        "minSageMarks": 4,
+        "requiredUnlockedMapId": "xii_m22_myriad_ancestor_altar_periphery"
+      }
+    },
+    {
+      "key": "r29_half_jidao_9",
+      "label": "半步祭道九重",
+      "l2": 20,
+      "minAuthority": "P8",
+      "conditions": {
+        "targetKey": "r29_half_jidao_9",
+        "targetLabel": "半步祭道九重",
+        "cultivationXp": 25000000000000000000,
+        "requiredItems": [
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "count": 20
+          }
+        ],
+        "minDaoTraceInsight": 120,
+        "requireAltarProtectorCleared": true,
+        "requiredUnlockedMapId": "xii_m23_ten_ancestor_oblivion_hall"
+      }
+    },
+    {
+      "key": "r29_jidao_initial",
+      "label": "祭道初成",
+      "l2": 30,
+      "minAuthority": "P9",
+      "conditions": {
+        "targetKey": "r29_jidao_initial",
+        "targetLabel": "祭道初成",
+        "cultivationXp": 60000000000000000000,
+        "requiredItems": [
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "count": 30
+          }
+        ],
+        "minDaoTraceInsight": 130,
+        "minSuppressedAncestors": 1,
+        "minAllResearchPct": 75
+      }
+    },
+    {
+      "key": "r29_jidao_steady",
+      "label": "祭道稳固",
+      "l2": 40,
+      "minAuthority": "P9",
+      "conditions": {
+        "targetKey": "r29_jidao_steady",
+        "targetLabel": "祭道稳固",
+        "cultivationXp": 150000000000000000000,
+        "requiredItems": [
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "count": 40
+          }
+        ],
+        "minDaoTraceInsight": 140,
+        "minSuppressedAncestors": 5,
+        "minAllResearchPct": 85
+      }
+    },
+    {
+      "key": "r29_jidao_deep",
+      "label": "祭道深耕",
+      "l2": 50,
+      "minAuthority": "P10",
+      "conditions": {
+        "targetKey": "r29_jidao_deep",
+        "targetLabel": "祭道深耕",
+        "cultivationXp": 350000000000000000000,
+        "requiredItems": [
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "count": 50
+          }
+        ],
+        "minDaoTraceInsight": 150,
+        "minSuppressedAncestors": 10,
+        "minSageMarks": 6,
+        "minAllResearchPct": 90
+      }
+    }
+  ],
+  "researchDemandTotal": 22,
+  "research": [
+    {
+      "id": "act_res_pri_l2_analysis",
+      "track": "primordial",
+      "label": "析解 L2 原初样本",
+      "perRun": 2,
+      "maxRuns": 5,
+      "total": 10,
+      "minPct": 30,
+      "minAuthority": "P3"
+    },
+    {
+      "id": "act_res_pri_l2_deep_synthesis",
+      "track": "primordial",
+      "label": "终局前原初本质总成",
+      "perRun": 4,
+      "maxRuns": 2,
+      "total": 8,
+      "minPct": 85,
+      "minAuthority": "P7"
+    },
+    {
+      "id": "act_res_rev_final_cut",
+      "track": "revival",
+      "label": "推演终局断供斩链",
+      "perRun": 2,
+      "maxRuns": 1,
+      "total": 2,
+      "minPct": 85,
+      "minAuthority": "P7"
+    },
+    {
+      "id": "act_res_con_final_synthesis",
+      "track": "consciousness",
+      "label": "推演意识阻断协议",
+      "perRun": 2,
+      "maxRuns": 1,
+      "total": 2,
+      "minPct": 85,
+      "minAuthority": "P7"
+    }
+  ],
+  "totalDemand": 199,
+  "supply": [
+    {
+      "id": "node_v12_m14_isolation_sampling",
+      "kind": "one_time_node",
+      "mapId": "xii_m14_ominous_infection_plain",
+      "minAuthority": "P3",
+      "qty": 2,
+      "respawnSec": null
+    },
+    {
+      "id": "v12_mob_altar_zealot_emperor",
+      "kind": "elite_kill_drop",
+      "name": "祭坛狂信诡帝",
+      "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+      "minAuthority": "P7",
+      "chance": 0.4,
+      "minQty": 1,
+      "maxQty": 1,
+      "respawnSec": null,
+      "effectiveRespawnSec": 0
+    },
+    {
+      "id": "v12_boss_anlan_xiandi",
+      "kind": "boss_kill_drop",
+      "name": "仙帝·安澜",
+      "mapId": "xii_m16_jidao_severed_mountain",
+      "minAuthority": "P3",
+      "chance": 1,
+      "minQty": 1,
+      "maxQty": 2,
+      "respawnSec": 2400,
+      "effectiveRespawnSec": 3600
+    },
+    {
+      "id": "v12_boss_anlan_jidao",
+      "kind": "boss_kill_drop",
+      "name": "祭道·安澜",
+      "mapId": "xii_m16_jidao_severed_mountain",
+      "minAuthority": "P4",
+      "chance": 1,
+      "minQty": 2,
+      "maxQty": 4,
+      "respawnSec": 2400,
+      "effectiveRespawnSec": 3600
+    },
+    {
+      "id": "v12_boss_anlan_altar_protector",
+      "kind": "boss_kill_drop",
+      "name": "祭道·安澜（祭坛护法）",
+      "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+      "minAuthority": "P7",
+      "chance": 1,
+      "minQty": 3,
+      "maxQty": 5,
+      "respawnSec": 2400,
+      "effectiveRespawnSec": 3600
+    },
+    {
+      "id": "v12_boss_plateau_consciousness",
+      "kind": "boss_kill_drop",
+      "name": "高原意识（原初终极祭坛）",
+      "mapId": "xii_m24_primordial_ultimate_altar",
+      "minAuthority": "P10",
+      "chance": 1,
+      "minQty": 5,
+      "maxQty": 8,
+      "respawnSec": 3600,
+      "effectiveRespawnSec": 5400
+    }
+  ],
+  "totalOneTimeSupply": 2
+}

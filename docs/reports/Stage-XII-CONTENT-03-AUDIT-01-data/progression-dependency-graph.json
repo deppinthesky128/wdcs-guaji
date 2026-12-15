@@ -1,0 +1,1362 @@
+{
+  "generatedFrom": "production registry (authority specs, R29 breakthrough reqs, quest/map unlock, bosses, research)",
+  "nodes": [
+    {
+      "id": "P0",
+      "type": "authority",
+      "label": "P0"
+    },
+    {
+      "id": "P1",
+      "type": "authority",
+      "label": "P1"
+    },
+    {
+      "id": "P2",
+      "type": "authority",
+      "label": "P2"
+    },
+    {
+      "id": "P3",
+      "type": "authority",
+      "label": "P3"
+    },
+    {
+      "id": "P4",
+      "type": "authority",
+      "label": "P4"
+    },
+    {
+      "id": "P5",
+      "type": "authority",
+      "label": "P5"
+    },
+    {
+      "id": "P6",
+      "type": "authority",
+      "label": "P6"
+    },
+    {
+      "id": "P7",
+      "type": "authority",
+      "label": "P7"
+    },
+    {
+      "id": "P8",
+      "type": "authority",
+      "label": "P8"
+    },
+    {
+      "id": "P9",
+      "type": "authority",
+      "label": "P9"
+    },
+    {
+      "id": "P10",
+      "type": "authority",
+      "label": "P10"
+    },
+    {
+      "id": "xii_m10_grey_fog_border",
+      "type": "map",
+      "label": "XII-10 灰雾边境",
+      "minAuthority": "P2"
+    },
+    {
+      "id": "xii_m11_eternal_sacrifice_war_plain",
+      "type": "map",
+      "label": "XII-11 万古祭战原",
+      "minAuthority": "P2"
+    },
+    {
+      "id": "xii_m12_era_samsara_sea",
+      "type": "map",
+      "label": "XII-12 纪元轮回海",
+      "minAuthority": "P2"
+    },
+    {
+      "id": "xii_m13_huang_solitary_battle_ruins",
+      "type": "map",
+      "label": "XII-13 荒帝独战遗址",
+      "minAuthority": "P2"
+    },
+    {
+      "id": "xii_m14_ominous_infection_plain",
+      "type": "map",
+      "label": "XII-14 不祥侵染原",
+      "minAuthority": "P3"
+    },
+    {
+      "id": "xii_m15_ten_fiends_corruption_domain",
+      "type": "map",
+      "label": "XII-15 十凶堕化域",
+      "minAuthority": "P3"
+    },
+    {
+      "id": "xii_m16_jidao_severed_mountain",
+      "type": "map",
+      "label": "XII-16 祭道断界山",
+      "minAuthority": "P3"
+    },
+    {
+      "id": "xii_m17_ancestor_slumber_gate",
+      "type": "map",
+      "label": "XII-17 始祖沉眠门庭",
+      "minAuthority": "P4"
+    },
+    {
+      "id": "q_v12_ch4_01_grey_fog",
+      "type": "quest",
+      "label": "高原外围·踏足灰雾边境",
+      "requiredMapId": "xii_m10_grey_fog_border",
+      "prereqQuestId": null
+    },
+    {
+      "id": "q_v12_ch4_02_war_plain",
+      "type": "quest",
+      "label": "万古祭战·复生诡异考证",
+      "requiredMapId": "xii_m11_eternal_sacrifice_war_plain",
+      "prereqQuestId": "q_v12_ch4_01_grey_fog"
+    },
+    {
+      "id": "q_v12_ch4_03_samsara_sea",
+      "type": "quest",
+      "label": "纪元轮回·叶凡狠人帝关残影",
+      "requiredMapId": "xii_m12_era_samsara_sea",
+      "prereqQuestId": "q_v12_ch4_02_war_plain"
+    },
+    {
+      "id": "q_v12_ch4_04_huang_projection",
+      "type": "quest",
+      "label": "外围终局·荒帝独战八祖实证",
+      "requiredMapId": "xii_m13_huang_solitary_battle_ruins",
+      "prereqQuestId": "q_v12_ch4_03_samsara_sea"
+    },
+    {
+      "id": "q_v12_ch5_01_infection_plain",
+      "type": "quest",
+      "label": "缓冲地带·压制首批堕化十凶",
+      "requiredMapId": "xii_m14_ominous_infection_plain",
+      "prereqQuestId": "q_v12_ch4_04_huang_projection"
+    },
+    {
+      "id": "q_v12_ch5_02_ten_fiends_domain",
+      "type": "quest",
+      "label": "十凶堕化域·平定中段四凶",
+      "requiredMapId": "xii_m15_ten_fiends_corruption_domain",
+      "prereqQuestId": "q_v12_ch5_01_infection_plain"
+    },
+    {
+      "id": "q_v12_ch5_03_anlan_severed_mt",
+      "type": "quest",
+      "label": "祭道断界山·十凶终战与安澜两阶段",
+      "requiredMapId": "xii_m16_jidao_severed_mountain",
+      "prereqQuestId": "q_v12_ch5_02_ten_fiends_domain"
+    },
+    {
+      "id": "q_v12_ch5_04_slumber_gate",
+      "type": "quest",
+      "label": "始祖沉眠门庭·启封高原核心",
+      "requiredMapId": "xii_m17_ancestor_slumber_gate",
+      "prereqQuestId": "q_v12_ch5_03_anlan_severed_mt"
+    },
+    {
+      "id": "act_res_pri_l1_analysis",
+      "type": "research_action",
+      "label": "解析 L1 污染碎片",
+      "minAuthority": "P1"
+    },
+    {
+      "id": "act_res_pri_l2_analysis",
+      "type": "research_action",
+      "label": "析解 L2 原初样本",
+      "minAuthority": "P3"
+    },
+    {
+      "id": "act_res_pri_l2_deep_synthesis",
+      "type": "research_action",
+      "label": "终局前原初本质总成",
+      "minAuthority": "P7"
+    },
+    {
+      "id": "act_res_rev_seal_analysis",
+      "type": "research_action",
+      "label": "剖析轮回破妄印",
+      "minAuthority": "P5"
+    },
+    {
+      "id": "act_res_rev_ancestor_ash_decode",
+      "type": "research_action",
+      "label": "逆推十祖源灰重聚纹路",
+      "minAuthority": "P8"
+    },
+    {
+      "id": "act_res_rev_final_cut",
+      "type": "research_action",
+      "label": "推演终局断供斩链",
+      "minAuthority": "P7"
+    },
+    {
+      "id": "act_res_con_final_synthesis",
+      "type": "research_action",
+      "label": "推演意识阻断协议",
+      "minAuthority": "P7"
+    },
+    {
+      "id": "r29_half_jidao_4",
+      "type": "r29_stage",
+      "label": "半步祭道四重",
+      "minAuthority": "P4"
+    },
+    {
+      "id": "r29_half_jidao_5",
+      "type": "r29_stage",
+      "label": "半步祭道五重",
+      "minAuthority": "P4"
+    },
+    {
+      "id": "r29_half_jidao_6",
+      "type": "r29_stage",
+      "label": "半步祭道六重",
+      "minAuthority": "P5"
+    },
+    {
+      "id": "r29_half_jidao_7",
+      "type": "r29_stage",
+      "label": "半步祭道七重",
+      "minAuthority": "P6"
+    },
+    {
+      "id": "r29_half_jidao_8",
+      "type": "r29_stage",
+      "label": "半步祭道八重",
+      "minAuthority": "P7"
+    },
+    {
+      "id": "r29_half_jidao_9",
+      "type": "r29_stage",
+      "label": "半步祭道九重",
+      "minAuthority": "P8"
+    },
+    {
+      "id": "r29_jidao_initial",
+      "type": "r29_stage",
+      "label": "祭道初成",
+      "minAuthority": "P9"
+    },
+    {
+      "id": "r29_jidao_steady",
+      "type": "r29_stage",
+      "label": "祭道稳固",
+      "minAuthority": "P9"
+    },
+    {
+      "id": "r29_jidao_deep",
+      "type": "r29_stage",
+      "label": "祭道深耕",
+      "minAuthority": "P10"
+    },
+    {
+      "id": "v12_boss_fiend_nine_nether",
+      "type": "boss",
+      "label": "诡异·九幽獓",
+      "minAuthority": "P3"
+    },
+    {
+      "id": "v12_boss_fiend_god_stone",
+      "type": "boss",
+      "label": "诡异·打神石",
+      "minAuthority": "P3"
+    },
+    {
+      "id": "v12_boss_fiend_horned_ant",
+      "type": "boss",
+      "label": "诡异·天角蚁",
+      "minAuthority": "P3"
+    },
+    {
+      "id": "v12_boss_fiend_kunpeng",
+      "type": "boss",
+      "label": "诡异·鲲鹏",
+      "minAuthority": "P3"
+    },
+    {
+      "id": "v12_boss_fiend_true_dragon",
+      "type": "boss",
+      "label": "诡异·真龙",
+      "minAuthority": "P3"
+    },
+    {
+      "id": "v12_boss_fiend_heavenly_phoenix",
+      "type": "boss",
+      "label": "诡异·天凤",
+      "minAuthority": "P3"
+    },
+    {
+      "id": "v12_boss_fiend_qilin",
+      "type": "boss",
+      "label": "诡异·麒麟",
+      "minAuthority": "P4"
+    },
+    {
+      "id": "v12_boss_fiend_thunder_emperor",
+      "type": "boss",
+      "label": "诡异·雷帝",
+      "minAuthority": "P4"
+    },
+    {
+      "id": "v12_boss_fiend_gu",
+      "type": "boss",
+      "label": "诡异·蛄",
+      "minAuthority": "P4"
+    },
+    {
+      "id": "v12_boss_fiend_nine_leaf_grass",
+      "type": "boss",
+      "label": "诡异·九叶剑草",
+      "minAuthority": "P4"
+    },
+    {
+      "id": "v12_boss_anlan_xiandi",
+      "type": "boss",
+      "label": "仙帝·安澜",
+      "minAuthority": "P3",
+      "prereqBossId": null
+    },
+    {
+      "id": "v12_boss_anlan_jidao",
+      "type": "boss",
+      "label": "祭道·安澜",
+      "minAuthority": "P4",
+      "prereqBossId": "v12_boss_anlan_xiandi"
+    },
+    {
+      "id": "v12_boss_periphery_war_emperor",
+      "type": "boss",
+      "label": "万古祭战诡异仙帝",
+      "minAuthority": "P2",
+      "prereqBossId": null
+    },
+    {
+      "id": "v12_boss_anlan_altar_protector",
+      "type": "boss",
+      "label": "祭道·安澜（祭坛护法）",
+      "minAuthority": "P7",
+      "prereqBossId": null
+    }
+  ],
+  "edges": [
+    {
+      "from": "xii_m03_counterflow_abyss",
+      "to": "xii_m10_grey_fog_border",
+      "label": "prereqMap"
+    },
+    {
+      "from": "xii_m06_black_coffin_sacrifice_cavern",
+      "to": "xii_m10_grey_fog_border",
+      "label": "prereqMap"
+    },
+    {
+      "from": "xii_m09_prison_pillar_abyss",
+      "to": "xii_m10_grey_fog_border",
+      "label": "prereqMap"
+    },
+    {
+      "from": "flag_v12_ch1_channel_complete",
+      "to": "xii_m10_grey_fog_border",
+      "label": "requiredPlotFlag"
+    },
+    {
+      "from": "flag_v12_ch2_channel_complete",
+      "to": "xii_m10_grey_fog_border",
+      "label": "requiredPlotFlag"
+    },
+    {
+      "from": "flag_v12_ch3_channel_complete",
+      "to": "xii_m10_grey_fog_border",
+      "label": "requiredPlotFlag"
+    },
+    {
+      "from": "P2",
+      "to": "xii_m10_grey_fog_border",
+      "label": "minAuthority"
+    },
+    {
+      "from": "xii_m10_grey_fog_border",
+      "to": "xii_m11_eternal_sacrifice_war_plain",
+      "label": "prereqMap"
+    },
+    {
+      "from": "q_v12_ch4_01_grey_fog",
+      "to": "xii_m11_eternal_sacrifice_war_plain",
+      "label": "completeQuest"
+    },
+    {
+      "from": "P2",
+      "to": "xii_m11_eternal_sacrifice_war_plain",
+      "label": "minAuthority"
+    },
+    {
+      "from": "xii_m11_eternal_sacrifice_war_plain",
+      "to": "xii_m12_era_samsara_sea",
+      "label": "prereqMap"
+    },
+    {
+      "from": "q_v12_ch4_02_war_plain",
+      "to": "xii_m12_era_samsara_sea",
+      "label": "completeQuest"
+    },
+    {
+      "from": "P2",
+      "to": "xii_m12_era_samsara_sea",
+      "label": "minAuthority"
+    },
+    {
+      "from": "xii_m12_era_samsara_sea",
+      "to": "xii_m13_huang_solitary_battle_ruins",
+      "label": "prereqMap"
+    },
+    {
+      "from": "q_v12_ch4_03_samsara_sea",
+      "to": "xii_m13_huang_solitary_battle_ruins",
+      "label": "completeQuest"
+    },
+    {
+      "from": "P2",
+      "to": "xii_m13_huang_solitary_battle_ruins",
+      "label": "minAuthority"
+    },
+    {
+      "from": "xii_m13_huang_solitary_battle_ruins",
+      "to": "xii_m14_ominous_infection_plain",
+      "label": "prereqMap"
+    },
+    {
+      "from": "q_v12_ch4_04_huang_projection",
+      "to": "xii_m14_ominous_infection_plain",
+      "label": "completeQuest"
+    },
+    {
+      "from": "flag_v12_ch4_periphery_complete",
+      "to": "xii_m14_ominous_infection_plain",
+      "label": "requiredPlotFlag"
+    },
+    {
+      "from": "P3",
+      "to": "xii_m14_ominous_infection_plain",
+      "label": "minAuthority"
+    },
+    {
+      "from": "xii_m14_ominous_infection_plain",
+      "to": "xii_m15_ten_fiends_corruption_domain",
+      "label": "prereqMap"
+    },
+    {
+      "from": "q_v12_ch5_01_infection_plain",
+      "to": "xii_m15_ten_fiends_corruption_domain",
+      "label": "completeQuest"
+    },
+    {
+      "from": "P3",
+      "to": "xii_m15_ten_fiends_corruption_domain",
+      "label": "minAuthority"
+    },
+    {
+      "from": "xii_m15_ten_fiends_corruption_domain",
+      "to": "xii_m16_jidao_severed_mountain",
+      "label": "prereqMap"
+    },
+    {
+      "from": "q_v12_ch5_02_ten_fiends_domain",
+      "to": "xii_m16_jidao_severed_mountain",
+      "label": "completeQuest"
+    },
+    {
+      "from": "P3",
+      "to": "xii_m16_jidao_severed_mountain",
+      "label": "minAuthority"
+    },
+    {
+      "from": "xii_m16_jidao_severed_mountain",
+      "to": "xii_m17_ancestor_slumber_gate",
+      "label": "prereqMap"
+    },
+    {
+      "from": "q_v12_ch5_03_anlan_severed_mt",
+      "to": "xii_m17_ancestor_slumber_gate",
+      "label": "completeQuest"
+    },
+    {
+      "from": "flag_v12_ten_fiends_all_cleared",
+      "to": "xii_m17_ancestor_slumber_gate",
+      "label": "requiredPlotFlag"
+    },
+    {
+      "from": "flag_v12_jidao_anlan_defeated",
+      "to": "xii_m17_ancestor_slumber_gate",
+      "label": "requiredPlotFlag"
+    },
+    {
+      "from": "P4",
+      "to": "xii_m17_ancestor_slumber_gate",
+      "label": "minAuthority"
+    },
+    {
+      "from": "xii_m10_grey_fog_border",
+      "to": "q_v12_ch4_01_grey_fog",
+      "label": "requiredMap"
+    },
+    {
+      "from": "node_v12_m10_grey_fog_observation",
+      "to": "q_v12_ch4_01_grey_fog",
+      "label": "objective:explore"
+    },
+    {
+      "from": "v12_mob_grey_fog_trooper",
+      "to": "q_v12_ch4_01_grey_fog",
+      "label": "objective:kill"
+    },
+    {
+      "from": "q_v12_ch4_01_grey_fog",
+      "to": "q_v12_ch4_02_war_plain",
+      "label": "prereqQuest"
+    },
+    {
+      "from": "xii_m11_eternal_sacrifice_war_plain",
+      "to": "q_v12_ch4_02_war_plain",
+      "label": "requiredMap"
+    },
+    {
+      "from": "node_v12_m11_sacrifice_cycle_audit",
+      "to": "q_v12_ch4_02_war_plain",
+      "label": "objective:explore"
+    },
+    {
+      "from": "v12_elite_reviving_xianwang",
+      "to": "q_v12_ch4_02_war_plain",
+      "label": "objective:kill"
+    },
+    {
+      "from": "q_v12_ch4_02_war_plain",
+      "to": "q_v12_ch4_03_samsara_sea",
+      "label": "prereqQuest"
+    },
+    {
+      "from": "xii_m12_era_samsara_sea",
+      "to": "q_v12_ch4_03_samsara_sea",
+      "label": "requiredMap"
+    },
+    {
+      "from": "node_v12_m12_yefan_henren_and_diguan",
+      "to": "q_v12_ch4_03_samsara_sea",
+      "label": "objective:explore"
+    },
+    {
+      "from": "v12_boss_periphery_war_emperor",
+      "to": "q_v12_ch4_03_samsara_sea",
+      "label": "objective:boss"
+    },
+    {
+      "from": "q_v12_ch4_03_samsara_sea",
+      "to": "q_v12_ch4_04_huang_projection",
+      "label": "prereqQuest"
+    },
+    {
+      "from": "xii_m13_huang_solitary_battle_ruins",
+      "to": "q_v12_ch4_04_huang_projection",
+      "label": "requiredMap"
+    },
+    {
+      "from": "node_v12_m13_huang_solitary_projection",
+      "to": "q_v12_ch4_04_huang_projection",
+      "label": "objective:explore"
+    },
+    {
+      "from": "q_v12_ch4_04_huang_projection",
+      "to": "flag_v12_ch4_periphery_complete",
+      "label": "grantsFlag"
+    },
+    {
+      "from": "q_v12_ch4_04_huang_projection",
+      "to": "q_v12_ch5_01_infection_plain",
+      "label": "prereqQuest"
+    },
+    {
+      "from": "xii_m14_ominous_infection_plain",
+      "to": "q_v12_ch5_01_infection_plain",
+      "label": "requiredMap"
+    },
+    {
+      "from": "node_v12_m14_isolation_sampling",
+      "to": "q_v12_ch5_01_infection_plain",
+      "label": "objective:explore"
+    },
+    {
+      "from": "v12_boss_fiend_nine_nether",
+      "to": "q_v12_ch5_01_infection_plain",
+      "label": "objective:boss"
+    },
+    {
+      "from": "v12_boss_fiend_god_stone",
+      "to": "q_v12_ch5_01_infection_plain",
+      "label": "objective:boss"
+    },
+    {
+      "from": "q_v12_ch5_01_infection_plain",
+      "to": "q_v12_ch5_02_ten_fiends_domain",
+      "label": "prereqQuest"
+    },
+    {
+      "from": "xii_m15_ten_fiends_corruption_domain",
+      "to": "q_v12_ch5_02_ten_fiends_domain",
+      "label": "requiredMap"
+    },
+    {
+      "from": "node_v12_m15_fiend_dao_analysis",
+      "to": "q_v12_ch5_02_ten_fiends_domain",
+      "label": "objective:explore"
+    },
+    {
+      "from": "v12_boss_fiend_horned_ant",
+      "to": "q_v12_ch5_02_ten_fiends_domain",
+      "label": "objective:boss"
+    },
+    {
+      "from": "v12_boss_fiend_kunpeng",
+      "to": "q_v12_ch5_02_ten_fiends_domain",
+      "label": "objective:boss"
+    },
+    {
+      "from": "v12_boss_fiend_true_dragon",
+      "to": "q_v12_ch5_02_ten_fiends_domain",
+      "label": "objective:boss"
+    },
+    {
+      "from": "v12_boss_fiend_heavenly_phoenix",
+      "to": "q_v12_ch5_02_ten_fiends_domain",
+      "label": "objective:boss"
+    },
+    {
+      "from": "q_v12_ch5_02_ten_fiends_domain",
+      "to": "q_v12_ch5_03_anlan_severed_mt",
+      "label": "prereqQuest"
+    },
+    {
+      "from": "xii_m16_jidao_severed_mountain",
+      "to": "q_v12_ch5_03_anlan_severed_mt",
+      "label": "requiredMap"
+    },
+    {
+      "from": "v12_boss_fiend_qilin",
+      "to": "q_v12_ch5_03_anlan_severed_mt",
+      "label": "objective:boss"
+    },
+    {
+      "from": "v12_boss_fiend_thunder_emperor",
+      "to": "q_v12_ch5_03_anlan_severed_mt",
+      "label": "objective:boss"
+    },
+    {
+      "from": "v12_boss_fiend_gu",
+      "to": "q_v12_ch5_03_anlan_severed_mt",
+      "label": "objective:boss"
+    },
+    {
+      "from": "v12_boss_fiend_nine_leaf_grass",
+      "to": "q_v12_ch5_03_anlan_severed_mt",
+      "label": "objective:boss"
+    },
+    {
+      "from": "v12_boss_anlan_xiandi",
+      "to": "q_v12_ch5_03_anlan_severed_mt",
+      "label": "objective:boss"
+    },
+    {
+      "from": "v12_boss_anlan_jidao",
+      "to": "q_v12_ch5_03_anlan_severed_mt",
+      "label": "objective:boss"
+    },
+    {
+      "from": "node_v12_m16_anlan_mist_record",
+      "to": "q_v12_ch5_03_anlan_severed_mt",
+      "label": "objective:explore"
+    },
+    {
+      "from": "q_v12_ch5_03_anlan_severed_mt",
+      "to": "flag_v12_ten_fiends_all_cleared",
+      "label": "grantsFlag"
+    },
+    {
+      "from": "q_v12_ch5_03_anlan_severed_mt",
+      "to": "flag_v12_ch5_anlan_done",
+      "label": "grantsFlag"
+    },
+    {
+      "from": "q_v12_ch5_03_anlan_severed_mt",
+      "to": "q_v12_ch5_04_slumber_gate",
+      "label": "prereqQuest"
+    },
+    {
+      "from": "xii_m17_ancestor_slumber_gate",
+      "to": "q_v12_ch5_04_slumber_gate",
+      "label": "requiredMap"
+    },
+    {
+      "from": "node_v12_m17_unseal_core_gate",
+      "to": "q_v12_ch5_04_slumber_gate",
+      "label": "objective:explore"
+    },
+    {
+      "from": "q_v12_ch5_04_slumber_gate",
+      "to": "flag_v12_ch5_buffer_complete",
+      "label": "grantsFlag"
+    },
+    {
+      "from": "xii_m16_jidao_severed_mountain",
+      "to": "v12_boss_anlan_xiandi",
+      "label": "locatedInMap"
+    },
+    {
+      "from": "v12_boss_anlan_xiandi",
+      "to": "v12_boss_anlan_jidao",
+      "label": "prereqBoss"
+    },
+    {
+      "from": "flag_v12_anlan_p1_defeated",
+      "to": "v12_boss_anlan_jidao",
+      "label": "requiredPlotFlag"
+    },
+    {
+      "from": "xii_m16_jidao_severed_mountain",
+      "to": "v12_boss_anlan_jidao",
+      "label": "locatedInMap"
+    },
+    {
+      "from": "xii_m12_era_samsara_sea",
+      "to": "v12_boss_periphery_war_emperor",
+      "label": "locatedInMap"
+    },
+    {
+      "from": "xii_m22_myriad_ancestor_altar_periphery",
+      "to": "v12_boss_anlan_altar_protector",
+      "label": "locatedInMap"
+    },
+    {
+      "from": "xii_m14_ominous_infection_plain",
+      "to": "v12_boss_fiend_nine_nether",
+      "label": "locatedInMap"
+    },
+    {
+      "from": "P3",
+      "to": "v12_boss_fiend_nine_nether",
+      "label": "minAuthority"
+    },
+    {
+      "from": "xii_m14_ominous_infection_plain",
+      "to": "v12_boss_fiend_god_stone",
+      "label": "locatedInMap"
+    },
+    {
+      "from": "P3",
+      "to": "v12_boss_fiend_god_stone",
+      "label": "minAuthority"
+    },
+    {
+      "from": "xii_m15_ten_fiends_corruption_domain",
+      "to": "v12_boss_fiend_horned_ant",
+      "label": "locatedInMap"
+    },
+    {
+      "from": "P3",
+      "to": "v12_boss_fiend_horned_ant",
+      "label": "minAuthority"
+    },
+    {
+      "from": "xii_m15_ten_fiends_corruption_domain",
+      "to": "v12_boss_fiend_kunpeng",
+      "label": "locatedInMap"
+    },
+    {
+      "from": "P3",
+      "to": "v12_boss_fiend_kunpeng",
+      "label": "minAuthority"
+    },
+    {
+      "from": "xii_m15_ten_fiends_corruption_domain",
+      "to": "v12_boss_fiend_true_dragon",
+      "label": "locatedInMap"
+    },
+    {
+      "from": "P3",
+      "to": "v12_boss_fiend_true_dragon",
+      "label": "minAuthority"
+    },
+    {
+      "from": "xii_m15_ten_fiends_corruption_domain",
+      "to": "v12_boss_fiend_heavenly_phoenix",
+      "label": "locatedInMap"
+    },
+    {
+      "from": "P3",
+      "to": "v12_boss_fiend_heavenly_phoenix",
+      "label": "minAuthority"
+    },
+    {
+      "from": "xii_m16_jidao_severed_mountain",
+      "to": "v12_boss_fiend_qilin",
+      "label": "locatedInMap"
+    },
+    {
+      "from": "P4",
+      "to": "v12_boss_fiend_qilin",
+      "label": "minAuthority"
+    },
+    {
+      "from": "xii_m16_jidao_severed_mountain",
+      "to": "v12_boss_fiend_thunder_emperor",
+      "label": "locatedInMap"
+    },
+    {
+      "from": "P4",
+      "to": "v12_boss_fiend_thunder_emperor",
+      "label": "minAuthority"
+    },
+    {
+      "from": "xii_m16_jidao_severed_mountain",
+      "to": "v12_boss_fiend_gu",
+      "label": "locatedInMap"
+    },
+    {
+      "from": "P4",
+      "to": "v12_boss_fiend_gu",
+      "label": "minAuthority"
+    },
+    {
+      "from": "xii_m16_jidao_severed_mountain",
+      "to": "v12_boss_fiend_nine_leaf_grass",
+      "label": "locatedInMap"
+    },
+    {
+      "from": "P4",
+      "to": "v12_boss_fiend_nine_leaf_grass",
+      "label": "minAuthority"
+    },
+    {
+      "from": "任一主通道完整贯通",
+      "to": "P1",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "dao>=5",
+      "to": "P1",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "三主通道完整贯通",
+      "to": "P2",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "dao>=15",
+      "to": "P2",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "flag_v12_ch4_periphery_complete",
+      "to": "P3",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "node_v12_m13_huang_solitary_projection",
+      "to": "P3",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "v12_boss_periphery_war_emperor",
+      "to": "P3",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "dao>=40",
+      "to": "P3",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": ">=6 ten fiends",
+      "to": "P4",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "v12_boss_anlan_xiandi",
+      "to": "P4",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "node_v12_m14_isolation_sampling",
+      "to": "P4",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "node_v12_m15_fiend_dao_analysis",
+      "to": "P4",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "dao>=55",
+      "to": "P4",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "10 ten fiends",
+      "to": "P5",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "v12_boss_anlan_jidao",
+      "to": "P5",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "flag_v12_ch5_buffer_complete",
+      "to": "P5",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "node_v12_m17_unseal_core_gate",
+      "to": "P5",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "dao>=80",
+      "to": "P5",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "XII-18/19 全4节点",
+      "to": "P6",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "v12_boss_core_palace_emperor",
+      "to": "P6",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "dao>=90",
+      "to": "P6",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "node_v12_m20_revival_circuit_study",
+      "to": "P7",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "node_v12_m21_consciousness_spectrum",
+      "to": "P7",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "flag_v12_ch6_core_complete",
+      "to": "P7",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "flag_v12_revival_research_done",
+      "to": "P7",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "node_v12_m21_deep_vein_cross_verify",
+      "to": "P7",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "consciousness>=75",
+      "to": "P7",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "primordial>=20",
+      "to": "P7",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "revival>=60",
+      "to": "P7",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "dao>=103",
+      "to": "P7",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "node_v12_m22_sage_assembly_altar",
+      "to": "P8",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "v12_boss_anlan_altar_protector",
+      "to": "P8",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "6 sage marks",
+      "to": "P8",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "dao>=120",
+      "to": "P8",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": ">=1 suppressed ancestor (v12_boss_ancestor_*)",
+      "to": "P9",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "min research >=75",
+      "to": "P9",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "dao>=130",
+      "to": "P9",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "10 ancestors suppressed",
+      "to": "P10",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "node_v12_m23_revival_trace_verify",
+      "to": "P10",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "node_v12_m24_coffin_ash_probe",
+      "to": "P10",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "min research >=90",
+      "to": "P10",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "dao>=150",
+      "to": "P10",
+      "label": "evidenceForAuthority"
+    },
+    {
+      "from": "P4",
+      "to": "r29_half_jidao_4",
+      "label": "minAuthority"
+    },
+    {
+      "from": "v12_boss_anlan_xiandi",
+      "to": "r29_half_jidao_4",
+      "label": "requireBoss"
+    },
+    {
+      "from": "mat_v12_primordial_l2_sample",
+      "to": "r29_half_jidao_4",
+      "label": "cost:2"
+    },
+    {
+      "from": "mat_v12_primordial_l1_fragment",
+      "to": "r29_half_jidao_4",
+      "label": "costL1:2"
+    },
+    {
+      "from": "P4",
+      "to": "r29_half_jidao_5",
+      "label": "minAuthority"
+    },
+    {
+      "from": "mat_v12_primordial_l2_sample",
+      "to": "r29_half_jidao_5",
+      "label": "cost:4"
+    },
+    {
+      "from": "mat_v12_primordial_l1_fragment",
+      "to": "r29_half_jidao_5",
+      "label": "costL1:4"
+    },
+    {
+      "from": "P5",
+      "to": "r29_half_jidao_6",
+      "label": "minAuthority"
+    },
+    {
+      "from": "xii_m18_myriad_emperor_bastion",
+      "to": "r29_half_jidao_6",
+      "label": "requiredUnlockedMap"
+    },
+    {
+      "from": "v12_boss_anlan_jidao",
+      "to": "r29_half_jidao_6",
+      "label": "requireBoss"
+    },
+    {
+      "from": "mat_v12_primordial_l2_sample",
+      "to": "r29_half_jidao_6",
+      "label": "cost:6"
+    },
+    {
+      "from": "mat_v12_primordial_l1_fragment",
+      "to": "r29_half_jidao_6",
+      "label": "costL1:6"
+    },
+    {
+      "from": "P6",
+      "to": "r29_half_jidao_7",
+      "label": "minAuthority"
+    },
+    {
+      "from": "xii_m20_ancestor_slumber_court",
+      "to": "r29_half_jidao_7",
+      "label": "requiredUnlockedMap"
+    },
+    {
+      "from": "mat_v12_primordial_l2_sample",
+      "to": "r29_half_jidao_7",
+      "label": "cost:10"
+    },
+    {
+      "from": "mat_v12_primordial_l1_fragment",
+      "to": "r29_half_jidao_7",
+      "label": "costL1:10"
+    },
+    {
+      "from": "P7",
+      "to": "r29_half_jidao_8",
+      "label": "minAuthority"
+    },
+    {
+      "from": "xii_m22_myriad_ancestor_altar_periphery",
+      "to": "r29_half_jidao_8",
+      "label": "requiredUnlockedMap"
+    },
+    {
+      "from": "mat_v12_primordial_l2_sample",
+      "to": "r29_half_jidao_8",
+      "label": "cost:15"
+    },
+    {
+      "from": "mat_v12_primordial_l1_fragment",
+      "to": "r29_half_jidao_8",
+      "label": "costL1:15"
+    },
+    {
+      "from": "P8",
+      "to": "r29_half_jidao_9",
+      "label": "minAuthority"
+    },
+    {
+      "from": "xii_m23_ten_ancestor_oblivion_hall",
+      "to": "r29_half_jidao_9",
+      "label": "requiredUnlockedMap"
+    },
+    {
+      "from": "v12_boss_anlan_altar_protector",
+      "to": "r29_half_jidao_9",
+      "label": "requireBoss"
+    },
+    {
+      "from": "mat_v12_primordial_l2_sample",
+      "to": "r29_half_jidao_9",
+      "label": "cost:20"
+    },
+    {
+      "from": "mat_v12_primordial_l1_fragment",
+      "to": "r29_half_jidao_9",
+      "label": "costL1:20"
+    },
+    {
+      "from": "P9",
+      "to": "r29_jidao_initial",
+      "label": "minAuthority"
+    },
+    {
+      "from": "mat_v12_primordial_l2_sample",
+      "to": "r29_jidao_initial",
+      "label": "cost:30"
+    },
+    {
+      "from": "mat_v12_primordial_l1_fragment",
+      "to": "r29_jidao_initial",
+      "label": "costL1:30"
+    },
+    {
+      "from": "P9",
+      "to": "r29_jidao_steady",
+      "label": "minAuthority"
+    },
+    {
+      "from": "mat_v12_primordial_l2_sample",
+      "to": "r29_jidao_steady",
+      "label": "cost:40"
+    },
+    {
+      "from": "mat_v12_primordial_l1_fragment",
+      "to": "r29_jidao_steady",
+      "label": "costL1:40"
+    },
+    {
+      "from": "P10",
+      "to": "r29_jidao_deep",
+      "label": "minAuthority"
+    },
+    {
+      "from": "mat_v12_primordial_l2_sample",
+      "to": "r29_jidao_deep",
+      "label": "cost:50"
+    },
+    {
+      "from": "mat_v12_primordial_l1_fragment",
+      "to": "r29_jidao_deep",
+      "label": "costL1:50"
+    },
+    {
+      "from": "P3",
+      "to": "act_res_pri_l2_analysis",
+      "label": "minAuthority"
+    },
+    {
+      "from": "mat_v12_primordial_l2_sample",
+      "to": "act_res_pri_l2_analysis",
+      "label": "cost:2x5"
+    },
+    {
+      "from": "P7",
+      "to": "act_res_pri_l2_deep_synthesis",
+      "label": "minAuthority"
+    },
+    {
+      "from": "mat_v12_primordial_l2_sample",
+      "to": "act_res_pri_l2_deep_synthesis",
+      "label": "cost:4x2"
+    },
+    {
+      "from": "P7",
+      "to": "act_res_rev_final_cut",
+      "label": "minAuthority"
+    },
+    {
+      "from": "mat_v12_primordial_l2_sample",
+      "to": "act_res_rev_final_cut",
+      "label": "cost:2x1"
+    },
+    {
+      "from": "P7",
+      "to": "act_res_con_final_synthesis",
+      "label": "minAuthority"
+    },
+    {
+      "from": "mat_v12_primordial_l2_sample",
+      "to": "act_res_con_final_synthesis",
+      "label": "cost:2x1"
+    },
+    {
+      "from": "mat_v12_primordial_l1_fragment",
+      "to": "act_res_pri_l1_analysis",
+      "label": "cost:3"
+    },
+    {
+      "from": "mat_v12_primordial_l2_sample",
+      "to": "act_res_pri_l2_analysis",
+      "label": "cost:2"
+    },
+    {
+      "from": "mat_v12_primordial_l2_sample",
+      "to": "act_res_pri_l2_deep_synthesis",
+      "label": "cost:4"
+    },
+    {
+      "from": "item_v12_netherworld_broken_seal",
+      "to": "act_res_rev_seal_analysis",
+      "label": "cost:1"
+    },
+    {
+      "from": "mat_v12_core_black_gold",
+      "to": "act_res_rev_ancestor_ash_decode",
+      "label": "cost:4"
+    },
+    {
+      "from": "mat_v12_primordial_l1_fragment",
+      "to": "act_res_rev_ancestor_ash_decode",
+      "label": "cost:5"
+    },
+    {
+      "from": "node_v12_m20_revival_circuit_study",
+      "to": "act_res_rev_ancestor_ash_decode",
+      "label": "requiredCompletedNode"
+    },
+    {
+      "from": "mat_v12_primordial_l2_sample",
+      "to": "act_res_rev_final_cut",
+      "label": "cost:2"
+    },
+    {
+      "from": "node_v12_m20_revival_circuit_study",
+      "to": "act_res_rev_final_cut",
+      "label": "requiredCompletedNode"
+    },
+    {
+      "from": "mat_v12_primordial_l2_sample",
+      "to": "act_res_con_final_synthesis",
+      "label": "cost:2"
+    },
+    {
+      "from": "node_v12_m21_consciousness_spectrum",
+      "to": "act_res_con_final_synthesis",
+      "label": "requiredCompletedNode"
+    }
+  ],
+  "findings": [
+    {
+      "id": "DEP-01",
+      "severity": "info",
+      "text": "P3~P8 的权威证据链均可由前置地图/任务/Boss 满足，无强制 L2/研究硬门槛（P7 原初20可由 m05 5 + m14 10 + 祭道安澜 5 达成）。"
+    },
+    {
+      "id": "DEP-02",
+      "severity": "P1",
+      "text": "P9(祭道初阶) 前置要求三研究≥75%，其中原初75必需 L2 解析(L2解析4次=8 L2, 单次2 L2)；P9 之时 L2 仅来自可重复击杀安澜/护法(有效重生 3600s) 与一次性节点2，存在明显时间门槛（需至少 4 轮 60 分钟重生或 2 轮多 Boss）。"
+    },
+    {
+      "id": "DEP-03",
+      "severity": "P1",
+      "text": "R29 半祭四重→祭道深耕累计消耗 L2 177(突破)+22(研究)=199；一次性产出仅2，其余全部依赖 Boss 反复击杀(击杀掉落不设一次性标记)，属重度重复刷取而非硬锁死。"
+    },
+    {
+      "id": "DEP-04",
+      "severity": "info",
+      "text": "古地府独立于 P1-P8：P7 复活研究60可由主线 m06/m11/core_palace/m20/q_ch6_03/m20_dissect 自然满65达成；但 VOLUME12_RESEARCH_NATURAL_SOURCES 中仍含4条 H 地图来源(共30% 复活研究)，古地府档案与轮回破妄印只做加速、非强制。"
+    },
+    {
+      "id": "DEP-05",
+      "severity": "P1",
+      "text": "十凶中仅 诡异·天凤（v12_boss_fiend_heavenly_phoenix）定义了 phases（2阶段：不祥涅槃/黑炎重生, 35%阈值锁血+20%护盾+攻速/攻击×1.2），其余 9 位十凶仅 v12MechanismTag 文本、无 phases；安澜仙帝/祭道安澜也各定义了 2 个 phases（护盾/减伤与50%锁血/55%锁血）。v12MechanismTag 在全仓生产代码中无任何读取点（仅类型定义与数据）。"
+    },
+    {
+      "id": "DEP-06",
+      "severity": "P2",
+      "text": "XII-14 地图 unlockCondition 同时要求 completeQuestId=q_v12_ch4_04_huang_projection 与其自身奖励的 flag_v12_ch4_periphery_complete，属冗余一致、不冲突；XII-17 unlock 要求 q_v12_ch5_03 完成且该任务已要求 10 凶 + 安澜二阶段。"
+    },
+    {
+      "id": "DEP-07",
+      "severity": "P2",
+      "text": "XII-15 地图声明 gatheringIds=[gather_v12_demon_core_hunt]，但该采集动作 reqMapId=xii_m14；XII-11 声明 gather_v12_grey_fog_wood 而动作 reqMapId=xii_m10；XII-14 声明 gather_v12_spirit_herb( reqMapId=xii_m12)。声明与真实可执行地图不一致。"
+    },
+    {
+      "id": "DEP-08",
+      "severity": "P2",
+      "text": "VOLUME12_DAO_TRACE_REWARD_SOURCES 中章节注释小计（第四篇22/第五篇40/累计82等）与逐条实际金额（第四篇23/第五篇42/合计150）不一致，仅注释陈旧，运行时按 amount 逐条累加未受影响。"
+    }
+  ]
+}

@@ -1,0 +1,806 @@
+{
+  "generatedFrom": "production registry",
+  "timeline": [],
+  "quests": [
+    {
+      "id": "q_v12_ch4_01_grey_fog",
+      "type": "main",
+      "chapter": 4,
+      "title": "高原外围·踏足灰雾边境",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "prereqQuestId": null,
+      "requiredMapId": "xii_m10_grey_fog_border",
+      "description": "三条主通道皆已贯通！正式踏入【XII-10 灰雾边境】，观测原初灰雾并迎战灰雾诡卒。",
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m10_grey_fog_observation",
+          "targetName": "完成灰雾边境初测",
+          "required": 1
+        },
+        {
+          "type": "kill",
+          "targetId": "v12_mob_grey_fog_trooper",
+          "targetName": "击败灰雾诡卒",
+          "required": 2
+        }
+      ],
+      "rewards": {
+        "copper": 9000000,
+        "items": [
+          {
+            "itemId": "eq_v12_t1_grey_mist_armor",
+            "count": 1,
+            "chance": null
+          }
+        ]
+      },
+      "sourceLocation": "src/game/data/volume12WorldData.ts VOLUME12_QUESTS.q_v12_ch4_01_grey_fog"
+    },
+    {
+      "id": "q_v12_ch4_02_war_plain",
+      "type": "main",
+      "chapter": 4,
+      "title": "万古祭战·复生诡异考证",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "prereqQuestId": "q_v12_ch4_01_grey_fog",
+      "requiredMapId": "xii_m11_eternal_sacrifice_war_plain",
+      "description": "于【XII-11 万古祭战原】考证黑暗大祭周期并击败复生诡异仙王。",
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m11_sacrifice_cycle_audit",
+          "targetName": "考证大祭周期战痕",
+          "required": 1
+        },
+        {
+          "type": "kill",
+          "targetId": "v12_elite_reviving_xianwang",
+          "targetName": "击败复生诡异仙王",
+          "required": 1
+        }
+      ],
+      "rewards": {
+        "copper": 10000000,
+        "items": [
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "count": 4,
+            "chance": null
+          }
+        ]
+      },
+      "sourceLocation": "src/game/data/volume12WorldData.ts VOLUME12_QUESTS.q_v12_ch4_02_war_plain"
+    },
+    {
+      "id": "q_v12_ch4_03_samsara_sea",
+      "type": "main",
+      "chapter": 4,
+      "title": "纪元轮回·叶凡狠人帝关残影",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "prereqQuestId": "q_v12_ch4_02_war_plain",
+      "requiredMapId": "xii_m12_era_samsara_sea",
+      "description": "于【XII-12 纪元轮回海】见证叶凡与狠人逆乱时空投影、获取【帝关·石昊】感悟并击败【万古祭战诡异仙帝】。",
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m12_yefan_henren_and_diguan",
+          "targetName": "参悟叶凡狠人与帝关投影",
+          "required": 1
+        },
+        {
+          "type": "boss",
+          "targetId": "v12_boss_periphery_war_emperor",
+          "targetName": "击败万古祭战诡异仙帝",
+          "required": 1
+        }
+      ],
+      "rewards": {
+        "copper": 12000000,
+        "items": [
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "count": 1,
+            "chance": null
+          }
+        ],
+        "techniqueId": "tech_eternal_immortality"
+      },
+      "sourceLocation": "src/game/data/volume12WorldData.ts VOLUME12_QUESTS.q_v12_ch4_03_samsara_sea"
+    },
+    {
+      "id": "q_v12_ch4_04_huang_projection",
+      "type": "main",
+      "chapter": 4,
+      "title": "外围终局·荒帝独战八祖实证",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "prereqQuestId": "q_v12_ch4_03_samsara_sea",
+      "requiredMapId": "xii_m13_huang_solitary_battle_ruins",
+      "description": "踏入【XII-13 荒帝独战遗址】见证百万年投影、录下始祖灰雾重组实证，开启高原缓冲地带！",
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m13_huang_solitary_projection",
+          "targetName": "见证荒独战八祖投影",
+          "required": 1
+        }
+      ],
+      "rewards": {
+        "copper": 15000000,
+        "plotFlags": [
+          "flag_v12_ch4_periphery_complete"
+        ],
+        "techniqueId": "tech_tahua_free_method"
+      },
+      "sourceLocation": "src/game/data/volume12WorldData.ts VOLUME12_QUESTS.q_v12_ch4_04_huang_projection"
+    },
+    {
+      "id": "q_v12_ch5_01_infection_plain",
+      "type": "main",
+      "chapter": 5,
+      "title": "缓冲地带·压制首批堕化十凶",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "prereqQuestId": "q_v12_ch4_04_huang_projection",
+      "requiredMapId": "xii_m14_ominous_infection_plain",
+      "description": "于【XII-14 不祥侵染原】取样 L2 原初样本并击破首批堕化十凶【诡异·九幽獓】【诡异·打神石】。",
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m14_isolation_sampling",
+          "targetName": "完成 L2 原初样本隔离采集",
+          "required": 1
+        },
+        {
+          "type": "boss",
+          "targetId": "v12_boss_fiend_nine_nether",
+          "targetName": "击败诡异·九幽獓",
+          "required": 1
+        },
+        {
+          "type": "boss",
+          "targetId": "v12_boss_fiend_god_stone",
+          "targetName": "击败诡异·打神石",
+          "required": 1
+        }
+      ],
+      "rewards": {
+        "copper": 18000000,
+        "items": [
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "count": 5,
+            "chance": null
+          }
+        ]
+      },
+      "sourceLocation": "src/game/data/volume12WorldData.ts VOLUME12_QUESTS.q_v12_ch5_01_infection_plain"
+    },
+    {
+      "id": "q_v12_ch5_02_ten_fiends_domain",
+      "type": "main",
+      "chapter": 5,
+      "title": "十凶堕化域·平定中段四凶",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "prereqQuestId": "q_v12_ch5_01_infection_plain",
+      "requiredMapId": "xii_m15_ten_fiends_corruption_domain",
+      "description": "平定【XII-15 十凶堕化域】天角蚁、鲲鹏、真龙、天凤四座试炼道坛。",
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m15_fiend_dao_analysis",
+          "targetName": "解析十凶大道扭曲",
+          "required": 1
+        },
+        {
+          "type": "boss",
+          "targetId": "v12_boss_fiend_horned_ant",
+          "targetName": "击败诡异·天角蚁",
+          "required": 1
+        },
+        {
+          "type": "boss",
+          "targetId": "v12_boss_fiend_kunpeng",
+          "targetName": "击败诡异·鲲鹏",
+          "required": 1
+        },
+        {
+          "type": "boss",
+          "targetId": "v12_boss_fiend_true_dragon",
+          "targetName": "击败诡异·真龙",
+          "required": 1
+        },
+        {
+          "type": "boss",
+          "targetId": "v12_boss_fiend_heavenly_phoenix",
+          "targetName": "击败诡异·天凤",
+          "required": 1
+        }
+      ],
+      "rewards": {
+        "copper": 25000000,
+        "items": [
+          {
+            "itemId": "eq_v12_t2_fiends_guard_cloak",
+            "count": 1,
+            "chance": null
+          }
+        ]
+      },
+      "sourceLocation": "src/game/data/volume12WorldData.ts VOLUME12_QUESTS.q_v12_ch5_02_ten_fiends_domain"
+    },
+    {
+      "id": "q_v12_ch5_03_anlan_severed_mt",
+      "type": "main",
+      "chapter": 5,
+      "title": "祭道断界山·十凶终战与安澜两阶段",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "prereqQuestId": "q_v12_ch5_02_ten_fiends_domain",
+      "requiredMapId": "xii_m16_jidao_severed_mountain",
+      "description": "平定【XII-16 祭道断界山】终段四位十凶，再相继击败一阶段【仙帝·安澜】与原初蜕变二阶段【祭道·安澜】。",
+      "objectives": [
+        {
+          "type": "boss",
+          "targetId": "v12_boss_fiend_qilin",
+          "targetName": "击败诡异·麒麟",
+          "required": 1
+        },
+        {
+          "type": "boss",
+          "targetId": "v12_boss_fiend_thunder_emperor",
+          "targetName": "击败诡异·雷帝",
+          "required": 1
+        },
+        {
+          "type": "boss",
+          "targetId": "v12_boss_fiend_gu",
+          "targetName": "击败诡异·蛄",
+          "required": 1
+        },
+        {
+          "type": "boss",
+          "targetId": "v12_boss_fiend_nine_leaf_grass",
+          "targetName": "击败诡异·九叶剑草",
+          "required": 1
+        },
+        {
+          "type": "boss",
+          "targetId": "v12_boss_anlan_xiandi",
+          "targetName": "击败一阶段·仙帝安澜",
+          "required": 1
+        },
+        {
+          "type": "boss",
+          "targetId": "v12_boss_anlan_jidao",
+          "targetName": "击败二阶段·祭道安澜",
+          "required": 1
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_m16_anlan_mist_record",
+          "targetName": "封存安澜投雾转化档案",
+          "required": 1
+        }
+      ],
+      "rewards": {
+        "copper": 40000000,
+        "plotFlags": [
+          "flag_v12_ten_fiends_all_cleared",
+          "flag_v12_ch5_anlan_done"
+        ]
+      },
+      "sourceLocation": "src/game/data/volume12WorldData.ts VOLUME12_QUESTS.q_v12_ch5_03_anlan_severed_mt"
+    },
+    {
+      "id": "q_v12_ch5_04_slumber_gate",
+      "type": "main",
+      "chapter": 5,
+      "title": "始祖沉眠门庭·启封高原核心",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "prereqQuestId": "q_v12_ch5_03_anlan_severed_mt",
+      "requiredMapId": "xii_m17_ancestor_slumber_gate",
+      "description": "在【XII-17 始祖沉眠门庭】核验全部十凶与祭道安澜记录，开启第六篇高原核心！",
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m17_unseal_core_gate",
+          "targetName": "核验启封核心大门",
+          "required": 1
+        }
+      ],
+      "rewards": {
+        "copper": 45000000,
+        "plotFlags": [
+          "flag_v12_ch5_buffer_complete"
+        ]
+      },
+      "sourceLocation": "src/game/data/volume12WorldData.ts VOLUME12_QUESTS.q_v12_ch5_04_slumber_gate"
+    },
+    {
+      "id": "q_v12_ch7_01_altar_periphery",
+      "type": "main",
+      "chapter": 7,
+      "title": "黑暗祭坛·再破护法祭道安澜",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "prereqQuestId": "q_v12_ch6_04_consciousness_abyss",
+      "requiredMapId": "xii_m22_myriad_ancestor_altar_periphery",
+      "description": "于【XII-22 万祖祭坛外围】整备先贤共鸣阵并再度击溃祭坛护法【祭道·安澜】（本图自由出入）。",
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m22_sage_assembly_altar",
+          "targetName": "整备先贤共鸣阵",
+          "required": 1
+        },
+        {
+          "type": "boss",
+          "targetId": "v12_boss_anlan_altar_protector",
+          "targetName": "击退护法祭道·安澜",
+          "required": 1
+        }
+      ],
+      "rewards": {
+        "copper": 120000000,
+        "items": [
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "count": 2,
+            "chance": null
+          }
+        ]
+      },
+      "sourceLocation": "src/game/data/volume12WorldData.ts VOLUME12_QUESTS.q_v12_ch7_01_altar_periphery"
+    }
+  ],
+  "nodesNarrative": [
+    {
+      "id": "node_v12_m10_grey_fog_observation",
+      "mapId": "xii_m10_grey_fog_border",
+      "title": "灰雾边境·初次原初物质观测",
+      "category": "main",
+      "actionType": "timed_observation",
+      "observationDurationSec": 2,
+      "summary": "立桩记录高原外围灰雾浓度与诡异敌人复生频率，取得初阶研究实证。",
+      "narrative": "你首次承受并稳住原初物质外溢压迫，证实普通击杀在外围无法根除复活循环。",
+      "rewards": {
+        "copper": 1500000,
+        "plotFlags": [
+          "flag_v12_m10_fog_observed"
+        ],
+        "randomStatBonusPct": 0.01,
+        "cultivationXp": 0
+      }
+    },
+    {
+      "id": "node_v12_m11_sacrifice_cycle_audit",
+      "mapId": "xii_m11_eternal_sacrifice_war_plain",
+      "title": "万古祭战原·大祭周期战痕考证",
+      "category": "main",
+      "actionType": "timed_observation",
+      "observationDurationSec": 2,
+      "summary": "对照多层帝骸年代，建立黑暗大祭周期性规律档案。",
+      "narrative": "一次次黑暗大祭周而复始，皆为始祖补充养分。",
+      "rewards": {
+        "copper": 1500000,
+        "plotFlags": [
+          "flag_v12_m11_cycle_verified"
+        ],
+        "randomStatBonusPct": 0.01,
+        "cultivationXp": 0
+      }
+    },
+    {
+      "id": "node_v12_m12_yefan_henren_and_diguan",
+      "mapId": "xii_m12_era_samsara_sea",
+      "title": "逆乱时空残影·帝关石昊跨时空支线",
+      "category": "main",
+      "actionType": "timed_observation",
+      "observationDurationSec": 2,
+      "summary": "见证叶凡与狠人大帝各自独对两大始祖后回溯帝关，借受限时空投影感悟荒古圣体与不灭经道痕（不篡改原著主线）。",
+      "narrative": "时光长河彼岸少年石昊屹立边荒帝关，你收获【叶凡·狠人·石昊先贤印记】与不灭经感悟，未干涉主线大势。",
+      "rewards": {
+        "copper": 1500000,
+        "plotFlags": [
+          "flag_v12_sage_yefan_henren_mark",
+          "flag_v12_sage_diguan_shihao_mark",
+          "flag_v12_m12_projection_viewed"
+        ],
+        "randomStatBonusPct": 0.01,
+        "cultivationXp": 0
+      }
+    },
+    {
+      "id": "node_v12_m13_huang_solitary_projection",
+      "mapId": "xii_m13_huang_solitary_battle_ruins",
+      "title": "史诗投影·荒天帝独战八大始祖",
+      "category": "main",
+      "actionType": "timed_observation",
+      "observationDurationSec": 2,
+      "summary": "踏入荒帝独战遗址观摩百万年鏖战投影，记录始祖依灰雾重组的直接实证。",
+      "narrative": "断剑挥斩八祖而不息！你明悟「断源」乃唯一破局，获取【荒天帝先贤印记】并开启高原缓冲地带入口。",
+      "rewards": {
+        "copper": 1500000,
+        "plotFlags": [
+          "flag_v12_sage_huang_mark",
+          "flag_v12_m13_huang_viewed"
+        ],
+        "randomStatBonusPct": 0.01,
+        "cultivationXp": 0
+      }
+    },
+    {
+      "id": "node_v12_m14_isolation_sampling",
+      "mapId": "xii_m14_ominous_infection_plain",
+      "title": "高浓原初碎片隔离采样",
+      "category": "main",
+      "actionType": "timed_observation",
+      "observationDurationSec": 2,
+      "summary": "使用隔离器皿采集高浓度原初物质（L2）研究样本，防止侵蚀暴走。",
+      "narrative": "样本安稳入匣，你的抗蚀与大道重塑认知再进一步。",
+      "rewards": {
+        "copper": 1500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "count": 2,
+            "chance": null
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_m14_l2_sampled"
+        ],
+        "randomStatBonusPct": 0.01,
+        "cultivationXp": 0
+      }
+    },
+    {
+      "id": "node_v12_m15_fiend_dao_analysis",
+      "mapId": "xii_m15_ten_fiends_corruption_domain",
+      "title": "十凶堕化道坛解析",
+      "category": "main",
+      "actionType": "timed_observation",
+      "observationDurationSec": 2,
+      "summary": "逐一解析十凶原有大道遭原初扭曲后的畸变脉络。",
+      "narrative": "纵然十凶之力被不祥扭曲，依旧能够通过解析源流寻出破绽。",
+      "rewards": {
+        "copper": 1500000,
+        "plotFlags": [
+          "flag_v12_m15_fiends_analyzed"
+        ],
+        "randomStatBonusPct": 0.01,
+        "cultivationXp": 0
+      }
+    },
+    {
+      "id": "node_v12_m16_anlan_mist_record",
+      "mapId": "xii_m16_jidao_severed_mountain",
+      "title": "封存安澜投雾转化档案",
+      "category": "main",
+      "actionType": "timed_observation",
+      "observationDurationSec": 2,
+      "summary": "记录安澜自愿承接原初物质从仙帝跃迁至祭道·安澜的原初转化路径。",
+      "narrative": "原初物质不仅赋予复生，亦能强行拔升强敌至祭道境界，化作极度危险的祭坛护法。",
+      "rewards": {
+        "copper": 1500000,
+        "plotFlags": [
+          "flag_v12_m16_anlan_archived"
+        ],
+        "randomStatBonusPct": 0.01,
+        "cultivationXp": 0
+      }
+    },
+    {
+      "id": "node_v12_m17_unseal_core_gate",
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "title": "核验档案·启封始祖沉眠门庭",
+      "category": "main",
+      "actionType": "timed_observation",
+      "observationDurationSec": 2,
+      "summary": "将十凶档案与安澜印记写入门庭符锁，畅通往返高原核心与外围缓冲之路。",
+      "narrative": "暗门重重开启，前方正是高原核心腹地，随时可进退自如。",
+      "rewards": {
+        "copper": 1500000,
+        "plotFlags": [
+          "flag_v12_m17_core_gate_opened"
+        ],
+        "randomStatBonusPct": 0.01,
+        "cultivationXp": 0
+      }
+    }
+  ],
+  "npcs": [
+    {
+      "id": "npc_v12_ferry_watcher",
+      "name": "魂河引渡残魂·顾渊",
+      "role": "高原通道引路人 / 古阵考证使",
+      "mapId": "xii_m01_wan_hun_ferry",
+      "greeting": "三条黑暗通道尽头皆指向诡异高原，莫漏任何一脉；若觉幽冥潮痕异样，亦可探古地府旁支。",
+      "services": [
+        "quest",
+        "heal"
+      ],
+      "shopItems": []
+    },
+    {
+      "id": "npc_v12_duande_remnant",
+      "name": "段德残魂投影",
+      "role": "三生药寻觅者 / 先贤线索留痕",
+      "mapId": "xii_m06_black_coffin_sacrifice_cavern",
+      "greeting": "高原的敌人，杀一次不算完，根源全在原初物质与复活锁链。",
+      "services": [
+        "quest"
+      ],
+      "shopItems": []
+    },
+    {
+      "id": "npc_v12_plateau_envoy",
+      "name": "先贤遗音碑灵",
+      "role": "高原外围与先贤印记共鸣使",
+      "mapId": "xii_m10_grey_fog_border",
+      "greeting": "此乃灰雾边境，荒、叶凡、狠人之历史残影尚存，集其印记或可照破终局迷雾。",
+      "services": [
+        "quest",
+        "shop"
+      ],
+      "shopItems": [
+        {
+          "itemId": "pill_v12_clear_origin_elixir",
+          "price": 5000000,
+          "currency": "copper"
+        },
+        {
+          "itemId": "pill_v12_pure_lotus_dew",
+          "price": 800,
+          "currency": "spiritStones"
+        }
+      ]
+    },
+    {
+      "id": "npc_v12_netherworld_scribe",
+      "name": "冥门旧录残灵",
+      "role": "《地府轮回·大祭遗痕》书记",
+      "mapId": "xii_h01_netherworld_ancient_gate",
+      "greeting": "古地府自成一局，藏着大祭调度与尸骸回收之证；非必由之路，却是照穿始祖复生谜题的一盏灯。",
+      "services": [
+        "quest"
+      ],
+      "shopItems": []
+    }
+  ],
+  "chronicle": [
+    {
+      "mapId": "xii_m10_grey_fog_border",
+      "code": "XII-10",
+      "name": "XII-10 灰雾边境",
+      "regionTheme": "第四篇·高原外围起点 · 原初灰雾与复生诡异",
+      "description": "正式踏足诡异高原边疆！天地灰蒙无日月，淡灰色原初物质雾气弥漫，诡异敌人倒下后可借灰雾重组复生。",
+      "flavorText": "三条主通道皆已洞开，然而眼前仅仅是这片不祥高原的最外缘。",
+      "specialRuleSummary": "必须三条主通道全部完成后方解锁（侵蚀 R=2.2/min）；复生怪物防无限刷战利品。"
+    },
+    {
+      "mapId": "xii_m11_eternal_sacrifice_war_plain",
+      "code": "XII-11",
+      "name": "XII-11 万古祭战原",
+      "regionTheme": "第四篇·古战场 · 历代黑暗大祭兵戈残痕",
+      "description": "历代黑暗大祭掀起时诸天强者与诡异大军血战的广袤焦原，破碎兵器层层叠压跨越数个纪元。",
+      "flavorText": "每隔一段漫长岁月便有大祭开启，仙帝骸骨在此堆作长堤。",
+      "specialRuleSummary": "高原外围独立战场（侵蚀 R=2.5/min）；多纪元大祭周期证据链。"
+    },
+    {
+      "mapId": "xii_m12_era_samsara_sea",
+      "code": "XII-12",
+      "name": "XII-12 纪元轮回海",
+      "regionTheme": "第四篇·轮回投影 · 叶凡狠人逆乱时空与帝关石昊支线",
+      "description": "大祭轮回掀起的灰海在此倒映时光投影：叶凡与狠人大帝各自迎战始祖后，携手踏岁月长河回溯帝关。",
+      "flavorText": "可借独立跨时空支线窥见【帝关·昔年荒 / 帝关·石昊】，但不篡改原著主线大势。",
+      "specialRuleSummary": "高原外围中枢（侵蚀 R=2.9/min）；迎战万古祭战诡异仙帝，触发叶凡狠人时光投影。"
+    },
+    {
+      "mapId": "xii_m13_huang_solitary_battle_ruins",
+      "code": "XII-13",
+      "name": "XII-13 荒帝独战遗址",
+      "regionTheme": "第四篇·史诗投影 · 荒天帝独战八大始祖百万年遗址",
+      "description": "遗留最深沉他化自在剑意的破败战域：百万年间，荒天帝曾独持断剑鏖战八尊始祖而不退。",
+      "flavorText": "荒之留音回荡长空：“此土不祥，杀之不尽，除非断其根源。”",
+      "specialRuleSummary": "外围终段（侵蚀 R=3.2/min）；见证荒独战八祖投影后开启高原缓冲地带入口。"
+    },
+    {
+      "mapId": "xii_m14_ominous_infection_plain",
+      "code": "XII-14",
+      "name": "XII-14 不祥侵染原",
+      "regionTheme": "第五篇·缓冲入口 · 高浓原初碎片与首批堕化十凶",
+      "description": "缓冲地带外沿，原初灰雾骤然浓稠，太古凶灵被不祥侵染暴走，诡异·九幽獓与诡异·打神石栖踞此原。",
+      "flavorText": "杀伐之气与不祥陨石交织坠落，侵蚀速率跃升，须配置净蚀功法与圣药稳住心神。",
+      "specialRuleSummary": "缓冲地带入口（侵蚀 R=3.6/min）；与外围严格分离成图。"
+    },
+    {
+      "mapId": "xii_m15_ten_fiends_corruption_domain",
+      "code": "XII-15",
+      "name": "XII-15 十凶堕化域",
+      "regionTheme": "第五篇·十凶试炼 · 天角蚁/鲲鹏/真龙/天凤扭曲大道",
+      "description": "原初碎片压垮大道法则之处，诡异·天角蚁、鲲鹏、真龙与天凤各自据守试炼道坛。",
+      "flavorText": "四座堕化道坛展示原初物质如何逆转十凶本源，唯有破其独立机制方可胜之。",
+      "specialRuleSummary": "缓冲地带中段（侵蚀 R=4.0/min）；依次击败天角蚁、鲲鹏、真龙、天凤四尊堕化十凶。"
+    },
+    {
+      "mapId": "xii_m16_jidao_severed_mountain",
+      "code": "XII-16",
+      "name": "XII-16 祭道断界山",
+      "regionTheme": "第五篇·断界防线 · 终段十凶与安澜双阶段蜕变战",
+      "description": "通向始祖核心前的最后断界天险！麒麟、雷帝、蛄、九叶剑草镇山，而异域仙帝安澜持赤锋矛、背不朽盾独立迎敌。",
+      "flavorText": "败于仙帝之战后，安澜甘愿投身原初灰雾蜕变为【祭道·安澜】；败亦留印：“高原不灭，我便不灭。”",
+      "specialRuleSummary": "缓冲地带高潮（侵蚀 R=4.5/min）；清完后段四位十凶并击败仙帝·安澜→祭道·安澜。"
+    },
+    {
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "code": "XII-17",
+      "name": "XII-17 始祖沉眠门庭",
+      "regionTheme": "第五篇·缓冲收束 · 十凶与安澜全清后的核心大门",
+      "description": "缓冲地带尽头的高大暗门，核验全部十凶堕化档案与祭道·安澜留印后开启高原核心通道。",
+      "flavorText": "推开此门便是始祖沉睡地——但前路与来路皆可通达，不必担忧退路绝断。",
+      "specialRuleSummary": "缓冲终点门户（侵蚀 R=4.8/min）；通关后开启第六篇高原核心 XII-18。"
+    },
+    {
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "code": "XII-18",
+      "name": "XII-18 万帝镇守城",
+      "regionTheme": "第六篇·核心外城 · 诡异仙帝军团驻地（支持自由往返）",
+      "description": "高原腹地首城，由受高原意识增幅的诡异仙帝军团拱卫。此处进退自如，可随时返抵外围、缓冲地带及古地府。",
+      "flavorText": "万帝黑甲如林，城墙尽头的石殿深处传来始祖沉眠的呼吸。",
+      "specialRuleSummary": "高原核心门户（侵蚀 R=5.0/min）；核心区域允许随时自由返回外围、缓冲及已开放古地府。"
+    },
+    {
+      "mapId": "xii_m19_dark_stone_palaces",
+      "code": "XII-19",
+      "name": "XII-19 黑暗石殿群",
+      "regionTheme": "第六篇·十殿护卫 · 十大始祖亲随仙帝镇殿区域",
+      "description": "十座巍峨黑暗石殿连绵百万里，殿前镇守着始祖亲手滋养、掌握局部不祥道则的亲随镇殿仙帝。",
+      "flavorText": "必先清理十殿镇殿护卫，方可迫近始祖古棺观测其滋养脉络。",
+      "specialRuleSummary": "核心中段（侵蚀 R=5.4/min）；允许自由返回；击败始祖亲随镇殿仙帝。"
+    },
+    {
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "code": "XII-20",
+      "name": "XII-20 始祖沉眠之庭",
+      "regionTheme": "第六篇·沉眠古棺 · 原初物质滋养始祖与复活回路调查",
+      "description": "十座庞大黑石古棺安静蛰伏于大庭中央，原初物质宛若血脉般自地底源源输入棺中，维系始祖大祭周期。",
+      "flavorText": "始祖沉睡绝非休憩，而是依托高原滋养与重置复活之胎。",
+      "specialRuleSummary": "核心深度调查区（侵蚀 R=5.8/min）；允许自由返回外围/缓冲/古地府。"
+    },
+    {
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "code": "XII-21",
+      "name": "XII-21 高原意识深渊",
+      "regionTheme": "第六篇·意识本源 · 聚合意志波谱测绘与破源研究准备",
+      "description": "深渊回荡无情感、无完整人格却贪婪维系循环的低语——整个诡异高原依附三世铜棺主人骨灰诞生的聚合意志。",
+      "flavorText": "完成高原意识首次系统研究，方能看穿大祭祭坛与始祖重聚之间的本源共鸣。",
+      "specialRuleSummary": "核心终点（侵蚀 R=6.2/min）；允许自由返回；完成研究开启第七篇黑暗祭坛。"
+    },
+    {
+      "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+      "code": "XII-22",
+      "name": "XII-22 万祖祭坛外围",
+      "regionTheme": "第七篇·终局外围 · 祭道·安澜护法再临与先贤集结坛（可自由出入）",
+      "description": "至高黑暗祭坛外围防线。祭道·安澜兑现「高原不灭、我便不灭」之言作为护法挡关；初入本区不永久锁定角色。",
+      "flavorText": "可在外围从容整备、集结先贤印记或随时退回高原核心休整，直到在 XII-24 主动叩启终局决战。",
+      "specialRuleSummary": "终局序幕（侵蚀 R=6.5/min）；进入 XII-22 绝不永久锁定玩家，可自由进出整备。"
+    },
+    {
+      "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+      "code": "XII-23",
+      "name": "XII-23 十祖寂灭殿",
+      "regionTheme": "第七篇·始祖王座 · 高阳至夔荒十祖本体挑战与复活机制实证",
+      "description": "十座祭道王座并峙于灰红雾海，高阳至夔荒十位始祖次第苏醒。在 XII-24 本源未断前，普通击杀会触发始祖重聚复活。",
+      "flavorText": "单斩始祖不足彻底终结其存在，需于 XII-24 击碎四枚本源节点斩断复活锁链。",
+      "specialRuleSummary": "十祖殿（侵蚀 R=7.2/min）；使用独立 v12_boss_ancestor_* 体系，完全不冲突旧 JIDAO_TIER。"
+    },
+    {
+      "mapId": "xii_m24_primordial_ultimate_altar",
+      "code": "XII-24",
+      "name": "XII-24 原初终极祭坛",
+      "regionTheme": "第七篇·终极破源 · 骨灰本源、高原意识与三结局判定场",
+      "description": "三世铜棺残片矗立，骨灰本源与四枚祭坛本源节点在此流淌。仅当玩家主动触发「最终祭坛决战」时才进入独立终局战斗状态。",
+      "flavorText": "破局双路线（强攻破源 / 借先贤印记破局）；真结局后仅解锁【三世铜棺之主】挑战前置，不自动突破祭道之上。",
+      "specialRuleSummary": "终极破源场（侵蚀 R=8.0/min）；主动触发终局战进入独立状态，支持安全退出与状态恢复。"
+    }
+  ],
+  "storyFlags": {
+    "mapUnlockChain": [
+      {
+        "map": "xii_m10_grey_fog_border",
+        "unlock": {
+          "minRealmIndex": 29,
+          "requireImmortal": true,
+          "requiredPlotFlags": [
+            "flag_v12_ch1_channel_complete",
+            "flag_v12_ch2_channel_complete",
+            "flag_v12_ch3_channel_complete"
+          ]
+        }
+      },
+      {
+        "map": "xii_m11_eternal_sacrifice_war_plain",
+        "unlock": {
+          "minRealmIndex": 29,
+          "requireImmortal": true,
+          "completeQuestId": "q_v12_ch4_01_grey_fog"
+        }
+      },
+      {
+        "map": "xii_m12_era_samsara_sea",
+        "unlock": {
+          "minRealmIndex": 29,
+          "requireImmortal": true,
+          "completeQuestId": "q_v12_ch4_02_war_plain"
+        }
+      },
+      {
+        "map": "xii_m13_huang_solitary_battle_ruins",
+        "unlock": {
+          "minRealmIndex": 29,
+          "requireImmortal": true,
+          "completeQuestId": "q_v12_ch4_03_samsara_sea"
+        }
+      },
+      {
+        "map": "xii_m14_ominous_infection_plain",
+        "unlock": {
+          "minRealmIndex": 29,
+          "requireImmortal": true,
+          "completeQuestId": "q_v12_ch4_04_huang_projection",
+          "requiredPlotFlags": [
+            "flag_v12_ch4_periphery_complete"
+          ]
+        }
+      },
+      {
+        "map": "xii_m15_ten_fiends_corruption_domain",
+        "unlock": {
+          "minRealmIndex": 29,
+          "requireImmortal": true,
+          "completeQuestId": "q_v12_ch5_01_infection_plain"
+        }
+      },
+      {
+        "map": "xii_m16_jidao_severed_mountain",
+        "unlock": {
+          "minRealmIndex": 29,
+          "requireImmortal": true,
+          "completeQuestId": "q_v12_ch5_02_ten_fiends_domain"
+        }
+      },
+      {
+        "map": "xii_m17_ancestor_slumber_gate",
+        "unlock": {
+          "minRealmIndex": 29,
+          "requireImmortal": true,
+          "completeQuestId": "q_v12_ch5_03_anlan_severed_mt",
+          "requiredPlotFlags": [
+            "flag_v12_ten_fiends_all_cleared",
+            "flag_v12_jidao_anlan_defeated"
+          ]
+        }
+      }
+    ],
+    "keyFlagsFromQuests": [
+      {
+        "quest": "q_v12_ch4_04_huang_projection",
+        "flags": [
+          "flag_v12_ch4_periphery_complete"
+        ]
+      },
+      {
+        "quest": "q_v12_ch5_03_anlan_severed_mt",
+        "flags": [
+          "flag_v12_ten_fiends_all_cleared",
+          "flag_v12_ch5_anlan_done"
+        ]
+      },
+      {
+        "quest": "q_v12_ch5_04_slumber_gate",
+        "flags": [
+          "flag_v12_ch5_buffer_complete"
+        ]
+      }
+    ]
+  }
+}

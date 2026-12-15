@@ -1,0 +1,79 @@
+{
+  "generatedFrom": "production registry + static source scan (bossPhaseEngine.ts, combatSystem.ts, offlineSystem.ts)",
+  "question": "外围/缓冲地带是否存在实际可复生的普通/精英/十凶/Boss？现有引擎支持什么？",
+  "presentState": {
+    "normalMonsterRevivalMechanism": "不存在“击杀后原地复生”机制。普通怪仅有常规重生计时（combatSystem respawnTimer 0.5–0.8s 循环）。",
+    "eliteRevivalMechanism": "不存在。elite（v12_elite_reviving_xianwang）名称含“复生/Reviving”但定义无 phases、无任何复生字段；仅按 getEffectiveRespawnSec 常规重生 300s。",
+    "bossRevivalMechanism": "除 3 个带 phases 的外围 Boss（天凤 2 阶段，35% 二次形态含 20% 护盾，属形态切换非死亡复生；安澜仙帝/祭道安澜各 2 阶段）外，其余 10 个外围/缓冲 Boss 无阶段、无复生。",
+    "tombBossRevivalReference": {
+      "id": "v12_boss_tomb_coffin_emperor",
+      "implementation": "phase2 hpThresholdPct=0.01 + lockHpAtThreshold + onEnterHealRatio=0.35 → “锁1%后加算回血至36%”，由 applyDamageWithPhaseLocks 通用实现；revival 计数存于 channelTotals.revivals（仅当通道统计初始化）。",
+      "phases": [
+        {
+          "phaseIndex": 1,
+          "name": "葬灭帝躯",
+          "hpThresholdPct": 1,
+          "atkMult": 1,
+          "lockHpAtThreshold": true,
+          "dmgReductionBonus": 0.24,
+          "periodicHeal": {
+            "cycleSec": 10,
+            "hpRatio": 0.025,
+            "label": "帝躯回生"
+          }
+        },
+        {
+          "phaseIndex": 2,
+          "name": "黑棺回生",
+          "hpThresholdPct": 0.01,
+          "atkMult": 1.14,
+          "lockHpAtThreshold": true,
+          "onEnterHealRatio": 0.35,
+          "invulnerableSec": 0
+        },
+        {
+          "phaseIndex": 3,
+          "name": "回生断绝",
+          "hpThresholdPct": 0.15,
+          "atkMult": 1.2,
+          "lockHpAtThreshold": true
+        }
+      ]
+    },
+    "spiritBossRange": {
+      "soulPhasesCount": 3,
+      "fourPhasesCount": 3
+    }
+  },
+  "engineCapabilities": {
+    "reusableFields": [
+      "phases[].hpThresholdPct + lockHpAtThreshold（锁血）",
+      "phases[].onEnterHealRatio（≤0.35 阶段回复，可充当一次性“复苏”回血）",
+      "phases[].shieldHpRatio（护盾）",
+      "phases[].atkMult/defMult/attackSpeedMult/dmgReductionBonus",
+      "periodicHeal（周期回血）",
+      "playerOutputDebuff（周期输出压制）",
+      "skills（阶段技能）",
+      "onEnterNarrative"
+    ],
+    "revivalCountSemantics": "runtime.channelTotals 仅在存在 periodicHeal 或 playerOutputDebuff 的阶段时初始化（bossPhaseEngine.ts:63-66），故无这些字段的纯复生 Boss 不会得到 channelTotals.revivals 计数。",
+    "whatIsMissingForTrueRevival": [
+      "“伤害致死瞬间强制改为回生并清空/重置阶段”的独立 revive 语义（当前只能靠 hpThresholdPct=0.01 锁血+onEnterHealRatio 模拟，语义上敌人从未真正死亡）",
+      "独立的 reviveCount/maxRevive 字段与“复生耗尽才结算掉落”的掉落门控",
+      "复生状态持久化（bossPhaseState 每次开战由 init 重建，不能跨战斗持久化多段复生次数；单场内计数可运行）"
+    ],
+    "timing": "phases 仅在场内 runtime，重开战斗自动重置；离线由 simulateOfflineMultiPhaseBossEncounter 走同一引擎。",
+    "dropRewardRelation": "combatSystem 仅在 monsterHp<=0 时执行击杀结算（掉落/记录/任务）；阶段锁血不触发结算，因此复用锁血+回血不会提前发奖。",
+    "tenAncestorsIsolation": "十祖复生账本为 v12.ancestorsTracker / v12AncestorVictoryEvents / revivalObservedCount（volume12System.recordV12CombatVictory），与外围普通怪/Boss阶段运行时完全分离；外围不含 VOLUME12_ANCESTOR_BOSS_IDS。"
+  },
+  "classification": {
+    "directlyReusable": [
+      "阶段阈值的锁血/护盾/减伤/技能/周期回血/周期输出压制",
+      "以 onEnterHealRatio 实现的“单次回血式复苏”"
+    ],
+    "needsNewCapability": [
+      "独立死亡触发复生（保留击杀判定但阻止结算）与次数上限、复生后阶段重置、跨场持久计数（若设计需要）"
+    ]
+  },
+  "conclusion": "外围三图当前无任何实际生效的“击杀-复生”玩法；仅有“非活动配置文本”。若要实现世界观中的“诡异生灵倒下后借灰雾重组复生”，需 GPT 设计并在公共阶段引擎新增最小独立字段，或按通道 Boss 先例用阶段锁血+阶段回血实现（一次性）。不得直接复用/污染十祖终局复生账本。"
+}

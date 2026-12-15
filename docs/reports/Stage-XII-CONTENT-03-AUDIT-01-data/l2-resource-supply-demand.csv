@@ -1,0 +1,35 @@
+section,id_or_checkpoint,label,authority,required_or_produced_L2,qty_or_range,condition_or_respawn,notes
+demand_breakthrough,r29_half_jidao_4,半步祭道四重,P4,2,permanent,"{""minDaoTraceInsight"":55,""minTenFiendsDefeated"":6,""requireAnlanXiandiDefeated"":true,""requireAnlanJidaoDefeated"":null,""requiredUnlockedMapId"":null,""requireAltarProtectorCleared"":null,""minSageMarks"":null,""minAllResearchPct"":null,""minSuppressedAncestors"":null}",R29内部进阶消耗
+demand_breakthrough,r29_half_jidao_5,半步祭道五重,P4,4,permanent,"{""minDaoTraceInsight"":68,""minTenFiendsDefeated"":8,""requireAnlanXiandiDefeated"":null,""requireAnlanJidaoDefeated"":null,""requiredUnlockedMapId"":null,""requireAltarProtectorCleared"":null,""minSageMarks"":null,""minAllResearchPct"":null,""minSuppressedAncestors"":null}",R29内部进阶消耗
+demand_breakthrough,r29_half_jidao_6,半步祭道六重,P5,6,permanent,"{""minDaoTraceInsight"":80,""minTenFiendsDefeated"":10,""requireAnlanXiandiDefeated"":null,""requireAnlanJidaoDefeated"":true,""requiredUnlockedMapId"":""xii_m18_myriad_emperor_bastion"",""requireAltarProtectorCleared"":null,""minSageMarks"":null,""minAllResearchPct"":null,""minSuppressedAncestors"":null}",R29内部进阶消耗
+demand_breakthrough,r29_half_jidao_7,半步祭道七重,P6,10,permanent,"{""minDaoTraceInsight"":92,""minTenFiendsDefeated"":null,""requireAnlanXiandiDefeated"":null,""requireAnlanJidaoDefeated"":null,""requiredUnlockedMapId"":""xii_m20_ancestor_slumber_court"",""requireAltarProtectorCleared"":null,""minSageMarks"":2,""minAllResearchPct"":null,""minSuppressedAncestors"":null}",R29内部进阶消耗
+demand_breakthrough,r29_half_jidao_8,半步祭道八重,P7,15,permanent,"{""minDaoTraceInsight"":105,""minTenFiendsDefeated"":null,""requireAnlanXiandiDefeated"":null,""requireAnlanJidaoDefeated"":null,""requiredUnlockedMapId"":""xii_m22_myriad_ancestor_altar_periphery"",""requireAltarProtectorCleared"":null,""minSageMarks"":4,""minAllResearchPct"":null,""minSuppressedAncestors"":null}",R29内部进阶消耗
+demand_breakthrough,r29_half_jidao_9,半步祭道九重,P8,20,permanent,"{""minDaoTraceInsight"":120,""minTenFiendsDefeated"":null,""requireAnlanXiandiDefeated"":null,""requireAnlanJidaoDefeated"":null,""requiredUnlockedMapId"":""xii_m23_ten_ancestor_oblivion_hall"",""requireAltarProtectorCleared"":true,""minSageMarks"":null,""minAllResearchPct"":null,""minSuppressedAncestors"":null}",R29内部进阶消耗
+demand_breakthrough,r29_jidao_initial,祭道初成,P9,30,permanent,"{""minDaoTraceInsight"":130,""minTenFiendsDefeated"":null,""requireAnlanXiandiDefeated"":null,""requireAnlanJidaoDefeated"":null,""requiredUnlockedMapId"":null,""requireAltarProtectorCleared"":null,""minSageMarks"":null,""minAllResearchPct"":75,""minSuppressedAncestors"":1}",R29内部进阶消耗
+demand_breakthrough,r29_jidao_steady,祭道稳固,P9,40,permanent,"{""minDaoTraceInsight"":140,""minTenFiendsDefeated"":null,""requireAnlanXiandiDefeated"":null,""requireAnlanJidaoDefeated"":null,""requiredUnlockedMapId"":null,""requireAltarProtectorCleared"":null,""minSageMarks"":null,""minAllResearchPct"":85,""minSuppressedAncestors"":5}",R29内部进阶消耗
+demand_breakthrough,r29_jidao_deep,祭道深耕,P10,50,permanent,"{""minDaoTraceInsight"":150,""minTenFiendsDefeated"":null,""requireAnlanXiandiDefeated"":null,""requireAnlanJidaoDefeated"":null,""requiredUnlockedMapId"":null,""requireAltarProtectorCleared"":null,""minSageMarks"":6,""minAllResearchPct"":90,""minSuppressedAncestors"":10}",R29内部进阶消耗
+demand_research,act_res_pri_l2_analysis,析解 L2 原初样本,P3,10,2 x 5,minTrackPct=30,track=primordial
+demand_research,act_res_pri_l2_deep_synthesis,终局前原初本质总成,P7,8,4 x 2,minTrackPct=85,track=primordial
+demand_research,act_res_rev_final_cut,推演终局断供斩链,P7,2,2 x 1,minTrackPct=85,track=revival
+demand_research,act_res_con_final_synthesis,推演意识阻断协议,P7,2,2 x 1,minTrackPct=85,track=consciousness
+demand_total,TOTAL_L2_DEMAND,R29进阶177 + 研究动作22,,199,永久累计,,仅统计当前生产配置的全部L2消耗;无其它L2配方或装备消耗
+supply,node_v12_m14_isolation_sampling,XII-14 隔离采样节点,P3,2,2,一次性节点,mapId=xii_m14_ominous_infection_plain
+supply,v12_mob_altar_zealot_emperor,祭坛狂信诡帝,P7,1-1 x 0.4,1-1,每次击杀掉落; 有效重生 0s (raw null),mapId=xii_m22_myriad_ancestor_altar_periphery
+supply,v12_boss_anlan_xiandi,仙帝·安澜,P3,1-2 x 1,1-2,每次击杀掉落; 有效重生 3600s (raw 2400),mapId=xii_m16_jidao_severed_mountain
+supply,v12_boss_anlan_jidao,祭道·安澜,P4,2-4 x 1,2-4,每次击杀掉落; 有效重生 3600s (raw 2400),mapId=xii_m16_jidao_severed_mountain
+supply,v12_boss_anlan_altar_protector,祭道·安澜（祭坛护法）,P7,3-5 x 1,3-5,每次击杀掉落; 有效重生 3600s (raw 2400),mapId=xii_m22_myriad_ancestor_altar_periphery
+supply,v12_boss_plateau_consciousness,高原意识（原初终极祭坛）,P10,5-8 x 1,5-8,每次击杀掉落; 有效重生 5400s (raw 3600),mapId=xii_m24_primordial_ultimate_altar
+checkpoint,P2 进入 XII-10,三条主通道完成+dao>=15,P2,0,,进入外围无需L2,
+checkpoint,P3 进入 XII-14 (首次),第四篇外围主线+dao>=40,P3,0,,半祭二/三重只用L1;P3无L2硬需求,
+checkpoint,首次挑战十凶,十凶boss minAuthority=P3,P3,0,,无L2门槛,
+checkpoint,首次挑战仙帝安澜,v12_boss_anlan_xiandi minAuthority=P3,P3,0,,"首杀掉落1-2 L2(P3即可反复击杀,有效重生3600s)",
+checkpoint,P4 (十凶试锋),6十凶+安澜仙帝+采样/解析节点+dao>=55,P4,0,,P4本身不消耗L2;此后可开half_jidao_4(2 L2)与祭道安澜(2-4 L2/杀),
+checkpoint,首次挑战祭道安澜,half_jidao_4需2 L2且需先败安澜仙帝,P4,2,,XII-14节点一次性+2刚好满足half_jidao_4,
+checkpoint,P5 (轮回调查),10十凶+祭道安澜+XII-17启封+dao>=80,P5,0,,无额外L2,
+checkpoint,P6 (复活机制解析),XII-18/19全节点+core boss+dao>=90,P6,0,,无L2,
+checkpoint,P7 (核心断脉/祭坛外围),研究 意识75/原初20/复活60 + 双极互证 + dao>=103,P7,0,,原初20 = m05 5 + m14 10 + 祭道安澜 5 (无需L2);或 L1解析30,
+checkpoint,P8 (六印会盟),XII-22节点+护法安澜+6印+dao>=120,P8,0,,"护法安澜(P7, 3-5 L2/杀, 重生3600s) + 狂信诡帝(0.4x1)",
+checkpoint,P9 (祭道初阶准入),三研究>=75 + 镇压>=1始祖(P8 Boss) + dao>=130,P9,8,,"原初75: 20自然+L1 30=50, 需L2解析4次=8 L2 → 82%",
+checkpoint,R29 祭道初成突破 (P9),r29_jidao_initial,P9,30,,需30 L2; P9时仅能靠安澜/护法反复击杀(每轮~60分钟),
+checkpoint,P10 (终极祭坛准入),三研究>=90 + 十祖10/10 + dao150 + XII-23/24节点,P10,10,,原初90需L2解析5次=10 L2(50+40); 深处合成可再+10需额外8 L2,
+checkpoint,R29 祭道稳固/深耕,r29_jidao_steady 40 + r29_jidao_deep 50,P9/P10,90,,"全部靠安澜/护法/高原意识反复击杀(高原意识 P10 5-8/杀, 重生5400s)",

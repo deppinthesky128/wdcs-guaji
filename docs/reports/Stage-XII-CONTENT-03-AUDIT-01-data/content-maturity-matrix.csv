@@ -1,0 +1,8 @@
+mapId,name,grade,existingContent,evidenceNote,recommendation
+xii_m10_grey_fog_border,XII-10 灰雾边境,C,"1 main node,1 quest(ch4_01),1 normal mob,1 NPC(shop),gather wood; no side/hidden/repeat/puzzle; boss none",进入外围首图：地图/任务/商店/采集/侵蚀可用；但无独特玩法、无Boss,外围起点，可复用公共系统加节点/机关
+xii_m11_eternal_sacrifice_war_plain,XII-11 万古祭战原,D,"1 main node,1 quest(ch4_02),1 elite(复生诡异仙王); no gathering action actually available (declared gather req m10)",仅过渡/解锁 m12,无采集可用、无Boss；需补内容
+xii_m12_era_samsara_sea,XII-12 纪元轮回海,C,"1 main node,1 quest(ch4_03 → tech_eternal_immortality),1 boss(万古祭战诡异仙帝,无phases),gather herb; no side/hidden/repeat/puzzle",具备地图/任务/Boss/探索/采集基础配置，但Boss无阶段无机制、无独特玩法,补Boss机制与支线/隐藏
+xii_m13_huang_solitary_battle_ruins,XII-13 荒帝独战遗址,D,"1 main node,1 quest(ch4_04),0 monsters",仅剧情与解锁缓冲入口；无战斗/采集,需补战斗/探索内容
+xii_m14_ominous_infection_plain,XII-14 不祥侵染原,B,"1 main node(给L2x2),1 quest(ch5_01),1 normal mob,2 boss(九幽獓/打神石,纯tag),gather demon_core_hunt + herb; no side/hidden/repeat/puzzle",有首批十凶与L2采样但无机制,十凶机制化(GPT设计)
+xii_m15_ten_fiends_corruption_domain,XII-15 十凶堕化域,B,"1 main node,1 quest(ch5_02),4 bosses(天角蚁/鲲鹏/真龙/天凤;仅天凤有2阶段),declared gather points to m14","4凶仅天凤有阶段,其余tag-only",补十凶机制与玩法纵深
+xii_m16_jidao_severed_mountain,XII-16 祭道断界山,B,"1 main node,1 quest(ch5_03),4 bosses(麒麟/雷帝/蛄/九叶剑草 tag-only)+安澜仙帝(2phases)+祭道安澜(2phases)",安澜两阶段可执行；四凶tag-only,补四凶机制、L2产出与再战关系
