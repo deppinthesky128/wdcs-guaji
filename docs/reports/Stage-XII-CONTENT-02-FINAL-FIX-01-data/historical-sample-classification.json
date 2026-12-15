@@ -1,0 +1,91 @@
+{
+  "generatedAt": "2026-01-21T13:12:02.900Z",
+  "policy": "Historical results and files are preserved unchanged. Samples with gate-bypassed talents, injected titles, or unproven inputs are reclassified as manual-input comparison/stress samples or map-gate/flow verification samples, not strict legal-growth first-clear proof.",
+  "historicalSamples": [
+    {
+      "id": "IMPL-B-A",
+      "location": "docs/reports/Stage-XII-CONTENT-02-IMPL-B-VERIFY-01-data/legal-growth-sources.json",
+      "description": "Low-growth control (XI-17 fixture, no added growth)",
+      "classification": "legal_low_growth_control",
+      "legalStatus": "Retained as withdrawal control; not a clear proof.",
+      "evidence": "ATK 9.057e22, DEF 2.602e23, MaxHP 3.264e24, safe retreat 23.8s phase 1"
+    },
+    {
+      "id": "IMPL-B-B",
+      "location": "docs/reports/Stage-XII-CONTENT-02-IMPL-B-VERIFY-01-data/legal-growth-sources.json",
+      "description": "Basic legal growth (sect + dao tier<=3)",
+      "classification": "legal_basic_growth_control",
+      "legalStatus": "Retained; safe retreat 33.9s phase 1.",
+      "evidence": "ATK 1.128e23, DEF 3.456e23, MaxHP 4.331e24"
+    },
+    {
+      "id": "IMPL-B-C",
+      "location": "docs/reports/Stage-XII-CONTENT-02-IMPL-B-VERIFY-01-data/",
+      "description": "Tomb-era complete growth (sect+dao+pre-injected gear+LEGAL_TALENTS via grantTalentFromDrop)",
+      "classification": "manual_input_comparison",
+      "legalStatus": "Not strict legal proof: talents granted via grantTalentFromDrop bypass canUnlockTalent gates; pre-injected gear disclosed test input.",
+      "evidence": "Old FINAL provenance recorded canUnlockTalent=false for all listed talents on XI-17 fixture."
+    },
+    {
+      "id": "IMPL-B-D",
+      "location": "docs/reports/Stage-XII-CONTENT-02-IMPL-B-VERIFY-01-data/",
+      "description": "Soul-completed + refined + forged blade + C-type growth incl. gate-bypassed talents",
+      "classification": "manual_input_comparison",
+      "legalStatus": "Production-acquired soul/P1/refined/blade legal; talents gate-bypassed in sample. Corrected gate-clean G2 removes talents and still clears (see corrected-g2-30seeds).",
+      "evidence": "IMPL-B 30/30 result retained as historical reference only."
+    },
+    {
+      "id": "IMPL-C-G0",
+      "location": "docs/reports/Stage-XII-CONTENT-02-IMPL-C-data/legal-growth-sources.json",
+      "description": "Four-poles low growth baseline (A-type)",
+      "classification": "legal_low_growth_control",
+      "legalStatus": "Stopped at elite pole ominous dao; retained.",
+      "evidence": "ATK 8.892e22 / safe stop at v12_elite_pole_ominous_dao"
+    },
+    {
+      "id": "IMPL-C-G1",
+      "location": "docs/reports/Stage-XII-CONTENT-02-IMPL-C-data/legal-growth-sources.json + legal-growth-battles-30seeds.csv",
+      "description": "C-type growth with LEGAL_TALENTS via grantTalentFromDrop; 30/30 win in 3.2s median reported",
+      "classification": "manual_input_comparison_not_strict_legal_proof",
+      "legalStatus": "No longer cited as strict legal-growth 30-seed proof. Talents gate-bypassed (canUnlock false on fixture). Historical 30/30 file retained unchanged.",
+      "evidence": "FINAL-03 corrected gate-clean G1 loses in 19.7s at phase 2."
+    },
+    {
+      "id": "IMPL-C-G2-original",
+      "location": "docs/reports/Stage-XII-CONTENT-02-IMPL-C-data/legal-growth-sources.json",
+      "description": "Soul+tomb+refined+blade + C-type growth incl. gate-bypassed talents",
+      "classification": "manual_input_comparison",
+      "legalStatus": "Production soul/tomb/refined/blade parts legal; talents gate-bypassed. Superseded for evidence purposes by corrected_G2_gate_clean.",
+      "evidence": "FINAL corrected gate-clean G2 (no talents/titles) passed in 8.8s; FIX-01 reproducible sample passes 30/30 (see corrected-g2-30seeds-summary.json)."
+    },
+    {
+      "id": "IMPL-C-G3",
+      "location": "docs/reports/Stage-XII-CONTENT-02-IMPL-C-data/legal-growth-sources.json",
+      "description": "G2 + 12 titles directly injected into combatBuild + 4 extra gate-bypassed talents",
+      "classification": "manual_input_stress_test",
+      "legalStatus": "Stress/ceiling observation only: 12 titles directly injected and 4 talents gate-bypassed; inflated ATK 5.11e24 vs gate-clean 8.20e23. Not legal proof.",
+      "evidence": "FINAL-03 corrected gate-clean G3 passed 8.1s; raw G3 retained."
+    },
+    {
+      "id": "FINAL-six-orders-and-minimal-route",
+      "location": "docs/reports/Stage-XII-CONTENT-02-FINAL-data/three-channel-final-route-matrix.json",
+      "description": "As-delivered G1 sample (LEGAL_TALENTS via grantTalentFromDrop) used for 6 orders / gate matrix / minimal route",
+      "classification": "map_gate_and_flow_verification_sample",
+      "legalStatus": "Six-order results remain valid for map/quest gating and flow verification only; not claimed as strict legal-growth all-order first clears. FIX-01 adds a gate-clean full mainline route (soul→tomb→four→XII-10) and gate-clean entry independence.",
+      "evidence": "Corrected gate-clean route in corrected-growth-route.json; original matrix preserved."
+    },
+    {
+      "id": "corrected_G2_gate_clean",
+      "location": "docs/reports/Stage-XII-CONTENT-02-FINAL-FIX-01-data/",
+      "description": "New FIX-01 gate-clean G2: no talents, no injected titles, +0 gear only, production-acquired XII growth",
+      "classification": "strict_legal_growth_proof_sample",
+      "legalStatus": "Strict legal growth sample for FINAL-FIX-01: full legal mainline route enters XII-10; 30/30 S2 wins. Pre-XI equipment/staging disclosed as test initial input (reachable production sources documented).",
+      "evidence": "ATK 6.5165e+23 / DEF 7.4232e+23 / MaxHP 9.6575e+24; 30/30 S2 wins; TTK 5.3/7.4/10.2s; all phase 1>2>3; zero optional content."
+    }
+  ],
+  "unchangedHistoricalFiles": [
+    "docs/reports/Stage-XII-CONTENT-02-IMPL-B-VERIFY-01.md (+ data dir)",
+    "docs/reports/Stage-XII-CONTENT-02-IMPL-C.md (+ data dir)",
+    "docs/reports/Stage-XII-CONTENT-02-FINAL.md (+ data dir)"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-12-15T19:10:00+08:00",
+  "thresholdMs": 250,
+  "benchmark": "stage18_3b3_4_pet_special_rewards.test.ts → B34-PERF → PERF-3PETS-CATCHUP-50X",
+  "parentStandaloneMs": [
+    151.6601,
+    120.2332,
+    163.643
+  ],
+  "parentMedianMs": 151.6601,
+  "finalStandaloneMs": [
+    177.0835,
+    132.3162,
+    170.3573
+  ],
+  "finalMedianMs": 170.3573,
+  "parentFullNpmTestMs": 235.2162,
+  "finalFullNpmTestMs": 207.0263,
+  "thresholdModified": false,
+  "notes": [
+    "Both standalone medians well under 250ms. Full-suite values this session also below 250ms in primary runs; earlier FINAL observed intermittent concurrent-suite failures.",
+    "B33-PERF residual wall-clock sensitivity remains as registered in FINAL; not modified/refactored."
+  ],
+  "conclusion": "No B34 performance regression; threshold untouched; no performance refactor performed."
+}

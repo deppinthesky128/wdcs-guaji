@@ -1,0 +1,229 @@
+{
+  "generatedAt": "2026-12-15T19:10:00+08:00",
+  "environment": {
+    "node": "v22.23.4",
+    "npm": "10.9.9",
+    "git": "2.55.0.windows.3",
+    "typescript": "7.0.2",
+    "vite": "8.4.3",
+    "tsx": "4.23.16",
+    "esbuild": "0.25.12",
+    "os": "win32",
+    "dependencies": "Junction to same shared node_modules as parent; no package.json/lockfile changes"
+  },
+  "xiiTestFiles": [
+    "src/game/stage_xii_batch3_3a1.test.ts",
+    "src/game/stage_xii_batch3_3a2.test.ts",
+    "src/game/stage_xii_batch3_3a2_r1.test.ts",
+    "src/game/stage_xii_batch3_3a2_r2.test.ts",
+    "src/game/stage_xii_batch3_3a3_1.test.ts",
+    "src/game/stage_xii_batch3_3a3_2.test.ts",
+    "src/game/stage_xii_batch3_3a3_2_r1.test.ts",
+    "src/game/stage_xii_batch3_3a4.test.ts",
+    "src/game/stage_xii_batch3_3a4_4_r1.test.ts",
+    "src/game/stage_xii_batch3_3a4_4_r3.test.ts",
+    "src/game/stage_xii_batch3_3a4_4_r3_r1.test.ts",
+    "src/game/stage_xii_batch3_polish_01.test.ts",
+    "src/game/stage_xii_batch4_a.test.ts",
+    "src/game/stage_xii_batch4_b.test.ts",
+    "src/game/stage_xii_batch4_c.test.ts",
+    "src/game/stage_xii_batch4_c_fix01.test.ts",
+    "src/game/stage_xii_batch4_c_fix02.test.ts",
+    "src/game/stage_xii_batch4_d_a.test.ts",
+    "src/game/stage_xii_batch4_d_a_fix01.test.ts",
+    "src/game/stage_xii_batch4_d_b.test.ts",
+    "src/game/stage_xii_batch4_d_b_fix01.test.ts",
+    "src/game/stage_xii_batch4_d_c.test.ts",
+    "src/game/stage_xii_batch4_d_d.test.ts",
+    "src/game/stage_xii_batch4_d_d_fix01.test.ts",
+    "src/game/stage_xii_batch4_d_d_fix02.test.ts",
+    "src/game/stage_xii_batch4_d_d_fix03.test.ts",
+    "src/game/stage_xii_batch4_d_d_fix04.test.ts",
+    "src/game/stage_xii_batch4_d_d_fix05.test.ts",
+    "src/game/stage_xii_batch4_d_d_fix06.test.ts",
+    "src/game/stage_xii_batch4_d_d_fix07.test.ts",
+    "src/game/stage_xii_batch4_d_e.test.ts",
+    "src/game/stage_xii_content_01_impl.test.ts",
+    "src/game/stage_xii_content_01_route_verify.test.ts",
+    "src/game/stage_xii_content_02_combat.test.ts",
+    "src/game/stage_xii_content_02_final.test.ts",
+    "src/game/stage_xii_content_02_final_fix_01_growth.test.ts",
+    "src/game/stage_xii_content_02_final_fix_01_soul_cycle.test.ts",
+    "src/game/stage_xii_content_02_final_fix_01_title.test.ts",
+    "src/game/stage_xii_content_02_growth.test.ts",
+    "src/game/stage_xii_content_02_impl_a.test.ts",
+    "src/game/stage_xii_content_02_impl_b.test.ts",
+    "src/game/stage_xii_content_02_impl_b_verify.test.ts",
+    "src/game/stage_xii_content_02_impl_c.test.ts",
+    "src/game/stage_xii_content_02_matrix.test.ts",
+    "src/game/stage_xii_content_02_play.test.ts",
+    "src/game/stage_xii_map_01.test.ts",
+    "src/game/stage_xii_realm_harden_01.test.ts",
+    "src/game/stage_xii_realm_harden_02.test.ts",
+    "src/game/stage_xii_realm_implement_01_b1.test.ts",
+    "src/game/stage_xii_realm_implement_01_b2.test.ts"
+  ],
+  "xiiTestFileCount": 50,
+  "commands": [
+    {
+      "name": "Title专项（FIX-A新增）",
+      "cmd": "node --import tsx --test src/game/stage_xii_content_02_final_fix_01_title.test.ts",
+      "tests": 5,
+      "pass": 5,
+      "fail": 0
+    },
+    {
+      "name": "Growth修正专项（FIX-B新增）",
+      "cmd": "node --import tsx --test src/game/stage_xii_content_02_final_fix_01_growth.test.ts",
+      "tests": 3,
+      "pass": 3,
+      "fail": 0
+    },
+    {
+      "name": "Soul周期专项（FIX-C新增）",
+      "cmd": "node --import tsx --test src/game/stage_xii_content_02_final_fix_01_soul_cycle.test.ts",
+      "tests": 2,
+      "pass": 2,
+      "fail": 0
+    },
+    {
+      "name": "IMPL-0公共引擎全部专项（4文件）",
+      "cmd": "node --import tsx --test src/game/stage_xii_content_02_combat.test.ts src/game/stage_xii_content_02_growth.test.ts src/game/stage_xii_content_02_matrix.test.ts src/game/stage_xii_content_02_play.test.ts",
+      "tests": 13,
+      "pass": 13,
+      "fail": 0
+    },
+    {
+      "name": "IMPL-A",
+      "cmd": "node --import tsx --test src/game/stage_xii_content_02_impl_a.test.ts",
+      "tests": 2,
+      "pass": 2,
+      "fail": 0
+    },
+    {
+      "name": "IMPL-B",
+      "cmd": "node --import tsx --test src/game/stage_xii_content_02_impl_b.test.ts",
+      "tests": 9,
+      "pass": 9,
+      "fail": 0
+    },
+    {
+      "name": "IMPL-B-VERIFY-01",
+      "cmd": "node --import tsx --test src/game/stage_xii_content_02_impl_b_verify.test.ts",
+      "tests": 6,
+      "pass": 6,
+      "fail": 0
+    },
+    {
+      "name": "IMPL-C",
+      "cmd": "node --import tsx --test src/game/stage_xii_content_02_impl_c.test.ts",
+      "tests": 4,
+      "pass": 4,
+      "fail": 0
+    },
+    {
+      "name": "FINAL",
+      "cmd": "node --import tsx --test src/game/stage_xii_content_02_final.test.ts",
+      "tests": 3,
+      "pass": 3,
+      "fail": 0
+    },
+    {
+      "name": "XII全部专项",
+      "cmd": "node --import tsx --test src/game/stage_xii_*.test.ts",
+      "files": 50,
+      "tests": 381,
+      "pass": 381,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "note": "FINAL 47 files/371 tests → FIX-01 50 files/381 tests (+10 = title 5 + growth 3 + soul cycle 2)"
+    },
+    {
+      "name": "XI-17全部专项",
+      "cmd": "node --import tsx --test src/game/stage_xi17*.test.ts",
+      "tests": 111,
+      "pass": 110,
+      "fail": 1,
+      "note": "only not ok 5 V11 Explore Stat Reward Scope... (same registered historical failure as parent/FINAL)"
+    },
+    {
+      "name": "存档安全+六槽位",
+      "cmd": "npm run test:save-safety",
+      "tests": 17,
+      "pass": 17,
+      "fail": 0
+    },
+    {
+      "name": "零古地府完整路线",
+      "cmd": "node --import tsx --test src/game/stage_xii_content_01_impl.test.ts",
+      "tests": 9,
+      "pass": 9,
+      "fail": 0
+    },
+    {
+      "name": "Test193全节点遍历",
+      "cmd": "node --import tsx --test --test-name-pattern \"Stage 15 Test 193\" src/game/engine.test.ts",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0
+    },
+    {
+      "name": "生产配置审计",
+      "cmd": "node --import tsx tools/audit-xii-channels.mjs",
+      "exit": 0,
+      "output": [
+        "IMPL-C PASS",
+        "IMPL-B PASS",
+        "IMPL-A PASS"
+      ]
+    },
+    {
+      "name": "58项奖励守恒审计",
+      "cmd": "node --import tsx tools/final-fix-verify-reward-conservation.mjs",
+      "exit": 0,
+      "sources": 58,
+      "copper": 165500000
+    },
+    {
+      "name": "TypeScript",
+      "cmd": "npm run lint",
+      "exit": 0
+    },
+    {
+      "name": "生产构建",
+      "cmd": "npm run build",
+      "exit": 0,
+      "note": "Vite 8.4.3 built ~1.25s"
+    },
+    {
+      "name": "全量npm test（最终主运行#2）",
+      "cmd": "npm test",
+      "tests": 405,
+      "pass": 378,
+      "fail": 27,
+      "skipped": 0,
+      "cancelled": 0,
+      "note": "npm test explicit file list does not include stage_xii_*.test.ts; XII专项 run separately above"
+    },
+    {
+      "name": "全量npm test（父版同环境）",
+      "cmd": "npm test",
+      "tests": 405,
+      "pass": 378,
+      "fail": 27,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    {
+      "name": "git diff --check",
+      "cmd": "git diff --check HEAD",
+      "exit": 0
+    }
+  ],
+  "newFocusedSuites": [
+    "title 5/5",
+    "growth 3/3",
+    "soul cycle 2/2"
+  ]
+}

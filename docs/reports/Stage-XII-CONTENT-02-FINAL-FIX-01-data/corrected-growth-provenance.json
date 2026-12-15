@@ -1,0 +1,350 @@
+{
+  "generatedAt": "2026-01-21T13:12:02.900Z",
+  "sampleId": "corrected_G2_gate_clean",
+  "description": "FINAL-FIX-01 gate-clean G2 legal growth sample. Built through production APIs from disclosed XI-17 fixture inputs; contains no gate-bypassed talents, no injected titles, no forbidden post-target sources.",
+  "baselineFixture": "src/game/stage_xii_content_02_player.ts previousVolume() (XI-17 mainline fixture; disclosed test initial input)",
+  "growthSources": [
+    {
+      "id": "eq_xiandi_dawn_halberd",
+      "kind": "equipment_disclosed_fixture_input",
+      "slot": "weapon",
+      "enhanceLevel": 0,
+      "via": "XI-17 previousVolume fixture (+0)"
+    },
+    {
+      "id": "eq_xiandi_eternal_robe",
+      "kind": "equipment_disclosed_fixture_input",
+      "slot": "top",
+      "enhanceLevel": 0,
+      "via": "XI-17 previousVolume fixture (+0)"
+    },
+    {
+      "id": "eq_jidao_origin_armor",
+      "kind": "equipment_disclosed_fixture_input",
+      "slot": "shoulder",
+      "enhanceLevel": 0,
+      "via": "XI-17 previousVolume fixture (+0)"
+    },
+    {
+      "id": "eq_beyond_origin_warcloak",
+      "kind": "equipment_disclosed_fixture_input",
+      "slot": "cloak",
+      "enhanceLevel": 0,
+      "via": "XI-17 previousVolume fixture (+0)"
+    },
+    {
+      "id": "eq_beyond_origin_greaves",
+      "kind": "equipment_disclosed_fixture_input",
+      "slot": "shoes",
+      "enhanceLevel": 0,
+      "via": "XI-17 previousVolume fixture (+0)"
+    },
+    {
+      "id": "eq_beyond_origin_talisman",
+      "kind": "equipment_disclosed_fixture_input",
+      "slot": "necklace",
+      "enhanceLevel": 0,
+      "via": "XI-17 previousVolume fixture (+0)"
+    },
+    {
+      "id": "sect_taixu_immortal",
+      "kind": "sect",
+      "via": "joinSect (reqRealmIndex 13 + immortal)"
+    },
+    {
+      "id": "dao_tree:body+sword:tier<=4",
+      "kind": "dao_tree",
+      "nodes": 96,
+      "spentPoints": 238,
+      "totalPoints": 465,
+      "via": "syncDaoTreePointsForRealm + unlockDaoNode"
+    },
+    {
+      "id": "eq_v11_beginningless_ring",
+      "kind": "equipment_disclosed_pre_xi_input",
+      "enhanceLevel": 0,
+      "via": "addItemToInventory + equipInventoryItem (test input, +0)"
+    },
+    {
+      "id": "eq_mod_bone_seal_ring",
+      "kind": "equipment_disclosed_pre_xi_input",
+      "enhanceLevel": 0,
+      "via": "addItemToInventory + equipInventoryItem (test input, +0)"
+    },
+    {
+      "id": "eq_mod_bone_ruler_ring",
+      "kind": "equipment_disclosed_pre_xi_input",
+      "enhanceLevel": 0,
+      "via": "addItemToInventory + equipInventoryItem (test input, +0)"
+    },
+    {
+      "id": "eq_v11_jade_source_crown",
+      "kind": "equipment_disclosed_pre_xi_input",
+      "enhanceLevel": 0,
+      "via": "addItemToInventory + equipInventoryItem (test input, +0)"
+    },
+    {
+      "id": "eq_v11_weird_bane_belt",
+      "kind": "equipment_disclosed_pre_xi_input",
+      "enhanceLevel": 0,
+      "via": "addItemToInventory + equipInventoryItem (test input, +0)"
+    },
+    {
+      "id": "eq_sky_tread_immortal_pants",
+      "kind": "equipment_disclosed_pre_xi_input",
+      "enhanceLevel": 0,
+      "via": "addItemToInventory + equipInventoryItem (test input, +0)"
+    },
+    {
+      "id": "eq_immortal_king_gauntlets",
+      "kind": "equipment_disclosed_pre_xi_input",
+      "enhanceLevel": 0,
+      "via": "addItemToInventory + equipInventoryItem (test input, +0)"
+    },
+    {
+      "id": "eq_eternal_mirror_eyewear",
+      "kind": "equipment_disclosed_pre_xi_input",
+      "enhanceLevel": 0,
+      "via": "addItemToInventory + equipInventoryItem (test input, +0)"
+    },
+    {
+      "id": "soul_channel_mainline",
+      "kind": "channel",
+      "detail": "q_v12_ch1_01..03 claimed via production, soul guardian defeated via production combat, authority P1"
+    },
+    {
+      "id": "r29_internal_refined",
+      "kind": "realm_internal",
+      "detail": "attemptV12R29InternalBreakthrough → xiandiInternalSubStage=refined (legal)"
+    },
+    {
+      "id": "gather_v12_soul_sand",
+      "kind": "material",
+      "detail": "gather_v12_soul_sand on xii_m01 (production)"
+    },
+    {
+      "id": "gather_v12_burial_iron",
+      "kind": "material",
+      "detail": "gather_v12_burial_iron on xii_m04 (production)"
+    },
+    {
+      "id": "gather_v12_star_vein_gold",
+      "kind": "material",
+      "detail": "gather_v12_star_vein_gold on xii_m07 (production)"
+    },
+    {
+      "id": "craft_v12_t1_soul_river_blade",
+      "kind": "equipment",
+      "detail": "startCraftingActivity + equipInventoryItem, enhanceLevel 0"
+    },
+    {
+      "id": "tech_immortal_sutra",
+      "kind": "technique",
+      "detail": "granted/equipped via q_v12_ch1_03 claim (production)"
+    },
+    {
+      "id": "tomb_channel_mainline",
+      "kind": "channel",
+      "detail": "q_v12_ch2_01..03 claimed via production incl. tomb guardian"
+    },
+    {
+      "id": "four_poles_mainline_q1_q2",
+      "kind": "channel",
+      "detail": "q_v12_ch3_01..02 claimed; puz_v12_m08_four_poles_coord_array solved at production node"
+    },
+    {
+      "id": "flag_v12_puz_m08_coords_calibrated",
+      "kind": "flag",
+      "detail": "S1 attenuation: debuffMult×0.60, dmgReductionMult×0.70"
+    },
+    {
+      "id": "flag_v12_m09_law_hub_vented",
+      "kind": "flag",
+      "detail": "S2 attenuation: dmgReductionMult×0.80"
+    }
+  ],
+  "snapshot": {
+    "authority": "P1",
+    "panel": {
+      "atk": 6.51652107798069e+23,
+      "def": 7.423154191776003e+23,
+      "maxHp": 9.657523323933656e+24,
+      "attackSpeed": 3.2,
+      "critRate": 0.935,
+      "critDmg": 2.92,
+      "armorPen": 0.65,
+      "dmgReduction": 0.55,
+      "hitRate": 0.99,
+      "dodgeRate": 0.7,
+      "swordQiDmg": 9.291711790216848e+22,
+      "comboRate": 0.552,
+      "executeDmg": 0.589,
+      "v12Multiplier": 5.3967
+    },
+    "equipment": [
+      {
+        "slot": "weapon",
+        "itemId": "eq_v12_t1_soul_river_blade",
+        "name": "V12-T1·镇魂渡渊剑",
+        "enhanceLevel": 0
+      },
+      {
+        "slot": "top",
+        "itemId": "eq_xiandi_eternal_robe",
+        "name": "映照诸天仙帝袍",
+        "enhanceLevel": 0
+      },
+      {
+        "slot": "shoulder",
+        "itemId": "eq_jidao_origin_armor",
+        "name": "祭道归墟始祖甲",
+        "enhanceLevel": 0
+      },
+      {
+        "slot": "cloak",
+        "itemId": "eq_beyond_origin_warcloak",
+        "name": "超脱源海战氅",
+        "enhanceLevel": 0
+      },
+      {
+        "slot": "shoes",
+        "itemId": "eq_beyond_origin_greaves",
+        "name": "超脱源海战靴",
+        "enhanceLevel": 0
+      },
+      {
+        "slot": "necklace",
+        "itemId": "eq_beyond_origin_talisman",
+        "name": "超脱因果佩",
+        "enhanceLevel": 0
+      },
+      {
+        "slot": "ring2",
+        "itemId": "eq_v11_beginningless_ring",
+        "name": "无始无终·源隙古戒",
+        "enhanceLevel": 0
+      },
+      {
+        "slot": "ring5",
+        "itemId": "eq_mod_bone_seal_ring",
+        "name": "骨印（准仙帝器）",
+        "enhanceLevel": 0
+      },
+      {
+        "slot": "ring6",
+        "itemId": "eq_mod_bone_ruler_ring",
+        "name": "骨尺（准仙帝器）",
+        "enhanceLevel": 0
+      },
+      {
+        "slot": "helmet",
+        "itemId": "eq_v11_jade_source_crown",
+        "name": "白玉清源道冠",
+        "enhanceLevel": 0
+      },
+      {
+        "slot": "belt",
+        "itemId": "eq_v11_weird_bane_belt",
+        "name": "破诡镇魂玉带",
+        "enhanceLevel": 0
+      },
+      {
+        "slot": "bottom",
+        "itemId": "eq_sky_tread_immortal_pants",
+        "name": "踏天不朽战裤",
+        "enhanceLevel": 0
+      },
+      {
+        "slot": "gloves",
+        "itemId": "eq_immortal_king_gauntlets",
+        "name": "镇界仙王拳套",
+        "enhanceLevel": 0
+      },
+      {
+        "slot": "eyewear",
+        "itemId": "eq_eternal_mirror_eyewear",
+        "name": "映照万古天目",
+        "enhanceLevel": 0
+      }
+    ],
+    "techniquesEquipped": [
+      "tech_basic_qi",
+      "tech_basic_fist",
+      "tech_immortal_sutra"
+    ],
+    "titlesOwned": [],
+    "talentsOwned": [],
+    "daoTree": {
+      "unlockedCount": 97,
+      "spentPoints": 238,
+      "totalPoints": 465,
+      "remainingPoints": 227
+    },
+    "sideQuestCount": 0,
+    "relicCount": 0,
+    "preparedState": {
+      "puzM08CoordCalibrated": true,
+      "lawHubVented": true,
+      "prepFourPolesReady": false,
+      "attenuationS2": {
+        "shieldMult": 1,
+        "debuffMult": 0.6,
+        "reviveMult": 1,
+        "periodicHealMult": 1,
+        "dmgReductionMult": 0.5599999999999999,
+        "debuffDurationMult": 1
+      }
+    },
+    "mapsUnlockedXii": [
+      "xii_h01_netherworld_ancient_gate",
+      "xii_m01_wan_hun_ferry",
+      "xii_m02_jiu_qu_soul_river",
+      "xii_m03_counterflow_abyss",
+      "xii_m04_emperor_burial_waste",
+      "xii_m05_myriad_emperor_mausoleum",
+      "xii_m06_black_coffin_sacrifice_cavern",
+      "xii_m07_east_pole_sunken_star",
+      "xii_m08_four_poles_broken_plain",
+      "xii_m09_prison_pillar_abyss"
+    ],
+    "forgedBladeRecipe": {
+      "id": "craft_v12_t1_soul_river_blade",
+      "reqLevel": 95,
+      "skill": "artifactForging",
+      "ingredients": {
+        "mat_v12_soul_sand": 6,
+        "mat_v12_burial_iron": 6,
+        "mat_v12_star_vein_gold": 6
+      },
+      "requiredV12Authority": "P1"
+    }
+  },
+  "legalityChecks": {
+    "noBypassedTalents": true,
+    "noInjectedTitles": true,
+    "noPlus10Enhancement": true,
+    "noXiiPost10Equipment": true,
+    "noEternalImmortality": true,
+    "noPeakOrBeyondDaoBonus": true,
+    "noNetherworldDependency": true,
+    "noSideHiddenRepeatCollectionDependency": true,
+    "fourPolesGuardianNotPreviouslyDefeated": true,
+    "noDirectPanelInjection": true,
+    "noForgedChannelCredentials": true,
+    "s2Prepared": true,
+    "bladeForgedAtPlus0": true,
+    "prestigeOtherInputsDisclosed": true
+  },
+  "forbiddenSourceScan": {
+    "gateBypassedTalentGrants": 0,
+    "directTitleInjection": 0,
+    "enhancementAboveZero": 0,
+    "postXii10Gear": 0,
+    "techEternalImmortality": 0,
+    "peakOrBeyondDaoBonus": 0,
+    "netherworldSideContent": 0,
+    "sideHiddenRepeatCollection": 0,
+    "previouslyDefeatedTargetBoss": 0
+  },
+  "conclusion": "PASS — gate-clean; all new XII growth obtained via production APIs (soul mainline → P1 → refined → 3-map gather → forge +0 blade → equip → tomb mainline → four-poles mainline/array/hub), S2, no bypassed talents/titles."
+}

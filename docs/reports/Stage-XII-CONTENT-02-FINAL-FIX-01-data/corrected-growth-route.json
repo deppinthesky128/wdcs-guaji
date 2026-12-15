@@ -1,0 +1,254 @@
+{
+  "generatedAt": "2026-01-21T13:12:02.900Z",
+  "sampleId": "corrected_G2_gate_clean",
+  "route": "XI-17 fixture (+disclosed pre-XI inputs) → enter XII → soul mainline (3 quests) → soul guardian → P1 → legal refined → gather xii_m01/xii_m04/xii_m07 → forge eq_v12_t1_soul_river_blade (+0) → equip → tomb mainline (3 quests incl. guardian) → four-poles mainline q1/q2 + array + law hub (S2) → four-poles guardian first kill (seed 20261214) → claim q_v12_ch3_03 → P2 → actual map travel into XII-10",
+  "steps": [
+    {
+      "label": "after_base_disclosed_inputs",
+      "authority": "P0",
+      "channelFlags": [],
+      "bossFlags": [],
+      "s2Flags": [],
+      "fourBossDefeated": false,
+      "ch303Status": "none",
+      "ch303Progress": [],
+      "m10Unlocked": false,
+      "currentMapId": "v11_above_sanctuary_anchor",
+      "entryMapsUnlocked": [
+        [
+          "xii_m01_wan_hun_ferry",
+          true
+        ],
+        [
+          "xii_m04_emperor_burial_waste",
+          true
+        ],
+        [
+          "xii_m07_east_pole_sunken_star",
+          true
+        ]
+      ]
+    },
+    {
+      "label": "after_soul_channel_refined_blade",
+      "authority": "P1",
+      "channelFlags": [
+        "flag_v12_ch1_channel_complete"
+      ],
+      "bossFlags": [
+        "flag_v12_ch1_boss_defeated"
+      ],
+      "s2Flags": [],
+      "fourBossDefeated": false,
+      "ch303Status": "none",
+      "ch303Progress": [],
+      "m10Unlocked": false,
+      "currentMapId": "xii_m07_east_pole_sunken_star"
+    },
+    {
+      "label": "after_tomb_channel",
+      "authority": "P1",
+      "channelFlags": [
+        "flag_v12_ch1_channel_complete",
+        "flag_v12_ch2_channel_complete"
+      ],
+      "bossFlags": [
+        "flag_v12_ch1_boss_defeated",
+        "flag_v12_ch2_boss_defeated"
+      ],
+      "s2Flags": [],
+      "fourBossDefeated": false,
+      "ch303Status": "none",
+      "ch303Progress": [],
+      "m10Unlocked": false,
+      "currentMapId": "xii_m06_black_coffin_sacrifice_cavern"
+    },
+    {
+      "label": "before_four_poles_guardian_S2",
+      "authority": "P1",
+      "channelFlags": [
+        "flag_v12_ch1_channel_complete",
+        "flag_v12_ch2_channel_complete"
+      ],
+      "bossFlags": [
+        "flag_v12_ch1_boss_defeated",
+        "flag_v12_ch2_boss_defeated"
+      ],
+      "s2Flags": [
+        "flag_v12_puz_m08_coords_calibrated",
+        "flag_v12_m09_law_hub_vented"
+      ],
+      "fourBossDefeated": false,
+      "ch303Status": "active",
+      "ch303Progress": [
+        1,
+        0,
+        1
+      ],
+      "m10Unlocked": false,
+      "currentMapId": "xii_m09_prison_pillar_abyss"
+    }
+  ],
+  "preBoss": {
+    "authority": "P1",
+    "flags": [
+      "flag_v12_puz_m08_coords_calibrated",
+      "flag_v12_m09_law_hub_vented"
+    ],
+    "channelFlags": [
+      "flag_v12_ch1_channel_complete",
+      "flag_v12_ch2_channel_complete"
+    ],
+    "questStatuses": {
+      "ch103": "claimed",
+      "ch203": "claimed",
+      "ch303": "active",
+      "ch303progress": [
+        1,
+        0,
+        1
+      ]
+    },
+    "defeatedBosses": [
+      [
+        "v12_boss_soul_river_emperor",
+        true
+      ],
+      [
+        "v12_boss_tomb_coffin_emperor",
+        true
+      ],
+      [
+        "v12_boss_four_poles_emperor",
+        false
+      ]
+    ],
+    "m10Unlocked": false
+  },
+  "prePanel": {
+    "atk": 6.51652107798069e+23,
+    "def": 7.423154191776003e+23,
+    "maxHp": 9.657523323933656e+24,
+    "attackSpeed": 3.2,
+    "critRate": 0.935,
+    "critDmg": 2.92,
+    "armorPen": 0.65,
+    "dmgReduction": 0.55
+  },
+  "battle": {
+    "seed": 20261214,
+    "won": true,
+    "reason": "killed",
+    "seconds": 9.5,
+    "minHp": 8.203868029676293e+24,
+    "phasesSeen": [
+      1,
+      2,
+      3
+    ],
+    "phaseSequence": [
+      1,
+      2,
+      3
+    ],
+    "phaseSkipped": false,
+    "shieldSpawns": 1,
+    "shieldDepletions": 1,
+    "killSettlements": 1,
+    "bossDefeatedCount": 1,
+    "copperGained": 35166481,
+    "itemsGainedCount": 403,
+    "daoTraceBefore": 17,
+    "daoTraceAfter": 18,
+    "questStatusBefore": "active",
+    "questStatusAfter": "completed",
+    "questProgressBefore": [
+      1,
+      0,
+      1
+    ],
+    "questProgressAfter": [
+      1,
+      1,
+      1
+    ],
+    "earlySettlement": false,
+    "bossHpEnd": 1.8696414091526927e+24
+  },
+  "postCompletion": {
+    "authority": "P2",
+    "currentMapId": "xii_m10_grey_fog_border",
+    "channelFlags": [
+      "flag_v12_ch1_channel_complete",
+      "flag_v12_ch2_channel_complete",
+      "flag_v12_ch3_channel_complete"
+    ],
+    "bossFlags": [
+      "flag_v12_ch1_boss_defeated",
+      "flag_v12_ch2_boss_defeated",
+      "flag_v12_ch3_boss_defeated"
+    ],
+    "questStatuses": {
+      "ch103": "claimed",
+      "ch203": "claimed",
+      "ch303": "claimed"
+    },
+    "m10Unlocked": true,
+    "actualMapIsM10": true,
+    "relics": 0,
+    "sideQuests": 0,
+    "netherworldSideQuests": 0,
+    "netherworldNodesCompleted": 0,
+    "netherworldEntryFlags": 1
+  },
+  "noOptionalContent": {
+    "sideQuestsAccepted": 0,
+    "relics": 0,
+    "collectionAchievements": 0,
+    "hiddenNodesCompleted": 15,
+    "netherworldSideQuests": 0,
+    "netherworldNodesCompleted": 0,
+    "netherworldEntryFlags": 1
+  },
+  "entryIndependence": {
+    "baseAtXiiEntry": {
+      "label": "after_base_disclosed_inputs",
+      "authority": "P0",
+      "channelFlags": [],
+      "bossFlags": [],
+      "s2Flags": [],
+      "fourBossDefeated": false,
+      "ch303Status": "none",
+      "ch303Progress": [],
+      "m10Unlocked": false,
+      "currentMapId": "v11_above_sanctuary_anchor",
+      "entryMapsUnlocked": [
+        [
+          "xii_m01_wan_hun_ferry",
+          true
+        ],
+        [
+          "xii_m04_emperor_burial_waste",
+          true
+        ],
+        [
+          "xii_m07_east_pole_sunken_star",
+          true
+        ]
+      ]
+    },
+    "note": "At XII entry before any channel completion, first maps of all three channels are unlocked and were used by production travel during the route; no prior channel, side, hidden, repeated or collection content is required."
+  },
+  "assertions": {
+    "soulGuardianDefeated": true,
+    "tombGuardianDefeated": true,
+    "fourGuardianFirstKill": true,
+    "noEarlySettlement": true,
+    "noPhaseSkip": true,
+    "claimOk": true,
+    "authorityP2": true,
+    "m10ActualEntry": true,
+    "zeroOptionalContent": true
+  },
+  "conclusion": "PASS — one complete legal mainline route (zero netherworld/side/hidden/repeat/collection) defeats all three guardians and enters XII-10 through production travel handler."
+}

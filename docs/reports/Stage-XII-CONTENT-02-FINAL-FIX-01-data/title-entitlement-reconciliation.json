@@ -1,0 +1,221 @@
+{
+  "generatedAt": "2026-01-21T13:17:00.800Z",
+  "title": {
+    "id": "title_v12_three_channels_origin",
+    "name": "三道溯源者",
+    "catalogPath": "src/game/data/titlesData.ts#TITLE_CATALOG",
+    "definition": {
+      "id": "title_v12_three_channels_origin",
+      "name": "三道溯源者",
+      "tier": "legendary",
+      "source": "第十二卷 · 三通道总收藏（集齐9件纪元遗物并完成总收藏结算）",
+      "description": "遍历魂河、天帝葬坑与四极浮土，集齐九件纪元遗物，追溯三条古老通道的隐秘源流。零属性纪念称号。",
+      "equippedBonuses": {}
+    },
+    "equippedBonuses": {},
+    "passiveBonuses": {}
+  },
+  "acquisitionChain": "9 claimed side-quest relics → xiiCollectionAchievements.ach_v12_three_channels_origin.rewarded (production sync) → syncV12CollectionTitle → combatBuild.unlockedTitles.push(三道溯源者) (no auto equip) → existing titlesSystem equipTitle/getTitleLibraryEntries/OverviewCharacterView",
+  "backfillPath": "save import normalization → cloneVolume12State → syncVolume12Progress → syncV12CollectionAchievements (no re-pay; already rewarded skipped) → syncV12CollectionTitle (entitlement only). Read-only bad ending skips syncVolume12Progress and syncV12CollectionTitle checks checkGlobalSaveWriteAccess; Mod-disabled skips syncVolume12Progress/isModEnabled false.",
+  "scenarios": {
+    "A_0_relics": {
+      "historicalSave": "IMPL-B/VERIFY-01 K1 (0 relics)",
+      "titleGranted": false,
+      "rewardsUnchanged": true,
+      "conclusion": "PASS — no title without 9 relics/total achievement"
+    },
+    "B_8_relics": {
+      "titleGranted": false,
+      "titleCount": 0,
+      "relics": 8,
+      "conclusion": "PASS — 8/9 relics never grants title or total achievement"
+    },
+    "C_9_relics_unsettled": {
+      "titleGranted": true,
+      "totalCopperSettledOnce": 30000000,
+      "secondImportCopperDelta": 0,
+      "titleCount": 1,
+      "conclusion": "PASS — unsettled total is settled once via existing authoritative sync (not a backfill payout), title granted once; repeat import zero payout"
+    },
+    "D_paid_missing_title": {
+      "titleGranted": true,
+      "titleCount": 1,
+      "copperDelta": 0,
+      "bagsUnchanged": true,
+      "activeTitleAfter": null,
+      "repeatSyncReturned": false,
+      "conclusion": "PASS — only missing title entitlement backfilled; zero reward repayment; activeTitle untouched; idempotent"
+    },
+    "E_paid_owned": {
+      "titleGranted": true,
+      "titleCount": 1,
+      "copperDelta": 0,
+      "bagsUnchanged": true,
+      "conclusion": "PASS — idempotent import, no duplicate title or rewards"
+    },
+    "F_true_ending_backfill": {
+      "source": "real historical IMPL-B/VERIFY-01 K7 (shatter_origin)",
+      "endingUnchanged": true,
+      "relics": 9,
+      "achievements": 4,
+      "titleGranted": true,
+      "statsUnchanged": true,
+      "conclusion": "PASS — true-ending historical save legally backfilled, title acquired, ending & stats unchanged"
+    },
+    "G_true_ending_missing_title": {
+      "source": "real historical true-ending save backfilled then title field stripped (production export/import)",
+      "titleGranted": true,
+      "ending": "shatter_origin",
+      "copperDelta": 0,
+      "bagsUnchanged": true,
+      "titleCount": 1,
+      "conclusion": "PASS — title entitlement restored on import without reward re-payment or ending change"
+    },
+    "H_bad_ending": {
+      "source": "real historical B_K8 + full-collection corruption-ending state with title stripped",
+      "historicalBadEndingTitle": false,
+      "corruptionEndingTitle": false,
+      "titleCount": 0,
+      "copperDelta": 0,
+      "bagsUnchanged": true,
+      "settledTerminal": true,
+      "conclusion": "PASS — bad ending remains read-only; no title or reward backfill through import/sync"
+    },
+    "I_non_target_mod": {
+      "toggleOk": true,
+      "titleGranted": false,
+      "titleCount": 0,
+      "conclusion": "PASS — Mod-disabled import does not add target-mod title; no pollution"
+    },
+    "J_six_slots": {
+      "writes": [
+        "baseNoTitle",
+        "eightRelics",
+        "paidMissingTitle",
+        "fullOwnedActive",
+        "trueEndingOwned",
+        "badEndingMissingTitle"
+      ],
+      "reads": [
+        "slot_6",
+        "slot_5",
+        "slot_4",
+        "slot_3",
+        "slot_2",
+        "slot_1",
+        "slot_3",
+        "slot_5"
+      ],
+      "slots": [
+        {
+          "slot": "slot_6",
+          "source": "badEndingMissingTitle",
+          "title": false,
+          "titleCount": 0,
+          "activeTitle": null,
+          "relics": 0,
+          "ending": "corruption_ending",
+          "saveIdMatch": true
+        },
+        {
+          "slot": "slot_5",
+          "source": "trueEndingOwned",
+          "title": true,
+          "titleCount": 1,
+          "activeTitle": null,
+          "relics": 9,
+          "ending": "shatter_origin",
+          "saveIdMatch": true
+        },
+        {
+          "slot": "slot_4",
+          "source": "fullOwnedActive",
+          "title": true,
+          "titleCount": 1,
+          "activeTitle": "三道溯源者",
+          "relics": 9,
+          "ending": "none",
+          "saveIdMatch": true
+        },
+        {
+          "slot": "slot_3",
+          "source": "paidMissingTitle",
+          "title": true,
+          "titleCount": 1,
+          "activeTitle": null,
+          "relics": 9,
+          "ending": "none",
+          "saveIdMatch": true
+        },
+        {
+          "slot": "slot_2",
+          "source": "eightRelics",
+          "title": false,
+          "titleCount": 0,
+          "activeTitle": null,
+          "relics": 8,
+          "ending": "none",
+          "saveIdMatch": true
+        },
+        {
+          "slot": "slot_1",
+          "source": "baseNoTitle",
+          "title": false,
+          "titleCount": 0,
+          "activeTitle": null,
+          "relics": 3,
+          "ending": "none",
+          "saveIdMatch": true
+        },
+        {
+          "slot": "slot_3",
+          "source": "paidMissingTitle",
+          "title": true,
+          "titleCount": 1,
+          "activeTitle": null,
+          "relics": 9,
+          "ending": "none",
+          "saveIdMatch": true
+        },
+        {
+          "slot": "slot_5",
+          "source": "trueEndingOwned",
+          "title": true,
+          "titleCount": 1,
+          "activeTitle": null,
+          "relics": 9,
+          "ending": "shatter_origin",
+          "saveIdMatch": true
+        }
+      ],
+      "expectedTitleOnLoad": {
+        "slot_1": false,
+        "slot_2": false,
+        "slot_3": true,
+        "slot_4": true,
+        "slot_5": true,
+        "slot_6": false
+      },
+      "noCrossContamination": true,
+      "conclusion": "PASS — interleaved six-slot writes/reads isolate title state; D-style paid slot gets title backfilled on load, bad-ending slot stays without title, active title preserved"
+    }
+  },
+  "uiStatus": {
+    "browserEnvironment": "BLOCKED_BY_BROWSER_ENVIRONMENT (same as FINAL: no Chrome/Edge/Firefox binary, no playwright/puppeteer/selenium/electron in node_modules; no deps added)",
+    "browserActualClicks": "NOT RUN",
+    "uiItems": {
+      "UI01_to_UI14": "Inherited FINAL NOT RUN / BLOCKED_BY_BROWSER_ENVIRONMENT list preserved in Stage-XII-CONTENT-02-FINAL-data/browser-ui-matrix.json (not overwritten)",
+      "UI15_new": "三道溯源者称号正式佩戴与取消佩戴（浏览器实际点击）— NOT RUN / BLOCKED_BY_BROWSER_ENVIRONMENT; deferred to GPT-arranged browser Agent"
+    },
+    "ssrAndComponentEvidence": {
+      "titleCardRenderedInOverviewCharacterView": true,
+      "formalTitleListEntry": true,
+      "acquisitionConditionVisible": true,
+      "zeroAttributeDisplay": "无（零属性纪念称号）",
+      "equipButtonStateOwned": "已佩戴（点击卸下） / 佩戴此称号",
+      "equipButtonStateUnowned": "disabled 未获得",
+      "verifiedBy": "src/game/stage_xii_content_02_final_fix_01_title.test.ts T4 (SSR)"
+    }
+  },
+  "conclusion": "PASS — formal title registered with zero equipped/passive bonuses, granted by legal total-collection settlement and idempotently backfilled for paid old saves without repaying rewards, bad-ending read-only and Mod isolation hold, true-ending backfill works with unchanged ending/stats, six-slot isolated; browser actual clicks remain BLOCKED_BY_BROWSER_ENVIRONMENT."
+}

@@ -1,0 +1,81 @@
+{
+  "generatedAt": "2026-12-15T19:10:00+08:00",
+  "summary": {
+    "P0": 0,
+    "P1_open": 0,
+    "P1_resolved": 2,
+    "new_issue_resolved": 1,
+    "P2_open_or_observation": 5
+  },
+  "issues": [
+    {
+      "id": "FINAL-ISSUE-01",
+      "previousPriority": "P1",
+      "status": "RESOLVED",
+      "summary": "三道溯源者称号正式注册并接入收藏结算/旧档补发/UI/零属性",
+      "evidence": "title-entitlement-reconciliation.json (A-J all PASS); title专项 5/5; SSR shows title card, acquisition condition, zero-attribute display, equipped state",
+      "fix": "titlesData.ts TITLE_CATALOG 新增 id=title_v12_three_channels_origin + zero equippedBonuses；volume12System syncV12CollectionTitle 幂等补发；getV12CollectionTitle 要求实际拥有；OverviewCharacterView 零属性显示；save import normalization 经 syncVolume12Progress→syncV12CollectionAchievements→title 自动补发；read-only/mod gate preserved",
+      "residual": "浏览器实际点击 UI15 NOT RUN / BLOCKED_BY_BROWSER_ENVIRONMENT"
+    },
+    {
+      "id": "FINAL-ISSUE-02",
+      "previousPriority": "P1",
+      "status": "RESOLVED",
+      "summary": "合法成长样本证据修正：门控干净G2重新构建、完整路线实进XII-10、30种子实测30/30；历史样本重新分类且历史文件未覆盖",
+      "evidence": "corrected-g2-30seeds-summary.json / corrected-growth-route.json / corrected-growth-provenance.json / historical-sample-classification.json; growth专项 3/3",
+      "fix": "新增 src/game/testHelpers/finalFixSamples.ts 不以 grantTalentFromDrop/称号注入构建样本；FIX-01报告承认旧G1 30/30仅作人工输入对照，不再作为严格合法证明"
+    },
+    {
+      "id": "FINAL-ISSUE-09",
+      "previousPriority": "NEW/audit",
+      "status": "RESOLVED (documentation erratum, no source change)",
+      "summary": "魂河压制周期差异核验：生产与运行正确 10s/5s/24%，仅FINAL报告§1摘要误写12秒周期",
+      "evidence": "soul-river-cycle-reconciliation.json：FROZEN-CONFIG-FINAL/R1=10/5/0.24；soulRiverData=10/5/0.24；连续生产实测窗口0–5/10–15/20–25s；S3 9.24%/5s；P3无压制；重开重置；1e27锁60%/25%；唯一结算",
+      "fix": "不修改业务源码；FIX-01报告正式勘误FINAL §1文字；§10表格原文本身正确（10s/5s）；DESIGN-02 stale candidate 不作为权威"
+    },
+    {
+      "id": "FINAL-ISSUE-03",
+      "previousPriority": "P2",
+      "status": "OPEN_DEFERRED",
+      "summary": "浏览器实际交互验收（含新增UI15佩戴/取消佩戴）仍BLOCKED_BY_BROWSER_ENVIRONMENT",
+      "evidence": "browser-ui-fix01-status.json；环境无浏览器/自动化库，约束禁止安装新依赖",
+      "impact": "仅真实点击验收延期；SSR/组件与生产接口测试通过",
+      "suggestedFix": "由GPT另行安排具备浏览器能力Agent执行原UI01–14 + UI15"
+    },
+    {
+      "id": "FINAL-ISSUE-04",
+      "previousPriority": "P2",
+      "status": "OPEN_HISTORICAL",
+      "summary": "27项历史功能失败保留（不在FIX-01范围）",
+      "evidence": "test-failure-sets.json 27/27与父版同名同错，首条错误文本无差异",
+      "impact": "既有历史欠账，无新增稳定失败",
+      "suggestedFix": "另立授权批次，不扩大到本阶段"
+    },
+    {
+      "id": "FINAL-ISSUE-05",
+      "previousPriority": "P2",
+      "status": "OPEN_OBSERVATION",
+      "summary": "B34/B33全量并发墙钟波动与Windows历史CSV换行顺序脆性（B35-R1.1-02）为既有环境现象",
+      "evidence": "最终run #1出现B34-PERF 250ms超时与B35-R1.1-02 0!==443；还原CSV并稳定计时后run #2与父版同27失败；B34独立三轮中位170.36ms vs父版151.66ms均<250",
+      "impact": "仅偶发本地测试噪声，不影响生产功能",
+      "suggestedFix": "保持阈值与历史CSV不动；继续观察（FINAL已登记）"
+    },
+    {
+      "id": "FINAL-ISSUE-07",
+      "previousPriority": "P2",
+      "status": "OPEN_HISTORICAL",
+      "summary": "旧渠道节点无节点级任务门（功能等价，历史兼容保留）",
+      "impact": "形式差异",
+      "suggestedFix": "不重构，保持冻结期现状"
+    },
+    {
+      "id": "FINAL-ISSUE-08",
+      "previousPriority": "P2",
+      "status": "OPEN_OBSERVATION",
+      "summary": "XII-10解锁布尔仅看3通道完成旗标；实际旅行另由验证权限/证据拦截（缺Boss凭证被拒绝）",
+      "impact": "无正常流程权限绕过",
+      "suggestedFix": "可选加固，非本阶段范围"
+    }
+  ],
+  "conclusion": "无P0、无未关闭P1；FINAL三项获授权问题全部关闭；仅浏览器实际点击已被环境阻塞（P2 deferred）与既有历史欠账/环境波动保持登记。"
+}

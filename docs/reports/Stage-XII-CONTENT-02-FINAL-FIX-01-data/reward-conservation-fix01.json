@@ -1,0 +1,49 @@
+{
+  "generatedAt": "2026-12-15T19:00:00+08:00",
+  "method": "Live production registries VOLUME12_NODES/VOLUME12_QUESTS/channelRelics/channelCollections; 45 net-new channel nodes + 9 side quests + 4 achievements.",
+  "expected": {
+    "sources": 58,
+    "newNodes": 45,
+    "sideQuests": 9,
+    "achievements": 4,
+    "relics": 9,
+    "copper": 165500000,
+    "mat_v12_soul_sand": 47,
+    "mat_v12_burial_iron": 47,
+    "mat_v12_star_vein_gold": 47,
+    "mat_v12_primordial_l1_fragment": 19,
+    "pill_v12_clear_origin_elixir": 12,
+    "pill_v12_pure_lotus_dew": 2,
+    "prepFlags": 3,
+    "title": 1,
+    "daoExtra": 0,
+    "researchExtra": 0,
+    "permanentAttrExtra": 0
+  },
+  "actual": {
+    "sources": 58,
+    "newNodes": 45,
+    "sideQuests": 9,
+    "achievements": 4,
+    "relics": 9,
+    "copper": 165500000,
+    "mat_v12_soul_sand": 47,
+    "mat_v12_burial_iron": 47,
+    "mat_v12_star_vein_gold": 47,
+    "mat_v12_primordial_l1_fragment": 19,
+    "pill_v12_clear_origin_elixir": 12,
+    "pill_v12_pure_lotus_dew": 2,
+    "prepFlags": 3,
+    "title": 1,
+    "daoExtra": 0,
+    "researchExtra": 0,
+    "permanentAttrExtra": 0
+  },
+  "match": true,
+  "titleRewardSource": {
+    "partOfExistingSource": "ach_v12_three_channels_origin",
+    "newFiftyNinthSourceCreated": false,
+    "note": "三道溯源者 title is part of the existing 4th achievement reward (frozen reward field), not a new 59th source; 58-source ledger and copper/items totals unchanged."
+  },
+  "conclusion": "PASS — 58 sources and all frozen totals unchanged after title integration."
+}
