@@ -318,6 +318,18 @@ export const CombatView: React.FC<CombatViewProps> = ({
                         </div>
                       </div>
                     )}
+                    {state.combat.bossPhaseState.monsterId === 'v12_boss_four_poles_emperor' && (
+                      <div className="text-xs text-[#E2C896] space-y-0.5" data-testid="combat-v12-four-poles-mechanic">
+                        <div>
+                          四极镇压 · {state.combat.bossPhaseState.currentPhaseIndex === 1
+                            ? ((state.combat.bossPhaseState.mechElapsedSec ?? 0) % 12 < 6 ? '法则压制生效，输出受压制' : '压制间歇，趁隙出手')
+                            : state.combat.bossPhaseState.currentPhaseIndex === 2
+                              ? (state.combat.bossPhaseState.shieldHp > 0 ? '天柱护界：护盾与减伤生效' : '护盾已破，护界减伤仍生效')
+                              : '法则崩解：护界减伤解除，镇压降幅减半'}
+                        </div>
+                        <div>阶段 {state.combat.bossPhaseState.currentPhaseIndex} / 3</div>
+                      </div>
+                    )}
                     {state.combat.bossPhaseState.shieldMaxHp > 0 &&
                       state.combat.bossPhaseState.shieldHp > 0 && (
                         <div>

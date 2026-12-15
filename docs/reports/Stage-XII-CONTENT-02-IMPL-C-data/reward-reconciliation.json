@@ -1,0 +1,31 @@
+{
+  "expected": {
+    "sources": 58,
+    "copper": 165500000,
+    "soulSand": 47,
+    "burialIron": 47,
+    "starGold": 47,
+    "l1": 19,
+    "elixir": 12,
+    "lotus": 2,
+    "relics": 9,
+    "prepFlags": 3
+  },
+  "actual": {
+    "sources": 58,
+    "newNodes": 45,
+    "sideQuests": 9,
+    "achievements": 4,
+    "copper": 165500000,
+    "mat_v12_soul_sand": 47,
+    "mat_v12_burial_iron": 47,
+    "mat_v12_star_vein_gold": 47,
+    "l1": 19,
+    "clear_origin_elixir": 12,
+    "pure_lotus_dew": 2,
+    "relics": 9,
+    "prepFlags": 3,
+    "daoExtra": 0,
+    "researchExtra": 0
+  }
+}

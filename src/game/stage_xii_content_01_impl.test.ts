@@ -135,15 +135,15 @@ function makeRunner(state: GameState, startNow = BASE_NOW) {
   const completeNode = (nodeId: string, mapId?: string) => {
     finishPriorSoulQuest(state, nodeId);
     const def = EXPLORATION_NODE_MAP[nodeId];
+    assert.ok(def, `Missing node definition: ${nodeId}`);
+    const targetMap = mapId ?? def.mapId;
+    if (!state.unlockedMaps.includes(targetMap)) state.unlockedMaps.push(targetMap);
+    state.currentMapId = targetMap;
     if (def?.requiredQuestStarted && state.quests[def.requiredQuestStarted]?.status !== 'active' &&
         state.quests[def.requiredQuestStarted]?.status !== 'completed' &&
         state.quests[def.requiredQuestStarted]?.status !== 'claimed') {
       acceptQuest(state, def.requiredQuestStarted, { bypassPrereqs: true });
     }
-    assert.ok(def, `Missing node definition: ${nodeId}`);
-    const targetMap = mapId ?? def.mapId;
-    if (!state.unlockedMaps.includes(targetMap)) state.unlockedMaps.push(targetMap);
-    state.currentMapId = targetMap;
     cursor += 1_000;
     if (def.observationDurationSec && def.observationDurationSec > 0) {
       if (state.volume12) state.volume12.v12Corruption = 0;
@@ -286,7 +286,9 @@ function buildZeroHMainlineState(
   runner.completeNode('node_v12_m06_revival_altar_hub');
   runner.completeNode('node_v12_m07_east_pole_flow');
   runner.completeNode('node_v12_m08_epoch_warning');
+  runner.completeNode('node_v12_m08_four_poles_coord_array');
   runner.completeNode('node_v12_m09_sever_four_chains');
+  runner.completeNode('node_v12_m09_four_poles_law_hub');
   runner.killMonster('v12_boss_tomb_coffin_emperor');
   runner.killMonster('v12_boss_four_poles_emperor');
   runner.claimAllReadyQuests('q_v12_h');
@@ -394,7 +396,7 @@ describe('Stage XII-CONTENT-01-IMPL-01: Ancient Netherworld Side-Line Decoupling
       10
     );
 
-    assert.equal(VOLUME12_NODES.length, 34 + 15 + 15); // Original registry + XII soul river + emperor tomb additions
+    assert.equal(VOLUME12_NODES.length, 34 + 15 + 15 + 15); // Original registry + soul river + emperor tomb + four poles additions
     assert.ok(VOLUME12_NODES.some((n) => n.id === 'node_v12_m20_coffin_reunion_dissection'));
     assert.ok(EXPLORATION_NODE_MAP['node_v12_m20_coffin_reunion_dissection']);
 
@@ -477,8 +479,10 @@ describe('Stage XII-CONTENT-01-IMPL-01: Ancient Netherworld Side-Line Decoupling
     assert.equal(state.volume12?.researchProgress?.revivalPct, 5);
     runner.completeNode('node_v12_m07_east_pole_flow');
     runner.completeNode('node_v12_m08_epoch_warning');
-    runner.completeNode('node_v12_m09_sever_four_chains');
-    runner.killMonster('v12_boss_tomb_coffin_emperor');
+    runner.completeNode('node_v12_m08_four_poles_coord_array');
+      runner.completeNode('node_v12_m09_sever_four_chains');
+      runner.completeNode('node_v12_m09_four_poles_law_hub');
+      runner.killMonster('v12_boss_tomb_coffin_emperor');
   runner.killMonster('v12_boss_four_poles_emperor');
     runner.claimAllReadyQuests('q_v12_h');
     assert.equal(advanceV12AuthorityLevel(state).currentLevel, 'P2');
@@ -704,8 +708,10 @@ describe('Stage XII-CONTENT-01-IMPL-01: Ancient Netherworld Side-Line Decoupling
     runner.completeNode('node_v12_m06_revival_altar_hub');
     runner.completeNode('node_v12_m07_east_pole_flow');
     runner.completeNode('node_v12_m08_epoch_warning');
-    runner.completeNode('node_v12_m09_sever_four_chains');
-    runner.killMonster('v12_boss_tomb_coffin_emperor');
+    runner.completeNode('node_v12_m08_four_poles_coord_array');
+      runner.completeNode('node_v12_m09_sever_four_chains');
+      runner.completeNode('node_v12_m09_four_poles_law_hub');
+      runner.killMonster('v12_boss_tomb_coffin_emperor');
   runner.killMonster('v12_boss_four_poles_emperor');
     runner.claimAllReadyQuests('q_v12_h');
     assert.equal(advanceV12AuthorityLevel(state).currentLevel, 'P2');

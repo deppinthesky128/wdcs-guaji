@@ -1,0 +1,192 @@
+{
+  "environment": {
+    "node": "v22.23.4",
+    "npm": "10.9.9",
+    "git": "2.55.0.windows.3",
+    "typescript": "7.0.2",
+    "vite": "8.4.3",
+    "tsx": "4.23.16",
+    "esbuild": "0.25.12"
+  },
+  "xiiTestFiles": [
+    "src/game/stage_xii_batch3_3a1.test.ts",
+    "src/game/stage_xii_batch3_3a2.test.ts",
+    "src/game/stage_xii_batch3_3a2_r1.test.ts",
+    "src/game/stage_xii_batch3_3a2_r2.test.ts",
+    "src/game/stage_xii_batch3_3a3_1.test.ts",
+    "src/game/stage_xii_batch3_3a3_2.test.ts",
+    "src/game/stage_xii_batch3_3a3_2_r1.test.ts",
+    "src/game/stage_xii_batch3_3a4.test.ts",
+    "src/game/stage_xii_batch3_3a4_4_r1.test.ts",
+    "src/game/stage_xii_batch3_3a4_4_r3.test.ts",
+    "src/game/stage_xii_batch3_3a4_4_r3_r1.test.ts",
+    "src/game/stage_xii_batch3_polish_01.test.ts",
+    "src/game/stage_xii_batch4_a.test.ts",
+    "src/game/stage_xii_batch4_b.test.ts",
+    "src/game/stage_xii_batch4_c.test.ts",
+    "src/game/stage_xii_batch4_c_fix01.test.ts",
+    "src/game/stage_xii_batch4_c_fix02.test.ts",
+    "src/game/stage_xii_batch4_d_a.test.ts",
+    "src/game/stage_xii_batch4_d_a_fix01.test.ts",
+    "src/game/stage_xii_batch4_d_b.test.ts",
+    "src/game/stage_xii_batch4_d_b_fix01.test.ts",
+    "src/game/stage_xii_batch4_d_c.test.ts",
+    "src/game/stage_xii_batch4_d_d.test.ts",
+    "src/game/stage_xii_batch4_d_d_fix01.test.ts",
+    "src/game/stage_xii_batch4_d_d_fix02.test.ts",
+    "src/game/stage_xii_batch4_d_d_fix03.test.ts",
+    "src/game/stage_xii_batch4_d_d_fix04.test.ts",
+    "src/game/stage_xii_batch4_d_d_fix05.test.ts",
+    "src/game/stage_xii_batch4_d_d_fix06.test.ts",
+    "src/game/stage_xii_batch4_d_d_fix07.test.ts",
+    "src/game/stage_xii_batch4_d_e.test.ts",
+    "src/game/stage_xii_content_01_impl.test.ts",
+    "src/game/stage_xii_content_01_route_verify.test.ts",
+    "src/game/stage_xii_content_02_combat.test.ts",
+    "src/game/stage_xii_content_02_growth.test.ts",
+    "src/game/stage_xii_content_02_impl_a.test.ts",
+    "src/game/stage_xii_content_02_impl_b.test.ts",
+    "src/game/stage_xii_content_02_impl_b_verify.test.ts",
+    "src/game/stage_xii_content_02_impl_c.test.ts",
+    "src/game/stage_xii_content_02_matrix.test.ts",
+    "src/game/stage_xii_content_02_play.test.ts",
+    "src/game/stage_xii_map_01.test.ts",
+    "src/game/stage_xii_realm_harden_01.test.ts",
+    "src/game/stage_xii_realm_harden_02.test.ts",
+    "src/game/stage_xii_realm_implement_01_b1.test.ts",
+    "src/game/stage_xii_realm_implement_01_b2.test.ts"
+  ],
+  "commands": [
+    {
+      "name": "IMPL-0 public engine",
+      "cmd": "node --import tsx --test src/game/stage_xii_content_02_play.test.ts",
+      "tests": 6,
+      "pass": 6,
+      "fail": 0
+    },
+    {
+      "name": "IMPL-A soul river",
+      "cmd": "node --import tsx --test src/game/stage_xii_content_02_impl_a.test.ts",
+      "tests": 2,
+      "pass": 2,
+      "fail": 0
+    },
+    {
+      "name": "IMPL-B tomb",
+      "cmd": "node --import tsx --test src/game/stage_xii_content_02_impl_b.test.ts",
+      "tests": 9,
+      "pass": 9,
+      "fail": 0
+    },
+    {
+      "name": "IMPL-B-VERIFY-01",
+      "cmd": "node --import tsx --test src/game/stage_xii_content_02_impl_b_verify.test.ts",
+      "tests": 6,
+      "pass": 6,
+      "fail": 0
+    },
+    {
+      "name": "IMPL-C new",
+      "cmd": "node --import tsx --test src/game/stage_xii_content_02_impl_c.test.ts",
+      "tests": 4,
+      "pass": 4,
+      "fail": 0
+    },
+    {
+      "name": "XII all",
+      "cmd": "node --import tsx --test src/game/stage_xii_*.test.ts",
+      "files": 46,
+      "tests": 368,
+      "pass": 368,
+      "fail": 0
+    },
+    {
+      "name": "XI-17 all",
+      "cmd": "node --import tsx --test src/game/stage_xi17*.test.ts",
+      "tests": 111,
+      "pass": 110,
+      "fail": 1,
+      "note": "same single V11 stat-scope failure as fixed parent"
+    },
+    {
+      "name": "save-safety+six slots",
+      "cmd": "npm run test:save-safety",
+      "tests": 17,
+      "pass": 17,
+      "fail": 0
+    },
+    {
+      "name": "zero-H mainline",
+      "cmd": "node --import tsx --test src/game/stage_xii_content_01_impl.test.ts",
+      "tests": 9,
+      "pass": 9,
+      "fail": 0
+    },
+    {
+      "name": "Test 193 all-node",
+      "cmd": "node --import tsx --test --test-name-pattern \"Stage 15 Test 193\" src/game/engine.test.ts",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0
+    },
+    {
+      "name": "config audit",
+      "cmd": "node --import tsx tools/audit-xii-channels.mjs",
+      "exit": 0
+    },
+    {
+      "name": "lint",
+      "cmd": "npm run lint",
+      "exit": 0
+    },
+    {
+      "name": "build",
+      "cmd": "npm run build",
+      "exit": 0
+    },
+    {
+      "name": "full npm test impl-c",
+      "cmd": "npm test",
+      "tests": 405,
+      "pass": 377,
+      "fail": 28,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    {
+      "name": "full npm test parent",
+      "cmd": "npm test",
+      "tests": 405,
+      "pass": 377,
+      "fail": 28,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    {
+      "name": "git diff --check",
+      "cmd": "git diff --check HEAD",
+      "exit": 0
+    }
+  ],
+  "b34": {
+    "thresholdMs": 250,
+    "parentStandaloneMs": [
+      276.2981,
+      235.1939,
+      211.6793
+    ],
+    "implcStandaloneMs": [
+      232.1391,
+      206.9568,
+      230.9616
+    ],
+    "parentMedian": 235.1939,
+    "implcMedian": 230.9616
+  },
+  "counts": {
+    "xiiTopLevelTests": 368,
+    "baseBeforeImplC": 364,
+    "implCFileTests": 4,
+    "newFilesInXiaGlob": 46
+  }
+}

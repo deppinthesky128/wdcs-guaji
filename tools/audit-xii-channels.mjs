@@ -13,7 +13,7 @@ const rows = (s,re) => s.replaceAll('\x60','').split('\n').filter(l=>re.test(l))
 const maps = Object.values(v.VOLUME12_MAPS).slice(0,9)
 // Preserve the original/added split in FINAL. The full runtime objectives are checked below.
 const productionMain = v.VOLUME12_QUESTS.slice(0,9)
-const main = productionMain.map((q,i)=>[1,2,4,5].includes(i)?{...q,objectives:q.objectives.slice(0,2)}:q)
+const main = productionMain.map((q,i)=>[1,2,4,5,7,8].includes(i)?{...q,objectives:q.objectives.slice(0,2)}:q)
 const old = Object.values(v.VOLUME12_NODES).slice(0,9)
 const puzzles = Object.values(v.VOLUME12_PUZZLES).slice(0,2)
 const monsters = Object.values(v.VOLUME12_MONSTERS).filter(m=>maps.some(x=>x.id===m.mapId))
@@ -221,6 +221,7 @@ const { QUESTS } = await import('../src/game/data/techniques.ts')
 const { MONSTERS } = await import('../src/game/data/maps.ts')
 const { channelRelics, channelCollections } = await import('../src/game/systems/volume12System.ts')
 const { tombCryptPhases } = await import('../src/game/data/tombCryptData.ts')
+const { fourPolesPhases } = await import('../src/game/data/fourPolesData.ts')
 const soul = nodes.slice(0,18)
 const registered = EXPLORATION_NODES.filter(n=>maps.slice(0,3).some(m=>m.id===n.mapId))
 assert.equal(registered.length,18)
@@ -253,7 +254,7 @@ for(const n of soul){
   }else assert(!x.repeatable && !x.repeatRewards)
 }
 assert.deepEqual(Object.keys(EXPLORATION_NODE_MAP[soul[4].id].encounterReplies),['安抚','询问','静观'])
-for(const [i,q] of productionMain.slice(0,6).entries()){
+for(const [i,q] of productionMain.entries()){
   assert.equal(QUESTS.find(y=>y.id===q.id),q)
   assert.equal(q.type,'main')
   assert.deepEqual(q.objectives,[...main[i].objectives,...additions(q).map(n=>({
@@ -352,5 +353,68 @@ assert.equal(tombBoss.level,320)
 assert.equal(tombBoss.hp,1.3e25)
 assert.equal(tombBoss.atk,4.4e23)
 assert.equal(tombBoss.def,2.6e23)
+// ---------------- IMPL-C: Four Poles (XII-07 ~ XII-09) ----------------
+const four = nodes.slice(36,54)
+const fourRegistered = EXPLORATION_NODES.filter(n=>maps.slice(6,9).some(m=>m.id===n.mapId))
+assert.equal(fourRegistered.length,18)
+assert.equal(four.filter(n=>n.group!=='old').length,15)
+for(const n of four){
+  const x = EXPLORATION_NODE_MAP[n.id]
+  assert.equal(fourRegistered.filter(y=>y.id===n.id).length,1)
+  assert.equal(v.VOLUME12_NODES.find(y=>y.id===n.id),x)
+  assert.equal(x.modId,'perfect_zhetian')
+  if(n.group!=='old') assert(x.requireOnMap)
+  const expectedPre = n.group==='old' ? undefined : n.pre
+  assert.deepEqual([x.mapId,x.title,x.summary,x.narrative,x.requiredFlags??[],x.requiredQuestStarted,x.puzzleId],
+    [n.map,n.name,n.condition,n.story,n.requires,expectedPre,n.puzzle],n.id)
+  assert.equal(x.category,({C:'side',D:'hidden',E:'repeatable'})[n.group]??'main')
+  assert.equal(x.actionType??'investigate',n.action.split(/[ （]/)[0])
+  assert.equal(x.observationDurationSec,Number(n.action.match(/(\d+)s/)?.[1])||undefined)
+  assert.deepEqual(x.rewards,n.group==='old'?n.first:normalize(n.first),n.id)
+  assert.equal(Boolean(x.skipV12StatSnapshotBonus),n.group!=='old')
+  if(n.group==='D')assert.equal(x.requireMapABComplete,false)
+  if(n.repeat){
+    const r=n.repeat
+    assert(x.repeatable)
+    assert.equal(x.cooldownSec,r.cooldownSec)
+    const items=[{itemId:r.material,count:r.qty}]
+    if(r.L1Chance)items.push({itemId:ids[3],count:1,chance:r.L1Chance})
+    assert.deepEqual(x.repeatRewards,{copper:r.copper,items})
+  }else assert(!x.repeatable && !x.repeatRewards)
+}
+for(const x of extra.slice(6,9)){
+  const q = QUESTS.find(q=>q.id===x.id), sources=four.filter(n=>n.quest===x.id)
+  assert.equal(q.type,'side')
+  assert.equal(q.title,x.title)
+  assert.equal(q.requiredMapId,x.map)
+  assert(Object.values(v.VOLUME12_NPCS).some(y=>y.id===q.giverNpcId))
+  assert.deepEqual(q.requiredPlotFlags,[...sources[0].requires,...sources[0].first.flags])
+  assert.deepEqual(q.objectives,sources.map(n=>({type:'explore',targetId:n.id,targetName:n.name,required:1})))
+  assert.deepEqual(q.rewards,normalize(x.first))
+  assert.equal(channelRelics.find(r=>r.sourceId===q.id).itemId,x.first.relic)
+}
+const fourAch=channelCollections[2]
+assert.deepEqual(fourAch.relics.map(x=>x.itemId),extra.slice(6,9).map(x=>x.first.relic))
+assert.equal(fourAch.id,extra[11].id)
+assert.deepEqual({copper:fourAch.copper,...Object.fromEntries(fourAch.items)},extra[11].first)
+const totalAch=channelCollections[3]
+assert.equal(totalAch.id,extra[12].id)
+assert.deepEqual(totalAch.relics.map(x=>x.itemId),extra.slice(0,9).map(x=>x.first.relic))
+assert.deepEqual({copper:totalAch.copper,...Object.fromEntries(totalAch.items),title:'三道溯源者'},extra[12].first)
+const fourPuzzle=EXPLORATION_PUZZLES[four[7].puzzle]
+assert.equal(four[7].puzzle,'puz_v12_m08_four_poles_coord_array')
+assert.equal(fourPuzzle.stages.length,4)
+assert.deepEqual(fourPuzzle.rewards,{})
+for(const [i,s] of fourPuzzle.stages.entries()){
+  const [id,title,,question,answer,feedback,flag]=stages[6+i]
+  assert.deepEqual([s.id,s.title,s.prompt+s.options.map(o=>o.id+'.'+o.label).join(' / '),s.solution,s.wrongFeedback,s.stageFlag],
+    [id,title,question,[answer.replaceAll('*','')[0]],feedback,flag])
+}
+const fourBoss=MONSTERS.v12_boss_four_poles_emperor
+assert.equal(fourBoss.v12MechanismTag,'v12_mech_four_poles_suppression')
+assert.deepEqual(fourBoss.phases,fourPolesPhases)
+assert.deepEqual([fourBoss.level,fourBoss.hp,fourBoss.atk,fourBoss.def,fourBoss.attackSpeed,fourBoss.ignoreDefRate,fourBoss.critDmgReduction],
+  [325,2.8e25,7.8e23,4.5e23,1.22,0.54,0.57])
+console.log('IMPL-C PASS · 18 four-poles nodes, 3 main + 3 side, 1 array(4 stages), 3 relics, 1 collection; total array reward 0')
 console.log('IMPL-B PASS · 18 tomb nodes, 3 main + 3 side, 1 array, 3 relics, 1 collection, 3 phases')
 console.log('IMPL-A PASS · 18 nodes, 3 main + 3 side, 2 arrays, 3 relics, 1 collection, 3 phases')

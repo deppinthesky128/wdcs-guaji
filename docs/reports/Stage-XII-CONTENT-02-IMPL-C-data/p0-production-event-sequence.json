@@ -1,0 +1,177 @@
+{
+  "isolatedAtk": 3.734433406318185e+26,
+  "productionEntryEvents": [
+    {
+      "frame": 0,
+      "hpBefore": 2.8e+25,
+      "hpAfter": 2.8e+25,
+      "delta": 0,
+      "phase": 1,
+      "phaseName": "四极镇压",
+      "shieldHp": 0,
+      "shieldMaxHp": 0,
+      "killed": false,
+      "defeated": 0,
+      "flag": false,
+      "copper": 128459163866
+    },
+    {
+      "frame": 1,
+      "hpBefore": 2.8e+25,
+      "hpAfter": 2.8e+25,
+      "delta": 0,
+      "phase": 1,
+      "phaseName": "四极镇压",
+      "shieldHp": 0,
+      "shieldMaxHp": 0,
+      "killed": false,
+      "defeated": 0,
+      "flag": false,
+      "copper": 128459163866
+    },
+    {
+      "frame": 2,
+      "hpBefore": 2.8e+25,
+      "hpAfter": 2.8e+25,
+      "delta": 0,
+      "phase": 1,
+      "phaseName": "四极镇压",
+      "shieldHp": 0,
+      "shieldMaxHp": 0,
+      "killed": false,
+      "defeated": 0,
+      "flag": false,
+      "copper": 128459163866
+    },
+    {
+      "frame": 3,
+      "hpBefore": 2.8e+25,
+      "hpAfter": 1.8200000000000001e+25,
+      "delta": 9.8e+24,
+      "phase": 2,
+      "phaseName": "天柱护界",
+      "shieldHp": 4.48e+24,
+      "shieldMaxHp": 4.48e+24,
+      "killed": false,
+      "defeated": 0,
+      "flag": false,
+      "copper": 128459163866
+    },
+    {
+      "frame": 4,
+      "hpBefore": 1.8200000000000001e+25,
+      "hpAfter": 1.8200000000000001e+25,
+      "delta": 0,
+      "phase": 2,
+      "phaseName": "天柱护界",
+      "shieldHp": 4.48e+24,
+      "shieldMaxHp": 4.48e+24,
+      "killed": false,
+      "defeated": 0,
+      "flag": false,
+      "copper": 128459163866
+    },
+    {
+      "frame": 5,
+      "hpBefore": 1.8200000000000001e+25,
+      "hpAfter": 1.8200000000000001e+25,
+      "delta": 0,
+      "phase": 2,
+      "phaseName": "天柱护界",
+      "shieldHp": 4.48e+24,
+      "shieldMaxHp": 4.48e+24,
+      "killed": false,
+      "defeated": 0,
+      "flag": false,
+      "copper": 128459163866
+    },
+    {
+      "frame": 6,
+      "hpBefore": 1.8200000000000001e+25,
+      "hpAfter": 7e+24,
+      "delta": 1.12e+25,
+      "phase": 3,
+      "phaseName": "法则崩解",
+      "shieldHp": 0,
+      "shieldMaxHp": 0,
+      "killed": false,
+      "defeated": 0,
+      "flag": false,
+      "copper": 128459163866
+    },
+    {
+      "frame": 7,
+      "hpBefore": 7e+24,
+      "hpAfter": 7e+24,
+      "delta": 0,
+      "phase": 3,
+      "phaseName": "法则崩解",
+      "shieldHp": 0,
+      "shieldMaxHp": 0,
+      "killed": false,
+      "defeated": 0,
+      "flag": false,
+      "copper": 128459163866
+    },
+    {
+      "frame": 8,
+      "hpBefore": 7e+24,
+      "hpAfter": 0,
+      "delta": 7e+24,
+      "phase": null,
+      "phaseName": null,
+      "shieldHp": null,
+      "shieldMaxHp": null,
+      "killed": true,
+      "defeated": 1,
+      "flag": true,
+      "copper": 128487990979
+    }
+  ],
+  "single1e27Events": [
+    {
+      "step": 1,
+      "hpBefore": 2.8e+25,
+      "hpAfter": 1.8200000000000001e+25,
+      "phase": "天柱护界",
+      "shieldSpawns": 4.48e+24,
+      "shieldLeft": 4.48e+24,
+      "hpDamage": 9.8e+24,
+      "killedThisEvent": false
+    },
+    {
+      "step": 2,
+      "hpBefore": 1.8200000000000001e+25,
+      "hpAfter": 7e+24,
+      "phase": "法则崩解",
+      "shieldSpawns": 0,
+      "shieldLeft": 0,
+      "hpDamage": 1.12e+25,
+      "killedThisEvent": false
+    },
+    {
+      "step": 3,
+      "hpBefore": 7e+24,
+      "hpAfter": 0,
+      "phase": "法则崩解",
+      "shieldSpawns": 0,
+      "shieldLeft": 0,
+      "hpDamage": 7e+24,
+      "killedThisEvent": true
+    }
+  ],
+  "rewardsUnchangedBeforeRealKill": {
+    "copper": true,
+    "dao": true,
+    "inv": true
+  },
+  "bossFreeze": {
+    "level": 325,
+    "hp": 2.8e+25,
+    "atk": 7.8e+23,
+    "def": 4.5e+23,
+    "attackSpeed": 1.22,
+    "ignoreDefRate": 0.54,
+    "critDmgReduction": 0.57
+  }
+}

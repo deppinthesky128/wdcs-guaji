@@ -1,0 +1,385 @@
+[
+  {
+    "cls": "G0",
+    "stoppedAt": "v12_elite_pole_ominous_dao",
+    "sources": [],
+    "panel": {
+      "atk": 8.736129491655365e+22,
+      "def": 2.530511976688937e+23,
+      "maxHp": 3.255261613977187e+24,
+      "attackSpeed": 1.64,
+      "critRate": 0.693,
+      "critDmg": 1.68,
+      "armorPen": 0.65,
+      "dmgReduction": 0.55,
+      "corruptionResist": null
+    },
+    "won": false,
+    "reason": "retreat_before_boss"
+  },
+  {
+    "cls": "G1",
+    "atk": 6.819682475486141e+23,
+    "def": 6.653566542318163e+23,
+    "maxHp": 1.0689927464422295e+25,
+    "attackSpeed": 3.2,
+    "critRate": 0.95,
+    "critDmg": 12.2,
+    "armorPen": 0.65,
+    "dmgReduction": 0.55,
+    "won": true,
+    "reason": "killed",
+    "seconds": 3.5,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "shieldSpawns": 1,
+    "killSettlements": 1,
+    "sources": [
+      {
+        "id": "sect_taixu_immortal",
+        "kind": "sect"
+      },
+      {
+        "id": "dao_tree:body+sword:tier<=4",
+        "kind": "dao_tree",
+        "nodes": 96,
+        "spent": 238,
+        "total": 465
+      },
+      {
+        "id": "eq_v11_beginningless_ring",
+        "kind": "equipment",
+        "enhanceLevel": 0
+      },
+      {
+        "id": "eq_mod_bone_seal_ring",
+        "kind": "equipment",
+        "enhanceLevel": 0
+      },
+      {
+        "id": "eq_mod_bone_ruler_ring",
+        "kind": "equipment",
+        "enhanceLevel": 0
+      },
+      {
+        "id": "eq_v11_jade_source_crown",
+        "kind": "equipment",
+        "enhanceLevel": 0
+      },
+      {
+        "id": "eq_v11_weird_bane_belt",
+        "kind": "equipment",
+        "enhanceLevel": 0
+      },
+      {
+        "id": "eq_sky_tread_immortal_pants",
+        "kind": "equipment",
+        "enhanceLevel": 0
+      },
+      {
+        "id": "eq_immortal_king_gauntlets",
+        "kind": "equipment",
+        "enhanceLevel": 0
+      },
+      {
+        "id": "eq_eternal_mirror_eyewear",
+        "kind": "equipment",
+        "enhanceLevel": 0
+      },
+      {
+        "id": "tal_td_02_daojing_lunhai",
+        "kind": "talent",
+        "via": "grantTalentFromDrop"
+      },
+      {
+        "id": "tal_td_03_wanwu_muqi",
+        "kind": "talent",
+        "via": "grantTalentFromDrop"
+      },
+      {
+        "id": "tal_td_04_jiumi_zhezi",
+        "kind": "talent",
+        "via": "grantTalentFromDrop"
+      },
+      {
+        "id": "tal_hr_02_tuntian_chushi",
+        "kind": "talent",
+        "via": "grantTalentFromDrop"
+      },
+      {
+        "id": "tal_hr_03_huadao_moshou",
+        "kind": "talent",
+        "via": "grantTalentFromDrop"
+      },
+      {
+        "id": "tal_hr_04_feixian_jue",
+        "kind": "talent",
+        "via": "grantTalentFromDrop"
+      }
+    ]
+  },
+  {
+    "cls": "G2",
+    "atk": 3.608380251042113e+24,
+    "def": 1.2229770373843818e+24,
+    "maxHp": 1.915442750217555e+25,
+    "attackSpeed": 3.2,
+    "critRate": 0.95,
+    "critDmg": 13.45,
+    "armorPen": 0.65,
+    "dmgReduction": 0.55,
+    "won": true,
+    "reason": "killed",
+    "seconds": 1.1,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "shieldSpawns": 1,
+    "killSettlements": 1,
+    "sources": [
+      {
+        "id": "soul_channel:P1+refined",
+        "kind": "realm_internal",
+        "detail": "xiandiInternalSubStage=refined"
+      },
+      {
+        "id": "craft_v12_t1_soul_river_blade",
+        "kind": "equipment",
+        "detail": "forged +0 and equipped"
+      },
+      {
+        "id": "sect_taixu_immortal",
+        "kind": "sect"
+      },
+      {
+        "id": "dao_tree:body+sword:tier<=4",
+        "kind": "dao_tree",
+        "nodes": 96,
+        "spent": 238,
+        "total": 465
+      },
+      {
+        "id": "eq_v11_beginningless_ring",
+        "kind": "equipment",
+        "enhanceLevel": 0
+      },
+      {
+        "id": "eq_mod_bone_seal_ring",
+        "kind": "equipment",
+        "enhanceLevel": 0
+      },
+      {
+        "id": "eq_mod_bone_ruler_ring",
+        "kind": "equipment",
+        "enhanceLevel": 0
+      },
+      {
+        "id": "eq_v11_jade_source_crown",
+        "kind": "equipment",
+        "enhanceLevel": 0
+      },
+      {
+        "id": "eq_v11_weird_bane_belt",
+        "kind": "equipment",
+        "enhanceLevel": 0
+      },
+      {
+        "id": "eq_sky_tread_immortal_pants",
+        "kind": "equipment",
+        "enhanceLevel": 0
+      },
+      {
+        "id": "eq_immortal_king_gauntlets",
+        "kind": "equipment",
+        "enhanceLevel": 0
+      },
+      {
+        "id": "eq_eternal_mirror_eyewear",
+        "kind": "equipment",
+        "enhanceLevel": 0
+      },
+      {
+        "id": "tal_td_02_daojing_lunhai",
+        "kind": "talent",
+        "via": "grantTalentFromDrop"
+      },
+      {
+        "id": "tal_td_03_wanwu_muqi",
+        "kind": "talent",
+        "via": "grantTalentFromDrop"
+      },
+      {
+        "id": "tal_td_04_jiumi_zhezi",
+        "kind": "talent",
+        "via": "grantTalentFromDrop"
+      },
+      {
+        "id": "tal_hr_02_tuntian_chushi",
+        "kind": "talent",
+        "via": "grantTalentFromDrop"
+      },
+      {
+        "id": "tal_hr_03_huadao_moshou",
+        "kind": "talent",
+        "via": "grantTalentFromDrop"
+      },
+      {
+        "id": "tal_hr_04_feixian_jue",
+        "kind": "talent",
+        "via": "grantTalentFromDrop"
+      },
+      {
+        "id": "channel:tomb_complete",
+        "kind": "channel",
+        "via": "q_v12_ch2_03 claim"
+      }
+    ]
+  },
+  {
+    "cls": "G3",
+    "atk": 4.94537692744992e+24,
+    "def": 4.227927574676348e+24,
+    "maxHp": 3.7313059005454557e+25,
+    "attackSpeed": 3.2,
+    "critRate": 0.95,
+    "critDmg": 13.62,
+    "armorPen": 0.65,
+    "dmgReduction": 0.55,
+    "won": true,
+    "reason": "killed",
+    "seconds": 1.1,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "sources": [
+      {
+        "id": "soul_channel:P1+refined",
+        "kind": "realm_internal",
+        "detail": "xiandiInternalSubStage=refined"
+      },
+      {
+        "id": "craft_v12_t1_soul_river_blade",
+        "kind": "equipment",
+        "detail": "forged +0 and equipped"
+      },
+      {
+        "id": "sect_taixu_immortal",
+        "kind": "sect"
+      },
+      {
+        "id": "dao_tree:body+sword:tier<=4",
+        "kind": "dao_tree",
+        "nodes": 96,
+        "spent": 238,
+        "total": 465
+      },
+      {
+        "id": "eq_v11_beginningless_ring",
+        "kind": "equipment",
+        "enhanceLevel": 0
+      },
+      {
+        "id": "eq_mod_bone_seal_ring",
+        "kind": "equipment",
+        "enhanceLevel": 0
+      },
+      {
+        "id": "eq_mod_bone_ruler_ring",
+        "kind": "equipment",
+        "enhanceLevel": 0
+      },
+      {
+        "id": "eq_v11_jade_source_crown",
+        "kind": "equipment",
+        "enhanceLevel": 0
+      },
+      {
+        "id": "eq_v11_weird_bane_belt",
+        "kind": "equipment",
+        "enhanceLevel": 0
+      },
+      {
+        "id": "eq_sky_tread_immortal_pants",
+        "kind": "equipment",
+        "enhanceLevel": 0
+      },
+      {
+        "id": "eq_immortal_king_gauntlets",
+        "kind": "equipment",
+        "enhanceLevel": 0
+      },
+      {
+        "id": "eq_eternal_mirror_eyewear",
+        "kind": "equipment",
+        "enhanceLevel": 0
+      },
+      {
+        "id": "tal_td_02_daojing_lunhai",
+        "kind": "talent",
+        "via": "grantTalentFromDrop"
+      },
+      {
+        "id": "tal_td_03_wanwu_muqi",
+        "kind": "talent",
+        "via": "grantTalentFromDrop"
+      },
+      {
+        "id": "tal_td_04_jiumi_zhezi",
+        "kind": "talent",
+        "via": "grantTalentFromDrop"
+      },
+      {
+        "id": "tal_hr_02_tuntian_chushi",
+        "kind": "talent",
+        "via": "grantTalentFromDrop"
+      },
+      {
+        "id": "tal_hr_03_huadao_moshou",
+        "kind": "talent",
+        "via": "grantTalentFromDrop"
+      },
+      {
+        "id": "tal_hr_04_feixian_jue",
+        "kind": "talent",
+        "via": "grantTalentFromDrop"
+      },
+      {
+        "id": "channel:tomb_complete",
+        "kind": "channel",
+        "via": "q_v12_ch2_03 claim"
+      },
+      {
+        "id": "tal_ws_02_xihuang_xinjing",
+        "kind": "talent",
+        "via": "grantTalentFromDrop"
+      },
+      {
+        "id": "tal_ws_03_shengti_daotai",
+        "kind": "talent",
+        "via": "grantTalentFromDrop"
+      },
+      {
+        "id": "tal_ws_04_wushi_zhongyin",
+        "kind": "talent",
+        "via": "grantTalentFromDrop"
+      },
+      {
+        "id": "tal_ws_06_shijian_ningzhi",
+        "kind": "talent",
+        "via": "grantTalentFromDrop"
+      },
+      {
+        "id": "titles:prior_volume",
+        "kind": "title",
+        "count": 12
+      }
+    ]
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "online": {
+    "won": true,
+    "ttkSec": 3.5,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "shieldSpawns": 1,
+    "killSettlements": 1
+  },
+  "offlineSimulation": {
+    "won": true,
+    "elapsedSec": 3.5,
+    "phasesTriggered": 3,
+    "killDelta": 0,
+    "rewardsPaidBySimulation": {
+      "copper": 0,
+      "defeated": 0,
+      "bag": 0,
+      "dao": 0
+    }
+  },
+  "responsibilityNote": "simulateOfflineMultiPhaseBossEncounter is a pure combat simulation: it returns won/phases/elapsed and does not award boss kill rewards; reward settlement remains with the online/settlement entry that records the kill."
+}

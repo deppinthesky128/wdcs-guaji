@@ -1,5 +1,6 @@
 import { soulRiverPhases, soulRiverNodes, soulRiverQuests, jiuqu } from './soulRiverData';
 import { tombCryptPhases, tombCryptNodes, tombCryptQuests, threeCoffinSeal } from './tombCryptData';
+import { fourPolesPhases, fourPolesNodes, fourPolesQuests, fourPolesCoordArray } from './fourPolesData';
 import {
   AchievementDefinition,
   CraftingRecipe,
@@ -2889,6 +2890,8 @@ export const VOLUME12_MONSTERS: Record<string, MonsterDefinition> = {
     id: 'v12_boss_four_poles_emperor',
     name: '四极镇狱仙帝',
     title: '第三篇·四极浮土守关仙帝（仙帝后期）',
+    v12MechanismTag: 'v12_mech_four_poles_suppression',
+    phases: fourPolesPhases,
     tier: 'boss',
     mapId: 'xii_m09_prison_pillar_abyss',
     level: 325,
@@ -4501,6 +4504,7 @@ export const VOLUME12_PUZZLES: Record<string, PuzzleDefinition> = {
   },
   [jiuqu.id]: jiuqu,
   [threeCoffinSeal.id]: threeCoffinSeal,
+  [fourPolesCoordArray.id]: fourPolesCoordArray,
 };
 
 function makeV12SurveyNode(
@@ -4632,9 +4636,9 @@ export const VOLUME12_NODES: ExplorationNodeDefinition[] = [
   makeV12SurveyNode(
     'node_v12_m07_east_pole_flow',
     'xii_m07_east_pole_sunken_star',
-    '测绘东方地脉本源汲取口',
-    '探查东极沉星土的地脉流向，阻断局部抽吸节点。',
-    '诸天万域的气运灵脉被巨柱暗中牵引，直通高原大祭法坛。',
+    '东极法则观测',
+    '观测完毕',
+    '东极浮土星辰法则呈人工锚定特征，牵引周天坐标。',
     {
       plotFlags: ['flag_v12_m07_east_mapped'],
       items: [{ itemId: 'mat_v12_star_vein_gold', count: 2 }],
@@ -4643,17 +4647,17 @@ export const VOLUME12_NODES: ExplorationNodeDefinition[] = [
   makeV12SurveyNode(
     'node_v12_m08_epoch_warning',
     'xii_m08_four_poles_broken_plain',
-    '四极断界原·观摩纪元大祭预警',
-    '在四极交汇裂隙前校准锁链方位，观摩诸天献祭投影预警。',
-    '大祭循环投影于苍穹浮现：唯有汇聚三通道之力，方能撕开外围灰障。',
+    '断界坐标调查',
+    '调查完毕',
+    '断界原空间裂谷密布，四极坐标呈系统性偏移。',
     { plotFlags: ['flag_v12_m08_warning_seen'] }
   ),
   makeV12SurveyNode(
     'node_v12_m09_sever_four_chains',
     'xii_m09_prison_pillar_abyss',
-    '斩断四极地脉锁链',
-    '校准同步镇断印，截断镇狱天柱渊四根地脉巨柱。',
-    '四根天柱锁链齐声崩断，获得【四极地脉先贤印记】，通往高原外围裂隙豁然撕裂！',
+    '天柱镇锁调查',
+    '破既有单阶锁',
+    '既有镇狱天柱渊主锁链解封与调查。',
     {
       actionType: 'puzzle_trial',
       puzzleId: 'puz_v12_four_poles_chains',
@@ -4925,6 +4929,7 @@ export const VOLUME12_NODES: ExplorationNodeDefinition[] = [
   ),
   ...soulRiverNodes.filter(n => !n.rewards.randomStatBonusPct),
   ...tombCryptNodes,
+  ...fourPolesNodes,
 ];
 
 // =========================================================================
@@ -5085,6 +5090,7 @@ export const VOLUME12_QUESTS: QuestDefinition[] = [
     objectives: [
       { type: 'explore', targetId: 'node_v12_m08_epoch_warning', targetName: '观摩纪元大祭预警', required: 1 },
       { type: 'kill', targetId: 'v12_elite_pole_ominous_dao', targetName: '击败不祥道祖', required: 1 },
+      { type: 'explore', targetId: 'node_v12_m08_four_poles_coord_array', targetName: '四极坐标阵', required: 1 },
     ],
     rewards: {
       copper: 5500000,
@@ -5104,6 +5110,7 @@ export const VOLUME12_QUESTS: QuestDefinition[] = [
     objectives: [
       { type: 'explore', targetId: 'node_v12_m09_sever_four_chains', targetName: '斩断四根地脉锁链', required: 1 },
       { type: 'boss', targetId: 'v12_boss_four_poles_emperor', targetName: '击败四极镇狱仙帝', required: 1 },
+      { type: 'explore', targetId: 'node_v12_m09_four_poles_law_hub', targetName: '四极法则枢纽', required: 1 },
     ],
     rewards: {
       copper: 8000000,
@@ -5525,6 +5532,7 @@ export const VOLUME12_QUESTS: QuestDefinition[] = [
   },
   ...soulRiverQuests,
   ...tombCryptQuests,
+  ...fourPolesQuests,
 ];
 
 // =========================================================================

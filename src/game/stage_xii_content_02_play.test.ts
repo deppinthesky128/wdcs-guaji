@@ -231,8 +231,10 @@ function claimFixture(s:GameState,i:number) {
 }
 it('C6 · authoritative relics, no inventory, atomic failure/retry, all four achievements and terminal guards',()=>{
   const s=entry();
-  assert(!claimFixture(s,6)); // first still-unregistered channel (four poles, IMPL-C pending)
-  delete s.quests[sources[6]];
+  // All nine channel relic sources are now registered; use a synthetic unregistered claim for the rejection path.
+  s.quests['q_v12_side_synthetic_unregistered'] = { questId: 'q_v12_side_synthetic_unregistered', status: 'claimed', progress: [1] };
+  assert(!grant(s, 'q_v12_side_synthetic_unregistered', now));
+  delete s.quests['q_v12_side_synthetic_unregistered'];
   registerSideFixtures();
   assert(!grant(s,sources[1],now));
   const bad=structuredClone(s);

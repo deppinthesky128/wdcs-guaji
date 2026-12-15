@@ -1,0 +1,71 @@
+{
+  "route": [
+    {
+      "stage": "after_soul_and_tomb",
+      "authority": "P1",
+      "ch1": true,
+      "ch2": true,
+      "ch3": false,
+      "m10Unlocked": false
+    },
+    {
+      "stage": "after_poles_complete",
+      "authority": "P2",
+      "ch1": true,
+      "ch2": true,
+      "ch3": true,
+      "m10Unlocked": true,
+      "canTravelM10": true
+    }
+  ],
+  "combos": [
+    {
+      "soul": 0,
+      "tomb": 0,
+      "poles": 0,
+      "m10Allowed": false
+    },
+    {
+      "soul": 1,
+      "tomb": 0,
+      "poles": 0,
+      "m10Allowed": false
+    },
+    {
+      "soul": 0,
+      "tomb": 1,
+      "poles": 0,
+      "m10Allowed": false
+    },
+    {
+      "soul": 0,
+      "tomb": 0,
+      "poles": 1,
+      "m10Allowed": false
+    },
+    {
+      "soul": 1,
+      "tomb": 1,
+      "poles": 0,
+      "m10Allowed": false
+    },
+    {
+      "soul": 1,
+      "tomb": 0,
+      "poles": 1,
+      "m10Allowed": false
+    },
+    {
+      "soul": 0,
+      "tomb": 1,
+      "poles": 1,
+      "m10Allowed": false
+    },
+    {
+      "soul": 1,
+      "tomb": 1,
+      "poles": 1,
+      "m10Allowed": true
+    }
+  ]
+}

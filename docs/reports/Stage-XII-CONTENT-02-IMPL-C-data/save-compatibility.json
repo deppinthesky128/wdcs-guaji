@@ -1,0 +1,266 @@
+{
+  "samples": [
+    {
+      "sample": "K1",
+      "enteredXII": false,
+      "authority": null,
+      "ending": null,
+      "dao": 0,
+      "revivalPct": 0,
+      "maps": 0,
+      "ch3Claimed": [
+        "none",
+        "none",
+        "none"
+      ],
+      "relics": 0,
+      "relicIds": [],
+      "collections": [],
+      "fourPuzzleStage": null,
+      "c07to09": 0
+    },
+    {
+      "sample": "K2",
+      "enteredXII": true,
+      "authority": "P0",
+      "ending": "none",
+      "dao": 1,
+      "revivalPct": 0,
+      "maps": 3,
+      "ch3Claimed": [
+        "active",
+        "none",
+        "none"
+      ],
+      "relics": 0,
+      "relicIds": [],
+      "collections": [],
+      "fourPuzzleStage": null,
+      "c07to09": 0
+    },
+    {
+      "sample": "K3",
+      "enteredXII": true,
+      "authority": "P1",
+      "ending": "none",
+      "dao": 7,
+      "revivalPct": 0,
+      "maps": 5,
+      "ch3Claimed": [
+        "claimed",
+        "claimed",
+        "claimed"
+      ],
+      "relics": 0,
+      "relicIds": [],
+      "collections": [],
+      "fourPuzzleStage": null,
+      "c07to09": 0
+    },
+    {
+      "sample": "K4",
+      "enteredXII": true,
+      "authority": "P1",
+      "ending": "none",
+      "dao": 10,
+      "revivalPct": 5,
+      "maps": 8,
+      "ch3Claimed": [
+        "active",
+        "none",
+        "none"
+      ],
+      "relics": 6,
+      "relicIds": [
+        "relic_xii_c01_broken_soul_lantern",
+        "relic_xii_c02_jiuqu_soul_stone",
+        "relic_xii_c03_counterflow_stele",
+        "relic_xii_c04_nameless_emperor_rubbing",
+        "relic_xii_c05_slumber_coffin_eulogy",
+        "relic_xii_c06_black_coffin_seal_shard"
+      ],
+      "collections": [
+        "ach_v12_soul_river_seeker",
+        "ach_v12_tomb_guardian"
+      ],
+      "fourPuzzleStage": null,
+      "c07to09": 0
+    },
+    {
+      "sample": "K5",
+      "enteredXII": true,
+      "authority": "P2",
+      "ending": "none",
+      "dao": 20,
+      "revivalPct": 5,
+      "maps": 11,
+      "ch3Claimed": [
+        "claimed",
+        "claimed",
+        "claimed"
+      ],
+      "relics": 0,
+      "relicIds": [],
+      "collections": [],
+      "fourPuzzleStage": null,
+      "c07to09": 0
+    },
+    {
+      "sample": "K6",
+      "enteredXII": true,
+      "authority": "P7",
+      "ending": "none",
+      "dao": 116,
+      "revivalPct": 65,
+      "maps": 23,
+      "ch3Claimed": [
+        "active",
+        "active",
+        "claimed"
+      ],
+      "relics": 0,
+      "relicIds": [],
+      "collections": [],
+      "fourPuzzleStage": null,
+      "c07to09": 0
+    },
+    {
+      "sample": "K7",
+      "enteredXII": true,
+      "authority": "P10",
+      "ending": "shatter_origin",
+      "dao": 150,
+      "revivalPct": 100,
+      "maps": 25,
+      "ch3Claimed": [
+        "active",
+        "active",
+        "claimed"
+      ],
+      "relics": 0,
+      "relicIds": [],
+      "collections": [],
+      "fourPuzzleStage": null,
+      "c07to09": 0
+    },
+    {
+      "sample": "K8",
+      "enteredXII": true,
+      "authority": "P7",
+      "ending": "corruption_ending",
+      "dao": 116,
+      "revivalPct": 65,
+      "maps": 23,
+      "ch3Claimed": [
+        "active",
+        "active",
+        "claimed"
+      ],
+      "relics": 0,
+      "relicIds": [],
+      "collections": [],
+      "fourPuzzleStage": null,
+      "c07to09": 0
+    },
+    {
+      "sample": "K9",
+      "enteredXII": true,
+      "authority": "P7",
+      "ending": "none",
+      "dao": 116,
+      "revivalPct": 95,
+      "maps": 26,
+      "ch3Claimed": [
+        "active",
+        "active",
+        "claimed"
+      ],
+      "relics": 0,
+      "relicIds": [],
+      "collections": [],
+      "fourPuzzleStage": null,
+      "c07to09": 0
+    }
+  ],
+  "slots": [
+    {
+      "slot": "slot_1",
+      "source": "K1",
+      "authority": null,
+      "ending": null,
+      "relics": 0,
+      "collections": 0,
+      "dao": 0,
+      "maps": 30,
+      "cooldown": null,
+      "fourPuzzleStage": null,
+      "saveIdMatch": true
+    },
+    {
+      "slot": "slot_2",
+      "source": "K3",
+      "authority": "P1",
+      "ending": "none",
+      "relics": 0,
+      "collections": 0,
+      "dao": 7,
+      "maps": 17,
+      "cooldown": null,
+      "fourPuzzleStage": null,
+      "saveIdMatch": true
+    },
+    {
+      "slot": "slot_3",
+      "source": "K4",
+      "authority": "P1",
+      "ending": "none",
+      "relics": 6,
+      "collections": 2,
+      "dao": 10,
+      "maps": 38,
+      "cooldown": null,
+      "fourPuzzleStage": null,
+      "saveIdMatch": true
+    },
+    {
+      "slot": "slot_4",
+      "source": "K5",
+      "authority": "P2",
+      "ending": "none",
+      "relics": 0,
+      "collections": 0,
+      "dao": 20,
+      "maps": 23,
+      "cooldown": null,
+      "fourPuzzleStage": null,
+      "saveIdMatch": true
+    },
+    {
+      "slot": "slot_5",
+      "source": "K7",
+      "authority": "P10",
+      "ending": "shatter_origin",
+      "relics": 0,
+      "collections": 0,
+      "dao": 150,
+      "maps": 38,
+      "cooldown": null,
+      "fourPuzzleStage": null,
+      "saveIdMatch": true
+    },
+    {
+      "slot": "slot_6",
+      "source": "FULL",
+      "authority": "P2",
+      "ending": "none",
+      "relics": 9,
+      "collections": 4,
+      "dao": 20,
+      "maps": 41,
+      "cooldown": 1769001257900,
+      "fourPuzzleStage": 4,
+      "saveIdMatch": true
+    }
+  ],
+  "source": "fixed parent 56712f4 / separate worktree / real WDCS1 export"
+}

@@ -1,0 +1,5 @@
+channel,id,kind,copper,items,flags
+all,ach_v12_soul_river_seeker,achievement,10000000,mat_v12_soul_sandx10;pill_v12_clear_origin_elixirx2,
+all,ach_v12_tomb_guardian,achievement,12000000,mat_v12_burial_ironx10;pill_v12_clear_origin_elixirx2,
+all,ach_v12_four_poles_anchor,achievement,15000000,mat_v12_star_vein_goldx10;pill_v12_clear_origin_elixirx2,
+all,ach_v12_three_channels_origin,achievement,30000000,mat_v12_primordial_l1_fragmentx10;pill_v12_pure_lotus_dewx2,title:三道溯源者
