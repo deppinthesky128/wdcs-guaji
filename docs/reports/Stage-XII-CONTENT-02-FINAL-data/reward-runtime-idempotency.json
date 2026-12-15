@@ -1,0 +1,1089 @@
+{
+  "generatedAt": "2026-01-21T13:29:21.400Z",
+  "idempotencyAfterSaveRoundtrip": {
+    "importedOk": true,
+    "resyncChanged": [],
+    "sideQuestClaimReattemptsAllRejected": true,
+    "sideQuestClaimReattempts": {
+      "q_v12_side_m01_unreturned_ferry": false,
+      "q_v12_side_m02_forgotten_epoch": false,
+      "q_v12_side_m03_upstream_walker": false,
+      "q_v12_side_m04_nameless_emperor": false,
+      "q_v12_side_m05_last_voice_in_coffin": false,
+      "q_v12_side_m06_beyond_black_coffin": false,
+      "q_v12_side_m07_unfalling_star": false,
+      "q_v12_side_m08_beyond_broken_plain": false,
+      "q_v12_side_m09_pillar_end_coords": false
+    },
+    "nodeReattemptsAllRejected": true,
+    "idempotentDelta": {
+      "copper": 0,
+      "items": {},
+      "newRelics": [],
+      "newFlags": [],
+      "achChanged": []
+    },
+    "terminalReadOnly": {
+      "claimQuestOk": false,
+      "resyncChanged": [],
+      "timedExploreOk": false,
+      "delta": {
+        "copper": 0,
+        "items": {},
+        "newRelics": [],
+        "newFlags": [],
+        "achChanged": []
+      },
+      "blocked": true
+    }
+  },
+  "repeatNodeChecks": [
+    {
+      "id": "node_v12_m01_soul_sand_shoal",
+      "second": {
+        "repeatAllowed": true,
+        "started": true,
+        "message": "已开始【沉魂砂浅滩】，需静心耗时 15秒，结束后将自动完成并发放奖励！",
+        "delta": {
+          "copper": 350000,
+          "items": {
+            "mat_v12_soul_sand": 3
+          },
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "onMap": "xii_m01_wan_hun_ferry",
+        "currentMap": "xii_m01_wan_hun_ferry",
+        "repeatExpectation": {
+          "copper": 350000,
+          "items": [
+            {
+              "itemId": "mat_v12_soul_sand",
+              "count": [
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "matchesRepeatReward": true,
+        "note": "Repeatable node second claim grants repeatRewards only (copper + material ± L1 chance), never first rewards or dao/research/relic.",
+        "cooldownBlock": {
+          "startAttemptOk": false,
+          "message": "请在所属地图空闲且冷却结束后探索。"
+        }
+      }
+    },
+    {
+      "id": "node_v12_m02_remnant_cluster",
+      "second": {
+        "repeatAllowed": true,
+        "started": true,
+        "message": "已开始【残魂凝聚区】，需静心耗时 18秒，结束后将自动完成并发放奖励！",
+        "delta": {
+          "copper": 450000,
+          "items": {
+            "mat_v12_soul_sand": 2
+          },
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "onMap": "xii_m02_jiu_qu_soul_river",
+        "currentMap": "xii_m02_jiu_qu_soul_river",
+        "repeatExpectation": {
+          "copper": 450000,
+          "items": [
+            {
+              "itemId": "mat_v12_soul_sand",
+              "count": [
+                2,
+                3
+              ]
+            },
+            {
+              "itemId": "mat_v12_primordial_l1_fragment",
+              "count": 1,
+              "chance": 0.12
+            }
+          ]
+        },
+        "matchesRepeatReward": true,
+        "note": "Repeatable node second claim grants repeatRewards only (copper + material ± L1 chance), never first rewards or dao/research/relic.",
+        "cooldownBlock": {
+          "startAttemptOk": false,
+          "message": "请在所属地图空闲且冷却结束后探索。"
+        }
+      }
+    },
+    {
+      "id": "node_v12_m03_array_rune_residue",
+      "second": {
+        "repeatAllowed": true,
+        "started": true,
+        "message": "已开始【魂河阵纹残留】，需静心耗时 20秒，结束后将自动完成并发放奖励！",
+        "delta": {
+          "copper": 550000,
+          "items": {
+            "mat_v12_soul_sand": 3
+          },
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "onMap": "xii_m03_counterflow_abyss",
+        "currentMap": "xii_m03_counterflow_abyss",
+        "repeatExpectation": {
+          "copper": 550000,
+          "items": [
+            {
+              "itemId": "mat_v12_soul_sand",
+              "count": 3
+            },
+            {
+              "itemId": "mat_v12_primordial_l1_fragment",
+              "count": 1,
+              "chance": 0.18
+            }
+          ]
+        },
+        "matchesRepeatReward": true,
+        "note": "Repeatable node second claim grants repeatRewards only (copper + material ± L1 chance), never first rewards or dao/research/relic.",
+        "cooldownBlock": {
+          "startAttemptOk": false,
+          "message": "请在所属地图空闲且冷却结束后探索。"
+        }
+      }
+    },
+    {
+      "id": "node_v12_m04_burial_soil_stratum",
+      "second": {
+        "repeatAllowed": true,
+        "started": true,
+        "message": "已开始【葬土沉积层】，需静心耗时 15秒，结束后将自动完成并发放奖励！",
+        "delta": {
+          "copper": 400000,
+          "items": {
+            "mat_v12_burial_iron": 2
+          },
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "onMap": "xii_m04_emperor_burial_waste",
+        "currentMap": "xii_m04_emperor_burial_waste",
+        "repeatExpectation": {
+          "copper": 400000,
+          "items": [
+            {
+              "itemId": "mat_v12_burial_iron",
+              "count": [
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "matchesRepeatReward": true,
+        "note": "Repeatable node second claim grants repeatRewards only (copper + material ± L1 chance), never first rewards or dao/research/relic.",
+        "cooldownBlock": {
+          "startAttemptOk": false,
+          "message": "请在所属地图空闲且冷却结束后探索。"
+        }
+      }
+    },
+    {
+      "id": "node_v12_m05_coffin_periphery",
+      "second": {
+        "repeatAllowed": true,
+        "started": true,
+        "message": "已开始【沉眠棺群外围】，需静心耗时 18秒，结束后将自动完成并发放奖励！",
+        "delta": {
+          "copper": 500000,
+          "items": {
+            "mat_v12_burial_iron": 2
+          },
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "onMap": "xii_m05_myriad_emperor_mausoleum",
+        "currentMap": "xii_m05_myriad_emperor_mausoleum",
+        "repeatExpectation": {
+          "copper": 500000,
+          "items": [
+            {
+              "itemId": "mat_v12_burial_iron",
+              "count": [
+                2,
+                3
+              ]
+            },
+            {
+              "itemId": "mat_v12_primordial_l1_fragment",
+              "count": 1,
+              "chance": 0.12
+            }
+          ]
+        },
+        "matchesRepeatReward": true,
+        "note": "Repeatable node second claim grants repeatRewards only (copper + material ± L1 chance), never first rewards or dao/research/relic.",
+        "cooldownBlock": {
+          "startAttemptOk": false,
+          "message": "请在所属地图空闲且冷却结束后探索。"
+        }
+      }
+    },
+    {
+      "id": "node_v12_m06_black_coffin_residue",
+      "second": {
+        "repeatAllowed": true,
+        "started": true,
+        "message": "已开始【黑棺残留物】，需静心耗时 20秒，结束后将自动完成并发放奖励！",
+        "delta": {
+          "copper": 600000,
+          "items": {
+            "mat_v12_primordial_l1_fragment": 1,
+            "mat_v12_burial_iron": 3
+          },
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "onMap": "xii_m06_black_coffin_sacrifice_cavern",
+        "currentMap": "xii_m06_black_coffin_sacrifice_cavern",
+        "repeatExpectation": {
+          "copper": 600000,
+          "items": [
+            {
+              "itemId": "mat_v12_burial_iron",
+              "count": 3
+            },
+            {
+              "itemId": "mat_v12_primordial_l1_fragment",
+              "count": 1,
+              "chance": 0.18
+            }
+          ]
+        },
+        "matchesRepeatReward": true,
+        "note": "Repeatable node second claim grants repeatRewards only (copper + material ± L1 chance), never first rewards or dao/research/relic.",
+        "cooldownBlock": {
+          "startAttemptOk": false,
+          "message": "请在所属地图空闲且冷却结束后探索。"
+        }
+      }
+    },
+    {
+      "id": "node_v12_m07_sunken_star_ore",
+      "second": {
+        "repeatAllowed": true,
+        "started": true,
+        "message": "已开始【沉星矿层】，需静心耗时 15秒，结束后将自动完成并发放奖励！",
+        "delta": {
+          "copper": 450000,
+          "items": {
+            "mat_v12_star_vein_gold": 3
+          },
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "onMap": "xii_m07_east_pole_sunken_star",
+        "currentMap": "xii_m07_east_pole_sunken_star",
+        "repeatExpectation": {
+          "copper": 450000,
+          "items": [
+            {
+              "itemId": "mat_v12_star_vein_gold",
+              "count": [
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "matchesRepeatReward": true,
+        "note": "Repeatable node second claim grants repeatRewards only (copper + material ± L1 chance), never first rewards or dao/research/relic.",
+        "cooldownBlock": {
+          "startAttemptOk": false,
+          "message": "请在所属地图空闲且冷却结束后探索。"
+        }
+      }
+    },
+    {
+      "id": "node_v12_m08_domain_rift",
+      "second": {
+        "repeatAllowed": true,
+        "started": true,
+        "message": "已开始【界域裂隙】，需静心耗时 18秒，结束后将自动完成并发放奖励！",
+        "delta": {
+          "copper": 550000,
+          "items": {
+            "mat_v12_star_vein_gold": 3
+          },
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "onMap": "xii_m08_four_poles_broken_plain",
+        "currentMap": "xii_m08_four_poles_broken_plain",
+        "repeatExpectation": {
+          "copper": 550000,
+          "items": [
+            {
+              "itemId": "mat_v12_star_vein_gold",
+              "count": [
+                2,
+                3
+              ]
+            },
+            {
+              "itemId": "mat_v12_primordial_l1_fragment",
+              "count": 1,
+              "chance": 0.12
+            }
+          ]
+        },
+        "matchesRepeatReward": true,
+        "note": "Repeatable node second claim grants repeatRewards only (copper + material ± L1 chance), never first rewards or dao/research/relic.",
+        "cooldownBlock": {
+          "startAttemptOk": false,
+          "message": "请在所属地图空闲且冷却结束后探索。"
+        }
+      }
+    },
+    {
+      "id": "node_v12_m09_pillar_law_residue",
+      "second": {
+        "repeatAllowed": true,
+        "started": true,
+        "message": "已开始【天柱法则残片】，需静心耗时 20秒，结束后将自动完成并发放奖励！",
+        "delta": {
+          "copper": 650000,
+          "items": {
+            "mat_v12_star_vein_gold": 3
+          },
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "onMap": "xii_m09_prison_pillar_abyss",
+        "currentMap": "xii_m09_prison_pillar_abyss",
+        "repeatExpectation": {
+          "copper": 650000,
+          "items": [
+            {
+              "itemId": "mat_v12_star_vein_gold",
+              "count": 3
+            },
+            {
+              "itemId": "mat_v12_primordial_l1_fragment",
+              "count": 1,
+              "chance": 0.18
+            }
+          ]
+        },
+        "matchesRepeatReward": true,
+        "note": "Repeatable node second claim grants repeatRewards only (copper + material ± L1 chance), never first rewards or dao/research/relic.",
+        "cooldownBlock": {
+          "startAttemptOk": false,
+          "message": "请在所属地图空闲且冷却结束后探索。"
+        }
+      }
+    }
+  ],
+  "nonRepeatSecondClaims": [
+    {
+      "id": "node_v12_m01_abandoned_ferry",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m01_lost_soul_lantern",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m01_ferryman_soul_imprint",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m01_nameless_remnant",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m02_jiuqu_return_array",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m02_epoch_echo_stone",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m02_three_epoch_flow_compare",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m02_counterflow_islet",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m03_array_control_hub",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m03_soul_stele_shard",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m03_walker_final_record",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m03_abyss_upstream_walker",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m04_nameless_tomb_stele",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m04_emperor_bone_deposit",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m04_ancient_war_scars",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m04_untainted_remains",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m05_three_coffin_seal",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m05_coffin_eulogy",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m05_mausoleum_seal_log",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m05_sealed_emperor_will",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m06_revival_altar_hub",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m06_emperor_seal_ruins",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m06_altar_power_outflow",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m06_empty_coffin_outside",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m07_sunken_star_ruins",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m07_ancient_boundary_stele",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m07_star_rune_restore",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m07_immovable_star",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m08_four_poles_coord_array",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m08_shattered_boundary_stele",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m08_lost_realm_coords",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m08_rift_interlayer_ruins",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m09_four_poles_law_hub",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m09_pillar_rune_carving",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m09_pillar_seal_history",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "node_v12_m09_coords_beyond_poles",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    }
+  ],
+  "sideQuestSecondClaims": [
+    {
+      "id": "q_v12_side_m01_unreturned_ferry",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "q_v12_side_m02_forgotten_epoch",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "q_v12_side_m03_upstream_walker",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "q_v12_side_m04_nameless_emperor",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "q_v12_side_m05_last_voice_in_coffin",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "q_v12_side_m06_beyond_black_coffin",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "q_v12_side_m07_unfalling_star",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "q_v12_side_m08_beyond_broken_plain",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "q_v12_side_m09_pillar_end_coords",
+      "second": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    }
+  ],
+  "achievementResyncs": [
+    {
+      "id": "ach_v12_soul_river_seeker",
+      "second": {
+        "repeatAllowed": false,
+        "resynced": [],
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "ach_v12_tomb_guardian",
+      "second": {
+        "repeatAllowed": false,
+        "resynced": [],
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "ach_v12_four_poles_anchor",
+      "second": {
+        "repeatAllowed": false,
+        "resynced": [],
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    },
+    {
+      "id": "ach_v12_three_channels_origin",
+      "second": {
+        "repeatAllowed": false,
+        "resynced": [],
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      }
+    }
+  ]
+}

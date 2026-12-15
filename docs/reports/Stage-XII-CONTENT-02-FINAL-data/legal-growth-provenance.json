@@ -1,0 +1,4247 @@
+{
+  "generatedAt": "2026-01-21T13:16:00.600Z",
+  "targetBoss": {
+    "id": "v12_boss_four_poles_emperor",
+    "name": "四极镇狱仙帝",
+    "mapId": "xii_m09_prison_pillar_abyss",
+    "level": 325,
+    "hp": 2.8e+25,
+    "atk": 7.8e+23,
+    "def": 4.5e+23
+  },
+  "methodology": "Runtime introspection of production registries (ITEMS/MONSTERS/CRAFTING_RECIPES/QUESTS/TALENTS/DAO_TREE_NODES/SECTS/TITLE_CATALOG) plus production sample builders. Reachability is judged only from registered sources and map unlock conditions; addItemToInventory alone is not treated as proof of obtainability.",
+  "equipment": [
+    {
+      "id": "eq_xiandi_dawn_halberd",
+      "name": "永劫镇帝戟",
+      "registered": true,
+      "slot": "weapon",
+      "minRealmIndex": null,
+      "rarity": "primordial",
+      "baseStats": {
+        "atk": 2.2e+21,
+        "def": 550000000000000000000,
+        "maxHp": 8.5e+21,
+        "critRate": 0.26,
+        "armorPen": 0.3
+      },
+      "fixedSources": [
+        {
+          "kind": "crafting_recipe",
+          "recipeId": "forge_xiandi_dawn_halberd",
+          "skillId": "artifactForging",
+          "reqLevel": 50,
+          "ingredients": [
+            {
+              "itemId": "mat_xiandi_eternal_seed",
+              "count": 10
+            },
+            {
+              "itemId": "mat_quasidi_origin_stone",
+              "count": 8
+            }
+          ],
+          "requiredV12Authority": null,
+          "requiredV12PlotFlags": null
+        }
+      ],
+      "preTargetObtainable": true,
+      "postTargetOrBlockedSources": [],
+      "analysis": "Has at least one production source reachable before first four-poles guardian kill (no XII-10/altar dependency).",
+      "usedBySamples": [
+        "G1(weapon,+0)",
+        "XI17_fixture(weapon,+0)"
+      ],
+      "sampleAcquisitionMethod": "Pre-loaded by previousVolume() fixture via addItemToInventory+equip, or added via addItemToInventory in applyGrowth() (disclosed test input; +0 enhancement).",
+      "postTargetDependency": false
+    },
+    {
+      "id": "eq_xiandi_eternal_robe",
+      "name": "映照诸天仙帝袍",
+      "registered": true,
+      "slot": "top",
+      "minRealmIndex": null,
+      "rarity": "primordial",
+      "baseStats": {
+        "def": 420000000000000000000,
+        "maxHp": 6.5e+21,
+        "dmgReduction": 0.28,
+        "counterDmg": 0.35
+      },
+      "fixedSources": [
+        {
+          "kind": "monster_drop",
+          "monsterId": "end_xiandi_1",
+          "monsterName": "诡异仙帝·幽旸",
+          "monsterLevel": 260,
+          "chance": 0.2,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": false,
+          "prereqBossIds": null,
+          "modId": null,
+          "mapId": "endgame_xiandi_domain",
+          "map": {
+            "mapId": "endgame_xiandi_domain",
+            "name": "诡异仙帝荒墟",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 29,
+              "requireImmortal": true,
+              "defeatBossId": null,
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": false,
+            "isEndgameDomain": true
+          }
+        },
+        {
+          "kind": "monster_drop",
+          "monsterId": "end_xiandi_2",
+          "monsterName": "诡异仙帝·殁垣",
+          "monsterLevel": 262,
+          "chance": 0.2,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": false,
+          "prereqBossIds": null,
+          "modId": null,
+          "mapId": "endgame_xiandi_domain",
+          "map": {
+            "mapId": "endgame_xiandi_domain",
+            "name": "诡异仙帝荒墟",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 29,
+              "requireImmortal": true,
+              "defeatBossId": null,
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": false,
+            "isEndgameDomain": true
+          }
+        },
+        {
+          "kind": "monster_drop",
+          "monsterId": "end_xiandi_3",
+          "monsterName": "诡异仙帝·渊咎",
+          "monsterLevel": 264,
+          "chance": 0.2,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": false,
+          "prereqBossIds": null,
+          "modId": null,
+          "mapId": "endgame_xiandi_domain",
+          "map": {
+            "mapId": "endgame_xiandi_domain",
+            "name": "诡异仙帝荒墟",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 29,
+              "requireImmortal": true,
+              "defeatBossId": null,
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": false,
+            "isEndgameDomain": true
+          }
+        },
+        {
+          "kind": "monster_drop",
+          "monsterId": "end_xiandi_4",
+          "monsterName": "诡异仙帝·荒祇",
+          "monsterLevel": 266,
+          "chance": 0.2,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": false,
+          "prereqBossIds": null,
+          "modId": null,
+          "mapId": "endgame_xiandi_domain",
+          "map": {
+            "mapId": "endgame_xiandi_domain",
+            "name": "诡异仙帝荒墟",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 29,
+              "requireImmortal": true,
+              "defeatBossId": null,
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": false,
+            "isEndgameDomain": true
+          }
+        },
+        {
+          "kind": "monster_drop",
+          "monsterId": "end_xiandi_5",
+          "monsterName": "诡异仙帝·烬朔",
+          "monsterLevel": 268,
+          "chance": 0.2,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": false,
+          "prereqBossIds": null,
+          "modId": null,
+          "mapId": "endgame_xiandi_domain",
+          "map": {
+            "mapId": "endgame_xiandi_domain",
+            "name": "诡异仙帝荒墟",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 29,
+              "requireImmortal": true,
+              "defeatBossId": null,
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": false,
+            "isEndgameDomain": true
+          }
+        },
+        {
+          "kind": "monster_drop",
+          "monsterId": "end_xiandi_6",
+          "monsterName": "诡异仙帝·湮仑",
+          "monsterLevel": 270,
+          "chance": 0.2,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": false,
+          "prereqBossIds": null,
+          "modId": null,
+          "mapId": "endgame_xiandi_domain",
+          "map": {
+            "mapId": "endgame_xiandi_domain",
+            "name": "诡异仙帝荒墟",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 29,
+              "requireImmortal": true,
+              "defeatBossId": null,
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": false,
+            "isEndgameDomain": true
+          }
+        },
+        {
+          "kind": "monster_drop",
+          "monsterId": "end_xiandi_7",
+          "monsterName": "诡异仙帝·玄蚩",
+          "monsterLevel": 272,
+          "chance": 0.2,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": false,
+          "prereqBossIds": null,
+          "modId": null,
+          "mapId": "endgame_xiandi_domain",
+          "map": {
+            "mapId": "endgame_xiandi_domain",
+            "name": "诡异仙帝荒墟",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 29,
+              "requireImmortal": true,
+              "defeatBossId": null,
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": false,
+            "isEndgameDomain": true
+          }
+        },
+        {
+          "kind": "monster_drop",
+          "monsterId": "end_xiandi_8",
+          "monsterName": "诡异仙帝·冥敖",
+          "monsterLevel": 274,
+          "chance": 0.2,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": false,
+          "prereqBossIds": null,
+          "modId": null,
+          "mapId": "endgame_xiandi_domain",
+          "map": {
+            "mapId": "endgame_xiandi_domain",
+            "name": "诡异仙帝荒墟",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 29,
+              "requireImmortal": true,
+              "defeatBossId": null,
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": false,
+            "isEndgameDomain": true
+          }
+        },
+        {
+          "kind": "monster_drop",
+          "monsterId": "end_xiandi_9",
+          "monsterName": "诡异仙帝·寂淮",
+          "monsterLevel": 276,
+          "chance": 0.2,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": false,
+          "prereqBossIds": null,
+          "modId": null,
+          "mapId": "endgame_xiandi_domain",
+          "map": {
+            "mapId": "endgame_xiandi_domain",
+            "name": "诡异仙帝荒墟",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 29,
+              "requireImmortal": true,
+              "defeatBossId": null,
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": false,
+            "isEndgameDomain": true
+          }
+        },
+        {
+          "kind": "monster_drop",
+          "monsterId": "end_xiandi_10",
+          "monsterName": "诡异仙帝·厄临",
+          "monsterLevel": 278,
+          "chance": 0.2,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": false,
+          "prereqBossIds": null,
+          "modId": null,
+          "mapId": "endgame_xiandi_domain",
+          "map": {
+            "mapId": "endgame_xiandi_domain",
+            "name": "诡异仙帝荒墟",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 29,
+              "requireImmortal": true,
+              "defeatBossId": null,
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": false,
+            "isEndgameDomain": true
+          }
+        }
+      ],
+      "preTargetObtainable": true,
+      "postTargetOrBlockedSources": [],
+      "analysis": "Has at least one production source reachable before first four-poles guardian kill (no XII-10/altar dependency).",
+      "usedBySamples": [
+        "G1(top,+0)",
+        "G2(top,+0)",
+        "G3(top,+0)",
+        "XI17_fixture(top,+0)"
+      ],
+      "sampleAcquisitionMethod": "Pre-loaded by previousVolume() fixture via addItemToInventory+equip, or added via addItemToInventory in applyGrowth() (disclosed test input; +0 enhancement).",
+      "postTargetDependency": false
+    },
+    {
+      "id": "eq_jidao_origin_armor",
+      "name": "祭道归墟始祖甲",
+      "registered": true,
+      "slot": "shoulder",
+      "minRealmIndex": null,
+      "rarity": "primordial",
+      "baseStats": {
+        "atk": 450000000000000000000,
+        "def": 3.8e+21,
+        "maxHp": 3.8e+22,
+        "dmgReduction": 0.22
+      },
+      "fixedSources": [
+        {
+          "kind": "monster_drop",
+          "monsterId": "end_jidao_1",
+          "monsterName": "诡异始祖·高阳",
+          "monsterLevel": 290,
+          "chance": 0.2,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": false,
+          "prereqBossIds": null,
+          "modId": null,
+          "mapId": "endgame_jidao_domain",
+          "map": {
+            "mapId": "endgame_jidao_domain",
+            "name": "高原祭道厄土",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 29,
+              "requireImmortal": true,
+              "defeatBossId": "end_xiandi_10",
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": false,
+            "isEndgameDomain": true
+          }
+        },
+        {
+          "kind": "monster_drop",
+          "monsterId": "end_jidao_2",
+          "monsterName": "诡异始祖·沧渊",
+          "monsterLevel": 292,
+          "chance": 0.2,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": false,
+          "prereqBossIds": null,
+          "modId": null,
+          "mapId": "endgame_jidao_domain",
+          "map": {
+            "mapId": "endgame_jidao_domain",
+            "name": "高原祭道厄土",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 29,
+              "requireImmortal": true,
+              "defeatBossId": "end_xiandi_10",
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": false,
+            "isEndgameDomain": true
+          }
+        },
+        {
+          "kind": "monster_drop",
+          "monsterId": "end_jidao_3",
+          "monsterName": "诡异始祖·墨殊",
+          "monsterLevel": 294,
+          "chance": 0.2,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": false,
+          "prereqBossIds": null,
+          "modId": null,
+          "mapId": "endgame_jidao_domain",
+          "map": {
+            "mapId": "endgame_jidao_domain",
+            "name": "高原祭道厄土",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 29,
+              "requireImmortal": true,
+              "defeatBossId": "end_xiandi_10",
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": false,
+            "isEndgameDomain": true
+          }
+        },
+        {
+          "kind": "monster_drop",
+          "monsterId": "end_jidao_4",
+          "monsterName": "诡异始祖·祁烬",
+          "monsterLevel": 296,
+          "chance": 0.2,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": false,
+          "prereqBossIds": null,
+          "modId": null,
+          "mapId": "endgame_jidao_domain",
+          "map": {
+            "mapId": "endgame_jidao_domain",
+            "name": "高原祭道厄土",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 29,
+              "requireImmortal": true,
+              "defeatBossId": "end_xiandi_10",
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": false,
+            "isEndgameDomain": true
+          }
+        },
+        {
+          "kind": "monster_drop",
+          "monsterId": "end_jidao_5",
+          "monsterName": "诡异始祖·桓幽",
+          "monsterLevel": 298,
+          "chance": 0.2,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": false,
+          "prereqBossIds": null,
+          "modId": null,
+          "mapId": "endgame_jidao_domain",
+          "map": {
+            "mapId": "endgame_jidao_domain",
+            "name": "高原祭道厄土",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 29,
+              "requireImmortal": true,
+              "defeatBossId": "end_xiandi_10",
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": false,
+            "isEndgameDomain": true
+          }
+        },
+        {
+          "kind": "monster_drop",
+          "monsterId": "end_jidao_6",
+          "monsterName": "诡异始祖·娄殇",
+          "monsterLevel": 300,
+          "chance": 0.2,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": false,
+          "prereqBossIds": null,
+          "modId": null,
+          "mapId": "endgame_jidao_domain",
+          "map": {
+            "mapId": "endgame_jidao_domain",
+            "name": "高原祭道厄土",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 29,
+              "requireImmortal": true,
+              "defeatBossId": "end_xiandi_10",
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": false,
+            "isEndgameDomain": true
+          }
+        },
+        {
+          "kind": "monster_drop",
+          "monsterId": "end_jidao_7",
+          "monsterName": "诡异始祖·冥衍",
+          "monsterLevel": 302,
+          "chance": 0.2,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": false,
+          "prereqBossIds": null,
+          "modId": null,
+          "mapId": "endgame_jidao_domain",
+          "map": {
+            "mapId": "endgame_jidao_domain",
+            "name": "高原祭道厄土",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 29,
+              "requireImmortal": true,
+              "defeatBossId": "end_xiandi_10",
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": false,
+            "isEndgameDomain": true
+          }
+        },
+        {
+          "kind": "monster_drop",
+          "monsterId": "end_jidao_8",
+          "monsterName": "诡异始祖·胥厄",
+          "monsterLevel": 304,
+          "chance": 0.2,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": false,
+          "prereqBossIds": null,
+          "modId": null,
+          "mapId": "endgame_jidao_domain",
+          "map": {
+            "mapId": "endgame_jidao_domain",
+            "name": "高原祭道厄土",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 29,
+              "requireImmortal": true,
+              "defeatBossId": "end_xiandi_10",
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": false,
+            "isEndgameDomain": true
+          }
+        },
+        {
+          "kind": "monster_drop",
+          "monsterId": "end_jidao_9",
+          "monsterName": "诡异始祖·晁寂",
+          "monsterLevel": 306,
+          "chance": 0.2,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": false,
+          "prereqBossIds": null,
+          "modId": null,
+          "mapId": "endgame_jidao_domain",
+          "map": {
+            "mapId": "endgame_jidao_domain",
+            "name": "高原祭道厄土",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 29,
+              "requireImmortal": true,
+              "defeatBossId": "end_xiandi_10",
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": false,
+            "isEndgameDomain": true
+          }
+        },
+        {
+          "kind": "monster_drop",
+          "monsterId": "end_jidao_10",
+          "monsterName": "诡异始祖·夔荒",
+          "monsterLevel": 308,
+          "chance": 0.2,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": false,
+          "prereqBossIds": null,
+          "modId": null,
+          "mapId": "endgame_jidao_domain",
+          "map": {
+            "mapId": "endgame_jidao_domain",
+            "name": "高原祭道厄土",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 29,
+              "requireImmortal": true,
+              "defeatBossId": "end_xiandi_10",
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": false,
+            "isEndgameDomain": true
+          }
+        }
+      ],
+      "preTargetObtainable": true,
+      "postTargetOrBlockedSources": [],
+      "analysis": "Has at least one production source reachable before first four-poles guardian kill (no XII-10/altar dependency).",
+      "usedBySamples": [
+        "G1(shoulder,+0)",
+        "G2(shoulder,+0)",
+        "G3(shoulder,+0)",
+        "XI17_fixture(shoulder,+0)"
+      ],
+      "sampleAcquisitionMethod": "Pre-loaded by previousVolume() fixture via addItemToInventory+equip, or added via addItemToInventory in applyGrowth() (disclosed test input; +0 enhancement).",
+      "postTargetDependency": false
+    },
+    {
+      "id": "eq_beyond_origin_warcloak",
+      "name": "超脱源海战氅",
+      "registered": true,
+      "slot": "cloak",
+      "minRealmIndex": null,
+      "rarity": "primordial",
+      "baseStats": {
+        "atk": 600000000000000000000,
+        "def": 5.8e+21,
+        "maxHp": 5.8e+22,
+        "dmgReduction": 0.26,
+        "dodgeRate": 0.18
+      },
+      "fixedSources": [
+        {
+          "kind": "crafting_recipe",
+          "recipeId": "forge_beyond_origin_warcloak",
+          "skillId": "artifactForging",
+          "reqLevel": 60,
+          "ingredients": [
+            {
+              "itemId": "mat_beyond_jidao_spark",
+              "count": 8
+            },
+            {
+              "itemId": "mat_jidao_ash",
+              "count": 8
+            }
+          ],
+          "requiredV12Authority": null,
+          "requiredV12PlotFlags": null
+        }
+      ],
+      "preTargetObtainable": true,
+      "postTargetOrBlockedSources": [],
+      "analysis": "Has at least one production source reachable before first four-poles guardian kill (no XII-10/altar dependency).",
+      "usedBySamples": [
+        "G1(cloak,+0)",
+        "G2(cloak,+0)",
+        "G3(cloak,+0)",
+        "XI17_fixture(cloak,+0)"
+      ],
+      "sampleAcquisitionMethod": "Pre-loaded by previousVolume() fixture via addItemToInventory+equip, or added via addItemToInventory in applyGrowth() (disclosed test input; +0 enhancement).",
+      "postTargetDependency": false
+    },
+    {
+      "id": "eq_beyond_origin_greaves",
+      "name": "超脱源海战靴",
+      "registered": true,
+      "slot": "shoes",
+      "minRealmIndex": null,
+      "rarity": "primordial",
+      "baseStats": {
+        "atk": 550000000000000000000,
+        "def": 4.2e+21,
+        "maxHp": 4.2e+22,
+        "attackSpeed": 0.28,
+        "armorPen": 0.2,
+        "moveSpeed": 95
+      },
+      "fixedSources": [
+        {
+          "kind": "crafting_recipe",
+          "recipeId": "forge_beyond_origin_greaves",
+          "skillId": "artifactForging",
+          "reqLevel": 62,
+          "ingredients": [
+            {
+              "itemId": "mat_beyond_jidao_spark",
+              "count": 10
+            },
+            {
+              "itemId": "mat_jidao_ash",
+              "count": 10
+            }
+          ],
+          "requiredV12Authority": null,
+          "requiredV12PlotFlags": null
+        }
+      ],
+      "preTargetObtainable": true,
+      "postTargetOrBlockedSources": [],
+      "analysis": "Has at least one production source reachable before first four-poles guardian kill (no XII-10/altar dependency).",
+      "usedBySamples": [
+        "G1(shoes,+0)",
+        "G2(shoes,+0)",
+        "G3(shoes,+0)",
+        "XI17_fixture(shoes,+0)"
+      ],
+      "sampleAcquisitionMethod": "Pre-loaded by previousVolume() fixture via addItemToInventory+equip, or added via addItemToInventory in applyGrowth() (disclosed test input; +0 enhancement).",
+      "postTargetDependency": false
+    },
+    {
+      "id": "eq_beyond_origin_talisman",
+      "name": "超脱因果佩",
+      "registered": true,
+      "slot": "necklace",
+      "minRealmIndex": null,
+      "rarity": "primordial",
+      "baseStats": {
+        "atk": 850000000000000000000,
+        "maxHp": 3.6e+22,
+        "maxQi": 3.2e+22,
+        "critRate": 0.2,
+        "armorPen": 0.24,
+        "comboRate": 0.16
+      },
+      "fixedSources": [
+        {
+          "kind": "crafting_recipe",
+          "recipeId": "forge_beyond_origin_talisman",
+          "skillId": "artifactForging",
+          "reqLevel": 65,
+          "ingredients": [
+            {
+              "itemId": "mat_beyond_jidao_spark",
+              "count": 12
+            },
+            {
+              "itemId": "mat_jidao_ash",
+              "count": 12
+            }
+          ],
+          "requiredV12Authority": null,
+          "requiredV12PlotFlags": null
+        }
+      ],
+      "preTargetObtainable": true,
+      "postTargetOrBlockedSources": [],
+      "analysis": "Has at least one production source reachable before first four-poles guardian kill (no XII-10/altar dependency).",
+      "usedBySamples": [
+        "G1(necklace,+0)",
+        "G2(necklace,+0)",
+        "G3(necklace,+0)",
+        "XI17_fixture(necklace,+0)"
+      ],
+      "sampleAcquisitionMethod": "Pre-loaded by previousVolume() fixture via addItemToInventory+equip, or added via addItemToInventory in applyGrowth() (disclosed test input; +0 enhancement).",
+      "postTargetDependency": false
+    },
+    {
+      "id": "eq_v11_beginningless_ring",
+      "name": "无始无终·源隙古戒",
+      "registered": true,
+      "slot": "ring1",
+      "minRealmIndex": null,
+      "rarity": "primordial",
+      "baseStats": {
+        "atk": 4400000000,
+        "def": 2700000000,
+        "maxHp": 37000000000,
+        "critRate": 0.08,
+        "dodgeRate": 0.04
+      },
+      "fixedSources": [
+        {
+          "kind": "monster_drop",
+          "monsterId": "v11_boss_beginningless_shadow",
+          "monsterName": "无始无终·源隙古影",
+          "monsterLevel": 560,
+          "chance": 0.5,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": false,
+          "prereqBossIds": null,
+          "modId": "perfect_zhetian",
+          "mapId": "xi_m16_source_echo_land",
+          "map": {
+            "mapId": "xi_m16_source_echo_land",
+            "name": "XI-M16 源头回响之地",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 27,
+              "requireImmortal": true,
+              "defeatBossId": null,
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": false,
+            "isEndgameDomain": false
+          }
+        }
+      ],
+      "preTargetObtainable": true,
+      "postTargetOrBlockedSources": [],
+      "analysis": "Has at least one production source reachable before first four-poles guardian kill (no XII-10/altar dependency).",
+      "usedBySamples": [
+        "G1(ring2,+0)",
+        "G2(ring2,+0)",
+        "G3(ring2,+0)"
+      ],
+      "sampleAcquisitionMethod": "Pre-loaded by previousVolume() fixture via addItemToInventory+equip, or added via addItemToInventory in applyGrowth() (disclosed test input; +0 enhancement).",
+      "postTargetDependency": false
+    },
+    {
+      "id": "eq_mod_bone_seal_ring",
+      "name": "骨印（准仙帝器）",
+      "registered": true,
+      "slot": "ring3",
+      "minRealmIndex": null,
+      "rarity": "primordial",
+      "baseStats": {
+        "atk": 12000000000000000,
+        "def": 65000000000000000,
+        "maxHp": 850000000000000000,
+        "critRate": 0.14
+      },
+      "fixedSources": [
+        {
+          "kind": "monster_drop",
+          "monsterId": "special_boss_cangdi",
+          "monsterName": "黑暗四帝·苍帝",
+          "monsterLevel": 256,
+          "chance": 0.1,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": true,
+          "prereqBossIds": [
+            "end_quasidi_1",
+            "end_quasidi_2",
+            "end_quasidi_3",
+            "end_quasidi_4",
+            "end_quasidi_5",
+            "end_quasidi_6",
+            "end_quasidi_7",
+            "end_quasidi_8",
+            "end_quasidi_9",
+            "end_quasidi_10"
+          ],
+          "modId": "perfect_zhetian",
+          "mapId": "endgame_quasidi_domain",
+          "map": {
+            "mapId": "endgame_quasidi_domain",
+            "name": "诡异道祖黑域",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 28,
+              "requireImmortal": true,
+              "defeatBossId": null,
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": false,
+            "isEndgameDomain": true
+          }
+        }
+      ],
+      "preTargetObtainable": true,
+      "postTargetOrBlockedSources": [],
+      "analysis": "Has at least one production source reachable before first four-poles guardian kill (no XII-10/altar dependency).",
+      "usedBySamples": [
+        "G1(ring5,+0)",
+        "G2(ring5,+0)",
+        "G3(ring5,+0)"
+      ],
+      "sampleAcquisitionMethod": "Pre-loaded by previousVolume() fixture via addItemToInventory+equip, or added via addItemToInventory in applyGrowth() (disclosed test input; +0 enhancement).",
+      "postTargetDependency": false
+    },
+    {
+      "id": "eq_mod_bone_ruler_ring",
+      "name": "骨尺（准仙帝器）",
+      "registered": true,
+      "slot": "ring4",
+      "minRealmIndex": null,
+      "rarity": "primordial",
+      "baseStats": {
+        "atk": 15000000000000000,
+        "maxQi": 900000000000000000,
+        "armorPen": 0.22,
+        "elementPen": 0.24
+      },
+      "fixedSources": [
+        {
+          "kind": "monster_drop",
+          "monsterId": "special_boss_hongdi",
+          "monsterName": "黑暗四帝·鸿帝",
+          "monsterLevel": 257,
+          "chance": 0.1,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": true,
+          "prereqBossIds": [
+            "end_quasidi_1",
+            "end_quasidi_2",
+            "end_quasidi_3",
+            "end_quasidi_4",
+            "end_quasidi_5",
+            "end_quasidi_6",
+            "end_quasidi_7",
+            "end_quasidi_8",
+            "end_quasidi_9",
+            "end_quasidi_10"
+          ],
+          "modId": "perfect_zhetian",
+          "mapId": "endgame_quasidi_domain",
+          "map": {
+            "mapId": "endgame_quasidi_domain",
+            "name": "诡异道祖黑域",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 28,
+              "requireImmortal": true,
+              "defeatBossId": null,
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": false,
+            "isEndgameDomain": true
+          }
+        }
+      ],
+      "preTargetObtainable": true,
+      "postTargetOrBlockedSources": [],
+      "analysis": "Has at least one production source reachable before first four-poles guardian kill (no XII-10/altar dependency).",
+      "usedBySamples": [
+        "G1(ring6,+0)",
+        "G2(ring6,+0)",
+        "G3(ring6,+0)"
+      ],
+      "sampleAcquisitionMethod": "Pre-loaded by previousVolume() fixture via addItemToInventory+equip, or added via addItemToInventory in applyGrowth() (disclosed test input; +0 enhancement).",
+      "postTargetDependency": false
+    },
+    {
+      "id": "eq_v11_jade_source_crown",
+      "name": "白玉清源道冠",
+      "registered": true,
+      "slot": "helmet",
+      "minRealmIndex": null,
+      "rarity": "primordial",
+      "baseStats": {
+        "maxHp": 40000000000,
+        "def": 3300000000,
+        "atk": 1350000000,
+        "dmgReduction": 0.05
+      },
+      "fixedSources": [
+        {
+          "kind": "monster_drop",
+          "monsterId": "v11_boss_ashen_ferryman",
+          "monsterName": "灰血摆渡灵",
+          "monsterLevel": 485,
+          "chance": 0.25,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": false,
+          "prereqBossIds": null,
+          "modId": "perfect_zhetian",
+          "mapId": "xi_m04_fractured_stone_plain",
+          "map": {
+            "mapId": "xi_m04_fractured_stone_plain",
+            "name": "XI-M04 断界石原",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 27,
+              "requireImmortal": true,
+              "defeatBossId": null,
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": false,
+            "isEndgameDomain": false
+          }
+        },
+        {
+          "kind": "crafting_recipe",
+          "recipeId": "craft_v11_jade_source_crown",
+          "skillId": "artifactForging",
+          "reqLevel": 90,
+          "ingredients": [
+            {
+              "itemId": "mat_v11_pure_jade_ash",
+              "count": 5
+            },
+            {
+              "itemId": "mat_v11_sky_gold_grain",
+              "count": 4
+            }
+          ],
+          "requiredV12Authority": null,
+          "requiredV12PlotFlags": null
+        },
+        {
+          "kind": "v11_shop",
+          "shopId": "v11_shop_aegis_helm",
+          "costEssence": 280,
+          "rewardCount": 1
+        }
+      ],
+      "preTargetObtainable": true,
+      "postTargetOrBlockedSources": [],
+      "analysis": "Has at least one production source reachable before first four-poles guardian kill (no XII-10/altar dependency).",
+      "usedBySamples": [
+        "G1(helmet,+0)",
+        "G2(helmet,+0)",
+        "G3(helmet,+0)"
+      ],
+      "sampleAcquisitionMethod": "Pre-loaded by previousVolume() fixture via addItemToInventory+equip, or added via addItemToInventory in applyGrowth() (disclosed test input; +0 enhancement).",
+      "postTargetDependency": false
+    },
+    {
+      "id": "eq_v11_weird_bane_belt",
+      "name": "破诡镇魂玉带",
+      "registered": true,
+      "slot": "belt",
+      "minRealmIndex": null,
+      "rarity": "primordial",
+      "baseStats": {
+        "maxHp": 46000000000,
+        "def": 3600000000,
+        "atk": 2150000000,
+        "armorPen": 0.06
+      },
+      "fixedSources": [
+        {
+          "kind": "monster_drop",
+          "monsterId": "v11_boss_corridor_herald",
+          "monsterName": "蚀界重门守望者",
+          "monsterLevel": 530,
+          "chance": 0.35,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": false,
+          "prereqBossIds": null,
+          "modId": "perfect_zhetian",
+          "mapId": "xi_m15_endless_ferry",
+          "map": {
+            "mapId": "xi_m15_endless_ferry",
+            "name": "XI-M15 无尽古渡",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 27,
+              "requireImmortal": true,
+              "defeatBossId": null,
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": false,
+            "isEndgameDomain": false
+          }
+        },
+        {
+          "kind": "crafting_recipe",
+          "recipeId": "craft_v11_weird_bane_belt",
+          "skillId": "artifactForging",
+          "reqLevel": 94,
+          "ingredients": [
+            {
+              "itemId": "mat_v11_sky_gold_grain",
+              "count": 4
+            },
+            {
+              "itemId": "mat_v11_weird_mist_crystal",
+              "count": 4
+            },
+            {
+              "itemId": "mat_v11_origin_rune_plate",
+              "count": 2
+            }
+          ],
+          "requiredV12Authority": null,
+          "requiredV12PlotFlags": null
+        }
+      ],
+      "preTargetObtainable": true,
+      "postTargetOrBlockedSources": [],
+      "analysis": "Has at least one production source reachable before first four-poles guardian kill (no XII-10/altar dependency).",
+      "usedBySamples": [
+        "G1(belt,+0)",
+        "G2(belt,+0)",
+        "G3(belt,+0)"
+      ],
+      "sampleAcquisitionMethod": "Pre-loaded by previousVolume() fixture via addItemToInventory+equip, or added via addItemToInventory in applyGrowth() (disclosed test input; +0 enhancement).",
+      "postTargetDependency": false
+    },
+    {
+      "id": "eq_sky_tread_immortal_pants",
+      "name": "踏天不朽战裤",
+      "registered": true,
+      "slot": "bottom",
+      "minRealmIndex": null,
+      "rarity": "primordial",
+      "baseStats": {
+        "def": 9200000,
+        "maxHp": 88000000,
+        "agility": 7400,
+        "dodgeRate": 0.16,
+        "attackSpeed": 0.18
+      },
+      "fixedSources": [
+        {
+          "kind": "monster_drop",
+          "monsterId": "sea_king_remnant",
+          "monsterName": "仙海巨头·暗渊仙王",
+          "monsterLevel": 340,
+          "chance": 0.18,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": false,
+          "prereqBossIds": null,
+          "modId": null,
+          "mapId": "sea_of_realms",
+          "map": {
+            "mapId": "sea_of_realms",
+            "name": "无尽仙海·终极古域",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 24,
+              "requireImmortal": true,
+              "defeatBossId": null,
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": false,
+            "isEndgameDomain": false
+          }
+        },
+        {
+          "kind": "crafting_recipe",
+          "recipeId": "artifact_sky_tread_immortal_pants",
+          "skillId": "artifactForging",
+          "reqLevel": 40,
+          "ingredients": [
+            {
+              "itemId": "mat_xianwang_crown_jade",
+              "count": 6
+            },
+            {
+              "itemId": "mat_taiyi_ancient_timber",
+              "count": 4
+            },
+            {
+              "itemId": "mat_dark_origin",
+              "count": 5
+            }
+          ],
+          "requiredV12Authority": null,
+          "requiredV12PlotFlags": null
+        }
+      ],
+      "preTargetObtainable": true,
+      "postTargetOrBlockedSources": [],
+      "analysis": "Has at least one production source reachable before first four-poles guardian kill (no XII-10/altar dependency).",
+      "usedBySamples": [
+        "G1(bottom,+0)",
+        "G2(bottom,+0)",
+        "G3(bottom,+0)"
+      ],
+      "sampleAcquisitionMethod": "Pre-loaded by previousVolume() fixture via addItemToInventory+equip, or added via addItemToInventory in applyGrowth() (disclosed test input; +0 enhancement).",
+      "postTargetDependency": false
+    },
+    {
+      "id": "eq_immortal_king_gauntlets",
+      "name": "镇界仙王拳套",
+      "registered": true,
+      "slot": "gloves",
+      "minRealmIndex": null,
+      "rarity": "primordial",
+      "baseStats": {
+        "atk": 6800000,
+        "def": 3200000,
+        "strength": 6200,
+        "critRate": 0.14,
+        "attackSpeed": 0.24,
+        "element": "fire",
+        "elementDmg": 1800000
+      },
+      "fixedSources": [
+        {
+          "kind": "monster_drop",
+          "monsterId": "sea_dark_creature",
+          "monsterName": "仙海暗灵",
+          "monsterLevel": 300,
+          "chance": 0.1,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": false,
+          "prereqBossIds": null,
+          "modId": null,
+          "mapId": "sea_of_realms",
+          "map": {
+            "mapId": "sea_of_realms",
+            "name": "无尽仙海·终极古域",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 24,
+              "requireImmortal": true,
+              "defeatBossId": null,
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": false,
+            "isEndgameDomain": false
+          }
+        },
+        {
+          "kind": "crafting_recipe",
+          "recipeId": "artifact_immortal_king_gauntlets",
+          "skillId": "artifactForging",
+          "reqLevel": 38,
+          "ingredients": [
+            {
+              "itemId": "mat_xianwang_crown_jade",
+              "count": 5
+            },
+            {
+              "itemId": "mat_dark_origin",
+              "count": 5
+            },
+            {
+              "itemId": "ore_immortal_gold",
+              "count": 8
+            }
+          ],
+          "requiredV12Authority": null,
+          "requiredV12PlotFlags": null
+        }
+      ],
+      "preTargetObtainable": true,
+      "postTargetOrBlockedSources": [],
+      "analysis": "Has at least one production source reachable before first four-poles guardian kill (no XII-10/altar dependency).",
+      "usedBySamples": [
+        "G1(gloves,+0)",
+        "G2(gloves,+0)",
+        "G3(gloves,+0)"
+      ],
+      "sampleAcquisitionMethod": "Pre-loaded by previousVolume() fixture via addItemToInventory+equip, or added via addItemToInventory in applyGrowth() (disclosed test input; +0 enhancement).",
+      "postTargetDependency": false
+    },
+    {
+      "id": "eq_eternal_mirror_eyewear",
+      "name": "映照万古天目",
+      "registered": true,
+      "slot": "eyewear",
+      "minRealmIndex": null,
+      "rarity": "primordial",
+      "baseStats": {
+        "atk": 2400000,
+        "attackSpeed": 0.14,
+        "critRate": 0.16,
+        "armorPen": 0.22,
+        "comprehension": 3800
+      },
+      "fixedSources": [
+        {
+          "kind": "monster_drop",
+          "monsterId": "forbidden_zone_shadow",
+          "monsterName": "绝域至尊投影",
+          "monsterLevel": 310,
+          "chance": 0.16,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": false,
+          "prereqBossIds": null,
+          "modId": null,
+          "mapId": "zhetian_forbidden_zones",
+          "map": {
+            "mapId": "zhetian_forbidden_zones",
+            "name": "北斗古星渊",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 23,
+              "requireImmortal": true,
+              "defeatBossId": null,
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": false,
+            "isEndgameDomain": false
+          }
+        },
+        {
+          "kind": "crafting_recipe",
+          "recipeId": "artifact_eternal_mirror_eyewear",
+          "skillId": "artifactForging",
+          "reqLevel": 36,
+          "ingredients": [
+            {
+              "itemId": "mat_xianzun_soul_pearl",
+              "count": 5
+            },
+            {
+              "itemId": "mat_dark_origin",
+              "count": 4
+            }
+          ],
+          "requiredV12Authority": null,
+          "requiredV12PlotFlags": null
+        }
+      ],
+      "preTargetObtainable": true,
+      "postTargetOrBlockedSources": [],
+      "analysis": "Has at least one production source reachable before first four-poles guardian kill (no XII-10/altar dependency).",
+      "usedBySamples": [
+        "G1(eyewear,+0)",
+        "G2(eyewear,+0)",
+        "G3(eyewear,+0)"
+      ],
+      "sampleAcquisitionMethod": "Pre-loaded by previousVolume() fixture via addItemToInventory+equip, or added via addItemToInventory in applyGrowth() (disclosed test input; +0 enhancement).",
+      "postTargetDependency": false
+    },
+    {
+      "id": "eq_v12_t1_soul_river_blade",
+      "name": "V12-T1·镇魂渡渊剑",
+      "registered": true,
+      "slot": "weapon",
+      "minRealmIndex": null,
+      "rarity": "primordial",
+      "baseStats": {
+        "atk": 1.2e+22,
+        "def": 3e+21,
+        "maxHp": 3e+22,
+        "critRate": 0.36,
+        "armorPen": 0.36
+      },
+      "fixedSources": [
+        {
+          "kind": "monster_drop",
+          "monsterId": "v12_boss_four_poles_emperor",
+          "monsterName": "四极镇狱仙帝",
+          "monsterLevel": 325,
+          "chance": 0.3,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": false,
+          "prereqBossIds": null,
+          "modId": "perfect_zhetian",
+          "mapId": "xii_m09_prison_pillar_abyss",
+          "map": {
+            "mapId": "xii_m09_prison_pillar_abyss",
+            "name": "XII-09 镇狱天柱渊",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 29,
+              "requireImmortal": true,
+              "defeatBossId": null,
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": true,
+            "isEndgameDomain": false
+          }
+        },
+        {
+          "kind": "crafting_recipe",
+          "recipeId": "craft_v12_t1_soul_river_blade",
+          "skillId": "artifactForging",
+          "reqLevel": 95,
+          "ingredients": [
+            {
+              "itemId": "mat_v12_soul_sand",
+              "count": 6
+            },
+            {
+              "itemId": "mat_v12_burial_iron",
+              "count": 6
+            },
+            {
+              "itemId": "mat_v12_star_vein_gold",
+              "count": 6
+            }
+          ],
+          "requiredV12Authority": "P1",
+          "requiredV12PlotFlags": null
+        }
+      ],
+      "preTargetObtainable": true,
+      "postTargetOrBlockedSources": [
+        {
+          "kind": "monster_drop",
+          "monsterId": "v12_boss_four_poles_emperor",
+          "monsterName": "四极镇狱仙帝",
+          "monsterLevel": 325,
+          "chance": 0.3,
+          "minQty": 1,
+          "maxQty": 1,
+          "noPity": false,
+          "prereqBossIds": null,
+          "modId": "perfect_zhetian",
+          "mapId": "xii_m09_prison_pillar_abyss",
+          "map": {
+            "mapId": "xii_m09_prison_pillar_abyss",
+            "name": "XII-09 镇狱天柱渊",
+            "exists": true,
+            "unlockCondition": {
+              "minRealmIndex": 29,
+              "requireImmortal": true,
+              "defeatBossId": null,
+              "requiredPlotFlags": null,
+              "requiredQuestId": null,
+              "playerLevel": null
+            },
+            "isXiiMap": true,
+            "isEndgameDomain": false
+          },
+          "why": [
+            "drops from target boss itself (post-kill)"
+          ]
+        }
+      ],
+      "analysis": "Has at least one production source reachable before first four-poles guardian kill (no XII-10/altar dependency).",
+      "usedBySamples": [
+        "G2(weapon,+0)",
+        "G3(weapon,+0)"
+      ],
+      "sampleAcquisitionMethod": "G2/G3: forged through production startCraftingActivity(craft_v12_t1_soul_river_blade) after P1 & gathering; equipped via equipInventoryItem, enhanceLevel 0.",
+      "postTargetDependency": true
+    }
+  ],
+  "talents": [
+    {
+      "id": "tal_td_02_daojing_lunhai",
+      "name": "道经·轮海卷",
+      "tier": "SR",
+      "obtainMode": "exploration_unlock",
+      "minRealmIndex": 13,
+      "prereqTalentId": "tal_td_01_kuhai_shengquan",
+      "prereqComprehension": 60,
+      "unlockSource": "完成「石村」全探索与石村祭坛石柱解谜，且「苦海命泉·圣体初开」感悟≥60%后解锁（仙道天帝线 第 2 阶）",
+      "unlockGate": {
+        "requiredMapAllExploration": [
+          "stone_village"
+        ],
+        "requiredPuzzles": [
+          "puz_sv_altar_pillars"
+        ]
+      },
+      "bonuses": {
+        "maxQiPct": 0.35,
+        "maxHpPct": 0.32,
+        "atkPct": 0.28,
+        "cultivationRatePct": 0.24
+      },
+      "usedInSamples": [
+        "G1",
+        "G2"
+      ],
+      "sampleAcquisitionMethod": "grantTalentFromDrop(state, id) in testHelpers/tombVerifySamples.ts applyGrowth() and fourPolesVerifySamples.ts buildPolesRoute()",
+      "canUnlockOnXI17Fixture": {
+        "canUnlock": false,
+        "reasons": [
+          "需先觉醒前置神通【苦海命泉·圣体初开】",
+          "需完成【石村】全部探索与隐藏机缘（0/7）",
+          "需完成解谜【石村古祭坛·三兽石柱机关】"
+        ]
+      },
+      "verdict": "Sample grant bypassed production unlock gate (canUnlockTalent=false; grantTalentFromDrop performs no gate check). Actual source (vol 1-3 exploration + skill levels + prereq talent) is pre-XII reachable, not dependent on any four-poles guardian."
+    },
+    {
+      "id": "tal_td_03_wanwu_muqi",
+      "name": "万物母气·玄黄鼎胚",
+      "tier": "SSR",
+      "obtainMode": "exploration_unlock",
+      "minRealmIndex": 16,
+      "prereqTalentId": "tal_td_02_daojing_lunhai",
+      "prereqComprehension": 65,
+      "unlockSource": "完成「大荒深处」全探索与十凶残碑解谜，且「道经·轮海卷」感悟≥65%后解锁（仙道天帝线 第 3 阶）",
+      "unlockGate": {
+        "requiredMapAllExploration": [
+          "great_wilderness"
+        ],
+        "requiredPuzzles": [
+          "puz_gw_ancient_stele"
+        ]
+      },
+      "bonuses": {
+        "atkPct": 0.85,
+        "defPct": 0.78,
+        "maxHpPct": 0.82,
+        "hitRatePct": 0.35
+      },
+      "usedInSamples": [
+        "G1",
+        "G2"
+      ],
+      "sampleAcquisitionMethod": "grantTalentFromDrop(state, id) in testHelpers/tombVerifySamples.ts applyGrowth() and fourPolesVerifySamples.ts buildPolesRoute()",
+      "canUnlockOnXI17Fixture": {
+        "canUnlock": false,
+        "reasons": [
+          "需先觉醒前置神通【道经·轮海卷】",
+          "需完成【大荒·石村外围】全部探索与隐藏机缘（0/10）",
+          "需完成解谜【荒古残碑·兽纹断句拼读】"
+        ]
+      },
+      "verdict": "Sample grant bypassed production unlock gate (canUnlockTalent=false; grantTalentFromDrop performs no gate check). Actual source (vol 1-3 exploration + skill levels + prereq talent) is pre-XII reachable, not dependent on any four-poles guardian."
+    },
+    {
+      "id": "tal_td_04_jiumi_zhezi",
+      "name": "九秘·皆字秘与行字秘",
+      "tier": "UR",
+      "obtainMode": "exploration_unlock",
+      "minRealmIndex": 18,
+      "prereqTalentId": "tal_td_03_wanwu_muqi",
+      "prereqComprehension": 70,
+      "unlockSource": "完成「百断山」全探索且身法达 Lv.45，且「万物母气·玄黄鼎胚」感悟≥70%后解锁（仙道天帝线 第 4 阶）",
+      "unlockGate": {
+        "requiredMapAllExploration": [
+          "baiduan_mountain"
+        ],
+        "requiredSkills": {
+          "footwork": 45
+        }
+      },
+      "bonuses": {
+        "atkPct": 1.35,
+        "critDmgPct": 1.45,
+        "dodgeRatePct": 0.45,
+        "hitRatePct": 0.95,
+        "critRateFlat": 0.03
+      },
+      "usedInSamples": [
+        "G1",
+        "G2"
+      ],
+      "sampleAcquisitionMethod": "grantTalentFromDrop(state, id) in testHelpers/tombVerifySamples.ts applyGrowth() and fourPolesVerifySamples.ts buildPolesRoute()",
+      "canUnlockOnXI17Fixture": {
+        "canUnlock": false,
+        "reasons": [
+          "需先觉醒前置神通【万物母气·玄黄鼎胚】",
+          "需完成【百断山·太古秘境】全部探索与隐藏机缘（0/7）",
+          "需【身法】达 Lv.45（当前 Lv.1）"
+        ]
+      },
+      "verdict": "Sample grant bypassed production unlock gate (canUnlockTalent=false; grantTalentFromDrop performs no gate check). Actual source (vol 1-3 exploration + skill levels + prereq talent) is pre-XII reachable, not dependent on any four-poles guardian."
+    },
+    {
+      "id": "tal_hr_02_tuntian_chushi",
+      "name": "吞天魔罐·初炼本源",
+      "tier": "SR",
+      "obtainMode": "exploration_unlock",
+      "minRealmIndex": 13,
+      "prereqTalentId": "tal_hr_01_fanti_zhixin",
+      "prereqComprehension": 60,
+      "unlockSource": "完成「石村」全探索且炼丹达 Lv.25，且「凡体道心·青铜指环」感悟≥60%后解锁（不灭天功线 第 2 阶）",
+      "unlockGate": {
+        "requiredMapAllExploration": [
+          "stone_village"
+        ],
+        "requiredSkills": {
+          "alchemy": 25
+        }
+      },
+      "bonuses": {
+        "atkPct": 0.34,
+        "cultivationRatePct": 0.32,
+        "skillXpMultPct": 0.28,
+        "critDmgPct": 0.24
+      },
+      "usedInSamples": [
+        "G1",
+        "G2"
+      ],
+      "sampleAcquisitionMethod": "grantTalentFromDrop(state, id) in testHelpers/tombVerifySamples.ts applyGrowth() and fourPolesVerifySamples.ts buildPolesRoute()",
+      "canUnlockOnXI17Fixture": {
+        "canUnlock": false,
+        "reasons": [
+          "需先觉醒前置神通【凡体道心·青铜指环】",
+          "需完成【石村】全部探索与隐藏机缘（0/7）",
+          "需【炼药】达 Lv.25（当前 Lv.1）"
+        ]
+      },
+      "verdict": "Sample grant bypassed production unlock gate (canUnlockTalent=false; grantTalentFromDrop performs no gate check). Actual source (vol 1-3 exploration + skill levels + prereq talent) is pre-XII reachable, not dependent on any four-poles guardian."
+    },
+    {
+      "id": "tal_hr_03_huadao_moshou",
+      "name": "吞天魔功·化道残篇",
+      "tier": "SSR",
+      "obtainMode": "exploration_unlock",
+      "minRealmIndex": 16,
+      "prereqTalentId": "tal_hr_02_tuntian_chushi",
+      "prereqComprehension": 65,
+      "unlockSource": "完成「大荒深处」全探索且引气吐纳达 Lv.35，且「吞天魔罐·初炼本源」感悟≥65%后解锁（不灭天功线 第 3 阶）",
+      "unlockGate": {
+        "requiredMapAllExploration": [
+          "great_wilderness"
+        ],
+        "requiredSkills": {
+          "qiBreathing": 35
+        }
+      },
+      "bonuses": {
+        "atkPct": 0.82,
+        "cultivationRatePct": 0.8,
+        "critDmgPct": 0.78,
+        "skillXpMultPct": 0.45
+      },
+      "usedInSamples": [
+        "G1",
+        "G2"
+      ],
+      "sampleAcquisitionMethod": "grantTalentFromDrop(state, id) in testHelpers/tombVerifySamples.ts applyGrowth() and fourPolesVerifySamples.ts buildPolesRoute()",
+      "canUnlockOnXI17Fixture": {
+        "canUnlock": false,
+        "reasons": [
+          "需先觉醒前置神通【吞天魔罐·初炼本源】",
+          "需完成【大荒·石村外围】全部探索与隐藏机缘（0/10）",
+          "需【灵气吐纳】达 Lv.35（当前 Lv.1）"
+        ]
+      },
+      "verdict": "Sample grant bypassed production unlock gate (canUnlockTalent=false; grantTalentFromDrop performs no gate check). Actual source (vol 1-3 exploration + skill levels + prereq talent) is pre-XII reachable, not dependent on any four-poles guardian."
+    },
+    {
+      "id": "tal_hr_04_feixian_jue",
+      "name": "飞仙诀·一剑飞仙",
+      "tier": "UR",
+      "obtainMode": "exploration_unlock",
+      "minRealmIndex": 18,
+      "prereqTalentId": "tal_hr_03_huadao_moshou",
+      "prereqComprehension": 70,
+      "unlockSource": "完成「百断山」全探索且剑术达 Lv.50，且「吞天魔功·化道残篇」感悟≥70%后解锁（不灭天功线 第 4 阶）",
+      "unlockGate": {
+        "requiredMapAllExploration": [
+          "baiduan_mountain"
+        ],
+        "requiredSkills": {
+          "swordsmanship": 50
+        }
+      },
+      "bonuses": {
+        "atkPct": 1.45,
+        "critDmgPct": 1.65,
+        "hitRatePct": 1.05,
+        "spiritSensePct": 0.75,
+        "critRateFlat": 0.04
+      },
+      "usedInSamples": [
+        "G1",
+        "G2"
+      ],
+      "sampleAcquisitionMethod": "grantTalentFromDrop(state, id) in testHelpers/tombVerifySamples.ts applyGrowth() and fourPolesVerifySamples.ts buildPolesRoute()",
+      "canUnlockOnXI17Fixture": {
+        "canUnlock": false,
+        "reasons": [
+          "需先觉醒前置神通【吞天魔功·化道残篇】",
+          "需完成【百断山·太古秘境】全部探索与隐藏机缘（0/7）",
+          "需【剑术】达 Lv.50（当前 Lv.1）"
+        ]
+      },
+      "verdict": "Sample grant bypassed production unlock gate (canUnlockTalent=false; grantTalentFromDrop performs no gate check). Actual source (vol 1-3 exploration + skill levels + prereq talent) is pre-XII reachable, not dependent on any four-poles guardian."
+    },
+    {
+      "id": "tal_ws_02_xihuang_xinjing",
+      "name": "西皇经·瑶池道纹",
+      "tier": "SR",
+      "obtainMode": "exploration_unlock",
+      "minRealmIndex": 13,
+      "prereqTalentId": "tal_ws_01_daotai_chuxian",
+      "prereqComprehension": 60,
+      "unlockSource": "完成「石村」全探索且护体防御达 Lv.25，且「先天道胎·近道通灵」感悟≥60%后解锁（仙道无始线 第 2 阶）",
+      "unlockGate": {
+        "requiredMapAllExploration": [
+          "stone_village"
+        ],
+        "requiredSkills": {
+          "defense": 25
+        }
+      },
+      "bonuses": {
+        "defPct": 0.36,
+        "maxHpPct": 0.32,
+        "maxQiPct": 0.28,
+        "spiritSensePct": 0.24
+      },
+      "usedInSamples": [
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "sampleAcquisitionMethod": "grantTalentFromDrop(state, id) in testHelpers/tombVerifySamples.ts applyGrowth() and fourPolesVerifySamples.ts buildPolesRoute()",
+      "canUnlockOnXI17Fixture": {
+        "canUnlock": false,
+        "reasons": [
+          "需先觉醒前置神通【先天道胎·近道通灵】",
+          "需完成【石村】全部探索与隐藏机缘（0/7）",
+          "需【护体防御】达 Lv.25（当前 Lv.8）"
+        ]
+      },
+      "verdict": "Sample grant bypassed production unlock gate (canUnlockTalent=false; grantTalentFromDrop performs no gate check). Actual source (vol 1-3 exploration + skill levels + prereq talent) is pre-XII reachable, not dependent on any four-poles guardian."
+    },
+    {
+      "id": "tal_ws_03_shengti_daotai",
+      "name": "先天圣体道胎·双脉合璧",
+      "tier": "SSR",
+      "obtainMode": "exploration_unlock",
+      "minRealmIndex": 16,
+      "prereqTalentId": "tal_ws_02_xihuang_xinjing",
+      "prereqComprehension": 65,
+      "unlockSource": "完成「大荒深处」全探索且护体防御达 Lv.40，且「西皇经·瑶池道纹」感悟≥65%后解锁（仙道无始线 第 3 阶）",
+      "unlockGate": {
+        "requiredMapAllExploration": [
+          "great_wilderness"
+        ],
+        "requiredSkills": {
+          "defense": 40
+        }
+      },
+      "bonuses": {
+        "defPct": 0.82,
+        "maxHpPct": 0.8,
+        "atkPct": 0.72,
+        "maxQiPct": 0.56
+      },
+      "usedInSamples": [
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "sampleAcquisitionMethod": "grantTalentFromDrop(state, id) in testHelpers/tombVerifySamples.ts applyGrowth() and fourPolesVerifySamples.ts buildPolesRoute()",
+      "canUnlockOnXI17Fixture": {
+        "canUnlock": false,
+        "reasons": [
+          "需先觉醒前置神通【西皇经·瑶池道纹】",
+          "需完成【大荒·石村外围】全部探索与隐藏机缘（0/10）",
+          "需【护体防御】达 Lv.40（当前 Lv.8）"
+        ]
+      },
+      "verdict": "Sample grant bypassed production unlock gate (canUnlockTalent=false; grantTalentFromDrop performs no gate check). Actual source (vol 1-3 exploration + skill levels + prereq talent) is pre-XII reachable, not dependent on any four-poles guardian."
+    },
+    {
+      "id": "tal_ws_04_wushi_zhongyin",
+      "name": "无始钟胚·仙泪绿金",
+      "tier": "UR",
+      "obtainMode": "exploration_unlock",
+      "minRealmIndex": 18,
+      "prereqTalentId": "tal_ws_03_shengti_daotai",
+      "prereqComprehension": 70,
+      "unlockSource": "完成「百断山」全探索与五行封印解谜，且「先天圣体道胎·双脉合璧」感悟≥70%后解锁（仙道无始线 第 4 阶）",
+      "unlockGate": {
+        "requiredMapAllExploration": [
+          "baiduan_mountain"
+        ],
+        "requiredPuzzles": [
+          "puz_bd_five_elements_seal"
+        ]
+      },
+      "bonuses": {
+        "defPct": 1.45,
+        "spiritSensePct": 1.35,
+        "maxHpPct": 1.2,
+        "hitRatePct": 0.9
+      },
+      "usedInSamples": [
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "sampleAcquisitionMethod": "grantTalentFromDrop(state, id) in testHelpers/tombVerifySamples.ts applyGrowth() and fourPolesVerifySamples.ts buildPolesRoute()",
+      "canUnlockOnXI17Fixture": {
+        "canUnlock": false,
+        "reasons": [
+          "需先觉醒前置神通【先天圣体道胎·双脉合璧】",
+          "需完成【百断山·太古秘境】全部探索与隐藏机缘（0/7）",
+          "需完成解谜【百断五行古印·双阶破阵】"
+        ]
+      },
+      "verdict": "Sample grant bypassed production unlock gate (canUnlockTalent=false; grantTalentFromDrop performs no gate check). Actual source (vol 1-3 exploration + skill levels + prereq talent) is pre-XII reachable, not dependent on any four-poles guardian."
+    },
+    {
+      "id": "tal_ws_06_shijian_ningzhi",
+      "name": "时间秘术·光阴凝滞",
+      "tier": "EX+",
+      "obtainMode": "exploration_unlock",
+      "minRealmIndex": 22,
+      "prereqTalentId": "tal_ws_05_zishan_daowen",
+      "prereqComprehension": 75,
+      "unlockSource": "完成「鲲鹏核心区域」全探索且身法达 Lv.70，且「紫山古阵·封天锁地」感悟≥75%后解锁（仙道无始线 第 6 阶）",
+      "unlockGate": {
+        "requiredMapAllExploration": [
+          "kunpeng_core_zone"
+        ],
+        "requiredSkills": {
+          "footwork": 70
+        }
+      },
+      "bonuses": {
+        "dodgeRatePct": 1.1,
+        "hitRatePct": 2.8,
+        "spiritSensePct": 3.1,
+        "defPct": 2.8
+      },
+      "usedInSamples": [
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "sampleAcquisitionMethod": "grantTalentFromDrop(state, id) in testHelpers/tombVerifySamples.ts applyGrowth() and fourPolesVerifySamples.ts buildPolesRoute()",
+      "canUnlockOnXI17Fixture": {
+        "canUnlock": false,
+        "reasons": [
+          "需先觉醒前置神通【紫山古阵·封天锁地】",
+          "需完成【鲲鹏巢核心区域·太古圣坛】全部探索与隐藏机缘（0/4）",
+          "需【身法】达 Lv.70（当前 Lv.1）"
+        ]
+      },
+      "verdict": "Sample grant bypassed production unlock gate (canUnlockTalent=false; grantTalentFromDrop performs no gate check). Actual source (vol 1-3 exploration + skill levels + prereq talent) is pre-XII reachable, not dependent on any four-poles guardian."
+    }
+  ],
+  "daoTree": {
+    "totalNodes": 309,
+    "unlockedCount": 97,
+    "unlockedNodes": [
+      {
+        "id": "dao_root",
+        "name": "道根",
+        "trunk": "root",
+        "tier": 0,
+        "cost": 0,
+        "prereqIds": [],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_core_t1_0",
+        "name": "剑锋",
+        "trunk": "sword",
+        "tier": 1,
+        "cost": 1,
+        "prereqIds": [
+          "dao_root"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_core_t1_1",
+        "name": "剑气",
+        "trunk": "sword",
+        "tier": 1,
+        "cost": 1,
+        "prereqIds": [
+          "dao_root"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_core_t1_2",
+        "name": "剑势",
+        "trunk": "sword",
+        "tier": 1,
+        "cost": 1,
+        "prereqIds": [
+          "dao_root"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_core_t1_3",
+        "name": "剑锋",
+        "trunk": "sword",
+        "tier": 1,
+        "cost": 1,
+        "prereqIds": [
+          "dao_root"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_core_t1_4",
+        "name": "剑气",
+        "trunk": "sword",
+        "tier": 1,
+        "cost": 1,
+        "prereqIds": [
+          "dao_root"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_core_t1_5",
+        "name": "剑势",
+        "trunk": "sword",
+        "tier": 1,
+        "cost": 1,
+        "prereqIds": [
+          "dao_root"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_core_t1_6",
+        "name": "剑锋",
+        "trunk": "sword",
+        "tier": 1,
+        "cost": 1,
+        "prereqIds": [
+          "dao_root"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_core_t1_7",
+        "name": "剑气",
+        "trunk": "sword",
+        "tier": 1,
+        "cost": 1,
+        "prereqIds": [
+          "dao_root"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_core_t2_0",
+        "name": "剑芒",
+        "trunk": "sword",
+        "tier": 2,
+        "cost": 2,
+        "prereqIds": [
+          "dao_sword_core_t1_0",
+          "dao_sword_core_t1_1"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_core_t2_1",
+        "name": "剑罡",
+        "trunk": "sword",
+        "tier": 2,
+        "cost": 2,
+        "prereqIds": [
+          "dao_sword_core_t1_1",
+          "dao_sword_core_t1_2"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_core_t2_2",
+        "name": "剑影",
+        "trunk": "sword",
+        "tier": 2,
+        "cost": 2,
+        "prereqIds": [
+          "dao_sword_core_t1_2",
+          "dao_sword_core_t1_3"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_core_t2_3",
+        "name": "剑芒",
+        "trunk": "sword",
+        "tier": 2,
+        "cost": 2,
+        "prereqIds": [
+          "dao_sword_core_t1_3",
+          "dao_sword_core_t1_4"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_core_t2_4",
+        "name": "剑罡",
+        "trunk": "sword",
+        "tier": 2,
+        "cost": 2,
+        "prereqIds": [
+          "dao_sword_core_t1_4",
+          "dao_sword_core_t1_5"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_core_t2_5",
+        "name": "剑影",
+        "trunk": "sword",
+        "tier": 2,
+        "cost": 2,
+        "prereqIds": [
+          "dao_sword_core_t1_5",
+          "dao_sword_core_t1_6"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_core_t2_6",
+        "name": "剑芒",
+        "trunk": "sword",
+        "tier": 2,
+        "cost": 2,
+        "prereqIds": [
+          "dao_sword_core_t1_6",
+          "dao_sword_core_t1_7"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_core_t3_0",
+        "name": "舍守",
+        "trunk": "sword",
+        "tier": 3,
+        "cost": 3,
+        "prereqIds": [
+          "dao_sword_core_t2_0",
+          "dao_sword_core_t2_1"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_core_t3_1",
+        "name": "剑心",
+        "trunk": "sword",
+        "tier": 3,
+        "cost": 3,
+        "prereqIds": [
+          "dao_sword_core_t2_1",
+          "dao_sword_core_t2_2"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_core_t3_2",
+        "name": "剑魄",
+        "trunk": "sword",
+        "tier": 3,
+        "cost": 3,
+        "prereqIds": [
+          "dao_sword_core_t2_2",
+          "dao_sword_core_t2_3"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_core_t3_3",
+        "name": "舍守",
+        "trunk": "sword",
+        "tier": 3,
+        "cost": 3,
+        "prereqIds": [
+          "dao_sword_core_t2_3",
+          "dao_sword_core_t2_4"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_core_t3_4",
+        "name": "剑心",
+        "trunk": "sword",
+        "tier": 3,
+        "cost": 3,
+        "prereqIds": [
+          "dao_sword_core_t2_4",
+          "dao_sword_core_t2_5"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_core_t3_5",
+        "name": "剑魄",
+        "trunk": "sword",
+        "tier": 3,
+        "cost": 3,
+        "prereqIds": [
+          "dao_sword_core_t2_5",
+          "dao_sword_core_t2_6"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_core_t4_0",
+        "name": "决绝",
+        "trunk": "sword",
+        "tier": 4,
+        "cost": 4,
+        "prereqIds": [
+          "dao_sword_core_t3_0",
+          "dao_sword_core_t3_1"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_core_t4_1",
+        "name": "血锋",
+        "trunk": "sword",
+        "tier": 4,
+        "cost": 4,
+        "prereqIds": [
+          "dao_sword_core_t3_1",
+          "dao_sword_core_t3_2"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_core_t4_2",
+        "name": "剑潮",
+        "trunk": "sword",
+        "tier": 4,
+        "cost": 4,
+        "prereqIds": [
+          "dao_sword_core_t3_2",
+          "dao_sword_core_t3_3"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_core_t4_3",
+        "name": "决绝",
+        "trunk": "sword",
+        "tier": 4,
+        "cost": 4,
+        "prereqIds": [
+          "dao_sword_core_t3_3",
+          "dao_sword_core_t3_4"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_core_t4_4",
+        "name": "血锋",
+        "trunk": "sword",
+        "tier": 4,
+        "cost": 4,
+        "prereqIds": [
+          "dao_sword_core_t3_4",
+          "dao_sword_core_t3_5"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_base_t1_0",
+        "name": "筋力·初",
+        "trunk": "sword",
+        "tier": 1,
+        "cost": 1,
+        "prereqIds": [
+          "dao_sword_core_t1_1"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_base_t1_1",
+        "name": "灵动·初",
+        "trunk": "sword",
+        "tier": 1,
+        "cost": 1,
+        "prereqIds": [
+          "dao_sword_core_t1_2"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_base_t1_2",
+        "name": "根骨·初",
+        "trunk": "sword",
+        "tier": 1,
+        "cost": 1,
+        "prereqIds": [
+          "dao_sword_core_t1_3"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_base_t1_3",
+        "name": "悟性·初",
+        "trunk": "sword",
+        "tier": 1,
+        "cost": 1,
+        "prereqIds": [
+          "dao_sword_core_t1_4"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_base_t1_4",
+        "name": "筋力·初",
+        "trunk": "sword",
+        "tier": 1,
+        "cost": 1,
+        "prereqIds": [
+          "dao_sword_core_t1_5"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_base_t2_0",
+        "name": "筋力·进",
+        "trunk": "sword",
+        "tier": 2,
+        "cost": 2,
+        "prereqIds": [
+          "dao_sword_base_t1_0",
+          "dao_sword_base_t1_1"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_base_t2_1",
+        "name": "灵动·进",
+        "trunk": "sword",
+        "tier": 2,
+        "cost": 2,
+        "prereqIds": [
+          "dao_sword_base_t1_1",
+          "dao_sword_base_t1_2"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_base_t2_2",
+        "name": "根骨·进",
+        "trunk": "sword",
+        "tier": 2,
+        "cost": 2,
+        "prereqIds": [
+          "dao_sword_base_t1_2",
+          "dao_sword_base_t1_3"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_base_t2_3",
+        "name": "悟性·进",
+        "trunk": "sword",
+        "tier": 2,
+        "cost": 2,
+        "prereqIds": [
+          "dao_sword_base_t1_3",
+          "dao_sword_base_t1_4"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_base_t2_4",
+        "name": "筋力·疾",
+        "trunk": "sword",
+        "tier": 2,
+        "cost": 2,
+        "prereqIds": [
+          "dao_sword_base_t1_4",
+          "dao_sword_core_t1_6"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_base_t3_0",
+        "name": "筋力·精",
+        "trunk": "sword",
+        "tier": 3,
+        "cost": 3,
+        "prereqIds": [
+          "dao_sword_base_t2_0",
+          "dao_sword_base_t2_1"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_base_t3_1",
+        "name": "灵动·精",
+        "trunk": "sword",
+        "tier": 3,
+        "cost": 3,
+        "prereqIds": [
+          "dao_sword_base_t2_1",
+          "dao_sword_base_t2_2"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_base_t3_2",
+        "name": "灵台·精",
+        "trunk": "sword",
+        "tier": 3,
+        "cost": 3,
+        "prereqIds": [
+          "dao_sword_base_t2_2",
+          "dao_sword_base_t2_3"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_base_t3_3",
+        "name": "体魄·精",
+        "trunk": "sword",
+        "tier": 3,
+        "cost": 3,
+        "prereqIds": [
+          "dao_sword_base_t2_3",
+          "dao_sword_base_t2_4"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_base_t4_0",
+        "name": "筋力·圆满",
+        "trunk": "sword",
+        "tier": 4,
+        "cost": 4,
+        "prereqIds": [
+          "dao_sword_base_t3_0",
+          "dao_sword_base_t3_1"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_base_t4_1",
+        "name": "五气朝元",
+        "trunk": "sword",
+        "tier": 4,
+        "cost": 4,
+        "prereqIds": [
+          "dao_sword_base_t3_2",
+          "dao_sword_base_t3_3"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_spec_left_t4_0",
+        "name": "流云·起",
+        "trunk": "sword",
+        "tier": 4,
+        "cost": 4,
+        "prereqIds": [
+          "dao_sword_core_t3_0",
+          "dao_sword_core_t3_1"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_spec_left_t4_1",
+        "name": "流云·承",
+        "trunk": "sword",
+        "tier": 4,
+        "cost": 4,
+        "prereqIds": [
+          "dao_sword_core_t3_1",
+          "dao_sword_core_t3_2"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_spec_left_t4_2",
+        "name": "流云·转",
+        "trunk": "sword",
+        "tier": 4,
+        "cost": 4,
+        "prereqIds": [
+          "dao_sword_core_t3_0",
+          "dao_sword_core_t3_2"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_spec_right_t4_0",
+        "name": "孤锋·凝",
+        "trunk": "sword",
+        "tier": 4,
+        "cost": 4,
+        "prereqIds": [
+          "dao_sword_core_t3_3",
+          "dao_sword_core_t3_4"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_spec_right_t4_1",
+        "name": "孤锋·利",
+        "trunk": "sword",
+        "tier": 4,
+        "cost": 4,
+        "prereqIds": [
+          "dao_sword_core_t3_4",
+          "dao_sword_core_t3_5"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_sword_spec_right_t4_2",
+        "name": "孤锋·寒",
+        "trunk": "sword",
+        "tier": 4,
+        "cost": 4,
+        "prereqIds": [
+          "dao_sword_core_t3_3",
+          "dao_sword_core_t3_5"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_core_t1_0",
+        "name": "铜皮",
+        "trunk": "body",
+        "tier": 1,
+        "cost": 1,
+        "prereqIds": [
+          "dao_root"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_core_t1_1",
+        "name": "铁骨",
+        "trunk": "body",
+        "tier": 1,
+        "cost": 1,
+        "prereqIds": [
+          "dao_root"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_core_t1_2",
+        "name": "血气",
+        "trunk": "body",
+        "tier": 1,
+        "cost": 1,
+        "prereqIds": [
+          "dao_root"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_core_t1_3",
+        "name": "铜皮",
+        "trunk": "body",
+        "tier": 1,
+        "cost": 1,
+        "prereqIds": [
+          "dao_root"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_core_t1_4",
+        "name": "铁骨",
+        "trunk": "body",
+        "tier": 1,
+        "cost": 1,
+        "prereqIds": [
+          "dao_root"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_core_t1_5",
+        "name": "血气",
+        "trunk": "body",
+        "tier": 1,
+        "cost": 1,
+        "prereqIds": [
+          "dao_root"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_core_t1_6",
+        "name": "铜皮",
+        "trunk": "body",
+        "tier": 1,
+        "cost": 1,
+        "prereqIds": [
+          "dao_root"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_core_t1_7",
+        "name": "铁骨",
+        "trunk": "body",
+        "tier": 1,
+        "cost": 1,
+        "prereqIds": [
+          "dao_root"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_core_t2_0",
+        "name": "金身",
+        "trunk": "body",
+        "tier": 2,
+        "cost": 2,
+        "prereqIds": [
+          "dao_body_core_t1_0",
+          "dao_body_core_t1_1"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_core_t2_1",
+        "name": "卸劲",
+        "trunk": "body",
+        "tier": 2,
+        "cost": 2,
+        "prereqIds": [
+          "dao_body_core_t1_1",
+          "dao_body_core_t1_2"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_core_t2_2",
+        "name": "震劲",
+        "trunk": "body",
+        "tier": 2,
+        "cost": 2,
+        "prereqIds": [
+          "dao_body_core_t1_2",
+          "dao_body_core_t1_3"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_core_t2_3",
+        "name": "金身",
+        "trunk": "body",
+        "tier": 2,
+        "cost": 2,
+        "prereqIds": [
+          "dao_body_core_t1_3",
+          "dao_body_core_t1_4"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_core_t2_4",
+        "name": "卸劲",
+        "trunk": "body",
+        "tier": 2,
+        "cost": 2,
+        "prereqIds": [
+          "dao_body_core_t1_4",
+          "dao_body_core_t1_5"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_core_t2_5",
+        "name": "震劲",
+        "trunk": "body",
+        "tier": 2,
+        "cost": 2,
+        "prereqIds": [
+          "dao_body_core_t1_5",
+          "dao_body_core_t1_6"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_core_t2_6",
+        "name": "金身",
+        "trunk": "body",
+        "tier": 2,
+        "cost": 2,
+        "prereqIds": [
+          "dao_body_core_t1_6",
+          "dao_body_core_t1_7"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_core_t3_0",
+        "name": "沉身",
+        "trunk": "body",
+        "tier": 3,
+        "cost": 3,
+        "prereqIds": [
+          "dao_body_core_t2_0",
+          "dao_body_core_t2_1"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_core_t3_1",
+        "name": "气海",
+        "trunk": "body",
+        "tier": 3,
+        "cost": 3,
+        "prereqIds": [
+          "dao_body_core_t2_1",
+          "dao_body_core_t2_2"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_core_t3_2",
+        "name": "护脉",
+        "trunk": "body",
+        "tier": 3,
+        "cost": 3,
+        "prereqIds": [
+          "dao_body_core_t2_2",
+          "dao_body_core_t2_3"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_core_t3_3",
+        "name": "沉身",
+        "trunk": "body",
+        "tier": 3,
+        "cost": 3,
+        "prereqIds": [
+          "dao_body_core_t2_3",
+          "dao_body_core_t2_4"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_core_t3_4",
+        "name": "气海",
+        "trunk": "body",
+        "tier": 3,
+        "cost": 3,
+        "prereqIds": [
+          "dao_body_core_t2_4",
+          "dao_body_core_t2_5"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_core_t3_5",
+        "name": "护脉",
+        "trunk": "body",
+        "tier": 3,
+        "cost": 3,
+        "prereqIds": [
+          "dao_body_core_t2_5",
+          "dao_body_core_t2_6"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_core_t4_0",
+        "name": "山岳",
+        "trunk": "body",
+        "tier": 4,
+        "cost": 4,
+        "prereqIds": [
+          "dao_body_core_t3_0",
+          "dao_body_core_t3_1"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_core_t4_1",
+        "name": "罡壁",
+        "trunk": "body",
+        "tier": 4,
+        "cost": 4,
+        "prereqIds": [
+          "dao_body_core_t3_1",
+          "dao_body_core_t3_2"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_core_t4_2",
+        "name": "反噬",
+        "trunk": "body",
+        "tier": 4,
+        "cost": 4,
+        "prereqIds": [
+          "dao_body_core_t3_2",
+          "dao_body_core_t3_3"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_core_t4_3",
+        "name": "山岳",
+        "trunk": "body",
+        "tier": 4,
+        "cost": 4,
+        "prereqIds": [
+          "dao_body_core_t3_3",
+          "dao_body_core_t3_4"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_core_t4_4",
+        "name": "罡壁",
+        "trunk": "body",
+        "tier": 4,
+        "cost": 4,
+        "prereqIds": [
+          "dao_body_core_t3_4",
+          "dao_body_core_t3_5"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_base_t1_0",
+        "name": "体魄·初",
+        "trunk": "body",
+        "tier": 1,
+        "cost": 1,
+        "prereqIds": [
+          "dao_body_core_t1_1"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_base_t1_1",
+        "name": "筋力·初",
+        "trunk": "body",
+        "tier": 1,
+        "cost": 1,
+        "prereqIds": [
+          "dao_body_core_t1_2"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_base_t1_2",
+        "name": "根骨·初",
+        "trunk": "body",
+        "tier": 1,
+        "cost": 1,
+        "prereqIds": [
+          "dao_body_core_t1_3"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_base_t1_3",
+        "name": "悟性·初",
+        "trunk": "body",
+        "tier": 1,
+        "cost": 1,
+        "prereqIds": [
+          "dao_body_core_t1_4"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_base_t1_4",
+        "name": "体魄·初",
+        "trunk": "body",
+        "tier": 1,
+        "cost": 1,
+        "prereqIds": [
+          "dao_body_core_t1_5"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_base_t2_0",
+        "name": "体魄·进",
+        "trunk": "body",
+        "tier": 2,
+        "cost": 2,
+        "prereqIds": [
+          "dao_body_base_t1_0",
+          "dao_body_base_t1_1"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_base_t2_1",
+        "name": "筋力·进",
+        "trunk": "body",
+        "tier": 2,
+        "cost": 2,
+        "prereqIds": [
+          "dao_body_base_t1_1",
+          "dao_body_base_t1_2"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_base_t2_2",
+        "name": "根骨·进",
+        "trunk": "body",
+        "tier": 2,
+        "cost": 2,
+        "prereqIds": [
+          "dao_body_base_t1_2",
+          "dao_body_base_t1_3"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_base_t2_3",
+        "name": "悟性·进",
+        "trunk": "body",
+        "tier": 2,
+        "cost": 2,
+        "prereqIds": [
+          "dao_body_base_t1_3",
+          "dao_body_base_t1_4"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_base_t2_4",
+        "name": "体魄·疾",
+        "trunk": "body",
+        "tier": 2,
+        "cost": 2,
+        "prereqIds": [
+          "dao_body_base_t1_4",
+          "dao_body_core_t1_6"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_base_t3_0",
+        "name": "体魄·精",
+        "trunk": "body",
+        "tier": 3,
+        "cost": 3,
+        "prereqIds": [
+          "dao_body_base_t2_0",
+          "dao_body_base_t2_1"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_base_t3_1",
+        "name": "筋力·精",
+        "trunk": "body",
+        "tier": 3,
+        "cost": 3,
+        "prereqIds": [
+          "dao_body_base_t2_1",
+          "dao_body_base_t2_2"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_base_t3_2",
+        "name": "灵台·精",
+        "trunk": "body",
+        "tier": 3,
+        "cost": 3,
+        "prereqIds": [
+          "dao_body_base_t2_2",
+          "dao_body_base_t2_3"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_base_t3_3",
+        "name": "体魄·精",
+        "trunk": "body",
+        "tier": 3,
+        "cost": 3,
+        "prereqIds": [
+          "dao_body_base_t2_3",
+          "dao_body_base_t2_4"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_base_t4_0",
+        "name": "体魄·圆满",
+        "trunk": "body",
+        "tier": 4,
+        "cost": 4,
+        "prereqIds": [
+          "dao_body_base_t3_0",
+          "dao_body_base_t3_1"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_base_t4_1",
+        "name": "五气朝元",
+        "trunk": "body",
+        "tier": 4,
+        "cost": 4,
+        "prereqIds": [
+          "dao_body_base_t3_2",
+          "dao_body_base_t3_3"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_spec_left_t4_0",
+        "name": "磐石·坚",
+        "trunk": "body",
+        "tier": 4,
+        "cost": 4,
+        "prereqIds": [
+          "dao_body_core_t3_0",
+          "dao_body_core_t3_1"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_spec_left_t4_1",
+        "name": "磐石·卸",
+        "trunk": "body",
+        "tier": 4,
+        "cost": 4,
+        "prereqIds": [
+          "dao_body_core_t3_1",
+          "dao_body_core_t3_2"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_spec_left_t4_2",
+        "name": "磐石·震",
+        "trunk": "body",
+        "tier": 4,
+        "cost": 4,
+        "prereqIds": [
+          "dao_body_core_t3_0",
+          "dao_body_core_t3_2"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_spec_right_t4_0",
+        "name": "长生·盈",
+        "trunk": "body",
+        "tier": 4,
+        "cost": 4,
+        "prereqIds": [
+          "dao_body_core_t3_3",
+          "dao_body_core_t3_4"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_spec_right_t4_1",
+        "name": "长生·续",
+        "trunk": "body",
+        "tier": 4,
+        "cost": 4,
+        "prereqIds": [
+          "dao_body_core_t3_4",
+          "dao_body_core_t3_5"
+        ],
+        "minRealmIndex": null
+      },
+      {
+        "id": "dao_body_spec_right_t4_2",
+        "name": "长生·护",
+        "trunk": "body",
+        "tier": 4,
+        "cost": 4,
+        "prereqIds": [
+          "dao_body_core_t3_3",
+          "dao_body_core_t3_5"
+        ],
+        "minRealmIndex": null
+      }
+    ],
+    "totalPoints": 465,
+    "spentPoints": 238,
+    "remainingPoints": 227,
+    "note": "All nodes unlocked only via unlockDaoNode(state,id) after syncDaoTreePointsForRealm(state); no direct array injection.",
+    "budget465Claim": "See totalPoints/spentPoints measured on G2 snapshot below."
+  },
+  "sect": {
+    "id": "sect_taixu_immortal",
+    "registered": true,
+    "definition": {
+      "name": "太虚仙门",
+      "reqRealmIndex": 13,
+      "stage": "immortal"
+    },
+    "joinMethod": "joinSect(state, \"sect_taixu_immortal\") — checks realmIndex >= sect.reqRealmIndex and immortal stage only; no chapter quest dependency.",
+    "joinedOnG1": "sect_taixu_immortal",
+    "joinedOnG2": "sect_taixu_immortal"
+  },
+  "technique": {
+    "tech_immortal_sutra": {
+      "source": "VOLUME12_QUESTS q_v12_ch1_03_counterflow_abyss rewards.techniqueId",
+      "unlockedOnG2Owned": false,
+      "equippedOnG2": true,
+      "unlockedOnG1": false,
+      "note": "G2 completes soul channel through production flow, claims ch1_03 (grants technique) and equips it; G1 does not use it. tech_eternal_immortality is not used by any sample."
+    },
+    "tech_eternal_immortality_used": false
+  },
+  "titles": {
+    "G3_injectedTitles": [
+      "北海踏浪·鲲鹏传人",
+      "虚神界·奇童论道友",
+      "破妄·重瞳切磋者",
+      "虚神猎鹏者",
+      "虚空裂隙·古影破壁者",
+      "虚神界破极新星",
+      "八域天骄榜首",
+      "虚神界·同境破阵者",
+      "虚神极速·双翼掠影",
+      "虚神深殿·全维破壁者",
+      "虚神破极·万古留名",
+      "天神书院学子"
+    ],
+    "G3_activeTitle": "北海踏浪·鲲鹏传人",
+    "injectionFinding": "G3 helper wrote combatBuild.unlockedTitles directly from Object.keys(TITLE_CATALOG).slice(0,12) and set activeTitle=names[0], without production unlock/equip APIs. This is not a production acquisition path.",
+    "titleDefinitionSample": [
+      {
+        "name": "北海踏浪·鲲鹏传人",
+        "def": {
+          "source": "第二卷 · 北海鲲鹏巢",
+          "equippedBonuses": {
+            "atkPct": 0.08,
+            "dodgeRate": 0.03,
+            "critRate": 0.02
+          }
+        }
+      },
+      {
+        "name": "虚神界·奇童论道友",
+        "def": {
+          "source": "第三卷 · 虚神界天骄",
+          "equippedBonuses": {
+            "atkPct": 0.06,
+            "critDmg": 0.12
+          }
+        }
+      },
+      {
+        "name": "破妄·重瞳切磋者",
+        "def": {
+          "source": "第三卷 · 虚神界天骄",
+          "equippedBonuses": {
+            "atkPct": 0.08,
+            "defPct": 0.06,
+            "critRate": 0.02
+          }
+        }
+      }
+    ],
+    "productionInterface": "syncUnlockedTitles(state) + equipTitle(state, name)",
+    "titlesUsedByLegalSamplesG1G2": []
+  },
+  "xi17FixtureInjectedEquipment": [
+    {
+      "id": "eq_xiandi_dawn_halberd",
+      "name": "永劫镇帝戟",
+      "injectedBy": "src/game/stage_xii_content_02_player.ts previousVolume() via addItemToInventory + equipInventoryItem",
+      "disclosedTestInput": true
+    },
+    {
+      "id": "eq_xiandi_eternal_robe",
+      "name": "映照诸天仙帝袍",
+      "injectedBy": "src/game/stage_xii_content_02_player.ts previousVolume() via addItemToInventory + equipInventoryItem",
+      "disclosedTestInput": true
+    },
+    {
+      "id": "eq_jidao_origin_armor",
+      "name": "祭道归墟始祖甲",
+      "injectedBy": "src/game/stage_xii_content_02_player.ts previousVolume() via addItemToInventory + equipInventoryItem",
+      "disclosedTestInput": true
+    },
+    {
+      "id": "eq_beyond_origin_warcloak",
+      "name": "超脱源海战氅",
+      "injectedBy": "src/game/stage_xii_content_02_player.ts previousVolume() via addItemToInventory + equipInventoryItem",
+      "disclosedTestInput": true
+    },
+    {
+      "id": "eq_beyond_origin_greaves",
+      "name": "超脱源海战靴",
+      "injectedBy": "src/game/stage_xii_content_02_player.ts previousVolume() via addItemToInventory + equipInventoryItem",
+      "disclosedTestInput": true
+    },
+    {
+      "id": "eq_beyond_origin_talisman",
+      "name": "超脱因果佩",
+      "injectedBy": "src/game/stage_xii_content_02_player.ts previousVolume() via addItemToInventory + equipInventoryItem",
+      "disclosedTestInput": true
+    }
+  ],
+  "samples": {
+    "G1": {
+      "label": "G1",
+      "atk": 6.826087246241631e+23,
+      "def": 6.649850431521963e+23,
+      "maxHp": 1.065043422501001e+25,
+      "attackSpeed": 3.2,
+      "critRate": 0.95,
+      "critDmg": 12.2,
+      "armorPen": 0.65,
+      "dmgReduction": 0.55,
+      "equipped": [
+        {
+          "id": "eq_xiandi_dawn_halberd",
+          "slot": "weapon",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_xiandi_eternal_robe",
+          "slot": "top",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_jidao_origin_armor",
+          "slot": "shoulder",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_beyond_origin_warcloak",
+          "slot": "cloak",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_beyond_origin_greaves",
+          "slot": "shoes",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_beyond_origin_talisman",
+          "slot": "necklace",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_v11_beginningless_ring",
+          "slot": "ring2",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_mod_bone_seal_ring",
+          "slot": "ring5",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_mod_bone_ruler_ring",
+          "slot": "ring6",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_v11_jade_source_crown",
+          "slot": "helmet",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_v11_weird_bane_belt",
+          "slot": "belt",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_sky_tread_immortal_pants",
+          "slot": "bottom",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_immortal_king_gauntlets",
+          "slot": "gloves",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_eternal_mirror_eyewear",
+          "slot": "eyewear",
+          "enhanceLevel": 0
+        }
+      ],
+      "talents": [
+        "tal_td_02_daojing_lunhai",
+        "tal_td_03_wanwu_muqi",
+        "tal_td_04_jiumi_zhezi",
+        "tal_hr_02_tuntian_chushi",
+        "tal_hr_03_huadao_moshou",
+        "tal_hr_04_feixian_jue"
+      ],
+      "titles": [],
+      "activeTitle": null,
+      "sect": "sect_taixu_immortal",
+      "techniquesEquipped": [
+        "tech_basic_qi",
+        "tech_basic_fist"
+      ],
+      "techniquesOwned": [],
+      "daoTree": {
+        "unlocked": [
+          "dao_root",
+          "dao_sword_core_t1_0",
+          "dao_sword_core_t1_1",
+          "dao_sword_core_t1_2",
+          "dao_sword_core_t1_3",
+          "dao_sword_core_t1_4",
+          "dao_sword_core_t1_5",
+          "dao_sword_core_t1_6",
+          "dao_sword_core_t1_7",
+          "dao_sword_core_t2_0",
+          "dao_sword_core_t2_1",
+          "dao_sword_core_t2_2",
+          "dao_sword_core_t2_3",
+          "dao_sword_core_t2_4",
+          "dao_sword_core_t2_5",
+          "dao_sword_core_t2_6",
+          "dao_sword_core_t3_0",
+          "dao_sword_core_t3_1",
+          "dao_sword_core_t3_2",
+          "dao_sword_core_t3_3",
+          "dao_sword_core_t3_4",
+          "dao_sword_core_t3_5",
+          "dao_sword_core_t4_0",
+          "dao_sword_core_t4_1",
+          "dao_sword_core_t4_2",
+          "dao_sword_core_t4_3",
+          "dao_sword_core_t4_4",
+          "dao_sword_base_t1_0",
+          "dao_sword_base_t1_1",
+          "dao_sword_base_t1_2",
+          "dao_sword_base_t1_3",
+          "dao_sword_base_t1_4",
+          "dao_sword_base_t2_0",
+          "dao_sword_base_t2_1",
+          "dao_sword_base_t2_2",
+          "dao_sword_base_t2_3",
+          "dao_sword_base_t2_4",
+          "dao_sword_base_t3_0",
+          "dao_sword_base_t3_1",
+          "dao_sword_base_t3_2",
+          "dao_sword_base_t3_3",
+          "dao_sword_base_t4_0",
+          "dao_sword_base_t4_1",
+          "dao_sword_spec_left_t4_0",
+          "dao_sword_spec_left_t4_1",
+          "dao_sword_spec_left_t4_2",
+          "dao_sword_spec_right_t4_0",
+          "dao_sword_spec_right_t4_1",
+          "dao_sword_spec_right_t4_2",
+          "dao_body_core_t1_0",
+          "dao_body_core_t1_1",
+          "dao_body_core_t1_2",
+          "dao_body_core_t1_3",
+          "dao_body_core_t1_4",
+          "dao_body_core_t1_5",
+          "dao_body_core_t1_6",
+          "dao_body_core_t1_7",
+          "dao_body_core_t2_0",
+          "dao_body_core_t2_1",
+          "dao_body_core_t2_2",
+          "dao_body_core_t2_3",
+          "dao_body_core_t2_4",
+          "dao_body_core_t2_5",
+          "dao_body_core_t2_6",
+          "dao_body_core_t3_0",
+          "dao_body_core_t3_1",
+          "dao_body_core_t3_2",
+          "dao_body_core_t3_3",
+          "dao_body_core_t3_4",
+          "dao_body_core_t3_5",
+          "dao_body_core_t4_0",
+          "dao_body_core_t4_1",
+          "dao_body_core_t4_2",
+          "dao_body_core_t4_3",
+          "dao_body_core_t4_4",
+          "dao_body_base_t1_0",
+          "dao_body_base_t1_1",
+          "dao_body_base_t1_2",
+          "dao_body_base_t1_3",
+          "dao_body_base_t1_4",
+          "dao_body_base_t2_0",
+          "dao_body_base_t2_1",
+          "dao_body_base_t2_2",
+          "dao_body_base_t2_3",
+          "dao_body_base_t2_4",
+          "dao_body_base_t3_0",
+          "dao_body_base_t3_1",
+          "dao_body_base_t3_2",
+          "dao_body_base_t3_3",
+          "dao_body_base_t4_0",
+          "dao_body_base_t4_1",
+          "dao_body_spec_left_t4_0",
+          "dao_body_spec_left_t4_1",
+          "dao_body_spec_left_t4_2",
+          "dao_body_spec_right_t4_0",
+          "dao_body_spec_right_t4_1",
+          "dao_body_spec_right_t4_2"
+        ],
+        "totalPoints": 465,
+        "spentPoints": 238
+      },
+      "sourceLog": [
+        {
+          "id": "sect_taixu_immortal",
+          "kind": "sect"
+        },
+        {
+          "id": "dao_tree:body+sword:tier<=4",
+          "kind": "dao_tree",
+          "nodes": 96,
+          "spent": 238,
+          "total": 465
+        },
+        {
+          "id": "eq_v11_beginningless_ring",
+          "kind": "equipment",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_mod_bone_seal_ring",
+          "kind": "equipment",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_mod_bone_ruler_ring",
+          "kind": "equipment",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_v11_jade_source_crown",
+          "kind": "equipment",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_v11_weird_bane_belt",
+          "kind": "equipment",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_sky_tread_immortal_pants",
+          "kind": "equipment",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_immortal_king_gauntlets",
+          "kind": "equipment",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_eternal_mirror_eyewear",
+          "kind": "equipment",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "tal_td_02_daojing_lunhai",
+          "kind": "talent",
+          "via": "grantTalentFromDrop"
+        },
+        {
+          "id": "tal_td_03_wanwu_muqi",
+          "kind": "talent",
+          "via": "grantTalentFromDrop"
+        },
+        {
+          "id": "tal_td_04_jiumi_zhezi",
+          "kind": "talent",
+          "via": "grantTalentFromDrop"
+        },
+        {
+          "id": "tal_hr_02_tuntian_chushi",
+          "kind": "talent",
+          "via": "grantTalentFromDrop"
+        },
+        {
+          "id": "tal_hr_03_huadao_moshou",
+          "kind": "talent",
+          "via": "grantTalentFromDrop"
+        },
+        {
+          "id": "tal_hr_04_feixian_jue",
+          "kind": "talent",
+          "via": "grantTalentFromDrop"
+        }
+      ]
+    },
+    "G2": {
+      "label": "G2",
+      "atk": 3.6607626858295e+24,
+      "def": 1.2305939619891787e+24,
+      "maxHp": 1.8893728083194726e+25,
+      "attackSpeed": 3.2,
+      "critRate": 0.95,
+      "critDmg": 13.45,
+      "armorPen": 0.65,
+      "dmgReduction": 0.55,
+      "equipped": [
+        {
+          "id": "eq_v12_t1_soul_river_blade",
+          "slot": "weapon",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_xiandi_eternal_robe",
+          "slot": "top",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_jidao_origin_armor",
+          "slot": "shoulder",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_beyond_origin_warcloak",
+          "slot": "cloak",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_beyond_origin_greaves",
+          "slot": "shoes",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_beyond_origin_talisman",
+          "slot": "necklace",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_v11_beginningless_ring",
+          "slot": "ring2",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_mod_bone_seal_ring",
+          "slot": "ring5",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_mod_bone_ruler_ring",
+          "slot": "ring6",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_v11_jade_source_crown",
+          "slot": "helmet",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_v11_weird_bane_belt",
+          "slot": "belt",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_sky_tread_immortal_pants",
+          "slot": "bottom",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_immortal_king_gauntlets",
+          "slot": "gloves",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_eternal_mirror_eyewear",
+          "slot": "eyewear",
+          "enhanceLevel": 0
+        }
+      ],
+      "talents": [
+        "tal_td_02_daojing_lunhai",
+        "tal_td_03_wanwu_muqi",
+        "tal_td_04_jiumi_zhezi",
+        "tal_hr_02_tuntian_chushi",
+        "tal_hr_03_huadao_moshou",
+        "tal_hr_04_feixian_jue"
+      ],
+      "titles": [],
+      "activeTitle": null,
+      "sect": "sect_taixu_immortal",
+      "techniquesEquipped": [
+        "tech_basic_qi",
+        "tech_basic_fist",
+        "tech_immortal_sutra"
+      ],
+      "techniquesOwned": [],
+      "daoTree": {
+        "unlocked": [
+          "dao_root",
+          "dao_sword_core_t1_0",
+          "dao_sword_core_t1_1",
+          "dao_sword_core_t1_2",
+          "dao_sword_core_t1_3",
+          "dao_sword_core_t1_4",
+          "dao_sword_core_t1_5",
+          "dao_sword_core_t1_6",
+          "dao_sword_core_t1_7",
+          "dao_sword_core_t2_0",
+          "dao_sword_core_t2_1",
+          "dao_sword_core_t2_2",
+          "dao_sword_core_t2_3",
+          "dao_sword_core_t2_4",
+          "dao_sword_core_t2_5",
+          "dao_sword_core_t2_6",
+          "dao_sword_core_t3_0",
+          "dao_sword_core_t3_1",
+          "dao_sword_core_t3_2",
+          "dao_sword_core_t3_3",
+          "dao_sword_core_t3_4",
+          "dao_sword_core_t3_5",
+          "dao_sword_core_t4_0",
+          "dao_sword_core_t4_1",
+          "dao_sword_core_t4_2",
+          "dao_sword_core_t4_3",
+          "dao_sword_core_t4_4",
+          "dao_sword_base_t1_0",
+          "dao_sword_base_t1_1",
+          "dao_sword_base_t1_2",
+          "dao_sword_base_t1_3",
+          "dao_sword_base_t1_4",
+          "dao_sword_base_t2_0",
+          "dao_sword_base_t2_1",
+          "dao_sword_base_t2_2",
+          "dao_sword_base_t2_3",
+          "dao_sword_base_t2_4",
+          "dao_sword_base_t3_0",
+          "dao_sword_base_t3_1",
+          "dao_sword_base_t3_2",
+          "dao_sword_base_t3_3",
+          "dao_sword_base_t4_0",
+          "dao_sword_base_t4_1",
+          "dao_sword_spec_left_t4_0",
+          "dao_sword_spec_left_t4_1",
+          "dao_sword_spec_left_t4_2",
+          "dao_sword_spec_right_t4_0",
+          "dao_sword_spec_right_t4_1",
+          "dao_sword_spec_right_t4_2",
+          "dao_body_core_t1_0",
+          "dao_body_core_t1_1",
+          "dao_body_core_t1_2",
+          "dao_body_core_t1_3",
+          "dao_body_core_t1_4",
+          "dao_body_core_t1_5",
+          "dao_body_core_t1_6",
+          "dao_body_core_t1_7",
+          "dao_body_core_t2_0",
+          "dao_body_core_t2_1",
+          "dao_body_core_t2_2",
+          "dao_body_core_t2_3",
+          "dao_body_core_t2_4",
+          "dao_body_core_t2_5",
+          "dao_body_core_t2_6",
+          "dao_body_core_t3_0",
+          "dao_body_core_t3_1",
+          "dao_body_core_t3_2",
+          "dao_body_core_t3_3",
+          "dao_body_core_t3_4",
+          "dao_body_core_t3_5",
+          "dao_body_core_t4_0",
+          "dao_body_core_t4_1",
+          "dao_body_core_t4_2",
+          "dao_body_core_t4_3",
+          "dao_body_core_t4_4",
+          "dao_body_base_t1_0",
+          "dao_body_base_t1_1",
+          "dao_body_base_t1_2",
+          "dao_body_base_t1_3",
+          "dao_body_base_t1_4",
+          "dao_body_base_t2_0",
+          "dao_body_base_t2_1",
+          "dao_body_base_t2_2",
+          "dao_body_base_t2_3",
+          "dao_body_base_t2_4",
+          "dao_body_base_t3_0",
+          "dao_body_base_t3_1",
+          "dao_body_base_t3_2",
+          "dao_body_base_t3_3",
+          "dao_body_base_t4_0",
+          "dao_body_base_t4_1",
+          "dao_body_spec_left_t4_0",
+          "dao_body_spec_left_t4_1",
+          "dao_body_spec_left_t4_2",
+          "dao_body_spec_right_t4_0",
+          "dao_body_spec_right_t4_1",
+          "dao_body_spec_right_t4_2"
+        ],
+        "totalPoints": 465,
+        "spentPoints": 238
+      },
+      "sourceLog": [
+        {
+          "id": "soul_channel:P1+refined",
+          "kind": "realm_internal",
+          "detail": "xiandiInternalSubStage=refined"
+        },
+        {
+          "id": "craft_v12_t1_soul_river_blade",
+          "kind": "equipment",
+          "detail": "forged +0 and equipped"
+        },
+        {
+          "id": "sect_taixu_immortal",
+          "kind": "sect"
+        },
+        {
+          "id": "dao_tree:body+sword:tier<=4",
+          "kind": "dao_tree",
+          "nodes": 96,
+          "spent": 238,
+          "total": 465
+        },
+        {
+          "id": "eq_v11_beginningless_ring",
+          "kind": "equipment",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_mod_bone_seal_ring",
+          "kind": "equipment",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_mod_bone_ruler_ring",
+          "kind": "equipment",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_v11_jade_source_crown",
+          "kind": "equipment",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_v11_weird_bane_belt",
+          "kind": "equipment",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_sky_tread_immortal_pants",
+          "kind": "equipment",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_immortal_king_gauntlets",
+          "kind": "equipment",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_eternal_mirror_eyewear",
+          "kind": "equipment",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "tal_td_02_daojing_lunhai",
+          "kind": "talent",
+          "via": "grantTalentFromDrop"
+        },
+        {
+          "id": "tal_td_03_wanwu_muqi",
+          "kind": "talent",
+          "via": "grantTalentFromDrop"
+        },
+        {
+          "id": "tal_td_04_jiumi_zhezi",
+          "kind": "talent",
+          "via": "grantTalentFromDrop"
+        },
+        {
+          "id": "tal_hr_02_tuntian_chushi",
+          "kind": "talent",
+          "via": "grantTalentFromDrop"
+        },
+        {
+          "id": "tal_hr_03_huadao_moshou",
+          "kind": "talent",
+          "via": "grantTalentFromDrop"
+        },
+        {
+          "id": "tal_hr_04_feixian_jue",
+          "kind": "talent",
+          "via": "grantTalentFromDrop"
+        },
+        {
+          "id": "channel:tomb_complete",
+          "kind": "channel",
+          "via": "q_v12_ch2_03 claim"
+        }
+      ]
+    },
+    "G3": {
+      "label": "G3",
+      "atk": 5.107723297363136e+24,
+      "def": 4.4541500839172694e+24,
+      "maxHp": 3.870386577268586e+25,
+      "attackSpeed": 3.2,
+      "critRate": 0.95,
+      "critDmg": 13.62,
+      "armorPen": 0.65,
+      "dmgReduction": 0.55,
+      "equipped": [
+        {
+          "id": "eq_v12_t1_soul_river_blade",
+          "slot": "weapon",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_xiandi_eternal_robe",
+          "slot": "top",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_jidao_origin_armor",
+          "slot": "shoulder",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_beyond_origin_warcloak",
+          "slot": "cloak",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_beyond_origin_greaves",
+          "slot": "shoes",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_beyond_origin_talisman",
+          "slot": "necklace",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_v11_beginningless_ring",
+          "slot": "ring2",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_mod_bone_seal_ring",
+          "slot": "ring5",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_mod_bone_ruler_ring",
+          "slot": "ring6",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_v11_jade_source_crown",
+          "slot": "helmet",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_v11_weird_bane_belt",
+          "slot": "belt",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_sky_tread_immortal_pants",
+          "slot": "bottom",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_immortal_king_gauntlets",
+          "slot": "gloves",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_eternal_mirror_eyewear",
+          "slot": "eyewear",
+          "enhanceLevel": 0
+        }
+      ],
+      "talents": [
+        "tal_td_02_daojing_lunhai",
+        "tal_td_03_wanwu_muqi",
+        "tal_td_04_jiumi_zhezi",
+        "tal_hr_02_tuntian_chushi",
+        "tal_hr_03_huadao_moshou",
+        "tal_hr_04_feixian_jue",
+        "tal_ws_02_xihuang_xinjing",
+        "tal_ws_03_shengti_daotai",
+        "tal_ws_04_wushi_zhongyin",
+        "tal_ws_06_shijian_ningzhi"
+      ],
+      "titles": [
+        "北海踏浪·鲲鹏传人",
+        "虚神界·奇童论道友",
+        "破妄·重瞳切磋者",
+        "虚神猎鹏者",
+        "虚空裂隙·古影破壁者",
+        "虚神界破极新星",
+        "八域天骄榜首",
+        "虚神界·同境破阵者",
+        "虚神极速·双翼掠影",
+        "虚神深殿·全维破壁者",
+        "虚神破极·万古留名",
+        "天神书院学子"
+      ],
+      "activeTitle": "北海踏浪·鲲鹏传人",
+      "sect": "sect_taixu_immortal",
+      "techniquesEquipped": [
+        "tech_basic_qi",
+        "tech_basic_fist",
+        "tech_immortal_sutra"
+      ],
+      "techniquesOwned": [],
+      "daoTree": {
+        "unlocked": [
+          "dao_root",
+          "dao_sword_core_t1_0",
+          "dao_sword_core_t1_1",
+          "dao_sword_core_t1_2",
+          "dao_sword_core_t1_3",
+          "dao_sword_core_t1_4",
+          "dao_sword_core_t1_5",
+          "dao_sword_core_t1_6",
+          "dao_sword_core_t1_7",
+          "dao_sword_core_t2_0",
+          "dao_sword_core_t2_1",
+          "dao_sword_core_t2_2",
+          "dao_sword_core_t2_3",
+          "dao_sword_core_t2_4",
+          "dao_sword_core_t2_5",
+          "dao_sword_core_t2_6",
+          "dao_sword_core_t3_0",
+          "dao_sword_core_t3_1",
+          "dao_sword_core_t3_2",
+          "dao_sword_core_t3_3",
+          "dao_sword_core_t3_4",
+          "dao_sword_core_t3_5",
+          "dao_sword_core_t4_0",
+          "dao_sword_core_t4_1",
+          "dao_sword_core_t4_2",
+          "dao_sword_core_t4_3",
+          "dao_sword_core_t4_4",
+          "dao_sword_base_t1_0",
+          "dao_sword_base_t1_1",
+          "dao_sword_base_t1_2",
+          "dao_sword_base_t1_3",
+          "dao_sword_base_t1_4",
+          "dao_sword_base_t2_0",
+          "dao_sword_base_t2_1",
+          "dao_sword_base_t2_2",
+          "dao_sword_base_t2_3",
+          "dao_sword_base_t2_4",
+          "dao_sword_base_t3_0",
+          "dao_sword_base_t3_1",
+          "dao_sword_base_t3_2",
+          "dao_sword_base_t3_3",
+          "dao_sword_base_t4_0",
+          "dao_sword_base_t4_1",
+          "dao_sword_spec_left_t4_0",
+          "dao_sword_spec_left_t4_1",
+          "dao_sword_spec_left_t4_2",
+          "dao_sword_spec_right_t4_0",
+          "dao_sword_spec_right_t4_1",
+          "dao_sword_spec_right_t4_2",
+          "dao_body_core_t1_0",
+          "dao_body_core_t1_1",
+          "dao_body_core_t1_2",
+          "dao_body_core_t1_3",
+          "dao_body_core_t1_4",
+          "dao_body_core_t1_5",
+          "dao_body_core_t1_6",
+          "dao_body_core_t1_7",
+          "dao_body_core_t2_0",
+          "dao_body_core_t2_1",
+          "dao_body_core_t2_2",
+          "dao_body_core_t2_3",
+          "dao_body_core_t2_4",
+          "dao_body_core_t2_5",
+          "dao_body_core_t2_6",
+          "dao_body_core_t3_0",
+          "dao_body_core_t3_1",
+          "dao_body_core_t3_2",
+          "dao_body_core_t3_3",
+          "dao_body_core_t3_4",
+          "dao_body_core_t3_5",
+          "dao_body_core_t4_0",
+          "dao_body_core_t4_1",
+          "dao_body_core_t4_2",
+          "dao_body_core_t4_3",
+          "dao_body_core_t4_4",
+          "dao_body_base_t1_0",
+          "dao_body_base_t1_1",
+          "dao_body_base_t1_2",
+          "dao_body_base_t1_3",
+          "dao_body_base_t1_4",
+          "dao_body_base_t2_0",
+          "dao_body_base_t2_1",
+          "dao_body_base_t2_2",
+          "dao_body_base_t2_3",
+          "dao_body_base_t2_4",
+          "dao_body_base_t3_0",
+          "dao_body_base_t3_1",
+          "dao_body_base_t3_2",
+          "dao_body_base_t3_3",
+          "dao_body_base_t4_0",
+          "dao_body_base_t4_1",
+          "dao_body_spec_left_t4_0",
+          "dao_body_spec_left_t4_1",
+          "dao_body_spec_left_t4_2",
+          "dao_body_spec_right_t4_0",
+          "dao_body_spec_right_t4_1",
+          "dao_body_spec_right_t4_2"
+        ],
+        "totalPoints": 465,
+        "spentPoints": 238
+      },
+      "sourceLog": [
+        {
+          "id": "soul_channel:P1+refined",
+          "kind": "realm_internal",
+          "detail": "xiandiInternalSubStage=refined"
+        },
+        {
+          "id": "craft_v12_t1_soul_river_blade",
+          "kind": "equipment",
+          "detail": "forged +0 and equipped"
+        },
+        {
+          "id": "sect_taixu_immortal",
+          "kind": "sect"
+        },
+        {
+          "id": "dao_tree:body+sword:tier<=4",
+          "kind": "dao_tree",
+          "nodes": 96,
+          "spent": 238,
+          "total": 465
+        },
+        {
+          "id": "eq_v11_beginningless_ring",
+          "kind": "equipment",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_mod_bone_seal_ring",
+          "kind": "equipment",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_mod_bone_ruler_ring",
+          "kind": "equipment",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_v11_jade_source_crown",
+          "kind": "equipment",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_v11_weird_bane_belt",
+          "kind": "equipment",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_sky_tread_immortal_pants",
+          "kind": "equipment",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_immortal_king_gauntlets",
+          "kind": "equipment",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_eternal_mirror_eyewear",
+          "kind": "equipment",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "tal_td_02_daojing_lunhai",
+          "kind": "talent",
+          "via": "grantTalentFromDrop"
+        },
+        {
+          "id": "tal_td_03_wanwu_muqi",
+          "kind": "talent",
+          "via": "grantTalentFromDrop"
+        },
+        {
+          "id": "tal_td_04_jiumi_zhezi",
+          "kind": "talent",
+          "via": "grantTalentFromDrop"
+        },
+        {
+          "id": "tal_hr_02_tuntian_chushi",
+          "kind": "talent",
+          "via": "grantTalentFromDrop"
+        },
+        {
+          "id": "tal_hr_03_huadao_moshou",
+          "kind": "talent",
+          "via": "grantTalentFromDrop"
+        },
+        {
+          "id": "tal_hr_04_feixian_jue",
+          "kind": "talent",
+          "via": "grantTalentFromDrop"
+        },
+        {
+          "id": "channel:tomb_complete",
+          "kind": "channel",
+          "via": "q_v12_ch2_03 claim"
+        },
+        {
+          "id": "tal_ws_02_xihuang_xinjing",
+          "kind": "talent",
+          "via": "grantTalentFromDrop"
+        },
+        {
+          "id": "tal_ws_03_shengti_daotai",
+          "kind": "talent",
+          "via": "grantTalentFromDrop"
+        },
+        {
+          "id": "tal_ws_04_wushi_zhongyin",
+          "kind": "talent",
+          "via": "grantTalentFromDrop"
+        },
+        {
+          "id": "tal_ws_06_shijian_ningzhi",
+          "kind": "talent",
+          "via": "grantTalentFromDrop"
+        },
+        {
+          "id": "titles:prior_volume",
+          "kind": "title",
+          "count": 12
+        }
+      ]
+    },
+    "XI17_fixture": {
+      "label": "XI17_fixture",
+      "atk": 3.0927399975198074e+22,
+      "def": 9.75207001680487e+22,
+      "maxHp": 1.324665917763157e+24,
+      "attackSpeed": 1.63,
+      "critRate": 0.693,
+      "critDmg": 1.68,
+      "armorPen": 0.65,
+      "dmgReduction": 0.55,
+      "equipped": [
+        {
+          "id": "eq_xiandi_dawn_halberd",
+          "slot": "weapon",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_xiandi_eternal_robe",
+          "slot": "top",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_jidao_origin_armor",
+          "slot": "shoulder",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_beyond_origin_warcloak",
+          "slot": "cloak",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_beyond_origin_greaves",
+          "slot": "shoes",
+          "enhanceLevel": 0
+        },
+        {
+          "id": "eq_beyond_origin_talisman",
+          "slot": "necklace",
+          "enhanceLevel": 0
+        }
+      ],
+      "talents": [],
+      "titles": [],
+      "activeTitle": null,
+      "sect": null,
+      "techniquesEquipped": [
+        "tech_basic_qi",
+        "tech_basic_fist"
+      ],
+      "techniquesOwned": [],
+      "daoTree": {
+        "unlocked": [
+          "dao_root"
+        ],
+        "totalPoints": 1,
+        "spentPoints": 0
+      },
+      "sourceLog": [
+        {
+          "id": "previousVolume",
+          "kind": "test_fixture_input",
+          "note": "XI-17 mainline fixture drives ch1-ch5; pre-XII equipment injected via addItemToInventory in fixture helper"
+        }
+      ]
+    }
+  },
+  "correctedSamples": {
+    "G1": {
+      "original": {
+        "atk": 6.826087246241631e+23,
+        "def": 6.649850431521963e+23,
+        "maxHp": 1.065043422501001e+25,
+        "won": true,
+        "seconds": 3.5
+      },
+      "gateClean": {
+        "atk": 1.4313182102406212e+23,
+        "def": 4.246063512350687e+23,
+        "maxHp": 5.810450644828774e+24,
+        "won": false,
+        "seconds": 19.7,
+        "reason": "retreat_or_dead",
+        "phases": [
+          1,
+          2
+        ]
+      }
+    },
+    "G2": {
+      "original": {
+        "atk": 3.6607626858295e+24,
+        "def": 1.2305939619891787e+24,
+        "maxHp": 1.8893728083194726e+25,
+        "won": true,
+        "seconds": 1.1
+      },
+      "gateClean": {
+        "atk": 7.652089689140619e+23,
+        "def": 7.429404313001942e+23,
+        "maxHp": 9.389267293440628e+24,
+        "won": true,
+        "seconds": 8.8,
+        "reason": "killed",
+        "phases": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "G3": {
+      "original": {
+        "atk": 5.107723297363136e+24,
+        "def": 4.4541500839172694e+24,
+        "maxHp": 3.870386577268586e+25,
+        "won": true,
+        "seconds": 1.1
+      },
+      "gateClean": {
+        "atk": 8.197886260678311e+23,
+        "def": 7.265713705701031e+23,
+        "maxHp": 9.443358311445407e+24,
+        "won": true,
+        "seconds": 8.1,
+        "reason": "killed",
+        "phases": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "evidenceLayers": {
+    "registeredAndPreXiiReachable": [
+      "eq_xiandi_dawn_halberd",
+      "eq_xiandi_eternal_robe",
+      "eq_jidao_origin_armor",
+      "eq_beyond_origin_warcloak",
+      "eq_beyond_origin_greaves",
+      "eq_beyond_origin_talisman",
+      "eq_v11_beginningless_ring",
+      "eq_mod_bone_seal_ring",
+      "eq_mod_bone_ruler_ring",
+      "eq_v11_jade_source_crown",
+      "eq_v11_weird_bane_belt",
+      "eq_sky_tread_immortal_pants",
+      "eq_immortal_king_gauntlets",
+      "eq_eternal_mirror_eyewear",
+      "eq_v12_t1_soul_river_blade"
+    ],
+    "injectedByFixtureOnlyNotAcquiredThisRun": [
+      "eq_xiandi_dawn_halberd",
+      "eq_xiandi_eternal_robe",
+      "eq_jidao_origin_armor",
+      "eq_beyond_origin_warcloak",
+      "eq_beyond_origin_greaves",
+      "eq_beyond_origin_talisman",
+      "eq_v11_beginningless_ring",
+      "eq_mod_bone_seal_ring",
+      "eq_mod_bone_ruler_ring",
+      "eq_v11_jade_source_crown",
+      "eq_v11_weird_bane_belt",
+      "eq_sky_tread_immortal_pants",
+      "eq_immortal_king_gauntlets",
+      "eq_eternal_mirror_eyewear"
+    ],
+    "productionAcquiredThisRun": [
+      "eq_v12_t1_soul_river_blade (G2/G3 forged + equipped via production)",
+      "dao_tree nodes (unlockDaoNode)",
+      "sect_taixu_immortal (joinSect)",
+      "tech_immortal_sutra (G2: ch1_03 claim reward)"
+    ],
+    "bypassedGates": [
+      "talents granted via grantTalentFromDrop without canUnlockTalent check",
+      "G3 titles injected directly into combatBuild.unlockedTitles"
+    ]
+  },
+  "conclusion": "All registered equipment used by legal samples has at least one production source reachable before the first four-poles guardian kill and no XII-10+ or altar dependency; eq_v12_t1_soul_river_blade is craftable at P1 from first-map gatherables even though its boss drop is post-target. Two sample-hygiene findings: (1) talent grants bypass production unlock gates; (2) G3 titles are directly injected. Corrected gate-clean samples: G2 still defeats the guardian at S2 (no talents/titles), G1 does not; therefore a legal first-clear path exists via G2 corrected."
+}

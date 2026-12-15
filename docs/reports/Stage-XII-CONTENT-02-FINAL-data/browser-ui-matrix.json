@@ -1,0 +1,244 @@
+{
+  "generatedAt": "2026-01-21T13:17:00.600Z",
+  "browserEnvironment": {
+    "platform": "win32",
+    "browserExecutablesChecked": [
+      {
+        "path": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "exists": false
+      },
+      {
+        "path": "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
+        "exists": false
+      },
+      {
+        "path": "C:/Program Files/Microsoft/Edge/Application/msedge.exe",
+        "exists": false
+      },
+      {
+        "path": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+        "exists": false
+      },
+      {
+        "path": "C:/Program Files/Mozilla Firefox/firefox.exe",
+        "exists": false
+      },
+      {
+        "path": "C:/Program Files (x86)/Mozilla Firefox/firefox.exe",
+        "exists": false
+      }
+    ],
+    "browserAvailable": false,
+    "automationLibrariesFound": [
+      "electron-to-chromium"
+    ],
+    "automationLibrariesExpected": [
+      "playwright",
+      "puppeteer",
+      "selenium-webdriver",
+      "electron"
+    ],
+    "workbuddyCapability": "No built-in browser automation or desktop GUI tool is available to this CLI session; installing browser binaries/dependencies is prohibited by task constraints (不得擅自修改项目依赖或锁文件).",
+    "status": "BLOCKED_BY_BROWSER_ENVIRONMENT",
+    "screenshots": []
+  },
+  "uiItems": [
+    {
+      "id": "UI01",
+      "content": "第十二卷三入口显示及进入",
+      "target": "Volume12 map entry / map list UI",
+      "status": "NOT_RUN",
+      "result": "BLOCKED_BY_BROWSER_ENVIRONMENT",
+      "screenshots": []
+    },
+    {
+      "id": "UI02",
+      "content": "主线节点显示与探索",
+      "target": "ExplorationView node list + action",
+      "status": "NOT_RUN",
+      "result": "BLOCKED_BY_BROWSER_ENVIRONMENT",
+      "screenshots": []
+    },
+    {
+      "id": "UI03",
+      "content": "独立支线接取及追踪",
+      "target": "ExplorationView side quest panel",
+      "status": "NOT_RUN",
+      "result": "BLOCKED_BY_BROWSER_ENVIRONMENT",
+      "screenshots": []
+    },
+    {
+      "id": "UI04",
+      "content": "先探后接任务追认",
+      "target": "ExplorationView quest offer after pre-exploration",
+      "status": "NOT_RUN",
+      "result": "BLOCKED_BY_BROWSER_ENVIRONMENT",
+      "screenshots": []
+    },
+    {
+      "id": "UI05",
+      "content": "多阶段机关题面",
+      "target": "ExplorationView array puzzle prompt (3/4 stages)",
+      "status": "NOT_RUN",
+      "result": "BLOCKED_BY_BROWSER_ENVIRONMENT",
+      "screenshots": []
+    },
+    {
+      "id": "UI06",
+      "content": "错答反馈及重新作答",
+      "target": "ExplorationView wrong answer feedback + retry",
+      "status": "NOT_RUN",
+      "result": "BLOCKED_BY_BROWSER_ENVIRONMENT",
+      "screenshots": []
+    },
+    {
+      "id": "UI07",
+      "content": "机关阶段进度保存",
+      "target": "ExplorationView saved puzzle progress",
+      "status": "NOT_RUN",
+      "result": "BLOCKED_BY_BROWSER_ENVIRONMENT",
+      "screenshots": []
+    },
+    {
+      "id": "UI08",
+      "content": "隐藏事件发现及回应",
+      "target": "ExplorationView hidden event reply buttons",
+      "status": "NOT_RUN",
+      "result": "BLOCKED_BY_BROWSER_ENVIRONMENT",
+      "screenshots": []
+    },
+    {
+      "id": "UI09",
+      "content": "重复探索首次奖励",
+      "target": "ExplorationView repeatable node first reward",
+      "status": "NOT_RUN",
+      "result": "BLOCKED_BY_BROWSER_ENVIRONMENT",
+      "screenshots": []
+    },
+    {
+      "id": "UI10",
+      "content": "重复探索冷却显示",
+      "target": "ExplorationView cooldown timer display",
+      "status": "NOT_RUN",
+      "result": "BLOCKED_BY_BROWSER_ENVIRONMENT",
+      "screenshots": []
+    },
+    {
+      "id": "UI11",
+      "content": "三Boss阶段及特殊机制HUD",
+      "target": "CombatView HUD for soul/tomb/four guardians",
+      "status": "NOT_RUN",
+      "result": "BLOCKED_BY_BROWSER_ENVIRONMENT",
+      "screenshots": []
+    },
+    {
+      "id": "UI12",
+      "content": "九件遗物及四项收藏成就",
+      "target": "ExplorationView relic counter + achievement paid indicator",
+      "status": "NOT_RUN",
+      "result": "BLOCKED_BY_BROWSER_ENVIRONMENT",
+      "screenshots": []
+    },
+    {
+      "id": "UI13",
+      "content": "三道溯源者称号显示",
+      "target": "title display / title system",
+      "status": "NOT_RUN",
+      "result": "BLOCKED_BY_BROWSER_ENVIRONMENT",
+      "screenshots": []
+    },
+    {
+      "id": "UI14",
+      "content": "旧档补探及三通道完成后进入XII-10",
+      "target": "legacy save backfill + map travel UI",
+      "status": "NOT_RUN",
+      "result": "BLOCKED_BY_BROWSER_ENVIRONMENT",
+      "screenshots": []
+    }
+  ],
+  "ssrSupplement": {
+    "note": "SSR/renderToStaticMarkup checks are auxiliary only; they do not substitute for browser interaction acceptance (FINAL-06).",
+    "checks": {
+      "exploration:xii_m01_wan_hun_ferry": {
+        "rendered": true,
+        "includes": {
+          "魂河支线": true,
+          "遗物": true
+        },
+        "length": 31347
+      },
+      "exploration:xii_m05_myriad_emperor_mausoleum": {
+        "rendered": true,
+        "includes": {
+          "葬坑支线": true,
+          "三棺封印阵": true,
+          "遗物": true
+        },
+        "length": 31412
+      },
+      "exploration:xii_m07_east_pole_sunken_star": {
+        "rendered": true,
+        "includes": {
+          "四极支线": true,
+          "四极坐标阵": false,
+          "遗物": true
+        },
+        "length": 31238
+      },
+      "exploration_puzzle": {
+        "rendered": true,
+        "includes": {
+          "四极坐标阵": true,
+          "东极阵位": false,
+          "南极阵位": false,
+          "西极阵位": false,
+          "北极阵位": false
+        },
+        "length": 31337
+      },
+      "combat:soul": {
+        "rendered": true,
+        "includes": {
+          "魂河侵袭": true,
+          "输出受压制": true,
+          "阶段": true
+        },
+        "length": 24099
+      },
+      "combat:tomb": {
+        "rendered": true,
+        "includes": {
+          "帝尸回生": true,
+          "复苏次数": true,
+          "阶段": true
+        },
+        "length": 19857
+      },
+      "combat:four": {
+        "rendered": true,
+        "includes": {
+          "四极镇压": true,
+          "法则压制生效": true,
+          "阶段": true
+        },
+        "length": 21827
+      },
+      "titleDisplay": {
+        "relicCount": 9,
+        "collectionAchievementsRewarded": [
+          "ach_v12_tomb_guardian",
+          "ach_v12_soul_river_seeker",
+          "ach_v12_four_poles_anchor",
+          "ach_v12_three_channels_origin"
+        ],
+        "derivedTitleAccessorReturns": "三道溯源者",
+        "explorationHtmlIncludesTitleName": false,
+        "titleDefinitionInCatalog": false,
+        "titleInCombatBuildUnlocked": false,
+        "staticConsumerSearch": "No component imports getV12CollectionTitle; title is not inserted into TITLE_CATALOG or state.combatBuild.unlockedTitles."
+      }
+    }
+  },
+  "deferredTo": "If GPT wants browser interaction evidence, transfer to an Agent with real browser capability; required flow and 14-item checklist are listed in uiItems.",
+  "conclusion": "BLOCKED_BY_BROWSER_ENVIRONMENT"
+}

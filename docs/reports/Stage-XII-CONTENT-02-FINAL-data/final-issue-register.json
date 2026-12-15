@@ -1,0 +1,108 @@
+{
+  "generatedAt": "2026-12-15T16:10:00+08:00",
+  "summary": {
+    "P0": 0,
+    "P1": 2,
+    "P2": 6,
+    "openBlocking": 0
+  },
+  "issues": [
+    {
+      "id": "FINAL-ISSUE-01",
+      "severity": "P1",
+      "title": "【三道溯源者】称号仅由派生函数 getV12CollectionTitle 返回，未进入称号系统/图鉴/UI显示，玩家无法佩戴或看到该称号",
+      "location": "src/game/systems/volume12System.ts:3941-3947; src/game/data/titlesData.ts (TITLE_CATALOG has no 三道溯源者); src/components/ExplorationView.tsx (only combatBuild.activeTitle shown); no import of getV12CollectionTitle in any component",
+      "repro": "Complete 9 relics via production APIs (see collection-backfill-runtime.json); getV12CollectionTitle(state) returns \"三道溯源者\"; state.combatBuild.unlockedTitles does not include it; TITLE_CATALOG[\"三道溯源者\"] undefined; SSR ExplorationView HTML does not contain 三道溯源者; computeDerivedStats unchanged (zero stat bonus as intended).",
+      "expected": "Frozen reward \"【三道溯源者】称号（零属性纪念称号）\" should be an owned/displayable (and optionally equippable) title through title system/UI, with zero attributes.",
+      "actual": "Only derived accessor exists; no UI consumer/catalog entry/unlockedTitles insertion. Achievement reward items/copper paid correctly; title reward is not visible/equippable.",
+      "impact": "Frozen collection reward incomplete for UI/ownership; does not affect mainline, stats, combat, save or rewards copper/items.",
+      "suggestedFix": "Minimal: add zero-bonus title definition 三道溯源者 to TITLE_CATALOG and grant it into combatBuild.unlockedTitles on total achievement payout (or have OverviewCharacterView/collection UI render getV12CollectionTitle), then add SSR/UI assertions and verify zero stat bonus. Needs GPT authorization because FINAL is read-only.",
+      "blocking": false
+    },
+    {
+      "id": "FINAL-ISSUE-02",
+      "severity": "P1",
+      "title": "IMPL-B/C legal growth samples: 6/10 talents granted via grantTalentFromDrop bypassing canUnlockTalent gates; G3 titles directly injected into combatBuild",
+      "location": "src/game/testHelpers/tombVerifySamples.ts applyGrowth(); src/game/testHelpers/fourPolesVerifySamples.ts buildPolesRoute()/verify-xii-impl-c.mjs; src/game/systems/talentsSystem.ts grantTalentFromDrop() (no gate validation)",
+      "repro": "On XI-17 fixture state, canUnlockTalent returns false for all 10 listed talents (0/7 石村 exploration, prereqs unowned, skills Lv.1) yet applyGrowth grants them; G3 writes unlockedTitles from TITLE_CATALOG keys directly. See legal-growth-provenance.json. Corrected gate-clean samples: G1 loses (19.7s retreat at phase 2); G2 (production soul channel P1+refined+crafted blade, no talents/titles) still wins at S2 in 8.8s, 1 shield, phases 1>2>3.",
+      "expected": "Legal claims should use gate-enforcing production APIs (unlockTalent after satisfying canUnlockTalent) or be declared test-only inputs; no direct state injection.",
+      "actual": "As-delivered G1/G2/G3 include gate-bypassed talent boosts and G3 inflated title stats (ATK 5.1e24 vs gate-clean 8.2e23). Source reachability itself is pre-XII and not circular; legal path still exists via corrected G2.",
+      "impact": "IMPL-C 30-seed data was measured on G1 (as-delivered). Corrected G2 single-seed proves legal clear, but 30-seed evidence for a strictly gate-clean sample is not yet produced.",
+      "suggestedFix": "Adopt corrected gate-clean G2 snapshot for 30-seed official battle evidence (or produce a fixture that satisfies real talent unlock gates via production APIs) in an authorized follow-up; keep as-delivered results labelled disclosed test input.",
+      "blocking": false
+    },
+    {
+      "id": "FINAL-ISSUE-03",
+      "severity": "P2",
+      "title": "Browser UI interaction acceptance not executed (no browser binary/automation available)",
+      "location": "environment (no Chrome/Edge/Firefox installed; no playwright/puppeteer in node_modules); browser-ui-matrix.json",
+      "repro": "Checked standard paths, registry App Paths, command PATH and node_modules executables/libs; all absent. Installing browsers/deps prohibited by task.",
+      "expected": "14 UI items executed in real browser with screenshots/logs.",
+      "actual": "All 14 items NOT RUN / BLOCKED_BY_BROWSER_ENVIRONMENT; SSR supplementary checks performed for side panels, HUDs and map exploration panels (browser-ui-matrix.json).",
+      "impact": "Actual browser interaction acceptance remains deferred to an Agent with browser capability; title display gap (FINAL-ISSUE-01) discovered statically.",
+      "suggestedFix": "Transfer browser checklist to GPT or browser-capable Agent; no code changes needed for environment.",
+      "blocking": false
+    },
+    {
+      "id": "FINAL-ISSUE-04",
+      "severity": "P2",
+      "title": "Registered historical 27 functional test failures + B34-PERF full-suite timing failure remain",
+      "location": "npm test 405-test suite (failure list in test-failure-sets.json)",
+      "repro": "npm test → 377/405 pass, 28 fail identical to fixed parent; standalone B34 catch-up below 250ms.",
+      "expected": "Historical failures unchanged (not in FINAL scope to fix).",
+      "actual": "Identical set; no new stable failures.",
+      "impact": "Accepted historical backlog.",
+      "suggestedFix": "Continue tracking; fix in separate authorized batch.",
+      "blocking": false
+    },
+    {
+      "id": "FINAL-ISSUE-05",
+      "severity": "P2",
+      "title": "B33-PERF intermittent wall-clock flake near 0.05ms threshold",
+      "location": "src/game/stage18_3b3_3_pet_scale_model_b.test.ts B33-PERF",
+      "repro": "Observed failures in 1 full run (0.1501ms) and 2 standalone runs (0.0884/0.0523ms); subsequent 5/5 standalone and full run #3 passed; parent 8/8 standalone passed; business source identical to parent.",
+      "expected": "Wall-clock benchmark stable.",
+      "actual": "Intermittent borderline noise; not stable code regression.",
+      "impact": "None on production content; observation only.",
+      "suggestedFix": "Keep original threshold; continue observing; no refactor per instructions.",
+      "blocking": false
+    },
+    {
+      "id": "FINAL-ISSUE-06",
+      "severity": "P2",
+      "title": "Historical test-order fragility: running npm test when tracked STAGE18_3B3_5_R1_REAL_KILL_EVENT_LEDGER.csv has CRLF lines (after a prior test run rewrote it on Windows) makes B35-R1.1-02 fail (0 !== 443)",
+      "location": "src/game/stage18_3b3_5_r1_1_evidence_audit.test.ts / src/game/testReportIsolation.ts; tracked docs/reports CSV",
+      "repro": "Observed in final run #1 (29 fails incl. B35-R1.1-02); restoring CSV from HEAD (LF) and rerunning cleared it (run #2/#3 pass). Parent workspace clean LF passed immediately.",
+      "expected": "Tests deterministic on clean checkout.",
+      "actual": "Pre-existing test-env artifact related to CSV line endings written by an earlier test in same full run; not caused by FINAL (zero business/test changes).",
+      "impact": "Can add a transient extra failure on Windows repeated local runs.",
+      "suggestedFix": "In a separate test-infra task, normalize line endings in ledger writer/reader or isolate historical CSV reads from worktree writes.",
+      "blocking": false
+    },
+    {
+      "id": "FINAL-ISSUE-07",
+      "severity": "P2",
+      "title": "Pre-existing legacy channel nodes retain no node-level quest gate; cross-verified functional equivalence",
+      "location": "old nodes node_v12_m01_ferry_anomaly / m02_wushi_sword_trace / m03_counterflow_array / m04_tomb_survey / m05_illusion_guard / m06_duande_counsel / m07_east_pole_flow / m08_epoch_warning / m09_sever_four_chains",
+      "repro": "Production registry requiredQuestStarted undefined for old nodes while map unlock + quest objective recognition + VERIFY-01 11-point gating tests pass; documented in IMPL-B/VERIFY-01.",
+      "expected": "Historical saves not re-locked; no permission bypass.",
+      "actual": "No rollback; claim rejection without mandatory nodes/puzzles verified.",
+      "impact": "Form-only divergence from FINAL text; retained for legacy compatibility.",
+      "suggestedFix": "None unless GPT requests formalization during FINAL freeze.",
+      "blocking": false
+    },
+    {
+      "id": "FINAL-ISSUE-08",
+      "severity": "P2",
+      "title": "XII-10 map unlock boolean depends on 3 channel-complete flags; travel authority additionally verifies evidence (boss records). Edge mutation note.",
+      "location": "src/game/data/volume12WorldData.ts m10 unlockCondition; src/game/systems/questSystem.ts syncUnlockedMaps; volume12System checkV12OperationAuthority",
+      "repro": "illegalPathProbes in three-channel-final-route-matrix.json: (a) single forged flag -> blocked; (b) all 3 channel flags with boss flags + defeatedBosses removed -> m10 unlocked=true but canTravel=false (effectiveVerifiedAuthority=P0), travel blocked; (c) quest status reverted to active while channel flags/boss records retained -> travel allowed (authoritative flags/boss evidence intact).",
+      "expected": "No illegal permission bypass under normal production saves.",
+      "actual": "Travel gate blocks forged missing-boss states; only a save with intact authoritative channel flags + boss records is allowed, as designed.",
+      "impact": "Informational: map-unlocked boolean can be true without boss evidence, but actual travel is still blocked.",
+      "suggestedFix": "Optional hardening: include boss-defeat evidence in m10 unlockCondition or verified map-unlocked derivation; not required to stop entry bypass.",
+      "blocking": false
+    }
+  ],
+  "conclusion": "No P0 found. 2 P1 (title system/UI integration; sample ethics of gate-bypassed talents/titles with corrected strict sample evidence) and 6 P2/observations. Browser UI acceptance remains BLOCKED_BY_BROWSER_ENVIRONMENT."
+}

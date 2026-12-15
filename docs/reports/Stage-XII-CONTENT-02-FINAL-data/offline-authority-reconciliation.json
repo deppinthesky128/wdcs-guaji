@@ -1,0 +1,2412 @@
+{
+  "generatedAt": "2026-01-21T13:16:10.600Z",
+  "sourceAudit": {
+    "onlineOnlyIds": [
+      "v12_boss_plateau_consciousness"
+    ],
+    "onlineOnlyRuleImplementation": "src/game/data/volume12WorldData.ts isV12OnlineOnlyEndgameTarget(mapId, monsterId, monsterMapId): true when mapId/monsterMapId === xii_m24_primordial_ultimate_altar or monsterId in VOLUME12_ONLINE_ONLY_ENDGAME_BOSS_IDS.",
+    "callSites": [
+      "src/game/systems/offlineSystem.ts:887 (settlement branch guard isEndgameOnlineOnly)",
+      "src/game/systems/offlineSystem.ts:1582 (recordV12CombatVictory guard)",
+      "src/game/systems/bossPhaseEngine.ts:330 (simulateOfflineMultiPhaseBossEncounter early return won=false)",
+      "src/game/systems/combatSystem.ts:359,484,499,547 (online combat / settlement guards)",
+      "src/game/systems/volume12System.ts:6694,9854 (victory record & authority)"
+    ],
+    "settlementChain": [
+      "在线战斗入口 startCombatActivity → tickCombat（战斗态写回 state.activity=combat, state.combat.*）",
+      "离线存档保留活动态；回归时 calculateAndApplyOfflineProgress(state, elapsedSec, {now, rng}) 由 runWithV12OfflineSettlementContext 包装",
+      "战斗分支：isMultiPhaseMonster → simulateOfflineMultiPhaseBossEncounter（周期首领走 simulatePeriodicEncounter offline 延迟掉落）→ 返回 won/elapsed/phases",
+      "won=true → kills=1；随后由离线结算层统一写入 defeatedBosses、onDefeatPlotFlags、铜钱、掉落、图鉴计数、recordV12CombatVictory（offline_combat 来源，触发一次性道痕/研究结算）、notifyQuestEvent(kill)",
+      "主任务领奖仍由玩家回归后通过 claimQuestReward 发放通道完成旗标与奖励；离线层不直接发放任务奖励或遗物"
+    ]
+  },
+  "bosses": {
+    "soul_river_emperor": {
+      "boss": {
+        "id": "v12_boss_soul_river_emperor",
+        "name": "魂河守御仙帝",
+        "mapId": "xii_m03_counterflow_abyss",
+        "level": 315,
+        "hp": 6e+24
+      },
+      "panelAtStart": {
+        "atk": 6.868680712885113e+23,
+        "def": 6.664968117573685e+23,
+        "maxHp": 1.0629159062509672e+25
+      },
+      "onlineKill": {
+        "won": true,
+        "seconds": 1.1,
+        "phases": [
+          1,
+          2,
+          3
+        ],
+        "snapshot": {
+          "copper": 128464559858,
+          "xp": 8372785258496,
+          "cultivationXp": 1.20047999e+21,
+          "defended": 2,
+          "defeatedBossKill": {
+            "v12_boss_soul_river_emperor": 1
+          },
+          "plotFlags": [
+            "flag_v12_ch1_boss_defeated"
+          ],
+          "dao": 5,
+          "research": {
+            "consciousnessPct": 0,
+            "primordialPct": 0,
+            "revivalPct": 0
+          },
+          "quests": {
+            "q_v12_ch1_01_wan_hun_ferry": {
+              "status": "claimed",
+              "progress": [
+                1,
+                2
+              ]
+            },
+            "q_v12_ch2_01_burial_waste": {
+              "status": "active",
+              "progress": [
+                0,
+                0
+              ]
+            },
+            "q_v12_ch3_01_east_pole": {
+              "status": "active",
+              "progress": [
+                0,
+                0
+              ]
+            },
+            "q_v12_ch1_02_jiu_qu_river": {
+              "status": "claimed",
+              "progress": [
+                1,
+                1,
+                1
+              ]
+            },
+            "q_v12_ch1_03_counterflow_abyss": {
+              "status": "active",
+              "progress": [
+                1,
+                1,
+                0
+              ]
+            }
+          },
+          "activity": "idle",
+          "map": "xii_m03_counterflow_abyss",
+          "currentHp": 1.0902088849028831e+25,
+          "inventory": {
+            "eq_bamboo_sword": 1,
+            "eq_cloth_robe": 1,
+            "food_roast_meat": 6,
+            "potion_minor_heal": 3,
+            "pill_v11_clear_source_dew": 23,
+            "mat_v11_origin_rune_plate": 61,
+            "mat_v11_seal_core_shard": 31,
+            "mat_v11_pure_jade_ash": 69,
+            "mat_v11_sky_gold_grain": 53,
+            "mat_v11_weird_mist_crystal": 64,
+            "item_xi_ch1_ember_rubbing": 1,
+            "relic_xi_dv01_ash_patrol_lamp": 1,
+            "herb_v11_clear_dew_leaf": 17,
+            "relic_xi_dv02_crimson_tide_pearl": 1,
+            "relic_xi_dv03_rune_shard": 1,
+            "item_xi_ch1_lost_city_coords": 1,
+            "relic_xi_dv05_artisan_seal": 1,
+            "relic_xi_dv06_stele_shadow_album": 1,
+            "relic_xi_dv18_ancient_voyage_box": 1,
+            "relic_xi_dv09_five_altar_key": 1,
+            "relic_xi_dv10_broken_heaven_record": 1,
+            "relic_xi_dv13_silence_echo_core": 1,
+            "relic_xi_dv14_beyond_astrolabe": 1,
+            "relic_xi_dv15_endless_ferry_lamp": 1,
+            "relic_xi_dv23_three_emperors_obs_box": 1,
+            "relic_xi_dv16_source_echo_instrument": 1,
+            "eq_v11_seal_origin_sword": 1,
+            "mat_v12_soul_sand": 11,
+            "pill_v12_clear_origin_elixir": 1,
+            "mat_v12_primordial_l1_fragment": 2,
+            "mat_marrow_xiandi": 1
+          },
+          "relics": 0,
+          "authority": "P0"
+        }
+      },
+      "offlineSimulation": {
+        "won": true,
+        "elapsedSec": 1.1,
+        "phasesTriggered": 3,
+        "healingItemsConsumed": 0,
+        "totals": {
+          "hpDamage": 5.999999999999999e+24,
+          "shieldDamage": 1.6799999999999998e+24,
+          "periodicHeal": 0,
+          "revivalHeal": 0,
+          "revivals": 0
+        },
+        "killDelta": 0,
+        "stateDiffAfterSimulation": {
+          "currentHp": {
+            "before": 1.0629159062509672e+25,
+            "after": 1.0597479148683768e+25
+          }
+        },
+        "note": "simulateOfflineMultiPhaseBossEncounter is combat-only (pure layer); it does not write boss defeat records, quest progress, copper, drops or dao trace. For periodic bosses it delegates to simulatePeriodicEncounter(..., \"offline\") with deferred loot."
+      },
+      "realOfflineSettlement": {
+        "report": {
+          "activitySummary": "离线多阶段首领讨伐胜利：魂河守御仙帝（历经 3 阶段）",
+          "kills": 1,
+          "copperGained": 16000000,
+          "itemsGained": [
+            {
+              "itemId": "mat_v12_primordial_l1_fragment",
+              "count": 3
+            },
+            {
+              "itemId": "mat_marrow_xiandi",
+              "count": 1
+            }
+          ],
+          "retreatedSafely": false,
+          "durationSec": 600
+        },
+        "stateDiff": {
+          "copper": {
+            "before": 128446793483,
+            "after": 128462793483
+          },
+          "xp": {
+            "before": 1309269428736,
+            "after": 8372785258496
+          },
+          "cultivationXp": {
+            "before": 200479990000000000000,
+            "after": 1.20047999e+21
+          },
+          "defended": {
+            "before": 1,
+            "after": 2
+          },
+          "dao": {
+            "before": 4,
+            "after": 5
+          },
+          "activity": {
+            "before": "combat",
+            "after": "idle"
+          },
+          "defeatedBossKill": {
+            "before": {},
+            "after": {
+              "v12_boss_soul_river_emperor": 1
+            }
+          },
+          "inventory": {
+            "before": {
+              "eq_bamboo_sword": 1,
+              "eq_cloth_robe": 1,
+              "food_roast_meat": 6,
+              "potion_minor_heal": 3,
+              "pill_v11_clear_source_dew": 23,
+              "mat_v11_origin_rune_plate": 61,
+              "mat_v11_seal_core_shard": 31,
+              "mat_v11_pure_jade_ash": 69,
+              "mat_v11_sky_gold_grain": 53,
+              "mat_v11_weird_mist_crystal": 64,
+              "item_xi_ch1_ember_rubbing": 1,
+              "relic_xi_dv01_ash_patrol_lamp": 1,
+              "herb_v11_clear_dew_leaf": 17,
+              "relic_xi_dv02_crimson_tide_pearl": 1,
+              "relic_xi_dv03_rune_shard": 1,
+              "item_xi_ch1_lost_city_coords": 1,
+              "relic_xi_dv05_artisan_seal": 1,
+              "relic_xi_dv06_stele_shadow_album": 1,
+              "relic_xi_dv18_ancient_voyage_box": 1,
+              "relic_xi_dv09_five_altar_key": 1,
+              "relic_xi_dv10_broken_heaven_record": 1,
+              "relic_xi_dv13_silence_echo_core": 1,
+              "relic_xi_dv14_beyond_astrolabe": 1,
+              "relic_xi_dv15_endless_ferry_lamp": 1,
+              "relic_xi_dv23_three_emperors_obs_box": 1,
+              "relic_xi_dv16_source_echo_instrument": 1,
+              "eq_v11_seal_origin_sword": 1,
+              "mat_v12_soul_sand": 11,
+              "pill_v12_clear_origin_elixir": 1
+            },
+            "after": {
+              "eq_bamboo_sword": 1,
+              "eq_cloth_robe": 1,
+              "food_roast_meat": 6,
+              "potion_minor_heal": 3,
+              "pill_v11_clear_source_dew": 23,
+              "mat_v11_origin_rune_plate": 61,
+              "mat_v11_seal_core_shard": 31,
+              "mat_v11_pure_jade_ash": 69,
+              "mat_v11_sky_gold_grain": 53,
+              "mat_v11_weird_mist_crystal": 64,
+              "item_xi_ch1_ember_rubbing": 1,
+              "relic_xi_dv01_ash_patrol_lamp": 1,
+              "herb_v11_clear_dew_leaf": 17,
+              "relic_xi_dv02_crimson_tide_pearl": 1,
+              "relic_xi_dv03_rune_shard": 1,
+              "item_xi_ch1_lost_city_coords": 1,
+              "relic_xi_dv05_artisan_seal": 1,
+              "relic_xi_dv06_stele_shadow_album": 1,
+              "relic_xi_dv18_ancient_voyage_box": 1,
+              "relic_xi_dv09_five_altar_key": 1,
+              "relic_xi_dv10_broken_heaven_record": 1,
+              "relic_xi_dv13_silence_echo_core": 1,
+              "relic_xi_dv14_beyond_astrolabe": 1,
+              "relic_xi_dv15_endless_ferry_lamp": 1,
+              "relic_xi_dv23_three_emperors_obs_box": 1,
+              "relic_xi_dv16_source_echo_instrument": 1,
+              "eq_v11_seal_origin_sword": 1,
+              "mat_v12_soul_sand": 11,
+              "pill_v12_clear_origin_elixir": 1,
+              "mat_v12_primordial_l1_fragment": 3,
+              "mat_marrow_xiandi": 1
+            }
+          },
+          "newPlotFlags": [
+            "flag_v12_ch1_boss_defeated"
+          ]
+        },
+        "afterSettlementSnapshot": {
+          "defeatedBoss": {
+            "v12_boss_soul_river_emperor": 1
+          },
+          "quests": {
+            "q_v12_ch1_01_wan_hun_ferry": {
+              "status": "claimed",
+              "progress": [
+                1,
+                2
+              ]
+            },
+            "q_v12_ch2_01_burial_waste": {
+              "status": "active",
+              "progress": [
+                0,
+                0
+              ]
+            },
+            "q_v12_ch3_01_east_pole": {
+              "status": "active",
+              "progress": [
+                0,
+                0
+              ]
+            },
+            "q_v12_ch1_02_jiu_qu_river": {
+              "status": "claimed",
+              "progress": [
+                1,
+                1,
+                1
+              ]
+            },
+            "q_v12_ch1_03_counterflow_abyss": {
+              "status": "active",
+              "progress": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          "dao": 5,
+          "activity": "idle"
+        },
+        "postKillQuestClaim": {
+          "questId": "q_v12_ch1_03_counterflow_abyss",
+          "statusBeforeClaim": {
+            "status": "completed",
+            "progress": [
+              1,
+              1,
+              1
+            ]
+          },
+          "claimOk": true,
+          "claimMessage": null,
+          "afterClaim": {
+            "channelFlags": [
+              "flag_v12_ch1_boss_defeated",
+              "flag_v12_ch1_channel_complete"
+            ],
+            "authority": "P1"
+          }
+        },
+        "finalState": {
+          "authority": "P1",
+          "channelFlags": [
+            "flag_v12_ch1_boss_defeated",
+            "flag_v12_ch1_channel_complete"
+          ],
+          "questStatus": "claimed"
+        }
+      },
+      "isolatedSlowSample": {
+        "removedSlots": [
+          "gloves",
+          "eyewear",
+          "belt",
+          "helmet",
+          "ring2",
+          "ring5",
+          "ring6",
+          "bottom",
+          "cloak"
+        ],
+        "atk": 1.1068022698663788e+23,
+        "def": 2.3255280326858874e+23,
+        "maxHp": 3.5407164620302665e+24,
+        "simWon": true,
+        "simElapsedSec": 16.5
+      },
+      "insufficientDuration": {
+        "seconds": 10,
+        "minCredibleWindowSec": 10,
+        "report": {
+          "activitySummary": "自动挂机讨伐：魂河守御仙帝",
+          "kills": 0,
+          "retreatedSafely": true,
+          "retreatMapName": "青溪新手村",
+          "durationSec": 10
+        },
+        "stateDiff": {
+          "activity": {
+            "before": "combat",
+            "after": "idle"
+          },
+          "map": {
+            "before": "xii_m03_counterflow_abyss",
+            "after": "novice_village"
+          },
+          "currentHp": {
+            "before": 3.5407164620302665e+24,
+            "after": 1.4162865848121067e+24
+          }
+        },
+        "defeatedAfter": {}
+      },
+      "midCombatExitResume": {
+        "midCombat": {
+          "activity": "combat",
+          "monsterHp": 5.666040678337067e+24,
+          "currentHp": 3.468960824956616e+24
+        },
+        "report": {
+          "activitySummary": "离线多阶段首领讨伐胜利：魂河守御仙帝（历经 3 阶段）",
+          "kills": 1,
+          "retreatedSafely": false
+        },
+        "stateDiff": {
+          "copper": {
+            "before": 128446793483,
+            "after": 128462793483
+          },
+          "xp": {
+            "before": 1309269428736,
+            "after": 8372785258496
+          },
+          "cultivationXp": {
+            "before": 200479990000000000000,
+            "after": 1.20047999e+21
+          },
+          "defended": {
+            "before": 1,
+            "after": 2
+          },
+          "dao": {
+            "before": 4,
+            "after": 5
+          },
+          "activity": {
+            "before": "combat",
+            "after": "idle"
+          },
+          "currentHp": {
+            "before": 3.468960824956616e+24,
+            "after": 3.5407164620302665e+24
+          },
+          "defeatedBossKill": {
+            "before": {},
+            "after": {
+              "v12_boss_soul_river_emperor": 1
+            }
+          },
+          "inventory": {
+            "before": {
+              "eq_bamboo_sword": 1,
+              "eq_cloth_robe": 1,
+              "food_roast_meat": 6,
+              "potion_minor_heal": 3,
+              "pill_v11_clear_source_dew": 23,
+              "mat_v11_origin_rune_plate": 61,
+              "mat_v11_seal_core_shard": 31,
+              "mat_v11_pure_jade_ash": 69,
+              "mat_v11_sky_gold_grain": 53,
+              "mat_v11_weird_mist_crystal": 64,
+              "item_xi_ch1_ember_rubbing": 1,
+              "relic_xi_dv01_ash_patrol_lamp": 1,
+              "herb_v11_clear_dew_leaf": 17,
+              "relic_xi_dv02_crimson_tide_pearl": 1,
+              "relic_xi_dv03_rune_shard": 1,
+              "item_xi_ch1_lost_city_coords": 1,
+              "relic_xi_dv05_artisan_seal": 1,
+              "relic_xi_dv06_stele_shadow_album": 1,
+              "relic_xi_dv18_ancient_voyage_box": 1,
+              "relic_xi_dv09_five_altar_key": 1,
+              "relic_xi_dv10_broken_heaven_record": 1,
+              "relic_xi_dv13_silence_echo_core": 1,
+              "relic_xi_dv14_beyond_astrolabe": 1,
+              "relic_xi_dv15_endless_ferry_lamp": 1,
+              "relic_xi_dv23_three_emperors_obs_box": 1,
+              "relic_xi_dv16_source_echo_instrument": 1,
+              "eq_v11_seal_origin_sword": 1,
+              "mat_v12_soul_sand": 11,
+              "pill_v12_clear_origin_elixir": 1
+            },
+            "after": {
+              "eq_bamboo_sword": 1,
+              "eq_cloth_robe": 1,
+              "food_roast_meat": 6,
+              "potion_minor_heal": 3,
+              "pill_v11_clear_source_dew": 23,
+              "mat_v11_origin_rune_plate": 61,
+              "mat_v11_seal_core_shard": 31,
+              "mat_v11_pure_jade_ash": 69,
+              "mat_v11_sky_gold_grain": 53,
+              "mat_v11_weird_mist_crystal": 64,
+              "item_xi_ch1_ember_rubbing": 1,
+              "relic_xi_dv01_ash_patrol_lamp": 1,
+              "herb_v11_clear_dew_leaf": 17,
+              "relic_xi_dv02_crimson_tide_pearl": 1,
+              "relic_xi_dv03_rune_shard": 1,
+              "item_xi_ch1_lost_city_coords": 1,
+              "relic_xi_dv05_artisan_seal": 1,
+              "relic_xi_dv06_stele_shadow_album": 1,
+              "relic_xi_dv18_ancient_voyage_box": 1,
+              "relic_xi_dv09_five_altar_key": 1,
+              "relic_xi_dv10_broken_heaven_record": 1,
+              "relic_xi_dv13_silence_echo_core": 1,
+              "relic_xi_dv14_beyond_astrolabe": 1,
+              "relic_xi_dv15_endless_ferry_lamp": 1,
+              "relic_xi_dv23_three_emperors_obs_box": 1,
+              "relic_xi_dv16_source_echo_instrument": 1,
+              "eq_v11_seal_origin_sword": 1,
+              "mat_v12_soul_sand": 11,
+              "pill_v12_clear_origin_elixir": 1,
+              "mat_v12_primordial_l1_fragment": 3,
+              "mat_marrow_xiandi": 1
+            }
+          },
+          "newPlotFlags": [
+            "flag_v12_ch1_boss_defeated"
+          ]
+        }
+      },
+      "repeatSettlement": {
+        "report": {
+          "activitySummary": "闲暇调息（基础修为增长）",
+          "kills": 0,
+          "copperGained": 0
+        },
+        "stateDiff": {
+          "cultivationXp": {
+            "before": 1.20047999e+21,
+            "after": 1.2030422895474925e+21
+          },
+          "currentHp": {
+            "before": 1.0910299674269488e+25,
+            "after": 1.1336969343024982e+25
+          }
+        }
+      },
+      "repeatedImportAndSettlement": {
+        "importedOk": true,
+        "report": {
+          "activitySummary": "闲暇调息（基础修为增长）",
+          "kills": 0,
+          "copperGained": 0
+        },
+        "stateDiff": {
+          "cultivationXp": {
+            "before": 1.20047999e+21,
+            "after": 1.2030422895474925e+21
+          },
+          "currentHp": {
+            "before": 1.0910299674269488e+25,
+            "after": 1.1336969343024982e+25
+          }
+        },
+        "defeatedRecordCount": 1
+      },
+      "offlineLossWeakSample": {
+        "report": {
+          "activitySummary": "自动挂机讨伐：魂河守御仙帝",
+          "kills": 0,
+          "retreatedSafely": true,
+          "retreatReason": "离线挑战多阶段首领【魂河守御仙帝】未能击破防线，已自动安全撤回【青溪新手村】休整。",
+          "retreatMapName": "青溪新手村"
+        },
+        "stateDiff": {
+          "activity": {
+            "before": "combat",
+            "after": "idle"
+          },
+          "map": {
+            "before": "xii_m03_counterflow_abyss",
+            "after": "novice_village"
+          },
+          "currentHp": {
+            "before": 4.080677083372357e+23,
+            "after": 1.6322708333489427e+23
+          },
+          "inventory": {
+            "before": {
+              "eq_bamboo_sword": 1,
+              "eq_cloth_robe": 1,
+              "food_roast_meat": 6,
+              "potion_minor_heal": 3,
+              "pill_v11_clear_source_dew": 23,
+              "mat_v11_origin_rune_plate": 61,
+              "mat_v11_seal_core_shard": 31,
+              "mat_v11_pure_jade_ash": 69,
+              "mat_v11_sky_gold_grain": 53,
+              "mat_v11_weird_mist_crystal": 64,
+              "item_xi_ch1_ember_rubbing": 1,
+              "relic_xi_dv01_ash_patrol_lamp": 1,
+              "herb_v11_clear_dew_leaf": 17,
+              "relic_xi_dv02_crimson_tide_pearl": 1,
+              "relic_xi_dv03_rune_shard": 1,
+              "item_xi_ch1_lost_city_coords": 1,
+              "relic_xi_dv05_artisan_seal": 1,
+              "relic_xi_dv06_stele_shadow_album": 1,
+              "relic_xi_dv18_ancient_voyage_box": 1,
+              "relic_xi_dv09_five_altar_key": 1,
+              "relic_xi_dv10_broken_heaven_record": 1,
+              "relic_xi_dv13_silence_echo_core": 1,
+              "relic_xi_dv14_beyond_astrolabe": 1,
+              "relic_xi_dv15_endless_ferry_lamp": 1,
+              "relic_xi_dv23_three_emperors_obs_box": 1,
+              "relic_xi_dv16_source_echo_instrument": 1,
+              "eq_v11_seal_origin_sword": 1,
+              "mat_v12_soul_sand": 11,
+              "pill_v12_clear_origin_elixir": 1
+            },
+            "after": {
+              "eq_bamboo_sword": 1,
+              "eq_cloth_robe": 1,
+              "food_roast_meat": 6,
+              "potion_minor_heal": 3,
+              "pill_v11_clear_source_dew": 22,
+              "mat_v11_origin_rune_plate": 61,
+              "mat_v11_seal_core_shard": 31,
+              "mat_v11_pure_jade_ash": 69,
+              "mat_v11_sky_gold_grain": 53,
+              "mat_v11_weird_mist_crystal": 64,
+              "item_xi_ch1_ember_rubbing": 1,
+              "relic_xi_dv01_ash_patrol_lamp": 1,
+              "herb_v11_clear_dew_leaf": 17,
+              "relic_xi_dv02_crimson_tide_pearl": 1,
+              "relic_xi_dv03_rune_shard": 1,
+              "item_xi_ch1_lost_city_coords": 1,
+              "relic_xi_dv05_artisan_seal": 1,
+              "relic_xi_dv06_stele_shadow_album": 1,
+              "relic_xi_dv18_ancient_voyage_box": 1,
+              "relic_xi_dv09_five_altar_key": 1,
+              "relic_xi_dv10_broken_heaven_record": 1,
+              "relic_xi_dv13_silence_echo_core": 1,
+              "relic_xi_dv14_beyond_astrolabe": 1,
+              "relic_xi_dv15_endless_ferry_lamp": 1,
+              "relic_xi_dv23_three_emperors_obs_box": 1,
+              "relic_xi_dv16_source_echo_instrument": 1,
+              "eq_v11_seal_origin_sword": 1,
+              "mat_v12_soul_sand": 11,
+              "pill_v12_clear_origin_elixir": 1
+            }
+          }
+        },
+        "defeatedAfter": {}
+      },
+      "onlineOnlyTargetRule": {
+        "isV12OnlineOnlyEndgameTarget": false,
+        "verdict": "three channel guardians are NOT online-only (offline settlement allowed)"
+      }
+    },
+    "tomb_coffin_emperor": {
+      "boss": {
+        "id": "v12_boss_tomb_coffin_emperor",
+        "name": "葬坑守棺仙帝",
+        "mapId": "xii_m06_black_coffin_sacrifice_cavern",
+        "level": 320,
+        "hp": 1.3e+25
+      },
+      "panelAtStart": {
+        "atk": 6.969411964905658e+23,
+        "def": 6.547323803336167e+23,
+        "maxHp": 1.053833249814363e+25
+      },
+      "onlineKill": {
+        "won": true,
+        "seconds": 1.8,
+        "phases": [
+          1,
+          2,
+          3
+        ],
+        "snapshot": {
+          "copper": 128467994918,
+          "xp": 4187944173568,
+          "cultivationXp": 1.88047999e+21,
+          "defended": 2,
+          "defeatedBossKill": {
+            "v12_boss_tomb_coffin_emperor": 1
+          },
+          "plotFlags": [
+            "flag_v12_ch2_boss_defeated"
+          ],
+          "dao": 4,
+          "research": {
+            "consciousnessPct": 0,
+            "primordialPct": 5,
+            "revivalPct": 5
+          },
+          "quests": {
+            "q_v12_ch1_01_wan_hun_ferry": {
+              "status": "active",
+              "progress": [
+                0,
+                0
+              ]
+            },
+            "q_v12_ch2_01_burial_waste": {
+              "status": "claimed",
+              "progress": [
+                1,
+                2
+              ]
+            },
+            "q_v12_ch3_01_east_pole": {
+              "status": "active",
+              "progress": [
+                0,
+                0
+              ]
+            },
+            "q_v12_ch2_02_emperor_mausoleum": {
+              "status": "claimed",
+              "progress": [
+                1,
+                1,
+                1
+              ]
+            },
+            "q_v12_ch2_03_coffin_cavern": {
+              "status": "completed",
+              "progress": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          "activity": "idle",
+          "map": "xii_m06_black_coffin_sacrifice_cavern",
+          "currentHp": 1.0811048736514841e+25,
+          "inventory": {
+            "eq_bamboo_sword": 1,
+            "eq_cloth_robe": 1,
+            "food_roast_meat": 6,
+            "potion_minor_heal": 3,
+            "pill_v11_clear_source_dew": 23,
+            "mat_v11_origin_rune_plate": 61,
+            "mat_v11_seal_core_shard": 31,
+            "mat_v11_pure_jade_ash": 69,
+            "mat_v11_sky_gold_grain": 53,
+            "mat_v11_weird_mist_crystal": 64,
+            "item_xi_ch1_ember_rubbing": 1,
+            "relic_xi_dv01_ash_patrol_lamp": 1,
+            "herb_v11_clear_dew_leaf": 17,
+            "relic_xi_dv02_crimson_tide_pearl": 1,
+            "relic_xi_dv03_rune_shard": 1,
+            "item_xi_ch1_lost_city_coords": 1,
+            "relic_xi_dv05_artisan_seal": 1,
+            "relic_xi_dv06_stele_shadow_album": 1,
+            "relic_xi_dv18_ancient_voyage_box": 1,
+            "relic_xi_dv09_five_altar_key": 1,
+            "relic_xi_dv10_broken_heaven_record": 1,
+            "relic_xi_dv13_silence_echo_core": 1,
+            "relic_xi_dv14_beyond_astrolabe": 1,
+            "relic_xi_dv15_endless_ferry_lamp": 1,
+            "relic_xi_dv23_three_emperors_obs_box": 1,
+            "relic_xi_dv16_source_echo_instrument": 1,
+            "eq_v11_seal_origin_sword": 1,
+            "mat_v12_burial_iron": 16,
+            "pill_v12_clear_origin_elixir": 1,
+            "mat_marrow_xiandi": 1
+          },
+          "relics": 0,
+          "authority": "P0"
+        }
+      },
+      "offlineSimulation": {
+        "won": true,
+        "elapsedSec": 1.8,
+        "phasesTriggered": 3,
+        "healingItemsConsumed": 0,
+        "totals": {
+          "hpDamage": 1.5366000000000001e+25,
+          "shieldDamage": 0,
+          "periodicHeal": 0,
+          "revivalHeal": 2.3659999999999996e+24,
+          "revivals": 1
+        },
+        "killDelta": 0,
+        "stateDiffAfterSimulation": {
+          "currentHp": {
+            "before": 1.053833249814363e+25,
+            "after": 1.0450642047306115e+25
+          }
+        },
+        "note": "simulateOfflineMultiPhaseBossEncounter is combat-only (pure layer); it does not write boss defeat records, quest progress, copper, drops or dao trace. For periodic bosses it delegates to simulatePeriodicEncounter(..., \"offline\") with deferred loot."
+      },
+      "realOfflineSettlement": {
+        "report": {
+          "activitySummary": "离线多阶段首领讨伐胜利：葬坑守棺仙帝（历经 3 阶段）",
+          "kills": 1,
+          "copperGained": 23000000,
+          "itemsGained": [
+            {
+              "itemId": "mat_v12_burial_iron",
+              "count": 5
+            },
+            {
+              "itemId": "mat_marrow_xiandi",
+              "count": 1
+            }
+          ],
+          "retreatedSafely": false,
+          "durationSec": 600
+        },
+        "stateDiff": {
+          "copper": {
+            "before": 128449078674,
+            "after": 128472078674
+          },
+          "xp": {
+            "before": 1742839222272,
+            "after": 4187944173568
+          },
+          "cultivationXp": {
+            "before": 280479990000000000000,
+            "after": 1.88047999e+21
+          },
+          "defended": {
+            "before": 1,
+            "after": 2
+          },
+          "dao": {
+            "before": 3,
+            "after": 4
+          },
+          "activity": {
+            "before": "combat",
+            "after": "idle"
+          },
+          "defeatedBossKill": {
+            "before": {},
+            "after": {
+              "v12_boss_tomb_coffin_emperor": 1
+            }
+          },
+          "quests": {
+            "before": {
+              "q_v12_ch1_01_wan_hun_ferry": {
+                "status": "active",
+                "progress": [
+                  0,
+                  0
+                ]
+              },
+              "q_v12_ch2_01_burial_waste": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  2
+                ]
+              },
+              "q_v12_ch3_01_east_pole": {
+                "status": "active",
+                "progress": [
+                  0,
+                  0
+                ]
+              },
+              "q_v12_ch2_02_emperor_mausoleum": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "q_v12_ch2_03_coffin_cavern": {
+                "status": "active",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            "after": {
+              "q_v12_ch1_01_wan_hun_ferry": {
+                "status": "active",
+                "progress": [
+                  0,
+                  0
+                ]
+              },
+              "q_v12_ch2_01_burial_waste": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  2
+                ]
+              },
+              "q_v12_ch3_01_east_pole": {
+                "status": "active",
+                "progress": [
+                  0,
+                  0
+                ]
+              },
+              "q_v12_ch2_02_emperor_mausoleum": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "q_v12_ch2_03_coffin_cavern": {
+                "status": "completed",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          "inventory": {
+            "before": {
+              "eq_bamboo_sword": 1,
+              "eq_cloth_robe": 1,
+              "food_roast_meat": 6,
+              "potion_minor_heal": 3,
+              "pill_v11_clear_source_dew": 23,
+              "mat_v11_origin_rune_plate": 61,
+              "mat_v11_seal_core_shard": 31,
+              "mat_v11_pure_jade_ash": 69,
+              "mat_v11_sky_gold_grain": 53,
+              "mat_v11_weird_mist_crystal": 64,
+              "item_xi_ch1_ember_rubbing": 1,
+              "relic_xi_dv01_ash_patrol_lamp": 1,
+              "herb_v11_clear_dew_leaf": 17,
+              "relic_xi_dv02_crimson_tide_pearl": 1,
+              "relic_xi_dv03_rune_shard": 1,
+              "item_xi_ch1_lost_city_coords": 1,
+              "relic_xi_dv05_artisan_seal": 1,
+              "relic_xi_dv06_stele_shadow_album": 1,
+              "relic_xi_dv18_ancient_voyage_box": 1,
+              "relic_xi_dv09_five_altar_key": 1,
+              "relic_xi_dv10_broken_heaven_record": 1,
+              "relic_xi_dv13_silence_echo_core": 1,
+              "relic_xi_dv14_beyond_astrolabe": 1,
+              "relic_xi_dv15_endless_ferry_lamp": 1,
+              "relic_xi_dv23_three_emperors_obs_box": 1,
+              "relic_xi_dv16_source_echo_instrument": 1,
+              "eq_v11_seal_origin_sword": 1,
+              "mat_v12_burial_iron": 11,
+              "pill_v12_clear_origin_elixir": 1
+            },
+            "after": {
+              "eq_bamboo_sword": 1,
+              "eq_cloth_robe": 1,
+              "food_roast_meat": 6,
+              "potion_minor_heal": 3,
+              "pill_v11_clear_source_dew": 23,
+              "mat_v11_origin_rune_plate": 61,
+              "mat_v11_seal_core_shard": 31,
+              "mat_v11_pure_jade_ash": 69,
+              "mat_v11_sky_gold_grain": 53,
+              "mat_v11_weird_mist_crystal": 64,
+              "item_xi_ch1_ember_rubbing": 1,
+              "relic_xi_dv01_ash_patrol_lamp": 1,
+              "herb_v11_clear_dew_leaf": 17,
+              "relic_xi_dv02_crimson_tide_pearl": 1,
+              "relic_xi_dv03_rune_shard": 1,
+              "item_xi_ch1_lost_city_coords": 1,
+              "relic_xi_dv05_artisan_seal": 1,
+              "relic_xi_dv06_stele_shadow_album": 1,
+              "relic_xi_dv18_ancient_voyage_box": 1,
+              "relic_xi_dv09_five_altar_key": 1,
+              "relic_xi_dv10_broken_heaven_record": 1,
+              "relic_xi_dv13_silence_echo_core": 1,
+              "relic_xi_dv14_beyond_astrolabe": 1,
+              "relic_xi_dv15_endless_ferry_lamp": 1,
+              "relic_xi_dv23_three_emperors_obs_box": 1,
+              "relic_xi_dv16_source_echo_instrument": 1,
+              "eq_v11_seal_origin_sword": 1,
+              "mat_v12_burial_iron": 16,
+              "pill_v12_clear_origin_elixir": 1,
+              "mat_marrow_xiandi": 1
+            }
+          },
+          "newPlotFlags": [
+            "flag_v12_ch2_boss_defeated"
+          ]
+        },
+        "afterSettlementSnapshot": {
+          "defeatedBoss": {
+            "v12_boss_tomb_coffin_emperor": 1
+          },
+          "quests": {
+            "q_v12_ch1_01_wan_hun_ferry": {
+              "status": "active",
+              "progress": [
+                0,
+                0
+              ]
+            },
+            "q_v12_ch2_01_burial_waste": {
+              "status": "claimed",
+              "progress": [
+                1,
+                2
+              ]
+            },
+            "q_v12_ch3_01_east_pole": {
+              "status": "active",
+              "progress": [
+                0,
+                0
+              ]
+            },
+            "q_v12_ch2_02_emperor_mausoleum": {
+              "status": "claimed",
+              "progress": [
+                1,
+                1,
+                1
+              ]
+            },
+            "q_v12_ch2_03_coffin_cavern": {
+              "status": "completed",
+              "progress": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          "dao": 4,
+          "activity": "idle"
+        },
+        "postKillQuestClaim": {
+          "questId": "q_v12_ch2_03_coffin_cavern",
+          "statusBeforeClaim": {
+            "status": "completed",
+            "progress": [
+              1,
+              1,
+              1
+            ]
+          },
+          "claimOk": true,
+          "claimMessage": null,
+          "afterClaim": {
+            "channelFlags": [
+              "flag_v12_ch2_boss_defeated",
+              "flag_v12_ch2_channel_complete"
+            ],
+            "authority": "P1"
+          }
+        },
+        "finalState": {
+          "authority": "P1",
+          "channelFlags": [
+            "flag_v12_ch2_boss_defeated",
+            "flag_v12_ch2_channel_complete"
+          ],
+          "questStatus": "claimed"
+        }
+      },
+      "isolatedSlowSample": {
+        "removedSlots": [],
+        "atk": 1.5788639520144688e+23,
+        "def": 4.1454176764785555e+23,
+        "maxHp": 5.70213586090782e+24,
+        "simWon": true,
+        "simElapsedSec": 15.8
+      },
+      "insufficientDuration": {
+        "seconds": 10,
+        "minCredibleWindowSec": 10,
+        "report": {
+          "activitySummary": "自动挂机讨伐：葬坑守棺仙帝",
+          "kills": 0,
+          "retreatedSafely": true,
+          "retreatMapName": "青溪新手村",
+          "durationSec": 10
+        },
+        "stateDiff": {
+          "activity": {
+            "before": "combat",
+            "after": "idle"
+          },
+          "map": {
+            "before": "xii_m06_black_coffin_sacrifice_cavern",
+            "after": "novice_village"
+          },
+          "currentHp": {
+            "before": 5.70213586090782e+24,
+            "after": 2.2808543443631282e+24
+          }
+        },
+        "defeatedAfter": {}
+      },
+      "midCombatExitResume": {
+        "midCombat": {
+          "activity": "combat",
+          "monsterHp": 1.186058879210061e+25,
+          "currentHp": 5.565944189402559e+24
+        },
+        "report": {
+          "activitySummary": "离线多阶段首领讨伐胜利：葬坑守棺仙帝（历经 3 阶段）",
+          "kills": 1,
+          "retreatedSafely": false
+        },
+        "stateDiff": {
+          "copper": {
+            "before": 128449078674,
+            "after": 128472078674
+          },
+          "xp": {
+            "before": 1742839222272,
+            "after": 4187944173568
+          },
+          "cultivationXp": {
+            "before": 280479990000000000000,
+            "after": 1.88047999e+21
+          },
+          "defended": {
+            "before": 1,
+            "after": 2
+          },
+          "dao": {
+            "before": 3,
+            "after": 4
+          },
+          "activity": {
+            "before": "combat",
+            "after": "idle"
+          },
+          "currentHp": {
+            "before": 5.565944189402559e+24,
+            "after": 5.70213586090782e+24
+          },
+          "defeatedBossKill": {
+            "before": {},
+            "after": {
+              "v12_boss_tomb_coffin_emperor": 1
+            }
+          },
+          "quests": {
+            "before": {
+              "q_v12_ch1_01_wan_hun_ferry": {
+                "status": "active",
+                "progress": [
+                  0,
+                  0
+                ]
+              },
+              "q_v12_ch2_01_burial_waste": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  2
+                ]
+              },
+              "q_v12_ch3_01_east_pole": {
+                "status": "active",
+                "progress": [
+                  0,
+                  0
+                ]
+              },
+              "q_v12_ch2_02_emperor_mausoleum": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "q_v12_ch2_03_coffin_cavern": {
+                "status": "active",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            "after": {
+              "q_v12_ch1_01_wan_hun_ferry": {
+                "status": "active",
+                "progress": [
+                  0,
+                  0
+                ]
+              },
+              "q_v12_ch2_01_burial_waste": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  2
+                ]
+              },
+              "q_v12_ch3_01_east_pole": {
+                "status": "active",
+                "progress": [
+                  0,
+                  0
+                ]
+              },
+              "q_v12_ch2_02_emperor_mausoleum": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "q_v12_ch2_03_coffin_cavern": {
+                "status": "completed",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          "inventory": {
+            "before": {
+              "eq_bamboo_sword": 1,
+              "eq_cloth_robe": 1,
+              "food_roast_meat": 6,
+              "potion_minor_heal": 3,
+              "pill_v11_clear_source_dew": 23,
+              "mat_v11_origin_rune_plate": 61,
+              "mat_v11_seal_core_shard": 31,
+              "mat_v11_pure_jade_ash": 69,
+              "mat_v11_sky_gold_grain": 53,
+              "mat_v11_weird_mist_crystal": 64,
+              "item_xi_ch1_ember_rubbing": 1,
+              "relic_xi_dv01_ash_patrol_lamp": 1,
+              "herb_v11_clear_dew_leaf": 17,
+              "relic_xi_dv02_crimson_tide_pearl": 1,
+              "relic_xi_dv03_rune_shard": 1,
+              "item_xi_ch1_lost_city_coords": 1,
+              "relic_xi_dv05_artisan_seal": 1,
+              "relic_xi_dv06_stele_shadow_album": 1,
+              "relic_xi_dv18_ancient_voyage_box": 1,
+              "relic_xi_dv09_five_altar_key": 1,
+              "relic_xi_dv10_broken_heaven_record": 1,
+              "relic_xi_dv13_silence_echo_core": 1,
+              "relic_xi_dv14_beyond_astrolabe": 1,
+              "relic_xi_dv15_endless_ferry_lamp": 1,
+              "relic_xi_dv23_three_emperors_obs_box": 1,
+              "relic_xi_dv16_source_echo_instrument": 1,
+              "eq_v11_seal_origin_sword": 1,
+              "mat_v12_burial_iron": 11,
+              "pill_v12_clear_origin_elixir": 1
+            },
+            "after": {
+              "eq_bamboo_sword": 1,
+              "eq_cloth_robe": 1,
+              "food_roast_meat": 6,
+              "potion_minor_heal": 3,
+              "pill_v11_clear_source_dew": 23,
+              "mat_v11_origin_rune_plate": 61,
+              "mat_v11_seal_core_shard": 31,
+              "mat_v11_pure_jade_ash": 69,
+              "mat_v11_sky_gold_grain": 53,
+              "mat_v11_weird_mist_crystal": 64,
+              "item_xi_ch1_ember_rubbing": 1,
+              "relic_xi_dv01_ash_patrol_lamp": 1,
+              "herb_v11_clear_dew_leaf": 17,
+              "relic_xi_dv02_crimson_tide_pearl": 1,
+              "relic_xi_dv03_rune_shard": 1,
+              "item_xi_ch1_lost_city_coords": 1,
+              "relic_xi_dv05_artisan_seal": 1,
+              "relic_xi_dv06_stele_shadow_album": 1,
+              "relic_xi_dv18_ancient_voyage_box": 1,
+              "relic_xi_dv09_five_altar_key": 1,
+              "relic_xi_dv10_broken_heaven_record": 1,
+              "relic_xi_dv13_silence_echo_core": 1,
+              "relic_xi_dv14_beyond_astrolabe": 1,
+              "relic_xi_dv15_endless_ferry_lamp": 1,
+              "relic_xi_dv23_three_emperors_obs_box": 1,
+              "relic_xi_dv16_source_echo_instrument": 1,
+              "eq_v11_seal_origin_sword": 1,
+              "mat_v12_burial_iron": 16,
+              "pill_v12_clear_origin_elixir": 3,
+              "mat_marrow_xiandi": 1
+            }
+          },
+          "newPlotFlags": [
+            "flag_v12_ch2_boss_defeated"
+          ]
+        }
+      },
+      "repeatSettlement": {
+        "report": {
+          "activitySummary": "闲暇调息（基础修为增长）",
+          "kills": 0,
+          "copperGained": 0
+        },
+        "stateDiff": {
+          "cultivationXp": {
+            "before": 1.88047999e+21,
+            "after": 1.8808940990177765e+21
+          },
+          "currentHp": {
+            "before": 1.053833249814363e+25,
+            "after": 1.124592923051099e+25
+          }
+        }
+      },
+      "repeatedImportAndSettlement": {
+        "importedOk": true,
+        "report": {
+          "activitySummary": "闲暇调息（基础修为增长）",
+          "kills": 0,
+          "copperGained": 0
+        },
+        "stateDiff": {
+          "cultivationXp": {
+            "before": 1.88047999e+21,
+            "after": 1.8808940990177765e+21
+          },
+          "currentHp": {
+            "before": 1.053833249814363e+25,
+            "after": 1.124592923051099e+25
+          }
+        },
+        "defeatedRecordCount": 1
+      },
+      "offlineLossWeakSample": {
+        "report": {
+          "activitySummary": "自动挂机讨伐：葬坑守棺仙帝",
+          "kills": 0,
+          "retreatedSafely": true,
+          "retreatReason": "离线挑战多阶段首领【葬坑守棺仙帝】未能击破防线，已自动安全撤回【青溪新手村】休整。",
+          "retreatMapName": "青溪新手村"
+        },
+        "stateDiff": {
+          "activity": {
+            "before": "combat",
+            "after": "idle"
+          },
+          "map": {
+            "before": "xii_m06_black_coffin_sacrifice_cavern",
+            "after": "novice_village"
+          },
+          "currentHp": {
+            "before": 3.2523842106047155e+23,
+            "after": 1.3009536842418862e+23
+          }
+        },
+        "defeatedAfter": {}
+      },
+      "onlineOnlyTargetRule": {
+        "isV12OnlineOnlyEndgameTarget": false,
+        "verdict": "three channel guardians are NOT online-only (offline settlement allowed)"
+      }
+    },
+    "four_poles_emperor": {
+      "boss": {
+        "id": "v12_boss_four_poles_emperor",
+        "name": "四极镇狱仙帝",
+        "mapId": "xii_m09_prison_pillar_abyss",
+        "level": 325,
+        "hp": 2.8e+25
+      },
+      "panelAtStart": {
+        "atk": 3.5424302027378307e+24,
+        "def": 1.229924759668804e+24,
+        "maxHp": 1.955955687031898e+25
+      },
+      "onlineKill": {
+        "won": true,
+        "seconds": 1.1,
+        "phases": [
+          1,
+          2,
+          3
+        ],
+        "snapshot": {
+          "copper": 128617719359,
+          "xp": 15788812959744,
+          "cultivationXp": 6.34046999e+21,
+          "defended": 4,
+          "defeatedBossKill": {
+            "v12_boss_soul_river_emperor": 1,
+            "v12_boss_tomb_coffin_emperor": 1,
+            "v12_boss_four_poles_emperor": 1
+          },
+          "plotFlags": [
+            "flag_v12_ch1_boss_defeated",
+            "flag_v12_ch1_channel_complete",
+            "flag_v12_ch2_boss_defeated",
+            "flag_v12_ch2_channel_complete",
+            "flag_v12_ch3_boss_defeated"
+          ],
+          "dao": 18,
+          "research": {
+            "consciousnessPct": 0,
+            "primordialPct": 5,
+            "revivalPct": 5
+          },
+          "quests": {
+            "q_v12_ch1_01_wan_hun_ferry": {
+              "status": "claimed",
+              "progress": [
+                1,
+                2
+              ]
+            },
+            "q_v12_ch2_01_burial_waste": {
+              "status": "claimed",
+              "progress": [
+                1,
+                2
+              ]
+            },
+            "q_v12_ch3_01_east_pole": {
+              "status": "claimed",
+              "progress": [
+                1,
+                2
+              ]
+            },
+            "q_v12_ch1_02_jiu_qu_river": {
+              "status": "claimed",
+              "progress": [
+                1,
+                1,
+                1
+              ]
+            },
+            "q_v12_ch1_03_counterflow_abyss": {
+              "status": "claimed",
+              "progress": [
+                1,
+                1,
+                1
+              ]
+            },
+            "q_v12_ch2_02_emperor_mausoleum": {
+              "status": "claimed",
+              "progress": [
+                1,
+                1,
+                1
+              ]
+            },
+            "q_v12_ch2_03_coffin_cavern": {
+              "status": "claimed",
+              "progress": [
+                1,
+                1,
+                1
+              ]
+            },
+            "q_v12_ch3_02_four_poles_plain": {
+              "status": "claimed",
+              "progress": [
+                1,
+                1,
+                1
+              ]
+            },
+            "q_v12_ch3_03_prison_pillar": {
+              "status": "completed",
+              "progress": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          "activity": "idle",
+          "map": "xii_m09_prison_pillar_abyss",
+          "currentHp": 1.9913850197590148e+25,
+          "inventory": {
+            "eq_bamboo_sword": 1,
+            "eq_cloth_robe": 1,
+            "food_roast_meat": 6,
+            "potion_minor_heal": 3,
+            "pill_v11_clear_source_dew": 16,
+            "mat_v11_origin_rune_plate": 61,
+            "mat_v11_seal_core_shard": 31,
+            "mat_v11_pure_jade_ash": 69,
+            "mat_v11_sky_gold_grain": 53,
+            "mat_v11_weird_mist_crystal": 64,
+            "item_xi_ch1_ember_rubbing": 1,
+            "relic_xi_dv01_ash_patrol_lamp": 1,
+            "herb_v11_clear_dew_leaf": 17,
+            "relic_xi_dv02_crimson_tide_pearl": 1,
+            "relic_xi_dv03_rune_shard": 1,
+            "item_xi_ch1_lost_city_coords": 1,
+            "relic_xi_dv05_artisan_seal": 1,
+            "relic_xi_dv06_stele_shadow_album": 1,
+            "relic_xi_dv18_ancient_voyage_box": 1,
+            "relic_xi_dv09_five_altar_key": 1,
+            "relic_xi_dv10_broken_heaven_record": 1,
+            "relic_xi_dv13_silence_echo_core": 1,
+            "relic_xi_dv14_beyond_astrolabe": 1,
+            "relic_xi_dv15_endless_ferry_lamp": 1,
+            "relic_xi_dv23_three_emperors_obs_box": 1,
+            "relic_xi_dv16_source_echo_instrument": 1,
+            "eq_v11_seal_origin_sword": 1,
+            "mat_v12_soul_sand": 40,
+            "pill_v12_clear_origin_elixir": 6,
+            "mat_v12_primordial_l1_fragment": 4,
+            "mat_marrow_xiandi": 3,
+            "eq_xiandi_dawn_halberd": 1,
+            "mat_v12_burial_iron": 16,
+            "mat_v12_star_vein_gold": 18
+          },
+          "relics": 3,
+          "authority": "P1"
+        }
+      },
+      "offlineSimulation": {
+        "won": true,
+        "elapsedSec": 1.1,
+        "phasesTriggered": 3,
+        "healingItemsConsumed": 0,
+        "totals": {
+          "hpDamage": 2.7999999999999997e+25,
+          "shieldDamage": 4.48e+24,
+          "periodicHeal": 0,
+          "revivalHeal": 0,
+          "revivals": 0
+        },
+        "killDelta": 0,
+        "stateDiffAfterSimulation": {
+          "currentHp": {
+            "before": 1.955955687031898e+25,
+            "after": 1.9282974177100386e+25
+          }
+        },
+        "note": "simulateOfflineMultiPhaseBossEncounter is combat-only (pure layer); it does not write boss defeat records, quest progress, copper, drops or dao trace. For periodic bosses it delegates to simulatePeriodicEncounter(..., \"offline\") with deferred loot."
+      },
+      "realOfflineSettlement": {
+        "report": {
+          "activitySummary": "离线多阶段首领讨伐胜利：四极镇狱仙帝（历经 3 阶段）",
+          "kills": 1,
+          "copperGained": 32500000,
+          "itemsGained": [
+            {
+              "itemId": "mat_v12_star_vein_gold",
+              "count": 6
+            },
+            {
+              "itemId": "mat_marrow_xiandi",
+              "count": 1
+            }
+          ],
+          "retreatedSafely": false,
+          "durationSec": 600
+        },
+        "stateDiff": {
+          "copper": {
+            "before": 128581907406,
+            "after": 128614407406
+          },
+          "xp": {
+            "before": 4679508831232,
+            "after": 15788812959744
+          },
+          "cultivationXp": {
+            "before": 3.34046999e+21,
+            "after": 6.34046999e+21
+          },
+          "defended": {
+            "before": 3,
+            "after": 4
+          },
+          "dao": {
+            "before": 17,
+            "after": 18
+          },
+          "activity": {
+            "before": "combat",
+            "after": "idle"
+          },
+          "defeatedBossKill": {
+            "before": {
+              "v12_boss_soul_river_emperor": 1,
+              "v12_boss_tomb_coffin_emperor": 1
+            },
+            "after": {
+              "v12_boss_soul_river_emperor": 1,
+              "v12_boss_tomb_coffin_emperor": 1,
+              "v12_boss_four_poles_emperor": 1
+            }
+          },
+          "quests": {
+            "before": {
+              "q_v12_ch1_01_wan_hun_ferry": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  2
+                ]
+              },
+              "q_v12_ch2_01_burial_waste": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  2
+                ]
+              },
+              "q_v12_ch3_01_east_pole": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  2
+                ]
+              },
+              "q_v12_ch1_02_jiu_qu_river": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "q_v12_ch1_03_counterflow_abyss": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "q_v12_ch2_02_emperor_mausoleum": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "q_v12_ch2_03_coffin_cavern": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "q_v12_ch3_02_four_poles_plain": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "q_v12_ch3_03_prison_pillar": {
+                "status": "active",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            "after": {
+              "q_v12_ch1_01_wan_hun_ferry": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  2
+                ]
+              },
+              "q_v12_ch2_01_burial_waste": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  2
+                ]
+              },
+              "q_v12_ch3_01_east_pole": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  2
+                ]
+              },
+              "q_v12_ch1_02_jiu_qu_river": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "q_v12_ch1_03_counterflow_abyss": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "q_v12_ch2_02_emperor_mausoleum": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "q_v12_ch2_03_coffin_cavern": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "q_v12_ch3_02_four_poles_plain": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "q_v12_ch3_03_prison_pillar": {
+                "status": "completed",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          "inventory": {
+            "before": {
+              "eq_bamboo_sword": 1,
+              "eq_cloth_robe": 1,
+              "food_roast_meat": 6,
+              "potion_minor_heal": 3,
+              "pill_v11_clear_source_dew": 16,
+              "mat_v11_origin_rune_plate": 61,
+              "mat_v11_seal_core_shard": 31,
+              "mat_v11_pure_jade_ash": 69,
+              "mat_v11_sky_gold_grain": 53,
+              "mat_v11_weird_mist_crystal": 64,
+              "item_xi_ch1_ember_rubbing": 1,
+              "relic_xi_dv01_ash_patrol_lamp": 1,
+              "herb_v11_clear_dew_leaf": 17,
+              "relic_xi_dv02_crimson_tide_pearl": 1,
+              "relic_xi_dv03_rune_shard": 1,
+              "item_xi_ch1_lost_city_coords": 1,
+              "relic_xi_dv05_artisan_seal": 1,
+              "relic_xi_dv06_stele_shadow_album": 1,
+              "relic_xi_dv18_ancient_voyage_box": 1,
+              "relic_xi_dv09_five_altar_key": 1,
+              "relic_xi_dv10_broken_heaven_record": 1,
+              "relic_xi_dv13_silence_echo_core": 1,
+              "relic_xi_dv14_beyond_astrolabe": 1,
+              "relic_xi_dv15_endless_ferry_lamp": 1,
+              "relic_xi_dv23_three_emperors_obs_box": 1,
+              "relic_xi_dv16_source_echo_instrument": 1,
+              "eq_v11_seal_origin_sword": 1,
+              "mat_v12_soul_sand": 40,
+              "pill_v12_clear_origin_elixir": 6,
+              "mat_v12_primordial_l1_fragment": 4,
+              "mat_marrow_xiandi": 2,
+              "eq_xiandi_dawn_halberd": 1,
+              "mat_v12_burial_iron": 16,
+              "mat_v12_star_vein_gold": 14
+            },
+            "after": {
+              "eq_bamboo_sword": 1,
+              "eq_cloth_robe": 1,
+              "food_roast_meat": 6,
+              "potion_minor_heal": 3,
+              "pill_v11_clear_source_dew": 16,
+              "mat_v11_origin_rune_plate": 61,
+              "mat_v11_seal_core_shard": 31,
+              "mat_v11_pure_jade_ash": 69,
+              "mat_v11_sky_gold_grain": 53,
+              "mat_v11_weird_mist_crystal": 64,
+              "item_xi_ch1_ember_rubbing": 1,
+              "relic_xi_dv01_ash_patrol_lamp": 1,
+              "herb_v11_clear_dew_leaf": 17,
+              "relic_xi_dv02_crimson_tide_pearl": 1,
+              "relic_xi_dv03_rune_shard": 1,
+              "item_xi_ch1_lost_city_coords": 1,
+              "relic_xi_dv05_artisan_seal": 1,
+              "relic_xi_dv06_stele_shadow_album": 1,
+              "relic_xi_dv18_ancient_voyage_box": 1,
+              "relic_xi_dv09_five_altar_key": 1,
+              "relic_xi_dv10_broken_heaven_record": 1,
+              "relic_xi_dv13_silence_echo_core": 1,
+              "relic_xi_dv14_beyond_astrolabe": 1,
+              "relic_xi_dv15_endless_ferry_lamp": 1,
+              "relic_xi_dv23_three_emperors_obs_box": 1,
+              "relic_xi_dv16_source_echo_instrument": 1,
+              "eq_v11_seal_origin_sword": 1,
+              "mat_v12_soul_sand": 40,
+              "pill_v12_clear_origin_elixir": 6,
+              "mat_v12_primordial_l1_fragment": 4,
+              "mat_marrow_xiandi": 3,
+              "eq_xiandi_dawn_halberd": 1,
+              "mat_v12_burial_iron": 16,
+              "mat_v12_star_vein_gold": 20
+            }
+          },
+          "newPlotFlags": [
+            "flag_v12_ch3_boss_defeated"
+          ]
+        },
+        "afterSettlementSnapshot": {
+          "defeatedBoss": {
+            "v12_boss_soul_river_emperor": 1,
+            "v12_boss_tomb_coffin_emperor": 1,
+            "v12_boss_four_poles_emperor": 1
+          },
+          "quests": {
+            "q_v12_ch1_01_wan_hun_ferry": {
+              "status": "claimed",
+              "progress": [
+                1,
+                2
+              ]
+            },
+            "q_v12_ch2_01_burial_waste": {
+              "status": "claimed",
+              "progress": [
+                1,
+                2
+              ]
+            },
+            "q_v12_ch3_01_east_pole": {
+              "status": "claimed",
+              "progress": [
+                1,
+                2
+              ]
+            },
+            "q_v12_ch1_02_jiu_qu_river": {
+              "status": "claimed",
+              "progress": [
+                1,
+                1,
+                1
+              ]
+            },
+            "q_v12_ch1_03_counterflow_abyss": {
+              "status": "claimed",
+              "progress": [
+                1,
+                1,
+                1
+              ]
+            },
+            "q_v12_ch2_02_emperor_mausoleum": {
+              "status": "claimed",
+              "progress": [
+                1,
+                1,
+                1
+              ]
+            },
+            "q_v12_ch2_03_coffin_cavern": {
+              "status": "claimed",
+              "progress": [
+                1,
+                1,
+                1
+              ]
+            },
+            "q_v12_ch3_02_four_poles_plain": {
+              "status": "claimed",
+              "progress": [
+                1,
+                1,
+                1
+              ]
+            },
+            "q_v12_ch3_03_prison_pillar": {
+              "status": "completed",
+              "progress": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          "dao": 18,
+          "activity": "idle"
+        },
+        "postKillQuestClaim": {
+          "questId": "q_v12_ch3_03_prison_pillar",
+          "statusBeforeClaim": {
+            "status": "completed",
+            "progress": [
+              1,
+              1,
+              1
+            ]
+          },
+          "claimOk": true,
+          "claimMessage": null,
+          "afterClaim": {
+            "channelFlags": [
+              "flag_v12_ch1_boss_defeated",
+              "flag_v12_ch1_channel_complete",
+              "flag_v12_ch2_boss_defeated",
+              "flag_v12_ch2_channel_complete",
+              "flag_v12_ch3_boss_defeated",
+              "flag_v12_ch3_channel_complete"
+            ],
+            "authority": "P2"
+          }
+        },
+        "finalState": {
+          "authority": "P2",
+          "channelFlags": [
+            "flag_v12_ch1_boss_defeated",
+            "flag_v12_ch1_channel_complete",
+            "flag_v12_ch2_boss_defeated",
+            "flag_v12_ch2_channel_complete",
+            "flag_v12_ch3_boss_defeated",
+            "flag_v12_ch3_channel_complete"
+          ],
+          "questStatus": "claimed"
+        }
+      },
+      "isolatedSlowSample": {
+        "removedSlots": [
+          "gloves",
+          "eyewear",
+          "belt",
+          "helmet",
+          "ring2",
+          "ring5",
+          "ring6",
+          "bottom"
+        ],
+        "atk": 5.659655552059765e+23,
+        "def": 6.545591393864043e+23,
+        "maxHp": 8.913893108717061e+24,
+        "simWon": true,
+        "simElapsedSec": 14
+      },
+      "insufficientDuration": {
+        "seconds": 10,
+        "minCredibleWindowSec": 10,
+        "report": {
+          "activitySummary": "自动挂机讨伐：四极镇狱仙帝",
+          "kills": 0,
+          "retreatedSafely": true,
+          "retreatMapName": "青溪新手村",
+          "durationSec": 10
+        },
+        "stateDiff": {
+          "activity": {
+            "before": "combat",
+            "after": "idle"
+          },
+          "map": {
+            "before": "xii_m09_prison_pillar_abyss",
+            "after": "novice_village"
+          },
+          "currentHp": {
+            "before": 8.913893108717061e+24,
+            "after": 3.5655572434868245e+24
+          }
+        },
+        "defeatedAfter": {
+          "v12_boss_soul_river_emperor": 1,
+          "v12_boss_tomb_coffin_emperor": 1
+        }
+      },
+      "midCombatExitResume": {
+        "midCombat": {
+          "activity": "combat",
+          "monsterHp": 2.6368633079884857e+25,
+          "currentHp": 8.657021774177206e+24
+        },
+        "report": {
+          "activitySummary": "离线多阶段首领讨伐胜利：四极镇狱仙帝（历经 3 阶段）",
+          "kills": 1,
+          "retreatedSafely": false
+        },
+        "stateDiff": {
+          "copper": {
+            "before": 128581907406,
+            "after": 128614407406
+          },
+          "xp": {
+            "before": 4679508831232,
+            "after": 15788812959744
+          },
+          "cultivationXp": {
+            "before": 3.34046999e+21,
+            "after": 6.34046999e+21
+          },
+          "defended": {
+            "before": 3,
+            "after": 4
+          },
+          "dao": {
+            "before": 17,
+            "after": 18
+          },
+          "activity": {
+            "before": "combat",
+            "after": "idle"
+          },
+          "currentHp": {
+            "before": 8.657021774177206e+24,
+            "after": 8.913893108717061e+24
+          },
+          "defeatedBossKill": {
+            "before": {
+              "v12_boss_soul_river_emperor": 1,
+              "v12_boss_tomb_coffin_emperor": 1
+            },
+            "after": {
+              "v12_boss_soul_river_emperor": 1,
+              "v12_boss_tomb_coffin_emperor": 1,
+              "v12_boss_four_poles_emperor": 1
+            }
+          },
+          "quests": {
+            "before": {
+              "q_v12_ch1_01_wan_hun_ferry": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  2
+                ]
+              },
+              "q_v12_ch2_01_burial_waste": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  2
+                ]
+              },
+              "q_v12_ch3_01_east_pole": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  2
+                ]
+              },
+              "q_v12_ch1_02_jiu_qu_river": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "q_v12_ch1_03_counterflow_abyss": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "q_v12_ch2_02_emperor_mausoleum": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "q_v12_ch2_03_coffin_cavern": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "q_v12_ch3_02_four_poles_plain": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "q_v12_ch3_03_prison_pillar": {
+                "status": "active",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            "after": {
+              "q_v12_ch1_01_wan_hun_ferry": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  2
+                ]
+              },
+              "q_v12_ch2_01_burial_waste": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  2
+                ]
+              },
+              "q_v12_ch3_01_east_pole": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  2
+                ]
+              },
+              "q_v12_ch1_02_jiu_qu_river": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "q_v12_ch1_03_counterflow_abyss": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "q_v12_ch2_02_emperor_mausoleum": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "q_v12_ch2_03_coffin_cavern": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "q_v12_ch3_02_four_poles_plain": {
+                "status": "claimed",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "q_v12_ch3_03_prison_pillar": {
+                "status": "completed",
+                "progress": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          "inventory": {
+            "before": {
+              "eq_bamboo_sword": 1,
+              "eq_cloth_robe": 1,
+              "food_roast_meat": 6,
+              "potion_minor_heal": 3,
+              "pill_v11_clear_source_dew": 16,
+              "mat_v11_origin_rune_plate": 61,
+              "mat_v11_seal_core_shard": 31,
+              "mat_v11_pure_jade_ash": 69,
+              "mat_v11_sky_gold_grain": 53,
+              "mat_v11_weird_mist_crystal": 64,
+              "item_xi_ch1_ember_rubbing": 1,
+              "relic_xi_dv01_ash_patrol_lamp": 1,
+              "herb_v11_clear_dew_leaf": 17,
+              "relic_xi_dv02_crimson_tide_pearl": 1,
+              "relic_xi_dv03_rune_shard": 1,
+              "item_xi_ch1_lost_city_coords": 1,
+              "relic_xi_dv05_artisan_seal": 1,
+              "relic_xi_dv06_stele_shadow_album": 1,
+              "relic_xi_dv18_ancient_voyage_box": 1,
+              "relic_xi_dv09_five_altar_key": 1,
+              "relic_xi_dv10_broken_heaven_record": 1,
+              "relic_xi_dv13_silence_echo_core": 1,
+              "relic_xi_dv14_beyond_astrolabe": 1,
+              "relic_xi_dv15_endless_ferry_lamp": 1,
+              "relic_xi_dv23_three_emperors_obs_box": 1,
+              "relic_xi_dv16_source_echo_instrument": 1,
+              "eq_v11_seal_origin_sword": 1,
+              "mat_v12_soul_sand": 40,
+              "pill_v12_clear_origin_elixir": 6,
+              "mat_v12_primordial_l1_fragment": 4,
+              "mat_marrow_xiandi": 2,
+              "eq_xiandi_dawn_halberd": 1,
+              "mat_v12_burial_iron": 16,
+              "mat_v12_star_vein_gold": 14
+            },
+            "after": {
+              "eq_bamboo_sword": 1,
+              "eq_cloth_robe": 1,
+              "food_roast_meat": 6,
+              "potion_minor_heal": 3,
+              "pill_v11_clear_source_dew": 16,
+              "mat_v11_origin_rune_plate": 61,
+              "mat_v11_seal_core_shard": 31,
+              "mat_v11_pure_jade_ash": 69,
+              "mat_v11_sky_gold_grain": 53,
+              "mat_v11_weird_mist_crystal": 64,
+              "item_xi_ch1_ember_rubbing": 1,
+              "relic_xi_dv01_ash_patrol_lamp": 1,
+              "herb_v11_clear_dew_leaf": 17,
+              "relic_xi_dv02_crimson_tide_pearl": 1,
+              "relic_xi_dv03_rune_shard": 1,
+              "item_xi_ch1_lost_city_coords": 1,
+              "relic_xi_dv05_artisan_seal": 1,
+              "relic_xi_dv06_stele_shadow_album": 1,
+              "relic_xi_dv18_ancient_voyage_box": 1,
+              "relic_xi_dv09_five_altar_key": 1,
+              "relic_xi_dv10_broken_heaven_record": 1,
+              "relic_xi_dv13_silence_echo_core": 1,
+              "relic_xi_dv14_beyond_astrolabe": 1,
+              "relic_xi_dv15_endless_ferry_lamp": 1,
+              "relic_xi_dv23_three_emperors_obs_box": 1,
+              "relic_xi_dv16_source_echo_instrument": 1,
+              "eq_v11_seal_origin_sword": 1,
+              "mat_v12_soul_sand": 40,
+              "pill_v12_clear_origin_elixir": 6,
+              "mat_v12_primordial_l1_fragment": 4,
+              "mat_marrow_xiandi": 3,
+              "eq_xiandi_dawn_halberd": 1,
+              "mat_v12_burial_iron": 16,
+              "mat_v12_star_vein_gold": 20
+            }
+          },
+          "newPlotFlags": [
+            "flag_v12_ch3_boss_defeated"
+          ]
+        }
+      },
+      "repeatSettlement": {
+        "report": {
+          "activitySummary": "闲暇调息（基础修为增长）",
+          "kills": 0,
+          "copperGained": 0
+        },
+        "stateDiff": {
+          "cultivationXp": {
+            "before": 6.34046999e+21,
+            "after": 6.343715415541893e+21
+          },
+          "currentHp": {
+            "before": 1.955955687031898e+25,
+            "after": 2.0608208823501145e+25
+          }
+        }
+      },
+      "repeatedImportAndSettlement": {
+        "importedOk": true,
+        "report": {
+          "activitySummary": "闲暇调息（基础修为增长）",
+          "kills": 0,
+          "copperGained": 0
+        },
+        "stateDiff": {
+          "cultivationXp": {
+            "before": 6.34046999e+21,
+            "after": 6.343715415541893e+21
+          },
+          "currentHp": {
+            "before": 1.955955687031898e+25,
+            "after": 2.0608208823501145e+25
+          }
+        },
+        "defeatedRecordCount": 1
+      },
+      "offlineLossWeakSample": {
+        "report": {
+          "activitySummary": "自动挂机讨伐：四极镇狱仙帝",
+          "kills": 0,
+          "retreatedSafely": true,
+          "retreatReason": "离线挑战多阶段首领【四极镇狱仙帝】未能击破防线，已自动安全撤回【青溪新手村】休整。",
+          "retreatMapName": "青溪新手村"
+        },
+        "stateDiff": {
+          "activity": {
+            "before": "combat",
+            "after": "idle"
+          },
+          "map": {
+            "before": "xii_m09_prison_pillar_abyss",
+            "after": "novice_village"
+          },
+          "currentHp": {
+            "before": 1.017001003294242e+24,
+            "after": 4.068004013176968e+23
+          },
+          "inventory": {
+            "before": {
+              "eq_bamboo_sword": 1,
+              "eq_cloth_robe": 1,
+              "food_roast_meat": 6,
+              "potion_minor_heal": 3,
+              "pill_v11_clear_source_dew": 16,
+              "mat_v11_origin_rune_plate": 61,
+              "mat_v11_seal_core_shard": 31,
+              "mat_v11_pure_jade_ash": 69,
+              "mat_v11_sky_gold_grain": 53,
+              "mat_v11_weird_mist_crystal": 64,
+              "item_xi_ch1_ember_rubbing": 1,
+              "relic_xi_dv01_ash_patrol_lamp": 1,
+              "herb_v11_clear_dew_leaf": 17,
+              "relic_xi_dv02_crimson_tide_pearl": 1,
+              "relic_xi_dv03_rune_shard": 1,
+              "item_xi_ch1_lost_city_coords": 1,
+              "relic_xi_dv05_artisan_seal": 1,
+              "relic_xi_dv06_stele_shadow_album": 1,
+              "relic_xi_dv18_ancient_voyage_box": 1,
+              "relic_xi_dv09_five_altar_key": 1,
+              "relic_xi_dv10_broken_heaven_record": 1,
+              "relic_xi_dv13_silence_echo_core": 1,
+              "relic_xi_dv14_beyond_astrolabe": 1,
+              "relic_xi_dv15_endless_ferry_lamp": 1,
+              "relic_xi_dv23_three_emperors_obs_box": 1,
+              "relic_xi_dv16_source_echo_instrument": 1,
+              "eq_v11_seal_origin_sword": 1,
+              "mat_v12_soul_sand": 40,
+              "pill_v12_clear_origin_elixir": 6,
+              "mat_v12_primordial_l1_fragment": 4,
+              "mat_marrow_xiandi": 2,
+              "eq_xiandi_dawn_halberd": 1,
+              "mat_v12_burial_iron": 16,
+              "mat_v12_star_vein_gold": 14
+            },
+            "after": {
+              "eq_bamboo_sword": 1,
+              "eq_cloth_robe": 1,
+              "food_roast_meat": 6,
+              "potion_minor_heal": 3,
+              "pill_v11_clear_source_dew": 15,
+              "mat_v11_origin_rune_plate": 61,
+              "mat_v11_seal_core_shard": 31,
+              "mat_v11_pure_jade_ash": 69,
+              "mat_v11_sky_gold_grain": 53,
+              "mat_v11_weird_mist_crystal": 64,
+              "item_xi_ch1_ember_rubbing": 1,
+              "relic_xi_dv01_ash_patrol_lamp": 1,
+              "herb_v11_clear_dew_leaf": 17,
+              "relic_xi_dv02_crimson_tide_pearl": 1,
+              "relic_xi_dv03_rune_shard": 1,
+              "item_xi_ch1_lost_city_coords": 1,
+              "relic_xi_dv05_artisan_seal": 1,
+              "relic_xi_dv06_stele_shadow_album": 1,
+              "relic_xi_dv18_ancient_voyage_box": 1,
+              "relic_xi_dv09_five_altar_key": 1,
+              "relic_xi_dv10_broken_heaven_record": 1,
+              "relic_xi_dv13_silence_echo_core": 1,
+              "relic_xi_dv14_beyond_astrolabe": 1,
+              "relic_xi_dv15_endless_ferry_lamp": 1,
+              "relic_xi_dv23_three_emperors_obs_box": 1,
+              "relic_xi_dv16_source_echo_instrument": 1,
+              "eq_v11_seal_origin_sword": 1,
+              "mat_v12_soul_sand": 40,
+              "pill_v12_clear_origin_elixir": 6,
+              "mat_v12_primordial_l1_fragment": 4,
+              "mat_marrow_xiandi": 2,
+              "eq_xiandi_dawn_halberd": 1,
+              "mat_v12_burial_iron": 16,
+              "mat_v12_star_vein_gold": 14
+            }
+          }
+        },
+        "defeatedAfter": {
+          "v12_boss_soul_river_emperor": 1,
+          "v12_boss_tomb_coffin_emperor": 1
+        }
+      },
+      "onlineOnlyTargetRule": {
+        "isV12OnlineOnlyEndgameTarget": false,
+        "verdict": "three channel guardians are NOT online-only (offline settlement allowed)"
+      }
+    }
+  },
+  "onlineOnlyEndgameRule": {
+    "id": "v12_boss_plateau_consciousness",
+    "mapId": "xii_m24_primordial_ultimate_altar",
+    "isV12OnlineOnlyEndgameTarget": true,
+    "onlineOnlyIds": [
+      "v12_boss_plateau_consciousness"
+    ],
+    "simulationResult": {
+      "won": false,
+      "elapsedSec": 0,
+      "phasesTriggered": 0,
+      "reason": "blocked by isV12OnlineOnlyEndgameTarget early-return"
+    },
+    "settlementProbe": {
+      "reportSummary": "目标【高原意识（原初终极祭坛）】属于【XII-24】在线终局战斗（处于锁定或冷却状态，离线不可代打），已自动转为静坐调息",
+      "kills": 0,
+      "stateDiff": {
+        "activity": {
+          "before": "combat",
+          "after": "idle"
+        }
+      },
+      "note": "Activity object constructed directly to probe the offline gate because startCombatActivity requires P10 altar-final prerequisites; used only to verify online-only refusal, not as progression evidence."
+    }
+  },
+  "conclusionNote": "For all three channel guardians offline simulation and real offline settlement agree: simulation layer is combat-only (killDelta=0, no rewards); real settlement layer writes defeat record/flags/drops/dao trace/quest kill progress exactly once, and repeated settlement or re-import produces no duplicates. Online-only restriction correctly applies to the XII-24 altar boss only."
+}

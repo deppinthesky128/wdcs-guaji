@@ -1,0 +1,366 @@
+{
+  "generatedAt": "2026-01-21T13:14:32.900Z",
+  "trueEndingBackfill": {
+    "source": "B_K7 (true-ending save exported by IMPL-B/VERIFY-01 commit 56712f4, real WDCS1)",
+    "endingBefore": {
+      "endingReached": "shatter_origin",
+      "endingLocked": true,
+      "endingChosenAt": null
+    },
+    "endingAfter": {
+      "endingReached": "shatter_origin",
+      "endingLocked": true,
+      "endingChosenAt": null
+    },
+    "endingUnchanged": true,
+    "writeAccessAllowed": true,
+    "sideQuestLog": [
+      {
+        "questId": "q_v12_side_m01_unreturned_ferry",
+        "claimOk": true
+      },
+      {
+        "questId": "q_v12_side_m02_forgotten_epoch",
+        "claimOk": true
+      },
+      {
+        "questId": "q_v12_side_m03_upstream_walker",
+        "claimOk": true
+      },
+      {
+        "questId": "q_v12_side_m04_nameless_emperor",
+        "claimOk": true
+      },
+      {
+        "questId": "q_v12_side_m05_last_voice_in_coffin",
+        "claimOk": true
+      },
+      {
+        "questId": "q_v12_side_m06_beyond_black_coffin",
+        "claimOk": true
+      },
+      {
+        "questId": "q_v12_side_m07_unfalling_star",
+        "claimOk": true
+      },
+      {
+        "questId": "q_v12_side_m08_beyond_broken_plain",
+        "claimOk": true
+      },
+      {
+        "questId": "q_v12_side_m09_pillar_end_coords",
+        "claimOk": true
+      }
+    ],
+    "relicEvents": [
+      {
+        "questId": "q_v12_side_m01_unreturned_ferry",
+        "beforeStatus": "active",
+        "claimOk": true,
+        "relicsBefore": 0,
+        "relicsAfter": 1,
+        "achievementsAfter": [],
+        "copperDelta": 3000000
+      },
+      {
+        "questId": "q_v12_side_m02_forgotten_epoch",
+        "beforeStatus": "active",
+        "claimOk": true,
+        "relicsBefore": 1,
+        "relicsAfter": 2,
+        "achievementsAfter": [],
+        "copperDelta": 3500000
+      },
+      {
+        "questId": "q_v12_side_m03_upstream_walker",
+        "beforeStatus": "active",
+        "claimOk": true,
+        "relicsBefore": 2,
+        "relicsAfter": 3,
+        "achievementsAfter": [
+          "ach_v12_soul_river_seeker"
+        ],
+        "copperDelta": 14000000
+      },
+      {
+        "questId": "q_v12_side_m04_nameless_emperor",
+        "beforeStatus": "active",
+        "claimOk": true,
+        "relicsBefore": 3,
+        "relicsAfter": 4,
+        "achievementsAfter": [
+          "ach_v12_soul_river_seeker"
+        ],
+        "copperDelta": 3500000
+      },
+      {
+        "questId": "q_v12_side_m05_last_voice_in_coffin",
+        "beforeStatus": "active",
+        "claimOk": true,
+        "relicsBefore": 4,
+        "relicsAfter": 5,
+        "achievementsAfter": [
+          "ach_v12_soul_river_seeker"
+        ],
+        "copperDelta": 4000000
+      },
+      {
+        "questId": "q_v12_side_m06_beyond_black_coffin",
+        "beforeStatus": "active",
+        "claimOk": true,
+        "relicsBefore": 5,
+        "relicsAfter": 6,
+        "achievementsAfter": [
+          "ach_v12_soul_river_seeker",
+          "ach_v12_tomb_guardian"
+        ],
+        "copperDelta": 16500000
+      },
+      {
+        "questId": "q_v12_side_m07_unfalling_star",
+        "beforeStatus": "none",
+        "claimOk": true,
+        "relicsBefore": 6,
+        "relicsAfter": 7,
+        "achievementsAfter": [
+          "ach_v12_soul_river_seeker",
+          "ach_v12_tomb_guardian"
+        ],
+        "copperDelta": 4000000
+      },
+      {
+        "questId": "q_v12_side_m08_beyond_broken_plain",
+        "beforeStatus": "none",
+        "claimOk": true,
+        "relicsBefore": 7,
+        "relicsAfter": 8,
+        "achievementsAfter": [
+          "ach_v12_soul_river_seeker",
+          "ach_v12_tomb_guardian"
+        ],
+        "copperDelta": 4500000
+      },
+      {
+        "questId": "q_v12_side_m09_pillar_end_coords",
+        "beforeStatus": "none",
+        "claimOk": true,
+        "relicsBefore": 8,
+        "relicsAfter": 9,
+        "achievementsAfter": [
+          "ach_v12_four_poles_anchor",
+          "ach_v12_soul_river_seeker",
+          "ach_v12_three_channels_origin",
+          "ach_v12_tomb_guardian"
+        ],
+        "copperDelta": 50000000
+      }
+    ],
+    "initialRelicCount": 0,
+    "finalRelicCount": 9,
+    "achievements": {
+      "ach_v12_soul_river_seeker": true,
+      "ach_v12_tomb_guardian": true,
+      "ach_v12_four_poles_anchor": true,
+      "ach_v12_three_channels_origin": true
+    },
+    "titleAfter": "三道溯源者",
+    "titleDefinition": null,
+    "statsBefore": {
+      "atk": 7.612271691719158e+38,
+      "def": 7.04849459965289e+38,
+      "maxHp": 3.524353459153401e+38,
+      "critRate": 0.85,
+      "dmgReduction": 0.36
+    },
+    "statsAfter": {
+      "atk": 7.612271691719158e+38,
+      "def": 7.04849459965289e+38,
+      "maxHp": 3.524353459153401e+38,
+      "critRate": 0.85,
+      "dmgReduction": 0.36
+    },
+    "statsUnchangedZeroAttributeTitle": true,
+    "saveRoundtripOk": true,
+    "idempotencyAfterRoundtrip": {
+      "resyncResult": [],
+      "reClaimedAny": false,
+      "reClaims": {
+        "q_v12_side_m01_unreturned_ferry": false,
+        "q_v12_side_m02_forgotten_epoch": false,
+        "q_v12_side_m03_upstream_walker": false,
+        "q_v12_side_m04_nameless_emperor": false,
+        "q_v12_side_m05_last_voice_in_coffin": false,
+        "q_v12_side_m06_beyond_black_coffin": false,
+        "q_v12_side_m07_unfalling_star": false,
+        "q_v12_side_m08_beyond_broken_plain": false,
+        "q_v12_side_m09_pillar_end_coords": false
+      },
+      "before": {
+        "copper": 11498706050,
+        "relics": 9,
+        "ach": "{\"ach_v12_soul_river_seeker\":true,\"ach_v12_tomb_guardian\":true,\"ach_v12_four_poles_anchor\":true,\"ach_v12_three_channels_origin\":true}",
+        "flags": 104
+      },
+      "after": {
+        "copper": 11498706050,
+        "relics": 9,
+        "ach": "{\"ach_v12_soul_river_seeker\":true,\"ach_v12_tomb_guardian\":true,\"ach_v12_four_poles_anchor\":true,\"ach_v12_three_channels_origin\":true}",
+        "flags": 104
+      },
+      "unchanged": true
+    },
+    "finalSnapshot": {
+      "enteredXII": true,
+      "authority": "P10",
+      "ending": "shatter_origin",
+      "endingLocked": true,
+      "dao": 150,
+      "research": {
+        "consciousnessPct": 100,
+        "primordialPct": 100,
+        "revivalPct": 100,
+        "lockedBeforeJidaoPctFloor": 100
+      },
+      "relics": 9,
+      "relicIds": [
+        "relic_xii_c01_broken_soul_lantern",
+        "relic_xii_c02_jiuqu_soul_stone",
+        "relic_xii_c03_counterflow_stele",
+        "relic_xii_c04_nameless_emperor_rubbing",
+        "relic_xii_c05_slumber_coffin_eulogy",
+        "relic_xii_c06_black_coffin_seal_shard",
+        "relic_xii_c07_east_pole_boundary_stone",
+        "relic_xii_c08_broken_plain_stele_shard",
+        "relic_xii_c09_four_poles_pillar_chart"
+      ],
+      "collections": {
+        "ach_v12_soul_river_seeker": true,
+        "ach_v12_tomb_guardian": true,
+        "ach_v12_four_poles_anchor": true,
+        "ach_v12_three_channels_origin": true
+      },
+      "channelFlags": [
+        "flag_v12_ch1_channel_complete",
+        "flag_v12_ch2_channel_complete",
+        "flag_v12_ch3_channel_complete"
+      ],
+      "bossFlags": [
+        "flag_v12_ch1_boss_defeated",
+        "flag_v12_ch2_boss_defeated",
+        "flag_v12_ch3_boss_defeated"
+      ],
+      "defeatedCount": 29,
+      "xiiMaps": 25,
+      "mainQuestStatuses": [
+        "claimed",
+        "claimed",
+        "claimed"
+      ],
+      "puzzles": {
+        "puz_v12_m02_jiuqu_return_array": {
+          "currentStage": 3,
+          "solved": true
+        },
+        "puz_v12_soul_counterflow_array": {
+          "currentStage": 1,
+          "solved": true
+        },
+        "puz_v12_m05_three_coffin_seal": {
+          "currentStage": 3,
+          "solved": true
+        },
+        "puz_v12_four_poles_chains": {
+          "currentStage": 1,
+          "solved": true
+        }
+      },
+      "cooldowns": {},
+      "title": "三道溯源者",
+      "completedNodes": 54,
+      "flagsCount": 104,
+      "mapSet": [
+        "xii_h01_netherworld_ancient_gate",
+        "xii_m01_wan_hun_ferry",
+        "xii_m02_jiu_qu_soul_river",
+        "xii_m03_counterflow_abyss",
+        "xii_m04_emperor_burial_waste",
+        "xii_m05_myriad_emperor_mausoleum",
+        "xii_m06_black_coffin_sacrifice_cavern",
+        "xii_m07_east_pole_sunken_star",
+        "xii_m08_four_poles_broken_plain",
+        "xii_m09_prison_pillar_abyss",
+        "xii_m10_grey_fog_border",
+        "xii_m11_eternal_sacrifice_war_plain",
+        "xii_m12_era_samsara_sea",
+        "xii_m13_huang_solitary_battle_ruins",
+        "xii_m14_ominous_infection_plain",
+        "xii_m15_ten_fiends_corruption_domain",
+        "xii_m16_jidao_severed_mountain",
+        "xii_m17_ancestor_slumber_gate",
+        "xii_m18_myriad_emperor_bastion",
+        "xii_m19_dark_stone_palaces",
+        "xii_m20_ancestor_slumber_court",
+        "xii_m21_plateau_consciousness_abyss",
+        "xii_m22_myriad_ancestor_altar_periphery",
+        "xii_m23_ten_ancestor_oblivion_hall",
+        "xii_m24_primordial_ultimate_altar"
+      ],
+      "sideStatuses": {
+        "q_v12_side_m01_unreturned_ferry": "claimed",
+        "q_v12_side_m02_forgotten_epoch": "claimed",
+        "q_v12_side_m03_upstream_walker": "claimed",
+        "q_v12_side_m04_nameless_emperor": "claimed",
+        "q_v12_side_m05_last_voice_in_coffin": "claimed",
+        "q_v12_side_m06_beyond_black_coffin": "claimed",
+        "q_v12_side_m07_unfalling_star": "claimed",
+        "q_v12_side_m08_beyond_broken_plain": "claimed",
+        "q_v12_side_m09_pillar_end_coords": "claimed"
+      }
+    },
+    "conclusion": "True-ending historical save legally returned to channels, completed all 9 side quests through production APIs, obtained 9 relics + 3 region achievements + total achievement + 三道溯源者 title, with zero stat change, unchanged ending state and no duplicate payout after save/import."
+  },
+  "badEndingReadOnly": {
+    "source": "B_K8 (corruption-ending save exported by IMPL-B/VERIFY-01 commit 56712f4)",
+    "ending": "corruption_ending",
+    "writeGateAllowed": false,
+    "actionChecks": {
+      "writeAccess": false,
+      "acceptQuest": false,
+      "claimQuest": false,
+      "startTimedExploration": false,
+      "investigate": false,
+      "puzzle": false,
+      "syncCollection": [],
+      "offlineSettlement": false,
+      "offlineWriteGate": false,
+      "importRecomputeBlocked": true
+    },
+    "ledgerBefore": {
+      "copper": 2231005850,
+      "items": 18,
+      "flags": 73,
+      "relics": 0,
+      "dao": 116,
+      "research": "{\"consciousnessPct\":85,\"primordialPct\":20,\"revivalPct\":65}"
+    },
+    "ledgerAfter": {
+      "copper": 2231005850,
+      "items": 18,
+      "flags": 73,
+      "relics": 0,
+      "dao": 116,
+      "research": "{\"consciousnessPct\":85,\"primordialPct\":20,\"revivalPct\":65}"
+    },
+    "ledgerUnchanged": true,
+    "snapshotUnchanged": true,
+    "statsUnchanged": true,
+    "allIllegalWritesBlocked": true,
+    "conclusion": "Bad-ending save remains strictly read-only across exploration, quest claim, repeat exploration, puzzle submit, collection sync, offline settlement and import recomputation."
+  },
+  "implCFullSaveRoundtrip": {
+    "importedOk": true,
+    "relics": 9,
+    "collections": 4,
+    "title": "三道溯源者"
+  }
+}

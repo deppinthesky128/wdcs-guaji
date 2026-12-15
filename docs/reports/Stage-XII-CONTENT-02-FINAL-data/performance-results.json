@@ -1,0 +1,96 @@
+{
+  "generatedAt": "2026-12-15T16:10:00+08:00",
+  "environment": "same host, same shared node_modules, sequential runs; threshold unchanged 250ms for B34 catch-up and 0.05ms for B33 per-tick overhead",
+  "B34": {
+    "benchmark": "stage18_3b3_4_pet_special_rewards.test.ts → B34-PERF → PERF-3PETS-CATCHUP-50X (50 iterations, 3 pets catch-up)",
+    "thresholdMs": 250,
+    "parentStandalone": [
+      138.7195,
+      166.4229,
+      219.1947
+    ],
+    "parentMedianMs": 166.4229,
+    "finalStandalone": [
+      165.5221,
+      166.5329,
+      165.2424
+    ],
+    "finalMedianMs": 165.5221,
+    "parentFullNpmTestMs": 434.3524,
+    "finalFullNpmTestRun3Ms": 316.12,
+    "fullRunNote": "Both parent and FINAL exceed 250ms for this benchmark when executed inside the 405-test concurrent full suite; this is the already-registered B34 performance fluctuation (fails identically in both).",
+    "conclusion": "No stable regression attributable to FINAL changes: standalone medians comparable (~165.5ms vs ~166.4ms, both below 250ms); business source is byte-identical to fixed parent."
+  },
+  "B33": {
+    "benchmark": "stage18_3b3_3_pet_scale_model_b.test.ts → B33-PERF → added Model B per-tick overhead (threshold 0.05ms)",
+    "thresholdMs": 0.05,
+    "parentStandaloneRuns": [
+      {
+        "ok": true
+      },
+      {
+        "ok": true
+      },
+      {
+        "ok": true
+      },
+      {
+        "ok": true
+      },
+      {
+        "ok": true
+      },
+      {
+        "ok": true
+      },
+      {
+        "ok": true
+      },
+      {
+        "ok": true
+      }
+    ],
+    "finalStandaloneRuns": [
+      {
+        "ok": true
+      },
+      {
+        "ok": false,
+        "overheadMs": 0.0884
+      },
+      {
+        "ok": true
+      },
+      {
+        "ok": false,
+        "overheadMs": 0.0523
+      },
+      {
+        "ok": true
+      },
+      {
+        "ok": true
+      },
+      {
+        "ok": true
+      },
+      {
+        "ok": true
+      },
+      {
+        "ok": true
+      },
+      {
+        "ok": true
+      }
+    ],
+    "fullRunParent": "ok (not in parent 28-failure set)",
+    "fullRunFinalRun2": {
+      "ok": false,
+      "overheadMs": 0.1501
+    },
+    "fullRunFinalRun3": "ok (not in final 28-failure set matching parent)",
+    "conclusion": "Intermittent wall-clock borderline flake (values 0.0523–0.1501ms around 0.05ms threshold); after CPU quiet standalone final passed 5/5 consecutive; business source identical to parent. Continue observing, no threshold modification."
+  },
+  "businessSourceIdenticalToParent": true
+}

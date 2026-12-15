@@ -1,0 +1,4047 @@
+{
+  "generatedAt": "2026-01-21T13:29:21.400Z",
+  "scope": "45 net-new channel nodes + 9 independent side quests + 4 collection achievements = 58 one-time reward sources. Excludes 9 reused old nodes, original main quests, boss drops and repeatable repeat yields.",
+  "expected": {
+    "sources": 58,
+    "copper": 165500000,
+    "mat_v12_soul_sand": 47,
+    "mat_v12_burial_iron": 47,
+    "mat_v12_star_vein_gold": 47,
+    "mat_v12_primordial_l1_fragment": 19,
+    "pill_v12_clear_origin_elixir": 12,
+    "pill_v12_pure_lotus_dew": 2,
+    "relics": 9,
+    "prepFlags": 3,
+    "title": 1,
+    "dao": 0,
+    "research": 0,
+    "permanentAttr": 0
+  },
+  "actualCheck": {
+    "sources": 58,
+    "copper": 165500000,
+    "mat_v12_soul_sand": 47,
+    "mat_v12_burial_iron": 47,
+    "mat_v12_star_vein_gold": 47,
+    "mat_v12_primordial_l1_fragment": 19,
+    "pill_v12_clear_origin_elixir": 12,
+    "pill_v12_pure_lotus_dew": 2,
+    "relics": 9,
+    "prepFlags": 3,
+    "title": 1,
+    "dao": 0,
+    "research": 0,
+    "permanentAttr": 0
+  },
+  "totalsMatchExpected": true,
+  "registryAllMatch": true,
+  "firstClaimsAllMatch": true,
+  "secondClaimsAllOk": true,
+  "missingSources": [],
+  "firstClaimFailures": [],
+  "registryMismatch": [],
+  "runtimeLedger": {
+    "finalCopper": 128743992699,
+    "authority": "P2",
+    "relics": 9,
+    "achievements": {
+      "ach_v12_soul_river_seeker": {
+        "unlockedAt": 1769001082400,
+        "rewarded": true
+      },
+      "ach_v12_tomb_guardian": {
+        "unlockedAt": 1769001107400,
+        "rewarded": true
+      },
+      "ach_v12_four_poles_anchor": {
+        "unlockedAt": 1769001132400,
+        "rewarded": true
+      },
+      "ach_v12_three_channels_origin": {
+        "unlockedAt": 1769001132400,
+        "rewarded": true
+      }
+    },
+    "chapterFlags": [
+      true,
+      true,
+      true
+    ]
+  },
+  "eventsCount": 58,
+  "note": "Frozen values are read from the FINAL machine ledger (tools/xii-channels.json); production values are read from live registries (VOLUME12_NODES/VOLUME12_QUESTS/channelCollections). Runtime first claims were executed exclusively through production exploration/quest/claim APIs (T.complete, claimQuestReward, syncV12CollectionAchievements).",
+  "sources": [
+    {
+      "id": "node_v12_m01_abandoned_ferry",
+      "kind": "node",
+      "mapId": "xii_m01_wan_hun_ferry",
+      "category": "side",
+      "group": "C",
+      "type": "支线",
+      "trigger": "完成节点（timed_observation）",
+      "frozen": {
+        "copper": 800000,
+        "items": {
+          "mat_v12_soul_sand": 2
+        },
+        "flags": [
+          "flag_v12_m01_ferry_boat_inspected"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 800000,
+        "items": {
+          "mat_v12_soul_sand": 2
+        },
+        "flags": [
+          "flag_v12_m01_ferry_boat_inspected"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 800000,
+          "items": {
+            "mat_v12_soul_sand": 2
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_m01_ferry_boat_inspected"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m01_lost_soul_lantern",
+      "kind": "node",
+      "mapId": "xii_m01_wan_hun_ferry",
+      "category": "side",
+      "group": "C",
+      "type": "支线",
+      "trigger": "完成节点（timed_observation）",
+      "frozen": {
+        "copper": 1000000,
+        "items": {
+          "mat_v12_soul_sand": 2
+        },
+        "flags": [
+          "flag_v12_m01_lantern_repaired"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1000000,
+        "items": {
+          "mat_v12_soul_sand": 2
+        },
+        "flags": [
+          "flag_v12_m01_lantern_repaired"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1000000,
+          "items": {
+            "mat_v12_soul_sand": 2
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_m01_lantern_repaired"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m01_ferryman_soul_imprint",
+      "kind": "node",
+      "mapId": "xii_m01_wan_hun_ferry",
+      "category": "side",
+      "group": "C",
+      "type": "支线(补)",
+      "trigger": "完成节点（investigate）",
+      "frozen": {
+        "copper": 1200000,
+        "items": {},
+        "flags": [
+          "flag_v12_m01_ferryman_testament"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1200000,
+        "items": {},
+        "flags": [
+          "flag_v12_m01_ferryman_testament"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1200000,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_m01_ferryman_testament"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m01_nameless_remnant",
+      "kind": "node",
+      "mapId": "xii_m01_wan_hun_ferry",
+      "category": "hidden",
+      "group": "D",
+      "type": "隐藏",
+      "trigger": "完成节点（npc_dialogue）",
+      "frozen": {
+        "copper": 1500000,
+        "items": {
+          "mat_v12_soul_sand": 3
+        },
+        "flags": [
+          "flag_v12_hid_m01_homeland_done"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1500000,
+        "items": {
+          "mat_v12_soul_sand": 3
+        },
+        "flags": [
+          "flag_v12_hid_m01_homeland_done"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1500000,
+          "items": {
+            "mat_v12_soul_sand": 3
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_hid_m01_homeland_done"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m01_soul_sand_shoal",
+      "kind": "node",
+      "mapId": "xii_m01_wan_hun_ferry",
+      "category": "repeatable",
+      "group": "E",
+      "type": "可重复",
+      "trigger": "完成节点（timed_observation）",
+      "frozen": {
+        "copper": 800000,
+        "items": {
+          "mat_v12_soul_sand": 3
+        },
+        "flags": [],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 800000,
+        "items": {
+          "mat_v12_soul_sand": 3
+        },
+        "flags": [],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 800000,
+          "items": {
+            "mat_v12_soul_sand": 3
+          },
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": true,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": true,
+        "started": true,
+        "message": "已开始【沉魂砂浅滩】，需静心耗时 15秒，结束后将自动完成并发放奖励！",
+        "delta": {
+          "copper": 350000,
+          "items": {
+            "mat_v12_soul_sand": 3
+          },
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "onMap": "xii_m01_wan_hun_ferry",
+        "currentMap": "xii_m01_wan_hun_ferry",
+        "repeatExpectation": {
+          "copper": 350000,
+          "items": [
+            {
+              "itemId": "mat_v12_soul_sand",
+              "count": [
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "matchesRepeatReward": true,
+        "note": "Repeatable node second claim grants repeatRewards only (copper + material ± L1 chance), never first rewards or dao/research/relic.",
+        "cooldownBlock": {
+          "startAttemptOk": false,
+          "message": "请在所属地图空闲且冷却结束后探索。"
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m02_jiuqu_return_array",
+      "kind": "node",
+      "mapId": "xii_m02_jiu_qu_soul_river",
+      "category": "main",
+      "group": "A",
+      "type": "主线(机)",
+      "trigger": "完成节点（puzzle_trial）",
+      "frozen": {
+        "copper": 2000000,
+        "items": {
+          "mat_v12_soul_sand": 3
+        },
+        "flags": [
+          "flag_v12_puz_m02_jiuqu_cleared"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 2000000,
+        "items": {
+          "mat_v12_soul_sand": 3
+        },
+        "flags": [
+          "flag_v12_puz_m02_jiuqu_cleared"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 2000000,
+          "items": {
+            "mat_v12_soul_sand": 3
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_puz_m02_s1",
+            "flag_v12_puz_m02_s2",
+            "flag_v12_puz_m02_s3",
+            "flag_v12_puz_m02_jiuqu_cleared"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m02_epoch_echo_stone",
+      "kind": "node",
+      "mapId": "xii_m02_jiu_qu_soul_river",
+      "category": "side",
+      "group": "C",
+      "type": "支线",
+      "trigger": "完成节点（timed_observation）",
+      "frozen": {
+        "copper": 1000000,
+        "items": {
+          "mat_v12_soul_sand": 2
+        },
+        "flags": [
+          "flag_v12_m02_epoch_echo_logged"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1000000,
+        "items": {
+          "mat_v12_soul_sand": 2
+        },
+        "flags": [
+          "flag_v12_m02_epoch_echo_logged"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1000000,
+          "items": {
+            "mat_v12_soul_sand": 2
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_m02_epoch_echo_logged"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m02_three_epoch_flow_compare",
+      "kind": "node",
+      "mapId": "xii_m02_jiu_qu_soul_river",
+      "category": "side",
+      "group": "C",
+      "type": "支线(补)",
+      "trigger": "完成节点（timed_observation）",
+      "frozen": {
+        "copper": 1200000,
+        "items": {
+          "mat_v12_primordial_l1_fragment": 1
+        },
+        "flags": [
+          "flag_v12_m02_epoch_flow_compared"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1200000,
+        "items": {
+          "mat_v12_primordial_l1_fragment": 1
+        },
+        "flags": [
+          "flag_v12_m02_epoch_flow_compared"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1200000,
+          "items": {
+            "mat_v12_primordial_l1_fragment": 1
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_m02_epoch_flow_compared"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m02_counterflow_islet",
+      "kind": "node",
+      "mapId": "xii_m02_jiu_qu_soul_river",
+      "category": "hidden",
+      "group": "D",
+      "type": "隐藏",
+      "trigger": "完成节点（investigate）",
+      "frozen": {
+        "copper": 1600000,
+        "items": {
+          "mat_v12_soul_sand": 3
+        },
+        "flags": [
+          "flag_v12_hid_m02_islet_done"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1600000,
+        "items": {
+          "mat_v12_soul_sand": 3
+        },
+        "flags": [
+          "flag_v12_hid_m02_islet_done"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1600000,
+          "items": {
+            "mat_v12_soul_sand": 3
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_hid_m02_islet_done"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m02_remnant_cluster",
+      "kind": "node",
+      "mapId": "xii_m02_jiu_qu_soul_river",
+      "category": "repeatable",
+      "group": "E",
+      "type": "可重复",
+      "trigger": "完成节点（timed_observation）",
+      "frozen": {
+        "copper": 900000,
+        "items": {
+          "mat_v12_soul_sand": 3
+        },
+        "flags": [],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 900000,
+        "items": {
+          "mat_v12_soul_sand": 3
+        },
+        "flags": [],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 900000,
+          "items": {
+            "mat_v12_soul_sand": 3
+          },
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": true,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": true,
+        "started": true,
+        "message": "已开始【残魂凝聚区】，需静心耗时 18秒，结束后将自动完成并发放奖励！",
+        "delta": {
+          "copper": 450000,
+          "items": {
+            "mat_v12_soul_sand": 2
+          },
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "onMap": "xii_m02_jiu_qu_soul_river",
+        "currentMap": "xii_m02_jiu_qu_soul_river",
+        "repeatExpectation": {
+          "copper": 450000,
+          "items": [
+            {
+              "itemId": "mat_v12_soul_sand",
+              "count": [
+                2,
+                3
+              ]
+            },
+            {
+              "itemId": "mat_v12_primordial_l1_fragment",
+              "count": 1,
+              "chance": 0.12
+            }
+          ]
+        },
+        "matchesRepeatReward": true,
+        "note": "Repeatable node second claim grants repeatRewards only (copper + material ± L1 chance), never first rewards or dao/research/relic.",
+        "cooldownBlock": {
+          "startAttemptOk": false,
+          "message": "请在所属地图空闲且冷却结束后探索。"
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m03_array_control_hub",
+      "kind": "node",
+      "mapId": "xii_m03_counterflow_abyss",
+      "category": "main",
+      "group": "B",
+      "type": "主线",
+      "trigger": "完成节点（timed_observation）",
+      "frozen": {
+        "copper": 1800000,
+        "items": {
+          "mat_v12_soul_sand": 3
+        },
+        "flags": [
+          "flag_v12_m03_hub_suppressed"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1800000,
+        "items": {
+          "mat_v12_soul_sand": 3
+        },
+        "flags": [
+          "flag_v12_m03_hub_suppressed"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1800000,
+          "items": {
+            "mat_v12_soul_sand": 3
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_m03_hub_suppressed"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m03_soul_stele_shard",
+      "kind": "node",
+      "mapId": "xii_m03_counterflow_abyss",
+      "category": "side",
+      "group": "C",
+      "type": "支线",
+      "trigger": "完成节点（timed_observation）",
+      "frozen": {
+        "copper": 1100000,
+        "items": {
+          "mat_v12_soul_sand": 2
+        },
+        "flags": [
+          "flag_v12_m03_stele_shard_found"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1100000,
+        "items": {
+          "mat_v12_soul_sand": 2
+        },
+        "flags": [
+          "flag_v12_m03_stele_shard_found"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1100000,
+          "items": {
+            "mat_v12_soul_sand": 2
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_m03_stele_shard_found"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m03_walker_final_record",
+      "kind": "node",
+      "mapId": "xii_m03_counterflow_abyss",
+      "category": "side",
+      "group": "C",
+      "type": "支线(补)",
+      "trigger": "完成节点（investigate）",
+      "frozen": {
+        "copper": 1400000,
+        "items": {
+          "mat_v12_primordial_l1_fragment": 1
+        },
+        "flags": [
+          "flag_v12_m03_walker_record_read"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1400000,
+        "items": {
+          "mat_v12_primordial_l1_fragment": 1
+        },
+        "flags": [
+          "flag_v12_m03_walker_record_read"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1400000,
+          "items": {
+            "mat_v12_primordial_l1_fragment": 1
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_m03_walker_record_read"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m03_abyss_upstream_walker",
+      "kind": "node",
+      "mapId": "xii_m03_counterflow_abyss",
+      "category": "hidden",
+      "group": "D",
+      "type": "隐藏",
+      "trigger": "完成节点（npc_dialogue）",
+      "frozen": {
+        "copper": 1800000,
+        "items": {
+          "pill_v12_clear_origin_elixir": 1
+        },
+        "flags": [
+          "flag_v12_hid_m03_walker_done"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1800000,
+        "items": {
+          "pill_v12_clear_origin_elixir": 1
+        },
+        "flags": [
+          "flag_v12_hid_m03_walker_done"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1800000,
+          "items": {
+            "pill_v12_clear_origin_elixir": 1
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_hid_m03_walker_done"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m03_array_rune_residue",
+      "kind": "node",
+      "mapId": "xii_m03_counterflow_abyss",
+      "category": "repeatable",
+      "group": "E",
+      "type": "可重复",
+      "trigger": "完成节点（timed_observation）",
+      "frozen": {
+        "copper": 1000000,
+        "items": {
+          "mat_v12_soul_sand": 3
+        },
+        "flags": [],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1000000,
+        "items": {
+          "mat_v12_soul_sand": 3
+        },
+        "flags": [],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1000000,
+          "items": {
+            "mat_v12_soul_sand": 3
+          },
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": true,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": true,
+        "started": true,
+        "message": "已开始【魂河阵纹残留】，需静心耗时 20秒，结束后将自动完成并发放奖励！",
+        "delta": {
+          "copper": 550000,
+          "items": {
+            "mat_v12_soul_sand": 3
+          },
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "onMap": "xii_m03_counterflow_abyss",
+        "currentMap": "xii_m03_counterflow_abyss",
+        "repeatExpectation": {
+          "copper": 550000,
+          "items": [
+            {
+              "itemId": "mat_v12_soul_sand",
+              "count": 3
+            },
+            {
+              "itemId": "mat_v12_primordial_l1_fragment",
+              "count": 1,
+              "chance": 0.18
+            }
+          ]
+        },
+        "matchesRepeatReward": true,
+        "note": "Repeatable node second claim grants repeatRewards only (copper + material ± L1 chance), never first rewards or dao/research/relic.",
+        "cooldownBlock": {
+          "startAttemptOk": false,
+          "message": "请在所属地图空闲且冷却结束后探索。"
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m04_nameless_tomb_stele",
+      "kind": "node",
+      "mapId": "xii_m04_emperor_burial_waste",
+      "category": "side",
+      "group": "C",
+      "type": "支线",
+      "trigger": "完成节点（timed_observation）",
+      "frozen": {
+        "copper": 900000,
+        "items": {
+          "mat_v12_burial_iron": 2
+        },
+        "flags": [
+          "flag_v12_m04_stele_rubbed"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 900000,
+        "items": {
+          "mat_v12_burial_iron": 2
+        },
+        "flags": [
+          "flag_v12_m04_stele_rubbed"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 900000,
+          "items": {
+            "mat_v12_burial_iron": 2
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_m04_stele_rubbed"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m04_emperor_bone_deposit",
+      "kind": "node",
+      "mapId": "xii_m04_emperor_burial_waste",
+      "category": "side",
+      "group": "C",
+      "type": "支线",
+      "trigger": "完成节点（timed_observation）",
+      "frozen": {
+        "copper": 1100000,
+        "items": {
+          "mat_v12_burial_iron": 2
+        },
+        "flags": [
+          "flag_v12_m04_bones_identified"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1100000,
+        "items": {
+          "mat_v12_burial_iron": 2
+        },
+        "flags": [
+          "flag_v12_m04_bones_identified"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1100000,
+          "items": {
+            "mat_v12_burial_iron": 2
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_m04_bones_identified"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m04_ancient_war_scars",
+      "kind": "node",
+      "mapId": "xii_m04_emperor_burial_waste",
+      "category": "side",
+      "group": "C",
+      "type": "支线(补)",
+      "trigger": "完成节点（investigate）",
+      "frozen": {
+        "copper": 1300000,
+        "items": {},
+        "flags": [
+          "flag_v12_m04_emperor_life_restored"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1300000,
+        "items": {},
+        "flags": [
+          "flag_v12_m04_emperor_life_restored"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1300000,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_m04_emperor_life_restored"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m04_untainted_remains",
+      "kind": "node",
+      "mapId": "xii_m04_emperor_burial_waste",
+      "category": "hidden",
+      "group": "D",
+      "type": "隐藏",
+      "trigger": "完成节点（npc_dialogue）",
+      "frozen": {
+        "copper": 1600000,
+        "items": {
+          "mat_v12_burial_iron": 3
+        },
+        "flags": [
+          "flag_v12_hid_m04_untainted_done"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1600000,
+        "items": {
+          "mat_v12_burial_iron": 3
+        },
+        "flags": [
+          "flag_v12_hid_m04_untainted_done"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1600000,
+          "items": {
+            "mat_v12_burial_iron": 3
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_hid_m04_untainted_done"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m04_burial_soil_stratum",
+      "kind": "node",
+      "mapId": "xii_m04_emperor_burial_waste",
+      "category": "repeatable",
+      "group": "E",
+      "type": "可重复",
+      "trigger": "完成节点（timed_observation）",
+      "frozen": {
+        "copper": 900000,
+        "items": {
+          "mat_v12_burial_iron": 3
+        },
+        "flags": [],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 900000,
+        "items": {
+          "mat_v12_burial_iron": 3
+        },
+        "flags": [],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 900000,
+          "items": {
+            "mat_v12_burial_iron": 3
+          },
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": true,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": true,
+        "started": true,
+        "message": "已开始【葬土沉积层】，需静心耗时 15秒，结束后将自动完成并发放奖励！",
+        "delta": {
+          "copper": 400000,
+          "items": {
+            "mat_v12_burial_iron": 2
+          },
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "onMap": "xii_m04_emperor_burial_waste",
+        "currentMap": "xii_m04_emperor_burial_waste",
+        "repeatExpectation": {
+          "copper": 400000,
+          "items": [
+            {
+              "itemId": "mat_v12_burial_iron",
+              "count": [
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "matchesRepeatReward": true,
+        "note": "Repeatable node second claim grants repeatRewards only (copper + material ± L1 chance), never first rewards or dao/research/relic.",
+        "cooldownBlock": {
+          "startAttemptOk": false,
+          "message": "请在所属地图空闲且冷却结束后探索。"
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m05_three_coffin_seal",
+      "kind": "node",
+      "mapId": "xii_m05_myriad_emperor_mausoleum",
+      "category": "main",
+      "group": "A",
+      "type": "主线(机)",
+      "trigger": "完成节点（puzzle_trial）",
+      "frozen": {
+        "copper": 2200000,
+        "items": {
+          "mat_v12_burial_iron": 3
+        },
+        "flags": [
+          "flag_v12_puz_m05_coffins_sealed"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 2200000,
+        "items": {
+          "mat_v12_burial_iron": 3
+        },
+        "flags": [
+          "flag_v12_puz_m05_coffins_sealed"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 2200000,
+          "items": {
+            "mat_v12_burial_iron": 3
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_puz_m05_s1",
+            "flag_v12_puz_m05_s2",
+            "flag_v12_puz_m05_s3",
+            "flag_v12_puz_m05_coffins_sealed"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m05_coffin_eulogy",
+      "kind": "node",
+      "mapId": "xii_m05_myriad_emperor_mausoleum",
+      "category": "side",
+      "group": "C",
+      "type": "支线",
+      "trigger": "完成节点（timed_observation）",
+      "frozen": {
+        "copper": 1100000,
+        "items": {
+          "mat_v12_burial_iron": 2
+        },
+        "flags": [
+          "flag_v12_m05_eulogy_decoded"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1100000,
+        "items": {
+          "mat_v12_burial_iron": 2
+        },
+        "flags": [
+          "flag_v12_m05_eulogy_decoded"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1100000,
+          "items": {
+            "mat_v12_burial_iron": 2
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_m05_eulogy_decoded"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m05_mausoleum_seal_log",
+      "kind": "node",
+      "mapId": "xii_m05_myriad_emperor_mausoleum",
+      "category": "side",
+      "group": "C",
+      "type": "支线(补)",
+      "trigger": "完成节点（timed_observation）",
+      "frozen": {
+        "copper": 1300000,
+        "items": {
+          "mat_v12_primordial_l1_fragment": 1
+        },
+        "flags": [
+          "flag_v12_m05_seal_log_checked"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1300000,
+        "items": {
+          "mat_v12_primordial_l1_fragment": 1
+        },
+        "flags": [
+          "flag_v12_m05_seal_log_checked"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1300000,
+          "items": {
+            "mat_v12_primordial_l1_fragment": 1
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_m05_seal_log_checked"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m05_sealed_emperor_will",
+      "kind": "node",
+      "mapId": "xii_m05_myriad_emperor_mausoleum",
+      "category": "hidden",
+      "group": "D",
+      "type": "隐藏",
+      "trigger": "完成节点（npc_dialogue）",
+      "frozen": {
+        "copper": 1700000,
+        "items": {
+          "mat_v12_burial_iron": 3
+        },
+        "flags": [
+          "flag_v12_hid_m05_will_done"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1700000,
+        "items": {
+          "mat_v12_burial_iron": 3
+        },
+        "flags": [
+          "flag_v12_hid_m05_will_done"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1700000,
+          "items": {
+            "mat_v12_burial_iron": 3
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_hid_m05_will_done"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m05_coffin_periphery",
+      "kind": "node",
+      "mapId": "xii_m05_myriad_emperor_mausoleum",
+      "category": "repeatable",
+      "group": "E",
+      "type": "可重复",
+      "trigger": "完成节点（timed_observation）",
+      "frozen": {
+        "copper": 1000000,
+        "items": {
+          "mat_v12_burial_iron": 3
+        },
+        "flags": [],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1000000,
+        "items": {
+          "mat_v12_burial_iron": 3
+        },
+        "flags": [],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1000000,
+          "items": {
+            "mat_v12_burial_iron": 3
+          },
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": true,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": true,
+        "started": true,
+        "message": "已开始【沉眠棺群外围】，需静心耗时 18秒，结束后将自动完成并发放奖励！",
+        "delta": {
+          "copper": 500000,
+          "items": {
+            "mat_v12_burial_iron": 2
+          },
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "onMap": "xii_m05_myriad_emperor_mausoleum",
+        "currentMap": "xii_m05_myriad_emperor_mausoleum",
+        "repeatExpectation": {
+          "copper": 500000,
+          "items": [
+            {
+              "itemId": "mat_v12_burial_iron",
+              "count": [
+                2,
+                3
+              ]
+            },
+            {
+              "itemId": "mat_v12_primordial_l1_fragment",
+              "count": 1,
+              "chance": 0.12
+            }
+          ]
+        },
+        "matchesRepeatReward": true,
+        "note": "Repeatable node second claim grants repeatRewards only (copper + material ± L1 chance), never first rewards or dao/research/relic.",
+        "cooldownBlock": {
+          "startAttemptOk": false,
+          "message": "请在所属地图空闲且冷却结束后探索。"
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m06_revival_altar_hub",
+      "kind": "node",
+      "mapId": "xii_m06_black_coffin_sacrifice_cavern",
+      "category": "main",
+      "group": "B",
+      "type": "主线",
+      "trigger": "完成节点（timed_observation）",
+      "frozen": {
+        "copper": 2000000,
+        "items": {
+          "mat_v12_burial_iron": 3
+        },
+        "flags": [
+          "flag_v12_m06_revival_hub_cut"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 2000000,
+        "items": {
+          "mat_v12_burial_iron": 3
+        },
+        "flags": [
+          "flag_v12_m06_revival_hub_cut"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 2000000,
+          "items": {
+            "mat_v12_burial_iron": 3
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_m06_revival_hub_cut"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m06_emperor_seal_ruins",
+      "kind": "node",
+      "mapId": "xii_m06_black_coffin_sacrifice_cavern",
+      "category": "side",
+      "group": "C",
+      "type": "支线",
+      "trigger": "完成节点（timed_observation）",
+      "frozen": {
+        "copper": 1200000,
+        "items": {
+          "mat_v12_burial_iron": 2
+        },
+        "flags": [
+          "flag_v12_m06_seal_ruins_checked"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1200000,
+        "items": {
+          "mat_v12_burial_iron": 2
+        },
+        "flags": [
+          "flag_v12_m06_seal_ruins_checked"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1200000,
+          "items": {
+            "mat_v12_burial_iron": 2
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_m06_seal_ruins_checked"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m06_altar_power_outflow",
+      "kind": "node",
+      "mapId": "xii_m06_black_coffin_sacrifice_cavern",
+      "category": "side",
+      "group": "C",
+      "type": "支线(补)",
+      "trigger": "完成节点（investigate）",
+      "frozen": {
+        "copper": 1500000,
+        "items": {
+          "mat_v12_primordial_l1_fragment": 1
+        },
+        "flags": [
+          "flag_v12_m06_outflow_traced"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1500000,
+        "items": {
+          "mat_v12_primordial_l1_fragment": 1
+        },
+        "flags": [
+          "flag_v12_m06_outflow_traced"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1500000,
+          "items": {
+            "mat_v12_primordial_l1_fragment": 1
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_m06_outflow_traced"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m06_empty_coffin_outside",
+      "kind": "node",
+      "mapId": "xii_m06_black_coffin_sacrifice_cavern",
+      "category": "hidden",
+      "group": "D",
+      "type": "隐藏",
+      "trigger": "完成节点（investigate）",
+      "frozen": {
+        "copper": 1900000,
+        "items": {
+          "pill_v12_clear_origin_elixir": 1
+        },
+        "flags": [
+          "flag_v12_hid_m06_empty_coffin_done"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1900000,
+        "items": {
+          "pill_v12_clear_origin_elixir": 1
+        },
+        "flags": [
+          "flag_v12_hid_m06_empty_coffin_done"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1900000,
+          "items": {
+            "pill_v12_clear_origin_elixir": 1
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_hid_m06_empty_coffin_done"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m06_black_coffin_residue",
+      "kind": "node",
+      "mapId": "xii_m06_black_coffin_sacrifice_cavern",
+      "category": "repeatable",
+      "group": "E",
+      "type": "可重复",
+      "trigger": "完成节点（timed_observation）",
+      "frozen": {
+        "copper": 1100000,
+        "items": {
+          "mat_v12_burial_iron": 3
+        },
+        "flags": [],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1100000,
+        "items": {
+          "mat_v12_burial_iron": 3
+        },
+        "flags": [],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1100000,
+          "items": {
+            "mat_v12_burial_iron": 3
+          },
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": true,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": true,
+        "started": true,
+        "message": "已开始【黑棺残留物】，需静心耗时 20秒，结束后将自动完成并发放奖励！",
+        "delta": {
+          "copper": 600000,
+          "items": {
+            "mat_v12_primordial_l1_fragment": 1,
+            "mat_v12_burial_iron": 3
+          },
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "onMap": "xii_m06_black_coffin_sacrifice_cavern",
+        "currentMap": "xii_m06_black_coffin_sacrifice_cavern",
+        "repeatExpectation": {
+          "copper": 600000,
+          "items": [
+            {
+              "itemId": "mat_v12_burial_iron",
+              "count": 3
+            },
+            {
+              "itemId": "mat_v12_primordial_l1_fragment",
+              "count": 1,
+              "chance": 0.18
+            }
+          ]
+        },
+        "matchesRepeatReward": true,
+        "note": "Repeatable node second claim grants repeatRewards only (copper + material ± L1 chance), never first rewards or dao/research/relic.",
+        "cooldownBlock": {
+          "startAttemptOk": false,
+          "message": "请在所属地图空闲且冷却结束后探索。"
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m07_sunken_star_ruins",
+      "kind": "node",
+      "mapId": "xii_m07_east_pole_sunken_star",
+      "category": "side",
+      "group": "C",
+      "type": "支线",
+      "trigger": "完成节点（timed_observation）",
+      "frozen": {
+        "copper": 1000000,
+        "items": {
+          "mat_v12_star_vein_gold": 2
+        },
+        "flags": [
+          "flag_v12_m07_star_ruins_checked"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1000000,
+        "items": {
+          "mat_v12_star_vein_gold": 2
+        },
+        "flags": [
+          "flag_v12_m07_star_ruins_checked"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1000000,
+          "items": {
+            "mat_v12_star_vein_gold": 2
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_m07_star_ruins_checked"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m07_ancient_boundary_stele",
+      "kind": "node",
+      "mapId": "xii_m07_east_pole_sunken_star",
+      "category": "side",
+      "group": "C",
+      "type": "支线",
+      "trigger": "完成节点（timed_observation）",
+      "frozen": {
+        "copper": 1200000,
+        "items": {
+          "mat_v12_star_vein_gold": 2
+        },
+        "flags": [
+          "flag_v12_m07_boundary_stele_read"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1200000,
+        "items": {
+          "mat_v12_star_vein_gold": 2
+        },
+        "flags": [
+          "flag_v12_m07_boundary_stele_read"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1200000,
+          "items": {
+            "mat_v12_star_vein_gold": 2
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_m07_boundary_stele_read"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m07_star_rune_restore",
+      "kind": "node",
+      "mapId": "xii_m07_east_pole_sunken_star",
+      "category": "side",
+      "group": "C",
+      "type": "支线(补)",
+      "trigger": "完成节点（investigate）",
+      "frozen": {
+        "copper": 1400000,
+        "items": {},
+        "flags": [
+          "flag_v12_m07_star_rune_restored"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1400000,
+        "items": {},
+        "flags": [
+          "flag_v12_m07_star_rune_restored"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1400000,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_m07_star_rune_restored"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m07_immovable_star",
+      "kind": "node",
+      "mapId": "xii_m07_east_pole_sunken_star",
+      "category": "hidden",
+      "group": "D",
+      "type": "隐藏",
+      "trigger": "完成节点（investigate）",
+      "frozen": {
+        "copper": 1700000,
+        "items": {
+          "mat_v12_star_vein_gold": 3
+        },
+        "flags": [
+          "flag_v12_hid_m07_star_done"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1700000,
+        "items": {
+          "mat_v12_star_vein_gold": 3
+        },
+        "flags": [
+          "flag_v12_hid_m07_star_done"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1700000,
+          "items": {
+            "mat_v12_star_vein_gold": 3
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_hid_m07_star_done"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m07_sunken_star_ore",
+      "kind": "node",
+      "mapId": "xii_m07_east_pole_sunken_star",
+      "category": "repeatable",
+      "group": "E",
+      "type": "可重复",
+      "trigger": "完成节点（timed_observation）",
+      "frozen": {
+        "copper": 1000000,
+        "items": {
+          "mat_v12_star_vein_gold": 3
+        },
+        "flags": [],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1000000,
+        "items": {
+          "mat_v12_star_vein_gold": 3
+        },
+        "flags": [],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1000000,
+          "items": {
+            "mat_v12_star_vein_gold": 3
+          },
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": true,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": true,
+        "started": true,
+        "message": "已开始【沉星矿层】，需静心耗时 15秒，结束后将自动完成并发放奖励！",
+        "delta": {
+          "copper": 450000,
+          "items": {
+            "mat_v12_star_vein_gold": 3
+          },
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "onMap": "xii_m07_east_pole_sunken_star",
+        "currentMap": "xii_m07_east_pole_sunken_star",
+        "repeatExpectation": {
+          "copper": 450000,
+          "items": [
+            {
+              "itemId": "mat_v12_star_vein_gold",
+              "count": [
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "matchesRepeatReward": true,
+        "note": "Repeatable node second claim grants repeatRewards only (copper + material ± L1 chance), never first rewards or dao/research/relic.",
+        "cooldownBlock": {
+          "startAttemptOk": false,
+          "message": "请在所属地图空闲且冷却结束后探索。"
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m08_four_poles_coord_array",
+      "kind": "node",
+      "mapId": "xii_m08_four_poles_broken_plain",
+      "category": "main",
+      "group": "A",
+      "type": "主线(机)",
+      "trigger": "完成节点（puzzle_trial）",
+      "frozen": {
+        "copper": 2500000,
+        "items": {
+          "mat_v12_star_vein_gold": 3
+        },
+        "flags": [
+          "flag_v12_puz_m08_coords_calibrated"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 2500000,
+        "items": {
+          "mat_v12_star_vein_gold": 3
+        },
+        "flags": [
+          "flag_v12_puz_m08_coords_calibrated"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 2500000,
+          "items": {
+            "mat_v12_star_vein_gold": 3
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_puz_m08_s1",
+            "flag_v12_puz_m08_s2",
+            "flag_v12_puz_m08_s3",
+            "flag_v12_puz_m08_s4",
+            "flag_v12_puz_m08_coords_calibrated"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m08_shattered_boundary_stele",
+      "kind": "node",
+      "mapId": "xii_m08_four_poles_broken_plain",
+      "category": "side",
+      "group": "C",
+      "type": "支线",
+      "trigger": "完成节点（timed_observation）",
+      "frozen": {
+        "copper": 1200000,
+        "items": {
+          "mat_v12_star_vein_gold": 2
+        },
+        "flags": [
+          "flag_v12_m08_broken_stele_read"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1200000,
+        "items": {
+          "mat_v12_star_vein_gold": 2
+        },
+        "flags": [
+          "flag_v12_m08_broken_stele_read"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1200000,
+          "items": {
+            "mat_v12_star_vein_gold": 2
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_m08_broken_stele_read"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m08_lost_realm_coords",
+      "kind": "node",
+      "mapId": "xii_m08_four_poles_broken_plain",
+      "category": "side",
+      "group": "C",
+      "type": "支线(补)",
+      "trigger": "完成节点（timed_observation）",
+      "frozen": {
+        "copper": 1400000,
+        "items": {
+          "mat_v12_primordial_l1_fragment": 1
+        },
+        "flags": [
+          "flag_v12_m08_lost_coords_mapped"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1400000,
+        "items": {
+          "mat_v12_primordial_l1_fragment": 1
+        },
+        "flags": [
+          "flag_v12_m08_lost_coords_mapped"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1400000,
+          "items": {
+            "mat_v12_primordial_l1_fragment": 1
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_m08_lost_coords_mapped"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m08_rift_interlayer_ruins",
+      "kind": "node",
+      "mapId": "xii_m08_four_poles_broken_plain",
+      "category": "hidden",
+      "group": "D",
+      "type": "隐藏",
+      "trigger": "完成节点（investigate）",
+      "frozen": {
+        "copper": 1800000,
+        "items": {
+          "mat_v12_star_vein_gold": 3
+        },
+        "flags": [
+          "flag_v12_hid_m08_interlayer_done"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1800000,
+        "items": {
+          "mat_v12_star_vein_gold": 3
+        },
+        "flags": [
+          "flag_v12_hid_m08_interlayer_done"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1800000,
+          "items": {
+            "mat_v12_star_vein_gold": 3
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_hid_m08_interlayer_done"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m08_domain_rift",
+      "kind": "node",
+      "mapId": "xii_m08_four_poles_broken_plain",
+      "category": "repeatable",
+      "group": "E",
+      "type": "可重复",
+      "trigger": "完成节点（timed_observation）",
+      "frozen": {
+        "copper": 1100000,
+        "items": {
+          "mat_v12_star_vein_gold": 3
+        },
+        "flags": [],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1100000,
+        "items": {
+          "mat_v12_star_vein_gold": 3
+        },
+        "flags": [],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1100000,
+          "items": {
+            "mat_v12_star_vein_gold": 3
+          },
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": true,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": true,
+        "started": true,
+        "message": "已开始【界域裂隙】，需静心耗时 18秒，结束后将自动完成并发放奖励！",
+        "delta": {
+          "copper": 550000,
+          "items": {
+            "mat_v12_star_vein_gold": 3
+          },
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "onMap": "xii_m08_four_poles_broken_plain",
+        "currentMap": "xii_m08_four_poles_broken_plain",
+        "repeatExpectation": {
+          "copper": 550000,
+          "items": [
+            {
+              "itemId": "mat_v12_star_vein_gold",
+              "count": [
+                2,
+                3
+              ]
+            },
+            {
+              "itemId": "mat_v12_primordial_l1_fragment",
+              "count": 1,
+              "chance": 0.12
+            }
+          ]
+        },
+        "matchesRepeatReward": true,
+        "note": "Repeatable node second claim grants repeatRewards only (copper + material ± L1 chance), never first rewards or dao/research/relic.",
+        "cooldownBlock": {
+          "startAttemptOk": false,
+          "message": "请在所属地图空闲且冷却结束后探索。"
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m09_four_poles_law_hub",
+      "kind": "node",
+      "mapId": "xii_m09_prison_pillar_abyss",
+      "category": "main",
+      "group": "B",
+      "type": "主线",
+      "trigger": "完成节点（timed_observation）",
+      "frozen": {
+        "copper": 2200000,
+        "items": {
+          "mat_v12_star_vein_gold": 3
+        },
+        "flags": [
+          "flag_v12_m09_law_hub_vented"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 2200000,
+        "items": {
+          "mat_v12_star_vein_gold": 3
+        },
+        "flags": [
+          "flag_v12_m09_law_hub_vented"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 2200000,
+          "items": {
+            "mat_v12_star_vein_gold": 3
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_m09_law_hub_vented"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m09_pillar_rune_carving",
+      "kind": "node",
+      "mapId": "xii_m09_prison_pillar_abyss",
+      "category": "side",
+      "group": "C",
+      "type": "支线",
+      "trigger": "完成节点（timed_observation）",
+      "frozen": {
+        "copper": 1300000,
+        "items": {
+          "mat_v12_star_vein_gold": 2
+        },
+        "flags": [
+          "flag_v12_m09_pillar_carving_read"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1300000,
+        "items": {
+          "mat_v12_star_vein_gold": 2
+        },
+        "flags": [
+          "flag_v12_m09_pillar_carving_read"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1300000,
+          "items": {
+            "mat_v12_star_vein_gold": 2
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_m09_pillar_carving_read"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m09_pillar_seal_history",
+      "kind": "node",
+      "mapId": "xii_m09_prison_pillar_abyss",
+      "category": "side",
+      "group": "C",
+      "type": "支线(补)",
+      "trigger": "完成节点（investigate）",
+      "frozen": {
+        "copper": 1600000,
+        "items": {
+          "mat_v12_primordial_l1_fragment": 1
+        },
+        "flags": [
+          "flag_v12_m09_seal_history_logged"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1600000,
+        "items": {
+          "mat_v12_primordial_l1_fragment": 1
+        },
+        "flags": [
+          "flag_v12_m09_seal_history_logged"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1600000,
+          "items": {
+            "mat_v12_primordial_l1_fragment": 1
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_m09_seal_history_logged"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m09_coords_beyond_poles",
+      "kind": "node",
+      "mapId": "xii_m09_prison_pillar_abyss",
+      "category": "hidden",
+      "group": "D",
+      "type": "隐藏",
+      "trigger": "完成节点（investigate）",
+      "frozen": {
+        "copper": 2000000,
+        "items": {
+          "pill_v12_clear_origin_elixir": 1
+        },
+        "flags": [
+          "flag_v12_hid_m09_beyond_done"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 2000000,
+        "items": {
+          "pill_v12_clear_origin_elixir": 1
+        },
+        "flags": [
+          "flag_v12_hid_m09_beyond_done"
+        ],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 2000000,
+          "items": {
+            "pill_v12_clear_origin_elixir": 1
+          },
+          "newRelics": [],
+          "newFlags": [
+            "flag_v12_hid_m09_beyond_done"
+          ],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "node_v12_m09_pillar_law_residue",
+      "kind": "node",
+      "mapId": "xii_m09_prison_pillar_abyss",
+      "category": "repeatable",
+      "group": "E",
+      "type": "可重复",
+      "trigger": "完成节点（timed_observation）",
+      "frozen": {
+        "copper": 1200000,
+        "items": {
+          "mat_v12_star_vein_gold": 3
+        },
+        "flags": [],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 1200000,
+        "items": {
+          "mat_v12_star_vein_gold": 3
+        },
+        "flags": [],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "T.complete → production exploration API",
+        "delta": {
+          "copper": 1200000,
+          "items": {
+            "mat_v12_star_vein_gold": 3
+          },
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": true,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": true,
+        "started": true,
+        "message": "已开始【天柱法则残片】，需静心耗时 20秒，结束后将自动完成并发放奖励！",
+        "delta": {
+          "copper": 650000,
+          "items": {
+            "mat_v12_star_vein_gold": 3
+          },
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "onMap": "xii_m09_prison_pillar_abyss",
+        "currentMap": "xii_m09_prison_pillar_abyss",
+        "repeatExpectation": {
+          "copper": 650000,
+          "items": [
+            {
+              "itemId": "mat_v12_star_vein_gold",
+              "count": 3
+            },
+            {
+              "itemId": "mat_v12_primordial_l1_fragment",
+              "count": 1,
+              "chance": 0.18
+            }
+          ]
+        },
+        "matchesRepeatReward": true,
+        "note": "Repeatable node second claim grants repeatRewards only (copper + material ± L1 chance), never first rewards or dao/research/relic.",
+        "cooldownBlock": {
+          "startAttemptOk": false,
+          "message": "请在所属地图空闲且冷却结束后探索。"
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "q_v12_side_m01_unreturned_ferry",
+      "kind": "side_quest",
+      "mapId": "xii_m01_wan_hun_ferry",
+      "category": "side",
+      "group": "F",
+      "type": "支线任务",
+      "trigger": "地图面板/调查 node_v12_m01_abandoned_ferry 触发；前置 flag_v12_m01_ferry_checked",
+      "frozen": {
+        "copper": 3000000,
+        "items": {
+          "mat_v12_soul_sand": 4
+        },
+        "flags": [],
+        "relic": "relic_xii_c01_broken_soul_lantern",
+        "title": null
+      },
+      "production": {
+        "copper": 3000000,
+        "items": {
+          "mat_v12_soul_sand": 4
+        },
+        "flags": [],
+        "relic": "relic_xii_c01_broken_soul_lantern",
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "delta": {
+          "copper": 3000000,
+          "items": {
+            "mat_v12_soul_sand": 4
+          },
+          "newRelics": [
+            "relic_xii_c01_broken_soul_lantern"
+          ],
+          "newFlags": []
+        },
+        "combinedDelta": {
+          "copper": 3000000,
+          "items": {
+            "mat_v12_soul_sand": 4
+          },
+          "newRelics": [
+            "relic_xii_c01_broken_soul_lantern"
+          ],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "triggeredAchievements": [],
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "q_v12_side_m02_forgotten_epoch",
+      "kind": "side_quest",
+      "mapId": "xii_m02_jiu_qu_soul_river",
+      "category": "side",
+      "group": "F",
+      "type": "支线任务",
+      "trigger": "调查 node_v12_m02_epoch_echo_stone 触发；前置 flag_v12_m02_flow_verified",
+      "frozen": {
+        "copper": 3500000,
+        "items": {
+          "mat_v12_soul_sand": 4,
+          "mat_v12_primordial_l1_fragment": 1
+        },
+        "flags": [],
+        "relic": "relic_xii_c02_jiuqu_soul_stone",
+        "title": null
+      },
+      "production": {
+        "copper": 3500000,
+        "items": {
+          "mat_v12_soul_sand": 4,
+          "mat_v12_primordial_l1_fragment": 1
+        },
+        "flags": [],
+        "relic": "relic_xii_c02_jiuqu_soul_stone",
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "delta": {
+          "copper": 3500000,
+          "items": {
+            "mat_v12_soul_sand": 4,
+            "mat_v12_primordial_l1_fragment": 1
+          },
+          "newRelics": [
+            "relic_xii_c02_jiuqu_soul_stone"
+          ],
+          "newFlags": []
+        },
+        "combinedDelta": {
+          "copper": 3500000,
+          "items": {
+            "mat_v12_soul_sand": 4,
+            "mat_v12_primordial_l1_fragment": 1
+          },
+          "newRelics": [
+            "relic_xii_c02_jiuqu_soul_stone"
+          ],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "triggeredAchievements": [],
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "q_v12_side_m03_upstream_walker",
+      "kind": "side_quest",
+      "mapId": "xii_m03_counterflow_abyss",
+      "category": "side",
+      "group": "F",
+      "type": "支线任务",
+      "trigger": "调查 node_v12_m03_soul_stele_shard 触发；前置 flag_v12_m03_array_cleared",
+      "frozen": {
+        "copper": 4000000,
+        "items": {
+          "pill_v12_clear_origin_elixir": 1
+        },
+        "flags": [
+          "flag_v12_prep_soul_river_ready"
+        ],
+        "relic": "relic_xii_c03_counterflow_stele",
+        "title": null
+      },
+      "production": {
+        "copper": 4000000,
+        "items": {
+          "pill_v12_clear_origin_elixir": 1
+        },
+        "flags": [
+          "flag_v12_prep_soul_river_ready"
+        ],
+        "relic": "relic_xii_c03_counterflow_stele",
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "delta": {
+          "copper": 4000000,
+          "items": {
+            "pill_v12_clear_origin_elixir": 1
+          },
+          "newRelics": [
+            "relic_xii_c03_counterflow_stele"
+          ],
+          "newFlags": [
+            "flag_v12_prep_soul_river_ready"
+          ]
+        },
+        "combinedDelta": {
+          "copper": 14000000,
+          "items": {
+            "mat_v12_soul_sand": 10,
+            "pill_v12_clear_origin_elixir": 3
+          },
+          "newRelics": [
+            "relic_xii_c03_counterflow_stele"
+          ],
+          "newFlags": [
+            "flag_v12_prep_soul_river_ready"
+          ],
+          "achChanged": [
+            "ach_v12_soul_river_seeker"
+          ]
+        },
+        "triggeredAchievements": [
+          "ach_v12_soul_river_seeker"
+        ],
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "q_v12_side_m04_nameless_emperor",
+      "kind": "side_quest",
+      "mapId": "xii_m04_emperor_burial_waste",
+      "category": "side",
+      "group": "F",
+      "type": "支线任务",
+      "trigger": "调查 node_v12_m04_nameless_tomb_stele 触发；前置 flag_v12_m04_tomb_surveyed",
+      "frozen": {
+        "copper": 3500000,
+        "items": {
+          "mat_v12_burial_iron": 4
+        },
+        "flags": [],
+        "relic": "relic_xii_c04_nameless_emperor_rubbing",
+        "title": null
+      },
+      "production": {
+        "copper": 3500000,
+        "items": {
+          "mat_v12_burial_iron": 4
+        },
+        "flags": [],
+        "relic": "relic_xii_c04_nameless_emperor_rubbing",
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "delta": {
+          "copper": 3500000,
+          "items": {
+            "mat_v12_burial_iron": 4
+          },
+          "newRelics": [
+            "relic_xii_c04_nameless_emperor_rubbing"
+          ],
+          "newFlags": []
+        },
+        "combinedDelta": {
+          "copper": 3500000,
+          "items": {
+            "mat_v12_burial_iron": 4
+          },
+          "newRelics": [
+            "relic_xii_c04_nameless_emperor_rubbing"
+          ],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "triggeredAchievements": [],
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "q_v12_side_m05_last_voice_in_coffin",
+      "kind": "side_quest",
+      "mapId": "xii_m05_myriad_emperor_mausoleum",
+      "category": "side",
+      "group": "F",
+      "type": "支线任务",
+      "trigger": "调查 node_v12_m05_coffin_eulogy 触发；前置 flag_v12_m05_illusion_resisted",
+      "frozen": {
+        "copper": 4000000,
+        "items": {
+          "mat_v12_burial_iron": 4,
+          "mat_v12_primordial_l1_fragment": 1
+        },
+        "flags": [],
+        "relic": "relic_xii_c05_slumber_coffin_eulogy",
+        "title": null
+      },
+      "production": {
+        "copper": 4000000,
+        "items": {
+          "mat_v12_burial_iron": 4,
+          "mat_v12_primordial_l1_fragment": 1
+        },
+        "flags": [],
+        "relic": "relic_xii_c05_slumber_coffin_eulogy",
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "delta": {
+          "copper": 4000000,
+          "items": {
+            "mat_v12_primordial_l1_fragment": 1,
+            "mat_v12_burial_iron": 4
+          },
+          "newRelics": [
+            "relic_xii_c05_slumber_coffin_eulogy"
+          ],
+          "newFlags": []
+        },
+        "combinedDelta": {
+          "copper": 4000000,
+          "items": {
+            "mat_v12_primordial_l1_fragment": 1,
+            "mat_v12_burial_iron": 4
+          },
+          "newRelics": [
+            "relic_xii_c05_slumber_coffin_eulogy"
+          ],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "triggeredAchievements": [],
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "q_v12_side_m06_beyond_black_coffin",
+      "kind": "side_quest",
+      "mapId": "xii_m06_black_coffin_sacrifice_cavern",
+      "category": "side",
+      "group": "F",
+      "type": "支线任务",
+      "trigger": "调查 node_v12_m06_emperor_seal_ruins 触发；前置 flag_v12_m06_altar_broken",
+      "frozen": {
+        "copper": 4500000,
+        "items": {
+          "pill_v12_clear_origin_elixir": 1
+        },
+        "flags": [
+          "flag_v12_prep_tomb_coffin_ready"
+        ],
+        "relic": "relic_xii_c06_black_coffin_seal_shard",
+        "title": null
+      },
+      "production": {
+        "copper": 4500000,
+        "items": {
+          "pill_v12_clear_origin_elixir": 1
+        },
+        "flags": [
+          "flag_v12_prep_tomb_coffin_ready"
+        ],
+        "relic": "relic_xii_c06_black_coffin_seal_shard",
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "delta": {
+          "copper": 4500000,
+          "items": {
+            "pill_v12_clear_origin_elixir": 1
+          },
+          "newRelics": [
+            "relic_xii_c06_black_coffin_seal_shard"
+          ],
+          "newFlags": [
+            "flag_v12_prep_tomb_coffin_ready"
+          ]
+        },
+        "combinedDelta": {
+          "copper": 16500000,
+          "items": {
+            "pill_v12_clear_origin_elixir": 3,
+            "mat_v12_burial_iron": 10
+          },
+          "newRelics": [
+            "relic_xii_c06_black_coffin_seal_shard"
+          ],
+          "newFlags": [
+            "flag_v12_prep_tomb_coffin_ready"
+          ],
+          "achChanged": [
+            "ach_v12_tomb_guardian"
+          ]
+        },
+        "triggeredAchievements": [
+          "ach_v12_tomb_guardian"
+        ],
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "q_v12_side_m07_unfalling_star",
+      "kind": "side_quest",
+      "mapId": "xii_m07_east_pole_sunken_star",
+      "category": "side",
+      "group": "F",
+      "type": "支线任务",
+      "trigger": "调查 node_v12_m07_sunken_star_ruins 触发；前置 flag_v12_m07_east_mapped",
+      "frozen": {
+        "copper": 4000000,
+        "items": {
+          "mat_v12_star_vein_gold": 4
+        },
+        "flags": [],
+        "relic": "relic_xii_c07_east_pole_boundary_stone",
+        "title": null
+      },
+      "production": {
+        "copper": 4000000,
+        "items": {
+          "mat_v12_star_vein_gold": 4
+        },
+        "flags": [],
+        "relic": "relic_xii_c07_east_pole_boundary_stone",
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "delta": {
+          "copper": 4000000,
+          "items": {
+            "mat_v12_star_vein_gold": 4
+          },
+          "newRelics": [
+            "relic_xii_c07_east_pole_boundary_stone"
+          ],
+          "newFlags": []
+        },
+        "combinedDelta": {
+          "copper": 4000000,
+          "items": {
+            "mat_v12_star_vein_gold": 4
+          },
+          "newRelics": [
+            "relic_xii_c07_east_pole_boundary_stone"
+          ],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "triggeredAchievements": [],
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "q_v12_side_m08_beyond_broken_plain",
+      "kind": "side_quest",
+      "mapId": "xii_m08_four_poles_broken_plain",
+      "category": "side",
+      "group": "F",
+      "type": "支线任务",
+      "trigger": "调查 node_v12_m08_shattered_boundary_stele 触发；前置 flag_v12_m08_warning_seen",
+      "frozen": {
+        "copper": 4500000,
+        "items": {
+          "mat_v12_star_vein_gold": 4,
+          "mat_v12_primordial_l1_fragment": 1
+        },
+        "flags": [],
+        "relic": "relic_xii_c08_broken_plain_stele_shard",
+        "title": null
+      },
+      "production": {
+        "copper": 4500000,
+        "items": {
+          "mat_v12_star_vein_gold": 4,
+          "mat_v12_primordial_l1_fragment": 1
+        },
+        "flags": [],
+        "relic": "relic_xii_c08_broken_plain_stele_shard",
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "delta": {
+          "copper": 4500000,
+          "items": {
+            "mat_v12_primordial_l1_fragment": 1,
+            "mat_v12_star_vein_gold": 4
+          },
+          "newRelics": [
+            "relic_xii_c08_broken_plain_stele_shard"
+          ],
+          "newFlags": []
+        },
+        "combinedDelta": {
+          "copper": 4500000,
+          "items": {
+            "mat_v12_primordial_l1_fragment": 1,
+            "mat_v12_star_vein_gold": 4
+          },
+          "newRelics": [
+            "relic_xii_c08_broken_plain_stele_shard"
+          ],
+          "newFlags": [],
+          "achChanged": []
+        },
+        "triggeredAchievements": [],
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "q_v12_side_m09_pillar_end_coords",
+      "kind": "side_quest",
+      "mapId": "xii_m09_prison_pillar_abyss",
+      "category": "side",
+      "group": "F",
+      "type": "支线任务",
+      "trigger": "调查 node_v12_m09_pillar_rune_carving 触发；前置 flag_v12_m09_chains_cut",
+      "frozen": {
+        "copper": 5000000,
+        "items": {
+          "pill_v12_clear_origin_elixir": 1
+        },
+        "flags": [
+          "flag_v12_prep_four_poles_ready"
+        ],
+        "relic": "relic_xii_c09_four_poles_pillar_chart",
+        "title": null
+      },
+      "production": {
+        "copper": 5000000,
+        "items": {
+          "pill_v12_clear_origin_elixir": 1
+        },
+        "flags": [
+          "flag_v12_prep_four_poles_ready"
+        ],
+        "relic": "relic_xii_c09_four_poles_pillar_chart",
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "delta": {
+          "copper": 5000000,
+          "items": {
+            "pill_v12_clear_origin_elixir": 1
+          },
+          "newRelics": [
+            "relic_xii_c09_four_poles_pillar_chart"
+          ],
+          "newFlags": [
+            "flag_v12_prep_four_poles_ready"
+          ]
+        },
+        "combinedDelta": {
+          "copper": 50000000,
+          "items": {
+            "pill_v12_clear_origin_elixir": 3,
+            "mat_v12_primordial_l1_fragment": 10,
+            "mat_v12_star_vein_gold": 10,
+            "pill_v12_pure_lotus_dew": 2
+          },
+          "newRelics": [
+            "relic_xii_c09_four_poles_pillar_chart"
+          ],
+          "newFlags": [
+            "flag_v12_prep_four_poles_ready"
+          ],
+          "achChanged": [
+            "ach_v12_four_poles_anchor",
+            "ach_v12_three_channels_origin"
+          ]
+        },
+        "triggeredAchievements": [
+          "ach_v12_four_poles_anchor",
+          "ach_v12_three_channels_origin"
+        ],
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "secondAttemptOk": false,
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "ach_v12_soul_river_seeker",
+      "kind": "achievement",
+      "mapId": "all",
+      "category": "achievement",
+      "group": "G",
+      "type": "收藏成就",
+      "trigger": "集齐遗物：relic_xii_c01_broken_soul_lantern、relic_xii_c02_jiuqu_soul_stone、relic_xii_c03_counterflow_stele",
+      "frozen": {
+        "copper": 10000000,
+        "items": {
+          "mat_v12_soul_sand": 10,
+          "pill_v12_clear_origin_elixir": 2
+        },
+        "flags": [],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 10000000,
+        "items": {
+          "mat_v12_soul_sand": 10,
+          "pill_v12_clear_origin_elixir": 2
+        },
+        "flags": [],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "auto-triggered inside claimQuestReward → syncV12CollectionAchievements",
+        "delta": {
+          "copper": 10000000,
+          "items": {
+            "mat_v12_soul_sand": 10,
+            "pill_v12_clear_origin_elixir": 2
+          },
+          "title": null
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "resynced": [],
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "ach_v12_tomb_guardian",
+      "kind": "achievement",
+      "mapId": "all",
+      "category": "achievement",
+      "group": "G",
+      "type": "收藏成就",
+      "trigger": "集齐遗物：relic_xii_c04_nameless_emperor_rubbing、relic_xii_c05_slumber_coffin_eulogy、relic_xii_c06_black_coffin_seal_shard",
+      "frozen": {
+        "copper": 12000000,
+        "items": {
+          "mat_v12_burial_iron": 10,
+          "pill_v12_clear_origin_elixir": 2
+        },
+        "flags": [],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 12000000,
+        "items": {
+          "mat_v12_burial_iron": 10,
+          "pill_v12_clear_origin_elixir": 2
+        },
+        "flags": [],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "auto-triggered inside claimQuestReward → syncV12CollectionAchievements",
+        "delta": {
+          "copper": 12000000,
+          "items": {
+            "mat_v12_burial_iron": 10,
+            "pill_v12_clear_origin_elixir": 2
+          },
+          "title": null
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "resynced": [],
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "ach_v12_four_poles_anchor",
+      "kind": "achievement",
+      "mapId": "all",
+      "category": "achievement",
+      "group": "G",
+      "type": "收藏成就",
+      "trigger": "集齐遗物：relic_xii_c07_east_pole_boundary_stone、relic_xii_c08_broken_plain_stele_shard、relic_xii_c09_four_poles_pillar_chart",
+      "frozen": {
+        "copper": 15000000,
+        "items": {
+          "mat_v12_star_vein_gold": 10,
+          "pill_v12_clear_origin_elixir": 2
+        },
+        "flags": [],
+        "relic": null,
+        "title": null
+      },
+      "production": {
+        "copper": 15000000,
+        "items": {
+          "mat_v12_star_vein_gold": 10,
+          "pill_v12_clear_origin_elixir": 2
+        },
+        "flags": [],
+        "relic": null,
+        "title": null
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "auto-triggered inside claimQuestReward → syncV12CollectionAchievements",
+        "delta": {
+          "copper": 45000000,
+          "items": {
+            "mat_v12_star_vein_gold": 10,
+            "pill_v12_clear_origin_elixir": 2,
+            "mat_v12_primordial_l1_fragment": 10,
+            "pill_v12_pure_lotus_dew": 2
+          },
+          "title": null
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "resynced": [],
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "id": "ach_v12_three_channels_origin",
+      "kind": "achievement",
+      "mapId": "all",
+      "category": "achievement",
+      "group": "G",
+      "type": "收藏成就",
+      "trigger": "集齐遗物：relic_xii_c01_broken_soul_lantern、relic_xii_c02_jiuqu_soul_stone、relic_xii_c03_counterflow_stele、relic_xii_c04_nameless_emperor_rubbing、relic_xii_c05_slumber_coffin_eulogy、relic_xii_c06_black_coffin_seal_shard、relic_xii_c07_east_pole_boundary_stone、relic_xii_c08_broken_plain_stele_shard、relic_xii_c09_four_poles_pillar_chart",
+      "frozen": {
+        "copper": 30000000,
+        "items": {
+          "mat_v12_primordial_l1_fragment": 10,
+          "pill_v12_pure_lotus_dew": 2
+        },
+        "flags": [],
+        "relic": null,
+        "title": "三道溯源者"
+      },
+      "production": {
+        "copper": 30000000,
+        "items": {
+          "mat_v12_primordial_l1_fragment": 10,
+          "pill_v12_pure_lotus_dew": 2
+        },
+        "flags": [],
+        "relic": null,
+        "title": "三道溯源者"
+      },
+      "registryMatch": true,
+      "firstAcquisition": {
+        "ok": true,
+        "method": "auto-triggered inside claimQuestReward → syncV12CollectionAchievements",
+        "delta": {
+          "copper": 45000000,
+          "items": {
+            "mat_v12_star_vein_gold": 10,
+            "pill_v12_clear_origin_elixir": 2,
+            "mat_v12_primordial_l1_fragment": 10,
+            "pill_v12_pure_lotus_dew": 2
+          },
+          "title": "三道溯源者"
+        },
+        "matchesFrozen": true
+      },
+      "repeatable": false,
+      "dao": false,
+      "research": false,
+      "permanentAttr": false,
+      "secondClaim": {
+        "repeatAllowed": false,
+        "resynced": [],
+        "delta": {
+          "copper": 0,
+          "items": {},
+          "newRelics": [],
+          "newFlags": [],
+          "achChanged": []
+        }
+      },
+      "conclusion": "PASS"
+    }
+  ]
+}

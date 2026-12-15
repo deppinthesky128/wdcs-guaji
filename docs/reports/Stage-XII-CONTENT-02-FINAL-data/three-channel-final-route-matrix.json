@@ -1,0 +1,963 @@
+{
+  "generatedAt": "2026-01-21T13:17:05.800Z",
+  "sample": {
+    "label": "As-delivered G1 legal sample (XI-17 fixture + disclosed C growth); can defeat all three guardians via production combat",
+    "panel": {
+      "atk": 6.16853847516776e+23,
+      "def": 6.176981235716377e+23,
+      "maxHp": 9.70870672116292e+24
+    }
+  },
+  "sixOrders": [
+    {
+      "order": "soul -> tomb -> four",
+      "orderLabels": "魂河→葬坑→四极",
+      "initial": {
+        "authority": "P0",
+        "m10Unlocked": false,
+        "soulFlag": false,
+        "tombFlag": false,
+        "fourFlag": false
+      },
+      "stages": [
+        {
+          "channel": "soul",
+          "quests": [
+            {
+              "questId": "q_v12_ch1_01_wan_hun_ferry",
+              "status": "claimed",
+              "authority": "P0"
+            },
+            {
+              "questId": "q_v12_ch1_02_jiu_qu_river",
+              "status": "claimed",
+              "authority": "P0"
+            },
+            {
+              "questId": "q_v12_ch1_03_counterflow_abyss",
+              "status": "claimed",
+              "authority": "P1"
+            }
+          ],
+          "bossDefeated": true,
+          "channelFlag": true,
+          "authority": "P1",
+          "unlockedChannelMaps": true,
+          "m10Unlocked": false
+        },
+        {
+          "channel": "tomb",
+          "quests": [
+            {
+              "questId": "q_v12_ch2_01_burial_waste",
+              "status": "claimed",
+              "authority": "P1"
+            },
+            {
+              "questId": "q_v12_ch2_02_emperor_mausoleum",
+              "status": "claimed",
+              "authority": "P1"
+            },
+            {
+              "questId": "q_v12_ch2_03_coffin_cavern",
+              "status": "claimed",
+              "authority": "P1"
+            }
+          ],
+          "bossDefeated": true,
+          "channelFlag": true,
+          "authority": "P1",
+          "unlockedChannelMaps": true,
+          "m10Unlocked": false
+        },
+        {
+          "channel": "four",
+          "quests": [
+            {
+              "questId": "q_v12_ch3_01_east_pole",
+              "status": "claimed",
+              "authority": "P1"
+            },
+            {
+              "questId": "q_v12_ch3_02_four_poles_plain",
+              "status": "claimed",
+              "authority": "P1"
+            },
+            {
+              "questId": "q_v12_ch3_03_prison_pillar",
+              "status": "claimed",
+              "authority": "P2"
+            }
+          ],
+          "bossDefeated": true,
+          "channelFlag": true,
+          "authority": "P2",
+          "unlockedChannelMaps": true,
+          "m10Unlocked": true
+        }
+      ],
+      "finalAuthority": "P2",
+      "channelFlags": {
+        "soul": true,
+        "tomb": true,
+        "four": true
+      },
+      "m10Unlocked": true,
+      "canTravelM10": true,
+      "actualTravelM10": {
+        "ok": true,
+        "currentMapId": "xii_m10_grey_fog_border"
+      },
+      "allBossesDefeated": true
+    },
+    {
+      "order": "soul -> four -> tomb",
+      "orderLabels": "魂河→四极→葬坑",
+      "initial": {
+        "authority": "P0",
+        "m10Unlocked": false,
+        "soulFlag": false,
+        "tombFlag": false,
+        "fourFlag": false
+      },
+      "stages": [
+        {
+          "channel": "soul",
+          "quests": [
+            {
+              "questId": "q_v12_ch1_01_wan_hun_ferry",
+              "status": "claimed",
+              "authority": "P0"
+            },
+            {
+              "questId": "q_v12_ch1_02_jiu_qu_river",
+              "status": "claimed",
+              "authority": "P0"
+            },
+            {
+              "questId": "q_v12_ch1_03_counterflow_abyss",
+              "status": "claimed",
+              "authority": "P1"
+            }
+          ],
+          "bossDefeated": true,
+          "channelFlag": true,
+          "authority": "P1",
+          "unlockedChannelMaps": true,
+          "m10Unlocked": false
+        },
+        {
+          "channel": "four",
+          "quests": [
+            {
+              "questId": "q_v12_ch3_01_east_pole",
+              "status": "claimed",
+              "authority": "P1"
+            },
+            {
+              "questId": "q_v12_ch3_02_four_poles_plain",
+              "status": "claimed",
+              "authority": "P1"
+            },
+            {
+              "questId": "q_v12_ch3_03_prison_pillar",
+              "status": "claimed",
+              "authority": "P1"
+            }
+          ],
+          "bossDefeated": true,
+          "channelFlag": true,
+          "authority": "P1",
+          "unlockedChannelMaps": true,
+          "m10Unlocked": false
+        },
+        {
+          "channel": "tomb",
+          "quests": [
+            {
+              "questId": "q_v12_ch2_01_burial_waste",
+              "status": "claimed",
+              "authority": "P1"
+            },
+            {
+              "questId": "q_v12_ch2_02_emperor_mausoleum",
+              "status": "claimed",
+              "authority": "P1"
+            },
+            {
+              "questId": "q_v12_ch2_03_coffin_cavern",
+              "status": "claimed",
+              "authority": "P2"
+            }
+          ],
+          "bossDefeated": true,
+          "channelFlag": true,
+          "authority": "P2",
+          "unlockedChannelMaps": true,
+          "m10Unlocked": true
+        }
+      ],
+      "finalAuthority": "P2",
+      "channelFlags": {
+        "soul": true,
+        "tomb": true,
+        "four": true
+      },
+      "m10Unlocked": true,
+      "canTravelM10": true,
+      "actualTravelM10": {
+        "ok": true,
+        "currentMapId": "xii_m10_grey_fog_border"
+      },
+      "allBossesDefeated": true
+    },
+    {
+      "order": "tomb -> soul -> four",
+      "orderLabels": "葬坑→魂河→四极",
+      "initial": {
+        "authority": "P0",
+        "m10Unlocked": false,
+        "soulFlag": false,
+        "tombFlag": false,
+        "fourFlag": false
+      },
+      "stages": [
+        {
+          "channel": "tomb",
+          "quests": [
+            {
+              "questId": "q_v12_ch2_01_burial_waste",
+              "status": "claimed",
+              "authority": "P0"
+            },
+            {
+              "questId": "q_v12_ch2_02_emperor_mausoleum",
+              "status": "claimed",
+              "authority": "P0"
+            },
+            {
+              "questId": "q_v12_ch2_03_coffin_cavern",
+              "status": "claimed",
+              "authority": "P1"
+            }
+          ],
+          "bossDefeated": true,
+          "channelFlag": true,
+          "authority": "P1",
+          "unlockedChannelMaps": true,
+          "m10Unlocked": false
+        },
+        {
+          "channel": "soul",
+          "quests": [
+            {
+              "questId": "q_v12_ch1_01_wan_hun_ferry",
+              "status": "claimed",
+              "authority": "P1"
+            },
+            {
+              "questId": "q_v12_ch1_02_jiu_qu_river",
+              "status": "claimed",
+              "authority": "P1"
+            },
+            {
+              "questId": "q_v12_ch1_03_counterflow_abyss",
+              "status": "claimed",
+              "authority": "P1"
+            }
+          ],
+          "bossDefeated": true,
+          "channelFlag": true,
+          "authority": "P1",
+          "unlockedChannelMaps": true,
+          "m10Unlocked": false
+        },
+        {
+          "channel": "four",
+          "quests": [
+            {
+              "questId": "q_v12_ch3_01_east_pole",
+              "status": "claimed",
+              "authority": "P1"
+            },
+            {
+              "questId": "q_v12_ch3_02_four_poles_plain",
+              "status": "claimed",
+              "authority": "P1"
+            },
+            {
+              "questId": "q_v12_ch3_03_prison_pillar",
+              "status": "claimed",
+              "authority": "P2"
+            }
+          ],
+          "bossDefeated": true,
+          "channelFlag": true,
+          "authority": "P2",
+          "unlockedChannelMaps": true,
+          "m10Unlocked": true
+        }
+      ],
+      "finalAuthority": "P2",
+      "channelFlags": {
+        "soul": true,
+        "tomb": true,
+        "four": true
+      },
+      "m10Unlocked": true,
+      "canTravelM10": true,
+      "actualTravelM10": {
+        "ok": true,
+        "currentMapId": "xii_m10_grey_fog_border"
+      },
+      "allBossesDefeated": true
+    },
+    {
+      "order": "tomb -> four -> soul",
+      "orderLabels": "葬坑→四极→魂河",
+      "initial": {
+        "authority": "P0",
+        "m10Unlocked": false,
+        "soulFlag": false,
+        "tombFlag": false,
+        "fourFlag": false
+      },
+      "stages": [
+        {
+          "channel": "tomb",
+          "quests": [
+            {
+              "questId": "q_v12_ch2_01_burial_waste",
+              "status": "claimed",
+              "authority": "P0"
+            },
+            {
+              "questId": "q_v12_ch2_02_emperor_mausoleum",
+              "status": "claimed",
+              "authority": "P0"
+            },
+            {
+              "questId": "q_v12_ch2_03_coffin_cavern",
+              "status": "claimed",
+              "authority": "P1"
+            }
+          ],
+          "bossDefeated": true,
+          "channelFlag": true,
+          "authority": "P1",
+          "unlockedChannelMaps": true,
+          "m10Unlocked": false
+        },
+        {
+          "channel": "four",
+          "quests": [
+            {
+              "questId": "q_v12_ch3_01_east_pole",
+              "status": "claimed",
+              "authority": "P1"
+            },
+            {
+              "questId": "q_v12_ch3_02_four_poles_plain",
+              "status": "claimed",
+              "authority": "P1"
+            },
+            {
+              "questId": "q_v12_ch3_03_prison_pillar",
+              "status": "claimed",
+              "authority": "P1"
+            }
+          ],
+          "bossDefeated": true,
+          "channelFlag": true,
+          "authority": "P1",
+          "unlockedChannelMaps": true,
+          "m10Unlocked": false
+        },
+        {
+          "channel": "soul",
+          "quests": [
+            {
+              "questId": "q_v12_ch1_01_wan_hun_ferry",
+              "status": "claimed",
+              "authority": "P1"
+            },
+            {
+              "questId": "q_v12_ch1_02_jiu_qu_river",
+              "status": "claimed",
+              "authority": "P1"
+            },
+            {
+              "questId": "q_v12_ch1_03_counterflow_abyss",
+              "status": "claimed",
+              "authority": "P2"
+            }
+          ],
+          "bossDefeated": true,
+          "channelFlag": true,
+          "authority": "P2",
+          "unlockedChannelMaps": true,
+          "m10Unlocked": true
+        }
+      ],
+      "finalAuthority": "P2",
+      "channelFlags": {
+        "soul": true,
+        "tomb": true,
+        "four": true
+      },
+      "m10Unlocked": true,
+      "canTravelM10": true,
+      "actualTravelM10": {
+        "ok": true,
+        "currentMapId": "xii_m10_grey_fog_border"
+      },
+      "allBossesDefeated": true
+    },
+    {
+      "order": "four -> soul -> tomb",
+      "orderLabels": "四极→魂河→葬坑",
+      "initial": {
+        "authority": "P0",
+        "m10Unlocked": false,
+        "soulFlag": false,
+        "tombFlag": false,
+        "fourFlag": false
+      },
+      "stages": [
+        {
+          "channel": "four",
+          "quests": [
+            {
+              "questId": "q_v12_ch3_01_east_pole",
+              "status": "claimed",
+              "authority": "P0"
+            },
+            {
+              "questId": "q_v12_ch3_02_four_poles_plain",
+              "status": "claimed",
+              "authority": "P0"
+            },
+            {
+              "questId": "q_v12_ch3_03_prison_pillar",
+              "status": "claimed",
+              "authority": "P1"
+            }
+          ],
+          "bossDefeated": true,
+          "channelFlag": true,
+          "authority": "P1",
+          "unlockedChannelMaps": true,
+          "m10Unlocked": false
+        },
+        {
+          "channel": "soul",
+          "quests": [
+            {
+              "questId": "q_v12_ch1_01_wan_hun_ferry",
+              "status": "claimed",
+              "authority": "P1"
+            },
+            {
+              "questId": "q_v12_ch1_02_jiu_qu_river",
+              "status": "claimed",
+              "authority": "P1"
+            },
+            {
+              "questId": "q_v12_ch1_03_counterflow_abyss",
+              "status": "claimed",
+              "authority": "P1"
+            }
+          ],
+          "bossDefeated": true,
+          "channelFlag": true,
+          "authority": "P1",
+          "unlockedChannelMaps": true,
+          "m10Unlocked": false
+        },
+        {
+          "channel": "tomb",
+          "quests": [
+            {
+              "questId": "q_v12_ch2_01_burial_waste",
+              "status": "claimed",
+              "authority": "P1"
+            },
+            {
+              "questId": "q_v12_ch2_02_emperor_mausoleum",
+              "status": "claimed",
+              "authority": "P1"
+            },
+            {
+              "questId": "q_v12_ch2_03_coffin_cavern",
+              "status": "claimed",
+              "authority": "P2"
+            }
+          ],
+          "bossDefeated": true,
+          "channelFlag": true,
+          "authority": "P2",
+          "unlockedChannelMaps": true,
+          "m10Unlocked": true
+        }
+      ],
+      "finalAuthority": "P2",
+      "channelFlags": {
+        "soul": true,
+        "tomb": true,
+        "four": true
+      },
+      "m10Unlocked": true,
+      "canTravelM10": true,
+      "actualTravelM10": {
+        "ok": true,
+        "currentMapId": "xii_m10_grey_fog_border"
+      },
+      "allBossesDefeated": true
+    },
+    {
+      "order": "four -> tomb -> soul",
+      "orderLabels": "四极→葬坑→魂河",
+      "initial": {
+        "authority": "P0",
+        "m10Unlocked": false,
+        "soulFlag": false,
+        "tombFlag": false,
+        "fourFlag": false
+      },
+      "stages": [
+        {
+          "channel": "four",
+          "quests": [
+            {
+              "questId": "q_v12_ch3_01_east_pole",
+              "status": "claimed",
+              "authority": "P0"
+            },
+            {
+              "questId": "q_v12_ch3_02_four_poles_plain",
+              "status": "claimed",
+              "authority": "P0"
+            },
+            {
+              "questId": "q_v12_ch3_03_prison_pillar",
+              "status": "claimed",
+              "authority": "P1"
+            }
+          ],
+          "bossDefeated": true,
+          "channelFlag": true,
+          "authority": "P1",
+          "unlockedChannelMaps": true,
+          "m10Unlocked": false
+        },
+        {
+          "channel": "tomb",
+          "quests": [
+            {
+              "questId": "q_v12_ch2_01_burial_waste",
+              "status": "claimed",
+              "authority": "P1"
+            },
+            {
+              "questId": "q_v12_ch2_02_emperor_mausoleum",
+              "status": "claimed",
+              "authority": "P1"
+            },
+            {
+              "questId": "q_v12_ch2_03_coffin_cavern",
+              "status": "claimed",
+              "authority": "P1"
+            }
+          ],
+          "bossDefeated": true,
+          "channelFlag": true,
+          "authority": "P1",
+          "unlockedChannelMaps": true,
+          "m10Unlocked": false
+        },
+        {
+          "channel": "soul",
+          "quests": [
+            {
+              "questId": "q_v12_ch1_01_wan_hun_ferry",
+              "status": "claimed",
+              "authority": "P1"
+            },
+            {
+              "questId": "q_v12_ch1_02_jiu_qu_river",
+              "status": "claimed",
+              "authority": "P1"
+            },
+            {
+              "questId": "q_v12_ch1_03_counterflow_abyss",
+              "status": "claimed",
+              "authority": "P2"
+            }
+          ],
+          "bossDefeated": true,
+          "channelFlag": true,
+          "authority": "P2",
+          "unlockedChannelMaps": true,
+          "m10Unlocked": true
+        }
+      ],
+      "finalAuthority": "P2",
+      "channelFlags": {
+        "soul": true,
+        "tomb": true,
+        "four": true
+      },
+      "m10Unlocked": true,
+      "canTravelM10": true,
+      "actualTravelM10": {
+        "ok": true,
+        "currentMapId": "xii_m10_grey_fog_border"
+      },
+      "allBossesDefeated": true
+    }
+  ],
+  "minimalMainlineRoute": {
+    "description": "XI-17 fixture → XII → 3 channels mainline only (9 main quests) → 3 guardians defeated via production entry → 3 channel flags → P2 → actual travel into XII-10",
+    "startSnapshot": {
+      "authority": "P0",
+      "relics": 0,
+      "completedNodes": 71,
+      "sideQuestEntries": 0
+    },
+    "stages": [
+      {
+        "channel": "soul",
+        "quests": [
+          {
+            "questId": "q_v12_ch1_01_wan_hun_ferry",
+            "status": "claimed",
+            "authority": "P0"
+          },
+          {
+            "questId": "q_v12_ch1_02_jiu_qu_river",
+            "status": "claimed",
+            "authority": "P0"
+          },
+          {
+            "questId": "q_v12_ch1_03_counterflow_abyss",
+            "status": "claimed",
+            "authority": "P1"
+          }
+        ],
+        "bossDefeated": true,
+        "channelFlag": true,
+        "authority": "P1",
+        "unlockedChannelMaps": true,
+        "m10Unlocked": false,
+        "stageSnapshot": {
+          "authority": "P1",
+          "relics": 0,
+          "chFlags": [
+            "flag_v12_ch1_channel_complete"
+          ],
+          "m10Unlocked": false
+        }
+      },
+      {
+        "channel": "tomb",
+        "quests": [
+          {
+            "questId": "q_v12_ch2_01_burial_waste",
+            "status": "claimed",
+            "authority": "P1"
+          },
+          {
+            "questId": "q_v12_ch2_02_emperor_mausoleum",
+            "status": "claimed",
+            "authority": "P1"
+          },
+          {
+            "questId": "q_v12_ch2_03_coffin_cavern",
+            "status": "claimed",
+            "authority": "P1"
+          }
+        ],
+        "bossDefeated": true,
+        "channelFlag": true,
+        "authority": "P1",
+        "unlockedChannelMaps": true,
+        "m10Unlocked": false,
+        "stageSnapshot": {
+          "authority": "P1",
+          "relics": 0,
+          "chFlags": [
+            "flag_v12_ch1_channel_complete",
+            "flag_v12_ch2_channel_complete"
+          ],
+          "m10Unlocked": false
+        }
+      },
+      {
+        "channel": "four",
+        "quests": [
+          {
+            "questId": "q_v12_ch3_01_east_pole",
+            "status": "claimed",
+            "authority": "P1"
+          },
+          {
+            "questId": "q_v12_ch3_02_four_poles_plain",
+            "status": "claimed",
+            "authority": "P1"
+          },
+          {
+            "questId": "q_v12_ch3_03_prison_pillar",
+            "status": "claimed",
+            "authority": "P2"
+          }
+        ],
+        "bossDefeated": true,
+        "channelFlag": true,
+        "authority": "P2",
+        "unlockedChannelMaps": true,
+        "m10Unlocked": true,
+        "stageSnapshot": {
+          "authority": "P2",
+          "relics": 0,
+          "chFlags": [
+            "flag_v12_ch1_channel_complete",
+            "flag_v12_ch2_channel_complete",
+            "flag_v12_ch3_channel_complete"
+          ],
+          "m10Unlocked": true
+        }
+      }
+    ],
+    "optionalContent": {
+      "sideQuestsAccepted": 0,
+      "relics": 0,
+      "collectionAchievements": 0,
+      "hiddenNodesCompleted": 0,
+      "repeatableNodesCompleted": 0,
+      "netherworldFlags": 1
+    },
+    "finalAuthority": "P2",
+    "finalMapId": "xii_m10_grey_fog_border",
+    "m10Unlocked": true,
+    "canTravelM10": true,
+    "actualEnterM10": {
+      "ok": true,
+      "currentMapId": "xii_m10_grey_fog_border"
+    },
+    "postCompletionPermissions": {
+      "authorityLevel": "P2",
+      "r29StageId": "r29_xiandi_internal",
+      "xiandiInternalSubStage": "entry",
+      "p3Unlocked": false
+    }
+  },
+  "gateMatrix8": [
+    {
+      "soul": 0,
+      "tomb": 0,
+      "four": 0,
+      "m10Unlocked": false,
+      "canTravelM10": false,
+      "actualTravelOk": false,
+      "actualMap": "xii_m09_prison_pillar_abyss"
+    },
+    {
+      "soul": 1,
+      "tomb": 0,
+      "four": 0,
+      "m10Unlocked": false,
+      "canTravelM10": false,
+      "actualTravelOk": false,
+      "actualMap": "xii_m09_prison_pillar_abyss"
+    },
+    {
+      "soul": 0,
+      "tomb": 1,
+      "four": 0,
+      "m10Unlocked": false,
+      "canTravelM10": false,
+      "actualTravelOk": false,
+      "actualMap": "xii_m09_prison_pillar_abyss"
+    },
+    {
+      "soul": 0,
+      "tomb": 0,
+      "four": 1,
+      "m10Unlocked": false,
+      "canTravelM10": false,
+      "actualTravelOk": false,
+      "actualMap": "xii_m09_prison_pillar_abyss"
+    },
+    {
+      "soul": 1,
+      "tomb": 1,
+      "four": 0,
+      "m10Unlocked": false,
+      "canTravelM10": false,
+      "actualTravelOk": false,
+      "actualMap": "xii_m09_prison_pillar_abyss"
+    },
+    {
+      "soul": 1,
+      "tomb": 0,
+      "four": 1,
+      "m10Unlocked": false,
+      "canTravelM10": false,
+      "actualTravelOk": false,
+      "actualMap": "xii_m09_prison_pillar_abyss"
+    },
+    {
+      "soul": 0,
+      "tomb": 1,
+      "four": 1,
+      "m10Unlocked": false,
+      "canTravelM10": false,
+      "actualTravelOk": false,
+      "actualMap": "xii_m09_prison_pillar_abyss"
+    },
+    {
+      "soul": 1,
+      "tomb": 1,
+      "four": 1,
+      "m10Unlocked": true,
+      "canTravelM10": true,
+      "actualTravelOk": true,
+      "actualMap": "xii_m10_grey_fog_border"
+    }
+  ],
+  "illegalPathProbes": [
+    {
+      "case": "forged single channel flag (soul only, no other channels)",
+      "m10Unlocked": false,
+      "canTravelM10": false,
+      "actualTravelOk": false,
+      "travelError": "【XII-10 灰雾边境】尚未解锁。",
+      "authority": "P2",
+      "effectiveVerifiedAuthority": "P1",
+      "outcome": "BLOCKED"
+    },
+    {
+      "case": "all 3 channel flags removed",
+      "m10Unlocked": false,
+      "canTravelM10": false,
+      "actualTravelOk": false,
+      "travelError": "【XII-10 灰雾边境】尚未解锁。",
+      "authority": "P2",
+      "effectiveVerifiedAuthority": "P0",
+      "outcome": "BLOCKED"
+    },
+    {
+      "case": "all 3 channel flags present but boss defeated flags + defeatedBosses records removed (missing real boss credentials)",
+      "m10Unlocked": true,
+      "canTravelM10": false,
+      "actualTravelOk": false,
+      "travelError": "权限不足（需 P2 外围越界权能）：须先贯通魂河/天帝葬坑/四极浮土全部三条通道，道痕 ≥ 15。（当前权能 P0，操作要求 P2）",
+      "authority": "P2",
+      "effectiveVerifiedAuthority": "P0",
+      "outcome": "BLOCKED"
+    },
+    {
+      "case": "all 9 relics collected but zero channel flags (relics cannot substitute channels)",
+      "m10Unlocked": false,
+      "canTravelM10": false,
+      "actualTravelOk": false,
+      "travelError": "【XII-10 灰雾边境】尚未解锁。",
+      "authority": "P2",
+      "effectiveVerifiedAuthority": "P0",
+      "outcome": "BLOCKED"
+    },
+    {
+      "case": "netherworld (XII-H) completion flags set but zero main channel flags",
+      "m10Unlocked": false,
+      "canTravelM10": false,
+      "actualTravelOk": false,
+      "travelError": "【XII-10 灰雾边境】尚未解锁。",
+      "authority": "P2",
+      "effectiveVerifiedAuthority": "P0",
+      "outcome": "BLOCKED"
+    },
+    {
+      "case": "missing mainline quest claims: status reset to completed (not claimed) while channel flags kept",
+      "m10Unlocked": true,
+      "canTravelM10": true,
+      "actualTravelOk": true,
+      "travelError": null,
+      "authority": "P2",
+      "effectiveVerifiedAuthority": "P2",
+      "outcome": "ALLOWED"
+    }
+  ],
+  "returnCapability": {
+    "initial": {
+      "map": "xii_m10_grey_fog_border",
+      "authority": "P2"
+    },
+    "mapReturns": [
+      {
+        "target": "xii_m01_wan_hun_ferry",
+        "travel": {
+          "ok": true,
+          "currentMapId": "xii_m01_wan_hun_ferry"
+        },
+        "map": "xii_m01_wan_hun_ferry",
+        "authority": "P2",
+        "m10StillUnlocked": true,
+        "returnToM10": {
+          "ok": true,
+          "currentMapId": "xii_m10_grey_fog_border"
+        }
+      },
+      {
+        "target": "xii_m04_emperor_burial_waste",
+        "travel": {
+          "ok": true,
+          "currentMapId": "xii_m04_emperor_burial_waste"
+        },
+        "map": "xii_m04_emperor_burial_waste",
+        "authority": "P2",
+        "m10StillUnlocked": true,
+        "returnToM10": {
+          "ok": true,
+          "currentMapId": "xii_m10_grey_fog_border"
+        }
+      },
+      {
+        "target": "xii_m07_east_pole_sunken_star",
+        "travel": {
+          "ok": true,
+          "currentMapId": "xii_m07_east_pole_sunken_star"
+        },
+        "map": "xii_m07_east_pole_sunken_star",
+        "authority": "P2",
+        "m10StillUnlocked": true,
+        "returnToM10": {
+          "ok": true,
+          "currentMapId": "xii_m10_grey_fog_border"
+        }
+      }
+    ],
+    "afterEntryOptional": {
+      "sideQuest": {
+        "accepted": true,
+        "status": "claimed",
+        "claimOk": true,
+        "relicsAfter": 1
+      },
+      "hidden": {
+        "completed": true
+      },
+      "repeatable": {
+        "completed": true,
+        "cooldown": 1769001485800
+      },
+      "relicBefore": 0,
+      "relicsAfter": 1,
+      "authority": "P2",
+      "m10StillUnlocked": true,
+      "backToM10": {
+        "ok": true,
+        "currentMapId": "xii_m10_grey_fog_border"
+      }
+    }
+  }
+}

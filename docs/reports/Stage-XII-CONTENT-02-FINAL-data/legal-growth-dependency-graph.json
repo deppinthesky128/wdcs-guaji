@@ -1,0 +1,778 @@
+{
+  "nodes": [
+    {
+      "id": "item:eq_xiandi_dawn_halberd",
+      "kind": "growth_source",
+      "name": "永劫镇帝戟",
+      "preTargetObtainable": true
+    },
+    {
+      "id": "item:eq_xiandi_eternal_robe",
+      "kind": "growth_source",
+      "name": "映照诸天仙帝袍",
+      "preTargetObtainable": true
+    },
+    {
+      "id": "monster:end_xiandi_1",
+      "kind": "enemy",
+      "name": "诡异仙帝·幽旸",
+      "mapId": "endgame_xiandi_domain",
+      "prereqBossIds": null
+    },
+    {
+      "id": "monster:end_xiandi_2",
+      "kind": "enemy",
+      "name": "诡异仙帝·殁垣",
+      "mapId": "endgame_xiandi_domain",
+      "prereqBossIds": null
+    },
+    {
+      "id": "monster:end_xiandi_3",
+      "kind": "enemy",
+      "name": "诡异仙帝·渊咎",
+      "mapId": "endgame_xiandi_domain",
+      "prereqBossIds": null
+    },
+    {
+      "id": "monster:end_xiandi_4",
+      "kind": "enemy",
+      "name": "诡异仙帝·荒祇",
+      "mapId": "endgame_xiandi_domain",
+      "prereqBossIds": null
+    },
+    {
+      "id": "monster:end_xiandi_5",
+      "kind": "enemy",
+      "name": "诡异仙帝·烬朔",
+      "mapId": "endgame_xiandi_domain",
+      "prereqBossIds": null
+    },
+    {
+      "id": "monster:end_xiandi_6",
+      "kind": "enemy",
+      "name": "诡异仙帝·湮仑",
+      "mapId": "endgame_xiandi_domain",
+      "prereqBossIds": null
+    },
+    {
+      "id": "monster:end_xiandi_7",
+      "kind": "enemy",
+      "name": "诡异仙帝·玄蚩",
+      "mapId": "endgame_xiandi_domain",
+      "prereqBossIds": null
+    },
+    {
+      "id": "monster:end_xiandi_8",
+      "kind": "enemy",
+      "name": "诡异仙帝·冥敖",
+      "mapId": "endgame_xiandi_domain",
+      "prereqBossIds": null
+    },
+    {
+      "id": "monster:end_xiandi_9",
+      "kind": "enemy",
+      "name": "诡异仙帝·寂淮",
+      "mapId": "endgame_xiandi_domain",
+      "prereqBossIds": null
+    },
+    {
+      "id": "monster:end_xiandi_10",
+      "kind": "enemy",
+      "name": "诡异仙帝·厄临",
+      "mapId": "endgame_xiandi_domain",
+      "prereqBossIds": null
+    },
+    {
+      "id": "item:eq_jidao_origin_armor",
+      "kind": "growth_source",
+      "name": "祭道归墟始祖甲",
+      "preTargetObtainable": true
+    },
+    {
+      "id": "monster:end_jidao_1",
+      "kind": "enemy",
+      "name": "诡异始祖·高阳",
+      "mapId": "endgame_jidao_domain",
+      "prereqBossIds": null
+    },
+    {
+      "id": "monster:end_jidao_2",
+      "kind": "enemy",
+      "name": "诡异始祖·沧渊",
+      "mapId": "endgame_jidao_domain",
+      "prereqBossIds": null
+    },
+    {
+      "id": "monster:end_jidao_3",
+      "kind": "enemy",
+      "name": "诡异始祖·墨殊",
+      "mapId": "endgame_jidao_domain",
+      "prereqBossIds": null
+    },
+    {
+      "id": "monster:end_jidao_4",
+      "kind": "enemy",
+      "name": "诡异始祖·祁烬",
+      "mapId": "endgame_jidao_domain",
+      "prereqBossIds": null
+    },
+    {
+      "id": "monster:end_jidao_5",
+      "kind": "enemy",
+      "name": "诡异始祖·桓幽",
+      "mapId": "endgame_jidao_domain",
+      "prereqBossIds": null
+    },
+    {
+      "id": "monster:end_jidao_6",
+      "kind": "enemy",
+      "name": "诡异始祖·娄殇",
+      "mapId": "endgame_jidao_domain",
+      "prereqBossIds": null
+    },
+    {
+      "id": "monster:end_jidao_7",
+      "kind": "enemy",
+      "name": "诡异始祖·冥衍",
+      "mapId": "endgame_jidao_domain",
+      "prereqBossIds": null
+    },
+    {
+      "id": "monster:end_jidao_8",
+      "kind": "enemy",
+      "name": "诡异始祖·胥厄",
+      "mapId": "endgame_jidao_domain",
+      "prereqBossIds": null
+    },
+    {
+      "id": "monster:end_jidao_9",
+      "kind": "enemy",
+      "name": "诡异始祖·晁寂",
+      "mapId": "endgame_jidao_domain",
+      "prereqBossIds": null
+    },
+    {
+      "id": "monster:end_jidao_10",
+      "kind": "enemy",
+      "name": "诡异始祖·夔荒",
+      "mapId": "endgame_jidao_domain",
+      "prereqBossIds": null
+    },
+    {
+      "id": "item:eq_beyond_origin_warcloak",
+      "kind": "growth_source",
+      "name": "超脱源海战氅",
+      "preTargetObtainable": true
+    },
+    {
+      "id": "item:eq_beyond_origin_greaves",
+      "kind": "growth_source",
+      "name": "超脱源海战靴",
+      "preTargetObtainable": true
+    },
+    {
+      "id": "item:eq_beyond_origin_talisman",
+      "kind": "growth_source",
+      "name": "超脱因果佩",
+      "preTargetObtainable": true
+    },
+    {
+      "id": "item:eq_v11_beginningless_ring",
+      "kind": "growth_source",
+      "name": "无始无终·源隙古戒",
+      "preTargetObtainable": true
+    },
+    {
+      "id": "monster:v11_boss_beginningless_shadow",
+      "kind": "enemy",
+      "name": "无始无终·源隙古影",
+      "mapId": "xi_m16_source_echo_land",
+      "prereqBossIds": null
+    },
+    {
+      "id": "item:eq_mod_bone_seal_ring",
+      "kind": "growth_source",
+      "name": "骨印（准仙帝器）",
+      "preTargetObtainable": true
+    },
+    {
+      "id": "monster:special_boss_cangdi",
+      "kind": "enemy",
+      "name": "黑暗四帝·苍帝",
+      "mapId": "endgame_quasidi_domain",
+      "prereqBossIds": [
+        "end_quasidi_1",
+        "end_quasidi_2",
+        "end_quasidi_3",
+        "end_quasidi_4",
+        "end_quasidi_5",
+        "end_quasidi_6",
+        "end_quasidi_7",
+        "end_quasidi_8",
+        "end_quasidi_9",
+        "end_quasidi_10"
+      ]
+    },
+    {
+      "id": "item:eq_mod_bone_ruler_ring",
+      "kind": "growth_source",
+      "name": "骨尺（准仙帝器）",
+      "preTargetObtainable": true
+    },
+    {
+      "id": "monster:special_boss_hongdi",
+      "kind": "enemy",
+      "name": "黑暗四帝·鸿帝",
+      "mapId": "endgame_quasidi_domain",
+      "prereqBossIds": [
+        "end_quasidi_1",
+        "end_quasidi_2",
+        "end_quasidi_3",
+        "end_quasidi_4",
+        "end_quasidi_5",
+        "end_quasidi_6",
+        "end_quasidi_7",
+        "end_quasidi_8",
+        "end_quasidi_9",
+        "end_quasidi_10"
+      ]
+    },
+    {
+      "id": "item:eq_v11_jade_source_crown",
+      "kind": "growth_source",
+      "name": "白玉清源道冠",
+      "preTargetObtainable": true
+    },
+    {
+      "id": "monster:v11_boss_ashen_ferryman",
+      "kind": "enemy",
+      "name": "灰血摆渡灵",
+      "mapId": "xi_m04_fractured_stone_plain",
+      "prereqBossIds": null
+    },
+    {
+      "id": "item:eq_v11_weird_bane_belt",
+      "kind": "growth_source",
+      "name": "破诡镇魂玉带",
+      "preTargetObtainable": true
+    },
+    {
+      "id": "monster:v11_boss_corridor_herald",
+      "kind": "enemy",
+      "name": "蚀界重门守望者",
+      "mapId": "xi_m15_endless_ferry",
+      "prereqBossIds": null
+    },
+    {
+      "id": "item:eq_sky_tread_immortal_pants",
+      "kind": "growth_source",
+      "name": "踏天不朽战裤",
+      "preTargetObtainable": true
+    },
+    {
+      "id": "monster:sea_king_remnant",
+      "kind": "enemy",
+      "name": "仙海巨头·暗渊仙王",
+      "mapId": "sea_of_realms",
+      "prereqBossIds": null
+    },
+    {
+      "id": "item:eq_immortal_king_gauntlets",
+      "kind": "growth_source",
+      "name": "镇界仙王拳套",
+      "preTargetObtainable": true
+    },
+    {
+      "id": "monster:sea_dark_creature",
+      "kind": "enemy",
+      "name": "仙海暗灵",
+      "mapId": "sea_of_realms",
+      "prereqBossIds": null
+    },
+    {
+      "id": "item:eq_eternal_mirror_eyewear",
+      "kind": "growth_source",
+      "name": "映照万古天目",
+      "preTargetObtainable": true
+    },
+    {
+      "id": "monster:forbidden_zone_shadow",
+      "kind": "enemy",
+      "name": "绝域至尊投影",
+      "mapId": "zhetian_forbidden_zones",
+      "prereqBossIds": null
+    },
+    {
+      "id": "item:eq_v12_t1_soul_river_blade",
+      "kind": "growth_source",
+      "name": "V12-T1·镇魂渡渊剑",
+      "preTargetObtainable": true
+    },
+    {
+      "id": "monster:v12_boss_four_poles_emperor",
+      "kind": "enemy",
+      "name": "四极镇狱仙帝",
+      "mapId": "xii_m09_prison_pillar_abyss",
+      "prereqBossIds": null
+    },
+    {
+      "id": "talent:tal_td_02_daojing_lunhai",
+      "kind": "growth_source",
+      "name": "道经·轮海卷",
+      "preXiiReachable": true,
+      "obtainMode": "exploration_unlock"
+    },
+    {
+      "id": "talent:tal_td_03_wanwu_muqi",
+      "kind": "growth_source",
+      "name": "万物母气·玄黄鼎胚",
+      "preXiiReachable": true,
+      "obtainMode": "exploration_unlock"
+    },
+    {
+      "id": "talent:tal_td_04_jiumi_zhezi",
+      "kind": "growth_source",
+      "name": "九秘·皆字秘与行字秘",
+      "preXiiReachable": true,
+      "obtainMode": "exploration_unlock"
+    },
+    {
+      "id": "talent:tal_hr_02_tuntian_chushi",
+      "kind": "growth_source",
+      "name": "吞天魔罐·初炼本源",
+      "preXiiReachable": true,
+      "obtainMode": "exploration_unlock"
+    },
+    {
+      "id": "talent:tal_hr_03_huadao_moshou",
+      "kind": "growth_source",
+      "name": "吞天魔功·化道残篇",
+      "preXiiReachable": true,
+      "obtainMode": "exploration_unlock"
+    },
+    {
+      "id": "talent:tal_hr_04_feixian_jue",
+      "kind": "growth_source",
+      "name": "飞仙诀·一剑飞仙",
+      "preXiiReachable": true,
+      "obtainMode": "exploration_unlock"
+    },
+    {
+      "id": "talent:tal_ws_02_xihuang_xinjing",
+      "kind": "growth_source",
+      "name": "西皇经·瑶池道纹",
+      "preXiiReachable": true,
+      "obtainMode": "exploration_unlock"
+    },
+    {
+      "id": "talent:tal_ws_03_shengti_daotai",
+      "kind": "growth_source",
+      "name": "先天圣体道胎·双脉合璧",
+      "preXiiReachable": true,
+      "obtainMode": "exploration_unlock"
+    },
+    {
+      "id": "talent:tal_ws_04_wushi_zhongyin",
+      "kind": "growth_source",
+      "name": "无始钟胚·仙泪绿金",
+      "preXiiReachable": true,
+      "obtainMode": "exploration_unlock"
+    },
+    {
+      "id": "talent:tal_ws_06_shijian_ningzhi",
+      "kind": "growth_source",
+      "name": "时间秘术·光阴凝滞",
+      "preXiiReachable": true,
+      "obtainMode": "exploration_unlock"
+    },
+    {
+      "id": "target:v12_boss_four_poles_emperor",
+      "kind": "enemy",
+      "name": "四极镇狱仙帝",
+      "mapId": "xii_m09_prison_pillar_abyss",
+      "level": 325
+    }
+  ],
+  "edges": [
+    {
+      "from": "recipe:forge_xiandi_dawn_halberd",
+      "to": "item:eq_xiandi_dawn_halberd",
+      "condition": "forge reqLevel 50 auth none"
+    },
+    {
+      "from": "item:mat_xiandi_eternal_seed",
+      "to": "recipe:forge_xiandi_dawn_halberd",
+      "condition": "ingredient x10"
+    },
+    {
+      "from": "item:mat_quasidi_origin_stone",
+      "to": "recipe:forge_xiandi_dawn_halberd",
+      "condition": "ingredient x8"
+    },
+    {
+      "from": "monster:end_xiandi_1",
+      "to": "item:eq_xiandi_eternal_robe",
+      "condition": "drop 0.2 on map endgame_xiandi_domain"
+    },
+    {
+      "from": "monster:end_xiandi_2",
+      "to": "item:eq_xiandi_eternal_robe",
+      "condition": "drop 0.2 on map endgame_xiandi_domain"
+    },
+    {
+      "from": "monster:end_xiandi_3",
+      "to": "item:eq_xiandi_eternal_robe",
+      "condition": "drop 0.2 on map endgame_xiandi_domain"
+    },
+    {
+      "from": "monster:end_xiandi_4",
+      "to": "item:eq_xiandi_eternal_robe",
+      "condition": "drop 0.2 on map endgame_xiandi_domain"
+    },
+    {
+      "from": "monster:end_xiandi_5",
+      "to": "item:eq_xiandi_eternal_robe",
+      "condition": "drop 0.2 on map endgame_xiandi_domain"
+    },
+    {
+      "from": "monster:end_xiandi_6",
+      "to": "item:eq_xiandi_eternal_robe",
+      "condition": "drop 0.2 on map endgame_xiandi_domain"
+    },
+    {
+      "from": "monster:end_xiandi_7",
+      "to": "item:eq_xiandi_eternal_robe",
+      "condition": "drop 0.2 on map endgame_xiandi_domain"
+    },
+    {
+      "from": "monster:end_xiandi_8",
+      "to": "item:eq_xiandi_eternal_robe",
+      "condition": "drop 0.2 on map endgame_xiandi_domain"
+    },
+    {
+      "from": "monster:end_xiandi_9",
+      "to": "item:eq_xiandi_eternal_robe",
+      "condition": "drop 0.2 on map endgame_xiandi_domain"
+    },
+    {
+      "from": "monster:end_xiandi_10",
+      "to": "item:eq_xiandi_eternal_robe",
+      "condition": "drop 0.2 on map endgame_xiandi_domain"
+    },
+    {
+      "from": "monster:end_jidao_1",
+      "to": "item:eq_jidao_origin_armor",
+      "condition": "drop 0.2 on map endgame_jidao_domain"
+    },
+    {
+      "from": "monster:end_jidao_2",
+      "to": "item:eq_jidao_origin_armor",
+      "condition": "drop 0.2 on map endgame_jidao_domain"
+    },
+    {
+      "from": "monster:end_jidao_3",
+      "to": "item:eq_jidao_origin_armor",
+      "condition": "drop 0.2 on map endgame_jidao_domain"
+    },
+    {
+      "from": "monster:end_jidao_4",
+      "to": "item:eq_jidao_origin_armor",
+      "condition": "drop 0.2 on map endgame_jidao_domain"
+    },
+    {
+      "from": "monster:end_jidao_5",
+      "to": "item:eq_jidao_origin_armor",
+      "condition": "drop 0.2 on map endgame_jidao_domain"
+    },
+    {
+      "from": "monster:end_jidao_6",
+      "to": "item:eq_jidao_origin_armor",
+      "condition": "drop 0.2 on map endgame_jidao_domain"
+    },
+    {
+      "from": "monster:end_jidao_7",
+      "to": "item:eq_jidao_origin_armor",
+      "condition": "drop 0.2 on map endgame_jidao_domain"
+    },
+    {
+      "from": "monster:end_jidao_8",
+      "to": "item:eq_jidao_origin_armor",
+      "condition": "drop 0.2 on map endgame_jidao_domain"
+    },
+    {
+      "from": "monster:end_jidao_9",
+      "to": "item:eq_jidao_origin_armor",
+      "condition": "drop 0.2 on map endgame_jidao_domain"
+    },
+    {
+      "from": "monster:end_jidao_10",
+      "to": "item:eq_jidao_origin_armor",
+      "condition": "drop 0.2 on map endgame_jidao_domain"
+    },
+    {
+      "from": "recipe:forge_beyond_origin_warcloak",
+      "to": "item:eq_beyond_origin_warcloak",
+      "condition": "forge reqLevel 60 auth none"
+    },
+    {
+      "from": "item:mat_beyond_jidao_spark",
+      "to": "recipe:forge_beyond_origin_warcloak",
+      "condition": "ingredient x8"
+    },
+    {
+      "from": "item:mat_jidao_ash",
+      "to": "recipe:forge_beyond_origin_warcloak",
+      "condition": "ingredient x8"
+    },
+    {
+      "from": "recipe:forge_beyond_origin_greaves",
+      "to": "item:eq_beyond_origin_greaves",
+      "condition": "forge reqLevel 62 auth none"
+    },
+    {
+      "from": "item:mat_beyond_jidao_spark",
+      "to": "recipe:forge_beyond_origin_greaves",
+      "condition": "ingredient x10"
+    },
+    {
+      "from": "item:mat_jidao_ash",
+      "to": "recipe:forge_beyond_origin_greaves",
+      "condition": "ingredient x10"
+    },
+    {
+      "from": "recipe:forge_beyond_origin_talisman",
+      "to": "item:eq_beyond_origin_talisman",
+      "condition": "forge reqLevel 65 auth none"
+    },
+    {
+      "from": "item:mat_beyond_jidao_spark",
+      "to": "recipe:forge_beyond_origin_talisman",
+      "condition": "ingredient x12"
+    },
+    {
+      "from": "item:mat_jidao_ash",
+      "to": "recipe:forge_beyond_origin_talisman",
+      "condition": "ingredient x12"
+    },
+    {
+      "from": "monster:v11_boss_beginningless_shadow",
+      "to": "item:eq_v11_beginningless_ring",
+      "condition": "drop 0.5 on map xi_m16_source_echo_land"
+    },
+    {
+      "from": "monster:special_boss_cangdi",
+      "to": "item:eq_mod_bone_seal_ring",
+      "condition": "drop 0.1 on map endgame_quasidi_domain"
+    },
+    {
+      "from": "monster:special_boss_hongdi",
+      "to": "item:eq_mod_bone_ruler_ring",
+      "condition": "drop 0.1 on map endgame_quasidi_domain"
+    },
+    {
+      "from": "monster:v11_boss_ashen_ferryman",
+      "to": "item:eq_v11_jade_source_crown",
+      "condition": "drop 0.25 on map xi_m04_fractured_stone_plain"
+    },
+    {
+      "from": "recipe:craft_v11_jade_source_crown",
+      "to": "item:eq_v11_jade_source_crown",
+      "condition": "forge reqLevel 90 auth none"
+    },
+    {
+      "from": "item:mat_v11_pure_jade_ash",
+      "to": "recipe:craft_v11_jade_source_crown",
+      "condition": "ingredient x5"
+    },
+    {
+      "from": "item:mat_v11_sky_gold_grain",
+      "to": "recipe:craft_v11_jade_source_crown",
+      "condition": "ingredient x4"
+    },
+    {
+      "from": "shop:v11_shop_aegis_helm",
+      "to": "item:eq_v11_jade_source_crown",
+      "condition": "cost 280"
+    },
+    {
+      "from": "monster:v11_boss_corridor_herald",
+      "to": "item:eq_v11_weird_bane_belt",
+      "condition": "drop 0.35 on map xi_m15_endless_ferry"
+    },
+    {
+      "from": "recipe:craft_v11_weird_bane_belt",
+      "to": "item:eq_v11_weird_bane_belt",
+      "condition": "forge reqLevel 94 auth none"
+    },
+    {
+      "from": "item:mat_v11_sky_gold_grain",
+      "to": "recipe:craft_v11_weird_bane_belt",
+      "condition": "ingredient x4"
+    },
+    {
+      "from": "item:mat_v11_weird_mist_crystal",
+      "to": "recipe:craft_v11_weird_bane_belt",
+      "condition": "ingredient x4"
+    },
+    {
+      "from": "item:mat_v11_origin_rune_plate",
+      "to": "recipe:craft_v11_weird_bane_belt",
+      "condition": "ingredient x2"
+    },
+    {
+      "from": "monster:sea_king_remnant",
+      "to": "item:eq_sky_tread_immortal_pants",
+      "condition": "drop 0.18 on map sea_of_realms"
+    },
+    {
+      "from": "recipe:artifact_sky_tread_immortal_pants",
+      "to": "item:eq_sky_tread_immortal_pants",
+      "condition": "forge reqLevel 40 auth none"
+    },
+    {
+      "from": "item:mat_xianwang_crown_jade",
+      "to": "recipe:artifact_sky_tread_immortal_pants",
+      "condition": "ingredient x6"
+    },
+    {
+      "from": "item:mat_taiyi_ancient_timber",
+      "to": "recipe:artifact_sky_tread_immortal_pants",
+      "condition": "ingredient x4"
+    },
+    {
+      "from": "item:mat_dark_origin",
+      "to": "recipe:artifact_sky_tread_immortal_pants",
+      "condition": "ingredient x5"
+    },
+    {
+      "from": "monster:sea_dark_creature",
+      "to": "item:eq_immortal_king_gauntlets",
+      "condition": "drop 0.1 on map sea_of_realms"
+    },
+    {
+      "from": "recipe:artifact_immortal_king_gauntlets",
+      "to": "item:eq_immortal_king_gauntlets",
+      "condition": "forge reqLevel 38 auth none"
+    },
+    {
+      "from": "item:mat_xianwang_crown_jade",
+      "to": "recipe:artifact_immortal_king_gauntlets",
+      "condition": "ingredient x5"
+    },
+    {
+      "from": "item:mat_dark_origin",
+      "to": "recipe:artifact_immortal_king_gauntlets",
+      "condition": "ingredient x5"
+    },
+    {
+      "from": "item:ore_immortal_gold",
+      "to": "recipe:artifact_immortal_king_gauntlets",
+      "condition": "ingredient x8"
+    },
+    {
+      "from": "monster:forbidden_zone_shadow",
+      "to": "item:eq_eternal_mirror_eyewear",
+      "condition": "drop 0.16 on map zhetian_forbidden_zones"
+    },
+    {
+      "from": "recipe:artifact_eternal_mirror_eyewear",
+      "to": "item:eq_eternal_mirror_eyewear",
+      "condition": "forge reqLevel 36 auth none"
+    },
+    {
+      "from": "item:mat_xianzun_soul_pearl",
+      "to": "recipe:artifact_eternal_mirror_eyewear",
+      "condition": "ingredient x5"
+    },
+    {
+      "from": "item:mat_dark_origin",
+      "to": "recipe:artifact_eternal_mirror_eyewear",
+      "condition": "ingredient x4"
+    },
+    {
+      "from": "monster:v12_boss_four_poles_emperor",
+      "to": "item:eq_v12_t1_soul_river_blade",
+      "condition": "drop 0.3 on map xii_m09_prison_pillar_abyss"
+    },
+    {
+      "from": "recipe:craft_v12_t1_soul_river_blade",
+      "to": "item:eq_v12_t1_soul_river_blade",
+      "condition": "forge reqLevel 95 auth P1"
+    },
+    {
+      "from": "item:mat_v12_soul_sand",
+      "to": "recipe:craft_v12_t1_soul_river_blade",
+      "condition": "ingredient x6"
+    },
+    {
+      "from": "item:mat_v12_burial_iron",
+      "to": "recipe:craft_v12_t1_soul_river_blade",
+      "condition": "ingredient x6"
+    },
+    {
+      "from": "item:mat_v12_star_vein_gold",
+      "to": "recipe:craft_v12_t1_soul_river_blade",
+      "condition": "ingredient x6"
+    },
+    {
+      "from": "exploration:early_volumes",
+      "to": "talent:tal_td_02_daojing_lunhai",
+      "condition": "完成「石村」全探索与石村祭坛石柱解谜，且「苦海命泉·圣体初开」感悟≥60%后解锁（仙道天帝线 第 2 阶）"
+    },
+    {
+      "from": "exploration:early_volumes",
+      "to": "talent:tal_td_03_wanwu_muqi",
+      "condition": "完成「大荒深处」全探索与十凶残碑解谜，且「道经·轮海卷」感悟≥65%后解锁（仙道天帝线 第 3 阶）"
+    },
+    {
+      "from": "exploration:early_volumes",
+      "to": "talent:tal_td_04_jiumi_zhezi",
+      "condition": "完成「百断山」全探索且身法达 Lv.45，且「万物母气·玄黄鼎胚」感悟≥70%后解锁（仙道天帝线 第 4 阶）"
+    },
+    {
+      "from": "exploration:early_volumes",
+      "to": "talent:tal_hr_02_tuntian_chushi",
+      "condition": "完成「石村」全探索且炼丹达 Lv.25，且「凡体道心·青铜指环」感悟≥60%后解锁（不灭天功线 第 2 阶）"
+    },
+    {
+      "from": "exploration:early_volumes",
+      "to": "talent:tal_hr_03_huadao_moshou",
+      "condition": "完成「大荒深处」全探索且引气吐纳达 Lv.35，且「吞天魔罐·初炼本源」感悟≥65%后解锁（不灭天功线 第 3 阶）"
+    },
+    {
+      "from": "exploration:early_volumes",
+      "to": "talent:tal_hr_04_feixian_jue",
+      "condition": "完成「百断山」全探索且剑术达 Lv.50，且「吞天魔功·化道残篇」感悟≥70%后解锁（不灭天功线 第 4 阶）"
+    },
+    {
+      "from": "exploration:early_volumes",
+      "to": "talent:tal_ws_02_xihuang_xinjing",
+      "condition": "完成「石村」全探索且护体防御达 Lv.25，且「先天道胎·近道通灵」感悟≥60%后解锁（仙道无始线 第 2 阶）"
+    },
+    {
+      "from": "exploration:early_volumes",
+      "to": "talent:tal_ws_03_shengti_daotai",
+      "condition": "完成「大荒深处」全探索且护体防御达 Lv.40，且「西皇经·瑶池道纹」感悟≥65%后解锁（仙道无始线 第 3 阶）"
+    },
+    {
+      "from": "exploration:early_volumes",
+      "to": "talent:tal_ws_04_wushi_zhongyin",
+      "condition": "完成「百断山」全探索与五行封印解谜，且「先天圣体道胎·双脉合璧」感悟≥70%后解锁（仙道无始线 第 4 阶）"
+    },
+    {
+      "from": "exploration:early_volumes",
+      "to": "talent:tal_ws_06_shijian_ningzhi",
+      "condition": "完成「鲲鹏核心区域」全探索且身法达 Lv.70，且「紫山古阵·封天锁地」感悟≥75%后解锁（仙道无始线 第 6 阶）"
+    }
+  ],
+  "cycles": [
+    {
+      "item": "eq_v12_t1_soul_river_blade",
+      "blockedSource": "v12_boss_four_poles_emperor",
+      "why": "drops only from target or requires target defeated",
+      "mitigatedBy": "alternative pre-target production source exists"
+    }
+  ],
+  "target": "v12_boss_four_poles_emperor",
+  "note": "Edges built from production item sources. Equipment with drop-only post-target sources still carry alternative pre-target sources where noted."
+}
