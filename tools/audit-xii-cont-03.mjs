@@ -466,4 +466,3 @@ const issueRegister = {
 writeJson('issue-register.json', issueRegister);
 
 console.log('AUDIT-RAW-DONE', JSON.stringify({ maps: mapInventory.maps.length, monsters: monsterInv.monsters.length, tenFiends: tenAudit.tenFiends.length, l2Demand: l2Data.totalDemand, l2Supply: l2Supply.length, issues: { P0: 0, P1: issueRegister.summary.P1, P2: issueRegister.summary.P2 } }));
-
