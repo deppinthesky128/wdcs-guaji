@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-16T04:14:04.852Z",
-  "stage": "Stage XII-CONTENT-03-FROZEN-CONFIG-01",
+  "generatedAt": "2026-12-16T06:20:00.000Z",
+  "stage": "Stage XII-CONTENT-03-FROZEN-CONFIG-01-R1",
   "files": [
     "anlan-mechanism-config.json",
     "collection-relic-title-config.json",
@@ -35,43 +35,94 @@
       "detail": [
         {
           "nodeId": "node_v12_m14_isolation_sampling_station",
+          "nodeKey": "14-10",
           "mapId": "xii_m14_ominous_infection_plain",
           "l2PerRun": 1,
+          "avgL2PerRun": 1,
           "durationSec": 40,
           "cooldownSec": 180,
-          "perHourSerial": 16.36
+          "effectiveCycleSec": 220,
+          "cooldownStartRule": "completedAt + cooldownSec * 1000（合法探索完成并结算奖励后起算冷却）",
+          "runsPerHourSerial": 16.3636,
+          "perHourSerial": 16.36,
+          "perHourRange": [
+            16.36,
+            16.36
+          ]
         },
         {
           "nodeId": "node_v12_m15_ten_fiends_dao_residue",
+          "nodeKey": "15-12",
           "mapId": "xii_m15_ten_fiends_corruption_domain",
           "l2PerRun": [
             1,
             2
           ],
+          "avgL2PerRun": 1.5,
           "durationSec": 45,
           "cooldownSec": 240,
-          "perHourSerial": 18.95
+          "effectiveCycleSec": 285,
+          "cooldownStartRule": "completedAt + cooldownSec * 1000（合法探索完成并结算奖励后起算冷却）",
+          "runsPerHourSerial": 12.6316,
+          "perHourSerial": 18.95,
+          "perHourRange": [
+            12.63,
+            25.26
+          ]
         },
         {
           "nodeId": "node_v12_m16_jidao_severing_primordial_source",
+          "nodeKey": "16-12",
           "mapId": "xii_m16_jidao_severed_mountain",
           "l2PerRun": 2,
+          "avgL2PerRun": 2,
           "durationSec": 50,
           "cooldownSec": 300,
-          "perHourSerial": 20.57
+          "effectiveCycleSec": 350,
+          "cooldownStartRule": "completedAt + cooldownSec * 1000（合法探索完成并结算奖励后起算冷却）",
+          "runsPerHourSerial": 10.2857,
+          "perHourSerial": 20.57,
+          "perHourRange": [
+            20.57,
+            20.57
+          ]
         }
       ]
     },
     "l2OneTimeBudget": {
       "pass": true,
       "detail": {
-        "10": 0,
-        "11": 0,
-        "12": 0,
-        "13": 0,
-        "14": 6,
-        "15": 4,
-        "16": 6
+        "newTotal": 14,
+        "newByMap": {
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "13": 0,
+          "14": 4,
+          "15": 4,
+          "16": 6
+        },
+        "legacyTotal": 2,
+        "legacyByMap": {
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "13": 0,
+          "14": 2,
+          "15": 0,
+          "16": 0
+        },
+        "totalWithLegacy": 16,
+        "totalByMapWithLegacy": {
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "13": 0,
+          "14": 6,
+          "15": 4,
+          "16": 6
+        },
+        "demandTotal": 199
       }
     },
     "noL2OutsideBuffer": {
@@ -190,6 +241,396 @@
       "optionalEdgeCount": 36,
       "cyclicNodes": [],
       "detail": "Kahn topological order complete on hard-dependency DAG; optional prep mitigations excluded"
+    },
+    "all13DecisionsClosed": {
+      "pass": true,
+      "detail": {
+        "resolvedCount": 13,
+        "pendingCount": 0,
+        "ids": [
+          "C03-PEND-01:RESOLVED_FROZEN",
+          "C03-PEND-02:RESOLVED_FROZEN",
+          "C03-PEND-03:RESOLVED_FROZEN",
+          "C03-PEND-04:RESOLVED_FROZEN",
+          "C03-PEND-05:RESOLVED_FROZEN",
+          "C03-PEND-06:RESOLVED_FROZEN",
+          "C03-PEND-07:RESOLVED_FROZEN",
+          "C03-PEND-08:RESOLVED_FROZEN",
+          "C03-PEND-09:RESOLVED_FROZEN",
+          "C03-PEND-10:RESOLVED_FROZEN",
+          "C03-PEND-11:RESOLVED_FROZEN",
+          "C03-PEND-12:RESOLVED_FROZEN",
+          "C03-PEND-13:RESOLVED_FROZEN"
+        ]
+      }
+    },
+    "tenFiendsMechanismIntegrity": {
+      "pass": true,
+      "detail": {
+        "distribution": {
+          "XII-14": 2,
+          "XII-15": 4,
+          "XII-16": 4
+        },
+        "hudConflictsMarkedForReplacement": 10
+      }
+    },
+    "thunderEmperorPhaseConsistency": {
+      "pass": true,
+      "detail": {
+        "mechanic": "periodic_charge_burst",
+        "phase1TriggersThunder": false,
+        "phase2": {
+          "phaseIndex": 2,
+          "name": "寂灭雷劫",
+          "hpThresholdPct": 0.55,
+          "lockHpAtThreshold": true,
+          "immediateBurstOnPhaseEntry": true,
+          "cycleSec": 8,
+          "chargeSec": 4,
+          "burstSec": 4
+        },
+        "burst": {
+          "bossAtkMult": 1.4,
+          "playerEffectiveDefPctDown": 0.15,
+          "attackSpeedMult": 1,
+          "defSuppressionAffectedByPrep": false
+        },
+        "prep": {
+          "flag": "flag_v12_c03_prep_fiend_08_thunder_emperor",
+          "burstAtkGainMult": 0.7,
+          "bossAtkMultAfterPrep": 1.28,
+          "p08ExtraMultOnAcquiredPrep": 0.8,
+          "combinedBurstAtkGainMultWithP08": 0.56,
+          "bossAtkMultAfterPrepAndP08": 1.224,
+          "playerDefSuppressionFixed": 0.15,
+          "p08RequiresIndividualFlag": true
+        }
+      }
+    },
+    "guThresholdRewindSemantics": {
+      "pass": true,
+      "detail": {
+        "mechanic": "limited_hp_rewind",
+        "maxTriggersPerBattle": 2,
+        "healRatioMaxHp": 0.15,
+        "thresholds": [
+          {
+            "hpPct": 0.6,
+            "order": 1,
+            "triggerOnce": true
+          },
+          {
+            "hpPct": 0.25,
+            "order": 2,
+            "triggerOnce": true
+          }
+        ],
+        "sequentialThresholdHandling": true,
+        "lethalDamageCannotSkipRewind": true,
+        "clearsDebuffs": false,
+        "rollsBackOtherState": false,
+        "doesNotReset": [
+          "triggeredPhases",
+          "shields",
+          "counters",
+          "debuffs",
+          "rewards",
+          "reviveCounts",
+          "playerInventory",
+          "quest",
+          "time",
+          "corruption",
+          "save"
+        ],
+        "prep": {
+          "flag": "flag_v12_c03_prep_fiend_09_gu",
+          "healRatioMult": 0.6,
+          "healRatioAfterPrep": 0.09,
+          "p08ExtraMultOnAcquiredPrep": 0.8,
+          "combinedHealRatioMultWithP08": 0.48,
+          "healRatioAfterPrepAndP08": 0.072,
+          "p08RequiresIndividualFlag": true
+        }
+      }
+    },
+    "anlanShieldConflictCheck": {
+      "pass": true,
+      "detail": {
+        "shieldRegeneration": {
+          "hpRatioMaxHp": 0.08,
+          "firstCheckSec": 8,
+          "cycleSec": 8,
+          "maxTriggersPerBattle": 2,
+          "allowedPhases": [
+            1,
+            2
+          ],
+          "resetsOnPhaseTransition": false,
+          "skipIfShieldActive": true,
+          "consumeChargeOnSkip": false,
+          "overwriteExistingShield": false,
+          "refreshExistingShield": false,
+          "stackWithExistingShield": false
+        },
+        "riftSpearMarks": {
+          "actor": "boss_effective_attack",
+          "effectiveAttackDefinition": "Boss主动攻击事件实际造成正数玩家生命伤害；多段攻击按一次事件计数；闪避、零伤害、反伤、环境侵蚀不计入。",
+          "gainPerEffectiveAttack": 1,
+          "atkBonusPctPerLayer": 0.06,
+          "maxLayers": 5,
+          "maxTotalAtkBonusPct": 0.3,
+          "maxTotalMarkMult": 1.3,
+          "stackingFormula": "finalAtk = baseAtk * phaseAtkMult * (1 + atkBonusPctPerLayer * layers)",
+          "preservedOnPhaseTransition": true,
+          "clearedOnBattleEnd": true
+        }
+      }
+    },
+    "p08P09PrepScopeCheck": {
+      "pass": true,
+      "detail": {
+        "p08": {
+          "flag": "flag_v12_c03_prep_m16_four_fiends",
+          "mode": "enhance_existing_prep_only",
+          "multiplierOnAcquiredFiendPrep": 0.8,
+          "autoGrantsIndividualFiendFlags": false,
+          "targetMonsterIds": [
+            "v12_boss_fiend_qilin",
+            "v12_boss_fiend_thunder_emperor",
+            "v12_boss_fiend_gu",
+            "v12_boss_fiend_nine_leaf_grass"
+          ],
+          "requiredIndividualFlags": [
+            "flag_v12_c03_prep_fiend_07_qilin",
+            "flag_v12_c03_prep_fiend_08_thunder_emperor",
+            "flag_v12_c03_prep_fiend_09_gu",
+            "flag_v12_c03_prep_fiend_10_nine_leaf_grass"
+          ],
+          "doesNotGateMainline": true,
+          "note": "仅对已取得的XII-16四凶专属准备参数再×0.80；不自动授予四凶专属准备旗标；机关完成记录与可选削弱效果分别表达，不额外引入主线硬锁。"
+        },
+        "p09": {
+          "flag": "flag_v12_c03_prep_anlan",
+          "mode": "direct_optional_mitigation",
+          "effects": {
+            "anlanXiandi": {
+              "phase2AtkMult": {
+                "base": 1.25,
+                "withPrep": 1.2
+              }
+            },
+            "anlanJidao": {
+              "regenShieldHpRatio": {
+                "base": 0.08,
+                "withPrep": 0.064
+              },
+              "riftSpearMarkAtkPctPerLayer": {
+                "base": 0.06,
+                "withPrep": 0.045
+              },
+              "riftSpearMarkMaxLayersAtkMult": {
+                "base": 1.3,
+                "withPrep": 1.225
+              }
+            }
+          },
+          "doesNotGateMainline": true,
+          "note": "机关完成记录（flag_v12_c03_puz_p09_cleared）与可选削弱效果（flag_v12_c03_prep_anlan）分别表达，不额外引入主线硬锁。"
+        },
+        "m16CombinedMultipliers": [
+          {
+            "id": "v12_boss_fiend_qilin",
+            "basePrep": 0.6,
+            "combinedWithP08": 0.48
+          },
+          {
+            "id": "v12_boss_fiend_thunder_emperor",
+            "basePrep": 0.7,
+            "combinedWithP08": 0.56
+          },
+          {
+            "id": "v12_boss_fiend_gu",
+            "basePrep": 0.6,
+            "combinedWithP08": 0.48
+          },
+          {
+            "id": "v12_boss_fiend_nine_leaf_grass",
+            "basePrep": 0.75,
+            "combinedWithP08": 0.6
+          }
+        ]
+      }
+    },
+    "l2NewVsTotalDistributionCheck": {
+      "pass": true,
+      "detail": {
+        "l2NewByMap": {
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "13": 0,
+          "14": 4,
+          "15": 4,
+          "16": 6
+        },
+        "l2TotalWithLegacyByMap": {
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "13": 0,
+          "14": 6,
+          "15": 4,
+          "16": 6
+        },
+        "durationsValid": true,
+        "origObjTotal": 22,
+        "appObjTotal": 29,
+        "ch404HasKill": true,
+        "calmBreathStateField": "state.volume12.calmBreathReadyAtMs"
+      }
+    },
+    "continuousL2HourlyYieldCheck": {
+      "pass": true,
+      "detail": {
+        "cooldownStartRule": "completedAt + cooldownSec * 1000（合法探索完成并结算奖励后起算冷却）",
+        "formula": "3600 / (durationSec + cooldownSec) * avgL2PerRun",
+        "nodes": [
+          {
+            "nodeId": "node_v12_m14_isolation_sampling_station",
+            "nodeKey": "14-10",
+            "mapId": "xii_m14_ominous_infection_plain",
+            "l2PerRun": 1,
+            "avgL2PerRun": 1,
+            "durationSec": 40,
+            "cooldownSec": 180,
+            "effectiveCycleSec": 220,
+            "cooldownStartRule": "completedAt + cooldownSec * 1000（合法探索完成并结算奖励后起算冷却）",
+            "runsPerHourSerial": 16.3636,
+            "perHourSerial": 16.36,
+            "perHourRange": [
+              16.36,
+              16.36
+            ]
+          },
+          {
+            "nodeId": "node_v12_m15_ten_fiends_dao_residue",
+            "nodeKey": "15-12",
+            "mapId": "xii_m15_ten_fiends_corruption_domain",
+            "l2PerRun": [
+              1,
+              2
+            ],
+            "avgL2PerRun": 1.5,
+            "durationSec": 45,
+            "cooldownSec": 240,
+            "effectiveCycleSec": 285,
+            "cooldownStartRule": "completedAt + cooldownSec * 1000（合法探索完成并结算奖励后起算冷却）",
+            "runsPerHourSerial": 12.6316,
+            "perHourSerial": 18.95,
+            "perHourRange": [
+              12.63,
+              25.26
+            ]
+          },
+          {
+            "nodeId": "node_v12_m16_jidao_severing_primordial_source",
+            "nodeKey": "16-12",
+            "mapId": "xii_m16_jidao_severed_mountain",
+            "l2PerRun": 2,
+            "avgL2PerRun": 2,
+            "durationSec": 50,
+            "cooldownSec": 300,
+            "effectiveCycleSec": 350,
+            "cooldownStartRule": "completedAt + cooldownSec * 1000（合法探索完成并结算奖励后起算冷却）",
+            "runsPerHourSerial": 10.2857,
+            "perHourSerial": 20.57,
+            "perHourRange": [
+              20.57,
+              20.57
+            ]
+          }
+        ],
+        "combinedThreeNodesSerialSumPerHour": 55.88
+      }
+    },
+    "newMonsterCalibrationCheck": {
+      "pass": true,
+      "detail": {
+        "id": "v12_boss_ancestor_remnant_shadow",
+        "mapId": "xii_m13_huang_solitary_battle_ruins",
+        "level": 337,
+        "hp": 2.1e+26,
+        "atk": 7.4e+24,
+        "def": 4.4e+24,
+        "attackSpeed": 1.25,
+        "hitRate": 0.99,
+        "dodgeRate": 0.26,
+        "ignoreDefRate": 0.56,
+        "ignoreDodgeRate": 0.52,
+        "critDmgReduction": 0.58,
+        "respawnSec": 2400,
+        "effectiveRespawnSec": 3600,
+        "drops": [
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "chance": 1,
+            "minQty": 5,
+            "maxQty": 9
+          },
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "chance": 1,
+            "minQty": 2,
+            "maxQty": 4
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "chance": 0.75,
+            "minQty": 1,
+            "maxQty": 1
+          }
+        ]
+      }
+    },
+    "implTestMatrixCoverageCheck": {
+      "pass": true,
+      "detail": {
+        "checkedTokens": 20,
+        "missingTokens": []
+      }
+    },
+    "unresolvedFieldScan": {
+      "pass": true,
+      "detail": {
+        "scannedFilesCount": 16,
+        "hits": []
+      }
+    },
+    "generatorConsistencyDigest": {
+      "pass": true,
+      "detail": {
+        "trackedFiles": 17,
+        "hashes": {
+          "anlan-mechanism-config.json": "b9971aaae22f58b94008b89a70c7475d31f5b2e5985d6ab252b44d4d6973a20f",
+          "collection-relic-title-config.json": "007ea39a052629fab0ffe93febae64924a9cc838e554967c82fde40b916a73d8",
+          "hidden-event-config.json": "9aa3a57aad86c66fb3afa609cdfdeb87c83917f4b98155eff2c910f98b23b94b",
+          "implementation-test-matrix.json": "c84fc327076073cd97362d13751f2bada951c66354ea7855cc0b910acd3de9c1",
+          "l2-resource-config.json": "7f96e878ffb6587783014595edd5b2cd23965466430af65e87dbad14dd7ebf92",
+          "main-quest-config.json": "a009c2f0b61acf2df0a17584d71d85915f4d10e72f53eb6a6149aefe941e0de6",
+          "map-node-manifest.json": "e2cf17c7fcaf62353ff39efbb80b707aa8dfc5c42ee8af9c7425c144a2f27301",
+          "pending-gpt-decisions.json": "d98a21e22770cb9bf6a04e07234ec84f57c149b7f01e2a669be5d28e515a7572",
+          "peripheral-revival-config.json": "aa72f5dc1e945f8365316f4594e47b984566797199589da31bbac460df8c4973",
+          "production-id-reconciliation.json": "ec27516c70b2f75115cfaf067ee5a485a3a06036b77ae278c4429ec1953a4bce",
+          "progression-dependency-graph.json": "9763909a32b0fda45be9a2b41109c018e4f940dcf47e4efd9c3344d1e4bcc64f",
+          "purification-config.json": "6ffcb44b5cc576b8251faedf761394fc4da30fb13e4c41d886b5ded476b6790d",
+          "puzzle-question-bank.json": "44881052afedda14ab6058233fc3ae06ea308fe743768e62469520e5bf6ea632",
+          "repeatable-node-config.json": "6108ebc4042feac74e79dd1436451c11f47eee3655be66cfaa2d2cef28851c46",
+          "reward-source-ledger.csv": "8f349eacb1bb7366a927afaee3a290185680f37f0b35be1022d01326d491ad3e",
+          "side-quest-config.json": "8960c1c63db32291314cfde9d6e1717078ee473d605308c70d8b8ea61a5ba377",
+          "ten-fiends-mechanism-config.json": "c747e6fadaa2422a49d0a24ecae2e563aafec2f5b9a49b5bcabd3a61b555af92"
+        }
+      }
     }
   },
   "failedChecks": [],

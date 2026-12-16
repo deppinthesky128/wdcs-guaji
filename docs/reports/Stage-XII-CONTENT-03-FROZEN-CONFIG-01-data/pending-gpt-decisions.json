@@ -1,109 +1,220 @@
 {
-  "generatedAt": "2026-12-16T04:14:04.850Z",
-  "policy": "以下仅列GPT尚未逐字段冻结的触发细节/候选名/分配；已按FROZEN-CONFIG给出具体候选，均不阻塞配置资产交付，IMPL前需GPT确认或默认采用候选。",
+  "generatedAt": "2026-12-16T06:20:00.000Z",
+  "stage": "Stage XII-CONTENT-03-FROZEN-CONFIG-01-R1",
+  "status": "ALL_CLOSED_FROZEN_R1",
+  "pendingCount": 0,
+  "resolvedCount": 13,
+  "policy": "全部13组待裁决事项已依据 GPT Stage XII-CONTENT-03-FROZEN-CONFIG-01-R1 最终裁决全部关闭并落盘为正式配置；本文件仅作为历史待裁决→正式决议的审计追溯记录保留，不再包含任何未决项。",
   "decisions": [
     {
       "id": "C03-PEND-01",
+      "status": "RESOLVED_FROZEN",
       "area": "CFG-B 节点探索时长",
-      "field": "new main 3s / side 4s / hidden 3s / repeat 按DESIGN-03；主/支/隐藏统一为候选值",
-      "candidate": "main=3s（关键剧情节点4s：10-04/11-04/12-04/13-05/13-06/16-03/16-05）, side=4s, hidden=3s",
-      "impact": "影响挂机效率与冷却节奏",
+      "field": "new main 3s / 关键剧情4s / side 4s / hidden 3s / repeat 按DESIGN-03",
+      "historicalCandidate": "main=3s（关键剧情节点4s：10-04/11-04/12-04/13-05/13-06/16-03/16-05）, side=4s, hidden=3s",
+      "gptRuling": "普通主线3秒，关键剧情4秒（10-04、11-04、12-04、13-05、13-06、16-03、16-05），支线4秒，隐藏3秒，重复节点保持DESIGN-03，旧节点保持2秒。",
+      "rulingBasis": "GPT Stage XII-CONTENT-03-FROZEN-CONFIG-01-R1 最终裁决 PEND-01",
+      "frozenTargetFiles": [
+        "map-node-manifest.json",
+        "repeatable-node-config.json",
+        "hidden-event-config.json"
+      ],
+      "impact": "挂机效率与冷却节奏已定稿",
       "blocking": false
     },
     {
       "id": "C03-PEND-02",
+      "status": "RESOLVED_FROZEN",
       "area": "CFG-C 主线后续追加目标",
-      "field": "7条主线追加探索节点/击杀/机关细节",
-      "candidate": "已按DESIGN-03主线节点全量追加（不删原目标），ch4_04新增击杀始祖残力道影1次",
-      "impact": "主线深化验收口径",
+      "field": "7条主线保留22项原目标及原奖励，追加29项目标含ch4_04击杀始祖残力道影1次",
+      "historicalCandidate": "已按DESIGN-03主线节点全量追加（不删原目标），ch4_04新增击杀始祖残力道影1次",
+      "gptRuling": "保留7条原主线、22项原目标及原奖励，追加29项目标；批准ch4_04新增始祖残力道影击杀1次目标；旧档已完成任务不回锁。",
+      "rulingBasis": "GPT Stage XII-CONTENT-03-FROZEN-CONFIG-01-R1 最终裁决 PEND-02",
+      "frozenTargetFiles": [
+        "main-quest-config.json",
+        "progression-dependency-graph.json"
+      ],
+      "impact": "主线深化验收口径已定稿",
       "blocking": false
     },
     {
       "id": "C03-PEND-03",
+      "status": "RESOLVED_FROZEN",
       "area": "CFG-D 始祖残力道影",
-      "field": "正式monsterId / baseStats / drop / respawn / 权威归属",
-      "candidate": "v12_boss_ancestor_remnant_shadow；候选三围 level337/HP2.1e26/ATK7.4e24/DEF4.4e24/攻速1.25；respawn 2400→3600s；掉落待冻结",
-      "impact": "XII-13主线13-03战斗与5类复生第4类",
+      "field": "正式ID/地图/三维/攻速/有效刷新/第4类有限复生/非十祖隔离/普通掉落及剩余基础属性校准",
+      "historicalCandidate": "v12_boss_ancestor_remnant_shadow；初稿三围 level337/HP2.1e26/ATK7.4e24/DEF4.4e24/攻速1.25/hit0.95/dodge0.12/ignoreDef0.30/critDmgRed0.30；respawn 2400→3600s；掉落待定",
+      "gptRuling": "正式ID v12_boss_ancestor_remnant_shadow，地图XII-13，Lv337/HP 2.1e26/ATK 7.4e24/DEF 4.4e24/攻速1.25/有效刷新3600s（raw 2400s），第4类有限复生；非十大始祖本体不计入十祖击杀/永久破源/终局权限；禁掉L2与新专属材料；已完成同段生产Boss校准（hit0.99/dodge0.26/ignoreDef0.56/ignoreDodge0.52/critDmgRed0.58，掉落驱雾灵木5-9、L1 2-4、清源稳神丹75% 1）。",
+      "rulingBasis": "GPT Stage XII-CONTENT-03-FROZEN-CONFIG-01-R1 最终裁决 PEND-03 及生产参照校准",
+      "frozenTargetFiles": [
+        "peripheral-revival-config.json",
+        "production-id-reconciliation.json",
+        "main-quest-config.json",
+        "progression-dependency-graph.json"
+      ],
+      "impact": "XII-13 13-03战斗与第4类有限复生正式落地",
       "blocking": false
     },
     {
       "id": "C03-PEND-04",
-      "area": "CFG-D 复生准备",
-      "field": "R1~R4旗标绑定/应用对象/与精英Boss叠加/重凝语义细节",
-      "candidate": "R档为累计最高档；应用于全部5类复生对象；重凝期间双方停攻但侵蚀继续；不重置阶段/护盾/计数",
-      "impact": "战斗平衡与防刷",
+      "status": "RESOLVED_FROZEN",
+      "area": "CFG-D 有限复生",
+      "field": "R0-R4最高档不叠乘/五类适用/重凝停攻与侵蚀继续/不重置状态/最终击杀结算/十凶安澜隔离",
+      "historicalCandidate": "R档为累计最高档；应用于全部5类复生对象；重凝期间双方停攻但侵蚀继续；不重置阶段/护盾/计数",
+      "gptRuling": "R0–R4使用最高已解锁档，不逐档叠乘，适用于全部5类有限复生对象；重凝期间双方暂停攻击、侵蚀继续，不重置阶段、护盾、计数及复生次数；最终击杀前不得结算奖励、经验、任务或击杀记录；十凶及安澜独立机制不得接入通用有限复生。",
+      "rulingBasis": "GPT Stage XII-CONTENT-03-FROZEN-CONFIG-01-R1 最终裁决 PEND-04",
+      "frozenTargetFiles": [
+        "peripheral-revival-config.json",
+        "ten-fiends-mechanism-config.json",
+        "anlan-mechanism-config.json"
+      ],
+      "impact": "有限复生公共状态机规格正式冻结",
       "blocking": false
     },
     {
       "id": "C03-PEND-05",
+      "status": "RESOLVED_FROZEN",
       "area": "CFG-D 十凶机制细项",
-      "field": "各凶“有效攻击”主体、加速倍率、触发时刻、额外减伤/压制值等",
-      "candidate": "见 ten-fiends-mechanism-config.json 各 pendingGptFields",
-      "impact": "引擎实现与数值验收",
+      "field": "十凶2+4+4分布、全部机制触发/计数/倍率、统一有效攻击定义、小数精度、HUD文案与测试矩阵",
+      "historicalCandidate": "见初版 ten-fiends-mechanism-config.json 各 pendingGptFields 候选值",
+      "gptRuling": "全部10位十凶正式机制、统一有效攻击定义、小数不向上取整、特殊攻击不额外插攻/叠层、专属准备仅作用于机制增量均已逐条冻结；同步更新机制说明、HUD文案与测试矩阵以消除旧 mechanismTag 冲突。",
+      "rulingBasis": "GPT Stage XII-CONTENT-03-FROZEN-CONFIG-01-R1 最终裁决 PEND-05",
+      "frozenTargetFiles": [
+        "ten-fiends-mechanism-config.json",
+        "puzzle-question-bank.json",
+        "implementation-test-matrix.json",
+        "production-id-reconciliation.json"
+      ],
+      "impact": "十凶机制引擎实现与数值验收口径正式冻结",
       "blocking": false
     },
     {
       "id": "C03-PEND-06",
-      "area": "CFG-D 安澜",
-      "field": "再生盾允许阶段/首轮延迟/印记累积主体与叠加口径/安澜准备精确效果",
-      "candidate": "再生盾P1/P2可用、首8s、印记每层+6%×层数（乘算于phaseAtkMult）",
-      "impact": "XII-16两场Boss战",
+      "status": "RESOLVED_FROZEN",
+      "area": "CFG-D 安澜双战",
+      "field": "双生产ID/阈值/属性/3600s刷新、祭道再生盾8%/8s/2次/P1P2/跳过规则、裂界矛印记+6%×5乘算",
+      "historicalCandidate": "再生盾P1/P2可用、首8s、印记每层+6%×层数（乘算于phaseAtkMult）",
+      "gptRuling": "保留双生产ID、原阶段阈值、基础属性及3600秒有效刷新；祭道安澜再生盾8%最大HP（8s首检与周期，单场最多2次，P1/P2可用，已有盾时跳过且不耗次、不覆盖/刷新/叠加）；裂界矛印记由Boss有效攻击累积+6%/层最多5层，阶段攻击倍率乘以(1+0.06×层数)，转阶段保留、战后清除。",
+      "rulingBasis": "GPT Stage XII-CONTENT-03-FROZEN-CONFIG-01-R1 最终裁决 PEND-06",
+      "frozenTargetFiles": [
+        "anlan-mechanism-config.json",
+        "implementation-test-matrix.json"
+      ],
+      "impact": "XII-16安澜双战正式机制冻结",
       "blocking": false
     },
     {
       "id": "C03-PEND-07",
+      "status": "RESOLVED_FROZEN",
       "area": "CFG-C P05结算与旧节点14-02",
-      "field": "P05独立2M与旧节点14-02原奖励的关系",
-      "candidate": "P05独立结算2M+材料，旧节点原奖励1.5M+L2×2+旗标完全不变；P05为新档前置门，旧档已完成不回锁",
-      "impact": "奖励守恒与旧档兼容",
+      "field": "P05独立2M+材料与旧节点14-02原奖励及旧档兼容关系",
+      "historicalCandidate": "P05独立结算2M+材料，旧节点原奖励1.5M+L2×2+旗标完全不变；P05为新档前置门，旧档已完成不回锁",
+      "gptRuling": "P05独立结算200万铜钱及现有配置材料；旧节点14-02原150万铜钱、L2×2及原旗标保持不变；旧档完成态不回锁、不重复发奖。",
+      "rulingBasis": "GPT Stage XII-CONTENT-03-FROZEN-CONFIG-01-R1 最终裁决 PEND-07",
+      "frozenTargetFiles": [
+        "puzzle-question-bank.json",
+        "map-node-manifest.json",
+        "reward-source-ledger.csv"
+      ],
+      "impact": "奖励守恒与旧档兼容口径已冻结",
       "blocking": false
     },
     {
       "id": "C03-PEND-08",
-      "area": "CFG-E L2一次性分配",
-      "field": "14份新增L2具体落点",
-      "candidate": "main:14-03,14-04,15-02,15-05,16-04,16-05各1；side:14-06,15-09,16-06,16-09各1；hidden:14-08,15-10,16-10,16-11各1（合计14；按图6/4/6与旧2合计16）",
-      "impact": "P3→P9资源节奏",
+      "status": "RESOLVED_FROZEN",
+      "area": "CFG-E L2一次性分配与持续产出",
+      "field": "14份新增L2(4/4/6)与含旧总16份(6/4/6)口径统一；持续冷却起算时点与小时产量复核",
+      "historicalCandidate": "main:14-03,14-04,15-02,15-05,16-04,16-05各1；side:14-06,15-09,16-06,16-09各1；hidden:14-08,15-10,16-10,16-11各1",
+      "gptRuling": "批准14份新增落点（新增分布4/4/6；含XII-14旧奖励2份后总分布6/4/6共16份）；3处持续节点保持原数量/探索时间/冷却，明确冷却从合法探索完成结算时起算（completedAt + cooldownSec * 1000），按 3600/(durationSec+cooldownSec)*avgQty 统一复核理论时薪为 16.36 / 18.95 / 20.57 份/h；全卷199需求不变。",
+      "rulingBasis": "GPT Stage XII-CONTENT-03-FROZEN-CONFIG-01-R1 最终裁决 PEND-08",
+      "frozenTargetFiles": [
+        "l2-resource-config.json",
+        "repeatable-node-config.json",
+        "config-validation-report.json"
+      ],
+      "impact": "L2总量口径与持续产量计算口径完全一致",
       "blocking": false
     },
     {
       "id": "C03-PEND-09",
-      "area": "CFG-E 净蚀",
-      "field": "静心调息字段名/允许地图/冷却取整",
-      "candidate": "state.volume12.calmBreathReadyAtMs；全第十二卷合法在线态；600s；0侵蚀拒绝且不耗CD",
-      "impact": "Schema 9兼容与反漏洞验收",
+      "status": "RESOLVED_FROZEN",
+      "area": "CFG-E 静心调息",
+      "field": "state.volume12.calmBreathReadyAtMs、净蚀15、600s冷却、合法在线非战斗及禁离线/坏结局/终局战斗态",
+      "historicalCandidate": "state.volume12.calmBreathReadyAtMs；全第十二卷合法在线态；600s；0侵蚀拒绝且不耗CD",
+      "gptRuling": "字段定为 state.volume12.calmBreathReadyAtMs；净蚀15、冷却600秒，仅合法在线非战斗状态可用；零侵蚀拒绝且不消耗冷却；坏结局只读状态、终局独立战斗态及其他禁止主动操作状态不可用；不得通过离线结算触发。",
+      "rulingBasis": "GPT Stage XII-CONTENT-03-FROZEN-CONFIG-01-R1 最终裁决 PEND-09",
+      "frozenTargetFiles": [
+        "purification-config.json",
+        "implementation-test-matrix.json"
+      ],
+      "impact": "Schema 9兼容与净蚀防漏洞规格正式冻结",
       "blocking": false
     },
     {
       "id": "C03-PEND-10",
-      "area": "CFG-F 奖励材料细目",
-      "field": "各节点/支线/隐藏的L1/区域材料/净蚀材料/丹药具体数量",
-      "candidate": "见 reward-source-ledger.csv（既有物品ID：驱雾灵木/十凶扭曲道骨/镇魂清心草/清源稳神丹/净世莲心露）",
-      "impact": "资源经济与实现数据",
+      "status": "RESOLVED_FROZEN",
+      "area": "CFG-F 材料与丹药奖励",
+      "field": "reward-source-ledger.csv 现有L1×141、L2×14、丹药×24及区域/净蚀材料分配",
+      "historicalCandidate": "见 reward-source-ledger.csv（既有物品ID：驱雾灵木/十凶扭曲道骨/镇魂清心草/清源稳神丹/净世莲心露）",
+      "gptRuling": "批准 reward-source-ledger.csv 现有材料及丹药分配；不得新增未注册物品，不得突破已冻结预算。",
+      "rulingBasis": "GPT Stage XII-CONTENT-03-FROZEN-CONFIG-01-R1 最终裁决 PEND-10",
+      "frozenTargetFiles": [
+        "reward-source-ledger.csv",
+        "map-node-manifest.json",
+        "side-quest-config.json",
+        "hidden-event-config.json"
+      ],
+      "impact": "奖励经济账本正式冻结",
       "blocking": false
     },
     {
       "id": "C03-PEND-11",
-      "area": "CFG-F 收藏ID/称号",
-      "field": "新遗物/成就/称号正式ID与账本字段命名",
-      "candidate": "relic_xii_c03_01..14；ach_v12_c03_*；title_v12_c03_*；state.volume12.c03Relics / c03CollectionAchievements",
-      "impact": "数据注册与旧档兼容",
+      "status": "RESOLVED_FROZEN",
+      "area": "CFG-F 收藏资产与称号",
+      "field": "relic_xii_c03_01..14、ach_v12_c03_*、title_v12_c03_* 与账本字段及零属性/旧档权益追认",
+      "historicalCandidate": "relic_xii_c03_01..14；ach_v12_c03_*；title_v12_c03_*；state.volume12.c03Relics / c03CollectionAchievements",
+      "gptRuling": "批准上述ID与账本字段及既有称号注册体系；称号零永久属性；旧档仅追认权益，不重复发放历史奖励。",
+      "rulingBasis": "GPT Stage XII-CONTENT-03-FROZEN-CONFIG-01-R1 最终裁决 PEND-11",
+      "frozenTargetFiles": [
+        "collection-relic-title-config.json",
+        "side-quest-config.json",
+        "reward-source-ledger.csv"
+      ],
+      "impact": "收藏与称号数据注册规格正式冻结",
       "blocking": false
     },
     {
       "id": "C03-PEND-12",
-      "area": "CFG-C 文本命名",
-      "field": "7章章节名与14支线标题文案定稿",
-      "candidate": "m10 灰雾之下 / m11 万古皆祭 / m12 纪元轮回 / m13 荒帝断源 / m14 原初隔离 / m15 十凶堕化 / m16 祭道断界；14支线见side-quest-config",
-      "impact": "剧情文本/UI展示",
+      "status": "RESOLVED_FROZEN",
+      "area": "CFG-C 章节标题与支线文案",
+      "field": "XII-10~16正式章节标题、14条支线标题及既有剧情文本定稿",
+      "historicalCandidate": "m10 灰雾之下 / m11 万古皆祭 / m12 纪元轮回 / m13 荒帝断源 / m14 原初隔离 / m15 十凶堕化 / m16 祭道断界；14支线见side-quest-config",
+      "gptRuling": "批准XII-10灰雾之下、XII-11万古皆祭、XII-12纪元轮回、XII-13荒帝断源、XII-14原初隔离、XII-15十凶堕化、XII-16祭道断界为正式章节标题，批准当前14条支线标题及既有剧情文本。",
+      "rulingBasis": "GPT Stage XII-CONTENT-03-FROZEN-CONFIG-01-R1 最终裁决 PEND-12",
+      "frozenTargetFiles": [
+        "map-node-manifest.json",
+        "main-quest-config.json",
+        "side-quest-config.json",
+        "puzzle-question-bank.json",
+        "hidden-event-config.json"
+      ],
+      "impact": "全卷文本命名正式定稿",
       "blocking": false
     },
     {
       "id": "C03-PEND-13",
-      "area": "CFG-G 准备旗标效果值",
-      "field": "P08/P09准备的精确倍率与生效范围",
-      "candidate": "P08：m16四凶专属准备参数再×0.80；P09：安澜仙帝P2 atkMult×0.96(→1.20)、祭道安澜再生盾×0.80与印记×0.75（→+4.5%/层）",
-      "impact": "Boss战难度与机制验证",
+      "status": "RESOLVED_FROZEN",
+      "area": "CFG-G P08/P09准备效果与解耦",
+      "field": "P08对已取得XII-16四凶专属准备×0.80且不自动授予；P09安澜精确倍率；完成记录与削弱效果分离表达",
+      "historicalCandidate": "P08：m16四凶专属准备参数再×0.80；P09：安澜仙帝P2 atkMult 1.25→1.20、祭道安澜再生盾8%→6.4%与印记+6%→+4.5%",
+      "gptRuling": "P08仅对已经取得的XII-16四凶专属准备参数再乘0.80，不自动授予对应准备旗标；P09使仙帝安澜P2攻击倍率1.25→1.20、祭道安澜再生盾8%→6.4%、印记每层6%→4.5%（满层22.5%）；机关完成记录与可选削弱效果分别表达，不额外引入主线硬锁。",
+      "rulingBasis": "GPT Stage XII-CONTENT-03-FROZEN-CONFIG-01-R1 最终裁决 PEND-13",
+      "frozenTargetFiles": [
+        "puzzle-question-bank.json",
+        "ten-fiends-mechanism-config.json",
+        "anlan-mechanism-config.json",
+        "progression-dependency-graph.json"
+      ],
+      "impact": "P08/P09准备与非阻断机制正式冻结",
       "blocking": false
     }
   ]

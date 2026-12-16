@@ -8,7 +8,11 @@
       "branch": "audit/xii-content-03-audit-01",
       "commit": "8ba2c920cc084e92c19363409cf8cef6a9b349e5"
     },
-    "targetBranch": "test/xii-content-03-frozen-config-01"
+    "parentFrozenConfig": {
+      "branch": "test/xii-content-03-frozen-config-01",
+      "commit": "53dbc5fb0bcb08329f7f9849afd31f9ff779d5b0"
+    },
+    "targetBranch": "test/xii-content-03-frozen-config-01-r1"
   },
   "maps": [
     {
@@ -536,7 +540,7 @@
         "minAuthority": "P2",
         "isTenFiend": false,
         "onDefeatPlotFlags": [],
-        "mechanismTag": null
+        "legacyProductionMechanismTag": null
       },
       {
         "monsterId": "v12_elite_reviving_xianwang",
@@ -574,7 +578,7 @@
         "minAuthority": "P2",
         "isTenFiend": false,
         "onDefeatPlotFlags": [],
-        "mechanismTag": null
+        "legacyProductionMechanismTag": null
       },
       {
         "monsterId": "v12_mob_corrupted_fiend_beast",
@@ -606,7 +610,7 @@
         "minAuthority": "P3",
         "isTenFiend": false,
         "onDefeatPlotFlags": [],
-        "mechanismTag": null
+        "legacyProductionMechanismTag": null
       },
       {
         "monsterId": "v12_boss_periphery_war_emperor",
@@ -646,7 +650,7 @@
         "onDefeatPlotFlags": [
           "flag_v12_ch4_war_emperor_defeated"
         ],
-        "mechanismTag": null
+        "legacyProductionMechanismTag": null
       },
       {
         "monsterId": "v12_boss_fiend_nine_nether",
@@ -678,7 +682,9 @@
         "minAuthority": "P3",
         "isTenFiend": true,
         "onDefeatPlotFlags": [],
-        "mechanismTag": "杀戮叠层：每 8s 叠加血煞狂躁（高闪避与爆发打断可克制）"
+        "legacyProductionMechanismTag": "杀戮叠层：每 8s 叠加血煞狂躁（高闪避与爆发打断可克制）",
+        "formalMechanismTagReplacement": "血煞狂躁：有效攻击叠层（+3%×10），满10层触发6s杀域压制输出25%",
+        "legacyTagConflictsWithR1": true
       },
       {
         "monsterId": "v12_boss_fiend_god_stone",
@@ -710,7 +716,9 @@
         "minAuthority": "P3",
         "isTenFiend": true,
         "onDefeatPlotFlags": [],
-        "mechanismTag": "陨石镇压：每 12s 降下不祥陨石压制攻速"
+        "legacyProductionMechanismTag": "陨石镇压：每 12s 降下不祥陨石压制攻速",
+        "formalMechanismTagReplacement": "万法镇封：8s/12s防御压制20%（5s）；50%锁血25%护盾及额外减伤15%",
+        "legacyTagConflictsWithR1": true
       },
       {
         "monsterId": "v12_boss_fiend_horned_ant",
@@ -742,7 +750,9 @@
         "minAuthority": "P3",
         "isTenFiend": true,
         "onDefeatPlotFlags": [],
-        "mechanismTag": "极力崩星：每第 4 击无视额外 15% 防御"
+        "legacyProductionMechanismTag": "极力崩星：每第 4 击无视额外 15% 防御",
+        "formalMechanismTagReplacement": "极力崩星：有效攻击叠层（+6%×5），满层下一击1.35×重击；30%血以下1.5×叠层",
+        "legacyTagConflictsWithR1": true
       },
       {
         "monsterId": "v12_boss_fiend_kunpeng",
@@ -774,7 +784,9 @@
         "minAuthority": "P3",
         "isTenFiend": true,
         "onDefeatPlotFlags": [],
-        "mechanismTag": "阴阳暗暴：周期于阴守（反伤高闪）与阳伐（高破甲）间切换"
+        "legacyProductionMechanismTag": "阴阳暗暴：周期于阴守（反伤高闪）与阳伐（高破甲）间切换",
+        "formalMechanismTagReplacement": "阴阳暗暴：8s太阴（减伤30%）/ 8s太阳（攻击+30%、攻速+15%）互斥轮转",
+        "legacyTagConflictsWithR1": true
       },
       {
         "monsterId": "v12_boss_fiend_true_dragon",
@@ -806,7 +818,9 @@
         "minAuthority": "P3",
         "isTenFiend": true,
         "onDefeatPlotFlags": [],
-        "mechanismTag": "腐朽龙威：附带龙血侵蚀（持续累加侵蚀值）"
+        "legacyProductionMechanismTag": "腐朽龙威：附带龙血侵蚀（持续累加侵蚀值）",
+        "formalMechanismTagReplacement": "腐朽龙威：12s/6s龙威压制输出25%；60%护盾20%；25%狂暴（攻击×1.25、攻速×1.15）",
+        "legacyTagConflictsWithR1": true
       },
       {
         "monsterId": "v12_boss_fiend_heavenly_phoenix",
@@ -844,7 +858,9 @@
         "minAuthority": "P3",
         "isTenFiend": true,
         "onDefeatPlotFlags": [],
-        "mechanismTag": "不祥涅槃：触发黑炎重生二段形态"
+        "legacyProductionMechanismTag": "不祥涅槃：触发黑炎重生二段形态",
+        "formalMechanismTagReplacement": "不祥涅槃：35%锁血20%护盾（攻击/攻速×1.2）；破盾瞬间单次恢复20%最大HP",
+        "legacyTagConflictsWithR1": true
       },
       {
         "monsterId": "v12_boss_fiend_qilin",
@@ -876,7 +892,9 @@
         "minAuthority": "P4",
         "isTenFiend": true,
         "onDefeatPlotFlags": [],
-        "mechanismTag": "祥瑞反转：将正向赐福扭曲转化为护体黑盾"
+        "legacyProductionMechanismTag": "祥瑞反转：将正向赐福扭曲转化为护体黑盾",
+        "formalMechanismTagReplacement": "祥瑞反转：每10s回血2.5%；40%锁血停回血并立即转入10s/6s压制输出20%",
+        "legacyTagConflictsWithR1": true
       },
       {
         "monsterId": "v12_boss_fiend_thunder_emperor",
@@ -908,7 +926,9 @@
         "minAuthority": "P4",
         "isTenFiend": true,
         "onDefeatPlotFlags": [],
-        "mechanismTag": "寂灭黑雷：每 10s 降三道黑雷劫附麻痹"
+        "legacyProductionMechanismTag": "寂灭黑雷：每 10s 降三道黑雷劫附麻痹",
+        "formalMechanismTagReplacement": "寂灭黑雷：一阶段无雷劫；55%锁血即刻爆发4s并进入4s蓄/4s爆循环（攻+40%、降防15%）",
+        "legacyTagConflictsWithR1": true
       },
       {
         "monsterId": "v12_boss_fiend_gu",
@@ -940,7 +960,9 @@
         "minAuthority": "P4",
         "isTenFiend": true,
         "onDefeatPlotFlags": [],
-        "mechanismTag": "错乱光阴：周期倒流部分伤势（《他化自在》可压制）"
+        "legacyProductionMechanismTag": "错乱光阴：周期倒流部分伤势（《他化自在》可压制）",
+        "formalMechanismTagReplacement": "错乱光阴：60%与25%阈值各触发一次生命回溯（每次上限15%最大HP，禁致死跳过）",
+        "legacyTagConflictsWithR1": true
       },
       {
         "monsterId": "v12_boss_fiend_nine_leaf_grass",
@@ -978,7 +1000,9 @@
         "minAuthority": "P4",
         "isTenFiend": true,
         "onDefeatPlotFlags": [],
-        "mechanismTag": "斩道邪剑：暴击削弱防御（《不灭经》可抵御道伤）"
+        "legacyProductionMechanismTag": "斩道邪剑：暴击削弱防御（《不灭经》可抵御道伤）",
+        "formalMechanismTagReplacement": "斩道邪剑：9层剑意下一击1.5×斩道附20%压制4s；30%锁血攻击×1.15、叠层×1.5",
+        "legacyTagConflictsWithR1": true
       },
       {
         "monsterId": "v12_boss_anlan_xiandi",
@@ -1013,7 +1037,9 @@
           "flag_v12_anlan_p1_defeated",
           "flag_v12_anlan_entered_mist"
         ],
-        "mechanismTag": "赤锋矛与不朽盾态势切换；战败后主动投身原初灰雾！"
+        "legacyProductionMechanismTag": "赤锋矛与不朽盾态势切换；战败后主动投身原初灰雾！",
+        "formalMechanismTagReplacement": "不朽盾守（35%减伤）→ 50%锁血赤锋矛（攻击×1.25；P09准备→×1.20）",
+        "legacyTagConflictsWithR1": true
       },
       {
         "monsterId": "v12_boss_anlan_jidao",
@@ -1048,7 +1074,191 @@
           "flag_v12_jidao_anlan_defeated",
           "flag_v12_anlan_dark_mark"
         ],
-        "mechanismTag": "原初不朽盾再生 + 原初裂界矛印记 + 不灭遗痕（转作祭坛护法）"
+        "legacyProductionMechanismTag": "原初不朽盾再生 + 原初裂界矛印记 + 不灭遗痕（转作祭坛护法）",
+        "formalMechanismTagReplacement": "原初再生盾（8%HP/8s/限2次）+ 裂界矛印记（有效攻击+6%×5，乘算阶段倍率）",
+        "legacyTagConflictsWithR1": true
+      }
+    ]
+  },
+  "newFormalMonsters": {
+    "count": 1,
+    "list": [
+      {
+        "id": "v12_boss_ancestor_remnant_shadow",
+        "name": "始祖残力道影",
+        "title": "第四篇·荒帝遗址道影（始祖残力凝形）",
+        "tier": "boss",
+        "mapId": "xii_m13_huang_solitary_battle_ruins",
+        "mapCode": "XII-13",
+        "minAuthority": "P2",
+        "level": 337,
+        "hp": 2.1e+26,
+        "atk": 7.4e+24,
+        "def": 4.4e+24,
+        "attackSpeed": 1.25,
+        "hitRate": 0.99,
+        "dodgeRate": 0.26,
+        "ignoreDefRate": 0.56,
+        "ignoreDodgeRate": 0.52,
+        "critDmgReduction": 0.58,
+        "respawnSec": 2400,
+        "effectiveRespawnSec": 3600,
+        "revivalClassId": "revival_class_04_ancestor_shadow",
+        "bossCategory": "xiandi",
+        "v12BossCategory": null,
+        "bossRealmLabel": "高原外围 · 始祖残力道影",
+        "element": "earth",
+        "xpReward": 450000000000000000000,
+        "cultivationReward": 9e+21,
+        "copperReward": [
+          38000000,
+          58000000
+        ],
+        "spiritStoneChance": 1,
+        "drops": [
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "chance": 1,
+            "minQty": 5,
+            "maxQty": 9
+          },
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "chance": 1,
+            "minQty": 2,
+            "maxQty": 4
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "chance": 0.75,
+            "minQty": 1,
+            "maxQty": 1
+          }
+        ],
+        "onDefeatPlotFlags": [],
+        "v12MechanismTag": "外围有限复生 · 始祖残力重凝（第4类：1次复生/35%HP/1.5s重凝）",
+        "description": "荒帝独战遗址中由始祖残余力量凝聚而成的道影，并非十大始祖本体，战败后可依灰雾短暂重凝一次。",
+        "modId": "perfect_zhetian",
+        "isV12PlateauEntity": true,
+        "ancestorIsolation": {
+          "countsAsAncestor": false,
+          "countsForTenAncestorsKill": false,
+          "countsForPermanentOriginShatter": false,
+          "countsForEndgameAuthority": false,
+          "excludeFromAncestorsTracker": true,
+          "note": "不属于十大始祖本体，不计入十祖击杀、永久破源及终局权限。"
+        },
+        "dropConstraints": {
+          "forbidsL2Sample": true,
+          "forbidsNewExclusiveMaterials": true,
+          "doesNotExceedFrozenOneTimeBudget": true
+        },
+        "calibrationBasis": {
+          "sameMapProductionMonsterCount": 0,
+          "sameMapStatus": "生产环境 XII-13（xii_m13_huang_solitary_battle_ruins）当前无任何已注册怪物（0 monsters），故依据同属第四篇外围及毗邻缓冲入口的生产怪物完成校准。",
+          "references": [
+            {
+              "monsterId": "v12_boss_periphery_war_emperor",
+              "mapId": "xii_m12_era_samsara_sea",
+              "role": "第四篇主线前序Boss（P2，Lv330，有效刷新3600s）",
+              "stats": {
+                "level": 330,
+                "hp": 1.4e+26,
+                "atk": 3.4e+24,
+                "def": 1.9e+24,
+                "attackSpeed": 1.25,
+                "hitRate": 0.99,
+                "dodgeRate": 0.25,
+                "ignoreDefRate": 0.55,
+                "ignoreDodgeRate": 0.5,
+                "critDmgReduction": 0.58,
+                "respawnSec": 2400,
+                "effectiveRespawnSec": 3600,
+                "xpReward": 350000000000000000000,
+                "cultivationReward": 7e+21,
+                "copperReward": [
+                  32000000,
+                  50000000
+                ]
+              }
+            },
+            {
+              "monsterId": "v12_boss_netherworld_sovereign",
+              "mapId": "xii_h04_samsara_source_chamber",
+              "role": "同体量仙帝级独立Boss（Lv332，HP 2.4e26 / ATK 6.5e24，有效刷新3600s）",
+              "stats": {
+                "level": 332,
+                "hp": 2.4e+26,
+                "atk": 6.5e+24,
+                "def": 3.8e+24,
+                "attackSpeed": 1.28,
+                "hitRate": 0.99,
+                "dodgeRate": 0.26,
+                "ignoreDefRate": 0.56,
+                "ignoreDodgeRate": 0.52,
+                "critDmgReduction": 0.58,
+                "respawnSec": 2400,
+                "effectiveRespawnSec": 3600,
+                "xpReward": 500000000000000000000,
+                "cultivationReward": 1e+22,
+                "copperReward": [
+                  40000000,
+                  60000000
+                ]
+              }
+            },
+            {
+              "monsterId": "v12_boss_fiend_nine_nether",
+              "mapId": "xii_m14_ominous_infection_plain",
+              "role": "第五篇缓冲入口首凶（P3，Lv335，有效刷新3600s）",
+              "stats": {
+                "level": 335,
+                "hp": 3e+26,
+                "atk": 6.2e+24,
+                "def": 3.5e+24,
+                "attackSpeed": 1.32,
+                "hitRate": 0.99,
+                "dodgeRate": 0.28,
+                "ignoreDefRate": 0.57,
+                "ignoreDodgeRate": 0.54,
+                "critDmgReduction": 0.59,
+                "respawnSec": 2400,
+                "effectiveRespawnSec": 3600,
+                "xpReward": 800000000000000000000,
+                "cultivationReward": 1.5e+22,
+                "copperReward": [
+                  45000000,
+                  70000000
+                ]
+              }
+            },
+            {
+              "monsterId": "v12_boss_soul_river_emperor",
+              "mapId": "xii_m03_counterflow_abyss",
+              "role": "普通掉落参照（L1碎片 2-4 + 清源稳神丹）",
+              "drops": [
+                {
+                  "itemId": "mat_v12_primordial_l1_fragment",
+                  "chance": 1,
+                  "minQty": 2,
+                  "maxQty": 4
+                },
+                {
+                  "itemId": "pill_v12_clear_origin_elixir",
+                  "chance": 0.75,
+                  "minQty": 1,
+                  "maxQty": 2
+                }
+              ]
+            }
+          ],
+          "rationale": [
+            "核心三维/等级/攻速/刷新按GPT裁决固定为 Lv337、HP 2.1e26、ATK 7.4e24、DEF 4.4e24、攻速 1.25；raw respawnSec=2400 经 combatSystem.getEffectiveRespawnSec(tier=boss, base*1.5) 严格得出有效刷新 3600 秒。",
+            "隐藏战斗率按生产 XII-12 战帝与 XII-14 九幽獓线性内插并对齐同体量镇魂帝：hitRate=0.99（XII-10~16全员0.99）、dodgeRate=0.26（0.25~0.28）、ignoreDefRate=0.56（0.55~0.57）、ignoreDodgeRate=0.52（0.50~0.54）、critDmgReduction=0.58（0.58~0.59），修正原初稿过低的 0.95/0.12/0.30/0.30 参数。",
+            "普通战斗经验与铜钱介于 XII-12 战帝（3.5e20 / 32M-50M）与 XII-H04/XII-14（5e20-8e20 / 40M-70M）之间：xpReward=4.5e20、cultivationReward=9.0e21、copperReward=[38M, 58M]、spiritStoneChance=1.0；属首领击杀日常掉落，不计入也不突破 236,000,000 一次性探索/任务/机关/成就预算。",
+            "常规掉落仅使用既有外围注册材料与普通净蚀丹药：mat_v12_grey_fog_wood（100% 5-9，略高于战帝4-8）、mat_v12_primordial_l1_fragment（100% 2-4，同魂河/镇魂帝、受3600s冷却约束约3/h，不影响采集108+/h循环）、pill_v12_clear_origin_elixir（75% 1）；严禁掉落 L2 样本与新增专属材料。"
+          ]
+        }
       }
     ]
   },
@@ -1224,7 +1434,9 @@
     "oldNode": [
       {
         "nodeId": "node_v12_m14_isolation_sampling",
+        "nodeKey": "14-02",
         "mapId": "xii_m14_ominous_infection_plain",
+        "mapCode": "XII-14",
         "type": "main",
         "qty": 2,
         "preserved": true
@@ -1305,30 +1517,57 @@
     "repeatDesign": [
       {
         "nodeId": "node_v12_m14_isolation_sampling_station",
+        "nodeKey": "14-10",
         "mapId": "xii_m14_ominous_infection_plain",
         "l2PerRun": 1,
+        "avgL2PerRun": 1,
         "durationSec": 40,
         "cooldownSec": 180,
-        "perHourSerial": 16.36
+        "effectiveCycleSec": 220,
+        "cooldownStartRule": "completedAt + cooldownSec * 1000（合法探索完成并结算奖励后起算冷却）",
+        "runsPerHourSerial": 16.3636,
+        "perHourSerial": 16.36,
+        "perHourRange": [
+          16.36,
+          16.36
+        ]
       },
       {
         "nodeId": "node_v12_m15_ten_fiends_dao_residue",
+        "nodeKey": "15-12",
         "mapId": "xii_m15_ten_fiends_corruption_domain",
         "l2PerRun": [
           1,
           2
         ],
+        "avgL2PerRun": 1.5,
         "durationSec": 45,
         "cooldownSec": 240,
-        "perHourSerial": 18.95
+        "effectiveCycleSec": 285,
+        "cooldownStartRule": "completedAt + cooldownSec * 1000（合法探索完成并结算奖励后起算冷却）",
+        "runsPerHourSerial": 12.6316,
+        "perHourSerial": 18.95,
+        "perHourRange": [
+          12.63,
+          25.26
+        ]
       },
       {
         "nodeId": "node_v12_m16_jidao_severing_primordial_source",
+        "nodeKey": "16-12",
         "mapId": "xii_m16_jidao_severed_mountain",
         "l2PerRun": 2,
+        "avgL2PerRun": 2,
         "durationSec": 50,
         "cooldownSec": 300,
-        "perHourSerial": 20.57
+        "effectiveCycleSec": 350,
+        "cooldownStartRule": "completedAt + cooldownSec * 1000（合法探索完成并结算奖励后起算冷却）",
+        "runsPerHourSerial": 10.2857,
+        "perHourSerial": 20.57,
+        "perHourRange": [
+          20.57,
+          20.57
+        ]
       }
     ],
     "oneTimeDesignByMap": {
@@ -1337,6 +1576,15 @@
       "12": 0,
       "13": 0,
       "14": 6,
+      "15": 4,
+      "16": 6
+    },
+    "newOneTimeByMap": {
+      "10": 0,
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "14": 4,
       "15": 4,
       "16": 6
     },
@@ -2028,10 +2276,10 @@
     }
   },
   "frozenSourceHierarchy": [
-    "GPT DESIGN-01/02/03",
-    "GPT BALANCE-01裁决（FROZEN-CONFIG）",
-    "Gemini BALANCE-01候选（仅作参考/被裁决覆盖）",
-    "CONTENT-02-FINAL-FIX-01生产基线"
+    "GPT FROZEN-CONFIG-01-R1 最终裁决（13项全部关闭）",
+    "GPT DESIGN-01/02/03 + FROZEN-CONFIG",
+    "Gemini BALANCE-01 历史参考包（已被 GPT 裁决覆盖）",
+    "CONTENT-02-FINAL-FIX-01 生产基线"
   ],
   "conflictResolutions": [
     "九幽獓：采用GPT裁决 3%×10层（否决Gemini 12%×6层）",
@@ -2043,7 +2291,8 @@
     "遗物分配：14件全部归属14条独立支线（否决Gemini将14件拆分至支线/隐藏/机关）",
     "L2轮转效率：不将后期Boss收益作为当前阶段可达性证明",
     "复生准备度R3：采用0.70血量+次数-1（修正Gemini让R3次数回升的配置）",
-    "净蚀：采用-15/600秒（否决原无限-40）"
+    "净蚀：采用-15/600秒（否决原无限-40）",
+    "HUD/mechanismTag：以 R1 formalMechanismTag 与 hudDisplayText 替换旧生产冲突描述"
   ],
-  "missingInputs": "无缺失：GPT三份设计全文位于附件会话（规划第十二卷世界观 (15) (1).md），Gemini BALANCE-01 ZIP共11文件（1报告+7CSV+3JSON）已解包核对。"
+  "missingInputs": "无缺失：GPT三份设计全文及FROZEN-CONFIG-01-R1裁决位于附件会话，Gemini BALANCE-01 ZIP共11文件已解包核对。"
 }

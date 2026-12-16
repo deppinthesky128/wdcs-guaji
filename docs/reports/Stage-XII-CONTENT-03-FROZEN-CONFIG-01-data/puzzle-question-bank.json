@@ -27,6 +27,12 @@
       ],
       "requiredFlags": [],
       "completionFlag": "flag_v12_c03_puz_p01_cleared",
+      "optionalPrepMitigation": {
+        "flag": "flag_v12_c03_revival_prep_r1",
+        "label": "灰雾回流观测（R1：复生血量×0.85）",
+        "doesNotGateMainline": true
+      },
+      "decoupledPrepPolicy": "机关完成记录（completionFlag）与可选削弱效果（optionalPrepMitigation）分别表达，不额外引入主线硬锁",
       "stageCount": 3,
       "consecutiveStages": true,
       "stages": [
@@ -140,7 +146,7 @@
       "unlockEffect": null,
       "summary": "以灰雾边境的实地观测为证据，按顺序还原诡异生灵复生的三象。",
       "metadata": {
-        "designCycle": "DESIGN-03 §三",
+        "designCycle": "DESIGN-03 §三 + FROZEN-CONFIG-01-R1",
         "originalDerivativeContent": true
       }
     },
@@ -158,6 +164,12 @@
       ],
       "requiredFlags": [],
       "completionFlag": "flag_v12_c03_puz_p02_cleared",
+      "optionalPrepMitigation": {
+        "flag": "flag_v12_c03_revival_prep_r2",
+        "label": "大祭纪年推演（R2：复生血量×0.70）",
+        "doesNotGateMainline": true
+      },
+      "decoupledPrepPolicy": "机关完成记录（completionFlag）与可选削弱效果（optionalPrepMitigation）分别表达，不额外引入主线硬锁",
       "stageCount": 4,
       "consecutiveStages": true,
       "stages": [
@@ -304,7 +316,7 @@
       "unlockEffect": null,
       "summary": "据碑林、遗城与古阵证据，按序复原黑暗大祭在每一纪元的完整流程。",
       "metadata": {
-        "designCycle": "DESIGN-03 §三",
+        "designCycle": "DESIGN-03 §三 + FROZEN-CONFIG-01-R1",
         "originalDerivativeContent": true
       }
     },
@@ -322,6 +334,12 @@
       ],
       "requiredFlags": [],
       "completionFlag": "flag_v12_c03_puz_p03_cleared",
+      "optionalPrepMitigation": {
+        "flag": "flag_v12_c03_revival_prep_r3",
+        "label": "纪元轮回重构（R3：复生血量×0.70 且复生次数-1）",
+        "doesNotGateMainline": true
+      },
+      "decoupledPrepPolicy": "机关完成记录（completionFlag）与可选削弱效果（optionalPrepMitigation）分别表达，不额外引入主线硬锁",
       "stageCount": 4,
       "consecutiveStages": true,
       "stages": [
@@ -468,7 +486,7 @@
       "unlockEffect": null,
       "summary": "按四条历史残响的顺序拼合因果，从混乱投影中恢复相对完整的纪元记录。",
       "metadata": {
-        "designCycle": "DESIGN-03 §三",
+        "designCycle": "DESIGN-03 §三 + FROZEN-CONFIG-01-R1",
         "originalDerivativeContent": true
       }
     },
@@ -486,6 +504,12 @@
       ],
       "requiredFlags": [],
       "completionFlag": "flag_v12_c03_puz_p04_cleared",
+      "optionalPrepMitigation": {
+        "flag": "flag_v12_c03_revival_prep_r4",
+        "label": "荒帝断源推演（R4：复生血量×0.50 且复生次数-1）",
+        "doesNotGateMainline": true
+      },
+      "decoupledPrepPolicy": "机关完成记录（completionFlag）与可选削弱效果（optionalPrepMitigation）分别表达，不额外引入主线硬锁",
       "stageCount": 4,
       "consecutiveStages": true,
       "stages": [
@@ -632,7 +656,7 @@
       "unlockEffect": null,
       "summary": "依荒帝战痕与四处遗址推演“断源”的四重认识，只建立理论，不提前开放终局破源。",
       "metadata": {
-        "designCycle": "DESIGN-03 §三",
+        "designCycle": "DESIGN-03 §三 + FROZEN-CONFIG-01-R1",
         "originalDerivativeContent": true
       }
     },
@@ -650,6 +674,8 @@
       ],
       "requiredFlags": [],
       "completionFlag": "flag_v12_c03_puz_p05_cleared",
+      "optionalPrepMitigation": null,
+      "decoupledPrepPolicy": "机关完成记录（completionFlag）与可选削弱效果（optionalPrepMitigation）分别表达，不额外引入主线硬锁",
       "stageCount": 3,
       "consecutiveStages": true,
       "stages": [
@@ -771,13 +797,13 @@
             "qty": 1
           }
         ],
-        "note": "P05 独立结算 2,000,000（机关预算）；旧节点14-02原奖励不变"
+        "note": "P05 独立结算 2,000,000（机关预算）；旧节点14-02原奖励不变；旧档完成态不回锁、不重复发奖"
       },
       "wrongAnswerPolicy": "答错仅提示，不扣材料/道魂/侵蚀，不推进阶段，可原地重试；不跳过阶段，不允许跨图提交",
       "unlockEffect": "完成P05后开启原初污染源隔离采样与持续采样（14-10）",
       "summary": "缓冲地带入口的隔离采样三阶段流程；完成后方可稳定处理原初样本并开放持续采样。",
       "metadata": {
-        "designCycle": "DESIGN-03 §三",
+        "designCycle": "DESIGN-03 §三 + FROZEN-CONFIG-01-R1",
         "originalDerivativeContent": true
       }
     },
@@ -795,6 +821,12 @@
       ],
       "requiredFlags": [],
       "completionFlag": "flag_v12_c03_puz_p06_cleared",
+      "optionalPrepMitigation": {
+        "flag": "flag_v12_c03_prep_fiend_04_kunpeng",
+        "label": "阴阳轮转推演（阴阳形态增量×0.75）",
+        "doesNotGateMainline": true
+      },
+      "decoupledPrepPolicy": "机关完成记录（completionFlag）与可选削弱效果（optionalPrepMitigation）分别表达，不额外引入主线硬锁",
       "stageCount": 3,
       "consecutiveStages": true,
       "stages": [
@@ -908,7 +940,7 @@
       "unlockEffect": null,
       "summary": "借阴阳古阵推演鲲鹏的太阴、太阳两态轮转，找到削弱其形态增益的关键。",
       "metadata": {
-        "designCycle": "DESIGN-03 §三",
+        "designCycle": "DESIGN-03 §三 + FROZEN-CONFIG-01-R1",
         "originalDerivativeContent": true
       }
     },
@@ -927,6 +959,12 @@
       ],
       "requiredFlags": [],
       "completionFlag": "flag_v12_c03_puz_p07_cleared",
+      "optionalPrepMitigation": {
+        "flag": "flag_v12_c03_prep_fiend_06_phoenix",
+        "label": "黑炎涅槃推演（涅槃恢复量×0.75）",
+        "doesNotGateMainline": true
+      },
+      "decoupledPrepPolicy": "机关完成记录（completionFlag）与可选削弱效果（optionalPrepMitigation）分别表达，不额外引入主线硬锁",
       "stageCount": 3,
       "consecutiveStages": true,
       "stages": [
@@ -1040,7 +1078,7 @@
       "unlockEffect": null,
       "summary": "以龙鳞与古巢两处遗痕推演真龙龙威与天凤涅槃，分离侵染、削弱其机制。",
       "metadata": {
-        "designCycle": "DESIGN-03 §三",
+        "designCycle": "DESIGN-03 §三 + FROZEN-CONFIG-01-R1",
         "originalDerivativeContent": true
       }
     },
@@ -1058,6 +1096,27 @@
       ],
       "requiredFlags": [],
       "completionFlag": "flag_v12_c03_puz_p08_cleared",
+      "optionalPrepMitigation": {
+        "flag": "flag_v12_c03_prep_m16_four_fiends",
+        "mode": "enhance_existing_prep_only",
+        "multiplierOnAcquiredFiendPrep": 0.8,
+        "autoGrantsIndividualFiendFlags": false,
+        "targetMonsterIds": [
+          "v12_boss_fiend_qilin",
+          "v12_boss_fiend_thunder_emperor",
+          "v12_boss_fiend_gu",
+          "v12_boss_fiend_nine_leaf_grass"
+        ],
+        "requiredIndividualFlags": [
+          "flag_v12_c03_prep_fiend_07_qilin",
+          "flag_v12_c03_prep_fiend_08_thunder_emperor",
+          "flag_v12_c03_prep_fiend_09_gu",
+          "flag_v12_c03_prep_fiend_10_nine_leaf_grass"
+        ],
+        "doesNotGateMainline": true,
+        "note": "仅对已取得的XII-16四凶专属准备参数再×0.80；不自动授予四凶专属准备旗标；机关完成记录与可选削弱效果分别表达，不额外引入主线硬锁。"
+      },
+      "decoupledPrepPolicy": "机关完成记录（completionFlag）与可选削弱效果（optionalPrepMitigation）分别表达，不额外引入主线硬锁",
       "stageCount": 4,
       "consecutiveStages": true,
       "stages": [
@@ -1069,7 +1128,7 @@
           "options": [
             {
               "optionId": "A",
-              "label": "逆瑞：把本应赐福的祥瑞扭曲为护体黑盾与周期回血"
+              "label": "逆瑞：周期回血并在低血时转为十息周期、六息持续的输出压制"
             },
             {
               "optionId": "B",
@@ -1088,10 +1147,10 @@
           "evidenceSource": {
             "nodeId": "node_v12_m16_reverse_auspice_thunder_altar",
             "nodeKey": "16-02",
-            "evidenceNote": "逆瑞寂雷双坛的半边坛面，祥瑞纹样颠倒成凶兆，正是麒麟的残韵。"
+            "evidenceNote": "逆瑞寂雷双坛的半边坛面，祥瑞纹样颠倒成凶兆，由周期生机转为压制律动，正是麒麟的残韵。"
           },
-          "wrongFeedback": "“逆瑞”并不只是字面凶兆——先看清祥瑞是如何被翻面的。",
-          "successFeedback": "逆瑞已辨识：祥瑞逆转是四凶第一道试题。",
+          "wrongFeedback": "“逆瑞”并不只是字面凶兆——先看清祥瑞是如何从回血翻面为输出压制的。",
+          "successFeedback": "逆瑞已辨识：周期回血与低血转输出压制是四凶第一道试题。",
           "stageFlag": "flag_v12_c03_puz_p08_s1_done"
         },
         {
@@ -1106,7 +1165,7 @@
             },
             {
               "optionId": "B",
-              "label": "雷劫：以固定周期先行蓄积，随后集中爆发破防"
+              "label": "雷劫：半血以下开启四息蓄积、四息爆发循环，集中破防强攻"
             },
             {
               "optionId": "C",
@@ -1121,10 +1180,10 @@
           "evidenceSource": {
             "nodeId": "node_v12_m16_reverse_auspice_thunder_altar",
             "nodeKey": "16-02",
-            "evidenceNote": "寂雷道坛残阵的雷痕每八息一聚、四息倾泻，周期分明。"
+            "evidenceNote": "寂雷道坛残阵的雷痕在后半程呈现四息一聚、四息倾泻之势，周期分明。"
           },
-          "wrongFeedback": "雷并没有乱来；阵痕里能看到聚与发的节律。",
-          "successFeedback": "雷劫已观测：先蓄积后爆发，是雷帝之力。",
+          "wrongFeedback": "雷并没有乱来；阵痕里能看到半血后聚与发的节律。",
+          "successFeedback": "雷劫已观测：55%锁血后即刻爆发，继而四息蓄积、四息爆发，是雷帝之力。",
           "stageFlag": "flag_v12_c03_puz_p08_s2_done"
         },
         {
@@ -1204,7 +1263,7 @@
       "unlockEffect": null,
       "summary": "在断界山前四坛以四步推演辨识麒麟、雷帝、蛄、九叶剑草的道则应力点。",
       "metadata": {
-        "designCycle": "DESIGN-03 §三",
+        "designCycle": "DESIGN-03 §三 + FROZEN-CONFIG-01-R1",
         "originalDerivativeContent": true
       }
     },
@@ -1222,6 +1281,35 @@
       ],
       "requiredFlags": [],
       "completionFlag": "flag_v12_c03_puz_p09_cleared",
+      "optionalPrepMitigation": {
+        "flag": "flag_v12_c03_prep_anlan",
+        "mode": "direct_optional_mitigation",
+        "effects": {
+          "anlanXiandi": {
+            "phase2AtkMult": {
+              "base": 1.25,
+              "withPrep": 1.2
+            }
+          },
+          "anlanJidao": {
+            "regenShieldHpRatio": {
+              "base": 0.08,
+              "withPrep": 0.064
+            },
+            "riftSpearMarkAtkPctPerLayer": {
+              "base": 0.06,
+              "withPrep": 0.045
+            },
+            "riftSpearMarkMaxLayersAtkMult": {
+              "base": 1.3,
+              "withPrep": 1.225
+            }
+          }
+        },
+        "doesNotGateMainline": true,
+        "note": "机关完成记录（flag_v12_c03_puz_p09_cleared）与可选削弱效果（flag_v12_c03_prep_anlan）分别表达，不额外引入主线硬锁。"
+      },
+      "decoupledPrepPolicy": "机关完成记录（completionFlag）与可选削弱效果（optionalPrepMitigation）分别表达，不额外引入主线硬锁",
       "stageCount": 4,
       "consecutiveStages": true,
       "stages": [
@@ -1288,7 +1376,7 @@
             "evidenceNote": "战台石壁的刻痕记录着第二阶段的狂暴：矛势一旦展开，防御几近被剥离。"
           },
           "wrongFeedback": "不朽盾与赤锋矛相生相克；矛的出现意味着攻势全面展开。",
-          "successFeedback": "赤锋矛已辨识：攻守转匿之间，绝不可掉以轻心。",
+          "successFeedback": "赤锋矛已辨识：攻守转换之间，绝不可掉以轻心。",
           "stageFlag": "flag_v12_c03_puz_p09_s2_done"
         },
         {
@@ -1318,7 +1406,7 @@
           "evidenceSource": {
             "nodeId": "node_v12_m16_crimson_spear_immortal_platform",
             "nodeKey": "16-04",
-            "evidenceNote": "断界山巅的灰雾与战台残痕相合：羽化后的安澜仍未脱“力有尽时”的规律。"
+            "evidenceNote": "断界山巅的灰雾与战台残痕相合：蜕变后的安澜仍未脱“力有尽时”的规律。"
           },
           "wrongFeedback": "原初物质令他跨过极限，却没有让他变成无敌；一切机制都有上限。",
           "successFeedback": "祭道力量已解析：再生与印记都有尽头。",
@@ -1368,7 +1456,7 @@
       "unlockEffect": null,
       "summary": "在安澜双战之后，以四段推演复核不朽盾、赤锋矛与祭道力量，为断界之巅的抉择作最后准备。",
       "metadata": {
-        "designCycle": "DESIGN-03 §三",
+        "designCycle": "DESIGN-03 §三 + FROZEN-CONFIG-01-R1",
         "originalDerivativeContent": true
       }
     }

@@ -5,9 +5,12 @@
   },
   "reuse": {
     "cooldownEngine": "CONTENT-02公共冷却引擎（独立冷却、存档持久化、离线只结算已启动节点）",
+    "cooldownStartRule": "completedAt + cooldownSec * 1000（合法探索完成并结算奖励后起算冷却）",
+    "hourlyYieldFormula": "3600 / (durationSec + cooldownSec) * avgQtyPerRun",
     "rules": [
       "首次奖励一次性（1,500,000铜钱+区域材料×1，不含L2）",
       "重复奖励按节点配置与独立冷却结算",
+      "探索加速仅加速探索读条，不缩短冷却时间",
       "地图切换/时间模拟/存档归一化均不得绕过冷却",
       "切图或取消未完成的探索不发奖"
     ]
@@ -20,7 +23,9 @@
       "mapId": "xii_m10_grey_fog_border",
       "durationSec": 20,
       "cooldownSec": 90,
-      "cooldownStartRule": "从合法探索完成时开始计时",
+      "effectiveCycleSec": 110,
+      "runsPerHourSerial": 32.7273,
+      "cooldownStartRule": "completedAt + cooldownSec * 1000（合法探索完成并结算奖励后起算冷却）",
       "firstReward": {
         "copper": 1500000,
         "items": [
@@ -48,6 +53,7 @@
       },
       "repeatKind": null,
       "l2PerRun": 0,
+      "l2PerHourSerial": 0,
       "prerequisites": {
         "requiredMapId": "xii_m10_grey_fog_border",
         "minAuthority": "P2",
@@ -66,7 +72,9 @@
       "mapId": "xii_m10_grey_fog_border",
       "durationSec": 25,
       "cooldownSec": 120,
-      "cooldownStartRule": "从合法探索完成时开始计时",
+      "effectiveCycleSec": 145,
+      "runsPerHourSerial": 24.8276,
+      "cooldownStartRule": "completedAt + cooldownSec * 1000（合法探索完成并结算奖励后起算冷却）",
       "firstReward": {
         "copper": 1500000,
         "items": [
@@ -94,6 +102,7 @@
       },
       "repeatKind": null,
       "l2PerRun": 0,
+      "l2PerHourSerial": 0,
       "prerequisites": {
         "requiredMapId": "xii_m10_grey_fog_border",
         "minAuthority": "P2",
@@ -112,7 +121,9 @@
       "mapId": "xii_m11_eternal_sacrifice_war_plain",
       "durationSec": 25,
       "cooldownSec": 120,
-      "cooldownStartRule": "从合法探索完成时开始计时",
+      "effectiveCycleSec": 145,
+      "runsPerHourSerial": 24.8276,
+      "cooldownStartRule": "completedAt + cooldownSec * 1000（合法探索完成并结算奖励后起算冷却）",
       "firstReward": {
         "copper": 1500000,
         "items": [
@@ -140,6 +151,7 @@
       },
       "repeatKind": null,
       "l2PerRun": 0,
+      "l2PerHourSerial": 0,
       "prerequisites": {
         "requiredMapId": "xii_m11_eternal_sacrifice_war_plain",
         "minAuthority": "P2",
@@ -158,7 +170,9 @@
       "mapId": "xii_m11_eternal_sacrifice_war_plain",
       "durationSec": 30,
       "cooldownSec": 150,
-      "cooldownStartRule": "从合法探索完成时开始计时",
+      "effectiveCycleSec": 180,
+      "runsPerHourSerial": 20,
+      "cooldownStartRule": "completedAt + cooldownSec * 1000（合法探索完成并结算奖励后起算冷却）",
       "firstReward": {
         "copper": 1500000,
         "items": [
@@ -186,6 +200,7 @@
       },
       "repeatKind": null,
       "l2PerRun": 0,
+      "l2PerHourSerial": 0,
       "prerequisites": {
         "requiredMapId": "xii_m11_eternal_sacrifice_war_plain",
         "minAuthority": "P2",
@@ -204,7 +219,9 @@
       "mapId": "xii_m12_era_samsara_sea",
       "durationSec": 30,
       "cooldownSec": 150,
-      "cooldownStartRule": "从合法探索完成时开始计时",
+      "effectiveCycleSec": 180,
+      "runsPerHourSerial": 20,
+      "cooldownStartRule": "completedAt + cooldownSec * 1000（合法探索完成并结算奖励后起算冷却）",
       "firstReward": {
         "copper": 1500000,
         "items": [
@@ -232,6 +249,7 @@
       },
       "repeatKind": null,
       "l2PerRun": 0,
+      "l2PerHourSerial": 0,
       "prerequisites": {
         "requiredMapId": "xii_m12_era_samsara_sea",
         "minAuthority": "P2",
@@ -250,7 +268,9 @@
       "mapId": "xii_m12_era_samsara_sea",
       "durationSec": 35,
       "cooldownSec": 180,
-      "cooldownStartRule": "从合法探索完成时开始计时",
+      "effectiveCycleSec": 215,
+      "runsPerHourSerial": 16.7442,
+      "cooldownStartRule": "completedAt + cooldownSec * 1000（合法探索完成并结算奖励后起算冷却）",
       "firstReward": {
         "copper": 1500000,
         "items": [
@@ -278,6 +298,7 @@
       },
       "repeatKind": null,
       "l2PerRun": 0,
+      "l2PerHourSerial": 0,
       "prerequisites": {
         "requiredMapId": "xii_m12_era_samsara_sea",
         "minAuthority": "P2",
@@ -296,7 +317,9 @@
       "mapId": "xii_m13_huang_solitary_battle_ruins",
       "durationSec": 40,
       "cooldownSec": 180,
-      "cooldownStartRule": "从合法探索完成时开始计时",
+      "effectiveCycleSec": 220,
+      "runsPerHourSerial": 16.3636,
+      "cooldownStartRule": "completedAt + cooldownSec * 1000（合法探索完成并结算奖励后起算冷却）",
       "firstReward": {
         "copper": 1500000,
         "items": [
@@ -324,6 +347,7 @@
       },
       "repeatKind": null,
       "l2PerRun": 0,
+      "l2PerHourSerial": 0,
       "prerequisites": {
         "requiredMapId": "xii_m13_huang_solitary_battle_ruins",
         "minAuthority": "P2",
@@ -342,7 +366,9 @@
       "mapId": "xii_m14_ominous_infection_plain",
       "durationSec": 40,
       "cooldownSec": 180,
-      "cooldownStartRule": "从合法探索完成时开始计时",
+      "effectiveCycleSec": 220,
+      "runsPerHourSerial": 16.3636,
+      "cooldownStartRule": "completedAt + cooldownSec * 1000（合法探索完成并结算奖励后起算冷却）",
       "firstReward": {
         "copper": 1500000,
         "items": [
@@ -370,6 +396,7 @@
       },
       "repeatKind": "L2",
       "l2PerRun": 1,
+      "l2PerHourSerial": 16.36,
       "prerequisites": {
         "requiredMapId": "xii_m14_ominous_infection_plain",
         "minAuthority": "P3",
@@ -390,7 +417,9 @@
       "mapId": "xii_m14_ominous_infection_plain",
       "durationSec": 30,
       "cooldownSec": 120,
-      "cooldownStartRule": "从合法探索完成时开始计时",
+      "effectiveCycleSec": 150,
+      "runsPerHourSerial": 24,
+      "cooldownStartRule": "completedAt + cooldownSec * 1000（合法探索完成并结算奖励后起算冷却）",
       "firstReward": {
         "copper": 1500000,
         "items": [
@@ -418,6 +447,7 @@
       },
       "repeatKind": null,
       "l2PerRun": 0,
+      "l2PerHourSerial": 0,
       "prerequisites": {
         "requiredMapId": "xii_m14_ominous_infection_plain",
         "minAuthority": "P3",
@@ -436,7 +466,9 @@
       "mapId": "xii_m14_ominous_infection_plain",
       "durationSec": 35,
       "cooldownSec": 150,
-      "cooldownStartRule": "从合法探索完成时开始计时",
+      "effectiveCycleSec": 185,
+      "runsPerHourSerial": 19.4595,
+      "cooldownStartRule": "completedAt + cooldownSec * 1000（合法探索完成并结算奖励后起算冷却）",
       "firstReward": {
         "copper": 1500000,
         "items": [
@@ -464,6 +496,7 @@
       },
       "repeatKind": null,
       "l2PerRun": 0,
+      "l2PerHourSerial": 0,
       "prerequisites": {
         "requiredMapId": "xii_m14_ominous_infection_plain",
         "minAuthority": "P3",
@@ -482,7 +515,9 @@
       "mapId": "xii_m15_ten_fiends_corruption_domain",
       "durationSec": 45,
       "cooldownSec": 240,
-      "cooldownStartRule": "从合法探索完成时开始计时",
+      "effectiveCycleSec": 285,
+      "runsPerHourSerial": 12.6316,
+      "cooldownStartRule": "completedAt + cooldownSec * 1000（合法探索完成并结算奖励后起算冷却）",
       "firstReward": {
         "copper": 1500000,
         "items": [
@@ -516,6 +551,7 @@
         1,
         2
       ],
+      "l2PerHourSerial": 18.95,
       "prerequisites": {
         "requiredMapId": "xii_m15_ten_fiends_corruption_domain",
         "minAuthority": "P3",
@@ -534,7 +570,9 @@
       "mapId": "xii_m15_ten_fiends_corruption_domain",
       "durationSec": 40,
       "cooldownSec": 180,
-      "cooldownStartRule": "从合法探索完成时开始计时",
+      "effectiveCycleSec": 220,
+      "runsPerHourSerial": 16.3636,
+      "cooldownStartRule": "completedAt + cooldownSec * 1000（合法探索完成并结算奖励后起算冷却）",
       "firstReward": {
         "copper": 1500000,
         "items": [
@@ -562,6 +600,7 @@
       },
       "repeatKind": null,
       "l2PerRun": 0,
+      "l2PerHourSerial": 0,
       "prerequisites": {
         "requiredMapId": "xii_m15_ten_fiends_corruption_domain",
         "minAuthority": "P3",
@@ -580,7 +619,9 @@
       "mapId": "xii_m16_jidao_severed_mountain",
       "durationSec": 50,
       "cooldownSec": 300,
-      "cooldownStartRule": "从合法探索完成时开始计时",
+      "effectiveCycleSec": 350,
+      "runsPerHourSerial": 10.2857,
+      "cooldownStartRule": "completedAt + cooldownSec * 1000（合法探索完成并结算奖励后起算冷却）",
       "firstReward": {
         "copper": 1500000,
         "items": [
@@ -608,6 +649,7 @@
       },
       "repeatKind": "L2",
       "l2PerRun": 2,
+      "l2PerHourSerial": 20.57,
       "prerequisites": {
         "requiredMapId": "xii_m16_jidao_severed_mountain",
         "minAuthority": "P3",
@@ -626,7 +668,9 @@
       "mapId": "xii_m16_jidao_severed_mountain",
       "durationSec": 45,
       "cooldownSec": 240,
-      "cooldownStartRule": "从合法探索完成时开始计时",
+      "effectiveCycleSec": 285,
+      "runsPerHourSerial": 12.6316,
+      "cooldownStartRule": "completedAt + cooldownSec * 1000（合法探索完成并结算奖励后起算冷却）",
       "firstReward": {
         "copper": 1500000,
         "items": [
@@ -654,6 +698,7 @@
       },
       "repeatKind": null,
       "l2PerRun": 0,
+      "l2PerHourSerial": 0,
       "prerequisites": {
         "requiredMapId": "xii_m16_jidao_severed_mountain",
         "minAuthority": "P3",

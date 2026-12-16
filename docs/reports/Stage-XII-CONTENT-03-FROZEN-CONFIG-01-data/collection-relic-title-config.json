@@ -1,6 +1,6 @@
 {
   "relicLedger": {
-    "proposedStateField": "state.volume12.c03Relics",
+    "stateField": "state.volume12.c03Relics",
     "existingXiiRelicsUntouched": true,
     "entryShape": "{ obtainedAt, sourceQuestId }",
     "sellable": false,
@@ -197,8 +197,8 @@
         "idempotent": true
       }
     ],
-    "proposedStateField": "state.volume12.c03CollectionAchievements (record {unlockedAt, rewarded:boolean})",
-    "syncFunctionCandidate": "syncV12C03CollectionAchievements(state, now): 校验14件遗物来源均为对应支线已领奖后，按 8/6/14 程序列支付铜钱一次并写入奖励记录；不改动原 xiiCollectionAchievements / xiiRelics / 58项奖励",
+    "stateField": "state.volume12.c03CollectionAchievements (record {unlockedAt, rewarded:boolean})",
+    "syncFunction": "syncV12C03CollectionAchievements(state, now): 校验14件遗物来源均为对应支线已领奖后，按 8/6/14 程序列支付铜钱一次并写入奖励记录；不改动原 xiiCollectionAchievements / xiiRelics / 58项奖励",
     "conservation": {
       "copperTotal": 30000000,
       "l1": 0,
@@ -251,7 +251,7 @@
         }
       ],
       "zeroAttributeRule": "equippedBonuses={} 且被动额外属性=0；不触发任何按称号数量累计的通用加成",
-      "entitlementSyncCandidate": "syncV12C03CollectionTitles(state, now): 若对应收藏成就 rewarded=true 且 8/6/14 件遗物均经对应支线领奖验证，则将称号名写入 state.combatBuild.unlockedTitles（幂等，仅补权益，不再支付铜钱/道具）",
+      "entitlementSyncFunction": "syncV12C03CollectionTitles(state, now): 若对应收藏成就 rewarded=true 且 8/6/14 件遗物均经对应支线领奖验证，则将称号名写入 state.combatBuild.unlockedTitles（幂等，仅补权益，不再支付铜钱/道具）",
       "equipUnequip": "复用现有 titlesSystem（equipTitle/unequip）：未获得禁止佩戴；佩戴/取消/切换其他称号均可用；获得时不自动替换玩家当前 activeTitle",
       "oldSaveBackfill": "若旧档成就已结算但缺称号权益（如先期实现缺陷导致），仅补写 unlockedTitles，不重复发铜钱；坏结局只读、Mod 未启用、writeGate 拒绝时不补写；六槽位互不串扰",
       "uiReuse": "TITLE_CATALOG 自动进入称号图鉴列表；完成条件与零属性文案由现有称号卡片渲染；不新增独立称号系统",

@@ -214,10 +214,14 @@
   "supply": {
     "oneTime": {
       "total": 16,
+      "newTotal": 14,
+      "legacyTotal": 2,
       "legacyPreserved": [
         {
           "nodeId": "node_v12_m14_isolation_sampling",
+          "nodeKey": "14-02",
           "mapId": "xii_m14_ominous_infection_plain",
+          "mapCode": "XII-14",
           "type": "main",
           "qty": 2,
           "preserved": true
@@ -226,6 +230,7 @@
       "new": [
         {
           "nodeId": "node_v12_m14_nine_nether_kill_zone",
+          "nodeKey": "14-03",
           "mapId": "xii_m14_ominous_infection_plain",
           "mapCode": "XII-14",
           "type": "main",
@@ -234,6 +239,7 @@
         },
         {
           "nodeId": "node_v12_m14_myriad_seal_platform",
+          "nodeKey": "14-04",
           "mapId": "xii_m14_ominous_infection_plain",
           "mapCode": "XII-14",
           "type": "main",
@@ -242,6 +248,7 @@
         },
         {
           "nodeId": "node_v12_m14_runaway_primordial_sample",
+          "nodeKey": "14-06",
           "mapId": "xii_m14_ominous_infection_plain",
           "mapCode": "XII-14",
           "type": "side",
@@ -250,6 +257,7 @@
         },
         {
           "nodeId": "node_v12_m14_untainted_crystal_core",
+          "nodeKey": "14-08",
           "mapId": "xii_m14_ominous_infection_plain",
           "mapCode": "XII-14",
           "type": "hidden",
@@ -258,6 +266,7 @@
         },
         {
           "nodeId": "node_v12_m15_extreme_star_collapse_altar",
+          "nodeKey": "15-02",
           "mapId": "xii_m15_ten_fiends_corruption_domain",
           "mapCode": "XII-15",
           "type": "main",
@@ -266,6 +275,7 @@
         },
         {
           "nodeId": "node_v12_m15_black_flame_nirvana_altar",
+          "nodeKey": "15-05",
           "mapId": "xii_m15_ten_fiends_corruption_domain",
           "mapCode": "XII-15",
           "type": "main",
@@ -274,6 +284,7 @@
         },
         {
           "nodeId": "node_v12_m15_nirvana_ancient_nest",
+          "nodeKey": "15-09",
           "mapId": "xii_m15_ten_fiends_corruption_domain",
           "mapCode": "XII-15",
           "type": "side",
@@ -282,6 +293,7 @@
         },
         {
           "nodeId": "node_v12_m15_untainted_bloodline_mark",
+          "nodeKey": "15-10",
           "mapId": "xii_m15_ten_fiends_corruption_domain",
           "mapCode": "XII-15",
           "type": "hidden",
@@ -290,6 +302,7 @@
         },
         {
           "nodeId": "node_v12_m16_crimson_spear_immortal_platform",
+          "nodeKey": "16-04",
           "mapId": "xii_m16_jidao_severed_mountain",
           "mapCode": "XII-16",
           "type": "main",
@@ -298,6 +311,7 @@
         },
         {
           "nodeId": "node_v12_m16_jidao_severing_peak",
+          "nodeKey": "16-05",
           "mapId": "xii_m16_jidao_severed_mountain",
           "mapCode": "XII-16",
           "type": "main",
@@ -306,6 +320,7 @@
         },
         {
           "nodeId": "node_v12_m16_source_of_auspice_reversal",
+          "nodeKey": "16-06",
           "mapId": "xii_m16_jidao_severed_mountain",
           "mapCode": "XII-16",
           "type": "side",
@@ -314,6 +329,7 @@
         },
         {
           "nodeId": "node_v12_m16_nine_leaf_sword_stele",
+          "nodeKey": "16-09",
           "mapId": "xii_m16_jidao_severed_mountain",
           "mapCode": "XII-16",
           "type": "side",
@@ -322,6 +338,7 @@
         },
         {
           "nodeId": "node_v12_m16_crack_in_undying_shield",
+          "nodeKey": "16-10",
           "mapId": "xii_m16_jidao_severed_mountain",
           "mapCode": "XII-16",
           "type": "hidden",
@@ -330,6 +347,7 @@
         },
         {
           "nodeId": "node_v12_m16_price_of_jidao_path",
+          "nodeKey": "16-11",
           "mapId": "xii_m16_jidao_severed_mountain",
           "mapCode": "XII-16",
           "type": "hidden",
@@ -337,6 +355,33 @@
           "completionFlag": "flag_v12_c03_16_11_done"
         }
       ],
+      "newByMap": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 4,
+        "15": 4,
+        "16": 6
+      },
+      "legacyByMap": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 2,
+        "15": 0,
+        "16": 0
+      },
+      "totalByMapIncludingLegacy": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 6,
+        "15": 4,
+        "16": 6
+      },
       "byMap": {
         "10": 0,
         "11": 0,
@@ -346,16 +391,29 @@
         "15": 4,
         "16": 6
       },
+      "distributionSummary": "新增一次性L2为 4/4/6（共14份：主线6/支线4/隐藏4）；含XII-14旧节点2份后总分布为 6/4/6（共16份）",
       "expected": {
-        "10": 0,
-        "11": 0,
-        "12": 0,
-        "13": 0,
-        "14": 6,
-        "15": 4,
-        "16": 6,
         "total": 16,
         "newTotal": 14,
+        "legacyTotal": 2,
+        "newByMap": {
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "13": 0,
+          "14": 4,
+          "15": 4,
+          "16": 6
+        },
+        "totalByMapIncludingLegacy": {
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "13": 0,
+          "14": 6,
+          "15": 4,
+          "16": 6
+        },
         "newMain": 6,
         "newSide": 4,
         "newHidden": 4
@@ -363,36 +421,66 @@
     },
     "continuous": {
       "firstContinuousSourceMap": "XII-14",
+      "cooldownStartRule": "completedAt + cooldownSec * 1000（合法探索完成并结算奖励后起算冷却）",
+      "hourlyYieldFormula": "3600 / (durationSec + cooldownSec) * avgL2PerRun",
       "nodes": [
         {
           "nodeId": "node_v12_m14_isolation_sampling_station",
+          "nodeKey": "14-10",
           "mapId": "xii_m14_ominous_infection_plain",
           "l2PerRun": 1,
+          "avgL2PerRun": 1,
           "durationSec": 40,
           "cooldownSec": 180,
-          "perHourSerial": 16.36
+          "effectiveCycleSec": 220,
+          "cooldownStartRule": "completedAt + cooldownSec * 1000（合法探索完成并结算奖励后起算冷却）",
+          "runsPerHourSerial": 16.3636,
+          "perHourSerial": 16.36,
+          "perHourRange": [
+            16.36,
+            16.36
+          ]
         },
         {
           "nodeId": "node_v12_m15_ten_fiends_dao_residue",
+          "nodeKey": "15-12",
           "mapId": "xii_m15_ten_fiends_corruption_domain",
           "l2PerRun": [
             1,
             2
           ],
+          "avgL2PerRun": 1.5,
           "durationSec": 45,
           "cooldownSec": 240,
-          "perHourSerial": 18.95
+          "effectiveCycleSec": 285,
+          "cooldownStartRule": "completedAt + cooldownSec * 1000（合法探索完成并结算奖励后起算冷却）",
+          "runsPerHourSerial": 12.6316,
+          "perHourSerial": 18.95,
+          "perHourRange": [
+            12.63,
+            25.26
+          ]
         },
         {
           "nodeId": "node_v12_m16_jidao_severing_primordial_source",
+          "nodeKey": "16-12",
           "mapId": "xii_m16_jidao_severed_mountain",
           "l2PerRun": 2,
+          "avgL2PerRun": 2,
           "durationSec": 50,
           "cooldownSec": 300,
-          "perHourSerial": 20.57
+          "effectiveCycleSec": 350,
+          "cooldownStartRule": "completedAt + cooldownSec * 1000（合法探索完成并结算奖励后起算冷却）",
+          "runsPerHourSerial": 10.2857,
+          "perHourSerial": 20.57,
+          "perHourRange": [
+            20.57,
+            20.57
+          ]
         }
       ],
-      "note": "冷却从合法探索完成时开始；三处节点须在各自地图合法开放后（XII-14/P3、XII-15/P3、XII-16/P3）才可获取；小时产量为串行理论值，未考虑加速/切图/侵蚀"
+      "combinedThreeNodesSerialSumPerHour": 55.88,
+      "note": "冷却从合法探索完成并结算奖励时开始（effectiveCycleSec = durationSec + cooldownSec）；三处节点须在各自地图合法开放后（XII-14/P3+P05、XII-15/P3、XII-16/P3）才可获取；小时产量按无加速基准读条计算的串行理论值（单节点 16.36 / 18.95 / 20.57 份/h；三节点全部解锁后因单轮总读条 40+45+50=135s < 最短周期220s，单活动槽独立冷却轮转理论合计约 55.88 份/h），均未考虑探索加速/侵蚀回城耗时"
     },
     "productionBossDrops": [
       {

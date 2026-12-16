@@ -1,8 +1,10 @@
 {
   "meta": {
-    "stage": "Stage XII-CONTENT-03-FROZEN-CONFIG-01",
+    "stage": "Stage XII-CONTENT-03-FROZEN-CONFIG-01-R1",
     "scope": "XII-10 ~ XII-16",
-    "sourceDesign": "GPT DESIGN-01/02/03 + FROZEN-CONFIG",
+    "sourceDesign": "GPT DESIGN-01/02/03 + FROZEN-CONFIG + FROZEN-CONFIG-01-R1 最终裁决",
+    "status": "FROZEN_READY_FOR_IMPL_0",
+    "chapterTitleRule": "PEND-12 正式冻结章节标题",
     "authority": "config design assets only; no business source modified"
   },
   "summary": {
@@ -4033,7 +4035,7 @@
       "mechanismPrep": {
         "code": "fiend_03_horned_ant",
         "flag": "flag_v12_c03_prep_fiend_03_horned_ant",
-        "label": "极力崩星推演（极力攻击增益×0.75）"
+        "label": "极力崩星推演（极力每层攻击增益×0.75）"
       },
       "narrative": "残碑只余半截，碑上刻着力道的层级；对照天角蚁的崩星痕，你摸清了其力量积累的节奏。",
       "repeatable": false,
@@ -4103,7 +4105,7 @@
       "mechanismPrep": {
         "code": "fiend_04_kunpeng",
         "flag": "flag_v12_c03_prep_fiend_04_kunpeng",
-        "label": "阴阳轮转推演（阴阳形态增益×0.75）"
+        "label": "阴阳轮转推演（阴阳形态增量×0.75）"
       },
       "narrative": "古阵阴阳鱼眼早已错位，却能映出太阴与太阳的轮转真意；你借阵推演，找到了削弱鲲鹏形态增益的关键。",
       "repeatable": false,
@@ -4812,7 +4814,7 @@
       "mechanismPrep": {
         "code": "fiend_07_qilin",
         "flag": "flag_v12_c03_prep_fiend_07_qilin",
-        "label": "祥瑞逆转推演（周期回血量×0.60）"
+        "label": "祥瑞逆转推演（周期回血量×0.60；若含P08则×0.48）"
       },
       "narrative": "石隙中残留着被逆转的祥瑞道则，你记下其回血与转镇压的规律，为削弱麒麟做好准备。",
       "repeatable": false,
@@ -4869,7 +4871,7 @@
       "mechanismPrep": {
         "code": "fiend_08_thunder_emperor",
         "flag": "flag_v12_c03_prep_fiend_08_thunder_emperor",
-        "label": "寂灭黑雷推演（雷劫额外攻击增益×0.70）"
+        "label": "寂灭黑雷推演（雷劫额外攻击增益×0.70；若含P08则×0.56）"
       },
       "narrative": "残阵仍按旧律聚雷，你顺着阵纹摸清雷劫的蓄积与爆发节律，找出削弱雷帝雷劫增益的法门。",
       "repeatable": false,
@@ -4926,7 +4928,7 @@
       "mechanismPrep": {
         "code": "fiend_09_gu",
         "flag": "flag_v12_c03_prep_fiend_09_gu",
-        "label": "错乱光阴推演（单次回溯恢复上限×0.60）"
+        "label": "错乱光阴推演（单次回溯恢复上限×0.60；若含P08则×0.48）"
       },
       "narrative": "岩面刻痕忽新忽旧，蛄的错乱光阴在此留下余痕；你以道则定住一小片时序，推演其回溯限度。",
       "repeatable": false,
@@ -4987,7 +4989,7 @@
       "mechanismPrep": {
         "code": "fiend_10_nine_leaf_grass",
         "flag": "flag_v12_c03_prep_fiend_10_nine_leaf_grass",
-        "label": "九叶斩道推演（斩道额外伤害及压制×0.75）"
+        "label": "九叶斩道推演（斩道额外伤害及压制×0.75；若含P08则×0.60）"
       },
       "narrative": "遗碑刻着九重剑意的起落，你从中看出剑意积累的节奏，也悟出限制斩道攻击倍率的应对。",
       "repeatable": false,

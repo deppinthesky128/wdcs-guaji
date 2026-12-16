@@ -30,16 +30,21 @@
     "copperCost": 0,
     "activation": {
       "onlineOnly": true,
+      "nonCombatOnly": true,
       "requiresMod": "perfect_zhetian",
       "requiresEnteredVolume12": true,
       "requiresLegalVolume12Map": true,
       "forbiddenWhenTerminalReadOnly": true,
+      "forbiddenInEndgameFinalBattle": true,
+      "forbiddenWhenManualActionsBlocked": true,
       "forbiddenDuringOfflineSettlement": true
     },
-    "zeroCorruptionRule": "当前侵蚀为0时拒绝执行且不启动/不消耗冷却；侵蚀>0时开始执行并进入600秒冷却",
+    "zeroCorruptionRule": "当前侵蚀为0时拒绝执行且不启动/不消耗冷却；侵蚀>0时净蚀15（下限0）并写入冷却时间戳",
     "cooldownPersistence": {
       "persisted": true,
-      "candidateStateField": "state.volume12.calmBreathReadyAtMs (optional Schema-9 compatible field)",
+      "stateField": "state.volume12.calmBreathReadyAtMs",
+      "schemaVersion": 9,
+      "schemaCompatibleOptional": true,
       "sanitizePolicy": "非法/未来超限时间戳按既有时间戳归一化策略清理",
       "resetOnMapSwitch": false,
       "resetOnImport": false,
@@ -50,7 +55,7 @@
     },
     "replaces": {
       "legacyFunction": "purifyV12CorruptionSafely(state, 40, now) 免费无限-40",
-      "target": "由IMPL新接口替换为 act_v12_c03_calm_breath（-15/600秒CD）",
+      "target": "由IMPL-0替换为 act_v12_c03_calm_breath（-15/600秒CD，仅合法在线非战斗状态可用）",
       "uiButton": "Volume12View 免费静心净蚀(-40) → 静心调息(-15，冷却显示)"
     }
   },

@@ -5,6 +5,26 @@
     "xii_m15_ten_fiends_corruption_domain": 4,
     "xii_m16_jidao_severed_mountain": 4
   },
+  "commonRules": {
+    "effectiveAttackDefinition": "Boss主动攻击事件实际造成正数玩家生命伤害；多段攻击按一次事件计数；闪避、零伤害、反伤、环境侵蚀不计入。",
+    "decimalAccumulationRule": "小数积累保留精度，不逐次向上取整。",
+    "specialAttackRule": "特殊攻击（如重击、斩道攻击）替换当次普通攻击，不额外插入攻击事件，不重复产生叠层。",
+    "prepScopeRule": "保留十凶原有专属准备参数。所有准备倍率仅作用于指定机制增量，不直接乘算基础属性；不提前取整。",
+    "revivalIsolationRule": "十凶及安澜独立机制不得接入通用有限复生系统；天凤涅槃恢复不计入通用复生。",
+    "p08Rule": {
+      "flag": "flag_v12_c03_prep_m16_four_fiends",
+      "multiplierOnAcquiredFiendPrep": 0.8,
+      "autoGrantsIndividualFiendFlags": false,
+      "targetMonsterIds": [
+        "v12_boss_fiend_qilin",
+        "v12_boss_fiend_thunder_emperor",
+        "v12_boss_fiend_gu",
+        "v12_boss_fiend_nine_leaf_grass"
+      ],
+      "note": "P08仅对已经取得的XII-16四凶专属准备参数再乘0.80，不自动授予对应准备旗标；机关完成记录与可选削弱效果分别表达，不额外引入主线硬锁。"
+    }
+  },
+  "hudCopySyncPolicy": "已消除旧 production v12MechanismTag 与正式机制的描述冲突；IMPL-B/C 按 formalMechanismTag 与 hudDisplayText 同步替换更新数据标签与 HUD 文案。",
   "fiends": [
     {
       "ordinal": 1,
@@ -28,7 +48,6 @@
         "bossRealmLabel": "仙帝巅峰 / 半步祭道"
       },
       "productionExistingPhases": [],
-      "productionMechanismTag": "杀戮叠层：每 8s 叠加血煞狂躁（高闪避与爆发打断可克制）",
       "productionDrops": [
         {
           "itemId": "mat_v12_fiend_bone_shard",
@@ -40,48 +59,59 @@
       "questRefs": [
         "q_v12_ch5_01_infection_plain"
       ],
-      "frozenSummary": "每次有效攻击叠层3%，上限10层；满层触发6秒杀域，输出压制25%；开战即开始计数",
+      "formalMechanismTag": "血煞狂躁：有效攻击叠层（+3%×10），满10层触发6s杀域压制输出25%",
+      "hudDisplayText": [
+        "每记有效攻击叠1层血煞（攻击+3%，上限10层）",
+        "满10层开启6秒杀域：玩家输出压制25%（有准备：17.5%），杀域期停止叠层",
+        "杀域结束清空层数，下一次有效攻击重新从1层计数"
+      ],
+      "legacyMechanismTagAudit": {
+        "legacyProductionValue": "杀戮叠层：每 8s 叠加血煞狂躁（高闪避与爆发打断可克制）",
+        "status": "deprecated_conflict_to_replace_in_impl",
+        "targetReplacement": "血煞狂躁：有效攻击叠层（+3%×10），满10层触发6s杀域压制输出25%"
+      },
+      "frozenSummary": "Boss有效攻击每次积累1层，每层攻击+3%，最多10层；满层触发6秒杀域，玩家输出压制25%；杀域期间不继续积累，结束清层，下一次有效攻击重新计数。",
       "frozenPrepEffect": {
         "multiplier": 0.7,
-        "appliesTo": "杀域输出压制强度"
+        "appliesTo": "杀域玩家输出压制强度"
       },
       "prepFlag": "flag_v12_c03_prep_fiend_01_nine_nether",
       "prepSourceNodeId": "node_v12_m14_dao_pattern_in_depths",
-      "candidateConfig": {
+      "formalMechanism": {
         "mechanic": "kill_zone_stacks",
+        "stackActor": "boss_effective_attack",
+        "stackGainPerEffectiveAttack": 1,
         "stackPctPerLayer": 0.03,
         "maxLayers": 10,
-        "stackActor": "boss_effective_attack_candidate",
-        "stackTrigger": "每次有效攻击+1层（开战即计数）",
+        "countFromBattleStart": true,
         "onFullLayers": {
           "domainDurationSec": 6,
           "playerOutputSuppressionPct": 0.25,
-          "clearLayersAfterDomain": true,
-          "reAccumulateStart": "domain_end"
+          "accumulateDuringDomain": false,
+          "clearLayersOnDomainEnd": true,
+          "reAccumulateOnNextEffectiveAttack": true
         },
         "prep": {
-          "suppressionMult": 0.7
+          "flag": "flag_v12_c03_prep_fiend_01_nine_nether",
+          "suppressionMult": 0.7,
+          "playerOutputSuppressionPctAfterPrep": 0.175
         }
       },
-      "pendingGptFields": [
-        "“有效攻击”主体与计数口径（建议：仅Boss对玩家造成有效伤害的普攻/技能；玩家攻击是否计入）",
-        "杀域结束后重新计数的第一层时点"
-      ],
       "engineCapabilityNeeds": {
         "reusableFromCurrentEngine": [
           "阶段阈值/锁血/护盾（打神石、真龙、天凤、麒麟、雷帝、九叶剑草阶段）",
           "periodicHeal（麒麟）",
-          "playerOutputDebuff（九幽獓杀域、真龙龙威、麒麟压制候选）",
-          "阶段atkMult/attackSpeedMult/dmgReductionBonus（鲲鹏形态候选可用周期字段承载）"
+          "playerOutputDebuff（九幽獓杀域、真龙龙威、麒麟压制、九叶剑草压制）",
+          "阶段atkMult/attackSpeedMult/dmgReductionBonus（鲲鹏形态可用周期字段承载）"
         ],
         "newMinimalCapability": [
-          "攻击/剑意/印记叠层计数器（九幽獓、天角蚁、九叶剑草、祭道安澜印记）",
-          "周期形态互斥切换（鲲鹏）",
-          "有限生命回溯（蛄）",
-          "周期蓄积/爆发窗口（雷帝、打神石防御压制）",
-          "天凤涅槃恢复触发（护盾击破时一次性回复）"
+          "有效攻击叠层计数器与小数精度（九幽獓、天角蚁、九叶剑草、祭道安澜印记）",
+          "周期形态互斥切换且不重置计时（鲲鹏）",
+          "周期蓄力与爆发窗口及55%首爆（雷帝、打神石防御压制）",
+          "跨阈值顺序有限生命回溯（蛄）",
+          "护盾耗尽瞬间一次性涅槃回复（天凤）"
         ],
-        "isolation": "十凶机制不接入外围有限复生；天凤涅槃不与复生次数叠加"
+        "isolation": "十凶机制不得接入通用有限复生；天凤涅槃不计入通用复生"
       }
     },
     {
@@ -106,7 +136,6 @@
         "bossRealmLabel": "仙帝巅峰 / 半步祭道"
       },
       "productionExistingPhases": [],
-      "productionMechanismTag": "陨石镇压：每 12s 降下不祥陨石压制攻速",
       "productionDrops": [
         {
           "itemId": "mat_v12_fiend_bone_shard",
@@ -118,21 +147,34 @@
       "questRefs": [
         "q_v12_ch5_01_infection_plain"
       ],
-      "frozenSummary": "8秒周期，防御压制20%持续5秒；25%最大HP护盾；50%锁血",
+      "formalMechanismTag": "万法镇封：8s/12s防御压制20%（5s）；50%锁血25%护盾及额外减伤15%",
+      "hudDisplayText": [
+        "首次8秒触发防御压制-20%持续5秒（周期8秒，有准备：-15%）；环境式压制无额外闪避/打断判定",
+        "50%锁血开启25%最大HP护盾（有准备：18.75%），护盾期间额外减伤15%",
+        "破盾后防御压制周期延长为12秒"
+      ],
+      "legacyMechanismTagAudit": {
+        "legacyProductionValue": "陨石镇压：每 12s 降下不祥陨石压制攻速",
+        "status": "deprecated_conflict_to_replace_in_impl",
+        "targetReplacement": "万法镇封：8s/12s防御压制20%（5s）；50%锁血25%护盾及额外减伤15%"
+      },
+      "frozenSummary": "首次8秒触发防御压制20%，持续5秒；50%锁血，25%最大HP护盾，护盾期间额外减伤15%；破盾后压制周期12秒；压制不进行额外闪避或打断判定。",
       "frozenPrepEffect": {
         "multiplier": 0.75,
-        "appliesTo": "防御压制强度与护盾量"
+        "appliesTo": "防御压制强度与25%护盾量（额外减伤15%与周期不变）"
       },
       "prepFlag": "flag_v12_c03_prep_fiend_02_god_stone",
       "prepSourceNodeId": "node_v12_m14_primordial_anomaly_record",
-      "candidateConfig": {
+      "formalMechanism": {
         "mechanic": "periodic_def_suppress_phase_shield",
         "periodic": {
+          "firstTriggerSec": 8,
           "cycleSec": 8,
-          "firstTriggerCandidateSec": 8,
+          "postShieldBreakCycleSec": 12,
           "effect": "player_effective_def_pct_down",
           "value": 0.2,
-          "durationSec": 5
+          "durationSec": 5,
+          "noExtraDodgeOrInterruptCheck": true
         },
         "phases": [
           {
@@ -145,38 +187,33 @@
             "hpThresholdPct": 0.5,
             "lockHpAtThreshold": true,
             "shieldHpRatio": 0.25,
-            "candidateShieldExtraDmgReduction": 0.15
+            "shieldExtraDmgReduction": 0.15
           }
         ],
-        "postShieldBreak": {
-          "candidateSuppressionCycleSec": 12,
-          "note": "DESIGN-02 曾述“护盾击破后进入法则崩解，镇封频率降低”；GPT表未冻结，候选8秒→12秒"
-        },
         "prep": {
+          "flag": "flag_v12_c03_prep_fiend_02_god_stone",
           "suppressMult": 0.75,
-          "shieldHpMult": 0.75
+          "shieldHpMult": 0.75,
+          "valueAfterPrep": 0.15,
+          "shieldHpRatioAfterPrep": 0.1875,
+          "shieldExtraDmgReductionFixed": 0.15
         }
       },
-      "pendingGptFields": [
-        "护盾存在期间的额外减伤率（候选15%）",
-        "护盾击破后是否进入“法则崩解”（若进入，镇封周期候选12秒）",
-        "周期防御压制是否可被闪避/打断"
-      ],
       "engineCapabilityNeeds": {
         "reusableFromCurrentEngine": [
           "阶段阈值/锁血/护盾（打神石、真龙、天凤、麒麟、雷帝、九叶剑草阶段）",
           "periodicHeal（麒麟）",
-          "playerOutputDebuff（九幽獓杀域、真龙龙威、麒麟压制候选）",
-          "阶段atkMult/attackSpeedMult/dmgReductionBonus（鲲鹏形态候选可用周期字段承载）"
+          "playerOutputDebuff（九幽獓杀域、真龙龙威、麒麟压制、九叶剑草压制）",
+          "阶段atkMult/attackSpeedMult/dmgReductionBonus（鲲鹏形态可用周期字段承载）"
         ],
         "newMinimalCapability": [
-          "攻击/剑意/印记叠层计数器（九幽獓、天角蚁、九叶剑草、祭道安澜印记）",
-          "周期形态互斥切换（鲲鹏）",
-          "有限生命回溯（蛄）",
-          "周期蓄积/爆发窗口（雷帝、打神石防御压制）",
-          "天凤涅槃恢复触发（护盾击破时一次性回复）"
+          "有效攻击叠层计数器与小数精度（九幽獓、天角蚁、九叶剑草、祭道安澜印记）",
+          "周期形态互斥切换且不重置计时（鲲鹏）",
+          "周期蓄力与爆发窗口及55%首爆（雷帝、打神石防御压制）",
+          "跨阈值顺序有限生命回溯（蛄）",
+          "护盾耗尽瞬间一次性涅槃回复（天凤）"
         ],
-        "isolation": "十凶机制不接入外围有限复生；天凤涅槃不与复生次数叠加"
+        "isolation": "十凶机制不得接入通用有限复生；天凤涅槃不计入通用复生"
       }
     },
     {
@@ -201,7 +238,6 @@
         "bossRealmLabel": "仙帝巅峰 / 半步祭道"
       },
       "productionExistingPhases": [],
-      "productionMechanismTag": "极力崩星：每第 4 击无视额外 15% 防御",
       "productionDrops": [
         {
           "itemId": "mat_v12_fiend_bone_shard",
@@ -213,48 +249,64 @@
       "questRefs": [
         "q_v12_ch5_02_ten_fiends_domain"
       ],
-      "frozenSummary": "极力5层，每层攻击+6%；满层重击1.35倍；30%以下积累加快",
+      "formalMechanismTag": "极力崩星：有效攻击叠层（+6%×5），满层下一击1.35×重击；30%血以下1.5×叠层",
+      "hudDisplayText": [
+        "每次有效攻击积累1层极力（每层攻击+6%，有准备：+4.5%），30%HP以下每次积累1.5层（小数保精度）",
+        "满5层后下一次正常攻击替换为1.35×重击并清层（不额外插入攻击且不产层），不新增锁血"
+      ],
+      "legacyMechanismTagAudit": {
+        "legacyProductionValue": "极力崩星：每第 4 击无视额外 15% 防御",
+        "status": "deprecated_conflict_to_replace_in_impl",
+        "targetReplacement": "极力崩星：有效攻击叠层（+6%×5），满层下一击1.35×重击；30%血以下1.5×叠层"
+      },
+      "frozenSummary": "每次有效攻击积累1层，每层攻击+6%，满5层后下一击替换为1.35倍重击并清层；30%以下积累×1.5，不新增锁血。重击倍率作用于当次正常攻击结算基准；小数积累保留精度，重击不额外插入攻击事件且不叠层。",
       "frozenPrepEffect": {
         "multiplier": 0.75,
-        "appliesTo": "极力攻击增益（每层+6%×0.75）"
+        "appliesTo": "极力每层攻击增益（+6%×0.75=+4.5%/层）"
       },
       "prepFlag": "flag_v12_c03_prep_fiend_03_horned_ant",
       "prepSourceNodeId": "node_v12_m15_ultimate_strength_stele",
-      "candidateConfig": {
+      "formalMechanism": {
         "mechanic": "stack_amplifier",
+        "stackActor": "boss_effective_attack",
+        "stackGainPerEffectiveAttack": 1,
         "maxLayers": 5,
         "atkPerLayerPct": 0.06,
-        "stackGainPerEffectiveAttackCandidate": 1,
+        "belowHpPct": 0.3,
+        "belowHpAccumulationMult": 1.5,
+        "decimalStackPrecision": true,
+        "noNewHpLock": true,
         "onFullLayers": {
           "heavyStrikeAtkMult": 1.35,
+          "appliesToNormalAttackBaseline": true,
+          "replacesNextAttack": true,
           "clearLayers": true,
-          "replacesNextAttackCandidate": true
+          "noExtraAttackInsertion": true,
+          "specialAttackDoesNotGenerateStack": true
         },
-        "belowHpPct": 0.3,
-        "belowHpAccumulationMultCandidate": 1.5,
-        "atkBonusMultWithPrep": 0.75,
-        "noRevival": true
+        "noRevival": true,
+        "prep": {
+          "flag": "flag_v12_c03_prep_fiend_03_horned_ant",
+          "atkPerLayerMult": 0.75,
+          "atkPerLayerPctAfterPrep": 0.045,
+          "heavyStrikeAtkMultFixed": 1.35
+        }
       },
-      "pendingGptFields": [
-        "叠层触发主体与每次叠层数量",
-        "30%以下积累加快倍率（候选1.5倍）",
-        "满层重击是否替换下一次攻击；是否新增30%锁血以稳定触发"
-      ],
       "engineCapabilityNeeds": {
         "reusableFromCurrentEngine": [
           "阶段阈值/锁血/护盾（打神石、真龙、天凤、麒麟、雷帝、九叶剑草阶段）",
           "periodicHeal（麒麟）",
-          "playerOutputDebuff（九幽獓杀域、真龙龙威、麒麟压制候选）",
-          "阶段atkMult/attackSpeedMult/dmgReductionBonus（鲲鹏形态候选可用周期字段承载）"
+          "playerOutputDebuff（九幽獓杀域、真龙龙威、麒麟压制、九叶剑草压制）",
+          "阶段atkMult/attackSpeedMult/dmgReductionBonus（鲲鹏形态可用周期字段承载）"
         ],
         "newMinimalCapability": [
-          "攻击/剑意/印记叠层计数器（九幽獓、天角蚁、九叶剑草、祭道安澜印记）",
-          "周期形态互斥切换（鲲鹏）",
-          "有限生命回溯（蛄）",
-          "周期蓄积/爆发窗口（雷帝、打神石防御压制）",
-          "天凤涅槃恢复触发（护盾击破时一次性回复）"
+          "有效攻击叠层计数器与小数精度（九幽獓、天角蚁、九叶剑草、祭道安澜印记）",
+          "周期形态互斥切换且不重置计时（鲲鹏）",
+          "周期蓄力与爆发窗口及55%首爆（雷帝、打神石防御压制）",
+          "跨阈值顺序有限生命回溯（蛄）",
+          "护盾耗尽瞬间一次性涅槃回复（天凤）"
         ],
-        "isolation": "十凶机制不接入外围有限复生；天凤涅槃不与复生次数叠加"
+        "isolation": "十凶机制不得接入通用有限复生；天凤涅槃不计入通用复生"
       }
     },
     {
@@ -279,7 +331,6 @@
         "bossRealmLabel": "仙帝巅峰 / 半步祭道"
       },
       "productionExistingPhases": [],
-      "productionMechanismTag": "阴阳暗暴：周期于阴守（反伤高闪）与阳伐（高破甲）间切换",
       "productionDrops": [
         {
           "itemId": "mat_v12_fiend_bone_shard",
@@ -291,16 +342,32 @@
       "questRefs": [
         "q_v12_ch5_02_ten_fiends_domain"
       ],
-      "frozenSummary": "阴阳各8秒；太阴减伤30%，太阳攻击+30%、攻速+15%；开战进入太阴",
+      "formalMechanismTag": "阴阳暗暴：8s太阴（减伤30%）/ 8s太阳（攻击+30%、攻速+15%）互斥轮转",
+      "hudDisplayText": [
+        "开战进入太阴（8s）：减伤30%（有准备：22.5%）",
+        "切换太阳（8s）：攻击+30%、攻速+15%（有准备：攻击+22.5%、攻速+11.25%）",
+        "两态互斥切换，不重置普攻与阶段计时，增量倍率不提前取整"
+      ],
+      "legacyMechanismTagAudit": {
+        "legacyProductionValue": "阴阳暗暴：周期于阴守（反伤高闪）与阳伐（高破甲）间切换",
+        "status": "deprecated_conflict_to_replace_in_impl",
+        "targetReplacement": "阴阳暗暴：8s太阴（减伤30%）/ 8s太阳（攻击+30%、攻速+15%）互斥轮转"
+      },
+      "frozenSummary": "开战进入太阴；阴阳各8秒；太阴减伤30%，太阳攻击+30%、攻速+15%；互斥切换，不重置攻击或阶段计时；准备倍率作用于增量部分，不提前取整。",
       "frozenPrepEffect": {
         "multiplier": 0.75,
-        "appliesTo": "阴阳形态增益（减伤/攻击/攻速）"
+        "appliesTo": "太阴减伤及太阳攻击/攻速增量部分（不提前取整）"
       },
       "prepFlag": "flag_v12_c03_prep_fiend_04_kunpeng",
       "prepSourceNodeId": "node_v12_m15_yin_yang_reversal_array",
-      "candidateConfig": {
+      "formalMechanism": {
         "mechanic": "periodic_dual_stance",
         "startForm": "taiyin",
+        "exclusive": true,
+        "previousFormClearedOnSwitch": true,
+        "resetsAttackTimerOnSwitch": false,
+        "resetsPhaseTimerOnSwitch": false,
+        "noEarlyRounding": true,
         "forms": {
           "taiyin": {
             "durationSec": 8,
@@ -312,37 +379,31 @@
             "attackSpeedMult": 1.15
           }
         },
-        "exclusive": true,
-        "previousFormClearedOnSwitch": true,
         "prep": {
+          "flag": "flag_v12_c03_prep_fiend_04_kunpeng",
           "formGainMult": 0.75,
-          "candidateEffects": {
+          "effectsAfterPrep": {
             "taiyinDmgReduction": 0.225,
             "taiyangAtkMult": 1.225,
             "taiyangAttackSpeedMult": 1.1125
           }
         }
       },
-      "pendingGptFields": [
-        "增益×0.75 的取整/叠加口径（候选按增量部分乘算）",
-        "切换时是否重置普攻计时与阶段计时",
-        "开战首帧处于太阴（候选是）"
-      ],
       "engineCapabilityNeeds": {
         "reusableFromCurrentEngine": [
           "阶段阈值/锁血/护盾（打神石、真龙、天凤、麒麟、雷帝、九叶剑草阶段）",
           "periodicHeal（麒麟）",
-          "playerOutputDebuff（九幽獓杀域、真龙龙威、麒麟压制候选）",
-          "阶段atkMult/attackSpeedMult/dmgReductionBonus（鲲鹏形态候选可用周期字段承载）"
+          "playerOutputDebuff（九幽獓杀域、真龙龙威、麒麟压制、九叶剑草压制）",
+          "阶段atkMult/attackSpeedMult/dmgReductionBonus（鲲鹏形态可用周期字段承载）"
         ],
         "newMinimalCapability": [
-          "攻击/剑意/印记叠层计数器（九幽獓、天角蚁、九叶剑草、祭道安澜印记）",
-          "周期形态互斥切换（鲲鹏）",
-          "有限生命回溯（蛄）",
-          "周期蓄积/爆发窗口（雷帝、打神石防御压制）",
-          "天凤涅槃恢复触发（护盾击破时一次性回复）"
+          "有效攻击叠层计数器与小数精度（九幽獓、天角蚁、九叶剑草、祭道安澜印记）",
+          "周期形态互斥切换且不重置计时（鲲鹏）",
+          "周期蓄力与爆发窗口及55%首爆（雷帝、打神石防御压制）",
+          "跨阈值顺序有限生命回溯（蛄）",
+          "护盾耗尽瞬间一次性涅槃回复（天凤）"
         ],
-        "isolation": "十凶机制不接入外围有限复生；天凤涅槃不与复生次数叠加"
+        "isolation": "十凶机制不得接入通用有限复生；天凤涅槃不计入通用复生"
       }
     },
     {
@@ -367,7 +428,6 @@
         "bossRealmLabel": "仙帝巅峰 / 半步祭道"
       },
       "productionExistingPhases": [],
-      "productionMechanismTag": "腐朽龙威：附带龙血侵蚀（持续累加侵蚀值）",
       "productionDrops": [
         {
           "itemId": "mat_v12_fiend_bone_shard",
@@ -379,19 +439,30 @@
       "questRefs": [
         "q_v12_ch5_02_ten_fiends_domain"
       ],
-      "frozenSummary": "12秒周期、6秒龙威，输出压制25%；20%最大HP护盾；60%及25%锁血",
+      "formalMechanismTag": "腐朽龙威：12s/6s龙威压制输出25%；60%护盾20%；25%狂暴（攻击×1.25、攻速×1.15）",
+      "hudDisplayText": [
+        "自t=0起每12秒开启6秒龙威：玩家输出压制25%（有准备：18.75%）",
+        "60%锁血生成20%最大HP龙鳞护盾（有准备：15%）",
+        "25%锁血进入狂暴：攻击×1.25、攻速×1.15，不新增回血与重复护盾"
+      ],
+      "legacyMechanismTagAudit": {
+        "legacyProductionValue": "腐朽龙威：附带龙血侵蚀（持续累加侵蚀值）",
+        "status": "deprecated_conflict_to_replace_in_impl",
+        "targetReplacement": "腐朽龙威：12s/6s龙威压制输出25%；60%护盾20%；25%狂暴（攻击×1.25、攻速×1.15）"
+      },
+      "frozenSummary": "龙威从t=0开始，12秒周期、持续6秒、输出压制25%；60%锁血及20%护盾；25%锁血进入狂暴，攻击×1.25、攻速×1.15，不新增回血及重复护盾。",
       "frozenPrepEffect": {
         "multiplier": 0.75,
-        "appliesTo": "龙威压制强度与护盾量"
+        "appliesTo": "龙威输出压制强度与60%护盾量"
       },
       "prepFlag": "flag_v12_c03_prep_fiend_05_true_dragon",
       "prepSourceNodeId": "node_v12_m15_true_dragon_undying_scale",
-      "candidateConfig": {
+      "formalMechanism": {
         "mechanic": "periodic_output_suppress_plus_phases",
         "cycle": {
           "cycleSec": 12,
           "activeWindowSec": 6,
-          "windowStartCandidateSec": 0,
+          "windowStartSec": 0,
           "playerOutputSuppressionPct": 0.25
         },
         "phases": [
@@ -411,38 +482,35 @@
             "name": "残鳞狂暴",
             "hpThresholdPct": 0.25,
             "lockHpAtThreshold": true,
-            "candidateAtkMult": 1.25,
-            "candidateAttackSpeedMult": 1.15,
-            "shieldRespawn": false
+            "atkMult": 1.25,
+            "attackSpeedMult": 1.15,
+            "noAdditionalHeal": true,
+            "noRepeatedShield": true
           }
         ],
         "prep": {
+          "flag": "flag_v12_c03_prep_fiend_05_true_dragon",
           "suppressionMult": 0.75,
           "shieldHpMult": 0.75,
-          "candidateSuppressionPctAfterPrep": 0.1875,
-          "candidateShieldPctAfterPrep": 0.15
+          "suppressionPctAfterPrep": 0.1875,
+          "shieldHpRatioAfterPrep": 0.15
         }
       },
-      "pendingGptFields": [
-        "残鳞狂暴阶段攻击/攻速倍率（候选ATK×1.25、攻速×1.15）",
-        "龙威首窗是否自t=0开始（候选是）",
-        "是否需用onEnterHealRatio等既有字段承载任何阶段回血（GPT表未列，默认无）"
-      ],
       "engineCapabilityNeeds": {
         "reusableFromCurrentEngine": [
           "阶段阈值/锁血/护盾（打神石、真龙、天凤、麒麟、雷帝、九叶剑草阶段）",
           "periodicHeal（麒麟）",
-          "playerOutputDebuff（九幽獓杀域、真龙龙威、麒麟压制候选）",
-          "阶段atkMult/attackSpeedMult/dmgReductionBonus（鲲鹏形态候选可用周期字段承载）"
+          "playerOutputDebuff（九幽獓杀域、真龙龙威、麒麟压制、九叶剑草压制）",
+          "阶段atkMult/attackSpeedMult/dmgReductionBonus（鲲鹏形态可用周期字段承载）"
         ],
         "newMinimalCapability": [
-          "攻击/剑意/印记叠层计数器（九幽獓、天角蚁、九叶剑草、祭道安澜印记）",
-          "周期形态互斥切换（鲲鹏）",
-          "有限生命回溯（蛄）",
-          "周期蓄积/爆发窗口（雷帝、打神石防御压制）",
-          "天凤涅槃恢复触发（护盾击破时一次性回复）"
+          "有效攻击叠层计数器与小数精度（九幽獓、天角蚁、九叶剑草、祭道安澜印记）",
+          "周期形态互斥切换且不重置计时（鲲鹏）",
+          "周期蓄力与爆发窗口及55%首爆（雷帝、打神石防御压制）",
+          "跨阈值顺序有限生命回溯（蛄）",
+          "护盾耗尽瞬间一次性涅槃回复（天凤）"
         ],
-        "isolation": "十凶机制不接入外围有限复生；天凤涅槃不与复生次数叠加"
+        "isolation": "十凶机制不得接入通用有限复生；天凤涅槃不计入通用复生"
       }
     },
     {
@@ -486,7 +554,6 @@
           "attackSpeedMult": 1.2
         }
       ],
-      "productionMechanismTag": "不祥涅槃：触发黑炎重生二段形态",
       "productionDrops": [
         {
           "itemId": "mat_v12_fiend_bone_shard",
@@ -504,14 +571,25 @@
       "questRefs": [
         "q_v12_ch5_02_ten_fiends_domain"
       ],
-      "frozenSummary": "保留35%锁血、20%护盾；一次20%最大HP涅槃恢复；涅槃必触发一次（不与公共复生叠加）",
+      "formalMechanismTag": "不祥涅槃：35%锁血20%护盾（攻击/攻速×1.2）；破盾瞬间单次恢复20%最大HP",
+      "hudDisplayText": [
+        "35%锁血进入二阶段（攻击×1.2、攻速×1.2）并生成20%最大HP护盾",
+        "护盾耗尽瞬间触发一次涅槃恢复：恢复20%最大HP（有准备：15%），上限不超过最大HP",
+        "单场限一次，不新增独立形态，不计入通用复生"
+      ],
+      "legacyMechanismTagAudit": {
+        "legacyProductionValue": "不祥涅槃：触发黑炎重生二段形态",
+        "status": "deprecated_conflict_to_replace_in_impl",
+        "targetReplacement": "不祥涅槃：35%锁血20%护盾（攻击/攻速×1.2）；破盾瞬间单次恢复20%最大HP"
+      },
+      "frozenSummary": "保留原35%锁血、20%护盾及原第二阶段属性；护盾耗尽瞬间恢复20%最大HP，单场一次，不超过最大HP，不新增独立形态，不计入通用复生。",
       "frozenPrepEffect": {
         "multiplier": 0.75,
-        "appliesTo": "涅槃恢复量"
+        "appliesTo": "涅槃一次性恢复量"
       },
       "prepFlag": "flag_v12_c03_prep_fiend_06_phoenix",
       "prepSourceNodeId": "node_v12_m15_nirvana_ancient_nest",
-      "candidateConfig": {
+      "formalMechanism": {
         "mechanic": "existing_phases_plus_nirvana_heal",
         "preserveExistingPhases": true,
         "existingPhase2": {
@@ -524,35 +602,35 @@
           "attackSpeedMult": 1.2
         },
         "nirvana": {
-          "trigger": "phase2_shield_depleted_candidate",
+          "trigger": "on_phase2_shield_depleted",
           "healRatioMaxHp": 0.2,
           "maxTriggersPerBattle": 1,
           "repeatable": false,
-          "countsAsPrimordialRevival": false,
-          "prepHealMult": 0.75,
-          "candidateHealRatioAfterPrep": 0.15
+          "cappedAtMaxHp": true,
+          "noNewForm": true,
+          "countsAsPeripheralRevival": false
+        },
+        "prep": {
+          "flag": "flag_v12_c03_prep_fiend_06_phoenix",
+          "healMult": 0.75,
+          "healRatioAfterPrep": 0.15
         }
       },
-      "pendingGptFields": [
-        "涅槃恢复触发时点（DESIGN-02：护盾击破后；候选亦为护盾耗尽瞬间）",
-        "涅槃后是否需切换为“黑炎形态”新增字段（候选：沿用现有phase2的atkMult/attackSpeedMult，不再新增形态）",
-        "恢复量按最大HP计是否受当前HP上限截断（候选截断至monster.hp）"
-      ],
       "engineCapabilityNeeds": {
         "reusableFromCurrentEngine": [
           "阶段阈值/锁血/护盾（打神石、真龙、天凤、麒麟、雷帝、九叶剑草阶段）",
           "periodicHeal（麒麟）",
-          "playerOutputDebuff（九幽獓杀域、真龙龙威、麒麟压制候选）",
-          "阶段atkMult/attackSpeedMult/dmgReductionBonus（鲲鹏形态候选可用周期字段承载）"
+          "playerOutputDebuff（九幽獓杀域、真龙龙威、麒麟压制、九叶剑草压制）",
+          "阶段atkMult/attackSpeedMult/dmgReductionBonus（鲲鹏形态可用周期字段承载）"
         ],
         "newMinimalCapability": [
-          "攻击/剑意/印记叠层计数器（九幽獓、天角蚁、九叶剑草、祭道安澜印记）",
-          "周期形态互斥切换（鲲鹏）",
-          "有限生命回溯（蛄）",
-          "周期蓄积/爆发窗口（雷帝、打神石防御压制）",
-          "天凤涅槃恢复触发（护盾击破时一次性回复）"
+          "有效攻击叠层计数器与小数精度（九幽獓、天角蚁、九叶剑草、祭道安澜印记）",
+          "周期形态互斥切换且不重置计时（鲲鹏）",
+          "周期蓄力与爆发窗口及55%首爆（雷帝、打神石防御压制）",
+          "跨阈值顺序有限生命回溯（蛄）",
+          "护盾耗尽瞬间一次性涅槃回复（天凤）"
         ],
-        "isolation": "十凶机制不接入外围有限复生；天凤涅槃不与复生次数叠加"
+        "isolation": "十凶机制不得接入通用有限复生；天凤涅槃不计入通用复生"
       }
     },
     {
@@ -577,7 +655,6 @@
         "bossRealmLabel": "仙帝巅峰 / 半步祭道"
       },
       "productionExistingPhases": [],
-      "productionMechanismTag": "祥瑞反转：将正向赐福扭曲转化为护体黑盾",
       "productionDrops": [
         {
           "itemId": "mat_v12_fiend_bone_shard",
@@ -589,19 +666,31 @@
       "questRefs": [
         "q_v12_ch5_03_anlan_severed_mt"
       ],
-      "frozenSummary": "10秒恢复2.5%最大HP；40%以下停止回血，转为输出压制；40%阶段锁血",
+      "formalMechanismTag": "祥瑞反转：每10s回血2.5%；40%锁血停回血并立即转入10s/6s压制输出20%",
+      "hudDisplayText": [
+        "一阶段首次满10秒及之后每10秒恢复2.5%最大HP（专属准备：1.5%；含P08：1.2%）",
+        "40%锁血永久停止回血，立即进入10秒周期、持续6秒的20%玩家输出压制"
+      ],
+      "legacyMechanismTagAudit": {
+        "legacyProductionValue": "祥瑞反转：将正向赐福扭曲转化为护体黑盾",
+        "status": "deprecated_conflict_to_replace_in_impl",
+        "targetReplacement": "祥瑞反转：每10s回血2.5%；40%锁血停回血并立即转入10s/6s压制输出20%"
+      },
+      "frozenSummary": "首次满10秒后恢复2.5%最大HP，之后每10秒一次；40%锁血后停止回血，立即进入10秒周期、持续6秒的20%输出压制机制。",
       "frozenPrepEffect": {
         "multiplier": 0.6,
-        "appliesTo": "周期回血量"
+        "p08AdditionalMultiplier": 0.8,
+        "combinedMultiplierWithP08": 0.48,
+        "appliesTo": "一阶段每10秒周期回血量（P08仅在已取得麒麟专属准备后生效）"
       },
       "prepFlag": "flag_v12_c03_prep_fiend_07_qilin",
       "prepSourceNodeId": "node_v12_m16_source_of_auspice_reversal",
-      "candidateConfig": {
+      "formalMechanism": {
         "mechanic": "periodic_heal_then_suppress",
         "periodicHeal": {
+          "firstTickAtSec": 10,
           "cycleSec": 10,
-          "hpRatio": 0.025,
-          "firstTickAtFullCycle": true
+          "hpRatioMaxHp": 0.025
         },
         "phase2": {
           "phaseIndex": 2,
@@ -609,38 +698,38 @@
           "hpThresholdPct": 0.4,
           "lockHpAtThreshold": true,
           "stopsPeriodicHeal": true,
-          "candidateOutputDebuff": {
+          "outputSuppression": {
             "cycleSec": 10,
             "durationSec": 6,
-            "baseDropRatio": 0.2,
-            "startImmediately": true
+            "playerOutputSuppressionPct": 0.2,
+            "startImmediatelyOnPhaseEntry": true
           }
         },
         "prep": {
+          "flag": "flag_v12_c03_prep_fiend_07_qilin",
           "periodicHealMult": 0.6,
-          "candidateHealRatioAfterPrep": 0.015
+          "healRatioAfterPrep": 0.015,
+          "p08ExtraMultOnAcquiredPrep": 0.8,
+          "combinedPeriodicHealMultWithP08": 0.48,
+          "healRatioAfterPrepAndP08": 0.012,
+          "p08RequiresIndividualFlag": true
         }
       },
-      "pendingGptFields": [
-        "40%以下输出压制的强度/周期/持续（候选 -20% 输出 / 10秒周期 / 6秒持续）",
-        "首次周期回血在满10秒后（候选是）",
-        "阶段结构（候选2阶段：P1含periodicHeal，P2锁血并转压制）"
-      ],
       "engineCapabilityNeeds": {
         "reusableFromCurrentEngine": [
           "阶段阈值/锁血/护盾（打神石、真龙、天凤、麒麟、雷帝、九叶剑草阶段）",
           "periodicHeal（麒麟）",
-          "playerOutputDebuff（九幽獓杀域、真龙龙威、麒麟压制候选）",
-          "阶段atkMult/attackSpeedMult/dmgReductionBonus（鲲鹏形态候选可用周期字段承载）"
+          "playerOutputDebuff（九幽獓杀域、真龙龙威、麒麟压制、九叶剑草压制）",
+          "阶段atkMult/attackSpeedMult/dmgReductionBonus（鲲鹏形态可用周期字段承载）"
         ],
         "newMinimalCapability": [
-          "攻击/剑意/印记叠层计数器（九幽獓、天角蚁、九叶剑草、祭道安澜印记）",
-          "周期形态互斥切换（鲲鹏）",
-          "有限生命回溯（蛄）",
-          "周期蓄积/爆发窗口（雷帝、打神石防御压制）",
-          "天凤涅槃恢复触发（护盾击破时一次性回复）"
+          "有效攻击叠层计数器与小数精度（九幽獓、天角蚁、九叶剑草、祭道安澜印记）",
+          "周期形态互斥切换且不重置计时（鲲鹏）",
+          "周期蓄力与爆发窗口及55%首爆（雷帝、打神石防御压制）",
+          "跨阈值顺序有限生命回溯（蛄）",
+          "护盾耗尽瞬间一次性涅槃回复（天凤）"
         ],
-        "isolation": "十凶机制不接入外围有限复生；天凤涅槃不与复生次数叠加"
+        "isolation": "十凶机制不得接入通用有限复生；天凤涅槃不计入通用复生"
       }
     },
     {
@@ -665,7 +754,6 @@
         "bossRealmLabel": "仙帝巅峰 / 半步祭道"
       },
       "productionExistingPhases": [],
-      "productionMechanismTag": "寂灭黑雷：每 10s 降三道黑雷劫附麻痹",
       "productionDrops": [
         {
           "itemId": "mat_v12_fiend_bone_shard",
@@ -677,55 +765,71 @@
       "questRefs": [
         "q_v12_ch5_03_anlan_severed_mt"
       ],
-      "frozenSummary": "8秒周期，前4秒蓄积、后4秒爆发；攻击+40%、防御压制15%；55%锁血后进入首次雷劫",
+      "formalMechanismTag": "寂灭黑雷：一阶段无雷劫；55%锁血即刻爆发4s并进入4s蓄/4s爆循环（攻+40%、降防15%）",
+      "hudDisplayText": [
+        "一阶段（>55%HP）不触发雷劫",
+        "55%锁血瞬间立即进入4秒爆发，随后按4秒蓄积/4秒爆发循环（攻速不变）",
+        "爆发期攻击+40%（专属准备：+28%；含P08：+22.4%），玩家防御压制15%（固定不受准备削弱）"
+      ],
+      "legacyMechanismTagAudit": {
+        "legacyProductionValue": "寂灭黑雷：每 10s 降三道黑雷劫附麻痹",
+        "status": "deprecated_conflict_to_replace_in_impl",
+        "targetReplacement": "寂灭黑雷：一阶段无雷劫；55%锁血即刻爆发4s并进入4s蓄/4s爆循环（攻+40%、降防15%）"
+      },
+      "frozenSummary": "第一阶段不触发雷劫；55%锁血后立即进入首次4秒爆发，此后4秒蓄积、4秒爆发循环；爆发攻击+40%、玩家防御压制15%，攻速不变；防御压制不受准备倍率影响。",
       "frozenPrepEffect": {
         "multiplier": 0.7,
-        "appliesTo": "雷劫额外攻击增益（+40%部分×0.70）"
+        "p08AdditionalMultiplier": 0.8,
+        "combinedMultiplierWithP08": 0.56,
+        "appliesTo": "雷劫爆发攻击+40%增量部分（玩家防御压制15%固定不受准备影响；P08仅在已取得雷帝专属准备后生效）"
       },
       "prepFlag": "flag_v12_c03_prep_fiend_08_thunder_emperor",
       "prepSourceNodeId": "node_v12_m16_silent_lightning_ruin_array",
-      "candidateConfig": {
+      "formalMechanism": {
         "mechanic": "periodic_charge_burst",
-        "cycle": {
-          "cycleSec": 8,
-          "chargeSec": 4,
-          "burstSec": 4,
-          "firstBurstStartAtSec": 4,
-          "candidateForceBurstOn55PhaseEntry": true
-        },
-        "burst": {
-          "bossAtkMult": 1.4,
-          "playerEffectiveDefPctDown": 0.15,
-          "prepAtkGainMult": 0.7,
-          "candidateAtkMultAfterPrep": 1.28
-        },
+        "phase1TriggersThunder": false,
         "phase2": {
           "phaseIndex": 2,
           "name": "寂灭雷劫",
           "hpThresholdPct": 0.55,
-          "lockHpAtThreshold": true
+          "lockHpAtThreshold": true,
+          "immediateBurstOnPhaseEntry": true,
+          "cycleSec": 8,
+          "chargeSec": 4,
+          "burstSec": 4
+        },
+        "burst": {
+          "bossAtkMult": 1.4,
+          "playerEffectiveDefPctDown": 0.15,
+          "attackSpeedMult": 1,
+          "defSuppressionAffectedByPrep": false
+        },
+        "prep": {
+          "flag": "flag_v12_c03_prep_fiend_08_thunder_emperor",
+          "burstAtkGainMult": 0.7,
+          "bossAtkMultAfterPrep": 1.28,
+          "p08ExtraMultOnAcquiredPrep": 0.8,
+          "combinedBurstAtkGainMultWithP08": 0.56,
+          "bossAtkMultAfterPrepAndP08": 1.224,
+          "playerDefSuppressionFixed": 0.15,
+          "p08RequiresIndividualFlag": true
         }
       },
-      "pendingGptFields": [
-        "55%锁血瞬间是否立即触发首个爆发（候选是；GPT表写“55%锁血后进入首次雷劫”）",
-        "爆发期间攻速/其他属性是否变化（候选不变）",
-        "防御压制15%是否固定不受准备影响（候选固定）"
-      ],
       "engineCapabilityNeeds": {
         "reusableFromCurrentEngine": [
           "阶段阈值/锁血/护盾（打神石、真龙、天凤、麒麟、雷帝、九叶剑草阶段）",
           "periodicHeal（麒麟）",
-          "playerOutputDebuff（九幽獓杀域、真龙龙威、麒麟压制候选）",
-          "阶段atkMult/attackSpeedMult/dmgReductionBonus（鲲鹏形态候选可用周期字段承载）"
+          "playerOutputDebuff（九幽獓杀域、真龙龙威、麒麟压制、九叶剑草压制）",
+          "阶段atkMult/attackSpeedMult/dmgReductionBonus（鲲鹏形态可用周期字段承载）"
         ],
         "newMinimalCapability": [
-          "攻击/剑意/印记叠层计数器（九幽獓、天角蚁、九叶剑草、祭道安澜印记）",
-          "周期形态互斥切换（鲲鹏）",
-          "有限生命回溯（蛄）",
-          "周期蓄积/爆发窗口（雷帝、打神石防御压制）",
-          "天凤涅槃恢复触发（护盾击破时一次性回复）"
+          "有效攻击叠层计数器与小数精度（九幽獓、天角蚁、九叶剑草、祭道安澜印记）",
+          "周期形态互斥切换且不重置计时（鲲鹏）",
+          "周期蓄力与爆发窗口及55%首爆（雷帝、打神石防御压制）",
+          "跨阈值顺序有限生命回溯（蛄）",
+          "护盾耗尽瞬间一次性涅槃回复（天凤）"
         ],
-        "isolation": "十凶机制不接入外围有限复生；天凤涅槃不与复生次数叠加"
+        "isolation": "十凶机制不得接入通用有限复生；天凤涅槃不计入通用复生"
       }
     },
     {
@@ -750,7 +854,6 @@
         "bossRealmLabel": "仙帝巅峰 / 半步祭道"
       },
       "productionExistingPhases": [],
-      "productionMechanismTag": "错乱光阴：周期倒流部分伤势（《他化自在》可压制）",
       "productionDrops": [
         {
           "itemId": "mat_v12_fiend_bone_shard",
@@ -762,32 +865,51 @@
       "questRefs": [
         "q_v12_ch5_03_anlan_severed_mt"
       ],
-      "frozenSummary": "最多两次生命回溯，每次上限15%最大HP；60%、25%生命阈值触发",
+      "formalMechanismTag": "错乱光阴：60%与25%阈值各触发一次生命回溯（每次上限15%最大HP，禁致死跳过）",
+      "hudDisplayText": [
+        "首次跨越60%与25%生命阈值时按顺序各触发1次生命回溯，单场最多2次",
+        "每次恢复上限15%最大HP（专属准备：9%；含P08：7.2%）",
+        "单次高伤/致死伤害不可跳过未触发阈值；不清除任何减益，不回滚其他状态"
+      ],
+      "legacyMechanismTagAudit": {
+        "legacyProductionValue": "错乱光阴：周期倒流部分伤势（《他化自在》可压制）",
+        "status": "deprecated_conflict_to_replace_in_impl",
+        "targetReplacement": "错乱光阴：60%与25%阈值各触发一次生命回溯（每次上限15%最大HP，禁致死跳过）"
+      },
+      "frozenSummary": "首次跨越60%、25%阈值分别触发一次生命回溯，单场最多两次，每次恢复上限15%最大HP；按阈值顺序处理，不允许致死伤害跳过回溯，不清除任何减益，不回滚其他状态。",
       "frozenPrepEffect": {
         "multiplier": 0.6,
-        "appliesTo": "单次回溯恢复上限（15%→9%）"
+        "p08AdditionalMultiplier": 0.8,
+        "combinedMultiplierWithP08": 0.48,
+        "appliesTo": "单次回溯恢复上限（15%→9%→7.2%；P08仅在已取得蛄专属准备后生效）"
       },
       "prepFlag": "flag_v12_c03_prep_fiend_09_gu",
       "prepSourceNodeId": "node_v12_m16_broken_time_marks",
-      "candidateConfig": {
+      "formalMechanism": {
         "mechanic": "limited_hp_rewind",
         "maxTriggersPerBattle": 2,
         "healRatioMaxHp": 0.15,
         "thresholds": [
           {
             "hpPct": 0.6,
+            "order": 1,
             "triggerOnce": true
           },
           {
             "hpPct": 0.25,
+            "order": 2,
             "triggerOnce": true
           }
         ],
-        "triggerCandidate": "受击后生命首次低于阈值时回溯（不掉入死亡）",
+        "sequentialThresholdHandling": true,
+        "lethalDamageCannotSkipRewind": true,
+        "clearsDebuffs": false,
+        "rollsBackOtherState": false,
         "doesNotReset": [
           "triggeredPhases",
           "shields",
           "counters",
+          "debuffs",
           "rewards",
           "reviveCounts",
           "playerInventory",
@@ -797,30 +919,30 @@
           "save"
         ],
         "prep": {
+          "flag": "flag_v12_c03_prep_fiend_09_gu",
           "healRatioMult": 0.6,
-          "candidateHealRatioAfterPrep": 0.09
+          "healRatioAfterPrep": 0.09,
+          "p08ExtraMultOnAcquiredPrep": 0.8,
+          "combinedHealRatioMultWithP08": 0.48,
+          "healRatioAfterPrepAndP08": 0.072,
+          "p08RequiresIndividualFlag": true
         }
       },
-      "pendingGptFields": [
-        "阈值触发时点（低于阈值瞬间回溯 vs 致死时回溯；候选前者）",
-        "两阈值是否各一次合计上限2（候选是）",
-        "回溯是否清除玩家减益/Boss自身减益（候选不清除）"
-      ],
       "engineCapabilityNeeds": {
         "reusableFromCurrentEngine": [
           "阶段阈值/锁血/护盾（打神石、真龙、天凤、麒麟、雷帝、九叶剑草阶段）",
           "periodicHeal（麒麟）",
-          "playerOutputDebuff（九幽獓杀域、真龙龙威、麒麟压制候选）",
-          "阶段atkMult/attackSpeedMult/dmgReductionBonus（鲲鹏形态候选可用周期字段承载）"
+          "playerOutputDebuff（九幽獓杀域、真龙龙威、麒麟压制、九叶剑草压制）",
+          "阶段atkMult/attackSpeedMult/dmgReductionBonus（鲲鹏形态可用周期字段承载）"
         ],
         "newMinimalCapability": [
-          "攻击/剑意/印记叠层计数器（九幽獓、天角蚁、九叶剑草、祭道安澜印记）",
-          "周期形态互斥切换（鲲鹏）",
-          "有限生命回溯（蛄）",
-          "周期蓄积/爆发窗口（雷帝、打神石防御压制）",
-          "天凤涅槃恢复触发（护盾击破时一次性回复）"
+          "有效攻击叠层计数器与小数精度（九幽獓、天角蚁、九叶剑草、祭道安澜印记）",
+          "周期形态互斥切换且不重置计时（鲲鹏）",
+          "周期蓄力与爆发窗口及55%首爆（雷帝、打神石防御压制）",
+          "跨阈值顺序有限生命回溯（蛄）",
+          "护盾耗尽瞬间一次性涅槃回复（天凤）"
         ],
-        "isolation": "十凶机制不接入外围有限复生；天凤涅槃不与复生次数叠加"
+        "isolation": "十凶机制不得接入通用有限复生；天凤涅槃不计入通用复生"
       }
     },
     {
@@ -845,7 +967,6 @@
         "bossRealmLabel": "仙帝巅峰 / 半步祭道"
       },
       "productionExistingPhases": [],
-      "productionMechanismTag": "斩道邪剑：暴击削弱防御（《不灭经》可抵御道伤）",
       "productionDrops": [
         {
           "itemId": "mat_v12_fiend_bone_shard",
@@ -863,59 +984,81 @@
       "questRefs": [
         "q_v12_ch5_03_anlan_severed_mt"
       ],
-      "frozenSummary": "九重剑意，满层斩道；30%以下加速积累；30%锁血触发九剑归一",
+      "formalMechanismTag": "斩道邪剑：9层剑意下一击1.5×斩道附20%压制4s；30%锁血攻击×1.15、叠层×1.5",
+      "hudDisplayText": [
+        "每次有效攻击积累1层剑意（30%锁血后×1.5=1.5层，小数保精度）",
+        "满9层后下一击替换为1.5×斩道攻击（专属准备：1.375×；含P08：1.30×）并附加4秒玩家输出压制20%（专属准备：15%；含P08：12%）后清层",
+        "30%锁血进入九剑归一：攻击×1.15、剑意积累×1.5；斩道不额外插攻不叠层"
+      ],
+      "legacyMechanismTagAudit": {
+        "legacyProductionValue": "斩道邪剑：暴击削弱防御（《不灭经》可抵御道伤）",
+        "status": "deprecated_conflict_to_replace_in_impl",
+        "targetReplacement": "斩道邪剑：9层剑意下一击1.5×斩道附20%压制4s；30%锁血攻击×1.15、叠层×1.5"
+      },
+      "frozenSummary": "每次有效攻击积累1层剑意，满9层后下一击替换为1.5倍斩道攻击，附加20%输出压制4秒并清层；30%锁血后攻击×1.15、积累×1.5；小数保留精度，斩道不额外插攻或叠层。",
       "frozenPrepEffect": {
         "multiplier": 0.75,
-        "appliesTo": "斩道额外伤害与输出压制"
+        "p08AdditionalMultiplier": 0.8,
+        "combinedMultiplierWithP08": 0.6,
+        "appliesTo": "满9层斩道攻击增量伤害（+50%）及4秒输出压制（20%）；P08仅在已取得九叶剑草专属准备后生效"
       },
       "prepFlag": "flag_v12_c03_prep_fiend_10_nine_leaf_grass",
       "prepSourceNodeId": "node_v12_m16_nine_leaf_sword_stele",
-      "candidateConfig": {
+      "formalMechanism": {
         "mechanic": "sword_intent_stacks_plus_phase",
         "intent": {
+          "stackActor": "boss_effective_attack",
+          "stacksPerEffectiveAttack": 1,
           "maxLayers": 9,
-          "stacksPerEffectiveAttackCandidate": 1,
+          "decimalStackPrecision": true,
           "atFullLayers": {
             "trigger": "斩道攻击",
-            "candidateAtkMult": 1.5,
-            "candidatePlayerOutputSuppressionPct": 0.2,
-            "candidateSuppressionDurationSec": 4,
-            "clearLayers": true
+            "replacesNextAttack": true,
+            "appliesToNormalAttackBaseline": true,
+            "severingAtkMult": 1.5,
+            "playerOutputSuppressionPct": 0.2,
+            "suppressionDurationSec": 4,
+            "clearLayers": true,
+            "noExtraAttackInsertion": true,
+            "specialAttackDoesNotGenerateStack": true
           }
         },
-        "belowHpPct": 0.3,
-        "belowHpAcquisitionMultCandidate": 1.5,
         "phase2": {
           "phaseIndex": 2,
           "name": "九剑归一",
           "hpThresholdPct": 0.3,
           "lockHpAtThreshold": true,
-          "candidateAtkMult": 1.15
+          "phase2AtkMult": 1.15,
+          "belowHpAcquisitionMult": 1.5
         },
         "prep": {
-          "severingGainMult": 0.75
+          "flag": "flag_v12_c03_prep_fiend_10_nine_leaf_grass",
+          "severingGainMult": 0.75,
+          "severingAtkMultAfterPrep": 1.375,
+          "suppressionPctAfterPrep": 0.15,
+          "p08ExtraMultOnAcquiredPrep": 0.8,
+          "combinedSeveringGainMultWithP08": 0.6,
+          "severingAtkMultAfterPrepAndP08": 1.3,
+          "suppressionPctAfterPrepAndP08": 0.12,
+          "phase2AtkMultFixed": 1.15,
+          "p08RequiresIndividualFlag": true
         }
       },
-      "pendingGptFields": [
-        "斩道攻击的伤害倍率/输出压制值/持续时间（候选ATK×1.5、-20%输出、4秒）",
-        "九剑归一阶段攻击倍率（候选×1.15）与积累加速倍率（候选1.5倍）",
-        "斩道是否计入一次普通攻击"
-      ],
       "engineCapabilityNeeds": {
         "reusableFromCurrentEngine": [
           "阶段阈值/锁血/护盾（打神石、真龙、天凤、麒麟、雷帝、九叶剑草阶段）",
           "periodicHeal（麒麟）",
-          "playerOutputDebuff（九幽獓杀域、真龙龙威、麒麟压制候选）",
-          "阶段atkMult/attackSpeedMult/dmgReductionBonus（鲲鹏形态候选可用周期字段承载）"
+          "playerOutputDebuff（九幽獓杀域、真龙龙威、麒麟压制、九叶剑草压制）",
+          "阶段atkMult/attackSpeedMult/dmgReductionBonus（鲲鹏形态可用周期字段承载）"
         ],
         "newMinimalCapability": [
-          "攻击/剑意/印记叠层计数器（九幽獓、天角蚁、九叶剑草、祭道安澜印记）",
-          "周期形态互斥切换（鲲鹏）",
-          "有限生命回溯（蛄）",
-          "周期蓄积/爆发窗口（雷帝、打神石防御压制）",
-          "天凤涅槃恢复触发（护盾击破时一次性回复）"
+          "有效攻击叠层计数器与小数精度（九幽獓、天角蚁、九叶剑草、祭道安澜印记）",
+          "周期形态互斥切换且不重置计时（鲲鹏）",
+          "周期蓄力与爆发窗口及55%首爆（雷帝、打神石防御压制）",
+          "跨阈值顺序有限生命回溯（蛄）",
+          "护盾耗尽瞬间一次性涅槃回复（天凤）"
         ],
-        "isolation": "十凶机制不接入外围有限复生；天凤涅槃不与复生次数叠加"
+        "isolation": "十凶机制不得接入通用有限复生；天凤涅槃不计入通用复生"
       }
     }
   ]

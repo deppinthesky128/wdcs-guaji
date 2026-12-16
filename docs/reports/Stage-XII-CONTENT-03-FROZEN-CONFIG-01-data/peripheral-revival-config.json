@@ -1,15 +1,26 @@
 {
   "rules": [
-    "致死复生优先于最终死亡结算；只有复生次数归零后的最终死亡才结算掉落、击杀记录、任务计数与唯一奖励。",
+    "致死复生优先于最终死亡结算；只有复生次数归零后的最终死亡才结算掉落、铜钱、经验、任务计数与击杀记录。",
     "一次高伤害事件最多触发一次复生（剩余复生次数>0时，本次致死伤害结算为一次复生，不连续消耗多次）。",
-    "重凝期间暂停双方有效攻击（Boss不攻击、玩家不造成伤害），但区域侵蚀正常累计；玩家仍处于战斗状态。",
-    "复生不重置已触发的阶段、护盾、阶段触发记录、机制计数（叠层/剑意/印记等）及唯一事件状态。",
-    "复生期间不产生任何击杀收益（掉落、铜钱、经验、道痕、任务击杀数均不结算）。",
-    "撤退/重开战斗时恢复完整本场机制（剩余复生次数重置为配置值，运行时计数清零）。",
+    "重凝期间暂停双方攻击（Boss不攻击、玩家不造成伤害），但区域侵蚀正常累计；玩家仍处于战斗状态。",
+    "复生与重凝不重置已触发的阶段、护盾、阶段触发记录、机制计数（叠层/剑意/印记等）及已消耗复生次数。",
+    "复生期间不产生任何击杀收益（掉落、铜钱、经验、道痕、任务击杀数、图鉴/Boss分类击杀记录均不结算）。",
+    "撤退/死亡/重开战斗时恢复完整本场机制（剩余复生次数重置为配置值，运行时计数清零，不保留上场临时削弱）。",
     "在线与离线使用同一复生状态机语义；离线仍受既有离线时长上限与60侵蚀封顶约束。",
     "与十大始祖复活账本（ancestorsTracker/v12AncestorVictoryEvents）完全隔离，外围复生对象不得写入十祖账本。",
+    "十凶及安澜独立机制不得接入通用有限复生系统。",
     "不采用可自由重置阶段的 reviveResetPhases 方案。"
   ],
+  "recondenseSemantics": {
+    "bothSidesPauseAttacks": true,
+    "erosionContinues": true,
+    "resetsPhases": false,
+    "resetsShields": false,
+    "resetsCounters": false,
+    "resetsRevivalCount": false,
+    "finalKillOnlySettlement": true,
+    "retreatOrRestartResetsEncounter": true
+  },
   "classes": [
     {
       "classId": "revival_class_01_fog_trooper",
@@ -23,6 +34,7 @@
       "effectiveHpMultiplier": 1.25,
       "mapId": "xii_m10_grey_fog_border",
       "mapCode": "XII-10",
+      "productionStatus": "EXISTING_PRODUCTION_MONSTER",
       "productionFacts": {
         "name": "灰雾诡卒",
         "tier": "normal",
@@ -48,6 +60,7 @@
       "effectiveHpMultiplier": 1.8,
       "mapId": "xii_m11_eternal_sacrifice_war_plain",
       "mapCode": "XII-11",
+      "productionStatus": "EXISTING_PRODUCTION_MONSTER",
       "productionFacts": {
         "name": "复生诡异仙王",
         "tier": "elite",
@@ -73,6 +86,7 @@
       "effectiveHpMultiplier": 1.9,
       "mapId": "xii_m12_era_samsara_sea",
       "mapCode": "XII-12",
+      "productionStatus": "EXISTING_PRODUCTION_MONSTER",
       "productionFacts": {
         "name": "万古祭战诡异仙帝",
         "tier": "boss",
@@ -89,7 +103,6 @@
     {
       "classId": "revival_class_04_ancestor_shadow",
       "monsterId": "v12_boss_ancestor_remnant_shadow",
-      "monsterIdStatus": "candidate_pending_gpt",
       "name": "始祖残力道影",
       "mapKey": "13",
       "tier": "boss",
@@ -97,24 +110,201 @@
       "healRatio": 0.35,
       "recondenseSec": 1.5,
       "effectiveHpMultiplier": 1.35,
-      "candidateBaseStats": {
+      "formalBaseStats": {
         "level": 337,
         "hp": 2.1e+26,
         "atk": 7.4e+24,
         "def": 4.4e+24,
         "attackSpeed": 1.25,
-        "hitRate": 0.95,
-        "dodgeRate": 0.12,
-        "ignoreDefRate": 0.3,
-        "critDmgReduction": 0.3,
+        "hitRate": 0.99,
+        "dodgeRate": 0.26,
+        "ignoreDefRate": 0.56,
+        "ignoreDodgeRate": 0.52,
+        "critDmgReduction": 0.58,
         "respawnSec": 2400,
+        "effectiveRespawnSec": 3600,
         "minAuthority": "P2"
       },
-      "notes": "新怪物，仅作为XII-13主线节点13-03“始祖残力道影”战斗与5类复生对象之一；正式ID/三围/掉落/刷新需GPT冻结。",
+      "notes": "XII-13正式新怪物，服务13-03及ch4_04击杀目标；非十大始祖本体，禁掉L2与新增专属材料。",
       "mapId": "xii_m13_huang_solitary_battle_ruins",
       "mapCode": "XII-13",
-      "productionFacts": {
-        "status": "NOT_YET_REGISTERED_CANDIDATE"
+      "productionStatus": "NEW_FORMAL_MONSTER_FOR_IMPL_0",
+      "formalCalibratedStats": {
+        "id": "v12_boss_ancestor_remnant_shadow",
+        "name": "始祖残力道影",
+        "title": "第四篇·荒帝遗址道影（始祖残力凝形）",
+        "tier": "boss",
+        "mapId": "xii_m13_huang_solitary_battle_ruins",
+        "mapCode": "XII-13",
+        "minAuthority": "P2",
+        "level": 337,
+        "hp": 2.1e+26,
+        "atk": 7.4e+24,
+        "def": 4.4e+24,
+        "attackSpeed": 1.25,
+        "hitRate": 0.99,
+        "dodgeRate": 0.26,
+        "ignoreDefRate": 0.56,
+        "ignoreDodgeRate": 0.52,
+        "critDmgReduction": 0.58,
+        "respawnSec": 2400,
+        "effectiveRespawnSec": 3600,
+        "revivalClassId": "revival_class_04_ancestor_shadow",
+        "bossCategory": "xiandi",
+        "v12BossCategory": null,
+        "bossRealmLabel": "高原外围 · 始祖残力道影",
+        "element": "earth",
+        "xpReward": 450000000000000000000,
+        "cultivationReward": 9e+21,
+        "copperReward": [
+          38000000,
+          58000000
+        ],
+        "spiritStoneChance": 1,
+        "drops": [
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "chance": 1,
+            "minQty": 5,
+            "maxQty": 9
+          },
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "chance": 1,
+            "minQty": 2,
+            "maxQty": 4
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "chance": 0.75,
+            "minQty": 1,
+            "maxQty": 1
+          }
+        ],
+        "onDefeatPlotFlags": [],
+        "v12MechanismTag": "外围有限复生 · 始祖残力重凝（第4类：1次复生/35%HP/1.5s重凝）",
+        "description": "荒帝独战遗址中由始祖残余力量凝聚而成的道影，并非十大始祖本体，战败后可依灰雾短暂重凝一次。",
+        "modId": "perfect_zhetian",
+        "isV12PlateauEntity": true,
+        "ancestorIsolation": {
+          "countsAsAncestor": false,
+          "countsForTenAncestorsKill": false,
+          "countsForPermanentOriginShatter": false,
+          "countsForEndgameAuthority": false,
+          "excludeFromAncestorsTracker": true,
+          "note": "不属于十大始祖本体，不计入十祖击杀、永久破源及终局权限。"
+        },
+        "dropConstraints": {
+          "forbidsL2Sample": true,
+          "forbidsNewExclusiveMaterials": true,
+          "doesNotExceedFrozenOneTimeBudget": true
+        },
+        "calibrationBasis": {
+          "sameMapProductionMonsterCount": 0,
+          "sameMapStatus": "生产环境 XII-13（xii_m13_huang_solitary_battle_ruins）当前无任何已注册怪物（0 monsters），故依据同属第四篇外围及毗邻缓冲入口的生产怪物完成校准。",
+          "references": [
+            {
+              "monsterId": "v12_boss_periphery_war_emperor",
+              "mapId": "xii_m12_era_samsara_sea",
+              "role": "第四篇主线前序Boss（P2，Lv330，有效刷新3600s）",
+              "stats": {
+                "level": 330,
+                "hp": 1.4e+26,
+                "atk": 3.4e+24,
+                "def": 1.9e+24,
+                "attackSpeed": 1.25,
+                "hitRate": 0.99,
+                "dodgeRate": 0.25,
+                "ignoreDefRate": 0.55,
+                "ignoreDodgeRate": 0.5,
+                "critDmgReduction": 0.58,
+                "respawnSec": 2400,
+                "effectiveRespawnSec": 3600,
+                "xpReward": 350000000000000000000,
+                "cultivationReward": 7e+21,
+                "copperReward": [
+                  32000000,
+                  50000000
+                ]
+              }
+            },
+            {
+              "monsterId": "v12_boss_netherworld_sovereign",
+              "mapId": "xii_h04_samsara_source_chamber",
+              "role": "同体量仙帝级独立Boss（Lv332，HP 2.4e26 / ATK 6.5e24，有效刷新3600s）",
+              "stats": {
+                "level": 332,
+                "hp": 2.4e+26,
+                "atk": 6.5e+24,
+                "def": 3.8e+24,
+                "attackSpeed": 1.28,
+                "hitRate": 0.99,
+                "dodgeRate": 0.26,
+                "ignoreDefRate": 0.56,
+                "ignoreDodgeRate": 0.52,
+                "critDmgReduction": 0.58,
+                "respawnSec": 2400,
+                "effectiveRespawnSec": 3600,
+                "xpReward": 500000000000000000000,
+                "cultivationReward": 1e+22,
+                "copperReward": [
+                  40000000,
+                  60000000
+                ]
+              }
+            },
+            {
+              "monsterId": "v12_boss_fiend_nine_nether",
+              "mapId": "xii_m14_ominous_infection_plain",
+              "role": "第五篇缓冲入口首凶（P3，Lv335，有效刷新3600s）",
+              "stats": {
+                "level": 335,
+                "hp": 3e+26,
+                "atk": 6.2e+24,
+                "def": 3.5e+24,
+                "attackSpeed": 1.32,
+                "hitRate": 0.99,
+                "dodgeRate": 0.28,
+                "ignoreDefRate": 0.57,
+                "ignoreDodgeRate": 0.54,
+                "critDmgReduction": 0.59,
+                "respawnSec": 2400,
+                "effectiveRespawnSec": 3600,
+                "xpReward": 800000000000000000000,
+                "cultivationReward": 1.5e+22,
+                "copperReward": [
+                  45000000,
+                  70000000
+                ]
+              }
+            },
+            {
+              "monsterId": "v12_boss_soul_river_emperor",
+              "mapId": "xii_m03_counterflow_abyss",
+              "role": "普通掉落参照（L1碎片 2-4 + 清源稳神丹）",
+              "drops": [
+                {
+                  "itemId": "mat_v12_primordial_l1_fragment",
+                  "chance": 1,
+                  "minQty": 2,
+                  "maxQty": 4
+                },
+                {
+                  "itemId": "pill_v12_clear_origin_elixir",
+                  "chance": 0.75,
+                  "minQty": 1,
+                  "maxQty": 2
+                }
+              ]
+            }
+          ],
+          "rationale": [
+            "核心三维/等级/攻速/刷新按GPT裁决固定为 Lv337、HP 2.1e26、ATK 7.4e24、DEF 4.4e24、攻速 1.25；raw respawnSec=2400 经 combatSystem.getEffectiveRespawnSec(tier=boss, base*1.5) 严格得出有效刷新 3600 秒。",
+            "隐藏战斗率按生产 XII-12 战帝与 XII-14 九幽獓线性内插并对齐同体量镇魂帝：hitRate=0.99（XII-10~16全员0.99）、dodgeRate=0.26（0.25~0.28）、ignoreDefRate=0.56（0.55~0.57）、ignoreDodgeRate=0.52（0.50~0.54）、critDmgReduction=0.58（0.58~0.59），修正原初稿过低的 0.95/0.12/0.30/0.30 参数。",
+            "普通战斗经验与铜钱介于 XII-12 战帝（3.5e20 / 32M-50M）与 XII-H04/XII-14（5e20-8e20 / 40M-70M）之间：xpReward=4.5e20、cultivationReward=9.0e21、copperReward=[38M, 58M]、spiritStoneChance=1.0；属首领击杀日常掉落，不计入也不突破 236,000,000 一次性探索/任务/机关/成就预算。",
+            "常规掉落仅使用既有外围注册材料与普通净蚀丹药：mat_v12_grey_fog_wood（100% 5-9，略高于战帝4-8）、mat_v12_primordial_l1_fragment（100% 2-4，同魂河/镇魂帝、受3600s冷却约束约3/h，不影响采集108+/h循环）、pill_v12_clear_origin_elixir（75% 1）；严禁掉落 L2 样本与新增专属材料。"
+          ]
+        }
       }
     },
     {
@@ -129,6 +319,7 @@
       "effectiveHpMultiplier": 1.3,
       "mapId": "xii_m14_ominous_infection_plain",
       "mapCode": "XII-14",
+      "productionStatus": "EXISTING_PRODUCTION_MONSTER",
       "productionFacts": {
         "name": "侵染凶兽",
         "tier": "normal",
@@ -143,6 +334,183 @@
       }
     }
   ],
+  "newRegisteredMonster": {
+    "id": "v12_boss_ancestor_remnant_shadow",
+    "name": "始祖残力道影",
+    "title": "第四篇·荒帝遗址道影（始祖残力凝形）",
+    "tier": "boss",
+    "mapId": "xii_m13_huang_solitary_battle_ruins",
+    "mapCode": "XII-13",
+    "minAuthority": "P2",
+    "level": 337,
+    "hp": 2.1e+26,
+    "atk": 7.4e+24,
+    "def": 4.4e+24,
+    "attackSpeed": 1.25,
+    "hitRate": 0.99,
+    "dodgeRate": 0.26,
+    "ignoreDefRate": 0.56,
+    "ignoreDodgeRate": 0.52,
+    "critDmgReduction": 0.58,
+    "respawnSec": 2400,
+    "effectiveRespawnSec": 3600,
+    "revivalClassId": "revival_class_04_ancestor_shadow",
+    "bossCategory": "xiandi",
+    "v12BossCategory": null,
+    "bossRealmLabel": "高原外围 · 始祖残力道影",
+    "element": "earth",
+    "xpReward": 450000000000000000000,
+    "cultivationReward": 9e+21,
+    "copperReward": [
+      38000000,
+      58000000
+    ],
+    "spiritStoneChance": 1,
+    "drops": [
+      {
+        "itemId": "mat_v12_grey_fog_wood",
+        "chance": 1,
+        "minQty": 5,
+        "maxQty": 9
+      },
+      {
+        "itemId": "mat_v12_primordial_l1_fragment",
+        "chance": 1,
+        "minQty": 2,
+        "maxQty": 4
+      },
+      {
+        "itemId": "pill_v12_clear_origin_elixir",
+        "chance": 0.75,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ],
+    "onDefeatPlotFlags": [],
+    "v12MechanismTag": "外围有限复生 · 始祖残力重凝（第4类：1次复生/35%HP/1.5s重凝）",
+    "description": "荒帝独战遗址中由始祖残余力量凝聚而成的道影，并非十大始祖本体，战败后可依灰雾短暂重凝一次。",
+    "modId": "perfect_zhetian",
+    "isV12PlateauEntity": true,
+    "ancestorIsolation": {
+      "countsAsAncestor": false,
+      "countsForTenAncestorsKill": false,
+      "countsForPermanentOriginShatter": false,
+      "countsForEndgameAuthority": false,
+      "excludeFromAncestorsTracker": true,
+      "note": "不属于十大始祖本体，不计入十祖击杀、永久破源及终局权限。"
+    },
+    "dropConstraints": {
+      "forbidsL2Sample": true,
+      "forbidsNewExclusiveMaterials": true,
+      "doesNotExceedFrozenOneTimeBudget": true
+    },
+    "calibrationBasis": {
+      "sameMapProductionMonsterCount": 0,
+      "sameMapStatus": "生产环境 XII-13（xii_m13_huang_solitary_battle_ruins）当前无任何已注册怪物（0 monsters），故依据同属第四篇外围及毗邻缓冲入口的生产怪物完成校准。",
+      "references": [
+        {
+          "monsterId": "v12_boss_periphery_war_emperor",
+          "mapId": "xii_m12_era_samsara_sea",
+          "role": "第四篇主线前序Boss（P2，Lv330，有效刷新3600s）",
+          "stats": {
+            "level": 330,
+            "hp": 1.4e+26,
+            "atk": 3.4e+24,
+            "def": 1.9e+24,
+            "attackSpeed": 1.25,
+            "hitRate": 0.99,
+            "dodgeRate": 0.25,
+            "ignoreDefRate": 0.55,
+            "ignoreDodgeRate": 0.5,
+            "critDmgReduction": 0.58,
+            "respawnSec": 2400,
+            "effectiveRespawnSec": 3600,
+            "xpReward": 350000000000000000000,
+            "cultivationReward": 7e+21,
+            "copperReward": [
+              32000000,
+              50000000
+            ]
+          }
+        },
+        {
+          "monsterId": "v12_boss_netherworld_sovereign",
+          "mapId": "xii_h04_samsara_source_chamber",
+          "role": "同体量仙帝级独立Boss（Lv332，HP 2.4e26 / ATK 6.5e24，有效刷新3600s）",
+          "stats": {
+            "level": 332,
+            "hp": 2.4e+26,
+            "atk": 6.5e+24,
+            "def": 3.8e+24,
+            "attackSpeed": 1.28,
+            "hitRate": 0.99,
+            "dodgeRate": 0.26,
+            "ignoreDefRate": 0.56,
+            "ignoreDodgeRate": 0.52,
+            "critDmgReduction": 0.58,
+            "respawnSec": 2400,
+            "effectiveRespawnSec": 3600,
+            "xpReward": 500000000000000000000,
+            "cultivationReward": 1e+22,
+            "copperReward": [
+              40000000,
+              60000000
+            ]
+          }
+        },
+        {
+          "monsterId": "v12_boss_fiend_nine_nether",
+          "mapId": "xii_m14_ominous_infection_plain",
+          "role": "第五篇缓冲入口首凶（P3，Lv335，有效刷新3600s）",
+          "stats": {
+            "level": 335,
+            "hp": 3e+26,
+            "atk": 6.2e+24,
+            "def": 3.5e+24,
+            "attackSpeed": 1.32,
+            "hitRate": 0.99,
+            "dodgeRate": 0.28,
+            "ignoreDefRate": 0.57,
+            "ignoreDodgeRate": 0.54,
+            "critDmgReduction": 0.59,
+            "respawnSec": 2400,
+            "effectiveRespawnSec": 3600,
+            "xpReward": 800000000000000000000,
+            "cultivationReward": 1.5e+22,
+            "copperReward": [
+              45000000,
+              70000000
+            ]
+          }
+        },
+        {
+          "monsterId": "v12_boss_soul_river_emperor",
+          "mapId": "xii_m03_counterflow_abyss",
+          "role": "普通掉落参照（L1碎片 2-4 + 清源稳神丹）",
+          "drops": [
+            {
+              "itemId": "mat_v12_primordial_l1_fragment",
+              "chance": 1,
+              "minQty": 2,
+              "maxQty": 4
+            },
+            {
+              "itemId": "pill_v12_clear_origin_elixir",
+              "chance": 0.75,
+              "minQty": 1,
+              "maxQty": 2
+            }
+          ]
+        }
+      ],
+      "rationale": [
+        "核心三维/等级/攻速/刷新按GPT裁决固定为 Lv337、HP 2.1e26、ATK 7.4e24、DEF 4.4e24、攻速 1.25；raw respawnSec=2400 经 combatSystem.getEffectiveRespawnSec(tier=boss, base*1.5) 严格得出有效刷新 3600 秒。",
+        "隐藏战斗率按生产 XII-12 战帝与 XII-14 九幽獓线性内插并对齐同体量镇魂帝：hitRate=0.99（XII-10~16全员0.99）、dodgeRate=0.26（0.25~0.28）、ignoreDefRate=0.56（0.55~0.57）、ignoreDodgeRate=0.52（0.50~0.54）、critDmgReduction=0.58（0.58~0.59），修正原初稿过低的 0.95/0.12/0.30/0.30 参数。",
+        "普通战斗经验与铜钱介于 XII-12 战帝（3.5e20 / 32M-50M）与 XII-H04/XII-14（5e20-8e20 / 40M-70M）之间：xpReward=4.5e20、cultivationReward=9.0e21、copperReward=[38M, 58M]、spiritStoneChance=1.0；属首领击杀日常掉落，不计入也不突破 236,000,000 一次性探索/任务/机关/成就预算。",
+        "常规掉落仅使用既有外围注册材料与普通净蚀丹药：mat_v12_grey_fog_wood（100% 5-9，略高于战帝4-8）、mat_v12_primordial_l1_fragment（100% 2-4，同魂河/镇魂帝、受3600s冷却约束约3/h，不影响采集108+/h循环）、pill_v12_clear_origin_elixir（75% 1）；严禁掉落 L2 样本与新增专属材料。"
+      ]
+    }
+  },
   "excludedMonsterIds": {
     "tenFiends": "all 10 ten-fiends (v12_boss_fiend_*)",
     "anlan": [
@@ -150,7 +518,7 @@
       "v12_boss_anlan_jidao",
       "v12_boss_anlan_altar_protector"
     ],
-    "reason": "十凶、安澜与XII-22护法安澜不纳入外围有限复生系统；天凤涅槃属于自身阶段机制（不与公共复生次数叠加）。"
+    "reason": "十凶、安澜与XII-22护法安澜不得接入通用有限复生系统；天凤涅槃属于自身阶段机制（不计入通用复生）。"
   },
   "prepTiers": [
     {
@@ -190,29 +558,23 @@
     }
   ],
   "prepRule": {
-    "selection": "取玩家已获得准备度中的最高档位（R0..R4 累计档位，不叠加多次扣减）",
+    "selection": "R0–R4使用最高已解锁档，不逐档叠乘",
     "minRevivals": 0,
     "healMultCap": {
       "min": 0.5,
       "max": 1
     },
     "allowedSources": "仅按已解锁的准备旗标生效，不提前使用后续地图准备旗标",
-    "applyTo": "所有5类外围复生对象（首版候选，见 pending-gpt-decisions）"
+    "applyTo": "适用于全部5类有限复生对象（revival_class_01 ~ revival_class_05）"
   },
-  "candidateRuntime": {
-    "storage": "combat runtime field (e.g. state.combat.revivalState = { monsterId, revivesLeft, revivesUsed, recondenseRemainingSec })；每次开始战斗/撤退重开时按配置初始化",
+  "formalRuntime": {
+    "storage": "combat runtime field (state.combat.revivalState = { monsterId, revivesLeft, revivesUsed, recondenseRemainingSec })；每次开始战斗/撤退重开时按配置初始化",
     "lethalHook": "applyLethalRevival(state, monster, runtime, damageEvent) -> { revived: boolean, nextHp, pausedSec }",
     "singleHitRule": "一次伤害事件至多消耗1次复生；溢出伤害丢弃，不连锁触发下一次复生",
-    "rewardGate": "仅当 revivesLeft === 0 且生命归零时进入既有击杀结算（掉落/铜钱/经验/任务/成就/唯一奖励）",
+    "rewardGate": "仅当 revivesLeft === 0 且生命归零时进入既有击杀结算（掉落/铜钱/经验/任务/击杀记录）",
     "offline": "simulateOfflineMultiPhaseBossEncounter / 离线普通战斗结算共用同一 lethalHook 与单次伤害规则",
     "persistedFields": "无（战斗结束时清空；不写入存档结构；六槽位天然隔离）"
   },
-  "pendingFields": [
-    "revivesDelta 应用对象（是否对精英/Boss统一-1）",
-    "R 档位是否按地图/敌人分级生效",
-    "重凝期间玩家是否仍可被DOT/环境伤害影响",
-    "重凝期间Boss减益/状态计时是否暂停"
-  ],
   "prepSourceFlags": {
     "revival_r1": "flag_v12_c03_revival_prep_r1",
     "revival_r2": "flag_v12_c03_revival_prep_r2",
@@ -226,7 +588,7 @@
       "v12_boss_periphery_war_emperor",
       "v12_mob_corrupted_fiend_beast"
     ],
-    "candidateOnlyMonsterIds": [
+    "formalNewMonsterIds": [
       "v12_boss_ancestor_remnant_shadow"
     ],
     "mustNotApplyTo": [
@@ -238,6 +600,7 @@
       "v12_boss_tomb_coffin_emperor",
       "v12_boss_four_poles_emperor"
     ],
-    "tenAncestorsLedgerIsolation": "revival runtime never touches state.volume12.ancestorsTracker / v12AncestorVictoryEvents / suppressedCount / revivalObservedCount"
+    "tenAncestorsLedgerIsolation": "revival runtime never touches state.volume12.ancestorsTracker / v12AncestorVictoryEvents / suppressedCount / revivalObservedCount",
+    "remnantShadowIsolation": "v12_boss_ancestor_remnant_shadow 不属于十大始祖本体，不计入十祖击杀、永久破源及终局权限"
   }
 }
