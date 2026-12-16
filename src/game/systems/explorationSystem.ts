@@ -80,6 +80,7 @@ import {
   getV12C03RuntimeNodeDef,
   getV12C03RuntimePuzzleDef,
   isV12C03NodeActivatedInImplA,
+  isV12C03StageActivatedInBuild,
   tryTriggerV12C03RewardSettlement,
 } from './volume12Content03System';
 import { recordRegionalClear } from './virtualGodRealmSystem';
@@ -506,7 +507,10 @@ export function isNodePrereqMet(
 ): { ok: boolean; missingReasons: string[] } {
   const exp = ensureExplorationState(state);
   const missingReasons: string[] = [];
-  if (VOLUME12_C03_DELAYED_L2_CONTINUOUS_NODE_IDS.has(node.id)) {
+  if (
+    !isV12C03StageActivatedInBuild('IMPL-C') &&
+    VOLUME12_C03_DELAYED_L2_CONTINUOUS_NODE_IDS.has(node.id)
+  ) {
     missingReasons.push('该原初 L2 持续产出节点将于 IMPL-C 阶段统一开放，当前保持未激活。');
   }
   if (node.requiredQuestStarted && !state.quests[node.requiredQuestStarted]) {
@@ -912,7 +916,10 @@ function finalizeNodeCompletion(
     now?: number;
   }
 ): { ok: boolean; message: string } {
-  if (VOLUME12_C03_DELAYED_L2_CONTINUOUS_NODE_IDS.has(node.id)) {
+  if (
+    !isV12C03StageActivatedInBuild('IMPL-C') &&
+    VOLUME12_C03_DELAYED_L2_CONTINUOUS_NODE_IDS.has(node.id)
+  ) {
     return { ok: false, message: '该持续产出节点将于 IMPL-C 阶段开放，当前保持未激活。' };
   }
   const exp = ensureExplorationState(state);
@@ -945,6 +952,7 @@ function finalizeNodeCompletion(
 
   const c03Node = getV12C03NodeConfig(node.id);
   const isC03NewNode = Boolean(c03Node && !c03Node.legacy);
+  const implCActive = isV12C03StageActivatedInBuild('IMPL-C');
   const alreadySettledC03 =
     isC03NewNode && Boolean(state.volume12?.c03SettledSources?.[node.id]?.normalSettled);
   const rewardParts = alreadySettledC03
@@ -959,6 +967,7 @@ function finalizeNodeCompletion(
     const c03Res = tryTriggerV12C03RewardSettlement(state, node.id, {
       commit: true,
       payRewards: false,
+      markL2Settled: implCActive && !alreadySettledC03,
       now: options?.now ?? Date.now(),
     });
     if (c03Res.pendingL2Qty && c03Res.pendingL2Qty > 0) {
@@ -1366,13 +1375,15 @@ const repeatItems = new Set([
   'mat_v12_burial_iron',
   'mat_v12_star_vein_gold',
   'mat_v12_primordial_l1_fragment',
+  'mat_v12_primordial_l2_sample',
   'mat_v12_grey_fog_wood',
   'herb_v12_soul_calming_grass',
   'mat_v12_fiend_bone_shard',
 ]);
 
 function settleTimedRepeat(state: GameState, node: ExplorationNodeDefinition, completedAt: number) {
-  if (VOLUME12_C03_DELAYED_L2_CONTINUOUS_NODE_IDS.has(node.id)) return false;
+  const implCActive = isV12C03StageActivatedInBuild('IMPL-C');
+  if (!implCActive && VOLUME12_C03_DELAYED_L2_CONTINUOUS_NODE_IDS.has(node.id)) return false;
   const exp = ensureExplorationState(state);
   const cd = exp.repeatableCooldowns!;
   const first = !exp.completedNodes.includes(node.id);
@@ -1383,6 +1394,7 @@ function settleTimedRepeat(state: GameState, node: ExplorationNodeDefinition, co
     codex: { ...state.codex, items: [...state.codex.items] } };
   for (const item of rewards.items ?? []) {
     if (!repeatItems.has(item.itemId)) return false;
+    if (item.itemId === 'mat_v12_primordial_l2_sample' && !implCActive) return false;
     if ('chance' in item && item.chance !== undefined && Math.random() >= item.chance) continue;
     const n = item.count;
     const qty = Array.isArray(n) ? n[0] + Math.floor(Math.random() * (n[1] - n[0] + 1)) : n;
@@ -1407,10 +1419,12 @@ function settleTimedRepeat(state: GameState, node: ExplorationNodeDefinition, co
     }
     if (!v12.c03RepeatCooldowns) v12.c03RepeatCooldowns = {};
     v12.c03RepeatCooldowns[node.id] = cd[node.id];
+    v12.primordialResearch.l2HighDensitySamples = getItemCount(state, 'mat_v12_primordial_l2_sample');
     if (first) {
       tryTriggerV12C03RewardSettlement(state, node.id, {
         commit: true,
         payRewards: false,
+        markL2Settled: implCActive,
         now: completedAt,
       });
     }
@@ -1543,7 +1557,10 @@ export function tickExplorationTimers(
 
   for (const [nodeId, entry] of Object.entries(timers)) {
     const node = resolveExplorationNode(nodeId);
-    if (VOLUME12_C03_DELAYED_L2_CONTINUOUS_NODE_IDS.has(nodeId)) {
+    if (
+      !isV12C03StageActivatedInBuild('IMPL-C') &&
+      VOLUME12_C03_DELAYED_L2_CONTINUOUS_NODE_IDS.has(nodeId)
+    ) {
       delete timers[nodeId];
       if (state.activity.type === 'exploration' && state.activity.nodeId === nodeId) {
         state.activity = { type: 'idle' };
@@ -1836,7 +1853,10 @@ export function investigateExplorationNode(
   }
   const node = resolveExplorationNode(nodeId);
   if (!node) return { ok: false, message: '未找到该探索节点。' };
-  if (VOLUME12_C03_DELAYED_L2_CONTINUOUS_NODE_IDS.has(nodeId)) {
+  if (
+    !isV12C03StageActivatedInBuild('IMPL-C') &&
+    VOLUME12_C03_DELAYED_L2_CONTINUOUS_NODE_IDS.has(nodeId)
+  ) {
     return {
       ok: false,
       message: '该原初 L2 持续产出节点将于 IMPL-C 阶段统一开放，当前保持未激活。',

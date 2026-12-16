@@ -6735,33 +6735,15 @@ export function settleV12CorruptionExposure(
 
 export function purifyV12CorruptionSafely(
   state: GameState,
-  amount = 40,
-  now?: number
+  _amount = 40,
+  _now?: number
 ): { ok: boolean; value: number; message: string } {
-  const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
-  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '护道清气净蚀');
-  if (!writeGate.allowed) {
-    return {
-      ok: false,
-      value: sanitizeV12CorruptionValue(state.volume12?.v12Corruption),
-      message: writeGate.reason ?? '当前存档处于全局只读终局态。',
-    };
-  }
-  if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12) {
-    return { ok: false, value: 0, message: '第十二卷尚未开启。' };
-  }
-  const cur = sanitizeV12CorruptionValue(state.volume12.v12Corruption);
-  if (typeof amount !== 'number' || !Number.isFinite(amount) || amount < 0) {
-    return {
-      ok: false,
-      value: cur,
-      message: '净蚀数值非法，须为非负有限数值。',
-    };
-  }
-  state.volume12.v12Corruption = Math.max(0, Number((cur - amount).toFixed(2)));
-  const msg = `调息运转护道清气，第十二卷不祥侵蚀值已稳步回落至 ${state.volume12.v12Corruption.toFixed(1)}。`;
-  state.volume12.lastActionNote = msg;
-  return { ok: true, value: state.volume12.v12Corruption, message: msg };
+  const cur = sanitizeV12CorruptionValue(state?.volume12?.v12Corruption);
+  return {
+    ok: false,
+    value: cur,
+    message: '旧免费无限净蚀入口已在 IMPL-C 正式废止，请使用静心调息（每次降低15点侵蚀，冷却600秒）。',
+  };
 }
 
 export function useV12PurificationPill(

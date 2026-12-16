@@ -393,42 +393,42 @@ describe('Stage XII-CONTENT-03-IMPL-0 · T01-T20 Verification Suite', () => {
     const bossCheck = checkBossAvailability(state, VOLUME12_MONSTERS.v12_boss_ancestor_remnant_shadow, now);
     assert.equal(bossCheck.available, true);
 
-    // 2. IMPL-A & IMPL-B active in build while IMPL-C (including delayed L2 continuous nodes & calmBreath) remain dormant
+    // 2. IMPL-0, IMPL-A, IMPL-B & IMPL-C are now active in build; missing prereqs & invalid sources remain rejected
     assert.equal(isV12C03StageActivatedInBuild('IMPL-0'), true);
     assert.equal(isV12C03StageActivatedInBuild('IMPL-A'), true);
     assert.equal(isV12C03StageActivatedInBuild('IMPL-B'), true);
-    assert.equal(isV12C03StageActivatedInBuild('IMPL-C'), false);
+    assert.equal(isV12C03StageActivatedInBuild('IMPL-C'), true);
 
     assert.equal(getV12C03AssetActivationStatus('node', 'node_v12_m10_nameless_warden_camp')?.activatedInCurrentBuild, true);
-    assert.equal(getV12C03AssetActivationStatus('node', 'node_v12_m14_l2_continuous_harvest')?.activatedInCurrentBuild, false);
+    assert.equal(getV12C03AssetActivationStatus('node', 'node_v12_m14_isolation_sampling_station')?.activatedInCurrentBuild, true);
     assert.equal(getV12C03AssetActivationStatus('node', 'node_v12_m10_grey_fog_observation')?.activatedInCurrentBuild, true);
 
-    // Delayed L2 continuous node cannot be started in IMPL-A (waits IMPL-C)
-    const delayedExploreRes = startTimedExploration(state, 'node_v12_m14_l2_continuous_harvest', now);
-    assert.equal(delayedExploreRes.ok, false);
+    // Continuous L2 node without P05/14-02 prerequisites cannot be started prematurely
+    const unreadyExploreRes = startTimedExploration(state, 'node_v12_m14_isolation_sampling_station', now);
+    assert.equal(unreadyExploreRes.ok, false);
 
     // Non-authorized quest (missing requiredNodes prereq) cannot be accepted prematurely
     const questAccepted = acceptQuest(state, 'q_v12_side_m10_unreturned_warden');
     assert.equal(questAccepted, false);
 
-    // 3. E3 reward settlement guard refuses IMPL-C delayed sources
+    // 3. E3 reward settlement guard refuses nonexistent/unqualified sources
     const settleRes = tryTriggerV12C03RewardSettlement(state, 'node_v12_m14_l2_continuous_harvest');
     assert.equal(settleRes.ok, false);
 
-    // 4. E5 calm breath stays disabled (ready to replace only in IMPL-C)
+    // 4. E5 calm breath is active in IMPL-C, and refuses execution when corruption === 0
     const calmStatus = getV12C03CalmBreathStatus(state, now);
-    assert.equal(calmStatus.activatedInCurrentBuild, false);
+    assert.equal(calmStatus.activatedInCurrentBuild, true);
     assert.equal(calmStatus.eligibleToExecute, false);
 
-    // 5. Two C03 titles registered with zero stats, ungranted, and hidden from active UI library until IMPL-C
+    // 5. Two C03 commemorative titles registered with zero stats, ungranted until collection achievements complete, and visible in UI library (36 + 2 = 38)
     assert.deepEqual(TITLE_CATALOG[V12_C03_ETERNAL_WITNESS_TITLE_NAME]?.equippedBonuses, {});
     assert.deepEqual(TITLE_CATALOG[V12_C03_SEVERING_SEEKER_TITLE_NAME]?.equippedBonuses, {});
     assert.equal(state.combatBuild.unlockedTitles.includes(V12_C03_ETERNAL_WITNESS_TITLE_NAME), false);
     assert.equal(state.combatBuild.unlockedTitles.includes(V12_C03_SEVERING_SEEKER_TITLE_NAME), false);
     const libEntries = getTitleLibraryEntries(state);
-    assert.equal(libEntries.length, 36);
-    assert.equal(libEntries.some((e) => e.def.name === V12_C03_ETERNAL_WITNESS_TITLE_NAME), false);
-    assert.equal(libEntries.some((e) => e.def.name === V12_C03_SEVERING_SEEKER_TITLE_NAME), false);
+    assert.equal(libEntries.length, 38);
+    assert.equal(libEntries.some((e) => e.def.name === V12_C03_ETERNAL_WITNESS_TITLE_NAME), true);
+    assert.equal(libEntries.some((e) => e.def.name === V12_C03_SEVERING_SEEKER_TITLE_NAME), true);
   });
 
   it('T07 · Schema 9 old save missing C03 fields safely normalizes on load/parse', () => {

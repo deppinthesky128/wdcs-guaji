@@ -3,12 +3,17 @@ import {
   checkV12OperationAuthority,
   ensureVolume12State,
   getDeterministicStateNow,
+  isV12OfflineSettlementInProgress,
+  sanitizeV12CorruptionValue,
 } from './volume12System';
-import { addItemToInventory } from './inventorySystem';
+import { VOLUME12_MAPS } from '../data/volume12WorldData';
+import { addItemToInventory, getItemCount } from './inventorySystem';
 import { isModEnabled, VOLUME12_C03_RUNTIME_SIDE_QUESTS } from './modSystem';
 import { grantPlotFlag } from './plotProgressSystem';
+import { TITLE_CATALOG } from '../data/titlesData';
 import {
   VOLUME12_C03_ACHIEVEMENT_MAP,
+  VOLUME12_C03_ACHIEVEMENTS,
   VOLUME12_C03_ANLAN_MAP,
   VOLUME12_C03_CALM_BREATH_CONFIG,
   VOLUME12_C03_CHAPTER_META,
@@ -21,6 +26,7 @@ import {
   VOLUME12_C03_PUZZLE_MAP,
   VOLUME12_C03_PUZZLES,
   VOLUME12_C03_RELIC_MAP,
+  VOLUME12_C03_RELICS,
   VOLUME12_C03_REPEAT_NODE_MAP,
   VOLUME12_C03_REPEAT_NODES,
   VOLUME12_C03_REVIVAL_CLASS_MAP,
@@ -33,6 +39,7 @@ import {
   VOLUME12_C03_TEN_FIEND_MAP,
   VOLUME12_C03_TEN_FIENDS_COMMON_RULES,
   VOLUME12_C03_TITLE_MAP,
+  VOLUME12_C03_TITLES,
   Volume12C03AchievementConfig,
   Volume12C03AnlanMechanismConfig,
   Volume12C03ChapterMeta,
@@ -52,6 +59,7 @@ import {
 import type {
   ExplorationNodeDefinition,
   GameState,
+  InventoryItem,
   PuzzleDefinition,
   QuestDefinition,
   Volume12C03ActivationStage,
@@ -61,11 +69,15 @@ import type {
 } from '../types';
 
 export {
+  VOLUME12_C03_ACHIEVEMENTS,
   VOLUME12_C03_CHAPTER_META,
   VOLUME12_C03_MAIN_QUEST_MAP,
   VOLUME12_C03_NODE_MAP,
   VOLUME12_C03_PUZZLE_MAP,
+  VOLUME12_C03_RELICS,
+  VOLUME12_C03_REPEAT_NODE_MAP,
   VOLUME12_C03_SIDE_QUEST_MAP,
+  VOLUME12_C03_TITLES,
 };
 
 export type Volume12C03AssetKind =
@@ -89,29 +101,36 @@ const CURRENT_ACTIVE_STAGES: ReadonlySet<Volume12C03ActivationStage> = new Set([
   'IMPL-0',
   'IMPL-A',
   'IMPL-B',
+  'IMPL-C',
 ]);
 
 /**
- * Three continuous L2 resource repeat nodes explicitly kept dormant until IMPL-C
- * completes continuous L2 settlement & economy loop (Section VIII / A22).
+ * Three continuous L2 resource repeat nodes (activated in IMPL-C with strict
+ * prerequisite, duration, cooldown and anti-exploit guards).
  */
-export const VOLUME12_C03_DELAYED_L2_CONTINUOUS_NODE_IDS: ReadonlySet<string> = new Set([
+export const VOLUME12_C03_L2_CONTINUOUS_NODE_IDS: ReadonlySet<string> = new Set([
   'node_v12_m14_isolation_sampling_station',
   'node_v12_m15_ten_fiends_dao_residue',
   'node_v12_m16_jidao_severing_primordial_source',
 ]);
 
+export const VOLUME12_C03_DELAYED_L2_CONTINUOUS_NODE_IDS = VOLUME12_C03_L2_CONTINUOUS_NODE_IDS;
+
 export function isV12C03StageActivatedInBuild(stage: Volume12C03ActivationStage): boolean {
   return CURRENT_ACTIVE_STAGES.has(stage);
 }
 
-export function isV12C03NodeActivatedInImplA(nodeId: string): boolean {
+export function isV12C03NodeActivatedInCurrentBuild(nodeId: string): boolean {
   const cfg = getV12C03NodeConfig(nodeId);
   if (!cfg) return false;
-  if (VOLUME12_C03_DELAYED_L2_CONTINUOUS_NODE_IDS.has(nodeId)) {
+  if (!isV12C03StageActivatedInBuild('IMPL-C') && VOLUME12_C03_L2_CONTINUOUS_NODE_IDS.has(nodeId)) {
     return false;
   }
-  return true;
+  return isV12C03StageActivatedInBuild(cfg.activationStage);
+}
+
+export function isV12C03NodeActivatedInImplA(nodeId: string): boolean {
+  return isV12C03NodeActivatedInCurrentBuild(nodeId);
 }
 
 const CHAPTER_META_BY_MAP_ID: Readonly<Record<string, Volume12C03ChapterMeta>> =
@@ -221,81 +240,67 @@ export function getV12C03AssetActivationStatus(
   activatedInCurrentBuild: boolean;
 } {
   let stage: Volume12C03ActivationStage | null = null;
-  let forceActivatedInImplA: boolean | null = null;
+  let explicitActiveOverride: boolean | null = null;
   switch (kind) {
     case 'node': {
       const n = getV12C03NodeConfig(id);
       stage = n?.activationStage ?? null;
       if (n) {
-        forceActivatedInImplA = isV12C03NodeActivatedInImplA(id);
+        explicitActiveOverride = isV12C03NodeActivatedInCurrentBuild(id);
       }
       break;
     }
     case 'main_quest':
       stage = getV12C03MainQuestConfig(id)?.activationStage ?? null;
-      if (stage) forceActivatedInImplA = true;
       break;
     case 'side_quest':
       stage = getV12C03SideQuestConfig(id)?.activationStage ?? null;
-      if (stage) forceActivatedInImplA = true;
       break;
     case 'puzzle':
       stage = getV12C03PuzzleConfig(id)?.activationStage ?? null;
-      if (stage) forceActivatedInImplA = true;
       break;
     case 'hidden_event':
       stage = getV12C03HiddenEventConfig(id)?.activationStage ?? null;
-      if (stage) forceActivatedInImplA = true;
       break;
     case 'repeat_node': {
       const r = getV12C03RepeatNodeConfig(id);
       stage = r?.activationStage ?? null;
-      if (r) {
-        forceActivatedInImplA = !VOLUME12_C03_DELAYED_L2_CONTINUOUS_NODE_IDS.has(id);
+      if (r && !isV12C03StageActivatedInBuild('IMPL-C') && VOLUME12_C03_L2_CONTINUOUS_NODE_IDS.has(id)) {
+        explicitActiveOverride = false;
       }
       break;
     }
     case 'relic':
       stage = getV12C03RelicConfig(id)?.activationStage ?? null;
-      if (stage) forceActivatedInImplA = false;
       break;
     case 'achievement':
       stage = getV12C03AchievementConfig(id)?.activationStage ?? null;
-      if (stage) forceActivatedInImplA = false;
       break;
     case 'title':
       stage = getV12C03TitleConfig(id)?.activationStage ?? null;
-      if (stage) forceActivatedInImplA = false;
       break;
     case 'reward_source': {
       const row = getV12C03RewardSourceConfig(id);
       stage = row?.activationStage ?? null;
-      if (row) {
-        forceActivatedInImplA =
-          !VOLUME12_C03_DELAYED_L2_CONTINUOUS_NODE_IDS.has(id) &&
-          row.category !== 'collection_achievement' &&
-          row.category !== 'title';
+      if (row && isV12C03StageActivatedInBuild('IMPL-C')) {
+        explicitActiveOverride = true;
       }
       break;
     }
     case 'revival':
       stage = getV12C03RevivalConfig(id)?.activationStage ?? null;
-      if (stage) forceActivatedInImplA = false;
       break;
     case 'ten_fiend':
       stage = getV12C03TenFiendConfig(id)?.activationStage ?? null;
-      if (stage) forceActivatedInImplA = false;
       break;
     case 'anlan':
       stage = getV12C03AnlanConfig(id)?.activationStage ?? null;
-      if (stage) forceActivatedInImplA = false;
       break;
     case 'calm_breath':
       stage =
         id === VOLUME12_C03_CALM_BREATH_CONFIG.actionId
           ? VOLUME12_C03_CALM_BREATH_CONFIG.activationStage
           : null;
-      if (stage) forceActivatedInImplA = false;
       break;
   }
   if (!stage) {
@@ -305,7 +310,7 @@ export function getV12C03AssetActivationStatus(
     registered: true,
     activationStage: stage,
     activatedInCurrentBuild:
-      forceActivatedInImplA !== null ? forceActivatedInImplA : isV12C03StageActivatedInBuild(stage),
+      explicitActiveOverride !== null ? explicitActiveOverride : isV12C03StageActivatedInBuild(stage),
   };
 }
 
@@ -491,6 +496,8 @@ export interface V12C03SettlementOptions {
   commit?: boolean;
   payRewards?: boolean;
   now?: number;
+  markL2Settled?: boolean;
+  markRelicSettled?: boolean;
 }
 
 export function tryTriggerV12C03RewardSettlement(
@@ -516,14 +523,16 @@ export function tryTriggerV12C03RewardSettlement(
       reason: `既有历史来源【${settlementSourceId}】保留原系统结算入口，不经 C03 新账本重复发放。`,
     };
   }
+  const implCActive = isV12C03StageActivatedInBuild('IMPL-C');
   if (
-    VOLUME12_C03_DELAYED_L2_CONTINUOUS_NODE_IDS.has(settlementSourceId) ||
-    cfg.category === 'collection_achievement' ||
-    cfg.category === 'title'
+    !implCActive &&
+    (VOLUME12_C03_L2_CONTINUOUS_NODE_IDS.has(settlementSourceId) ||
+      cfg.category === 'collection_achievement' ||
+      cfg.category === 'title')
   ) {
     return {
       ok: false,
-      reason: `奖励来源【${settlementSourceId}】属于 IMPL-C 延迟激活内容，IMPL-A 严禁提前结算。`,
+      reason: `奖励来源【${settlementSourceId}】属于 IMPL-C 延迟激活内容，当前阶段严禁提前结算。`,
     };
   }
   const effectiveNow = options?.now ?? getDeterministicStateNow(state);
@@ -538,33 +547,58 @@ export function tryTriggerV12C03RewardSettlement(
   if (existing && (existing.normalSettled ?? true)) {
     return {
       ok: false,
-      reason: `奖励来源【${settlementSourceId}】已完成普通奖励单次结算，禁止重复领取。`,
+      reason: `奖励来源【${settlementSourceId}】已完成单次结算，禁止重复领取。`,
     };
   }
 
-  const pendingL2Qty = cfg.l2Qty;
-  const pendingRelicId = cfg.relicId ?? null;
-  const normalItems = cfg.items.filter((it) => it.itemId !== 'mat_v12_primordial_l2_sample');
+  const shouldPayRewards = options?.payRewards !== false;
+  const grantL2Now = implCActive && shouldPayRewards;
+  const itemsToGrant = grantL2Now
+    ? cfg.items
+    : cfg.items.filter((it) => it.itemId !== 'mat_v12_primordial_l2_sample');
+  const l2SettledNow =
+    cfg.l2Qty === 0 ? true : grantL2Now ? true : Boolean(options?.markL2Settled);
+  const pendingL2Qty = l2SettledNow ? 0 : cfg.l2Qty;
+  const relicId = cfg.relicId ?? null;
+  const relicSettledNow = !relicId ? true : Boolean(options?.markRelicSettled);
+  const pendingRelicId = relicSettledNow ? null : relicId;
 
   if (!options?.commit) {
     return {
       ok: true,
-      reason: '奖励来源已获 IMPL-A 结算授权（试算校验，未写盘）。',
+      reason: '奖励来源已获结算授权（试算校验，未写盘）。',
       copper: cfg.copper,
-      grantedItems: normalItems.map((it) => ({ itemId: it.itemId, qty: it.qty })),
+      grantedItems: itemsToGrant.map((it) => ({ itemId: it.itemId, qty: it.qty })),
       pendingL2Qty,
       pendingRelicId,
     };
   }
 
+  if (shouldPayRewards && itemsToGrant.length > 0) {
+    const draftInventory: InventoryItem[] = structuredClone(state.inventory);
+    const draftCodexItems = [...state.codex.items];
+    const draftState: GameState = {
+      ...state,
+      inventory: draftInventory,
+      codex: { ...state.codex, items: draftCodexItems },
+    };
+    for (const it of itemsToGrant) {
+      if (!addItemToInventory(draftState, it.itemId, it.qty)) {
+        return {
+          ok: false,
+          reason: `背包发放物品【${it.itemId}】失败，已回滚本次结算并保留合法权益。`,
+        };
+      }
+    }
+    state.inventory = draftState.inventory;
+    state.codex.items = draftState.codex.items;
+  }
+
   const v12 = ensureVolume12State(state);
   if (!v12.c03SettledSources) v12.c03SettledSources = {};
-  if (options.payRewards !== false) {
+  if (shouldPayRewards) {
     if (cfg.copper > 0) {
       state.copper += cfg.copper;
-    }
-    for (const it of normalItems) {
-      addItemToInventory(state, it.itemId, it.qty);
     }
     for (const flag of cfg.flagRewards) {
       grantPlotFlag(state, flag);
@@ -577,9 +611,9 @@ export function tryTriggerV12C03RewardSettlement(
     copper: cfg.copper,
     category: cfg.category,
     normalSettled: true,
-    l2Settled: pendingL2Qty === 0,
+    l2Settled: l2SettledNow,
     pendingL2Qty,
-    relicSettled: !pendingRelicId,
+    relicSettled: relicSettledNow,
     pendingRelicId,
   };
   v12.c03SettledSources[settlementSourceId] = rec;
@@ -588,10 +622,10 @@ export function tryTriggerV12C03RewardSettlement(
     ok: true,
     reason:
       pendingL2Qty > 0 || pendingRelicId
-        ? `已完成普通奖励结算（${pendingL2Qty > 0 ? `L2 样本×${pendingL2Qty} 待 IMPL-C 补发` : '对应遗物收藏权益待 IMPL-C 补发'}）。`
+        ? `已完成普通奖励结算（${pendingL2Qty > 0 ? `L2 样本×${pendingL2Qty} 待补发` : '对应遗物收藏权益待补发'}）。`
         : '已完成单次正式奖励结算。',
     copper: cfg.copper,
-    grantedItems: normalItems.map((it) => ({ itemId: it.itemId, qty: it.qty })),
+    grantedItems: itemsToGrant.map((it) => ({ itemId: it.itemId, qty: it.qty })),
     pendingL2Qty,
     pendingRelicId,
     record: rec,
@@ -867,23 +901,33 @@ export function getV12C03CalmBreathStatus(
     VOLUME12_C03_CALM_BREATH_CONFIG.activationStage
   );
 
-  let reason = '静心调息尚未到启用阶段（IMPL-C 统一替换旧净蚀入口）。';
+  let eligibleToExecute = false;
+  let reason = '静心调息尚未到启用阶段。';
   if (!activatedInCurrentBuild) {
     reason = '静心调息将在 IMPL-C 阶段统一替换启用，当前阶段保持现有净蚀行为不变。';
+  } else if (isV12OfflineSettlementInProgress(state)) {
+    reason = '离线结算或后台模拟状态禁止使用静心调息。';
   } else {
     const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '静心调息');
     if (!writeGate.allowed) {
       reason = writeGate.reason ?? '当前存档处于只读状态。';
     } else if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt) {
       reason = '第十二卷尚未开启。';
+    } else if (
+      !VOLUME12_MAPS[state.currentMapId] ||
+      !state.unlockedMaps.includes(state.currentMapId) ||
+      !checkV12OperationAuthority(state, 'map_travel', state.currentMapId, effectiveNow).ok
+    ) {
+      reason = '须处于合法已解锁的第十二卷地图内方可使用静心调息。';
     } else if (state.activity.type === 'combat' || state.volume12.altarFinalBattle?.active) {
       reason = '战斗或终局决战状态禁止使用静心调息。';
-    } else if ((state.volume12.v12Corruption ?? 0) <= 0) {
+    } else if (sanitizeV12CorruptionValue(state.volume12.v12Corruption) <= 0) {
       reason = '当前侵蚀为 0，拒绝执行且不消耗冷却。';
     } else if (cooldownRemainingSec > 0) {
       reason = `静心调息冷却中，剩余 ${cooldownRemainingSec} 秒。`;
     } else {
-      reason = '可执行静心调息。';
+      eligibleToExecute = true;
+      reason = '可执行静心调息（降低 15 点侵蚀，冷却 600 秒）。';
     }
   }
 
@@ -895,13 +939,13 @@ export function getV12C03CalmBreathStatus(
     readyAtMs,
     cooldownRemainingSec,
     corruptionDrop: VOLUME12_C03_CALM_BREATH_CONFIG.corruptionDrop,
-    eligibleToExecute: false,
+    eligibleToExecute,
     reason,
   };
 }
 
 // =========================================================================
-// IMPL-A Runtime Adapters (Single Source of Truth from VOLUME12_C03_*)
+// IMPL-A / IMPL-C Runtime Adapters (Single Source of Truth from VOLUME12_C03_*)
 // =========================================================================
 
 const HIDDEN_EVENT_BY_NODE_ID: Readonly<Record<string, Volume12C03HiddenEventConfig>> =
@@ -926,24 +970,26 @@ function buildRuntimeNodeDef(n: Volume12C03NodeConfig): ExplorationNodeDefinitio
       ...(prepFlag ? [prepFlag] : []),
     ])
   );
-  // IMPL-A Section IX.C/D: Never grant mat_v12_primordial_l2_sample prior to IMPL-C
-  const nonL2Items = n.rewards.items
-    .filter((it) => it.itemId !== 'mat_v12_primordial_l2_sample')
-    .map((it) => ({ itemId: it.itemId, count: it.qty }));
+  const implCActive = isV12C03StageActivatedInBuild('IMPL-C');
+  const rewardItems = (implCActive
+    ? n.rewards.items
+    : n.rewards.items.filter((it) => it.itemId !== 'mat_v12_primordial_l2_sample')
+  ).map((it) => ({ itemId: it.itemId, count: it.qty }));
 
   const repeatRewards: ExplorationNodeDefinition['repeatRewards'] =
-    rep && !VOLUME12_C03_DELAYED_L2_CONTINUOUS_NODE_IDS.has(n.nodeId)
+    rep && (implCActive || !VOLUME12_C03_L2_CONTINUOUS_NODE_IDS.has(n.nodeId))
       ? {
           copper: rep.repeatReward.copper,
-          items: rep.repeatReward.items
-            .filter((it) => it.itemId !== 'mat_v12_primordial_l2_sample')
-            .map((it) => ({
-              itemId: it.itemId,
-              count:
-                typeof it.qty === 'number'
-                  ? it.qty
-                  : ([it.qty[0], it.qty[1]] as [number, number]),
-            })),
+          items: (implCActive
+            ? rep.repeatReward.items
+            : rep.repeatReward.items.filter((it) => it.itemId !== 'mat_v12_primordial_l2_sample')
+          ).map((it) => ({
+            itemId: it.itemId,
+            count:
+              typeof it.qty === 'number'
+                ? it.qty
+                : ([it.qty[0], it.qty[1]] as [number, number]),
+          })),
         }
       : undefined;
 
@@ -972,7 +1018,7 @@ function buildRuntimeNodeDef(n: Volume12C03NodeConfig): ExplorationNodeDefinitio
     repeatRewards,
     rewards: {
       copper: n.rewards.copper,
-      items: nonL2Items,
+      items: rewardItems,
       plotFlags: allFlags,
     },
     skipV12StatSnapshotBonus: true,
@@ -1199,5 +1245,585 @@ export function getV12C03MainQuestProgressSnapshot(
     totalCompletedCount: legacyCompletedCount + appendedCompletedCount,
     totalObjectiveCount: objectives.length,
     objectives,
+  };
+}
+
+// =========================================================================
+// IMPL-C Authoritative Delayed Entitlements, Relics, Achievements, Titles & Calm Breath
+// =========================================================================
+
+export function isV12C03SourceLegallyCompleted(
+  state: GameState,
+  settlementSourceId: string
+): boolean {
+  const cfg = getV12C03RewardSourceConfig(settlementSourceId);
+  if (!cfg || cfg.legacyExisting) return false;
+
+  if (cfg.category === 'side_quest') {
+    const sqSpec = getV12C03SideQuestConfig(settlementSourceId);
+    if (!sqSpec) return false;
+    const claimedInQuests = state.quests?.[settlementSourceId]?.status === 'claimed';
+    if (!claimedInQuests) return false;
+    const allObjectivesDone = sqSpec.objectives.every((obj) =>
+      obj.type === 'explore' ? isV12C03NodeCompleted(state, obj.targetId) : true
+    );
+    if (!allObjectivesDone) return false;
+    const normalSettled = Boolean(state.volume12?.c03SettledSources?.[settlementSourceId]?.normalSettled);
+    const hasClaimFlags =
+      sqSpec.rewards.flags.length === 0 ||
+      sqSpec.rewards.flags.every((fl) => Boolean(state.lore?.plotFlags?.includes(fl)));
+    return normalSettled || hasClaimFlags;
+  }
+
+  if (cfg.category === 'puzzle') {
+    const puzSpec = getV12C03PuzzleConfig(settlementSourceId);
+    if (!puzSpec) return false;
+    const rec = state.exploration?.puzzles?.[settlementSourceId];
+    return Boolean(rec?.solved && rec.currentStage >= puzSpec.stages.length);
+  }
+
+  if (cfg.category === 'collection_achievement') {
+    return Boolean(state.volume12?.c03CollectionAchievements?.[settlementSourceId]?.rewarded);
+  }
+
+  const nodeSpec = getV12C03NodeConfig(settlementSourceId);
+  if (!nodeSpec) return false;
+  if (!isV12C03NodeCompleted(state, settlementSourceId)) return false;
+  const normalSettled = Boolean(state.volume12?.c03SettledSources?.[settlementSourceId]?.normalSettled);
+  const hasCompletionFlags =
+    nodeSpec.completionFlags.length === 0 ||
+    nodeSpec.completionFlags.every((fl) => Boolean(state.lore?.plotFlags?.includes(fl)));
+  return normalSettled || hasCompletionFlags;
+}
+
+export function syncV12C03CollectionTitles(state: GameState, now?: number): string[] {
+  if (!isV12C03StageActivatedInBuild('IMPL-C')) return [];
+  const effectiveNow = now ?? getDeterministicStateNow(state);
+  if (!state.volume12?.enteredAt || !isModEnabled(state, 'perfect_zhetian')) return [];
+  if (!checkGlobalSaveWriteAccess(state, effectiveNow, '同步外围收藏称号权益').allowed) return [];
+  const cb = state.combatBuild;
+  if (!cb) return [];
+  if (!Array.isArray(cb.unlockedTitles)) cb.unlockedTitles = [];
+
+  const unlocked: string[] = [];
+  for (const ach of VOLUME12_C03_ACHIEVEMENTS) {
+    if (!ach.titleName || !ach.titleId) continue;
+    if (!state.volume12.c03CollectionAchievements?.[ach.achievementId]?.rewarded) continue;
+    if (!Object.prototype.hasOwnProperty.call(TITLE_CATALOG, ach.titleName)) continue;
+    const allRelicsLegal = ach.requiredRelicIds.every((rId) => {
+      const def = VOLUME12_C03_RELIC_MAP[rId];
+      if (!def) return false;
+      const owned = state.volume12?.c03Relics?.[rId];
+      return Boolean(owned && owned.relicId === def.relicId && isV12C03SourceLegallyCompleted(state, def.sourceQuestId));
+    });
+    if (!allRelicsLegal) continue;
+    if (!cb.unlockedTitles.includes(ach.titleName)) {
+      cb.unlockedTitles = [...cb.unlockedTitles, ach.titleName];
+      unlocked.push(ach.titleName);
+    }
+  }
+  return unlocked;
+}
+
+export function syncV12C03CollectionAchievements(
+  state: GameState,
+  now?: number
+): {
+  unlockedAchievementIds: string[];
+  unlockedTitleNames: string[];
+  copperGranted: number;
+} {
+  if (!isV12C03StageActivatedInBuild('IMPL-C')) {
+    return { unlockedAchievementIds: [], unlockedTitleNames: [], copperGranted: 0 };
+  }
+  const effectiveNow = now ?? getDeterministicStateNow(state);
+  const v = state.volume12;
+  if (
+    !v?.enteredAt ||
+    !isModEnabled(state, 'perfect_zhetian') ||
+    effectiveNow <= 0 ||
+    !Number.isFinite(effectiveNow) ||
+    !checkGlobalSaveWriteAccess(state, effectiveNow, '同步外围收藏成就').allowed
+  ) {
+    return { unlockedAchievementIds: [], unlockedTitleNames: [], copperGranted: 0 };
+  }
+
+  const v12 = ensureVolume12State(state);
+  if (!v12.c03CollectionAchievements) v12.c03CollectionAchievements = {};
+  if (!v12.c03SettledSources) v12.c03SettledSources = {};
+
+  const unlockedAchievementIds: string[] = [];
+  let copperGranted = 0;
+
+  for (const ach of VOLUME12_C03_ACHIEVEMENTS) {
+    if (v12.c03CollectionAchievements[ach.achievementId]?.rewarded) continue;
+    const allRelicsLegal = ach.requiredRelicIds.every((rId) => {
+      const def = VOLUME12_C03_RELIC_MAP[rId];
+      if (!def) return false;
+      const owned = v12.c03Relics?.[rId];
+      return Boolean(owned && owned.relicId === def.relicId && isV12C03SourceLegallyCompleted(state, def.sourceQuestId));
+    });
+    if (!allRelicsLegal) continue;
+
+    state.copper += ach.copper;
+    copperGranted += ach.copper;
+    const achFlag = `flag_v12_c03_${ach.achievementId}_rewarded`;
+    grantPlotFlag(state, achFlag);
+
+    v12.c03CollectionAchievements[ach.achievementId] = {
+      unlockedAt: Math.floor(effectiveNow),
+      rewarded: true,
+    };
+    v12.c03SettledSources[ach.achievementId] = {
+      settlementSourceId: ach.achievementId,
+      settledAt: Math.floor(effectiveNow),
+      copper: ach.copper,
+      category: 'collection_achievement',
+      normalSettled: true,
+      l2Settled: true,
+      pendingL2Qty: 0,
+      relicSettled: true,
+      pendingRelicId: null,
+    };
+    unlockedAchievementIds.push(ach.achievementId);
+  }
+
+  const unlockedTitleNames = syncV12C03CollectionTitles(state, effectiveNow);
+  return { unlockedAchievementIds, unlockedTitleNames, copperGranted };
+}
+
+export function grantUniqueV12C03Relic(
+  state: GameState,
+  sourceQuestId: string,
+  now?: number
+): { ok: boolean; relicId?: string; reason: string } {
+  if (!isV12C03StageActivatedInBuild('IMPL-C')) {
+    return { ok: false, reason: '外围遗物收藏将在 IMPL-C 激活，当前暂不发放。' };
+  }
+  const effectiveNow = now ?? getDeterministicStateNow(state);
+  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '收集外围遗物');
+  if (!writeGate.allowed) {
+    return { ok: false, reason: writeGate.reason ?? '当前存档处于只读状态。' };
+  }
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt) {
+    return { ok: false, reason: '尚未启用第十二卷或尚未进入诡异高原。' };
+  }
+  const sqSpec = getV12C03SideQuestConfig(sourceQuestId);
+  if (!sqSpec) {
+    return { ok: false, reason: '非法的 CONTENT-03 支线来源 ID。' };
+  }
+  const relicDef = getV12C03RelicConfig(sqSpec.rewards.relicId);
+  if (!relicDef) {
+    return { ok: false, reason: '未找到对应遗物正式配置。' };
+  }
+  if (!isV12C03SourceLegallyCompleted(state, sourceQuestId)) {
+    return { ok: false, reason: '对应支线尚未完成合法领奖，禁止直接发放遗物。' };
+  }
+
+  const v12 = ensureVolume12State(state);
+  if (!v12.c03Relics) v12.c03Relics = {};
+  if (v12.c03Relics[relicDef.relicId]) {
+    if (v12.c03SideQuests?.[sourceQuestId]) {
+      delete v12.c03SideQuests[sourceQuestId].pendingRelicId;
+    }
+    if (v12.c03SettledSources?.[sourceQuestId]) {
+      v12.c03SettledSources[sourceQuestId].relicSettled = true;
+      v12.c03SettledSources[sourceQuestId].pendingRelicId = null;
+    }
+    syncV12C03CollectionAchievements(state, effectiveNow);
+    return { ok: false, relicId: relicDef.relicId, reason: '该遗物已收入外围收藏图鉴，不重复计数。' };
+  }
+
+  v12.c03Relics[relicDef.relicId] = {
+    relicId: relicDef.relicId,
+    name: relicDef.name,
+    series: relicDef.series,
+    sourceQuestId: relicDef.sourceQuestId,
+    acquiredAt: Math.floor(effectiveNow),
+  };
+  if (v12.c03SideQuests?.[sourceQuestId]) {
+    delete v12.c03SideQuests[sourceQuestId].pendingRelicId;
+  }
+  if (v12.c03SettledSources?.[sourceQuestId]) {
+    v12.c03SettledSources[sourceQuestId].relicSettled = true;
+    v12.c03SettledSources[sourceQuestId].pendingRelicId = null;
+  }
+  syncV12C03CollectionAchievements(state, effectiveNow);
+  return { ok: true, relicId: relicDef.relicId, reason: `已收录外围遗物【${relicDef.name}】。` };
+}
+
+export interface ClaimPendingV12C03Result {
+  ok: boolean;
+  l2Granted: number;
+  settledL2SourceIds: string[];
+  relicsGranted: string[];
+  achievementsUnlocked: string[];
+  achievementCopper: number;
+  titlesUnlocked: string[];
+  reason: string;
+}
+
+export function claimPendingV12C03Rewards(
+  state: GameState,
+  now?: number,
+  targetSourceId?: string
+): ClaimPendingV12C03Result {
+  if (!isV12C03StageActivatedInBuild('IMPL-C')) {
+    return {
+      ok: false,
+      l2Granted: 0,
+      settledL2SourceIds: [],
+      relicsGranted: [],
+      achievementsUnlocked: [],
+      achievementCopper: 0,
+      titlesUnlocked: [],
+      reason: 'IMPL-C 延迟权益补发尚未启用。',
+    };
+  }
+  const effectiveNow = now ?? getDeterministicStateNow(state);
+  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '补发 CONTENT-03 延迟权益');
+  if (!writeGate.allowed) {
+    return {
+      ok: false,
+      l2Granted: 0,
+      settledL2SourceIds: [],
+      relicsGranted: [],
+      achievementsUnlocked: [],
+      achievementCopper: 0,
+      titlesUnlocked: [],
+      reason: writeGate.reason ?? '当前存档处于只读状态。',
+    };
+  }
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt) {
+    return {
+      ok: false,
+      l2Granted: 0,
+      settledL2SourceIds: [],
+      relicsGranted: [],
+      achievementsUnlocked: [],
+      achievementCopper: 0,
+      titlesUnlocked: [],
+      reason: '尚未启用第十二卷或尚未进入诡异高原。',
+    };
+  }
+
+  if (targetSourceId !== undefined) {
+    const targetCfg = getV12C03RewardSourceConfig(targetSourceId);
+    if (!targetCfg || targetCfg.legacyExisting) {
+      return {
+        ok: false,
+        l2Granted: 0,
+        settledL2SourceIds: [],
+        relicsGranted: [],
+        achievementsUnlocked: [],
+        achievementCopper: 0,
+        titlesUnlocked: [],
+        reason: '非法的延迟权益来源 ID。',
+      };
+    }
+    if (!isV12C03SourceLegallyCompleted(state, targetSourceId)) {
+      return {
+        ok: false,
+        l2Granted: 0,
+        settledL2SourceIds: [],
+        relicsGranted: [],
+        achievementsUnlocked: [],
+        achievementCopper: 0,
+        titlesUnlocked: [],
+        reason: `来源【${targetSourceId}】缺少合法完成凭证，禁止凭待领取字段直接发奖。`,
+      };
+    }
+  }
+
+  const v12 = ensureVolume12State(state);
+  if (!v12.c03SettledSources) v12.c03SettledSources = {};
+  if (!v12.c03Relics) v12.c03Relics = {};
+
+  const rowsToCheck = targetSourceId
+    ? [VOLUME12_C03_REWARD_LEDGER_MAP[targetSourceId]].filter(Boolean)
+    : VOLUME12_C03_REWARD_LEDGER;
+
+  const eligibleL2Sources: Volume12C03RewardLedgerRow[] = [];
+  let totalL2Qty = 0;
+
+  for (const row of rowsToCheck) {
+    if (row.legacyExisting || row.l2Qty <= 0) continue;
+    const rec = v12.c03SettledSources[row.settlementSourceId];
+    if (rec?.l2Settled) continue;
+    if (!isV12C03SourceLegallyCompleted(state, row.settlementSourceId)) continue;
+    eligibleL2Sources.push(row);
+    totalL2Qty += row.l2Qty;
+  }
+
+  if (totalL2Qty > 0) {
+    const draftInventory: InventoryItem[] = structuredClone(state.inventory);
+    const draftCodexItems = [...state.codex.items];
+    const draftState: GameState = {
+      ...state,
+      inventory: draftInventory,
+      codex: { ...state.codex, items: draftCodexItems },
+    };
+    if (!addItemToInventory(draftState, 'mat_v12_primordial_l2_sample', totalL2Qty)) {
+      return {
+        ok: false,
+        l2Granted: 0,
+        settledL2SourceIds: [],
+        relicsGranted: [],
+        achievementsUnlocked: [],
+        achievementCopper: 0,
+        titlesUnlocked: [],
+        reason: '补发 L2 样本时背包写入失败，已原子回滚并保留全部待领取权益。',
+      };
+    }
+    state.inventory = draftState.inventory;
+    state.codex.items = draftState.codex.items;
+    v12.primordialResearch.l2HighDensitySamples = getItemCount(state, 'mat_v12_primordial_l2_sample');
+  }
+
+  const settledL2SourceIds: string[] = [];
+  for (const row of eligibleL2Sources) {
+    const existing = v12.c03SettledSources[row.settlementSourceId];
+    v12.c03SettledSources[row.settlementSourceId] = {
+      settlementSourceId: row.settlementSourceId,
+      settledAt: existing?.settledAt ?? Math.floor(effectiveNow),
+      copper: existing?.copper ?? row.copper,
+      category: row.category,
+      normalSettled: existing?.normalSettled ?? true,
+      l2Settled: true,
+      pendingL2Qty: 0,
+      relicSettled: existing?.relicSettled ?? !row.relicId,
+      pendingRelicId: existing?.pendingRelicId ?? null,
+    };
+    settledL2SourceIds.push(row.settlementSourceId);
+  }
+
+  const achIdsBefore = new Set(
+    Object.entries(v12.c03CollectionAchievements ?? {})
+      .filter(([, rec]) => Boolean(rec?.rewarded))
+      .map(([id]) => id)
+  );
+  const titlesBefore = new Set(state.combatBuild?.unlockedTitles ?? []);
+  const copperBeforeAch = state.copper;
+
+  const relicsGranted: string[] = [];
+  for (const row of rowsToCheck) {
+    if (row.category !== 'side_quest' || !row.relicId) continue;
+    if (v12.c03Relics[row.relicId]) {
+      if (v12.c03SettledSources[row.settlementSourceId]) {
+        v12.c03SettledSources[row.settlementSourceId].relicSettled = true;
+        v12.c03SettledSources[row.settlementSourceId].pendingRelicId = null;
+      }
+      if (v12.c03SideQuests?.[row.settlementSourceId]) {
+        delete v12.c03SideQuests[row.settlementSourceId].pendingRelicId;
+      }
+      continue;
+    }
+    if (!isV12C03SourceLegallyCompleted(state, row.settlementSourceId)) continue;
+    const g = grantUniqueV12C03Relic(state, row.settlementSourceId, effectiveNow);
+    if (g.ok && g.relicId) relicsGranted.push(g.relicId);
+  }
+
+  syncV12C03CollectionAchievements(state, effectiveNow);
+
+  const achievementsUnlocked = Object.entries(v12.c03CollectionAchievements ?? {})
+    .filter(([id, rec]) => Boolean(rec?.rewarded) && !achIdsBefore.has(id))
+    .map(([id]) => id);
+  const titlesUnlocked = (state.combatBuild?.unlockedTitles ?? []).filter(
+    (name) => !titlesBefore.has(name)
+  );
+  const achievementCopper = Math.max(0, state.copper - copperBeforeAch);
+
+  const nothingNew =
+    totalL2Qty === 0 &&
+    relicsGranted.length === 0 &&
+    achievementsUnlocked.length === 0 &&
+    titlesUnlocked.length === 0;
+
+  return {
+    ok: !nothingNew,
+    l2Granted: totalL2Qty,
+    settledL2SourceIds,
+    relicsGranted,
+    achievementsUnlocked,
+    achievementCopper,
+    titlesUnlocked,
+    reason: nothingNew
+      ? '当前无可补发的合法待结算权益（已全部幂等同步）。'
+      : `已完成权益补发：L2 样本×${totalL2Qty}、遗物 ${relicsGranted.length} 件、成就 ${achievementsUnlocked.length} 项、称号 ${titlesUnlocked.length} 个。`,
+  };
+}
+
+export function executeV12CalmBreath(
+  state: GameState,
+  now?: number
+): {
+  ok: boolean;
+  beforeCorruption: number;
+  afterCorruption: number;
+  dropAmount: number;
+  cooldownReadyAtMs: number | null;
+  message: string;
+} {
+  const effectiveNow = now ?? getDeterministicStateNow(state);
+  const beforeCorruption = sanitizeV12CorruptionValue(state.volume12?.v12Corruption);
+  const status = getV12C03CalmBreathStatus(state, effectiveNow);
+
+  if (!status.eligibleToExecute) {
+    return {
+      ok: false,
+      beforeCorruption,
+      afterCorruption: beforeCorruption,
+      dropAmount: 0,
+      cooldownReadyAtMs: status.readyAtMs,
+      message: status.reason,
+    };
+  }
+
+  if (effectiveNow <= 0 || !Number.isFinite(effectiveNow)) {
+    return {
+      ok: false,
+      beforeCorruption,
+      afterCorruption: beforeCorruption,
+      dropAmount: 0,
+      cooldownReadyAtMs: status.readyAtMs,
+      message: '无效时间参数，静心调息拒绝执行。',
+    };
+  }
+
+  const v12 = ensureVolume12State(state);
+  const drop = VOLUME12_C03_CALM_BREATH_CONFIG.corruptionDrop;
+  const afterCorruption = Math.max(0, Number((beforeCorruption - drop).toFixed(2)));
+  const cooldownReadyAtMs = Math.floor(effectiveNow) + VOLUME12_C03_CALM_BREATH_CONFIG.cooldownMs;
+
+  v12.v12Corruption = afterCorruption;
+  v12.calmBreathReadyAtMs = cooldownReadyAtMs;
+  v12.lastActionNote = `静心调息平复心神，第十二卷侵蚀由 ${beforeCorruption.toFixed(1)} 降至 ${afterCorruption.toFixed(1)}（冷却 600 秒）。`;
+
+  return {
+    ok: true,
+    beforeCorruption,
+    afterCorruption,
+    dropAmount: Number((beforeCorruption - afterCorruption).toFixed(2)),
+    cooldownReadyAtMs,
+    message: v12.lastActionNote,
+  };
+}
+
+export interface V12C03PendingEntitlementsOverview {
+  pendingL2Sources: Array<{ sourceId: string; name: string; qty: number }>;
+  totalPendingL2Qty: number;
+  pendingRelicSources: Array<{ questId: string; title: string; relicId: string; relicName: string }>;
+  hasPendingClaims: boolean;
+}
+
+export function getV12C03PendingEntitlementsOverview(
+  state: GameState
+): V12C03PendingEntitlementsOverview {
+  const pendingL2Sources: V12C03PendingEntitlementsOverview['pendingL2Sources'] = [];
+  const pendingRelicSources: V12C03PendingEntitlementsOverview['pendingRelicSources'] = [];
+  let totalPendingL2Qty = 0;
+
+  for (const row of VOLUME12_C03_REWARD_LEDGER) {
+    if (row.legacyExisting) continue;
+    const rec = state.volume12?.c03SettledSources?.[row.settlementSourceId];
+    if (row.l2Qty > 0 && !rec?.l2Settled && isV12C03SourceLegallyCompleted(state, row.settlementSourceId)) {
+      pendingL2Sources.push({
+        sourceId: row.settlementSourceId,
+        name: row.name,
+        qty: row.l2Qty,
+      });
+      totalPendingL2Qty += row.l2Qty;
+    }
+    if (
+      row.category === 'side_quest' &&
+      row.relicId &&
+      !state.volume12?.c03Relics?.[row.relicId] &&
+      isV12C03SourceLegallyCompleted(state, row.settlementSourceId)
+    ) {
+      const sq = getV12C03SideQuestConfig(row.settlementSourceId);
+      const relic = getV12C03RelicConfig(row.relicId);
+      if (sq && relic) {
+        pendingRelicSources.push({
+          questId: sq.questId,
+          title: sq.title,
+          relicId: relic.relicId,
+          relicName: relic.name,
+        });
+      }
+    }
+  }
+
+  return {
+    pendingL2Sources,
+    totalPendingL2Qty,
+    pendingRelicSources,
+    hasPendingClaims: totalPendingL2Qty > 0 || pendingRelicSources.length > 0,
+  };
+}
+
+export interface V12C03CollectionOverview {
+  relics: Array<{
+    config: Volume12C03RelicConfig;
+    collected: boolean;
+    acquiredAt: number | null;
+    sourceQuestClaimed: boolean;
+  }>;
+  collectedRelicCount: number;
+  totalRelicCount: number;
+  achievements: Array<{
+    config: Volume12C03AchievementConfig;
+    progressCount: number;
+    unlocked: boolean;
+    rewarded: boolean;
+    unlockedAt: number | null;
+  }>;
+  titles: Array<{
+    config: Volume12C03TitleConfig;
+    unlocked: boolean;
+    equipped: boolean;
+  }>;
+}
+
+export function getV12C03CollectionOverview(state: GameState): V12C03CollectionOverview {
+  const ownedRelics = state.volume12?.c03Relics ?? {};
+  const achRecords = state.volume12?.c03CollectionAchievements ?? {};
+  const unlockedTitles = new Set(state.combatBuild?.unlockedTitles ?? []);
+  const activeTitle = state.combatBuild?.activeTitle ?? null;
+
+  const relics = VOLUME12_C03_RELICS.map((config) => {
+    const rec = ownedRelics[config.relicId];
+    return {
+      config,
+      collected: Boolean(rec),
+      acquiredAt: rec?.acquiredAt ?? null,
+      sourceQuestClaimed: state.quests?.[config.sourceQuestId]?.status === 'claimed',
+    };
+  });
+
+  const collectedRelicCount = relics.filter((r) => r.collected).length;
+  const achievements = VOLUME12_C03_ACHIEVEMENTS.map((config) => {
+    const rec = achRecords[config.achievementId];
+    const progressCount = config.requiredRelicIds.filter((rId) => Boolean(ownedRelics[rId])).length;
+    return {
+      config,
+      progressCount,
+      unlocked: Boolean(rec?.rewarded),
+      rewarded: Boolean(rec?.rewarded),
+      unlockedAt: rec?.unlockedAt ?? null,
+    };
+  });
+
+  const titles = VOLUME12_C03_TITLES.map((config) => ({
+    config,
+    unlocked: unlockedTitles.has(config.name),
+    equipped: activeTitle === config.name,
+  }));
+
+  return {
+    relics,
+    collectedRelicCount,
+    totalRelicCount: VOLUME12_C03_RELICS.length,
+    achievements,
+    titles,
   };
 }

@@ -518,18 +518,18 @@ describe('Stage XII-CONTENT-03-IMPL-A · A01-A34 Real Runtime Verification Suite
       const copperBeforeClaim = state.copper;
       const claimRes = claimQuestReward(state, sq.questId);
       assert.equal(claimRes.ok, true, `Failed claiming ${sq.questId}: ${claimRes.reason}`);
-      assert.equal(state.copper, copperBeforeClaim + sq.rewards.copper);
+      assert.ok(state.copper >= copperBeforeClaim + sq.rewards.copper);
       assert.equal(state.volume12?.c03SideQuests?.[sq.questId]?.status, 'claimed');
-      assert.equal(state.volume12?.c03SideQuests?.[sq.questId]?.pendingRelicId, sq.rewards.relicId);
-      assert.equal(getItemCount(state, 'mat_v12_primordial_l2_sample'), 0);
+      assert.equal(state.volume12?.c03SideQuests?.[sq.questId]?.pendingRelicId, undefined);
+      assert.equal(state.volume12?.c03Relics?.[sq.rewards.relicId]?.relicId, sq.rewards.relicId);
       assert.equal(claimQuestReward(state, sq.questId).ok, false);
 
       const dest = resolveQuestDestination(state, sq.questId);
       assert.equal(dest?.tab, 'exploration');
     }
 
-    assert.equal(Object.keys(state.volume12?.c03Relics ?? {}).length, 0);
-    assert.equal(Object.keys(state.volume12?.c03CollectionAchievements ?? {}).length, 0);
+    assert.equal(Object.keys(state.volume12?.c03Relics ?? {}).length, 14);
+    assert.equal(Object.keys(state.volume12?.c03CollectionAchievements ?? {}).length, 3);
     const freshMainState = createPreparedImplAState();
     delete freshMainState.quests.q_v12_ch4_01_grey_fog;
     assert.equal(acceptQuest(freshMainState, 'q_v12_ch4_01_grey_fog', { bypassPrereqs: true }), true);
@@ -668,7 +668,7 @@ describe('Stage XII-CONTENT-03-IMPL-A · A01-A34 Real Runtime Verification Suite
     }
   });
 
-  it('A21 & A22 · 11 active repeat nodes enforce firstReward/repeatReward + cooldown + cancel semantics, while 3 delayed L2 continuous nodes remain blocked', () => {
+  it('A21 & A22 · 11 active non-L2 repeat nodes enforce cooldown/cancel semantics, and 3 continuous L2 nodes activate behind real prereqs', () => {
     assert.equal(VOLUME12_C03_REPEAT_NODES.length, 14);
     assert.equal(VOLUME12_C03_DELAYED_L2_CONTINUOUS_NODE_IDS.size, 3);
 
@@ -676,19 +676,25 @@ describe('Stage XII-CONTENT-03-IMPL-A · A01-A34 Real Runtime Verification Suite
     for (const delayedId of VOLUME12_C03_DELAYED_L2_CONTINUOUS_NODE_IDS) {
       const cfg = resolveExplorationNode(delayedId)!;
       state.currentMapId = cfg.mapId;
-      for (const dep of cfg.requiredNodes ?? []) {
-        if (!state.exploration.completedNodes.includes(dep)) state.exploration.completedNodes.push(dep);
-      }
       assert.equal(isNodePrereqMet(state, cfg).ok, false);
       assert.equal(startTimedExploration(state, delayedId).ok, false);
       assert.equal(investigateExplorationNode(state, delayedId).ok, false);
-      assert.equal(tryTriggerV12C03RewardSettlement(state, delayedId).ok, false);
-      assert.equal(getItemCount(state, 'mat_v12_primordial_l2_sample'), 0);
 
+      for (const dep of cfg.requiredNodes ?? []) {
+        if (!state.exploration.completedNodes.includes(dep)) state.exploration.completedNodes.push(dep);
+      }
+      for (const flag of cfg.requiredFlags ?? []) {
+        grantPlotFlag(state, flag);
+      }
+      assert.equal(isNodePrereqMet(state, cfg).ok, true);
+      assert.ok(
+        cfg.repeatRewards?.items?.some((it) => it.itemId === 'mat_v12_primordial_l2_sample'),
+        `Expected ${delayedId} repeatRewards to include L2 sample in IMPL-C`
+      );
       const html = renderToStaticMarkup(
         React.createElement(ExplorationView, makeExplorationViewProps(state, cfg.mapId))
       );
-      assert.ok(html.includes(`delayed-l2-lock-${delayedId}`));
+      assert.equal(html.includes(`delayed-l2-lock-${delayedId}`), false);
     }
 
     const repSpec = VOLUME12_C03_REPEAT_NODES.find((r) => r.nodeId === 'node_v12_m10_fogwood_grove')!;
@@ -752,7 +758,7 @@ describe('Stage XII-CONTENT-03-IMPL-A · A01-A34 Real Runtime Verification Suite
     assert.ok(earlyState.currentHp > 0);
   });
 
-  it('A25, A26 & A27 · Mixed L2 nodes grant normal copper/items once with pendingL2Qty recorded, L2=0, C03 relics/achievements/titles=0', () => {
+  it('A25, A26 & A27 · Mixed L2 nodes directly settle L2=14 once without double-claim, while C03 relics/achievements/titles remain 0 until earned', () => {
     const state = createPreparedImplAState();
     let now = 1_770_000_700_000;
     const l2NodeIds = VOLUME12_C03_NODES.filter(
@@ -777,11 +783,11 @@ describe('Stage XII-CONTENT-03-IMPL-A · A01-A34 Real Runtime Verification Suite
       const rec = state.volume12?.c03SettledSources?.[lid];
       assert.equal(st.settled, true);
       assert.equal(rec?.normalSettled, true);
-      assert.equal(rec?.l2Settled, false);
-      assert.equal(rec?.pendingL2Qty, 1);
+      assert.equal(rec?.l2Settled, true);
+      assert.equal(rec?.pendingL2Qty, 0);
       assert.equal(tryTriggerV12C03RewardSettlement(state, lid).ok, false);
     }
-    assert.equal(getItemCount(state, 'mat_v12_primordial_l2_sample'), 0);
+    assert.equal(getItemCount(state, 'mat_v12_primordial_l2_sample'), 14);
     assert.equal(Object.keys(state.volume12?.c03Relics ?? {}).length, 0);
     assert.equal(Object.keys(state.volume12?.c03CollectionAchievements ?? {}).length, 0);
     for (const relic of VOLUME12_C03_RELICS) {

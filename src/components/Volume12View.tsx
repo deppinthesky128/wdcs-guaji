@@ -54,6 +54,19 @@ import {
   V12_CORRUPTION_RESIST_CAP,
 } from '../game/systems/volume12System';
 import {
+  VOLUME12_C03_CHAPTER_META,
+  VOLUME12_C03_L2_CONTINUOUS_NODE_IDS,
+  VOLUME12_C03_NODE_MAP,
+  VOLUME12_C03_REPEAT_NODE_MAP,
+  getV12C03CalmBreathStatus,
+  getV12C03CollectionOverview,
+  getV12C03MainQuestProgressSnapshot,
+  getV12C03PendingEntitlementsOverview,
+  getV12C03RepeatNodeCooldownState,
+  isV12C03NodeCompleted,
+} from '../game/systems/volume12Content03System';
+import { isNodePrereqMet, resolveExplorationNode } from '../game/systems/explorationSystem';
+import {
   EquipmentSlot,
   GameState,
   InventoryItem,
@@ -70,6 +83,7 @@ interface Volume12ViewProps {
   onAdvanceResearch?: (actionId: string) => { ok: boolean; message: string } | void;
   onPurifyCorruption: () => void;
   onUsePurifyPill: (itemId: 'pill_v12_clear_origin_elixir' | 'pill_v12_pure_lotus_dew') => void;
+  onClaimC03Pending?: () => void;
   onTriggerAltarBattle: (route: 'force' | 'sages') => void;
   onAttackAltarNode?: (nodeIndex: 0 | 1 | 2 | 3) => void;
   onReopenAltarWindow?: () => void;
@@ -96,6 +110,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   onAdvanceResearch,
   onPurifyCorruption,
   onUsePurifyPill,
+  onClaimC03Pending,
   onTriggerAltarBattle,
   onAttackAltarNode,
   onReopenAltarWindow,
@@ -111,7 +126,8 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   onGoToItemSource,
 }) => {
   const entryGate = checkVolume12EntryEligibility(state);
-  const writeAccess = checkGlobalSaveWriteAccess(state, getDeterministicStateNow(state), '第十二卷');
+  const deterministicNow = getDeterministicStateNow(state);
+  const writeAccess = checkGlobalSaveWriteAccess(state, deterministicNow, '第十二卷');
   const isTerminalReadOnly = !writeAccess.allowed;
   const v12 = state.volume12;
   const realmDisplay = getEffectiveRealmDisplay(state);
@@ -131,12 +147,15 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   const unlockedV12Count = VOLUME12_ALL_MAP_IDS.filter((id) => state.unlockedMaps.includes(id)).length;
 
   const daoLedger = getV12DaoTraceLedgerOverview(state);
-  const resonanceOverview = getV12ResonanceOverview(state, getDeterministicStateNow(state));
+  const resonanceOverview = getV12ResonanceOverview(state, deterministicNow);
   const keyGearOverview = getV12KeyGearOverview(state);
   const gatherLedger = getV12GatheringLedgerOverview(state);
   const endgameOverview = getV12EndgameOverview(state);
   const shatterReadiness = endgameOverview.shatterReadiness;
   const copperCoffinStatus = endgameOverview.copperCoffinStatus;
+  const calmBreathStatus = getV12C03CalmBreathStatus(state, deterministicNow);
+  const c03PendingOverview = getV12C03PendingEntitlementsOverview(state);
+  const c03Collection = getV12C03CollectionOverview(state);
 
   const [selectedEnvMapId, setSelectedEnvMapId] = useState<string>(() =>
     VOLUME12_MAPS[state.currentMapId] ? state.currentMapId : 'xii_m01_wan_hun_ferry'
@@ -916,21 +935,34 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
             </div>
           </div>
 
+          <div className="p-2 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs text-[11px] flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[#C8C0B0]">
+              静心调息：当前侵蚀 <strong className="font-num text-[#E2C896]">{(v12?.v12Corruption ?? 0).toFixed(1)}</strong> · 单次净蚀 <strong className="font-num text-[#67B996]">-{calmBreathStatus.corruptionDrop}</strong> · 冷却 <strong className="font-num">600s</strong>
+              {calmBreathStatus.cooldownRemainingSec > 0 ? `（剩余 ${calmBreathStatus.cooldownRemainingSec}s）` : ''}
+            </span>
+            <span className={calmBreathStatus.eligibleToExecute ? 'text-[#67B996]' : 'text-[#8E8677]'}>
+              {calmBreathStatus.reason}
+            </span>
+          </div>
+
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
-              disabled={isTerminalReadOnly}
+              data-testid="v12-calm-breath-button"
+              disabled={isTerminalReadOnly || !calmBreathStatus.eligibleToExecute}
               onClick={() => {
-                if (isTerminalReadOnly) return;
+                if (isTerminalReadOnly || !calmBreathStatus.eligibleToExecute) return;
                 onPurifyCorruption();
               }}
               className={`px-3 py-1.5 text-xs border rounded-xs transition-colors ${
-                isTerminalReadOnly
+                isTerminalReadOnly || !calmBreathStatus.eligibleToExecute
                   ? 'bg-[#171B22] text-[#6E685D] border-[#E8E2D5]/10 opacity-50 cursor-not-allowed'
                   : 'bg-[#1E2A23] text-[#67B996] border-[#67B996]/40 cursor-pointer hover:bg-[#25372D]'
               }`}
             >
-              免费静心净蚀 (-40)
+              {calmBreathStatus.cooldownRemainingSec > 0
+                ? `静心调息（冷却 ${calmBreathStatus.cooldownRemainingSec}s）`
+                : '静心调息 (-15)'}
             </button>
             <button
               type="button"
@@ -1935,6 +1967,213 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
                 {mat.usedInRecipes.length === 0 && mat.usedInResearch.length === 0 && (
                   <div className="text-[10px] text-[#7C766A]">预留单向承接材料（无逆向或打造消耗）</div>
                 )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* IMPL-C: Outer Plateau L2 Resources, Pending Entitlements, Collections & 7-Chapter Completion */}
+      <section
+        data-testid="v12-c03-overview-panel"
+        className="p-4 bg-[#151921] border border-[#C9A96E]/25 rounded-xs space-y-4"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-sm font-semibold text-[#E2C896]">
+              高原外围七章进程、原初 L2 持续采样与万古纪元收藏图鉴
+            </h2>
+            <p className="text-[11px] text-[#9CA6B8] mt-0.5">
+              外围支线、遗物与收藏成就严格与主线及 XII-17 入口解耦；仅于真实探索与支线领奖后收录。
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 text-xs font-num">
+            <span className="px-2.5 py-1 rounded-xs bg-[#11141B] border border-[#C9A96E]/35 text-[#E2C896]">
+              L2 样本持有：{l2Count} / 199
+            </span>
+            <span className="px-2.5 py-1 rounded-xs bg-[#11141B] border border-[#67B996]/35 text-[#67B996]">
+              外围遗物：{c03Collection.collectedRelicCount} / {c03Collection.totalRelicCount}
+            </span>
+          </div>
+        </div>
+
+        {/* Pending Entitlements Backfill */}
+        {c03PendingOverview.hasPendingClaims && (
+          <div
+            data-testid="v12-c03-pending-box"
+            className="p-3 bg-[#16241D] border border-[#4C9A7A]/45 rounded-xs flex flex-wrap items-center justify-between gap-2 text-xs"
+          >
+            <div className="text-[#9FD6B9] space-y-0.5">
+              <div className="font-semibold">检测到已完成合法来源的待补发权益：</div>
+              <div className="text-[11px] font-num">
+                {c03PendingOverview.totalPendingL2Qty > 0 &&
+                  `待补发 L2 样本×${c03PendingOverview.totalPendingL2Qty}（${c03PendingOverview.pendingL2Sources.length} 处来源） `}
+                {c03PendingOverview.pendingRelicSources.length > 0 &&
+                  `待收录支线遗物×${c03PendingOverview.pendingRelicSources.length} 件`}
+              </div>
+            </div>
+            {onClaimC03Pending && (
+              <button
+                type="button"
+                data-testid="v12-c03-claim-pending-btn"
+                disabled={isTerminalReadOnly}
+                onClick={() => {
+                  if (isTerminalReadOnly) return;
+                  onClaimC03Pending();
+                }}
+                className="px-3 py-1.5 text-xs font-semibold bg-[#4C9A7A] text-[#0D1114] disabled:opacity-45 rounded-xs cursor-pointer"
+              >
+                一键补领待结算权益
+              </button>
+            )}
+          </div>
+        )}
+
+        {/* 3 Continuous L2 Nodes Status */}
+        <div className="p-3 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-2">
+          <div className="text-xs font-semibold text-[#F5EFE3]">
+            三处原初 L2 持续采样点（冷却均自探索完成后起算，无理论保底时薪）
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-2 text-[11px]">
+            {Array.from(VOLUME12_C03_L2_CONTINUOUS_NODE_IDS).map((nId) => {
+              const cfg = VOLUME12_C03_NODE_MAP[nId];
+              const repCfg = VOLUME12_C03_REPEAT_NODE_MAP[nId];
+              const runtimeDef = resolveExplorationNode(nId);
+              const cd = getV12C03RepeatNodeCooldownState(state, nId, deterministicNow);
+              const prereq = runtimeDef ? isNodePrereqMet(state, runtimeDef, { ignoreOnMap: true }) : { ok: false, missingReasons: ['未配置'] };
+              const l2QtyText = Array.isArray(repCfg?.l2PerRun)
+                ? `${repCfg.l2PerRun[0]}–${repCfg.l2PerRun[1]}`
+                : String(repCfg?.l2PerRun ?? 1);
+              return (
+                <div
+                  key={nId}
+                  data-testid={`v12-c03-l2-node-${nId}`}
+                  className="p-2.5 bg-[#141821] border border-[#E8E2D5]/8 rounded-xs space-y-1"
+                >
+                  <div className="flex items-center justify-between gap-1 font-semibold text-[#E2C896]">
+                    <span>{cfg?.key} · {cfg?.name ?? nId}</span>
+                    <span className="font-num text-[#67B996]">单次 {l2QtyText} 份</span>
+                  </div>
+                  <div className="text-[10px] text-[#9CA6B8] font-num">
+                    探索耗时 {repCfg?.durationSec ?? 0}s · 冷却 {repCfg?.cooldownSec ?? 0}s
+                  </div>
+                  <div className="text-[10px]">
+                    {!prereq.ok ? (
+                      <span className="text-[#E07A68]">前置未满足：{prereq.missingReasons[0]}</span>
+                    ) : cd.remainingSec > 0 ? (
+                      <span className="text-[#E5A95E] font-num">冷却剩余：{cd.remainingSec}s</span>
+                    ) : (
+                      <span className="text-[#67B996]">已解锁 · 当前可前往对应地图采样</span>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* 7 Chapters Distinction */}
+        <div className="p-3 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-2">
+          <div className="text-xs font-semibold text-[#F5EFE3]">
+            外围七章完成度分类（主线必要 vs 可选支线 / 隐藏 / 重复）
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-[11px]">
+            {VOLUME12_C03_CHAPTER_META.map((ch) => {
+              const snap = getV12C03MainQuestProgressSnapshot(state, ch.questId);
+              const chNodes = Object.values(VOLUME12_C03_NODE_MAP).filter((n) => n.mapId === ch.mapId);
+              const doneByType = (t: 'main' | 'side' | 'hidden' | 'repeat') => {
+                const list = chNodes.filter((n) => n.type === t);
+                return {
+                  done: list.filter((n) => isV12C03NodeCompleted(state, n.nodeId)).length,
+                  total: list.length,
+                };
+              };
+              const mStat = doneByType('main');
+              const sStat = doneByType('side');
+              const hStat = doneByType('hidden');
+              const rStat = doneByType('repeat');
+              return (
+                <div key={ch.mapId} className="p-2 bg-[#141821] border border-[#E8E2D5]/8 rounded-xs space-y-1 font-num">
+                  <div className="font-semibold text-[#E2C896]">{ch.chapterTitle}</div>
+                  <div className="text-[10px] text-[#C8C0B0]">
+                    [主线必要] 节点 {mStat.done}/{mStat.total} · 目标 {snap?.totalCompletedCount ?? 0}/{snap?.totalObjectiveCount ?? 0}
+                  </div>
+                  <div className="text-[10px] text-[#8E8677]">
+                    [可选] 支线 {sStat.done}/{sStat.total} · 隐藏 {hStat.done}/{hStat.total} · 重复首次 {rStat.done}/{rStat.total}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* 14 Relics + 3 Achievements + 2 Titles */}
+        <div className="space-y-3" data-testid="v12-c03-collection-section">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-2 text-[11px]">
+            {c03Collection.achievements.map((ach) => (
+              <div
+                key={ach.config.achievementId}
+                className={`p-2.5 rounded-xs border space-y-1 ${
+                  ach.rewarded
+                    ? 'bg-[#15241D] border-[#4C9A7A]/45 text-[#CDECE0]'
+                    : 'bg-[#10141C] border-[#E8E2D5]/10 text-[#C8C0B0]'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-1 font-semibold">
+                  <span>{ach.config.name}</span>
+                  <span className="font-num text-[#E2C896]">
+                    {ach.progressCount}/{ach.config.requiredCount} · +{formatCompactCn(ach.config.copper)} 铜钱
+                  </span>
+                </div>
+                <div className="text-[10px] opacity-85">{ach.config.description}</div>
+                <div className="text-[10px]">
+                  {ach.rewarded ? '✓ 已达成并一次性结算' : '未达成（仅合法收录遗物后解锁）'}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px]">
+            {c03Collection.titles.map((t) => (
+              <div
+                key={t.config.titleId}
+                className={`p-2 rounded-xs border flex items-center justify-between gap-2 ${
+                  t.unlocked
+                    ? 'bg-[#19231E] border-[#C9A96E]/45 text-[#F5EFE3]'
+                    : 'bg-[#10141C] border-[#E8E2D5]/10 text-[#8E8677]'
+                }`}
+              >
+                <div>
+                  <span className="font-semibold text-[#E2C896]">【{t.config.name}】</span>
+                  <span className="text-[10px] ml-1.5">零属性纪念称号 · {t.config.source}</span>
+                </div>
+                <span className="shrink-0 font-num">
+                  {t.equipped ? '已佩戴' : t.unlocked ? '已解锁' : '未解锁'}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-[11px]">
+            {c03Collection.relics.map((rel) => (
+              <div
+                key={rel.config.relicId}
+                data-testid={`v12-c03-relic-${rel.config.relicId}`}
+                className={`p-2 rounded-xs border space-y-0.5 ${
+                  rel.collected
+                    ? 'bg-[#141E1A] border-[#4C9A7A]/40 text-[#E8E2D5]'
+                    : 'bg-[#10141C] border-[#E8E2D5]/8 text-[#7C766A]'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-1 font-semibold">
+                  <span>{rel.collected ? rel.config.name : `未收录遗珍（${rel.config.mapKey}区）`}</span>
+                  <span>{rel.collected ? '✓ 已收藏' : '未收藏'}</span>
+                </div>
+                <div className="text-[10px]">
+                  {rel.collected
+                    ? rel.config.description
+                    : `来源：完成对应独立支线（${rel.config.sourceQuestId}）首次领奖后收录`}
+                </div>
               </div>
             ))}
           </div>

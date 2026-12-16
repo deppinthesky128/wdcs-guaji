@@ -7,7 +7,10 @@ import {
 } from '../data/titlesData';
 import { GameState } from '../types';
 import { ensureCombatBuildState } from './combatBuildSystem';
-import { isV12C03StageActivatedInBuild } from './volume12Content03System';
+import {
+  isV12C03StageActivatedInBuild,
+  syncV12C03CollectionTitles,
+} from './volume12Content03System';
 import { checkGlobalStateMutationAllowed } from './volume12System';
 
 export interface TitleBonusSummary {
@@ -50,6 +53,7 @@ export function syncUnlockedTitles(state: GameState): string[] {
   if (!checkGlobalStateMutationAllowed(state, '同步已解锁称号').allowed) {
     return [...(state.combatBuild?.unlockedTitles ?? [])];
   }
+  syncV12C03CollectionTitles(state);
   const cb = ensureCombatBuildState(state);
   const seen = new Set<string>();
   const deduped: string[] = [];

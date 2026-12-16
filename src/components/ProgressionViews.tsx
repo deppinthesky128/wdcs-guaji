@@ -286,7 +286,15 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
                       ...(q.rewards.items ?? []).map(
                         (it) => `${getDisplayItem(state, it.itemId)?.name ?? it.itemId}×${it.count}`
                       ),
-                      c03SideSpec ? `遗物权益：${c03SideSpec.rewards.relicName}（待 IMPL-C 图鉴激活）` : null,
+                      c03SideSpec
+                        ? `遗物权益：${c03SideSpec.rewards.relicName}${
+                            state.volume12?.c03Relics?.[c03SideSpec.rewards.relicId]
+                              ? '（已收录外围图鉴）'
+                              : entry?.status === 'claimed'
+                                ? '（可于外围总览补领）'
+                                : '（领奖后自动收录）'
+                          }`
+                        : null,
                     ]
                       .filter(Boolean)
                       .join(' · ')}

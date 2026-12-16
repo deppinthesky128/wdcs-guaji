@@ -36,6 +36,7 @@ import {
   VOLUME12_C03_SIDE_QUEST_MAP,
   getV12C03RuntimeNodeDef,
   getV12C03RuntimeSideQuestDef,
+  grantUniqueV12C03Relic,
   tryTriggerV12C03RewardSettlement,
 } from './volume12Content03System';
 import {
@@ -1688,6 +1689,7 @@ export function claimQuestReward(
         claimedAt: now,
         pendingRelicId: c03Sq.rewards.relicId,
       };
+      grantUniqueV12C03Relic(state, def.id, now);
     } else if (def.type === 'side' && def.id.startsWith('q_v12_side_')) {
       grantUniqueV12Relic(state, def.id, Date.now());
     }

@@ -274,7 +274,6 @@ export const TITLE_CATALOG: Record<string, TitleDefinition> = {
     source: '第十二卷 · 万古纪元遗珍收藏（集齐外围8件纪元遗物并结算成就【万古皆祭】）',
     description: '你见证了被大祭反复抹去的诸纪元，也记住了那些不曾熄灭的灯火。零属性纪念称号。',
     equippedBonuses: {},
-    pendingActivationStage: 'IMPL-C',
   },
   '断界问道者': {
     id: V12_C03_SEVERING_SEEKER_TITLE_ID,
@@ -283,7 +282,6 @@ export const TITLE_CATALOG: Record<string, TitleDefinition> = {
     source: '第十二卷 · 堕道法则遗珍收藏（集齐缓冲6件纪元遗物并结算成就【大道不屈】）',
     description: '在十凶堕化与祭道蜕变之间，你以自身道则寻到一条不借原初物质的路。零属性纪念称号。',
     equippedBonuses: {},
-    pendingActivationStage: 'IMPL-C',
   },
   '堤坝跨越先行者': {
     name: '堤坝跨越先行者',

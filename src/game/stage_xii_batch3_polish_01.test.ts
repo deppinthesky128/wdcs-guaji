@@ -203,7 +203,8 @@ function createLockedV12State(now = 1_780_000_000_000, withActiveAltarBattle = f
 describe('Stage XII-BATCH3-POLISH-01: 终局只读状态 UI 视觉对齐', () => {
   it('Volume12View 普通存档：净蚀、祭坛攻击（含碎裂节点保持禁用）、撤回、触发最终战及结局按钮保持原有可用条件', () => {
     const now = 1_780_000_000_000;
-    const inactiveState = createNormalV12State(now);
+    const inactiveState = createNormalV12State(now, true);
+    inactiveState.volume12!.v12Corruption = 25;
     const counts = {
       purify: 0,
       pill: [] as string[],
@@ -241,7 +242,7 @@ describe('Stage XII-BATCH3-POLISH-01: 终局只读状态 UI 视觉对齐', () =>
     assert.equal(inactiveHtml.includes('v12-global-readonly-banner'), false);
 
     const inactiveButtons = inspectRenderedButtons(Volume12View, inactiveProps);
-    const purifyBtn = findButtonByLabel(inactiveButtons, '免费静心净蚀');
+    const purifyBtn = findButtonByLabel(inactiveButtons, '静心调息');
     const pill1Btn = findButtonByLabel(inactiveButtons, '清源稳神丹');
     const pill2Btn = findButtonByLabel(inactiveButtons, '净世莲心露');
     const forceBtn = findButtonByLabel(inactiveButtons, '路线A·强攻破源');
@@ -324,7 +325,7 @@ describe('Stage XII-BATCH3-POLISH-01: 终局只读状态 UI 视觉对齐', () =>
 
     const inactiveButtons = inspectRenderedButtons(Volume12View, inactiveProps);
     const expectedInactiveLockedLabels = [
-      '免费静心净蚀',
+      '静心调息',
       '清源稳神丹',
       '净世莲心露',
       '路线A·强攻破源',
@@ -349,7 +350,7 @@ describe('Stage XII-BATCH3-POLISH-01: 终局只读状态 UI 视觉对齐', () =>
 
     const activeButtons = inspectRenderedButtons(Volume12View, activeProps);
     const expectedActiveLockedLabels = [
-      '免费静心净蚀',
+      '静心调息',
       '清源稳神丹',
       '净世莲心露',
       '攻击第 1 枚节点',

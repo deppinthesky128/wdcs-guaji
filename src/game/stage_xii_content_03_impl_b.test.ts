@@ -958,9 +958,9 @@ describe('Stage XII-CONTENT-03-IMPL-B · B01-B50 Real Combat Verification Suite'
   it('B46-B50 · IMPL-C remains dormant, XII-17 gate & XII-22/24/V11/Schema 9/REALMS=30/P0-P10 preserved, and B-9 simulation & economy metrics', () => {
     const now = 1_772_000_000_000;
     const s = createImplBState('隔离与锚点', now);
-    // B46: IMPL-C assets stay isolated
-    assert.equal(isV12C03StageActivatedInBuild('IMPL-C'), false);
-    assert.equal(getV12C03CalmBreathStatus(s, now).activatedInCurrentBuild, false);
+    // B46: IMPL-C activated in build, while invalid/unearned sources & un-unlocked C03 titles stay isolated
+    assert.equal(isV12C03StageActivatedInBuild('IMPL-C'), true);
+    assert.equal(getV12C03CalmBreathStatus(s, now).activatedInCurrentBuild, true);
     assert.equal(tryTriggerV12C03RewardSettlement(s, 'node_v12_m14_l2_continuous_harvest').ok, false);
     assert.equal(getItemCount(s, ITEMS.mat_v12_primordial_l2_sample.id), 0);
     assert.equal(s.combatBuild.unlockedTitles.includes(V12_C03_ETERNAL_WITNESS_TITLE_NAME), false);

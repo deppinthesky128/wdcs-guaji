@@ -81,6 +81,7 @@ import {
   triggerAltarFinalBattle,
   useV12PurificationPill,
 } from './systems/volume12System';
+import { executeV12CalmBreath } from './systems/volume12Content03System';
 import {
   testPrepareV12AuthorityEvidenceUpTo,
   testRecordV12CombatVictory,
@@ -476,7 +477,12 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
     assert.equal(pillRes.ok, true);
     assert.equal(state.volume12?.v12Corruption, 20);
 
-    assert.equal(purifyV12CorruptionSafely(state, 15).value, 5);
+    assert.equal(purifyV12CorruptionSafely(state, 15).ok, false);
+    assert.equal(state.volume12?.v12Corruption, 20);
+    state.currentMapId = 'xii_m01_wan_hun_ferry';
+    const calmRes = executeV12CalmBreath(state, Date.now());
+    assert.equal(calmRes.ok, true);
+    assert.equal(calmRes.afterCorruption, 5);
     assert.ok(getV12CorruptionResistance(state) <= 0.85);
   });
 

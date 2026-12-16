@@ -337,7 +337,6 @@ import {
   getEffectiveRealmDisplay,
   isV12EndingIrreversible,
   normalizeV12EndingType,
-  purifyV12CorruptionSafely,
   reopenAltarBreakWindowWithSageResonance,
   resolveVolume12Ending,
   retreatAltarFinalBattle,
@@ -345,6 +344,10 @@ import {
   unequipV12ResonanceInscription,
   useV12PurificationPill,
 } from './game/systems/volume12System';
+import {
+  claimPendingV12C03Rewards,
+  executeV12CalmBreath,
+} from './game/systems/volume12Content03System';
 import { equipTitle } from './game/systems/titlesSystem';
 import type { EquipInventoryItemOptions } from './game/systems/inventorySystem';
 import {
@@ -3610,6 +3613,14 @@ export default function App() {
             initialMapId={preferredExplorationMapId}
             onAcceptQuest={handleAcceptQuest}
             onClaimQuest={handleClaimQuest}
+            onClaimC03Pending={() => {
+              mutateGame((d) => {
+                const res = claimPendingV12C03Rewards(d);
+                persistIfFormal(d);
+                showToast(res.reason);
+              });
+              soundEngine.playClick();
+            }}
             onCancelSurvey={handleStopActivity}
             onInvestigateNode={handleInvestigateNode}
             onStartTimedExploration={handleStartTimedExploration}
@@ -4481,9 +4492,17 @@ export default function App() {
             }}
             onPurifyCorruption={() => {
               mutateGame((d) => {
-                const res = purifyV12CorruptionSafely(d, 40);
+                const res = executeV12CalmBreath(d);
                 persistIfFormal(d);
                 showToast(res.message);
+              });
+              soundEngine.playClick();
+            }}
+            onClaimC03Pending={() => {
+              mutateGame((d) => {
+                const res = claimPendingV12C03Rewards(d);
+                persistIfFormal(d);
+                showToast(res.reason);
               });
               soundEngine.playClick();
             }}

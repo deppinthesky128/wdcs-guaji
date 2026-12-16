@@ -82,6 +82,7 @@ import {
   V12_CORRUPTION_RESIST_CAP,
   validateV12BadEndingEvidence,
 } from './systems/volume12System';
+import { executeV12CalmBreath } from './systems/volume12Content03System';
 import {
   testPrepareV12AuthorityEvidenceUpTo,
   testSetV12ResearchTrackProgress,
@@ -2312,38 +2313,46 @@ describe('Stage XII-BATCH3-3A4-3: R29 13阶境界被动抗蚀与 0.85 总抗蚀�
     assert.equal(checkGlobalSaveWriteAccess(onFatal, ENTERED_AT + 25_000, '继续推进').allowed, false);
   });
 
-  it('3A4-3-06 (P2-03 E19): purifyV12CorruptionSafely 拒绝 NaN / Infinity / 负数且零副作用，保留 0 与终局锁定拒写', () => {
+  it('3A4-3-06 (P2-03 E19 / IMPL-C): legacy purifyV12CorruptionSafely 永久禁用，静心调息拒绝非法状态与零侵蚀并安全减蚀', () => {
     const s = create3A43State('净蚀输入校验');
+    s.currentMapId = 'xii_m01_wan_hun_ferry';
     s.volume12!.v12Corruption = 42.5;
     const initNote = '初始净蚀记录';
     s.volume12!.lastActionNote = initNote;
 
-    for (const badAmt of [Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY, -1, -0.01]) {
-      const res = purifyV12CorruptionSafely(s, badAmt, ENTERED_AT + 2_000);
-      assert.equal(res.ok, false, `amount=${String(badAmt)} must be rejected`);
+    // Legacy unlimited purify rejects all calls (invalid & valid positive/0) without side effects
+    for (const amt of [Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY, -1, -0.01, 0, 20, 40]) {
+      const res = purifyV12CorruptionSafely(s, amt, ENTERED_AT + 2_000);
+      assert.equal(res.ok, false, `legacy purify amount=${String(amt)} must be rejected`);
       assert.equal(res.value, 42.5);
       assert.equal(s.volume12?.v12Corruption, 42.5);
       assert.equal(s.volume12?.lastActionNote, initNote);
     }
 
-    // Valid 0 succeeds safely
-    const zeroRes = purifyV12CorruptionSafely(s, 0, ENTERED_AT + 3_000);
-    assert.equal(zeroRes.ok, true);
-    assert.equal(zeroRes.value, 42.5);
-    assert.equal(s.volume12?.v12Corruption, 42.5);
-
-    // Valid positive amount purifies cleanly
-    const posRes = purifyV12CorruptionSafely(s, 20, ENTERED_AT + 4_000);
+    // executeV12CalmBreath reduces by 15 cleanly and writes 600s cooldown
+    const posRes = executeV12CalmBreath(s, ENTERED_AT + 4_000);
     assert.equal(posRes.ok, true);
-    assert.equal(posRes.value, 22.5);
+    assert.equal(posRes.afterCorruption, 27.5);
+    assert.equal(s.volume12?.v12Corruption, 27.5);
+    assert.equal(s.volume12?.calmBreathReadyAtMs, ENTERED_AT + 604_000);
+
+    // Zero corruption refuses without consuming cooldown
+    const zeroState = create3A43State('零侵蚀静心');
+    zeroState.currentMapId = 'xii_m01_wan_hun_ferry';
+    zeroState.volume12!.v12Corruption = 0;
+    zeroState.volume12!.calmBreathReadyAtMs = 0;
+    const zeroRes = executeV12CalmBreath(zeroState, ENTERED_AT + 5_000);
+    assert.equal(zeroRes.ok, false);
+    assert.equal(zeroState.volume12?.calmBreathReadyAtMs, 0);
 
     // Locked corruption_ending state rejects purification
     s.currentMapId = 'xii_m24_primordial_ultimate_altar';
     s.volume12!.v12Corruption = 99.5;
-    settleV12CorruptionExposure(s, 10, 'xii_m24_primordial_ultimate_altar', { isOffline: false, now: ENTERED_AT + 5_000 });
+    settleV12CorruptionExposure(s, 10, 'xii_m24_primordial_ultimate_altar', { isOffline: false, now: ENTERED_AT + 605_000 });
     assert.equal(s.volume12?.endingLocked, true);
-    const lockedPurify = purifyV12CorruptionSafely(s, 40, ENTERED_AT + 6_000);
+    const lockedPurify = purifyV12CorruptionSafely(s, 40, ENTERED_AT + 606_000);
     assert.equal(lockedPurify.ok, false);
+    assert.equal(executeV12CalmBreath(s, ENTERED_AT + 606_000).ok, false);
     assert.equal(s.volume12?.v12Corruption, 100);
   });
 

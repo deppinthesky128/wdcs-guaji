@@ -49,6 +49,8 @@ import {
   VOLUME12_C03_NODE_MAP,
   VOLUME12_C03_PUZZLE_MAP,
   getV12C03ChapterMetaByMapId,
+  getV12C03PendingEntitlementsOverview,
+  isV12C03StageActivatedInBuild,
 } from '../game/systems/volume12Content03System';
 import { VOLUME12_C03_SIDE_QUESTS } from '../game/data/volume12Content03Data';
 import { getItemCount } from '../game/systems/inventorySystem';
@@ -95,6 +97,7 @@ import { canAcceptQuest } from '../game/systems/questSystem';
 interface ExplorationViewProps {
   onAcceptQuest?: (id: string) => void;
   onClaimQuest?: (id: string) => void;
+  onClaimC03Pending?: () => void;
   onCancelSurvey?: () => void;
   state: GameState;
   initialMapId?: string;
@@ -220,7 +223,7 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
   state,
   initialMapId,
   initialSubTab,
-  onInvestigateNode, onAcceptQuest, onClaimQuest, onCancelSurvey,
+  onInvestigateNode, onAcceptQuest, onClaimQuest, onClaimC03Pending, onCancelSurvey,
   onStartTimedExploration,
   onSubmitPuzzle,
   onRevealPuzzleHint,
@@ -1806,7 +1809,10 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                 : <span>先完成本图主线观测，再调查支线起点。</span>}
             </section>
           )}
-          {c03ChapterMeta && isMapUnlocked && (
+          {c03ChapterMeta && isMapUnlocked && (() => {
+            const c03PendingOverview = getV12C03PendingEntitlementsOverview(state);
+            const c03L2Held = getItemCount(state, 'mat_v12_primordial_l2_sample');
+            return (
             <section
               data-testid={`c03-chapter-banner-${c03ChapterMeta.mapId}`}
               className="border border-[#C9A96E]/35 bg-[#151921] p-4 rounded-xs space-y-3 text-xs text-[#BDB5A5]"
@@ -1818,10 +1824,39 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                     {c03ChapterMeta.chapterTitle}
                   </h3>
                 </div>
-                <span className="font-num text-[11px] text-[#8E8677]">
-                  章节节点：{activeSummary.mainDone + activeSummary.sideDone + activeSummary.hiddenDone}/{activeSummary.mainTotal + activeSummary.sideTotal + activeSummary.hiddenTotal + activeSummary.repeatableTotal}（主线 {activeSummary.mainDone}/{activeSummary.mainTotal} · 支线 {activeSummary.sideDone}/{activeSummary.sideTotal} · 隐藏 {activeSummary.hiddenDone}/{activeSummary.hiddenTotal} · 重复 {activeSummary.repeatableTotal}）
-                </span>
+                <div className="flex flex-wrap items-center gap-2 font-num text-[11px] text-[#8E8677]">
+                  <span className="px-2 py-0.5 bg-[#12161E] border border-[#E8E2D5]/10 rounded-xs text-[#E2C896]">
+                    L2 样本持有：{c03L2Held} / 199
+                  </span>
+                  <span>
+                    章节节点：{activeSummary.mainDone + activeSummary.sideDone + activeSummary.hiddenDone}/{activeSummary.mainTotal + activeSummary.sideTotal + activeSummary.hiddenTotal + activeSummary.repeatableTotal}（主线 {activeSummary.mainDone}/{activeSummary.mainTotal} · 支线 {activeSummary.sideDone}/{activeSummary.sideTotal} · 隐藏 {activeSummary.hiddenDone}/{activeSummary.hiddenTotal} · 重复 {activeSummary.repeatableTotal}）
+                  </span>
+                </div>
               </div>
+
+              {c03PendingOverview.hasPendingClaims && (
+                <div className="p-2.5 bg-[#19221C] border border-[#4C9A7A]/40 rounded-xs flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[11px] text-[#7EC8A7]">
+                    存在合法待补领权益：
+                    {c03PendingOverview.totalPendingL2Qty > 0
+                      ? ` 原初 L2 样本×${c03PendingOverview.totalPendingL2Qty}`
+                      : ''}
+                    {c03PendingOverview.pendingRelicSources.length > 0
+                      ? ` 收藏遗物×${c03PendingOverview.pendingRelicSources.length}`
+                      : ''}
+                  </span>
+                  {onClaimC03Pending && (
+                    <button
+                      type="button"
+                      data-testid="exploration-c03-claim-pending-btn"
+                      onClick={() => onClaimC03Pending()}
+                      className="px-2.5 py-1 text-[11px] font-semibold bg-[#4C9A7A] text-[#0D1114] rounded-xs cursor-pointer"
+                    >
+                      补领延迟权益
+                    </button>
+                  )}
+                </div>
+              )}
 
               {c03ChapterMeta.mapId === 'xii_m14_ominous_infection_plain' && (() => {
                 const p05Id = 'puz_v12_m14_primordial_isolation_array';
@@ -1865,6 +1900,7 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                     {c03MapSideQuests.map((sq) => {
                       const qStatus = state.quests[sq.questId]?.status;
+                      const relicCollected = Boolean(state.volume12?.c03Relics?.[sq.rewards.relicId]);
                       const canAcc = !qStatus && canAcceptQuest(state, sq.questId);
                       return (
                         <div
@@ -1878,7 +1914,9 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                             </div>
                             <div className="text-[11px] text-[#8E8677]">
                               {qStatus === 'claimed'
-                                ? `已领取 · 遗物【${sq.rewards.relicName}】待 IMPL-C 激活`
+                                ? relicCollected
+                                  ? `已领取 · 已收录遗物【${sq.rewards.relicName}】`
+                                  : `已领取 · 遗物【${sq.rewards.relicName}】可补领`
                                 : qStatus === 'completed'
                                   ? '目标已完成，可领奖'
                                   : qStatus === 'active'
@@ -1919,7 +1957,8 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                 </div>
               )}
             </section>
-          )}
+            );
+          })()}
           {/* Exploration Nodes Grouped by A / B / C / D */}
           <div className="space-y-5">
             {CATEGORY_META.map((cat) => {
@@ -2011,7 +2050,9 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                           ? Boolean(exp.puzzles[node.puzzleId]?.solved)
                           : false;
                         const c03NodeSpec = VOLUME12_C03_NODE_MAP[node.id];
-                        const isDelayedL2Node = VOLUME12_C03_DELAYED_L2_CONTINUOUS_NODE_IDS.has(node.id);
+                        const isContinuousL2Node = VOLUME12_C03_DELAYED_L2_CONTINUOUS_NODE_IDS.has(node.id);
+                        const isDelayedL2Node =
+                          isContinuousL2Node && !isV12C03StageActivatedInBuild('IMPL-C');
                         const prepLabel =
                           c03NodeSpec?.mechanismPrep?.flag &&
                           (state.lore?.plotFlags ?? []).includes(c03NodeSpec.mechanismPrep.flag)

@@ -15,8 +15,9 @@ import {
   attemptV12R29InternalBreakthrough, canTravelVolume12Map, enterVolume12,
   evaluateV12ShatterOriginReadiness, getV12ResonanceSlotUnlockStatus,
   purifyV12CorruptionSafely, recordV12DaoTraceSource, resolveVolume12Ending,
-  syncVolume12Progress, triggerAltarFinalBattle,
+  syncVolume12Progress, triggerAltarFinalBattle, useV12PurificationPill,
 } from './systems/volume12System';
+import { executeV12CalmBreath } from './systems/volume12Content03System';
 import { toggleModPack } from './systems/characterAppearanceSystem';
 import { startCombatActivity, stopActivityIfLeavingCombatMap } from './systems/combatSystem';
 import { advanceGame } from './systems/engine';
@@ -160,7 +161,13 @@ function route(s: GameState, side = false, start = base) {
     console.log('claimed', id, s.currentMapId, s.volume12!.authorityLevel, s.volume12!.daoTraceInsight);
   }
   function tick() {
-    if ((s.volume12?.v12Corruption ?? 0) > 40) assert.ok(purifyV12CorruptionSafely(s).ok);
+    if ((s.volume12?.v12Corruption ?? 0) > 40) {
+      const cb = executeV12CalmBreath(s, now());
+      if (!cb.ok) {
+        addItemToInventory(s, 'pill_v12_clear_origin_elixir', 1);
+        assert.ok(useV12PurificationPill(s, 'pill_v12_clear_origin_elixir').ok);
+      }
+    }
     cursor += 500;
     return advanceGame(s, 0.5, { now: cursor, speedMultiplier: 1, rng: () => 0.5 });
   }
