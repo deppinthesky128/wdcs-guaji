@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "stage": "Stage XII-CONTENT-04-FROZEN-CONFIG-01",
+    "generatedAt": "2026-12-16T00:00:00.000Z"
+  },
+  "cases": [
+    {
+      "id": "T-C04-01",
+      "phase": "IMPL-A",
+      "target": "exploration-node-config",
+      "assertion": "核验86节点注册齐全（37主/21支/16隐/12重）、10旧节点ID/耗时/奖励未篡改、展示编号17-05/18-03/20-04/20-05/21-03精确对齐。"
+    },
+    {
+      "id": "T-C04-02",
+      "phase": "IMPL-A",
+      "target": "main-quest-compat",
+      "assertion": "6条旧主线已claimed或已完成旧档在接入追加目标后零回锁、零重发奖励；P6/P7无新增间接硬锁。"
+    },
+    {
+      "id": "T-C04-03",
+      "phase": "IMPL-A",
+      "target": "puzzles-10-36",
+      "assertion": "10机关36阶段答题校验正确与错答隔离；K03独立发奖 rew_c04_puz_k03；K05/K07不覆盖19-12/20-05历史奖励；K06可于迎战镇殿仙帝前完成。"
+    },
+    {
+      "id": "T-C04-04",
+      "phase": "IMPL-A",
+      "target": "repeatable-and-hidden",
+      "assertion": "12重复节点冷却严格按 completedAt + cooldownSec * 1000 持久化，第2+次严禁掉L2与道痕；16隐藏事件零随机门坎且19-22正确受palace_emperor击杀前置。"
+    },
+    {
+      "id": "T-C04-05",
+      "phase": "IMPL-B",
+      "target": "ten-palaces-isolation",
+      "assertion": "12新Boss严禁使用v12_ancestor或写入ancestorsTracker；仅轮灭帝侍具1次18%(10%)2s无盾复生且不接R0-R4；仅最终击杀结算奖励与挑战进度。"
+    },
+    {
+      "id": "T-C04-06",
+      "phase": "IMPL-B",
+      "target": "ten-palaces-mechanics",
+      "assertion": "逐一实测血源(0.8%/cap20%)、枯寂(6s/12s -35%)、蚀道(6层5s -25%)、轮灭、虚无(8s互斥30%/-20%)、葬世(8层1.6x无额外事件)、魂寂(7s/14s 6s/4s)、逆命(35%防致死跳过单次15%/8%)、万秽(5s/10s 1.8/0.9走applyV12Corruption不双重减免)、归源(6s/12s 10%/7%限2次有盾跳过)。"
+    },
+    {
+      "id": "T-C04-07",
+      "phase": "IMPL-B",
+      "target": "core-3-boss-prep",
+      "assertion": "万帝镇守使3→1层共振且无半血脉冲/召唤/回层；镇殿仙帝phases=[]并按K06<2 / >=2 / 4切换1.20→1.10→1.00；深渊投影8/6/6三态互斥且K09/K10独立叠加，绝不提前写XII-24或P8。"
+    },
+    {
+      "id": "T-C04-08",
+      "phase": "IMPL-C",
+      "target": "reward-ledger-and-collection",
+      "assertion": "92条唯一settlementSourceId结算零重领（486.5M铜钱/240L1/12L2/36丹/26黑金/0道痕/0属性点）；12支线 q_v12_c04_side_01..12 解耦主线与12遗物一对一发放；3成就与2零属性称号正确激活（TITLE_CATALOG=40）。"
+    },
+    {
+      "id": "T-C04-09",
+      "phase": "ALL",
+      "target": "schema9-and-boundaries",
+      "assertion": "Schema 9、REALMS.length===30、R29内部成长、P0-P10、199份L2总需、150道痕上限、0.85抗蚀上限、静心调息-15/600s、古地府独立及XII-22/23/24边界全面回归通过。"
+    }
+  ]
+}

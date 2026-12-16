@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "stage": "Stage XII-CONTENT-04-FROZEN-CONFIG-01",
+    "generatedAt": "2026-12-16T00:00:00.000Z",
+    "policy": "CFG-B: 万帝镇守使、十殿亲随与深渊投影均设为独立章节挑战/可选挑战记录（state.volume12.c04ChapterChallenges），绝不改写6条既定主线领奖条件，亦不新增 P6/P7/XII-22 强制硬锁。"
+  },
+  "challenges": [
+    {
+      "challengeId": "chg_v12_c04_city_warden",
+      "category": "optional_bastion_challenge",
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "name": "万帝镇守使 · 城心试炼",
+      "targetMonsterIds": [
+        "v12_boss_core_city_warden"
+      ],
+      "requiredCount": 1,
+      "blocksMainQuestClaim": false,
+      "blocksAuthorityUpgrade": false,
+      "gatesXii22": false,
+      "linkedOptionalPrep": [
+        "puz_v12_c04_k03_bastion_array",
+        "q_v12_c04_side_03"
+      ]
+    },
+    {
+      "challengeId": "chg_v12_c04_ten_palaces",
+      "category": "ten_palaces_chapter_challenge",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "name": "黑暗十殿亲随 · 逐殿溯源挑战",
+      "targetMonsterIds": [
+        "v12_boss_core_attendant_blood",
+        "v12_boss_core_attendant_wither",
+        "v12_boss_core_attendant_erosion",
+        "v12_boss_core_attendant_cycle",
+        "v12_boss_core_attendant_void",
+        "v12_boss_core_attendant_burial",
+        "v12_boss_core_attendant_soul",
+        "v12_boss_core_attendant_reversal",
+        "v12_boss_core_attendant_defilement",
+        "v12_boss_core_attendant_origin"
+      ],
+      "requiredPerMonsterCount": 1,
+      "blocksMainQuestClaim": false,
+      "blocksPalaceEmperorChallenge": false,
+      "blocksAuthorityUpgrade": false,
+      "gatesXii22": false,
+      "usedByTitleUnlock": "title_v12_c04_emperor_tracer",
+      "countsForTenAncestorsKill": false
+    },
+    {
+      "challengeId": "chg_v12_c04_consciousness_echo",
+      "category": "abyss_echo_chapter_challenge",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "name": "高原意识 · 深渊投影挑战",
+      "targetMonsterIds": [
+        "v12_boss_core_consciousness_echo"
+      ],
+      "requiredCount": 1,
+      "blocksMainQuestClaim": false,
+      "blocksAuthorityUpgrade": false,
+      "gatesXii22": false,
+      "doesNotGrantP8OrEndgameResearch": true
+    }
+  ],
+  "preservedMainQuestBossReference": {
+    "monsterId": "v12_boss_core_palace_emperor",
+    "name": "始祖亲随镇殿仙帝",
+    "questId": "q_v12_ch6_02_stone_palaces",
+    "preservesExistingObjectiveRequirement": true
+  }
+}

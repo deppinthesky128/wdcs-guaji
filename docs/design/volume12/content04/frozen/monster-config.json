@@ -1,0 +1,747 @@
+{
+  "meta": {
+    "stage": "Stage XII-CONTENT-04-FROZEN-CONFIG-01",
+    "generatedAt": "2026-12-16T00:00:00.000Z",
+    "totalCount": 14,
+    "preservedCount": 2,
+    "newBossCount": 12,
+    "tenAncestorsIsolationEnforced": true
+  },
+  "monsters": [
+    {
+      "id": "v12_mob_core_legion_xianwang",
+      "name": "军团诡异仙王",
+      "status": "existing_preserved",
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "tier": "normal",
+      "minAuthority": "P5",
+      "level": 338,
+      "hp": 2.5e+26,
+      "atk": 2.2e+25,
+      "def": 1.3e+25,
+      "attackSpeed": 1.25,
+      "hitRate": 0.99,
+      "dodgeRate": 0.25,
+      "ignoreDefRate": null,
+      "ignoreDodgeRate": null,
+      "critDmgReduction": null,
+      "element": "metal",
+      "xpReward": 400000000000000000000,
+      "cultivationReward": 8e+21,
+      "copperMin": 20000000,
+      "copperMax": 30000000,
+      "drops": [
+        {
+          "itemId": "mat_v12_core_black_gold",
+          "chance": 0.75,
+          "minQty": 1,
+          "maxQty": 2
+        }
+      ],
+      "respawnSec": null,
+      "effectiveRespawnSec": 0,
+      "phases": [],
+      "bossCategory": null,
+      "v12BossCategory": null,
+      "excludeFromBossCategory": false,
+      "targetOrder": 2,
+      "countsAsTenAncestor": false,
+      "writesAncestorsTracker": false,
+      "onDefeatPlotFlags": [],
+      "linkedQuests": [
+        "q_v12_ch6_01_bastion"
+      ],
+      "productionBaselineVerified": {
+        "hp": 2.5e+26,
+        "atk": 2.2e+25,
+        "def": 1.3e+25,
+        "attackSpeed": 1.25,
+        "phasesLength": 0
+      }
+    },
+    {
+      "id": "v12_boss_core_palace_emperor",
+      "name": "始祖亲随镇殿仙帝",
+      "title": "第六篇·十殿亲随仙帝统帅",
+      "status": "existing_preserved_mech_activated",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "tier": "boss",
+      "minAuthority": "P5",
+      "level": 352,
+      "hp": 8e+27,
+      "atk": 9.5e+25,
+      "def": 5.2e+25,
+      "attackSpeed": 1.45,
+      "hitRate": 0.99,
+      "dodgeRate": 0.35,
+      "ignoreDefRate": 0.64,
+      "ignoreDodgeRate": 0.62,
+      "critDmgReduction": 0.62,
+      "element": "metal",
+      "xpReward": 1.2e+22,
+      "cultivationReward": 2.5e+23,
+      "copperMin": 260000000,
+      "copperMax": 380000000,
+      "drops": [
+        {
+          "itemId": "mat_v12_core_black_gold",
+          "chance": 1,
+          "minQty": 6,
+          "maxQty": 10
+        },
+        {
+          "itemId": "eq_v12_t3_void_step_greaves",
+          "chance": 0.25,
+          "minQty": 1,
+          "maxQty": 1
+        }
+      ],
+      "respawnSec": 3600,
+      "effectiveRespawnSec": 5400,
+      "phases": [],
+      "bossCategory": "xiandi",
+      "v12BossCategory": null,
+      "excludeFromBossCategory": false,
+      "targetOrder": 8,
+      "countsAsTenAncestor": false,
+      "writesAncestorsTracker": false,
+      "onDefeatPlotFlags": [
+        "flag_v12_ch6_palace_guard_cleared"
+      ],
+      "linkedQuests": [
+        "q_v12_ch6_02_stone_palaces"
+      ],
+      "productionBaselineVerified": {
+        "hp": 8e+27,
+        "atk": 9.5e+25,
+        "def": 5.2e+25,
+        "attackSpeed": 1.45,
+        "phasesLength": 0
+      }
+    },
+    {
+      "id": "v12_boss_core_city_warden",
+      "name": "万帝镇守使",
+      "title": "第六篇·万帝城阵枢统帅",
+      "status": "new_formal",
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "tier": "boss",
+      "minAuthority": "P5",
+      "level": 347,
+      "hp": 3.2e+27,
+      "atk": 6.8e+25,
+      "def": 2.4e+25,
+      "attackSpeed": 1.38,
+      "hitRate": 0.99,
+      "dodgeRate": 0.3,
+      "ignoreDefRate": 0.62,
+      "ignoreDodgeRate": 0.58,
+      "critDmgReduction": 0.6,
+      "element": "earth",
+      "xpReward": 4.2e+21,
+      "cultivationReward": 8.5e+22,
+      "copperMin": 65000000,
+      "copperMax": 95000000,
+      "drops": [
+        {
+          "itemId": "mat_v12_core_black_gold",
+          "chance": 1,
+          "minQty": 3,
+          "maxQty": 5
+        },
+        {
+          "itemId": "mat_v12_primordial_l1_fragment",
+          "chance": 0.8,
+          "minQty": 2,
+          "maxQty": 4
+        }
+      ],
+      "respawnSec": 2400,
+      "effectiveRespawnSec": 3600,
+      "phases": [],
+      "bossCategory": "xiandi",
+      "v12BossCategory": null,
+      "excludeFromBossCategory": false,
+      "targetOrder": 6,
+      "countsAsTenAncestor": false,
+      "writesAncestorsTracker": false,
+      "onDefeatPlotFlags": [
+        "flag_v12_c04_city_warden_defeated"
+      ],
+      "linkedQuests": [],
+      "productionBaselineVerified": null
+    },
+    {
+      "id": "v12_boss_core_attendant_blood",
+      "name": "血源帝侍",
+      "title": "黑暗第一殿 · 血源亲随",
+      "status": "new_formal",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "tier": "boss",
+      "minAuthority": "P5",
+      "level": 348,
+      "hp": 3.8e+27,
+      "atk": 7.2e+25,
+      "def": 2.6e+25,
+      "attackSpeed": 1.38,
+      "hitRate": 0.99,
+      "dodgeRate": 0.31,
+      "ignoreDefRate": 0.62,
+      "ignoreDodgeRate": 0.59,
+      "critDmgReduction": 0.6,
+      "element": "fire",
+      "xpReward": 5e+21,
+      "cultivationReward": 1e+23,
+      "copperMin": 72000000,
+      "copperMax": 105000000,
+      "drops": [
+        {
+          "itemId": "mat_v12_core_black_gold",
+          "chance": 1,
+          "minQty": 3,
+          "maxQty": 5
+        },
+        {
+          "itemId": "mat_v12_primordial_l1_fragment",
+          "chance": 0.75,
+          "minQty": 2,
+          "maxQty": 3
+        }
+      ],
+      "respawnSec": 2400,
+      "effectiveRespawnSec": 3600,
+      "phases": [],
+      "bossCategory": "xiandi",
+      "v12BossCategory": null,
+      "excludeFromBossCategory": false,
+      "targetOrder": 6,
+      "countsAsTenAncestor": false,
+      "writesAncestorsTracker": false,
+      "onDefeatPlotFlags": [
+        "flag_v12_c04_palace_01_cleared"
+      ],
+      "linkedQuests": [],
+      "productionBaselineVerified": null
+    },
+    {
+      "id": "v12_boss_core_attendant_wither",
+      "name": "枯寂帝侍",
+      "title": "黑暗第二殿 · 枯寂亲随",
+      "status": "new_formal",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "tier": "boss",
+      "minAuthority": "P5",
+      "level": 348,
+      "hp": 4e+27,
+      "atk": 7.4e+25,
+      "def": 2.75e+25,
+      "attackSpeed": 1.36,
+      "hitRate": 0.99,
+      "dodgeRate": 0.31,
+      "ignoreDefRate": 0.62,
+      "ignoreDodgeRate": 0.59,
+      "critDmgReduction": 0.6,
+      "element": "wood",
+      "xpReward": 5.2e+21,
+      "cultivationReward": 1.05e+23,
+      "copperMin": 75000000,
+      "copperMax": 108000000,
+      "drops": [
+        {
+          "itemId": "mat_v12_core_black_gold",
+          "chance": 1,
+          "minQty": 3,
+          "maxQty": 5
+        },
+        {
+          "itemId": "mat_v12_primordial_l1_fragment",
+          "chance": 0.75,
+          "minQty": 2,
+          "maxQty": 3
+        }
+      ],
+      "respawnSec": 2400,
+      "effectiveRespawnSec": 3600,
+      "phases": [],
+      "bossCategory": "xiandi",
+      "v12BossCategory": null,
+      "excludeFromBossCategory": false,
+      "targetOrder": 6,
+      "countsAsTenAncestor": false,
+      "writesAncestorsTracker": false,
+      "onDefeatPlotFlags": [
+        "flag_v12_c04_palace_02_cleared"
+      ],
+      "linkedQuests": [],
+      "productionBaselineVerified": null
+    },
+    {
+      "id": "v12_boss_core_attendant_erosion",
+      "name": "蚀道帝侍",
+      "title": "黑暗第三殿 · 蚀道亲随",
+      "status": "new_formal",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "tier": "boss",
+      "minAuthority": "P5",
+      "level": 349,
+      "hp": 4.3e+27,
+      "atk": 7.6e+25,
+      "def": 2.9e+25,
+      "attackSpeed": 1.4,
+      "hitRate": 0.99,
+      "dodgeRate": 0.32,
+      "ignoreDefRate": 0.62,
+      "ignoreDodgeRate": 0.6,
+      "critDmgReduction": 0.61,
+      "element": "water",
+      "xpReward": 5.6e+21,
+      "cultivationReward": 1.12e+23,
+      "copperMin": 78000000,
+      "copperMax": 112000000,
+      "drops": [
+        {
+          "itemId": "mat_v12_core_black_gold",
+          "chance": 1,
+          "minQty": 3,
+          "maxQty": 6
+        },
+        {
+          "itemId": "mat_v12_primordial_l1_fragment",
+          "chance": 0.8,
+          "minQty": 2,
+          "maxQty": 4
+        }
+      ],
+      "respawnSec": 2400,
+      "effectiveRespawnSec": 3600,
+      "phases": [],
+      "bossCategory": "xiandi",
+      "v12BossCategory": null,
+      "excludeFromBossCategory": false,
+      "targetOrder": 6,
+      "countsAsTenAncestor": false,
+      "writesAncestorsTracker": false,
+      "onDefeatPlotFlags": [
+        "flag_v12_c04_palace_03_cleared"
+      ],
+      "linkedQuests": [],
+      "productionBaselineVerified": null
+    },
+    {
+      "id": "v12_boss_core_attendant_cycle",
+      "name": "轮灭帝侍",
+      "title": "黑暗第四殿 · 轮灭亲随",
+      "status": "new_formal",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "tier": "boss",
+      "minAuthority": "P5",
+      "level": 349,
+      "hp": 4.2e+27,
+      "atk": 7.8e+25,
+      "def": 2.95e+25,
+      "attackSpeed": 1.4,
+      "hitRate": 0.99,
+      "dodgeRate": 0.32,
+      "ignoreDefRate": 0.63,
+      "ignoreDodgeRate": 0.6,
+      "critDmgReduction": 0.61,
+      "element": "earth",
+      "xpReward": 5.8e+21,
+      "cultivationReward": 1.15e+23,
+      "copperMin": 80000000,
+      "copperMax": 115000000,
+      "drops": [
+        {
+          "itemId": "mat_v12_core_black_gold",
+          "chance": 1,
+          "minQty": 3,
+          "maxQty": 6
+        },
+        {
+          "itemId": "mat_v12_primordial_l1_fragment",
+          "chance": 0.8,
+          "minQty": 2,
+          "maxQty": 4
+        }
+      ],
+      "respawnSec": 2400,
+      "effectiveRespawnSec": 3600,
+      "phases": [],
+      "bossCategory": "xiandi",
+      "v12BossCategory": null,
+      "excludeFromBossCategory": false,
+      "targetOrder": 6,
+      "countsAsTenAncestor": false,
+      "writesAncestorsTracker": false,
+      "onDefeatPlotFlags": [
+        "flag_v12_c04_palace_04_cleared"
+      ],
+      "linkedQuests": [],
+      "productionBaselineVerified": null
+    },
+    {
+      "id": "v12_boss_core_attendant_void",
+      "name": "虚无帝侍",
+      "title": "黑暗第五殿 · 虚无亲随",
+      "status": "new_formal",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "tier": "boss",
+      "minAuthority": "P5",
+      "level": 349,
+      "hp": 4.6e+27,
+      "atk": 8e+25,
+      "def": 3.1e+25,
+      "attackSpeed": 1.42,
+      "hitRate": 0.99,
+      "dodgeRate": 0.34,
+      "ignoreDefRate": 0.63,
+      "ignoreDodgeRate": 0.6,
+      "critDmgReduction": 0.61,
+      "element": "water",
+      "xpReward": 6.2e+21,
+      "cultivationReward": 1.25e+23,
+      "copperMin": 82000000,
+      "copperMax": 118000000,
+      "drops": [
+        {
+          "itemId": "mat_v12_core_black_gold",
+          "chance": 1,
+          "minQty": 4,
+          "maxQty": 6
+        },
+        {
+          "itemId": "mat_v12_primordial_l1_fragment",
+          "chance": 0.8,
+          "minQty": 2,
+          "maxQty": 4
+        }
+      ],
+      "respawnSec": 2400,
+      "effectiveRespawnSec": 3600,
+      "phases": [],
+      "bossCategory": "xiandi",
+      "v12BossCategory": null,
+      "excludeFromBossCategory": false,
+      "targetOrder": 6,
+      "countsAsTenAncestor": false,
+      "writesAncestorsTracker": false,
+      "onDefeatPlotFlags": [
+        "flag_v12_c04_palace_05_cleared"
+      ],
+      "linkedQuests": [],
+      "productionBaselineVerified": null
+    },
+    {
+      "id": "v12_boss_core_attendant_burial",
+      "name": "葬世帝侍",
+      "title": "黑暗第六殿 · 葬世亲随",
+      "status": "new_formal",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "tier": "boss",
+      "minAuthority": "P5",
+      "level": 350,
+      "hp": 5e+27,
+      "atk": 8.3e+25,
+      "def": 3.3e+25,
+      "attackSpeed": 1.38,
+      "hitRate": 0.99,
+      "dodgeRate": 0.32,
+      "ignoreDefRate": 0.63,
+      "ignoreDodgeRate": 0.61,
+      "critDmgReduction": 0.61,
+      "element": "earth",
+      "xpReward": 6.6e+21,
+      "cultivationReward": 1.32e+23,
+      "copperMin": 86000000,
+      "copperMax": 124000000,
+      "drops": [
+        {
+          "itemId": "mat_v12_core_black_gold",
+          "chance": 1,
+          "minQty": 4,
+          "maxQty": 6
+        },
+        {
+          "itemId": "mat_v12_primordial_l1_fragment",
+          "chance": 0.85,
+          "minQty": 3,
+          "maxQty": 4
+        }
+      ],
+      "respawnSec": 2400,
+      "effectiveRespawnSec": 3600,
+      "phases": [],
+      "bossCategory": "xiandi",
+      "v12BossCategory": null,
+      "excludeFromBossCategory": false,
+      "targetOrder": 6,
+      "countsAsTenAncestor": false,
+      "writesAncestorsTracker": false,
+      "onDefeatPlotFlags": [
+        "flag_v12_c04_palace_06_cleared"
+      ],
+      "linkedQuests": [],
+      "productionBaselineVerified": null
+    },
+    {
+      "id": "v12_boss_core_attendant_soul",
+      "name": "魂寂帝侍",
+      "title": "黑暗第七殿 · 魂寂亲随",
+      "status": "new_formal",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "tier": "boss",
+      "minAuthority": "P5",
+      "level": 350,
+      "hp": 5.3e+27,
+      "atk": 8.5e+25,
+      "def": 3.45e+25,
+      "attackSpeed": 1.42,
+      "hitRate": 0.99,
+      "dodgeRate": 0.33,
+      "ignoreDefRate": 0.63,
+      "ignoreDodgeRate": 0.61,
+      "critDmgReduction": 0.61,
+      "element": "wood",
+      "xpReward": 7e+21,
+      "cultivationReward": 1.4e+23,
+      "copperMin": 90000000,
+      "copperMax": 130000000,
+      "drops": [
+        {
+          "itemId": "mat_v12_core_black_gold",
+          "chance": 1,
+          "minQty": 4,
+          "maxQty": 6
+        },
+        {
+          "itemId": "mat_v12_primordial_l1_fragment",
+          "chance": 0.85,
+          "minQty": 3,
+          "maxQty": 4
+        }
+      ],
+      "respawnSec": 2400,
+      "effectiveRespawnSec": 3600,
+      "phases": [],
+      "bossCategory": "xiandi",
+      "v12BossCategory": null,
+      "excludeFromBossCategory": false,
+      "targetOrder": 6,
+      "countsAsTenAncestor": false,
+      "writesAncestorsTracker": false,
+      "onDefeatPlotFlags": [
+        "flag_v12_c04_palace_07_cleared"
+      ],
+      "linkedQuests": [],
+      "productionBaselineVerified": null
+    },
+    {
+      "id": "v12_boss_core_attendant_reversal",
+      "name": "逆命帝侍",
+      "title": "黑暗第八殿 · 逆命亲随",
+      "status": "new_formal",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "tier": "boss",
+      "minAuthority": "P5",
+      "level": 350,
+      "hp": 5.2e+27,
+      "atk": 8.7e+25,
+      "def": 3.55e+25,
+      "attackSpeed": 1.44,
+      "hitRate": 0.99,
+      "dodgeRate": 0.34,
+      "ignoreDefRate": 0.63,
+      "ignoreDodgeRate": 0.61,
+      "critDmgReduction": 0.62,
+      "element": "fire",
+      "xpReward": 7.2e+21,
+      "cultivationReward": 1.45e+23,
+      "copperMin": 92000000,
+      "copperMax": 132000000,
+      "drops": [
+        {
+          "itemId": "mat_v12_core_black_gold",
+          "chance": 1,
+          "minQty": 4,
+          "maxQty": 6
+        },
+        {
+          "itemId": "mat_v12_primordial_l1_fragment",
+          "chance": 0.85,
+          "minQty": 3,
+          "maxQty": 4
+        }
+      ],
+      "respawnSec": 2400,
+      "effectiveRespawnSec": 3600,
+      "phases": [],
+      "bossCategory": "xiandi",
+      "v12BossCategory": null,
+      "excludeFromBossCategory": false,
+      "targetOrder": 6,
+      "countsAsTenAncestor": false,
+      "writesAncestorsTracker": false,
+      "onDefeatPlotFlags": [
+        "flag_v12_c04_palace_08_cleared"
+      ],
+      "linkedQuests": [],
+      "productionBaselineVerified": null
+    },
+    {
+      "id": "v12_boss_core_attendant_defilement",
+      "name": "万秽帝侍",
+      "title": "黑暗第九殿 · 万秽亲随",
+      "status": "new_formal",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "tier": "boss",
+      "minAuthority": "P5",
+      "level": 351,
+      "hp": 5.8e+27,
+      "atk": 9e+25,
+      "def": 3.8e+25,
+      "attackSpeed": 1.44,
+      "hitRate": 0.99,
+      "dodgeRate": 0.34,
+      "ignoreDefRate": 0.64,
+      "ignoreDodgeRate": 0.62,
+      "critDmgReduction": 0.62,
+      "element": "earth",
+      "xpReward": 7.6e+21,
+      "cultivationReward": 1.52e+23,
+      "copperMin": 96000000,
+      "copperMax": 138000000,
+      "drops": [
+        {
+          "itemId": "mat_v12_core_black_gold",
+          "chance": 1,
+          "minQty": 4,
+          "maxQty": 7
+        },
+        {
+          "itemId": "pill_v12_clear_origin_elixir",
+          "chance": 0.5,
+          "minQty": 1,
+          "maxQty": 1
+        }
+      ],
+      "respawnSec": 2400,
+      "effectiveRespawnSec": 3600,
+      "phases": [],
+      "bossCategory": "xiandi",
+      "v12BossCategory": null,
+      "excludeFromBossCategory": false,
+      "targetOrder": 6,
+      "countsAsTenAncestor": false,
+      "writesAncestorsTracker": false,
+      "onDefeatPlotFlags": [
+        "flag_v12_c04_palace_09_cleared"
+      ],
+      "linkedQuests": [],
+      "productionBaselineVerified": null
+    },
+    {
+      "id": "v12_boss_core_attendant_origin",
+      "name": "归源帝侍",
+      "title": "黑暗第十殿 · 归源亲随",
+      "status": "new_formal",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "tier": "boss",
+      "minAuthority": "P5",
+      "level": 351,
+      "hp": 6e+27,
+      "atk": 9.2e+25,
+      "def": 3.95e+25,
+      "attackSpeed": 1.45,
+      "hitRate": 0.99,
+      "dodgeRate": 0.35,
+      "ignoreDefRate": 0.64,
+      "ignoreDodgeRate": 0.62,
+      "critDmgReduction": 0.62,
+      "element": "metal",
+      "xpReward": 8e+21,
+      "cultivationReward": 1.6e+23,
+      "copperMin": 100000000,
+      "copperMax": 145000000,
+      "drops": [
+        {
+          "itemId": "mat_v12_core_black_gold",
+          "chance": 1,
+          "minQty": 5,
+          "maxQty": 7
+        },
+        {
+          "itemId": "mat_v12_primordial_l1_fragment",
+          "chance": 0.9,
+          "minQty": 3,
+          "maxQty": 5
+        }
+      ],
+      "respawnSec": 2400,
+      "effectiveRespawnSec": 3600,
+      "phases": [],
+      "bossCategory": "xiandi",
+      "v12BossCategory": null,
+      "excludeFromBossCategory": false,
+      "targetOrder": 6,
+      "countsAsTenAncestor": false,
+      "writesAncestorsTracker": false,
+      "onDefeatPlotFlags": [
+        "flag_v12_c04_palace_10_cleared"
+      ],
+      "linkedQuests": [],
+      "productionBaselineVerified": null
+    },
+    {
+      "id": "v12_boss_core_consciousness_echo",
+      "name": "高原意识·深渊投影",
+      "title": "第六篇·深渊意识局部投影",
+      "status": "new_formal",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "tier": "boss",
+      "minAuthority": "P6",
+      "level": 354,
+      "hp": 1.4e+28,
+      "atk": 1.45e+26,
+      "def": 8.2e+25,
+      "attackSpeed": 1.48,
+      "hitRate": 0.99,
+      "dodgeRate": 0.37,
+      "ignoreDefRate": 0.64,
+      "ignoreDodgeRate": 0.63,
+      "critDmgReduction": 0.63,
+      "element": "water",
+      "xpReward": 1.6e+22,
+      "cultivationReward": 3.2e+23,
+      "copperMin": 180000000,
+      "copperMax": 260000000,
+      "drops": [
+        {
+          "itemId": "mat_v12_core_black_gold",
+          "chance": 1,
+          "minQty": 6,
+          "maxQty": 8
+        },
+        {
+          "itemId": "pill_v12_pure_lotus_dew",
+          "chance": 0.6,
+          "minQty": 1,
+          "maxQty": 1
+        }
+      ],
+      "respawnSec": 2400,
+      "effectiveRespawnSec": 3600,
+      "phases": [],
+      "bossCategory": "xiandi",
+      "v12BossCategory": null,
+      "excludeFromBossCategory": false,
+      "targetOrder": 7,
+      "countsAsTenAncestor": false,
+      "writesAncestorsTracker": false,
+      "onDefeatPlotFlags": [
+        "flag_v12_c04_consciousness_echo_defeated"
+      ],
+      "linkedQuests": [],
+      "productionBaselineVerified": null
+    }
+  ]
+}

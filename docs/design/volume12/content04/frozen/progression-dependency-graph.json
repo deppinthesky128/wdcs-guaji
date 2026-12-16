@@ -1,0 +1,2749 @@
+{
+  "meta": {
+    "stage": "Stage XII-CONTENT-04-FROZEN-CONFIG-01",
+    "generatedAt": "2026-12-16T00:00:00.000Z",
+    "algorithm": "Kahn topological sort over full fine-grained hard-dependency DAG"
+  },
+  "summary": {
+    "totalGraphNodes": 139,
+    "hardEdgeCount": 336,
+    "optionalEdgeCount": 38,
+    "visitedInTopoSort": 139,
+    "hasCycle": false,
+    "cyclicNodeIds": [],
+    "netherworldBlocksMainline": false,
+    "optionalSideOrHiddenBlocksXii22": false,
+    "reversePrepCheckAllClear": true
+  },
+  "prepReachabilityAudit": [
+    {
+      "puzzleId": "puz_v12_c04_k03_bastion_array",
+      "targetBoss": "v12_boss_core_city_warden",
+      "hostReqBosses": [],
+      "reversePrepFree": true
+    },
+    {
+      "puzzleId": "puz_v12_c04_k05_ten_palaces_dao",
+      "targetBoss": "ten_palaces_1_to_7",
+      "hostReqBosses": [],
+      "reversePrepFree": true
+    },
+    {
+      "puzzleId": "puz_v12_c04_k06_consciousness_array",
+      "targetBoss": "v12_boss_core_palace_emperor_and_palaces_8_10",
+      "hostReqBosses": [],
+      "reversePrepFree": true
+    },
+    {
+      "puzzleId": "puz_v12_c04_k09_consciousness_spectrum",
+      "targetBoss": "v12_boss_core_consciousness_echo",
+      "hostReqBosses": [],
+      "reversePrepFree": true
+    },
+    {
+      "puzzleId": "puz_v12_c04_k10_cross_verify",
+      "targetBoss": "v12_boss_core_consciousness_echo",
+      "hostReqBosses": [],
+      "reversePrepFree": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "auth_P4",
+      "kind": "authority",
+      "label": "P4 权能"
+    },
+    {
+      "id": "auth_P5",
+      "kind": "authority",
+      "label": "P5 权能"
+    },
+    {
+      "id": "auth_P6",
+      "kind": "authority",
+      "label": "P6 权能"
+    },
+    {
+      "id": "auth_P7",
+      "kind": "authority",
+      "label": "P7 权能"
+    },
+    {
+      "id": "map_xii_m17",
+      "kind": "map",
+      "label": "XII-17 始祖沉眠门庭"
+    },
+    {
+      "id": "map_xii_m18",
+      "kind": "map",
+      "label": "XII-18 万帝镇守城"
+    },
+    {
+      "id": "map_xii_m19",
+      "kind": "map",
+      "label": "XII-19 黑暗石殿群"
+    },
+    {
+      "id": "map_xii_m20",
+      "kind": "map",
+      "label": "XII-20 始祖沉眠之庭"
+    },
+    {
+      "id": "map_xii_m21",
+      "kind": "map",
+      "label": "XII-21 高原意识深渊"
+    },
+    {
+      "id": "map_xii_m22",
+      "kind": "map",
+      "label": "XII-22 万祖祭坛外围 (C05边界)"
+    },
+    {
+      "id": "branch_netherworld_h01_h04",
+      "kind": "optional_branch",
+      "label": "古地府暗线 XII-H01~H04 (绝不卡主线)"
+    },
+    {
+      "id": "node_v12_c04_m17_02",
+      "kind": "node_main",
+      "label": "17-01 万古秩序碑",
+      "mapId": "xii_m17_ancestor_slumber_gate"
+    },
+    {
+      "id": "node_v12_c04_m17_03",
+      "kind": "node_main",
+      "label": "17-02 黑暗律令古阵",
+      "mapId": "xii_m17_ancestor_slumber_gate"
+    },
+    {
+      "id": "node_v12_c04_m17_04",
+      "kind": "node_main",
+      "label": "17-03 核心镇守残痕",
+      "mapId": "xii_m17_ancestor_slumber_gate"
+    },
+    {
+      "id": "node_v12_c04_m17_05",
+      "kind": "node_main",
+      "label": "17-04 通往万帝城的道路",
+      "mapId": "xii_m17_ancestor_slumber_gate"
+    },
+    {
+      "id": "node_v12_m17_unseal_core_gate",
+      "kind": "node_main",
+      "label": "17-05 门庭启封（核验档案·启封始祖沉眠门庭）",
+      "mapId": "xii_m17_ancestor_slumber_gate"
+    },
+    {
+      "id": "node_v12_c04_m17_06",
+      "kind": "node_side",
+      "label": "17-06 无名镇守者",
+      "mapId": "xii_m17_ancestor_slumber_gate"
+    },
+    {
+      "id": "node_v12_c04_m17_07",
+      "kind": "node_side",
+      "label": "17-07 破碎的帝者铭牌",
+      "mapId": "xii_m17_ancestor_slumber_gate"
+    },
+    {
+      "id": "node_v12_c04_m17_08",
+      "kind": "node_side",
+      "label": "17-08 高原旧日律令",
+      "mapId": "xii_m17_ancestor_slumber_gate"
+    },
+    {
+      "id": "node_v12_c04_m17_09",
+      "kind": "node_hidden",
+      "label": "17-09 被抹去的名字",
+      "mapId": "xii_m17_ancestor_slumber_gate"
+    },
+    {
+      "id": "node_v12_c04_m17_10",
+      "kind": "node_hidden",
+      "label": "17-10 秩序之外的残响",
+      "mapId": "xii_m17_ancestor_slumber_gate"
+    },
+    {
+      "id": "node_v12_c04_m17_11",
+      "kind": "node_repeat",
+      "label": "17-11 门庭黑金残矿",
+      "mapId": "xii_m17_ancestor_slumber_gate"
+    },
+    {
+      "id": "node_v12_c04_m17_12",
+      "kind": "node_repeat",
+      "label": "17-12 核心秩序残片",
+      "mapId": "xii_m17_ancestor_slumber_gate"
+    },
+    {
+      "id": "node_v12_m18_legion_orders_audit",
+      "kind": "node_main",
+      "label": "18-01 万帝城外（截取万帝军团增幅调令）",
+      "mapId": "xii_m18_myriad_emperor_bastion"
+    },
+    {
+      "id": "node_v12_c04_m18_02",
+      "kind": "node_main",
+      "label": "18-02 黑暗帝军巡守线",
+      "mapId": "xii_m18_myriad_emperor_bastion"
+    },
+    {
+      "id": "node_v12_m18_perimeter_seal_telemetry",
+      "kind": "node_main",
+      "label": "18-03 外城封锁古阵（核心外围·封锁阵网遥测校准）",
+      "mapId": "xii_m18_myriad_emperor_bastion"
+    },
+    {
+      "id": "node_v12_c04_m18_04",
+      "kind": "node_main",
+      "label": "18-04 万帝镇守中枢",
+      "mapId": "xii_m18_myriad_emperor_bastion"
+    },
+    {
+      "id": "node_v12_c04_m18_05",
+      "kind": "node_main",
+      "label": "18-05 内城帝座",
+      "mapId": "xii_m18_myriad_emperor_bastion"
+    },
+    {
+      "id": "node_v12_c04_m18_06",
+      "kind": "node_main",
+      "label": "18-06 通往十殿的古道",
+      "mapId": "xii_m18_myriad_emperor_bastion"
+    },
+    {
+      "id": "node_v12_c04_m18_07",
+      "kind": "node_side",
+      "label": "18-07 帝军残营",
+      "mapId": "xii_m18_myriad_emperor_bastion"
+    },
+    {
+      "id": "node_v12_c04_m18_08",
+      "kind": "node_side",
+      "label": "18-08 镇守者兵籍",
+      "mapId": "xii_m18_myriad_emperor_bastion"
+    },
+    {
+      "id": "node_v12_c04_m18_09",
+      "kind": "node_side",
+      "label": "18-09 失落的帝军旗",
+      "mapId": "xii_m18_myriad_emperor_bastion"
+    },
+    {
+      "id": "node_v12_c04_m18_10",
+      "kind": "node_side",
+      "label": "18-10 纪元大祭档案",
+      "mapId": "xii_m18_myriad_emperor_bastion"
+    },
+    {
+      "id": "node_v12_c04_m18_11",
+      "kind": "node_side",
+      "label": "18-11 镇守阵逆向推演",
+      "mapId": "xii_m18_myriad_emperor_bastion"
+    },
+    {
+      "id": "node_v12_c04_m18_12",
+      "kind": "node_hidden",
+      "label": "18-12 城墙下的帝骨",
+      "mapId": "xii_m18_myriad_emperor_bastion"
+    },
+    {
+      "id": "node_v12_c04_m18_13",
+      "kind": "node_hidden",
+      "label": "18-13 被封存的兵籍",
+      "mapId": "xii_m18_myriad_emperor_bastion"
+    },
+    {
+      "id": "node_v12_c04_m18_14",
+      "kind": "node_hidden",
+      "label": "18-14 万帝城地下阵眼",
+      "mapId": "xii_m18_myriad_emperor_bastion"
+    },
+    {
+      "id": "node_v12_c04_m18_15",
+      "kind": "node_repeat",
+      "label": "18-15 镇守阵残余回收",
+      "mapId": "xii_m18_myriad_emperor_bastion"
+    },
+    {
+      "id": "node_v12_c04_m18_16",
+      "kind": "node_repeat",
+      "label": "18-16 黑金古库",
+      "mapId": "xii_m18_myriad_emperor_bastion"
+    },
+    {
+      "id": "node_v12_m19_palaces_survey",
+      "kind": "node_main",
+      "label": "19-01 十殿入口（测绘十大石殿道则差异）",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "node_v12_c04_m19_02",
+      "kind": "node_main",
+      "label": "19-02 血源殿",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "node_v12_c04_m19_03",
+      "kind": "node_main",
+      "label": "19-03 枯寂殿",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "node_v12_c04_m19_04",
+      "kind": "node_main",
+      "label": "19-04 蚀道殿",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "node_v12_c04_m19_05",
+      "kind": "node_main",
+      "label": "19-05 轮灭殿",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "node_v12_c04_m19_06",
+      "kind": "node_main",
+      "label": "19-06 虚无殿",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "node_v12_c04_m19_07",
+      "kind": "node_main",
+      "label": "19-07 葬世殿",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "node_v12_c04_m19_08",
+      "kind": "node_main",
+      "label": "19-08 魂寂殿",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "node_v12_c04_m19_09",
+      "kind": "node_main",
+      "label": "19-09 逆命殿",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "node_v12_c04_m19_10",
+      "kind": "node_main",
+      "label": "19-10 万秽殿",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "node_v12_c04_m19_11",
+      "kind": "node_main",
+      "label": "19-11 归源殿",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "node_v12_m19_palace_anomaly_array",
+      "kind": "node_main",
+      "label": "19-12 十殿异常古阵（核心外围·石殿异常规则矢谱标定）",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "node_v12_c04_m19_13",
+      "kind": "node_main",
+      "label": "19-13 石殿总镇守者（意识干预破阵）",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "node_v12_c04_m19_14",
+      "kind": "node_side",
+      "label": "19-14 血肉重构实验",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "node_v12_c04_m19_15",
+      "kind": "node_side",
+      "label": "19-15 道则污染记录",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "node_v12_c04_m19_16",
+      "kind": "node_side",
+      "label": "19-16 轮回残存阵图",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "node_v12_c04_m19_17",
+      "kind": "node_side",
+      "label": "19-17 十殿意识共鸣",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "node_v12_c04_m19_18",
+      "kind": "node_side",
+      "label": "19-18 黑暗道统总录",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "node_v12_c04_m19_19",
+      "kind": "node_hidden",
+      "label": "19-19 被封存的第十一份记录",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "node_v12_c04_m19_20",
+      "kind": "node_hidden",
+      "label": "19-20 失控的亲随实验",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "node_v12_c04_m19_21",
+      "kind": "node_hidden",
+      "label": "19-21 石殿供能源头",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "node_v12_c04_m19_22",
+      "kind": "node_hidden",
+      "label": "19-22 始祖留下的空座",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "node_v12_c04_m19_23",
+      "kind": "node_repeat",
+      "label": "19-23 黑暗道统残片",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "node_v12_c04_m19_24",
+      "kind": "node_repeat",
+      "label": "19-24 石殿本源残余",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "node_v12_c04_m20_01",
+      "kind": "node_main",
+      "label": "20-01 沉眠之庭入口",
+      "mapId": "xii_m20_ancestor_slumber_court"
+    },
+    {
+      "id": "node_v12_c04_m20_02",
+      "kind": "node_main",
+      "label": "20-02 万古沉眠古棺",
+      "mapId": "xii_m20_ancestor_slumber_court"
+    },
+    {
+      "id": "node_v12_c04_m20_03",
+      "kind": "node_main",
+      "label": "20-03 血肉重凝痕迹",
+      "mapId": "xii_m20_ancestor_slumber_court"
+    },
+    {
+      "id": "node_v12_m20_revival_circuit_study",
+      "kind": "node_main",
+      "label": "20-04 古棺供能回路（破译始祖沉眠原初滋养回路）",
+      "mapId": "xii_m20_ancestor_slumber_court"
+    },
+    {
+      "id": "node_v12_m20_coffin_reunion_dissection",
+      "kind": "node_main",
+      "label": "20-05 古棺复生解构（十棺原初输液脉管与骨灰重聚剖解）",
+      "mapId": "xii_m20_ancestor_slumber_court"
+    },
+    {
+      "id": "node_v12_c04_m20_06",
+      "kind": "node_main",
+      "label": "20-06 复生锚点总录",
+      "mapId": "xii_m20_ancestor_slumber_court"
+    },
+    {
+      "id": "node_v12_c04_m20_07",
+      "kind": "node_side",
+      "label": "20-07 残缺的重凝古棺",
+      "mapId": "xii_m20_ancestor_slumber_court"
+    },
+    {
+      "id": "node_v12_c04_m20_08",
+      "kind": "node_side",
+      "label": "20-08 原初物质残留",
+      "mapId": "xii_m20_ancestor_slumber_court"
+    },
+    {
+      "id": "node_v12_c04_m20_09",
+      "kind": "node_side",
+      "label": "20-09 意识回归实验",
+      "mapId": "xii_m20_ancestor_slumber_court"
+    },
+    {
+      "id": "node_v12_c04_m20_10",
+      "kind": "node_side",
+      "label": "20-10 古棺供能干扰",
+      "mapId": "xii_m20_ancestor_slumber_court"
+    },
+    {
+      "id": "node_v12_c04_m20_11",
+      "kind": "node_hidden",
+      "label": "20-11 无法重凝的古棺",
+      "mapId": "xii_m20_ancestor_slumber_court"
+    },
+    {
+      "id": "node_v12_c04_m20_12",
+      "kind": "node_hidden",
+      "label": "20-12 被高原舍弃的残躯",
+      "mapId": "xii_m20_ancestor_slumber_court"
+    },
+    {
+      "id": "node_v12_c04_m20_13",
+      "kind": "node_hidden",
+      "label": "20-13 古棺深处的意识",
+      "mapId": "xii_m20_ancestor_slumber_court"
+    },
+    {
+      "id": "node_v12_c04_m20_14",
+      "kind": "node_repeat",
+      "label": "20-14 重凝物质回收",
+      "mapId": "xii_m20_ancestor_slumber_court"
+    },
+    {
+      "id": "node_v12_c04_m20_15",
+      "kind": "node_repeat",
+      "label": "20-15 古棺黑金残余",
+      "mapId": "xii_m20_ancestor_slumber_court"
+    },
+    {
+      "id": "node_v12_c04_m20_16",
+      "kind": "node_repeat",
+      "label": "20-16 复生回路采样",
+      "mapId": "xii_m20_ancestor_slumber_court"
+    },
+    {
+      "id": "node_v12_c04_m21_01",
+      "kind": "node_main",
+      "label": "21-01 意识深渊入口",
+      "mapId": "xii_m21_plateau_consciousness_abyss"
+    },
+    {
+      "id": "node_v12_c04_m21_02",
+      "kind": "node_main",
+      "label": "21-02 高原意识残响",
+      "mapId": "xii_m21_plateau_consciousness_abyss"
+    },
+    {
+      "id": "node_v12_m21_consciousness_spectrum",
+      "kind": "node_main",
+      "label": "21-03 意识波谱观测（测绘高原朦胧意识波谱）",
+      "mapId": "xii_m21_plateau_consciousness_abyss"
+    },
+    {
+      "id": "node_v12_c04_m21_04",
+      "kind": "node_main",
+      "label": "21-04 原初物质共振",
+      "mapId": "xii_m21_plateau_consciousness_abyss"
+    },
+    {
+      "id": "node_v12_m21_deep_vein_cross_verify",
+      "kind": "node_main",
+      "label": "21-05 深层意识交叉验证（核心深层·回流与沉渊双极互证）",
+      "mapId": "xii_m21_plateau_consciousness_abyss"
+    },
+    {
+      "id": "node_v12_c04_m21_06",
+      "kind": "node_main",
+      "label": "21-06 局部意识投影",
+      "mapId": "xii_m21_plateau_consciousness_abyss"
+    },
+    {
+      "id": "node_v12_m21_severed_vein_topology",
+      "kind": "node_main",
+      "label": "21-07 通往终极祭坛的路径（核心断脉区域·断脉坐标与封锁枢纽测绘）",
+      "mapId": "xii_m21_plateau_consciousness_abyss"
+    },
+    {
+      "id": "node_v12_c04_m21_08",
+      "kind": "node_side",
+      "label": "21-08 万古纪元残梦",
+      "mapId": "xii_m21_plateau_consciousness_abyss"
+    },
+    {
+      "id": "node_v12_c04_m21_09",
+      "kind": "node_side",
+      "label": "21-09 高原意识低语",
+      "mapId": "xii_m21_plateau_consciousness_abyss"
+    },
+    {
+      "id": "node_v12_c04_m21_10",
+      "kind": "node_side",
+      "label": "21-10 原初波谱干扰",
+      "mapId": "xii_m21_plateau_consciousness_abyss"
+    },
+    {
+      "id": "node_v12_c04_m21_11",
+      "kind": "node_side",
+      "label": "21-11 意识与物质边界",
+      "mapId": "xii_m21_plateau_consciousness_abyss"
+    },
+    {
+      "id": "node_v12_c04_m21_12",
+      "kind": "node_hidden",
+      "label": "21-12 无法解释的波谱",
+      "mapId": "xii_m21_plateau_consciousness_abyss"
+    },
+    {
+      "id": "node_v12_c04_m21_13",
+      "kind": "node_hidden",
+      "label": "21-13 黑暗大祭残忆",
+      "mapId": "xii_m21_plateau_consciousness_abyss"
+    },
+    {
+      "id": "node_v12_c04_m21_14",
+      "kind": "node_hidden",
+      "label": "21-14 意识深处的空白",
+      "mapId": "xii_m21_plateau_consciousness_abyss"
+    },
+    {
+      "id": "node_v12_c04_m21_15",
+      "kind": "node_hidden",
+      "label": "21-15 被抹去的原初记录",
+      "mapId": "xii_m21_plateau_consciousness_abyss"
+    },
+    {
+      "id": "node_v12_c04_m21_16",
+      "kind": "node_repeat",
+      "label": "21-16 意识残响观测",
+      "mapId": "xii_m21_plateau_consciousness_abyss"
+    },
+    {
+      "id": "node_v12_c04_m21_17",
+      "kind": "node_repeat",
+      "label": "21-17 原初共振采样",
+      "mapId": "xii_m21_plateau_consciousness_abyss"
+    },
+    {
+      "id": "node_v12_c04_m21_18",
+      "kind": "node_repeat",
+      "label": "21-18 深渊物质回收",
+      "mapId": "xii_m21_plateau_consciousness_abyss"
+    },
+    {
+      "id": "puz_v12_c04_k01_triple_order",
+      "kind": "puzzle_main",
+      "label": "K01 三重秩序验证",
+      "mapId": "xii_m17_ancestor_slumber_gate"
+    },
+    {
+      "id": "puz_v12_c04_k02_nameless_memory",
+      "kind": "puzzle_side",
+      "label": "K02 失名者的记忆",
+      "mapId": "xii_m17_ancestor_slumber_gate"
+    },
+    {
+      "id": "puz_v12_c04_k03_bastion_array",
+      "kind": "puzzle_main",
+      "label": "K03 万帝镇守阵",
+      "mapId": "xii_m18_myriad_emperor_bastion"
+    },
+    {
+      "id": "puz_v12_c04_k04_era_roster",
+      "kind": "puzzle_side",
+      "label": "K04 纪元兵籍推演",
+      "mapId": "xii_m18_myriad_emperor_bastion"
+    },
+    {
+      "id": "puz_v12_c04_k05_ten_palaces_dao",
+      "kind": "puzzle_main",
+      "label": "K05 十殿道统辨识",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "puz_v12_c04_k06_consciousness_array",
+      "kind": "puzzle_main",
+      "label": "K06 石殿意识干预阵",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "puz_v12_c04_k07_coffin_deconstruct",
+      "kind": "puzzle_main",
+      "label": "K07 古棺复生解构",
+      "mapId": "xii_m20_ancestor_slumber_court"
+    },
+    {
+      "id": "puz_v12_c04_k08_primordial_circuit",
+      "kind": "puzzle_side",
+      "label": "K08 原初供能回路",
+      "mapId": "xii_m20_ancestor_slumber_court"
+    },
+    {
+      "id": "puz_v12_c04_k09_consciousness_spectrum",
+      "kind": "puzzle_main",
+      "label": "K09 高原意识波谱",
+      "mapId": "xii_m21_plateau_consciousness_abyss"
+    },
+    {
+      "id": "puz_v12_c04_k10_cross_verify",
+      "kind": "puzzle_side",
+      "label": "K10 原初物质交叉验证",
+      "mapId": "xii_m21_plateau_consciousness_abyss"
+    },
+    {
+      "id": "q_v12_ch5_04_slumber_gate",
+      "kind": "quest_main",
+      "label": "始祖沉眠门庭·启封高原核心",
+      "mapId": "xii_m17_ancestor_slumber_gate"
+    },
+    {
+      "id": "q_v12_ch6_01_bastion",
+      "kind": "quest_main",
+      "label": "高原核心·瓦解万帝镇守城",
+      "mapId": "xii_m18_myriad_emperor_bastion"
+    },
+    {
+      "id": "q_v12_ch6_02_stone_palaces",
+      "kind": "quest_main",
+      "label": "黑暗石殿·清剿始祖亲随护卫",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "q_v12_ch6_03_slumber_court",
+      "kind": "quest_main",
+      "label": "始祖沉眠庭·破解复活滋养回路",
+      "mapId": "xii_m20_ancestor_slumber_court"
+    },
+    {
+      "id": "q_v12_ch6_04_consciousness_abyss",
+      "kind": "quest_main",
+      "label": "高原深渊·洞悉聚合意识本源",
+      "mapId": "xii_m21_plateau_consciousness_abyss"
+    },
+    {
+      "id": "q_v12_ch6_05_severed_vein_survey",
+      "kind": "quest_main",
+      "label": "高原核心 · 断脉坐标与封锁枢纽定标",
+      "mapId": "xii_m21_plateau_consciousness_abyss"
+    },
+    {
+      "id": "q_v12_c04_side_01",
+      "kind": "quest_side",
+      "label": "无名帝者",
+      "mapId": "xii_m17_ancestor_slumber_gate"
+    },
+    {
+      "id": "q_v12_c04_side_02",
+      "kind": "quest_side",
+      "label": "秩序之外",
+      "mapId": "xii_m17_ancestor_slumber_gate"
+    },
+    {
+      "id": "q_v12_c04_side_03",
+      "kind": "quest_side",
+      "label": "万帝残军",
+      "mapId": "xii_m18_myriad_emperor_bastion"
+    },
+    {
+      "id": "q_v12_c04_side_04",
+      "kind": "quest_side",
+      "label": "被遗忘的纪元",
+      "mapId": "xii_m18_myriad_emperor_bastion"
+    },
+    {
+      "id": "q_v12_c04_side_05",
+      "kind": "quest_side",
+      "label": "血肉与轮灭",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "q_v12_c04_side_06",
+      "kind": "quest_side",
+      "label": "十殿黑暗道统",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "q_v12_c04_side_07",
+      "kind": "quest_side",
+      "label": "空置的始祖之座",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "q_v12_c04_side_08",
+      "kind": "quest_side",
+      "label": "不再醒来的古棺",
+      "mapId": "xii_m20_ancestor_slumber_court"
+    },
+    {
+      "id": "q_v12_c04_side_09",
+      "kind": "quest_side",
+      "label": "复生之外的死亡",
+      "mapId": "xii_m20_ancestor_slumber_court"
+    },
+    {
+      "id": "q_v12_c04_side_10",
+      "kind": "quest_side",
+      "label": "万古残梦",
+      "mapId": "xii_m21_plateau_consciousness_abyss"
+    },
+    {
+      "id": "q_v12_c04_side_11",
+      "kind": "quest_side",
+      "label": "高原低语",
+      "mapId": "xii_m21_plateau_consciousness_abyss"
+    },
+    {
+      "id": "q_v12_c04_side_12",
+      "kind": "quest_side",
+      "label": "原初之外",
+      "mapId": "xii_m21_plateau_consciousness_abyss"
+    },
+    {
+      "id": "v12_mob_core_legion_xianwang",
+      "kind": "monster_normal",
+      "label": "军团诡异仙王",
+      "mapId": "xii_m18_myriad_emperor_bastion"
+    },
+    {
+      "id": "v12_boss_core_palace_emperor",
+      "kind": "monster_boss",
+      "label": "始祖亲随镇殿仙帝",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "v12_boss_core_city_warden",
+      "kind": "monster_boss",
+      "label": "万帝镇守使",
+      "mapId": "xii_m18_myriad_emperor_bastion"
+    },
+    {
+      "id": "v12_boss_core_attendant_blood",
+      "kind": "monster_boss",
+      "label": "血源帝侍",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "v12_boss_core_attendant_wither",
+      "kind": "monster_boss",
+      "label": "枯寂帝侍",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "v12_boss_core_attendant_erosion",
+      "kind": "monster_boss",
+      "label": "蚀道帝侍",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "v12_boss_core_attendant_cycle",
+      "kind": "monster_boss",
+      "label": "轮灭帝侍",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "v12_boss_core_attendant_void",
+      "kind": "monster_boss",
+      "label": "虚无帝侍",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "v12_boss_core_attendant_burial",
+      "kind": "monster_boss",
+      "label": "葬世帝侍",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "v12_boss_core_attendant_soul",
+      "kind": "monster_boss",
+      "label": "魂寂帝侍",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "v12_boss_core_attendant_reversal",
+      "kind": "monster_boss",
+      "label": "逆命帝侍",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "v12_boss_core_attendant_defilement",
+      "kind": "monster_boss",
+      "label": "万秽帝侍",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "v12_boss_core_attendant_origin",
+      "kind": "monster_boss",
+      "label": "归源帝侍",
+      "mapId": "xii_m19_dark_stone_palaces"
+    },
+    {
+      "id": "v12_boss_core_consciousness_echo",
+      "kind": "monster_boss",
+      "label": "高原意识·深渊投影",
+      "mapId": "xii_m21_plateau_consciousness_abyss"
+    }
+  ],
+  "hardEdges": [
+    {
+      "from": "auth_P4",
+      "to": "map_xii_m17",
+      "relation": "authority_unlocks_map"
+    },
+    {
+      "from": "map_xii_m17",
+      "to": "q_v12_ch5_04_slumber_gate",
+      "relation": "map_hosts_quest"
+    },
+    {
+      "from": "node_v12_m17_unseal_core_gate",
+      "to": "q_v12_ch5_04_slumber_gate",
+      "relation": "legacy_objective"
+    },
+    {
+      "from": "q_v12_ch5_04_slumber_gate",
+      "to": "auth_P5",
+      "relation": "completes_for_authority"
+    },
+    {
+      "from": "auth_P5",
+      "to": "map_xii_m18",
+      "relation": "authority_unlocks_map"
+    },
+    {
+      "from": "q_v12_ch5_04_slumber_gate",
+      "to": "map_xii_m18",
+      "relation": "unlocks_map"
+    },
+    {
+      "from": "map_xii_m18",
+      "to": "q_v12_ch6_01_bastion",
+      "relation": "map_hosts_quest"
+    },
+    {
+      "from": "node_v12_m18_legion_orders_audit",
+      "to": "q_v12_ch6_01_bastion",
+      "relation": "legacy_objective"
+    },
+    {
+      "from": "v12_mob_core_legion_xianwang",
+      "to": "q_v12_ch6_01_bastion",
+      "relation": "legacy_objective"
+    },
+    {
+      "from": "q_v12_ch6_01_bastion",
+      "to": "map_xii_m19",
+      "relation": "unlocks_map"
+    },
+    {
+      "from": "node_v12_m18_perimeter_seal_telemetry",
+      "to": "auth_P6",
+      "relation": "core_l1_gate"
+    },
+    {
+      "from": "node_v12_m19_palace_anomaly_array",
+      "to": "auth_P6",
+      "relation": "core_l1_gate"
+    },
+    {
+      "from": "node_v12_m19_palaces_survey",
+      "to": "q_v12_ch6_02_stone_palaces",
+      "relation": "legacy_objective"
+    },
+    {
+      "from": "v12_boss_core_palace_emperor",
+      "to": "q_v12_ch6_02_stone_palaces",
+      "relation": "legacy_objective"
+    },
+    {
+      "from": "q_v12_ch6_02_stone_palaces",
+      "to": "auth_P6",
+      "relation": "completes_for_authority"
+    },
+    {
+      "from": "auth_P6",
+      "to": "map_xii_m20",
+      "relation": "authority_unlocks_map"
+    },
+    {
+      "from": "q_v12_ch6_02_stone_palaces",
+      "to": "map_xii_m20",
+      "relation": "unlocks_map"
+    },
+    {
+      "from": "node_v12_m20_revival_circuit_study",
+      "to": "q_v12_ch6_03_slumber_court",
+      "relation": "legacy_objective"
+    },
+    {
+      "from": "q_v12_ch6_03_slumber_court",
+      "to": "map_xii_m21",
+      "relation": "unlocks_map"
+    },
+    {
+      "from": "node_v12_m20_coffin_reunion_dissection",
+      "to": "auth_P7",
+      "relation": "mainline_revival_research_gate"
+    },
+    {
+      "from": "node_v12_m21_deep_vein_cross_verify",
+      "to": "auth_P7",
+      "relation": "core_l2_gate"
+    },
+    {
+      "from": "node_v12_m21_consciousness_spectrum",
+      "to": "q_v12_ch6_04_consciousness_abyss",
+      "relation": "legacy_objective"
+    },
+    {
+      "from": "q_v12_ch6_04_consciousness_abyss",
+      "to": "auth_P7",
+      "relation": "completes_for_authority"
+    },
+    {
+      "from": "auth_P7",
+      "to": "node_v12_m21_severed_vein_topology",
+      "relation": "authority_unlocks_node"
+    },
+    {
+      "from": "node_v12_m21_severed_vein_topology",
+      "to": "q_v12_ch6_05_severed_vein_survey",
+      "relation": "legacy_objective"
+    },
+    {
+      "from": "auth_P7",
+      "to": "map_xii_m22",
+      "relation": "authority_unlocks_map"
+    },
+    {
+      "from": "q_v12_ch6_04_consciousness_abyss",
+      "to": "map_xii_m22",
+      "relation": "unlocks_endgame_periphery"
+    },
+    {
+      "from": "map_xii_m17",
+      "to": "node_v12_c04_m17_02",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "map_xii_m17",
+      "to": "node_v12_c04_m17_03",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "node_v12_c04_m17_02",
+      "to": "node_v12_c04_m17_03",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m17",
+      "to": "node_v12_c04_m17_04",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "node_v12_c04_m17_03",
+      "to": "node_v12_c04_m17_04",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m17",
+      "to": "node_v12_c04_m17_05",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "node_v12_c04_m17_04",
+      "to": "node_v12_c04_m17_05",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m17",
+      "to": "node_v12_m17_unseal_core_gate",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "map_xii_m17",
+      "to": "node_v12_c04_m17_06",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "node_v12_c04_m17_02",
+      "to": "node_v12_c04_m17_06",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m17",
+      "to": "node_v12_c04_m17_07",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "node_v12_c04_m17_06",
+      "to": "node_v12_c04_m17_07",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m17",
+      "to": "node_v12_c04_m17_08",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "node_v12_c04_m17_02",
+      "to": "node_v12_c04_m17_08",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m17",
+      "to": "node_v12_c04_m17_09",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "node_v12_c04_m17_06",
+      "to": "node_v12_c04_m17_09",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m17",
+      "to": "node_v12_c04_m17_10",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "node_v12_c04_m17_03",
+      "to": "node_v12_c04_m17_10",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m17",
+      "to": "node_v12_c04_m17_11",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "node_v12_m17_unseal_core_gate",
+      "to": "node_v12_c04_m17_11",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m17",
+      "to": "node_v12_c04_m17_12",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "node_v12_c04_m17_02",
+      "to": "node_v12_c04_m17_12",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m18",
+      "to": "node_v12_m18_legion_orders_audit",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_m18_legion_orders_audit",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "map_xii_m18",
+      "to": "node_v12_c04_m18_02",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m18_02",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m18_legion_orders_audit",
+      "to": "node_v12_c04_m18_02",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "v12_mob_core_legion_xianwang",
+      "to": "node_v12_c04_m18_02",
+      "relation": "boss_prereq"
+    },
+    {
+      "from": "map_xii_m18",
+      "to": "node_v12_m18_perimeter_seal_telemetry",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_m18_perimeter_seal_telemetry",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m18_legion_orders_audit",
+      "to": "node_v12_m18_perimeter_seal_telemetry",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m18",
+      "to": "node_v12_c04_m18_04",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m18_04",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m18_perimeter_seal_telemetry",
+      "to": "node_v12_c04_m18_04",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m18",
+      "to": "node_v12_c04_m18_05",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m18_05",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m18_04",
+      "to": "node_v12_c04_m18_05",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m18",
+      "to": "node_v12_c04_m18_06",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m18_06",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m18_05",
+      "to": "node_v12_c04_m18_06",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m18",
+      "to": "node_v12_c04_m18_07",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m18_07",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m18_legion_orders_audit",
+      "to": "node_v12_c04_m18_07",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m18",
+      "to": "node_v12_c04_m18_08",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m18_08",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m18_07",
+      "to": "node_v12_c04_m18_08",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m18",
+      "to": "node_v12_c04_m18_09",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m18_09",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m18_02",
+      "to": "node_v12_c04_m18_09",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m18",
+      "to": "node_v12_c04_m18_10",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m18_10",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m18_08",
+      "to": "node_v12_c04_m18_10",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m18",
+      "to": "node_v12_c04_m18_11",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m18_11",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m18_perimeter_seal_telemetry",
+      "to": "node_v12_c04_m18_11",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m18",
+      "to": "node_v12_c04_m18_12",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m18_12",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m18_02",
+      "to": "node_v12_c04_m18_12",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m18",
+      "to": "node_v12_c04_m18_13",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m18_13",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m18_08",
+      "to": "node_v12_c04_m18_13",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m18",
+      "to": "node_v12_c04_m18_14",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m18_14",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m18_11",
+      "to": "node_v12_c04_m18_14",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m18",
+      "to": "node_v12_c04_m18_15",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m18_15",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m18_04",
+      "to": "node_v12_c04_m18_15",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m18",
+      "to": "node_v12_c04_m18_16",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m18_16",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m18_legion_orders_audit",
+      "to": "node_v12_c04_m18_16",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "node_v12_m19_palaces_survey",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_m19_palaces_survey",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "node_v12_c04_m19_02",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m19_02",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m19_palaces_survey",
+      "to": "node_v12_c04_m19_02",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "node_v12_c04_m19_03",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m19_03",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m19_palaces_survey",
+      "to": "node_v12_c04_m19_03",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "node_v12_c04_m19_04",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m19_04",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m19_palaces_survey",
+      "to": "node_v12_c04_m19_04",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "node_v12_c04_m19_05",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m19_05",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m19_palaces_survey",
+      "to": "node_v12_c04_m19_05",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "node_v12_c04_m19_06",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m19_06",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m19_palaces_survey",
+      "to": "node_v12_c04_m19_06",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "node_v12_c04_m19_07",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m19_07",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m19_palaces_survey",
+      "to": "node_v12_c04_m19_07",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "node_v12_c04_m19_08",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m19_08",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m19_palaces_survey",
+      "to": "node_v12_c04_m19_08",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "node_v12_c04_m19_09",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m19_09",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m19_palaces_survey",
+      "to": "node_v12_c04_m19_09",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "node_v12_c04_m19_10",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m19_10",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m19_palaces_survey",
+      "to": "node_v12_c04_m19_10",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "node_v12_c04_m19_11",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m19_11",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m19_palaces_survey",
+      "to": "node_v12_c04_m19_11",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "node_v12_m19_palace_anomaly_array",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_m19_palace_anomaly_array",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m19_palaces_survey",
+      "to": "node_v12_m19_palace_anomaly_array",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "node_v12_m18_perimeter_seal_telemetry",
+      "to": "node_v12_m19_palace_anomaly_array",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "node_v12_c04_m19_13",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m19_13",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m19_palace_anomaly_array",
+      "to": "node_v12_c04_m19_13",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "node_v12_c04_m19_14",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m19_14",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m19_02",
+      "to": "node_v12_c04_m19_14",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "node_v12_c04_m19_15",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m19_15",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m19_04",
+      "to": "node_v12_c04_m19_15",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "node_v12_c04_m19_16",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m19_16",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m19_05",
+      "to": "node_v12_c04_m19_16",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "node_v12_c04_m19_17",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m19_17",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m19_palaces_survey",
+      "to": "node_v12_c04_m19_17",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "node_v12_c04_m19_18",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m19_18",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m19_17",
+      "to": "node_v12_c04_m19_18",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "node_v12_c04_m19_19",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m19_19",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m19_palace_anomaly_array",
+      "to": "node_v12_c04_m19_19",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "node_v12_c04_m19_20",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m19_20",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m19_14",
+      "to": "node_v12_c04_m19_20",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "node_v12_c04_m19_21",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m19_21",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m19_11",
+      "to": "node_v12_c04_m19_21",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "node_v12_c04_m19_22",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m19_22",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m19_13",
+      "to": "node_v12_c04_m19_22",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "v12_boss_core_palace_emperor",
+      "to": "node_v12_c04_m19_22",
+      "relation": "boss_prereq"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "node_v12_c04_m19_23",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m19_23",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m19_palaces_survey",
+      "to": "node_v12_c04_m19_23",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "node_v12_c04_m19_24",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P5",
+      "to": "node_v12_c04_m19_24",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m19_palace_anomaly_array",
+      "to": "node_v12_c04_m19_24",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m20",
+      "to": "node_v12_c04_m20_01",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_c04_m20_01",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "map_xii_m20",
+      "to": "node_v12_c04_m20_02",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_c04_m20_02",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m20_01",
+      "to": "node_v12_c04_m20_02",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m20",
+      "to": "node_v12_c04_m20_03",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_c04_m20_03",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m20_02",
+      "to": "node_v12_c04_m20_03",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m20",
+      "to": "node_v12_m20_revival_circuit_study",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_m20_revival_circuit_study",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "map_xii_m20",
+      "to": "node_v12_m20_coffin_reunion_dissection",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_m20_coffin_reunion_dissection",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m20_revival_circuit_study",
+      "to": "node_v12_m20_coffin_reunion_dissection",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m20",
+      "to": "node_v12_c04_m20_06",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_c04_m20_06",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m20_coffin_reunion_dissection",
+      "to": "node_v12_c04_m20_06",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m20",
+      "to": "node_v12_c04_m20_07",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_c04_m20_07",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m20_02",
+      "to": "node_v12_c04_m20_07",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m20",
+      "to": "node_v12_c04_m20_08",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_c04_m20_08",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m20_revival_circuit_study",
+      "to": "node_v12_c04_m20_08",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m20",
+      "to": "node_v12_c04_m20_09",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_c04_m20_09",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m20_coffin_reunion_dissection",
+      "to": "node_v12_c04_m20_09",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m20",
+      "to": "node_v12_c04_m20_10",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_c04_m20_10",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m20_08",
+      "to": "node_v12_c04_m20_10",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m20",
+      "to": "node_v12_c04_m20_11",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_c04_m20_11",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m20_07",
+      "to": "node_v12_c04_m20_11",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m20",
+      "to": "node_v12_c04_m20_12",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_c04_m20_12",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m20_03",
+      "to": "node_v12_c04_m20_12",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m20",
+      "to": "node_v12_c04_m20_13",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_c04_m20_13",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m20_09",
+      "to": "node_v12_c04_m20_13",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m20",
+      "to": "node_v12_c04_m20_14",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_c04_m20_14",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m20_03",
+      "to": "node_v12_c04_m20_14",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m20",
+      "to": "node_v12_c04_m20_15",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_c04_m20_15",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m20_revival_circuit_study",
+      "to": "node_v12_c04_m20_15",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m20",
+      "to": "node_v12_c04_m20_16",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_c04_m20_16",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m20_coffin_reunion_dissection",
+      "to": "node_v12_c04_m20_16",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m21",
+      "to": "node_v12_c04_m21_01",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_c04_m21_01",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "map_xii_m21",
+      "to": "node_v12_c04_m21_02",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_c04_m21_02",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m21_01",
+      "to": "node_v12_c04_m21_02",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m21",
+      "to": "node_v12_m21_consciousness_spectrum",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_m21_consciousness_spectrum",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "map_xii_m21",
+      "to": "node_v12_c04_m21_04",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_c04_m21_04",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m21_consciousness_spectrum",
+      "to": "node_v12_c04_m21_04",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m21",
+      "to": "node_v12_m21_deep_vein_cross_verify",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_m21_deep_vein_cross_verify",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m20_revival_circuit_study",
+      "to": "node_v12_m21_deep_vein_cross_verify",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "node_v12_m21_consciousness_spectrum",
+      "to": "node_v12_m21_deep_vein_cross_verify",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m21",
+      "to": "node_v12_c04_m21_06",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_c04_m21_06",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m21_deep_vein_cross_verify",
+      "to": "node_v12_c04_m21_06",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m21",
+      "to": "node_v12_m21_severed_vein_topology",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P7",
+      "to": "node_v12_m21_severed_vein_topology",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m21_deep_vein_cross_verify",
+      "to": "node_v12_m21_severed_vein_topology",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m21",
+      "to": "node_v12_c04_m21_08",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_c04_m21_08",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m21_01",
+      "to": "node_v12_c04_m21_08",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m21",
+      "to": "node_v12_c04_m21_09",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_c04_m21_09",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m21_consciousness_spectrum",
+      "to": "node_v12_c04_m21_09",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m21",
+      "to": "node_v12_c04_m21_10",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_c04_m21_10",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m21_04",
+      "to": "node_v12_c04_m21_10",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m21",
+      "to": "node_v12_c04_m21_11",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_c04_m21_11",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m21_10",
+      "to": "node_v12_c04_m21_11",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m21",
+      "to": "node_v12_c04_m21_12",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_c04_m21_12",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m21_09",
+      "to": "node_v12_c04_m21_12",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m21",
+      "to": "node_v12_c04_m21_13",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_c04_m21_13",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m21_08",
+      "to": "node_v12_c04_m21_13",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m21",
+      "to": "node_v12_c04_m21_14",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_c04_m21_14",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m21_11",
+      "to": "node_v12_c04_m21_14",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m21",
+      "to": "node_v12_c04_m21_15",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_c04_m21_15",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m21_deep_vein_cross_verify",
+      "to": "node_v12_c04_m21_15",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m21",
+      "to": "node_v12_c04_m21_16",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_c04_m21_16",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m21_consciousness_spectrum",
+      "to": "node_v12_c04_m21_16",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m21",
+      "to": "node_v12_c04_m21_17",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_c04_m21_17",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_c04_m21_04",
+      "to": "node_v12_c04_m21_17",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "map_xii_m21",
+      "to": "node_v12_c04_m21_18",
+      "relation": "map_contains_node"
+    },
+    {
+      "from": "auth_P6",
+      "to": "node_v12_c04_m21_18",
+      "relation": "authority_gate"
+    },
+    {
+      "from": "node_v12_m21_deep_vein_cross_verify",
+      "to": "node_v12_c04_m21_18",
+      "relation": "node_prereq"
+    },
+    {
+      "from": "node_v12_c04_m17_02",
+      "to": "puz_v12_c04_k01_triple_order",
+      "relation": "puzzle_prereq_node"
+    },
+    {
+      "from": "node_v12_c04_m17_03",
+      "to": "puz_v12_c04_k01_triple_order",
+      "relation": "puzzle_hosted_on_node"
+    },
+    {
+      "from": "node_v12_c04_m17_06",
+      "to": "puz_v12_c04_k02_nameless_memory",
+      "relation": "puzzle_prereq_node"
+    },
+    {
+      "from": "node_v12_c04_m17_07",
+      "to": "puz_v12_c04_k02_nameless_memory",
+      "relation": "puzzle_hosted_on_node"
+    },
+    {
+      "from": "node_v12_m18_perimeter_seal_telemetry",
+      "to": "puz_v12_c04_k03_bastion_array",
+      "relation": "puzzle_prereq_node"
+    },
+    {
+      "from": "node_v12_c04_m18_04",
+      "to": "puz_v12_c04_k03_bastion_array",
+      "relation": "puzzle_hosted_on_node"
+    },
+    {
+      "from": "node_v12_c04_m18_08",
+      "to": "puz_v12_c04_k04_era_roster",
+      "relation": "puzzle_prereq_node"
+    },
+    {
+      "from": "node_v12_c04_m18_10",
+      "to": "puz_v12_c04_k04_era_roster",
+      "relation": "puzzle_hosted_on_node"
+    },
+    {
+      "from": "node_v12_m19_palaces_survey",
+      "to": "puz_v12_c04_k05_ten_palaces_dao",
+      "relation": "puzzle_prereq_node"
+    },
+    {
+      "from": "node_v12_m19_palace_anomaly_array",
+      "to": "puz_v12_c04_k05_ten_palaces_dao",
+      "relation": "puzzle_hosted_on_node"
+    },
+    {
+      "from": "node_v12_m19_palace_anomaly_array",
+      "to": "puz_v12_c04_k06_consciousness_array",
+      "relation": "puzzle_prereq_node"
+    },
+    {
+      "from": "node_v12_c04_m19_13",
+      "to": "puz_v12_c04_k06_consciousness_array",
+      "relation": "puzzle_hosted_on_node"
+    },
+    {
+      "from": "node_v12_m20_revival_circuit_study",
+      "to": "puz_v12_c04_k07_coffin_deconstruct",
+      "relation": "puzzle_prereq_node"
+    },
+    {
+      "from": "node_v12_m20_coffin_reunion_dissection",
+      "to": "puz_v12_c04_k07_coffin_deconstruct",
+      "relation": "puzzle_hosted_on_node"
+    },
+    {
+      "from": "node_v12_c04_m20_08",
+      "to": "puz_v12_c04_k08_primordial_circuit",
+      "relation": "puzzle_prereq_node"
+    },
+    {
+      "from": "node_v12_c04_m20_10",
+      "to": "puz_v12_c04_k08_primordial_circuit",
+      "relation": "puzzle_hosted_on_node"
+    },
+    {
+      "from": "node_v12_m21_consciousness_spectrum",
+      "to": "puz_v12_c04_k09_consciousness_spectrum",
+      "relation": "puzzle_prereq_node"
+    },
+    {
+      "from": "node_v12_c04_m21_04",
+      "to": "puz_v12_c04_k09_consciousness_spectrum",
+      "relation": "puzzle_hosted_on_node"
+    },
+    {
+      "from": "node_v12_c04_m21_10",
+      "to": "puz_v12_c04_k10_cross_verify",
+      "relation": "puzzle_prereq_node"
+    },
+    {
+      "from": "node_v12_c04_m21_11",
+      "to": "puz_v12_c04_k10_cross_verify",
+      "relation": "puzzle_hosted_on_node"
+    },
+    {
+      "from": "map_xii_m18",
+      "to": "v12_mob_core_legion_xianwang",
+      "relation": "map_hosts_monster"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "v12_boss_core_palace_emperor",
+      "relation": "map_hosts_monster"
+    },
+    {
+      "from": "map_xii_m18",
+      "to": "v12_boss_core_city_warden",
+      "relation": "map_hosts_monster"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "v12_boss_core_attendant_blood",
+      "relation": "map_hosts_monster"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "v12_boss_core_attendant_wither",
+      "relation": "map_hosts_monster"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "v12_boss_core_attendant_erosion",
+      "relation": "map_hosts_monster"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "v12_boss_core_attendant_cycle",
+      "relation": "map_hosts_monster"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "v12_boss_core_attendant_void",
+      "relation": "map_hosts_monster"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "v12_boss_core_attendant_burial",
+      "relation": "map_hosts_monster"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "v12_boss_core_attendant_soul",
+      "relation": "map_hosts_monster"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "v12_boss_core_attendant_reversal",
+      "relation": "map_hosts_monster"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "v12_boss_core_attendant_defilement",
+      "relation": "map_hosts_monster"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "v12_boss_core_attendant_origin",
+      "relation": "map_hosts_monster"
+    },
+    {
+      "from": "map_xii_m21",
+      "to": "v12_boss_core_consciousness_echo",
+      "relation": "map_hosts_monster"
+    },
+    {
+      "from": "map_xii_m17",
+      "to": "q_v12_c04_side_01",
+      "relation": "map_hosts_side_quest"
+    },
+    {
+      "from": "node_v12_c04_m17_06",
+      "to": "q_v12_c04_side_01",
+      "relation": "side_objective"
+    },
+    {
+      "from": "node_v12_c04_m17_07",
+      "to": "q_v12_c04_side_01",
+      "relation": "side_objective"
+    },
+    {
+      "from": "map_xii_m17",
+      "to": "q_v12_c04_side_02",
+      "relation": "map_hosts_side_quest"
+    },
+    {
+      "from": "node_v12_c04_m17_08",
+      "to": "q_v12_c04_side_02",
+      "relation": "side_objective"
+    },
+    {
+      "from": "map_xii_m18",
+      "to": "q_v12_c04_side_03",
+      "relation": "map_hosts_side_quest"
+    },
+    {
+      "from": "node_v12_c04_m18_07",
+      "to": "q_v12_c04_side_03",
+      "relation": "side_objective"
+    },
+    {
+      "from": "node_v12_c04_m18_09",
+      "to": "q_v12_c04_side_03",
+      "relation": "side_objective"
+    },
+    {
+      "from": "node_v12_c04_m18_11",
+      "to": "q_v12_c04_side_03",
+      "relation": "side_objective"
+    },
+    {
+      "from": "map_xii_m18",
+      "to": "q_v12_c04_side_04",
+      "relation": "map_hosts_side_quest"
+    },
+    {
+      "from": "node_v12_c04_m18_08",
+      "to": "q_v12_c04_side_04",
+      "relation": "side_objective"
+    },
+    {
+      "from": "node_v12_c04_m18_10",
+      "to": "q_v12_c04_side_04",
+      "relation": "side_objective"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "q_v12_c04_side_05",
+      "relation": "map_hosts_side_quest"
+    },
+    {
+      "from": "node_v12_c04_m19_14",
+      "to": "q_v12_c04_side_05",
+      "relation": "side_objective"
+    },
+    {
+      "from": "node_v12_c04_m19_16",
+      "to": "q_v12_c04_side_05",
+      "relation": "side_objective"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "q_v12_c04_side_06",
+      "relation": "map_hosts_side_quest"
+    },
+    {
+      "from": "node_v12_c04_m19_15",
+      "to": "q_v12_c04_side_06",
+      "relation": "side_objective"
+    },
+    {
+      "from": "node_v12_c04_m19_18",
+      "to": "q_v12_c04_side_06",
+      "relation": "side_objective"
+    },
+    {
+      "from": "map_xii_m19",
+      "to": "q_v12_c04_side_07",
+      "relation": "map_hosts_side_quest"
+    },
+    {
+      "from": "node_v12_c04_m19_17",
+      "to": "q_v12_c04_side_07",
+      "relation": "side_objective"
+    },
+    {
+      "from": "map_xii_m20",
+      "to": "q_v12_c04_side_08",
+      "relation": "map_hosts_side_quest"
+    },
+    {
+      "from": "node_v12_c04_m20_07",
+      "to": "q_v12_c04_side_08",
+      "relation": "side_objective"
+    },
+    {
+      "from": "node_v12_c04_m20_09",
+      "to": "q_v12_c04_side_08",
+      "relation": "side_objective"
+    },
+    {
+      "from": "map_xii_m20",
+      "to": "q_v12_c04_side_09",
+      "relation": "map_hosts_side_quest"
+    },
+    {
+      "from": "node_v12_c04_m20_08",
+      "to": "q_v12_c04_side_09",
+      "relation": "side_objective"
+    },
+    {
+      "from": "node_v12_c04_m20_10",
+      "to": "q_v12_c04_side_09",
+      "relation": "side_objective"
+    },
+    {
+      "from": "map_xii_m21",
+      "to": "q_v12_c04_side_10",
+      "relation": "map_hosts_side_quest"
+    },
+    {
+      "from": "node_v12_c04_m21_08",
+      "to": "q_v12_c04_side_10",
+      "relation": "side_objective"
+    },
+    {
+      "from": "map_xii_m21",
+      "to": "q_v12_c04_side_11",
+      "relation": "map_hosts_side_quest"
+    },
+    {
+      "from": "node_v12_c04_m21_09",
+      "to": "q_v12_c04_side_11",
+      "relation": "side_objective"
+    },
+    {
+      "from": "map_xii_m21",
+      "to": "q_v12_c04_side_12",
+      "relation": "map_hosts_side_quest"
+    },
+    {
+      "from": "node_v12_c04_m21_10",
+      "to": "q_v12_c04_side_12",
+      "relation": "side_objective"
+    },
+    {
+      "from": "node_v12_c04_m21_11",
+      "to": "q_v12_c04_side_12",
+      "relation": "side_objective"
+    }
+  ],
+  "optionalEdges": [
+    {
+      "from": "puz_v12_c04_k03_bastion_array",
+      "to": "v12_boss_core_city_warden",
+      "relation": "optional_prep:flag_v12_c04_puz_k03_cleared"
+    },
+    {
+      "from": "q_v12_c04_side_03",
+      "to": "v12_boss_core_city_warden",
+      "relation": "optional_prep:flag_v12_c04_side_03_cleared"
+    },
+    {
+      "from": "puz_v12_c04_k05_ten_palaces_dao",
+      "to": "v12_boss_core_attendant_blood",
+      "relation": "optional_prep:flag_v12_c04_prep_attendant_blood"
+    },
+    {
+      "from": "puz_v12_c04_k05_ten_palaces_dao",
+      "to": "v12_boss_core_attendant_wither",
+      "relation": "optional_prep:flag_v12_c04_prep_attendant_wither"
+    },
+    {
+      "from": "puz_v12_c04_k05_ten_palaces_dao",
+      "to": "v12_boss_core_attendant_erosion",
+      "relation": "optional_prep:flag_v12_c04_prep_attendant_erosion"
+    },
+    {
+      "from": "puz_v12_c04_k05_ten_palaces_dao",
+      "to": "v12_boss_core_attendant_cycle",
+      "relation": "optional_prep:flag_v12_c04_prep_attendant_cycle"
+    },
+    {
+      "from": "puz_v12_c04_k05_ten_palaces_dao",
+      "to": "v12_boss_core_attendant_void",
+      "relation": "optional_prep:flag_v12_c04_prep_attendant_void"
+    },
+    {
+      "from": "puz_v12_c04_k05_ten_palaces_dao",
+      "to": "v12_boss_core_attendant_burial",
+      "relation": "optional_prep:flag_v12_c04_prep_attendant_burial"
+    },
+    {
+      "from": "puz_v12_c04_k05_ten_palaces_dao",
+      "to": "v12_boss_core_attendant_soul",
+      "relation": "optional_prep:flag_v12_c04_prep_attendant_soul"
+    },
+    {
+      "from": "puz_v12_c04_k06_consciousness_array",
+      "to": "v12_boss_core_palace_emperor",
+      "relation": "optional_prep:flag_v12_c04_palace_study_partial"
+    },
+    {
+      "from": "puz_v12_c04_k06_consciousness_array",
+      "to": "v12_boss_core_palace_emperor",
+      "relation": "optional_prep:flag_v12_c04_puz_k06_cleared"
+    },
+    {
+      "from": "puz_v12_c04_k06_consciousness_array",
+      "to": "v12_boss_core_attendant_reversal",
+      "relation": "optional_prep:flag_v12_c04_prep_attendant_reversal"
+    },
+    {
+      "from": "puz_v12_c04_k06_consciousness_array",
+      "to": "v12_boss_core_attendant_defilement",
+      "relation": "optional_prep:flag_v12_c04_prep_attendant_defilement"
+    },
+    {
+      "from": "puz_v12_c04_k06_consciousness_array",
+      "to": "v12_boss_core_attendant_origin",
+      "relation": "optional_prep:flag_v12_c04_prep_attendant_origin"
+    },
+    {
+      "from": "puz_v12_c04_k09_consciousness_spectrum",
+      "to": "v12_boss_core_consciousness_echo",
+      "relation": "optional_prep:flag_v12_c04_puz_k09_cleared"
+    },
+    {
+      "from": "puz_v12_c04_k10_cross_verify",
+      "to": "v12_boss_core_consciousness_echo",
+      "relation": "optional_prep:flag_v12_c04_puz_k10_cleared"
+    },
+    {
+      "from": "branch_netherworld_h01_h04",
+      "to": "auth_P7",
+      "relation": "optional_revival_research_acceleration"
+    },
+    {
+      "from": "node_v12_c04_m17_02",
+      "to": "q_v12_ch5_04_slumber_gate",
+      "relation": "appended_c04_main_explore_tracking_non_relocking"
+    },
+    {
+      "from": "node_v12_c04_m17_03",
+      "to": "q_v12_ch5_04_slumber_gate",
+      "relation": "appended_c04_main_explore_tracking_non_relocking"
+    },
+    {
+      "from": "node_v12_c04_m17_04",
+      "to": "q_v12_ch5_04_slumber_gate",
+      "relation": "appended_c04_main_explore_tracking_non_relocking"
+    },
+    {
+      "from": "node_v12_c04_m17_05",
+      "to": "q_v12_ch5_04_slumber_gate",
+      "relation": "appended_c04_main_explore_tracking_non_relocking"
+    },
+    {
+      "from": "node_v12_c04_m18_02",
+      "to": "q_v12_ch6_01_bastion",
+      "relation": "appended_c04_main_explore_tracking_non_relocking"
+    },
+    {
+      "from": "node_v12_m18_perimeter_seal_telemetry",
+      "to": "q_v12_ch6_01_bastion",
+      "relation": "appended_c04_main_explore_tracking_non_relocking"
+    },
+    {
+      "from": "node_v12_c04_m18_04",
+      "to": "q_v12_ch6_01_bastion",
+      "relation": "appended_c04_main_explore_tracking_non_relocking"
+    },
+    {
+      "from": "node_v12_c04_m18_05",
+      "to": "q_v12_ch6_01_bastion",
+      "relation": "appended_c04_main_explore_tracking_non_relocking"
+    },
+    {
+      "from": "node_v12_c04_m18_06",
+      "to": "q_v12_ch6_01_bastion",
+      "relation": "appended_c04_main_explore_tracking_non_relocking"
+    },
+    {
+      "from": "node_v12_m19_palace_anomaly_array",
+      "to": "q_v12_ch6_02_stone_palaces",
+      "relation": "appended_c04_main_explore_tracking_non_relocking"
+    },
+    {
+      "from": "node_v12_c04_m19_13",
+      "to": "q_v12_ch6_02_stone_palaces",
+      "relation": "appended_c04_main_explore_tracking_non_relocking"
+    },
+    {
+      "from": "node_v12_c04_m20_01",
+      "to": "q_v12_ch6_03_slumber_court",
+      "relation": "appended_c04_main_explore_tracking_non_relocking"
+    },
+    {
+      "from": "node_v12_c04_m20_02",
+      "to": "q_v12_ch6_03_slumber_court",
+      "relation": "appended_c04_main_explore_tracking_non_relocking"
+    },
+    {
+      "from": "node_v12_c04_m20_03",
+      "to": "q_v12_ch6_03_slumber_court",
+      "relation": "appended_c04_main_explore_tracking_non_relocking"
+    },
+    {
+      "from": "node_v12_m20_coffin_reunion_dissection",
+      "to": "q_v12_ch6_03_slumber_court",
+      "relation": "appended_c04_main_explore_tracking_non_relocking"
+    },
+    {
+      "from": "node_v12_c04_m20_06",
+      "to": "q_v12_ch6_03_slumber_court",
+      "relation": "appended_c04_main_explore_tracking_non_relocking"
+    },
+    {
+      "from": "node_v12_c04_m21_01",
+      "to": "q_v12_ch6_04_consciousness_abyss",
+      "relation": "appended_c04_main_explore_tracking_non_relocking"
+    },
+    {
+      "from": "node_v12_c04_m21_02",
+      "to": "q_v12_ch6_04_consciousness_abyss",
+      "relation": "appended_c04_main_explore_tracking_non_relocking"
+    },
+    {
+      "from": "node_v12_c04_m21_04",
+      "to": "q_v12_ch6_04_consciousness_abyss",
+      "relation": "appended_c04_main_explore_tracking_non_relocking"
+    },
+    {
+      "from": "node_v12_m21_deep_vein_cross_verify",
+      "to": "q_v12_ch6_04_consciousness_abyss",
+      "relation": "appended_c04_main_explore_tracking_non_relocking"
+    },
+    {
+      "from": "node_v12_c04_m21_06",
+      "to": "q_v12_ch6_04_consciousness_abyss",
+      "relation": "appended_c04_main_explore_tracking_non_relocking"
+    }
+  ]
+}

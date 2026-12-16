@@ -1,0 +1,585 @@
+{
+  "meta": {
+    "stage": "Stage XII-CONTENT-04-FROZEN-CONFIG-01",
+    "generatedAt": "2026-12-16T00:00:00.000Z",
+    "count": 12,
+    "durationRangeSec": [
+      35,
+      55
+    ],
+    "cooldownRangeSec": [
+      180,
+      300
+    ]
+  },
+  "nodes": [
+    {
+      "displayIndex": "17-11",
+      "nodeId": "node_v12_c04_m17_11",
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "title": "门庭黑金残矿",
+      "requiredAuthority": "P4",
+      "requiredNodes": [
+        "node_v12_m17_unseal_core_gate"
+      ],
+      "durationSec": 35,
+      "cooldownSec": 180,
+      "cooldownFormula": "completedAt + cooldownSec * 1000",
+      "firstClearSettlementSourceId": "rew_c04_m17_11",
+      "firstClearRewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_17_11_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "subsequentRepeatRewards": {
+        "copper": 450000,
+        "items": [
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "count": 1
+          }
+        ],
+        "l2Qty": 0,
+        "daoTrace": 0,
+        "cooldownRule": "completedAt + cooldownSec * 1000"
+      },
+      "forbidsSubsequentL2": true,
+      "forbidsSubsequentDaoTrace": true,
+      "forbidsSubsequentFirstClearReplay": true
+    },
+    {
+      "displayIndex": "17-12",
+      "nodeId": "node_v12_c04_m17_12",
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "title": "核心秩序残片",
+      "requiredAuthority": "P4",
+      "requiredNodes": [
+        "node_v12_c04_m17_02"
+      ],
+      "durationSec": 40,
+      "cooldownSec": 240,
+      "cooldownFormula": "completedAt + cooldownSec * 1000",
+      "firstClearSettlementSourceId": "rew_c04_m17_12",
+      "firstClearRewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_17_12_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "subsequentRepeatRewards": {
+        "copper": 550000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "count": 2
+          }
+        ],
+        "l2Qty": 0,
+        "daoTrace": 0,
+        "cooldownRule": "completedAt + cooldownSec * 1000"
+      },
+      "forbidsSubsequentL2": true,
+      "forbidsSubsequentDaoTrace": true,
+      "forbidsSubsequentFirstClearReplay": true
+    },
+    {
+      "displayIndex": "18-15",
+      "nodeId": "node_v12_c04_m18_15",
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "title": "镇守阵残余回收",
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_c04_m18_04"
+      ],
+      "durationSec": 40,
+      "cooldownSec": 240,
+      "cooldownFormula": "completedAt + cooldownSec * 1000",
+      "firstClearSettlementSourceId": "rew_c04_m18_15",
+      "firstClearRewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          },
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_18_15_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "subsequentRepeatRewards": {
+        "copper": 600000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "count": 2
+          }
+        ],
+        "l2Qty": 0,
+        "daoTrace": 0,
+        "cooldownRule": "completedAt + cooldownSec * 1000"
+      },
+      "forbidsSubsequentL2": true,
+      "forbidsSubsequentDaoTrace": true,
+      "forbidsSubsequentFirstClearReplay": true
+    },
+    {
+      "displayIndex": "18-16",
+      "nodeId": "node_v12_c04_m18_16",
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "title": "黑金古库",
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_m18_legion_orders_audit"
+      ],
+      "durationSec": 45,
+      "cooldownSec": 300,
+      "cooldownFormula": "completedAt + cooldownSec * 1000",
+      "firstClearSettlementSourceId": "rew_c04_m18_16",
+      "firstClearRewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          },
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_18_16_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "subsequentRepeatRewards": {
+        "copper": 700000,
+        "items": [
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "count": 2
+          }
+        ],
+        "l2Qty": 0,
+        "daoTrace": 0,
+        "cooldownRule": "completedAt + cooldownSec * 1000"
+      },
+      "forbidsSubsequentL2": true,
+      "forbidsSubsequentDaoTrace": true,
+      "forbidsSubsequentFirstClearReplay": true
+    },
+    {
+      "displayIndex": "19-23",
+      "nodeId": "node_v12_c04_m19_23",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "title": "黑暗道统残片",
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_m19_palaces_survey"
+      ],
+      "durationSec": 45,
+      "cooldownSec": 240,
+      "cooldownFormula": "completedAt + cooldownSec * 1000",
+      "firstClearSettlementSourceId": "rew_c04_m19_23",
+      "firstClearRewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_19_23_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "subsequentRepeatRewards": {
+        "copper": 650000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "count": 2
+          }
+        ],
+        "l2Qty": 0,
+        "daoTrace": 0,
+        "cooldownRule": "completedAt + cooldownSec * 1000"
+      },
+      "forbidsSubsequentL2": true,
+      "forbidsSubsequentDaoTrace": true,
+      "forbidsSubsequentFirstClearReplay": true
+    },
+    {
+      "displayIndex": "19-24",
+      "nodeId": "node_v12_c04_m19_24",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "title": "石殿本源残余",
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_m19_palace_anomaly_array"
+      ],
+      "durationSec": 50,
+      "cooldownSec": 300,
+      "cooldownFormula": "completedAt + cooldownSec * 1000",
+      "firstClearSettlementSourceId": "rew_c04_m19_24",
+      "firstClearRewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_19_24_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "subsequentRepeatRewards": {
+        "copper": 750000,
+        "items": [
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "count": 2
+          }
+        ],
+        "l2Qty": 0,
+        "daoTrace": 0,
+        "cooldownRule": "completedAt + cooldownSec * 1000"
+      },
+      "forbidsSubsequentL2": true,
+      "forbidsSubsequentDaoTrace": true,
+      "forbidsSubsequentFirstClearReplay": true
+    },
+    {
+      "displayIndex": "20-14",
+      "nodeId": "node_v12_c04_m20_14",
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "title": "重凝物质回收",
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_c04_m20_03"
+      ],
+      "durationSec": 45,
+      "cooldownSec": 240,
+      "cooldownFormula": "completedAt + cooldownSec * 1000",
+      "firstClearSettlementSourceId": "rew_c04_m20_14",
+      "firstClearRewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_20_14_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "subsequentRepeatRewards": {
+        "copper": 700000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "count": 3
+          }
+        ],
+        "l2Qty": 0,
+        "daoTrace": 0,
+        "cooldownRule": "completedAt + cooldownSec * 1000"
+      },
+      "forbidsSubsequentL2": true,
+      "forbidsSubsequentDaoTrace": true,
+      "forbidsSubsequentFirstClearReplay": true
+    },
+    {
+      "displayIndex": "20-15",
+      "nodeId": "node_v12_c04_m20_15",
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "title": "古棺黑金残余",
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_m20_revival_circuit_study"
+      ],
+      "durationSec": 50,
+      "cooldownSec": 300,
+      "cooldownFormula": "completedAt + cooldownSec * 1000",
+      "firstClearSettlementSourceId": "rew_c04_m20_15",
+      "firstClearRewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_20_15_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "subsequentRepeatRewards": {
+        "copper": 800000,
+        "items": [
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "count": 2
+          }
+        ],
+        "l2Qty": 0,
+        "daoTrace": 0,
+        "cooldownRule": "completedAt + cooldownSec * 1000"
+      },
+      "forbidsSubsequentL2": true,
+      "forbidsSubsequentDaoTrace": true,
+      "forbidsSubsequentFirstClearReplay": true
+    },
+    {
+      "displayIndex": "20-16",
+      "nodeId": "node_v12_c04_m20_16",
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "title": "复生回路采样",
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_m20_coffin_reunion_dissection"
+      ],
+      "durationSec": 55,
+      "cooldownSec": 300,
+      "cooldownFormula": "completedAt + cooldownSec * 1000",
+      "firstClearSettlementSourceId": "rew_c04_m20_16",
+      "firstClearRewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_20_16_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "subsequentRepeatRewards": {
+        "copper": 850000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "count": 3
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "count": 1
+          }
+        ],
+        "l2Qty": 0,
+        "daoTrace": 0,
+        "cooldownRule": "completedAt + cooldownSec * 1000"
+      },
+      "forbidsSubsequentL2": true,
+      "forbidsSubsequentDaoTrace": true,
+      "forbidsSubsequentFirstClearReplay": true
+    },
+    {
+      "displayIndex": "21-16",
+      "nodeId": "node_v12_c04_m21_16",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "title": "意识残响观测",
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_m21_consciousness_spectrum"
+      ],
+      "durationSec": 45,
+      "cooldownSec": 240,
+      "cooldownFormula": "completedAt + cooldownSec * 1000",
+      "firstClearSettlementSourceId": "rew_c04_m21_16",
+      "firstClearRewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_21_16_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "subsequentRepeatRewards": {
+        "copper": 750000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "count": 3
+          }
+        ],
+        "l2Qty": 0,
+        "daoTrace": 0,
+        "cooldownRule": "completedAt + cooldownSec * 1000"
+      },
+      "forbidsSubsequentL2": true,
+      "forbidsSubsequentDaoTrace": true,
+      "forbidsSubsequentFirstClearReplay": true
+    },
+    {
+      "displayIndex": "21-17",
+      "nodeId": "node_v12_c04_m21_17",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "title": "原初共振采样",
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_c04_m21_04"
+      ],
+      "durationSec": 50,
+      "cooldownSec": 300,
+      "cooldownFormula": "completedAt + cooldownSec * 1000",
+      "firstClearSettlementSourceId": "rew_c04_m21_17",
+      "firstClearRewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_21_17_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "subsequentRepeatRewards": {
+        "copper": 850000,
+        "items": [
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "count": 2
+          }
+        ],
+        "l2Qty": 0,
+        "daoTrace": 0,
+        "cooldownRule": "completedAt + cooldownSec * 1000"
+      },
+      "forbidsSubsequentL2": true,
+      "forbidsSubsequentDaoTrace": true,
+      "forbidsSubsequentFirstClearReplay": true
+    },
+    {
+      "displayIndex": "21-18",
+      "nodeId": "node_v12_c04_m21_18",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "title": "深渊物质回收",
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_m21_deep_vein_cross_verify"
+      ],
+      "durationSec": 55,
+      "cooldownSec": 300,
+      "cooldownFormula": "completedAt + cooldownSec * 1000",
+      "firstClearSettlementSourceId": "rew_c04_m21_18",
+      "firstClearRewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_21_18_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "subsequentRepeatRewards": {
+        "copper": 950000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "count": 3
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "count": 1
+          }
+        ],
+        "l2Qty": 0,
+        "daoTrace": 0,
+        "cooldownRule": "completedAt + cooldownSec * 1000"
+      },
+      "forbidsSubsequentL2": true,
+      "forbidsSubsequentDaoTrace": true,
+      "forbidsSubsequentFirstClearReplay": true
+    }
+  ]
+}

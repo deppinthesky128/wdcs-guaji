@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "stage": "Stage XII-CONTENT-04-FROZEN-CONFIG-01",
+    "generatedAt": "2026-12-16T00:00:00.000Z",
+    "entryCount": 16
+  },
+  "snapshotPolicy": "战斗开始时读取一次全部已合法取得的战前准备旗标或机关完成状态快照，禁止战斗途中反复读档或重复乘算。",
+  "mainlineNonLockPolicy": "全部可选战前准备、可选支线与章节机关严禁形成反向依赖，也不得新增 P5–P7 或 XII-22 主线硬锁。",
+  "prepEntries": [
+    {
+      "flagId": "flag_v12_c04_puz_k03_cleared",
+      "sourceType": "puzzle",
+      "sourceId": "puz_v12_c04_k03_bastion_array",
+      "requiredStageCount": 4,
+      "targetBossId": "v12_boss_core_city_warden",
+      "effectSummary": "万帝镇守使共振 3层(+36% ATK/24% DR) → 1层(+12% ATK/8% DR)"
+    },
+    {
+      "flagId": "flag_v12_c04_side_03_cleared",
+      "sourceType": "side_quest_with_node_m18_11",
+      "sourceId": "q_v12_c04_side_03",
+      "targetBossId": "v12_boss_core_city_warden",
+      "requiresAlso": [
+        "flag_v12_c04_puz_k03_cleared"
+      ],
+      "effectSummary": "配合 K03 将万帝镇守使额外减伤从 8% 进一步降至 4%（攻击仍为+12%）"
+    },
+    {
+      "flagId": "flag_v12_c04_prep_attendant_blood",
+      "sourceType": "puzzle_partial",
+      "sourceId": "puz_v12_c04_k05_ten_palaces_dao",
+      "requiredStageCount": 2,
+      "targetBossId": "v12_boss_core_attendant_blood",
+      "effectSummary": "血源帝侍回血 0.8%(上限20%) → 0.56%(上限14%)"
+    },
+    {
+      "flagId": "flag_v12_c04_prep_attendant_wither",
+      "sourceType": "puzzle_partial",
+      "sourceId": "puz_v12_c04_k05_ten_palaces_dao",
+      "requiredStageCount": 2,
+      "targetBossId": "v12_boss_core_attendant_wither",
+      "effectSummary": "枯寂帝侍降疗效率 35% → 25%"
+    },
+    {
+      "flagId": "flag_v12_c04_prep_attendant_erosion",
+      "sourceType": "puzzle_partial",
+      "sourceId": "puz_v12_c04_k05_ten_palaces_dao",
+      "requiredStageCount": 2,
+      "targetBossId": "v12_boss_core_attendant_erosion",
+      "effectSummary": "蚀道帝侍输出压制 25% → 18%"
+    },
+    {
+      "flagId": "flag_v12_c04_prep_attendant_cycle",
+      "sourceType": "puzzle_full",
+      "sourceId": "puz_v12_c04_k05_ten_palaces_dao",
+      "requiredStageCount": 5,
+      "targetBossId": "v12_boss_core_attendant_cycle",
+      "effectSummary": "轮灭帝侍复生血量 18% → 10%"
+    },
+    {
+      "flagId": "flag_v12_c04_prep_attendant_void",
+      "sourceType": "puzzle_full",
+      "sourceId": "puz_v12_c04_k05_ten_palaces_dao",
+      "requiredStageCount": 5,
+      "targetBossId": "v12_boss_core_attendant_void",
+      "effectSummary": "虚无帝侍虚化减伤 30% → 20%"
+    },
+    {
+      "flagId": "flag_v12_c04_prep_attendant_burial",
+      "sourceType": "puzzle_full",
+      "sourceId": "puz_v12_c04_k05_ten_palaces_dao",
+      "requiredStageCount": 5,
+      "targetBossId": "v12_boss_core_attendant_burial",
+      "effectSummary": "葬世帝侍重击倍率 1.60 → 1.35"
+    },
+    {
+      "flagId": "flag_v12_c04_prep_attendant_soul",
+      "sourceType": "puzzle_full",
+      "sourceId": "puz_v12_c04_k05_ten_palaces_dao",
+      "requiredStageCount": 5,
+      "targetBossId": "v12_boss_core_attendant_soul",
+      "effectSummary": "魂寂帝侍压制时长 6s → 4s"
+    },
+    {
+      "flagId": "flag_v12_c04_palace_study_partial",
+      "sourceType": "puzzle_partial",
+      "sourceId": "puz_v12_c04_k06_consciousness_array",
+      "requiredStageCount": 2,
+      "targetBossId": "v12_boss_core_palace_emperor",
+      "effectSummary": "始祖亲随镇殿仙帝意识增幅 ATK×1.20/承伤×1/1.20 → ATK×1.10/承伤×1/1.10"
+    },
+    {
+      "flagId": "flag_v12_c04_puz_k06_cleared",
+      "sourceType": "puzzle_full",
+      "sourceId": "puz_v12_c04_k06_consciousness_array",
+      "requiredStageCount": 4,
+      "targetBossId": "v12_boss_core_palace_emperor",
+      "effectSummary": "彻底剥离镇殿仙帝意识增幅至 ATK×1.00 / 承伤×1.00"
+    },
+    {
+      "flagId": "flag_v12_c04_prep_attendant_reversal",
+      "sourceType": "puzzle_full",
+      "sourceId": "puz_v12_c04_k06_consciousness_array",
+      "requiredStageCount": 4,
+      "targetBossId": "v12_boss_core_attendant_reversal",
+      "effectSummary": "逆命帝侍阈值回血 15% → 8%"
+    },
+    {
+      "flagId": "flag_v12_c04_prep_attendant_defilement",
+      "sourceType": "puzzle_full",
+      "sourceId": "puz_v12_c04_k06_consciousness_array",
+      "requiredStageCount": 4,
+      "targetBossId": "v12_boss_core_attendant_defilement",
+      "effectSummary": "万秽帝侍基础侵蚀 1.8/10s → 0.9/10s"
+    },
+    {
+      "flagId": "flag_v12_c04_prep_attendant_origin",
+      "sourceType": "puzzle_full",
+      "sourceId": "puz_v12_c04_k06_consciousness_array",
+      "requiredStageCount": 4,
+      "targetBossId": "v12_boss_core_attendant_origin",
+      "effectSummary": "归源帝侍本源护盾 10% → 7%"
+    },
+    {
+      "flagId": "flag_v12_c04_puz_k09_cleared",
+      "sourceType": "puzzle",
+      "sourceId": "puz_v12_c04_k09_consciousness_spectrum",
+      "requiredStageCount": 4,
+      "targetBossId": "v12_boss_core_consciousness_echo",
+      "effectSummary": "深渊投影凝聚减伤 35%→20%、压制输出-25%→-15%、入压侵蚀 2.5→1.5"
+    },
+    {
+      "flagId": "flag_v12_c04_puz_k10_cleared",
+      "sourceType": "puzzle",
+      "sourceId": "puz_v12_c04_k10_cross_verify",
+      "requiredStageCount": 3,
+      "targetBossId": "v12_boss_core_consciousness_echo",
+      "effectSummary": "独立提高深渊投影失稳期 Boss 承伤加成 +20% → +30%"
+    }
+  ]
+}

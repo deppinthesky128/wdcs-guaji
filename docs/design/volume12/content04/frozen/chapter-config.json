@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "stage": "Stage XII-CONTENT-04-FROZEN-CONFIG-01",
+    "generatedAt": "2026-12-16T00:00:00.000Z",
+    "mapCount": 5,
+    "totalNodes": 86
+  },
+  "chapters": [
+    {
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "mapCode": "XII-17",
+      "productionName": "XII-17 始祖沉眠门庭",
+      "chapterTitle": "叩问高原",
+      "minAuthority": "P4",
+      "corruptionRatePerMin": 4.8,
+      "allowFreeReturnToPeripheryBufferNetherworld": false,
+      "unlockCondition": {
+        "minRealmIndex": 29,
+        "requireImmortal": true,
+        "completeQuestId": "q_v12_ch5_03_anlan_severed_mt",
+        "requiredPlotFlags": [
+          "flag_v12_ten_fiends_all_cleared",
+          "flag_v12_jidao_anlan_defeated"
+        ]
+      },
+      "mainQuestId": "q_v12_ch5_04_slumber_gate",
+      "nodeCounts": {
+        "total": 12,
+        "main": 5,
+        "side": 3,
+        "hidden": 2,
+        "repeat": 2,
+        "legacyPreserved": 1,
+        "newNodes": 11
+      },
+      "sideQuestCount": 2,
+      "puzzleIds": [
+        "puz_v12_c04_k01_triple_order",
+        "puz_v12_c04_k02_nameless_memory"
+      ],
+      "monsterIds": []
+    },
+    {
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "mapCode": "XII-18",
+      "productionName": "XII-18 万帝镇守城",
+      "chapterTitle": "万帝归寂",
+      "minAuthority": "P5",
+      "corruptionRatePerMin": 5,
+      "allowFreeReturnToPeripheryBufferNetherworld": true,
+      "unlockCondition": {
+        "minRealmIndex": 29,
+        "requireImmortal": true,
+        "completeQuestId": "q_v12_ch5_04_slumber_gate"
+      },
+      "mainQuestId": "q_v12_ch6_01_bastion",
+      "nodeCounts": {
+        "total": 16,
+        "main": 6,
+        "side": 5,
+        "hidden": 3,
+        "repeat": 2,
+        "legacyPreserved": 2,
+        "newNodes": 14
+      },
+      "sideQuestCount": 2,
+      "puzzleIds": [
+        "puz_v12_c04_k03_bastion_array",
+        "puz_v12_c04_k04_era_roster"
+      ],
+      "monsterIds": [
+        "v12_mob_core_legion_xianwang",
+        "v12_boss_core_city_warden"
+      ]
+    },
+    {
+      "mapId": "xii_m19_dark_stone_palaces",
+      "mapCode": "XII-19",
+      "productionName": "XII-19 黑暗石殿群",
+      "chapterTitle": "十殿溯源",
+      "minAuthority": "P5",
+      "corruptionRatePerMin": 5.4,
+      "allowFreeReturnToPeripheryBufferNetherworld": true,
+      "unlockCondition": {
+        "minRealmIndex": 29,
+        "requireImmortal": true,
+        "completeQuestId": "q_v12_ch6_01_bastion"
+      },
+      "mainQuestId": "q_v12_ch6_02_stone_palaces",
+      "nodeCounts": {
+        "total": 24,
+        "main": 13,
+        "side": 5,
+        "hidden": 4,
+        "repeat": 2,
+        "legacyPreserved": 2,
+        "newNodes": 22
+      },
+      "sideQuestCount": 3,
+      "puzzleIds": [
+        "puz_v12_c04_k05_ten_palaces_dao",
+        "puz_v12_c04_k06_consciousness_array"
+      ],
+      "monsterIds": [
+        "v12_boss_core_palace_emperor",
+        "v12_boss_core_attendant_blood",
+        "v12_boss_core_attendant_wither",
+        "v12_boss_core_attendant_erosion",
+        "v12_boss_core_attendant_cycle",
+        "v12_boss_core_attendant_void",
+        "v12_boss_core_attendant_burial",
+        "v12_boss_core_attendant_soul",
+        "v12_boss_core_attendant_reversal",
+        "v12_boss_core_attendant_defilement",
+        "v12_boss_core_attendant_origin"
+      ]
+    },
+    {
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "mapCode": "XII-20",
+      "productionName": "XII-20 始祖沉眠之庭",
+      "chapterTitle": "古棺不灭",
+      "minAuthority": "P6",
+      "corruptionRatePerMin": 5.8,
+      "allowFreeReturnToPeripheryBufferNetherworld": true,
+      "unlockCondition": {
+        "minRealmIndex": 29,
+        "requireImmortal": true,
+        "completeQuestId": "q_v12_ch6_02_stone_palaces"
+      },
+      "mainQuestId": "q_v12_ch6_03_slumber_court",
+      "nodeCounts": {
+        "total": 16,
+        "main": 6,
+        "side": 4,
+        "hidden": 3,
+        "repeat": 3,
+        "legacyPreserved": 2,
+        "newNodes": 14
+      },
+      "sideQuestCount": 2,
+      "puzzleIds": [
+        "puz_v12_c04_k07_coffin_deconstruct",
+        "puz_v12_c04_k08_primordial_circuit"
+      ],
+      "monsterIds": []
+    },
+    {
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "mapCode": "XII-21",
+      "productionName": "XII-21 高原意识深渊",
+      "chapterTitle": "高原有灵",
+      "minAuthority": "P6",
+      "corruptionRatePerMin": 6.2,
+      "allowFreeReturnToPeripheryBufferNetherworld": true,
+      "unlockCondition": {
+        "minRealmIndex": 29,
+        "requireImmortal": true,
+        "completeQuestId": "q_v12_ch6_03_slumber_court"
+      },
+      "mainQuestId": "q_v12_ch6_04_consciousness_abyss",
+      "nodeCounts": {
+        "total": 18,
+        "main": 7,
+        "side": 4,
+        "hidden": 4,
+        "repeat": 3,
+        "legacyPreserved": 3,
+        "newNodes": 15
+      },
+      "sideQuestCount": 3,
+      "puzzleIds": [
+        "puz_v12_c04_k09_consciousness_spectrum",
+        "puz_v12_c04_k10_cross_verify"
+      ],
+      "monsterIds": [
+        "v12_boss_core_consciousness_echo"
+      ]
+    }
+  ]
+}

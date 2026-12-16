@@ -1,0 +1,1412 @@
+{
+  "meta": {
+    "stage": "Stage XII-CONTENT-04-FROZEN-CONFIG-01",
+    "generatedAt": "2026-12-16T00:00:00.000Z",
+    "puzzleCount": 10,
+    "totalStages": 36,
+    "independentRewardPuzzles": [
+      "puz_v12_c04_k03_bastion_array"
+    ],
+    "mergedRewardPuzzlesCount": 9,
+    "legacyHostRewardsUntouched": [
+      "puz_v12_c04_k05_ten_palaces_dao",
+      "puz_v12_c04_k07_coffin_deconstruct"
+    ],
+    "reversePrepFixVerified": "K06 宿主 19-13 已移除击杀 palace_emperor 前置；K05/K06/K09/K10 均可于对应首领战前合法取得。"
+  },
+  "puzzles": [
+    {
+      "puzzleId": "puz_v12_c04_k01_triple_order",
+      "key": "K01",
+      "title": "K01 三重秩序验证",
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "category": "main",
+      "hostNodeId": "node_v12_c04_m17_03",
+      "requiredNodeId": "node_v12_c04_m17_02",
+      "rewardMode": "merged_with_host_node",
+      "settlementSourceId": "rew_c04_m17_03",
+      "preservesLegacyHostReward": false,
+      "completionFlag": "flag_v12_c04_puz_k01_cleared",
+      "partialPrepThreshold": null,
+      "grantsPrep": [],
+      "stages": [
+        {
+          "stageId": "K01-1",
+          "prompt": "17-01 万古秩序碑揭示门庭镇守者的残余力量究竟受何物牵引？",
+          "options": [
+            {
+              "optionId": "K01-1_opt_1",
+              "index": 0,
+              "text": "各自宗门秘术"
+            },
+            {
+              "optionId": "K01-1_opt_2",
+              "index": 1,
+              "text": "无形的高原秩序意志"
+            },
+            {
+              "optionId": "K01-1_opt_3",
+              "index": 2,
+              "text": "古地府残印"
+            },
+            {
+              "optionId": "K01-1_opt_4",
+              "index": 3,
+              "text": "十凶血脉余威"
+            }
+          ],
+          "correctIndex": 1,
+          "answerOptionId": "K01-1_opt_2",
+          "evidenceNodeId": "node_v12_c04_m17_02",
+          "evidenceHint": "线索来自 17-01 万古秩序碑",
+          "correctFeedback": "准确识别：残余力量仍受高原秩序牵引。",
+          "wrongFeedback": "请回顾 17-01 万古秩序碑的记录。"
+        },
+        {
+          "stageId": "K01-2",
+          "prompt": "核心门庭内的黑暗律令古阵（17-02）在能量流向上呈现何种特征？",
+          "options": [
+            {
+              "optionId": "K01-2_opt_1",
+              "index": 0,
+              "text": "单向自内向外供能并维持外围封锁"
+            },
+            {
+              "optionId": "K01-2_opt_2",
+              "index": 1,
+              "text": "完全静止无流动"
+            },
+            {
+              "optionId": "K01-2_opt_3",
+              "index": 2,
+              "text": "随机向虚空溢散"
+            },
+            {
+              "optionId": "K01-2_opt_4",
+              "index": 3,
+              "text": "只吸收玩家灵力"
+            }
+          ],
+          "correctIndex": 0,
+          "answerOptionId": "K01-2_opt_1",
+          "evidenceNodeId": "node_v12_c04_m17_03",
+          "evidenceHint": "线索来自 17-01 万古秩序碑与 17-02 黑暗律令古阵",
+          "correctFeedback": "准确判断：古阵由高原深处向门庭单向供能。",
+          "wrongFeedback": "注意古阵纹路的流向起点在高原深处。"
+        },
+        {
+          "stageId": "K01-3",
+          "prompt": "完成三重秩序验证后，对核心门庭的首要判断是？",
+          "options": [
+            {
+              "optionId": "K01-3_opt_1",
+              "index": 0,
+              "text": "此地由纯粹野生凶兽统治"
+            },
+            {
+              "optionId": "K01-3_opt_2",
+              "index": 1,
+              "text": "存在独立于个体生灵之外的统一秩序"
+            },
+            {
+              "optionId": "K01-3_opt_3",
+              "index": 2,
+              "text": "门庭已彻底废弃"
+            },
+            {
+              "optionId": "K01-3_opt_4",
+              "index": 3,
+              "text": "可在此直接终结十大始祖"
+            }
+          ],
+          "correctIndex": 1,
+          "answerOptionId": "K01-3_opt_2",
+          "evidenceNodeId": "node_v12_c04_m17_03",
+          "evidenceHint": "线索来自前两阶段秩序验证",
+          "correctFeedback": "验证通过：核心门庭存在统一秩序，可继续迈向启封通道。",
+          "wrongFeedback": "尚未构成独立统治结论，请结合前两步。"
+        }
+      ],
+      "stagesCount": 3,
+      "hostDisplayIndex": "17-02",
+      "requiredDisplayIndex": "17-01",
+      "requiredBossesOnHost": []
+    },
+    {
+      "puzzleId": "puz_v12_c04_k02_nameless_memory",
+      "key": "K02",
+      "title": "K02 失名者的记忆",
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "category": "side",
+      "hostNodeId": "node_v12_c04_m17_07",
+      "requiredNodeId": "node_v12_c04_m17_06",
+      "rewardMode": "merged_with_host_node",
+      "settlementSourceId": "rew_c04_m17_07",
+      "preservesLegacyHostReward": false,
+      "completionFlag": "flag_v12_c04_puz_k02_cleared",
+      "partialPrepThreshold": null,
+      "grantsPrep": [],
+      "stages": [
+        {
+          "stageId": "K02-1",
+          "prompt": "无名镇守者失去自我意识前，最先被秩序抹除的是什么？",
+          "options": [
+            {
+              "optionId": "K02-1_opt_1",
+              "index": 0,
+              "text": "肉身境界"
+            },
+            {
+              "optionId": "K02-1_opt_2",
+              "index": 1,
+              "text": "姓名与归属印记"
+            },
+            {
+              "optionId": "K02-1_opt_3",
+              "index": 2,
+              "text": "手中兵器"
+            },
+            {
+              "optionId": "K02-1_opt_4",
+              "index": 3,
+              "text": "寿元记录"
+            }
+          ],
+          "correctIndex": 1,
+          "answerOptionId": "K02-1_opt_2",
+          "evidenceNodeId": "node_v12_c04_m17_06",
+          "evidenceHint": "线索来自 17-06 无名镇守者",
+          "correctFeedback": "正确：姓名与归属印记最先被秩序抹平。",
+          "wrongFeedback": "请检查 17-06 镇守者肩甲上的空缺铭文位置。"
+        },
+        {
+          "stageId": "K02-2",
+          "prompt": "破碎的帝者铭牌背面刻着哪一纪元的编号残痕？",
+          "options": [
+            {
+              "optionId": "K02-2_opt_1",
+              "index": 0,
+              "text": "乱古末期巡守序列"
+            },
+            {
+              "optionId": "K02-2_opt_2",
+              "index": 1,
+              "text": "荒古初年农桑历"
+            },
+            {
+              "optionId": "K02-2_opt_3",
+              "index": 2,
+              "text": "凡尘武道纪"
+            },
+            {
+              "optionId": "K02-2_opt_4",
+              "index": 3,
+              "text": "未来空白纪"
+            }
+          ],
+          "correctIndex": 0,
+          "answerOptionId": "K02-2_opt_1",
+          "evidenceNodeId": "node_v12_c04_m17_07",
+          "evidenceHint": "线索来自 17-06 与 17-07",
+          "correctFeedback": "正确：属于乱古末期的巡守序列。",
+          "wrongFeedback": "铭牌纹路带有乱古末期巡守编码特征。"
+        },
+        {
+          "stageId": "K02-3",
+          "prompt": "失名者残存的微弱意识在消散前传递了什么警示？",
+          "options": [
+            {
+              "optionId": "K02-3_opt_1",
+              "index": 0,
+              "text": "不要靠近十祖殿"
+            },
+            {
+              "optionId": "K02-3_opt_2",
+              "index": 1,
+              "text": "不要相信高原的沉默，它在记录一切"
+            },
+            {
+              "optionId": "K02-3_opt_3",
+              "index": 2,
+              "text": "立刻返回下界"
+            },
+            {
+              "optionId": "K02-3_opt_4",
+              "index": 3,
+              "text": "黑金可无限吞噬"
+            }
+          ],
+          "correctIndex": 1,
+          "answerOptionId": "K02-3_opt_2",
+          "evidenceNodeId": "node_v12_c04_m17_07",
+          "evidenceHint": "线索来自前两步拼接的铭牌残响",
+          "correctFeedback": "完成拼合：高原的沉默本身就在记录与同化。",
+          "wrongFeedback": "再仔细辨认铭牌中残留的最后一段音节。"
+        }
+      ],
+      "stagesCount": 3,
+      "hostDisplayIndex": "17-07",
+      "requiredDisplayIndex": "17-06",
+      "requiredBossesOnHost": []
+    },
+    {
+      "puzzleId": "puz_v12_c04_k03_bastion_array",
+      "key": "K03",
+      "title": "K03 万帝镇守阵",
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "category": "main",
+      "hostNodeId": "node_v12_c04_m18_04",
+      "requiredNodeId": "node_v12_m18_perimeter_seal_telemetry",
+      "rewardMode": "independent",
+      "settlementSourceId": "rew_c04_puz_k03",
+      "preservesLegacyHostReward": false,
+      "completionFlag": "flag_v12_c04_puz_k03_cleared",
+      "partialPrepThreshold": null,
+      "grantsPrep": [
+        "flag_v12_c04_puz_k03_cleared",
+        "flag_v12_c04_prep_city_warden_k03"
+      ],
+      "stages": [
+        {
+          "stageId": "K03-1",
+          "prompt": "万帝镇守使在未受干扰的初始状态下，依靠几层城心共振获得护持？",
+          "options": [
+            {
+              "optionId": "K03-1_opt_1",
+              "index": 0,
+              "text": "三层共振（攻击+36%、额外减伤24%）"
+            },
+            {
+              "optionId": "K03-1_opt_2",
+              "index": 1,
+              "text": "五层无限回血共振"
+            },
+            {
+              "optionId": "K03-1_opt_3",
+              "index": 2,
+              "text": "一层护盾每5秒脉冲"
+            },
+            {
+              "optionId": "K03-1_opt_4",
+              "index": 3,
+              "text": "完全没有任何共振"
+            }
+          ],
+          "correctIndex": 0,
+          "answerOptionId": "K03-1_opt_1",
+          "evidenceNodeId": "node_v12_m18_perimeter_seal_telemetry",
+          "evidenceHint": "线索来自 18-03 外城封锁古阵遥测",
+          "correctFeedback": "正确：万帝镇守使无准备时持有 3 层共振（攻击+36%、额外减伤24%）。",
+          "wrongFeedback": "注意 18-03 遥测数据表明城心共振共有三层基座。"
+        },
+        {
+          "stageId": "K03-2",
+          "prompt": "为何外城古阵（18-03）能持续向内城帝座输送共振减伤？",
+          "options": [
+            {
+              "optionId": "K03-2_opt_1",
+              "index": 0,
+              "text": "中枢节点与外城封锁纹网保持同频串联"
+            },
+            {
+              "optionId": "K03-2_opt_2",
+              "index": 1,
+              "text": "镇守使半血后能无限召唤援军"
+            },
+            {
+              "optionId": "K03-2_opt_3",
+              "index": 2,
+              "text": "靠下界修士自动上供"
+            },
+            {
+              "optionId": "K03-2_opt_4",
+              "index": 3,
+              "text": "由古地府幽门直供"
+            }
+          ],
+          "correctIndex": 0,
+          "answerOptionId": "K03-2_opt_1",
+          "evidenceNodeId": "node_v12_m18_legion_orders_audit",
+          "evidenceHint": "线索来自 18-01 军团调令与 18-03 封锁阵网",
+          "correctFeedback": "正确：共振依靠外城与中枢节点的同频串联维持，而非半血额外脉冲或召唤。",
+          "wrongFeedback": "万帝镇守城并不存在召唤怪或半血额外脉冲，重点在阵网串联。"
+        },
+        {
+          "stageId": "K03-3",
+          "prompt": "在万帝镇守中枢（18-04）拆除共振串联后，镇守使的状态会如何缩减？",
+          "options": [
+            {
+              "optionId": "K03-3_opt_1",
+              "index": 0,
+              "text": "立即从 3 层降至仅剩 1 层共振（攻击+12%、减伤8%）"
+            },
+            {
+              "optionId": "K03-3_opt_2",
+              "index": 1,
+              "text": "立即死亡跳过战斗"
+            },
+            {
+              "optionId": "K03-3_opt_3",
+              "index": 2,
+              "text": "共振层数会在战斗中自行恢复回 3 层"
+            },
+            {
+              "optionId": "K03-3_opt_4",
+              "index": 3,
+              "text": "直接关闭 P6 权限门槛"
+            }
+          ],
+          "correctIndex": 0,
+          "answerOptionId": "K03-3_opt_1",
+          "evidenceNodeId": "node_v12_c04_m18_04",
+          "evidenceHint": "线索来自 18-04 中枢阵眼拆解观测",
+          "correctFeedback": "正确：完成 K03 后仅剩 1 层共振（攻击+12%、减伤8%），且战中不会回充。",
+          "wrongFeedback": "拆除后仅留核心本体 1 层护持，不会跳过战斗也不允许恢复层数。"
+        },
+        {
+          "stageId": "K03-4",
+          "prompt": "若在完成 K03 的同时，还完成了支线《万帝残军》（含 18-11 逆向推演），额外收益是什么？",
+          "options": [
+            {
+              "optionId": "K03-4_opt_1",
+              "index": 0,
+              "text": "进一步将这 1 层共振的额外减伤由 8% 降至 4%（攻击仍为+12%）"
+            },
+            {
+              "optionId": "K03-4_opt_2",
+              "index": 1,
+              "text": "使镇守使变成十大始祖之一"
+            },
+            {
+              "optionId": "K03-4_opt_3",
+              "index": 2,
+              "text": "将万帝镇守使改为 P6 主线强制击杀门槛"
+            },
+            {
+              "optionId": "K03-4_opt_4",
+              "index": 3,
+              "text": "永久开启 XII-24"
+            }
+          ],
+          "correctIndex": 0,
+          "answerOptionId": "K03-4_opt_1",
+          "evidenceNodeId": "node_v12_c04_m18_04",
+          "evidenceHint": "线索来自 K03 前三步推演与万帝阵网结构",
+          "correctFeedback": "推演成功！解锁 K03 战前共振削弱，并独立结算 rew_c04_puz_k03 奖励（镇守使仍为可选挑战）。",
+          "wrongFeedback": "支线逆向推演只进一步削弱共振减伤至 4%，不改变镇守使的可选定位。"
+        }
+      ],
+      "stagesCount": 4,
+      "hostDisplayIndex": "18-04",
+      "requiredDisplayIndex": "18-03",
+      "requiredBossesOnHost": []
+    },
+    {
+      "puzzleId": "puz_v12_c04_k04_era_roster",
+      "key": "K04",
+      "title": "K04 纪元兵籍推演",
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "category": "side",
+      "hostNodeId": "node_v12_c04_m18_10",
+      "requiredNodeId": "node_v12_c04_m18_08",
+      "rewardMode": "merged_with_host_node",
+      "settlementSourceId": "rew_c04_m18_10",
+      "preservesLegacyHostReward": false,
+      "completionFlag": "flag_v12_c04_puz_k04_cleared",
+      "partialPrepThreshold": null,
+      "grantsPrep": [],
+      "note": "CFG-E明确裁决：K04属于XII-18支线世界观档案推演，不承担XII-19十殿任何战前准备职能。",
+      "stages": [
+        {
+          "stageId": "K04-1",
+          "prompt": "镇守者兵籍中反复出现的“调令印记”与何处调令同源？",
+          "options": [
+            {
+              "optionId": "K04-1_opt_1",
+              "index": 0,
+              "text": "18-01 截取的万帝军团增幅调令"
+            },
+            {
+              "optionId": "K04-1_opt_2",
+              "index": 1,
+              "text": "下界宗门令牌"
+            },
+            {
+              "optionId": "K04-1_opt_3",
+              "index": 2,
+              "text": "古地府船票"
+            },
+            {
+              "optionId": "K04-1_opt_4",
+              "index": 3,
+              "text": "普通黑金矿石"
+            }
+          ],
+          "correctIndex": 0,
+          "answerOptionId": "K04-1_opt_1",
+          "evidenceNodeId": "node_v12_c04_m18_08",
+          "evidenceHint": "线索来自 18-01 调令与 18-08 镇守者兵籍",
+          "correctFeedback": "正确：与 18-01 军团增幅调令同源。",
+          "wrongFeedback": "请对比 18-01 调令玉简上的暗纹印记。"
+        },
+        {
+          "stageId": "K04-2",
+          "prompt": "历代大祭征召的帝军在战死后，兵籍并未销号，而是流向何处？",
+          "options": [
+            {
+              "optionId": "K04-2_opt_1",
+              "index": 0,
+              "text": "彻底化道消散"
+            },
+            {
+              "optionId": "K04-2_opt_2",
+              "index": 1,
+              "text": "转入重凝与复生序列等待再编"
+            },
+            {
+              "optionId": "K04-2_opt_3",
+              "index": 2,
+              "text": "归还各自故土"
+            },
+            {
+              "optionId": "K04-2_opt_4",
+              "index": 3,
+              "text": "存入黑金矿脉"
+            }
+          ],
+          "correctIndex": 1,
+          "answerOptionId": "K04-2_opt_2",
+          "evidenceNodeId": "node_v12_c04_m18_08",
+          "evidenceHint": "线索来自 18-07 帝军残营与 18-08 兵籍",
+          "correctFeedback": "正确：战死帝军进入复生再编序列，与十殿准备分属不同体系。",
+          "wrongFeedback": "兵籍末栏的灰色批注提示他们仍在再编队列中。"
+        },
+        {
+          "stageId": "K04-3",
+          "prompt": "兵籍总册末尾的密文指出了大祭军团的真正性质是？",
+          "options": [
+            {
+              "optionId": "K04-3_opt_1",
+              "index": 0,
+              "text": "受高原秩序调度的消耗性卫戍军团"
+            },
+            {
+              "optionId": "K04-3_opt_2",
+              "index": 1,
+              "text": "自由意志联盟"
+            },
+            {
+              "optionId": "K04-3_opt_3",
+              "index": 2,
+              "text": "十凶直属部众"
+            },
+            {
+              "optionId": "K04-3_opt_4",
+              "index": 3,
+              "text": "可替代十大始祖的主力"
+            }
+          ],
+          "correctIndex": 0,
+          "answerOptionId": "K04-3_opt_1",
+          "evidenceNodeId": "node_v12_c04_m18_10",
+          "evidenceHint": "线索来自前两步兵籍核对",
+          "correctFeedback": "推演完毕：《被遗忘的纪元》核心真相确认。",
+          "wrongFeedback": "结合调令同源与复生再编特征再作判断。"
+        }
+      ],
+      "stagesCount": 3,
+      "hostDisplayIndex": "18-10",
+      "requiredDisplayIndex": "18-08",
+      "requiredBossesOnHost": []
+    },
+    {
+      "puzzleId": "puz_v12_c04_k05_ten_palaces_dao",
+      "key": "K05",
+      "title": "K05 十殿道统辨识",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "category": "main",
+      "hostNodeId": "node_v12_m19_palace_anomaly_array",
+      "requiredNodeId": "node_v12_m19_palaces_survey",
+      "rewardMode": "merged_with_host_node",
+      "settlementSourceId": "legacy_node_m19_palace_anomaly_array",
+      "preservesLegacyHostReward": true,
+      "completionFlag": "flag_v12_c04_puz_k05_cleared",
+      "partialPrepThreshold": 2,
+      "partialCompletionFlag": "flag_v12_c04_puz_k05_partial_2",
+      "grantsPrepOnPartial2": [
+        "flag_v12_c04_prep_attendant_blood",
+        "flag_v12_c04_prep_attendant_wither",
+        "flag_v12_c04_prep_attendant_erosion"
+      ],
+      "grantsPrepOnFull": [
+        "flag_v12_c04_prep_attendant_cycle",
+        "flag_v12_c04_prep_attendant_void",
+        "flag_v12_c04_prep_attendant_burial",
+        "flag_v12_c04_prep_attendant_soul"
+      ],
+      "stages": [
+        {
+          "stageId": "K05-1",
+          "prompt": "第一至第三殿中，【血源殿】【枯寂殿】【蚀道殿】各自的正式法则机理是？",
+          "options": [
+            {
+              "optionId": "K05-1_opt_1",
+              "index": 0,
+              "text": "血源有效攻击回血0.8%(总上限20%)、枯寂12s降玩家恢复35%、蚀道6层触发5s输出-25%"
+            },
+            {
+              "optionId": "K05-1_opt_2",
+              "index": 1,
+              "text": "全都是无限复生且每次攻击加永久属性"
+            },
+            {
+              "optionId": "K05-1_opt_3",
+              "index": 2,
+              "text": "闪避也能叠层，且枯寂永久锁死恢复"
+            },
+            {
+              "optionId": "K05-1_opt_4",
+              "index": 3,
+              "text": "只提高铜钱掉落而不影响战斗"
+            }
+          ],
+          "correctIndex": 0,
+          "answerOptionId": "K05-1_opt_1",
+          "evidenceNodeId": "node_v12_m19_palaces_survey",
+          "evidenceHint": "线索来自 19-01 十殿入口测绘与 19-02..04 外壁观测",
+          "correctFeedback": "辨识准确！前三殿各自独立成律，前 2 阶段通过已可解开第 1–3 殿战前准备。",
+          "wrongFeedback": "注意前三殿分别对应有效攻回血（总上限20%）、周期降疗与6层输出压制。"
+        },
+        {
+          "stageId": "K05-2",
+          "prompt": "十殿之中【唯一】拥有有限复生机制的石殿与其复生规则是？",
+          "options": [
+            {
+              "optionId": "K05-2_opt_1",
+              "index": 0,
+              "text": "仅【轮灭殿】拥有1次有限复生（恢复18%HP、重凝2秒，无额外护盾；准备后恢复10%HP）"
+            },
+            {
+              "optionId": "K05-2_opt_2",
+              "index": 1,
+              "text": "十殿全部接入外围 R0–R4 通用复生模板"
+            },
+            {
+              "optionId": "K05-2_opt_3",
+              "index": 2,
+              "text": "轮灭殿复生后自带 25% 护盾并可无限复活"
+            },
+            {
+              "optionId": "K05-2_opt_4",
+              "index": 3,
+              "text": "只有虚无殿拥有有限复生"
+            }
+          ],
+          "correctIndex": 0,
+          "answerOptionId": "K05-2_opt_1",
+          "evidenceNodeId": "node_v12_m19_palaces_survey",
+          "evidenceHint": "线索来自 19-01 与十殿复生隔离测绘（完成第2阶段即可解锁第1–3殿准备）",
+          "correctFeedback": "准确无误！仅轮灭殿具备 1 次无盾有限复生（已解锁前3殿战术准备）。",
+          "wrongFeedback": "除轮灭殿外其余九殿均严禁接入有限复生，且轮灭无额外护盾。"
+        },
+        {
+          "stageId": "K05-3",
+          "prompt": "【虚无帝侍】的【虚实交替】按何种规律运行？",
+          "options": [
+            {
+              "optionId": "K05-3_opt_1",
+              "index": 0,
+              "text": "开战先入虚化，每8秒在虚化(减伤30%)与实体(攻击+20%)间互斥切换"
+            },
+            {
+              "optionId": "K05-3_opt_2",
+              "index": 1,
+              "text": "受击即打断重置计时，半血永久无敌"
+            },
+            {
+              "optionId": "K05-3_opt_3",
+              "index": 2,
+              "text": "65% 与 30% 血量时固定加 30% 闪避"
+            },
+            {
+              "optionId": "K05-3_opt_4",
+              "index": 3,
+              "text": "虚实两态可同时叠加生效"
+            }
+          ],
+          "correctIndex": 0,
+          "answerOptionId": "K05-3_opt_1",
+          "evidenceNodeId": "node_v12_m19_palaces_survey",
+          "evidenceHint": "线索来自 19-01 测绘与第五殿法则读数",
+          "correctFeedback": "正确：虚实各 8 秒互斥切换，虚化减伤 30%（准备后 20%）、实体攻+20%。",
+          "wrongFeedback": "虚无帝侍并非受血线锁触发，而是固定 8 秒虚实交替。"
+        },
+        {
+          "stageId": "K05-4",
+          "prompt": "【葬世殿】（8层×1.6倍替代普攻）与【蚀道殿】（6层压制）共同遵循什么计数规则？",
+          "options": [
+            {
+              "optionId": "K05-4_opt_1",
+              "index": 0,
+              "text": "仅Boss主动有效攻击造成正数HP伤害计数，多段按1次计；闪避、零伤、反伤与环境侵蚀不计入"
+            },
+            {
+              "optionId": "K05-4_opt_2",
+              "index": 1,
+              "text": "玩家主动攻击与反伤也帮 Boss 叠层"
+            },
+            {
+              "optionId": "K05-4_opt_3",
+              "index": 2,
+              "text": "每次替攻都会额外再插入一次免费攻击事件"
+            },
+            {
+              "optionId": "K05-4_opt_4",
+              "index": 3,
+              "text": "环境侵蚀每跳均算作有效攻击"
+            }
+          ],
+          "correctIndex": 0,
+          "answerOptionId": "K05-4_opt_1",
+          "evidenceNodeId": "node_v12_m19_palace_anomaly_array",
+          "evidenceHint": "线索来自 CONTENT-03 复用有效攻击统一定义与 19-12 标定",
+          "correctFeedback": "正确：严格复用统一有效攻击定义，特殊重击仅替换普攻不另插事件。",
+          "wrongFeedback": "闪避、零伤害、反伤和环境侵蚀均不纳入有效攻击计数。"
+        },
+        {
+          "stageId": "K05-5",
+          "prompt": "【魂寂帝侍】（每14s使玩家输出-30%）在通过 K05 全部准备后会有何削弱？且十殿整体地位如何？",
+          "options": [
+            {
+              "optionId": "K05-5_opt_1",
+              "index": 0,
+              "text": "魂寂压制持续时间由6秒降至4秒；第4至第7殿准备全部就绪，十殿亲随均不计入十祖击杀"
+            },
+            {
+              "optionId": "K05-5_opt_2",
+              "index": 1,
+              "text": "十殿亲随击败即视同击杀十大始祖本体"
+            },
+            {
+              "optionId": "K05-5_opt_3",
+              "index": 2,
+              "text": "K05 会同步改写 P6 主线门坎并直接授 P8"
+            },
+            {
+              "optionId": "K05-5_opt_4",
+              "index": 3,
+              "text": "魂寂殿从此完全不再触发任何机制"
+            }
+          ],
+          "correctIndex": 0,
+          "answerOptionId": "K05-5_opt_1",
+          "evidenceNodeId": "node_v12_m19_palace_anomaly_array",
+          "evidenceHint": "线索来自 19-12 矢谱标定总案",
+          "correctFeedback": "K05 全部 5 阶段辨识完成！第 1–7 殿战前准备均已合法就绪（保留原 19-12 历史奖励不变）。",
+          "wrongFeedback": "K05 完成全部阶段解锁前7殿准备，第八至第十殿准备由 K06 解锁。"
+        }
+      ],
+      "stagesCount": 5,
+      "hostDisplayIndex": "19-12",
+      "requiredDisplayIndex": "19-01",
+      "requiredBossesOnHost": []
+    },
+    {
+      "puzzleId": "puz_v12_c04_k06_consciousness_array",
+      "key": "K06",
+      "title": "K06 石殿意识干预阵",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "category": "main",
+      "hostNodeId": "node_v12_c04_m19_13",
+      "requiredNodeId": "node_v12_m19_palace_anomaly_array",
+      "rewardMode": "merged_with_host_node",
+      "settlementSourceId": "rew_c04_m19_13",
+      "preservesLegacyHostReward": false,
+      "completionFlag": "flag_v12_c04_puz_k06_cleared",
+      "partialPrepThreshold": 2,
+      "partialCompletionFlag": "flag_v12_c04_puz_k06_partial_2",
+      "grantsPrepOnPartial2": [
+        "flag_v12_c04_palace_study_partial"
+      ],
+      "grantsPrepOnFull": [
+        "flag_v12_c04_puz_k06_cleared",
+        "flag_v12_c04_prep_attendant_reversal",
+        "flag_v12_c04_prep_attendant_defilement",
+        "flag_v12_c04_prep_attendant_origin"
+      ],
+      "note": "CFG-E修复：19-13宿主不再依赖palace_emperor击杀，玩家可在迎战镇殿仙帝及8-10殿之前合法解开K06！",
+      "stages": [
+        {
+          "stageId": "K06-1",
+          "prompt": "始祖亲随镇殿仙帝的 20% 意识增幅（ATK×1.20、承伤×1/1.20）源于何处？如何解除？",
+          "options": [
+            {
+              "optionId": "K06-1_opt_1",
+              "index": 0,
+              "text": "源自石殿上空汇聚的意识干预阵，需在迎战镇殿仙帝前于 19-13 拆解此阵"
+            },
+            {
+              "optionId": "K06-1_opt_2",
+              "index": 1,
+              "text": "必须在击杀镇殿仙帝之后才能解开干预阵"
+            },
+            {
+              "optionId": "K06-1_opt_3",
+              "index": 2,
+              "text": "是镇殿仙帝 60%/30% 双盾阶段生成的永久机制"
+            },
+            {
+              "optionId": "K06-1_opt_4",
+              "index": 3,
+              "text": "源于玩家自身的铜钱消耗量"
+            }
+          ],
+          "correctIndex": 0,
+          "answerOptionId": "K06-1_opt_1",
+          "evidenceNodeId": "node_v12_m19_palace_anomaly_array",
+          "evidenceHint": "线索来自 19-12 矢谱标定（战前破阵原则）",
+          "correctFeedback": "正确！先破阵、后迎战，且生产镇殿仙帝并不存在虚假 60%/30% 双护盾阶段。",
+          "wrongFeedback": "战前准备绝不应倒置在 Boss 击杀之后，镇殿仙帝在生产中无 phases 护盾阶段。"
+        },
+        {
+          "stageId": "K06-2",
+          "prompt": "攻破 K06 至少前 2 阶段干预节点后，镇殿仙帝与第八至第十殿会发生什么变化？",
+          "options": [
+            {
+              "optionId": "K06-2_opt_1",
+              "index": 0,
+              "text": "镇殿仙帝意识增幅先削弱至 ATK×1.10、承伤×1/1.10（前2阶段即可生效）"
+            },
+            {
+              "optionId": "K06-2_opt_2",
+              "index": 1,
+              "text": "镇殿仙帝基础HP从 8.0e27 变为 1.0"
+            },
+            {
+              "optionId": "K06-2_opt_3",
+              "index": 2,
+              "text": "直接跳开第8–10殿与主线任务 q_v12_ch6_02"
+            },
+            {
+              "optionId": "K06-2_opt_4",
+              "index": 3,
+              "text": "导致已完成 q_v12_ch6_02 的旧档被回锁"
+            }
+          ],
+          "correctIndex": 0,
+          "answerOptionId": "K06-2_opt_1",
+          "evidenceNodeId": "node_v12_c04_m19_13",
+          "evidenceHint": "线索来自 19-13 干预阵外环节点（完成本阶段即降低镇殿仙帝增幅至1.10倍）",
+          "correctFeedback": "阶段削弱就绪：镇殿仙帝增幅降为 ×1.10，不篡改基础 HP 与旧档完成态。",
+          "wrongFeedback": "干预阵按 1.20 → 1.10 → 1.00 分两档削弱攻防增幅，不改基础 HP。"
+        },
+        {
+          "stageId": "K06-3",
+          "prompt": "第八殿【逆命】、第九殿【万秽】与第十殿【归源】在高原核心干预下分别遵循什么规则？",
+          "options": [
+            {
+              "optionId": "K06-3_opt_1",
+              "index": 0,
+              "text": "逆命35%HP一次性回血15%、万秽每10s注1.8基础侵蚀(进权威入口)、归源每12s检10%盾最多2次(不覆盖既盾)"
+            },
+            {
+              "optionId": "K06-3_opt_2",
+              "index": 1,
+              "text": "逆命每次掉血都无限回满，万秽绕过抗蚀上限0.85，归源每次都覆盖刷新既盾"
+            },
+            {
+              "optionId": "K06-3_opt_3",
+              "index": 2,
+              "text": "三殿都拥有无限次数有限复生"
+            },
+            {
+              "optionId": "K06-3_opt_4",
+              "index": 3,
+              "text": "归源殿每1秒生成一个 50% 护盾"
+            }
+          ],
+          "correctIndex": 0,
+          "answerOptionId": "K06-3_opt_1",
+          "evidenceNodeId": "node_v12_m19_palace_anomaly_array",
+          "evidenceHint": "线索来自 19-12 异常规则矢谱与权威侵蚀入口规范",
+          "correctFeedback": "准确洞察深三殿机制！再破最后一道共振枢纽即可解锁此三殿的战前削弱。",
+          "wrongFeedback": "注意逆命单场限1次、万秽须走统一抗蚀入口、归源有盾则跳过不耗次不覆盖。"
+        },
+        {
+          "stageId": "K06-4",
+          "prompt": "彻底切断石殿意识干预阵后，收获的全部战前准备成果是？",
+          "options": [
+            {
+              "optionId": "K06-4_opt_1",
+              "index": 0,
+              "text": "镇殿仙帝归于×1.00标准属性，同时解锁第8–10殿准备（逆命8% / 万秽0.9 / 归源7%盾）"
+            },
+            {
+              "optionId": "K06-4_opt_2",
+              "index": 1,
+              "text": "立即视为已击杀镇殿仙帝并跳过主线战斗"
+            },
+            {
+              "optionId": "K06-4_opt_3",
+              "index": 2,
+              "text": "额外永久增加主角全属性 20%"
+            },
+            {
+              "optionId": "K06-4_opt_4",
+              "index": 3,
+              "text": "使 K06 变成进入 XII-20 的强制硬锁机关"
+            }
+          ],
+          "correctIndex": 0,
+          "answerOptionId": "K06-4_opt_1",
+          "evidenceNodeId": "node_v12_c04_m19_13",
+          "evidenceHint": "线索来自前三步干预阵拆解总录",
+          "correctFeedback": "K06 彻底破阵！镇殿仙帝增幅归零，第八至第十殿战前削弱全部合法开启（可选备战，不增主线硬锁）。",
+          "wrongFeedback": "K06 剥离增幅并提供8–10殿准备，仍须正面击败镇殿仙帝且不改变主线既有门坎。"
+        }
+      ],
+      "stagesCount": 4,
+      "hostDisplayIndex": "19-13",
+      "requiredDisplayIndex": "19-12",
+      "requiredBossesOnHost": []
+    },
+    {
+      "puzzleId": "puz_v12_c04_k07_coffin_deconstruct",
+      "key": "K07",
+      "title": "K07 古棺复生解构",
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "category": "main",
+      "hostNodeId": "node_v12_m20_coffin_reunion_dissection",
+      "requiredNodeId": "node_v12_m20_revival_circuit_study",
+      "rewardMode": "merged_with_host_node",
+      "settlementSourceId": "legacy_node_m20_coffin_reunion_dissection",
+      "preservesLegacyHostReward": true,
+      "completionFlag": "flag_v12_c04_puz_k07_cleared",
+      "partialPrepThreshold": null,
+      "grantsPrep": [],
+      "stages": [
+        {
+          "stageId": "K07-1",
+          "prompt": "古棺四层研究的第一层观察表明，始祖复活是否仅靠肉身重凝？",
+          "options": [
+            {
+              "optionId": "K07-1_opt_1",
+              "index": 0,
+              "text": "是，只要肉身拼回即可苏醒"
+            },
+            {
+              "optionId": "K07-1_opt_2",
+              "index": 1,
+              "text": "否，肉身重构只是表层载体"
+            },
+            {
+              "optionId": "K07-1_opt_3",
+              "index": 2,
+              "text": "仅靠铜钱即可完成复活"
+            },
+            {
+              "optionId": "K07-1_opt_4",
+              "index": 3,
+              "text": "不需要任何载体与物质"
+            }
+          ],
+          "correctIndex": 1,
+          "answerOptionId": "K07-1_opt_2",
+          "evidenceNodeId": "node_v12_m20_revival_circuit_study",
+          "evidenceHint": "线索来自 20-04 古棺供能回路与 20-02/20-03 重凝前置痕迹",
+          "correctFeedback": "正确：肉身并非唯一复活条件。",
+          "wrongFeedback": "20-03 与空棺痕迹都证明仅有肉身重聚无法真正苏醒。"
+        },
+        {
+          "stageId": "K07-2",
+          "prompt": "第二层分析确认，古棺内部维持重凝活性的核心物质供给是？",
+          "options": [
+            {
+              "optionId": "K07-2_opt_1",
+              "index": 0,
+              "text": "普通下界黑铁"
+            },
+            {
+              "optionId": "K07-2_opt_2",
+              "index": 1,
+              "text": "原初物质供能回路"
+            },
+            {
+              "optionId": "K07-2_opt_3",
+              "index": 2,
+              "text": "下界灵泉"
+            },
+            {
+              "optionId": "K07-2_opt_4",
+              "index": 3,
+              "text": "凡俗丹药"
+            }
+          ],
+          "correctIndex": 1,
+          "answerOptionId": "K07-2_opt_2",
+          "evidenceNodeId": "node_v12_m20_revival_circuit_study",
+          "evidenceHint": "线索来自 20-04 古棺供能回路",
+          "correctFeedback": "正确：原初物质持续供能维持重凝。",
+          "wrongFeedback": "20-04 测绘了古棺底部的原初输液脉管。"
+        },
+        {
+          "stageId": "K07-3",
+          "prompt": "第三层对比发现，若缺失何物，即便原初物质充足也无法完成始祖复生？",
+          "options": [
+            {
+              "optionId": "K07-3_opt_1",
+              "index": 0,
+              "text": "始祖意识残留与复生锚点"
+            },
+            {
+              "optionId": "K07-3_opt_2",
+              "index": 1,
+              "text": "十殿亲随陪同在侧"
+            },
+            {
+              "optionId": "K07-3_opt_3",
+              "index": 2,
+              "text": "门庭铭牌"
+            },
+            {
+              "optionId": "K07-3_opt_4",
+              "index": 3,
+              "text": "纪念称号"
+            }
+          ],
+          "correctIndex": 0,
+          "answerOptionId": "K07-3_opt_1",
+          "evidenceNodeId": "node_v12_m20_coffin_reunion_dissection",
+          "evidenceHint": "线索来自 20-05 剖解实证",
+          "correctFeedback": "正确：复活必须依赖意识锚定。",
+          "wrongFeedback": "“意识与复生锚点”是第三层的核心结论。"
+        },
+        {
+          "stageId": "K07-4",
+          "prompt": "第四层短暂干扰局部供能时，观测到了什么深层现象？",
+          "options": [
+            {
+              "optionId": "K07-4_opt_1",
+              "index": 0,
+              "text": "古棺立刻永久碎裂、十大始祖原地身陨"
+            },
+            {
+              "optionId": "K07-4_opt_2",
+              "index": 1,
+              "text": "高原主动调动深层力量进行修复"
+            },
+            {
+              "optionId": "K07-4_opt_3",
+              "index": 2,
+              "text": "什么都没发生"
+            },
+            {
+              "optionId": "K07-4_opt_4",
+              "index": 3,
+              "text": "直接跳过 XII-22/23 触发真结局"
+            }
+          ],
+          "correctIndex": 1,
+          "answerOptionId": "K07-4_opt_2",
+          "evidenceNodeId": "node_v12_m20_coffin_reunion_dissection",
+          "evidenceHint": "线索来自 20-05 四层深剖全记录",
+          "correctFeedback": "解构完成！实证高原存在主动修复行为（严守不在本阶段提前永久破坏根基边界）。",
+          "wrongFeedback": "此时只能局部观察并验证高原主动修复机制，不可提前终结始祖。"
+        }
+      ],
+      "stagesCount": 4,
+      "hostDisplayIndex": "20-05",
+      "requiredDisplayIndex": "20-04",
+      "requiredBossesOnHost": []
+    },
+    {
+      "puzzleId": "puz_v12_c04_k08_primordial_circuit",
+      "key": "K08",
+      "title": "K08 原初供能回路",
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "category": "side",
+      "hostNodeId": "node_v12_c04_m20_10",
+      "requiredNodeId": "node_v12_c04_m20_08",
+      "rewardMode": "merged_with_host_node",
+      "settlementSourceId": "rew_c04_m20_10",
+      "preservesLegacyHostReward": false,
+      "completionFlag": "flag_v12_c04_puz_k08_cleared",
+      "partialPrepThreshold": null,
+      "grantsPrep": [],
+      "stages": [
+        {
+          "stageId": "K08-1",
+          "prompt": "古棺供能回路中的原初物质脉冲呈现何种周期特征？",
+          "options": [
+            {
+              "optionId": "K08-1_opt_1",
+              "index": 0,
+              "text": "受深渊意识调控的节律脉冲"
+            },
+            {
+              "optionId": "K08-1_opt_2",
+              "index": 1,
+              "text": "完全无序的乱流"
+            },
+            {
+              "optionId": "K08-1_opt_3",
+              "index": 2,
+              "text": "每秒翻倍"
+            },
+            {
+              "optionId": "K08-1_opt_4",
+              "index": 3,
+              "text": "仅在特定称号下流动"
+            }
+          ],
+          "correctIndex": 0,
+          "answerOptionId": "K08-1_opt_1",
+          "evidenceNodeId": "node_v12_c04_m20_08",
+          "evidenceHint": "线索来自 20-08 原初物质残留测定",
+          "correctFeedback": "正确：脉冲节律与深渊意识同频。",
+          "wrongFeedback": "观察 20-08 残留样本的节律波纹即可判断。"
+        },
+        {
+          "stageId": "K08-2",
+          "prompt": "短暂截断一条支路供能后，系统为何能迅速绕行恢复？",
+          "options": [
+            {
+              "optionId": "K08-2_opt_1",
+              "index": 0,
+              "text": "回路呈多节点冗余网状结构"
+            },
+            {
+              "optionId": "K08-2_opt_2",
+              "index": 1,
+              "text": "存在隐藏的第四百分比研究轨"
+            },
+            {
+              "optionId": "K08-2_opt_3",
+              "index": 2,
+              "text": "玩家操作失误"
+            },
+            {
+              "optionId": "K08-2_opt_4",
+              "index": 3,
+              "text": "古棺自行瞬移"
+            }
+          ],
+          "correctIndex": 0,
+          "answerOptionId": "K08-2_opt_1",
+          "evidenceNodeId": "node_v12_c04_m20_08",
+          "evidenceHint": "线索来自 20-08 与 K08-1",
+          "correctFeedback": "正确：冗余网状结构使局部断供无法根除复活。",
+          "wrongFeedback": "这也是为何必须等至 XII-24 终极祭坛方能彻底破源。"
+        },
+        {
+          "stageId": "K08-3",
+          "prompt": "局部供能干扰实验在现阶段的最大价值是？",
+          "options": [
+            {
+              "optionId": "K08-3_opt_1",
+              "index": 0,
+              "text": "为后续 XII-24 破源提供回路拓扑参数与L2研究实证"
+            },
+            {
+              "optionId": "K08-3_opt_2",
+              "index": 1,
+              "text": "提前永久击杀十大始祖"
+            },
+            {
+              "optionId": "K08-3_opt_3",
+              "index": 2,
+              "text": "将全卷 L2 需求由 199 清零"
+            },
+            {
+              "optionId": "K08-3_opt_4",
+              "index": 3,
+              "text": "解锁无限免费 L2 刷取"
+            }
+          ],
+          "correctIndex": 0,
+          "answerOptionId": "K08-3_opt_1",
+          "evidenceNodeId": "node_v12_c04_m20_10",
+          "evidenceHint": "线索来自 20-10 局部干扰实测",
+          "correctFeedback": "推导完成！归档局部回路干扰实证。",
+          "wrongFeedback": "全卷 L2 需求 199 保持不变，现阶段仅为认知与实证积累。"
+        }
+      ],
+      "stagesCount": 3,
+      "hostDisplayIndex": "20-10",
+      "requiredDisplayIndex": "20-08",
+      "requiredBossesOnHost": []
+    },
+    {
+      "puzzleId": "puz_v12_c04_k09_consciousness_spectrum",
+      "key": "K09",
+      "title": "K09 高原意识波谱",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "category": "main",
+      "hostNodeId": "node_v12_c04_m21_04",
+      "requiredNodeId": "node_v12_m21_consciousness_spectrum",
+      "rewardMode": "merged_with_host_node",
+      "settlementSourceId": "rew_c04_m21_04",
+      "preservesLegacyHostReward": false,
+      "completionFlag": "flag_v12_c04_puz_k09_cleared",
+      "partialPrepThreshold": null,
+      "grantsPrep": [
+        "flag_v12_c04_puz_k09_cleared",
+        "flag_v12_c04_prep_echo_k09"
+      ],
+      "stages": [
+        {
+          "stageId": "K09-1",
+          "prompt": "深渊投影在 20 秒三态互斥循环中，最先进入的 0–8 秒阶段是？",
+          "options": [
+            {
+              "optionId": "K09-1_opt_1",
+              "index": 0,
+              "text": "意识凝聚（Boss减伤35%，准备后降至20%）"
+            },
+            {
+              "optionId": "K09-1_opt_2",
+              "index": 1,
+              "text": "意识失稳（Boss承伤提高）"
+            },
+            {
+              "optionId": "K09-1_opt_3",
+              "index": 2,
+              "text": "意识彻底消散"
+            },
+            {
+              "optionId": "K09-1_opt_4",
+              "index": 3,
+              "text": "无限回血态"
+            }
+          ],
+          "correctIndex": 0,
+          "answerOptionId": "K09-1_opt_1",
+          "evidenceNodeId": "node_v12_m21_consciousness_spectrum",
+          "evidenceHint": "线索来自 21-03 意识波谱观测",
+          "correctFeedback": "正确：0–8 秒为意识凝聚稳定期。",
+          "wrongFeedback": "循环顺序严格为：凝聚(0-8s) → 压制(8-14s) → 失稳(14-20s)。"
+        },
+        {
+          "stageId": "K09-2",
+          "prompt": "投影进入 8–14 秒【意识压制】窗口时，会伴随什么具体效果？",
+          "options": [
+            {
+              "optionId": "K09-2_opt_1",
+              "index": 0,
+              "text": "玩家输出降低25%(准备后15%)并在每次进入时附加2.5(准备后1.5)基础侵蚀"
+            },
+            {
+              "optionId": "K09-2_opt_2",
+              "index": 1,
+              "text": "三态叠加同时生效"
+            },
+            {
+              "optionId": "K09-2_opt_3",
+              "index": 2,
+              "text": "直接清零玩家修为"
+            },
+            {
+              "optionId": "K09-2_opt_4",
+              "index": 3,
+              "text": "立即跳转 XII-24"
+            }
+          ],
+          "correctIndex": 0,
+          "answerOptionId": "K09-2_opt_1",
+          "evidenceNodeId": "node_v12_m21_consciousness_spectrum",
+          "evidenceHint": "线索来自 21-03 波谱压制频段特征",
+          "correctFeedback": "正确：每次进入压制期都会附带一次有限基础侵蚀（经由权威入口结算）。",
+          "wrongFeedback": "注意三态严格互斥，且侵蚀只在每次进入压制窗口时附加 1 次。"
+        },
+        {
+          "stageId": "K09-3",
+          "prompt": "深渊投影进入 14–20 秒【意识失稳】窗口时呈现什么特性？",
+          "options": [
+            {
+              "optionId": "K09-3_opt_1",
+              "index": 0,
+              "text": "凝聚与压制退去，Boss 承伤提高 20%（若另破 K10 可进一步提高至 30%）"
+            },
+            {
+              "optionId": "K09-3_opt_2",
+              "index": 1,
+              "text": "Boss 变为无敌不可命中"
+            },
+            {
+              "optionId": "K09-3_opt_3",
+              "index": 2,
+              "text": "仅在此阶段可获得 P8 权能"
+            },
+            {
+              "optionId": "K09-3_opt_4",
+              "index": 3,
+              "text": "重置整场战斗计时"
+            }
+          ],
+          "correctIndex": 0,
+          "answerOptionId": "K09-3_opt_1",
+          "evidenceNodeId": "node_v12_c04_m21_04",
+          "evidenceHint": "线索来自 21-04 原初共振观测",
+          "correctFeedback": "正确：失稳期解除减伤并提供易伤机会窗；K09 与 K10 准备效果独立叠加。",
+          "wrongFeedback": "失稳期是 14–20 秒的 Boss 易伤窗口，不授予任何 P8 或终局权限。"
+        },
+        {
+          "stageId": "K09-4",
+          "prompt": "攻破深渊投影后，对高原意识本体与终局边界的正确认知是？",
+          "options": [
+            {
+              "optionId": "K09-4_opt_1",
+              "index": 0,
+              "text": "仅检验了局部投影干扰法门，本体仍在 XII-24 终极祭坛"
+            },
+            {
+              "optionId": "K09-4_opt_2",
+              "index": 1,
+              "text": "高原意识已被彻底消灭，直接进入真结局"
+            },
+            {
+              "optionId": "K09-4_opt_3",
+              "index": 2,
+              "text": "已提前摧毁古棺复活根基"
+            },
+            {
+              "optionId": "K09-4_opt_4",
+              "index": 3,
+              "text": "可直接跳过 XII-22/23"
+            }
+          ],
+          "correctIndex": 0,
+          "answerOptionId": "K09-4_opt_1",
+          "evidenceNodeId": "node_v12_c04_m21_04",
+          "evidenceHint": "线索来自前三步波谱推演",
+          "correctFeedback": "K09 验证通过！获得深渊投影【凝聚与压制削弱】准备（可在 21-06 迎战前生效，绝不写 XII-24）。",
+          "wrongFeedback": "深渊投影绝非高原意识本体，严守 XII-22/23/24 终局边界。"
+        }
+      ],
+      "stagesCount": 4,
+      "hostDisplayIndex": "21-04",
+      "requiredDisplayIndex": "21-03",
+      "requiredBossesOnHost": []
+    },
+    {
+      "puzzleId": "puz_v12_c04_k10_cross_verify",
+      "key": "K10",
+      "title": "K10 原初物质交叉验证",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "category": "side",
+      "hostNodeId": "node_v12_c04_m21_11",
+      "requiredNodeId": "node_v12_c04_m21_10",
+      "rewardMode": "merged_with_host_node",
+      "settlementSourceId": "rew_c04_m21_11",
+      "preservesLegacyHostReward": false,
+      "completionFlag": "flag_v12_c04_puz_k10_cleared",
+      "partialPrepThreshold": null,
+      "grantsPrep": [
+        "flag_v12_c04_puz_k10_cleared",
+        "flag_v12_c04_prep_echo_k10"
+      ],
+      "stages": [
+        {
+          "stageId": "K10-1",
+          "prompt": "在生产权威体系中，原初污染分析与高原意识波谱由哪两条主轨承载？",
+          "options": [
+            {
+              "optionId": "K10-1_opt_1",
+              "index": 0,
+              "text": "primordialPct 与 consciousnessPct（复核 revivalPct 共计三系）"
+            },
+            {
+              "optionId": "K10-1_opt_2",
+              "index": 1,
+              "text": "一条全新的第四百分比研究轨"
+            },
+            {
+              "optionId": "K10-1_opt_3",
+              "index": 2,
+              "text": "仅靠铜钱总量判定"
+            },
+            {
+              "optionId": "K10-1_opt_4",
+              "index": 3,
+              "text": "靠遗物成就取代"
+            }
+          ],
+          "correctIndex": 0,
+          "answerOptionId": "K10-1_opt_1",
+          "evidenceNodeId": "node_v12_c04_m21_10",
+          "evidenceHint": "线索来自 21-04 与 21-10 研究对表",
+          "correctFeedback": "正确：沿用既有三系权威研究轨道，绝不新增第四百分比轨。",
+          "wrongFeedback": "CORE-04 严禁新建第四条研究百分比轨道。"
+        },
+        {
+          "stageId": "K10-2",
+          "prompt": "当意识压制与原初侵蚀在深渊交战中同时触发时，何种防护始终有效？",
+          "options": [
+            {
+              "optionId": "K10-2_opt_1",
+              "index": 0,
+              "text": "既有 0.85 抗蚀上限、权威净蚀丹药与在线静心调息(-15/600s)"
+            },
+            {
+              "optionId": "K10-2_opt_2",
+              "index": 1,
+              "text": "跳过抗蚀规则或离线自动静心调息"
+            },
+            {
+              "optionId": "K10-2_opt_3",
+              "index": 2,
+              "text": "直接穿戴第十二卷新遗物加抗蚀属性"
+            },
+            {
+              "optionId": "K10-2_opt_4",
+              "index": 3,
+              "text": "无视在线 100 坏结局阈值"
+            }
+          ],
+          "correctIndex": 0,
+          "answerOptionId": "K10-2_opt_1",
+          "evidenceNodeId": "node_v12_c04_m21_10",
+          "evidenceHint": "线索来自 21-10 原初波谱干扰观测",
+          "correctFeedback": "正确：战斗侵蚀直走统一权威入口且不重复计算抗蚀；遗物与称号保持零属性。",
+          "wrongFeedback": "离线不能使用静心调息，新遗物与称号也不带永久属性。"
+        },
+        {
+          "stageId": "K10-3",
+          "prompt": "完成 K10 交叉验证后，除了确立“高原有灵”核心闭环外，还能取得何种实战准备？",
+          "options": [
+            {
+              "optionId": "K10-3_opt_1",
+              "index": 0,
+              "text": "独立强化深渊投影 14–20 秒【失稳期】Boss 承伤加成（由 +20% 提升至 +30%）"
+            },
+            {
+              "optionId": "K10-3_opt_2",
+              "index": 1,
+              "text": "自动替玩家授予以后的 P8 权能"
+            },
+            {
+              "optionId": "K10-3_opt_3",
+              "index": 2,
+              "text": "让深渊投影不再进入凝聚与压制期"
+            },
+            {
+              "optionId": "K10-3_opt_4",
+              "index": 3,
+              "text": "自动把 K09 也标记为完成"
+            }
+          ],
+          "correctIndex": 0,
+          "answerOptionId": "K10-3_opt_1",
+          "evidenceNodeId": "node_v12_c04_m21_11",
+          "evidenceHint": "线索来自 21-11 边界交叉验证",
+          "correctFeedback": "K10 交叉验证圆满完成！独立解锁深渊投影【失稳易伤+30%】准备，并与 K09 独立互不捆绑！",
+          "wrongFeedback": "K10 与 K09 各自独立生效，仅将失稳窗口承伤从 +20% 提高至 +30%。"
+        }
+      ],
+      "stagesCount": 3,
+      "hostDisplayIndex": "21-11",
+      "requiredDisplayIndex": "21-10",
+      "requiredBossesOnHost": []
+    }
+  ]
+}

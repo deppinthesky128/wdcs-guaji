@@ -1,0 +1,175 @@
+{
+  "meta": {
+    "stage": "Stage XII-CONTENT-04-FROZEN-CONFIG-01",
+    "generatedAt": "2026-12-16T00:00:00.000Z",
+    "frozenFileCount": 20,
+    "configValidationStatus": "PASS"
+  },
+  "checks": {
+    "nodeCountsAndSplit": {
+      "pass": true,
+      "detail": {
+        "total": 86,
+        "mapNodeCounts": {
+          "XII-17": 12,
+          "XII-18": 16,
+          "XII-19": 24,
+          "XII-20": 16,
+          "XII-21": 18
+        }
+      }
+    },
+    "displayIndexAndIdUniqueness": {
+      "pass": true,
+      "detail": "All 86 nodeIds and displayIndices unique; CFG-A mappings exact."
+    },
+    "legacyProductionPreserved": {
+      "pass": true,
+      "detail": {
+        "legacyNodesUntouched": true,
+        "coreDaoTotal": 35,
+        "totalDaoVolume12": 150
+      }
+    },
+    "nodeDurationsValid": {
+      "pass": true,
+      "detail": "New normal main=3s, key main=4s, side=4s, hidden=3s, repeat=35-55s/180-300s."
+    },
+    "puzzlesAndReachableEvidence": {
+      "pass": true,
+      "detail": {
+        "puzzles": 10,
+        "totalStages": 36
+      }
+    },
+    "prepAllocationAndNoReverseDependency": {
+      "pass": true,
+      "detail": {
+        "prepReachableBeforeTargetBoss": [
+          {
+            "puzzleId": "puz_v12_c04_k03_bastion_array",
+            "targetBoss": "v12_boss_core_city_warden",
+            "hostReqBosses": [],
+            "reversePrepFree": true
+          },
+          {
+            "puzzleId": "puz_v12_c04_k05_ten_palaces_dao",
+            "targetBoss": "ten_palaces_1_to_7",
+            "hostReqBosses": [],
+            "reversePrepFree": true
+          },
+          {
+            "puzzleId": "puz_v12_c04_k06_consciousness_array",
+            "targetBoss": "v12_boss_core_palace_emperor_and_palaces_8_10",
+            "hostReqBosses": [],
+            "reversePrepFree": true
+          },
+          {
+            "puzzleId": "puz_v12_c04_k09_consciousness_spectrum",
+            "targetBoss": "v12_boss_core_consciousness_echo",
+            "hostReqBosses": [],
+            "reversePrepFree": true
+          },
+          {
+            "puzzleId": "puz_v12_c04_k10_cross_verify",
+            "targetBoss": "v12_boss_core_consciousness_echo",
+            "hostReqBosses": [],
+            "reversePrepFree": true
+          }
+        ]
+      }
+    },
+    "budgetAndLedgerConservation": {
+      "pass": true,
+      "detail": {
+        "sourceCount": 92,
+        "categoryCounts": {
+          "node_main": 27,
+          "node_side": 21,
+          "node_hidden": 16,
+          "node_repeat": 12,
+          "puzzle_independent": 1,
+          "side_quest": 12,
+          "collection_achievement": 3
+        },
+        "totalCopper": 486500000,
+        "totalL1": 240,
+        "totalL2": 12,
+        "l2ByNodeType": {
+          "node_main": 8,
+          "node_side": 2,
+          "node_hidden": 2
+        },
+        "totalPills": 36,
+        "totalBlackGold": 26,
+        "totalDaoTrace": 0,
+        "totalPermStat": 0
+      }
+    },
+    "sideQuestsAndCollections": {
+      "pass": true,
+      "detail": {
+        "sideQuests": 12,
+        "relics": 12,
+        "existingTitles": 38,
+        "afterC04": 40
+      }
+    },
+    "gptFormalMechanicsAndIsolation": {
+      "pass": true,
+      "detail": "Ten Ancestors isolation & exact CFG-D formal mechanics verified."
+    },
+    "fullDagZeroCycles": {
+      "pass": true,
+      "detail": {
+        "graphNodes": 139,
+        "visited": 139,
+        "hardEdges": 336,
+        "optionalEdges": 38
+      }
+    },
+    "researchAndL2DemandIntact": {
+      "pass": true,
+      "detail": {
+        "newCoreEvidences": 23,
+        "l2Demand": 199
+      }
+    },
+    "balanceEstimationCoverage": {
+      "pass": true,
+      "detail": {
+        "standardRows": 117,
+        "extremeStressRows": 5
+      }
+    },
+    "unresolvedFieldScan": {
+      "pass": true,
+      "detail": {
+        "scannedFiles": 19,
+        "unresolvedHits": []
+      }
+    }
+  },
+  "failedChecks": [],
+  "sha256Digests": {
+    "balance-estimation-report.json": "ca3501c8af73572f1736a1fd98177fe84b7df8e36781272cc7ff0c31c657dc68",
+    "chapter-challenge-config.json": "cfdcb923a9bcd3c7ec842db486237b1d1a276e85f917aca88601ddbda43d4c31",
+    "chapter-config.json": "2d974761b6645c21936bba37702218778a871e5d5641966e02aec71d8c369ffa",
+    "collection-config.json": "4a524aad303b7d6c3c06aacf449dbfb3ddf3dd0a96ccf5834c3729c5bb292865",
+    "combat-preparation-config.json": "1992ef7479695ee4706a31d71a815eeffdaacb42e344e35f41f252c009d162e2",
+    "core-boss-mechanics-config.json": "3e5d42af2d96e06c8e66f9d6b57b63d8f5b2c9f50bad8aa273bfea45def87086",
+    "exploration-node-config.json": "2adbd4a81b37d249b31902ee15d101b8e3cbc2c6deaa3059236a8207ce0ae542",
+    "hidden-event-config.json": "0d71b73bbbcdee65c1062be7ec4a24874ac2b43ec227f43b9ce422defe5ef933",
+    "implementation-test-matrix.json": "ab58bb7aacdcd70455b191304f8b575499fe71994e35791874ddbe1eedc8ad90",
+    "main-quest-config.json": "2b879c58718e0f61dfb409fc2adcaf9ae5a11042774b2289a0fa00e821068552",
+    "monster-config.json": "5359cf629de3774e31b62096420d2da4ac5dfdad33e695b231dfb34ec48fbe94",
+    "production-id-reconciliation.json": "b593d4f11b7fa05e2a56ad7a4346c2ed68484ef996e41c208ca241a5729430de",
+    "progression-dependency-graph.json": "3c8cb1e2ff59a0e03fcd4a02ecd40e55a72dfa4d3d83c25fe687fe5807539a25",
+    "puzzle-question-bank.json": "be918ada7a54c59c820c6b675fc28b4619eed7398a8fbca02831b999869ff751",
+    "repeatable-node-config.json": "1301005c18c50664e7fdc4f01386c8c6fa53f4e3478e97a9559703030abb4c75",
+    "research-evidence-config.json": "f828ecd8c835fc745bb5e51e54734a8f44e7199fabc6c09ffc86d58c19fc441c",
+    "reward-source-ledger.json": "289ecd6cfe02928ff6c3abe42ba60bd6adf12b3656425d7a2f5ebc5d390d1110",
+    "side-quest-config.json": "6d725d78f0aa7b6561a00033b44e4dde00101573f7b41322b4774cfefbfb0eb4",
+    "ten-palace-mechanics-config.json": "d9c3cb60aaa06a437cd78eaf4b9ee2dc062dc205e936460366dde04e7720d635"
+  }
+}

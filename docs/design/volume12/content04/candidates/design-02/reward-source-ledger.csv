@@ -1,0 +1,93 @@
+settlementSourceId,sourceCategory,sourceRef,mapId,copper,l1Qty,l2Qty,pillId,pillQty,blackGoldQty,daoTrace,permStat,note
+rew_c04_m17_02,node_main,node_v12_c04_m17_02,xii_m17_ancestor_slumber_gate,4500000,3,0,,0,0,0,0,新增一次性节点奖励
+rew_c04_m17_03,node_main,node_v12_c04_m17_03,xii_m17_ancestor_slumber_gate,4500000,3,0,,0,0,0,0,新增一次性节点奖励
+rew_c04_m17_04,node_main,node_v12_c04_m17_04,xii_m17_ancestor_slumber_gate,4500000,3,0,,0,0,0,0,新增一次性节点奖励
+rew_c04_m17_05,node_main,node_v12_c04_m17_05,xii_m17_ancestor_slumber_gate,4500000,3,0,pill_v12_clear_origin_elixir,1,0,0,0,新增一次性节点奖励
+rew_c04_m17_06,node_side,node_v12_c04_m17_06,xii_m17_ancestor_slumber_gate,4000000,2,0,,0,0,0,0,新增一次性节点奖励
+rew_c04_m17_07,node_side,node_v12_c04_m17_07,xii_m17_ancestor_slumber_gate,4000000,2,0,,0,0,0,0,新增一次性节点奖励
+rew_c04_m17_08,node_side,node_v12_c04_m17_08,xii_m17_ancestor_slumber_gate,4000000,2,0,,0,0,0,0,新增一次性节点奖励
+rew_c04_m17_09,node_hidden,node_v12_c04_m17_09,xii_m17_ancestor_slumber_gate,5500000,3,0,pill_v12_clear_origin_elixir,1,0,0,0,新增一次性节点奖励
+rew_c04_m17_10,node_hidden,node_v12_c04_m17_10,xii_m17_ancestor_slumber_gate,5500000,3,0,pill_v12_clear_origin_elixir,1,0,0,0,新增一次性节点奖励
+rew_c04_m17_11,node_repeat,node_v12_c04_m17_11,xii_m17_ancestor_slumber_gate,3000000,2,0,pill_v12_clear_origin_elixir,1,0,0,0,首赏一次性(重复第2+次见重复表)
+rew_c04_m17_12,node_repeat,node_v12_c04_m17_12,xii_m17_ancestor_slumber_gate,3000000,2,0,pill_v12_clear_origin_elixir,1,0,0,0,首赏一次性(重复第2+次见重复表)
+rew_c04_m18_02,node_main,node_v12_c04_m18_02,xii_m18_myriad_emperor_bastion,4500000,3,0,,0,0,0,0,新增一次性节点奖励
+rew_c04_m18_04,node_main,node_v12_c04_m18_04,xii_m18_myriad_emperor_bastion,4500000,3,1,,0,0,0,0,新增一次性节点奖励
+rew_c04_m18_05,node_main,node_v12_c04_m18_05,xii_m18_myriad_emperor_bastion,4500000,3,0,,0,0,0,0,新增一次性节点奖励
+rew_c04_m18_06,node_main,node_v12_c04_m18_06,xii_m18_myriad_emperor_bastion,4500000,3,0,pill_v12_clear_origin_elixir,1,0,0,0,新增一次性节点奖励
+rew_c04_m18_07,node_side,node_v12_c04_m18_07,xii_m18_myriad_emperor_bastion,4000000,2,0,,0,0,0,0,新增一次性节点奖励
+rew_c04_m18_08,node_side,node_v12_c04_m18_08,xii_m18_myriad_emperor_bastion,4000000,2,0,,0,0,0,0,新增一次性节点奖励
+rew_c04_m18_09,node_side,node_v12_c04_m18_09,xii_m18_myriad_emperor_bastion,4000000,2,0,,0,0,0,0,新增一次性节点奖励
+rew_c04_m18_10,node_side,node_v12_c04_m18_10,xii_m18_myriad_emperor_bastion,4000000,2,0,,0,0,0,0,新增一次性节点奖励
+rew_c04_m18_11,node_side,node_v12_c04_m18_11,xii_m18_myriad_emperor_bastion,4000000,2,0,,0,0,0,0,新增一次性节点奖励
+rew_c04_m18_12,node_hidden,node_v12_c04_m18_12,xii_m18_myriad_emperor_bastion,5500000,3,0,pill_v12_clear_origin_elixir,1,0,0,0,新增一次性节点奖励
+rew_c04_m18_13,node_hidden,node_v12_c04_m18_13,xii_m18_myriad_emperor_bastion,5500000,3,0,pill_v12_clear_origin_elixir,1,0,0,0,新增一次性节点奖励
+rew_c04_m18_14,node_hidden,node_v12_c04_m18_14,xii_m18_myriad_emperor_bastion,5500000,3,0,pill_v12_clear_origin_elixir,1,0,0,0,新增一次性节点奖励
+rew_c04_m18_15,node_repeat,node_v12_c04_m18_15,xii_m18_myriad_emperor_bastion,3000000,2,0,pill_v12_clear_origin_elixir,1,1,0,0,首赏一次性(重复第2+次见重复表)
+rew_c04_m18_16,node_repeat,node_v12_c04_m18_16,xii_m18_myriad_emperor_bastion,3000000,2,0,pill_v12_clear_origin_elixir,1,1,0,0,首赏一次性(重复第2+次见重复表)
+rew_c04_m19_02,node_main,node_v12_c04_m19_02,xii_m19_dark_stone_palaces,4500000,3,0,,0,2,0,0,新增一次性节点奖励
+rew_c04_m19_03,node_main,node_v12_c04_m19_03,xii_m19_dark_stone_palaces,4500000,3,0,,0,2,0,0,新增一次性节点奖励
+rew_c04_m19_04,node_main,node_v12_c04_m19_04,xii_m19_dark_stone_palaces,4500000,3,0,,0,2,0,0,新增一次性节点奖励
+rew_c04_m19_05,node_main,node_v12_c04_m19_05,xii_m19_dark_stone_palaces,4500000,3,1,,0,2,0,0,新增一次性节点奖励
+rew_c04_m19_06,node_main,node_v12_c04_m19_06,xii_m19_dark_stone_palaces,4500000,3,0,,0,2,0,0,新增一次性节点奖励
+rew_c04_m19_07,node_main,node_v12_c04_m19_07,xii_m19_dark_stone_palaces,4500000,3,0,,0,2,0,0,新增一次性节点奖励
+rew_c04_m19_08,node_main,node_v12_c04_m19_08,xii_m19_dark_stone_palaces,4500000,3,0,,0,2,0,0,新增一次性节点奖励
+rew_c04_m19_09,node_main,node_v12_c04_m19_09,xii_m19_dark_stone_palaces,4500000,3,0,,0,2,0,0,新增一次性节点奖励
+rew_c04_m19_10,node_main,node_v12_c04_m19_10,xii_m19_dark_stone_palaces,4500000,3,0,,0,2,0,0,新增一次性节点奖励
+rew_c04_m19_11,node_main,node_v12_c04_m19_11,xii_m19_dark_stone_palaces,4500000,3,1,,0,2,0,0,新增一次性节点奖励
+rew_c04_m19_13,node_main,node_v12_c04_m19_13,xii_m19_dark_stone_palaces,4500000,3,0,pill_v12_clear_origin_elixir,1,2,0,0,新增一次性节点奖励
+rew_c04_m19_14,node_side,node_v12_c04_m19_14,xii_m19_dark_stone_palaces,4000000,2,0,,0,0,0,0,新增一次性节点奖励
+rew_c04_m19_15,node_side,node_v12_c04_m19_15,xii_m19_dark_stone_palaces,4000000,2,0,,0,0,0,0,新增一次性节点奖励
+rew_c04_m19_16,node_side,node_v12_c04_m19_16,xii_m19_dark_stone_palaces,4000000,2,0,,0,0,0,0,新增一次性节点奖励
+rew_c04_m19_17,node_side,node_v12_c04_m19_17,xii_m19_dark_stone_palaces,4000000,2,0,,0,0,0,0,新增一次性节点奖励
+rew_c04_m19_18,node_side,node_v12_c04_m19_18,xii_m19_dark_stone_palaces,4000000,2,0,,0,0,0,0,新增一次性节点奖励
+rew_c04_m19_19,node_hidden,node_v12_c04_m19_19,xii_m19_dark_stone_palaces,5500000,3,0,pill_v12_clear_origin_elixir,1,0,0,0,新增一次性节点奖励
+rew_c04_m19_20,node_hidden,node_v12_c04_m19_20,xii_m19_dark_stone_palaces,5500000,3,0,pill_v12_clear_origin_elixir,1,0,0,0,新增一次性节点奖励
+rew_c04_m19_21,node_hidden,node_v12_c04_m19_21,xii_m19_dark_stone_palaces,5500000,3,0,pill_v12_clear_origin_elixir,1,0,0,0,新增一次性节点奖励
+rew_c04_m19_22,node_hidden,node_v12_c04_m19_22,xii_m19_dark_stone_palaces,5500000,3,0,pill_v12_clear_origin_elixir,1,0,0,0,新增一次性节点奖励
+rew_c04_m19_23,node_repeat,node_v12_c04_m19_23,xii_m19_dark_stone_palaces,3000000,2,0,pill_v12_clear_origin_elixir,1,0,0,0,首赏一次性(重复第2+次见重复表)
+rew_c04_m19_24,node_repeat,node_v12_c04_m19_24,xii_m19_dark_stone_palaces,3000000,2,0,pill_v12_clear_origin_elixir,1,0,0,0,首赏一次性(重复第2+次见重复表)
+rew_c04_m20_01,node_main,node_v12_c04_m20_01,xii_m20_ancestor_slumber_court,4500000,3,0,pill_v12_pure_lotus_dew,1,0,0,0,新增一次性节点奖励
+rew_c04_m20_02,node_main,node_v12_c04_m20_02,xii_m20_ancestor_slumber_court,4500000,3,1,,0,0,0,0,新增一次性节点奖励
+rew_c04_m20_03,node_main,node_v12_c04_m20_03,xii_m20_ancestor_slumber_court,4500000,3,1,,0,0,0,0,新增一次性节点奖励
+rew_c04_m20_06,node_main,node_v12_c04_m20_06,xii_m20_ancestor_slumber_court,4500000,3,1,,0,0,0,0,新增一次性节点奖励
+rew_c04_m20_07,node_side,node_v12_c04_m20_07,xii_m20_ancestor_slumber_court,4000000,2,0,,0,0,0,0,新增一次性节点奖励
+rew_c04_m20_08,node_side,node_v12_c04_m20_08,xii_m20_ancestor_slumber_court,4000000,2,0,,0,0,0,0,新增一次性节点奖励
+rew_c04_m20_09,node_side,node_v12_c04_m20_09,xii_m20_ancestor_slumber_court,4000000,2,0,,0,0,0,0,新增一次性节点奖励
+rew_c04_m20_10,node_side,node_v12_c04_m20_10,xii_m20_ancestor_slumber_court,4000000,2,1,,0,0,0,0,新增一次性节点奖励
+rew_c04_m20_11,node_hidden,node_v12_c04_m20_11,xii_m20_ancestor_slumber_court,5500000,3,0,pill_v12_pure_lotus_dew,1,0,0,0,新增一次性节点奖励
+rew_c04_m20_12,node_hidden,node_v12_c04_m20_12,xii_m20_ancestor_slumber_court,5500000,3,0,pill_v12_pure_lotus_dew,1,0,0,0,新增一次性节点奖励
+rew_c04_m20_13,node_hidden,node_v12_c04_m20_13,xii_m20_ancestor_slumber_court,5500000,3,1,pill_v12_pure_lotus_dew,1,0,0,0,新增一次性节点奖励
+rew_c04_m20_14,node_repeat,node_v12_c04_m20_14,xii_m20_ancestor_slumber_court,3000000,2,0,pill_v12_pure_lotus_dew,1,0,0,0,首赏一次性(重复第2+次见重复表)
+rew_c04_m20_15,node_repeat,node_v12_c04_m20_15,xii_m20_ancestor_slumber_court,3000000,2,0,pill_v12_pure_lotus_dew,1,0,0,0,首赏一次性(重复第2+次见重复表)
+rew_c04_m20_16,node_repeat,node_v12_c04_m20_16,xii_m20_ancestor_slumber_court,3000000,2,0,pill_v12_pure_lotus_dew,1,0,0,0,首赏一次性(重复第2+次见重复表)
+rew_c04_m21_01,node_main,node_v12_c04_m21_01,xii_m21_plateau_consciousness_abyss,4500000,3,0,pill_v12_pure_lotus_dew,1,0,0,0,新增一次性节点奖励
+rew_c04_m21_02,node_main,node_v12_c04_m21_02,xii_m21_plateau_consciousness_abyss,4500000,3,0,,0,0,0,0,新增一次性节点奖励
+rew_c04_m21_04,node_main,node_v12_c04_m21_04,xii_m21_plateau_consciousness_abyss,4500000,3,1,,0,0,0,0,新增一次性节点奖励
+rew_c04_m21_06,node_main,node_v12_c04_m21_06,xii_m21_plateau_consciousness_abyss,4500000,3,1,pill_v12_pure_lotus_dew,1,0,0,0,新增一次性节点奖励
+rew_c04_m21_08,node_side,node_v12_c04_m21_08,xii_m21_plateau_consciousness_abyss,4000000,2,0,,0,0,0,0,新增一次性节点奖励
+rew_c04_m21_09,node_side,node_v12_c04_m21_09,xii_m21_plateau_consciousness_abyss,4000000,2,0,,0,0,0,0,新增一次性节点奖励
+rew_c04_m21_10,node_side,node_v12_c04_m21_10,xii_m21_plateau_consciousness_abyss,4000000,2,0,,0,0,0,0,新增一次性节点奖励
+rew_c04_m21_11,node_side,node_v12_c04_m21_11,xii_m21_plateau_consciousness_abyss,4000000,2,1,,0,0,0,0,新增一次性节点奖励
+rew_c04_m21_12,node_hidden,node_v12_c04_m21_12,xii_m21_plateau_consciousness_abyss,5500000,3,0,pill_v12_pure_lotus_dew,1,0,0,0,新增一次性节点奖励
+rew_c04_m21_13,node_hidden,node_v12_c04_m21_13,xii_m21_plateau_consciousness_abyss,5500000,3,0,pill_v12_pure_lotus_dew,1,0,0,0,新增一次性节点奖励
+rew_c04_m21_14,node_hidden,node_v12_c04_m21_14,xii_m21_plateau_consciousness_abyss,5500000,3,0,pill_v12_pure_lotus_dew,1,0,0,0,新增一次性节点奖励
+rew_c04_m21_15,node_hidden,node_v12_c04_m21_15,xii_m21_plateau_consciousness_abyss,5500000,3,1,pill_v12_pure_lotus_dew,1,0,0,0,新增一次性节点奖励
+rew_c04_m21_16,node_repeat,node_v12_c04_m21_16,xii_m21_plateau_consciousness_abyss,3000000,2,0,pill_v12_pure_lotus_dew,1,0,0,0,首赏一次性(重复第2+次见重复表)
+rew_c04_m21_17,node_repeat,node_v12_c04_m21_17,xii_m21_plateau_consciousness_abyss,3000000,2,0,pill_v12_pure_lotus_dew,1,0,0,0,首赏一次性(重复第2+次见重复表)
+rew_c04_m21_18,node_repeat,node_v12_c04_m21_18,xii_m21_plateau_consciousness_abyss,3000000,2,0,pill_v12_pure_lotus_dew,1,0,0,0,首赏一次性(重复第2+次见重复表)
+rew_c04_puz_k03,puzzle_independent,puz_v12_c04_k03_bastion_array,xii_m18_myriad_emperor_bastion,5000000,8,0,pill_v12_clear_origin_elixir,2,2,0,0,K03独立机关结算(其余9座机关与宿主节点合并单次结算)
+rew_q_v12_c04_sq_01,side_quest,q_v12_c04_sq_01,xii_m17_ancestor_slumber_gate,6000000,4,0,,0,0,0,0,支线《无名帝者》→ 遗物 relic_xii_c04_01(无名帝者铭牌)
+rew_q_v12_c04_sq_02,side_quest,q_v12_c04_sq_02,xii_m17_ancestor_slumber_gate,6000000,3,0,,0,0,0,0,支线《秩序之外》→ 遗物 relic_xii_c04_02(破碎律令碑片)
+rew_q_v12_c04_sq_03,side_quest,q_v12_c04_sq_03,xii_m18_myriad_emperor_bastion,6000000,3,0,,0,0,0,0,支线《万帝残军》→ 遗物 relic_xii_c04_03(黑暗帝军残旗)
+rew_q_v12_c04_sq_04,side_quest,q_v12_c04_sq_04,xii_m18_myriad_emperor_bastion,6000000,3,0,,0,0,0,0,支线《被遗忘的纪元》→ 遗物 relic_xii_c04_04(失落纪元兵籍)
+rew_q_v12_c04_sq_05,side_quest,q_v12_c04_sq_05,xii_m19_dark_stone_palaces,6000000,3,0,,0,0,0,0,支线《血肉与轮灭》→ 遗物 relic_xii_c04_05(血源重构残卷)
+rew_q_v12_c04_sq_06,side_quest,q_v12_c04_sq_06,xii_m19_dark_stone_palaces,6000000,3,0,,0,0,0,0,支线《十殿黑暗道统》→ 遗物 relic_xii_c04_06(十殿道统残册)
+rew_q_v12_c04_sq_07,side_quest,q_v12_c04_sq_07,xii_m19_dark_stone_palaces,6000000,3,0,,0,0,0,0,支线《空置的始祖之座》→ 遗物 relic_xii_c04_07(无主石殿印记)
+rew_q_v12_c04_sq_08,side_quest,q_v12_c04_sq_08,xii_m20_ancestor_slumber_court,6000000,3,0,,0,0,0,0,支线《不再醒来的古棺》→ 遗物 relic_xii_c04_08(沉眠古棺残钉)
+rew_q_v12_c04_sq_09,side_quest,q_v12_c04_sq_09,xii_m20_ancestor_slumber_court,6000000,3,0,,0,0,0,0,支线《复生之外的死亡》→ 遗物 relic_xii_c04_09(断裂复生锚片)
+rew_q_v12_c04_sq_10,side_quest,q_v12_c04_sq_10,xii_m21_plateau_consciousness_abyss,6000000,3,0,,0,0,0,0,支线《万古残梦》→ 遗物 relic_xii_c04_10(纪元意识残晶)
+rew_q_v12_c04_sq_11,side_quest,q_v12_c04_sq_11,xii_m21_plateau_consciousness_abyss,6000000,3,0,,0,0,0,0,支线《高原低语》→ 遗物 relic_xii_c04_11(深渊波谱残页)
+rew_q_v12_c04_sq_12,side_quest,q_v12_c04_sq_12,xii_m21_plateau_consciousness_abyss,6000000,3,0,,0,0,0,0,支线《原初之外》→ 遗物 relic_xii_c04_12(原初共振印记)
+rew_ach_v12_c04_core_explorer,collection_achievement,ach_v12_c04_core_explorer,core_global,15000000,0,0,,0,0,0,0,集齐 4 件核心遗物成就奖励
+rew_ach_v12_c04_eternal_tracer,collection_achievement,ach_v12_c04_eternal_tracer,core_global,25000000,0,0,,0,0,0,0,集齐 8 件核心遗物成就奖励
+rew_ach_v12_c04_plateau_witness,collection_achievement,ach_v12_c04_plateau_witness,core_global,40000000,0,0,,0,0,0,0,集齐 12 件核心遗物成就奖励

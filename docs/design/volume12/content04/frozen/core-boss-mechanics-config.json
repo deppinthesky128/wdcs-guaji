@@ -1,0 +1,187 @@
+{
+  "meta": {
+    "stage": "Stage XII-CONTENT-04-FROZEN-CONFIG-01",
+    "generatedAt": "2026-12-16T00:00:00.000Z",
+    "ruledByGptFinalCfgD": true
+  },
+  "commonRules": {
+    "definition": "Boss主动攻击事件实际造成玩家正数HP伤害；多段攻击属于同一个攻击事件时只计一次；闪避、零伤害、反伤与环境侵蚀不得计入。",
+    "specialAttackRule": "特殊攻击仅替代普通攻击，不额外插入攻击事件，不重复产生叠层。",
+    "decimalAccumulationRule": "小数叠层保留精度，不逐次向上取整。",
+    "nonPersistenceRule": "全部临时战斗状态（叠层、计时、形态、护盾、复生次数、压制状态）仅限当前战斗实例，战斗结束、死亡或重开时彻底清理。",
+    "offlineParityRule": "周期计时、有限复生、护盾与受控战斗侵蚀均不得在离线或简化路径中被直接绕过。",
+    "authoritativeErosionEntry": "所有战斗附加基础侵蚀必须走唯一权威侵蚀入口 applyV12Corruption，禁止在机制层重复做抗蚀减免。"
+  },
+  "bosses": [
+    {
+      "monsterId": "v12_boss_core_city_warden",
+      "name": "万帝镇守使",
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "role": "optional_bastion_challenge",
+      "doesNotGateAuthorityOrMainline": true,
+      "mechName": "城心三层共振",
+      "trigger": "combat_start_snapshot",
+      "tiers": {
+        "unprepared": {
+          "condition": "未完成 K03",
+          "resonanceStacks": 3,
+          "atkBonusPct": 0.36,
+          "atkMult": 1.36,
+          "extraDmgReduction": 0.24,
+          "dmgTakenMult": 0.76
+        },
+        "k03Only": {
+          "condition": "仅完成 K03（flag_v12_c04_puz_k03_cleared）",
+          "resonanceStacks": 1,
+          "atkBonusPct": 0.12,
+          "atkMult": 1.12,
+          "extraDmgReduction": 0.08,
+          "dmgTakenMult": 0.92
+        },
+        "k03AndSide03": {
+          "condition": "同时完成 K03 与 支线 q_v12_c04_side_03（含 18-11）",
+          "resonanceStacks": 1,
+          "atkBonusPct": 0.12,
+          "atkMult": 1.12,
+          "extraDmgReduction": 0.04,
+          "dmgTakenMult": 0.96
+        }
+      },
+      "explicitProhibitions": {
+        "no50PctExtraPulse": true,
+        "noMonsterSummon": true,
+        "noResonanceStackRecovery": true,
+        "noFiniteRevival": true
+      },
+      "stateFields": [
+        "resonanceStacksSnapshot",
+        "atkMultSnapshot",
+        "extraDmgReductionSnapshot"
+      ],
+      "hudTemplate": "城心共振：{{stacks}} 层（攻击 ×{{atkMult}}，额外减伤 {{drPct}}%）"
+    },
+    {
+      "monsterId": "v12_boss_core_palace_emperor",
+      "name": "始祖亲随镇殿仙帝",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "role": "main_boss_q_ch6_02",
+      "preservedBaseStats": true,
+      "preservedEmptyPhases": true,
+      "mechName": "石殿意识干预增幅",
+      "trigger": "combat_start_snapshot",
+      "tiers": {
+        "unprepared": {
+          "condition": "K06 合法完成阶段 < 2",
+          "atkMult": 1.2,
+          "dmgTakenMult": 0.8333333333333334,
+          "effectiveDmgReductionPct": 0.16666666666666663
+        },
+        "k06Partial2Stages": {
+          "condition": "K06 合法完成至少 2 阶段（flag_v12_c04_palace_study_partial）",
+          "atkMult": 1.1,
+          "dmgTakenMult": 0.9090909090909091,
+          "effectiveDmgReductionPct": 0.09090909090909094
+        },
+        "k06AllCleared": {
+          "condition": "K06 全部 4 阶段完成（flag_v12_c04_puz_k06_cleared）",
+          "atkMult": 1,
+          "dmgTakenMult": 1,
+          "effectiveDmgReductionPct": 0
+        }
+      },
+      "explicitProhibitions": {
+        "noInvented60Or30PhaseShields": true,
+        "keepProductionBaseHpAndDrops": true,
+        "prepMustBeObtainableBeforeBoss": true
+      },
+      "stateFields": [
+        "palaceEmperorAtkMultSnapshot",
+        "palaceEmperorDmgTakenMultSnapshot"
+      ],
+      "hudTemplate": "石殿意识增幅：ATK ×{{atkMult}} / 承伤 ×{{dmgTakenMult}}（K06 分档解除）"
+    },
+    {
+      "monsterId": "v12_boss_core_consciousness_echo",
+      "name": "高原意识·深渊投影",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "role": "chapter_challenge_non_blocking_p7_m22",
+      "mechName": "20秒三态意识循环",
+      "trigger": "periodic_20s_three_mutually_exclusive_phases",
+      "cycleTotalSec": 20,
+      "mutuallyExclusivePhases": true,
+      "phasesSchedule": [
+        {
+          "phase": "condense",
+          "label": "意识凝聚",
+          "startSec": 0,
+          "endSec": 8,
+          "durationSec": 8,
+          "base": {
+            "bossDmgReduction": 0.35
+          },
+          "withK09": {
+            "bossDmgReduction": 0.2
+          },
+          "withK10": {
+            "bossDmgReduction": 0.35
+          }
+        },
+        {
+          "phase": "suppress",
+          "label": "意识压制",
+          "startSec": 8,
+          "endSec": 14,
+          "durationSec": 6,
+          "base": {
+            "playerOutputSuppressRatio": 0.25,
+            "onPhaseEntryRawErosion": 2.5
+          },
+          "withK09": {
+            "playerOutputSuppressRatio": 0.15,
+            "onPhaseEntryRawErosion": 1.5
+          },
+          "withK10": {
+            "playerOutputSuppressRatio": 0.25,
+            "onPhaseEntryRawErosion": 2.5
+          }
+        },
+        {
+          "phase": "unstable",
+          "label": "意识失稳",
+          "startSec": 14,
+          "endSec": 20,
+          "durationSec": 6,
+          "base": {
+            "bossDmgTakenBonusRatio": 0.2
+          },
+          "withK09": {
+            "bossDmgTakenBonusRatio": 0.2
+          },
+          "withK10": {
+            "bossDmgTakenBonusRatio": 0.3
+          }
+        }
+      ],
+      "prepIndependenceRule": "K09（凝聚减伤+压制/侵蚀削弱）与 K10（失稳承伤提高+20%→+30%）各自独立校验并生效。",
+      "explicitProhibitions": {
+        "noEarlyWriteXii24State": true,
+        "noEarlyGrantP8OrEndgameResearch": true,
+        "noArtificialMinCombatDuration": true,
+        "noArtificialForcedHpLocks": true
+      },
+      "stateFields": [
+        "echoCycleElapsedSec",
+        "echoPhase",
+        "echoSuppressEntryTriggeredCycleIndex"
+      ],
+      "hudTemplate": "深渊三态：{{phaseLabel}}（0–8s凝聚 / 8–14s压制 / 14–20s失稳）"
+    }
+  ],
+  "preservedMobMeta": {
+    "monsterId": "v12_mob_core_legion_xianwang",
+    "name": "军团诡异仙王",
+    "mapId": "xii_m18_myriad_emperor_bastion",
+    "targetOrder": 2,
+    "note": "保持原生产普通怪物属性、无 phases、无 C04 Boss 特殊机制；仅作 q_v12_ch6_01_bastion 击杀目标。"
+  }
+}

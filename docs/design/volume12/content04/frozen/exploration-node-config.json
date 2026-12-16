@@ -1,0 +1,4100 @@
+{
+  "meta": {
+    "stage": "Stage XII-CONTENT-04-FROZEN-CONFIG-01",
+    "generatedAt": "2026-12-16T00:00:00.000Z",
+    "counts": {
+      "total": 86,
+      "legacyPreserved": 10,
+      "newNodes": 76,
+      "main": 37,
+      "side": 21,
+      "hidden": 16,
+      "repeat": 12
+    },
+    "displayNumberingResolution": {
+      "17-05": "node_v12_m17_unseal_core_gate (门庭启封生产节点正式映射 17-05，保留 2s/无前置/原奖励)",
+      "18-03": "node_v12_m18_perimeter_seal_telemetry (外围封锁测绘保留映射 18-03，15s)",
+      "20-04_and_20-05": "node_v12_m20_revival_circuit_study(20-04,2s) -> node_v12_m20_coffin_reunion_dissection(20-05,25s)",
+      "21-03": "node_v12_m21_consciousness_spectrum (意识波谱正式映射 21-03，2s)"
+    }
+  },
+  "nodes": [
+    {
+      "displayIndex": "17-01",
+      "nodeId": "node_v12_c04_m17_02",
+      "title": "万古秩序碑",
+      "legacyTitle": null,
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "mapCode": "XII-17",
+      "nodeType": "main",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P4",
+      "requiredNodes": [],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch5_04_slumber_gate",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": "ev_core_order_stele",
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m17_02",
+      "oneTimeRewards": {
+        "copper": 4500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_17_01_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "核心门庭入口的墨色巨碑上没有名字，只刻着约束一切镇守者的秩序条文，无形威压自门内向外扩散。",
+      "explorationFeedback": "你记录了秩序碑的法则纹路，首次确认核心门庭内的镇守者并非依自身意志行动。"
+    },
+    {
+      "displayIndex": "17-02",
+      "nodeId": "node_v12_c04_m17_03",
+      "title": "黑暗律令古阵",
+      "legacyTitle": null,
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "mapCode": "XII-17",
+      "nodeType": "main",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": true,
+      "durationSec": 4,
+      "cooldownSec": 0,
+      "requiredAuthority": "P4",
+      "requiredNodes": [
+        "node_v12_c04_m17_02"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": "puz_v12_c04_k01_triple_order",
+      "puzzleRewardPolicy": "merged_with_host_node",
+      "linkedMainQuestId": "q_v12_ch5_04_slumber_gate",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": "ev_core_order_array",
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m17_03",
+      "oneTimeRewards": {
+        "copper": 4500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_17_02_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "门庭深处铺展着单向向外供能的黑暗律令古阵，所有纹路都把源头指向高原腹地。",
+      "explorationFeedback": "三重秩序验证完成后，你确认门庭古阵只是更大秩序的外延端口。"
+    },
+    {
+      "displayIndex": "17-03",
+      "nodeId": "node_v12_c04_m17_04",
+      "title": "核心镇守残痕",
+      "legacyTitle": null,
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "mapCode": "XII-17",
+      "nodeType": "main",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P4",
+      "requiredNodes": [
+        "node_v12_c04_m17_03"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch5_04_slumber_gate",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m17_04",
+      "oneTimeRewards": {
+        "copper": 4500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_17_03_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "门庭石阶残留着历代守门强者的道痕与空壳残甲，意识早已被秩序剥离。",
+      "explorationFeedback": "残痕印证了核心镇守体系的残酷规律：凡归入秩序者，终将失名。"
+    },
+    {
+      "displayIndex": "17-04",
+      "nodeId": "node_v12_c04_m17_05",
+      "title": "通往万帝城的道路",
+      "legacyTitle": null,
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "mapCode": "XII-17",
+      "nodeType": "main",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": true,
+      "durationSec": 4,
+      "cooldownSec": 0,
+      "requiredAuthority": "P4",
+      "requiredNodes": [
+        "node_v12_c04_m17_04"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch5_04_slumber_gate",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m17_05",
+      "oneTimeRewards": {
+        "copper": 4500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_17_04_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "穿过门庭尽头的黑色长道，远处浮现出层叠森严的万帝镇守城廓。",
+      "explorationFeedback": "万帝城方向的前哨路标已勘明，准备迎候核心门户启封。"
+    },
+    {
+      "displayIndex": "17-05",
+      "nodeId": "node_v12_m17_unseal_core_gate",
+      "title": "门庭启封（核验档案·启封始祖沉眠门庭）",
+      "legacyTitle": "核验档案·启封始祖沉眠门庭",
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "mapCode": "XII-17",
+      "nodeType": "main",
+      "isLegacyPreserved": true,
+      "isKeyLandmark": true,
+      "durationSec": 2,
+      "cooldownSec": 0,
+      "requiredAuthority": "P4",
+      "requiredNodes": [],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [
+        "node_v12_c04_m17_05"
+      ],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch5_04_slumber_gate",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "legacy_node_m17_unseal_core_gate",
+      "oneTimeRewards": {
+        "copper": 1500000,
+        "items": [],
+        "randomStatBonusPct": 0.01,
+        "plotFlags": [
+          "flag_v12_m17_core_gate_opened"
+        ],
+        "preservedProductionReward": true
+      },
+      "narrative": "【原生产门庭启封节点保留】核验十凶与祭道安澜全部战绩，正式开启通往第六篇高原核心的通道。",
+      "explorationFeedback": "始祖沉眠门庭已正式启封，核心区域 XII-18 对你开放。"
+    },
+    {
+      "displayIndex": "17-06",
+      "nodeId": "node_v12_c04_m17_06",
+      "title": "无名镇守者",
+      "legacyTitle": null,
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "mapCode": "XII-17",
+      "nodeType": "side",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 4,
+      "cooldownSec": 0,
+      "requiredAuthority": "P4",
+      "requiredNodes": [
+        "node_v12_c04_m17_02"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": "q_v12_c04_side_01",
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m17_06",
+      "oneTimeRewards": {
+        "copper": 4000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_17_06_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "石柱旁端坐着一具失去灵魂波动的古老镇守者遗躯，肩甲铭文处是一片被生生抹平的空白。",
+      "explorationFeedback": "你在遗躯旁寻到失落编号的线索，指向那枚破碎的铭牌。"
+    },
+    {
+      "displayIndex": "17-07",
+      "nodeId": "node_v12_c04_m17_07",
+      "title": "破碎的帝者铭牌",
+      "legacyTitle": null,
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "mapCode": "XII-17",
+      "nodeType": "side",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 4,
+      "cooldownSec": 0,
+      "requiredAuthority": "P4",
+      "requiredNodes": [
+        "node_v12_c04_m17_06"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": "puz_v12_c04_k02_nameless_memory",
+      "puzzleRewardPolicy": "merged_with_host_node",
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": "q_v12_c04_side_01",
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m17_07",
+      "oneTimeRewards": {
+        "copper": 4000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_17_07_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "残缺的帝者铭牌背面微弱亮起乱古末期巡守序列的编号，只欠最后一段音节拼合。",
+      "explorationFeedback": "失名者的记忆机关拼合完成，铭牌上的警告字迹清晰浮现。"
+    },
+    {
+      "displayIndex": "17-08",
+      "nodeId": "node_v12_c04_m17_08",
+      "title": "高原旧日律令",
+      "legacyTitle": null,
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "mapCode": "XII-17",
+      "nodeType": "side",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 4,
+      "cooldownSec": 0,
+      "requiredAuthority": "P4",
+      "requiredNodes": [
+        "node_v12_c04_m17_02"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": "q_v12_c04_side_02",
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m17_08",
+      "oneTimeRewards": {
+        "copper": 4000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_17_08_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "比万古秩序碑更斑驳的断壁上残存着旧日律令残句，记述了秩序覆盖一切生灵前的景象。",
+      "explorationFeedback": "对照新旧律令的差异，你取下了那片破碎律令碑片。"
+    },
+    {
+      "displayIndex": "17-09",
+      "nodeId": "node_v12_c04_m17_09",
+      "title": "被抹去的名字",
+      "legacyTitle": null,
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "mapCode": "XII-17",
+      "nodeType": "hidden",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P4",
+      "requiredNodes": [
+        "node_v12_c04_m17_06"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": "历史见证",
+      "settlementSourceId": "rew_c04_m17_09",
+      "oneTimeRewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_17_09_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "刮开镇守者护心镜内层的灰泥，一行早已被外部涂抹的名字在微光下重现。",
+      "explorationFeedback": "隐藏见证完成：即使沦为秩序傀儡，仍有人将真名藏在甲胄最深处。"
+    },
+    {
+      "displayIndex": "17-10",
+      "nodeId": "node_v12_c04_m17_10",
+      "title": "秩序之外的残响",
+      "legacyTitle": null,
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "mapCode": "XII-17",
+      "nodeType": "hidden",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P4",
+      "requiredNodes": [
+        "node_v12_c04_m17_03"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": null,
+      "researchEvidenceId": "ev_core_order_echo",
+      "hiddenCategory": "先贤遗痕",
+      "settlementSourceId": "rew_c04_m17_10",
+      "oneTimeRewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_17_10_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "黑暗律令古阵的死角处留着一道不属于高原的逆向频率，像是某位先贤强行刻下的观察标记。",
+      "explorationFeedback": "获得先贤遗留的秩序盲区实证，未触及主线权限却拓展了你对门庭结构的认知。"
+    },
+    {
+      "displayIndex": "17-11",
+      "nodeId": "node_v12_c04_m17_11",
+      "title": "门庭黑金残矿",
+      "legacyTitle": null,
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "mapCode": "XII-17",
+      "nodeType": "repeat",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 35,
+      "cooldownSec": 180,
+      "requiredAuthority": "P4",
+      "requiredNodes": [
+        "node_v12_m17_unseal_core_gate"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m17_11",
+      "oneTimeRewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_17_11_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "repeatRewards": {
+        "copper": 450000,
+        "items": [
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "count": 1
+          }
+        ],
+        "l2Qty": 0,
+        "daoTrace": 0,
+        "cooldownRule": "completedAt + cooldownSec * 1000"
+      },
+      "narrative": "门庭界壁剥落的黑金矿脉仍随外逸秩序脉动而缓慢富集，可按周期采收。",
+      "explorationFeedback": "完成门庭黑金残矿采样，下次富集冷却计时开启。"
+    },
+    {
+      "displayIndex": "17-12",
+      "nodeId": "node_v12_c04_m17_12",
+      "title": "核心秩序残片",
+      "legacyTitle": null,
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "mapCode": "XII-17",
+      "nodeType": "repeat",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 40,
+      "cooldownSec": 240,
+      "requiredAuthority": "P4",
+      "requiredNodes": [
+        "node_v12_c04_m17_02"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m17_12",
+      "oneTimeRewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_17_12_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "repeatRewards": {
+        "copper": 550000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "count": 2
+          }
+        ],
+        "l2Qty": 0,
+        "daoTrace": 0,
+        "cooldownRule": "completedAt + cooldownSec * 1000"
+      },
+      "narrative": "秩序碑周遭定期剥落的低阶结晶携带着门庭外溢的 L1 原初微粒。",
+      "explorationFeedback": "成功回收核心秩序残片，冷却期间无法重复抽取。"
+    },
+    {
+      "displayIndex": "18-01",
+      "nodeId": "node_v12_m18_legion_orders_audit",
+      "title": "万帝城外（截取万帝军团增幅调令）",
+      "legacyTitle": "截取万帝军团增幅调令",
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "mapCode": "XII-18",
+      "nodeType": "main",
+      "isLegacyPreserved": true,
+      "isKeyLandmark": false,
+      "durationSec": 2,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch6_01_bastion",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "legacy_node_m18_legion_orders_audit",
+      "oneTimeRewards": {
+        "copper": 1500000,
+        "items": [],
+        "randomStatBonusPct": 0.01,
+        "plotFlags": [
+          "flag_v12_m18_legion_audited"
+        ],
+        "preservedProductionReward": true
+      },
+      "narrative": "【原生产调令节点保留】截取万帝镇守城外围黑暗帝军的高阶调度玉简。",
+      "explorationFeedback": "已截获军团调令并取得高原意识研究进度。"
+    },
+    {
+      "displayIndex": "18-02",
+      "nodeId": "node_v12_c04_m18_02",
+      "title": "黑暗帝军巡守线",
+      "legacyTitle": null,
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "mapCode": "XII-18",
+      "nodeType": "main",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_m18_legion_orders_audit"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [
+        "v12_mob_core_legion_xianwang"
+      ],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [
+        "v12_mob_core_legion_xianwang"
+      ],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch6_01_bastion",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m18_02",
+      "oneTimeRewards": {
+        "copper": 4500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_18_02_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "击溃巡守城的军团诡异仙王后，你顺着暗金巡守道摸清了内城战阵的轮值规律。",
+      "explorationFeedback": "军团巡守线已瓦解，取得战阵规律线索。"
+    },
+    {
+      "displayIndex": "18-03",
+      "nodeId": "node_v12_m18_perimeter_seal_telemetry",
+      "title": "外城封锁古阵（核心外围·封锁阵网遥测校准）",
+      "legacyTitle": "核心外围 · 封锁阵网遥测校准",
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "mapCode": "XII-18",
+      "nodeType": "main",
+      "isLegacyPreserved": true,
+      "isKeyLandmark": true,
+      "durationSec": 15,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_m18_legion_orders_audit"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch6_01_bastion",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": "ev_core_l1_seal_matrix",
+      "hiddenCategory": null,
+      "settlementSourceId": "legacy_node_m18_perimeter_seal_telemetry",
+      "oneTimeRewards": {
+        "copper": 0,
+        "items": [],
+        "randomStatBonusPct": 0.01,
+        "plotFlags": [
+          "flag_v12_core_l1_seal_mapped"
+        ],
+        "preservedProductionReward": true
+      },
+      "narrative": "【原生产 L1 遥测节点保留】顶住侵蚀测绘封锁阵网拓扑脉络，构筑核心外围抑蚀阵列。",
+      "explorationFeedback": "外城封锁阵网校准完成，获得 ev_core_l1_seal_matrix 实证与外围抑蚀减免。"
+    },
+    {
+      "displayIndex": "18-04",
+      "nodeId": "node_v12_c04_m18_04",
+      "title": "万帝镇守中枢",
+      "legacyTitle": null,
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "mapCode": "XII-18",
+      "nodeType": "main",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": true,
+      "durationSec": 4,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_m18_perimeter_seal_telemetry"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": "puz_v12_c04_k03_bastion_array",
+      "puzzleRewardPolicy": "independent",
+      "linkedMainQuestId": "q_v12_ch6_01_bastion",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": "ev_core_order_bastion_hub",
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m18_04",
+      "oneTimeRewards": {
+        "copper": 4500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_18_04_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "镇守中枢悬于城心高台，万帝共振的三层阵纹在此交汇。",
+      "explorationFeedback": "逆向推演万帝镇守阵成功！可选削弱万帝镇守使的多层共振庇护。"
+    },
+    {
+      "displayIndex": "18-05",
+      "nodeId": "node_v12_c04_m18_05",
+      "title": "内城帝座",
+      "legacyTitle": null,
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "mapCode": "XII-18",
+      "nodeType": "main",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": true,
+      "durationSec": 4,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_c04_m18_04"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [
+        "v12_boss_core_city_warden"
+      ],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch6_01_bastion",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m18_05",
+      "oneTimeRewards": {
+        "copper": 4500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_18_05_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "内城孤寂高台上矗立着万帝镇守使的铁座——这座城的主人正静候任何试图穿城而过的来者（挑战为可选章节试炼，不阻塞 P6）。",
+      "explorationFeedback": "内城帝座格局已入掌握，镇守使的共振规律不再神秘。"
+    },
+    {
+      "displayIndex": "18-06",
+      "nodeId": "node_v12_c04_m18_06",
+      "title": "通往十殿的古道",
+      "legacyTitle": null,
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "mapCode": "XII-18",
+      "nodeType": "main",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_c04_m18_05"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch6_01_bastion",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m18_06",
+      "oneTimeRewards": {
+        "copper": 4500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_18_06_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "自镇守城北门延伸出十条漆黑石阶，尽头隐约可见十座风格迥异的暗石殿堂轮廓。",
+      "explorationFeedback": "通往黑暗石殿群的古道入口已标定完成。"
+    },
+    {
+      "displayIndex": "18-07",
+      "nodeId": "node_v12_c04_m18_07",
+      "title": "帝军残营",
+      "legacyTitle": null,
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "mapCode": "XII-18",
+      "nodeType": "side",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 4,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_m18_legion_orders_audit"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": "q_v12_c04_side_03",
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m18_07",
+      "oneTimeRewards": {
+        "copper": 4000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_18_07_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "万帝城隅的废弃营盘保留着黑暗帝军战前的整备器具，灶冷旗斜。",
+      "explorationFeedback": "清点了帝军残营遗留甲械，找出了军团兵籍的流转方向。"
+    },
+    {
+      "displayIndex": "18-08",
+      "nodeId": "node_v12_c04_m18_08",
+      "title": "镇守者兵籍",
+      "legacyTitle": null,
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "mapCode": "XII-18",
+      "nodeType": "side",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 4,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_c04_m18_07"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": "q_v12_c04_side_04",
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m18_08",
+      "oneTimeRewards": {
+        "copper": 4000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_18_08_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "铁柜中压着厚厚的历代镇守者兵籍，战死者的名字后方无一例外地标着“再编”而非“销号”。",
+      "explorationFeedback": "兵籍线索已记录，可与纪元大祭档案拼合推演。"
+    },
+    {
+      "displayIndex": "18-09",
+      "nodeId": "node_v12_c04_m18_09",
+      "title": "失落的帝军旗",
+      "legacyTitle": null,
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "mapCode": "XII-18",
+      "nodeType": "side",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 4,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_c04_m18_02"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": "q_v12_c04_side_03",
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m18_09",
+      "oneTimeRewards": {
+        "copper": 4000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_18_09_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "城堞裂隙里斜插着一面浸染黑血的黑暗帝军残旗，旗面暗纹与巡守线完全一致。",
+      "explorationFeedback": "取下失落的帝军旗残片，完成《万帝残军》核心物证收集。"
+    },
+    {
+      "displayIndex": "18-10",
+      "nodeId": "node_v12_c04_m18_10",
+      "title": "纪元大祭档案",
+      "legacyTitle": null,
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "mapCode": "XII-18",
+      "nodeType": "side",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 4,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_c04_m18_08"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": "puz_v12_c04_k04_era_roster",
+      "puzzleRewardPolicy": "merged_with_host_node",
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": "q_v12_c04_side_04",
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m18_10",
+      "oneTimeRewards": {
+        "copper": 4000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_18_10_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "兵籍库底层密匣藏着数个纪元以来的大祭兵源统计，揭示出大祭军团冷酷的消耗性质。",
+      "explorationFeedback": "纪元兵籍推演完成，揭露了万帝城守军的真实身份。"
+    },
+    {
+      "displayIndex": "18-11",
+      "nodeId": "node_v12_c04_m18_11",
+      "title": "镇守阵逆向推演",
+      "legacyTitle": null,
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "mapCode": "XII-18",
+      "nodeType": "side",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 4,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_m18_perimeter_seal_telemetry"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": "q_v12_c04_side_03",
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m18_11",
+      "oneTimeRewards": {
+        "copper": 4000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_18_11_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "对照外城封锁古阵的脉络，你在支路残碑上演算出了削弱万帝镇守使共振的共振盲点。",
+      "explorationFeedback": "镇守阵逆向推演完成！结合 K03 推演可进一步压低万帝镇守使共振减伤至 4%。"
+    },
+    {
+      "displayIndex": "18-12",
+      "nodeId": "node_v12_c04_m18_12",
+      "title": "城墙下的帝骨",
+      "legacyTitle": null,
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "mapCode": "XII-18",
+      "nodeType": "hidden",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_c04_m18_02"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": "历史见证",
+      "settlementSourceId": "rew_c04_m18_12",
+      "oneTimeRewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_18_12_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "城墙根部的夯土里竟砌着一排曾反抗高原秩序的仙帝骸骨，骨骼表面仍残留反叛誓纹。",
+      "explorationFeedback": "见证了未载入正史的反抗帝骨，镇守城并非天生铁板一块。"
+    },
+    {
+      "displayIndex": "18-13",
+      "nodeId": "node_v12_c04_m18_13",
+      "title": "被封存的兵籍",
+      "legacyTitle": null,
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "mapCode": "XII-18",
+      "nodeType": "hidden",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_c04_m18_08"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": "历史见证",
+      "settlementSourceId": "rew_c04_m18_13",
+      "oneTimeRewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_18_13_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "兵籍夹层里藏着一册被红线划绝的“异常失踪名单”，注明这些人曾在战死前斩断自身复生锚点。",
+      "explorationFeedback": "发现早期修士主动斩断复生再编链路的隐秘记录。"
+    },
+    {
+      "displayIndex": "18-14",
+      "nodeId": "node_v12_c04_m18_14",
+      "title": "万帝城地下阵眼",
+      "legacyTitle": null,
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "mapCode": "XII-18",
+      "nodeType": "hidden",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_c04_m18_11"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": null,
+      "researchEvidenceId": "ev_core_order_underground_eye",
+      "hiddenCategory": "战斗机制秘闻",
+      "settlementSourceId": "rew_c04_m18_14",
+      "oneTimeRewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_18_14_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "沿着镇守阵逆向推演指向的地下裂隙下探，一座直通镇守中枢的备用阵眼脉络显露出来。",
+      "explorationFeedback": "确认了镇守城地下共振中继结构，但谨守不破坏既有权限边界的原则。"
+    },
+    {
+      "displayIndex": "18-15",
+      "nodeId": "node_v12_c04_m18_15",
+      "title": "镇守阵残余回收",
+      "legacyTitle": null,
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "mapCode": "XII-18",
+      "nodeType": "repeat",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 40,
+      "cooldownSec": 240,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_c04_m18_04"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m18_15",
+      "oneTimeRewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          },
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_18_15_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "repeatRewards": {
+        "copper": 600000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "count": 2
+          }
+        ],
+        "l2Qty": 0,
+        "daoTrace": 0,
+        "cooldownRule": "completedAt + cooldownSec * 1000"
+      },
+      "narrative": "镇守中枢运转间隙持续析出受阵纹淬炼的 L1 污染结晶。",
+      "explorationFeedback": "回收完毕，进入 240 秒稳定再析出冷却。"
+    },
+    {
+      "displayIndex": "18-16",
+      "nodeId": "node_v12_c04_m18_16",
+      "title": "黑金古库",
+      "legacyTitle": null,
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "mapCode": "XII-18",
+      "nodeType": "repeat",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 45,
+      "cooldownSec": 300,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_m18_legion_orders_audit"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m18_16",
+      "oneTimeRewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          },
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_18_16_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "repeatRewards": {
+        "copper": 700000,
+        "items": [
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "count": 2
+          }
+        ],
+        "l2Qty": 0,
+        "daoTrace": 0,
+        "cooldownRule": "completedAt + cooldownSec * 1000"
+      },
+      "narrative": "万帝军团废弃军械库内定期回流重凝出的万帝黑金锭料。",
+      "explorationFeedback": "从黑金古库采收完成，冷却计时 300 秒开启。"
+    },
+    {
+      "displayIndex": "19-01",
+      "nodeId": "node_v12_m19_palaces_survey",
+      "title": "十殿入口（测绘十大石殿道则差异）",
+      "legacyTitle": "测绘十大石殿道则差异",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "mapCode": "XII-19",
+      "nodeType": "main",
+      "isLegacyPreserved": true,
+      "isKeyLandmark": false,
+      "durationSec": 2,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch6_02_stone_palaces",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "legacy_node_m19_palaces_survey",
+      "oneTimeRewards": {
+        "copper": 1500000,
+        "items": [],
+        "randomStatBonusPct": 0.01,
+        "plotFlags": [
+          "flag_v12_m19_palaces_mapped"
+        ],
+        "preservedProductionReward": true
+      },
+      "narrative": "【原生产石殿测绘节点保留】于十座黑暗石殿交汇的迎仙台测绘各殿道则指向。",
+      "explorationFeedback": "十殿基础测绘完成，十座石殿与 K05 入口通道均已标定。"
+    },
+    {
+      "displayIndex": "19-02",
+      "nodeId": "node_v12_c04_m19_02",
+      "title": "血源殿",
+      "legacyTitle": null,
+      "mapId": "xii_m19_dark_stone_palaces",
+      "mapCode": "XII-19",
+      "nodeType": "main",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_m19_palaces_survey"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [
+        "v12_boss_core_attendant_blood"
+      ],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch6_02_stone_palaces",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": "ev_core_palace_blood",
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m19_02",
+      "oneTimeRewards": {
+        "copper": 4500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_19_02_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "第一殿地面流淌着暗红肉息，壁刻着血肉重构的秩序法旨——血源帝侍正于此殿待战。",
+      "explorationFeedback": "勘明血源殿每次有效攻击汲取生命并存在单场累计上限的血肉规律。"
+    },
+    {
+      "displayIndex": "19-03",
+      "nodeId": "node_v12_c04_m19_03",
+      "title": "枯寂殿",
+      "legacyTitle": null,
+      "mapId": "xii_m19_dark_stone_palaces",
+      "mapCode": "XII-19",
+      "nodeType": "main",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_m19_palaces_survey"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [
+        "v12_boss_core_attendant_wither"
+      ],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch6_02_stone_palaces",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": "ev_core_palace_wither",
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m19_03",
+      "oneTimeRewards": {
+        "copper": 4500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_19_03_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "第二殿草木化灰、灵脉干涸，周期性散逸枯寂场压制外来者的恢复效率。",
+      "explorationFeedback": "录得枯寂殿 6 秒首触、12 秒循环的生机衰减实证。"
+    },
+    {
+      "displayIndex": "19-04",
+      "nodeId": "node_v12_c04_m19_04",
+      "title": "蚀道殿",
+      "legacyTitle": null,
+      "mapId": "xii_m19_dark_stone_palaces",
+      "mapCode": "XII-19",
+      "nodeType": "main",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_m19_palaces_survey"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [
+        "v12_boss_core_attendant_erosion"
+      ],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch6_02_stone_palaces",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": "ev_core_palace_erosion",
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m19_04",
+      "oneTimeRewards": {
+        "copper": 4500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_19_04_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "第三殿满壁道则蚀痕，每一次实质命中都会积累道则污染，6 层满盈即爆发输出压制。",
+      "explorationFeedback": "掌握蚀道殿有效攻击叠层与 5 秒爆发压制的触发节律。"
+    },
+    {
+      "displayIndex": "19-05",
+      "nodeId": "node_v12_c04_m19_05",
+      "title": "轮灭殿",
+      "legacyTitle": null,
+      "mapId": "xii_m19_dark_stone_palaces",
+      "mapCode": "XII-19",
+      "nodeType": "main",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_m19_palaces_survey"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [
+        "v12_boss_core_attendant_cycle"
+      ],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch6_02_stone_palaces",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": "ev_core_palace_cycle",
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m19_05",
+      "oneTimeRewards": {
+        "copper": 4500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "qty": 1
+          },
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_19_05_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "第四殿刻着截断式轮回阵图：不同于外围无限重凝的幻想，此殿亲随仅存一次有限复生。",
+      "explorationFeedback": "获得轮灭殿单次 18% HP 重凝实证及珍贵 L2 样本。"
+    },
+    {
+      "displayIndex": "19-06",
+      "nodeId": "node_v12_c04_m19_06",
+      "title": "虚无殿",
+      "legacyTitle": null,
+      "mapId": "xii_m19_dark_stone_palaces",
+      "mapCode": "XII-19",
+      "nodeType": "main",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_m19_palaces_survey"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [
+        "v12_boss_core_attendant_void"
+      ],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch6_02_stone_palaces",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": "ev_core_palace_void",
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m19_06",
+      "oneTimeRewards": {
+        "copper": 4500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_19_06_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "第五殿光影半虚半实，虚化之时道身卸力减伤，显化实体之时则攻伐大盛。",
+      "explorationFeedback": "探明虚无殿每 8 秒虚实互斥轮转的战斗节奏。"
+    },
+    {
+      "displayIndex": "19-07",
+      "nodeId": "node_v12_c04_m19_07",
+      "title": "葬世殿",
+      "legacyTitle": null,
+      "mapId": "xii_m19_dark_stone_palaces",
+      "mapCode": "XII-19",
+      "nodeType": "main",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_m19_palaces_survey"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [
+        "v12_boss_core_attendant_burial"
+      ],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch6_02_stone_palaces",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": "ev_core_palace_burial",
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m19_07",
+      "oneTimeRewards": {
+        "copper": 4500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_19_07_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "第六殿镇压着历代破灭纪元的余压，积满八层压制后的下一次重击足以崩裂诸天守御。",
+      "explorationFeedback": "记录葬世殿 8 层叠势替代普攻重击的高压威能规律。"
+    },
+    {
+      "displayIndex": "19-08",
+      "nodeId": "node_v12_c04_m19_08",
+      "title": "魂寂殿",
+      "legacyTitle": null,
+      "mapId": "xii_m19_dark_stone_palaces",
+      "mapCode": "XII-19",
+      "nodeType": "main",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_m19_palaces_survey"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [
+        "v12_boss_core_attendant_soul"
+      ],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch6_02_stone_palaces",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": "ev_core_palace_soul",
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m19_08",
+      "oneTimeRewards": {
+        "copper": 4500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_19_08_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "第七殿殿壁回荡着令人道心停滞的寂灭潮汐，周期压迫神魂输出。",
+      "explorationFeedback": "标定魂寂殿 7 秒首触、14 秒周期的神魂输出压制规律。"
+    },
+    {
+      "displayIndex": "19-09",
+      "nodeId": "node_v12_c04_m19_09",
+      "title": "逆命殿",
+      "legacyTitle": null,
+      "mapId": "xii_m19_dark_stone_palaces",
+      "mapCode": "XII-19",
+      "nodeType": "main",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_m19_palaces_survey"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [
+        "v12_boss_core_attendant_reversal"
+      ],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch6_02_stone_palaces",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": "ev_core_palace_reversal",
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m19_09",
+      "oneTimeRewards": {
+        "copper": 4500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_19_09_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "第八殿镌刻着单向逆命星盘，亲随受创跌至 35% 生机临界时会触发一次生命回溯。",
+      "explorationFeedback": "确认逆命殿 35% HP 单次阈值回溯且不清空减益的机制边界。"
+    },
+    {
+      "displayIndex": "19-10",
+      "nodeId": "node_v12_c04_m19_10",
+      "title": "万秽殿",
+      "legacyTitle": null,
+      "mapId": "xii_m19_dark_stone_palaces",
+      "mapCode": "XII-19",
+      "nodeType": "main",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_m19_palaces_survey"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [
+        "v12_boss_core_attendant_defilement"
+      ],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch6_02_stone_palaces",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": "ev_core_palace_defilement",
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m19_10",
+      "oneTimeRewards": {
+        "copper": 4500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_19_10_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "第九殿污浊原初雾气盘桓不去，每十秒向交战者注入一缕真实侵蚀。",
+      "explorationFeedback": "探明万秽殿战斗侵蚀须经由玩家统一抗蚀与侵蚀规则结算的事实。"
+    },
+    {
+      "displayIndex": "19-11",
+      "nodeId": "node_v12_c04_m19_11",
+      "title": "归源殿",
+      "legacyTitle": null,
+      "mapId": "xii_m19_dark_stone_palaces",
+      "mapCode": "XII-19",
+      "nodeType": "main",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_m19_palaces_survey"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [
+        "v12_boss_core_attendant_origin"
+      ],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch6_02_stone_palaces",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": "ev_core_palace_origin",
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m19_11",
+      "oneTimeRewards": {
+        "copper": 4500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "qty": 1
+          },
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_19_11_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "第十殿深处连通高原供能管线，每隔十二秒尝试凝结一次 10% 本源护盾，单场至多两次。",
+      "explorationFeedback": "掌握归源殿本源护盾不覆盖既盾、单场限两次的判定法则并取得 L2 样本。"
+    },
+    {
+      "displayIndex": "19-12",
+      "nodeId": "node_v12_m19_palace_anomaly_array",
+      "title": "十殿异常古阵（核心外围·石殿异常规则矢谱标定）",
+      "legacyTitle": "核心外围 · 石殿异常规则矢谱标定",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "mapCode": "XII-19",
+      "nodeType": "main",
+      "isLegacyPreserved": true,
+      "isKeyLandmark": true,
+      "durationSec": 18,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_m19_palaces_survey",
+        "node_v12_m18_perimeter_seal_telemetry"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": "puz_v12_c04_k05_ten_palaces_dao",
+      "puzzleRewardPolicy": "merged_preserve_legacy_host_reward",
+      "linkedMainQuestId": "q_v12_ch6_02_stone_palaces",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": "ev_core_l1_anomaly_vector",
+      "hiddenCategory": null,
+      "settlementSourceId": "legacy_node_m19_palace_anomaly_array",
+      "oneTimeRewards": {
+        "copper": 0,
+        "items": [],
+        "randomStatBonusPct": 0.01,
+        "plotFlags": [
+          "flag_v12_core_l1_anomaly_calibrated"
+        ],
+        "preservedProductionReward": true
+      },
+      "narrative": "【原生产 L1 矢谱标定节点保留】整合十大石殿道则数据与 K05 十殿道统辨识，剥离石殿对总阵的掩护。",
+      "explorationFeedback": "完成核心外围 L1 闭环并可解开前七殿战术准备！"
+    },
+    {
+      "displayIndex": "19-13",
+      "nodeId": "node_v12_c04_m19_13",
+      "title": "石殿总镇守者（意识干预破阵）",
+      "legacyTitle": null,
+      "mapId": "xii_m19_dark_stone_palaces",
+      "mapCode": "XII-19",
+      "nodeType": "main",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": true,
+      "durationSec": 4,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_m19_palace_anomaly_array"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [
+        "v12_boss_core_palace_emperor"
+      ],
+      "hostedPuzzleId": "puz_v12_c04_k06_consciousness_array",
+      "puzzleRewardPolicy": "merged_with_host_node",
+      "linkedMainQuestId": "q_v12_ch6_02_stone_palaces",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m19_13",
+      "oneTimeRewards": {
+        "copper": 4500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          },
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_19_13_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "镇殿仙帝大殿前方悬立着聚拢十殿意识波纹的干预阵核；必须在直面镇殿仙帝之前破解 K06，方能剥离其 20% 意识增幅并掌握第八至第十殿破绽。",
+      "explorationFeedback": "完成干预阵勘测（可提交 K06 破解 20% 意识增幅，并在备战后迎战始祖亲随镇殿仙帝）。"
+    },
+    {
+      "displayIndex": "19-14",
+      "nodeId": "node_v12_c04_m19_14",
+      "title": "血肉重构实验",
+      "legacyTitle": null,
+      "mapId": "xii_m19_dark_stone_palaces",
+      "mapCode": "XII-19",
+      "nodeType": "side",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 4,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_c04_m19_02"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": "q_v12_c04_side_05",
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m19_14",
+      "oneTimeRewards": {
+        "copper": 4000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_19_14_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "血源殿偏室陈列着用黑金器皿盛放的肉身重构实验样本，记述了血源一系怎样将吞噬生机刻入本能。",
+      "explorationFeedback": "取得血源重构实验手稿，看破血源汲血与有限续航的界限。"
+    },
+    {
+      "displayIndex": "19-15",
+      "nodeId": "node_v12_c04_m19_15",
+      "title": "道则污染记录",
+      "legacyTitle": null,
+      "mapId": "xii_m19_dark_stone_palaces",
+      "mapCode": "XII-19",
+      "nodeType": "side",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 4,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_c04_m19_04"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": "q_v12_c04_side_06",
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m19_15",
+      "oneTimeRewards": {
+        "copper": 4000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_19_15_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "蚀道殿档案龛保存着各殿亲随道统异化前后的对比录，印证高原秩序如何缓慢污染大道。",
+      "explorationFeedback": "整理道则污染档案，为《十殿黑暗道统》集齐前半实证。"
+    },
+    {
+      "displayIndex": "19-16",
+      "nodeId": "node_v12_c04_m19_16",
+      "title": "轮回残存阵图",
+      "legacyTitle": null,
+      "mapId": "xii_m19_dark_stone_palaces",
+      "mapCode": "XII-19",
+      "nodeType": "side",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 4,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_c04_m19_05"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": "q_v12_c04_side_05",
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m19_16",
+      "oneTimeRewards": {
+        "copper": 4000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_19_16_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "轮灭殿暗室壁绘着半幅残缺的重凝法阵，恰恰证明亲随级的轮灭复生缺少古棺源头的持续补给。",
+      "explorationFeedback": "描摹轮回残存阵图，《血肉与轮灭》两殿差异彻底明晰。"
+    },
+    {
+      "displayIndex": "19-17",
+      "nodeId": "node_v12_c04_m19_17",
+      "title": "十殿意识共鸣",
+      "legacyTitle": null,
+      "mapId": "xii_m19_dark_stone_palaces",
+      "mapCode": "XII-19",
+      "nodeType": "side",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 4,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_m19_palaces_survey"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": "q_v12_c04_side_07",
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m19_17",
+      "oneTimeRewards": {
+        "copper": 4000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_19_17_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "十殿正中空留着面向更深处的朝拜方位，虽有十座石殿共鸣，却无一尊真正属于十大始祖本人居坐。",
+      "explorationFeedback": "记录十殿共鸣朝向，完成《空置的始祖之座》全部调查目标。"
+    },
+    {
+      "displayIndex": "19-18",
+      "nodeId": "node_v12_c04_m19_18",
+      "title": "黑暗道统总录",
+      "legacyTitle": null,
+      "mapId": "xii_m19_dark_stone_palaces",
+      "mapCode": "XII-19",
+      "nodeType": "side",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 4,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_c04_m19_17"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": "q_v12_c04_side_06",
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m19_18",
+      "oneTimeRewards": {
+        "copper": 4000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_19_18_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "十殿书库总案将十大亲随各司其职的黑暗道统汇编成册，明确界定亲随与始祖本体之别。",
+      "explorationFeedback": "录成《十殿黑暗道统》总录，可于支线任务领受遗物与奖励。"
+    },
+    {
+      "displayIndex": "19-19",
+      "nodeId": "node_v12_c04_m19_19",
+      "title": "被封存的第十一份记录",
+      "legacyTitle": null,
+      "mapId": "xii_m19_dark_stone_palaces",
+      "mapCode": "XII-19",
+      "nodeType": "hidden",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_m19_palace_anomaly_array"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": null,
+      "researchEvidenceId": "ev_core_palace_11th_record",
+      "hiddenCategory": "原初物质秘闻",
+      "settlementSourceId": "rew_c04_m19_19",
+      "oneTimeRewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_19_19_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "十殿典籍夹缝中滑出第十二、第十一份加密石片——曾有试图跨过十殿界限者被统合进了意识总阵。",
+      "explorationFeedback": "获得第十一份封存密录，补全石殿总阵的隐秘来历。"
+    },
+    {
+      "displayIndex": "19-20",
+      "nodeId": "node_v12_c04_m19_20",
+      "title": "失控的亲随实验",
+      "legacyTitle": null,
+      "mapId": "xii_m19_dark_stone_palaces",
+      "mapCode": "XII-19",
+      "nodeType": "hidden",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_c04_m19_14"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": "战斗机制秘闻",
+      "settlementSourceId": "rew_c04_m19_20",
+      "oneTimeRewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_19_20_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "地窖中封着半具血肉过度膨胀而自毁的试验体——证明强行无上限叠合恢复只会导致自身崩毁。",
+      "explorationFeedback": "解释了为何血源与轮灭等亲随机制在世界观上必须受到严格上限约束。"
+    },
+    {
+      "displayIndex": "19-21",
+      "nodeId": "node_v12_c04_m19_21",
+      "title": "石殿供能源头",
+      "legacyTitle": null,
+      "mapId": "xii_m19_dark_stone_palaces",
+      "mapCode": "XII-19",
+      "nodeType": "hidden",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_c04_m19_11"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": "原初物质秘闻",
+      "settlementSourceId": "rew_c04_m19_21",
+      "oneTimeRewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_19_21_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "掀开归源殿祭坛石砖，一条细如发丝却流淌着极高纯度黑暗物质微光的脉管朝向沉眠之庭蜿蜒而去。",
+      "explorationFeedback": "发现十殿与 XII-20 沉眠古棺之间的直连供能管道。"
+    },
+    {
+      "displayIndex": "19-22",
+      "nodeId": "node_v12_c04_m19_22",
+      "title": "始祖留下的空座",
+      "legacyTitle": null,
+      "mapId": "xii_m19_dark_stone_palaces",
+      "mapCode": "XII-19",
+      "nodeType": "hidden",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_c04_m19_13"
+      ],
+      "requiredFlags": [
+        "flag_v12_ch6_palace_guard_cleared"
+      ],
+      "requiredBosses": [
+        "v12_boss_core_palace_emperor"
+      ],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": "历史见证",
+      "settlementSourceId": "rew_c04_m19_22",
+      "oneTimeRewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_19_22_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "击败镇殿仙帝后走入石殿最深处的崇高空座——十大始祖的席位空空如也，真正沉眠的本体还在十祖寂灭殿等待终局。",
+      "explorationFeedback": "坐实十殿亲随与十大始祖本体的彻底隔离，十祖终战仍在更深处。"
+    },
+    {
+      "displayIndex": "19-23",
+      "nodeId": "node_v12_c04_m19_23",
+      "title": "黑暗道统残片",
+      "legacyTitle": null,
+      "mapId": "xii_m19_dark_stone_palaces",
+      "mapCode": "XII-19",
+      "nodeType": "repeat",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 45,
+      "cooldownSec": 240,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_m19_palaces_survey"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m19_23",
+      "oneTimeRewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_19_23_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "repeatRewards": {
+        "copper": 650000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "count": 2
+          }
+        ],
+        "l2Qty": 0,
+        "daoTrace": 0,
+        "cooldownRule": "completedAt + cooldownSec * 1000"
+      },
+      "narrative": "十殿外阶散落着各殿道则碰撞凝成的黑色碎晶，可周期采集。",
+      "explorationFeedback": "回收黑暗道统残片完毕，冷却 240 秒。"
+    },
+    {
+      "displayIndex": "19-24",
+      "nodeId": "node_v12_c04_m19_24",
+      "title": "石殿本源残余",
+      "legacyTitle": null,
+      "mapId": "xii_m19_dark_stone_palaces",
+      "mapCode": "XII-19",
+      "nodeType": "repeat",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 50,
+      "cooldownSec": 300,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_m19_palace_anomaly_array"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m19_24",
+      "oneTimeRewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_19_24_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "repeatRewards": {
+        "copper": 750000,
+        "items": [
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "count": 2
+          }
+        ],
+        "l2Qty": 0,
+        "daoTrace": 0,
+        "cooldownRule": "completedAt + cooldownSec * 1000"
+      },
+      "narrative": "异常古阵剥落后渗出的沉积黑金微粒，定期凝结于总坛沟槽。",
+      "explorationFeedback": "石殿本源残余采集完成，进入 300 秒冷却。"
+    },
+    {
+      "displayIndex": "20-01",
+      "nodeId": "node_v12_c04_m20_01",
+      "title": "沉眠之庭入口",
+      "legacyTitle": null,
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "mapCode": "XII-20",
+      "nodeType": "main",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch6_03_slumber_court",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m20_01",
+      "oneTimeRewards": {
+        "copper": 4500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_20_01_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "沉眠之庭内灰雾浓得化不开，十具隐约庞大的黑石古棺分列十方，似死实活地吞吐微光。",
+      "explorationFeedback": "完成沉眠之庭外围地形勘测，并取得一枚净世莲心露储备。"
+    },
+    {
+      "displayIndex": "20-02",
+      "nodeId": "node_v12_c04_m20_02",
+      "title": "万古沉眠古棺",
+      "legacyTitle": null,
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "mapCode": "XII-20",
+      "nodeType": "main",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_c04_m20_01"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch6_03_slumber_court",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": "ev_core_coffin_shell",
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m20_02",
+      "oneTimeRewards": {
+        "copper": 4500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_20_02_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "走近黑石古棺外廓，棺壁并非单纯石质，而是饱吸了高纯度原初物质的活性载体。",
+      "explorationFeedback": "采集到表层沉眠样本（含 1 份珍贵 L2 样本），确认古棺外廓特征。"
+    },
+    {
+      "displayIndex": "20-03",
+      "nodeId": "node_v12_c04_m20_03",
+      "title": "血肉重凝痕迹",
+      "legacyTitle": null,
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "mapCode": "XII-20",
+      "nodeType": "main",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_c04_m20_02"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch6_03_slumber_court",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": "ev_core_coffin_flesh",
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m20_03",
+      "oneTimeRewards": {
+        "copper": 4500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_20_03_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "棺周地面的残灰中反复出现肉身微丝重聚的瞬息影像，这是始祖复活第一层的最直观证据。",
+      "explorationFeedback": "确认肉身重构仅是复活表象并取得 1 份 L2 样本，尚需查明能量回路。"
+    },
+    {
+      "displayIndex": "20-04",
+      "nodeId": "node_v12_m20_revival_circuit_study",
+      "title": "古棺供能回路（破译始祖沉眠原初滋养回路）",
+      "legacyTitle": "破译始祖沉眠原初滋养回路",
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "mapCode": "XII-20",
+      "nodeType": "main",
+      "isLegacyPreserved": true,
+      "isKeyLandmark": false,
+      "durationSec": 2,
+      "cooldownSec": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [
+        "node_v12_c04_m20_03"
+      ],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch6_03_slumber_court",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": "ev_core_coffin_circuit",
+      "hiddenCategory": null,
+      "settlementSourceId": "legacy_node_m20_revival_circuit_study",
+      "oneTimeRewards": {
+        "copper": 1500000,
+        "items": [],
+        "randomStatBonusPct": 0.01,
+        "plotFlags": [
+          "flag_v12_revival_mechanism_cracked"
+        ],
+        "preservedProductionReward": true
+      },
+      "narrative": "【原生产复活回路节点保留】破译十座古棺底部原初物质「死亡—回流—重聚」输液脉管体系。",
+      "explorationFeedback": "复活回路主线节点完成（+15% revival 权威研究），通往深剖重聚节点已敞开。"
+    },
+    {
+      "displayIndex": "20-05",
+      "nodeId": "node_v12_m20_coffin_reunion_dissection",
+      "title": "古棺复生解构（十棺原初输液脉管与骨灰重聚剖解）",
+      "legacyTitle": "始祖沉眠庭 · 十棺原初输液脉管与骨灰重聚剖解",
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "mapCode": "XII-20",
+      "nodeType": "main",
+      "isLegacyPreserved": true,
+      "isKeyLandmark": true,
+      "durationSec": 25,
+      "cooldownSec": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_m20_revival_circuit_study"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": "puz_v12_c04_k07_coffin_deconstruct",
+      "puzzleRewardPolicy": "merged_preserve_legacy_host_reward",
+      "linkedMainQuestId": "q_v12_ch6_03_slumber_court",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": "ev_core_coffin_dissection",
+      "hiddenCategory": null,
+      "settlementSourceId": "legacy_node_m20_coffin_reunion_dissection",
+      "oneTimeRewards": {
+        "copper": 0,
+        "items": [],
+        "randomStatBonusPct": 0.01,
+        "plotFlags": [
+          "flag_v12_m20_coffin_dissected"
+        ],
+        "preservedProductionReward": true
+      },
+      "narrative": "【原生产古棺深剖节点保留】顶住高压侵蚀，逐层解剖「残骸—输液脉管—意识锚点—高原主动修复」四层机制。",
+      "explorationFeedback": "主线级古棺复生四层解构完成（+15% revival），K07 同步验证。"
+    },
+    {
+      "displayIndex": "20-06",
+      "nodeId": "node_v12_c04_m20_06",
+      "title": "复生锚点总录",
+      "legacyTitle": null,
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "mapCode": "XII-20",
+      "nodeType": "main",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": true,
+      "durationSec": 4,
+      "cooldownSec": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_m20_coffin_reunion_dissection"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch6_03_slumber_court",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": "ev_core_coffin_anchor",
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m20_06",
+      "oneTimeRewards": {
+        "copper": 4500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_20_06_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "归纳四层古棺证据后的最终总录表明：只要高原意识与终极祭坛仍在，始祖即可凭古棺与锚点无限复活。",
+      "explorationFeedback": "封存复生锚点总录（含 1 份 L2 样本），严守不在本阶段提前斩破真源的边界。"
+    },
+    {
+      "displayIndex": "20-07",
+      "nodeId": "node_v12_c04_m20_07",
+      "title": "残缺的重凝古棺",
+      "legacyTitle": null,
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "mapCode": "XII-20",
+      "nodeType": "side",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 4,
+      "cooldownSec": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_c04_m20_02"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": "q_v12_c04_side_08",
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m20_07",
+      "oneTimeRewards": {
+        "copper": 4000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_20_07_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "庭院边角停放着一口早已失去锚点回响的黑石空棺，虽偶尔凝聚出骨骼轮廓，却始终无法睁眼苏醒。",
+      "explorationFeedback": "证实脱离意识锚定后肉身无法完成真正复活。"
+    },
+    {
+      "displayIndex": "20-08",
+      "nodeId": "node_v12_c04_m20_08",
+      "title": "原初物质残留",
+      "legacyTitle": null,
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "mapCode": "XII-20",
+      "nodeType": "side",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 4,
+      "cooldownSec": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_m20_revival_circuit_study"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": "q_v12_c04_side_09",
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m20_08",
+      "oneTimeRewards": {
+        "copper": 4000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_20_08_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "回流回路支管旁凝结着周期性波动的原初物质残留，其脉冲节律与高原深渊同步。",
+      "explorationFeedback": "测定供能脉冲节律，为 K08 原初供能回路推演备好前证。"
+    },
+    {
+      "displayIndex": "20-09",
+      "nodeId": "node_v12_c04_m20_09",
+      "title": "意识回归实验",
+      "legacyTitle": null,
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "mapCode": "XII-20",
+      "nodeType": "side",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 4,
+      "cooldownSec": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_m20_coffin_reunion_dissection"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": "q_v12_c04_side_08",
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m20_09",
+      "oneTimeRewards": {
+        "copper": 4000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_20_09_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "观测记录中详细记述了微弱始祖残留念头如何顺着古棺铁钉锚点重新灌入重组肉身。",
+      "explorationFeedback": "拔取半截失效的沉眠古棺残钉并归档实验记录。"
+    },
+    {
+      "displayIndex": "20-10",
+      "nodeId": "node_v12_c04_m20_10",
+      "title": "古棺供能干扰",
+      "legacyTitle": null,
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "mapCode": "XII-20",
+      "nodeType": "side",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 4,
+      "cooldownSec": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_c04_m20_08"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": "puz_v12_c04_k08_primordial_circuit",
+      "puzzleRewardPolicy": "merged_with_host_node",
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": "q_v12_c04_side_09",
+      "researchEvidenceId": "ev_core_coffin_interrupt",
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m20_10",
+      "oneTimeRewards": {
+        "copper": 4000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_20_10_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "顺着原初脉冲节点进行短暂局部断供实验，观察到冗余网状管线在数息间即自动绕行修复。",
+      "explorationFeedback": "完成 K08 局部干扰验证并获得 1 份 L2 样本，明确冗余根源只在 XII-24 终极祭坛。"
+    },
+    {
+      "displayIndex": "20-11",
+      "nodeId": "node_v12_c04_m20_11",
+      "title": "无法重凝的古棺",
+      "legacyTitle": null,
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "mapCode": "XII-20",
+      "nodeType": "hidden",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_c04_m20_07"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": "原初物质秘闻",
+      "settlementSourceId": "rew_c04_m20_11",
+      "oneTimeRewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_20_11_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "这口古棺的主人似乎早在被高原抹杀时便彻底崩毁真灵，连原初物质也无法替他重聚哪怕一丝念头。",
+      "explorationFeedback": "暗合“真灵全寂则棺不能起”的深层隐秘，取得净世莲心露。"
+    },
+    {
+      "displayIndex": "20-12",
+      "nodeId": "node_v12_c04_m20_12",
+      "title": "被高原舍弃的残躯",
+      "legacyTitle": null,
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "mapCode": "XII-20",
+      "nodeType": "hidden",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_c04_m20_03"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": "先贤遗痕",
+      "settlementSourceId": "rew_c04_m20_12",
+      "oneTimeRewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_20_12_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "古棺阴影外散落着未被收入棺阵的战败古皇残躯，高原意识甚至懒得将这等败者再编入队列。",
+      "explorationFeedback": "揭示高原分配原初滋养资源的冷酷筛选标准。"
+    },
+    {
+      "displayIndex": "20-13",
+      "nodeId": "node_v12_c04_m20_13",
+      "title": "古棺深处的意识",
+      "legacyTitle": null,
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "mapCode": "XII-20",
+      "nodeType": "hidden",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_c04_m20_09"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": "原初物质秘闻",
+      "settlementSourceId": "rew_c04_m20_13",
+      "oneTimeRewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "qty": 1
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_20_13_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "在意识回归观测的最微末频段，似乎响起了一声绝非十大始祖自身的低沉统御之音……",
+      "explorationFeedback": "捕捉到深渊本体意识在古棺最底层的遥远共震并取得 1 份 L2 样本。"
+    },
+    {
+      "displayIndex": "20-14",
+      "nodeId": "node_v12_c04_m20_14",
+      "title": "重凝物质回收",
+      "legacyTitle": null,
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "mapCode": "XII-20",
+      "nodeType": "repeat",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 45,
+      "cooldownSec": 240,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_c04_m20_03"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m20_14",
+      "oneTimeRewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_20_14_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "repeatRewards": {
+        "copper": 700000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "count": 3
+          }
+        ],
+        "l2Qty": 0,
+        "daoTrace": 0,
+        "cooldownRule": "completedAt + cooldownSec * 1000"
+      },
+      "narrative": "血肉重凝点外缘随节律逸散出大量可用于研析的 L1 污染碎片。",
+      "explorationFeedback": "回收完毕，240 秒后再行收集。"
+    },
+    {
+      "displayIndex": "20-15",
+      "nodeId": "node_v12_c04_m20_15",
+      "title": "古棺黑金残余",
+      "legacyTitle": null,
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "mapCode": "XII-20",
+      "nodeType": "repeat",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 50,
+      "cooldownSec": 300,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_m20_revival_circuit_study"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m20_15",
+      "oneTimeRewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_20_15_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "repeatRewards": {
+        "copper": 800000,
+        "items": [
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "count": 2
+          }
+        ],
+        "l2Qty": 0,
+        "daoTrace": 0,
+        "cooldownRule": "completedAt + cooldownSec * 1000"
+      },
+      "narrative": "古棺阵台沉降下的加固黑金屑粒随时间重新聚块。",
+      "explorationFeedback": "采收古棺黑金残余完成，进入 300 秒冷却。"
+    },
+    {
+      "displayIndex": "20-16",
+      "nodeId": "node_v12_c04_m20_16",
+      "title": "复生回路采样",
+      "legacyTitle": null,
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "mapCode": "XII-20",
+      "nodeType": "repeat",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 55,
+      "cooldownSec": 300,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_m20_coffin_reunion_dissection"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m20_16",
+      "oneTimeRewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_20_16_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "repeatRewards": {
+        "copper": 850000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "count": 3
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "count": 1
+          }
+        ],
+        "l2Qty": 0,
+        "daoTrace": 0,
+        "cooldownRule": "completedAt + cooldownSec * 1000"
+      },
+      "narrative": "顺着脉管安全溢口取回少许 L1 样本及静神清源辅助药材（严格禁止产出 L2）。",
+      "explorationFeedback": "复生回路采样完成，严格遵守零 L2 重复产出约束。"
+    },
+    {
+      "displayIndex": "21-01",
+      "nodeId": "node_v12_c04_m21_01",
+      "title": "意识深渊入口",
+      "legacyTitle": null,
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "mapCode": "XII-21",
+      "nodeType": "main",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch6_04_consciousness_abyss",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m21_01",
+      "oneTimeRewards": {
+        "copper": 4500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_21_01_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "跨入高原最深处的无光断崖，脚下不再有实质山石，唯有无数混杂记忆与秩序低语的意识深渊在翻涌。",
+      "explorationFeedback": "稳定心境踏入意识深渊，储备净世莲心露 1 份以防深渊侵蚀。"
+    },
+    {
+      "displayIndex": "21-02",
+      "nodeId": "node_v12_c04_m21_02",
+      "title": "高原意识残响",
+      "legacyTitle": null,
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "mapCode": "XII-21",
+      "nodeType": "main",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_c04_m21_01"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch6_04_consciousness_abyss",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": "ev_core_consciousness_echo",
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m21_02",
+      "oneTimeRewards": {
+        "copper": 4500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_21_02_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "无数被吞噬的纪元念头混融为一体，使这片诡异高原呈现出了统筹全盘的“有灵”特质。",
+      "explorationFeedback": "确认高原并非单纯死物，而是聚合历代大祭与原初规则而成的意志整体。"
+    },
+    {
+      "displayIndex": "21-03",
+      "nodeId": "node_v12_m21_consciousness_spectrum",
+      "title": "意识波谱观测（测绘高原朦胧意识波谱）",
+      "legacyTitle": "测绘高原朦胧意识波谱",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "mapCode": "XII-21",
+      "nodeType": "main",
+      "isLegacyPreserved": true,
+      "isKeyLandmark": false,
+      "durationSec": 2,
+      "cooldownSec": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [
+        "node_v12_c04_m21_02"
+      ],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch6_04_consciousness_abyss",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "legacy_node_m21_consciousness_spectrum",
+      "oneTimeRewards": {
+        "copper": 1500000,
+        "items": [],
+        "randomStatBonusPct": 0.01,
+        "plotFlags": [
+          "flag_v12_plateau_consciousness_studied",
+          "flag_v12_altar_nodes_located"
+        ],
+        "preservedProductionReward": true
+      },
+      "narrative": "【原生产意识波谱节点保留】建立高原聚合意识 20 秒三态周期（凝聚/压制/失稳）基础波谱档案。",
+      "explorationFeedback": "意识波谱测绘完成（+15% consciousness 研究），解锁共振探测与 K09 推演线索。"
+    },
+    {
+      "displayIndex": "21-04",
+      "nodeId": "node_v12_c04_m21_04",
+      "title": "原初物质共振",
+      "legacyTitle": null,
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "mapCode": "XII-21",
+      "nodeType": "main",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": true,
+      "durationSec": 4,
+      "cooldownSec": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_m21_consciousness_spectrum"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": "puz_v12_c04_k09_consciousness_spectrum",
+      "puzzleRewardPolicy": "merged_with_host_node",
+      "linkedMainQuestId": "q_v12_ch6_04_consciousness_abyss",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": "ev_core_consciousness_resonance",
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m21_04",
+      "oneTimeRewards": {
+        "copper": 4500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_21_04_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "在意识波谱与原初雾海交错的共振面上，20 秒三态循环的盲区显露于前——通过 K09 即可掌握应对局部意识投影之法。",
+      "explorationFeedback": "完成 K09 高原意识波谱阵推演与 L2 样本回收，可在迎战深渊投影前激活战前削弱！"
+    },
+    {
+      "displayIndex": "21-05",
+      "nodeId": "node_v12_m21_deep_vein_cross_verify",
+      "title": "深层意识交叉验证（核心深层·回流与沉渊双极互证）",
+      "legacyTitle": "核心深层 · 回流与沉渊双极互证",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "mapCode": "XII-21",
+      "nodeType": "main",
+      "isLegacyPreserved": true,
+      "isKeyLandmark": true,
+      "durationSec": 20,
+      "cooldownSec": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_m20_revival_circuit_study",
+        "node_v12_m21_consciousness_spectrum"
+      ],
+      "requiredFlags": [
+        "flag_v12_core_l1_anomaly_calibrated"
+      ],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch6_04_consciousness_abyss",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": "ev_core_l2_deep_cross_verify",
+      "hiddenCategory": null,
+      "settlementSourceId": "legacy_node_m21_deep_vein_cross_verify",
+      "oneTimeRewards": {
+        "copper": 0,
+        "items": [],
+        "randomStatBonusPct": 0.01,
+        "plotFlags": [
+          "flag_v12_core_l2_cross_verified"
+        ],
+        "preservedProductionReward": true
+      },
+      "narrative": "【原生产核心 L2 互证节点保留】将核心外围 L1 标定、沉眠古棺复活回路与高原意识波谱三方对表，锁定断脉所在。",
+      "explorationFeedback": "核心深层 L2 双极互证完成！满足 P7 核心断脉研究结构前提之一。"
+    },
+    {
+      "displayIndex": "21-06",
+      "nodeId": "node_v12_c04_m21_06",
+      "title": "局部意识投影",
+      "legacyTitle": null,
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "mapCode": "XII-21",
+      "nodeType": "main",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": true,
+      "durationSec": 4,
+      "cooldownSec": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_m21_deep_vein_cross_verify"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [
+        "v12_boss_core_consciousness_echo"
+      ],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch6_04_consciousness_abyss",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": "ev_core_consciousness_projection",
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m21_06",
+      "oneTimeRewards": {
+        "copper": 4500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "qty": 1
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_21_06_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "深渊边缘凝出了一道高原意识的局部投影（挑战属于章节重要交锋，但严守不新增 XII-22/P7 硬锁与绝不提前破坏终极本体边界）。",
+      "explorationFeedback": "记下投影 8/6/6 秒三态互换特征并取得 1 份 L2 样本，直指终极祭坛之门。"
+    },
+    {
+      "displayIndex": "21-07",
+      "nodeId": "node_v12_m21_severed_vein_topology",
+      "title": "通往终极祭坛的路径（核心断脉区域·断脉坐标与封锁枢纽测绘）",
+      "legacyTitle": "核心断脉区域 · 断脉坐标与封锁枢纽测绘",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "mapCode": "XII-21",
+      "nodeType": "main",
+      "isLegacyPreserved": true,
+      "isKeyLandmark": true,
+      "durationSec": 25,
+      "cooldownSec": 0,
+      "requiredAuthority": "P7",
+      "requiredNodes": [
+        "node_v12_m21_deep_vein_cross_verify"
+      ],
+      "requiredFlags": [
+        "flag_v12_core_l2_cross_verified"
+      ],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": "q_v12_ch6_04_consciousness_abyss",
+      "linkedSideQuestId": null,
+      "researchEvidenceId": "ev_core_l3_severed_vein_map",
+      "hiddenCategory": null,
+      "settlementSourceId": "legacy_node_m21_severed_vein_topology",
+      "oneTimeRewards": {
+        "copper": 0,
+        "items": [],
+        "randomStatBonusPct": 0.01,
+        "plotFlags": [
+          "flag_v12_core_l3_severed_vein_mapped"
+        ],
+        "preservedProductionReward": true
+      },
+      "narrative": "【原生产 P7 断脉测绘节点保留】在 P7 权能下定位通往终极祭坛外围的核心断脉与封锁枢纽，绝不提前触发终局破源。",
+      "explorationFeedback": "断脉枢纽拓扑图录完成，CONTENT-04 核心五图圆满收束，可继续推进 CONTENT-05 终局。"
+    },
+    {
+      "displayIndex": "21-08",
+      "nodeId": "node_v12_c04_m21_08",
+      "title": "万古纪元残梦",
+      "legacyTitle": null,
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "mapCode": "XII-21",
+      "nodeType": "side",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 4,
+      "cooldownSec": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_c04_m21_01"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": "q_v12_c04_side_10",
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m21_08",
+      "oneTimeRewards": {
+        "copper": 4000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_21_08_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "深渊表面飘荡着历代逝去文明化作的碎片梦境，记录着他们被同化前最后一次回望星海的瞬间。",
+      "explorationFeedback": "收束了一段纪元残梦结晶，完成支线《万古残梦》。"
+    },
+    {
+      "displayIndex": "21-09",
+      "nodeId": "node_v12_c04_m21_09",
+      "title": "高原意识低语",
+      "legacyTitle": null,
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "mapCode": "XII-21",
+      "nodeType": "side",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 4,
+      "cooldownSec": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_m21_consciousness_spectrum"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": "q_v12_c04_side_11",
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m21_09",
+      "oneTimeRewards": {
+        "copper": 4000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_21_09_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "低语并非言语，而是以秩序共振直接叩击元神，诱使外来仙帝放下戒备融入大祭。",
+      "explorationFeedback": "抵御住了低语同化并拓印出深渊波谱残页，完成支线《高原低语》。"
+    },
+    {
+      "displayIndex": "21-10",
+      "nodeId": "node_v12_c04_m21_10",
+      "title": "原初波谱干扰",
+      "legacyTitle": null,
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "mapCode": "XII-21",
+      "nodeType": "side",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 4,
+      "cooldownSec": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_c04_m21_04"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": "q_v12_c04_side_12",
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m21_10",
+      "oneTimeRewards": {
+        "copper": 4000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_21_10_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "借用静心定神法则拨动共振点，短暂撕开了一条原初物质与意识波谱之间的失稳间隙。",
+      "explorationFeedback": "取得失稳增益的实证规律，为 K10 交叉验证铺平道路。"
+    },
+    {
+      "displayIndex": "21-11",
+      "nodeId": "node_v12_c04_m21_11",
+      "title": "意识与物质边界",
+      "legacyTitle": null,
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "mapCode": "XII-21",
+      "nodeType": "side",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 4,
+      "cooldownSec": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_c04_m21_10"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": "puz_v12_c04_k10_cross_verify",
+      "puzzleRewardPolicy": "merged_with_host_node",
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": "q_v12_c04_side_12",
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m21_11",
+      "oneTimeRewards": {
+        "copper": 4000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_21_11_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "交叉对证原初物质、古棺复活与意识深渊波谱三界交汇点，彻底确立“高原有灵”全卷核心闭环。",
+      "explorationFeedback": "完成 K10 交叉验证（可提升深渊投影失稳期承伤易伤倍率至 +30%）并取得 1 份 L2 样本！"
+    },
+    {
+      "displayIndex": "21-12",
+      "nodeId": "node_v12_c04_m21_12",
+      "title": "无法解释的波谱",
+      "legacyTitle": null,
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "mapCode": "XII-21",
+      "nodeType": "hidden",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_c04_m21_09"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": "原初物质秘闻",
+      "settlementSourceId": "rew_c04_m21_12",
+      "oneTimeRewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_21_12_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "在所有已知波谱外层，偶尔闪过一丝高于祭道认知之外的陌生余波，旋即沉入 XII-24 最深处。",
+      "explorationFeedback": "为终极祭坛留下一缕未解伏笔，严格不剧透亦不越权激活终局。"
+    },
+    {
+      "displayIndex": "21-13",
+      "nodeId": "node_v12_c04_m21_13",
+      "title": "黑暗大祭残忆",
+      "legacyTitle": null,
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "mapCode": "XII-21",
+      "nodeType": "hidden",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_c04_m21_08"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": "历史见证",
+      "settlementSourceId": "rew_c04_m21_13",
+      "oneTimeRewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_21_13_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "残梦最底端回放着某一纪元初起大祭之夜的天穹崩碎惨景。",
+      "explorationFeedback": "记录大祭初临时的真相见证，感念先贤举刃之艰难。"
+    },
+    {
+      "displayIndex": "21-14",
+      "nodeId": "node_v12_c04_m21_14",
+      "title": "意识深处的空白",
+      "legacyTitle": null,
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "mapCode": "XII-21",
+      "nodeType": "hidden",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_c04_m21_11"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": "先贤遗痕",
+      "settlementSourceId": "rew_c04_m21_14",
+      "oneTimeRewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_21_14_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "即便在庞大如渊的高原意识核心外围，依然存有一道被硬生生斩断过的空白裂口——像是一剑万古留下的永劫伤痕。",
+      "explorationFeedback": "见证先贤曾真正创伤过高原意识的铁证，重燃终局希望。"
+    },
+    {
+      "displayIndex": "21-15",
+      "nodeId": "node_v12_c04_m21_15",
+      "title": "被抹去的原初记录",
+      "legacyTitle": null,
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "mapCode": "XII-21",
+      "nodeType": "hidden",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 3,
+      "cooldownSec": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_m21_deep_vein_cross_verify"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": "原初物质秘闻",
+      "settlementSourceId": "rew_c04_m21_15",
+      "oneTimeRewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "qty": 1
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_21_15_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "从双重交叉坐标的反面抽出一枚刻意遭秩序抹除的原始试验录，附带封存完好的高纯度样本。",
+      "explorationFeedback": "取得核心五图最后一份隐藏一次性 L2 样本与珍贵药露！"
+    },
+    {
+      "displayIndex": "21-16",
+      "nodeId": "node_v12_c04_m21_16",
+      "title": "意识残响观测",
+      "legacyTitle": null,
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "mapCode": "XII-21",
+      "nodeType": "repeat",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 45,
+      "cooldownSec": 240,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_m21_consciousness_spectrum"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m21_16",
+      "oneTimeRewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_21_16_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "repeatRewards": {
+        "copper": 750000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "count": 3
+          }
+        ],
+        "l2Qty": 0,
+        "daoTrace": 0,
+        "cooldownRule": "completedAt + cooldownSec * 1000"
+      },
+      "narrative": "记录深渊边缘散逸的意识晶化碎屑。",
+      "explorationFeedback": "观测回收完成，240 秒冷却计时开启。"
+    },
+    {
+      "displayIndex": "21-17",
+      "nodeId": "node_v12_c04_m21_17",
+      "title": "原初共振采样",
+      "legacyTitle": null,
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "mapCode": "XII-21",
+      "nodeType": "repeat",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 50,
+      "cooldownSec": 300,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_c04_m21_04"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m21_17",
+      "oneTimeRewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_21_17_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "repeatRewards": {
+        "copper": 850000,
+        "items": [
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "count": 2
+          }
+        ],
+        "l2Qty": 0,
+        "daoTrace": 0,
+        "cooldownRule": "completedAt + cooldownSec * 1000"
+      },
+      "narrative": "在波谱共振面稳态段采收淬化成形的深渊黑金。",
+      "explorationFeedback": "共振采样完成，冷却 300 秒。"
+    },
+    {
+      "displayIndex": "21-18",
+      "nodeId": "node_v12_c04_m21_18",
+      "title": "深渊物质回收",
+      "legacyTitle": null,
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "mapCode": "XII-21",
+      "nodeType": "repeat",
+      "isLegacyPreserved": false,
+      "isKeyLandmark": false,
+      "durationSec": 55,
+      "cooldownSec": 300,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_m21_deep_vein_cross_verify"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "flowRecommendedNodes": [],
+      "associatedBossIds": [],
+      "hostedPuzzleId": null,
+      "puzzleRewardPolicy": null,
+      "linkedMainQuestId": null,
+      "linkedSideQuestId": null,
+      "researchEvidenceId": null,
+      "hiddenCategory": null,
+      "settlementSourceId": "rew_c04_m21_18",
+      "oneTimeRewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_21_18_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "repeatRewards": {
+        "copper": 950000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "count": 3
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "count": 1
+          }
+        ],
+        "l2Qty": 0,
+        "daoTrace": 0,
+        "cooldownRule": "completedAt + cooldownSec * 1000"
+      },
+      "narrative": "沿着双极互证标注的安全回流涡旋打捞净世莲心露及 L1 样本。",
+      "explorationFeedback": "深渊物质回收完毕，300 秒后再启用（重复产出严禁包含 L2）。"
+    }
+  ]
+}

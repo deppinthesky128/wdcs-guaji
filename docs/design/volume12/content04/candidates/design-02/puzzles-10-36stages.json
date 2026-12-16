@@ -1,0 +1,641 @@
+{
+  "stage": "Stage XII-CONTENT-04-DESIGN-02",
+  "totalPuzzles": 10,
+  "totalStages": 36,
+  "puzzles": [
+    {
+      "puzzleId": "puz_v12_c04_k01_triple_order",
+      "title": "K01 三重秩序验证",
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "category": "main",
+      "hostNodeId": "node_v12_c04_m17_03",
+      "rewardMode": "merged_with_host_node",
+      "requiredNodeId": "node_v12_c04_m17_02",
+      "completionFlag": "flag_v12_c04_puz_k01_cleared",
+      "stagesCount": 3,
+      "stages": [
+        {
+          "stageId": "K01-1",
+          "question": "万古秩序碑揭示门庭镇守者的残余力量究竟受何物牵引？",
+          "options": [
+            "各自宗门秘术",
+            "无形的高原秩序意志",
+            "古地府残印",
+            "十凶血脉余威"
+          ],
+          "correctIndex": 1,
+          "evidenceHint": "线索来自 17-02 万古秩序碑",
+          "correctFeedback": "准确识别：残余力量仍受高原秩序牵引。",
+          "wrongFeedback": "请回顾 17-02 万古秩序碑的记录。"
+        },
+        {
+          "stageId": "K01-2",
+          "question": "核心门庭内的黑暗律令古阵在能量流向上呈现何种特征？",
+          "options": [
+            "单向自内向外供能并维持外围封锁",
+            "完全静止无流动",
+            "随机向虚空溢散",
+            "只吸收玩家灵力"
+          ],
+          "correctIndex": 0,
+          "evidenceHint": "线索来自 17-01 与 17-02",
+          "correctFeedback": "准确判断：古阵由核心向门庭单向供能。",
+          "wrongFeedback": "注意古阵纹路的流向起点在高原深处。"
+        },
+        {
+          "stageId": "K01-3",
+          "question": "完成三重秩序验证后，对核心门庭的首要判断是？",
+          "options": [
+            "此地由纯粹野生凶兽统治",
+            "存在独立于个体生灵之外的统一秩序",
+            "门庭已彻底废弃",
+            "可在此直接终结十大始祖"
+          ],
+          "correctIndex": 1,
+          "evidenceHint": "线索来自前两阶段验证",
+          "correctFeedback": "验证通过：核心门庭存在统一秩序，可继续推进。",
+          "wrongFeedback": "尚未构成独立统治结论，请结合前两步。"
+        }
+      ]
+    },
+    {
+      "puzzleId": "puz_v12_c04_k02_nameless_memory",
+      "title": "K02 失名者的记忆",
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "category": "side",
+      "hostNodeId": "node_v12_c04_m17_07",
+      "rewardMode": "merged_with_host_node",
+      "requiredNodeId": "node_v12_c04_m17_06",
+      "completionFlag": "flag_v12_c04_puz_k02_cleared",
+      "stagesCount": 3,
+      "stages": [
+        {
+          "stageId": "K02-1",
+          "question": "无名镇守者失去自我意识前，最先被抹除的是什么？",
+          "options": [
+            "肉身境界",
+            "姓名与归属印记",
+            "手中兵器",
+            "寿元记录"
+          ],
+          "correctIndex": 1,
+          "evidenceHint": "线索来自 17-06 无名镇守者",
+          "correctFeedback": "正确：姓名与归属印记最先被秩序抹平。",
+          "wrongFeedback": "请检查 17-06 镇守者残躯上的空缺位置。"
+        },
+        {
+          "stageId": "K02-2",
+          "question": "破碎的帝者铭牌背面刻着哪一纪元的编号残痕？",
+          "options": [
+            "乱古末期巡守序列",
+            "荒古初年农桑历",
+            "凡尘武道纪",
+            "未来空白纪"
+          ],
+          "correctIndex": 0,
+          "evidenceHint": "线索来自 17-06 与 17-07",
+          "correctFeedback": "正确：属于乱古末期的巡守序列。",
+          "wrongFeedback": "铭牌纹路带有乱古末期特征。"
+        },
+        {
+          "stageId": "K02-3",
+          "question": "失名者残存的微弱意识在消散前传递了什么警示？",
+          "options": [
+            "不要靠近十祖殿",
+            "不要相信高原的沉默，它在记录一切",
+            "立刻返回下界",
+            "黑金可无限吞噬"
+          ],
+          "correctIndex": 1,
+          "evidenceHint": "线索来自前两步拼接的铭牌残响",
+          "correctFeedback": "完成拼合：高原的沉默本身就在记录与同化。",
+          "wrongFeedback": "再仔细辨认铭牌中残留的最后一段音节。"
+        }
+      ]
+    },
+    {
+      "puzzleId": "puz_v12_c04_k03_bastion_array",
+      "title": "K03 万帝镇守阵",
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "category": "main",
+      "hostNodeId": "node_v12_c04_m18_04",
+      "rewardMode": "independent_rew_c04_puz_k03",
+      "requiredNodeId": "node_v12_m18_perimeter_seal_telemetry",
+      "completionFlag": "flag_v12_c04_puz_k03_cleared",
+      "stagesCount": 4,
+      "stages": [
+        {
+          "stageId": "K03-1",
+          "question": "万帝镇守使开启【御阵】时，其核心作用是什么？",
+          "options": [
+            "提供额外减伤庇护",
+            "无限恢复全部生命",
+            "秒杀闯入者",
+            "强制离开地图"
+          ],
+          "correctIndex": 0,
+          "evidenceHint": "线索来自 18-03 外城封锁古阵",
+          "correctFeedback": "正确：御阵核心提供额外减伤。",
+          "wrongFeedback": "御阵偏重护持与减伤，而非秒杀。"
+        },
+        {
+          "stageId": "K03-2",
+          "question": "周期性触发强化镇守使攻势的是哪一重阵法？",
+          "options": [
+            "御阵",
+            "战阵",
+            "源阵",
+            "幻阵"
+          ],
+          "correctIndex": 1,
+          "evidenceHint": "线索来自 18-02 黑暗帝军巡守线",
+          "correctFeedback": "正确：战阵负责周期攻击强化。",
+          "wrongFeedback": "注意区分主攻伐与主护盾的阵名。"
+        },
+        {
+          "stageId": "K03-3",
+          "question": "【源阵】在战斗中能为万帝镇守使提供什么支援？",
+          "options": [
+            "周期恢复有限次数的护盾",
+            "永久无敌",
+            "召唤十祖本体",
+            "清空玩家背包"
+          ],
+          "correctIndex": 0,
+          "evidenceHint": "线索来自 18-03 封锁阵网遥测",
+          "correctFeedback": "正确：源阵周期提供有限护盾。",
+          "wrongFeedback": "源阵的供能仅能维持有限次数的护盾。"
+        },
+        {
+          "stageId": "K03-4",
+          "question": "同时逆向推演三阵供能节点后，能取得什么实战收益？",
+          "options": [
+            "直接跳过战斗",
+            "分别削弱御阵减伤、战阵增攻与源阵护盾",
+            "永久关闭 XII-18",
+            "直接获得 P8 权能"
+          ],
+          "correctIndex": 1,
+          "evidenceHint": "线索来自前三重阵法解析",
+          "correctFeedback": "推演成功！解锁镇守阵削弱准备，并结算 K03 独立奖励。",
+          "wrongFeedback": "探索准备只削弱机制强度，不能跳过战斗。"
+        }
+      ]
+    },
+    {
+      "puzzleId": "puz_v12_c04_k04_era_roster",
+      "title": "K04 纪元兵籍推演",
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "category": "side",
+      "hostNodeId": "node_v12_c04_m18_10",
+      "rewardMode": "merged_with_host_node",
+      "requiredNodeId": "node_v12_c04_m18_08",
+      "completionFlag": "flag_v12_c04_puz_k04_cleared",
+      "stagesCount": 3,
+      "stages": [
+        {
+          "stageId": "K04-1",
+          "question": "镇守者兵籍中反复出现的“调令印记”与何处调令同源？",
+          "options": [
+            "18-01 截取的万帝军团增幅调令",
+            "下界宗门令牌",
+            "古地府船票",
+            "普通矿石"
+          ],
+          "correctIndex": 0,
+          "evidenceHint": "线索来自 18-01 与 18-08",
+          "correctFeedback": "正确：与 18-01 军团增幅调令同源。",
+          "wrongFeedback": "对比 18-01 调令上的暗纹印记。"
+        },
+        {
+          "stageId": "K04-2",
+          "question": "历代大祭征召的帝军在战死后，兵籍并未销号，而是流向何处？",
+          "options": [
+            "彻底化道消散",
+            "转入重凝与复生序列等待再编",
+            "归还各自故土",
+            "存入黑金矿脉"
+          ],
+          "correctIndex": 1,
+          "evidenceHint": "线索来自 18-07 与 18-08",
+          "correctFeedback": "正确：战死帝军进入复生再编序列。",
+          "wrongFeedback": "兵籍上的灰色批注提示他们仍在轮回队列中。"
+        },
+        {
+          "stageId": "K04-3",
+          "question": "兵籍总册末尾的密文指出了大祭军团的真正性质是？",
+          "options": [
+            "消耗性的秩序卫戍傀儡",
+            "自由意志联盟",
+            "十凶附属",
+            "仙域正统军"
+          ],
+          "correctIndex": 0,
+          "evidenceHint": "线索来自前两步兵籍核对",
+          "correctFeedback": "推演完毕：大祭军团本质上是受高原调度的秩序卫戍。",
+          "wrongFeedback": "结合调令同源与复生再编再作判断。"
+        }
+      ]
+    },
+    {
+      "puzzleId": "puz_v12_c04_k05_ten_palaces_dao",
+      "title": "K05 十殿道统辨识",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "category": "main",
+      "hostNodeId": "node_v12_m19_palace_anomaly_array",
+      "rewardMode": "merged_with_host_node",
+      "requiredNodeId": "node_v12_m19_palaces_survey",
+      "completionFlag": "flag_v12_c04_puz_k05_cleared",
+      "stagesCount": 5,
+      "stages": [
+        {
+          "stageId": "K05-1",
+          "question": "哪两座石殿分别侧重【有效攻击回血】与【周期压制玩家恢复】？",
+          "options": [
+            "血源殿与枯寂殿",
+            "虚无殿与归源殿",
+            "葬世殿与万秽殿",
+            "魂寂殿与逆命殿"
+          ],
+          "correctIndex": 0,
+          "evidenceHint": "线索来自 19-01 十殿入口测绘",
+          "correctFeedback": "正确：血源汲血、枯寂断生。",
+          "wrongFeedback": "从殿名“血源”“枯寂”对应的生机特性判断。"
+        },
+        {
+          "stageId": "K05-2",
+          "question": "【轮灭殿】与【逆命殿】在续航机制上的核心区别是什么？",
+          "options": [
+            "轮灭为击杀后单次有限复生，逆命为 35%HP 阈值一次性回血",
+            "两者完全相同",
+            "轮灭无限复生，逆命无限回血",
+            "两者都无续航"
+          ],
+          "correctIndex": 0,
+          "evidenceHint": "线索来自 19-01 测绘记录",
+          "correctFeedback": "准确区分：一为死后有限重凝，一为残血阈值逆命回溯。",
+          "wrongFeedback": "注意“死后复生”与“阈值回血”的触发时机差异。"
+        },
+        {
+          "stageId": "K05-3",
+          "question": "面对【虚无帝侍】的虚实交替，哪一形态下其减伤更高？",
+          "options": [
+            "虚化形态",
+            "实体形态",
+            "两者无区别",
+            "仅受道痕影响"
+          ],
+          "correctIndex": 0,
+          "evidenceHint": "线索来自十殿道则差异",
+          "correctFeedback": "正确：虚化形态拥有额外减伤。",
+          "wrongFeedback": "实体形态侧重攻势强化，虚化侧重减伤。"
+        },
+        {
+          "stageId": "K05-4",
+          "question": "【葬世殿】与【蚀道殿】的叠层机制共同遵循什么计数原则？",
+          "options": [
+            "仅 Boss 有效攻击命中计入，多段按一次计",
+            "玩家攻击也帮 Boss 叠层",
+            "闪避也计入叠层",
+            "环境侵蚀计入叠层"
+          ],
+          "correctIndex": 0,
+          "evidenceHint": "线索来自通用战斗规则与石殿测绘",
+          "correctFeedback": "正确：仅有效攻击计入，闪避与零伤不计。",
+          "wrongFeedback": "有效攻击不包括闪避与零伤害事件。"
+        },
+        {
+          "stageId": "K05-5",
+          "question": "十座石殿在总体结构上构成什么关系？",
+          "options": [
+            "互不相干的废墟",
+            "独立道统分化但共受高原意识统筹的试炼矩阵",
+            "十大始祖本体居所",
+            "可跳过 P6 的捷径"
+          ],
+          "correctIndex": 1,
+          "evidenceHint": "线索来自前四步辨识",
+          "correctFeedback": "辨识完成！全面掌握十殿道统分化特征。",
+          "wrongFeedback": "十殿亲随非始祖本体，却共同服务于核心秩序。"
+        }
+      ]
+    },
+    {
+      "puzzleId": "puz_v12_c04_k06_consciousness_array",
+      "title": "K06 石殿意识干预阵",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "category": "main",
+      "hostNodeId": "node_v12_c04_m19_13",
+      "rewardMode": "merged_with_host_node",
+      "requiredNodeId": "node_v12_m19_palace_anomaly_array",
+      "completionFlag": "flag_v12_c04_puz_k06_cleared",
+      "stagesCount": 4,
+      "stages": [
+        {
+          "stageId": "K06-1",
+          "question": "镇殿仙帝描述中“未破意识干预前获 20% 增幅”，其增幅来源是？",
+          "options": [
+            "十殿上空汇聚的高原意识干预阵",
+            "仙帝自身携带的普通丹药",
+            "玩家装备词条",
+            "古地府残印"
+          ],
+          "correctIndex": 0,
+          "evidenceHint": "线索来自 19-12 石殿异常古阵",
+          "correctFeedback": "正确：源自石殿上方的意识干预阵。",
+          "wrongFeedback": "19-12 标定了该干预阵的矢谱来源。"
+        },
+        {
+          "stageId": "K06-2",
+          "question": "该 20% 增幅在实战中主要强化镇殿仙帝的哪些方面？",
+          "options": [
+            "攻击与减伤效能（不虚增基础生命上限）",
+            "基础刷新时间",
+            "铜钱掉落上限",
+            "地图侵蚀基础速率"
+          ],
+          "correctIndex": 0,
+          "evidenceHint": "线索来自 19-12 矢谱标定",
+          "correctFeedback": "正确：增幅作用于实战攻防，不篡改基础 HP。",
+          "wrongFeedback": "它不影响刷新或掉落配置。"
+        },
+        {
+          "stageId": "K06-3",
+          "question": "要彻底剥离镇殿仙帝的 20% 意识增幅，需要切断什么？",
+          "options": [
+            "石殿干预阵与深渊意识波谱的共振节点",
+            "十座石殿全部拆毁",
+            "玩家卸下全部装备",
+            "等待 24 小时"
+          ],
+          "correctIndex": 0,
+          "evidenceHint": "线索来自 19-12 与十殿调研",
+          "correctFeedback": "正确：切断干预阵共振节点即可解除增幅。",
+          "wrongFeedback": "拆毁石殿并非可行操作，需精准切断共振。"
+        },
+        {
+          "stageId": "K06-4",
+          "question": "确认切断干预阵共振后，镇殿仙帝的状态将如何变化？",
+          "options": [
+            "彻底消失",
+            "移除 20% 意识增幅，回归标准属性迎战",
+            "变成十大始祖",
+            "直接掉落 P8 权限"
+          ],
+          "correctIndex": 1,
+          "evidenceHint": "线索来自前三步推演",
+          "correctFeedback": "破阵完成！已授予 flag_v12_c04_puz_k06_cleared，彻底解除镇殿仙帝 20% 增幅。",
+          "wrongFeedback": "解除增幅后仍需正面击败镇殿仙帝。"
+        }
+      ]
+    },
+    {
+      "puzzleId": "puz_v12_c04_k07_coffin_deconstruct",
+      "title": "K07 古棺复生解构",
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "category": "main",
+      "hostNodeId": "node_v12_m20_coffin_reunion_dissection",
+      "rewardMode": "merged_with_host_node",
+      "requiredNodeId": "node_v12_m20_revival_circuit_study",
+      "completionFlag": "flag_v12_c04_puz_k07_cleared",
+      "stagesCount": 4,
+      "stages": [
+        {
+          "stageId": "K07-1",
+          "question": "古棺四层研究的第一层观察表明，始祖复活是否仅靠肉身重凝？",
+          "options": [
+            "是，只要肉身拼回即可",
+            "否，肉身重构只是表层载体",
+            "仅靠铜钱即可",
+            "不需要任何载体"
+          ],
+          "correctIndex": 1,
+          "evidenceHint": "线索来自 20-02 与 20-03",
+          "correctFeedback": "正确：肉身并非唯一复活条件。",
+          "wrongFeedback": "20-03 的残缺重凝表明仅有肉身无法真正苏醒。"
+        },
+        {
+          "stageId": "K07-2",
+          "question": "第二层分析确认，古棺内部维持重凝活性的核心物质是？",
+          "options": [
+            "普通黑金",
+            "原初物质供能回路",
+            "下界灵泉",
+            "普通丹药"
+          ],
+          "correctIndex": 1,
+          "evidenceHint": "线索来自 20-04 古棺供能回路",
+          "correctFeedback": "正确：原初物质持续供能维持重凝。",
+          "wrongFeedback": "20-04 已测绘出原初输液脉管。"
+        },
+        {
+          "stageId": "K07-3",
+          "question": "第三层对比发现，若缺失何物，即便原初物质充足也无法完成复生？",
+          "options": [
+            "意识残留与复生锚点",
+            "十殿亲随陪同",
+            "门庭铭牌",
+            "玩家称号"
+          ],
+          "correctIndex": 0,
+          "evidenceHint": "线索来自 20-05 古棺剖解前置",
+          "correctFeedback": "正确：复活必须依赖意识锚定。",
+          "wrongFeedback": "“意识与复生锚点”是第三层的核心结论。"
+        },
+        {
+          "stageId": "K07-4",
+          "question": "第四层短暂干扰局部供能时，观测到了什么惊人现象？",
+          "options": [
+            "古棺立刻永久碎裂",
+            "高原主动调动深层力量进行修复",
+            "什么都没发生",
+            "触发了真结局"
+          ],
+          "correctIndex": 1,
+          "evidenceHint": "线索来自前四层古棺研究",
+          "correctFeedback": "解构完成！实证高原存在主动修复行为（不永久破坏根基）。",
+          "wrongFeedback": "记住：此时只能短暂干扰，无法永久破坏。"
+        }
+      ]
+    },
+    {
+      "puzzleId": "puz_v12_c04_k08_primordial_circuit",
+      "title": "K08 原初供能回路",
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "category": "side",
+      "hostNodeId": "node_v12_c04_m20_10",
+      "rewardMode": "merged_with_host_node",
+      "requiredNodeId": "node_v12_c04_m20_08",
+      "completionFlag": "flag_v12_c04_puz_k08_cleared",
+      "stagesCount": 3,
+      "stages": [
+        {
+          "stageId": "K08-1",
+          "question": "古棺供能回路中的原初物质脉冲呈现何种周期特征？",
+          "options": [
+            "受深渊意识调控的节律脉冲",
+            "完全无序的乱流",
+            "每秒翻倍",
+            "仅在夜间流动"
+          ],
+          "correctIndex": 0,
+          "evidenceHint": "线索来自 20-08 原初物质残留",
+          "correctFeedback": "正确：脉冲节律与深渊意识同频。",
+          "wrongFeedback": "观察 20-08 残留样本的波动频率。"
+        },
+        {
+          "stageId": "K08-2",
+          "question": "短暂截断一条支路供能后，系统为何能迅速绕行恢复？",
+          "options": [
+            "回路呈多节点冗余网状结构",
+            "存在隐藏的新地图",
+            "玩家操作失误",
+            "古棺自行移动"
+          ],
+          "correctIndex": 0,
+          "evidenceHint": "线索来自 20-08 与 K08-1",
+          "correctFeedback": "正确：冗余网状结构使局部断供无法根除复活。",
+          "wrongFeedback": "这也是为何必须等至 XII-24 才能彻底破源。"
+        },
+        {
+          "stageId": "K08-3",
+          "question": "局部供能干扰实验在现阶段的最大价值是？",
+          "options": [
+            "为后续 XII-24 破源提供回路拓扑参数",
+            "提前击杀十大始祖",
+            "取消所有 L2 需求",
+            "无限刷取 L2"
+          ],
+          "correctIndex": 0,
+          "evidenceHint": "线索来自前两步实验结论",
+          "correctFeedback": "推导完成！归档局部回路干扰实证。",
+          "wrongFeedback": "现阶段收益为前置认知与实证，非提前终局。"
+        }
+      ]
+    },
+    {
+      "puzzleId": "puz_v12_c04_k09_consciousness_spectrum",
+      "title": "K09 高原意识波谱",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "category": "main",
+      "hostNodeId": "node_v12_c04_m21_04",
+      "rewardMode": "merged_with_host_node",
+      "requiredNodeId": "node_v12_m21_consciousness_spectrum",
+      "completionFlag": "flag_v12_c04_puz_k09_cleared",
+      "stagesCount": 4,
+      "stages": [
+        {
+          "stageId": "K09-1",
+          "question": "深渊投影在 20 秒基础循环中，最先进入的 8 秒阶段是？",
+          "options": [
+            "意识凝聚（额外减伤）",
+            "意识失稳（易伤）",
+            "意识消散",
+            "无限回血"
+          ],
+          "correctIndex": 0,
+          "evidenceHint": "线索来自 21-03 意识波谱观测",
+          "correctFeedback": "正确：前 8 秒为意识凝聚稳定期。",
+          "wrongFeedback": "循环顺序为：凝聚(8s)→压制(6s)→失稳(6s)。"
+        },
+        {
+          "stageId": "K09-2",
+          "question": "投影进入【意识压制】6 秒窗口时，会伴随什么效果？",
+          "options": [
+            "周期输出压制与有限侵蚀附加",
+            "玩家无敌",
+            "直接回满血",
+            "跳过战斗"
+          ],
+          "correctIndex": 0,
+          "evidenceHint": "线索来自 21-03 波谱特征",
+          "correctFeedback": "正确：压制期兼有输出压制与有限侵蚀。",
+          "wrongFeedback": "注意做好抗蚀与净蚀准备。"
+        },
+        {
+          "stageId": "K09-3",
+          "question": "最适合集中爆发输出投影的 6 秒窗口是？",
+          "options": [
+            "意识凝聚期",
+            "意识压制期",
+            "意识失稳期",
+            "任何时刻完全相同"
+          ],
+          "correctIndex": 2,
+          "evidenceHint": "线索来自前两步波谱分析",
+          "correctFeedback": "正确：失稳期减伤解除且易伤。",
+          "wrongFeedback": "失稳期是设计预留的输出机会窗口。"
+        },
+        {
+          "stageId": "K09-4",
+          "question": "击败深渊投影后，对高原意识本体的正确认知是？",
+          "options": [
+            "高原意识已被彻底消灭",
+            "仅验证了局部干扰能力，本体仍在 XII-24 终极祭坛",
+            "高原只是死物",
+            "可直接跳过 XII-22/23"
+          ],
+          "correctIndex": 1,
+          "evidenceHint": "线索来自前三步推演",
+          "correctFeedback": "验证通过！获得深渊投影研究准备，严守 XII-24 边界。",
+          "wrongFeedback": "投影非本体，不可误判终局已完成。"
+        }
+      ]
+    },
+    {
+      "puzzleId": "puz_v12_c04_k10_cross_verify",
+      "title": "K10 原初物质交叉验证",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "category": "side",
+      "hostNodeId": "node_v12_c04_m21_11",
+      "rewardMode": "merged_with_host_node",
+      "requiredNodeId": "node_v12_c04_m21_10",
+      "completionFlag": "flag_v12_c04_puz_k10_cleared",
+      "stagesCount": 3,
+      "stages": [
+        {
+          "stageId": "K10-1",
+          "question": "在生产研究体系中，原初污染分析与高原意识波谱由哪两条主轨承载？",
+          "options": [
+            "primordialPct 与 consciousnessPct",
+            "一条全新的第四百分比轨",
+            "仅靠铜钱数量",
+            "仅靠称号数量"
+          ],
+          "correctIndex": 0,
+          "evidenceHint": "线索来自 21-04 与 21-10",
+          "correctFeedback": "正确：由既有双轨承载，无第四条百分比轨。",
+          "wrongFeedback": "核心五图沿用现有三系研究轨道。"
+        },
+        {
+          "stageId": "K10-2",
+          "question": "当意识与物质边界发生共振扰动时，哪种做法最稳妥？",
+          "options": [
+            "结合抗蚀装备/功法与在线静心调息控制侵蚀",
+            "依赖离线自动无限清零",
+            "强行跳过 P7",
+            "无视侵蚀上限"
+          ],
+          "correctIndex": 0,
+          "evidenceHint": "线索来自 21-10 与既定净蚀规则",
+          "correctFeedback": "正确：静心调息(-15/600s)与抗蚀(0.85上限)协同控制。",
+          "wrongFeedback": "离线无法触发静心调息。"
+        },
+        {
+          "stageId": "K10-3",
+          "question": "交叉验证最终确立的“高原有灵”核心结论是？",
+          "options": [
+            "高原意识、原初物质与始祖复生三者互为闭环",
+            "三者毫无关联",
+            "只有十凶存在意识",
+            "原初物质可无限免费生成"
+          ],
+          "correctIndex": 0,
+          "evidenceHint": "线索来自前两步交叉验证",
+          "correctFeedback": "验证完成！全面打通核心五图世界观闭环。",
+          "wrongFeedback": "三者互为闭环正是后续 XII-24 破源的关键前提。"
+        }
+      ]
+    }
+  ]
+}

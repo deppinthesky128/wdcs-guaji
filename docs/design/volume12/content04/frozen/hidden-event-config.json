@@ -1,0 +1,629 @@
+{
+  "meta": {
+    "stage": "Stage XII-CONTENT-04-FROZEN-CONFIG-01",
+    "generatedAt": "2026-12-16T00:00:00.000Z",
+    "count": 16
+  },
+  "events": [
+    {
+      "eventId": "ev_v12_c04_hidden_17_09",
+      "index": 1,
+      "displayIndex": "17-09",
+      "nodeId": "node_v12_c04_m17_09",
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "name": "被抹去的名字",
+      "category": "历史见证",
+      "deterministic": true,
+      "randomGateProbability": 0,
+      "requiredAuthority": "P4",
+      "requiredNodes": [
+        "node_v12_c04_m17_06"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "settlementSourceId": "rew_c04_m17_09",
+      "rewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_17_09_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "刮开镇守者护心镜内层的灰泥，一行早已被外部涂抹的名字在微光下重现。",
+      "feedback": "隐藏见证完成：即使沦为秩序傀儡，仍有人将真名藏在甲胄最深处。",
+      "blocksMainline": false
+    },
+    {
+      "eventId": "ev_v12_c04_hidden_17_10",
+      "index": 2,
+      "displayIndex": "17-10",
+      "nodeId": "node_v12_c04_m17_10",
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "name": "秩序之外的残响",
+      "category": "先贤遗痕",
+      "deterministic": true,
+      "randomGateProbability": 0,
+      "requiredAuthority": "P4",
+      "requiredNodes": [
+        "node_v12_c04_m17_03"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "settlementSourceId": "rew_c04_m17_10",
+      "rewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_17_10_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "黑暗律令古阵的死角处留着一道不属于高原的逆向频率，像是某位先贤强行刻下的观察标记。",
+      "feedback": "获得先贤遗留的秩序盲区实证，未触及主线权限却拓展了你对门庭结构的认知。",
+      "blocksMainline": false
+    },
+    {
+      "eventId": "ev_v12_c04_hidden_18_12",
+      "index": 3,
+      "displayIndex": "18-12",
+      "nodeId": "node_v12_c04_m18_12",
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "name": "城墙下的帝骨",
+      "category": "历史见证",
+      "deterministic": true,
+      "randomGateProbability": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_c04_m18_02"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "settlementSourceId": "rew_c04_m18_12",
+      "rewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_18_12_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "城墙根部的夯土里竟砌着一排曾反抗高原秩序的仙帝骸骨，骨骼表面仍残留反叛誓纹。",
+      "feedback": "见证了未载入正史的反抗帝骨，镇守城并非天生铁板一块。",
+      "blocksMainline": false
+    },
+    {
+      "eventId": "ev_v12_c04_hidden_18_13",
+      "index": 4,
+      "displayIndex": "18-13",
+      "nodeId": "node_v12_c04_m18_13",
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "name": "被封存的兵籍",
+      "category": "历史见证",
+      "deterministic": true,
+      "randomGateProbability": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_c04_m18_08"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "settlementSourceId": "rew_c04_m18_13",
+      "rewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_18_13_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "兵籍夹层里藏着一册被红线划绝的“异常失踪名单”，注明这些人曾在战死前斩断自身复生锚点。",
+      "feedback": "发现早期修士主动斩断复生再编链路的隐秘记录。",
+      "blocksMainline": false
+    },
+    {
+      "eventId": "ev_v12_c04_hidden_18_14",
+      "index": 5,
+      "displayIndex": "18-14",
+      "nodeId": "node_v12_c04_m18_14",
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "name": "万帝城地下阵眼",
+      "category": "战斗机制秘闻",
+      "deterministic": true,
+      "randomGateProbability": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_c04_m18_11"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "settlementSourceId": "rew_c04_m18_14",
+      "rewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_18_14_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "沿着镇守阵逆向推演指向的地下裂隙下探，一座直通镇守中枢的备用阵眼脉络显露出来。",
+      "feedback": "确认了镇守城地下共振中继结构，但谨守不破坏既有权限边界的原则。",
+      "blocksMainline": false
+    },
+    {
+      "eventId": "ev_v12_c04_hidden_19_19",
+      "index": 6,
+      "displayIndex": "19-19",
+      "nodeId": "node_v12_c04_m19_19",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "name": "被封存的第十一份记录",
+      "category": "原初物质秘闻",
+      "deterministic": true,
+      "randomGateProbability": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_m19_palace_anomaly_array"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "settlementSourceId": "rew_c04_m19_19",
+      "rewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_19_19_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "十殿典籍夹缝中滑出第十二、第十一份加密石片——曾有试图跨过十殿界限者被统合进了意识总阵。",
+      "feedback": "获得第十一份封存密录，补全石殿总阵的隐秘来历。",
+      "blocksMainline": false
+    },
+    {
+      "eventId": "ev_v12_c04_hidden_19_20",
+      "index": 7,
+      "displayIndex": "19-20",
+      "nodeId": "node_v12_c04_m19_20",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "name": "失控的亲随实验",
+      "category": "战斗机制秘闻",
+      "deterministic": true,
+      "randomGateProbability": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_c04_m19_14"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "settlementSourceId": "rew_c04_m19_20",
+      "rewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_19_20_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "地窖中封着半具血肉过度膨胀而自毁的试验体——证明强行无上限叠合恢复只会导致自身崩毁。",
+      "feedback": "解释了为何血源与轮灭等亲随机制在世界观上必须受到严格上限约束。",
+      "blocksMainline": false
+    },
+    {
+      "eventId": "ev_v12_c04_hidden_19_21",
+      "index": 8,
+      "displayIndex": "19-21",
+      "nodeId": "node_v12_c04_m19_21",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "name": "石殿供能源头",
+      "category": "原初物质秘闻",
+      "deterministic": true,
+      "randomGateProbability": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_c04_m19_11"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "settlementSourceId": "rew_c04_m19_21",
+      "rewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_19_21_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "掀开归源殿祭坛石砖，一条细如发丝却流淌着极高纯度黑暗物质微光的脉管朝向沉眠之庭蜿蜒而去。",
+      "feedback": "发现十殿与 XII-20 沉眠古棺之间的直连供能管道。",
+      "blocksMainline": false
+    },
+    {
+      "eventId": "ev_v12_c04_hidden_19_22",
+      "index": 9,
+      "displayIndex": "19-22",
+      "nodeId": "node_v12_c04_m19_22",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "name": "始祖留下的空座",
+      "category": "历史见证",
+      "deterministic": true,
+      "randomGateProbability": 0,
+      "requiredAuthority": "P5",
+      "requiredNodes": [
+        "node_v12_c04_m19_13"
+      ],
+      "requiredFlags": [
+        "flag_v12_ch6_palace_guard_cleared"
+      ],
+      "requiredBosses": [
+        "v12_boss_core_palace_emperor"
+      ],
+      "settlementSourceId": "rew_c04_m19_22",
+      "rewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_19_22_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "击败镇殿仙帝后走入石殿最深处的崇高空座——十大始祖的席位空空如也，真正沉眠的本体还在十祖寂灭殿等待终局。",
+      "feedback": "坐实十殿亲随与十大始祖本体的彻底隔离，十祖终战仍在更深处。",
+      "blocksMainline": false
+    },
+    {
+      "eventId": "ev_v12_c04_hidden_20_11",
+      "index": 10,
+      "displayIndex": "20-11",
+      "nodeId": "node_v12_c04_m20_11",
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "name": "无法重凝的古棺",
+      "category": "原初物质秘闻",
+      "deterministic": true,
+      "randomGateProbability": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_c04_m20_07"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "settlementSourceId": "rew_c04_m20_11",
+      "rewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_20_11_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "这口古棺的主人似乎早在被高原抹杀时便彻底崩毁真灵，连原初物质也无法替他重聚哪怕一丝念头。",
+      "feedback": "暗合“真灵全寂则棺不能起”的深层隐秘，取得净世莲心露。",
+      "blocksMainline": false
+    },
+    {
+      "eventId": "ev_v12_c04_hidden_20_12",
+      "index": 11,
+      "displayIndex": "20-12",
+      "nodeId": "node_v12_c04_m20_12",
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "name": "被高原舍弃的残躯",
+      "category": "先贤遗痕",
+      "deterministic": true,
+      "randomGateProbability": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_c04_m20_03"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "settlementSourceId": "rew_c04_m20_12",
+      "rewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_20_12_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "古棺阴影外散落着未被收入棺阵的战败古皇残躯，高原意识甚至懒得将这等败者再编入队列。",
+      "feedback": "揭示高原分配原初滋养资源的冷酷筛选标准。",
+      "blocksMainline": false
+    },
+    {
+      "eventId": "ev_v12_c04_hidden_20_13",
+      "index": 12,
+      "displayIndex": "20-13",
+      "nodeId": "node_v12_c04_m20_13",
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "name": "古棺深处的意识",
+      "category": "原初物质秘闻",
+      "deterministic": true,
+      "randomGateProbability": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_c04_m20_09"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "settlementSourceId": "rew_c04_m20_13",
+      "rewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "qty": 1
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_20_13_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "在意识回归观测的最微末频段，似乎响起了一声绝非十大始祖自身的低沉统御之音……",
+      "feedback": "捕捉到深渊本体意识在古棺最底层的遥远共震并取得 1 份 L2 样本。",
+      "blocksMainline": false
+    },
+    {
+      "eventId": "ev_v12_c04_hidden_21_12",
+      "index": 13,
+      "displayIndex": "21-12",
+      "nodeId": "node_v12_c04_m21_12",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "name": "无法解释的波谱",
+      "category": "原初物质秘闻",
+      "deterministic": true,
+      "randomGateProbability": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_c04_m21_09"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "settlementSourceId": "rew_c04_m21_12",
+      "rewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_21_12_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "在所有已知波谱外层，偶尔闪过一丝高于祭道认知之外的陌生余波，旋即沉入 XII-24 最深处。",
+      "feedback": "为终极祭坛留下一缕未解伏笔，严格不剧透亦不越权激活终局。",
+      "blocksMainline": false
+    },
+    {
+      "eventId": "ev_v12_c04_hidden_21_13",
+      "index": 14,
+      "displayIndex": "21-13",
+      "nodeId": "node_v12_c04_m21_13",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "name": "黑暗大祭残忆",
+      "category": "历史见证",
+      "deterministic": true,
+      "randomGateProbability": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_c04_m21_08"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "settlementSourceId": "rew_c04_m21_13",
+      "rewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_21_13_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "残梦最底端回放着某一纪元初起大祭之夜的天穹崩碎惨景。",
+      "feedback": "记录大祭初临时的真相见证，感念先贤举刃之艰难。",
+      "blocksMainline": false
+    },
+    {
+      "eventId": "ev_v12_c04_hidden_21_14",
+      "index": 15,
+      "displayIndex": "21-14",
+      "nodeId": "node_v12_c04_m21_14",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "name": "意识深处的空白",
+      "category": "先贤遗痕",
+      "deterministic": true,
+      "randomGateProbability": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_c04_m21_11"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "settlementSourceId": "rew_c04_m21_14",
+      "rewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_21_14_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "即便在庞大如渊的高原意识核心外围，依然存有一道被硬生生斩断过的空白裂口——像是一剑万古留下的永劫伤痕。",
+      "feedback": "见证先贤曾真正创伤过高原意识的铁证，重燃终局希望。",
+      "blocksMainline": false
+    },
+    {
+      "eventId": "ev_v12_c04_hidden_21_15",
+      "index": 16,
+      "displayIndex": "21-15",
+      "nodeId": "node_v12_c04_m21_15",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "name": "被抹去的原初记录",
+      "category": "原初物质秘闻",
+      "deterministic": true,
+      "randomGateProbability": 0,
+      "requiredAuthority": "P6",
+      "requiredNodes": [
+        "node_v12_m21_deep_vein_cross_verify"
+      ],
+      "requiredFlags": [],
+      "requiredBosses": [],
+      "settlementSourceId": "rew_c04_m21_15",
+      "rewards": {
+        "copper": 5500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "qty": 1
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_c04_21_15_done"
+        ],
+        "preservedProductionReward": false
+      },
+      "narrative": "从双重交叉坐标的反面抽出一枚刻意遭秩序抹除的原始试验录，附带封存完好的高纯度样本。",
+      "feedback": "取得核心五图最后一份隐藏一次性 L2 样本与珍贵药露！",
+      "blocksMainline": false
+    }
+  ]
+}

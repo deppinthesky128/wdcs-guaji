@@ -1,0 +1,159 @@
+{
+  "meta": {
+    "stage": "Stage XII-CONTENT-04-FROZEN-CONFIG-01",
+    "generatedAt": "2026-12-16T00:00:00.000Z",
+    "relicCount": 12,
+    "achievementCount": 3,
+    "titleCount": 2,
+    "existingTitleCatalogBeforeC04": 38,
+    "expectedTitleCatalogAfterC04": 40
+  },
+  "schema9StateFields": {
+    "relicsField": "state.volume12.c04Relics",
+    "achievementsField": "state.volume12.c04CollectionAchievements",
+    "sideQuestsField": "state.volume12.c04SideQuests",
+    "puzzleProgressField": "state.volume12.c04PuzzleProgress",
+    "settledSourcesField": "state.volume12.c04SettledSources",
+    "repeatCooldownsField": "state.volume12.c04RepeatCooldowns",
+    "chapterChallengesField": "state.volume12.c04ChapterChallenges"
+  },
+  "relics": [
+    {
+      "relicId": "relic_xii_c04_01",
+      "name": "无名帝者铭牌",
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "sourceQuestId": "q_v12_c04_side_01",
+      "description": "背面残留乱古末期巡守编号的破碎铭牌，证明哪怕名字被高原抹平，仍有人试图留下记号。"
+    },
+    {
+      "relicId": "relic_xii_c04_02",
+      "name": "破碎律令碑片",
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "sourceQuestId": "q_v12_c04_side_02",
+      "description": "核心门庭旧日秩序未堕化前留下的石碑残片，与新设律令对照更显冰冷。"
+    },
+    {
+      "relicId": "relic_xii_c04_03",
+      "name": "黑暗帝军残旗",
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "sourceQuestId": "q_v12_c04_side_03",
+      "description": "浸染黑雾与玄血的万帝城古战旗残幅，背角还压着暗纹军籍烙印。"
+    },
+    {
+      "relicId": "relic_xii_c04_04",
+      "name": "失落纪元兵籍",
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "sourceQuestId": "q_v12_c04_side_04",
+      "description": "封存了历次黑暗大祭战死后即被“再编”的守军名册，行字冷峻无情。"
+    },
+    {
+      "relicId": "relic_xii_c04_05",
+      "name": "血源重构残卷",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "sourceQuestId": "q_v12_c04_side_05",
+      "description": "血源与轮灭两殿留存的比对手稿，揭示亲随有限续航为何无法媲美古棺真源。"
+    },
+    {
+      "relicId": "relic_xii_c04_06",
+      "name": "十殿道统残册",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "sourceQuestId": "q_v12_c04_side_06",
+      "description": "梳理十大黑暗石殿各自堕化道则的总录残册，为分辨十亲随体系的重要证物。"
+    },
+    {
+      "relicId": "relic_xii_c04_07",
+      "name": "无主石殿印记",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "sourceQuestId": "q_v12_c04_side_07",
+      "description": "自空置崇高石座旁拓下的朝拜印记，印证始祖真身另有所在。"
+    },
+    {
+      "relicId": "relic_xii_c04_08",
+      "name": "沉眠古棺残钉",
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "sourceQuestId": "q_v12_c04_side_08",
+      "description": "曾钉入黑石沉眠古棺边缘的半截乌钉，剥离锚点后便不再受微光滋养。"
+    },
+    {
+      "relicId": "relic_xii_c04_09",
+      "name": "断裂复生锚片",
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "sourceQuestId": "q_v12_c04_side_09",
+      "description": "从脉管分支截取的无活性锚片，保留了冗余网络自动绕行的瞬间纹路。"
+    },
+    {
+      "relicId": "relic_xii_c04_10",
+      "name": "纪元意识残晶",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "sourceQuestId": "q_v12_c04_side_10",
+      "description": "沉渊边缘凝聚出一段尚未彻底同化入高原意志的往古文明梦境微晶。"
+    },
+    {
+      "relicId": "relic_xii_c04_11",
+      "name": "深渊波谱残页",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "sourceQuestId": "q_v12_c04_side_11",
+      "description": "强行顶住深渊低语录下的意识频率残页，字里行间闪现紊乱的三态节律。"
+    },
+    {
+      "relicId": "relic_xii_c04_12",
+      "name": "原初共振印记",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "sourceQuestId": "q_v12_c04_side_12",
+      "description": "在意识与物质交叉边界撕开的瞬息印记，证明“高原有灵”三元互为闭环。"
+    }
+  ],
+  "achievements": [
+    {
+      "achievementId": "ach_v12_c04_core_explorer",
+      "name": "核心探秘者",
+      "requiredRelicCount": 4,
+      "rewardCopper": 15000000,
+      "settlementSourceId": "rew_ach_v12_c04_core_explorer",
+      "titleGranted": null,
+      "description": "于高原核心五图合法收集满 4 件核心遗物，揭示外殿门庭与镇守秩序秘闻。"
+    },
+    {
+      "achievementId": "ach_v12_c04_eternal_tracer",
+      "name": "万古溯源者",
+      "requiredRelicCount": 8,
+      "rewardCopper": 25000000,
+      "settlementSourceId": "rew_ach_v12_c04_eternal_tracer",
+      "titleGranted": "title_v12_c04_emperor_tracer",
+      "titleAlsoRequires": "ten_palaces_challenge_cleared",
+      "description": "收集满 8 件核心遗物并完成十殿溯源探索，见证明代万帝归寂背后的真相。"
+    },
+    {
+      "achievementId": "ach_v12_c04_plateau_witness",
+      "name": "高原见证者",
+      "requiredRelicCount": 12,
+      "rewardCopper": 40000000,
+      "settlementSourceId": "rew_ach_v12_c04_plateau_witness",
+      "titleGranted": "title_v12_c04_plateau_knower",
+      "titleAlsoRequires": null,
+      "description": "集齐全部 12 件核心五图遗物，完整见证从叩问门庭至深渊有灵的整个核心篇章。"
+    }
+  ],
+  "titles": [
+    {
+      "titleId": "title_v12_c04_emperor_tracer",
+      "name": "万帝寻踪者",
+      "tier": "legendary",
+      "unlockSummary": "集齐 8 件 CONTENT-04 核心遗物且完成黑暗石殿群十殿亲随章节挑战（零属性纪念称号）。",
+      "equippedBonuses": {},
+      "passiveBonuses": {},
+      "zeroPermanentStats": true,
+      "blocksProgression": false
+    },
+    {
+      "titleId": "title_v12_c04_plateau_knower",
+      "name": "高原知命者",
+      "tier": "legendary",
+      "unlockSummary": "集齐全部 12 件 CONTENT-04 核心遗物（零属性纪念称号）。",
+      "equippedBonuses": {},
+      "passiveBonuses": {},
+      "zeroPermanentStats": true,
+      "blocksProgression": false
+    }
+  ]
+}

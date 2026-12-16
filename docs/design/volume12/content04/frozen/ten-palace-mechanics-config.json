@@ -1,0 +1,380 @@
+{
+  "meta": {
+    "stage": "Stage XII-CONTENT-04-FROZEN-CONFIG-01",
+    "generatedAt": "2026-12-16T00:00:00.000Z",
+    "palaceCount": 10,
+    "finiteRevivalEnabledIds": [
+      "v12_boss_core_attendant_cycle"
+    ],
+    "ruledByGptFinalCfgD": true
+  },
+  "commonRules": {
+    "definition": "Boss主动攻击事件实际造成玩家正数HP伤害；多段攻击属于同一个攻击事件时只计一次；闪避、零伤害、反伤与环境侵蚀不得计入。",
+    "specialAttackRule": "特殊攻击仅替代普通攻击，不额外插入攻击事件，不重复产生叠层。",
+    "decimalAccumulationRule": "小数叠层保留精度，不逐次向上取整。",
+    "nonPersistenceRule": "全部临时战斗状态（叠层、计时、形态、护盾、复生次数、压制状态）仅限当前战斗实例，战斗结束、死亡或重开时彻底清理。",
+    "offlineParityRule": "周期计时、有限复生、护盾与受控战斗侵蚀均不得在离线或简化路径中被直接绕过。",
+    "authoritativeErosionEntry": "所有战斗附加基础侵蚀必须走唯一权威侵蚀入口 applyV12Corruption，禁止在机制层重复做抗蚀减免。"
+  },
+  "palaces": [
+    {
+      "palaceIndex": 1,
+      "palaceName": "第一殿 · 血源殿",
+      "monsterId": "v12_boss_core_attendant_blood",
+      "name": "血源帝侍",
+      "mechName": "血肉汲取",
+      "mechCategory": "effective_attack_lifesteal",
+      "usesFiniteRevival": false,
+      "trigger": "on_effective_boss_attack",
+      "baseParams": {
+        "healMaxHpPctPerHit": 0.008,
+        "maxTotalHealMaxHpRatio": 0.2
+      },
+      "prepSource": {
+        "puzzleId": "puz_v12_c04_k05_ten_palaces_dao",
+        "minStagesCleared": 2,
+        "prepFlag": "flag_v12_c04_prep_attendant_blood"
+      },
+      "prepParams": {
+        "healMaxHpPctPerHit": 0.0056,
+        "maxTotalHealMaxHpRatio": 0.14
+      },
+      "stateFields": [
+        "totalHealedAmount",
+        "totalHealedRatio"
+      ],
+      "terminationCondition": "单场累计回复量达到 20% 最大HP（准备后 14%）后不再触发回血；随战斗结束清除。",
+      "hudTemplate": "血肉汲取：有效命中回血 {{healPct}}%（已累计 {{healedPct}}% / {{capPct}}%）"
+    },
+    {
+      "palaceIndex": 2,
+      "palaceName": "第二殿 · 枯寂殿",
+      "monsterId": "v12_boss_core_attendant_wither",
+      "name": "枯寂帝侍",
+      "mechName": "生机枯竭",
+      "mechCategory": "periodic_heal_suppression",
+      "usesFiniteRevival": false,
+      "trigger": "periodic_12s_initial_6s",
+      "baseParams": {
+        "initialOffsetSec": 6,
+        "intervalSec": 12,
+        "durationSec": 6,
+        "playerHealReduction": 0.35
+      },
+      "prepSource": {
+        "puzzleId": "puz_v12_c04_k05_ten_palaces_dao",
+        "minStagesCleared": 2,
+        "prepFlag": "flag_v12_c04_prep_attendant_wither"
+      },
+      "prepParams": {
+        "initialOffsetSec": 6,
+        "intervalSec": 12,
+        "durationSec": 6,
+        "playerHealReduction": 0.25
+      },
+      "stateFields": [
+        "periodicElapsedSec",
+        "playerHealSuppressRemainingSec",
+        "playerHealReductionRatio"
+      ],
+      "terminationCondition": "6秒窗口结束自动恢复正常恢复效率；战斗结束清除。",
+      "hudTemplate": "生机枯竭：玩家恢复效率 -{{reductionPct}}%（{{windowText}}）"
+    },
+    {
+      "palaceIndex": 3,
+      "palaceName": "第三殿 · 蚀道殿",
+      "monsterId": "v12_boss_core_attendant_erosion",
+      "name": "蚀道帝侍",
+      "mechName": "道则蚀压",
+      "mechCategory": "effective_attack_stack_suppress",
+      "usesFiniteRevival": false,
+      "trigger": "on_effective_boss_attack_6_stacks",
+      "baseParams": {
+        "stackPerEffectiveAttack": 1,
+        "triggerStacks": 6,
+        "durationSec": 5,
+        "playerOutputSuppressRatio": 0.25,
+        "stackPausedDuringSuppress": true,
+        "resetStacksAfterSuppress": true
+      },
+      "prepSource": {
+        "puzzleId": "puz_v12_c04_k05_ten_palaces_dao",
+        "minStagesCleared": 2,
+        "prepFlag": "flag_v12_c04_prep_attendant_erosion"
+      },
+      "prepParams": {
+        "stackPerEffectiveAttack": 1,
+        "triggerStacks": 6,
+        "durationSec": 5,
+        "playerOutputSuppressRatio": 0.18,
+        "stackPausedDuringSuppress": true,
+        "resetStacksAfterSuppress": true
+      },
+      "stateFields": [
+        "stacks",
+        "playerOutputSuppressRemainingSec",
+        "playerOutputSuppressRatio"
+      ],
+      "terminationCondition": "压制持续5秒期间停止叠层，结束后层数清零；战斗结束清除。",
+      "hudTemplate": "道则蚀压：叠层 {{stacks}}/6 → 满层玩家输出 -{{suppressPct}}%（5秒）"
+    },
+    {
+      "palaceIndex": 4,
+      "palaceName": "第四殿 · 轮灭殿",
+      "monsterId": "v12_boss_core_attendant_cycle",
+      "name": "轮灭帝侍",
+      "mechName": "轮灭有限重凝",
+      "mechCategory": "exclusive_single_finite_revival",
+      "usesFiniteRevival": true,
+      "isolationNote": "十殿唯一具备有限复生之个体；严禁接入 C03 外围 R0–R4 克制表，且无额外护盾。",
+      "trigger": "on_fatal_hp_0_once",
+      "baseParams": {
+        "maxRevives": 1,
+        "reviveHpRatio": 0.18,
+        "recondenseSec": 2,
+        "extraReviveShieldRatio": 0,
+        "pauseBothSidesDuringRecondense": true,
+        "envErosionContinues": true
+      },
+      "prepSource": {
+        "puzzleId": "puz_v12_c04_k05_ten_palaces_dao",
+        "minStagesCleared": 5,
+        "prepFlag": "flag_v12_c04_prep_attendant_cycle"
+      },
+      "prepParams": {
+        "maxRevives": 1,
+        "reviveHpRatio": 0.1,
+        "recondenseSec": 2,
+        "extraReviveShieldRatio": 0,
+        "pauseBothSidesDuringRecondense": true,
+        "envErosionContinues": true
+      },
+      "stateFields": [
+        "revivesUsed",
+        "isRecondensing",
+        "recondensingRemainingSec"
+      ],
+      "terminationCondition": "仅第2次击杀结算战斗经验/修为/铜钱/掉落与章节记录；战后彻底清除。",
+      "hudTemplate": "轮灭重凝：限1次复生（{{revivePct}}% HP / 重凝2s，无护盾）"
+    },
+    {
+      "palaceIndex": 5,
+      "palaceName": "第五殿 · 虚无殿",
+      "monsterId": "v12_boss_core_attendant_void",
+      "name": "虚无帝侍",
+      "mechName": "虚实互斥交替",
+      "mechCategory": "periodic_mutually_exclusive_form",
+      "usesFiniteRevival": false,
+      "trigger": "combat_start_void_then_8s_alternating",
+      "baseParams": {
+        "initialForm": "void",
+        "formDurationSec": 8,
+        "mutuallyExclusive": true,
+        "timerResetByHitOrAttack": false,
+        "voidDmgReduction": 0.3,
+        "solidAtkMult": 1.2
+      },
+      "prepSource": {
+        "puzzleId": "puz_v12_c04_k05_ten_palaces_dao",
+        "minStagesCleared": 5,
+        "prepFlag": "flag_v12_c04_prep_attendant_void"
+      },
+      "prepParams": {
+        "initialForm": "void",
+        "formDurationSec": 8,
+        "mutuallyExclusive": true,
+        "timerResetByHitOrAttack": false,
+        "voidDmgReduction": 0.2,
+        "solidAtkMult": 1.2
+      },
+      "stateFields": [
+        "currentForm",
+        "formRemainingSec"
+      ],
+      "terminationCondition": "虚实固定每8秒切换、互不叠加，不受受击/出招影响；战斗结束清除。",
+      "hudTemplate": "虚实交替：当前【{{formLabel}}】 虚化减伤 {{voidDrPct}}% / 实体攻 ×1.20"
+    },
+    {
+      "palaceIndex": 6,
+      "palaceName": "第六殿 · 葬世殿",
+      "monsterId": "v12_boss_core_attendant_burial",
+      "name": "葬世帝侍",
+      "mechName": "葬世重击",
+      "mechCategory": "effective_attack_stack_heavy_strike",
+      "usesFiniteRevival": false,
+      "trigger": "on_effective_boss_attack_8_stacks",
+      "baseParams": {
+        "stackPerEffectiveAttack": 1,
+        "triggerStacks": 8,
+        "specialAtkMult": 1.6,
+        "replacesNextNormalAttack": true,
+        "insertsExtraAttackEvent": false,
+        "resetsStacksOnExecute": true
+      },
+      "prepSource": {
+        "puzzleId": "puz_v12_c04_k05_ten_palaces_dao",
+        "minStagesCleared": 5,
+        "prepFlag": "flag_v12_c04_prep_attendant_burial"
+      },
+      "prepParams": {
+        "stackPerEffectiveAttack": 1,
+        "triggerStacks": 8,
+        "specialAtkMult": 1.35,
+        "replacesNextNormalAttack": true,
+        "insertsExtraAttackEvent": false,
+        "resetsStacksOnExecute": true
+      },
+      "stateFields": [
+        "stacks",
+        "heavyStrikeArmed"
+      ],
+      "terminationCondition": "满8层后下一次普通攻击替换为倍率重击（无额外攻击事件），执行即清零；战后清除。",
+      "hudTemplate": "葬世重击：叠层 {{stacks}}/8 → 下击 ×{{mult}} 替代普攻"
+    },
+    {
+      "palaceIndex": 7,
+      "palaceName": "第七殿 · 魂寂殿",
+      "monsterId": "v12_boss_core_attendant_soul",
+      "name": "魂寂帝侍",
+      "mechName": "神魂寂压",
+      "mechCategory": "periodic_output_suppression",
+      "usesFiniteRevival": false,
+      "trigger": "periodic_14s_initial_7s",
+      "baseParams": {
+        "initialOffsetSec": 7,
+        "intervalSec": 14,
+        "durationSec": 6,
+        "playerOutputSuppressRatio": 0.3
+      },
+      "prepSource": {
+        "puzzleId": "puz_v12_c04_k05_ten_palaces_dao",
+        "minStagesCleared": 5,
+        "prepFlag": "flag_v12_c04_prep_attendant_soul"
+      },
+      "prepParams": {
+        "initialOffsetSec": 7,
+        "intervalSec": 14,
+        "durationSec": 4,
+        "playerOutputSuppressRatio": 0.3
+      },
+      "stateFields": [
+        "periodicElapsedSec",
+        "playerOutputSuppressRemainingSec",
+        "playerOutputSuppressRatio"
+      ],
+      "terminationCondition": "6秒窗口（准备后4秒）结束后玩家恢复全额输出；战后清除。",
+      "hudTemplate": "神魂寂压：患者输出 -30%（持续 {{durationSec}}s，每14s一次）"
+    },
+    {
+      "palaceIndex": 8,
+      "palaceName": "第八殿 · 逆命殿",
+      "monsterId": "v12_boss_core_attendant_reversal",
+      "name": "逆命帝侍",
+      "mechName": "逆命阈值回溯",
+      "mechCategory": "hp_threshold_single_heal",
+      "usesFiniteRevival": false,
+      "trigger": "on_hp_threshold_0.35_once",
+      "baseParams": {
+        "hpThresholdRatio": 0.35,
+        "maxTriggers": 1,
+        "healMaxHpPct": 0.15,
+        "lethalDamageCannotSkipThreshold": true,
+        "clearsActiveDebuffs": false,
+        "rollsBackCombatState": false
+      },
+      "prepSource": {
+        "puzzleId": "puz_v12_c04_k06_consciousness_array",
+        "minStagesCleared": 4,
+        "prepFlag": "flag_v12_c04_prep_attendant_reversal"
+      },
+      "prepParams": {
+        "hpThresholdRatio": 0.35,
+        "maxTriggers": 1,
+        "healMaxHpPct": 0.08,
+        "lethalDamageCannotSkipThreshold": true,
+        "clearsActiveDebuffs": false,
+        "rollsBackCombatState": false
+      },
+      "stateFields": [
+        "reversalTriggered"
+      ],
+      "terminationCondition": "单场至多1次，不允许单次高伤跳过未触阈值，不清除既有的减益与叠层；战后清除。",
+      "hudTemplate": "逆命阈值回溯：35% HP 限1次回复 {{healPct}}% 最大HP"
+    },
+    {
+      "palaceIndex": 9,
+      "palaceName": "第九殿 · 万秽殿",
+      "monsterId": "v12_boss_core_attendant_defilement",
+      "name": "万秽帝侍",
+      "mechName": "万秽侵蚀注入",
+      "mechCategory": "periodic_combat_corruption",
+      "usesFiniteRevival": false,
+      "trigger": "periodic_10s_initial_5s",
+      "baseParams": {
+        "initialOffsetSec": 5,
+        "intervalSec": 10,
+        "rawErosionPerTick": 1.8,
+        "routeViaApplyV12Corruption": true,
+        "forbidDoubleResistSubtraction": true
+      },
+      "prepSource": {
+        "puzzleId": "puz_v12_c04_k06_consciousness_array",
+        "minStagesCleared": 4,
+        "prepFlag": "flag_v12_c04_prep_attendant_defilement"
+      },
+      "prepParams": {
+        "initialOffsetSec": 5,
+        "intervalSec": 10,
+        "rawErosionPerTick": 0.9,
+        "routeViaApplyV12Corruption": true,
+        "forbidDoubleResistSubtraction": true
+      },
+      "stateFields": [
+        "periodicElapsedSec",
+        "erosionTriggerCount"
+      ],
+      "terminationCondition": "经由权威 applyV12Corruption 扣除侵蚀并遵循 0.85 抗蚀上限与离线 60 封顶；战后清除计时。",
+      "hudTemplate": "万秽侵蚀：5s首触/每10s注入 {{rawErosion}} 基础侵蚀"
+    },
+    {
+      "palaceIndex": 10,
+      "palaceName": "第十殿 · 归源殿",
+      "monsterId": "v12_boss_core_attendant_origin",
+      "name": "归源帝侍",
+      "mechName": "本源护盾生成",
+      "mechCategory": "periodic_non_stacking_shield",
+      "usesFiniteRevival": false,
+      "trigger": "periodic_12s_initial_6s_max_2",
+      "baseParams": {
+        "initialOffsetSec": 6,
+        "intervalSec": 12,
+        "shieldMaxHpRatio": 0.1,
+        "maxSuccessShields": 2,
+        "skipIfActiveShield": true,
+        "consumeCountOnSkip": false,
+        "overwriteExistingShield": false
+      },
+      "prepSource": {
+        "puzzleId": "puz_v12_c04_k06_consciousness_array",
+        "minStagesCleared": 4,
+        "prepFlag": "flag_v12_c04_prep_attendant_origin"
+      },
+      "prepParams": {
+        "initialOffsetSec": 6,
+        "intervalSec": 12,
+        "shieldMaxHpRatio": 0.07,
+        "maxSuccessShields": 2,
+        "skipIfActiveShield": true,
+        "consumeCountOnSkip": false,
+        "overwriteExistingShield": false
+      },
+      "stateFields": [
+        "periodicElapsedSec",
+        "shieldHp",
+        "shieldsGeneratedCount"
+      ],
+      "terminationCondition": "单场成功生成2次后停止，已有护盾时跳过且不耗次数/不覆盖；战后清除。",
+      "hudTemplate": "本源护盾：{{shieldPct}}% MaxHP 护盾（已生成 {{shieldsGeneratedCount}}/2）"
+    }
+  ]
+}

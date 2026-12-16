@@ -1,0 +1,208 @@
+{
+  "stage": "Stage XII-CONTENT-04-DESIGN-02",
+  "nodesCount": 36,
+  "edgesCount": 38,
+  "hasCycle": false,
+  "invariants": {
+    "noCircularDependency": true,
+    "noNewResourceDeadlock": true,
+    "netherworldNonBlocking": true,
+    "freeReturnPeripheryBufferNetherworld": true,
+    "legacySavesNoRelock": true,
+    "tenAncestorsUnpolluted": true,
+    "endgameResearchPreserved": true,
+    "xii22EntranceUnblocked": true
+  },
+  "edges": [
+    {
+      "from": "P4",
+      "to": "xii_m17_ancestor_slumber_gate",
+      "type": "authority_gate"
+    },
+    {
+      "from": "xii_m17_ancestor_slumber_gate",
+      "to": "node_v12_m17_unseal_core_gate",
+      "type": "mainline_hard"
+    },
+    {
+      "from": "node_v12_m17_unseal_core_gate",
+      "to": "q_v12_ch5_04_slumber_gate",
+      "type": "mainline_hard"
+    },
+    {
+      "from": "q_v12_ch5_04_slumber_gate",
+      "to": "P5",
+      "type": "authority_gate"
+    },
+    {
+      "from": "P5",
+      "to": "xii_m18_myriad_emperor_bastion",
+      "type": "authority_gate"
+    },
+    {
+      "from": "xii_m18_myriad_emperor_bastion",
+      "to": "node_v12_m18_legion_orders_audit",
+      "type": "mainline_hard"
+    },
+    {
+      "from": "node_v12_m18_legion_orders_audit",
+      "to": "node_v12_m18_perimeter_seal_telemetry",
+      "type": "mainline_hard"
+    },
+    {
+      "from": "node_v12_m18_perimeter_seal_telemetry",
+      "to": "q_v12_ch6_01_bastion",
+      "type": "mainline_hard"
+    },
+    {
+      "from": "q_v12_ch6_01_bastion",
+      "to": "xii_m19_dark_stone_palaces",
+      "type": "mainline_hard"
+    },
+    {
+      "from": "xii_m19_dark_stone_palaces",
+      "to": "node_v12_m19_palaces_survey",
+      "type": "mainline_hard"
+    },
+    {
+      "from": "node_v12_m19_palaces_survey",
+      "to": "node_v12_m19_palace_anomaly_array",
+      "type": "mainline_hard"
+    },
+    {
+      "from": "node_v12_m18_perimeter_seal_telemetry",
+      "to": "node_v12_m19_palace_anomaly_array",
+      "type": "mainline_hard"
+    },
+    {
+      "from": "node_v12_m19_palace_anomaly_array",
+      "to": "core_l1_completed",
+      "type": "research_evidence"
+    },
+    {
+      "from": "core_l1_completed",
+      "to": "P6",
+      "type": "authority_gate"
+    },
+    {
+      "from": "node_v12_m19_palace_anomaly_array",
+      "to": "q_v12_ch6_02_stone_palaces",
+      "type": "mainline_hard"
+    },
+    {
+      "from": "v12_boss_core_palace_emperor",
+      "to": "q_v12_ch6_02_stone_palaces",
+      "type": "mainline_hard"
+    },
+    {
+      "from": "q_v12_ch6_02_stone_palaces",
+      "to": "P6",
+      "type": "authority_gate"
+    },
+    {
+      "from": "P6",
+      "to": "xii_m20_ancestor_slumber_court",
+      "type": "authority_gate"
+    },
+    {
+      "from": "xii_m20_ancestor_slumber_court",
+      "to": "node_v12_m20_revival_circuit_study",
+      "type": "mainline_hard"
+    },
+    {
+      "from": "node_v12_m20_revival_circuit_study",
+      "to": "node_v12_m20_coffin_reunion_dissection",
+      "type": "mainline_hard"
+    },
+    {
+      "from": "node_v12_m20_coffin_reunion_dissection",
+      "to": "q_v12_ch6_03_slumber_court",
+      "type": "mainline_hard"
+    },
+    {
+      "from": "q_v12_ch6_03_slumber_court",
+      "to": "xii_m21_plateau_consciousness_abyss",
+      "type": "mainline_hard"
+    },
+    {
+      "from": "xii_m21_plateau_consciousness_abyss",
+      "to": "node_v12_m21_consciousness_spectrum",
+      "type": "mainline_hard"
+    },
+    {
+      "from": "node_v12_m21_consciousness_spectrum",
+      "to": "node_v12_m21_deep_vein_cross_verify",
+      "type": "mainline_hard"
+    },
+    {
+      "from": "node_v12_m20_revival_circuit_study",
+      "to": "node_v12_m21_deep_vein_cross_verify",
+      "type": "mainline_hard"
+    },
+    {
+      "from": "node_v12_m21_deep_vein_cross_verify",
+      "to": "q_v12_ch6_04_consciousness_abyss",
+      "type": "mainline_hard"
+    },
+    {
+      "from": "q_v12_ch6_04_consciousness_abyss",
+      "to": "P7",
+      "type": "authority_gate"
+    },
+    {
+      "from": "node_v12_m20_coffin_reunion_dissection",
+      "to": "P7",
+      "type": "research_evidence"
+    },
+    {
+      "from": "node_v12_m21_deep_vein_cross_verify",
+      "to": "P7",
+      "type": "authority_gate"
+    },
+    {
+      "from": "P7",
+      "to": "node_v12_m21_severed_vein_topology",
+      "type": "authority_gate"
+    },
+    {
+      "from": "node_v12_m21_severed_vein_topology",
+      "to": "q_v12_ch6_05_severed_vein_survey",
+      "type": "mainline_hard"
+    },
+    {
+      "from": "P7",
+      "to": "xii_m22_myriad_ancestor_altar_periphery",
+      "type": "authority_gate"
+    },
+    {
+      "from": "q_v12_ch6_04_consciousness_abyss",
+      "to": "xii_m22_myriad_ancestor_altar_periphery",
+      "type": "mainline_hard"
+    },
+    {
+      "from": "xii_h01_h04_netherworld",
+      "to": "P7",
+      "type": "optional_acceleration"
+    },
+    {
+      "from": "c03_l2_sources",
+      "to": "r29_half_jidao_6_to_8",
+      "type": "resource_dependency"
+    },
+    {
+      "from": "puz_v12_c04_k03_bastion_array",
+      "to": "v12_boss_core_city_warden",
+      "type": "optional_prep"
+    },
+    {
+      "from": "puz_v12_c04_k06_consciousness_array",
+      "to": "v12_boss_core_palace_emperor",
+      "type": "optional_prep"
+    },
+    {
+      "from": "puz_v12_c04_k09_consciousness_spectrum",
+      "to": "v12_boss_core_consciousness_echo",
+      "type": "optional_prep"
+    }
+  ]
+}

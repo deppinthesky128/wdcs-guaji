@@ -1,0 +1,408 @@
+{
+  "meta": {
+    "stage": "Stage XII-CONTENT-04-FROZEN-CONFIG-01",
+    "generatedAt": "2026-12-16T00:00:00.000Z",
+    "mainQuestCount": 6,
+    "preservedOriginalObjectivesCount": 8,
+    "appendedObjectivesCount": 21
+  },
+  "quests": [
+    {
+      "questId": "q_v12_ch5_04_slumber_gate",
+      "title": "始祖沉眠门庭·启封高原核心",
+      "chapterTitle": "叩问高原",
+      "requiredMapId": "xii_m17_ancestor_slumber_gate",
+      "prereqQuestId": "q_v12_ch5_03_anlan_severed_mt",
+      "requiredPlotFlags": [],
+      "originalObjectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m17_unseal_core_gate",
+          "targetName": "核验启封核心大门",
+          "required": 1
+        }
+      ],
+      "appendedObjectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m17_02",
+          "targetName": "万古秩序碑",
+          "required": 1,
+          "explicitAuthorityTracking": false,
+          "doesNotAlterLegacyClaimEligibilityForCompletedSaves": true
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m17_03",
+          "targetName": "黑暗律令古阵",
+          "required": 1,
+          "explicitAuthorityTracking": false,
+          "doesNotAlterLegacyClaimEligibilityForCompletedSaves": true
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m17_04",
+          "targetName": "核心镇守残痕",
+          "required": 1,
+          "explicitAuthorityTracking": false,
+          "doesNotAlterLegacyClaimEligibilityForCompletedSaves": true
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m17_05",
+          "targetName": "通往万帝城的道路",
+          "required": 1,
+          "explicitAuthorityTracking": false,
+          "doesNotAlterLegacyClaimEligibilityForCompletedSaves": true
+        }
+      ],
+      "implicitAuthorityNodesExplicitlyTracked": [],
+      "preservedReward": {
+        "copper": 45000000,
+        "plotFlags": [
+          "flag_v12_ch5_buffer_complete"
+        ]
+      },
+      "compatPolicy": {
+        "oldSaveClaimedOrCompletedNoRelock": true,
+        "noDuplicateLegacyReward": true,
+        "noIndirectP6OrP7HardLock": true,
+        "noOptionalSideOrNetherworldDependency": true
+      }
+    },
+    {
+      "questId": "q_v12_ch6_01_bastion",
+      "title": "高原核心·瓦解万帝镇守城",
+      "chapterTitle": "万帝归寂",
+      "requiredMapId": "xii_m18_myriad_emperor_bastion",
+      "prereqQuestId": "q_v12_ch5_04_slumber_gate",
+      "requiredPlotFlags": [],
+      "originalObjectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m18_legion_orders_audit",
+          "targetName": "截取万帝军团增幅调令",
+          "required": 1
+        },
+        {
+          "type": "kill",
+          "targetId": "v12_mob_core_legion_xianwang",
+          "targetName": "击败军团诡异仙王",
+          "required": 2
+        }
+      ],
+      "appendedObjectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m18_02",
+          "targetName": "黑暗帝军巡守线",
+          "required": 1,
+          "explicitAuthorityTracking": false,
+          "doesNotAlterLegacyClaimEligibilityForCompletedSaves": true
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_m18_perimeter_seal_telemetry",
+          "targetName": "外城封锁古阵（核心外围·封锁阵网遥测校准）",
+          "required": 1,
+          "explicitAuthorityTracking": true,
+          "doesNotAlterLegacyClaimEligibilityForCompletedSaves": true
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m18_04",
+          "targetName": "万帝镇守中枢",
+          "required": 1,
+          "explicitAuthorityTracking": false,
+          "doesNotAlterLegacyClaimEligibilityForCompletedSaves": true
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m18_05",
+          "targetName": "内城帝座",
+          "required": 1,
+          "explicitAuthorityTracking": false,
+          "doesNotAlterLegacyClaimEligibilityForCompletedSaves": true
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m18_06",
+          "targetName": "通往十殿的古道",
+          "required": 1,
+          "explicitAuthorityTracking": false,
+          "doesNotAlterLegacyClaimEligibilityForCompletedSaves": true
+        }
+      ],
+      "implicitAuthorityNodesExplicitlyTracked": [
+        {
+          "nodeId": "node_v12_m18_perimeter_seal_telemetry",
+          "title": "外城封锁古阵（核心外围·封锁阵网遥测校准）",
+          "gatesAuthorityOrLayer": "P6 / coreProgression.layer1Completed"
+        }
+      ],
+      "preservedReward": {
+        "copper": 50000000,
+        "items": [
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "count": 5
+          }
+        ]
+      },
+      "compatPolicy": {
+        "oldSaveClaimedOrCompletedNoRelock": true,
+        "noDuplicateLegacyReward": true,
+        "noIndirectP6OrP7HardLock": true,
+        "noOptionalSideOrNetherworldDependency": true
+      }
+    },
+    {
+      "questId": "q_v12_ch6_02_stone_palaces",
+      "title": "黑暗石殿·清剿始祖亲随护卫",
+      "chapterTitle": "十殿溯源",
+      "requiredMapId": "xii_m19_dark_stone_palaces",
+      "prereqQuestId": "q_v12_ch6_01_bastion",
+      "requiredPlotFlags": [],
+      "originalObjectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m19_palaces_survey",
+          "targetName": "测绘十殿道则差异",
+          "required": 1
+        },
+        {
+          "type": "boss",
+          "targetId": "v12_boss_core_palace_emperor",
+          "targetName": "击败始祖亲随镇殿仙帝",
+          "required": 1
+        }
+      ],
+      "appendedObjectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m19_palace_anomaly_array",
+          "targetName": "十殿异常古阵（核心外围·石殿异常规则矢谱标定）",
+          "required": 1,
+          "explicitAuthorityTracking": true,
+          "doesNotAlterLegacyClaimEligibilityForCompletedSaves": true
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m19_13",
+          "targetName": "石殿总镇守者（意识干预破阵）",
+          "required": 1,
+          "explicitAuthorityTracking": false,
+          "doesNotAlterLegacyClaimEligibilityForCompletedSaves": true
+        }
+      ],
+      "implicitAuthorityNodesExplicitlyTracked": [
+        {
+          "nodeId": "node_v12_m19_palace_anomaly_array",
+          "title": "十殿异常古阵（核心外围·石殿异常规则矢谱标定）",
+          "gatesAuthorityOrLayer": "P6 / coreProgression.layer1Completed"
+        }
+      ],
+      "preservedReward": {
+        "copper": 65000000,
+        "items": [
+          {
+            "itemId": "eq_v12_t3_void_step_greaves",
+            "count": 1
+          }
+        ]
+      },
+      "compatPolicy": {
+        "oldSaveClaimedOrCompletedNoRelock": true,
+        "noDuplicateLegacyReward": true,
+        "noIndirectP6OrP7HardLock": true,
+        "noOptionalSideOrNetherworldDependency": true
+      }
+    },
+    {
+      "questId": "q_v12_ch6_03_slumber_court",
+      "title": "始祖沉眠庭·破解复活滋养回路",
+      "chapterTitle": "古棺不灭",
+      "requiredMapId": "xii_m20_ancestor_slumber_court",
+      "prereqQuestId": "q_v12_ch6_02_stone_palaces",
+      "requiredPlotFlags": [],
+      "originalObjectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m20_revival_circuit_study",
+          "targetName": "破译沉眠原初滋养回路",
+          "required": 1
+        }
+      ],
+      "appendedObjectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m20_01",
+          "targetName": "沉眠之庭入口",
+          "required": 1,
+          "explicitAuthorityTracking": false,
+          "doesNotAlterLegacyClaimEligibilityForCompletedSaves": true
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m20_02",
+          "targetName": "万古沉眠古棺",
+          "required": 1,
+          "explicitAuthorityTracking": false,
+          "doesNotAlterLegacyClaimEligibilityForCompletedSaves": true
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m20_03",
+          "targetName": "血肉重凝痕迹",
+          "required": 1,
+          "explicitAuthorityTracking": false,
+          "doesNotAlterLegacyClaimEligibilityForCompletedSaves": true
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_m20_coffin_reunion_dissection",
+          "targetName": "古棺复生解构（十棺原初输液脉管与骨灰重聚剖解）",
+          "required": 1,
+          "explicitAuthorityTracking": true,
+          "doesNotAlterLegacyClaimEligibilityForCompletedSaves": true
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m20_06",
+          "targetName": "复生锚点总录",
+          "required": 1,
+          "explicitAuthorityTracking": false,
+          "doesNotAlterLegacyClaimEligibilityForCompletedSaves": true
+        }
+      ],
+      "implicitAuthorityNodesExplicitlyTracked": [
+        {
+          "nodeId": "node_v12_m20_coffin_reunion_dissection",
+          "title": "古棺复生解构（十棺原初输液脉管与骨灰重聚剖解）",
+          "gatesAuthorityOrLayer": "P7 / revival+L2_deep"
+        }
+      ],
+      "preservedReward": {
+        "copper": 80000000,
+        "plotFlags": [
+          "flag_v12_revival_research_done"
+        ]
+      },
+      "compatPolicy": {
+        "oldSaveClaimedOrCompletedNoRelock": true,
+        "noDuplicateLegacyReward": true,
+        "noIndirectP6OrP7HardLock": true,
+        "noOptionalSideOrNetherworldDependency": true
+      }
+    },
+    {
+      "questId": "q_v12_ch6_04_consciousness_abyss",
+      "title": "高原深渊·洞悉聚合意识本源",
+      "chapterTitle": "高原有灵",
+      "requiredMapId": "xii_m21_plateau_consciousness_abyss",
+      "prereqQuestId": "q_v12_ch6_03_slumber_court",
+      "requiredPlotFlags": [],
+      "originalObjectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m21_consciousness_spectrum",
+          "targetName": "测绘高原意识波谱",
+          "required": 1
+        }
+      ],
+      "appendedObjectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m21_01",
+          "targetName": "意识深渊入口",
+          "required": 1,
+          "explicitAuthorityTracking": false,
+          "doesNotAlterLegacyClaimEligibilityForCompletedSaves": true
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m21_02",
+          "targetName": "高原意识残响",
+          "required": 1,
+          "explicitAuthorityTracking": false,
+          "doesNotAlterLegacyClaimEligibilityForCompletedSaves": true
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m21_04",
+          "targetName": "原初物质共振",
+          "required": 1,
+          "explicitAuthorityTracking": false,
+          "doesNotAlterLegacyClaimEligibilityForCompletedSaves": true
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_m21_deep_vein_cross_verify",
+          "targetName": "深层意识交叉验证（核心深层·回流与沉渊双极互证）",
+          "required": 1,
+          "explicitAuthorityTracking": true,
+          "doesNotAlterLegacyClaimEligibilityForCompletedSaves": true
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m21_06",
+          "targetName": "局部意识投影",
+          "required": 1,
+          "explicitAuthorityTracking": false,
+          "doesNotAlterLegacyClaimEligibilityForCompletedSaves": true
+        }
+      ],
+      "implicitAuthorityNodesExplicitlyTracked": [
+        {
+          "nodeId": "node_v12_m21_deep_vein_cross_verify",
+          "title": "深层意识交叉验证（核心深层·回流与沉渊双极互证）",
+          "gatesAuthorityOrLayer": "P7 / revival+L2_deep"
+        }
+      ],
+      "preservedReward": {
+        "copper": 100000000,
+        "plotFlags": [
+          "flag_v12_ch6_core_complete"
+        ]
+      },
+      "compatPolicy": {
+        "oldSaveClaimedOrCompletedNoRelock": true,
+        "noDuplicateLegacyReward": true,
+        "noIndirectP6OrP7HardLock": true,
+        "noOptionalSideOrNetherworldDependency": true
+      }
+    },
+    {
+      "questId": "q_v12_ch6_05_severed_vein_survey",
+      "title": "高原核心 · 断脉坐标与封锁枢纽定标",
+      "chapterTitle": "高原有灵 · 核心断脉定标",
+      "requiredMapId": "xii_m21_plateau_consciousness_abyss",
+      "prereqQuestId": "q_v12_ch6_04_consciousness_abyss",
+      "requiredPlotFlags": [
+        "flag_v12_core_l2_cross_verified"
+      ],
+      "originalObjectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m21_severed_vein_topology",
+          "targetName": "完成核心断脉坐标测绘",
+          "required": 1
+        }
+      ],
+      "appendedObjectives": [],
+      "implicitAuthorityNodesExplicitlyTracked": [],
+      "preservedReward": {
+        "copper": 0,
+        "plotFlags": [
+          "flag_v12_core_l3_survey_archived"
+        ]
+      },
+      "compatPolicy": {
+        "oldSaveClaimedOrCompletedNoRelock": true,
+        "noDuplicateLegacyReward": true,
+        "noIndirectP6OrP7HardLock": true,
+        "noOptionalSideOrNetherworldDependency": true
+      }
+    }
+  ]
+}

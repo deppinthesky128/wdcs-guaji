@@ -1,0 +1,122 @@
+{
+  "stage": "Stage XII-CONTENT-04-DESIGN-02",
+  "relicsCount": 12,
+  "relics": [
+    {
+      "id": "relic_xii_c04_01",
+      "name": "无名帝者铭牌",
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "sourceQuestId": "q_v12_c04_sq_01"
+    },
+    {
+      "id": "relic_xii_c04_02",
+      "name": "破碎律令碑片",
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "sourceQuestId": "q_v12_c04_sq_02"
+    },
+    {
+      "id": "relic_xii_c04_03",
+      "name": "黑暗帝军残旗",
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "sourceQuestId": "q_v12_c04_sq_03"
+    },
+    {
+      "id": "relic_xii_c04_04",
+      "name": "失落纪元兵籍",
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "sourceQuestId": "q_v12_c04_sq_04"
+    },
+    {
+      "id": "relic_xii_c04_05",
+      "name": "血源重构残卷",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "sourceQuestId": "q_v12_c04_sq_05"
+    },
+    {
+      "id": "relic_xii_c04_06",
+      "name": "十殿道统残册",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "sourceQuestId": "q_v12_c04_sq_06"
+    },
+    {
+      "id": "relic_xii_c04_07",
+      "name": "无主石殿印记",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "sourceQuestId": "q_v12_c04_sq_07"
+    },
+    {
+      "id": "relic_xii_c04_08",
+      "name": "沉眠古棺残钉",
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "sourceQuestId": "q_v12_c04_sq_08"
+    },
+    {
+      "id": "relic_xii_c04_09",
+      "name": "断裂复生锚片",
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "sourceQuestId": "q_v12_c04_sq_09"
+    },
+    {
+      "id": "relic_xii_c04_10",
+      "name": "纪元意识残晶",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "sourceQuestId": "q_v12_c04_sq_10"
+    },
+    {
+      "id": "relic_xii_c04_11",
+      "name": "深渊波谱残页",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "sourceQuestId": "q_v12_c04_sq_11"
+    },
+    {
+      "id": "relic_xii_c04_12",
+      "name": "原初共振印记",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "sourceQuestId": "q_v12_c04_sq_12"
+    }
+  ],
+  "achievements": [
+    {
+      "id": "ach_v12_c04_core_explorer",
+      "name": "核心探秘者",
+      "requiredRelicsCount": 4,
+      "copperReward": 15000000,
+      "titleUnlocked": ""
+    },
+    {
+      "id": "ach_v12_c04_eternal_tracer",
+      "name": "万古溯源者",
+      "requiredRelicsCount": 8,
+      "copperReward": 25000000,
+      "titleUnlocked": "title_v12_c04_emperor_tracer"
+    },
+    {
+      "id": "ach_v12_c04_plateau_witness",
+      "name": "高原见证者",
+      "requiredRelicsCount": 12,
+      "copperReward": 40000000,
+      "titleUnlocked": "title_v12_c04_plateau_knower"
+    }
+  ],
+  "titles": [
+    {
+      "id": "title_v12_c04_emperor_tracer",
+      "name": "万帝寻踪者",
+      "stats": {},
+      "zeroStatVerified": true,
+      "unlockCondition": "完成十殿调查并收集 ≥8 件核心遗物（ach_v12_c04_eternal_tracer + q_v12_ch6_02_stone_palaces）"
+    },
+    {
+      "id": "title_v12_c04_plateau_knower",
+      "name": "高原知命者",
+      "stats": {},
+      "zeroStatVerified": true,
+      "unlockCondition": "集齐全部 12 件核心遗物（ach_v12_c04_plateau_witness）"
+    }
+  ],
+  "titleCatalogExpansion": {
+    "from": 38,
+    "to": 40,
+    "blocksMainlineOrEndgame": false
+  }
+}

@@ -1,0 +1,664 @@
+{
+  "meta": {
+    "stage": "Stage XII-CONTENT-04-FROZEN-CONFIG-01",
+    "generatedAt": "2026-12-16T00:00:00.000Z"
+  },
+  "authoritativeTracks": [
+    {
+      "key": "consciousness",
+      "field": "researchProgress.consciousnessPct",
+      "label": "高原意识研究",
+      "min": 0,
+      "max": 100
+    },
+    {
+      "key": "primordial",
+      "field": "researchProgress.primordialPct",
+      "label": "原初本质研究",
+      "min": 0,
+      "max": 100
+    },
+    {
+      "key": "revival",
+      "field": "researchProgress.revivalPct",
+      "label": "复活机制研究",
+      "min": 0,
+      "max": 100
+    }
+  ],
+  "fourthTrackForbidden": true,
+  "preservedCoreEvidenceSpecs": [
+    {
+      "id": "ev_core_l1_seal_matrix",
+      "layer": "layer1_periphery",
+      "title": "核心外围 · 封锁阵网拓扑实证",
+      "sourceType": "node",
+      "sourceId": "node_v12_m18_perimeter_seal_telemetry",
+      "linkedTrack": "consciousness",
+      "researchPctDelta": 0,
+      "summary": "测绘万帝镇守城封锁纹路并构建外围抑蚀阵列（核心外围环境侵蚀率折减 25%）。"
+    },
+    {
+      "id": "ev_core_l1_anomaly_vector",
+      "layer": "layer1_periphery",
+      "title": "核心外围 · 石殿异常规则矢谱实证",
+      "sourceType": "node",
+      "sourceId": "node_v12_m19_palace_anomaly_array",
+      "linkedTrack": "primordial",
+      "researchPctDelta": 0,
+      "summary": "完成十座黑暗石殿异常规则与核心外围封锁线的双点校准，开启核心深层与古地府归流入口。"
+    },
+    {
+      "id": "ev_netherworld_h04_revival_origin",
+      "layer": "netherworld_h04",
+      "title": "古地府暗线 · 轮回源室复生档案实证",
+      "sourceType": "node",
+      "sourceId": "node_v12_h04_decode_revival_proof",
+      "linkedTrack": "revival",
+      "researchPctDelta": 0,
+      "summary": "破译古地府轮回源室档案并镇压轮回镇魂帝，坐实尸骸暗渠与原初复生回路的历史联系。"
+    },
+    {
+      "id": "ev_netherworld_core_return_sync",
+      "layer": "netherworld_h04",
+      "title": "古地府暗线归流 · 轮回核心并网凭证",
+      "sourceType": "node",
+      "sourceId": "node_v12_h04_netherworld_core_conduit",
+      "linkedTrack": "revival",
+      "researchPctDelta": 0,
+      "summary": "将古地府 H01–H04 实证反哺汇入第六篇核心脉图，解锁幽冥归流戒、镇祖定岳印与可选研究加速收益（不阻塞 P7）。"
+    },
+    {
+      "id": "ev_core_l2_deep_cross_verify",
+      "layer": "layer2_deep",
+      "title": "核心深层 · 回流与沉渊双极互证实证",
+      "sourceType": "node",
+      "sourceId": "node_v12_m21_deep_vein_cross_verify",
+      "linkedTrack": "consciousness",
+      "researchPctDelta": 0,
+      "summary": "将外围 L1 标定、始祖复活回路与意识深渊波谱交叉互证，锁定核心断脉坐标。"
+    },
+    {
+      "id": "ev_core_l3_severed_vein_map",
+      "layer": "layer3_severed_vein",
+      "title": "核心断脉 · 核心断脉结构与封锁枢机图谱",
+      "sourceType": "node",
+      "sourceId": "node_v12_m21_severed_vein_topology",
+      "linkedTrack": "primordial",
+      "researchPctDelta": 0,
+      "summary": "于 P7 阶段完成核心断脉结构测绘与关键认知归档（严守边界，不破坏核心网络且不提前授 P8）。"
+    }
+  ],
+  "preservedCoreDepthLayers": [
+    {
+      "id": "layer1_periphery",
+      "order": 1,
+      "title": "第一层 · 核心外围（P5）",
+      "requiredAuthority": "P5",
+      "mapIds": [
+        "xii_m18_myriad_emperor_bastion",
+        "xii_m19_dark_stone_palaces"
+      ],
+      "requiredNodeIds": [
+        "node_v12_m18_legion_orders_audit",
+        "node_v12_m18_perimeter_seal_telemetry",
+        "node_v12_m19_palaces_survey",
+        "node_v12_m19_palace_anomaly_array"
+      ],
+      "requiredEvidenceIds": [
+        "ev_core_l1_seal_matrix",
+        "ev_core_l1_anomaly_vector"
+      ],
+      "mechanicRule": "封锁遥测校准：完成外围遥测与石殿矢谱标定后激活外围抑蚀阵列（核心外围环境侵蚀率折减 25%）。",
+      "advancesGoalSummary": "形成进入核心深层（P6）及启动古地府归流印证的必要结构前置。"
+    },
+    {
+      "id": "layer2_deep",
+      "order": 2,
+      "title": "第二层 · 核心深层（P6）",
+      "requiredAuthority": "P6",
+      "mapIds": [
+        "xii_m20_ancestor_slumber_court",
+        "xii_m21_plateau_consciousness_abyss"
+      ],
+      "requiredNodeIds": [
+        "node_v12_m20_revival_circuit_study",
+        "node_v12_m21_consciousness_spectrum",
+        "node_v12_m21_deep_vein_cross_verify"
+      ],
+      "requiredEvidenceIds": [
+        "ev_core_l2_deep_cross_verify"
+      ],
+      "mechanicRule": "主线双极互证：联合核心外围 L1、XII-20 复活回路与 XII-21 高原意识波谱交叉验真（古地府暗线为可选加速支线）。",
+      "advancesGoalSummary": "形成进入核心断脉区域（P7）的闭环依据，推动 P6→P7 权威晋升。"
+    },
+    {
+      "id": "layer3_severed_vein",
+      "order": 3,
+      "title": "第三层 · 核心断脉区域（P7）",
+      "requiredAuthority": "P7",
+      "mapIds": [
+        "xii_m21_plateau_consciousness_abyss"
+      ],
+      "requiredNodeIds": [
+        "node_v12_m21_severed_vein_topology"
+      ],
+      "requiredEvidenceIds": [
+        "ev_core_l3_severed_vein_map"
+      ],
+      "mechanicRule": "断脉拓扑认知：严格限定于 P7 权能下测绘断脉节点与封锁机制，不破坏核心网络且绝不提前授予 P8。",
+      "advancesGoalSummary": "圆满收束 Batch4-C 核心认知成果，为后续高阶进程保留结构接口。"
+    }
+  ],
+  "newCoreEvidenceSpecs": [
+    {
+      "evidenceId": "ev_core_order_stele",
+      "title": "万古秩序碑",
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "sourceNodeId": "node_v12_c04_m17_02",
+      "displayIndex": "17-01",
+      "researchPctDelta": 0,
+      "createsFourthTrack": false,
+      "note": "CFG-H: 新增 ev_core_* 线索实证直接研究百分比增量严格为 0，用于剧情建档与机制线索展示，不改动三系既定研究配比。"
+    },
+    {
+      "evidenceId": "ev_core_order_array",
+      "title": "黑暗律令古阵",
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "sourceNodeId": "node_v12_c04_m17_03",
+      "displayIndex": "17-02",
+      "researchPctDelta": 0,
+      "createsFourthTrack": false,
+      "note": "CFG-H: 新增 ev_core_* 线索实证直接研究百分比增量严格为 0，用于剧情建档与机制线索展示，不改动三系既定研究配比。"
+    },
+    {
+      "evidenceId": "ev_core_order_echo",
+      "title": "秩序之外的残响",
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "sourceNodeId": "node_v12_c04_m17_10",
+      "displayIndex": "17-10",
+      "researchPctDelta": 0,
+      "createsFourthTrack": false,
+      "note": "CFG-H: 新增 ev_core_* 线索实证直接研究百分比增量严格为 0，用于剧情建档与机制线索展示，不改动三系既定研究配比。"
+    },
+    {
+      "evidenceId": "ev_core_order_bastion_hub",
+      "title": "万帝镇守中枢",
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "sourceNodeId": "node_v12_c04_m18_04",
+      "displayIndex": "18-04",
+      "researchPctDelta": 0,
+      "createsFourthTrack": false,
+      "note": "CFG-H: 新增 ev_core_* 线索实证直接研究百分比增量严格为 0，用于剧情建档与机制线索展示，不改动三系既定研究配比。"
+    },
+    {
+      "evidenceId": "ev_core_order_underground_eye",
+      "title": "万帝城地下阵眼",
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "sourceNodeId": "node_v12_c04_m18_14",
+      "displayIndex": "18-14",
+      "researchPctDelta": 0,
+      "createsFourthTrack": false,
+      "note": "CFG-H: 新增 ev_core_* 线索实证直接研究百分比增量严格为 0，用于剧情建档与机制线索展示，不改动三系既定研究配比。"
+    },
+    {
+      "evidenceId": "ev_core_palace_blood",
+      "title": "血源殿",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "sourceNodeId": "node_v12_c04_m19_02",
+      "displayIndex": "19-02",
+      "researchPctDelta": 0,
+      "createsFourthTrack": false,
+      "note": "CFG-H: 新增 ev_core_* 线索实证直接研究百分比增量严格为 0，用于剧情建档与机制线索展示，不改动三系既定研究配比。"
+    },
+    {
+      "evidenceId": "ev_core_palace_wither",
+      "title": "枯寂殿",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "sourceNodeId": "node_v12_c04_m19_03",
+      "displayIndex": "19-03",
+      "researchPctDelta": 0,
+      "createsFourthTrack": false,
+      "note": "CFG-H: 新增 ev_core_* 线索实证直接研究百分比增量严格为 0，用于剧情建档与机制线索展示，不改动三系既定研究配比。"
+    },
+    {
+      "evidenceId": "ev_core_palace_erosion",
+      "title": "蚀道殿",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "sourceNodeId": "node_v12_c04_m19_04",
+      "displayIndex": "19-04",
+      "researchPctDelta": 0,
+      "createsFourthTrack": false,
+      "note": "CFG-H: 新增 ev_core_* 线索实证直接研究百分比增量严格为 0，用于剧情建档与机制线索展示，不改动三系既定研究配比。"
+    },
+    {
+      "evidenceId": "ev_core_palace_cycle",
+      "title": "轮灭殿",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "sourceNodeId": "node_v12_c04_m19_05",
+      "displayIndex": "19-05",
+      "researchPctDelta": 0,
+      "createsFourthTrack": false,
+      "note": "CFG-H: 新增 ev_core_* 线索实证直接研究百分比增量严格为 0，用于剧情建档与机制线索展示，不改动三系既定研究配比。"
+    },
+    {
+      "evidenceId": "ev_core_palace_void",
+      "title": "虚无殿",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "sourceNodeId": "node_v12_c04_m19_06",
+      "displayIndex": "19-06",
+      "researchPctDelta": 0,
+      "createsFourthTrack": false,
+      "note": "CFG-H: 新增 ev_core_* 线索实证直接研究百分比增量严格为 0，用于剧情建档与机制线索展示，不改动三系既定研究配比。"
+    },
+    {
+      "evidenceId": "ev_core_palace_burial",
+      "title": "葬世殿",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "sourceNodeId": "node_v12_c04_m19_07",
+      "displayIndex": "19-07",
+      "researchPctDelta": 0,
+      "createsFourthTrack": false,
+      "note": "CFG-H: 新增 ev_core_* 线索实证直接研究百分比增量严格为 0，用于剧情建档与机制线索展示，不改动三系既定研究配比。"
+    },
+    {
+      "evidenceId": "ev_core_palace_soul",
+      "title": "魂寂殿",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "sourceNodeId": "node_v12_c04_m19_08",
+      "displayIndex": "19-08",
+      "researchPctDelta": 0,
+      "createsFourthTrack": false,
+      "note": "CFG-H: 新增 ev_core_* 线索实证直接研究百分比增量严格为 0，用于剧情建档与机制线索展示，不改动三系既定研究配比。"
+    },
+    {
+      "evidenceId": "ev_core_palace_reversal",
+      "title": "逆命殿",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "sourceNodeId": "node_v12_c04_m19_09",
+      "displayIndex": "19-09",
+      "researchPctDelta": 0,
+      "createsFourthTrack": false,
+      "note": "CFG-H: 新增 ev_core_* 线索实证直接研究百分比增量严格为 0，用于剧情建档与机制线索展示，不改动三系既定研究配比。"
+    },
+    {
+      "evidenceId": "ev_core_palace_defilement",
+      "title": "万秽殿",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "sourceNodeId": "node_v12_c04_m19_10",
+      "displayIndex": "19-10",
+      "researchPctDelta": 0,
+      "createsFourthTrack": false,
+      "note": "CFG-H: 新增 ev_core_* 线索实证直接研究百分比增量严格为 0，用于剧情建档与机制线索展示，不改动三系既定研究配比。"
+    },
+    {
+      "evidenceId": "ev_core_palace_origin",
+      "title": "归源殿",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "sourceNodeId": "node_v12_c04_m19_11",
+      "displayIndex": "19-11",
+      "researchPctDelta": 0,
+      "createsFourthTrack": false,
+      "note": "CFG-H: 新增 ev_core_* 线索实证直接研究百分比增量严格为 0，用于剧情建档与机制线索展示，不改动三系既定研究配比。"
+    },
+    {
+      "evidenceId": "ev_core_palace_11th_record",
+      "title": "被封存的第十一份记录",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "sourceNodeId": "node_v12_c04_m19_19",
+      "displayIndex": "19-19",
+      "researchPctDelta": 0,
+      "createsFourthTrack": false,
+      "note": "CFG-H: 新增 ev_core_* 线索实证直接研究百分比增量严格为 0，用于剧情建档与机制线索展示，不改动三系既定研究配比。"
+    },
+    {
+      "evidenceId": "ev_core_coffin_shell",
+      "title": "万古沉眠古棺",
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "sourceNodeId": "node_v12_c04_m20_02",
+      "displayIndex": "20-02",
+      "researchPctDelta": 0,
+      "createsFourthTrack": false,
+      "note": "CFG-H: 新增 ev_core_* 线索实证直接研究百分比增量严格为 0，用于剧情建档与机制线索展示，不改动三系既定研究配比。"
+    },
+    {
+      "evidenceId": "ev_core_coffin_flesh",
+      "title": "血肉重凝痕迹",
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "sourceNodeId": "node_v12_c04_m20_03",
+      "displayIndex": "20-03",
+      "researchPctDelta": 0,
+      "createsFourthTrack": false,
+      "note": "CFG-H: 新增 ev_core_* 线索实证直接研究百分比增量严格为 0，用于剧情建档与机制线索展示，不改动三系既定研究配比。"
+    },
+    {
+      "evidenceId": "ev_core_coffin_anchor",
+      "title": "复生锚点总录",
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "sourceNodeId": "node_v12_c04_m20_06",
+      "displayIndex": "20-06",
+      "researchPctDelta": 0,
+      "createsFourthTrack": false,
+      "note": "CFG-H: 新增 ev_core_* 线索实证直接研究百分比增量严格为 0，用于剧情建档与机制线索展示，不改动三系既定研究配比。"
+    },
+    {
+      "evidenceId": "ev_core_coffin_interrupt",
+      "title": "古棺供能干扰",
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "sourceNodeId": "node_v12_c04_m20_10",
+      "displayIndex": "20-10",
+      "researchPctDelta": 0,
+      "createsFourthTrack": false,
+      "note": "CFG-H: 新增 ev_core_* 线索实证直接研究百分比增量严格为 0，用于剧情建档与机制线索展示，不改动三系既定研究配比。"
+    },
+    {
+      "evidenceId": "ev_core_consciousness_echo",
+      "title": "高原意识残响",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "sourceNodeId": "node_v12_c04_m21_02",
+      "displayIndex": "21-02",
+      "researchPctDelta": 0,
+      "createsFourthTrack": false,
+      "note": "CFG-H: 新增 ev_core_* 线索实证直接研究百分比增量严格为 0，用于剧情建档与机制线索展示，不改动三系既定研究配比。"
+    },
+    {
+      "evidenceId": "ev_core_consciousness_resonance",
+      "title": "原初物质共振",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "sourceNodeId": "node_v12_c04_m21_04",
+      "displayIndex": "21-04",
+      "researchPctDelta": 0,
+      "createsFourthTrack": false,
+      "note": "CFG-H: 新增 ev_core_* 线索实证直接研究百分比增量严格为 0，用于剧情建档与机制线索展示，不改动三系既定研究配比。"
+    },
+    {
+      "evidenceId": "ev_core_consciousness_projection",
+      "title": "局部意识投影",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "sourceNodeId": "node_v12_c04_m21_06",
+      "displayIndex": "21-06",
+      "researchPctDelta": 0,
+      "createsFourthTrack": false,
+      "note": "CFG-H: 新增 ev_core_* 线索实证直接研究百分比增量严格为 0，用于剧情建档与机制线索展示，不改动三系既定研究配比。"
+    }
+  ],
+  "daoTraceConservation": {
+    "volume12TotalDaoTrace": 150,
+    "coreFiveMapsDaoTrace": 35,
+    "c04AddedDaoTrace": 0,
+    "preservedCoreSources": [
+      {
+        "id": "dao_node_m17",
+        "category": "exploration_node",
+        "amount": 2,
+        "triggerType": "node",
+        "triggerTargetId": "node_v12_m17_unseal_core_gate",
+        "oneTime": true,
+        "chapterOrStage": "第五篇·缓冲地带（半步祭道六重）",
+        "mapId": "xii_m17_ancestor_slumber_gate",
+        "label": "始祖沉眠门庭·启封核心门户"
+      },
+      {
+        "id": "dao_quest_ch5_04",
+        "category": "quest",
+        "amount": 2,
+        "triggerType": "quest",
+        "triggerTargetId": "q_v12_ch5_04_slumber_gate",
+        "oneTime": true,
+        "chapterOrStage": "第五篇·缓冲地带（半步祭道六重）",
+        "mapId": "xii_m17_ancestor_slumber_gate",
+        "label": "主线·始祖沉眠门庭启封高原核心"
+      },
+      {
+        "id": "dao_node_m18",
+        "category": "exploration_node",
+        "amount": 3,
+        "triggerType": "node",
+        "triggerTargetId": "node_v12_m18_legion_orders_audit",
+        "oneTime": true,
+        "chapterOrStage": "第六篇·高原核心（半步祭道七重）",
+        "mapId": "xii_m18_myriad_emperor_bastion",
+        "label": "万帝镇守城·调兵令核查"
+      },
+      {
+        "id": "dao_quest_ch6_01",
+        "category": "quest",
+        "amount": 1,
+        "triggerType": "quest",
+        "triggerTargetId": "q_v12_ch6_01_bastion",
+        "oneTime": true,
+        "chapterOrStage": "第六篇·高原核心（半步祭道七重）",
+        "mapId": "xii_m18_myriad_emperor_bastion",
+        "label": "主线·万帝镇守城外围贯通"
+      },
+      {
+        "id": "dao_node_m19",
+        "category": "exploration_node",
+        "amount": 3,
+        "triggerType": "node",
+        "triggerTargetId": "node_v12_m19_palaces_survey",
+        "oneTime": true,
+        "chapterOrStage": "第六篇·高原核心（半步祭道七重）",
+        "mapId": "xii_m19_dark_stone_palaces",
+        "label": "黑暗石殿·始祖宫阙测绘"
+      },
+      {
+        "id": "dao_boss_core_palace",
+        "category": "boss_victory",
+        "amount": 4,
+        "triggerType": "boss",
+        "triggerTargetId": "v12_boss_core_palace_emperor",
+        "oneTime": true,
+        "chapterOrStage": "第六篇·高原核心（半步祭道七重）",
+        "mapId": "xii_m19_dark_stone_palaces",
+        "label": "首破·始祖亲随镇殿仙帝"
+      },
+      {
+        "id": "dao_quest_ch6_02",
+        "category": "quest",
+        "amount": 1,
+        "triggerType": "quest",
+        "triggerTargetId": "q_v12_ch6_02_stone_palaces",
+        "oneTime": true,
+        "chapterOrStage": "第六篇·高原核心（半步祭道七重）",
+        "mapId": "xii_m19_dark_stone_palaces",
+        "label": "主线·黑暗石殿群外围闭环"
+      },
+      {
+        "id": "dao_node_m20",
+        "category": "exploration_node",
+        "amount": 4,
+        "triggerType": "node",
+        "triggerTargetId": "node_v12_m20_revival_circuit_study",
+        "oneTime": true,
+        "chapterOrStage": "第六篇·高原核心（半步祭道七至八重）",
+        "mapId": "xii_m20_ancestor_slumber_court",
+        "label": "始祖沉眠庭·复活回路解析"
+      },
+      {
+        "id": "dao_node_m20_dissect",
+        "category": "exploration_node",
+        "amount": 3,
+        "triggerType": "node",
+        "triggerTargetId": "node_v12_m20_coffin_reunion_dissection",
+        "oneTime": true,
+        "chapterOrStage": "第六篇·高原核心（半步祭道八重）",
+        "mapId": "xii_m20_ancestor_slumber_court",
+        "label": "始祖沉眠庭·古棺复活回路深剖"
+      },
+      {
+        "id": "dao_quest_ch6_03",
+        "category": "quest",
+        "amount": 3,
+        "triggerType": "quest",
+        "triggerTargetId": "q_v12_ch6_03_slumber_court",
+        "oneTime": true,
+        "chapterOrStage": "第六篇·高原核心（半步祭道八重）",
+        "mapId": "xii_m20_ancestor_slumber_court",
+        "label": "主线·始祖沉眠庭破解复活回路"
+      },
+      {
+        "id": "dao_node_m21",
+        "category": "exploration_node",
+        "amount": 4,
+        "triggerType": "node",
+        "triggerTargetId": "node_v12_m21_consciousness_spectrum",
+        "oneTime": true,
+        "chapterOrStage": "第六篇·高原核心（半步祭道八重）",
+        "mapId": "xii_m21_plateau_consciousness_abyss",
+        "label": "高原深渊·聚合意识频谱测绘"
+      },
+      {
+        "id": "dao_quest_ch6_04",
+        "category": "quest",
+        "amount": 3,
+        "triggerType": "quest",
+        "triggerTargetId": "q_v12_ch6_04_consciousness_abyss",
+        "oneTime": true,
+        "chapterOrStage": "第六篇·高原核心（半步祭道八重）",
+        "mapId": "xii_m21_plateau_consciousness_abyss",
+        "label": "主线·高原深渊洞悉聚合意识本源"
+      },
+      {
+        "id": "dao_quest_ch6_05",
+        "category": "quest",
+        "amount": 2,
+        "triggerType": "quest",
+        "triggerTargetId": "q_v12_ch6_05_severed_vein_survey",
+        "oneTime": true,
+        "chapterOrStage": "第六篇·高原核心（半步祭道八重）",
+        "mapId": "xii_m21_plateau_consciousness_abyss",
+        "label": "主线·P7 断脉坐标与封锁枢纽定标"
+      }
+    ]
+  },
+  "l2DemandConservation": {
+    "totalL2Required": 199,
+    "c03ContinuousNodesActive": [
+      "node_v12_m14_isolation_sampling_station",
+      "node_v12_m15_ten_fiends_dao_residue",
+      "node_v12_m16_jidao_severing_primordial_source"
+    ],
+    "c04OneTimeL2Added": 12,
+    "c04RepeatSubsequentL2": 0
+  },
+  "authorityMatrixP4ToP10": [
+    {
+      "level": "P4",
+      "order": 4,
+      "code": "P4",
+      "title": "十凶试锋权能",
+      "summary": "连破六凶并击退安澜仙帝态后授予，授权迎战祭道态安澜、启封祖庭门户并冲刺半步四/五重。",
+      "grantedCapabilities": [
+        "迎战【暗雾祭道 · 安澜】与剩余十凶，通行 XII-17 祖庭沉眠门户",
+        "执行 R29 内部突破：【半步祭道四重】【半步祭道五重】"
+      ],
+      "prerequisiteLevel": "P3",
+      "evidenceSummary": "击败至少 6 位十凶、击退安澜仙帝态、完成 XII-14/15 采样解析节点，且道痕感悟 ≥ 55。",
+      "denialReason": "权限不足（需 P4 十凶试锋权能）：须先击败 ≥6 位十凶、击退仙帝态安澜、完成采样分析且道痕 ≥ 55。",
+      "exactCodeChecksIn": "evaluateV12AuthorityTierEvidence (src/game/systems/volume12System.ts:1612)"
+    },
+    {
+      "level": "P5",
+      "order": 5,
+      "code": "P5",
+      "title": "轮回调查与核心准入权能",
+      "summary": "肃清十凶与祭道安澜后授予，准入高原核心外殿、古地府轮回源室谜题及半步祭道六重。",
+      "grantedCapabilities": [
+        "通行与探索古地府轮回源室（XII-H04）、破解古地府档案谜题并讨伐轮回伪主",
+        "执行复活研究主动动作：【古地府残印破译】",
+        "通行与探索高原核心前段（XII-18~19）并执行【半步祭道六重】突破"
+      ],
+      "prerequisiteLevel": "P4",
+      "evidenceSummary": "十凶全部肃清（10/10）、击退祭道安澜、完成 XII-17 门户启封，且道痕感悟 ≥ 80。",
+      "denialReason": "权限不足（需 P5 轮回调查与核心准入权能）：须完成十凶全部镇压、击退祭道安澜与第五篇缓冲主线。",
+      "exactCodeChecksIn": "evaluateV12AuthorityTierEvidence (src/game/systems/volume12System.ts:1612)"
+    },
+    {
+      "level": "P6",
+      "order": 6,
+      "code": "P6",
+      "title": "复活机制解析权能",
+      "summary": "完成核心外围双层测绘并攻破核心古殿首领后授予，准入核心深层（XII-20/21）与古地府归流互证。",
+      "grantedCapabilities": [
+        "通行与探索高原核心深层（XII-20~21）以解析复活回路与高原意识频谱",
+        "执行古地府暗线归流并入核心脉图（XII-H04）与核心双极互证",
+        "执行 R29 内部突破：【半步祭道七重】"
+      ],
+      "prerequisiteLevel": "P5",
+      "evidenceSummary": "完成 XII-18/19 核心外围全节点（含封锁阵网遥测与石殿矢谱标定）、击败核心古殿首领、主线 CH6 前段通关，且道痕感悟 ≥ 90。",
+      "denialReason": "权限不足（需 P6 复活机制解析权能）：须完成核心外围全探查闭环、击败核心古殿之主且道痕 ≥ 90。",
+      "exactCodeChecksIn": "evaluateV12AuthorityTierEvidence (src/game/systems/volume12System.ts:1612)"
+    },
+    {
+      "level": "P7",
+      "order": 7,
+      "code": "P7",
+      "title": "核心断脉认知与祭坛外围权能",
+      "summary": "完成核心外围 L1 与核心深层 L2 双极互证后授予，开放核心第三层断脉区域与祭坛外围通行（古地府为独立可选支线，不阻塞 P7）。",
+      "grantedCapabilities": [
+        "深入高原核心第三层【核心断脉区域】完成断脉坐标与封锁枢纽测绘",
+        "执行三路线高阶研究合成动作（原初深阶/复活终裁/高原意识终阶合成）",
+        "通行与探索黑暗祭坛外围（XII-22）并迎战祭坛护法安澜；执行【半步祭道八重】突破"
+      ],
+      "prerequisiteLevel": "P6",
+      "evidenceSummary": "完成 XII-18/19 核心外围 L1、XII-20/21 核心深层及双极互证、第六篇主线通关、意识 ≥ 75%、原初 ≥ 20%、复活 ≥ 60% 且道痕 ≥ 103（古地府支线可选）。",
+      "denialReason": "权限不足（需 P7 核心断脉与祭坛外围权能）：须完成核心外围 L1 与核心深层 L2 双极互证、第六篇主线、研究门槛且道痕 ≥ 103。",
+      "exactCodeChecksIn": "evaluateV12AuthorityTierEvidence (src/game/systems/volume12System.ts:1612)"
+    },
+    {
+      "level": "P8",
+      "order": 8,
+      "code": "P8",
+      "title": "六印会盟与十祖殿堂权能",
+      "summary": "集齐六大圣贤真印并清扫祭坛护法后授予，开放十祖遗忘殿堂与半步祭道九重极境。",
+      "grantedCapabilities": [
+        "通行与探索十祖遗忘殿堂（XII-23）并直面十大始祖",
+        "执行 R29 内部突破：【半步祭道九重】"
+      ],
+      "prerequisiteLevel": "P7",
+      "evidenceSummary": "完成 XII-22 圣贤会盟节点、击败护法安澜、集齐 6 枚圣贤印记，且道痕感悟 ≥ 120。",
+      "denialReason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。",
+      "exactCodeChecksIn": "evaluateV12AuthorityTierEvidence (src/game/systems/volume12System.ts:1612)"
+    },
+    {
+      "level": "P9",
+      "order": 9,
+      "code": "P9",
+      "title": "祭道初阶与终极祭坛准入权能",
+      "summary": "研究悉数跨过 75% 且镇压初尊始祖后授予，正式踏入祭道领域并取得终极祭坛准入资格。",
+      "grantedCapabilities": [
+        "执行 R29 内部突破：【祭道初成】【祭道稳固】",
+        "通行与探索终极地点【XII-24 原初终极祭坛】并探查铜棺余烬节点"
+      ],
+      "prerequisiteLevel": "P8",
+      "evidenceSummary": "至少镇压 1 位十大始祖、三条研究路线均 ≥ 75%，且道痕感悟 ≥ 130。",
+      "denialReason": "权限不足（需 P9 终极祭坛准入权能）：须镇压至少 1 位始祖、三项研究均 ≥ 75% 且道痕 ≥ 130。",
+      "exactCodeChecksIn": "evaluateV12AuthorityTierEvidence (src/game/systems/volume12System.ts:1612)"
+    },
+    {
+      "level": "P10",
+      "order": 10,
+      "code": "P10",
+      "title": "终极祭坛与破源统御权能",
+      "summary": "十祖悉数镇压、道痕满盈 150 且三项研究齐达深阶后授予最高权能，解锁祭道深耕与祭坛破源权限接口。",
+      "grantedCapabilities": [
+        "执行 R29 终阶突破：【祭道深耕】",
+        "满足未来【XII-24 原初终极祭坛】最高破源权限查询校验（待 Batch 4 祭坛状态机接入）"
+      ],
+      "prerequisiteLevel": "P9",
+      "evidenceSummary": "十位始祖全数镇压、完成 XII-23/24 核心探索、三项研究均 ≥ 90%，且道痕感悟达 150。",
+      "denialReason": "权限不足（需 P10 终极破源统御权能）：须十祖全数镇压、完成 XII-23/24 探查、三项研究均 ≥ 90% 且道痕达 150。",
+      "exactCodeChecksIn": "evaluateV12AuthorityTierEvidence (src/game/systems/volume12System.ts:1612)"
+    }
+  ],
+  "trueEndingReservationForContent05": {
+    "evaluator": "evaluateV12ShatterOriginReadiness (C01..C11)",
+    "reservedForContent05": [
+      "XII-22 P7->P8 sage marks + altar protector Anlan",
+      "XII-23 P8->P9->P10 ten original ancestors (10/10)",
+      "XII-24 active shatter battle, 4 origin nodes, v12_boss_plateau_consciousness, true ending (shatter_origin), copper coffin lord unlock",
+      "Final research 100% milestones: res_con_m24_coffin_probe (10%), res_rev_m23_trace (10%), res_rev_anc_first_revival (5%), act_res_rev_ancestor_ash_decode (P8, 15%)"
+    ]
+  }
+}

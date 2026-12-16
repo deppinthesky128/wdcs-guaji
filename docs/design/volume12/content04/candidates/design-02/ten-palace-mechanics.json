@@ -1,0 +1,363 @@
+{
+  "stage": "Stage XII-CONTENT-04-DESIGN-02",
+  "status": "candidate_pending_gpt_frozen_config",
+  "effectiveAttackRule": "Reuses CONTENT-03 definition: Boss active attack event dealing positive player HP damage; multi-hit counts as 1 event; dodge/zero-damage/reflect/env-erosion excluded.",
+  "offlineParityRule": "All periodic timers, finite revives, shields, and bounded combat erosion must run identically in simulatePeriodicEncounter / offline settlement; combat erosion enters authoritative applyV12Corruption only (no bypassing 0.85 cap or 60/100 thresholds).",
+  "isolationRule": "v12BossCategory !== 'v12_ancestor'; never written to ancestorsTracker or v12AncestorVictoryEvents.",
+  "bossMechanisms": [
+    {
+      "id": "v12_boss_core_attendant_blood",
+      "name": "血源帝侍",
+      "mechName": "血肉汲取",
+      "trigger": "on_effective_boss_attack",
+      "baseParams": {
+        "healMaxHpPctPerHit": 0.008,
+        "maxHealsPerFight": 40
+      },
+      "prepParams": {
+        "prepFlag": "flag_v12_c04_prep_attendant_blood",
+        "healMaxHpPctPerHit": 0.0056
+      },
+      "stateFields": [
+        "healTriggerCount",
+        "totalHealAmount"
+      ],
+      "termination": "Finite 40-hit cap + boss HP <= 0",
+      "hud": "血肉汲取：每次有效攻击回血 0.8%（准备后 0.56%）",
+      "testScenarios": [
+        "verify heal capped at maxHp",
+        "verify 40-hit cap prevents infinite stall",
+        "verify prep reduces heal by 30%"
+      ]
+    },
+    {
+      "id": "v12_boss_core_attendant_wither",
+      "name": "枯寂帝侍",
+      "mechName": "生机枯竭",
+      "trigger": "periodic_12s_initial_6s",
+      "baseParams": {
+        "intervalSec": 12,
+        "initialOffsetSec": 6,
+        "durationSec": 6,
+        "playerHealReduction": 0.35
+      },
+      "prepParams": {
+        "prepFlag": "flag_v12_c04_prep_attendant_wither",
+        "playerHealReduction": 0.25
+      },
+      "stateFields": [
+        "periodicClockSec",
+        "playerHealSuppressRemainingSec",
+        "playerHealSuppressRatio"
+      ],
+      "termination": "6s finite window; cleared on combat end",
+      "hud": "生机枯竭：玩家恢复效率 -35%（准备后 -25%）",
+      "testScenarios": [
+        "verify 6s first trigger & 12s cycle",
+        "verify Debuff clears after 6s"
+      ]
+    },
+    {
+      "id": "v12_boss_core_attendant_erosion",
+      "name": "蚀道帝侍",
+      "mechName": "道则污染",
+      "trigger": "on_effective_boss_attack_6_stacks",
+      "baseParams": {
+        "triggerStacks": 6,
+        "durationSec": 5,
+        "playerOutputSuppressRatio": 0.25
+      },
+      "prepParams": {
+        "prepFlag": "flag_v12_c04_prep_attendant_erosion",
+        "playerOutputSuppressRatio": 0.18
+      },
+      "stateFields": [
+        "stacks",
+        "playerOutputSuppressRemainingSec",
+        "playerOutputSuppressRatio"
+      ],
+      "termination": "5s finite window; no stack during active window; clears on end",
+      "hud": "道则污染：叠层 0/6 → 满层输出 -25%（5s）",
+      "testScenarios": [
+        "verify 6 effective attacks trigger 5s -25%",
+        "verify stacks reset after window"
+      ]
+    },
+    {
+      "id": "v12_boss_core_attendant_cycle",
+      "name": "轮灭帝侍",
+      "mechName": "轮灭重凝",
+      "trigger": "on_fatal_hp_0_once",
+      "baseParams": {
+        "maxRevives": 1,
+        "reviveHpRatio": 0.3,
+        "recondenseSec": 2.0
+      },
+      "prepParams": {
+        "prepFlag": "flag_v12_c04_prep_attendant_cycle",
+        "reviveHpRatio": 0.2
+      },
+      "stateFields": [
+        "revivesUsed",
+        "recondensingRemainingSec"
+      ],
+      "termination": "Strict maxRevives=1; does NOT enter C03 R0-R4 table",
+      "hud": "轮灭重凝：1次有限复生（30%/准备后20% HP，停顿2s）",
+      "testScenarios": [
+        "verify revivesUsed===1 hard stop",
+        "verify rewards only on 2nd kill"
+      ]
+    },
+    {
+      "id": "v12_boss_core_attendant_void",
+      "name": "虚无帝侍",
+      "mechName": "虚实交替",
+      "trigger": "periodic_8s_alternating",
+      "baseParams": {
+        "intervalSec": 8,
+        "voidDmgReduction": 0.3,
+        "solidAtkMult": 1.2
+      },
+      "prepParams": {
+        "prepFlag": "flag_v12_c04_prep_attendant_void",
+        "voidDmgReduction": 0.2,
+        "solidAtkMult": 1.12
+      },
+      "stateFields": [
+        "formMode",
+        "formTimerSec"
+      ],
+      "termination": "8s alternating; never 100% invuln; timer not reset by hit",
+      "hud": "虚实交替：虚化减伤30% / 实体攻+20%（8s轮换）",
+      "testScenarios": [
+        "verify 8s toggle without attack timer reset",
+        "verify prep reduces 30%->20%"
+      ]
+    },
+    {
+      "id": "v12_boss_core_attendant_burial",
+      "name": "葬世帝侍",
+      "mechName": "纪元葬压",
+      "trigger": "on_effective_boss_attack_8_stacks",
+      "baseParams": {
+        "triggerStacks": 8,
+        "specialAtkMult": 1.6
+      },
+      "prepParams": {
+        "prepFlag": "flag_v12_c04_prep_attendant_burial",
+        "specialAtkMult": 1.35
+      },
+      "stateFields": [
+        "stacks",
+        "specialAttackPending"
+      ],
+      "termination": "Replaces next normal attack only; clears stacks",
+      "hud": "纪元葬压：葬压 0/8 → 下击 ×1.60（准备后 ×1.35）",
+      "testScenarios": [
+        "verify 8th hit arms 9th hit 1.60x",
+        "verify no extra free attack"
+      ]
+    },
+    {
+      "id": "v12_boss_core_attendant_soul",
+      "name": "魂寂帝侍",
+      "mechName": "神魂寂灭",
+      "trigger": "periodic_14s_initial_7s",
+      "baseParams": {
+        "intervalSec": 14,
+        "initialOffsetSec": 7,
+        "durationSec": 6,
+        "playerOutputSuppressRatio": 0.3
+      },
+      "prepParams": {
+        "prepFlag": "flag_v12_c04_prep_attendant_soul",
+        "durationSec": 4
+      },
+      "stateFields": [
+        "periodicClockSec",
+        "playerOutputSuppressRemainingSec"
+      ],
+      "termination": "6s (4s with prep) finite suppress then 8s/10s clear window",
+      "hud": "神魂寂灭：周期输出 -30%（6s，准备后4s）",
+      "testScenarios": [
+        "verify prep shortens 6s->4s",
+        "verify clean recovery window"
+      ]
+    },
+    {
+      "id": "v12_boss_core_attendant_reversal",
+      "name": "逆命帝侍",
+      "mechName": "逆命回溯",
+      "trigger": "on_hp_threshold_0.35_once",
+      "baseParams": {
+        "thresholdRatio": 0.35,
+        "healMaxHpPct": 0.15,
+        "maxTriggers": 1
+      },
+      "prepParams": {
+        "prepFlag": "flag_v12_c04_prep_attendant_reversal",
+        "healMaxHpPct": 0.08
+      },
+      "stateFields": [
+        "reversalTriggered"
+      ],
+      "termination": "Single-use per fight; does not clear debuffs; capped at maxHp",
+      "hud": "逆命回溯：35%HP一次性恢复 15%（准备后 8%）",
+      "testScenarios": [
+        "verify high-DPS single hit still triggers at <=35% unless 1-shot",
+        "verify never triggers twice"
+      ]
+    },
+    {
+      "id": "v12_boss_core_attendant_defilement",
+      "name": "万秽帝侍",
+      "mechName": "不祥侵染",
+      "trigger": "periodic_10s_initial_5s_capped_6",
+      "baseParams": {
+        "intervalSec": 10,
+        "initialOffsetSec": 5,
+        "rawErosionPerTick": 3.0,
+        "maxTriggers": 6
+      },
+      "prepParams": {
+        "prepFlag": "flag_v12_c04_prep_attendant_defilement",
+        "rawErosionPerTick": 2.1
+      },
+      "stateFields": [
+        "periodicClockSec",
+        "erosionTriggerCount"
+      ],
+      "termination": "Capped at 6 triggers/fight; routed via applyV12Corruption",
+      "hud": "不祥侵染：每10s附加有限侵蚀（上限6次）",
+      "testScenarios": [
+        "verify 0.85 resist reduces 3.0->0.45",
+        "verify offline 60 cap respected"
+      ]
+    },
+    {
+      "id": "v12_boss_core_attendant_origin",
+      "name": "归源帝侍",
+      "mechName": "本源护持",
+      "trigger": "periodic_12s_initial_6s_max_2",
+      "baseParams": {
+        "intervalSec": 12,
+        "initialOffsetSec": 6,
+        "shieldMaxHpRatio": 0.1,
+        "maxShields": 2
+      },
+      "prepParams": {
+        "prepFlag": "flag_v12_c04_prep_attendant_origin",
+        "shieldMaxHpRatio": 0.07
+      },
+      "stateFields": [
+        "periodicClockSec",
+        "shieldHp",
+        "shieldCount"
+      ],
+      "termination": "Max 2 shields; skipped if shieldHp > 0 without consuming count",
+      "hud": "本源护持：10%HP护盾（最多2次，准备后7%）",
+      "testScenarios": [
+        "verify max 2 shields",
+        "verify active shield skips without consuming count"
+      ]
+    },
+    {
+      "id": "v12_boss_core_city_warden",
+      "name": "万帝镇守使",
+      "mechName": "三重镇守阵（御阵/战阵/源阵）",
+      "trigger": "always_plus_periodic_10s",
+      "baseParams": {
+        "guardDmgRed": 0.2,
+        "warIntervalSec": 10,
+        "warDurationSec": 5,
+        "warAtkMult": 1.25,
+        "sourceIntervalSec": 10,
+        "sourceShieldRatio": 0.08,
+        "maxShields": 2
+      },
+      "prepParams": {
+        "guardFlag": "flag_v12_c04_prep_warden_guard",
+        "guardDmgRed": 0.1,
+        "warFlag": "flag_v12_c04_prep_warden_war",
+        "warAtkMult": 1.12,
+        "sourceFlag": "flag_v12_c04_prep_warden_source",
+        "sourceShieldRatio": 0.05
+      },
+      "stateFields": [
+        "wardArrayFlags",
+        "shieldHp",
+        "shieldCount"
+      ],
+      "termination": "Optional Boss; never gates P6",
+      "hud": "三重镇守阵：御阵/战阵/源阵",
+      "testScenarios": [
+        "verify P6 achievable without killing warden",
+        "verify 3 independent prep flags"
+      ]
+    },
+    {
+      "id": "v12_boss_core_palace_emperor",
+      "name": "始祖亲随镇殿仙帝",
+      "mechName": "未破意识增幅",
+      "trigger": "combat_start_snapshot",
+      "baseParams": {
+        "atkMult": 1.2,
+        "dmgReduction": 0.1667,
+        "hpMult": 1.0
+      },
+      "prepParams": {
+        "partialFlag": "flag_v12_c04_palace_study_partial",
+        "partialAtkMult": 1.1,
+        "partialDmgRed": 0.0909,
+        "fullFlag": "flag_v12_c04_puz_k06_cleared",
+        "fullAtkMult": 1.0,
+        "fullDmgRed": 0.0
+      },
+      "stateFields": [
+        "consciousnessBoostLevel"
+      ],
+      "termination": "Base stats untouched; K06 removes boost completely",
+      "hud": "意识干预增幅：+20% → +10% → 0%（K06破除）",
+      "testScenarios": [
+        "verify base HP 8.0e27 unchanged",
+        "verify K06 removes +20% ATK/DR"
+      ]
+    },
+    {
+      "id": "v12_boss_core_consciousness_echo",
+      "name": "高原意识·深渊投影",
+      "mechName": "20s三态意识循环",
+      "trigger": "periodic_20s_cycle_8_6_6",
+      "baseParams": {
+        "condenseSec": 8,
+        "condenseDmgRed": 0.35,
+        "suppressSec": 6,
+        "playerOutputSuppressRatio": 0.25,
+        "rawErosion": 2.5,
+        "unstableSec": 6,
+        "unstableVulnBonus": 0.2
+      },
+      "prepParams": {
+        "prepFlags": [
+          "flag_v12_c04_prep_echo_condense",
+          "flag_v12_c04_prep_echo_suppress"
+        ],
+        "condenseDmgRed": 0.2,
+        "playerOutputSuppressRatio": 0.15,
+        "rawErosion": 1.5,
+        "unstableVulnBonus": 0.3
+      },
+      "stateFields": [
+        "echoPhase",
+        "echoCycleClockSec"
+      ],
+      "termination": "6s unstable window never permanently locked; distinct from XII-24",
+      "hud": "深渊投影：凝聚(8s)/压制(6s)/失稳(6s)",
+      "testScenarios": [
+        "verify 20s cycle 8/6/6",
+        "verify unstable never permanently locked",
+        "verify XII-24 untouched"
+      ]
+    }
+  ]
+}

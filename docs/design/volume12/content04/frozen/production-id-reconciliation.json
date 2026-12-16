@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "stage": "Stage XII-CONTENT-04-FROZEN-CONFIG-01",
+    "generatedAt": "2026-12-16T00:00:00.000Z",
+    "itemCount": 6
+  },
+  "reconciliations": [
+    {
+      "id": "REC-01",
+      "topic": "XII-20 深剖节点拼写冲突",
+      "geminiCandidateValue": "Stage-XII-CONTENT-04-DESIGN-02.md 正文出现 node_v12_m20_coffin_source_dissection",
+      "productionBaselineFact": "src/game/data/volume12WorldData.ts 正式ID为 node_v12_m20_coffin_reunion_dissection",
+      "formalResolution": "强制统一使用生产正式ID node_v12_m20_coffin_reunion_dissection（25s / +15% revival / K07 宿主）。"
+    },
+    {
+      "id": "REC-02",
+      "topic": "展示编号冲突 (17-01/17-05, 18-03/18-05, 20-01/20-04, 21-01/21-03)",
+      "geminiCandidateValue": "Gemini报告正文与node-mapping-86.csv序号错位",
+      "productionBaselineFact": "5个门庭至深渊既有核心主线节点需保留原ID、原耗时、原研究与原奖励",
+      "formalResolution": "依据CFG-A：node_v12_m17_unseal_core_gate 正式映射 17-05（保留2s与无前置防回锁）；m18_perimeter_seal_telemetry 映射 18-03；m20_revival_circuit_study(20-04) -> m20_coffin_reunion_dissection(20-05)；m21_consciousness_spectrum 映射 21-03。"
+    },
+    {
+      "id": "REC-03",
+      "topic": "12条支线任务ID命名冲突",
+      "geminiCandidateValue": "reward-source-ledger.csv 与 collection-c04-config.json 使用 q_v12_c04_sq_01..12",
+      "productionBaselineFact": "无旧支线；CFG-B 明文规定统一为 q_v12_c04_side_01..12",
+      "formalResolution": "正式配置全部统一为 q_v12_c04_side_01..12 与 rew_q_v12_c04_side_01..12。"
+    },
+    {
+      "id": "REC-04",
+      "topic": "十殿亲随与三大核心Boss机制被GPT裁决推翻修正",
+      "geminiCandidateValue": "轮灭30%/20%复生、血源按40次封顶、万秽3.0/2.1限6次、虚无实体也降至1.12x、万帝镇守使三重镇守阵(御/战/源)、镇殿仙帝虚构60%/30%双护盾",
+      "productionBaselineFact": "v12_boss_core_palace_emperor 在生产中 phases === []；CFG-D 由GPT重新裁定全部13位Boss唯一正式参数",
+      "formalResolution": "100%按CFG-D落盘：血源0.8%/上限20%(prep 0.56%/14%)；枯寂-35%(25%)；蚀道-25%(18%)；轮灭18%(10%)2s重凝无护盾；虚无8s互斥30%→20%且实体维持1.20x；葬世1.6x(1.35x)；魂寂6s(4s)；逆命35%限1次15%(8%)；万秽1.8(0.9)进统一权威入口；归源10%(7%)不覆盖既盾限2次；镇守使3→1层共振；镇殿仙帝phases=[]仅1.20→1.10→1.00；深渊投影8/6/6三态互斥+K09/K10独立。"
+    },
+    {
+      "id": "REC-05",
+      "topic": "K04 vs K05/K06 战前准备映射与 K06 宿主反向准备问题",
+      "geminiCandidateValue": "Gemini报告误配 K04 承担前3殿准备，且 K06 宿主 19-13 在 CSV 中写着 requiredBosses=v12_boss_core_palace_emperor（必须先杀镇殿仙帝才能解开削弱镇殿仙帝的K06）",
+      "productionBaselineFact": "K05/K06/K09/K10 必须在对应战斗前合法取得，且不得对主线引入新硬锁",
+      "formalResolution": "依据CFG-E：K04 仅作世界观推演；K05 前2阶段解1–3殿、全通解4–7殿；K06 前2阶段降镇殿仙帝至1.10x、全通归1.00x并解8–10殿；正式移除 19-13 的 requiredBosses 前置，将击杀后见证后置于隐藏节点 19-22。"
+    },
+    {
+      "id": "REC-06",
+      "topic": "12份L2样本隐藏来源不一致",
+      "geminiCandidateValue": "Gemini报告§16文字曾提及19-21与21-13，但其账本CSV实际使用 20-13 与 21-15",
+      "productionBaselineFact": "CFG-F 明确钦定 18-04 / 19-05,19-11 / 20-02,20-03,20-06,20-10,20-13 / 21-04,21-06,21-11,21-15 共12份",
+      "formalResolution": "正式配置100%采纳 CFG-F（8主线+2支线+2隐藏=12L2），确保与账本行零偏差。"
+    }
+  ]
+}

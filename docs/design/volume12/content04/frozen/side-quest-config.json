@@ -1,0 +1,547 @@
+{
+  "meta": {
+    "stage": "Stage XII-CONTENT-04-FROZEN-CONFIG-01",
+    "generatedAt": "2026-12-16T00:00:00.000Z",
+    "count": 12,
+    "distribution": {
+      "XII-17": 2,
+      "XII-18": 2,
+      "XII-19": 3,
+      "XII-20": 2,
+      "XII-21": 3
+    },
+    "totalCopper": 72000000,
+    "totalL1": 37,
+    "namingFixApplied": "统一修正 Gemini 候选 q_v12_c04_sq_01..12 为 CFG-B 规定之 q_v12_c04_side_01..12。"
+  },
+  "quests": [
+    {
+      "questId": "q_v12_c04_side_01",
+      "key": "S01",
+      "title": "无名帝者",
+      "type": "side",
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "mapCode": "XII-17",
+      "minAuthority": "P4",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "settlementSourceId": "rew_q_v12_c04_side_01",
+      "description": "追查核心门庭内端坐化道的无名镇守者生前编号与失落记忆，在抹名秩序下还原一段真名残响。",
+      "acceptConditions": {
+        "mapUnlocked": true,
+        "minAuthority": "P4",
+        "requiredPlotFlags": [
+          "flag_v12_ten_fiends_all_cleared",
+          "flag_v12_jidao_anlan_defeated"
+        ],
+        "doesNotDependOnOtherSideQuests": true
+      },
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m17_06",
+          "targetName": "无名镇守者",
+          "required": 1
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m17_07",
+          "targetName": "破碎的帝者铭牌",
+          "required": 1
+        }
+      ],
+      "rewards": {
+        "copper": 6000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 4
+          }
+        ],
+        "relicId": "relic_xii_c04_01",
+        "relicName": "无名帝者铭牌",
+        "completionFlag": "flag_v12_c04_side_01_cleared"
+      },
+      "decouplingRule": "严禁作为主线任务、P4–P10 权能或 XII-22 准入条件。"
+    },
+    {
+      "questId": "q_v12_c04_side_02",
+      "key": "S02",
+      "title": "秩序之外",
+      "type": "side",
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "mapCode": "XII-17",
+      "minAuthority": "P4",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "settlementSourceId": "rew_q_v12_c04_side_02",
+      "description": "拓印核心门庭角落里未被新规完全抹净的高原旧日律令断章，比对门庭秩序形成前后的变化。",
+      "acceptConditions": {
+        "mapUnlocked": true,
+        "minAuthority": "P4",
+        "requiredPlotFlags": [
+          "flag_v12_ten_fiends_all_cleared",
+          "flag_v12_jidao_anlan_defeated"
+        ],
+        "doesNotDependOnOtherSideQuests": true
+      },
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m17_08",
+          "targetName": "高原旧日律令",
+          "required": 1
+        }
+      ],
+      "rewards": {
+        "copper": 6000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          }
+        ],
+        "relicId": "relic_xii_c04_02",
+        "relicName": "破碎律令碑片",
+        "completionFlag": "flag_v12_c04_side_02_cleared"
+      },
+      "decouplingRule": "严禁作为主线任务、P4–P10 权能或 XII-22 准入条件。"
+    },
+    {
+      "questId": "q_v12_c04_side_03",
+      "key": "S03",
+      "title": "万帝残军",
+      "type": "side",
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "mapCode": "XII-18",
+      "minAuthority": "P5",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "settlementSourceId": "rew_q_v12_c04_side_03",
+      "description": "深入帝军残营、拾取失落残旗并完成镇守阵逆向推演；可配合 K03 进一步削弱万帝镇守使共振。",
+      "acceptConditions": {
+        "mapUnlocked": true,
+        "minAuthority": "P5",
+        "requiredPlotFlags": [],
+        "doesNotDependOnOtherSideQuests": true
+      },
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m18_07",
+          "targetName": "帝军残营",
+          "required": 1
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m18_09",
+          "targetName": "失落的帝军旗",
+          "required": 1
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m18_11",
+          "targetName": "镇守阵逆向推演",
+          "required": 1
+        }
+      ],
+      "rewards": {
+        "copper": 6000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          }
+        ],
+        "relicId": "relic_xii_c04_03",
+        "relicName": "黑暗帝军残旗",
+        "completionFlag": "flag_v12_c04_side_03_cleared"
+      },
+      "decouplingRule": "严禁作为主线任务、P4–P10 权能或 XII-22 准入条件。"
+    },
+    {
+      "questId": "q_v12_c04_side_04",
+      "key": "S04",
+      "title": "被遗忘的纪元",
+      "type": "side",
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "mapCode": "XII-18",
+      "minAuthority": "P5",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "settlementSourceId": "rew_q_v12_c04_side_04",
+      "description": "翻检镇守者兵籍与纪元大祭密档，查明无数次大祭征召背后被掩盖的真相。",
+      "acceptConditions": {
+        "mapUnlocked": true,
+        "minAuthority": "P5",
+        "requiredPlotFlags": [],
+        "doesNotDependOnOtherSideQuests": true
+      },
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m18_08",
+          "targetName": "镇守者兵籍",
+          "required": 1
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m18_10",
+          "targetName": "纪元大祭档案",
+          "required": 1
+        }
+      ],
+      "rewards": {
+        "copper": 6000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          }
+        ],
+        "relicId": "relic_xii_c04_04",
+        "relicName": "失落纪元兵籍",
+        "completionFlag": "flag_v12_c04_side_04_cleared"
+      },
+      "decouplingRule": "严禁作为主线任务、P4–P10 权能或 XII-22 准入条件。"
+    },
+    {
+      "questId": "q_v12_c04_side_05",
+      "key": "S05",
+      "title": "血肉与轮灭",
+      "type": "side",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "mapCode": "XII-19",
+      "minAuthority": "P5",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "settlementSourceId": "rew_q_v12_c04_side_05",
+      "description": "比对血源殿血肉重构实验与轮灭殿残存阵图，辨清亲随级续航与始祖真复生的界限。",
+      "acceptConditions": {
+        "mapUnlocked": true,
+        "minAuthority": "P5",
+        "requiredPlotFlags": [],
+        "doesNotDependOnOtherSideQuests": true
+      },
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m19_14",
+          "targetName": "血肉重构实验",
+          "required": 1
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m19_16",
+          "targetName": "轮回残存阵图",
+          "required": 1
+        }
+      ],
+      "rewards": {
+        "copper": 6000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          }
+        ],
+        "relicId": "relic_xii_c04_05",
+        "relicName": "血源重构残卷",
+        "completionFlag": "flag_v12_c04_side_05_cleared"
+      },
+      "decouplingRule": "严禁作为主线任务、P4–P10 权能或 XII-22 准入条件。"
+    },
+    {
+      "questId": "q_v12_c04_side_06",
+      "key": "S06",
+      "title": "十殿黑暗道统",
+      "type": "side",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "mapCode": "XII-19",
+      "minAuthority": "P5",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "settlementSourceId": "rew_q_v12_c04_side_06",
+      "description": "汇集道则污染记录与十殿总录，建档十大石殿道统在原初秩序下的系统性异化。",
+      "acceptConditions": {
+        "mapUnlocked": true,
+        "minAuthority": "P5",
+        "requiredPlotFlags": [],
+        "doesNotDependOnOtherSideQuests": true
+      },
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m19_15",
+          "targetName": "道则污染记录",
+          "required": 1
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m19_18",
+          "targetName": "黑暗道统总录",
+          "required": 1
+        }
+      ],
+      "rewards": {
+        "copper": 6000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          }
+        ],
+        "relicId": "relic_xii_c04_06",
+        "relicName": "十殿道统残册",
+        "completionFlag": "flag_v12_c04_side_06_cleared"
+      },
+      "decouplingRule": "严禁作为主线任务、P4–P10 权能或 XII-22 准入条件。"
+    },
+    {
+      "questId": "q_v12_c04_side_07",
+      "key": "S07",
+      "title": "空置的始祖之座",
+      "type": "side",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "mapCode": "XII-19",
+      "minAuthority": "P5",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "settlementSourceId": "rew_q_v12_c04_side_07",
+      "description": "探察十殿虚悬崇拜的核心方位，查明此处为何虽设十殿却无始祖亲临。",
+      "acceptConditions": {
+        "mapUnlocked": true,
+        "minAuthority": "P5",
+        "requiredPlotFlags": [],
+        "doesNotDependOnOtherSideQuests": true
+      },
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m19_17",
+          "targetName": "十殿意识共鸣",
+          "required": 1
+        }
+      ],
+      "rewards": {
+        "copper": 6000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          }
+        ],
+        "relicId": "relic_xii_c04_07",
+        "relicName": "无主石殿印记",
+        "completionFlag": "flag_v12_c04_side_07_cleared"
+      },
+      "decouplingRule": "严禁作为主线任务、P4–P10 权能或 XII-22 准入条件。"
+    },
+    {
+      "questId": "q_v12_c04_side_08",
+      "key": "S08",
+      "title": "不再醒来的古棺",
+      "type": "side",
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "mapCode": "XII-20",
+      "minAuthority": "P6",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "settlementSourceId": "rew_q_v12_c04_side_08",
+      "description": "查验庭院角落里失去意识锚定的黑石空棺，验证无锚不成复生的核心原理。",
+      "acceptConditions": {
+        "mapUnlocked": true,
+        "minAuthority": "P6",
+        "requiredPlotFlags": [],
+        "doesNotDependOnOtherSideQuests": true
+      },
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m20_07",
+          "targetName": "残缺的重凝古棺",
+          "required": 1
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m20_09",
+          "targetName": "意识回归实验",
+          "required": 1
+        }
+      ],
+      "rewards": {
+        "copper": 6000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          }
+        ],
+        "relicId": "relic_xii_c04_08",
+        "relicName": "沉眠古棺残钉",
+        "completionFlag": "flag_v12_c04_side_08_cleared"
+      },
+      "decouplingRule": "严禁作为主线任务、P4–P10 权能或 XII-22 准入条件。"
+    },
+    {
+      "questId": "q_v12_c04_side_09",
+      "key": "S09",
+      "title": "复生之外的死亡",
+      "type": "side",
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "mapCode": "XII-20",
+      "minAuthority": "P6",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "settlementSourceId": "rew_q_v12_c04_side_09",
+      "description": "测定古棺支路原初脉冲并进行局部断供实验，看清冗余回流网的全貌。",
+      "acceptConditions": {
+        "mapUnlocked": true,
+        "minAuthority": "P6",
+        "requiredPlotFlags": [],
+        "doesNotDependOnOtherSideQuests": true
+      },
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m20_08",
+          "targetName": "原初物质残留",
+          "required": 1
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m20_10",
+          "targetName": "古棺供能干扰",
+          "required": 1
+        }
+      ],
+      "rewards": {
+        "copper": 6000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          }
+        ],
+        "relicId": "relic_xii_c04_09",
+        "relicName": "断裂复生锚片",
+        "completionFlag": "flag_v12_c04_side_09_cleared"
+      },
+      "decouplingRule": "严禁作为主线任务、P4–P10 权能或 XII-22 准入条件。"
+    },
+    {
+      "questId": "q_v12_c04_side_10",
+      "key": "S10",
+      "title": "万古残梦",
+      "type": "side",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "mapCode": "XII-21",
+      "minAuthority": "P6",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "settlementSourceId": "rew_q_v12_c04_side_10",
+      "description": "打捞沉渊浮荡的旧纪元梦境残晶，记住那些在高原吞噬下仍未完全熄灭的文明火光。",
+      "acceptConditions": {
+        "mapUnlocked": true,
+        "minAuthority": "P6",
+        "requiredPlotFlags": [],
+        "doesNotDependOnOtherSideQuests": true
+      },
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m21_08",
+          "targetName": "万古纪元残梦",
+          "required": 1
+        }
+      ],
+      "rewards": {
+        "copper": 6000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          }
+        ],
+        "relicId": "relic_xii_c04_10",
+        "relicName": "纪元意识残晶",
+        "completionFlag": "flag_v12_c04_side_10_cleared"
+      },
+      "decouplingRule": "严禁作为主线任务、P4–P10 权能或 XII-22 准入条件。"
+    },
+    {
+      "questId": "q_v12_c04_side_11",
+      "key": "S11",
+      "title": "高原低语",
+      "type": "side",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "mapCode": "XII-21",
+      "minAuthority": "P6",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "settlementSourceId": "rew_q_v12_c04_side_11",
+      "description": "直面深渊中直叩元神的高原低语，拓印下非人亦非灵的混乱频谱残页。",
+      "acceptConditions": {
+        "mapUnlocked": true,
+        "minAuthority": "P6",
+        "requiredPlotFlags": [],
+        "doesNotDependOnOtherSideQuests": true
+      },
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m21_09",
+          "targetName": "高原意识低语",
+          "required": 1
+        }
+      ],
+      "rewards": {
+        "copper": 6000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          }
+        ],
+        "relicId": "relic_xii_c04_11",
+        "relicName": "深渊波谱残页",
+        "completionFlag": "flag_v12_c04_side_11_cleared"
+      },
+      "decouplingRule": "严禁作为主线任务、P4–P10 权能或 XII-22 准入条件。"
+    },
+    {
+      "questId": "q_v12_c04_side_12",
+      "key": "S12",
+      "title": "原初之外",
+      "type": "side",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "mapCode": "XII-21",
+      "minAuthority": "P6",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "settlementSourceId": "rew_q_v12_c04_side_12",
+      "description": "撕开原初波谱与物质边界的瞬间裂缝完成 K10 交叉验证，为迎战深渊投影铺平最后的弱点认知。",
+      "acceptConditions": {
+        "mapUnlocked": true,
+        "minAuthority": "P6",
+        "requiredPlotFlags": [],
+        "doesNotDependOnOtherSideQuests": true
+      },
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m21_10",
+          "targetName": "原初波谱干扰",
+          "required": 1
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_c04_m21_11",
+          "targetName": "意识与物质边界",
+          "required": 1
+        }
+      ],
+      "rewards": {
+        "copper": 6000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          }
+        ],
+        "relicId": "relic_xii_c04_12",
+        "relicName": "原初共振印记",
+        "completionFlag": "flag_v12_c04_side_12_cleared"
+      },
+      "decouplingRule": "严禁作为主线任务、P4–P10 权能或 XII-22 准入条件。"
+    }
+  ]
+}
