@@ -1,0 +1,63 @@
+{
+  "existingProduction": {
+    "clearOriginElixir": {
+      "itemId": "pill_v12_clear_origin_elixir",
+      "name": "清源稳神丹",
+      "corruptionDrop": 40,
+      "verifiedFromProduction": "volume12System.useV12PurificationPill baseDrop=40",
+      "preserve": true
+    },
+    "pureLotusDew": {
+      "itemId": "pill_v12_pure_lotus_dew",
+      "name": "净世莲心露",
+      "corruptionDrop": 65,
+      "verifiedFromProduction": "volume12System.useV12PurificationPill baseDrop=65",
+      "preserve": true
+    },
+    "caps": {
+      "resistCap": 0.85,
+      "offlineCap": 60,
+      "badEndingOnlineThreshold": 100,
+      "envMultFloor": 0.55
+    }
+  },
+  "calmBreath": {
+    "actionId": "act_v12_c03_calm_breath",
+    "name": "静心调息",
+    "corruptionDrop": 15,
+    "cooldownSec": 600,
+    "materialCost": null,
+    "copperCost": 0,
+    "activation": {
+      "onlineOnly": true,
+      "requiresMod": "perfect_zhetian",
+      "requiresEnteredVolume12": true,
+      "requiresLegalVolume12Map": true,
+      "forbiddenWhenTerminalReadOnly": true,
+      "forbiddenDuringOfflineSettlement": true
+    },
+    "zeroCorruptionRule": "当前侵蚀为0时拒绝执行且不启动/不消耗冷却；侵蚀>0时开始执行并进入600秒冷却",
+    "cooldownPersistence": {
+      "persisted": true,
+      "candidateStateField": "state.volume12.calmBreathReadyAtMs (optional Schema-9 compatible field)",
+      "sanitizePolicy": "非法/未来超限时间戳按既有时间戳归一化策略清理",
+      "resetOnMapSwitch": false,
+      "resetOnImport": false,
+      "resetOnReopenGame": false,
+      "sharedAcrossSlots": false,
+      "sixSlotsIsolated": true,
+      "offlineAutoUse": false
+    },
+    "replaces": {
+      "legacyFunction": "purifyV12CorruptionSafely(state, 40, now) 免费无限-40",
+      "target": "由IMPL新接口替换为 act_v12_c03_calm_breath（-15/600秒CD）",
+      "uiButton": "Volume12View 免费静心净蚀(-40) → 静心调息(-15，冷却显示)"
+    }
+  },
+  "repairNote": "旧免费净蚀漏洞（C3-AUDIT-P1-03）在本冻结规则中正式关闭；丹药/抗蚀上限/离线60封顶/在线100坏结局均保持不变。",
+  "productionInterfaceAudit": {
+    "existingPillFunction": "src/game/systems/volume12System.ts:useV12PurificationPill (baseDrop 40 / 65; requires item; offline refuse; global write gate)",
+    "legacyFreeFunction": "src/game/systems/volume12System.ts:6485 purifyV12CorruptionSafely(state, amount=40, now?) — no cost/cooldown/authority, unlimited; called from src/App.tsx:4482-4489 & Volume12View.tsx:925-934 “免费静心净蚀 (-40)”",
+    "targetChangeStage": "IMPL-0（公共引擎/净蚀接口）"
+  }
+}

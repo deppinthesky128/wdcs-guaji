@@ -1,0 +1,110 @@
+{
+  "generatedAt": "2026-12-16T04:14:04.850Z",
+  "policy": "以下仅列GPT尚未逐字段冻结的触发细节/候选名/分配；已按FROZEN-CONFIG给出具体候选，均不阻塞配置资产交付，IMPL前需GPT确认或默认采用候选。",
+  "decisions": [
+    {
+      "id": "C03-PEND-01",
+      "area": "CFG-B 节点探索时长",
+      "field": "new main 3s / side 4s / hidden 3s / repeat 按DESIGN-03；主/支/隐藏统一为候选值",
+      "candidate": "main=3s（关键剧情节点4s：10-04/11-04/12-04/13-05/13-06/16-03/16-05）, side=4s, hidden=3s",
+      "impact": "影响挂机效率与冷却节奏",
+      "blocking": false
+    },
+    {
+      "id": "C03-PEND-02",
+      "area": "CFG-C 主线后续追加目标",
+      "field": "7条主线追加探索节点/击杀/机关细节",
+      "candidate": "已按DESIGN-03主线节点全量追加（不删原目标），ch4_04新增击杀始祖残力道影1次",
+      "impact": "主线深化验收口径",
+      "blocking": false
+    },
+    {
+      "id": "C03-PEND-03",
+      "area": "CFG-D 始祖残力道影",
+      "field": "正式monsterId / baseStats / drop / respawn / 权威归属",
+      "candidate": "v12_boss_ancestor_remnant_shadow；候选三围 level337/HP2.1e26/ATK7.4e24/DEF4.4e24/攻速1.25；respawn 2400→3600s；掉落待冻结",
+      "impact": "XII-13主线13-03战斗与5类复生第4类",
+      "blocking": false
+    },
+    {
+      "id": "C03-PEND-04",
+      "area": "CFG-D 复生准备",
+      "field": "R1~R4旗标绑定/应用对象/与精英Boss叠加/重凝语义细节",
+      "candidate": "R档为累计最高档；应用于全部5类复生对象；重凝期间双方停攻但侵蚀继续；不重置阶段/护盾/计数",
+      "impact": "战斗平衡与防刷",
+      "blocking": false
+    },
+    {
+      "id": "C03-PEND-05",
+      "area": "CFG-D 十凶机制细项",
+      "field": "各凶“有效攻击”主体、加速倍率、触发时刻、额外减伤/压制值等",
+      "candidate": "见 ten-fiends-mechanism-config.json 各 pendingGptFields",
+      "impact": "引擎实现与数值验收",
+      "blocking": false
+    },
+    {
+      "id": "C03-PEND-06",
+      "area": "CFG-D 安澜",
+      "field": "再生盾允许阶段/首轮延迟/印记累积主体与叠加口径/安澜准备精确效果",
+      "candidate": "再生盾P1/P2可用、首8s、印记每层+6%×层数（乘算于phaseAtkMult）",
+      "impact": "XII-16两场Boss战",
+      "blocking": false
+    },
+    {
+      "id": "C03-PEND-07",
+      "area": "CFG-C P05结算与旧节点14-02",
+      "field": "P05独立2M与旧节点14-02原奖励的关系",
+      "candidate": "P05独立结算2M+材料，旧节点原奖励1.5M+L2×2+旗标完全不变；P05为新档前置门，旧档已完成不回锁",
+      "impact": "奖励守恒与旧档兼容",
+      "blocking": false
+    },
+    {
+      "id": "C03-PEND-08",
+      "area": "CFG-E L2一次性分配",
+      "field": "14份新增L2具体落点",
+      "candidate": "main:14-03,14-04,15-02,15-05,16-04,16-05各1；side:14-06,15-09,16-06,16-09各1；hidden:14-08,15-10,16-10,16-11各1（合计14；按图6/4/6与旧2合计16）",
+      "impact": "P3→P9资源节奏",
+      "blocking": false
+    },
+    {
+      "id": "C03-PEND-09",
+      "area": "CFG-E 净蚀",
+      "field": "静心调息字段名/允许地图/冷却取整",
+      "candidate": "state.volume12.calmBreathReadyAtMs；全第十二卷合法在线态；600s；0侵蚀拒绝且不耗CD",
+      "impact": "Schema 9兼容与反漏洞验收",
+      "blocking": false
+    },
+    {
+      "id": "C03-PEND-10",
+      "area": "CFG-F 奖励材料细目",
+      "field": "各节点/支线/隐藏的L1/区域材料/净蚀材料/丹药具体数量",
+      "candidate": "见 reward-source-ledger.csv（既有物品ID：驱雾灵木/十凶扭曲道骨/镇魂清心草/清源稳神丹/净世莲心露）",
+      "impact": "资源经济与实现数据",
+      "blocking": false
+    },
+    {
+      "id": "C03-PEND-11",
+      "area": "CFG-F 收藏ID/称号",
+      "field": "新遗物/成就/称号正式ID与账本字段命名",
+      "candidate": "relic_xii_c03_01..14；ach_v12_c03_*；title_v12_c03_*；state.volume12.c03Relics / c03CollectionAchievements",
+      "impact": "数据注册与旧档兼容",
+      "blocking": false
+    },
+    {
+      "id": "C03-PEND-12",
+      "area": "CFG-C 文本命名",
+      "field": "7章章节名与14支线标题文案定稿",
+      "candidate": "m10 灰雾之下 / m11 万古皆祭 / m12 纪元轮回 / m13 荒帝断源 / m14 原初隔离 / m15 十凶堕化 / m16 祭道断界；14支线见side-quest-config",
+      "impact": "剧情文本/UI展示",
+      "blocking": false
+    },
+    {
+      "id": "C03-PEND-13",
+      "area": "CFG-G 准备旗标效果值",
+      "field": "P08/P09准备的精确倍率与生效范围",
+      "candidate": "P08：m16四凶专属准备参数再×0.80；P09：安澜仙帝P2 atkMult×0.96(→1.20)、祭道安澜再生盾×0.80与印记×0.75（→+4.5%/层）",
+      "impact": "Boss战难度与机制验证",
+      "blocking": false
+    }
+  ]
+}

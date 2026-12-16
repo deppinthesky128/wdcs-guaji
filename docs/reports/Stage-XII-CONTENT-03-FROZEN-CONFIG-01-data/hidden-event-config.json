@@ -1,0 +1,820 @@
+{
+  "summary": {
+    "count": 16,
+    "byCategory": {
+      "历史见证": 6,
+      "先贤遗痕": 4,
+      "原初物质秘闻": 3,
+      "战斗机制秘闻": 3
+    }
+  },
+  "categoryRules": {
+    "历史见证": {
+      "count": 6,
+      "rewardFocus": "纪元记录、铜钱",
+      "pill": null,
+      "extraFlag": "flag_v12_c03_hidden_witness_record"
+    },
+    "先贤遗痕": {
+      "count": 4,
+      "rewardFocus": "法则材料、修行资源",
+      "pill": "pill_v12_pure_lotus_dew",
+      "extraFlag": "flag_v12_c03_hidden_sage_trace"
+    },
+    "原初物质秘闻": {
+      "count": 3,
+      "rewardFocus": "L1/L2 样本",
+      "pill": "pill_v12_pure_lotus_dew",
+      "extraFlag": "flag_v12_c03_hidden_primordial_lore"
+    },
+    "战斗机制秘闻": {
+      "count": 3,
+      "rewardFocus": "战前准备、辅助材料",
+      "pill": "pill_v12_clear_origin_elixir",
+      "extraFlag": "flag_v12_c03_hidden_combat_secret"
+    }
+  },
+  "events": [
+    {
+      "eventId": "ev_v12_c03_hidden_10_08",
+      "index": 1,
+      "nodeId": "node_v12_m10_lingering_obsession",
+      "mapId": "xii_m10_grey_fog_border",
+      "name": "未曾消散的执念",
+      "category": "历史见证",
+      "discovery": {
+        "deterministic": true,
+        "randomGateProbability": 0,
+        "requiredNodes": [
+          "node_v12_m10_broken_warden_token",
+          "node_v12_m10_abandoned_shelter"
+        ],
+        "requiredFlags": [],
+        "note": "由前置探索确定性发现，无低概率随机门槛；不新增永久错过型事件"
+      },
+      "responseText": "避难所后的暗格里封着一枚旧识海残片：诡异生灵倒下之前，也曾是某个纪元里守着家园的修行者。",
+      "categoryEffectFlag": "flag_v12_c03_hidden_witness_record",
+      "rewards": {
+        "copper": 2000000,
+        "currency": "copper",
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "qty": 1
+          },
+          {
+            "itemId": "herb_v12_soul_calming_grass",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_10_08_done"
+        ]
+      },
+      "completionFlag": "flag_v12_c03_10_08_done",
+      "mechanismPrep": null,
+      "repeatable": false,
+      "affectsMainline": false
+    },
+    {
+      "eventId": "ev_v12_c03_hidden_10_09",
+      "index": 2,
+      "nodeId": "node_v12_m10_nameless_last_sword",
+      "mapId": "xii_m10_grey_fog_border",
+      "name": "无名修士的最后一剑",
+      "category": "先贤遗痕",
+      "discovery": {
+        "deterministic": true,
+        "randomGateProbability": 0,
+        "requiredNodes": [
+          "node_v12_m10_broken_warden_token",
+          "node_v12_m10_call_in_deep_fog"
+        ],
+        "requiredFlags": [],
+        "note": "由前置探索确定性发现，无低概率随机门槛；不新增永久错过型事件"
+      },
+      "responseText": "灰岩上嵌着一道早已被风沙磨钝的剑痕，剑意不烈，却始终没有被灰雾同化。",
+      "categoryEffectFlag": "flag_v12_c03_hidden_sage_trace",
+      "rewards": {
+        "copper": 2000000,
+        "currency": "copper",
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "qty": 1
+          },
+          {
+            "itemId": "herb_v12_soul_calming_grass",
+            "qty": 1
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_10_09_done"
+        ]
+      },
+      "completionFlag": "flag_v12_c03_10_09_done",
+      "mechanismPrep": null,
+      "repeatable": false,
+      "affectsMainline": false
+    },
+    {
+      "eventId": "ev_v12_c03_hidden_11_10",
+      "index": 3,
+      "nodeId": "node_v12_m11_unrecorded_epoch",
+      "mapId": "xii_m11_eternal_sacrifice_war_plain",
+      "name": "未被记录的纪元",
+      "category": "历史见证",
+      "discovery": {
+        "deterministic": true,
+        "randomGateProbability": 0,
+        "requiredNodes": [
+          "node_v12_m11_buried_civilization_tome",
+          "node_v12_m11_broken_halberd_ancient_armor"
+        ],
+        "requiredFlags": [],
+        "note": "由前置探索确定性发现，无低概率随机门槛；不新增永久错过型事件"
+      },
+      "responseText": "典籍缺页处夹着一片更古老的刻片，它属于一个连碑林都没有留下名字的纪元。",
+      "categoryEffectFlag": "flag_v12_c03_hidden_witness_record",
+      "rewards": {
+        "copper": 2000000,
+        "currency": "copper",
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "qty": 1
+          },
+          {
+            "itemId": "herb_v12_soul_calming_grass",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_11_10_done"
+        ]
+      },
+      "completionFlag": "flag_v12_c03_11_10_done",
+      "mechanismPrep": null,
+      "repeatable": false,
+      "affectsMainline": false
+    },
+    {
+      "eventId": "ev_v12_c03_hidden_11_11",
+      "index": 4,
+      "nodeId": "node_v12_m11_no_return_banner",
+      "mapId": "xii_m11_eternal_sacrifice_war_plain",
+      "name": "无人归来的战旗",
+      "category": "历史见证",
+      "discovery": {
+        "deterministic": true,
+        "randomGateProbability": 0,
+        "requiredNodes": [
+          "node_v12_m11_last_sacrifice_city",
+          "node_v12_m11_broken_halberd_ancient_armor"
+        ],
+        "requiredFlags": [],
+        "note": "由前置探索确定性发现，无低概率随机门槛；不新增永久错过型事件"
+      },
+      "responseText": "战旗插在城基最高处，旗面早已褪色，旗杆却没有倒下——出发的人没有一个回来。",
+      "categoryEffectFlag": "flag_v12_c03_hidden_witness_record",
+      "rewards": {
+        "copper": 2000000,
+        "currency": "copper",
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "qty": 1
+          },
+          {
+            "itemId": "herb_v12_soul_calming_grass",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_11_11_done"
+        ]
+      },
+      "completionFlag": "flag_v12_c03_11_11_done",
+      "mechanismPrep": null,
+      "repeatable": false,
+      "affectsMainline": false
+    },
+    {
+      "eventId": "ev_v12_c03_hidden_12_10",
+      "index": 5,
+      "nodeId": "node_v12_m12_undying_lantern",
+      "mapId": "xii_m12_era_samsara_sea",
+      "name": "不曾熄灭的灯火",
+      "category": "历史见证",
+      "discovery": {
+        "deterministic": true,
+        "randomGateProbability": 0,
+        "requiredNodes": [
+          "node_v12_m12_nameless_epoch_dawn",
+          "node_v12_m12_ancient_boat_in_samsara"
+        ],
+        "requiredFlags": [],
+        "note": "由前置探索确定性发现，无低概率随机门槛；不新增永久错过型事件"
+      },
+      "responseText": "古舟舱底亮着一盏小小的灯，火焰细弱却从未熄灭，像某个文明留给后世的一句回应。",
+      "categoryEffectFlag": "flag_v12_c03_hidden_witness_record",
+      "rewards": {
+        "copper": 2000000,
+        "currency": "copper",
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "qty": 1
+          },
+          {
+            "itemId": "herb_v12_soul_calming_grass",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_12_10_done"
+        ]
+      },
+      "completionFlag": "flag_v12_c03_12_10_done",
+      "mechanismPrep": null,
+      "repeatable": false,
+      "affectsMainline": false
+    },
+    {
+      "eventId": "ev_v12_c03_hidden_12_11",
+      "index": 6,
+      "nodeId": "node_v12_m12_stele_beyond_time",
+      "mapId": "xii_m12_era_samsara_sea",
+      "name": "时间之外的碑文",
+      "category": "历史见证",
+      "discovery": {
+        "deterministic": true,
+        "randomGateProbability": 0,
+        "requiredNodes": [
+          "node_v12_m12_myriad_emperor_echo",
+          "node_v12_m12_sage_scripture_legacy"
+        ],
+        "requiredFlags": [],
+        "note": "由前置探索确定性发现，无低概率随机门槛；不新增永久错过型事件"
+      },
+      "responseText": "投影深处的石碑不在任何纪元的时间线上，碑文记录的却是大祭反复降临的完整年月。",
+      "categoryEffectFlag": "flag_v12_c03_hidden_witness_record",
+      "rewards": {
+        "copper": 2000000,
+        "currency": "copper",
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "qty": 1
+          },
+          {
+            "itemId": "herb_v12_soul_calming_grass",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_12_11_done"
+        ]
+      },
+      "completionFlag": "flag_v12_c03_12_11_done",
+      "mechanismPrep": null,
+      "repeatable": false,
+      "affectsMainline": false
+    },
+    {
+      "eventId": "ev_v12_c03_hidden_12_12",
+      "index": 7,
+      "nodeId": "node_v12_m12_echo_at_samsara_end",
+      "mapId": "xii_m12_era_samsara_sea",
+      "name": "轮回尽头的回声",
+      "category": "先贤遗痕",
+      "discovery": {
+        "deterministic": true,
+        "randomGateProbability": 0,
+        "requiredNodes": [
+          "node_v12_m12_epoch_reconstruction_array",
+          "node_v12_m12_sage_scripture_legacy"
+        ],
+        "requiredFlags": [],
+        "note": "由前置探索确定性发现，无低概率随机门槛；不新增永久错过型事件"
+      },
+      "responseText": "河水尽头传来一声悠长回响，像是高原深处有什么存在，隔着无数纪元回头望了一眼。",
+      "categoryEffectFlag": "flag_v12_c03_hidden_sage_trace",
+      "rewards": {
+        "copper": 2000000,
+        "currency": "copper",
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "qty": 1
+          },
+          {
+            "itemId": "herb_v12_soul_calming_grass",
+            "qty": 1
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_12_12_done"
+        ]
+      },
+      "completionFlag": "flag_v12_c03_12_12_done",
+      "mechanismPrep": null,
+      "repeatable": false,
+      "affectsMainline": false
+    },
+    {
+      "eventId": "ev_v12_c03_hidden_13_11",
+      "index": 8,
+      "nodeId": "node_v12_m13_tahua_eternity_afterimage",
+      "mapId": "xii_m13_huang_solitary_battle_ruins",
+      "name": "他化万古残影",
+      "category": "先贤遗痕",
+      "discovery": {
+        "deterministic": true,
+        "randomGateProbability": 0,
+        "requiredNodes": [
+          "node_v12_m13_tahua_dao_shadow_terrace",
+          "node_v12_m13_infinite_sword_intent_depths"
+        ],
+        "requiredFlags": [],
+        "note": "由前置探索确定性发现，无低概率随机门槛；不新增永久错过型事件"
+      },
+      "responseText": "剑意最深处凝出一道淡淡残影，它没有神志，只重复着同一个化剑而去的动作。",
+      "categoryEffectFlag": "flag_v12_c03_hidden_sage_trace",
+      "rewards": {
+        "copper": 2000000,
+        "currency": "copper",
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "qty": 1
+          },
+          {
+            "itemId": "herb_v12_soul_calming_grass",
+            "qty": 1
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_13_11_done"
+        ]
+      },
+      "completionFlag": "flag_v12_c03_13_11_done",
+      "mechanismPrep": null,
+      "repeatable": false,
+      "affectsMainline": false
+    },
+    {
+      "eventId": "ev_v12_c03_hidden_13_12",
+      "index": 9,
+      "nodeId": "node_v12_m13_ancestor_retreat_mark",
+      "mapId": "xii_m13_huang_solitary_battle_ruins",
+      "name": "始祖退却之痕",
+      "category": "历史见证",
+      "discovery": {
+        "deterministic": true,
+        "randomGateProbability": 0,
+        "requiredNodes": [
+          "node_v12_m13_ancestor_force_infection_zone",
+          "node_v12_m13_eternity_watching_stele"
+        ],
+        "requiredFlags": [],
+        "note": "由前置探索确定性发现，无低概率随机门槛；不新增永久错过型事件"
+      },
+      "responseText": "岩层上有一道巨大的退却凹痕，边缘仍残留着被荒帝战意逼退的气息。",
+      "categoryEffectFlag": "flag_v12_c03_hidden_witness_record",
+      "rewards": {
+        "copper": 2000000,
+        "currency": "copper",
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "qty": 1
+          },
+          {
+            "itemId": "herb_v12_soul_calming_grass",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_13_12_done"
+        ]
+      },
+      "completionFlag": "flag_v12_c03_13_12_done",
+      "mechanismPrep": null,
+      "repeatable": false,
+      "affectsMainline": false
+    },
+    {
+      "eventId": "ev_v12_c03_hidden_13_13",
+      "index": 10,
+      "nodeId": "node_v12_m13_silent_solitary_walker",
+      "mapId": "xii_m13_huang_solitary_battle_ruins",
+      "name": "无声的独行者",
+      "category": "先贤遗痕",
+      "discovery": {
+        "deterministic": true,
+        "randomGateProbability": 0,
+        "requiredNodes": [
+          "node_v12_m13_huang_emperor_final_echo",
+          "node_v12_m13_unfinished_origin_deduction"
+        ],
+        "requiredFlags": [],
+        "note": "由前置探索确定性发现，无低概率随机门槛；不新增永久错过型事件"
+      },
+      "responseText": "遗音之后是一段漫长寂静；在遗迹最深处，你为那位独战万古的先贤立下一块无名小碑。",
+      "categoryEffectFlag": "flag_v12_c03_hidden_sage_trace",
+      "rewards": {
+        "copper": 2000000,
+        "currency": "copper",
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "qty": 1
+          },
+          {
+            "itemId": "herb_v12_soul_calming_grass",
+            "qty": 1
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_13_13_done"
+        ]
+      },
+      "completionFlag": "flag_v12_c03_13_13_done",
+      "mechanismPrep": null,
+      "repeatable": false,
+      "affectsMainline": false
+    },
+    {
+      "eventId": "ev_v12_c03_hidden_14_08",
+      "index": 11,
+      "nodeId": "node_v12_m14_untainted_crystal_core",
+      "mapId": "xii_m14_ominous_infection_plain",
+      "name": "未被污染的晶核",
+      "category": "原初物质秘闻",
+      "discovery": {
+        "deterministic": true,
+        "randomGateProbability": 0,
+        "requiredNodes": [
+          "node_v12_m14_runaway_primordial_sample",
+          "node_v12_m14_dao_pattern_in_depths"
+        ],
+        "requiredFlags": [],
+        "note": "由前置探索确定性发现，无低概率随机门槛；不新增永久错过型事件"
+      },
+      "responseText": "层层污染包裹的中心，竟悬着一枚澄澈晶核——原初物质并非只带来侵蚀，也并非全然混沌。",
+      "categoryEffectFlag": "flag_v12_c03_hidden_primordial_lore",
+      "rewards": {
+        "copper": 2000000,
+        "currency": "copper",
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "qty": 1
+          },
+          {
+            "itemId": "herb_v12_soul_calming_grass",
+            "qty": 1
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          },
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_14_08_done"
+        ]
+      },
+      "completionFlag": "flag_v12_c03_14_08_done",
+      "mechanismPrep": null,
+      "repeatable": false,
+      "affectsMainline": false
+    },
+    {
+      "eventId": "ev_v12_c03_hidden_14_09",
+      "index": 12,
+      "nodeId": "node_v12_m14_primordial_anomaly_record",
+      "mapId": "xii_m14_ominous_infection_plain",
+      "name": "原初物质异常记录",
+      "category": "原初物质秘闻",
+      "discovery": {
+        "deterministic": true,
+        "randomGateProbability": 0,
+        "requiredNodes": [
+          "node_v12_m14_deserted_purify_camp",
+          "node_v12_m14_dao_pattern_in_depths"
+        ],
+        "requiredFlags": [],
+        "note": "由前置探索确定性发现，无低概率随机门槛；不新增永久错过型事件"
+      },
+      "responseText": "残破记录写着镇封之力对原初物质的异常反应，对照打神石残韵，你推演出削弱其镇压的手段。",
+      "categoryEffectFlag": "flag_v12_c03_hidden_primordial_lore",
+      "rewards": {
+        "copper": 2000000,
+        "currency": "copper",
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "qty": 1
+          },
+          {
+            "itemId": "herb_v12_soul_calming_grass",
+            "qty": 1
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_14_09_done",
+          "flag_v12_c03_prep_fiend_02_god_stone"
+        ]
+      },
+      "completionFlag": "flag_v12_c03_14_09_done",
+      "mechanismPrep": {
+        "code": "fiend_02_god_stone",
+        "flag": "flag_v12_c03_prep_fiend_02_god_stone",
+        "label": "万法镇封推演（防御压制及护盾量×0.75）"
+      },
+      "repeatable": false,
+      "affectsMainline": false
+    },
+    {
+      "eventId": "ev_v12_c03_hidden_15_10",
+      "index": 13,
+      "nodeId": "node_v12_m15_untainted_bloodline_mark",
+      "mapId": "xii_m15_ten_fiends_corruption_domain",
+      "name": "未被侵染的血脉印记",
+      "category": "战斗机制秘闻",
+      "discovery": {
+        "deterministic": true,
+        "randomGateProbability": 0,
+        "requiredNodes": [
+          "node_v12_m15_ultimate_strength_stele",
+          "node_v12_m15_nirvana_ancient_nest"
+        ],
+        "requiredFlags": [],
+        "note": "由前置探索确定性发现，无低概率随机门槛；不新增永久错过型事件"
+      },
+      "responseText": "石壁深处封着一缕未被侵染的原始血脉印记，它与十凶残韵相冲，透出另一种可能的极致大道。",
+      "categoryEffectFlag": "flag_v12_c03_hidden_combat_secret",
+      "rewards": {
+        "copper": 2000000,
+        "currency": "copper",
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "qty": 1
+          },
+          {
+            "itemId": "herb_v12_soul_calming_grass",
+            "qty": 1
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          },
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_15_10_done"
+        ]
+      },
+      "completionFlag": "flag_v12_c03_15_10_done",
+      "mechanismPrep": null,
+      "repeatable": false,
+      "affectsMainline": false
+    },
+    {
+      "eventId": "ev_v12_c03_hidden_15_11",
+      "index": 14,
+      "nodeId": "node_v12_m15_true_purpose_of_altars",
+      "mapId": "xii_m15_ten_fiends_corruption_domain",
+      "name": "堕化道坛的真正用途",
+      "category": "原初物质秘闻",
+      "discovery": {
+        "deterministic": true,
+        "randomGateProbability": 0,
+        "requiredNodes": [
+          "node_v12_m15_yin_yang_reversal_array",
+          "node_v12_m15_true_dragon_undying_scale"
+        ],
+        "requiredFlags": [],
+        "note": "由前置探索确定性发现，无低概率随机门槛；不新增永久错过型事件"
+      },
+      "responseText": "四座道坛的布局并非随意，它们将十凶散溢的大道之力汇聚、滤洗，再送往高原更深处。",
+      "categoryEffectFlag": "flag_v12_c03_hidden_primordial_lore",
+      "rewards": {
+        "copper": 2000000,
+        "currency": "copper",
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "qty": 1
+          },
+          {
+            "itemId": "herb_v12_soul_calming_grass",
+            "qty": 1
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_15_11_done"
+        ]
+      },
+      "completionFlag": "flag_v12_c03_15_11_done",
+      "mechanismPrep": null,
+      "repeatable": false,
+      "affectsMainline": false
+    },
+    {
+      "eventId": "ev_v12_c03_hidden_16_10",
+      "index": 15,
+      "nodeId": "node_v12_m16_crack_in_undying_shield",
+      "mapId": "xii_m16_jidao_severed_mountain",
+      "name": "不朽盾的裂痕",
+      "category": "战斗机制秘闻",
+      "discovery": {
+        "deterministic": true,
+        "randomGateProbability": 0,
+        "requiredNodes": [
+          "node_v12_m16_crimson_spear_immortal_platform",
+          "node_v12_m16_source_of_auspice_reversal"
+        ],
+        "requiredFlags": [],
+        "note": "由前置探索确定性发现，无低概率随机门槛；不新增永久错过型事件"
+      },
+      "responseText": "战台背面的石壁留着一道盾形裂纹，那是仙帝安澜昔日败北与蜕变之间的缝隙，被后人悄悄拓下。",
+      "categoryEffectFlag": "flag_v12_c03_hidden_combat_secret",
+      "rewards": {
+        "copper": 2000000,
+        "currency": "copper",
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "qty": 1
+          },
+          {
+            "itemId": "herb_v12_soul_calming_grass",
+            "qty": 1
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          },
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_16_10_done"
+        ]
+      },
+      "completionFlag": "flag_v12_c03_16_10_done",
+      "mechanismPrep": null,
+      "repeatable": false,
+      "affectsMainline": false
+    },
+    {
+      "eventId": "ev_v12_c03_hidden_16_11",
+      "index": 16,
+      "nodeId": "node_v12_m16_price_of_jidao_path",
+      "mapId": "xii_m16_jidao_severed_mountain",
+      "name": "祭道之路的代价",
+      "category": "战斗机制秘闻",
+      "discovery": {
+        "deterministic": true,
+        "randomGateProbability": 0,
+        "requiredNodes": [
+          "node_v12_m16_jidao_severing_peak",
+          "node_v12_m16_nine_leaf_sword_stele"
+        ],
+        "requiredFlags": [],
+        "note": "由前置探索确定性发现，无低概率随机门槛；不新增永久错过型事件"
+      },
+      "responseText": "峰顶余雾中浮着一段断续低语：原初物质能重塑境界，也会吞噬过往；这条道路从不免费。",
+      "categoryEffectFlag": "flag_v12_c03_hidden_combat_secret",
+      "rewards": {
+        "copper": 2000000,
+        "currency": "copper",
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "qty": 1
+          },
+          {
+            "itemId": "herb_v12_soul_calming_grass",
+            "qty": 1
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          },
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_16_11_done"
+        ]
+      },
+      "completionFlag": "flag_v12_c03_16_11_done",
+      "mechanismPrep": null,
+      "repeatable": false,
+      "affectsMainline": false
+    }
+  ]
+}

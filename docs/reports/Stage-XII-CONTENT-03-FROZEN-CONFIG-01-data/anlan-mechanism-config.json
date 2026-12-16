@@ -1,0 +1,216 @@
+{
+  "bosses": [
+    {
+      "key": "anlanXiandi",
+      "monsterId": "v12_boss_anlan_xiandi",
+      "name": "仙帝·安澜",
+      "mapKey": "16",
+      "minAuthority": "P3",
+      "preserveProduction": [
+        "baseStats",
+        "two phases and hp thresholds",
+        "respawnSec/effectiveRespawn",
+        "L2 drops",
+        "quest/flag linkage"
+      ],
+      "frozenDirection": [
+        "第一阶段：不朽盾防御形态（沿用生产P1：dmgReductionBonus 0.35，阈值1.0）",
+        "第二阶段：赤锋矛进攻形态（沿用生产P2：hpThresholdPct 0.5、lockHpAtThreshold、atkMult 1.25）",
+        "保留生产阶段阈值，不用候选阈值覆盖",
+        "战前准备：削弱新增机制强度（安澜仙帝无新增字段；候选见pending）",
+        "有效刷新3600秒"
+      ],
+      "candidateConfig": {
+        "phases": "production_preserved",
+        "prepCandidate": {
+          "flag": "flag_v12_c03_prep_anlan",
+          "effect": "候选：P2 atkMult 1.25 → 1.20（+25%→+20%）；待GPT冻结"
+        }
+      },
+      "mapId": "xii_m16_jidao_severed_mountain",
+      "mapCode": "XII-16",
+      "productionFacts": {
+        "name": "仙帝·安澜",
+        "title": "独立特殊首领一阶段 · 异域帝道（仙帝巅峰）",
+        "level": 346,
+        "hp": 9.5e+26,
+        "atk": 1.45e+25,
+        "def": 8.2e+24,
+        "attackSpeed": 1.38,
+        "ignoreDefRate": 0.6,
+        "critDmgReduction": 0.6,
+        "respawnSec": 2400,
+        "effectiveRespawnSec": 3600,
+        "drops": [
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "chance": 1,
+            "minQty": 1,
+            "maxQty": 2
+          }
+        ],
+        "onDefeatPlotFlags": [
+          "flag_v12_anlan_p1_defeated",
+          "flag_v12_anlan_entered_mist"
+        ],
+        "prereqBossId": null,
+        "requiredPlotFlags": [],
+        "minAuthority": "P3"
+      },
+      "productionExistingPhases": [
+        {
+          "phaseIndex": 1,
+          "name": "不朽盾守态势",
+          "hpThresholdPct": 1,
+          "lockHpAtThreshold": null,
+          "atkMult": null,
+          "dmgReductionBonus": 0.35,
+          "shieldHpRatio": null,
+          "onEnterNarrative": null
+        },
+        {
+          "phaseIndex": 2,
+          "name": "赤锋矛绝伐",
+          "hpThresholdPct": 0.5,
+          "lockHpAtThreshold": true,
+          "atkMult": 1.25,
+          "dmgReductionBonus": null,
+          "shieldHpRatio": null,
+          "onEnterNarrative": "“赤锋矛，不朽盾，斩尽仙王灭九天！”安澜切换矛伐强攻！"
+        }
+      ]
+    },
+    {
+      "key": "anlanJidao",
+      "monsterId": "v12_boss_anlan_jidao",
+      "name": "祭道·安澜",
+      "mapKey": "16",
+      "minAuthority": "P4",
+      "prereqBossId": "v12_boss_anlan_xiandi",
+      "requiredPlotFlags": [
+        "flag_v12_anlan_p1_defeated"
+      ],
+      "preserveProduction": [
+        "baseStats",
+        "existing phase shields/thresholds (P1 shieldHpRatio 0.15; P2 hpThresholdPct 0.55 lock atkMult 1.3)",
+        "respawnSec/effectiveRespawn 3600s",
+        "L2 drops 2-4",
+        "prereq gating",
+        "XII-22 altar protector untouched"
+      ],
+      "frozenAdded": {
+        "shieldRegeneration": {
+          "hpRatioMaxHp": 0.08,
+          "cycleSec": 8,
+          "maxTriggersPerBattle": 2,
+          "allowedOnlyWhenShieldDepleted": true,
+          "allowedOnlyInCorrespondingPhase": true,
+          "noInfiniteStacking": true,
+          "notStackWithExistingShield": true
+        },
+        "riftSpearMarks": {
+          "atkBonusPctPerLayer": 6,
+          "maxLayers": 5,
+          "firstMarkOnEnterPhase2": true,
+          "subsequentAccumulation": "每次有效攻击积累1层（主体/口径见pending）"
+        },
+        "damageCap": "不引入统一15%伤害上限",
+        "respawn": 3600
+      },
+      "candidateConfig": {
+        "phases": "production_preserved",
+        "shieldRegen": {
+          "candidateAllowedPhases": [
+            1,
+            2
+          ],
+          "firstRegenDelayCandidateSec": 8,
+          "resetsOnPhaseTransitionCandidate": false,
+          "regenOnlyAfterInitialShieldDepleted": true
+        },
+        "marks": {
+          "candidateActor": "boss_effective_attack",
+          "atkBonusPctPerLayer": 0.06,
+          "maxLayers": 5,
+          "stacking": "additive_per_layer_on_current_boss_atk (final = base * phaseAtkMult * (1 + 0.06*layers))"
+        },
+        "prepCandidate": {
+          "flag": "flag_v12_c03_prep_anlan",
+          "effect": "候选：再生盾量×0.80、裂界矛每层+6%×0.75（+4.5%）"
+        }
+      },
+      "pendingFields": [
+        "再生盾允许阶段（候选P1/P2均可）与首次再生延迟（候选8秒）",
+        "进入第二阶段是否重置再生冷却/保留已用次数（候选保留次数、冷却继续）",
+        "裂界矛印记累积主体（Boss有效攻击 vs 玩家受击）与是否与阶段倍率乘算",
+        "准备旗标对两场安澜战的精确效果（候选值见上）",
+        "“不灭遗痕”仅剧情/旗标，不新增战斗复生"
+      ],
+      "mapId": "xii_m16_jidao_severed_mountain",
+      "mapCode": "XII-16",
+      "productionFacts": {
+        "name": "祭道·安澜",
+        "title": "独立特殊首领二阶段 · 原初转化（祭道初期）",
+        "level": 348,
+        "hp": 2.1e+27,
+        "atk": 2.85e+25,
+        "def": 1.6e+25,
+        "attackSpeed": 1.45,
+        "ignoreDefRate": 0.62,
+        "critDmgReduction": 0.62,
+        "respawnSec": 2400,
+        "effectiveRespawnSec": 3600,
+        "drops": [
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "chance": 1,
+            "minQty": 2,
+            "maxQty": 4
+          }
+        ],
+        "onDefeatPlotFlags": [
+          "flag_v12_jidao_anlan_defeated",
+          "flag_v12_anlan_dark_mark"
+        ],
+        "prereqBossId": "v12_boss_anlan_xiandi",
+        "requiredPlotFlags": [
+          "flag_v12_anlan_p1_defeated"
+        ],
+        "minAuthority": "P4"
+      },
+      "productionExistingPhases": [
+        {
+          "phaseIndex": 1,
+          "name": "原初不朽再生盾",
+          "hpThresholdPct": 1,
+          "lockHpAtThreshold": null,
+          "atkMult": null,
+          "dmgReductionBonus": null,
+          "shieldHpRatio": 0.15,
+          "onEnterNarrative": "灰雾灌入安澜神魂，原初不朽盾吸纳骨灰雾气成型！"
+        },
+        {
+          "phaseIndex": 2,
+          "name": "原初裂界矛·祭道之威",
+          "hpThresholdPct": 0.55,
+          "lockHpAtThreshold": true,
+          "atkMult": 1.3,
+          "dmgReductionBonus": null,
+          "shieldHpRatio": null,
+          "onEnterNarrative": "祭道·安澜引爆黑暗印记：“高原不灭，我便不灭！”"
+        }
+      ]
+    }
+  ],
+  "altarProtectorIsolation": {
+    "monsterId": "v12_boss_anlan_altar_protector",
+    "mapId": "xii_m24_primordial_ultimate_altar",
+    "untouched": true,
+    "note": "XII-22护法安澜为独立Boss（P7），不在本阶段改动或提前实施；仅以不灭遗痕作剧情衔接"
+  },
+  "entryDependencies": {
+    "xiandi": "P3（地图XII-16 P3权限；击败后解锁祭道安澜前置flag_v12_anlan_p1_defeated）",
+    "jidao": "P4（minAuthority P4 + prereqBossId anlan_xiandi + flag_v12_anlan_p1_defeated）",
+    "xii17": "q_v12_ch5_03 完成 + flag_v12_ten_fiends_all_cleared + flag_v12_jidao_anlan_defeated + P4"
+  }
+}

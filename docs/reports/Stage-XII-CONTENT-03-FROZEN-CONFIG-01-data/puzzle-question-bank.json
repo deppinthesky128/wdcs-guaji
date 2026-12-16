@@ -1,0 +1,1376 @@
+{
+  "summary": {
+    "puzzleCount": 9,
+    "stageCount": 32,
+    "perMap": {
+      "XII-10": 1,
+      "XII-11": 1,
+      "XII-12": 1,
+      "XII-13": 1,
+      "XII-14": 1,
+      "XII-15": 2,
+      "XII-16": 2
+    }
+  },
+  "puzzles": [
+    {
+      "puzzleId": "puz_v12_m10_fog_reflow_observation",
+      "key": "P01",
+      "name": "灰雾回流观测",
+      "mapId": "xii_m10_grey_fog_border",
+      "mapShort": "10",
+      "minAuthority": "P2",
+      "hostNodeId": "node_v12_m10_origin_sever_stele",
+      "hostPolicy": "merged_single_settlement",
+      "requiredNodes": [
+        "node_v12_m10_grey_fog_rebirth_site"
+      ],
+      "requiredFlags": [],
+      "completionFlag": "flag_v12_c03_puz_p01_cleared",
+      "stageCount": 3,
+      "consecutiveStages": true,
+      "stages": [
+        {
+          "stageId": "puz_v12_m10_fog_reflow_observation_s1",
+          "stageIndex": 1,
+          "title": "第一象：死而不散",
+          "prompt": "灰雾诡异生灵遭受致命一击后，最先出现的现象是什么？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "肉身崩解，黑暗物质逸散"
+            },
+            {
+              "optionId": "B",
+              "label": "道则自虚空中无端重凝"
+            },
+            {
+              "optionId": "C",
+              "label": "灰雾瞬间退散、污染彻底清净"
+            },
+            {
+              "optionId": "D",
+              "label": "整片区域被传送回界台"
+            }
+          ],
+          "answerOptionId": "A",
+          "evidenceSource": {
+            "nodeId": "node_v12_m10_grey_fog_rebirth_site",
+            "nodeKey": "10-03",
+            "evidenceNote": "灰雾重生地实見：诡异生灵倒下时肉身先崩解，残存黑暗物质并未消散。"
+          },
+          "wrongFeedback": "观测记录与界台残痕不符。致命一击落下时，消散的只是形体，并非全部。",
+          "successFeedback": "记录完成：肉身崩解只是复生的起点，第一步已确认。",
+          "stageFlag": "flag_v12_c03_puz_p01_s1_done"
+        },
+        {
+          "stageId": "puz_v12_m10_fog_reflow_observation_s2",
+          "stageIndex": 2,
+          "title": "第二象：灰雾牵引",
+          "prompt": "肉身崩解之后，逸散的黑暗物质会如何被牵引？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "黑暗物质自行燃烧殆尽"
+            },
+            {
+              "optionId": "B",
+              "label": "四周灰雾回流汇聚，裹住残存的道则碎屑"
+            },
+            {
+              "optionId": "C",
+              "label": "坠入地脉被镇封"
+            },
+            {
+              "optionId": "D",
+              "label": "被最近的活物吸走"
+            }
+          ],
+          "answerOptionId": "B",
+          "evidenceSource": {
+            "nodeId": "node_v12_m10_grey_fog_rebirth_site",
+            "nodeKey": "10-03",
+            "evidenceNote": "灰雾重生地实見：灰雾缓缓汇聚，将散逸物质与道则碎片一同带回。"
+          },
+          "wrongFeedback": "灰雾并没有散开，也没有自行熄灭；再回想重组前的雾气流向。",
+          "successFeedback": "记录完成：灰雾回流是重凝的载体，第二步已确认。",
+          "stageFlag": "flag_v12_c03_puz_p01_s2_done"
+        },
+        {
+          "stageId": "puz_v12_m10_fog_reflow_observation_s3",
+          "stageIndex": 3,
+          "title": "第三象：道则重凝",
+          "prompt": "灰雾回流之后，诡异生灵以何种方式重新站起？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "原地留下一具普通尸骸"
+            },
+            {
+              "optionId": "B",
+              "label": "化作无意识雾团飘走"
+            },
+            {
+              "optionId": "C",
+              "label": "残存道则重新交织，凝出新的形体与冰冷眼眸"
+            },
+            {
+              "optionId": "D",
+              "label": "只恢复声音而不成形"
+            }
+          ],
+          "answerOptionId": "C",
+          "evidenceSource": {
+            "nodeId": "node_v12_m10_nameless_warden_camp",
+            "nodeKey": "10-02",
+            "evidenceNote": "无名巡守遗营的旧笔记：巡守者留下“雾聚则形生，形生则道复”的观测句。"
+          },
+          "wrongFeedback": "灰雾中的呼唤并不是尽头；遗营记录的“形生”才是第三象。",
+          "successFeedback": "记录完成：道则重凝使诡异生灵重新归来——灰雾回流三象观测闭环。",
+          "stageFlag": "flag_v12_c03_puz_p01_s3_done"
+        }
+      ],
+      "rewardPolicy": {
+        "mode": "merged_into_host_node",
+        "settlementSourceId": "node_v12_m10_origin_sever_stele",
+        "puzzleCopperBucket": 2000000,
+        "note": "机关与宿主节点同次结算，合并后的单一来源为宿主节点，禁止重复发放"
+      },
+      "wrongAnswerPolicy": "答错仅提示，不扣材料/道魂/侵蚀，不推进阶段，可原地重试；不跳过阶段，不允许跨图提交",
+      "unlockEffect": null,
+      "summary": "以灰雾边境的实地观测为证据，按顺序还原诡异生灵复生的三象。",
+      "metadata": {
+        "designCycle": "DESIGN-03 §三",
+        "originalDerivativeContent": true
+      }
+    },
+    {
+      "puzzleId": "puz_v12_m11_great_sacrifice_chronicle",
+      "key": "P02",
+      "name": "大祭纪年碑",
+      "mapId": "xii_m11_eternal_sacrifice_war_plain",
+      "mapShort": "11",
+      "minAuthority": "P2",
+      "hostNodeId": "node_v12_m11_great_sacrifice_chronicle_stele",
+      "hostPolicy": "merged_single_settlement",
+      "requiredNodes": [
+        "node_v12_m11_broken_sacrifice_array"
+      ],
+      "requiredFlags": [],
+      "completionFlag": "flag_v12_c03_puz_p02_cleared",
+      "stageCount": 4,
+      "consecutiveStages": true,
+      "stages": [
+        {
+          "stageId": "puz_v12_m11_great_sacrifice_chronicle_s1",
+          "stageIndex": 1,
+          "title": "一、文明繁盛",
+          "prompt": "纪年碑第一段应记录大祭周期的起点。哪一个是最初阶段？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "文明繁盛：诸天修行鼎盛，纪元灯火最亮之时"
+            },
+            {
+              "optionId": "B",
+              "label": "黑暗降临：祭力已吞没天穹"
+            },
+            {
+              "optionId": "C",
+              "label": "万灵凋零：生机尽绝"
+            },
+            {
+              "optionId": "D",
+              "label": "本源归流：一切化入高原"
+            }
+          ],
+          "answerOptionId": "A",
+          "evidenceSource": {
+            "nodeId": "node_v12_m11_sacrifice_cycle_audit",
+            "nodeKey": "11-01",
+            "evidenceNote": "万古祭战碑林多座残碑都从同一句开始：繁华之世，道法昌明。"
+          },
+          "wrongFeedback": "大祭并非从毁灭开始。纪年碑往往先记一个纪元的鼎盛光景。",
+          "successFeedback": "第一段归位：大祭是在文明繁盛之际降临的。",
+          "stageFlag": "flag_v12_c03_puz_p02_s1_done"
+        },
+        {
+          "stageId": "puz_v12_m11_great_sacrifice_chronicle_s2",
+          "stageIndex": 2,
+          "title": "二、黑暗降临",
+          "prompt": "文明鼎盛之后，碑文记载的转折是什么？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "万灵直接归于本源"
+            },
+            {
+              "optionId": "B",
+              "label": "黑暗降临：不祥灰雾漫过天地，祭力开始渗入万域"
+            },
+            {
+              "optionId": "C",
+              "label": "先贤尽数凯旋"
+            },
+            {
+              "optionId": "D",
+              "label": "后辈登上祭道之巅"
+            }
+          ],
+          "answerOptionId": "B",
+          "evidenceSource": {
+            "nodeId": "node_v12_m11_ruined_civilization_city",
+            "nodeKey": "11-02",
+            "evidenceNote": "残破文明遗城的器物层中，鼎盛纹样之上突然叠满灰雾蚀痕。"
+          },
+          "wrongFeedback": "遗址中没有“直接归流”的痕迹；先有黑暗覆压，才有后来的一切。",
+          "successFeedback": "第二段归位：黑暗大祭的第二步是黑暗压境。",
+          "stageFlag": "flag_v12_c03_puz_p02_s2_done"
+        },
+        {
+          "stageId": "puz_v12_m11_great_sacrifice_chronicle_s3",
+          "stageIndex": 3,
+          "title": "三、万灵凋零",
+          "prompt": "黑暗压境之后，纪年碑第三段对应哪一种景象？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "诸天强者共治大祭"
+            },
+            {
+              "optionId": "B",
+              "label": "高原从此不再开启"
+            },
+            {
+              "optionId": "C",
+              "label": "万灵凋零：众生与文明在长夜中走向寂灭"
+            },
+            {
+              "optionId": "D",
+              "label": "纪元重新迎来繁盛"
+            }
+          ],
+          "answerOptionId": "C",
+          "evidenceSource": {
+            "nodeId": "node_v12_m11_broken_sacrifice_array",
+            "nodeKey": "11-03",
+            "evidenceNote": "断裂祭祀古阵下压着成片枯竭的灵机与文明残骸，指向漫长凋零期。"
+          },
+          "wrongFeedback": "如果万灵得存，后续便不会有“祭力归流”。再看古阵下的遗迹层。",
+          "successFeedback": "第三段归位：长夜收割万象，纪元步入凋零。",
+          "stageFlag": "flag_v12_c03_puz_p02_s3_done"
+        },
+        {
+          "stageId": "puz_v12_m11_great_sacrifice_chronicle_s4",
+          "stageIndex": 4,
+          "title": "四、本源归流",
+          "prompt": "纪年碑第四段、也是最末一段指向什么？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "祭力消散于风"
+            },
+            {
+              "optionId": "B",
+              "label": "新的纪元原地重生"
+            },
+            {
+              "optionId": "C",
+              "label": "灰雾自行退去再无踪跡"
+            },
+            {
+              "optionId": "D",
+              "label": "本源归流：一切祭力流向高原深处，等待下一次循环"
+            }
+          ],
+          "answerOptionId": "D",
+          "evidenceSource": {
+            "nodeId": "node_v12_m11_broken_sacrifice_array",
+            "nodeKey": "11-03",
+            "evidenceNote": "断裂祭祀古阵残存的流向刻痕，全都指向高原方向。"
+          },
+          "wrongFeedback": "阵纹不是散乱的；它们象条条暗渠，汇总之后指向同一处更深处。",
+          "successFeedback": "第四段归位：大祭从未结束，本源归流之后又是新的纪元——纪年碑重构完成。",
+          "stageFlag": "flag_v12_c03_puz_p02_s4_done"
+        }
+      ],
+      "rewardPolicy": {
+        "mode": "merged_into_host_node",
+        "settlementSourceId": "node_v12_m11_great_sacrifice_chronicle_stele",
+        "puzzleCopperBucket": 2000000,
+        "note": "机关与宿主节点同次结算，合并后的单一来源为宿主节点，禁止重复发放"
+      },
+      "wrongAnswerPolicy": "答错仅提示，不扣材料/道魂/侵蚀，不推进阶段，可原地重试；不跳过阶段，不允许跨图提交",
+      "unlockEffect": null,
+      "summary": "据碑林、遗城与古阵证据，按序复原黑暗大祭在每一纪元的完整流程。",
+      "metadata": {
+        "designCycle": "DESIGN-03 §三",
+        "originalDerivativeContent": true
+      }
+    },
+    {
+      "puzzleId": "puz_v12_m12_epoch_reconstruction_array",
+      "key": "P03",
+      "name": "纪元重构古阵",
+      "mapId": "xii_m12_era_samsara_sea",
+      "mapShort": "12",
+      "minAuthority": "P2",
+      "hostNodeId": "node_v12_m12_epoch_reconstruction_array",
+      "hostPolicy": "merged_single_settlement",
+      "requiredNodes": [
+        "node_v12_m12_myriad_emperor_echo"
+      ],
+      "requiredFlags": [],
+      "completionFlag": "flag_v12_c03_puz_p03_cleared",
+      "stageCount": 4,
+      "consecutiveStages": true,
+      "stages": [
+        {
+          "stageId": "puz_v12_m12_epoch_reconstruction_array_s1",
+          "stageIndex": 1,
+          "title": "一、获取残响",
+          "prompt": "重构纪元的第一步，面对纷乱的水面光影应当先做什么？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "获取残响：记录帝关旧影、天帝残响与无名纪元回响的投射轨迹"
+            },
+            {
+              "optionId": "B",
+              "label": "直接改写历史，阻止悲剧发生"
+            },
+            {
+              "optionId": "C",
+              "label": "把残影当作敌人斩杀"
+            },
+            {
+              "optionId": "D",
+              "label": "将投影全部驱散清净"
+            }
+          ],
+          "answerOptionId": "A",
+          "evidenceSource": {
+            "nodeId": "node_v12_m12_samsara_ferry",
+            "nodeKey": "12-01",
+            "evidenceNote": "纪元轮回渡口的观测：涉水者不能改变投影，只能先记下它们出现的方位与次序。"
+          },
+          "wrongFeedback": "投影只是历史的回响，贸然对抗只会令残响四散。先取残响。",
+          "successFeedback": "第一步成立：先完整采集残响，才有了重构的基础。",
+          "stageFlag": "flag_v12_c03_puz_p03_s1_done"
+        },
+        {
+          "stageId": "puz_v12_m12_epoch_reconstruction_array_s2",
+          "stageIndex": 2,
+          "title": "二、确认历史",
+          "prompt": "取得残响之后，应如何区分真实历史与混乱投影？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "凭个人想象补写空白处"
+            },
+            {
+              "optionId": "B",
+              "label": "确认历史：比对各纪元石碑与残响，筛去被祭力扭曲的假象"
+            },
+            {
+              "optionId": "C",
+              "label": "只采信最醒目的那一道巨影"
+            },
+            {
+              "optionId": "D",
+              "label": "把所有残响都当成同一纪元"
+            }
+          ],
+          "answerOptionId": "B",
+          "evidenceSource": {
+            "nodeId": "node_v12_m12_yefan_henren_and_diguan",
+            "nodeKey": "12-02",
+            "evidenceNote": "帝关旧影前的碑刻与投影互相印证，你确认了这位少年守护者真实存在过。"
+          },
+          "wrongFeedback": "历史不是随意编造的故事，也不能只凭投影大小论断。",
+          "successFeedback": "第二步成立：证据互证，历史轮廓得以确认。",
+          "stageFlag": "flag_v12_c03_puz_p03_s2_done"
+        },
+        {
+          "stageId": "puz_v12_m12_epoch_reconstruction_array_s3",
+          "stageIndex": 3,
+          "title": "三、拼接因果",
+          "prompt": "历史片段确认后，重构古阵的第三阶段要求什么？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "将因果倒置以改写结局"
+            },
+            {
+              "optionId": "B",
+              "label": "随机抽取片段替换真实记录"
+            },
+            {
+              "optionId": "C",
+              "label": "拼接因果：把残响、纪年与先贤足迹按先后次序接成因果链"
+            },
+            {
+              "optionId": "D",
+              "label": "切断所有投影之间的联系"
+            }
+          ],
+          "answerOptionId": "C",
+          "evidenceSource": {
+            "nodeId": "node_v12_m12_myriad_emperor_echo",
+            "nodeKey": "12-03",
+            "evidenceNote": "天帝残响与帝关旧影之间存在呼应：先有黑暗压境，才有先贤举刃。"
+          },
+          "wrongFeedback": "古阵出异象，正是因为因果顺序错位；不能倒置也不能随机替换。",
+          "successFeedback": "第三步成立：因果相接，碎片不再冲突。",
+          "stageFlag": "flag_v12_c03_puz_p03_s3_done"
+        },
+        {
+          "stageId": "puz_v12_m12_epoch_reconstruction_array_s4",
+          "stageIndex": 4,
+          "title": "四、恢复记录",
+          "prompt": "纪元重构的最后一步是什么？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "让先贤复生并代替你战斗"
+            },
+            {
+              "optionId": "B",
+              "label": "回到过去阻止大祭发生"
+            },
+            {
+              "optionId": "C",
+              "label": "将记录封入高原不再示人"
+            },
+            {
+              "optionId": "D",
+              "label": "恢复记录：在不改变历史大势的前提下，还原一份相对完整的纪元实录"
+            }
+          ],
+          "answerOptionId": "D",
+          "evidenceSource": {
+            "nodeId": "node_v12_m12_samsara_ferry",
+            "nodeKey": "12-01",
+            "evidenceNote": "渡口石碑末行写着：后来者只能继承意志，不能替前人走完他们的路。"
+          },
+          "wrongFeedback": "我们无法改变已发生的过往；能做的，是让后来者读懂它。",
+          "successFeedback": "第四步成立：纪元实录恢复完成，历史因果不被改写而永存。",
+          "stageFlag": "flag_v12_c03_puz_p03_s4_done"
+        }
+      ],
+      "rewardPolicy": {
+        "mode": "merged_into_host_node",
+        "settlementSourceId": "node_v12_m12_epoch_reconstruction_array",
+        "puzzleCopperBucket": 2000000,
+        "note": "机关与宿主节点同次结算，合并后的单一来源为宿主节点，禁止重复发放"
+      },
+      "wrongAnswerPolicy": "答错仅提示，不扣材料/道魂/侵蚀，不推进阶段，可原地重试；不跳过阶段，不允许跨图提交",
+      "unlockEffect": null,
+      "summary": "按四条历史残响的顺序拼合因果，从混乱投影中恢复相对完整的纪元记录。",
+      "metadata": {
+        "designCycle": "DESIGN-03 §三",
+        "originalDerivativeContent": true
+      }
+    },
+    {
+      "puzzleId": "puz_v12_m13_origin_sever_deduction_array",
+      "key": "P04",
+      "name": "断源推演古阵",
+      "mapId": "xii_m13_huang_solitary_battle_ruins",
+      "mapShort": "13",
+      "minAuthority": "P2",
+      "hostNodeId": "node_v12_m13_origin_sever_deduction_array",
+      "hostPolicy": "merged_single_settlement",
+      "requiredNodes": [
+        "node_v12_m13_tahua_dao_shadow_terrace"
+      ],
+      "requiredFlags": [],
+      "completionFlag": "flag_v12_c03_puz_p04_cleared",
+      "stageCount": 4,
+      "consecutiveStages": true,
+      "stages": [
+        {
+          "stageId": "puz_v12_m13_origin_sever_deduction_array_s1",
+          "stageIndex": 1,
+          "title": "一、击溃肉身",
+          "prompt": "断源推演的第一阶段对应哪一种认识？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "击溃肉身：以力破形，只能赢下一次战斗"
+            },
+            {
+              "optionId": "B",
+              "label": "阻断高原力量回流"
+            },
+            {
+              "optionId": "C",
+              "label": "理解真正断源的必要条件"
+            },
+            {
+              "optionId": "D",
+              "label": "压制诡异大道使之臣服"
+            }
+          ],
+          "answerOptionId": "A",
+          "evidenceSource": {
+            "nodeId": "node_v12_m13_eternal_sword_marks",
+            "nodeKey": "13-02",
+            "evidenceNote": "万古剑痕的最浅一道刻在入口，记录着最初级的胜利——仅仅斩碎敌躯。"
+          },
+          "wrongFeedback": "形骸只是表象。剑痕最浅一道，只记着“斩形”。",
+          "successFeedback": "第一阶段成立：击溃肉身只是第一步。",
+          "stageFlag": "flag_v12_c03_puz_p04_s1_done"
+        },
+        {
+          "stageId": "puz_v12_m13_origin_sever_deduction_array_s2",
+          "stageIndex": 2,
+          "title": "二、压制大道",
+          "prompt": "击溃肉身之后，推演进入第二阶段，认识是什么？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "斩断灰雾循环"
+            },
+            {
+              "optionId": "B",
+              "label": "压制大道：以道则压住诡异力量，令其一时不能反噬"
+            },
+            {
+              "optionId": "C",
+              "label": "直接终结所有纪元"
+            },
+            {
+              "optionId": "D",
+              "label": "化用原初物质融于己身"
+            }
+          ],
+          "answerOptionId": "B",
+          "evidenceSource": {
+            "nodeId": "node_v12_m13_ancestor_force_infection_zone",
+            "nodeKey": "13-03",
+            "evidenceNote": "始祖残力侵染区的痕迹表明：仅毁其形，残余道力仍会聚成新的威胁。"
+          },
+          "wrongFeedback": "躯壳碎裂后，道则余韵仍在；第二阶段的重点在“压制其道”。",
+          "successFeedback": "第二阶段成立：压其道则，方可稳一时之局。",
+          "stageFlag": "flag_v12_c03_puz_p04_s2_done"
+        },
+        {
+          "stageId": "puz_v12_m13_origin_sever_deduction_array_s3",
+          "stageIndex": 3,
+          "title": "三、阻断回流",
+          "prompt": "推演的第三阶段为何比单纯获胜更进一步？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "让所有残骸聚成更强的敌人"
+            },
+            {
+              "optionId": "B",
+              "label": "将战场彻底抹去"
+            },
+            {
+              "optionId": "C",
+              "label": "阻断回流：切断散逸力量向高原回流的路径"
+            },
+            {
+              "optionId": "D",
+              "label": "用同样的原初物质强化自身"
+            }
+          ],
+          "answerOptionId": "C",
+          "evidenceSource": {
+            "nodeId": "node_v12_m13_tahua_dao_shadow_terrace",
+            "nodeKey": "13-04",
+            "evidenceNote": "他化道影台推演所示：诡异的力量并非凭空重聚，而源源不断归于一处。"
+          },
+          "wrongFeedback": "只压制不截流，力量终会回到高原重新分配。",
+          "successFeedback": "第三阶段成立：截断回流，才能让胜利不再被悄然收回。",
+          "stageFlag": "flag_v12_c03_puz_p04_s3_done"
+        },
+        {
+          "stageId": "puz_v12_m13_origin_sever_deduction_array_s4",
+          "stageIndex": 4,
+          "title": "四、理解断源",
+          "prompt": "断源推演的最终认识是什么？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "此时已可彻底破源、永绝后患"
+            },
+            {
+              "optionId": "B",
+              "label": "击杀更多普通诡异即可终结大祭"
+            },
+            {
+              "optionId": "C",
+              "label": "把根源转嫁给其他纪元"
+            },
+            {
+              "optionId": "D",
+              "label": "理解断源：认清唯有斩断复生根源才能终结轮回，而非在此刻贸然开启终局之力"
+            }
+          ],
+          "answerOptionId": "D",
+          "evidenceSource": {
+            "nodeId": "node_v12_m13_huang_solitary_projection",
+            "nodeKey": "13-01",
+            "evidenceNote": "独战断界碑上的独行者身影，直到最后也没有等到“根源”现身；答案只留给了后来者。"
+          },
+          "wrongFeedback": "荒帝留下的只是道路的开端，而非终局的钥匙。",
+          "successFeedback": "第四阶段成立：你理解了断源的方向；第四篇的故事在此收束。",
+          "stageFlag": "flag_v12_c03_puz_p04_s4_done"
+        }
+      ],
+      "rewardPolicy": {
+        "mode": "merged_into_host_node",
+        "settlementSourceId": "node_v12_m13_origin_sever_deduction_array",
+        "puzzleCopperBucket": 2000000,
+        "note": "机关与宿主节点同次结算，合并后的单一来源为宿主节点，禁止重复发放"
+      },
+      "wrongAnswerPolicy": "答错仅提示，不扣材料/道魂/侵蚀，不推进阶段，可原地重试；不跳过阶段，不允许跨图提交",
+      "unlockEffect": null,
+      "summary": "依荒帝战痕与四处遗址推演“断源”的四重认识，只建立理论，不提前开放终局破源。",
+      "metadata": {
+        "designCycle": "DESIGN-03 §三",
+        "originalDerivativeContent": true
+      }
+    },
+    {
+      "puzzleId": "puz_v12_m14_primordial_isolation_array",
+      "key": "P05",
+      "name": "原初物质隔离阵",
+      "mapId": "xii_m14_ominous_infection_plain",
+      "mapShort": "14",
+      "minAuthority": "P3",
+      "hostNodeId": "node_v12_m14_isolation_sampling",
+      "hostPolicy": "prerequisite_gate_preserve_legacy_reward",
+      "requiredNodes": [
+        "node_v12_m14_ominous_infection_border"
+      ],
+      "requiredFlags": [],
+      "completionFlag": "flag_v12_c03_puz_p05_cleared",
+      "stageCount": 3,
+      "consecutiveStages": true,
+      "stages": [
+        {
+          "stageId": "puz_v12_m14_primordial_isolation_array_s1",
+          "stageIndex": 1,
+          "title": "一、定位污染",
+          "prompt": "隔离采样流程的第一步应当做什么？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "定位污染：确认高浓度原初物质在边界内的扩散范围"
+            },
+            {
+              "optionId": "B",
+              "label": "直接徒手接触样本"
+            },
+            {
+              "optionId": "C",
+              "label": "先把整个区域净化一空"
+            },
+            {
+              "optionId": "D",
+              "label": "立刻将样本吞服炼化"
+            }
+          ],
+          "answerOptionId": "A",
+          "evidenceSource": {
+            "nodeId": "node_v12_m14_ominous_infection_border",
+            "nodeKey": "14-01",
+            "evidenceNote": "不祥侵染边界的地垄上，灰雾沿裂隙由内向外渗透，污染源轮廓由此可见。"
+          },
+          "wrongFeedback": "未辨明范围就动手，只会让侵蚀扩散得更快。",
+          "successFeedback": "定位完成：污染边界与浓度梯次已记录。",
+          "stageFlag": "flag_v12_c03_puz_p05_s1_done"
+        },
+        {
+          "stageId": "puz_v12_m14_primordial_isolation_array_s2",
+          "stageIndex": 2,
+          "title": "二、封锁扩散",
+          "prompt": "定位污染之后，下一步应当采取什么措施？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "继续扩大采样口以便多取样本"
+            },
+            {
+              "optionId": "B",
+              "label": "封锁扩散：以隔离阵封住外围，截断样本与外界的接触"
+            },
+            {
+              "optionId": "C",
+              "label": "放弃采样直接离开"
+            },
+            {
+              "optionId": "D",
+              "label": "用火焰将区域焚毁"
+            }
+          ],
+          "answerOptionId": "B",
+          "evidenceSource": {
+            "nodeId": "node_v12_m14_ominous_infection_border",
+            "nodeKey": "14-01",
+            "evidenceNote": "边界处残余的旧阵基表明，封禁阵纹必须在下风外圈先布置。"
+          },
+          "wrongFeedback": "此刻多取样本或放任不管，都会造成二次污染。",
+          "successFeedback": "封锁完成：隔离阵合拢，污染不再外溢。",
+          "stageFlag": "flag_v12_c03_puz_p05_s2_done"
+        },
+        {
+          "stageId": "puz_v12_m14_primordial_isolation_array_s3",
+          "stageIndex": 3,
+          "title": "三、稳定提取",
+          "prompt": "隔离阵合拢后，最后一步如何取得可用的 L2 样本？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "直接击碎原初结晶"
+            },
+            {
+              "optionId": "B",
+              "label": "用普通矿袋随手装走"
+            },
+            {
+              "optionId": "C",
+              "label": "稳定提取：在阵眼稳压后隔离封匣，依流程取出样本并归档"
+            },
+            {
+              "optionId": "D",
+              "label": "等其自行扩散后再收集"
+            }
+          ],
+          "answerOptionId": "C",
+          "evidenceSource": {
+            "nodeId": "node_v12_m14_ominous_infection_border",
+            "nodeKey": "14-01",
+            "evidenceNote": "废弃净蚀营地的操作手册写着：压住呼吸、稳其脉息、然后落匣。"
+          },
+          "wrongFeedback": "原初样本不能粗暴破坏；稳定封存才能保持其研究价值。",
+          "successFeedback": "隔离提取完成：原初污染源处已可安全采样，稳定 L2 供给链开启。",
+          "stageFlag": "flag_v12_c03_puz_p05_s3_done"
+        }
+      ],
+      "rewardPolicy": {
+        "mode": "standalone",
+        "settlementSourceId": "puz_v12_m14_primordial_isolation_array",
+        "copper": 2000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "qty": 2
+          },
+          {
+            "itemId": "herb_v12_soul_calming_grass",
+            "qty": 1
+          }
+        ],
+        "note": "P05 独立结算 2,000,000（机关预算）；旧节点14-02原奖励不变"
+      },
+      "wrongAnswerPolicy": "答错仅提示，不扣材料/道魂/侵蚀，不推进阶段，可原地重试；不跳过阶段，不允许跨图提交",
+      "unlockEffect": "完成P05后开启原初污染源隔离采样与持续采样（14-10）",
+      "summary": "缓冲地带入口的隔离采样三阶段流程；完成后方可稳定处理原初样本并开放持续采样。",
+      "metadata": {
+        "designCycle": "DESIGN-03 §三",
+        "originalDerivativeContent": true
+      }
+    },
+    {
+      "puzzleId": "puz_v12_m15_yin_yang_reversal_array",
+      "key": "P06",
+      "name": "阴阳逆转古阵",
+      "mapId": "xii_m15_ten_fiends_corruption_domain",
+      "mapShort": "15",
+      "minAuthority": "P3",
+      "hostNodeId": "node_v12_m15_yin_yang_reversal_array",
+      "hostPolicy": "merged_single_settlement",
+      "requiredNodes": [
+        "node_v12_m15_yin_yang_rotation_altar"
+      ],
+      "requiredFlags": [],
+      "completionFlag": "flag_v12_c03_puz_p06_cleared",
+      "stageCount": 3,
+      "consecutiveStages": true,
+      "stages": [
+        {
+          "stageId": "puz_v12_m15_yin_yang_reversal_array_s1",
+          "stageIndex": 1,
+          "title": "一、识别太阴",
+          "prompt": "古阵第一阶段要求先辨明哪一种形态？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "太阴：守势为主，减伤增强、蛰伏待机"
+            },
+            {
+              "optionId": "B",
+              "label": "太阳：攻势为主，破甲猛增"
+            },
+            {
+              "optionId": "C",
+              "label": "混沌：无攻无守"
+            },
+            {
+              "optionId": "D",
+              "label": "涅槃：灰雾重生"
+            }
+          ],
+          "answerOptionId": "A",
+          "evidenceSource": {
+            "nodeId": "node_v12_m15_yin_yang_rotation_altar",
+            "nodeKey": "15-03",
+            "evidenceNote": "阴阳轮转道坛半数坛面凝霜，正是太阴守势的外显。"
+          },
+          "wrongFeedback": "先出现的并非灼热那一半。看道坛凝霜的一侧。",
+          "successFeedback": "太阴已辨明：其为减伤守势。",
+          "stageFlag": "flag_v12_c03_puz_p06_s1_done"
+        },
+        {
+          "stageId": "puz_v12_m15_yin_yang_reversal_array_s2",
+          "stageIndex": 2,
+          "title": "二、识别太阳",
+          "prompt": "太阴之后，古阵要求认清太阳形态的特征。何者为太阳？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "太阳：防御至上，回血加速"
+            },
+            {
+              "optionId": "B",
+              "label": "太阳：攻势凌厉，攻击与攻速同步上扬"
+            },
+            {
+              "optionId": "C",
+              "label": "太阳：仅改变外貌无异能"
+            },
+            {
+              "optionId": "D",
+              "label": "太阳：与太阴完全相同的效果"
+            }
+          ],
+          "answerOptionId": "B",
+          "evidenceSource": {
+            "nodeId": "node_v12_m15_yin_yang_rotation_altar",
+            "nodeKey": "15-03",
+            "evidenceNote": "道坛另一半坛面灼热焦灼，栖着鲲鹏极速暴烈的余韵。"
+          },
+          "wrongFeedback": "两态互斥、各司攻守。太阳应主攻。",
+          "successFeedback": "太阳已辨明：其为攻速增益的攻势形态。",
+          "stageFlag": "flag_v12_c03_puz_p06_s2_done"
+        },
+        {
+          "stageId": "puz_v12_m15_yin_yang_reversal_array_s3",
+          "stageIndex": 3,
+          "title": "三、阴阳归衡",
+          "prompt": "古阵最后一步的结论是什么？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "只攻太阳形态即可永绝后患"
+            },
+            {
+              "optionId": "B",
+              "label": "太阴与太阳的增益可以同时叠加"
+            },
+            {
+              "optionId": "C",
+              "label": "阴阳归衡：两态轮转互斥，削弱关键在压住其形态增益而非硬拼"
+            },
+            {
+              "optionId": "D",
+              "label": "破坏道坛便能令鲲鹏自灭"
+            }
+          ],
+          "answerOptionId": "C",
+          "evidenceSource": {
+            "nodeId": "node_v12_m15_yin_yang_rotation_altar",
+            "nodeKey": "15-03",
+            "evidenceNote": "阴阳轮转道坛的阵纹与古阵互证：两态互斥、各司攻守，过犹不及。"
+          },
+          "wrongFeedback": "两种形态相互切换、彼此清除，不能共存；但硬拼不是答案。",
+          "successFeedback": "阴阳归衡完成：你已经掌握削弱鲲鹏形态增益的法门。",
+          "stageFlag": "flag_v12_c03_puz_p06_s3_done"
+        }
+      ],
+      "rewardPolicy": {
+        "mode": "merged_into_host_node",
+        "settlementSourceId": "node_v12_m15_yin_yang_reversal_array",
+        "puzzleCopperBucket": 2000000,
+        "note": "机关与宿主节点同次结算，合并后的单一来源为宿主节点，禁止重复发放"
+      },
+      "wrongAnswerPolicy": "答错仅提示，不扣材料/道魂/侵蚀，不推进阶段，可原地重试；不跳过阶段，不允许跨图提交",
+      "unlockEffect": null,
+      "summary": "借阴阳古阵推演鲲鹏的太阴、太阳两态轮转，找到削弱其形态增益的关键。",
+      "metadata": {
+        "designCycle": "DESIGN-03 §三",
+        "originalDerivativeContent": true
+      }
+    },
+    {
+      "puzzleId": "puz_v12_m15_dragon_phoenix_resonance",
+      "key": "P07",
+      "name": "龙凤道则共鸣",
+      "mapId": "xii_m15_ten_fiends_corruption_domain",
+      "mapShort": "15",
+      "minAuthority": "P3",
+      "hostNodeId": "node_v12_m15_nirvana_ancient_nest",
+      "hostPolicy": "merged_single_settlement",
+      "requiredNodes": [
+        "node_v12_m15_black_flame_nirvana_altar",
+        "node_v12_m15_true_dragon_undying_scale"
+      ],
+      "requiredFlags": [],
+      "completionFlag": "flag_v12_c03_puz_p07_cleared",
+      "stageCount": 3,
+      "consecutiveStages": true,
+      "stages": [
+        {
+          "stageId": "puz_v12_m15_dragon_phoenix_resonance_s1",
+          "stageIndex": 1,
+          "title": "一、识别龙威",
+          "prompt": "共鸣古阵的第一阶段从真龙的道则开始。真龙的核心威胁是什么？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "龙威压制：周期性压制对手输出，并伴有护体龙鳞"
+            },
+            {
+              "optionId": "B",
+              "label": "雷劫蓄积"
+            },
+            {
+              "optionId": "C",
+              "label": "只为炫技的普通咆哮"
+            },
+            {
+              "optionId": "D",
+              "label": "完全无害的祥瑞之气"
+            }
+          ],
+          "answerOptionId": "A",
+          "evidenceSource": {
+            "nodeId": "node_v12_m15_decaying_dragon_might_altar",
+            "nodeKey": "15-04",
+            "evidenceNote": "腐朽龙威道坛散落的残鳞仍压得空气沉重，龙威的压制律清晰可辨。"
+          },
+          "wrongFeedback": "这是龙之威压，而不是雷或火。残鳞上的纹路已说明一切。",
+          "successFeedback": "龙威已识别：其威胁在压制与护鳞。",
+          "stageFlag": "flag_v12_c03_puz_p07_s1_done"
+        },
+        {
+          "stageId": "puz_v12_m15_dragon_phoenix_resonance_s2",
+          "stageIndex": 2,
+          "title": "二、识别涅槃",
+          "prompt": "真龙之后，第二阶段的核心是天凤的哪一种道则？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "万里冰封"
+            },
+            {
+              "optionId": "B",
+              "label": "涅槃：濒死之际以黑炎重凝，恢复部分生命并转入更强形态"
+            },
+            {
+              "optionId": "C",
+              "label": "只攻不守的蛮力"
+            },
+            {
+              "optionId": "D",
+              "label": "永久沉眠不起"
+            }
+          ],
+          "answerOptionId": "B",
+          "evidenceSource": {
+            "nodeId": "node_v12_m15_black_flame_nirvana_altar",
+            "nodeKey": "15-05",
+            "evidenceNote": "黑炎涅槃道坛余烬仍温，灰中隐有重燃的执念。"
+          },
+          "wrongFeedback": "凤凰的特性在于逢死而重燃，不在蛮力。",
+          "successFeedback": "涅槃已识别：其关键在于一次性重燃。",
+          "stageFlag": "flag_v12_c03_puz_p07_s2_done"
+        },
+        {
+          "stageId": "puz_v12_m15_dragon_phoenix_resonance_s3",
+          "stageIndex": 3,
+          "title": "三、分离侵染",
+          "prompt": "龙凤共鸣的最后一步，要如何应对这两股被扭曲的道则？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "同时抹去龙与凤的道则存在"
+            },
+            {
+              "optionId": "B",
+              "label": "把二者之力全部吸入体内"
+            },
+            {
+              "optionId": "C",
+              "label": "分离侵染：辨明被原初物质改写之处，削弱龙威与涅槃的强化幅度而非摧毁本源"
+            },
+            {
+              "optionId": "D",
+              "label": "只追打其中一方"
+            }
+          ],
+          "answerOptionId": "C",
+          "evidenceSource": {
+            "nodeId": "node_v12_m15_true_dragon_undying_scale",
+            "nodeKey": "15-08",
+            "evidenceNote": "真龙不灭鳞与涅槃古巢的纹路相互呼应：被侵染的只是它们原有的极致之道。"
+          },
+          "wrongFeedback": "处境尚未明朗，不能妄言毁其本源；更不可贪图其力。",
+          "successFeedback": "共鸣完成：龙凤道则被理清，你已掌握削弱其机制的手段。",
+          "stageFlag": "flag_v12_c03_puz_p07_s3_done"
+        }
+      ],
+      "rewardPolicy": {
+        "mode": "merged_into_host_node",
+        "settlementSourceId": "node_v12_m15_nirvana_ancient_nest",
+        "puzzleCopperBucket": 2000000,
+        "note": "机关与宿主节点同次结算，合并后的单一来源为宿主节点，禁止重复发放"
+      },
+      "wrongAnswerPolicy": "答错仅提示，不扣材料/道魂/侵蚀，不推进阶段，可原地重试；不跳过阶段，不允许跨图提交",
+      "unlockEffect": null,
+      "summary": "以龙鳞与古巢两处遗痕推演真龙龙威与天凤涅槃，分离侵染、削弱其机制。",
+      "metadata": {
+        "designCycle": "DESIGN-03 §三",
+        "originalDerivativeContent": true
+      }
+    },
+    {
+      "puzzleId": "puz_v12_m16_time_silence_deduction",
+      "key": "P08",
+      "name": "光阴寂灭推演",
+      "mapId": "xii_m16_jidao_severed_mountain",
+      "mapShort": "16",
+      "minAuthority": "P3",
+      "hostNodeId": "node_v12_m16_time_severing_dao_altar",
+      "hostPolicy": "merged_single_settlement",
+      "requiredNodes": [
+        "node_v12_m16_reverse_auspice_thunder_altar"
+      ],
+      "requiredFlags": [],
+      "completionFlag": "flag_v12_c03_puz_p08_cleared",
+      "stageCount": 4,
+      "consecutiveStages": true,
+      "stages": [
+        {
+          "stageId": "puz_v12_m16_time_silence_deduction_s1",
+          "stageIndex": 1,
+          "title": "一、辨识逆瑞",
+          "prompt": "断界山试炼的第一段推演，要以哪一道特征为起点？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "逆瑞：把本应赐福的祥瑞扭曲为护体黑盾与周期回血"
+            },
+            {
+              "optionId": "B",
+              "label": "祥瑞正常降临"
+            },
+            {
+              "optionId": "C",
+              "label": "寒冰封园"
+            },
+            {
+              "optionId": "D",
+              "label": "没有任何征兆"
+            }
+          ],
+          "answerOptionId": "A",
+          "evidenceSource": {
+            "nodeId": "node_v12_m16_reverse_auspice_thunder_altar",
+            "nodeKey": "16-02",
+            "evidenceNote": "逆瑞寂雷双坛的半边坛面，祥瑞纹样颠倒成凶兆，正是麒麟的残韵。"
+          },
+          "wrongFeedback": "“逆瑞”并不只是字面凶兆——先看清祥瑞是如何被翻面的。",
+          "successFeedback": "逆瑞已辨识：祥瑞逆转是四凶第一道试题。",
+          "stageFlag": "flag_v12_c03_puz_p08_s1_done"
+        },
+        {
+          "stageId": "puz_v12_m16_time_silence_deduction_s2",
+          "stageIndex": 2,
+          "title": "二、观测雷劫",
+          "prompt": "辨识逆瑞之后，雷帝的寂灭黑雷应如何观察？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "雷电毫无规律随时落下"
+            },
+            {
+              "optionId": "B",
+              "label": "雷劫：以固定周期先行蓄积，随后集中爆发破防"
+            },
+            {
+              "optionId": "C",
+              "label": "雷云只作照明之用"
+            },
+            {
+              "optionId": "D",
+              "label": "每击都是瞬发无蓄力"
+            }
+          ],
+          "answerOptionId": "B",
+          "evidenceSource": {
+            "nodeId": "node_v12_m16_reverse_auspice_thunder_altar",
+            "nodeKey": "16-02",
+            "evidenceNote": "寂雷道坛残阵的雷痕每八息一聚、四息倾泻，周期分明。"
+          },
+          "wrongFeedback": "雷并没有乱来；阵痕里能看到聚与发的节律。",
+          "successFeedback": "雷劫已观测：先蓄积后爆发，是雷帝之力。",
+          "stageFlag": "flag_v12_c03_puz_p08_s2_done"
+        },
+        {
+          "stageId": "puz_v12_m16_time_silence_deduction_s3",
+          "stageIndex": 3,
+          "title": "三、固定光阴",
+          "prompt": "面对蛄的错乱光阴，第三段推演应当采取什么思路？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "任由时光任意倒流"
+            },
+            {
+              "optionId": "B",
+              "label": "让整个人生重新来过"
+            },
+            {
+              "optionId": "C",
+              "label": "固定光阴：锁住一段时序，断其反复回溯伤势的余地"
+            },
+            {
+              "optionId": "D",
+              "label": "以蛮力砸碎全部碑刻"
+            }
+          ],
+          "answerOptionId": "C",
+          "evidenceSource": {
+            "nodeId": "node_v12_m16_time_severing_dao_altar",
+            "nodeKey": "16-03",
+            "evidenceNote": "光阴斩道双坛的光阴刻痕忽新忽旧，但阵基仍有一条不动的基准线。"
+          },
+          "wrongFeedback": "回溯只能动其小段，不可牵动全盘；先要找到那个被固定的点。",
+          "successFeedback": "光阴已固定：你识破了有限回溯的边界。",
+          "stageFlag": "flag_v12_c03_puz_p08_s3_done"
+        },
+        {
+          "stageId": "puz_v12_m16_time_silence_deduction_s4",
+          "stageIndex": 4,
+          "title": "四、破解剑意",
+          "prompt": "四步推演的最后一步，针对九叶剑草应从哪里入手？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "硬接每一剑而不作判断"
+            },
+            {
+              "optionId": "B",
+              "label": "把剑意全部纳入己身"
+            },
+            {
+              "optionId": "C",
+              "label": "断言它毫无威胁"
+            },
+            {
+              "optionId": "D",
+              "label": "破解剑意：看清九重剑意与斩道压制的累积路数，限制其伤害倍率"
+            }
+          ],
+          "answerOptionId": "D",
+          "evidenceSource": {
+            "nodeId": "node_v12_m16_reverse_auspice_thunder_altar",
+            "nodeKey": "16-02",
+            "evidenceNote": "双坛的剑痕与雷纹交错可辨：九叶剑草的威胁在于剑意蓄满后的斩道一击。"
+          },
+          "wrongFeedback": "剑意有积累过程，也就有可破解的节律。",
+          "successFeedback": "剑意已破解：四凶机制要点尽在胸中，山门已为你敞开。",
+          "stageFlag": "flag_v12_c03_puz_p08_s4_done"
+        }
+      ],
+      "rewardPolicy": {
+        "mode": "merged_into_host_node",
+        "settlementSourceId": "node_v12_m16_time_severing_dao_altar",
+        "puzzleCopperBucket": 2000000,
+        "note": "机关与宿主节点同次结算，合并后的单一来源为宿主节点，禁止重复发放"
+      },
+      "wrongAnswerPolicy": "答错仅提示，不扣材料/道魂/侵蚀，不推进阶段，可原地重试；不跳过阶段，不允许跨图提交",
+      "unlockEffect": null,
+      "summary": "在断界山前四坛以四步推演辨识麒麟、雷帝、蛄、九叶剑草的道则应力点。",
+      "metadata": {
+        "designCycle": "DESIGN-03 §三",
+        "originalDerivativeContent": true
+      }
+    },
+    {
+      "puzzleId": "puz_v12_m16_jidao_severing_array",
+      "key": "P09",
+      "name": "祭道断界古阵",
+      "mapId": "xii_m16_jidao_severed_mountain",
+      "mapShort": "16",
+      "minAuthority": "P3",
+      "hostNodeId": "node_v12_m16_jidao_severing_peak",
+      "hostPolicy": "merged_single_settlement",
+      "requiredNodes": [
+        "node_v12_m16_crimson_spear_immortal_platform"
+      ],
+      "requiredFlags": [],
+      "completionFlag": "flag_v12_c03_puz_p09_cleared",
+      "stageCount": 4,
+      "consecutiveStages": true,
+      "stages": [
+        {
+          "stageId": "puz_v12_m16_jidao_severing_array_s1",
+          "stageIndex": 1,
+          "title": "一、观测不朽盾",
+          "prompt": "古阵第一段，要从安澜仙帝的哪一种力量入手？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "不朽盾：以守为主，护御自身并削弱来势"
+            },
+            {
+              "optionId": "B",
+              "label": "赤锋矛：纯粹的杀伐进攻"
+            },
+            {
+              "optionId": "C",
+              "label": "黑洞吞噬"
+            },
+            {
+              "optionId": "D",
+              "label": "完全不具备防御"
+            }
+          ],
+          "answerOptionId": "A",
+          "evidenceSource": {
+            "nodeId": "node_v12_m16_crimson_spear_immortal_platform",
+            "nodeKey": "16-04",
+            "evidenceNote": "赤锋不朽战台上，安澜首阶段以不朽盾守势应敌，护体道韵凝而不散。"
+          },
+          "wrongFeedback": "先守后攻——第一阶段的安澜并不是以矛势起手。",
+          "successFeedback": "不朽盾已观测：守势是其第一道防线。",
+          "stageFlag": "flag_v12_c03_puz_p09_s1_done"
+        },
+        {
+          "stageId": "puz_v12_m16_jidao_severing_array_s2",
+          "stageIndex": 2,
+          "title": "二、辨识赤锋矛",
+          "prompt": "第二阶段切换之后，赤锋矛的可怕之处在于什么？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "只是摆设的仪仗兵刃"
+            },
+            {
+              "optionId": "B",
+              "label": "赤锋矛：破御强化、攻击大增，是攻守转换的杀伐形态"
+            },
+            {
+              "optionId": "C",
+              "label": "只守不攻"
+            },
+            {
+              "optionId": "D",
+              "label": "免疫一切攻击"
+            }
+          ],
+          "answerOptionId": "B",
+          "evidenceSource": {
+            "nodeId": "node_v12_m16_crimson_spear_immortal_platform",
+            "nodeKey": "16-04",
+            "evidenceNote": "战台石壁的刻痕记录着第二阶段的狂暴：矛势一旦展开，防御几近被剥离。"
+          },
+          "wrongFeedback": "不朽盾与赤锋矛相生相克；矛的出现意味着攻势全面展开。",
+          "successFeedback": "赤锋矛已辨识：攻守转匿之间，绝不可掉以轻心。",
+          "stageFlag": "flag_v12_c03_puz_p09_s2_done"
+        },
+        {
+          "stageId": "puz_v12_m16_jidao_severing_array_s3",
+          "stageIndex": 3,
+          "title": "三、解析祭道力量",
+          "prompt": "安澜蜕变之后，第三段推演应当解析什么？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "祭道之力无上限、不可战胜"
+            },
+            {
+              "optionId": "B",
+              "label": "祭道只是换了个名号"
+            },
+            {
+              "optionId": "C",
+              "label": "祭道力量：以原初物质重塑自身，盾可再生、印记可累加，皆有限度"
+            },
+            {
+              "optionId": "D",
+              "label": "祭道之后不再有护盾"
+            }
+          ],
+          "answerOptionId": "C",
+          "evidenceSource": {
+            "nodeId": "node_v12_m16_crimson_spear_immortal_platform",
+            "nodeKey": "16-04",
+            "evidenceNote": "断界山巅的灰雾与战台残痕相合：羽化后的安澜仍未脱“力有尽时”的规律。"
+          },
+          "wrongFeedback": "原初物质令他跨过极限，却没有让他变成无敌；一切机制都有上限。",
+          "successFeedback": "祭道力量已解析：再生与印记都有尽头。",
+          "stageFlag": "flag_v12_c03_puz_p09_s3_done"
+        },
+        {
+          "stageId": "puz_v12_m16_jidao_severing_array_s4",
+          "stageIndex": 4,
+          "title": "四、推演断界",
+          "prompt": "最后一段推演，你要得出怎样的结论？",
+          "options": [
+            {
+              "optionId": "A",
+              "label": "效仿安澜投入原初灰雾"
+            },
+            {
+              "optionId": "B",
+              "label": "此刻立刻逃回界台"
+            },
+            {
+              "optionId": "C",
+              "label": "宣称已掌握终局破源之力"
+            },
+            {
+              "optionId": "D",
+              "label": "推演断界：以一路积累的道则与准备直面祭道·安澜，走出不同于堕化的道路"
+            }
+          ],
+          "answerOptionId": "D",
+          "evidenceSource": {
+            "nodeId": "node_v12_m16_crimson_spear_immortal_platform",
+            "nodeKey": "16-04",
+            "evidenceNote": "断界山巅之前的那句话回荡：两条道路，终将在此分出胜负。"
+          },
+          "wrongFeedback": "这条路你一路走来早已选定——不是堕化，也不是逃离。",
+          "successFeedback": "推演断界完成：祭道断界古阵已解，你为最后的选择做好了准备。",
+          "stageFlag": "flag_v12_c03_puz_p09_s4_done"
+        }
+      ],
+      "rewardPolicy": {
+        "mode": "merged_into_host_node",
+        "settlementSourceId": "node_v12_m16_jidao_severing_peak",
+        "puzzleCopperBucket": 2000000,
+        "note": "机关与宿主节点同次结算，合并后的单一来源为宿主节点，禁止重复发放"
+      },
+      "wrongAnswerPolicy": "答错仅提示，不扣材料/道魂/侵蚀，不推进阶段，可原地重试；不跳过阶段，不允许跨图提交",
+      "unlockEffect": null,
+      "summary": "在安澜双战之后，以四段推演复核不朽盾、赤锋矛与祭道力量，为断界之巅的抉择作最后准备。",
+      "metadata": {
+        "designCycle": "DESIGN-03 §三",
+        "originalDerivativeContent": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "generatedAt": "2026-12-16T04:14:04.852Z",
+  "stage": "Stage XII-CONTENT-03-FROZEN-CONFIG-01",
+  "files": [
+    "anlan-mechanism-config.json",
+    "collection-relic-title-config.json",
+    "config-validation-report.json",
+    "hidden-event-config.json",
+    "implementation-test-matrix.json",
+    "l2-resource-config.json",
+    "main-quest-config.json",
+    "map-node-manifest.json",
+    "pending-gpt-decisions.json",
+    "peripheral-revival-config.json",
+    "production-id-reconciliation.json",
+    "progression-dependency-graph.json",
+    "purification-config.json",
+    "puzzle-question-bank.json",
+    "repeatable-node-config.json",
+    "reward-source-ledger.csv",
+    "side-quest-config.json",
+    "ten-fiends-mechanism-config.json"
+  ],
+  "checks": {
+    "zeroSideMainlineRoute": {
+      "pass": true,
+      "detail": []
+    },
+    "zeroNetherworldRoute": {
+      "pass": true,
+      "detail": []
+    },
+    "firstContinuousL2Source": {
+      "pass": true,
+      "detail": [
+        {
+          "nodeId": "node_v12_m14_isolation_sampling_station",
+          "mapId": "xii_m14_ominous_infection_plain",
+          "l2PerRun": 1,
+          "durationSec": 40,
+          "cooldownSec": 180,
+          "perHourSerial": 16.36
+        },
+        {
+          "nodeId": "node_v12_m15_ten_fiends_dao_residue",
+          "mapId": "xii_m15_ten_fiends_corruption_domain",
+          "l2PerRun": [
+            1,
+            2
+          ],
+          "durationSec": 45,
+          "cooldownSec": 240,
+          "perHourSerial": 18.95
+        },
+        {
+          "nodeId": "node_v12_m16_jidao_severing_primordial_source",
+          "mapId": "xii_m16_jidao_severed_mountain",
+          "l2PerRun": 2,
+          "durationSec": 50,
+          "cooldownSec": 300,
+          "perHourSerial": 20.57
+        }
+      ]
+    },
+    "l2OneTimeBudget": {
+      "pass": true,
+      "detail": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 6,
+        "15": 4,
+        "16": 6
+      }
+    },
+    "noL2OutsideBuffer": {
+      "pass": true,
+      "detail": "no new L2 in XII-10~13"
+    },
+    "tenFiendsPrereq": {
+      "pass": true,
+      "detail": "m14 2 + m15 4 at P3 (m14/m15 map authority P3); m16 4 at P4 (boss authority P4) but m16 map itself P3 & unlocked by q_v12_ch5_02 (m14/m15 bosses)"
+    },
+    "anlanPrereq": {
+      "pass": true,
+      "detail": "anlan_xiandi P3 (m16 map after q_v12_ch5_02); jidao P4 + prereqBossId anlan_xiandi + flag_v12_anlan_p1_defeated; both after six-fiend chain & legal authority"
+    },
+    "xii17Entry": {
+      "pass": true,
+      "detail": {
+        "minRealmIndex": 29,
+        "requireImmortal": true,
+        "completeQuestId": "q_v12_ch5_03_anlan_severed_mt",
+        "requiredPlotFlags": [
+          "flag_v12_ten_fiends_all_cleared",
+          "flag_v12_jidao_anlan_defeated"
+        ]
+      }
+    },
+    "legacyNodesPreserved": {
+      "pass": true,
+      "detail": [
+        "node_v12_m10_grey_fog_observation",
+        "node_v12_m11_sacrifice_cycle_audit",
+        "node_v12_m12_yefan_henren_and_diguan",
+        "node_v12_m13_huang_solitary_projection",
+        "node_v12_m14_isolation_sampling",
+        "node_v12_m15_fiend_dao_analysis",
+        "node_v12_m16_anlan_mist_record"
+      ]
+    },
+    "noUnauthorizedProgressionRewards": {
+      "pass": true,
+      "itemIds": [
+        "mat_v12_primordial_l1_fragment",
+        "mat_v12_grey_fog_wood",
+        "herb_v12_soul_calming_grass",
+        "pill_v12_pure_lotus_dew",
+        "mat_v12_fiend_bone_shard",
+        "mat_v12_primordial_l2_sample",
+        "pill_v12_clear_origin_elixir"
+      ],
+      "note": "所有新增奖励只使用既有已注册物品ID或14件新遗物ID；无新增道痕/研究/永久属性来源"
+    },
+    "puzzleIntegrity": {
+      "pass": true,
+      "detail": {
+        "puzzles": 9,
+        "stages": 32
+      }
+    },
+    "puzzleEvidenceReachable": {
+      "pass": true,
+      "detail": "all stage evidence nodes are host-prerequisite/required-node closure or the host itself (no later-map/side-only dependency for mainline puzzles)"
+    },
+    "sideQuestIntegrity": {
+      "pass": true,
+      "detail": "14 side quests each with a unique relic (one-to-one)"
+    },
+    "relicsOnlyFromSideQuests": {
+      "pass": true,
+      "detail": "14 relics appear only as side quest rewards (no hidden/puzzle/repeat relic)"
+    },
+    "collectionTitles": {
+      "pass": true,
+      "detail": "3 achievements / 2 zero-attr titles / 8M+10M+12M"
+    },
+    "manifestCounts": {
+      "pass": true,
+      "detail": {
+        "total": 90,
+        "legacy": 7,
+        "newNodes": 83,
+        "main": 34,
+        "side": 26,
+        "hidden": 16,
+        "repeat": 14,
+        "newMain": 27
+      }
+    },
+    "rewardConservation": {
+      "pass": true,
+      "detail": {
+        "node": 146000000,
+        "puzzle": 18000000,
+        "quest": 42000000,
+        "achievement": 30000000
+      }
+    },
+    "mergedPuzzleNoDoublePay": {
+      "pass": true,
+      "detail": "8 merged puzzle hosts carry single settlement (node+puzzle); P05 standalone; all settlementSourceId unique"
+    },
+    "duplicateSettlementIds": {
+      "pass": true,
+      "detail": 108
+    },
+    "uniqueNodeAndEntityIds": {
+      "pass": true,
+      "detail": {
+        "nodes": 90,
+        "puzzles": 9
+      }
+    },
+    "dependencyGraph": {
+      "pass": true,
+      "nodeCount": 203,
+      "edgeCount": 520,
+      "optionalEdgeCount": 36,
+      "cyclicNodes": [],
+      "detail": "Kahn topological order complete on hard-dependency DAG; optional prep mitigations excluded"
+    }
+  },
+  "failedChecks": [],
+  "ledgerSummary": {
+    "rowCount": 108,
+    "budgetRows": 101,
+    "legacyRows": 7,
+    "buckets": {
+      "node": 146000000,
+      "puzzle": 18000000,
+      "quest": 42000000,
+      "achievement": 30000000
+    },
+    "totalNewBudget": 236000000,
+    "categoryCopper": {
+      "main_node": 66000000,
+      "side_node": 43000000,
+      "hidden_node": 32000000,
+      "repeat_node": 21000000,
+      "side_quest": 42000000,
+      "puzzle": 2000000,
+      "collection_achievement": 30000000
+    },
+    "expected": {
+      "node": 146000000,
+      "puzzle": 18000000,
+      "quest": 42000000,
+      "achievement": 30000000,
+      "total": 236000000
+    },
+    "legacyCopperPreserved": 10500000,
+    "newBudgetL1": 141,
+    "newBudgetL2": 14,
+    "newBudgetPills": 24,
+    "relicsFromSideQuests": 14,
+    "uniqueRelicCount": 14,
+    "titlesAssigned": [
+      "title_v12_c03_eternal_witness",
+      "title_v12_c03_severing_seeker"
+    ]
+  },
+  "graphSummary": {
+    "nodeCount": 203,
+    "edgeCount": 556,
+    "cycle": []
+  },
+  "uniqueCounts": {
+    "nodes": 90,
+    "puzzles": 9,
+    "stages": 32,
+    "sideQuests": 14,
+    "hiddenEvents": 16,
+    "relics": 14,
+    "achievements": 3,
+    "titles": 2,
+    "repeatNodes": 14,
+    "ledgerRows": 108
+  },
+  "result": "PASS"
+}

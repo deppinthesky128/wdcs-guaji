@@ -1,0 +1,1002 @@
+{
+  "summary": {
+    "count": 14,
+    "relics": 14
+  },
+  "quests": [
+    {
+      "questId": "q_v12_side_m10_unreturned_warden",
+      "key": "S01",
+      "title": "未归的巡守者",
+      "type": "side",
+      "mapId": "xii_m10_grey_fog_border",
+      "mapCode": "XII-10",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "requiredMapId": "xii_m10_grey_fog_border",
+      "description": "寻找曾进入高原的无名修士留下的记录，重建其最后的探索路线。",
+      "brief": "巡守遗营与避难所中残留着一位无名巡守者的痕迹；沿其最后路线查证，带回能证明他未曾离开的令牌。",
+      "acceptConditions": {
+        "mapUnlocked": true,
+        "minAuthority": "P2",
+        "requiredPlotFlags": [
+          "flag_v12_ch1_channel_complete",
+          "flag_v12_ch2_channel_complete",
+          "flag_v12_ch3_channel_complete"
+        ],
+        "requiredNodes": [],
+        "requiredAnyOptional": false,
+        "note": "地图开放且满足其解锁旗标后即可接取；不依赖其它支线/隐藏/重复/收藏；已提前完成节点时由生产追认逻辑自动计入进度"
+      },
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m10_broken_warden_token",
+          "targetName": "破损巡守令",
+          "required": 1
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_m10_abandoned_shelter",
+          "targetName": "被遗弃的避难所",
+          "required": 1
+        }
+      ],
+      "completionConditions": {
+        "allObjectivesDone": true
+      },
+      "claimConditions": {
+        "questCompleted": true,
+        "claimAtGiverNpc": "npc_v12_plateau_envoy",
+        "relicNotYetOwned": true,
+        "rewardNotClaimedYet": true
+      },
+      "legacyRecognition": {
+        "strategy": "syncQuestProgress 自动按已完成节点追认；旧档允许补接、补探、补领；已领取则不重复发奖；遗物只在首次领奖时写入专属遗物账本；不通过重复完成发放第二件",
+        "oldSaveAutoGrant": false,
+        "completedNodesRecognition": true
+      },
+      "rewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "relicId": "relic_xii_c03_01_nameless_warden_token",
+        "relicName": "无名巡守令",
+        "flags": [
+          "flag_v12_c03_s01_claimed"
+        ]
+      },
+      "uniqueRelic": {
+        "relicId": "relic_xii_c03_01_nameless_warden_token",
+        "name": "无名巡守令",
+        "sourcePolicy": "only_this_side_quest_claim_once"
+      }
+    },
+    {
+      "questId": "q_v12_side_m10_fog_obsession",
+      "key": "S02",
+      "title": "灰雾中的旧日执念",
+      "type": "side",
+      "mapId": "xii_m10_grey_fog_border",
+      "mapCode": "XII-10",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "requiredMapId": "xii_m10_grey_fog_border",
+      "description": "追踪灰雾深处反复响起的呼唤，辨明诡异生灵被侵染前的记忆残片。",
+      "brief": "那声音不像求救，更像旧日记忆在雾中回响。循声查证，取回凝结的残忆晶。",
+      "acceptConditions": {
+        "mapUnlocked": true,
+        "minAuthority": "P2",
+        "requiredPlotFlags": [
+          "flag_v12_ch1_channel_complete",
+          "flag_v12_ch2_channel_complete",
+          "flag_v12_ch3_channel_complete"
+        ],
+        "requiredNodes": [],
+        "requiredAnyOptional": false,
+        "note": "地图开放且满足其解锁旗标后即可接取；不依赖其它支线/隐藏/重复/收藏；已提前完成节点时由生产追认逻辑自动计入进度"
+      },
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m10_call_in_deep_fog",
+          "targetName": "灰雾深处的呼唤",
+          "required": 1
+        }
+      ],
+      "completionConditions": {
+        "allObjectivesDone": true
+      },
+      "claimConditions": {
+        "questCompleted": true,
+        "claimAtGiverNpc": "npc_v12_plateau_envoy",
+        "relicNotYetOwned": true,
+        "rewardNotClaimedYet": true
+      },
+      "legacyRecognition": {
+        "strategy": "syncQuestProgress 自动按已完成节点追认；旧档允许补接、补探、补领；已领取则不重复发奖；遗物只在首次领奖时写入专属遗物账本；不通过重复完成发放第二件",
+        "oldSaveAutoGrant": false,
+        "completedNodesRecognition": true
+      },
+      "rewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "relicId": "relic_xii_c03_02_fog_memory_crystal",
+        "relicName": "灰雾残忆晶",
+        "flags": [
+          "flag_v12_c03_s02_claimed"
+        ]
+      },
+      "uniqueRelic": {
+        "relicId": "relic_xii_c03_02_fog_memory_crystal",
+        "name": "灰雾残忆晶",
+        "sourcePolicy": "only_this_side_quest_claim_once"
+      }
+    },
+    {
+      "questId": "q_v12_side_m11_forgotten_civilization",
+      "key": "S03",
+      "title": "被遗忘的文明",
+      "type": "side",
+      "mapId": "xii_m11_eternal_sacrifice_war_plain",
+      "mapCode": "XII-11",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "requiredMapId": "xii_m11_eternal_sacrifice_war_plain",
+      "description": "收集沉埋的文明典籍并走访最后一座祭战城，重构被大祭抹去的纪元记忆。",
+      "brief": "焦土下的文明没有碑林留名，却仍留有典籍与城基。补全这段被遗忘的历史。",
+      "acceptConditions": {
+        "mapUnlocked": true,
+        "minAuthority": "P2",
+        "requiredPlotFlags": [],
+        "requiredNodes": [],
+        "requiredAnyOptional": false,
+        "note": "地图开放且满足其解锁旗标后即可接取；不依赖其它支线/隐藏/重复/收藏；已提前完成节点时由生产追认逻辑自动计入进度"
+      },
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m11_buried_civilization_tome",
+          "targetName": "沉埋的文明典籍",
+          "required": 1
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_m11_last_sacrifice_city",
+          "targetName": "最后一座祭战城",
+          "required": 1
+        }
+      ],
+      "completionConditions": {
+        "allObjectivesDone": true
+      },
+      "claimConditions": {
+        "questCompleted": true,
+        "claimAtGiverNpc": "npc_v12_plateau_envoy",
+        "relicNotYetOwned": true,
+        "rewardNotClaimedYet": true
+      },
+      "legacyRecognition": {
+        "strategy": "syncQuestProgress 自动按已完成节点追认；旧档允许补接、补探、补领；已领取则不重复发奖；遗物只在首次领奖时写入专属遗物账本；不通过重复完成发放第二件",
+        "oldSaveAutoGrant": false,
+        "completedNodesRecognition": true
+      },
+      "rewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "relicId": "relic_xii_c03_03_eternal_civ_scroll",
+        "relicName": "万古文明残卷",
+        "flags": [
+          "flag_v12_c03_s03_claimed"
+        ]
+      },
+      "uniqueRelic": {
+        "relicId": "relic_xii_c03_03_eternal_civ_scroll",
+        "name": "万古文明残卷",
+        "sourcePolicy": "only_this_side_quest_claim_once"
+      }
+    },
+    {
+      "questId": "q_v12_side_m11_last_banner",
+      "key": "S04",
+      "title": "最后一面战旗",
+      "type": "side",
+      "mapId": "xii_m11_eternal_sacrifice_war_plain",
+      "mapCode": "XII-11",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "requiredMapId": "xii_m11_eternal_sacrifice_war_plain",
+      "description": "查明万灵祭祀残坛的力量流向，并在断戟古甲间寻找最后一面战旗的痕迹。",
+      "brief": "出发的人没有一个回来，但他们的战旗还在。查清祭坛旧事，带回这面旗。",
+      "acceptConditions": {
+        "mapUnlocked": true,
+        "minAuthority": "P2",
+        "requiredPlotFlags": [],
+        "requiredNodes": [],
+        "requiredAnyOptional": false,
+        "note": "地图开放且满足其解锁旗标后即可接取；不依赖其它支线/隐藏/重复/收藏；已提前完成节点时由生产追认逻辑自动计入进度"
+      },
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m11_myriad_altar_ruin",
+          "targetName": "万灵祭祀残坛",
+          "required": 1
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_m11_broken_halberd_ancient_armor",
+          "targetName": "断戟与古甲",
+          "required": 1
+        }
+      ],
+      "completionConditions": {
+        "allObjectivesDone": true
+      },
+      "claimConditions": {
+        "questCompleted": true,
+        "claimAtGiverNpc": "npc_v12_plateau_envoy",
+        "relicNotYetOwned": true,
+        "rewardNotClaimedYet": true
+      },
+      "legacyRecognition": {
+        "strategy": "syncQuestProgress 自动按已完成节点追认；旧档允许补接、补探、补领；已领取则不重复发奖；遗物只在首次领奖时写入专属遗物账本；不通过重复完成发放第二件",
+        "oldSaveAutoGrant": false,
+        "completedNodesRecognition": true
+      },
+      "rewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "relicId": "relic_xii_c03_04_undying_war_banner",
+        "relicName": "不灭祭战旗",
+        "flags": [
+          "flag_v12_c03_s04_claimed"
+        ]
+      },
+      "uniqueRelic": {
+        "relicId": "relic_xii_c03_04_undying_war_banner",
+        "name": "不灭祭战旗",
+        "sourcePolicy": "only_this_side_quest_claim_once"
+      }
+    },
+    {
+      "questId": "q_v12_side_m12_samsara_traveler",
+      "key": "S05",
+      "title": "轮回海中的旅人",
+      "type": "side",
+      "mapId": "xii_m12_era_samsara_sea",
+      "mapCode": "XII-12",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "requiredMapId": "xii_m12_era_samsara_sea",
+      "description": "调查无名纪元黎明时分的残响与搁浅在时光浅滩上的古舟，拼出跨纪元旅人的去向。",
+      "brief": "有位旅人曾试图溯流而上。查明无名纪元的黎明与古舟的来历，带回舟上残片。",
+      "acceptConditions": {
+        "mapUnlocked": true,
+        "minAuthority": "P2",
+        "requiredPlotFlags": [],
+        "requiredNodes": [],
+        "requiredAnyOptional": false,
+        "note": "地图开放且满足其解锁旗标后即可接取；不依赖其它支线/隐藏/重复/收藏；已提前完成节点时由生产追认逻辑自动计入进度"
+      },
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m12_nameless_epoch_dawn",
+          "targetName": "无名纪元的黎明",
+          "required": 1
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_m12_ancient_boat_in_samsara",
+          "targetName": "轮回海中的古舟",
+          "required": 1
+        }
+      ],
+      "completionConditions": {
+        "allObjectivesDone": true
+      },
+      "claimConditions": {
+        "questCompleted": true,
+        "claimAtGiverNpc": "npc_v12_plateau_envoy",
+        "relicNotYetOwned": true,
+        "rewardNotClaimedYet": true
+      },
+      "legacyRecognition": {
+        "strategy": "syncQuestProgress 自动按已完成节点追认；旧档允许补接、补探、补领；已领取则不重复发奖；遗物只在首次领奖时写入专属遗物账本；不通过重复完成发放第二件",
+        "oldSaveAutoGrant": false,
+        "completedNodesRecognition": true
+      },
+      "rewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "relicId": "relic_xii_c03_05_epoch_boat_shard",
+        "relicName": "纪元古舟残片",
+        "flags": [
+          "flag_v12_c03_s05_claimed"
+        ]
+      },
+      "uniqueRelic": {
+        "relicId": "relic_xii_c03_05_epoch_boat_shard",
+        "name": "纪元古舟残片",
+        "sourcePolicy": "only_this_side_quest_claim_once"
+      }
+    },
+    {
+      "questId": "q_v12_side_m12_undying_epoch_lamp",
+      "key": "S06",
+      "title": "不曾熄灭的纪元",
+      "type": "side",
+      "mapId": "xii_m12_era_samsara_sea",
+      "mapCode": "XII-12",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "requiredMapId": "xii_m12_era_samsara_sea",
+      "description": "补齐被截断的历史片段，沿先贤遗留道卷寻找那个从未熄灭的纪元灯火。",
+      "brief": "断掉的一段历史里也许藏着灯火的去向。读先贤道卷，找到那盏灯留下的灯芯。",
+      "acceptConditions": {
+        "mapUnlocked": true,
+        "minAuthority": "P2",
+        "requiredPlotFlags": [],
+        "requiredNodes": [],
+        "requiredAnyOptional": false,
+        "note": "地图开放且满足其解锁旗标后即可接取；不依赖其它支线/隐藏/重复/收藏；已提前完成节点时由生产追认逻辑自动计入进度"
+      },
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m12_truncated_history",
+          "targetName": "被截断的历史",
+          "required": 1
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_m12_sage_scripture_legacy",
+          "targetName": "先贤遗留道卷",
+          "required": 1
+        }
+      ],
+      "completionConditions": {
+        "allObjectivesDone": true
+      },
+      "claimConditions": {
+        "questCompleted": true,
+        "claimAtGiverNpc": "npc_v12_plateau_envoy",
+        "relicNotYetOwned": true,
+        "rewardNotClaimedYet": true
+      },
+      "legacyRecognition": {
+        "strategy": "syncQuestProgress 自动按已完成节点追认；旧档允许补接、补探、补领；已领取则不重复发奖；遗物只在首次领奖时写入专属遗物账本；不通过重复完成发放第二件",
+        "oldSaveAutoGrant": false,
+        "completedNodesRecognition": true
+      },
+      "rewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "relicId": "relic_xii_c03_06_eternal_lantern_wick",
+        "relicName": "万古长明灯芯",
+        "flags": [
+          "flag_v12_c03_s06_claimed"
+        ]
+      },
+      "uniqueRelic": {
+        "relicId": "relic_xii_c03_06_eternal_lantern_wick",
+        "name": "万古长明灯芯",
+        "sourcePolicy": "only_this_side_quest_claim_once"
+      }
+    },
+    {
+      "questId": "q_v12_side_m13_eternal_sole_walker",
+      "key": "S07",
+      "title": "独战万古",
+      "type": "side",
+      "mapId": "xii_m13_huang_solitary_battle_ruins",
+      "mapCode": "XII-13",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "requiredMapId": "xii_m13_huang_solitary_battle_ruins",
+      "description": "调查断裂的岁月长河与无尽剑意深处，记录那位独行者留在历史裂隙中的战痕。",
+      "brief": "岁月长河上有被斩断的伤口，剑意最深处有一个独自走下去的身影。将其战痕拓下。",
+      "acceptConditions": {
+        "mapUnlocked": true,
+        "minAuthority": "P2",
+        "requiredPlotFlags": [],
+        "requiredNodes": [],
+        "requiredAnyOptional": false,
+        "note": "地图开放且满足其解锁旗标后即可接取；不依赖其它支线/隐藏/重复/收藏；已提前完成节点时由生产追认逻辑自动计入进度"
+      },
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m13_broken_time_river",
+          "targetName": "断裂的岁月长河",
+          "required": 1
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_m13_infinite_sword_intent_depths",
+          "targetName": "无尽剑意深处",
+          "required": 1
+        }
+      ],
+      "completionConditions": {
+        "allObjectivesDone": true
+      },
+      "claimConditions": {
+        "questCompleted": true,
+        "claimAtGiverNpc": "npc_v12_plateau_envoy",
+        "relicNotYetOwned": true,
+        "rewardNotClaimedYet": true
+      },
+      "legacyRecognition": {
+        "strategy": "syncQuestProgress 自动按已完成节点追认；旧档允许补接、补探、补领；已领取则不重复发奖；遗物只在首次领奖时写入专属遗物账本；不通过重复完成发放第二件",
+        "oldSaveAutoGrant": false,
+        "completedNodesRecognition": true
+      },
+      "rewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "relicId": "relic_xii_c03_07_huang_battle_mark_rubbing",
+        "relicName": "荒帝战痕拓印",
+        "flags": [
+          "flag_v12_c03_s07_claimed"
+        ]
+      },
+      "uniqueRelic": {
+        "relicId": "relic_xii_c03_07_huang_battle_mark_rubbing",
+        "name": "荒帝战痕拓印",
+        "sourcePolicy": "only_this_side_quest_claim_once"
+      }
+    },
+    {
+      "questId": "q_v12_side_m13_unfinished_origin_way",
+      "key": "S08",
+      "title": "未完成的断源之路",
+      "type": "side",
+      "mapId": "xii_m13_huang_solitary_battle_ruins",
+      "mapCode": "XII-13",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "requiredMapId": "xii_m13_huang_solitary_battle_ruins",
+      "description": "续读未完成的断源推演、走访守望万古的石碑，将先贤留下的推演残卷带回。",
+      "brief": "一卷推演只写了一半，主人已不在。把余下线索查清，带回那卷残稿。",
+      "acceptConditions": {
+        "mapUnlocked": true,
+        "minAuthority": "P2",
+        "requiredPlotFlags": [],
+        "requiredNodes": [],
+        "requiredAnyOptional": false,
+        "note": "地图开放且满足其解锁旗标后即可接取；不依赖其它支线/隐藏/重复/收藏；已提前完成节点时由生产追认逻辑自动计入进度"
+      },
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m13_unfinished_origin_deduction",
+          "targetName": "未完成的断源推演",
+          "required": 1
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_m13_eternity_watching_stele",
+          "targetName": "守望万古的石碑",
+          "required": 1
+        }
+      ],
+      "completionConditions": {
+        "allObjectivesDone": true
+      },
+      "claimConditions": {
+        "questCompleted": true,
+        "claimAtGiverNpc": "npc_v12_plateau_envoy",
+        "relicNotYetOwned": true,
+        "rewardNotClaimedYet": true
+      },
+      "legacyRecognition": {
+        "strategy": "syncQuestProgress 自动按已完成节点追认；旧档允许补接、补探、补领；已领取则不重复发奖；遗物只在首次领奖时写入专属遗物账本；不通过重复完成发放第二件",
+        "oldSaveAutoGrant": false,
+        "completedNodesRecognition": true
+      },
+      "rewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 2
+          },
+          {
+            "itemId": "pill_v12_clear_origin_elixir",
+            "qty": 1
+          }
+        ],
+        "relicId": "relic_xii_c03_08_origin_sever_deduction_scroll",
+        "relicName": "断源推演残卷",
+        "flags": [
+          "flag_v12_c03_s08_claimed"
+        ]
+      },
+      "uniqueRelic": {
+        "relicId": "relic_xii_c03_08_origin_sever_deduction_scroll",
+        "name": "断源推演残卷",
+        "sourcePolicy": "only_this_side_quest_claim_once"
+      }
+    },
+    {
+      "questId": "q_v12_side_m14_purifier_last_wish",
+      "key": "S09",
+      "title": "净蚀者的遗愿",
+      "type": "side",
+      "mapId": "xii_m14_ominous_infection_plain",
+      "mapCode": "XII-14",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "requiredMapId": "xii_m14_ominous_infection_plain",
+      "description": "重开废弃净蚀营地并稳定失控的原初样本，完成前任净蚀者未竟的收容工作。",
+      "brief": "净蚀营地的主人没能完成最后一次封存。稳住失控的样本，带回他那枚清源古玉。",
+      "acceptConditions": {
+        "mapUnlocked": true,
+        "minAuthority": "P3",
+        "requiredPlotFlags": [
+          "flag_v12_ch4_periphery_complete"
+        ],
+        "requiredNodes": [],
+        "requiredAnyOptional": false,
+        "note": "地图开放且满足其解锁旗标后即可接取；不依赖其它支线/隐藏/重复/收藏；已提前完成节点时由生产追认逻辑自动计入进度"
+      },
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m14_deserted_purify_camp",
+          "targetName": "废弃净蚀营地",
+          "required": 1
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_m14_runaway_primordial_sample",
+          "targetName": "失控的原初样本",
+          "required": 1
+        }
+      ],
+      "completionConditions": {
+        "allObjectivesDone": true
+      },
+      "claimConditions": {
+        "questCompleted": true,
+        "claimAtGiverNpc": "npc_v12_plateau_envoy",
+        "relicNotYetOwned": true,
+        "rewardNotClaimedYet": true
+      },
+      "legacyRecognition": {
+        "strategy": "syncQuestProgress 自动按已完成节点追认；旧档允许补接、补探、补领；已领取则不重复发奖；遗物只在首次领奖时写入专属遗物账本；不通过重复完成发放第二件",
+        "oldSaveAutoGrant": false,
+        "completedNodesRecognition": true
+      },
+      "rewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "relicId": "relic_xii_c03_09_clear_origin_jade",
+        "relicName": "清源古玉",
+        "flags": [
+          "flag_v12_c03_s09_claimed"
+        ]
+      },
+      "uniqueRelic": {
+        "relicId": "relic_xii_c03_09_clear_origin_jade",
+        "name": "清源古玉",
+        "sourcePolicy": "only_this_side_quest_claim_once"
+      }
+    },
+    {
+      "questId": "q_v12_side_m14_primordial_mystery",
+      "key": "S10",
+      "title": "原初物质之谜",
+      "type": "side",
+      "mapId": "xii_m14_ominous_infection_plain",
+      "mapCode": "XII-14",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "requiredMapId": "xii_m14_ominous_infection_plain",
+      "description": "深入侵染道纹最浓处，探明原初物质如何扭曲大道、又为何能维持诡异生灵的重构。",
+      "brief": "道纹深处留着原初物质最真实的形态。取回一枚仍被完好封存的晶核。",
+      "acceptConditions": {
+        "mapUnlocked": true,
+        "minAuthority": "P3",
+        "requiredPlotFlags": [
+          "flag_v12_ch4_periphery_complete"
+        ],
+        "requiredNodes": [],
+        "requiredAnyOptional": false,
+        "note": "地图开放且满足其解锁旗标后即可接取；不依赖其它支线/隐藏/重复/收藏；已提前完成节点时由生产追认逻辑自动计入进度"
+      },
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m14_dao_pattern_in_depths",
+          "targetName": "侵染深处的道纹",
+          "required": 1
+        }
+      ],
+      "completionConditions": {
+        "allObjectivesDone": true
+      },
+      "claimConditions": {
+        "questCompleted": true,
+        "claimAtGiverNpc": "npc_v12_plateau_envoy",
+        "relicNotYetOwned": true,
+        "rewardNotClaimedYet": true
+      },
+      "legacyRecognition": {
+        "strategy": "syncQuestProgress 自动按已完成节点追认；旧档允许补接、补探、补领；已领取则不重复发奖；遗物只在首次领奖时写入专属遗物账本；不通过重复完成发放第二件",
+        "oldSaveAutoGrant": false,
+        "completedNodesRecognition": true
+      },
+      "rewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "relicId": "relic_xii_c03_10_sealed_primordial_crystal",
+        "relicName": "封存原初晶核",
+        "flags": [
+          "flag_v12_c03_s10_claimed"
+        ]
+      },
+      "uniqueRelic": {
+        "relicId": "relic_xii_c03_10_sealed_primordial_crystal",
+        "name": "封存原初晶核",
+        "sourcePolicy": "only_this_side_quest_claim_once"
+      }
+    },
+    {
+      "questId": "q_v12_side_m15_extreme_yin_yang",
+      "key": "S11",
+      "title": "极力与阴阳",
+      "type": "side",
+      "mapId": "xii_m15_ten_fiends_corruption_domain",
+      "mapCode": "XII-15",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "requiredMapId": "xii_m15_ten_fiends_corruption_domain",
+      "description": "观读力之极境残碑并推演阴阳逆转古阵，掌握天角蚁与鲲鹏两座堕化道坛的机制门道。",
+      "brief": "极致的力量与极速的阴阳，被原初物质翻成了灾祸。把这两门道则留下，凝成双道印。",
+      "acceptConditions": {
+        "mapUnlocked": true,
+        "minAuthority": "P3",
+        "requiredPlotFlags": [],
+        "requiredNodes": [],
+        "requiredAnyOptional": false,
+        "note": "地图开放且满足其解锁旗标后即可接取；不依赖其它支线/隐藏/重复/收藏；已提前完成节点时由生产追认逻辑自动计入进度"
+      },
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m15_ultimate_strength_stele",
+          "targetName": "力之极境残碑",
+          "required": 1
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_m15_yin_yang_reversal_array",
+          "targetName": "阴阳逆转古阵",
+          "required": 1
+        }
+      ],
+      "completionConditions": {
+        "allObjectivesDone": true
+      },
+      "claimConditions": {
+        "questCompleted": true,
+        "claimAtGiverNpc": "npc_v12_plateau_envoy",
+        "relicNotYetOwned": true,
+        "rewardNotClaimedYet": true
+      },
+      "legacyRecognition": {
+        "strategy": "syncQuestProgress 自动按已完成节点追认；旧档允许补接、补探、补领；已领取则不重复发奖；遗物只在首次领奖时写入专属遗物账本；不通过重复完成发放第二件",
+        "oldSaveAutoGrant": false,
+        "completedNodesRecognition": true
+      },
+      "rewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "relicId": "relic_xii_c03_11_extreme_dual_dao_seal",
+        "relicName": "极境双道印",
+        "flags": [
+          "flag_v12_c03_s11_claimed"
+        ]
+      },
+      "uniqueRelic": {
+        "relicId": "relic_xii_c03_11_extreme_dual_dao_seal",
+        "name": "极境双道印",
+        "sourcePolicy": "only_this_side_quest_claim_once"
+      }
+    },
+    {
+      "questId": "q_v12_side_m15_dragon_phoenix_secret",
+      "key": "S12",
+      "title": "龙凤不灭之秘",
+      "type": "side",
+      "mapId": "xii_m15_ten_fiends_corruption_domain",
+      "mapCode": "XII-15",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "requiredMapId": "xii_m15_ten_fiends_corruption_domain",
+      "description": "查证真龙不灭鳞与涅槃古巢，理解腐朽龙威与黑炎涅槃之间的共同破绽。",
+      "brief": "龙鳞不灭，凤巢尚温。把龙凤两道残纹一并带回，其中藏着它们被侵染后的破绽。",
+      "acceptConditions": {
+        "mapUnlocked": true,
+        "minAuthority": "P3",
+        "requiredPlotFlags": [],
+        "requiredNodes": [],
+        "requiredAnyOptional": false,
+        "note": "地图开放且满足其解锁旗标后即可接取；不依赖其它支线/隐藏/重复/收藏；已提前完成节点时由生产追认逻辑自动计入进度"
+      },
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m15_true_dragon_undying_scale",
+          "targetName": "真龙不灭鳞",
+          "required": 1
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_m15_nirvana_ancient_nest",
+          "targetName": "涅槃古巢",
+          "required": 1
+        }
+      ],
+      "completionConditions": {
+        "allObjectivesDone": true
+      },
+      "claimConditions": {
+        "questCompleted": true,
+        "claimAtGiverNpc": "npc_v12_plateau_envoy",
+        "relicNotYetOwned": true,
+        "rewardNotClaimedYet": true
+      },
+      "legacyRecognition": {
+        "strategy": "syncQuestProgress 自动按已完成节点追认；旧档允许补接、补探、补领；已领取则不重复发奖；遗物只在首次领奖时写入专属遗物账本；不通过重复完成发放第二件",
+        "oldSaveAutoGrant": false,
+        "completedNodesRecognition": true
+      },
+      "rewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "relicId": "relic_xii_c03_12_dragon_phoenix_nirvana_mark",
+        "relicName": "龙凤涅槃残纹",
+        "flags": [
+          "flag_v12_c03_s12_claimed"
+        ]
+      },
+      "uniqueRelic": {
+        "relicId": "relic_xii_c03_12_dragon_phoenix_nirvana_mark",
+        "name": "龙凤涅槃残纹",
+        "sourcePolicy": "only_this_side_quest_claim_once"
+      }
+    },
+    {
+      "questId": "q_v12_side_m16_time_silence",
+      "key": "S13",
+      "title": "光阴与寂灭",
+      "type": "side",
+      "mapId": "xii_m16_jidao_severed_mountain",
+      "mapCode": "XII-16",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "requiredMapId": "xii_m16_jidao_severed_mountain",
+      "description": "复原寂灭雷劫残阵、踏查破碎的光阴刻痕，为迎战雷帝与蛄做好最后的机制准备。",
+      "brief": "雷劫有周期，光阴有裂口。将这两道痕迹拓下带回，你便握住了一份时与劫的刻印。",
+      "acceptConditions": {
+        "mapUnlocked": true,
+        "minAuthority": "P3",
+        "requiredPlotFlags": [],
+        "requiredNodes": [],
+        "requiredAnyOptional": false,
+        "note": "地图开放且满足其解锁旗标后即可接取；不依赖其它支线/隐藏/重复/收藏；已提前完成节点时由生产追认逻辑自动计入进度"
+      },
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m16_silent_lightning_ruin_array",
+          "targetName": "寂灭雷劫残阵",
+          "required": 1
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_m16_broken_time_marks",
+          "targetName": "破碎的光阴刻痕",
+          "required": 1
+        }
+      ],
+      "completionConditions": {
+        "allObjectivesDone": true
+      },
+      "claimConditions": {
+        "questCompleted": true,
+        "claimAtGiverNpc": "npc_v12_plateau_envoy",
+        "relicNotYetOwned": true,
+        "rewardNotClaimedYet": true
+      },
+      "legacyRecognition": {
+        "strategy": "syncQuestProgress 自动按已完成节点追认；旧档允许补接、补探、补领；已领取则不重复发奖；遗物只在首次领奖时写入专属遗物账本；不通过重复完成发放第二件",
+        "oldSaveAutoGrant": false,
+        "completedNodesRecognition": true
+      },
+      "rewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "relicId": "relic_xii_c03_13_eternal_time_engraving",
+        "relicName": "万古光阴刻印",
+        "flags": [
+          "flag_v12_c03_s13_claimed"
+        ]
+      },
+      "uniqueRelic": {
+        "relicId": "relic_xii_c03_13_eternal_time_engraving",
+        "name": "万古光阴刻印",
+        "sourcePolicy": "only_this_side_quest_claim_once"
+      }
+    },
+    {
+      "questId": "q_v12_side_m16_jidao_severing_proof",
+      "key": "S14",
+      "title": "祭道断界之证",
+      "type": "side",
+      "mapId": "xii_m16_jidao_severed_mountain",
+      "mapCode": "XII-16",
+      "giverNpcId": "npc_v12_plateau_envoy",
+      "requiredMapId": "xii_m16_jidao_severed_mountain",
+      "description": "追寻祥瑞逆转之源与九叶剑意遗碑，记录断界山上四凶各自道则的实证。",
+      "brief": "祥瑞被扭成灾异，剑意被截成绝路。带回这两份实证，它们将作为你走过断界山的证明。",
+      "acceptConditions": {
+        "mapUnlocked": true,
+        "minAuthority": "P3",
+        "requiredPlotFlags": [],
+        "requiredNodes": [],
+        "requiredAnyOptional": false,
+        "note": "地图开放且满足其解锁旗标后即可接取；不依赖其它支线/隐藏/重复/收藏；已提前完成节点时由生产追认逻辑自动计入进度"
+      },
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m16_source_of_auspice_reversal",
+          "targetName": "祥瑞逆转之源",
+          "required": 1
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_m16_nine_leaf_sword_stele",
+          "targetName": "九叶剑意遗碑",
+          "required": 1
+        }
+      ],
+      "completionConditions": {
+        "allObjectivesDone": true
+      },
+      "claimConditions": {
+        "questCompleted": true,
+        "claimAtGiverNpc": "npc_v12_plateau_envoy",
+        "relicNotYetOwned": true,
+        "rewardNotClaimedYet": true
+      },
+      "legacyRecognition": {
+        "strategy": "syncQuestProgress 自动按已完成节点追认；旧档允许补接、补探、补领；已领取则不重复发奖；遗物只在首次领奖时写入专属遗物账本；不通过重复完成发放第二件",
+        "oldSaveAutoGrant": false,
+        "completedNodesRecognition": true
+      },
+      "rewards": {
+        "copper": 3000000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 3
+          },
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "relicId": "relic_xii_c03_14_undying_severing_stele",
+        "relicName": "不朽断界残碑",
+        "flags": [
+          "flag_v12_c03_s14_claimed"
+        ]
+      },
+      "uniqueRelic": {
+        "relicId": "relic_xii_c03_14_undying_severing_stele",
+        "name": "不朽断界残碑",
+        "sourcePolicy": "only_this_side_quest_claim_once"
+      }
+    }
+  ]
+}

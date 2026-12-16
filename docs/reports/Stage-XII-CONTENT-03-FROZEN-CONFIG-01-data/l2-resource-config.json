@@ -1,0 +1,479 @@
+{
+  "item": {
+    "itemId": "mat_v12_primordial_l2_sample",
+    "name": "高浓度原初物质样本（L2）"
+  },
+  "demand": {
+    "total": 199,
+    "breakthroughTotal": 177,
+    "researchTotal": 22,
+    "breakthrough": [
+      {
+        "stageKey": "r29_half_jidao_4",
+        "targetLabel": "半步祭道四重",
+        "authority": "P4",
+        "l2": 2,
+        "conditions": {
+          "minDaoTraceInsight": 55,
+          "minTenFiendsDefeated": 6,
+          "requireAnlanXiandiDefeated": true,
+          "requireAnlanJidaoDefeated": null,
+          "requiredUnlockedMapId": null,
+          "requireAltarProtectorCleared": null,
+          "minSageMarks": null,
+          "minAllResearchPct": null,
+          "minSuppressedAncestors": null
+        }
+      },
+      {
+        "stageKey": "r29_half_jidao_5",
+        "targetLabel": "半步祭道五重",
+        "authority": "P4",
+        "l2": 4,
+        "conditions": {
+          "minDaoTraceInsight": 68,
+          "minTenFiendsDefeated": 8,
+          "requireAnlanXiandiDefeated": null,
+          "requireAnlanJidaoDefeated": null,
+          "requiredUnlockedMapId": null,
+          "requireAltarProtectorCleared": null,
+          "minSageMarks": null,
+          "minAllResearchPct": null,
+          "minSuppressedAncestors": null
+        }
+      },
+      {
+        "stageKey": "r29_half_jidao_6",
+        "targetLabel": "半步祭道六重",
+        "authority": "P5",
+        "l2": 6,
+        "conditions": {
+          "minDaoTraceInsight": 80,
+          "minTenFiendsDefeated": 10,
+          "requireAnlanXiandiDefeated": null,
+          "requireAnlanJidaoDefeated": true,
+          "requiredUnlockedMapId": "xii_m18_myriad_emperor_bastion",
+          "requireAltarProtectorCleared": null,
+          "minSageMarks": null,
+          "minAllResearchPct": null,
+          "minSuppressedAncestors": null
+        }
+      },
+      {
+        "stageKey": "r29_half_jidao_7",
+        "targetLabel": "半步祭道七重",
+        "authority": "P6",
+        "l2": 10,
+        "conditions": {
+          "minDaoTraceInsight": 92,
+          "minTenFiendsDefeated": null,
+          "requireAnlanXiandiDefeated": null,
+          "requireAnlanJidaoDefeated": null,
+          "requiredUnlockedMapId": "xii_m20_ancestor_slumber_court",
+          "requireAltarProtectorCleared": null,
+          "minSageMarks": 2,
+          "minAllResearchPct": null,
+          "minSuppressedAncestors": null
+        }
+      },
+      {
+        "stageKey": "r29_half_jidao_8",
+        "targetLabel": "半步祭道八重",
+        "authority": "P7",
+        "l2": 15,
+        "conditions": {
+          "minDaoTraceInsight": 105,
+          "minTenFiendsDefeated": null,
+          "requireAnlanXiandiDefeated": null,
+          "requireAnlanJidaoDefeated": null,
+          "requiredUnlockedMapId": "xii_m22_myriad_ancestor_altar_periphery",
+          "requireAltarProtectorCleared": null,
+          "minSageMarks": 4,
+          "minAllResearchPct": null,
+          "minSuppressedAncestors": null
+        }
+      },
+      {
+        "stageKey": "r29_half_jidao_9",
+        "targetLabel": "半步祭道九重",
+        "authority": "P8",
+        "l2": 20,
+        "conditions": {
+          "minDaoTraceInsight": 120,
+          "minTenFiendsDefeated": null,
+          "requireAnlanXiandiDefeated": null,
+          "requireAnlanJidaoDefeated": null,
+          "requiredUnlockedMapId": "xii_m23_ten_ancestor_oblivion_hall",
+          "requireAltarProtectorCleared": true,
+          "minSageMarks": null,
+          "minAllResearchPct": null,
+          "minSuppressedAncestors": null
+        }
+      },
+      {
+        "stageKey": "r29_jidao_initial",
+        "targetLabel": "祭道初成",
+        "authority": "P9",
+        "l2": 30,
+        "conditions": {
+          "minDaoTraceInsight": 130,
+          "minTenFiendsDefeated": null,
+          "requireAnlanXiandiDefeated": null,
+          "requireAnlanJidaoDefeated": null,
+          "requiredUnlockedMapId": null,
+          "requireAltarProtectorCleared": null,
+          "minSageMarks": null,
+          "minAllResearchPct": 75,
+          "minSuppressedAncestors": 1
+        }
+      },
+      {
+        "stageKey": "r29_jidao_steady",
+        "targetLabel": "祭道稳固",
+        "authority": "P9",
+        "l2": 40,
+        "conditions": {
+          "minDaoTraceInsight": 140,
+          "minTenFiendsDefeated": null,
+          "requireAnlanXiandiDefeated": null,
+          "requireAnlanJidaoDefeated": null,
+          "requiredUnlockedMapId": null,
+          "requireAltarProtectorCleared": null,
+          "minSageMarks": null,
+          "minAllResearchPct": 85,
+          "minSuppressedAncestors": 5
+        }
+      },
+      {
+        "stageKey": "r29_jidao_deep",
+        "targetLabel": "祭道深耕",
+        "authority": "P10",
+        "l2": 50,
+        "conditions": {
+          "minDaoTraceInsight": 150,
+          "minTenFiendsDefeated": null,
+          "requireAnlanXiandiDefeated": null,
+          "requireAnlanJidaoDefeated": null,
+          "requiredUnlockedMapId": null,
+          "requireAltarProtectorCleared": null,
+          "minSageMarks": 6,
+          "minAllResearchPct": 90,
+          "minSuppressedAncestors": 10
+        }
+      }
+    ],
+    "researchActions": [
+      {
+        "actionId": "act_res_pri_l2_analysis",
+        "track": "primordial",
+        "label": "析解 L2 原初样本",
+        "l2PerRun": 2,
+        "maxRuns": 5,
+        "total": 10,
+        "minTrackPct": 30,
+        "authority": "P3",
+        "requiredCompletedNodeId": null
+      },
+      {
+        "actionId": "act_res_pri_l2_deep_synthesis",
+        "track": "primordial",
+        "label": "终局前原初本质总成",
+        "l2PerRun": 4,
+        "maxRuns": 2,
+        "total": 8,
+        "minTrackPct": 85,
+        "authority": "P7",
+        "requiredCompletedNodeId": null
+      },
+      {
+        "actionId": "act_res_rev_final_cut",
+        "track": "revival",
+        "label": "推演终局断供斩链",
+        "l2PerRun": 2,
+        "maxRuns": 1,
+        "total": 2,
+        "minTrackPct": 85,
+        "authority": "P7",
+        "requiredCompletedNodeId": "node_v12_m20_revival_circuit_study"
+      },
+      {
+        "actionId": "act_res_con_final_synthesis",
+        "track": "consciousness",
+        "label": "推演意识阻断协议",
+        "l2PerRun": 2,
+        "maxRuns": 1,
+        "total": 2,
+        "minTrackPct": 85,
+        "authority": "P7",
+        "requiredCompletedNodeId": "node_v12_m21_consciousness_spectrum"
+      }
+    ],
+    "recipeConsumption": 0,
+    "recipeVerification": "VOLUME12_RECIPES 7条均无L2消耗（配方已逐条核验）"
+  },
+  "supply": {
+    "oneTime": {
+      "total": 16,
+      "legacyPreserved": [
+        {
+          "nodeId": "node_v12_m14_isolation_sampling",
+          "mapId": "xii_m14_ominous_infection_plain",
+          "type": "main",
+          "qty": 2,
+          "preserved": true
+        }
+      ],
+      "new": [
+        {
+          "nodeId": "node_v12_m14_nine_nether_kill_zone",
+          "mapId": "xii_m14_ominous_infection_plain",
+          "mapCode": "XII-14",
+          "type": "main",
+          "qty": 1,
+          "completionFlag": "flag_v12_c03_14_03_done"
+        },
+        {
+          "nodeId": "node_v12_m14_myriad_seal_platform",
+          "mapId": "xii_m14_ominous_infection_plain",
+          "mapCode": "XII-14",
+          "type": "main",
+          "qty": 1,
+          "completionFlag": "flag_v12_c03_14_04_done"
+        },
+        {
+          "nodeId": "node_v12_m14_runaway_primordial_sample",
+          "mapId": "xii_m14_ominous_infection_plain",
+          "mapCode": "XII-14",
+          "type": "side",
+          "qty": 1,
+          "completionFlag": "flag_v12_c03_14_06_done"
+        },
+        {
+          "nodeId": "node_v12_m14_untainted_crystal_core",
+          "mapId": "xii_m14_ominous_infection_plain",
+          "mapCode": "XII-14",
+          "type": "hidden",
+          "qty": 1,
+          "completionFlag": "flag_v12_c03_14_08_done"
+        },
+        {
+          "nodeId": "node_v12_m15_extreme_star_collapse_altar",
+          "mapId": "xii_m15_ten_fiends_corruption_domain",
+          "mapCode": "XII-15",
+          "type": "main",
+          "qty": 1,
+          "completionFlag": "flag_v12_c03_15_02_done"
+        },
+        {
+          "nodeId": "node_v12_m15_black_flame_nirvana_altar",
+          "mapId": "xii_m15_ten_fiends_corruption_domain",
+          "mapCode": "XII-15",
+          "type": "main",
+          "qty": 1,
+          "completionFlag": "flag_v12_c03_15_05_done"
+        },
+        {
+          "nodeId": "node_v12_m15_nirvana_ancient_nest",
+          "mapId": "xii_m15_ten_fiends_corruption_domain",
+          "mapCode": "XII-15",
+          "type": "side",
+          "qty": 1,
+          "completionFlag": "flag_v12_c03_15_09_done"
+        },
+        {
+          "nodeId": "node_v12_m15_untainted_bloodline_mark",
+          "mapId": "xii_m15_ten_fiends_corruption_domain",
+          "mapCode": "XII-15",
+          "type": "hidden",
+          "qty": 1,
+          "completionFlag": "flag_v12_c03_15_10_done"
+        },
+        {
+          "nodeId": "node_v12_m16_crimson_spear_immortal_platform",
+          "mapId": "xii_m16_jidao_severed_mountain",
+          "mapCode": "XII-16",
+          "type": "main",
+          "qty": 1,
+          "completionFlag": "flag_v12_c03_16_04_done"
+        },
+        {
+          "nodeId": "node_v12_m16_jidao_severing_peak",
+          "mapId": "xii_m16_jidao_severed_mountain",
+          "mapCode": "XII-16",
+          "type": "main",
+          "qty": 1,
+          "completionFlag": "flag_v12_c03_16_05_done"
+        },
+        {
+          "nodeId": "node_v12_m16_source_of_auspice_reversal",
+          "mapId": "xii_m16_jidao_severed_mountain",
+          "mapCode": "XII-16",
+          "type": "side",
+          "qty": 1,
+          "completionFlag": "flag_v12_c03_16_06_done"
+        },
+        {
+          "nodeId": "node_v12_m16_nine_leaf_sword_stele",
+          "mapId": "xii_m16_jidao_severed_mountain",
+          "mapCode": "XII-16",
+          "type": "side",
+          "qty": 1,
+          "completionFlag": "flag_v12_c03_16_09_done"
+        },
+        {
+          "nodeId": "node_v12_m16_crack_in_undying_shield",
+          "mapId": "xii_m16_jidao_severed_mountain",
+          "mapCode": "XII-16",
+          "type": "hidden",
+          "qty": 1,
+          "completionFlag": "flag_v12_c03_16_10_done"
+        },
+        {
+          "nodeId": "node_v12_m16_price_of_jidao_path",
+          "mapId": "xii_m16_jidao_severed_mountain",
+          "mapCode": "XII-16",
+          "type": "hidden",
+          "qty": 1,
+          "completionFlag": "flag_v12_c03_16_11_done"
+        }
+      ],
+      "byMap": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 6,
+        "15": 4,
+        "16": 6
+      },
+      "expected": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 6,
+        "15": 4,
+        "16": 6,
+        "total": 16,
+        "newTotal": 14,
+        "newMain": 6,
+        "newSide": 4,
+        "newHidden": 4
+      }
+    },
+    "continuous": {
+      "firstContinuousSourceMap": "XII-14",
+      "nodes": [
+        {
+          "nodeId": "node_v12_m14_isolation_sampling_station",
+          "mapId": "xii_m14_ominous_infection_plain",
+          "l2PerRun": 1,
+          "durationSec": 40,
+          "cooldownSec": 180,
+          "perHourSerial": 16.36
+        },
+        {
+          "nodeId": "node_v12_m15_ten_fiends_dao_residue",
+          "mapId": "xii_m15_ten_fiends_corruption_domain",
+          "l2PerRun": [
+            1,
+            2
+          ],
+          "durationSec": 45,
+          "cooldownSec": 240,
+          "perHourSerial": 18.95
+        },
+        {
+          "nodeId": "node_v12_m16_jidao_severing_primordial_source",
+          "mapId": "xii_m16_jidao_severed_mountain",
+          "l2PerRun": 2,
+          "durationSec": 50,
+          "cooldownSec": 300,
+          "perHourSerial": 20.57
+        }
+      ],
+      "note": "冷却从合法探索完成时开始；三处节点须在各自地图合法开放后（XII-14/P3、XII-15/P3、XII-16/P3）才可获取；小时产量为串行理论值，未考虑加速/切图/侵蚀"
+    },
+    "productionBossDrops": [
+      {
+        "monsterId": "v12_mob_altar_zealot_emperor",
+        "name": "祭坛狂信诡帝",
+        "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+        "tier": "normal",
+        "minAuthority": "P7",
+        "chance": 0.4,
+        "minQty": 1,
+        "maxQty": 1,
+        "respawnSec": null,
+        "effectiveRespawnSec": 0,
+        "countedAsCurrentStageSupply": false,
+        "note": "生产已有Boss掉落保留；不得提前计入未达权限阶段的可达性证明"
+      },
+      {
+        "monsterId": "v12_boss_anlan_xiandi",
+        "name": "仙帝·安澜",
+        "mapId": "xii_m16_jidao_severed_mountain",
+        "tier": "boss",
+        "minAuthority": "P3",
+        "chance": 1,
+        "minQty": 1,
+        "maxQty": 2,
+        "respawnSec": 2400,
+        "effectiveRespawnSec": 3600,
+        "countedAsCurrentStageSupply": false,
+        "note": "生产已有Boss掉落保留；不得提前计入未达权限阶段的可达性证明"
+      },
+      {
+        "monsterId": "v12_boss_anlan_jidao",
+        "name": "祭道·安澜",
+        "mapId": "xii_m16_jidao_severed_mountain",
+        "tier": "boss",
+        "minAuthority": "P4",
+        "chance": 1,
+        "minQty": 2,
+        "maxQty": 4,
+        "respawnSec": 2400,
+        "effectiveRespawnSec": 3600,
+        "countedAsCurrentStageSupply": false,
+        "note": "生产已有Boss掉落保留；不得提前计入未达权限阶段的可达性证明"
+      },
+      {
+        "monsterId": "v12_boss_anlan_altar_protector",
+        "name": "祭道·安澜（祭坛护法）",
+        "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+        "tier": "boss",
+        "minAuthority": "P7",
+        "chance": 1,
+        "minQty": 3,
+        "maxQty": 5,
+        "respawnSec": 2400,
+        "effectiveRespawnSec": 3600,
+        "countedAsCurrentStageSupply": false,
+        "note": "生产已有Boss掉落保留；不得提前计入未达权限阶段的可达性证明"
+      },
+      {
+        "monsterId": "v12_boss_plateau_consciousness",
+        "name": "高原意识（原初终极祭坛）",
+        "mapId": "xii_m24_primordial_ultimate_altar",
+        "tier": "boss",
+        "minAuthority": "P10",
+        "chance": 1,
+        "minQty": 5,
+        "maxQty": 8,
+        "respawnSec": 3600,
+        "effectiveRespawnSec": 5400,
+        "countedAsCurrentStageSupply": false,
+        "note": "生产已有Boss掉落保留；不得提前计入未达权限阶段的可达性证明"
+      }
+    ]
+  },
+  "acceptanceRules": [
+    "199份总需求保持不变",
+    "首个持续L2来源必须位于XII-14（并需先完成P05隔离阵）",
+    "来源循环依赖=0",
+    "古地府依赖=0",
+    "收藏依赖=0",
+    "不得提前计入后置Boss（XII-22护法/XII-24意识/后续核心）收益证明当前阶段可达",
+    "不设置全卷固定通关时长"
+  ]
+}

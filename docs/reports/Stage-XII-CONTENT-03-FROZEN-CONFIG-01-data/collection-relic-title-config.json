@@ -1,0 +1,276 @@
+{
+  "relicLedger": {
+    "proposedStateField": "state.volume12.c03Relics",
+    "existingXiiRelicsUntouched": true,
+    "entryShape": "{ obtainedAt, sourceQuestId }",
+    "sellable": false,
+    "droppable": false,
+    "stackable": false,
+    "inventoryStack": false,
+    "unique": true,
+    "sourceRule": "仅由14条独立支线任务首次领奖发放，每件唯一"
+  },
+  "relics": [
+    {
+      "relicId": "relic_xii_c03_01_nameless_warden_token",
+      "name": "无名巡守令",
+      "series": "outer_epoch_relics",
+      "mapKey": "10",
+      "sourceQuestId": "q_v12_side_m10_unreturned_warden",
+      "description": "半截玄铁令牌，背面“镇雾”二字已被岁月磨浅；那位无名巡守者至死没有离开。"
+    },
+    {
+      "relicId": "relic_xii_c03_02_fog_memory_crystal",
+      "name": "灰雾残忆晶",
+      "series": "outer_epoch_relics",
+      "mapKey": "10",
+      "sourceQuestId": "q_v12_side_m10_fog_obsession",
+      "description": "凝结着诡异生灵残存记忆的灰晶，映出它被侵染前仍守着某处家园的旧影。"
+    },
+    {
+      "relicId": "relic_xii_c03_03_eternal_civ_scroll",
+      "name": "万古文明残卷",
+      "series": "outer_epoch_relics",
+      "mapKey": "11",
+      "sourceQuestId": "q_v12_side_m11_forgotten_civilization",
+      "description": "从焦土层与祭战城基中拼齐的典籍残页，记着一个已无人记得的文明如何走完最后一夜。"
+    },
+    {
+      "relicId": "relic_xii_c03_04_undying_war_banner",
+      "name": "不灭祭战旗",
+      "series": "outer_epoch_relics",
+      "mapKey": "11",
+      "sourceQuestId": "q_v12_side_m11_last_banner",
+      "description": "城基最高处的旧战旗，杆未倒、旗未碎，出发的人却无一归来。"
+    },
+    {
+      "relicId": "relic_xii_c03_05_epoch_boat_shard",
+      "name": "纪元古舟残片",
+      "series": "outer_epoch_relics",
+      "mapKey": "12",
+      "sourceQuestId": "q_v12_side_m12_samsara_traveler",
+      "description": "搁浅古舟上剥落的船板，带着多个纪元的漆纹，曾载着一位旅人逆流而上。"
+    },
+    {
+      "relicId": "relic_xii_c03_06_eternal_lantern_wick",
+      "name": "万古长明灯芯",
+      "series": "outer_epoch_relics",
+      "mapKey": "12",
+      "sourceQuestId": "q_v12_side_m12_undying_epoch_lamp",
+      "description": "古舟舱底那盏细弱却从未熄灭的灯火留下的灯芯，像文明对后世的一句回应。"
+    },
+    {
+      "relicId": "relic_xii_c03_07_huang_battle_mark_rubbing",
+      "name": "荒帝战痕拓印",
+      "series": "outer_epoch_relics",
+      "mapKey": "13",
+      "sourceQuestId": "q_v12_side_m13_eternal_sole_walker",
+      "description": "拓自岁月断口与剑意深处的战痕，笔意收敛却带着独战万古的决绝。"
+    },
+    {
+      "relicId": "relic_xii_c03_08_origin_sever_deduction_scroll",
+      "name": "断源推演残卷",
+      "series": "outer_epoch_relics",
+      "mapKey": "13",
+      "sourceQuestId": "q_v12_side_m13_unfinished_origin_way",
+      "description": "先贤只写到一半的推演手稿，补全后的末页记着“断源”二字。"
+    },
+    {
+      "relicId": "relic_xii_c03_09_clear_origin_jade",
+      "name": "清源古玉",
+      "series": "buffer_dao_relics",
+      "mapKey": "14",
+      "sourceQuestId": "q_v12_side_m14_purifier_last_wish",
+      "description": "净蚀者贴身的古玉，玉心澄澈，据说能在浊雾中稳住一寸心境。"
+    },
+    {
+      "relicId": "relic_xii_c03_10_sealed_primordial_crystal",
+      "name": "封存原初晶核",
+      "series": "buffer_dao_relics",
+      "mapKey": "14",
+      "sourceQuestId": "q_v12_side_m14_primordial_mystery",
+      "description": "被完好封禁的原初晶体，外层漆黑、内里透出异常的清澈。"
+    },
+    {
+      "relicId": "relic_xii_c03_11_extreme_dual_dao_seal",
+      "name": "极境双道印",
+      "series": "buffer_dao_relics",
+      "mapKey": "15",
+      "sourceQuestId": "q_v12_side_m15_extreme_yin_yang",
+      "description": "一半沉重一半轻灵的双道印，凝着极致力量与阴阳极速的两极遗则。"
+    },
+    {
+      "relicId": "relic_xii_c03_12_dragon_phoenix_nirvana_mark",
+      "name": "龙凤涅槃残纹",
+      "series": "buffer_dao_relics",
+      "mapKey": "15",
+      "sourceQuestId": "q_v12_side_m15_dragon_phoenix_secret",
+      "description": "龙鳞与凤巢余烬留下的残纹，纹路交汇处仍可辨一丝不灭之意。"
+    },
+    {
+      "relicId": "relic_xii_c03_13_eternal_time_engraving",
+      "name": "万古光阴刻印",
+      "series": "buffer_dao_relics",
+      "mapKey": "16",
+      "sourceQuestId": "q_v12_side_m16_time_silence",
+      "description": "取自雷劫残阵与光阴裂痕的刻印，时快时慢的纹路在掌心缓缓流动。"
+    },
+    {
+      "relicId": "relic_xii_c03_14_undying_severing_stele",
+      "name": "不朽断界残碑",
+      "series": "buffer_dao_relics",
+      "mapKey": "16",
+      "sourceQuestId": "q_v12_side_m16_jidao_severing_proof",
+      "description": "断界山巅剥落的一小块碑体，正面刻着四凶道则，背面留着一道盾形裂纹。"
+    }
+  ],
+  "collections": {
+    "achievements": [
+      {
+        "achievementId": "ach_v12_c03_epoch_all_sacrificed",
+        "name": "万古皆祭",
+        "series": "outer_epoch_relics",
+        "requiredRelicIds": [
+          "relic_xii_c03_01_nameless_warden_token",
+          "relic_xii_c03_02_fog_memory_crystal",
+          "relic_xii_c03_03_eternal_civ_scroll",
+          "relic_xii_c03_04_undying_war_banner",
+          "relic_xii_c03_05_epoch_boat_shard",
+          "relic_xii_c03_06_eternal_lantern_wick",
+          "relic_xii_c03_07_huang_battle_mark_rubbing",
+          "relic_xii_c03_08_origin_sever_deduction_scroll"
+        ],
+        "requiredCount": 8,
+        "copper": 8000000,
+        "titleId": "title_v12_c03_eternal_witness",
+        "titleName": "万古见证者",
+        "description": "集齐围绕外围八件纪元遗珍，见证万古祭劫之下那些不曾熄灭的文明与身影。",
+        "oneTime": true,
+        "idempotent": true
+      },
+      {
+        "achievementId": "ach_v12_c03_dao_unyielding",
+        "name": "大道不屈",
+        "series": "buffer_dao_relics",
+        "requiredRelicIds": [
+          "relic_xii_c03_09_clear_origin_jade",
+          "relic_xii_c03_10_sealed_primordial_crystal",
+          "relic_xii_c03_11_extreme_dual_dao_seal",
+          "relic_xii_c03_12_dragon_phoenix_nirvana_mark",
+          "relic_xii_c03_13_eternal_time_engraving",
+          "relic_xii_c03_14_undying_severing_stele"
+        ],
+        "requiredCount": 6,
+        "copper": 10000000,
+        "titleId": "title_v12_c03_severing_seeker",
+        "titleName": "断界问道者",
+        "description": "集齐缓冲六件堕道法则遗珍，在扭曲的极致大道与祭道蜕变之间走出自己的路。",
+        "oneTime": true,
+        "idempotent": true
+      },
+      {
+        "achievementId": "ach_v12_c03_eternal_severing_record",
+        "name": "万古断界录",
+        "series": "all_epoch_relics",
+        "requiredRelicIds": [
+          "relic_xii_c03_01_nameless_warden_token",
+          "relic_xii_c03_02_fog_memory_crystal",
+          "relic_xii_c03_03_eternal_civ_scroll",
+          "relic_xii_c03_04_undying_war_banner",
+          "relic_xii_c03_05_epoch_boat_shard",
+          "relic_xii_c03_06_eternal_lantern_wick",
+          "relic_xii_c03_07_huang_battle_mark_rubbing",
+          "relic_xii_c03_08_origin_sever_deduction_scroll",
+          "relic_xii_c03_09_clear_origin_jade",
+          "relic_xii_c03_10_sealed_primordial_crystal",
+          "relic_xii_c03_11_extreme_dual_dao_seal",
+          "relic_xii_c03_12_dragon_phoenix_nirvana_mark",
+          "relic_xii_c03_13_eternal_time_engraving",
+          "relic_xii_c03_14_undying_severing_stele"
+        ],
+        "requiredCount": 14,
+        "copper": 12000000,
+        "titleId": null,
+        "titleName": null,
+        "description": "集齐全部十四件纪元遗珍，将高原外围与缓冲地带的见闻汇成一部万古断界录。",
+        "oneTime": true,
+        "idempotent": true
+      }
+    ],
+    "proposedStateField": "state.volume12.c03CollectionAchievements (record {unlockedAt, rewarded:boolean})",
+    "syncFunctionCandidate": "syncV12C03CollectionAchievements(state, now): 校验14件遗物来源均为对应支线已领奖后，按 8/6/14 程序列支付铜钱一次并写入奖励记录；不改动原 xiiCollectionAchievements / xiiRelics / 58项奖励",
+    "conservation": {
+      "copperTotal": 30000000,
+      "l1": 0,
+      "l2": 0,
+      "dao": 0,
+      "researchPct": 0,
+      "permanentStats": 0
+    }
+  },
+  "titlePlan": {
+    "titles": [
+      {
+        "titleId": "title_v12_c03_eternal_witness",
+        "name": "万古见证者",
+        "source": "第十二卷 · 万古纪元遗珍收藏（集齐外围8件纪元遗物并结算成就【万古皆祭】）",
+        "description": "你见证了被大祭反复抹去的诸纪元，也记住了那些不肯熄灭的灯火。零属性纪念称号。",
+        "equippedBonuses": {},
+        "passiveBonuses": {},
+        "tier": "legendary"
+      },
+      {
+        "titleId": "title_v12_c03_severing_seeker",
+        "name": "断界问道者",
+        "source": "第十二卷 · 堕道法则遗珍收藏（集齐缓冲6件纪元遗物并结算成就【大道不屈】）",
+        "description": "在十凶堕化与祭道蜕变之间，你以自身道则寻到一条不借原初物质的路。零属性纪念称号。",
+        "equippedBonuses": {},
+        "passiveBonuses": {},
+        "tier": "legendary"
+      }
+    ],
+    "titleSystem": {
+      "catalogEntries": [
+        {
+          "name": "万古见证者",
+          "titleId": "title_v12_c03_eternal_witness",
+          "tier": "legendary",
+          "source": "第十二卷 · 万古纪元遗珍收藏（集齐外围8件纪元遗物并结算成就【万古皆祭】）",
+          "description": "你见证了被大祭反复抹去的诸纪元，也记住了那些不肯熄灭的灯火。零属性纪念称号。",
+          "equippedBonuses": {},
+          "passiveBonuses": {}
+        },
+        {
+          "name": "断界问道者",
+          "titleId": "title_v12_c03_severing_seeker",
+          "tier": "legendary",
+          "source": "第十二卷 · 堕道法则遗珍收藏（集齐缓冲6件纪元遗物并结算成就【大道不屈】）",
+          "description": "在十凶堕化与祭道蜕变之间，你以自身道则寻到一条不借原初物质的路。零属性纪念称号。",
+          "equippedBonuses": {},
+          "passiveBonuses": {}
+        }
+      ],
+      "zeroAttributeRule": "equippedBonuses={} 且被动额外属性=0；不触发任何按称号数量累计的通用加成",
+      "entitlementSyncCandidate": "syncV12C03CollectionTitles(state, now): 若对应收藏成就 rewarded=true 且 8/6/14 件遗物均经对应支线领奖验证，则将称号名写入 state.combatBuild.unlockedTitles（幂等，仅补权益，不再支付铜钱/道具）",
+      "equipUnequip": "复用现有 titlesSystem（equipTitle/unequip）：未获得禁止佩戴；佩戴/取消/切换其他称号均可用；获得时不自动替换玩家当前 activeTitle",
+      "oldSaveBackfill": "若旧档成就已结算但缺称号权益（如先期实现缺陷导致），仅补写 unlockedTitles，不重复发铜钱；坏结局只读、Mod 未启用、writeGate 拒绝时不补写；六槽位互不串扰",
+      "uiReuse": "TITLE_CATALOG 自动进入称号图鉴列表；完成条件与零属性文案由现有称号卡片渲染；不新增独立称号系统",
+      "wdcode": "WDCS1 往返后 unlockedTitles/activeTitle 保持；导入后重算只补不重复发奖"
+    }
+  },
+  "isolation": {
+    "content02Locked": [
+      "xiiRelics（09件）",
+      "xiiCollectionAchievements（4项）",
+      "58项一次性奖励（165,500,000铜钱等）",
+      "title_v12_three_channels_origin【三道溯源者】",
+      "VOLUME12_DAO_TRACE_REWARD_SOURCES(150) & 研究权威"
+    ],
+    "newSourcesNoDao": true,
+    "newSourcesNoResearch": true,
+    "newSourcesNoPermanentStats": true,
+    "oldSaves": "旧档若已领取新支线节点则按追认处理；未领取可自由补探；新遗物/成就/称号均仅在合法领奖/结算时发放；不自动伪造",
+    "badEndingReadOnly": "坏结局存档禁止领取支线/遗物/成就/称号补发（沿用 checkGlobalSaveWriteAccess）",
+    "modIsolation": "仅 perfect_zhetian 启用且第十二卷已开启时生效"
+  }
+}

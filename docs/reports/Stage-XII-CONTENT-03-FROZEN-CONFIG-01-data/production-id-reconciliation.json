@@ -1,0 +1,2049 @@
+{
+  "gitBaseline": {
+    "production": {
+      "branch": "test/xii-content-02-final-fix-01",
+      "commit": "b9359344324360bea2540999bd36997567984f71"
+    },
+    "audit": {
+      "branch": "audit/xii-content-03-audit-01",
+      "commit": "8ba2c920cc084e92c19363409cf8cef6a9b349e5"
+    },
+    "targetBranch": "test/xii-content-03-frozen-config-01"
+  },
+  "maps": [
+    {
+      "mapId": "xii_m10_grey_fog_border",
+      "code": "XII-10",
+      "name": "XII-10 灰雾边境",
+      "minAuthority": "P2",
+      "prereqMapIds": [
+        "xii_m03_counterflow_abyss",
+        "xii_m06_black_coffin_sacrifice_cavern",
+        "xii_m09_prison_pillar_abyss"
+      ],
+      "unlockCondition": {
+        "minRealmIndex": 29,
+        "requireImmortal": true,
+        "requiredPlotFlags": [
+          "flag_v12_ch1_channel_complete",
+          "flag_v12_ch2_channel_complete",
+          "flag_v12_ch3_channel_complete"
+        ]
+      },
+      "corruptionRatePerMin": 2.2
+    },
+    {
+      "mapId": "xii_m11_eternal_sacrifice_war_plain",
+      "code": "XII-11",
+      "name": "XII-11 万古祭战原",
+      "minAuthority": "P2",
+      "prereqMapIds": [
+        "xii_m10_grey_fog_border"
+      ],
+      "unlockCondition": {
+        "minRealmIndex": 29,
+        "requireImmortal": true,
+        "completeQuestId": "q_v12_ch4_01_grey_fog"
+      },
+      "corruptionRatePerMin": 2.5
+    },
+    {
+      "mapId": "xii_m12_era_samsara_sea",
+      "code": "XII-12",
+      "name": "XII-12 纪元轮回海",
+      "minAuthority": "P2",
+      "prereqMapIds": [
+        "xii_m11_eternal_sacrifice_war_plain"
+      ],
+      "unlockCondition": {
+        "minRealmIndex": 29,
+        "requireImmortal": true,
+        "completeQuestId": "q_v12_ch4_02_war_plain"
+      },
+      "corruptionRatePerMin": 2.9
+    },
+    {
+      "mapId": "xii_m13_huang_solitary_battle_ruins",
+      "code": "XII-13",
+      "name": "XII-13 荒帝独战遗址",
+      "minAuthority": "P2",
+      "prereqMapIds": [
+        "xii_m12_era_samsara_sea"
+      ],
+      "unlockCondition": {
+        "minRealmIndex": 29,
+        "requireImmortal": true,
+        "completeQuestId": "q_v12_ch4_03_samsara_sea"
+      },
+      "corruptionRatePerMin": 3.2
+    },
+    {
+      "mapId": "xii_m14_ominous_infection_plain",
+      "code": "XII-14",
+      "name": "XII-14 不祥侵染原",
+      "minAuthority": "P3",
+      "prereqMapIds": [
+        "xii_m13_huang_solitary_battle_ruins"
+      ],
+      "unlockCondition": {
+        "minRealmIndex": 29,
+        "requireImmortal": true,
+        "completeQuestId": "q_v12_ch4_04_huang_projection",
+        "requiredPlotFlags": [
+          "flag_v12_ch4_periphery_complete"
+        ]
+      },
+      "corruptionRatePerMin": 3.6
+    },
+    {
+      "mapId": "xii_m15_ten_fiends_corruption_domain",
+      "code": "XII-15",
+      "name": "XII-15 十凶堕化域",
+      "minAuthority": "P3",
+      "prereqMapIds": [
+        "xii_m14_ominous_infection_plain"
+      ],
+      "unlockCondition": {
+        "minRealmIndex": 29,
+        "requireImmortal": true,
+        "completeQuestId": "q_v12_ch5_01_infection_plain"
+      },
+      "corruptionRatePerMin": 4
+    },
+    {
+      "mapId": "xii_m16_jidao_severed_mountain",
+      "code": "XII-16",
+      "name": "XII-16 祭道断界山",
+      "minAuthority": "P3",
+      "prereqMapIds": [
+        "xii_m15_ten_fiends_corruption_domain"
+      ],
+      "unlockCondition": {
+        "minRealmIndex": 29,
+        "requireImmortal": true,
+        "completeQuestId": "q_v12_ch5_02_ten_fiends_domain"
+      },
+      "corruptionRatePerMin": 4.5
+    }
+  ],
+  "legacyNodes": [
+    {
+      "nodeId": "node_v12_m10_grey_fog_observation",
+      "productionName": "灰雾边境·初次原初物质观测",
+      "designName": "灰雾渡界台",
+      "mapId": "xii_m10_grey_fog_border",
+      "category": "main",
+      "observationDurationSec": 2,
+      "originalRewards": {
+        "copper": 1500000,
+        "items": [],
+        "plotFlags": [
+          "flag_v12_m10_fog_observed"
+        ],
+        "randomStatBonusPct": 0.01
+      },
+      "preservedInManifest": true
+    },
+    {
+      "nodeId": "node_v12_m11_sacrifice_cycle_audit",
+      "productionName": "万古祭战原·大祭周期战痕考证",
+      "designName": "万古祭战碑林",
+      "mapId": "xii_m11_eternal_sacrifice_war_plain",
+      "category": "main",
+      "observationDurationSec": 2,
+      "originalRewards": {
+        "copper": 1500000,
+        "items": [],
+        "plotFlags": [
+          "flag_v12_m11_cycle_verified"
+        ],
+        "randomStatBonusPct": 0.01
+      },
+      "preservedInManifest": true
+    },
+    {
+      "nodeId": "node_v12_m12_yefan_henren_and_diguan",
+      "productionName": "逆乱时空残影·帝关石昊跨时空支线",
+      "designName": "帝关旧影",
+      "mapId": "xii_m12_era_samsara_sea",
+      "category": "main",
+      "observationDurationSec": 2,
+      "originalRewards": {
+        "copper": 1500000,
+        "items": [],
+        "plotFlags": [
+          "flag_v12_sage_yefan_henren_mark",
+          "flag_v12_sage_diguan_shihao_mark",
+          "flag_v12_m12_projection_viewed"
+        ],
+        "randomStatBonusPct": 0.01
+      },
+      "preservedInManifest": true
+    },
+    {
+      "nodeId": "node_v12_m13_huang_solitary_projection",
+      "productionName": "史诗投影·荒天帝独战八大始祖",
+      "designName": "独战断界碑",
+      "mapId": "xii_m13_huang_solitary_battle_ruins",
+      "category": "main",
+      "observationDurationSec": 2,
+      "originalRewards": {
+        "copper": 1500000,
+        "items": [],
+        "plotFlags": [
+          "flag_v12_sage_huang_mark",
+          "flag_v12_m13_huang_viewed"
+        ],
+        "randomStatBonusPct": 0.01
+      },
+      "preservedInManifest": true
+    },
+    {
+      "nodeId": "node_v12_m14_isolation_sampling",
+      "productionName": "高浓原初碎片隔离采样",
+      "designName": "原初污染源",
+      "mapId": "xii_m14_ominous_infection_plain",
+      "category": "main",
+      "observationDurationSec": 2,
+      "originalRewards": {
+        "copper": 1500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "qty": 2
+          }
+        ],
+        "plotFlags": [
+          "flag_v12_m14_l2_sampled"
+        ],
+        "randomStatBonusPct": 0.01
+      },
+      "preservedInManifest": true
+    },
+    {
+      "nodeId": "node_v12_m15_fiend_dao_analysis",
+      "productionName": "十凶堕化道坛解析",
+      "designName": "十凶堕化门庭",
+      "mapId": "xii_m15_ten_fiends_corruption_domain",
+      "category": "main",
+      "observationDurationSec": 2,
+      "originalRewards": {
+        "copper": 1500000,
+        "items": [],
+        "plotFlags": [
+          "flag_v12_m15_fiends_analyzed"
+        ],
+        "randomStatBonusPct": 0.01
+      },
+      "preservedInManifest": true
+    },
+    {
+      "nodeId": "node_v12_m16_anlan_mist_record",
+      "productionName": "封存安澜投雾转化档案",
+      "designName": "断界山门",
+      "mapId": "xii_m16_jidao_severed_mountain",
+      "category": "main",
+      "observationDurationSec": 2,
+      "originalRewards": {
+        "copper": 1500000,
+        "items": [],
+        "plotFlags": [
+          "flag_v12_m16_anlan_archived"
+        ],
+        "randomStatBonusPct": 0.01
+      },
+      "preservedInManifest": true
+    }
+  ],
+  "mainQuests": [
+    {
+      "questId": "q_v12_ch4_01_grey_fog",
+      "productionTitle": "高原外围·踏足灰雾边境",
+      "originalObjectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m10_grey_fog_observation",
+          "targetName": "完成灰雾边境初测",
+          "required": 1
+        },
+        {
+          "type": "kill",
+          "targetId": "v12_mob_grey_fog_trooper",
+          "targetName": "击败灰雾诡卒",
+          "required": 2
+        }
+      ],
+      "preservedReward": {
+        "copper": 9000000,
+        "items": [
+          {
+            "itemId": "eq_v12_t1_grey_mist_armor",
+            "qty": 1
+          }
+        ],
+        "techniqueId": null,
+        "plotFlags": []
+      }
+    },
+    {
+      "questId": "q_v12_ch4_02_war_plain",
+      "productionTitle": "万古祭战·复生诡异考证",
+      "originalObjectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m11_sacrifice_cycle_audit",
+          "targetName": "考证大祭周期战痕",
+          "required": 1
+        },
+        {
+          "type": "kill",
+          "targetId": "v12_elite_reviving_xianwang",
+          "targetName": "击败复生诡异仙王",
+          "required": 1
+        }
+      ],
+      "preservedReward": {
+        "copper": 10000000,
+        "items": [
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "qty": 4
+          }
+        ],
+        "techniqueId": null,
+        "plotFlags": []
+      }
+    },
+    {
+      "questId": "q_v12_ch4_03_samsara_sea",
+      "productionTitle": "纪元轮回·叶凡狠人帝关残影",
+      "originalObjectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m12_yefan_henren_and_diguan",
+          "targetName": "参悟叶凡狠人与帝关投影",
+          "required": 1
+        },
+        {
+          "type": "boss",
+          "targetId": "v12_boss_periphery_war_emperor",
+          "targetName": "击败万古祭战诡异仙帝",
+          "required": 1
+        }
+      ],
+      "preservedReward": {
+        "copper": 12000000,
+        "items": [
+          {
+            "itemId": "pill_v12_pure_lotus_dew",
+            "qty": 1
+          }
+        ],
+        "techniqueId": "tech_eternal_immortality",
+        "plotFlags": []
+      }
+    },
+    {
+      "questId": "q_v12_ch4_04_huang_projection",
+      "productionTitle": "外围终局·荒帝独战八祖实证",
+      "originalObjectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m13_huang_solitary_projection",
+          "targetName": "见证荒独战八祖投影",
+          "required": 1
+        }
+      ],
+      "preservedReward": {
+        "copper": 15000000,
+        "items": [],
+        "techniqueId": "tech_tahua_free_method",
+        "plotFlags": [
+          "flag_v12_ch4_periphery_complete"
+        ]
+      }
+    },
+    {
+      "questId": "q_v12_ch5_01_infection_plain",
+      "productionTitle": "缓冲地带·压制首批堕化十凶",
+      "originalObjectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m14_isolation_sampling",
+          "targetName": "完成 L2 原初样本隔离采集",
+          "required": 1
+        },
+        {
+          "type": "boss",
+          "targetId": "v12_boss_fiend_nine_nether",
+          "targetName": "击败诡异·九幽獓",
+          "required": 1
+        },
+        {
+          "type": "boss",
+          "targetId": "v12_boss_fiend_god_stone",
+          "targetName": "击败诡异·打神石",
+          "required": 1
+        }
+      ],
+      "preservedReward": {
+        "copper": 18000000,
+        "items": [
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "qty": 5
+          }
+        ],
+        "techniqueId": null,
+        "plotFlags": []
+      }
+    },
+    {
+      "questId": "q_v12_ch5_02_ten_fiends_domain",
+      "productionTitle": "十凶堕化域·平定中段四凶",
+      "originalObjectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m15_fiend_dao_analysis",
+          "targetName": "解析十凶大道扭曲",
+          "required": 1
+        },
+        {
+          "type": "boss",
+          "targetId": "v12_boss_fiend_horned_ant",
+          "targetName": "击败诡异·天角蚁",
+          "required": 1
+        },
+        {
+          "type": "boss",
+          "targetId": "v12_boss_fiend_kunpeng",
+          "targetName": "击败诡异·鲲鹏",
+          "required": 1
+        },
+        {
+          "type": "boss",
+          "targetId": "v12_boss_fiend_true_dragon",
+          "targetName": "击败诡异·真龙",
+          "required": 1
+        },
+        {
+          "type": "boss",
+          "targetId": "v12_boss_fiend_heavenly_phoenix",
+          "targetName": "击败诡异·天凤",
+          "required": 1
+        }
+      ],
+      "preservedReward": {
+        "copper": 25000000,
+        "items": [
+          {
+            "itemId": "eq_v12_t2_fiends_guard_cloak",
+            "qty": 1
+          }
+        ],
+        "techniqueId": null,
+        "plotFlags": []
+      }
+    },
+    {
+      "questId": "q_v12_ch5_03_anlan_severed_mt",
+      "productionTitle": "祭道断界山·十凶终战与安澜两阶段",
+      "originalObjectives": [
+        {
+          "type": "boss",
+          "targetId": "v12_boss_fiend_qilin",
+          "targetName": "击败诡异·麒麟",
+          "required": 1
+        },
+        {
+          "type": "boss",
+          "targetId": "v12_boss_fiend_thunder_emperor",
+          "targetName": "击败诡异·雷帝",
+          "required": 1
+        },
+        {
+          "type": "boss",
+          "targetId": "v12_boss_fiend_gu",
+          "targetName": "击败诡异·蛄",
+          "required": 1
+        },
+        {
+          "type": "boss",
+          "targetId": "v12_boss_fiend_nine_leaf_grass",
+          "targetName": "击败诡异·九叶剑草",
+          "required": 1
+        },
+        {
+          "type": "boss",
+          "targetId": "v12_boss_anlan_xiandi",
+          "targetName": "击败一阶段·仙帝安澜",
+          "required": 1
+        },
+        {
+          "type": "boss",
+          "targetId": "v12_boss_anlan_jidao",
+          "targetName": "击败二阶段·祭道安澜",
+          "required": 1
+        },
+        {
+          "type": "explore",
+          "targetId": "node_v12_m16_anlan_mist_record",
+          "targetName": "封存安澜投雾转化档案",
+          "required": 1
+        }
+      ],
+      "preservedReward": {
+        "copper": 40000000,
+        "items": [],
+        "techniqueId": null,
+        "plotFlags": [
+          "flag_v12_ten_fiends_all_cleared",
+          "flag_v12_ch5_anlan_done"
+        ]
+      }
+    }
+  ],
+  "productionMonsters": {
+    "count": 16,
+    "list": [
+      {
+        "monsterId": "v12_mob_grey_fog_trooper",
+        "name": "灰雾诡卒",
+        "title": null,
+        "tier": "normal",
+        "mapId": "xii_m10_grey_fog_border",
+        "level": 318,
+        "hp": 4.8e+24,
+        "atk": 6.2e+23,
+        "def": 4e+23,
+        "attackSpeed": 1.08,
+        "ignoreDefRate": null,
+        "ignoreDodgeRate": null,
+        "critDmgReduction": null,
+        "respawnSec": null,
+        "effectiveRespawnSec": 0,
+        "phasesCount": 0,
+        "bossCategory": null,
+        "bossRealmLabel": null,
+        "drops": [
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "chance": 0.65,
+            "minQty": 1,
+            "maxQty": 2
+          }
+        ],
+        "minAuthority": "P2",
+        "isTenFiend": false,
+        "onDefeatPlotFlags": [],
+        "mechanismTag": null
+      },
+      {
+        "monsterId": "v12_elite_reviving_xianwang",
+        "name": "复生诡异仙王",
+        "title": null,
+        "tier": "elite",
+        "mapId": "xii_m11_eternal_sacrifice_war_plain",
+        "level": 322,
+        "hp": 2.8e+25,
+        "atk": 1.8e+24,
+        "def": 1e+24,
+        "attackSpeed": 1.15,
+        "ignoreDefRate": 0.45,
+        "ignoreDodgeRate": null,
+        "critDmgReduction": null,
+        "respawnSec": null,
+        "effectiveRespawnSec": 300,
+        "phasesCount": 0,
+        "bossCategory": null,
+        "bossRealmLabel": null,
+        "drops": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "chance": 0.8,
+            "minQty": 2,
+            "maxQty": 3
+          },
+          {
+            "itemId": "eq_v12_t1_grey_mist_armor",
+            "chance": 0.08,
+            "minQty": 1,
+            "maxQty": 1
+          }
+        ],
+        "minAuthority": "P2",
+        "isTenFiend": false,
+        "onDefeatPlotFlags": [],
+        "mechanismTag": null
+      },
+      {
+        "monsterId": "v12_mob_corrupted_fiend_beast",
+        "name": "侵染凶兽",
+        "title": null,
+        "tier": "normal",
+        "mapId": "xii_m14_ominous_infection_plain",
+        "level": 328,
+        "hp": 2.8e+25,
+        "atk": 2.8e+24,
+        "def": 1.8e+24,
+        "attackSpeed": 1.15,
+        "ignoreDefRate": null,
+        "ignoreDodgeRate": null,
+        "critDmgReduction": null,
+        "respawnSec": null,
+        "effectiveRespawnSec": 0,
+        "phasesCount": 0,
+        "bossCategory": null,
+        "bossRealmLabel": null,
+        "drops": [
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "chance": 0.7,
+            "minQty": 1,
+            "maxQty": 2
+          }
+        ],
+        "minAuthority": "P3",
+        "isTenFiend": false,
+        "onDefeatPlotFlags": [],
+        "mechanismTag": null
+      },
+      {
+        "monsterId": "v12_boss_periphery_war_emperor",
+        "name": "万古祭战诡异仙帝",
+        "title": "第四篇·外围统帅仙帝",
+        "tier": "boss",
+        "mapId": "xii_m12_era_samsara_sea",
+        "level": 330,
+        "hp": 1.4e+26,
+        "atk": 3.4e+24,
+        "def": 1.9e+24,
+        "attackSpeed": 1.25,
+        "ignoreDefRate": 0.55,
+        "ignoreDodgeRate": 0.5,
+        "critDmgReduction": 0.58,
+        "respawnSec": 2400,
+        "effectiveRespawnSec": 3600,
+        "phasesCount": 0,
+        "bossCategory": "xiandi",
+        "bossRealmLabel": "高原外围仙帝",
+        "drops": [
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "chance": 1,
+            "minQty": 4,
+            "maxQty": 8
+          },
+          {
+            "itemId": "eq_v12_t1_grey_mist_armor",
+            "chance": 0.25,
+            "minQty": 1,
+            "maxQty": 1
+          }
+        ],
+        "minAuthority": "P2",
+        "isTenFiend": false,
+        "onDefeatPlotFlags": [
+          "flag_v12_ch4_war_emperor_defeated"
+        ],
+        "mechanismTag": null
+      },
+      {
+        "monsterId": "v12_boss_fiend_nine_nether",
+        "name": "诡异·九幽獓",
+        "title": "堕化十凶 #01 · 血煞狂躁（仙帝巅峰 / 半步祭道）",
+        "tier": "boss",
+        "mapId": "xii_m14_ominous_infection_plain",
+        "level": 335,
+        "hp": 3e+26,
+        "atk": 6.2e+24,
+        "def": 3.5e+24,
+        "attackSpeed": 1.32,
+        "ignoreDefRate": 0.57,
+        "ignoreDodgeRate": 0.54,
+        "critDmgReduction": 0.59,
+        "respawnSec": 2400,
+        "effectiveRespawnSec": 3600,
+        "phasesCount": 0,
+        "bossCategory": "xiandi",
+        "bossRealmLabel": "仙帝巅峰 / 半步祭道",
+        "drops": [
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "chance": 1,
+            "minQty": 4,
+            "maxQty": 6
+          }
+        ],
+        "minAuthority": "P3",
+        "isTenFiend": true,
+        "onDefeatPlotFlags": [],
+        "mechanismTag": "杀戮叠层：每 8s 叠加血煞狂躁（高闪避与爆发打断可克制）"
+      },
+      {
+        "monsterId": "v12_boss_fiend_god_stone",
+        "name": "诡异·打神石",
+        "title": "堕化十凶 #02 · 陨石镇压（仙帝巅峰 / 半步祭道）",
+        "tier": "boss",
+        "mapId": "xii_m14_ominous_infection_plain",
+        "level": 336,
+        "hp": 3.3e+26,
+        "atk": 6.5e+24,
+        "def": 4.1e+24,
+        "attackSpeed": 1.15,
+        "ignoreDefRate": 0.57,
+        "ignoreDodgeRate": 0.52,
+        "critDmgReduction": 0.6,
+        "respawnSec": 2400,
+        "effectiveRespawnSec": 3600,
+        "phasesCount": 0,
+        "bossCategory": "xiandi",
+        "bossRealmLabel": "仙帝巅峰 / 半步祭道",
+        "drops": [
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "chance": 1,
+            "minQty": 4,
+            "maxQty": 7
+          }
+        ],
+        "minAuthority": "P3",
+        "isTenFiend": true,
+        "onDefeatPlotFlags": [],
+        "mechanismTag": "陨石镇压：每 12s 降下不祥陨石压制攻速"
+      },
+      {
+        "monsterId": "v12_boss_fiend_horned_ant",
+        "name": "诡异·天角蚁",
+        "title": "堕化十凶 #03 · 极力崩星（仙帝巅峰 / 半步祭道）",
+        "tier": "boss",
+        "mapId": "xii_m15_ten_fiends_corruption_domain",
+        "level": 338,
+        "hp": 3.6e+26,
+        "atk": 7e+24,
+        "def": 4e+24,
+        "attackSpeed": 1.25,
+        "ignoreDefRate": 0.58,
+        "ignoreDodgeRate": 0.54,
+        "critDmgReduction": 0.6,
+        "respawnSec": 2400,
+        "effectiveRespawnSec": 3600,
+        "phasesCount": 0,
+        "bossCategory": "xiandi",
+        "bossRealmLabel": "仙帝巅峰 / 半步祭道",
+        "drops": [
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "chance": 1,
+            "minQty": 5,
+            "maxQty": 8
+          }
+        ],
+        "minAuthority": "P3",
+        "isTenFiend": true,
+        "onDefeatPlotFlags": [],
+        "mechanismTag": "极力崩星：每第 4 击无视额外 15% 防御"
+      },
+      {
+        "monsterId": "v12_boss_fiend_kunpeng",
+        "name": "诡异·鲲鹏",
+        "title": "堕化十凶 #04 · 阴阳暗暴（仙帝巅峰 / 半步祭道）",
+        "tier": "boss",
+        "mapId": "xii_m15_ten_fiends_corruption_domain",
+        "level": 339,
+        "hp": 4.2e+26,
+        "atk": 8e+24,
+        "def": 4.6e+24,
+        "attackSpeed": 1.38,
+        "ignoreDefRate": 0.58,
+        "ignoreDodgeRate": 0.56,
+        "critDmgReduction": 0.6,
+        "respawnSec": 2400,
+        "effectiveRespawnSec": 3600,
+        "phasesCount": 0,
+        "bossCategory": "xiandi",
+        "bossRealmLabel": "仙帝巅峰 / 半步祭道",
+        "drops": [
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "chance": 1,
+            "minQty": 5,
+            "maxQty": 8
+          }
+        ],
+        "minAuthority": "P3",
+        "isTenFiend": true,
+        "onDefeatPlotFlags": [],
+        "mechanismTag": "阴阳暗暴：周期于阴守（反伤高闪）与阳伐（高破甲）间切换"
+      },
+      {
+        "monsterId": "v12_boss_fiend_true_dragon",
+        "name": "诡异·真龙",
+        "title": "堕化十凶 #05 · 腐朽龙威（仙帝巅峰 / 半步祭道）",
+        "tier": "boss",
+        "mapId": "xii_m15_ten_fiends_corruption_domain",
+        "level": 340,
+        "hp": 4.8e+26,
+        "atk": 9e+24,
+        "def": 5.2e+24,
+        "attackSpeed": 1.3,
+        "ignoreDefRate": 0.59,
+        "ignoreDodgeRate": 0.56,
+        "critDmgReduction": 0.6,
+        "respawnSec": 2400,
+        "effectiveRespawnSec": 3600,
+        "phasesCount": 0,
+        "bossCategory": "xiandi",
+        "bossRealmLabel": "仙帝巅峰 / 半步祭道",
+        "drops": [
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "chance": 1,
+            "minQty": 6,
+            "maxQty": 9
+          }
+        ],
+        "minAuthority": "P3",
+        "isTenFiend": true,
+        "onDefeatPlotFlags": [],
+        "mechanismTag": "腐朽龙威：附带龙血侵蚀（持续累加侵蚀值）"
+      },
+      {
+        "monsterId": "v12_boss_fiend_heavenly_phoenix",
+        "name": "诡异·天凤",
+        "title": "堕化十凶 #06 · 不祥涅槃（仙帝巅峰 / 半步祭道）",
+        "tier": "boss",
+        "mapId": "xii_m15_ten_fiends_corruption_domain",
+        "level": 341,
+        "hp": 5.4e+26,
+        "atk": 9.8e+24,
+        "def": 5.6e+24,
+        "attackSpeed": 1.34,
+        "ignoreDefRate": 0.59,
+        "ignoreDodgeRate": 0.56,
+        "critDmgReduction": 0.6,
+        "respawnSec": 2400,
+        "effectiveRespawnSec": 3600,
+        "phasesCount": 2,
+        "bossCategory": "xiandi",
+        "bossRealmLabel": "仙帝巅峰 / 半步祭道",
+        "drops": [
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "chance": 1,
+            "minQty": 6,
+            "maxQty": 10
+          },
+          {
+            "itemId": "eq_v12_t2_fiends_guard_cloak",
+            "chance": 0.25,
+            "minQty": 1,
+            "maxQty": 1
+          }
+        ],
+        "minAuthority": "P3",
+        "isTenFiend": true,
+        "onDefeatPlotFlags": [],
+        "mechanismTag": "不祥涅槃：触发黑炎重生二段形态"
+      },
+      {
+        "monsterId": "v12_boss_fiend_qilin",
+        "name": "诡异·麒麟",
+        "title": "堕化十凶 #07 · 祥瑞反转（仙帝巅峰 / 半步祭道）",
+        "tier": "boss",
+        "mapId": "xii_m16_jidao_severed_mountain",
+        "level": 342,
+        "hp": 6.2e+26,
+        "atk": 1.12e+25,
+        "def": 6.4e+24,
+        "attackSpeed": 1.3,
+        "ignoreDefRate": 0.59,
+        "ignoreDodgeRate": 0.57,
+        "critDmgReduction": 0.6,
+        "respawnSec": 2400,
+        "effectiveRespawnSec": 3600,
+        "phasesCount": 0,
+        "bossCategory": "xiandi",
+        "bossRealmLabel": "仙帝巅峰 / 半步祭道",
+        "drops": [
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "chance": 1,
+            "minQty": 7,
+            "maxQty": 10
+          }
+        ],
+        "minAuthority": "P4",
+        "isTenFiend": true,
+        "onDefeatPlotFlags": [],
+        "mechanismTag": "祥瑞反转：将正向赐福扭曲转化为护体黑盾"
+      },
+      {
+        "monsterId": "v12_boss_fiend_thunder_emperor",
+        "name": "诡异·雷帝",
+        "title": "堕化十凶 #08 · 寂灭黑雷（仙帝巅峰 / 半步祭道）",
+        "tier": "boss",
+        "mapId": "xii_m16_jidao_severed_mountain",
+        "level": 343,
+        "hp": 6.8e+26,
+        "atk": 1.22e+25,
+        "def": 6.9e+24,
+        "attackSpeed": 1.4,
+        "ignoreDefRate": 0.6,
+        "ignoreDodgeRate": 0.58,
+        "critDmgReduction": 0.6,
+        "respawnSec": 2400,
+        "effectiveRespawnSec": 3600,
+        "phasesCount": 0,
+        "bossCategory": "xiandi",
+        "bossRealmLabel": "仙帝巅峰 / 半步祭道",
+        "drops": [
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "chance": 1,
+            "minQty": 7,
+            "maxQty": 10
+          }
+        ],
+        "minAuthority": "P4",
+        "isTenFiend": true,
+        "onDefeatPlotFlags": [],
+        "mechanismTag": "寂灭黑雷：每 10s 降三道黑雷劫附麻痹"
+      },
+      {
+        "monsterId": "v12_boss_fiend_gu",
+        "name": "诡异·蛄",
+        "title": "堕化十凶 #09 · 错乱光阴（仙帝巅峰 / 半步祭道）",
+        "tier": "boss",
+        "mapId": "xii_m16_jidao_severed_mountain",
+        "level": 344,
+        "hp": 7.4e+26,
+        "atk": 1.28e+25,
+        "def": 7.3e+24,
+        "attackSpeed": 1.38,
+        "ignoreDefRate": 0.6,
+        "ignoreDodgeRate": 0.58,
+        "critDmgReduction": 0.6,
+        "respawnSec": 2400,
+        "effectiveRespawnSec": 3600,
+        "phasesCount": 0,
+        "bossCategory": "xiandi",
+        "bossRealmLabel": "仙帝巅峰 / 半步祭道",
+        "drops": [
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "chance": 1,
+            "minQty": 8,
+            "maxQty": 12
+          }
+        ],
+        "minAuthority": "P4",
+        "isTenFiend": true,
+        "onDefeatPlotFlags": [],
+        "mechanismTag": "错乱光阴：周期倒流部分伤势（《他化自在》可压制）"
+      },
+      {
+        "monsterId": "v12_boss_fiend_nine_leaf_grass",
+        "name": "诡异·九叶剑草",
+        "title": "堕化十凶 #10 · 斩道邪剑（仙帝巅峰 / 半步祭道）",
+        "tier": "boss",
+        "mapId": "xii_m16_jidao_severed_mountain",
+        "level": 345,
+        "hp": 8e+26,
+        "atk": 1.35e+25,
+        "def": 7.8e+24,
+        "attackSpeed": 1.45,
+        "ignoreDefRate": 0.6,
+        "ignoreDodgeRate": 0.6,
+        "critDmgReduction": 0.6,
+        "respawnSec": 2400,
+        "effectiveRespawnSec": 3600,
+        "phasesCount": 0,
+        "bossCategory": "xiandi",
+        "bossRealmLabel": "仙帝巅峰 / 半步祭道",
+        "drops": [
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "chance": 1,
+            "minQty": 8,
+            "maxQty": 12
+          },
+          {
+            "itemId": "eq_v12_t2_ten_fiends_halberd",
+            "chance": 0.3,
+            "minQty": 1,
+            "maxQty": 1
+          }
+        ],
+        "minAuthority": "P4",
+        "isTenFiend": true,
+        "onDefeatPlotFlags": [],
+        "mechanismTag": "斩道邪剑：暴击削弱防御（《不灭经》可抵御道伤）"
+      },
+      {
+        "monsterId": "v12_boss_anlan_xiandi",
+        "name": "仙帝·安澜",
+        "title": "独立特殊首领一阶段 · 异域帝道（仙帝巅峰）",
+        "tier": "boss",
+        "mapId": "xii_m16_jidao_severed_mountain",
+        "level": 346,
+        "hp": 9.5e+26,
+        "atk": 1.45e+25,
+        "def": 8.2e+24,
+        "attackSpeed": 1.38,
+        "ignoreDefRate": 0.6,
+        "ignoreDodgeRate": 0.6,
+        "critDmgReduction": 0.6,
+        "respawnSec": 2400,
+        "effectiveRespawnSec": 3600,
+        "phasesCount": 2,
+        "bossCategory": "xiandi",
+        "bossRealmLabel": "仙帝巅峰（独立一阶段）",
+        "drops": [
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "chance": 1,
+            "minQty": 1,
+            "maxQty": 2
+          }
+        ],
+        "minAuthority": "P3",
+        "isTenFiend": false,
+        "onDefeatPlotFlags": [
+          "flag_v12_anlan_p1_defeated",
+          "flag_v12_anlan_entered_mist"
+        ],
+        "mechanismTag": "赤锋矛与不朽盾态势切换；战败后主动投身原初灰雾！"
+      },
+      {
+        "monsterId": "v12_boss_anlan_jidao",
+        "name": "祭道·安澜",
+        "title": "独立特殊首领二阶段 · 原初转化（祭道初期）",
+        "tier": "boss",
+        "mapId": "xii_m16_jidao_severed_mountain",
+        "level": 348,
+        "hp": 2.1e+27,
+        "atk": 2.85e+25,
+        "def": 1.6e+25,
+        "attackSpeed": 1.45,
+        "ignoreDefRate": 0.62,
+        "ignoreDodgeRate": 0.62,
+        "critDmgReduction": 0.62,
+        "respawnSec": 2400,
+        "effectiveRespawnSec": 3600,
+        "phasesCount": 2,
+        "bossCategory": "jidao",
+        "bossRealmLabel": "祭道初期（原初转化）",
+        "drops": [
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "chance": 1,
+            "minQty": 2,
+            "maxQty": 4
+          }
+        ],
+        "minAuthority": "P4",
+        "isTenFiend": false,
+        "onDefeatPlotFlags": [
+          "flag_v12_jidao_anlan_defeated",
+          "flag_v12_anlan_dark_mark"
+        ],
+        "mechanismTag": "原初不朽盾再生 + 原初裂界矛印记 + 不灭遗痕（转作祭坛护法）"
+      }
+    ]
+  },
+  "tenFiends": {
+    "count": 10,
+    "ids": [
+      "v12_boss_fiend_nine_nether",
+      "v12_boss_fiend_god_stone",
+      "v12_boss_fiend_horned_ant",
+      "v12_boss_fiend_kunpeng",
+      "v12_boss_fiend_true_dragon",
+      "v12_boss_fiend_heavenly_phoenix",
+      "v12_boss_fiend_qilin",
+      "v12_boss_fiend_thunder_emperor",
+      "v12_boss_fiend_gu",
+      "v12_boss_fiend_nine_leaf_grass"
+    ],
+    "distribution": {
+      "m14": 2,
+      "m15": 4,
+      "m16": 4
+    },
+    "mapMinAuthority": {
+      "xii_m14_ominous_infection_plain": "P3",
+      "xii_m15_ten_fiends_corruption_domain": "P3",
+      "xii_m16_jidao_severed_mountain": "P3"
+    },
+    "bossMinAuthorityByOrdinal": [
+      "01:P3",
+      "02:P3",
+      "03:P3",
+      "04:P3",
+      "05:P3",
+      "06:P3",
+      "07:P4",
+      "08:P4",
+      "09:P4",
+      "10:P4"
+    ]
+  },
+  "anlan": {
+    "ids": [
+      "v12_boss_anlan_xiandi",
+      "v12_boss_anlan_jidao"
+    ],
+    "altarProtectorId": "v12_boss_anlan_altar_protector"
+  },
+  "productionPhaseThresholds": {
+    "heavenlyPhoenix": {
+      "monsterId": "v12_boss_fiend_heavenly_phoenix",
+      "phases": [
+        {
+          "phaseIndex": 1,
+          "name": "黑羽焚宙",
+          "hpThresholdPct": 1,
+          "lockHpAtThreshold": null,
+          "shieldHpRatio": null,
+          "atkMult": 1,
+          "attackSpeedMult": null
+        },
+        {
+          "phaseIndex": 2,
+          "name": "不祥涅槃·黑炎重生",
+          "hpThresholdPct": 0.35,
+          "lockHpAtThreshold": true,
+          "shieldHpRatio": 0.2,
+          "atkMult": 1.2,
+          "attackSpeedMult": 1.2
+        }
+      ]
+    },
+    "anlanXiandi": {
+      "monsterId": "v12_boss_anlan_xiandi",
+      "phases": [
+        {
+          "phaseIndex": 1,
+          "name": "不朽盾守态势",
+          "hpThresholdPct": 1,
+          "lockHpAtThreshold": null,
+          "dmgReductionBonus": 0.35,
+          "atkMult": null
+        },
+        {
+          "phaseIndex": 2,
+          "name": "赤锋矛绝伐",
+          "hpThresholdPct": 0.5,
+          "lockHpAtThreshold": true,
+          "dmgReductionBonus": null,
+          "atkMult": 1.25
+        }
+      ]
+    },
+    "anlanJidao": {
+      "monsterId": "v12_boss_anlan_jidao",
+      "phases": [
+        {
+          "phaseIndex": 1,
+          "name": "原初不朽再生盾",
+          "hpThresholdPct": 1,
+          "lockHpAtThreshold": null,
+          "atkMult": null,
+          "shieldHpRatio": 0.15
+        },
+        {
+          "phaseIndex": 2,
+          "name": "原初裂界矛·祭道之威",
+          "hpThresholdPct": 0.55,
+          "lockHpAtThreshold": true,
+          "atkMult": 1.3,
+          "shieldHpRatio": null
+        }
+      ]
+    }
+  },
+  "authorityDependencies": {
+    "P2": {
+      "source": "volume12System.evaluateV12AuthorityTierEvidence P2",
+      "requirements": [
+        "三条主通道全部贯通（ch1/ch2/ch3 完整验证）",
+        "道痕≥15"
+      ],
+      "unlocks": [
+        "m10~m13 通行",
+        "半步祭道一重"
+      ]
+    },
+    "P3": {
+      "source": "volume12System.evaluateV12AuthorityTierEvidence P3",
+      "requirements": [
+        "flag_v12_ch4_periphery_complete",
+        "node_v12_m13_huang_solitary_projection",
+        "v12_boss_periphery_war_emperor",
+        "道痕≥40"
+      ],
+      "unlocks": [
+        "m14~m16 通行",
+        "半步二/三重",
+        "L2解析动作"
+      ]
+    },
+    "P4": {
+      "source": "volume12System.evaluateV12AuthorityTierEvidence P4",
+      "requirements": [
+        "十凶≥6",
+        "anlan_xiandi 击败",
+        "node_v12_m14_isolation_sampling",
+        "node_v12_m15_fiend_dao_analysis",
+        "道痕≥55"
+      ],
+      "unlocks": [
+        "v12_boss_anlan_jidao (P4)",
+        "十凶后四位(P4)",
+        "半步四/五重"
+      ]
+    },
+    "P5": {
+      "source": "volume12System.evaluateV12AuthorityTierEvidence P5",
+      "requirements": [
+        "十凶10/10",
+        "anlan_jidao 击败",
+        "flag_v12_ch5_buffer_complete",
+        "node_v12_m17_unseal_core_gate（生产名）",
+        "道痕≥80"
+      ],
+      "unlocks": [
+        "m17? (P4 min) & 核心XII-18/19 (P5)",
+        "半步六重",
+        "H04"
+      ]
+    }
+  },
+  "existingL2": {
+    "oldNode": [
+      {
+        "nodeId": "node_v12_m14_isolation_sampling",
+        "mapId": "xii_m14_ominous_infection_plain",
+        "type": "main",
+        "qty": 2,
+        "preserved": true
+      }
+    ],
+    "productionBossDrops": [
+      {
+        "monsterId": "v12_mob_altar_zealot_emperor",
+        "name": "祭坛狂信诡帝",
+        "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+        "tier": "normal",
+        "minAuthority": "P7",
+        "chance": 0.4,
+        "minQty": 1,
+        "maxQty": 1,
+        "respawnSec": null,
+        "effectiveRespawnSec": 0,
+        "countedAsCurrentStageSupply": false,
+        "note": "生产已有Boss掉落保留；不得提前计入未达权限阶段的可达性证明"
+      },
+      {
+        "monsterId": "v12_boss_anlan_xiandi",
+        "name": "仙帝·安澜",
+        "mapId": "xii_m16_jidao_severed_mountain",
+        "tier": "boss",
+        "minAuthority": "P3",
+        "chance": 1,
+        "minQty": 1,
+        "maxQty": 2,
+        "respawnSec": 2400,
+        "effectiveRespawnSec": 3600,
+        "countedAsCurrentStageSupply": false,
+        "note": "生产已有Boss掉落保留；不得提前计入未达权限阶段的可达性证明"
+      },
+      {
+        "monsterId": "v12_boss_anlan_jidao",
+        "name": "祭道·安澜",
+        "mapId": "xii_m16_jidao_severed_mountain",
+        "tier": "boss",
+        "minAuthority": "P4",
+        "chance": 1,
+        "minQty": 2,
+        "maxQty": 4,
+        "respawnSec": 2400,
+        "effectiveRespawnSec": 3600,
+        "countedAsCurrentStageSupply": false,
+        "note": "生产已有Boss掉落保留；不得提前计入未达权限阶段的可达性证明"
+      },
+      {
+        "monsterId": "v12_boss_anlan_altar_protector",
+        "name": "祭道·安澜（祭坛护法）",
+        "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+        "tier": "boss",
+        "minAuthority": "P7",
+        "chance": 1,
+        "minQty": 3,
+        "maxQty": 5,
+        "respawnSec": 2400,
+        "effectiveRespawnSec": 3600,
+        "countedAsCurrentStageSupply": false,
+        "note": "生产已有Boss掉落保留；不得提前计入未达权限阶段的可达性证明"
+      },
+      {
+        "monsterId": "v12_boss_plateau_consciousness",
+        "name": "高原意识（原初终极祭坛）",
+        "mapId": "xii_m24_primordial_ultimate_altar",
+        "tier": "boss",
+        "minAuthority": "P10",
+        "chance": 1,
+        "minQty": 5,
+        "maxQty": 8,
+        "respawnSec": 3600,
+        "effectiveRespawnSec": 5400,
+        "countedAsCurrentStageSupply": false,
+        "note": "生产已有Boss掉落保留；不得提前计入未达权限阶段的可达性证明"
+      }
+    ],
+    "repeatDesign": [
+      {
+        "nodeId": "node_v12_m14_isolation_sampling_station",
+        "mapId": "xii_m14_ominous_infection_plain",
+        "l2PerRun": 1,
+        "durationSec": 40,
+        "cooldownSec": 180,
+        "perHourSerial": 16.36
+      },
+      {
+        "nodeId": "node_v12_m15_ten_fiends_dao_residue",
+        "mapId": "xii_m15_ten_fiends_corruption_domain",
+        "l2PerRun": [
+          1,
+          2
+        ],
+        "durationSec": 45,
+        "cooldownSec": 240,
+        "perHourSerial": 18.95
+      },
+      {
+        "nodeId": "node_v12_m16_jidao_severing_primordial_source",
+        "mapId": "xii_m16_jidao_severed_mountain",
+        "l2PerRun": 2,
+        "durationSec": 50,
+        "cooldownSec": 300,
+        "perHourSerial": 20.57
+      }
+    ],
+    "oneTimeDesignByMap": {
+      "10": 0,
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "14": 6,
+      "15": 4,
+      "16": 6
+    },
+    "demand": {
+      "total": 199,
+      "breakthroughTotal": 177,
+      "researchTotal": 22,
+      "breakthrough": [
+        {
+          "stageKey": "r29_half_jidao_4",
+          "targetLabel": "半步祭道四重",
+          "authority": "P4",
+          "l2": 2,
+          "conditions": {
+            "minDaoTraceInsight": 55,
+            "minTenFiendsDefeated": 6,
+            "requireAnlanXiandiDefeated": true,
+            "requireAnlanJidaoDefeated": null,
+            "requiredUnlockedMapId": null,
+            "requireAltarProtectorCleared": null,
+            "minSageMarks": null,
+            "minAllResearchPct": null,
+            "minSuppressedAncestors": null
+          }
+        },
+        {
+          "stageKey": "r29_half_jidao_5",
+          "targetLabel": "半步祭道五重",
+          "authority": "P4",
+          "l2": 4,
+          "conditions": {
+            "minDaoTraceInsight": 68,
+            "minTenFiendsDefeated": 8,
+            "requireAnlanXiandiDefeated": null,
+            "requireAnlanJidaoDefeated": null,
+            "requiredUnlockedMapId": null,
+            "requireAltarProtectorCleared": null,
+            "minSageMarks": null,
+            "minAllResearchPct": null,
+            "minSuppressedAncestors": null
+          }
+        },
+        {
+          "stageKey": "r29_half_jidao_6",
+          "targetLabel": "半步祭道六重",
+          "authority": "P5",
+          "l2": 6,
+          "conditions": {
+            "minDaoTraceInsight": 80,
+            "minTenFiendsDefeated": 10,
+            "requireAnlanXiandiDefeated": null,
+            "requireAnlanJidaoDefeated": true,
+            "requiredUnlockedMapId": "xii_m18_myriad_emperor_bastion",
+            "requireAltarProtectorCleared": null,
+            "minSageMarks": null,
+            "minAllResearchPct": null,
+            "minSuppressedAncestors": null
+          }
+        },
+        {
+          "stageKey": "r29_half_jidao_7",
+          "targetLabel": "半步祭道七重",
+          "authority": "P6",
+          "l2": 10,
+          "conditions": {
+            "minDaoTraceInsight": 92,
+            "minTenFiendsDefeated": null,
+            "requireAnlanXiandiDefeated": null,
+            "requireAnlanJidaoDefeated": null,
+            "requiredUnlockedMapId": "xii_m20_ancestor_slumber_court",
+            "requireAltarProtectorCleared": null,
+            "minSageMarks": 2,
+            "minAllResearchPct": null,
+            "minSuppressedAncestors": null
+          }
+        },
+        {
+          "stageKey": "r29_half_jidao_8",
+          "targetLabel": "半步祭道八重",
+          "authority": "P7",
+          "l2": 15,
+          "conditions": {
+            "minDaoTraceInsight": 105,
+            "minTenFiendsDefeated": null,
+            "requireAnlanXiandiDefeated": null,
+            "requireAnlanJidaoDefeated": null,
+            "requiredUnlockedMapId": "xii_m22_myriad_ancestor_altar_periphery",
+            "requireAltarProtectorCleared": null,
+            "minSageMarks": 4,
+            "minAllResearchPct": null,
+            "minSuppressedAncestors": null
+          }
+        },
+        {
+          "stageKey": "r29_half_jidao_9",
+          "targetLabel": "半步祭道九重",
+          "authority": "P8",
+          "l2": 20,
+          "conditions": {
+            "minDaoTraceInsight": 120,
+            "minTenFiendsDefeated": null,
+            "requireAnlanXiandiDefeated": null,
+            "requireAnlanJidaoDefeated": null,
+            "requiredUnlockedMapId": "xii_m23_ten_ancestor_oblivion_hall",
+            "requireAltarProtectorCleared": true,
+            "minSageMarks": null,
+            "minAllResearchPct": null,
+            "minSuppressedAncestors": null
+          }
+        },
+        {
+          "stageKey": "r29_jidao_initial",
+          "targetLabel": "祭道初成",
+          "authority": "P9",
+          "l2": 30,
+          "conditions": {
+            "minDaoTraceInsight": 130,
+            "minTenFiendsDefeated": null,
+            "requireAnlanXiandiDefeated": null,
+            "requireAnlanJidaoDefeated": null,
+            "requiredUnlockedMapId": null,
+            "requireAltarProtectorCleared": null,
+            "minSageMarks": null,
+            "minAllResearchPct": 75,
+            "minSuppressedAncestors": 1
+          }
+        },
+        {
+          "stageKey": "r29_jidao_steady",
+          "targetLabel": "祭道稳固",
+          "authority": "P9",
+          "l2": 40,
+          "conditions": {
+            "minDaoTraceInsight": 140,
+            "minTenFiendsDefeated": null,
+            "requireAnlanXiandiDefeated": null,
+            "requireAnlanJidaoDefeated": null,
+            "requiredUnlockedMapId": null,
+            "requireAltarProtectorCleared": null,
+            "minSageMarks": null,
+            "minAllResearchPct": 85,
+            "minSuppressedAncestors": 5
+          }
+        },
+        {
+          "stageKey": "r29_jidao_deep",
+          "targetLabel": "祭道深耕",
+          "authority": "P10",
+          "l2": 50,
+          "conditions": {
+            "minDaoTraceInsight": 150,
+            "minTenFiendsDefeated": null,
+            "requireAnlanXiandiDefeated": null,
+            "requireAnlanJidaoDefeated": null,
+            "requiredUnlockedMapId": null,
+            "requireAltarProtectorCleared": null,
+            "minSageMarks": 6,
+            "minAllResearchPct": 90,
+            "minSuppressedAncestors": 10
+          }
+        }
+      ],
+      "researchActions": [
+        {
+          "actionId": "act_res_pri_l2_analysis",
+          "track": "primordial",
+          "label": "析解 L2 原初样本",
+          "l2PerRun": 2,
+          "maxRuns": 5,
+          "total": 10,
+          "minTrackPct": 30,
+          "authority": "P3",
+          "requiredCompletedNodeId": null
+        },
+        {
+          "actionId": "act_res_pri_l2_deep_synthesis",
+          "track": "primordial",
+          "label": "终局前原初本质总成",
+          "l2PerRun": 4,
+          "maxRuns": 2,
+          "total": 8,
+          "minTrackPct": 85,
+          "authority": "P7",
+          "requiredCompletedNodeId": null
+        },
+        {
+          "actionId": "act_res_rev_final_cut",
+          "track": "revival",
+          "label": "推演终局断供斩链",
+          "l2PerRun": 2,
+          "maxRuns": 1,
+          "total": 2,
+          "minTrackPct": 85,
+          "authority": "P7",
+          "requiredCompletedNodeId": "node_v12_m20_revival_circuit_study"
+        },
+        {
+          "actionId": "act_res_con_final_synthesis",
+          "track": "consciousness",
+          "label": "推演意识阻断协议",
+          "l2PerRun": 2,
+          "maxRuns": 1,
+          "total": 2,
+          "minTrackPct": 85,
+          "authority": "P7",
+          "requiredCompletedNodeId": "node_v12_m21_consciousness_spectrum"
+        }
+      ],
+      "recipeConsumption": 0,
+      "recipeVerification": "VOLUME12_RECIPES 7条均无L2消耗（配方已逐条核验）"
+    }
+  },
+  "registeredItems": [
+    {
+      "id": "mat_v12_soul_sand",
+      "name": "沉魂砂",
+      "category": "material",
+      "rarity": "immortal"
+    },
+    {
+      "id": "mat_v12_burial_iron",
+      "name": "葬土玄铁",
+      "category": "material",
+      "rarity": "immortal"
+    },
+    {
+      "id": "mat_v12_star_vein_gold",
+      "name": "沉星地脉金",
+      "category": "material",
+      "rarity": "immortal"
+    },
+    {
+      "id": "mat_v12_grey_fog_wood",
+      "name": "驱雾灵木",
+      "category": "material",
+      "rarity": "primordial"
+    },
+    {
+      "id": "herb_v12_soul_calming_grass",
+      "name": "镇魂清心草",
+      "category": "herb",
+      "rarity": "primordial"
+    },
+    {
+      "id": "mat_v12_fiend_bone_shard",
+      "name": "十凶扭曲道骨",
+      "category": "material",
+      "rarity": "primordial"
+    },
+    {
+      "id": "mat_v12_core_black_gold",
+      "name": "万帝黑金",
+      "category": "material",
+      "rarity": "primordial"
+    },
+    {
+      "id": "mat_v12_primordial_l1_fragment",
+      "name": "普通污染碎片（L1）",
+      "category": "material",
+      "rarity": "immortal"
+    },
+    {
+      "id": "mat_v12_primordial_l2_sample",
+      "name": "高浓度原初物质样本（L2）",
+      "category": "material",
+      "rarity": "primordial"
+    },
+    {
+      "id": "item_v12_netherworld_broken_seal",
+      "name": "轮回破妄印",
+      "category": "material",
+      "rarity": "primordial"
+    },
+    {
+      "id": "pill_v12_clear_origin_elixir",
+      "name": "清源稳神丹",
+      "category": "pill",
+      "rarity": "primordial"
+    },
+    {
+      "id": "pill_v12_pure_lotus_dew",
+      "name": "净世莲心露",
+      "category": "pill",
+      "rarity": "primordial"
+    },
+    {
+      "id": "eq_v12_t1_soul_river_blade",
+      "name": "V12-T1·镇魂渡渊剑",
+      "category": "equipment",
+      "rarity": "primordial"
+    },
+    {
+      "id": "eq_v12_t1_grey_mist_armor",
+      "name": "V12-T1·隔雾仙帝战甲",
+      "category": "equipment",
+      "rarity": "primordial"
+    },
+    {
+      "id": "eq_v12_t2_ten_fiends_halberd",
+      "name": "V12-T2·十凶破劫戟",
+      "category": "equipment",
+      "rarity": "primordial"
+    },
+    {
+      "id": "eq_v12_t2_fiends_guard_cloak",
+      "name": "V12-T2·十凶道韵战氅",
+      "category": "equipment",
+      "rarity": "primordial"
+    },
+    {
+      "id": "eq_v12_t3_jidao_origin_sword",
+      "name": "V12-T3·断源祭道剑",
+      "category": "equipment",
+      "rarity": "primordial"
+    },
+    {
+      "id": "eq_v12_t3_ancestor_crown_armor",
+      "name": "V12-T3·万帝寂灭道铠",
+      "category": "equipment",
+      "rarity": "primordial"
+    },
+    {
+      "id": "eq_v12_t3_void_step_greaves",
+      "name": "V12-T3·踏雾断界靴",
+      "category": "equipment",
+      "rarity": "primordial"
+    }
+  ],
+  "registeredRecipes": [
+    {
+      "id": "craft_v12_clear_origin_elixir",
+      "name": "炼制清源稳神丹",
+      "ingredients": [
+        {
+          "itemId": "herb_v12_soul_calming_grass",
+          "count": 2
+        },
+        {
+          "itemId": "mat_v12_soul_sand",
+          "count": 2
+        }
+      ],
+      "outputItemId": "pill_v12_clear_origin_elixir",
+      "outputQty": 1,
+      "requiredV12Authority": "P0"
+    },
+    {
+      "id": "craft_v12_pure_lotus_dew",
+      "name": "合炼净世莲心露",
+      "ingredients": [
+        {
+          "itemId": "herb_v12_soul_calming_grass",
+          "count": 3
+        },
+        {
+          "itemId": "mat_v12_primordial_l1_fragment",
+          "count": 2
+        }
+      ],
+      "outputItemId": "pill_v12_pure_lotus_dew",
+      "outputQty": 1,
+      "requiredV12Authority": "P2"
+    },
+    {
+      "id": "craft_v12_h_mingxin_lotus_pill",
+      "name": "炼制幽冥定魂清露",
+      "ingredients": [
+        {
+          "itemId": "mat_v12_soul_sand",
+          "count": 4
+        },
+        {
+          "itemId": "herb_v12_soul_calming_grass",
+          "count": 2
+        }
+      ],
+      "outputItemId": "pill_v12_pure_lotus_dew",
+      "outputQty": 1,
+      "requiredV12Authority": "P5"
+    },
+    {
+      "id": "craft_v12_t1_soul_river_blade",
+      "name": "锻造 V12-T1·镇魂渡渊剑",
+      "ingredients": [
+        {
+          "itemId": "mat_v12_soul_sand",
+          "count": 6
+        },
+        {
+          "itemId": "mat_v12_burial_iron",
+          "count": 6
+        },
+        {
+          "itemId": "mat_v12_star_vein_gold",
+          "count": 6
+        }
+      ],
+      "outputItemId": "eq_v12_t1_soul_river_blade",
+      "outputQty": 1,
+      "requiredV12Authority": "P1"
+    },
+    {
+      "id": "craft_v12_t2_ten_fiends_halberd",
+      "name": "锻造 V12-T2·十凶破劫戟",
+      "ingredients": [
+        {
+          "itemId": "mat_v12_fiend_bone_shard",
+          "count": 8
+        },
+        {
+          "itemId": "mat_v12_grey_fog_wood",
+          "count": 6
+        }
+      ],
+      "outputItemId": "eq_v12_t2_ten_fiends_halberd",
+      "outputQty": 1,
+      "requiredV12Authority": "P3"
+    },
+    {
+      "id": "craft_v12_t3_jidao_origin_sword",
+      "name": "锻造 V12-T3·断源祭道剑",
+      "ingredients": [
+        {
+          "itemId": "mat_v12_core_black_gold",
+          "count": 10
+        },
+        {
+          "itemId": "mat_v12_fiend_bone_shard",
+          "count": 6
+        }
+      ],
+      "outputItemId": "eq_v12_t3_jidao_origin_sword",
+      "outputQty": 1,
+      "requiredV12Authority": "P5"
+    },
+    {
+      "id": "craft_v12_t3_void_step_greaves",
+      "name": "锻造 V12-T3·踏雾断界靴",
+      "ingredients": [
+        {
+          "itemId": "mat_v12_core_black_gold",
+          "count": 8
+        },
+        {
+          "itemId": "mat_v12_grey_fog_wood",
+          "count": 6
+        }
+      ],
+      "outputItemId": "eq_v12_t3_void_step_greaves",
+      "outputQty": 1,
+      "requiredV12Authority": "P5"
+    }
+  ],
+  "gatheringActions": [
+    {
+      "id": "gather_v12_soul_sand",
+      "name": "黑水捞魂（魂河）",
+      "skillId": "fishing",
+      "reqMapId": "xii_m01_wan_hun_ferry",
+      "reqLevel": 90,
+      "durationSec": 6,
+      "outputItemId": "mat_v12_soul_sand",
+      "outputQty": [
+        1,
+        2
+      ],
+      "rareDrop": {
+        "itemId": "mat_v12_primordial_l1_fragment",
+        "chance": 0.18
+      }
+    },
+    {
+      "id": "gather_v12_burial_iron",
+      "name": "采掘葬土玄铁",
+      "skillId": "mining",
+      "reqMapId": "xii_m04_emperor_burial_waste",
+      "reqLevel": 92,
+      "durationSec": 6.2,
+      "outputItemId": "mat_v12_burial_iron",
+      "outputQty": [
+        1,
+        2
+      ],
+      "rareDrop": {
+        "itemId": "mat_v12_primordial_l1_fragment",
+        "chance": 0.2
+      }
+    },
+    {
+      "id": "gather_v12_star_vein_gold",
+      "name": "开采沉星地脉金",
+      "skillId": "mining",
+      "reqMapId": "xii_m07_east_pole_sunken_star",
+      "reqLevel": 95,
+      "durationSec": 6.5,
+      "outputItemId": "mat_v12_star_vein_gold",
+      "outputQty": [
+        1,
+        2
+      ],
+      "rareDrop": {
+        "itemId": "mat_v12_primordial_l1_fragment",
+        "chance": 0.22
+      }
+    },
+    {
+      "id": "gather_v12_grey_fog_wood",
+      "name": "采伐驱雾灵木",
+      "skillId": "woodcutting",
+      "reqMapId": "xii_m10_grey_fog_border",
+      "reqLevel": 98,
+      "durationSec": 6.8,
+      "outputItemId": "mat_v12_grey_fog_wood",
+      "outputQty": [
+        1,
+        2
+      ],
+      "rareDrop": null
+    },
+    {
+      "id": "gather_v12_spirit_herb",
+      "name": "采撷镇魂清心草",
+      "skillId": "herbalism",
+      "reqMapId": "xii_m12_era_samsara_sea",
+      "reqLevel": 100,
+      "durationSec": 7,
+      "outputItemId": "herb_v12_soul_calming_grass",
+      "outputQty": [
+        1,
+        2
+      ],
+      "rareDrop": null
+    },
+    {
+      "id": "gather_v12_demon_core_hunt",
+      "name": "狩猎堕化凶兽收集道骨",
+      "skillId": "hunting",
+      "reqMapId": "xii_m14_ominous_infection_plain",
+      "reqLevel": 105,
+      "durationSec": 7.2,
+      "outputItemId": "mat_v12_fiend_bone_shard",
+      "outputQty": [
+        1,
+        2
+      ],
+      "rareDrop": null
+    },
+    {
+      "id": "gather_v12_core_black_gold",
+      "name": "提炼万帝黑金",
+      "skillId": "mining",
+      "reqMapId": "xii_m18_myriad_emperor_bastion",
+      "reqLevel": 112,
+      "durationSec": 7.5,
+      "outputItemId": "mat_v12_core_black_gold",
+      "outputQty": [
+        1,
+        2
+      ],
+      "rareDrop": null
+    }
+  ],
+  "declaredGatheringMismatches": [
+    {
+      "mapId": "xii_m11_eternal_sacrifice_war_plain",
+      "declared": "gather_v12_grey_fog_wood",
+      "actionReqMapId": "xii_m10_grey_fog_border",
+      "mismatch": true
+    },
+    {
+      "mapId": "xii_m14_ominous_infection_plain",
+      "declared": "gather_v12_spirit_herb",
+      "actionReqMapId": "xii_m12_era_samsara_sea",
+      "mismatch": true
+    },
+    {
+      "mapId": "xii_m15_ten_fiends_corruption_domain",
+      "declared": "gather_v12_demon_core_hunt",
+      "actionReqMapId": "xii_m14_ominous_infection_plain",
+      "mismatch": true
+    }
+  ],
+  "legalGrowthSamples": {
+    "G0": {
+      "label": "CONTENT-02-FINAL-FIX-01 corrected legal sample (production measured single seed 20261214; S2 vs four-poles guardian)",
+      "evidenceSource": "docs/reports/Stage-XII-CONTENT-02-FINAL-FIX-01-data/corrected-growth-route.json",
+      "classification": "生产实测快照（修复后的门控干净参考样本；不是全量30种子首通）",
+      "panel": {
+        "atk": 6.5165e+23,
+        "def": 7.4232e+23,
+        "maxHp": 9.6575e+24,
+        "attackSpeed": 3.2,
+        "critRate": 0.935,
+        "critDmg": 2.92,
+        "armorPen": 0.65
+      },
+      "states": {
+        "beforeFourPolesBoss": {
+          "authority": "P1",
+          "channelClaims": {
+            "ch1": "claimed",
+            "ch2": "claimed",
+            "ch3": "active progress [1,0,1]"
+          },
+          "fourPolesBossDefeated": false,
+          "m10Unlocked": false,
+          "currentMapId": "xii_m09_prison_pillar_abyss",
+          "s2PrepFlags": [
+            "flag_v12_puz_m08_coords_calibrated",
+            "flag_v12_m09_law_hub_vented"
+          ]
+        },
+        "afterBossAndClaim": {
+          "authority": "P2",
+          "allChannelFlags": [
+            "flag_v12_ch1_channel_complete",
+            "flag_v12_ch2_channel_complete",
+            "flag_v12_ch3_channel_complete"
+          ],
+          "bossFlags": [
+            "flag_v12_ch1_boss_defeated",
+            "flag_v12_ch2_boss_defeated",
+            "flag_v12_ch3_boss_defeated"
+          ],
+          "m10Unlocked": true,
+          "actualEnteredM10": true,
+          "relicCount": 0,
+          "sideQuestCount": 0,
+          "netherworldContent": 0
+        }
+      },
+      "note": "CFG-A口径：G0必须区分进入四极Boss前（P1）与击败领奖后（P2，可进入XII-10）；两者面板相同（领奖不直接增加面板），但权限/旗标/可进入地图不同。"
+    },
+    "G1_G5": {
+      "classification": "理论成长参考（Gemini BALANCE-01 Python模型输出，非本仓库生产实测）",
+      "source": "stage-xii-content-03-balance-01-package.zip/legal-growth-samples.csv",
+      "rows": [
+        {
+          "id": "G1",
+          "name": "外围基础探索+合法功法（半步一重）",
+          "authority": "P2",
+          "r29Stage": "半步祭道一重",
+          "ATK": 1.609e+24,
+          "DEF": 3.5682e+24,
+          "MaxHP": 4.0368e+25,
+          "Note": "XII-10~13主线全清（不灭经+他化自在+V12-T1战甲+三通道+6印记+43道痕）——理论模型，非生产实测"
+        },
+        {
+          "id": "G2",
+          "name": "XII-14前二凶后突破（半步二重）",
+          "authority": "P3",
+          "r29Stage": "半步祭道二重",
+          "ATK": 2.7582e+24,
+          "DEF": 6.1167e+24,
+          "MaxHP": 6.9202e+25,
+          "Note": "P3入XII-14击败九幽獓+打神石+采样L2×2+突破半步二重——理论模型"
+        },
+        {
+          "id": "G3",
+          "name": "十凶中段XII-15（半步三重+T2披风）",
+          "authority": "P3",
+          "r29Stage": "半步祭道三重",
+          "ATK": 8.6763e+24,
+          "DEF": 4.5535e+25,
+          "MaxHP": 4.708e+26,
+          "Note": "击败天角蚁+鲲鹏（4凶）突破半步三重——理论模型"
+        },
+        {
+          "id": "G4",
+          "name": "安澜仙帝前（半步三重极限+6凶+T2双件）",
+          "authority": "P3",
+          "r29Stage": "半步祭道三重",
+          "ATK": 2.4257e+25,
+          "DEF": 5.3502e+25,
+          "MaxHP": 5.4927e+26,
+          "Note": "6凶全破+锻造T2破劫戟+ch5_02 T2披风+61道痕——理论模型"
+        },
+        {
+          "id": "G5",
+          "name": "祭道安澜前（半步五重+10凶+T2双件）",
+          "authority": "P4",
+          "r29Stage": "半步祭道五重",
+          "ATK": 7.283e+25,
+          "DEF": 1.6064e+26,
+          "MaxHP": 1.6492e+27,
+          "Note": "击败仙帝安澜+10凶+重刷安澜累计6 L2突破半步四→五重——理论模型"
+        }
+      ]
+    }
+  },
+  "frozenSourceHierarchy": [
+    "GPT DESIGN-01/02/03",
+    "GPT BALANCE-01裁决（FROZEN-CONFIG）",
+    "Gemini BALANCE-01候选（仅作参考/被裁决覆盖）",
+    "CONTENT-02-FINAL-FIX-01生产基线"
+  ],
+  "conflictResolutions": [
+    "九幽獓：采用GPT裁决 3%×10层（否决Gemini 12%×6层）",
+    "打神石：保留防御镇封-20%（否决Gemini攻速压制）",
+    "真龙：不采用Gemini“普攻附带龙血侵蚀”，采用GPT龙威+护盾+双锁血",
+    "天凤：恢复GPT一次20%最大HP涅槃恢复（Gemini遗漏）",
+    "麒麟：保留周期回血（否决Gemini阶段护盾替换）",
+    "九叶剑草：保留九重剑意（否决Gemini六层减防）",
+    "遗物分配：14件全部归属14条独立支线（否决Gemini将14件拆分至支线/隐藏/机关）",
+    "L2轮转效率：不将后期Boss收益作为当前阶段可达性证明",
+    "复生准备度R3：采用0.70血量+次数-1（修正Gemini让R3次数回升的配置）",
+    "净蚀：采用-15/600秒（否决原无限-40）"
+  ],
+  "missingInputs": "无缺失：GPT三份设计全文位于附件会话（规划第十二卷世界观 (15) (1).md），Gemini BALANCE-01 ZIP共11文件（1报告+7CSV+3JSON）已解包核对。"
+}

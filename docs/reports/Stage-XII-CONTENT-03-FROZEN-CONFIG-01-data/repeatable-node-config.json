@@ -1,0 +1,669 @@
+{
+  "summary": {
+    "count": 14,
+    "l2ContinuousNodes": 3
+  },
+  "reuse": {
+    "cooldownEngine": "CONTENT-02公共冷却引擎（独立冷却、存档持久化、离线只结算已启动节点）",
+    "rules": [
+      "首次奖励一次性（1,500,000铜钱+区域材料×1，不含L2）",
+      "重复奖励按节点配置与独立冷却结算",
+      "地图切换/时间模拟/存档归一化均不得绕过冷却",
+      "切图或取消未完成的探索不发奖"
+    ]
+  },
+  "nodes": [
+    {
+      "nodeId": "node_v12_m10_fogwood_grove",
+      "key": "10-10",
+      "name": "驱雾古木林",
+      "mapId": "xii_m10_grey_fog_border",
+      "durationSec": 20,
+      "cooldownSec": 90,
+      "cooldownStartRule": "从合法探索完成时开始计时",
+      "firstReward": {
+        "copper": 1500000,
+        "items": [
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_10_10_done"
+        ]
+      },
+      "repeatReward": {
+        "copper": 200000,
+        "items": [
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "qty": 2
+          },
+          {
+            "itemId": "herb_v12_soul_calming_grass",
+            "qty": 1
+          }
+        ]
+      },
+      "repeatKind": null,
+      "l2PerRun": 0,
+      "prerequisites": {
+        "requiredMapId": "xii_m10_grey_fog_border",
+        "minAuthority": "P2",
+        "requiredMapUnlocked": true,
+        "requiredNodes": [
+          "node_v12_m10_grey_fog_observation"
+        ],
+        "requiredFlags": []
+      },
+      "narrative": "驱雾灵木在灰雾中仍保持着清冽木气，随手可伐，是外围最稳定的补给与净蚀药材来源之一。"
+    },
+    {
+      "nodeId": "node_v12_m10_grey_fog_deposit",
+      "key": "10-11",
+      "name": "灰雾凝结层",
+      "mapId": "xii_m10_grey_fog_border",
+      "durationSec": 25,
+      "cooldownSec": 120,
+      "cooldownStartRule": "从合法探索完成时开始计时",
+      "firstReward": {
+        "copper": 1500000,
+        "items": [
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_10_11_done"
+        ]
+      },
+      "repeatReward": {
+        "copper": 250000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 1
+          },
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "qty": 1
+          }
+        ]
+      },
+      "repeatKind": null,
+      "l2PerRun": 0,
+      "prerequisites": {
+        "requiredMapId": "xii_m10_grey_fog_border",
+        "minAuthority": "P2",
+        "requiredMapUnlocked": true,
+        "requiredNodes": [
+          "node_v12_m10_origin_sever_stele"
+        ],
+        "requiredFlags": []
+      },
+      "narrative": "雾气在岩缝里凝成半透明的薄层，剥开后可见细碎的原初微粒与零星木芯。"
+    },
+    {
+      "nodeId": "node_v12_m11_epoch_bone_stratum",
+      "key": "11-12",
+      "name": "纪元埋骨层",
+      "mapId": "xii_m11_eternal_sacrifice_war_plain",
+      "durationSec": 25,
+      "cooldownSec": 120,
+      "cooldownStartRule": "从合法探索完成时开始计时",
+      "firstReward": {
+        "copper": 1500000,
+        "items": [
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_11_12_done"
+        ]
+      },
+      "repeatReward": {
+        "copper": 250000,
+        "items": [
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "qty": 2
+          },
+          {
+            "itemId": "herb_v12_soul_calming_grass",
+            "qty": 1
+          }
+        ]
+      },
+      "repeatKind": null,
+      "l2PerRun": 0,
+      "prerequisites": {
+        "requiredMapId": "xii_m11_eternal_sacrifice_war_plain",
+        "minAuthority": "P2",
+        "requiredMapUnlocked": true,
+        "requiredNodes": [
+          "node_v12_m11_undying_corpse_field"
+        ],
+        "requiredFlags": []
+      },
+      "narrative": "层层叠压的残骨之间夹着驱雾灵木与净蚀草药，岁月把它们一起压成了暗色的埋骨层。"
+    },
+    {
+      "nodeId": "node_v12_m11_sacrifice_power_stratum",
+      "key": "11-13",
+      "name": "祭力沉积带",
+      "mapId": "xii_m11_eternal_sacrifice_war_plain",
+      "durationSec": 30,
+      "cooldownSec": 150,
+      "cooldownStartRule": "从合法探索完成时开始计时",
+      "firstReward": {
+        "copper": 1500000,
+        "items": [
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_11_13_done"
+        ]
+      },
+      "repeatReward": {
+        "copper": 300000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 1
+          },
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "qty": 1
+          }
+        ]
+      },
+      "repeatKind": null,
+      "l2PerRun": 0,
+      "prerequisites": {
+        "requiredMapId": "xii_m11_eternal_sacrifice_war_plain",
+        "minAuthority": "P2",
+        "requiredMapUnlocked": true,
+        "requiredNodes": [
+          "node_v12_m11_broken_sacrifice_array"
+        ],
+        "requiredFlags": []
+      },
+      "narrative": "古阵下游沉积着一层暗灰晶砂，刮开后可见逸散的原初微粒。"
+    },
+    {
+      "nodeId": "node_v12_m12_echo_confluence",
+      "key": "12-13",
+      "name": "纪元残响汇流处",
+      "mapId": "xii_m12_era_samsara_sea",
+      "durationSec": 30,
+      "cooldownSec": 150,
+      "cooldownStartRule": "从合法探索完成时开始计时",
+      "firstReward": {
+        "copper": 1500000,
+        "items": [
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_12_13_done"
+        ]
+      },
+      "repeatReward": {
+        "copper": 300000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 1
+          },
+          {
+            "itemId": "herb_v12_soul_calming_grass",
+            "qty": 1
+          }
+        ]
+      },
+      "repeatKind": null,
+      "l2PerRun": 0,
+      "prerequisites": {
+        "requiredMapId": "xii_m12_era_samsara_sea",
+        "minAuthority": "P2",
+        "requiredMapUnlocked": true,
+        "requiredNodes": [
+          "node_v12_m12_war_emperor_shadow"
+        ],
+        "requiredFlags": []
+      },
+      "narrative": "两股残响在浅湾交汇，凝成可采的灵息与细碎原初微粒，取之不尽却需静候回流。"
+    },
+    {
+      "nodeId": "node_v12_m12_samsara_law_stratum",
+      "key": "12-14",
+      "name": "轮回法则沉积层",
+      "mapId": "xii_m12_era_samsara_sea",
+      "durationSec": 35,
+      "cooldownSec": 180,
+      "cooldownStartRule": "从合法探索完成时开始计时",
+      "firstReward": {
+        "copper": 1500000,
+        "items": [
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_12_14_done"
+        ]
+      },
+      "repeatReward": {
+        "copper": 350000,
+        "items": [
+          {
+            "itemId": "herb_v12_soul_calming_grass",
+            "qty": 2
+          },
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 1
+          }
+        ]
+      },
+      "repeatKind": null,
+      "l2PerRun": 0,
+      "prerequisites": {
+        "requiredMapId": "xii_m12_era_samsara_sea",
+        "minAuthority": "P2",
+        "requiredMapUnlocked": true,
+        "requiredNodes": [
+          "node_v12_m12_epoch_reconstruction_array"
+        ],
+        "requiredFlags": []
+      },
+      "narrative": "潮汐退去后留下一层细密法则晶砂，是修行者参悟岁月流转、稳固道基的良材。"
+    },
+    {
+      "nodeId": "node_v12_m13_huang_battle_mark_aftermath",
+      "key": "13-14",
+      "name": "荒帝战痕余韵",
+      "mapId": "xii_m13_huang_solitary_battle_ruins",
+      "durationSec": 40,
+      "cooldownSec": 180,
+      "cooldownStartRule": "从合法探索完成时开始计时",
+      "firstReward": {
+        "copper": 1500000,
+        "items": [
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_13_14_done"
+        ]
+      },
+      "repeatReward": {
+        "copper": 400000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 1
+          },
+          {
+            "itemId": "herb_v12_soul_calming_grass",
+            "qty": 1
+          }
+        ]
+      },
+      "repeatKind": null,
+      "l2PerRun": 0,
+      "prerequisites": {
+        "requiredMapId": "xii_m13_huang_solitary_battle_ruins",
+        "minAuthority": "P2",
+        "requiredMapUnlocked": true,
+        "requiredNodes": [
+          "node_v12_m13_huang_emperor_final_echo"
+        ],
+        "requiredFlags": []
+      },
+      "narrative": "战痕余韵在遗址中反复回荡，静坐片刻便可拾得残余道韵与药草。"
+    },
+    {
+      "nodeId": "node_v12_m14_isolation_sampling_station",
+      "key": "14-10",
+      "name": "隔离采样区",
+      "mapId": "xii_m14_ominous_infection_plain",
+      "durationSec": 40,
+      "cooldownSec": 180,
+      "cooldownStartRule": "从合法探索完成时开始计时",
+      "firstReward": {
+        "copper": 1500000,
+        "items": [
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_14_10_done"
+        ]
+      },
+      "repeatReward": {
+        "copper": 400000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "qty": 1
+          },
+          {
+            "itemId": "herb_v12_soul_calming_grass",
+            "qty": 1
+          }
+        ]
+      },
+      "repeatKind": "L2",
+      "l2PerRun": 1,
+      "prerequisites": {
+        "requiredMapId": "xii_m14_ominous_infection_plain",
+        "minAuthority": "P3",
+        "requiredMapUnlocked": true,
+        "requiredNodes": [
+          "node_v12_m14_isolation_sampling"
+        ],
+        "requiredFlags": [
+          "flag_v12_c03_puz_p05_cleared"
+        ]
+      },
+      "narrative": "封闭阵台每过一段时间便重新凝出一份稳定 L2 样本，须按流程隔离取用。"
+    },
+    {
+      "nodeId": "node_v12_m14_purify_spirit_herb_patch",
+      "key": "14-11",
+      "name": "净蚀灵植群",
+      "mapId": "xii_m14_ominous_infection_plain",
+      "durationSec": 30,
+      "cooldownSec": 120,
+      "cooldownStartRule": "从合法探索完成时开始计时",
+      "firstReward": {
+        "copper": 1500000,
+        "items": [
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_14_11_done"
+        ]
+      },
+      "repeatReward": {
+        "copper": 300000,
+        "items": [
+          {
+            "itemId": "herb_v12_soul_calming_grass",
+            "qty": 2
+          },
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "qty": 1
+          }
+        ]
+      },
+      "repeatKind": null,
+      "l2PerRun": 0,
+      "prerequisites": {
+        "requiredMapId": "xii_m14_ominous_infection_plain",
+        "minAuthority": "P3",
+        "requiredMapUnlocked": true,
+        "requiredNodes": [
+          "node_v12_m14_ominous_infection_border"
+        ],
+        "requiredFlags": []
+      },
+      "narrative": "灵植沿着地脉裂隙生长，叶片带着淡淡清凉气息，是炼制净蚀丹药的上好辅材。"
+    },
+    {
+      "nodeId": "node_v12_m14_ominous_crystal_stratum",
+      "key": "14-12",
+      "name": "不祥结晶沉积层",
+      "mapId": "xii_m14_ominous_infection_plain",
+      "durationSec": 35,
+      "cooldownSec": 150,
+      "cooldownStartRule": "从合法探索完成时开始计时",
+      "firstReward": {
+        "copper": 1500000,
+        "items": [
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_14_12_done"
+        ]
+      },
+      "repeatReward": {
+        "copper": 350000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 1
+          },
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "qty": 1
+          }
+        ]
+      },
+      "repeatKind": null,
+      "l2PerRun": 0,
+      "prerequisites": {
+        "requiredMapId": "xii_m14_ominous_infection_plain",
+        "minAuthority": "P3",
+        "requiredMapUnlocked": true,
+        "requiredNodes": [
+          "node_v12_m14_isolation_sampling"
+        ],
+        "requiredFlags": []
+      },
+      "narrative": "地缝里结着细密的不祥晶砂，轻刮即落，间杂少量原初碎屑与枯木残片。"
+    },
+    {
+      "nodeId": "node_v12_m15_ten_fiends_dao_residue",
+      "key": "15-12",
+      "name": "十凶道则残力",
+      "mapId": "xii_m15_ten_fiends_corruption_domain",
+      "durationSec": 45,
+      "cooldownSec": 240,
+      "cooldownStartRule": "从合法探索完成时开始计时",
+      "firstReward": {
+        "copper": 1500000,
+        "items": [
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_15_12_done"
+        ]
+      },
+      "repeatReward": {
+        "copper": 450000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "qty": [
+              1,
+              2
+            ]
+          },
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "qty": 1
+          }
+        ]
+      },
+      "repeatKind": "L2",
+      "l2PerRun": [
+        1,
+        2
+      ],
+      "prerequisites": {
+        "requiredMapId": "xii_m15_ten_fiends_corruption_domain",
+        "minAuthority": "P3",
+        "requiredMapUnlocked": true,
+        "requiredNodes": [
+          "node_v12_m15_black_flame_nirvana_altar"
+        ],
+        "requiredFlags": []
+      },
+      "narrative": "道坛空隙里沉积着十凶争斗后的道则残力，每隔一段时间便会重新凝出可封存的 L2 样本。"
+    },
+    {
+      "nodeId": "node_v12_m15_corrupted_bloodline_stratum",
+      "key": "15-13",
+      "name": "堕化血脉沉积层",
+      "mapId": "xii_m15_ten_fiends_corruption_domain",
+      "durationSec": 40,
+      "cooldownSec": 180,
+      "cooldownStartRule": "从合法探索完成时开始计时",
+      "firstReward": {
+        "copper": 1500000,
+        "items": [
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_15_13_done"
+        ]
+      },
+      "repeatReward": {
+        "copper": 400000,
+        "items": [
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "qty": 2
+          },
+          {
+            "itemId": "herb_v12_soul_calming_grass",
+            "qty": 1
+          }
+        ]
+      },
+      "repeatKind": null,
+      "l2PerRun": 0,
+      "prerequisites": {
+        "requiredMapId": "xii_m15_ten_fiends_corruption_domain",
+        "minAuthority": "P3",
+        "requiredMapUnlocked": true,
+        "requiredNodes": [
+          "node_v12_m15_decaying_dragon_might_altar"
+        ],
+        "requiredFlags": []
+      },
+      "narrative": "地脉低洼处沉积着一层暗金色的残骨与血纹碎屑，是炼制高阶器械的辅材。"
+    },
+    {
+      "nodeId": "node_v12_m16_jidao_severing_primordial_source",
+      "key": "16-12",
+      "name": "断界原初残源",
+      "mapId": "xii_m16_jidao_severed_mountain",
+      "durationSec": 50,
+      "cooldownSec": 300,
+      "cooldownStartRule": "从合法探索完成时开始计时",
+      "firstReward": {
+        "copper": 1500000,
+        "items": [
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_16_12_done"
+        ]
+      },
+      "repeatReward": {
+        "copper": 500000,
+        "items": [
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "qty": 2
+          },
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "qty": 1
+          }
+        ]
+      },
+      "repeatKind": "L2",
+      "l2PerRun": 2,
+      "prerequisites": {
+        "requiredMapId": "xii_m16_jidao_severed_mountain",
+        "minAuthority": "P3",
+        "requiredMapUnlocked": true,
+        "requiredNodes": [
+          "node_v12_m16_jidao_severing_peak"
+        ],
+        "requiredFlags": []
+      },
+      "narrative": "断界裂隙深处每隔一段时间便会渗出一份高浓原初样本，是缓冲地带稳定的高阶 L2 来源。"
+    },
+    {
+      "nodeId": "node_v12_m16_jidao_law_stratum",
+      "key": "16-13",
+      "name": "祭道法则沉积层",
+      "mapId": "xii_m16_jidao_severed_mountain",
+      "durationSec": 45,
+      "cooldownSec": 240,
+      "cooldownStartRule": "从合法探索完成时开始计时",
+      "firstReward": {
+        "copper": 1500000,
+        "items": [
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "qty": 1
+          }
+        ],
+        "flags": [
+          "flag_v12_c03_16_13_done"
+        ]
+      },
+      "repeatReward": {
+        "copper": 450000,
+        "items": [
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "qty": 2
+          },
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "qty": 1
+          }
+        ]
+      },
+      "repeatKind": null,
+      "l2PerRun": 0,
+      "prerequisites": {
+        "requiredMapId": "xii_m16_jidao_severed_mountain",
+        "minAuthority": "P3",
+        "requiredMapUnlocked": true,
+        "requiredNodes": [
+          "node_v12_m16_time_severing_dao_altar"
+        ],
+        "requiredFlags": []
+      },
+      "narrative": "峰壁剥落处沉积着细密法则碎屑与残骨，适合收集以炼制高阶器物。"
+    }
+  ]
+}

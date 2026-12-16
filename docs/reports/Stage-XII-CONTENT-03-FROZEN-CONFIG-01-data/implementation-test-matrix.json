@@ -1,0 +1,186 @@
+{
+  "scopeSplit": {
+    "IMPL-0": {
+      "target": "公共引擎与净蚀/复生最小扩展（不改前11卷规则、不改三守关仙帝/三通道冻结内容）",
+      "items": [
+        "新增外围有限致死复生公共状态机（applyLethalRevival/lethal hook；5类对象参数；在线/离线同一语义；单次伤害最多消耗1次复生；复生不重置阶段/护盾/计数/唯一事件；最终死亡唯一结算；撤退重开重置；与十祖账本隔离）",
+        "新增/扩展现有Boss阶段引擎的最小能力：攻击叠层计数（九幽獓/天角蚁/九叶剑草/裂界矛印记）、周期形态互斥切换（鲲鹏）、周期蓄力与爆发窗口（雷帝/打神石）、有限生命回溯（蛄）、护盾击破一次性涅槃回复（天凤）、安澜再生盾与裂界矛印记",
+        "净蚀：将 purifyV12CorruptionSafely(40,免费无限) 替换/封装为 act_v12_c03_calm_breath（-15/600s CD；0侵蚀不消耗冷却；在线合法态；坏结局只读；冷却持久化；六槽位隔离），保留清源稳神丹-40/净世莲心露-65原接口与数量",
+        "收藏/称号：新增 c03Relics 与 c03CollectionAchievements 账本 + 14遗物/3成就/2零属性称号结算与TITLE_CATALOG注册、unlockedTitles权益同步、旧档仅补权益幂等",
+        "奖励账本与无重复结算：单次结算与 merge-puzzle 规则；旧7节点/旧任务/旧58项零改动",
+        "Schema 9 兼容：新增可选字段（calmBreathReadyAtMs / c03Relics / c03CollectionAchievements）不升版本，旧档导入归一化与坏结局只读"
+      ],
+      "mustNotDo": [
+        "不得改全局战斗公式/境界成长/装备强化/三守关仙帝/三通道冻结内容/58项奖励/150道痕上限/抗蚀0.85上限/离线60封顶/在线100坏结局"
+      ]
+    },
+    "IMPL-A": {
+      "range": "XII-10~XII-12",
+      "nodeCount": 38,
+      "nodesByMap": {
+        "XII-10": 11,
+        "XII-11": 13,
+        "XII-12": 14
+      },
+      "puzzles": [
+        "P01",
+        "P02",
+        "P03"
+      ],
+      "puzzleStages": 11,
+      "sideQuests": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06"
+      ],
+      "relics": 6,
+      "hiddenEvents": 7,
+      "repeatNodes": 6,
+      "mainQuests": [
+        "q_v12_ch4_01_grey_fog",
+        "q_v12_ch4_02_war_plain",
+        "q_v12_ch4_03_samsara_sea"
+      ],
+      "prepFlags": [
+        "flag_v12_c03_revival_prep_r1",
+        "flag_v12_c03_revival_prep_r2",
+        "flag_v12_c03_revival_prep_r3"
+      ],
+      "tests": [
+        "90节点清单中XII-10~12全部注册可达",
+        "7旧节点保留与旧档完成态",
+        "3主线追加目标/原奖励保留",
+        "P01~P03 32阶段题库中11阶段（错答反馈/阶段旗标/顺序/跨图拒绝/离线不推进）",
+        "隐藏7项确定性发现(无随机门槛)",
+        "重复节点独立冷却与离线单次结算",
+        "支线S01~S06唯一遗物",
+        "R1~R3准备旗标",
+        "复生：灰雾诡卒/复生诡异仙王/祭战诡异仙帝（含有效总生命倍率与奖励唯一性）"
+      ]
+    },
+    "IMPL-B": {
+      "range": "XII-13~XII-14",
+      "nodeCount": 26,
+      "nodesByMap": {
+        "XII-13": 14,
+        "XII-14": 12
+      },
+      "puzzles": [
+        "P04",
+        "P05"
+      ],
+      "puzzleStages": 7,
+      "sideQuests": [
+        "S07",
+        "S08",
+        "S09",
+        "S10"
+      ],
+      "relics": 4,
+      "hiddenEvents": 5,
+      "repeatNodes": 4,
+      "mainQuests": [
+        "q_v12_ch4_04_huang_projection",
+        "q_v12_ch5_01_infection_plain"
+      ],
+      "prepFlags": [
+        "flag_v12_c03_revival_prep_r4",
+        "flag_v12_c03_prep_fiend_01_nine_nether",
+        "flag_v12_c03_prep_fiend_02_god_stone"
+      ],
+      "tests": [
+        "XII-13新怪物始祖残力道影（候选ID/参数待GPT冻结后实施）复生1次35%/1.5s",
+        "P04 4阶段、P05 3阶段；P05前置/独立结算与14-02旧节点奖励原样保留",
+        "XII-14首个持续L2来源(14-10: 1/40s/180s)与一次性L2合计6份(含旧节点2)",
+        "十凶#01~#02机制实装",
+        "P05完成解锁14-03/14-10",
+        "L2总量守恒(不含XII-10~13)",
+        "旧节点14-02旧档不重锁"
+      ]
+    },
+    "IMPL-C": {
+      "range": "XII-15~XII-16",
+      "nodeCount": 26,
+      "nodesByMap": {
+        "XII-15": 13,
+        "XII-16": 13
+      },
+      "puzzles": [
+        "P06",
+        "P07",
+        "P08",
+        "P09"
+      ],
+      "puzzleStages": 14,
+      "sideQuests": [
+        "S11",
+        "S12",
+        "S13",
+        "S14"
+      ],
+      "relics": 4,
+      "hiddenEvents": 4,
+      "repeatNodes": 4,
+      "mainQuests": [
+        "q_v12_ch5_02_ten_fiends_domain",
+        "q_v12_ch5_03_anlan_severed_mt"
+      ],
+      "prepFlags": [
+        "flag_v12_c03_prep_fiend_03..10",
+        "flag_v12_c03_prep_m16_four_fiends",
+        "flag_v12_c03_prep_anlan"
+      ],
+      "tests": [
+        "十凶#03~#10全部独立机制（含天凤既有2阶段+新增涅槃恢复20%×0.75准备）",
+        "P06~P09 4阶段/3阶段/4阶段/4阶段（共14阶段）",
+        "安澜仙帝/祭道安澜生产参数保留 + 祭道安澜新增再生盾8%/8s/最多2次、裂界矛+6%×5",
+        "XII-15/16持续L2节点(15-12 1-2/45/240; 16-12 2/50/300)",
+        "XII-17入口条件复验（十凶10/10+安澜两阶段+q_ch5_03+P4）",
+        "道痕/研究百分比/永久属性新增=0",
+        "全14遗物/3成就/2称号与旧档补齐",
+        "CONTENT-02全部专项回归（仅受影响断言最小适配，不删除不弱化）"
+      ]
+    }
+  },
+  "counts": {
+    "nodeCountByMap": {
+      "XII-10": 11,
+      "XII-11": 13,
+      "XII-12": 14,
+      "XII-13": 14,
+      "XII-14": 12,
+      "XII-15": 13,
+      "XII-16": 13
+    },
+    "puzzlesByMapRange": {
+      "IMPL-A": [
+        "P01",
+        "P02",
+        "P03"
+      ],
+      "IMPL-B": [
+        "P04",
+        "P05"
+      ],
+      "IMPL-C": [
+        "P06",
+        "P07",
+        "P08",
+        "P09"
+      ]
+    }
+  },
+  "globalGates": [
+    "新增一次性铜钱=236,000,000（7类分桶）",
+    "新增一次性L2=14份（累计含旧节点16份），199份需求不变",
+    "新增权威道痕=0（保持72条150点）",
+    "新增研究百分比=0%",
+    "新增永久属性=0",
+    "CONTENT-02 58项/9遗物/4成就/三道溯源者不变",
+    "主线不强依赖支线/隐藏/重复/收藏/古地府",
+    "旧档不回锁/不重复奖励；真结局档可补探；坏结局只读；Mod隔离"
+  ]
+}

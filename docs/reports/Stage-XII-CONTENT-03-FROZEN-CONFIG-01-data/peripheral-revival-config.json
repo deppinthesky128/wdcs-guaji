@@ -1,0 +1,243 @@
+{
+  "rules": [
+    "致死复生优先于最终死亡结算；只有复生次数归零后的最终死亡才结算掉落、击杀记录、任务计数与唯一奖励。",
+    "一次高伤害事件最多触发一次复生（剩余复生次数>0时，本次致死伤害结算为一次复生，不连续消耗多次）。",
+    "重凝期间暂停双方有效攻击（Boss不攻击、玩家不造成伤害），但区域侵蚀正常累计；玩家仍处于战斗状态。",
+    "复生不重置已触发的阶段、护盾、阶段触发记录、机制计数（叠层/剑意/印记等）及唯一事件状态。",
+    "复生期间不产生任何击杀收益（掉落、铜钱、经验、道痕、任务击杀数均不结算）。",
+    "撤退/重开战斗时恢复完整本场机制（剩余复生次数重置为配置值，运行时计数清零）。",
+    "在线与离线使用同一复生状态机语义；离线仍受既有离线时长上限与60侵蚀封顶约束。",
+    "与十大始祖复活账本（ancestorsTracker/v12AncestorVictoryEvents）完全隔离，外围复生对象不得写入十祖账本。",
+    "不采用可自由重置阶段的 reviveResetPhases 方案。"
+  ],
+  "classes": [
+    {
+      "classId": "revival_class_01_fog_trooper",
+      "monsterId": "v12_mob_grey_fog_trooper",
+      "name": "灰雾诡卒",
+      "mapKey": "10",
+      "tier": "normal",
+      "maxRevivals": 1,
+      "healRatio": 0.25,
+      "recondenseSec": 0.4,
+      "effectiveHpMultiplier": 1.25,
+      "mapId": "xii_m10_grey_fog_border",
+      "mapCode": "XII-10",
+      "productionFacts": {
+        "name": "灰雾诡卒",
+        "tier": "normal",
+        "level": 318,
+        "hp": 4.8e+24,
+        "atk": 6.2e+23,
+        "def": 4e+23,
+        "attackSpeed": 1.08,
+        "respawnSec": null,
+        "effectiveRespawnSec": 0,
+        "minAuthority": "P2"
+      }
+    },
+    {
+      "classId": "revival_class_02_reviving_xianwang",
+      "monsterId": "v12_elite_reviving_xianwang",
+      "name": "复生诡异仙王",
+      "mapKey": "11",
+      "tier": "elite",
+      "maxRevivals": 2,
+      "healRatio": 0.4,
+      "recondenseSec": 1.5,
+      "effectiveHpMultiplier": 1.8,
+      "mapId": "xii_m11_eternal_sacrifice_war_plain",
+      "mapCode": "XII-11",
+      "productionFacts": {
+        "name": "复生诡异仙王",
+        "tier": "elite",
+        "level": 322,
+        "hp": 2.8e+25,
+        "atk": 1.8e+24,
+        "def": 1e+24,
+        "attackSpeed": 1.15,
+        "respawnSec": null,
+        "effectiveRespawnSec": 300,
+        "minAuthority": "P2"
+      }
+    },
+    {
+      "classId": "revival_class_03_war_emperor",
+      "monsterId": "v12_boss_periphery_war_emperor",
+      "name": "万古祭战诡异仙帝",
+      "mapKey": "12",
+      "tier": "boss",
+      "maxRevivals": 2,
+      "healRatio": 0.45,
+      "recondenseSec": 2,
+      "effectiveHpMultiplier": 1.9,
+      "mapId": "xii_m12_era_samsara_sea",
+      "mapCode": "XII-12",
+      "productionFacts": {
+        "name": "万古祭战诡异仙帝",
+        "tier": "boss",
+        "level": 330,
+        "hp": 1.4e+26,
+        "atk": 3.4e+24,
+        "def": 1.9e+24,
+        "attackSpeed": 1.25,
+        "respawnSec": 2400,
+        "effectiveRespawnSec": 3600,
+        "minAuthority": "P2"
+      }
+    },
+    {
+      "classId": "revival_class_04_ancestor_shadow",
+      "monsterId": "v12_boss_ancestor_remnant_shadow",
+      "monsterIdStatus": "candidate_pending_gpt",
+      "name": "始祖残力道影",
+      "mapKey": "13",
+      "tier": "boss",
+      "maxRevivals": 1,
+      "healRatio": 0.35,
+      "recondenseSec": 1.5,
+      "effectiveHpMultiplier": 1.35,
+      "candidateBaseStats": {
+        "level": 337,
+        "hp": 2.1e+26,
+        "atk": 7.4e+24,
+        "def": 4.4e+24,
+        "attackSpeed": 1.25,
+        "hitRate": 0.95,
+        "dodgeRate": 0.12,
+        "ignoreDefRate": 0.3,
+        "critDmgReduction": 0.3,
+        "respawnSec": 2400,
+        "minAuthority": "P2"
+      },
+      "notes": "新怪物，仅作为XII-13主线节点13-03“始祖残力道影”战斗与5类复生对象之一；正式ID/三围/掉落/刷新需GPT冻结。",
+      "mapId": "xii_m13_huang_solitary_battle_ruins",
+      "mapCode": "XII-13",
+      "productionFacts": {
+        "status": "NOT_YET_REGISTERED_CANDIDATE"
+      }
+    },
+    {
+      "classId": "revival_class_05_fiend_beast",
+      "monsterId": "v12_mob_corrupted_fiend_beast",
+      "name": "不祥侵染兽",
+      "mapKey": "14",
+      "tier": "normal",
+      "maxRevivals": 1,
+      "healRatio": 0.3,
+      "recondenseSec": 0.5,
+      "effectiveHpMultiplier": 1.3,
+      "mapId": "xii_m14_ominous_infection_plain",
+      "mapCode": "XII-14",
+      "productionFacts": {
+        "name": "侵染凶兽",
+        "tier": "normal",
+        "level": 328,
+        "hp": 2.8e+25,
+        "atk": 2.8e+24,
+        "def": 1.8e+24,
+        "attackSpeed": 1.15,
+        "respawnSec": null,
+        "effectiveRespawnSec": 0,
+        "minAuthority": "P3"
+      }
+    }
+  ],
+  "excludedMonsterIds": {
+    "tenFiends": "all 10 ten-fiends (v12_boss_fiend_*)",
+    "anlan": [
+      "v12_boss_anlan_xiandi",
+      "v12_boss_anlan_jidao",
+      "v12_boss_anlan_altar_protector"
+    ],
+    "reason": "十凶、安澜与XII-22护法安澜不纳入外围有限复生系统；天凤涅槃属于自身阶段机制（不与公共复生次数叠加）。"
+  },
+  "prepTiers": [
+    {
+      "tier": "R0",
+      "healMult": 1,
+      "revivesDelta": 0,
+      "flag": null,
+      "label": "未调查"
+    },
+    {
+      "tier": "R1",
+      "healMult": 0.85,
+      "revivesDelta": 0,
+      "flag": "flag_v12_c03_revival_prep_r1",
+      "label": "灰雾观测（节点10-04）"
+    },
+    {
+      "tier": "R2",
+      "healMult": 0.7,
+      "revivesDelta": 0,
+      "flag": "flag_v12_c03_revival_prep_r2",
+      "label": "大祭周期考证（节点11-04）"
+    },
+    {
+      "tier": "R3",
+      "healMult": 0.7,
+      "revivesDelta": -1,
+      "flag": "flag_v12_c03_revival_prep_r3",
+      "label": "纪元轮回推演（节点12-04）"
+    },
+    {
+      "tier": "R4",
+      "healMult": 0.5,
+      "revivesDelta": -1,
+      "flag": "flag_v12_c03_revival_prep_r4",
+      "label": "荒帝断源推演（节点13-05）"
+    }
+  ],
+  "prepRule": {
+    "selection": "取玩家已获得准备度中的最高档位（R0..R4 累计档位，不叠加多次扣减）",
+    "minRevivals": 0,
+    "healMultCap": {
+      "min": 0.5,
+      "max": 1
+    },
+    "allowedSources": "仅按已解锁的准备旗标生效，不提前使用后续地图准备旗标",
+    "applyTo": "所有5类外围复生对象（首版候选，见 pending-gpt-decisions）"
+  },
+  "candidateRuntime": {
+    "storage": "combat runtime field (e.g. state.combat.revivalState = { monsterId, revivesLeft, revivesUsed, recondenseRemainingSec })；每次开始战斗/撤退重开时按配置初始化",
+    "lethalHook": "applyLethalRevival(state, monster, runtime, damageEvent) -> { revived: boolean, nextHp, pausedSec }",
+    "singleHitRule": "一次伤害事件至多消耗1次复生；溢出伤害丢弃，不连锁触发下一次复生",
+    "rewardGate": "仅当 revivesLeft === 0 且生命归零时进入既有击杀结算（掉落/铜钱/经验/任务/成就/唯一奖励）",
+    "offline": "simulateOfflineMultiPhaseBossEncounter / 离线普通战斗结算共用同一 lethalHook 与单次伤害规则",
+    "persistedFields": "无（战斗结束时清空；不写入存档结构；六槽位天然隔离）"
+  },
+  "pendingFields": [
+    "revivesDelta 应用对象（是否对精英/Boss统一-1）",
+    "R 档位是否按地图/敌人分级生效",
+    "重凝期间玩家是否仍可被DOT/环境伤害影响",
+    "重凝期间Boss减益/状态计时是否暂停"
+  ],
+  "prepSourceFlags": {
+    "revival_r1": "flag_v12_c03_revival_prep_r1",
+    "revival_r2": "flag_v12_c03_revival_prep_r2",
+    "revival_r3": "flag_v12_c03_revival_prep_r3",
+    "revival_r4": "flag_v12_c03_revival_prep_r4"
+  },
+  "countIsolation": {
+    "appliesToProductionMonsterIds": [
+      "v12_mob_grey_fog_trooper",
+      "v12_elite_reviving_xianwang",
+      "v12_boss_periphery_war_emperor",
+      "v12_mob_corrupted_fiend_beast"
+    ],
+    "candidateOnlyMonsterIds": [
+      "v12_boss_ancestor_remnant_shadow"
+    ],
+    "mustNotApplyTo": [
+      "v12_boss_fiend_* (10)",
+      "v12_boss_anlan_xiandi",
+      "v12_boss_anlan_jidao",
+      "v12_boss_anlan_altar_protector",
+      "v12_boss_soul_river_emperor",
+      "v12_boss_tomb_coffin_emperor",
+      "v12_boss_four_poles_emperor"
+    ],
+    "tenAncestorsLedgerIsolation": "revival runtime never touches state.volume12.ancestorsTracker / v12AncestorVictoryEvents / suppressedCount / revivalObservedCount"
+  }
+}
