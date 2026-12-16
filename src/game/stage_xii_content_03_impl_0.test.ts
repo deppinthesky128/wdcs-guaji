@@ -394,23 +394,26 @@ describe('Stage XII-CONTENT-03-IMPL-0 · T01-T20 Verification Suite', () => {
     assert.equal(bossCheck.available, false);
     assert.ok((bossCheck.reason ?? '').includes('IMPL-B'));
 
-    // 2. C03 new nodes/quests/puzzles/calmBreath inactive in build
+    // 2. IMPL-A active in build while IMPL-B / IMPL-C (including delayed L2 continuous nodes & calmBreath) remain dormant
     assert.equal(isV12C03StageActivatedInBuild('IMPL-0'), true);
-    assert.equal(isV12C03StageActivatedInBuild('IMPL-A'), false);
+    assert.equal(isV12C03StageActivatedInBuild('IMPL-A'), true);
     assert.equal(isV12C03StageActivatedInBuild('IMPL-B'), false);
     assert.equal(isV12C03StageActivatedInBuild('IMPL-C'), false);
 
-    assert.equal(getV12C03AssetActivationStatus('node', 'node_v12_m10_nameless_warden_camp')?.activatedInCurrentBuild, false);
+    assert.equal(getV12C03AssetActivationStatus('node', 'node_v12_m10_nameless_warden_camp')?.activatedInCurrentBuild, true);
+    assert.equal(getV12C03AssetActivationStatus('node', 'node_v12_m14_l2_continuous_harvest')?.activatedInCurrentBuild, false);
     assert.equal(getV12C03AssetActivationStatus('node', 'node_v12_m10_grey_fog_observation')?.activatedInCurrentBuild, true);
 
-    const exploreRes = startTimedExploration(state, 'node_v12_m10_nameless_warden_camp', now);
-    assert.equal(exploreRes.ok, false);
+    // Delayed L2 continuous node cannot be started in IMPL-A (waits IMPL-C)
+    const delayedExploreRes = startTimedExploration(state, 'node_v12_m14_l2_continuous_harvest', now);
+    assert.equal(delayedExploreRes.ok, false);
 
+    // Non-authorized quest (missing requiredNodes prereq) cannot be accepted prematurely
     const questAccepted = acceptQuest(state, 'q_v12_side_m10_unreturned_warden');
     assert.equal(questAccepted, false);
 
-    // 3. E3 reward settlement guard refuses IMPL-0 triggering
-    const settleRes = tryTriggerV12C03RewardSettlement(state, 'node_v12_m14_isolation_sample_vault');
+    // 3. E3 reward settlement guard refuses IMPL-C delayed sources
+    const settleRes = tryTriggerV12C03RewardSettlement(state, 'node_v12_m14_l2_continuous_harvest');
     assert.equal(settleRes.ok, false);
 
     // 4. E5 calm breath stays disabled (ready to replace only in IMPL-C)

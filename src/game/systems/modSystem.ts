@@ -5,6 +5,10 @@ import { getRealmByIndex } from '../data/realms';
 import { CRAFTING_RECIPES, GATHERING_ACTIONS } from '../data/skills';
 import { QUESTS, TECHNIQUES } from '../data/techniques';
 import {
+  VOLUME12_C03_SIDE_QUESTS,
+  type Volume12C03SideQuestConfig,
+} from '../data/volume12Content03Data';
+import {
   CraftingRecipe,
   GameState,
   GatheringAction,
@@ -605,8 +609,52 @@ export function getVisibleNpcs(state: GameState, mapId?: string): NpcDefinition[
   );
 }
 
+function buildV12C03RuntimeSideQuestDef(sq: Volume12C03SideQuestConfig): QuestDefinition {
+  const chNum =
+    sq.mapCode === 'XII-10' ||
+    sq.mapCode === 'XII-11' ||
+    sq.mapCode === 'XII-12' ||
+    sq.mapCode === 'XII-13'
+      ? 4
+      : 5;
+  return {
+    id: sq.questId,
+    title: `${sq.key} · ${sq.title}`,
+    type: 'side',
+    chapter: chNum,
+    modId: 'perfect_zhetian',
+    giverNpcId: sq.giverNpcId,
+    requiredMapId: sq.requiredMapId,
+    requiredPlotFlags: [...sq.acceptConditions.requiredPlotFlags],
+    description: `${sq.description}（完成奖励含遗物【${sq.rewards.relicName}】收藏权益登记，待 IMPL-C 统一开放图鉴激活）`,
+    objectives: sq.objectives.map((o) => ({
+      type: o.type,
+      targetId: o.targetId,
+      targetName: o.targetName,
+      required: o.required,
+    })),
+    rewards: {
+      copper: sq.rewards.copper,
+      items: sq.rewards.items
+        .filter((it) => it.itemId !== 'mat_v12_primordial_l2_sample')
+        .map((it) => ({ itemId: it.itemId, count: it.qty })),
+      plotFlags: [...sq.rewards.flags],
+    },
+  };
+}
+
+export const VOLUME12_C03_RUNTIME_SIDE_QUESTS: readonly QuestDefinition[] = Object.freeze(
+  VOLUME12_C03_SIDE_QUESTS.map(buildV12C03RuntimeSideQuestDef)
+);
+
 export function getVisibleQuests(state: GameState): QuestDefinition[] {
-  return QUESTS.filter((q) => !q.modId || isModEnabled(state, q.modId));
+  const base = QUESTS.filter((q) => !q.modId || isModEnabled(state, q.modId));
+  if (!isModEnabled(state, 'perfect_zhetian')) return base;
+  const showC03Side =
+    Boolean(state.volume12?.enteredAt) ||
+    VOLUME12_C03_RUNTIME_SIDE_QUESTS.some((sq) => Boolean(state.quests?.[sq.id]));
+  if (!showC03Side) return base;
+  return [...base, ...VOLUME12_C03_RUNTIME_SIDE_QUESTS];
 }
 
 export function getVisibleGatheringActions(state: GameState): GatheringAction[] {

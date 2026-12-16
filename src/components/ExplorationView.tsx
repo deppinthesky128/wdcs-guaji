@@ -33,6 +33,7 @@ import {
   ensureExplorationState,
   formatCountdownMmSs,
   formatObservationDuration,
+  getEffectiveMapExplorationNodes,
   getMapExplorationStatus,
   getPuzzleProgress,
   getRepeatableNodeStatus,
@@ -40,8 +41,16 @@ import {
   isHiddenNodeRevealed,
   isNodePrereqMet,
   PlotFlagDestination,
+  resolveExplorationPuzzle,
   resolveNodeFirstPrereqDestination,
 } from '../game/systems/explorationSystem';
+import {
+  VOLUME12_C03_DELAYED_L2_CONTINUOUS_NODE_IDS,
+  VOLUME12_C03_NODE_MAP,
+  VOLUME12_C03_PUZZLE_MAP,
+  getV12C03ChapterMetaByMapId,
+} from '../game/systems/volume12Content03System';
+import { VOLUME12_C03_SIDE_QUESTS } from '../game/data/volume12Content03Data';
 import { getItemCount } from '../game/systems/inventorySystem';
 import { getDisplayItem, getDisplayMap, getDisplayMonster } from '../game/systems/modSystem';
 import {
@@ -417,7 +426,15 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
     mapSummaries.find((s) => s.mapId === effectiveSelectedMapId) ?? mapSummaries[0];
   const activeMap = getDisplayMap(state, effectiveSelectedMapId);
   const activeNodes = useMemo(
-    () => getMapExplorationNodes(effectiveSelectedMapId),
+    () => getEffectiveMapExplorationNodes(effectiveSelectedMapId),
+    [effectiveSelectedMapId]
+  );
+  const c03ChapterMeta = useMemo(
+    () => getV12C03ChapterMetaByMapId(effectiveSelectedMapId),
+    [effectiveSelectedMapId]
+  );
+  const c03MapSideQuests = useMemo(
+    () => VOLUME12_C03_SIDE_QUESTS.filter((sq) => sq.mapId === effectiveSelectedMapId),
     [effectiveSelectedMapId]
   );
   const isMapUnlocked = state.unlockedMaps.includes(effectiveSelectedMapId);
@@ -433,7 +450,7 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
     : sideChannel === 'emperor_tomb' ? 'ach_v12_tomb_guardian' : 'ach_v12_soul_river_seeker';
   const soulRelics = Object.values(state.volume12?.xiiRelics ?? {}).filter(r => r.channel === sideChannel);
   const activePuzzle: PuzzleDefinition | undefined = activePuzzleId
-    ? EXPLORATION_PUZZLES[activePuzzleId]
+    ? resolveExplorationPuzzle(activePuzzleId)
     : undefined;
   const activePuzzleProg = activePuzzle
     ? getPuzzleProgress(state, activePuzzle.id)
@@ -1651,6 +1668,16 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                     <div className="text-xs font-semibold text-[#F5EFE3]">
                       {activeStage.prompt}
                     </div>
+                    {activeStage.evidenceNote && (
+                      <div className="text-[11px] text-[#BDB5A5] bg-[#12161E] px-3 py-2 border border-[#E8E2D5]/10 rounded-xs">
+                        {activeStage.evidenceNote}
+                      </div>
+                    )}
+                    {VOLUME12_C03_PUZZLE_MAP[activePuzzle.id]?.optionalPrepMitigation && (
+                      <div className="text-[11px] text-[#E2C896] bg-[#1A1E28] px-3 py-1.5 border border-[#C9A96E]/25 rounded-xs">
+                        可选战前准备：{VOLUME12_C03_PUZZLE_MAP[activePuzzle.id].optionalPrepMitigation!.label}（实际战斗削弱效果由 IMPL-B 启用，解谜记录独立保存）
+                      </div>
+                    )}
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       {activeStage.options.map((opt) => {
@@ -1779,6 +1806,120 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                 : <span>先完成本图主线观测，再调查支线起点。</span>}
             </section>
           )}
+          {c03ChapterMeta && isMapUnlocked && (
+            <section
+              data-testid={`c03-chapter-banner-${c03ChapterMeta.mapId}`}
+              className="border border-[#C9A96E]/35 bg-[#151921] p-4 rounded-xs space-y-3 text-xs text-[#BDB5A5]"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span className="text-[11px] text-[#C9A96E] tracking-wider">外围篇章</span>
+                  <h3 className="font-serif-title text-base font-bold text-[#F5EFE3]">
+                    {c03ChapterMeta.chapterTitle}
+                  </h3>
+                </div>
+                <span className="font-num text-[11px] text-[#8E8677]">
+                  章节节点：{activeSummary.mainDone + activeSummary.sideDone + activeSummary.hiddenDone}/{activeSummary.mainTotal + activeSummary.sideTotal + activeSummary.hiddenTotal + activeSummary.repeatableTotal}（主线 {activeSummary.mainDone}/{activeSummary.mainTotal} · 支线 {activeSummary.sideDone}/{activeSummary.sideTotal} · 隐藏 {activeSummary.hiddenDone}/{activeSummary.hiddenTotal} · 重复 {activeSummary.repeatableTotal}）
+                </span>
+              </div>
+
+              {c03ChapterMeta.mapId === 'xii_m14_ominous_infection_plain' && (() => {
+                const p05Id = 'puz_v12_m14_primordial_isolation_array';
+                const p05 = VOLUME12_C03_PUZZLE_MAP[p05Id];
+                const p05Solved = Boolean(exp.puzzles[p05Id]?.solved);
+                const p05Ready = p05?.requiredNodes.every((nid) => exp.completedNodes.includes(nid)) ?? false;
+                return (
+                  <div className="p-3 bg-[#12161E] border border-[#C9A96E]/30 rounded-xs flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <div className="font-semibold text-[#E2C896]">
+                        {p05.key} · {p05.name}（独立结算机关 · 不影响旧节点 14-02）
+                      </div>
+                      <div className="text-[11px] text-[#9A9386]">
+                        {p05Solved
+                          ? '已破解并独立结算 2,000,000 铜钱与原初材料。'
+                          : p05Ready
+                            ? '前置已满足，可独立开启 4 阶段法阵推演。'
+                            : '需先完成前置探索【侵染外边界碑】后开启。'}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      data-testid="open-puzzle-p05"
+                      disabled={!p05Ready && !p05Solved}
+                      onClick={() => {
+                        setActivePuzzleId(p05Id);
+                        setSelectedOptionIds([]);
+                        setFeedback(null);
+                      }}
+                      className="px-3 py-1.5 text-xs font-semibold bg-[#C9A96E] hover:bg-[#D8BC87] disabled:bg-[#242934] disabled:text-[#6E685D] text-[#111317] rounded-xs cursor-pointer"
+                    >
+                      {p05Solved ? '查看 P05 法阵' : '开启 P05 法阵'}
+                    </button>
+                  </div>
+                );
+              })()}
+
+              {c03MapSideQuests.length > 0 && (
+                <div className="space-y-1.5">
+                  <div className="text-[11px] text-[#C9A96E] font-semibold">本图独立支线（与主线解耦）</div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                    {c03MapSideQuests.map((sq) => {
+                      const qStatus = state.quests[sq.questId]?.status;
+                      const canAcc = !qStatus && canAcceptQuest(state, sq.questId);
+                      return (
+                        <div
+                          key={sq.questId}
+                          data-testid={`c03-side-quest-${sq.questId}`}
+                          className="p-2.5 bg-[#12161E] border border-[#E8E2D5]/10 rounded-xs flex items-center justify-between gap-2"
+                        >
+                          <div>
+                            <div className="font-semibold text-[#F5EFE3]">
+                              {sq.key} · {sq.title}
+                            </div>
+                            <div className="text-[11px] text-[#8E8677]">
+                              {qStatus === 'claimed'
+                                ? `已领取 · 遗物【${sq.rewards.relicName}】待 IMPL-C 激活`
+                                : qStatus === 'completed'
+                                  ? '目标已完成，可领奖'
+                                  : qStatus === 'active'
+                                    ? '支线进行中'
+                                    : canAcc
+                                      ? '可接取独立支线'
+                                      : '需完成本图前置支线探索后接取'}
+                            </div>
+                          </div>
+                          {qStatus === 'completed' && onClaimQuest && (
+                            <button
+                              type="button"
+                              onClick={() => onClaimQuest(sq.questId)}
+                              className="px-2.5 py-1 text-[11px] font-semibold bg-[#4C9A7A] text-[#0D1114] rounded-xs cursor-pointer shrink-0"
+                            >
+                              领奖
+                            </button>
+                          )}
+                          {canAcc && onAcceptQuest && (
+                            <button
+                              type="button"
+                              onClick={() => onAcceptQuest(sq.questId)}
+                              className="px-2.5 py-1 text-[11px] font-semibold bg-[#C9A96E] text-[#111317] rounded-xs cursor-pointer shrink-0"
+                            >
+                              接取
+                            </button>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {(state.volume12?.c03PrepFlags?.length ?? 0) > 0 && (
+                <div className="text-[11px] text-[#7EC8A7]">
+                  已取得外围战前准备旗标：{state.volume12!.c03PrepFlags!.length} 项（削弱机制由 IMPL-B 启用）
+                </div>
+              )}
+            </section>
+          )}
           {/* Exploration Nodes Grouped by A / B / C / D */}
           <div className="space-y-5">
             {CATEGORY_META.map((cat) => {
@@ -1864,11 +2005,18 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                             ? resolveNodeFirstPrereqDestination(state, node)
                             : null;
                         const linkedPuzzle = node.puzzleId
-                          ? EXPLORATION_PUZZLES[node.puzzleId]
+                          ? resolveExplorationPuzzle(node.puzzleId)
                           : undefined;
                         const puzzleSolved = node.puzzleId
                           ? Boolean(exp.puzzles[node.puzzleId]?.solved)
                           : false;
+                        const c03NodeSpec = VOLUME12_C03_NODE_MAP[node.id];
+                        const isDelayedL2Node = VOLUME12_C03_DELAYED_L2_CONTINUOUS_NODE_IDS.has(node.id);
+                        const prepLabel =
+                          c03NodeSpec?.mechanismPrep?.flag &&
+                          (state.lore?.plotFlags ?? []).includes(c03NodeSpec.mechanismPrep.flag)
+                            ? c03NodeSpec.mechanismPrep.flag
+                            : null;
 
                         const activeTimer = exp.activeTimers?.[node.id];
                         const timerRem = activeTimer
@@ -1925,6 +2073,21 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                                     {node.actionType && (
                                       <span className="inline-block text-[10px] px-1.5 py-0.5 rounded-xs bg-[#222834] text-[#BDB5A5] border border-[#E8E2D5]/10">
                                         {ACTION_TYPE_LABELS[node.actionType]}
+                                      </span>
+                                    )}
+                                    {typeof node.observationDurationSec === 'number' && (
+                                      <span className="inline-block text-[10px] font-num px-1.5 py-0.5 rounded-xs bg-[#1E232E] text-[#A8A090] border border-[#E8E2D5]/10">
+                                        耗时 {formatObservationDuration(node.observationDurationSec)}
+                                      </span>
+                                    )}
+                                    {isDelayedL2Node && (
+                                      <span className="inline-block text-[10px] px-1.5 py-0.5 rounded-xs bg-[#2A2018] text-[#E2C896] border border-[#C9A96E]/35">
+                                        L2持续产出 · 待 IMPL-C 开放
+                                      </span>
+                                    )}
+                                    {prepLabel && (
+                                      <span className="inline-block text-[10px] px-1.5 py-0.5 rounded-xs bg-[#1C2722] text-[#7EC8A7] border border-[#4C9A7A]/35">
+                                        战前准备已取得
                                       </span>
                                     )}
                                     {node.isOriginalExtension && (
@@ -2229,7 +2392,29 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                               {activeTimer && state.activity.type === 'exploration' && state.activity.nodeId === node.id && (
                                 <button type="button" className="text-xs text-[#E2C896] underline" onClick={onCancelSurvey}>取消调查</button>
                               )}
-                              {(!done || node.repeatRewards) && node.actionType === 'timed_observation' && (() => {
+                              {!done && node.puzzleId && linkedPuzzle && !puzzleSolved && (
+                                <button
+                                  type="button"
+                                  data-testid={`open-puzzle-${node.puzzleId}`}
+                                  disabled={!isMapUnlocked}
+                                  onClick={() => {
+                                    setActivePuzzleId(node.puzzleId!);
+                                    setSelectedOptionIds([]);
+                                    setFeedback(null);
+                                  }}
+                                  className="px-3.5 py-1.5 text-xs font-semibold bg-[#C9A96E] hover:bg-[#D8BC87] disabled:bg-[#242934] disabled:text-[#6E685D] text-[#111317] rounded-xs cursor-pointer"
+                                >
+                                  打开机关工作台（{linkedPuzzle.title}）
+                                </button>
+                              )}
+                              {isDelayedL2Node ? (
+                                <span
+                                  data-testid={`delayed-l2-lock-${node.id}`}
+                                  className="text-[11px] text-[#9A9386]"
+                                >
+                                  L2 持续产出节点（待 IMPL-C 激活，当前不可启动）
+                                </span>
+                              ) : (!done || node.repeatRewards) && node.actionType === 'timed_observation' && (() => {
                                 const durText = formatObservationDuration(
                                   node.observationDurationSec ?? 600
                                 );

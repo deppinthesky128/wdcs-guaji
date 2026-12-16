@@ -1,11 +1,11 @@
 import type { GameState } from '../types';
-import { EXPLORATION_NODE_MAP } from '../data/explorationData';
 import { NPCS } from '../data/maps';
 import { stopActivityIfLeavingCombatMap } from './combatSystem';
 import {
   interactNpcForExploration,
   investigateExplorationNode,
   isNodePrereqMet,
+  resolveExplorationNode,
   startTimedExploration,
   type InvestigateNodeResult,
 } from './explorationSystem';
@@ -121,7 +121,7 @@ export function executeInvestigateNodeTransaction(
   let blockedReason: string | undefined;
   runAction(
     (next) => {
-      const node = EXPLORATION_NODE_MAP[nodeId];
+      const node = resolveExplorationNode(nodeId);
       if (
         node &&
         !node.targetNpcId &&
@@ -236,7 +236,7 @@ export function executeStartTimedExplorationTransaction(
   let blockedReason: string | undefined;
   runAction(
     (next) => {
-      const node = EXPLORATION_NODE_MAP[nodeId];
+      const node = resolveExplorationNode(nodeId);
       if (
         node &&
         node.requireOnMap &&

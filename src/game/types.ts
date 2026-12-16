@@ -1268,6 +1268,8 @@ export interface PuzzleStageConfig {
   id?: string;
   stageFlag?: string;
   wrongFeedback?: string;
+  successFeedback?: string;
+  evidenceNote?: string;
   title?: string;
   prompt: string;
   mode: 'select' | 'sequence' | 'elements' | 'combine';
@@ -4091,6 +4093,7 @@ export interface Volume12C03SideQuestEntry {
   acceptedAt?: number;
   completedAt?: number;
   claimedAt?: number;
+  pendingRelicId?: string | null;
 }
 
 export interface Volume12C03PuzzleProgressEntry {
@@ -4117,6 +4120,11 @@ export interface Volume12C03SettledSourceRecord {
   settledAt: number;
   copper: number;
   category: string;
+  normalSettled?: boolean;
+  l2Settled?: boolean;
+  pendingL2Qty?: number;
+  relicSettled?: boolean;
+  pendingRelicId?: string | null;
 }
 
 export interface V12GatherLedgerState {

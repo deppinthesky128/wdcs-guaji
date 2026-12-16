@@ -21,6 +21,10 @@ import {
   getPlayerPetMaxLevel,
   getQuestAcceptLockHint,
 } from '../game/systems/questSystem';
+import {
+  VOLUME12_C03_SIDE_QUEST_MAP,
+  getV12C03MainQuestProgressSnapshot,
+} from '../game/systems/volume12Content03System';
 import { getTechniqueUpgradeCost } from '../game/systems/realmSystem';
 import {
   exportEncryptedSave,
@@ -197,6 +201,8 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
             const entry = state.quests[q.id];
             const canAccept = canAcceptQuest(state, q.id);
             const lockHint = !entry && !canAccept ? getQuestAcceptLockHint(state, q) : '';
+            const c03MainSnap = getV12C03MainQuestProgressSnapshot(state, q.id);
+            const c03SideSpec = VOLUME12_C03_SIDE_QUEST_MAP[q.id];
             const typeLabel =
               q.type === 'main'
                 ? '主线'
@@ -212,8 +218,13 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
                 className="p-4 bg-[#151921] border border-[#E8E2D5]/8 rounded-xs flex flex-col md:flex-row md:items-center justify-between gap-4"
               >
                 <div className="space-y-1.5">
-                  <div className="flex items-baseline gap-2">
+                  <div className="flex items-baseline gap-2 flex-wrap">
                     <span className="text-xs text-[#C9A96E] font-medium">[{typeLabel}]</span>
+                    {c03MainSnap && (
+                      <span className="text-[11px] px-1.5 py-0.5 bg-[#C9A96E]/15 text-[#E2C896] rounded-xs">
+                        {c03MainSnap.chapterTitle}
+                      </span>
+                    )}
                     <h2 className="font-serif-title text-base font-bold text-[#F5EFE3]">
                       {q.title}
                     </h2>
@@ -236,6 +247,35 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
                       );
                     })}
                   </div>
+                  {c03MainSnap && c03MainSnap.appendedTotalCount > 0 && (
+                    <div
+                      data-testid={`c03-main-tracker-${q.id}`}
+                      className="mt-1.5 p-2 bg-[#11151C] border border-[#C9A96E]/25 rounded-xs text-[11px] space-y-1"
+                    >
+                      <div className="text-[#C9A96E] font-medium">
+                        {c03MainSnap.chapterTitle}深化目标（外围追加 {c03MainSnap.appendedCompletedCount}/{c03MainSnap.appendedTotalCount} · 合计 {c03MainSnap.totalCompletedCount}/{c03MainSnap.totalObjectiveCount}）
+                      </div>
+                      <div className="flex flex-wrap gap-x-3 gap-y-1 font-num">
+                        {c03MainSnap.objectives
+                          .filter((o) => o.kind === 'appended')
+                          .map((o) => (
+                            <span
+                              key={o.targetId}
+                              className={
+                                o.blockedStage
+                                  ? 'text-[#E2C896]'
+                                  : o.done
+                                    ? 'text-[#67B996]'
+                                    : 'text-[#A8A090]'
+                              }
+                            >
+                              {o.targetName}：{o.current}/{o.required}
+                              {o.blockedStage ? `（待 ${o.blockedStage} 激活 · 不阻塞主线）` : ''}
+                            </span>
+                          ))}
+                      </div>
+                    </div>
+                  )}
                   <div className="text-[11px] text-[#8E8677]">
                     奖励：
                     {[
@@ -246,6 +286,7 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
                       ...(q.rewards.items ?? []).map(
                         (it) => `${getDisplayItem(state, it.itemId)?.name ?? it.itemId}×${it.count}`
                       ),
+                      c03SideSpec ? `遗物权益：${c03SideSpec.rewards.relicName}（待 IMPL-C 图鉴激活）` : null,
                     ]
                       .filter(Boolean)
                       .join(' · ')}

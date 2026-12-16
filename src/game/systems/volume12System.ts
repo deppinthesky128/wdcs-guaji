@@ -4030,18 +4030,26 @@ function sanitizeVolume12C03StateFields(
   const c03SideQuests: Record<string, Volume12C03SideQuestEntry> = {};
   if (src.c03SideQuests && typeof src.c03SideQuests === 'object' && !Array.isArray(src.c03SideQuests)) {
     for (const [qId, entry] of Object.entries(src.c03SideQuests)) {
-      if (!Object.prototype.hasOwnProperty.call(VOLUME12_C03_SIDE_QUEST_MAP, qId)) continue;
+      const sqSpec = VOLUME12_C03_SIDE_QUEST_MAP[qId];
+      if (!sqSpec) continue;
       if (!entry || typeof entry !== 'object') continue;
       const status =
         entry.status === 'active' || entry.status === 'completed' || entry.status === 'claimed'
           ? entry.status
           : null;
       if (!status) continue;
+      const pendingRelicId =
+        typeof entry.pendingRelicId === 'string' &&
+        entry.pendingRelicId === sqSpec.rewards.relicId &&
+        Object.prototype.hasOwnProperty.call(VOLUME12_C03_RELIC_MAP, entry.pendingRelicId)
+          ? entry.pendingRelicId
+          : undefined;
       c03SideQuests[qId] = {
         status,
         ...(isValidNowTimestamp(entry.acceptedAt) ? { acceptedAt: Math.floor(entry.acceptedAt) } : {}),
         ...(isValidNowTimestamp(entry.completedAt) ? { completedAt: Math.floor(entry.completedAt) } : {}),
         ...(isValidNowTimestamp(entry.claimedAt) ? { claimedAt: Math.floor(entry.claimedAt) } : {}),
+        ...(pendingRelicId ? { pendingRelicId } : {}),
       };
     }
   }
@@ -4155,6 +4163,17 @@ function sanitizeVolume12C03StateFields(
       const spec = VOLUME12_C03_REWARD_LEDGER_MAP[sId];
       if (!spec || !rec || typeof rec !== 'object') continue;
       if (!isValidNowTimestamp(rec.settledAt)) continue;
+      const pendingL2Qty =
+        typeof rec.pendingL2Qty === 'number' && Number.isFinite(rec.pendingL2Qty) && rec.pendingL2Qty >= 0
+          ? Math.min(spec.l2Qty, Math.floor(rec.pendingL2Qty))
+          : undefined;
+      const pendingRelicId =
+        typeof rec.pendingRelicId === 'string' &&
+        spec.relicId &&
+        rec.pendingRelicId === spec.relicId &&
+        Object.prototype.hasOwnProperty.call(VOLUME12_C03_RELIC_MAP, rec.pendingRelicId)
+          ? rec.pendingRelicId
+          : undefined;
       c03SettledSources[sId] = {
         settlementSourceId: spec.settlementSourceId,
         settledAt: Math.floor(rec.settledAt),
@@ -4163,6 +4182,11 @@ function sanitizeVolume12C03StateFields(
             ? Math.floor(rec.copper)
             : spec.copper,
         category: spec.category,
+        ...(typeof rec.normalSettled === 'boolean' ? { normalSettled: rec.normalSettled } : {}),
+        ...(typeof rec.l2Settled === 'boolean' ? { l2Settled: rec.l2Settled } : {}),
+        ...(pendingL2Qty !== undefined ? { pendingL2Qty } : {}),
+        ...(typeof rec.relicSettled === 'boolean' ? { relicSettled: rec.relicSettled } : {}),
+        ...(pendingRelicId !== undefined ? { pendingRelicId } : {}),
       };
     }
   }
@@ -5494,14 +5518,26 @@ export function getRequiredV12AuthorityForOperation(
         return VOLUME12_NODE_MIN_AUTHORITY[targetId];
       }
       const node = VOLUME12_NODES.find((n) => n.id === targetId);
-      if (!node) return targetId.startsWith('node_v12_') ? 'P10' : 'P0';
-      return VOLUME12_MAP_MIN_AUTHORITY[node.mapId] ?? 'P10';
+      if (node) {
+        return VOLUME12_MAP_MIN_AUTHORITY[node.mapId] ?? 'P10';
+      }
+      const c03Node = VOLUME12_C03_NODE_MAP[targetId];
+      if (c03Node) {
+        return c03Node.prerequisites.minAuthority;
+      }
+      return targetId.startsWith('node_v12_') ? 'P10' : 'P0';
     }
     case 'puzzle': {
       if (!targetId) return 'P10';
       const puz = VOLUME12_PUZZLES[targetId];
-      if (!puz) return targetId.startsWith('puz_v12_') ? 'P10' : 'P0';
-      return VOLUME12_MAP_MIN_AUTHORITY[puz.mapId] ?? 'P10';
+      if (puz) {
+        return VOLUME12_MAP_MIN_AUTHORITY[puz.mapId] ?? 'P10';
+      }
+      const c03Puz = VOLUME12_C03_PUZZLE_MAP[targetId];
+      if (c03Puz) {
+        return c03Puz.minAuthority;
+      }
+      return targetId.startsWith('puz_v12_') ? 'P10' : 'P0';
     }
     case 'quest': {
       if (!targetId) return 'P10';
@@ -5509,11 +5545,17 @@ export function getRequiredV12AuthorityForOperation(
         return VOLUME12_QUEST_MIN_AUTHORITY[targetId];
       }
       const q = VOLUME12_QUESTS.find((item) => item.id === targetId);
-      if (!q) return targetId.startsWith('q_v12_') ? 'P10' : 'P0';
-      if (q.requiredMapId && VOLUME12_MAP_MIN_AUTHORITY[q.requiredMapId]) {
-        return VOLUME12_MAP_MIN_AUTHORITY[q.requiredMapId];
+      if (q) {
+        if (q.requiredMapId && VOLUME12_MAP_MIN_AUTHORITY[q.requiredMapId]) {
+          return VOLUME12_MAP_MIN_AUTHORITY[q.requiredMapId];
+        }
+        return 'P0';
       }
-      return 'P0';
+      const c03Side = VOLUME12_C03_SIDE_QUEST_MAP[targetId];
+      if (c03Side) {
+        return c03Side.acceptConditions.minAuthority;
+      }
+      return targetId.startsWith('q_v12_') ? 'P10' : 'P0';
     }
     case 'boss_combat': {
       if (!targetId) return 'P10';
