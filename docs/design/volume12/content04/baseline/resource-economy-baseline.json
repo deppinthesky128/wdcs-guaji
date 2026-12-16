@@ -1,0 +1,968 @@
+{
+  "auditStage": "Stage XII-CONTENT-04-AUDIT-01",
+  "baseCommit": "cd2b7ba162d281efdc45995042bf84290e9ce6b7",
+  "r29CeilingConstants": {
+    "M_REALM_MAX": 300,
+    "M_GEAR_MAX": 12.5,
+    "M_SYS_MAX": 1.62,
+    "M_PANEL_MAX": 6075
+  },
+  "r29CanonicalStages13": [
+    {
+      "id": "r29_xiandi_internal",
+      "order": 0,
+      "baseRealmIndex": 29,
+      "phaseCategory": "xiandi_internal",
+      "tier": 0,
+      "halfJidaoLayer": 0,
+      "jidaoSubStage": "none",
+      "label": "仙帝境",
+      "nextStageId": "r29_half_jidao_1",
+      "realmMultiplier": 1,
+      "passiveCorruptionResist": 0.1,
+      "breakthroughReq": null
+    },
+    {
+      "id": "r29_half_jidao_1",
+      "order": 1,
+      "baseRealmIndex": 29,
+      "phaseCategory": "half_step_jidao",
+      "tier": 1,
+      "halfJidaoLayer": 1,
+      "jidaoSubStage": "none",
+      "label": "半步祭道一重",
+      "nextStageId": "r29_half_jidao_2",
+      "realmMultiplier": 2.4,
+      "passiveCorruptionResist": 0.15,
+      "breakthroughReq": {
+        "targetKey": "r29_half_jidao_1",
+        "targetLabel": "半步祭道一重",
+        "cultivationXp": 50000000000000000,
+        "requiredItems": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "count": 5
+          }
+        ],
+        "minDaoTraceInsight": 20,
+        "minChannelsCompleted": 3,
+        "requiredUnlockedMapId": "xii_m10_grey_fog_border",
+        "requireXiandiPeak": true
+      }
+    },
+    {
+      "id": "r29_half_jidao_2",
+      "order": 2,
+      "baseRealmIndex": 29,
+      "phaseCategory": "half_step_jidao",
+      "tier": 2,
+      "halfJidaoLayer": 2,
+      "jidaoSubStage": "none",
+      "label": "半步祭道二重",
+      "nextStageId": "r29_half_jidao_3",
+      "realmMultiplier": 4,
+      "passiveCorruptionResist": 0.2,
+      "breakthroughReq": {
+        "targetKey": "r29_half_jidao_2",
+        "targetLabel": "半步祭道二重",
+        "cultivationXp": 100000000000000000,
+        "requiredItems": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "count": 10
+          }
+        ],
+        "minDaoTraceInsight": 30,
+        "minTenFiendsDefeated": 2
+      }
+    },
+    {
+      "id": "r29_half_jidao_3",
+      "order": 3,
+      "baseRealmIndex": 29,
+      "phaseCategory": "half_step_jidao",
+      "tier": 3,
+      "halfJidaoLayer": 3,
+      "jidaoSubStage": "none",
+      "label": "半步祭道三重",
+      "nextStageId": "r29_half_jidao_4",
+      "realmMultiplier": 6.8,
+      "passiveCorruptionResist": 0.25,
+      "breakthroughReq": {
+        "targetKey": "r29_half_jidao_3",
+        "targetLabel": "半步祭道三重",
+        "cultivationXp": 250000000000000000,
+        "requiredItems": [
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "count": 15
+          }
+        ],
+        "minDaoTraceInsight": 42,
+        "minTenFiendsDefeated": 4,
+        "requiredUnlockedMapId": "xii_m14_ominous_infection_plain"
+      }
+    },
+    {
+      "id": "r29_half_jidao_4",
+      "order": 4,
+      "baseRealmIndex": 29,
+      "phaseCategory": "half_step_jidao",
+      "tier": 4,
+      "halfJidaoLayer": 4,
+      "jidaoSubStage": "none",
+      "label": "半步祭道四重",
+      "nextStageId": "r29_half_jidao_5",
+      "realmMultiplier": 11.5,
+      "passiveCorruptionResist": 0.3,
+      "breakthroughReq": {
+        "targetKey": "r29_half_jidao_4",
+        "targetLabel": "半步祭道四重",
+        "cultivationXp": 500000000000000000,
+        "requiredItems": [
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "count": 2
+          }
+        ],
+        "minDaoTraceInsight": 55,
+        "minTenFiendsDefeated": 6,
+        "requireAnlanXiandiDefeated": true
+      }
+    },
+    {
+      "id": "r29_half_jidao_5",
+      "order": 5,
+      "baseRealmIndex": 29,
+      "phaseCategory": "half_step_jidao",
+      "tier": 5,
+      "halfJidaoLayer": 5,
+      "jidaoSubStage": "none",
+      "label": "半步祭道五重",
+      "nextStageId": "r29_half_jidao_6",
+      "realmMultiplier": 19,
+      "passiveCorruptionResist": 0.35,
+      "breakthroughReq": {
+        "targetKey": "r29_half_jidao_5",
+        "targetLabel": "半步祭道五重",
+        "cultivationXp": 1000000000000000000,
+        "requiredItems": [
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "count": 4
+          }
+        ],
+        "minDaoTraceInsight": 68,
+        "minTenFiendsDefeated": 8
+      }
+    },
+    {
+      "id": "r29_half_jidao_6",
+      "order": 6,
+      "baseRealmIndex": 29,
+      "phaseCategory": "half_step_jidao",
+      "tier": 6,
+      "halfJidaoLayer": 6,
+      "jidaoSubStage": "none",
+      "label": "半步祭道六重",
+      "nextStageId": "r29_half_jidao_7",
+      "realmMultiplier": 31,
+      "passiveCorruptionResist": 0.4,
+      "breakthroughReq": {
+        "targetKey": "r29_half_jidao_6",
+        "targetLabel": "半步祭道六重",
+        "cultivationXp": 2500000000000000000,
+        "requiredItems": [
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "count": 6
+          }
+        ],
+        "minDaoTraceInsight": 80,
+        "minTenFiendsDefeated": 10,
+        "requireAnlanJidaoDefeated": true,
+        "requiredUnlockedMapId": "xii_m18_myriad_emperor_bastion"
+      }
+    },
+    {
+      "id": "r29_half_jidao_7",
+      "order": 7,
+      "baseRealmIndex": 29,
+      "phaseCategory": "half_step_jidao",
+      "tier": 7,
+      "halfJidaoLayer": 7,
+      "jidaoSubStage": "none",
+      "label": "半步祭道七重",
+      "nextStageId": "r29_half_jidao_8",
+      "realmMultiplier": 50,
+      "passiveCorruptionResist": 0.45,
+      "breakthroughReq": {
+        "targetKey": "r29_half_jidao_7",
+        "targetLabel": "半步祭道七重",
+        "cultivationXp": 5000000000000000000,
+        "requiredItems": [
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "count": 10
+          }
+        ],
+        "minDaoTraceInsight": 92,
+        "minSageMarks": 2,
+        "requiredUnlockedMapId": "xii_m20_ancestor_slumber_court"
+      }
+    },
+    {
+      "id": "r29_half_jidao_8",
+      "order": 8,
+      "baseRealmIndex": 29,
+      "phaseCategory": "half_step_jidao",
+      "tier": 8,
+      "halfJidaoLayer": 8,
+      "jidaoSubStage": "none",
+      "label": "半步祭道八重",
+      "nextStageId": "r29_half_jidao_9",
+      "realmMultiplier": 80,
+      "passiveCorruptionResist": 0.5,
+      "breakthroughReq": {
+        "targetKey": "r29_half_jidao_8",
+        "targetLabel": "半步祭道八重",
+        "cultivationXp": 10000000000000000000,
+        "requiredItems": [
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "count": 15
+          }
+        ],
+        "minDaoTraceInsight": 105,
+        "minSageMarks": 4,
+        "requiredUnlockedMapId": "xii_m22_myriad_ancestor_altar_periphery"
+      }
+    },
+    {
+      "id": "r29_half_jidao_9",
+      "order": 9,
+      "baseRealmIndex": 29,
+      "phaseCategory": "half_step_jidao",
+      "tier": 9,
+      "halfJidaoLayer": 9,
+      "jidaoSubStage": "none",
+      "label": "半步祭道九重",
+      "nextStageId": "r29_jidao_initial",
+      "realmMultiplier": 128,
+      "passiveCorruptionResist": 0.55,
+      "breakthroughReq": {
+        "targetKey": "r29_half_jidao_9",
+        "targetLabel": "半步祭道九重",
+        "cultivationXp": 25000000000000000000,
+        "requiredItems": [
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "count": 20
+          }
+        ],
+        "minDaoTraceInsight": 120,
+        "requireAltarProtectorCleared": true,
+        "requiredUnlockedMapId": "xii_m23_ten_ancestor_oblivion_hall"
+      }
+    },
+    {
+      "id": "r29_jidao_initial",
+      "order": 10,
+      "baseRealmIndex": 29,
+      "phaseCategory": "jidao",
+      "tier": 10,
+      "halfJidaoLayer": 0,
+      "jidaoSubStage": "initial",
+      "label": "祭道初成",
+      "nextStageId": "r29_jidao_steady",
+      "realmMultiplier": 190,
+      "passiveCorruptionResist": 0.6,
+      "breakthroughReq": {
+        "targetKey": "r29_jidao_initial",
+        "targetLabel": "祭道初成",
+        "cultivationXp": 60000000000000000000,
+        "requiredItems": [
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "count": 30
+          }
+        ],
+        "minDaoTraceInsight": 130,
+        "minSuppressedAncestors": 1,
+        "minAllResearchPct": 75
+      }
+    },
+    {
+      "id": "r29_jidao_steady",
+      "order": 11,
+      "baseRealmIndex": 29,
+      "phaseCategory": "jidao",
+      "tier": 10,
+      "halfJidaoLayer": 0,
+      "jidaoSubStage": "steady",
+      "label": "祭道稳固",
+      "nextStageId": "r29_jidao_deep",
+      "realmMultiplier": 245,
+      "passiveCorruptionResist": 0.65,
+      "breakthroughReq": {
+        "targetKey": "r29_jidao_steady",
+        "targetLabel": "祭道稳固",
+        "cultivationXp": 150000000000000000000,
+        "requiredItems": [
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "count": 40
+          }
+        ],
+        "minDaoTraceInsight": 140,
+        "minSuppressedAncestors": 5,
+        "minAllResearchPct": 85
+      }
+    },
+    {
+      "id": "r29_jidao_deep",
+      "order": 12,
+      "baseRealmIndex": 29,
+      "phaseCategory": "jidao",
+      "tier": 10,
+      "halfJidaoLayer": 0,
+      "jidaoSubStage": "deep",
+      "label": "祭道深耕",
+      "nextStageId": null,
+      "realmMultiplier": 300,
+      "passiveCorruptionResist": 0.7,
+      "breakthroughReq": {
+        "targetKey": "r29_jidao_deep",
+        "targetLabel": "祭道深耕",
+        "cultivationXp": 350000000000000000000,
+        "requiredItems": [
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "count": 50
+          }
+        ],
+        "minDaoTraceInsight": 150,
+        "minSuppressedAncestors": 10,
+        "minSageMarks": 6,
+        "minAllResearchPct": 90
+      }
+    }
+  ],
+  "volumeL2AndL1DemandTotal": {
+    "totalL2Demand": 199,
+    "r29BreakthroughL2": 177,
+    "researchL2": 22,
+    "recipeL2": 0,
+    "r29BreakthroughL1": 42,
+    "researchL1": 18,
+    "researchBlackGold": 12,
+    "optionalNetherworldSeal": 1
+  },
+  "daoTraceBudget": {
+    "maxCap": 150,
+    "totalAllocated": 150,
+    "unallocatedRemaining": 0,
+    "byChapter": {
+      "ch1_3_channels": 20,
+      "ch4_periphery": 23,
+      "ch5_buffer_m14_16": 38,
+      "core_five_m17_21": 35,
+      "ch7_dark_altar_22_24": 34
+    },
+    "overflowMechanism": "Excess beyond 150 converts 1-way to mat_v12_dao_trace_residue (sellPrice=0, non-convertible back to daoTrace)."
+  },
+  "c03ContinuousL2Nodes": [],
+  "coreMapCorruptionAndGearEnv": {
+    "baseRatesPerMin": [
+      {
+        "mapId": "xii_m17_ancestor_slumber_gate",
+        "ratePerMin": 4.8,
+        "envMultBase": 1,
+        "l1EnvFactorIfCompleted": 1,
+        "amberSealInscFactor": 0.82,
+        "purifyBeltFactor": 0.9,
+        "netherRingFactor": 1,
+        "hardEnvFloor": 0.55
+      },
+      {
+        "mapId": "xii_m18_myriad_emperor_bastion",
+        "ratePerMin": 5,
+        "envMultBase": 1,
+        "l1EnvFactorIfCompleted": 0.75,
+        "amberSealInscFactor": 0.82,
+        "purifyBeltFactor": 0.9,
+        "netherRingFactor": 1,
+        "hardEnvFloor": 0.55
+      },
+      {
+        "mapId": "xii_m19_dark_stone_palaces",
+        "ratePerMin": 5.4,
+        "envMultBase": 1,
+        "l1EnvFactorIfCompleted": 0.75,
+        "amberSealInscFactor": 0.82,
+        "purifyBeltFactor": 0.9,
+        "netherRingFactor": 1,
+        "hardEnvFloor": 0.55
+      },
+      {
+        "mapId": "xii_m20_ancestor_slumber_court",
+        "ratePerMin": 5.8,
+        "envMultBase": 1,
+        "l1EnvFactorIfCompleted": 1,
+        "amberSealInscFactor": 0.82,
+        "purifyBeltFactor": 0.9,
+        "netherRingFactor": 0.92,
+        "hardEnvFloor": 0.55
+      },
+      {
+        "mapId": "xii_m21_plateau_consciousness_abyss",
+        "ratePerMin": 6.2,
+        "envMultBase": 1,
+        "l1EnvFactorIfCompleted": 1,
+        "amberSealInscFactor": 0.82,
+        "purifyBeltFactor": 0.9,
+        "netherRingFactor": 0.92,
+        "hardEnvFloor": 0.55
+      }
+    ],
+    "resistanceCap": 0.85,
+    "techniques": [
+      "tech_immortal_sutra (+25%)",
+      "tech_eternal_immortality (+25%)",
+      "tech_tahua_free_method (+20%)",
+      "consciousnessStudied (+5%)"
+    ],
+    "pills": [
+      {
+        "id": "pill_v12_clear_origin_elixir",
+        "drop": 40,
+        "healHp": 5e+22
+      },
+      {
+        "id": "pill_v12_pure_lotus_dew",
+        "drop": 65,
+        "healHp": 2.5e+23
+      }
+    ],
+    "calmBreath": {
+      "reduction": 15,
+      "cooldownSec": 600,
+      "field": "calmBreathReadyAtMs"
+    }
+  },
+  "coreMaterialsAndRecipes": {
+    "gatheringCore": [
+      {
+        "id": "gather_v12_core_black_gold",
+        "skillId": "mining",
+        "name": "提炼万帝黑金",
+        "reqMapId": "xii_m18_myriad_emperor_bastion",
+        "reqLevel": 112,
+        "durationSec": 7.5,
+        "xpGain": 6000,
+        "masteryXpGain": 220,
+        "outputItemId": "mat_v12_core_black_gold",
+        "outputQty": [
+          1,
+          2
+        ],
+        "description": "于万帝镇守城矿脉采炼核心终局帝材。",
+        "modId": "perfect_zhetian"
+      }
+    ],
+    "coreItems": {
+      "mat_v12_core_black_gold": {
+        "id": "mat_v12_core_black_gold",
+        "name": "万帝黑金",
+        "category": "material",
+        "rarity": "primordial",
+        "description": "万帝镇守城与黑暗石殿中流传的高阶帝锻矿材。",
+        "sellPrice": 7200000,
+        "stackable": true,
+        "sourceHint": "高原核心（XII-18~19）采矿与军团首领",
+        "modId": "perfect_zhetian"
+      },
+      "eq_v12_t3_jidao_origin_sword": {
+        "id": "eq_v12_t3_jidao_origin_sword",
+        "name": "V12-T3·断源祭道剑",
+        "category": "equipment",
+        "slot": "weapon",
+        "weaponType": "sword",
+        "rarity": "primordial",
+        "reqRealmIndex": 29,
+        "v12GearResonanceTier": 3,
+        "baseStats": {
+          "atk": 4.2e+23,
+          "def": 9e+22,
+          "maxHp": 9e+23,
+          "critRate": 0.42,
+          "armorPen": 0.48,
+          "comboRate": 0.25
+        },
+        "description": "第十二卷三阶终局神兵（半步祭道 7~9 重 → 祭道境），留足功法、道树与强化成长余量。",
+        "sourceHint": "第十二卷炼器锻造 / 高原核心终局",
+        "sellPrice": 300000000,
+        "stackable": false,
+        "modId": "perfect_zhetian"
+      },
+      "eq_v12_t3_ancestor_crown_armor": {
+        "id": "eq_v12_t3_ancestor_crown_armor",
+        "name": "V12-T3·万帝寂灭道铠",
+        "category": "equipment",
+        "slot": "top",
+        "rarity": "primordial",
+        "reqRealmIndex": 29,
+        "v12GearResonanceTier": 3,
+        "baseStats": {
+          "atk": 9.5e+22,
+          "def": 9e+23,
+          "maxHp": 9e+24,
+          "dmgReduction": 0.36
+        },
+        "description": "第十二卷三阶祭道重铠，副攻占同阶武器约 22.6%，承担十大始祖终局承伤重任。",
+        "sourceHint": "十祖寂灭殿（XII-23） / 第七篇主线",
+        "sellPrice": 280000000,
+        "stackable": false,
+        "modId": "perfect_zhetian"
+      },
+      "eq_v12_t3_void_step_greaves": {
+        "id": "eq_v12_t3_void_step_greaves",
+        "name": "V12-T3·踏雾断界靴",
+        "category": "equipment",
+        "slot": "shoes",
+        "rarity": "primordial",
+        "reqRealmIndex": 29,
+        "v12GearResonanceTier": 3,
+        "baseStats": {
+          "atk": 8.8e+22,
+          "def": 6.2e+23,
+          "maxHp": 5.5e+24,
+          "attackSpeed": 0.34,
+          "moveSpeed": 112
+        },
+        "description": "第十二卷三阶战靴，采用平坦身法点数 moveSpeed = 112，无误乘百分比问题。",
+        "sourceHint": "黑暗石殿群（XII-19） / 炼器锻造",
+        "sellPrice": 240000000,
+        "stackable": false,
+        "modId": "perfect_zhetian"
+      },
+      "eq_v12_t2_abyss_gaze_crown": {
+        "id": "eq_v12_t2_abyss_gaze_crown",
+        "name": "V12-T2·深渊洞微冠",
+        "category": "equipment",
+        "slot": "helmet",
+        "rarity": "primordial",
+        "reqRealmIndex": 29,
+        "v12GearResonanceTier": 2,
+        "baseStats": {
+          "atk": 1.3e+22,
+          "def": 1.25e+23,
+          "maxHp": 1.25e+24,
+          "dmgReduction": 0.24,
+          "comprehension": 4200
+        },
+        "description": "第十二卷二阶探索道冠（副攻 ≤20% 同阶武器）。【D-D 联动预留】穿戴且探索共鸣槽激活时，V12 探索计时加速 +8%（与影步溯源印共享 +25% 封顶）。",
+        "sourceHint": "第十二卷炼器 Lv.97（需 P5 权能｜万帝黑金 + 驱雾灵木）",
+        "sellPrice": 78000000,
+        "stackable": false,
+        "modId": "perfect_zhetian"
+      },
+      "eq_v12_t3_primal_shatter_gauntlets": {
+        "id": "eq_v12_t3_primal_shatter_gauntlets",
+        "name": "V12-T3·震源裂岳腕",
+        "category": "equipment",
+        "slot": "gloves",
+        "rarity": "primordial",
+        "reqRealmIndex": 29,
+        "v12GearResonanceTier": 3,
+        "baseStats": {
+          "atk": 9.8e+22,
+          "def": 5.2e+23,
+          "maxHp": 4.8e+24,
+          "critRate": 0.32,
+          "armorPen": 0.36,
+          "attackSpeed": 0.26
+        },
+        "description": "第十二卷三阶裂岳重腕（副攻 9.8e22 严格 ≤ 同阶武器 25%）。【D-D 联动预留】穿戴且战斗槽激活时，对多阶段首领护盾态提供 offenseMult +0.06。",
+        "sourceHint": "第十二卷炼器 Lv.99（需 P7 权能｜万帝黑金 + 十凶扭曲道骨）",
+        "sellPrice": 260000000,
+        "stackable": false,
+        "modId": "perfect_zhetian"
+      },
+      "eq_v12_t3_celestial_origin_pendant": {
+        "id": "eq_v12_t3_celestial_origin_pendant",
+        "name": "V12-T3·源初共鸣珏",
+        "category": "equipment",
+        "slot": "necklace",
+        "rarity": "primordial",
+        "reqRealmIndex": 29,
+        "v12GearResonanceTier": 3,
+        "baseStats": {
+          "atk": 9.2e+22,
+          "def": 4.8e+23,
+          "maxHp": 6.2e+24,
+          "maxQi": 4.5e+24,
+          "critRate": 0.3,
+          "comboRate": 0.2
+        },
+        "description": "第十二卷三阶源初共鸣圣珏（副攻 ≤22% 同阶武器）。【D-D 联动预留】三槽全解锁且已装配至少两枚合法印刻时，η_mech.defenseTakenMult -0.04（不改 M_sys 与祭坛窗口）。",
+        "sourceHint": "第十二卷炼器 Lv.99（需 P8 权能｜万帝黑金 + 沉星地脉金）",
+        "sellPrice": 290000000,
+        "stackable": false,
+        "modId": "perfect_zhetian"
+      }
+    },
+    "coreMaterialConsumingRecipes": [
+      {
+        "id": "craft_v12_t3_jidao_origin_sword",
+        "skillId": "artifactForging",
+        "categoryLabel": "第十二卷 · 破源炼器",
+        "name": "锻造 V12-T3·断源祭道剑",
+        "description": "融汇万帝黑金与十凶残骨锻成三阶断源终局剑胚。",
+        "reqLevel": 99,
+        "durationSec": 10,
+        "xpGain": 7800,
+        "masteryXpGain": 300,
+        "ingredients": [
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "count": 10
+          },
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "count": 6
+          }
+        ],
+        "outputItemId": "eq_v12_t3_jidao_origin_sword",
+        "outputQty": 1,
+        "modId": "perfect_zhetian",
+        "requiredV12Authority": "P5"
+      },
+      {
+        "id": "craft_v12_t3_void_step_greaves",
+        "skillId": "artifactForging",
+        "categoryLabel": "第十二卷 · 破源炼器",
+        "name": "锻造 V12-T3·踏雾断界靴",
+        "description": "炼成具备平坦身法增速（+112）的三阶断界战靴。",
+        "reqLevel": 99,
+        "durationSec": 9.5,
+        "xpGain": 7200,
+        "masteryXpGain": 280,
+        "ingredients": [
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "count": 8
+          },
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "count": 6
+          }
+        ],
+        "outputItemId": "eq_v12_t3_void_step_greaves",
+        "outputQty": 1,
+        "modId": "perfect_zhetian",
+        "requiredV12Authority": "P5"
+      },
+      {
+        "id": "craft_v12_t2_abyss_gaze_crown",
+        "skillId": "artifactForging",
+        "categoryLabel": "第十二卷 · 破源炼器",
+        "name": "锻造 V12-T2·深渊洞微冠",
+        "description": "以万帝黑金与驱雾灵木锻铸二阶探索洞察道冠。",
+        "reqLevel": 97,
+        "durationSec": 9,
+        "xpGain": 6400,
+        "masteryXpGain": 250,
+        "ingredients": [
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "count": 6
+          },
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "count": 8
+          }
+        ],
+        "outputItemId": "eq_v12_t2_abyss_gaze_crown",
+        "outputQty": 1,
+        "modId": "perfect_zhetian",
+        "requiredV12Authority": "P5"
+      },
+      {
+        "id": "craft_v12_t3_primal_shatter_gauntlets",
+        "skillId": "artifactForging",
+        "categoryLabel": "第十二卷 · 破源炼器",
+        "name": "锻造 V12-T3·震源裂岳腕",
+        "description": "融汇万帝黑金与十凶扭曲道骨铸成三阶破盾重腕。",
+        "reqLevel": 99,
+        "durationSec": 10,
+        "xpGain": 7800,
+        "masteryXpGain": 300,
+        "ingredients": [
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "count": 9
+          },
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "count": 8
+          }
+        ],
+        "outputItemId": "eq_v12_t3_primal_shatter_gauntlets",
+        "outputQty": 1,
+        "modId": "perfect_zhetian",
+        "requiredV12Authority": "P7"
+      },
+      {
+        "id": "craft_v12_t3_celestial_origin_pendant",
+        "skillId": "artifactForging",
+        "categoryLabel": "第十二卷 · 破源炼器",
+        "name": "锻造 V12-T3·源初共鸣珏",
+        "description": "凝铸万帝黑金与沉星地脉金，炼成三阶共鸣圣珏。",
+        "reqLevel": 99,
+        "durationSec": 10.5,
+        "xpGain": 8200,
+        "masteryXpGain": 320,
+        "ingredients": [
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "count": 10
+          },
+          {
+            "itemId": "mat_v12_star_vein_gold",
+            "count": 8
+          }
+        ],
+        "outputItemId": "eq_v12_t3_celestial_origin_pendant",
+        "outputQty": 1,
+        "modId": "perfect_zhetian",
+        "requiredV12Authority": "P8"
+      }
+    ],
+    "resonanceSlots": [
+      {
+        "id": "slot_explore",
+        "name": "行道巡域槽",
+        "minDaoTrace": 30,
+        "minAuthority": "P2",
+        "unlockSummary": "道痕感悟 >= 30 且权威阶段 >= P2（只读校验，不消耗道痕）",
+        "roleSummary": "专注探索节奏、V12 采掘周期副产与外域巡猎清杂取舍。"
+      },
+      {
+        "id": "slot_corruption",
+        "name": "澄源抗蚀槽",
+        "minDaoTrace": 70,
+        "minAuthority": "P5",
+        "requiresLayer1Completed": true,
+        "unlockSummary": "道痕感悟 >= 70 且权威阶段 >= P5 且高原核心外围 L1 完成（只读校验，不消耗道痕）",
+        "roleSummary": "专注核心高压环境抑蚀、在线净蚀丹回甘与危险侵蚀带承伤平衡。"
+      },
+      {
+        "id": "slot_combat",
+        "name": "破源祭道槽",
+        "minDaoTrace": 103,
+        "minAuthority": "P7",
+        "requiresLayer2Completed": true,
+        "unlockSummary": "道痕感悟 >= 103 且权威阶段 >= P7 且核心深层 L2 完成（只读校验，不消耗道痕）",
+        "roleSummary": "专注十祖压制、非祭坛高难破防与 XII-24 破源窗口协同取舍。"
+      }
+    ],
+    "resonanceInscriptions": [
+      {
+        "id": "insc_exp_veil_step",
+        "name": "影步溯源印",
+        "slot": "slot_explore",
+        "minDaoTrace": 30,
+        "minAuthority": "P2",
+        "unlockSummary": "道痕 >= 30，P2",
+        "mechanismSummary": "V12 计时观摩节点加速 +15%，与 V12-T2·深渊洞微冠共享同一探索总加速上限 +25%。",
+        "mechanismParams": {
+          "timedObserveSpeedBonus": 0.15,
+          "sharedExploreSpeedCapBonus": 0.25
+        }
+      },
+      {
+        "id": "insc_exp_abyss_miner",
+        "name": "玄渊析矿印",
+        "slot": "slot_explore",
+        "minDaoTrace": 45,
+        "minAuthority": "P4",
+        "requiredNodeId": "node_v12_m14_isolation_sampling",
+        "unlockSummary": "道痕 >= 45，P4，完成 node_v12_m14_isolation_sampling",
+        "mechanismSummary": "有效 V12 采集每满 5 次额外产出 1 份合法副产；仅允许本图普通产出或 mat_v12_primordial_l1_fragment，严禁产出 L2 样本与道痕。",
+        "mechanismParams": {
+          "gatherInterval": 5,
+          "bonusOutputCount": 1,
+          "allowL1Fragment": true,
+          "forbidL2Sample": true,
+          "forbidDaoTrace": true
+        }
+      },
+      {
+        "id": "insc_exp_nether_compass",
+        "name": "幽冥定盘印",
+        "slot": "slot_explore",
+        "minDaoTrace": 60,
+        "minAuthority": "P5",
+        "requiredPlotFlag": "flag_v12_netherworld_chain_complete",
+        "scopeMaps": [
+          "xii_h01_netherworld_ancient_gate",
+          "xii_h02_dead_heavenly_city",
+          "xii_h03_corpse_transport_passage",
+          "xii_h04_samsara_source_chamber",
+          "xii_m18_myriad_emperor_bastion",
+          "xii_m19_dark_stone_palaces",
+          "xii_m20_ancestor_slumber_court",
+          "xii_m21_plateau_consciousness_abyss"
+        ],
+        "unlockSummary": "道痕 >= 60，P5，完成 flag_v12_netherworld_chain_complete",
+        "mechanismSummary": "限定区域（XII-H01~H04 与 XII-M18~M21）普通/精英敌人 offenseMult +0.10，不影响首领与十祖。",
+        "mechanismParams": {
+          "nonBossOffenseMultBonus": 0.1,
+          "excludesBossAndAncestor": true
+        }
+      },
+      {
+        "id": "insc_cor_amber_seal",
+        "name": "镇渊滤雾印",
+        "slot": "slot_corruption",
+        "minDaoTrace": 70,
+        "minAuthority": "P5",
+        "requiresLayer1Completed": true,
+        "scopeMaps": [
+          "xii_m18_myriad_emperor_bastion",
+          "xii_m19_dark_stone_palaces",
+          "xii_m20_ancestor_slumber_court",
+          "xii_m21_plateau_consciousness_abyss",
+          "xii_m22_myriad_ancestor_altar_periphery",
+          "xii_m23_ten_ancestor_oblivion_hall",
+          "xii_m24_primordial_ultimate_altar",
+          "xii_h04_samsara_source_chamber"
+        ],
+        "unlockSummary": "道痕 >= 70，P5，L1 完成",
+        "mechanismSummary": "限定区域（XII-M18~M24 与 XII-H04）环境乘区 0.82，统一乘算后封底 max(0.55, calculatedEnvMult)。",
+        "mechanismParams": {
+          "envMult": 0.82,
+          "envMultFloor": 0.55
+        }
+      },
+      {
+        "id": "insc_cor_elixir_echo",
+        "name": "清源回甘印",
+        "slot": "slot_corruption",
+        "minDaoTrace": 82,
+        "minAuthority": "P5",
+        "requiresClearOriginElixirCrafted": true,
+        "unlockSummary": "道痕 >= 82，P5，曾合法炼制清源丹",
+        "mechanismSummary": "在线合法使用指定净蚀丹时额外清降 8 点侵蚀；离线不生效、不自动使用丹药。",
+        "mechanismParams": {
+          "onlinePurifyBonusReduce": 8,
+          "offlineDisabled": true,
+          "forbidAutoUse": true
+        }
+      },
+      {
+        "id": "insc_cor_adversity_ward",
+        "name": "厄境淬体印",
+        "slot": "slot_corruption",
+        "minDaoTrace": 90,
+        "minAuthority": "P6",
+        "requiresLayer1Completed": true,
+        "unlockSummary": "道痕 >= 90，P6，L1 完成",
+        "mechanismSummary": "V12 危险侵蚀区间 [35, 75] 时 defenseTakenMult -0.06，硬下限 0.80。",
+        "mechanismParams": {
+          "corruptionRange": [
+            35,
+            75
+          ],
+          "defenseTakenMultDelta": -0.06,
+          "defenseTakenFloor": 0.8
+        }
+      },
+      {
+        "id": "insc_cmb_ancestor_counter",
+        "name": "镇祖定岳印",
+        "slot": "slot_combat",
+        "minDaoTrace": 103,
+        "minAuthority": "P7",
+        "requiresCoreReturnVerified": true,
+        "scopeMaps": [
+          "xii_m23_ten_ancestor_oblivion_hall"
+        ],
+        "unlockSummary": "道痕 >= 103，P7，coreReturnVerified === true",
+        "mechanismSummary": "对十祖阶段护盾减伤/回血效能削弱 15%，不改变十祖分类、阶段、胜利凭证。",
+        "mechanismParams": {
+          "ancestorShieldMitigationAndHealWeakenPct": 0.15,
+          "preserveAncestorMetaAndPhases": true
+        }
+      },
+      {
+        "id": "insc_cmb_window_anchor",
+        "name": "刹那锚源印",
+        "slot": "slot_combat",
+        "minDaoTrace": 120,
+        "minAuthority": "P8",
+        "scopeMaps": [
+          "xii_m24_primordial_ultimate_altar"
+        ],
+        "unlockSummary": "道痕 >= 120，P8",
+        "mechanismSummary": "仅 XII-24 窗口内骨灰节点受击伤害 ×1.18，窗口闭合震荡反击从 8% 降至 6%；不得改变窗口时间、冷却、重开次数或最后一击规则。",
+        "mechanismParams": {
+          "altarWindowAshNodeDmgMult": 1.18,
+          "windowCloseCounterPctFrom": 0.08,
+          "windowCloseCounterPctTo": 0.06,
+          "onlineOnly": true,
+          "preserveWindowTimersAndFinalBlow": true
+        }
+      },
+      {
+        "id": "insc_cmb_jidao_pierce",
+        "name": "断脉裂穹印",
+        "slot": "slot_combat",
+        "minDaoTrace": 103,
+        "minAuthority": "P7",
+        "requiredPlotFlag": "flag_v12_core_l3_severed_vein_mapped",
+        "unlockSummary": "道痕 >= 103，P7，完成 flag_v12_core_l3_severed_vein_mapped",
+        "mechanismSummary": "非 XII-24 高难首领 offenseMult +0.08，不写静态 armorPen。",
+        "mechanismParams": {
+          "nonAltarHighBossOffenseMultBonus": 0.08,
+          "excludesXii24": true,
+          "forbidStaticArmorPen": true
+        }
+      }
+    ],
+    "sageMarkEvidenceSpecs": [
+      {
+        "label": "无始印记",
+        "flagId": "flag_v12_sage_wushi_mark",
+        "nodeId": "node_v12_m02_wushi_sword_trace"
+      },
+      {
+        "label": "段德印记",
+        "flagId": "flag_v12_sage_duande_mark",
+        "nodeId": "node_v12_m06_duande_counsel"
+      },
+      {
+        "label": "四极地脉印记",
+        "flagId": "flag_v12_sage_four_poles_mark",
+        "nodeId": "node_v12_m09_sever_four_chains"
+      },
+      {
+        "label": "荒天帝印记",
+        "flagId": "flag_v12_sage_huang_mark",
+        "nodeId": "node_v12_m13_huang_solitary_projection"
+      },
+      {
+        "label": "叶凡·狠人印记",
+        "flagId": "flag_v12_sage_yefan_henren_mark",
+        "nodeId": "node_v12_m12_yefan_henren_and_diguan"
+      },
+      {
+        "label": "帝关石昊印记",
+        "flagId": "flag_v12_sage_diguan_shihao_mark",
+        "nodeId": "node_v12_m12_yefan_henren_and_diguan"
+      }
+    ]
+  },
+  "noCircularResourceDependency": true
+}

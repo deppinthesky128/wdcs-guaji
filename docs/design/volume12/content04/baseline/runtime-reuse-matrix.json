@@ -1,0 +1,131 @@
+{
+  "auditStage": "Stage XII-CONTENT-04-AUDIT-01",
+  "baseCommit": "cd2b7ba162d281efdc45995042bf84290e9ce6b7",
+  "classificationLegend": {
+    "A": "可直接复用（无需改动或仅喂入同结构配置）",
+    "B": "需小范围通用化（解耦 C03 专属枚举/ID 过滤与前缀假定）",
+    "C": "需新增核心专用能力（面向十殿联动/镇守阵/古棺研究/深渊波谱等）",
+    "D": "不适合复用（隔离保留在各自所属卷/章节）"
+  },
+  "items": [
+    {
+      "id": "c03_data_pattern",
+      "capability": "volume12Content03Data.ts 强类型冻表架构",
+      "grade": "A",
+      "boundary": "平行仿建 volume12Content04Data.ts，零运行读 docs/，避免污染 C03 已冻结表",
+      "crossVolumeImpact": "none"
+    },
+    {
+      "id": "c03_system_queries",
+      "capability": "volume12Content03System.ts 状态查询与激活分期开关",
+      "grade": "B",
+      "boundary": "抽象共用查询范式，C04 使用独立 state.volume12.c04* 字段与 IMPL-0/A/B/C 开关，不共写 C03 完成账本",
+      "crossVolumeImpact": "schema9_compatible"
+    },
+    {
+      "id": "exploration_nodes_runner",
+      "capability": "探索节点运行（explorationSystem.ts + timed_observation）",
+      "grade": "A",
+      "boundary": "复用 getEffectiveMapExplorationNodes / startTimedExploration / tickExplorationTimers + settleV12ExplorationRewards 联动证据/研究",
+      "crossVolumeImpact": "low"
+    },
+    {
+      "id": "main_quest_append_objectives",
+      "capability": "主线任务追加目标（questSystem.ts）",
+      "grade": "A",
+      "boundary": "复用 C03 兼容模式：保留原 6 主线 8 项既有目标（ch5_04:1, ch6_01:2, ch6_02:2, ch6_03:1, ch6_04:1, ch6_05:1）及原奖励，且确保旧档已 claimed 不回锁",
+      "crossVolumeImpact": "low"
+    },
+    {
+      "id": "side_quests_framework",
+      "capability": "独立支线框架（accept/sync/claim/compat）",
+      "grade": "B",
+      "boundary": "questSystem.ts 当前直接检查 VOLUME12_C03_SIDE_QUEST_MAP，需扩展登记 C04 支线映射并保留不锁主线边界",
+      "crossVolumeImpact": "low"
+    },
+    {
+      "id": "multi_stage_puzzles",
+      "capability": "多阶段机关题库（submitPuzzle + progress）",
+      "grade": "B",
+      "boundary": "目前 C03 机关硬绑定 state.volume12.c03PuzzleProgress 与 C03 prepFlags；需抽象或扩展 c04PuzzleProgress 复用同一 UI 交互形式",
+      "crossVolumeImpact": "low"
+    },
+    {
+      "id": "hidden_events_framework",
+      "capability": "隐藏事件触发与一次性完成",
+      "grade": "B",
+      "boundary": "需注册 C04 隐藏事件表并在 finalizeNodeCompletion 中挂载统一回调",
+      "crossVolumeImpact": "low"
+    },
+    {
+      "id": "repeat_exploration_cooldown",
+      "capability": "重复探索节点 + completedAt + cooldownSec * 1000",
+      "grade": "B",
+      "boundary": "explorationSystem.ts 现硬检 VOLUME12_C03_REPEAT_NODE_MAP 与 c03RepeatCooldowns；抽离泛化后可完美复用防刷墙钟机制",
+      "crossVolumeImpact": "none"
+    },
+    {
+      "id": "settlement_source_id_ledger",
+      "capability": "settlementSourceId 唯一结算与防重领账本",
+      "grade": "B",
+      "boundary": "沿用唯一 sourceId + 原子回滚守卫设计，为 C04 建立独立 c04SettledSources 前缀命名空间",
+      "crossVolumeImpact": "none"
+    },
+    {
+      "id": "pending_entitlement_backfill",
+      "capability": "延迟奖励权益与老档分项补领",
+      "grade": "B",
+      "boundary": "如采用分阶段 IMPL 交付可复用原子补领框架；若无延迟物可简化触发路径",
+      "crossVolumeImpact": "none"
+    },
+    {
+      "id": "collection_relics_achievements_titles",
+      "capability": "收藏遗物、成就与零属性纪念称号",
+      "grade": "B",
+      "boundary": "TITLES 可直接扩展（遵守零属性纪念规则）；遗物/成就若 C04 引入需扩展 state.volume12.c04Relics 或共用带域前缀结构及 UI 展板",
+      "crossVolumeImpact": "titles_total_count_updates_must_preserve_existing_38"
+    },
+    {
+      "id": "combat_hud_snapshot",
+      "capability": "CombatView.tsx getV12C03CombatHudSnapshot 只读机理面板",
+      "grade": "B",
+      "boundary": "现硬限 V12_C03_TEN_FIEND_IDS / ANLAN / REVIVAL；抽离为通用 V12BossHudSnapshot 后可直接展示十殿亲随与镇守阵实时状态",
+      "crossVolumeImpact": "none"
+    },
+    {
+      "id": "periodic_combat_mech",
+      "capability": "volume12C03CombatMech.ts 周期计时/有效攻击/叠层/形态/压制/护盾",
+      "grade": "B",
+      "boundary": "极高复用价值：有效攻击判定、精确浮点叠层、周期触发、特殊攻替换、阶段护盾均可泛化驱动十殿亲随 10 套机制",
+      "crossVolumeImpact": "isolated_to_v12_core_monsters"
+    },
+    {
+      "id": "phase_shields",
+      "capability": "bossPhaseEngine.ts + C03 护盾与破盾状态切换",
+      "grade": "A",
+      "boundary": "可直接组合给镇守首领与十殿亲随，绝不污染非 V12 Boss",
+      "crossVolumeImpact": "none"
+    },
+    {
+      "id": "prep_params_flags",
+      "capability": "战前准备旗标与开战参数快照（防战斗中重乘）",
+      "grade": "B",
+      "boundary": "复用开战快照防叠乘架构，映射为 XII-18/19 镇守阵削弱与古棺研究干预准备（严禁做主线硬锁）",
+      "crossVolumeImpact": "none"
+    },
+    {
+      "id": "peripheral_finite_revival",
+      "capability": "外围 5 类有限复生 (R0–R4 重凝)",
+      "grade": "D",
+      "boundary": "GPT 明确指示 XII-18~21 不简单复制外围有限复生；仅可作极个别殿（如第四殿轮灭概念）差异化借鉴，严禁大面积套用",
+      "crossVolumeImpact": "avoid_dilution_of_outer_identity"
+    },
+    {
+      "id": "core_garrison_formation_and_abyss",
+      "capability": "万帝镇守城阵地联动、十殿差异化、XII-20 古棺阶段干扰、XII-21 意识波谱研究干扰",
+      "grade": "C",
+      "boundary": "需在 volume12System / 新建 C04 运行模块中新增：核心十殿亲随触发器、v12_boss_core_palace_emperor 未破意识 20% 增幅（若冻结启用）、古棺四层取证、意识频谱干扰状态",
+      "crossVolumeImpact": "strictly_scoped_to_xii_17_21_no_early_xii_24"
+    }
+  ]
+}

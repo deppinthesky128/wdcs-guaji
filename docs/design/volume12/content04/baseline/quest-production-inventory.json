@@ -1,0 +1,368 @@
+{
+  "auditStage": "Stage XII-CONTENT-04-AUDIT-01",
+  "baseCommit": "cd2b7ba162d281efdc45995042bf84290e9ce6b7",
+  "coreMainQuestsCount": 6,
+  "coreSideQuestsCount": 0,
+  "coreMainQuests": [
+    {
+      "id": "q_v12_ch5_04_slumber_gate",
+      "title": "始祖沉眠门庭·启封高原核心",
+      "type": "main",
+      "chapter": 5,
+      "requiredMapId": "xii_m17_ancestor_slumber_gate",
+      "minAuthority": "P4",
+      "prereqQuestId": "q_v12_ch5_03_anlan_severed_mt",
+      "prereqQuestIds": [],
+      "requiredPlotFlags": [],
+      "description": "在【XII-17 始祖沉眠门庭】核验全部十凶与祭道安澜记录，开启第六篇高原核心！",
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m17_unseal_core_gate",
+          "targetName": "核验启封核心大门",
+          "required": 1
+        }
+      ],
+      "rewards": {
+        "copper": 45000000,
+        "plotFlags": [
+          "flag_v12_ch5_buffer_complete"
+        ]
+      },
+      "linkedDaoTrace": [
+        {
+          "id": "dao_quest_ch5_04",
+          "category": "quest",
+          "amount": 2,
+          "triggerType": "quest",
+          "triggerTargetId": "q_v12_ch5_04_slumber_gate",
+          "oneTime": true,
+          "chapterOrStage": "第五篇·缓冲地带（半步祭道六重）",
+          "mapId": "xii_m17_ancestor_slumber_gate",
+          "label": "主线·始祖沉眠门庭启封高原核心"
+        }
+      ],
+      "linkedResearchNatural": [],
+      "runtimeStatus": "registered_wired_activated"
+    },
+    {
+      "id": "q_v12_ch6_01_bastion",
+      "title": "高原核心·瓦解万帝镇守城",
+      "type": "main",
+      "chapter": 6,
+      "requiredMapId": "xii_m18_myriad_emperor_bastion",
+      "minAuthority": "P5",
+      "prereqQuestId": "q_v12_ch5_04_slumber_gate",
+      "prereqQuestIds": [],
+      "requiredPlotFlags": [],
+      "description": "踏入【XII-18 万帝镇守城】，拆解仙帝军团调令并击溃军团诡异仙王（可随时返回外围/缓冲/古地府整备）。",
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m18_legion_orders_audit",
+          "targetName": "截取万帝军团增幅调令",
+          "required": 1
+        },
+        {
+          "type": "kill",
+          "targetId": "v12_mob_core_legion_xianwang",
+          "targetName": "击败军团诡异仙王",
+          "required": 2
+        }
+      ],
+      "rewards": {
+        "copper": 50000000,
+        "items": [
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "count": 5
+          }
+        ]
+      },
+      "linkedDaoTrace": [
+        {
+          "id": "dao_quest_ch6_01",
+          "category": "quest",
+          "amount": 1,
+          "triggerType": "quest",
+          "triggerTargetId": "q_v12_ch6_01_bastion",
+          "oneTime": true,
+          "chapterOrStage": "第六篇·高原核心（半步祭道七重）",
+          "mapId": "xii_m18_myriad_emperor_bastion",
+          "label": "主线·万帝镇守城外围贯通"
+        }
+      ],
+      "linkedResearchNatural": [],
+      "runtimeStatus": "registered_wired_activated"
+    },
+    {
+      "id": "q_v12_ch6_02_stone_palaces",
+      "title": "黑暗石殿·清剿始祖亲随护卫",
+      "type": "main",
+      "chapter": 6,
+      "requiredMapId": "xii_m19_dark_stone_palaces",
+      "minAuthority": "P5",
+      "prereqQuestId": "q_v12_ch6_01_bastion",
+      "prereqQuestIds": [],
+      "requiredPlotFlags": [],
+      "description": "清理【XII-19 黑暗石殿群】十座石殿外卫与始祖亲随镇殿仙帝。",
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m19_palaces_survey",
+          "targetName": "测绘十殿道则差异",
+          "required": 1
+        },
+        {
+          "type": "boss",
+          "targetId": "v12_boss_core_palace_emperor",
+          "targetName": "击败始祖亲随镇殿仙帝",
+          "required": 1
+        }
+      ],
+      "rewards": {
+        "copper": 65000000,
+        "items": [
+          {
+            "itemId": "eq_v12_t3_void_step_greaves",
+            "count": 1
+          }
+        ]
+      },
+      "linkedDaoTrace": [
+        {
+          "id": "dao_quest_ch6_02",
+          "category": "quest",
+          "amount": 1,
+          "triggerType": "quest",
+          "triggerTargetId": "q_v12_ch6_02_stone_palaces",
+          "oneTime": true,
+          "chapterOrStage": "第六篇·高原核心（半步祭道七重）",
+          "mapId": "xii_m19_dark_stone_palaces",
+          "label": "主线·黑暗石殿群外围闭环"
+        }
+      ],
+      "linkedResearchNatural": [],
+      "runtimeStatus": "registered_wired_activated"
+    },
+    {
+      "id": "q_v12_ch6_03_slumber_court",
+      "title": "始祖沉眠庭·破解复活滋养回路",
+      "type": "main",
+      "chapter": 6,
+      "requiredMapId": "xii_m20_ancestor_slumber_court",
+      "minAuthority": "P6",
+      "prereqQuestId": "q_v12_ch6_02_stone_palaces",
+      "prereqQuestIds": [],
+      "requiredPlotFlags": [],
+      "description": "深入【XII-20 始祖沉眠之庭】查明十座黑石古棺如何凭原初物质无限重聚复生。",
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m20_revival_circuit_study",
+          "targetName": "破译沉眠原初滋养回路",
+          "required": 1
+        }
+      ],
+      "rewards": {
+        "copper": 80000000,
+        "plotFlags": [
+          "flag_v12_revival_research_done"
+        ]
+      },
+      "linkedDaoTrace": [
+        {
+          "id": "dao_quest_ch6_03",
+          "category": "quest",
+          "amount": 3,
+          "triggerType": "quest",
+          "triggerTargetId": "q_v12_ch6_03_slumber_court",
+          "oneTime": true,
+          "chapterOrStage": "第六篇·高原核心（半步祭道八重）",
+          "mapId": "xii_m20_ancestor_slumber_court",
+          "label": "主线·始祖沉眠庭破解复活回路"
+        }
+      ],
+      "linkedResearchNatural": [
+        {
+          "id": "res_rev_q_ch6_03",
+          "track": "revival",
+          "pctGain": 15,
+          "triggerType": "quest",
+          "triggerTargetId": "q_v12_ch6_03_slumber_court",
+          "oneTime": true,
+          "phase": "late_research",
+          "chapterOrStage": "第六篇·始祖沉眠庭主线",
+          "label": "完成复活滋养回路主线解析"
+        }
+      ],
+      "runtimeStatus": "registered_wired_activated"
+    },
+    {
+      "id": "q_v12_ch6_04_consciousness_abyss",
+      "title": "高原深渊·洞悉聚合意识本源",
+      "type": "main",
+      "chapter": 6,
+      "requiredMapId": "xii_m21_plateau_consciousness_abyss",
+      "minAuthority": "P6",
+      "prereqQuestId": "q_v12_ch6_03_slumber_court",
+      "prereqQuestIds": [],
+      "requiredPlotFlags": [],
+      "description": "于【XII-21 高原意识深渊】完成意识干预规律测绘，打开第七篇献祭诸天黑暗祭坛！",
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m21_consciousness_spectrum",
+          "targetName": "测绘高原意识波谱",
+          "required": 1
+        }
+      ],
+      "rewards": {
+        "copper": 100000000,
+        "plotFlags": [
+          "flag_v12_ch6_core_complete"
+        ]
+      },
+      "linkedDaoTrace": [
+        {
+          "id": "dao_quest_ch6_04",
+          "category": "quest",
+          "amount": 3,
+          "triggerType": "quest",
+          "triggerTargetId": "q_v12_ch6_04_consciousness_abyss",
+          "oneTime": true,
+          "chapterOrStage": "第六篇·高原核心（半步祭道八重）",
+          "mapId": "xii_m21_plateau_consciousness_abyss",
+          "label": "主线·高原深渊洞悉聚合意识本源"
+        }
+      ],
+      "linkedResearchNatural": [
+        {
+          "id": "res_con_q_ch6_04",
+          "track": "consciousness",
+          "pctGain": 15,
+          "triggerType": "quest",
+          "triggerTargetId": "q_v12_ch6_04_consciousness_abyss",
+          "oneTime": true,
+          "phase": "late_research",
+          "chapterOrStage": "第六篇·高原深渊终章",
+          "label": "建立聚合意识控制机制模型"
+        }
+      ],
+      "runtimeStatus": "registered_wired_activated"
+    },
+    {
+      "id": "q_v12_ch6_05_severed_vein_survey",
+      "title": "高原核心 · 断脉坐标与封锁枢纽定标",
+      "type": "main",
+      "chapter": 6,
+      "requiredMapId": "xii_m21_plateau_consciousness_abyss",
+      "minAuthority": "P7",
+      "prereqQuestId": "q_v12_ch6_04_consciousness_abyss",
+      "prereqQuestIds": [
+        "q_v12_ch6_04_consciousness_abyss"
+      ],
+      "requiredPlotFlags": [
+        "flag_v12_core_l2_cross_verified"
+      ],
+      "description": "于 P7 权能下进入高原核心第三层断脉区域，完整测绘断脉结构枢纽并归档核心研究（不提前惊动终极祭坛与 P8 印记会盟）。",
+      "objectives": [
+        {
+          "type": "explore",
+          "targetId": "node_v12_m21_severed_vein_topology",
+          "targetName": "完成核心断脉坐标测绘",
+          "required": 1
+        }
+      ],
+      "rewards": {
+        "copper": 0,
+        "plotFlags": [
+          "flag_v12_core_l3_survey_archived"
+        ]
+      },
+      "linkedDaoTrace": [
+        {
+          "id": "dao_quest_ch6_05",
+          "category": "quest",
+          "amount": 2,
+          "triggerType": "quest",
+          "triggerTargetId": "q_v12_ch6_05_severed_vein_survey",
+          "oneTime": true,
+          "chapterOrStage": "第六篇·高原核心（半步祭道八重）",
+          "mapId": "xii_m21_plateau_consciousness_abyss",
+          "label": "主线·P7 断脉坐标与封锁枢纽定标"
+        }
+      ],
+      "linkedResearchNatural": [],
+      "runtimeStatus": "registered_wired_activated"
+    }
+  ],
+  "nonQuestGatedCoreNodes": [
+    {
+      "nodeId": "node_v12_m18_perimeter_seal_telemetry",
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "title": "核心外围 · 封锁阵网遥测校准",
+      "howItGatesProgression": "Hard-required by evaluateV12AuthorityTierEvidence for P6 / coreProgression.layer1Completed / layer2Completed"
+    },
+    {
+      "nodeId": "node_v12_m19_palace_anomaly_array",
+      "mapId": "xii_m19_dark_stone_palaces",
+      "title": "核心外围 · 石殿异常规则矢谱标定",
+      "howItGatesProgression": "Hard-required by evaluateV12AuthorityTierEvidence for P6 / coreProgression.layer1Completed / layer2Completed"
+    },
+    {
+      "nodeId": "node_v12_m20_coffin_reunion_dissection",
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "title": "始祖沉眠庭 · 十棺原初输液脉管与骨灰重聚剖解",
+      "howItGatesProgression": "Grants +15% revival research (essential for mainline P7 >=60% without Netherworld) and flag_v12_m20_coffin_dissected"
+    },
+    {
+      "nodeId": "node_v12_m21_deep_vein_cross_verify",
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "title": "核心深层 · 回流与沉渊双极互证",
+      "howItGatesProgression": "Hard-required by evaluateV12AuthorityTierEvidence for P6 / coreProgression.layer1Completed / layer2Completed"
+    }
+  ],
+  "optionalBranchDeviationNote": "q_v12_ch6_05_severed_vein_survey (P7 on XII-21) is NOT a prerequisite for q_v12_ch7_01_altar_periphery or XII-22 map travel; q_v12_ch7_01 only requires q_v12_ch6_04_consciousness_abyss.",
+  "endgameAndOptionalCrossRefs": [
+    {
+      "id": "q_v12_ch7_01_altar_periphery",
+      "title": "黑暗祭坛·再破护法祭道安澜",
+      "type": "main",
+      "requiredMapId": "xii_m22_myriad_ancestor_altar_periphery",
+      "minAuthority": "P7",
+      "prereqQuestId": "q_v12_ch6_04_consciousness_abyss",
+      "requiredPlotFlags": []
+    },
+    {
+      "id": "q_v12_ch7_02_ten_ancestors",
+      "title": "十祖寂灭殿·迎战十大始祖本体",
+      "type": "main",
+      "requiredMapId": "xii_m23_ten_ancestor_oblivion_hall",
+      "minAuthority": "P8",
+      "prereqQuestId": "q_v12_ch7_01_altar_periphery",
+      "requiredPlotFlags": []
+    },
+    {
+      "id": "q_v12_ch7_03_ultimate_altar_finale",
+      "title": "终极破源·原初终极祭坛决战",
+      "type": "main",
+      "requiredMapId": "xii_m24_primordial_ultimate_altar",
+      "minAuthority": "P9",
+      "prereqQuestId": "q_v12_ch7_02_ten_ancestors",
+      "requiredPlotFlags": []
+    },
+    {
+      "id": "q_v12_h04_core_return",
+      "title": "古地府暗线归流 · 轮回铁证并入核心",
+      "type": "side",
+      "requiredMapId": "xii_h04_samsara_source_chamber",
+      "minAuthority": "P6",
+      "prereqQuestId": "q_v12_h04_samsara_source",
+      "requiredPlotFlags": [
+        "flag_v12_netherworld_evidence_verified",
+        "flag_v12_core_l1_anomaly_calibrated"
+      ]
+    }
+  ]
+}

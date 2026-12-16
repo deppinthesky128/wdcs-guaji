@@ -1,0 +1,140 @@
+{
+  "auditStage": "Stage XII-CONTENT-04-AUDIT-01",
+  "baseCommit": "cd2b7ba162d281efdc45995042bf84290e9ce6b7",
+  "preliminaryGptNodeTargetTotal": 86,
+  "actualCurrentCoreNodesTotal": 10,
+  "maps": [
+    {
+      "mapId": "xii_m17_ancestor_slumber_gate",
+      "v12MapCode": "XII-17",
+      "name": "XII-17 始祖沉眠门庭",
+      "currentRating": "D",
+      "currentCounts": {
+        "nodes": 1,
+        "mainQuests": 1,
+        "sideQuests": 0,
+        "puzzles": 0,
+        "hiddenEvents": 0,
+        "repeatNodes": 0,
+        "monsters": 0
+      },
+      "preliminaryTargetNodes": 12,
+      "nodeDeltaToTarget": 11,
+      "primaryGaps": [
+        "Only 1 static 2s node",
+        "0 monsters/puzzles/sides/hidden",
+        "Missing Triple Order Verification puzzle & Core Authority lore intro"
+      ],
+      "gptDecisionPointsNeeded": [
+        "Confirm node count & duration budget",
+        "Confirm Dao Trace reallocation or 0-Dao-Trace / L2 / Core Black Gold / Copper reward caps"
+      ]
+    },
+    {
+      "mapId": "xii_m18_myriad_emperor_bastion",
+      "v12MapCode": "XII-18",
+      "name": "XII-18 万帝镇守城",
+      "currentRating": "C",
+      "currentCounts": {
+        "nodes": 2,
+        "mainQuests": 1,
+        "sideQuests": 0,
+        "puzzles": 0,
+        "hiddenEvents": 0,
+        "repeatNodes": 0,
+        "monsters": 1
+      },
+      "preliminaryTargetNodes": 16,
+      "nodeDeltaToTarget": 14,
+      "primaryGaps": [
+        "Only 1 normal mob & 0 Boss/Elite",
+        "Unimplemented \"Plateau Consciousness aura\" on Legion",
+        "Missing outer/inner bastion defense array gameplay, side quests, puzzles & repeat resource recovery"
+      ],
+      "gptDecisionPointsNeeded": [
+        "Confirm node count & duration budget",
+        "Confirm Dao Trace reallocation or 0-Dao-Trace / L2 / Core Black Gold / Copper reward caps"
+      ]
+    },
+    {
+      "mapId": "xii_m19_dark_stone_palaces",
+      "v12MapCode": "XII-19",
+      "name": "XII-19 黑暗石殿群",
+      "currentRating": "C",
+      "currentCounts": {
+        "nodes": 2,
+        "mainQuests": 1,
+        "sideQuests": 0,
+        "puzzles": 0,
+        "hiddenEvents": 0,
+        "repeatNodes": 0,
+        "monsters": 1
+      },
+      "preliminaryTargetNodes": 24,
+      "nodeDeltaToTarget": 22,
+      "primaryGaps": [
+        "Critical: 0 of 10 individual Palace Retainer Bosses exist in production (only 1 commander v12_boss_core_palace_emperor)",
+        "Unimplemented \"20% buff before consciousness interference blocked\" tag",
+        "reqMapId vs m19 gatheringIds minor mismatch",
+        "Missing 10-Palace distinct nodes, puzzles, sides & mechanics"
+      ],
+      "gptDecisionPointsNeeded": [
+        "Retainer vs Commander structure (keep core_palace_emperor + add 10 palace lords, or map 10-retainer progression)",
+        "Level/stat curve for 10 retainers between Lv345–Lv354 so they sit cleanly below Lv355 Gao Yang",
+        "Target node split (24 nodes ~2 nodes per palace + hub/secret/repeat)"
+      ]
+    },
+    {
+      "mapId": "xii_m20_ancestor_slumber_court",
+      "v12MapCode": "XII-20",
+      "name": "XII-20 始祖沉眠之庭",
+      "currentRating": "C",
+      "currentCounts": {
+        "nodes": 2,
+        "mainQuests": 1,
+        "sideQuests": 0,
+        "puzzles": 0,
+        "hiddenEvents": 0,
+        "repeatNodes": 0,
+        "monsters": 0
+      },
+      "preliminaryTargetNodes": 16,
+      "nodeDeltaToTarget": 14,
+      "primaryGaps": [
+        "0 monsters/combat/interference encounters",
+        "Missing 4-tier coffin research experience (physical reconstruction, L2 feed, anchor, plateau repair)",
+        "0 side quests, puzzles, hidden events, repeats"
+      ],
+      "gptDecisionPointsNeeded": [
+        "Confirm node count & duration budget",
+        "Confirm Dao Trace reallocation or 0-Dao-Trace / L2 / Core Black Gold / Copper reward caps"
+      ]
+    },
+    {
+      "mapId": "xii_m21_plateau_consciousness_abyss",
+      "v12MapCode": "XII-21",
+      "name": "XII-21 高原意识深渊",
+      "currentRating": "C",
+      "currentCounts": {
+        "nodes": 3,
+        "mainQuests": 2,
+        "sideQuests": 0,
+        "puzzles": 0,
+        "hiddenEvents": 0,
+        "repeatNodes": 0,
+        "monsters": 0
+      },
+      "preliminaryTargetNodes": 18,
+      "nodeDeltaToTarget": 15,
+      "primaryGaps": [
+        "0 monsters / local consciousness projection encounter",
+        "Missing interactive spectrum interference / resonance / abyssal echo mechanics beyond static 3 survey nodes",
+        "Missing C04 finale bridge leading cleanly into XII-22 without unlocking XII-24 early"
+      ],
+      "gptDecisionPointsNeeded": [
+        "Confirm node count & duration budget",
+        "Confirm Dao Trace reallocation or 0-Dao-Trace / L2 / Core Black Gold / Copper reward caps"
+      ]
+    }
+  ]
+}

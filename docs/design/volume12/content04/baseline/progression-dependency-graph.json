@@ -1,0 +1,259 @@
+{
+  "auditStage": "Stage XII-CONTENT-04-AUDIT-01",
+  "baseCommit": "cd2b7ba162d281efdc45995042bf84290e9ce6b7",
+  "nodes": [
+    {
+      "id": "P4",
+      "type": "authority",
+      "label": "P4 十凶试锋权能 (dao>=55)"
+    },
+    {
+      "id": "xii_m17_ancestor_slumber_gate",
+      "type": "map",
+      "label": "XII-17 始祖沉眠门庭"
+    },
+    {
+      "id": "q_v12_ch5_04_slumber_gate",
+      "type": "quest",
+      "label": "启封高原核心"
+    },
+    {
+      "id": "P5",
+      "type": "authority",
+      "label": "P5 轮回调查与核心准入 (dao>=80, 10 fiends, jidao anlan)"
+    },
+    {
+      "id": "xii_m18_myriad_emperor_bastion",
+      "type": "map",
+      "label": "XII-18 万帝镇守城"
+    },
+    {
+      "id": "q_v12_ch6_01_bastion",
+      "type": "quest",
+      "label": "瓦解万帝镇守城"
+    },
+    {
+      "id": "node_v12_m18_perimeter_seal_telemetry",
+      "type": "node",
+      "label": "P5 L1 封锁阵网遥测 (15s)"
+    },
+    {
+      "id": "xii_m19_dark_stone_palaces",
+      "type": "map",
+      "label": "XII-19 黑暗石殿群"
+    },
+    {
+      "id": "q_v12_ch6_02_stone_palaces",
+      "type": "quest",
+      "label": "清剿始祖亲随护卫"
+    },
+    {
+      "id": "node_v12_m19_palace_anomaly_array",
+      "type": "node",
+      "label": "P5 L1 石殿矢谱标定 (18s)"
+    },
+    {
+      "id": "core_l1_completed",
+      "type": "milestone",
+      "label": "Core L1 闭环 (抑蚀×0.75 + 2 实证)"
+    },
+    {
+      "id": "P6",
+      "type": "authority",
+      "label": "P6 复活机制解析 (dao>=90, 4 L1 nodes, Palace Boss)"
+    },
+    {
+      "id": "xii_m20_ancestor_slumber_court",
+      "type": "map",
+      "label": "XII-20 始祖沉眠之庭"
+    },
+    {
+      "id": "q_v12_ch6_03_slumber_court",
+      "type": "quest",
+      "label": "破解复活滋养回路"
+    },
+    {
+      "id": "node_v12_m20_coffin_reunion_dissection",
+      "type": "node",
+      "label": "P6 十棺脉管深剖 (+15% revival)"
+    },
+    {
+      "id": "xii_m21_plateau_consciousness_abyss",
+      "type": "map",
+      "label": "XII-21 高原意识深渊"
+    },
+    {
+      "id": "q_v12_ch6_04_consciousness_abyss",
+      "type": "quest",
+      "label": "洞悉聚合意识本源"
+    },
+    {
+      "id": "node_v12_m21_deep_vein_cross_verify",
+      "type": "node",
+      "label": "P6 核心深层双极互证 (20s)"
+    },
+    {
+      "id": "P7",
+      "type": "authority",
+      "label": "P7 核心断脉认知 (con>=75, pri>=20, rev>=60, dao>=103)"
+    },
+    {
+      "id": "node_v12_m21_severed_vein_topology",
+      "type": "node",
+      "label": "P7 断脉坐标与枢纽测绘 (25s)"
+    },
+    {
+      "id": "q_v12_ch6_05_severed_vein_survey",
+      "type": "quest",
+      "label": "Ch6-05 核心断脉定标 (支线式主线,不卡XII-22)"
+    },
+    {
+      "id": "xii_m22_myriad_ancestor_altar_periphery",
+      "type": "map",
+      "label": "XII-22 万祖祭坛外围 (P7 + ch6_04)"
+    },
+    {
+      "id": "xii_h01_h04_netherworld",
+      "type": "optional_branch",
+      "label": "古地府暗线 XII-H01~H04 (可选加速, 绝不卡主线)"
+    },
+    {
+      "id": "r29_half_jidao_6_to_8",
+      "type": "realm_tier",
+      "label": "半步祭道 6~8 重 (需 L2: 6+10+15=31)"
+    },
+    {
+      "id": "c03_l2_sources",
+      "type": "resource_supply",
+      "label": "C03 16一次性L2 + 3持续采样站 (14-10/15-12/16-12)"
+    }
+  ],
+  "edges": [
+    {
+      "from": "P4",
+      "to": "xii_m17_ancestor_slumber_gate",
+      "type": "authority_gate"
+    },
+    {
+      "from": "xii_m17_ancestor_slumber_gate",
+      "to": "q_v12_ch5_04_slumber_gate",
+      "type": "mainline_hard"
+    },
+    {
+      "from": "q_v12_ch5_04_slumber_gate",
+      "to": "P5",
+      "type": "authority_gate"
+    },
+    {
+      "from": "P5",
+      "to": "xii_m18_myriad_emperor_bastion",
+      "type": "authority_gate"
+    },
+    {
+      "from": "xii_m18_myriad_emperor_bastion",
+      "to": "q_v12_ch6_01_bastion",
+      "type": "mainline_hard"
+    },
+    {
+      "from": "q_v12_ch6_01_bastion",
+      "to": "xii_m19_dark_stone_palaces",
+      "type": "mainline_hard"
+    },
+    {
+      "from": "xii_m18_myriad_emperor_bastion",
+      "to": "node_v12_m18_perimeter_seal_telemetry",
+      "type": "authority_gate"
+    },
+    {
+      "from": "node_v12_m18_perimeter_seal_telemetry",
+      "to": "node_v12_m19_palace_anomaly_array",
+      "type": "mainline_hard"
+    },
+    {
+      "from": "node_v12_m19_palace_anomaly_array",
+      "to": "core_l1_completed",
+      "type": "research_gate"
+    },
+    {
+      "from": "core_l1_completed",
+      "to": "P6",
+      "type": "authority_gate"
+    },
+    {
+      "from": "q_v12_ch6_02_stone_palaces",
+      "to": "P6",
+      "type": "authority_gate"
+    },
+    {
+      "from": "P6",
+      "to": "xii_m20_ancestor_slumber_court",
+      "type": "authority_gate"
+    },
+    {
+      "from": "q_v12_ch6_03_slumber_court",
+      "to": "xii_m21_plateau_consciousness_abyss",
+      "type": "mainline_hard"
+    },
+    {
+      "from": "node_v12_m20_coffin_reunion_dissection",
+      "to": "P7",
+      "type": "research_gate",
+      "note": "Provides +15% revival needed to reach >=60% without Netherworld"
+    },
+    {
+      "from": "core_l1_completed",
+      "to": "node_v12_m21_deep_vein_cross_verify",
+      "type": "research_gate"
+    },
+    {
+      "from": "node_v12_m21_deep_vein_cross_verify",
+      "to": "P7",
+      "type": "authority_gate"
+    },
+    {
+      "from": "q_v12_ch6_04_consciousness_abyss",
+      "to": "P7",
+      "type": "authority_gate"
+    },
+    {
+      "from": "P7",
+      "to": "node_v12_m21_severed_vein_topology",
+      "type": "authority_gate"
+    },
+    {
+      "from": "P7",
+      "to": "xii_m22_myriad_ancestor_altar_periphery",
+      "type": "authority_gate"
+    },
+    {
+      "from": "q_v12_ch6_04_consciousness_abyss",
+      "to": "xii_m22_myriad_ancestor_altar_periphery",
+      "type": "mainline_hard"
+    },
+    {
+      "from": "node_v12_m21_severed_vein_topology",
+      "to": "q_v12_ch6_05_severed_vein_survey",
+      "type": "mainline_hard",
+      "note": "Grants insc_cmb_jidao_pierce flag; does NOT block XII-22"
+    },
+    {
+      "from": "xii_h01_h04_netherworld",
+      "to": "P7",
+      "type": "optional_acceleration",
+      "note": "Zero hard lock; can speed up revival research + unlock ring/inscription"
+    },
+    {
+      "from": "c03_l2_sources",
+      "to": "r29_half_jidao_6_to_8",
+      "type": "resource_dependency"
+    }
+  ],
+  "invariantsVerified": {
+    "netherworldBlocksMainline": false,
+    "coreToPeripheryFreeReturnAllowed": true,
+    "circularResourceDependency": false,
+    "content04CanTriggerTrueEndingEarly": false,
+    "content04CanPermanentlyKillAncestors": false,
+    "content04CanShatterAltarNodesEarly": false
+  }
+}
