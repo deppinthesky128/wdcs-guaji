@@ -2987,6 +2987,44 @@ export const VOLUME12_MONSTERS: Record<string, MonsterDefinition> = {
     modId: MOD_ID,
     isV12PlateauEntity: true,
   },
+  v12_boss_ancestor_remnant_shadow: {
+    id: 'v12_boss_ancestor_remnant_shadow',
+    name: '始祖残力道影',
+    title: '第四篇·荒帝遗址道影（始祖残力凝形）',
+    tier: 'boss',
+    mapId: 'xii_m13_huang_solitary_battle_ruins',
+    level: 337,
+    hp: 2.1e26,
+    atk: 7.4e24,
+    def: 4.4e24,
+    attackSpeed: 1.25,
+    hitRate: 0.99,
+    dodgeRate: 0.26,
+    ignoreDefRate: 0.56,
+    ignoreDodgeRate: 0.52,
+    critDmgReduction: 0.58,
+    respawnSec: 2400,
+    bossCategory: 'xiandi',
+    v12BossCategory: null,
+    bossRealmLabel: '高原外围 · 始祖残力道影',
+    element: 'earth',
+    xpReward: 4.5e20,
+    cultivationReward: 9e21,
+    copperReward: [38000000, 58000000],
+    spiritStoneChance: 1.0,
+    drops: [
+      { itemId: 'mat_v12_grey_fog_wood', chance: 1.0, minQty: 5, maxQty: 9 },
+      { itemId: 'mat_v12_primordial_l1_fragment', chance: 1.0, minQty: 2, maxQty: 4 },
+      { itemId: 'pill_v12_clear_origin_elixir', chance: 0.75, minQty: 1, maxQty: 1 },
+    ],
+    onDefeatPlotFlags: [],
+    v12MechanismTag: '外围有限复生 · 始祖残力重凝（第4类：1次复生/35%HP/1.5s重凝）',
+    pendingMechanicStage: 'IMPL-B',
+    excludeFromRandomMapPool: true,
+    description: '荒帝独战遗址中由始祖残余力量凝聚而成的道影，并非十大始祖本体，战败后可依灰雾短暂重凝一次（IMPL-B 启用第 4 类有限复生前暂不开放挑战）。',
+    modId: MOD_ID,
+    isV12PlateauEntity: true,
+  },
 
   // Corrupted Ten Fiends (10 distinct corrupted Dao entities distributed across XII-14, XII-15, XII-16)
   v12_boss_fiend_nine_nether: {
@@ -6471,6 +6509,7 @@ export const VOLUME12_BOSS_MIN_AUTHORITY: Readonly<Record<string, Volume12Author
   v12_boss_tomb_coffin_emperor: 'P0',
   v12_boss_four_poles_emperor: 'P0',
   v12_boss_periphery_war_emperor: 'P2',
+  v12_boss_ancestor_remnant_shadow: 'P2',
   v12_boss_fiend_nine_nether: 'P3',
   v12_boss_fiend_god_stone: 'P3',
   v12_boss_fiend_horned_ant: 'P3',
@@ -6806,4 +6845,5 @@ export const VOLUME12_RESONANCE_INSCRIPTION_MAP: Readonly<
   >
 );
 
+export * from './volume12Content03Data';
 

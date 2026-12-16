@@ -602,8 +602,8 @@ export interface MonsterDefinition {
   bossCategory?: BossCategory;
   /** When true, prevents resolveBossCategory from mapping this Boss into breakthrough kills/marrows */
   excludeFromBossCategory?: boolean;
-  /** Optional Volume 12 boss classification for dedicated tracking (e.g. v12_ancestor) */
-  v12BossCategory?: Volume12BossCategory;
+  /** Optional Volume 12 boss classification for dedicated tracking (e.g. v12_ancestor; null marks explicit non-ancestor) */
+  v12BossCategory?: Volume12BossCategory | null;
   bossRealmLabel?: string;
   isSpecialBoss?: boolean;
   element?: ElementType;
@@ -628,6 +628,8 @@ export interface MonsterDefinition {
   isV12PlateauEntity?: boolean;
   /** Optional Volume 12 special boss mechanic summary label */
   v12MechanismTag?: string;
+  /** Marks newly registered bosses whose runtime mechanics are deferred to a specific IMPL stage (blocked until cleared) */
+  pendingMechanicStage?: 'IMPL-A' | 'IMPL-B' | 'IMPL-C';
   /** Volume 11 weird-damage resistance (0..0.75) reducing player weirdDmgBonus effectiveness on Bosses/elites */
   v11WeirdDmgResist?: number;
   /** Volume 11 multi-phase Boss soft per-hit damage compression threshold as fraction of maxHp */
@@ -4065,9 +4067,56 @@ export interface Volume12State {
   v12GatherOnlineLastTickAt?: number;
   /** Batch4-D-E: V12 采集次数、主产物、共鸣副产物与稀有掉落只读账本（由引擎/离线结算内部写入） */
   v12GatherLedger?: V12GatherLedgerState;
+  /** CONTENT-03 IMPL-0 groundwork state (all optional, Schema 9 preserved) */
+  c03CompletedNodes?: string[];
+  c03SideQuests?: Record<string, Volume12C03SideQuestEntry>;
+  c03HiddenEventsCompleted?: string[];
+  c03PuzzleProgress?: Record<string, Volume12C03PuzzleProgressEntry>;
+  c03RepeatCooldowns?: Record<string, number>;
+  c03PrepFlags?: string[];
+  /** Formal R1 calm breath cooldown ready-at timestamp (ms); disabled in IMPL-0 until IMPL-C */
+  calmBreathReadyAtMs?: number | null;
+  c03Relics?: Record<string, Volume12C03RelicRecord>;
+  c03CollectionAchievements?: Record<string, Volume12C03CollectionAchievementRecord>;
+  c03SettledSources?: Record<string, Volume12C03SettledSourceRecord>;
   canonBeyondJidaoAutoBreakBlocked: true;
   lastActionNote: string;
   logs: { id: string; timestamp: number; message: string }[];
+}
+
+export type Volume12C03ActivationStage = 'LEGACY_ACTIVE' | 'IMPL-0' | 'IMPL-A' | 'IMPL-B' | 'IMPL-C';
+
+export interface Volume12C03SideQuestEntry {
+  status: 'active' | 'completed' | 'claimed';
+  acceptedAt?: number;
+  completedAt?: number;
+  claimedAt?: number;
+}
+
+export interface Volume12C03PuzzleProgressEntry {
+  completedStages: number[];
+  cleared: boolean;
+  clearedAt?: number;
+}
+
+export interface Volume12C03RelicRecord {
+  relicId: string;
+  name: string;
+  series: 'outer_epoch_relics' | 'buffer_dao_relics';
+  sourceQuestId: string;
+  acquiredAt: number;
+}
+
+export interface Volume12C03CollectionAchievementRecord {
+  unlockedAt: number;
+  rewarded: boolean;
+}
+
+export interface Volume12C03SettledSourceRecord {
+  settlementSourceId: string;
+  settledAt: number;
+  copper: number;
+  category: string;
 }
 
 export interface V12GatherLedgerState {

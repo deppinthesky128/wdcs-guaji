@@ -80,6 +80,16 @@ import {
   Volume12ResearchMaterialAction,
   Volume12ResearchStageMeta,
   Volume12RewardTriggerType,
+  VOLUME12_C03_ACHIEVEMENT_MAP,
+  VOLUME12_C03_CALM_BREATH_CONFIG,
+  VOLUME12_C03_HIDDEN_EVENT_MAP,
+  VOLUME12_C03_NODE_MAP,
+  VOLUME12_C03_PREP_FLAGS,
+  VOLUME12_C03_PUZZLE_MAP,
+  VOLUME12_C03_RELIC_MAP,
+  VOLUME12_C03_REPEAT_NODE_MAP,
+  VOLUME12_C03_REWARD_LEDGER_MAP,
+  VOLUME12_C03_SIDE_QUEST_MAP,
 } from '../data/volume12WorldData';
 import { ENDGAME_TIER_BOSS_IDS } from '../data/endgameBossData';
 import { XI_COORDINATE_RESULT_ID } from '../data/aboveHeavensSystemsData';
@@ -112,6 +122,11 @@ import {
   Volume12BadEndingEvidence,
   Volume12BadEndingEvidenceKind,
   Volume12BossCategory,
+  Volume12C03CollectionAchievementRecord,
+  Volume12C03PuzzleProgressEntry,
+  Volume12C03RelicRecord,
+  Volume12C03SettledSourceRecord,
+  Volume12C03SideQuestEntry,
   Volume12DaoTraceOverflowRecord,
   Volume12EndingType,
   Volume12JidaoSubStage,
@@ -355,6 +370,16 @@ export function createDefaultVolume12State(): Volume12State {
     v12GatherResonanceLastSettledAt: 0,
     v12GatherOnlineLastTickAt: 0,
     v12GatherLedger: createDefaultV12GatherLedgerState(),
+    c03CompletedNodes: [],
+    c03SideQuests: {},
+    c03HiddenEventsCompleted: [],
+    c03PuzzleProgress: {},
+    c03RepeatCooldowns: {},
+    c03PrepFlags: [],
+    calmBreathReadyAtMs: null,
+    c03Relics: {},
+    c03CollectionAchievements: {},
+    c03SettledSources: {},
     canonBeyondJidaoAutoBreakBlocked: true,
     lastActionNote: '循第十一卷【诡异高原空间坐标】可并行开辟魂河、天帝葬坑与四极浮土三条主通道。',
     logs: [],
@@ -3973,6 +3998,189 @@ export function getV12CollectionTitle(state: GameState) {
     ? V12_THREE_CHANNELS_TITLE_NAME : undefined;
 }
 
+const VALID_C03_PREP_FLAG_SET: ReadonlySet<string> = new Set(Object.values(VOLUME12_C03_PREP_FLAGS));
+
+function sanitizeVolume12C03StateFields(
+  src: Partial<Volume12State>,
+  now?: number
+): Pick<
+  Volume12State,
+  | 'c03CompletedNodes'
+  | 'c03SideQuests'
+  | 'c03HiddenEventsCompleted'
+  | 'c03PuzzleProgress'
+  | 'c03RepeatCooldowns'
+  | 'c03PrepFlags'
+  | 'calmBreathReadyAtMs'
+  | 'c03Relics'
+  | 'c03CollectionAchievements'
+  | 'c03SettledSources'
+> {
+  const c03CompletedNodes = Array.isArray(src.c03CompletedNodes)
+    ? Array.from(
+        new Set(
+          src.c03CompletedNodes.filter(
+            (id): id is string =>
+              typeof id === 'string' && Object.prototype.hasOwnProperty.call(VOLUME12_C03_NODE_MAP, id)
+          )
+        )
+      )
+    : [];
+
+  const c03SideQuests: Record<string, Volume12C03SideQuestEntry> = {};
+  if (src.c03SideQuests && typeof src.c03SideQuests === 'object' && !Array.isArray(src.c03SideQuests)) {
+    for (const [qId, entry] of Object.entries(src.c03SideQuests)) {
+      if (!Object.prototype.hasOwnProperty.call(VOLUME12_C03_SIDE_QUEST_MAP, qId)) continue;
+      if (!entry || typeof entry !== 'object') continue;
+      const status =
+        entry.status === 'active' || entry.status === 'completed' || entry.status === 'claimed'
+          ? entry.status
+          : null;
+      if (!status) continue;
+      c03SideQuests[qId] = {
+        status,
+        ...(isValidNowTimestamp(entry.acceptedAt) ? { acceptedAt: Math.floor(entry.acceptedAt) } : {}),
+        ...(isValidNowTimestamp(entry.completedAt) ? { completedAt: Math.floor(entry.completedAt) } : {}),
+        ...(isValidNowTimestamp(entry.claimedAt) ? { claimedAt: Math.floor(entry.claimedAt) } : {}),
+      };
+    }
+  }
+
+  const c03HiddenEventsCompleted = Array.isArray(src.c03HiddenEventsCompleted)
+    ? Array.from(
+        new Set(
+          src.c03HiddenEventsCompleted.filter(
+            (id): id is string =>
+              typeof id === 'string' &&
+              Object.prototype.hasOwnProperty.call(VOLUME12_C03_HIDDEN_EVENT_MAP, id)
+          )
+        )
+      )
+    : [];
+
+  const c03PuzzleProgress: Record<string, Volume12C03PuzzleProgressEntry> = {};
+  if (src.c03PuzzleProgress && typeof src.c03PuzzleProgress === 'object' && !Array.isArray(src.c03PuzzleProgress)) {
+    for (const [pId, entry] of Object.entries(src.c03PuzzleProgress)) {
+      const spec = VOLUME12_C03_PUZZLE_MAP[pId];
+      if (!spec || !entry || typeof entry !== 'object') continue;
+      const completedStages = Array.isArray(entry.completedStages)
+        ? Array.from(
+            new Set(
+              entry.completedStages.filter(
+                (st): st is number =>
+                  typeof st === 'number' && Number.isInteger(st) && st >= 1 && st <= spec.stageCount
+              )
+            )
+          ).sort((a, b) => a - b)
+        : [];
+      c03PuzzleProgress[pId] = {
+        completedStages,
+        cleared: Boolean(entry.cleared) && completedStages.length >= spec.stageCount,
+        ...(isValidNowTimestamp(entry.clearedAt) ? { clearedAt: Math.floor(entry.clearedAt) } : {}),
+      };
+    }
+  }
+
+  const c03RepeatCooldowns: Record<string, number> = {};
+  if (src.c03RepeatCooldowns && typeof src.c03RepeatCooldowns === 'object' && !Array.isArray(src.c03RepeatCooldowns)) {
+    for (const [nId, readyAt] of Object.entries(src.c03RepeatCooldowns)) {
+      if (!Object.prototype.hasOwnProperty.call(VOLUME12_C03_REPEAT_NODE_MAP, nId)) continue;
+      if (isValidNowTimestamp(readyAt)) {
+        c03RepeatCooldowns[nId] = Math.floor(readyAt);
+      }
+    }
+  }
+
+  const c03PrepFlags = Array.isArray(src.c03PrepFlags)
+    ? Array.from(
+        new Set(
+          src.c03PrepFlags.filter((f): f is string => typeof f === 'string' && VALID_C03_PREP_FLAG_SET.has(f))
+        )
+      )
+    : [];
+
+  let calmBreathReadyAtMs: number | null = null;
+  if (
+    typeof src.calmBreathReadyAtMs === 'number' &&
+    Number.isFinite(src.calmBreathReadyAtMs) &&
+    src.calmBreathReadyAtMs > 0 &&
+    src.calmBreathReadyAtMs <= Number.MAX_SAFE_INTEGER
+  ) {
+    const rawTs = Math.floor(src.calmBreathReadyAtMs);
+    const maxAllowed =
+      now !== undefined && isValidNowTimestamp(now)
+        ? now + VOLUME12_C03_CALM_BREATH_CONFIG.cooldownMs
+        : Number.MAX_SAFE_INTEGER;
+    calmBreathReadyAtMs = Math.min(rawTs, maxAllowed);
+  }
+
+  const c03Relics: Record<string, Volume12C03RelicRecord> = {};
+  if (src.c03Relics && typeof src.c03Relics === 'object' && !Array.isArray(src.c03Relics)) {
+    for (const [rId, rec] of Object.entries(src.c03Relics)) {
+      const def = VOLUME12_C03_RELIC_MAP[rId];
+      if (!def || !rec || typeof rec !== 'object') continue;
+      if (rec.relicId !== def.relicId || rec.sourceQuestId !== def.sourceQuestId) continue;
+      if (!isValidNowTimestamp(rec.acquiredAt)) continue;
+      c03Relics[rId] = {
+        relicId: def.relicId,
+        name: def.name,
+        series: def.series,
+        sourceQuestId: def.sourceQuestId,
+        acquiredAt: Math.floor(rec.acquiredAt),
+      };
+    }
+  }
+
+  const c03CollectionAchievements: Record<string, Volume12C03CollectionAchievementRecord> = {};
+  if (
+    src.c03CollectionAchievements &&
+    typeof src.c03CollectionAchievements === 'object' &&
+    !Array.isArray(src.c03CollectionAchievements)
+  ) {
+    for (const [aId, rec] of Object.entries(src.c03CollectionAchievements)) {
+      if (!Object.prototype.hasOwnProperty.call(VOLUME12_C03_ACHIEVEMENT_MAP, aId)) continue;
+      if (!rec || typeof rec !== 'object') continue;
+      if (rec.rewarded === true || isValidNowTimestamp(rec.unlockedAt)) {
+        c03CollectionAchievements[aId] = {
+          rewarded: rec.rewarded === true,
+          unlockedAt: isValidNowTimestamp(rec.unlockedAt) ? Math.floor(rec.unlockedAt) : 0,
+        };
+      }
+    }
+  }
+
+  const c03SettledSources: Record<string, Volume12C03SettledSourceRecord> = {};
+  if (src.c03SettledSources && typeof src.c03SettledSources === 'object' && !Array.isArray(src.c03SettledSources)) {
+    for (const [sId, rec] of Object.entries(src.c03SettledSources)) {
+      const spec = VOLUME12_C03_REWARD_LEDGER_MAP[sId];
+      if (!spec || !rec || typeof rec !== 'object') continue;
+      if (!isValidNowTimestamp(rec.settledAt)) continue;
+      c03SettledSources[sId] = {
+        settlementSourceId: spec.settlementSourceId,
+        settledAt: Math.floor(rec.settledAt),
+        copper:
+          typeof rec.copper === 'number' && Number.isFinite(rec.copper) && rec.copper >= 0
+            ? Math.floor(rec.copper)
+            : spec.copper,
+        category: spec.category,
+      };
+    }
+  }
+
+  return {
+    c03CompletedNodes,
+    c03SideQuests,
+    c03HiddenEventsCompleted,
+    c03PuzzleProgress,
+    c03RepeatCooldowns,
+    c03PrepFlags,
+    calmBreathReadyAtMs,
+    c03Relics,
+    c03CollectionAchievements,
+    c03SettledSources,
+  };
+}
+
 export function cloneVolume12State(
   src?: Partial<Volume12State>,
   evidence?: Volume12AnlanEvidenceContext
@@ -4423,6 +4631,7 @@ export function cloneVolume12State(
       };
     })(),
     v12GatherLedger: sanitizeV12GatherLedger(src.v12GatherLedger),
+    ...sanitizeVolume12C03StateFields(src, isValidNowTimestamp(evidenceNow) ? evidenceNow : undefined),
     canonBeyondJidaoAutoBreakBlocked: true,
     lastActionNote:
       authReconcile.reconciled && authReconcile.reason

@@ -7,6 +7,7 @@ import {
 } from '../data/titlesData';
 import { GameState } from '../types';
 import { ensureCombatBuildState } from './combatBuildSystem';
+import { isV12C03StageActivatedInBuild } from './volume12Content03System';
 import { checkGlobalStateMutationAllowed } from './volume12System';
 
 export interface TitleBonusSummary {
@@ -160,6 +161,12 @@ export function getTitleLibraryEntries(state: GameState): Array<{
         equipped: summary.activeTitle === name,
       };
     })
+    .filter(
+      (entry) =>
+        entry.owned ||
+        !entry.def.pendingActivationStage ||
+        isV12C03StageActivatedInBuild(entry.def.pendingActivationStage)
+    )
     .sort((a, b) => {
       if (a.equipped !== b.equipped) return a.equipped ? -1 : 1;
       if (a.owned !== b.owned) return a.owned ? -1 : 1;
