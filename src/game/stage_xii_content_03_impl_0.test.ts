@@ -389,15 +389,14 @@ describe('Stage XII-CONTENT-03-IMPL-0 · T01-T20 Verification Suite', () => {
     const now = 1_765_000_000_000;
     const state = createPreparedV12State('未激活隔离验证', now);
 
-    // 1. New boss locked until IMPL-B
+    // 1. Ancestor shadow boss is now unlocked in IMPL-B (subject to P2 & respawn limits)
     const bossCheck = checkBossAvailability(state, VOLUME12_MONSTERS.v12_boss_ancestor_remnant_shadow, now);
-    assert.equal(bossCheck.available, false);
-    assert.ok((bossCheck.reason ?? '').includes('IMPL-B'));
+    assert.equal(bossCheck.available, true);
 
-    // 2. IMPL-A active in build while IMPL-B / IMPL-C (including delayed L2 continuous nodes & calmBreath) remain dormant
+    // 2. IMPL-A & IMPL-B active in build while IMPL-C (including delayed L2 continuous nodes & calmBreath) remain dormant
     assert.equal(isV12C03StageActivatedInBuild('IMPL-0'), true);
     assert.equal(isV12C03StageActivatedInBuild('IMPL-A'), true);
-    assert.equal(isV12C03StageActivatedInBuild('IMPL-B'), false);
+    assert.equal(isV12C03StageActivatedInBuild('IMPL-B'), true);
     assert.equal(isV12C03StageActivatedInBuild('IMPL-C'), false);
 
     assert.equal(getV12C03AssetActivationStatus('node', 'node_v12_m10_nameless_warden_camp')?.activatedInCurrentBuild, true);

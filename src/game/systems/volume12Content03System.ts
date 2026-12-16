@@ -88,6 +88,7 @@ const CURRENT_ACTIVE_STAGES: ReadonlySet<Volume12C03ActivationStage> = new Set([
   'LEGACY_ACTIVE',
   'IMPL-0',
   'IMPL-A',
+  'IMPL-B',
 ]);
 
 /**
@@ -1143,12 +1144,13 @@ export function getV12C03MainQuestProgressSnapshot(
     const isAncestorShadow =
       (obj.type === 'kill' || obj.type === 'boss') &&
       obj.targetId === 'v12_boss_ancestor_remnant_shadow';
+    const ancestorShadowBlocked = isAncestorShadow && !isV12C03StageActivatedInBuild('IMPL-B');
     let cur = 0;
     if (kind === 'original' && questStatus === 'claimed') {
       cur = obj.required;
     } else if (kind === 'original' && qEntry && typeof qEntry.progress[idx] === 'number') {
       cur = Math.min(obj.required, Math.max(0, qEntry.progress[idx]));
-    } else if (!isAncestorShadow) {
+    } else if (!ancestorShadowBlocked) {
       if (obj.type === 'explore') {
         cur = completedNodes.has(obj.targetId) ? obj.required : 0;
       } else if (obj.type === 'puzzle') {
@@ -1156,7 +1158,10 @@ export function getV12C03MainQuestProgressSnapshot(
       } else if (obj.type === 'boss') {
         cur = defeatedBosses.has(obj.targetId) ? 1 : 0;
       } else if (obj.type === 'kill') {
-        const kills = state.codex?.monsters?.[obj.targetId] ?? 0;
+        const kills = Math.max(
+          state.codex?.monsters?.[obj.targetId] ?? 0,
+          defeatedBosses.has(obj.targetId) ? 1 : 0
+        );
         cur = Math.min(obj.required, Math.max(0, kills));
       }
     }
@@ -1168,7 +1173,7 @@ export function getV12C03MainQuestProgressSnapshot(
       required: obj.required,
       current: cur,
       done: cur >= obj.required,
-      ...(isAncestorShadow
+      ...(ancestorShadowBlocked
         ? {
             blockedStage: 'IMPL-B' as const,
             note: '需 IMPL-B 启用始祖残力道影（v12_boss_ancestor_remnant_shadow）与第 4 类有限复生机制；不阻塞旧主线与 XII-17',

@@ -1675,7 +1675,7 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                     )}
                     {VOLUME12_C03_PUZZLE_MAP[activePuzzle.id]?.optionalPrepMitigation && (
                       <div className="text-[11px] text-[#E2C896] bg-[#1A1E28] px-3 py-1.5 border border-[#C9A96E]/25 rounded-xs">
-                        可选战前准备：{VOLUME12_C03_PUZZLE_MAP[activePuzzle.id].optionalPrepMitigation!.label}（实际战斗削弱效果由 IMPL-B 启用，解谜记录独立保存）
+                        可选战前准备：{VOLUME12_C03_PUZZLE_MAP[activePuzzle.id].optionalPrepMitigation!.label}（实战削弱已在 IMPL-B 启用，解谜记录独立保存）
                       </div>
                     )}
 
@@ -1915,7 +1915,7 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
 
               {(state.volume12?.c03PrepFlags?.length ?? 0) > 0 && (
                 <div className="text-[11px] text-[#7EC8A7]">
-                  已取得外围战前准备旗标：{state.volume12!.c03PrepFlags!.length} 项（削弱机制由 IMPL-B 启用）
+                  已取得外围战前准备旗标：{state.volume12!.c03PrepFlags!.length} 项（实战削弱已在 IMPL-B 启用）
                 </div>
               )}
             </section>

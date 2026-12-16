@@ -83,6 +83,17 @@ import {
   isMultiPhaseMonster,
   tickBossPhaseTimers,
 } from './bossPhaseEngine';
+import {
+  applyV12C03NonPhaseDamage,
+  clearV12C03CombatRuntime,
+  consumeV12C03SpecialAttackOnSwing,
+  getV12C03BossRuntimeModifiers,
+  initV12C03MechState,
+  initV12C03RevivalState,
+  recordV12C03EffectiveBossAttack,
+  tickV12C03CombatMechanics,
+} from './volume12C03CombatMech';
+import { isV12C03StageActivatedInBuild } from './volume12Content03System';
 import { grantPlotFlag } from './plotProgressSystem';
 import { applyV11CorruptionBurst } from './v11CorruptionSystem';
 
@@ -134,7 +145,7 @@ export function checkBossAvailability(
   if (monster.modId && !isModEnabled(state, monster.modId)) {
     return { available: false, reason: '该敌人属于未启用的 Mod 扩展包。' };
   }
-  if (monster.pendingMechanicStage) {
+  if (monster.pendingMechanicStage && !isV12C03StageActivatedInBuild(monster.pendingMechanicStage)) {
     return {
       available: false,
       reason: `【${monster.name}】战斗机制将在 ${monster.pendingMechanicStage} 阶段启用，当前版本暂未开放挑战。`,
@@ -309,6 +320,7 @@ export function stopActivityIfLeavingCombatMap(state: GameState, nextMapId: stri
     state.combat.activeMonsterId = null;
     state.combat.respawnTimer = 0;
     state.combat.bossPhaseState = undefined;
+    clearV12C03CombatRuntime(state);
     state.combat.daoRuntime = undefined;
     return true;
   }
@@ -404,6 +416,8 @@ export function startCombatActivity(
         v12AncestorAttenuation: evaluateV12AncestorCounterAttenuation(state, monster),
       })
     : undefined;
+  state.combat.c03Revival = initV12C03RevivalState(state, monster);
+  state.combat.c03Mech = initV12C03MechState(state, monster);
   state.combat.daoRuntime = undefined;
 
   // Auto-switch preset on boss if configured
@@ -519,6 +533,36 @@ export function tickCombat(
   return combatFrame(state, dt, rng, now);
 }
 
+function applyNonPhasePlayerDamageWithC03(
+  state: GameState,
+  monster: MonsterDefinition,
+  rawDmg: number,
+  logFn: typeof appendLog
+): { hpDamageDealt: number; shieldDamageDealt: number } {
+  if (!state.combat.c03Mech && !state.combat.c03Revival) {
+    const prevHp = state.combat.monsterHp;
+    const nextHp = Math.max(0, prevHp - rawDmg);
+    state.combat.monsterHp = nextHp;
+    return { hpDamageDealt: Math.max(0, prevHp - nextHp), shieldDamageDealt: 0 };
+  }
+  const prevHp = state.combat.monsterHp;
+  const res = applyV12C03NonPhaseDamage(
+    monster,
+    prevHp,
+    rawDmg,
+    state.combat.c03Mech,
+    state.combat.c03Revival
+  );
+  state.combat.monsterHp = res.nextMonsterHp;
+  for (const l of res.logs) {
+    logFn(state, 'combat', l.message, l.highlight);
+  }
+  return {
+    hpDamageDealt: res.hpDamageDealt,
+    shieldDamageDealt: res.shieldDamageDealt,
+  };
+}
+
 // A snapshot is only accepted inside an isolated encounter. The caller owns offline loot.
 function combatFrame(state: GameState, dt: number, rng: () => number, now?: number,
   snapshot?: { monster: MonsterDefinition; stats: DerivedStats; deferLoot: boolean }) {
@@ -536,6 +580,7 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
       state.combat.monsterMaxHp = 0;
       state.combat.respawnTimer = 0;
       state.combat.bossPhaseState = undefined;
+      clearV12C03CombatRuntime(state);
       state.combat.daoRuntime = undefined;
     }
     return result;
@@ -546,6 +591,7 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
     state.activity = { type: 'idle' };
     state.combat.activeMonsterId = null;
     state.combat.bossPhaseState = undefined;
+    clearV12C03CombatRuntime(state);
     state.combat.daoRuntime = undefined;
     return result;
   }
@@ -573,6 +619,7 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
       state.combat.monsterMaxHp = 0;
       state.combat.respawnTimer = 0;
       state.combat.bossPhaseState = undefined;
+      clearV12C03CombatRuntime(state);
       state.combat.daoRuntime = undefined;
       return result;
     }
@@ -641,6 +688,7 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
         state.activity = { type: 'idle' };
         state.combat.activeMonsterId = null;
         state.combat.bossPhaseState = undefined;
+        clearV12C03CombatRuntime(state);
         state.combat.daoRuntime = undefined;
         appendLog(state, 'combat', '当前区域目标已进入重生冷却，已自动暂停挂机。', 'gold');
         return result;
@@ -656,6 +704,8 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
             v12AncestorAttenuation: evaluateV12AncestorCounterAttenuation(state, nextMob),
           })
         : undefined;
+      state.combat.c03Revival = initV12C03RevivalState(state, nextMob);
+      state.combat.c03Mech = initV12C03MechState(state, nextMob);
       if (nextMob.tier === 'treasure') {
         appendLog(state, 'combat', `奇遇！遭遇珍宝怪物【${nextMob.name}】！`, 'rare');
       }
@@ -681,6 +731,7 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
     state.activity = { type: 'idle' };
     state.combat.activeMonsterId = null;
     state.combat.bossPhaseState = undefined;
+    clearV12C03CombatRuntime(state);
     state.combat.daoRuntime = undefined;
     return result;
   }
@@ -689,7 +740,7 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
     return result;
   }
 
-  // Ensure multi-phase Boss runtime state & tick phase timers/skills
+  // Ensure multi-phase Boss & C03 mechanism/revival runtime state
   const isMultiPhase = isMultiPhaseMonster(monster);
   if (isMultiPhase) {
     if (!state.combat.bossPhaseState || state.combat.bossPhaseState.monsterId !== monster.id) {
@@ -701,6 +752,32 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
     state.combat.bossPhaseState = undefined;
   }
 
+  if (!state.combat.c03Revival) {
+    const revInit = initV12C03RevivalState(state, monster);
+    if (revInit) state.combat.c03Revival = revInit;
+  }
+  if (!state.combat.c03Mech || state.combat.c03Mech.monsterId !== monster.id) {
+    state.combat.c03Mech = initV12C03MechState(state, monster);
+  }
+
+  // Finite revival recondense pause: both sides pause attacks while ambient corruption continues
+  if (state.combat.c03Revival && state.combat.c03Revival.recondensingRemainingSec > 0) {
+    const prevRec = state.combat.c03Revival.recondensingRemainingSec;
+    const nextRec = Math.max(0, Math.round((prevRec - dt) * 1e9) / 1e9);
+    state.combat.c03Revival.recondensingRemainingSec = nextRec;
+    if (nextRec <= 0) {
+      appendLog(state, 'combat', `【重凝完毕】${monster.name} 灰雾重组完成，战斗继续！`, 'gold');
+    }
+    return result;
+  }
+
+  if (state.combat.c03Mech) {
+    const mechTick = tickV12C03CombatMechanics(state, monster, dt);
+    for (const l of mechTick.logs) {
+      appendLog(state, 'combat', l.message, l.highlight);
+    }
+  }
+
   const effBossStats = isMultiPhase
     ? getEffectiveBossStats(monster, state.combat.bossPhaseState)
     : {
@@ -710,6 +787,11 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
         dmgReductionBonus: 0,
         ignoreDefRate: monster.ignoreDefRate ?? 0,
       };
+  const v12C03Mods = getV12C03BossRuntimeModifiers(
+    monster,
+    state.combat.bossPhaseState,
+    state.combat.c03Mech
+  );
 
   if (isMultiPhase && state.combat.bossPhaseState) {
     state.combat.monsterHp = advanceBossMechanics(state, monster, state.combat.bossPhaseState, state.combat.monsterHp, dt);
@@ -720,8 +802,13 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
       state.combat.lastMonsterHitAt = resolvedNow;
       const rawIgnoreDef = Math.max(0, Math.min(0.95, effBossStats.ignoreDefRate + (sk.ignoreDefBonus ?? 0)));
       const ignoreDef = rawIgnoreDef * (1 - (stats.daoIgnoreEnemyPen ?? 0));
-      const effectivePlayerDef = Math.max(0, stats.def * (1 - ignoreDef));
-      const rawSkDmg = Math.max(1, effBossStats.atk * sk.dmgMultiplier - effectivePlayerDef * 0.65);
+      const effectivePlayerDef = Math.max(
+        0,
+        stats.def * (1 - ignoreDef) * (1 - v12C03Mods.playerDefSuppressRatio)
+      );
+      const effectiveSkBossAtk =
+        v12C03Mods.xiandiAtkOverride ?? effBossStats.atk * v12C03Mods.atkMult;
+      const rawSkDmg = Math.max(1, effectiveSkBossAtk * sk.dmgMultiplier - effectivePlayerDef * 0.65);
       const v11DmgTakenMult = getV11CorruptionDamageTakenMult(state, monster, state.activity.mapId);
       const v12MechSk = evaluateV12CombatMechFactor(state, monster);
       let skDmg = Math.max(
@@ -735,7 +822,18 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
         if (hasDao && hasDaoKeystone(stats, 'body_max_hit_cap_10pct')) {
           skDmg = Math.min(skDmg, Math.max(1, Math.round(stats.maxHp * DAO_KS.maxHitCapPct)));
         }
+        const preSkHp = state.currentHp;
         state.currentHp = Math.max(0, state.currentHp - skDmg);
+        const actualSkDealt = preSkHp - state.currentHp;
+        if (actualSkDealt > 0 && state.combat.c03Mech) {
+          const effAtkRes = recordV12C03EffectiveBossAttack(
+            monster,
+            state.combat.monsterHp,
+            state.combat.c03Mech,
+            { actualPlayerHpDamage: actualSkDealt, wasSpecialAttack: false }
+          );
+          for (const l of effAtkRes.logs) appendLog(state, 'combat', l.message, l.highlight);
+        }
         appendLog(
           state,
           'combat',
@@ -763,6 +861,7 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
         state.activity = { type: 'idle' };
         state.combat.activeMonsterId = null;
         state.combat.bossPhaseState = undefined;
+        clearV12C03CombatRuntime(state);
         state.combat.daoRuntime = undefined;
         if (retreatTarget.isV11SafeHub && !state.unlockedMaps.includes(retreatTarget.mapId)) {
           state.unlockedMaps.push(retreatTarget.mapId);
@@ -1018,6 +1117,7 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
 
       let dealtForLeech = effectiveAttackDmg;
       if (isMultiPhase && state.combat.bossPhaseState) {
+        const preNirvana = Boolean(state.combat.c03Mech?.phoenixNirvanaUsed);
         const compressed = applyV11PhaseDamageCompression(effectiveAttackDmg, monster);
         const compressedDmg = Math.max(
           1,
@@ -1030,6 +1130,15 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
           compressedDmg,
           { state, v12AncestorAttenuation: evaluateV12AncestorCounterAttenuation(state, monster) }
         );
+        if (!preNirvana && state.combat.c03Mech?.phoenixNirvanaUsed) {
+          const nRatio = state.combat.c03Mech.prepSnapshot.individualPrepActive ? '15%' : '20%';
+          appendLog(
+            state,
+            'combat',
+            `【不祥涅槃】${monster.name} 护盾耗尽瞬间触发涅槃恢复（单次恢复 ${nRatio} 最大HP）！`,
+            'cinnabar'
+          );
+        }
         state.combat.monsterHp = !plateauWindowOpen
           ? Math.max(1, pRes.nextMonsterHp)
           : pRes.nextMonsterHp;
@@ -1094,13 +1203,17 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
           1,
           Math.round(applyV11HardMaxHitCap(effectiveAttackDmg, monster))
         );
-        dealtForLeech = cappedFinalDmg;
-        const rawNextHp = Math.max(0, state.combat.monsterHp - cappedFinalDmg);
-        state.combat.monsterHp = !plateauWindowOpen ? Math.max(1, rawNextHp) : rawNextHp;
+        const c03DmgRes = applyNonPhasePlayerDamageWithC03(state, monster, cappedFinalDmg, appendLog);
+        if (!plateauWindowOpen && state.combat.monsterHp < 1) {
+          state.combat.monsterHp = 1;
+        }
+        const totalDealt = c03DmgRes.hpDamageDealt + c03DmgRes.shieldDamageDealt;
+        dealtForLeech = totalDealt > 0 ? totalDealt : cappedFinalDmg;
+        const shieldTag = c03DmgRes.shieldDamageDealt > 0 ? `（破盾 ${formatCompactCn(c03DmgRes.shieldDamageDealt)}）` : '';
         state.combat.lastDamageText =
           tags.length > 0
-            ? `${tags.join('·')} -${formatCompactCn(cappedFinalDmg)}`
-            : `-${formatCompactCn(cappedFinalDmg)}`;
+            ? `${tags.join('·')} -${formatCompactCn(dealtForLeech)}`
+            : `-${formatCompactCn(dealtForLeech)}`;
         const elTag =
           elCalc.relation === 'overcome' && attackElement
             ? `（${ELEMENT_LABELS[attackElement].name}克制${resonanceTag}）`
@@ -1109,7 +1222,7 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
         appendLog(
           state,
           'combat',
-          `你${moveLabel}命中 ${monster.name}${elTag}，造成 ${formatCompactCn(cappedFinalDmg)} 点${tags.length > 0 ? tags.join('/') : ''}伤害。`,
+          `你${moveLabel}命中 ${monster.name}${elTag}，造成 ${formatCompactCn(dealtForLeech)} 点${tags.length > 0 ? tags.join('/') : ''}伤害${shieldTag}。`,
           isCrit || executeTriggered ? 'cinnabar' : comboTriggered ? 'gold' : undefined
         );
       }
@@ -1155,15 +1268,30 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
       if (!snapshot?.deferLoot) handleMonsterDefeated(state, monster, rng, resolvedNow);
       return result;
     }
+    if (state.combat.c03Revival && state.combat.c03Revival.recondensingRemainingSec > 0) {
+      return result;
+    }
   }
 
   // Monster Attack Tick
+  const postHitMods = getV12C03BossRuntimeModifiers(
+    monster,
+    state.combat.bossPhaseState,
+    state.combat.c03Mech
+  );
   state.combat.monsterAttackTimer += dt;
-  const monsterInterval = Math.max(0.5, 1 / Math.max(0.3, effBossStats.attackSpeed));
+  const monsterInterval = Math.max(
+    0.5,
+    1 / Math.max(0.3, effBossStats.attackSpeed * postHitMods.speedMult)
+  );
   if (state.combat.monsterAttackTimer >= monsterInterval) {
     state.combat.monsterAttackTimer -= monsterInterval;
     result.monsterHit = true;
     state.combat.lastMonsterHitAt = resolvedNow;
+    const specialSwing = consumeV12C03SpecialAttackOnSwing(monster, state.combat.c03Mech);
+    for (const l of specialSwing.logs) {
+      appendLog(state, 'combat', l.message, l.highlight);
+    }
 
     const rawIgnoreDodge = Math.max(0, Math.min(0.95, monster.ignoreDodgeRate ?? 0));
     const ignoreDodge = hasDao
@@ -1209,6 +1337,7 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
               Math.round(applyV11HardMaxHitCap(Math.round(stats.atk * DAO_KS.dodgeStrikeMult), monster))
             );
             if (isMultiPhase && state.combat.bossPhaseState) {
+              const preNirvana = Boolean(state.combat.c03Mech?.phoenixNirvanaUsed);
               const compressed = Math.max(
                 1,
                 Math.round(applyV11HardMaxHitCap(applyV11PhaseDamageCompression(strikeDmg, monster), monster))
@@ -1220,13 +1349,16 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
                 compressed,
                 { state, v12AncestorAttenuation: evaluateV12AncestorCounterAttenuation(state, monster) }
               );
+              if (!preNirvana && state.combat.c03Mech?.phoenixNirvanaUsed) {
+                appendLog(state, 'combat', `【不祥涅槃】${monster.name} 护盾耗尽瞬间触发涅槃恢复！`, 'cinnabar');
+              }
               state.combat.monsterHp = sRes.nextMonsterHp;
               if (sRes.phaseCorruptionBurst > 0) {
                 const burst = applyV11CorruptionBurst(state, sRes.phaseCorruptionBurst, `${monster.name}·换阶`);
                 if (burst.triggeredCriticalRetreat) return result;
               }
             } else {
-              state.combat.monsterHp = Math.max(0, state.combat.monsterHp - strikeDmg);
+              applyNonPhasePlayerDamageWithC03(state, monster, strikeDmg, appendLog);
             }
             appendLog(
               state,
@@ -1236,7 +1368,10 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
             );
             if (state.combat.monsterHp <= 0) {
               result.killed = true;
-              if (!snapshot?.deferLoot) handleMonsterDefeated(state, monster, rng);
+              if (!snapshot?.deferLoot) handleMonsterDefeated(state, monster, rng, resolvedNow);
+              return result;
+            }
+            if (state.combat.c03Revival && state.combat.c03Revival.recondensingRemainingSec > 0) {
               return result;
             }
           }
@@ -1257,6 +1392,7 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
           )
         );
         if (isMultiPhase && state.combat.bossPhaseState) {
+          const preNirvana = Boolean(state.combat.c03Mech?.phoenixNirvanaUsed);
           const compressedCounter = Math.max(
             1,
             Math.round(applyV11HardMaxHitCap(applyV11PhaseDamageCompression(counterHit, monster), monster))
@@ -1268,13 +1404,16 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
             compressedCounter,
             { state, v12AncestorAttenuation: evaluateV12AncestorCounterAttenuation(state, monster) }
           );
+          if (!preNirvana && state.combat.c03Mech?.phoenixNirvanaUsed) {
+            appendLog(state, 'combat', `【不祥涅槃】${monster.name} 护盾耗尽瞬间触发涅槃恢复！`, 'cinnabar');
+          }
           state.combat.monsterHp = cRes.nextMonsterHp;
           if (cRes.phaseCorruptionBurst > 0) {
             const burst = applyV11CorruptionBurst(state, cRes.phaseCorruptionBurst, `${monster.name}·换阶`);
             if (burst.triggeredCriticalRetreat) return result;
           }
         } else {
-          state.combat.monsterHp = Math.max(0, state.combat.monsterHp - counterHit);
+          applyNonPhasePlayerDamageWithC03(state, monster, counterHit, appendLog);
         }
         const label = kpBonus.hasDodgeCounter ? '鲲鹏极速反掠' : '身法掠影反击';
         appendLog(
@@ -1285,7 +1424,10 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
         );
         if (state.combat.monsterHp <= 0) {
           result.killed = true;
-          if (!snapshot?.deferLoot) handleMonsterDefeated(state, monster, rng);
+          if (!snapshot?.deferLoot) handleMonsterDefeated(state, monster, rng, resolvedNow);
+          return result;
+        }
+        if (state.combat.c03Revival && state.combat.c03Revival.recondensingRemainingSec > 0) {
           return result;
         }
       } else {
@@ -1301,9 +1443,14 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
       const resRatio = monster.element ? Math.min(0.45, stats.elementRes[monster.element] ?? 0) : 0;
       const rawIgnoreDef = Math.max(0, Math.min(0.95, effBossStats.ignoreDefRate));
       const ignoreDef = hasDao ? rawIgnoreDef * (1 - (stats.daoIgnoreEnemyPen ?? 0)) : rawIgnoreDef;
-      const effectivePlayerDef = Math.max(0, stats.def * (1 - ignoreDef));
+      const effectivePlayerDef = Math.max(
+        0,
+        stats.def * (1 - ignoreDef) * (1 - postHitMods.playerDefSuppressRatio)
+      );
+      const effectiveMonsterAtk =
+        postHitMods.xiandiAtkOverride ?? effBossStats.atk * postHitMods.atkMult;
       const defCoeff = monster.isV11WeirdEntity ? 0.72 : 0.65;
-      const rawMonsterDmg = Math.max(1, effBossStats.atk - effectivePlayerDef * defCoeff);
+      const rawMonsterDmg = Math.max(1, effectiveMonsterAtk - effectivePlayerDef * defCoeff);
       const mitCap = hasDao && stats.dmgReduction > 0.55 ? Math.min(0.85, stats.dmgReduction + 0.23) : 0.78;
       const totalMitigation = Math.min(
         mitCap,
@@ -1324,7 +1471,23 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
       if (hasDao && hasDaoKeystone(stats, 'body_max_hit_cap_10pct')) {
         dmg = Math.min(dmg, Math.max(1, Math.round(stats.maxHp * DAO_KS.maxHitCapPct)));
       }
+      const preHitPlayerHp = state.currentHp;
       state.currentHp = Math.max(0, state.currentHp - dmg);
+      const actualHitPlayerDealt = preHitPlayerHp - state.currentHp;
+      if (actualHitPlayerDealt > 0 && state.combat.c03Mech) {
+        const effAtkRes = recordV12C03EffectiveBossAttack(
+          monster,
+          state.combat.monsterHp,
+          state.combat.c03Mech,
+          {
+            actualPlayerHpDamage: actualHitPlayerDealt,
+            wasSpecialAttack: specialSwing.wasSpecialAttack,
+          }
+        );
+        for (const l of effAtkRes.logs) {
+          appendLog(state, 'combat', l.message, l.highlight);
+        }
+      }
 
       const { next: nextDef } = addSkillXp(
         state.skills.defense,
@@ -1349,6 +1512,7 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
           )
         );
         if (isMultiPhase && state.combat.bossPhaseState) {
+          const preNirvana = Boolean(state.combat.c03Mech?.phoenixNirvanaUsed);
           const compressed = Math.max(
             1,
             Math.round(applyV11HardMaxHitCap(applyV11PhaseDamageCompression(reflectDmg, monster), monster))
@@ -1360,13 +1524,16 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
             compressed,
             { state, v12AncestorAttenuation: evaluateV12AncestorCounterAttenuation(state, monster) }
           );
+          if (!preNirvana && state.combat.c03Mech?.phoenixNirvanaUsed) {
+            appendLog(state, 'combat', `【不祥涅槃】${monster.name} 护盾耗尽瞬间触发涅槃恢复！`, 'cinnabar');
+          }
           state.combat.monsterHp = rRes.nextMonsterHp;
           if (rRes.phaseCorruptionBurst > 0) {
             const burst = applyV11CorruptionBurst(state, rRes.phaseCorruptionBurst, `${monster.name}·换阶`);
             if (burst.triggeredCriticalRetreat) return result;
           }
         } else {
-          state.combat.monsterHp = Math.max(0, state.combat.monsterHp - reflectDmg);
+          applyNonPhasePlayerDamageWithC03(state, monster, reflectDmg, appendLog);
         }
         appendLog(
           state,
@@ -1376,7 +1543,10 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
         );
         if (state.combat.monsterHp <= 0) {
           result.killed = true;
-          if (!snapshot?.deferLoot) handleMonsterDefeated(state, monster, rng);
+          if (!snapshot?.deferLoot) handleMonsterDefeated(state, monster, rng, resolvedNow);
+          return result;
+        }
+        if (state.combat.c03Revival && state.combat.c03Revival.recondensingRemainingSec > 0) {
           return result;
         }
       }
@@ -1393,6 +1563,7 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
           )
         );
         if (isMultiPhase && state.combat.bossPhaseState) {
+          const preNirvana = Boolean(state.combat.c03Mech?.phoenixNirvanaUsed);
           const compressedRetal = Math.max(
             1,
             Math.round(applyV11HardMaxHitCap(applyV11PhaseDamageCompression(retal, monster), monster))
@@ -1404,13 +1575,16 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
             compressedRetal,
             { state, v12AncestorAttenuation: evaluateV12AncestorCounterAttenuation(state, monster) }
           );
+          if (!preNirvana && state.combat.c03Mech?.phoenixNirvanaUsed) {
+            appendLog(state, 'combat', `【不祥涅槃】${monster.name} 护盾耗尽瞬间触发涅槃恢复！`, 'cinnabar');
+          }
           state.combat.monsterHp = rRes.nextMonsterHp;
           if (rRes.phaseCorruptionBurst > 0) {
             const burst = applyV11CorruptionBurst(state, rRes.phaseCorruptionBurst, `${monster.name}·换阶`);
             if (burst.triggeredCriticalRetreat) return result;
           }
         } else {
-          state.combat.monsterHp = Math.max(0, state.combat.monsterHp - retal);
+          applyNonPhasePlayerDamageWithC03(state, monster, retal, appendLog);
         }
         appendLog(
           state,
@@ -1420,7 +1594,10 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
         );
         if (state.combat.monsterHp <= 0) {
           result.killed = true;
-          if (!snapshot?.deferLoot) handleMonsterDefeated(state, monster, rng);
+          if (!snapshot?.deferLoot) handleMonsterDefeated(state, monster, rng, resolvedNow);
+          return result;
+        }
+        if (state.combat.c03Revival && state.combat.c03Revival.recondensingRemainingSec > 0) {
           return result;
         }
       }
@@ -1442,6 +1619,7 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
         state.activity = { type: 'idle' };
         state.combat.activeMonsterId = null;
         state.combat.bossPhaseState = undefined;
+        clearV12C03CombatRuntime(state);
         state.combat.daoRuntime = undefined;
         if (retreatTarget.isV11SafeHub && !state.unlockedMaps.includes(retreatTarget.mapId)) {
           state.unlockedMaps.push(retreatTarget.mapId);
@@ -1465,26 +1643,39 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
 export function simulatePeriodicEncounter(state: GameState, monster: MonsterDefinition,
   stats: DerivedStats, seconds: number, now: number, rng: () => number, mode: 'online' | 'offline') {
   const s = structuredClone(state);
+  const needsPhase = isMultiPhaseMonster(monster);
   const live = s.activity.type === 'combat' && s.combat.activeMonsterId === monster.id &&
-    s.combat.bossPhaseState?.monsterId === monster.id && s.combat.monsterHp > 0;
+    (!needsPhase || s.combat.bossPhaseState?.monsterId === monster.id) && s.combat.monsterHp > 0;
   if (!live) {
     s.activity = { type: 'combat', mapId: monster.mapId, monsterId: monster.id, targetTier: monster.tier, autoContinue: false };
-    Object.assign(s.combat, { activeMonsterId: monster.id, monsterHp: monster.hp, monsterMaxHp: monster.hp,
-      respawnTimer: 0, playerAttackTimer: 0, monsterAttackTimer: 0, bossPhaseState: initBossPhaseRuntimeState(monster) });
+    Object.assign(s.combat, {
+      activeMonsterId: monster.id,
+      monsterHp: monster.hp,
+      monsterMaxHp: monster.hp,
+      respawnTimer: 0,
+      playerAttackTimer: 0,
+      monsterAttackTimer: 0,
+      bossPhaseState: needsPhase ? initBossPhaseRuntimeState(monster) : undefined,
+      c03Revival: initV12C03RevivalState(s, monster),
+      c03Mech: initV12C03MechState(s, monster),
+    });
   }
-  const runtime = s.combat.bossPhaseState!;
   const deferLoot = mode === 'offline';
   const snapshot = { monster, stats, deferLoot };
   const count = () => s.inventory.reduce((n, item) => n + item.quantity, 0);
   const before = count();
   let minHp = s.currentHp, elapsedSec = 0, won = false, defeated = false;
+  const c03MechRef = s.combat.c03Mech;
+  const c03RevivalRef = s.combat.c03Revival;
+  const runtime = s.combat.bossPhaseState;
   const limit = Number.isFinite(seconds) ? Math.min(seconds, 1800) : 0;
   const batch = deferLoot ? 5 : 1;
   for (let i = 0; i < Math.ceil(limit * 10); i += batch) {
     for (let j = i; j < Math.min(i + batch, Math.ceil(limit * 10)); j++) {
       const dt = Math.min(0.1, limit - j / 10);
       elapsedSec = Math.min(limit, (j + 1) / 10);
-      won = combatFrame(s, dt, rng, now, snapshot).killed;
+      const tickRes = combatFrame(s, dt, rng, now, snapshot);
+      won = tickRes.killed;
       defeated = !won && (s.activity.type !== 'combat' || s.currentHp <= 0);
       // Kill settlement recalculates the persistent panel. Sample combat HP before that clamp.
       if (!won) minHp = Math.min(minHp, defeated ? 0 : s.currentHp);
@@ -1494,8 +1685,25 @@ export function simulatePeriodicEncounter(state: GameState, monster: MonsterDefi
   }
   const healingItemsConsumed = deferLoot ? before - count() : state.inventory.reduce((n, item) =>
     n + Math.max(0, item.quantity - (s.inventory.find(x => x.uid === item.uid)?.quantity ?? 0)), 0);
+  const mech = s.combat.c03Mech ?? c03MechRef;
+  const finalRevival = s.combat.c03Revival ?? c03RevivalRef;
+  const finalRuntime = s.combat.bossPhaseState ?? runtime;
+  const c03PhasesTriggered = mech
+    ? mech.trueDragonBerserkTriggered
+      ? 3
+      : mech.trueDragonShieldTriggered ||
+          mech.godStoneShieldTriggered ||
+          mech.qilinPhase2Entered ||
+          mech.thunderPhase2Entered ||
+          mech.nineLeafPhase2Entered
+        ? 2
+        : 1
+    : 1;
   return { hp: Math.max(1, s.currentHp), qi: s.currentQi, inventory: s.inventory, won, retreatedByHp: !won, retreatedByCorruption: false, elapsedSec, healingItemsConsumed,
-    phasesTriggered: runtime.triggeredPhaseIndices.length, totals: runtime.channelTotals,
+    phasesTriggered: finalRuntime ? finalRuntime.triggeredPhaseIndices.length : c03PhasesTriggered,
+    totals: finalRuntime?.channelTotals,
+    c03Mech: mech,
+    c03Revival: finalRevival,
     minHp, remaining: s.combat.monsterHp, killDelta: (s.codex.monsters[monster.id] ?? 0)
       - (state.codex.monsters[monster.id] ?? 0) };
 }
@@ -1532,6 +1740,7 @@ function handleMonsterDefeated(
     state.activity = { type: 'idle' };
     state.combat.activeMonsterId = null;
     state.combat.bossPhaseState = undefined;
+    clearV12C03CombatRuntime(state);
     state.combat.daoRuntime = undefined;
     return;
   }
@@ -1657,6 +1866,7 @@ function handleMonsterDefeated(
   );
 
   state.combat.bossPhaseState = undefined;
+  clearV12C03CombatRuntime(state);
   if (monster.onDefeatPlotFlags && monster.onDefeatPlotFlags.length > 0) {
     for (const fl of monster.onDefeatPlotFlags) {
       grantPlotFlag(state, fl);

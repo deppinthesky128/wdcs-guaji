@@ -1,4 +1,5 @@
 import { simulatePeriodicEncounter } from './combatSystem';
+import { isV12C03CombatMechMonster } from './volume12C03CombatMech';
 import { ITEMS } from '../data/items';
 import { isV12OnlineOnlyEndgameTarget } from '../data/volume12WorldData';
 import {
@@ -164,17 +165,34 @@ export function applyDamageWithPhaseLocks(
   );
   let remaining = dmgAfterPhaseRes;
   let shieldDamageDealt = 0;
+  let effectiveCurrentHp = currentHp;
 
   if (runtime.shieldHp > 0) {
     shieldDamageDealt = Math.min(runtime.shieldHp, remaining);
     runtime.shieldHp = Math.max(0, runtime.shieldHp - shieldDamageDealt);
     remaining -= shieldDamageDealt;
     if (runtime.channelTotals) runtime.channelTotals.shieldDamage += shieldDamageDealt;
+    if (
+      monster.id === 'v12_boss_fiend_heavenly_phoenix' &&
+      runtime.currentPhaseIndex === 2 &&
+      runtime.shieldHp <= 0 &&
+      options?.state?.combat.c03Mech &&
+      !options.state.combat.c03Mech.phoenixNirvanaUsed
+    ) {
+      const c03 = options.state.combat.c03Mech;
+      c03.phoenixNirvanaUsed = true;
+      c03.healTriggerCount += 1;
+      const nirvanaRatio = c03.prepSnapshot.individualPrepActive ? 0.15 : 0.2;
+      const healAmt = Math.round(monster.hp * nirvanaRatio);
+      const nextAfterHeal = Math.min(monster.hp, effectiveCurrentHp + healAmt);
+      c03.totalHealAmount += Math.max(0, nextAfterHeal - effectiveCurrentHp);
+      effectiveCurrentHp = nextAfterHeal;
+    }
   }
 
   if (remaining <= 0) {
     return {
-      nextMonsterHp: currentHp,
+      nextMonsterHp: effectiveCurrentHp,
       hpDamageDealt: 0,
       shieldDamageDealt,
       blockedByInvulnerable: false,
@@ -188,7 +206,7 @@ export function applyDamageWithPhaseLocks(
     (p) => !runtime.triggeredPhaseIndices.includes(p.phaseIndex) && p.hpThresholdPct < 1.0
   );
 
-  let nextHp = Math.max(0, currentHp - remaining);
+  let nextHp = Math.max(0, effectiveCurrentHp - remaining);
   let revivalHeal = 0;
   let enteredPhase: BossPhaseDefinition | undefined;
   let phaseCorruptionBurst = 0;
@@ -342,7 +360,10 @@ export function simulateOfflineMultiPhaseBossEncounter(
       healingItemsConsumed: 0,
     };
   }
-  if (monster.phases?.some(p => p.periodicHeal || p.playerOutputDebuff)) {
+  if (
+    monster.phases?.some(p => p.periodicHeal || p.playerOutputDebuff) ||
+    isV12C03CombatMechMonster(monster.id)
+  ) {
     if (!checkGlobalSaveWriteAccess(state, now, '周期首领离线结算').allowed) {
       return { won: false, retreatedByHp: false, retreatedByCorruption: false,
         elapsedSec: 0, phasesTriggered: 0, healingItemsConsumed: 0 };

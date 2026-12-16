@@ -1021,6 +1021,66 @@ export type ActiveActivity =
       mode: 'mortalMeditation' | 'spiritAbsorption' | 'qiBreathingTrain' | 'fiveElementsTrain';
     };
 
+export interface CombatC03RevivalState {
+  classId: string;
+  highestUnlockedTier: 'R0' | 'R1' | 'R2' | 'R3' | 'R4';
+  maxRevivals: number;
+  revivesUsed: number;
+  healRatio: number;
+  recondenseSec: number;
+  recondensingRemainingSec: number;
+  lastRevivalHealAmount: number;
+}
+
+export interface CombatC03MechState {
+  monsterId: string;
+  elapsedSec: number;
+  prepSnapshot: {
+    individualPrepActive: boolean;
+    p08Active: boolean;
+    p09Active: boolean;
+    effectivePrepMultiplier: number;
+    xiandiPhase2AtkMult?: number;
+    jidaoRegenShieldHpRatio?: number;
+    jidaoMarkAtkPctPerLayer?: number;
+  };
+  stacks: number;
+  effectiveAttackCount: number;
+  specialAttackPending: boolean;
+  specialAttackCount: number;
+  domainRemainingSec: number;
+  playerOutputSuppressRemainingSec: number;
+  playerOutputSuppressRatio: number;
+  playerDefSuppressRemainingSec: number;
+  playerDefSuppressRatio: number;
+  godStoneSuppressTimerSec: number;
+  godStoneSuppressIntervalSec: number;
+  godStoneShieldTriggered: boolean;
+  godStoneShieldBroken: boolean;
+  kunpengForm?: 'taiyin' | 'taiyang';
+  kunpengFormTimerSec: number;
+  trueDragonShieldTriggered: boolean;
+  trueDragonBerserkTriggered: boolean;
+  phoenixNirvanaUsed: boolean;
+  qilinHealTimerSec: number;
+  qilinPhase2Entered: boolean;
+  qilinPhase2SuppressClockSec: number;
+  thunderPhase2Entered: boolean;
+  thunderMode?: 'charge' | 'burst';
+  thunderTimerSec: number;
+  guThreshold60Used: boolean;
+  guThreshold25Used: boolean;
+  guRewindCount: number;
+  nineLeafPhase2Entered: boolean;
+  anlanRegenShieldTimerSec: number;
+  anlanRegenShieldSuccessCount: number;
+  shieldHp: number;
+  shieldMaxHp: number;
+  periodicTriggerCount: number;
+  healTriggerCount: number;
+  totalHealAmount: number;
+}
+
 export interface CombatRuntimeState {
   activeMonsterId: string | null;
   monsterHp: number;
@@ -1037,6 +1097,10 @@ export interface CombatRuntimeState {
   sessionCopper: number;
   /** Active multi-phase Boss runtime state (undefined for single-phase / V1-V10 monsters) */
   bossPhaseState?: BossPhaseRuntimeState;
+  /** IMPL-B C03 finite revival ephemeral runtime state */
+  c03Revival?: CombatC03RevivalState;
+  /** IMPL-B C03 Ten Fiends & Anlan independent mechanics ephemeral runtime state */
+  c03Mech?: CombatC03MechState;
   /** 仙途道树 keystone runtime counters (ephemeral, optional for old saves) */
   daoRuntime?: DaoCombatRuntime;
 }

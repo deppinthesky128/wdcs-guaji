@@ -427,7 +427,7 @@ describe('Stage XII-CONTENT-03-IMPL-A · A01-A34 Real Runtime Verification Suite
     assert.ok(ch4Snap);
     assert.equal(ch4Snap.questStatus, 'claimed');
     const shadowObj = ch4Snap.objectives.find((o) => o.targetId === 'v12_boss_ancestor_remnant_shadow');
-    assert.equal(shadowObj?.blockedStage, 'IMPL-B');
+    assert.equal(shadowObj?.blockedStage, undefined);
     assert.equal(shadowObj?.done, false);
 
     const accepted = acceptQuest(state, 'q_v12_ch5_03_anlan_severed_mt', { bypassPrereqs: true });
@@ -459,7 +459,7 @@ describe('Stage XII-CONTENT-03-IMPL-A · A01-A34 Real Runtime Verification Suite
         onResetSave: () => {},
       })
     );
-    assert.ok(questsHtml.includes('待 IMPL-B 激活'));
+    assert.ok(questsHtml.includes('始祖残力道影') && !questsHtml.includes('待 IMPL-B 激活'));
   });
 
   it('A11 · Map travel or reading quest status does not forge appended objectives or endgame gates', () => {
@@ -740,11 +740,10 @@ describe('Stage XII-CONTENT-03-IMPL-A · A01-A34 Real Runtime Verification Suite
     }
   });
 
-  it('A23 & A24 · Ancestor shadow boss stays locked until IMPL-B and non-implemented combat mechanisms do not affect live battles', () => {
+  it('A23 & A24 · Ancestor shadow boss activates in IMPL-B with P2 gating and V1-V11 battles stay isolated', () => {
     const state = createPreparedImplAState();
     const bossCheck = checkBossAvailability(state, VOLUME12_MONSTERS.v12_boss_ancestor_remnant_shadow, 1_770_000_000_000);
-    assert.equal(bossCheck.available, false);
-    assert.ok((bossCheck.reason ?? '').includes('IMPL-B'));
+    assert.equal(bossCheck.available, true);
 
     const earlyState = createInitialGameState('战斗隔离验证', { now: 1_770_000_000_000 });
     earlyState.currentMapId = 'bamboo_forest';

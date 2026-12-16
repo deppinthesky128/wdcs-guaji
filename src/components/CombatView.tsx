@@ -39,6 +39,7 @@ import {
   isV12Map,
   V12_CORRUPTION_RESIST_CAP,
 } from '../game/systems/volume12System';
+import { getV12C03CombatHudSnapshot } from '../game/systems/volume12C03CombatMech';
 import { getDropPityKey, getDropPityThreshold } from '../game/systems/pityAndSupplySystem';
 import {
   AutoCombatStrategy,
@@ -366,6 +367,44 @@ export const CombatView: React.FC<CombatViewProps> = ({
                     )}
                   </div>
                 )}
+
+                {(() => {
+                  const c03Hud = getV12C03CombatHudSnapshot(state, activeMob);
+                  if (!c03Hud) return null;
+                  return (
+                    <div
+                      data-testid="combat-v12-c03-hud"
+                      className="p-2.5 bg-[#141822] border border-[#C9A96E]/30 rounded-xs space-y-1.5 text-xs"
+                    >
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <span className="font-semibold text-[#E2C896]">{c03Hud.title}</span>
+                        {c03Hud.formalMechanismTag && (
+                          <span className="text-[11px] text-[#A8A090]">
+                            {c03Hud.formalMechanismTag}
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px]">
+                        {c03Hud.items.map((item) => (
+                          <span
+                            key={item.label}
+                            className={
+                              item.tone === 'cinnabar'
+                                ? 'text-[#E07A68] font-medium'
+                                : item.tone === 'jade'
+                                  ? 'text-[#6CC48F] font-medium'
+                                  : item.tone === 'blue'
+                                    ? 'text-[#9AC6E8] font-medium'
+                                    : 'text-[#E2C896]'
+                            }
+                          >
+                            {item.label}：{item.value}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })()}
 
                 <div>
                   <div className="flex justify-between text-xs mb-1">

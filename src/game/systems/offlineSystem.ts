@@ -75,6 +75,8 @@ import {
   isMultiPhaseMonster,
   simulateOfflineMultiPhaseBossEncounter,
 } from './bossPhaseEngine';
+import { isV12C03CombatMechMonster } from './volume12C03CombatMech';
+import { evaluateV12C03RevivalEffectiveParams } from './volume12Content03System';
 import { grantPlotFlag } from './plotProgressSystem';
 import {
   computeTimeToCriticalRetreat,
@@ -924,8 +926,8 @@ function calculateAndApplyOfflineProgressInternal(
         effRespawnSec >= 60;
       let retreatedByV11Corruption = false;
 
-      if (isMultiPhaseMonster(monster)) {
-        // Shared Online/Offline Full Multi-Phase Boss Simulation (Decision Q2 & 6A)
+      if (isMultiPhaseMonster(monster) || (monster.tier === 'boss' && isV12C03CombatMechMonster(monster.id))) {
+        // Shared Online/Offline Full Boss & C03 Mechanism Simulation
         isSingleClearTarget = true;
         const sim = simulateOfflineMultiPhaseBossEncounter(state, monster, stats, durationSec, settlementNow, rng);
         fightDuration = Math.max(1, sim.elapsedSec);
@@ -1185,16 +1187,36 @@ function calculateAndApplyOfflineProgressInternal(
           return null;
         };
 
+        const c03RevivalCfg = evaluateV12C03RevivalEffectiveParams(state, monster.id);
         const runDiscreteEncounter = (
           timeBudgetSec: number
         ): { won: boolean; died: boolean; elapsed: number; dmgTaken: number } => {
           let elapsed = 0;
           let monsterHp = monster.hp;
+          let revivesLeft = c03RevivalCfg ? c03RevivalCfg.effectiveMaxRevivals : 0;
+          const reviveHealAmt = c03RevivalCfg
+            ? Math.max(1, Math.min(monster.hp, Math.round(monster.hp * c03RevivalCfg.effectiveHealRatio)))
+            : 0;
+          const recondenseSec = c03RevivalCfg ? c03RevivalCfg.recondenseSec : 0;
           let nextPlayerAtk = playerInterval;
           let nextMonsterAtk = monsterInterval;
           let dmgTaken = 0;
           let events = 0;
           const MAX_EVENTS = 2000;
+
+          const tryHandleLethalRevival = (): 'revived' | 'final_kill' => {
+            if (revivesLeft <= 0) return 'final_kill';
+            revivesLeft -= 1;
+            monsterHp = reviveHealAmt;
+            if (recondenseSec > 0) {
+              const wait = Math.min(recondenseSec, Math.max(0, timeBudgetSec - elapsed));
+              elapsed += wait;
+              nextPlayerAtk += wait;
+              nextMonsterAtk += wait;
+              decayCooldownsAndRegenQi(wait);
+            }
+            return 'revived';
+          };
 
           while (monsterHp > 0 && simHp > 0 && events < MAX_EVENTS) {
             const nextT = Math.min(nextPlayerAtk, nextMonsterAtk);
@@ -1232,7 +1254,10 @@ function calculateAndApplyOfflineProgressInternal(
               }
               monsterHp -= computeSwingExpectedDamage(atkSkillMult, skillEl);
               if (monsterHp <= 0) {
-                return { won: true, died: false, elapsed, dmgTaken };
+                if (tryHandleLethalRevival() === 'final_kill') {
+                  return { won: true, died: false, elapsed, dmgTaken };
+                }
+                if (elapsed >= timeBudgetSec - 1e-9) break;
               }
             } else {
               nextMonsterAtk += monsterInterval;
@@ -1245,14 +1270,17 @@ function calculateAndApplyOfflineProgressInternal(
               if (counterPerMonsterSwing > 0) {
                 monsterHp -= counterPerMonsterSwing;
                 if (monsterHp <= 0) {
-                  return { won: true, died: false, elapsed, dmgTaken };
+                  if (tryHandleLethalRevival() === 'final_kill') {
+                    return { won: true, died: false, elapsed, dmgTaken };
+                  }
+                  if (elapsed >= timeBudgetSec - 1e-9) break;
                 }
               }
             }
             events++;
           }
 
-          if (monsterHp <= 0) {
+          if (monsterHp <= 0 && revivesLeft <= 0) {
             return { won: true, died: false, elapsed, dmgTaken };
           }
           if (simHp <= 0) {
@@ -1261,12 +1289,15 @@ function calculateAndApplyOfflineProgressInternal(
           if (events >= MAX_EVENTS) {
             const remBudget = Math.max(0, timeBudgetSec - elapsed);
             const remEffDps = Math.max(1, playerDpsSteady + counterDpsSteady);
-            const remFightNeed = monsterHp / remEffDps;
+            const remReviveRecondenseSec = revivesLeft * recondenseSec;
+            const remHpPool = monsterHp + revivesLeft * reviveHealAmt;
+            const remFightNeed = remHpPool / remEffDps + remReviveRecondenseSec;
             const remPotPool = simHealRemaining.reduce((s, h) => s + h.qty * h.heal, 0);
             const remSurvPool = simHp + remPotPool;
 
             if (remFightNeed <= remBudget) {
-              const remDmg = monsterDpsSteady * remFightNeed;
+              const remCombatOnlyNeed = remHpPool / remEffDps;
+              const remDmg = monsterDpsSteady * remCombatOnlyNeed;
               if (remDmg >= remSurvPool && monsterDpsSteady > 0) {
                 const deathOffset = remSurvPool / monsterDpsSteady;
                 simHp = 0;
@@ -1293,7 +1324,7 @@ function calculateAndApplyOfflineProgressInternal(
                 dmgTaken: dmgTaken + remDmg,
               };
             } else {
-              const remDmg = monsterDpsSteady * remBudget;
+              const remDmg = monsterDpsSteady * Math.max(0, remBudget - remReviveRecondenseSec);
               if (remDmg >= remSurvPool && monsterDpsSteady > 0) {
                 const deathOffset = remSurvPool / monsterDpsSteady;
                 simHp = 0;
