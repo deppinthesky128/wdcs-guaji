@@ -77,6 +77,7 @@ import {
   isV12C04PuzzleSolved,
 } from '../game/systems/volume12Content04System';
 import { getV12C05ProgressOverview } from '../game/systems/volume12Content05System';
+import { getV12EquipmentStrengtheningOverview } from '../game/systems/volume12EquipmentStrengtheningSystem';
 import { isNodePrereqMet, resolveExplorationNode } from '../game/systems/explorationSystem';
 import {
   EquipmentSlot,
@@ -106,6 +107,7 @@ interface Volume12ViewProps {
   onAcceptC05SideQuest?: (questId: string) => void;
   onClaimC05SideQuest?: (questId: string) => void;
   onAnswerC05Puzzle?: (puzzleId: string, optionKey: string) => void;
+  onStrengthenV12Equipment?: (uid: string, mode: 'next' | 'count' | 'target' | 'affordable', extra?: { count?: number; targetLevel?: number }) => void;
   onEquipResonance?: (
     slotId: V12ResonanceSlotId,
     inscriptionId: V12ResonanceInscriptionId
@@ -138,6 +140,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   onAcceptC05SideQuest,
   onClaimC05SideQuest,
   onAnswerC05Puzzle,
+  onStrengthenV12Equipment,
   onEquipResonance,
   onUnequipResonance,
   onStartCraft,
@@ -174,6 +177,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   const gatherLedger = getV12GatheringLedgerOverview(state);
   const endgameOverview = getV12EndgameOverview(state);
   const c05Overview = getV12C05ProgressOverview(state);
+  const strengthenOverview = getV12EquipmentStrengtheningOverview(state);
   const c05Seal = c05Overview.seal;
   const c05Ent = c05Overview.entitlements;
   const shatterReadiness = endgameOverview.shatterReadiness;
@@ -2853,6 +2857,54 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
             )}
             <div className="text-[10px] text-[#8E8677]">不强制 P10 / 祭道深耕 / 三研究 100% / 四柱全毁 / 高原意识击败；镇封不发永久寂灭奖励、不解锁三世铜棺之主；仍可单向升级真结局。</div>
           </div>
+        </div>
+
+        {/* CONTENT-05 IMPL-A2: 祭道炼器·本源淬炼（合法装备强化） */}
+        <div data-testid="c05-strengthening-panel" className="pt-3 border-t border-[#E8E2D5]/10 space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[#E8E2D5] text-xs font-semibold">祭道炼器·本源淬炼（P4 起开放 · 权限上限 +{strengthenOverview.cap} · 当前 {strengthenOverview.authorityLevel}）</span>
+            <span className="text-[10px] text-[#8E8677]">注册装备 {strengthenOverview.registeredCount} 件 · 成功率 100% · 无失败/降级/损毁 · 不消耗铜钱/L2/道痕/属性点</span>
+          </div>
+          {strengthenOverview.rows.length === 0 ? (
+            <div className="text-[11px] text-[#8E8677]">尚未持有可强化的第十二卷注册高阶装备（前十一卷及普通装备不参与本源淬炼）。</div>
+          ) : (
+            <div className="space-y-1.5">
+              {strengthenOverview.rows.map((row) => {
+                const canNext = row.nextLevel !== null && row.nextAffordable;
+                const blocked = row.atCap || row.nextLevel === null;
+                return (
+                  <div key={row.uid} data-testid={`c05-strengthen-row-${row.uid}`} className="px-2 py-1.5 rounded-xs border border-[#E8E2D5]/10 bg-[#11141B] text-[11px] space-y-1">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
+                      <span className="text-[#E8E2D5]">{row.name} <span className="text-[10px] text-[#8E8677]">T{row.tier} · {row.slot} · {row.equipped ? '已穿戴' : '行囊'}</span></span>
+                      <span className="font-num text-[#C9A96E]">+{row.currentLevel} / +{row.cap} {row.stageName ? `· ${row.stageName}` : ''}</span>
+                    </div>
+                    {row.nextLevel !== null && (
+                      <div className="text-[10px] text-[#9FB8AE]">
+                        下一等级 +{row.nextLevel}（{row.nextStageName}）成本：
+                        {row.nextCosts.map((c) => (
+                          <span key={c.itemId} className={`mr-1.5 ${c.enough ? 'text-[#67B996]' : 'text-[#E07A68]'}`}>{c.name} {c.have}/{c.count}</span>
+                        ))}
+                        {row.equipped && row.previewNext && (
+                          <span className="text-[#D7DFEA]">
+                            · 预览 ATK +{row.previewNext.atk.toExponential(2)} / DEF +{row.previewNext.def.toExponential(2)} / HP +{row.previewNext.maxHp.toExponential(2)} / 战力 +{row.previewNext.combatPower.toExponential(2)}
+                          </span>
+                        )}
+                        {!row.equipped && <span className="text-[#8E8677]"> · 行囊中（穿戴后计入面板）</span>}
+                      </div>
+                    )}
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <button type="button" data-testid={`c05-strengthen-next-${row.uid}`} disabled={isTerminalReadOnly || !canNext} onClick={() => { if (isTerminalReadOnly || !canNext) return; onStrengthenV12Equipment?.(row.uid, 'next'); }} className={`px-2 py-0.5 text-[10px] rounded-xs border ${isTerminalReadOnly || !canNext ? 'bg-[#171B22] text-[#6E685D] border-[#E8E2D5]/10 opacity-50 cursor-not-allowed' : 'bg-[#1E2330] text-[#D7DFEA] border-[#8DA6CE]/35 cursor-pointer'}`}>强化 +1</button>
+                      <button type="button" data-testid={`c05-strengthen-five-${row.uid}`} disabled={isTerminalReadOnly || blocked} onClick={() => { if (isTerminalReadOnly || blocked) return; onStrengthenV12Equipment?.(row.uid, 'count', { count: 5 }); }} className={`px-2 py-0.5 text-[10px] rounded-xs border ${isTerminalReadOnly || blocked ? 'bg-[#171B22] text-[#6E685D] border-[#E8E2D5]/10 opacity-50 cursor-not-allowed' : 'bg-[#1E2330] text-[#D7DFEA] border-[#8DA6CE]/35 cursor-pointer'}`}>强化 +5</button>
+                      <button type="button" data-testid={`c05-strengthen-affordable-${row.uid}`} disabled={isTerminalReadOnly || blocked} onClick={() => { if (isTerminalReadOnly || blocked) return; onStrengthenV12Equipment?.(row.uid, 'affordable'); }} className={`px-2 py-0.5 text-[10px] rounded-xs border ${isTerminalReadOnly || blocked ? 'bg-[#171B22] text-[#6E685D] border-[#E8E2D5]/10 opacity-50 cursor-not-allowed' : 'bg-[#1A212E] text-[#D7DFEA] border-[#8DA6CE]/30 cursor-pointer'}`}>强化至可负担上限</button>
+                      {row.atCap && <span className="text-[10px] text-[#C9A96E]">已达当前权限上限 +{row.cap}</span>}
+                      {row.nextLevel !== null && !row.nextAffordable && <span className="text-[10px] text-[#E07A68]">材料不足</span>}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+          <div className="text-[10px] text-[#8E8677]">强化由后端权威操作逐级计费并原子扣材；属性由生产 computeDerivedStats 重算（每级装备基础属性 ×(1+0.1×等级)，不新增乘区、不直接加属性）。前十一卷与普通装备不可强化；战斗中与终局祭坛战斗进行中禁止强化。</div>
         </div>
 
         {/* Final Altar Readiness & Irreversible Notice */}

@@ -29,6 +29,7 @@ import {
 } from './petXpSystem';
 import { acceptQuest, appendLog, normalizePetsState, syncUnlockedMaps } from './questSystem';
 import { computeDerivedStats, sanitizePlayerAttributes } from './statsSystem';
+import { sanitizeV12EquipmentEnhanceLevels } from './volume12EquipmentStrengtheningSystem';
 import { cloneTalentsState, createInitialTalentsState } from './talentsSystem';
 import {
   clonePersistedDaoTree,
@@ -1117,6 +1118,7 @@ function parsePlainSaveJsonDetailed(
     merged.combat.daoRuntime = undefined;
 
     sanitizePlayerAttributes(merged);
+    sanitizeV12EquipmentEnhanceLevels(merged);
     normalizePetsState(merged);
     ensureCombatBuildState(merged);
 

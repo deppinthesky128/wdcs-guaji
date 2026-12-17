@@ -3954,7 +3954,8 @@ export type Volume12AuthorityOperationDomain =
   | 'puzzle'
   | 'quest'
   | 'boss_combat'
-  | 'altar_final';
+  | 'altar_final'
+  | 'equipment_strengthening';
 
 export interface Volume12AuthorityTransitionRecord {
   from: Volume12AuthorityLevel;
@@ -4215,6 +4216,8 @@ export interface Volume12State {
   c04SettledSources?: Record<string, Volume12C04SettledSourceRecord>;
   /** CONTENT-05 IMPL-A: frozen terminal exploration / pending attribute entitlements / world-seal proof */
   c05?: Volume12C05State;
+  /** CONTENT-05 IMPL-A2: 祭道炼器·本源淬炼 操作幂等记录（强化等级本身存于 InventoryItem.enhanceLevel） */
+  strengthening?: Volume12StrengtheningState;
   canonBeyondJidaoAutoBreakBlocked: true;
   lastActionNote: string;
   logs: { id: string; timestamp: number; message: string }[];
@@ -4378,6 +4381,13 @@ export interface Volume12C05State {
   entitlements: Record<string, Volume12C05EntitlementRecord>;
   pendingItems: Record<string, Volume12C05PendingItems>;
   worldSeal?: Volume12C05WorldSealProof | null;
+}
+
+/** CONTENT-05 IMPL-A2: 祭道炼器·本源淬炼 持久化操作凭证（幂等防重放，仅记录状态，不保存数值成本） */
+export interface Volume12StrengtheningState {
+  processedOpIds: string[];
+  totalOperations: number;
+  lastOpAt: number | null;
 }
 
 export interface V12GatherLedgerState {

@@ -355,6 +355,7 @@ import {
   claimV12C05SideQuestReward,
   submitV12C05PuzzleAttempt,
 } from './game/systems/volume12Content05System';
+import { executeV12EquipmentStrengthening } from './game/systems/volume12EquipmentStrengtheningSystem';
 import { equipTitle } from './game/systems/titlesSystem';
 import type { EquipInventoryItemOptions } from './game/systems/inventorySystem';
 import {
@@ -4659,6 +4660,14 @@ export default function App() {
               mutateGame((d) => {
                 const res = submitV12C05PuzzleAttempt(d, puzzleId, optionKey);
                 persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playClick();
+            }}
+            onStrengthenV12Equipment={(uid, mode, extra) => {
+              mutateGame((d) => {
+                const res = executeV12EquipmentStrengthening(d, { uid, mode, count: extra?.count, targetLevel: extra?.targetLevel });
+                if (res.ok) persistIfFormal(d);
                 showToast(res.message);
               });
               soundEngine.playClick();

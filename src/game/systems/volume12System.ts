@@ -191,6 +191,10 @@ import {
   createDefaultV12C05State,
   sanitizeV12C05State,
 } from './volume12Content05State';
+import {
+  createDefaultV12StrengtheningState,
+  sanitizeV12StrengtheningState,
+} from './volume12StrengtheningState';
 export const V12_CORRUPTION_OFFLINE_CAP = 60;
 export const V12_CORRUPTION_BAD_ENDING_THRESHOLD = 100;
 export const V12_CORRUPTION_RESIST_CAP = 0.85;
@@ -416,6 +420,7 @@ export function createDefaultVolume12State(): Volume12State {
     c04CollectionAchievements: {},
     c04SettledSources: {},
     c05: createDefaultV12C05State(),
+    strengthening: createDefaultV12StrengtheningState(),
     canonBeyondJidaoAutoBreakBlocked: true,
     lastActionNote: '循第十一卷【诡异高原空间坐标】可并行开辟魂河、天帝葬坑与四极浮土三条主通道。',
     logs: [],
@@ -4923,6 +4928,7 @@ export function cloneVolume12State(
     ...sanitizeVolume12C03StateFields(src, isValidNowTimestamp(evidenceNow) ? evidenceNow : undefined),
     ...sanitizeVolume12C04StateFields(src),
     c05: sanitizeV12C05State((src as any).c05),
+    strengthening: sanitizeV12StrengtheningState((src as any).strengthening),
     canonBeyondJidaoAutoBreakBlocked: true,
     lastActionNote:
       authReconcile.reconciled && authReconcile.reason
@@ -5853,6 +5859,8 @@ export function getRequiredV12AuthorityForOperation(
     }
     case 'altar_final':
       return VOLUME12_ALTAR_FINAL_MIN_AUTHORITY;
+    case 'equipment_strengthening':
+      return 'P4';
   }
 }
 
