@@ -1,0 +1,1123 @@
+{
+  "schemaVersion": 1,
+  "stage": "Stage-XII-CONTENT-05-IMPL-A2",
+  "productionCommit": "69d0c03412ad045a8417ab57e72c7238e7447f01",
+  "sources": [
+    "src/game/data/volume12WorldData.ts",
+    "src/game/data/items.ts",
+    "src/game/systems/statsSystem.ts:474",
+    "src/game/systems/v12ScalingMath.ts:251",
+    "WP-A2-02/04 GPT 规则"
+  ],
+  "verificationMethod": "SOURCE_VERIFIED + DERIVED_ESTIMATE：材料池逐项核验生产产出/采集；逐级成本为 IMPL-A2 自主校准配置（非生产既有数值），全部材料来自现有第十二卷材料，不使用铜钱/L2/道痕/本源属性点/普通属性点。",
+  "records": {
+    "systemName": "祭道炼器·本源淬炼",
+    "systemKey": "v12_equipment_strengthening",
+    "maxLevel": 20,
+    "successRate": 1,
+    "failurePolicy": "NONE（无失败、无降级、无损毁）",
+    "inheritance": false,
+    "offlineAutoEnhance": false,
+    "autoEnhanceHistory": false,
+    "openAuthority": "P4",
+    "capByAuthority": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 0,
+      "P3": 0,
+      "P4": 5,
+      "P5": 8,
+      "P6": 10,
+      "P7": 12,
+      "P8": 15,
+      "P9": 18,
+      "P10": 20
+    },
+    "attributeFormulaUnchanged": "statsSystem.ts:474 enhMult = 1 + enhanceLevel*0.1；:499 moveSpeed*(1+enhanceLevel*0.04)；v12ScalingMath.ts:251 enhMaturity = min(1, 0.35 + level*0.0435)。本阶段不修改任何公式，不新增乘区。",
+    "stageNames": [
+      {
+        "from": 1,
+        "to": 5,
+        "name": "道则淬炼",
+        "authority": "P4"
+      },
+      {
+        "from": 6,
+        "to": 10,
+        "name": "仙帝铭刻",
+        "authority": "P5"
+      },
+      {
+        "from": 11,
+        "to": 15,
+        "name": "祭道重铸",
+        "authority": "P7"
+      },
+      {
+        "from": 16,
+        "to": 20,
+        "name": "本源归一",
+        "authority": "P9"
+      }
+    ],
+    "costBaseUnit": "1 件装备 1 级（+N-1 → +N）的材料数量",
+    "levelCosts": [
+      {
+        "level": 1,
+        "fromLevel": 0,
+        "toLevel": 1,
+        "stageName": "道则淬炼",
+        "minAuthority": "P4",
+        "costs": [
+          {
+            "itemId": "mat_v12_soul_sand",
+            "name": "沉魂砂",
+            "count": 3
+          }
+        ],
+        "cumulativePerPiece": {
+          "mat_v12_soul_sand": 3
+        },
+        "cumulativeTotalUnits": 3
+      },
+      {
+        "level": 2,
+        "fromLevel": 1,
+        "toLevel": 2,
+        "stageName": "道则淬炼",
+        "minAuthority": "P4",
+        "costs": [
+          {
+            "itemId": "mat_v12_soul_sand",
+            "name": "沉魂砂",
+            "count": 4
+          },
+          {
+            "itemId": "mat_v12_burial_iron",
+            "name": "葬土玄铁",
+            "count": 2
+          }
+        ],
+        "cumulativePerPiece": {
+          "mat_v12_soul_sand": 7,
+          "mat_v12_burial_iron": 2
+        },
+        "cumulativeTotalUnits": 9
+      },
+      {
+        "level": 3,
+        "fromLevel": 2,
+        "toLevel": 3,
+        "stageName": "道则淬炼",
+        "minAuthority": "P4",
+        "costs": [
+          {
+            "itemId": "mat_v12_burial_iron",
+            "name": "葬土玄铁",
+            "count": 4
+          },
+          {
+            "itemId": "mat_v12_star_vein_gold",
+            "name": "沉星地脉金",
+            "count": 2
+          }
+        ],
+        "cumulativePerPiece": {
+          "mat_v12_soul_sand": 7,
+          "mat_v12_burial_iron": 6,
+          "mat_v12_star_vein_gold": 2
+        },
+        "cumulativeTotalUnits": 15
+      },
+      {
+        "level": 4,
+        "fromLevel": 3,
+        "toLevel": 4,
+        "stageName": "道则淬炼",
+        "minAuthority": "P4",
+        "costs": [
+          {
+            "itemId": "mat_v12_star_vein_gold",
+            "name": "沉星地脉金",
+            "count": 4
+          },
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "name": "驱雾灵木",
+            "count": 3
+          }
+        ],
+        "cumulativePerPiece": {
+          "mat_v12_soul_sand": 7,
+          "mat_v12_burial_iron": 6,
+          "mat_v12_star_vein_gold": 6,
+          "mat_v12_grey_fog_wood": 3
+        },
+        "cumulativeTotalUnits": 22
+      },
+      {
+        "level": 5,
+        "fromLevel": 4,
+        "toLevel": 5,
+        "stageName": "道则淬炼",
+        "minAuthority": "P4",
+        "costs": [
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "name": "驱雾灵木",
+            "count": 5
+          },
+          {
+            "itemId": "mat_v12_soul_sand",
+            "name": "沉魂砂",
+            "count": 3
+          }
+        ],
+        "cumulativePerPiece": {
+          "mat_v12_soul_sand": 10,
+          "mat_v12_burial_iron": 6,
+          "mat_v12_star_vein_gold": 6,
+          "mat_v12_grey_fog_wood": 8
+        },
+        "cumulativeTotalUnits": 30
+      },
+      {
+        "level": 6,
+        "fromLevel": 5,
+        "toLevel": 6,
+        "stageName": "仙帝铭刻",
+        "minAuthority": "P5",
+        "costs": [
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "name": "驱雾灵木",
+            "count": 6
+          },
+          {
+            "itemId": "mat_v12_star_vein_gold",
+            "name": "沉星地脉金",
+            "count": 4
+          },
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "name": "普通污染碎片（L1）",
+            "count": 2
+          }
+        ],
+        "cumulativePerPiece": {
+          "mat_v12_soul_sand": 10,
+          "mat_v12_burial_iron": 6,
+          "mat_v12_star_vein_gold": 10,
+          "mat_v12_grey_fog_wood": 14,
+          "mat_v12_primordial_l1_fragment": 2
+        },
+        "cumulativeTotalUnits": 42
+      },
+      {
+        "level": 7,
+        "fromLevel": 6,
+        "toLevel": 7,
+        "stageName": "仙帝铭刻",
+        "minAuthority": "P5",
+        "costs": [
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "name": "十凶扭曲道骨",
+            "count": 4
+          },
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "name": "驱雾灵木",
+            "count": 5
+          }
+        ],
+        "cumulativePerPiece": {
+          "mat_v12_soul_sand": 10,
+          "mat_v12_burial_iron": 6,
+          "mat_v12_star_vein_gold": 10,
+          "mat_v12_grey_fog_wood": 19,
+          "mat_v12_primordial_l1_fragment": 2,
+          "mat_v12_fiend_bone_shard": 4
+        },
+        "cumulativeTotalUnits": 51
+      },
+      {
+        "level": 8,
+        "fromLevel": 7,
+        "toLevel": 8,
+        "stageName": "仙帝铭刻",
+        "minAuthority": "P5",
+        "costs": [
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "name": "十凶扭曲道骨",
+            "count": 5
+          },
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "name": "驱雾灵木",
+            "count": 5
+          },
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "name": "普通污染碎片（L1）",
+            "count": 2
+          }
+        ],
+        "cumulativePerPiece": {
+          "mat_v12_soul_sand": 10,
+          "mat_v12_burial_iron": 6,
+          "mat_v12_star_vein_gold": 10,
+          "mat_v12_grey_fog_wood": 24,
+          "mat_v12_primordial_l1_fragment": 4,
+          "mat_v12_fiend_bone_shard": 9
+        },
+        "cumulativeTotalUnits": 63
+      },
+      {
+        "level": 9,
+        "fromLevel": 8,
+        "toLevel": 9,
+        "stageName": "仙帝铭刻",
+        "minAuthority": "P6",
+        "costs": [
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "name": "十凶扭曲道骨",
+            "count": 6
+          },
+          {
+            "itemId": "mat_v12_star_vein_gold",
+            "name": "沉星地脉金",
+            "count": 5
+          },
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "name": "普通污染碎片（L1）",
+            "count": 2
+          }
+        ],
+        "cumulativePerPiece": {
+          "mat_v12_soul_sand": 10,
+          "mat_v12_burial_iron": 6,
+          "mat_v12_star_vein_gold": 15,
+          "mat_v12_grey_fog_wood": 24,
+          "mat_v12_primordial_l1_fragment": 6,
+          "mat_v12_fiend_bone_shard": 15
+        },
+        "cumulativeTotalUnits": 76
+      },
+      {
+        "level": 10,
+        "fromLevel": 9,
+        "toLevel": 10,
+        "stageName": "仙帝铭刻",
+        "minAuthority": "P6",
+        "costs": [
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "name": "十凶扭曲道骨",
+            "count": 6
+          },
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "name": "万帝黑金",
+            "count": 4
+          },
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "name": "普通污染碎片（L1）",
+            "count": 3
+          }
+        ],
+        "cumulativePerPiece": {
+          "mat_v12_soul_sand": 10,
+          "mat_v12_burial_iron": 6,
+          "mat_v12_star_vein_gold": 15,
+          "mat_v12_grey_fog_wood": 24,
+          "mat_v12_primordial_l1_fragment": 9,
+          "mat_v12_fiend_bone_shard": 21,
+          "mat_v12_core_black_gold": 4
+        },
+        "cumulativeTotalUnits": 89
+      },
+      {
+        "level": 11,
+        "fromLevel": 10,
+        "toLevel": 11,
+        "stageName": "祭道重铸",
+        "minAuthority": "P7",
+        "costs": [
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "name": "万帝黑金",
+            "count": 5
+          },
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "name": "十凶扭曲道骨",
+            "count": 6
+          },
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "name": "普通污染碎片（L1）",
+            "count": 3
+          }
+        ],
+        "cumulativePerPiece": {
+          "mat_v12_soul_sand": 10,
+          "mat_v12_burial_iron": 6,
+          "mat_v12_star_vein_gold": 15,
+          "mat_v12_grey_fog_wood": 24,
+          "mat_v12_primordial_l1_fragment": 12,
+          "mat_v12_fiend_bone_shard": 27,
+          "mat_v12_core_black_gold": 9
+        },
+        "cumulativeTotalUnits": 103
+      },
+      {
+        "level": 12,
+        "fromLevel": 11,
+        "toLevel": 12,
+        "stageName": "祭道重铸",
+        "minAuthority": "P7",
+        "costs": [
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "name": "万帝黑金",
+            "count": 6
+          },
+          {
+            "itemId": "mat_v12_star_vein_gold",
+            "name": "沉星地脉金",
+            "count": 5
+          },
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "name": "普通污染碎片（L1）",
+            "count": 3
+          }
+        ],
+        "cumulativePerPiece": {
+          "mat_v12_soul_sand": 10,
+          "mat_v12_burial_iron": 6,
+          "mat_v12_star_vein_gold": 20,
+          "mat_v12_grey_fog_wood": 24,
+          "mat_v12_primordial_l1_fragment": 15,
+          "mat_v12_fiend_bone_shard": 27,
+          "mat_v12_core_black_gold": 15
+        },
+        "cumulativeTotalUnits": 117
+      },
+      {
+        "level": 13,
+        "fromLevel": 12,
+        "toLevel": 13,
+        "stageName": "祭道重铸",
+        "minAuthority": "P8",
+        "costs": [
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "name": "万帝黑金",
+            "count": 6
+          },
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "name": "十凶扭曲道骨",
+            "count": 7
+          },
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "name": "普通污染碎片（L1）",
+            "count": 4
+          }
+        ],
+        "cumulativePerPiece": {
+          "mat_v12_soul_sand": 10,
+          "mat_v12_burial_iron": 6,
+          "mat_v12_star_vein_gold": 20,
+          "mat_v12_grey_fog_wood": 24,
+          "mat_v12_primordial_l1_fragment": 19,
+          "mat_v12_fiend_bone_shard": 34,
+          "mat_v12_core_black_gold": 21
+        },
+        "cumulativeTotalUnits": 134
+      },
+      {
+        "level": 14,
+        "fromLevel": 13,
+        "toLevel": 14,
+        "stageName": "祭道重铸",
+        "minAuthority": "P8",
+        "costs": [
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "name": "万帝黑金",
+            "count": 7
+          },
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "name": "十凶扭曲道骨",
+            "count": 7
+          },
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "name": "驱雾灵木",
+            "count": 6
+          }
+        ],
+        "cumulativePerPiece": {
+          "mat_v12_soul_sand": 10,
+          "mat_v12_burial_iron": 6,
+          "mat_v12_star_vein_gold": 20,
+          "mat_v12_grey_fog_wood": 30,
+          "mat_v12_primordial_l1_fragment": 19,
+          "mat_v12_fiend_bone_shard": 41,
+          "mat_v12_core_black_gold": 28
+        },
+        "cumulativeTotalUnits": 154
+      },
+      {
+        "level": 15,
+        "fromLevel": 14,
+        "toLevel": 15,
+        "stageName": "祭道重铸",
+        "minAuthority": "P8",
+        "costs": [
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "name": "万帝黑金",
+            "count": 8
+          },
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "name": "十凶扭曲道骨",
+            "count": 8
+          },
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "name": "普通污染碎片（L1）",
+            "count": 4
+          }
+        ],
+        "cumulativePerPiece": {
+          "mat_v12_soul_sand": 10,
+          "mat_v12_burial_iron": 6,
+          "mat_v12_star_vein_gold": 20,
+          "mat_v12_grey_fog_wood": 30,
+          "mat_v12_primordial_l1_fragment": 23,
+          "mat_v12_fiend_bone_shard": 49,
+          "mat_v12_core_black_gold": 36
+        },
+        "cumulativeTotalUnits": 174
+      },
+      {
+        "level": 16,
+        "fromLevel": 15,
+        "toLevel": 16,
+        "stageName": "本源归一",
+        "minAuthority": "P9",
+        "costs": [
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "name": "万帝黑金",
+            "count": 8
+          },
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "name": "十凶扭曲道骨",
+            "count": 9
+          },
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "name": "普通污染碎片（L1）",
+            "count": 5
+          }
+        ],
+        "cumulativePerPiece": {
+          "mat_v12_soul_sand": 10,
+          "mat_v12_burial_iron": 6,
+          "mat_v12_star_vein_gold": 20,
+          "mat_v12_grey_fog_wood": 30,
+          "mat_v12_primordial_l1_fragment": 28,
+          "mat_v12_fiend_bone_shard": 58,
+          "mat_v12_core_black_gold": 44
+        },
+        "cumulativeTotalUnits": 196
+      },
+      {
+        "level": 17,
+        "fromLevel": 16,
+        "toLevel": 17,
+        "stageName": "本源归一",
+        "minAuthority": "P9",
+        "costs": [
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "name": "万帝黑金",
+            "count": 9
+          },
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "name": "十凶扭曲道骨",
+            "count": 9
+          },
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "name": "普通污染碎片（L1）",
+            "count": 4
+          }
+        ],
+        "cumulativePerPiece": {
+          "mat_v12_soul_sand": 10,
+          "mat_v12_burial_iron": 6,
+          "mat_v12_star_vein_gold": 20,
+          "mat_v12_grey_fog_wood": 30,
+          "mat_v12_primordial_l1_fragment": 32,
+          "mat_v12_fiend_bone_shard": 67,
+          "mat_v12_core_black_gold": 53
+        },
+        "cumulativeTotalUnits": 218
+      },
+      {
+        "level": 18,
+        "fromLevel": 17,
+        "toLevel": 18,
+        "stageName": "本源归一",
+        "minAuthority": "P9",
+        "costs": [
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "name": "万帝黑金",
+            "count": 10
+          },
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "name": "十凶扭曲道骨",
+            "count": 10
+          },
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "name": "普通污染碎片（L1）",
+            "count": 5
+          }
+        ],
+        "cumulativePerPiece": {
+          "mat_v12_soul_sand": 10,
+          "mat_v12_burial_iron": 6,
+          "mat_v12_star_vein_gold": 20,
+          "mat_v12_grey_fog_wood": 30,
+          "mat_v12_primordial_l1_fragment": 37,
+          "mat_v12_fiend_bone_shard": 77,
+          "mat_v12_core_black_gold": 63
+        },
+        "cumulativeTotalUnits": 243
+      },
+      {
+        "level": 19,
+        "fromLevel": 18,
+        "toLevel": 19,
+        "stageName": "本源归一",
+        "minAuthority": "P10",
+        "costs": [
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "name": "万帝黑金",
+            "count": 11
+          },
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "name": "十凶扭曲道骨",
+            "count": 11
+          },
+          {
+            "itemId": "mat_v12_star_vein_gold",
+            "name": "沉星地脉金",
+            "count": 8
+          }
+        ],
+        "cumulativePerPiece": {
+          "mat_v12_soul_sand": 10,
+          "mat_v12_burial_iron": 6,
+          "mat_v12_star_vein_gold": 28,
+          "mat_v12_grey_fog_wood": 30,
+          "mat_v12_primordial_l1_fragment": 37,
+          "mat_v12_fiend_bone_shard": 88,
+          "mat_v12_core_black_gold": 74
+        },
+        "cumulativeTotalUnits": 273
+      },
+      {
+        "level": 20,
+        "fromLevel": 19,
+        "toLevel": 20,
+        "stageName": "本源归一",
+        "minAuthority": "P10",
+        "costs": [
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "name": "万帝黑金",
+            "count": 13
+          },
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "name": "十凶扭曲道骨",
+            "count": 12
+          },
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "name": "普通污染碎片（L1）",
+            "count": 6
+          }
+        ],
+        "cumulativePerPiece": {
+          "mat_v12_soul_sand": 10,
+          "mat_v12_burial_iron": 6,
+          "mat_v12_star_vein_gold": 28,
+          "mat_v12_grey_fog_wood": 30,
+          "mat_v12_primordial_l1_fragment": 43,
+          "mat_v12_fiend_bone_shard": 100,
+          "mat_v12_core_black_gold": 87
+        },
+        "cumulativeTotalUnits": 304
+      }
+    ],
+    "cumulativePerPieceAt": {
+      "plus5": {
+        "mat_v12_soul_sand": 10,
+        "mat_v12_burial_iron": 6,
+        "mat_v12_star_vein_gold": 6,
+        "mat_v12_grey_fog_wood": 8
+      },
+      "plus8": {
+        "mat_v12_soul_sand": 10,
+        "mat_v12_burial_iron": 6,
+        "mat_v12_star_vein_gold": 10,
+        "mat_v12_grey_fog_wood": 24,
+        "mat_v12_primordial_l1_fragment": 4,
+        "mat_v12_fiend_bone_shard": 9
+      },
+      "plus10": {
+        "mat_v12_soul_sand": 10,
+        "mat_v12_burial_iron": 6,
+        "mat_v12_star_vein_gold": 15,
+        "mat_v12_grey_fog_wood": 24,
+        "mat_v12_primordial_l1_fragment": 9,
+        "mat_v12_fiend_bone_shard": 21,
+        "mat_v12_core_black_gold": 4
+      },
+      "plus12": {
+        "mat_v12_soul_sand": 10,
+        "mat_v12_burial_iron": 6,
+        "mat_v12_star_vein_gold": 20,
+        "mat_v12_grey_fog_wood": 24,
+        "mat_v12_primordial_l1_fragment": 15,
+        "mat_v12_fiend_bone_shard": 27,
+        "mat_v12_core_black_gold": 15
+      },
+      "plus15": {
+        "mat_v12_soul_sand": 10,
+        "mat_v12_burial_iron": 6,
+        "mat_v12_star_vein_gold": 20,
+        "mat_v12_grey_fog_wood": 30,
+        "mat_v12_primordial_l1_fragment": 23,
+        "mat_v12_fiend_bone_shard": 49,
+        "mat_v12_core_black_gold": 36
+      },
+      "plus18": {
+        "mat_v12_soul_sand": 10,
+        "mat_v12_burial_iron": 6,
+        "mat_v12_star_vein_gold": 20,
+        "mat_v12_grey_fog_wood": 30,
+        "mat_v12_primordial_l1_fragment": 37,
+        "mat_v12_fiend_bone_shard": 77,
+        "mat_v12_core_black_gold": 63
+      },
+      "plus20": {
+        "mat_v12_soul_sand": 10,
+        "mat_v12_burial_iron": 6,
+        "mat_v12_star_vein_gold": 28,
+        "mat_v12_grey_fog_wood": 30,
+        "mat_v12_primordial_l1_fragment": 43,
+        "mat_v12_fiend_bone_shard": 100,
+        "mat_v12_core_black_gold": 87
+      }
+    },
+    "fullSetDefinition": {
+      "slotCount": 9,
+      "slots": [
+        "weapon",
+        "top",
+        "cloak",
+        "helmet",
+        "shoes",
+        "belt",
+        "gloves",
+        "necklace",
+        "ring2"
+      ],
+      "note": "9 件 V12 注册装备全槽位（不含备用替换件）"
+    },
+    "fullSetCumulativeAt": {
+      "plus5": {
+        "rows": [
+          {
+            "itemId": "mat_v12_soul_sand",
+            "name": "沉魂砂",
+            "perPiece": 10,
+            "fullSet9": 90
+          },
+          {
+            "itemId": "mat_v12_burial_iron",
+            "name": "葬土玄铁",
+            "perPiece": 6,
+            "fullSet9": 54
+          },
+          {
+            "itemId": "mat_v12_star_vein_gold",
+            "name": "沉星地脉金",
+            "perPiece": 6,
+            "fullSet9": 54
+          },
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "name": "驱雾灵木",
+            "perPiece": 8,
+            "fullSet9": 72
+          }
+        ],
+        "totalPerPiece": 30,
+        "totalFullSet9": 270
+      },
+      "plus8": {
+        "rows": [
+          {
+            "itemId": "mat_v12_soul_sand",
+            "name": "沉魂砂",
+            "perPiece": 10,
+            "fullSet9": 90
+          },
+          {
+            "itemId": "mat_v12_burial_iron",
+            "name": "葬土玄铁",
+            "perPiece": 6,
+            "fullSet9": 54
+          },
+          {
+            "itemId": "mat_v12_star_vein_gold",
+            "name": "沉星地脉金",
+            "perPiece": 10,
+            "fullSet9": 90
+          },
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "name": "驱雾灵木",
+            "perPiece": 24,
+            "fullSet9": 216
+          },
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "name": "普通污染碎片（L1）",
+            "perPiece": 4,
+            "fullSet9": 36
+          },
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "name": "十凶扭曲道骨",
+            "perPiece": 9,
+            "fullSet9": 81
+          }
+        ],
+        "totalPerPiece": 63,
+        "totalFullSet9": 567
+      },
+      "plus10": {
+        "rows": [
+          {
+            "itemId": "mat_v12_soul_sand",
+            "name": "沉魂砂",
+            "perPiece": 10,
+            "fullSet9": 90
+          },
+          {
+            "itemId": "mat_v12_burial_iron",
+            "name": "葬土玄铁",
+            "perPiece": 6,
+            "fullSet9": 54
+          },
+          {
+            "itemId": "mat_v12_star_vein_gold",
+            "name": "沉星地脉金",
+            "perPiece": 15,
+            "fullSet9": 135
+          },
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "name": "驱雾灵木",
+            "perPiece": 24,
+            "fullSet9": 216
+          },
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "name": "普通污染碎片（L1）",
+            "perPiece": 9,
+            "fullSet9": 81
+          },
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "name": "十凶扭曲道骨",
+            "perPiece": 21,
+            "fullSet9": 189
+          },
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "name": "万帝黑金",
+            "perPiece": 4,
+            "fullSet9": 36
+          }
+        ],
+        "totalPerPiece": 89,
+        "totalFullSet9": 801
+      },
+      "plus12": {
+        "rows": [
+          {
+            "itemId": "mat_v12_soul_sand",
+            "name": "沉魂砂",
+            "perPiece": 10,
+            "fullSet9": 90
+          },
+          {
+            "itemId": "mat_v12_burial_iron",
+            "name": "葬土玄铁",
+            "perPiece": 6,
+            "fullSet9": 54
+          },
+          {
+            "itemId": "mat_v12_star_vein_gold",
+            "name": "沉星地脉金",
+            "perPiece": 20,
+            "fullSet9": 180
+          },
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "name": "驱雾灵木",
+            "perPiece": 24,
+            "fullSet9": 216
+          },
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "name": "普通污染碎片（L1）",
+            "perPiece": 15,
+            "fullSet9": 135
+          },
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "name": "十凶扭曲道骨",
+            "perPiece": 27,
+            "fullSet9": 243
+          },
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "name": "万帝黑金",
+            "perPiece": 15,
+            "fullSet9": 135
+          }
+        ],
+        "totalPerPiece": 117,
+        "totalFullSet9": 1053
+      },
+      "plus15": {
+        "rows": [
+          {
+            "itemId": "mat_v12_soul_sand",
+            "name": "沉魂砂",
+            "perPiece": 10,
+            "fullSet9": 90
+          },
+          {
+            "itemId": "mat_v12_burial_iron",
+            "name": "葬土玄铁",
+            "perPiece": 6,
+            "fullSet9": 54
+          },
+          {
+            "itemId": "mat_v12_star_vein_gold",
+            "name": "沉星地脉金",
+            "perPiece": 20,
+            "fullSet9": 180
+          },
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "name": "驱雾灵木",
+            "perPiece": 30,
+            "fullSet9": 270
+          },
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "name": "普通污染碎片（L1）",
+            "perPiece": 23,
+            "fullSet9": 207
+          },
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "name": "十凶扭曲道骨",
+            "perPiece": 49,
+            "fullSet9": 441
+          },
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "name": "万帝黑金",
+            "perPiece": 36,
+            "fullSet9": 324
+          }
+        ],
+        "totalPerPiece": 174,
+        "totalFullSet9": 1566
+      },
+      "plus18": {
+        "rows": [
+          {
+            "itemId": "mat_v12_soul_sand",
+            "name": "沉魂砂",
+            "perPiece": 10,
+            "fullSet9": 90
+          },
+          {
+            "itemId": "mat_v12_burial_iron",
+            "name": "葬土玄铁",
+            "perPiece": 6,
+            "fullSet9": 54
+          },
+          {
+            "itemId": "mat_v12_star_vein_gold",
+            "name": "沉星地脉金",
+            "perPiece": 20,
+            "fullSet9": 180
+          },
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "name": "驱雾灵木",
+            "perPiece": 30,
+            "fullSet9": 270
+          },
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "name": "普通污染碎片（L1）",
+            "perPiece": 37,
+            "fullSet9": 333
+          },
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "name": "十凶扭曲道骨",
+            "perPiece": 77,
+            "fullSet9": 693
+          },
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "name": "万帝黑金",
+            "perPiece": 63,
+            "fullSet9": 567
+          }
+        ],
+        "totalPerPiece": 243,
+        "totalFullSet9": 2187
+      },
+      "plus20": {
+        "rows": [
+          {
+            "itemId": "mat_v12_soul_sand",
+            "name": "沉魂砂",
+            "perPiece": 10,
+            "fullSet9": 90
+          },
+          {
+            "itemId": "mat_v12_burial_iron",
+            "name": "葬土玄铁",
+            "perPiece": 6,
+            "fullSet9": 54
+          },
+          {
+            "itemId": "mat_v12_star_vein_gold",
+            "name": "沉星地脉金",
+            "perPiece": 28,
+            "fullSet9": 252
+          },
+          {
+            "itemId": "mat_v12_grey_fog_wood",
+            "name": "驱雾灵木",
+            "perPiece": 30,
+            "fullSet9": 270
+          },
+          {
+            "itemId": "mat_v12_primordial_l1_fragment",
+            "name": "普通污染碎片（L1）",
+            "perPiece": 43,
+            "fullSet9": 387
+          },
+          {
+            "itemId": "mat_v12_fiend_bone_shard",
+            "name": "十凶扭曲道骨",
+            "perPiece": 100,
+            "fullSet9": 900
+          },
+          {
+            "itemId": "mat_v12_core_black_gold",
+            "name": "万帝黑金",
+            "perPiece": 87,
+            "fullSet9": 783
+          }
+        ],
+        "totalPerPiece": 304,
+        "totalFullSet9": 2736
+      }
+    },
+    "paymentMaterialPool": [
+      "mat_v12_soul_sand",
+      "mat_v12_burial_iron",
+      "mat_v12_star_vein_gold",
+      "mat_v12_grey_fog_wood",
+      "mat_v12_fiend_bone_shard",
+      "mat_v12_core_black_gold",
+      "mat_v12_primordial_l1_fragment"
+    ],
+    "prohibitedPayments": [
+      {
+        "key": "copper",
+        "label": "铜钱",
+        "reason": "禁止强制消耗铜钱"
+      },
+      {
+        "key": "mat_v12_primordial_l2_sample",
+        "label": "L2 原初物质",
+        "reason": "不得侵占原 199 份 L2 需求"
+      },
+      {
+        "key": "dao_trace",
+        "label": "道痕",
+        "reason": "权威道痕 150 上限不得作为强化货币"
+      },
+      {
+        "key": "primordial_attribute_points",
+        "label": "本源属性点",
+        "reason": "独立成长资源，禁止互换"
+      },
+      {
+        "key": "unspentAttrPoints",
+        "label": "普通属性点",
+        "reason": "普通属性点体系保持不变"
+      }
+    ],
+    "excludedHistoricalMaterial": {
+      "itemId": "mat_v12_dao_trace_residue",
+      "name": "余痕精魄",
+      "included": false,
+      "evidence": "该物品定义标注“预留/非关键装备必需材料”；仅在支线任务 q_v12_h04_core_return 出现一次 count=3（道具描述为 150 点封顶溢出预留），且生产历史规则明令不得作为必需锻材；按 GPT 规则不列为强制强化成本。"
+    },
+    "costProgressionNote": "1~5 级约 +7.6%/级等效面板（线性 1+0.1*L），6~10 级每级材料 2~3 种；逐级增幅约 +20%~45% 阶梯上升，无指数墙；成本表 20 级逐级核对。"
+  },
+  "limitations": [
+    "逐级成本为本阶段自主校准并冻结的候选数值（非既有生产常量）。",
+    "成本单位“件”指单个装备实例；批量强化逐级累计，不跳级计费。"
+  ]
+}

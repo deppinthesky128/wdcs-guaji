@@ -1,0 +1,358 @@
+{
+  "schemaVersion": 1,
+  "stage": "Stage-XII-CONTENT-05-IMPL-A2",
+  "productionCommit": "69d0c03412ad045a8417ab57e72c7238e7447f01",
+  "sources": [
+    "docs/design/volume12/content05/strengthening/strengthening-cost-config.json",
+    "docs/design/volume12/content05/strengthening/equipment-strengthening-registry.json",
+    "docs/design/volume12/content05/strengthening/strengthening-resource-economy.json"
+  ],
+  "verificationMethod": "DERIVED_ESTIMATE：将 20 级成本表按目标档位累加，权限上限逐档校验；合法面板运行时结果见 legal-player-growth-panels.json。",
+  "records": {
+    "targets": [
+      {
+        "id": "A",
+        "label": "首次护法挑战",
+        "authority": "P7",
+        "stageId": "r29_half_jidao_6",
+        "r29InternalTier": 6,
+        "jidaoSubStage": "none",
+        "level": 345,
+        "skillLv": 210,
+        "dao": 104,
+        "targetEnhance": 8,
+        "useCrownArmor": false,
+        "usePendant": false,
+        "note": "P7 上限 +12；+8 处于权限内；使用 ch4 战甲（T1）顶位，不使用 P8 项链与始祖冠甲。"
+      },
+      {
+        "id": "B",
+        "label": "推荐护法挑战",
+        "authority": "P7",
+        "stageId": "r29_half_jidao_7",
+        "r29InternalTier": 7,
+        "jidaoSubStage": "none",
+        "level": 346,
+        "skillLv": 230,
+        "dao": 107,
+        "targetEnhance": 10,
+        "useCrownArmor": false,
+        "usePendant": false,
+        "note": "P7 上限 +12；推荐 +10 全槽位合法装备（不含 P8 项链/冠甲）。"
+      },
+      {
+        "id": "C",
+        "label": "高配护法挑战",
+        "authority": "P7",
+        "stageId": "r29_half_jidao_8",
+        "r29InternalTier": 8,
+        "jidaoSubStage": "none",
+        "level": 347,
+        "skillLv": 250,
+        "dao": 110,
+        "targetEnhance": 12,
+        "useCrownArmor": false,
+        "usePendant": false,
+        "note": "P7 权限上限 +12 满配（不含 P8 项链/冠甲）。"
+      },
+      {
+        "id": "D",
+        "label": "首次十祖挑战",
+        "authority": "P8",
+        "stageId": "r29_half_jidao_9",
+        "r29InternalTier": 9,
+        "jidaoSubStage": "none",
+        "level": 348,
+        "skillLv": 270,
+        "dao": 120,
+        "targetEnhance": 12,
+        "useCrownArmor": false,
+        "usePendant": true,
+        "note": "P8 上限 +15；沿用首次护法后的 T1 战甲（禁止使用始祖冠甲证明首次十祖）。"
+      },
+      {
+        "id": "E",
+        "label": "推荐十祖挑战",
+        "authority": "P8",
+        "stageId": "r29_half_jidao_9",
+        "r29InternalTier": 9,
+        "jidaoSubStage": "none",
+        "level": 349,
+        "skillLv": 290,
+        "dao": 122,
+        "targetEnhance": 14,
+        "useCrownArmor": true,
+        "usePendant": true,
+        "note": "P8 上限 +15；已可自夔荒掉落/首轮压制取得冠甲后使用。"
+      },
+      {
+        "id": "F",
+        "label": "高配十祖挑战",
+        "authority": "P8",
+        "stageId": "r29_half_jidao_9",
+        "r29InternalTier": 9,
+        "jidaoSubStage": "none",
+        "level": 350,
+        "skillLv": 310,
+        "dao": 125,
+        "targetEnhance": 15,
+        "useCrownArmor": true,
+        "usePendant": true,
+        "note": "P8 权限上限 +15 满配。"
+      },
+      {
+        "id": "G",
+        "label": "首次高原意识挑战",
+        "authority": "P10",
+        "stageId": "r29_jidao_deep",
+        "r29InternalTier": 10,
+        "jidaoSubStage": "deep",
+        "level": 356,
+        "skillLv": 350,
+        "dao": 150,
+        "targetEnhance": 18,
+        "useCrownArmor": true,
+        "usePendant": true,
+        "note": "P10 + 祭道深耕（生产合法挑战门槛）；P10 上限 +20，+18 为首次推荐。"
+      },
+      {
+        "id": "H",
+        "label": "推荐高原意识挑战",
+        "authority": "P10",
+        "stageId": "r29_jidao_deep",
+        "r29InternalTier": 10,
+        "jidaoSubStage": "deep",
+        "level": 358,
+        "skillLv": 365,
+        "dao": 150,
+        "targetEnhance": 19,
+        "useCrownArmor": true,
+        "usePendant": true,
+        "note": "P10 上限 +20，+19 进阶配。"
+      },
+      {
+        "id": "I",
+        "label": "高配高原意识挑战",
+        "authority": "P10",
+        "stageId": "r29_jidao_deep",
+        "r29InternalTier": 10,
+        "jidaoSubStage": "deep",
+        "level": 360,
+        "skillLv": 380,
+        "dao": 150,
+        "targetEnhance": 20,
+        "useCrownArmor": true,
+        "usePendant": true,
+        "note": "P10 权限上限 +20 满配。"
+      }
+    ],
+    "milestones": {
+      "plus5": {
+        "perPiece": {
+          "mat_v12_soul_sand": 10,
+          "mat_v12_burial_iron": 6,
+          "mat_v12_star_vein_gold": 6,
+          "mat_v12_grey_fog_wood": 8
+        },
+        "fullSet9": {
+          "mat_v12_soul_sand": 90,
+          "mat_v12_burial_iron": 54,
+          "mat_v12_star_vein_gold": 54,
+          "mat_v12_grey_fog_wood": 72
+        }
+      },
+      "plus8": {
+        "perPiece": {
+          "mat_v12_soul_sand": 10,
+          "mat_v12_burial_iron": 6,
+          "mat_v12_star_vein_gold": 10,
+          "mat_v12_grey_fog_wood": 24,
+          "mat_v12_primordial_l1_fragment": 4,
+          "mat_v12_fiend_bone_shard": 9
+        },
+        "fullSet9": {
+          "mat_v12_soul_sand": 90,
+          "mat_v12_burial_iron": 54,
+          "mat_v12_star_vein_gold": 90,
+          "mat_v12_grey_fog_wood": 216,
+          "mat_v12_primordial_l1_fragment": 36,
+          "mat_v12_fiend_bone_shard": 81
+        }
+      },
+      "plus10": {
+        "perPiece": {
+          "mat_v12_soul_sand": 10,
+          "mat_v12_burial_iron": 6,
+          "mat_v12_star_vein_gold": 15,
+          "mat_v12_grey_fog_wood": 24,
+          "mat_v12_primordial_l1_fragment": 9,
+          "mat_v12_fiend_bone_shard": 21,
+          "mat_v12_core_black_gold": 4
+        },
+        "fullSet9": {
+          "mat_v12_soul_sand": 90,
+          "mat_v12_burial_iron": 54,
+          "mat_v12_star_vein_gold": 135,
+          "mat_v12_grey_fog_wood": 216,
+          "mat_v12_primordial_l1_fragment": 81,
+          "mat_v12_fiend_bone_shard": 189,
+          "mat_v12_core_black_gold": 36
+        }
+      },
+      "plus12": {
+        "perPiece": {
+          "mat_v12_soul_sand": 10,
+          "mat_v12_burial_iron": 6,
+          "mat_v12_star_vein_gold": 20,
+          "mat_v12_grey_fog_wood": 24,
+          "mat_v12_primordial_l1_fragment": 15,
+          "mat_v12_fiend_bone_shard": 27,
+          "mat_v12_core_black_gold": 15
+        },
+        "fullSet9": {
+          "mat_v12_soul_sand": 90,
+          "mat_v12_burial_iron": 54,
+          "mat_v12_star_vein_gold": 180,
+          "mat_v12_grey_fog_wood": 216,
+          "mat_v12_primordial_l1_fragment": 135,
+          "mat_v12_fiend_bone_shard": 243,
+          "mat_v12_core_black_gold": 135
+        }
+      },
+      "plus15": {
+        "perPiece": {
+          "mat_v12_soul_sand": 10,
+          "mat_v12_burial_iron": 6,
+          "mat_v12_star_vein_gold": 20,
+          "mat_v12_grey_fog_wood": 30,
+          "mat_v12_primordial_l1_fragment": 23,
+          "mat_v12_fiend_bone_shard": 49,
+          "mat_v12_core_black_gold": 36
+        },
+        "fullSet9": {
+          "mat_v12_soul_sand": 90,
+          "mat_v12_burial_iron": 54,
+          "mat_v12_star_vein_gold": 180,
+          "mat_v12_grey_fog_wood": 270,
+          "mat_v12_primordial_l1_fragment": 207,
+          "mat_v12_fiend_bone_shard": 441,
+          "mat_v12_core_black_gold": 324
+        }
+      },
+      "plus18": {
+        "perPiece": {
+          "mat_v12_soul_sand": 10,
+          "mat_v12_burial_iron": 6,
+          "mat_v12_star_vein_gold": 20,
+          "mat_v12_grey_fog_wood": 30,
+          "mat_v12_primordial_l1_fragment": 37,
+          "mat_v12_fiend_bone_shard": 77,
+          "mat_v12_core_black_gold": 63
+        },
+        "fullSet9": {
+          "mat_v12_soul_sand": 90,
+          "mat_v12_burial_iron": 54,
+          "mat_v12_star_vein_gold": 180,
+          "mat_v12_grey_fog_wood": 270,
+          "mat_v12_primordial_l1_fragment": 333,
+          "mat_v12_fiend_bone_shard": 693,
+          "mat_v12_core_black_gold": 567
+        }
+      },
+      "plus20": {
+        "perPiece": {
+          "mat_v12_soul_sand": 10,
+          "mat_v12_burial_iron": 6,
+          "mat_v12_star_vein_gold": 28,
+          "mat_v12_grey_fog_wood": 30,
+          "mat_v12_primordial_l1_fragment": 43,
+          "mat_v12_fiend_bone_shard": 100,
+          "mat_v12_core_black_gold": 87
+        },
+        "fullSet9": {
+          "mat_v12_soul_sand": 90,
+          "mat_v12_burial_iron": 54,
+          "mat_v12_star_vein_gold": 252,
+          "mat_v12_grey_fog_wood": 270,
+          "mat_v12_primordial_l1_fragment": 387,
+          "mat_v12_fiend_bone_shard": 900,
+          "mat_v12_core_black_gold": 783
+        }
+      }
+    },
+    "gateBudgetCheck": {
+      "P4_BeforeCore": {
+        "cap": 5,
+        "suggestedReach": "+3~+5",
+        "fullSetPlus5": {
+          "mat_v12_soul_sand": 90,
+          "mat_v12_burial_iron": 54,
+          "mat_v12_star_vein_gold": 54,
+          "mat_v12_grey_fog_wood": 72
+        }
+      },
+      "P5_P6_CoreCompletion": {
+        "cap": 10,
+        "suggestedReach": "+8~+10",
+        "fullSetPlus10": {
+          "mat_v12_soul_sand": 90,
+          "mat_v12_burial_iron": 54,
+          "mat_v12_star_vein_gold": 135,
+          "mat_v12_grey_fog_wood": 216,
+          "mat_v12_primordial_l1_fragment": 81,
+          "mat_v12_fiend_bone_shard": 189,
+          "mat_v12_core_black_gold": 36
+        }
+      },
+      "P7_FirstProtector": {
+        "cap": 12,
+        "suggested": "+8~+10（高投入 +12）",
+        "note": "A/B/C 面板目标 8/10/12。"
+      },
+      "P8_FirstAncestors": {
+        "cap": 15,
+        "suggested": "+12~+15",
+        "note": "D/E/F 面板目标 12/14/15。"
+      },
+      "P9_P10_Plateau": {
+        "cap": 20,
+        "suggested": "+18~+20",
+        "note": "G/H/I 面板目标 18/19/20。"
+      }
+    },
+    "routes": [
+      {
+        "id": "mainline_min",
+        "name": "最低主线路线",
+        "scope": "仅核心槽位（武器+战甲+披风+战靴），+8",
+        "fullSetUnits": 252,
+        "note": "可满足主线推进，不追求全槽位强化。"
+      },
+      {
+        "id": "normal_explore",
+        "name": "正常探索路线",
+        "scope": "全 9 槽位 +10（不含首次前置不可得的冠甲顶位 T1）",
+        "fullSetUnits": 801,
+        "note": "对应 B 面板。"
+      },
+      {
+        "id": "high_investment_grind",
+        "name": "高投入挂机路线",
+        "scope": "全 9 槽位 +20",
+        "fullSetUnits": 2736,
+        "estimatedActiveHours": 5.82,
+        "note": "允许长期挂机获得成长，无永久属性总量上限。"
+      },
+      {
+        "id": "pre_finale_growth",
+        "name": "终局前成长路线",
+        "scope": "A→C→D→F→G 的同槽位装备逐级衔接",
+        "note": "装备实例可继承强化等级（同一 uid 逐级提升），不开放强化继承到新装备。"
+      }
+    ],
+    "noHardLockStatement": "强化等级不进入主线、权限、研究、封印或真结局任何硬性条件；不强化亦可按现有门槛推进。"
+  },
+  "limitations": [
+    "A~F 前的非 V12 顶位/项链使用低阶合法装备且不注册强化（保持原行为）。"
+  ]
+}

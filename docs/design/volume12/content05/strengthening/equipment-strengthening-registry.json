@@ -1,0 +1,636 @@
+{
+  "schemaVersion": 1,
+  "stage": "Stage-XII-CONTENT-05-IMPL-A2",
+  "productionCommit": "69d0c03412ad045a8417ab57e72c7238e7447f01",
+  "sources": [
+    "src/game/data/volume12WorldData.ts",
+    "src/game/data/volume12Content03Data.ts",
+    "src/game/data/volume12Content04Data.ts",
+    "src/game/data/volume12Content05Data.ts",
+    "src/game/data/items.ts",
+    "src/game/systems/statsSystem.ts:465-500",
+    "src/game/systems/v12ScalingMath.ts:251-253",
+    "src/game/systems/inventorySystem.ts:186"
+  ],
+  "verificationMethod": "SOURCE_VERIFIED：逐项读取 ITEMS / 怪物掉落 / 打造配方 / 任务与节点奖励，仅注册 v12GearResonanceTier 1~3 且 modId=perfect_zhetian 的 12 件第十二卷高阶装备。",
+  "records": {
+    "registryId": "v12_c05_a2_strengthening_registry_v1",
+    "registeredCount": 12,
+    "registeredItemIds": [
+      "eq_v12_t1_soul_river_blade",
+      "eq_v12_t1_grey_mist_armor",
+      "eq_v12_t2_ten_fiends_halberd",
+      "eq_v12_t2_fiends_guard_cloak",
+      "eq_v12_t2_abyss_gaze_crown",
+      "eq_v12_t2_nether_account_ring",
+      "eq_v12_t2_samsara_purify_belt",
+      "eq_v12_t3_jidao_origin_sword",
+      "eq_v12_t3_void_step_greaves",
+      "eq_v12_t3_primal_shatter_gauntlets",
+      "eq_v12_t3_celestial_origin_pendant",
+      "eq_v12_t3_ancestor_crown_armor"
+    ],
+    "rows": [
+      {
+        "productionId": "eq_v12_t1_soul_river_blade",
+        "name": "V12-T1·镇魂渡渊剑",
+        "slot": "weapon",
+        "tier": 1,
+        "rarity": "primordial",
+        "reqRealmIndex": 29,
+        "strengthenable": true,
+        "baseStats": {
+          "atk": 1.2e+22,
+          "def": 3e+21,
+          "maxHp": 3e+22,
+          "critRate": 0.36,
+          "armorPen": 0.36
+        },
+        "sourceHint": "三条主通道 Boss 掉落 / 炼器锻造",
+        "sources": [
+          {
+            "kind": "monster_drop",
+            "id": "v12_boss_four_poles_emperor",
+            "name": "四极镇狱仙帝",
+            "chance": 0.3,
+            "mapId": "xii_m09_prison_pillar_abyss",
+            "respawnSec": 1800,
+            "minAuthority": "P0"
+          },
+          {
+            "kind": "recipe",
+            "id": "craft_v12_t1_soul_river_blade",
+            "name": "锻造 V12-T1·镇魂渡渊剑",
+            "reqLevel": 95,
+            "durationSec": 8,
+            "requiredAuthority": "P1",
+            "requiredPlotFlags": null,
+            "ingredients": [
+              {
+                "itemId": "mat_v12_soul_sand",
+                "count": 6
+              },
+              {
+                "itemId": "mat_v12_burial_iron",
+                "count": 6
+              },
+              {
+                "itemId": "mat_v12_star_vein_gold",
+                "count": 6
+              }
+            ]
+          }
+        ],
+        "availability": {
+          "beforeFirstProtectorP7": true,
+          "beforeFirstAncestorP8": true,
+          "beforeFirstPlateauP10": true,
+          "crownArmorExcludedFromFirstChallenge": false,
+          "note": null
+        }
+      },
+      {
+        "productionId": "eq_v12_t1_grey_mist_armor",
+        "name": "V12-T1·隔雾仙帝战甲",
+        "slot": "top",
+        "tier": 1,
+        "rarity": "primordial",
+        "reqRealmIndex": 29,
+        "strengthenable": true,
+        "baseStats": {
+          "atk": 2.5e+21,
+          "def": 2.6e+22,
+          "maxHp": 2.6e+23,
+          "dmgReduction": 0.28
+        },
+        "sourceHint": "第十二卷外围主线 / 四极镇狱仙帝",
+        "sources": [
+          {
+            "kind": "monster_drop",
+            "id": "v12_elite_reviving_xianwang",
+            "name": "复生诡异仙王",
+            "chance": 0.08,
+            "mapId": "xii_m11_eternal_sacrifice_war_plain",
+            "respawnSec": null,
+            "minAuthority": "P2"
+          },
+          {
+            "kind": "monster_drop",
+            "id": "v12_boss_periphery_war_emperor",
+            "name": "万古祭战诡异仙帝",
+            "chance": 0.25,
+            "mapId": "xii_m12_era_samsara_sea",
+            "respawnSec": 2400,
+            "minAuthority": "P2"
+          },
+          {
+            "kind": "quest_reward",
+            "id": "q_v12_ch4_01_grey_fog",
+            "name": "高原外围·踏足灰雾边境",
+            "count": 1,
+            "type": "main",
+            "mapId": "xii_m10_grey_fog_border"
+          }
+        ],
+        "availability": {
+          "beforeFirstProtectorP7": true,
+          "beforeFirstAncestorP8": true,
+          "beforeFirstPlateauP10": true,
+          "crownArmorExcludedFromFirstChallenge": false,
+          "note": null
+        }
+      },
+      {
+        "productionId": "eq_v12_t2_ten_fiends_halberd",
+        "name": "V12-T2·十凶破劫戟",
+        "slot": "weapon",
+        "tier": 2,
+        "rarity": "primordial",
+        "reqRealmIndex": 29,
+        "strengthenable": true,
+        "baseStats": {
+          "atk": 6.5e+22,
+          "def": 1.5e+22,
+          "maxHp": 1.4e+23,
+          "critRate": 0.38,
+          "armorPen": 0.42
+        },
+        "sourceHint": "高原缓冲地带（十凶/安澜）掉落 / 炼器锻造",
+        "sources": [
+          {
+            "kind": "monster_drop",
+            "id": "v12_boss_fiend_nine_leaf_grass",
+            "name": "诡异·九叶剑草",
+            "chance": 0.3,
+            "mapId": "xii_m16_jidao_severed_mountain",
+            "respawnSec": 2400,
+            "minAuthority": "P3"
+          },
+          {
+            "kind": "recipe",
+            "id": "craft_v12_t2_ten_fiends_halberd",
+            "name": "锻造 V12-T2·十凶破劫戟",
+            "reqLevel": 97,
+            "durationSec": 9,
+            "requiredAuthority": "P3",
+            "requiredPlotFlags": null,
+            "ingredients": [
+              {
+                "itemId": "mat_v12_fiend_bone_shard",
+                "count": 8
+              },
+              {
+                "itemId": "mat_v12_grey_fog_wood",
+                "count": 6
+              }
+            ]
+          }
+        ],
+        "availability": {
+          "beforeFirstProtectorP7": true,
+          "beforeFirstAncestorP8": true,
+          "beforeFirstPlateauP10": true,
+          "crownArmorExcludedFromFirstChallenge": false,
+          "note": null
+        }
+      },
+      {
+        "productionId": "eq_v12_t2_fiends_guard_cloak",
+        "name": "V12-T2·十凶道韵战氅",
+        "slot": "cloak",
+        "tier": 2,
+        "rarity": "primordial",
+        "reqRealmIndex": 29,
+        "strengthenable": true,
+        "baseStats": {
+          "atk": 1.4e+22,
+          "def": 1.4e+23,
+          "maxHp": 1.4e+24,
+          "dmgReduction": 0.32,
+          "dodgeRate": 0.22
+        },
+        "sourceHint": "十凶堕化域主线 / 二阶段祭道安澜",
+        "sources": [
+          {
+            "kind": "monster_drop",
+            "id": "v12_boss_fiend_heavenly_phoenix",
+            "name": "诡异·天凤",
+            "chance": 0.25,
+            "mapId": "xii_m15_ten_fiends_corruption_domain",
+            "respawnSec": 2400,
+            "minAuthority": "P3"
+          },
+          {
+            "kind": "quest_reward",
+            "id": "q_v12_ch5_02_ten_fiends_domain",
+            "name": "十凶堕化域·平定中段四凶",
+            "count": 1,
+            "type": "main",
+            "mapId": "xii_m15_ten_fiends_corruption_domain"
+          }
+        ],
+        "availability": {
+          "beforeFirstProtectorP7": true,
+          "beforeFirstAncestorP8": true,
+          "beforeFirstPlateauP10": true,
+          "crownArmorExcludedFromFirstChallenge": false,
+          "note": null
+        }
+      },
+      {
+        "productionId": "eq_v12_t2_abyss_gaze_crown",
+        "name": "V12-T2·深渊洞微冠",
+        "slot": "helmet",
+        "tier": 2,
+        "rarity": "primordial",
+        "reqRealmIndex": 29,
+        "strengthenable": true,
+        "baseStats": {
+          "atk": 1.3e+22,
+          "def": 1.25e+23,
+          "maxHp": 1.25e+24,
+          "dmgReduction": 0.24,
+          "comprehension": 4200
+        },
+        "sourceHint": "第十二卷炼器 Lv.97（需 P5 权能｜万帝黑金 + 驱雾灵木）",
+        "sources": [
+          {
+            "kind": "recipe",
+            "id": "craft_v12_t2_abyss_gaze_crown",
+            "name": "锻造 V12-T2·深渊洞微冠",
+            "reqLevel": 97,
+            "durationSec": 9,
+            "requiredAuthority": "P5",
+            "requiredPlotFlags": null,
+            "ingredients": [
+              {
+                "itemId": "mat_v12_core_black_gold",
+                "count": 6
+              },
+              {
+                "itemId": "mat_v12_grey_fog_wood",
+                "count": 8
+              }
+            ]
+          }
+        ],
+        "availability": {
+          "beforeFirstProtectorP7": true,
+          "beforeFirstAncestorP8": true,
+          "beforeFirstPlateauP10": true,
+          "crownArmorExcludedFromFirstChallenge": false,
+          "note": null
+        }
+      },
+      {
+        "productionId": "eq_v12_t2_nether_account_ring",
+        "name": "V12-T2·幽冥归流戒",
+        "slot": "ring2",
+        "tier": 2,
+        "rarity": "primordial",
+        "reqRealmIndex": 29,
+        "strengthenable": true,
+        "baseStats": {
+          "atk": 1.5e+22,
+          "def": 8.5e+22,
+          "maxHp": 8.5e+23,
+          "critRate": 0.24,
+          "armorPen": 0.28
+        },
+        "sourceHint": "第十二卷炼器 Lv.97（需 P6 权能 + 古地府归流实证｜沉魂砂 + 葬土玄铁 + 沉星地脉金）",
+        "sources": [
+          {
+            "kind": "recipe",
+            "id": "craft_v12_t2_nether_account_ring",
+            "name": "锻造 V12-T2·幽冥归流戒",
+            "reqLevel": 97,
+            "durationSec": 9.2,
+            "requiredAuthority": "P6",
+            "requiredPlotFlags": [
+              "flag_v12_netherworld_returned_to_core"
+            ],
+            "ingredients": [
+              {
+                "itemId": "mat_v12_soul_sand",
+                "count": 8
+              },
+              {
+                "itemId": "mat_v12_burial_iron",
+                "count": 6
+              },
+              {
+                "itemId": "mat_v12_star_vein_gold",
+                "count": 6
+              }
+            ]
+          }
+        ],
+        "availability": {
+          "beforeFirstProtectorP7": true,
+          "beforeFirstAncestorP8": true,
+          "beforeFirstPlateauP10": true,
+          "crownArmorExcludedFromFirstChallenge": false,
+          "note": null
+        }
+      },
+      {
+        "productionId": "eq_v12_t2_samsara_purify_belt",
+        "name": "V12-T2·净世束心带",
+        "slot": "belt",
+        "tier": 2,
+        "rarity": "primordial",
+        "reqRealmIndex": 29,
+        "strengthenable": true,
+        "baseStats": {
+          "atk": 1.1e+22,
+          "def": 1.35e+23,
+          "maxHp": 1.35e+24,
+          "dmgReduction": 0.28,
+          "maxQi": 9e+23
+        },
+        "sourceHint": "第十二卷炼器 Lv.96（需 P4 权能｜驱雾灵木 + 镇魂清心草）",
+        "sources": [
+          {
+            "kind": "recipe",
+            "id": "craft_v12_t2_samsara_purify_belt",
+            "name": "锻造 V12-T2·净世束心带",
+            "reqLevel": 96,
+            "durationSec": 8.5,
+            "requiredAuthority": "P4",
+            "requiredPlotFlags": null,
+            "ingredients": [
+              {
+                "itemId": "mat_v12_grey_fog_wood",
+                "count": 6
+              },
+              {
+                "itemId": "herb_v12_soul_calming_grass",
+                "count": 6
+              }
+            ]
+          }
+        ],
+        "availability": {
+          "beforeFirstProtectorP7": true,
+          "beforeFirstAncestorP8": true,
+          "beforeFirstPlateauP10": true,
+          "crownArmorExcludedFromFirstChallenge": false,
+          "note": null
+        }
+      },
+      {
+        "productionId": "eq_v12_t3_jidao_origin_sword",
+        "name": "V12-T3·断源祭道剑",
+        "slot": "weapon",
+        "tier": 3,
+        "rarity": "primordial",
+        "reqRealmIndex": 29,
+        "strengthenable": true,
+        "baseStats": {
+          "atk": 4.2e+23,
+          "def": 9e+22,
+          "maxHp": 9e+23,
+          "critRate": 0.42,
+          "armorPen": 0.48,
+          "comboRate": 0.25
+        },
+        "sourceHint": "第十二卷炼器锻造 / 高原核心终局",
+        "sources": [
+          {
+            "kind": "recipe",
+            "id": "craft_v12_t3_jidao_origin_sword",
+            "name": "锻造 V12-T3·断源祭道剑",
+            "reqLevel": 99,
+            "durationSec": 10,
+            "requiredAuthority": "P5",
+            "requiredPlotFlags": null,
+            "ingredients": [
+              {
+                "itemId": "mat_v12_core_black_gold",
+                "count": 10
+              },
+              {
+                "itemId": "mat_v12_fiend_bone_shard",
+                "count": 6
+              }
+            ]
+          }
+        ],
+        "availability": {
+          "beforeFirstProtectorP7": true,
+          "beforeFirstAncestorP8": true,
+          "beforeFirstPlateauP10": true,
+          "crownArmorExcludedFromFirstChallenge": false,
+          "note": null
+        }
+      },
+      {
+        "productionId": "eq_v12_t3_void_step_greaves",
+        "name": "V12-T3·踏雾断界靴",
+        "slot": "shoes",
+        "tier": 3,
+        "rarity": "primordial",
+        "reqRealmIndex": 29,
+        "strengthenable": true,
+        "baseStats": {
+          "atk": 8.8e+22,
+          "def": 6.2e+23,
+          "maxHp": 5.5e+24,
+          "attackSpeed": 0.34,
+          "moveSpeed": 112
+        },
+        "sourceHint": "黑暗石殿群（XII-19） / 炼器锻造",
+        "sources": [
+          {
+            "kind": "monster_drop",
+            "id": "v12_boss_core_palace_emperor",
+            "name": "始祖亲随镇殿仙帝",
+            "chance": 0.25,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 3600,
+            "minAuthority": "P5"
+          },
+          {
+            "kind": "recipe",
+            "id": "craft_v12_t3_void_step_greaves",
+            "name": "锻造 V12-T3·踏雾断界靴",
+            "reqLevel": 99,
+            "durationSec": 9.5,
+            "requiredAuthority": "P5",
+            "requiredPlotFlags": null,
+            "ingredients": [
+              {
+                "itemId": "mat_v12_core_black_gold",
+                "count": 8
+              },
+              {
+                "itemId": "mat_v12_grey_fog_wood",
+                "count": 6
+              }
+            ]
+          },
+          {
+            "kind": "quest_reward",
+            "id": "q_v12_ch6_02_stone_palaces",
+            "name": "黑暗石殿·清剿始祖亲随护卫",
+            "count": 1,
+            "type": "main",
+            "mapId": "xii_m19_dark_stone_palaces"
+          }
+        ],
+        "availability": {
+          "beforeFirstProtectorP7": true,
+          "beforeFirstAncestorP8": true,
+          "beforeFirstPlateauP10": true,
+          "crownArmorExcludedFromFirstChallenge": false,
+          "note": null
+        }
+      },
+      {
+        "productionId": "eq_v12_t3_primal_shatter_gauntlets",
+        "name": "V12-T3·震源裂岳腕",
+        "slot": "gloves",
+        "tier": 3,
+        "rarity": "primordial",
+        "reqRealmIndex": 29,
+        "strengthenable": true,
+        "baseStats": {
+          "atk": 9.8e+22,
+          "def": 5.2e+23,
+          "maxHp": 4.8e+24,
+          "critRate": 0.32,
+          "armorPen": 0.36,
+          "attackSpeed": 0.26
+        },
+        "sourceHint": "第十二卷炼器 Lv.99（需 P7 权能｜万帝黑金 + 十凶扭曲道骨）",
+        "sources": [
+          {
+            "kind": "recipe",
+            "id": "craft_v12_t3_primal_shatter_gauntlets",
+            "name": "锻造 V12-T3·震源裂岳腕",
+            "reqLevel": 99,
+            "durationSec": 10,
+            "requiredAuthority": "P7",
+            "requiredPlotFlags": null,
+            "ingredients": [
+              {
+                "itemId": "mat_v12_core_black_gold",
+                "count": 9
+              },
+              {
+                "itemId": "mat_v12_fiend_bone_shard",
+                "count": 8
+              }
+            ]
+          }
+        ],
+        "availability": {
+          "beforeFirstProtectorP7": true,
+          "beforeFirstAncestorP8": true,
+          "beforeFirstPlateauP10": true,
+          "crownArmorExcludedFromFirstChallenge": false,
+          "note": null
+        }
+      },
+      {
+        "productionId": "eq_v12_t3_celestial_origin_pendant",
+        "name": "V12-T3·源初共鸣珏",
+        "slot": "necklace",
+        "tier": 3,
+        "rarity": "primordial",
+        "reqRealmIndex": 29,
+        "strengthenable": true,
+        "baseStats": {
+          "atk": 9.2e+22,
+          "def": 4.8e+23,
+          "maxHp": 6.2e+24,
+          "maxQi": 4.5e+24,
+          "critRate": 0.3,
+          "comboRate": 0.2
+        },
+        "sourceHint": "第十二卷炼器 Lv.99（需 P8 权能｜万帝黑金 + 沉星地脉金）",
+        "sources": [
+          {
+            "kind": "recipe",
+            "id": "craft_v12_t3_celestial_origin_pendant",
+            "name": "锻造 V12-T3·源初共鸣珏",
+            "reqLevel": 99,
+            "durationSec": 10.5,
+            "requiredAuthority": "P8",
+            "requiredPlotFlags": null,
+            "ingredients": [
+              {
+                "itemId": "mat_v12_core_black_gold",
+                "count": 10
+              },
+              {
+                "itemId": "mat_v12_star_vein_gold",
+                "count": 8
+              }
+            ]
+          }
+        ],
+        "availability": {
+          "beforeFirstProtectorP7": false,
+          "beforeFirstAncestorP8": true,
+          "beforeFirstPlateauP10": true,
+          "crownArmorExcludedFromFirstChallenge": false,
+          "note": null
+        }
+      },
+      {
+        "productionId": "eq_v12_t3_ancestor_crown_armor",
+        "name": "V12-T3·万帝寂灭道铠",
+        "slot": "top",
+        "tier": 3,
+        "rarity": "primordial",
+        "reqRealmIndex": 29,
+        "strengthenable": true,
+        "baseStats": {
+          "atk": 9.5e+22,
+          "def": 9e+23,
+          "maxHp": 9e+24,
+          "dmgReduction": 0.36
+        },
+        "sourceHint": "十祖寂灭殿（XII-23） / 第七篇主线",
+        "sources": [
+          {
+            "kind": "monster_drop",
+            "id": "v12_boss_ancestor_10_kuihuang",
+            "name": "诡异始祖·夔荒",
+            "chance": 0.35,
+            "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+            "respawnSec": 3600,
+            "minAuthority": "P8"
+          },
+          {
+            "kind": "quest_reward",
+            "id": "q_v12_ch7_02_ten_ancestors",
+            "name": "十祖寂灭殿·迎战十大始祖本体",
+            "count": 1,
+            "type": "main",
+            "mapId": "xii_m23_ten_ancestor_oblivion_hall"
+          }
+        ],
+        "availability": {
+          "beforeFirstProtectorP7": false,
+          "beforeFirstAncestorP8": false,
+          "beforeFirstPlateauP10": true,
+          "crownArmorExcludedFromFirstChallenge": true,
+          "note": "始祖冠甲仅由 q_v12_ch7_02（需先压制高阳与夔荒）或夔荒 35% 掉落产出；禁止用于首次护法与首次十祖合法面板。"
+        }
+      }
+    ],
+    "excludedPolicy": {
+      "nonRegisteredEquipment": "UNREGISTERED_EQUIPMENT：未注册装备（含前十一卷全部装备、非 V12 高阶装备）一律不可强化，原行为保持。",
+      "modCondition": "def.modId 存在且对应 Mod 未启用时，装备不生效亦不可强化（引擎既有规则）。",
+      "instanceScope": "强化仅作用于具体装备实例 uid（inventory 或 equipment 槽位中的 InventoryItem），同模板不同实例彼此独立。",
+      "nonexistentInstance": "不存在的 uid、重复 uid、非装备物品、relic_xii_* 一律拒绝。",
+      "noAutoEnhanceAll": "不自动强化任何历史装备；不提供全服 +20 或按模板强化。"
+    }
+  },
+  "limitations": [
+    "仅覆盖第十二卷 V12-T1~T3 12 件高阶装备；前十一卷与普通装备维持原行为。",
+    "装备合法来源已核验为生产掉落/配方/任务/节点奖励；首次挑战面板额外排除始祖冠甲与 P8 项链限制。"
+  ]
+}

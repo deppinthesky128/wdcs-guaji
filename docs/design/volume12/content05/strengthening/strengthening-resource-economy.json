@@ -1,0 +1,1131 @@
+{
+  "schemaVersion": 1,
+  "stage": "Stage-XII-CONTENT-05-IMPL-A2",
+  "productionCommit": "69d0c03412ad045a8417ab57e72c7238e7447f01",
+  "sources": [
+    "src/game/data/volume12WorldData.ts",
+    "src/game/data/volume12Content03Data.ts",
+    "src/game/data/volume12Content04Data.ts",
+    "src/game/data/volume12Content05Data.ts",
+    "src/game/data/items.ts"
+  ],
+  "verificationMethod": "SOURCE_VERIFIED（材料产出/采集/掉落/配方消耗）+ DERIVED_ESTIMATE（每小时采集期望与耗时估算）。",
+  "records": {
+    "materials": [
+      {
+        "itemId": "mat_v12_soul_sand",
+        "name": "沉魂砂",
+        "category": "material",
+        "rarity": "immortal",
+        "legalSourceKind": "gathering_action",
+        "gathering": [
+          {
+            "actionId": "gather_v12_soul_sand",
+            "name": "黑水捞魂（魂河）",
+            "mapId": "xii_m01_wan_hun_ferry",
+            "mapMinAuthority": "P0",
+            "durationSec": 6,
+            "reqLevel": 90,
+            "primary": {
+              "qty": [
+                1,
+                2
+              ],
+              "avgPerAction": 1.5,
+              "perHour": 900
+            },
+            "rareDrop": null
+          }
+        ],
+        "monsterDrops": [
+          {
+            "monsterId": "v12_mob_soul_river_spirit",
+            "chance": 0.6,
+            "mapId": "xii_m01_wan_hun_ferry",
+            "respawnSec": null,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_elite_soul_ferry_envoy",
+            "chance": 0.85,
+            "mapId": "xii_m02_jiu_qu_soul_river",
+            "respawnSec": null,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_mob_netherworld_trooper",
+            "chance": 0.65,
+            "mapId": "xii_h01_netherworld_ancient_gate",
+            "respawnSec": null,
+            "isBoss": false
+          }
+        ],
+        "consumedByRecipes": [
+          {
+            "recipeId": "craft_v12_clear_origin_elixir",
+            "name": "炼制清源稳神丹",
+            "count": 2,
+            "outputItemId": "pill_v12_clear_origin_elixir"
+          },
+          {
+            "recipeId": "craft_v12_h_mingxin_lotus_pill",
+            "name": "炼制幽冥定魂清露",
+            "count": 4,
+            "outputItemId": "pill_v12_pure_lotus_dew"
+          },
+          {
+            "recipeId": "craft_v12_t1_soul_river_blade",
+            "name": "锻造 V12-T1·镇魂渡渊剑",
+            "count": 6,
+            "outputItemId": "eq_v12_t1_soul_river_blade"
+          },
+          {
+            "recipeId": "craft_v12_t2_nether_account_ring",
+            "name": "锻造 V12-T2·幽冥归流戒",
+            "count": 8,
+            "outputItemId": "eq_v12_t2_nether_account_ring"
+          }
+        ],
+        "expectedPerHourActiveGather": 900,
+        "monsterDropCount": 3,
+        "bossDropSources": 0
+      },
+      {
+        "itemId": "mat_v12_burial_iron",
+        "name": "葬土玄铁",
+        "category": "material",
+        "rarity": "immortal",
+        "legalSourceKind": "gathering_action",
+        "gathering": [
+          {
+            "actionId": "gather_v12_burial_iron",
+            "name": "采掘葬土玄铁",
+            "mapId": "xii_m04_emperor_burial_waste",
+            "mapMinAuthority": "P0",
+            "durationSec": 6.2,
+            "reqLevel": 92,
+            "primary": {
+              "qty": [
+                1,
+                2
+              ],
+              "avgPerAction": 1.5,
+              "perHour": 870.97
+            },
+            "rareDrop": null
+          }
+        ],
+        "monsterDrops": [
+          {
+            "monsterId": "v12_mob_tomb_corpse_puppet",
+            "chance": 0.65,
+            "mapId": "xii_m04_emperor_burial_waste",
+            "respawnSec": null,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_elite_tomb_corpse_king",
+            "chance": 0.85,
+            "mapId": "xii_m05_myriad_emperor_mausoleum",
+            "respawnSec": null,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_tomb_coffin_emperor",
+            "chance": 1,
+            "mapId": "xii_m06_black_coffin_sacrifice_cavern",
+            "respawnSec": 1800,
+            "isBoss": false
+          }
+        ],
+        "consumedByRecipes": [
+          {
+            "recipeId": "craft_v12_t1_soul_river_blade",
+            "name": "锻造 V12-T1·镇魂渡渊剑",
+            "count": 6,
+            "outputItemId": "eq_v12_t1_soul_river_blade"
+          },
+          {
+            "recipeId": "craft_v12_t2_nether_account_ring",
+            "name": "锻造 V12-T2·幽冥归流戒",
+            "count": 6,
+            "outputItemId": "eq_v12_t2_nether_account_ring"
+          }
+        ],
+        "expectedPerHourActiveGather": 870.97,
+        "monsterDropCount": 3,
+        "bossDropSources": 0
+      },
+      {
+        "itemId": "mat_v12_star_vein_gold",
+        "name": "沉星地脉金",
+        "category": "material",
+        "rarity": "immortal",
+        "legalSourceKind": "gathering_action",
+        "gathering": [
+          {
+            "actionId": "gather_v12_star_vein_gold",
+            "name": "开采沉星地脉金",
+            "mapId": "xii_m07_east_pole_sunken_star",
+            "mapMinAuthority": "P0",
+            "durationSec": 6.5,
+            "reqLevel": 95,
+            "primary": {
+              "qty": [
+                1,
+                2
+              ],
+              "avgPerAction": 1.5,
+              "perHour": 830.77
+            },
+            "rareDrop": null
+          }
+        ],
+        "monsterDrops": [
+          {
+            "monsterId": "v12_mob_pole_vein_puppet",
+            "chance": 0.65,
+            "mapId": "xii_m07_east_pole_sunken_star",
+            "respawnSec": null,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_elite_pole_ominous_dao",
+            "chance": 0.85,
+            "mapId": "xii_m08_four_poles_broken_plain",
+            "respawnSec": null,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_four_poles_emperor",
+            "chance": 1,
+            "mapId": "xii_m09_prison_pillar_abyss",
+            "respawnSec": 1800,
+            "isBoss": false
+          }
+        ],
+        "consumedByRecipes": [
+          {
+            "recipeId": "craft_v12_t1_soul_river_blade",
+            "name": "锻造 V12-T1·镇魂渡渊剑",
+            "count": 6,
+            "outputItemId": "eq_v12_t1_soul_river_blade"
+          },
+          {
+            "recipeId": "craft_v12_t2_nether_account_ring",
+            "name": "锻造 V12-T2·幽冥归流戒",
+            "count": 6,
+            "outputItemId": "eq_v12_t2_nether_account_ring"
+          },
+          {
+            "recipeId": "craft_v12_t3_celestial_origin_pendant",
+            "name": "锻造 V12-T3·源初共鸣珏",
+            "count": 8,
+            "outputItemId": "eq_v12_t3_celestial_origin_pendant"
+          }
+        ],
+        "expectedPerHourActiveGather": 830.77,
+        "monsterDropCount": 3,
+        "bossDropSources": 0
+      },
+      {
+        "itemId": "mat_v12_grey_fog_wood",
+        "name": "驱雾灵木",
+        "category": "material",
+        "rarity": "primordial",
+        "legalSourceKind": "gathering_action",
+        "gathering": [
+          {
+            "actionId": "gather_v12_grey_fog_wood",
+            "name": "采伐驱雾灵木",
+            "mapId": "xii_m10_grey_fog_border",
+            "mapMinAuthority": "P2",
+            "durationSec": 6.8,
+            "reqLevel": 98,
+            "primary": {
+              "qty": [
+                1,
+                2
+              ],
+              "avgPerAction": 1.5,
+              "perHour": 794.12
+            },
+            "rareDrop": null
+          }
+        ],
+        "monsterDrops": [
+          {
+            "monsterId": "v12_mob_grey_fog_trooper",
+            "chance": 0.65,
+            "mapId": "xii_m10_grey_fog_border",
+            "respawnSec": null,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_periphery_war_emperor",
+            "chance": 1,
+            "mapId": "xii_m12_era_samsara_sea",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_ancestor_remnant_shadow",
+            "chance": 1,
+            "mapId": "xii_m13_huang_solitary_battle_ruins",
+            "respawnSec": 2400,
+            "isBoss": false
+          }
+        ],
+        "consumedByRecipes": [
+          {
+            "recipeId": "craft_v12_t2_ten_fiends_halberd",
+            "name": "锻造 V12-T2·十凶破劫戟",
+            "count": 6,
+            "outputItemId": "eq_v12_t2_ten_fiends_halberd"
+          },
+          {
+            "recipeId": "craft_v12_t3_void_step_greaves",
+            "name": "锻造 V12-T3·踏雾断界靴",
+            "count": 6,
+            "outputItemId": "eq_v12_t3_void_step_greaves"
+          },
+          {
+            "recipeId": "craft_v12_t2_samsara_purify_belt",
+            "name": "锻造 V12-T2·净世束心带",
+            "count": 6,
+            "outputItemId": "eq_v12_t2_samsara_purify_belt"
+          },
+          {
+            "recipeId": "craft_v12_t2_abyss_gaze_crown",
+            "name": "锻造 V12-T2·深渊洞微冠",
+            "count": 8,
+            "outputItemId": "eq_v12_t2_abyss_gaze_crown"
+          }
+        ],
+        "expectedPerHourActiveGather": 794.12,
+        "monsterDropCount": 3,
+        "bossDropSources": 0
+      },
+      {
+        "itemId": "mat_v12_fiend_bone_shard",
+        "name": "十凶扭曲道骨",
+        "category": "material",
+        "rarity": "primordial",
+        "legalSourceKind": "gathering_action",
+        "gathering": [
+          {
+            "actionId": "gather_v12_demon_core_hunt",
+            "name": "狩猎堕化凶兽收集道骨",
+            "mapId": "xii_m14_ominous_infection_plain",
+            "mapMinAuthority": "P3",
+            "durationSec": 7.2,
+            "reqLevel": 105,
+            "primary": {
+              "qty": [
+                1,
+                2
+              ],
+              "avgPerAction": 1.5,
+              "perHour": 750
+            },
+            "rareDrop": null
+          }
+        ],
+        "monsterDrops": [
+          {
+            "monsterId": "v12_mob_corrupted_fiend_beast",
+            "chance": 0.7,
+            "mapId": "xii_m14_ominous_infection_plain",
+            "respawnSec": null,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_fiend_nine_nether",
+            "chance": 1,
+            "mapId": "xii_m14_ominous_infection_plain",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_fiend_god_stone",
+            "chance": 1,
+            "mapId": "xii_m14_ominous_infection_plain",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_fiend_horned_ant",
+            "chance": 1,
+            "mapId": "xii_m15_ten_fiends_corruption_domain",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_fiend_kunpeng",
+            "chance": 1,
+            "mapId": "xii_m15_ten_fiends_corruption_domain",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_fiend_true_dragon",
+            "chance": 1,
+            "mapId": "xii_m15_ten_fiends_corruption_domain",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_fiend_heavenly_phoenix",
+            "chance": 1,
+            "mapId": "xii_m15_ten_fiends_corruption_domain",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_fiend_qilin",
+            "chance": 1,
+            "mapId": "xii_m16_jidao_severed_mountain",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_fiend_thunder_emperor",
+            "chance": 1,
+            "mapId": "xii_m16_jidao_severed_mountain",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_fiend_gu",
+            "chance": 1,
+            "mapId": "xii_m16_jidao_severed_mountain",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_fiend_nine_leaf_grass",
+            "chance": 1,
+            "mapId": "xii_m16_jidao_severed_mountain",
+            "respawnSec": 2400,
+            "isBoss": false
+          }
+        ],
+        "consumedByRecipes": [
+          {
+            "recipeId": "craft_v12_t2_ten_fiends_halberd",
+            "name": "锻造 V12-T2·十凶破劫戟",
+            "count": 8,
+            "outputItemId": "eq_v12_t2_ten_fiends_halberd"
+          },
+          {
+            "recipeId": "craft_v12_t3_jidao_origin_sword",
+            "name": "锻造 V12-T3·断源祭道剑",
+            "count": 6,
+            "outputItemId": "eq_v12_t3_jidao_origin_sword"
+          },
+          {
+            "recipeId": "craft_v12_t3_primal_shatter_gauntlets",
+            "name": "锻造 V12-T3·震源裂岳腕",
+            "count": 8,
+            "outputItemId": "eq_v12_t3_primal_shatter_gauntlets"
+          }
+        ],
+        "expectedPerHourActiveGather": 750,
+        "monsterDropCount": 11,
+        "bossDropSources": 0
+      },
+      {
+        "itemId": "mat_v12_core_black_gold",
+        "name": "万帝黑金",
+        "category": "material",
+        "rarity": "primordial",
+        "legalSourceKind": "gathering_action",
+        "gathering": [
+          {
+            "actionId": "gather_v12_core_black_gold",
+            "name": "提炼万帝黑金",
+            "mapId": "xii_m18_myriad_emperor_bastion",
+            "mapMinAuthority": "P5",
+            "durationSec": 7.5,
+            "reqLevel": 112,
+            "primary": {
+              "qty": [
+                1,
+                2
+              ],
+              "avgPerAction": 1.5,
+              "perHour": 720
+            },
+            "rareDrop": null
+          }
+        ],
+        "monsterDrops": [
+          {
+            "monsterId": "v12_mob_core_legion_xianwang",
+            "chance": 0.75,
+            "mapId": "xii_m18_myriad_emperor_bastion",
+            "respawnSec": null,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_palace_emperor",
+            "chance": 1,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 3600,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_city_warden",
+            "chance": 1,
+            "mapId": "xii_m18_myriad_emperor_bastion",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_blood",
+            "chance": 1,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_wither",
+            "chance": 1,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_erosion",
+            "chance": 1,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_cycle",
+            "chance": 1,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_void",
+            "chance": 1,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_burial",
+            "chance": 1,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_soul",
+            "chance": 1,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_reversal",
+            "chance": 1,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_defilement",
+            "chance": 1,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_origin",
+            "chance": 1,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_consciousness_echo",
+            "chance": 1,
+            "mapId": "xii_m21_plateau_consciousness_abyss",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_city_warden",
+            "chance": 1,
+            "mapId": "xii_m18_myriad_emperor_bastion",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_blood",
+            "chance": 1,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_wither",
+            "chance": 1,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_erosion",
+            "chance": 1,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_cycle",
+            "chance": 1,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_void",
+            "chance": 1,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_burial",
+            "chance": 1,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_soul",
+            "chance": 1,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_reversal",
+            "chance": 1,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_defilement",
+            "chance": 1,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_origin",
+            "chance": 1,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_consciousness_echo",
+            "chance": 1,
+            "mapId": "xii_m21_plateau_consciousness_abyss",
+            "respawnSec": 2400,
+            "isBoss": false
+          }
+        ],
+        "consumedByRecipes": [
+          {
+            "recipeId": "craft_v12_t3_jidao_origin_sword",
+            "name": "锻造 V12-T3·断源祭道剑",
+            "count": 10,
+            "outputItemId": "eq_v12_t3_jidao_origin_sword"
+          },
+          {
+            "recipeId": "craft_v12_t3_void_step_greaves",
+            "name": "锻造 V12-T3·踏雾断界靴",
+            "count": 8,
+            "outputItemId": "eq_v12_t3_void_step_greaves"
+          },
+          {
+            "recipeId": "craft_v12_t2_abyss_gaze_crown",
+            "name": "锻造 V12-T2·深渊洞微冠",
+            "count": 6,
+            "outputItemId": "eq_v12_t2_abyss_gaze_crown"
+          },
+          {
+            "recipeId": "craft_v12_t3_primal_shatter_gauntlets",
+            "name": "锻造 V12-T3·震源裂岳腕",
+            "count": 9,
+            "outputItemId": "eq_v12_t3_primal_shatter_gauntlets"
+          },
+          {
+            "recipeId": "craft_v12_t3_celestial_origin_pendant",
+            "name": "锻造 V12-T3·源初共鸣珏",
+            "count": 10,
+            "outputItemId": "eq_v12_t3_celestial_origin_pendant"
+          }
+        ],
+        "expectedPerHourActiveGather": 720,
+        "monsterDropCount": 26,
+        "bossDropSources": 0
+      },
+      {
+        "itemId": "mat_v12_primordial_l1_fragment",
+        "name": "普通污染碎片（L1）",
+        "category": "material",
+        "rarity": "immortal",
+        "legalSourceKind": "gathering_action",
+        "gathering": [
+          {
+            "actionId": "gather_v12_soul_sand",
+            "name": "黑水捞魂（魂河）",
+            "mapId": "xii_m01_wan_hun_ferry",
+            "mapMinAuthority": "P0",
+            "durationSec": 6,
+            "reqLevel": 90,
+            "primary": null,
+            "rareDrop": {
+              "chance": 0.18,
+              "perHour": 108
+            }
+          },
+          {
+            "actionId": "gather_v12_burial_iron",
+            "name": "采掘葬土玄铁",
+            "mapId": "xii_m04_emperor_burial_waste",
+            "mapMinAuthority": "P0",
+            "durationSec": 6.2,
+            "reqLevel": 92,
+            "primary": null,
+            "rareDrop": {
+              "chance": 0.2,
+              "perHour": 116.13
+            }
+          },
+          {
+            "actionId": "gather_v12_star_vein_gold",
+            "name": "开采沉星地脉金",
+            "mapId": "xii_m07_east_pole_sunken_star",
+            "mapMinAuthority": "P0",
+            "durationSec": 6.5,
+            "reqLevel": 95,
+            "primary": null,
+            "rareDrop": {
+              "chance": 0.22,
+              "perHour": 121.85
+            }
+          }
+        ],
+        "monsterDrops": [
+          {
+            "monsterId": "v12_elite_soul_ferry_envoy",
+            "chance": 0.45,
+            "mapId": "xii_m02_jiu_qu_soul_river",
+            "respawnSec": null,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_elite_tomb_corpse_king",
+            "chance": 0.5,
+            "mapId": "xii_m05_myriad_emperor_mausoleum",
+            "respawnSec": null,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_elite_pole_ominous_dao",
+            "chance": 0.55,
+            "mapId": "xii_m08_four_poles_broken_plain",
+            "respawnSec": null,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_elite_reviving_xianwang",
+            "chance": 0.8,
+            "mapId": "xii_m11_eternal_sacrifice_war_plain",
+            "respawnSec": null,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_soul_river_emperor",
+            "chance": 1,
+            "mapId": "xii_m03_counterflow_abyss",
+            "respawnSec": 1800,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_netherworld_sovereign",
+            "chance": 1,
+            "mapId": "xii_h04_samsara_source_chamber",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_ancestor_remnant_shadow",
+            "chance": 1,
+            "mapId": "xii_m13_huang_solitary_battle_ruins",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_city_warden",
+            "chance": 0.8,
+            "mapId": "xii_m18_myriad_emperor_bastion",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_blood",
+            "chance": 0.75,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_wither",
+            "chance": 0.75,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_erosion",
+            "chance": 0.8,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_cycle",
+            "chance": 0.8,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_void",
+            "chance": 0.8,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_burial",
+            "chance": 0.85,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_soul",
+            "chance": 0.85,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_reversal",
+            "chance": 0.85,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_origin",
+            "chance": 0.9,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_city_warden",
+            "chance": 0.8,
+            "mapId": "xii_m18_myriad_emperor_bastion",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_blood",
+            "chance": 0.75,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_wither",
+            "chance": 0.75,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_erosion",
+            "chance": 0.8,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_cycle",
+            "chance": 0.8,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_void",
+            "chance": 0.8,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_burial",
+            "chance": 0.85,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_soul",
+            "chance": 0.85,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_reversal",
+            "chance": 0.85,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          },
+          {
+            "monsterId": "v12_boss_core_attendant_origin",
+            "chance": 0.9,
+            "mapId": "xii_m19_dark_stone_palaces",
+            "respawnSec": 2400,
+            "isBoss": false
+          }
+        ],
+        "consumedByRecipes": [
+          {
+            "recipeId": "craft_v12_pure_lotus_dew",
+            "name": "合炼净世莲心露",
+            "count": 2,
+            "outputItemId": "pill_v12_pure_lotus_dew"
+          }
+        ],
+        "expectedPerHourActiveGather": 121.85,
+        "monsterDropCount": 27,
+        "bossDropSources": 0
+      }
+    ],
+    "l1ByproductEstimate": {
+      "actions": 264,
+      "expectedL1": 54.96
+    },
+    "milestones": {
+      "fullSet_plus5": {
+        "requiredMaterials": {
+          "mat_v12_soul_sand": 90,
+          "mat_v12_burial_iron": 54,
+          "mat_v12_star_vein_gold": 54,
+          "mat_v12_grey_fog_wood": 72
+        },
+        "totalUnits": 270,
+        "naivePureGatherHoursByMaterialSum": 0.32,
+        "perMaterialGatherHours": {
+          "mat_v12_soul_sand": 0.1,
+          "mat_v12_burial_iron": 0.06,
+          "mat_v12_star_vein_gold": 0.06,
+          "mat_v12_grey_fog_wood": 0.09
+        },
+        "l1ByproductFromOtherGathers": 54.96,
+        "l1CoveredByByproduct": 0,
+        "l1NetStillNeeded": 0,
+        "adjustedActiveGatherHoursEstimate": 0.32,
+        "note": "DERIVED_ESTIMATE：仅按主动采集 + L1 伴生估算，不含怪物掉率、任务/节点一次性奖励与打造耗时；实际耗时应更低。"
+      },
+      "fullSet_plus8": {
+        "requiredMaterials": {
+          "mat_v12_soul_sand": 90,
+          "mat_v12_burial_iron": 54,
+          "mat_v12_star_vein_gold": 90,
+          "mat_v12_grey_fog_wood": 216,
+          "mat_v12_primordial_l1_fragment": 36,
+          "mat_v12_fiend_bone_shard": 81
+        },
+        "totalUnits": 567,
+        "naivePureGatherHoursByMaterialSum": 0.95,
+        "perMaterialGatherHours": {
+          "mat_v12_soul_sand": 0.1,
+          "mat_v12_burial_iron": 0.06,
+          "mat_v12_star_vein_gold": 0.11,
+          "mat_v12_grey_fog_wood": 0.27,
+          "mat_v12_primordial_l1_fragment": 0.3,
+          "mat_v12_fiend_bone_shard": 0.11
+        },
+        "l1ByproductFromOtherGathers": 54.96,
+        "l1CoveredByByproduct": 36,
+        "l1NetStillNeeded": 0,
+        "adjustedActiveGatherHoursEstimate": 0.65,
+        "note": "DERIVED_ESTIMATE：仅按主动采集 + L1 伴生估算，不含怪物掉率、任务/节点一次性奖励与打造耗时；实际耗时应更低。"
+      },
+      "fullSet_plus10": {
+        "requiredMaterials": {
+          "mat_v12_soul_sand": 90,
+          "mat_v12_burial_iron": 54,
+          "mat_v12_star_vein_gold": 135,
+          "mat_v12_grey_fog_wood": 216,
+          "mat_v12_primordial_l1_fragment": 81,
+          "mat_v12_fiend_bone_shard": 189,
+          "mat_v12_core_black_gold": 36
+        },
+        "totalUnits": 801,
+        "naivePureGatherHoursByMaterialSum": 1.56,
+        "perMaterialGatherHours": {
+          "mat_v12_soul_sand": 0.1,
+          "mat_v12_burial_iron": 0.06,
+          "mat_v12_star_vein_gold": 0.16,
+          "mat_v12_grey_fog_wood": 0.27,
+          "mat_v12_primordial_l1_fragment": 0.66,
+          "mat_v12_fiend_bone_shard": 0.25,
+          "mat_v12_core_black_gold": 0.05
+        },
+        "l1ByproductFromOtherGathers": 54.96,
+        "l1CoveredByByproduct": 54.96,
+        "l1NetStillNeeded": 26.04,
+        "adjustedActiveGatherHoursEstimate": 1.11,
+        "note": "DERIVED_ESTIMATE：仅按主动采集 + L1 伴生估算，不含怪物掉率、任务/节点一次性奖励与打造耗时；实际耗时应更低。"
+      },
+      "fullSet_plus12": {
+        "requiredMaterials": {
+          "mat_v12_soul_sand": 90,
+          "mat_v12_burial_iron": 54,
+          "mat_v12_star_vein_gold": 180,
+          "mat_v12_grey_fog_wood": 216,
+          "mat_v12_primordial_l1_fragment": 135,
+          "mat_v12_fiend_bone_shard": 243,
+          "mat_v12_core_black_gold": 135
+        },
+        "totalUnits": 1053,
+        "naivePureGatherHoursByMaterialSum": 2.27,
+        "perMaterialGatherHours": {
+          "mat_v12_soul_sand": 0.1,
+          "mat_v12_burial_iron": 0.06,
+          "mat_v12_star_vein_gold": 0.22,
+          "mat_v12_grey_fog_wood": 0.27,
+          "mat_v12_primordial_l1_fragment": 1.11,
+          "mat_v12_fiend_bone_shard": 0.32,
+          "mat_v12_core_black_gold": 0.19
+        },
+        "l1ByproductFromOtherGathers": 54.96,
+        "l1CoveredByByproduct": 54.96,
+        "l1NetStillNeeded": 80.03999999999999,
+        "adjustedActiveGatherHoursEstimate": 1.82,
+        "note": "DERIVED_ESTIMATE：仅按主动采集 + L1 伴生估算，不含怪物掉率、任务/节点一次性奖励与打造耗时；实际耗时应更低。"
+      },
+      "fullSet_plus15": {
+        "requiredMaterials": {
+          "mat_v12_soul_sand": 90,
+          "mat_v12_burial_iron": 54,
+          "mat_v12_star_vein_gold": 180,
+          "mat_v12_grey_fog_wood": 270,
+          "mat_v12_primordial_l1_fragment": 207,
+          "mat_v12_fiend_bone_shard": 441,
+          "mat_v12_core_black_gold": 324
+        },
+        "totalUnits": 1566,
+        "naivePureGatherHoursByMaterialSum": 3.46,
+        "perMaterialGatherHours": {
+          "mat_v12_soul_sand": 0.1,
+          "mat_v12_burial_iron": 0.06,
+          "mat_v12_star_vein_gold": 0.22,
+          "mat_v12_grey_fog_wood": 0.34,
+          "mat_v12_primordial_l1_fragment": 1.7,
+          "mat_v12_fiend_bone_shard": 0.59,
+          "mat_v12_core_black_gold": 0.45
+        },
+        "l1ByproductFromOtherGathers": 54.96,
+        "l1CoveredByByproduct": 54.96,
+        "l1NetStillNeeded": 152.04,
+        "adjustedActiveGatherHoursEstimate": 3.01,
+        "note": "DERIVED_ESTIMATE：仅按主动采集 + L1 伴生估算，不含怪物掉率、任务/节点一次性奖励与打造耗时；实际耗时应更低。"
+      },
+      "fullSet_plus18": {
+        "requiredMaterials": {
+          "mat_v12_soul_sand": 90,
+          "mat_v12_burial_iron": 54,
+          "mat_v12_star_vein_gold": 180,
+          "mat_v12_grey_fog_wood": 270,
+          "mat_v12_primordial_l1_fragment": 333,
+          "mat_v12_fiend_bone_shard": 693,
+          "mat_v12_core_black_gold": 567
+        },
+        "totalUnits": 2187,
+        "naivePureGatherHoursByMaterialSum": 5.16,
+        "perMaterialGatherHours": {
+          "mat_v12_soul_sand": 0.1,
+          "mat_v12_burial_iron": 0.06,
+          "mat_v12_star_vein_gold": 0.22,
+          "mat_v12_grey_fog_wood": 0.34,
+          "mat_v12_primordial_l1_fragment": 2.73,
+          "mat_v12_fiend_bone_shard": 0.92,
+          "mat_v12_core_black_gold": 0.79
+        },
+        "l1ByproductFromOtherGathers": 54.96,
+        "l1CoveredByByproduct": 54.96,
+        "l1NetStillNeeded": 278.04,
+        "adjustedActiveGatherHoursEstimate": 4.71,
+        "note": "DERIVED_ESTIMATE：仅按主动采集 + L1 伴生估算，不含怪物掉率、任务/节点一次性奖励与打造耗时；实际耗时应更低。"
+      },
+      "fullSet_plus20": {
+        "requiredMaterials": {
+          "mat_v12_soul_sand": 90,
+          "mat_v12_burial_iron": 54,
+          "mat_v12_star_vein_gold": 252,
+          "mat_v12_grey_fog_wood": 270,
+          "mat_v12_primordial_l1_fragment": 387,
+          "mat_v12_fiend_bone_shard": 900,
+          "mat_v12_core_black_gold": 783
+        },
+        "totalUnits": 2736,
+        "naivePureGatherHoursByMaterialSum": 6.27,
+        "perMaterialGatherHours": {
+          "mat_v12_soul_sand": 0.1,
+          "mat_v12_burial_iron": 0.06,
+          "mat_v12_star_vein_gold": 0.3,
+          "mat_v12_grey_fog_wood": 0.34,
+          "mat_v12_primordial_l1_fragment": 3.18,
+          "mat_v12_fiend_bone_shard": 1.2,
+          "mat_v12_core_black_gold": 1.09
+        },
+        "l1ByproductFromOtherGathers": 54.96,
+        "l1CoveredByByproduct": 54.96,
+        "l1NetStillNeeded": 332.04,
+        "adjustedActiveGatherHoursEstimate": 5.82,
+        "note": "DERIVED_ESTIMATE：仅按主动采集 + L1 伴生估算，不含怪物掉率、任务/节点一次性奖励与打造耗时；实际耗时应更低。"
+      }
+    },
+    "competitionNotes": [
+      "mat_v12_primordial_l1_fragment 同时是 craft_v12_pure_lotus_dew（净世莲心露，降蚀 65）的配方材料；强化消耗与净蚀丹药存在真实资源竞争。",
+      "mat_v12_soul_sand / burial_iron / star_vein_gold / grey_fog_wood / fiend_bone_shard / core_black_gold 同时用于 T1/T2/T3 装备打造与丹药/香囊类配方，但装备只需各打造 1 件，强化为长期主消耗。",
+      "mat_v12_core_black_gold 采集点 XII-18 需 P5 权限；mat_v12_fiend_bone_shard 采集点 XII-14 需 P3；L1 碎片无独立采集，仅采集伴生/精英/首领掉落。",
+      "禁止消耗 L2：L2 需求 199 与一次性供给 31、静态缺口 168 均不受强化影响。"
+    ]
+  },
+  "limitations": [
+    "耗时为理论主动采集估算，未做真实挂机计时。",
+    "怪物掉率按概率期望，未模拟刷新约束与在线/离线差异。"
+  ]
+}

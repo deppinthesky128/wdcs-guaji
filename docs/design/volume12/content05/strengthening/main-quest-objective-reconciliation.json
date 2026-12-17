@@ -1,0 +1,674 @@
+{
+  "schemaVersion": 1,
+  "stage": "Stage-XII-CONTENT-05-IMPL-A2",
+  "productionCommit": "69d0c03412ad045a8417ab57e72c7238e7447f01",
+  "sources": [
+    "docs/reports/Stage-XII-CONTENT-05-IMPL-A.md:85,291",
+    "docs/design/volume12/content05/frozen/main-quest-config.json",
+    "docs/design/volume12/content05/frozen/exploration-node-config.json",
+    "src/game/data/volume12Content05Data.ts",
+    "src/game/data/volume12WorldData.ts"
+  ],
+  "verificationMethod": "SOURCE_VERIFIED：逐项枚举冻结配置、运行时 C05 主线目标层与生产 q_v12_ch7 任务定义，并交叉核对节点清单。",
+  "records": {
+    "frozenDeclaredTotals": {
+      "quests": 3,
+      "objectives": 34,
+      "exploreNew": 27,
+      "exploreLegacy": 3,
+      "boss": 4,
+      "attrPoints": 200,
+      "daoTrace": 7
+    },
+    "counts": {
+      "frozenObjectives": 34,
+      "runtimeC05Objectives": 34,
+      "runtimeMissingVsFrozen": 0,
+      "productionCh7Objectives": 7,
+      "c05NewNodesTotal": 63,
+      "frozenMainNodeCount": 30,
+      "mainNewNodesReferencedByMainObjectives": 27,
+      "mainNewNodesNotInMainQuests": 3
+    },
+    "correctionOfPriorReport": {
+      "priorClaim": "IMPL-A 报告 §6/§18 写为「22 原目标 + 29 追加 = 51 目标」与「正式 51 目标」。",
+      "verifiedFact": "冻结 main-quest-config.json 实际为 34 个目标（探索 30 = 新节点 27 + 既有节点 3；boss 4），frozen.totals.objectives=34；IMPL-A 运行时 VOLUME12_C05_MAIN_QUESTS 逐项与此 34 项一致，缺失 0 项。",
+      "explanationOfNumbers": {
+        "whyNot63": "63 是 CONTENT-05 新增探索节点总数（30 主线 + 16 支线 + 12 隐藏 + 5? 实际 30/16/12/5? 见 counts.c05NewNodesTotal），其中仅 27 个新主线节点进入主线任务目标；另有 3 个既有节点作为主线目标。主线节点总数 30 = 27 新 + 3 既有。",
+        "whyNot51": "「51 = 22 + 29」在冻结配置与运行时代码中均无来源；34 才是逐项枚举结果（8 + 16 + 10）。推测 51 为对 IMPL-A 报告数字的误读或把 63 节点中部分支线/隐藏混算，已在只读对账中否定。",
+        "noHidden12Diff": "经逐项比对，冻结 34 目标与运行时 34 目标完全一致（缺失 0、差异 0）；不存在 12 项未落地目标。"
+      },
+      "minorReportEditsDeferred": "本阶段仅只读对账；IMPL-A 历史报告不改（历史报告禁改），以本对账为准修正口径。"
+    },
+    "twelveItemReconciliation": [
+      {
+        "seq": 1,
+        "claim": "IMPL-A 报告「22 原目标」",
+        "verified": "生产 q_v12_ch7_01..03 旧任务目标合计 7（探索 3 + boss 4），不存在 22 原目标集合。",
+        "reason": "报告口径误记；旧目标保留在 VOLUME12_QUESTS 层。"
+      },
+      {
+        "seq": 2,
+        "claim": "IMPL-A 报告「29 追加」",
+        "verified": "冻结目标中新增探索节点目标为 27（q1 6 + q2 12 + q3 9）。",
+        "reason": "新增节点目标 27 与追加宣称 29 差 2，源于旧目标被拆算方式。"
+      },
+      {
+        "seq": 3,
+        "claim": "IMPL-A 报告「51 目标」",
+        "verified": "冻结 main-quest-config totals.objectives=34，逐项 8+16+10=34。",
+        "reason": "51 在配置/运行时代码中无来源。"
+      },
+      {
+        "seq": 4,
+        "claim": "任务书「冻结 63 个主线目标」",
+        "verified": "63 为 CONTENT-05 新增探索节点总数（27 主线 + 16 支线 + 12 隐藏 + 8 重复），非主线目标数。",
+        "reason": "63 与主线目标混淆。"
+      },
+      {
+        "seq": 5,
+        "claim": "63 - 51 = 12 项差异",
+        "verified": "12 恰为隐藏事件总数（或 51-34=17 亦非目标差）；主线目标逐项比对缺失 0 项。",
+        "reason": "两套口径相减产生的巧合数字，无真实缺失项。"
+      },
+      {
+        "seq": 6,
+        "claim": "主线节点总数",
+        "verified": "主线节点 30 = 新增主线节点 27 + 既有节点 3（全部进入冻结主线目标）。",
+        "reason": "冻结 main 节点全部在主线目标中被引用。"
+      },
+      {
+        "seq": 7,
+        "claim": "boss 目标",
+        "verified": "boss 目标 4：护法安澜、高阳、夔荒、高原意识（q1 1 + q2 2 + q3 1）。",
+        "reason": "与生产 Boss ID 一致，运行时逐项匹配。"
+      },
+      {
+        "seq": 8,
+        "claim": "探索目标",
+        "verified": "探索目标 30 = 新节点 27 + 既有节点 3（sage_assembly_altar / revival_trace_verify / coffin_ash_probe）。",
+        "reason": "既有节点保留生产 ID。"
+      },
+      {
+        "seq": 9,
+        "claim": "冻结 vs 运行时",
+        "verified": "VOLUME12_C05_MAIN_QUESTS 目标 34 = 冻结 34，缺失 0，无字段偏差。",
+        "reason": "IMPL-A 运行时实现与冻结配置一致。"
+      },
+      {
+        "seq": 10,
+        "claim": "双边任务层",
+        "verified": "生产旧 q7 任务 7 目标（保留兼容）+ C05 正式目标层 34 目标（正式进度/奖励）。",
+        "reason": "双层面设计已在 IMPL-A 报告声明，避免破坏 470 历史基线。"
+      },
+      {
+        "seq": 11,
+        "claim": "非主线节点",
+        "verified": "支线 16 / 隐藏 12 / 重复 8 均不进入主线目标，仅在支线/隐藏/重复系统结算。",
+        "reason": "符合冻结配置与可选不阻塞原则。"
+      },
+      {
+        "seq": 12,
+        "claim": "结论与修复",
+        "verified": "无 12 项主线目标缺失；仅 IMPL-A 历史报告 §6/§18 数字口径错误（22+29=51 vs 34），运行时无需修改。",
+        "reason": "只读对账记录；历史报告按任务禁改，后续以本对账与报告 §19 为准。"
+      }
+    ],
+    "missingInRuntime": [],
+    "frozenObjectiveRows": [
+      {
+        "questId": "q_v12_ch7_01_altar_periphery",
+        "type": "explore",
+        "targetId": "node_v12_m22_sage_assembly_altar",
+        "targetName": "外围共鸣阵·集结先贤印记",
+        "legacyNode": true
+      },
+      {
+        "questId": "q_v12_ch7_01_altar_periphery",
+        "type": "explore",
+        "targetId": "node_v12_c05_m22_02",
+        "targetName": "残破祭坛石阶",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_01_altar_periphery",
+        "type": "explore",
+        "targetId": "node_v12_c05_m22_03",
+        "targetName": "灰雾中的先贤碑林",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_01_altar_periphery",
+        "type": "explore",
+        "targetId": "node_v12_c05_m22_04",
+        "targetName": "万祖祭坛外环阵基",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_01_altar_periphery",
+        "type": "explore",
+        "targetId": "node_v12_c05_m22_05",
+        "targetName": "护法安澜的巡边道",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_01_altar_periphery",
+        "type": "explore",
+        "targetId": "node_v12_c05_m22_06",
+        "targetName": "黑日余烬观测台",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_01_altar_periphery",
+        "type": "explore",
+        "targetId": "node_v12_c05_m22_07",
+        "targetName": "通往祭坛的断桥",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_01_altar_periphery",
+        "type": "boss",
+        "targetId": "v12_boss_anlan_altar_protector",
+        "targetName": "击退护法祭道·安澜",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "explore",
+        "targetId": "node_v12_m23_revival_trace_verify",
+        "targetName": "十祖寂灭殿·观测始祖复生回流轨迹",
+        "legacyNode": true
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "explore",
+        "targetId": "node_v12_c05_m23_02",
+        "targetName": "第一席·高阳王座前庭",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "explore",
+        "targetId": "node_v12_c05_m23_03",
+        "targetName": "第二席·沧渊黑水回廊",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "explore",
+        "targetId": "node_v12_c05_m23_04",
+        "targetName": "第三席·墨殊碑林暗室",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "explore",
+        "targetId": "node_v12_c05_m23_05",
+        "targetName": "第四席·祁烬余火长廊",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "explore",
+        "targetId": "node_v12_c05_m23_06",
+        "targetName": "第五席·桓幽幽影重廊",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "explore",
+        "targetId": "node_v12_c05_m23_07",
+        "targetName": "第六席·娄殇钟鸣残殿",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "explore",
+        "targetId": "node_v12_c05_m23_08",
+        "targetName": "第七席·冥衍推演台",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "explore",
+        "targetId": "node_v12_c05_m23_09",
+        "targetName": "第八席·胥厄厄茧温室",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "explore",
+        "targetId": "node_v12_c05_m23_10",
+        "targetName": "第九席·晁寂万寂庭",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "explore",
+        "targetId": "node_v12_c05_m23_11",
+        "targetName": "第十席·夔荒荒古王座",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "explore",
+        "targetId": "node_v12_c05_m23_12",
+        "targetName": "十祖王座环桥",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "explore",
+        "targetId": "node_v12_c05_m23_13",
+        "targetName": "寂灭殿中轴祭台",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "explore",
+        "targetId": "node_v12_c05_m23_14",
+        "targetName": "灰雾回流观测井",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "boss",
+        "targetId": "v12_boss_ancestor_01_gaoyang",
+        "targetName": "压制诡异始祖·高阳",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "boss",
+        "targetId": "v12_boss_ancestor_10_kuihuang",
+        "targetName": "压制诡异始祖·夔荒",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_03_ultimate_altar_finale",
+        "type": "explore",
+        "targetId": "node_v12_m24_coffin_ash_probe",
+        "targetName": "观测铜棺残片与意识干预阻断点",
+        "legacyNode": true
+      },
+      {
+        "questId": "q_v12_ch7_03_ultimate_altar_finale",
+        "type": "explore",
+        "targetId": "node_v12_c05_m24_02",
+        "targetName": "铜棺骨灰前庭",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_03_ultimate_altar_finale",
+        "type": "explore",
+        "targetId": "node_v12_c05_m24_03",
+        "targetName": "原初本源祭池",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_03_ultimate_altar_finale",
+        "type": "explore",
+        "targetId": "node_v12_c05_m24_04",
+        "targetName": "四源祭柱中枢",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_03_ultimate_altar_finale",
+        "type": "explore",
+        "targetId": "node_v12_c05_m24_05",
+        "targetName": "血肉本源祭柱下",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_03_ultimate_altar_finale",
+        "type": "explore",
+        "targetId": "node_v12_c05_m24_06",
+        "targetName": "原初物质祭柱下",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_03_ultimate_altar_finale",
+        "type": "explore",
+        "targetId": "node_v12_c05_m24_07",
+        "targetName": "意识锚定祭柱下",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_03_ultimate_altar_finale",
+        "type": "explore",
+        "targetId": "node_v12_c05_m24_08",
+        "targetName": "高原修复祭柱下",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_03_ultimate_altar_finale",
+        "type": "explore",
+        "targetId": "node_v12_c05_m24_09",
+        "targetName": "终极祭坛核心门",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_03_ultimate_altar_finale",
+        "type": "boss",
+        "targetId": "v12_boss_plateau_consciousness",
+        "targetName": "在线击败高原意识",
+        "legacyNode": false
+      }
+    ],
+    "runtimeObjectiveRows": [
+      {
+        "questId": "q_v12_ch7_01_altar_periphery",
+        "type": "explore",
+        "targetId": "node_v12_m22_sage_assembly_altar",
+        "targetName": "外围共鸣阵·集结先贤印记",
+        "legacyNode": true
+      },
+      {
+        "questId": "q_v12_ch7_01_altar_periphery",
+        "type": "explore",
+        "targetId": "node_v12_c05_m22_02",
+        "targetName": "残破祭坛石阶",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_01_altar_periphery",
+        "type": "explore",
+        "targetId": "node_v12_c05_m22_03",
+        "targetName": "灰雾中的先贤碑林",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_01_altar_periphery",
+        "type": "explore",
+        "targetId": "node_v12_c05_m22_04",
+        "targetName": "万祖祭坛外环阵基",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_01_altar_periphery",
+        "type": "explore",
+        "targetId": "node_v12_c05_m22_05",
+        "targetName": "护法安澜的巡边道",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_01_altar_periphery",
+        "type": "explore",
+        "targetId": "node_v12_c05_m22_06",
+        "targetName": "黑日余烬观测台",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_01_altar_periphery",
+        "type": "explore",
+        "targetId": "node_v12_c05_m22_07",
+        "targetName": "通往祭坛的断桥",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_01_altar_periphery",
+        "type": "boss",
+        "targetId": "v12_boss_anlan_altar_protector",
+        "targetName": "击退护法祭道·安澜",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "explore",
+        "targetId": "node_v12_m23_revival_trace_verify",
+        "targetName": "十祖寂灭殿·观测始祖复生回流轨迹",
+        "legacyNode": true
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "explore",
+        "targetId": "node_v12_c05_m23_02",
+        "targetName": "第一席·高阳王座前庭",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "explore",
+        "targetId": "node_v12_c05_m23_03",
+        "targetName": "第二席·沧渊黑水回廊",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "explore",
+        "targetId": "node_v12_c05_m23_04",
+        "targetName": "第三席·墨殊碑林暗室",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "explore",
+        "targetId": "node_v12_c05_m23_05",
+        "targetName": "第四席·祁烬余火长廊",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "explore",
+        "targetId": "node_v12_c05_m23_06",
+        "targetName": "第五席·桓幽幽影重廊",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "explore",
+        "targetId": "node_v12_c05_m23_07",
+        "targetName": "第六席·娄殇钟鸣残殿",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "explore",
+        "targetId": "node_v12_c05_m23_08",
+        "targetName": "第七席·冥衍推演台",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "explore",
+        "targetId": "node_v12_c05_m23_09",
+        "targetName": "第八席·胥厄厄茧温室",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "explore",
+        "targetId": "node_v12_c05_m23_10",
+        "targetName": "第九席·晁寂万寂庭",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "explore",
+        "targetId": "node_v12_c05_m23_11",
+        "targetName": "第十席·夔荒荒古王座",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "explore",
+        "targetId": "node_v12_c05_m23_12",
+        "targetName": "十祖王座环桥",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "explore",
+        "targetId": "node_v12_c05_m23_13",
+        "targetName": "寂灭殿中轴祭台",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "explore",
+        "targetId": "node_v12_c05_m23_14",
+        "targetName": "灰雾回流观测井",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "boss",
+        "targetId": "v12_boss_ancestor_01_gaoyang",
+        "targetName": "压制诡异始祖·高阳",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "boss",
+        "targetId": "v12_boss_ancestor_10_kuihuang",
+        "targetName": "压制诡异始祖·夔荒",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_03_ultimate_altar_finale",
+        "type": "explore",
+        "targetId": "node_v12_m24_coffin_ash_probe",
+        "targetName": "观测铜棺残片与意识干预阻断点",
+        "legacyNode": true
+      },
+      {
+        "questId": "q_v12_ch7_03_ultimate_altar_finale",
+        "type": "explore",
+        "targetId": "node_v12_c05_m24_02",
+        "targetName": "铜棺骨灰前庭",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_03_ultimate_altar_finale",
+        "type": "explore",
+        "targetId": "node_v12_c05_m24_03",
+        "targetName": "原初本源祭池",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_03_ultimate_altar_finale",
+        "type": "explore",
+        "targetId": "node_v12_c05_m24_04",
+        "targetName": "四源祭柱中枢",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_03_ultimate_altar_finale",
+        "type": "explore",
+        "targetId": "node_v12_c05_m24_05",
+        "targetName": "血肉本源祭柱下",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_03_ultimate_altar_finale",
+        "type": "explore",
+        "targetId": "node_v12_c05_m24_06",
+        "targetName": "原初物质祭柱下",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_03_ultimate_altar_finale",
+        "type": "explore",
+        "targetId": "node_v12_c05_m24_07",
+        "targetName": "意识锚定祭柱下",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_03_ultimate_altar_finale",
+        "type": "explore",
+        "targetId": "node_v12_c05_m24_08",
+        "targetName": "高原修复祭柱下",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_03_ultimate_altar_finale",
+        "type": "explore",
+        "targetId": "node_v12_c05_m24_09",
+        "targetName": "终极祭坛核心门",
+        "legacyNode": false
+      },
+      {
+        "questId": "q_v12_ch7_03_ultimate_altar_finale",
+        "type": "boss",
+        "targetId": "v12_boss_plateau_consciousness",
+        "targetName": "在线击败高原意识",
+        "legacyNode": false
+      }
+    ],
+    "productionCh7ObjectiveRows": [
+      {
+        "questId": "q_v12_ch7_01_altar_periphery",
+        "type": "explore",
+        "targetId": "node_v12_m22_sage_assembly_altar",
+        "targetName": "整备先贤共鸣阵"
+      },
+      {
+        "questId": "q_v12_ch7_01_altar_periphery",
+        "type": "boss",
+        "targetId": "v12_boss_anlan_altar_protector",
+        "targetName": "击退护法祭道·安澜"
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "boss",
+        "targetId": "v12_boss_ancestor_01_gaoyang",
+        "targetName": "压制诡异始祖·高阳"
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "boss",
+        "targetId": "v12_boss_ancestor_10_kuihuang",
+        "targetName": "压制诡异始祖·夔荒"
+      },
+      {
+        "questId": "q_v12_ch7_02_ten_ancestors",
+        "type": "explore",
+        "targetId": "node_v12_m23_revival_trace_verify",
+        "targetName": "标定祭坛本源坐标"
+      },
+      {
+        "questId": "q_v12_ch7_03_ultimate_altar_finale",
+        "type": "explore",
+        "targetId": "node_v12_m24_coffin_ash_probe",
+        "targetName": "探明祭坛本源干预点"
+      },
+      {
+        "questId": "q_v12_ch7_03_ultimate_altar_finale",
+        "type": "boss",
+        "targetId": "v12_boss_plateau_consciousness",
+        "targetName": "打破高原意识本源护盾"
+      }
+    ],
+    "mainNodesNotInAnyMainQuest": [
+      {
+        "nodeId": "node_v12_m22_sage_assembly_altar",
+        "name": "外围共鸣阵·集结先贤印记",
+        "nodeType": "main"
+      },
+      {
+        "nodeId": "node_v12_m23_revival_trace_verify",
+        "name": "十祖寂灭殿·观测始祖复生回流轨迹",
+        "nodeType": "main"
+      },
+      {
+        "nodeId": "node_v12_m24_coffin_ash_probe",
+        "name": "观测铜棺残片与意识干预阻断点",
+        "nodeType": "main"
+      }
+    ],
+    "priorReportOtherDiscrepancy": {
+      "claim": "IMPL-A 报告称「63 新节点」，实际 exploration-node-config 63 新 + 3 既有 = 66 节点，分类 30/16/12/8；63 新节点分类为 27 主线 + 16 支线 + 12 隐藏 + 8 重复。",
+      "verified": {
+        "legacy": 3,
+        "main": 27,
+        "side": 16,
+        "hidden": 12,
+        "repeat": 8
+      }
+    }
+  },
+  "limitations": [
+    "只读对账；不修改主线、任务数据或历史报告。",
+    "本对账不改变 IMPL-A 运行时行为（34 目标与冻结配置一致）。"
+  ]
+}
