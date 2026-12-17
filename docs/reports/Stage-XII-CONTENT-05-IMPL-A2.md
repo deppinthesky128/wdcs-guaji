@@ -17,7 +17,7 @@
 1. 只读核验生产强化事实：`InventoryItem.enhanceLevel` 仅被 `statsSystem.ts:474/499` 与 `v12ScalingMath.ts:251` 读取；生产无强化入口、无成本、无操作 API；对账确认不存在所谓「63 主线目标 vs 51 实际目标」的 12 项缺失（冻结与运行时均为 **34 目标**，缺失 0，详见 §19）。
 2. 新增正式成长玩法「祭道炼器·本源淬炼」（`v12_equipment_strengthening`）：P4 起开放，P4~P10 权限上限 **+5/+8/+10/+12/+15/+18/+20**；成功率 100%、无失败/降级/损毁/继承、不开放离线自动强化；20 级逐级成本全部使用既有第十二卷材料，不消耗铜钱、L2、道痕、属性点、本源属性点。
 3. 新增后端权威强化系统（`volume12EquipmentStrengtheningSystem.ts`）：资格判定、逐级成本、只读属性预览、单次/批量/指定等级/可负担上限执行、事务原子扣材、`opId` 幂等、旧档/导入归一化；新增 `equipment_strengthening` 权限操作域（复用集中鉴权 + 全局写闸门）。
-4. 新增 `Volume12View` 强化面板与 `App` 回调；6 项改动源码文件（新增 4 + 修改 4，另新增 8 份冻结/验证 JSON 与 5 个工具脚本 + 报告）。
+4. 新增 `Volume12View` 强化面板与 `App` 回调；源码变更共 9 个文件（修改 5：`types.ts` / `volume12System.ts` / `saveSystem.ts` / `Volume12View.tsx` / `App.tsx`；新增 4：`volume12StrengtheningData.ts` / `volume12StrengtheningState.ts` / `volume12EquipmentStrengtheningSystem.ts` / 专项测试），另新增 9 份配置与验证 JSON、7 个只读/生成工具脚本、1 份报告，总计 26 个文件。
 5. 使用真实生产装备、真实逐级成本、真实强化操作与 `computeDerivedStats` 重建 **A~I 九类合法成长面板**、与审计 G1~G6 的差异报告、12 位 Boss 平衡交接；**未修改任何 Boss 冻结三围、未实施 12 套机制、未进入 IMPL-B**。
 6. 新增专项测试 24/24 PASS；Stage XII 回归、XI-17、`npm test`、lint、build 结果见 §20~§22。
 7. 未触碰 `docs/design/volume12/content05/frozen/`（29 份）、`candidate/`（18 份）、`baseline/`、CONTENT-01~04 冻结资产与全部既有源码公式；main 保护 `c795116…` 未变。
@@ -390,7 +390,7 @@
 - **P0（继承，已由 IMPL-A 修复）**：`seal_darkness` 直接结算漏洞已 Fail-Closed，本阶段 X 测试回归保持。
 - **P1（关闭）**：原「装备强化无入口/无成本」→ 本阶段已补齐合法强化闭环（12 注册装备、20 级成本、P4~P10 权限上限、事务/幂等/UI/真实面板），并验证 A~I 与冻结面板一致。
 - **P1（保留，交 IMPL-B）**：Boss 冻结三围基于 +10~+20 面板，本阶段仅交接面板未实跑战斗与恢复；若生产战斗引擎实测显示数值鸿沟，须由 GPT 裁决（不擅自改三围）。
-- **P1（保留，交 IMPL-A2/后续 UI）**：强化 UI 仅 SSR + 回调验证，未浏览器实机冒烟。
+- **P1（保留，交后续验收/UI）**：强化 UI 仅 SSR + 回调验证，未浏览器实机冒烟。
 
 ---
 
