@@ -75,6 +75,7 @@ import {
   cloneVolume12State,
   createDefaultVolume12State,
   enterVolume12,
+  executeV12C05WorldSeal,
   evaluateV12ShatterOriginReadiness,
   isV12EndingIrreversible,
   reconcileV12AuthorityProgress,
@@ -195,6 +196,12 @@ function setupFullP10DeepState(state: GameState): void {
   grantPlotFlag(state, 'flag_v12_revival_mechanism_cracked');
   grantPlotFlag(state, 'flag_v12_consciousness_interference_blocked');
   syncVolume12Progress(state);
+}
+
+/** CONTENT-05 IMPL-A P0 fix: seal_darkness is only reachable via the legal 六先贤·诸世镇封 operation. */
+function sealLegally(state: GameState, now: number) {
+  state.currentMapId = 'xii_m24_primordial_ultimate_altar';
+  return executeV12C05WorldSeal(state, now);
 }
 
 function runCompleteTrueEndingViaProductionApis(state: GameState, route: 'force' | 'sages' = 'sages'): void {
@@ -558,7 +565,7 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
     const state = createV12BaseActor('结局单向升级');
     setupFullP10DeepState(state);
 
-    const s1 = resolveVolume12Ending(state, 'seal_darkness', 1000);
+    const s1 = sealLegally(state, 1000);
     assert.equal(s1.ok, true);
     assert.equal(s1.ending, 'seal_darkness');
     assert.equal(state.volume12?.endingLocked, false);
@@ -576,7 +583,7 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
   it('3A3-2-12: Blocks seal_darkness -> shatter_origin when 11 conditions are incomplete without corrupting state', () => {
     const state = createV12BaseActor('暂封未达标禁止升真结局');
     setupFullP10DeepState(state);
-    assert.equal(resolveVolume12Ending(state, 'seal_darkness', 1000).ok, true);
+    assert.equal(sealLegally(state, 1000).ok, true);
 
     // Missing plateau boss kill
     const badUpgrade = resolveVolume12Ending(state, 'shatter_origin', 2000);
@@ -590,9 +597,10 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
 
   it('3A3-2-13: Rejects repeated seal_darkness settlement idempotently with zero duplicate history/logs', () => {
     const state = createV12BaseActor('暂封幂等防重');
-    assert.equal(resolveVolume12Ending(state, 'seal_darkness', 1000).ok, true);
+    setupFullP10DeepState(state);
+    assert.equal(sealLegally(state, 1000).ok, true);
     const logsBefore = state.volume12!.logs.length;
-    const dup = resolveVolume12Ending(state, 'seal_darkness', 2000);
+    const dup = executeV12C05WorldSeal(state, 2000);
     assert.equal(dup.ok, false);
     assert.equal(dup.ending, 'seal_darkness');
     assert.deepEqual(state.volume12?.endingHistory, ['seal_darkness']);
@@ -653,9 +661,10 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
   it('3A3-2-16: Ch7 high corruption transitions seal_darkness -> corruption_ending, NEVER overwrites irreversible shatter_origin', () => {
     // 1. seal_darkness + online 100 -> corruption_ending
     const s1 = createV12BaseActor('暂封堕化');
+    setupFullP10DeepState(s1);
     const t1 = (s1.volume12?.enteredAt ?? 1000) + 1000;
     const t2 = t1 + 1000;
-    assert.equal(resolveVolume12Ending(s1, 'seal_darkness', t1).ok, true);
+    assert.equal(sealLegally(s1, t1).ok, true);
     s1.currentMapId = 'xii_m24_primordial_ultimate_altar';
     s1.volume12!.v12Corruption = 99;
     const expRes = settleV12CorruptionExposure(s1, 1000, 'xii_m24_primordial_ultimate_altar', {
@@ -684,10 +693,10 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
 
   it('3A3-2-17: Offline corruption exposure caps strictly at 60 and never induces corruption_ending', () => {
     const state = createV12BaseActor('离线侵蚀上限');
-    settleV12CorruptionExposure(state, 86400, VOLUME12_ALTAR_FINAL_MAP_ID, { isOffline: true, now: 1000 });
+    setupFullP10DeepState(state);
+    settleV12CorruptionExposure(state, 86400, 'xii_m24_primordial_ultimate_altar', { isOffline: true, now: 1000 });
     assert.ok((state.volume12?.v12Corruption ?? 0) <= V12_CORRUPTION_OFFLINE_CAP);
-    state.currentMapId = VOLUME12_ALTAR_FINAL_MAP_ID;
-    const res = resolveVolume12Ending(state, 'seal_darkness', 2000);
+    const res = sealLegally(state, 2000);
     assert.equal(res.ending, 'seal_darkness');
   });
 
@@ -980,7 +989,7 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
     // True ending with seal_darkness -> shatter_origin upgrade history
     const state = createV12BaseActor('三结局全存档保真');
     setupFullP10DeepState(state);
-    assert.equal(resolveVolume12Ending(state, 'seal_darkness', 1000).ok, true);
+    assert.equal(sealLegally(state, 1000).ok, true);
     runCompleteTrueEndingViaProductionApis(state, 'sages');
 
     // JSON
@@ -1542,8 +1551,8 @@ describe('Stage XII-BATCH3-3A3-2: XII-24 Endgame Closure, Irreversible Endings &
     const state = createV12BaseActor('两段式结局生产闭环');
     setupFullP10DeepState(state);
 
-    // Phase 1: Reach Seal Darkness early
-    const sRes = resolveVolume12Ending(state, 'seal_darkness', 1000);
+    // Phase 1: Reach Seal Darkness early via legal 六先贤·诸世镇封 operation
+    const sRes = sealLegally(state, 1000);
     assert.equal(sRes.ok, true);
     assert.equal(state.volume12?.endingReached, 'seal_darkness');
     assert.equal(checkV12CopperCoffinLordUnlock(state).unlocked, false);

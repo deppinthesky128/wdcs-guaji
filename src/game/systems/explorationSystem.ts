@@ -98,6 +98,18 @@ import {
   isV12C04StageActivatedInBuild,
   tryTriggerV12C04RewardSettlement,
 } from './volume12Content04System';
+import {
+  getV12C05MapRuntimePuzzleDefs,
+  getV12C05MapRuntimeNewNodeDefs,
+  getV12C05NodeConfig,
+  getV12C05PuzzleConfig,
+  getV12C05RepeatNodeConfig,
+  getV12C05RuntimeNodeDef,
+  getV12C05RuntimePuzzleDef,
+  settleV12C05NodeFirstCompletion,
+  settleV12C05RepeatCompletion,
+  submitV12C05PuzzleAttempt,
+} from './volume12Content05System';
 import { recordRegionalClear } from './virtualGodRealmSystem';
 
 export function resolveExplorationNode(nodeId: string): ExplorationNodeDefinition | undefined {
@@ -105,6 +117,7 @@ export function resolveExplorationNode(nodeId: string): ExplorationNodeDefinitio
     EXPLORATION_NODE_MAP[nodeId] ??
     getV12C03RuntimeNodeDef(nodeId) ??
     getV12C04RuntimeNodeDef(nodeId) ??
+    getV12C05RuntimeNodeDef(nodeId) ??
     undefined
   );
 }
@@ -114,6 +127,7 @@ export function resolveExplorationPuzzle(puzzleId: string): PuzzleDefinition | u
     EXPLORATION_PUZZLES[puzzleId] ??
     getV12C03RuntimePuzzleDef(puzzleId) ??
     getV12C04RuntimePuzzleDef(puzzleId) ??
+    getV12C05RuntimePuzzleDef(puzzleId) ??
     undefined
   );
 }
@@ -132,16 +146,18 @@ export function getEffectiveMapExplorationNodes(mapId: string): ExplorationNodeD
   const base = getMapExplorationNodes(mapId);
   const c03 = getV12C03MapRuntimeNewNodeDefs(mapId);
   const c04 = getV12C04MapRuntimeNewNodeDefs(mapId);
-  if (c03.length === 0 && c04.length === 0) return base;
-  return [...base, ...c03, ...c04];
+  const c05 = getV12C05MapRuntimeNewNodeDefs(mapId);
+  if (c03.length === 0 && c04.length === 0 && c05.length === 0) return base;
+  return [...base, ...c03, ...c04, ...c05];
 }
 
 export function getEffectiveMapPuzzles(mapId: string): PuzzleDefinition[] {
   const base = Object.values(EXPLORATION_PUZZLES).filter((p) => p.mapId === mapId);
   const c03 = getV12C03MapRuntimePuzzleDefs(mapId);
   const c04 = getV12C04MapRuntimePuzzleDefs(mapId);
-  if (c03.length === 0 && c04.length === 0) return base;
-  return [...base, ...c03, ...c04];
+  const c05 = getV12C05MapRuntimePuzzleDefs(mapId);
+  if (c03.length === 0 && c04.length === 0 && c05.length === 0) return base;
+  return [...base, ...c03, ...c04, ...c05];
 }
 
 export type PlotFlagDestination =
@@ -1064,6 +1080,15 @@ function finalizeNodeCompletion(
       }
     }
   }
+  const c05Node = getV12C05NodeConfig(node.id);
+  if (c05Node && isModEnabled(state, 'perfect_zhetian')) {
+    const c05Settle = settleV12C05NodeFirstCompletion(state, node.id, {
+      now: options?.now ?? Date.now(),
+    });
+    if (c05Settle.created && c05Node.firstRewardAttrPoints > 0) {
+      rewardParts.push(`本源属性点 ×${c05Node.firstRewardAttrPoints}（待领取权益）`);
+    }
+  }
   if (node.mapId.startsWith('xii_') && isModEnabled(state, 'perfect_zhetian')) {
     const settledVia = options?.settledVia ?? 'online';
     rewardParts.push(
@@ -1528,6 +1553,9 @@ function settleTimedRepeat(state: GameState, node: ExplorationNodeDefinition, co
       });
     }
   }
+  if (getV12C05RepeatNodeConfig(node.id) && isModEnabled(state, 'perfect_zhetian')) {
+    settleV12C05RepeatCompletion(state, node.id, completedAt);
+  }
   notifyQuestEvent(state, { type: 'explore', nodeId: node.id });
   syncUnlockedMaps(state);
   appendLog(state, 'quest', '探索完成【' + node.title + '】', 'jade');
@@ -1597,7 +1625,7 @@ export function startTimedExploration(
     return { ok: false, message: consumeRes.missingText ?? '所需材料不足。' };
   }
 
-  if (node.repeatRewards || soulSurvey || getV12C03NodeConfig(nodeId) || getV12C04NodeConfig(nodeId)) {
+  if (node.repeatRewards || soulSurvey || getV12C03NodeConfig(nodeId) || getV12C04NodeConfig(nodeId) || getV12C05NodeConfig(nodeId)) {
     state.activity = { type: 'exploration', nodeId, mapId: node.mapId };
   }
   exp.activeTimers![nodeId] = {
@@ -2255,6 +2283,10 @@ export function submitPuzzleAttempt(
   const puz = resolveExplorationPuzzle(puzzleId);
   if (!puz) {
     return { ok: false, solved: false, stageAdvanced: false, perfectClear: false, message: '谜题不存在。' };
+  }
+  if (isModEnabled(state, 'perfect_zhetian') && getV12C05PuzzleConfig(puzzleId)) {
+    const pick = Array.isArray(selectedIds) ? String(selectedIds[0] ?? '') : '';
+    return submitV12C05PuzzleAttempt(state, puzzleId, pick);
   }
   if (puz.mapId.startsWith('xii_')) {
     const auth = checkV12OperationAuthority(state, 'puzzle', puzzleId);

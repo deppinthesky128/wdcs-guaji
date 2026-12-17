@@ -333,6 +333,7 @@ import {
   ensureV12BadEndingAuthorityNormalized,
   enterVolume12,
   equipV12ResonanceInscription,
+  executeV12C05WorldSeal,
   evaluateV12ShatterOriginReadiness,
   getEffectiveRealmDisplay,
   isV12EndingIrreversible,
@@ -349,6 +350,11 @@ import {
   executeV12CalmBreath,
 } from './game/systems/volume12Content03System';
 import { claimPendingV12C04Rewards } from './game/systems/volume12Content04System';
+import {
+  acceptV12C05SideQuest,
+  claimV12C05SideQuestReward,
+  submitV12C05PuzzleAttempt,
+} from './game/systems/volume12Content05System';
 import { equipTitle } from './game/systems/titlesSystem';
 import type { EquipInventoryItemOptions } from './game/systems/inventorySystem';
 import {
@@ -4625,6 +4631,38 @@ export default function App() {
               return result;
             }}
             onGoToItemSource={handleGoToItemSource}
+            onExecuteWorldSeal={() => {
+              mutateGame((d) => {
+                const res = executeV12C05WorldSeal(d);
+                persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playBreakthrough();
+            }}
+            onAcceptC05SideQuest={(questId) => {
+              mutateGame((d) => {
+                const res = acceptV12C05SideQuest(d, questId);
+                persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playClick();
+            }}
+            onClaimC05SideQuest={(questId) => {
+              mutateGame((d) => {
+                const res = claimV12C05SideQuestReward(d, questId);
+                persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playBreakthrough();
+            }}
+            onAnswerC05Puzzle={(puzzleId, optionKey) => {
+              mutateGame((d) => {
+                const res = submitV12C05PuzzleAttempt(d, puzzleId, optionKey);
+                persistIfFormal(d);
+                showToast(res.message);
+              });
+              soundEngine.playClick();
+            }}
             onResolveEnding={(preferred) => {
               const target = normalizeV12EndingType(preferred);
               if (

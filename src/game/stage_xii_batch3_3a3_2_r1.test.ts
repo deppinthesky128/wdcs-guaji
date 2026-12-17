@@ -59,6 +59,7 @@ import {
   attemptV12R29InternalBreakthrough,
   checkV12CopperCoffinLordUnlock,
   enterVolume12,
+  executeV12C05WorldSeal,
   evaluateV12ShatterOriginReadiness,
   reconcileV12AuthorityProgress,
   resolveVolume12Ending,
@@ -669,14 +670,10 @@ describe('Stage XII-BATCH3-3A3-2-R1: Complete C01-C10 Final Boss Admission & Irr
 
   it('R1-B-03 & R1-B-04: Genuine corruption_ending and legacy fall_ominous converge to irreversible corruption_ending, while single-flag forgery fails closed without Copper Coffin unlock', () => {
     // 1. Genuine bad-ending antecedents + seal_darkness upgrade path -> irreversible corruption_ending (never grants Copper Coffin)
-    const sCorr = createInitialGameState('真实坏结局前因与防篡改', { now: Date.now() });
-    toggleModPack(sCorr, 'perfect_zhetian', true);
-    sCorr.realmIndex = 29;
-    sCorr.stage = 'immortal';
-    grantPlotFlag(sCorr, 'flag_v11_volume_completed');
-    enterVolume12(sCorr, 1000);
-    sCorr.currentMapId = 'xii_m23_ten_ancestor_oblivion_hall';
-    assert.equal(resolveVolume12Ending(sCorr, 'seal_darkness', 1500).ok, true);
+    // CONTENT-05 P0 fix: seal_darkness must be reached via the legal 六先贤·诸世镇封 operation.
+    const sCorr = buildCompleteC10StateViaProduction('真实坏结局前因与防篡改');
+    sCorr.currentMapId = 'xii_m24_primordial_ultimate_altar';
+    assert.equal(executeV12C05WorldSeal(sCorr, 1500).ok, true);
     sCorr.volume12!.v12Corruption = 100;
     const badTrigger = resolveVolume12Ending(sCorr, 'shatter_origin', 2000);
     assert.equal(badTrigger.ending, 'corruption_ending');
@@ -771,8 +768,8 @@ describe('Stage XII-BATCH3-3A3-2-R1: Complete C01-C10 Final Boss Admission & Irr
     installMockStorage();
     // Build seal_darkness -> shatter_origin path via production APIs
     const s = buildCompleteC10StateViaProduction('四路往返收敛');
-    assert.equal(resolveVolume12Ending(s, 'seal_darkness', 10_000).ok, true);
     s.currentMapId = VOLUME12_ALTAR_FINAL_MAP_ID;
+    assert.equal(executeV12C05WorldSeal(s, 10_000).ok, true);
     assert.equal(triggerAltarFinalBattle(s, 'sages', 20_000).ok, true);
     for (const idx of [0, 1, 2, 3] as const) {
       assert.equal(attackAltarSourceNode(s, idx, 1e32).nodeDestroyed, true);

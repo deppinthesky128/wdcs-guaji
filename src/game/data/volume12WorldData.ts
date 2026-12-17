@@ -5487,7 +5487,8 @@ export const VOLUME12_QUESTS: QuestDefinition[] = [
       { type: 'boss', targetId: 'v12_boss_anlan_altar_protector', targetName: '击退护法祭道·安澜', required: 1 },
     ],
     rewards: {
-      copper: 120000000,
+      // CONTENT-05 IMPL-A: copper replaced by pending 本源属性点 entitlement (c05_ledger_q_v12_ch7_01_altar_periphery)
+      copper: 0,
       items: [{ itemId: 'pill_v12_pure_lotus_dew', count: 2 }],
     },
   },
@@ -5507,7 +5508,8 @@ export const VOLUME12_QUESTS: QuestDefinition[] = [
       { type: 'explore', targetId: 'node_v12_m23_revival_trace_verify', targetName: '标定祭坛本源坐标', required: 1 },
     ],
     rewards: {
-      copper: 200000000,
+      // CONTENT-05 IMPL-A: copper replaced by pending 本源属性点 entitlement (c05_ledger_q_v12_ch7_02_ten_ancestors)
+      copper: 0,
       items: [{ itemId: 'eq_v12_t3_ancestor_crown_armor', count: 1 }],
     },
   },
@@ -5526,7 +5528,8 @@ export const VOLUME12_QUESTS: QuestDefinition[] = [
       { type: 'boss', targetId: 'v12_boss_plateau_consciousness', targetName: '打破高原意识本源护盾', required: 1 },
     ],
     rewards: {
-      copper: 500000000,
+      // CONTENT-05 IMPL-A: copper replaced by pending 本源属性点 entitlement (c05_ledger_q_v12_ch7_03_ultimate_altar_finale)
+      copper: 0,
       plotFlags: ['flag_v12_ch7_altar_climax_done'],
     },
   },

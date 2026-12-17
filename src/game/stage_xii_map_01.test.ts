@@ -68,6 +68,7 @@ import {
   attemptV12R29InternalBreakthrough,
   canTravelVolume12Map,
   checkVolume12EntryEligibility,
+  executeV12C05WorldSeal,
   enterVolume12,
   getR29InternalTierAdvanceReadiness,
   getV12CorruptionResistance,
@@ -497,10 +498,14 @@ describe('Stage XII-MAP-01: Volume 12 Full 28-Map Architecture, Mechanics, Balan
     assert.equal(bad.volume12?.copperCoffinLordPrereqUnlocked, false);
     assert.equal(resolveVolume12Ending(bad, 'seal_darkness').ok, false);
 
-    // Ending 1: Seal Darkness (non-source-shatter path, stays upgradable to shatter_origin)
+    // Ending 1: Seal Darkness via the legal CONTENT-05 operation 六先贤·诸世镇封 (stays upgradable to shatter_origin)
     const seal = createPreparedV12State('暂封黑暗');
     enterVolume12(seal);
-    const resSeal = resolveVolume12Ending(seal, 'seal_darkness');
+    testPrepareV12AuthorityEvidenceUpTo(seal, 'P10');
+    if (!seal.unlockedMaps.includes('xii_m24_primordial_ultimate_altar')) seal.unlockedMaps.push('xii_m24_primordial_ultimate_altar');
+    seal.currentMapId = 'xii_m24_primordial_ultimate_altar';
+    const resSeal = executeV12C05WorldSeal(seal);
+    assert.equal(resSeal.ok, true, resSeal.message);
     assert.equal(resSeal.ending, 'seal_darkness');
     assert.equal(seal.volume12?.copperCoffinLordPrereqUnlocked, false);
     assert.equal(seal.realmIndex, 29);

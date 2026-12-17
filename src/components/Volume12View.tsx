@@ -76,6 +76,7 @@ import {
   isV12C04NodeCompleted,
   isV12C04PuzzleSolved,
 } from '../game/systems/volume12Content04System';
+import { getV12C05ProgressOverview } from '../game/systems/volume12Content05System';
 import { isNodePrereqMet, resolveExplorationNode } from '../game/systems/explorationSystem';
 import {
   EquipmentSlot,
@@ -101,6 +102,10 @@ interface Volume12ViewProps {
   onReopenAltarWindow?: () => void;
   onRetreatAltarBattle: () => void;
   onResolveEnding: (preferred: 'seal_darkness' | 'shatter_origin') => void;
+  onExecuteWorldSeal?: () => void;
+  onAcceptC05SideQuest?: (questId: string) => void;
+  onClaimC05SideQuest?: (questId: string) => void;
+  onAnswerC05Puzzle?: (puzzleId: string, optionKey: string) => void;
   onEquipResonance?: (
     slotId: V12ResonanceSlotId,
     inscriptionId: V12ResonanceInscriptionId
@@ -129,6 +134,10 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   onReopenAltarWindow,
   onRetreatAltarBattle,
   onResolveEnding,
+  onExecuteWorldSeal,
+  onAcceptC05SideQuest,
+  onClaimC05SideQuest,
+  onAnswerC05Puzzle,
   onEquipResonance,
   onUnequipResonance,
   onStartCraft,
@@ -164,6 +173,9 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   const keyGearOverview = getV12KeyGearOverview(state);
   const gatherLedger = getV12GatheringLedgerOverview(state);
   const endgameOverview = getV12EndgameOverview(state);
+  const c05Overview = getV12C05ProgressOverview(state);
+  const c05Seal = c05Overview.seal;
+  const c05Ent = c05Overview.entitlements;
   const shatterReadiness = endgameOverview.shatterReadiness;
   const copperCoffinStatus = endgameOverview.copperCoffinStatus;
   const calmBreathStatus = getV12C03CalmBreathStatus(state, deterministicNow);
@@ -2722,6 +2734,127 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
           })}
         </div>
 
+        {/* CONTENT-05 IMPL-A: terminal three-map exploration, quests, puzzles, relics, pending entitlements & 六先贤·诸世镇封 */}
+        <div data-testid="v12-c05-impl-a-section" className="pt-3 border-t border-[#E8E2D5]/10 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[#E8E2D5] text-xs font-semibold">终局三图 · 探索 / 支线 / 机关 / 收藏（CONTENT-05 IMPL-A）</span>
+            <span className="font-num text-[11px] text-[#C9A96E]">
+              探索节点 {c05Overview.nodes.completed} / {c05Overview.nodes.total} · 支线 {c05Overview.sideQuests.filter((q: any) => q.status === 'claimed').length} / {c05Overview.sideQuests.length} · 机关 {c05Overview.puzzles.filter((p: any) => p.cleared).length} / {c05Overview.puzzles.length} · 隐藏 {c05Overview.hidden.completed} / {c05Overview.hidden.total} · 遗物 {c05Overview.relics.collected} / {c05Overview.relics.total}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-[11px]">
+            {Object.entries(c05Overview.nodes.byMap).map(([mapId, row]: any) => (
+              <div key={mapId} className="px-2 py-1.5 rounded-xs border border-[#E8E2D5]/10 bg-[#11141B]">
+                <div className="text-[#D7DFEA] truncate">{VOLUME12_MAPS[mapId]?.v12MapCode ?? ''} · 探索 {row.completed} / {row.total}</div>
+                <div className="text-[10px] text-[#8E8677]">主线 {row.main} · 支线 {row.side} · 隐藏 {row.hidden} · 重复 {row.repeat}</div>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-[11px] text-[#D7DFEA] space-y-1">
+            {c05Overview.mainQuests.map((mq: any) => (
+              <div key={mq.questId} className="flex flex-wrap items-center justify-between gap-1.5 px-2 py-1 rounded-xs border border-[#E8E2D5]/10 bg-[#11141B]">
+                <span className="text-[#E8E2D5]">{mq.title}</span>
+                <span className="font-num text-[10px] text-[#8E8677]">
+                  正式目标 {mq.objectives.filter((o: any) => o.met).length} / {mq.objectives.length}
+                  {mq.allMet ? ' · 目标全达成' : ''}
+                  {mq.settled ? ` · 本源属性点待领取权益 +${mq.rewardAttrPoints} 已记` : ''}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="space-y-1">
+            <div className="text-[11px] text-[#C9A96E]">十条独立支线（可选，不阻塞主线与真结局）</div>
+            {c05Overview.sideQuests.map((sq: any) => (
+              <div key={sq.questId} data-testid={`c05-side-${sq.questId}`} className="flex flex-wrap items-center justify-between gap-1.5 px-2 py-1 rounded-xs border border-[#E8E2D5]/10 bg-[#11141B] text-[11px]">
+                <span className="text-[#E8E2D5]">{sq.title}（{sq.objectives.filter((o: any) => o.met).length}/{sq.objectives.length}）</span>
+                <span className="flex items-center gap-1.5">
+                  <span className="text-[10px] text-[#8E8677]">{sq.relicName ?? sq.linkedRelicId} · +{sq.rewardAttrPoints}点</span>
+                  {!sq.accepted ? (
+                    <button type="button" data-testid={`c05-side-accept-${sq.questId}`} disabled={isTerminalReadOnly} onClick={() => onAcceptC05SideQuest?.(sq.questId)} className="px-2 py-0.5 text-[10px] rounded-xs bg-[#1E2330] border border-[#8DA6CE]/30 text-[#D7DFEA] cursor-pointer disabled:opacity-40">接取</button>
+                  ) : sq.status !== 'claimed' ? (
+                    <button type="button" data-testid={`c05-side-claim-${sq.questId}`} disabled={isTerminalReadOnly || !sq.objectivesMet} onClick={() => onClaimC05SideQuest?.(sq.questId)} className="px-2 py-0.5 text-[10px] rounded-xs bg-[#2A2418] border border-[#C9A96E]/40 text-[#E8D2A4] cursor-pointer disabled:opacity-40">
+                      {sq.objectivesMet ? '领取奖励' : '目标未完成'}
+                    </button>
+                  ) : (
+                    <span className="text-[10px] text-[#67B996]">已领取 · 遗物已入藏</span>
+                  )}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="space-y-1">
+            <div className="text-[11px] text-[#C9A96E]">十座可选机关（41 阶段 · 全部可选，不阻塞主线与真结局）</div>
+            {c05Overview.puzzles.map((p: any) => (
+              <div key={p.puzzleId} data-testid={`c05-puzzle-${p.puzzleId}`} className="px-2 py-1 rounded-xs border border-[#E8E2D5]/10 bg-[#11141B] text-[11px] space-y-1">
+                <div className="flex flex-wrap items-center justify-between gap-1">
+                  <span className="text-[#E8E2D5]">{p.code} · {p.name}（{p.completedCount}/{p.stageCount}）</span>
+                  <span className="text-[10px] text-[#8E8677]">{p.cleared ? '已完整推演' : p.nextStage ? `当前第 ${p.nextStage.stage} 阶段` : ''}</span>
+                </div>
+                {!p.cleared && p.nextStage && (
+                  <>
+                    <div className="text-[10px] text-[#D7DFEA]">{p.nextStage.question}</div>
+                    <div className="flex flex-wrap gap-1">
+                      {p.nextStage.options.map((opt: any) => (
+                        <button key={opt.key} type="button" data-testid={`c05-puzzle-opt-${p.puzzleId}-${opt.key}`} disabled={isTerminalReadOnly} onClick={() => onAnswerC05Puzzle?.(p.puzzleId, opt.key)} className="px-2 py-0.5 text-[10px] rounded-xs bg-[#1A212E] border border-[#E8E2D5]/15 text-[#E8E2D5] cursor-pointer disabled:opacity-40">
+                          {opt.key}. {opt.text}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="text-[10px] text-[#8E8677]">线索：{p.nextStage.clue}</div>
+                  </>
+                )}
+              </div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
+            <div className="px-2 py-1.5 rounded-xs border border-[#E8E2D5]/10 bg-[#11141B]">
+              <div className="text-[#C9A96E]">十二隐藏事件</div>
+              <div className="text-[10px] text-[#8E8677]">已发现 {c05Overview.hidden.completed} / {c05Overview.hidden.total}：{c05Overview.hidden.events.filter((e: any) => e.completed).map((e: any) => e.title).join('、') || '尚无'}</div>
+            </div>
+            <div className="px-2 py-1.5 rounded-xs border border-[#E8E2D5]/10 bg-[#11141B]">
+              <div className="text-[#C9A96E]">十件收藏遗物（零属性）</div>
+              <div className="text-[10px] text-[#8E8677]">已入藏 {c05Overview.relics.collected} / {c05Overview.relics.total}：{c05Overview.relics.rows.filter((r: any) => r.collected).map((r: any) => r.name).join('、') || '尚无'}</div>
+            </div>
+          </div>
+
+          <div className="px-2 py-1.5 rounded-xs border border-[#67B996]/30 bg-[#12261E] text-[11px] space-y-0.5" data-testid="c05-pending-entitlements">
+            <div className="text-[#CDECE0]">本源属性点 · 待领取权益：<span className="font-num">{c05Ent.totalPoints}</span> 点（{c05Ent.totalUnits} 内部单位 · {c05Ent.count} 条来源记录）</div>
+            <div className="text-[10px] text-[#9FB8AE]">本源属性点正式分配功能将在后续阶段（IMPL-E）开放；当前待领取权益不计入战斗属性、不可分配、不可兑换铜钱或道痕。</div>
+          </div>
+
+          <div className="px-2 py-2 rounded-xs border border-[#C9A96E]/30 bg-[#1B1618] text-[11px] space-y-1" data-testid="c05-world-seal-panel">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[#E8D2A4] font-semibold">六先贤·诸世镇封（暂封黑暗结局的唯一合法入口）</span>
+              <button
+                type="button"
+                data-testid="c05-world-seal-button"
+                disabled={isTerminalReadOnly || !c05Seal?.ready}
+                onClick={() => {
+                  if (isTerminalReadOnly || !c05Seal?.ready) return;
+                  onExecuteWorldSeal?.();
+                }}
+                className={`px-3 py-1 text-xs rounded-xs border ${isTerminalReadOnly || !c05Seal?.ready ? 'bg-[#171B22] text-[#6E685D] border-[#E8E2D5]/10 opacity-50 cursor-not-allowed' : 'bg-[#2A2418] text-[#E8D2A4] border-[#C9A96E]/45 cursor-pointer'}`}
+              >
+                {c05Seal?.alreadySealed ? '已达成暂封黑暗' : '执行六先贤·诸世镇封'}
+              </button>
+            </div>
+            <div className="text-[10px] text-[#8E8677]">
+              {(c05Seal?.conditions ?? []).slice(0, 5).map((c: any) => (
+                <span key={c.id} className={`mr-2 ${c.met ? 'text-[#67B996]' : 'text-[#E07A68]'}`}>{c.met ? '✓' : '✗'} {c.label}</span>
+              ))}
+            </div>
+            {c05Seal?.unmetReasons?.length > 0 && (
+              <div className="text-[10px] text-[#E07A68]">{c05Seal.unmetReasons[0]}</div>
+            )}
+            <div className="text-[10px] text-[#8E8677]">不强制 P10 / 祭道深耕 / 三研究 100% / 四柱全毁 / 高原意识击败；镇封不发永久寂灭奖励、不解锁三世铜棺之主；仍可单向升级真结局。</div>
+          </div>
+        </div>
+
         {/* Final Altar Readiness & Irreversible Notice */}
         <div
           data-testid="v12-endgame-trigger-status"
@@ -2874,18 +3007,19 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
               </button>
               <button
                 type="button"
-                disabled={isTerminalReadOnly}
+                data-testid="c05-world-seal-inline-button"
+                disabled={isTerminalReadOnly || !c05Seal?.ready}
                 onClick={() => {
-                  if (isTerminalReadOnly) return;
-                  onResolveEnding('seal_darkness');
+                  if (isTerminalReadOnly || !c05Seal?.ready) return;
+                  onExecuteWorldSeal?.();
                 }}
                 className={`px-3 py-1 text-xs rounded-xs border ${
-                  isTerminalReadOnly
+                  isTerminalReadOnly || !c05Seal?.ready
                     ? 'bg-[#171B22] text-[#6E685D] border-[#E8E2D5]/10 opacity-50 cursor-not-allowed'
                     : 'bg-[#1E2330] text-[#D7DFEA] border-[#8DA6CE]/35 cursor-pointer'
                 }`}
               >
-                结算结局①·暂封黑暗
+                六先贤·诸世镇封（暂封黑暗）
               </button>
               <button
                 type="button"
@@ -2939,18 +3073,19 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
             </button>
             <button
               type="button"
-              disabled={isTerminalReadOnly}
+              data-testid="c05-world-seal-standalone-button"
+              disabled={isTerminalReadOnly || !c05Seal?.ready}
               onClick={() => {
-                if (isTerminalReadOnly) return;
-                onResolveEnding('seal_darkness');
+                if (isTerminalReadOnly || !c05Seal?.ready) return;
+                onExecuteWorldSeal?.();
               }}
               className={`px-3 py-1 text-xs rounded-xs border ${
-                isTerminalReadOnly
+                isTerminalReadOnly || !c05Seal?.ready
                   ? 'bg-[#171B22] text-[#6E685D] border-[#E8E2D5]/10 opacity-50 cursor-not-allowed'
                   : 'bg-[#1A212E] text-[#D7DFEA] border-[#8DA6CE]/30 cursor-pointer'
               }`}
             >
-              结算结局①·暂封黑暗
+              六先贤·诸世镇封（暂封黑暗）
             </button>
             <button
               type="button"

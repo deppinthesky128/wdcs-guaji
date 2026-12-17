@@ -247,18 +247,22 @@ describe('Stage XII-BATCH3-POLISH-01: 终局只读状态 UI 视觉对齐', () =>
     const pill2Btn = findButtonByLabel(inactiveButtons, '净世莲心露');
     const forceBtn = findButtonByLabel(inactiveButtons, '路线A·强攻破源');
     const sagesBtn = findButtonByLabel(inactiveButtons, '路线B·借先贤之力');
-    const sealBtn = findButtonByLabel(inactiveButtons, '结算结局①·暂封黑暗');
+    // CONTENT-05 P0 fix: seal_darkness now requires the legal 六先贤·诸世镇封 operation,
+    // so the seal button stays natively disabled until SEAL_R1–R5 evidence is complete.
+    const sealBtn = findButtonByLabel(inactiveButtons, '六先贤·诸世镇封（暂封黑暗）');
     const shatterBtn = findButtonByLabel(inactiveButtons, '结算真结局②·永久破源');
 
-    for (const btn of [purifyBtn, pill1Btn, pill2Btn, forceBtn, sagesBtn, sealBtn, shatterBtn]) {
+    for (const btn of [purifyBtn, pill1Btn, pill2Btn, forceBtn, sagesBtn, shatterBtn]) {
       assert.equal(btn.disabled, false, `Unlocked button "${btn.text}" must remain enabled`);
       assert.equal(btn.className.includes('cursor-not-allowed'), false);
       btn.onClick?.();
     }
+    // Seal button now only invokes onExecuteWorldSeal (never the legacy direct onResolveEnding('seal_darkness')).
+    sealBtn.onClick?.();
     assert.equal(counts.purify, 1);
     assert.deepEqual(counts.pill, ['pill_v12_clear_origin_elixir', 'pill_v12_pure_lotus_dew']);
     assert.deepEqual(counts.triggerBattle, ['force', 'sages']);
-    assert.deepEqual(counts.resolveEnding, ['seal_darkness', 'shatter_origin']);
+    assert.deepEqual(counts.resolveEnding, ['shatter_origin']);
 
     // Active battle branch: intact nodes enabled, shattered node (index 1) stays disabled
     const activeState = createNormalV12State(now, true);
@@ -275,13 +279,12 @@ describe('Stage XII-BATCH3-POLISH-01: 终局只读状态 UI 视觉对齐', () =>
     const node1Btn = findButtonByLabel(activeButtons, '攻击第 1 枚节点');
     const shatteredNodeBtn = findButtonByLabel(activeButtons, '节点已碎裂');
     const retreatBtn = findButtonByLabel(activeButtons, '安全撤回祭坛外围');
-    const activeSealBtn = findButtonByLabel(activeButtons, '结算结局①·暂封黑暗');
+    const activeSealBtn = findButtonByLabel(activeButtons, '六先贤·诸世镇封（暂封黑暗）');
     const activeShatterBtn = findButtonByLabel(activeButtons, '结算真结局②·永久破源');
 
     assert.equal(node1Btn.disabled, false);
     assert.equal(shatteredNodeBtn.disabled, true, 'Shattered node must stay disabled on normal save');
     assert.equal(retreatBtn.disabled, false);
-    assert.equal(activeSealBtn.disabled, false);
     assert.equal(activeShatterBtn.disabled, false);
 
     node1Btn.onClick?.();
@@ -292,7 +295,7 @@ describe('Stage XII-BATCH3-POLISH-01: 终局只读状态 UI 视觉对齐', () =>
 
     assert.deepEqual(counts.attackNode, [0]);
     assert.equal(counts.retreat, 1);
-    assert.deepEqual(counts.resolveEnding, ['seal_darkness', 'shatter_origin', 'seal_darkness', 'shatter_origin']);
+    assert.deepEqual(counts.resolveEnding, ['shatter_origin', 'shatter_origin']);
   });
 
   it('Volume12View 终局锁定存档：全部 8 类写操作按钮均为原生 disabled、含视觉禁用样式且点击不触发回调', () => {
@@ -330,7 +333,7 @@ describe('Stage XII-BATCH3-POLISH-01: 终局只读状态 UI 视觉对齐', () =>
       '净世莲心露',
       '路线A·强攻破源',
       '路线B·借先贤之力',
-      '结算结局①·暂封黑暗',
+      '六先贤·诸世镇封（暂封黑暗）',
       '结算真结局②·永久破源',
     ];
     for (const label of expectedInactiveLockedLabels) {
@@ -358,7 +361,7 @@ describe('Stage XII-BATCH3-POLISH-01: 终局只读状态 UI 视觉对齐', () =>
       '攻击第 3 枚节点',
       '攻击第 4 枚节点',
       '安全撤回祭坛外围',
-      '结算结局①·暂封黑暗',
+      '六先贤·诸世镇封（暂封黑暗）',
       '结算真结局②·永久破源',
     ];
     for (const label of expectedActiveLockedLabels) {
