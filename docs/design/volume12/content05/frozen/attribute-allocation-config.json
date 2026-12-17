@@ -1,0 +1,64 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-FROZEN-CONFIG-01",
+ "status": "FORMAL_FROZEN_CONFIG",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "auditBaselineCommit": "1682a568270eabd68918074196b265d4ddc2528a",
+ "generatedAt": "2026-12-18T01:30:00+08:00",
+ "verificationMethod": "CONFIG_FROZEN_FROM_AUDIT_AND_CANDIDATE; runtime effects of unimplemented systems are DEFERRED_TO_IMPL",
+ "records": {
+  "uiSpec": {
+   "screen": "第十二卷终局面板 · 本源属性点分配区（不修改 UI 源码，仅配置规范）",
+   "display": [
+    "当前未分配点数（与单位换算）",
+    "本源属性点累计获得",
+    "已分配点数（攻击/防御/生命）",
+    "实际属性增量预览",
+    "确认分配按钮"
+   ],
+   "actions": [
+    "攻击分配",
+    "防御分配",
+    "生命分配",
+    "单次分配 1 点",
+    "批量分配 10 点",
+    "批量分配 100 点",
+    "批量分配 1000 点",
+    "自定义数量",
+    "全部分配",
+    "确认"
+   ],
+   "presets": [
+    1,
+    10,
+    100,
+    1000
+   ],
+   "customAllowed": true,
+   "allocateAllTarget": "unallocated 的全部完整点数（余数单位保留未分配）",
+   "defaultAutoAllocate": false,
+   "freeReset": false,
+   "resetNote": "是否开放后续重置功能留待独立设计；本阶段仅配置规范",
+   "previewFormula": "Δatk = attackPts*1.6e24; Δdef = defensePts*5.2e24; Δhp = healthPts*5.2e25（分配前预览，不改状态）",
+   "inputValidation": [
+    "数量必须为正整数",
+    "不超过未分配完整点数 floor(unallocatedUnits/10)",
+    "分配后 unallocatedUnits>=0",
+    "不产生负值/NaN/Infinity"
+   ],
+   "accessibility": [
+    "键盘可操作",
+    "分配前后点数与增量均有文本反馈",
+    "无未分配点数时按钮禁用"
+   ]
+  },
+  "allocationRules": {
+   "spendUnit": 10,
+   "unallocatedFloorRule": "floor(unallocatedUnits/10)",
+   "atomic": true,
+   "idempotencyKey": "allocationId (UUID) 或 (slot, sequence)",
+   "auditLog": "allocations[] 追加记录：{allocationId, atk, def, hp, unitsSpent, timestamp}",
+   "noFreeRespec": true
+  }
+ }
+}

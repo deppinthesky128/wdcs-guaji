@@ -1,0 +1,136 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-FROZEN-CONFIG-01",
+ "status": "FORMAL_FROZEN_CONFIG",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "auditBaselineCommit": "1682a568270eabd68918074196b265d4ddc2528a",
+ "generatedAt": "2026-12-18T01:30:00+08:00",
+ "verificationMethod": "CONFIG_FROZEN_FROM_AUDIT_AND_CANDIDATE; runtime effects of unimplemented systems are DEFERRED_TO_IMPL",
+ "records": {
+  "snapshotRule": "开战时刻锁定准备状态快照；战斗中不得动态重算；准备只影响机制/护盾/回血/侵蚀等上限，不改变 Boss 三围与窗口常量",
+  "optionalOnly": true,
+  "blocksMainline": false,
+  "blocksTrueEnding": false,
+  "entries": [
+   {
+    "puzzleId": "puz_v12_c05_k01",
+    "code": "K01",
+    "name": "六先贤共鸣阵",
+    "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+    "prepEffect": "辅助破源窗口共鸣：完整解出后，使破源窗口开启时的初始余量提示更清晰；不替代六先贤印记、不增加窗口时长上限。",
+    "appliesToBossIds": [
+     "v12_boss_anlan_altar_protector"
+    ],
+    "optional": true
+   },
+   {
+    "puzzleId": "puz_v12_c05_k02",
+    "code": "K02",
+    "name": "黑暗祭阵逆演",
+    "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+    "prepEffect": "削弱护法安澜：不朽战意层数上限 12→8，祭道黑暗印护盾 14%→9% MaxHP、侵蚀 6.0→3.5*(1-res)，第三阶段 ATK +18%→+10%、终盾 12%→7%。",
+    "appliesToBossIds": [
+     "v12_boss_anlan_altar_protector"
+    ],
+    "optional": true
+   },
+   {
+    "puzzleId": "puz_v12_c05_k03",
+    "code": "K03",
+    "name": "诸世破源推演",
+    "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+    "prepEffect": "提升祭坛外围探索效率：完整解出后，XII-22 探索节点的读条耗时按正式配置 -10%（仅体验加速，不影响任何终局硬条件）。",
+    "appliesToBossIds": [],
+    "optional": true
+   },
+   {
+    "puzzleId": "puz_v12_c05_k04",
+    "code": "K04",
+    "name": "十祖道统辨识",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "prepEffect": "削弱前三祖（高阳/沧渊/墨殊）专属机制：血源重构累计回血上限 24%→14.4%；沉渊压制/道则侵染效果按正式折减表生效。",
+    "appliesToBossIds": [
+     "v12_boss_ancestor_01_gaoyang",
+     "v12_boss_ancestor_02_cangyuan",
+     "v12_boss_ancestor_03_moshu"
+    ],
+    "optional": true
+   },
+   {
+    "puzzleId": "puz_v12_c05_k05",
+    "code": "K05",
+    "name": "黑暗法则解构",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "prepEffect": "削弱中三祖（祁烬/桓幽/娄殇）专属机制：劫火余烬蓄能倍率/时长、生机封禁持续时间、葬世蓄势层数按正式折减表生效。",
+    "appliesToBossIds": [
+     "v12_boss_ancestor_04_qijin",
+     "v12_boss_ancestor_05_huanyou",
+     "v12_boss_ancestor_06_loushang"
+    ],
+    "optional": true
+   },
+   {
+    "puzzleId": "puz_v12_c05_k06",
+    "code": "K06",
+    "name": "高原复生逆演",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "prepEffect": "削弱冥衍/胥厄专属机制：逆命回溯回血比例与不祥共振侵蚀系数按正式折减表生效。",
+    "appliesToBossIds": [
+     "v12_boss_ancestor_07_mingyan",
+     "v12_boss_ancestor_08_xue"
+    ],
+    "optional": true
+   },
+   {
+    "puzzleId": "puz_v12_c05_k07",
+    "code": "K07",
+    "name": "始祖意识交叉验证",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "prepEffect": "削弱晁寂/夔荒专属机制：虚实交替减伤/易伤、万祖归源反击次数按正式折减表生效（夔荒 4% 单击上限永不被准备削弱）。",
+    "appliesToBossIds": [
+     "v12_boss_ancestor_09_chaoji",
+     "v12_boss_ancestor_10_kuihuang"
+    ],
+    "optional": true
+   },
+   {
+    "puzzleId": "puz_v12_c05_k08",
+    "code": "K08",
+    "name": "四源结构解构",
+    "mapId": "xii_m24_primordial_ultimate_altar",
+    "prepEffect": "削弱四源祭柱与高原意识：四柱外围防护与阶段护盾 -15%（对高原意识本体阶段护盾生效）。",
+    "appliesToBossIds": [
+     "v12_boss_plateau_consciousness"
+    ],
+    "optional": true
+   },
+   {
+    "puzzleId": "puz_v12_c05_k09",
+    "code": "K09",
+    "name": "高原修复逆演",
+    "mapId": "xii_m24_primordial_ultimate_altar",
+    "prepEffect": "削弱高原意识阶段回血 25%（与 K08 的护盾削弱叠加，不影响 99.9% 本源防护与窗口常量）。",
+    "appliesToBossIds": [
+     "v12_boss_plateau_consciousness"
+    ],
+    "optional": true
+   },
+   {
+    "puzzleId": "puz_v12_c05_k10",
+    "code": "K10",
+    "name": "原初破源推演",
+    "mapId": "xii_m24_primordial_ultimate_altar",
+    "prepEffect": "削弱意识凝缩与共振侵蚀 30%（仅作用于高原意识第一/二阶段机制，不改窗口常量与 99.9% 防护）。",
+    "appliesToBossIds": [
+     "v12_boss_plateau_consciousness"
+    ],
+    "optional": true
+   }
+  ],
+  "totals": {
+   "puzzles": 10,
+   "stages": 41,
+   "rewardAttrPoints": 486
+  }
+ }
+}

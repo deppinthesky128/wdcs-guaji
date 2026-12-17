@@ -1,0 +1,920 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-FROZEN-CONFIG-01",
+ "status": "FORMAL_FROZEN_CONFIG",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "auditBaselineCommit": "1682a568270eabd68918074196b265d4ddc2528a",
+ "generatedAt": "2026-12-18T01:30:00+08:00",
+ "verificationMethod": "CONFIG_FROZEN_FROM_AUDIT_AND_CANDIDATE; runtime effects of unimplemented systems are DEFERRED_TO_IMPL",
+ "records": {
+  "baseline": {
+   "tier": "G6",
+   "stats": {
+    "maxHp": 2.96156250001701e+30,
+    "maxQi": 8.42400000012e+25,
+    "atk": 8.658945360170589e+28,
+    "def": 2.9331315000106316e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "note": "长期挂机新增点数对比 G6（不含 34,730 一次性点数）"
+  },
+  "hourlyRate": 75,
+  "hourlyRateLabel": "真结局后保守稳态基准 75 点/h（Gemini 候选基线；单槽调度上限见 balance-estimation-report）",
+  "timeWindowsHours": [
+   1,
+   8,
+   24,
+   72,
+   168,
+   720,
+   2160,
+   4320,
+   8760
+  ],
+  "allocationSchemes": [
+   "balanced_40_30_30",
+   "all_atk",
+   "all_def",
+   "all_hp"
+  ],
+  "rows": [
+   {
+    "hours": 1,
+    "days": 0.04,
+    "ratePerHour": 75,
+    "totalPoints": 75,
+    "scheme": "balanced_40_30_30",
+    "added": {
+     "atk": 4.8e+25,
+     "def": 1.1699999999999999e+26,
+     "hp": 1.17e+27
+    },
+    "pct": {
+     "atk": 0.0554,
+     "def": 0.0399,
+     "hp": 0.0395
+    },
+    "avgPct": 0.0449,
+    "geomMeanRatio": 1.0004,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 1,
+    "days": 0.04,
+    "ratePerHour": 75,
+    "totalPoints": 75,
+    "scheme": "all_atk",
+    "added": {
+     "atk": 1.1999999999999999e+26,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0.1386,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 0.0462,
+    "geomMeanRatio": 1.0005,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 1,
+    "days": 0.04,
+    "ratePerHour": 75,
+    "totalPoints": 75,
+    "scheme": "all_def",
+    "added": {
+     "atk": 0,
+     "def": 3.9e+26,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0.133,
+     "hp": 0
+    },
+    "avgPct": 0.0443,
+    "geomMeanRatio": 1.0004,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 1,
+    "days": 0.04,
+    "ratePerHour": 75,
+    "totalPoints": 75,
+    "scheme": "all_hp",
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 3.9e+27
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 0.1317
+    },
+    "avgPct": 0.0439,
+    "geomMeanRatio": 1.0004,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 8,
+    "days": 0.33,
+    "ratePerHour": 75,
+    "totalPoints": 600,
+    "scheme": "balanced_40_30_30",
+    "added": {
+     "atk": 3.84e+26,
+     "def": 9.359999999999999e+26,
+     "hp": 9.36e+27
+    },
+    "pct": {
+     "atk": 0.4435,
+     "def": 0.3191,
+     "hp": 0.316
+    },
+    "avgPct": 0.3595,
+    "geomMeanRatio": 1.0036,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 8,
+    "days": 0.33,
+    "ratePerHour": 75,
+    "totalPoints": 600,
+    "scheme": "all_atk",
+    "added": {
+     "atk": 9.599999999999999e+26,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 1.1087,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 0.3696,
+    "geomMeanRatio": 1.0037,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 8,
+    "days": 0.33,
+    "ratePerHour": 75,
+    "totalPoints": 600,
+    "scheme": "all_def",
+    "added": {
+     "atk": 0,
+     "def": 3.12e+27,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 1.0637,
+     "hp": 0
+    },
+    "avgPct": 0.3546,
+    "geomMeanRatio": 1.0035,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 8,
+    "days": 0.33,
+    "ratePerHour": 75,
+    "totalPoints": 600,
+    "scheme": "all_hp",
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 3.12e+28
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 1.0535
+    },
+    "avgPct": 0.3512,
+    "geomMeanRatio": 1.0035,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 24,
+    "days": 1,
+    "ratePerHour": 75,
+    "totalPoints": 1800,
+    "scheme": "balanced_40_30_30",
+    "added": {
+     "atk": 1.1519999999999999e+27,
+     "def": 2.808e+27,
+     "hp": 2.808e+28
+    },
+    "pct": {
+     "atk": 1.3304,
+     "def": 0.9573,
+     "hp": 0.9481
+    },
+    "avgPct": 1.0786,
+    "geomMeanRatio": 1.0108,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 24,
+    "days": 1,
+    "ratePerHour": 75,
+    "totalPoints": 1800,
+    "scheme": "all_atk",
+    "added": {
+     "atk": 2.8799999999999996e+27,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 3.326,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 1.1087,
+    "geomMeanRatio": 1.011,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 24,
+    "days": 1,
+    "ratePerHour": 75,
+    "totalPoints": 1800,
+    "scheme": "all_def",
+    "added": {
+     "atk": 0,
+     "def": 9.36e+27,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 3.1911,
+     "hp": 0
+    },
+    "avgPct": 1.0637,
+    "geomMeanRatio": 1.0105,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 24,
+    "days": 1,
+    "ratePerHour": 75,
+    "totalPoints": 1800,
+    "scheme": "all_hp",
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 9.36e+28
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 3.1605
+    },
+    "avgPct": 1.0535,
+    "geomMeanRatio": 1.0104,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 72,
+    "days": 3,
+    "ratePerHour": 75,
+    "totalPoints": 5400,
+    "scheme": "balanced_40_30_30",
+    "added": {
+     "atk": 3.4559999999999995e+27,
+     "def": 8.424e+27,
+     "hp": 8.424e+28
+    },
+    "pct": {
+     "atk": 3.9912,
+     "def": 2.872,
+     "hp": 2.8444
+    },
+    "avgPct": 3.2359,
+    "geomMeanRatio": 1.0323,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 72,
+    "days": 3,
+    "ratePerHour": 75,
+    "totalPoints": 5400,
+    "scheme": "all_atk",
+    "added": {
+     "atk": 8.639999999999999e+27,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 9.9781,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 3.326,
+    "geomMeanRatio": 1.0322,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 72,
+    "days": 3,
+    "ratePerHour": 75,
+    "totalPoints": 5400,
+    "scheme": "all_def",
+    "added": {
+     "atk": 0,
+     "def": 2.808e+28,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 9.5734,
+     "hp": 0
+    },
+    "avgPct": 3.1911,
+    "geomMeanRatio": 1.0309,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 72,
+    "days": 3,
+    "ratePerHour": 75,
+    "totalPoints": 5400,
+    "scheme": "all_hp",
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 2.808e+29
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 9.4815
+    },
+    "avgPct": 3.1605,
+    "geomMeanRatio": 1.0307,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 168,
+    "days": 7,
+    "ratePerHour": 75,
+    "totalPoints": 12600,
+    "scheme": "balanced_40_30_30",
+    "added": {
+     "atk": 8.064e+27,
+     "def": 1.9655999999999998e+28,
+     "hp": 1.9655999999999998e+29
+    },
+    "pct": {
+     "atk": 9.3129,
+     "def": 6.7014,
+     "hp": 6.637
+    },
+    "avgPct": 7.5504,
+    "geomMeanRatio": 1.0754,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 168,
+    "days": 7,
+    "ratePerHour": 75,
+    "totalPoints": 12600,
+    "scheme": "all_atk",
+    "added": {
+     "atk": 2.016e+28,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 23.2823,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 7.7608,
+    "geomMeanRatio": 1.0723,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 168,
+    "days": 7,
+    "ratePerHour": 75,
+    "totalPoints": 12600,
+    "scheme": "all_def",
+    "added": {
+     "atk": 0,
+     "def": 6.552e+28,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 22.3379,
+     "hp": 0
+    },
+    "avgPct": 7.446,
+    "geomMeanRatio": 1.0695,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 168,
+    "days": 7,
+    "ratePerHour": 75,
+    "totalPoints": 12600,
+    "scheme": "all_hp",
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 6.552e+29
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 22.1235
+    },
+    "avgPct": 7.3745,
+    "geomMeanRatio": 1.0689,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 720,
+    "days": 30,
+    "ratePerHour": 75,
+    "totalPoints": 54000,
+    "scheme": "balanced_40_30_30",
+    "added": {
+     "atk": 3.4559999999999996e+28,
+     "def": 8.424e+28,
+     "hp": 8.424e+29
+    },
+    "pct": {
+     "atk": 39.9125,
+     "def": 28.7202,
+     "hp": 28.4444
+    },
+    "avgPct": 32.359,
+    "geomMeanRatio": 1.3225,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 720,
+    "days": 30,
+    "ratePerHour": 75,
+    "totalPoints": 54000,
+    "scheme": "all_atk",
+    "added": {
+     "atk": 8.64e+28,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 99.7812,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 33.2604,
+    "geomMeanRatio": 1.2595,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 720,
+    "days": 30,
+    "ratePerHour": 75,
+    "totalPoints": 54000,
+    "scheme": "all_def",
+    "added": {
+     "atk": 0,
+     "def": 2.808e+29,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 95.7339,
+     "hp": 0
+    },
+    "avgPct": 31.9113,
+    "geomMeanRatio": 1.2509,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 720,
+    "days": 30,
+    "ratePerHour": 75,
+    "totalPoints": 54000,
+    "scheme": "all_hp",
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 2.808e+30
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 94.8148
+    },
+    "avgPct": 31.6049,
+    "geomMeanRatio": 1.2489,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 2160,
+    "days": 90,
+    "ratePerHour": 75,
+    "totalPoints": 162000,
+    "scheme": "balanced_40_30_30",
+    "added": {
+     "atk": 1.0367999999999998e+29,
+     "def": 2.5271999999999997e+29,
+     "hp": 2.5271999999999997e+30
+    },
+    "pct": {
+     "atk": 119.7374,
+     "def": 86.1605,
+     "hp": 85.3333
+    },
+    "avgPct": 97.0771,
+    "geomMeanRatio": 1.9645,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 2160,
+    "days": 90,
+    "ratePerHour": 75,
+    "totalPoints": 162000,
+    "scheme": "all_atk",
+    "added": {
+     "atk": 2.5919999999999997e+29,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 299.3436,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 99.7812,
+    "geomMeanRatio": 1.5865,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 2160,
+    "days": 90,
+    "ratePerHour": 75,
+    "totalPoints": 162000,
+    "scheme": "all_def",
+    "added": {
+     "atk": 0,
+     "def": 8.424e+29,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 287.2016,
+     "hp": 0
+    },
+    "avgPct": 95.7339,
+    "geomMeanRatio": 1.5703,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 2160,
+    "days": 90,
+    "ratePerHour": 75,
+    "totalPoints": 162000,
+    "scheme": "all_hp",
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 8.424e+30
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 284.4444
+    },
+    "avgPct": 94.8148,
+    "geomMeanRatio": 1.5666,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 4320,
+    "days": 180,
+    "ratePerHour": 75,
+    "totalPoints": 324000,
+    "scheme": "balanced_40_30_30",
+    "added": {
+     "atk": 2.0735999999999997e+29,
+     "def": 5.0543999999999995e+29,
+     "hp": 5.0543999999999995e+30
+    },
+    "pct": {
+     "atk": 239.4749,
+     "def": 172.3209,
+     "hp": 170.6667
+    },
+    "avgPct": 194.1542,
+    "geomMeanRatio": 2.9249,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 4320,
+    "days": 180,
+    "ratePerHour": 75,
+    "totalPoints": 324000,
+    "scheme": "all_atk",
+    "added": {
+     "atk": 5.1839999999999995e+29,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 598.6872,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 199.5624,
+    "geomMeanRatio": 1.9117,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 4320,
+    "days": 180,
+    "ratePerHour": 75,
+    "totalPoints": 324000,
+    "scheme": "all_def",
+    "added": {
+     "atk": 0,
+     "def": 1.6848e+30,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 574.4032,
+     "hp": 0
+    },
+    "avgPct": 191.4677,
+    "geomMeanRatio": 1.8893,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 4320,
+    "days": 180,
+    "ratePerHour": 75,
+    "totalPoints": 324000,
+    "scheme": "all_hp",
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 1.6848e+31
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 568.8889
+    },
+    "avgPct": 189.6296,
+    "geomMeanRatio": 1.8842,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 8760,
+    "days": 365,
+    "ratePerHour": 75,
+    "totalPoints": 657000,
+    "scheme": "balanced_40_30_30",
+    "added": {
+     "atk": 4.2047999999999996e+29,
+     "def": 1.0249199999999999e+30,
+     "hp": 1.02492e+31
+    },
+    "pct": {
+     "atk": 485.6019,
+     "def": 349.4286,
+     "hp": 346.0741
+    },
+    "avgPct": 393.7015,
+    "geomMeanRatio": 4.8965,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 8760,
+    "days": 365,
+    "ratePerHour": 75,
+    "totalPoints": 657000,
+    "scheme": "all_atk",
+    "added": {
+     "atk": 1.0512e+30,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 1214.0047,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 404.6682,
+    "geomMeanRatio": 2.3597,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 8760,
+    "days": 365,
+    "ratePerHour": 75,
+    "totalPoints": 657000,
+    "scheme": "all_def",
+    "added": {
+     "atk": 0,
+     "def": 3.4163999999999996e+30,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 1164.762,
+     "hp": 0
+    },
+    "avgPct": 388.254,
+    "geomMeanRatio": 2.3299,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   },
+   {
+    "hours": 8760,
+    "days": 365,
+    "ratePerHour": 75,
+    "totalPoints": 657000,
+    "scheme": "all_hp",
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 3.4163999999999997e+31
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 1153.5802
+    },
+    "avgPct": 384.5267,
+    "geomMeanRatio": 2.323,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   }
+  ],
+  "safety": {
+   "max365dPoints": 657000,
+   "max365dUnits": 6570000,
+   "safeInteger": true,
+   "noDynamicBossScaling": true,
+   "noPermanentAttrCap": true,
+   "allFinite": true
+  }
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-FROZEN-CONFIG-01",
+ "status": "FORMAL_FROZEN_CONFIG",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "auditBaselineCommit": "1682a568270eabd68918074196b265d4ddc2528a",
+ "generatedAt": "2026-12-18T01:30:00+08:00",
+ "verificationMethod": "CONFIG_FROZEN_FROM_AUDIT_AND_CANDIDATE; runtime effects of unimplemented systems are DEFERRED_TO_IMPL",
+ "records": {
+  "newResearchPctGranted": 0,
+  "terminalNodes": [
+   {
+    "nodeId": "node_v12_m24_coffin_ash_probe",
+    "name": "观测铜棺残片与意识干预阻断点",
+    "evidenceFlag": null,
+    "researchNote": "仅叙事/线索，不新增研究百分比（研究 100% 由 C03/C04 既有来源闭环）"
+   },
+   {
+    "nodeId": "node_v12_c05_m24_02",
+    "name": "铜棺骨灰前庭",
+    "evidenceFlag": null,
+    "researchNote": "仅叙事/线索，不新增研究百分比（研究 100% 由 C03/C04 既有来源闭环）"
+   },
+   {
+    "nodeId": "node_v12_c05_m24_03",
+    "name": "原初本源祭池",
+    "evidenceFlag": null,
+    "researchNote": "仅叙事/线索，不新增研究百分比（研究 100% 由 C03/C04 既有来源闭环）"
+   },
+   {
+    "nodeId": "node_v12_c05_m24_04",
+    "name": "四源祭柱中枢",
+    "evidenceFlag": null,
+    "researchNote": "仅叙事/线索，不新增研究百分比（研究 100% 由 C03/C04 既有来源闭环）"
+   },
+   {
+    "nodeId": "node_v12_c05_m24_05",
+    "name": "血肉本源祭柱下",
+    "evidenceFlag": null,
+    "researchNote": "仅叙事/线索，不新增研究百分比（研究 100% 由 C03/C04 既有来源闭环）"
+   },
+   {
+    "nodeId": "node_v12_c05_m24_06",
+    "name": "原初物质祭柱下",
+    "evidenceFlag": null,
+    "researchNote": "仅叙事/线索，不新增研究百分比（研究 100% 由 C03/C04 既有来源闭环）"
+   },
+   {
+    "nodeId": "node_v12_c05_m24_07",
+    "name": "意识锚定祭柱下",
+    "evidenceFlag": null,
+    "researchNote": "仅叙事/线索，不新增研究百分比（研究 100% 由 C03/C04 既有来源闭环）"
+   },
+   {
+    "nodeId": "node_v12_c05_m24_08",
+    "name": "高原修复祭柱下",
+    "evidenceFlag": null,
+    "researchNote": "仅叙事/线索，不新增研究百分比（研究 100% 由 C03/C04 既有来源闭环）"
+   },
+   {
+    "nodeId": "node_v12_c05_m24_09",
+    "name": "终极祭坛核心门",
+    "evidenceFlag": null,
+    "researchNote": "仅叙事/线索，不新增研究百分比（研究 100% 由 C03/C04 既有来源闭环）"
+   }
+  ],
+  "endingConditionSources": [
+   {
+    "condition": "C05_RESEARCH_CONSCIOUSNESS_100",
+    "source": "C04/C03 既有研究来源 + flag_v12_plateau_consciousness_studied + flag_v12_consciousness_interference_blocked"
+   },
+   {
+    "condition": "C06_RESEARCH_PRIMORDIAL_100",
+    "source": "既有自然/主动研究来源合计 100%"
+   },
+   {
+    "condition": "C07_RESEARCH_REVIVAL_100",
+    "source": "既有来源 + flag_v12_revival_mechanism_cracked / flag_v12_revival_research_done"
+   },
+   {
+    "condition": "C10_SAGE_MARKS_AND_ROUTE",
+    "source": "六先贤印记（既有）"
+   }
+  ],
+  "noNewHardLock": true
+ }
+}

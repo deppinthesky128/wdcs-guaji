@@ -1,0 +1,262 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-FROZEN-CONFIG-01",
+ "verificationMethod": "RUNTIME_VERIFIED (production computeDerivedStats + v12ExploreStatBonuses post-M_panel channel; test-harness state via testPrepareV12AuthorityEvidenceUpTo)",
+ "nodeVersion": "v22.23.4",
+ "generatedAt": "2026-12-18T01:42:00+08:00",
+ "basePanel": {
+  "tier": "G6-equivalent (dao 150 / P10 / r29_jidao_deep / enh20)",
+  "atk": 8.658945360170589e+28,
+  "def": 2.9331315000106316e+29,
+  "maxHp": 2.96156250001701e+30
+ },
+ "additiveChannel": {
+  "rows": [
+   {
+    "points": 100,
+    "scheme": "balanced_40_30_30",
+    "expectedAdd": {
+     "atk": 6.4e+25,
+     "def": 1.56e+26,
+     "maxHp": 1.56e+27
+    },
+    "actualAdd": {
+     "atk": 6.400000000000505e+25,
+     "def": 1.559999999999991e+26,
+     "maxHp": 1.55999999999978e+27
+    },
+    "matchWithinFloat64Ulp": true,
+    "relError": {
+     "atk": 7.892e-14,
+     "def": -5.727e-15,
+     "maxHp": -1.41e-13
+    },
+    "pct": {
+     "atk": 0.0739,
+     "def": 0.0532,
+     "hp": 0.0527
+    },
+    "finite": true
+   },
+   {
+    "points": 1000,
+    "scheme": "balanced_40_30_30",
+    "expectedAdd": {
+     "atk": 6.399999999999999e+26,
+     "def": 1.56e+27,
+     "maxHp": 1.56e+28
+    },
+    "actualAdd": {
+     "atk": 6.399999999999977e+26,
+     "def": 1.5599999999999911e+27,
+     "maxHp": 1.5600000000000052e+28
+    },
+    "matchWithinFloat64Ulp": true,
+    "relError": {
+     "atk": -3.436e-15,
+     "def": -5.639e-15,
+     "maxHp": 3.383e-15
+    },
+    "pct": {
+     "atk": 0.7391,
+     "def": 0.5319,
+     "hp": 0.5267
+    },
+    "finite": true
+   },
+   {
+    "points": 10000,
+    "scheme": "balanced_40_30_30",
+    "expectedAdd": {
+     "atk": 6.399999999999999e+27,
+     "def": 1.56e+28,
+     "maxHp": 1.56e+29
+    },
+    "actualAdd": {
+     "atk": 6.399999999999995e+27,
+     "def": 1.5599999999999982e+28,
+     "maxHp": 1.5599999999999996e+29
+    },
+    "matchWithinFloat64Ulp": true,
+    "relError": {
+     "atk": -6.872e-16,
+     "def": -1.128e-15,
+     "maxHp": -2.255e-16
+    },
+    "pct": {
+     "atk": 7.3912,
+     "def": 5.3185,
+     "hp": 5.2675
+    },
+    "finite": true
+   },
+   {
+    "points": 100000,
+    "scheme": "balanced_40_30_30",
+    "expectedAdd": {
+     "atk": 6.399999999999999e+28,
+     "def": 1.56e+29,
+     "maxHp": 1.56e+30
+    },
+    "actualAdd": {
+     "atk": 6.4e+28,
+     "def": 1.5600000000000003e+29,
+     "maxHp": 1.5599999999999996e+30
+    },
+    "matchWithinFloat64Ulp": true,
+    "relError": {
+     "atk": 1.374e-16,
+     "def": 2.255e-16,
+     "maxHp": -1.804e-16
+    },
+    "pct": {
+     "atk": 73.912,
+     "def": 53.1855,
+     "hp": 52.6749
+    },
+    "finite": true
+   },
+   {
+    "points": 1000000,
+    "scheme": "balanced_40_30_30",
+    "expectedAdd": {
+     "atk": 6.4e+29,
+     "def": 1.56e+30,
+     "maxHp": 1.5599999999999998e+31
+    },
+    "actualAdd": {
+     "atk": 6.4e+29,
+     "def": 1.56e+30,
+     "maxHp": 1.5599999999999998e+31
+    },
+    "matchWithinFloat64Ulp": true,
+    "relError": {
+     "atk": 0,
+     "def": 0,
+     "maxHp": 0
+    },
+    "pct": {
+     "atk": 739.12,
+     "def": 531.8548,
+     "hp": 526.749
+    },
+    "finite": true
+   },
+   {
+    "points": 10000,
+    "scheme": "all_atk",
+    "expectedAdd": {
+     "atk": 1.5999999999999998e+28,
+     "def": 0,
+     "maxHp": 0
+    },
+    "actualAdd": {
+     "atk": 1.5999999999999996e+28,
+     "def": 0,
+     "maxHp": 0
+    },
+    "matchWithinFloat64Ulp": true,
+    "relError": {
+     "atk": -1.374e-16,
+     "def": 0,
+     "maxHp": 0
+    },
+    "finite": true
+   },
+   {
+    "points": 10000,
+    "scheme": "all_def",
+    "expectedAdd": {
+     "atk": 0,
+     "def": 5.1999999999999995e+28,
+     "maxHp": 0
+    },
+    "actualAdd": {
+     "atk": 0,
+     "def": 5.199999999999999e+28,
+     "maxHp": 0
+    },
+    "matchWithinFloat64Ulp": true,
+    "relError": {
+     "atk": 0,
+     "def": -1.692e-16,
+     "maxHp": 0
+    },
+    "finite": true
+   },
+   {
+    "points": 10000,
+    "scheme": "all_hp",
+    "expectedAdd": {
+     "atk": 0,
+     "def": 0,
+     "maxHp": 5.2e+29
+    },
+    "actualAdd": {
+     "atk": 0,
+     "def": 0,
+     "maxHp": 5.1999999999999986e+29
+    },
+    "matchWithinFloat64Ulp": true,
+    "relError": {
+     "atk": 0,
+     "def": 0,
+     "maxHp": -2.706e-16
+    },
+    "finite": true
+   },
+   {
+    "points": 10000,
+    "scheme": "equal_thirds",
+    "expectedAdd": {
+     "atk": 5.333333333333332e+27,
+     "def": 1.733333333333333e+28,
+     "maxHp": 1.7333333333333332e+29
+    },
+    "actualAdd": {
+     "atk": 5.333333333333332e+27,
+     "def": 1.7333333333333329e+28,
+     "maxHp": 1.733333333333333e+29
+    },
+    "matchWithinFloat64Ulp": true,
+    "relError": {
+     "atk": 0,
+     "def": -1.269e-16,
+     "maxHp": -2.03e-16
+    },
+    "finite": true
+   }
+  ],
+  "allWithinFloat64Ulp": true,
+  "allFinite": true,
+  "precisionNote": "面板量级 1e28–1e30，属性点增量 1e24–1e26；Number float64 的 ULP 使绝对整数相等不可达（相对误差 <=1e-13），属 IEEE-754 正常精度；配置仅要求有限/相对精确，未宣称安全整数级统计值。"
+ },
+ "enhancementReachability": {
+  "withEnh20": {
+   "atk": 8.658945360170589e+28,
+   "def": 2.9331315000106316e+29,
+   "maxHp": 2.96156250001701e+30
+  },
+  "withEnh0": {
+   "atk": 2.258252950021467e+28,
+   "def": 7.649606952083178e+28,
+   "maxHp": 7.723755000133086e+29
+  },
+  "lossPct": {
+   "atk": 73.92,
+   "def": 73.92,
+   "hp": 73.92
+  },
+  "ratio": {
+   "atk": 0.2608,
+   "def": 0.2608,
+   "hp": 0.2608
+  },
+  "productionReachability": "UNREACHABLE_BY_CURRENT_PRODUCTION: enhanceLevel is read by computeDerivedStats/v12ScalingMath but no production function or action increments it (inventory creation sets 0; drops do not set it)."
+ },
+ "limitations": [
+  "本源属性点账本 c05AttributeGrowth 尚未在生产实现；本轮仅验证「post-M_panel 加法通道」能精确传递冻结单位值，未经账本/分配 API 端到端验证（DEFERRED_TO_IMPL-E）。",
+  "强化等级 +20 在 G6 面板中的可达性未成立；enh0 实测差值已记录，需 GPT/IMPL-B 裁决是补齐强化入口与成本还是重校准 Boss。",
+  "本轮未运行 combat simulatePeriodicEncounter（候选 108/16 场景仍为 CANDIDATE_FORMULA_ESTIMATE）。"
+ ]
+}

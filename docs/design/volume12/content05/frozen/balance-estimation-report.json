@@ -1,0 +1,5169 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-FROZEN-CONFIG-01",
+ "status": "FORMAL_FROZEN_CONFIG",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "auditBaselineCommit": "1682a568270eabd68918074196b265d4ddc2528a",
+ "generatedAt": "2026-12-18T01:30:00+08:00",
+ "verificationMethod": "CONFIG_FROZEN_FROM_AUDIT_AND_CANDIDATE; runtime effects of unimplemented systems are DEFERRED_TO_IMPL",
+ "records": {
+  "budgetSummary": {
+   "totalOneTimePoints": 34730,
+   "totalOneTimeUnits": 347300,
+   "totalOneTimeInternalUnits": 347300,
+   "byCategory": {
+    "main_quest": {
+     "rows": 3,
+     "attrPoints": 200,
+     "oncePoints": 200,
+     "repeatPoints": 0
+    },
+    "explore_main": {
+     "rows": 30,
+     "attrPoints": 376,
+     "oncePoints": 376,
+     "repeatPoints": 0
+    },
+    "explore_side": {
+     "rows": 16,
+     "attrPoints": 118,
+     "oncePoints": 118,
+     "repeatPoints": 0
+    },
+    "explore_hidden": {
+     "rows": 12,
+     "attrPoints": 142,
+     "oncePoints": 142,
+     "repeatPoints": 0
+    },
+    "explore_repeat": {
+     "rows": 8,
+     "attrPoints": 106,
+     "oncePoints": 106,
+     "repeatPoints": 0
+    },
+    "explore_repeat_cycle": {
+     "rows": 8,
+     "attrPoints": 78,
+     "oncePoints": 0,
+     "repeatPoints": 78
+    },
+    "puzzle_stage": {
+     "rows": 41,
+     "attrPoints": 486,
+     "oncePoints": 486,
+     "repeatPoints": 0
+    },
+    "side_quest": {
+     "rows": 10,
+     "attrPoints": 252,
+     "oncePoints": 252,
+     "repeatPoints": 0
+    },
+    "mob_repeat": {
+     "rows": 1,
+     "attrPoints": 0.6,
+     "oncePoints": 0,
+     "repeatPoints": 0.6
+    },
+    "boss_first": {
+     "rows": 1,
+     "attrPoints": 150,
+     "oncePoints": 150,
+     "repeatPoints": 0
+    },
+    "boss_repeat": {
+     "rows": 1,
+     "attrPoints": 18,
+     "oncePoints": 0,
+     "repeatPoints": 18
+    },
+    "ancestor_first": {
+     "rows": 10,
+     "attrPoints": 7000,
+     "oncePoints": 7000,
+     "repeatPoints": 0
+    },
+    "ancestor_repeat": {
+     "rows": 10,
+     "attrPoints": 345,
+     "oncePoints": 0,
+     "repeatPoints": 345
+    },
+    "altar_node_first": {
+     "rows": 4,
+     "attrPoints": 6400,
+     "oncePoints": 6400,
+     "repeatPoints": 0
+    },
+    "boss_terminal_once": {
+     "rows": 1,
+     "attrPoints": 6500,
+     "oncePoints": 6500,
+     "repeatPoints": 0
+    },
+    "terminal_true_ending_tx": {
+     "rows": 1,
+     "attrPoints": 13000,
+     "oncePoints": 13000,
+     "repeatPoints": 0
+    }
+   },
+   "byMap": {
+    "m22": 414,
+    "m23": 7674,
+    "m24": 13642,
+    "terminal": 13000
+   },
+   "routes": [
+    {
+     "route": "minimum_mainline",
+     "label": "最低主线路线（主线任务+30主线节点+必经Boss/祭柱/真结局事务）",
+     "points": 33626,
+     "sharePct": 96.82,
+     "growthVsG6Balanced": {
+      "added": {
+       "atk": 2.152064e+28,
+       "def": 5.2456559999999995e+28,
+       "hp": 5.245655999999999e+29
+      },
+      "pct": {
+       "atk": 24.8537,
+       "def": 17.8841,
+       "hp": 17.7125
+      },
+      "avgPct": 20.1501,
+      "geomMeanRatio": 1.201
+     }
+    },
+    {
+     "route": "normal_exploration",
+     "label": "正常探索路线（主线+支线+机关+隐藏+支线任务）",
+     "points": 34624,
+     "sharePct": 99.69,
+     "growthVsG6Balanced": {
+      "added": {
+       "atk": 2.2159359999999997e+28,
+       "def": 5.401343999999999e+28,
+       "hp": 5.401343999999999e+29
+      },
+      "pct": {
+       "atk": 25.5913,
+       "def": 18.4149,
+       "hp": 18.2382
+      },
+      "avgPct": 20.7481,
+      "geomMeanRatio": 1.207
+     }
+    },
+    {
+     "route": "full_100",
+     "label": "100% 完成路线（含8处重复节点首赏）",
+     "points": 34730,
+     "sharePct": 100,
+     "growthVsG6Balanced": {
+      "added": {
+       "atk": 2.2227199999999997e+28,
+       "def": 5.4178799999999995e+28,
+       "hp": 5.41788e+29
+      },
+      "pct": {
+       "atk": 25.6696,
+       "def": 18.4713,
+       "hp": 18.294
+      },
+      "avgPct": 20.8116,
+      "geomMeanRatio": 1.2076
+     }
+    }
+   ],
+   "milestoneGrowth": [
+    {
+     "id": "after_XII22",
+     "label": "完成 XII-22（含护法首杀与全部可选）",
+     "cumulativePoints": 414,
+     "baselineTier": "G1",
+     "baselineStats": {
+      "atk": 3.53106327983886e+27,
+      "def": 1.1961125176059119e+28,
+      "hp": 1.2077065000094589e+29
+     },
+     "schemes": {
+      "balanced_40_30_30": {
+       "added": {
+        "atk": 2.6496000000000003e+26,
+        "def": 6.458399999999999e+26,
+        "hp": 6.458399999999999e+27
+       },
+       "pct": {
+        "atk": 7.5037,
+        "def": 5.3995,
+        "hp": 5.3477
+       },
+       "avgPct": 6.0836,
+       "geomMeanRatio": 1.0608
+      },
+      "all_atk": {
+       "added": {
+        "atk": 6.624e+26,
+        "def": 0,
+        "hp": 0
+       },
+       "pct": {
+        "atk": 18.7592,
+        "def": 0,
+        "hp": 0
+       },
+       "avgPct": 6.2531,
+       "geomMeanRatio": 1.059
+      },
+      "all_def": {
+       "added": {
+        "atk": 0,
+        "def": 2.1527999999999998e+27,
+        "hp": 0
+       },
+       "pct": {
+        "atk": 0,
+        "def": 17.9983,
+        "hp": 0
+       },
+       "avgPct": 5.9994,
+       "geomMeanRatio": 1.0567
+      },
+      "all_hp": {
+       "added": {
+        "atk": 0,
+        "def": 0,
+        "hp": 2.1527999999999997e+28
+       },
+       "pct": {
+        "atk": 0,
+        "def": 0,
+        "hp": 17.8255
+       },
+       "avgPct": 5.9418,
+       "geomMeanRatio": 1.0562
+      },
+      "equal_thirds": {
+       "added": {
+        "atk": 2.2079999999999997e+26,
+        "def": 7.176e+26,
+        "hp": 7.176e+27
+       },
+       "pct": {
+        "atk": 6.2531,
+        "def": 5.9994,
+        "hp": 5.9418
+       },
+       "avgPct": 6.0648,
+       "geomMeanRatio": 1.0606
+      }
+     }
+    },
+    {
+     "id": "after_XII23",
+     "label": "完成 XII-23（含十祖首压与全部可选）",
+     "cumulativePoints": 8088,
+     "baselineTier": "G3",
+     "baselineStats": {
+      "atk": 3.0407270400718847e+28,
+      "def": 1.03001600000448e+29,
+      "hp": 1.0400000000071682e+30
+     },
+     "schemes": {
+      "balanced_40_30_30": {
+       "added": {
+        "atk": 5.17632e+27,
+        "def": 1.261728e+28,
+        "hp": 1.261728e+29
+       },
+       "pct": {
+        "atk": 17.0233,
+        "def": 12.2496,
+        "hp": 12.132
+       },
+       "avgPct": 13.8016,
+       "geomMeanRatio": 1.1378
+      },
+      "all_atk": {
+       "added": {
+        "atk": 1.2940799999999998e+28,
+        "def": 0,
+        "hp": 0
+       },
+       "pct": {
+        "atk": 42.5582,
+        "def": 0,
+        "hp": 0
+       },
+       "avgPct": 14.1861,
+       "geomMeanRatio": 1.1255
+      },
+      "all_def": {
+       "added": {
+        "atk": 0,
+        "def": 4.20576e+28,
+        "hp": 0
+       },
+       "pct": {
+        "atk": 0,
+        "def": 40.832,
+        "hp": 0
+       },
+       "avgPct": 13.6107,
+       "geomMeanRatio": 1.1209
+      },
+      "all_hp": {
+       "added": {
+        "atk": 0,
+        "def": 0,
+        "hp": 4.20576e+29
+       },
+       "pct": {
+        "atk": 0,
+        "def": 0,
+        "hp": 40.44
+       },
+       "avgPct": 13.48,
+       "geomMeanRatio": 1.1199
+      },
+      "equal_thirds": {
+       "added": {
+        "atk": 4.3136e+27,
+        "def": 1.4019199999999998e+28,
+        "hp": 1.40192e+29
+       },
+       "pct": {
+        "atk": 14.1861,
+        "def": 13.6107,
+        "hp": 13.48
+       },
+       "avgPct": 13.7589,
+       "geomMeanRatio": 1.1376
+      }
+     }
+    },
+    {
+     "id": "before_terminal",
+     "label": "四源祭柱全毁 + 高原意识首杀（真结局前）",
+     "cumulativePoints": 21730,
+     "baselineTier": "G6",
+     "baselineStats": {
+      "atk": 8.658945360170589e+28,
+      "def": 2.9331315000106316e+29,
+      "hp": 2.96156250001701e+30
+     },
+     "schemes": {
+      "balanced_40_30_30": {
+       "added": {
+        "atk": 1.3907199999999998e+28,
+        "def": 3.3898799999999996e+28,
+        "hp": 3.38988e+29
+       },
+       "pct": {
+        "atk": 16.0611,
+        "def": 11.5572,
+        "hp": 11.4463
+       },
+       "avgPct": 13.0215,
+       "geomMeanRatio": 1.13
+      },
+      "all_atk": {
+       "added": {
+        "atk": 3.4768e+28,
+        "def": 0,
+        "hp": 0
+       },
+       "pct": {
+        "atk": 40.1527,
+        "def": 0,
+        "hp": 0
+       },
+       "avgPct": 13.3842,
+       "geomMeanRatio": 1.1191
+      },
+      "all_def": {
+       "added": {
+        "atk": 0,
+        "def": 1.12996e+29,
+        "hp": 0
+       },
+       "pct": {
+        "atk": 0,
+        "def": 38.524,
+        "hp": 0
+       },
+       "avgPct": 12.8413,
+       "geomMeanRatio": 1.1147
+      },
+      "all_hp": {
+       "added": {
+        "atk": 0,
+        "def": 0,
+        "hp": 1.12996e+30
+       },
+       "pct": {
+        "atk": 0,
+        "def": 0,
+        "hp": 38.1542
+       },
+       "avgPct": 12.7181,
+       "geomMeanRatio": 1.1138
+      },
+      "equal_thirds": {
+       "added": {
+        "atk": 1.158933333333333e+28,
+        "def": 3.7665333333333328e+28,
+        "hp": 3.766533333333333e+29
+       },
+       "pct": {
+        "atk": 13.3842,
+        "def": 12.8413,
+        "hp": 12.7181
+       },
+       "avgPct": 12.9812,
+       "geomMeanRatio": 1.1298
+      }
+     }
+    },
+    {
+     "id": "after_true_ending",
+     "label": "真结局 shatter_origin 永久寂灭事务完成",
+     "cumulativePoints": 34730,
+     "baselineTier": "G6",
+     "baselineStats": {
+      "atk": 8.658945360170589e+28,
+      "def": 2.9331315000106316e+29,
+      "hp": 2.96156250001701e+30
+     },
+     "schemes": {
+      "balanced_40_30_30": {
+       "added": {
+        "atk": 2.2227199999999997e+28,
+        "def": 5.4178799999999995e+28,
+        "hp": 5.41788e+29
+       },
+       "pct": {
+        "atk": 25.6696,
+        "def": 18.4713,
+        "hp": 18.294
+       },
+       "avgPct": 20.8116,
+       "geomMeanRatio": 1.2076
+      },
+      "all_atk": {
+       "added": {
+        "atk": 5.5567999999999995e+28,
+        "def": 0,
+        "hp": 0
+       },
+       "pct": {
+        "atk": 64.1741,
+        "def": 0,
+        "hp": 0
+       },
+       "avgPct": 21.3914,
+       "geomMeanRatio": 1.1797
+      },
+      "all_def": {
+       "added": {
+        "atk": 0,
+        "def": 1.80596e+29,
+        "hp": 0
+       },
+       "pct": {
+        "atk": 0,
+        "def": 61.5711,
+        "hp": 0
+       },
+       "avgPct": 20.5237,
+       "geomMeanRatio": 1.1734
+      },
+      "all_hp": {
+       "added": {
+        "atk": 0,
+        "def": 0,
+        "hp": 1.8059599999999998e+30
+       },
+       "pct": {
+        "atk": 0,
+        "def": 0,
+        "hp": 60.98
+       },
+       "avgPct": 20.3267,
+       "geomMeanRatio": 1.172
+      },
+      "equal_thirds": {
+       "added": {
+        "atk": 1.8522666666666664e+28,
+        "def": 6.019866666666666e+28,
+        "hp": 6.019866666666666e+29
+       },
+       "pct": {
+        "atk": 21.3914,
+        "def": 20.5237,
+        "hp": 20.3267
+       },
+       "avgPct": 20.7472,
+       "geomMeanRatio": 1.2075
+      }
+     }
+    }
+   ],
+   "g6BalancedAllOneTime": {
+    "added": {
+     "atk": 2.2227199999999997e+28,
+     "def": 5.4178799999999995e+28,
+     "hp": 5.41788e+29
+    },
+    "pct": {
+     "atk": 25.6696,
+     "def": 18.4713,
+     "hp": 18.294
+    },
+    "avgPct": 20.8116,
+    "geomMeanRatio": 1.2076
+   },
+   "targetCheck": {
+    "targetBand": "20%–40% effective panel growth on G6",
+    "avgPct": 20.8116,
+    "withinBand": true
+   }
+  },
+  "pointEffectMatrix": [
+   {
+    "points": 100,
+    "tierId": "G1",
+    "stageLabel": "半步祭道五重",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 3.53106327983886e+27,
+     "def": 1.1961125176059119e+28,
+     "hp": 1.2077065000094589e+29
+    },
+    "added": {
+     "atk": 6.4e+25,
+     "def": 1.56e+26,
+     "hp": 1.56e+27
+    },
+    "pct": {
+     "atk": 1.8125,
+     "def": 1.3042,
+     "hp": 1.2917
+    },
+    "avgPct": 1.4695,
+    "geomMeanRatio": 1.0147,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100,
+    "tierId": "G1",
+    "stageLabel": "半步祭道五重",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 3.53106327983886e+27,
+     "def": 1.1961125176059119e+28,
+     "hp": 1.2077065000094589e+29
+    },
+    "added": {
+     "atk": 1.5999999999999998e+26,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 4.5312,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 1.5104,
+    "geomMeanRatio": 1.0149,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100,
+    "tierId": "G1",
+    "stageLabel": "半步祭道五重",
+    "scheme": "all_def",
+    "base": {
+     "atk": 3.53106327983886e+27,
+     "def": 1.1961125176059119e+28,
+     "hp": 1.2077065000094589e+29
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.1999999999999994e+26,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 4.3474,
+     "hp": 0
+    },
+    "avgPct": 1.4491,
+    "geomMeanRatio": 1.0143,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100,
+    "tierId": "G1",
+    "stageLabel": "半步祭道五重",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 3.53106327983886e+27,
+     "def": 1.1961125176059119e+28,
+     "hp": 1.2077065000094589e+29
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.2e+27
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 4.3057
+    },
+    "avgPct": 1.4352,
+    "geomMeanRatio": 1.0142,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100,
+    "tierId": "G1",
+    "stageLabel": "半步祭道五重",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 3.53106327983886e+27,
+     "def": 1.1961125176059119e+28,
+     "hp": 1.2077065000094589e+29
+    },
+    "added": {
+     "atk": 5.333333333333332e+25,
+     "def": 1.733333333333333e+26,
+     "hp": 1.733333333333333e+27
+    },
+    "pct": {
+     "atk": 1.5104,
+     "def": 1.4491,
+     "hp": 1.4352
+    },
+    "avgPct": 1.4649,
+    "geomMeanRatio": 1.0146,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100,
+    "tierId": "G2",
+    "stageLabel": "半步祭道八重",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 1.6283093299600985e+28,
+     "def": 5.515735680024991e+28,
+     "hp": 5.569200000039986e+29
+    },
+    "added": {
+     "atk": 6.4e+25,
+     "def": 1.56e+26,
+     "hp": 1.56e+27
+    },
+    "pct": {
+     "atk": 0.393,
+     "def": 0.2828,
+     "hp": 0.2801
+    },
+    "avgPct": 0.3187,
+    "geomMeanRatio": 1.0032,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100,
+    "tierId": "G2",
+    "stageLabel": "半步祭道八重",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 1.6283093299600985e+28,
+     "def": 5.515735680024991e+28,
+     "hp": 5.569200000039986e+29
+    },
+    "added": {
+     "atk": 1.5999999999999998e+26,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0.9826,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 0.3275,
+    "geomMeanRatio": 1.0033,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100,
+    "tierId": "G2",
+    "stageLabel": "半步祭道八重",
+    "scheme": "all_def",
+    "base": {
+     "atk": 1.6283093299600985e+28,
+     "def": 5.515735680024991e+28,
+     "hp": 5.569200000039986e+29
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.1999999999999994e+26,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0.9428,
+     "hp": 0
+    },
+    "avgPct": 0.3143,
+    "geomMeanRatio": 1.0031,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100,
+    "tierId": "G2",
+    "stageLabel": "半步祭道八重",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 1.6283093299600985e+28,
+     "def": 5.515735680024991e+28,
+     "hp": 5.569200000039986e+29
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.2e+27
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 0.9337
+    },
+    "avgPct": 0.3112,
+    "geomMeanRatio": 1.0031,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100,
+    "tierId": "G2",
+    "stageLabel": "半步祭道八重",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 1.6283093299600985e+28,
+     "def": 5.515735680024991e+28,
+     "hp": 5.569200000039986e+29
+    },
+    "added": {
+     "atk": 5.333333333333332e+25,
+     "def": 1.733333333333333e+26,
+     "hp": 1.733333333333333e+27
+    },
+    "pct": {
+     "atk": 0.3275,
+     "def": 0.3143,
+     "hp": 0.3112
+    },
+    "avgPct": 0.3177,
+    "geomMeanRatio": 1.0032,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100,
+    "tierId": "G3",
+    "stageLabel": "半步祭道九重",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 3.0407270400718847e+28,
+     "def": 1.03001600000448e+29,
+     "hp": 1.0400000000071682e+30
+    },
+    "added": {
+     "atk": 6.4e+25,
+     "def": 1.56e+26,
+     "hp": 1.56e+27
+    },
+    "pct": {
+     "atk": 0.2105,
+     "def": 0.1515,
+     "hp": 0.15
+    },
+    "avgPct": 0.1706,
+    "geomMeanRatio": 1.0017,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100,
+    "tierId": "G3",
+    "stageLabel": "半步祭道九重",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 3.0407270400718847e+28,
+     "def": 1.03001600000448e+29,
+     "hp": 1.0400000000071682e+30
+    },
+    "added": {
+     "atk": 1.5999999999999998e+26,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0.5262,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 0.1754,
+    "geomMeanRatio": 1.0018,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100,
+    "tierId": "G3",
+    "stageLabel": "半步祭道九重",
+    "scheme": "all_def",
+    "base": {
+     "atk": 3.0407270400718847e+28,
+     "def": 1.03001600000448e+29,
+     "hp": 1.0400000000071682e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.1999999999999994e+26,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0.5048,
+     "hp": 0
+    },
+    "avgPct": 0.1683,
+    "geomMeanRatio": 1.0017,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100,
+    "tierId": "G3",
+    "stageLabel": "半步祭道九重",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 3.0407270400718847e+28,
+     "def": 1.03001600000448e+29,
+     "hp": 1.0400000000071682e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.2e+27
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 0.5
+    },
+    "avgPct": 0.1667,
+    "geomMeanRatio": 1.0017,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100,
+    "tierId": "G3",
+    "stageLabel": "半步祭道九重",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 3.0407270400718847e+28,
+     "def": 1.03001600000448e+29,
+     "hp": 1.0400000000071682e+30
+    },
+    "added": {
+     "atk": 5.333333333333332e+25,
+     "def": 1.733333333333333e+26,
+     "hp": 1.733333333333333e+27
+    },
+    "pct": {
+     "atk": 0.1754,
+     "def": 0.1683,
+     "hp": 0.1667
+    },
+    "avgPct": 0.1701,
+    "geomMeanRatio": 1.0017,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100,
+    "tierId": "G4",
+    "stageLabel": "祭道初成",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 4.717592979947239e+28,
+     "def": 1.5980376360066834e+29,
+     "hp": 1.6135275000106934e+30
+    },
+    "added": {
+     "atk": 6.4e+25,
+     "def": 1.56e+26,
+     "hp": 1.56e+27
+    },
+    "pct": {
+     "atk": 0.1357,
+     "def": 0.0976,
+     "hp": 0.0967
+    },
+    "avgPct": 0.11,
+    "geomMeanRatio": 1.0011,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100,
+    "tierId": "G4",
+    "stageLabel": "祭道初成",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 4.717592979947239e+28,
+     "def": 1.5980376360066834e+29,
+     "hp": 1.6135275000106934e+30
+    },
+    "added": {
+     "atk": 1.5999999999999998e+26,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0.3392,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 0.1131,
+    "geomMeanRatio": 1.0011,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100,
+    "tierId": "G4",
+    "stageLabel": "祭道初成",
+    "scheme": "all_def",
+    "base": {
+     "atk": 4.717592979947239e+28,
+     "def": 1.5980376360066834e+29,
+     "hp": 1.6135275000106934e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.1999999999999994e+26,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0.3254,
+     "hp": 0
+    },
+    "avgPct": 0.1085,
+    "geomMeanRatio": 1.0011,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100,
+    "tierId": "G4",
+    "stageLabel": "祭道初成",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 4.717592979947239e+28,
+     "def": 1.5980376360066834e+29,
+     "hp": 1.6135275000106934e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.2e+27
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 0.3223
+    },
+    "avgPct": 0.1074,
+    "geomMeanRatio": 1.0011,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100,
+    "tierId": "G4",
+    "stageLabel": "祭道初成",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 4.717592979947239e+28,
+     "def": 1.5980376360066834e+29,
+     "hp": 1.6135275000106934e+30
+    },
+    "added": {
+     "atk": 5.333333333333332e+25,
+     "def": 1.733333333333333e+26,
+     "hp": 1.733333333333333e+27
+    },
+    "pct": {
+     "atk": 0.1131,
+     "def": 0.1085,
+     "hp": 0.1074
+    },
+    "avgPct": 0.1096,
+    "geomMeanRatio": 1.0011,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100,
+    "tierId": "G5",
+    "stageLabel": "祭道稳固",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 7.071472044139314e+28,
+     "def": 2.3953907250086824e+29,
+     "hp": 2.4186093750138915e+30
+    },
+    "added": {
+     "atk": 6.4e+25,
+     "def": 1.56e+26,
+     "hp": 1.56e+27
+    },
+    "pct": {
+     "atk": 0.0905,
+     "def": 0.0651,
+     "hp": 0.0645
+    },
+    "avgPct": 0.0734,
+    "geomMeanRatio": 1.0007,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100,
+    "tierId": "G5",
+    "stageLabel": "祭道稳固",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 7.071472044139314e+28,
+     "def": 2.3953907250086824e+29,
+     "hp": 2.4186093750138915e+30
+    },
+    "added": {
+     "atk": 1.5999999999999998e+26,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0.2263,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 0.0754,
+    "geomMeanRatio": 1.0008,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100,
+    "tierId": "G5",
+    "stageLabel": "祭道稳固",
+    "scheme": "all_def",
+    "base": {
+     "atk": 7.071472044139314e+28,
+     "def": 2.3953907250086824e+29,
+     "hp": 2.4186093750138915e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.1999999999999994e+26,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0.2171,
+     "hp": 0
+    },
+    "avgPct": 0.0724,
+    "geomMeanRatio": 1.0007,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100,
+    "tierId": "G5",
+    "stageLabel": "祭道稳固",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 7.071472044139314e+28,
+     "def": 2.3953907250086824e+29,
+     "hp": 2.4186093750138915e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.2e+27
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 0.215
+    },
+    "avgPct": 0.0717,
+    "geomMeanRatio": 1.0007,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100,
+    "tierId": "G5",
+    "stageLabel": "祭道稳固",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 7.071472044139314e+28,
+     "def": 2.3953907250086824e+29,
+     "hp": 2.4186093750138915e+30
+    },
+    "added": {
+     "atk": 5.333333333333332e+25,
+     "def": 1.733333333333333e+26,
+     "hp": 1.733333333333333e+27
+    },
+    "pct": {
+     "atk": 0.0754,
+     "def": 0.0724,
+     "hp": 0.0717
+    },
+    "avgPct": 0.0731,
+    "geomMeanRatio": 1.0007,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100,
+    "tierId": "G6",
+    "stageLabel": "祭道深耕",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 8.658945360170589e+28,
+     "def": 2.9331315000106316e+29,
+     "hp": 2.96156250001701e+30
+    },
+    "added": {
+     "atk": 6.4e+25,
+     "def": 1.56e+26,
+     "hp": 1.56e+27
+    },
+    "pct": {
+     "atk": 0.0739,
+     "def": 0.0532,
+     "hp": 0.0527
+    },
+    "avgPct": 0.0599,
+    "geomMeanRatio": 1.0006,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100,
+    "tierId": "G6",
+    "stageLabel": "祭道深耕",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 8.658945360170589e+28,
+     "def": 2.9331315000106316e+29,
+     "hp": 2.96156250001701e+30
+    },
+    "added": {
+     "atk": 1.5999999999999998e+26,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0.1848,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 0.0616,
+    "geomMeanRatio": 1.0006,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100,
+    "tierId": "G6",
+    "stageLabel": "祭道深耕",
+    "scheme": "all_def",
+    "base": {
+     "atk": 8.658945360170589e+28,
+     "def": 2.9331315000106316e+29,
+     "hp": 2.96156250001701e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.1999999999999994e+26,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0.1773,
+     "hp": 0
+    },
+    "avgPct": 0.0591,
+    "geomMeanRatio": 1.0006,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100,
+    "tierId": "G6",
+    "stageLabel": "祭道深耕",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 8.658945360170589e+28,
+     "def": 2.9331315000106316e+29,
+     "hp": 2.96156250001701e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.2e+27
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 0.1756
+    },
+    "avgPct": 0.0585,
+    "geomMeanRatio": 1.0006,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100,
+    "tierId": "G6",
+    "stageLabel": "祭道深耕",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 8.658945360170589e+28,
+     "def": 2.9331315000106316e+29,
+     "hp": 2.96156250001701e+30
+    },
+    "added": {
+     "atk": 5.333333333333332e+25,
+     "def": 1.733333333333333e+26,
+     "hp": 1.733333333333333e+27
+    },
+    "pct": {
+     "atk": 0.0616,
+     "def": 0.0591,
+     "hp": 0.0585
+    },
+    "avgPct": 0.0597,
+    "geomMeanRatio": 1.0006,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G1",
+    "stageLabel": "半步祭道五重",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 3.53106327983886e+27,
+     "def": 1.1961125176059119e+28,
+     "hp": 1.2077065000094589e+29
+    },
+    "added": {
+     "atk": 6.399999999999999e+26,
+     "def": 1.56e+27,
+     "hp": 1.56e+28
+    },
+    "pct": {
+     "atk": 18.1249,
+     "def": 13.0423,
+     "hp": 12.917
+    },
+    "avgPct": 14.6947,
+    "geomMeanRatio": 1.1467,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G1",
+    "stageLabel": "半步祭道五重",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 3.53106327983886e+27,
+     "def": 1.1961125176059119e+28,
+     "hp": 1.2077065000094589e+29
+    },
+    "added": {
+     "atk": 1.5999999999999998e+27,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 45.3121,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 15.104,
+    "geomMeanRatio": 1.1327,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G1",
+    "stageLabel": "半步祭道五重",
+    "scheme": "all_def",
+    "base": {
+     "atk": 3.53106327983886e+27,
+     "def": 1.1961125176059119e+28,
+     "hp": 1.2077065000094589e+29
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.2e+27,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 43.4742,
+     "hp": 0
+    },
+    "avgPct": 14.4914,
+    "geomMeanRatio": 1.1279,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G1",
+    "stageLabel": "半步祭道五重",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 3.53106327983886e+27,
+     "def": 1.1961125176059119e+28,
+     "hp": 1.2077065000094589e+29
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.1999999999999995e+28
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 43.0568
+    },
+    "avgPct": 14.3523,
+    "geomMeanRatio": 1.1268,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G1",
+    "stageLabel": "半步祭道五重",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 3.53106327983886e+27,
+     "def": 1.1961125176059119e+28,
+     "hp": 1.2077065000094589e+29
+    },
+    "added": {
+     "atk": 5.333333333333333e+26,
+     "def": 1.7333333333333332e+27,
+     "hp": 1.733333333333333e+28
+    },
+    "pct": {
+     "atk": 15.104,
+     "def": 14.4914,
+     "hp": 14.3523
+    },
+    "avgPct": 14.6492,
+    "geomMeanRatio": 1.1465,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G2",
+    "stageLabel": "半步祭道八重",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 1.6283093299600985e+28,
+     "def": 5.515735680024991e+28,
+     "hp": 5.569200000039986e+29
+    },
+    "added": {
+     "atk": 6.399999999999999e+26,
+     "def": 1.56e+27,
+     "hp": 1.56e+28
+    },
+    "pct": {
+     "atk": 3.9305,
+     "def": 2.8283,
+     "hp": 2.8011
+    },
+    "avgPct": 3.1866,
+    "geomMeanRatio": 1.0319,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G2",
+    "stageLabel": "半步祭道八重",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 1.6283093299600985e+28,
+     "def": 5.515735680024991e+28,
+     "hp": 5.569200000039986e+29
+    },
+    "added": {
+     "atk": 1.5999999999999998e+27,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 9.8261,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 3.2754,
+    "geomMeanRatio": 1.0317,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G2",
+    "stageLabel": "半步祭道八重",
+    "scheme": "all_def",
+    "base": {
+     "atk": 1.6283093299600985e+28,
+     "def": 5.515735680024991e+28,
+     "hp": 5.569200000039986e+29
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.2e+27,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 9.4276,
+     "hp": 0
+    },
+    "avgPct": 3.1425,
+    "geomMeanRatio": 1.0305,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G2",
+    "stageLabel": "半步祭道八重",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 1.6283093299600985e+28,
+     "def": 5.515735680024991e+28,
+     "hp": 5.569200000039986e+29
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.1999999999999995e+28
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 9.3371
+    },
+    "avgPct": 3.1124,
+    "geomMeanRatio": 1.0302,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G2",
+    "stageLabel": "半步祭道八重",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 1.6283093299600985e+28,
+     "def": 5.515735680024991e+28,
+     "hp": 5.569200000039986e+29
+    },
+    "added": {
+     "atk": 5.333333333333333e+26,
+     "def": 1.7333333333333332e+27,
+     "hp": 1.733333333333333e+28
+    },
+    "pct": {
+     "atk": 3.2754,
+     "def": 3.1425,
+     "hp": 3.1124
+    },
+    "avgPct": 3.1768,
+    "geomMeanRatio": 1.0318,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G3",
+    "stageLabel": "半步祭道九重",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 3.0407270400718847e+28,
+     "def": 1.03001600000448e+29,
+     "hp": 1.0400000000071682e+30
+    },
+    "added": {
+     "atk": 6.399999999999999e+26,
+     "def": 1.56e+27,
+     "hp": 1.56e+28
+    },
+    "pct": {
+     "atk": 2.1048,
+     "def": 1.5145,
+     "hp": 1.5
+    },
+    "avgPct": 1.7064,
+    "geomMeanRatio": 1.0171,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G3",
+    "stageLabel": "半步祭道九重",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 3.0407270400718847e+28,
+     "def": 1.03001600000448e+29,
+     "hp": 1.0400000000071682e+30
+    },
+    "added": {
+     "atk": 1.5999999999999998e+27,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 5.2619,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 1.754,
+    "geomMeanRatio": 1.0172,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G3",
+    "stageLabel": "半步祭道九重",
+    "scheme": "all_def",
+    "base": {
+     "atk": 3.0407270400718847e+28,
+     "def": 1.03001600000448e+29,
+     "hp": 1.0400000000071682e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.2e+27,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 5.0485,
+     "hp": 0
+    },
+    "avgPct": 1.6828,
+    "geomMeanRatio": 1.0166,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G3",
+    "stageLabel": "半步祭道九重",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 3.0407270400718847e+28,
+     "def": 1.03001600000448e+29,
+     "hp": 1.0400000000071682e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.1999999999999995e+28
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5
+    },
+    "avgPct": 1.6667,
+    "geomMeanRatio": 1.0164,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G3",
+    "stageLabel": "半步祭道九重",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 3.0407270400718847e+28,
+     "def": 1.03001600000448e+29,
+     "hp": 1.0400000000071682e+30
+    },
+    "added": {
+     "atk": 5.333333333333333e+26,
+     "def": 1.7333333333333332e+27,
+     "hp": 1.733333333333333e+28
+    },
+    "pct": {
+     "atk": 1.754,
+     "def": 1.6828,
+     "hp": 1.6667
+    },
+    "avgPct": 1.7012,
+    "geomMeanRatio": 1.017,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G4",
+    "stageLabel": "祭道初成",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 4.717592979947239e+28,
+     "def": 1.5980376360066834e+29,
+     "hp": 1.6135275000106934e+30
+    },
+    "added": {
+     "atk": 6.399999999999999e+26,
+     "def": 1.56e+27,
+     "hp": 1.56e+28
+    },
+    "pct": {
+     "atk": 1.3566,
+     "def": 0.9762,
+     "hp": 0.9668
+    },
+    "avgPct": 1.0999,
+    "geomMeanRatio": 1.011,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G4",
+    "stageLabel": "祭道初成",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 4.717592979947239e+28,
+     "def": 1.5980376360066834e+29,
+     "hp": 1.6135275000106934e+30
+    },
+    "added": {
+     "atk": 1.5999999999999998e+27,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 3.3916,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 1.1305,
+    "geomMeanRatio": 1.0112,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G4",
+    "stageLabel": "祭道初成",
+    "scheme": "all_def",
+    "base": {
+     "atk": 4.717592979947239e+28,
+     "def": 1.5980376360066834e+29,
+     "hp": 1.6135275000106934e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.2e+27,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 3.254,
+     "hp": 0
+    },
+    "avgPct": 1.0847,
+    "geomMeanRatio": 1.0107,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G4",
+    "stageLabel": "祭道初成",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 4.717592979947239e+28,
+     "def": 1.5980376360066834e+29,
+     "hp": 1.6135275000106934e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.1999999999999995e+28
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 3.2228
+    },
+    "avgPct": 1.0743,
+    "geomMeanRatio": 1.0106,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G4",
+    "stageLabel": "祭道初成",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 4.717592979947239e+28,
+     "def": 1.5980376360066834e+29,
+     "hp": 1.6135275000106934e+30
+    },
+    "added": {
+     "atk": 5.333333333333333e+26,
+     "def": 1.7333333333333332e+27,
+     "hp": 1.733333333333333e+28
+    },
+    "pct": {
+     "atk": 1.1305,
+     "def": 1.0847,
+     "hp": 1.0743
+    },
+    "avgPct": 1.0965,
+    "geomMeanRatio": 1.011,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G5",
+    "stageLabel": "祭道稳固",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 7.071472044139314e+28,
+     "def": 2.3953907250086824e+29,
+     "hp": 2.4186093750138915e+30
+    },
+    "added": {
+     "atk": 6.399999999999999e+26,
+     "def": 1.56e+27,
+     "hp": 1.56e+28
+    },
+    "pct": {
+     "atk": 0.905,
+     "def": 0.6513,
+     "hp": 0.645
+    },
+    "avgPct": 0.7338,
+    "geomMeanRatio": 1.0073,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G5",
+    "stageLabel": "祭道稳固",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 7.071472044139314e+28,
+     "def": 2.3953907250086824e+29,
+     "hp": 2.4186093750138915e+30
+    },
+    "added": {
+     "atk": 1.5999999999999998e+27,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 2.2626,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 0.7542,
+    "geomMeanRatio": 1.0075,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G5",
+    "stageLabel": "祭道稳固",
+    "scheme": "all_def",
+    "base": {
+     "atk": 7.071472044139314e+28,
+     "def": 2.3953907250086824e+29,
+     "hp": 2.4186093750138915e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.2e+27,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 2.1708,
+     "hp": 0
+    },
+    "avgPct": 0.7236,
+    "geomMeanRatio": 1.0072,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G5",
+    "stageLabel": "祭道稳固",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 7.071472044139314e+28,
+     "def": 2.3953907250086824e+29,
+     "hp": 2.4186093750138915e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.1999999999999995e+28
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 2.15
+    },
+    "avgPct": 0.7167,
+    "geomMeanRatio": 1.0071,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G5",
+    "stageLabel": "祭道稳固",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 7.071472044139314e+28,
+     "def": 2.3953907250086824e+29,
+     "hp": 2.4186093750138915e+30
+    },
+    "added": {
+     "atk": 5.333333333333333e+26,
+     "def": 1.7333333333333332e+27,
+     "hp": 1.733333333333333e+28
+    },
+    "pct": {
+     "atk": 0.7542,
+     "def": 0.7236,
+     "hp": 0.7167
+    },
+    "avgPct": 0.7315,
+    "geomMeanRatio": 1.0073,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G6",
+    "stageLabel": "祭道深耕",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 8.658945360170589e+28,
+     "def": 2.9331315000106316e+29,
+     "hp": 2.96156250001701e+30
+    },
+    "added": {
+     "atk": 6.399999999999999e+26,
+     "def": 1.56e+27,
+     "hp": 1.56e+28
+    },
+    "pct": {
+     "atk": 0.7391,
+     "def": 0.5319,
+     "hp": 0.5267
+    },
+    "avgPct": 0.5992,
+    "geomMeanRatio": 1.006,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G6",
+    "stageLabel": "祭道深耕",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 8.658945360170589e+28,
+     "def": 2.9331315000106316e+29,
+     "hp": 2.96156250001701e+30
+    },
+    "added": {
+     "atk": 1.5999999999999998e+27,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 1.8478,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 0.6159,
+    "geomMeanRatio": 1.0061,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G6",
+    "stageLabel": "祭道深耕",
+    "scheme": "all_def",
+    "base": {
+     "atk": 8.658945360170589e+28,
+     "def": 2.9331315000106316e+29,
+     "hp": 2.96156250001701e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.2e+27,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 1.7728,
+     "hp": 0
+    },
+    "avgPct": 0.5909,
+    "geomMeanRatio": 1.0059,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G6",
+    "stageLabel": "祭道深耕",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 8.658945360170589e+28,
+     "def": 2.9331315000106316e+29,
+     "hp": 2.96156250001701e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.1999999999999995e+28
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 1.7558
+    },
+    "avgPct": 0.5853,
+    "geomMeanRatio": 1.0058,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000,
+    "tierId": "G6",
+    "stageLabel": "祭道深耕",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 8.658945360170589e+28,
+     "def": 2.9331315000106316e+29,
+     "hp": 2.96156250001701e+30
+    },
+    "added": {
+     "atk": 5.333333333333333e+26,
+     "def": 1.7333333333333332e+27,
+     "hp": 1.733333333333333e+28
+    },
+    "pct": {
+     "atk": 0.6159,
+     "def": 0.5909,
+     "hp": 0.5853
+    },
+    "avgPct": 0.5974,
+    "geomMeanRatio": 1.006,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G1",
+    "stageLabel": "半步祭道五重",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 3.53106327983886e+27,
+     "def": 1.1961125176059119e+28,
+     "hp": 1.2077065000094589e+29
+    },
+    "added": {
+     "atk": 6.399999999999999e+27,
+     "def": 1.56e+28,
+     "hp": 1.56e+29
+    },
+    "pct": {
+     "atk": 181.2485,
+     "def": 130.4225,
+     "hp": 129.1705
+    },
+    "avgPct": 146.9472,
+    "geomMeanRatio": 2.4581,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G1",
+    "stageLabel": "半步祭道五重",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 3.53106327983886e+27,
+     "def": 1.1961125176059119e+28,
+     "hp": 1.2077065000094589e+29
+    },
+    "added": {
+     "atk": 1.5999999999999998e+28,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 453.1213,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 151.0404,
+    "geomMeanRatio": 1.7685,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G1",
+    "stageLabel": "半步祭道五重",
+    "scheme": "all_def",
+    "base": {
+     "atk": 3.53106327983886e+27,
+     "def": 1.1961125176059119e+28,
+     "hp": 1.2077065000094589e+29
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.1999999999999995e+28,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 434.7417,
+     "hp": 0
+    },
+    "avgPct": 144.9139,
+    "geomMeanRatio": 1.7487,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G1",
+    "stageLabel": "半步祭道五重",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 3.53106327983886e+27,
+     "def": 1.1961125176059119e+28,
+     "hp": 1.2077065000094589e+29
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.2e+29
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 430.5682
+    },
+    "avgPct": 143.5227,
+    "geomMeanRatio": 1.7441,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G1",
+    "stageLabel": "半步祭道五重",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 3.53106327983886e+27,
+     "def": 1.1961125176059119e+28,
+     "hp": 1.2077065000094589e+29
+    },
+    "added": {
+     "atk": 5.333333333333332e+27,
+     "def": 1.733333333333333e+28,
+     "hp": 1.7333333333333332e+29
+    },
+    "pct": {
+     "atk": 151.0404,
+     "def": 144.9139,
+     "hp": 143.5227
+    },
+    "avgPct": 146.4924,
+    "geomMeanRatio": 2.4647,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G2",
+    "stageLabel": "半步祭道八重",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 1.6283093299600985e+28,
+     "def": 5.515735680024991e+28,
+     "hp": 5.569200000039986e+29
+    },
+    "added": {
+     "atk": 6.399999999999999e+27,
+     "def": 1.56e+28,
+     "hp": 1.56e+29
+    },
+    "pct": {
+     "atk": 39.3046,
+     "def": 28.2827,
+     "hp": 28.0112
+    },
+    "avgPct": 31.8662,
+    "geomMeanRatio": 1.3176,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G2",
+    "stageLabel": "半步祭道八重",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 1.6283093299600985e+28,
+     "def": 5.515735680024991e+28,
+     "hp": 5.569200000039986e+29
+    },
+    "added": {
+     "atk": 1.5999999999999998e+28,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 98.2614,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 32.7538,
+    "geomMeanRatio": 1.2563,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G2",
+    "stageLabel": "半步祭道八重",
+    "scheme": "all_def",
+    "base": {
+     "atk": 1.6283093299600985e+28,
+     "def": 5.515735680024991e+28,
+     "hp": 5.569200000039986e+29
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.1999999999999995e+28,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 94.2757,
+     "hp": 0
+    },
+    "avgPct": 31.4252,
+    "geomMeanRatio": 1.2478,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G2",
+    "stageLabel": "半步祭道八重",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 1.6283093299600985e+28,
+     "def": 5.515735680024991e+28,
+     "hp": 5.569200000039986e+29
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.2e+29
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 93.3707
+    },
+    "avgPct": 31.1236,
+    "geomMeanRatio": 1.2458,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G2",
+    "stageLabel": "半步祭道八重",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 1.6283093299600985e+28,
+     "def": 5.515735680024991e+28,
+     "hp": 5.569200000039986e+29
+    },
+    "added": {
+     "atk": 5.333333333333332e+27,
+     "def": 1.733333333333333e+28,
+     "hp": 1.7333333333333332e+29
+    },
+    "pct": {
+     "atk": 32.7538,
+     "def": 31.4252,
+     "hp": 31.1236
+    },
+    "avgPct": 31.7675,
+    "geomMeanRatio": 1.3177,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G3",
+    "stageLabel": "半步祭道九重",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 3.0407270400718847e+28,
+     "def": 1.03001600000448e+29,
+     "hp": 1.0400000000071682e+30
+    },
+    "added": {
+     "atk": 6.399999999999999e+27,
+     "def": 1.56e+28,
+     "hp": 1.56e+29
+    },
+    "pct": {
+     "atk": 21.0476,
+     "def": 15.1454,
+     "hp": 15
+    },
+    "avgPct": 17.0643,
+    "geomMeanRatio": 1.1703,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G3",
+    "stageLabel": "半步祭道九重",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 3.0407270400718847e+28,
+     "def": 1.03001600000448e+29,
+     "hp": 1.0400000000071682e+30
+    },
+    "added": {
+     "atk": 1.5999999999999998e+28,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 52.619,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 17.5397,
+    "geomMeanRatio": 1.1513,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G3",
+    "stageLabel": "半步祭道九重",
+    "scheme": "all_def",
+    "base": {
+     "atk": 3.0407270400718847e+28,
+     "def": 1.03001600000448e+29,
+     "hp": 1.0400000000071682e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.1999999999999995e+28,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 50.4847,
+     "hp": 0
+    },
+    "avgPct": 16.8282,
+    "geomMeanRatio": 1.1459,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G3",
+    "stageLabel": "半步祭道九重",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 3.0407270400718847e+28,
+     "def": 1.03001600000448e+29,
+     "hp": 1.0400000000071682e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.2e+29
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 50
+    },
+    "avgPct": 16.6667,
+    "geomMeanRatio": 1.1447,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G3",
+    "stageLabel": "半步祭道九重",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 3.0407270400718847e+28,
+     "def": 1.03001600000448e+29,
+     "hp": 1.0400000000071682e+30
+    },
+    "added": {
+     "atk": 5.333333333333332e+27,
+     "def": 1.733333333333333e+28,
+     "hp": 1.7333333333333332e+29
+    },
+    "pct": {
+     "atk": 17.5397,
+     "def": 16.8282,
+     "hp": 16.6667
+    },
+    "avgPct": 17.0115,
+    "geomMeanRatio": 1.1701,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G4",
+    "stageLabel": "祭道初成",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 4.717592979947239e+28,
+     "def": 1.5980376360066834e+29,
+     "hp": 1.6135275000106934e+30
+    },
+    "added": {
+     "atk": 6.399999999999999e+27,
+     "def": 1.56e+28,
+     "hp": 1.56e+29
+    },
+    "pct": {
+     "atk": 13.5662,
+     "def": 9.762,
+     "hp": 9.6683
+    },
+    "avgPct": 10.9988,
+    "geomMeanRatio": 1.1098,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G4",
+    "stageLabel": "祭道初成",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 4.717592979947239e+28,
+     "def": 1.5980376360066834e+29,
+     "hp": 1.6135275000106934e+30
+    },
+    "added": {
+     "atk": 1.5999999999999998e+28,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 33.9156,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 11.3052,
+    "geomMeanRatio": 1.1022,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G4",
+    "stageLabel": "祭道初成",
+    "scheme": "all_def",
+    "base": {
+     "atk": 4.717592979947239e+28,
+     "def": 1.5980376360066834e+29,
+     "hp": 1.6135275000106934e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.1999999999999995e+28,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 32.5399,
+     "hp": 0
+    },
+    "avgPct": 10.8466,
+    "geomMeanRatio": 1.0985,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G4",
+    "stageLabel": "祭道初成",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 4.717592979947239e+28,
+     "def": 1.5980376360066834e+29,
+     "hp": 1.6135275000106934e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.2e+29
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 32.2275
+    },
+    "avgPct": 10.7425,
+    "geomMeanRatio": 1.0976,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G4",
+    "stageLabel": "祭道初成",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 4.717592979947239e+28,
+     "def": 1.5980376360066834e+29,
+     "hp": 1.6135275000106934e+30
+    },
+    "added": {
+     "atk": 5.333333333333332e+27,
+     "def": 1.733333333333333e+28,
+     "hp": 1.7333333333333332e+29
+    },
+    "pct": {
+     "atk": 11.3052,
+     "def": 10.8466,
+     "hp": 10.7425
+    },
+    "avgPct": 10.9648,
+    "geomMeanRatio": 1.1096,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G5",
+    "stageLabel": "祭道稳固",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 7.071472044139314e+28,
+     "def": 2.3953907250086824e+29,
+     "hp": 2.4186093750138915e+30
+    },
+    "added": {
+     "atk": 6.399999999999999e+27,
+     "def": 1.56e+28,
+     "hp": 1.56e+29
+    },
+    "pct": {
+     "atk": 9.0504,
+     "def": 6.5125,
+     "hp": 6.45
+    },
+    "avgPct": 7.3376,
+    "geomMeanRatio": 1.0733,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G5",
+    "stageLabel": "祭道稳固",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 7.071472044139314e+28,
+     "def": 2.3953907250086824e+29,
+     "hp": 2.4186093750138915e+30
+    },
+    "added": {
+     "atk": 1.5999999999999998e+28,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 22.6261,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 7.542,
+    "geomMeanRatio": 1.0704,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G5",
+    "stageLabel": "祭道稳固",
+    "scheme": "all_def",
+    "base": {
+     "atk": 7.071472044139314e+28,
+     "def": 2.3953907250086824e+29,
+     "hp": 2.4186093750138915e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.1999999999999995e+28,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 21.7084,
+     "hp": 0
+    },
+    "avgPct": 7.2361,
+    "geomMeanRatio": 1.0677,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G5",
+    "stageLabel": "祭道稳固",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 7.071472044139314e+28,
+     "def": 2.3953907250086824e+29,
+     "hp": 2.4186093750138915e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.2e+29
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 21.5
+    },
+    "avgPct": 7.1667,
+    "geomMeanRatio": 1.0671,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G5",
+    "stageLabel": "祭道稳固",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 7.071472044139314e+28,
+     "def": 2.3953907250086824e+29,
+     "hp": 2.4186093750138915e+30
+    },
+    "added": {
+     "atk": 5.333333333333332e+27,
+     "def": 1.733333333333333e+28,
+     "hp": 1.7333333333333332e+29
+    },
+    "pct": {
+     "atk": 7.542,
+     "def": 7.2361,
+     "hp": 7.1667
+    },
+    "avgPct": 7.3149,
+    "geomMeanRatio": 1.0731,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G6",
+    "stageLabel": "祭道深耕",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 8.658945360170589e+28,
+     "def": 2.9331315000106316e+29,
+     "hp": 2.96156250001701e+30
+    },
+    "added": {
+     "atk": 6.399999999999999e+27,
+     "def": 1.56e+28,
+     "hp": 1.56e+29
+    },
+    "pct": {
+     "atk": 7.3912,
+     "def": 5.3185,
+     "hp": 5.2675
+    },
+    "avgPct": 5.9924,
+    "geomMeanRatio": 1.0599,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G6",
+    "stageLabel": "祭道深耕",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 8.658945360170589e+28,
+     "def": 2.9331315000106316e+29,
+     "hp": 2.96156250001701e+30
+    },
+    "added": {
+     "atk": 1.5999999999999998e+28,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 18.478,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 6.1593,
+    "geomMeanRatio": 1.0581,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G6",
+    "stageLabel": "祭道深耕",
+    "scheme": "all_def",
+    "base": {
+     "atk": 8.658945360170589e+28,
+     "def": 2.9331315000106316e+29,
+     "hp": 2.96156250001701e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.1999999999999995e+28,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 17.7285,
+     "hp": 0
+    },
+    "avgPct": 5.9095,
+    "geomMeanRatio": 1.0559,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G6",
+    "stageLabel": "祭道深耕",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 8.658945360170589e+28,
+     "def": 2.9331315000106316e+29,
+     "hp": 2.96156250001701e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.2e+29
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 17.5583
+    },
+    "avgPct": 5.8528,
+    "geomMeanRatio": 1.0554,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 10000,
+    "tierId": "G6",
+    "stageLabel": "祭道深耕",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 8.658945360170589e+28,
+     "def": 2.9331315000106316e+29,
+     "hp": 2.96156250001701e+30
+    },
+    "added": {
+     "atk": 5.333333333333332e+27,
+     "def": 1.733333333333333e+28,
+     "hp": 1.7333333333333332e+29
+    },
+    "pct": {
+     "atk": 6.1593,
+     "def": 5.9095,
+     "hp": 5.8528
+    },
+    "avgPct": 5.9739,
+    "geomMeanRatio": 1.0597,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G1",
+    "stageLabel": "半步祭道五重",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 3.53106327983886e+27,
+     "def": 1.1961125176059119e+28,
+     "hp": 1.2077065000094589e+29
+    },
+    "added": {
+     "atk": 6.399999999999999e+28,
+     "def": 1.56e+29,
+     "hp": 1.56e+30
+    },
+    "pct": {
+     "atk": 1812.4852,
+     "def": 1304.2251,
+     "hp": 1291.7046
+    },
+    "avgPct": 1469.4716,
+    "geomMeanRatio": 15.5189,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G1",
+    "stageLabel": "半步祭道五重",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 3.53106327983886e+27,
+     "def": 1.1961125176059119e+28,
+     "hp": 1.2077065000094589e+29
+    },
+    "added": {
+     "atk": 1.6e+29,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 4531.213,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 1510.4043,
+    "geomMeanRatio": 3.5911,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G1",
+    "stageLabel": "半步祭道五重",
+    "scheme": "all_def",
+    "base": {
+     "atk": 3.53106327983886e+27,
+     "def": 1.1961125176059119e+28,
+     "hp": 1.2077065000094589e+29
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.2e+29,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 4347.4171,
+     "hp": 0
+    },
+    "avgPct": 1449.139,
+    "geomMeanRatio": 3.543,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G1",
+    "stageLabel": "半步祭道五重",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 3.53106327983886e+27,
+     "def": 1.1961125176059119e+28,
+     "hp": 1.2077065000094589e+29
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.2e+30
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 4305.6819
+    },
+    "avgPct": 1435.2273,
+    "geomMeanRatio": 3.5319,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G1",
+    "stageLabel": "半步祭道五重",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 3.53106327983886e+27,
+     "def": 1.1961125176059119e+28,
+     "hp": 1.2077065000094589e+29
+    },
+    "added": {
+     "atk": 5.333333333333332e+28,
+     "def": 1.733333333333333e+29,
+     "hp": 1.733333333333333e+30
+    },
+    "pct": {
+     "atk": 1510.4043,
+     "def": 1449.139,
+     "hp": 1435.2273
+    },
+    "avgPct": 1464.9236,
+    "geomMeanRatio": 15.6459,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G2",
+    "stageLabel": "半步祭道八重",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 1.6283093299600985e+28,
+     "def": 5.515735680024991e+28,
+     "hp": 5.569200000039986e+29
+    },
+    "added": {
+     "atk": 6.399999999999999e+28,
+     "def": 1.56e+29,
+     "hp": 1.56e+30
+    },
+    "pct": {
+     "atk": 393.0457,
+     "def": 282.8272,
+     "hp": 280.112
+    },
+    "avgPct": 318.6616,
+    "geomMeanRatio": 4.1553,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G2",
+    "stageLabel": "半步祭道八重",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 1.6283093299600985e+28,
+     "def": 5.515735680024991e+28,
+     "hp": 5.569200000039986e+29
+    },
+    "added": {
+     "atk": 1.6e+29,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 982.6143,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 327.5381,
+    "geomMeanRatio": 2.2122,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G2",
+    "stageLabel": "半步祭道八重",
+    "scheme": "all_def",
+    "base": {
+     "atk": 1.6283093299600985e+28,
+     "def": 5.515735680024991e+28,
+     "hp": 5.569200000039986e+29
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.2e+29,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 942.7573,
+     "hp": 0
+    },
+    "avgPct": 314.2524,
+    "geomMeanRatio": 2.1847,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G2",
+    "stageLabel": "半步祭道八重",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 1.6283093299600985e+28,
+     "def": 5.515735680024991e+28,
+     "hp": 5.569200000039986e+29
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.2e+30
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 933.7068
+    },
+    "avgPct": 311.2356,
+    "geomMeanRatio": 2.1784,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G2",
+    "stageLabel": "半步祭道八重",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 1.6283093299600985e+28,
+     "def": 5.515735680024991e+28,
+     "hp": 5.569200000039986e+29
+    },
+    "added": {
+     "atk": 5.333333333333332e+28,
+     "def": 1.733333333333333e+29,
+     "hp": 1.733333333333333e+30
+    },
+    "pct": {
+     "atk": 327.5381,
+     "def": 314.2524,
+     "hp": 311.2356
+    },
+    "avgPct": 317.6754,
+    "geomMeanRatio": 4.1762,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G3",
+    "stageLabel": "半步祭道九重",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 3.0407270400718847e+28,
+     "def": 1.03001600000448e+29,
+     "hp": 1.0400000000071682e+30
+    },
+    "added": {
+     "atk": 6.399999999999999e+28,
+     "def": 1.56e+29,
+     "hp": 1.56e+30
+    },
+    "pct": {
+     "atk": 210.476,
+     "def": 151.454,
+     "hp": 150
+    },
+    "avgPct": 170.6433,
+    "geomMeanRatio": 2.6924,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G3",
+    "stageLabel": "半步祭道九重",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 3.0407270400718847e+28,
+     "def": 1.03001600000448e+29,
+     "hp": 1.0400000000071682e+30
+    },
+    "added": {
+     "atk": 1.6e+29,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 526.1899,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 175.3966,
+    "geomMeanRatio": 1.8432,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G3",
+    "stageLabel": "半步祭道九重",
+    "scheme": "all_def",
+    "base": {
+     "atk": 3.0407270400718847e+28,
+     "def": 1.03001600000448e+29,
+     "hp": 1.0400000000071682e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.2e+29,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 504.8465,
+     "hp": 0
+    },
+    "avgPct": 168.2822,
+    "geomMeanRatio": 1.822,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G3",
+    "stageLabel": "半步祭道九重",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 3.0407270400718847e+28,
+     "def": 1.03001600000448e+29,
+     "hp": 1.0400000000071682e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.2e+30
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 500
+    },
+    "avgPct": 166.6667,
+    "geomMeanRatio": 1.8171,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G3",
+    "stageLabel": "半步祭道九重",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 3.0407270400718847e+28,
+     "def": 1.03001600000448e+29,
+     "hp": 1.0400000000071682e+30
+    },
+    "added": {
+     "atk": 5.333333333333332e+28,
+     "def": 1.733333333333333e+29,
+     "hp": 1.733333333333333e+30
+    },
+    "pct": {
+     "atk": 175.3966,
+     "def": 168.2822,
+     "hp": 166.6667
+    },
+    "avgPct": 170.1152,
+    "geomMeanRatio": 2.7009,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G4",
+    "stageLabel": "祭道初成",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 4.717592979947239e+28,
+     "def": 1.5980376360066834e+29,
+     "hp": 1.6135275000106934e+30
+    },
+    "added": {
+     "atk": 6.399999999999999e+28,
+     "def": 1.56e+29,
+     "hp": 1.56e+30
+    },
+    "pct": {
+     "atk": 135.6624,
+     "def": 97.6197,
+     "hp": 96.6826
+    },
+    "avgPct": 109.9882,
+    "geomMeanRatio": 2.0923,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G4",
+    "stageLabel": "祭道初成",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 4.717592979947239e+28,
+     "def": 1.5980376360066834e+29,
+     "hp": 1.6135275000106934e+30
+    },
+    "added": {
+     "atk": 1.6e+29,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 339.156,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 113.052,
+    "geomMeanRatio": 1.6376,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G4",
+    "stageLabel": "祭道初成",
+    "scheme": "all_def",
+    "base": {
+     "atk": 4.717592979947239e+28,
+     "def": 1.5980376360066834e+29,
+     "hp": 1.6135275000106934e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.2e+29,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 325.3991,
+     "hp": 0
+    },
+    "avgPct": 108.4664,
+    "geomMeanRatio": 1.6203,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G4",
+    "stageLabel": "祭道初成",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 4.717592979947239e+28,
+     "def": 1.5980376360066834e+29,
+     "hp": 1.6135275000106934e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.2e+30
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 322.2753
+    },
+    "avgPct": 107.4251,
+    "geomMeanRatio": 1.6163,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G4",
+    "stageLabel": "祭道初成",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 4.717592979947239e+28,
+     "def": 1.5980376360066834e+29,
+     "hp": 1.6135275000106934e+30
+    },
+    "added": {
+     "atk": 5.333333333333332e+28,
+     "def": 1.733333333333333e+29,
+     "hp": 1.733333333333333e+30
+    },
+    "pct": {
+     "atk": 113.052,
+     "def": 108.4664,
+     "hp": 107.4251
+    },
+    "avgPct": 109.6478,
+    "geomMeanRatio": 2.0963,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G5",
+    "stageLabel": "祭道稳固",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 7.071472044139314e+28,
+     "def": 2.3953907250086824e+29,
+     "hp": 2.4186093750138915e+30
+    },
+    "added": {
+     "atk": 6.399999999999999e+28,
+     "def": 1.56e+29,
+     "hp": 1.56e+30
+    },
+    "pct": {
+     "atk": 90.5045,
+     "def": 65.1251,
+     "hp": 64.4999
+    },
+    "avgPct": 73.3765,
+    "geomMeanRatio": 1.7297,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G5",
+    "stageLabel": "祭道稳固",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 7.071472044139314e+28,
+     "def": 2.3953907250086824e+29,
+     "hp": 2.4186093750138915e+30
+    },
+    "added": {
+     "atk": 1.6e+29,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 226.2612,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 75.4204,
+    "geomMeanRatio": 1.4832,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G5",
+    "stageLabel": "祭道稳固",
+    "scheme": "all_def",
+    "base": {
+     "atk": 7.071472044139314e+28,
+     "def": 2.3953907250086824e+29,
+     "hp": 2.4186093750138915e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.2e+29,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 217.0836,
+     "hp": 0
+    },
+    "avgPct": 72.3612,
+    "geomMeanRatio": 1.4691,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G5",
+    "stageLabel": "祭道稳固",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 7.071472044139314e+28,
+     "def": 2.3953907250086824e+29,
+     "hp": 2.4186093750138915e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.2e+30
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 214.9996
+    },
+    "avgPct": 71.6665,
+    "geomMeanRatio": 1.4659,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G5",
+    "stageLabel": "祭道稳固",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 7.071472044139314e+28,
+     "def": 2.3953907250086824e+29,
+     "hp": 2.4186093750138915e+30
+    },
+    "added": {
+     "atk": 5.333333333333332e+28,
+     "def": 1.733333333333333e+29,
+     "hp": 1.733333333333333e+30
+    },
+    "pct": {
+     "atk": 75.4204,
+     "def": 72.3612,
+     "hp": 71.6665
+    },
+    "avgPct": 73.1494,
+    "geomMeanRatio": 1.7314,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G6",
+    "stageLabel": "祭道深耕",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 8.658945360170589e+28,
+     "def": 2.9331315000106316e+29,
+     "hp": 2.96156250001701e+30
+    },
+    "added": {
+     "atk": 6.399999999999999e+28,
+     "def": 1.56e+29,
+     "hp": 1.56e+30
+    },
+    "pct": {
+     "atk": 73.912,
+     "def": 53.1855,
+     "hp": 52.6749
+    },
+    "avgPct": 59.9241,
+    "geomMeanRatio": 1.5963,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G6",
+    "stageLabel": "祭道深耕",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 8.658945360170589e+28,
+     "def": 2.9331315000106316e+29,
+     "hp": 2.96156250001701e+30
+    },
+    "added": {
+     "atk": 1.6e+29,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 184.78,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 61.5933,
+    "geomMeanRatio": 1.4174,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G6",
+    "stageLabel": "祭道深耕",
+    "scheme": "all_def",
+    "base": {
+     "atk": 8.658945360170589e+28,
+     "def": 2.9331315000106316e+29,
+     "hp": 2.96156250001701e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.2e+29,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 177.2849,
+     "hp": 0
+    },
+    "avgPct": 59.095,
+    "geomMeanRatio": 1.4049,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G6",
+    "stageLabel": "祭道深耕",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 8.658945360170589e+28,
+     "def": 2.9331315000106316e+29,
+     "hp": 2.96156250001701e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.2e+30
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 175.583
+    },
+    "avgPct": 58.5277,
+    "geomMeanRatio": 1.402,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 100000,
+    "tierId": "G6",
+    "stageLabel": "祭道深耕",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 8.658945360170589e+28,
+     "def": 2.9331315000106316e+29,
+     "hp": 2.96156250001701e+30
+    },
+    "added": {
+     "atk": 5.333333333333332e+28,
+     "def": 1.733333333333333e+29,
+     "hp": 1.733333333333333e+30
+    },
+    "pct": {
+     "atk": 61.5933,
+     "def": 59.095,
+     "hp": 58.5277
+    },
+    "avgPct": 59.7387,
+    "geomMeanRatio": 1.5973,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G1",
+    "stageLabel": "半步祭道五重",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 3.53106327983886e+27,
+     "def": 1.1961125176059119e+28,
+     "hp": 1.2077065000094589e+29
+    },
+    "added": {
+     "atk": 6.4e+29,
+     "def": 1.56e+30,
+     "hp": 1.5599999999999998e+31
+    },
+    "pct": {
+     "atk": 18124.8522,
+     "def": 13042.2513,
+     "hp": 12917.0457
+    },
+    "avgPct": 14694.7164,
+    "geomMeanRatio": 146.0883,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G1",
+    "stageLabel": "半步祭道五重",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 3.53106327983886e+27,
+     "def": 1.1961125176059119e+28,
+     "hp": 1.2077065000094589e+29
+    },
+    "added": {
+     "atk": 1.6e+30,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 45312.1305,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 15104.0435,
+    "geomMeanRatio": 7.6864,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G1",
+    "stageLabel": "半步祭道五重",
+    "scheme": "all_def",
+    "base": {
+     "atk": 3.53106327983886e+27,
+     "def": 1.1961125176059119e+28,
+     "hp": 1.2077065000094589e+29
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.2e+30,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 43474.1709,
+     "hp": 0
+    },
+    "avgPct": 14491.3903,
+    "geomMeanRatio": 7.5813,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G1",
+    "stageLabel": "半步祭道五重",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 3.53106327983886e+27,
+     "def": 1.1961125176059119e+28,
+     "hp": 1.2077065000094589e+29
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.2e+31
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 43056.8189
+    },
+    "avgPct": 14352.273,
+    "geomMeanRatio": 7.557,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G1",
+    "stageLabel": "半步祭道五重",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 3.53106327983886e+27,
+     "def": 1.1961125176059119e+28,
+     "hp": 1.2077065000094589e+29
+    },
+    "added": {
+     "atk": 5.3333333333333326e+29,
+     "def": 1.7333333333333332e+30,
+     "hp": 1.733333333333333e+31
+    },
+    "pct": {
+     "atk": 15104.0435,
+     "def": 14491.3903,
+     "hp": 14352.273
+    },
+    "avgPct": 14649.2356,
+    "geomMeanRatio": 147.4565,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G2",
+    "stageLabel": "半步祭道八重",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 1.6283093299600985e+28,
+     "def": 5.515735680024991e+28,
+     "hp": 5.569200000039986e+29
+    },
+    "added": {
+     "atk": 6.4e+29,
+     "def": 1.56e+30,
+     "hp": 1.5599999999999998e+31
+    },
+    "pct": {
+     "atk": 3930.4571,
+     "def": 2828.2719,
+     "hp": 2801.1204
+    },
+    "avgPct": 3186.6165,
+    "geomMeanRatio": 32.4721,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G2",
+    "stageLabel": "半步祭道八重",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 1.6283093299600985e+28,
+     "def": 5.515735680024991e+28,
+     "hp": 5.569200000039986e+29
+    },
+    "added": {
+     "atk": 1.6e+30,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 9826.1428,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 3275.3809,
+    "geomMeanRatio": 4.6301,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G2",
+    "stageLabel": "半步祭道八重",
+    "scheme": "all_def",
+    "base": {
+     "atk": 1.6283093299600985e+28,
+     "def": 5.515735680024991e+28,
+     "hp": 5.569200000039986e+29
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.2e+30,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 9427.5729,
+     "hp": 0
+    },
+    "avgPct": 3142.5243,
+    "geomMeanRatio": 4.5673,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G2",
+    "stageLabel": "半步祭道八重",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 1.6283093299600985e+28,
+     "def": 5.515735680024991e+28,
+     "hp": 5.569200000039986e+29
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.2e+31
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 9337.0682
+    },
+    "avgPct": 3112.3561,
+    "geomMeanRatio": 4.5528,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G2",
+    "stageLabel": "半步祭道八重",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 1.6283093299600985e+28,
+     "def": 5.515735680024991e+28,
+     "hp": 5.569200000039986e+29
+    },
+    "added": {
+     "atk": 5.3333333333333326e+29,
+     "def": 1.7333333333333332e+30,
+     "hp": 1.733333333333333e+31
+    },
+    "pct": {
+     "atk": 3275.3809,
+     "def": 3142.5243,
+     "hp": 3112.3561
+    },
+    "avgPct": 3176.7538,
+    "geomMeanRatio": 32.76,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G3",
+    "stageLabel": "半步祭道九重",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 3.0407270400718847e+28,
+     "def": 1.03001600000448e+29,
+     "hp": 1.0400000000071682e+30
+    },
+    "added": {
+     "atk": 6.4e+29,
+     "def": 1.56e+30,
+     "hp": 1.5599999999999998e+31
+    },
+    "pct": {
+     "atk": 2104.7598,
+     "def": 1514.5396,
+     "hp": 1500
+    },
+    "avgPct": 1706.4331,
+    "geomMeanRatio": 17.8584,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G3",
+    "stageLabel": "半步祭道九重",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 3.0407270400718847e+28,
+     "def": 1.03001600000448e+29,
+     "hp": 1.0400000000071682e+30
+    },
+    "added": {
+     "atk": 1.6e+30,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 5261.8995,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 1753.9665,
+    "geomMeanRatio": 3.7709,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G3",
+    "stageLabel": "半步祭道九重",
+    "scheme": "all_def",
+    "base": {
+     "atk": 3.0407270400718847e+28,
+     "def": 1.03001600000448e+29,
+     "hp": 1.0400000000071682e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.2e+30,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 5048.4653,
+     "hp": 0
+    },
+    "avgPct": 1682.8218,
+    "geomMeanRatio": 3.7201,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G3",
+    "stageLabel": "半步祭道九重",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 3.0407270400718847e+28,
+     "def": 1.03001600000448e+29,
+     "hp": 1.0400000000071682e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.2e+31
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5000
+    },
+    "avgPct": 1666.6667,
+    "geomMeanRatio": 3.7084,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G3",
+    "stageLabel": "半步祭道九重",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 3.0407270400718847e+28,
+     "def": 1.03001600000448e+29,
+     "hp": 1.0400000000071682e+30
+    },
+    "added": {
+     "atk": 5.3333333333333326e+29,
+     "def": 1.7333333333333332e+30,
+     "hp": 1.733333333333333e+31
+    },
+    "pct": {
+     "atk": 1753.9665,
+     "def": 1682.8218,
+     "hp": 1666.6667
+    },
+    "avgPct": 1701.1516,
+    "geomMeanRatio": 18.0076,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G4",
+    "stageLabel": "祭道初成",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 4.717592979947239e+28,
+     "def": 1.5980376360066834e+29,
+     "hp": 1.6135275000106934e+30
+    },
+    "added": {
+     "atk": 6.4e+29,
+     "def": 1.56e+30,
+     "hp": 1.5599999999999998e+31
+    },
+    "pct": {
+     "atk": 1356.624,
+     "def": 976.1973,
+     "hp": 966.8258
+    },
+    "avgPct": 1099.8824,
+    "geomMeanRatio": 11.8698,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G4",
+    "stageLabel": "祭道初成",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 4.717592979947239e+28,
+     "def": 1.5980376360066834e+29,
+     "hp": 1.6135275000106934e+30
+    },
+    "added": {
+     "atk": 1.6e+30,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 3391.5601,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 1130.52,
+    "geomMeanRatio": 3.2684,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G4",
+    "stageLabel": "祭道初成",
+    "scheme": "all_def",
+    "base": {
+     "atk": 4.717592979947239e+28,
+     "def": 1.5980376360066834e+29,
+     "hp": 1.6135275000106934e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.2e+30,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 3253.9909,
+     "hp": 0
+    },
+    "avgPct": 1084.6636,
+    "geomMeanRatio": 3.2249,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G4",
+    "stageLabel": "祭道初成",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 4.717592979947239e+28,
+     "def": 1.5980376360066834e+29,
+     "hp": 1.6135275000106934e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.2e+31
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 3222.7526
+    },
+    "avgPct": 1074.2509,
+    "geomMeanRatio": 3.2149,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G4",
+    "stageLabel": "祭道初成",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 4.717592979947239e+28,
+     "def": 1.5980376360066834e+29,
+     "hp": 1.6135275000106934e+30
+    },
+    "added": {
+     "atk": 5.3333333333333326e+29,
+     "def": 1.7333333333333332e+30,
+     "hp": 1.733333333333333e+31
+    },
+    "pct": {
+     "atk": 1130.52,
+     "def": 1084.6636,
+     "hp": 1074.2509
+    },
+    "avgPct": 1096.4782,
+    "geomMeanRatio": 11.9623,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G5",
+    "stageLabel": "祭道稳固",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 7.071472044139314e+28,
+     "def": 2.3953907250086824e+29,
+     "hp": 2.4186093750138915e+30
+    },
+    "added": {
+     "atk": 6.4e+29,
+     "def": 1.56e+30,
+     "hp": 1.5599999999999998e+31
+    },
+    "pct": {
+     "atk": 905.0449,
+     "def": 651.2507,
+     "hp": 644.9987
+    },
+    "avgPct": 733.7648,
+    "geomMeanRatio": 8.2548,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G5",
+    "stageLabel": "祭道稳固",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 7.071472044139314e+28,
+     "def": 2.3953907250086824e+29,
+     "hp": 2.4186093750138915e+30
+    },
+    "added": {
+     "atk": 1.6e+30,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 2262.6124,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 754.2041,
+    "geomMeanRatio": 2.8694,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G5",
+    "stageLabel": "祭道稳固",
+    "scheme": "all_def",
+    "base": {
+     "atk": 7.071472044139314e+28,
+     "def": 2.3953907250086824e+29,
+     "hp": 2.4186093750138915e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.2e+30,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 2170.8358,
+     "hp": 0
+    },
+    "avgPct": 723.6119,
+    "geomMeanRatio": 2.8318,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G5",
+    "stageLabel": "祭道稳固",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 7.071472044139314e+28,
+     "def": 2.3953907250086824e+29,
+     "hp": 2.4186093750138915e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.2e+31
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 2149.9958
+    },
+    "avgPct": 716.6653,
+    "geomMeanRatio": 2.8231,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G5",
+    "stageLabel": "祭道稳固",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 7.071472044139314e+28,
+     "def": 2.3953907250086824e+29,
+     "hp": 2.4186093750138915e+30
+    },
+    "added": {
+     "atk": 5.3333333333333326e+29,
+     "def": 1.7333333333333332e+30,
+     "hp": 1.733333333333333e+31
+    },
+    "pct": {
+     "atk": 754.2041,
+     "def": 723.6119,
+     "hp": 716.6653
+    },
+    "avgPct": 731.4938,
+    "geomMeanRatio": 8.3134,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G6",
+    "stageLabel": "祭道深耕",
+    "scheme": "balanced_40_30_30",
+    "base": {
+     "atk": 8.658945360170589e+28,
+     "def": 2.9331315000106316e+29,
+     "hp": 2.96156250001701e+30
+    },
+    "added": {
+     "atk": 6.4e+29,
+     "def": 1.56e+30,
+     "hp": 1.5599999999999998e+31
+    },
+    "pct": {
+     "atk": 739.12,
+     "def": 531.8548,
+     "hp": 526.749
+    },
+    "avgPct": 599.2413,
+    "geomMeanRatio": 6.9265,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G6",
+    "stageLabel": "祭道深耕",
+    "scheme": "all_atk",
+    "base": {
+     "atk": 8.658945360170589e+28,
+     "def": 2.9331315000106316e+29,
+     "hp": 2.96156250001701e+30
+    },
+    "added": {
+     "atk": 1.6e+30,
+     "def": 0,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 1847.8001,
+     "def": 0,
+     "hp": 0
+    },
+    "avgPct": 615.9334,
+    "geomMeanRatio": 2.6906,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G6",
+    "stageLabel": "祭道深耕",
+    "scheme": "all_def",
+    "base": {
+     "atk": 8.658945360170589e+28,
+     "def": 2.9331315000106316e+29,
+     "hp": 2.96156250001701e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 5.2e+30,
+     "hp": 0
+    },
+    "pct": {
+     "atk": 0,
+     "def": 1772.8493,
+     "hp": 0
+    },
+    "avgPct": 590.9498,
+    "geomMeanRatio": 2.6556,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G6",
+    "stageLabel": "祭道深耕",
+    "scheme": "all_hp",
+    "base": {
+     "atk": 8.658945360170589e+28,
+     "def": 2.9331315000106316e+29,
+     "hp": 2.96156250001701e+30
+    },
+    "added": {
+     "atk": 0,
+     "def": 0,
+     "hp": 5.2e+31
+    },
+    "pct": {
+     "atk": 0,
+     "def": 0,
+     "hp": 1755.8299
+    },
+    "avgPct": 585.2766,
+    "geomMeanRatio": 2.6476,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   },
+   {
+    "points": 1000000,
+    "tierId": "G6",
+    "stageLabel": "祭道深耕",
+    "scheme": "equal_thirds",
+    "base": {
+     "atk": 8.658945360170589e+28,
+     "def": 2.9331315000106316e+29,
+     "hp": 2.96156250001701e+30
+    },
+    "added": {
+     "atk": 5.3333333333333326e+29,
+     "def": 1.7333333333333332e+30,
+     "hp": 1.733333333333333e+31
+    },
+    "pct": {
+     "atk": 615.9334,
+     "def": 590.9498,
+     "hp": 585.2766
+    },
+    "avgPct": 597.3866,
+    "geomMeanRatio": 6.9726,
+    "effectivePowerNote": "有效战力参考=三项增幅几何均值（非生产战斗公式）"
+   }
+  ],
+  "repeatScheduling": {
+   "preEndingOptimal": {
+    "horizonSec": 5400,
+    "ancestorActionSec": 816,
+    "ancestorPoints": 345,
+    "protectorActionSec": 30,
+    "protectorPoints": 18,
+    "explorationFillerSec": 4554,
+    "explorationFillerPoints": 135.32,
+    "totalPoints": 498.32,
+    "ratePerHour": 332.21,
+    "assumptions": [
+     "十祖按 Class B 估算 TTK 合计 795.8s + 10×2s 切换 = 816s（CANDIDATE_FORMULA_ESTIMATE）",
+     "护法每 3600s 可再战 1 次，动作 30s",
+     "剩余时间以单槽最优填充：8 节点重复探索循环（78点/2625s）",
+     "忽略死亡重试、补药、跨图移动额外耗时与人工操作延迟 → 属理论上限调度，不是实测时薪"
+    ]
+   },
+   "postEndingExistingOptimal": {
+    "horizonSec": 5400,
+    "protectorPoints": 18,
+    "explorationFillerSec": 5370,
+    "explorationFillerPoints": 159.56,
+    "totalPoints": 177.56,
+    "ratePerHour": 118.38,
+    "ancestorBlocked": true,
+    "note": "仅计入真结局后已确认可用的既有渠道（护法 + 重复探索 + 狂信诡帝（低于探索，取探索））"
+   },
+   "gapRatio": 2.81
+  },
+  "repeatYields": {
+   "mob": 86.4,
+   "protector": 18,
+   "ancestorRound": {
+    "points": 345,
+    "theoreticalPerHour": 230
+   },
+   "repeatLoop": {
+    "points": 78,
+    "cycleSec": 2625,
+    "perHour": 106.97
+   },
+   "repeatNodes": [
+    {
+     "nodeId": "node_v12_c05_m22_16",
+     "displayIndex": "22-16",
+     "points": 8,
+     "durationSec": 50,
+     "cooldownSec": 240,
+     "cycleSec": 290,
+     "theoreticalPerHour": 99.31
+    },
+    {
+     "nodeId": "node_v12_c05_m22_17",
+     "displayIndex": "22-17",
+     "points": 8,
+     "durationSec": 55,
+     "cooldownSec": 300,
+     "cycleSec": 355,
+     "theoreticalPerHour": 81.13
+    },
+    {
+     "nodeId": "node_v12_c05_m22_18",
+     "displayIndex": "22-18",
+     "points": 8,
+     "durationSec": 45,
+     "cooldownSec": 300,
+     "cycleSec": 345,
+     "theoreticalPerHour": 83.48
+    },
+    {
+     "nodeId": "node_v12_c05_m23_26",
+     "displayIndex": "23-26",
+     "points": 10,
+     "durationSec": 55,
+     "cooldownSec": 240,
+     "cycleSec": 295,
+     "theoreticalPerHour": 122.03
+    },
+    {
+     "nodeId": "node_v12_c05_m23_27",
+     "displayIndex": "23-27",
+     "points": 10,
+     "durationSec": 45,
+     "cooldownSec": 300,
+     "cycleSec": 345,
+     "theoreticalPerHour": 104.35
+    },
+    {
+     "nodeId": "node_v12_c05_m23_28",
+     "displayIndex": "23-28",
+     "points": 10,
+     "durationSec": 50,
+     "cooldownSec": 300,
+     "cycleSec": 350,
+     "theoreticalPerHour": 102.86
+    },
+    {
+     "nodeId": "node_v12_c05_m24_19",
+     "displayIndex": "24-19",
+     "points": 12,
+     "durationSec": 50,
+     "cooldownSec": 240,
+     "cycleSec": 290,
+     "theoreticalPerHour": 148.97
+    },
+    {
+     "nodeId": "node_v12_c05_m24_20",
+     "displayIndex": "24-20",
+     "points": 12,
+     "durationSec": 55,
+     "cooldownSec": 300,
+     "cycleSec": 355,
+     "theoreticalPerHour": 121.69
+    }
+   ]
+  },
+  "longTerm": {
+   "baseRate": 75,
+   "windows": [
+    1,
+    8,
+    24,
+    72,
+    168,
+    720,
+    2160,
+    4320,
+    8760
+   ],
+   "rows": [
+    {
+     "hours": 1,
+     "days": 0.04,
+     "ratePerHour": 75,
+     "totalPoints": 75,
+     "scheme": "balanced_40_30_30",
+     "added": {
+      "atk": 4.8e+25,
+      "def": 1.1699999999999999e+26,
+      "hp": 1.17e+27
+     },
+     "pct": {
+      "atk": 0.0554,
+      "def": 0.0399,
+      "hp": 0.0395
+     },
+     "avgPct": 0.0449,
+     "geomMeanRatio": 1.0004,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 1,
+     "days": 0.04,
+     "ratePerHour": 75,
+     "totalPoints": 75,
+     "scheme": "all_atk",
+     "added": {
+      "atk": 1.1999999999999999e+26,
+      "def": 0,
+      "hp": 0
+     },
+     "pct": {
+      "atk": 0.1386,
+      "def": 0,
+      "hp": 0
+     },
+     "avgPct": 0.0462,
+     "geomMeanRatio": 1.0005,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 1,
+     "days": 0.04,
+     "ratePerHour": 75,
+     "totalPoints": 75,
+     "scheme": "all_def",
+     "added": {
+      "atk": 0,
+      "def": 3.9e+26,
+      "hp": 0
+     },
+     "pct": {
+      "atk": 0,
+      "def": 0.133,
+      "hp": 0
+     },
+     "avgPct": 0.0443,
+     "geomMeanRatio": 1.0004,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 1,
+     "days": 0.04,
+     "ratePerHour": 75,
+     "totalPoints": 75,
+     "scheme": "all_hp",
+     "added": {
+      "atk": 0,
+      "def": 0,
+      "hp": 3.9e+27
+     },
+     "pct": {
+      "atk": 0,
+      "def": 0,
+      "hp": 0.1317
+     },
+     "avgPct": 0.0439,
+     "geomMeanRatio": 1.0004,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 8,
+     "days": 0.33,
+     "ratePerHour": 75,
+     "totalPoints": 600,
+     "scheme": "balanced_40_30_30",
+     "added": {
+      "atk": 3.84e+26,
+      "def": 9.359999999999999e+26,
+      "hp": 9.36e+27
+     },
+     "pct": {
+      "atk": 0.4435,
+      "def": 0.3191,
+      "hp": 0.316
+     },
+     "avgPct": 0.3595,
+     "geomMeanRatio": 1.0036,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 8,
+     "days": 0.33,
+     "ratePerHour": 75,
+     "totalPoints": 600,
+     "scheme": "all_atk",
+     "added": {
+      "atk": 9.599999999999999e+26,
+      "def": 0,
+      "hp": 0
+     },
+     "pct": {
+      "atk": 1.1087,
+      "def": 0,
+      "hp": 0
+     },
+     "avgPct": 0.3696,
+     "geomMeanRatio": 1.0037,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 8,
+     "days": 0.33,
+     "ratePerHour": 75,
+     "totalPoints": 600,
+     "scheme": "all_def",
+     "added": {
+      "atk": 0,
+      "def": 3.12e+27,
+      "hp": 0
+     },
+     "pct": {
+      "atk": 0,
+      "def": 1.0637,
+      "hp": 0
+     },
+     "avgPct": 0.3546,
+     "geomMeanRatio": 1.0035,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 8,
+     "days": 0.33,
+     "ratePerHour": 75,
+     "totalPoints": 600,
+     "scheme": "all_hp",
+     "added": {
+      "atk": 0,
+      "def": 0,
+      "hp": 3.12e+28
+     },
+     "pct": {
+      "atk": 0,
+      "def": 0,
+      "hp": 1.0535
+     },
+     "avgPct": 0.3512,
+     "geomMeanRatio": 1.0035,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 24,
+     "days": 1,
+     "ratePerHour": 75,
+     "totalPoints": 1800,
+     "scheme": "balanced_40_30_30",
+     "added": {
+      "atk": 1.1519999999999999e+27,
+      "def": 2.808e+27,
+      "hp": 2.808e+28
+     },
+     "pct": {
+      "atk": 1.3304,
+      "def": 0.9573,
+      "hp": 0.9481
+     },
+     "avgPct": 1.0786,
+     "geomMeanRatio": 1.0108,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 24,
+     "days": 1,
+     "ratePerHour": 75,
+     "totalPoints": 1800,
+     "scheme": "all_atk",
+     "added": {
+      "atk": 2.8799999999999996e+27,
+      "def": 0,
+      "hp": 0
+     },
+     "pct": {
+      "atk": 3.326,
+      "def": 0,
+      "hp": 0
+     },
+     "avgPct": 1.1087,
+     "geomMeanRatio": 1.011,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 24,
+     "days": 1,
+     "ratePerHour": 75,
+     "totalPoints": 1800,
+     "scheme": "all_def",
+     "added": {
+      "atk": 0,
+      "def": 9.36e+27,
+      "hp": 0
+     },
+     "pct": {
+      "atk": 0,
+      "def": 3.1911,
+      "hp": 0
+     },
+     "avgPct": 1.0637,
+     "geomMeanRatio": 1.0105,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 24,
+     "days": 1,
+     "ratePerHour": 75,
+     "totalPoints": 1800,
+     "scheme": "all_hp",
+     "added": {
+      "atk": 0,
+      "def": 0,
+      "hp": 9.36e+28
+     },
+     "pct": {
+      "atk": 0,
+      "def": 0,
+      "hp": 3.1605
+     },
+     "avgPct": 1.0535,
+     "geomMeanRatio": 1.0104,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 72,
+     "days": 3,
+     "ratePerHour": 75,
+     "totalPoints": 5400,
+     "scheme": "balanced_40_30_30",
+     "added": {
+      "atk": 3.4559999999999995e+27,
+      "def": 8.424e+27,
+      "hp": 8.424e+28
+     },
+     "pct": {
+      "atk": 3.9912,
+      "def": 2.872,
+      "hp": 2.8444
+     },
+     "avgPct": 3.2359,
+     "geomMeanRatio": 1.0323,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 72,
+     "days": 3,
+     "ratePerHour": 75,
+     "totalPoints": 5400,
+     "scheme": "all_atk",
+     "added": {
+      "atk": 8.639999999999999e+27,
+      "def": 0,
+      "hp": 0
+     },
+     "pct": {
+      "atk": 9.9781,
+      "def": 0,
+      "hp": 0
+     },
+     "avgPct": 3.326,
+     "geomMeanRatio": 1.0322,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 72,
+     "days": 3,
+     "ratePerHour": 75,
+     "totalPoints": 5400,
+     "scheme": "all_def",
+     "added": {
+      "atk": 0,
+      "def": 2.808e+28,
+      "hp": 0
+     },
+     "pct": {
+      "atk": 0,
+      "def": 9.5734,
+      "hp": 0
+     },
+     "avgPct": 3.1911,
+     "geomMeanRatio": 1.0309,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 72,
+     "days": 3,
+     "ratePerHour": 75,
+     "totalPoints": 5400,
+     "scheme": "all_hp",
+     "added": {
+      "atk": 0,
+      "def": 0,
+      "hp": 2.808e+29
+     },
+     "pct": {
+      "atk": 0,
+      "def": 0,
+      "hp": 9.4815
+     },
+     "avgPct": 3.1605,
+     "geomMeanRatio": 1.0307,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 168,
+     "days": 7,
+     "ratePerHour": 75,
+     "totalPoints": 12600,
+     "scheme": "balanced_40_30_30",
+     "added": {
+      "atk": 8.064e+27,
+      "def": 1.9655999999999998e+28,
+      "hp": 1.9655999999999998e+29
+     },
+     "pct": {
+      "atk": 9.3129,
+      "def": 6.7014,
+      "hp": 6.637
+     },
+     "avgPct": 7.5504,
+     "geomMeanRatio": 1.0754,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 168,
+     "days": 7,
+     "ratePerHour": 75,
+     "totalPoints": 12600,
+     "scheme": "all_atk",
+     "added": {
+      "atk": 2.016e+28,
+      "def": 0,
+      "hp": 0
+     },
+     "pct": {
+      "atk": 23.2823,
+      "def": 0,
+      "hp": 0
+     },
+     "avgPct": 7.7608,
+     "geomMeanRatio": 1.0723,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 168,
+     "days": 7,
+     "ratePerHour": 75,
+     "totalPoints": 12600,
+     "scheme": "all_def",
+     "added": {
+      "atk": 0,
+      "def": 6.552e+28,
+      "hp": 0
+     },
+     "pct": {
+      "atk": 0,
+      "def": 22.3379,
+      "hp": 0
+     },
+     "avgPct": 7.446,
+     "geomMeanRatio": 1.0695,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 168,
+     "days": 7,
+     "ratePerHour": 75,
+     "totalPoints": 12600,
+     "scheme": "all_hp",
+     "added": {
+      "atk": 0,
+      "def": 0,
+      "hp": 6.552e+29
+     },
+     "pct": {
+      "atk": 0,
+      "def": 0,
+      "hp": 22.1235
+     },
+     "avgPct": 7.3745,
+     "geomMeanRatio": 1.0689,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 720,
+     "days": 30,
+     "ratePerHour": 75,
+     "totalPoints": 54000,
+     "scheme": "balanced_40_30_30",
+     "added": {
+      "atk": 3.4559999999999996e+28,
+      "def": 8.424e+28,
+      "hp": 8.424e+29
+     },
+     "pct": {
+      "atk": 39.9125,
+      "def": 28.7202,
+      "hp": 28.4444
+     },
+     "avgPct": 32.359,
+     "geomMeanRatio": 1.3225,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 720,
+     "days": 30,
+     "ratePerHour": 75,
+     "totalPoints": 54000,
+     "scheme": "all_atk",
+     "added": {
+      "atk": 8.64e+28,
+      "def": 0,
+      "hp": 0
+     },
+     "pct": {
+      "atk": 99.7812,
+      "def": 0,
+      "hp": 0
+     },
+     "avgPct": 33.2604,
+     "geomMeanRatio": 1.2595,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 720,
+     "days": 30,
+     "ratePerHour": 75,
+     "totalPoints": 54000,
+     "scheme": "all_def",
+     "added": {
+      "atk": 0,
+      "def": 2.808e+29,
+      "hp": 0
+     },
+     "pct": {
+      "atk": 0,
+      "def": 95.7339,
+      "hp": 0
+     },
+     "avgPct": 31.9113,
+     "geomMeanRatio": 1.2509,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 720,
+     "days": 30,
+     "ratePerHour": 75,
+     "totalPoints": 54000,
+     "scheme": "all_hp",
+     "added": {
+      "atk": 0,
+      "def": 0,
+      "hp": 2.808e+30
+     },
+     "pct": {
+      "atk": 0,
+      "def": 0,
+      "hp": 94.8148
+     },
+     "avgPct": 31.6049,
+     "geomMeanRatio": 1.2489,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 2160,
+     "days": 90,
+     "ratePerHour": 75,
+     "totalPoints": 162000,
+     "scheme": "balanced_40_30_30",
+     "added": {
+      "atk": 1.0367999999999998e+29,
+      "def": 2.5271999999999997e+29,
+      "hp": 2.5271999999999997e+30
+     },
+     "pct": {
+      "atk": 119.7374,
+      "def": 86.1605,
+      "hp": 85.3333
+     },
+     "avgPct": 97.0771,
+     "geomMeanRatio": 1.9645,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 2160,
+     "days": 90,
+     "ratePerHour": 75,
+     "totalPoints": 162000,
+     "scheme": "all_atk",
+     "added": {
+      "atk": 2.5919999999999997e+29,
+      "def": 0,
+      "hp": 0
+     },
+     "pct": {
+      "atk": 299.3436,
+      "def": 0,
+      "hp": 0
+     },
+     "avgPct": 99.7812,
+     "geomMeanRatio": 1.5865,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 2160,
+     "days": 90,
+     "ratePerHour": 75,
+     "totalPoints": 162000,
+     "scheme": "all_def",
+     "added": {
+      "atk": 0,
+      "def": 8.424e+29,
+      "hp": 0
+     },
+     "pct": {
+      "atk": 0,
+      "def": 287.2016,
+      "hp": 0
+     },
+     "avgPct": 95.7339,
+     "geomMeanRatio": 1.5703,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 2160,
+     "days": 90,
+     "ratePerHour": 75,
+     "totalPoints": 162000,
+     "scheme": "all_hp",
+     "added": {
+      "atk": 0,
+      "def": 0,
+      "hp": 8.424e+30
+     },
+     "pct": {
+      "atk": 0,
+      "def": 0,
+      "hp": 284.4444
+     },
+     "avgPct": 94.8148,
+     "geomMeanRatio": 1.5666,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 4320,
+     "days": 180,
+     "ratePerHour": 75,
+     "totalPoints": 324000,
+     "scheme": "balanced_40_30_30",
+     "added": {
+      "atk": 2.0735999999999997e+29,
+      "def": 5.0543999999999995e+29,
+      "hp": 5.0543999999999995e+30
+     },
+     "pct": {
+      "atk": 239.4749,
+      "def": 172.3209,
+      "hp": 170.6667
+     },
+     "avgPct": 194.1542,
+     "geomMeanRatio": 2.9249,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 4320,
+     "days": 180,
+     "ratePerHour": 75,
+     "totalPoints": 324000,
+     "scheme": "all_atk",
+     "added": {
+      "atk": 5.1839999999999995e+29,
+      "def": 0,
+      "hp": 0
+     },
+     "pct": {
+      "atk": 598.6872,
+      "def": 0,
+      "hp": 0
+     },
+     "avgPct": 199.5624,
+     "geomMeanRatio": 1.9117,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 4320,
+     "days": 180,
+     "ratePerHour": 75,
+     "totalPoints": 324000,
+     "scheme": "all_def",
+     "added": {
+      "atk": 0,
+      "def": 1.6848e+30,
+      "hp": 0
+     },
+     "pct": {
+      "atk": 0,
+      "def": 574.4032,
+      "hp": 0
+     },
+     "avgPct": 191.4677,
+     "geomMeanRatio": 1.8893,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 4320,
+     "days": 180,
+     "ratePerHour": 75,
+     "totalPoints": 324000,
+     "scheme": "all_hp",
+     "added": {
+      "atk": 0,
+      "def": 0,
+      "hp": 1.6848e+31
+     },
+     "pct": {
+      "atk": 0,
+      "def": 0,
+      "hp": 568.8889
+     },
+     "avgPct": 189.6296,
+     "geomMeanRatio": 1.8842,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 8760,
+     "days": 365,
+     "ratePerHour": 75,
+     "totalPoints": 657000,
+     "scheme": "balanced_40_30_30",
+     "added": {
+      "atk": 4.2047999999999996e+29,
+      "def": 1.0249199999999999e+30,
+      "hp": 1.02492e+31
+     },
+     "pct": {
+      "atk": 485.6019,
+      "def": 349.4286,
+      "hp": 346.0741
+     },
+     "avgPct": 393.7015,
+     "geomMeanRatio": 4.8965,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 8760,
+     "days": 365,
+     "ratePerHour": 75,
+     "totalPoints": 657000,
+     "scheme": "all_atk",
+     "added": {
+      "atk": 1.0512e+30,
+      "def": 0,
+      "hp": 0
+     },
+     "pct": {
+      "atk": 1214.0047,
+      "def": 0,
+      "hp": 0
+     },
+     "avgPct": 404.6682,
+     "geomMeanRatio": 2.3597,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 8760,
+     "days": 365,
+     "ratePerHour": 75,
+     "totalPoints": 657000,
+     "scheme": "all_def",
+     "added": {
+      "atk": 0,
+      "def": 3.4163999999999996e+30,
+      "hp": 0
+     },
+     "pct": {
+      "atk": 0,
+      "def": 1164.762,
+      "hp": 0
+     },
+     "avgPct": 388.254,
+     "geomMeanRatio": 2.3299,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    },
+    {
+     "hours": 8760,
+     "days": 365,
+     "ratePerHour": 75,
+     "totalPoints": 657000,
+     "scheme": "all_hp",
+     "added": {
+      "atk": 0,
+      "def": 0,
+      "hp": 3.4163999999999997e+31
+     },
+     "pct": {
+      "atk": 0,
+      "def": 0,
+      "hp": 1153.5802
+     },
+     "avgPct": 384.5267,
+     "geomMeanRatio": 2.323,
+     "safeIntegerCheck": {
+      "pointsSafe": true,
+      "unitsSafe": true,
+      "allFinite": true
+     }
+    }
+   ],
+   "summaryAt90d": {
+    "hours": 2160,
+    "days": 90,
+    "ratePerHour": 75,
+    "totalPoints": 162000,
+    "scheme": "balanced_40_30_30",
+    "added": {
+     "atk": 1.0367999999999998e+29,
+     "def": 2.5271999999999997e+29,
+     "hp": 2.5271999999999997e+30
+    },
+    "pct": {
+     "atk": 119.7374,
+     "def": 86.1605,
+     "hp": 85.3333
+    },
+    "avgPct": 97.0771,
+    "geomMeanRatio": 1.9645,
+    "safeIntegerCheck": {
+     "pointsSafe": true,
+     "unitsSafe": true,
+     "allFinite": true
+    }
+   }
+  },
+  "bossCandidateSummary": {
+   "source": "Gemini boss-balance-candidate (GPT 批准为校准起点)",
+   "twelveBosses": 12,
+   "note": "数值冻结；机制与装备强化尚未在生产实现，战斗时长/胜率为 CANDIDATE_FORMULA_ESTIMATE，待 IMPL-B/D 实测"
+  },
+  "legalPanelCaveats": [
+   "候选 A/B/C 面板的装备强化等级 +10~+20 当前无生产升级入口；正式配置标记强化可达性 DEFERRED_TO_IMPL",
+   "A 类使用非始祖冠甲，首次挑战不以 ch7_02/夔荒掉落为前提",
+   "本源属性点挑战前必须来自此前合法来源；永久寂灭 13,000 点不可用于首次高原意识挑战",
+   "D 类长期面板使用 G6 基线 + 75 点/h 保守假设（非实测时薪）"
+  ]
+ }
+}

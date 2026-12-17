@@ -1,0 +1,218 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-FROZEN-CONFIG-01",
+ "status": "FORMAL_FROZEN_CONFIG",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "auditBaselineCommit": "1682a568270eabd68918074196b265d4ddc2528a",
+ "generatedAt": "2026-12-18T01:30:00+08:00",
+ "verificationMethod": "CONFIG_FROZEN_FROM_AUDIT_AND_CANDIDATE; runtime effects of unimplemented systems are DEFERRED_TO_IMPL",
+ "records": {
+  "daoTrace": {
+   "totalCap": 150,
+   "c01c04Total": 116,
+   "c05Total": 34,
+   "breakdown": {
+    "legacyNodes": 11,
+    "mainQuests": 7,
+    "protectorFirst": 6,
+    "ancestorsFirst": 10,
+    "newNodes": 0,
+    "puzzles": 0,
+    "sideQuests": 0,
+    "hiddenEvents": 0,
+    "altarNodes": 0,
+    "plateau": 0,
+    "repeatSources": 0
+   },
+   "c05NodeLegacy": {
+    "node_v12_m22_sage_assembly_altar": 4,
+    "node_v12_m23_revival_trace_verify": 5,
+    "node_v12_m24_coffin_ash_probe": 2
+   },
+   "newNodesZero": 63,
+   "newPuzzleZero": true,
+   "newSideZero": true,
+   "newHiddenZero": true,
+   "candidateKept": 34
+  },
+  "l2": {
+   "totalDemand": 199,
+   "breakthrough": 177,
+   "activeResearch": 22,
+   "oneTimeExisting": {
+    "c03": 16,
+    "c04": 12,
+    "subtotal": 28
+   },
+   "oneTimeNewC05": 3,
+   "oneTimeNewSources": [
+    {
+     "nodeId": "node_v12_c05_m22_13",
+     "displayIndex": "22-13",
+     "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+     "l2": 1
+    },
+    {
+     "nodeId": "node_v12_c05_m23_21",
+     "displayIndex": "23-21",
+     "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+     "l2": 1
+    },
+    {
+     "nodeId": "node_v12_c05_m24_15",
+     "displayIndex": "24-15",
+     "mapId": "xii_m24_primordial_ultimate_altar",
+     "l2": 1
+    }
+   ],
+   "oneTimeTotal": 31,
+   "staticRemainingGap": 168,
+   "continuousStationsKept": 3,
+   "newHighEfficiencyStationAdded": false,
+   "legalBeforePlateau": "不得将高原意识掉落（5–8）计入首次挑战高原意识前供给；护法 3–5/3600s（P7+）与狂信诡帝 0.4/击杀（期望）为合法可重复来源",
+   "routes": [
+    "minimum_mainline",
+    "normal_exploration",
+    "idle_growth",
+    "high_growth",
+    "pre_plateau_all_closed"
+   ]
+  },
+  "copperPolicy": {
+   "c05CopperReplacedByAttr": true,
+   "legacyCopperKept": true,
+   "noConversion": true
+  },
+  "repeatYield": {
+   "mob": {
+    "perKill": 0.6,
+    "units": 6,
+    "assumedKillSec": 25,
+    "perHour": 86.4,
+    "l2PerKill": 0.4,
+    "l2PerHourAt25s": 57.6
+   },
+   "protector": {
+    "perKill": 18,
+    "effectiveRespawnSec": 3600,
+    "perHour": 18,
+    "l2PerKill": "3-5"
+   },
+   "ancestorRound": {
+    "points": 345,
+    "effectiveRespawnSec": 5400,
+    "theoreticalPerHour": 230
+   },
+   "repeatNodes": [
+    {
+     "nodeId": "node_v12_c05_m22_16",
+     "displayIndex": "22-16",
+     "points": 8,
+     "durationSec": 50,
+     "cooldownSec": 240,
+     "cycleSec": 290,
+     "theoreticalPerHour": 99.31
+    },
+    {
+     "nodeId": "node_v12_c05_m22_17",
+     "displayIndex": "22-17",
+     "points": 8,
+     "durationSec": 55,
+     "cooldownSec": 300,
+     "cycleSec": 355,
+     "theoreticalPerHour": 81.13
+    },
+    {
+     "nodeId": "node_v12_c05_m22_18",
+     "displayIndex": "22-18",
+     "points": 8,
+     "durationSec": 45,
+     "cooldownSec": 300,
+     "cycleSec": 345,
+     "theoreticalPerHour": 83.48
+    },
+    {
+     "nodeId": "node_v12_c05_m23_26",
+     "displayIndex": "23-26",
+     "points": 10,
+     "durationSec": 55,
+     "cooldownSec": 240,
+     "cycleSec": 295,
+     "theoreticalPerHour": 122.03
+    },
+    {
+     "nodeId": "node_v12_c05_m23_27",
+     "displayIndex": "23-27",
+     "points": 10,
+     "durationSec": 45,
+     "cooldownSec": 300,
+     "cycleSec": 345,
+     "theoreticalPerHour": 104.35
+    },
+    {
+     "nodeId": "node_v12_c05_m23_28",
+     "displayIndex": "23-28",
+     "points": 10,
+     "durationSec": 50,
+     "cooldownSec": 300,
+     "cycleSec": 350,
+     "theoreticalPerHour": 102.86
+    },
+    {
+     "nodeId": "node_v12_c05_m24_19",
+     "displayIndex": "24-19",
+     "points": 12,
+     "durationSec": 50,
+     "cooldownSec": 240,
+     "cycleSec": 290,
+     "theoreticalPerHour": 148.97
+    },
+    {
+     "nodeId": "node_v12_c05_m24_20",
+     "displayIndex": "24-20",
+     "points": 12,
+     "durationSec": 55,
+     "cooldownSec": 300,
+     "cycleSec": 355,
+     "theoreticalPerHour": 121.69
+    }
+   ],
+   "repeatLoop": {
+    "points": 78,
+    "cycleSec": 2625,
+    "perHour": 106.97
+   },
+   "schedule": {
+    "preEndingOptimal": {
+     "horizonSec": 5400,
+     "ancestorActionSec": 816,
+     "ancestorPoints": 345,
+     "protectorActionSec": 30,
+     "protectorPoints": 18,
+     "explorationFillerSec": 4554,
+     "explorationFillerPoints": 135.32,
+     "totalPoints": 498.32,
+     "ratePerHour": 332.21,
+     "assumptions": [
+      "十祖按 Class B 估算 TTK 合计 795.8s + 10×2s 切换 = 816s（CANDIDATE_FORMULA_ESTIMATE）",
+      "护法每 3600s 可再战 1 次，动作 30s",
+      "剩余时间以单槽最优填充：8 节点重复探索循环（78点/2625s）",
+      "忽略死亡重试、补药、跨图移动额外耗时与人工操作延迟 → 属理论上限调度，不是实测时薪"
+     ]
+    },
+    "postEndingExistingOptimal": {
+     "horizonSec": 5400,
+     "protectorPoints": 18,
+     "explorationFillerSec": 5370,
+     "explorationFillerPoints": 159.56,
+     "totalPoints": 177.56,
+     "ratePerHour": 118.38,
+     "ancestorBlocked": true,
+     "note": "仅计入真结局后已确认可用的既有渠道（护法 + 重复探索 + 狂信诡帝（低于探索，取探索））"
+    },
+    "gapRatio": 2.81
+   }
+  },
+  "l2Note": "L2 199 需求守恒；新增一次性 3 来自隐藏节点（合法无循环）；静态缺口 168 由 C03 三站 + 护法 + 狂信诡帝承接；高原意识掉落不计入首战前。"
+ }
+}

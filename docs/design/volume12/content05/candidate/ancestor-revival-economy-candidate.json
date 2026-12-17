@@ -1,0 +1,136 @@
+{
+  "stage": "Stage XII-CONTENT-05-DESIGN-02-BALANCE",
+  "status": "CANDIDATE_NOT_FROZEN",
+  "productionBaseCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+  "auditBranchCommit": "1682a568",
+  "localSourceFormulaRefCommit": "09018224fbd7d4f066199d219cfc94a52f22ab71",
+  "verificationMethod": "FORMULA_ESTIMATE",
+  "dataAvailabilityNote": "Sandbox lacks audit/xii-content-05-baseline-01 (15 baseline JSONs); exact G1-G6 panels, Boss baselines, altar constants, and audit findings come verbatim from attached Stage-XII-CONTENT-05-AUDIT-01.md; statsSystem.ts / v12ScalingMath.ts / volume12WorldData.ts formulas read from local audit/xii-content-04-baseline-01 (09018224).",
+  "states5": [
+    "存世",
+    "已压制",
+    "复生中",
+    "已重聚",
+    "永久寂灭"
+  ],
+  "effectiveRespawnSec": 5400,
+  "singleTimerRule": "严格复用通用 bossRespawns + ancestorsTracker，禁止新增第二套独立复生计时器",
+  "noWaitingForMainline": true,
+  "firstSuppressTotalAttrPoints": 690,
+  "fullTenRotationRepeatAttrPoints": 345,
+  "fullTenRotationAttrPtsPerHourTheoretical": 230.0,
+  "postTerminationPolicy": "真结局 shatter_origin 后 permanentlyTerminated===true，严禁再次挑战或刷取十祖本体；由 XII-22 祭坛残余清理/狂信诡帝/重复探索承接",
+  "onlineOfflineParity": "完全基于墙钟 timestamp 与 bossRespawns，退出战斗/撤回/存档导入均不提前刷新",
+  "ancestors": [
+    {
+      "bossId": "v12_boss_ancestor_01_gaoyang",
+      "name": "诡异始祖·高阳",
+      "effectiveRespawnSec": 5400,
+      "firstSuppressDaoTraceKept": 1,
+      "firstSuppressAttrPoints": 56,
+      "repeatSuppressAttrPoints": 28,
+      "singleCycleAttrPtsPerHour": 18.67,
+      "singleCycleXp": null,
+      "note": "仅基于既有 bossRespawns[id]=now+5400s 单一权威计时；首压证据与道痕永久保留不重复发放"
+    },
+    {
+      "bossId": "v12_boss_ancestor_02_cangyuan",
+      "name": "诡异始祖·沧渊",
+      "effectiveRespawnSec": 5400,
+      "firstSuppressDaoTraceKept": 1,
+      "firstSuppressAttrPoints": 58,
+      "repeatSuppressAttrPoints": 29,
+      "singleCycleAttrPtsPerHour": 19.33,
+      "singleCycleXp": null,
+      "note": "仅基于既有 bossRespawns[id]=now+5400s 单一权威计时；首压证据与道痕永久保留不重复发放"
+    },
+    {
+      "bossId": "v12_boss_ancestor_03_moshu",
+      "name": "诡异始祖·墨殊",
+      "effectiveRespawnSec": 5400,
+      "firstSuppressDaoTraceKept": 1,
+      "firstSuppressAttrPoints": 60,
+      "repeatSuppressAttrPoints": 30,
+      "singleCycleAttrPtsPerHour": 20.0,
+      "singleCycleXp": null,
+      "note": "仅基于既有 bossRespawns[id]=now+5400s 单一权威计时；首压证据与道痕永久保留不重复发放"
+    },
+    {
+      "bossId": "v12_boss_ancestor_04_qijin",
+      "name": "诡异始祖·祁烬",
+      "effectiveRespawnSec": 5400,
+      "firstSuppressDaoTraceKept": 1,
+      "firstSuppressAttrPoints": 64,
+      "repeatSuppressAttrPoints": 32,
+      "singleCycleAttrPtsPerHour": 21.33,
+      "singleCycleXp": null,
+      "note": "仅基于既有 bossRespawns[id]=now+5400s 单一权威计时；首压证据与道痕永久保留不重复发放"
+    },
+    {
+      "bossId": "v12_boss_ancestor_05_huanyou",
+      "name": "诡异始祖·桓幽",
+      "effectiveRespawnSec": 5400,
+      "firstSuppressDaoTraceKept": 1,
+      "firstSuppressAttrPoints": 66,
+      "repeatSuppressAttrPoints": 33,
+      "singleCycleAttrPtsPerHour": 22.0,
+      "singleCycleXp": null,
+      "note": "仅基于既有 bossRespawns[id]=now+5400s 单一权威计时；首压证据与道痕永久保留不重复发放"
+    },
+    {
+      "bossId": "v12_boss_ancestor_06_loushang",
+      "name": "诡异始祖·娄殇",
+      "effectiveRespawnSec": 5400,
+      "firstSuppressDaoTraceKept": 1,
+      "firstSuppressAttrPoints": 68,
+      "repeatSuppressAttrPoints": 34,
+      "singleCycleAttrPtsPerHour": 22.67,
+      "singleCycleXp": null,
+      "note": "仅基于既有 bossRespawns[id]=now+5400s 单一权威计时；首压证据与道痕永久保留不重复发放"
+    },
+    {
+      "bossId": "v12_boss_ancestor_07_mingyan",
+      "name": "诡异始祖·冥衍",
+      "effectiveRespawnSec": 5400,
+      "firstSuppressDaoTraceKept": 1,
+      "firstSuppressAttrPoints": 72,
+      "repeatSuppressAttrPoints": 36,
+      "singleCycleAttrPtsPerHour": 24.0,
+      "singleCycleXp": null,
+      "note": "仅基于既有 bossRespawns[id]=now+5400s 单一权威计时；首压证据与道痕永久保留不重复发放"
+    },
+    {
+      "bossId": "v12_boss_ancestor_08_xue",
+      "name": "诡异始祖·胥厄",
+      "effectiveRespawnSec": 5400,
+      "firstSuppressDaoTraceKept": 1,
+      "firstSuppressAttrPoints": 76,
+      "repeatSuppressAttrPoints": 38,
+      "singleCycleAttrPtsPerHour": 25.33,
+      "singleCycleXp": null,
+      "note": "仅基于既有 bossRespawns[id]=now+5400s 单一权威计时；首压证据与道痕永久保留不重复发放"
+    },
+    {
+      "bossId": "v12_boss_ancestor_09_chaoji",
+      "name": "诡异始祖·晁寂",
+      "effectiveRespawnSec": 5400,
+      "firstSuppressDaoTraceKept": 1,
+      "firstSuppressAttrPoints": 80,
+      "repeatSuppressAttrPoints": 40,
+      "singleCycleAttrPtsPerHour": 26.67,
+      "singleCycleXp": null,
+      "note": "仅基于既有 bossRespawns[id]=now+5400s 单一权威计时；首压证据与道痕永久保留不重复发放"
+    },
+    {
+      "bossId": "v12_boss_ancestor_10_kuihuang",
+      "name": "诡异始祖·夔荒",
+      "effectiveRespawnSec": 5400,
+      "firstSuppressDaoTraceKept": 1,
+      "firstSuppressAttrPoints": 90,
+      "repeatSuppressAttrPoints": 45,
+      "singleCycleAttrPtsPerHour": 30.0,
+      "singleCycleXp": null,
+      "note": "仅基于既有 bossRespawns[id]=now+5400s 单一权威计时；首压证据与道痕永久保留不重复发放"
+    }
+  ]
+}

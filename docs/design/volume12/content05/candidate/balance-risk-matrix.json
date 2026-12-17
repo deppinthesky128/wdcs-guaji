@@ -1,0 +1,60 @@
+{
+  "stage": "Stage XII-CONTENT-05-DESIGN-02-BALANCE",
+  "status": "CANDIDATE_NOT_FROZEN",
+  "productionBaseCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+  "auditBranchCommit": "1682a568",
+  "localSourceFormulaRefCommit": "09018224fbd7d4f066199d219cfc94a52f22ab71",
+  "verificationMethod": "FORMULA_ESTIMATE",
+  "dataAvailabilityNote": "Sandbox lacks audit/xii-content-05-baseline-01 (15 baseline JSONs); exact G1-G6 panels, Boss baselines, altar constants, and audit findings come verbatim from attached Stage-XII-CONTENT-05-AUDIT-01.md; statsSystem.ts / v12ScalingMath.ts / volume12WorldData.ts formulas read from local audit/xii-content-04-baseline-01 (09018224).",
+  "risks": [
+    {
+      "id": "RISK-01",
+      "severity": "P0",
+      "title": "暂封黑暗无前置直接结算漏洞（GAP-P0-01）",
+      "status": "OPEN_DESIGN_CONSTRAINT",
+      "mitigation": "须在 CONTENT-05 实施前强制加入「六先贤·诸世镇封」合法操作（P9 + 护法 + 十祖全压 + 六先贤印记），后端 Fail-Closed"
+    },
+    {
+      "id": "RISK-02",
+      "severity": "P1",
+      "title": "传统 baseAttributes 属性点在 R29 被 IEEE-754 吞没",
+      "status": "MITIGATED_IN_DESIGN",
+      "mitigation": "采用 Option A：复用 v12ExploreStatBonuses (post-M_panel) 配合玩家自由分配池 c05AttrPoints"
+    },
+    {
+      "id": "RISK-03",
+      "severity": "P1",
+      "title": "高原意识 C02 祭道深耕门槛与 P10 可达性冲突（GAP-P2-05）",
+      "status": "FLAGGED_FOR_GPT",
+      "mitigation": "维持 C02 不动，UI 明确区分「P10 地图/资格」与「C02 祭道深耕挑战条件」"
+    },
+    {
+      "id": "RISK-04",
+      "severity": "P1",
+      "title": "真结局后十祖永久寂灭导致长期成长断流",
+      "status": "MITIGATED_IN_DESIGN",
+      "mitigation": "保留狂信诡帝、8 处重复探索与护法安澜（~75 pts/h）；额外黑暗残余回收留待 CONTENT-06"
+    },
+    {
+      "id": "RISK-05",
+      "severity": "P2",
+      "title": "破源窗口手动点击节奏偏紧",
+      "status": "FLAGGED_FOR_GPT",
+      "mitigation": "保留冻结窗口常量不变，建议 UI 标注「自动连击或使用 1 次先贤重开」"
+    },
+    {
+      "id": "RISK-06",
+      "severity": "P2",
+      "title": "真结局成就 200M/300 点漏发与铜棺之主战力鸿沟",
+      "status": "DEFERRED_TO_CONTENT_06",
+      "mitigation": "本阶段严禁提前设计铜棺之主或重复发放永久寂灭奖励"
+    },
+    {
+      "id": "RISK-07",
+      "severity": "P2",
+      "title": "本地缺 audit/xii-content-05-baseline-01 完整 15 份 JSON",
+      "status": "DISCLOSED",
+      "mitigation": "已明确标记数据来源与限制，后续交由 DeepSeek V4 在生产引擎上做 RUNTIME_VERIFIED"
+    }
+  ]
+}

@@ -1,0 +1,1141 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-FROZEN-CONFIG-01",
+ "status": "FORMAL_FROZEN_CONFIG",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "auditBaselineCommit": "1682a568270eabd68918074196b265d4ddc2528a",
+ "generatedAt": "2026-12-18T01:30:00+08:00",
+ "verificationMethod": "CONFIG_FROZEN_FROM_AUDIT_AND_CANDIDATE; runtime effects of unimplemented systems are DEFERRED_TO_IMPL",
+ "records": {
+  "dependencyTypes": [
+   "HARD_REQUIREMENT",
+   "OPTIONAL_PREPARATION",
+   "HISTORICAL_COMPLETION",
+   "RESOURCE_REQUIREMENT",
+   "EVIDENCE_REQUIREMENT",
+   "REWARD_SETTLEMENT"
+  ],
+  "nodes": [
+   {
+    "id": "MAP_M22",
+    "type": "MAP"
+   },
+   {
+    "id": "Q7_01",
+    "type": "MAIN_QUEST"
+   },
+   {
+    "id": "BOSS_PROTECTOR",
+    "type": "BOSS"
+   },
+   {
+    "id": "node_v12_m22_sage_assembly_altar",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m22_02",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m22_03",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m22_04",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m22_05",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m22_06",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m22_07",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m22_08",
+    "type": "SIDE_NODE"
+   },
+   {
+    "id": "node_v12_c05_m22_09",
+    "type": "SIDE_NODE"
+   },
+   {
+    "id": "node_v12_c05_m22_10",
+    "type": "SIDE_NODE"
+   },
+   {
+    "id": "node_v12_c05_m22_11",
+    "type": "SIDE_NODE"
+   },
+   {
+    "id": "node_v12_c05_m22_12",
+    "type": "SIDE_NODE"
+   },
+   {
+    "id": "node_v12_c05_m22_13",
+    "type": "HIDDEN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m22_14",
+    "type": "HIDDEN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m22_15",
+    "type": "HIDDEN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m22_16",
+    "type": "REPEAT_NODE"
+   },
+   {
+    "id": "node_v12_c05_m22_17",
+    "type": "REPEAT_NODE"
+   },
+   {
+    "id": "node_v12_c05_m22_18",
+    "type": "REPEAT_NODE"
+   },
+   {
+    "id": "MAP_M23",
+    "type": "MAP"
+   },
+   {
+    "id": "Q7_02",
+    "type": "MAIN_QUEST"
+   },
+   {
+    "id": "node_v12_m23_revival_trace_verify",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m23_02",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m23_03",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m23_04",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m23_05",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m23_06",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m23_07",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m23_08",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m23_09",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m23_10",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m23_11",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m23_12",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m23_13",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m23_14",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m23_15",
+    "type": "SIDE_NODE"
+   },
+   {
+    "id": "node_v12_c05_m23_16",
+    "type": "SIDE_NODE"
+   },
+   {
+    "id": "node_v12_c05_m23_17",
+    "type": "SIDE_NODE"
+   },
+   {
+    "id": "node_v12_c05_m23_18",
+    "type": "SIDE_NODE"
+   },
+   {
+    "id": "node_v12_c05_m23_19",
+    "type": "SIDE_NODE"
+   },
+   {
+    "id": "node_v12_c05_m23_20",
+    "type": "SIDE_NODE"
+   },
+   {
+    "id": "node_v12_c05_m23_21",
+    "type": "HIDDEN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m23_22",
+    "type": "HIDDEN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m23_23",
+    "type": "HIDDEN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m23_24",
+    "type": "HIDDEN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m23_25",
+    "type": "HIDDEN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m23_26",
+    "type": "REPEAT_NODE"
+   },
+   {
+    "id": "node_v12_c05_m23_27",
+    "type": "REPEAT_NODE"
+   },
+   {
+    "id": "node_v12_c05_m23_28",
+    "type": "REPEAT_NODE"
+   },
+   {
+    "id": "MAP_M24",
+    "type": "MAP"
+   },
+   {
+    "id": "Q7_03",
+    "type": "MAIN_QUEST"
+   },
+   {
+    "id": "node_v12_m24_coffin_ash_probe",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m24_02",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m24_03",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m24_04",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m24_05",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m24_06",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m24_07",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m24_08",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m24_09",
+    "type": "MAIN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m24_10",
+    "type": "SIDE_NODE"
+   },
+   {
+    "id": "node_v12_c05_m24_11",
+    "type": "SIDE_NODE"
+   },
+   {
+    "id": "node_v12_c05_m24_12",
+    "type": "SIDE_NODE"
+   },
+   {
+    "id": "node_v12_c05_m24_13",
+    "type": "SIDE_NODE"
+   },
+   {
+    "id": "node_v12_c05_m24_14",
+    "type": "SIDE_NODE"
+   },
+   {
+    "id": "node_v12_c05_m24_15",
+    "type": "HIDDEN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m24_16",
+    "type": "HIDDEN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m24_17",
+    "type": "HIDDEN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m24_18",
+    "type": "HIDDEN_NODE"
+   },
+   {
+    "id": "node_v12_c05_m24_19",
+    "type": "REPEAT_NODE"
+   },
+   {
+    "id": "node_v12_c05_m24_20",
+    "type": "REPEAT_NODE"
+   },
+   {
+    "id": "puz_v12_c05_k01",
+    "type": "PUZZLE"
+   },
+   {
+    "id": "puz_v12_c05_k02",
+    "type": "PUZZLE"
+   },
+   {
+    "id": "puz_v12_c05_k03",
+    "type": "PUZZLE"
+   },
+   {
+    "id": "puz_v12_c05_k04",
+    "type": "PUZZLE"
+   },
+   {
+    "id": "puz_v12_c05_k05",
+    "type": "PUZZLE"
+   },
+   {
+    "id": "puz_v12_c05_k06",
+    "type": "PUZZLE"
+   },
+   {
+    "id": "puz_v12_c05_k07",
+    "type": "PUZZLE"
+   },
+   {
+    "id": "puz_v12_c05_k08",
+    "type": "PUZZLE"
+   },
+   {
+    "id": "puz_v12_c05_k09",
+    "type": "PUZZLE"
+   },
+   {
+    "id": "puz_v12_c05_k10",
+    "type": "PUZZLE"
+   },
+   {
+    "id": "q_v12_c05_side_01",
+    "type": "SIDE_QUEST"
+   },
+   {
+    "id": "q_v12_c05_side_02",
+    "type": "SIDE_QUEST"
+   },
+   {
+    "id": "q_v12_c05_side_03",
+    "type": "SIDE_QUEST"
+   },
+   {
+    "id": "q_v12_c05_side_04",
+    "type": "SIDE_QUEST"
+   },
+   {
+    "id": "q_v12_c05_side_05",
+    "type": "SIDE_QUEST"
+   },
+   {
+    "id": "q_v12_c05_side_06",
+    "type": "SIDE_QUEST"
+   },
+   {
+    "id": "q_v12_c05_side_07",
+    "type": "SIDE_QUEST"
+   },
+   {
+    "id": "q_v12_c05_side_08",
+    "type": "SIDE_QUEST"
+   },
+   {
+    "id": "q_v12_c05_side_09",
+    "type": "SIDE_QUEST"
+   },
+   {
+    "id": "q_v12_c05_side_10",
+    "type": "SIDE_QUEST"
+   },
+   {
+    "id": "relic_xii_c05_01",
+    "type": "RELIC"
+   },
+   {
+    "id": "relic_xii_c05_02",
+    "type": "RELIC"
+   },
+   {
+    "id": "relic_xii_c05_03",
+    "type": "RELIC"
+   },
+   {
+    "id": "relic_xii_c05_04",
+    "type": "RELIC"
+   },
+   {
+    "id": "relic_xii_c05_05",
+    "type": "RELIC"
+   },
+   {
+    "id": "relic_xii_c05_06",
+    "type": "RELIC"
+   },
+   {
+    "id": "relic_xii_c05_07",
+    "type": "RELIC"
+   },
+   {
+    "id": "relic_xii_c05_08",
+    "type": "RELIC"
+   },
+   {
+    "id": "relic_xii_c05_09",
+    "type": "RELIC"
+   },
+   {
+    "id": "relic_xii_c05_10",
+    "type": "RELIC"
+   },
+   {
+    "id": "ALTAR_0",
+    "type": "ALTAR_NODE"
+   },
+   {
+    "id": "ALTAR_1",
+    "type": "ALTAR_NODE"
+   },
+   {
+    "id": "ALTAR_2",
+    "type": "ALTAR_NODE"
+   },
+   {
+    "id": "ALTAR_3",
+    "type": "ALTAR_NODE"
+   },
+   {
+    "id": "BOSS_PLATEAU",
+    "type": "BOSS"
+   },
+   {
+    "id": "ENDING_SHATTER",
+    "type": "ENDING"
+   },
+   {
+    "id": "ENDING_SEAL",
+    "type": "ENDING"
+   },
+   {
+    "id": "P7",
+    "type": "AUTHORITY"
+   },
+   {
+    "id": "P8",
+    "type": "AUTHORITY"
+   },
+   {
+    "id": "P9",
+    "type": "AUTHORITY"
+   },
+   {
+    "id": "P10",
+    "type": "AUTHORITY"
+   },
+   {
+    "id": "TEN_ANCESTORS",
+    "type": "BOSS_GROUP"
+   },
+   {
+    "id": "SAGE6",
+    "type": "EVIDENCE"
+   }
+  ],
+  "edges": [
+   {
+    "from": "P7",
+    "to": "MAP_M22",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M22",
+    "to": "Q7_01",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M22",
+    "to": "node_v12_m22_sage_assembly_altar",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M22",
+    "to": "node_v12_c05_m22_02",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M22",
+    "to": "node_v12_c05_m22_03",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M22",
+    "to": "node_v12_c05_m22_04",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M22",
+    "to": "node_v12_c05_m22_05",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M22",
+    "to": "node_v12_c05_m22_06",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M22",
+    "to": "node_v12_c05_m22_07",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "P7",
+    "to": "BOSS_PROTECTOR",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "Q7_01",
+    "to": "BOSS_PROTECTOR",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "Q7_01",
+    "to": "MAP_M23",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "Q7_02",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "node_v12_m23_revival_trace_verify",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "node_v12_c05_m23_02",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "node_v12_c05_m23_03",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "node_v12_c05_m23_04",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "node_v12_c05_m23_05",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "node_v12_c05_m23_06",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "node_v12_c05_m23_07",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "node_v12_c05_m23_08",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "node_v12_c05_m23_09",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "node_v12_c05_m23_10",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "node_v12_c05_m23_11",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "node_v12_c05_m23_12",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "node_v12_c05_m23_13",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "node_v12_c05_m23_14",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "TEN_ANCESTORS",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "TEN_ANCESTORS",
+    "to": "Q7_02",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "Q7_02",
+    "to": "MAP_M24",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "P9",
+    "to": "MAP_M24",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M24",
+    "to": "Q7_03",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M24",
+    "to": "node_v12_m24_coffin_ash_probe",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M24",
+    "to": "node_v12_c05_m24_02",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M24",
+    "to": "node_v12_c05_m24_03",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M24",
+    "to": "node_v12_c05_m24_04",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M24",
+    "to": "node_v12_c05_m24_05",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M24",
+    "to": "node_v12_c05_m24_06",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M24",
+    "to": "node_v12_c05_m24_07",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M24",
+    "to": "node_v12_c05_m24_08",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M24",
+    "to": "node_v12_c05_m24_09",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "P10",
+    "to": "ALTAR_0",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "P10",
+    "to": "ALTAR_1",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "P10",
+    "to": "ALTAR_2",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "P10",
+    "to": "ALTAR_3",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "ALTAR_0",
+    "to": "BOSS_PLATEAU",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "ALTAR_1",
+    "to": "BOSS_PLATEAU",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "ALTAR_2",
+    "to": "BOSS_PLATEAU",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "ALTAR_3",
+    "to": "BOSS_PLATEAU",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "BOSS_PLATEAU",
+    "to": "Q7_03",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "Q7_03",
+    "to": "ENDING_SHATTER",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "P10",
+    "to": "ENDING_SHATTER",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "P9",
+    "to": "ENDING_SEAL",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "BOSS_PROTECTOR",
+    "to": "ENDING_SEAL",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "TEN_ANCESTORS",
+    "to": "ENDING_SEAL",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "SAGE6",
+    "to": "ENDING_SEAL",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M24",
+    "to": "ENDING_SEAL",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "MAP_M22",
+    "to": "node_v12_c05_m22_08",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选内容（支线/隐藏），不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M22",
+    "to": "node_v12_c05_m22_09",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选内容（支线/隐藏），不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M22",
+    "to": "node_v12_c05_m22_10",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选内容（支线/隐藏），不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M22",
+    "to": "node_v12_c05_m22_11",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选内容（支线/隐藏），不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M22",
+    "to": "node_v12_c05_m22_12",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选内容（支线/隐藏），不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M22",
+    "to": "node_v12_c05_m22_13",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选内容（支线/隐藏），不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M22",
+    "to": "node_v12_c05_m22_14",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选内容（支线/隐藏），不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M22",
+    "to": "node_v12_c05_m22_15",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选内容（支线/隐藏），不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "node_v12_c05_m23_15",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选内容（支线/隐藏），不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "node_v12_c05_m23_16",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选内容（支线/隐藏），不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "node_v12_c05_m23_17",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选内容（支线/隐藏），不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "node_v12_c05_m23_18",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选内容（支线/隐藏），不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "node_v12_c05_m23_19",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选内容（支线/隐藏），不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "node_v12_c05_m23_20",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选内容（支线/隐藏），不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "node_v12_c05_m23_21",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选内容（支线/隐藏），不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "node_v12_c05_m23_22",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选内容（支线/隐藏），不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "node_v12_c05_m23_23",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选内容（支线/隐藏），不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "node_v12_c05_m23_24",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选内容（支线/隐藏），不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "node_v12_c05_m23_25",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选内容（支线/隐藏），不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M24",
+    "to": "node_v12_c05_m24_10",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选内容（支线/隐藏），不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M24",
+    "to": "node_v12_c05_m24_11",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选内容（支线/隐藏），不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M24",
+    "to": "node_v12_c05_m24_12",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选内容（支线/隐藏），不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M24",
+    "to": "node_v12_c05_m24_13",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选内容（支线/隐藏），不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M24",
+    "to": "node_v12_c05_m24_14",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选内容（支线/隐藏），不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M24",
+    "to": "node_v12_c05_m24_15",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选内容（支线/隐藏），不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M24",
+    "to": "node_v12_c05_m24_16",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选内容（支线/隐藏），不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M24",
+    "to": "node_v12_c05_m24_17",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选内容（支线/隐藏），不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M24",
+    "to": "node_v12_c05_m24_18",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选内容（支线/隐藏），不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M22",
+    "to": "puz_v12_c05_k01",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选机关，不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M22",
+    "to": "puz_v12_c05_k02",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选机关，不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M22",
+    "to": "puz_v12_c05_k03",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选机关，不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "puz_v12_c05_k04",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选机关，不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "puz_v12_c05_k05",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选机关，不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "puz_v12_c05_k06",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选机关，不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M23",
+    "to": "puz_v12_c05_k07",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选机关，不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M24",
+    "to": "puz_v12_c05_k08",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选机关，不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M24",
+    "to": "puz_v12_c05_k09",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选机关，不阻塞主线与结局"
+   },
+   {
+    "from": "MAP_M24",
+    "to": "puz_v12_c05_k10",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选机关，不阻塞主线与结局"
+   },
+   {
+    "from": "node_v12_c05_m22_08",
+    "to": "q_v12_c05_side_01",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选支线"
+   },
+   {
+    "from": "q_v12_c05_side_01",
+    "to": "relic_xii_c05_01",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "收藏遗物"
+   },
+   {
+    "from": "node_v12_c05_m22_10",
+    "to": "q_v12_c05_side_02",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选支线"
+   },
+   {
+    "from": "q_v12_c05_side_02",
+    "to": "relic_xii_c05_02",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "收藏遗物"
+   },
+   {
+    "from": "node_v12_c05_m22_12",
+    "to": "q_v12_c05_side_03",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选支线"
+   },
+   {
+    "from": "q_v12_c05_side_03",
+    "to": "relic_xii_c05_03",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "收藏遗物"
+   },
+   {
+    "from": "node_v12_c05_m23_15",
+    "to": "q_v12_c05_side_04",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选支线"
+   },
+   {
+    "from": "q_v12_c05_side_04",
+    "to": "relic_xii_c05_04",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "收藏遗物"
+   },
+   {
+    "from": "node_v12_c05_m23_17",
+    "to": "q_v12_c05_side_05",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选支线"
+   },
+   {
+    "from": "q_v12_c05_side_05",
+    "to": "relic_xii_c05_05",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "收藏遗物"
+   },
+   {
+    "from": "node_v12_c05_m23_19",
+    "to": "q_v12_c05_side_06",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选支线"
+   },
+   {
+    "from": "q_v12_c05_side_06",
+    "to": "relic_xii_c05_06",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "收藏遗物"
+   },
+   {
+    "from": "node_v12_c05_m23_20",
+    "to": "q_v12_c05_side_07",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选支线"
+   },
+   {
+    "from": "q_v12_c05_side_07",
+    "to": "relic_xii_c05_07",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "收藏遗物"
+   },
+   {
+    "from": "node_v12_c05_m24_10",
+    "to": "q_v12_c05_side_08",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选支线"
+   },
+   {
+    "from": "q_v12_c05_side_08",
+    "to": "relic_xii_c05_08",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "收藏遗物"
+   },
+   {
+    "from": "node_v12_c05_m24_12",
+    "to": "q_v12_c05_side_09",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选支线"
+   },
+   {
+    "from": "q_v12_c05_side_09",
+    "to": "relic_xii_c05_09",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "收藏遗物"
+   },
+   {
+    "from": "node_v12_c05_m24_14",
+    "to": "q_v12_c05_side_10",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "可选支线"
+   },
+   {
+    "from": "q_v12_c05_side_10",
+    "to": "relic_xii_c05_10",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "收藏遗物"
+   }
+  ],
+  "hardSubgraphCheck": {
+   "acyclic": true,
+   "visited": 116,
+   "total": 116
+  },
+  "fullGraphCheck": {
+   "acyclic": true,
+   "visited": 116,
+   "total": 116
+  },
+  "optionalIsolation": {
+   "allOptionalNodes": 36,
+   "optionalPuzzles": 10,
+   "sideQuests": 10,
+   "requiredByHardEnding": 0,
+   "note": "所有支线/隐藏/重复/机关/遗物仅 OPTIONAL_PREPARATION，不进入 shatter/seal 硬门槛"
+  },
+  "netherworld": {
+   "independent": true,
+   "note": "古地府 H01–H04 无任何硬边指向或来自本图；不阻塞主线与双结局"
+  }
+ }
+}

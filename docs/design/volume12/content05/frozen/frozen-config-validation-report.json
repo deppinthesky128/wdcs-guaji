@@ -1,0 +1,310 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-FROZEN-CONFIG-01",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "auditBaselineCommit": "1682a568270eabd68918074196b265d4ddc2528a",
+ "generatedAt": "2026-12-18T01:45:00+08:00",
+ "counts": {
+  "total": 40,
+  "PASS": 38,
+  "FAIL": 0,
+  "DEFERRED_TO_IMPL": 2
+ },
+ "checks": [
+  {
+   "id": 1,
+   "name": "66节点数量及分类",
+   "status": "PASS",
+   "note": "66=30+16+12+8；18/28/20"
+  },
+  {
+   "id": 2,
+   "name": "原有3节点生产ID保持",
+   "status": "PASS",
+   "note": "3 既有节点ID保留"
+  },
+  {
+   "id": 3,
+   "name": "原有3条主线任务ID保持",
+   "status": "PASS",
+   "note": "q_v12_ch7_01_altar_periphery,q_v12_ch7_02_ten_ancestors,q_v12_ch7_03_ultimate_altar_finale"
+  },
+  {
+   "id": 4,
+   "name": "10支线及10遗物",
+   "status": "PASS",
+   "note": "10/10；遗物零属性"
+  },
+  {
+   "id": 5,
+   "name": "10机关及41完整题目",
+   "status": "PASS",
+   "note": "puzzles=10, stages=41"
+  },
+  {
+   "id": 6,
+   "name": "正确答案与选项一致且位置分散",
+   "status": "PASS",
+   "note": "{\"C\":13,\"D\":2,\"B\":17,\"A\":9}"
+  },
+  {
+   "id": 7,
+   "name": "13个原有怪物ID保持",
+   "status": "PASS",
+   "note": "monsters=13"
+  },
+  {
+   "id": 8,
+   "name": "12套独立机制（1护法+10始祖+1高原）",
+   "status": "PASS",
+   "note": "祖机制10 + 护法机制1 + 高原4阶段=12套（配置层；运行时未实现）"
+  },
+  {
+   "id": 9,
+   "name": "34点终局道痕守恒",
+   "status": "PASS",
+   "note": "breakdown=34"
+  },
+  {
+   "id": 10,
+   "name": "全卷150点道痕守恒",
+   "status": "PASS",
+   "note": "116+34=150"
+  },
+  {
+   "id": 11,
+   "name": "新增节点零道痕",
+   "status": "PASS",
+   "note": "63 新节点与机关/支线 0 道痕"
+  },
+  {
+   "id": 12,
+   "name": "古地府不阻塞",
+   "status": "PASS",
+   "note": "依赖图与结局配置无 H01–H04"
+  },
+  {
+   "id": 13,
+   "name": "可选机关不阻塞",
+   "status": "PASS",
+   "note": "机关全为 OPTIONAL_PREPARATION"
+  },
+  {
+   "id": 14,
+   "name": "无新增真结局硬锁",
+   "status": "PASS",
+   "note": "C01–C11 保持，无第12项；遗物/支线/机关不进入硬边"
+  },
+  {
+   "id": 15,
+   "name": "C01–C11保持",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": 16,
+   "name": "暂封黑暗权限完整",
+   "status": "PASS",
+   "note": "SEAL_R1–R6；不强制 P10/祭道深耕/三研究100%/四柱全毁/高原意识；不发永久寂灭奖励"
+  },
+  {
+   "id": 17,
+   "name": "四柱索引一致",
+   "status": "PASS",
+   "note": "index 0..3；合计 6.6e30"
+  },
+  {
+   "id": 18,
+   "name": "窗口常量保持",
+   "status": "PASS",
+   "note": "20/35/6/55/18/2/12/5/0.001/1.18/0.08→0.06/0.85/0.10/0.15/0.35"
+  },
+  {
+   "id": 19,
+   "name": "十祖复生状态无循环冲突",
+   "status": "PASS",
+   "note": "五态+单一5400s计时；运行态接线 DEFERRED_TO_IMPL-C（结构性映射已给）"
+  },
+  {
+   "id": 20,
+   "name": "永久寂灭不可逆",
+   "status": "PASS",
+   "note": "shatter_origin irreversible；终局后禁止再战十祖"
+  },
+  {
+   "id": 21,
+   "name": "本源属性点账本守恒",
+   "status": "PASS",
+   "note": "once=34730pts/347300units"
+  },
+  {
+   "id": 22,
+   "name": "铜钱与属性无双重发放",
+   "status": "PASS",
+   "note": "替换制的行只发属性，旧铜钱字段仅作历史引用"
+  },
+  {
+   "id": 23,
+   "name": "小数收益整数记账",
+   "status": "PASS",
+   "note": "0.6点=6单位；全部 attrUnits 为整数"
+  },
+  {
+   "id": 24,
+   "name": "一次性奖励来源唯一",
+   "status": "PASS",
+   "note": "row ids unique 157/157"
+  },
+  {
+   "id": 25,
+   "name": "重复奖励结算条件明确",
+   "status": "PASS",
+   "note": "repeat rows=20"
+  },
+  {
+   "id": 26,
+   "name": "属性分配不重复注入",
+   "status": "DEFERRED_TO_IMPL",
+   "note": "配置已冻结不变量与幂等规则；生产账本/分配 API 属 IMPL-E，未在本阶段运行验证"
+  },
+  {
+   "id": 27,
+   "name": "长期数值有限",
+   "status": "PASS",
+   "note": "rows=36; maxPoints=657000"
+  },
+  {
+   "id": 28,
+   "name": "L2需求199",
+   "status": "PASS",
+   "note": "199=177+22；一次性31；静态缺口168"
+  },
+  {
+   "id": 29,
+   "name": "无新增第四采样站",
+   "status": "PASS",
+   "note": "沿用 C03 三站"
+  },
+  {
+   "id": 30,
+   "name": "合法首次挑战无装备循环",
+   "status": "PASS",
+   "note": "始祖冠甲仅由 q7_02 / 夔荒产出；首次挑战（q7_01/护法）不产出也不依赖"
+  },
+  {
+   "id": 31,
+   "name": "真实恢复来源核验",
+   "status": "DEFERRED_TO_IMPL",
+   "note": "需 IMPL-B/D 以真实丹药/功法/装备/生产回复公式实跑首次挑战护法（候选 200.11% 承伤/159.36% 恢复需求）；本阶段只冻结数值，不宣称已验证"
+  },
+  {
+   "id": 32,
+   "name": "终局后经济衔接",
+   "status": "PASS",
+   "note": "pre=332.21/post=118.38 ratio=2.81"
+  },
+  {
+   "id": 33,
+   "name": "机关奖励跨文件一致",
+   "status": "PASS",
+   "note": "题库/账本/准备配置均为 486"
+  },
+  {
+   "id": 34,
+   "name": "属性奖励总账与各配置一致",
+   "status": "PASS",
+   "note": "nodes/main/side/puzzle 与账本逐项一致"
+  },
+  {
+   "id": 35,
+   "name": "依赖图无硬门槛死锁",
+   "status": "PASS",
+   "note": "116/116 无环"
+  },
+  {
+   "id": 36,
+   "name": "全部原始候选资产保持",
+   "status": "PASS",
+   "note": "18/18 sha256 与源一致"
+  },
+  {
+   "id": 37,
+   "name": "前序冻结配置保持",
+   "status": "PASS",
+   "note": "content03/04 与 content05/baseline 无修改"
+  },
+  {
+   "id": 38,
+   "name": "业务源码零改动",
+   "status": "PASS",
+   "note": "src/package 零 diff"
+  },
+  {
+   "id": 39,
+   "name": "历史测试零改动",
+   "status": "PASS",
+   "note": "测试零 diff"
+  },
+  {
+   "id": 40,
+   "name": "main保护",
+   "status": "PASS",
+   "note": "main=c795116671eca35e4986c8c38813f89dac7d8079 branch=test/xii-content-05-frozen-config-01"
+  }
+ ],
+ "deferredToImpl": [
+  {
+   "id": 26,
+   "name": "属性分配不重复注入",
+   "note": "配置已冻结不变量与幂等规则；生产账本/分配 API 属 IMPL-E，未在本阶段运行验证",
+   "targetStage": "IMPL-E"
+  },
+  {
+   "id": 31,
+   "name": "真实恢复来源核验",
+   "note": "需 IMPL-B/D 以真实丹药/功法/装备/生产回复公式实跑首次挑战护法（候选 200.11% 承伤/159.36% 恢复需求）；本阶段只冻结数值，不宣称已验证",
+   "targetStage": "IMPL-B/IMPL-D"
+  }
+ ],
+ "summary": {
+  "totalOneTimeAttrPoints": 34730,
+  "totalOneTimeUnits": 347300,
+  "ledgerRows": 157,
+  "oneTimeRows": 137,
+  "repeatRows": 20,
+  "totalNodes": 66,
+  "puzzles": 10,
+  "stages": 41,
+  "g6BalancedAvgGrowthPct": 20.8116
+ },
+ "frozenFileDigests": {
+  "altar-protector-mechanics-config.json": "8d28b00ada73f70b8981e74c30b39d30e42b9c1095ee8edb40ffdbd21990c0e1",
+  "altar-source-config.json": "d04315e2ade395cb21c542b1da258d811e4fc7dc0daaefeb6816ecd2b96bb280",
+  "ancestor-mechanics-config.json": "6a42459203d44db77b1926584f76a60d06d198337fcdfc249ec3041181baf2bc",
+  "ancestor-revival-config.json": "5c5c22327a538ac47140e674d431b6a0b644c738b4685a4f194323c7021063f5",
+  "attribute-allocation-config.json": "a42b64a4ccc5fc1332c1ae5562b3af1883491a056b39e11978f223b05b861c20",
+  "attribute-reward-ledger.json": "0c588da71aaf36a10d543ecaa84a0e49ef1d2215714558a4237a862b09dded60",
+  "balance-estimation-report.json": "7353ef714808692ecad02995d1534c4778337447ee83fe111b7c1be6e548d13c",
+  "chapter-config.json": "019bdd63c69312bd4df6038eb3ba5b9be2166160bc90eff130a2da8a115c4c87",
+  "collection-config.json": "3c94a061589e6a77933644bdd719fb3dadf2063d4a08725bef9a30d8bd7ad7bf",
+  "combat-preparation-config.json": "9709da1014bc61f391387da54bc63ba5453d8b67f3c031027ba963f64073e276",
+  "ending-authority-config.json": "7719ef1379f3ad4ea333acb9a4394392b72f416a8853633dc9353aca01a931c9",
+  "exploration-node-config.json": "ec4d9c10a108b09eead69104c858968ff08ab0eccd4d59b0f670e976a61baee0",
+  "hidden-event-config.json": "7b6b4ac6d03b08763076579afac37369e57057a75be01f9809d1ddedb4bb12bb",
+  "implementation-test-matrix.json": "2ca0955e6934019ffee8e04a1873d7424be7f97734bd98fba8885f7ea4493808",
+  "long-term-growth-config.json": "79376a01fa5465a8684fbd6387f3c277ba2340fdb4a9cefa26ee14fd43ee5f52",
+  "main-quest-config.json": "a62876e8d295b202b2d12d0f6d97bfee8793d5f2669d2b8b9db2d3941ca03277",
+  "monster-config.json": "496b9a9c564496026b2f0d3fecd9aafb4e9b9dabd1c332cf07124696c29090f8",
+  "plateau-consciousness-config.json": "8abe81c866c96eb03641399be65787ac1e2abf98bc86bb1dccdf6fc42bfd0a0e",
+  "post-ending-growth-handoff.json": "8d53f33e90e47c4725452a5410b99433203aa44128b768338f50a9d552e58219",
+  "primordial-attribute-config.json": "3f1c37ecb0c67365f087ec58cf8f62f78797a28163b33fc555167a3e8ebbbc29",
+  "production-id-reconciliation.json": "0075d8623d8040ba249effb752f84de1ffd7dc5e14ddaf81ab84e7240e9b17fd",
+  "progression-dependency-graph.json": "a0c6c00376cc2cfc327e12c00d6ad3724b5dfc65a09713c7315608e8b0ad70ac",
+  "puzzle-question-bank.json": "422005336c0c9bb084e1e7fadae54b92e18ad6f8c2db4e3e2e369f4ba29a283b",
+  "repeatable-node-config.json": "c61fb573ddd5111925a1d675a16bdfd230b4caa5211d6b8f99da188810795a6c",
+  "research-evidence-config.json": "c0efdf3d09d2c07fbb332fe2287c1058959af2249916bb6bc0605af05722e837",
+  "resource-economy-config.json": "c2ef7c812a5071125053b94e0a63a963cd104fd4b07cfcefbea0407e17a28798",
+  "runtime-verification-report.json": "fc9d81f45f59aedde6a6fb7f6b9ca315b1e59a14aaac9e9761db068f7e9929ff",
+  "side-quest-config.json": "f85884a1159ee7ca438849b15513fc8c77baa97ab24a63c1555c0b69ee0070bf"
+ }
+}

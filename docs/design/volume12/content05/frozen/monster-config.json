@@ -1,0 +1,666 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-FROZEN-CONFIG-01",
+ "status": "FORMAL_FROZEN_CONFIG",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "auditBaselineCommit": "1682a568270eabd68918074196b265d4ddc2528a",
+ "generatedAt": "2026-12-18T01:30:00+08:00",
+ "verificationMethod": "CONFIG_FROZEN_FROM_AUDIT_AND_CANDIDATE; runtime effects of unimplemented systems are DEFERRED_TO_IMPL",
+ "bossCalibrationFlags": {
+  "numericScaleFrozen": true,
+  "twelveMechanicsImplementedInProduction": false,
+  "equipmentEnhancementUpgradeEntryInProduction": false,
+  "downgradeNote": "强化等级读取存在（statsSystem.ts:474, v12ScalingMath.ts:251），但生产无任何提升 enhanceLevel 的行动/成本入口；A/B/C 候选面板所用 +10~+20 强化为配置文件假设，DEFERRED_TO_IMPL。"
+ },
+ "records": {
+  "bosses": [
+   {
+    "productionId": "v12_boss_anlan_altar_protector",
+    "name": "祭道·安澜（祭坛护法）",
+    "group": "护法安澜",
+    "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+    "level": 350,
+    "requiredAuthority": "P7",
+    "preFreezeStats": {
+     "hp": 2.1e+27,
+     "atk": 2.85e+25,
+     "def": 1.6e+25
+    },
+    "frozenStats": {
+     "hp": 3.6e+29,
+     "atk": 3.2e+27,
+     "def": 1.1e+28,
+     "attackSpeed": 1.55,
+     "hitRate": 0.99,
+     "dodgeRate": 0.36,
+     "critRate": 0.35,
+     "critDmg": 1.85,
+     "critDmgReduction": 0.65,
+     "ignoreDefRate": 0.64,
+     "ignoreDodgeRate": 0.64
+    },
+    "respawnSec": 2400,
+    "effectiveRespawnSec": 3600,
+    "phaseThresholds": [
+     0.7,
+     0.35
+    ],
+    "phaseInvulnSec": 1.2,
+    "phaseShieldRatio": 0.14,
+    "phaseHealRatio": 0.03,
+    "maxHealBudgetRatio": 0.1,
+    "maxShieldBudgetRatio": 0.42,
+    "targetOrder": 8,
+    "mechanicsRef": "altar-protector-mechanics-config.json",
+    "dropsKept": [
+     {
+      "itemId": "mat_v12_primordial_l2_sample",
+      "chance": 1,
+      "qty": "3-5"
+     }
+    ],
+    "legacyCopperRange": [
+     180000000,
+     260000000
+    ],
+    "copperReplacedByAttr": true,
+    "c05FirstAttrPoints": 150,
+    "c05RepeatAttrPoints": 18,
+    "candidateCalibrationStatus": "CANDIDATE_FORMATS_ESTIMATE_CALIBRATED_ON_CANDIDATE_PANELS; not runtime-verified (production mechanics for 12 bosses unimplemented)"
+   },
+   {
+    "productionId": "v12_boss_ancestor_01_gaoyang",
+    "name": "诡异始祖·高阳",
+    "group": "前三祖",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "level": 355,
+    "requiredAuthority": "P8",
+    "preFreezeStats": {
+     "hp": 5.5e+28,
+     "atk": 6.8e+26,
+     "def": 3.8e+26
+    },
+    "frozenStats": {
+     "hp": 7e+30,
+     "atk": 1.55e+28,
+     "def": 3.1e+28,
+     "attackSpeed": 1.56,
+     "hitRate": 0.99,
+     "dodgeRate": 0.38,
+     "critRate": 0.38,
+     "critDmg": 1.9,
+     "critDmgReduction": 0.66,
+     "ignoreDefRate": 0.66,
+     "ignoreDodgeRate": 0.66
+    },
+    "respawnSec": 3600,
+    "effectiveRespawnSec": 5400,
+    "phaseThresholds": [
+     0.72,
+     0.36
+    ],
+    "phaseInvulnSec": 1.2,
+    "phaseShieldRatio": 0.12,
+    "phaseHealRatio": 0.05,
+    "maxHealBudgetRatio": 0.24,
+    "maxShieldBudgetRatio": 0.32,
+    "targetOrder": 10,
+    "mechanicsRef": "ancestor-mechanics-config.json",
+    "dropsKept": [],
+    "legacyCopperRange": [
+     500000000,
+     750000000
+    ],
+    "copperReplacedByAttr": true,
+    "c05FirstAttrPoints": 700,
+    "c05RepeatAttrPoints": 28,
+    "candidateCalibrationStatus": "CANDIDATE_FORMATS_ESTIMATE_CALIBRATED_ON_CANDIDATE_PANELS; not runtime-verified (production mechanics for 12 bosses unimplemented)"
+   },
+   {
+    "productionId": "v12_boss_ancestor_02_cangyuan",
+    "name": "诡异始祖·沧渊",
+    "group": "前三祖",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "level": 356,
+    "requiredAuthority": "P8",
+    "preFreezeStats": {
+     "hp": 7.2e+28,
+     "atk": 8.4e+26,
+     "def": 4.7e+26
+    },
+    "frozenStats": {
+     "hp": 7.6e+30,
+     "atk": 1.68e+28,
+     "def": 3.4e+28,
+     "attackSpeed": 1.56,
+     "hitRate": 0.99,
+     "dodgeRate": 0.38,
+     "critRate": 0.38,
+     "critDmg": 1.9,
+     "critDmgReduction": 0.66,
+     "ignoreDefRate": 0.66,
+     "ignoreDodgeRate": 0.66
+    },
+    "respawnSec": 3600,
+    "effectiveRespawnSec": 5400,
+    "phaseThresholds": [
+     0.7,
+     0.35
+    ],
+    "phaseInvulnSec": 1.2,
+    "phaseShieldRatio": 0.12,
+    "phaseHealRatio": 0.03,
+    "maxHealBudgetRatio": 0.12,
+    "maxShieldBudgetRatio": 0.35,
+    "targetOrder": 10,
+    "mechanicsRef": "ancestor-mechanics-config.json",
+    "dropsKept": [],
+    "legacyCopperRange": [
+     520000000,
+     780000000
+    ],
+    "copperReplacedByAttr": true,
+    "c05FirstAttrPoints": 700,
+    "c05RepeatAttrPoints": 29,
+    "candidateCalibrationStatus": "CANDIDATE_FORMATS_ESTIMATE_CALIBRATED_ON_CANDIDATE_PANELS; not runtime-verified (production mechanics for 12 bosses unimplemented)"
+   },
+   {
+    "productionId": "v12_boss_ancestor_03_moshu",
+    "name": "诡异始祖·墨殊",
+    "group": "前三祖",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "level": 357,
+    "requiredAuthority": "P8",
+    "preFreezeStats": {
+     "hp": 9.2e+28,
+     "atk": 1.02e+27,
+     "def": 5.7e+26
+    },
+    "frozenStats": {
+     "hp": 8.2e+30,
+     "atk": 1.82e+28,
+     "def": 3.7e+28,
+     "attackSpeed": 1.58,
+     "hitRate": 0.99,
+     "dodgeRate": 0.39,
+     "critRate": 0.4,
+     "critDmg": 1.95,
+     "critDmgReduction": 0.67,
+     "ignoreDefRate": 0.67,
+     "ignoreDodgeRate": 0.67
+    },
+    "respawnSec": 3600,
+    "effectiveRespawnSec": 5400,
+    "phaseThresholds": [
+     0.7,
+     0.35
+    ],
+    "phaseInvulnSec": 1.2,
+    "phaseShieldRatio": 0.13,
+    "phaseHealRatio": 0.03,
+    "maxHealBudgetRatio": 0.12,
+    "maxShieldBudgetRatio": 0.36,
+    "targetOrder": 10,
+    "mechanicsRef": "ancestor-mechanics-config.json",
+    "dropsKept": [],
+    "legacyCopperRange": [
+     550000000,
+     820000000
+    ],
+    "copperReplacedByAttr": true,
+    "c05FirstAttrPoints": 700,
+    "c05RepeatAttrPoints": 30,
+    "candidateCalibrationStatus": "CANDIDATE_FORMATS_ESTIMATE_CALIBRATED_ON_CANDIDATE_PANELS; not runtime-verified (production mechanics for 12 bosses unimplemented)"
+   },
+   {
+    "productionId": "v12_boss_ancestor_04_qijin",
+    "name": "诡异始祖·祁烬",
+    "group": "中四祖",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "level": 358,
+    "requiredAuthority": "P8",
+    "preFreezeStats": {
+     "hp": 1.15e+29,
+     "atk": 1.22e+27,
+     "def": 6.9e+26
+    },
+    "frozenStats": {
+     "hp": 9.8e+30,
+     "atk": 2.15e+28,
+     "def": 4.4e+28,
+     "attackSpeed": 1.6,
+     "hitRate": 0.99,
+     "dodgeRate": 0.39,
+     "critRate": 0.42,
+     "critDmg": 2.05,
+     "critDmgReduction": 0.67,
+     "ignoreDefRate": 0.67,
+     "ignoreDodgeRate": 0.67
+    },
+    "respawnSec": 3600,
+    "effectiveRespawnSec": 5400,
+    "phaseThresholds": [
+     0.7,
+     0.34
+    ],
+    "phaseInvulnSec": 1.2,
+    "phaseShieldRatio": 0.14,
+    "phaseHealRatio": 0.03,
+    "maxHealBudgetRatio": 0.12,
+    "maxShieldBudgetRatio": 0.4,
+    "targetOrder": 10,
+    "mechanicsRef": "ancestor-mechanics-config.json",
+    "dropsKept": [],
+    "legacyCopperRange": [
+     580000000,
+     850000000
+    ],
+    "copperReplacedByAttr": true,
+    "c05FirstAttrPoints": 700,
+    "c05RepeatAttrPoints": 32,
+    "candidateCalibrationStatus": "CANDIDATE_FORMATS_ESTIMATE_CALIBRATED_ON_CANDIDATE_PANELS; not runtime-verified (production mechanics for 12 bosses unimplemented)"
+   },
+   {
+    "productionId": "v12_boss_ancestor_05_huanyou",
+    "name": "诡异始祖·桓幽",
+    "group": "中四祖",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "level": 359,
+    "requiredAuthority": "P8",
+    "preFreezeStats": {
+     "hp": 1.4e+29,
+     "atk": 1.45e+27,
+     "def": 8.2e+26
+    },
+    "frozenStats": {
+     "hp": 1.05e+31,
+     "atk": 1.95e+28,
+     "def": 4.7e+28,
+     "attackSpeed": 1.6,
+     "hitRate": 0.99,
+     "dodgeRate": 0.4,
+     "critRate": 0.42,
+     "critDmg": 2.05,
+     "critDmgReduction": 0.67,
+     "ignoreDefRate": 0.68,
+     "ignoreDodgeRate": 0.67
+    },
+    "respawnSec": 3600,
+    "effectiveRespawnSec": 5400,
+    "phaseThresholds": [
+     0.68,
+     0.34
+    ],
+    "phaseInvulnSec": 1.2,
+    "phaseShieldRatio": 0.14,
+    "phaseHealRatio": 0.04,
+    "maxHealBudgetRatio": 0.14,
+    "maxShieldBudgetRatio": 0.42,
+    "targetOrder": 10,
+    "mechanicsRef": "ancestor-mechanics-config.json",
+    "dropsKept": [],
+    "legacyCopperRange": [
+     600000000,
+     900000000
+    ],
+    "copperReplacedByAttr": true,
+    "c05FirstAttrPoints": 700,
+    "c05RepeatAttrPoints": 33,
+    "candidateCalibrationStatus": "CANDIDATE_FORMATS_ESTIMATE_CALIBRATED_ON_CANDIDATE_PANELS; not runtime-verified (production mechanics for 12 bosses unimplemented)"
+   },
+   {
+    "productionId": "v12_boss_ancestor_06_loushang",
+    "name": "诡异始祖·娄殇",
+    "group": "中四祖",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "level": 360,
+    "requiredAuthority": "P8",
+    "preFreezeStats": {
+     "hp": 1.7e+29,
+     "atk": 1.7e+27,
+     "def": 9.5e+26
+    },
+    "frozenStats": {
+     "hp": 1.12e+31,
+     "atk": 2.45e+28,
+     "def": 5e+28,
+     "attackSpeed": 1.62,
+     "hitRate": 0.99,
+     "dodgeRate": 0.4,
+     "critRate": 0.44,
+     "critDmg": 2.15,
+     "critDmgReduction": 0.68,
+     "ignoreDefRate": 0.68,
+     "ignoreDodgeRate": 0.68
+    },
+    "respawnSec": 3600,
+    "effectiveRespawnSec": 5400,
+    "phaseThresholds": [
+     0.68,
+     0.32
+    ],
+    "phaseInvulnSec": 1.2,
+    "phaseShieldRatio": 0.15,
+    "phaseHealRatio": 0.03,
+    "maxHealBudgetRatio": 0.12,
+    "maxShieldBudgetRatio": 0.44,
+    "targetOrder": 10,
+    "mechanicsRef": "ancestor-mechanics-config.json",
+    "dropsKept": [],
+    "legacyCopperRange": [
+     640000000,
+     940000000
+    ],
+    "copperReplacedByAttr": true,
+    "c05FirstAttrPoints": 700,
+    "c05RepeatAttrPoints": 34,
+    "candidateCalibrationStatus": "CANDIDATE_FORMATS_ESTIMATE_CALIBRATED_ON_CANDIDATE_PANELS; not runtime-verified (production mechanics for 12 bosses unimplemented)"
+   },
+   {
+    "productionId": "v12_boss_ancestor_07_mingyan",
+    "name": "诡异始祖·冥衍",
+    "group": "中四祖",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "level": 361,
+    "requiredAuthority": "P8",
+    "preFreezeStats": {
+     "hp": 2.05e+29,
+     "atk": 1.95e+27,
+     "def": 1.1e+27
+    },
+    "frozenStats": {
+     "hp": 1.1e+31,
+     "atk": 2.58e+28,
+     "def": 5.2e+28,
+     "attackSpeed": 1.62,
+     "hitRate": 0.99,
+     "dodgeRate": 0.41,
+     "critRate": 0.44,
+     "critDmg": 2.1,
+     "critDmgReduction": 0.68,
+     "ignoreDefRate": 0.69,
+     "ignoreDodgeRate": 0.68
+    },
+    "respawnSec": 3600,
+    "effectiveRespawnSec": 5400,
+    "phaseThresholds": [
+     0.66,
+     0.3
+    ],
+    "phaseInvulnSec": 1.4,
+    "phaseShieldRatio": 0.13,
+    "phaseHealRatio": 0.08,
+    "maxHealBudgetRatio": 0.22,
+    "maxShieldBudgetRatio": 0.38,
+    "targetOrder": 10,
+    "mechanicsRef": "ancestor-mechanics-config.json",
+    "dropsKept": [],
+    "legacyCopperRange": [
+     680000000,
+     960000000
+    ],
+    "copperReplacedByAttr": true,
+    "c05FirstAttrPoints": 700,
+    "c05RepeatAttrPoints": 36,
+    "candidateCalibrationStatus": "CANDIDATE_FORMATS_ESTIMATE_CALIBRATED_ON_CANDIDATE_PANELS; not runtime-verified (production mechanics for 12 bosses unimplemented)"
+   },
+   {
+    "productionId": "v12_boss_ancestor_08_xue",
+    "name": "诡异始祖·胥厄",
+    "group": "后三祖",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "level": 362,
+    "requiredAuthority": "P8",
+    "preFreezeStats": {
+     "hp": 2.4e+29,
+     "atk": 2.22e+27,
+     "def": 1.25e+27
+    },
+    "frozenStats": {
+     "hp": 1.55e+31,
+     "atk": 2.95e+28,
+     "def": 6e+28,
+     "attackSpeed": 1.64,
+     "hitRate": 0.99,
+     "dodgeRate": 0.42,
+     "critRate": 0.45,
+     "critDmg": 2.15,
+     "critDmgReduction": 0.68,
+     "ignoreDefRate": 0.69,
+     "ignoreDodgeRate": 0.69
+    },
+    "respawnSec": 3600,
+    "effectiveRespawnSec": 5400,
+    "phaseThresholds": [
+     0.68,
+     0.33
+    ],
+    "phaseInvulnSec": 1.4,
+    "phaseShieldRatio": 0.15,
+    "phaseHealRatio": 0.04,
+    "maxHealBudgetRatio": 0.14,
+    "maxShieldBudgetRatio": 0.45,
+    "targetOrder": 10,
+    "mechanicsRef": "ancestor-mechanics-config.json",
+    "dropsKept": [],
+    "legacyCopperRange": [
+     700000000,
+     980000000
+    ],
+    "copperReplacedByAttr": true,
+    "c05FirstAttrPoints": 700,
+    "c05RepeatAttrPoints": 38,
+    "candidateCalibrationStatus": "CANDIDATE_FORMATS_ESTIMATE_CALIBRATED_ON_CANDIDATE_PANELS; not runtime-verified (production mechanics for 12 bosses unimplemented)"
+   },
+   {
+    "productionId": "v12_boss_ancestor_09_chaoji",
+    "name": "诡异始祖·晁寂",
+    "group": "后三祖",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "level": 363,
+    "requiredAuthority": "P8",
+    "preFreezeStats": {
+     "hp": 2.8e+29,
+     "atk": 2.5e+27,
+     "def": 1.4e+27
+    },
+    "frozenStats": {
+     "hp": 1.68e+31,
+     "atk": 3.15e+28,
+     "def": 6.4e+28,
+     "attackSpeed": 1.66,
+     "hitRate": 0.99,
+     "dodgeRate": 0.42,
+     "critRate": 0.46,
+     "critDmg": 2.2,
+     "critDmgReduction": 0.69,
+     "ignoreDefRate": 0.7,
+     "ignoreDodgeRate": 0.69
+    },
+    "respawnSec": 3600,
+    "effectiveRespawnSec": 5400,
+    "phaseThresholds": [
+     0.66,
+     0.32
+    ],
+    "phaseInvulnSec": 1.4,
+    "phaseShieldRatio": 0.15,
+    "phaseHealRatio": 0.04,
+    "maxHealBudgetRatio": 0.14,
+    "maxShieldBudgetRatio": 0.45,
+    "targetOrder": 10,
+    "mechanicsRef": "ancestor-mechanics-config.json",
+    "dropsKept": [],
+    "legacyCopperRange": [
+     750000000,
+     990000000
+    ],
+    "copperReplacedByAttr": true,
+    "c05FirstAttrPoints": 700,
+    "c05RepeatAttrPoints": 40,
+    "candidateCalibrationStatus": "CANDIDATE_FORMATS_ESTIMATE_CALIBRATED_ON_CANDIDATE_PANELS; not runtime-verified (production mechanics for 12 bosses unimplemented)"
+   },
+   {
+    "productionId": "v12_boss_ancestor_10_kuihuang",
+    "name": "诡异始祖·夔荒",
+    "group": "后三祖",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "level": 365,
+    "requiredAuthority": "P8",
+    "preFreezeStats": {
+     "hp": 3.2e+29,
+     "atk": 2.8e+27,
+     "def": 1.55e+27
+    },
+    "frozenStats": {
+     "hp": 1.85e+31,
+     "atk": 3.45e+28,
+     "def": 7e+28,
+     "attackSpeed": 1.68,
+     "hitRate": 0.99,
+     "dodgeRate": 0.43,
+     "critRate": 0.48,
+     "critDmg": 2.25,
+     "critDmgReduction": 0.7,
+     "ignoreDefRate": 0.72,
+     "ignoreDodgeRate": 0.7,
+     "hardMaxHitPct": 0.04,
+     "hardMaxHitPctScope": "夔荒专属，禁止扩散"
+    },
+    "respawnSec": 3600,
+    "effectiveRespawnSec": 5400,
+    "phaseThresholds": [
+     0.68,
+     0.34
+    ],
+    "phaseInvulnSec": 1.5,
+    "phaseShieldRatio": 0.16,
+    "phaseHealRatio": 0.04,
+    "maxHealBudgetRatio": 0.15,
+    "maxShieldBudgetRatio": 0.48,
+    "targetOrder": 10,
+    "mechanicsRef": "ancestor-mechanics-config.json",
+    "dropsKept": [
+     {
+      "itemId": "eq_v12_t3_ancestor_crown_armor",
+      "chance": 0.35,
+      "qty": "1"
+     }
+    ],
+    "legacyCopperRange": [
+     800000000,
+     999000000
+    ],
+    "copperReplacedByAttr": true,
+    "c05FirstAttrPoints": 700,
+    "c05RepeatAttrPoints": 45,
+    "candidateCalibrationStatus": "CANDIDATE_FORMATS_ESTIMATE_CALIBRATED_ON_CANDIDATE_PANELS; not runtime-verified (production mechanics for 12 bosses unimplemented)"
+   },
+   {
+    "productionId": "v12_boss_plateau_consciousness",
+    "name": "高原意识（原初终极祭坛）",
+    "group": "高原意识本体",
+    "mapId": "xii_m24_primordial_ultimate_altar",
+    "level": 370,
+    "requiredAuthority": "P10",
+    "preFreezeStats": {
+     "hp": 3.6e+29,
+     "atk": 2.2e+27,
+     "def": 1.8e+27
+    },
+    "frozenStats": {
+     "hp": 3.6e+31,
+     "atk": 4.4e+28,
+     "def": 1e+29,
+     "attackSpeed": 1.65,
+     "hitRate": 0.99,
+     "dodgeRate": 0.35,
+     "critRate": 0.48,
+     "critDmg": 2.3,
+     "critDmgReduction": 0.72,
+     "ignoreDefRate": 0.72,
+     "ignoreDodgeRate": 0.72,
+     "onlineOnly": true
+    },
+    "respawnSec": 3600,
+    "effectiveRespawnSec": 5400,
+    "phaseThresholds": [
+     0.72,
+     0.42,
+     0.18
+    ],
+    "phaseInvulnSec": 1.2,
+    "phaseShieldRatio": 0.16,
+    "phaseHealRatio": 0.05,
+    "maxHealBudgetRatio": 0.16,
+    "maxShieldBudgetRatio": 0.5,
+    "targetOrder": 11,
+    "mechanicsRef": "plateau-consciousness-config.json",
+    "dropsKept": [
+     {
+      "itemId": "mat_v12_primordial_l2_sample",
+      "chance": 1,
+      "qty": "5-8"
+     }
+    ],
+    "legacyCopperRange": [
+     900000000,
+     999900000
+    ],
+    "copperReplacedByAttr": true,
+    "c05FirstAttrPoints": 6500,
+    "c05RepeatAttrPoints": 0,
+    "candidateCalibrationStatus": "CANDIDATE_FORMATS_ESTIMATE_CALIBRATED_ON_CANDIDATE_PANELS; not runtime-verified (production mechanics for 12 bosses unimplemented)"
+   }
+  ],
+  "normalMonsters": [
+   {
+    "productionId": "v12_mob_altar_zealot_emperor",
+    "name": "祭坛狂信诡帝",
+    "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+    "level": 345,
+    "requiredAuthority": "P7",
+    "preFreezeStats": {
+     "hp": 2.5e+27,
+     "atk": 2e+26,
+     "def": 1.2e+26,
+     "attackSpeed": 1.35,
+     "hitRate": 0.99,
+     "dodgeRate": 0.28
+    },
+    "frozenStats": {
+     "hp": 2.5e+27,
+     "atk": 2e+26,
+     "def": 1.2e+26,
+     "attackSpeed": 1.35,
+     "hitRate": 0.99,
+     "dodgeRate": 0.28
+    },
+    "respawnSec": null,
+    "respawnNote": "生产定义未设置 respawnSec（普通怪，按生产默认处理；审计记为 undefined）",
+    "dropsKept": [
+     {
+      "itemId": "mat_v12_primordial_l2_sample",
+      "chance": 0.4,
+      "minQty": 1,
+      "maxQty": 1
+     }
+    ],
+    "legacyCopperRange": [
+     50000000,
+     80000000
+    ],
+    "copperReplacedByAttr": true,
+    "c05RepeatAttrPoints": 0.6,
+    "c05AttrUnitsPerKill": 6,
+    "calibrationStatus": "BASELINE_KEPT"
+   }
+  ],
+  "totals": {
+   "bosses": 12,
+   "normalMonsters": 1,
+   "productionIdsKept": 13
+  },
+  "calibrationNote": "12 位 Boss 最终数值采用 GPT 批准候选（D01）；由于 12 套专属机制与装备强化入口在生产尚未实现，BOSS 战斗校准状态为 CANDIDATE_FORMULA_ESTIMATE，实际合法性/可完成性交 IMPL-B/D 验证。"
+ }
+}

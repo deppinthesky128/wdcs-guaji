@@ -1,0 +1,119 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-FROZEN-CONFIG-01",
+ "status": "FORMAL_FROZEN_CONFIG",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "auditBaselineCommit": "1682a568270eabd68918074196b265d4ddc2528a",
+ "generatedAt": "2026-12-18T01:30:00+08:00",
+ "verificationMethod": "CONFIG_FROZEN_FROM_AUDIT_AND_CANDIDATE; runtime effects of unimplemented systems are DEFERRED_TO_IMPL",
+ "records": {
+  "stages": [
+   {
+    "stage": "IMPL-A",
+    "name": "安全修复 + 三图探索内容",
+    "items": [
+     "seal_darkness P0 Fail-Closed 修复（SEAL_R1–R6 + op_v12_c05_world_seal）",
+     "66 节点（含 3 既有）与 30 主线/16 支线节点",
+     "10 支线 + 10 遗物 + 12 隐藏事件（3 处 L2）",
+     "10 机关 41 阶段完整题库存入",
+     "阶段激活开关（新奖励未激活前不得发放、不得丢失）"
+    ],
+    "tests": [
+     "T-A01 seal 直触拒绝",
+     "T-A02 66 节点守恒",
+     "T-A03 41 阶段答案唯一/可解",
+     "T-A04 旧档节点不重发",
+     "T-A05 可选内容不阻塞"
+    ]
+   },
+   {
+    "stage": "IMPL-B",
+    "name": "护法 + 十大始祖独立机制",
+    "items": [
+     "12 位 Boss 最终数值与阶段配置",
+     "护法三阶段机制、十祖 10 套独立机制（限 ID、不污染 bossPhaseEngine）",
+     "准备快照折减",
+     "装备强化入口/成本实现或重校准决定（ID-04）"
+    ],
+    "tests": [
+     "T-B01 12 Boss 数值一致",
+     "T-B02 机制触发上限",
+     "T-B03 阶段不重置累计预算",
+     "T-B04 装备合法来源与强化成本",
+     "T-B05 战斗矩阵 108+16 实跑"
+    ]
+   },
+   {
+    "stage": "IMPL-C",
+    "name": "十祖世界复生",
+    "items": [
+     "五态语义落地（字段映射）",
+     "首次压制证据/首压道痕/首压属性永久保留",
+     "再次压制 5400s 刷新与再次奖励",
+     "与战斗内逆命回溯隔离"
+    ],
+    "tests": [
+     "T-C01 首压不重复",
+     "T-C02 复生不重发首压",
+     "T-C03 离线/导入不可恢复永久寂灭",
+     "T-C04 不等待复生可推进主线"
+    ]
+   },
+   {
+    "stage": "IMPL-D",
+    "name": "四源祭坛 + 高原意识 + 双结局",
+    "items": [
+     "4 祭柱 HP/效果/窗口时间线",
+     "高原意识 4 阶段与 20 项 prep",
+     "C01–C11 保持",
+     "seal_darkness 新前置（已由 A 先行修复）",
+     "终局事务原子化"
+    ],
+    "tests": [
+     "T-D01 4 柱自由序",
+     "T-D02 已毁不复活",
+     "T-D03 窗口闭合反制/修复",
+     "T-D04 真结局事务原子幂等",
+     "T-D05 首次高原意识无永久寂灭奖励前置"
+    ]
+   },
+   {
+    "stage": "IMPL-E",
+    "name": "本源属性点账本 + 分配 + 替换 + 旧档",
+    "items": [
+     "c05AttributeGrowth 账本（单位整数）",
+     "分配 UI/API",
+     "铜钱→属性替换（86 项一次性+20 重复）",
+     "在线/离线结算",
+     "旧档兼容（四态）",
+     "终局 HUD"
+    ],
+    "tests": [
+     "T-E01 账本守恒",
+     "T-E02 0.6 不取整累积",
+     "T-E03 面板加法不重复注入",
+     "T-E04 铜钱/属性不双发",
+     "T-E05 旧档四态",
+     "T-E06 安全整数/有限性"
+    ]
+   },
+   {
+    "stage": "FINAL",
+    "name": "完整路线与集中验收",
+    "items": [
+     "最低主线/正常探索/100%/双结局/旧档/导入导出",
+     "72+ 合法场景",
+     "DEFERRED 项全部关闭"
+    ],
+    "tests": [
+     "T-F01..T-F10 完整回归"
+    ]
+   }
+  ],
+  "activationPolicy": {
+   "rule": "IMPL-A~D 期间新增属性奖励必须先以「待领取权益」或等价延迟发放机制挂账，待 IMPL-E 账本上线后一次性补发且不重复；禁止在账本未上线时以铜钱/旧字段代发",
+   "provisionalEntitlement": "pendingC05AttrEntitlements[] (legal completion recorded, not paid) → IMPL-E claim idempotent",
+   "mustNotLoseOrDouble": true
+  }
+ }
+}

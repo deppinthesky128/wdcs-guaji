@@ -1,0 +1,201 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-FROZEN-CONFIG-01",
+ "status": "FORMAL_FROZEN_CONFIG",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "auditBaselineCommit": "1682a568270eabd68918074196b265d4ddc2528a",
+ "generatedAt": "2026-12-18T01:30:00+08:00",
+ "verificationMethod": "CONFIG_FROZEN_FROM_AUDIT_AND_CANDIDATE; runtime effects of unimplemented systems are DEFERRED_TO_IMPL",
+ "records": {
+  "rows": [
+   {
+    "kind": "map",
+    "productionId": "xii_m22_myriad_ancestor_altar_periphery",
+    "confirmed": true,
+    "note": "XII-22 万祖祭坛外围"
+   },
+   {
+    "kind": "map",
+    "productionId": "xii_m23_ten_ancestor_oblivion_hall",
+    "confirmed": true,
+    "note": "XII-23 十祖寂灭殿"
+   },
+   {
+    "kind": "map",
+    "productionId": "xii_m24_primordial_ultimate_altar",
+    "confirmed": true,
+    "note": "XII-24 原初终极祭坛"
+   },
+   {
+    "kind": "node_legacy",
+    "productionId": "node_v12_m22_sage_assembly_altar",
+    "confirmed": true,
+    "note": "保留 ID、道痕 4、首赏改为 4 属性点"
+   },
+   {
+    "kind": "node_legacy",
+    "productionId": "node_v12_m23_revival_trace_verify",
+    "confirmed": true,
+    "note": "保留 ID、道痕 5、首赏 12 属性点"
+   },
+   {
+    "kind": "node_legacy",
+    "productionId": "node_v12_m24_coffin_ash_probe",
+    "confirmed": true,
+    "note": "保留 ID、道痕 2、首赏 20 属性点"
+   },
+   {
+    "kind": "quest",
+    "productionId": "q_v12_ch7_01_altar_periphery",
+    "confirmed": true
+   },
+   {
+    "kind": "quest",
+    "productionId": "q_v12_ch7_02_ten_ancestors",
+    "confirmed": true
+   },
+   {
+    "kind": "quest",
+    "productionId": "q_v12_ch7_03_ultimate_altar_finale",
+    "confirmed": true
+   },
+   {
+    "kind": "monster_boss",
+    "productionId": "v12_boss_anlan_altar_protector",
+    "confirmed": true,
+    "note": "祭道·安澜（祭坛护法）"
+   },
+   {
+    "kind": "monster_boss",
+    "productionId": "v12_boss_ancestor_01_gaoyang",
+    "confirmed": true,
+    "note": "诡异始祖·高阳"
+   },
+   {
+    "kind": "monster_boss",
+    "productionId": "v12_boss_ancestor_02_cangyuan",
+    "confirmed": true,
+    "note": "诡异始祖·沧渊"
+   },
+   {
+    "kind": "monster_boss",
+    "productionId": "v12_boss_ancestor_03_moshu",
+    "confirmed": true,
+    "note": "诡异始祖·墨殊"
+   },
+   {
+    "kind": "monster_boss",
+    "productionId": "v12_boss_ancestor_04_qijin",
+    "confirmed": true,
+    "note": "诡异始祖·祁烬"
+   },
+   {
+    "kind": "monster_boss",
+    "productionId": "v12_boss_ancestor_05_huanyou",
+    "confirmed": true,
+    "note": "诡异始祖·桓幽"
+   },
+   {
+    "kind": "monster_boss",
+    "productionId": "v12_boss_ancestor_06_loushang",
+    "confirmed": true,
+    "note": "诡异始祖·娄殇"
+   },
+   {
+    "kind": "monster_boss",
+    "productionId": "v12_boss_ancestor_07_mingyan",
+    "confirmed": true,
+    "note": "诡异始祖·冥衍"
+   },
+   {
+    "kind": "monster_boss",
+    "productionId": "v12_boss_ancestor_08_xue",
+    "confirmed": true,
+    "note": "诡异始祖·胥厄"
+   },
+   {
+    "kind": "monster_boss",
+    "productionId": "v12_boss_ancestor_09_chaoji",
+    "confirmed": true,
+    "note": "诡异始祖·晁寂"
+   },
+   {
+    "kind": "monster_boss",
+    "productionId": "v12_boss_ancestor_10_kuihuang",
+    "confirmed": true,
+    "note": "诡异始祖·夔荒"
+   },
+   {
+    "kind": "monster_boss",
+    "productionId": "v12_boss_plateau_consciousness",
+    "confirmed": true,
+    "note": "高原意识（原初终极祭坛）"
+   },
+   {
+    "kind": "monster_normal",
+    "productionId": "v12_mob_altar_zealot_emperor",
+    "confirmed": true
+   },
+   {
+    "kind": "altar_index",
+    "productionId": null,
+    "confirmed": "index_only_0_to_3",
+    "note": "生产无独立祭柱 ID；candidateId altar_source_* 为配置层别名，不得当作生产 ID"
+   },
+   {
+    "kind": "reward_source",
+    "productionId": "VOLUME12_DAO_TRACE_REWARD_SOURCES (22-24)",
+    "confirmed": true,
+    "note": "16 行合计 34 点，保留不变"
+   },
+   {
+    "kind": "authority",
+    "productionId": "P7/P8/P9/P10",
+    "confirmed": true,
+    "note": "与审计一致；C02 仍需 r29_jidao_deep"
+   }
+  ],
+  "conflicts": [
+   {
+    "id": "ID-01",
+    "issue": "候选 altar_source_flesh/primordial/consciousness/restoration 在生产不存在独立 ID",
+    "resolution": "作为配置层 candidateId 冻结；生产索引 0..3 保持；IMPL-D 若需独立节点 ID 必须新增注册并走迁移"
+   },
+   {
+    "id": "ID-02",
+    "issue": "候选机关奖励 report 258 vs JSON 246 vs 正式 486",
+    "resolution": "以统一权威账本 puzzle_stage 41 行 486 点为唯一来源（GPT 允许重校准预算）"
+   },
+   {
+    "id": "ID-03",
+    "issue": "候选十祖重复 报告 336/224 vs JSON 345/230",
+    "resolution": "正式采用 JSON 数值 345/轮、230 点/h 理论上限并披露差异"
+   },
+   {
+    "id": "ID-04",
+    "issue": "候选装备强化 +10~+20 无可达生产入口",
+    "resolution": "装备强化等级读取存在，但无升级函数/资源成本实现；标记 DEFERRED_TO_IMPL，需 IMPL-B/D 前补核或改用无强化面板重新校准 Boss"
+   },
+   {
+    "id": "ID-05",
+    "issue": "候选成长面板使用的 9 件装备来源需核验（尤其 eq_v12_t3_ancestor_crown_armor 由 ch7_02/夔荒产出，不可用于首次挑战）",
+    "resolution": "A 类首次挑战面板不得包含始祖冠甲（候选 A 类已剔除）；正式配置要求 IMPL 前提供合法来源证明表"
+   },
+   {
+    "id": "ID-06",
+    "issue": "候选 summary 称 108/108 WIN 但 extreme 16 含 LOSS/TIMEOUT/BLOCKED 各 1",
+    "resolution": "正式报告如实记录 108/108 base WIN；extreme 为 WIN13/LOSS1/TIMEOUT1/BLOCKED1（保留候选原文）"
+   },
+   {
+    "id": "ID-07",
+    "issue": "候选 34,730? n/a — 一次性预算 2585 偏低",
+    "resolution": "GPT 裁决重校准 → 34,730 点（G6 均衡 +20.80%）"
+   }
+  ],
+  "summary": {
+   "confirmedProductionIds": 24,
+   "conflicts": 7,
+   "candidateFilesArchived": 18
+  }
+ }
+}

@@ -1,0 +1,471 @@
+{
+  "stage": "Stage XII-CONTENT-05-DESIGN-02-BALANCE",
+  "status": "CANDIDATE_NOT_FROZEN",
+  "productionBaseCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+  "auditBranchCommit": "1682a568",
+  "localSourceFormulaRefCommit": "09018224fbd7d4f066199d219cfc94a52f22ab71",
+  "verificationMethod": "FORMULA_ESTIMATE",
+  "dataAvailabilityNote": "Sandbox lacks audit/xii-content-05-baseline-01 (15 baseline JSONs); exact G1-G6 panels, Boss baselines, altar constants, and audit findings come verbatim from attached Stage-XII-CONTENT-05-AUDIT-01.md; statsSystem.ts / v12ScalingMath.ts / volume12WorldData.ts formulas read from local audit/xii-content-04-baseline-01 (09018224).",
+  "timeWindowsHours": [
+    1,
+    8,
+    24,
+    72,
+    168,
+    720,
+    2160
+  ],
+  "hourlyRates": {
+    "只刷普通怪_zealot_emperor": 86.4,
+    "只刷护法安澜_altar_protector": 18.0,
+    "十祖轮转_10祖串行单轮5400s": 230.0,
+    "重复探索_8节点单槽轮换": 52.0,
+    "Boss与探索混合_真结局前": 115.0,
+    "暂封黑暗后成长_十祖仍存": 115.0,
+    "真结局后成长_十祖永久寂灭": 75.0
+  },
+  "singleSlotMutexRule": "严格按单槽活动互斥计算，禁止把普通怪/护法/十祖/探索时薪简单相加",
+  "rows": [
+    {
+      "mode": "只刷普通怪_zealot_emperor",
+      "hours": 1,
+      "days": 0.04,
+      "attrPointsPerHour": 86.4,
+      "totalAttrPoints": 86.4,
+      "avgPctGainVsG6": 0.05,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "只刷普通怪_zealot_emperor",
+      "hours": 8,
+      "days": 0.33,
+      "attrPointsPerHour": 86.4,
+      "totalAttrPoints": 691.2,
+      "avgPctGainVsG6": 0.41,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "只刷普通怪_zealot_emperor",
+      "hours": 24,
+      "days": 1.0,
+      "attrPointsPerHour": 86.4,
+      "totalAttrPoints": 2073.6,
+      "avgPctGainVsG6": 1.24,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "只刷普通怪_zealot_emperor",
+      "hours": 72,
+      "days": 3.0,
+      "attrPointsPerHour": 86.4,
+      "totalAttrPoints": 6220.8,
+      "avgPctGainVsG6": 3.73,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "只刷普通怪_zealot_emperor",
+      "hours": 168,
+      "days": 7.0,
+      "attrPointsPerHour": 86.4,
+      "totalAttrPoints": 14515.2,
+      "avgPctGainVsG6": 8.7,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "只刷普通怪_zealot_emperor",
+      "hours": 720,
+      "days": 30.0,
+      "attrPointsPerHour": 86.4,
+      "totalAttrPoints": 62208.0,
+      "avgPctGainVsG6": 37.28,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "只刷普通怪_zealot_emperor",
+      "hours": 2160,
+      "days": 90.0,
+      "attrPointsPerHour": 86.4,
+      "totalAttrPoints": 186624.0,
+      "avgPctGainVsG6": 111.83,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "只刷护法安澜_altar_protector",
+      "hours": 1,
+      "days": 0.04,
+      "attrPointsPerHour": 18.0,
+      "totalAttrPoints": 18.0,
+      "avgPctGainVsG6": 0.01,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "只刷护法安澜_altar_protector",
+      "hours": 8,
+      "days": 0.33,
+      "attrPointsPerHour": 18.0,
+      "totalAttrPoints": 144.0,
+      "avgPctGainVsG6": 0.09,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "只刷护法安澜_altar_protector",
+      "hours": 24,
+      "days": 1.0,
+      "attrPointsPerHour": 18.0,
+      "totalAttrPoints": 432.0,
+      "avgPctGainVsG6": 0.26,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "只刷护法安澜_altar_protector",
+      "hours": 72,
+      "days": 3.0,
+      "attrPointsPerHour": 18.0,
+      "totalAttrPoints": 1296.0,
+      "avgPctGainVsG6": 0.78,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "只刷护法安澜_altar_protector",
+      "hours": 168,
+      "days": 7.0,
+      "attrPointsPerHour": 18.0,
+      "totalAttrPoints": 3024.0,
+      "avgPctGainVsG6": 1.81,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "只刷护法安澜_altar_protector",
+      "hours": 720,
+      "days": 30.0,
+      "attrPointsPerHour": 18.0,
+      "totalAttrPoints": 12960.0,
+      "avgPctGainVsG6": 7.77,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "只刷护法安澜_altar_protector",
+      "hours": 2160,
+      "days": 90.0,
+      "attrPointsPerHour": 18.0,
+      "totalAttrPoints": 38880.0,
+      "avgPctGainVsG6": 23.3,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "十祖轮转_10祖串行单轮5400s",
+      "hours": 1,
+      "days": 0.04,
+      "attrPointsPerHour": 230.0,
+      "totalAttrPoints": 230.0,
+      "avgPctGainVsG6": 0.14,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "十祖轮转_10祖串行单轮5400s",
+      "hours": 8,
+      "days": 0.33,
+      "attrPointsPerHour": 230.0,
+      "totalAttrPoints": 1840.0,
+      "avgPctGainVsG6": 1.1,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "十祖轮转_10祖串行单轮5400s",
+      "hours": 24,
+      "days": 1.0,
+      "attrPointsPerHour": 230.0,
+      "totalAttrPoints": 5520.0,
+      "avgPctGainVsG6": 3.31,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "十祖轮转_10祖串行单轮5400s",
+      "hours": 72,
+      "days": 3.0,
+      "attrPointsPerHour": 230.0,
+      "totalAttrPoints": 16560.0,
+      "avgPctGainVsG6": 9.92,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "十祖轮转_10祖串行单轮5400s",
+      "hours": 168,
+      "days": 7.0,
+      "attrPointsPerHour": 230.0,
+      "totalAttrPoints": 38640.0,
+      "avgPctGainVsG6": 23.15,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "十祖轮转_10祖串行单轮5400s",
+      "hours": 720,
+      "days": 30.0,
+      "attrPointsPerHour": 230.0,
+      "totalAttrPoints": 165600.0,
+      "avgPctGainVsG6": 99.23,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "十祖轮转_10祖串行单轮5400s",
+      "hours": 2160,
+      "days": 90.0,
+      "attrPointsPerHour": 230.0,
+      "totalAttrPoints": 496800.0,
+      "avgPctGainVsG6": 297.69,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "重复探索_8节点单槽轮换",
+      "hours": 1,
+      "days": 0.04,
+      "attrPointsPerHour": 52.0,
+      "totalAttrPoints": 52.0,
+      "avgPctGainVsG6": 0.03,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "重复探索_8节点单槽轮换",
+      "hours": 8,
+      "days": 0.33,
+      "attrPointsPerHour": 52.0,
+      "totalAttrPoints": 416.0,
+      "avgPctGainVsG6": 0.25,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "重复探索_8节点单槽轮换",
+      "hours": 24,
+      "days": 1.0,
+      "attrPointsPerHour": 52.0,
+      "totalAttrPoints": 1248.0,
+      "avgPctGainVsG6": 0.75,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "重复探索_8节点单槽轮换",
+      "hours": 72,
+      "days": 3.0,
+      "attrPointsPerHour": 52.0,
+      "totalAttrPoints": 3744.0,
+      "avgPctGainVsG6": 2.24,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "重复探索_8节点单槽轮换",
+      "hours": 168,
+      "days": 7.0,
+      "attrPointsPerHour": 52.0,
+      "totalAttrPoints": 8736.0,
+      "avgPctGainVsG6": 5.23,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "重复探索_8节点单槽轮换",
+      "hours": 720,
+      "days": 30.0,
+      "attrPointsPerHour": 52.0,
+      "totalAttrPoints": 37440.0,
+      "avgPctGainVsG6": 22.43,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "重复探索_8节点单槽轮换",
+      "hours": 2160,
+      "days": 90.0,
+      "attrPointsPerHour": 52.0,
+      "totalAttrPoints": 112320.0,
+      "avgPctGainVsG6": 67.3,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "Boss与探索混合_真结局前",
+      "hours": 1,
+      "days": 0.04,
+      "attrPointsPerHour": 115.0,
+      "totalAttrPoints": 115.0,
+      "avgPctGainVsG6": 0.07,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "Boss与探索混合_真结局前",
+      "hours": 8,
+      "days": 0.33,
+      "attrPointsPerHour": 115.0,
+      "totalAttrPoints": 920.0,
+      "avgPctGainVsG6": 0.55,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "Boss与探索混合_真结局前",
+      "hours": 24,
+      "days": 1.0,
+      "attrPointsPerHour": 115.0,
+      "totalAttrPoints": 2760.0,
+      "avgPctGainVsG6": 1.65,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "Boss与探索混合_真结局前",
+      "hours": 72,
+      "days": 3.0,
+      "attrPointsPerHour": 115.0,
+      "totalAttrPoints": 8280.0,
+      "avgPctGainVsG6": 4.96,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "Boss与探索混合_真结局前",
+      "hours": 168,
+      "days": 7.0,
+      "attrPointsPerHour": 115.0,
+      "totalAttrPoints": 19320.0,
+      "avgPctGainVsG6": 11.58,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "Boss与探索混合_真结局前",
+      "hours": 720,
+      "days": 30.0,
+      "attrPointsPerHour": 115.0,
+      "totalAttrPoints": 82800.0,
+      "avgPctGainVsG6": 49.62,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "Boss与探索混合_真结局前",
+      "hours": 2160,
+      "days": 90.0,
+      "attrPointsPerHour": 115.0,
+      "totalAttrPoints": 248400.0,
+      "avgPctGainVsG6": 148.85,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "暂封黑暗后成长_十祖仍存",
+      "hours": 1,
+      "days": 0.04,
+      "attrPointsPerHour": 115.0,
+      "totalAttrPoints": 115.0,
+      "avgPctGainVsG6": 0.07,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "暂封黑暗后成长_十祖仍存",
+      "hours": 8,
+      "days": 0.33,
+      "attrPointsPerHour": 115.0,
+      "totalAttrPoints": 920.0,
+      "avgPctGainVsG6": 0.55,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "暂封黑暗后成长_十祖仍存",
+      "hours": 24,
+      "days": 1.0,
+      "attrPointsPerHour": 115.0,
+      "totalAttrPoints": 2760.0,
+      "avgPctGainVsG6": 1.65,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "暂封黑暗后成长_十祖仍存",
+      "hours": 72,
+      "days": 3.0,
+      "attrPointsPerHour": 115.0,
+      "totalAttrPoints": 8280.0,
+      "avgPctGainVsG6": 4.96,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "暂封黑暗后成长_十祖仍存",
+      "hours": 168,
+      "days": 7.0,
+      "attrPointsPerHour": 115.0,
+      "totalAttrPoints": 19320.0,
+      "avgPctGainVsG6": 11.58,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "暂封黑暗后成长_十祖仍存",
+      "hours": 720,
+      "days": 30.0,
+      "attrPointsPerHour": 115.0,
+      "totalAttrPoints": 82800.0,
+      "avgPctGainVsG6": 49.62,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "暂封黑暗后成长_十祖仍存",
+      "hours": 2160,
+      "days": 90.0,
+      "attrPointsPerHour": 115.0,
+      "totalAttrPoints": 248400.0,
+      "avgPctGainVsG6": 148.85,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "真结局后成长_十祖永久寂灭",
+      "hours": 1,
+      "days": 0.04,
+      "attrPointsPerHour": 75.0,
+      "totalAttrPoints": 75.0,
+      "avgPctGainVsG6": 0.04,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "真结局后成长_十祖永久寂灭",
+      "hours": 8,
+      "days": 0.33,
+      "attrPointsPerHour": 75.0,
+      "totalAttrPoints": 600.0,
+      "avgPctGainVsG6": 0.36,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "真结局后成长_十祖永久寂灭",
+      "hours": 24,
+      "days": 1.0,
+      "attrPointsPerHour": 75.0,
+      "totalAttrPoints": 1800.0,
+      "avgPctGainVsG6": 1.08,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "真结局后成长_十祖永久寂灭",
+      "hours": 72,
+      "days": 3.0,
+      "attrPointsPerHour": 75.0,
+      "totalAttrPoints": 5400.0,
+      "avgPctGainVsG6": 3.24,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "真结局后成长_十祖永久寂灭",
+      "hours": 168,
+      "days": 7.0,
+      "attrPointsPerHour": 75.0,
+      "totalAttrPoints": 12600.0,
+      "avgPctGainVsG6": 7.55,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "真结局后成长_十祖永久寂灭",
+      "hours": 720,
+      "days": 30.0,
+      "attrPointsPerHour": 75.0,
+      "totalAttrPoints": 54000.0,
+      "avgPctGainVsG6": 32.36,
+      "singleSlotMutexVerified": true
+    },
+    {
+      "mode": "真结局后成长_十祖永久寂灭",
+      "hours": 2160,
+      "days": 90.0,
+      "attrPointsPerHour": 75.0,
+      "totalAttrPoints": 162000.0,
+      "avgPctGainVsG6": 97.07,
+      "singleSlotMutexVerified": true
+    }
+  ]
+}

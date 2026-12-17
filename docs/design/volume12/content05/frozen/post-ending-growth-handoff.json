@@ -1,0 +1,88 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-FROZEN-CONFIG-01",
+ "status": "FORMAL_FROZEN_CONFIG",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "auditBaselineCommit": "1682a568270eabd68918074196b265d4ddc2528a",
+ "generatedAt": "2026-12-18T01:30:00+08:00",
+ "verificationMethod": "CONFIG_FROZEN_FROM_AUDIT_AND_CANDIDATE; runtime effects of unimplemented systems are DEFERRED_TO_IMPL",
+ "records": {
+  "principle": "真结局不得成为长期成长经济惩罚；永久寂灭后严禁重开十祖本体；真结局后最优成长效率原则上不低于真结局前合理混合收益；具体新增终局后玩法由 CONTENT-06 负责（本阶段不新增地图/怪物）。",
+  "existingPostEndingChannels": [
+   {
+    "channel": "XII-22 祭坛狂信诡帝重复战斗",
+    "ratePerHour": 86.4,
+    "verifiedInProduction": "CHANNEL_EXISTS; points ledger pending IMPL-E",
+    "needsContent06": false
+   },
+   {
+    "channel": "8 处重复探索节点单槽轮换",
+    "ratePerHour": 106.97,
+    "verifiedInProduction": "NODES_PLANNED_IMPL_A; repeat settlement pending IMPL-E",
+    "needsContent06": false
+   },
+   {
+    "channel": "护法安澜周期再战（3600s）",
+    "ratePerHour": 18,
+    "verifiedInProduction": "BOSS_EXISTS; 真结局后是否可继续挑战需 CONTENT-06 核验只读锁定范围",
+    "needsContent06": "verify"
+   },
+   {
+    "channel": "十祖本体再战",
+    "ratePerHour": 0,
+    "verifiedInProduction": "PROHIBITED_AFTER_TERMINATION",
+    "needsContent06": false
+   }
+  ],
+  "schedule": {
+   "preEndingOptimal": {
+    "horizonSec": 5400,
+    "ancestorActionSec": 816,
+    "ancestorPoints": 345,
+    "protectorActionSec": 30,
+    "protectorPoints": 18,
+    "explorationFillerSec": 4554,
+    "explorationFillerPoints": 135.32,
+    "totalPoints": 498.32,
+    "ratePerHour": 332.21,
+    "assumptions": [
+     "十祖按 Class B 估算 TTK 合计 795.8s + 10×2s 切换 = 816s（CANDIDATE_FORMULA_ESTIMATE）",
+     "护法每 3600s 可再战 1 次，动作 30s",
+     "剩余时间以单槽最优填充：8 节点重复探索循环（78点/2625s）",
+     "忽略死亡重试、补药、跨图移动额外耗时与人工操作延迟 → 属理论上限调度，不是实测时薪"
+    ]
+   },
+   "postEndingExistingOptimal": {
+    "horizonSec": 5400,
+    "protectorPoints": 18,
+    "explorationFillerSec": 5370,
+    "explorationFillerPoints": 159.56,
+    "totalPoints": 177.56,
+    "ratePerHour": 118.38,
+    "ancestorBlocked": true,
+    "note": "仅计入真结局后已确认可用的既有渠道（护法 + 重复探索 + 狂信诡帝（低于探索，取探索））"
+   },
+   "gapRatio": 2.81
+  },
+  "gap": {
+   "preEndingOptimalRate": 332.21,
+   "postEndingExistingOptimalRate": 118.38,
+   "ratio": 2.81,
+   "text": "按单槽调度模型，真结局前最优混合约 332.21 点/h，现有真结局后渠道上限约 118.38 点/h（缺口约 2.81×）；CONTENT-06 需补齐高阶持续渠道。"
+  },
+  "content06Handoff": {
+   "placeholderName": "诸世净化·黑暗本源残余",
+   "status": "PLACEHOLDER_ONLY_NOT_IMPLEMENTED_IN_C05",
+   "targetOptimalRatePerHour": ">= 333",
+   "minimumFloorPerHour": 230,
+   "mustNotBeAncestorRevival": true,
+   "mustNotBreakTrueEnding": true,
+   "mustNotAddMapOrMonsterInC05": true,
+   "notes": [
+    "目标下限 230 为十祖理论单轮基准；建议达到 332 以消除最优玩家惩罚",
+    "是否将护法/探索/净化通道设为互斥或并行由 CONTENT-06 裁决"
+   ]
+  },
+  "legacyAchievementGap": "ach_v12_true_ending_shatter_origin 200M/300 属性点漏发属 CONTENT-06"
+ }
+}

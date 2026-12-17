@@ -1,0 +1,88 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-FROZEN-CONFIG-01",
+ "status": "FORMAL_FROZEN_CONFIG",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "auditBaselineCommit": "1682a568270eabd68918074196b265d4ddc2528a",
+ "generatedAt": "2026-12-18T01:30:00+08:00",
+ "verificationMethod": "CONFIG_FROZEN_FROM_AUDIT_AND_CANDIDATE; runtime effects of unimplemented systems are DEFERRED_TO_IMPL",
+ "verificationStatus": "CANDIDATE_FORMULA_ESTIMATE_NOT_RUNTIME_VERIFIED",
+ "records": {
+  "bossId": "v12_boss_plateau_consciousness",
+  "name": "高原意识（原初终极祭坛）",
+  "onlineOnly": true,
+  "isolatedFromXii21Echo": true,
+  "frozenStats": {
+   "level": 370,
+   "hp": 3.6e+31,
+   "atk": 4.4e+28,
+   "def": 1e+29,
+   "attackSpeed": 1.65,
+   "hitRate": 0.99,
+   "dodgeRate": 0.35,
+   "critRate": 0.48,
+   "critDmg": 2.3,
+   "critDmgReduction": 0.72,
+   "ignoreDefRate": 0.72,
+   "ignoreDodgeRate": 0.72
+  },
+  "phases4": [
+   {
+    "phase": 1,
+    "name": "万古意识凝聚",
+    "hpRange": "100%–72%",
+    "shieldRatio": 0,
+    "healRatio": 0,
+    "mech": "每 15s 意识凝缩，减伤 +15%（持续 4s）"
+   },
+   {
+    "phase": 2,
+    "name": "原初物质共振",
+    "hpRange": "72%–42%",
+    "shieldRatio": 0.14,
+    "healRatio": 0.04,
+    "mech": "共振脉冲 + 附加 9.0*(1-res) 侵蚀"
+   },
+   {
+    "phase": 3,
+    "name": "诸世意识压制",
+    "hpRange": "42%–18%",
+    "shieldRatio": 0.16,
+    "healRatio": 0.05,
+    "mech": "玩家输出 -20%（持续 5s），ATK +15%"
+   },
+   {
+    "phase": 4,
+    "name": "高原最后意志",
+    "hpRange": "18%–0%",
+    "shieldRatio": 0.18,
+    "healRatio": 0.06,
+    "mech": "ATK +25%，限 2 次有限反击（各 5% 玩家 MaxHP）"
+   }
+  ],
+  "prepEffects": {
+   "K08_四源结构解构": "节点外围防护与阶段护盾 -15%",
+   "K09_高原修复逆演": "高原意识阶段回血 -25%",
+   "K10_原初破源推演": "意识凝缩减伤与共振侵蚀 -30%"
+  },
+  "hardCaps": {
+   "maxHealBudgetRatio": 0.16,
+   "maxShieldBudgetRatio": 0.5,
+   "phaseInvulnSec": 1.2
+  },
+  "requiredAuthority": "P10",
+  "legalEntry": "XII-24 地图 + P10 + C01–C10 + 主动触发终局战 + 4 祭柱全毁（readyForFinalBoss）",
+  "firstKillAttrPoints": 6500,
+  "rewardSourceId": "c05_ledger_plateau_consciousness_first",
+  "dropsKept": [
+   {
+    "itemId": "mat_v12_primordial_l2_sample",
+    "chance": 1,
+    "minQty": 5,
+    "maxQty": 8,
+    "note": "仅终局态，不计入首次挑战前L2供给"
+   }
+  ],
+  "defeatByNormalCombat": false
+ }
+}

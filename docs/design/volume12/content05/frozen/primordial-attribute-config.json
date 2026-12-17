@@ -1,0 +1,73 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-FROZEN-CONFIG-01",
+ "status": "FORMAL_FROZEN_CONFIG",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "auditBaselineCommit": "1682a568270eabd68918074196b265d4ddc2528a",
+ "generatedAt": "2026-12-18T01:30:00+08:00",
+ "verificationMethod": "CONFIG_FROZEN_FROM_AUDIT_AND_CANDIDATE; runtime effects of unimplemented systems are DEFERRED_TO_IMPL",
+ "records": {
+  "resource": {
+   "cn": "本源属性点",
+   "en": "Primordial Attribute Points",
+   "internalKeyProposal": "volume12.c05AttributeGrowth",
+   "ledgerId": "c05_source_attr_point"
+  },
+  "independence": {
+   "fromCopper": "禁止兑换",
+   "fromDaoTrace": "禁止兑换",
+   "fromBaseAttributePoints": "禁止兑换",
+   "fromExploreStatBonusesLedger": "独立权威账本，不与 v12ExploreStatBonuses 账本合并；只在面板计算时经 post-M_panel 加法通道汇总",
+   "noMutualExchange": true
+  },
+  "unitValuesPerPoint": {
+   "attack": 1.6e+24,
+   "defense": 5.2e+24,
+   "maxHp": 5.2e+25,
+   "note": "1 点只能选择其中一项属性；数值为加法固定值，不经 M_panel 乘区"
+  },
+  "unitSemantics": "1 本源属性点 = 10 内部记账单位（整数）；属性分配仅允许消耗完整点数（10 单位）；击杀等小数收益以单位整数入账，不向上取整、不用浮点累加。",
+  "ledgerSchema": {
+   "fields": [
+    "c05AttributeGrowth.totalEarnedUnits",
+    "c05AttributeGrowth.unallocatedUnits",
+    "c05AttributeGrowth.allocated.attack",
+    "c05AttributeGrowth.allocated.defense",
+    "c05AttributeGrowth.allocated.health"
+   ],
+   "invariants": [
+    "totalEarnedUnits === unallocatedUnits + (allocated.attack+allocated.defense+allocated.health)*10",
+    "所有字段为非负安全整数",
+    "totalEarnedUnits 只增不减",
+    "allocated.* 仅通过显式分配/授权的重置操作改变（本阶段不开放免费重置）"
+   ]
+  },
+  "injection": {
+   "channel": "post_m_panel_additive",
+   "formula": "finalAtk = round(basePanel.atk*M_panel)+v11FixedDelta.atk+v12ExploreAtk + allocated.attack*1.6e24; finalDef = ... + allocated.defense*5.2e24; finalMaxHp = ... + allocated.health*5.2e25",
+   "reuseProductionField": "c05 delta 可与 v12ExploreStatBonuses 在同一 post-M_panel 加法项合并注入，但账本独立、不可写回 v12ExploreStatBonuses 作为唯一真源",
+   "deterministic": "由合法分配记录确定性计算，不因反复调用 computeDerivedStats 累加；导入存档不重复注入",
+   "noGlobalFormulaChange": true,
+   "productionAnchors": [
+    "statsSystem.ts:1156-1174 (v12ExploreStatBonuses post-M_panel additive)",
+    "statsSystem.ts:474 (enhanceLevel multiplier)",
+    "statsSystem.ts:621-624 (base attribute legacy conversion)"
+   ]
+  },
+  "precision": {
+   "countersSafeInteger": true,
+   "statValuesFinite": true,
+   "note": "属性值以 1e24–1e25 单位加法注入 1e29 量级面板，远高于 float64 ULP（~1e13）",
+   "longTermMaxPointsAt365d": 657000
+  },
+  "prohibited": [
+   "普通属性点/铜钱/道痕互换",
+   "浮点长期累加 0.6",
+   "每次击杀向上取整为 1 点",
+   "将本源属性点与 v12ExploreStatBonuses 历史探索属性混为同一账本",
+   "自动分配",
+   "本阶段开放免费无限洗点",
+   "通过重复调用面板计算累加属性"
+  ]
+ }
+}

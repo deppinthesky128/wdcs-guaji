@@ -1,0 +1,153 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-FROZEN-CONFIG-01",
+ "status": "FORMAL_FROZEN_CONFIG",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "auditBaselineCommit": "1682a568270eabd68918074196b265d4ddc2528a",
+ "generatedAt": "2026-12-18T01:30:00+08:00",
+ "verificationMethod": "CONFIG_FROZEN_FROM_AUDIT_AND_CANDIDATE; runtime effects of unimplemented systems are DEFERRED_TO_IMPL",
+ "notes": [
+  "候选 side-quest 报告声明 newTitles 0/newAchievements 0；终局纪念成就留 CONTENT-06。"
+ ],
+ "records": {
+  "relics": [
+   {
+    "relicId": "relic_xii_c05_01",
+    "name": "诸天征战令",
+    "description": "远征军统领的号令令牌，正面刻「诸天征战」，背面留有一道未能归乡的刀痕。",
+    "sourceQuestId": "q_v12_c05_side_01",
+    "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+    "statBonus": {},
+    "collectionOnly": true,
+    "zeroPermanentAttr": true,
+    "newTitleId": null,
+    "newAchievementId": null,
+    "note": "CONTENT-05 不新增称号/成就；遗物仅作收藏与叙事，不提供属性、不锁定真结局"
+   },
+   {
+    "relicId": "relic_xii_c05_02",
+    "name": "先贤未竟帖",
+    "description": "六位先贤合写的一纸短帖，末尾留着半句话：「愿后来者不必独行」。",
+    "sourceQuestId": "q_v12_c05_side_02",
+    "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+    "statBonus": {},
+    "collectionOnly": true,
+    "zeroPermanentAttr": true,
+    "newTitleId": null,
+    "newAchievementId": null,
+    "note": "CONTENT-05 不新增称号/成就；遗物仅作收藏与叙事，不提供属性、不锁定真结局"
+   },
+   {
+    "relicId": "relic_xii_c05_03",
+    "name": "逆祭黑符",
+    "description": "以祭坛铭文反刻而成的符箓，触之微凉，似能扰乱黑暗大祭的节律。",
+    "sourceQuestId": "q_v12_c05_side_03",
+    "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+    "statBonus": {},
+    "collectionOnly": true,
+    "zeroPermanentAttr": true,
+    "newTitleId": null,
+    "newAchievementId": null,
+    "note": "CONTENT-05 不新增称号/成就；遗物仅作收藏与叙事，不提供属性、不锁定真结局"
+   },
+   {
+    "relicId": "relic_xii_c05_04",
+    "name": "始祖源血瓶",
+    "description": "封存着一缕始祖源灰的细颈瓶，灰烬在瓶中缓慢聚散，却始终不灭。",
+    "sourceQuestId": "q_v12_c05_side_04",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "statBonus": {},
+    "collectionOnly": true,
+    "zeroPermanentAttr": true,
+    "newTitleId": null,
+    "newAchievementId": null,
+    "note": "CONTENT-05 不新增称号/成就；遗物仅作收藏与叙事，不提供属性、不锁定真结局"
+   },
+   {
+    "relicId": "relic_xii_c05_05",
+    "name": "万古道统残卷",
+    "description": "残卷记录十祖道统的只言片语，卷末批注：「道统可灭，执念难消」。",
+    "sourceQuestId": "q_v12_c05_side_05",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "statBonus": {},
+    "collectionOnly": true,
+    "zeroPermanentAttr": true,
+    "newTitleId": null,
+    "newAchievementId": null,
+    "note": "CONTENT-05 不新增称号/成就；遗物仅作收藏与叙事，不提供属性、不锁定真结局"
+   },
+   {
+    "relicId": "relic_xii_c05_06",
+    "name": "轮回灰烬",
+    "description": "一小袋自战场遗甲缝隙中抖落的灰烬，握在手中能感到似有若无的心跳。",
+    "sourceQuestId": "q_v12_c05_side_06",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "statBonus": {},
+    "collectionOnly": true,
+    "zeroPermanentAttr": true,
+    "newTitleId": null,
+    "newAchievementId": null,
+    "note": "CONTENT-05 不新增称号/成就；遗物仅作收藏与叙事，不提供属性、不锁定真结局"
+   },
+   {
+    "relicId": "relic_xii_c05_07",
+    "name": "高原深脉石",
+    "description": "手稿中夹着的深脉石，表面纹路与高原脉理一致，隐约指向高原更深处。",
+    "sourceQuestId": "q_v12_c05_side_07",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "statBonus": {},
+    "collectionOnly": true,
+    "zeroPermanentAttr": true,
+    "newTitleId": null,
+    "newAchievementId": null,
+    "note": "CONTENT-05 不新增称号/成就；遗物仅作收藏与叙事，不提供属性、不锁定真结局"
+   },
+   {
+    "relicId": "relic_xii_c05_08",
+    "name": "原初物质晶",
+    "description": "一块介于血肉与晶石之间的原初物质结晶，靠近时有微弱的共鸣。",
+    "sourceQuestId": "q_v12_c05_side_08",
+    "mapId": "xii_m24_primordial_ultimate_altar",
+    "statBonus": {},
+    "collectionOnly": true,
+    "zeroPermanentAttr": true,
+    "newTitleId": null,
+    "newAchievementId": null,
+    "note": "CONTENT-05 不新增称号/成就；遗物仅作收藏与叙事，不提供属性、不锁定真结局"
+   },
+   {
+    "relicId": "relic_xii_c05_09",
+    "name": "四源共鸣盘",
+    "description": "四方刻度的共鸣盘，四角温凉不一，对应四枚祭柱的本源属性。",
+    "sourceQuestId": "q_v12_c05_side_09",
+    "mapId": "xii_m24_primordial_ultimate_altar",
+    "statBonus": {},
+    "collectionOnly": true,
+    "zeroPermanentAttr": true,
+    "newTitleId": null,
+    "newAchievementId": null,
+    "note": "CONTENT-05 不新增称号/成就；遗物仅作收藏与叙事，不提供属性、不锁定真结局"
+   },
+   {
+    "relicId": "relic_xii_c05_10",
+    "name": "诸世残响铃",
+    "description": "无风自鸣的小铃，铃声极轻，像遥远诸世仍在回应的残响。",
+    "sourceQuestId": "q_v12_c05_side_10",
+    "mapId": "xii_m24_primordial_ultimate_altar",
+    "statBonus": {},
+    "collectionOnly": true,
+    "zeroPermanentAttr": true,
+    "newTitleId": null,
+    "newAchievementId": null,
+    "note": "CONTENT-05 不新增称号/成就；遗物仅作收藏与叙事，不提供属性、不锁定真结局"
+   }
+  ],
+  "newTitles": [],
+  "newAchievements": [],
+  "totals": {
+   "relics": 10,
+   "titles": 0,
+   "achievements": 0
+  }
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-FROZEN-CONFIG-01",
+ "status": "FORMAL_FROZEN_CONFIG",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "auditBaselineCommit": "1682a568270eabd68918074196b265d4ddc2528a",
+ "generatedAt": "2026-12-18T01:30:00+08:00",
+ "verificationMethod": "CONFIG_FROZEN_FROM_AUDIT_AND_CANDIDATE; runtime effects of unimplemented systems are DEFERRED_TO_IMPL",
+ "records": {
+  "states5": [
+   "存世",
+   "已压制",
+   "复生中",
+   "已重聚",
+   "永久寂灭"
+  ],
+  "stateFieldMapping": {
+   "存世": "ancestorsTracker[id] 无记录或 suppressedCount===0 且 permanentlyTerminated===false",
+   "已压制": "suppressedCount>=1 && permanentlyTerminated===false",
+   "复生中": "被压制后处于 5400s 通用刷新冷却中（bossRespawns[id] 未到期）",
+   "已重聚": "bossRespawns 到期、可再次挑战（无独立第二计时器）",
+   "永久寂灭": "permanentlyTerminated===true（与 shatter_origin 事务绑定，不可逆）"
+  },
+  "effectiveRespawnSec": 5400,
+  "singleTimerRule": "仅沿用 bossRespawns[id] = now + 5400*1000；不新增第二套复生计时器",
+  "noWaitingForMainline": true,
+  "firstSuppressKeepsDaoTrace": true,
+  "firstSuppressAttrPointsEach": 700,
+  "firstSuppressTotalAttrPoints": 7000,
+  "repeatAttrPointsEach": {
+   "v12_boss_ancestor_01_gaoyang": 28,
+   "v12_boss_ancestor_02_cangyuan": 29,
+   "v12_boss_ancestor_03_moshu": 30,
+   "v12_boss_ancestor_04_qijin": 32,
+   "v12_boss_ancestor_05_huanyou": 33,
+   "v12_boss_ancestor_06_loushang": 34,
+   "v12_boss_ancestor_07_mingyan": 36,
+   "v12_boss_ancestor_08_xue": 38,
+   "v12_boss_ancestor_09_chaoji": 40,
+   "v12_boss_ancestor_10_kuihuang": 45
+  },
+  "repeatAttrPointsPerRound": 345,
+  "repeatTheoreticalMaxPerHour": 230,
+  "candidateReportDiscrepancy": {
+   "report": {
+    "perRound": 336,
+    "perHour": 224
+   },
+   "candidateJson": {
+    "perRound": 345,
+    "perHour": 230
+   },
+   "formalAdopted": {
+    "perRound": 345,
+    "perHour": 230
+   }
+  },
+  "perAncestor": [
+   {
+    "bossId": "v12_boss_ancestor_01_gaoyang",
+    "name": "诡异始祖·高阳",
+    "effectiveRespawnSec": 5400,
+    "firstSuppressDaoTrace": 1,
+    "firstSuppressAttrPoints": 700,
+    "repeatSuppressAttrPoints": 28,
+    "combatInnerReverseIsolation": "逆命回溯仅为战斗内机制，不写 ancestorsTracker、不重置刷新、不触发世界复生"
+   },
+   {
+    "bossId": "v12_boss_ancestor_02_cangyuan",
+    "name": "诡异始祖·沧渊",
+    "effectiveRespawnSec": 5400,
+    "firstSuppressDaoTrace": 1,
+    "firstSuppressAttrPoints": 700,
+    "repeatSuppressAttrPoints": 29,
+    "combatInnerReverseIsolation": "逆命回溯仅为战斗内机制，不写 ancestorsTracker、不重置刷新、不触发世界复生"
+   },
+   {
+    "bossId": "v12_boss_ancestor_03_moshu",
+    "name": "诡异始祖·墨殊",
+    "effectiveRespawnSec": 5400,
+    "firstSuppressDaoTrace": 1,
+    "firstSuppressAttrPoints": 700,
+    "repeatSuppressAttrPoints": 30,
+    "combatInnerReverseIsolation": "逆命回溯仅为战斗内机制，不写 ancestorsTracker、不重置刷新、不触发世界复生"
+   },
+   {
+    "bossId": "v12_boss_ancestor_04_qijin",
+    "name": "诡异始祖·祁烬",
+    "effectiveRespawnSec": 5400,
+    "firstSuppressDaoTrace": 1,
+    "firstSuppressAttrPoints": 700,
+    "repeatSuppressAttrPoints": 32,
+    "combatInnerReverseIsolation": "逆命回溯仅为战斗内机制，不写 ancestorsTracker、不重置刷新、不触发世界复生"
+   },
+   {
+    "bossId": "v12_boss_ancestor_05_huanyou",
+    "name": "诡异始祖·桓幽",
+    "effectiveRespawnSec": 5400,
+    "firstSuppressDaoTrace": 1,
+    "firstSuppressAttrPoints": 700,
+    "repeatSuppressAttrPoints": 33,
+    "combatInnerReverseIsolation": "逆命回溯仅为战斗内机制，不写 ancestorsTracker、不重置刷新、不触发世界复生"
+   },
+   {
+    "bossId": "v12_boss_ancestor_06_loushang",
+    "name": "诡异始祖·娄殇",
+    "effectiveRespawnSec": 5400,
+    "firstSuppressDaoTrace": 1,
+    "firstSuppressAttrPoints": 700,
+    "repeatSuppressAttrPoints": 34,
+    "combatInnerReverseIsolation": "逆命回溯仅为战斗内机制，不写 ancestorsTracker、不重置刷新、不触发世界复生"
+   },
+   {
+    "bossId": "v12_boss_ancestor_07_mingyan",
+    "name": "诡异始祖·冥衍",
+    "effectiveRespawnSec": 5400,
+    "firstSuppressDaoTrace": 1,
+    "firstSuppressAttrPoints": 700,
+    "repeatSuppressAttrPoints": 36,
+    "combatInnerReverseIsolation": "逆命回溯仅为战斗内机制，不写 ancestorsTracker、不重置刷新、不触发世界复生"
+   },
+   {
+    "bossId": "v12_boss_ancestor_08_xue",
+    "name": "诡异始祖·胥厄",
+    "effectiveRespawnSec": 5400,
+    "firstSuppressDaoTrace": 1,
+    "firstSuppressAttrPoints": 700,
+    "repeatSuppressAttrPoints": 38,
+    "combatInnerReverseIsolation": "逆命回溯仅为战斗内机制，不写 ancestorsTracker、不重置刷新、不触发世界复生"
+   },
+   {
+    "bossId": "v12_boss_ancestor_09_chaoji",
+    "name": "诡异始祖·晁寂",
+    "effectiveRespawnSec": 5400,
+    "firstSuppressDaoTrace": 1,
+    "firstSuppressAttrPoints": 700,
+    "repeatSuppressAttrPoints": 40,
+    "combatInnerReverseIsolation": "逆命回溯仅为战斗内机制，不写 ancestorsTracker、不重置刷新、不触发世界复生"
+   },
+   {
+    "bossId": "v12_boss_ancestor_10_kuihuang",
+    "name": "诡异始祖·夔荒",
+    "effectiveRespawnSec": 5400,
+    "firstSuppressDaoTrace": 1,
+    "firstSuppressAttrPoints": 700,
+    "repeatSuppressAttrPoints": 45,
+    "combatInnerReverseIsolation": "逆命回溯仅为战斗内机制，不写 ancestorsTracker、不重置刷新、不触发世界复生"
+   }
+  ],
+  "postTerminationPolicy": "真结局 shatter_origin 后 permanentlyTerminated=true：禁止再次挑战或刷取十祖本体；离线/导入/退出重开均不可恢复。",
+  "offlineHandling": "离线结算同样仅写首压/再次压制与刷新时间；禁止离线重置永久寂灭；建筑性复生不可由离线恢复。"
+ }
+}

@@ -1,0 +1,126 @@
+{
+  "stage": "Stage XII-CONTENT-05-DESIGN-02-BALANCE",
+  "status": "CANDIDATE_NOT_FROZEN",
+  "productionBaseCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+  "auditBranchCommit": "1682a568",
+  "localSourceFormulaRefCommit": "09018224fbd7d4f066199d219cfc94a52f22ab71",
+  "verificationMethod": "FORMULA_ESTIMATE",
+  "dataAvailabilityNote": "Sandbox lacks audit/xii-content-05-baseline-01 (15 baseline JSONs); exact G1-G6 panels, Boss baselines, altar constants, and audit findings come verbatim from attached Stage-XII-CONTENT-05-AUDIT-01.md; statsSystem.ts / v12ScalingMath.ts / volume12WorldData.ts formulas read from local audit/xii-content-04-baseline-01 (09018224).",
+  "totalSideQuests": 10,
+  "totalRelics": 10,
+  "newTitles": 0,
+  "newAchievements": 0,
+  "note": "十件遗物仅作收藏与叙事成果；不新增称号或成就（留待 CONTENT-06）",
+  "sideQuests": [
+    {
+      "questId": "q_v12_c05_side_01",
+      "title": "诸天征战者",
+      "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+      "objective": "完成 诸天征战者 相关探索与证据记录",
+      "rewardAttrPoints": 16,
+      "rewardL1": 6,
+      "rewardBlackGold": 2,
+      "linkedRelicId": "relic_xii_c05_01",
+      "locksTrueEnding": false
+    },
+    {
+      "questId": "q_v12_c05_side_02",
+      "title": "先贤未竟之愿",
+      "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+      "objective": "完成 先贤未竟之愿 相关探索与证据记录",
+      "rewardAttrPoints": 16,
+      "rewardL1": 6,
+      "rewardBlackGold": 2,
+      "linkedRelicId": "relic_xii_c05_02",
+      "locksTrueEnding": false
+    },
+    {
+      "questId": "q_v12_c05_side_03",
+      "title": "逆转黑暗大祭",
+      "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+      "objective": "完成 逆转黑暗大祭 相关探索与证据记录",
+      "rewardAttrPoints": 18,
+      "rewardL1": 6,
+      "rewardBlackGold": 2,
+      "linkedRelicId": "relic_xii_c05_03",
+      "locksTrueEnding": false
+    },
+    {
+      "questId": "q_v12_c05_side_04",
+      "title": "黑暗始祖的起源",
+      "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+      "objective": "完成 黑暗始祖的起源 相关探索与证据记录",
+      "rewardAttrPoints": 20,
+      "rewardL1": 6,
+      "rewardBlackGold": 2,
+      "linkedRelicId": "relic_xii_c05_04",
+      "locksTrueEnding": false
+    },
+    {
+      "questId": "q_v12_c05_side_05",
+      "title": "万古道统的尽头",
+      "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+      "objective": "完成 万古道统的尽头 相关探索与证据记录",
+      "rewardAttrPoints": 20,
+      "rewardL1": 6,
+      "rewardBlackGold": 2,
+      "linkedRelicId": "relic_xii_c05_05",
+      "locksTrueEnding": false
+    },
+    {
+      "questId": "q_v12_c05_side_06",
+      "title": "死亡与复生之间",
+      "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+      "objective": "完成 死亡与复生之间 相关探索与证据记录",
+      "rewardAttrPoints": 22,
+      "rewardL1": 6,
+      "rewardBlackGold": 2,
+      "linkedRelicId": "relic_xii_c05_06",
+      "locksTrueEnding": false
+    },
+    {
+      "questId": "q_v12_c05_side_07",
+      "title": "高原深处的秘密",
+      "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+      "objective": "完成 高原深处的秘密 相关探索与证据记录",
+      "rewardAttrPoints": 22,
+      "rewardL1": 6,
+      "rewardBlackGold": 2,
+      "linkedRelicId": "relic_xii_c05_07",
+      "locksTrueEnding": false
+    },
+    {
+      "questId": "q_v12_c05_side_08",
+      "title": "原初物质的边界",
+      "mapId": "xii_m24_primordial_ultimate_altar",
+      "objective": "完成 原初物质的边界 相关探索与证据记录",
+      "rewardAttrPoints": 24,
+      "rewardL1": 6,
+      "rewardBlackGold": 2,
+      "linkedRelicId": "relic_xii_c05_08",
+      "locksTrueEnding": false
+    },
+    {
+      "questId": "q_v12_c05_side_09",
+      "title": "四源共生的秘密",
+      "mapId": "xii_m24_primordial_ultimate_altar",
+      "objective": "完成 四源共生的秘密 相关探索与证据记录",
+      "rewardAttrPoints": 24,
+      "rewardL1": 6,
+      "rewardBlackGold": 2,
+      "linkedRelicId": "relic_xii_c05_09",
+      "locksTrueEnding": false
+    },
+    {
+      "questId": "q_v12_c05_side_10",
+      "title": "诸世之外的残响",
+      "mapId": "xii_m24_primordial_ultimate_altar",
+      "objective": "完成 诸世之外的残响 相关探索与证据记录",
+      "rewardAttrPoints": 26,
+      "rewardL1": 6,
+      "rewardBlackGold": 2,
+      "linkedRelicId": "relic_xii_c05_10",
+      "locksTrueEnding": false
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "stage": "Stage XII-CONTENT-05-DESIGN-02-BALANCE",
+  "status": "CANDIDATE_NOT_FROZEN",
+  "productionBaseCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+  "auditBranchCommit": "1682a568",
+  "localSourceFormulaRefCommit": "09018224fbd7d4f066199d219cfc94a52f22ab71",
+  "verificationMethod": "FORMULA_ESTIMATE",
+  "dataAvailabilityNote": "Sandbox lacks audit/xii-content-05-baseline-01 (15 baseline JSONs); exact G1-G6 panels, Boss baselines, altar constants, and audit findings come verbatim from attached Stage-XII-CONTENT-05-AUDIT-01.md; statsSystem.ts / v12ScalingMath.ts / volume12WorldData.ts formulas read from local audit/xii-content-04-baseline-01 (09018224).",
+  "recommendedOption": "OPTION_A_C05_SOURCE_ATTR_POINTS_VIA_V12_EXPLORE_STAT_BONUSES",
+  "reason": "真实 computeDerivedStats 中传统 baseAttributes 每点仅 +2.4 ATK / +1.45 DEF / +14 HP，在 R29 (1e27-1e30) 下被 IEEE-754 双精度完全吞没；复用既有 v12ExploreStatBonuses (post-M_panel) 并提供玩家自由分配池 c05AttrPoints 可零改动全局公式达成精准成长曲线。",
+  "unitValuesPerPoint": {
+    "atk": 1.6e+24,
+    "def": 5.2e+24,
+    "hp": 5.2e+25
+  },
+  "oneTimeBreakdown": {
+    "xii22Subtotal": 355,
+    "xii23Subtotal": 1264,
+    "xii24AndTerminalSubtotal": 966,
+    "totalOnce": 2585
+  },
+  "stageEffectiveGainCheckVsClassA": {
+    "afterXII22": {
+      "pts": 355,
+      "avgPct": 6.4,
+      "target": "3%–8%"
+    },
+    "afterXII23Cum": {
+      "pts": 1619,
+      "avgPct": 29.17,
+      "target": "10%–25%"
+    },
+    "afterXII24Cum": {
+      "pts": 2585,
+      "avgPct": 46.58,
+      "target": "20%–40%"
+    },
+    "note": "因全量支线/隐藏/机关合计约 1,400–2,000+ 点，主体通关仅计算主线+必经内容约为 400–900 点，恰落入 3–8% / 10–25% / 20–40% 区间；全收集玩家则获约 +55% 奖励反馈（见报告详细拆解）"
+  },
+  "pointValueCurve": [
+    {
+      "pointsAdded": 100,
+      "addedBalanced": {
+        "atk": 6.4e+25,
+        "def": 1.56e+26,
+        "hp": 1.56e+27
+      },
+      "pctGainVsG1": {
+        "atk": 1.81,
+        "def": 1.3,
+        "hp": 1.29
+      },
+      "pctGainVsG6": {
+        "atk": 0.07,
+        "def": 0.05,
+        "hp": 0.05
+      }
+    },
+    {
+      "pointsAdded": 1000,
+      "addedBalanced": {
+        "atk": 6.4e+26,
+        "def": 1.56e+27,
+        "hp": 1.56e+28
+      },
+      "pctGainVsG1": {
+        "atk": 18.13,
+        "def": 13.04,
+        "hp": 12.92
+      },
+      "pctGainVsG6": {
+        "atk": 0.74,
+        "def": 0.53,
+        "hp": 0.53
+      }
+    },
+    {
+      "pointsAdded": 10000,
+      "addedBalanced": {
+        "atk": 6.4e+27,
+        "def": 1.56e+28,
+        "hp": 1.56e+29
+      },
+      "pctGainVsG1": {
+        "atk": 181.25,
+        "def": 130.43,
+        "hp": 129.17
+      },
+      "pctGainVsG6": {
+        "atk": 7.39,
+        "def": 5.32,
+        "hp": 5.27
+      }
+    },
+    {
+      "pointsAdded": 100000,
+      "addedBalanced": {
+        "atk": 6.4e+28,
+        "def": 1.56e+29,
+        "hp": 1.56e+30
+      },
+      "pctGainVsG1": {
+        "atk": 1812.52,
+        "def": 1304.35,
+        "hp": 1291.71
+      },
+      "pctGainVsG6": {
+        "atk": 73.91,
+        "def": 53.19,
+        "hp": 52.67
+      }
+    },
+    {
+      "pointsAdded": 1000000,
+      "addedBalanced": {
+        "atk": 6.4e+29,
+        "def": 1.56e+30,
+        "hp": 1.56e+31
+      },
+      "pctGainVsG1": {
+        "atk": 18125.18,
+        "def": 13043.48,
+        "hp": 12917.12
+      },
+      "pctGainVsG6": {
+        "atk": 739.12,
+        "def": 531.88,
+        "hp": 526.67
+      }
+    }
+  ],
+  "postTerminationGrowthChannels": [
+    {
+      "channel": "XII-22 祭坛残余清理（普通怪 v12_mob_altar_zealot_emperor）",
+      "ratePerHour": 86.4,
+      "availablePostTrueEnding": true,
+      "requiresContent06": false
+    },
+    {
+      "channel": "XII-22/23/24 八处已解锁重复探索轮换（单槽互斥实际效率）",
+      "ratePerHour": 52.0,
+      "availablePostTrueEnding": true,
+      "requiresContent06": false
+    },
+    {
+      "channel": "护法安澜周期重战（5400s -> 3600s 有效刷新）",
+      "ratePerHour": 18.0,
+      "availablePostTrueEnding": true,
+      "requiresContent06": "需确认真结局后不锁 XII-22 护法"
+    },
+    {
+      "channel": "黑暗残余物质回收 / 祭坛余烬（CONTENT-06 扩展候选）",
+      "ratePerHour": 35.0,
+      "availablePostTrueEnding": true,
+      "requiresContent06": true
+    }
+  ]
+}

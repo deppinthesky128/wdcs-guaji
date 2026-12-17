@@ -1,0 +1,491 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-FROZEN-CONFIG-01",
+ "status": "FORMAL_FROZEN_CONFIG",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "auditBaselineCommit": "1682a568270eabd68918074196b265d4ddc2528a",
+ "generatedAt": "2026-12-18T01:30:00+08:00",
+ "verificationMethod": "CONFIG_FROZEN_FROM_AUDIT_AND_CANDIDATE; runtime effects of unimplemented systems are DEFERRED_TO_IMPL",
+ "notes": [
+  "10 条支线均为可选；10 件遗物仅收藏，零属性，不新增称号与成就。"
+ ],
+ "records": {
+  "quests": [
+   {
+    "questId": "q_v12_c05_side_01",
+    "title": "诸天征战者",
+    "type": "side",
+    "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+    "mapKey": "m22",
+    "description": "重走失落的远征军营地，收拢先贤遗物，替未竟的远征补上句点。",
+    "optionalOnly": true,
+    "locksTrueEnding": false,
+    "objectives": [
+     {
+      "type": "explore",
+      "targetId": "node_v12_c05_m22_08",
+      "targetName": "失落的远征军营地",
+      "required": 1
+     },
+     {
+      "type": "explore",
+      "targetId": "node_v12_c05_m22_09",
+      "targetName": "先贤遗物的埋藏处",
+      "required": 1
+     }
+    ],
+    "rewards": {
+     "attrPoints": 12,
+     "l1": 6,
+     "blackGold": 2,
+     "relicId": "relic_xii_c05_01",
+     "copper": 0
+    },
+    "rewardSourceId": "c05_ledger_q_v12_c05_side_01",
+    "linkedRelicId": "relic_xii_c05_01",
+    "plotFlags": [
+     "flag_v12_c05_q_v12_c05_side_01_cleared"
+    ]
+   },
+   {
+    "questId": "q_v12_c05_side_02",
+    "title": "先贤未竟之愿",
+    "type": "side",
+    "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+    "mapKey": "m22",
+    "description": "从工匠旧工坊与祭道伤痕中拼合先贤未竟的心愿。",
+    "optionalOnly": true,
+    "locksTrueEnding": false,
+    "objectives": [
+     {
+      "type": "explore",
+      "targetId": "node_v12_c05_m22_10",
+      "targetName": "祭坛工匠的旧工坊",
+      "required": 1
+     },
+     {
+      "type": "explore",
+      "targetId": "node_v12_c05_m22_11",
+      "targetName": "祭道伤痕采集点",
+      "required": 1
+     }
+    ],
+    "rewards": {
+     "attrPoints": 12,
+     "l1": 6,
+     "blackGold": 2,
+     "relicId": "relic_xii_c05_02",
+     "copper": 0
+    },
+    "rewardSourceId": "c05_ledger_q_v12_c05_side_02",
+    "linkedRelicId": "relic_xii_c05_02",
+    "plotFlags": [
+     "flag_v12_c05_q_v12_c05_side_02_cleared"
+    ]
+   },
+   {
+    "questId": "q_v12_c05_side_03",
+    "title": "逆转黑暗大祭",
+    "type": "side",
+    "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+    "mapKey": "m22",
+    "description": "解读黑暗祭坛铭文墙，推演逆转黑暗大祭的可能。",
+    "optionalOnly": true,
+    "locksTrueEnding": false,
+    "objectives": [
+     {
+      "type": "explore",
+      "targetId": "node_v12_c05_m22_12",
+      "targetName": "黑暗祭坛铭文墙",
+      "required": 1
+     }
+    ],
+    "rewards": {
+     "attrPoints": 12,
+     "l1": 6,
+     "blackGold": 2,
+     "relicId": "relic_xii_c05_03",
+     "copper": 0
+    },
+    "rewardSourceId": "c05_ledger_q_v12_c05_side_03",
+    "linkedRelicId": "relic_xii_c05_03",
+    "plotFlags": [
+     "flag_v12_c05_q_v12_c05_side_03_cleared"
+    ]
+   },
+   {
+    "questId": "q_v12_c05_side_04",
+    "title": "黑暗始祖的起源",
+    "type": "side",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "mapKey": "m23",
+    "description": "从始祖遗言与旧道统石刻中追索黑暗始祖的起源。",
+    "optionalOnly": true,
+    "locksTrueEnding": false,
+    "objectives": [
+     {
+      "type": "explore",
+      "targetId": "node_v12_c05_m23_15",
+      "targetName": "被击败始祖的遗言",
+      "required": 1
+     },
+     {
+      "type": "explore",
+      "targetId": "node_v12_c05_m23_16",
+      "targetName": "王座下的旧道统石刻",
+      "required": 1
+     }
+    ],
+    "rewards": {
+     "attrPoints": 24,
+     "l1": 6,
+     "blackGold": 2,
+     "relicId": "relic_xii_c05_04",
+     "copper": 0
+    },
+    "rewardSourceId": "c05_ledger_q_v12_c05_side_04",
+    "linkedRelicId": "relic_xii_c05_04",
+    "plotFlags": [
+     "flag_v12_c05_q_v12_c05_side_04_cleared"
+    ]
+   },
+   {
+    "questId": "q_v12_c05_side_05",
+    "title": "万古道统的尽头",
+    "type": "side",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "mapKey": "m23",
+    "description": "采集复生灰雾、聆听残钟余音，思索万古道统的尽头。",
+    "optionalOnly": true,
+    "locksTrueEnding": false,
+    "objectives": [
+     {
+      "type": "explore",
+      "targetId": "node_v12_c05_m23_17",
+      "targetName": "复生灰雾的采样点",
+      "required": 1
+     },
+     {
+      "type": "explore",
+      "targetId": "node_v12_c05_m23_18",
+      "targetName": "第六席钟楼的残钟",
+      "required": 1
+     }
+    ],
+    "rewards": {
+     "attrPoints": 24,
+     "l1": 6,
+     "blackGold": 2,
+     "relicId": "relic_xii_c05_05",
+     "copper": 0
+    },
+    "rewardSourceId": "c05_ledger_q_v12_c05_side_05",
+    "linkedRelicId": "relic_xii_c05_05",
+    "plotFlags": [
+     "flag_v12_c05_q_v12_c05_side_05_cleared"
+    ]
+   },
+   {
+    "questId": "q_v12_c05_side_06",
+    "title": "死亡与复生之间",
+    "type": "side",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "mapKey": "m23",
+    "description": "检视荒古战场的遗甲，在残甲与灰雾之间辨认死亡与复生的界线。",
+    "optionalOnly": true,
+    "locksTrueEnding": false,
+    "objectives": [
+     {
+      "type": "explore",
+      "targetId": "node_v12_c05_m23_19",
+      "targetName": "荒古战场的遗甲",
+      "required": 1
+     }
+    ],
+    "rewards": {
+     "attrPoints": 24,
+     "l1": 6,
+     "blackGold": 2,
+     "relicId": "relic_xii_c05_06",
+     "copper": 0
+    },
+    "rewardSourceId": "c05_ledger_q_v12_c05_side_06",
+    "linkedRelicId": "relic_xii_c05_06",
+    "plotFlags": [
+     "flag_v12_c05_q_v12_c05_side_06_cleared"
+    ]
+   },
+   {
+    "questId": "q_v12_c05_side_07",
+    "title": "高原深处的秘密",
+    "type": "side",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "mapKey": "m23",
+    "description": "翻阅旧史官手稿，拼凑高原深处不为人知的秘密。",
+    "optionalOnly": true,
+    "locksTrueEnding": false,
+    "objectives": [
+     {
+      "type": "explore",
+      "targetId": "node_v12_c05_m23_20",
+      "targetName": "十祖寂灭殿的旧史官室",
+      "required": 1
+     }
+    ],
+    "rewards": {
+     "attrPoints": 24,
+     "l1": 6,
+     "blackGold": 2,
+     "relicId": "relic_xii_c05_07",
+     "copper": 0
+    },
+    "rewardSourceId": "c05_ledger_q_v12_c05_side_07",
+    "linkedRelicId": "relic_xii_c05_07",
+    "plotFlags": [
+     "flag_v12_c05_q_v12_c05_side_07_cleared"
+    ]
+   },
+   {
+    "questId": "q_v12_c05_side_08",
+    "title": "原初物质的边界",
+    "type": "side",
+    "mapId": "xii_m24_primordial_ultimate_altar",
+    "mapKey": "m24",
+    "description": "触碰铜棺记忆碎片、倾听高原低语，试探原初物质的边界。",
+    "optionalOnly": true,
+    "locksTrueEnding": false,
+    "objectives": [
+     {
+      "type": "explore",
+      "targetId": "node_v12_c05_m24_10",
+      "targetName": "铜棺残片的记忆碎片",
+      "required": 1
+     },
+     {
+      "type": "explore",
+      "targetId": "node_v12_c05_m24_11",
+      "targetName": "高原意识的低语",
+      "required": 1
+     }
+    ],
+    "rewards": {
+     "attrPoints": 40,
+     "l1": 6,
+     "blackGold": 2,
+     "relicId": "relic_xii_c05_08",
+     "copper": 0
+    },
+    "rewardSourceId": "c05_ledger_q_v12_c05_side_08",
+    "linkedRelicId": "relic_xii_c05_08",
+    "plotFlags": [
+     "flag_v12_c05_q_v12_c05_side_08_cleared"
+    ]
+   },
+   {
+    "questId": "q_v12_c05_side_09",
+    "title": "四源共生的秘密",
+    "type": "side",
+    "mapId": "xii_m24_primordial_ultimate_altar",
+    "mapKey": "m24",
+    "description": "读先贤遗书与四源铭文总纲，理解四源共生之秘。",
+    "optionalOnly": true,
+    "locksTrueEnding": false,
+    "objectives": [
+     {
+      "type": "explore",
+      "targetId": "node_v12_c05_m24_12",
+      "targetName": "先贤留在此处的最后一封书",
+      "required": 1
+     },
+     {
+      "type": "explore",
+      "targetId": "node_v12_c05_m24_13",
+      "targetName": "四源祭柱的铭文总纲",
+      "required": 1
+     }
+    ],
+    "rewards": {
+     "attrPoints": 40,
+     "l1": 6,
+     "blackGold": 2,
+     "relicId": "relic_xii_c05_09",
+     "copper": 0
+    },
+    "rewardSourceId": "c05_ledger_q_v12_c05_side_09",
+    "linkedRelicId": "relic_xii_c05_09",
+    "plotFlags": [
+     "flag_v12_c05_q_v12_c05_side_09_cleared"
+    ]
+   },
+   {
+    "questId": "q_v12_c05_side_10",
+    "title": "诸世之外的残响",
+    "type": "side",
+    "mapId": "xii_m24_primordial_ultimate_altar",
+    "mapKey": "m24",
+    "description": "在骨灰潮汐观测台记下诸世之外的残响。",
+    "optionalOnly": true,
+    "locksTrueEnding": false,
+    "objectives": [
+     {
+      "type": "explore",
+      "targetId": "node_v12_c05_m24_14",
+      "targetName": "骨灰潮汐观测台",
+      "required": 1
+     }
+    ],
+    "rewards": {
+     "attrPoints": 40,
+     "l1": 6,
+     "blackGold": 2,
+     "relicId": "relic_xii_c05_10",
+     "copper": 0
+    },
+    "rewardSourceId": "c05_ledger_q_v12_c05_side_10",
+    "linkedRelicId": "relic_xii_c05_10",
+    "plotFlags": [
+     "flag_v12_c05_q_v12_c05_side_10_cleared"
+    ]
+   }
+  ],
+  "relics": [
+   {
+    "relicId": "relic_xii_c05_01",
+    "name": "诸天征战令",
+    "description": "远征军统领的号令令牌，正面刻「诸天征战」，背面留有一道未能归乡的刀痕。",
+    "sourceQuestId": "q_v12_c05_side_01",
+    "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+    "statBonus": {},
+    "collectionOnly": true,
+    "zeroPermanentAttr": true,
+    "newTitleId": null,
+    "newAchievementId": null,
+    "note": "CONTENT-05 不新增称号/成就；遗物仅作收藏与叙事，不提供属性、不锁定真结局"
+   },
+   {
+    "relicId": "relic_xii_c05_02",
+    "name": "先贤未竟帖",
+    "description": "六位先贤合写的一纸短帖，末尾留着半句话：「愿后来者不必独行」。",
+    "sourceQuestId": "q_v12_c05_side_02",
+    "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+    "statBonus": {},
+    "collectionOnly": true,
+    "zeroPermanentAttr": true,
+    "newTitleId": null,
+    "newAchievementId": null,
+    "note": "CONTENT-05 不新增称号/成就；遗物仅作收藏与叙事，不提供属性、不锁定真结局"
+   },
+   {
+    "relicId": "relic_xii_c05_03",
+    "name": "逆祭黑符",
+    "description": "以祭坛铭文反刻而成的符箓，触之微凉，似能扰乱黑暗大祭的节律。",
+    "sourceQuestId": "q_v12_c05_side_03",
+    "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+    "statBonus": {},
+    "collectionOnly": true,
+    "zeroPermanentAttr": true,
+    "newTitleId": null,
+    "newAchievementId": null,
+    "note": "CONTENT-05 不新增称号/成就；遗物仅作收藏与叙事，不提供属性、不锁定真结局"
+   },
+   {
+    "relicId": "relic_xii_c05_04",
+    "name": "始祖源血瓶",
+    "description": "封存着一缕始祖源灰的细颈瓶，灰烬在瓶中缓慢聚散，却始终不灭。",
+    "sourceQuestId": "q_v12_c05_side_04",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "statBonus": {},
+    "collectionOnly": true,
+    "zeroPermanentAttr": true,
+    "newTitleId": null,
+    "newAchievementId": null,
+    "note": "CONTENT-05 不新增称号/成就；遗物仅作收藏与叙事，不提供属性、不锁定真结局"
+   },
+   {
+    "relicId": "relic_xii_c05_05",
+    "name": "万古道统残卷",
+    "description": "残卷记录十祖道统的只言片语，卷末批注：「道统可灭，执念难消」。",
+    "sourceQuestId": "q_v12_c05_side_05",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "statBonus": {},
+    "collectionOnly": true,
+    "zeroPermanentAttr": true,
+    "newTitleId": null,
+    "newAchievementId": null,
+    "note": "CONTENT-05 不新增称号/成就；遗物仅作收藏与叙事，不提供属性、不锁定真结局"
+   },
+   {
+    "relicId": "relic_xii_c05_06",
+    "name": "轮回灰烬",
+    "description": "一小袋自战场遗甲缝隙中抖落的灰烬，握在手中能感到似有若无的心跳。",
+    "sourceQuestId": "q_v12_c05_side_06",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "statBonus": {},
+    "collectionOnly": true,
+    "zeroPermanentAttr": true,
+    "newTitleId": null,
+    "newAchievementId": null,
+    "note": "CONTENT-05 不新增称号/成就；遗物仅作收藏与叙事，不提供属性、不锁定真结局"
+   },
+   {
+    "relicId": "relic_xii_c05_07",
+    "name": "高原深脉石",
+    "description": "手稿中夹着的深脉石，表面纹路与高原脉理一致，隐约指向高原更深处。",
+    "sourceQuestId": "q_v12_c05_side_07",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "statBonus": {},
+    "collectionOnly": true,
+    "zeroPermanentAttr": true,
+    "newTitleId": null,
+    "newAchievementId": null,
+    "note": "CONTENT-05 不新增称号/成就；遗物仅作收藏与叙事，不提供属性、不锁定真结局"
+   },
+   {
+    "relicId": "relic_xii_c05_08",
+    "name": "原初物质晶",
+    "description": "一块介于血肉与晶石之间的原初物质结晶，靠近时有微弱的共鸣。",
+    "sourceQuestId": "q_v12_c05_side_08",
+    "mapId": "xii_m24_primordial_ultimate_altar",
+    "statBonus": {},
+    "collectionOnly": true,
+    "zeroPermanentAttr": true,
+    "newTitleId": null,
+    "newAchievementId": null,
+    "note": "CONTENT-05 不新增称号/成就；遗物仅作收藏与叙事，不提供属性、不锁定真结局"
+   },
+   {
+    "relicId": "relic_xii_c05_09",
+    "name": "四源共鸣盘",
+    "description": "四方刻度的共鸣盘，四角温凉不一，对应四枚祭柱的本源属性。",
+    "sourceQuestId": "q_v12_c05_side_09",
+    "mapId": "xii_m24_primordial_ultimate_altar",
+    "statBonus": {},
+    "collectionOnly": true,
+    "zeroPermanentAttr": true,
+    "newTitleId": null,
+    "newAchievementId": null,
+    "note": "CONTENT-05 不新增称号/成就；遗物仅作收藏与叙事，不提供属性、不锁定真结局"
+   },
+   {
+    "relicId": "relic_xii_c05_10",
+    "name": "诸世残响铃",
+    "description": "无风自鸣的小铃，铃声极轻，像遥远诸世仍在回应的残响。",
+    "sourceQuestId": "q_v12_c05_side_10",
+    "mapId": "xii_m24_primordial_ultimate_altar",
+    "statBonus": {},
+    "collectionOnly": true,
+    "zeroPermanentAttr": true,
+    "newTitleId": null,
+    "newAchievementId": null,
+    "note": "CONTENT-05 不新增称号/成就；遗物仅作收藏与叙事，不提供属性、不锁定真结局"
+   }
+  ],
+  "totals": {
+   "sideQuests": 10,
+   "relics": 10,
+   "attrPoints": 252,
+   "newTitles": 0,
+   "newAchievements": 0
+  }
+ }
+}

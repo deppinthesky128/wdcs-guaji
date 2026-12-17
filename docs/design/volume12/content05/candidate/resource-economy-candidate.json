@@ -1,0 +1,81 @@
+{
+  "stage": "Stage XII-CONTENT-05-DESIGN-02-BALANCE",
+  "status": "CANDIDATE_NOT_FROZEN",
+  "productionBaseCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+  "auditBranchCommit": "1682a568",
+  "localSourceFormulaRefCommit": "09018224fbd7d4f066199d219cfc94a52f22ab71",
+  "verificationMethod": "FORMULA_ESTIMATE",
+  "dataAvailabilityNote": "Sandbox lacks audit/xii-content-05-baseline-01 (15 baseline JSONs); exact G1-G6 panels, Boss baselines, altar constants, and audit findings come verbatim from attached Stage-XII-CONTENT-05-AUDIT-01.md; statsSystem.ts / v12ScalingMath.ts / volume12WorldData.ts formulas read from local audit/xii-content-04-baseline-01 (09018224).",
+  "volumeL2Demand": {
+    "total": 199,
+    "breakthrough": 177,
+    "activeResearch": 22
+  },
+  "knownOneTimeSources": {
+    "c03AndEarlier": 16,
+    "c04": 12,
+    "c05CandidateHiddenNodes": 3,
+    "totalOneTime": 31
+  },
+  "remainingAfterOneTime": 168,
+  "continuousAndRepeatableSources": [
+    {
+      "source": "C03 三处采样站 (14-10/15-12/16-12)",
+      "ratePerHour": "单站 16.36–20.57/h（三点轮换极限 46.29/h）",
+      "status": "EXISTING_KEPT"
+    },
+    {
+      "source": "护法安澜 (v12_boss_anlan_altar_protector)",
+      "ratePerHour": "3–5 份 / 3600s（P7+ 合法）",
+      "status": "AUDIT_CONFIRMED"
+    },
+    {
+      "source": "祭坛狂信诡帝 (v12_mob_altar_zealot_emperor)",
+      "ratePerHour": "0.4 份 / 击杀（约 57.6/h @25s，可重复）",
+      "status": "AUDIT_CONFIRMED"
+    },
+    {
+      "source": "高原意识本体 (v12_boss_plateau_consciousness)",
+      "ratePerHour": "5–8 份（仅终局一次性，不可计入首战前供给）",
+      "status": "TERMINAL_ONLY"
+    }
+  ],
+  "newHighEfficiencyL2StationAdded": false,
+  "routes": [
+    {
+      "route": "最少支线主线路线",
+      "demand": 199,
+      "oneTime": 28,
+      "gap": 171,
+      "estTimeViaC03AndZealot": "约 2.8–4.0h（P7 前走 C03 三点轮换 46.29/h，P7 后补狂信诡帝）"
+    },
+    {
+      "route": "完整探索路线",
+      "demand": 199,
+      "oneTime": 31,
+      "gap": 168,
+      "estTimeViaC03AndZealot": "约 2.6–3.8h"
+    },
+    {
+      "route": "挂机成长路线",
+      "demand": 199,
+      "oneTime": 31,
+      "gap": 168,
+      "estTimeViaC03AndZealot": "约 1.5–2.5 天自然挂机富余"
+    },
+    {
+      "route": "高配快速推进路线",
+      "demand": 199,
+      "oneTime": 31,
+      "gap": 168,
+      "estTimeViaC03AndZealot": "约 2.0–3.0h 集齐"
+    },
+    {
+      "route": "真结局前成长路线",
+      "demand": 199,
+      "oneTime": 31,
+      "gap": 168,
+      "estTimeViaC03AndZealot": "突破 177 + 主动研究 22 全部在挑战高原意识前闭环"
+    }
+  ]
+}

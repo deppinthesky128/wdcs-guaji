@@ -1,0 +1,125 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-FROZEN-CONFIG-01",
+ "status": "FORMAL_FROZEN_CONFIG",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "auditBaselineCommit": "1682a568270eabd68918074196b265d4ddc2528a",
+ "generatedAt": "2026-12-18T01:30:00+08:00",
+ "verificationMethod": "CONFIG_FROZEN_FROM_AUDIT_AND_CANDIDATE; runtime effects of unimplemented systems are DEFERRED_TO_IMPL",
+ "records": {
+  "seal_darkness": {
+   "endingId": "seal_darkness",
+   "label": "暂封黑暗",
+   "irreversible": false,
+   "legacyDefect": "GAP-P0-01：生产 resolveVolume12Ending(seal_darkness) 当前无任何前置且 UI 可直接点击（OPEN）",
+   "newLegalOperation": {
+    "operationId": "op_v12_c05_world_seal",
+    "name": "六先贤·诸世镇封",
+    "description": "于 XII-24 原初终极祭坛由六位先贤残意合鸣、以六先贤印记与十祖压制实证为凭，发动诸世镇封，暂时镇住黑暗祭坛循环。"
+   },
+   "frozenRequirements": [
+    {
+     "id": "SEAL_R1",
+     "requirement": "authorityLevel >= P9（实证）"
+    },
+    {
+     "id": "SEAL_R2",
+     "requirement": "合法进入 XII-24 地图（unlockedMaps 含 M24 且 currentMapId===M24）"
+    },
+    {
+     "id": "SEAL_R3",
+     "requirement": "祭坛护法安澜合法击败（anlanState.altarProtectorCleared && flag_v12_altar_anlan_cleared）"
+    },
+    {
+     "id": "SEAL_R4",
+     "requirement": "十祖全部合法压制（verifiedSuppressedAncestors.length>=10）"
+    },
+    {
+     "id": "SEAL_R5",
+     "requirement": "实证集齐 6 枚先贤印记（verifiedSageMarks.length>=6）"
+    },
+    {
+     "id": "SEAL_R6",
+     "requirement": "合法完成封印操作 op_v12_c05_world_seal（后端原子事务，写入 endingReached=seal_darkness + flag_v12_ending_seal_darkness）"
+    }
+   ],
+   "expresslyNotRequired": [
+    "P10",
+    "r29_jidao_deep（祭道深耕）",
+    "三研究 100%",
+    "四柱全毁",
+    "击败高原意识"
+   ],
+   "forbiddenBypassPaths": [
+    "resolveVolume12Ending(seal_darkness) 直接调用",
+    "未满足 SEAL_R1–R6 的任意真值注入",
+    "仅隐藏 UI 按钮"
+   ],
+   "effects": {
+    "endingReached": "seal_darkness",
+    "endingHistory": [
+     "seal_darkness"
+    ],
+    "endingLocked": false,
+    "altarFinalBattleActive": false,
+    "copperCoffinLordPrereqUnlocked": false,
+    "permanentTermination": false
+   },
+   "rewards": {
+    "attrPoints": 0,
+    "copper": 0,
+    "achievement": null,
+    "title": null,
+    "note": "不得发放永久寂灭奖励；不得解锁铜棺之主；允许后续单向升级为 shatter_origin"
+   },
+   "implementationStage": "IMPL-A（首个安全工作包：Fail-Closed 修复）",
+   "activationPolicy": "结算完成前不得启用 CONTENT-05 新增属性奖励；IMPL-A 必须把旧 seal 路径关闭（后端强制校验 SEAL_R1–R6 且新增 op_v12_c05_world_seal 入口）。"
+  },
+  "shatter_origin": {
+   "endingId": "shatter_origin",
+   "label": "重创本源（真结局）",
+   "irreversible": true,
+   "conditions": [
+    "C01_V12_AND_R29",
+    "C02_R29_JIDAO_DEEP",
+    "C03_AUTHORITY_P10",
+    "C04_DAO_TRACE_150",
+    "C05_RESEARCH_CONSCIOUSNESS_100",
+    "C06_RESEARCH_PRIMORDIAL_100",
+    "C07_RESEARCH_REVIVAL_100",
+    "C08_TEN_FIENDS_10",
+    "C09_ANLAN_ALL_CLEARED",
+    "C10_SAGE_MARKS_AND_ROUTE",
+    "C11_ALTAR_NODES_AND_FINAL_BOSS"
+   ],
+   "conditionCount": 11,
+   "noNewTwelfthCondition": true,
+   "atomicTransaction": {
+    "id": "tx_v12_c05_true_ending",
+    "steps": [
+     "校验 C01–C11 全部满足",
+     "校验非 irreversibly locked/corrupted",
+     "置 endingReached=shatter_origin/endingLocked=true",
+     "10 祖 permanentlyTerminated=true + battle.ancestorsTerminated=true",
+     "copperCoffinLordPrereqUnlocked=true + flags",
+     "发放 c05_ledger_ten_ancestors_permanent_termination（13,000 点）——同事务且仅一次",
+     "写入成就记录 ach_v12_true_ending_shatter_origin（奖励仍待 CONTENT-06）"
+    ],
+    "idempotencyKey": "shatter_origin_once; ledger row frequency=once; 不可普通击杀提前发放",
+    "rollbackOnFailure": "任一校验/写入失败全量回滚，不置 permanentlyTerminated、不发属性点"
+   },
+   "rewards": {
+    "attrPoints": 13000,
+    "copper": 0,
+    "achievementRecord": "ach_v12_true_ending_shatter_origin（记录；200M/300 点奖励漏发仍待 CONTENT-06）",
+    "title": "CONTENT-06",
+    "copperCoffinPrereq": true
+   }
+  },
+  "sharedRules": {
+   "noDoubleReward": "seal_darkness 不发永久寂灭奖励；shatter 事务与十祖 permanentlyTerminated 同事务",
+   "legacySaveCompat": "已达成 seal 或旧 shatter 的存档不追溯补发；待 CONTENT-06 裁决",
+   "uiMustNotBeSoleGuard": true
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+  "stage": "Stage XII-CONTENT-05-DESIGN-02-BALANCE",
+  "status": "CANDIDATE_NOT_FROZEN",
+  "productionBaseCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+  "auditBranchCommit": "1682a568",
+  "localSourceFormulaRefCommit": "09018224fbd7d4f066199d219cfc94a52f22ab71",
+  "verificationMethod": "FORMULA_ESTIMATE",
+  "dataAvailabilityNote": "Sandbox lacks audit/xii-content-05-baseline-01 (15 baseline JSONs); exact G1-G6 panels, Boss baselines, altar constants, and audit findings come verbatim from attached Stage-XII-CONTENT-05-AUDIT-01.md; statsSystem.ts / v12ScalingMath.ts / volume12WorldData.ts formulas read from local audit/xii-content-04-baseline-01 (09018224).",
+  "jsonFilesGenerated": 17,
+  "nanOrInfinityFound": false,
+  "allAttrPointCountsSafeInteger": true,
+  "baseScenariosSimulated": 108,
+  "extremeScenariosSimulated": 16,
+  "totalDaoTraceBudgetKept": 34,
+  "totalExploreNodes": 66,
+  "totalSideQuests": 10,
+  "totalPuzzles": 10,
+  "totalPuzzleStages": 41,
+  "totalOneTimeAttrPoints": 2585,
+  "m22OncePts": 355,
+  "m23OncePts": 1264,
+  "m24OncePts": 966,
+  "needsDeepSeekV4RuntimeVerification": [
+    "15 份 baseline JSON 与最新 8c6f3dbf 生产代码逐项比对",
+    "装备逐级强化成本与词缀获取经济链核验",
+    "108 场 + 16 场极端场景在生产 simulatePeriodicEncounter 实跑验证（升级为 RUNTIME_VERIFIED）",
+    "v12ExploreStatBonuses 与 c05AttrPoints 持久化 Schema 9 / 六槽位兼容与防重领测试",
+    "seal_darkness 修正后「六先贤·诸世镇封」Fail-Closed 探针验证"
+  ]
+}

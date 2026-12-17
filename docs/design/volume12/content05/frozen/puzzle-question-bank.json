@@ -1,0 +1,1372 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-FROZEN-CONFIG-01",
+ "status": "FORMAL_FROZEN_CONFIG",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "auditBaselineCommit": "1682a568270eabd68918074196b265d4ddc2528a",
+ "generatedAt": "2026-12-18T01:30:00+08:00",
+ "verificationMethod": "CONFIG_FROZEN_FROM_AUDIT_AND_CANDIDATE; runtime effects of unimplemented systems are DEFERRED_TO_IMPL",
+ "notes": [
+  "41 阶段全部为正式题干/选项/答案/线索/反馈；正确选项分布 A/B/C/D 混合；全部可选，不阻塞主线与真结局。",
+  "机关奖励以 attribute-reward-ledger.json 的 puzzle_stage 41 行为唯一权威（合计 486 点）。"
+ ],
+ "records": {
+  "puzzles": [
+   {
+    "puzzleId": "puz_v12_c05_k01",
+    "code": "K01",
+    "name": "六先贤共鸣阵",
+    "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+    "mapKey": "m22",
+    "optionalOnly": true,
+    "totalRewardAttrPoints": 40,
+    "stageCount": 4,
+    "prepEffect": "辅助破源窗口共鸣：完整解出后，使破源窗口开启时的初始余量提示更清晰；不替代六先贤印记、不增加窗口时长上限。",
+    "candidatePrepEffect": "辅助破源窗口共鸣，不替代六先贤印记",
+    "snapshotRule": "开战时锁定准备快照；战斗中不可动态重乘，不改变 Boss 三围、不替代先贤印记",
+    "hardLock": false,
+    "stages": [
+     {
+      "stage": 1,
+      "question": "碑林铭文记载，破源窗口的「借先贤之力」路线基础时长为多少秒？",
+      "options": [
+       {
+        "key": "A",
+        "text": "20 秒"
+       },
+       {
+        "key": "B",
+        "text": "25 秒"
+       },
+       {
+        "key": "C",
+        "text": "35 秒"
+       },
+       {
+        "key": "D",
+        "text": "55 秒"
+       }
+      ],
+      "correctOption": "C",
+      "clue": "外围先贤碑林残碑：「先贤共鸣，可撑三十五息。」",
+      "correctFeedback": "正确。路线B·借先贤之力的基础破源窗口为 35 秒。",
+      "wrongFeedback": "碑林铭文写的是「三十五息」——请复核先贤碑林已解读的残碑内容。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 10,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k01_s1"
+     },
+     {
+      "stage": 2,
+      "question": "要发动「先贤共鸣·重开破源窗口」，至少需集齐几枚实证先贤印记？",
+      "options": [
+       {
+        "key": "A",
+        "text": "3 枚"
+       },
+       {
+        "key": "B",
+        "text": "4 枚"
+       },
+       {
+        "key": "C",
+        "text": "5 枚"
+       },
+       {
+        "key": "D",
+        "text": "6 枚"
+       }
+      ],
+      "correctOption": "D",
+      "clue": "集结先贤印记的共鸣阵基提示：「六印归一，共鸣可期。」",
+      "correctFeedback": "正确。须集齐 6 枚先贤印记方可发动先贤共鸣。",
+      "wrongFeedback": "阵基铭文明确写着「六印归一」，不足 6 枚无法共鸣。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 10,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k01_s2"
+     },
+     {
+      "stage": 3,
+      "question": "同一场 XII-24 终局战斗中，先贤共鸣最多可重开破源窗口几次？",
+      "options": [
+       {
+        "key": "A",
+        "text": "1 次"
+       },
+       {
+        "key": "B",
+        "text": "2 次"
+       },
+       {
+        "key": "C",
+        "text": "3 次"
+       },
+       {
+        "key": "D",
+        "text": "不限次数"
+       }
+      ],
+      "correctOption": "B",
+      "clue": "阵基铭文：「重开有二，不可再期。」",
+      "correctFeedback": "正确。先贤共鸣每场终局战最多重开 2 次。",
+      "wrongFeedback": "铭文写着「重开有二」——是 2 次，而非任意次数。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 10,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k01_s3"
+     },
+     {
+      "stage": 4,
+      "question": "先贤共鸣重开的破源窗口时长与随后的重开冷却分别是？",
+      "options": [
+       {
+        "key": "A",
+        "text": "18 秒窗口 / 12 秒冷却"
+       },
+       {
+        "key": "B",
+        "text": "20 秒窗口 / 12 秒冷却"
+       },
+       {
+        "key": "C",
+        "text": "18 秒窗口 / 5 秒冷却"
+       },
+       {
+        "key": "D",
+        "text": "35 秒窗口 / 12 秒冷却"
+       }
+      ],
+      "correctOption": "A",
+      "clue": "阵图标注：「十八息开窗，十二息调息。」",
+      "correctFeedback": "正确。重开窗口 18 秒，冷却 12 秒。",
+      "wrongFeedback": "阵图写的是「十八息开窗，十二息调息」，请核对窗口与冷却的组合。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 10,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k01_s4"
+     }
+    ]
+   },
+   {
+    "puzzleId": "puz_v12_c05_k02",
+    "code": "K02",
+    "name": "黑暗祭阵逆演",
+    "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+    "mapKey": "m22",
+    "optionalOnly": true,
+    "totalRewardAttrPoints": 48,
+    "stageCount": 4,
+    "prepEffect": "削弱护法安澜：不朽战意层数上限 12→8，祭道黑暗印护盾 14%→9% MaxHP、侵蚀 6.0→3.5*(1-res)，第三阶段 ATK +18%→+10%、终盾 12%→7%。",
+    "candidatePrepEffect": "削弱护法安澜战意上限、护盾与黑暗印侵蚀",
+    "snapshotRule": "开战时锁定准备快照；战斗中不可动态重乘，不改变 Boss 三围、不替代先贤印记",
+    "hardLock": false,
+    "stages": [
+     {
+      "stage": 1,
+      "question": "护法安澜「不朽战意」每层提供多少攻击加成？",
+      "options": [
+       {
+        "key": "A",
+        "text": "2%"
+       },
+       {
+        "key": "B",
+        "text": "3%"
+       },
+       {
+        "key": "C",
+        "text": "5%"
+       },
+       {
+        "key": "D",
+        "text": "8%"
+       }
+      ],
+      "correctOption": "B",
+      "clue": "护法巡边道上的战意灼痕每层纹路宽度一致，旁注「每层三厘」。",
+      "correctFeedback": "正确。每层 +3% ATK，未削弱时上限 12 层（+36%）。",
+      "wrongFeedback": "巡边道旁注写着「每层三厘」，即为每层 3% 攻击。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 12,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k02_s1"
+     },
+     {
+      "stage": 2,
+      "question": "未完成 K02 准备时，不朽战意最多可叠加到几层？",
+      "options": [
+       {
+        "key": "A",
+        "text": "8 层"
+       },
+       {
+        "key": "B",
+        "text": "10 层"
+       },
+       {
+        "key": "C",
+        "text": "12 层"
+       },
+       {
+        "key": "D",
+        "text": "15 层"
+       }
+      ],
+      "correctOption": "C",
+      "clue": "黑暗祭坛铭文墙：「十二战意，护法不坠。」",
+      "correctFeedback": "正确。原始上限为 12 层（+36% ATK）。",
+      "wrongFeedback": "铭文写的是「十二战意」——上限是 12 层。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 12,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k02_s2"
+     },
+     {
+      "stage": 3,
+      "question": "完成 K02 准备后，不朽战意的层数上限降至多少？",
+      "options": [
+       {
+        "key": "A",
+        "text": "6 层"
+       },
+       {
+        "key": "B",
+        "text": "8 层"
+       },
+       {
+        "key": "C",
+        "text": "10 层"
+       },
+       {
+        "key": "D",
+        "text": "12 层"
+       }
+      ],
+      "correctOption": "B",
+      "clue": "K02 推演残页：「折其四层，余八而止。」",
+      "correctFeedback": "正确。准备完成后上限降为 8 层（+24% ATK）。",
+      "wrongFeedback": "推演残页写「余八而止」——上限应为 8 层。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 12,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k02_s3"
+     },
+     {
+      "stage": 4,
+      "question": "护法安澜「祭道黑暗印」的基础护盾比例与侵蚀公式是？",
+      "options": [
+       {
+        "key": "A",
+        "text": "10% MaxHP / 4.0*(1-res)"
+       },
+       {
+        "key": "B",
+        "text": "14% MaxHP / 6.0*(1-res)"
+       },
+       {
+        "key": "C",
+        "text": "14% MaxHP / 5.0*(1-res)"
+       },
+       {
+        "key": "D",
+        "text": "18% MaxHP / 6.0*(1-res)"
+       }
+      ],
+      "correctOption": "B",
+      "clue": "巡边道残碑：「印起十四盾，蚀随六数减。」",
+      "correctFeedback": "正确。基础为 14% MaxHP 护盾与 6.0*(1-res) 侵蚀。",
+      "wrongFeedback": "残碑写「十四盾、六数减」——对照选项中的护盾比例与侵蚀系数。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 12,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k02_s4"
+     }
+    ]
+   },
+   {
+    "puzzleId": "puz_v12_c05_k03",
+    "code": "K03",
+    "name": "诸世破源推演",
+    "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+    "mapKey": "m22",
+    "optionalOnly": true,
+    "totalRewardAttrPoints": 30,
+    "stageCount": 3,
+    "prepEffect": "提升祭坛外围探索效率：完整解出后，XII-22 探索节点的读条耗时按正式配置 -10%（仅体验加速，不影响任何终局硬条件）。",
+    "candidatePrepEffect": "提升祭坛外围探索效率，可选战前优势",
+    "snapshotRule": "开战时锁定准备快照；战斗中不可动态重乘，不改变 Boss 三围、不替代先贤印记",
+    "hardLock": false,
+    "stages": [
+     {
+      "stage": 1,
+      "question": "当破源窗口关闭时，对未摧毁本源祭柱造成的伤害会被修正为原值的多少？",
+      "options": [
+       {
+        "key": "A",
+        "text": "0（完全免疫）"
+       },
+       {
+        "key": "B",
+        "text": "0.001（99.9% 减伤）"
+       },
+       {
+        "key": "C",
+        "text": "0.01（99% 减伤）"
+       },
+       {
+        "key": "D",
+        "text": "0.18（82% 减伤）"
+       }
+      ],
+      "correctOption": "B",
+      "clue": "祭坛暗面裂隙旁刻着「窗闭则千中取一」。",
+      "correctFeedback": "正确。窗口关闭时伤害×0.001，即承受 99.9% 减伤。",
+      "wrongFeedback": "裂隙旁刻着「千中取一」——是 ×0.001，而不是完全免疫。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 10,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k03_s1"
+     },
+     {
+      "stage": 2,
+      "question": "每首次摧毁一枚本源祭柱，破源窗口会延长多少秒？",
+      "options": [
+       {
+        "key": "A",
+        "text": "4 秒"
+       },
+       {
+        "key": "B",
+        "text": "5 秒"
+       },
+       {
+        "key": "C",
+        "text": "6 秒"
+       },
+       {
+        "key": "D",
+        "text": "8 秒"
+       }
+      ],
+      "correctOption": "C",
+      "clue": "阵基图纸：「破柱一枚，续窗六息。」",
+      "correctFeedback": "正确。每枚祭柱首次破坏使窗口 +6 秒（每柱仅一次）。",
+      "wrongFeedback": "图纸写「续窗六息」——每枚祭柱延长 6 秒。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 10,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k03_s2"
+     },
+     {
+      "stage": 3,
+      "question": "破源窗口的总时长上限是？",
+      "options": [
+       {
+        "key": "A",
+        "text": "35 秒"
+       },
+       {
+        "key": "B",
+        "text": "45 秒"
+       },
+       {
+        "key": "C",
+        "text": "55 秒"
+       },
+       {
+        "key": "D",
+        "text": "60 秒"
+       }
+      ],
+      "correctOption": "C",
+      "clue": "外环阵基的天文刻度止于「五十五息」。",
+      "correctFeedback": "正确。窗口上限为 55 秒。",
+      "wrongFeedback": "阵基刻度止于「五十五息」——上限 55 秒。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 10,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k03_s3"
+     }
+    ]
+   },
+   {
+    "puzzleId": "puz_v12_c05_k04",
+    "code": "K04",
+    "name": "十祖道统辨识",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "mapKey": "m23",
+    "optionalOnly": true,
+    "totalRewardAttrPoints": 60,
+    "stageCount": 5,
+    "prepEffect": "削弱前三祖（高阳/沧渊/墨殊）专属机制：血源重构累计回血上限 24%→14.4%；沉渊压制/道则侵染效果按正式折减表生效。",
+    "candidatePrepEffect": "削弱前三祖（高阳/沧渊/墨殊）专属机制",
+    "snapshotRule": "开战时锁定准备快照；战斗中不可动态重乘，不改变 Boss 三围、不替代先贤印记",
+    "hardLock": false,
+    "stages": [
+     {
+      "stage": 1,
+      "question": "高阳「血源重构」积满几点血源后触发一次回血？",
+      "options": [
+       {
+        "key": "A",
+        "text": "3 点"
+       },
+       {
+        "key": "B",
+        "text": "4 点"
+       },
+       {
+        "key": "C",
+        "text": "5 点"
+       },
+       {
+        "key": "D",
+        "text": "6 点"
+       }
+      ],
+      "correctOption": "C",
+      "clue": "高阳王座前庭地砖纹路：每五格成一轮回环。",
+      "correctFeedback": "正确。每 3 次有效攻击积 1 点，满 5 点触发一次 6% MaxHP 回血。",
+      "wrongFeedback": "前庭地砖每五格成环——血源满 5 点触发。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 12,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k04_s1"
+     },
+     {
+      "stage": 2,
+      "question": "高阳「血源重构」单次回血比例与单场累计回血上限分别是？",
+      "options": [
+       {
+        "key": "A",
+        "text": "6% / 24%"
+       },
+       {
+        "key": "B",
+        "text": "5% / 20%"
+       },
+       {
+        "key": "C",
+        "text": "6% / 18%"
+       },
+       {
+        "key": "D",
+        "text": "8% / 24%"
+       }
+      ],
+      "correctOption": "A",
+      "clue": "前庭铭文：「一聚六分，四聚而止。」",
+      "correctFeedback": "正确。单次 6% MaxHP，单场累计上限 24% MaxHP（不随阶段重置）。",
+      "wrongFeedback": "铭文写「一聚六分，四聚而止」——6% 单次、24% 累计上限。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 12,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k04_s2"
+     },
+     {
+      "stage": 3,
+      "question": "沧渊「沉渊压制」的触发周期与领域持续时间分别是？",
+      "options": [
+       {
+        "key": "A",
+        "text": "12 秒周期 / 4 秒持续"
+       },
+       {
+        "key": "B",
+        "text": "15 秒周期 / 5 秒持续"
+       },
+       {
+        "key": "C",
+        "text": "15 秒周期 / 4 秒持续"
+       },
+       {
+        "key": "D",
+        "text": "18 秒周期 / 5 秒持续"
+       }
+      ],
+      "correctOption": "B",
+      "clue": "黑水回廊潮汐刻度：十五息一涨，持续五息。",
+      "correctFeedback": "正确。每 15 秒触发一次，持续 5 秒。",
+      "wrongFeedback": "回廊潮汐刻度是「十五息一涨，五息不退」。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 12,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k04_s3"
+     },
+     {
+      "stage": 4,
+      "question": "墨殊「道则侵染」叠满几层后触发？",
+      "options": [
+       {
+        "key": "A",
+        "text": "3 层"
+       },
+       {
+        "key": "B",
+        "text": "4 层"
+       },
+       {
+        "key": "C",
+        "text": "5 层"
+       },
+       {
+        "key": "D",
+        "text": "6 层"
+       }
+      ],
+      "correctOption": "C",
+      "clue": "碑林暗室墨迹：「五墨成障，四息封元。」",
+      "correctFeedback": "正确。5 层触发 4 秒输出 -25%，衰减期停止叠层。",
+      "wrongFeedback": "暗室墨迹写「五墨成障」——5 层触发。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 12,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k04_s4"
+     },
+     {
+      "stage": 5,
+      "question": "完成 K04 准备后，前三祖专属机制会发生什么变化？",
+      "options": [
+       {
+        "key": "A",
+        "text": "全部机制失效"
+       },
+       {
+        "key": "B",
+        "text": "上限、持续或效果按正式折减表降低"
+       },
+       {
+        "key": "C",
+        "text": "只降低始祖生命值"
+       },
+       {
+        "key": "D",
+        "text": "没有任何变化"
+       }
+      ],
+      "correctOption": "B",
+      "clue": "十祖道统辨识残卷末页：「辨识既明，其势自折。」",
+      "correctFeedback": "正确。K04 仅按折减表削弱机制，不删除机制、不改 Boss 三围。",
+      "wrongFeedback": "准备只会削弱机制效果，不会令机制失效，也不会改变 Boss 三围。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 12,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k04_s5"
+     }
+    ]
+   },
+   {
+    "puzzleId": "puz_v12_c05_k05",
+    "code": "K05",
+    "name": "黑暗法则解构",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "mapKey": "m23",
+    "optionalOnly": true,
+    "totalRewardAttrPoints": 60,
+    "stageCount": 5,
+    "prepEffect": "削弱中三祖（祁烬/桓幽/娄殇）专属机制：劫火余烬蓄能倍率/时长、生机封禁持续时间、葬世蓄势层数按正式折减表生效。",
+    "candidatePrepEffect": "削弱中三祖（祁烬/桓幽/娄殇）专属机制",
+    "snapshotRule": "开战时锁定准备快照；战斗中不可动态重乘，不改变 Boss 三围、不替代先贤印记",
+    "hardLock": false,
+    "stages": [
+     {
+      "stage": 1,
+      "question": "祁烬「劫火余烬」蓄能替代普攻时，下列哪一档倍率不在正式配置中？",
+      "options": [
+       {
+        "key": "A",
+        "text": "1.65x"
+       },
+       {
+        "key": "B",
+        "text": "1.85x"
+       },
+       {
+        "key": "C",
+        "text": "2.10x"
+       },
+       {
+        "key": "D",
+        "text": "2.50x"
+       }
+      ],
+      "correctOption": "D",
+      "clue": "余火长廊石刻只列了三档：「一六五、一八五、二一零」。",
+      "correctFeedback": "正确。正式蓄能倍率为 1.65x / 1.85x / 2.10x，不含 2.50x。",
+      "wrongFeedback": "长廊石刻只有三档倍率，请对照 1.65x / 1.85x / 2.10x。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 12,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k05_s1"
+     },
+     {
+      "stage": 2,
+      "question": "桓幽「生机封禁」每次持续多久，期间恢复效果降低多少？",
+      "options": [
+       {
+        "key": "A",
+        "text": "4 秒 / -40%"
+       },
+       {
+        "key": "B",
+        "text": "5 秒 / -55%"
+       },
+       {
+        "key": "C",
+        "text": "5 秒 / -25%"
+       },
+       {
+        "key": "D",
+        "text": "6 秒 / -55%"
+       }
+      ],
+      "correctOption": "B",
+      "clue": "幽影重廊壁记：「五息封生，减其五五。」",
+      "correctFeedback": "正确。每 15 秒触发一次，持续 5 秒，恢复 -55%（不封死全恢复）。",
+      "wrongFeedback": "壁记写「五息封生，减其五五」——5 秒 / -55%。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 12,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k05_s2"
+     },
+     {
+      "stage": 3,
+      "question": "桓幽进入第三阶段时的减伤加成为多少？",
+      "options": [
+       {
+        "key": "A",
+        "text": "+10%"
+       },
+       {
+        "key": "B",
+        "text": "+18%"
+       },
+       {
+        "key": "C",
+        "text": "+25%"
+       },
+       {
+        "key": "D",
+        "text": "+30%"
+       }
+      ],
+      "correctOption": "B",
+      "clue": "重廊尽头铭文：「三阶归影，十八为壁。」",
+      "correctFeedback": "正确。第三阶段获得 +18% 减伤。",
+      "wrongFeedback": "铭文写「十八为壁」——是 +18%。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 12,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k05_s3"
+     },
+     {
+      "stage": 4,
+      "question": "娄殇「葬世蓄势」叠满几层后触发重击？",
+      "options": [
+       {
+        "key": "A",
+        "text": "4 层"
+       },
+       {
+        "key": "B",
+        "text": "5 层"
+       },
+       {
+        "key": "C",
+        "text": "6 层"
+       },
+       {
+        "key": "D",
+        "text": "8 层"
+       }
+      ],
+      "correctOption": "C",
+      "clue": "残钟钟身刻有六道蓄势环纹。",
+      "correctFeedback": "正确。6 层触发重击（2.0x / 2.3x）。",
+      "wrongFeedback": "残钟钟身有六道环纹——满 6 层触发。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 12,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k05_s4"
+     },
+     {
+      "stage": 5,
+      "question": "下列哪种情况不会为娄殇叠加「葬世蓄势」层数？",
+      "options": [
+       {
+        "key": "A",
+        "text": "玩家攻击被闪避"
+       },
+       {
+        "key": "B",
+        "text": "玩家反伤命中"
+       },
+       {
+        "key": "C",
+        "text": "玩家造成实际有效伤害"
+       },
+       {
+        "key": "D",
+        "text": "玩家攻击未命中"
+       }
+      ],
+      "correctOption": "C",
+      "clue": "钟楼残页：「闪避、反伤、零伤皆不叠；唯实伤成层。」",
+      "correctFeedback": "正确。只有闪避、反伤、零伤不叠层；造成实际有效伤害才会叠层。",
+      "wrongFeedback": "残页写的是「闪避、反伤、零伤皆不叠」——造成有效伤害才会叠层。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 12,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k05_s5"
+     }
+    ]
+   },
+   {
+    "puzzleId": "puz_v12_c05_k06",
+    "code": "K06",
+    "name": "高原复生逆演",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "mapKey": "m23",
+    "optionalOnly": true,
+    "totalRewardAttrPoints": 40,
+    "stageCount": 4,
+    "prepEffect": "削弱冥衍/胥厄专属机制：逆命回溯回血比例与不祥共振侵蚀系数按正式折减表生效。",
+    "candidatePrepEffect": "削弱冥衍/胥厄专属机制",
+    "snapshotRule": "开战时锁定准备快照；战斗中不可动态重乘，不改变 Boss 三围、不替代先贤印记",
+    "hardLock": false,
+    "stages": [
+     {
+      "stage": 1,
+      "question": "冥衍「逆命回溯」两次触发对应的回血比例分别是？",
+      "options": [
+       {
+        "key": "A",
+        "text": "28% / 14%"
+       },
+       {
+        "key": "B",
+        "text": "30% / 15%"
+       },
+       {
+        "key": "C",
+        "text": "25% / 12%"
+       },
+       {
+        "key": "D",
+        "text": "28% / 20%"
+       }
+      ],
+      "correctOption": "A",
+      "clue": "推演台星轨：首轮二十八宿，次轮十四宿。",
+      "correctFeedback": "正确。第一次 28% MaxHP、第二次 14% MaxHP，各限 1 次，全场上限 2 次。",
+      "wrongFeedback": "星轨写的是「二十八、十四」——两次回血比例为 28% / 14%。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 10,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k06_s1"
+     },
+     {
+      "stage": 2,
+      "question": "冥衍单场战斗最多触发几次「逆命回溯」？",
+      "options": [
+       {
+        "key": "A",
+        "text": "1 次"
+       },
+       {
+        "key": "B",
+        "text": "2 次"
+       },
+       {
+        "key": "C",
+        "text": "3 次"
+       },
+       {
+        "key": "D",
+        "text": "4 次"
+       }
+      ],
+      "correctOption": "B",
+      "clue": "推演台铭文：「逆命有二，过二不回。」",
+      "correctFeedback": "正确。单场最多 2 次。",
+      "wrongFeedback": "铭文写「逆命有二」——最多 2 次。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 10,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k06_s2"
+     },
+     {
+      "stage": 3,
+      "question": "胥厄「不祥共振」的脉冲周期与侵蚀公式是？",
+      "options": [
+       {
+        "key": "A",
+        "text": "12 秒 / 8.0*(1-res)"
+       },
+       {
+        "key": "B",
+        "text": "15 秒 / 6.0*(1-res)"
+       },
+       {
+        "key": "C",
+        "text": "12 秒 / 6.0*(1-res)"
+       },
+       {
+        "key": "D",
+        "text": "10 秒 / 8.0*(1-res)"
+       }
+      ],
+      "correctOption": "A",
+      "clue": "厄茧温室刻度：「十二息一振，八数随抗减。」",
+      "correctFeedback": "正确。每 12 秒脉冲一次，附加 8.0*(1-res) 侵蚀（严守 0.85 抗蚀上限与 100/60 规则）。",
+      "wrongFeedback": "温室刻度写「十二息一振，八数随抗减」。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 10,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k06_s3"
+     },
+     {
+      "stage": 4,
+      "question": "冥衍的「逆命回溯」与世界的十祖复生是什么关系？",
+      "options": [
+       {
+        "key": "A",
+        "text": "同为一次世界复生"
+       },
+       {
+        "key": "B",
+        "text": "仅为战斗内机制，不影响世界复生计时"
+       },
+       {
+        "key": "C",
+        "text": "会重置始祖刷新计时"
+       },
+       {
+        "key": "D",
+        "text": "会永久封禁始祖"
+       }
+      ],
+      "correctOption": "B",
+      "clue": "推演台脚注：「战内回溯，不涉外世之灰。」",
+      "correctFeedback": "正确。战内逆命回溯属于战斗机制，不写入 ancestorsTracker，不重置 5400 秒刷新计时。",
+      "wrongFeedback": "脚注写「战内回溯，不涉外世之灰」——它与世界复生严格隔离。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 10,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k06_s4"
+     }
+    ]
+   },
+   {
+    "puzzleId": "puz_v12_c05_k07",
+    "code": "K07",
+    "name": "始祖意识交叉验证",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "mapKey": "m23",
+    "optionalOnly": true,
+    "totalRewardAttrPoints": 40,
+    "stageCount": 4,
+    "prepEffect": "削弱晁寂/夔荒专属机制：虚实交替减伤/易伤、万祖归源反击次数按正式折减表生效（夔荒 4% 单击上限永不被准备削弱）。",
+    "candidatePrepEffect": "削弱晁寂/夔荒专属机制",
+    "snapshotRule": "开战时锁定准备快照；战斗中不可动态重乘，不改变 Boss 三围、不替代先贤印记",
+    "hardLock": false,
+    "stages": [
+     {
+      "stage": 1,
+      "question": "晁寂「虚实交替」一个完整循环周期为多少秒？",
+      "options": [
+       {
+        "key": "A",
+        "text": "8 秒"
+       },
+       {
+        "key": "B",
+        "text": "10 秒"
+       },
+       {
+        "key": "C",
+        "text": "12 秒"
+       },
+       {
+        "key": "D",
+        "text": "15 秒"
+       }
+      ],
+      "correctOption": "B",
+      "clue": "万寂庭地砖每十格一明一暗。",
+      "correctFeedback": "正确。10 秒一个循环（虚无/实体交替）。",
+      "wrongFeedback": "万寂庭地砖每十格一循环——周期 10 秒。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 10,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k07_s1"
+     },
+     {
+      "stage": 2,
+      "question": "晁寂虚无阶段与实体阶段分别获得什么效果？",
+      "options": [
+       {
+        "key": "A",
+        "text": "减伤 +30% / 攻击 +20% 且易伤 +20%"
+       },
+       {
+        "key": "B",
+        "text": "减伤 +20% / 攻击 +30%"
+       },
+       {
+        "key": "C",
+        "text": "闪避 +30% / 暴击 +20%"
+       },
+       {
+        "key": "D",
+        "text": "减伤 +30% / 攻击 +30%"
+       }
+      ],
+      "correctOption": "A",
+      "clue": "万寂庭碑文：「虚则三成减伤，实则二成攻而自露」。",
+      "correctFeedback": "正确。虚无阶段 +30% 减伤；实体阶段 +20% ATK 与 +20% 易伤。",
+      "wrongFeedback": "碑文写「虚则三成减伤，实则二成攻而自露」。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 10,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k07_s2"
+     },
+     {
+      "stage": 3,
+      "question": "夔荒「万祖归源」有限反击的次数上限是多少？",
+      "options": [
+       {
+        "key": "A",
+        "text": "2 次"
+       },
+       {
+        "key": "B",
+        "text": "3 次"
+       },
+       {
+        "key": "C",
+        "text": "4 次"
+       },
+       {
+        "key": "D",
+        "text": "5 次"
+       }
+      ],
+      "correctOption": "B",
+      "clue": "荒古王座爪痕：四道旧痕中仅三道属于反击。",
+      "correctFeedback": "正确。最多 3 次有限反击（每次 4% 玩家 MaxHP 反震）。",
+      "wrongFeedback": "王座铭文标注反击上限为 3 次。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 10,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k07_s3"
+     },
+     {
+      "stage": 4,
+      "question": "夔荒保留的单击伤害上限是多少？",
+      "options": [
+       {
+        "key": "A",
+        "text": "2%"
+       },
+       {
+        "key": "B",
+        "text": "3%"
+       },
+       {
+        "key": "C",
+        "text": "4%"
+       },
+       {
+        "key": "D",
+        "text": "5%"
+       }
+      ],
+      "correctOption": "C",
+      "clue": "荒古残念低喝：「四分为限，不可越也。」",
+      "correctFeedback": "正确。夔荒保留 4% 单击伤害上限，且不扩散至其他始祖。",
+      "wrongFeedback": "残念说的是「四分为限」——4% 单击上限。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 10,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k07_s4"
+     }
+    ]
+   },
+   {
+    "puzzleId": "puz_v12_c05_k08",
+    "code": "K08",
+    "name": "四源结构解构",
+    "mapId": "xii_m24_primordial_ultimate_altar",
+    "mapKey": "m24",
+    "optionalOnly": true,
+    "totalRewardAttrPoints": 56,
+    "stageCount": 4,
+    "prepEffect": "削弱四源祭柱与高原意识：四柱外围防护与阶段护盾 -15%（对高原意识本体阶段护盾生效）。",
+    "candidatePrepEffect": "削弱四源祭柱与高原意识护盾 15%",
+    "snapshotRule": "开战时锁定准备快照；战斗中不可动态重乘，不改变 Boss 三围、不替代先贤印记",
+    "hardLock": false,
+    "stages": [
+     {
+      "stage": 1,
+      "question": "摧毁哪一枚祭柱后，会削弱高原意识的阶段回血与护盾？",
+      "options": [
+       {
+        "key": "A",
+        "text": "血肉本源祭柱"
+       },
+       {
+        "key": "B",
+        "text": "原初物质祭柱"
+       },
+       {
+        "key": "C",
+        "text": "意识锚定祭柱"
+       },
+       {
+        "key": "D",
+        "text": "高原修复祭柱"
+       }
+      ],
+      "correctOption": "A",
+      "clue": "四源铭文总纲：「血肉主生，毁之则回血与护盾俱减。」",
+      "correctFeedback": "正确。血肉本源祭柱被毁后，高原意识阶段回血 -25%、护盾 -10%。",
+      "wrongFeedback": "总纲写「血肉主生」——回血与护盾归血肉本源祭柱管辖。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 14,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k08_s1"
+     },
+     {
+      "stage": 2,
+      "question": "摧毁「意识锚定祭柱」后，高原意识的压制减益与脉冲侵蚀分别削弱多少？",
+      "options": [
+       {
+        "key": "A",
+        "text": "15% / 15%"
+       },
+       {
+        "key": "B",
+        "text": "25% / 20%"
+       },
+       {
+        "key": "C",
+        "text": "30% / 25%"
+       },
+       {
+        "key": "D",
+        "text": "30% / 30%"
+       }
+      ],
+      "correctOption": "C",
+      "clue": "总纲：「意识柱毁，压制减三成，侵蚀减两成半。」",
+      "correctFeedback": "正确。压制 debuff -30%，脉冲侵蚀 -25%。",
+      "wrongFeedback": "总纲写「压制减三成，侵蚀减两成半」——30% / 25%。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 14,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k08_s2"
+     },
+     {
+      "stage": 3,
+      "question": "完成 K08 准备后，高原意识的阶段护盾降低多少？",
+      "options": [
+       {
+        "key": "A",
+        "text": "10%"
+       },
+       {
+        "key": "B",
+        "text": "15%"
+       },
+       {
+        "key": "C",
+        "text": "20%"
+       },
+       {
+        "key": "D",
+        "text": "25%"
+       }
+      ],
+      "correctOption": "B",
+      "clue": "四源结构解构残页：「解构既成，盾减十五。」",
+      "correctFeedback": "正确。阶段护盾 -15%。",
+      "wrongFeedback": "残页写「盾减十五」——15%。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 14,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k08_s3"
+     },
+     {
+      "stage": 4,
+      "question": "四枚本源祭柱的合法摧毁方式是？",
+      "options": [
+       {
+        "key": "A",
+        "text": "必须按固定顺序"
+       },
+       {
+        "key": "B",
+        "text": "可自由选择顺序，已毁永不复活"
+       },
+       {
+        "key": "C",
+        "text": "只能先毁高原修复祭柱"
+       },
+       {
+        "key": "D",
+        "text": "可重复摧毁同一祭柱"
+       }
+      ],
+      "correctOption": "B",
+      "clue": "中枢石壁：「四柱无先后，既毁不复生。」",
+      "correctFeedback": "正确。可自由选择破坏顺序，已毁祭柱永不复活。",
+      "wrongFeedback": "中枢石壁明确写着「四柱无先后，既毁不复生」。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 14,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k08_s4"
+     }
+    ]
+   },
+   {
+    "puzzleId": "puz_v12_c05_k09",
+    "code": "K09",
+    "name": "高原修复逆演",
+    "mapId": "xii_m24_primordial_ultimate_altar",
+    "mapKey": "m24",
+    "optionalOnly": true,
+    "totalRewardAttrPoints": 56,
+    "stageCount": 4,
+    "prepEffect": "削弱高原意识阶段回血 25%（与 K08 的护盾削弱叠加，不影响 99.9% 本源防护与窗口常量）。",
+    "candidatePrepEffect": "削弱高原意识阶段回血 25%",
+    "snapshotRule": "开战时锁定准备快照；战斗中不可动态重乘，不改变 Boss 三围、不替代先贤印记",
+    "hardLock": false,
+    "stages": [
+     {
+      "stage": 1,
+      "question": "高原意识第一阶段的名称是？",
+      "options": [
+       {
+        "key": "A",
+        "text": "万古意识凝聚"
+       },
+       {
+        "key": "B",
+        "text": "原初物质共振"
+       },
+       {
+        "key": "C",
+        "text": "诸世意识压制"
+       },
+       {
+        "key": "D",
+        "text": "高原最后意志"
+       }
+      ],
+      "correctOption": "A",
+      "clue": "铜棺骨灰前庭铭文：「一曰凝聚，二曰共振，三曰压制，四曰最后」。",
+      "correctFeedback": "正确。第一阶段为「万古意识凝聚」。",
+      "wrongFeedback": "四阶段顺序是「凝聚、共振、压制、最后」——第一阶段是万古意识凝聚。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 14,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k09_s1"
+     },
+     {
+      "stage": 2,
+      "question": "高原意识第三阶段「诸世意识压制」的效果是？",
+      "options": [
+       {
+        "key": "A",
+        "text": "玩家输出 -20%（持续 5 秒）且高原 ATK +15%"
+       },
+       {
+        "key": "B",
+        "text": "玩家输出 -15%（持续 4 秒）且高原 ATK +10%"
+       },
+       {
+        "key": "C",
+        "text": "玩家输出 -25%（持续 5 秒）且高原 ATK +15%"
+       },
+       {
+        "key": "D",
+        "text": "玩家输出 -20%（持续 4 秒）且高原 ATK +18%"
+       }
+      ],
+      "correctOption": "A",
+      "clue": "原初本源祭池倒影：「压制五息，削输出两成，增攻一成半。」",
+      "correctFeedback": "正确。玩家输出 -20% 持续 5 秒，高原 ATK +15%。",
+      "wrongFeedback": "祭池倒影写「压制五息，削输出两成，增攻一成半」。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 14,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k09_s2"
+     },
+     {
+      "stage": 3,
+      "question": "高原意识第四阶段「高原最后意志」的阶段护盾与回血比例是？",
+      "options": [
+       {
+        "key": "A",
+        "text": "14% / 4%"
+       },
+       {
+        "key": "B",
+        "text": "16% / 5%"
+       },
+       {
+        "key": "C",
+        "text": "18% / 6%"
+       },
+       {
+        "key": "D",
+        "text": "20% / 6%"
+       }
+      ],
+      "correctOption": "C",
+      "clue": "中枢铭文：四阶段「盾十八、回六」。",
+      "correctFeedback": "正确。第四阶段护盾 18%、回血 6%（并限 2 次 5% 反击）。",
+      "wrongFeedback": "中枢铭文标注第四阶段为「盾十八、回六」。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 14,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k09_s3"
+     },
+     {
+      "stage": 4,
+      "question": "完成 K09 准备后，高原意识的阶段回血降低多少？",
+      "options": [
+       {
+        "key": "A",
+        "text": "15%"
+       },
+       {
+        "key": "B",
+        "text": "20%"
+       },
+       {
+        "key": "C",
+        "text": "25%"
+       },
+       {
+        "key": "D",
+        "text": "30%"
+       }
+      ],
+      "correctOption": "C",
+      "clue": "高原修复逆演残页：「逆演其修，回血减二成半。」",
+      "correctFeedback": "正确。阶段回血 -25%。",
+      "wrongFeedback": "残页写「回血减二成半」——25%。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 14,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k09_s4"
+     }
+    ]
+   },
+   {
+    "puzzleId": "puz_v12_c05_k10",
+    "code": "K10",
+    "name": "原初破源推演",
+    "mapId": "xii_m24_primordial_ultimate_altar",
+    "mapKey": "m24",
+    "optionalOnly": true,
+    "totalRewardAttrPoints": 56,
+    "stageCount": 4,
+    "prepEffect": "削弱意识凝缩与共振侵蚀 30%（仅作用于高原意识第一/二阶段机制，不改窗口常量与 99.9% 防护）。",
+    "candidatePrepEffect": "削弱意识凝缩与共振侵蚀 30%",
+    "snapshotRule": "开战时锁定准备快照；战斗中不可动态重乘，不改变 Boss 三围、不替代先贤印记",
+    "hardLock": false,
+    "stages": [
+     {
+      "stage": 1,
+      "question": "高原意识第一阶段「意识凝缩」的减伤加成是多少？",
+      "options": [
+       {
+        "key": "A",
+        "text": "10%"
+       },
+       {
+        "key": "B",
+        "text": "15%"
+       },
+       {
+        "key": "C",
+        "text": "20%"
+       },
+       {
+        "key": "D",
+        "text": "25%"
+       }
+      ],
+      "correctOption": "B",
+      "clue": "祭坛核心门内侧刻：「凝缩四息，减伤十五。」",
+      "correctFeedback": "正确。第一阶段每 15 秒凝缩一次，减伤 +15%（持续 4 秒）。",
+      "wrongFeedback": "核心门内侧写「减伤十五」——15%。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 14,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k10_s1"
+     },
+     {
+      "stage": 2,
+      "question": "破源窗口闭合时，高原意识本体会获得多少护盾，上限是多少？",
+      "options": [
+       {
+        "key": "A",
+        "text": "10%（上限 25%）"
+       },
+       {
+        "key": "B",
+        "text": "15%（上限 35%）"
+       },
+       {
+        "key": "C",
+        "text": "15%（上限 50%）"
+       },
+       {
+        "key": "D",
+        "text": "20%（上限 50%）"
+       }
+      ],
+      "correctOption": "B",
+      "clue": "祭坛铭文：「窗闭补盾十五，三成半为极。」",
+      "correctFeedback": "正确。窗口闭合补 15% MaxHP 护盾，护盾上限为 35% MaxHP。",
+      "wrongFeedback": "铭文写「补盾十五，三成半为极」——15%，上限 35%。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 14,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k10_s2"
+     },
+     {
+      "stage": 3,
+      "question": "破源窗口闭合时的震荡反击，基础与持「刹那锚源印」时分别为玩家最大生命的多少？",
+      "options": [
+       {
+        "key": "A",
+        "text": "8% / 6%"
+       },
+       {
+        "key": "B",
+        "text": "10% / 8%"
+       },
+       {
+        "key": "C",
+        "text": "8% / 5%"
+       },
+       {
+        "key": "D",
+        "text": "6% / 4%"
+       }
+      ],
+      "correctOption": "A",
+      "clue": "原初破源推演残章：「反击八分，锚源减二」。",
+      "correctFeedback": "正确。基础 8% MaxHP，刹那锚源印时 6% MaxHP（且保留至少 1 点生命）。",
+      "wrongFeedback": "残章写「反击八分，锚源减二」——8% / 6%。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 14,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k10_s3"
+     },
+     {
+      "stage": 4,
+      "question": "触发真结局「重创本源（shatter_origin）」所需的终局条件总数是多少？",
+      "options": [
+       {
+        "key": "A",
+        "text": "9 项"
+       },
+       {
+        "key": "B",
+        "text": "10 项"
+       },
+       {
+        "key": "C",
+        "text": "11 项"
+       },
+       {
+        "key": "D",
+        "text": "12 项"
+       }
+      ],
+      "correctOption": "C",
+      "clue": "原初终极祭坛总纲：「终局十一证，缺一不可。」",
+      "correctFeedback": "正确。真结局保持 C01–C11 共 11 项条件，不新增第 12 项硬条件。",
+      "wrongFeedback": "祭坛总纲写「终局十一证，缺一不可」——11 项。",
+      "completionCondition": "选择唯一正确选项并提交；答错不扣进度、不扣奖励、可重试",
+      "rewardAttrPoints": 14,
+      "rewardSourceId": "c05_ledger_puz_v12_c05_k10_s4"
+     }
+    ]
+   }
+  ],
+  "totals": {
+   "puzzles": 10,
+   "stages": 41,
+   "rewardAttrPoints": 486,
+   "daoTrace": 0
+  }
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-FROZEN-CONFIG-01",
+ "status": "FORMAL_FROZEN_CONFIG",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "auditBaselineCommit": "1682a568270eabd68918074196b265d4ddc2528a",
+ "generatedAt": "2026-12-18T01:30:00+08:00",
+ "verificationMethod": "CONFIG_FROZEN_FROM_AUDIT_AND_CANDIDATE; runtime effects of unimplemented systems are DEFERRED_TO_IMPL",
+ "totals": {
+  "nodes": 66,
+  "main": 30,
+  "side": 16,
+  "hidden": 12,
+  "repeat": 8,
+  "mainQuests": 3,
+  "sideQuests": 10,
+  "puzzles": 10,
+  "puzzleStages": 41
+ },
+ "records": {
+  "chapters": [
+   {
+    "chapterId": "v12_ch7_01",
+    "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+    "mapKey": "m22",
+    "title": "第七篇·万祖祭坛外围",
+    "subtitle": "终局序幕 · 护法再临与先贤集结",
+    "mapName": "XII-22 万祖祭坛外围",
+    "nodeCounts": {
+     "total": 18,
+     "main": 7,
+     "side": 5,
+     "hidden": 3,
+     "repeat": 3
+    },
+    "mainQuestId": "q_v12_ch7_01_altar_periphery",
+    "frozen": true,
+    "optionalCollectionDoesNotLockEnding": true
+   },
+   {
+    "chapterId": "v12_ch7_02",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "mapKey": "m23",
+    "title": "第七篇·十祖寂灭殿",
+    "subtitle": "十大始祖本体 · 复生回流实证",
+    "mapName": "XII-23 十祖寂灭殿",
+    "nodeCounts": {
+     "total": 28,
+     "main": 14,
+     "side": 6,
+     "hidden": 5,
+     "repeat": 3
+    },
+    "mainQuestId": "q_v12_ch7_02_ten_ancestors",
+    "frozen": true,
+    "optionalCollectionDoesNotLockEnding": true
+   },
+   {
+    "chapterId": "v12_ch7_03",
+    "mapId": "xii_m24_primordial_ultimate_altar",
+    "mapKey": "m24",
+    "title": "第七篇·原初终极祭坛",
+    "subtitle": "四源祭柱 · 高原意识 · 双结局决议",
+    "mapName": "XII-24 原初终极祭坛",
+    "nodeCounts": {
+     "total": 20,
+     "main": 9,
+     "side": 5,
+     "hidden": 4,
+     "repeat": 2
+    },
+    "mainQuestId": "q_v12_ch7_03_ultimate_altar_finale",
+    "frozen": true,
+    "optionalCollectionDoesNotLockEnding": true
+   }
+  ]
+ }
+}

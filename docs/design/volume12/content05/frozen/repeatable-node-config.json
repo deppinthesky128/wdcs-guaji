@@ -1,0 +1,287 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-FROZEN-CONFIG-01",
+ "status": "FORMAL_FROZEN_CONFIG",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "auditBaselineCommit": "1682a568270eabd68918074196b265d4ddc2528a",
+ "generatedAt": "2026-12-18T01:30:00+08:00",
+ "verificationMethod": "CONFIG_FROZEN_FROM_AUDIT_AND_CANDIDATE; runtime effects of unimplemented systems are DEFERRED_TO_IMPL",
+ "notes": [
+  "8 处重复节点不产道痕与 L2；单槽互斥；冷却 completedAt + cooldownSec*1000。"
+ ],
+ "records": {
+  "nodes": [
+   {
+    "nodeId": "node_v12_c05_m22_16",
+    "displayIndex": "22-16",
+    "name": "祭坛外围灰雾采集",
+    "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+    "mapKey": "m22",
+    "durationSec": 50,
+    "cooldownSec": 240,
+    "firstReward": {
+     "attrPoints": 8,
+     "l1": 3,
+     "l2": 0,
+     "blackGold": 2,
+     "pureLotusDew": 0,
+     "daoTrace": 0
+    },
+    "repeatReward": {
+     "attrPoints": 8,
+     "l1": 4,
+     "l2": 0,
+     "blackGold": 1,
+     "cooldownSec": 240,
+     "rewardSourceId": "c05_ledger_node_node_v12_c05_m22_16_repeat"
+    },
+    "firstRewardSourceId": "c05_ledger_node_node_v12_c05_m22_16_first",
+    "repeatRewardSourceId": "c05_ledger_node_node_v12_c05_m22_16_repeat",
+    "cooldownRule": "completedAt + cooldownSec * 1000（合法完成并结算奖励后起算）",
+    "l2Output": 0,
+    "daoTraceOutput": 0,
+    "legalUseBeforeTerminal": true,
+    "legalUseAfterTerminal": true,
+    "mutexRule": "单槽互斥；独立冷却"
+   },
+   {
+    "nodeId": "node_v12_c05_m22_17",
+    "displayIndex": "22-17",
+    "name": "先贤碑林默想台",
+    "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+    "mapKey": "m22",
+    "durationSec": 55,
+    "cooldownSec": 300,
+    "firstReward": {
+     "attrPoints": 8,
+     "l1": 3,
+     "l2": 0,
+     "blackGold": 1,
+     "pureLotusDew": 0,
+     "daoTrace": 0
+    },
+    "repeatReward": {
+     "attrPoints": 8,
+     "l1": 4,
+     "l2": 0,
+     "blackGold": 1,
+     "cooldownSec": 300,
+     "rewardSourceId": "c05_ledger_node_node_v12_c05_m22_17_repeat"
+    },
+    "firstRewardSourceId": "c05_ledger_node_node_v12_c05_m22_17_first",
+    "repeatRewardSourceId": "c05_ledger_node_node_v12_c05_m22_17_repeat",
+    "cooldownRule": "completedAt + cooldownSec * 1000（合法完成并结算奖励后起算）",
+    "l2Output": 0,
+    "daoTraceOutput": 0,
+    "legalUseBeforeTerminal": true,
+    "legalUseAfterTerminal": true,
+    "mutexRule": "单槽互斥；独立冷却"
+   },
+   {
+    "nodeId": "node_v12_c05_m22_18",
+    "displayIndex": "22-18",
+    "name": "残破阵基修补点",
+    "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+    "mapKey": "m22",
+    "durationSec": 45,
+    "cooldownSec": 300,
+    "firstReward": {
+     "attrPoints": 8,
+     "l1": 3,
+     "l2": 0,
+     "blackGold": 2,
+     "pureLotusDew": 0,
+     "daoTrace": 0
+    },
+    "repeatReward": {
+     "attrPoints": 8,
+     "l1": 4,
+     "l2": 0,
+     "blackGold": 1,
+     "cooldownSec": 300,
+     "rewardSourceId": "c05_ledger_node_node_v12_c05_m22_18_repeat"
+    },
+    "firstRewardSourceId": "c05_ledger_node_node_v12_c05_m22_18_first",
+    "repeatRewardSourceId": "c05_ledger_node_node_v12_c05_m22_18_repeat",
+    "cooldownRule": "completedAt + cooldownSec * 1000（合法完成并结算奖励后起算）",
+    "l2Output": 0,
+    "daoTraceOutput": 0,
+    "legalUseBeforeTerminal": true,
+    "legalUseAfterTerminal": true,
+    "mutexRule": "单槽互斥；独立冷却"
+   },
+   {
+    "nodeId": "node_v12_c05_m23_26",
+    "displayIndex": "23-26",
+    "name": "寂灭殿灰雾采集",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "mapKey": "m23",
+    "durationSec": 55,
+    "cooldownSec": 240,
+    "firstReward": {
+     "attrPoints": 14,
+     "l1": 3,
+     "l2": 0,
+     "blackGold": 2,
+     "pureLotusDew": 0,
+     "daoTrace": 0
+    },
+    "repeatReward": {
+     "attrPoints": 10,
+     "l1": 4,
+     "l2": 0,
+     "blackGold": 1,
+     "cooldownSec": 240,
+     "rewardSourceId": "c05_ledger_node_node_v12_c05_m23_26_repeat"
+    },
+    "firstRewardSourceId": "c05_ledger_node_node_v12_c05_m23_26_first",
+    "repeatRewardSourceId": "c05_ledger_node_node_v12_c05_m23_26_repeat",
+    "cooldownRule": "completedAt + cooldownSec * 1000（合法完成并结算奖励后起算）",
+    "l2Output": 0,
+    "daoTraceOutput": 0,
+    "legalUseBeforeTerminal": true,
+    "legalUseAfterTerminal": true,
+    "mutexRule": "单槽互斥；独立冷却"
+   },
+   {
+    "nodeId": "node_v12_c05_m23_27",
+    "displayIndex": "23-27",
+    "name": "王座前庭演武台",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "mapKey": "m23",
+    "durationSec": 45,
+    "cooldownSec": 300,
+    "firstReward": {
+     "attrPoints": 14,
+     "l1": 3,
+     "l2": 0,
+     "blackGold": 1,
+     "pureLotusDew": 0,
+     "daoTrace": 0
+    },
+    "repeatReward": {
+     "attrPoints": 10,
+     "l1": 4,
+     "l2": 0,
+     "blackGold": 1,
+     "cooldownSec": 300,
+     "rewardSourceId": "c05_ledger_node_node_v12_c05_m23_27_repeat"
+    },
+    "firstRewardSourceId": "c05_ledger_node_node_v12_c05_m23_27_first",
+    "repeatRewardSourceId": "c05_ledger_node_node_v12_c05_m23_27_repeat",
+    "cooldownRule": "completedAt + cooldownSec * 1000（合法完成并结算奖励后起算）",
+    "l2Output": 0,
+    "daoTraceOutput": 0,
+    "legalUseBeforeTerminal": true,
+    "legalUseAfterTerminal": true,
+    "mutexRule": "单槽互斥；独立冷却"
+   },
+   {
+    "nodeId": "node_v12_c05_m23_28",
+    "displayIndex": "23-28",
+    "name": "复生轨迹观测点",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "mapKey": "m23",
+    "durationSec": 50,
+    "cooldownSec": 300,
+    "firstReward": {
+     "attrPoints": 14,
+     "l1": 3,
+     "l2": 0,
+     "blackGold": 2,
+     "pureLotusDew": 0,
+     "daoTrace": 0
+    },
+    "repeatReward": {
+     "attrPoints": 10,
+     "l1": 4,
+     "l2": 0,
+     "blackGold": 1,
+     "cooldownSec": 300,
+     "rewardSourceId": "c05_ledger_node_node_v12_c05_m23_28_repeat"
+    },
+    "firstRewardSourceId": "c05_ledger_node_node_v12_c05_m23_28_first",
+    "repeatRewardSourceId": "c05_ledger_node_node_v12_c05_m23_28_repeat",
+    "cooldownRule": "completedAt + cooldownSec * 1000（合法完成并结算奖励后起算）",
+    "l2Output": 0,
+    "daoTraceOutput": 0,
+    "legalUseBeforeTerminal": true,
+    "legalUseAfterTerminal": true,
+    "mutexRule": "单槽互斥；独立冷却"
+   },
+   {
+    "nodeId": "node_v12_c05_m24_19",
+    "displayIndex": "24-19",
+    "name": "原初祭坛灰烬采集",
+    "mapId": "xii_m24_primordial_ultimate_altar",
+    "mapKey": "m24",
+    "durationSec": 50,
+    "cooldownSec": 240,
+    "firstReward": {
+     "attrPoints": 20,
+     "l1": 3,
+     "l2": 0,
+     "blackGold": 2,
+     "pureLotusDew": 0,
+     "daoTrace": 0
+    },
+    "repeatReward": {
+     "attrPoints": 12,
+     "l1": 4,
+     "l2": 0,
+     "blackGold": 1,
+     "cooldownSec": 240,
+     "rewardSourceId": "c05_ledger_node_node_v12_c05_m24_19_repeat"
+    },
+    "firstRewardSourceId": "c05_ledger_node_node_v12_c05_m24_19_first",
+    "repeatRewardSourceId": "c05_ledger_node_node_v12_c05_m24_19_repeat",
+    "cooldownRule": "completedAt + cooldownSec * 1000（合法完成并结算奖励后起算）",
+    "l2Output": 0,
+    "daoTraceOutput": 0,
+    "legalUseBeforeTerminal": true,
+    "legalUseAfterTerminal": true,
+    "mutexRule": "单槽互斥；独立冷却"
+   },
+   {
+    "nodeId": "node_v12_c05_m24_20",
+    "displayIndex": "24-20",
+    "name": "终极祭坛铭文拓印",
+    "mapId": "xii_m24_primordial_ultimate_altar",
+    "mapKey": "m24",
+    "durationSec": 55,
+    "cooldownSec": 300,
+    "firstReward": {
+     "attrPoints": 20,
+     "l1": 3,
+     "l2": 0,
+     "blackGold": 1,
+     "pureLotusDew": 0,
+     "daoTrace": 0
+    },
+    "repeatReward": {
+     "attrPoints": 12,
+     "l1": 4,
+     "l2": 0,
+     "blackGold": 1,
+     "cooldownSec": 300,
+     "rewardSourceId": "c05_ledger_node_node_v12_c05_m24_20_repeat"
+    },
+    "firstRewardSourceId": "c05_ledger_node_node_v12_c05_m24_20_first",
+    "repeatRewardSourceId": "c05_ledger_node_node_v12_c05_m24_20_repeat",
+    "cooldownRule": "completedAt + cooldownSec * 1000（合法完成并结算奖励后起算）",
+    "l2Output": 0,
+    "daoTraceOutput": 0,
+    "legalUseBeforeTerminal": true,
+    "legalUseAfterTerminal": true,
+    "mutexRule": "单槽互斥；独立冷却"
+   }
+  ],
+  "totals": {
+   "nodes": 8,
+   "firstAttrPoints": 106,
+   "repeatAttrPointsPerCycle": 78,
+   "daoTrace": 0,
+   "l2": 0
+  }
+ }
+}
