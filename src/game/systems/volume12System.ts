@@ -186,6 +186,11 @@ import {
   V12CombatMechFactorResult,
 } from './v12ScalingMath';
 
+import { VOLUME12_C05_NODE_MAP } from '../data/volume12Content05Data';
+import {
+  createDefaultV12C05State,
+  sanitizeV12C05State,
+} from './volume12Content05State';
 export const V12_CORRUPTION_OFFLINE_CAP = 60;
 export const V12_CORRUPTION_BAD_ENDING_THRESHOLD = 100;
 export const V12_CORRUPTION_RESIST_CAP = 0.85;
@@ -410,6 +415,7 @@ export function createDefaultVolume12State(): Volume12State {
     c04Relics: {},
     c04CollectionAchievements: {},
     c04SettledSources: {},
+    c05: createDefaultV12C05State(),
     canonBeyondJidaoAutoBreakBlocked: true,
     lastActionNote: '循第十一卷【诡异高原空间坐标】可并行开辟魂河、天帝葬坑与四极浮土三条主通道。',
     logs: [],
@@ -4916,6 +4922,7 @@ export function cloneVolume12State(
     v12GatherLedger: sanitizeV12GatherLedger(src.v12GatherLedger),
     ...sanitizeVolume12C03StateFields(src, isValidNowTimestamp(evidenceNow) ? evidenceNow : undefined),
     ...sanitizeVolume12C04StateFields(src),
+    c05: sanitizeV12C05State((src as any).c05),
     canonBeyondJidaoAutoBreakBlocked: true,
     lastActionNote:
       authReconcile.reconciled && authReconcile.reason
@@ -5774,6 +5781,10 @@ export function getRequiredV12AuthorityForOperation(
     }
     case 'exploration_node': {
       if (!targetId) return 'P10';
+      if (Object.prototype.hasOwnProperty.call(VOLUME12_C05_NODE_MAP, targetId)) {
+        const c05N = VOLUME12_C05_NODE_MAP[targetId];
+        return (c05N?.prereqAuthority as Volume12AuthorityLevel) ?? 'P10';
+      }
       if (VOLUME12_NODE_MIN_AUTHORITY[targetId]) {
         return VOLUME12_NODE_MIN_AUTHORITY[targetId];
       }
@@ -8432,6 +8443,8 @@ export function resolveVolume12Ending(
   }
 
   // requestedEnding === 'seal_darkness'
+  // Stage XII-CONTENT-05-IMPL-A (WP-A01): Fail-Closed. Direct seal settlement is forbidden;
+  // seal_darkness may only be reached through executeV12C05WorldSeal (SEAL_R1–R6 verified evidence).
   if (curEnding === 'seal_darkness') {
     return {
       ok: false,
@@ -8439,17 +8452,177 @@ export function resolveVolume12Ending(
       message: '已达成【暂封黑暗】结局，不可重复结算；仅可在补全全部 11 项条件后单向升级为【永久破源（shatter_origin）】。',
     };
   }
+  return {
+    ok: false,
+    ending: curEnding,
+    message:
+      '【暂封黑暗】禁止直接结算：须在 XII-24 原初终极祭坛以实证 P9、已击败祭坛护法、十祖 10/10 压制、六枚先贤印记齐备并主动执行合法封印操作【六先贤·诸世镇封】（executeV12C05WorldSeal）。',
+  };
+}
 
+export interface V12C05WorldSealCondition {
+  id: 'SEAL_R1' | 'SEAL_R2' | 'SEAL_R3' | 'SEAL_R4' | 'SEAL_R5' | 'SEAL_R6';
+  label: string;
+  met: boolean;
+  reason?: string;
+}
+
+export interface V12C05WorldSealReadiness {
+  ready: boolean;
+  alreadySealed: boolean;
+  blockedByIrreversibleEnding: boolean;
+  conditions: V12C05WorldSealCondition[];
+  unmetReasons: string[];
+}
+
+/**
+ * WP-A01 read-only Seal_R1–R6 readiness (fail-closed, reads corroborated production evidence,
+ * never trusts forged booleans or raw authority strings).
+ */
+export function getV12C05WorldSealReadiness(state: GameState): V12C05WorldSealReadiness {
+  const v12 = state.volume12;
+  const modOn = isModEnabled(state, 'perfect_zhetian');
+  const entered = Boolean(v12?.enteredAt);
+  const curEnding = normalizeV12EndingType(v12?.endingReached);
+  const irreversible =
+    curEnding === 'corruption_ending' ||
+    curEnding === 'shatter_origin' ||
+    curEnding === 'fall_ominous';
+  const alreadySealed = curEnding === 'seal_darkness';
+  let verified: ReturnType<typeof resolveVerifiedV12AuthorityEvidence> | null = null;
+  let p9Ok = false;
+  try {
+    const input = extractV12AuthorityEvidenceFromState(state);
+    verified = resolveVerifiedV12AuthorityEvidence(input);
+    p9Ok = evaluateV12AuthorityTierEvidence(input, 'P9').met;
+  } catch {
+    verified = null;
+  }
+  const onFinalMap =
+    Boolean(v12?.enteredAt) &&
+    state.currentMapId === VOLUME12_ALTAR_FINAL_MAP_ID &&
+    state.unlockedMaps.includes(VOLUME12_ALTAR_FINAL_MAP_ID);
+  const protectorCleared = Boolean(verified?.verifiedAnlanState?.altarProtectorCleared);
+  const suppressed = verified?.verifiedSuppressedAncestors?.length ?? 0;
+  const sageMarks = verified?.verifiedSageMarks?.length ?? 0;
+  const conditions: V12C05WorldSealCondition[] = [
+    {
+      id: 'SEAL_R1',
+      label: '实证 P9 权能（P9 权限证据全通）',
+      met: modOn && entered && p9Ok && !irreversible,
+      ...(!(modOn && entered)
+        ? { reason: '须开启《完美遮天》Mod 并已踏入第十二卷。' }
+        : irreversible
+          ? { reason: '已达成不可逆结局，无法执行诸世镇封。' }
+          : !p9Ok
+            ? { reason: '实证 P9 权能证据尚未齐全（需完成对应主线、研究、道痕与始祖压制实证）。' }
+            : {}),
+    },
+    {
+      id: 'SEAL_R2',
+      label: '合法位于 XII-24 原初终极祭坛',
+      met: onFinalMap && !irreversible,
+      ...(onFinalMap ? {} : { reason: '须已解锁并身处【XII-24 原初终极祭坛】。' }),
+    },
+    {
+      id: 'SEAL_R3',
+      label: '祭坛护法安澜已合法击败',
+      met: protectorCleared,
+      ...(protectorCleared ? {} : { reason: '须先合法击败【祭道·安澜（祭坛护法）】并留存实证。' }),
+    },
+    {
+      id: 'SEAL_R4',
+      label: '十大始祖 10/10 已实证压制',
+      met: suppressed >= 10,
+      ...(suppressed >= 10 ? {} : { reason: `须实证压制全部十位始祖（当前 ${suppressed} / 10）。` }),
+    },
+    {
+      id: 'SEAL_R5',
+      label: '六枚先贤印记齐备',
+      met: sageMarks >= 6,
+      ...(sageMarks >= 6 ? {} : { reason: `须集齐 6 枚实证先贤印记（当前 ${sageMarks} / 6）。` }),
+    },
+    {
+      id: 'SEAL_R6',
+      label: '合法执行【六先贤·诸世镇封】操作',
+      met: false,
+      reason: '需在满足 SEAL_R1–R5 后主动执行 executeV12C05WorldSeal。',
+    },
+  ];
+  const pre = conditions.slice(0, 5);
+  const ready = pre.every((c) => c.met) && !irreversible && !alreadySealed;
+  return {
+    ready,
+    alreadySealed,
+    blockedByIrreversibleEnding: irreversible || alreadySealed,
+    conditions,
+    unmetReasons: [...pre.filter((c) => !c.met && c.reason).map((c) => c.reason!), ...(alreadySealed ? ['已达成【暂封黑暗】结局，不可重复结算。'] : [])],
+  };
+}
+
+/**
+ * WP-A01 formal seal operation: 六先贤·诸世镇封 (op_v12_c05_world_seal).
+ * Only legal way to reach seal_darkness. Does NOT grant permanent-termination rewards,
+ * does NOT unlock the copper coffin lord, keeps upgrade path to shatter_origin.
+ */
+export function executeV12C05WorldSeal(
+  state: GameState,
+  now?: number
+): { ok: boolean; message: string; ending?: Volume12EndingType } {
+  const effectiveNow = now !== undefined ? now : getDeterministicStateNow(state);
+  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '六先贤·诸世镇封');
+  if (!writeGate.allowed) {
+    return { ok: false, message: writeGate.reason ?? '当前存档处于全局只读终局态。' };
+  }
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt) {
+    return { ok: false, message: '第十二卷尚未开启。' };
+  }
+  if (isV12OfflineSettlementInProgress(state)) {
+    return { ok: false, message: '【六先贤·诸世镇封】仅支持在线主动执行，离线结算不可自动触发。' };
+  }
+  const v12 = state.volume12;
+  const curEnding = normalizeV12EndingType(v12.endingReached);
+  if (curEnding === 'seal_darkness') {
+    return {
+      ok: false,
+      ending: 'seal_darkness',
+      message: '已达成【暂封黑暗】结局，不可重复结算；仍可在补全全部 11 项条件后单向升级为【永久破源】。',
+    };
+  }
+  if (curEnding === 'corruption_ending' || curEnding === 'shatter_origin' || isV12EndingIrreversible(curEnding as any)) {
+    return { ok: false, message: '已达成不可逆结局，无法执行【六先贤·诸世镇封】。' };
+  }
+  const readiness = getV12C05WorldSealReadiness(state);
+  const pre = readiness.conditions.slice(0, 5);
+  const firstUnmet = pre.find((c) => !c.met);
+  if (firstUnmet) {
+    return { ok: false, message: firstUnmet.reason ?? '诸世镇封前置条件未满足。' };
+  }
+  if (state.combat?.activeMonsterId || state.activity?.type === 'combat') {
+    return { ok: false, message: '战斗中无法执行诸世镇封，请先结束战斗。' };
+  }
+  // corroborated evidence snapshot
+  const verified = resolveVerifiedV12AuthorityEvidence(extractV12AuthorityEvidenceFromState(state));
+  const sealedAt = Number.isFinite(effectiveNow) && effectiveNow > 0 ? Math.floor(effectiveNow) : Date.now();
+  const evidenceDigest = `seal_v1|p9=1|protector=1|ancestors=${verified.verifiedSuppressedAncestors.length}|sages=${verified.verifiedSageMarks.length}|at=${sealedAt}`;
+  const historySet = new Set(
+    (v12.endingHistory ?? []).map(normalizeV12EndingType).filter((e): e is Exclude<Volume12EndingType, 'none'> => e !== 'none')
+  );
+  historySet.add('seal_darkness');
   v12.endingReached = 'seal_darkness';
-  v12.endingHistory = ['seal_darkness'];
+  v12.endingHistory = Array.from(historySet);
   v12.endingLocked = false;
   v12.badEndingLockedReason = null;
   v12.copperCoffinLordPrereqUnlocked = false;
   v12.altarFinalBattle.active = false;
+  const c05 = v12.c05 ?? createDefaultV12C05State();
+  c05.worldSeal = { sealProofId: `v12_world_seal_${sealedAt}`, sealedAt, evidenceDigest };
+  v12.c05 = c05;
   grantPlotFlag(state, 'flag_v12_ending_seal_darkness');
-  const msg = '【结局① · 暂封黑暗】重创外围黑暗祭坛令大祭循环暂时休止，始祖退回沉眠（仍可单向升级为永久破源）。';
-  pushV12Log(state, msg, effectiveNow);
-  return { ok: true, ending: 'seal_darkness', message: msg };
+  const msg =
+    '【结局① · 暂封黑暗｜六先贤·诸世镇封】六道先贤残意合鸣，以诸世镇封暂镇黑暗祭坛循环；始祖退回沉眠，永久寂灭未启、铜棺之主未解锁（仍可在补全 11 项条件后单向升级为【永久破源】）。';
+  pushV12Log(state, msg, sealedAt);
+  return { ok: true, message: msg, ending: 'seal_darkness' };
 }
 
 export function syncVolume12Progress(

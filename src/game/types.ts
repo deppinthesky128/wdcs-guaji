@@ -4213,6 +4213,8 @@ export interface Volume12State {
   c04Relics?: Record<string, Volume12C04RelicRecord>;
   c04CollectionAchievements?: Record<string, Volume12C04CollectionAchievementRecord>;
   c04SettledSources?: Record<string, Volume12C04SettledSourceRecord>;
+  /** CONTENT-05 IMPL-A: frozen terminal exploration / pending attribute entitlements / world-seal proof */
+  c05?: Volume12C05State;
   canonBeyondJidaoAutoBreakBlocked: true;
   lastActionNote: string;
   logs: { id: string; timestamp: number; message: string }[];
@@ -4305,6 +4307,77 @@ export interface Volume12C04SettledSourceRecord {
   pendingL2Qty?: number;
   relicSettled?: boolean;
   pendingRelicId?: string | null;
+}
+
+export type Volume12C05ActivationStage =
+  | 'IMPL-A'
+  | 'IMPL-A2'
+  | 'IMPL-B'
+  | 'IMPL-C'
+  | 'IMPL-D'
+  | 'IMPL-E';
+
+export interface Volume12C05EntitlementRecord {
+  entitlementId: string;
+  sourceId: string;
+  category: string;
+  frequency: 'once' | 'repeat';
+  eventId: string;
+  amountUnits: number;
+  createdAt: number;
+  configVersion: 'c05-frozen-v1';
+  activationStage: Volume12C05ActivationStage;
+  settlementStatus: 'pending_impl_e';
+}
+
+export interface Volume12C05SideQuestEntry {
+  status: 'active' | 'completed' | 'claimed';
+  acceptedAt?: number;
+  completedAt?: number;
+  claimedAt?: number;
+  pendingRelicId?: string | null;
+}
+
+export interface Volume12C05PuzzleProgressEntry {
+  completedStages: number[];
+  cleared: boolean;
+  clearedAt?: number;
+}
+
+export interface Volume12C05RelicRecord {
+  relicId: string;
+  name: string;
+  mapId: string;
+  sourceQuestId: string;
+  acquiredAt: number;
+}
+
+export interface Volume12C05PendingItems {
+  sourceId: string;
+  items: { itemId: string; count: number }[];
+  createdAt: number;
+}
+
+export interface Volume12C05WorldSealProof {
+  sealProofId: string;
+  sealedAt: number;
+  evidenceDigest: string;
+}
+
+export interface Volume12C05State {
+  activationStage: Volume12C05ActivationStage;
+  completedNodes: string[];
+  hiddenEvents: string[];
+  sideQuests: Record<string, Volume12C05SideQuestEntry>;
+  puzzleProgress: Record<string, Volume12C05PuzzleProgressEntry>;
+  repeatCooldowns: Record<string, number>;
+  prepFlags: string[];
+  relics: Record<string, Volume12C05RelicRecord>;
+  mainQuestsSettled: Record<string, { settledAt: number; sourceId: string }>;
+  settledSourceIds: string[];
+  entitlements: Record<string, Volume12C05EntitlementRecord>;
+  pendingItems: Record<string, Volume12C05PendingItems>;
+  worldSeal?: Volume12C05WorldSealProof | null;
 }
 
 export interface V12GatherLedgerState {
