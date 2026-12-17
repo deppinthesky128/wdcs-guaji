@@ -83,33 +83,65 @@ import {
   isV12C03StageActivatedInBuild,
   tryTriggerV12C03RewardSettlement,
 } from './volume12Content03System';
+import {
+  VOLUME12_C04_NODE_MAP,
+  VOLUME12_C04_PUZZLE_MAP,
+  VOLUME12_C04_RUNTIME_NEW_NODES,
+  VOLUME12_C04_VALID_PREP_FLAG_SET,
+  getV12C04HiddenEventByNodeId,
+  getV12C04MapRuntimeNewNodeDefs,
+  getV12C04MapRuntimePuzzleDefs,
+  getV12C04NodeConfig,
+  getV12C04PuzzleGrantFlags,
+  getV12C04RuntimeNodeDef,
+  getV12C04RuntimePuzzleDef,
+  isV12C04StageActivatedInBuild,
+  tryTriggerV12C04RewardSettlement,
+} from './volume12Content04System';
 import { recordRegionalClear } from './virtualGodRealmSystem';
 
 export function resolveExplorationNode(nodeId: string): ExplorationNodeDefinition | undefined {
-  return EXPLORATION_NODE_MAP[nodeId] ?? getV12C03RuntimeNodeDef(nodeId) ?? undefined;
+  return (
+    EXPLORATION_NODE_MAP[nodeId] ??
+    getV12C03RuntimeNodeDef(nodeId) ??
+    getV12C04RuntimeNodeDef(nodeId) ??
+    undefined
+  );
 }
 
 export function resolveExplorationPuzzle(puzzleId: string): PuzzleDefinition | undefined {
-  return EXPLORATION_PUZZLES[puzzleId] ?? getV12C03RuntimePuzzleDef(puzzleId) ?? undefined;
+  return (
+    EXPLORATION_PUZZLES[puzzleId] ??
+    getV12C03RuntimePuzzleDef(puzzleId) ??
+    getV12C04RuntimePuzzleDef(puzzleId) ??
+    undefined
+  );
 }
 
 export function resolveLinkedNodeForPuzzle(puzzleId: string): ExplorationNodeDefinition | undefined {
-  return (
+  const direct =
     EXPLORATION_NODES.find((n) => n.puzzleId === puzzleId) ??
-    VOLUME12_C03_RUNTIME_NEW_NODES.find((n) => n.puzzleId === puzzleId)
-  );
+    VOLUME12_C03_RUNTIME_NEW_NODES.find((n) => n.puzzleId === puzzleId) ??
+    VOLUME12_C04_RUNTIME_NEW_NODES.find((n) => n.puzzleId === puzzleId);
+  if (direct) return direct;
+  const c04Puz = VOLUME12_C04_PUZZLE_MAP[puzzleId];
+  return c04Puz ? resolveExplorationNode(c04Puz.hostNodeId) : undefined;
 }
 
 export function getEffectiveMapExplorationNodes(mapId: string): ExplorationNodeDefinition[] {
   const base = getMapExplorationNodes(mapId);
   const c03 = getV12C03MapRuntimeNewNodeDefs(mapId);
-  return c03.length > 0 ? [...base, ...c03] : base;
+  const c04 = getV12C04MapRuntimeNewNodeDefs(mapId);
+  if (c03.length === 0 && c04.length === 0) return base;
+  return [...base, ...c03, ...c04];
 }
 
 export function getEffectiveMapPuzzles(mapId: string): PuzzleDefinition[] {
   const base = Object.values(EXPLORATION_PUZZLES).filter((p) => p.mapId === mapId);
   const c03 = getV12C03MapRuntimePuzzleDefs(mapId);
-  return c03.length > 0 ? [...base, ...c03] : base;
+  const c04 = getV12C04MapRuntimePuzzleDefs(mapId);
+  if (c03.length === 0 && c04.length === 0) return base;
+  return [...base, ...c03, ...c04];
 }
 
 export type PlotFlagDestination =
@@ -467,13 +499,19 @@ export function isHiddenNodeRevealed(
   if (node.requireMapABComplete === false && /^node_v12_m0[123]_/.test(node.id) && node.requiredFlags?.some(f => !state.lore.plotFlags.includes(f))) {
     return { revealed: false, lockReason: '尚未发现此处魂流的异动，请先完成本图主线调查。' };
   }
-  if (node.requireMapABComplete === false && getV12C03HiddenEventByNodeId(node.id)) {
+  if (
+    node.requireMapABComplete === false &&
+    (getV12C03HiddenEventByNodeId(node.id) || getV12C04HiddenEventByNodeId(node.id))
+  ) {
     const missingDep = (node.requiredNodes ?? []).some((nid) => !exp.completedNodes.includes(nid));
     const missingFlag = (node.requiredFlags ?? []).some((f) => !(state.lore?.plotFlags ?? []).includes(f));
-    if (missingDep || missingFlag) {
+    const missingBoss =
+      Boolean(node.requiredDefeatedBossId) &&
+      !state.defeatedBosses.includes(node.requiredDefeatedBossId!);
+    if (missingDep || missingFlag || missingBoss) {
       return {
         revealed: false,
-        lockReason: '隐藏奇遇触发条件未满足：需先完成前置探索与线索印记。',
+        lockReason: '隐藏奇遇触发条件未满足：需先完成前置探索、战果与线索印记。',
       };
     }
     return { revealed: true };
@@ -546,8 +584,8 @@ export function isNodePrereqMet(
   }
   if (
     node.puzzleId &&
-    VOLUME12_C03_PUZZLE_MAP[node.puzzleId] &&
-    !VOLUME12_C03_NODE_MAP[node.id]?.legacy
+    ((VOLUME12_C03_PUZZLE_MAP[node.puzzleId] && !VOLUME12_C03_NODE_MAP[node.id]?.legacy) ||
+      (VOLUME12_C04_PUZZLE_MAP[node.puzzleId] && !VOLUME12_C04_NODE_MAP[node.id]?.isLegacyPreserved))
   ) {
     const puz = resolveExplorationPuzzle(node.puzzleId);
     const pProg = exp.puzzles[node.puzzleId];
@@ -955,14 +993,24 @@ function finalizeNodeCompletion(
   const implCActive = isV12C03StageActivatedInBuild('IMPL-C');
   const alreadySettledC03 =
     isC03NewNode && Boolean(state.volume12?.c03SettledSources?.[node.id]?.normalSettled);
-  const rewardParts = alreadySettledC03
-    ? []
-    : grantExplorationRewards(
-        state,
-        node.rewards,
-        node.id,
-        options?.rng ?? Math.random
-      );
+  const c04Node = getV12C04NodeConfig(node.id);
+  const isC04NewNode = Boolean(c04Node && !c04Node.isLegacyPreserved);
+  const implC04Active = isV12C04StageActivatedInBuild('IMPL-C');
+  const alreadySettledC04 =
+    isC04NewNode &&
+    Boolean(
+      c04Node?.settlementSourceId &&
+        state.volume12?.c04SettledSources?.[c04Node.settlementSourceId]?.normalSettled
+    );
+  const rewardParts =
+    alreadySettledC03 || alreadySettledC04
+      ? []
+      : grantExplorationRewards(
+          state,
+          node.rewards,
+          node.id,
+          options?.rng ?? Math.random
+        );
   if (isC03NewNode && c03Node) {
     const c03Res = tryTriggerV12C03RewardSettlement(state, node.id, {
       commit: true,
@@ -987,6 +1035,27 @@ function finalizeNodeCompletion(
     if (prepFlag) {
       if (!v12.c03PrepFlags) v12.c03PrepFlags = [];
       if (!v12.c03PrepFlags.includes(prepFlag)) v12.c03PrepFlags.push(prepFlag);
+    }
+  }
+  if (isC04NewNode && c04Node) {
+    const c04Res = tryTriggerV12C04RewardSettlement(state, c04Node.settlementSourceId, {
+      commit: true,
+      payRewards: false,
+      markL2Settled: implC04Active && !alreadySettledC04,
+      now: options?.now ?? Date.now(),
+    });
+    if (c04Res.pendingL2Qty && c04Res.pendingL2Qty > 0) {
+      rewardParts.push(`原初L2样本×${c04Res.pendingL2Qty}（待IMPL-C领取）`);
+    }
+    const v12 = ensureVolume12State(state);
+    if (!v12.c04CompletedNodes) v12.c04CompletedNodes = [];
+    if (!v12.c04CompletedNodes.includes(node.id)) v12.c04CompletedNodes.push(node.id);
+    const he = c04Node.nodeType === 'hidden' ? getV12C04HiddenEventByNodeId(node.id) : null;
+    if (he) {
+      if (!v12.c04HiddenEventsCompleted) v12.c04HiddenEventsCompleted = [];
+      if (!v12.c04HiddenEventsCompleted.includes(he.eventId)) {
+        v12.c04HiddenEventsCompleted.push(he.eventId);
+      }
     }
   }
   if (node.mapId.startsWith('xii_') && isModEnabled(state, 'perfect_zhetian')) {
@@ -1379,6 +1448,9 @@ const repeatItems = new Set([
   'mat_v12_grey_fog_wood',
   'herb_v12_soul_calming_grass',
   'mat_v12_fiend_bone_shard',
+  'mat_v12_core_black_gold',
+  'pill_v12_clear_origin_elixir',
+  'pill_v12_pure_lotus_dew',
 ]);
 
 function settleTimedRepeat(state: GameState, node: ExplorationNodeDefinition, completedAt: number) {
@@ -1386,7 +1458,11 @@ function settleTimedRepeat(state: GameState, node: ExplorationNodeDefinition, co
   if (!implCActive && VOLUME12_C03_DELAYED_L2_CONTINUOUS_NODE_IDS.has(node.id)) return false;
   const exp = ensureExplorationState(state);
   const cd = exp.repeatableCooldowns!;
-  const first = !exp.completedNodes.includes(node.id);
+  const c04Node = getV12C04NodeConfig(node.id);
+  const alreadySettledC04First = Boolean(
+    c04Node && state.volume12?.c04SettledSources?.[c04Node.settlementSourceId]?.normalSettled
+  );
+  const first = !exp.completedNodes.includes(node.id) && !alreadySettledC04First;
   const rewards = first ? node.rewards : node.repeatRewards!;
   if (!completedAt || !(completedAt >= (cd[node.id] ?? 0)) || !Number.isFinite(node.cooldownSec) ||
       !(node.cooldownSec! > 0) || !Number.isSafeInteger(rewards.copper) || rewards.copper! < 0) return false;
@@ -1408,7 +1484,7 @@ function settleTimedRepeat(state: GameState, node: ExplorationNodeDefinition, co
       grantPlotFlag(state, flag);
     }
   }
-  if (first) exp.completedNodes.push(node.id);
+  if (!exp.completedNodes.includes(node.id)) exp.completedNodes.push(node.id);
   if (!exp.discoveredMaps.includes(node.mapId)) exp.discoveredMaps.push(node.mapId);
   cd[node.id] = completedAt + node.cooldownSec! * 1000;
   if (getV12C03NodeConfig(node.id) && isModEnabled(state, 'perfect_zhetian')) {
@@ -1425,6 +1501,23 @@ function settleTimedRepeat(state: GameState, node: ExplorationNodeDefinition, co
         commit: true,
         payRewards: false,
         markL2Settled: implCActive,
+        now: completedAt,
+      });
+    }
+  }
+  if (c04Node && isModEnabled(state, 'perfect_zhetian')) {
+    const v12 = ensureVolume12State(state);
+    if (!v12.c04CompletedNodes) v12.c04CompletedNodes = [];
+    if (!v12.c04CompletedNodes.includes(node.id)) {
+      v12.c04CompletedNodes.push(node.id);
+    }
+    if (!v12.c04RepeatCooldowns) v12.c04RepeatCooldowns = {};
+    v12.c04RepeatCooldowns[node.id] = cd[node.id];
+    if (first) {
+      tryTriggerV12C04RewardSettlement(state, c04Node.settlementSourceId, {
+        commit: true,
+        payRewards: false,
+        markL2Settled: true,
         now: completedAt,
       });
     }
@@ -1498,7 +1591,7 @@ export function startTimedExploration(
     return { ok: false, message: consumeRes.missingText ?? '所需材料不足。' };
   }
 
-  if (node.repeatRewards || soulSurvey || getV12C03NodeConfig(nodeId)) {
+  if (node.repeatRewards || soulSurvey || getV12C03NodeConfig(nodeId) || getV12C04NodeConfig(nodeId)) {
     state.activity = { type: 'exploration', nodeId, mapId: node.mapId };
   }
   exp.activeTimers![nodeId] = {
@@ -1995,7 +2088,10 @@ export function investigateExplorationNode(
 
   // 6. Timed Observation Ritual node (e.g. 10-min 青铜药鼎洗礼观摩)
   if (node.actionType === 'timed_observation' && node.observationDurationSec) {
-    if (node.puzzleId && VOLUME12_C03_PUZZLE_MAP[node.puzzleId]) {
+    if (
+      node.puzzleId &&
+      (VOLUME12_C03_PUZZLE_MAP[node.puzzleId] || VOLUME12_C04_PUZZLE_MAP[node.puzzleId])
+    ) {
       const puz = resolveExplorationPuzzle(node.puzzleId);
       const prog = getPuzzleProgress(state, node.puzzleId);
       if (puz) {
@@ -2168,6 +2264,7 @@ export function submitPuzzleAttempt(
   }
 
   const c03Puz = VOLUME12_C03_PUZZLE_MAP[puzzleId];
+  const c04Puz = VOLUME12_C04_PUZZLE_MAP[puzzleId];
   const linkedNode = resolveLinkedNodeForPuzzle(puzzleId);
   const staged = puz.stages.some(s => s.stageFlag);
   if (c03Puz) {
@@ -2199,6 +2296,36 @@ export function submitPuzzleAttempt(
     }
     if (
       c03Puz.rewardPolicy.mode === 'merged_into_host_node' &&
+      linkedNode &&
+      expNow.completedNodes.includes(linkedNode.id)
+    ) {
+      return {
+        ok: false,
+        solved: false,
+        stageAdvanced: false,
+        perfectClear: false,
+        message: '宿主探索节点已完成，关联机关已收敛。',
+      };
+    }
+  } else if (c04Puz) {
+    const expNow = ensureExplorationState(state);
+    const onMap = state.currentMapId === c04Puz.mapId && state.unlockedMaps.includes(c04Puz.mapId);
+    if (isV12OfflineSettlementInProgress(state) || !onMap) {
+      return { ok: false, solved: false, stageAdvanced: false, perfectClear: false, message: '请亲赴机关所在地图并保持在线状态下主动解谜。' };
+    }
+    if (c04Puz.requiredNodeId && !expNow.completedNodes.includes(c04Puz.requiredNodeId)) {
+      const depDef = resolveExplorationNode(c04Puz.requiredNodeId);
+      return {
+        ok: false,
+        solved: false,
+        stageAdvanced: false,
+        perfectClear: false,
+        message: `前置证据未齐：需先完成【${depDef?.title ?? c04Puz.requiredNodeId}】。`,
+      };
+    }
+    if (
+      !c04Puz.preservesLegacyHostReward &&
+      c04Puz.rewardMode === 'merged_with_host_node' &&
       linkedNode &&
       expNow.completedNodes.includes(linkedNode.id)
     ) {
@@ -2315,6 +2442,22 @@ export function submitPuzzleAttempt(
         cleared: false,
       };
     }
+    if (c04Puz && isModEnabled(state, 'perfect_zhetian')) {
+      const v12 = ensureVolume12State(state);
+      if (!v12.c04PuzzleProgress) v12.c04PuzzleProgress = {};
+      v12.c04PuzzleProgress[puzzleId] = {
+        completedStages: Array.from({ length: prog.currentStage }, (_, i) => i + 1),
+        cleared: false,
+      };
+      const unlockedFlags = getV12C04PuzzleGrantFlags(puzzleId, prog.currentStage);
+      for (const fl of unlockedFlags) {
+        grantPlotFlag(state, fl);
+        if (VOLUME12_C04_VALID_PREP_FLAG_SET.has(fl)) {
+          if (!v12.c04PrepFlags) v12.c04PrepFlags = [];
+          if (!v12.c04PrepFlags.includes(fl)) v12.c04PrepFlags.push(fl);
+        }
+      }
+    }
     const baseMsg = `【${puz.title}】第 ${stageIdx + 1}/${puz.stages.length} 阶段破解成功！已开启下一阶段阵局。`;
     const msg = stage.successFeedback ? `${baseMsg} ${stage.successFeedback}` : baseMsg;
     appendLog(state, 'quest', msg, 'jade');
@@ -2361,6 +2504,35 @@ export function submitPuzzleAttempt(
       }
       syncVolume12Progress(state);
     }
+  } else if (c04Puz) {
+    grantPlotFlag(state, c04Puz.completionFlag);
+    if (isModEnabled(state, 'perfect_zhetian')) {
+      const v12 = ensureVolume12State(state);
+      if (!v12.c04PuzzleProgress) v12.c04PuzzleProgress = {};
+      v12.c04PuzzleProgress[puzzleId] = {
+        completedStages: Array.from({ length: puz.stages.length }, (_, i) => i + 1),
+        cleared: true,
+        clearedAt: Date.now(),
+      };
+      const unlockedFlags = getV12C04PuzzleGrantFlags(puzzleId, puz.stages.length);
+      for (const fl of unlockedFlags) {
+        grantPlotFlag(state, fl);
+        if (VOLUME12_C04_VALID_PREP_FLAG_SET.has(fl)) {
+          if (!v12.c04PrepFlags) v12.c04PrepFlags = [];
+          if (!v12.c04PrepFlags.includes(fl)) v12.c04PrepFlags.push(fl);
+        }
+      }
+      if (c04Puz.rewardMode === 'independent' && c04Puz.settlementSourceId) {
+        const settleRes = tryTriggerV12C04RewardSettlement(state, c04Puz.settlementSourceId, {
+          commit: true,
+          payRewards: true,
+        });
+        if (settleRes.ok) {
+          rewardParts.push(settleRes.reason);
+        }
+      }
+      syncVolume12Progress(state);
+    }
   } else {
     // New staged arrays share one reward source with their linked node.
     rewardParts = staged ? [] : grantExplorationRewards(state, puz.rewards, puzzleId, rng);
@@ -2377,7 +2549,7 @@ export function submitPuzzleAttempt(
   notifyQuestEvent(state, { type: 'puzzle', puzzleId });
 
   // Auto-complete non-timed linked exploration node if its prereqs are met
-  if (!c03Puz && linkedNode && !exp.completedNodes.includes(linkedNode.id)) {
+  if (!c03Puz && !c04Puz && linkedNode && !exp.completedNodes.includes(linkedNode.id)) {
     const pre = isNodePrereqMet(state, linkedNode, { ignoreOnMap: true });
     if (pre.ok) {
       finalizeNodeCompletion(state, linkedNode, { rng });

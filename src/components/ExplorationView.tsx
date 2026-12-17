@@ -53,6 +53,15 @@ import {
   isV12C03StageActivatedInBuild,
 } from '../game/systems/volume12Content03System';
 import { VOLUME12_C03_SIDE_QUESTS } from '../game/data/volume12Content03Data';
+import {
+  VOLUME12_C04_NODE_MAP,
+  VOLUME12_C04_PUZZLE_MAP,
+  VOLUME12_C04_PUZZLES,
+  VOLUME12_C04_SIDE_QUESTS,
+  getV12C04ChapterMetaByMapId,
+  getV12C04PendingEntitlementsOverview,
+  getV12C04PuzzleState,
+} from '../game/systems/volume12Content04System';
 import { getItemCount } from '../game/systems/inventorySystem';
 import { getDisplayItem, getDisplayMap, getDisplayMonster } from '../game/systems/modSystem';
 import {
@@ -438,6 +447,18 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
   );
   const c03MapSideQuests = useMemo(
     () => VOLUME12_C03_SIDE_QUESTS.filter((sq) => sq.mapId === effectiveSelectedMapId),
+    [effectiveSelectedMapId]
+  );
+  const c04ChapterMeta = useMemo(
+    () => getV12C04ChapterMetaByMapId(effectiveSelectedMapId),
+    [effectiveSelectedMapId]
+  );
+  const c04MapSideQuests = useMemo(
+    () => VOLUME12_C04_SIDE_QUESTS.filter((sq) => sq.mapId === effectiveSelectedMapId),
+    [effectiveSelectedMapId]
+  );
+  const c04MapPuzzles = useMemo(
+    () => VOLUME12_C04_PUZZLES.filter((p) => p.mapId === effectiveSelectedMapId),
     [effectiveSelectedMapId]
   );
   const isMapUnlocked = state.unlockedMaps.includes(effectiveSelectedMapId);
@@ -1681,6 +1702,11 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                         可选战前准备：{VOLUME12_C03_PUZZLE_MAP[activePuzzle.id].optionalPrepMitigation!.label}（实战削弱已在 IMPL-B 启用，解谜记录独立保存）
                       </div>
                     )}
+                    {VOLUME12_C04_PUZZLE_MAP[activePuzzle.id] && (
+                      <div className="text-[11px] text-[#E2C896] bg-[#1A1E28] px-3 py-1.5 border border-[#C9A96E]/25 rounded-xs">
+                        核心机关：{VOLUME12_C04_PUZZLE_MAP[activePuzzle.id].key} · {VOLUME12_C04_PUZZLE_MAP[activePuzzle.id].preservesLegacyHostReward ? '保留宿主节点原权威奖励，可独立补完' : VOLUME12_C04_PUZZLE_MAP[activePuzzle.id].rewardMode === 'independent' ? '独立结算奖励机关' : '宿主节点合并结算'}（战前准备旗标实时记录，实战削弱将在 IMPL-B 启用）
+                      </div>
+                    )}
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       {activeStage.options.map((opt) => {
@@ -1959,6 +1985,149 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
             </section>
             );
           })()}
+          {c04ChapterMeta && isMapUnlocked && (() => {
+            const c04PendingOverview = getV12C04PendingEntitlementsOverview(state);
+            const c04L2Held = getItemCount(state, 'mat_v12_primordial_l2_sample');
+            return (
+            <section
+              data-testid={`c04-chapter-banner-${c04ChapterMeta.mapId}`}
+              className="border border-[#C9A96E]/35 bg-[#151921] p-4 rounded-xs space-y-3 text-xs text-[#BDB5A5]"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span className="text-[11px] text-[#C9A96E] tracking-wider">核心篇章 · {c04ChapterMeta.mapCode}</span>
+                  <h3 className="font-serif-title text-base font-bold text-[#F5EFE3]">
+                    {c04ChapterMeta.chapterTitle}
+                  </h3>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 font-num text-[11px] text-[#8E8677]">
+                  <span className="px-2 py-0.5 bg-[#12161E] border border-[#E8E2D5]/10 rounded-xs text-[#E2C896]">
+                    L2 样本持有：{c04L2Held} / 199
+                  </span>
+                  <span>
+                    章节节点：{activeSummary.mainDone + activeSummary.sideDone + activeSummary.hiddenDone}/{activeSummary.mainTotal + activeSummary.sideTotal + activeSummary.hiddenTotal + activeSummary.repeatableTotal}（主线 {activeSummary.mainDone}/{activeSummary.mainTotal} · 支线 {activeSummary.sideDone}/{activeSummary.sideTotal} · 隐藏 {activeSummary.hiddenDone}/{activeSummary.hiddenTotal} · 重复 {activeSummary.repeatableTotal}）
+                  </span>
+                </div>
+              </div>
+
+              {c04PendingOverview.hasPendingClaims && (
+                <div className="p-2.5 bg-[#1A1D26] border border-[#C9A96E]/35 rounded-xs flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[11px] text-[#E2C896]">
+                    已登记延迟权益（待 IMPL-C 开放领取）：
+                    {c04PendingOverview.totalPendingL2Qty > 0
+                      ? ` 原初 L2 样本×${c04PendingOverview.totalPendingL2Qty}`
+                      : ''}
+                    {c04PendingOverview.pendingRelicSources.length > 0
+                      ? ` 核心收藏遗物×${c04PendingOverview.pendingRelicSources.length}`
+                      : ''}
+                  </span>
+                </div>
+              )}
+
+              {c04MapPuzzles.length > 0 && (
+                <div className="space-y-1.5">
+                  <div className="text-[11px] text-[#C9A96E] font-semibold">本图机关推演</div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                    {c04MapPuzzles.map((puz) => {
+                      const pState = getV12C04PuzzleState(state, puz.puzzleId);
+                      const pReady = Boolean(puz.requiredNodeId && exp.completedNodes.includes(puz.requiredNodeId));
+                      return (
+                        <div
+                          key={puz.puzzleId}
+                          data-testid={`c04-puzzle-card-${puz.puzzleId}`}
+                          className="p-2.5 bg-[#12161E] border border-[#C9A96E]/25 rounded-xs flex items-center justify-between gap-2"
+                        >
+                          <div>
+                            <div className="font-semibold text-[#E2C896]">
+                              {puz.key} · {puz.title}
+                              {puz.rewardMode === 'independent' ? '（独立结算）' : puz.preservesLegacyHostReward ? '（保留宿主原奖）' : ''}
+                            </div>
+                            <div className="text-[11px] text-[#9A9386] font-num">
+                              阶段：{pState.completedStagesCount}/{pState.stagesCount} · {pState.solved ? '已破解' : pReady ? '可开启推演' : `需先完成前置 ${puz.requiredDisplayIndex}`}
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            data-testid={`open-puzzle-${puz.puzzleId}`}
+                            disabled={!pReady && !pState.solved}
+                            onClick={() => {
+                              setActivePuzzleId(puz.puzzleId);
+                              setSelectedOptionIds([]);
+                              setFeedback(null);
+                            }}
+                            className="px-2.5 py-1 text-[11px] font-semibold bg-[#C9A96E] hover:bg-[#D8BC87] disabled:bg-[#242934] disabled:text-[#6E685D] text-[#111317] rounded-xs cursor-pointer shrink-0"
+                          >
+                            {pState.solved ? `查看 ${puz.key}` : `开启 ${puz.key}`}
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {c04MapSideQuests.length > 0 && (
+                <div className="space-y-1.5">
+                  <div className="text-[11px] text-[#C9A96E] font-semibold">本图独立支线（与主线及权限解耦）</div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                    {c04MapSideQuests.map((sq) => {
+                      const qStatus = state.quests[sq.questId]?.status;
+                      const canAcc = !qStatus && canAcceptQuest(state, sq.questId);
+                      return (
+                        <div
+                          key={sq.questId}
+                          data-testid={`c04-side-quest-${sq.questId}`}
+                          className="p-2.5 bg-[#12161E] border border-[#E8E2D5]/10 rounded-xs flex items-center justify-between gap-2"
+                        >
+                          <div>
+                            <div className="font-semibold text-[#F5EFE3]">
+                              {sq.key} · {sq.title}
+                            </div>
+                            <div className="text-[11px] text-[#8E8677]">
+                              {qStatus === 'claimed'
+                                ? `已领取 · 遗物【${sq.rewards.relicName}】待 IMPL-C 收录`
+                                : qStatus === 'completed'
+                                  ? '目标已完成，可领奖'
+                                  : qStatus === 'active'
+                                    ? '支线进行中'
+                                    : canAcc
+                                      ? '可接取独立支线'
+                                      : '权能或地图解锁条件未满足'}
+                            </div>
+                          </div>
+                          {qStatus === 'completed' && onClaimQuest && (
+                            <button
+                              type="button"
+                              onClick={() => onClaimQuest(sq.questId)}
+                              className="px-2.5 py-1 text-[11px] font-semibold bg-[#4C9A7A] text-[#0D1114] rounded-xs cursor-pointer shrink-0"
+                            >
+                              领奖
+                            </button>
+                          )}
+                          {canAcc && onAcceptQuest && (
+                            <button
+                              type="button"
+                              onClick={() => onAcceptQuest(sq.questId)}
+                              className="px-2.5 py-1 text-[11px] font-semibold bg-[#C9A96E] text-[#111317] rounded-xs cursor-pointer shrink-0"
+                            >
+                              接取
+                            </button>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {(state.volume12?.c04PrepFlags?.length ?? 0) > 0 && (
+                <div className="text-[11px] text-[#7EC8A7]">
+                  已取得核心战前准备旗标：{state.volume12!.c04PrepFlags!.length} 项（实战削弱将在 IMPL-B 启用）
+                </div>
+              )}
+            </section>
+            );
+          })()}
           {/* Exploration Nodes Grouped by A / B / C / D */}
           <div className="space-y-5">
             {CATEGORY_META.map((cat) => {
@@ -2053,6 +2222,13 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                         const isContinuousL2Node = VOLUME12_C03_DELAYED_L2_CONTINUOUS_NODE_IDS.has(node.id);
                         const isDelayedL2Node =
                           isContinuousL2Node && !isV12C03StageActivatedInBuild('IMPL-C');
+                        const c04NodeSpec = VOLUME12_C04_NODE_MAP[node.id];
+                        const c04HasDeferredL2 = Boolean(
+                          c04NodeSpec &&
+                            c04NodeSpec.oneTimeRewards.items.some(
+                              (it) => it.itemId === 'mat_v12_primordial_l2_sample' && it.qty > 0
+                            )
+                        );
                         const prepLabel =
                           c03NodeSpec?.mechanismPrep?.flag &&
                           (state.lore?.plotFlags ?? []).includes(c03NodeSpec.mechanismPrep.flag)
@@ -2111,6 +2287,11 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                                 <div className="space-y-0.5">
                                   <div className="text-sm font-bold text-[#F5EFE3]">{node.title}</div>
                                   <div className="flex flex-wrap items-center gap-1.5">
+                                    {c04NodeSpec && (
+                                      <span className="inline-block text-[10px] font-num px-1.5 py-0.5 rounded-xs bg-[#1E232E] text-[#E2C896] border border-[#C9A96E]/25">
+                                        {c04NodeSpec.displayIndex}
+                                      </span>
+                                    )}
                                     {node.actionType && (
                                       <span className="inline-block text-[10px] px-1.5 py-0.5 rounded-xs bg-[#222834] text-[#BDB5A5] border border-[#E8E2D5]/10">
                                         {ACTION_TYPE_LABELS[node.actionType]}
@@ -2124,6 +2305,11 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                                     {isDelayedL2Node && (
                                       <span className="inline-block text-[10px] px-1.5 py-0.5 rounded-xs bg-[#2A2018] text-[#E2C896] border border-[#C9A96E]/35">
                                         L2持续产出 · 待 IMPL-C 开放
+                                      </span>
+                                    )}
+                                    {c04HasDeferredL2 && (
+                                      <span className="inline-block text-[10px] px-1.5 py-0.5 rounded-xs bg-[#2A2018] text-[#E2C896] border border-[#C9A96E]/35">
+                                        含 L2 样本×1（IMPL-C 补发）
                                       </span>
                                     )}
                                     {prepLabel && (

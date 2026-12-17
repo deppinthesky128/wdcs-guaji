@@ -65,6 +65,17 @@ import {
   getV12C03RepeatNodeCooldownState,
   isV12C03NodeCompleted,
 } from '../game/systems/volume12Content03System';
+import {
+  VOLUME12_C04_CHAPTER_META,
+  VOLUME12_C04_NODE_MAP,
+  VOLUME12_C04_PUZZLES,
+  getV12C04AllChapterChallengeStatuses,
+  getV12C04CollectionOverview,
+  getV12C04MainQuestProgressSnapshot,
+  getV12C04PendingEntitlementsOverview,
+  isV12C04NodeCompleted,
+  isV12C04PuzzleSolved,
+} from '../game/systems/volume12Content04System';
 import { isNodePrereqMet, resolveExplorationNode } from '../game/systems/explorationSystem';
 import {
   EquipmentSlot,
@@ -2179,6 +2190,130 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
           </div>
         </div>
       </section>
+
+      {/* Stage XII-CONTENT-04 Core Five-Map Progress & Deferred IMPL-B/C Overview */}
+      {(() => {
+        const c04PendingOverview = getV12C04PendingEntitlementsOverview(state);
+        const c04Collection = getV12C04CollectionOverview(state);
+        const c04Challenges = getV12C04AllChapterChallengeStatuses(state);
+        const c04PrepCount = v12?.c04PrepFlags?.length ?? 0;
+        const c04SolvedPuzzles = VOLUME12_C04_PUZZLES.filter((p) =>
+          isV12C04PuzzleSolved(state, p.puzzleId)
+        ).length;
+        return (
+          <section
+            data-testid="v12-c04-overview-section"
+            className="p-4 bg-[#151921] border border-[#C9A96E]/35 rounded-xs space-y-4"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-sm font-semibold text-[#F5EFE3]">
+                  高原核心五图总览（XII-17～XII-21 · 万帝归寂与高原有灵）
+                </h2>
+                <p className="text-[11px] text-[#9CA6B8] mt-0.5">
+                  86 探索节点、10 座机关与 12 条独立支线已在 IMPL-A 正式接线；12 位新首领战将于 IMPL-B 启用，12 份 L2 样本与核心图鉴将于 IMPL-C 统一激活。
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 text-xs font-num">
+                <span className="px-2.5 py-1 rounded-xs bg-[#11141B] border border-[#C9A96E]/35 text-[#E2C896]">
+                  机关：{c04SolvedPuzzles} / {VOLUME12_C04_PUZZLES.length}
+                </span>
+                <span className="px-2.5 py-1 rounded-xs bg-[#11141B] border border-[#67B996]/35 text-[#67B996]">
+                  战前准备：{c04PrepCount} 项
+                </span>
+                <span className="px-2.5 py-1 rounded-xs bg-[#11141B] border border-[#E8E2D5]/15 text-[#A8A090]">
+                  遗物预览：{c04Collection.collectedRelicCount} / {c04Collection.totalRelicCount}（IMPL-C）
+                </span>
+              </div>
+            </div>
+
+            {c04PendingOverview.hasPendingClaims && (
+              <div
+                data-testid="v12-c04-pending-box"
+                className="p-3 bg-[#1A1D26] border border-[#C9A96E]/35 rounded-xs flex flex-wrap items-center justify-between gap-2 text-xs"
+              >
+                <div className="text-[#E2C896] space-y-0.5">
+                  <div className="font-semibold">核心五图延迟权益已安全登记（将于 IMPL-C 统一开放补领）：</div>
+                  <div className="text-[11px] font-num text-[#BDB5A5]">
+                    {c04PendingOverview.totalPendingL2Qty > 0 &&
+                      `待补发 L2 样本×${c04PendingOverview.totalPendingL2Qty}（${c04PendingOverview.pendingL2Sources.length} 处来源） `}
+                    {c04PendingOverview.pendingRelicSources.length > 0 &&
+                      `待收录核心支线遗物×${c04PendingOverview.pendingRelicSources.length} 件`}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 text-[11px]">
+              {VOLUME12_C04_CHAPTER_META.map((ch) => {
+                const snap = getV12C04MainQuestProgressSnapshot(state, ch.mainQuestId);
+                const chNodes = Object.values(VOLUME12_C04_NODE_MAP).filter((n) => n.mapId === ch.mapId);
+                const doneByType = (t: 'main' | 'side' | 'hidden' | 'repeat') => {
+                  const list = chNodes.filter((n) => n.nodeType === t);
+                  return {
+                    done: list.filter((n) => isV12C04NodeCompleted(state, n.nodeId)).length,
+                    total: list.length,
+                  };
+                };
+                const mStat = doneByType('main');
+                const sStat = doneByType('side');
+                const hStat = doneByType('hidden');
+                const rStat = doneByType('repeat');
+                const unlocked = state.unlockedMaps.includes(ch.mapId);
+                return (
+                  <div
+                    key={ch.mapId}
+                    data-testid={`v12-c04-chapter-${ch.mapId}`}
+                    className="p-2.5 bg-[#141821] border border-[#E8E2D5]/10 rounded-xs space-y-1.5 font-num"
+                  >
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="font-semibold text-[#E2C896]">
+                        {ch.mapCode} · {ch.chapterTitle}
+                      </span>
+                      <span className="text-[10px] text-[#8E8677]">{ch.minAuthority}</span>
+                    </div>
+                    <div className="text-[10px] text-[#C8C0B0]">
+                      [主线] 节点 {mStat.done}/{mStat.total} · 目标 {snap?.totalCompletedCount ?? 0}/{snap?.totalObjectiveCount ?? 0}
+                    </div>
+                    <div className="text-[10px] text-[#8E8677]">
+                      [可选] 支线 {sStat.done}/{sStat.total} · 隐藏 {hStat.done}/{hStat.total} · 重复 {rStat.done}/{rStat.total}
+                    </div>
+                    {unlocked && (
+                      <button
+                        type="button"
+                        onClick={() => onTravelMap(ch.mapId)}
+                        className="w-full mt-1 py-1 text-[10px] bg-[#1E2430] hover:bg-[#C9A96E] text-[#E2C896] hover:text-[#111317] border border-[#C9A96E]/35 rounded-xs cursor-pointer transition-colors"
+                      >
+                        前往{ch.productionName}
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-2 text-[11px]" data-testid="v12-c04-challenges-row">
+              {c04Challenges.map((chg) => (
+                <div
+                  key={chg.config!.challengeId}
+                  data-testid={`v12-c04-challenge-${chg.config!.challengeId}`}
+                  className="p-2.5 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-1"
+                >
+                  <div className="flex items-center justify-between gap-1 font-semibold text-[#F5EFE3]">
+                    <span>{chg.config!.name}</span>
+                    <span className="text-[10px] px-1.5 py-0.5 rounded-xs bg-[#242934] text-[#E2C896]">
+                      待 {chg.pendingStage}
+                    </span>
+                  </div>
+                  <div className="text-[10px] text-[#9CA6B8] font-num">
+                    进度：{chg.defeatedTargetCount} / {chg.requiredTargetCount} · 不阻塞主线与权能晋升
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        );
+      })()}
 
       {/* P0-P10 Authority State Machine Overview (Read-Only Display) */}
       <div

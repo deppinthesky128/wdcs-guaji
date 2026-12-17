@@ -4145,6 +4145,17 @@ export interface Volume12State {
   c03Relics?: Record<string, Volume12C03RelicRecord>;
   c03CollectionAchievements?: Record<string, Volume12C03CollectionAchievementRecord>;
   c03SettledSources?: Record<string, Volume12C03SettledSourceRecord>;
+  /** CONTENT-04 IMPL-A groundwork & core five-map state (all optional, Schema 9 preserved) */
+  c04CompletedNodes?: string[];
+  c04SideQuests?: Record<string, Volume12C04SideQuestEntry>;
+  c04HiddenEventsCompleted?: string[];
+  c04PuzzleProgress?: Record<string, Volume12C04PuzzleProgressEntry>;
+  c04RepeatCooldowns?: Record<string, number>;
+  c04PrepFlags?: string[];
+  c04ChapterChallenges?: Record<string, Volume12C04ChapterChallengeEntry>;
+  c04Relics?: Record<string, Volume12C04RelicRecord>;
+  c04CollectionAchievements?: Record<string, Volume12C04CollectionAchievementRecord>;
+  c04SettledSources?: Record<string, Volume12C04SettledSourceRecord>;
   canonBeyondJidaoAutoBreakBlocked: true;
   lastActionNote: string;
   logs: { id: string; timestamp: number; message: string }[];
@@ -4180,6 +4191,54 @@ export interface Volume12C03CollectionAchievementRecord {
 }
 
 export interface Volume12C03SettledSourceRecord {
+  settlementSourceId: string;
+  settledAt: number;
+  copper: number;
+  category: string;
+  normalSettled?: boolean;
+  l2Settled?: boolean;
+  pendingL2Qty?: number;
+  relicSettled?: boolean;
+  pendingRelicId?: string | null;
+}
+
+export type Volume12C04ActivationStage = 'LEGACY_ACTIVE' | 'IMPL-A' | 'IMPL-B' | 'IMPL-C';
+
+export interface Volume12C04SideQuestEntry {
+  status: 'active' | 'completed' | 'claimed';
+  acceptedAt?: number;
+  completedAt?: number;
+  claimedAt?: number;
+  pendingRelicId?: string | null;
+}
+
+export interface Volume12C04PuzzleProgressEntry {
+  completedStages: number[];
+  cleared: boolean;
+  clearedAt?: number;
+}
+
+export interface Volume12C04ChapterChallengeEntry {
+  challengeId: string;
+  defeatedMonsters: Record<string, number>;
+  cleared: boolean;
+  clearedAt?: number;
+}
+
+export interface Volume12C04RelicRecord {
+  relicId: string;
+  name: string;
+  mapId: string;
+  sourceQuestId: string;
+  acquiredAt: number;
+}
+
+export interface Volume12C04CollectionAchievementRecord {
+  unlockedAt: number;
+  rewarded: boolean;
+}
+
+export interface Volume12C04SettledSourceRecord {
   settlementSourceId: string;
   settledAt: number;
   copper: number;

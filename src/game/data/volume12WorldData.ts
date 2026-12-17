@@ -33,6 +33,11 @@ import {
   Volume12ResearchTrackKey,
   Volume12XiandiInternalSubStage,
 } from '../types';
+import {
+  VOLUME12_C04_CORE_BOSS_MECH_MAP,
+  VOLUME12_C04_NEW_MONSTERS,
+  VOLUME12_C04_TEN_PALACE_MECH_MAP,
+} from './volume12Content04Data';
 
 const TITLE_BG_IMAGE = '/src/assets/images/title_bg_1795761139417.jpg';
 const BAMBOO_BG_IMAGE = '/src/assets/images/map_bamboo_forest_1795761139688.jpg';
@@ -3496,6 +3501,57 @@ export const VOLUME12_MONSTERS: Record<string, MonsterDefinition> = {
     modId: MOD_ID,
     isV12PlateauEntity: true,
   },
+  ...Object.fromEntries(
+    VOLUME12_C04_NEW_MONSTERS.map((m): [string, MonsterDefinition] => {
+      const palaceMech = VOLUME12_C04_TEN_PALACE_MECH_MAP[m.id];
+      const coreMech = VOLUME12_C04_CORE_BOSS_MECH_MAP[m.id];
+      const mechLabel = palaceMech?.mechName ?? coreMech?.mechName ?? '核心五图专属机制';
+      const bossTitle = m.title ?? m.name;
+      return [
+        m.id,
+        {
+          id: m.id,
+          name: m.name,
+          title: bossTitle,
+          tier: m.tier,
+          mapId: m.mapId,
+          level: m.level,
+          hp: m.hp,
+          atk: m.atk,
+          def: m.def,
+          attackSpeed: m.attackSpeed,
+          hitRate: m.hitRate,
+          dodgeRate: m.dodgeRate,
+          ignoreDefRate: m.ignoreDefRate ?? 0,
+          ignoreDodgeRate: m.ignoreDodgeRate ?? 0,
+          critDmgReduction: m.critDmgReduction ?? 0,
+          respawnSec: m.respawnSec ?? 2400,
+          bossCategory: 'xiandi',
+          v12BossCategory: null,
+          excludeFromBossCategory: m.excludeFromBossCategory,
+          bossRealmLabel: bossTitle,
+          v12MechanismTag: `${mechLabel}（IMPL-B 启用）`,
+          element: m.element,
+          xpReward: m.xpReward,
+          cultivationReward: m.cultivationReward,
+          copperReward: [m.copperMin, m.copperMax],
+          spiritStoneChance: 1.0,
+          drops: m.drops.map((d) => ({
+            itemId: d.itemId,
+            chance: d.chance,
+            minQty: d.minQty,
+            maxQty: d.maxQty,
+          })),
+          onDefeatPlotFlags: [...m.onDefeatPlotFlags],
+          pendingMechanicStage: 'IMPL-B',
+          excludeFromRandomMapPool: true,
+          description: `${bossTitle}，暂处于 IMPL-A 正式数据注册阶段，将于 IMPL-B 激活战斗机制并开放挑战。`,
+          modId: MOD_ID,
+          isV12PlateauEntity: true,
+        },
+      ];
+    })
+  ),
 
   // Ten Ancestors (SEPARATE IDs v12_boss_ancestor_* preserving endgameBossData.ts JIDAO_TIER untouched!)
   v12_boss_ancestor_01_gaoyang: {
@@ -6524,6 +6580,9 @@ export const VOLUME12_BOSS_MIN_AUTHORITY: Readonly<Record<string, Volume12Author
   v12_boss_anlan_jidao: 'P4',
   v12_boss_netherworld_sovereign: 'P5',
   v12_boss_core_palace_emperor: 'P5',
+  ...Object.fromEntries(
+    VOLUME12_C04_NEW_MONSTERS.map((m): [string, Volume12AuthorityLevel] => [m.id, m.minAuthority])
+  ),
   v12_boss_anlan_altar_protector: 'P7',
   v12_boss_ancestor_01_gaoyang: 'P8',
   v12_boss_ancestor_02_cangyuan: 'P8',

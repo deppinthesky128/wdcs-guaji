@@ -94,6 +94,10 @@ import {
   tickV12C03CombatMechanics,
 } from './volume12C03CombatMech';
 import { isV12C03StageActivatedInBuild } from './volume12Content03System';
+import {
+  isV12C04StageActivatedInBuild,
+  VOLUME12_C04_NEW_BOSS_ID_SET,
+} from './volume12Content04System';
 import { grantPlotFlag } from './plotProgressSystem';
 import { applyV11CorruptionBurst } from './v11CorruptionSystem';
 
@@ -145,11 +149,16 @@ export function checkBossAvailability(
   if (monster.modId && !isModEnabled(state, monster.modId)) {
     return { available: false, reason: '该敌人属于未启用的 Mod 扩展包。' };
   }
-  if (monster.pendingMechanicStage && !isV12C03StageActivatedInBuild(monster.pendingMechanicStage)) {
-    return {
-      available: false,
-      reason: `【${monster.name}】战斗机制将在 ${monster.pendingMechanicStage} 阶段启用，当前版本暂未开放挑战。`,
-    };
+  if (monster.pendingMechanicStage) {
+    const stageActive = VOLUME12_C04_NEW_BOSS_ID_SET.has(monster.id)
+      ? isV12C04StageActivatedInBuild(monster.pendingMechanicStage)
+      : isV12C03StageActivatedInBuild(monster.pendingMechanicStage);
+    if (!stageActive) {
+      return {
+        available: false,
+        reason: `【${monster.name}】战斗机制将在 ${monster.pendingMechanicStage} 阶段启用，当前版本暂未开放挑战。`,
+      };
+    }
   }
   if (monster.id === XI_PROJECTION_BOSS_ID || monster.isProjectionOnly) {
     const auth = canChallengeXiNamelessProjection(state);

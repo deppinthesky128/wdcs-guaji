@@ -91,6 +91,18 @@ import {
   VOLUME12_C03_REWARD_LEDGER_MAP,
   VOLUME12_C03_SIDE_QUEST_MAP,
 } from '../data/volume12WorldData';
+import {
+  VOLUME12_C04_ACHIEVEMENT_MAP,
+  VOLUME12_C04_CHAPTER_CHALLENGE_MAP,
+  VOLUME12_C04_HIDDEN_EVENT_MAP,
+  VOLUME12_C04_NODE_MAP,
+  VOLUME12_C04_PUZZLE_MAP,
+  VOLUME12_C04_RELIC_MAP,
+  VOLUME12_C04_REPEAT_NODE_MAP,
+  VOLUME12_C04_REWARD_LEDGER_MAP,
+  VOLUME12_C04_SIDE_QUEST_MAP,
+  VOLUME12_C04_VALID_PREP_FLAG_SET,
+} from '../data/volume12Content04Data';
 import { ENDGAME_TIER_BOSS_IDS } from '../data/endgameBossData';
 import { XI_COORDINATE_RESULT_ID } from '../data/aboveHeavensSystemsData';
 import { EXTRA_RING_SLOTS, ITEMS, RARITY_META, SLOT_LABELS } from '../data/items';
@@ -127,6 +139,12 @@ import {
   Volume12C03RelicRecord,
   Volume12C03SettledSourceRecord,
   Volume12C03SideQuestEntry,
+  Volume12C04ChapterChallengeEntry,
+  Volume12C04CollectionAchievementRecord,
+  Volume12C04PuzzleProgressEntry,
+  Volume12C04RelicRecord,
+  Volume12C04SettledSourceRecord,
+  Volume12C04SideQuestEntry,
   Volume12DaoTraceOverflowRecord,
   Volume12EndingType,
   Volume12JidaoSubStage,
@@ -380,6 +398,16 @@ export function createDefaultVolume12State(): Volume12State {
     c03Relics: {},
     c03CollectionAchievements: {},
     c03SettledSources: {},
+    c04CompletedNodes: [],
+    c04SideQuests: {},
+    c04HiddenEventsCompleted: [],
+    c04PuzzleProgress: {},
+    c04RepeatCooldowns: {},
+    c04PrepFlags: [],
+    c04ChapterChallenges: {},
+    c04Relics: {},
+    c04CollectionAchievements: {},
+    c04SettledSources: {},
     canonBeyondJidaoAutoBreakBlocked: true,
     lastActionNote: '循第十一卷【诡异高原空间坐标】可并行开辟魂河、天帝葬坑与四极浮土三条主通道。',
     logs: [],
@@ -4205,6 +4233,233 @@ function sanitizeVolume12C03StateFields(
   };
 }
 
+function sanitizeVolume12C04StateFields(
+  src: Partial<Volume12State>
+): Pick<
+  Volume12State,
+  | 'c04CompletedNodes'
+  | 'c04SideQuests'
+  | 'c04HiddenEventsCompleted'
+  | 'c04PuzzleProgress'
+  | 'c04RepeatCooldowns'
+  | 'c04PrepFlags'
+  | 'c04ChapterChallenges'
+  | 'c04Relics'
+  | 'c04CollectionAchievements'
+  | 'c04SettledSources'
+> {
+  const c04CompletedNodes = Array.isArray(src.c04CompletedNodes)
+    ? Array.from(
+        new Set(
+          src.c04CompletedNodes.filter(
+            (id): id is string =>
+              typeof id === 'string' && Object.prototype.hasOwnProperty.call(VOLUME12_C04_NODE_MAP, id)
+          )
+        )
+      )
+    : [];
+
+  const c04SideQuests: Record<string, Volume12C04SideQuestEntry> = {};
+  if (src.c04SideQuests && typeof src.c04SideQuests === 'object' && !Array.isArray(src.c04SideQuests)) {
+    for (const [qId, entry] of Object.entries(src.c04SideQuests)) {
+      const sqSpec = VOLUME12_C04_SIDE_QUEST_MAP[qId];
+      if (!sqSpec || !entry || typeof entry !== 'object') continue;
+      const status =
+        entry.status === 'active' || entry.status === 'completed' || entry.status === 'claimed'
+          ? entry.status
+          : null;
+      if (!status) continue;
+      const pendingRelicId =
+        typeof entry.pendingRelicId === 'string' &&
+        entry.pendingRelicId === sqSpec.rewards.relicId &&
+        Object.prototype.hasOwnProperty.call(VOLUME12_C04_RELIC_MAP, entry.pendingRelicId)
+          ? entry.pendingRelicId
+          : undefined;
+      c04SideQuests[qId] = {
+        status,
+        ...(isValidNowTimestamp(entry.acceptedAt) ? { acceptedAt: Math.floor(entry.acceptedAt) } : {}),
+        ...(isValidNowTimestamp(entry.completedAt) ? { completedAt: Math.floor(entry.completedAt) } : {}),
+        ...(isValidNowTimestamp(entry.claimedAt) ? { claimedAt: Math.floor(entry.claimedAt) } : {}),
+        ...(pendingRelicId ? { pendingRelicId } : {}),
+      };
+    }
+  }
+
+  const c04HiddenEventsCompleted = Array.isArray(src.c04HiddenEventsCompleted)
+    ? Array.from(
+        new Set(
+          src.c04HiddenEventsCompleted.filter(
+            (id): id is string =>
+              typeof id === 'string' &&
+              Object.prototype.hasOwnProperty.call(VOLUME12_C04_HIDDEN_EVENT_MAP, id)
+          )
+        )
+      )
+    : [];
+
+  const c04PuzzleProgress: Record<string, Volume12C04PuzzleProgressEntry> = {};
+  if (src.c04PuzzleProgress && typeof src.c04PuzzleProgress === 'object' && !Array.isArray(src.c04PuzzleProgress)) {
+    for (const [pId, entry] of Object.entries(src.c04PuzzleProgress)) {
+      const spec = VOLUME12_C04_PUZZLE_MAP[pId];
+      if (!spec || !entry || typeof entry !== 'object') continue;
+      const completedStages = Array.isArray(entry.completedStages)
+        ? Array.from(
+            new Set(
+              entry.completedStages.filter(
+                (st): st is number =>
+                  typeof st === 'number' && Number.isInteger(st) && st >= 1 && st <= spec.stagesCount
+              )
+            )
+          ).sort((a, b) => a - b)
+        : [];
+      c04PuzzleProgress[pId] = {
+        completedStages,
+        cleared: Boolean(entry.cleared) && completedStages.length >= spec.stagesCount,
+        ...(isValidNowTimestamp(entry.clearedAt) ? { clearedAt: Math.floor(entry.clearedAt) } : {}),
+      };
+    }
+  }
+
+  const c04RepeatCooldowns: Record<string, number> = {};
+  if (src.c04RepeatCooldowns && typeof src.c04RepeatCooldowns === 'object' && !Array.isArray(src.c04RepeatCooldowns)) {
+    for (const [nId, readyAt] of Object.entries(src.c04RepeatCooldowns)) {
+      if (!Object.prototype.hasOwnProperty.call(VOLUME12_C04_REPEAT_NODE_MAP, nId)) continue;
+      if (isValidNowTimestamp(readyAt)) {
+        c04RepeatCooldowns[nId] = Math.floor(readyAt);
+      }
+    }
+  }
+
+  const c04PrepFlags = Array.isArray(src.c04PrepFlags)
+    ? Array.from(
+        new Set(
+          src.c04PrepFlags.filter(
+            (f): f is string => typeof f === 'string' && VOLUME12_C04_VALID_PREP_FLAG_SET.has(f)
+          )
+        )
+      )
+    : [];
+
+  const c04ChapterChallenges: Record<string, Volume12C04ChapterChallengeEntry> = {};
+  if (
+    src.c04ChapterChallenges &&
+    typeof src.c04ChapterChallenges === 'object' &&
+    !Array.isArray(src.c04ChapterChallenges)
+  ) {
+    for (const [cId, entry] of Object.entries(src.c04ChapterChallenges)) {
+      const cfg = VOLUME12_C04_CHAPTER_CHALLENGE_MAP[cId];
+      if (!cfg || !entry || typeof entry !== 'object') continue;
+      const validTargets = new Set<string>(cfg.targetMonsterIds);
+      const defeatedMonsters: Record<string, number> = {};
+      if (
+        entry.defeatedMonsters &&
+        typeof entry.defeatedMonsters === 'object' &&
+        !Array.isArray(entry.defeatedMonsters)
+      ) {
+        for (const [mId, cnt] of Object.entries(entry.defeatedMonsters)) {
+          if (!validTargets.has(mId)) continue;
+          const n = Number(cnt);
+          if (Number.isFinite(n) && n > 0) {
+            defeatedMonsters[mId] = Math.floor(n);
+          }
+        }
+      }
+      const reqTargets = cfg.requiredCount ?? cfg.targetMonsterIds.length;
+      const clearedTargets = Object.values(defeatedMonsters).filter((v) => v > 0).length;
+      c04ChapterChallenges[cId] = {
+        challengeId: cfg.challengeId,
+        defeatedMonsters,
+        cleared: Boolean(entry.cleared) && clearedTargets >= reqTargets,
+        ...(isValidNowTimestamp(entry.clearedAt) ? { clearedAt: Math.floor(entry.clearedAt) } : {}),
+      };
+    }
+  }
+
+  const c04Relics: Record<string, Volume12C04RelicRecord> = {};
+  if (src.c04Relics && typeof src.c04Relics === 'object' && !Array.isArray(src.c04Relics)) {
+    for (const [rId, rec] of Object.entries(src.c04Relics)) {
+      const def = VOLUME12_C04_RELIC_MAP[rId];
+      if (!def || !rec || typeof rec !== 'object') continue;
+      if (rec.relicId !== def.relicId || rec.sourceQuestId !== def.sourceQuestId) continue;
+      if (!isValidNowTimestamp(rec.acquiredAt)) continue;
+      c04Relics[rId] = {
+        relicId: def.relicId,
+        name: def.name,
+        mapId: def.mapId,
+        sourceQuestId: def.sourceQuestId,
+        acquiredAt: Math.floor(rec.acquiredAt),
+      };
+    }
+  }
+
+  const c04CollectionAchievements: Record<string, Volume12C04CollectionAchievementRecord> = {};
+  if (
+    src.c04CollectionAchievements &&
+    typeof src.c04CollectionAchievements === 'object' &&
+    !Array.isArray(src.c04CollectionAchievements)
+  ) {
+    for (const [aId, rec] of Object.entries(src.c04CollectionAchievements)) {
+      if (!Object.prototype.hasOwnProperty.call(VOLUME12_C04_ACHIEVEMENT_MAP, aId)) continue;
+      if (!rec || typeof rec !== 'object') continue;
+      if (rec.rewarded === true || isValidNowTimestamp(rec.unlockedAt)) {
+        c04CollectionAchievements[aId] = {
+          rewarded: rec.rewarded === true,
+          unlockedAt: isValidNowTimestamp(rec.unlockedAt) ? Math.floor(rec.unlockedAt) : 0,
+        };
+      }
+    }
+  }
+
+  const c04SettledSources: Record<string, Volume12C04SettledSourceRecord> = {};
+  if (src.c04SettledSources && typeof src.c04SettledSources === 'object' && !Array.isArray(src.c04SettledSources)) {
+    for (const [sId, rec] of Object.entries(src.c04SettledSources)) {
+      const spec = VOLUME12_C04_REWARD_LEDGER_MAP[sId];
+      if (!spec || !rec || typeof rec !== 'object') continue;
+      if (!isValidNowTimestamp(rec.settledAt)) continue;
+      const sqSpec = spec.sourceCategory === 'side_quest' ? VOLUME12_C04_SIDE_QUEST_MAP[spec.sourceRef] : null;
+      const expectedRelicId = sqSpec?.rewards.relicId ?? null;
+      const pendingL2Qty =
+        typeof rec.pendingL2Qty === 'number' && Number.isFinite(rec.pendingL2Qty) && rec.pendingL2Qty >= 0
+          ? Math.min(spec.l2Qty, Math.floor(rec.pendingL2Qty))
+          : undefined;
+      const pendingRelicId =
+        typeof rec.pendingRelicId === 'string' &&
+        expectedRelicId &&
+        rec.pendingRelicId === expectedRelicId &&
+        Object.prototype.hasOwnProperty.call(VOLUME12_C04_RELIC_MAP, rec.pendingRelicId)
+          ? rec.pendingRelicId
+          : undefined;
+      c04SettledSources[sId] = {
+        settlementSourceId: spec.settlementSourceId,
+        settledAt: Math.floor(rec.settledAt),
+        copper:
+          typeof rec.copper === 'number' && Number.isFinite(rec.copper) && rec.copper >= 0
+            ? Math.floor(rec.copper)
+            : spec.copper,
+        category: spec.sourceCategory,
+        ...(typeof rec.normalSettled === 'boolean' ? { normalSettled: rec.normalSettled } : {}),
+        ...(typeof rec.l2Settled === 'boolean' ? { l2Settled: rec.l2Settled } : {}),
+        ...(pendingL2Qty !== undefined ? { pendingL2Qty } : {}),
+        ...(typeof rec.relicSettled === 'boolean' ? { relicSettled: rec.relicSettled } : {}),
+        ...(pendingRelicId !== undefined ? { pendingRelicId } : {}),
+      };
+    }
+  }
+
+  return {
+    c04CompletedNodes,
+    c04SideQuests,
+    c04HiddenEventsCompleted,
+    c04PuzzleProgress,
+    c04RepeatCooldowns,
+    c04PrepFlags,
+    c04ChapterChallenges,
+    c04Relics,
+    c04CollectionAchievements,
+    c04SettledSources,
+  };
+}
+
 export function cloneVolume12State(
   src?: Partial<Volume12State>,
   evidence?: Volume12AnlanEvidenceContext
@@ -4656,6 +4911,7 @@ export function cloneVolume12State(
     })(),
     v12GatherLedger: sanitizeV12GatherLedger(src.v12GatherLedger),
     ...sanitizeVolume12C03StateFields(src, isValidNowTimestamp(evidenceNow) ? evidenceNow : undefined),
+    ...sanitizeVolume12C04StateFields(src),
     canonBeyondJidaoAutoBreakBlocked: true,
     lastActionNote:
       authReconcile.reconciled && authReconcile.reason
@@ -5525,6 +5781,10 @@ export function getRequiredV12AuthorityForOperation(
       if (c03Node) {
         return c03Node.prerequisites.minAuthority;
       }
+      const c04Node = VOLUME12_C04_NODE_MAP[targetId];
+      if (c04Node) {
+        return c04Node.requiredAuthority;
+      }
       return targetId.startsWith('node_v12_') ? 'P10' : 'P0';
     }
     case 'puzzle': {
@@ -5536,6 +5796,10 @@ export function getRequiredV12AuthorityForOperation(
       const c03Puz = VOLUME12_C03_PUZZLE_MAP[targetId];
       if (c03Puz) {
         return c03Puz.minAuthority;
+      }
+      const c04Puz = VOLUME12_C04_PUZZLE_MAP[targetId];
+      if (c04Puz) {
+        return VOLUME12_MAP_MIN_AUTHORITY[c04Puz.mapId] ?? 'P10';
       }
       return targetId.startsWith('puz_v12_') ? 'P10' : 'P0';
     }
@@ -5554,6 +5818,10 @@ export function getRequiredV12AuthorityForOperation(
       const c03Side = VOLUME12_C03_SIDE_QUEST_MAP[targetId];
       if (c03Side) {
         return c03Side.acceptConditions.minAuthority;
+      }
+      const c04Side = VOLUME12_C04_SIDE_QUEST_MAP[targetId];
+      if (c04Side) {
+        return c04Side.minAuthority;
       }
       return targetId.startsWith('q_v12_') ? 'P10' : 'P0';
     }

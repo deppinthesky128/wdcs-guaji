@@ -40,6 +40,14 @@ import {
   tryTriggerV12C03RewardSettlement,
 } from './volume12Content03System';
 import {
+  VOLUME12_C04_RUNTIME_NEW_NODES,
+  VOLUME12_C04_RUNTIME_SIDE_QUESTS,
+  VOLUME12_C04_SIDE_QUEST_MAP,
+  VOLUME12_C04_VALID_PREP_FLAG_SET,
+  getV12C04RuntimeSideQuestDef,
+  tryTriggerV12C04RewardSettlement,
+} from './volume12Content04System';
+import {
   addPetXp,
   comparePetXp,
   CURRENT_PET_XP_FORMAT_VERSION,
@@ -1041,7 +1049,12 @@ export function formatXiCivTierRequirementHint(minCivs: number, minTier: 1 | 2):
 }
 
 export function resolveQuestDef(questId: string): QuestDefinition | undefined {
-  return QUESTS.find((q) => q.id === questId) ?? getV12C03RuntimeSideQuestDef(questId) ?? undefined;
+  return (
+    QUESTS.find((q) => q.id === questId) ??
+    getV12C03RuntimeSideQuestDef(questId) ??
+    getV12C04RuntimeSideQuestDef(questId) ??
+    undefined
+  );
 }
 
 export function getQuestAcceptLockHint(state: GameState, q: QuestDefinition): string {
@@ -1213,7 +1226,7 @@ export function getAvailableQuests(state: GameState): QuestDefinition[] {
   const pool =
     isModEnabled(state, 'perfect_zhetian') &&
     (Boolean(state.volume12?.enteredAt) || state.realmIndex >= 29)
-      ? [...QUESTS, ...VOLUME12_C03_RUNTIME_SIDE_QUESTS]
+      ? [...QUESTS, ...VOLUME12_C03_RUNTIME_SIDE_QUESTS, ...VOLUME12_C04_RUNTIME_SIDE_QUESTS]
       : QUESTS;
   return pool.filter((q) => canAcceptQuest(state, q.id));
 }
@@ -1259,6 +1272,14 @@ export function acceptQuest(
       acceptedAt: Date.now(),
     };
   }
+  if (VOLUME12_C04_SIDE_QUEST_MAP[questId] && isModEnabled(state, 'perfect_zhetian')) {
+    const v12 = ensureVolume12State(state);
+    if (!v12.c04SideQuests) v12.c04SideQuests = {};
+    v12.c04SideQuests[questId] = {
+      status: 'active',
+      acceptedAt: Date.now(),
+    };
+  }
   syncQuestProgress(state);
   appendLog(state, 'quest', `已接取任务：【${def.title}】`, 'jade');
   return true;
@@ -1282,7 +1303,7 @@ export function getNpcQuestTalkActions(
 
   const actions: NpcQuestTalkActionItem[] = [];
   const allQuests = isModEnabled(state, 'perfect_zhetian')
-    ? [...QUESTS, ...VOLUME12_C03_RUNTIME_SIDE_QUESTS]
+    ? [...QUESTS, ...VOLUME12_C03_RUNTIME_SIDE_QUESTS, ...VOLUME12_C04_RUNTIME_SIDE_QUESTS]
     : QUESTS;
   for (const q of allQuests) {
     if (q.modId && !isModEnabled(state, q.modId)) continue;
@@ -1427,7 +1448,7 @@ export function notifyQuestEvent(
     return;
   }
   const questPool = isModEnabled(state, 'perfect_zhetian')
-    ? [...QUESTS, ...VOLUME12_C03_RUNTIME_SIDE_QUESTS]
+    ? [...QUESTS, ...VOLUME12_C03_RUNTIME_SIDE_QUESTS, ...VOLUME12_C04_RUNTIME_SIDE_QUESTS]
     : QUESTS;
   for (const q of questPool) {
     if (q.modId && !isModEnabled(state, q.modId)) continue;
@@ -1496,6 +1517,16 @@ export function notifyQuestEvent(
           completedAt: prev?.completedAt ?? Date.now(),
         };
       }
+      if (VOLUME12_C04_SIDE_QUEST_MAP[q.id] && isModEnabled(state, 'perfect_zhetian')) {
+        const v12 = ensureVolume12State(state);
+        if (!v12.c04SideQuests) v12.c04SideQuests = {};
+        const prev = v12.c04SideQuests[q.id];
+        v12.c04SideQuests[q.id] = {
+          status: 'completed',
+          acceptedAt: prev?.acceptedAt ?? Date.now(),
+          completedAt: prev?.completedAt ?? Date.now(),
+        };
+      }
       appendLog(state, 'quest', `任务达成：【${q.title}】，可前往领取奖励！`, 'gold');
     }
   }
@@ -1508,7 +1539,7 @@ export function syncQuestProgress(state: GameState): void {
   const completedNodes = state.exploration?.completedNodes ?? [];
   const puzzles = state.exploration?.puzzles ?? {};
   const questPool = isModEnabled(state, 'perfect_zhetian')
-    ? [...QUESTS, ...VOLUME12_C03_RUNTIME_SIDE_QUESTS]
+    ? [...QUESTS, ...VOLUME12_C03_RUNTIME_SIDE_QUESTS, ...VOLUME12_C04_RUNTIME_SIDE_QUESTS]
     : QUESTS;
   for (const q of questPool) {
     if (q.modId && !isModEnabled(state, q.modId)) continue;
@@ -1552,6 +1583,16 @@ export function syncQuestProgress(state: GameState): void {
           completedAt: prev?.completedAt ?? Date.now(),
         };
       }
+      if (VOLUME12_C04_SIDE_QUEST_MAP[q.id] && isModEnabled(state, 'perfect_zhetian')) {
+        const v12 = ensureVolume12State(state);
+        if (!v12.c04SideQuests) v12.c04SideQuests = {};
+        const prev = v12.c04SideQuests[q.id];
+        v12.c04SideQuests[q.id] = {
+          status: 'completed',
+          acceptedAt: prev?.acceptedAt ?? Date.now(),
+          completedAt: prev?.completedAt ?? Date.now(),
+        };
+      }
     }
   }
 }
@@ -1581,6 +1622,16 @@ export function claimQuestReward(
   const c03Sq = VOLUME12_C03_SIDE_QUEST_MAP[def.id];
   if (c03Sq) {
     const settleCheck = tryTriggerV12C03RewardSettlement(state, def.id, {
+      commit: true,
+      payRewards: false,
+    });
+    if (!settleCheck.ok) {
+      return { ok: false, reason: settleCheck.reason };
+    }
+  }
+  const c04Sq = VOLUME12_C04_SIDE_QUEST_MAP[def.id];
+  if (c04Sq) {
+    const settleCheck = tryTriggerV12C04RewardSettlement(state, c04Sq.settlementSourceId, {
       commit: true,
       payRewards: false,
     });
@@ -1690,6 +1741,24 @@ export function claimQuestReward(
         pendingRelicId: c03Sq.rewards.relicId,
       };
       grantUniqueV12C03Relic(state, def.id, now);
+    } else if (c04Sq) {
+      const v12 = ensureVolume12State(state);
+      if (!v12.c04SideQuests) v12.c04SideQuests = {};
+      const prev = v12.c04SideQuests[def.id];
+      const now = Date.now();
+      v12.c04SideQuests[def.id] = {
+        status: 'claimed',
+        acceptedAt: prev?.acceptedAt ?? now,
+        completedAt: prev?.completedAt ?? now,
+        claimedAt: now,
+        pendingRelicId: c04Sq.rewards.relicId,
+      };
+      if (VOLUME12_C04_VALID_PREP_FLAG_SET.has(c04Sq.rewards.completionFlag)) {
+        if (!v12.c04PrepFlags) v12.c04PrepFlags = [];
+        if (!v12.c04PrepFlags.includes(c04Sq.rewards.completionFlag)) {
+          v12.c04PrepFlags.push(c04Sq.rewards.completionFlag);
+        }
+      }
     } else if (def.type === 'side' && def.id.startsWith('q_v12_side_')) {
       grantUniqueV12Relic(state, def.id, Date.now());
     }
@@ -1777,6 +1846,9 @@ export function resolveQuestDestination(
       const targetNode =
         EXPLORATION_NODES.find((n) => n.id === obj.targetId || n.puzzleId === obj.targetId) ??
         VOLUME12_C03_RUNTIME_NEW_NODES.find(
+          (n) => n.id === obj.targetId || n.puzzleId === obj.targetId
+        ) ??
+        VOLUME12_C04_RUNTIME_NEW_NODES.find(
           (n) => n.id === obj.targetId || n.puzzleId === obj.targetId
         );
       if (targetNode) {
