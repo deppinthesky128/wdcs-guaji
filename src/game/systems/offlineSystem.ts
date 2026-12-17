@@ -76,6 +76,7 @@ import {
   simulateOfflineMultiPhaseBossEncounter,
 } from './bossPhaseEngine';
 import { isV12C03CombatMechMonster } from './volume12C03CombatMech';
+import { clearV12C04CombatRuntime, isV12C04CombatMechMonster } from './volume12C04CombatMech';
 import { evaluateV12C03RevivalEffectiveParams } from './volume12Content03System';
 import { grantPlotFlag } from './plotProgressSystem';
 import {
@@ -926,8 +927,11 @@ function calculateAndApplyOfflineProgressInternal(
         effRespawnSec >= 60;
       let retreatedByV11Corruption = false;
 
-      if (isMultiPhaseMonster(monster) || (monster.tier === 'boss' && isV12C03CombatMechMonster(monster.id))) {
-        // Shared Online/Offline Full Boss & C03 Mechanism Simulation
+      if (
+        isMultiPhaseMonster(monster) ||
+        (monster.tier === 'boss' && (isV12C03CombatMechMonster(monster.id) || isV12C04CombatMechMonster(monster.id)))
+      ) {
+        // Shared Online/Offline Full Boss & C03/C04 Mechanism Simulation
         isSingleClearTarget = true;
         const sim = simulateOfflineMultiPhaseBossEncounter(state, monster, stats, durationSec, settlementNow, rng);
         fightDuration = Math.max(1, sim.elapsedSec);
@@ -1633,6 +1637,7 @@ function calculateAndApplyOfflineProgressInternal(
         state.activity = { type: 'idle' };
         state.combat.activeMonsterId = null;
         state.combat.bossPhaseState = undefined;
+        clearV12C04CombatRuntime(state);
         if (!retreatedByV11Corruption) {
           const retreatTarget = resolveCombatDefeatRetreatTarget(state, combatActivity.mapId);
           if (retreatTarget.isV11SafeHub && !state.unlockedMaps.includes(retreatTarget.mapId)) {
@@ -1653,6 +1658,7 @@ function calculateAndApplyOfflineProgressInternal(
           state.activity = { type: 'idle' };
           state.combat.activeMonsterId = null;
           state.combat.bossPhaseState = undefined;
+          clearV12C04CombatRuntime(state);
         }
       }
     } else {
@@ -1662,6 +1668,7 @@ function calculateAndApplyOfflineProgressInternal(
       state.combat.monsterMaxHp = 0;
       state.combat.respawnTimer = 0;
       state.combat.bossPhaseState = undefined;
+      clearV12C04CombatRuntime(state);
       state.combat.daoRuntime = undefined;
       activitySummary = isEndgameOnlineOnly && monster
         ? `目标【${monster.name}】属于【XII-24】在线终局战斗（处于锁定或冷却状态，离线不可代打），已自动转为静坐调息`

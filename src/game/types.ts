@@ -1081,6 +1081,61 @@ export interface CombatC03MechState {
   totalHealAmount: number;
 }
 
+export interface CombatC04MechPrepSnapshot {
+  k03Cleared: boolean;
+  side03Cleared: boolean;
+  k05Partial2Cleared: boolean;
+  k05FullCleared: boolean;
+  k06Partial2Cleared: boolean;
+  k06FullCleared: boolean;
+  k09Cleared: boolean;
+  k10Cleared: boolean;
+  activePrepLabels: string[];
+}
+
+export interface CombatC04MechState {
+  monsterId: string;
+  elapsedSec: number;
+  prepSnapshot: CombatC04MechPrepSnapshot;
+  effectiveAttackCount: number;
+  totalHealAmount: number;
+  totalHealMaxHpRatio: number;
+  healTriggerCount: number;
+  periodicElapsedSec: number;
+  periodicTriggerCount: number;
+  playerOutputSuppressRemainingSec: number;
+  playerOutputSuppressRatio: number;
+  playerHealSuppressRemainingSec: number;
+  playerHealSuppressRatio: number;
+  stacks: number;
+  specialAttackPending: boolean;
+  specialAttackCount: number;
+  revivesUsed: number;
+  maxRevivals: number;
+  reviveHpRatio: number;
+  recondenseSec: number;
+  recondensingRemainingSec: number;
+  lastRevivalHealAmount: number;
+  voidForm?: 'void' | 'solid';
+  voidFormRemainingSec: number;
+  reversalTriggered: boolean;
+  erosionTriggerCount: number;
+  totalRawErosionApplied: number;
+  totalNetErosionApplied: number;
+  shieldHp: number;
+  shieldMaxHp: number;
+  shieldsGeneratedCount: number;
+  wardenResonanceStacks: number;
+  wardenAtkMult: number;
+  wardenDmgTakenMult: number;
+  palaceEmperorAtkMult: number;
+  palaceEmperorDmgTakenMult: number;
+  echoPhase?: 'condense' | 'suppress' | 'unstable';
+  echoPhaseRemainingSec: number;
+  echoSuppressEntryCount: number;
+  lastEchoCycleIndex: number;
+}
+
 export interface CombatRuntimeState {
   activeMonsterId: string | null;
   monsterHp: number;
@@ -1101,6 +1156,8 @@ export interface CombatRuntimeState {
   c03Revival?: CombatC03RevivalState;
   /** IMPL-B C03 Ten Fiends & Anlan independent mechanics ephemeral runtime state */
   c03Mech?: CombatC03MechState;
+  /** IMPL-B C04 Core Five Maps 13 Boss independent mechanics ephemeral runtime state */
+  c04Mech?: CombatC04MechState;
   /** 仙途道树 keystone runtime counters (ephemeral, optional for old saves) */
   daoRuntime?: DaoCombatRuntime;
 }

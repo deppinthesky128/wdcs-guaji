@@ -1,5 +1,6 @@
 import { simulatePeriodicEncounter } from './combatSystem';
 import { isV12C03CombatMechMonster } from './volume12C03CombatMech';
+import { isV12C04CombatMechMonster } from './volume12C04CombatMech';
 import { ITEMS } from '../data/items';
 import { isV12OnlineOnlyEndgameTarget } from '../data/volume12WorldData';
 import {
@@ -362,16 +363,20 @@ export function simulateOfflineMultiPhaseBossEncounter(
   }
   if (
     monster.phases?.some(p => p.periodicHeal || p.playerOutputDebuff) ||
-    isV12C03CombatMechMonster(monster.id)
+    isV12C03CombatMechMonster(monster.id) ||
+    isV12C04CombatMechMonster(monster.id)
   ) {
     if (!checkGlobalSaveWriteAccess(state, now, '周期首领离线结算').allowed) {
       return { won: false, retreatedByHp: false, retreatedByCorruption: false,
         elapsedSec: 0, phasesTriggered: 0, healingItemsConsumed: 0 };
     }
-    const { hp, qi, inventory, ...result } = simulatePeriodicEncounter(state, monster, stats, maxDurationSec, now, rng, 'offline');
+    const { hp, qi, inventory, v12CorruptionAfter, ...result } = simulatePeriodicEncounter(state, monster, stats, maxDurationSec, now, rng, 'offline');
     state.currentHp = hp;
     state.currentQi = qi;
     state.inventory = inventory;
+    if (typeof v12CorruptionAfter === 'number' && Number.isFinite(v12CorruptionAfter) && state.volume12) {
+      state.volume12.v12Corruption = v12CorruptionAfter;
+    }
     return result;
   }
   const ancestorAttn = evaluateV12AncestorCounterAttenuation(state, monster);

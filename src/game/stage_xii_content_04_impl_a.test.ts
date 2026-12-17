@@ -320,7 +320,7 @@ describe('Stage XII-CONTENT-04-IMPL-A: Core Five Maps Implementation & Regressio
     // Stage activation boundaries
     assert.equal(isV12C04StageActivatedInBuild('LEGACY_ACTIVE'), true);
     assert.equal(isV12C04StageActivatedInBuild('IMPL-A'), true);
-    assert.equal(isV12C04StageActivatedInBuild('IMPL-B'), false);
+    assert.equal(isV12C04StageActivatedInBuild('IMPL-B'), true);
     assert.equal(isV12C04StageActivatedInBuild('IMPL-C'), false);
 
     // No duplicate IDs between static nodes/quests and C04 runtime additions
@@ -343,7 +343,7 @@ describe('Stage XII-CONTENT-04-IMPL-A: Core Five Maps Implementation & Regressio
     }
   });
 
-  it('A06-A08: Registers all 12 new Bosses in VOLUME12_MONSTERS with strict IMPL-A combat block and Ten-Ancestors isolation', () => {
+  it('A06-A08: Registers all 12 new Bosses in VOLUME12_MONSTERS with IMPL-B activation and Ten-Ancestors isolation', () => {
     const state = createPreparedCoreState('Boss隔离', 'P7');
     const frozenMonsters = readFrozenJson<{
       monsters: Array<{
@@ -369,20 +369,22 @@ describe('Stage XII-CONTENT-04-IMPL-A: Core Five Maps Implementation & Regressio
       assert.equal(mDef.v12BossCategory ?? null, null);
       if (fm.status === 'new_formal') {
         assert.equal(mDef.pendingMechanicStage, 'IMPL-B');
-        assert.equal(mDef.excludeFromRandomMapPool, true);
-        assert.equal(isV12C04BossActivatedInBuild(fm.id), false);
+        assert.notEqual(mDef.excludeFromRandomMapPool, true);
+        assert.equal(isV12C04BossActivatedInBuild(fm.id), true);
 
         const mech = getV12C04BossMechanismConfig(fm.id);
         assert.ok(mech, `Missing mech config for ${fm.id}`);
-        assert.equal(mech.activeInBuild, false);
+        assert.equal(mech.activeInBuild, true);
 
-        const avail = checkBossAvailability(state, mDef, state.lastSavedAt);
-        assert.equal(avail.available, false, `${fm.id} must be blocked in IMPL-A`);
-        assert.ok(avail.reason?.includes('IMPL-B'));
+        // Wrong map rejection still holds; matching map + authority allows challenge in IMPL-B
+        state.currentMapId = 'xii_m10_grey_fog_border';
+        assert.equal(startCombatActivity(state, 'xii_m10_grey_fog_border', fm.id, false, state.lastSavedAt).ok, false);
 
         state.currentMapId = fm.mapId;
+        const avail = checkBossAvailability(state, mDef, state.lastSavedAt);
+        assert.equal(avail.available, true, `${fm.id} should be available under P7 in IMPL-B`);
         const startRes = startCombatActivity(state, fm.mapId, fm.id, false, state.lastSavedAt);
-        assert.equal(startRes.ok, false, `startCombatActivity must reject ${fm.id} in IMPL-A`);
+        assert.equal(startRes.ok, true, `startCombatActivity should accept ${fm.id} in IMPL-B`);
       }
     }
 
@@ -600,7 +602,7 @@ describe('Stage XII-CONTENT-04-IMPL-A: Core Five Maps Implementation & Regressio
 
     const emperorPrep = getV12C04PrepStatusForBoss(k06State, 'v12_boss_core_palace_emperor');
     assert.equal(emperorPrep.unlockedCount, 2);
-    assert.equal(emperorPrep.combatEffectsActivated, false);
+    assert.equal(emperorPrep.combatEffectsActivated, true);
 
     // K04 grants zero Ten-Palace prep flags
     completeNodeDirect(state, 'node_v12_c04_m18_07');

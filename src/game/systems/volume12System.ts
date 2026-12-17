@@ -93,6 +93,7 @@ import {
 } from '../data/volume12WorldData';
 import {
   VOLUME12_C04_ACHIEVEMENT_MAP,
+  VOLUME12_C04_CHAPTER_CHALLENGES,
   VOLUME12_C04_CHAPTER_CHALLENGE_MAP,
   VOLUME12_C04_HIDDEN_EVENT_MAP,
   VOLUME12_C04_NODE_MAP,
@@ -101,6 +102,7 @@ import {
   VOLUME12_C04_REPEAT_NODE_MAP,
   VOLUME12_C04_REWARD_LEDGER_MAP,
   VOLUME12_C04_SIDE_QUEST_MAP,
+  VOLUME12_C04_TEN_PALACE_MECH_MAP,
   VOLUME12_C04_VALID_PREP_FLAG_SET,
 } from '../data/volume12Content04Data';
 import { ENDGAME_TIER_BOSS_IDS } from '../data/endgameBossData';
@@ -3842,6 +3844,8 @@ function commitV12OnlineCorruption100Lock(
   state.activity = { type: 'idle' };
   state.combat.activeMonsterId = null;
   state.combat.bossPhaseState = undefined;
+  state.combat.c03Revival = undefined;
+  state.combat.c04Mech = undefined;
   state.combat.respawnTimer = 0;
 
   if (state.lore && Array.isArray(state.lore.plotFlags)) {
@@ -7001,6 +7005,111 @@ export function settleV12CorruptionExposure(
   };
 }
 
+export function applyV12Corruption(
+  state: GameState,
+  rawBaseErosion: number,
+  mapId: string,
+  options: { isOffline?: boolean; now: number; sourceLabel?: string }
+): {
+  rawDelta: number;
+  netDelta: number;
+  endCorruption: number;
+  terminalTriggered: boolean;
+  terminalTransitioned: boolean;
+} {
+  const safeCurrent = sanitizeV12CorruptionValue(state.volume12?.v12Corruption);
+  if (!isValidNowTimestamp(options?.now)) {
+    return {
+      rawDelta: 0,
+      netDelta: 0,
+      endCorruption: safeCurrent,
+      terminalTriggered: Boolean(state.volume12?.endingLocked && state.volume12?.endingReached !== 'shatter_origin'),
+      terminalTransitioned: false,
+    };
+  }
+  const norm = ensureV12BadEndingAuthorityNormalized(state, options.now);
+  if (norm.isGlobalReadOnly) {
+    return {
+      rawDelta: 0,
+      netDelta: 0,
+      endCorruption: norm.resolution.sanitizedCorruption,
+      terminalTriggered: true,
+      terminalTransitioned: false,
+    };
+  }
+  if (
+    !isModEnabled(state, 'perfect_zhetian') ||
+    !state.volume12?.enteredAt ||
+    !VOLUME12_MAPS[mapId] ||
+    !Number.isFinite(rawBaseErosion) ||
+    rawBaseErosion <= 0
+  ) {
+    return {
+      rawDelta: 0,
+      netDelta: 0,
+      endCorruption: safeCurrent,
+      terminalTriggered: false,
+      terminalTransitioned: false,
+    };
+  }
+  if (!options.isOffline && state.currentMapId !== mapId) {
+    return {
+      rawDelta: 0,
+      netDelta: 0,
+      endCorruption: safeCurrent,
+      terminalTriggered: false,
+      terminalTransitioned: false,
+    };
+  }
+
+  const resist = getV12CorruptionResistance(state);
+  const netRawDelta = rawBaseErosion * (1 - resist);
+  const start = sanitizeV12CorruptionValue(state.volume12.v12Corruption);
+  let nextVal = start + netRawDelta;
+  if (options.isOffline) {
+    nextVal =
+      start < V12_CORRUPTION_OFFLINE_CAP
+        ? Math.min(V12_CORRUPTION_OFFLINE_CAP, nextVal)
+        : start;
+  } else {
+    nextVal = Math.min(100, nextVal);
+  }
+  nextVal = Number(nextVal.toFixed(4));
+  const netDelta = Number((nextVal - start).toFixed(4));
+
+  if (
+    !options.isOffline &&
+    nextVal >= V12_CORRUPTION_BAD_ENDING_THRESHOLD &&
+    norm.authoritativeEnding !== 'shatter_origin'
+  ) {
+    const lockRes = commitV12OnlineCorruption100Lock(state, {
+      settledEndCorruption: nextVal,
+      mapId,
+      isOffline: false,
+      now: options.now,
+    });
+    if (!lockRes.ok) {
+      state.volume12.v12Corruption = nextVal;
+    }
+    return {
+      rawDelta: rawBaseErosion,
+      netDelta,
+      endCorruption: sanitizeV12CorruptionValue(state.volume12.v12Corruption),
+      terminalTriggered: lockRes.ok || state.volume12.endingLocked === true,
+      terminalTransitioned: lockRes.ok,
+    };
+  }
+
+  state.volume12.v12Corruption = nextVal;
+  return {
+    rawDelta: rawBaseErosion,
+    netDelta,
+    endCorruption: nextVal,
+    terminalTriggered: false,
+    terminalTransitioned: false,
+  };
+}
+
 export function purifyV12CorruptionSafely(
   state: GameState,
   _amount = 40,
@@ -7306,6 +7415,30 @@ export function recordV12CombatVictory(
       battle.tenAncestorsDefeatedInFinal = true;
       battle.playerDeliveredFinalShatter = true;
     }
+  }
+
+  // Stage XII-CONTENT-04-IMPL-B: Record independent chapter challenge progress on final legal defeat
+  for (const chCfg of VOLUME12_C04_CHAPTER_CHALLENGES) {
+    if (!chCfg.targetMonsterIds.includes(monsterId)) continue;
+    if (!v12.c04ChapterChallenges) v12.c04ChapterChallenges = {};
+    const cur = v12.c04ChapterChallenges[chCfg.challengeId] ?? {
+      challengeId: chCfg.challengeId,
+      defeatedMonsters: {},
+      cleared: false,
+    };
+    const nextKills = Math.min(codexKills, (cur.defeatedMonsters[monsterId] ?? 0) + 1);
+    cur.defeatedMonsters[monsterId] = Math.max(1, nextKills);
+    const reqCount = chCfg.requiredCount ?? chCfg.targetMonsterIds.length;
+    const distinctCleared = chCfg.targetMonsterIds.filter(
+      (id) => (cur.defeatedMonsters[id] ?? 0) > 0
+    ).length;
+    if (distinctCleared >= reqCount && !cur.cleared) {
+      cur.cleared = true;
+      cur.clearedAt = isValidNowTimestamp(effectiveNow)
+        ? Math.floor(effectiveNow)
+        : getDeterministicStateNow(state);
+    }
+    v12.c04ChapterChallenges[chCfg.challengeId] = cur;
   }
 
   // Stage XII-BATCH3-3A1: Settle one-time boss victory Dao Trace & Research rewards (idempotent)
@@ -10343,6 +10476,13 @@ export function evaluateV12CombatMechFactor(
     targetOrder = 10;
   } else if (isCoreOrAltarBoss) {
     targetOrder = 8;
+  } else if (monster.id === 'v12_boss_core_consciousness_echo') {
+    targetOrder = 7;
+  } else if (
+    monster.id === 'v12_boss_core_city_warden' ||
+    Object.prototype.hasOwnProperty.call(VOLUME12_C04_TEN_PALACE_MECH_MAP, monster.id)
+  ) {
+    targetOrder = 6;
   } else if (monster.level >= 340) {
     targetOrder = 5;
   } else if (monster.level >= 325) {

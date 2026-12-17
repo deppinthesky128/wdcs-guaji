@@ -8,6 +8,8 @@ import {
 } from '../types';
 import { isMultiPhaseMonster } from './bossPhaseEngine';
 import { tickCombat } from './combatSystem';
+import { clearV12C03CombatRuntime } from './volume12C03CombatMech';
+import { clearV12C04CombatRuntime } from './volume12C04CombatMech';
 import { tickExplorationTimers } from './explorationSystem';
 import {
   addItemToInventory,
@@ -100,6 +102,8 @@ function isActiveBossCombat(state: GameState): boolean {
 function clearBossCombatPhaseResidue(state: GameState): void {
   if (isActiveBossCombat(state)) {
     state.combat.bossPhaseState = undefined;
+    clearV12C03CombatRuntime(state);
+    clearV12C04CombatRuntime(state);
     state.combat.monsterHp = 0;
     state.combat.monsterMaxHp = 0;
     state.combat.respawnTimer = 0;
@@ -276,6 +280,8 @@ export function stopActivity(state: GameState, now?: number): void {
   state.combat.activeMonsterId = null;
   if (wasBossCombat) {
     state.combat.bossPhaseState = undefined;
+    clearV12C03CombatRuntime(state);
+    clearV12C04CombatRuntime(state);
     state.combat.monsterHp = 0;
     state.combat.monsterMaxHp = 0;
     state.combat.respawnTimer = 0;

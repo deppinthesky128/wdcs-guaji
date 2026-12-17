@@ -124,6 +124,7 @@ export {
 export const VOLUME12_C04_CURRENT_ACTIVE_STAGES: ReadonlySet<Volume12C04ActivationStage> = new Set([
   'LEGACY_ACTIVE',
   'IMPL-A',
+  'IMPL-B',
 ]);
 
 export function isV12C04StageActivatedInBuild(stage: Volume12C04ActivationStage): boolean {
