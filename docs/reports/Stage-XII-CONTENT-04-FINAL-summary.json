@@ -1,0 +1,116 @@
+{
+  "stage": "Stage XII-CONTENT-04-FINAL",
+  "verdict": "PASS WITH ANCHORS",
+  "gitBaseline": {
+    "repository": "deppinthesky128/wdcs-guaji",
+    "parentBranch": "test/xii-content-04-impl-c",
+    "parentCommit": "b455c74da77949352d72aec77ca08afc1a23c563",
+    "parentTree": "9af0519dd1cc09e33920118b652abf15a0c8dc36",
+    "implCCommit": "b3c771eb0ef21a497f18fb210fa3dc810b8c1895",
+    "frozenConfigCommit": "dedac77d39b330a077ab31401ca9796ae300b322",
+    "protectedMain": "c795116671eca35e4986c8c38813f89dac7d8079",
+    "auditBranch": "audit/xii-content-04-final",
+    "frozenJsonDiffCount": 0,
+    "productionCodeDiffCount": 0
+  },
+  "inventory": {
+    "chapters": 5,
+    "nodes": {
+      "total": 86,
+      "legacyPreserved": 10,
+      "newFormal": 76,
+      "byType": {
+        "main": 37,
+        "side": 21,
+        "hidden": 16,
+        "repeat": 12
+      },
+      "byMap": {
+        "XII-17": 12,
+        "XII-18": 16,
+        "XII-19": 24,
+        "XII-20": 16,
+        "XII-21": 18
+      }
+    },
+    "mainQuests": 6,
+    "legacyMainObjectives": 8,
+    "sideQuests": 12,
+    "puzzles": 10,
+    "puzzleStages": 36,
+    "monsters": {
+      "totalCoreFiveMaps": 14,
+      "legacy": 2,
+      "newBosses": 12,
+      "exclusiveMechanisms": 13
+    },
+    "collections": {
+      "relics": 12,
+      "achievements": 3,
+      "titles": 2,
+      "globalTitleCatalogCount": 40
+    },
+    "rewardSources": 92
+  },
+  "ledgerAudit": {
+    "anchorId": "C04-FINAL-ANCHOR-01",
+    "runtimeVsFrozenMismatches": 0,
+    "proseReportTypoLocation": "docs/reports/Stage-XII-CONTENT-04-IMPL-C.md#section-3",
+    "authoritativeBreakdown": {
+      "node_main": { "count": 27, "copper": 121500000, "l1": 81, "l2": 8, "pills": 6, "blackGold": 22 },
+      "node_side": { "count": 21, "copper": 84000000, "l1": 42, "l2": 2, "pills": 0, "blackGold": 0 },
+      "node_hidden": { "count": 16, "copper": 88000000, "l1": 48, "l2": 2, "pills": 16, "blackGold": 0 },
+      "node_repeat": { "count": 12, "copper": 36000000, "l1": 24, "l2": 0, "pills": 12, "blackGold": 2 },
+      "puzzle_independent": { "count": 1, "copper": 5000000, "l1": 8, "l2": 0, "pills": 2, "blackGold": 2 },
+      "side_quest": { "count": 12, "copper": 72000000, "l1": 37, "l2": 0, "pills": 0, "blackGold": 0 },
+      "collection_achievement": { "count": 3, "copper": 80000000, "l1": 0, "l2": 0, "pills": 0, "blackGold": 0 }
+    },
+    "grandTotal": {
+      "sources": 92,
+      "copper": 486500000,
+      "l1": 240,
+      "l2": 12,
+      "pills": 36,
+      "blackGold": 26,
+      "daoTrace": 0,
+      "permStat": 0
+    }
+  },
+  "balanceAnchor": {
+    "anchorId": "C04-BALANCE-ANCHOR-01",
+    "authenticR29Panels": {
+      "Low": { "r29StageId": "r29_half_jidao_5", "mRealm": 19, "mGear": 12.5, "mSys": 1.408, "mPanel": 334.4, "maxHp": 1.195e29, "atk": 3.495e27, "def": 1.184e28, "attackSpeed": 3.04 },
+      "Normal": { "r29StageId": "r29_jidao_initial", "mRealm": 190, "mGear": 12.5, "mSys": 1.428, "mPanel": 3391.5, "maxHp": 1.433e30, "atk": 4.19e28, "def": 1.419e29, "attackSpeed": 3.2 },
+      "High": { "r29StageId": "r29_jidao_steady", "mRealm": 245, "mGear": 12.5, "mSys": 1.456, "mPanel": 4459, "maxHp": 2.174e30, "atk": 6.356e28, "def": 2.153e29, "attackSpeed": 3.2 }
+    },
+    "singleSlotTenPalaceRotation": {
+      "bossCount": 10,
+      "effectiveRespawnSec": 3600,
+      "palaceEmperorEffectiveRespawnSec": 5400,
+      "rotationTimeSec": { "Low": 313.9, "Normal": 113.2, "High": 47.8 },
+      "hourlyYield": { "copper": 1039000000, "xp": 6.42e22, "cultivation": 1.286e24 },
+      "repeatNodes12HourlyRotated": { "copper": 99090497, "l1": 213.33 }
+    }
+  },
+  "l2Conservation": {
+    "volume12DemandTotal": 199,
+    "r29BreakthroughDemand": 177,
+    "researchMaterialDemand": 22,
+    "c03OneTimeTotalWithLegacy": 16,
+    "c04OneTimeTotal": 12,
+    "continuousL2Gap": 171,
+    "c03ContinuousSamplingStations": 3
+  },
+  "verificationSummary": {
+    "finalSuite": { "tests": 4, "pass": 4, "fail": 0 },
+    "jointC04Suites": { "tests": 24, "suites": 4, "pass": 24, "fail": 0 },
+    "crossStageC02C03C04": { "files": 11, "tests": 97, "suites": 9, "pass": 97, "fail": 0 },
+    "fullV12Serial": { "files": 59, "tests": 470, "suites": 49, "pass": 470, "fail": 0 },
+    "fullV11Xi17Serial": { "files": 19, "tests": 111, "pass": 110, "fail": 1, "baselineOnly": true },
+    "npmTest": { "tests": 405, "pass": 378, "fail": 27, "baselineOnly": true },
+    "tscNoEmit": "PASS (0 errors)",
+    "viteBuildNode22": "PASS (1811 modules, dist/assets/index-CvMpvW0x.js 5,793.64 kB, 3.21s)",
+    "viteBuildNode20": "PASS (1811 modules, dist/assets/index-CvMpvW0x.js 5,793.64 kB, 2.94s)",
+    "liveBrowserSmoke": "PASS (Chromium HTTP 200, 0 uncaught JS errors, 6 save slots, 0/40 title catalog incl. both C04 titles, WDCS1 23,404-char import/export roundtrip, 5-tab switch)"
+  }
+}
