@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "stage": "Stage-XII-CONTENT-05-IMPL-A2",
+  "productionCommit": "69d0c03412ad045a8417ab57e72c7238e7447f01",
+  "sources": [
+    "docs/design/volume12/content05/strengthening/*.json",
+    "src/game/data/volume12StrengtheningData.ts",
+    "src/game/systems/volume12EquipmentStrengtheningSystem.ts"
+  ],
+  "verificationMethod": "CONFIG_VERIFIED + DERIVED_ESTIMATE + RUNTIME_VERIFIED（面板与成本由真实强化系统生成，再由本脚本只读校验一致性）",
+  "records": {
+    "checks": [
+      {
+        "id": "A2-01",
+        "name": "注册表 12 件且全部为真实 V12 高阶装备",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "id": "A2-02",
+        "name": "注册表每件装备均含已核验合法来源",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "id": "A2-03",
+        "name": "始祖冠甲首次护法/首次十祖均排除",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "id": "A2-04",
+        "name": "20 级成本表完整，等级 1..20 连续",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "id": "A2-05",
+        "name": "运行时数据与冻结成本表逐项一致",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "id": "A2-06",
+        "name": "成本仅使用合法材料池；不含铜钱/L2/道痕/属性点/余痕精魄",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "id": "A2-07",
+        "name": "权限上限 P0~P10 = 0/0/0/0/5/8/10/12/15/18/20",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "id": "A2-08",
+        "name": "20 级每级 minAuthority 与对应权限上限一致",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "id": "A2-09",
+        "name": "四阶段名称完整（道则淬炼/仙帝铭刻/祭道重铸/本源归一）",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "id": "A2-10",
+        "name": "单件累计成本逐级严格递增",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "id": "A2-11",
+        "name": "全套 9 件累计成本 = 单件 × 9",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "id": "A2-12",
+        "name": "Progression targets A~I 共 9 类且目标等级不超权限上限",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "id": "A2-13",
+        "name": "A~F 不得使用始祖冠甲（D 首次十祖排除；A~C 无冠甲）",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "id": "A2-14",
+        "name": "A~C 无 P8 项链；D~I 按 P8+ 合法",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "id": "A2-15",
+        "name": "九类真实面板均为 RUNTIME_VERIFIED、无 NaN/Infinity、未计待领取权益",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "id": "A2-16",
+        "name": "A~I 每件注册装备强化达到目标等级，来源仅合法材料池",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "id": "A2-17",
+        "name": "面板 I 与审计 G6 基准一致（+20 全 T3 夹具）",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "id": "A2-18",
+        "name": "面板材料消耗累计单位与成本表一致（I = 2736）",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "id": "A2-19",
+        "name": "Delta 报告 9 行且差异有限数值",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "id": "A2-20",
+        "name": "Boss 交接 12 位，三围与冻结 monster-config 完全一致（未修改）",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "id": "A2-21",
+        "name": "资源经济全部材料来源核验、L2/余痕精魄未被消耗",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "id": "A2-22",
+        "name": "全套 +20 理论主动采集耗时估算有限且合理（3~12h）",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "id": "A2-23",
+        "name": "主线目标对账：冻结 34 = 运行时 34，缺失 0；12 项差异逐项解释",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "id": "A2-24",
+        "name": "强化等级不进入任何主线/权限/研究/封印/真结局冻结配置",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "id": "A2-25",
+        "name": "全部强化配置 JSON 可解析且数值有限（无 NaN/Infinity）",
+        "status": "PASS",
+        "detail": null
+      }
+    ],
+    "counts": {
+      "PASS": 25,
+      "FAIL": 0,
+      "DEFERRED": 4
+    },
+    "deferred": [
+      {
+        "id": "A2-D1",
+        "item": "IMPL-B 12 位 Boss 生产战斗引擎实测（simulatePeriodicEncounter）",
+        "ownerStage": "IMPL-B",
+        "note": "本阶段只交面板/Boss 数值交接；未实施 12 套机制与战斗，未做 TTK/承伤/恢复实测。"
+      },
+      {
+        "id": "A2-D2",
+        "item": "真实恢复链路（丹药/功法/装备回复）验证",
+        "ownerStage": "IMPL-B/D",
+        "note": "面板不含临时丹药与战斗回复；首次护法恢复需求仍由 IMPL-B 实测。"
+      },
+      {
+        "id": "A2-D3",
+        "item": "IMPL-E 本源属性点正式分配与账本上线",
+        "ownerStage": "IMPL-E",
+        "note": "待领取权益 1,680 点未计入面板，属性分配未开放。"
+      },
+      {
+        "id": "A2-D4",
+        "item": "浏览器实机交互冒烟",
+        "ownerStage": "IMPL-A2/后续",
+        "note": "仅 SSR + 回调 + 后端测试；未运行真实浏览器。"
+      }
+    ]
+  },
+  "limitations": [
+    "配置校验不替代 IMPL-B 生产战斗实测。",
+    "采集耗时为理论估算。"
+  ]
+}

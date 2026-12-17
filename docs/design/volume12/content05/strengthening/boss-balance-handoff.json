@@ -1,0 +1,638 @@
+{
+  "schemaVersion": 1,
+  "stage": "Stage-XII-CONTENT-05-IMPL-A2",
+  "productionCommit": "69d0c03412ad045a8417ab57e72c7238e7447f01",
+  "sources": [
+    "docs/design/volume12/content05/frozen/monster-config.json",
+    "docs/design/volume12/content05/strengthening/legal-player-growth-panels.json",
+    "docs/design/volume12/content05/strengthening/strengthening-progression-matrix.json"
+  ],
+  "verificationMethod": "SOURCE_VERIFIED（冻结 Boss 三围读取）+ RUNTIME_VERIFIED（A~I 面板）+ DERIVED_ESTIMATE（攻防/生命比）。",
+  "records": {
+    "bossStatsModified": false,
+    "frozenBossesUnchanged": true,
+    "handoffRows": [
+      {
+        "productionId": "v12_boss_anlan_altar_protector",
+        "name": "祭道·安澜（祭坛护法）",
+        "group": "Protector",
+        "frozenStatsUnchanged": {
+          "hp": 3.6e+29,
+          "atk": 3.2e+27,
+          "def": 1.1e+28,
+          "attackSpeed": 1.55
+        },
+        "referencePanels": [
+          {
+            "panelId": "A",
+            "authorityLevel": "P7",
+            "targetEnhance": 8,
+            "playerAtk": 3.6877977717724295e+27,
+            "playerDef": 8.98694868249651e+27,
+            "playerMaxHp": 8.41913473091787e+28,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.335,
+            "bossAtkOverPlayerDef": 0.356,
+            "hpRatioBossOverPlayer": 4.276
+          },
+          {
+            "panelId": "B",
+            "authorityLevel": "P7",
+            "targetEnhance": 10,
+            "playerAtk": 6.620101527880734e+27,
+            "playerDef": 1.6132802400155923e+28,
+            "playerMaxHp": 1.5113498646411395e+29,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.602,
+            "bossAtkOverPlayerDef": 0.198,
+            "hpRatioBossOverPlayer": 2.382
+          },
+          {
+            "panelId": "C",
+            "authorityLevel": "P7",
+            "targetEnhance": 12,
+            "playerAtk": 1.1670993798316599e+28,
+            "playerDef": 2.8441533120249904e+28,
+            "playerMaxHp": 2.664453831492198e+29,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 1.061,
+            "bossAtkOverPlayerDef": 0.113,
+            "hpRatioBossOverPlayer": 1.351
+          }
+        ],
+        "runtimeCombatStatus": "NOT_RUN_IN_IMPL_A2（本阶段不实施 12 套机制与战斗；IMPL-B 使用生产 simulatePeriodicEncounter 复核）",
+        "balanceNote": "数值关系仅为攻防比参考（DERIVED_ESTIMATE）；TTK/承伤/恢复/机制触发须在 IMPL-B 由生产战斗引擎实测。"
+      },
+      {
+        "productionId": "v12_boss_ancestor_01_gaoyang",
+        "name": "诡异始祖·高阳",
+        "group": "Ancestors",
+        "frozenStatsUnchanged": {
+          "hp": 7e+30,
+          "atk": 1.55e+28,
+          "def": 3.1e+28,
+          "attackSpeed": 1.56
+        },
+        "referencePanels": [
+          {
+            "panelId": "D",
+            "authorityLevel": "P8",
+            "targetEnhance": 12,
+            "playerAtk": 2.3773104876237057e+28,
+            "playerDef": 6.488248166444689e+28,
+            "playerMaxHp": 6.575887718471503e+29,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.767,
+            "bossAtkOverPlayerDef": 0.239,
+            "hpRatioBossOverPlayer": 10.645
+          },
+          {
+            "panelId": "E",
+            "authorityLevel": "P8",
+            "targetEnhance": 14,
+            "playerAtk": 2.914719311534177e+28,
+            "playerDef": 9.873321369644734e+28,
+            "playerMaxHp": 9.969024000071575e+29,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.94,
+            "bossAtkOverPlayerDef": 0.157,
+            "hpRatioBossOverPlayer": 7.022
+          },
+          {
+            "panelId": "F",
+            "authorityLevel": "P8",
+            "targetEnhance": 15,
+            "playerAtk": 3.0407270400718847e+28,
+            "playerDef": 1.03001600000448e+29,
+            "playerMaxHp": 1.0400000000071682e+30,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.981,
+            "bossAtkOverPlayerDef": 0.15,
+            "hpRatioBossOverPlayer": 6.731
+          }
+        ],
+        "runtimeCombatStatus": "NOT_RUN_IN_IMPL_A2（本阶段不实施 12 套机制与战斗；IMPL-B 使用生产 simulatePeriodicEncounter 复核）",
+        "balanceNote": "数值关系仅为攻防比参考（DERIVED_ESTIMATE）；TTK/承伤/恢复/机制触发须在 IMPL-B 由生产战斗引擎实测。"
+      },
+      {
+        "productionId": "v12_boss_ancestor_02_cangyuan",
+        "name": "诡异始祖·沧渊",
+        "group": "Ancestors",
+        "frozenStatsUnchanged": {
+          "hp": 7.6e+30,
+          "atk": 1.68e+28,
+          "def": 3.4e+28,
+          "attackSpeed": 1.56
+        },
+        "referencePanels": [
+          {
+            "panelId": "D",
+            "authorityLevel": "P8",
+            "targetEnhance": 12,
+            "playerAtk": 2.3773104876237057e+28,
+            "playerDef": 6.488248166444689e+28,
+            "playerMaxHp": 6.575887718471503e+29,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.699,
+            "bossAtkOverPlayerDef": 0.259,
+            "hpRatioBossOverPlayer": 11.557
+          },
+          {
+            "panelId": "E",
+            "authorityLevel": "P8",
+            "targetEnhance": 14,
+            "playerAtk": 2.914719311534177e+28,
+            "playerDef": 9.873321369644734e+28,
+            "playerMaxHp": 9.969024000071575e+29,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.857,
+            "bossAtkOverPlayerDef": 0.17,
+            "hpRatioBossOverPlayer": 7.624
+          },
+          {
+            "panelId": "F",
+            "authorityLevel": "P8",
+            "targetEnhance": 15,
+            "playerAtk": 3.0407270400718847e+28,
+            "playerDef": 1.03001600000448e+29,
+            "playerMaxHp": 1.0400000000071682e+30,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.894,
+            "bossAtkOverPlayerDef": 0.163,
+            "hpRatioBossOverPlayer": 7.308
+          }
+        ],
+        "runtimeCombatStatus": "NOT_RUN_IN_IMPL_A2（本阶段不实施 12 套机制与战斗；IMPL-B 使用生产 simulatePeriodicEncounter 复核）",
+        "balanceNote": "数值关系仅为攻防比参考（DERIVED_ESTIMATE）；TTK/承伤/恢复/机制触发须在 IMPL-B 由生产战斗引擎实测。"
+      },
+      {
+        "productionId": "v12_boss_ancestor_03_moshu",
+        "name": "诡异始祖·墨殊",
+        "group": "Ancestors",
+        "frozenStatsUnchanged": {
+          "hp": 8.2e+30,
+          "atk": 1.82e+28,
+          "def": 3.7e+28,
+          "attackSpeed": 1.58
+        },
+        "referencePanels": [
+          {
+            "panelId": "D",
+            "authorityLevel": "P8",
+            "targetEnhance": 12,
+            "playerAtk": 2.3773104876237057e+28,
+            "playerDef": 6.488248166444689e+28,
+            "playerMaxHp": 6.575887718471503e+29,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.643,
+            "bossAtkOverPlayerDef": 0.281,
+            "hpRatioBossOverPlayer": 12.47
+          },
+          {
+            "panelId": "E",
+            "authorityLevel": "P8",
+            "targetEnhance": 14,
+            "playerAtk": 2.914719311534177e+28,
+            "playerDef": 9.873321369644734e+28,
+            "playerMaxHp": 9.969024000071575e+29,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.788,
+            "bossAtkOverPlayerDef": 0.184,
+            "hpRatioBossOverPlayer": 8.225
+          },
+          {
+            "panelId": "F",
+            "authorityLevel": "P8",
+            "targetEnhance": 15,
+            "playerAtk": 3.0407270400718847e+28,
+            "playerDef": 1.03001600000448e+29,
+            "playerMaxHp": 1.0400000000071682e+30,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.822,
+            "bossAtkOverPlayerDef": 0.177,
+            "hpRatioBossOverPlayer": 7.885
+          }
+        ],
+        "runtimeCombatStatus": "NOT_RUN_IN_IMPL_A2（本阶段不实施 12 套机制与战斗；IMPL-B 使用生产 simulatePeriodicEncounter 复核）",
+        "balanceNote": "数值关系仅为攻防比参考（DERIVED_ESTIMATE）；TTK/承伤/恢复/机制触发须在 IMPL-B 由生产战斗引擎实测。"
+      },
+      {
+        "productionId": "v12_boss_ancestor_04_qijin",
+        "name": "诡异始祖·祁烬",
+        "group": "Ancestors",
+        "frozenStatsUnchanged": {
+          "hp": 9.8e+30,
+          "atk": 2.15e+28,
+          "def": 4.4e+28,
+          "attackSpeed": 1.6
+        },
+        "referencePanels": [
+          {
+            "panelId": "D",
+            "authorityLevel": "P8",
+            "targetEnhance": 12,
+            "playerAtk": 2.3773104876237057e+28,
+            "playerDef": 6.488248166444689e+28,
+            "playerMaxHp": 6.575887718471503e+29,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.54,
+            "bossAtkOverPlayerDef": 0.331,
+            "hpRatioBossOverPlayer": 14.903
+          },
+          {
+            "panelId": "E",
+            "authorityLevel": "P8",
+            "targetEnhance": 14,
+            "playerAtk": 2.914719311534177e+28,
+            "playerDef": 9.873321369644734e+28,
+            "playerMaxHp": 9.969024000071575e+29,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.662,
+            "bossAtkOverPlayerDef": 0.218,
+            "hpRatioBossOverPlayer": 9.83
+          },
+          {
+            "panelId": "F",
+            "authorityLevel": "P8",
+            "targetEnhance": 15,
+            "playerAtk": 3.0407270400718847e+28,
+            "playerDef": 1.03001600000448e+29,
+            "playerMaxHp": 1.0400000000071682e+30,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.691,
+            "bossAtkOverPlayerDef": 0.209,
+            "hpRatioBossOverPlayer": 9.423
+          }
+        ],
+        "runtimeCombatStatus": "NOT_RUN_IN_IMPL_A2（本阶段不实施 12 套机制与战斗；IMPL-B 使用生产 simulatePeriodicEncounter 复核）",
+        "balanceNote": "数值关系仅为攻防比参考（DERIVED_ESTIMATE）；TTK/承伤/恢复/机制触发须在 IMPL-B 由生产战斗引擎实测。"
+      },
+      {
+        "productionId": "v12_boss_ancestor_05_huanyou",
+        "name": "诡异始祖·桓幽",
+        "group": "Ancestors",
+        "frozenStatsUnchanged": {
+          "hp": 1.05e+31,
+          "atk": 1.95e+28,
+          "def": 4.7e+28,
+          "attackSpeed": 1.6
+        },
+        "referencePanels": [
+          {
+            "panelId": "D",
+            "authorityLevel": "P8",
+            "targetEnhance": 12,
+            "playerAtk": 2.3773104876237057e+28,
+            "playerDef": 6.488248166444689e+28,
+            "playerMaxHp": 6.575887718471503e+29,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.506,
+            "bossAtkOverPlayerDef": 0.301,
+            "hpRatioBossOverPlayer": 15.967
+          },
+          {
+            "panelId": "E",
+            "authorityLevel": "P8",
+            "targetEnhance": 14,
+            "playerAtk": 2.914719311534177e+28,
+            "playerDef": 9.873321369644734e+28,
+            "playerMaxHp": 9.969024000071575e+29,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.62,
+            "bossAtkOverPlayerDef": 0.198,
+            "hpRatioBossOverPlayer": 10.533
+          },
+          {
+            "panelId": "F",
+            "authorityLevel": "P8",
+            "targetEnhance": 15,
+            "playerAtk": 3.0407270400718847e+28,
+            "playerDef": 1.03001600000448e+29,
+            "playerMaxHp": 1.0400000000071682e+30,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.647,
+            "bossAtkOverPlayerDef": 0.189,
+            "hpRatioBossOverPlayer": 10.096
+          }
+        ],
+        "runtimeCombatStatus": "NOT_RUN_IN_IMPL_A2（本阶段不实施 12 套机制与战斗；IMPL-B 使用生产 simulatePeriodicEncounter 复核）",
+        "balanceNote": "数值关系仅为攻防比参考（DERIVED_ESTIMATE）；TTK/承伤/恢复/机制触发须在 IMPL-B 由生产战斗引擎实测。"
+      },
+      {
+        "productionId": "v12_boss_ancestor_06_loushang",
+        "name": "诡异始祖·娄殇",
+        "group": "Ancestors",
+        "frozenStatsUnchanged": {
+          "hp": 1.12e+31,
+          "atk": 2.45e+28,
+          "def": 5e+28,
+          "attackSpeed": 1.62
+        },
+        "referencePanels": [
+          {
+            "panelId": "D",
+            "authorityLevel": "P8",
+            "targetEnhance": 12,
+            "playerAtk": 2.3773104876237057e+28,
+            "playerDef": 6.488248166444689e+28,
+            "playerMaxHp": 6.575887718471503e+29,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.475,
+            "bossAtkOverPlayerDef": 0.378,
+            "hpRatioBossOverPlayer": 17.032
+          },
+          {
+            "panelId": "E",
+            "authorityLevel": "P8",
+            "targetEnhance": 14,
+            "playerAtk": 2.914719311534177e+28,
+            "playerDef": 9.873321369644734e+28,
+            "playerMaxHp": 9.969024000071575e+29,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.583,
+            "bossAtkOverPlayerDef": 0.248,
+            "hpRatioBossOverPlayer": 11.235
+          },
+          {
+            "panelId": "F",
+            "authorityLevel": "P8",
+            "targetEnhance": 15,
+            "playerAtk": 3.0407270400718847e+28,
+            "playerDef": 1.03001600000448e+29,
+            "playerMaxHp": 1.0400000000071682e+30,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.608,
+            "bossAtkOverPlayerDef": 0.238,
+            "hpRatioBossOverPlayer": 10.769
+          }
+        ],
+        "runtimeCombatStatus": "NOT_RUN_IN_IMPL_A2（本阶段不实施 12 套机制与战斗；IMPL-B 使用生产 simulatePeriodicEncounter 复核）",
+        "balanceNote": "数值关系仅为攻防比参考（DERIVED_ESTIMATE）；TTK/承伤/恢复/机制触发须在 IMPL-B 由生产战斗引擎实测。"
+      },
+      {
+        "productionId": "v12_boss_ancestor_07_mingyan",
+        "name": "诡异始祖·冥衍",
+        "group": "Ancestors",
+        "frozenStatsUnchanged": {
+          "hp": 1.1e+31,
+          "atk": 2.58e+28,
+          "def": 5.2e+28,
+          "attackSpeed": 1.62
+        },
+        "referencePanels": [
+          {
+            "panelId": "D",
+            "authorityLevel": "P8",
+            "targetEnhance": 12,
+            "playerAtk": 2.3773104876237057e+28,
+            "playerDef": 6.488248166444689e+28,
+            "playerMaxHp": 6.575887718471503e+29,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.457,
+            "bossAtkOverPlayerDef": 0.398,
+            "hpRatioBossOverPlayer": 16.728
+          },
+          {
+            "panelId": "E",
+            "authorityLevel": "P8",
+            "targetEnhance": 14,
+            "playerAtk": 2.914719311534177e+28,
+            "playerDef": 9.873321369644734e+28,
+            "playerMaxHp": 9.969024000071575e+29,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.561,
+            "bossAtkOverPlayerDef": 0.261,
+            "hpRatioBossOverPlayer": 11.034
+          },
+          {
+            "panelId": "F",
+            "authorityLevel": "P8",
+            "targetEnhance": 15,
+            "playerAtk": 3.0407270400718847e+28,
+            "playerDef": 1.03001600000448e+29,
+            "playerMaxHp": 1.0400000000071682e+30,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.585,
+            "bossAtkOverPlayerDef": 0.25,
+            "hpRatioBossOverPlayer": 10.577
+          }
+        ],
+        "runtimeCombatStatus": "NOT_RUN_IN_IMPL_A2（本阶段不实施 12 套机制与战斗；IMPL-B 使用生产 simulatePeriodicEncounter 复核）",
+        "balanceNote": "数值关系仅为攻防比参考（DERIVED_ESTIMATE）；TTK/承伤/恢复/机制触发须在 IMPL-B 由生产战斗引擎实测。"
+      },
+      {
+        "productionId": "v12_boss_ancestor_08_xue",
+        "name": "诡异始祖·胥厄",
+        "group": "Ancestors",
+        "frozenStatsUnchanged": {
+          "hp": 1.55e+31,
+          "atk": 2.95e+28,
+          "def": 6e+28,
+          "attackSpeed": 1.64
+        },
+        "referencePanels": [
+          {
+            "panelId": "D",
+            "authorityLevel": "P8",
+            "targetEnhance": 12,
+            "playerAtk": 2.3773104876237057e+28,
+            "playerDef": 6.488248166444689e+28,
+            "playerMaxHp": 6.575887718471503e+29,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.396,
+            "bossAtkOverPlayerDef": 0.455,
+            "hpRatioBossOverPlayer": 23.571
+          },
+          {
+            "panelId": "E",
+            "authorityLevel": "P8",
+            "targetEnhance": 14,
+            "playerAtk": 2.914719311534177e+28,
+            "playerDef": 9.873321369644734e+28,
+            "playerMaxHp": 9.969024000071575e+29,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.486,
+            "bossAtkOverPlayerDef": 0.299,
+            "hpRatioBossOverPlayer": 15.548
+          },
+          {
+            "panelId": "F",
+            "authorityLevel": "P8",
+            "targetEnhance": 15,
+            "playerAtk": 3.0407270400718847e+28,
+            "playerDef": 1.03001600000448e+29,
+            "playerMaxHp": 1.0400000000071682e+30,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.507,
+            "bossAtkOverPlayerDef": 0.286,
+            "hpRatioBossOverPlayer": 14.904
+          }
+        ],
+        "runtimeCombatStatus": "NOT_RUN_IN_IMPL_A2（本阶段不实施 12 套机制与战斗；IMPL-B 使用生产 simulatePeriodicEncounter 复核）",
+        "balanceNote": "数值关系仅为攻防比参考（DERIVED_ESTIMATE）；TTK/承伤/恢复/机制触发须在 IMPL-B 由生产战斗引擎实测。"
+      },
+      {
+        "productionId": "v12_boss_ancestor_09_chaoji",
+        "name": "诡异始祖·晁寂",
+        "group": "Ancestors",
+        "frozenStatsUnchanged": {
+          "hp": 1.68e+31,
+          "atk": 3.15e+28,
+          "def": 6.4e+28,
+          "attackSpeed": 1.66
+        },
+        "referencePanels": [
+          {
+            "panelId": "D",
+            "authorityLevel": "P8",
+            "targetEnhance": 12,
+            "playerAtk": 2.3773104876237057e+28,
+            "playerDef": 6.488248166444689e+28,
+            "playerMaxHp": 6.575887718471503e+29,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.371,
+            "bossAtkOverPlayerDef": 0.485,
+            "hpRatioBossOverPlayer": 25.548
+          },
+          {
+            "panelId": "E",
+            "authorityLevel": "P8",
+            "targetEnhance": 14,
+            "playerAtk": 2.914719311534177e+28,
+            "playerDef": 9.873321369644734e+28,
+            "playerMaxHp": 9.969024000071575e+29,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.455,
+            "bossAtkOverPlayerDef": 0.319,
+            "hpRatioBossOverPlayer": 16.852
+          },
+          {
+            "panelId": "F",
+            "authorityLevel": "P8",
+            "targetEnhance": 15,
+            "playerAtk": 3.0407270400718847e+28,
+            "playerDef": 1.03001600000448e+29,
+            "playerMaxHp": 1.0400000000071682e+30,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.475,
+            "bossAtkOverPlayerDef": 0.306,
+            "hpRatioBossOverPlayer": 16.154
+          }
+        ],
+        "runtimeCombatStatus": "NOT_RUN_IN_IMPL_A2（本阶段不实施 12 套机制与战斗；IMPL-B 使用生产 simulatePeriodicEncounter 复核）",
+        "balanceNote": "数值关系仅为攻防比参考（DERIVED_ESTIMATE）；TTK/承伤/恢复/机制触发须在 IMPL-B 由生产战斗引擎实测。"
+      },
+      {
+        "productionId": "v12_boss_ancestor_10_kuihuang",
+        "name": "诡异始祖·夔荒",
+        "group": "Ancestors",
+        "frozenStatsUnchanged": {
+          "hp": 1.85e+31,
+          "atk": 3.45e+28,
+          "def": 7e+28,
+          "attackSpeed": 1.68
+        },
+        "referencePanels": [
+          {
+            "panelId": "D",
+            "authorityLevel": "P8",
+            "targetEnhance": 12,
+            "playerAtk": 2.3773104876237057e+28,
+            "playerDef": 6.488248166444689e+28,
+            "playerMaxHp": 6.575887718471503e+29,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.34,
+            "bossAtkOverPlayerDef": 0.532,
+            "hpRatioBossOverPlayer": 28.133
+          },
+          {
+            "panelId": "E",
+            "authorityLevel": "P8",
+            "targetEnhance": 14,
+            "playerAtk": 2.914719311534177e+28,
+            "playerDef": 9.873321369644734e+28,
+            "playerMaxHp": 9.969024000071575e+29,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.416,
+            "bossAtkOverPlayerDef": 0.349,
+            "hpRatioBossOverPlayer": 18.557
+          },
+          {
+            "panelId": "F",
+            "authorityLevel": "P8",
+            "targetEnhance": 15,
+            "playerAtk": 3.0407270400718847e+28,
+            "playerDef": 1.03001600000448e+29,
+            "playerMaxHp": 1.0400000000071682e+30,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.434,
+            "bossAtkOverPlayerDef": 0.335,
+            "hpRatioBossOverPlayer": 17.788
+          }
+        ],
+        "runtimeCombatStatus": "NOT_RUN_IN_IMPL_A2（本阶段不实施 12 套机制与战斗；IMPL-B 使用生产 simulatePeriodicEncounter 复核）",
+        "balanceNote": "数值关系仅为攻防比参考（DERIVED_ESTIMATE）；TTK/承伤/恢复/机制触发须在 IMPL-B 由生产战斗引擎实测。"
+      },
+      {
+        "productionId": "v12_boss_plateau_consciousness",
+        "name": "高原意识（原初终极祭坛）",
+        "group": "Plateau",
+        "frozenStatsUnchanged": {
+          "hp": 3.6e+31,
+          "atk": 4.4e+28,
+          "def": 1e+29,
+          "attackSpeed": 1.65
+        },
+        "referencePanels": [
+          {
+            "panelId": "G",
+            "authorityLevel": "P10",
+            "targetEnhance": 18,
+            "playerAtk": 8.081682336170585e+28,
+            "playerDef": 2.7375894000106303e+29,
+            "playerMaxHp": 2.7641250000170094e+30,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.808,
+            "bossAtkOverPlayerDef": 0.161,
+            "hpRatioBossOverPlayer": 13.024
+          },
+          {
+            "panelId": "H",
+            "authorityLevel": "P10",
+            "targetEnhance": 19,
+            "playerAtk": 8.370313848170588e+28,
+            "playerDef": 2.8353604500106317e+29,
+            "playerMaxHp": 2.862843750017011e+30,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.837,
+            "bossAtkOverPlayerDef": 0.155,
+            "hpRatioBossOverPlayer": 12.575
+          },
+          {
+            "panelId": "I",
+            "authorityLevel": "P10",
+            "targetEnhance": 20,
+            "playerAtk": 8.658945360170589e+28,
+            "playerDef": 2.9331315000106316e+29,
+            "playerMaxHp": 2.96156250001701e+30,
+            "playerAttackSpeed": 3.2,
+            "atkOverBossDef": 0.866,
+            "bossAtkOverPlayerDef": 0.15,
+            "hpRatioBossOverPlayer": 12.156
+          }
+        ],
+        "runtimeCombatStatus": "NOT_RUN_IN_IMPL_A2（本阶段不实施 12 套机制与战斗；IMPL-B 使用生产 simulatePeriodicEncounter 复核）",
+        "balanceNote": "数值关系仅为攻防比参考（DERIVED_ESTIMATE）；TTK/承伤/恢复/机制触发须在 IMPL-B 由生产战斗引擎实测。"
+      }
+    ],
+    "implBAcceptanceMatrixHint": [
+      "A~C 面板 × 护法安澜（3 阶段专属机制）生产引擎实测。",
+      "D~F 面板 × 10 位始祖（各自独立机制）生产引擎实测；首次十祖 D 不含始祖冠甲。",
+      "G~I 面板 × 高原意识（4 阶段/online-only）真实终局入口实测。",
+      "若需重校准，仅调整 Boss 数值需另获 GPT 裁决；IMPL-A2 不改。"
+    ]
+  },
+  "limitations": [
+    "未运行生产战斗引擎；未验证真实恢复/丹药链路；攻防比不能代表完整 TTK。"
+  ]
+}

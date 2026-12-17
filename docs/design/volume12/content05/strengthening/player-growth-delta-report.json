@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 1,
+  "stage": "Stage-XII-CONTENT-05-IMPL-A2",
+  "productionCommit": "69d0c03412ad045a8417ab57e72c7238e7447f01",
+  "sources": [
+    "docs/design/volume12/content05/baseline/08-player-growth-panel-baseline.json",
+    "docs/design/volume12/content05/strengthening/legal-player-growth-panels.json",
+    "docs/reports/Stage-XII-CONTENT-05-FROZEN-CONFIG-01.md#十"
+  ],
+  "verificationMethod": "RUNTIME_VERIFIED（A~I 真实引擎）对比 RUNTIME_VERIFIED（G1~G6 审计面板）；百分比为真实数值派生。",
+  "records": {
+    "deltaRows": [
+      {
+        "panelId": "A",
+        "label": "首次护法挑战",
+        "comparedWith": "G1",
+        "comparedLabel": "合法进入XII-22的低成长代表",
+        "whyNotDirectlyComparable": "对比档位为同阶段审计 G 档；G 档使用审计全 T3 夹具与统一强化等级（含始祖冠甲/项链），本面板按首次/推荐/高配合法装备集与逐级强化操作重建。",
+        "enhance": {
+          "implA2": 8,
+          "baselineG": 12
+        },
+        "gearDifference": {
+          "implA2Top": "eq_v12_t1_grey_mist_armor",
+          "baselineTop": "eq_v12_t3_ancestor_crown_armor",
+          "implA2Necklace": "eq_asc_t7_necklace",
+          "baselineNecklace": "eq_v12_t3_celestial_origin_pendant"
+        },
+        "stats": {
+          "atk": {
+            "implA2": 3.6877977717724295e+27,
+            "baseline": 3.53106327983886e+27,
+            "pct": 4.44
+          },
+          "def": {
+            "implA2": 8.98694868249651e+27,
+            "baseline": 1.1961125176059119e+28,
+            "pct": -24.87
+          },
+          "maxHp": {
+            "implA2": 8.41913473091787e+28,
+            "baseline": 1.2077065000094589e+29,
+            "pct": -30.29
+          },
+          "attackSpeed": {
+            "implA2": 3.2,
+            "baseline": 3.04
+          },
+          "mPanel": {
+            "implA2": 551.49,
+            "baseline": 337.82
+          }
+        }
+      },
+      {
+        "panelId": "B",
+        "label": "推荐护法挑战",
+        "comparedWith": "G1",
+        "comparedLabel": "合法进入XII-22的低成长代表",
+        "whyNotDirectlyComparable": "对比档位为同阶段审计 G 档；G 档使用审计全 T3 夹具与统一强化等级（含始祖冠甲/项链），本面板按首次/推荐/高配合法装备集与逐级强化操作重建。",
+        "enhance": {
+          "implA2": 10,
+          "baselineG": 12
+        },
+        "gearDifference": {
+          "implA2Top": "eq_v12_t1_grey_mist_armor",
+          "baselineTop": "eq_v12_t3_ancestor_crown_armor",
+          "implA2Necklace": "eq_asc_t7_necklace",
+          "baselineNecklace": "eq_v12_t3_celestial_origin_pendant"
+        },
+        "stats": {
+          "atk": {
+            "implA2": 6.620101527880734e+27,
+            "baseline": 3.53106327983886e+27,
+            "pct": 87.48
+          },
+          "def": {
+            "implA2": 1.6132802400155923e+28,
+            "baseline": 1.1961125176059119e+28,
+            "pct": 34.88
+          },
+          "maxHp": {
+            "implA2": 1.5113498646411395e+29,
+            "baseline": 1.2077065000094589e+29,
+            "pct": 25.14
+          },
+          "attackSpeed": {
+            "implA2": 3.2,
+            "baseline": 3.04
+          },
+          "mPanel": {
+            "implA2": 891,
+            "baseline": 337.82
+          }
+        }
+      },
+      {
+        "panelId": "C",
+        "label": "高配护法挑战",
+        "comparedWith": "G2",
+        "comparedLabel": "正常完成核心五图",
+        "whyNotDirectlyComparable": "对比档位为同阶段审计 G 档；G 档使用审计全 T3 夹具与统一强化等级（含始祖冠甲/项链），本面板按首次/推荐/高配合法装备集与逐级强化操作重建。",
+        "enhance": {
+          "implA2": 12,
+          "baselineG": 14
+        },
+        "gearDifference": {
+          "implA2Top": "eq_v12_t1_grey_mist_armor",
+          "baselineTop": "eq_v12_t3_ancestor_crown_armor",
+          "implA2Necklace": "eq_asc_t7_necklace",
+          "baselineNecklace": "eq_v12_t3_celestial_origin_pendant"
+        },
+        "stats": {
+          "atk": {
+            "implA2": 1.1670993798316599e+28,
+            "baseline": 1.6283093299600985e+28,
+            "pct": -28.32
+          },
+          "def": {
+            "implA2": 2.8441533120249904e+28,
+            "baseline": 5.515735680024991e+28,
+            "pct": -48.44
+          },
+          "maxHp": {
+            "implA2": 2.664453831492198e+29,
+            "baseline": 5.569200000039986e+29,
+            "pct": -52.16
+          },
+          "attackSpeed": {
+            "implA2": 3.2,
+            "baseline": 3.2
+          },
+          "mPanel": {
+            "implA2": 1428,
+            "baseline": 1428
+          }
+        }
+      },
+      {
+        "panelId": "D",
+        "label": "首次十祖挑战",
+        "comparedWith": "G2",
+        "comparedLabel": "正常完成核心五图",
+        "whyNotDirectlyComparable": "对比档位为同阶段审计 G 档；G 档使用审计全 T3 夹具与统一强化等级（含始祖冠甲/项链），本面板按首次/推荐/高配合法装备集与逐级强化操作重建。",
+        "enhance": {
+          "implA2": 12,
+          "baselineG": 14
+        },
+        "gearDifference": {
+          "implA2Top": "eq_v12_t1_grey_mist_armor",
+          "baselineTop": "eq_v12_t3_ancestor_crown_armor",
+          "implA2Necklace": "eq_v12_t3_celestial_origin_pendant",
+          "baselineNecklace": "eq_v12_t3_celestial_origin_pendant"
+        },
+        "stats": {
+          "atk": {
+            "implA2": 2.3773104876237057e+28,
+            "baseline": 1.6283093299600985e+28,
+            "pct": 46
+          },
+          "def": {
+            "implA2": 6.488248166444689e+28,
+            "baseline": 5.515735680024991e+28,
+            "pct": 17.63
+          },
+          "maxHp": {
+            "implA2": 6.575887718471503e+29,
+            "baseline": 5.569200000039986e+29,
+            "pct": 18.08
+          },
+          "attackSpeed": {
+            "implA2": 3.2,
+            "baseline": 3.2
+          },
+          "mPanel": {
+            "implA2": 2553.6,
+            "baseline": 1428
+          }
+        }
+      },
+      {
+        "panelId": "E",
+        "label": "推荐十祖挑战",
+        "comparedWith": "G3",
+        "comparedLabel": "半步祭道后期",
+        "whyNotDirectlyComparable": "对比档位为同阶段审计 G 档；G 档使用审计全 T3 夹具与统一强化等级（含始祖冠甲/项链），本面板按首次/推荐/高配合法装备集与逐级强化操作重建。",
+        "enhance": {
+          "implA2": 14,
+          "baselineG": 15
+        },
+        "gearDifference": {
+          "implA2Top": "eq_v12_t3_ancestor_crown_armor",
+          "baselineTop": "eq_v12_t3_ancestor_crown_armor",
+          "implA2Necklace": "eq_v12_t3_celestial_origin_pendant",
+          "baselineNecklace": "eq_v12_t3_celestial_origin_pendant"
+        },
+        "stats": {
+          "atk": {
+            "implA2": 2.914719311534177e+28,
+            "baseline": 3.0407270400718847e+28,
+            "pct": -4.14
+          },
+          "def": {
+            "implA2": 9.873321369644734e+28,
+            "baseline": 1.03001600000448e+29,
+            "pct": -4.14
+          },
+          "maxHp": {
+            "implA2": 9.969024000071575e+29,
+            "baseline": 1.0400000000071682e+30,
+            "pct": -4.14
+          },
+          "attackSpeed": {
+            "implA2": 3.2,
+            "baseline": 3.2
+          },
+          "mPanel": {
+            "implA2": 2556.16,
+            "baseline": 2560
+          }
+        }
+      },
+      {
+        "panelId": "F",
+        "label": "高配十祖挑战",
+        "comparedWith": "G3",
+        "comparedLabel": "半步祭道后期",
+        "whyNotDirectlyComparable": "对比档位为同阶段审计 G 档；G 档使用审计全 T3 夹具与统一强化等级（含始祖冠甲/项链），本面板按首次/推荐/高配合法装备集与逐级强化操作重建。",
+        "enhance": {
+          "implA2": 15,
+          "baselineG": 15
+        },
+        "gearDifference": {
+          "implA2Top": "eq_v12_t3_ancestor_crown_armor",
+          "baselineTop": "eq_v12_t3_ancestor_crown_armor",
+          "implA2Necklace": "eq_v12_t3_celestial_origin_pendant",
+          "baselineNecklace": "eq_v12_t3_celestial_origin_pendant"
+        },
+        "stats": {
+          "atk": {
+            "implA2": 3.0407270400718847e+28,
+            "baseline": 3.0407270400718847e+28,
+            "pct": 0
+          },
+          "def": {
+            "implA2": 1.03001600000448e+29,
+            "baseline": 1.03001600000448e+29,
+            "pct": 0
+          },
+          "maxHp": {
+            "implA2": 1.0400000000071682e+30,
+            "baseline": 1.0400000000071682e+30,
+            "pct": 0
+          },
+          "attackSpeed": {
+            "implA2": 3.2,
+            "baseline": 3.2
+          },
+          "mPanel": {
+            "implA2": 2560,
+            "baseline": 2560
+          }
+        }
+      },
+      {
+        "panelId": "G",
+        "label": "首次高原意识挑战",
+        "comparedWith": "G5",
+        "comparedLabel": "祭道稳固",
+        "whyNotDirectlyComparable": "对比档位为同阶段审计 G 档；G 档使用审计全 T3 夹具与统一强化等级（含始祖冠甲/项链），本面板按首次/推荐/高配合法装备集与逐级强化操作重建。",
+        "enhance": {
+          "implA2": 18,
+          "baselineG": 20
+        },
+        "gearDifference": {
+          "implA2Top": "eq_v12_t3_ancestor_crown_armor",
+          "baselineTop": "eq_v12_t3_ancestor_crown_armor",
+          "implA2Necklace": "eq_v12_t3_celestial_origin_pendant",
+          "baselineNecklace": "eq_v12_t3_celestial_origin_pendant"
+        },
+        "stats": {
+          "atk": {
+            "implA2": 8.081682336170585e+28,
+            "baseline": 7.071472044139314e+28,
+            "pct": 14.29
+          },
+          "def": {
+            "implA2": 2.7375894000106303e+29,
+            "baseline": 2.3953907250086824e+29,
+            "pct": 14.29
+          },
+          "maxHp": {
+            "implA2": 2.7641250000170094e+30,
+            "baseline": 2.4186093750138915e+30,
+            "pct": 14.29
+          },
+          "attackSpeed": {
+            "implA2": 3.2,
+            "baseline": 3.2
+          },
+          "mPanel": {
+            "implA2": 6075,
+            "baseline": 4961.25
+          }
+        }
+      },
+      {
+        "panelId": "H",
+        "label": "推荐高原意识挑战",
+        "comparedWith": "G5",
+        "comparedLabel": "祭道稳固",
+        "whyNotDirectlyComparable": "对比档位为同阶段审计 G 档；G 档使用审计全 T3 夹具与统一强化等级（含始祖冠甲/项链），本面板按首次/推荐/高配合法装备集与逐级强化操作重建。",
+        "enhance": {
+          "implA2": 19,
+          "baselineG": 20
+        },
+        "gearDifference": {
+          "implA2Top": "eq_v12_t3_ancestor_crown_armor",
+          "baselineTop": "eq_v12_t3_ancestor_crown_armor",
+          "implA2Necklace": "eq_v12_t3_celestial_origin_pendant",
+          "baselineNecklace": "eq_v12_t3_celestial_origin_pendant"
+        },
+        "stats": {
+          "atk": {
+            "implA2": 8.370313848170588e+28,
+            "baseline": 7.071472044139314e+28,
+            "pct": 18.37
+          },
+          "def": {
+            "implA2": 2.8353604500106317e+29,
+            "baseline": 2.3953907250086824e+29,
+            "pct": 18.37
+          },
+          "maxHp": {
+            "implA2": 2.862843750017011e+30,
+            "baseline": 2.4186093750138915e+30,
+            "pct": 18.37
+          },
+          "attackSpeed": {
+            "implA2": 3.2,
+            "baseline": 3.2
+          },
+          "mPanel": {
+            "implA2": 6075,
+            "baseline": 4961.25
+          }
+        }
+      },
+      {
+        "panelId": "I",
+        "label": "高配高原意识挑战",
+        "comparedWith": "G6",
+        "comparedLabel": "祭道最终高成长",
+        "whyNotDirectlyComparable": "对比档位为同阶段审计 G 档；G 档使用审计全 T3 夹具与统一强化等级（含始祖冠甲/项链），本面板按首次/推荐/高配合法装备集与逐级强化操作重建。",
+        "enhance": {
+          "implA2": 20,
+          "baselineG": 20
+        },
+        "gearDifference": {
+          "implA2Top": "eq_v12_t3_ancestor_crown_armor",
+          "baselineTop": "eq_v12_t3_ancestor_crown_armor",
+          "implA2Necklace": "eq_v12_t3_celestial_origin_pendant",
+          "baselineNecklace": "eq_v12_t3_celestial_origin_pendant"
+        },
+        "stats": {
+          "atk": {
+            "implA2": 8.658945360170589e+28,
+            "baseline": 8.658945360170589e+28,
+            "pct": 0
+          },
+          "def": {
+            "implA2": 2.9331315000106316e+29,
+            "baseline": 2.9331315000106316e+29,
+            "pct": 0
+          },
+          "maxHp": {
+            "implA2": 2.96156250001701e+30,
+            "baseline": 2.96156250001701e+30,
+            "pct": 0
+          },
+          "attackSpeed": {
+            "implA2": 3.2,
+            "baseline": 3.2
+          },
+          "mPanel": {
+            "implA2": 6075,
+            "baseline": 6075
+          }
+        }
+      }
+    ],
+    "primaryDrivers": [
+      "G1~G6 审计/冻结核准面板为“全 T3 9 槽位夹具 + 统一强化等级”，其中 top 使用 eq_v12_t3_ancestor_crown_armor；按 WP-A2-03/10 规则，首次护法与首次十祖不得使用始祖冠甲，A~D 顶位改用 eq_v12_t1_grey_mist_armor（合法 ch4 主线产出），A~C 项链因 P8 配方权限未达而使用前序卷合法项链（未注册、未强化）。",
+      "A~C 为 P7（上限 +12），目标强化 8/10/12；D~F 为 P8（上限 +15），12/14/15；G~I 为 P10 + 祭道深耕，18/19/20。审计 G1 为 +12、G2 +14、G3~G4 +15/+16、G5~G6 +20。",
+      "本源属性点待领取权益（IMPL-A 1,680 点）尚未进入面板（IMPL-E 才激活分配），因此本阶段面板不含其加成。"
+    ],
+    "recap": {
+      "beforeImplA2EnhanceWasUnreachable": "FROZEN-CONFIG-01 已实测同配置 +20→+0 面板仅保留 26.08%；本阶段补齐合法强化闭环后 A~I 强化等级均可通过真实操作达到。",
+      "panelFormulaVerified": "每级装备基础属性 ×(1+0.1×enhanceLevel)，强化后 computeDerivedStats 真实重算，无重复乘算。"
+    }
+  },
+  "limitations": [
+    "百分比差异包含装备集差异（合法可得性）、强化等级差异与阶段差异，不能单独归因于强化闭环。",
+    "未执行完整玩家历史重放，未计入随机词缀/共鸣切换/丹药。"
+  ]
+}
