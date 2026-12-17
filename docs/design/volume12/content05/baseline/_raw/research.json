@@ -1,0 +1,368 @@
+{
+ "naturalSources": [
+  {
+   "id": "res_con_m10_fog_obs",
+   "track": "consciousness",
+   "pctGain": 10,
+   "triggerType": "node",
+   "triggerTargetId": "node_v12_m10_grey_fog_observation",
+   "oneTime": true,
+   "phase": "early_discovery",
+   "chapterOrStage": "第四篇·灰雾边境",
+   "label": "初测高原意志波动"
+  },
+  {
+   "id": "res_con_m13_huang_proj",
+   "track": "consciousness",
+   "pctGain": 15,
+   "triggerType": "node",
+   "triggerTargetId": "node_v12_m13_huang_solitary_projection",
+   "oneTime": true,
+   "phase": "early_discovery",
+   "chapterOrStage": "第四篇·荒帝独战遗墟",
+   "label": "记录荒帝独战高原意志压迫特征"
+  },
+  {
+   "id": "res_con_m18_legion_audit",
+   "track": "consciousness",
+   "pctGain": 15,
+   "triggerType": "node",
+   "triggerTargetId": "node_v12_m18_legion_orders_audit",
+   "oneTime": true,
+   "phase": "mid_analysis",
+   "chapterOrStage": "第六篇·万帝镇守城",
+   "label": "解析高原意识调兵层级"
+  },
+  {
+   "id": "res_con_m19_palaces_survey",
+   "track": "consciousness",
+   "pctGain": 15,
+   "triggerType": "node",
+   "triggerTargetId": "node_v12_m19_palaces_survey",
+   "oneTime": true,
+   "phase": "mid_analysis",
+   "chapterOrStage": "第六篇·黑暗石殿",
+   "label": "测绘黑暗石殿意志覆盖范围"
+  },
+  {
+   "id": "res_con_m21_spectrum",
+   "track": "consciousness",
+   "pctGain": 15,
+   "triggerType": "node",
+   "triggerTargetId": "node_v12_m21_consciousness_spectrum",
+   "oneTime": true,
+   "phase": "late_research",
+   "chapterOrStage": "第六篇·高原深渊",
+   "label": "测绘聚合意识频谱结构"
+  },
+  {
+   "id": "res_con_q_ch6_04",
+   "track": "consciousness",
+   "pctGain": 15,
+   "triggerType": "quest",
+   "triggerTargetId": "q_v12_ch6_04_consciousness_abyss",
+   "oneTime": true,
+   "phase": "late_research",
+   "chapterOrStage": "第六篇·高原深渊终章",
+   "label": "建立聚合意识控制机制模型"
+  },
+  {
+   "id": "res_con_m24_coffin_probe",
+   "track": "consciousness",
+   "pctGain": 10,
+   "triggerType": "node",
+   "triggerTargetId": "node_v12_m24_coffin_ash_probe",
+   "oneTime": true,
+   "phase": "pre_endgame",
+   "chapterOrStage": "第七篇·原初终极祭坛外围",
+   "label": "探查骨灰盒意识修复干扰节点"
+  },
+  {
+   "id": "res_pri_m05_illusion",
+   "track": "primordial",
+   "pctGain": 5,
+   "triggerType": "node",
+   "triggerTargetId": "node_v12_m05_illusion_guard",
+   "oneTime": true,
+   "phase": "early_discovery",
+   "chapterOrStage": "第二篇·万帝沉眠陵",
+   "label": "识别原初物质侵染尸骸初期规律"
+  },
+  {
+   "id": "res_pri_m14_sampling",
+   "track": "primordial",
+   "pctGain": 10,
+   "triggerType": "node",
+   "triggerTargetId": "node_v12_m14_isolation_sampling",
+   "oneTime": true,
+   "phase": "early_discovery",
+   "chapterOrStage": "第五篇·不祥感染原",
+   "label": "原初物质 L1/L2 隔离采样建档"
+  },
+  {
+   "id": "res_pri_anlan_jidao",
+   "track": "primordial",
+   "pctGain": 5,
+   "triggerType": "boss",
+   "triggerTargetId": "v12_boss_anlan_jidao",
+   "oneTime": true,
+   "phase": "pre_endgame",
+   "chapterOrStage": "第五篇·祭道断界山",
+   "label": "解析祭道安澜高阶原初污染印记"
+  },
+  {
+   "id": "res_rev_m06_duande",
+   "track": "revival",
+   "pctGain": 5,
+   "triggerType": "node",
+   "triggerTargetId": "node_v12_m06_duande_counsel",
+   "oneTime": true,
+   "phase": "early_discovery",
+   "chapterOrStage": "第二篇·黑棺献祭窟",
+   "label": "段德留话：始祖复生初阶线索"
+  },
+  {
+   "id": "res_rev_m11_cycle_audit",
+   "track": "revival",
+   "pctGain": 10,
+   "triggerType": "node",
+   "triggerTargetId": "node_v12_m11_sacrifice_cycle_audit",
+   "oneTime": true,
+   "phase": "early_discovery",
+   "chapterOrStage": "第四篇·万古祭战原",
+   "label": "考证万古祭战诡异周期复生"
+  },
+  {
+   "id": "res_rev_boss_core_palace",
+   "track": "revival",
+   "pctGain": 5,
+   "triggerType": "boss",
+   "triggerTargetId": "v12_boss_core_palace_emperor",
+   "oneTime": true,
+   "phase": "mid_analysis",
+   "chapterOrStage": "第六篇·黑暗石殿",
+   "label": "解析镇殿仙帝残躯回灌古棺供能符纹"
+  },
+  {
+   "id": "res_rev_h01_gate",
+   "track": "revival",
+   "pctGain": 5,
+   "triggerType": "node",
+   "triggerTargetId": "node_v12_h01_gate_survey",
+   "oneTime": true,
+   "phase": "early_discovery",
+   "chapterOrStage": "隐藏篇·古地府幽门",
+   "label": "古地府幽门复生潮痕勘察"
+  },
+  {
+   "id": "res_rev_h03_pipeline",
+   "track": "revival",
+   "pctGain": 5,
+   "triggerType": "node",
+   "triggerTargetId": "node_v12_h03_transport_pipeline",
+   "oneTime": true,
+   "phase": "early_discovery",
+   "chapterOrStage": "隐藏篇·尸骸转运道",
+   "label": "追踪尸骸与原初供能暗渠"
+  },
+  {
+   "id": "res_rev_h04_decode",
+   "track": "revival",
+   "pctGain": 10,
+   "triggerType": "node",
+   "triggerTargetId": "node_v12_h04_decode_revival_proof",
+   "oneTime": true,
+   "phase": "mid_analysis",
+   "chapterOrStage": "隐藏篇·轮回源室",
+   "label": "破译古地府始祖复生铁证"
+  },
+  {
+   "id": "res_rev_puz_netherworld",
+   "track": "revival",
+   "pctGain": 10,
+   "triggerType": "puzzle",
+   "triggerTargetId": "puz_v12_netherworld_archive_decode",
+   "oneTime": true,
+   "phase": "mid_analysis",
+   "chapterOrStage": "隐藏篇·轮回源室解谜",
+   "label": "解开轮回源室始祖复生档案机关"
+  },
+  {
+   "id": "res_rev_m20_circuit",
+   "track": "revival",
+   "pctGain": 15,
+   "triggerType": "node",
+   "triggerTargetId": "node_v12_m20_revival_circuit_study",
+   "oneTime": true,
+   "phase": "late_research",
+   "chapterOrStage": "第六篇·始祖沉眠庭",
+   "label": "测绘始祖沉眠庭复活滋养回路"
+  },
+  {
+   "id": "res_rev_q_ch6_03",
+   "track": "revival",
+   "pctGain": 15,
+   "triggerType": "quest",
+   "triggerTargetId": "q_v12_ch6_03_slumber_court",
+   "oneTime": true,
+   "phase": "late_research",
+   "chapterOrStage": "第六篇·始祖沉眠庭主线",
+   "label": "完成复活滋养回路主线解析"
+  },
+  {
+   "id": "res_rev_m20_coffin_dissect",
+   "track": "revival",
+   "pctGain": 15,
+   "triggerType": "node",
+   "triggerTargetId": "node_v12_m20_coffin_reunion_dissection",
+   "oneTime": true,
+   "phase": "late_research",
+   "chapterOrStage": "第六篇·始祖沉眠庭深剖",
+   "label": "实地剖解十棺原初输液脉管与骨灰重聚"
+  },
+  {
+   "id": "res_rev_m23_trace",
+   "track": "revival",
+   "pctGain": 10,
+   "triggerType": "node",
+   "triggerTargetId": "node_v12_m23_revival_trace_verify",
+   "oneTime": true,
+   "phase": "pre_endgame",
+   "chapterOrStage": "第七篇·十祖寂灭殿",
+   "label": "实测十大始祖复生溯源链路"
+  },
+  {
+   "id": "res_rev_anc_first_revival",
+   "track": "revival",
+   "pctGain": 5,
+   "triggerType": "boss",
+   "triggerTargetId": "v12_boss_ancestor_01_gaoyang",
+   "oneTime": true,
+   "phase": "late_research",
+   "chapterOrStage": "第七篇·十祖寂灭殿",
+   "label": "目击高阳始祖灰雾重聚并取样实证"
+  }
+ ],
+ "materialActions": [
+  {
+   "id": "act_res_pri_l1_analysis",
+   "track": "primordial",
+   "label": "解析 L1 污染碎片",
+   "description": "消耗 3 枚【普通污染碎片（L1）】提纯原初表层结构，推进原初本质研究 +5%（上限 6 次）。",
+   "phase": "mid_analysis",
+   "costItems": [
+    {
+     "itemId": "mat_v12_primordial_l1_fragment",
+     "count": 3
+    }
+   ],
+   "pctGainPerRun": 5,
+   "maxRuns": 6
+  },
+  {
+   "id": "act_res_pri_l2_analysis",
+   "track": "primordial",
+   "label": "析解 L2 原初样本",
+   "description": "消耗 2 份【高浓度原初物质样本（L2）】剖析核心污染机理，推进原初本质研究 +8%（上限 5 次，需先完成 XII-14 隔离采样或原初研究 ≥30%）。",
+   "phase": "late_research",
+   "costItems": [
+    {
+     "itemId": "mat_v12_primordial_l2_sample",
+     "count": 2
+    }
+   ],
+   "pctGainPerRun": 8,
+   "maxRuns": 5,
+   "minTrackPct": 30
+  },
+  {
+   "id": "act_res_pri_l2_deep_synthesis",
+   "track": "primordial",
+   "label": "终局前原初本质总成",
+   "description": "消耗 4 份【高浓度原初物质样本（L2）】完成原初物质彻底解构，推进原初本质研究 +5%（上限 2 次，需原初研究 ≥85%）。",
+   "phase": "pre_endgame",
+   "costItems": [
+    {
+     "itemId": "mat_v12_primordial_l2_sample",
+     "count": 4
+    }
+   ],
+   "pctGainPerRun": 5,
+   "maxRuns": 2,
+   "minTrackPct": 85
+  },
+  {
+   "id": "act_res_rev_seal_analysis",
+   "track": "revival",
+   "label": "剖析轮回破妄印",
+   "description": "消耗 1 枚【轮回破妄印】逆向解析古地府复生纹路，推进复活机制研究 +10%（限 1 次，古地府可选加速）。",
+   "phase": "mid_analysis",
+   "costItems": [
+    {
+     "itemId": "item_v12_netherworld_broken_seal",
+     "count": 1
+    }
+   ],
+   "pctGainPerRun": 10,
+   "maxRuns": 1,
+   "requiredAuthority": "P5"
+  },
+  {
+   "id": "act_res_rev_ancestor_ash_decode",
+   "track": "revival",
+   "label": "逆推十祖源灰重聚纹路",
+   "description": "消耗 4 枚【万帝黑金】与 5 枚【普通污染碎片（L1）】逆向解析十祖骨灰重聚纹路，推进复活机制研究 +5%（上限 3 次，需 P8、复活研究 ≥60% 且完成始祖沉眠庭回路测绘）。",
+   "phase": "late_research",
+   "costItems": [
+    {
+     "itemId": "mat_v12_core_black_gold",
+     "count": 4
+    },
+    {
+     "itemId": "mat_v12_primordial_l1_fragment",
+     "count": 5
+    }
+   ],
+   "pctGainPerRun": 5,
+   "maxRuns": 3,
+   "minTrackPct": 60,
+   "requiredCompletedNodeId": "node_v12_m20_revival_circuit_study",
+   "requiredAuthority": "P8"
+  },
+  {
+   "id": "act_res_rev_final_cut",
+   "track": "revival",
+   "label": "推演终局断供斩链",
+   "description": "消耗 2 份【高浓度原初物质样本（L2）】完成始祖复活断供方案，推进复活机制研究 +5%（限 1 次，需复活研究 ≥85% 且完成始祖沉眠庭回路测绘）。",
+   "phase": "pre_endgame",
+   "costItems": [
+    {
+     "itemId": "mat_v12_primordial_l2_sample",
+     "count": 2
+    }
+   ],
+   "pctGainPerRun": 5,
+   "maxRuns": 1,
+   "minTrackPct": 85,
+   "requiredCompletedNodeId": "node_v12_m20_revival_circuit_study"
+  },
+  {
+   "id": "act_res_con_final_synthesis",
+   "track": "consciousness",
+   "label": "推演意识阻断协议",
+   "description": "消耗 2 份【高浓度原初物质样本（L2）】演算聚合意识阻断方案，推进高原意识研究 +5%（限 1 次，需意识研究 ≥85% 且完成高原深渊频谱测绘）。",
+   "phase": "pre_endgame",
+   "costItems": [
+    {
+     "itemId": "mat_v12_primordial_l2_sample",
+     "count": 2
+    }
+   ],
+   "pctGainPerRun": 5,
+   "maxRuns": 1,
+   "minTrackPct": 85,
+   "requiredCompletedNodeId": "node_v12_m21_consciousness_spectrum"
+  }
+ ],
+ "max": 100
+}

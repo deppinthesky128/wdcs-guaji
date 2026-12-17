@@ -1,0 +1,162 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-AUDIT-01",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "productionTree": "51745dab7679e53eb378de5859c368b8aab82d5d",
+ "generatedAt": "2026-12-17T19:40:00+08:00",
+ "sources": [
+  {
+   "file": "src/game/components/Volume12View.tsx",
+   "symbols": [
+    "十祖状态格",
+    "终局触发资格",
+    "破源窗口 HUD",
+    "节点卡",
+    "双结局按钮",
+    "11 项条件列表"
+   ],
+   "lines": "2694-2760; 2761-2860; 2795-2830; 2870-2975; 2977-3020",
+   "note": null
+  },
+  {
+   "file": "src/game/App.tsx",
+   "symbols": [
+    "onTriggerAltarBattle",
+    "onAttackAltarNode",
+    "onReopenAltarWindow",
+    "onRetreatAltarBattle",
+    "onResolveEnding",
+    "shatter confirm modal"
+   ],
+   "lines": "4534-4567; 4627-4650; 5070-5095",
+   "note": null
+  }
+ ],
+ "verificationMethod": "SOURCE_VERIFIED（组件源码直读）；未执行浏览器渲染（本轮未启动浏览器环境）",
+ "records": {
+  "components": [
+   "Volume12View.tsx",
+   "App.tsx（接线）",
+   "CombatView.tsx（无终局专属 HUD，见 GAP）",
+   "ExplorationView.tsx"
+  ],
+  "panels": [
+   {
+    "name": "终局状态面板",
+    "present": true,
+    "where": "Volume12View 2660-2760（总览卡）",
+    "fields": [
+     "最终战触发资格",
+     "当前结局",
+     "终局只读",
+     "缺失项",
+     "11 项条件计数"
+    ]
+   },
+   {
+    "name": "十祖状态展示",
+    "present": true,
+    "where": "Volume12View 2694-2724",
+    "content": "每祖名称 + 待迎战/已压制 N 次/已压制 N 次·复生 M 次/已彻底寂灭"
+   },
+   {
+    "name": "本源节点展示",
+    "present": true,
+    "where": "Volume12View 2804-2830",
+    "content": "4 个节点卡：剩余/已摧毁 + nodeHp[i]/9e28 血条 + 攻击按钮"
+   },
+   {
+    "name": "破源窗口 HUD",
+    "present": true,
+    "where": "Volume12View 2775-2800",
+    "content": "sourceBreakWindowSec.toFixed(1) + 真实伤害/99.9%减伤状态",
+    "historicalGapStatus": "RESOLVED（已存在窗口秒数与状态显示；缺独立「窗口闭合次数/高原修复中」指示 → 见 GAP-UI-02）"
+   },
+   {
+    "name": "高原意识修复状态",
+    "present": "partial",
+    "where": "仅在窗口闭合时通过 lastPhaseBanner 日志提示；UI 无独立修复/窗口关闭计数展示（windowCloseCounterCount 未被 UI 读取）",
+    "gap": "GAP-UI-02"
+   },
+   {
+    "name": "研究进度",
+    "present": true,
+    "where": "Volume12View 研究轨道区块（既有）"
+   },
+   {
+    "name": "P8/P9/P10",
+    "present": true,
+    "where": "Volume12View 权限总览（既有）+ 终局触发资格"
+   },
+   {
+    "name": "永久击杀状态",
+    "present": true,
+    "where": "十祖状态格「已彻底寂灭」"
+   },
+   {
+    "name": "终局战斗重开",
+    "present": true,
+    "where": "retreat+tigger 按钮；已撤回后可再次触发"
+   },
+   {
+    "name": "暂封黑暗 / 重创本源 / 坏结局只读",
+    "present": true,
+    "where": "2876-2905 / 2940-2970；只读禁用 isTerminalReadOnly"
+   }
+  ],
+  "buttons": [
+   {
+    "label": "XII-24 主动触发最终战（路线A·强攻破源）",
+    "callback": "onTriggerAltarBattle(\"force\") → triggerAltarFinalBattle",
+    "disabledRule": "isTerminalReadOnly",
+    "requiresFrontendGate": false,
+    "backendGate": "P10 + readyForAltarTrigger + M24 + unlocked"
+   },
+   {
+    "label": "XII-24 主动触发最终战（路线B·借先贤之力）",
+    "callback": "onTriggerAltarBattle(\"sages\")",
+    "backendGate": "同上 + 6 先贤印记"
+   },
+   {
+    "label": "攻击本源节点（×4）",
+    "callback": "onAttackAltarNode(i) → attackAltarSourceNode(d, i, derived.atk)",
+    "disabledRule": "节点已毁/只读（源码 2804-2830）"
+   },
+   {
+    "label": "先贤共鸣重开破源窗口",
+    "callback": "onReopenAltarWindow → reopenAltarBreakWindowWithSageResonance",
+    "disabledRule": "仅 isTerminalReadOnly；后端校验窗口/冷却/次数"
+   },
+   {
+    "label": "安全撤回祭坛外围",
+    "callback": "onRetreatAltarBattle → retreatAltarFinalBattle"
+   },
+   {
+    "label": "结算结局①·暂封黑暗",
+    "callback": "onResolveEnding(\"seal_darkness\") → resolveVolume12Ending（无确认弹窗、无前置禁用）",
+    "status": "P0 直接触发路径（OPEN）"
+   },
+   {
+    "label": "结算真结局②·永久破源",
+    "callback": "onResolveEnding(\"shatter_origin\") → 若 ready 则弹确认框（v12-ending-confirm-submit）再 resolve",
+    "status": "有确认弹窗 + 后端 Fail-Closed"
+   }
+  ],
+  "missingFeedback": [
+   "高原意识 4 阶段机制徽标 / 十祖机制文本在战斗 HUD 中无专属展示（CombatView 无 v12-c05 HUD；v12MechanismTag 未在 CombatView 渲染）",
+   "节点攻击无冷却/窗口剩余时间的即时提示（需手动刷新）",
+   "无窗口闭合次数与修复累计展示"
+  ],
+  "misleadingCopy": [
+   "map.specialResources 中「十大始祖独立机制战」为文案承诺，但当前 10 祖无独立机制（SOURCE_VERIFIED）。",
+   "XII-23 description「普通击杀会触发始祖重聚复活」——实际仅为 5400s 通用 Boss 刷新（无独立复生过程）。"
+  ],
+  "browserSmoke": {
+   "executed": false,
+   "reason": "本轮以源码核验 + 既有组件 SSR 测试为基础，未启动浏览器（未执行 Chromium 实机冒烟）"
+  }
+ },
+ "limitations": [
+  "UI 文本是否被真实渲染由源码与既有 SSR 测试推知，未在本轮额外渲染截图验证。"
+ ]
+}

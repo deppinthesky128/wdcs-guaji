@@ -1,0 +1,4549 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-AUDIT-01",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "productionTree": "51745dab7679e53eb378de5859c368b8aab82d5d",
+ "generatedAt": "2026-12-17T19:40:00+08:00",
+ "sources": [
+  {
+   "file": "src/game/systems/statsSystem.ts",
+   "symbols": [
+    "computeDerivedStats"
+   ],
+   "lines": null,
+   "note": null
+  },
+  {
+   "file": "src/game/systems/v12ScalingMath.ts",
+   "symbols": [
+    "evaluateV12PanelMultipliers"
+   ],
+   "lines": "338",
+   "note": null
+  },
+  {
+   "file": "src/game/systems/volume12System.ts",
+   "symbols": [
+    "evaluateV12CombatMechFactor",
+    "evaluateV12AncestorCounterAttenuation"
+   ],
+   "lines": "10445-10601; 10419-10439",
+   "note": null
+  },
+  {
+   "file": "src/game/data/volume12WorldData.ts",
+   "symbols": [
+    "VOLUME12_R29_CANONICAL_STAGES",
+    "ITEMS(equipment)"
+   ],
+   "lines": "303-320",
+   "note": null
+  },
+  {
+   "file": "src/game/testHelpers/v12TestHelpers.ts",
+   "symbols": [
+    "testPrepareV12AuthorityEvidenceUpTo"
+   ],
+   "lines": "125+",
+   "note": null
+  }
+ ],
+ "verificationMethod": "RUNTIME_VERIFIED（node --import tsx tools/audit-xii-content05/runtime.mjs，使用真实 computeDerivedStats + evaluateV12PanelMultipliers + evaluateV12CombatMechFactor）",
+ "records": {
+  "methodNote": "六档均为「生产函数计算面板」：真实 computeDerivedStats(state)，输入为合法配置构造的 state（R29 阶段通过 r29StageId/r29InternalTier 设定，装备为 production 装备 ID + 4 词缀 + 强化等级，权限证据由 testPrepareV12AuthorityEvidenceUpTo 注入）。非真实玩家完整重放路线，不宣称其为「真实成长路线获得面板」。",
+  "panelRows": [
+   {
+    "tierId": "G1",
+    "label": "合法进入XII-22的低成长代表",
+    "stageId": "r29_half_jidao_5",
+    "stageLabel": "半步祭道五重",
+    "stageOrder": 5,
+    "realmMultiplier": 19,
+    "passiveCorruptionResist": 0.35,
+    "authorityLevel": "P7",
+    "daoTracedInsight": 103,
+    "research": {
+     "consciousnessPct": 85,
+     "primordialPct": 20,
+     "revivalPct": 60
+    },
+    "enhanceLevel": 12,
+    "gear": [
+     {
+      "slot": "weapon",
+      "itemId": "eq_v12_t3_jidao_origin_sword",
+      "name": "V12-T3·断源祭道剑",
+      "rarity": "primordial",
+      "enhanceLevel": 12,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶终局神兵（半步祭道 7~9 重 → 祭道境），留足功法、道树与强化成长余量。",
+      "itemSource": null
+     },
+     {
+      "slot": "top",
+      "itemId": "eq_v12_t3_ancestor_crown_armor",
+      "name": "V12-T3·万帝寂灭道铠",
+      "rarity": "primordial",
+      "enhanceLevel": 12,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶祭道重铠，副攻占同阶武器约 22.6%，承担十大始祖终局承伤重任。",
+      "itemSource": null
+     },
+     {
+      "slot": "cloak",
+      "itemId": "eq_v12_t2_fiends_guard_cloak",
+      "name": "V12-T2·十凶道韵战氅",
+      "rarity": "primordial",
+      "enhanceLevel": 12,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷二阶披风防具，副攻击严格 <= 22% 同阶武器，杜绝属性倒挂。",
+      "itemSource": null
+     },
+     {
+      "slot": "helmet",
+      "itemId": "eq_v12_t2_abyss_gaze_crown",
+      "name": "V12-T2·深渊洞微冠",
+      "rarity": "primordial",
+      "enhanceLevel": 12,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷二阶探索道冠（副攻 ≤20% 同阶武器）。【D-D 联动预留】穿戴且探索共鸣槽激活时，V12 探索计时加速 +8%（与影步溯源印共享 +25% 封顶）。",
+      "itemSource": null
+     },
+     {
+      "slot": "shoes",
+      "itemId": "eq_v12_t3_void_step_greaves",
+      "name": "V12-T3·踏雾断界靴",
+      "rarity": "primordial",
+      "enhanceLevel": 12,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶战靴，采用平坦身法点数 moveSpeed = 112，无误乘百分比问题。",
+      "itemSource": null
+     },
+     {
+      "slot": "belt",
+      "itemId": "eq_v12_t2_samsara_purify_belt",
+      "name": "V12-T2·净世束心带",
+      "rarity": "primordial",
+      "enhanceLevel": 12,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷二阶净蚀束心腰带（副攻 ≤17% 同阶武器）。【D-D 联动预留】危险 V12 地图统一环境乘区 0.90（先乘后封底 >=0.55）及在线净蚀丹额外稳固气血。",
+      "itemSource": null
+     },
+     {
+      "slot": "gloves",
+      "itemId": "eq_v12_t3_primal_shatter_gauntlets",
+      "name": "V12-T3·震源裂岳腕",
+      "rarity": "primordial",
+      "enhanceLevel": 12,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶裂岳重腕（副攻 9.8e22 严格 ≤ 同阶武器 25%）。【D-D 联动预留】穿戴且战斗槽激活时，对多阶段首领护盾态提供 offenseMult +0.06。",
+      "itemSource": null
+     },
+     {
+      "slot": "necklace",
+      "itemId": "eq_v12_t3_celestial_origin_pendant",
+      "name": "V12-T3·源初共鸣珏",
+      "rarity": "primordial",
+      "enhanceLevel": 12,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶源初共鸣圣珏（副攻 ≤22% 同阶武器）。【D-D 联动预留】三槽全解锁且已装配至少两枚合法印刻时，η_mech.defenseTakenMult -0.04（不改 M_sys 与祭坛窗口）。",
+      "itemSource": null
+     },
+     {
+      "slot": "ring2",
+      "itemId": "eq_v12_t2_nether_account_ring",
+      "name": "V12-T2·幽冥归流戒",
+      "rarity": "primordial",
+      "enhanceLevel": 12,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷二阶古地府秘戒（自动优先入 ring2/ring5/ring6，严禁覆盖历史关键戒）。【D-D 联动预留】古地府与核心深层环境乘区 0.92 与机制减伤 -0.05。",
+      "itemSource": null
+     }
+    ],
+    "statsSummary": {
+     "maxHp": 1.2077065000094589e+29,
+     "maxQi": 6.1776000001200004e+25,
+     "atk": 3.53106327983886e+27,
+     "def": 1.1961125176059119e+28,
+     "attackSpeed": 3.04,
+     "hitRate": 0.9075,
+     "dodgeRate": 0.72,
+     "critRate": 0.85,
+     "critDmg": 3.48,
+     "counterDmg": 0
+    },
+    "panelMultipliers": {
+     "active": true,
+     "mRealm": 19,
+     "mGear": 12.5,
+     "mSys": 1.4224,
+     "mPanel": 337.82,
+     "stageDef": {
+      "id": "r29_half_jidao_5",
+      "order": 5,
+      "baseRealmIndex": 29,
+      "phaseCategory": "half_step_jidao",
+      "tier": 5,
+      "halfJidaoLayer": 5,
+      "jidaoSubStage": "none",
+      "label": "半步祭道五重",
+      "nextStageId": "r29_half_jidao_6",
+      "realmMultiplier": 19,
+      "passiveCorruptionResist": 0.35
+     },
+     "xiandiSubStage": "peak",
+     "jidaoSubStage": "none"
+    },
+    "mechFactorAncestor": {
+     "active": true,
+     "offenseMult": 0.675,
+     "defenseTakenMult": 1.125,
+     "reasonTag": "高原机制压制"
+    },
+    "mechFactorPlateau": {
+     "active": true,
+     "offenseMult": 0.61,
+     "defenseTakenMult": 1.15,
+     "reasonTag": "高原机制压制"
+    },
+    "ancestorCounterAttenuation": {
+     "shieldMult": 1,
+     "dmgReductionMult": 1,
+     "healMult": 1
+    },
+    "authorityOverview": {
+     "currentLevel": "P7",
+     "effectiveVerifiedLevel": "P7",
+     "currentSpec": {
+      "level": "P7",
+      "order": 7,
+      "code": "P7",
+      "title": "核心断脉认知与祭坛外围权能",
+      "summary": "完成核心外围 L1 与核心深层 L2 双极互证后授予，开放核心第三层断脉区域与祭坛外围通行（古地府为独立可选支线，不阻塞 P7）。",
+      "grantedCapabilities": [
+       "深入高原核心第三层【核心断脉区域】完成断脉坐标与封锁枢纽测绘",
+       "执行三路线高阶研究合成动作（原初深阶/复活终裁/高原意识终阶合成）",
+       "通行与探索黑暗祭坛外围（XII-22）并迎战祭坛护法安澜；执行【半步祭道八重】突破"
+      ],
+      "prerequisiteLevel": "P6",
+      "evidenceSummary": "完成 XII-18/19 核心外围 L1、XII-20/21 核心深层及双极互证、第六篇主线通关、意识 ≥ 75%、原初 ≥ 20%、复活 ≥ 60% 且道痕 ≥ 103（古地府支线可选）。",
+      "denialReason": "权限不足（需 P7 核心断脉与祭坛外围权能）：须完成核心外围 L1 与核心深层 L2 双极互证、第六篇主线、研究门槛且道痕 ≥ 103。"
+     },
+     "nextCheck": {
+      "currentLevel": "P7",
+      "nextLevel": "P8",
+      "nextSpec": {
+       "level": "P8",
+       "order": 8,
+       "code": "P8",
+       "title": "六印会盟与十祖殿堂权能",
+       "summary": "集齐六大圣贤真印并清扫祭坛护法后授予，开放十祖遗忘殿堂与半步祭道九重极境。",
+       "grantedCapabilities": [
+        "通行与探索十祖遗忘殿堂（XII-23）并直面十大始祖",
+        "执行 R29 内部突破：【半步祭道九重】"
+       ],
+       "prerequisiteLevel": "P7",
+       "evidenceSummary": "完成 XII-22 圣贤会盟节点、击败护法安澜、集齐 6 枚圣贤印记，且道痕感悟 ≥ 120。",
+       "denialReason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。"
+      },
+      "canAdvance": false,
+      "isMaxLevel": false,
+      "checklist": [
+       {
+        "label": "XII-22 圣贤会盟节点",
+        "met": false,
+        "currentText": "未完成",
+        "requiredText": "已完成"
+       },
+       {
+        "label": "扫清护法安澜投影",
+        "met": false,
+        "currentText": "未扫清",
+        "requiredText": "已扫清"
+       },
+       {
+        "label": "六大先贤实证印记",
+        "met": false,
+        "currentText": "0 / 6",
+        "requiredText": "6 / 6"
+       },
+       {
+        "label": "实证道痕感悟积累",
+        "met": false,
+        "currentText": "103",
+        "requiredText": "120"
+       }
+      ],
+      "unmetReasons": [
+       "需先完成 XII-22 祭坛外围圣贤会盟节点。",
+       "需先击败【原初护道 · 安澜祭坛化身】。",
+       "须集齐 6 枚实证先贤印记（当前 0）。",
+       "可验证道痕感悟不足（103 / 120）。"
+      ]
+     },
+     "tiers": [
+      {
+       "level": "P0",
+       "order": 0,
+       "code": "P0",
+       "title": "基础观测权能",
+       "summary": "初抵诡异高原外缘，开放三条并行主通道基础进入、探索与首领讨伐资格。",
+       "grantedCapabilities": [
+        "开启第十二卷《诡异高原》",
+        "通行与探索三条并行主通道（XII-01~09）及通道谜题/主线任务",
+        "保持 R29.0 仙帝初踏高原观测态"
+       ],
+       "prerequisiteLevel": null,
+       "evidenceSummary": "启用《完美遮天》Mod 且达到 R29 仙帝境并正式踏入第十二卷。",
+       "denialReason": "需先启用《完美遮天》Mod、登临 R29 仙帝境并正式开启第十二卷。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P1",
+       "order": 1,
+       "code": "P1",
+       "title": "通道破封权能",
+       "summary": "至少彻底贯通一条黑暗通道后授予，解锁仙帝内部沉淀、L1 原初碎片研究与古地府外段通行。",
+       "grantedCapabilities": [
+        "执行 R29 内部蜕变：【仙帝三道沉淀】与【仙帝极巅·半步临界】",
+        "执行原初研究主动动作：【原初碎片 L1 析出推演】",
+        "通行与探索古地府浅中层（XII-H01~H03）"
+       ],
+       "prerequisiteLevel": "P0",
+       "evidenceSummary": "至少完成 1 条主通道主线并击败对应通道镇守首领，且道痕感悟 ≥ 5。",
+       "denialReason": "权限不足（需 P1 通道破封权能）：请先在三条主通道中任一贯通并击败镇守首领、道痕 ≥ 5。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P2",
+       "order": 2,
+       "code": "P2",
+       "title": "外围越界权能",
+       "summary": "三条主通道全数合流后授予，准许越过灰雾边界进入高原外围并冲击半步祭道一重。",
+       "grantedCapabilities": [
+        "通行与探索高原外围区域（XII-10~13）及对应主线任务与节点",
+        "执行 R29 内部突破：【半步祭道一重】"
+       ],
+       "prerequisiteLevel": "P1",
+       "evidenceSummary": "三条主通道全数贯通且三名镇守首领全部击败，道痕感悟 ≥ 15。",
+       "denialReason": "权限不足（需 P2 外围越界权能）：须先贯通魂河/天帝葬坑/四极浮土全部三条通道，道痕 ≥ 15。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P3",
+       "order": 3,
+       "code": "P3",
+       "title": "古史印证权能",
+       "summary": "清查高原外围并见证荒之投影后授予，开放缓冲地带深探、L2 样本分析与半步二/三重突破。",
+       "grantedCapabilities": [
+        "通行与探索缓冲地带前段（XII-14~16）及前六名十凶与仙帝态安澜交锋",
+        "执行 R29 内部突破：【半步祭道二重】【半步祭道三重】",
+        "执行原初研究主动动作：【高密度原初样本 L2 解析】"
+       ],
+       "prerequisiteLevel": "P2",
+       "evidenceSummary": "完成 XII-13 荒影节点、击败外围战帝首领、完成第四篇外围主线，且道痕感悟 ≥ 40。",
+       "denialReason": "权限不足（需 P3 古史印证权能）：须完成高原外围（XII-10~13）全部主线、击败战帝且道痕 ≥ 40。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P4",
+       "order": 4,
+       "code": "P4",
+       "title": "十凶试锋权能",
+       "summary": "连破六凶并击退安澜仙帝态后授予，授权迎战祭道态安澜、启封祖庭门户并冲刺半步四/五重。",
+       "grantedCapabilities": [
+        "迎战【暗雾祭道 · 安澜】与剩余十凶，通行 XII-17 祖庭沉眠门户",
+        "执行 R29 内部突破：【半步祭道四重】【半步祭道五重】"
+       ],
+       "prerequisiteLevel": "P3",
+       "evidenceSummary": "击败至少 6 位十凶、击退安澜仙帝态、完成 XII-14/15 采样解析节点，且道痕感悟 ≥ 55。",
+       "denialReason": "权限不足（需 P4 十凶试锋权能）：须先击败 ≥6 位十凶、击退仙帝态安澜、完成采样分析且道痕 ≥ 55。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P5",
+       "order": 5,
+       "code": "P5",
+       "title": "轮回调查与核心准入权能",
+       "summary": "肃清十凶与祭道安澜后授予，准入高原核心外殿、古地府轮回源室谜题及半步祭道六重。",
+       "grantedCapabilities": [
+        "通行与探索古地府轮回源室（XII-H04）、破解古地府档案谜题并讨伐轮回伪主",
+        "执行复活研究主动动作：【古地府残印破译】",
+        "通行与探索高原核心前段（XII-18~19）并执行【半步祭道六重】突破"
+       ],
+       "prerequisiteLevel": "P4",
+       "evidenceSummary": "十凶全部肃清（10/10）、击退祭道安澜、完成 XII-17 门户启封，且道痕感悟 ≥ 80。",
+       "denialReason": "权限不足（需 P5 轮回调查与核心准入权能）：须完成十凶全部镇压、击退祭道安澜与第五篇缓冲主线。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P6",
+       "order": 6,
+       "code": "P6",
+       "title": "复活机制解析权能",
+       "summary": "完成核心外围双层测绘并攻破核心古殿首领后授予，准入核心深层（XII-20/21）与古地府归流互证。",
+       "grantedCapabilities": [
+        "通行与探索高原核心深层（XII-20~21）以解析复活回路与高原意识频谱",
+        "执行古地府暗线归流并入核心脉图（XII-H04）与核心双极互证",
+        "执行 R29 内部突破：【半步祭道七重】"
+       ],
+       "prerequisiteLevel": "P5",
+       "evidenceSummary": "完成 XII-18/19 核心外围全节点（含封锁阵网遥测与石殿矢谱标定）、击败核心古殿首领、主线 CH6 前段通关，且道痕感悟 ≥ 90。",
+       "denialReason": "权限不足（需 P6 复活机制解析权能）：须完成核心外围全探查闭环、击败核心古殿之主且道痕 ≥ 90。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P7",
+       "order": 7,
+       "code": "P7",
+       "title": "核心断脉认知与祭坛外围权能",
+       "summary": "完成核心外围 L1 与核心深层 L2 双极互证后授予，开放核心第三层断脉区域与祭坛外围通行（古地府为独立可选支线，不阻塞 P7）。",
+       "grantedCapabilities": [
+        "深入高原核心第三层【核心断脉区域】完成断脉坐标与封锁枢纽测绘",
+        "执行三路线高阶研究合成动作（原初深阶/复活终裁/高原意识终阶合成）",
+        "通行与探索黑暗祭坛外围（XII-22）并迎战祭坛护法安澜；执行【半步祭道八重】突破"
+       ],
+       "prerequisiteLevel": "P6",
+       "evidenceSummary": "完成 XII-18/19 核心外围 L1、XII-20/21 核心深层及双极互证、第六篇主线通关、意识 ≥ 75%、原初 ≥ 20%、复活 ≥ 60% 且道痕 ≥ 103（古地府支线可选）。",
+       "denialReason": "权限不足（需 P7 核心断脉与祭坛外围权能）：须完成核心外围 L1 与核心深层 L2 双极互证、第六篇主线、研究门槛且道痕 ≥ 103。",
+       "unlocked": true,
+       "isCurrent": true,
+       "isNextTarget": false
+      },
+      {
+       "level": "P8",
+       "order": 8,
+       "code": "P8",
+       "title": "六印会盟与十祖殿堂权能",
+       "summary": "集齐六大圣贤真印并清扫祭坛护法后授予，开放十祖遗忘殿堂与半步祭道九重极境。",
+       "grantedCapabilities": [
+        "通行与探索十祖遗忘殿堂（XII-23）并直面十大始祖",
+        "执行 R29 内部突破：【半步祭道九重】"
+       ],
+       "prerequisiteLevel": "P7",
+       "evidenceSummary": "完成 XII-22 圣贤会盟节点、击败护法安澜、集齐 6 枚圣贤印记，且道痕感悟 ≥ 120。",
+       "denialReason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。",
+       "unlocked": false,
+       "isCurrent": false,
+       "isNextTarget": true
+      },
+      {
+       "level": "P9",
+       "order": 9,
+       "code": "P9",
+       "title": "祭道初阶与终极祭坛准入权能",
+       "summary": "研究悉数跨过 75% 且镇压初尊始祖后授予，正式踏入祭道领域并取得终极祭坛准入资格。",
+       "grantedCapabilities": [
+        "执行 R29 内部突破：【祭道初成】【祭道稳固】",
+        "通行与探索终极地点【XII-24 原初终极祭坛】并探查铜棺余烬节点"
+       ],
+       "prerequisiteLevel": "P8",
+       "evidenceSummary": "至少镇压 1 位十大始祖、三条研究路线均 ≥ 75%，且道痕感悟 ≥ 130。",
+       "denialReason": "权限不足（需 P9 终极祭坛准入权能）：须镇压至少 1 位始祖、三项研究均 ≥ 75% 且道痕 ≥ 130。",
+       "unlocked": false,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P10",
+       "order": 10,
+       "code": "P10",
+       "title": "终极祭坛与破源统御权能",
+       "summary": "十祖悉数镇压、道痕满盈 150 且三项研究齐达深阶后授予最高权能，解锁祭道深耕与祭坛破源权限接口。",
+       "grantedCapabilities": [
+        "执行 R29 终阶突破：【祭道深耕】",
+        "满足未来【XII-24 原初终极祭坛】最高破源权限查询校验（待 Batch 4 祭坛状态机接入）"
+       ],
+       "prerequisiteLevel": "P9",
+       "evidenceSummary": "十位始祖全数镇压、完成 XII-23/24 核心探索、三项研究均 ≥ 90%，且道痕感悟达 150。",
+       "denialReason": "权限不足（需 P10 终极破源统御权能）：须十祖全数镇压、完成 XII-23/24 探查、三项研究均 ≥ 90% 且道痕达 150。",
+       "unlocked": false,
+       "isCurrent": false,
+       "isNextTarget": false
+      }
+     ],
+     "restrictedOperations": [
+      {
+       "label": "高原外围通行（XII-10）",
+       "domain": "map_travel",
+       "targetId": "xii_m10_grey_fog_border",
+       "requiredLevel": "P2",
+       "permitted": true
+      },
+      {
+       "label": "高密度 L2 原初样本解析",
+       "domain": "research_action",
+       "targetId": "act_res_pri_l2_analysis",
+       "requiredLevel": "P3",
+       "permitted": true
+      },
+      {
+       "label": "古地府轮回源室与解谜（XII-H04）",
+       "domain": "map_travel",
+       "targetId": "xii_h04_samsara_source_chamber",
+       "requiredLevel": "P5",
+       "permitted": true
+      },
+      {
+       "label": "深阶研究合成（L2/意识/复活终裁）",
+       "domain": "research_action",
+       "targetId": "act_res_con_final_synthesis",
+       "requiredLevel": "P7",
+       "permitted": true
+      },
+      {
+       "label": "终极祭坛准入（XII-24）",
+       "domain": "map_travel",
+       "targetId": "xii_m24_primordial_ultimate_altar",
+       "requiredLevel": "P9",
+       "permitted": false,
+       "reason": "权限不足（需 P9 终极祭坛准入权能）：须镇压至少 1 位始祖、三项研究均 ≥ 75% 且道痕 ≥ 130。（当前权能 P7，操作要求 P9）"
+      },
+      {
+       "label": "R29 最高阶突破（祭道深耕）",
+       "domain": "r29_breakthrough",
+       "targetId": "r29_jidao_deep",
+       "requiredLevel": "P10",
+       "permitted": false,
+       "reason": "权限不足（需 P10 终极破源统御权能）：须十祖全数镇压、完成 XII-23/24 探查、三项研究均 ≥ 90% 且道痕达 150。（当前权能 P7，操作要求 P10）"
+      },
+      {
+       "label": "XII-24 终极祭坛破源权限接口",
+       "domain": "altar_final",
+       "targetId": "xii_m24_primordial_ultimate_altar",
+       "requiredLevel": "P10",
+       "permitted": false,
+       "reason": "权限不足（需 P10 终极破源统御权能）：须十祖全数镇压、完成 XII-23/24 探查、三项研究均 ≥ 90% 且道痕达 150。（当前权能 P7，操作要求 P10）"
+      }
+     ]
+    }
+   },
+   {
+    "tierId": "G2",
+    "label": "正常完成核心五图",
+    "stageId": "r29_half_jidao_8",
+    "stageLabel": "半步祭道八重",
+    "stageOrder": 8,
+    "realmMultiplier": 80,
+    "passiveCorruptionResist": 0.5,
+    "authorityLevel": "P7",
+    "daoTracedInsight": 110,
+    "research": {
+     "consciousnessPct": 85,
+     "primordialPct": 20,
+     "revivalPct": 60
+    },
+    "enhanceLevel": 14,
+    "gear": [
+     {
+      "slot": "weapon",
+      "itemId": "eq_v12_t3_jidao_origin_sword",
+      "name": "V12-T3·断源祭道剑",
+      "rarity": "primordial",
+      "enhanceLevel": 14,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶终局神兵（半步祭道 7~9 重 → 祭道境），留足功法、道树与强化成长余量。",
+      "itemSource": null
+     },
+     {
+      "slot": "top",
+      "itemId": "eq_v12_t3_ancestor_crown_armor",
+      "name": "V12-T3·万帝寂灭道铠",
+      "rarity": "primordial",
+      "enhanceLevel": 14,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶祭道重铠，副攻占同阶武器约 22.6%，承担十大始祖终局承伤重任。",
+      "itemSource": null
+     },
+     {
+      "slot": "cloak",
+      "itemId": "eq_v12_t2_fiends_guard_cloak",
+      "name": "V12-T2·十凶道韵战氅",
+      "rarity": "primordial",
+      "enhanceLevel": 14,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷二阶披风防具，副攻击严格 <= 22% 同阶武器，杜绝属性倒挂。",
+      "itemSource": null
+     },
+     {
+      "slot": "helmet",
+      "itemId": "eq_v12_t2_abyss_gaze_crown",
+      "name": "V12-T2·深渊洞微冠",
+      "rarity": "primordial",
+      "enhanceLevel": 14,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷二阶探索道冠（副攻 ≤20% 同阶武器）。【D-D 联动预留】穿戴且探索共鸣槽激活时，V12 探索计时加速 +8%（与影步溯源印共享 +25% 封顶）。",
+      "itemSource": null
+     },
+     {
+      "slot": "shoes",
+      "itemId": "eq_v12_t3_void_step_greaves",
+      "name": "V12-T3·踏雾断界靴",
+      "rarity": "primordial",
+      "enhanceLevel": 14,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶战靴，采用平坦身法点数 moveSpeed = 112，无误乘百分比问题。",
+      "itemSource": null
+     },
+     {
+      "slot": "belt",
+      "itemId": "eq_v12_t2_samsara_purify_belt",
+      "name": "V12-T2·净世束心带",
+      "rarity": "primordial",
+      "enhanceLevel": 14,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷二阶净蚀束心腰带（副攻 ≤17% 同阶武器）。【D-D 联动预留】危险 V12 地图统一环境乘区 0.90（先乘后封底 >=0.55）及在线净蚀丹额外稳固气血。",
+      "itemSource": null
+     },
+     {
+      "slot": "gloves",
+      "itemId": "eq_v12_t3_primal_shatter_gauntlets",
+      "name": "V12-T3·震源裂岳腕",
+      "rarity": "primordial",
+      "enhanceLevel": 14,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶裂岳重腕（副攻 9.8e22 严格 ≤ 同阶武器 25%）。【D-D 联动预留】穿戴且战斗槽激活时，对多阶段首领护盾态提供 offenseMult +0.06。",
+      "itemSource": null
+     },
+     {
+      "slot": "necklace",
+      "itemId": "eq_v12_t3_celestial_origin_pendant",
+      "name": "V12-T3·源初共鸣珏",
+      "rarity": "primordial",
+      "enhanceLevel": 14,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶源初共鸣圣珏（副攻 ≤22% 同阶武器）。【D-D 联动预留】三槽全解锁且已装配至少两枚合法印刻时，η_mech.defenseTakenMult -0.04（不改 M_sys 与祭坛窗口）。",
+      "itemSource": null
+     },
+     {
+      "slot": "ring2",
+      "itemId": "eq_v12_t2_nether_account_ring",
+      "name": "V12-T2·幽冥归流戒",
+      "rarity": "primordial",
+      "enhanceLevel": 14,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷二阶古地府秘戒（自动优先入 ring2/ring5/ring6，严禁覆盖历史关键戒）。【D-D 联动预留】古地府与核心深层环境乘区 0.92 与机制减伤 -0.05。",
+      "itemSource": null
+     }
+    ],
+    "statsSummary": {
+     "maxHp": 5.569200000039986e+29,
+     "maxQi": 6.739200000120002e+25,
+     "atk": 1.6283093299600985e+28,
+     "def": 5.515735680024991e+28,
+     "attackSpeed": 3.2,
+     "hitRate": 0.9075,
+     "dodgeRate": 0.72,
+     "critRate": 0.85,
+     "critDmg": 3.48,
+     "counterDmg": 0
+    },
+    "panelMultipliers": {
+     "active": true,
+     "mRealm": 80,
+     "mGear": 12.5,
+     "mSys": 1.428,
+     "mPanel": 1428,
+     "stageDef": {
+      "id": "r29_half_jidao_8",
+      "order": 8,
+      "baseRealmIndex": 29,
+      "phaseCategory": "half_step_jidao",
+      "tier": 8,
+      "halfJidaoLayer": 8,
+      "jidaoSubStage": "none",
+      "label": "半步祭道八重",
+      "nextStageId": "r29_half_jidao_9",
+      "realmMultiplier": 80,
+      "passiveCorruptionResist": 0.5
+     },
+     "xiandiSubStage": "peak",
+     "jidaoSubStage": "none"
+    },
+    "mechFactorAncestor": {
+     "active": true,
+     "offenseMult": 0.87,
+     "defenseTakenMult": 1.05,
+     "reasonTag": "高原机制压制"
+    },
+    "mechFactorPlateau": {
+     "active": true,
+     "offenseMult": 0.805,
+     "defenseTakenMult": 1.075,
+     "reasonTag": "高原机制压制"
+    },
+    "ancestorCounterAttenuation": {
+     "shieldMult": 1,
+     "dmgReductionMult": 1,
+     "healMult": 1
+    },
+    "authorityOverview": {
+     "currentLevel": "P7",
+     "effectiveVerifiedLevel": "P7",
+     "currentSpec": {
+      "level": "P7",
+      "order": 7,
+      "code": "P7",
+      "title": "核心断脉认知与祭坛外围权能",
+      "summary": "完成核心外围 L1 与核心深层 L2 双极互证后授予，开放核心第三层断脉区域与祭坛外围通行（古地府为独立可选支线，不阻塞 P7）。",
+      "grantedCapabilities": [
+       "深入高原核心第三层【核心断脉区域】完成断脉坐标与封锁枢纽测绘",
+       "执行三路线高阶研究合成动作（原初深阶/复活终裁/高原意识终阶合成）",
+       "通行与探索黑暗祭坛外围（XII-22）并迎战祭坛护法安澜；执行【半步祭道八重】突破"
+      ],
+      "prerequisiteLevel": "P6",
+      "evidenceSummary": "完成 XII-18/19 核心外围 L1、XII-20/21 核心深层及双极互证、第六篇主线通关、意识 ≥ 75%、原初 ≥ 20%、复活 ≥ 60% 且道痕 ≥ 103（古地府支线可选）。",
+      "denialReason": "权限不足（需 P7 核心断脉与祭坛外围权能）：须完成核心外围 L1 与核心深层 L2 双极互证、第六篇主线、研究门槛且道痕 ≥ 103。"
+     },
+     "nextCheck": {
+      "currentLevel": "P7",
+      "nextLevel": "P8",
+      "nextSpec": {
+       "level": "P8",
+       "order": 8,
+       "code": "P8",
+       "title": "六印会盟与十祖殿堂权能",
+       "summary": "集齐六大圣贤真印并清扫祭坛护法后授予，开放十祖遗忘殿堂与半步祭道九重极境。",
+       "grantedCapabilities": [
+        "通行与探索十祖遗忘殿堂（XII-23）并直面十大始祖",
+        "执行 R29 内部突破：【半步祭道九重】"
+       ],
+       "prerequisiteLevel": "P7",
+       "evidenceSummary": "完成 XII-22 圣贤会盟节点、击败护法安澜、集齐 6 枚圣贤印记，且道痕感悟 ≥ 120。",
+       "denialReason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。"
+      },
+      "canAdvance": false,
+      "isMaxLevel": false,
+      "checklist": [
+       {
+        "label": "XII-22 圣贤会盟节点",
+        "met": false,
+        "currentText": "未完成",
+        "requiredText": "已完成"
+       },
+       {
+        "label": "扫清护法安澜投影",
+        "met": false,
+        "currentText": "未扫清",
+        "requiredText": "已扫清"
+       },
+       {
+        "label": "六大先贤实证印记",
+        "met": false,
+        "currentText": "0 / 6",
+        "requiredText": "6 / 6"
+       },
+       {
+        "label": "实证道痕感悟积累",
+        "met": false,
+        "currentText": "110",
+        "requiredText": "120"
+       }
+      ],
+      "unmetReasons": [
+       "需先完成 XII-22 祭坛外围圣贤会盟节点。",
+       "需先击败【原初护道 · 安澜祭坛化身】。",
+       "须集齐 6 枚实证先贤印记（当前 0）。",
+       "可验证道痕感悟不足（110 / 120）。"
+      ]
+     },
+     "tiers": [
+      {
+       "level": "P0",
+       "order": 0,
+       "code": "P0",
+       "title": "基础观测权能",
+       "summary": "初抵诡异高原外缘，开放三条并行主通道基础进入、探索与首领讨伐资格。",
+       "grantedCapabilities": [
+        "开启第十二卷《诡异高原》",
+        "通行与探索三条并行主通道（XII-01~09）及通道谜题/主线任务",
+        "保持 R29.0 仙帝初踏高原观测态"
+       ],
+       "prerequisiteLevel": null,
+       "evidenceSummary": "启用《完美遮天》Mod 且达到 R29 仙帝境并正式踏入第十二卷。",
+       "denialReason": "需先启用《完美遮天》Mod、登临 R29 仙帝境并正式开启第十二卷。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P1",
+       "order": 1,
+       "code": "P1",
+       "title": "通道破封权能",
+       "summary": "至少彻底贯通一条黑暗通道后授予，解锁仙帝内部沉淀、L1 原初碎片研究与古地府外段通行。",
+       "grantedCapabilities": [
+        "执行 R29 内部蜕变：【仙帝三道沉淀】与【仙帝极巅·半步临界】",
+        "执行原初研究主动动作：【原初碎片 L1 析出推演】",
+        "通行与探索古地府浅中层（XII-H01~H03）"
+       ],
+       "prerequisiteLevel": "P0",
+       "evidenceSummary": "至少完成 1 条主通道主线并击败对应通道镇守首领，且道痕感悟 ≥ 5。",
+       "denialReason": "权限不足（需 P1 通道破封权能）：请先在三条主通道中任一贯通并击败镇守首领、道痕 ≥ 5。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P2",
+       "order": 2,
+       "code": "P2",
+       "title": "外围越界权能",
+       "summary": "三条主通道全数合流后授予，准许越过灰雾边界进入高原外围并冲击半步祭道一重。",
+       "grantedCapabilities": [
+        "通行与探索高原外围区域（XII-10~13）及对应主线任务与节点",
+        "执行 R29 内部突破：【半步祭道一重】"
+       ],
+       "prerequisiteLevel": "P1",
+       "evidenceSummary": "三条主通道全数贯通且三名镇守首领全部击败，道痕感悟 ≥ 15。",
+       "denialReason": "权限不足（需 P2 外围越界权能）：须先贯通魂河/天帝葬坑/四极浮土全部三条通道，道痕 ≥ 15。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P3",
+       "order": 3,
+       "code": "P3",
+       "title": "古史印证权能",
+       "summary": "清查高原外围并见证荒之投影后授予，开放缓冲地带深探、L2 样本分析与半步二/三重突破。",
+       "grantedCapabilities": [
+        "通行与探索缓冲地带前段（XII-14~16）及前六名十凶与仙帝态安澜交锋",
+        "执行 R29 内部突破：【半步祭道二重】【半步祭道三重】",
+        "执行原初研究主动动作：【高密度原初样本 L2 解析】"
+       ],
+       "prerequisiteLevel": "P2",
+       "evidenceSummary": "完成 XII-13 荒影节点、击败外围战帝首领、完成第四篇外围主线，且道痕感悟 ≥ 40。",
+       "denialReason": "权限不足（需 P3 古史印证权能）：须完成高原外围（XII-10~13）全部主线、击败战帝且道痕 ≥ 40。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P4",
+       "order": 4,
+       "code": "P4",
+       "title": "十凶试锋权能",
+       "summary": "连破六凶并击退安澜仙帝态后授予，授权迎战祭道态安澜、启封祖庭门户并冲刺半步四/五重。",
+       "grantedCapabilities": [
+        "迎战【暗雾祭道 · 安澜】与剩余十凶，通行 XII-17 祖庭沉眠门户",
+        "执行 R29 内部突破：【半步祭道四重】【半步祭道五重】"
+       ],
+       "prerequisiteLevel": "P3",
+       "evidenceSummary": "击败至少 6 位十凶、击退安澜仙帝态、完成 XII-14/15 采样解析节点，且道痕感悟 ≥ 55。",
+       "denialReason": "权限不足（需 P4 十凶试锋权能）：须先击败 ≥6 位十凶、击退仙帝态安澜、完成采样分析且道痕 ≥ 55。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P5",
+       "order": 5,
+       "code": "P5",
+       "title": "轮回调查与核心准入权能",
+       "summary": "肃清十凶与祭道安澜后授予，准入高原核心外殿、古地府轮回源室谜题及半步祭道六重。",
+       "grantedCapabilities": [
+        "通行与探索古地府轮回源室（XII-H04）、破解古地府档案谜题并讨伐轮回伪主",
+        "执行复活研究主动动作：【古地府残印破译】",
+        "通行与探索高原核心前段（XII-18~19）并执行【半步祭道六重】突破"
+       ],
+       "prerequisiteLevel": "P4",
+       "evidenceSummary": "十凶全部肃清（10/10）、击退祭道安澜、完成 XII-17 门户启封，且道痕感悟 ≥ 80。",
+       "denialReason": "权限不足（需 P5 轮回调查与核心准入权能）：须完成十凶全部镇压、击退祭道安澜与第五篇缓冲主线。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P6",
+       "order": 6,
+       "code": "P6",
+       "title": "复活机制解析权能",
+       "summary": "完成核心外围双层测绘并攻破核心古殿首领后授予，准入核心深层（XII-20/21）与古地府归流互证。",
+       "grantedCapabilities": [
+        "通行与探索高原核心深层（XII-20~21）以解析复活回路与高原意识频谱",
+        "执行古地府暗线归流并入核心脉图（XII-H04）与核心双极互证",
+        "执行 R29 内部突破：【半步祭道七重】"
+       ],
+       "prerequisiteLevel": "P5",
+       "evidenceSummary": "完成 XII-18/19 核心外围全节点（含封锁阵网遥测与石殿矢谱标定）、击败核心古殿首领、主线 CH6 前段通关，且道痕感悟 ≥ 90。",
+       "denialReason": "权限不足（需 P6 复活机制解析权能）：须完成核心外围全探查闭环、击败核心古殿之主且道痕 ≥ 90。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P7",
+       "order": 7,
+       "code": "P7",
+       "title": "核心断脉认知与祭坛外围权能",
+       "summary": "完成核心外围 L1 与核心深层 L2 双极互证后授予，开放核心第三层断脉区域与祭坛外围通行（古地府为独立可选支线，不阻塞 P7）。",
+       "grantedCapabilities": [
+        "深入高原核心第三层【核心断脉区域】完成断脉坐标与封锁枢纽测绘",
+        "执行三路线高阶研究合成动作（原初深阶/复活终裁/高原意识终阶合成）",
+        "通行与探索黑暗祭坛外围（XII-22）并迎战祭坛护法安澜；执行【半步祭道八重】突破"
+       ],
+       "prerequisiteLevel": "P6",
+       "evidenceSummary": "完成 XII-18/19 核心外围 L1、XII-20/21 核心深层及双极互证、第六篇主线通关、意识 ≥ 75%、原初 ≥ 20%、复活 ≥ 60% 且道痕 ≥ 103（古地府支线可选）。",
+       "denialReason": "权限不足（需 P7 核心断脉与祭坛外围权能）：须完成核心外围 L1 与核心深层 L2 双极互证、第六篇主线、研究门槛且道痕 ≥ 103。",
+       "unlocked": true,
+       "isCurrent": true,
+       "isNextTarget": false
+      },
+      {
+       "level": "P8",
+       "order": 8,
+       "code": "P8",
+       "title": "六印会盟与十祖殿堂权能",
+       "summary": "集齐六大圣贤真印并清扫祭坛护法后授予，开放十祖遗忘殿堂与半步祭道九重极境。",
+       "grantedCapabilities": [
+        "通行与探索十祖遗忘殿堂（XII-23）并直面十大始祖",
+        "执行 R29 内部突破：【半步祭道九重】"
+       ],
+       "prerequisiteLevel": "P7",
+       "evidenceSummary": "完成 XII-22 圣贤会盟节点、击败护法安澜、集齐 6 枚圣贤印记，且道痕感悟 ≥ 120。",
+       "denialReason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。",
+       "unlocked": false,
+       "isCurrent": false,
+       "isNextTarget": true
+      },
+      {
+       "level": "P9",
+       "order": 9,
+       "code": "P9",
+       "title": "祭道初阶与终极祭坛准入权能",
+       "summary": "研究悉数跨过 75% 且镇压初尊始祖后授予，正式踏入祭道领域并取得终极祭坛准入资格。",
+       "grantedCapabilities": [
+        "执行 R29 内部突破：【祭道初成】【祭道稳固】",
+        "通行与探索终极地点【XII-24 原初终极祭坛】并探查铜棺余烬节点"
+       ],
+       "prerequisiteLevel": "P8",
+       "evidenceSummary": "至少镇压 1 位十大始祖、三条研究路线均 ≥ 75%，且道痕感悟 ≥ 130。",
+       "denialReason": "权限不足（需 P9 终极祭坛准入权能）：须镇压至少 1 位始祖、三项研究均 ≥ 75% 且道痕 ≥ 130。",
+       "unlocked": false,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P10",
+       "order": 10,
+       "code": "P10",
+       "title": "终极祭坛与破源统御权能",
+       "summary": "十祖悉数镇压、道痕满盈 150 且三项研究齐达深阶后授予最高权能，解锁祭道深耕与祭坛破源权限接口。",
+       "grantedCapabilities": [
+        "执行 R29 终阶突破：【祭道深耕】",
+        "满足未来【XII-24 原初终极祭坛】最高破源权限查询校验（待 Batch 4 祭坛状态机接入）"
+       ],
+       "prerequisiteLevel": "P9",
+       "evidenceSummary": "十位始祖全数镇压、完成 XII-23/24 核心探索、三项研究均 ≥ 90%，且道痕感悟达 150。",
+       "denialReason": "权限不足（需 P10 终极破源统御权能）：须十祖全数镇压、完成 XII-23/24 探查、三项研究均 ≥ 90% 且道痕达 150。",
+       "unlocked": false,
+       "isCurrent": false,
+       "isNextTarget": false
+      }
+     ],
+     "restrictedOperations": [
+      {
+       "label": "高原外围通行（XII-10）",
+       "domain": "map_travel",
+       "targetId": "xii_m10_grey_fog_border",
+       "requiredLevel": "P2",
+       "permitted": true
+      },
+      {
+       "label": "高密度 L2 原初样本解析",
+       "domain": "research_action",
+       "targetId": "act_res_pri_l2_analysis",
+       "requiredLevel": "P3",
+       "permitted": true
+      },
+      {
+       "label": "古地府轮回源室与解谜（XII-H04）",
+       "domain": "map_travel",
+       "targetId": "xii_h04_samsara_source_chamber",
+       "requiredLevel": "P5",
+       "permitted": true
+      },
+      {
+       "label": "深阶研究合成（L2/意识/复活终裁）",
+       "domain": "research_action",
+       "targetId": "act_res_con_final_synthesis",
+       "requiredLevel": "P7",
+       "permitted": true
+      },
+      {
+       "label": "终极祭坛准入（XII-24）",
+       "domain": "map_travel",
+       "targetId": "xii_m24_primordial_ultimate_altar",
+       "requiredLevel": "P9",
+       "permitted": false,
+       "reason": "权限不足（需 P9 终极祭坛准入权能）：须镇压至少 1 位始祖、三项研究均 ≥ 75% 且道痕 ≥ 130。（当前权能 P7，操作要求 P9）"
+      },
+      {
+       "label": "R29 最高阶突破（祭道深耕）",
+       "domain": "r29_breakthrough",
+       "targetId": "r29_jidao_deep",
+       "requiredLevel": "P10",
+       "permitted": false,
+       "reason": "权限不足（需 P10 终极破源统御权能）：须十祖全数镇压、完成 XII-23/24 探查、三项研究均 ≥ 90% 且道痕达 150。（当前权能 P7，操作要求 P10）"
+      },
+      {
+       "label": "XII-24 终极祭坛破源权限接口",
+       "domain": "altar_final",
+       "targetId": "xii_m24_primordial_ultimate_altar",
+       "requiredLevel": "P10",
+       "permitted": false,
+       "reason": "权限不足（需 P10 终极破源统御权能）：须十祖全数镇压、完成 XII-23/24 探查、三项研究均 ≥ 90% 且道痕达 150。（当前权能 P7，操作要求 P10）"
+      }
+     ]
+    }
+   },
+   {
+    "tierId": "G3",
+    "label": "半步祭道后期",
+    "stageId": "r29_half_jidao_9",
+    "stageLabel": "半步祭道九重",
+    "stageOrder": 9,
+    "realmMultiplier": 128,
+    "passiveCorruptionResist": 0.55,
+    "authorityLevel": "P8",
+    "daoTracedInsight": 125,
+    "research": {
+     "consciousnessPct": 85,
+     "primordialPct": 20,
+     "revivalPct": 60
+    },
+    "enhanceLevel": 15,
+    "gear": [
+     {
+      "slot": "weapon",
+      "itemId": "eq_v12_t3_jidao_origin_sword",
+      "name": "V12-T3·断源祭道剑",
+      "rarity": "primordial",
+      "enhanceLevel": 15,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶终局神兵（半步祭道 7~9 重 → 祭道境），留足功法、道树与强化成长余量。",
+      "itemSource": null
+     },
+     {
+      "slot": "top",
+      "itemId": "eq_v12_t3_ancestor_crown_armor",
+      "name": "V12-T3·万帝寂灭道铠",
+      "rarity": "primordial",
+      "enhanceLevel": 15,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶祭道重铠，副攻占同阶武器约 22.6%，承担十大始祖终局承伤重任。",
+      "itemSource": null
+     },
+     {
+      "slot": "cloak",
+      "itemId": "eq_v12_t2_fiends_guard_cloak",
+      "name": "V12-T2·十凶道韵战氅",
+      "rarity": "primordial",
+      "enhanceLevel": 15,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷二阶披风防具，副攻击严格 <= 22% 同阶武器，杜绝属性倒挂。",
+      "itemSource": null
+     },
+     {
+      "slot": "helmet",
+      "itemId": "eq_v12_t2_abyss_gaze_crown",
+      "name": "V12-T2·深渊洞微冠",
+      "rarity": "primordial",
+      "enhanceLevel": 15,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷二阶探索道冠（副攻 ≤20% 同阶武器）。【D-D 联动预留】穿戴且探索共鸣槽激活时，V12 探索计时加速 +8%（与影步溯源印共享 +25% 封顶）。",
+      "itemSource": null
+     },
+     {
+      "slot": "shoes",
+      "itemId": "eq_v12_t3_void_step_greaves",
+      "name": "V12-T3·踏雾断界靴",
+      "rarity": "primordial",
+      "enhanceLevel": 15,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶战靴，采用平坦身法点数 moveSpeed = 112，无误乘百分比问题。",
+      "itemSource": null
+     },
+     {
+      "slot": "belt",
+      "itemId": "eq_v12_t2_samsara_purify_belt",
+      "name": "V12-T2·净世束心带",
+      "rarity": "primordial",
+      "enhanceLevel": 15,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷二阶净蚀束心腰带（副攻 ≤17% 同阶武器）。【D-D 联动预留】危险 V12 地图统一环境乘区 0.90（先乘后封底 >=0.55）及在线净蚀丹额外稳固气血。",
+      "itemSource": null
+     },
+     {
+      "slot": "gloves",
+      "itemId": "eq_v12_t3_primal_shatter_gauntlets",
+      "name": "V12-T3·震源裂岳腕",
+      "rarity": "primordial",
+      "enhanceLevel": 15,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶裂岳重腕（副攻 9.8e22 严格 ≤ 同阶武器 25%）。【D-D 联动预留】穿戴且战斗槽激活时，对多阶段首领护盾态提供 offenseMult +0.06。",
+      "itemSource": null
+     },
+     {
+      "slot": "necklace",
+      "itemId": "eq_v12_t3_celestial_origin_pendant",
+      "name": "V12-T3·源初共鸣珏",
+      "rarity": "primordial",
+      "enhanceLevel": 15,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶源初共鸣圣珏（副攻 ≤22% 同阶武器）。【D-D 联动预留】三槽全解锁且已装配至少两枚合法印刻时，η_mech.defenseTakenMult -0.04（不改 M_sys 与祭坛窗口）。",
+      "itemSource": null
+     },
+     {
+      "slot": "ring2",
+      "itemId": "eq_v12_t2_nether_account_ring",
+      "name": "V12-T2·幽冥归流戒",
+      "rarity": "primordial",
+      "enhanceLevel": 15,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷二阶古地府秘戒（自动优先入 ring2/ring5/ring6，严禁覆盖历史关键戒）。【D-D 联动预留】古地府与核心深层环境乘区 0.92 与机制减伤 -0.05。",
+      "itemSource": null
+     }
+    ],
+    "statsSummary": {
+     "maxHp": 1.0400000000071682e+30,
+     "maxQi": 7.0200000001200005e+25,
+     "atk": 3.0407270400718847e+28,
+     "def": 1.03001600000448e+29,
+     "attackSpeed": 3.2,
+     "hitRate": 0.9075,
+     "dodgeRate": 0.72,
+     "critRate": 0.85,
+     "critDmg": 3.48,
+     "counterDmg": 0
+    },
+    "panelMultipliers": {
+     "active": true,
+     "mRealm": 128,
+     "mGear": 12.5,
+     "mSys": 1.6,
+     "mPanel": 2560,
+     "stageDef": {
+      "id": "r29_half_jidao_9",
+      "order": 9,
+      "baseRealmIndex": 29,
+      "phaseCategory": "half_step_jidao",
+      "tier": 9,
+      "halfJidaoLayer": 9,
+      "jidaoSubStage": "none",
+      "label": "半步祭道九重",
+      "nextStageId": "r29_jidao_initial",
+      "realmMultiplier": 128,
+      "passiveCorruptionResist": 0.55
+     },
+     "xiandiSubStage": "peak",
+     "jidaoSubStage": "none"
+    },
+    "mechFactorAncestor": {
+     "active": true,
+     "offenseMult": 0.965,
+     "defenseTakenMult": 1.025,
+     "reasonTag": "高原机制压制"
+    },
+    "mechFactorPlateau": {
+     "active": true,
+     "offenseMult": 0.9,
+     "defenseTakenMult": 1.05,
+     "reasonTag": "高原机制压制"
+    },
+    "ancestorCounterAttenuation": {
+     "shieldMult": 1,
+     "dmgReductionMult": 1,
+     "healMult": 1
+    },
+    "authorityOverview": {
+     "currentLevel": "P8",
+     "effectiveVerifiedLevel": "P8",
+     "currentSpec": {
+      "level": "P8",
+      "order": 8,
+      "code": "P8",
+      "title": "六印会盟与十祖殿堂权能",
+      "summary": "集齐六大圣贤真印并清扫祭坛护法后授予，开放十祖遗忘殿堂与半步祭道九重极境。",
+      "grantedCapabilities": [
+       "通行与探索十祖遗忘殿堂（XII-23）并直面十大始祖",
+       "执行 R29 内部突破：【半步祭道九重】"
+      ],
+      "prerequisiteLevel": "P7",
+      "evidenceSummary": "完成 XII-22 圣贤会盟节点、击败护法安澜、集齐 6 枚圣贤印记，且道痕感悟 ≥ 120。",
+      "denialReason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。"
+     },
+     "nextCheck": {
+      "currentLevel": "P8",
+      "nextLevel": "P9",
+      "nextSpec": {
+       "level": "P9",
+       "order": 9,
+       "code": "P9",
+       "title": "祭道初阶与终极祭坛准入权能",
+       "summary": "研究悉数跨过 75% 且镇压初尊始祖后授予，正式踏入祭道领域并取得终极祭坛准入资格。",
+       "grantedCapabilities": [
+        "执行 R29 内部突破：【祭道初成】【祭道稳固】",
+        "通行与探索终极地点【XII-24 原初终极祭坛】并探查铜棺余烬节点"
+       ],
+       "prerequisiteLevel": "P8",
+       "evidenceSummary": "至少镇压 1 位十大始祖、三条研究路线均 ≥ 75%，且道痕感悟 ≥ 130。",
+       "denialReason": "权限不足（需 P9 终极祭坛准入权能）：须镇压至少 1 位始祖、三项研究均 ≥ 75% 且道痕 ≥ 130。"
+      },
+      "canAdvance": false,
+      "isMaxLevel": false,
+      "checklist": [
+       {
+        "label": "实证初镇诡异始祖战绩",
+        "met": false,
+        "currentText": "0 尊",
+        "requiredText": "至少 1 尊"
+       },
+       {
+        "label": "三条原初研究实证齐达 75%",
+        "met": false,
+        "currentText": "20.0%",
+        "requiredText": "75%"
+       },
+       {
+        "label": "实证道痕感悟积累",
+        "met": false,
+        "currentText": "124",
+        "requiredText": "130"
+       }
+      ],
+      "unmetReasons": [
+       "须在实证战斗中至少镇压 1 尊诡异始祖。",
+       "三条原初研究可验证进度须全部达到 75%（当前最低 20.0%）。",
+       "可验证道痕感悟不足（124 / 130）。"
+      ]
+     },
+     "tiers": [
+      {
+       "level": "P0",
+       "order": 0,
+       "code": "P0",
+       "title": "基础观测权能",
+       "summary": "初抵诡异高原外缘，开放三条并行主通道基础进入、探索与首领讨伐资格。",
+       "grantedCapabilities": [
+        "开启第十二卷《诡异高原》",
+        "通行与探索三条并行主通道（XII-01~09）及通道谜题/主线任务",
+        "保持 R29.0 仙帝初踏高原观测态"
+       ],
+       "prerequisiteLevel": null,
+       "evidenceSummary": "启用《完美遮天》Mod 且达到 R29 仙帝境并正式踏入第十二卷。",
+       "denialReason": "需先启用《完美遮天》Mod、登临 R29 仙帝境并正式开启第十二卷。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P1",
+       "order": 1,
+       "code": "P1",
+       "title": "通道破封权能",
+       "summary": "至少彻底贯通一条黑暗通道后授予，解锁仙帝内部沉淀、L1 原初碎片研究与古地府外段通行。",
+       "grantedCapabilities": [
+        "执行 R29 内部蜕变：【仙帝三道沉淀】与【仙帝极巅·半步临界】",
+        "执行原初研究主动动作：【原初碎片 L1 析出推演】",
+        "通行与探索古地府浅中层（XII-H01~H03）"
+       ],
+       "prerequisiteLevel": "P0",
+       "evidenceSummary": "至少完成 1 条主通道主线并击败对应通道镇守首领，且道痕感悟 ≥ 5。",
+       "denialReason": "权限不足（需 P1 通道破封权能）：请先在三条主通道中任一贯通并击败镇守首领、道痕 ≥ 5。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P2",
+       "order": 2,
+       "code": "P2",
+       "title": "外围越界权能",
+       "summary": "三条主通道全数合流后授予，准许越过灰雾边界进入高原外围并冲击半步祭道一重。",
+       "grantedCapabilities": [
+        "通行与探索高原外围区域（XII-10~13）及对应主线任务与节点",
+        "执行 R29 内部突破：【半步祭道一重】"
+       ],
+       "prerequisiteLevel": "P1",
+       "evidenceSummary": "三条主通道全数贯通且三名镇守首领全部击败，道痕感悟 ≥ 15。",
+       "denialReason": "权限不足（需 P2 外围越界权能）：须先贯通魂河/天帝葬坑/四极浮土全部三条通道，道痕 ≥ 15。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P3",
+       "order": 3,
+       "code": "P3",
+       "title": "古史印证权能",
+       "summary": "清查高原外围并见证荒之投影后授予，开放缓冲地带深探、L2 样本分析与半步二/三重突破。",
+       "grantedCapabilities": [
+        "通行与探索缓冲地带前段（XII-14~16）及前六名十凶与仙帝态安澜交锋",
+        "执行 R29 内部突破：【半步祭道二重】【半步祭道三重】",
+        "执行原初研究主动动作：【高密度原初样本 L2 解析】"
+       ],
+       "prerequisiteLevel": "P2",
+       "evidenceSummary": "完成 XII-13 荒影节点、击败外围战帝首领、完成第四篇外围主线，且道痕感悟 ≥ 40。",
+       "denialReason": "权限不足（需 P3 古史印证权能）：须完成高原外围（XII-10~13）全部主线、击败战帝且道痕 ≥ 40。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P4",
+       "order": 4,
+       "code": "P4",
+       "title": "十凶试锋权能",
+       "summary": "连破六凶并击退安澜仙帝态后授予，授权迎战祭道态安澜、启封祖庭门户并冲刺半步四/五重。",
+       "grantedCapabilities": [
+        "迎战【暗雾祭道 · 安澜】与剩余十凶，通行 XII-17 祖庭沉眠门户",
+        "执行 R29 内部突破：【半步祭道四重】【半步祭道五重】"
+       ],
+       "prerequisiteLevel": "P3",
+       "evidenceSummary": "击败至少 6 位十凶、击退安澜仙帝态、完成 XII-14/15 采样解析节点，且道痕感悟 ≥ 55。",
+       "denialReason": "权限不足（需 P4 十凶试锋权能）：须先击败 ≥6 位十凶、击退仙帝态安澜、完成采样分析且道痕 ≥ 55。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P5",
+       "order": 5,
+       "code": "P5",
+       "title": "轮回调查与核心准入权能",
+       "summary": "肃清十凶与祭道安澜后授予，准入高原核心外殿、古地府轮回源室谜题及半步祭道六重。",
+       "grantedCapabilities": [
+        "通行与探索古地府轮回源室（XII-H04）、破解古地府档案谜题并讨伐轮回伪主",
+        "执行复活研究主动动作：【古地府残印破译】",
+        "通行与探索高原核心前段（XII-18~19）并执行【半步祭道六重】突破"
+       ],
+       "prerequisiteLevel": "P4",
+       "evidenceSummary": "十凶全部肃清（10/10）、击退祭道安澜、完成 XII-17 门户启封，且道痕感悟 ≥ 80。",
+       "denialReason": "权限不足（需 P5 轮回调查与核心准入权能）：须完成十凶全部镇压、击退祭道安澜与第五篇缓冲主线。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P6",
+       "order": 6,
+       "code": "P6",
+       "title": "复活机制解析权能",
+       "summary": "完成核心外围双层测绘并攻破核心古殿首领后授予，准入核心深层（XII-20/21）与古地府归流互证。",
+       "grantedCapabilities": [
+        "通行与探索高原核心深层（XII-20~21）以解析复活回路与高原意识频谱",
+        "执行古地府暗线归流并入核心脉图（XII-H04）与核心双极互证",
+        "执行 R29 内部突破：【半步祭道七重】"
+       ],
+       "prerequisiteLevel": "P5",
+       "evidenceSummary": "完成 XII-18/19 核心外围全节点（含封锁阵网遥测与石殿矢谱标定）、击败核心古殿首领、主线 CH6 前段通关，且道痕感悟 ≥ 90。",
+       "denialReason": "权限不足（需 P6 复活机制解析权能）：须完成核心外围全探查闭环、击败核心古殿之主且道痕 ≥ 90。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P7",
+       "order": 7,
+       "code": "P7",
+       "title": "核心断脉认知与祭坛外围权能",
+       "summary": "完成核心外围 L1 与核心深层 L2 双极互证后授予，开放核心第三层断脉区域与祭坛外围通行（古地府为独立可选支线，不阻塞 P7）。",
+       "grantedCapabilities": [
+        "深入高原核心第三层【核心断脉区域】完成断脉坐标与封锁枢纽测绘",
+        "执行三路线高阶研究合成动作（原初深阶/复活终裁/高原意识终阶合成）",
+        "通行与探索黑暗祭坛外围（XII-22）并迎战祭坛护法安澜；执行【半步祭道八重】突破"
+       ],
+       "prerequisiteLevel": "P6",
+       "evidenceSummary": "完成 XII-18/19 核心外围 L1、XII-20/21 核心深层及双极互证、第六篇主线通关、意识 ≥ 75%、原初 ≥ 20%、复活 ≥ 60% 且道痕 ≥ 103（古地府支线可选）。",
+       "denialReason": "权限不足（需 P7 核心断脉与祭坛外围权能）：须完成核心外围 L1 与核心深层 L2 双极互证、第六篇主线、研究门槛且道痕 ≥ 103。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P8",
+       "order": 8,
+       "code": "P8",
+       "title": "六印会盟与十祖殿堂权能",
+       "summary": "集齐六大圣贤真印并清扫祭坛护法后授予，开放十祖遗忘殿堂与半步祭道九重极境。",
+       "grantedCapabilities": [
+        "通行与探索十祖遗忘殿堂（XII-23）并直面十大始祖",
+        "执行 R29 内部突破：【半步祭道九重】"
+       ],
+       "prerequisiteLevel": "P7",
+       "evidenceSummary": "完成 XII-22 圣贤会盟节点、击败护法安澜、集齐 6 枚圣贤印记，且道痕感悟 ≥ 120。",
+       "denialReason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。",
+       "unlocked": true,
+       "isCurrent": true,
+       "isNextTarget": false
+      },
+      {
+       "level": "P9",
+       "order": 9,
+       "code": "P9",
+       "title": "祭道初阶与终极祭坛准入权能",
+       "summary": "研究悉数跨过 75% 且镇压初尊始祖后授予，正式踏入祭道领域并取得终极祭坛准入资格。",
+       "grantedCapabilities": [
+        "执行 R29 内部突破：【祭道初成】【祭道稳固】",
+        "通行与探索终极地点【XII-24 原初终极祭坛】并探查铜棺余烬节点"
+       ],
+       "prerequisiteLevel": "P8",
+       "evidenceSummary": "至少镇压 1 位十大始祖、三条研究路线均 ≥ 75%，且道痕感悟 ≥ 130。",
+       "denialReason": "权限不足（需 P9 终极祭坛准入权能）：须镇压至少 1 位始祖、三项研究均 ≥ 75% 且道痕 ≥ 130。",
+       "unlocked": false,
+       "isCurrent": false,
+       "isNextTarget": true
+      },
+      {
+       "level": "P10",
+       "order": 10,
+       "code": "P10",
+       "title": "终极祭坛与破源统御权能",
+       "summary": "十祖悉数镇压、道痕满盈 150 且三项研究齐达深阶后授予最高权能，解锁祭道深耕与祭坛破源权限接口。",
+       "grantedCapabilities": [
+        "执行 R29 终阶突破：【祭道深耕】",
+        "满足未来【XII-24 原初终极祭坛】最高破源权限查询校验（待 Batch 4 祭坛状态机接入）"
+       ],
+       "prerequisiteLevel": "P9",
+       "evidenceSummary": "十位始祖全数镇压、完成 XII-23/24 核心探索、三项研究均 ≥ 90%，且道痕感悟达 150。",
+       "denialReason": "权限不足（需 P10 终极破源统御权能）：须十祖全数镇压、完成 XII-23/24 探查、三项研究均 ≥ 90% 且道痕达 150。",
+       "unlocked": false,
+       "isCurrent": false,
+       "isNextTarget": false
+      }
+     ],
+     "restrictedOperations": [
+      {
+       "label": "高原外围通行（XII-10）",
+       "domain": "map_travel",
+       "targetId": "xii_m10_grey_fog_border",
+       "requiredLevel": "P2",
+       "permitted": true
+      },
+      {
+       "label": "高密度 L2 原初样本解析",
+       "domain": "research_action",
+       "targetId": "act_res_pri_l2_analysis",
+       "requiredLevel": "P3",
+       "permitted": true
+      },
+      {
+       "label": "古地府轮回源室与解谜（XII-H04）",
+       "domain": "map_travel",
+       "targetId": "xii_h04_samsara_source_chamber",
+       "requiredLevel": "P5",
+       "permitted": true
+      },
+      {
+       "label": "深阶研究合成（L2/意识/复活终裁）",
+       "domain": "research_action",
+       "targetId": "act_res_con_final_synthesis",
+       "requiredLevel": "P7",
+       "permitted": true
+      },
+      {
+       "label": "终极祭坛准入（XII-24）",
+       "domain": "map_travel",
+       "targetId": "xii_m24_primordial_ultimate_altar",
+       "requiredLevel": "P9",
+       "permitted": false,
+       "reason": "权限不足（需 P9 终极祭坛准入权能）：须镇压至少 1 位始祖、三项研究均 ≥ 75% 且道痕 ≥ 130。（当前权能 P8，操作要求 P9）"
+      },
+      {
+       "label": "R29 最高阶突破（祭道深耕）",
+       "domain": "r29_breakthrough",
+       "targetId": "r29_jidao_deep",
+       "requiredLevel": "P10",
+       "permitted": false,
+       "reason": "权限不足（需 P10 终极破源统御权能）：须十祖全数镇压、完成 XII-23/24 探查、三项研究均 ≥ 90% 且道痕达 150。（当前权能 P8，操作要求 P10）"
+      },
+      {
+       "label": "XII-24 终极祭坛破源权限接口",
+       "domain": "altar_final",
+       "targetId": "xii_m24_primordial_ultimate_altar",
+       "requiredLevel": "P10",
+       "permitted": false,
+       "reason": "权限不足（需 P10 终极破源统御权能）：须十祖全数镇压、完成 XII-23/24 探查、三项研究均 ≥ 90% 且道痕达 150。（当前权能 P8，操作要求 P10）"
+      }
+     ]
+    }
+   },
+   {
+    "tierId": "G4",
+    "label": "祭道初期",
+    "stageId": "r29_jidao_initial",
+    "stageLabel": "祭道初成",
+    "stageOrder": 10,
+    "realmMultiplier": 190,
+    "passiveCorruptionResist": 0.6,
+    "authorityLevel": "P9",
+    "daoTracedInsight": 135,
+    "research": {
+     "consciousnessPct": 85,
+     "primordialPct": 90,
+     "revivalPct": 85
+    },
+    "enhanceLevel": 16,
+    "gear": [
+     {
+      "slot": "weapon",
+      "itemId": "eq_v12_t3_jidao_origin_sword",
+      "name": "V12-T3·断源祭道剑",
+      "rarity": "primordial",
+      "enhanceLevel": 16,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶终局神兵（半步祭道 7~9 重 → 祭道境），留足功法、道树与强化成长余量。",
+      "itemSource": null
+     },
+     {
+      "slot": "top",
+      "itemId": "eq_v12_t3_ancestor_crown_armor",
+      "name": "V12-T3·万帝寂灭道铠",
+      "rarity": "primordial",
+      "enhanceLevel": 16,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶祭道重铠，副攻占同阶武器约 22.6%，承担十大始祖终局承伤重任。",
+      "itemSource": null
+     },
+     {
+      "slot": "cloak",
+      "itemId": "eq_v12_t2_fiends_guard_cloak",
+      "name": "V12-T2·十凶道韵战氅",
+      "rarity": "primordial",
+      "enhanceLevel": 16,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷二阶披风防具，副攻击严格 <= 22% 同阶武器，杜绝属性倒挂。",
+      "itemSource": null
+     },
+     {
+      "slot": "helmet",
+      "itemId": "eq_v12_t2_abyss_gaze_crown",
+      "name": "V12-T2·深渊洞微冠",
+      "rarity": "primordial",
+      "enhanceLevel": 16,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷二阶探索道冠（副攻 ≤20% 同阶武器）。【D-D 联动预留】穿戴且探索共鸣槽激活时，V12 探索计时加速 +8%（与影步溯源印共享 +25% 封顶）。",
+      "itemSource": null
+     },
+     {
+      "slot": "shoes",
+      "itemId": "eq_v12_t3_void_step_greaves",
+      "name": "V12-T3·踏雾断界靴",
+      "rarity": "primordial",
+      "enhanceLevel": 16,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶战靴，采用平坦身法点数 moveSpeed = 112，无误乘百分比问题。",
+      "itemSource": null
+     },
+     {
+      "slot": "belt",
+      "itemId": "eq_v12_t2_samsara_purify_belt",
+      "name": "V12-T2·净世束心带",
+      "rarity": "primordial",
+      "enhanceLevel": 16,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷二阶净蚀束心腰带（副攻 ≤17% 同阶武器）。【D-D 联动预留】危险 V12 地图统一环境乘区 0.90（先乘后封底 >=0.55）及在线净蚀丹额外稳固气血。",
+      "itemSource": null
+     },
+     {
+      "slot": "gloves",
+      "itemId": "eq_v12_t3_primal_shatter_gauntlets",
+      "name": "V12-T3·震源裂岳腕",
+      "rarity": "primordial",
+      "enhanceLevel": 16,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶裂岳重腕（副攻 9.8e22 严格 ≤ 同阶武器 25%）。【D-D 联动预留】穿戴且战斗槽激活时，对多阶段首领护盾态提供 offenseMult +0.06。",
+      "itemSource": null
+     },
+     {
+      "slot": "necklace",
+      "itemId": "eq_v12_t3_celestial_origin_pendant",
+      "name": "V12-T3·源初共鸣珏",
+      "rarity": "primordial",
+      "enhanceLevel": 16,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶源初共鸣圣珏（副攻 ≤22% 同阶武器）。【D-D 联动预留】三槽全解锁且已装配至少两枚合法印刻时，η_mech.defenseTakenMult -0.04（不改 M_sys 与祭坛窗口）。",
+      "itemSource": null
+     },
+     {
+      "slot": "ring2",
+      "itemId": "eq_v12_t2_nether_account_ring",
+      "name": "V12-T2·幽冥归流戒",
+      "rarity": "primordial",
+      "enhanceLevel": 16,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷二阶古地府秘戒（自动优先入 ring2/ring5/ring6，严禁覆盖历史关键戒）。【D-D 联动预留】古地府与核心深层环境乘区 0.92 与机制减伤 -0.05。",
+      "itemSource": null
+     }
+    ],
+    "statsSummary": {
+     "maxHp": 1.6135275000106934e+30,
+     "maxQi": 7.300800000120001e+25,
+     "atk": 4.717592979947239e+28,
+     "def": 1.5980376360066834e+29,
+     "attackSpeed": 3.2,
+     "hitRate": 0.9075,
+     "dodgeRate": 0.72,
+     "critRate": 0.85,
+     "critDmg": 3.48,
+     "counterDmg": 0
+    },
+    "panelMultipliers": {
+     "active": true,
+     "mRealm": 190,
+     "mGear": 12.5,
+     "mSys": 1.608,
+     "mPanel": 3819,
+     "stageDef": {
+      "id": "r29_jidao_initial",
+      "order": 10,
+      "baseRealmIndex": 29,
+      "phaseCategory": "jidao",
+      "tier": 10,
+      "halfJidaoLayer": 0,
+      "jidaoSubStage": "initial",
+      "label": "祭道初成",
+      "nextStageId": "r29_jidao_steady",
+      "realmMultiplier": 190,
+      "passiveCorruptionResist": 0.6
+     },
+     "xiandiSubStage": "peak",
+     "jidaoSubStage": "initial"
+    },
+    "mechFactorAncestor": {
+     "active": true,
+     "offenseMult": 1.03,
+     "defenseTakenMult": 1,
+     "reasonTag": "祭道机制适应"
+    },
+    "mechFactorPlateau": {
+     "active": true,
+     "offenseMult": 0.965,
+     "defenseTakenMult": 1.025,
+     "reasonTag": "高原机制压制"
+    },
+    "ancestorCounterAttenuation": {
+     "shieldMult": 1,
+     "dmgReductionMult": 1,
+     "healMult": 1
+    },
+    "authorityOverview": {
+     "currentLevel": "P9",
+     "effectiveVerifiedLevel": "P9",
+     "currentSpec": {
+      "level": "P9",
+      "order": 9,
+      "code": "P9",
+      "title": "祭道初阶与终极祭坛准入权能",
+      "summary": "研究悉数跨过 75% 且镇压初尊始祖后授予，正式踏入祭道领域并取得终极祭坛准入资格。",
+      "grantedCapabilities": [
+       "执行 R29 内部突破：【祭道初成】【祭道稳固】",
+       "通行与探索终极地点【XII-24 原初终极祭坛】并探查铜棺余烬节点"
+      ],
+      "prerequisiteLevel": "P8",
+      "evidenceSummary": "至少镇压 1 位十大始祖、三条研究路线均 ≥ 75%，且道痕感悟 ≥ 130。",
+      "denialReason": "权限不足（需 P9 终极祭坛准入权能）：须镇压至少 1 位始祖、三项研究均 ≥ 75% 且道痕 ≥ 130。"
+     },
+     "nextCheck": {
+      "currentLevel": "P9",
+      "nextLevel": "P10",
+      "nextSpec": {
+       "level": "P10",
+       "order": 10,
+       "code": "P10",
+       "title": "终极祭坛与破源统御权能",
+       "summary": "十祖悉数镇压、道痕满盈 150 且三项研究齐达深阶后授予最高权能，解锁祭道深耕与祭坛破源权限接口。",
+       "grantedCapabilities": [
+        "执行 R29 终阶突破：【祭道深耕】",
+        "满足未来【XII-24 原初终极祭坛】最高破源权限查询校验（待 Batch 4 祭坛状态机接入）"
+       ],
+       "prerequisiteLevel": "P9",
+       "evidenceSummary": "十位始祖全数镇压、完成 XII-23/24 核心探索、三项研究均 ≥ 90%，且道痕感悟达 150。",
+       "denialReason": "权限不足（需 P10 终极破源统御权能）：须十祖全数镇压、完成 XII-23/24 探查、三项研究均 ≥ 90% 且道痕达 150。"
+      },
+      "canAdvance": false,
+      "isMaxLevel": false,
+      "checklist": [
+       {
+        "label": "十大诡异始祖实证全数压制",
+        "met": false,
+        "currentText": "1 / 10 尊",
+        "requiredText": "10 / 10 尊"
+       },
+       {
+        "label": "XII-23 / XII-24 核心探索节点",
+        "met": false,
+        "currentText": "0 / 2",
+        "requiredText": "2 / 2"
+       },
+       {
+        "label": "三条原初研究实证齐达 90%",
+        "met": false,
+        "currentText": "85.0%",
+        "requiredText": "90%"
+       },
+       {
+        "label": "实证道痕感悟满盈",
+        "met": false,
+        "currentText": "130",
+        "requiredText": "150"
+       }
+      ],
+      "unmetReasons": [
+       "须在实证战斗中全部压制十大诡异始祖（当前 1 / 10）。",
+       "需先完成 XII-23 复生溯源与 XII-24 铜棺余烬探查节点。",
+       "三条原初研究可验证进度须全部达到 90%（当前最低 85.0%）。",
+       "可验证道痕感悟须达到满值 150（当前 130）。"
+      ]
+     },
+     "tiers": [
+      {
+       "level": "P0",
+       "order": 0,
+       "code": "P0",
+       "title": "基础观测权能",
+       "summary": "初抵诡异高原外缘，开放三条并行主通道基础进入、探索与首领讨伐资格。",
+       "grantedCapabilities": [
+        "开启第十二卷《诡异高原》",
+        "通行与探索三条并行主通道（XII-01~09）及通道谜题/主线任务",
+        "保持 R29.0 仙帝初踏高原观测态"
+       ],
+       "prerequisiteLevel": null,
+       "evidenceSummary": "启用《完美遮天》Mod 且达到 R29 仙帝境并正式踏入第十二卷。",
+       "denialReason": "需先启用《完美遮天》Mod、登临 R29 仙帝境并正式开启第十二卷。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P1",
+       "order": 1,
+       "code": "P1",
+       "title": "通道破封权能",
+       "summary": "至少彻底贯通一条黑暗通道后授予，解锁仙帝内部沉淀、L1 原初碎片研究与古地府外段通行。",
+       "grantedCapabilities": [
+        "执行 R29 内部蜕变：【仙帝三道沉淀】与【仙帝极巅·半步临界】",
+        "执行原初研究主动动作：【原初碎片 L1 析出推演】",
+        "通行与探索古地府浅中层（XII-H01~H03）"
+       ],
+       "prerequisiteLevel": "P0",
+       "evidenceSummary": "至少完成 1 条主通道主线并击败对应通道镇守首领，且道痕感悟 ≥ 5。",
+       "denialReason": "权限不足（需 P1 通道破封权能）：请先在三条主通道中任一贯通并击败镇守首领、道痕 ≥ 5。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P2",
+       "order": 2,
+       "code": "P2",
+       "title": "外围越界权能",
+       "summary": "三条主通道全数合流后授予，准许越过灰雾边界进入高原外围并冲击半步祭道一重。",
+       "grantedCapabilities": [
+        "通行与探索高原外围区域（XII-10~13）及对应主线任务与节点",
+        "执行 R29 内部突破：【半步祭道一重】"
+       ],
+       "prerequisiteLevel": "P1",
+       "evidenceSummary": "三条主通道全数贯通且三名镇守首领全部击败，道痕感悟 ≥ 15。",
+       "denialReason": "权限不足（需 P2 外围越界权能）：须先贯通魂河/天帝葬坑/四极浮土全部三条通道，道痕 ≥ 15。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P3",
+       "order": 3,
+       "code": "P3",
+       "title": "古史印证权能",
+       "summary": "清查高原外围并见证荒之投影后授予，开放缓冲地带深探、L2 样本分析与半步二/三重突破。",
+       "grantedCapabilities": [
+        "通行与探索缓冲地带前段（XII-14~16）及前六名十凶与仙帝态安澜交锋",
+        "执行 R29 内部突破：【半步祭道二重】【半步祭道三重】",
+        "执行原初研究主动动作：【高密度原初样本 L2 解析】"
+       ],
+       "prerequisiteLevel": "P2",
+       "evidenceSummary": "完成 XII-13 荒影节点、击败外围战帝首领、完成第四篇外围主线，且道痕感悟 ≥ 40。",
+       "denialReason": "权限不足（需 P3 古史印证权能）：须完成高原外围（XII-10~13）全部主线、击败战帝且道痕 ≥ 40。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P4",
+       "order": 4,
+       "code": "P4",
+       "title": "十凶试锋权能",
+       "summary": "连破六凶并击退安澜仙帝态后授予，授权迎战祭道态安澜、启封祖庭门户并冲刺半步四/五重。",
+       "grantedCapabilities": [
+        "迎战【暗雾祭道 · 安澜】与剩余十凶，通行 XII-17 祖庭沉眠门户",
+        "执行 R29 内部突破：【半步祭道四重】【半步祭道五重】"
+       ],
+       "prerequisiteLevel": "P3",
+       "evidenceSummary": "击败至少 6 位十凶、击退安澜仙帝态、完成 XII-14/15 采样解析节点，且道痕感悟 ≥ 55。",
+       "denialReason": "权限不足（需 P4 十凶试锋权能）：须先击败 ≥6 位十凶、击退仙帝态安澜、完成采样分析且道痕 ≥ 55。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P5",
+       "order": 5,
+       "code": "P5",
+       "title": "轮回调查与核心准入权能",
+       "summary": "肃清十凶与祭道安澜后授予，准入高原核心外殿、古地府轮回源室谜题及半步祭道六重。",
+       "grantedCapabilities": [
+        "通行与探索古地府轮回源室（XII-H04）、破解古地府档案谜题并讨伐轮回伪主",
+        "执行复活研究主动动作：【古地府残印破译】",
+        "通行与探索高原核心前段（XII-18~19）并执行【半步祭道六重】突破"
+       ],
+       "prerequisiteLevel": "P4",
+       "evidenceSummary": "十凶全部肃清（10/10）、击退祭道安澜、完成 XII-17 门户启封，且道痕感悟 ≥ 80。",
+       "denialReason": "权限不足（需 P5 轮回调查与核心准入权能）：须完成十凶全部镇压、击退祭道安澜与第五篇缓冲主线。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P6",
+       "order": 6,
+       "code": "P6",
+       "title": "复活机制解析权能",
+       "summary": "完成核心外围双层测绘并攻破核心古殿首领后授予，准入核心深层（XII-20/21）与古地府归流互证。",
+       "grantedCapabilities": [
+        "通行与探索高原核心深层（XII-20~21）以解析复活回路与高原意识频谱",
+        "执行古地府暗线归流并入核心脉图（XII-H04）与核心双极互证",
+        "执行 R29 内部突破：【半步祭道七重】"
+       ],
+       "prerequisiteLevel": "P5",
+       "evidenceSummary": "完成 XII-18/19 核心外围全节点（含封锁阵网遥测与石殿矢谱标定）、击败核心古殿首领、主线 CH6 前段通关，且道痕感悟 ≥ 90。",
+       "denialReason": "权限不足（需 P6 复活机制解析权能）：须完成核心外围全探查闭环、击败核心古殿之主且道痕 ≥ 90。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P7",
+       "order": 7,
+       "code": "P7",
+       "title": "核心断脉认知与祭坛外围权能",
+       "summary": "完成核心外围 L1 与核心深层 L2 双极互证后授予，开放核心第三层断脉区域与祭坛外围通行（古地府为独立可选支线，不阻塞 P7）。",
+       "grantedCapabilities": [
+        "深入高原核心第三层【核心断脉区域】完成断脉坐标与封锁枢纽测绘",
+        "执行三路线高阶研究合成动作（原初深阶/复活终裁/高原意识终阶合成）",
+        "通行与探索黑暗祭坛外围（XII-22）并迎战祭坛护法安澜；执行【半步祭道八重】突破"
+       ],
+       "prerequisiteLevel": "P6",
+       "evidenceSummary": "完成 XII-18/19 核心外围 L1、XII-20/21 核心深层及双极互证、第六篇主线通关、意识 ≥ 75%、原初 ≥ 20%、复活 ≥ 60% 且道痕 ≥ 103（古地府支线可选）。",
+       "denialReason": "权限不足（需 P7 核心断脉与祭坛外围权能）：须完成核心外围 L1 与核心深层 L2 双极互证、第六篇主线、研究门槛且道痕 ≥ 103。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P8",
+       "order": 8,
+       "code": "P8",
+       "title": "六印会盟与十祖殿堂权能",
+       "summary": "集齐六大圣贤真印并清扫祭坛护法后授予，开放十祖遗忘殿堂与半步祭道九重极境。",
+       "grantedCapabilities": [
+        "通行与探索十祖遗忘殿堂（XII-23）并直面十大始祖",
+        "执行 R29 内部突破：【半步祭道九重】"
+       ],
+       "prerequisiteLevel": "P7",
+       "evidenceSummary": "完成 XII-22 圣贤会盟节点、击败护法安澜、集齐 6 枚圣贤印记，且道痕感悟 ≥ 120。",
+       "denialReason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P9",
+       "order": 9,
+       "code": "P9",
+       "title": "祭道初阶与终极祭坛准入权能",
+       "summary": "研究悉数跨过 75% 且镇压初尊始祖后授予，正式踏入祭道领域并取得终极祭坛准入资格。",
+       "grantedCapabilities": [
+        "执行 R29 内部突破：【祭道初成】【祭道稳固】",
+        "通行与探索终极地点【XII-24 原初终极祭坛】并探查铜棺余烬节点"
+       ],
+       "prerequisiteLevel": "P8",
+       "evidenceSummary": "至少镇压 1 位十大始祖、三条研究路线均 ≥ 75%，且道痕感悟 ≥ 130。",
+       "denialReason": "权限不足（需 P9 终极祭坛准入权能）：须镇压至少 1 位始祖、三项研究均 ≥ 75% 且道痕 ≥ 130。",
+       "unlocked": true,
+       "isCurrent": true,
+       "isNextTarget": false
+      },
+      {
+       "level": "P10",
+       "order": 10,
+       "code": "P10",
+       "title": "终极祭坛与破源统御权能",
+       "summary": "十祖悉数镇压、道痕满盈 150 且三项研究齐达深阶后授予最高权能，解锁祭道深耕与祭坛破源权限接口。",
+       "grantedCapabilities": [
+        "执行 R29 终阶突破：【祭道深耕】",
+        "满足未来【XII-24 原初终极祭坛】最高破源权限查询校验（待 Batch 4 祭坛状态机接入）"
+       ],
+       "prerequisiteLevel": "P9",
+       "evidenceSummary": "十位始祖全数镇压、完成 XII-23/24 核心探索、三项研究均 ≥ 90%，且道痕感悟达 150。",
+       "denialReason": "权限不足（需 P10 终极破源统御权能）：须十祖全数镇压、完成 XII-23/24 探查、三项研究均 ≥ 90% 且道痕达 150。",
+       "unlocked": false,
+       "isCurrent": false,
+       "isNextTarget": true
+      }
+     ],
+     "restrictedOperations": [
+      {
+       "label": "高原外围通行（XII-10）",
+       "domain": "map_travel",
+       "targetId": "xii_m10_grey_fog_border",
+       "requiredLevel": "P2",
+       "permitted": true
+      },
+      {
+       "label": "高密度 L2 原初样本解析",
+       "domain": "research_action",
+       "targetId": "act_res_pri_l2_analysis",
+       "requiredLevel": "P3",
+       "permitted": true
+      },
+      {
+       "label": "古地府轮回源室与解谜（XII-H04）",
+       "domain": "map_travel",
+       "targetId": "xii_h04_samsara_source_chamber",
+       "requiredLevel": "P5",
+       "permitted": true
+      },
+      {
+       "label": "深阶研究合成（L2/意识/复活终裁）",
+       "domain": "research_action",
+       "targetId": "act_res_con_final_synthesis",
+       "requiredLevel": "P7",
+       "permitted": true
+      },
+      {
+       "label": "终极祭坛准入（XII-24）",
+       "domain": "map_travel",
+       "targetId": "xii_m24_primordial_ultimate_altar",
+       "requiredLevel": "P9",
+       "permitted": true
+      },
+      {
+       "label": "R29 最高阶突破（祭道深耕）",
+       "domain": "r29_breakthrough",
+       "targetId": "r29_jidao_deep",
+       "requiredLevel": "P10",
+       "permitted": false,
+       "reason": "权限不足（需 P10 终极破源统御权能）：须十祖全数镇压、完成 XII-23/24 探查、三项研究均 ≥ 90% 且道痕达 150。（当前权能 P9，操作要求 P10）"
+      },
+      {
+       "label": "XII-24 终极祭坛破源权限接口",
+       "domain": "altar_final",
+       "targetId": "xii_m24_primordial_ultimate_altar",
+       "requiredLevel": "P10",
+       "permitted": false,
+       "reason": "权限不足（需 P10 终极破源统御权能）：须十祖全数镇压、完成 XII-23/24 探查、三项研究均 ≥ 90% 且道痕达 150。（当前权能 P9，操作要求 P10）"
+      }
+     ]
+    }
+   },
+   {
+    "tierId": "G5",
+    "label": "祭道稳固",
+    "stageId": "r29_jidao_steady",
+    "stageLabel": "祭道稳固",
+    "stageOrder": 11,
+    "realmMultiplier": 245,
+    "passiveCorruptionResist": 0.65,
+    "authorityLevel": "P10",
+    "daoTracedInsight": 150,
+    "research": {
+     "consciousnessPct": 100,
+     "primordialPct": 100,
+     "revivalPct": 100
+    },
+    "enhanceLevel": 20,
+    "gear": [
+     {
+      "slot": "weapon",
+      "itemId": "eq_v12_t3_jidao_origin_sword",
+      "name": "V12-T3·断源祭道剑",
+      "rarity": "primordial",
+      "enhanceLevel": 20,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶终局神兵（半步祭道 7~9 重 → 祭道境），留足功法、道树与强化成长余量。",
+      "itemSource": null
+     },
+     {
+      "slot": "top",
+      "itemId": "eq_v12_t3_ancestor_crown_armor",
+      "name": "V12-T3·万帝寂灭道铠",
+      "rarity": "primordial",
+      "enhanceLevel": 20,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶祭道重铠，副攻占同阶武器约 22.6%，承担十大始祖终局承伤重任。",
+      "itemSource": null
+     },
+     {
+      "slot": "cloak",
+      "itemId": "eq_v12_t2_fiends_guard_cloak",
+      "name": "V12-T2·十凶道韵战氅",
+      "rarity": "primordial",
+      "enhanceLevel": 20,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷二阶披风防具，副攻击严格 <= 22% 同阶武器，杜绝属性倒挂。",
+      "itemSource": null
+     },
+     {
+      "slot": "helmet",
+      "itemId": "eq_v12_t2_abyss_gaze_crown",
+      "name": "V12-T2·深渊洞微冠",
+      "rarity": "primordial",
+      "enhanceLevel": 20,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷二阶探索道冠（副攻 ≤20% 同阶武器）。【D-D 联动预留】穿戴且探索共鸣槽激活时，V12 探索计时加速 +8%（与影步溯源印共享 +25% 封顶）。",
+      "itemSource": null
+     },
+     {
+      "slot": "shoes",
+      "itemId": "eq_v12_t3_void_step_greaves",
+      "name": "V12-T3·踏雾断界靴",
+      "rarity": "primordial",
+      "enhanceLevel": 20,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶战靴，采用平坦身法点数 moveSpeed = 112，无误乘百分比问题。",
+      "itemSource": null
+     },
+     {
+      "slot": "belt",
+      "itemId": "eq_v12_t2_samsara_purify_belt",
+      "name": "V12-T2·净世束心带",
+      "rarity": "primordial",
+      "enhanceLevel": 20,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷二阶净蚀束心腰带（副攻 ≤17% 同阶武器）。【D-D 联动预留】危险 V12 地图统一环境乘区 0.90（先乘后封底 >=0.55）及在线净蚀丹额外稳固气血。",
+      "itemSource": null
+     },
+     {
+      "slot": "gloves",
+      "itemId": "eq_v12_t3_primal_shatter_gauntlets",
+      "name": "V12-T3·震源裂岳腕",
+      "rarity": "primordial",
+      "enhanceLevel": 20,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶裂岳重腕（副攻 9.8e22 严格 ≤ 同阶武器 25%）。【D-D 联动预留】穿戴且战斗槽激活时，对多阶段首领护盾态提供 offenseMult +0.06。",
+      "itemSource": null
+     },
+     {
+      "slot": "necklace",
+      "itemId": "eq_v12_t3_celestial_origin_pendant",
+      "name": "V12-T3·源初共鸣珏",
+      "rarity": "primordial",
+      "enhanceLevel": 20,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶源初共鸣圣珏（副攻 ≤22% 同阶武器）。【D-D 联动预留】三槽全解锁且已装配至少两枚合法印刻时，η_mech.defenseTakenMult -0.04（不改 M_sys 与祭坛窗口）。",
+      "itemSource": null
+     },
+     {
+      "slot": "ring2",
+      "itemId": "eq_v12_t2_nether_account_ring",
+      "name": "V12-T2·幽冥归流戒",
+      "rarity": "primordial",
+      "enhanceLevel": 20,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷二阶古地府秘戒（自动优先入 ring2/ring5/ring6，严禁覆盖历史关键戒）。【D-D 联动预留】古地府与核心深层环境乘区 0.92 与机制减伤 -0.05。",
+      "itemSource": null
+     }
+    ],
+    "statsSummary": {
+     "maxHp": 2.4186093750138915e+30,
+     "maxQi": 8.42400000012e+25,
+     "atk": 7.071472044139314e+28,
+     "def": 2.3953907250086824e+29,
+     "attackSpeed": 3.2,
+     "hitRate": 0.9075,
+     "dodgeRate": 0.72,
+     "critRate": 0.85,
+     "critDmg": 3.48,
+     "counterDmg": 0
+    },
+    "panelMultipliers": {
+     "active": true,
+     "mRealm": 245,
+     "mGear": 12.5,
+     "mSys": 1.62,
+     "mPanel": 4961.25,
+     "stageDef": {
+      "id": "r29_jidao_steady",
+      "order": 11,
+      "baseRealmIndex": 29,
+      "phaseCategory": "jidao",
+      "tier": 10,
+      "halfJidaoLayer": 0,
+      "jidaoSubStage": "steady",
+      "label": "祭道稳固",
+      "nextStageId": "r29_jidao_deep",
+      "realmMultiplier": 245,
+      "passiveCorruptionResist": 0.65
+     },
+     "xiandiSubStage": "peak",
+     "jidaoSubStage": "steady"
+    },
+    "mechFactorAncestor": {
+     "active": true,
+     "offenseMult": 1.15,
+     "defenseTakenMult": 0.935,
+     "reasonTag": "祭道机制适应"
+    },
+    "mechFactorPlateau": {
+     "active": true,
+     "offenseMult": 1.11,
+     "defenseTakenMult": 0.96,
+     "reasonTag": "祭道机制适应"
+    },
+    "ancestorCounterAttenuation": {
+     "shieldMult": 1,
+     "dmgReductionMult": 1,
+     "healMult": 1
+    },
+    "authorityOverview": {
+     "currentLevel": "P10",
+     "effectiveVerifiedLevel": "P10",
+     "currentSpec": {
+      "level": "P10",
+      "order": 10,
+      "code": "P10",
+      "title": "终极祭坛与破源统御权能",
+      "summary": "十祖悉数镇压、道痕满盈 150 且三项研究齐达深阶后授予最高权能，解锁祭道深耕与祭坛破源权限接口。",
+      "grantedCapabilities": [
+       "执行 R29 终阶突破：【祭道深耕】",
+       "满足未来【XII-24 原初终极祭坛】最高破源权限查询校验（待 Batch 4 祭坛状态机接入）"
+      ],
+      "prerequisiteLevel": "P9",
+      "evidenceSummary": "十位始祖全数镇压、完成 XII-23/24 核心探索、三项研究均 ≥ 90%，且道痕感悟达 150。",
+      "denialReason": "权限不足（需 P10 终极破源统御权能）：须十祖全数镇压、完成 XII-23/24 探查、三项研究均 ≥ 90% 且道痕达 150。"
+     },
+     "nextCheck": {
+      "currentLevel": "P10",
+      "nextLevel": null,
+      "nextSpec": null,
+      "canAdvance": false,
+      "isMaxLevel": true,
+      "checklist": [],
+      "unmetReasons": []
+     },
+     "tiers": [
+      {
+       "level": "P0",
+       "order": 0,
+       "code": "P0",
+       "title": "基础观测权能",
+       "summary": "初抵诡异高原外缘，开放三条并行主通道基础进入、探索与首领讨伐资格。",
+       "grantedCapabilities": [
+        "开启第十二卷《诡异高原》",
+        "通行与探索三条并行主通道（XII-01~09）及通道谜题/主线任务",
+        "保持 R29.0 仙帝初踏高原观测态"
+       ],
+       "prerequisiteLevel": null,
+       "evidenceSummary": "启用《完美遮天》Mod 且达到 R29 仙帝境并正式踏入第十二卷。",
+       "denialReason": "需先启用《完美遮天》Mod、登临 R29 仙帝境并正式开启第十二卷。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P1",
+       "order": 1,
+       "code": "P1",
+       "title": "通道破封权能",
+       "summary": "至少彻底贯通一条黑暗通道后授予，解锁仙帝内部沉淀、L1 原初碎片研究与古地府外段通行。",
+       "grantedCapabilities": [
+        "执行 R29 内部蜕变：【仙帝三道沉淀】与【仙帝极巅·半步临界】",
+        "执行原初研究主动动作：【原初碎片 L1 析出推演】",
+        "通行与探索古地府浅中层（XII-H01~H03）"
+       ],
+       "prerequisiteLevel": "P0",
+       "evidenceSummary": "至少完成 1 条主通道主线并击败对应通道镇守首领，且道痕感悟 ≥ 5。",
+       "denialReason": "权限不足（需 P1 通道破封权能）：请先在三条主通道中任一贯通并击败镇守首领、道痕 ≥ 5。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P2",
+       "order": 2,
+       "code": "P2",
+       "title": "外围越界权能",
+       "summary": "三条主通道全数合流后授予，准许越过灰雾边界进入高原外围并冲击半步祭道一重。",
+       "grantedCapabilities": [
+        "通行与探索高原外围区域（XII-10~13）及对应主线任务与节点",
+        "执行 R29 内部突破：【半步祭道一重】"
+       ],
+       "prerequisiteLevel": "P1",
+       "evidenceSummary": "三条主通道全数贯通且三名镇守首领全部击败，道痕感悟 ≥ 15。",
+       "denialReason": "权限不足（需 P2 外围越界权能）：须先贯通魂河/天帝葬坑/四极浮土全部三条通道，道痕 ≥ 15。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P3",
+       "order": 3,
+       "code": "P3",
+       "title": "古史印证权能",
+       "summary": "清查高原外围并见证荒之投影后授予，开放缓冲地带深探、L2 样本分析与半步二/三重突破。",
+       "grantedCapabilities": [
+        "通行与探索缓冲地带前段（XII-14~16）及前六名十凶与仙帝态安澜交锋",
+        "执行 R29 内部突破：【半步祭道二重】【半步祭道三重】",
+        "执行原初研究主动动作：【高密度原初样本 L2 解析】"
+       ],
+       "prerequisiteLevel": "P2",
+       "evidenceSummary": "完成 XII-13 荒影节点、击败外围战帝首领、完成第四篇外围主线，且道痕感悟 ≥ 40。",
+       "denialReason": "权限不足（需 P3 古史印证权能）：须完成高原外围（XII-10~13）全部主线、击败战帝且道痕 ≥ 40。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P4",
+       "order": 4,
+       "code": "P4",
+       "title": "十凶试锋权能",
+       "summary": "连破六凶并击退安澜仙帝态后授予，授权迎战祭道态安澜、启封祖庭门户并冲刺半步四/五重。",
+       "grantedCapabilities": [
+        "迎战【暗雾祭道 · 安澜】与剩余十凶，通行 XII-17 祖庭沉眠门户",
+        "执行 R29 内部突破：【半步祭道四重】【半步祭道五重】"
+       ],
+       "prerequisiteLevel": "P3",
+       "evidenceSummary": "击败至少 6 位十凶、击退安澜仙帝态、完成 XII-14/15 采样解析节点，且道痕感悟 ≥ 55。",
+       "denialReason": "权限不足（需 P4 十凶试锋权能）：须先击败 ≥6 位十凶、击退仙帝态安澜、完成采样分析且道痕 ≥ 55。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P5",
+       "order": 5,
+       "code": "P5",
+       "title": "轮回调查与核心准入权能",
+       "summary": "肃清十凶与祭道安澜后授予，准入高原核心外殿、古地府轮回源室谜题及半步祭道六重。",
+       "grantedCapabilities": [
+        "通行与探索古地府轮回源室（XII-H04）、破解古地府档案谜题并讨伐轮回伪主",
+        "执行复活研究主动动作：【古地府残印破译】",
+        "通行与探索高原核心前段（XII-18~19）并执行【半步祭道六重】突破"
+       ],
+       "prerequisiteLevel": "P4",
+       "evidenceSummary": "十凶全部肃清（10/10）、击退祭道安澜、完成 XII-17 门户启封，且道痕感悟 ≥ 80。",
+       "denialReason": "权限不足（需 P5 轮回调查与核心准入权能）：须完成十凶全部镇压、击退祭道安澜与第五篇缓冲主线。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P6",
+       "order": 6,
+       "code": "P6",
+       "title": "复活机制解析权能",
+       "summary": "完成核心外围双层测绘并攻破核心古殿首领后授予，准入核心深层（XII-20/21）与古地府归流互证。",
+       "grantedCapabilities": [
+        "通行与探索高原核心深层（XII-20~21）以解析复活回路与高原意识频谱",
+        "执行古地府暗线归流并入核心脉图（XII-H04）与核心双极互证",
+        "执行 R29 内部突破：【半步祭道七重】"
+       ],
+       "prerequisiteLevel": "P5",
+       "evidenceSummary": "完成 XII-18/19 核心外围全节点（含封锁阵网遥测与石殿矢谱标定）、击败核心古殿首领、主线 CH6 前段通关，且道痕感悟 ≥ 90。",
+       "denialReason": "权限不足（需 P6 复活机制解析权能）：须完成核心外围全探查闭环、击败核心古殿之主且道痕 ≥ 90。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P7",
+       "order": 7,
+       "code": "P7",
+       "title": "核心断脉认知与祭坛外围权能",
+       "summary": "完成核心外围 L1 与核心深层 L2 双极互证后授予，开放核心第三层断脉区域与祭坛外围通行（古地府为独立可选支线，不阻塞 P7）。",
+       "grantedCapabilities": [
+        "深入高原核心第三层【核心断脉区域】完成断脉坐标与封锁枢纽测绘",
+        "执行三路线高阶研究合成动作（原初深阶/复活终裁/高原意识终阶合成）",
+        "通行与探索黑暗祭坛外围（XII-22）并迎战祭坛护法安澜；执行【半步祭道八重】突破"
+       ],
+       "prerequisiteLevel": "P6",
+       "evidenceSummary": "完成 XII-18/19 核心外围 L1、XII-20/21 核心深层及双极互证、第六篇主线通关、意识 ≥ 75%、原初 ≥ 20%、复活 ≥ 60% 且道痕 ≥ 103（古地府支线可选）。",
+       "denialReason": "权限不足（需 P7 核心断脉与祭坛外围权能）：须完成核心外围 L1 与核心深层 L2 双极互证、第六篇主线、研究门槛且道痕 ≥ 103。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P8",
+       "order": 8,
+       "code": "P8",
+       "title": "六印会盟与十祖殿堂权能",
+       "summary": "集齐六大圣贤真印并清扫祭坛护法后授予，开放十祖遗忘殿堂与半步祭道九重极境。",
+       "grantedCapabilities": [
+        "通行与探索十祖遗忘殿堂（XII-23）并直面十大始祖",
+        "执行 R29 内部突破：【半步祭道九重】"
+       ],
+       "prerequisiteLevel": "P7",
+       "evidenceSummary": "完成 XII-22 圣贤会盟节点、击败护法安澜、集齐 6 枚圣贤印记，且道痕感悟 ≥ 120。",
+       "denialReason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P9",
+       "order": 9,
+       "code": "P9",
+       "title": "祭道初阶与终极祭坛准入权能",
+       "summary": "研究悉数跨过 75% 且镇压初尊始祖后授予，正式踏入祭道领域并取得终极祭坛准入资格。",
+       "grantedCapabilities": [
+        "执行 R29 内部突破：【祭道初成】【祭道稳固】",
+        "通行与探索终极地点【XII-24 原初终极祭坛】并探查铜棺余烬节点"
+       ],
+       "prerequisiteLevel": "P8",
+       "evidenceSummary": "至少镇压 1 位十大始祖、三条研究路线均 ≥ 75%，且道痕感悟 ≥ 130。",
+       "denialReason": "权限不足（需 P9 终极祭坛准入权能）：须镇压至少 1 位始祖、三项研究均 ≥ 75% 且道痕 ≥ 130。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P10",
+       "order": 10,
+       "code": "P10",
+       "title": "终极祭坛与破源统御权能",
+       "summary": "十祖悉数镇压、道痕满盈 150 且三项研究齐达深阶后授予最高权能，解锁祭道深耕与祭坛破源权限接口。",
+       "grantedCapabilities": [
+        "执行 R29 终阶突破：【祭道深耕】",
+        "满足未来【XII-24 原初终极祭坛】最高破源权限查询校验（待 Batch 4 祭坛状态机接入）"
+       ],
+       "prerequisiteLevel": "P9",
+       "evidenceSummary": "十位始祖全数镇压、完成 XII-23/24 核心探索、三项研究均 ≥ 90%，且道痕感悟达 150。",
+       "denialReason": "权限不足（需 P10 终极破源统御权能）：须十祖全数镇压、完成 XII-23/24 探查、三项研究均 ≥ 90% 且道痕达 150。",
+       "unlocked": true,
+       "isCurrent": true,
+       "isNextTarget": false
+      }
+     ],
+     "restrictedOperations": [
+      {
+       "label": "高原外围通行（XII-10）",
+       "domain": "map_travel",
+       "targetId": "xii_m10_grey_fog_border",
+       "requiredLevel": "P2",
+       "permitted": true
+      },
+      {
+       "label": "高密度 L2 原初样本解析",
+       "domain": "research_action",
+       "targetId": "act_res_pri_l2_analysis",
+       "requiredLevel": "P3",
+       "permitted": true
+      },
+      {
+       "label": "古地府轮回源室与解谜（XII-H04）",
+       "domain": "map_travel",
+       "targetId": "xii_h04_samsara_source_chamber",
+       "requiredLevel": "P5",
+       "permitted": true
+      },
+      {
+       "label": "深阶研究合成（L2/意识/复活终裁）",
+       "domain": "research_action",
+       "targetId": "act_res_con_final_synthesis",
+       "requiredLevel": "P7",
+       "permitted": true
+      },
+      {
+       "label": "终极祭坛准入（XII-24）",
+       "domain": "map_travel",
+       "targetId": "xii_m24_primordial_ultimate_altar",
+       "requiredLevel": "P9",
+       "permitted": true
+      },
+      {
+       "label": "R29 最高阶突破（祭道深耕）",
+       "domain": "r29_breakthrough",
+       "targetId": "r29_jidao_deep",
+       "requiredLevel": "P10",
+       "permitted": true
+      },
+      {
+       "label": "XII-24 终极祭坛破源权限接口",
+       "domain": "altar_final",
+       "targetId": "xii_m24_primordial_ultimate_altar",
+       "requiredLevel": "P10",
+       "permitted": true
+      }
+     ]
+    }
+   },
+   {
+    "tierId": "G6",
+    "label": "祭道最终高成长",
+    "stageId": "r29_jidao_deep",
+    "stageLabel": "祭道深耕",
+    "stageOrder": 12,
+    "realmMultiplier": 300,
+    "passiveCorruptionResist": 0.7,
+    "authorityLevel": "P10",
+    "daoTracedInsight": 150,
+    "research": {
+     "consciousnessPct": 100,
+     "primordialPct": 100,
+     "revivalPct": 100
+    },
+    "enhanceLevel": 20,
+    "gear": [
+     {
+      "slot": "weapon",
+      "itemId": "eq_v12_t3_jidao_origin_sword",
+      "name": "V12-T3·断源祭道剑",
+      "rarity": "primordial",
+      "enhanceLevel": 20,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶终局神兵（半步祭道 7~9 重 → 祭道境），留足功法、道树与强化成长余量。",
+      "itemSource": null
+     },
+     {
+      "slot": "top",
+      "itemId": "eq_v12_t3_ancestor_crown_armor",
+      "name": "V12-T3·万帝寂灭道铠",
+      "rarity": "primordial",
+      "enhanceLevel": 20,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶祭道重铠，副攻占同阶武器约 22.6%，承担十大始祖终局承伤重任。",
+      "itemSource": null
+     },
+     {
+      "slot": "cloak",
+      "itemId": "eq_v12_t2_fiends_guard_cloak",
+      "name": "V12-T2·十凶道韵战氅",
+      "rarity": "primordial",
+      "enhanceLevel": 20,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷二阶披风防具，副攻击严格 <= 22% 同阶武器，杜绝属性倒挂。",
+      "itemSource": null
+     },
+     {
+      "slot": "helmet",
+      "itemId": "eq_v12_t2_abyss_gaze_crown",
+      "name": "V12-T2·深渊洞微冠",
+      "rarity": "primordial",
+      "enhanceLevel": 20,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷二阶探索道冠（副攻 ≤20% 同阶武器）。【D-D 联动预留】穿戴且探索共鸣槽激活时，V12 探索计时加速 +8%（与影步溯源印共享 +25% 封顶）。",
+      "itemSource": null
+     },
+     {
+      "slot": "shoes",
+      "itemId": "eq_v12_t3_void_step_greaves",
+      "name": "V12-T3·踏雾断界靴",
+      "rarity": "primordial",
+      "enhanceLevel": 20,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶战靴，采用平坦身法点数 moveSpeed = 112，无误乘百分比问题。",
+      "itemSource": null
+     },
+     {
+      "slot": "belt",
+      "itemId": "eq_v12_t2_samsara_purify_belt",
+      "name": "V12-T2·净世束心带",
+      "rarity": "primordial",
+      "enhanceLevel": 20,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷二阶净蚀束心腰带（副攻 ≤17% 同阶武器）。【D-D 联动预留】危险 V12 地图统一环境乘区 0.90（先乘后封底 >=0.55）及在线净蚀丹额外稳固气血。",
+      "itemSource": null
+     },
+     {
+      "slot": "gloves",
+      "itemId": "eq_v12_t3_primal_shatter_gauntlets",
+      "name": "V12-T3·震源裂岳腕",
+      "rarity": "primordial",
+      "enhanceLevel": 20,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶裂岳重腕（副攻 9.8e22 严格 ≤ 同阶武器 25%）。【D-D 联动预留】穿戴且战斗槽激活时，对多阶段首领护盾态提供 offenseMult +0.06。",
+      "itemSource": null
+     },
+     {
+      "slot": "necklace",
+      "itemId": "eq_v12_t3_celestial_origin_pendant",
+      "name": "V12-T3·源初共鸣珏",
+      "rarity": "primordial",
+      "enhanceLevel": 20,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷三阶源初共鸣圣珏（副攻 ≤22% 同阶武器）。【D-D 联动预留】三槽全解锁且已装配至少两枚合法印刻时，η_mech.defenseTakenMult -0.04（不改 M_sys 与祭坛窗口）。",
+      "itemSource": null
+     },
+     {
+      "slot": "ring2",
+      "itemId": "eq_v12_t2_nether_account_ring",
+      "name": "V12-T2·幽冥归流戒",
+      "rarity": "primordial",
+      "enhanceLevel": 20,
+      "affixes": [
+       {
+        "id": "af_atk",
+        "stat": "atk",
+        "label": "攻击",
+        "value": 100
+       },
+       {
+        "id": "af_hp",
+        "stat": "maxHp",
+        "label": "气血",
+        "value": 100
+       },
+       {
+        "id": "af_def",
+        "stat": "def",
+        "label": "防御",
+        "value": 100
+       },
+       {
+        "id": "af_cd",
+        "stat": "critDmg",
+        "label": "暴伤",
+        "value": 0.2
+       }
+      ],
+      "itemKeys": [
+       "v12GearResonanceTier",
+       "description",
+       "sourceHint",
+       "sellPrice"
+      ],
+      "sourceText": "第十二卷二阶古地府秘戒（自动优先入 ring2/ring5/ring6，严禁覆盖历史关键戒）。【D-D 联动预留】古地府与核心深层环境乘区 0.92 与机制减伤 -0.05。",
+      "itemSource": null
+     }
+    ],
+    "statsSummary": {
+     "maxHp": 2.96156250001701e+30,
+     "maxQi": 8.42400000012e+25,
+     "atk": 8.658945360170589e+28,
+     "def": 2.9331315000106316e+29,
+     "attackSpeed": 3.2,
+     "hitRate": 0.9075,
+     "dodgeRate": 0.72,
+     "critRate": 0.85,
+     "critDmg": 3.48,
+     "counterDmg": 0
+    },
+    "panelMultipliers": {
+     "active": true,
+     "mRealm": 300,
+     "mGear": 12.5,
+     "mSys": 1.62,
+     "mPanel": 6075,
+     "stageDef": {
+      "id": "r29_jidao_deep",
+      "order": 12,
+      "baseRealmIndex": 29,
+      "phaseCategory": "jidao",
+      "tier": 10,
+      "halfJidaoLayer": 0,
+      "jidaoSubStage": "deep",
+      "label": "祭道深耕",
+      "nextStageId": null,
+      "realmMultiplier": 300,
+      "passiveCorruptionResist": 0.7
+     },
+     "xiandiSubStage": "peak",
+     "jidaoSubStage": "deep"
+    },
+    "mechFactorAncestor": {
+     "active": true,
+     "offenseMult": 1.19,
+     "defenseTakenMult": 0.91,
+     "reasonTag": "祭道机制适应"
+    },
+    "mechFactorPlateau": {
+     "active": true,
+     "offenseMult": 1.15,
+     "defenseTakenMult": 0.935,
+     "reasonTag": "祭道机制适应"
+    },
+    "ancestorCounterAttenuation": {
+     "shieldMult": 1,
+     "dmgReductionMult": 1,
+     "healMult": 1
+    },
+    "authorityOverview": {
+     "currentLevel": "P10",
+     "effectiveVerifiedLevel": "P10",
+     "currentSpec": {
+      "level": "P10",
+      "order": 10,
+      "code": "P10",
+      "title": "终极祭坛与破源统御权能",
+      "summary": "十祖悉数镇压、道痕满盈 150 且三项研究齐达深阶后授予最高权能，解锁祭道深耕与祭坛破源权限接口。",
+      "grantedCapabilities": [
+       "执行 R29 终阶突破：【祭道深耕】",
+       "满足未来【XII-24 原初终极祭坛】最高破源权限查询校验（待 Batch 4 祭坛状态机接入）"
+      ],
+      "prerequisiteLevel": "P9",
+      "evidenceSummary": "十位始祖全数镇压、完成 XII-23/24 核心探索、三项研究均 ≥ 90%，且道痕感悟达 150。",
+      "denialReason": "权限不足（需 P10 终极破源统御权能）：须十祖全数镇压、完成 XII-23/24 探查、三项研究均 ≥ 90% 且道痕达 150。"
+     },
+     "nextCheck": {
+      "currentLevel": "P10",
+      "nextLevel": null,
+      "nextSpec": null,
+      "canAdvance": false,
+      "isMaxLevel": true,
+      "checklist": [],
+      "unmetReasons": []
+     },
+     "tiers": [
+      {
+       "level": "P0",
+       "order": 0,
+       "code": "P0",
+       "title": "基础观测权能",
+       "summary": "初抵诡异高原外缘，开放三条并行主通道基础进入、探索与首领讨伐资格。",
+       "grantedCapabilities": [
+        "开启第十二卷《诡异高原》",
+        "通行与探索三条并行主通道（XII-01~09）及通道谜题/主线任务",
+        "保持 R29.0 仙帝初踏高原观测态"
+       ],
+       "prerequisiteLevel": null,
+       "evidenceSummary": "启用《完美遮天》Mod 且达到 R29 仙帝境并正式踏入第十二卷。",
+       "denialReason": "需先启用《完美遮天》Mod、登临 R29 仙帝境并正式开启第十二卷。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P1",
+       "order": 1,
+       "code": "P1",
+       "title": "通道破封权能",
+       "summary": "至少彻底贯通一条黑暗通道后授予，解锁仙帝内部沉淀、L1 原初碎片研究与古地府外段通行。",
+       "grantedCapabilities": [
+        "执行 R29 内部蜕变：【仙帝三道沉淀】与【仙帝极巅·半步临界】",
+        "执行原初研究主动动作：【原初碎片 L1 析出推演】",
+        "通行与探索古地府浅中层（XII-H01~H03）"
+       ],
+       "prerequisiteLevel": "P0",
+       "evidenceSummary": "至少完成 1 条主通道主线并击败对应通道镇守首领，且道痕感悟 ≥ 5。",
+       "denialReason": "权限不足（需 P1 通道破封权能）：请先在三条主通道中任一贯通并击败镇守首领、道痕 ≥ 5。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P2",
+       "order": 2,
+       "code": "P2",
+       "title": "外围越界权能",
+       "summary": "三条主通道全数合流后授予，准许越过灰雾边界进入高原外围并冲击半步祭道一重。",
+       "grantedCapabilities": [
+        "通行与探索高原外围区域（XII-10~13）及对应主线任务与节点",
+        "执行 R29 内部突破：【半步祭道一重】"
+       ],
+       "prerequisiteLevel": "P1",
+       "evidenceSummary": "三条主通道全数贯通且三名镇守首领全部击败，道痕感悟 ≥ 15。",
+       "denialReason": "权限不足（需 P2 外围越界权能）：须先贯通魂河/天帝葬坑/四极浮土全部三条通道，道痕 ≥ 15。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P3",
+       "order": 3,
+       "code": "P3",
+       "title": "古史印证权能",
+       "summary": "清查高原外围并见证荒之投影后授予，开放缓冲地带深探、L2 样本分析与半步二/三重突破。",
+       "grantedCapabilities": [
+        "通行与探索缓冲地带前段（XII-14~16）及前六名十凶与仙帝态安澜交锋",
+        "执行 R29 内部突破：【半步祭道二重】【半步祭道三重】",
+        "执行原初研究主动动作：【高密度原初样本 L2 解析】"
+       ],
+       "prerequisiteLevel": "P2",
+       "evidenceSummary": "完成 XII-13 荒影节点、击败外围战帝首领、完成第四篇外围主线，且道痕感悟 ≥ 40。",
+       "denialReason": "权限不足（需 P3 古史印证权能）：须完成高原外围（XII-10~13）全部主线、击败战帝且道痕 ≥ 40。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P4",
+       "order": 4,
+       "code": "P4",
+       "title": "十凶试锋权能",
+       "summary": "连破六凶并击退安澜仙帝态后授予，授权迎战祭道态安澜、启封祖庭门户并冲刺半步四/五重。",
+       "grantedCapabilities": [
+        "迎战【暗雾祭道 · 安澜】与剩余十凶，通行 XII-17 祖庭沉眠门户",
+        "执行 R29 内部突破：【半步祭道四重】【半步祭道五重】"
+       ],
+       "prerequisiteLevel": "P3",
+       "evidenceSummary": "击败至少 6 位十凶、击退安澜仙帝态、完成 XII-14/15 采样解析节点，且道痕感悟 ≥ 55。",
+       "denialReason": "权限不足（需 P4 十凶试锋权能）：须先击败 ≥6 位十凶、击退仙帝态安澜、完成采样分析且道痕 ≥ 55。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P5",
+       "order": 5,
+       "code": "P5",
+       "title": "轮回调查与核心准入权能",
+       "summary": "肃清十凶与祭道安澜后授予，准入高原核心外殿、古地府轮回源室谜题及半步祭道六重。",
+       "grantedCapabilities": [
+        "通行与探索古地府轮回源室（XII-H04）、破解古地府档案谜题并讨伐轮回伪主",
+        "执行复活研究主动动作：【古地府残印破译】",
+        "通行与探索高原核心前段（XII-18~19）并执行【半步祭道六重】突破"
+       ],
+       "prerequisiteLevel": "P4",
+       "evidenceSummary": "十凶全部肃清（10/10）、击退祭道安澜、完成 XII-17 门户启封，且道痕感悟 ≥ 80。",
+       "denialReason": "权限不足（需 P5 轮回调查与核心准入权能）：须完成十凶全部镇压、击退祭道安澜与第五篇缓冲主线。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P6",
+       "order": 6,
+       "code": "P6",
+       "title": "复活机制解析权能",
+       "summary": "完成核心外围双层测绘并攻破核心古殿首领后授予，准入核心深层（XII-20/21）与古地府归流互证。",
+       "grantedCapabilities": [
+        "通行与探索高原核心深层（XII-20~21）以解析复活回路与高原意识频谱",
+        "执行古地府暗线归流并入核心脉图（XII-H04）与核心双极互证",
+        "执行 R29 内部突破：【半步祭道七重】"
+       ],
+       "prerequisiteLevel": "P5",
+       "evidenceSummary": "完成 XII-18/19 核心外围全节点（含封锁阵网遥测与石殿矢谱标定）、击败核心古殿首领、主线 CH6 前段通关，且道痕感悟 ≥ 90。",
+       "denialReason": "权限不足（需 P6 复活机制解析权能）：须完成核心外围全探查闭环、击败核心古殿之主且道痕 ≥ 90。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P7",
+       "order": 7,
+       "code": "P7",
+       "title": "核心断脉认知与祭坛外围权能",
+       "summary": "完成核心外围 L1 与核心深层 L2 双极互证后授予，开放核心第三层断脉区域与祭坛外围通行（古地府为独立可选支线，不阻塞 P7）。",
+       "grantedCapabilities": [
+        "深入高原核心第三层【核心断脉区域】完成断脉坐标与封锁枢纽测绘",
+        "执行三路线高阶研究合成动作（原初深阶/复活终裁/高原意识终阶合成）",
+        "通行与探索黑暗祭坛外围（XII-22）并迎战祭坛护法安澜；执行【半步祭道八重】突破"
+       ],
+       "prerequisiteLevel": "P6",
+       "evidenceSummary": "完成 XII-18/19 核心外围 L1、XII-20/21 核心深层及双极互证、第六篇主线通关、意识 ≥ 75%、原初 ≥ 20%、复活 ≥ 60% 且道痕 ≥ 103（古地府支线可选）。",
+       "denialReason": "权限不足（需 P7 核心断脉与祭坛外围权能）：须完成核心外围 L1 与核心深层 L2 双极互证、第六篇主线、研究门槛且道痕 ≥ 103。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P8",
+       "order": 8,
+       "code": "P8",
+       "title": "六印会盟与十祖殿堂权能",
+       "summary": "集齐六大圣贤真印并清扫祭坛护法后授予，开放十祖遗忘殿堂与半步祭道九重极境。",
+       "grantedCapabilities": [
+        "通行与探索十祖遗忘殿堂（XII-23）并直面十大始祖",
+        "执行 R29 内部突破：【半步祭道九重】"
+       ],
+       "prerequisiteLevel": "P7",
+       "evidenceSummary": "完成 XII-22 圣贤会盟节点、击败护法安澜、集齐 6 枚圣贤印记，且道痕感悟 ≥ 120。",
+       "denialReason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P9",
+       "order": 9,
+       "code": "P9",
+       "title": "祭道初阶与终极祭坛准入权能",
+       "summary": "研究悉数跨过 75% 且镇压初尊始祖后授予，正式踏入祭道领域并取得终极祭坛准入资格。",
+       "grantedCapabilities": [
+        "执行 R29 内部突破：【祭道初成】【祭道稳固】",
+        "通行与探索终极地点【XII-24 原初终极祭坛】并探查铜棺余烬节点"
+       ],
+       "prerequisiteLevel": "P8",
+       "evidenceSummary": "至少镇压 1 位十大始祖、三条研究路线均 ≥ 75%，且道痕感悟 ≥ 130。",
+       "denialReason": "权限不足（需 P9 终极祭坛准入权能）：须镇压至少 1 位始祖、三项研究均 ≥ 75% 且道痕 ≥ 130。",
+       "unlocked": true,
+       "isCurrent": false,
+       "isNextTarget": false
+      },
+      {
+       "level": "P10",
+       "order": 10,
+       "code": "P10",
+       "title": "终极祭坛与破源统御权能",
+       "summary": "十祖悉数镇压、道痕满盈 150 且三项研究齐达深阶后授予最高权能，解锁祭道深耕与祭坛破源权限接口。",
+       "grantedCapabilities": [
+        "执行 R29 终阶突破：【祭道深耕】",
+        "满足未来【XII-24 原初终极祭坛】最高破源权限查询校验（待 Batch 4 祭坛状态机接入）"
+       ],
+       "prerequisiteLevel": "P9",
+       "evidenceSummary": "十位始祖全数镇压、完成 XII-23/24 核心探索、三项研究均 ≥ 90%，且道痕感悟达 150。",
+       "denialReason": "权限不足（需 P10 终极破源统御权能）：须十祖全数镇压、完成 XII-23/24 探查、三项研究均 ≥ 90% 且道痕达 150。",
+       "unlocked": true,
+       "isCurrent": true,
+       "isNextTarget": false
+      }
+     ],
+     "restrictedOperations": [
+      {
+       "label": "高原外围通行（XII-10）",
+       "domain": "map_travel",
+       "targetId": "xii_m10_grey_fog_border",
+       "requiredLevel": "P2",
+       "permitted": true
+      },
+      {
+       "label": "高密度 L2 原初样本解析",
+       "domain": "research_action",
+       "targetId": "act_res_pri_l2_analysis",
+       "requiredLevel": "P3",
+       "permitted": true
+      },
+      {
+       "label": "古地府轮回源室与解谜（XII-H04）",
+       "domain": "map_travel",
+       "targetId": "xii_h04_samsara_source_chamber",
+       "requiredLevel": "P5",
+       "permitted": true
+      },
+      {
+       "label": "深阶研究合成（L2/意识/复活终裁）",
+       "domain": "research_action",
+       "targetId": "act_res_con_final_synthesis",
+       "requiredLevel": "P7",
+       "permitted": true
+      },
+      {
+       "label": "终极祭坛准入（XII-24）",
+       "domain": "map_travel",
+       "targetId": "xii_m24_primordial_ultimate_altar",
+       "requiredLevel": "P9",
+       "permitted": true
+      },
+      {
+       "label": "R29 最高阶突破（祭道深耕）",
+       "domain": "r29_breakthrough",
+       "targetId": "r29_jidao_deep",
+       "requiredLevel": "P10",
+       "permitted": true
+      },
+      {
+       "label": "XII-24 终极祭坛破源权限接口",
+       "domain": "altar_final",
+       "targetId": "xii_m24_primordial_ultimate_altar",
+       "requiredLevel": "P10",
+       "permitted": true
+      }
+     ]
+    }
+   }
+  ],
+  "comparisonWithC04FixedPanel": {
+   "c04ImplBFixedBaseAtk": {
+    "low": 393120000001714,
+    "normal": 402105600001976,
+    "high": 409968000002244
+   },
+   "c04FinalRealPanel": {
+    "low": {
+     "hp": 1.195e+29,
+     "atk": 3.495e+27,
+     "def": 1.184e+28,
+     "aspd": 3.04
+    },
+    "normal": {
+     "hp": 1.433e+30,
+     "atk": 4.19e+28,
+     "def": 1.419e+29,
+     "aspd": 3.2
+    },
+    "high": {
+     "hp": 2.174e+30,
+     "atk": 6.356e+28,
+     "def": 2.153e+29,
+     "aspd": 3.2
+    }
+   },
+   "thisAuditG1": {
+    "note": "与 C04 Low 面板接近（同阶段半步祭道五重、同装备 +12）；差异来自 G1 道痕 103（合法 P7 门槛）使 M_sys 略高，实测 atk=3.531e27 / def=1.196e28 / hp=1.208e29。",
+    "atk": 3.53106327983886e+27,
+    "def": 1.1961125176059119e+28,
+    "hp": 1.2077065000094589e+29
+   },
+   "differenceExplanation": "C04 IMPL-B 固定面板使用 r29Atk≈3.93e14 基数注入（脱离 computeDerivedStats，用于隔离高数值溢出）；C04 FINAL 真实面板以 9 件 T2/T3 装备+强化+词缀+道痕经 computeDerivedStats 得到 1e27–1e29 量级。本次六档真实面板处于 3.5e27–8.66e28 攻击量级，与 C04 FINAL 一致但与 IMPL-B 固定面板相差 13–15 个数量级。"
+  },
+  "unverifiedElements": [
+   "未从零重放核心五图→祭道境完整成长路线（仅以生产函数 + 合法配置构造输入）。",
+   "强化资源成本未在本轮逐级核算（装备 ID/词缀合法，强化等级按生产公式设定；完整成本链属经济核查延伸）。"
+  ],
+  "limitationsHint": "「合法配置构造测试面板」而非「真实完整成长路线」；G2–G6 的道痕/研究/权限证据由测试夹具注入，未逐项重跑 C03/C04 全部探索结算。"
+ },
+ "limitations": [
+  "强化等级与词缀按 CONTENT-04 FINAL 同构模板设定（+12/+14/+15/+16/+20/+20，四条词缀 af_atk/af_hp/af_def/af_cd）；实际强化资源成本未在面板中计算（见未验证事项）。"
+ ]
+}

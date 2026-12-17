@@ -1,0 +1,4187 @@
+{
+ "generatedAt": 1797508800000,
+ "seeds": 20261217,
+ "simTimeCapSec": 300,
+ "rows": [
+  {
+   "tierId": "G1",
+   "bossId": "v12_boss_anlan_altar_protector",
+   "bossName": "祭道·安澜（祭坛护法）",
+   "kind": "altar_protector",
+   "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+   "requiredAuthorityMap": "P7",
+   "requiredAuthorityBoss": "P7",
+   "effectiveRespawnSec": 3600,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 19.66,
+    "won": true,
+    "elapsedSec": 0.4,
+    "phasesTriggered": 1,
+    "playerHpAfter": 1.2077065000094589e+29,
+    "playerHpMin": 1.2077065000094589e+29,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 1.2077065000094589e+29,
+    "maxQi": 6.1776000001200004e+25,
+    "atk": 3.53106327983886e+27,
+    "def": 1.1961125176059119e+28,
+    "attackSpeed": 3.04,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P7",
+     "current": "P7",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P7",
+     "current": "P7",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G1",
+   "bossId": "v12_boss_ancestor_01_gaoyang",
+   "bossName": "诡异始祖·高阳",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "BLOCKED_BY_AUTHORITY",
+   "blocker": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）",
+   "run": null,
+   "initialStats": {
+    "maxHp": 1.2077065000094589e+29,
+    "maxQi": 6.1776000001200004e+25,
+    "atk": 3.53106327983886e+27,
+    "def": 1.1961125176059119e+28,
+    "attackSpeed": 3.04,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    },
+    "boss": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    }
+   }
+  },
+  {
+   "tierId": "G1",
+   "bossId": "v12_boss_ancestor_02_cangyuan",
+   "bossName": "诡异始祖·沧渊",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "BLOCKED_BY_AUTHORITY",
+   "blocker": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）",
+   "run": null,
+   "initialStats": {
+    "maxHp": 1.2077065000094589e+29,
+    "maxQi": 6.1776000001200004e+25,
+    "atk": 3.53106327983886e+27,
+    "def": 1.1961125176059119e+28,
+    "attackSpeed": 3.04,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    },
+    "boss": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    }
+   }
+  },
+  {
+   "tierId": "G1",
+   "bossId": "v12_boss_ancestor_03_moshu",
+   "bossName": "诡异始祖·墨殊",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "BLOCKED_BY_AUTHORITY",
+   "blocker": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）",
+   "run": null,
+   "initialStats": {
+    "maxHp": 1.2077065000094589e+29,
+    "maxQi": 6.1776000001200004e+25,
+    "atk": 3.53106327983886e+27,
+    "def": 1.1961125176059119e+28,
+    "attackSpeed": 3.04,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    },
+    "boss": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    }
+   }
+  },
+  {
+   "tierId": "G1",
+   "bossId": "v12_boss_ancestor_04_qijin",
+   "bossName": "诡异始祖·祁烬",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "BLOCKED_BY_AUTHORITY",
+   "blocker": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）",
+   "run": null,
+   "initialStats": {
+    "maxHp": 1.2077065000094589e+29,
+    "maxQi": 6.1776000001200004e+25,
+    "atk": 3.53106327983886e+27,
+    "def": 1.1961125176059119e+28,
+    "attackSpeed": 3.04,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    },
+    "boss": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    }
+   }
+  },
+  {
+   "tierId": "G1",
+   "bossId": "v12_boss_ancestor_05_huanyou",
+   "bossName": "诡异始祖·桓幽",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "BLOCKED_BY_AUTHORITY",
+   "blocker": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）",
+   "run": null,
+   "initialStats": {
+    "maxHp": 1.2077065000094589e+29,
+    "maxQi": 6.1776000001200004e+25,
+    "atk": 3.53106327983886e+27,
+    "def": 1.1961125176059119e+28,
+    "attackSpeed": 3.04,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    },
+    "boss": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    }
+   }
+  },
+  {
+   "tierId": "G1",
+   "bossId": "v12_boss_ancestor_06_loushang",
+   "bossName": "诡异始祖·娄殇",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "BLOCKED_BY_AUTHORITY",
+   "blocker": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）",
+   "run": null,
+   "initialStats": {
+    "maxHp": 1.2077065000094589e+29,
+    "maxQi": 6.1776000001200004e+25,
+    "atk": 3.53106327983886e+27,
+    "def": 1.1961125176059119e+28,
+    "attackSpeed": 3.04,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    },
+    "boss": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    }
+   }
+  },
+  {
+   "tierId": "G1",
+   "bossId": "v12_boss_ancestor_07_mingyan",
+   "bossName": "诡异始祖·冥衍",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "BLOCKED_BY_AUTHORITY",
+   "blocker": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）",
+   "run": null,
+   "initialStats": {
+    "maxHp": 1.2077065000094589e+29,
+    "maxQi": 6.1776000001200004e+25,
+    "atk": 3.53106327983886e+27,
+    "def": 1.1961125176059119e+28,
+    "attackSpeed": 3.04,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    },
+    "boss": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    }
+   }
+  },
+  {
+   "tierId": "G1",
+   "bossId": "v12_boss_ancestor_08_xue",
+   "bossName": "诡异始祖·胥厄",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "BLOCKED_BY_AUTHORITY",
+   "blocker": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）",
+   "run": null,
+   "initialStats": {
+    "maxHp": 1.2077065000094589e+29,
+    "maxQi": 6.1776000001200004e+25,
+    "atk": 3.53106327983886e+27,
+    "def": 1.1961125176059119e+28,
+    "attackSpeed": 3.04,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    },
+    "boss": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    }
+   }
+  },
+  {
+   "tierId": "G1",
+   "bossId": "v12_boss_ancestor_09_chaoji",
+   "bossName": "诡异始祖·晁寂",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "BLOCKED_BY_AUTHORITY",
+   "blocker": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）",
+   "run": null,
+   "initialStats": {
+    "maxHp": 1.2077065000094589e+29,
+    "maxQi": 6.1776000001200004e+25,
+    "atk": 3.53106327983886e+27,
+    "def": 1.1961125176059119e+28,
+    "attackSpeed": 3.04,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    },
+    "boss": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    }
+   }
+  },
+  {
+   "tierId": "G1",
+   "bossId": "v12_boss_ancestor_10_kuihuang",
+   "bossName": "诡异始祖·夔荒",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "BLOCKED_BY_AUTHORITY",
+   "blocker": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）",
+   "run": null,
+   "initialStats": {
+    "maxHp": 1.2077065000094589e+29,
+    "maxQi": 6.1776000001200004e+25,
+    "atk": 3.53106327983886e+27,
+    "def": 1.1961125176059119e+28,
+    "attackSpeed": 3.04,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    },
+    "boss": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    }
+   }
+  },
+  {
+   "tierId": "G1",
+   "bossId": "v12_boss_plateau_consciousness",
+   "bossName": "高原意识（原初终极祭坛）",
+   "kind": "plateau_consciousness",
+   "mapId": "xii_m24_primordial_ultimate_altar",
+   "requiredAuthorityMap": "P9",
+   "requiredAuthorityBoss": "P10",
+   "effectiveRespawnSec": 5400,
+   "status": "BLOCKED_BY_AUTHORITY",
+   "blocker": "权限不足（需 P10 终极破源统御权能）：须十祖全数镇压、完成 XII-23/24 探查、三项研究均 ≥ 90% 且道痕达 150。（当前权能 P7，操作要求 P10）",
+   "run": null,
+   "initialStats": {
+    "maxHp": 1.2077065000094589e+29,
+    "maxQi": 6.1776000001200004e+25,
+    "atk": 3.53106327983886e+27,
+    "def": 1.1961125176059119e+28,
+    "attackSpeed": 3.04,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": false,
+     "required": "P9",
+     "current": "P7",
+     "reason": "权限不足（需 P9 终极祭坛准入权能）：须镇压至少 1 位始祖、三项研究均 ≥ 75% 且道痕 ≥ 130。（当前权能 P7，操作要求 P9）"
+    },
+    "boss": {
+     "ok": false,
+     "required": "P10",
+     "current": "P7",
+     "reason": "权限不足（需 P10 终极破源统御权能）：须十祖全数镇压、完成 XII-23/24 探查、三项研究均 ≥ 90% 且道痕达 150。（当前权能 P7，操作要求 P10）"
+    }
+   },
+   "finalBattleSetup": {
+    "ok": false,
+    "steps": [
+     {
+      "step": "canTravelVolume12Map(M24)",
+      "ok": false,
+      "reason": "权限不足（需 P9 终极祭坛准入权能）：须镇压至少 1 位始祖、三项研究均 ≥ 75% 且道痕 ≥ 130。（当前权能 P7，操作要求 P9）"
+     }
+    ]
+   }
+  },
+  {
+   "tierId": "G2",
+   "bossId": "v12_boss_anlan_altar_protector",
+   "bossName": "祭道·安澜（祭坛护法）",
+   "kind": "altar_protector",
+   "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+   "requiredAuthorityMap": "P7",
+   "requiredAuthorityBoss": "P7",
+   "effectiveRespawnSec": 3600,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 9.14,
+    "won": true,
+    "elapsedSec": 0.4,
+    "phasesTriggered": 1,
+    "playerHpAfter": 5.569200000039986e+29,
+    "playerHpMin": 5.569200000039986e+29,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 5.569200000039986e+29,
+    "maxQi": 6.739200000120002e+25,
+    "atk": 1.6283093299600985e+28,
+    "def": 5.515735680024991e+28,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P7",
+     "current": "P7",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P7",
+     "current": "P7",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G2",
+   "bossId": "v12_boss_ancestor_01_gaoyang",
+   "bossName": "诡异始祖·高阳",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "BLOCKED_BY_AUTHORITY",
+   "blocker": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）",
+   "run": null,
+   "initialStats": {
+    "maxHp": 5.569200000039986e+29,
+    "maxQi": 6.739200000120002e+25,
+    "atk": 1.6283093299600985e+28,
+    "def": 5.515735680024991e+28,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    },
+    "boss": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    }
+   }
+  },
+  {
+   "tierId": "G2",
+   "bossId": "v12_boss_ancestor_02_cangyuan",
+   "bossName": "诡异始祖·沧渊",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "BLOCKED_BY_AUTHORITY",
+   "blocker": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）",
+   "run": null,
+   "initialStats": {
+    "maxHp": 5.569200000039986e+29,
+    "maxQi": 6.739200000120002e+25,
+    "atk": 1.6283093299600985e+28,
+    "def": 5.515735680024991e+28,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    },
+    "boss": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    }
+   }
+  },
+  {
+   "tierId": "G2",
+   "bossId": "v12_boss_ancestor_03_moshu",
+   "bossName": "诡异始祖·墨殊",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "BLOCKED_BY_AUTHORITY",
+   "blocker": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）",
+   "run": null,
+   "initialStats": {
+    "maxHp": 5.569200000039986e+29,
+    "maxQi": 6.739200000120002e+25,
+    "atk": 1.6283093299600985e+28,
+    "def": 5.515735680024991e+28,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    },
+    "boss": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    }
+   }
+  },
+  {
+   "tierId": "G2",
+   "bossId": "v12_boss_ancestor_04_qijin",
+   "bossName": "诡异始祖·祁烬",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "BLOCKED_BY_AUTHORITY",
+   "blocker": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）",
+   "run": null,
+   "initialStats": {
+    "maxHp": 5.569200000039986e+29,
+    "maxQi": 6.739200000120002e+25,
+    "atk": 1.6283093299600985e+28,
+    "def": 5.515735680024991e+28,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    },
+    "boss": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    }
+   }
+  },
+  {
+   "tierId": "G2",
+   "bossId": "v12_boss_ancestor_05_huanyou",
+   "bossName": "诡异始祖·桓幽",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "BLOCKED_BY_AUTHORITY",
+   "blocker": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）",
+   "run": null,
+   "initialStats": {
+    "maxHp": 5.569200000039986e+29,
+    "maxQi": 6.739200000120002e+25,
+    "atk": 1.6283093299600985e+28,
+    "def": 5.515735680024991e+28,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    },
+    "boss": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    }
+   }
+  },
+  {
+   "tierId": "G2",
+   "bossId": "v12_boss_ancestor_06_loushang",
+   "bossName": "诡异始祖·娄殇",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "BLOCKED_BY_AUTHORITY",
+   "blocker": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）",
+   "run": null,
+   "initialStats": {
+    "maxHp": 5.569200000039986e+29,
+    "maxQi": 6.739200000120002e+25,
+    "atk": 1.6283093299600985e+28,
+    "def": 5.515735680024991e+28,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    },
+    "boss": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    }
+   }
+  },
+  {
+   "tierId": "G2",
+   "bossId": "v12_boss_ancestor_07_mingyan",
+   "bossName": "诡异始祖·冥衍",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "BLOCKED_BY_AUTHORITY",
+   "blocker": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）",
+   "run": null,
+   "initialStats": {
+    "maxHp": 5.569200000039986e+29,
+    "maxQi": 6.739200000120002e+25,
+    "atk": 1.6283093299600985e+28,
+    "def": 5.515735680024991e+28,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    },
+    "boss": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    }
+   }
+  },
+  {
+   "tierId": "G2",
+   "bossId": "v12_boss_ancestor_08_xue",
+   "bossName": "诡异始祖·胥厄",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "BLOCKED_BY_AUTHORITY",
+   "blocker": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）",
+   "run": null,
+   "initialStats": {
+    "maxHp": 5.569200000039986e+29,
+    "maxQi": 6.739200000120002e+25,
+    "atk": 1.6283093299600985e+28,
+    "def": 5.515735680024991e+28,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    },
+    "boss": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    }
+   }
+  },
+  {
+   "tierId": "G2",
+   "bossId": "v12_boss_ancestor_09_chaoji",
+   "bossName": "诡异始祖·晁寂",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "BLOCKED_BY_AUTHORITY",
+   "blocker": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）",
+   "run": null,
+   "initialStats": {
+    "maxHp": 5.569200000039986e+29,
+    "maxQi": 6.739200000120002e+25,
+    "atk": 1.6283093299600985e+28,
+    "def": 5.515735680024991e+28,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    },
+    "boss": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    }
+   }
+  },
+  {
+   "tierId": "G2",
+   "bossId": "v12_boss_ancestor_10_kuihuang",
+   "bossName": "诡异始祖·夔荒",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "BLOCKED_BY_AUTHORITY",
+   "blocker": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）",
+   "run": null,
+   "initialStats": {
+    "maxHp": 5.569200000039986e+29,
+    "maxQi": 6.739200000120002e+25,
+    "atk": 1.6283093299600985e+28,
+    "def": 5.515735680024991e+28,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    },
+    "boss": {
+     "ok": false,
+     "required": "P8",
+     "current": "P7",
+     "reason": "权限不足（需 P8 十祖殿堂权能）：须完成祭坛外围会盟、击败护法安澜、集齐 6 枚圣贤印记且道痕 ≥ 120。（当前权能 P7，操作要求 P8）"
+    }
+   }
+  },
+  {
+   "tierId": "G2",
+   "bossId": "v12_boss_plateau_consciousness",
+   "bossName": "高原意识（原初终极祭坛）",
+   "kind": "plateau_consciousness",
+   "mapId": "xii_m24_primordial_ultimate_altar",
+   "requiredAuthorityMap": "P9",
+   "requiredAuthorityBoss": "P10",
+   "effectiveRespawnSec": 5400,
+   "status": "BLOCKED_BY_AUTHORITY",
+   "blocker": "权限不足（需 P10 终极破源统御权能）：须十祖全数镇压、完成 XII-23/24 探查、三项研究均 ≥ 90% 且道痕达 150。（当前权能 P7，操作要求 P10）",
+   "run": null,
+   "initialStats": {
+    "maxHp": 5.569200000039986e+29,
+    "maxQi": 6.739200000120002e+25,
+    "atk": 1.6283093299600985e+28,
+    "def": 5.515735680024991e+28,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": false,
+     "required": "P9",
+     "current": "P7",
+     "reason": "权限不足（需 P9 终极祭坛准入权能）：须镇压至少 1 位始祖、三项研究均 ≥ 75% 且道痕 ≥ 130。（当前权能 P7，操作要求 P9）"
+    },
+    "boss": {
+     "ok": false,
+     "required": "P10",
+     "current": "P7",
+     "reason": "权限不足（需 P10 终极破源统御权能）：须十祖全数镇压、完成 XII-23/24 探查、三项研究均 ≥ 90% 且道痕达 150。（当前权能 P7，操作要求 P10）"
+    }
+   },
+   "finalBattleSetup": {
+    "ok": false,
+    "steps": [
+     {
+      "step": "canTravelVolume12Map(M24)",
+      "ok": false,
+      "reason": "权限不足（需 P9 终极祭坛准入权能）：须镇压至少 1 位始祖、三项研究均 ≥ 75% 且道痕 ≥ 130。（当前权能 P7，操作要求 P9）"
+     }
+    ]
+   }
+  },
+  {
+   "tierId": "G3",
+   "bossId": "v12_boss_anlan_altar_protector",
+   "bossName": "祭道·安澜（祭坛护法）",
+   "kind": "altar_protector",
+   "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+   "requiredAuthorityMap": "P7",
+   "requiredAuthorityBoss": "P7",
+   "effectiveRespawnSec": 3600,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 13.19,
+    "won": true,
+    "elapsedSec": 0.4,
+    "phasesTriggered": 1,
+    "playerHpAfter": 1.0400000000071682e+30,
+    "playerHpMin": 1.0400000000071682e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 1.0400000000071682e+30,
+    "maxQi": 7.0200000001200005e+25,
+    "atk": 3.0407270400718847e+28,
+    "def": 1.03001600000448e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P7",
+     "current": "P8",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P7",
+     "current": "P8",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G3",
+   "bossId": "v12_boss_ancestor_01_gaoyang",
+   "bossName": "诡异始祖·高阳",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 33.92,
+    "won": true,
+    "elapsedSec": 4.2,
+    "phasesTriggered": 3,
+    "playerHpAfter": 1.0400000000071682e+30,
+    "playerHpMin": 1.0400000000071682e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 1.0400000000071682e+30,
+    "maxQi": 7.0200000001200005e+25,
+    "atk": 3.0407270400718847e+28,
+    "def": 1.03001600000448e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P8",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P8",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G3",
+   "bossId": "v12_boss_ancestor_02_cangyuan",
+   "bossName": "诡异始祖·沧渊",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 19.19,
+    "won": true,
+    "elapsedSec": 2.1,
+    "phasesTriggered": 3,
+    "playerHpAfter": 1.0400000000071682e+30,
+    "playerHpMin": 1.0400000000071682e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 1.0400000000071682e+30,
+    "maxQi": 7.0200000001200005e+25,
+    "atk": 3.0407270400718847e+28,
+    "def": 1.03001600000448e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P8",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P8",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G3",
+   "bossId": "v12_boss_ancestor_03_moshu",
+   "bossName": "诡异始祖·墨殊",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 23.8,
+    "won": true,
+    "elapsedSec": 3.5,
+    "phasesTriggered": 3,
+    "playerHpAfter": 1.0400000000071682e+30,
+    "playerHpMin": 1.0400000000071682e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 1.0400000000071682e+30,
+    "maxQi": 7.0200000001200005e+25,
+    "atk": 3.0407270400718847e+28,
+    "def": 1.03001600000448e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P8",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P8",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G3",
+   "bossId": "v12_boss_ancestor_04_qijin",
+   "bossName": "诡异始祖·祁烬",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 15.02,
+    "won": true,
+    "elapsedSec": 2.5,
+    "phasesTriggered": 3,
+    "playerHpAfter": 1.0400000000071682e+30,
+    "playerHpMin": 1.0400000000071682e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 1.0400000000071682e+30,
+    "maxQi": 7.0200000001200005e+25,
+    "atk": 3.0407270400718847e+28,
+    "def": 1.03001600000448e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P8",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P8",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G3",
+   "bossId": "v12_boss_ancestor_05_huanyou",
+   "bossName": "诡异始祖·桓幽",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 11.96,
+    "won": true,
+    "elapsedSec": 3.2,
+    "phasesTriggered": 3,
+    "playerHpAfter": 1.0400000000071682e+30,
+    "playerHpMin": 1.0400000000071682e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 1.0400000000071682e+30,
+    "maxQi": 7.0200000001200005e+25,
+    "atk": 3.0407270400718847e+28,
+    "def": 1.03001600000448e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P8",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P8",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G3",
+   "bossId": "v12_boss_ancestor_06_loushang",
+   "bossName": "诡异始祖·娄殇",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 15.58,
+    "won": true,
+    "elapsedSec": 2.8,
+    "phasesTriggered": 3,
+    "playerHpAfter": 1.0400000000071682e+30,
+    "playerHpMin": 1.0400000000071682e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 1.0400000000071682e+30,
+    "maxQi": 7.0200000001200005e+25,
+    "atk": 3.0407270400718847e+28,
+    "def": 1.03001600000448e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P8",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P8",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G3",
+   "bossId": "v12_boss_ancestor_07_mingyan",
+   "bossName": "诡异始祖·冥衍",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 11.61,
+    "won": true,
+    "elapsedSec": 3.2,
+    "phasesTriggered": 3,
+    "playerHpAfter": 1.0400000000071682e+30,
+    "playerHpMin": 1.0400000000071682e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 1.0400000000071682e+30,
+    "maxQi": 7.0200000001200005e+25,
+    "atk": 3.0407270400718847e+28,
+    "def": 1.03001600000448e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P8",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P8",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G3",
+   "bossId": "v12_boss_ancestor_08_xue",
+   "bossName": "诡异始祖·胥厄",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 15.13,
+    "won": true,
+    "elapsedSec": 4.9,
+    "phasesTriggered": 3,
+    "playerHpAfter": 1.0400000000071682e+30,
+    "playerHpMin": 1.0400000000071682e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 1.0400000000071682e+30,
+    "maxQi": 7.0200000001200005e+25,
+    "atk": 3.0407270400718847e+28,
+    "def": 1.03001600000448e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P8",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P8",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G3",
+   "bossId": "v12_boss_ancestor_09_chaoji",
+   "bossName": "诡异始祖·晁寂",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 15.46,
+    "won": true,
+    "elapsedSec": 4.9,
+    "phasesTriggered": 3,
+    "playerHpAfter": 1.0400000000071682e+30,
+    "playerHpMin": 1.0400000000071682e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 1.0400000000071682e+30,
+    "maxQi": 7.0200000001200005e+25,
+    "atk": 3.0407270400718847e+28,
+    "def": 1.03001600000448e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P8",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P8",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G3",
+   "bossId": "v12_boss_ancestor_10_kuihuang",
+   "bossName": "诡异始祖·夔荒",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 48.88,
+    "won": true,
+    "elapsedSec": 23.1,
+    "phasesTriggered": 3,
+    "playerHpAfter": 1.0400000000071682e+30,
+    "playerHpMin": 1.0394810974471951e+30,
+    "hpRemainingRatio": 0.9995,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 1.0400000000071682e+30,
+    "maxQi": 7.0200000001200005e+25,
+    "atk": 3.0407270400718847e+28,
+    "def": 1.03001600000448e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P8",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P8",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G3",
+   "bossId": "v12_boss_plateau_consciousness",
+   "bossName": "高原意识（原初终极祭坛）",
+   "kind": "plateau_consciousness",
+   "mapId": "xii_m24_primordial_ultimate_altar",
+   "requiredAuthorityMap": "P9",
+   "requiredAuthorityBoss": "P10",
+   "effectiveRespawnSec": 5400,
+   "status": "BLOCKED_BY_AUTHORITY",
+   "blocker": "权限不足（需 P10 终极破源统御权能）：须十祖全数镇压、完成 XII-23/24 探查、三项研究均 ≥ 90% 且道痕达 150。（当前权能 P8，操作要求 P10）",
+   "run": null,
+   "initialStats": {
+    "maxHp": 1.0400000000071682e+30,
+    "maxQi": 7.0200000001200005e+25,
+    "atk": 3.0407270400718847e+28,
+    "def": 1.03001600000448e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": false,
+     "required": "P9",
+     "current": "P8",
+     "reason": "权限不足（需 P9 终极祭坛准入权能）：须镇压至少 1 位始祖、三项研究均 ≥ 75% 且道痕 ≥ 130。（当前权能 P8，操作要求 P9）"
+    },
+    "boss": {
+     "ok": false,
+     "required": "P10",
+     "current": "P8",
+     "reason": "权限不足（需 P10 终极破源统御权能）：须十祖全数镇压、完成 XII-23/24 探查、三项研究均 ≥ 90% 且道痕达 150。（当前权能 P8，操作要求 P10）"
+    }
+   },
+   "finalBattleSetup": {
+    "ok": false,
+    "steps": [
+     {
+      "step": "canTravelVolume12Map(M24)",
+      "ok": false,
+      "reason": "权限不足（需 P9 终极祭坛准入权能）：须镇压至少 1 位始祖、三项研究均 ≥ 75% 且道痕 ≥ 130。（当前权能 P8，操作要求 P9）"
+     }
+    ]
+   }
+  },
+  {
+   "tierId": "G4",
+   "bossId": "v12_boss_anlan_altar_protector",
+   "bossName": "祭道·安澜（祭坛护法）",
+   "kind": "altar_protector",
+   "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+   "requiredAuthorityMap": "P7",
+   "requiredAuthorityBoss": "P7",
+   "effectiveRespawnSec": 3600,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 19.32,
+    "won": true,
+    "elapsedSec": 0.4,
+    "phasesTriggered": 1,
+    "playerHpAfter": 1.6135275000106934e+30,
+    "playerHpMin": 1.6135275000106934e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 1.6135275000106934e+30,
+    "maxQi": 7.300800000120001e+25,
+    "atk": 4.717592979947239e+28,
+    "def": 1.5980376360066834e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P7",
+     "current": "P9",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P7",
+     "current": "P9",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G4",
+   "bossId": "v12_boss_ancestor_01_gaoyang",
+   "bossName": "诡异始祖·高阳",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 46.29,
+    "won": true,
+    "elapsedSec": 4.2,
+    "phasesTriggered": 3,
+    "playerHpAfter": 1.6135275000106934e+30,
+    "playerHpMin": 1.6135275000106934e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 1.6135275000106934e+30,
+    "maxQi": 7.300800000120001e+25,
+    "atk": 4.717592979947239e+28,
+    "def": 1.5980376360066834e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P9",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P9",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G4",
+   "bossId": "v12_boss_ancestor_02_cangyuan",
+   "bossName": "诡异始祖·沧渊",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 20.31,
+    "won": true,
+    "elapsedSec": 2.1,
+    "phasesTriggered": 3,
+    "playerHpAfter": 1.6135275000106934e+30,
+    "playerHpMin": 1.6135275000106934e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 1.6135275000106934e+30,
+    "maxQi": 7.300800000120001e+25,
+    "atk": 4.717592979947239e+28,
+    "def": 1.5980376360066834e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P9",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P9",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G4",
+   "bossId": "v12_boss_ancestor_03_moshu",
+   "bossName": "诡异始祖·墨殊",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 25.56,
+    "won": true,
+    "elapsedSec": 3.5,
+    "phasesTriggered": 3,
+    "playerHpAfter": 1.6135275000106934e+30,
+    "playerHpMin": 1.6135275000106934e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 1.6135275000106934e+30,
+    "maxQi": 7.300800000120001e+25,
+    "atk": 4.717592979947239e+28,
+    "def": 1.5980376360066834e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P9",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P9",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G4",
+   "bossId": "v12_boss_ancestor_04_qijin",
+   "bossName": "诡异始祖·祁烬",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 19.29,
+    "won": true,
+    "elapsedSec": 2.1,
+    "phasesTriggered": 3,
+    "playerHpAfter": 1.6135275000106934e+30,
+    "playerHpMin": 1.6135275000106934e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 1.6135275000106934e+30,
+    "maxQi": 7.300800000120001e+25,
+    "atk": 4.717592979947239e+28,
+    "def": 1.5980376360066834e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P9",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P9",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G4",
+   "bossId": "v12_boss_ancestor_05_huanyou",
+   "bossName": "诡异始祖·桓幽",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 20.01,
+    "won": true,
+    "elapsedSec": 2.5,
+    "phasesTriggered": 3,
+    "playerHpAfter": 1.6135275000106934e+30,
+    "playerHpMin": 1.6135275000106934e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 1.6135275000106934e+30,
+    "maxQi": 7.300800000120001e+25,
+    "atk": 4.717592979947239e+28,
+    "def": 1.5980376360066834e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P9",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P9",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G4",
+   "bossId": "v12_boss_ancestor_06_loushang",
+   "bossName": "诡异始祖·娄殇",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 19.68,
+    "won": true,
+    "elapsedSec": 2.1,
+    "phasesTriggered": 3,
+    "playerHpAfter": 1.6135275000106934e+30,
+    "playerHpMin": 1.6135275000106934e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 1.6135275000106934e+30,
+    "maxQi": 7.300800000120001e+25,
+    "atk": 4.717592979947239e+28,
+    "def": 1.5980376360066834e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P9",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P9",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G4",
+   "bossId": "v12_boss_ancestor_07_mingyan",
+   "bossName": "诡异始祖·冥衍",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 25.87,
+    "won": true,
+    "elapsedSec": 3.2,
+    "phasesTriggered": 3,
+    "playerHpAfter": 1.6135275000106934e+30,
+    "playerHpMin": 1.6135275000106934e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 1.6135275000106934e+30,
+    "maxQi": 7.300800000120001e+25,
+    "atk": 4.717592979947239e+28,
+    "def": 1.5980376360066834e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P9",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P9",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G4",
+   "bossId": "v12_boss_ancestor_08_xue",
+   "bossName": "诡异始祖·胥厄",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 29.34,
+    "won": true,
+    "elapsedSec": 4.2,
+    "phasesTriggered": 3,
+    "playerHpAfter": 1.6135275000106934e+30,
+    "playerHpMin": 1.6135275000106934e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 1.6135275000106934e+30,
+    "maxQi": 7.300800000120001e+25,
+    "atk": 4.717592979947239e+28,
+    "def": 1.5980376360066834e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P9",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P9",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G4",
+   "bossId": "v12_boss_ancestor_09_chaoji",
+   "bossName": "诡异始祖·晁寂",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 33.93,
+    "won": true,
+    "elapsedSec": 4.9,
+    "phasesTriggered": 3,
+    "playerHpAfter": 1.6135275000106934e+30,
+    "playerHpMin": 1.6135275000106934e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 1.6135275000106934e+30,
+    "maxQi": 7.300800000120001e+25,
+    "atk": 4.717592979947239e+28,
+    "def": 1.5980376360066834e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P9",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P9",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G4",
+   "bossId": "v12_boss_ancestor_10_kuihuang",
+   "bossName": "诡异始祖·夔荒",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 110.53,
+    "won": true,
+    "elapsedSec": 23.1,
+    "phasesTriggered": 3,
+    "playerHpAfter": 1.6135275000106934e+30,
+    "playerHpMin": 1.6135275000106934e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 1.6135275000106934e+30,
+    "maxQi": 7.300800000120001e+25,
+    "atk": 4.717592979947239e+28,
+    "def": 1.5980376360066834e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P9",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P9",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G4",
+   "bossId": "v12_boss_plateau_consciousness",
+   "bossName": "高原意识（原初终极祭坛）",
+   "kind": "plateau_consciousness",
+   "mapId": "xii_m24_primordial_ultimate_altar",
+   "requiredAuthorityMap": "P9",
+   "requiredAuthorityBoss": "P10",
+   "effectiveRespawnSec": 5400,
+   "status": "BLOCKED_BY_AUTHORITY",
+   "blocker": "权限不足（需 P10 终极破源统御权能）：须十祖全数镇压、完成 XII-23/24 探查、三项研究均 ≥ 90% 且道痕达 150。（当前权能 P9，操作要求 P10）",
+   "run": null,
+   "initialStats": {
+    "maxHp": 1.6135275000106934e+30,
+    "maxQi": 7.300800000120001e+25,
+    "atk": 4.717592979947239e+28,
+    "def": 1.5980376360066834e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P9",
+     "current": "P9",
+     "reason": null
+    },
+    "boss": {
+     "ok": false,
+     "required": "P10",
+     "current": "P9",
+     "reason": "权限不足（需 P10 终极破源统御权能）：须十祖全数镇压、完成 XII-23/24 探查、三项研究均 ≥ 90% 且道痕达 150。（当前权能 P9，操作要求 P10）"
+    }
+   },
+   "finalBattleSetup": {
+    "ok": false,
+    "steps": [
+     {
+      "step": "canTravelVolume12Map(M24)",
+      "ok": true,
+      "reason": null
+     },
+     {
+      "step": "triggerAltarFinalBattle(force)",
+      "ok": false,
+      "message": "权限不足（需 P10 终极破源统御权能）：须十祖全数镇压、完成 XII-23/24 探查、三项研究均 ≥ 90% 且道痕达 150。（当前权能 P9，操作要求 P10）"
+     }
+    ]
+   }
+  },
+  {
+   "tierId": "G5",
+   "bossId": "v12_boss_anlan_altar_protector",
+   "bossName": "祭道·安澜（祭坛护法）",
+   "kind": "altar_protector",
+   "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+   "requiredAuthorityMap": "P7",
+   "requiredAuthorityBoss": "P7",
+   "effectiveRespawnSec": 3600,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 14.5,
+    "won": true,
+    "elapsedSec": 0.4,
+    "phasesTriggered": 1,
+    "playerHpAfter": 2.4186093750138915e+30,
+    "playerHpMin": 2.4186093750138915e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 2.4186093750138915e+30,
+    "maxQi": 8.42400000012e+25,
+    "atk": 7.071472044139314e+28,
+    "def": 2.3953907250086824e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P7",
+     "current": "P10",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P7",
+     "current": "P10",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G5",
+   "bossId": "v12_boss_ancestor_01_gaoyang",
+   "bossName": "诡异始祖·高阳",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 39.16,
+    "won": true,
+    "elapsedSec": 4.2,
+    "phasesTriggered": 3,
+    "playerHpAfter": 2.4186093750138915e+30,
+    "playerHpMin": 2.4186093750138915e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 2.4186093750138915e+30,
+    "maxQi": 8.42400000012e+25,
+    "atk": 7.071472044139314e+28,
+    "def": 2.3953907250086824e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G5",
+   "bossId": "v12_boss_ancestor_02_cangyuan",
+   "bossName": "诡异始祖·沧渊",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 25.17,
+    "won": true,
+    "elapsedSec": 2.1,
+    "phasesTriggered": 3,
+    "playerHpAfter": 2.4186093750138915e+30,
+    "playerHpMin": 2.4186093750138915e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 2.4186093750138915e+30,
+    "maxQi": 8.42400000012e+25,
+    "atk": 7.071472044139314e+28,
+    "def": 2.3953907250086824e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G5",
+   "bossId": "v12_boss_ancestor_03_moshu",
+   "bossName": "诡异始祖·墨殊",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 30.16,
+    "won": true,
+    "elapsedSec": 3.5,
+    "phasesTriggered": 3,
+    "playerHpAfter": 2.4186093750138915e+30,
+    "playerHpMin": 2.4186093750138915e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 2.4186093750138915e+30,
+    "maxQi": 8.42400000012e+25,
+    "atk": 7.071472044139314e+28,
+    "def": 2.3953907250086824e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G5",
+   "bossId": "v12_boss_ancestor_04_qijin",
+   "bossName": "诡异始祖·祁烬",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 27.82,
+    "won": true,
+    "elapsedSec": 2.1,
+    "phasesTriggered": 3,
+    "playerHpAfter": 2.4186093750138915e+30,
+    "playerHpMin": 2.4186093750138915e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 2.4186093750138915e+30,
+    "maxQi": 8.42400000012e+25,
+    "atk": 7.071472044139314e+28,
+    "def": 2.3953907250086824e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G5",
+   "bossId": "v12_boss_ancestor_05_huanyou",
+   "bossName": "诡异始祖·桓幽",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 29.27,
+    "won": true,
+    "elapsedSec": 2.5,
+    "phasesTriggered": 3,
+    "playerHpAfter": 2.4186093750138915e+30,
+    "playerHpMin": 2.4186093750138915e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 2.4186093750138915e+30,
+    "maxQi": 8.42400000012e+25,
+    "atk": 7.071472044139314e+28,
+    "def": 2.3953907250086824e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G5",
+   "bossId": "v12_boss_ancestor_06_loushang",
+   "bossName": "诡异始祖·娄殇",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 24.17,
+    "won": true,
+    "elapsedSec": 2.1,
+    "phasesTriggered": 3,
+    "playerHpAfter": 2.4186093750138915e+30,
+    "playerHpMin": 2.4186093750138915e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 2.4186093750138915e+30,
+    "maxQi": 8.42400000012e+25,
+    "atk": 7.071472044139314e+28,
+    "def": 2.3953907250086824e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G5",
+   "bossId": "v12_boss_ancestor_07_mingyan",
+   "bossName": "诡异始祖·冥衍",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 28.42,
+    "won": true,
+    "elapsedSec": 2.5,
+    "phasesTriggered": 3,
+    "playerHpAfter": 2.4186093750138915e+30,
+    "playerHpMin": 2.4186093750138915e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 2.4186093750138915e+30,
+    "maxQi": 8.42400000012e+25,
+    "atk": 7.071472044139314e+28,
+    "def": 2.3953907250086824e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G5",
+   "bossId": "v12_boss_ancestor_08_xue",
+   "bossName": "诡异始祖·胥厄",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 38.5,
+    "won": true,
+    "elapsedSec": 4.2,
+    "phasesTriggered": 3,
+    "playerHpAfter": 2.4186093750138915e+30,
+    "playerHpMin": 2.4186093750138915e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 2.4186093750138915e+30,
+    "maxQi": 8.42400000012e+25,
+    "atk": 7.071472044139314e+28,
+    "def": 2.3953907250086824e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G5",
+   "bossId": "v12_boss_ancestor_09_chaoji",
+   "bossName": "诡异始祖·晁寂",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 45.15,
+    "won": true,
+    "elapsedSec": 4.6,
+    "phasesTriggered": 3,
+    "playerHpAfter": 2.4186093750138915e+30,
+    "playerHpMin": 2.4186093750138915e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 2.4186093750138915e+30,
+    "maxQi": 8.42400000012e+25,
+    "atk": 7.071472044139314e+28,
+    "def": 2.3953907250086824e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G5",
+   "bossId": "v12_boss_ancestor_10_kuihuang",
+   "bossName": "诡异始祖·夔荒",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 204.78,
+    "won": true,
+    "elapsedSec": 23.1,
+    "phasesTriggered": 3,
+    "playerHpAfter": 2.4186093750138915e+30,
+    "playerHpMin": 2.4186093750138915e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 2.4186093750138915e+30,
+    "maxQi": 8.42400000012e+25,
+    "atk": 7.071472044139314e+28,
+    "def": 2.3953907250086824e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G5",
+   "bossId": "v12_boss_plateau_consciousness",
+   "bossName": "高原意识（原初终极祭坛）",
+   "kind": "plateau_consciousness",
+   "mapId": "xii_m24_primordial_ultimate_altar",
+   "requiredAuthorityMap": "P9",
+   "requiredAuthorityBoss": "P10",
+   "effectiveRespawnSec": 5400,
+   "status": "OTHER_VERIFIED_BLOCKER",
+   "blocker": "须突破至【祭道深耕】（当前：祭道稳固）。",
+   "run": null,
+   "initialStats": {
+    "maxHp": 2.4186093750138915e+30,
+    "maxQi": 8.42400000012e+25,
+    "atk": 7.071472044139314e+28,
+    "def": 2.3953907250086824e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P9",
+     "current": "P10",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P10",
+     "current": "P10",
+     "reason": null
+    }
+   },
+   "finalBattleSetup": {
+    "ok": false,
+    "steps": [
+     {
+      "step": "canTravelVolume12Map(M24)",
+      "ok": true,
+      "reason": null
+     },
+     {
+      "step": "triggerAltarFinalBattle(force)",
+      "ok": false,
+      "message": "须突破至【祭道深耕】（当前：祭道稳固）。"
+     }
+    ]
+   }
+  },
+  {
+   "tierId": "G6",
+   "bossId": "v12_boss_anlan_altar_protector",
+   "bossName": "祭道·安澜（祭坛护法）",
+   "kind": "altar_protector",
+   "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+   "requiredAuthorityMap": "P7",
+   "requiredAuthorityBoss": "P7",
+   "effectiveRespawnSec": 3600,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 18.91,
+    "won": true,
+    "elapsedSec": 0.4,
+    "phasesTriggered": 1,
+    "playerHpAfter": 2.96156250001701e+30,
+    "playerHpMin": 2.96156250001701e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 2.96156250001701e+30,
+    "maxQi": 8.42400000012e+25,
+    "atk": 8.658945360170589e+28,
+    "def": 2.9331315000106316e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P7",
+     "current": "P10",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P7",
+     "current": "P10",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G6",
+   "bossId": "v12_boss_ancestor_01_gaoyang",
+   "bossName": "诡异始祖·高阳",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 50.58,
+    "won": true,
+    "elapsedSec": 4.2,
+    "phasesTriggered": 3,
+    "playerHpAfter": 2.96156250001701e+30,
+    "playerHpMin": 2.96156250001701e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 2.96156250001701e+30,
+    "maxQi": 8.42400000012e+25,
+    "atk": 8.658945360170589e+28,
+    "def": 2.9331315000106316e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G6",
+   "bossId": "v12_boss_ancestor_02_cangyuan",
+   "bossName": "诡异始祖·沧渊",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 26.24,
+    "won": true,
+    "elapsedSec": 2.1,
+    "phasesTriggered": 3,
+    "playerHpAfter": 2.96156250001701e+30,
+    "playerHpMin": 2.96156250001701e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 2.96156250001701e+30,
+    "maxQi": 8.42400000012e+25,
+    "atk": 8.658945360170589e+28,
+    "def": 2.9331315000106316e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G6",
+   "bossId": "v12_boss_ancestor_03_moshu",
+   "bossName": "诡异始祖·墨殊",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 38.71,
+    "won": true,
+    "elapsedSec": 3.5,
+    "phasesTriggered": 3,
+    "playerHpAfter": 2.96156250001701e+30,
+    "playerHpMin": 2.96156250001701e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 2.96156250001701e+30,
+    "maxQi": 8.42400000012e+25,
+    "atk": 8.658945360170589e+28,
+    "def": 2.9331315000106316e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G6",
+   "bossId": "v12_boss_ancestor_04_qijin",
+   "bossName": "诡异始祖·祁烬",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 39.48,
+    "won": true,
+    "elapsedSec": 2.1,
+    "phasesTriggered": 3,
+    "playerHpAfter": 2.96156250001701e+30,
+    "playerHpMin": 2.96156250001701e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 2.96156250001701e+30,
+    "maxQi": 8.42400000012e+25,
+    "atk": 8.658945360170589e+28,
+    "def": 2.9331315000106316e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G6",
+   "bossId": "v12_boss_ancestor_05_huanyou",
+   "bossName": "诡异始祖·桓幽",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 37.32,
+    "won": true,
+    "elapsedSec": 2.5,
+    "phasesTriggered": 3,
+    "playerHpAfter": 2.96156250001701e+30,
+    "playerHpMin": 2.96156250001701e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 2.96156250001701e+30,
+    "maxQi": 8.42400000012e+25,
+    "atk": 8.658945360170589e+28,
+    "def": 2.9331315000106316e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G6",
+   "bossId": "v12_boss_ancestor_06_loushang",
+   "bossName": "诡异始祖·娄殇",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 40.18,
+    "won": true,
+    "elapsedSec": 2.1,
+    "phasesTriggered": 3,
+    "playerHpAfter": 2.96156250001701e+30,
+    "playerHpMin": 2.96156250001701e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 2.96156250001701e+30,
+    "maxQi": 8.42400000012e+25,
+    "atk": 8.658945360170589e+28,
+    "def": 2.9331315000106316e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G6",
+   "bossId": "v12_boss_ancestor_07_mingyan",
+   "bossName": "诡异始祖·冥衍",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 34.84,
+    "won": true,
+    "elapsedSec": 2.5,
+    "phasesTriggered": 3,
+    "playerHpAfter": 2.96156250001701e+30,
+    "playerHpMin": 2.96156250001701e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 2.96156250001701e+30,
+    "maxQi": 8.42400000012e+25,
+    "atk": 8.658945360170589e+28,
+    "def": 2.9331315000106316e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G6",
+   "bossId": "v12_boss_ancestor_08_xue",
+   "bossName": "诡异始祖·胥厄",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 33.69,
+    "won": true,
+    "elapsedSec": 3.9,
+    "phasesTriggered": 3,
+    "playerHpAfter": 2.96156250001701e+30,
+    "playerHpMin": 2.96156250001701e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 2.96156250001701e+30,
+    "maxQi": 8.42400000012e+25,
+    "atk": 8.658945360170589e+28,
+    "def": 2.9331315000106316e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G6",
+   "bossId": "v12_boss_ancestor_09_chaoji",
+   "bossName": "诡异始祖·晁寂",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 45.58,
+    "won": true,
+    "elapsedSec": 4.6,
+    "phasesTriggered": 3,
+    "playerHpAfter": 2.96156250001701e+30,
+    "playerHpMin": 2.96156250001701e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 2.96156250001701e+30,
+    "maxQi": 8.42400000012e+25,
+    "atk": 8.658945360170589e+28,
+    "def": 2.9331315000106316e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G6",
+   "bossId": "v12_boss_ancestor_10_kuihuang",
+   "bossName": "诡异始祖·夔荒",
+   "kind": "ancestor",
+   "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+   "requiredAuthorityMap": "P8",
+   "requiredAuthorityBoss": "P8",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 160.04,
+    "won": true,
+    "elapsedSec": 23.1,
+    "phasesTriggered": 3,
+    "playerHpAfter": 2.96156250001701e+30,
+    "playerHpMin": 2.96156250001701e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 2.96156250001701e+30,
+    "maxQi": 8.42400000012e+25,
+    "atk": 8.658945360170589e+28,
+    "def": 2.9331315000106316e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P8",
+     "current": "P10",
+     "reason": null
+    }
+   }
+  },
+  {
+   "tierId": "G6",
+   "bossId": "v12_boss_plateau_consciousness",
+   "bossName": "高原意识（原初终极祭坛）",
+   "kind": "plateau_consciousness",
+   "mapId": "xii_m24_primordial_ultimate_altar",
+   "requiredAuthorityMap": "P9",
+   "requiredAuthorityBoss": "P10",
+   "effectiveRespawnSec": 5400,
+   "status": "LEGAL_RUNTIME_TESTED",
+   "blocker": null,
+   "run": {
+    "seed": 20261217,
+    "simTimeCapSec": 300,
+    "wallMs": 168.4,
+    "won": true,
+    "elapsedSec": 3.9,
+    "phasesTriggered": 4,
+    "playerHpAfter": 2.96156250001701e+30,
+    "playerHpMin": 2.96156250001701e+30,
+    "hpRemainingRatio": 1,
+    "bossHpRemaining": 0,
+    "bossHpRatioRemaining": 0,
+    "killDelta": 1,
+    "corruptionAfter": 0,
+    "totals": null,
+    "c03Mech": null,
+    "c03Revival": null,
+    "c04Mech": null,
+    "healingItemsConsumed": 0,
+    "finiteCheck": {
+     "elapsedFinite": true,
+     "hpFinite": true,
+     "remainingFinite": true,
+     "statsFinite": true
+    },
+    "nanDetected": false,
+    "stateAfterEnding": "none"
+   },
+   "initialStats": {
+    "maxHp": 2.96156250001701e+30,
+    "maxQi": 8.42400000012e+25,
+    "atk": 8.658945360170589e+28,
+    "def": 2.9331315000106316e+29,
+    "attackSpeed": 3.2,
+    "hitRate": 0.9075,
+    "dodgeRate": 0.72,
+    "critRate": 0.85,
+    "critDmg": 3.48,
+    "counterDmg": 0
+   },
+   "authorityChecks": {
+    "map": {
+     "ok": true,
+     "required": "P9",
+     "current": "P10",
+     "reason": null
+    },
+    "boss": {
+     "ok": true,
+     "required": "P10",
+     "current": "P10",
+     "reason": null
+    }
+   },
+   "finalBattleSetup": {
+    "ok": true,
+    "steps": [
+     {
+      "step": "canTravelVolume12Map(M24)",
+      "ok": true,
+      "reason": null
+     },
+     {
+      "step": "triggerAltarFinalBattle(force)",
+      "ok": true,
+      "message": "【原初终极祭坛决战启动（路线A·强攻破源）】进入独立终局战斗状态，开启 20s 破源窗口！"
+     },
+     {
+      "step": "attackAltarSourceNode(0)",
+      "ok": true,
+      "destroyed": true,
+      "dmg": 8.658945360170589e+29,
+      "message": "破源重击摧毁第 1 枚本源节点，破源窗口延长 +6s！"
+     },
+     {
+      "step": "attackAltarSourceNode(1)",
+      "ok": true,
+      "destroyed": true,
+      "dmg": 8.658945360170589e+29,
+      "message": "破源重击摧毁第 2 枚本源节点，破源窗口延长 +6s！"
+     },
+     {
+      "step": "attackAltarSourceNode(2)",
+      "ok": true,
+      "destroyed": true,
+      "dmg": 8.658945360170589e+29,
+      "message": "破源重击摧毁第 3 枚本源节点，破源窗口延长 +6s！"
+     },
+     {
+      "step": "attackAltarSourceNode(3)",
+      "ok": true,
+      "destroyed": true,
+      "dmg": 8.658945360170589e+29,
+      "message": "破源重击摧毁第 4 枚本源节点，破源窗口延长 +6s！"
+     }
+    ]
+   }
+  }
+ ]
+}

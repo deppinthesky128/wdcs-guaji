@@ -1,0 +1,251 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-AUDIT-01",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "productionTree": "51745dab7679e53eb378de5859c368b8aab82d5d",
+ "generatedAt": "2026-12-17T19:40:00+08:00",
+ "sources": [
+  {
+   "file": "src/game/systems/volume12System.ts",
+   "symbols": [
+    "evaluateV12ShatterOriginReadiness",
+    "evaluateV12AuthorityTierEvidence",
+    "checkV12OperationAuthority",
+    "resolveVolume12Ending"
+   ],
+   "lines": "7484-7671; 1642-1928; 5852-5946; 8333-8453",
+   "note": null
+  },
+  {
+   "file": "src/game/data/volume12WorldData.ts",
+   "symbols": [
+    "VOLUME12_MAPS unlockCondition",
+    "VOLUME12_ANCESTOR_BOSS_IDS",
+    "VOLUME12_DAO_TRACE_REWARD_SOURCES"
+   ],
+   "lines": "1526-1620; 822; 5750",
+   "note": null
+  }
+ ],
+ "verificationMethod": "SOURCE_VERIFIED + 本脚本 Kahn 拓扑环检测（硬依赖子图）",
+ "records": {
+  "dependencyTypes": [
+   "HARD_REQUIREMENT",
+   "OPTIONAL_PREPARATION",
+   "HISTORICAL_COMPLETION",
+   "RESOURCE_REQUIREMENT",
+   "EVIDENCE_REQUIREMENT",
+   "REWARD_SETTLEMENT"
+  ],
+  "nodes": [
+   {
+    "id": "CORE5_MAPS",
+    "type": "HISTORICAL_COMPLETION",
+    "note": "核心五图(CONTENT-04)"
+   },
+   {
+    "id": "P7",
+    "type": "AUTHORITY",
+    "note": "P7 权能"
+   },
+   {
+    "id": "XII22",
+    "type": "MAP"
+   },
+   {
+    "id": "PROTECTOR",
+    "type": "BOSS"
+   },
+   {
+    "id": "SAGE6",
+    "type": "EVIDENCE"
+   },
+   {
+    "id": "P8",
+    "type": "AUTHORITY"
+   },
+   {
+    "id": "XII23",
+    "type": "MAP"
+   },
+   {
+    "id": "ANC10_SUPPRESS",
+    "type": "BOSS"
+   },
+   {
+    "id": "P9",
+    "type": "AUTHORITY"
+   },
+   {
+    "id": "XII24",
+    "type": "MAP"
+   },
+   {
+    "id": "P10",
+    "type": "AUTHORITY"
+   },
+   {
+    "id": "RESEARCH_90",
+    "type": "RESOURCE_REQUIREMENT"
+   },
+   {
+    "id": "DAO150",
+    "type": "RESOURCE_REQUIREMENT"
+   },
+   {
+    "id": "TRIGGER_FINAL",
+    "type": "TERMINAL_STATE"
+   },
+   {
+    "id": "NODES4",
+    "type": "TERMINAL_STATE"
+   },
+   {
+    "id": "PLATEAU_BOSS",
+    "type": "BOSS"
+   },
+   {
+    "id": "SHATTER",
+    "type": "ENDING"
+   },
+   {
+    "id": "COPPER_COFFIN",
+    "type": "ENDGAME_UNLOCK"
+   },
+   {
+    "id": "SEAL_DARKNESS",
+    "type": "ENDING"
+   },
+   {
+    "id": "NETHERWORLD_H01_H04",
+    "type": "OPTIONAL_PREPARATION",
+    "note": "古地府独立副线（不阻塞主线）"
+   }
+  ],
+  "edges": [
+   {
+    "from": "CORE5_MAPS",
+    "to": "P7",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "P7",
+    "to": "XII22",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "XII22",
+    "to": "PROTECTOR",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "PROTECTOR",
+    "to": "P8",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "SAGE6",
+    "to": "P8",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "P8",
+    "to": "XII23",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "XII23",
+    "to": "ANC10_SUPPRESS",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "ANC10_SUPPRESS",
+    "to": "P9",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "P9",
+    "to": "P10",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "P9",
+    "to": "XII24",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "ANC10_SUPPRESS",
+    "to": "P10",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "RESEARCH_90",
+    "to": "P10",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "DAO150",
+    "to": "P10",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "P10",
+    "to": "TRIGGER_FINAL",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "XII24",
+    "to": "TRIGGER_FINAL",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "TRIGGER_FINAL",
+    "to": "NODES4",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "NODES4",
+    "to": "PLATEAU_BOSS",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "PLATEAU_BOSS",
+    "to": "SHATTER",
+    "type": "HARD_REQUIREMENT"
+   },
+   {
+    "from": "SHATTER",
+    "to": "COPPER_COFFIN",
+    "type": "REWARD_SETTLEMENT"
+   },
+   {
+    "from": "P7",
+    "to": "SEAL_DARKNESS",
+    "type": "HARD_REQUIREMENT",
+    "note": "仅 mod+entered；实际 resolveVolume12Ending(seal_darkness) 无前置（OPEN P0）"
+   },
+   {
+    "from": "NETHERWORLD_H01_H04",
+    "to": "XII22",
+    "type": "OPTIONAL_PREPARATION"
+   }
+  ],
+  "hardSubgraphCycleCheck": {
+   "acyclic": true,
+   "visited": 20,
+   "total": 20
+  },
+  "netherworldIndependence": {
+   "independent": true,
+   "evidence": "古地府 H01–H04 不在 VOLUME12_MAINLINE_MAP_IDS，XII-22..24 unlockCondition 均不引用古地府节点/首领；evaluateV12AuthorityTierEvidence 的 P0–P10 条件不含任何 H 系列节点；checkV12ShatterOriginReadiness 的 11 项不含古地府。"
+  },
+  "c03c04CollectionNotHardRequired": {
+   "verified": true,
+   "evidence": "C01–C11 仅要求 C08 十凶 10/10、C09 安澜四态、C10 六先贤印记（均为主线相关）；不要求 C03/C04 遗物、成就、称号、章节挑战。"
+  },
+  "noteOnSealDarknessEdge": "依赖图中 P7→SEAL_DARKNESS 为「生产实际最小可达条件」，非设计意图；设计意图应为终局战/节点破坏后选择；该边标注为 OPEN P0。"
+ },
+ "limitations": [
+  "依赖图未展开 CONTENT-03/04 的全部 86 节点与子依赖（仅终局相关主干）。"
+ ]
+}

@@ -1,0 +1,1373 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-AUDIT-01",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "productionTree": "51745dab7679e53eb378de5859c368b8aab82d5d",
+ "generatedAt": "2026-12-17T19:40:00+08:00",
+ "sources": [
+  {
+   "file": "src/game/data/volume12WorldData.ts",
+   "symbols": [
+    "VOLUME12_MONSTERS.v12_boss_ancestor_01..10",
+    "VOLUME12_ANCESTOR_BOSS_IDS",
+    "VOLUME12_BOSS_MIN_AUTHORITY"
+   ],
+   "lines": "3556-4385（10 祖）；822-833；6562-6597",
+   "note": null
+  },
+  {
+   "file": "src/game/systems/bossPhaseEngine.ts",
+   "symbols": [
+    "isMultiPhaseMonster",
+    "applyDamageWithPhaseLocks",
+    "skills loop"
+   ],
+   "lines": "44-49; 218-260; 304-320",
+   "note": null
+  },
+  {
+   "file": "src/game/systems/volume12System.ts",
+   "symbols": [
+    "recordV12CombatVictory",
+    "isV12TrueAncestorTerminationEvidenceValid",
+    "evaluateV12AncestorCounterAttenuation",
+    "evaluateV12CombatMechFactor"
+   ],
+   "lines": "7312-7405; 7287-7305; 10419-10439; 10445-10601",
+   "note": null
+  },
+  {
+   "file": "src/game/systems/combatSystem.ts",
+   "symbols": [
+    "getEffectiveRespawnSec"
+   ],
+   "lines": "122-145",
+   "note": null
+  },
+  {
+   "file": "src/game/data/volume12WorldData.ts",
+   "symbols": [
+    "VOLUME12_DAO_TRACE_REWARD_SOURCES"
+   ],
+   "lines": "5750-5838",
+   "note": null
+  }
+ ],
+ "verificationMethod": "CONFIG_VERIFIED(全字段直读) + SOURCE_VERIFIED(运行时读取点) + RUNTIME_VERIFIED(72 场景基准见 09)",
+ "records": {
+  "count": 10,
+  "targetOrder": 10,
+  "ancestors": [
+   {
+    "productionId": "v12_boss_ancestor_01_gaoyang",
+    "name": "诡异始祖·高阳",
+    "title": "第十二卷·十大始祖 第1席（灰阳焚道）",
+    "level": 355,
+    "hp": 5.5e+28,
+    "atk": 6.8e+26,
+    "def": 3.8e+26,
+    "attackSpeed": 1.5,
+    "hitRate": 0.99,
+    "dodgeRate": 0.38,
+    "ignoreDefRate": 0.65,
+    "ignoreDodgeRate": 0.65,
+    "critDmgReduction": 0.65,
+    "otherCombatStats": {
+     "element": "fire",
+     "v11HardMaxHitPct": null,
+     "excludeFromBossCategory": true,
+     "v12BossCategory": "v12_ancestor",
+     "bossRealmLabel": "祭道境·第一席"
+    },
+    "xpReward": 5e+22,
+    "cultivationReward": 1e+24,
+    "copperRewardRange": [
+     500000000,
+     750000000
+    ],
+    "drops": [],
+    "baseRespawnSec": 3600,
+    "effectiveRespawnSec": 5400,
+    "monsterTier": "boss",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "legalChallengeCondition": {
+     "minAuthorityBoss": "P8",
+     "minAuthorityMap": "P8",
+     "mapEntry": "XII-23 解锁需完成 q_v12_ch7_01 且 P8",
+     "additional": "无 def prerequisite / requiredPlotFlags；不校验 ancestorsTracker 是否已击败。"
+    },
+    "phasesConfig": [
+     {
+      "phaseIndex": 1,
+      "name": "黑日悬天·灰阳初曜",
+      "hpThresholdPct": 1,
+      "atkMult": 1,
+      "defMult": 1,
+      "onEnterNarrative": "第一席始祖高阳升起墨色大日，灰雾随烈焰沸腾。"
+     },
+     {
+      "phaseIndex": 2,
+      "name": "焚道烬域·烈焰压境",
+      "hpThresholdPct": 0.68,
+      "lockHpAtThreshold": true,
+      "atkMult": 1.16,
+      "attackSpeedMult": 1.12,
+      "shieldHpRatio": 0.14,
+      "invulnerableSec": 1.2,
+      "onEnterNarrative": "黑日骤然坍缩复张，高阳催动焚道火环重铸骨甲！",
+      "skills": [
+       {
+        "id": "sk_anc01_black_sun_burn",
+        "name": "灰阳黑日焚道诀",
+        "cooldownSec": 7.5,
+        "dmgMultiplier": 1.55,
+        "ignoreDefBonus": 0.08,
+        "narrative": "黑日垂落一缕焚道劫火，直炙诸天道基！"
+       }
+      ]
+     },
+     {
+      "phaseIndex": 3,
+      "name": "灰雾重聚·余烬反扑",
+      "hpThresholdPct": 0.28,
+      "lockHpAtThreshold": true,
+      "atkMult": 1.32,
+      "attackSpeedMult": 1.2,
+      "dmgReductionBonus": 0.08,
+      "shieldHpRatio": 0.16,
+      "invulnerableSec": 1.5,
+      "onEnterHealRatio": 0.06,
+      "onEnterNarrative": "残躯引动高原死灰，黑日暴涨为终末烈阳！",
+      "skills": [
+       {
+        "id": "sk_anc01_ash_solar_flare",
+        "name": "末日灰阳爆裂",
+        "cooldownSec": 6.5,
+        "dmgMultiplier": 1.8,
+        "ignoreDefBonus": 0.12,
+        "narrative": "灰阳祖火炸裂虚空，强行燃尽周天灵机！"
+       }
+      ]
+     }
+    ],
+    "v12MechanismTag": "灰阳焚道：未斩断祭坛复活锁链前击杀仍可依灰雾重聚",
+    "mechanismReadAtRuntime": {
+     "phases": "src/game/systems/bossPhaseEngine.ts (isMultiPhaseMonster L44; applyDamageWithPhaseLocks L218-260; skills L304-320) — 通用阶段锁血/护盾/无敌/回血/技能读取。",
+     "v12MechanismTag": "仅作为展示/描述文本；无任何系统按祖先 ID 读取该字段驱动独立机制（combatSystem/volume12System 无 ancestors 分支）。",
+     "hardHitCap": null,
+     "independentMechanismBranch": false
+    },
+    "revivalRule": "击杀后按通用 Boss 刷新：getEffectiveRespawnSec(3600) = 5400s；ancestorsTracker.revivalObservedCount 在每次经 recordV12CombatVictory 认证击杀后 +1（上限 suppressedCount）。无独立「高原复生」状态机/复生计时/复生产生机制。",
+    "permanentKillRule": "仅当 isV12TrueAncestorTerminationEvidenceValid(state) 为真（需 flag_v12_altar_origin_shattered + altarFinalBattle.ancestorsTerminated + 10 祖/高原意识全部 defeated + 4 节点全毁 + 研究布尔）；该布尔在 resolveVolume12Ending(shatter_origin) 时统一置 true。",
+    "targetOrder": 10,
+    "questLinks": [
+     "q_v12_ch7_02_ten_ancestors"
+    ],
+    "daoReward": {
+     "sourceId": "dao_boss_anc_ng",
+     "amount": 1,
+     "type": "首压（一次性）"
+    },
+    "authorityLinks": [
+     "VOLUME12_BOSS_MIN_AUTHORITY = P8",
+     "VOLUME12_MAP_MIN_AUTHORITY[XII-23] = P8",
+     "C11 / readyForAltarTrigger 要求 verifiedSuppressedAncestors >= 10"
+    ],
+    "ledgerLinks": [
+     "v12.ancestorsTracker[id] = {suppressedCount, revivalObservedCount, permanentlyTerminated}",
+     "state.v12AncestorVictoryEvents[] (eventId/ancestorId/source/timestamp)"
+    ],
+    "hudDisplay": "Volume12View.tsx 2694-2724 十祖状态格：显示「待迎战 / 已压制 N 次 / 已压制 N 次 · 复生 M 次 / 已彻底寂灭」。",
+    "onlineOffline": "在线/离线击杀均可经 combatFrame → recordV12CombatVictory 记录（无 online-only 限制）；复生计数来自 codexKills 与事件数量。",
+    "judgment": {
+     "onlyBaseStats": false,
+     "hasIndependentCombatMechanism": false,
+     "hasSharedPhaseMechanism": true,
+     "hasConfigNotReadByRuntime": [
+      "v12MechanismTag（文本）",
+      "drops 为空（掉落缺失为内容缺口）"
+     ],
+     "hasLegacyMechanismResidue": false,
+     "note": "10/10 位均带专属命名三阶段 phases（锁血/护盾/技能），由通用 bossPhaseEngine 读取生效；但无任何按祖先 ID 的独立机制分支（区别于 CONTENT-04 十殿机制）。v12MechanismTag 所描述的机制（如幽影替命/厄茧破茧/万寂领域等）当前未实现。"
+    }
+   },
+   {
+    "productionId": "v12_boss_ancestor_02_cangyuan",
+    "name": "诡异始祖·沧渊",
+    "title": "第十二卷·十大始祖 第2席（渊潮吞灵）",
+    "level": 356,
+    "hp": 7.2e+28,
+    "atk": 8.4e+26,
+    "def": 4.7e+26,
+    "attackSpeed": 1.5,
+    "hitRate": 0.99,
+    "dodgeRate": 0.38,
+    "ignoreDefRate": 0.65,
+    "ignoreDodgeRate": 0.65,
+    "critDmgReduction": 0.65,
+    "otherCombatStats": {
+     "element": "water",
+     "v11HardMaxHitPct": null,
+     "excludeFromBossCategory": true,
+     "v12BossCategory": "v12_ancestor",
+     "bossRealmLabel": "祭道境·第二席"
+    },
+    "xpReward": 6e+22,
+    "cultivationReward": 1.2e+24,
+    "copperRewardRange": [
+     520000000,
+     780000000
+    ],
+    "drops": [],
+    "baseRespawnSec": 3600,
+    "effectiveRespawnSec": 5400,
+    "monsterTier": "boss",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "legalChallengeCondition": {
+     "minAuthorityBoss": "P8",
+     "minAuthorityMap": "P8",
+     "mapEntry": "XII-23 解锁需完成 q_v12_ch7_01 且 P8",
+     "additional": "无 def prerequisite / requiredPlotFlags；不校验 ancestorsTracker 是否已击败。"
+    },
+    "phasesConfig": [
+     {
+      "phaseIndex": 1,
+      "name": "黑暗渊潮·沉渊初涌",
+      "hpThresholdPct": 1,
+      "atkMult": 1,
+      "defMult": 1
+     },
+     {
+      "phaseIndex": 2,
+      "name": "吞灵海幕·潮汐壁垒",
+      "hpThresholdPct": 0.66,
+      "lockHpAtThreshold": true,
+      "defMult": 1.18,
+      "dmgReductionBonus": 0.08,
+      "shieldHpRatio": 0.18,
+      "invulnerableSec": 1,
+      "onEnterNarrative": "渊底黒水倒卷九天，沧渊凝出吞灵厚潮护持本体！",
+      "skills": [
+       {
+        "id": "sk_anc02_abyss_swallow",
+        "name": "渊潮吞灵涡",
+        "cooldownSec": 8,
+        "dmgMultiplier": 1.48,
+        "narrative": "无底黑暗旋涡卷动道韵，强行摄取护体玄光！"
+       }
+      ]
+     },
+     {
+      "phaseIndex": 3,
+      "name": "终末暗海·重潮再生",
+      "hpThresholdPct": 0.3,
+      "lockHpAtThreshold": true,
+      "atkMult": 1.22,
+      "defMult": 1.28,
+      "dmgReductionBonus": 0.12,
+      "shieldHpRatio": 0.22,
+      "onEnterHealRatio": 0.08,
+      "onEnterNarrative": "沉渊死水逆流灌顶，沧渊依托潮汐余韵复生部分道躯！",
+      "skills": [
+       {
+        "id": "sk_anc02_dark_tide_crush",
+        "name": "覆天黑渊劫潮",
+        "cooldownSec": 6.5,
+        "dmgMultiplier": 1.72,
+        "ignoreDefBonus": 0.1,
+        "narrative": "整片黑渊掀起万丈重压拍落！"
+       }
+      ]
+     }
+    ],
+    "v12MechanismTag": "渊潮吞灵：周期吸收灵力转化为渊潮护盾",
+    "mechanismReadAtRuntime": {
+     "phases": "src/game/systems/bossPhaseEngine.ts (isMultiPhaseMonster L44; applyDamageWithPhaseLocks L218-260; skills L304-320) — 通用阶段锁血/护盾/无敌/回血/技能读取。",
+     "v12MechanismTag": "仅作为展示/描述文本；无任何系统按祖先 ID 读取该字段驱动独立机制（combatSystem/volume12System 无 ancestors 分支）。",
+     "hardHitCap": null,
+     "independentMechanismBranch": false
+    },
+    "revivalRule": "击杀后按通用 Boss 刷新：getEffectiveRespawnSec(3600) = 5400s；ancestorsTracker.revivalObservedCount 在每次经 recordV12CombatVictory 认证击杀后 +1（上限 suppressedCount）。无独立「高原复生」状态机/复生计时/复生产生机制。",
+    "permanentKillRule": "仅当 isV12TrueAncestorTerminationEvidenceValid(state) 为真（需 flag_v12_altar_origin_shattered + altarFinalBattle.ancestorsTerminated + 10 祖/高原意识全部 defeated + 4 节点全毁 + 研究布尔）；该布尔在 resolveVolume12Ending(shatter_origin) 时统一置 true。",
+    "targetOrder": 10,
+    "questLinks": [],
+    "daoReward": {
+     "sourceId": "dao_boss_anc_an",
+     "amount": 1,
+     "type": "首压（一次性）"
+    },
+    "authorityLinks": [
+     "VOLUME12_BOSS_MIN_AUTHORITY = P8",
+     "VOLUME12_MAP_MIN_AUTHORITY[XII-23] = P8",
+     "C11 / readyForAltarTrigger 要求 verifiedSuppressedAncestors >= 10"
+    ],
+    "ledgerLinks": [
+     "v12.ancestorsTracker[id] = {suppressedCount, revivalObservedCount, permanentlyTerminated}",
+     "state.v12AncestorVictoryEvents[] (eventId/ancestorId/source/timestamp)"
+    ],
+    "hudDisplay": "Volume12View.tsx 2694-2724 十祖状态格：显示「待迎战 / 已压制 N 次 / 已压制 N 次 · 复生 M 次 / 已彻底寂灭」。",
+    "onlineOffline": "在线/离线击杀均可经 combatFrame → recordV12CombatVictory 记录（无 online-only 限制）；复生计数来自 codexKills 与事件数量。",
+    "judgment": {
+     "onlyBaseStats": false,
+     "hasIndependentCombatMechanism": false,
+     "hasSharedPhaseMechanism": true,
+     "hasConfigNotReadByRuntime": [
+      "v12MechanismTag（文本）",
+      "drops 为空（掉落缺失为内容缺口）"
+     ],
+     "hasLegacyMechanismResidue": false,
+     "note": "10/10 位均带专属命名三阶段 phases（锁血/护盾/技能），由通用 bossPhaseEngine 读取生效；但无任何按祖先 ID 的独立机制分支（区别于 CONTENT-04 十殿机制）。v12MechanismTag 所描述的机制（如幽影替命/厄茧破茧/万寂领域等）当前未实现。"
+    }
+   },
+   {
+    "productionId": "v12_boss_ancestor_03_moshu",
+    "name": "诡异始祖·墨殊",
+    "title": "第十二卷·十大始祖 第3席（墨域改则）",
+    "level": 357,
+    "hp": 9.2e+28,
+    "atk": 1.02e+27,
+    "def": 5.7e+26,
+    "attackSpeed": 1.52,
+    "hitRate": 0.99,
+    "dodgeRate": 0.39,
+    "ignoreDefRate": 0.66,
+    "ignoreDodgeRate": 0.66,
+    "critDmgReduction": 0.66,
+    "otherCombatStats": {
+     "element": "earth",
+     "v11HardMaxHitPct": null,
+     "excludeFromBossCategory": true,
+     "v12BossCategory": "v12_ancestor",
+     "bossRealmLabel": "祭道境·第三席"
+    },
+    "xpReward": 7e+22,
+    "cultivationReward": 1.4e+24,
+    "copperRewardRange": [
+     550000000,
+     820000000
+    ],
+    "drops": [],
+    "baseRespawnSec": 3600,
+    "effectiveRespawnSec": 5400,
+    "monsterTier": "boss",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "legalChallengeCondition": {
+     "minAuthorityBoss": "P8",
+     "minAuthorityMap": "P8",
+     "mapEntry": "XII-23 解锁需完成 q_v12_ch7_01 且 P8",
+     "additional": "无 def prerequisite / requiredPlotFlags；不校验 ancestorsTracker 是否已击败。"
+    },
+    "phasesConfig": [
+     {
+      "phaseIndex": 1,
+      "name": "诡篆初落·墨域展开",
+      "hpThresholdPct": 1,
+      "atkMult": 1,
+      "defMult": 1
+     },
+     {
+      "phaseIndex": 2,
+      "name": "乾坤改则·道痕颠倒",
+      "hpThresholdPct": 0.7,
+      "lockHpAtThreshold": true,
+      "atkMult": 1.15,
+      "dmgReductionBonus": 0.1,
+      "shieldHpRatio": 0.14,
+      "invulnerableSec": 1.2,
+      "onEnterNarrative": "墨殊挥毫重写虚空规矩，正反道果瞬间倒转！",
+      "skills": [
+       {
+        "id": "sk_anc03_ink_rule_flip",
+        "name": "诡篆改则印",
+        "cooldownSec": 7.5,
+        "dmgMultiplier": 1.52,
+        "ignoreDefBonus": 0.12,
+        "narrative": "漆黑古篆化作禁制法印镇压，强破护身罡气！"
+       }
+      ]
+     },
+     {
+      "phaseIndex": 3,
+      "name": "墨渊禁书·终卷反噬",
+      "hpThresholdPct": 0.32,
+      "lockHpAtThreshold": true,
+      "atkMult": 1.28,
+      "defMult": 1.22,
+      "dmgReductionBonus": 0.14,
+      "shieldHpRatio": 0.16,
+      "invulnerableSec": 1.2,
+      "onEnterNarrative": "墨色大典全卷展开，万法皆受不祥规矩束缚！",
+      "skills": [
+       {
+        "id": "sk_anc03_forbidden_script",
+        "name": "祭道禁书·抹名",
+        "cooldownSec": 6.2,
+        "dmgMultiplier": 1.78,
+        "ignoreDefBonus": 0.15,
+        "narrative": "诡篆笔锋直指真名因果，带来凛冽抹除之力！"
+       }
+      ]
+     }
+    ],
+    "v12MechanismTag": "墨域改则：短暂反转暴击与闪避效益",
+    "mechanismReadAtRuntime": {
+     "phases": "src/game/systems/bossPhaseEngine.ts (isMultiPhaseMonster L44; applyDamageWithPhaseLocks L218-260; skills L304-320) — 通用阶段锁血/护盾/无敌/回血/技能读取。",
+     "v12MechanismTag": "仅作为展示/描述文本；无任何系统按祖先 ID 读取该字段驱动独立机制（combatSystem/volume12System 无 ancestors 分支）。",
+     "hardHitCap": null,
+     "independentMechanismBranch": false
+    },
+    "revivalRule": "击杀后按通用 Boss 刷新：getEffectiveRespawnSec(3600) = 5400s；ancestorsTracker.revivalObservedCount 在每次经 recordV12CombatVictory 认证击杀后 +1（上限 suppressedCount）。无独立「高原复生」状态机/复生计时/复生产生机制。",
+    "permanentKillRule": "仅当 isV12TrueAncestorTerminationEvidenceValid(state) 为真（需 flag_v12_altar_origin_shattered + altarFinalBattle.ancestorsTerminated + 10 祖/高原意识全部 defeated + 4 节点全毁 + 研究布尔）；该布尔在 resolveVolume12Ending(shatter_origin) 时统一置 true。",
+    "targetOrder": 10,
+    "questLinks": [],
+    "daoReward": {
+     "sourceId": "dao_boss_anc_hu",
+     "amount": 1,
+     "type": "首压（一次性）"
+    },
+    "authorityLinks": [
+     "VOLUME12_BOSS_MIN_AUTHORITY = P8",
+     "VOLUME12_MAP_MIN_AUTHORITY[XII-23] = P8",
+     "C11 / readyForAltarTrigger 要求 verifiedSuppressedAncestors >= 10"
+    ],
+    "ledgerLinks": [
+     "v12.ancestorsTracker[id] = {suppressedCount, revivalObservedCount, permanentlyTerminated}",
+     "state.v12AncestorVictoryEvents[] (eventId/ancestorId/source/timestamp)"
+    ],
+    "hudDisplay": "Volume12View.tsx 2694-2724 十祖状态格：显示「待迎战 / 已压制 N 次 / 已压制 N 次 · 复生 M 次 / 已彻底寂灭」。",
+    "onlineOffline": "在线/离线击杀均可经 combatFrame → recordV12CombatVictory 记录（无 online-only 限制）；复生计数来自 codexKills 与事件数量。",
+    "judgment": {
+     "onlyBaseStats": false,
+     "hasIndependentCombatMechanism": false,
+     "hasSharedPhaseMechanism": true,
+     "hasConfigNotReadByRuntime": [
+      "v12MechanismTag（文本）",
+      "drops 为空（掉落缺失为内容缺口）"
+     ],
+     "hasLegacyMechanismResidue": false,
+     "note": "10/10 位均带专属命名三阶段 phases（锁血/护盾/技能），由通用 bossPhaseEngine 读取生效；但无任何按祖先 ID 的独立机制分支（区别于 CONTENT-04 十殿机制）。v12MechanismTag 所描述的机制（如幽影替命/厄茧破茧/万寂领域等）当前未实现。"
+    }
+   },
+   {
+    "productionId": "v12_boss_ancestor_04_qijin",
+    "name": "诡异始祖·祁烬",
+    "title": "第十二卷·十大始祖 第4席（烬火叠爆）",
+    "level": 358,
+    "hp": 1.15e+29,
+    "atk": 1.22e+27,
+    "def": 6.9e+26,
+    "attackSpeed": 1.54,
+    "hitRate": 0.99,
+    "dodgeRate": 0.39,
+    "ignoreDefRate": 0.66,
+    "ignoreDodgeRate": 0.66,
+    "critDmgReduction": 0.66,
+    "otherCombatStats": {
+     "element": "fire",
+     "v11HardMaxHitPct": null,
+     "excludeFromBossCategory": true,
+     "v12BossCategory": "v12_ancestor",
+     "bossRealmLabel": "祭道境·第四席"
+    },
+    "xpReward": 8e+22,
+    "cultivationReward": 1.6e+24,
+    "copperRewardRange": [
+     580000000,
+     850000000
+    ],
+    "drops": [],
+    "baseRespawnSec": 3600,
+    "effectiveRespawnSec": 5400,
+    "monsterTier": "boss",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "legalChallengeCondition": {
+     "minAuthorityBoss": "P8",
+     "minAuthorityMap": "P8",
+     "mapEntry": "XII-23 解锁需完成 q_v12_ch7_01 且 P8",
+     "additional": "无 def prerequisite / requiredPlotFlags；不校验 ancestorsTracker 是否已击败。"
+    },
+    "phasesConfig": [
+     {
+      "phaseIndex": 1,
+      "name": "死烬沉眠·灰火潜行",
+      "hpThresholdPct": 1,
+      "atkMult": 1,
+      "defMult": 1
+     },
+     {
+      "phaseIndex": 2,
+      "name": "余烬复燃·攻速叠升",
+      "hpThresholdPct": 0.65,
+      "lockHpAtThreshold": true,
+      "atkMult": 1.18,
+      "attackSpeedMult": 1.18,
+      "shieldHpRatio": 0.14,
+      "onEnterNarrative": "散落殿中的灰烬受骨灰本源牵引，瞬间连成暴烈火线！",
+      "skills": [
+       {
+        "id": "sk_anc04_cinder_burst",
+        "name": "死烬叠爆裂",
+        "cooldownSec": 6.8,
+        "dmgMultiplier": 1.56,
+        "ignoreDefBonus": 0.1,
+        "narrative": "层层死烬连环引爆，火星如瀑倾泻！"
+       }
+      ]
+     },
+     {
+      "phaseIndex": 3,
+      "name": "极燃烬域·焚世狂潮",
+      "hpThresholdPct": 0.28,
+      "lockHpAtThreshold": true,
+      "atkMult": 1.34,
+      "attackSpeedMult": 1.3,
+      "shieldHpRatio": 0.16,
+      "invulnerableSec": 1.2,
+      "onEnterNarrative": "祁烬彻底点燃祖血残渣，招招如爆裂星陨！",
+      "skills": [
+       {
+        "id": "sk_anc04_eternal_ash_nova",
+        "name": "原初烬星爆",
+        "cooldownSec": 5.8,
+        "dmgMultiplier": 1.85,
+        "ignoreDefBonus": 0.14,
+        "narrative": "死烬极尽升华，轰出贯穿战场的灰火新星！"
+       }
+      ]
+     }
+    ],
+    "v12MechanismTag": "烬火叠爆：灰烬受骨灰本源牵引蓄势反扑",
+    "mechanismReadAtRuntime": {
+     "phases": "src/game/systems/bossPhaseEngine.ts (isMultiPhaseMonster L44; applyDamageWithPhaseLocks L218-260; skills L304-320) — 通用阶段锁血/护盾/无敌/回血/技能读取。",
+     "v12MechanismTag": "仅作为展示/描述文本；无任何系统按祖先 ID 读取该字段驱动独立机制（combatSystem/volume12System 无 ancestors 分支）。",
+     "hardHitCap": null,
+     "independentMechanismBranch": false
+    },
+    "revivalRule": "击杀后按通用 Boss 刷新：getEffectiveRespawnSec(3600) = 5400s；ancestorsTracker.revivalObservedCount 在每次经 recordV12CombatVictory 认证击杀后 +1（上限 suppressedCount）。无独立「高原复生」状态机/复生计时/复生产生机制。",
+    "permanentKillRule": "仅当 isV12TrueAncestorTerminationEvidenceValid(state) 为真（需 flag_v12_altar_origin_shattered + altarFinalBattle.ancestorsTerminated + 10 祖/高原意识全部 defeated + 4 节点全毁 + 研究布尔）；该布尔在 resolveVolume12Ending(shatter_origin) 时统一置 true。",
+    "targetOrder": 10,
+    "questLinks": [],
+    "daoReward": {
+     "sourceId": "dao_boss_anc_in",
+     "amount": 1,
+     "type": "首压（一次性）"
+    },
+    "authorityLinks": [
+     "VOLUME12_BOSS_MIN_AUTHORITY = P8",
+     "VOLUME12_MAP_MIN_AUTHORITY[XII-23] = P8",
+     "C11 / readyForAltarTrigger 要求 verifiedSuppressedAncestors >= 10"
+    ],
+    "ledgerLinks": [
+     "v12.ancestorsTracker[id] = {suppressedCount, revivalObservedCount, permanentlyTerminated}",
+     "state.v12AncestorVictoryEvents[] (eventId/ancestorId/source/timestamp)"
+    ],
+    "hudDisplay": "Volume12View.tsx 2694-2724 十祖状态格：显示「待迎战 / 已压制 N 次 / 已压制 N 次 · 复生 M 次 / 已彻底寂灭」。",
+    "onlineOffline": "在线/离线击杀均可经 combatFrame → recordV12CombatVictory 记录（无 online-only 限制）；复生计数来自 codexKills 与事件数量。",
+    "judgment": {
+     "onlyBaseStats": false,
+     "hasIndependentCombatMechanism": false,
+     "hasSharedPhaseMechanism": true,
+     "hasConfigNotReadByRuntime": [
+      "v12MechanismTag（文本）",
+      "drops 为空（掉落缺失为内容缺口）"
+     ],
+     "hasLegacyMechanismResidue": false,
+     "note": "10/10 位均带专属命名三阶段 phases（锁血/护盾/技能），由通用 bossPhaseEngine 读取生效；但无任何按祖先 ID 的独立机制分支（区别于 CONTENT-04 十殿机制）。v12MechanismTag 所描述的机制（如幽影替命/厄茧破茧/万寂领域等）当前未实现。"
+    }
+   },
+   {
+    "productionId": "v12_boss_ancestor_05_huanyou",
+    "name": "诡异始祖·桓幽",
+    "title": "第十二卷·十大始祖 第5席（幽影分身）",
+    "level": 359,
+    "hp": 1.4e+29,
+    "atk": 1.45e+27,
+    "def": 8.2e+26,
+    "attackSpeed": 1.56,
+    "hitRate": 0.99,
+    "dodgeRate": 0.4,
+    "ignoreDefRate": 0.67,
+    "ignoreDodgeRate": 0.66,
+    "critDmgReduction": 0.66,
+    "otherCombatStats": {
+     "element": "wood",
+     "v11HardMaxHitPct": null,
+     "excludeFromBossCategory": true,
+     "v12BossCategory": "v12_ancestor",
+     "bossRealmLabel": "祭道境·第五席"
+    },
+    "xpReward": 9e+22,
+    "cultivationReward": 1.8e+24,
+    "copperRewardRange": [
+     600000000,
+     900000000
+    ],
+    "drops": [],
+    "baseRespawnSec": 3600,
+    "effectiveRespawnSec": 5400,
+    "monsterTier": "boss",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "legalChallengeCondition": {
+     "minAuthorityBoss": "P8",
+     "minAuthorityMap": "P8",
+     "mapEntry": "XII-23 解锁需完成 q_v12_ch7_01 且 P8",
+     "additional": "无 def prerequisite / requiredPlotFlags；不校验 ancestorsTracker 是否已击败。"
+    },
+    "phasesConfig": [
+     {
+      "phaseIndex": 1,
+      "name": "暗幕潜游·孤影现身",
+      "hpThresholdPct": 1,
+      "atkMult": 1,
+      "defMult": 1
+     },
+     {
+      "phaseIndex": 2,
+      "name": "千影分摊·虚实莫测",
+      "hpThresholdPct": 0.68,
+      "lockHpAtThreshold": true,
+      "atkMult": 1.12,
+      "defMult": 1.15,
+      "dmgReductionBonus": 0.12,
+      "shieldHpRatio": 0.16,
+      "invulnerableSec": 1,
+      "onEnterNarrative": "万千幽影从暗幕中分离而出，轮流替本体承担致命剑气！",
+      "skills": [
+       {
+        "id": "sk_anc05_shadow_swap",
+        "name": "幽影替命袭",
+        "cooldownSec": 7.2,
+        "dmgMultiplier": 1.54,
+        "ignoreDefBonus": 0.1,
+        "narrative": "数道幽影同时自死角扑出，冷冽杀意封锁退路！"
+       }
+      ]
+     },
+     {
+      "phaseIndex": 3,
+      "name": "百幽合流·影茧复生",
+      "hpThresholdPct": 0.26,
+      "lockHpAtThreshold": true,
+      "atkMult": 1.28,
+      "dmgReductionBonus": 0.16,
+      "shieldHpRatio": 0.18,
+      "onEnterHealRatio": 0.06,
+      "onEnterNarrative": "散落幽影强行合流归体，桓幽重聚破损祭道灵光！",
+      "skills": [
+       {
+        "id": "sk_anc05_oblivion_phantom",
+        "name": "暗幕万影诀",
+        "cooldownSec": 6,
+        "dmgMultiplier": 1.76,
+        "ignoreDefBonus": 0.14,
+        "narrative": "整座湮灭殿化作无形暗影牢笼合围绞杀！"
+       }
+      ]
+     }
+    ],
+    "v12MechanismTag": "幽影分身：召唤幽影替命分摊伤害",
+    "mechanismReadAtRuntime": {
+     "phases": "src/game/systems/bossPhaseEngine.ts (isMultiPhaseMonster L44; applyDamageWithPhaseLocks L218-260; skills L304-320) — 通用阶段锁血/护盾/无敌/回血/技能读取。",
+     "v12MechanismTag": "仅作为展示/描述文本；无任何系统按祖先 ID 读取该字段驱动独立机制（combatSystem/volume12System 无 ancestors 分支）。",
+     "hardHitCap": null,
+     "independentMechanismBranch": false
+    },
+    "revivalRule": "击杀后按通用 Boss 刷新：getEffectiveRespawnSec(3600) = 5400s；ancestorsTracker.revivalObservedCount 在每次经 recordV12CombatVictory 认证击杀后 +1（上限 suppressedCount）。无独立「高原复生」状态机/复生计时/复生产生机制。",
+    "permanentKillRule": "仅当 isV12TrueAncestorTerminationEvidenceValid(state) 为真（需 flag_v12_altar_origin_shattered + altarFinalBattle.ancestorsTerminated + 10 祖/高原意识全部 defeated + 4 节点全毁 + 研究布尔）；该布尔在 resolveVolume12Ending(shatter_origin) 时统一置 true。",
+    "targetOrder": 10,
+    "questLinks": [],
+    "daoReward": {
+     "sourceId": "dao_boss_anc_ou",
+     "amount": 1,
+     "type": "首压（一次性）"
+    },
+    "authorityLinks": [
+     "VOLUME12_BOSS_MIN_AUTHORITY = P8",
+     "VOLUME12_MAP_MIN_AUTHORITY[XII-23] = P8",
+     "C11 / readyForAltarTrigger 要求 verifiedSuppressedAncestors >= 10"
+    ],
+    "ledgerLinks": [
+     "v12.ancestorsTracker[id] = {suppressedCount, revivalObservedCount, permanentlyTerminated}",
+     "state.v12AncestorVictoryEvents[] (eventId/ancestorId/source/timestamp)"
+    ],
+    "hudDisplay": "Volume12View.tsx 2694-2724 十祖状态格：显示「待迎战 / 已压制 N 次 / 已压制 N 次 · 复生 M 次 / 已彻底寂灭」。",
+    "onlineOffline": "在线/离线击杀均可经 combatFrame → recordV12CombatVictory 记录（无 online-only 限制）；复生计数来自 codexKills 与事件数量。",
+    "judgment": {
+     "onlyBaseStats": false,
+     "hasIndependentCombatMechanism": false,
+     "hasSharedPhaseMechanism": true,
+     "hasConfigNotReadByRuntime": [
+      "v12MechanismTag（文本）",
+      "drops 为空（掉落缺失为内容缺口）"
+     ],
+     "hasLegacyMechanismResidue": false,
+     "note": "10/10 位均带专属命名三阶段 phases（锁血/护盾/技能），由通用 bossPhaseEngine 读取生效；但无任何按祖先 ID 的独立机制分支（区别于 CONTENT-04 十殿机制）。v12MechanismTag 所描述的机制（如幽影替命/厄茧破茧/万寂领域等）当前未实现。"
+    }
+   },
+   {
+    "productionId": "v12_boss_ancestor_06_loushang",
+    "name": "诡异始祖·娄殇",
+    "title": "第十二卷·十大始祖 第6席（殇鸣削防）",
+    "level": 360,
+    "hp": 1.7e+29,
+    "atk": 1.7e+27,
+    "def": 9.5e+26,
+    "attackSpeed": 1.58,
+    "hitRate": 0.99,
+    "dodgeRate": 0.4,
+    "ignoreDefRate": 0.67,
+    "ignoreDodgeRate": 0.67,
+    "critDmgReduction": 0.67,
+    "otherCombatStats": {
+     "element": "metal",
+     "v11HardMaxHitPct": null,
+     "excludeFromBossCategory": true,
+     "v12BossCategory": "v12_ancestor",
+     "bossRealmLabel": "祭道境·第六席"
+    },
+    "xpReward": 1e+23,
+    "cultivationReward": 2e+24,
+    "copperRewardRange": [
+     640000000,
+     940000000
+    ],
+    "drops": [],
+    "baseRespawnSec": 3600,
+    "effectiveRespawnSec": 5400,
+    "monsterTier": "boss",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "legalChallengeCondition": {
+     "minAuthorityBoss": "P8",
+     "minAuthorityMap": "P8",
+     "mapEntry": "XII-23 解锁需完成 q_v12_ch7_01 且 P8",
+     "additional": "无 def prerequisite / requiredPlotFlags；不校验 ancestorsTracker 是否已击败。"
+    },
+    "phasesConfig": [
+     {
+      "phaseIndex": 1,
+      "name": "哀钟初叩·殇音起调",
+      "hpThresholdPct": 1,
+      "atkMult": 1,
+      "defMult": 1
+     },
+     {
+      "phaseIndex": 2,
+      "name": "高频殇鸣·破甲共振",
+      "hpThresholdPct": 0.67,
+      "lockHpAtThreshold": true,
+      "atkMult": 1.16,
+      "attackSpeedMult": 1.2,
+      "shieldHpRatio": 0.14,
+      "onEnterNarrative": "祭道哀鸣骤然拔高，刺耳音浪震裂诸天战甲纹路！",
+      "skills": [
+       {
+        "id": "sk_anc06_lament_wave",
+        "name": "大祭殇鸣波",
+        "cooldownSec": 6.8,
+        "dmgMultiplier": 1.6,
+        "ignoreDefBonus": 0.18,
+        "narrative": "高频殇鸣直透护御阵纹，削弱防御屏障！"
+       }
+      ]
+     },
+     {
+      "phaseIndex": 3,
+      "name": "葬界绝响·终音狂轰",
+      "hpThresholdPct": 0.3,
+      "lockHpAtThreshold": true,
+      "atkMult": 1.32,
+      "attackSpeedMult": 1.32,
+      "shieldHpRatio": 0.16,
+      "invulnerableSec": 1.2,
+      "onEnterNarrative": "娄殇以己身为钟敲响葬界绝响，攻势密若急雨！",
+      "skills": [
+       {
+        "id": "sk_anc06_funeral_resonance",
+        "name": "诸天葬道钟响",
+        "cooldownSec": 5.5,
+        "dmgMultiplier": 1.82,
+        "ignoreDefBonus": 0.22,
+        "narrative": "绝响余震穿心刺骨，几乎无视寻常物法护甲！"
+       }
+      ]
+     }
+    ],
+    "v12MechanismTag": "殇鸣削防：高频祭道音浪削弱护御与回复",
+    "mechanismReadAtRuntime": {
+     "phases": "src/game/systems/bossPhaseEngine.ts (isMultiPhaseMonster L44; applyDamageWithPhaseLocks L218-260; skills L304-320) — 通用阶段锁血/护盾/无敌/回血/技能读取。",
+     "v12MechanismTag": "仅作为展示/描述文本；无任何系统按祖先 ID 读取该字段驱动独立机制（combatSystem/volume12System 无 ancestors 分支）。",
+     "hardHitCap": null,
+     "independentMechanismBranch": false
+    },
+    "revivalRule": "击杀后按通用 Boss 刷新：getEffectiveRespawnSec(3600) = 5400s；ancestorsTracker.revivalObservedCount 在每次经 recordV12CombatVictory 认证击杀后 +1（上限 suppressedCount）。无独立「高原复生」状态机/复生计时/复生产生机制。",
+    "permanentKillRule": "仅当 isV12TrueAncestorTerminationEvidenceValid(state) 为真（需 flag_v12_altar_origin_shattered + altarFinalBattle.ancestorsTerminated + 10 祖/高原意识全部 defeated + 4 节点全毁 + 研究布尔）；该布尔在 resolveVolume12Ending(shatter_origin) 时统一置 true。",
+    "targetOrder": 10,
+    "questLinks": [],
+    "daoReward": {
+     "sourceId": "dao_boss_anc_ng",
+     "amount": 1,
+     "type": "首压（一次性）"
+    },
+    "authorityLinks": [
+     "VOLUME12_BOSS_MIN_AUTHORITY = P8",
+     "VOLUME12_MAP_MIN_AUTHORITY[XII-23] = P8",
+     "C11 / readyForAltarTrigger 要求 verifiedSuppressedAncestors >= 10"
+    ],
+    "ledgerLinks": [
+     "v12.ancestorsTracker[id] = {suppressedCount, revivalObservedCount, permanentlyTerminated}",
+     "state.v12AncestorVictoryEvents[] (eventId/ancestorId/source/timestamp)"
+    ],
+    "hudDisplay": "Volume12View.tsx 2694-2724 十祖状态格：显示「待迎战 / 已压制 N 次 / 已压制 N 次 · 复生 M 次 / 已彻底寂灭」。",
+    "onlineOffline": "在线/离线击杀均可经 combatFrame → recordV12CombatVictory 记录（无 online-only 限制）；复生计数来自 codexKills 与事件数量。",
+    "judgment": {
+     "onlyBaseStats": false,
+     "hasIndependentCombatMechanism": false,
+     "hasSharedPhaseMechanism": true,
+     "hasConfigNotReadByRuntime": [
+      "v12MechanismTag（文本）",
+      "drops 为空（掉落缺失为内容缺口）"
+     ],
+     "hasLegacyMechanismResidue": false,
+     "note": "10/10 位均带专属命名三阶段 phases（锁血/护盾/技能），由通用 bossPhaseEngine 读取生效；但无任何按祖先 ID 的独立机制分支（区别于 CONTENT-04 十殿机制）。v12MechanismTag 所描述的机制（如幽影替命/厄茧破茧/万寂领域等）当前未实现。"
+    }
+   },
+   {
+    "productionId": "v12_boss_ancestor_07_mingyan",
+    "name": "诡异始祖·冥衍",
+    "title": "第十二卷·十大始祖 第7席（冥衍推演）",
+    "level": 361,
+    "hp": 2.05e+29,
+    "atk": 1.95e+27,
+    "def": 1.1e+27,
+    "attackSpeed": 1.6,
+    "hitRate": 0.99,
+    "dodgeRate": 0.41,
+    "ignoreDefRate": 0.68,
+    "ignoreDodgeRate": 0.67,
+    "critDmgReduction": 0.67,
+    "otherCombatStats": {
+     "element": "water",
+     "v11HardMaxHitPct": null,
+     "excludeFromBossCategory": true,
+     "v12BossCategory": "v12_ancestor",
+     "bossRealmLabel": "祭道境·第七席"
+    },
+    "xpReward": 1.1e+23,
+    "cultivationReward": 2.2e+24,
+    "copperRewardRange": [
+     680000000,
+     960000000
+    ],
+    "drops": [],
+    "baseRespawnSec": 3600,
+    "effectiveRespawnSec": 5400,
+    "monsterTier": "boss",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "legalChallengeCondition": {
+     "minAuthorityBoss": "P8",
+     "minAuthorityMap": "P8",
+     "mapEntry": "XII-23 解锁需完成 q_v12_ch7_01 且 P8",
+     "additional": "无 def prerequisite / requiredPlotFlags；不校验 ancestorsTracker 是否已击败。"
+    },
+    "phasesConfig": [
+     {
+      "phaseIndex": 1,
+      "name": "大道初演算·玄机微显",
+      "hpThresholdPct": 1,
+      "atkMult": 1,
+      "defMult": 1
+     },
+     {
+      "phaseIndex": 2,
+      "name": "冥衍解析·道法抗衡",
+      "hpThresholdPct": 0.7,
+      "lockHpAtThreshold": true,
+      "defMult": 1.22,
+      "dmgReductionBonus": 0.12,
+      "shieldHpRatio": 0.15,
+      "invulnerableSec": 1.2,
+      "onEnterNarrative": "冥衍双眸流转大祭推演之光，针对来袭剑意构筑局部法盾！",
+      "skills": [
+       {
+        "id": "sk_anc07_dark_deduction",
+        "name": "冥衍大道推演",
+        "cooldownSec": 7.5,
+        "dmgMultiplier": 1.55,
+        "ignoreDefBonus": 0.1,
+        "narrative": "推演阵列提前预判真身轨跡并施以反制重击！"
+       }
+      ]
+     },
+     {
+      "phaseIndex": 3,
+      "name": "全盘适配·死律金身",
+      "hpThresholdPct": 0.3,
+      "lockHpAtThreshold": true,
+      "atkMult": 1.24,
+      "defMult": 1.35,
+      "dmgReductionBonus": 0.18,
+      "shieldHpRatio": 0.18,
+      "onEnterHealRatio": 0.05,
+      "onEnterNarrative": "所有攻伐术数皆入大祭演算，冥衍凝出高抗铁律壁垒！",
+      "skills": [
+       {
+        "id": "sk_anc07_causal_lock",
+        "name": "死律因果算杀",
+        "cooldownSec": 6.2,
+        "dmgMultiplier": 1.8,
+        "ignoreDefBonus": 0.15,
+        "narrative": "冷酷的因果死律循推演结果直斩破绽！"
+       }
+      ]
+     }
+    ],
+    "v12MechanismTag": "冥衍推演：每 20s 适应高输出道法获得局部抗性",
+    "mechanismReadAtRuntime": {
+     "phases": "src/game/systems/bossPhaseEngine.ts (isMultiPhaseMonster L44; applyDamageWithPhaseLocks L218-260; skills L304-320) — 通用阶段锁血/护盾/无敌/回血/技能读取。",
+     "v12MechanismTag": "仅作为展示/描述文本；无任何系统按祖先 ID 读取该字段驱动独立机制（combatSystem/volume12System 无 ancestors 分支）。",
+     "hardHitCap": null,
+     "independentMechanismBranch": false
+    },
+    "revivalRule": "击杀后按通用 Boss 刷新：getEffectiveRespawnSec(3600) = 5400s；ancestorsTracker.revivalObservedCount 在每次经 recordV12CombatVictory 认证击杀后 +1（上限 suppressedCount）。无独立「高原复生」状态机/复生计时/复生产生机制。",
+    "permanentKillRule": "仅当 isV12TrueAncestorTerminationEvidenceValid(state) 为真（需 flag_v12_altar_origin_shattered + altarFinalBattle.ancestorsTerminated + 10 祖/高原意识全部 defeated + 4 节点全毁 + 研究布尔）；该布尔在 resolveVolume12Ending(shatter_origin) 时统一置 true。",
+    "targetOrder": 10,
+    "questLinks": [],
+    "daoReward": {
+     "sourceId": "dao_boss_anc_an",
+     "amount": 1,
+     "type": "首压（一次性）"
+    },
+    "authorityLinks": [
+     "VOLUME12_BOSS_MIN_AUTHORITY = P8",
+     "VOLUME12_MAP_MIN_AUTHORITY[XII-23] = P8",
+     "C11 / readyForAltarTrigger 要求 verifiedSuppressedAncestors >= 10"
+    ],
+    "ledgerLinks": [
+     "v12.ancestorsTracker[id] = {suppressedCount, revivalObservedCount, permanentlyTerminated}",
+     "state.v12AncestorVictoryEvents[] (eventId/ancestorId/source/timestamp)"
+    ],
+    "hudDisplay": "Volume12View.tsx 2694-2724 十祖状态格：显示「待迎战 / 已压制 N 次 / 已压制 N 次 · 复生 M 次 / 已彻底寂灭」。",
+    "onlineOffline": "在线/离线击杀均可经 combatFrame → recordV12CombatVictory 记录（无 online-only 限制）；复生计数来自 codexKills 与事件数量。",
+    "judgment": {
+     "onlyBaseStats": false,
+     "hasIndependentCombatMechanism": false,
+     "hasSharedPhaseMechanism": true,
+     "hasConfigNotReadByRuntime": [
+      "v12MechanismTag（文本）",
+      "drops 为空（掉落缺失为内容缺口）"
+     ],
+     "hasLegacyMechanismResidue": false,
+     "note": "10/10 位均带专属命名三阶段 phases（锁血/护盾/技能），由通用 bossPhaseEngine 读取生效；但无任何按祖先 ID 的独立机制分支（区别于 CONTENT-04 十殿机制）。v12MechanismTag 所描述的机制（如幽影替命/厄茧破茧/万寂领域等）当前未实现。"
+    }
+   },
+   {
+    "productionId": "v12_boss_ancestor_08_xue",
+    "name": "诡异始祖·胥厄",
+    "title": "第十二卷·十大始祖 第8席（厄运诅咒）",
+    "level": 362,
+    "hp": 2.4e+29,
+    "atk": 2.22e+27,
+    "def": 1.25e+27,
+    "attackSpeed": 1.62,
+    "hitRate": 0.99,
+    "dodgeRate": 0.42,
+    "ignoreDefRate": 0.68,
+    "ignoreDodgeRate": 0.68,
+    "critDmgReduction": 0.67,
+    "otherCombatStats": {
+     "element": "earth",
+     "v11HardMaxHitPct": null,
+     "excludeFromBossCategory": true,
+     "v12BossCategory": "v12_ancestor",
+     "bossRealmLabel": "祭道境·第八席"
+    },
+    "xpReward": 1.2e+23,
+    "cultivationReward": 2.4e+24,
+    "copperRewardRange": [
+     700000000,
+     980000000
+    ],
+    "drops": [],
+    "baseRespawnSec": 3600,
+    "effectiveRespawnSec": 5400,
+    "monsterTier": "boss",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "legalChallengeCondition": {
+     "minAuthorityBoss": "P8",
+     "minAuthorityMap": "P8",
+     "mapEntry": "XII-23 解锁需完成 q_v12_ch7_01 且 P8",
+     "additional": "无 def prerequisite / requiredPlotFlags；不校验 ancestorsTracker 是否已击败。"
+    },
+    "phasesConfig": [
+     {
+      "phaseIndex": 1,
+      "name": "大厄萦身·灰雾缠茧",
+      "hpThresholdPct": 1,
+      "atkMult": 1,
+      "defMult": 1
+     },
+     {
+      "phaseIndex": 2,
+      "name": "厄运丝茧·首次涅生",
+      "hpThresholdPct": 0.68,
+      "lockHpAtThreshold": true,
+      "atkMult": 1.15,
+      "dmgReductionBonus": 0.1,
+      "shieldHpRatio": 0.16,
+      "invulnerableSec": 1.3,
+      "onEnterHealRatio": 0.08,
+      "onEnterNarrative": "黑丝缠卷成巨型厄茧，胥厄破茧而出抹去部分重伤！",
+      "skills": [
+       {
+        "id": "sk_anc08_calamity_curse",
+        "name": "大厄破茧蚀",
+        "cooldownSec": 7.4,
+        "dmgMultiplier": 1.58,
+        "ignoreDefBonus": 0.12,
+        "narrative": "不祥厄运随咒纹炸开，侵蚀战躯生机！"
+       }
+      ]
+     },
+     {
+      "phaseIndex": 3,
+      "name": "终极厄茧·绝厄降世",
+      "hpThresholdPct": 0.25,
+      "lockHpAtThreshold": true,
+      "atkMult": 1.3,
+      "attackSpeedMult": 1.18,
+      "shieldHpRatio": 0.2,
+      "invulnerableSec": 1.5,
+      "onEnterHealRatio": 0.1,
+      "onEnterNarrative": "双层绝厄古茧轰然崩裂，胥厄借绝厄之源再次强行续命！",
+      "skills": [
+       {
+        "id": "sk_anc08_doom_cocoon_lash",
+        "name": "终末厄丝绞杀",
+        "cooldownSec": 6,
+        "dmgMultiplier": 1.84,
+        "ignoreDefBonus": 0.16,
+        "narrative": "漫天漆黑厄丝横扫而出，绞碎沿途虚空！"
+       }
+      ]
+     }
+    ],
+    "v12MechanismTag": "厄运诅咒：周期施加减益，依托厄茧破茧重生",
+    "mechanismReadAtRuntime": {
+     "phases": "src/game/systems/bossPhaseEngine.ts (isMultiPhaseMonster L44; applyDamageWithPhaseLocks L218-260; skills L304-320) — 通用阶段锁血/护盾/无敌/回血/技能读取。",
+     "v12MechanismTag": "仅作为展示/描述文本；无任何系统按祖先 ID 读取该字段驱动独立机制（combatSystem/volume12System 无 ancestors 分支）。",
+     "hardHitCap": null,
+     "independentMechanismBranch": false
+    },
+    "revivalRule": "击杀后按通用 Boss 刷新：getEffectiveRespawnSec(3600) = 5400s；ancestorsTracker.revivalObservedCount 在每次经 recordV12CombatVictory 认证击杀后 +1（上限 suppressedCount）。无独立「高原复生」状态机/复生计时/复生产生机制。",
+    "permanentKillRule": "仅当 isV12TrueAncestorTerminationEvidenceValid(state) 为真（需 flag_v12_altar_origin_shattered + altarFinalBattle.ancestorsTerminated + 10 祖/高原意识全部 defeated + 4 节点全毁 + 研究布尔）；该布尔在 resolveVolume12Ending(shatter_origin) 时统一置 true。",
+    "targetOrder": 10,
+    "questLinks": [],
+    "daoReward": {
+     "sourceId": "dao_boss_anc_ue",
+     "amount": 1,
+     "type": "首压（一次性）"
+    },
+    "authorityLinks": [
+     "VOLUME12_BOSS_MIN_AUTHORITY = P8",
+     "VOLUME12_MAP_MIN_AUTHORITY[XII-23] = P8",
+     "C11 / readyForAltarTrigger 要求 verifiedSuppressedAncestors >= 10"
+    ],
+    "ledgerLinks": [
+     "v12.ancestorsTracker[id] = {suppressedCount, revivalObservedCount, permanentlyTerminated}",
+     "state.v12AncestorVictoryEvents[] (eventId/ancestorId/source/timestamp)"
+    ],
+    "hudDisplay": "Volume12View.tsx 2694-2724 十祖状态格：显示「待迎战 / 已压制 N 次 / 已压制 N 次 · 复生 M 次 / 已彻底寂灭」。",
+    "onlineOffline": "在线/离线击杀均可经 combatFrame → recordV12CombatVictory 记录（无 online-only 限制）；复生计数来自 codexKills 与事件数量。",
+    "judgment": {
+     "onlyBaseStats": false,
+     "hasIndependentCombatMechanism": false,
+     "hasSharedPhaseMechanism": true,
+     "hasConfigNotReadByRuntime": [
+      "v12MechanismTag（文本）",
+      "drops 为空（掉落缺失为内容缺口）"
+     ],
+     "hasLegacyMechanismResidue": false,
+     "note": "10/10 位均带专属命名三阶段 phases（锁血/护盾/技能），由通用 bossPhaseEngine 读取生效；但无任何按祖先 ID 的独立机制分支（区别于 CONTENT-04 十殿机制）。v12MechanismTag 所描述的机制（如幽影替命/厄茧破茧/万寂领域等）当前未实现。"
+    }
+   },
+   {
+    "productionId": "v12_boss_ancestor_09_chaoji",
+    "name": "诡异始祖·晁寂",
+    "title": "第十二卷·十大始祖 第9席（万寂领域）",
+    "level": 363,
+    "hp": 2.8e+29,
+    "atk": 2.5e+27,
+    "def": 1.4e+27,
+    "attackSpeed": 1.64,
+    "hitRate": 0.99,
+    "dodgeRate": 0.42,
+    "ignoreDefRate": 0.69,
+    "ignoreDodgeRate": 0.68,
+    "critDmgReduction": 0.68,
+    "otherCombatStats": {
+     "element": "metal",
+     "v11HardMaxHitPct": null,
+     "excludeFromBossCategory": true,
+     "v12BossCategory": "v12_ancestor",
+     "bossRealmLabel": "祭道境·第九席"
+    },
+    "xpReward": 1.4e+23,
+    "cultivationReward": 2.6e+24,
+    "copperRewardRange": [
+     750000000,
+     990000000
+    ],
+    "drops": [],
+    "baseRespawnSec": 3600,
+    "effectiveRespawnSec": 5400,
+    "monsterTier": "boss",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "legalChallengeCondition": {
+     "minAuthorityBoss": "P8",
+     "minAuthorityMap": "P8",
+     "mapEntry": "XII-23 解锁需完成 q_v12_ch7_01 且 P8",
+     "additional": "无 def prerequisite / requiredPlotFlags；不校验 ancestorsTracker 是否已击败。"
+    },
+    "phasesConfig": [
+     {
+      "phaseIndex": 1,
+      "name": "寂尘初落·暗殿无声",
+      "hpThresholdPct": 1,
+      "atkMult": 1,
+      "defMult": 1
+     },
+     {
+      "phaseIndex": 2,
+      "name": "万寂展开·生机凝滞",
+      "hpThresholdPct": 0.66,
+      "lockHpAtThreshold": true,
+      "atkMult": 1.18,
+      "defMult": 1.2,
+      "dmgReductionBonus": 0.12,
+      "shieldHpRatio": 0.18,
+      "invulnerableSec": 1.4,
+      "onEnterNarrative": "晁寂张开无声万寂域，天地灵韵仿佛瞬间归于死寂！",
+      "skills": [
+       {
+        "id": "sk_anc09_silence_domain",
+        "name": "万寂永暗域",
+        "cooldownSec": 7.2,
+        "dmgMultiplier": 1.62,
+        "ignoreDefBonus": 0.14,
+        "narrative": "死寂领域向内坍缩碾压，吞没护体霞光！"
+       }
+      ]
+     },
+     {
+      "phaseIndex": 3,
+      "name": "原初寂尘·死灰再临",
+      "hpThresholdPct": 0.28,
+      "lockHpAtThreshold": true,
+      "atkMult": 1.32,
+      "defMult": 1.3,
+      "dmgReductionBonus": 0.15,
+      "shieldHpRatio": 0.2,
+      "invulnerableSec": 1.6,
+      "onEnterHealRatio": 0.06,
+      "onEnterNarrative": "高原死寂尘埃响应召唤涌入战躯，晁寂强行重塑本源护壁！",
+      "skills": [
+       {
+        "id": "sk_anc09_primordial_stillness",
+        "name": "大祭寂灭印",
+        "cooldownSec": 5.8,
+        "dmgMultiplier": 1.88,
+        "ignoreDefBonus": 0.18,
+        "narrative": "一枚沉重死寂古印自天穹砸落，诸道皆哑！"
+       }
+      ]
+     }
+    ],
+    "v12MechanismTag": "万寂领域：周期展开寂灭域降速抑疗",
+    "mechanismReadAtRuntime": {
+     "phases": "src/game/systems/bossPhaseEngine.ts (isMultiPhaseMonster L44; applyDamageWithPhaseLocks L218-260; skills L304-320) — 通用阶段锁血/护盾/无敌/回血/技能读取。",
+     "v12MechanismTag": "仅作为展示/描述文本；无任何系统按祖先 ID 读取该字段驱动独立机制（combatSystem/volume12System 无 ancestors 分支）。",
+     "hardHitCap": null,
+     "independentMechanismBranch": false
+    },
+    "revivalRule": "击杀后按通用 Boss 刷新：getEffectiveRespawnSec(3600) = 5400s；ancestorsTracker.revivalObservedCount 在每次经 recordV12CombatVictory 认证击杀后 +1（上限 suppressedCount）。无独立「高原复生」状态机/复生计时/复生产生机制。",
+    "permanentKillRule": "仅当 isV12TrueAncestorTerminationEvidenceValid(state) 为真（需 flag_v12_altar_origin_shattered + altarFinalBattle.ancestorsTerminated + 10 祖/高原意识全部 defeated + 4 节点全毁 + 研究布尔）；该布尔在 resolveVolume12Ending(shatter_origin) 时统一置 true。",
+    "targetOrder": 10,
+    "questLinks": [],
+    "daoReward": {
+     "sourceId": "dao_boss_anc_ji",
+     "amount": 1,
+     "type": "首压（一次性）"
+    },
+    "authorityLinks": [
+     "VOLUME12_BOSS_MIN_AUTHORITY = P8",
+     "VOLUME12_MAP_MIN_AUTHORITY[XII-23] = P8",
+     "C11 / readyForAltarTrigger 要求 verifiedSuppressedAncestors >= 10"
+    ],
+    "ledgerLinks": [
+     "v12.ancestorsTracker[id] = {suppressedCount, revivalObservedCount, permanentlyTerminated}",
+     "state.v12AncestorVictoryEvents[] (eventId/ancestorId/source/timestamp)"
+    ],
+    "hudDisplay": "Volume12View.tsx 2694-2724 十祖状态格：显示「待迎战 / 已压制 N 次 / 已压制 N 次 · 复生 M 次 / 已彻底寂灭」。",
+    "onlineOffline": "在线/离线击杀均可经 combatFrame → recordV12CombatVictory 记录（无 online-only 限制）；复生计数来自 codexKills 与事件数量。",
+    "judgment": {
+     "onlyBaseStats": false,
+     "hasIndependentCombatMechanism": false,
+     "hasSharedPhaseMechanism": true,
+     "hasConfigNotReadByRuntime": [
+      "v12MechanismTag（文本）",
+      "drops 为空（掉落缺失为内容缺口）"
+     ],
+     "hasLegacyMechanismResidue": false,
+     "note": "10/10 位均带专属命名三阶段 phases（锁血/护盾/技能），由通用 bossPhaseEngine 读取生效；但无任何按祖先 ID 的独立机制分支（区别于 CONTENT-04 十殿机制）。v12MechanismTag 所描述的机制（如幽影替命/厄茧破茧/万寂领域等）当前未实现。"
+    }
+   },
+   {
+    "productionId": "v12_boss_ancestor_10_kuihuang",
+    "name": "诡异始祖·夔荒",
+    "title": "第十二卷·十大始祖 第10席压轴（荒古原初震荡）",
+    "level": 365,
+    "hp": 3.2e+29,
+    "atk": 2.8e+27,
+    "def": 1.55e+27,
+    "attackSpeed": 1.66,
+    "hitRate": 0.99,
+    "dodgeRate": 0.43,
+    "ignoreDefRate": 0.7,
+    "ignoreDodgeRate": 0.7,
+    "critDmgReduction": 0.68,
+    "otherCombatStats": {
+     "element": "fire",
+     "v11HardMaxHitPct": 0.04,
+     "excludeFromBossCategory": true,
+     "v12BossCategory": "v12_ancestor",
+     "bossRealmLabel": "祭道境·第十席压轴"
+    },
+    "xpReward": 1.8e+23,
+    "cultivationReward": 3.2e+24,
+    "copperRewardRange": [
+     800000000,
+     999999999
+    ],
+    "drops": [
+     {
+      "itemId": "eq_v12_t3_ancestor_crown_armor",
+      "chance": 0.35,
+      "minQty": 1,
+      "maxQty": 1
+     }
+    ],
+    "baseRespawnSec": 3600,
+    "effectiveRespawnSec": 5400,
+    "monsterTier": "boss",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "legalChallengeCondition": {
+     "minAuthorityBoss": "P8",
+     "minAuthorityMap": "P8",
+     "mapEntry": "XII-23 解锁需完成 q_v12_ch7_01 且 P8",
+     "additional": "无 def prerequisite / requiredPlotFlags；不校验 ancestorsTracker 是否已击败。"
+    },
+    "phasesConfig": [
+     {
+      "phaseIndex": 1,
+      "name": "第十席压轴·荒古坐镇",
+      "hpThresholdPct": 1,
+      "atkMult": 1,
+      "defMult": 1,
+      "onEnterNarrative": "十祖压轴夔荒立于大殿深处，周身萦绕三世铜棺散落的古老灰雾。"
+     },
+     {
+      "phaseIndex": 2,
+      "name": "铜棺余韵·荒古震荡",
+      "hpThresholdPct": 0.65,
+      "lockHpAtThreshold": true,
+      "atkMult": 1.2,
+      "defMult": 1.18,
+      "attackSpeedMult": 1.15,
+      "dmgReductionBonus": 0.1,
+      "shieldHpRatio": 0.18,
+      "invulnerableSec": 1.4,
+      "onEnterNarrative": "夔荒引动铜棺残韵，大殿内涌起摧折万道的荒古震波！",
+      "skills": [
+       {
+        "id": "sk_anc10_primordial_tremor",
+        "name": "荒古余韵震荡",
+        "cooldownSec": 7,
+        "dmgMultiplier": 1.65,
+        "ignoreDefBonus": 0.14,
+        "narrative": "铜棺余韵随重拳荡开，激荡出穿透古今的震波！"
+       }
+      ]
+     },
+     {
+      "phaseIndex": 3,
+      "name": "原初锁链·十祖合祭",
+      "hpThresholdPct": 0.25,
+      "lockHpAtThreshold": true,
+      "atkMult": 1.35,
+      "defMult": 1.28,
+      "attackSpeedMult": 1.25,
+      "dmgReductionBonus": 0.15,
+      "shieldHpRatio": 0.22,
+      "invulnerableSec": 1.6,
+      "onEnterHealRatio": 0.08,
+      "onEnterNarrative": "祭坛暗处伸出九道血灰锁链汇入夔荒体内，唯有直入 XII-24 击碎本源方能永绝其生！",
+      "skills": [
+       {
+        "id": "sk_anc10_coffin_ash_decree",
+        "name": "铜棺灰烬敕令",
+        "cooldownSec": 5.5,
+        "dmgMultiplier": 1.92,
+        "ignoreDefBonus": 0.2,
+        "narrative": "压轴始祖倾尽祖印余威斩下，大殿壁垒齐齐震鸣！"
+       }
+      ]
+     }
+    ],
+    "v12MechanismTag": "荒古原初震荡（4% 单击上限）：须至 XII-24 击碎本源彻底终结",
+    "mechanismReadAtRuntime": {
+     "phases": "src/game/systems/bossPhaseEngine.ts (isMultiPhaseMonster L44; applyDamageWithPhaseLocks L218-260; skills L304-320) — 通用阶段锁血/护盾/无敌/回血/技能读取。",
+     "v12MechanismTag": "仅作为展示/描述文本；无任何系统按祖先 ID 读取该字段驱动独立机制（combatSystem/volume12System 无 ancestors 分支）。",
+     "hardHitCap": "v11CombatBalance.applyV11HardMaxHitCap 读取 v11HardMaxHitPct（仅 kuihuang 配置 0.04）。",
+     "independentMechanismBranch": false
+    },
+    "revivalRule": "击杀后按通用 Boss 刷新：getEffectiveRespawnSec(3600) = 5400s；ancestorsTracker.revivalObservedCount 在每次经 recordV12CombatVictory 认证击杀后 +1（上限 suppressedCount）。无独立「高原复生」状态机/复生计时/复生产生机制。",
+    "permanentKillRule": "仅当 isV12TrueAncestorTerminationEvidenceValid(state) 为真（需 flag_v12_altar_origin_shattered + altarFinalBattle.ancestorsTerminated + 10 祖/高原意识全部 defeated + 4 节点全毁 + 研究布尔）；该布尔在 resolveVolume12Ending(shatter_origin) 时统一置 true。",
+    "targetOrder": 10,
+    "questLinks": [
+     "q_v12_ch7_02_ten_ancestors"
+    ],
+    "daoReward": {
+     "sourceId": "dao_boss_anc_ng",
+     "amount": 1,
+     "type": "首压（一次性）"
+    },
+    "authorityLinks": [
+     "VOLUME12_BOSS_MIN_AUTHORITY = P8",
+     "VOLUME12_MAP_MIN_AUTHORITY[XII-23] = P8",
+     "C11 / readyForAltarTrigger 要求 verifiedSuppressedAncestors >= 10"
+    ],
+    "ledgerLinks": [
+     "v12.ancestorsTracker[id] = {suppressedCount, revivalObservedCount, permanentlyTerminated}",
+     "state.v12AncestorVictoryEvents[] (eventId/ancestorId/source/timestamp)"
+    ],
+    "hudDisplay": "Volume12View.tsx 2694-2724 十祖状态格：显示「待迎战 / 已压制 N 次 / 已压制 N 次 · 复生 M 次 / 已彻底寂灭」。",
+    "onlineOffline": "在线/离线击杀均可经 combatFrame → recordV12CombatVictory 记录（无 online-only 限制）；复生计数来自 codexKills 与事件数量。",
+    "judgment": {
+     "onlyBaseStats": false,
+     "hasIndependentCombatMechanism": false,
+     "hasSharedPhaseMechanism": true,
+     "hasConfigNotReadByRuntime": [
+      "v12MechanismTag（文本）",
+      "drops 为空（掉落缺失为内容缺口）"
+     ],
+     "hasLegacyMechanismResidue": false,
+     "note": "10/10 位均带专属命名三阶段 phases（锁血/护盾/技能），由通用 bossPhaseEngine 读取生效；但无任何按祖先 ID 的独立机制分支（区别于 CONTENT-04 十殿机制）。v12MechanismTag 所描述的机制（如幽影替命/厄茧破茧/万寂领域等）当前未实现。"
+    }
+   }
+  ]
+ },
+ "limitations": [
+  "「独立机制」判定基于当前生产源码中不存在按祖先 ID 的机制分支；若后续 CONTENT-05 实施将改变该结论。",
+  "drops 仅 kuihuang 有 1 项（eq_v12_t3_ancestor_crown_armor 35%），其余 9 位 drops 为空数组。"
+ ]
+}

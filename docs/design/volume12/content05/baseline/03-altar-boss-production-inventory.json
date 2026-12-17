@@ -1,0 +1,269 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-AUDIT-01",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "productionTree": "51745dab7679e53eb378de5859c368b8aab82d5d",
+ "generatedAt": "2026-12-17T19:40:00+08:00",
+ "sources": [
+  {
+   "file": "src/game/data/volume12WorldData.ts",
+   "symbols": [
+    "VOLUME12_MONSTERS.v12_boss_anlan_altar_protector",
+    "VOLUME12_MONSTERS.v12_boss_plateau_consciousness",
+    "VOLUME12_ONLINE_ONLY_ENDGAME_BOSS_IDS"
+   ],
+   "lines": "3439-3555; 4387-4495; 127-131",
+   "note": null
+  },
+  {
+   "file": "src/game/systems/combatSystem.ts",
+   "symbols": [
+    "startCombatActivity",
+    "checkBossAvailability",
+    "combatFrame 高原意识 checks",
+    "simulatePeriodicEncounter"
+   ],
+   "lines": "190-215; 807-830; 1224-1232; 1895-1906; 1796",
+   "note": null
+  },
+  {
+   "file": "src/game/systems/volume12System.ts",
+   "symbols": [
+    "evaluateV12ShatterOriginReadiness",
+    "advanceAltarBreakWindow",
+    "resolveVolume12Ending",
+    "recordV12CombatVictory"
+   ],
+   "lines": "7507-7553; 7959-8007; 8333-8452; 7407-7418",
+   "note": null
+  }
+ ],
+ "verificationMethod": "CONFIG_VERIFIED + SOURCE_VERIFIED",
+ "records": {
+  "altarProtector": {
+   "productionId": "v12_boss_anlan_altar_protector",
+   "name": "祭道·安澜（祭坛护法）",
+   "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+   "level": 350,
+   "hp": 2.1e+27,
+   "atk": 2.85e+25,
+   "def": 1.6e+25,
+   "attackSpeed": 1.48,
+   "hitRate": 0.99,
+   "dodgeRate": 0.36,
+   "ignoreDefRate": 0.62,
+   "ignoreDodgeRate": 0.62,
+   "critDmgReduction": 0.62,
+   "xpReward": 7e+21,
+   "cultivationReward": 1.4e+23,
+   "copperRewardRange": [
+    180000000,
+    260000000
+   ],
+   "drops": [
+    {
+     "itemId": "mat_v12_primordial_l2_sample",
+     "chance": 1,
+     "minQty": 3,
+     "maxQty": 5
+    }
+   ],
+   "baseRespawnSec": 2400,
+   "effectiveRespawnSec": 3600,
+   "phases": [],
+   "v12MechanismTag": "于黑暗祭坛外围再临围攻，须至终局破源方真正消逝",
+   "distinctionFromOuterAnlan": {
+    "outerIds": [
+     "v12_boss_anlan_xiandi",
+     "v12_boss_anlan_jidao"
+    ],
+    "sameId": false,
+    "inheritsOuterMechanism": false,
+    "evidence": "三者为独立 MonsterDefinition；C03 安澜机制配置仅覆盖 V12_C03_ANLAN_IDS（xiandi/jidao），护法不在其中；无 phases；C03/C04 机制初始化函数对其返回空。"
+   },
+   "independentAltarMechanism": false,
+   "affectsAltarSourceNodes": false,
+   "requiredForAuthorityOrEnding": {
+    "P8": "需 altarProtectorCleared 且已击败",
+    "C09": "需 anlan.altarProtectorCleared",
+    "P7_checkpoint": "q_v12_ch7_01 目标之一"
+   },
+   "runtimeWiring": [
+    "recordV12CombatVictory 7361 之前 7356-7359：击败后写 anlanState.altarProtectorCleared=true 与 flag_v12_altar_anlan_cleared",
+    "evaluateV12CombatMechFactor：targetOrder=8（isCoreOrAltarBoss）"
+   ]
+  },
+  "plateauConsciousness": {
+   "productionId": "v12_boss_plateau_consciousness",
+   "name": "高原意识（原初终极祭坛）",
+   "mapId": "xii_m24_primordial_ultimate_altar",
+   "level": 370,
+   "hp": 3.6e+29,
+   "atk": 2.2e+27,
+   "def": 1.8e+27,
+   "attackSpeed": 1.5,
+   "hitRate": 0.99,
+   "dodgeRate": 0.35,
+   "ignoreDefRate": 0.7,
+   "ignoreDodgeRate": 0.7,
+   "critDmgReduction": 0.7,
+   "xpReward": 2.5e+23,
+   "cultivationReward": 5e+24,
+   "copperRewardRange": [
+    900000000,
+    999999999
+   ],
+   "drops": [
+    {
+     "itemId": "mat_v12_primordial_l2_sample",
+     "chance": 1,
+     "minQty": 5,
+     "maxQty": 8
+    }
+   ],
+   "baseRespawnSec": 3600,
+   "effectiveRespawnSec": 5400,
+   "bossCategory": "jidao",
+   "bossRealmLabel": "环境机制型 Boss · 骨灰聚合意志",
+   "v12MechanismTag": "祭坛修复 + 始祖召回 + 军团增幅 + 骨灰潮汐 + 99.9% 本源防护（须开启破源窗口破坏 4 枚节点）",
+   "isRealCombatTarget": true,
+   "hasIndependentHp": true,
+   "hpNote": "HP 3.6e29（注释标注为 4 枚本源节点 9.0e28×4 之和，但节点 HP 与本体 HP 在运行时为两套独立数值）。",
+   "phases": [
+    {
+     "phaseIndex": 1,
+     "name": "原初意志·骨灰聚合体",
+     "hpThresholdPct": 1,
+     "atkMult": 1,
+     "defMult": 1,
+     "onEnterNarrative": "高原自身化出的蒙昧延续本能苏醒，祭坛四枚本源节点同时轰鸣！"
+    },
+    {
+     "phaseIndex": 2,
+     "name": "祭坛修复律动·军团同频",
+     "hpThresholdPct": 0.72,
+     "lockHpAtThreshold": true,
+     "atkMult": 1.14,
+     "defMult": 1.15,
+     "shieldHpRatio": 0.14,
+     "invulnerableSec": 0.8,
+     "onEnterHealRatio": 0.04,
+     "onEnterNarrative": "原初祭坛纹路律动加速，高原试图以剩余节点与黑暗潮汐修补意志核！",
+     "skills": [
+      {
+       "id": "sk_plat_legion_resonate",
+       "name": "军团灰雾同频",
+       "cooldownSec": 7.5,
+       "dmgMultiplier": 1.58,
+       "ignoreDefBonus": 0.12,
+       "narrative": "高原整片雾海齐齐震荡，化作滚滚黑色骨灰怒涛拍来！"
+      }
+     ]
+    },
+    {
+     "phaseIndex": 3,
+     "name": "铜棺灰烬震荡·本能反噬",
+     "hpThresholdPct": 0.42,
+     "lockHpAtThreshold": true,
+     "atkMult": 1.26,
+     "attackSpeedMult": 1.18,
+     "dmgReductionBonus": 0.1,
+     "shieldHpRatio": 0.16,
+     "invulnerableSec": 0.8,
+     "onEnterHealRatio": 0.05,
+     "onEnterNarrative": "铜棺残存骨灰深处爆出刺目黑芒，高原意识本能进入猛烈反噬！",
+     "skills": [
+      {
+       "id": "sk_plat_coffin_ash_shock",
+       "name": "铜棺骨灰震荡",
+       "cooldownSec": 6.2,
+       "dmgMultiplier": 1.78,
+       "ignoreDefBonus": 0.16,
+       "narrative": "一缕源自三世铜棺散落骨灰的沉重余威横扫祭坛核心！"
+      }
+     ]
+    },
+    {
+     "phaseIndex": 4,
+     "name": "高原绝望临终·本源坍缩",
+     "hpThresholdPct": 0.18,
+     "lockHpAtThreshold": true,
+     "atkMult": 1.38,
+     "defMult": 1.25,
+     "attackSpeedMult": 1.25,
+     "dmgReductionBonus": 0.14,
+     "shieldHpRatio": 0.18,
+     "invulnerableSec": 1,
+     "onEnterHealRatio": 0.06,
+     "onEnterNarrative": "破源窗口直逼终点，高原意识发出无声哀鸣并倾尽残存本源作困兽之斗！",
+     "skills": [
+      {
+       "id": "sk_plat_final_collapse_backlash",
+       "name": "大祭终焉反噬",
+       "cooldownSec": 5.5,
+       "dmgMultiplier": 1.95,
+       "ignoreDefBonus": 0.22,
+       "narrative": "整座原初终极祭坛剧烈坍缩震颤，掀动灭世余波！"
+      }
+     ]
+    }
+   ],
+   "environmentBossStatus": "真实可战斗 Boss，但仅允许在 XII-24 独立终局战斗态、P10、C01–C10 满足且 4 节点全毁（readyForFinalBoss）后挑战（combatSystem 190-215 / 807-830 / 1895-1906 强制校验）。",
+   "participatesInAncestorRevival": false,
+   "activelyRepairsAltar": true,
+   "participatesInBreakWindow": true,
+   "breakWindowIntervention": [
+    "窗口闭合瞬间：未毁节点 +10% 最大HP 修复（advanceAltarBreakWindow 7964-7972）",
+    "窗口闭合瞬间：若正在与高原意识交战，补 15% 护盾（上限 35%HP）（7975-7986）",
+    "窗口闭合瞬间：interferenceBlocked=false 且施加 8% MaxHP 震荡反击（刹那锚源印→6%）（7988-8000）",
+    "窗口闭合瞬间：本源防护回到 99.9% 减伤（attackAltarSourceNode 8293-8295）"
+   ],
+   "independentStages": true,
+   "phaseCount": 4,
+   "immunitiesAndShields": {
+    "nonWindowDamageMultiplier": 0.001,
+    "shieldFromPhases": [
+     {
+      "phaseIndex": 1,
+      "shieldHpRatio": 0,
+      "invulnerableSec": 0,
+      "onEnterHealRatio": 0
+     },
+     {
+      "phaseIndex": 2,
+      "shieldHpRatio": 0.14,
+      "invulnerableSec": 0.8,
+      "onEnterHealRatio": 0.04
+     },
+     {
+      "phaseIndex": 3,
+      "shieldHpRatio": 0.16,
+      "invulnerableSec": 0.8,
+      "onEnterHealRatio": 0.05
+     },
+     {
+      "phaseIndex": 4,
+      "shieldHpRatio": 0.18,
+      "invulnerableSec": 1,
+      "onEnterHealRatio": 0.06
+     }
+    ],
+    "windowCloseShieldPct": 0.15
+   },
+   "defeatByNormalCombat": "仅终局态合法战斗中可击败；普通地图/普通入口被 startCombatActivity 拒绝；离线战斗不允许（online-only）。",
+   "requiresEndgamePermanentSuppression": true,
+   "isolationFromXII21Projection": {
+    "projectionId": "v12_boss_core_consciousness_echo",
+    "sameEntity": false,
+    "evidence": "XII-21 深渊意识投影为 C04 独立 Boss（v12_boss_core_consciousness_echo，C04 三相波谱机制），与 plateau_consciousness 无共享状态字段；终局 P10 仅要求 m21 节点完成，不读取投影击败状态。"
+   },
+   "runtimeWiring": [
+    "recordV12CombatVictory 7407-7418：满足 battle.active + 当前图 XII-24 + readyForFinalBoss 时置 tenAncestorsDefeatedInFinal/playerDeliveredFinalShatter = true"
+   ]
+  }
+ },
+ "limitations": [
+  "护法安澜无 phases 配置，其战斗仅通用单阶段。",
+  "高原意识本体无 C03/C04 机制配置，仅通用 4 阶段 + 终局窗口 0.1% 减伤与窗口闭合反制。"
+ ]
+}

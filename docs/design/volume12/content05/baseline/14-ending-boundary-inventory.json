@@ -1,0 +1,150 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-AUDIT-01",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "productionTree": "51745dab7679e53eb378de5859c368b8aab82d5d",
+ "generatedAt": "2026-12-17T19:40:00+08:00",
+ "sources": [
+  {
+   "file": "src/game/systems/volume12System.ts",
+   "symbols": [
+    "resolveVolume12Ending",
+    "checkV12CopperCoffinLordUnlock",
+    "syncVolume12Progress",
+    "grantV12Ach"
+   ],
+   "lines": "8333-8453; 7687-7721; 8455-8630; 8602-8622",
+   "note": null
+  },
+  {
+   "file": "src/game/systems/questSystem.ts",
+   "symbols": [
+    "checkAndGrantAchievements"
+   ],
+   "lines": "431-458",
+   "note": null
+  },
+  {
+   "file": "src/game/components/Volume12View.tsx",
+   "symbols": [
+    "ending buttons"
+   ],
+   "lines": "2876-2975",
+   "note": null
+  },
+  {
+   "file": "src/game/App.tsx",
+   "symbols": [
+    "onResolveEnding"
+   ],
+   "lines": "4627-4650; 5070-5095",
+   "note": null
+  },
+  {
+   "file": "src/game/data/volume12WorldData.ts",
+   "symbols": [
+    "VOLUME12_ENDING_RULES",
+    "VOLUME12_ACHIEVEMENTS"
+   ],
+   "lines": "635-655; 5677-5725",
+   "note": null
+  },
+  {
+   "file": "src/game/data/endgameBossData.ts",
+   "symbols": [
+    "special_boss_copper_coffin_lord"
+   ],
+   "lines": "1177-1210",
+   "note": null
+  },
+  {
+   "file": "src/game/tools/audit-xii-content05/ending_probe.mjs",
+   "symbols": [
+    "runtime probe"
+   ],
+   "lines": null,
+   "note": null
+  }
+ ],
+ "verificationMethod": "SOURCE_VERIFIED + RUNTIME_VERIFIED（ending_probe：低成长 G1/P7 直接 seal_darkness 成功；sync 探针验证成就/奖励差量）",
+ "records": {
+  "endings": [
+   {
+    "id": "seal_darkness",
+    "label": "暂封黑暗",
+    "irreversible": false,
+    "triggerCondition": "resolveVolume12Ending(state,\"seal_darkness\") 仅要求 mod+entered 且非不可逆/未只读、未处于 corruption/shatter；无 C01–C11 前置",
+    "stateField": "volume12.endingReached / endingHistory / endingLocked(false)",
+    "flags": [
+     "flag_v12_ending_seal_darkness"
+    ],
+    "rewards": "无铜钱/无属性/无成就/无称号",
+    "achievements": [],
+    "titles": [],
+    "saveBehavior": "endingReached=seal_darkness（可再单向升级 shatter_origin），altarFinalBattle.active=false",
+    "unlockNext": "不授予铜棺前置（copperCoffinLordPrereqUnlocked=false）",
+    "issues": [
+     "P0 直接触发路径（OPEN）",
+     "无结局奖励（OPEN）"
+    ]
+   },
+   {
+    "id": "shatter_origin",
+    "label": "重创本源（真结局）",
+    "irreversible": true,
+    "triggerCondition": "evaluateV12ShatterOriginReadiness(state).ready（C01–C11 全部）且当前结局可升级；UI 有确认弹窗",
+    "stateField": "endingReached=shatter_origin, endingLocked=true, endingHistory 含 shatter_origin",
+    "flags": [
+     "flag_v12_ending_shatter_origin",
+     "flag_v12_copper_coffin_lord_prereq"
+    ],
+    "rewards": "成就 ach_v12_true_ending_shatter_origin 记录被授予（grantV12Ach）；但该成就的 rewardCopper 200,000,000 与 rewardAttrPoints 300 未发放（仅 checkAndGrantAchievements 发放的 6 个老成就走铜钱/属性点；grantV12Ach 只 push 数组）",
+    "achievements": [
+     "ach_v12_true_ending_shatter_origin（仅记录，奖励漏发）"
+    ],
+    "titles": [],
+    "saveBehavior": "全局只读终局态（checkGlobalSaveWriteAccess 阻断后续写入）",
+    "unlockNext": "copperCoffinLordPrereqUnlocked=true 且 checkV12CopperCoffinLordUnlock.unlockedViaV12TrueEnding=true（要求 shatter_origin+flag+readiness.ready）"
+   },
+   {
+    "id": "corruption_ending",
+    "label": "侵蚀堕化",
+    "irreversible": true,
+    "note": "在线侵蚀≥100 由 settleV12CorruptionExposure 触发并由 ensureV12BadEndingAuthorityNormalized 归一化；只读锁定。"
+   }
+  ],
+  "historicalIssues": [
+   {
+    "id": "HIST-SEAL-01",
+    "issue": "暂封黑暗是否仍存在 P0 直接触发路径",
+    "status": "OPEN",
+    "evidence": "resolveVolume12Ending(seal_darkness) 无前置（8343-8452）；Volume12View 2880/2945 按钮仅按 isTerminalReadOnly 禁用；ending_probe caseA：P7 低成长未达成任何 C01–C11 的 state 调用成功（ok:true, endingHistory=[seal_darkness]）。"
+   },
+   {
+    "id": "HIST-ACH-01",
+    "issue": "结局成就奖励是否仍存在漏发",
+    "status": "PARTIALLY_RESOLVED",
+    "evidence": "成就会被记录（syncVolume12Progress 8621 grantV12Ach）；但 grantV12Ach 仅 push 数组不发铜钱/属性点（8602-8607），而 checkAndGrantAchievements 只处理 6 个旧成就（questSystem 452-457）→ ach_v12_true_ending_shatter_origin 的 200M/300 点奖励未发放。ending_probe caseB: copperDelta=0（另：手动改 ending 后 sync 被归一化回滚，故 achievementsHas=false，进一步确认不能旁路）。"
+   },
+   {
+    "id": "HIST-COFFIN-01",
+    "issue": "铜棺之主战力及掉落鸿沟",
+    "status": "OPEN",
+    "evidence": "special_boss_copper_coffin_lord HP 3.14e39 / ATK 8.57e36 / DEF 3.95e36（endgameBossData 1177+; globalBalanceData 98 目标值）；G6 真实面板 atk 8.66e28 → 单击差 ~3.6e10 倍；G6 无法在常规时间击杀（非本阶段修复项，CONTENT-06 边界 → CONTENT-05 前置约束）。"
+   }
+  ],
+  "content06Boundary": {
+   "belongsTo": [
+    "seal_darkness 前置条件（是否要求完成终局战/节点破坏）",
+    "结局奖励/成就补发",
+    "铜棺之主战力/掉落平衡",
+    "终局后内容"
+   ],
+   "blocksContent05LegalPath": true,
+   "note": "P0 seal_darkness 直接路径影响 CONTENT-05 终局流程设计（需先冻结结局前置），标记为 CONTENT-05 前置约束。"
+  }
+ },
+ "limitations": [
+  "ending_probe caseB 未能通过手动设置 ending 触发 syncVolume12Progress 的成就记录（归一化回滚），奖励漏发结论主要依据源码（grantV12Ach 无发钱分支）与成就定义字段。"
+ ]
+}

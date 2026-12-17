@@ -1,0 +1,179 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-AUDIT-01",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "productionTree": "51745dab7679e53eb378de5859c368b8aab82d5d",
+ "generatedAt": "2026-12-17T19:40:00+08:00",
+ "sources": [
+  {
+   "file": "src/game/docs/reports/Stage-XII-CONTENT-04-FINAL.md",
+   "symbols": [
+    "inherited baseline"
+   ],
+   "lines": null,
+   "note": null
+  },
+  {
+   "file": "src/game/docs/design/volume12/content05/baseline/*.json",
+   "symbols": [
+    "01..14 assets"
+   ],
+   "lines": null,
+   "note": null
+  }
+ ],
+ "verificationMethod": "汇总本阶段 01–14 资产 + 源码/运行时证据",
+ "records": {
+  "summary": {
+   "total": 11,
+   "P0": 1,
+   "P1": 2,
+   "P2": 6,
+   "P3": 2,
+   "planned": 2,
+   "blockingContent05Design": 2
+  },
+  "gaps": [
+   {
+    "issueId": "GAP-P0-01",
+    "mapId": "xii_m24_primordial_ultimate_altar",
+    "system": "ending",
+    "description": "暂封黑暗可在未进行终局战/无任何 C01–C11 前置时由 UI 直接结算（低成长 P7 可触发），构成严重终局流程绕过",
+    "evidence": "volume12System 8333-8452；Volume12View 2880/2945；ending_probe caseA ok=true",
+    "impact": "终局内容可被跳过，CONTENT-05 合法流程被旁路",
+    "severity": "P0",
+    "plannedGap": false,
+    "blocksContent05": true,
+    "suggestedStage": "CONTENT-06（但需在 CONTENT-05 DESIGN 前冻结前置）"
+   },
+   {
+    "issueId": "GAP-P1-01",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "system": "ancestor_revival",
+    "description": "十大始祖无独立战斗机制：10/10 仅有共享 phases 配置 + v12MechanismTag 文本；系统无按祖先 ID 的机制分支",
+    "evidence": "02 资产 mechanismReadAtRuntime；combatSystem/volume12System 无 ancestors 机制分支；v12MechanismTag 仅 C03/C04 formalMechanismTag 使用",
+    "impact": "始祖差异化缺失，CONTENT-05 核心内容空白",
+    "severity": "P2",
+    "plannedGap": true,
+    "blocksContent05": false,
+    "suggestedStage": "CONTENT-05"
+   },
+   {
+    "issueId": "GAP-P1-02",
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "system": "ancestor_revival",
+    "description": "十祖「高原复生」仅有通用 Boss 5400s 刷新 + revivalObservedCount 计数，无独立复生流程/复生时点/复生提示；permanentlyTerminated 仅在破源结局后置位",
+    "evidence": "volume12System 7361-7405；combatSystem getEffectiveRespawnSec；无独立 revive 计时字段",
+    "impact": "「暂时击败→复生→永久击杀」状态机在体验上不可感知，难以支撑 CONTENT-05",
+    "severity": "P1",
+    "plannedGap": false,
+    "blocksContent05": true,
+    "suggestedStage": "CONTENT-05"
+   },
+   {
+    "issueId": "GAP-P1-03",
+    "mapId": "xii_m24_primordial_ultimate_altar",
+    "system": "ending",
+    "description": "真结局成就 ach_v12_true_ending_shatter_origin（200M 铜钱/300 属性点）奖励未发放，仅记录成就 ID",
+    "evidence": "volume12System 8602-8621；questSystem 431-458；ending_probe",
+    "impact": "终局奖励结算缺失；玩家预期落差",
+    "severity": "P1",
+    "plannedGap": false,
+    "blocksContent05": false,
+    "suggestedStage": "CONTENT-06"
+   },
+   {
+    "issueId": "GAP-P2-01",
+    "mapId": "all(22/23/24)",
+    "system": "exploration",
+    "description": "终局三图各仅 1 个调查节点、0 支线、0 机关、0 隐藏事件、0 重复节点；XII-22 仅 1 Boss + 1 普通怪",
+    "evidence": "01 资产；VOLUME12_NODES 4936-4963",
+    "impact": "内容密度 C/B，玩家可探索内容几乎为零",
+    "severity": "P2",
+    "plannedGap": true,
+    "blocksContent05": false,
+    "suggestedStage": "CONTENT-05"
+   },
+   {
+    "issueId": "GAP-P2-02",
+    "mapId": "xii_m22/xii_m23/xii_m24",
+    "system": "economy",
+    "description": "终局 Boss 位阶与真实成长面板严重失配：G3（半步祭道九重）atk 3.04e28 → 护法 0.4s、十祖 2.1–4.9s（夔荒 23.1s）；G6 高原意识 3.9s；十祖 9/10 无掉落、仅铜钱/经验/修为",
+    "evidence": "09 资产 combat rows",
+    "impact": "终局战斗缺乏挑战性，经济产能过剩",
+    "severity": "P2",
+    "plannedGap": false,
+    "blocksContent05": false,
+    "suggestedStage": "BALANCE（CONTENT-05 数值冻结）"
+   },
+   {
+    "issueId": "GAP-P2-03",
+    "mapId": "xii_m24_primordial_ultimate_altar",
+    "system": "ui",
+    "description": "破源窗口 HUD 已显示秒数与双状态与节点血条；缺「窗口闭合次数/高原修复累计/干扰阻断状态」独立指示；CombatView 无终局专属 HUD（十祖机制/高原 4 阶段徽标）",
+    "evidence": "Volume12View 2775-2830；windowCloseCounterCount 未被 UI 引用；CombatView 无 v12-c05 HUD",
+    "impact": "反馈不足，机制透明度低",
+    "severity": "P2",
+    "plannedGap": false,
+    "blocksContent05": false,
+    "suggestedStage": "CONTENT-05"
+   },
+   {
+    "issueId": "GAP-P2-04",
+    "mapId": "xii_m22/xii_m23",
+    "system": "content_copy",
+    "description": "文案误导：XII-23 specialResources 宣称「十大始祖独立机制战」、description 宣称「普通击杀会触发始祖重聚复活」，实际无独立机制、仅通用刷新",
+    "evidence": "volume12WorldData 1581-1590",
+    "impact": "玩家与策划预期错位",
+    "severity": "P2",
+    "plannedGap": false,
+    "blocksContent05": false,
+    "suggestedStage": "CONTENT-05"
+   },
+   {
+    "issueId": "GAP-P2-05",
+    "mapId": "xii_m24_primordial_ultimate_altar",
+    "system": "terminal_gate",
+    "description": "高原意识合法挑战的 C02 要求「祭道深耕（order 12）」，而 P10 只要求道痕 150/三研究 90；G5（祭道稳固/P10）可满足 P10 并触发终局战却被 C02 阻断，终局触发与高原意识门槛不一致",
+    "evidence": "evaluateV12ShatterOriginReadiness 7512-7513 & combatSystem 190-215；09 资产 G5 行",
+    "impact": "玩家达 P10 仍无法挑战最终 Boss（须额外突破），需 DESIGN 明确是否预期",
+    "severity": "P2",
+    "plannedGap": false,
+    "blocksContent05": false,
+    "suggestedStage": "CONTENT-05 DESIGN"
+   },
+   {
+    "issueId": "GAP-P3-01",
+    "mapId": "n/a",
+    "system": "historical",
+    "description": "历史遗留：27 项默认 npm test 失败基线、B33/B34 性能波动、Windows CSV 换行导致 B35 偶发、浏览器验收 BLOCKED_BY_BROWSER_ENVIRONMENT（继承基线，未在本次重跑）",
+    "evidence": "前序阶段交接记录（历史报告）",
+    "impact": "测试基线噪声；不影响本次只读审计结论",
+    "severity": "P3",
+    "plannedGap": false,
+    "blocksContent05": false,
+    "suggestedStage": "维护"
+   },
+   {
+    "issueId": "GAP-P3-02",
+    "mapId": "xii_m22..24",
+    "system": "docs",
+    "description": "终局三图 specialResources 与实际实现不一致（文本 vs 配置）需随 CONTENT-05 同步文档",
+    "evidence": "01 资产",
+    "impact": "文档维护",
+    "severity": "P3",
+    "plannedGap": false,
+    "blocksContent05": false,
+    "suggestedStage": "CONTENT-05"
+   }
+  ],
+  "plannedContent05Scope": [
+   "十大始祖独立机制（当前仅共享三阶段）",
+   "十祖高原复生玩法（当前仅通用刷新）",
+   "终局三图探索/支线/机关/隐藏内容（当前各 1 节点）",
+   "4 枚本源节点个体差异/顺序（当前索引 0..3 无 ID/名）",
+   "破源窗口 HUD/终局战斗 HUD 深化"
+  ]
+ },
+ "limitations": []
+}

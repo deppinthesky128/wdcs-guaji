@@ -1,0 +1,149 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-AUDIT-01",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "productionTree": "51745dab7679e53eb378de5859c368b8aab82d5d",
+ "generatedAt": "2026-12-17T19:40:00+08:00",
+ "sources": [
+  {
+   "file": "src/game/systems/volume12System.ts",
+   "symbols": [
+    "V12_ALTAR_NODE_MAX_HP",
+    "attackAltarSourceNode",
+    "advanceAltarBreakWindow",
+    "createDefaultAltarFinalBattleState"
+   ],
+   "lines": "192; 8187-8331; 7875-8017; 270-295",
+   "note": null
+  },
+  {
+   "file": "src/game/components/Volume12View.tsx",
+   "symbols": [
+    "node cards"
+   ],
+   "lines": "2804-2830",
+   "note": null
+  },
+  {
+   "file": "src/game/App.tsx",
+   "symbols": [
+    "onAttackAltarNode"
+   ],
+   "lines": "4543-4549",
+   "note": null
+  }
+ ],
+ "verificationMethod": "SOURCE_VERIFIED + RUNTIME_VERIFIED(本审计将 4 节点全部击碎并进入高原意识合法战斗，G6 场景)",
+ "records": {
+  "nodeCount": 4,
+  "sharedConstants": {
+   "V12_ALTAR_NODE_MAX_HP": 9e+28,
+   "V12_ALTAR_FORCE_WINDOW_SEC": 20,
+   "V12_ALTAR_SAGES_WINDOW_SEC": 35,
+   "V12_ALTAR_NODE_EXTEND_SEC": 6,
+   "V12_ALTAR_WINDOW_MAX_SEC": 55,
+   "V12_ALTAR_SAGE_REOPEN_WINDOW_SEC": 18,
+   "V12_ALTAR_SAGE_REOPEN_MAX_USES": 2,
+   "V12_ALTAR_SAGE_REOPEN_COOLDOWN_SEC": 12,
+   "V12_ALTAR_CLOSE_COOLDOWN_FLOOR_SEC": 5
+  },
+  "totalNodeHp": 3.6e+29,
+  "nodes": [
+   {
+    "nodeIndex": 0,
+    "productionId": null,
+    "idNote": "生产系统未为 4 枚本源节点分配独立 ID/名称；仅在 Volume12AltarFinalBattleState.nodesRemaining[i] 与 nodeHp[i] 以索引 0..3 表示。UI 中显示为「第 N 枚本源节点」(Volume12View 2804-2820)。",
+    "displayName": "第 1 枚本源节点",
+    "stateFields": {
+     "nodesRemaining": "v12.altarFinalBattle.nodesRemaining[0] (boolean, true=尚存)",
+     "nodeHp": "v12.altarFinalBattle.nodeHp[0]",
+     "maxHp": 9e+28,
+     "nodeWindowExtended": "v12.altarFinalBattle.nodeWindowExtended[0]"
+    },
+    "unlockCondition": "须在 XII-24 触发终局决战（triggerAltarFinalBattle 成功，需 P10 + C01–C10 + 10 祖压制），且破源窗口开启（sourceBreakWindowSec > 0 且 interferenceBlocked 且相关 flags）。",
+    "operationEntry": "App.tsx 4543-4549 → attackAltarSourceNode(state, nodeIndex, computeDerivedStats(state).atk)；Volume12View 2804-2830 节点卡按钮。",
+    "destroyCondition": "nodeHp[i] 减至 0。有效伤害：窗口开 → rawDamage×1.18（刹那锚源印）或 ×1；窗口关 → ×0.001（99.9% 减伤，仍可偷血）。",
+    "destroyOrder": "无顺序限制，任意顺序；每摧毁一枚若窗口开启且该节点未扩展过，则窗口 +6s（上限 55s）。",
+    "repeatable": false,
+    "destroyReward": "无独立奖励（无铜钱/道具）；全部 4 枚摧毁时 grantPlotFlag(flag_v12_altar_origin_shattered)。",
+    "repairable": "仅未毁节点可被高原意识修复：窗口闭合时未毁且 0<hp<maxHp 的节点 +10% 最大HP（+9e27）；已毁节点绝不复活（advanceAltarBreakWindow 7964-7972）。",
+    "plateauIntervention": "窗口闭合：未毁节点 +10%HP、高原意识 +15%护盾（<=35%）、interferenceBlocked=false、8%/6% 震荡反击、本源防护回 99.9%。",
+    "failureHandling": "窗口归零未击碎全部节点 → 进入冷却（≥5s 地板），可用先贤共鸣重开（最多 2 次，每次 18s 窗口，冷却 12s）。",
+    "persistence": "存于 v12.altarFinalBattle（随 Volume12State 持久化）；所有写入受 checkGlobalSaveWriteAccess 与不可逆结局锁定约束。"
+   },
+   {
+    "nodeIndex": 1,
+    "productionId": null,
+    "idNote": "生产系统未为 4 枚本源节点分配独立 ID/名称；仅在 Volume12AltarFinalBattleState.nodesRemaining[i] 与 nodeHp[i] 以索引 0..3 表示。UI 中显示为「第 N 枚本源节点」(Volume12View 2804-2820)。",
+    "displayName": "第 2 枚本源节点",
+    "stateFields": {
+     "nodesRemaining": "v12.altarFinalBattle.nodesRemaining[1] (boolean, true=尚存)",
+     "nodeHp": "v12.altarFinalBattle.nodeHp[1]",
+     "maxHp": 9e+28,
+     "nodeWindowExtended": "v12.altarFinalBattle.nodeWindowExtended[1]"
+    },
+    "unlockCondition": "须在 XII-24 触发终局决战（triggerAltarFinalBattle 成功，需 P10 + C01–C10 + 10 祖压制），且破源窗口开启（sourceBreakWindowSec > 0 且 interferenceBlocked 且相关 flags）。",
+    "operationEntry": "App.tsx 4543-4549 → attackAltarSourceNode(state, nodeIndex, computeDerivedStats(state).atk)；Volume12View 2804-2830 节点卡按钮。",
+    "destroyCondition": "nodeHp[i] 减至 0。有效伤害：窗口开 → rawDamage×1.18（刹那锚源印）或 ×1；窗口关 → ×0.001（99.9% 减伤，仍可偷血）。",
+    "destroyOrder": "无顺序限制，任意顺序；每摧毁一枚若窗口开启且该节点未扩展过，则窗口 +6s（上限 55s）。",
+    "repeatable": false,
+    "destroyReward": "无独立奖励（无铜钱/道具）；全部 4 枚摧毁时 grantPlotFlag(flag_v12_altar_origin_shattered)。",
+    "repairable": "仅未毁节点可被高原意识修复：窗口闭合时未毁且 0<hp<maxHp 的节点 +10% 最大HP（+9e27）；已毁节点绝不复活（advanceAltarBreakWindow 7964-7972）。",
+    "plateauIntervention": "窗口闭合：未毁节点 +10%HP、高原意识 +15%护盾（<=35%）、interferenceBlocked=false、8%/6% 震荡反击、本源防护回 99.9%。",
+    "failureHandling": "窗口归零未击碎全部节点 → 进入冷却（≥5s 地板），可用先贤共鸣重开（最多 2 次，每次 18s 窗口，冷却 12s）。",
+    "persistence": "存于 v12.altarFinalBattle（随 Volume12State 持久化）；所有写入受 checkGlobalSaveWriteAccess 与不可逆结局锁定约束。"
+   },
+   {
+    "nodeIndex": 2,
+    "productionId": null,
+    "idNote": "生产系统未为 4 枚本源节点分配独立 ID/名称；仅在 Volume12AltarFinalBattleState.nodesRemaining[i] 与 nodeHp[i] 以索引 0..3 表示。UI 中显示为「第 N 枚本源节点」(Volume12View 2804-2820)。",
+    "displayName": "第 3 枚本源节点",
+    "stateFields": {
+     "nodesRemaining": "v12.altarFinalBattle.nodesRemaining[2] (boolean, true=尚存)",
+     "nodeHp": "v12.altarFinalBattle.nodeHp[2]",
+     "maxHp": 9e+28,
+     "nodeWindowExtended": "v12.altarFinalBattle.nodeWindowExtended[2]"
+    },
+    "unlockCondition": "须在 XII-24 触发终局决战（triggerAltarFinalBattle 成功，需 P10 + C01–C10 + 10 祖压制），且破源窗口开启（sourceBreakWindowSec > 0 且 interferenceBlocked 且相关 flags）。",
+    "operationEntry": "App.tsx 4543-4549 → attackAltarSourceNode(state, nodeIndex, computeDerivedStats(state).atk)；Volume12View 2804-2830 节点卡按钮。",
+    "destroyCondition": "nodeHp[i] 减至 0。有效伤害：窗口开 → rawDamage×1.18（刹那锚源印）或 ×1；窗口关 → ×0.001（99.9% 减伤，仍可偷血）。",
+    "destroyOrder": "无顺序限制，任意顺序；每摧毁一枚若窗口开启且该节点未扩展过，则窗口 +6s（上限 55s）。",
+    "repeatable": false,
+    "destroyReward": "无独立奖励（无铜钱/道具）；全部 4 枚摧毁时 grantPlotFlag(flag_v12_altar_origin_shattered)。",
+    "repairable": "仅未毁节点可被高原意识修复：窗口闭合时未毁且 0<hp<maxHp 的节点 +10% 最大HP（+9e27）；已毁节点绝不复活（advanceAltarBreakWindow 7964-7972）。",
+    "plateauIntervention": "窗口闭合：未毁节点 +10%HP、高原意识 +15%护盾（<=35%）、interferenceBlocked=false、8%/6% 震荡反击、本源防护回 99.9%。",
+    "failureHandling": "窗口归零未击碎全部节点 → 进入冷却（≥5s 地板），可用先贤共鸣重开（最多 2 次，每次 18s 窗口，冷却 12s）。",
+    "persistence": "存于 v12.altarFinalBattle（随 Volume12State 持久化）；所有写入受 checkGlobalSaveWriteAccess 与不可逆结局锁定约束。"
+   },
+   {
+    "nodeIndex": 3,
+    "productionId": null,
+    "idNote": "生产系统未为 4 枚本源节点分配独立 ID/名称；仅在 Volume12AltarFinalBattleState.nodesRemaining[i] 与 nodeHp[i] 以索引 0..3 表示。UI 中显示为「第 N 枚本源节点」(Volume12View 2804-2820)。",
+    "displayName": "第 4 枚本源节点",
+    "stateFields": {
+     "nodesRemaining": "v12.altarFinalBattle.nodesRemaining[3] (boolean, true=尚存)",
+     "nodeHp": "v12.altarFinalBattle.nodeHp[3]",
+     "maxHp": 9e+28,
+     "nodeWindowExtended": "v12.altarFinalBattle.nodeWindowExtended[3]"
+    },
+    "unlockCondition": "须在 XII-24 触发终局决战（triggerAltarFinalBattle 成功，需 P10 + C01–C10 + 10 祖压制），且破源窗口开启（sourceBreakWindowSec > 0 且 interferenceBlocked 且相关 flags）。",
+    "operationEntry": "App.tsx 4543-4549 → attackAltarSourceNode(state, nodeIndex, computeDerivedStats(state).atk)；Volume12View 2804-2830 节点卡按钮。",
+    "destroyCondition": "nodeHp[i] 减至 0。有效伤害：窗口开 → rawDamage×1.18（刹那锚源印）或 ×1；窗口关 → ×0.001（99.9% 减伤，仍可偷血）。",
+    "destroyOrder": "无顺序限制，任意顺序；每摧毁一枚若窗口开启且该节点未扩展过，则窗口 +6s（上限 55s）。",
+    "repeatable": false,
+    "destroyReward": "无独立奖励（无铜钱/道具）；全部 4 枚摧毁时 grantPlotFlag(flag_v12_altar_origin_shattered)。",
+    "repairable": "仅未毁节点可被高原意识修复：窗口闭合时未毁且 0<hp<maxHp 的节点 +10% 最大HP（+9e27）；已毁节点绝不复活（advanceAltarBreakWindow 7964-7972）。",
+    "plateauIntervention": "窗口闭合：未毁节点 +10%HP、高原意识 +15%护盾（<=35%）、interferenceBlocked=false、8%/6% 震荡反击、本源防护回 99.9%。",
+    "failureHandling": "窗口归零未击碎全部节点 → 进入冷却（≥5s 地板），可用先贤共鸣重开（最多 2 次，每次 18s 窗口，冷却 12s）。",
+    "persistence": "存于 v12.altarFinalBattle（随 Volume12State 持久化）；所有写入受 checkGlobalSaveWriteAccess 与不可逆结局锁定约束。"
+   }
+  ],
+  "allDestroyedEffect": {
+   "flag": "flag_v12_altar_origin_shattered",
+   "formula": "allNodesDestroyed = (4/4 destroyed) && flag present"
+  }
+ },
+ "limitations": [
+  "节点无独立名称/ID 与差异化机制（4 枚完全相同）；「破坏顺序/节点个体内容」属 CONTENT-05 待建。"
+ ]
+}

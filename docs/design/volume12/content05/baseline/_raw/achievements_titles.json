@@ -1,0 +1,548 @@
+{
+ "v12Achievements": [
+  {
+   "id": "ach_v12_three_channels_done",
+   "title": "三道合流 · 直面高原",
+   "description": "全部贯通魂河、天帝葬坑、四极浮土三条主通道，踏入诡异高原外围。",
+   "category": "collection",
+   "conditionText": "全部贯通三条主通道（XII-03 / XII-06 / XII-09）",
+   "rewardCopper": 20000000,
+   "rewardAttrPoints": 50,
+   "modId": "perfect_zhetian"
+  },
+  {
+   "id": "ach_v12_netherworld_archive",
+   "title": "地府破妄 · 大祭遗痕",
+   "description": "独立完成古地府隐藏线《地府轮回·大祭遗痕》（XII-H01 ~ XII-H04）。",
+   "category": "collection",
+   "conditionText": "破译轮回源室档案并击败古地府·轮回镇魂帝",
+   "rewardCopper": 25000000,
+   "rewardAttrPoints": 60,
+   "modId": "perfect_zhetian"
+  },
+  {
+   "id": "ach_v12_ten_fiends_and_anlan",
+   "title": "断界斩凶 · 祭道安澜",
+   "description": "平定缓冲地带十位堕化太古十凶，并击败一/二阶段安澜。",
+   "category": "combat",
+   "conditionText": "击败十位堕化十凶与一/二阶段安澜",
+   "rewardCopper": 50000000,
+   "rewardAttrPoints": 100,
+   "modId": "perfect_zhetian"
+  },
+  {
+   "id": "ach_v12_true_ending_shatter_origin",
+   "title": "重创本源 · 寂灭十祖",
+   "description": "达成第十二卷真结局：击碎四枚祭坛本源节点、彻底终结十大始祖并开启【三世铜棺之主】挑战前置。",
+   "category": "combat",
+   "conditionText": "达成第十二卷真结局",
+   "rewardCopper": 200000000,
+   "rewardAttrPoints": 300,
+   "modId": "perfect_zhetian"
+  }
+ ],
+ "titleCatalogCount": 40,
+ "v12Titles": [
+  {
+   "key": "三道溯源者",
+   "id": "title_v12_three_channels_origin",
+   "name": "三道溯源者",
+   "tier": "legendary",
+   "source": "第十二卷 · 三通道总收藏（集齐9件纪元遗物并完成总收藏结算）",
+   "description": "遍历魂河、天帝葬坑与四极浮土，集齐九件纪元遗物，追溯三条古老通道的隐秘源流。零属性纪念称号。",
+   "equippedBonuses": {}
+  },
+  {
+   "key": "万古见证者",
+   "id": "title_v12_c03_eternal_witness",
+   "name": "万古见证者",
+   "tier": "legendary",
+   "source": "第十二卷 · 万古纪元遗珍收藏（集齐外围8件纪元遗物并结算成就【万古皆祭】）",
+   "description": "你见证了被大祭反复抹去的诸纪元，也记住了那些不曾熄灭的灯火。零属性纪念称号。",
+   "equippedBonuses": {}
+  },
+  {
+   "key": "断界问道者",
+   "id": "title_v12_c03_severing_seeker",
+   "name": "断界问道者",
+   "tier": "legendary",
+   "source": "第十二卷 · 堕道法则遗珍收藏（集齐缓冲6件纪元遗物并结算成就【大道不屈】）",
+   "description": "在十凶堕化与祭道蜕变之间，你以自身道则寻到一条不借原初物质的路。零属性纪念称号。",
+   "equippedBonuses": {}
+  },
+  {
+   "key": "万帝寻踪者",
+   "name": "万帝寻踪者",
+   "tier": "legendary",
+   "source": "第十二卷 · 核心五图遗物收藏（集齐 8 件 CONTENT-04 核心遗物且完成黑暗石殿群十殿亲随章节挑战）",
+   "description": "集齐 8 件 CONTENT-04 核心遗物且完成黑暗石殿群十殿亲随章节挑战（零属性纪念称号）。",
+   "equippedBonuses": {}
+  },
+  {
+   "key": "高原知命者",
+   "name": "高原知命者",
+   "tier": "legendary",
+   "source": "第十二卷 · 核心五图遗物收藏（集齐全部 12 件 CONTENT-04 核心遗物）",
+   "description": "集齐全部 12 件 CONTENT-04 核心遗物（零属性纪念称号）。",
+   "equippedBonuses": {}
+  }
+ ],
+ "allTitles": [
+  {
+   "key": "北海踏浪·鲲鹏传人",
+   "id": null,
+   "name": "北海踏浪·鲲鹏传人",
+   "tier": "epic",
+   "source": "第二卷 · 北海鲲鹏巢",
+   "equippedBonuses": {
+    "atkPct": 0.08,
+    "dodgeRate": 0.03,
+    "critRate": 0.02
+   }
+  },
+  {
+   "key": "虚神界·奇童论道友",
+   "id": null,
+   "name": "虚神界·奇童论道友",
+   "tier": "rare",
+   "source": "第三卷 · 虚神界天骄",
+   "equippedBonuses": {
+    "atkPct": 0.06,
+    "critDmg": 0.12
+   }
+  },
+  {
+   "key": "破妄·重瞳切磋者",
+   "id": null,
+   "name": "破妄·重瞳切磋者",
+   "tier": "epic",
+   "source": "第三卷 · 虚神界天骄",
+   "equippedBonuses": {
+    "atkPct": 0.08,
+    "defPct": 0.06,
+    "critRate": 0.02
+   }
+  },
+  {
+   "key": "虚神猎鹏者",
+   "id": null,
+   "name": "虚神猎鹏者",
+   "tier": "rare",
+   "source": "第三卷 · 虚神界天骄",
+   "equippedBonuses": {
+    "atkPct": 0.06,
+    "dodgeRate": 0.02
+   }
+  },
+  {
+   "key": "虚空裂隙·古影破壁者",
+   "id": null,
+   "name": "虚空裂隙·古影破壁者",
+   "tier": "epic",
+   "source": "第三卷 · 虚神界隐藏裂隙",
+   "equippedBonuses": {
+    "atkPct": 0.1,
+    "critDmg": 0.16,
+    "maxHpPct": 0.06
+   }
+  },
+  {
+   "key": "虚神界破极新星",
+   "id": null,
+   "name": "虚神界破极新星",
+   "tier": "rare",
+   "source": "第三卷 · 虚神兑换殿",
+   "equippedBonuses": {
+    "maxHpPct": 0.06,
+    "cultivationRatePct": 0.08
+   }
+  },
+  {
+   "key": "八域天骄榜首",
+   "id": null,
+   "name": "八域天骄榜首",
+   "tier": "epic",
+   "source": "第三卷 · 虚神兑换殿",
+   "equippedBonuses": {
+    "atkPct": 0.1,
+    "defPct": 0.08,
+    "maxHpPct": 0.08
+   }
+  },
+  {
+   "key": "虚神界·同境破阵者",
+   "id": null,
+   "name": "虚神界·同境破阵者",
+   "tier": "rare",
+   "source": "第三卷 · 虚神界试炼",
+   "equippedBonuses": {
+    "atkPct": 0.06,
+    "defPct": 0.06
+   }
+  },
+  {
+   "key": "虚神极速·双翼掠影",
+   "id": null,
+   "name": "虚神极速·双翼掠影",
+   "tier": "rare",
+   "source": "第三卷 · 虚神界身法试炼",
+   "equippedBonuses": {
+    "dodgeRate": 0.04,
+    "critRate": 0.02
+   }
+  },
+  {
+   "key": "虚神深殿·全维破壁者",
+   "id": null,
+   "name": "虚神深殿·全维破壁者",
+   "tier": "epic",
+   "source": "第三卷 · 虚神界深殿",
+   "equippedBonuses": {
+    "atkPct": 0.08,
+    "defPct": 0.08,
+    "maxHpPct": 0.08,
+    "critDmg": 0.12
+   }
+  },
+  {
+   "key": "虚神破极·万古留名",
+   "id": null,
+   "name": "虚神破极·万古留名",
+   "tier": "legendary",
+   "source": "第三卷 · 虚神界终极试炼",
+   "equippedBonuses": {
+    "atkPct": 0.12,
+    "defPct": 0.1,
+    "maxHpPct": 0.12,
+    "critRate": 0.03
+   }
+  },
+  {
+   "key": "天神书院学子",
+   "id": null,
+   "name": "天神书院学子",
+   "tier": "rare",
+   "source": "第四卷 · 三千道州",
+   "equippedBonuses": {
+    "cultivationRatePct": 0.12,
+    "maxQiPct": 0.08
+   }
+  },
+  {
+   "key": "天神书院十强天骄",
+   "id": null,
+   "name": "天神书院十强天骄",
+   "tier": "epic",
+   "source": "第四卷 · 三千道州",
+   "equippedBonuses": {
+    "atkPct": 0.12,
+    "defPct": 0.08,
+    "critRate": 0.03
+   }
+  },
+  {
+   "key": "十凶力道同袍",
+   "id": null,
+   "name": "十凶力道同袍",
+   "tier": "epic",
+   "source": "第四卷 · 仙古遗地",
+   "equippedBonuses": {
+    "atkPct": 0.1,
+    "maxHpPct": 0.12,
+    "critDmg": 0.16
+   }
+  },
+  {
+   "key": "火州论剑新锐",
+   "id": null,
+   "name": "火州论剑新锐",
+   "tier": "rare",
+   "source": "第四卷 · 三千道州奇遇",
+   "equippedBonuses": {
+    "atkPct": 0.08,
+    "critRate": 0.02
+   }
+  },
+  {
+   "key": "残剑流光行者",
+   "id": null,
+   "name": "残剑流光行者",
+   "tier": "rare",
+   "source": "第四卷 · 三千道州奇遇",
+   "equippedBonuses": {
+    "atkPct": 0.08,
+    "dodgeRate": 0.02
+   }
+  },
+  {
+   "key": "万州寻珍宗师",
+   "id": null,
+   "name": "万州寻珍宗师",
+   "tier": "rare",
+   "source": "第四卷 · 三千道州奇遇",
+   "equippedBonuses": {
+    "cultivationRatePct": 0.12,
+    "maxHpPct": 0.06
+   }
+  },
+  {
+   "key": "三千州破阵奇才",
+   "id": null,
+   "name": "三千州破阵奇才",
+   "tier": "rare",
+   "source": "第四卷 · 三千道州奇遇",
+   "equippedBonuses": {
+    "defPct": 0.08,
+    "maxQiPct": 0.1
+   }
+  },
+  {
+   "key": "万兽潮中不动尊",
+   "id": null,
+   "name": "万兽潮中不动尊",
+   "tier": "epic",
+   "source": "第四卷 · 仙古兽潮",
+   "equippedBonuses": {
+    "defPct": 0.12,
+    "maxHpPct": 0.12
+   }
+  },
+  {
+   "key": "仙古门前讨伐使",
+   "id": null,
+   "name": "仙古门前讨伐使",
+   "tier": "epic",
+   "source": "第四卷 · 仙古遗地",
+   "equippedBonuses": {
+    "atkPct": 0.1,
+    "critDmg": 0.16
+   }
+  },
+  {
+   "key": "三千道州十杰",
+   "id": null,
+   "name": "三千道州十杰",
+   "tier": "legendary",
+   "source": "第四卷 · 三千道州",
+   "equippedBonuses": {
+    "atkPct": 0.14,
+    "defPct": 0.1,
+    "maxHpPct": 0.1,
+    "cultivationRatePct": 0.12
+   }
+  },
+  {
+   "key": "帝关阵纹师",
+   "id": null,
+   "name": "帝关阵纹师",
+   "tier": "epic",
+   "source": "第五卷 · 九天帝关",
+   "equippedBonuses": {
+    "defPct": 0.12,
+    "maxHpPct": 0.1,
+    "maxQiPct": 0.1
+   }
+  },
+  {
+   "key": "七王古史考据者",
+   "id": null,
+   "name": "七王古史考据者",
+   "tier": "epic",
+   "source": "第五卷 · 九天帝关",
+   "equippedBonuses": {
+    "atkPct": 0.1,
+    "defPct": 0.1,
+    "cultivationRatePct": 0.12
+   }
+  },
+  {
+   "key": "边荒巡夜使",
+   "id": null,
+   "name": "边荒巡夜使",
+   "tier": "epic",
+   "source": "第五卷 · 帝关军需兑换",
+   "equippedBonuses": {
+    "atkPct": 0.1,
+    "dodgeRate": 0.03,
+    "critRate": 0.02
+   }
+  },
+  {
+   "key": "跨渊考史者",
+   "id": null,
+   "name": "跨渊考史者",
+   "tier": "epic",
+   "source": "第六卷 · 异域王族",
+   "equippedBonuses": {
+    "atkPct": 0.12,
+    "dodgeRate": 0.03,
+    "cultivationRatePct": 0.12
+   }
+  },
+  {
+   "key": "跨渊探秘者",
+   "id": null,
+   "name": "跨渊探秘者",
+   "tier": "epic",
+   "source": "第六卷 · 异域秘藏兑换",
+   "equippedBonuses": {
+    "defPct": 0.1,
+    "maxHpPct": 0.1,
+    "dodgeRate": 0.03
+   }
+  },
+  {
+   "key": "边荒烽火见证者",
+   "id": null,
+   "name": "边荒烽火见证者",
+   "tier": "legendary",
+   "source": "第七卷 · 边荒战局",
+   "equippedBonuses": {
+    "atkPct": 0.16,
+    "defPct": 0.14,
+    "maxHpPct": 0.16,
+    "critDmg": 0.2
+   }
+  },
+  {
+   "key": "长生古路探道者",
+   "id": null,
+   "name": "长生古路探道者",
+   "tier": "legendary",
+   "source": "第八卷 · 仙域葬土",
+   "equippedBonuses": {
+    "atkPct": 0.16,
+    "defPct": 0.12,
+    "maxHpPct": 0.16,
+    "cultivationRatePct": 0.2
+   }
+  },
+  {
+   "key": "接引古殿修复者",
+   "id": null,
+   "name": "接引古殿修复者",
+   "tier": "legendary",
+   "source": "第九卷 · 界海沉浮",
+   "equippedBonuses": {
+    "defPct": 0.16,
+    "maxHpPct": 0.18,
+    "maxQiPct": 0.16
+   }
+  },
+  {
+   "key": "堤坝远眺见证者",
+   "id": null,
+   "name": "堤坝远眺见证者",
+   "tier": "legendary",
+   "source": "第九卷 · 界海堤坝",
+   "equippedBonuses": {
+    "atkPct": 0.18,
+    "critRate": 0.04,
+    "critDmg": 0.24
+   }
+  },
+  {
+   "key": "界海远航探索者",
+   "id": null,
+   "name": "界海远航探索者",
+   "tier": "legendary",
+   "source": "第九卷 · 界海补给兑换",
+   "equippedBonuses": {
+    "atkPct": 0.14,
+    "defPct": 0.14,
+    "dodgeRate": 0.04
+   }
+  },
+  {
+   "key": "三道溯源者",
+   "id": "title_v12_three_channels_origin",
+   "name": "三道溯源者",
+   "tier": "legendary",
+   "source": "第十二卷 · 三通道总收藏（集齐9件纪元遗物并完成总收藏结算）",
+   "equippedBonuses": {}
+  },
+  {
+   "key": "万古见证者",
+   "id": "title_v12_c03_eternal_witness",
+   "name": "万古见证者",
+   "tier": "legendary",
+   "source": "第十二卷 · 万古纪元遗珍收藏（集齐外围8件纪元遗物并结算成就【万古皆祭】）",
+   "equippedBonuses": {}
+  },
+  {
+   "key": "断界问道者",
+   "id": "title_v12_c03_severing_seeker",
+   "name": "断界问道者",
+   "tier": "legendary",
+   "source": "第十二卷 · 堕道法则遗珍收藏（集齐缓冲6件纪元遗物并结算成就【大道不屈】）",
+   "equippedBonuses": {}
+  },
+  {
+   "key": "万帝寻踪者",
+   "id": null,
+   "name": "万帝寻踪者",
+   "tier": "legendary",
+   "source": "第十二卷 · 核心五图遗物收藏（集齐 8 件 CONTENT-04 核心遗物且完成黑暗石殿群十殿亲随章节挑战）",
+   "equippedBonuses": {}
+  },
+  {
+   "key": "高原知命者",
+   "id": null,
+   "name": "高原知命者",
+   "tier": "legendary",
+   "source": "第十二卷 · 核心五图遗物收藏（集齐全部 12 件 CONTENT-04 核心遗物）",
+   "equippedBonuses": {}
+  },
+  {
+   "key": "堤坝跨越先行者",
+   "id": null,
+   "name": "堤坝跨越先行者",
+   "tier": "mythic",
+   "source": "第十卷 · 终极古地",
+   "equippedBonuses": {
+    "atkPct": 0.2,
+    "defPct": 0.18,
+    "maxHpPct": 0.2,
+    "critRate": 0.04
+   }
+  },
+  {
+   "key": "深层古殿贯通者",
+   "id": null,
+   "name": "深层古殿贯通者",
+   "tier": "mythic",
+   "source": "第十卷 · 终极古地",
+   "equippedBonuses": {
+    "atkPct": 0.22,
+    "defPct": 0.18,
+    "critDmg": 0.28
+   }
+  },
+  {
+   "key": "上苍通道远眺者",
+   "id": null,
+   "name": "上苍通道远眺者",
+   "tier": "mythic",
+   "source": "第十卷 · 终极古地终章",
+   "equippedBonuses": {
+    "atkPct": 0.24,
+    "defPct": 0.2,
+    "maxHpPct": 0.24,
+    "cultivationRatePct": 0.24
+   }
+  },
+  {
+   "key": "终极古地观史者",
+   "id": null,
+   "name": "终极古地观史者",
+   "tier": "mythic",
+   "source": "第十卷 · 古地兑换",
+   "equippedBonuses": {
+    "defPct": 0.2,
+    "maxHpPct": 0.24,
+    "dodgeRate": 0.04,
+    "critDmg": 0.24
+   }
+  }
+ ]
+}

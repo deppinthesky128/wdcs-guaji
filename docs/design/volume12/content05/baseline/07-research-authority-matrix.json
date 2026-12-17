@@ -1,0 +1,438 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-AUDIT-01",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "productionTree": "51745dab7679e53eb378de5859c368b8aab82d5d",
+ "generatedAt": "2026-12-17T19:40:00+08:00",
+ "sources": [
+  {
+   "file": "src/game/systems/volume12System.ts",
+   "symbols": [
+    "evaluateV12AuthorityTierEvidence",
+    "getRequiredV12AuthorityForOperation",
+    "checkV12OperationAuthority",
+    "advanceV12ResearchTrack",
+    "getV12ResearchActionStatus",
+    "syncV12ResearchDualSource"
+   ],
+   "lines": "1642-1928; 5754-5850; 5852-5946; 9248-9544; 9119-9230; 9552-9570",
+   "note": null
+  },
+  {
+   "file": "src/game/data/volume12WorldData.ts",
+   "symbols": [
+    "VOLUME12_RESEARCH_NATURAL_SOURCES",
+    "VOLUME12_RESEARCH_MATERIAL_ACTIONS",
+    "VOLUME12_MAP_MIN_AUTHORITY",
+    "VOLUME12_BOSS_MIN_AUTHORITY"
+   ],
+   "lines": "5876-6015; 6305-6600",
+   "note": null
+  },
+  {
+   "file": "src/game/systems/combatSystem.ts",
+   "symbols": [
+    "startCombatActivity 鉴权"
+   ],
+   "lines": "362-430",
+   "note": null
+  }
+ ],
+ "verificationMethod": "CONFIG_VERIFIED + SOURCE_VERIFIED + RUNTIME_VERIFIED(G1..G6 权限判定实跑：P7/P8/P9/P10 门槛实际拦截)",
+ "records": {
+  "authorityLevels": [
+   "P0",
+   "P1",
+   "P2",
+   "P3",
+   "P4",
+   "P5",
+   "P6",
+   "P7",
+   "P8",
+   "P9",
+   "P10"
+  ],
+  "p7": {
+   "label": "P7 核心断脉与祭坛外围权能",
+   "conditions": [
+    "XII-20 复活回路节点 + XII-21 意识频谱节点 + flag_v12_ch6_core_complete + flag_v12_revival_research_done",
+    "L1 四节点 + m20 + m21 + node_v12_m21_deep_vein_cross_verify",
+    "三研究 ≥ 75% / 20% / 60%",
+    "道痕 ≥ 103"
+   ],
+   "unlockEffect": "可进入 XII-22（map P7）与挑战护法安澜（boss P7）"
+  },
+  "p8": {
+   "label": "P8 十祖殿堂权能",
+   "conditions": [
+    "node_v12_m22_sage_assembly_altar",
+    "anlan.altarProtectorCleared",
+    "6 枚先贤印记",
+    "道痕 ≥ 120"
+   ],
+   "unlockEffect": "可进入 XII-23 与挑战十祖（P8）"
+  },
+  "p9": {
+   "label": "P9 权能",
+   "conditions": [
+    "至少 1 尊始祖实证压制",
+    "三研究均 ≥ 75%",
+    "道痕 ≥ 130"
+   ],
+   "unlockEffect": "可进入 XII-24 地图（map P9）；仍不足以触发终局战（P10）"
+  },
+  "p10": {
+   "label": "P10 终极祭坛与破源统御权能",
+   "conditions": [
+    "10 祖全部实证压制",
+    "node_v12_m23_revival_trace_verify 与 node_v12_m24_coffin_ash_probe",
+    "三研究均 ≥ 90%",
+    "道痕 ≥ 150"
+   ],
+   "unlockEffect": "解锁 altar_final 域：triggerAltarFinalBattle / attackAltarSourceNode / reopenAltarBreakWindowWithSageResonance / 高原意识 boss_combat"
+  },
+  "endingRequirementsBeyondP10": [
+   "C02 祭道深耕（order 12）",
+   "C04 道痕 150",
+   "C05/C06/C07 三研究均 100% + 对应布尔/flag",
+   "C08 十凶 10/10",
+   "C09 安澜四态",
+   "C10 六印记",
+   "C11 十祖压制 10/10 + 4 节点 + 在线击败高原意识"
+  ],
+  "researchTracks": {
+   "consciousnessPct": {
+    "label": "高原意识研究",
+    "naturalSourcesSum": 95,
+    "activeActionsSum": 5,
+    "max": 100
+   },
+   "primordialPct": {
+    "label": "原初本质研究",
+    "naturalSourcesSum": 20,
+    "activeActionsSum": 80,
+    "max": 100
+   },
+   "revivalPct": {
+    "label": "复活机制研究",
+    "naturalSourcesSum": 110,
+    "activeActionsSum": 30,
+    "max": 100
+   }
+  },
+  "naturalSources": [
+   {
+    "id": "res_con_m10_fog_obs",
+    "track": "consciousness",
+    "pctGain": 10,
+    "triggerType": "node",
+    "triggerTargetId": "node_v12_m10_grey_fog_observation",
+    "mapId": null,
+    "label": "初测高原意志波动"
+   },
+   {
+    "id": "res_con_m13_huang_proj",
+    "track": "consciousness",
+    "pctGain": 15,
+    "triggerType": "node",
+    "triggerTargetId": "node_v12_m13_huang_solitary_projection",
+    "mapId": null,
+    "label": "记录荒帝独战高原意志压迫特征"
+   },
+   {
+    "id": "res_con_m18_legion_audit",
+    "track": "consciousness",
+    "pctGain": 15,
+    "triggerType": "node",
+    "triggerTargetId": "node_v12_m18_legion_orders_audit",
+    "mapId": null,
+    "label": "解析高原意识调兵层级"
+   },
+   {
+    "id": "res_con_m19_palaces_survey",
+    "track": "consciousness",
+    "pctGain": 15,
+    "triggerType": "node",
+    "triggerTargetId": "node_v12_m19_palaces_survey",
+    "mapId": null,
+    "label": "测绘黑暗石殿意志覆盖范围"
+   },
+   {
+    "id": "res_con_m21_spectrum",
+    "track": "consciousness",
+    "pctGain": 15,
+    "triggerType": "node",
+    "triggerTargetId": "node_v12_m21_consciousness_spectrum",
+    "mapId": null,
+    "label": "测绘聚合意识频谱结构"
+   },
+   {
+    "id": "res_con_q_ch6_04",
+    "track": "consciousness",
+    "pctGain": 15,
+    "triggerType": "quest",
+    "triggerTargetId": "q_v12_ch6_04_consciousness_abyss",
+    "mapId": null,
+    "label": "建立聚合意识控制机制模型"
+   },
+   {
+    "id": "res_con_m24_coffin_probe",
+    "track": "consciousness",
+    "pctGain": 10,
+    "triggerType": "node",
+    "triggerTargetId": "node_v12_m24_coffin_ash_probe",
+    "mapId": null,
+    "label": "探查骨灰盒意识修复干扰节点"
+   },
+   {
+    "id": "res_pri_m05_illusion",
+    "track": "primordial",
+    "pctGain": 5,
+    "triggerType": "node",
+    "triggerTargetId": "node_v12_m05_illusion_guard",
+    "mapId": null,
+    "label": "识别原初物质侵染尸骸初期规律"
+   },
+   {
+    "id": "res_pri_m14_sampling",
+    "track": "primordial",
+    "pctGain": 10,
+    "triggerType": "node",
+    "triggerTargetId": "node_v12_m14_isolation_sampling",
+    "mapId": null,
+    "label": "原初物质 L1/L2 隔离采样建档"
+   },
+   {
+    "id": "res_pri_anlan_jidao",
+    "track": "primordial",
+    "pctGain": 5,
+    "triggerType": "boss",
+    "triggerTargetId": "v12_boss_anlan_jidao",
+    "mapId": null,
+    "label": "解析祭道安澜高阶原初污染印记"
+   },
+   {
+    "id": "res_rev_m06_duande",
+    "track": "revival",
+    "pctGain": 5,
+    "triggerType": "node",
+    "triggerTargetId": "node_v12_m06_duande_counsel",
+    "mapId": null,
+    "label": "段德留话：始祖复生初阶线索"
+   },
+   {
+    "id": "res_rev_m11_cycle_audit",
+    "track": "revival",
+    "pctGain": 10,
+    "triggerType": "node",
+    "triggerTargetId": "node_v12_m11_sacrifice_cycle_audit",
+    "mapId": null,
+    "label": "考证万古祭战诡异周期复生"
+   },
+   {
+    "id": "res_rev_boss_core_palace",
+    "track": "revival",
+    "pctGain": 5,
+    "triggerType": "boss",
+    "triggerTargetId": "v12_boss_core_palace_emperor",
+    "mapId": null,
+    "label": "解析镇殿仙帝残躯回灌古棺供能符纹"
+   },
+   {
+    "id": "res_rev_h01_gate",
+    "track": "revival",
+    "pctGain": 5,
+    "triggerType": "node",
+    "triggerTargetId": "node_v12_h01_gate_survey",
+    "mapId": null,
+    "label": "古地府幽门复生潮痕勘察"
+   },
+   {
+    "id": "res_rev_h03_pipeline",
+    "track": "revival",
+    "pctGain": 5,
+    "triggerType": "node",
+    "triggerTargetId": "node_v12_h03_transport_pipeline",
+    "mapId": null,
+    "label": "追踪尸骸与原初供能暗渠"
+   },
+   {
+    "id": "res_rev_h04_decode",
+    "track": "revival",
+    "pctGain": 10,
+    "triggerType": "node",
+    "triggerTargetId": "node_v12_h04_decode_revival_proof",
+    "mapId": null,
+    "label": "破译古地府始祖复生铁证"
+   },
+   {
+    "id": "res_rev_puz_netherworld",
+    "track": "revival",
+    "pctGain": 10,
+    "triggerType": "puzzle",
+    "triggerTargetId": "puz_v12_netherworld_archive_decode",
+    "mapId": null,
+    "label": "解开轮回源室始祖复生档案机关"
+   },
+   {
+    "id": "res_rev_m20_circuit",
+    "track": "revival",
+    "pctGain": 15,
+    "triggerType": "node",
+    "triggerTargetId": "node_v12_m20_revival_circuit_study",
+    "mapId": null,
+    "label": "测绘始祖沉眠庭复活滋养回路"
+   },
+   {
+    "id": "res_rev_q_ch6_03",
+    "track": "revival",
+    "pctGain": 15,
+    "triggerType": "quest",
+    "triggerTargetId": "q_v12_ch6_03_slumber_court",
+    "mapId": null,
+    "label": "完成复活滋养回路主线解析"
+   },
+   {
+    "id": "res_rev_m20_coffin_dissect",
+    "track": "revival",
+    "pctGain": 15,
+    "triggerType": "node",
+    "triggerTargetId": "node_v12_m20_coffin_reunion_dissection",
+    "mapId": null,
+    "label": "实地剖解十棺原初输液脉管与骨灰重聚"
+   },
+   {
+    "id": "res_rev_m23_trace",
+    "track": "revival",
+    "pctGain": 10,
+    "triggerType": "node",
+    "triggerTargetId": "node_v12_m23_revival_trace_verify",
+    "mapId": null,
+    "label": "实测十大始祖复生溯源链路"
+   },
+   {
+    "id": "res_rev_anc_first_revival",
+    "track": "revival",
+    "pctGain": 5,
+    "triggerType": "boss",
+    "triggerTargetId": "v12_boss_ancestor_01_gaoyang",
+    "mapId": null,
+    "label": "目击高阳始祖灰雾重聚并取样实证"
+   }
+  ],
+  "activeActions": [
+   {
+    "id": "act_res_pri_l1_analysis",
+    "track": "primordial",
+    "pctGainPerRun": 5,
+    "maxRuns": 6,
+    "costItems": [
+     {
+      "itemId": "mat_v12_primordial_l1_fragment",
+      "count": 3
+     }
+    ],
+    "requiredAuthority": null,
+    "label": "解析 L1 污染碎片"
+   },
+   {
+    "id": "act_res_pri_l2_analysis",
+    "track": "primordial",
+    "pctGainPerRun": 8,
+    "maxRuns": 5,
+    "costItems": [
+     {
+      "itemId": "mat_v12_primordial_l2_sample",
+      "count": 2
+     }
+    ],
+    "requiredAuthority": null,
+    "label": "析解 L2 原初样本"
+   },
+   {
+    "id": "act_res_pri_l2_deep_synthesis",
+    "track": "primordial",
+    "pctGainPerRun": 5,
+    "maxRuns": 2,
+    "costItems": [
+     {
+      "itemId": "mat_v12_primordial_l2_sample",
+      "count": 4
+     }
+    ],
+    "requiredAuthority": null,
+    "label": "终局前原初本质总成"
+   },
+   {
+    "id": "act_res_rev_seal_analysis",
+    "track": "revival",
+    "pctGainPerRun": 10,
+    "maxRuns": 1,
+    "costItems": [
+     {
+      "itemId": "item_v12_netherworld_broken_seal",
+      "count": 1
+     }
+    ],
+    "requiredAuthority": "P5",
+    "label": "剖析轮回破妄印"
+   },
+   {
+    "id": "act_res_rev_ancestor_ash_decode",
+    "track": "revival",
+    "pctGainPerRun": 5,
+    "maxRuns": 3,
+    "costItems": [
+     {
+      "itemId": "mat_v12_core_black_gold",
+      "count": 4
+     },
+     {
+      "itemId": "mat_v12_primordial_l1_fragment",
+      "count": 5
+     }
+    ],
+    "requiredAuthority": "P8",
+    "label": "逆推十祖源灰重聚纹路"
+   },
+   {
+    "id": "act_res_rev_final_cut",
+    "track": "revival",
+    "pctGainPerRun": 5,
+    "maxRuns": 1,
+    "costItems": [
+     {
+      "itemId": "mat_v12_primordial_l2_sample",
+      "count": 2
+     }
+    ],
+    "requiredAuthority": null,
+    "label": "推演终局断供斩链"
+   },
+   {
+    "id": "act_res_con_final_synthesis",
+    "track": "consciousness",
+    "pctGainPerRun": 5,
+    "maxRuns": 1,
+    "costItems": [
+     {
+      "itemId": "mat_v12_primordial_l2_sample",
+      "count": 2
+     }
+    ],
+    "requiredAuthority": null,
+    "label": "推演意识阻断协议"
+   }
+  ],
+  "terminalPreservedIncrement": "终局区（XII-22..24）无新增研究动作/材料研究动作；终局保留研究增量来自 C03/C04 已冻结来源，XII-24 探查节点 res_con_m24_coffin_probe（consciousness +10，一次性）为终局唯一自然研究来源。",
+  "maxLegalAtEndOfC04": "C04 结束时合法最大：consciousness = 自然+C04 动作（≤100），primordial ≤100，revival ≤100；终局 C05–C07 要求全 100%。",
+  "entryXII22": "P7 + 解锁（minRealmIndex 29 + requireImmortal + q_v12_ch6_04_consciousness_abyss）",
+  "entryXII23": "P8 + 解锁（q_v12_ch7_01_altar_periphery）",
+  "entryXII24": "P9 + 解锁（q_v12_ch7_02_ten_ancestors）；触发终局战需 P10 + C01–C10 + 10 祖"
+ },
+ "limitations": [
+  "naturalSources/actions 的字段名以生产数据为准；若字段缺省为 null 表示源数据未设置。",
+  "P9 升级条件的「1 尊始祖压制」与十祖 P8 门槛在逻辑上可达成（P8 进 XII-23 即可压制 1 尊）。"
+ ]
+}

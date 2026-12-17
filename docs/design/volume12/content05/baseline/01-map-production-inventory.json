@@ -1,0 +1,548 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-AUDIT-01",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "productionTree": "51745dab7679e53eb378de5859c368b8aab82d5d",
+ "generatedAt": "2026-12-17T19:40:00+08:00",
+ "sources": [
+  {
+   "file": "src/game/data/volume12WorldData.ts",
+   "symbols": [
+    "VOLUME12_MAPS",
+    "VOLUME12_NODES",
+    "VOLUME12_QUESTS",
+    "VOLUME12_MONSTERS",
+    "VOLUME12_DARK_ALTAR_MAP_IDS",
+    "VOLUME12_MAP_MIN_AUTHORITY"
+   ],
+   "lines": "maps 1526-1620; nodes 4936-4963; quests 5474-5539; mapMinAuthority 6305-6333",
+   "note": null
+  },
+  {
+   "file": "src/game/systems/volume12System.ts",
+   "symbols": [
+    "checkV12OperationAuthority",
+    "getV12EndgameOverview"
+   ],
+   "lines": "5852; 11751",
+   "note": null
+  },
+  {
+   "file": "src/game/components/Volume12View.tsx",
+   "symbols": [
+    "getV12EndgameOverview usage"
+   ],
+   "lines": "166-167; 2694-2985",
+   "note": null
+  },
+  {
+   "file": "src/game/App.tsx",
+   "symbols": [
+    "onTriggerAltarBattle",
+    "onAttackAltarNode",
+    "onReopenAltarWindow",
+    "onRetreatAltarBattle",
+    "onResolveEnding"
+   ],
+   "lines": "4534-4567; 4627-4650; 5083-5090",
+   "note": null
+  }
+ ],
+ "verificationMethod": "CONFIG_VERIFIED + RUNTIME_VERIFIED(入口函数实际调用)",
+ "records": {
+  "summary": {
+   "mapCount": 3,
+   "totalNodes": 3,
+   "totalQuests": 3,
+   "totalBossMonsters": 12,
+   "totalNormalMonsters": 1,
+   "totalPuzzles": 0,
+   "totalGathering": 0,
+   "totalDaoTracePoints": 34,
+   "ratings": {
+    "A": 0,
+    "B": 1,
+    "C": 2,
+    "D": 0
+   }
+  },
+  "maps": [
+   {
+    "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+    "name": "XII-22 万祖祭坛外围",
+    "mapCode": "XII-22",
+    "description": "至高黑暗祭坛外围防线。祭道·安澜兑现「高原不灭、我便不灭」之言作为护法挡关；初入本区不永久锁定角色。",
+    "flavorText": "可在外围从容整备、集结先贤印记或随时退回高原核心休整，直到在 XII-24 主动叩启终局决战。",
+    "type": "adventure",
+    "zoneType": "forbidden_zone",
+    "stage": "immortal",
+    "dangerLevel": 185,
+    "recommendedRealmIndex": 29,
+    "recommendedPower": 2.5e+26,
+    "regionGroup": "v12_dark_altar",
+    "regionOrder": 22,
+    "v12MapRole": "dark_altar",
+    "v12AllowFreeReturn": true,
+    "enterCondition": {
+     "prereqMapIds": [
+      "xii_m21_plateau_consciousness_abyss"
+     ],
+     "unlockCondition": {
+      "minRealmIndex": 29,
+      "requireImmortal": true,
+      "completeQuestId": "q_v12_ch6_04_consciousness_abyss"
+     },
+     "minAuthority": "P7"
+    },
+    "returnCondition": "v12AllowFreeReturn=true（XII-22 可自由进出；XII-24 独立终局战斗态需通过 retreatAltarFinalBattle 撤回 XII-22）。",
+    "corruptionRatePerMin": 6.5,
+    "environmentalEffects": {
+     "v12CorruptionRatePerMin": 6.5,
+     "v12CorruptionEnvMult": 1,
+     "specialRuleSummary": "终局序幕（侵蚀 R=6.5/min）；进入 XII-22 绝不永久锁定玩家，可自由进出整备。",
+     "specialResources": [
+      "祭坛外围道痕",
+      "先贤共鸣阵基",
+      "高阶净蚀圣露",
+      "祭道安澜护法战"
+     ]
+    },
+    "nodes": [
+     {
+      "id": "node_v12_m22_sage_assembly_altar",
+      "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+      "title": "外围共鸣阵·集结先贤印记",
+      "category": "main",
+      "actionType": "timed_observation",
+      "observationDurationSec": 2,
+      "summary": "在万祖祭坛外围布下护道共振阵基，清整开战前状态（本区随时自由出入）。",
+      "narrative": "无论选择强攻破源还是共鸣先贤投影，此地阵基皆已就绪。",
+      "rewards": {
+       "copper": 1500000,
+       "plotFlags": [
+        "flag_v12_m22_altar_prep_done"
+       ],
+       "cultivationXp": 0,
+       "randomStatBonusPct": 0.01
+      },
+      "modId": "perfect_zhetian"
+     }
+    ],
+    "monsters": [
+     "v12_mob_altar_zealot_emperor",
+     "v12_boss_anlan_altar_protector"
+    ],
+    "quests": [
+     {
+      "id": "q_v12_ch7_01_altar_periphery",
+      "title": "黑暗祭坛·再破护法祭道安澜",
+      "objectives": [
+       {
+        "type": "explore",
+        "targetId": "node_v12_m22_sage_assembly_altar",
+        "targetName": "整备先贤共鸣阵",
+        "required": 1
+       },
+       {
+        "type": "boss",
+        "targetId": "v12_boss_anlan_altar_protector",
+        "targetName": "击退护法祭道·安澜",
+        "required": 1
+       }
+      ],
+      "rewards": {
+       "copper": 120000000,
+       "items": [
+        {
+         "itemId": "pill_v12_pure_lotus_dew",
+         "count": 2
+        }
+       ]
+      },
+      "prereqQuestId": "q_v12_ch6_04_consciousness_abyss"
+     }
+    ],
+    "puzzles": [],
+    "gathering": [],
+    "daoTraceSources": [
+     {
+      "id": "dao_node_m22",
+      "amount": 4,
+      "triggerType": "node",
+      "triggerTargetId": "node_v12_m22_sage_assembly_altar",
+      "label": "万祖祭坛外围·先贤共鸣备战"
+     },
+     {
+      "id": "dao_boss_anlan_altar",
+      "amount": 6,
+      "triggerType": "boss",
+      "triggerTargetId": "v12_boss_anlan_altar_protector",
+      "label": "首破·祭道安澜（祭坛护法）"
+     },
+     {
+      "id": "dao_quest_ch7_01",
+      "amount": 4,
+      "triggerType": "quest",
+      "triggerTargetId": "q_v12_ch7_01_altar_periphery",
+      "label": "主线·黑暗祭坛再破护法安澜"
+     }
+    ],
+    "daoTracePointsTotal": 14,
+    "uiEntry": {
+     "component": "src/components/Volume12View.tsx",
+     "note": "Volume12View 通过 getV12EndgameOverview(state) 渲染十祖状态格、终局触发资格、破源窗口、节点血条与双结局按钮；App.tsx 接线 onTriggerAltarBattle / onAttackAltarNode / onReopenAltarWindow / onRetreatAltarBattle / onResolveEnding。"
+    },
+    "runtimeState": {
+     "registered": true,
+     "wiredToRuntime": true,
+     "activatedInBuild": true,
+     "playable": true,
+     "configPresentButNotReadByRuntime": [
+      "specialResources(纯展示)",
+      "flavorText/regionTheme(纯展示)"
+     ]
+    },
+    "contentDensityRating": "C",
+    "ratingRationale": "基础玩法存在：1 个调查节点 + 1 名主线 Boss（护法安澜，无独立阶段配置）+ 1 种普通怪。无支线、无机关、无隐藏事件、无重复采集节点。"
+   },
+   {
+    "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+    "name": "XII-23 十祖寂灭殿",
+    "mapCode": "XII-23",
+    "description": "十座祭道王座并峙于灰红雾海，高阳至夔荒十位始祖次第苏醒。在 XII-24 本源未断前，普通击杀会触发始祖重聚复活。",
+    "flavorText": "单斩始祖不足彻底终结其存在，需于 XII-24 击碎四枚本源节点斩断复活锁链。",
+    "type": "adventure",
+    "zoneType": "forbidden_zone",
+    "stage": "immortal",
+    "dangerLevel": 188,
+    "recommendedRealmIndex": 29,
+    "recommendedPower": 5e+26,
+    "regionGroup": "v12_dark_altar",
+    "regionOrder": 23,
+    "v12MapRole": "dark_altar",
+    "v12AllowFreeReturn": true,
+    "enterCondition": {
+     "prereqMapIds": [
+      "xii_m22_myriad_ancestor_altar_periphery"
+     ],
+     "unlockCondition": {
+      "minRealmIndex": 29,
+      "requireImmortal": true,
+      "completeQuestId": "q_v12_ch7_01_altar_periphery"
+     },
+     "minAuthority": "P8"
+    },
+    "returnCondition": "v12AllowFreeReturn=true（XII-22 可自由进出；XII-24 独立终局战斗态需通过 retreatAltarFinalBattle 撤回 XII-22）。",
+    "corruptionRatePerMin": 7.2,
+    "environmentalEffects": {
+     "v12CorruptionRatePerMin": 7.2,
+     "v12CorruptionEnvMult": 1,
+     "specialRuleSummary": "十祖殿（侵蚀 R=7.2/min）；使用独立 v12_boss_ancestor_* 体系，完全不冲突旧 JIDAO_TIER。",
+     "specialResources": [
+      "始祖原初源灰",
+      "复活媒介实证",
+      "EX++/UEX 神通残卷",
+      "十大始祖独立机制战"
+     ]
+    },
+    "nodes": [
+     {
+      "id": "node_v12_m23_revival_trace_verify",
+      "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+      "title": "十祖寂灭殿·观测始祖复生回流轨迹",
+      "category": "main",
+      "actionType": "timed_observation",
+      "observationDurationSec": 2,
+      "summary": "跟踪高阳至夔荒被击退后的灰雾回流通道，精确标定 XII-24 四枚本源节点坐标。",
+      "narrative": "一切回流路线均指向前方【原初终极祭坛】中央的四枚骨灰本源节点！",
+      "rewards": {
+       "copper": 1500000,
+       "plotFlags": [
+        "flag_v12_m23_revival_traced"
+       ],
+       "cultivationXp": 0,
+       "randomStatBonusPct": 0.01
+      },
+      "modId": "perfect_zhetian"
+     }
+    ],
+    "monsters": [
+     "v12_boss_ancestor_01_gaoyang",
+     "v12_boss_ancestor_02_cangyuan",
+     "v12_boss_ancestor_03_moshu",
+     "v12_boss_ancestor_04_qijin",
+     "v12_boss_ancestor_05_huanyou",
+     "v12_boss_ancestor_06_loushang",
+     "v12_boss_ancestor_07_mingyan",
+     "v12_boss_ancestor_08_xue",
+     "v12_boss_ancestor_09_chaoji",
+     "v12_boss_ancestor_10_kuihuang"
+    ],
+    "quests": [
+     {
+      "id": "q_v12_ch7_02_ten_ancestors",
+      "title": "十祖寂灭殿·迎战十大始祖本体",
+      "objectives": [
+       {
+        "type": "boss",
+        "targetId": "v12_boss_ancestor_01_gaoyang",
+        "targetName": "压制诡异始祖·高阳",
+        "required": 1
+       },
+       {
+        "type": "boss",
+        "targetId": "v12_boss_ancestor_10_kuihuang",
+        "targetName": "压制诡异始祖·夔荒",
+        "required": 1
+       },
+       {
+        "type": "explore",
+        "targetId": "node_v12_m23_revival_trace_verify",
+        "targetName": "标定祭坛本源坐标",
+        "required": 1
+       }
+      ],
+      "rewards": {
+       "copper": 200000000,
+       "items": [
+        {
+         "itemId": "eq_v12_t3_ancestor_crown_armor",
+         "count": 1
+        }
+       ]
+      },
+      "prereqQuestId": "q_v12_ch7_01_altar_periphery"
+     }
+    ],
+    "puzzles": [],
+    "gathering": [],
+    "daoTraceSources": [
+     {
+      "id": "dao_node_m23",
+      "amount": 5,
+      "triggerType": "node",
+      "triggerTargetId": "node_v12_m23_revival_trace_verify",
+      "label": "十祖寂灭殿·复生溯源实测"
+     },
+     {
+      "id": "dao_boss_anc_01",
+      "amount": 1,
+      "triggerType": "boss",
+      "triggerTargetId": "v12_boss_ancestor_01_gaoyang",
+      "label": "首压·诡异始祖高阳"
+     },
+     {
+      "id": "dao_boss_anc_02",
+      "amount": 1,
+      "triggerType": "boss",
+      "triggerTargetId": "v12_boss_ancestor_02_cangyuan",
+      "label": "首压·诡异始祖沧渊"
+     },
+     {
+      "id": "dao_boss_anc_03",
+      "amount": 1,
+      "triggerType": "boss",
+      "triggerTargetId": "v12_boss_ancestor_03_moshu",
+      "label": "首压·诡异始祖墨殊"
+     },
+     {
+      "id": "dao_boss_anc_04",
+      "amount": 1,
+      "triggerType": "boss",
+      "triggerTargetId": "v12_boss_ancestor_04_qijin",
+      "label": "首压·诡异始祖祁烬"
+     },
+     {
+      "id": "dao_boss_anc_05",
+      "amount": 1,
+      "triggerType": "boss",
+      "triggerTargetId": "v12_boss_ancestor_05_huanyou",
+      "label": "首压·诡异始祖桓幽"
+     },
+     {
+      "id": "dao_boss_anc_06",
+      "amount": 1,
+      "triggerType": "boss",
+      "triggerTargetId": "v12_boss_ancestor_06_loushang",
+      "label": "首压·诡异始祖娄殇"
+     },
+     {
+      "id": "dao_boss_anc_07",
+      "amount": 1,
+      "triggerType": "boss",
+      "triggerTargetId": "v12_boss_ancestor_07_mingyan",
+      "label": "首压·诡异始祖冥衍"
+     },
+     {
+      "id": "dao_boss_anc_08",
+      "amount": 1,
+      "triggerType": "boss",
+      "triggerTargetId": "v12_boss_ancestor_08_xue",
+      "label": "首压·诡异始祖胥厄"
+     },
+     {
+      "id": "dao_boss_anc_09",
+      "amount": 1,
+      "triggerType": "boss",
+      "triggerTargetId": "v12_boss_ancestor_09_chaoji",
+      "label": "首压·诡异始祖晁寂"
+     },
+     {
+      "id": "dao_boss_anc_10",
+      "amount": 1,
+      "triggerType": "boss",
+      "triggerTargetId": "v12_boss_ancestor_10_kuihuang",
+      "label": "首压·诡异始祖夔荒"
+     },
+     {
+      "id": "dao_quest_ch7_02",
+      "amount": 3,
+      "triggerType": "quest",
+      "triggerTargetId": "q_v12_ch7_02_ten_ancestors",
+      "label": "主线·十祖寂灭殿迎战十大始祖本体"
+     }
+    ],
+    "daoTracePointsTotal": 18,
+    "uiEntry": {
+     "component": "src/components/Volume12View.tsx",
+     "note": "Volume12View 通过 getV12EndgameOverview(state) 渲染十祖状态格、终局触发资格、破源窗口、节点血条与双结局按钮；App.tsx 接线 onTriggerAltarBattle / onAttackAltarNode / onReopenAltarWindow / onRetreatAltarBattle / onResolveEnding。"
+    },
+    "runtimeState": {
+     "registered": true,
+     "wiredToRuntime": true,
+     "activatedInBuild": true,
+     "playable": true,
+     "configPresentButNotReadByRuntime": [
+      "specialResources(纯展示)",
+      "flavorText/regionTheme(纯展示)"
+     ]
+    },
+    "contentDensityRating": "C",
+    "ratingRationale": "基础玩法存在：10 位始祖本体（均带通用三阶段 phases/skills）轮战 + 1 个调查节点；但无独立始祖机制代码、无支线/机关/隐藏/重复内容，内容密度严重不足。"
+   },
+   {
+    "mapId": "xii_m24_primordial_ultimate_altar",
+    "name": "XII-24 原初终极祭坛",
+    "mapCode": "XII-24",
+    "description": "三世铜棺残片矗立，骨灰本源与四枚祭坛本源节点在此流淌。仅当玩家主动触发「最终祭坛决战」时才进入独立终局战斗状态。",
+    "flavorText": "破局双路线（强攻破源 / 借先贤印记破局）；真结局后仅解锁【三世铜棺之主】挑战前置，不自动突破祭道之上。",
+    "type": "adventure",
+    "zoneType": "forbidden_zone",
+    "stage": "immortal",
+    "dangerLevel": 192,
+    "recommendedRealmIndex": 29,
+    "recommendedPower": 1e+27,
+    "regionGroup": "v12_dark_altar",
+    "regionOrder": 24,
+    "v12MapRole": "dark_altar",
+    "v12AllowFreeReturn": true,
+    "enterCondition": {
+     "prereqMapIds": [
+      "xii_m23_ten_ancestor_oblivion_hall"
+     ],
+     "unlockCondition": {
+      "minRealmIndex": 29,
+      "requireImmortal": true,
+      "completeQuestId": "q_v12_ch7_02_ten_ancestors"
+     },
+     "minAuthority": "P9"
+    },
+    "returnCondition": "v12AllowFreeReturn=true（XII-22 可自由进出；XII-24 独立终局战斗态需通过 retreatAltarFinalBattle 撤回 XII-22）。",
+    "corruptionRatePerMin": 8,
+    "environmentalEffects": {
+     "v12CorruptionRatePerMin": 8,
+     "v12CorruptionEnvMult": 1,
+     "specialRuleSummary": "终极破源场（侵蚀 R=8.0/min）；主动触发终局战进入独立状态，支持安全退出与状态恢复。",
+     "specialResources": [
+      "4 枚原初本源节点",
+      "真结局典藏印记",
+      "【三世铜棺之主】挑战前置密钥"
+     ]
+    },
+    "nodes": [
+     {
+      "id": "node_v12_m24_coffin_ash_probe",
+      "mapId": "xii_m24_primordial_ultimate_altar",
+      "title": "观测铜棺残片与意识干预阻断点",
+      "category": "main",
+      "actionType": "timed_observation",
+      "observationDurationSec": 2,
+      "summary": "在主动触发最终决战前先行探明高原意识阻断位点（绝不触发自动锁死或误战三世铜棺之主）。",
+      "narrative": "四枚本源节点坐标已悉数锁定；只待主动开启【最终祭坛决战】便可一决终局！",
+      "rewards": {
+       "copper": 1500000,
+       "plotFlags": [
+        "flag_v12_consciousness_interference_blocked"
+       ],
+       "cultivationXp": 0,
+       "randomStatBonusPct": 0.01
+      },
+      "modId": "perfect_zhetian"
+     }
+    ],
+    "monsters": [
+     "v12_boss_plateau_consciousness"
+    ],
+    "quests": [
+     {
+      "id": "q_v12_ch7_03_ultimate_altar_finale",
+      "title": "终极破源·原初终极祭坛决战",
+      "objectives": [
+       {
+        "type": "explore",
+        "targetId": "node_v12_m24_coffin_ash_probe",
+        "targetName": "探明祭坛本源干预点",
+        "required": 1
+       },
+       {
+        "type": "boss",
+        "targetId": "v12_boss_plateau_consciousness",
+        "targetName": "打破高原意识本源护盾",
+        "required": 1
+       }
+      ],
+      "rewards": {
+       "copper": 500000000,
+       "plotFlags": [
+        "flag_v12_ch7_altar_climax_done"
+       ]
+      },
+      "prereqQuestId": "q_v12_ch7_02_ten_ancestors"
+     }
+    ],
+    "puzzles": [],
+    "gathering": [],
+    "daoTraceSources": [
+     {
+      "id": "dao_node_m24",
+      "amount": 2,
+      "triggerType": "node",
+      "triggerTargetId": "node_v12_m24_coffin_ash_probe",
+      "label": "原初终极祭坛·骨灰盒外围探察"
+     }
+    ],
+    "daoTracePointsTotal": 2,
+    "uiEntry": {
+     "component": "src/components/Volume12View.tsx",
+     "note": "Volume12View 通过 getV12EndgameOverview(state) 渲染十祖状态格、终局触发资格、破源窗口、节点血条与双结局按钮；App.tsx 接线 onTriggerAltarBattle / onAttackAltarNode / onReopenAltarWindow / onRetreatAltarBattle / onResolveEnding。"
+    },
+    "runtimeState": {
+     "registered": true,
+     "wiredToRuntime": true,
+     "activatedInBuild": true,
+     "playable": true,
+     "configPresentButNotReadByRuntime": [
+      "specialResources(纯展示)",
+      "flavorText/regionTheme(纯展示)"
+     ]
+    },
+    "contentDensityRating": "B",
+    "ratingRationale": "完整可玩但内容深度不足：真实存在终局独立战斗态、破源窗口、4 枚本源节点、高原意识本体（4 阶段）、双结局与铜棺前置闭环；但探索面仅 1 个节点，无支线/机关/隐藏/重复内容。"
+   }
+  ]
+ },
+ "limitations": [
+  "XII-22/23/24 的探索节点各仅 1 个；无支线、无机关、无隐藏事件、无重复节点（CONTENT-05 计划内待建）。",
+  "主线任务 q_v12_ch7_01/02/03 已在 VOLUME12_QUESTS 注册，但未纳入 CONTENT-03/04 的章节式显性目标追踪快照，仅走通用 questSystem 进度。"
+ ]
+}

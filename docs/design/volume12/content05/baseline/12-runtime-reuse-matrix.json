@@ -1,0 +1,168 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-AUDIT-01",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "productionTree": "51745dab7679e53eb378de5859c368b8aab82d5d",
+ "generatedAt": "2026-12-17T19:40:00+08:00",
+ "sources": [
+  {
+   "file": "src/game/systems/volume12C03CombatMech.ts",
+   "symbols": [
+    "V12_C03_TEN_FIEND_IDS",
+    "V12_C03_ANLAN_IDS",
+    "init/tickC03",
+    "HUD"
+   ],
+   "lines": "15-37; 51-158; 163-360; 764+",
+   "note": null
+  },
+  {
+   "file": "src/game/systems/volume12C04CombatMech.ts",
+   "symbols": [
+    "V12_C04_TEN_PALACE_IDS",
+    "V12_C04_BOSS_MECH_IDS",
+    "init/tickC04",
+    "HUD"
+   ],
+   "lines": "11-35; 132-226; 252-495; 782+",
+   "note": null
+  },
+  {
+   "file": "src/game/systems/volume12Content03System.ts",
+   "symbols": [
+    "getV12C03RevivalConfig",
+    "executeV12CalmBreath",
+    "VOLUME12_C03_L2_CONTINUOUS_NODE_IDS",
+    "claimPendingV12C03Rewards"
+   ],
+   "lines": "644-680; 1656-1711; 111; 1466-1655",
+   "note": null
+  },
+  {
+   "file": "src/game/systems/volume12Content04System.ts",
+   "symbols": [
+    "getV12C04BossMechanismConfig",
+    "getV12C04PrepStatusForBoss",
+    "VOLUME12_C04_CHAPTER_CHALLENGES",
+    "collection"
+   ],
+   "lines": "1470-1566; 503-525; 526-582; 1405-1465",
+   "note": null
+  },
+  {
+   "file": "src/game/data/volume12Content03Data.ts",
+   "symbols": [
+    "VOLUME12_C03_* frozen configs"
+   ],
+   "lines": "multi",
+   "note": null
+  },
+  {
+   "file": "src/game/data/volume12Content04Data.ts",
+   "symbols": [
+    "VOLUME12_C04_* frozen configs"
+   ],
+   "lines": "multi",
+   "note": null
+  }
+ ],
+ "verificationMethod": "SOURCE_VERIFIED + CONFIG_VERIFIED",
+ "records": {
+  "c03": {
+   "tenFiends": {
+    "interface": "volume12C03CombatMech.initV12C03MechState / tickV12C03CombatMechanics / getV12C03BossRuntimeModifiers",
+    "scope": "10 凶专属机制（含 revival/phoenix 等）",
+    "reuse": "可复用其 init/tick 机制容器作为「可选战前优势」参考；但被终局祖先 ID 集合排除（V12_C03_TEN_FIEND_IDS 不含祖先）",
+    "isolation": "state.combat.c03Mech 仅对 V12_C03_TEN_FIEND_IDS/V12_C03_ANLAN_IDS 初始化",
+    "limits": "不可直接应用到 10 祖（硬编码 ID 集合）"
+   },
+   "anlanTwoPhase": {
+    "interface": "getV12C03AnlanConfig / evaluateV12C03AnlanEffectiveParams",
+    "scope": "xiandi/jidao 二阶段",
+    "reuse": "护法安澜不在 V12_C03_ANLAN_IDS → 不复用",
+    "isolation": "reason: V12_C03_ANLAN_IDS = {xiandi, jidao}"
+   },
+   "finiteRevival": {
+    "interface": "initV12C03RevivalState / tick / getV12C03RevivalConfig",
+    "scope": "5 类外围有限复生 (1/2/2/1/1 次, R0–R4)",
+    "reuse": "作为「有限复生」玩法可移植模板；但明确禁止用于十祖/终局（任务书与数据）",
+    "isolation": "vol12System 十祖使用 ancestorsTracker，不读 c03Revival"
+   },
+   "prepCombat": {
+    "interface": "VOLUME12_C03_* prep config + resolveVerifiedV12C04PrepSnapshot",
+    "note": "C03 战前准备与 C04 prep 独立"
+   },
+   "calmBreath": {
+    "interface": "executeV12CalmBreath",
+    "scope": "-15 侵蚀 / 600s 冷却，写 state.volume12.calmBreathReadyAtMs；屏蔽离线/战斗/坏结局/XII-24 终局独立战",
+    "reuse": "可直接作为终局战外准备；终局战中不可用（被屏蔽）"
+   },
+   "continuousL2": {
+    "interface": "VOLUME12_C03_L2_CONTINUOUS_NODE_IDS",
+    "scope": "XII-14/15/16 三处持续采样",
+    "reuse": "终局循环供给参照；不得改"
+   },
+   "rewardLedger": {
+    "interface": "tryTriggerV12C03RewardSettlement / claimPendingV12C03Rewards",
+    "reuse": "合法账本/补领模式可直接参照"
+   }
+  },
+  "c04": {
+   "tenPalaces": {
+    "interface": "initV12C04MechState / tickV12C04CombatMechanics / getV12C04BossMechanismConfig",
+    "scope": "10 殿亲随机制（V12_C04_TEN_PALACE_IDS）",
+    "reuse": "可作为十祖独立机制的「架构模板」（C03 机制 + 准备削减）；但不得直接套用其准备/证据到终局硬依赖",
+    "isolation": "仅 V12_C04_* ID 初始化"
+   },
+   "wanDiWarden": {
+    "interface": "VOLUME12_C04_CORE_BOSS_MECHANICS v12_boss_core_city_warden",
+    "scope": "万帝镇守使"
+   },
+   "palaceEmperor": {
+    "interface": "v12_boss_core_palace_emperor (C04)",
+    "scope": "镇殿仙帝三档增幅"
+   },
+   "abyssProjection": {
+    "interface": "v12_boss_core_consciousness_echo (三相波谱)",
+    "scope": "XII-21 投影，与高原意识本体隔离"
+   },
+   "puzzles": {
+    "interface": "K03/K05/K06/K09/K10（VOLUME12_C04_PUZZLES）",
+    "scope": "独立削弱机关",
+    "note": "不越权授予终局准备（K04 零授予）；终局尚无类似机关"
+   },
+   "evidence": [
+    "古棺研究证据（XII-20）",
+    "意识波谱证据（XII-21）"
+   ],
+   "chapterChallenges": {
+    "interface": "VOLUME12_C04_CHAPTER_CHALLENGES / getV12C04ChapterChallengeStatus",
+    "scope": "可选成就式挑战，不阻塞主线"
+   },
+   "collection": {
+    "interface": "VOLUME12_C04_RELICS/ACHIEVEMENTS/TITLES + syncV12C04CollectionTitles",
+    "scope": "12 遗物/3 成就/2 称号，零属性"
+   },
+   "hud": {
+    "interface": "getV12C04CombatHudSnapshot / combat-v12-c04-hud",
+    "reuse": "终局可参照但当前无十祖专属 HUD 机制徽标（见 13）"
+   }
+  },
+  "designImplications": {
+   "reusableAsOptionalPrep": [
+    "C03 战前准备与静心调息（场外）",
+    "C04 十殿准备 K03/K05/K06/K09/K10（作为可选削弱参考，不得成为十祖硬锁）"
+   ],
+   "terminalHardLocksToAvoid": [
+    "不得把遗物/称号/章节挑战/隐藏事件转为终局必要项（当前 C01–C11 未包含）"
+   ],
+   "cannotDirectlyReuse": [
+    "C03 复生不得写入十祖账本",
+    "C04 十殿机制不得直接套用于高原意识本体"
+   ]
+  }
+ },
+ "limitations": [
+  "以上为复用事实与技术边界；未设计新始祖机制（按任务书仅给事实）。"
+ ]
+}

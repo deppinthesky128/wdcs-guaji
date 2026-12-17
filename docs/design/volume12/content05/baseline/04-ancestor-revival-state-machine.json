@@ -1,0 +1,163 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-AUDIT-01",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "productionTree": "51745dab7679e53eb378de5859c368b8aab82d5d",
+ "generatedAt": "2026-12-17T19:40:00+08:00",
+ "sources": [
+  {
+   "file": "src/game/systems/volume12System.ts",
+   "symbols": [
+    "recordV12CombatVictory",
+    "isV12TrueAncestorTerminationEvidenceValid",
+    "resolveVerifiedV12AncestorVictoryEvents",
+    "sanitizeV12AltarAndAncestors",
+    "resolveVolume12Ending",
+    "getV12EndgameOverview"
+   ],
+   "lines": "7312-7405; 7287-7305; 1988-2013; 2014-2247; 8413-8425; 11751-11800",
+   "note": null
+  },
+  {
+   "file": "src/game/systems/combatSystem.ts",
+   "symbols": [
+    "handleMonsterDefeated respawn",
+    "getEffectiveRespawnSec"
+   ],
+   "lines": "1930-1935; 122-145",
+   "note": null
+  },
+  {
+   "file": "src/game/data/volume12WorldData.ts",
+   "symbols": [
+    "Volume12AncestorRecord(default)",
+    "VOLUME12_TEN_FIEND_IDS isolation"
+   ],
+   "lines": "270-300",
+   "note": null
+  }
+ ],
+ "verificationMethod": "SOURCE_VERIFIED(源码逐行) + RUNTIME_VERIFIED(战斗基准/面板重跑路径)",
+ "records": {
+  "realStateFields": {
+   "notDefeated": "ancestorsTracker 无记录 或 suppressedCount === 0 且 permanentlyTerminated === false",
+   "suppressed": "ancestorsTracker[id].suppressedCount >= 1 且 permanentlyTerminated === false（并且 verifiedVictoryRecorded 由 v12AncestorVictoryEvents + defeatedBosses + codexKills 交叉验证）",
+   "revived": "ancestorsTracker[id].revivalObservedCount >= 1（每次认证击杀在非终止态下 +1，上限 suppressedCount）；实际重生通过通用 Boss 刷新 bossRespawns[id] = now + 5400*1000 实现",
+   "permanentlyTerminated": "ancestorsTracker[id].permanentlyTerminated === true（仅在 isV12TrueAncestorTerminationEvidenceValid 为真时由 recordV12CombatVictory 或 resolveVolume12Ending(shatter_origin) 写入）",
+   "enumerationNote": "生产系统不存在四个独立枚举值；四态由 ancestorsTracker 的数值/布尔组合映射（如任务书所要求映射至真实字段）。"
+  },
+  "firstDefeatRecord": [
+   "state.defeatedBosses.push(id)（combatSystem handleMonsterDefeated）",
+   "state.codex.monsters[id] += 1",
+   "state.v12AncestorVictoryEvents.push({eventId, ancestorId, source, timestamp})",
+   "v12.ancestorsTracker[id].suppressedCount + 1"
+  ],
+  "normalDefeatedBossesRecord": "state.defeatedBosses（全局首杀集合，与永久击杀独立）。",
+  "dedicatedLedger": "v12.ancestorsTracker[id] = {suppressedCount, revivalObservedCount, permanentlyTerminated} + state.v12AncestorVictoryEvents（事件溯源，sanitizeV12AncestorVictoryEvents 校验 ancestorId 必须属于 10 祖）。",
+  "reviveTiming": "无独立复生计时字段；使用通用 Boss 刷新 bossRespawns[id]（effectiveRespawnSec = 3600 * 1.5 = 5400s）。",
+  "reviveTrigger": "到达 bossRespawns 冷却后 Boss 重新可挑战；再次击杀若未满足终止证据，revivalObservedCount +1。",
+  "permanentKillPrerequisite": [
+   "revivalMechanismCracked",
+   "plateauConsciousnessStudied",
+   "flag_v12_altar_origin_shattered",
+   "altarFinalBattle.ancestorsTerminated",
+   "altarFinalBattle.tenAncestorsDefeatedInFinal",
+   "altarFinalBattle.playerDeliveredFinalShatter",
+   "4 节点 nodesRemaining 全 false",
+   "defeatedBosses 含 plateau_consciousness",
+   "defeatedBosses 含全部 10 祖"
+  ],
+  "permanentKillWriteSites": [
+   "recordV12CombatVictory 7395-7400（击杀时若证据成立则置 true，否则保持 false 且 revivalObservedCount+1）",
+   "resolveVolume12Ending(shatter_origin) 8414-8422（统一为 10 祖置 permanentlyTerminated = true）",
+   "resolveVolume12Ending 8413：altarFinalBattle.ancestorsTerminated = true"
+  ],
+  "repeatKillRewards": "每次击杀均可获得铜钱区间/经验/修为（combatSystem handleMonsterDefeated）；一次性道痕 dao_boss_anc_XX 仅首压结算一次（VOLUME12_DAO_TRACE_REWARD_SOURCES oneTime:true）。drops：9 位为空、夔荒 35% 掉 eq_v12_t3_ancestor_crown_armor。",
+  "challengePermissionDuringRevival": "无限制：launch check 仅校验 P8/地图 P8 与未在冷却（checkBossAvailability respawnAt）；不检查 suppressedCount/permanentlyTerminated。",
+  "crossMapBehavior": "祖先仅位于 XII-23；XII-24 仅有高原意识与 4 本源节点，不读取祖先状态。祖先状态进入 C11/readyForAltarTrigger（suppressedCount >= 10）。",
+  "onlineOfflineBehavior": "recordV12CombatVictory 支持 victorySource online/offline；祖先不属于 online-only；离线结算可写 suppressedCount。",
+  "retreatBehavior": "retreatAltarFinalBattle 仅影响 XII-24 独立终局战斗态（active=false），不修改 ancestorsTracker/defeatedBosses。",
+  "badEndingBehavior": "corruption_ending 只读锁定：checkGlobalSaveWriteAccess 阻断后续写入，ancestorsTracker 保持既有值。",
+  "saveNormalization": "sanitizeV12AltarAndAncestors 2014-2247：Fail-Closed 无证据不保留未证实击杀（无 defeatedBosses/codex 证据时清零）；permanentlyTerminated 需全部证据一致。",
+  "modImportExport": "随 Volume12State 序列化/反序列化（WDCS1 加密封装）；schema 9 六槽位存档保存全部字段。",
+  "transitions": [
+   {
+    "from": "notDefeated",
+    "event": "首次合法击杀（online/offline）",
+    "precondition": "P8 + XII-23 解锁 + 无刷新冷却",
+    "to": "suppressed",
+    "sideEffects": [
+     "defeatedBosses+id",
+     "codexKills+1",
+     "v12AncestorVictoryEvents+event",
+     "suppressedCount+1",
+     "若终止证据不成立则 revivalObservedCount+1",
+     "首压道痕+1（一次性）",
+     "铜钱/经验/修为结算"
+    ],
+    "authority": "recordV12CombatVictory / handleMonsterDefeated"
+   },
+   {
+    "from": "suppressed",
+    "event": "冷却 5400s 到期或在线再次击杀",
+    "precondition": "Boss 刷新完成",
+    "to": "revived",
+    "sideEffects": [
+     "bossRespawns 到期",
+     "再次击杀：suppressedCount = min(codexKills, suppressedCount+1)",
+     "revivalObservedCount+1"
+    ],
+    "authority": "combatSystem.handleMonsterDefeated + recordV12CombatVictory"
+   },
+   {
+    "from": "revived",
+    "event": "继续击杀（未完成永久破源）",
+    "precondition": "同上",
+    "to": "revived",
+    "sideEffects": [
+     "计数累加（不超过 codexKills）",
+     "permanentlyTerminated 强制 false（7401-7403）"
+    ],
+    "authority": "recordV12CombatVictory"
+   },
+   {
+    "from": "revived/suppressed",
+    "event": "resolveVolume12Ending(shatter_origin) 成功",
+    "precondition": "11 项条件全满足(C01–C11)",
+    "to": "permanentlyTerminated",
+    "sideEffects": [
+     "10 祖 permanentlyTerminated=true",
+     "altarFinalBattle.ancestorsTerminated=true",
+     "endingReached=shatter_origin",
+     "endingLocked=true",
+     "flag_v12_ending_shatter_origin",
+     "copperCoffinLordPrereqUnlocked=true"
+    ],
+    "authority": "resolveVolume12Ending"
+   },
+   {
+    "from": "notDefeated",
+    "event": "错误来源写入（残力道影/十殿亲随/普通击败未实证）",
+    "precondition": "—",
+    "to": "notDefeated（写入被拒）",
+    "sideEffects": [
+     "resolveVerifiedV12AncestorVictoryEvents 仅接受 VOLUME12_ANCESTOR_BOSS_IDS",
+     "sanitizeV12AncestorVictoryEvents 拒绝非 10 祖 ancestorId",
+     "isV12TrueAncestorTerminationEvidenceValid 不读取非 10 祖 defeatedBosses"
+    ],
+    "authority": "sanitizeV12AncestorVictoryEvents / resolveVerifiedV12AncestorVictoryEvents"
+   }
+  ],
+  "isolationChecks": {
+   "normalDefeatVsPermanentKillIndependent": true,
+   "ancestorRemnantShadowExcluded": true,
+   "ancestorRemnantEvidence": "v12_boss_ancestor_remnant_shadow 不在 VOLUME12_ANCESTOR_BOSS_IDS，sanitize 拒绝其 ancestorId；recordV12CombatVictory 不写 ancestorsTracker。",
+   "tenPalaceAttendantsExcluded": true,
+   "c03c04FiniteRevivalDistinctFromPlateauRevival": true,
+   "c03c04Evidence": "C03/C04 复生使用 state.combat.c03Revival / c04Mech（战斗内状态），不触碰 ancestorsTracker；十祖复生由 Boss 刷新与 ancestorsTracker 计数表示。"
+  }
+ },
+ "limitations": [
+  "生产系统没有「复生触发」独立机制/计时/事件，仅有通用刷新与计数；因此「暂时击败 → 复生」的状态机在生产中仅有弱表达（无复生瞬间、无复生压制玩法）。"
+ ]
+}

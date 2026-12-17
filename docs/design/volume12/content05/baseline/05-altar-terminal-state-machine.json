@@ -1,0 +1,239 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-AUDIT-01",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "productionTree": "51745dab7679e53eb378de5859c368b8aab82d5d",
+ "generatedAt": "2026-12-17T19:40:00+08:00",
+ "sources": [
+  {
+   "file": "src/game/systems/volume12System.ts",
+   "symbols": [
+    "triggerAltarFinalBattle",
+    "retreatAltarFinalBattle",
+    "advanceAltarBreakWindow",
+    "reopenAltarBreakWindowWithSageResonance",
+    "attackAltarSourceNode",
+    "resolveVolume12Ending",
+    "evaluateV12ShatterOriginReadiness",
+    "checkV12CopperCoffinLordUnlock",
+    "recordV12CombatVictory"
+   ],
+   "lines": "7723-7823; 7825-7857; 7875-8017; 8019-8185; 8187-8331; 8333-8453; 7484-7671; 7687-7721; 7407-7418",
+   "note": null
+  },
+  {
+   "file": "src/game/systems/combatSystem.ts",
+   "symbols": [
+    "startCombatActivity 高原意识 gate",
+    "combatFrame 高原意识 window gate"
+   ],
+   "lines": "190-215; 807-830; 1224-1232; 1895-1906",
+   "note": null
+  },
+  {
+   "file": "src/game/components/Volume12View.tsx",
+   "symbols": [
+    "终局控制面板",
+    "11 项条件列表"
+   ],
+   "lines": "2660-2990",
+   "note": null
+  }
+ ],
+ "verificationMethod": "SOURCE_VERIFIED + RUNTIME_VERIFIED(trigger/attack 全链路在本审计 G6 场景实跑成功；seal_darkness 直触路径在 G1 场景实跑成功)",
+ "records": {
+  "entryChain": [
+   {
+    "step": "进入 XII-24 地图",
+    "function": "canTravelVolume12Map / checkV12OperationAuthority(map_travel, M24)",
+    "requirement": "P9 地图权能 + 已解锁(unlockCondition: realmIndex 29 + requireImmortal + completeQuestId q_v12_ch7_02)",
+    "note": "P10 才能触发终局战"
+   },
+   {
+    "step": "探索研究（探查节点）",
+    "function": "VOLUME12_NODES node_v12_m24_coffin_ash_probe",
+    "requirement": "node 完成 → flag_v12_consciousness_interference_blocked；P10 检查亦要求该 node 完成",
+    "note": "仅 1 个节点"
+   },
+   {
+    "step": "进入独立终局战斗态",
+    "function": "triggerAltarFinalBattle(state, route)",
+    "requirement": "P10(altar_final) + readiness.readyForAltarTrigger(C01–C10 + 10 祖 suppressedCount>=10) + 已解锁/当前在 XII-24 + 非不可逆结局；路线 sages 需 6 先贤印记",
+    "effects": [
+     "active=true",
+     "route",
+     "sourceBreakWindowSec = studiedOk&&crackedOk ? (sages?35:20) : 0",
+     "interferenceBlocked",
+     "previousSafeReturnMapId=M22",
+     "triggeredAt",
+     "windowLastTickAt"
+    ],
+    "authority": "triggerAltarFinalBattle"
+   },
+   {
+    "step": "破源窗口推进",
+    "function": "advanceAltarBreakWindow(state, dt, {isOffline, source})",
+    "requirement": "mod/cells entered/battle.active/currentMap M24/非不可逆/写权限",
+    "behavior": "递减 sourceBreakWindowSec；归零时闭合：未毁节点 +10%HP、高原意识 +15% 盾、interferenceBlocked=false、8%（或刹那锚源印 6%）最大HP 反击、冷却≥5s",
+    "windowSources": "强攻 20s / 先贤 35s / 节点击碎 +6s（每节点一次，≤55s）/ 先贤共鸣重开 18s×2（冷却12s）"
+   },
+   {
+    "step": "攻击祭坛节点",
+    "function": "attackAltarSourceNode(state, idx, rawDamage)",
+    "requirement": "battle.active + current in M24 + P10 + readyForAltarTrigger + 窗口开(或 ×0.001)",
+    "behavior": "扣 nodeHp；摧毁 → nodesRemaining=false + 窗口+6s；4/4 → flag_v12_altar_origin_shattered"
+   },
+   {
+    "step": "先贤共鸣重开窗口",
+    "function": "reopenAltarBreakWindowWithSageResonance",
+    "requirement": "battle.active + M24 + P10 + readyForAltarTrigger + 6 印 + 三研究 flags + 窗口=0 + 冷却=0 + 已用<2",
+    "effects": [
+     "sourceBreakWindowSec=18",
+     "windowReopenCooldownSec=12",
+     "interferenceBlocked=true",
+     "sageReopenUsedCount+1"
+    ]
+   },
+   {
+    "step": "暂时击败始祖",
+    "function": "recordV12CombatVictory(ancestorId)",
+    "requirement": "defeatedBosses/codex 实证",
+    "effects": [
+     "suppressedCount+1",
+     "首压道痕+1",
+     "revivalObservedCount+1（非终止态）"
+    ]
+   },
+   {
+    "step": "永久击杀始祖",
+    "function": "isV12TrueAncestorTerminationEvidenceValid + resolveVolume12Ending(shatter_origin)",
+    "requirement": "C01–C10 + 4 节点全毁 + 在线击败高原意识 + 本次终局战 tenAncestorsDefeatedInFinal && playerDeliveredFinalShatter",
+    "effects": [
+     "10 祖 permanentlyTerminated=true",
+     "altarFinalBattle.ancestorsTerminated=true"
+    ]
+   },
+   {
+    "step": "击败高原意识",
+    "function": "checkBossAvailability(plateau) + startCombatActivity(M24, plateau) + combatFrame",
+    "requirement": "P10 + battle.active + readyForFinalBoss(= readyForAltarTrigger && allNodesDestroyed) + 当前图 M24 + 非离线；战斗中非窗口伤害 ×0.001",
+    "effects": [
+     "defeatedBosses+plateau",
+     "battle.tenAncestorsDefeatedInFinal=true",
+     "battle.playerDeliveredFinalShatter=true（recordV12CombatVictory 7410-7417）"
+    ]
+   },
+   {
+    "step": "暂封黑暗",
+    "function": "resolveVolume12Ending(state, \"seal_darkness\")",
+    "requirement": "仅 mod+entered、非 corruption_ending/shatter_origin、非只读隔离；无 C01–C11 前置要求",
+    "effects": [
+     "endingReached=seal_darkness",
+     "endingHistory=[seal_darkness]",
+     "endingLocked=false",
+     "battle.active=false",
+     "flag_v12_ending_seal_darkness",
+     "copperCoffinLordPrereqUnlocked=false"
+    ],
+    "rewards": "无（无铜钱/无成就/无称号）"
+   },
+   {
+    "step": "重创本源（真结局）",
+    "function": "resolveVolume12Ending(state, \"shatter_origin\")",
+    "requirement": "readiness.ready (C01–C11 全部) + 可升级状态",
+    "effects": [
+     "endingReached=shatter_origin",
+     "endingLocked=true",
+     "10 祖 permanentlyTerminated=true",
+     "copperCoffinLordPrereqUnlocked=true",
+     "flag_v12_ending_shatter_origin",
+     "flag_v12_copper_coffin_lord_prereq",
+     "checkAndGrantAchievements()",
+     "syncVolume12Progress()（写 ach_v12_true_ending_shatter_origin 记录）"
+    ]
+   },
+   {
+    "step": "三世铜棺之主挑战前置",
+    "function": "checkV12CopperCoffinLordUnlock / startCombatActivity(copper_coffin_lord)",
+    "requirement": "OR：全部 BEYOND_JIDAO_TIER 首领击败 或 shatter_origin+flag+readiness.ready",
+    "effects": [
+     "unlockedViaV12TrueEnding / unlockedViaBeyondJidao",
+     "铜棺之主需在 endgame_beyond_jidao_domain 挑战"
+    ]
+   }
+  ],
+  "breakWindow": {
+   "forceWindowSec": 20,
+   "sagesWindowSec": 35,
+   "nodeExtendSec": 6,
+   "maxWindowSec": 55,
+   "sageReopenWindowSec": 18,
+   "sageReopenMaxUses": 2,
+   "sageReopenCooldownSec": 12,
+   "closeCooldownFloorSec": 5,
+   "openCondition": "triggerAltarFinalBattle 成功：studiedOk(plateauConsciousnessStudied && flag_v12_plateau_consciousness_studied) && crackedOk(revivalMechanismCracked && (flag_v12_revival_mechanism_cracked||flag_v12_revival_research_done))；否则 20s/35s 路线窗口为 0（不阻断触发，但窗口为 0，攻击为 0.1% 减伤）。",
+   "closeCondition": "advanceAltarBreakWindow 递减至 <=0（在线/离线统一）。",
+   "timingBasis": "sourceBreakWindowSec 减去 dt（safeDt clamp 86400）；windowLastTickAt 记录。",
+   "onlineOfflineBoundary": "终局战斗态在线与离线计时统一规则（advanceAltarBreakWindow 支持 isOffline）；但高原意识本体为 online-only（不允许离线战斗）。",
+   "shieldMechanic": "窗口关闭时：高原意识 +15%HP 护盾（cap 35%）；节点伤害/意识本体伤害 ×0.001（99.9% 减伤）。",
+   "counterMechanic": "窗口闭合瞬间：对玩家造成 8% MaxHP（或刹那锚源印 6%）震荡反击，保留 ≥1 HP。",
+   "combatRestart": "retreatAltarFinalBattle：active=false、retreatCount+1、回到 M22（或 M18/M01），保留研究/战备/节点进度/已用共鸣次数；可再次 trigger（若条件仍满足）。",
+   "resonanceLinks": {
+    "insc_cmb_window_anchor": "窗口内节点伤害 +18%（ashDamageMult 1.18）且窗口闭合反击 8%→6%",
+    "insc_cmb_ancestor_counter": "十祖阶段减伤/回血 ×0.85（evaluateV12AncestorCounterAttenuation）"
+   },
+   "permanentShatterConditions": [
+    {
+     "id": "C01_V12_AND_R29",
+     "requirement": "mod perfect_zhetian + realmIndex 29 + volume12.enteredAt"
+    },
+    {
+     "id": "C02_R29_JIDAO_DEEP",
+     "requirement": "getCanonicalV12R29StageInfo(state).id === \"r29_jidao_deep\"（祭道深耕，order 12）"
+    },
+    {
+     "id": "C03_AUTHORITY_P10",
+     "requirement": "checkV12AltarAuthority(state).ok（实证 P10）"
+    },
+    {
+     "id": "C04_DAO_TRACE_150",
+     "requirement": "verifiedDaoTraceInsight >= 150"
+    },
+    {
+     "id": "C05_RESEARCH_CONSCIOUSNESS_100",
+     "requirement": "consciousnessPct>=100 && plateauConsciousnessStudied && consciousnessInterferenceBlocked && flags(flag_v12_plateau_consciousness_studied, flag_v12_consciousness_interference_blocked)"
+    },
+    {
+     "id": "C06_RESEARCH_PRIMORDIAL_100",
+     "requirement": "primordialPct >= 100"
+    },
+    {
+     "id": "C07_RESEARCH_REVIVAL_100",
+     "requirement": "revivalPct>=100 && revivalMechanismCracked && (flag_v12_revival_mechanism_cracked || flag_v12_revival_research_done)"
+    },
+    {
+     "id": "C08_TEN_FIENDS_10",
+     "requirement": "verifiedTenFiends.length >= 10"
+    },
+    {
+     "id": "C09_ANLAN_ALL_CLEARED",
+     "requirement": "verified anlan: xiandiDefeated && jidaoDefeated && darkMarkObtained && altarProtectorCleared"
+    },
+    {
+     "id": "C10_SAGE_MARKS_AND_ROUTE",
+     "requirement": "verifiedSageMarks.length >= 6"
+    },
+    {
+     "id": "C11_ALTAR_NODES_AND_FINAL_BOSS",
+     "requirement": "verifiedSuppressedAncestors.length>=10 && allNodesDestroyed(4/4 + flag_v12_altar_origin_shattered) && defeatedBosses 含 plateau_consciousness && battle.tenAncestorsDefeatedInFinal && battle.playerDeliveredFinalShatter"
+    }
+   ],
+   "conditionCount": 11,
+   "conditionExpressionNote": "C01–C11 逐条存在于 evaluateV12ShatterOriginReadiness；C11 为复合条件（含 4 节点 flag 与在线击败高原意识）；与历史报告「11 项」一致，无强行凑数。",
+   "historicalIssueSealDarknessDirectPath": "OPEN：resolveVolume12Ending(seal_darkness) 无 C01–C11 前置，且 Volume12View 2880/2945 按钮仅 disabled=isTerminalReadOnly；G1 低成长实跑直接成功 → P0 级直接触发路径仍存在（属 CONTENT-06 边界，但阻塞 CONTENT-05 合法终局流程设计）。"
+  }
+ },
+ "limitations": [
+  "终局战斗态的在线逐帧推演（tickCombat）本轮以 simulatePeriodicEncounter 生产引擎代表在线模式，未启动浏览器实机逐帧验证。"
+ ]
+}

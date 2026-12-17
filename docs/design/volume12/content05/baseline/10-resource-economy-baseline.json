@@ -1,0 +1,354 @@
+{
+ "schemaVersion": "1.0",
+ "stage": "Stage XII-CONTENT-05-AUDIT-01",
+ "productionCommit": "8c6f3dbfb2fce7630e9c4d106bd7858893512bbb",
+ "productionTree": "51745dab7679e53eb378de5859c368b8aab82d5d",
+ "generatedAt": "2026-12-17T19:40:00+08:00",
+ "sources": [
+  {
+   "file": "src/game/data/volume12WorldData.ts",
+   "symbols": [
+    "VOLUME12_MONSTERS(22-24)",
+    "VOLUME12_QUESTS(ch7)",
+    "VOLUME12_DAO_TRACE_REWARD_SOURCES",
+    "VOLUME12_ACHIEVEMENTS",
+    "VOLUME12_RESEARCH_MATERIAL_ACTIONS",
+    "VOLUME12_R29_STAGE_BREAKTHROUGH_REQS"
+   ],
+   "lines": "3439-4500; 5474-5539; 5750-5838; 5677-5725",
+   "note": null
+  },
+  {
+   "file": "src/game/data/volume12Content03Data.ts",
+   "symbols": [
+    "VOLUME12_C03_L2_RESOURCE_CONFIG"
+   ],
+   "lines": "10123-10180",
+   "note": null
+  },
+  {
+   "file": "src/game/data/volume12Content04Data.ts",
+   "symbols": [
+    "VOLUME12_C04_FROZEN_BUDGET"
+   ],
+   "lines": "7-30",
+   "note": null
+  },
+  {
+   "file": "src/game/systems/combatSystem.ts",
+   "symbols": [
+    "getEffectiveRespawnSec"
+   ],
+   "lines": "122-145",
+   "note": null
+  },
+  {
+   "file": "src/game/systems/volume12System.ts",
+   "symbols": [
+    "checkAndGrantAchievements usage",
+    "grantV12Ach"
+   ],
+   "lines": "8602-8622",
+   "note": null
+  }
+ ],
+ "verificationMethod": "CONFIG_VERIFIED + RUNTIME_VERIFIED(掉落/刷新经数据直读，成就奖励差量经 ending_probe 验证)",
+ "records": {
+  "daoTrace": {
+   "total": 150,
+   "terminalMapsAllocation": 34,
+   "breakdown": [
+    {
+     "id": "dao_node_m22",
+     "amount": 4,
+     "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+     "triggerType": "node",
+     "target": "node_v12_m22_sage_assembly_altar",
+     "oneTime": true
+    },
+    {
+     "id": "dao_boss_anlan_altar",
+     "amount": 6,
+     "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+     "triggerType": "boss",
+     "target": "v12_boss_anlan_altar_protector",
+     "oneTime": true
+    },
+    {
+     "id": "dao_quest_ch7_01",
+     "amount": 4,
+     "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+     "triggerType": "quest",
+     "target": "q_v12_ch7_01_altar_periphery",
+     "oneTime": true
+    },
+    {
+     "id": "dao_node_m23",
+     "amount": 5,
+     "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+     "triggerType": "node",
+     "target": "node_v12_m23_revival_trace_verify",
+     "oneTime": true
+    },
+    {
+     "id": "dao_boss_anc_01",
+     "amount": 1,
+     "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+     "triggerType": "boss",
+     "target": "v12_boss_ancestor_01_gaoyang",
+     "oneTime": true
+    },
+    {
+     "id": "dao_boss_anc_02",
+     "amount": 1,
+     "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+     "triggerType": "boss",
+     "target": "v12_boss_ancestor_02_cangyuan",
+     "oneTime": true
+    },
+    {
+     "id": "dao_boss_anc_03",
+     "amount": 1,
+     "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+     "triggerType": "boss",
+     "target": "v12_boss_ancestor_03_moshu",
+     "oneTime": true
+    },
+    {
+     "id": "dao_boss_anc_04",
+     "amount": 1,
+     "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+     "triggerType": "boss",
+     "target": "v12_boss_ancestor_04_qijin",
+     "oneTime": true
+    },
+    {
+     "id": "dao_boss_anc_05",
+     "amount": 1,
+     "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+     "triggerType": "boss",
+     "target": "v12_boss_ancestor_05_huanyou",
+     "oneTime": true
+    },
+    {
+     "id": "dao_boss_anc_06",
+     "amount": 1,
+     "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+     "triggerType": "boss",
+     "target": "v12_boss_ancestor_06_loushang",
+     "oneTime": true
+    },
+    {
+     "id": "dao_boss_anc_07",
+     "amount": 1,
+     "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+     "triggerType": "boss",
+     "target": "v12_boss_ancestor_07_mingyan",
+     "oneTime": true
+    },
+    {
+     "id": "dao_boss_anc_08",
+     "amount": 1,
+     "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+     "triggerType": "boss",
+     "target": "v12_boss_ancestor_08_xue",
+     "oneTime": true
+    },
+    {
+     "id": "dao_boss_anc_09",
+     "amount": 1,
+     "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+     "triggerType": "boss",
+     "target": "v12_boss_ancestor_09_chaoji",
+     "oneTime": true
+    },
+    {
+     "id": "dao_boss_anc_10",
+     "amount": 1,
+     "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+     "triggerType": "boss",
+     "target": "v12_boss_ancestor_10_kuihuang",
+     "oneTime": true
+    },
+    {
+     "id": "dao_quest_ch7_02",
+     "amount": 3,
+     "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+     "triggerType": "quest",
+     "target": "q_v12_ch7_02_ten_ancestors",
+     "oneTime": true
+    },
+    {
+     "id": "dao_node_m24",
+     "amount": 2,
+     "mapId": "xii_m24_primordial_ultimate_altar",
+     "triggerType": "node",
+     "target": "node_v12_m24_coffin_ash_probe",
+     "oneTime": true
+    }
+   ],
+   "c04NewDaoTrace": 0,
+   "c03Note": "CONTENT-03 既有道痕 116 点（150-34）"
+  },
+  "l2": {
+   "totalDemand": 199,
+   "breakdownDemand": {
+    "breakthrough177": 177,
+    "research22": 22
+   },
+   "oneTimeSupply": {
+    "c03": 16,
+    "c04": 12,
+    "total": 28
+   },
+   "persistentStations": 3,
+   "staticGapBeforeTerminal": 171,
+   "terminalRegionSources": [
+    {
+     "monsterId": "v12_mob_altar_zealot_emperor",
+     "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+     "drop": {
+      "itemId": "mat_v12_primordial_l2_sample",
+      "chance": 0.4,
+      "minQty": 1,
+      "maxQty": 1
+     },
+     "respawnSec": 0,
+     "type": "可重复（普通怪）"
+    },
+    {
+     "monsterId": "v12_boss_anlan_altar_protector",
+     "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+     "drop": {
+      "itemId": "mat_v12_primordial_l2_sample",
+      "chance": 1,
+      "minQty": 3,
+      "maxQty": 5
+     },
+     "respawnSec": 3600,
+     "type": "持续（Boss 刷新，P7 起可战）"
+    },
+    {
+     "monsterId": "v12_boss_plateau_consciousness",
+     "mapId": "xii_m24_primordial_ultimate_altar",
+     "drop": {
+      "itemId": "mat_v12_primordial_l2_sample",
+      "chance": 1,
+      "minQty": 5,
+      "maxQty": 8
+     },
+     "respawnSec": 5400,
+     "type": "受限持续（online-only，仅终局独立战斗态、需 P10+C01–C10+4 节点；且 shatter 结局后不可逆锁定，无法重复刷取）"
+    }
+   ],
+   "finding": "终局存在合法 L2 持续来源（护法安澜 3–5/次·3600s；狂信诡帝期望 0.4/击杀；高原意识 5–8/次但受终局锁定）。此前 171 缺口未计入终局来源；是否调整 199 守恒/供给模型委托 GPT 裁决。",
+   "l2ContinuousNodes": [
+    "node_v12_m14_isolation_sampling_station",
+    "node_v12_m15_fiend_dao_analysis",
+    "node_v12_m16_severing_crystal? (see C03 config)"
+   ],
+   "note": "持续三站点 ID 以 VOLUME12_C03_L2_CONTINUOUS_NODE_IDS 为准（XII-14/15/16）。"
+  },
+  "oneTimeEndgameRewards": {
+   "mainQuestCopper": {
+    "q_v12_ch7_01": 120000000,
+    "q_v12_ch7_02": 200000000,
+    "q_v12_ch7_03": 500000000,
+    "total": 820000000
+   },
+   "mainQuestItems": [
+    "pill_v12_pure_lotus_dew x2 (ch7_01)",
+    "eq_v12_t3_ancestor_crown_armor x1 (ch7_02)"
+   ],
+   "daoTrace": 34,
+   "achievementCopperPendingGrant": 200000000,
+   "achievementAttrPointsPendingGrant": 300,
+   "endingRewards": {
+    "seal_darkness": "无",
+    "shatter_origin": "仅成就（铜钱/属性点未发放，OPEN）"
+   }
+  },
+  "bossesPerKill": [
+   {
+    "kind": "护法安澜",
+    "copperRange": [
+     180000000,
+     260000000
+    ],
+    "xp": 7e+21,
+    "cultivation": 1.4e+23,
+    "drops": [
+     {
+      "itemId": "mat_v12_primordial_l2_sample",
+      "chance": 1,
+      "minQty": 3,
+      "maxQty": 5
+     }
+    ],
+    "respawnSec": 3600,
+    "note": "含 L2 3–5 与支线材料；首压道痕 6 点（一次性）"
+   },
+   {
+    "kind": "十祖(10 位)",
+    "copperMidSum": 7644999999.5,
+    "xpSum": 1e+24,
+    "cultivationSum": 1.9399999999999997e+25,
+    "drops": {
+     "kuihuang_only": {
+      "itemId": "eq_v12_t3_ancestor_crown_armor",
+      "chance": 0.35
+     }
+    },
+    "respawnSecEach": 5400,
+    "note": "单次击杀收益区间 5.0e8–1.0e9 铜钱；理论周期受 5400s 刷新约束"
+   },
+   {
+    "kind": "高原意识",
+    "copperRange": [
+     900000000,
+     999999999
+    ],
+    "xp": 2.5e+23,
+    "cultivation": 5e+24,
+    "drops": [
+     {
+      "itemId": "mat_v12_primordial_l2_sample",
+      "chance": 1,
+      "minQty": 5,
+      "maxQty": 8
+     }
+    ],
+    "respawnSec": 5400,
+    "note": "受终局锁定，非可循环挂机收益"
+   }
+  ],
+  "comparisonWithC04TenPalaceHourly": {
+   "c04TheoreticalSingleSlotHour": {
+    "copper": 1039000000,
+    "xp": 6.42e+22,
+    "cultivation": 1.286e+24
+   },
+   "terminalSinglePassTenAncestors": {
+    "copperMidSum": 7644999999.5,
+    "xpSum": 1e+24,
+    "cultivationSum": 1.9399999999999997e+25
+   },
+   "methodology": "C04 参考为 10 殿单槽 1 小时理论轮转（含 2s 切殿）；终局十祖理论单轮为 10 位各 1 次，受各自 5400s 刷新约束，不能直接等价为挂机时薪。",
+   "derivedEstimate": "十祖理论单轮铜钱中值合计 ≈ 6.91e9、经验合计 1.03e23、修为合计 2.03e24（代数求和，DERIVED_ESTIMATE，非实测挂机时薪）。"
+  },
+  "timeAndRespawn": {
+   "ancestorEffectiveSec": 5400,
+   "protectorEffectiveSec": 3600,
+   "plateauEffectiveSec": 5400,
+   "source": "getEffectiveRespawnSec: boss base 3600 → ×1.5=5400；base 2400 → ×1.5=3600"
+  },
+  "temporaryVsPermanentRewards": {
+   "temporaryKill": "铜钱/经验/修为每次结算 + 首次首压道痕 1 点 + 掉落（夔荒 35% 装备）",
+   "permanentKill": "不额外发铜钱/道具；仅在结局结算时统一置 permanentlyTerminated 并授予成就记录（奖励见 OPEN）"
+  }
+ },
+ "limitations": [
+  "「单槽轮刷可行时薪」需实机挂机验证，本资产只给代数理论值，不宣称时薪。",
+  "高原意识每次击杀是否可重复（终局结局不可逆后不可再触发）→ 计入受限来源。"
+ ]
+}
