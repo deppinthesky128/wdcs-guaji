@@ -334,7 +334,9 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
                         ? `遗物权益：${c04SideSpec.rewards.relicName}${
                             state.volume12?.c04Relics?.[c04SideSpec.rewards.relicId]
                               ? '（已收录核心图鉴）'
-                              : '（IMPL-C 开放图鉴收录）'
+                              : entry?.status === 'claimed'
+                                ? '（可于核心总览补领）'
+                                : '（领奖后自动收录）'
                           }`
                         : null,
                     ]
@@ -392,7 +394,7 @@ export const ProgressionViews: React.FC<ProgressionViewsProps> = ({
                 高原核心章节独立挑战（万帝镇守使 · 十殿亲随 · 深渊投影）
               </h2>
               <span className="text-[11px] text-[#9CA6B8]">
-                不阻塞主线领奖、P6/P7 权能或 XII-22 入口 · 首领实战将于 IMPL-B 激活
+                不阻塞主线领奖、P6/P7 权能或 XII-22 入口 · 首领实战与战前削弱已启用
               </span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">

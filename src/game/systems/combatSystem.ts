@@ -106,6 +106,7 @@ import {
 } from './volume12C04CombatMech';
 import {
   isV12C04StageActivatedInBuild,
+  syncV12C04CollectionTitles,
   VOLUME12_C04_NEW_BOSS_ID_SET,
 } from './volume12Content04System';
 import { grantPlotFlag } from './plotProgressSystem';
@@ -2044,6 +2045,7 @@ function handleMonsterDefeated(
       victoryEventId: `v12_kill_online_${monster.id}_${defeatNow}_${state.statsTracker.totalKills}`,
       victorySource: 'online_combat',
     });
+    syncV12C04CollectionTitles(state, defeatNow);
   }
   notifyQuestEvent(state, { type: 'kill', monsterId: monster.id, mapId: monster.mapId });
   recordCharacterSideQuestKill(state, monster.id, monster.mapId);

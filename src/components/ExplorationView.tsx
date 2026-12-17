@@ -61,6 +61,7 @@ import {
   getV12C04ChapterMetaByMapId,
   getV12C04PendingEntitlementsOverview,
   getV12C04PuzzleState,
+  isV12C04StageActivatedInBuild,
 } from '../game/systems/volume12Content04System';
 import { getItemCount } from '../game/systems/inventorySystem';
 import { getDisplayItem, getDisplayMap, getDisplayMonster } from '../game/systems/modSystem';
@@ -107,6 +108,7 @@ interface ExplorationViewProps {
   onAcceptQuest?: (id: string) => void;
   onClaimQuest?: (id: string) => void;
   onClaimC03Pending?: () => void;
+  onClaimC04Pending?: (sourceId?: string) => void;
   onCancelSurvey?: () => void;
   state: GameState;
   initialMapId?: string;
@@ -232,7 +234,7 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
   state,
   initialMapId,
   initialSubTab,
-  onInvestigateNode, onAcceptQuest, onClaimQuest, onClaimC03Pending, onCancelSurvey,
+  onInvestigateNode, onAcceptQuest, onClaimQuest, onClaimC03Pending, onClaimC04Pending, onCancelSurvey,
   onStartTimedExploration,
   onSubmitPuzzle,
   onRevealPuzzleHint,
@@ -1704,7 +1706,7 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                     )}
                     {VOLUME12_C04_PUZZLE_MAP[activePuzzle.id] && (
                       <div className="text-[11px] text-[#E2C896] bg-[#1A1E28] px-3 py-1.5 border border-[#C9A96E]/25 rounded-xs">
-                        核心机关：{VOLUME12_C04_PUZZLE_MAP[activePuzzle.id].key} · {VOLUME12_C04_PUZZLE_MAP[activePuzzle.id].preservesLegacyHostReward ? '保留宿主节点原权威奖励，可独立补完' : VOLUME12_C04_PUZZLE_MAP[activePuzzle.id].rewardMode === 'independent' ? '独立结算奖励机关' : '宿主节点合并结算'}（战前准备旗标实时记录，实战削弱将在 IMPL-B 启用）
+                        核心机关：{VOLUME12_C04_PUZZLE_MAP[activePuzzle.id].key} · {VOLUME12_C04_PUZZLE_MAP[activePuzzle.id].preservesLegacyHostReward ? '保留宿主节点原权威奖励，可独立补完' : VOLUME12_C04_PUZZLE_MAP[activePuzzle.id].rewardMode === 'independent' ? '独立结算奖励机关' : '宿主节点合并结算'}（战前准备旗标实时记录，实战削弱已启用）
                       </div>
                     )}
 
@@ -2011,16 +2013,26 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
               </div>
 
               {c04PendingOverview.hasPendingClaims && (
-                <div className="p-2.5 bg-[#1A1D26] border border-[#C9A96E]/35 rounded-xs flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[11px] text-[#E2C896]">
-                    已登记延迟权益（待 IMPL-C 开放领取）：
+                <div className="p-2.5 bg-[#19221C] border border-[#4C9A7A]/40 rounded-xs flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[11px] text-[#7EC8A7]">
+                    存在合法待补领核心权益：
                     {c04PendingOverview.totalPendingL2Qty > 0
                       ? ` 原初 L2 样本×${c04PendingOverview.totalPendingL2Qty}`
                       : ''}
-                    {c04PendingOverview.pendingRelicSources.length > 0
-                      ? ` 核心收藏遗物×${c04PendingOverview.pendingRelicSources.length}`
+                    {c04PendingOverview.pendingRelicItems.length > 0
+                      ? ` 核心收藏遗物×${c04PendingOverview.pendingRelicItems.length}`
                       : ''}
                   </span>
+                  {onClaimC04Pending && (
+                    <button
+                      type="button"
+                      data-testid="exploration-c04-claim-pending-btn"
+                      onClick={() => onClaimC04Pending()}
+                      className="px-2.5 py-1 text-[11px] font-semibold bg-[#4C9A7A] text-[#0D1114] rounded-xs cursor-pointer"
+                    >
+                      补领核心延迟权益
+                    </button>
+                  )}
                 </div>
               )}
 
@@ -2072,6 +2084,7 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                     {c04MapSideQuests.map((sq) => {
                       const qStatus = state.quests[sq.questId]?.status;
+                      const relicCollected = Boolean(state.volume12?.c04Relics?.[sq.rewards.relicId]);
                       const canAcc = !qStatus && canAcceptQuest(state, sq.questId);
                       return (
                         <div
@@ -2085,7 +2098,9 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                             </div>
                             <div className="text-[11px] text-[#8E8677]">
                               {qStatus === 'claimed'
-                                ? `已领取 · 遗物【${sq.rewards.relicName}】待 IMPL-C 收录`
+                                ? relicCollected
+                                  ? `已领取 · 已收录遗物【${sq.rewards.relicName}】`
+                                  : `已领取 · 遗物【${sq.rewards.relicName}】可补领`
                                 : qStatus === 'completed'
                                   ? '目标已完成，可领奖'
                                   : qStatus === 'active'
@@ -2122,7 +2137,7 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
 
               {(state.volume12?.c04PrepFlags?.length ?? 0) > 0 && (
                 <div className="text-[11px] text-[#7EC8A7]">
-                  已取得核心战前准备旗标：{state.volume12!.c04PrepFlags!.length} 项（实战削弱将在 IMPL-B 启用）
+                  已取得核心战前准备旗标：{state.volume12!.c04PrepFlags!.length} 项（实战削弱已启用）
                 </div>
               )}
             </section>
@@ -2223,12 +2238,14 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                         const isDelayedL2Node =
                           isContinuousL2Node && !isV12C03StageActivatedInBuild('IMPL-C');
                         const c04NodeSpec = VOLUME12_C04_NODE_MAP[node.id];
-                        const c04HasDeferredL2 = Boolean(
+                        const c04HasL2 = Boolean(
                           c04NodeSpec &&
                             c04NodeSpec.oneTimeRewards.items.some(
                               (it) => it.itemId === 'mat_v12_primordial_l2_sample' && it.qty > 0
                             )
                         );
+                        const c04HasDeferredL2 =
+                          c04HasL2 && !isV12C04StageActivatedInBuild('IMPL-C');
                         const prepLabel =
                           c03NodeSpec?.mechanismPrep?.flag &&
                           (state.lore?.plotFlags ?? []).includes(c03NodeSpec.mechanismPrep.flag)
@@ -2307,9 +2324,9 @@ export const ExplorationView: React.FC<ExplorationViewProps> = ({
                                         L2持续产出 · 待 IMPL-C 开放
                                       </span>
                                     )}
-                                    {c04HasDeferredL2 && (
-                                      <span className="inline-block text-[10px] px-1.5 py-0.5 rounded-xs bg-[#2A2018] text-[#E2C896] border border-[#C9A96E]/35">
-                                        含 L2 样本×1（IMPL-C 补发）
+                                    {c04HasL2 && (
+                                      <span className="inline-block text-[10px] px-1.5 py-0.5 rounded-xs bg-[#1C2722] text-[#7EC8A7] border border-[#4C9A7A]/35">
+                                        {c04HasDeferredL2 ? '含 L2 样本×1（IMPL-C 补发）' : '含原初 L2 样本×1'}
                                       </span>
                                     )}
                                     {prepLabel && (

@@ -651,9 +651,9 @@ describe('Stage XII-CONTENT-03-IMPL-C · C01-C56 Complete Closure Suite', () => 
     const s = createPreparedImplCState('收藏称号验证', now);
     const baseStats = computeDerivedStats(s);
 
-    // Baseline catalog: 36 original + 2 C03 titles = 38
+    // Baseline catalog: 36 original + 2 C03 + 2 C04 titles = 40
     const initCatalog = getTitleLibraryEntries(s);
-    assert.equal(initCatalog.length, 38);
+    assert.equal(initCatalog.length, 40);
 
     // Forged missing-quest relic or missing-relic achievement sync must do nothing
     assert.equal(grantUniqueV12C03Relic(s, 'q_v12_side_m10_unreturned_warden', now).ok, false);
@@ -721,13 +721,13 @@ describe('Stage XII-CONTENT-03-IMPL-C · C01-C56 Complete Closure Suite', () => 
       assert.deepEqual(computeDerivedStats(s), statsBeforeEquip);
     }
 
-    // C38: Legacy 36 titles intact
+    // C38: Legacy 36 + 2 C04 titles intact
     const nonC03Catalog = getTitleLibraryEntries(s).filter(
       (e) =>
         e.def.name !== V12_C03_ETERNAL_WITNESS_TITLE_NAME &&
         e.def.name !== V12_C03_SEVERING_SEEKER_TITLE_NAME
     );
-    assert.equal(nonC03Catalog.length, 36);
+    assert.equal(nonC03Catalog.length, 38);
     assert.ok(TITLE_CATALOG[V12_C03_ETERNAL_WITNESS_TITLE_NAME]);
   });
 

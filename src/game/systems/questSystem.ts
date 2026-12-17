@@ -45,6 +45,7 @@ import {
   VOLUME12_C04_SIDE_QUEST_MAP,
   VOLUME12_C04_VALID_PREP_FLAG_SET,
   getV12C04RuntimeSideQuestDef,
+  grantUniqueV12C04Relic,
   tryTriggerV12C04RewardSettlement,
 } from './volume12Content04System';
 import {
@@ -1759,6 +1760,7 @@ export function claimQuestReward(
           v12.c04PrepFlags.push(c04Sq.rewards.completionFlag);
         }
       }
+      grantUniqueV12C04Relic(state, def.id, now);
     } else if (def.type === 'side' && def.id.startsWith('q_v12_side_')) {
       grantUniqueV12Relic(state, def.id, Date.now());
     }

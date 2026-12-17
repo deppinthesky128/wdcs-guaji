@@ -1108,8 +1108,8 @@ describe('Stage XII-CONTENT-03-FINAL · Full End-to-End Playability Acceptance S
     assert.equal(V12_CORRUPTION_BAD_ENDING_THRESHOLD, 100);
     assert.ok(getV12CorruptionResistance(cbState) <= 0.85);
 
-    // FINAL-07: Title catalog = 38 (36 legacy + 2 C03), zero stat gain on equip/unequip
-    assert.equal(Object.keys(TITLE_CATALOG).length, 38);
+    // FINAL-07: Title catalog = 40 (36 legacy + 2 C03 + 2 C04), zero stat gain on equip/unequip
+    assert.equal(Object.keys(TITLE_CATALOG).length, 40);
     const titleState = createLegitimateV12EntryPlayer('称号战力对比', mockNow);
     titleState.combatBuild.unlockedTitles.push(V12_C03_ETERNAL_WITNESS_TITLE_NAME, V12_C03_SEVERING_SEEKER_TITLE_NAME);
     const baseStatsBefore = computeDerivedStats(titleState);
@@ -1122,7 +1122,7 @@ describe('Stage XII-CONTENT-03-FINAL · Full End-to-End Playability Acceptance S
     assert.equal(afterT2.atk, baseStatsBefore.atk);
     assert.equal(afterT2.maxHp, baseStatsBefore.maxHp);
     assert.equal(equipTitle(titleState, null).ok, true);
-    assert.equal(getTitleLibraryEntries(titleState).length, 38);
+    assert.equal(getTitleLibraryEntries(titleState).length, 40);
 
     // FINAL-08: Exact XII-17 4-gate check (pass with exact 4, reject removing any 1 of the 4)
     const makeGateState = () => {

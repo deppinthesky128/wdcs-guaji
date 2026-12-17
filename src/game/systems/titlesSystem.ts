@@ -11,6 +11,7 @@ import {
   isV12C03StageActivatedInBuild,
   syncV12C03CollectionTitles,
 } from './volume12Content03System';
+import { syncV12C04CollectionTitles } from './volume12Content04System';
 import { checkGlobalStateMutationAllowed } from './volume12System';
 
 export interface TitleBonusSummary {
@@ -54,6 +55,7 @@ export function syncUnlockedTitles(state: GameState): string[] {
     return [...(state.combatBuild?.unlockedTitles ?? [])];
   }
   syncV12C03CollectionTitles(state);
+  syncV12C04CollectionTitles(state);
   const cb = ensureCombatBuildState(state);
   const seen = new Set<string>();
   const deduped: string[] = [];

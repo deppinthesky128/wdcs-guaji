@@ -4,9 +4,13 @@ import {
   ensureVolume12State,
   getDeterministicStateNow,
 } from './volume12System';
-import { addItemToInventory } from './inventorySystem';
+import { addItemToInventory, getItemCount } from './inventorySystem';
 import { isModEnabled, VOLUME12_C04_RUNTIME_SIDE_QUESTS } from './modSystem';
 import { grantPlotFlag } from './plotProgressSystem';
+import {
+  V12_C04_EMPEROR_TRACER_TITLE_NAME,
+  V12_C04_PLATEAU_KNOWER_TITLE_NAME,
+} from '../data/titlesData';
 import {
   VOLUME12_C04_ACHIEVEMENT_MAP,
   VOLUME12_C04_ACHIEVEMENTS,
@@ -125,6 +129,7 @@ export const VOLUME12_C04_CURRENT_ACTIVE_STAGES: ReadonlySet<Volume12C04Activati
   'LEGACY_ACTIVE',
   'IMPL-A',
   'IMPL-B',
+  'IMPL-C',
 ]);
 
 export function isV12C04StageActivatedInBuild(stage: Volume12C04ActivationStage): boolean {
@@ -575,6 +580,341 @@ export function getV12C04AllChapterChallengeStatuses(state: GameState) {
 // E3. Reward Ledger & Phased Settlement (IMPL-A Pays Ordinary, Defers L2/Relics/Achievements)
 // =========================================================================
 
+export function getV12C04LegalCollectedRelicIds(state: GameState): string[] {
+  const relicsMap = state.volume12?.c04Relics ?? {};
+  return VOLUME12_C04_RELICS.filter((r) => Boolean(relicsMap[r.relicId])).map((r) => r.relicId);
+}
+
+export function isV12C04SourceLegallyCompleted(
+  state: GameState,
+  sourceKey: string
+): boolean {
+  const entry = getV12C04RewardSourceSpec(sourceKey);
+  if (!entry) return false;
+  const v12 = state.volume12;
+  const settledRec = v12?.c04SettledSources?.[entry.settlementSourceId];
+
+  if (entry.sourceCategory === 'side_quest') {
+    const sqCfg = getV12C04SideQuestConfig(entry.sourceRef);
+    if (!sqCfg) return false;
+    const qEntry = state.quests?.[sqCfg.questId];
+    const c04Sq = v12?.c04SideQuests?.[sqCfg.questId];
+    if (qEntry) {
+      if (qEntry.status !== 'claimed') return false;
+      const hasProof =
+        Boolean(settledRec?.normalSettled) ||
+        Boolean(state.lore?.plotFlags?.includes(sqCfg.rewards.completionFlag)) ||
+        Boolean(v12?.c04PrepFlags?.includes(sqCfg.rewards.completionFlag)) ||
+        (sqCfg.objectives.length > 0 &&
+          sqCfg.objectives.every((obj, idx) => (qEntry.progress?.[idx] ?? 0) >= obj.required));
+      return hasProof;
+    }
+    return (
+      c04Sq?.status === 'claimed' &&
+      Boolean(settledRec?.normalSettled) &&
+      sqCfg.objectives.every((obj) => isV12C04NodeCompleted(state, obj.targetId))
+    );
+  }
+
+  if (entry.sourceCategory === 'puzzle_independent') {
+    const puzCfg = getV12C04PuzzleConfig(entry.sourceRef);
+    if (!puzCfg) return false;
+    return (
+      isV12C04PuzzleSolved(state, puzCfg.puzzleId) &&
+      (Boolean(settledRec?.normalSettled) ||
+        Boolean(state.lore?.plotFlags?.includes(puzCfg.completionFlag)))
+    );
+  }
+
+  if (entry.sourceCategory === 'collection_achievement') {
+    const achCfg = getV12C04AchievementConfig(entry.sourceRef);
+    if (!achCfg) return false;
+    return (
+      Boolean(v12?.c04CollectionAchievements?.[achCfg.achievementId]?.rewarded) &&
+      getV12C04LegalCollectedRelicIds(state).length >= achCfg.requiredRelicCount
+    );
+  }
+
+  const nodeCfg = getV12C04NodeConfig(entry.sourceRef);
+  if (!nodeCfg || nodeCfg.isLegacyPreserved) return false;
+  if (!isV12C04NodeCompleted(state, nodeCfg.nodeId)) return false;
+  if (entry.sourceCategory === 'node_hidden') {
+    const he = getV12C04HiddenEventByNodeId(nodeCfg.nodeId);
+    if (he && !isV12C04HiddenEventCompleted(state, he.eventId)) return false;
+  }
+  return (
+    Boolean(settledRec?.normalSettled) ||
+    (nodeCfg.oneTimeRewards.plotFlags.length > 0 &&
+      nodeCfg.oneTimeRewards.plotFlags.every((f) => Boolean(state.lore?.plotFlags?.includes(f))))
+  );
+}
+
+export function syncV12C04CollectionTitles(state: GameState, now?: number): string[] {
+  if (!isV12C04StageActivatedInBuild('IMPL-C')) return [];
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt) return [];
+  const effectiveNow = Math.max(1, Math.floor(now ?? getDeterministicStateNow(state)));
+  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '同步 CONTENT-04 收藏称号');
+  if (!writeGate.allowed) return [];
+
+  if (!Array.isArray(state.combatBuild.unlockedTitles)) {
+    state.combatBuild.unlockedTitles = [];
+  }
+  const legalRelics = getV12C04LegalCollectedRelicIds(state).length;
+  const achMap = state.volume12.c04CollectionAchievements ?? {};
+  const newlyUnlocked: string[] = [];
+
+  const chg = getV12C04ChapterChallengeStatus(state, 'chg_v12_c04_ten_palaces');
+  const allTenPalacesDefeated =
+    Boolean(chg.config) &&
+    chg.cleared &&
+    chg.config!.targetMonsterIds.every(
+      (mId) =>
+        (chg.record?.defeatedMonsters?.[mId] ?? 0) >= 1 || Boolean(state.defeatedBosses?.includes(mId))
+    );
+
+  if (
+    legalRelics >= 8 &&
+    Boolean(achMap.ach_v12_c04_eternal_tracer?.rewarded) &&
+    allTenPalacesDefeated &&
+    !state.combatBuild.unlockedTitles.includes(V12_C04_EMPEROR_TRACER_TITLE_NAME)
+  ) {
+    state.combatBuild.unlockedTitles.push(V12_C04_EMPEROR_TRACER_TITLE_NAME);
+    newlyUnlocked.push(V12_C04_EMPEROR_TRACER_TITLE_NAME);
+  }
+
+  if (
+    legalRelics >= 12 &&
+    Boolean(achMap.ach_v12_c04_plateau_witness?.rewarded) &&
+    !state.combatBuild.unlockedTitles.includes(V12_C04_PLATEAU_KNOWER_TITLE_NAME)
+  ) {
+    state.combatBuild.unlockedTitles.push(V12_C04_PLATEAU_KNOWER_TITLE_NAME);
+    newlyUnlocked.push(V12_C04_PLATEAU_KNOWER_TITLE_NAME);
+  }
+
+  return newlyUnlocked;
+}
+
+export function syncV12C04CollectionAchievements(
+  state: GameState,
+  now?: number
+): {
+  unlockedAchievements: string[];
+  copperGranted: number;
+  unlockedTitles: string[];
+} {
+  if (!isV12C04StageActivatedInBuild('IMPL-C')) {
+    return { unlockedAchievements: [], copperGranted: 0, unlockedTitles: [] };
+  }
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt) {
+    return { unlockedAchievements: [], copperGranted: 0, unlockedTitles: [] };
+  }
+  const effectiveNow = Math.max(1, Math.floor(now ?? getDeterministicStateNow(state)));
+  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '结算 CONTENT-04 收藏成就');
+  if (!writeGate.allowed) {
+    return { unlockedAchievements: [], copperGranted: 0, unlockedTitles: [] };
+  }
+
+  const v12 = ensureVolume12State(state);
+  if (!v12.c04CollectionAchievements) v12.c04CollectionAchievements = {};
+  if (!v12.c04SettledSources) v12.c04SettledSources = {};
+
+  const legalRelicCount = getV12C04LegalCollectedRelicIds(state).length;
+  const unlockedAchievements: string[] = [];
+  let copperGranted = 0;
+
+  for (const ach of VOLUME12_C04_ACHIEVEMENTS) {
+    if (legalRelicCount < ach.requiredRelicCount) continue;
+    const achRec = v12.c04CollectionAchievements[ach.achievementId];
+    const settledRec = v12.c04SettledSources[ach.settlementSourceId];
+    if (achRec?.rewarded || settledRec?.normalSettled) {
+      if (!achRec?.rewarded) {
+        v12.c04CollectionAchievements[ach.achievementId] = {
+          unlockedAt: achRec?.unlockedAt && achRec.unlockedAt > 0 ? achRec.unlockedAt : (settledRec?.settledAt ?? effectiveNow),
+          rewarded: true,
+        };
+      }
+      if (!settledRec?.normalSettled) {
+        v12.c04SettledSources[ach.settlementSourceId] = {
+          settlementSourceId: ach.settlementSourceId,
+          settledAt: achRec?.unlockedAt && achRec.unlockedAt > 0 ? achRec.unlockedAt : effectiveNow,
+          copper: ach.rewardCopper,
+          category: 'collection_achievement',
+          normalSettled: true,
+          l2Settled: true,
+          pendingL2Qty: 0,
+          relicSettled: true,
+          pendingRelicId: null,
+        };
+      }
+      continue;
+    }
+
+    v12.c04CollectionAchievements[ach.achievementId] = {
+      unlockedAt: effectiveNow,
+      rewarded: true,
+    };
+    state.copper += ach.rewardCopper;
+    copperGranted += ach.rewardCopper;
+    v12.c04SettledSources[ach.settlementSourceId] = {
+      settlementSourceId: ach.settlementSourceId,
+      settledAt: effectiveNow,
+      copper: ach.rewardCopper,
+      category: 'collection_achievement',
+      normalSettled: true,
+      l2Settled: true,
+      pendingL2Qty: 0,
+      relicSettled: true,
+      pendingRelicId: null,
+    };
+    grantPlotFlag(state, `flag_v12_c04_${ach.achievementId}_rewarded`);
+    unlockedAchievements.push(ach.achievementId);
+  }
+
+  const unlockedTitles = syncV12C04CollectionTitles(state, effectiveNow);
+  return { unlockedAchievements, copperGranted, unlockedTitles };
+}
+
+export interface GrantUniqueV12C04RelicResult {
+  ok: boolean;
+  granted: boolean;
+  alreadyOwned: boolean;
+  relicId: string | null;
+  relicName?: string;
+  unlockedAchievements: string[];
+  unlockedTitles: string[];
+  reason: string;
+}
+
+export function grantUniqueV12C04Relic(
+  state: GameState,
+  sourceQuestId: string,
+  now?: number
+): GrantUniqueV12C04RelicResult {
+  if (!isV12C04StageActivatedInBuild('IMPL-C')) {
+    return {
+      ok: false,
+      granted: false,
+      alreadyOwned: false,
+      relicId: null,
+      unlockedAchievements: [],
+      unlockedTitles: [],
+      reason: 'IMPL-C 尚未启用核心遗物收录系统。',
+    };
+  }
+  const effectiveNow = Math.max(1, Math.floor(now ?? getDeterministicStateNow(state)));
+  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '收录 CONTENT-04 核心遗物');
+  if (!writeGate.allowed) {
+    return {
+      ok: false,
+      granted: false,
+      alreadyOwned: false,
+      relicId: null,
+      unlockedAchievements: [],
+      unlockedTitles: [],
+      reason: writeGate.reason ?? '当前存档处于只读状态。',
+    };
+  }
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt) {
+    return {
+      ok: false,
+      granted: false,
+      alreadyOwned: false,
+      relicId: null,
+      unlockedAchievements: [],
+      unlockedTitles: [],
+      reason: '尚未启用第十二卷或尚未进入诡异高原。',
+    };
+  }
+  const sqCfg = getV12C04SideQuestConfig(sourceQuestId);
+  if (!sqCfg) {
+    return {
+      ok: false,
+      granted: false,
+      alreadyOwned: false,
+      relicId: null,
+      unlockedAchievements: [],
+      unlockedTitles: [],
+      reason: '非法的 CONTENT-04 支线任务 ID，拒绝收录遗物。',
+    };
+  }
+  const relicCfg = VOLUME12_C04_RELIC_MAP[sqCfg.rewards.relicId];
+  if (!relicCfg) {
+    return {
+      ok: false,
+      granted: false,
+      alreadyOwned: false,
+      relicId: null,
+      unlockedAchievements: [],
+      unlockedTitles: [],
+      reason: '未找到对应的核心遗物配置。',
+    };
+  }
+  if (!isV12C04SourceLegallyCompleted(state, sqCfg.settlementSourceId)) {
+    return {
+      ok: false,
+      granted: false,
+      alreadyOwned: false,
+      relicId: relicCfg.relicId,
+      relicName: relicCfg.name,
+      unlockedAchievements: [],
+      unlockedTitles: [],
+      reason: `支线【${sqCfg.title}】尚未合法完成并领奖，禁止收录遗物。`,
+    };
+  }
+
+  const v12 = ensureVolume12State(state);
+  if (!v12.c04Relics) v12.c04Relics = {};
+  if (!v12.c04SettledSources) v12.c04SettledSources = {};
+
+  const alreadyOwned = Boolean(v12.c04Relics[relicCfg.relicId]);
+  if (!alreadyOwned) {
+    v12.c04Relics[relicCfg.relicId] = {
+      relicId: relicCfg.relicId,
+      name: relicCfg.name,
+      mapId: relicCfg.mapId,
+      sourceQuestId: relicCfg.sourceQuestId,
+      acquiredAt: effectiveNow,
+    };
+  }
+
+  const existingSettled = v12.c04SettledSources[sqCfg.settlementSourceId];
+  if (existingSettled) {
+    existingSettled.relicSettled = true;
+    existingSettled.pendingRelicId = null;
+  } else {
+    const ledger = VOLUME12_C04_REWARD_LEDGER_MAP[sqCfg.settlementSourceId];
+    v12.c04SettledSources[sqCfg.settlementSourceId] = {
+      settlementSourceId: sqCfg.settlementSourceId,
+      settledAt: effectiveNow,
+      copper: ledger?.copper ?? sqCfg.rewards.copper,
+      category: 'side_quest',
+      normalSettled: true,
+      l2Settled: true,
+      pendingL2Qty: 0,
+      relicSettled: true,
+      pendingRelicId: null,
+    };
+  }
+
+  if (v12.c04SideQuests?.[sqCfg.questId]) {
+    v12.c04SideQuests[sqCfg.questId].pendingRelicId = null;
+  }
+
+  const syncRes = syncV12C04CollectionAchievements(state, effectiveNow);
+  return {
+    ok: true,
+    granted: !alreadyOwned,
+    alreadyOwned,
+    relicId: relicCfg.relicId,
+    relicName: relicCfg.name,
+    unlockedAchievements: syncRes.unlockedAchievements,
+    unlockedTitles: syncRes.unlockedTitles,
+    reason: alreadyOwned
+      ? `遗物【${relicCfg.name}】已在核心图鉴收录，保持唯一记录不重复发放。`
+      : `已收录核心遗物【${relicCfg.name}】！`,
+  };
+}
+
 export interface V12C04SettlementResult {
   ok: boolean;
   reason: string;
@@ -609,13 +949,29 @@ export function tryTriggerV12C04RewardSettlement(
       reason: `奖励来源【${entry.settlementSourceId}】属于 IMPL-C 收藏成就奖励，当前阶段禁止提前发放。`,
     };
   }
-  const effectiveNow = options?.now ?? getDeterministicStateNow(state);
+  const effectiveNow = Math.max(1, Math.floor(options?.now ?? getDeterministicStateNow(state)));
   const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '结算 CONTENT-04 奖励');
   if (!writeGate.allowed) {
     return { ok: false, reason: writeGate.reason ?? '当前存档处于全局只读终局态。' };
   }
   if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt) {
     return { ok: false, reason: '尚未启用第十二卷或尚未进入诡异高原。' };
+  }
+  const achCfg =
+    entry.sourceCategory === 'collection_achievement'
+      ? getV12C04AchievementConfig(entry.sourceRef)
+      : null;
+  if (entry.sourceCategory === 'collection_achievement') {
+    if (!achCfg) {
+      return { ok: false, reason: '非法的收藏成就配置，拒绝结算。' };
+    }
+    const ownedRelics = getV12C04LegalCollectedRelicIds(state).length;
+    if (ownedRelics < achCfg.requiredRelicCount) {
+      return {
+        ok: false,
+        reason: `尚未合法集齐解锁成就【${achCfg.name}】所需的 ${achCfg.requiredRelicCount} 件核心遗物，拒绝发放成就奖励。`,
+      };
+    }
   }
   const existing = state.volume12.c04SettledSources?.[entry.settlementSourceId];
   if (existing && (existing.normalSettled ?? true)) {
@@ -691,6 +1047,12 @@ export function tryTriggerV12C04RewardSettlement(
     if (entry.copper > 0) {
       state.copper += entry.copper;
     }
+    if (grantL2Now && entry.l2Qty > 0) {
+      v12.primordialResearch.l2HighDensitySamples = getItemCount(
+        state,
+        'mat_v12_primordial_l2_sample'
+      );
+    }
     for (const fl of options?.extraFlags ?? []) {
       grantPlotFlag(state, fl);
     }
@@ -709,12 +1071,22 @@ export function tryTriggerV12C04RewardSettlement(
   };
   v12.c04SettledSources[entry.settlementSourceId] = rec;
 
+  if (achCfg) {
+    if (!v12.c04CollectionAchievements) v12.c04CollectionAchievements = {};
+    v12.c04CollectionAchievements[achCfg.achievementId] = {
+      unlockedAt: effectiveNow,
+      rewarded: true,
+    };
+    grantPlotFlag(state, `flag_v12_c04_${achCfg.achievementId}_rewarded`);
+    syncV12C04CollectionTitles(state, effectiveNow);
+  }
+
   return {
     ok: true,
     settlementSourceId: entry.settlementSourceId,
     reason:
       pendingL2Qty > 0 || pendingRelicId
-        ? `已完成普通奖励结算（${pendingL2Qty > 0 ? `L2 样本×${pendingL2Qty} 待 IMPL-C 补发` : `遗物【${sideQuestCfg?.rewards.relicName ?? pendingRelicId}】权益已登记，待 IMPL-C 收录`}）。`
+        ? `已完成普通奖励结算（${pendingL2Qty > 0 ? `L2 样本×${pendingL2Qty} 待补领` : `遗物【${sideQuestCfg?.rewards.relicName ?? pendingRelicId}】待收录`}）。`
         : '已完成 CONTENT-04 单次正式奖励结算。',
     copper: entry.copper,
     grantedItems: itemsToGrant,
@@ -724,43 +1096,309 @@ export function tryTriggerV12C04RewardSettlement(
   };
 }
 
+export interface V12C04PendingL2Item {
+  settlementSourceId: string;
+  nodeId: string;
+  title: string;
+  displayIndex: string;
+  mapId: string;
+  qty: number;
+}
+
+export interface V12C04PendingRelicItem {
+  settlementSourceId: string;
+  questId: string;
+  questTitle: string;
+  relicId: string;
+  relicName: string;
+  mapId: string;
+}
+
 export function getV12C04PendingEntitlementsOverview(state: GameState): {
   pendingL2Sources: readonly Volume12C04SettledSourceRecord[];
+  pendingL2Items: readonly V12C04PendingL2Item[];
   totalPendingL2Qty: number;
   pendingRelicSources: readonly Volume12C04SettledSourceRecord[];
+  pendingRelicItems: readonly V12C04PendingRelicItem[];
   hasPendingClaims: boolean;
   claimStageActive: boolean;
 } {
-  const settled = Object.values(state.volume12?.c04SettledSources ?? {});
-  const pendingL2Sources = settled.filter((r) => !r.l2Settled && (r.pendingL2Qty ?? 0) > 0);
-  const totalPendingL2Qty = pendingL2Sources.reduce((sum, r) => sum + (r.pendingL2Qty ?? 0), 0);
-  const pendingRelicSources = settled.filter((r) => !r.relicSettled && Boolean(r.pendingRelicId));
+  const settledMap = state.volume12?.c04SettledSources ?? {};
+  const relicsMap = state.volume12?.c04Relics ?? {};
+  const pendingL2Sources: Volume12C04SettledSourceRecord[] = [];
+  const pendingL2Items: V12C04PendingL2Item[] = [];
+  const pendingRelicSources: Volume12C04SettledSourceRecord[] = [];
+  const pendingRelicItems: V12C04PendingRelicItem[] = [];
+
+  for (const row of VOLUME12_C04_REWARD_LEDGER) {
+    const rec = settledMap[row.settlementSourceId];
+    if (row.l2Qty > 0 && !rec?.l2Settled && isV12C04SourceLegallyCompleted(state, row.settlementSourceId)) {
+      const nodeCfg = getV12C04NodeConfig(row.sourceRef);
+      const record: Volume12C04SettledSourceRecord = rec ?? {
+        settlementSourceId: row.settlementSourceId,
+        settledAt: 0,
+        copper: row.copper,
+        category: row.sourceCategory,
+        normalSettled: true,
+        l2Settled: false,
+        pendingL2Qty: row.l2Qty,
+        relicSettled: true,
+        pendingRelicId: null,
+      };
+      pendingL2Sources.push(record);
+      pendingL2Items.push({
+        settlementSourceId: row.settlementSourceId,
+        nodeId: row.sourceRef,
+        title: nodeCfg?.title ?? row.sourceRef,
+        displayIndex: row.displayIndex,
+        mapId: row.mapId,
+        qty: row.l2Qty,
+      });
+    }
+    if (
+      row.sourceCategory === 'side_quest' &&
+      row.relicId &&
+      !relicsMap[row.relicId] &&
+      isV12C04SourceLegallyCompleted(state, row.settlementSourceId)
+    ) {
+      const sqCfg = getV12C04SideQuestConfig(row.sourceRef);
+      const relicCfg = VOLUME12_C04_RELIC_MAP[row.relicId];
+      const record: Volume12C04SettledSourceRecord = rec ?? {
+        settlementSourceId: row.settlementSourceId,
+        settledAt: 0,
+        copper: row.copper,
+        category: row.sourceCategory,
+        normalSettled: true,
+        l2Settled: true,
+        pendingL2Qty: 0,
+        relicSettled: false,
+        pendingRelicId: row.relicId,
+      };
+      pendingRelicSources.push(record);
+      pendingRelicItems.push({
+        settlementSourceId: row.settlementSourceId,
+        questId: row.sourceRef,
+        questTitle: sqCfg?.title ?? row.sourceRef,
+        relicId: row.relicId,
+        relicName: relicCfg?.name ?? sqCfg?.rewards.relicName ?? row.relicId,
+        mapId: row.mapId,
+      });
+    }
+  }
+
+  const totalPendingL2Qty = pendingL2Items.reduce((sum, item) => sum + item.qty, 0);
   return {
     pendingL2Sources,
+    pendingL2Items,
     totalPendingL2Qty,
     pendingRelicSources,
-    hasPendingClaims: pendingL2Sources.length > 0 || pendingRelicSources.length > 0,
+    pendingRelicItems,
+    hasPendingClaims: pendingL2Items.length > 0 || pendingRelicItems.length > 0,
     claimStageActive: isV12C04StageActivatedInBuild('IMPL-C'),
   };
 }
 
+export interface ClaimPendingV12C04Result {
+  ok: boolean;
+  reason: string;
+  l2Granted: number;
+  settledL2SourceIds: string[];
+  relicsGranted: string[];
+  achievementsUnlocked: string[];
+  achievementCopper: number;
+  titlesUnlocked: string[];
+}
+
 export function claimPendingV12C04Rewards(
-  _state: GameState,
-  _now?: number
-): { ok: boolean; reason: string; l2Granted: number; relicsGranted: number } {
+  state: GameState,
+  now?: number,
+  targetSourceId?: string
+): ClaimPendingV12C04Result {
   if (!isV12C04StageActivatedInBuild('IMPL-C')) {
     return {
       ok: false,
-      reason: 'CONTENT-04 延迟 L2 样本与收藏遗物权益将于 IMPL-C 阶段统一开放领取，当前已为您安全登记保留。',
+      reason: 'CONTENT-04 延迟 L2 样本与收藏遗物权益尚未激活。',
       l2Granted: 0,
-      relicsGranted: 0,
+      settledL2SourceIds: [],
+      relicsGranted: [],
+      achievementsUnlocked: [],
+      achievementCopper: 0,
+      titlesUnlocked: [],
     };
   }
+  const effectiveNow = Math.max(1, Math.floor(now ?? getDeterministicStateNow(state)));
+  const writeGate = checkGlobalSaveWriteAccess(state, effectiveNow, '补领 CONTENT-04 延迟奖励权益');
+  if (!writeGate.allowed) {
+    return {
+      ok: false,
+      reason: writeGate.reason ?? '当前存档处于只读状态。',
+      l2Granted: 0,
+      settledL2SourceIds: [],
+      relicsGranted: [],
+      achievementsUnlocked: [],
+      achievementCopper: 0,
+      titlesUnlocked: [],
+    };
+  }
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt) {
+    return {
+      ok: false,
+      reason: '尚未启用第十二卷或尚未进入诡异高原。',
+      l2Granted: 0,
+      settledL2SourceIds: [],
+      relicsGranted: [],
+      achievementsUnlocked: [],
+      achievementCopper: 0,
+      titlesUnlocked: [],
+    };
+  }
+
+  let targetEntry: Volume12C04RewardLedgerEntry | null = null;
+  if (targetSourceId !== undefined) {
+    targetEntry = getV12C04RewardSourceSpec(targetSourceId);
+    if (!targetEntry) {
+      return {
+        ok: false,
+        reason: '非法的 CONTENT-04 延迟权益来源 ID。',
+        l2Granted: 0,
+        settledL2SourceIds: [],
+        relicsGranted: [],
+        achievementsUnlocked: [],
+        achievementCopper: 0,
+        titlesUnlocked: [],
+      };
+    }
+    if (!isV12C04SourceLegallyCompleted(state, targetEntry.settlementSourceId)) {
+      return {
+        ok: false,
+        reason: `来源【${targetEntry.settlementSourceId}】缺少合法完成凭证，禁止凭待领取字段直接发奖。`,
+        l2Granted: 0,
+        settledL2SourceIds: [],
+        relicsGranted: [],
+        achievementsUnlocked: [],
+        achievementCopper: 0,
+        titlesUnlocked: [],
+      };
+    }
+  }
+
+  const v12 = ensureVolume12State(state);
+  if (!v12.c04SettledSources) v12.c04SettledSources = {};
+  if (!v12.c04Relics) v12.c04Relics = {};
+
+  const rowsToCheck = targetEntry ? [targetEntry] : VOLUME12_C04_REWARD_LEDGER;
+  const eligibleL2Sources: Volume12C04RewardLedgerEntry[] = [];
+  let totalL2Qty = 0;
+
+  for (const row of rowsToCheck) {
+    if (row.l2Qty <= 0) continue;
+    const rec = v12.c04SettledSources[row.settlementSourceId];
+    if (rec?.l2Settled) continue;
+    if (!isV12C04SourceLegallyCompleted(state, row.settlementSourceId)) continue;
+    eligibleL2Sources.push(row);
+    totalL2Qty += row.l2Qty;
+  }
+
+  if (totalL2Qty > 0) {
+    const draftInventory: InventoryItem[] = structuredClone(state.inventory);
+    const draftCodexItems = [...state.codex.items];
+    const draftState: GameState = {
+      ...state,
+      inventory: draftInventory,
+      codex: { ...state.codex, items: draftCodexItems },
+    };
+    if (!addItemToInventory(draftState, 'mat_v12_primordial_l2_sample', totalL2Qty)) {
+      return {
+        ok: false,
+        reason: '补发 L2 样本时背包写入失败，已原子回滚并保留全部待领取权益。',
+        l2Granted: 0,
+        settledL2SourceIds: [],
+        relicsGranted: [],
+        achievementsUnlocked: [],
+        achievementCopper: 0,
+        titlesUnlocked: [],
+      };
+    }
+    state.inventory = draftState.inventory;
+    state.codex.items = draftState.codex.items;
+    v12.primordialResearch.l2HighDensitySamples = getItemCount(
+      state,
+      'mat_v12_primordial_l2_sample'
+    );
+  }
+
+  const settledL2SourceIds: string[] = [];
+  for (const row of eligibleL2Sources) {
+    const existing = v12.c04SettledSources[row.settlementSourceId];
+    v12.c04SettledSources[row.settlementSourceId] = {
+      settlementSourceId: row.settlementSourceId,
+      settledAt: existing?.settledAt ?? effectiveNow,
+      copper: existing?.copper ?? row.copper,
+      category: row.sourceCategory,
+      normalSettled: existing?.normalSettled ?? true,
+      l2Settled: true,
+      pendingL2Qty: 0,
+      relicSettled: existing?.relicSettled ?? !row.relicId,
+      pendingRelicId: existing?.pendingRelicId ?? null,
+    };
+    settledL2SourceIds.push(row.settlementSourceId);
+  }
+
+  const achIdsBefore = new Set(
+    Object.entries(v12.c04CollectionAchievements ?? {})
+      .filter(([, rec]) => Boolean(rec?.rewarded))
+      .map(([id]) => id)
+  );
+  const titlesBefore = new Set(state.combatBuild?.unlockedTitles ?? []);
+  const copperBeforeAch = state.copper;
+
+  const relicsGranted: string[] = [];
+  for (const row of rowsToCheck) {
+    if (row.sourceCategory !== 'side_quest' || !row.relicId) continue;
+    if (v12.c04Relics[row.relicId]) {
+      if (v12.c04SettledSources[row.settlementSourceId]) {
+        v12.c04SettledSources[row.settlementSourceId].relicSettled = true;
+        v12.c04SettledSources[row.settlementSourceId].pendingRelicId = null;
+      }
+      if (v12.c04SideQuests?.[row.sourceRef]) {
+        v12.c04SideQuests[row.sourceRef].pendingRelicId = null;
+      }
+      continue;
+    }
+    if (!isV12C04SourceLegallyCompleted(state, row.settlementSourceId)) continue;
+    const g = grantUniqueV12C04Relic(state, row.sourceRef, effectiveNow);
+    if (g.granted && g.relicId) {
+      relicsGranted.push(g.relicId);
+    }
+  }
+
+  syncV12C04CollectionAchievements(state, effectiveNow);
+
+  const achievementsUnlocked = Object.entries(v12.c04CollectionAchievements ?? {})
+    .filter(([id, rec]) => Boolean(rec?.rewarded) && !achIdsBefore.has(id))
+    .map(([id]) => id);
+  const titlesUnlocked = (state.combatBuild?.unlockedTitles ?? []).filter(
+    (name) => !titlesBefore.has(name)
+  );
+  const achievementCopper = Math.max(0, state.copper - copperBeforeAch);
+
+  const nothingNew =
+    totalL2Qty === 0 &&
+    relicsGranted.length === 0 &&
+    achievementsUnlocked.length === 0 &&
+    titlesUnlocked.length === 0;
+
   return {
-    ok: false,
-    reason: '暂无可补领的延迟权益。',
-    l2Granted: 0,
-    relicsGranted: 0,
+    ok: !nothingNew,
+    l2Granted: totalL2Qty,
+    settledL2SourceIds,
+    relicsGranted,
+    achievementsUnlocked,
+    achievementCopper,
+    titlesUnlocked,
+    reason: nothingNew
+      ? '暂无可补领的合法待结算权益（已全部幂等同步）。'
+      : `已完成权益补领：L2 样本×${totalL2Qty}、核心遗物 ${relicsGranted.length} 件、收藏成就 ${achievementsUnlocked.length} 项、纪念称号 ${titlesUnlocked.length} 个。`,
   };
 }
 
@@ -769,31 +1407,46 @@ export function getV12C04CollectionOverview(state: GameState): {
   activatedInBuild: boolean;
   collectedRelicCount: number;
   totalRelicCount: number;
-  relics: readonly (Volume12C04RelicConfig & { collected: boolean; pendingClaim: boolean })[];
-  achievements: readonly (Volume12C04AchievementConfig & { unlocked: boolean; rewarded: boolean })[];
-  titles: readonly (Volume12C04TitleConfig & { unlocked: boolean })[];
+  relics: readonly (Volume12C04RelicConfig & {
+    collected: boolean;
+    pendingClaim: boolean;
+    legallyCompleted: boolean;
+  })[];
+  achievements: readonly (Volume12C04AchievementConfig & {
+    unlocked: boolean;
+    rewarded: boolean;
+    settled: boolean;
+  })[];
+  titles: readonly (Volume12C04TitleConfig & {
+    unlocked: boolean;
+    equipped: boolean;
+  })[];
 } {
   const relicsMap = state.volume12?.c04Relics ?? {};
   const achMap = state.volume12?.c04CollectionAchievements ?? {};
+  const settledMap = state.volume12?.c04SettledSources ?? {};
   const unlockedTitles = new Set(state.combatBuild?.unlockedTitles ?? []);
-  const pendingSet = new Set(
-    Object.values(state.volume12?.c04SettledSources ?? {})
-      .filter((r) => !r.relicSettled && r.pendingRelicId)
-      .map((r) => r.pendingRelicId!)
-  );
-  const relics = VOLUME12_C04_RELICS.map((r) => ({
-    ...r,
-    collected: Boolean(relicsMap[r.relicId]),
-    pendingClaim: !relicsMap[r.relicId] && pendingSet.has(r.relicId),
-  }));
+  const activeTitle = state.combatBuild?.activeTitle ?? '';
+  const relics = VOLUME12_C04_RELICS.map((r) => {
+    const collected = Boolean(relicsMap[r.relicId]);
+    const legallyCompleted = isV12C04SourceLegallyCompleted(state, r.sourceQuestId);
+    return {
+      ...r,
+      collected,
+      pendingClaim: !collected && legallyCompleted,
+      legallyCompleted,
+    };
+  });
   const achievements = VOLUME12_C04_ACHIEVEMENTS.map((a) => ({
     ...a,
     unlocked: Boolean(achMap[a.achievementId]),
     rewarded: Boolean(achMap[a.achievementId]?.rewarded),
+    settled: Boolean(settledMap[a.settlementSourceId]?.normalSettled),
   }));
   const titles = VOLUME12_C04_TITLES.map((t) => ({
     ...t,
     unlocked: unlockedTitles.has(t.name),
+    equipped: activeTitle === t.name,
   }));
   return {
     activationStage: 'IMPL-C',

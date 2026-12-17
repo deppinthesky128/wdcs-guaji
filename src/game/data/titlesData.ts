@@ -40,6 +40,10 @@ export const V12_C03_ETERNAL_WITNESS_TITLE_ID = 'title_v12_c03_eternal_witness';
 export const V12_C03_ETERNAL_WITNESS_TITLE_NAME = '万古见证者';
 export const V12_C03_SEVERING_SEEKER_TITLE_ID = 'title_v12_c03_severing_seeker';
 export const V12_C03_SEVERING_SEEKER_TITLE_NAME = '断界问道者';
+export const V12_C04_EMPEROR_TRACER_TITLE_ID = 'title_v12_c04_emperor_tracer';
+export const V12_C04_EMPEROR_TRACER_TITLE_NAME = '万帝寻踪者';
+export const V12_C04_PLATEAU_KNOWER_TITLE_ID = 'title_v12_c04_plateau_knower';
+export const V12_C04_PLATEAU_KNOWER_TITLE_NAME = '高原知命者';
 
 export const TITLE_CATALOG: Record<string, TitleDefinition> = {
   '北海踏浪·鲲鹏传人': {
@@ -281,6 +285,20 @@ export const TITLE_CATALOG: Record<string, TitleDefinition> = {
     tier: 'legendary',
     source: '第十二卷 · 堕道法则遗珍收藏（集齐缓冲6件纪元遗物并结算成就【大道不屈】）',
     description: '在十凶堕化与祭道蜕变之间，你以自身道则寻到一条不借原初物质的路。零属性纪念称号。',
+    equippedBonuses: {},
+  },
+  '万帝寻踪者': {
+    name: '万帝寻踪者',
+    tier: 'legendary',
+    source: '第十二卷 · 核心五图遗物收藏（集齐 8 件 CONTENT-04 核心遗物且完成黑暗石殿群十殿亲随章节挑战）',
+    description: '集齐 8 件 CONTENT-04 核心遗物且完成黑暗石殿群十殿亲随章节挑战（零属性纪念称号）。',
+    equippedBonuses: {},
+  },
+  '高原知命者': {
+    name: '高原知命者',
+    tier: 'legendary',
+    source: '第十二卷 · 核心五图遗物收藏（集齐全部 12 件 CONTENT-04 核心遗物）',
+    description: '集齐全部 12 件 CONTENT-04 核心遗物（零属性纪念称号）。',
     equippedBonuses: {},
   },
   '堤坝跨越先行者': {

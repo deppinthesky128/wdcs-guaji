@@ -426,7 +426,7 @@ describe('Stage XII-CONTENT-03-IMPL-0 · T01-T20 Verification Suite', () => {
     assert.equal(state.combatBuild.unlockedTitles.includes(V12_C03_ETERNAL_WITNESS_TITLE_NAME), false);
     assert.equal(state.combatBuild.unlockedTitles.includes(V12_C03_SEVERING_SEEKER_TITLE_NAME), false);
     const libEntries = getTitleLibraryEntries(state);
-    assert.equal(libEntries.length, 38);
+    assert.equal(libEntries.length, 40);
     assert.equal(libEntries.some((e) => e.def.name === V12_C03_ETERNAL_WITNESS_TITLE_NAME), true);
     assert.equal(libEntries.some((e) => e.def.name === V12_C03_SEVERING_SEEKER_TITLE_NAME), true);
   });

@@ -296,7 +296,7 @@ describe('Stage XII-CONTENT-04-IMPL-B: Core 13 Boss Formal Mechanisms, Prep, HUD
     const state = createCoreCombatState('激活与阶位', 'P7', now);
 
     assert.equal(isV12C04StageActivatedInBuild('IMPL-B'), true);
-    assert.equal(isV12C04StageActivatedInBuild('IMPL-C'), false);
+    assert.equal(isV12C04StageActivatedInBuild('IMPL-C'), true);
     assert.equal(V12_C04_TEN_PALACE_IDS.size, 10);
     assert.equal(V12_C04_BOSS_MECH_IDS.size, 13);
     assert.equal(VOLUME12_C04_NEW_BOSS_IDS.length, 12);
@@ -966,14 +966,14 @@ describe('Stage XII-CONTENT-04-IMPL-B: Core 13 Boss Formal Mechanisms, Prep, HUD
     assert.ok(c03Html.includes('combat-v12-c03-hud'));
     assert.equal(c03Html.includes('combat-v12-c04-hud'), false);
 
-    // 5. Boundary invariants: Schema 9, REALMS=30, IMPL-C still deferred
+    // 5. Boundary invariants: Schema 9, REALMS=30, IMPL-C active & anti-forgery maintained
     const json = JSON.parse(serializeGameStateToJson(chgState));
     assert.equal(json.modConfig?.installedMods?.perfect_zhetian?.schemaVersion, 9);
     assert.equal(CURRENT_MOD_SCHEMA_VERSION, 9);
     assert.equal(REALMS.length, 30);
-    assert.equal(getV12C04CollectionOverview(chgState).activatedInBuild, false);
+    assert.equal(getV12C04CollectionOverview(chgState).activatedInBuild, true);
     assert.equal(getItemCount(chgState, ITEMS.mat_v12_primordial_l2_sample.id), 0);
-    assert.equal(tryTriggerV12C04RewardSettlement(chgState, 'rew_c04_ach_01', { commit: true }).ok, false);
+    assert.equal(tryTriggerV12C04RewardSettlement(chgState, 'rew_ach_v12_c04_core_explorer', { commit: true }).ok, false);
   });
 
   it('B67-B72: Real-engine 13x3x3 = 117 matrix + 5 extreme stress checks + R29 computeDerivedStats sanity + Ten-Palace rotation economy', () => {

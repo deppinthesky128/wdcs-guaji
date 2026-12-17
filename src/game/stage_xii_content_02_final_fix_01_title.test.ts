@@ -259,7 +259,7 @@ it('T4 · SSR title library shows formal title, acquisition condition, zero-attr
   assert(html.includes('零属性纪念称号'), 'zero-attribute note visible');
   assert(html.includes('无（零属性纪念称号）'), 'zero-attribute bonus display');
   assert(html.includes('已佩戴（点击卸下）'), 'equipped state shown');
-  assert(html.includes('已收录 1 / 38'), 'owned/title library count updated');
+  assert(html.includes('已收录 1 / 40'), 'owned/title library count updated');
   // Unowned state: title still visible in library data and equip button disabled.
   const unownedState = cloneStripTitle(full);
   unownedState.combatBuild!.unlockedTitles = [];

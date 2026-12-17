@@ -1048,6 +1048,12 @@ function finalizeNodeCompletion(
       rewardParts.push(`原初L2样本×${c04Res.pendingL2Qty}（待IMPL-C领取）`);
     }
     const v12 = ensureVolume12State(state);
+    if (implC04Active) {
+      v12.primordialResearch.l2HighDensitySamples = getItemCount(
+        state,
+        'mat_v12_primordial_l2_sample'
+      );
+    }
     if (!v12.c04CompletedNodes) v12.c04CompletedNodes = [];
     if (!v12.c04CompletedNodes.includes(node.id)) v12.c04CompletedNodes.push(node.id);
     const he = c04Node.nodeType === 'hidden' ? getV12C04HiddenEventByNodeId(node.id) : null;

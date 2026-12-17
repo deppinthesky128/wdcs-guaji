@@ -227,7 +227,7 @@ describe('Stage XII-CONTENT-04-IMPL-A: Core Five Maps Implementation & Regressio
   it('A01-A05: Preserves frozen data parity, counts, 92-row budget, and stage boundaries (IMPL-A vs IMPL-B/C)', () => {
     assert.equal(REALMS.length, 30);
     assert.equal(VOLUME12_CORE_MAP_IDS.length, 4);
-    assert.equal(Object.keys(TITLE_CATALOG).length, 38);
+    assert.equal(Object.keys(TITLE_CATALOG).length, 40);
 
     assert.equal(VOLUME12_C04_CHAPTER_META.length, 5);
     assert.equal(VOLUME12_C04_NODES.length, 86);
@@ -321,7 +321,7 @@ describe('Stage XII-CONTENT-04-IMPL-A: Core Five Maps Implementation & Regressio
     assert.equal(isV12C04StageActivatedInBuild('LEGACY_ACTIVE'), true);
     assert.equal(isV12C04StageActivatedInBuild('IMPL-A'), true);
     assert.equal(isV12C04StageActivatedInBuild('IMPL-B'), true);
-    assert.equal(isV12C04StageActivatedInBuild('IMPL-C'), false);
+    assert.equal(isV12C04StageActivatedInBuild('IMPL-C'), true);
 
     // No duplicate IDs between static nodes/quests and C04 runtime additions
     const staticNodeIds = new Set(EXPLORATION_NODES.map((n) => n.id));
@@ -440,7 +440,7 @@ describe('Stage XII-CONTENT-04-IMPL-A: Core Five Maps Implementation & Regressio
     assert.equal(p4State.copper, copperBefore);
     assert.equal(isV12C04NodeCompleted(p4State, 'node_v12_c04_m17_02'), false);
 
-    // Complete 18-04 (contains L2=1 in frozen ledger -> ordinary paid, L2 deferred to IMPL-C)
+    // Complete 18-04 (contains L2=1 in frozen ledger -> IMPL-C settles L2 directly)
     const p5State = createPreparedCoreState('延迟L2测试', 'P5');
     // Legacy 17-05 already completed and valid on P5+ save
     assert.equal(p5State.exploration.completedNodes.includes('node_v12_m17_unseal_core_gate'), true);
@@ -450,12 +450,12 @@ describe('Stage XII-CONTENT-04-IMPL-A: Core Five Maps Implementation & Regressio
     const l1Before = getItemCount(p5State, 'mat_v12_primordial_l1_fragment');
     const l2Before = getItemCount(p5State, 'mat_v12_primordial_l2_sample');
     completeNodeDirect(p5State, 'node_v12_c04_m18_04');
-    // K03 independent + 18-04 node both paid ordinary copper & L1, zero L2 granted
+    // K03 independent + 18-04 node paid copper, L1, and L2=1 directly in IMPL-C
     assert.equal(p5State.copper - cBefore, 5_000_000 + 4_500_000);
     assert.equal(getItemCount(p5State, 'mat_v12_primordial_l1_fragment') - l1Before, 8 + 3);
-    assert.equal(getItemCount(p5State, 'mat_v12_primordial_l2_sample'), l2Before);
-    assert.equal(p5State.volume12?.c04SettledSources?.rew_c04_m18_04?.pendingL2Qty, 1);
-    assert.equal(p5State.volume12?.c04SettledSources?.rew_c04_m18_04?.l2Settled, false);
+    assert.equal(getItemCount(p5State, 'mat_v12_primordial_l2_sample'), l2Before + 1);
+    assert.equal(p5State.volume12?.c04SettledSources?.rew_c04_m18_04?.pendingL2Qty, 0);
+    assert.equal(p5State.volume12?.c04SettledSources?.rew_c04_m18_04?.l2Settled, true);
     assert.equal(claimPendingV12C04Rewards(p5State).ok, false);
 
     // 18-02 requires mob v12_mob_core_legion_xianwang kill
@@ -523,13 +523,13 @@ describe('Stage XII-CONTENT-04-IMPL-A: Core Five Maps Implementation & Regressio
     assert.equal(state.copper - cBefore, 6_000_000);
     assert.equal(state.volume12?.c04SideQuests?.q_v12_c04_side_03?.status, 'claimed');
     assert.equal(
-      state.volume12?.c04SideQuests?.q_v12_c04_side_03?.pendingRelicId,
-      'relic_xii_c04_03'
+      state.volume12?.c04SideQuests?.q_v12_c04_side_03?.pendingRelicId ?? null,
+      null
     );
-    assert.equal(state.volume12?.c04Relics?.relic_xii_c04_03, undefined);
+    assert.ok(state.volume12?.c04Relics?.relic_xii_c04_03);
     assert.ok(state.volume12?.c04PrepFlags?.includes('flag_v12_c04_side_03_cleared'));
 
-    // Reject forged & IMPL-C achievement settlement sources in IMPL-A
+    // Reject forged & unfulfilled achievement settlement sources even in IMPL-C
     assert.equal(
       tryTriggerV12C04RewardSettlement(state, 'forged_unknown_id', { commit: true }).ok,
       false
@@ -750,29 +750,29 @@ describe('Stage XII-CONTENT-04-IMPL-A: Core Five Maps Implementation & Regressio
       assert.equal(claimQuestReward(routeC, sq.questId).ok, true, `Failed claim ${sq.questId}`);
     }
 
-    // Check pending entitlements tally: 12 L2 + 12 relics pending, ZERO granted in IMPL-A
+    // Under IMPL-C: all 12 L2 + 12 relics + 3 achievements settle automatically (92 total settled, 486.5M copper)
     const pendingOverview = getV12C04PendingEntitlementsOverview(routeC);
-    assert.equal(pendingOverview.totalPendingL2Qty, 12);
-    assert.equal(pendingOverview.pendingL2Sources.length, 12);
-    assert.equal(pendingOverview.pendingRelicSources.length, 12);
-    assert.equal(pendingOverview.claimStageActive, false);
+    assert.equal(pendingOverview.totalPendingL2Qty, 0);
+    assert.equal(pendingOverview.pendingL2Sources.length, 0);
+    assert.equal(pendingOverview.pendingRelicSources.length, 0);
+    assert.equal(pendingOverview.hasPendingClaims, false);
+    assert.equal(pendingOverview.claimStageActive, true);
 
     const coll = getV12C04CollectionOverview(routeC);
-    assert.equal(coll.collectedRelicCount, 0);
-    assert.equal(coll.achievements.every((a) => !a.unlocked && !a.rewarded), true);
-    assert.equal(coll.titles.every((t) => !t.unlocked), true);
+    assert.equal(coll.collectedRelicCount, 12);
+    assert.equal(coll.achievements.every((a) => a.unlocked && a.rewarded), true);
     assert.equal(routeC.volume12?.c04HiddenEventsCompleted?.length, 16);
     assert.equal(
       VOLUME12_C04_PREP_ENTRIES.every((e) => routeC.volume12?.c04PrepFlags?.includes(e.flagId)),
       true
     );
-    assert.equal(getItemCount(routeC, 'mat_v12_primordial_l2_sample'), 0);
+    assert.equal(getItemCount(routeC, 'mat_v12_primordial_l2_sample'), 12);
 
-    // Total new IMPL-A settled sources: 76 nodes + 1 independent puzzle + 12 side quests = 89 (3 achievements deferred to IMPL-C -> 92 total)
-    assert.equal(Object.keys(routeC.volume12?.c04SettledSources ?? {}).length, 89);
+    // Total IMPL-C settled sources: 76 nodes + 1 independent puzzle + 12 side quests + 3 achievements = 92
+    assert.equal(Object.keys(routeC.volume12?.c04SettledSources ?? {}).length, 92);
     const settledList = Object.values(routeC.volume12?.c04SettledSources ?? {});
     const settledCopper = settledList.reduce((s, r) => s + r.copper, 0);
-    assert.equal(settledCopper, 486_500_000 - 80_000_000); // minus 80M deferred achievement copper
+    assert.equal(settledCopper, 486_500_000);
   });
 
   it('A48-A52: Route D Save Compat (Schema 9, WDCS1, 6-Slot Isolation, Bad-Ending Lock, Vanilla Zero-Leak, SSR UI Render)', () => {
@@ -883,6 +883,10 @@ describe('Stage XII-CONTENT-04-IMPL-A: Core Five Maps Implementation & Regressio
     completeNodeDirect(uiState, 'node_v12_m18_legion_orders_audit', t0);
     completeNodeDirect(uiState, 'node_v12_m18_perimeter_seal_telemetry', t0);
     completeNodeDirect(uiState, 'node_v12_c04_m18_04', t0 + 20_000);
+    if (uiState.volume12?.c04SettledSources?.rew_c04_m18_04) {
+      uiState.volume12.c04SettledSources.rew_c04_m18_04.l2Settled = false;
+      uiState.volume12.c04SettledSources.rew_c04_m18_04.pendingL2Qty = 1;
+    }
     assert.equal(acceptQuest(uiState, 'q_v12_c04_side_05'), true);
 
     const noop = () => {};

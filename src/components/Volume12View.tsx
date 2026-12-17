@@ -95,6 +95,7 @@ interface Volume12ViewProps {
   onPurifyCorruption: () => void;
   onUsePurifyPill: (itemId: 'pill_v12_clear_origin_elixir' | 'pill_v12_pure_lotus_dew') => void;
   onClaimC03Pending?: () => void;
+  onClaimC04Pending?: (sourceId?: string) => void;
   onTriggerAltarBattle: (route: 'force' | 'sages') => void;
   onAttackAltarNode?: (nodeIndex: 0 | 1 | 2 | 3) => void;
   onReopenAltarWindow?: () => void;
@@ -122,6 +123,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   onPurifyCorruption,
   onUsePurifyPill,
   onClaimC03Pending,
+  onClaimC04Pending,
   onTriggerAltarBattle,
   onAttackAltarNode,
   onReopenAltarWindow,
@@ -2191,7 +2193,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
         </div>
       </section>
 
-      {/* Stage XII-CONTENT-04 Core Five-Map Progress & Deferred IMPL-B/C Overview */}
+      {/* Stage XII-CONTENT-04 Core Five-Map Progress, Pending Backfill & Collection UI (IMPL-C) */}
       {(() => {
         const c04PendingOverview = getV12C04PendingEntitlementsOverview(state);
         const c04Collection = getV12C04CollectionOverview(state);
@@ -2200,6 +2202,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
         const c04SolvedPuzzles = VOLUME12_C04_PUZZLES.filter((p) =>
           isV12C04PuzzleSolved(state, p.puzzleId)
         ).length;
+        const c04AchievedCount = c04Collection.achievements.filter((a) => a.rewarded).length;
         return (
           <section
             data-testid="v12-c04-overview-section"
@@ -2208,21 +2211,24 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-sm font-semibold text-[#F5EFE3]">
-                  高原核心五图总览（XII-17～XII-21 · 万帝归寂与高原有灵）
+                  高原核心五图总览（XII-17～XII-21 · 万帝归寂、核心图鉴与终局前置）
                 </h2>
                 <p className="text-[11px] text-[#9CA6B8] mt-0.5">
-                  86 探索节点、10 座机关与 12 条独立支线已在 IMPL-A 正式接线；12 位新首领战将于 IMPL-B 启用，12 份 L2 样本与核心图鉴将于 IMPL-C 统一激活。
+                  86 探索节点、10 座机关、12 条独立支线、13 套首领机制及 12 件核心收藏已全面激活；所有支线与收藏不阻塞主线或 P5–P7 权能。
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2 text-xs font-num">
+                <span className="px-2.5 py-1 rounded-xs bg-[#11141B] border border-[#C9A96E]/35 text-[#E2C896]">
+                  L2 样本持有：{l2Count} / 199
+                </span>
                 <span className="px-2.5 py-1 rounded-xs bg-[#11141B] border border-[#C9A96E]/35 text-[#E2C896]">
                   机关：{c04SolvedPuzzles} / {VOLUME12_C04_PUZZLES.length}
                 </span>
                 <span className="px-2.5 py-1 rounded-xs bg-[#11141B] border border-[#67B996]/35 text-[#67B996]">
                   战前准备：{c04PrepCount} 项
                 </span>
-                <span className="px-2.5 py-1 rounded-xs bg-[#11141B] border border-[#E8E2D5]/15 text-[#A8A090]">
-                  遗物预览：{c04Collection.collectedRelicCount} / {c04Collection.totalRelicCount}（IMPL-C）
+                <span className="px-2.5 py-1 rounded-xs bg-[#11141B] border border-[#67B996]/35 text-[#67B996]">
+                  核心遗物：{c04Collection.collectedRelicCount} / {c04Collection.totalRelicCount} · 成就 {c04AchievedCount} / {c04Collection.achievements.length}
                 </span>
               </div>
             </div>
@@ -2230,16 +2236,82 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
             {c04PendingOverview.hasPendingClaims && (
               <div
                 data-testid="v12-c04-pending-box"
-                className="p-3 bg-[#1A1D26] border border-[#C9A96E]/35 rounded-xs flex flex-wrap items-center justify-between gap-2 text-xs"
+                className="p-3 bg-[#16241D] border border-[#4C9A7A]/45 rounded-xs space-y-2.5 text-xs"
               >
-                <div className="text-[#E2C896] space-y-0.5">
-                  <div className="font-semibold">核心五图延迟权益已安全登记（将于 IMPL-C 统一开放补领）：</div>
-                  <div className="text-[11px] font-num text-[#BDB5A5]">
-                    {c04PendingOverview.totalPendingL2Qty > 0 &&
-                      `待补发 L2 样本×${c04PendingOverview.totalPendingL2Qty}（${c04PendingOverview.pendingL2Sources.length} 处来源） `}
-                    {c04PendingOverview.pendingRelicSources.length > 0 &&
-                      `待收录核心支线遗物×${c04PendingOverview.pendingRelicSources.length} 件`}
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="text-[#9FD6B9] space-y-0.5">
+                    <div className="font-semibold">检测到核心五图已完成合法来源的待补领权益：</div>
+                    <div className="text-[11px] font-num">
+                      {c04PendingOverview.totalPendingL2Qty > 0 &&
+                        `待补发 L2 样本×${c04PendingOverview.totalPendingL2Qty}（${c04PendingOverview.pendingL2Items.length} 处来源） `}
+                      {c04PendingOverview.pendingRelicItems.length > 0 &&
+                        `待收录核心支线遗物×${c04PendingOverview.pendingRelicItems.length} 件`}
+                    </div>
                   </div>
+                  {onClaimC04Pending && (
+                    <button
+                      type="button"
+                      data-testid="v12-c04-claim-pending-btn"
+                      disabled={isTerminalReadOnly}
+                      onClick={() => {
+                        if (isTerminalReadOnly) return;
+                        onClaimC04Pending();
+                      }}
+                      className="px-3 py-1.5 text-xs font-semibold bg-[#4C9A7A] text-[#0D1114] disabled:opacity-45 rounded-xs cursor-pointer"
+                    >
+                      一键补领核心待结算权益
+                    </button>
+                  )}
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-[11px]">
+                  {c04PendingOverview.pendingL2Items.map((item) => (
+                    <div
+                      key={item.settlementSourceId}
+                      className="px-2.5 py-1.5 bg-[#101A15] border border-[#4C9A7A]/30 rounded-xs flex items-center justify-between gap-2"
+                    >
+                      <span className="text-[#CDECE0]">
+                        [{item.displayIndex}] {item.title} · 原初 L2×{item.qty}
+                      </span>
+                      {onClaimC04Pending && (
+                        <button
+                          type="button"
+                          data-testid={`v12-c04-claim-source-${item.settlementSourceId}`}
+                          disabled={isTerminalReadOnly}
+                          onClick={() => {
+                            if (isTerminalReadOnly) return;
+                            onClaimC04Pending(item.settlementSourceId);
+                          }}
+                          className="px-2 py-0.5 text-[10px] font-semibold bg-[#4C9A7A] text-[#0D1114] disabled:opacity-45 rounded-xs cursor-pointer shrink-0"
+                        >
+                          补领
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                  {c04PendingOverview.pendingRelicItems.map((item) => (
+                    <div
+                      key={item.settlementSourceId}
+                      className="px-2.5 py-1.5 bg-[#101A15] border border-[#4C9A7A]/30 rounded-xs flex items-center justify-between gap-2"
+                    >
+                      <span className="text-[#CDECE0]">
+                        遗物【{item.relicName}】· {item.questTitle}
+                      </span>
+                      {onClaimC04Pending && (
+                        <button
+                          type="button"
+                          data-testid={`v12-c04-claim-source-${item.settlementSourceId}`}
+                          disabled={isTerminalReadOnly}
+                          onClick={() => {
+                            if (isTerminalReadOnly) return;
+                            onClaimC04Pending(item.settlementSourceId);
+                          }}
+                          className="px-2 py-0.5 text-[10px] font-semibold bg-[#4C9A7A] text-[#0D1114] disabled:opacity-45 rounded-xs cursor-pointer shrink-0"
+                        >
+                          收录
+                        </button>
+                      )}
+                    </div>
+                  ))}
                 </div>
               </div>
             )}
@@ -2276,7 +2348,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
                       [主线] 节点 {mStat.done}/{mStat.total} · 目标 {snap?.totalCompletedCount ?? 0}/{snap?.totalObjectiveCount ?? 0}
                     </div>
                     <div className="text-[10px] text-[#8E8677]">
-                      [可选] 支线 {sStat.done}/{sStat.total} · 隐藏 {hStat.done}/{hStat.total} · 重复 {rStat.done}/{rStat.total}
+                      [可选] 支线 {sStat.done}/{sStat.total} · 隐藏 {hStat.done}/{hStat.total} · 重复首次 {rStat.done}/{rStat.total}
                     </div>
                     {unlocked && (
                       <button
@@ -2297,12 +2369,22 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
                 <div
                   key={chg.config!.challengeId}
                   data-testid={`v12-c04-challenge-${chg.config!.challengeId}`}
-                  className="p-2.5 bg-[#10141C] border border-[#E8E2D5]/10 rounded-xs space-y-1"
+                  className={`p-2.5 rounded-xs border space-y-1 ${
+                    chg.cleared
+                      ? 'bg-[#15241D] border-[#4C9A7A]/45 text-[#CDECE0]'
+                      : 'bg-[#10141C] border-[#E8E2D5]/10 text-[#F5EFE3]'
+                  }`}
                 >
-                  <div className="flex items-center justify-between gap-1 font-semibold text-[#F5EFE3]">
+                  <div className="flex items-center justify-between gap-1 font-semibold">
                     <span>{chg.config!.name}</span>
-                    <span className="text-[10px] px-1.5 py-0.5 rounded-xs bg-[#242934] text-[#E2C896]">
-                      待 {chg.pendingStage}
+                    <span
+                      className={`text-[10px] px-1.5 py-0.5 rounded-xs ${
+                        chg.cleared
+                          ? 'bg-[#1E352A] text-[#7EC8A7]'
+                          : 'bg-[#242934] text-[#E2C896]'
+                      }`}
+                    >
+                      {chg.cleared ? '✓ 已达成' : '挑战已激活'}
                     </span>
                   </div>
                   <div className="text-[10px] text-[#9CA6B8] font-num">
@@ -2310,6 +2392,96 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
                   </div>
                 </div>
               ))}
+            </div>
+
+            {/* 12 Relics (Grouped by 5 Maps) + 3 Achievements + 2 Titles */}
+            <div className="space-y-3 pt-1" data-testid="v12-c04-collection-section">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-2 text-[11px]">
+                {c04Collection.achievements.map((ach) => (
+                  <div
+                    key={ach.achievementId}
+                    data-testid={`v12-c04-ach-${ach.achievementId}`}
+                    className={`p-2.5 rounded-xs border space-y-1 ${
+                      ach.rewarded
+                        ? 'bg-[#15241D] border-[#4C9A7A]/45 text-[#CDECE0]'
+                        : 'bg-[#10141C] border-[#E8E2D5]/10 text-[#C8C0B0]'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-1 font-semibold">
+                      <span>{ach.name}</span>
+                      <span className="font-num text-[#E2C896]">
+                        {Math.min(c04Collection.collectedRelicCount, ach.requiredRelicCount)}/{ach.requiredRelicCount} · +{formatCompactCn(ach.rewardCopper)} 铜钱
+                      </span>
+                    </div>
+                    <div className="text-[10px] opacity-85">{ach.description}</div>
+                    <div className="text-[10px]">
+                      {ach.rewarded ? '✓ 已达成并一次性结算' : '未达成（仅合法收录核心遗物后解锁）'}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px]">
+                {c04Collection.titles.map((t) => (
+                  <div
+                    key={t.titleId}
+                    data-testid={`v12-c04-title-${t.titleId}`}
+                    className={`p-2 rounded-xs border flex items-center justify-between gap-2 ${
+                      t.unlocked
+                        ? 'bg-[#19231E] border-[#C9A96E]/45 text-[#F5EFE3]'
+                        : 'bg-[#10141C] border-[#E8E2D5]/10 text-[#8E8677]'
+                    }`}
+                  >
+                    <div>
+                      <span className="font-semibold text-[#E2C896]">【{t.name}】</span>
+                      <span className="text-[10px] ml-1.5">{t.unlockSummary}</span>
+                    </div>
+                    <span className="shrink-0 font-num">
+                      {t.equipped ? '已佩戴' : t.unlocked ? '已解锁' : '未解锁'}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="space-y-2">
+                {VOLUME12_C04_CHAPTER_META.map((ch) => {
+                  const mapRelics = c04Collection.relics.filter((r) => r.mapId === ch.mapId);
+                  return (
+                    <div key={ch.mapId} className="space-y-1">
+                      <div className="text-[11px] font-semibold text-[#C9A96E]">
+                        {ch.mapCode} · {ch.chapterTitle} 核心遗物（{mapRelics.filter((r) => r.collected).length}/{mapRelics.length}）
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-[11px]">
+                        {mapRelics.map((rel) => (
+                          <div
+                            key={rel.relicId}
+                            data-testid={`v12-c04-relic-${rel.relicId}`}
+                            className={`p-2 rounded-xs border space-y-0.5 ${
+                              rel.collected
+                                ? 'bg-[#141E1A] border-[#4C9A7A]/40 text-[#E8E2D5]'
+                                : 'bg-[#10141C] border-[#E8E2D5]/8 text-[#7C766A]'
+                            }`}
+                          >
+                            <div className="flex items-center justify-between gap-1 font-semibold">
+                              <span>
+                                {rel.collected ? rel.name : `未收录核心遗物（${ch.mapCode}）`}
+                              </span>
+                              <span>
+                                {rel.collected ? '✓ 已收藏' : rel.pendingClaim ? '可补领' : '未收藏'}
+                              </span>
+                            </div>
+                            <div className="text-[10px]">
+                              {rel.collected
+                                ? rel.description
+                                : `来源：完成独立支线（${rel.sourceQuestId}）首次领奖后收录`}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </section>
         );

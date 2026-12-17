@@ -348,6 +348,7 @@ import {
   claimPendingV12C03Rewards,
   executeV12CalmBreath,
 } from './game/systems/volume12Content03System';
+import { claimPendingV12C04Rewards } from './game/systems/volume12Content04System';
 import { equipTitle } from './game/systems/titlesSystem';
 import type { EquipInventoryItemOptions } from './game/systems/inventorySystem';
 import {
@@ -3621,6 +3622,14 @@ export default function App() {
               });
               soundEngine.playClick();
             }}
+            onClaimC04Pending={(sourceId) => {
+              mutateGame((d) => {
+                const res = claimPendingV12C04Rewards(d, undefined, sourceId);
+                persistIfFormal(d);
+                showToast(res.reason);
+              });
+              soundEngine.playClick();
+            }}
             onCancelSurvey={handleStopActivity}
             onInvestigateNode={handleInvestigateNode}
             onStartTimedExploration={handleStartTimedExploration}
@@ -4501,6 +4510,14 @@ export default function App() {
             onClaimC03Pending={() => {
               mutateGame((d) => {
                 const res = claimPendingV12C03Rewards(d);
+                persistIfFormal(d);
+                showToast(res.reason);
+              });
+              soundEngine.playClick();
+            }}
+            onClaimC04Pending={(sourceId) => {
+              mutateGame((d) => {
+                const res = claimPendingV12C04Rewards(d, undefined, sourceId);
                 persistIfFormal(d);
                 showToast(res.reason);
               });
