@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "xii-content05-impl-c-permanent-termination-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-C",
+  "generatedAt": "2026-12-18T18:36:42.602Z",
+  "verificationMethod": "RUNTIME_VERIFIED：真实 P10→M24 4 节点摧毁→高原意识真实 tickCombat 击杀→resolveVolume12Ending(shatter_origin) 原子事务；失败回滚与暂封黑暗隔离",
+  "records": {
+    "legalShatter": {
+      "triggerOk": true,
+      "nodeDestroyed": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "plateauKilled": true,
+      "endingResult": {
+        "ok": true,
+        "ending": "shatter_origin",
+        "message": "【真结局② · 永久破源】11 项终局条件实证全通，斩断十大始祖复活根基，正式解锁【祭道之上·三世铜棺之主】挑战前置（保留原著终局保护，未自动破境或代战）！"
+      },
+      "endingReached": "shatter_origin",
+      "endingLocked": true,
+      "allTen": {
+        "v12_boss_ancestor_01_gaoyang": true,
+        "v12_boss_ancestor_02_cangyuan": true,
+        "v12_boss_ancestor_03_moshu": true,
+        "v12_boss_ancestor_04_qijin": true,
+        "v12_boss_ancestor_05_huanyou": true,
+        "v12_boss_ancestor_06_loushang": true,
+        "v12_boss_ancestor_07_mingyan": true,
+        "v12_boss_ancestor_08_xue": true,
+        "v12_boss_ancestor_09_chaoji": true,
+        "v12_boss_ancestor_10_kuihuang": true
+      },
+      "respawnsLeft": [],
+      "copperCoffinViaTrueEnding": true,
+      "overviewSummary": {
+        "total": 10,
+        "suppressedHistory": 10,
+        "challengeEligible": 0,
+        "inCombat": 0,
+        "revivalCountdown": 0,
+        "permanentlyTerminated": 10,
+        "available": 0,
+        "reconstituting": 0,
+        "suppressedPending": 0
+      },
+      "banner": "十祖寂灭。高原复生根基已断，始祖不会再度归来。",
+      "postEndingChallengeBlocked": {
+        "available": false,
+        "reason": "该始祖已永久寂灭，无法再次挑战或复生。"
+      },
+      "retryShatterOk": false,
+      "retrySealOk": false,
+      "importTerminated": true,
+      "entitlementsUnchanged": true,
+      "entitlementsTotalUnits": 0
+    },
+    "failedTransaction": {
+      "triggerOk": true,
+      "nodeDestroyed": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "plateauCombatStartOk": true,
+      "failResult": {
+        "ok": false,
+        "ending": "none",
+        "message": "始祖 v12_boss_ancestor_01_gaoyang 缺少真实压制证据，永久寂灭事务已回滚（未产生部分寂灭）。"
+      },
+      "endingReached": "none",
+      "endingLocked": false,
+      "trackerUnchanged": true,
+      "anyTerminated": false
+    },
+    "directUnauthorized": {
+      "ok": false,
+      "code": "NOT_SHATTER_ORIGIN_AUTHORIZED",
+      "message": "永久寂灭仅允许由合法真结局【永久破源（shatter_origin）】结算路径触发。"
+    },
+    "sealDarkness": {
+      "ok": true,
+      "message": "【结局① · 暂封黑暗｜六先贤·诸世镇封】六道先贤残意合鸣，以诸世镇封暂镇黑暗祭坛循环；始祖退回沉眠，永久寂灭未启、铜棺之主未解锁（仍可在补全 11 项条件后单向升级为【永久破源】）。",
+      "ending": "seal_darkness",
+      "anyPermanentlyTerminated": false
+    }
+  }
+}

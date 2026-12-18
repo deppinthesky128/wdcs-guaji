@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "xii-content05-impl-c-authority-map-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-C",
+  "generatedAt": "2026-12-18T18:36:42.602Z",
+  "verificationMethod": "SOURCE_VERIFIED + RUNTIME_VERIFIED（生产代码逐入口核对 + 真实在线/离线战斗驱动）",
+  "records": {
+    "authoritativeFields": [
+      {
+        "field": "volume12.ancestorsTracker[id].suppressedCount",
+        "writtenWhen": "recordV12CombatVictory 仅当真实胜利事件（defeatedBosses + codexKills + 事件未重复 + 首次或已合法复生）时 +1；sanitizeV12AltarAndAncestors 以合法胜利事件/codex/defeatedBosses 为上限收敛",
+        "readWhen": "readiness C11、lifecycle、endgame overview、reward settlement、sanitize",
+        "singleSourceOfTruth": true
+      },
+      {
+        "field": "volume12.ancestorsTracker[id].revivalObservedCount",
+        "writtenWhen": "仅 reconcileV12AncestorRevival 在合法复生到期后 +1（幂等 per respawn key）；首杀/重复击败不增加",
+        "readWhen": "lifecycle、endgame overview、sanitize",
+        "singleSourceOfTruth": true
+      },
+      {
+        "field": "volume12.ancestorsTracker[id].permanentlyTerminated",
+        "writtenWhen": "仅 applyV12AncestorPermanentTermination 原子事务（合法 shatter_origin 真结局 C01–C11 就绪 + 十祖真实胜利事件齐全）",
+        "readWhen": "lifecycle、checkBossAvailability、recordV12CombatVictory、reward settlement、sanitize",
+        "singleSourceOfTruth": true
+      },
+      {
+        "field": "v12AncestorVictoryEvents[]",
+        "writtenWhen": "recordV12CombatVictory（在线 handleMonsterDefeated / 离线 offlineSystem），eventId 稳定；IMPL-C 增加 cycle/revivalCycleConfirmed",
+        "readWhen": "resolveVerifiedV12AncestorVictoryEvents、sanitize、settlement、lifecycle evidence",
+        "singleSourceOfTruth": true
+      },
+      {
+        "field": "volume12.v12AncestorRevivalEvents[]",
+        "writtenWhen": "仅 reconcileV12AncestorRevival（每压制周期最多 1 条）",
+        "readWhen": "sanitizeV12AncestorRevivalEvents、lifecycle overview",
+        "singleSourceOfTruth": true
+      },
+      {
+        "field": "bossRespawns[id]",
+        "writtenWhen": "既有 handleMonsterDefeated（online）与 offlineSystem（offline）：now + getEffectiveRespawnSec(monster)*1000 = now + 5400s*1000；engine gameSpeed 加速扣减；永久寂灭事务删除",
+        "readWhen": "checkBossAvailability、reconcileV12AncestorRevival、lifecycle overview、engine",
+        "singleSourceOfTruth": true,
+        "note": "无第二套复生计时器；1.5× 倍率仅在 getEffectiveRespawnSec 应用一次"
+      }
+    ],
+    "entries": [
+      {
+        "entry": "实际在线战斗完成入口",
+        "location": "src/game/systems/combatSystem.ts#handleMonsterDefeated",
+        "behavior": "设置 bossRespawns=now+eff*1000 → recordV12CombatVictory(victoryEventId=v12_kill_online_${bossId}_${now}_${totalKills}, online_combat) → settleV12C05CombatVictoryRewards"
+      },
+      {
+        "entry": "实际离线战斗结算入口",
+        "location": "src/game/systems/offlineSystem.ts (combat activity branch + victory loop)",
+        "behavior": "bossCheck=checkBossAvailability（含生命周期复生协调与永久寂灭阻断）→ 离线模拟 → 写 bossRespawns → recordV12CombatVictory(v12_kill_offline_...) → settleV12C05CombatVictoryRewards"
+      },
+      {
+        "entry": "实际地图怪物可挑战判定",
+        "location": "src/game/systems/combatSystem.ts#checkBossAvailability",
+        "behavior": "祖先：reconcileV12AncestorRevival + lifecycle 状态门槛（PERMANENTLY_TERMINATED/REVIVAL_COUNTDOWN/SUPPRESSED 拒绝），随后既有 bossRespawns/prereq/authority 检查"
+      },
+      {
+        "entry": "实际 Boss 刷新入口",
+        "location": "combatSystem#getEffectiveRespawnSec (3600*1.5=5400) + handleMonsterDefeated / offlineSystem 写入 bossRespawns",
+        "behavior": "保持既有生产刷新权威，不在模块内乘算 1.5"
+      },
+      {
+        "entry": "实际存档归一化及 Mod 导入入口",
+        "location": "volume12System#cloneVolume12State / ensureV12BadEndingAuthorityNormalized / reconcileV12AuthorityProgress / saveSystem normalize+import",
+        "behavior": "sanitizeV12AltarAndAncestors 清洗 tracker / 胜利事件 / 复生事件 / 真终局永久寂灭；legacy revivalObservedCount 迁移为 legacyRevivalObservedCount；伪造字段 Fail-Closed"
+      },
+      {
+        "entry": "十祖首次压制记录何时生成",
+        "location": "recordV12CombatVictory (isFirstVictory: eventsForAncestor.length===0 && priorSuppressionForLifecycle===0)",
+        "behavior": "写入事件 cycle=1、suppressedCount=1、revivalObservedCount=0、lastSuppressionAt=now；首杀权益 7000 单位由 settle 结算"
+      },
+      {
+        "entry": "十祖重复压制记录何时生成",
+        "location": "recordV12CombatVictory (repeatLegallyRevived = prevSuppressed>=1 && priorObservedFloor>=prevSuppressed)",
+        "behavior": "仅上一压制周期已合法复生观察（revivalObservedCount 或 legacy baseline 达标）且事件未重复、codexKills 足够时写入 cycle=prevSuppressed+1、revivalCycleConfirmed=true、suppressedCount+1；否则拒绝（无事件无奖励）"
+      },
+      {
+        "entry": "bossRespawns 如何判定到期",
+        "location": "checkBossAvailability: respawnAt > resolvedNow → 冷却拒绝；reconcileV12AncestorRevival: now >= respawnAt 且该 respawn key 未观察 → 记 1 次复生观察",
+        "behavior": "仅时间比较，不做 5400 除法派生多次"
+      },
+      {
+        "entry": "revivalObservedCount 何时增加",
+        "location": "仅 reconcileV12AncestorRevival（被 checkBossAvailability / getV12AncestorLifecycleOverview / reconcileV12AuthorityProgress 调用）",
+        "behavior": "每个压制周期/每个 respawn 截止键最多一次；重复 UI 刷新、读档、切图、大跨度离线均幂等"
+      },
+      {
+        "entry": "真结局永久寂灭标志写入",
+        "location": "resolveVolume12Ending(shatter_origin) → applyV12AncestorPermanentTermination 原子事务",
+        "behavior": "十祖全部 permanentlyTerminated=true、permanentlyTerminatedAt=now、删除 bossRespawns、altarFinalBattle.ancestorsTerminated=true；校验失败回滚零部分寂灭"
+      },
+      {
+        "entry": "旧档与 Mod 如何恢复始祖状态",
+        "location": "sanitizeV12AltarAndAncestors / cloneVolume12State / normalize+import",
+        "behavior": "旧档无 lifecycleVersion：旧 revivalObservedCount→legacyRevivalObservedCount，baselineSuppressedCount=旧 suppressedCount，新 revivalObservedCount=0；不自动补发属性权益；Mod OFF→ON 通过既有导出/导入保持"
+      },
+      {
+        "entry": "当前重复权益如何绑定胜利事件",
+        "location": "volume12Content05System#settleV12C05CombatVictoryRewards",
+        "behavior": "重复权益要求真实胜利事件存在、defeatedBosses+codexKills>=2、授权可用、suppressedCount>=2 且 priorObserved>=suppressed-1、事件 revivalCycleConfirmed!==false；按 (sourceId, kill:<eventId>) 幂等"
+      },
+      {
+        "entry": "终局只读规则如何阻断战斗与刷新",
+        "location": "checkGlobalSaveWriteAccess + checkBossAvailability + combatFrame terminated guard + offline checkBossAvailability",
+        "behavior": "坏结局/证据冲突全局只读；真结局 shatter_origin：checkBossAvailability 以 PERMANENTLY_TERMINATED 拒绝、combatFrame 强制结束异常活动、recordV12CombatVictory 不再记录、settle 拒绝重复、离线 bossCheck 不通过"
+      }
+    ]
+  }
+}

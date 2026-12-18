@@ -1,0 +1,741 @@
+{
+  "schemaVersion": "xii-content05-impl-c-victory-entitlement-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-C",
+  "generatedAt": "2026-12-18T18:36:42.602Z",
+  "verificationMethod": "RUNTIME_VERIFIED：E1 面板真实 startCombatActivity + tickCombat 完成十祖首次轮转（10 kills）与完整重复轮转（10 repeat kills）；每周期到期真实 reconcile；权益按真实结算读取",
+  "records": {
+    "firstRotation": [
+      {
+        "ancestorId": "v12_boss_ancestor_01_gaoyang",
+        "panelId": "E1",
+        "killed": true,
+        "ttkSec": 54.6,
+        "killTimeMs": 1797574654600,
+        "deadlineMs": 1797580054600,
+        "deadlineDeltaMs": 5400000,
+        "trackerAfterKill": {
+          "suppressedCount": 1,
+          "revivalObservedCount": 0,
+          "permanentlyTerminated": false,
+          "lifecycleVersion": 2,
+          "legacyRevivalObservedCount": 0,
+          "baselineSuppressedCount": 0,
+          "revivalObservedCycle": 0,
+          "lastSuppressionAt": 1797574654600
+        },
+        "victoryEvent": {
+          "eventId": "v12_kill_online_v12_boss_ancestor_01_gaoyang_1797574654600_1",
+          "ancestorId": "v12_boss_ancestor_01_gaoyang",
+          "source": "online_combat",
+          "timestamp": 1797574654600,
+          "cycle": 1,
+          "revivalCycleConfirmed": false
+        },
+        "firstEntitlement": {
+          "sourceId": "c05_ledger_v12_boss_ancestor_01_gaoyang_first",
+          "amountUnits": 7000,
+          "eventId": "once:c05_ledger_v12_boss_ancestor_01_gaoyang_first"
+        },
+        "revivalReconcile": {
+          "observedIds": [
+            "v12_boss_ancestor_01_gaoyang"
+          ],
+          "state": "RECONSTITUTING",
+          "observed": 1
+        }
+      },
+      {
+        "ancestorId": "v12_boss_ancestor_02_cangyuan",
+        "panelId": "E1",
+        "killed": true,
+        "ttkSec": 48,
+        "killTimeMs": 1797580107600,
+        "deadlineMs": 1797585507600,
+        "deadlineDeltaMs": 5400000,
+        "trackerAfterKill": {
+          "suppressedCount": 1,
+          "revivalObservedCount": 0,
+          "permanentlyTerminated": false,
+          "lifecycleVersion": 2,
+          "legacyRevivalObservedCount": 0,
+          "baselineSuppressedCount": 0,
+          "revivalObservedCycle": 0,
+          "lastSuppressionAt": 1797580107600
+        },
+        "victoryEvent": {
+          "eventId": "v12_kill_online_v12_boss_ancestor_02_cangyuan_1797580107600_2",
+          "ancestorId": "v12_boss_ancestor_02_cangyuan",
+          "source": "online_combat",
+          "timestamp": 1797580107600,
+          "cycle": 1,
+          "revivalCycleConfirmed": false
+        },
+        "firstEntitlement": {
+          "sourceId": "c05_ledger_v12_boss_ancestor_02_cangyuan_first",
+          "amountUnits": 7000,
+          "eventId": "once:c05_ledger_v12_boss_ancestor_02_cangyuan_first"
+        },
+        "revivalReconcile": {
+          "observedIds": [
+            "v12_boss_ancestor_02_cangyuan"
+          ],
+          "state": "RECONSTITUTING",
+          "observed": 1
+        }
+      },
+      {
+        "ancestorId": "v12_boss_ancestor_03_moshu",
+        "panelId": "E1",
+        "killed": true,
+        "ttkSec": 48.7,
+        "killTimeMs": 1797585561300,
+        "deadlineMs": 1797590961300,
+        "deadlineDeltaMs": 5400000,
+        "trackerAfterKill": {
+          "suppressedCount": 1,
+          "revivalObservedCount": 0,
+          "permanentlyTerminated": false,
+          "lifecycleVersion": 2,
+          "legacyRevivalObservedCount": 0,
+          "baselineSuppressedCount": 0,
+          "revivalObservedCycle": 0,
+          "lastSuppressionAt": 1797585561300
+        },
+        "victoryEvent": {
+          "eventId": "v12_kill_online_v12_boss_ancestor_03_moshu_1797585561300_3",
+          "ancestorId": "v12_boss_ancestor_03_moshu",
+          "source": "online_combat",
+          "timestamp": 1797585561300,
+          "cycle": 1,
+          "revivalCycleConfirmed": false
+        },
+        "firstEntitlement": {
+          "sourceId": "c05_ledger_v12_boss_ancestor_03_moshu_first",
+          "amountUnits": 7000,
+          "eventId": "once:c05_ledger_v12_boss_ancestor_03_moshu_first"
+        },
+        "revivalReconcile": {
+          "observedIds": [
+            "v12_boss_ancestor_03_moshu"
+          ],
+          "state": "RECONSTITUTING",
+          "observed": 1
+        }
+      },
+      {
+        "ancestorId": "v12_boss_ancestor_04_qijin",
+        "panelId": "E1",
+        "killed": true,
+        "ttkSec": 59.9,
+        "killTimeMs": 1797591026200,
+        "deadlineMs": 1797596426200,
+        "deadlineDeltaMs": 5400000,
+        "trackerAfterKill": {
+          "suppressedCount": 1,
+          "revivalObservedCount": 0,
+          "permanentlyTerminated": false,
+          "lifecycleVersion": 2,
+          "legacyRevivalObservedCount": 0,
+          "baselineSuppressedCount": 0,
+          "revivalObservedCycle": 0,
+          "lastSuppressionAt": 1797591026200
+        },
+        "victoryEvent": {
+          "eventId": "v12_kill_online_v12_boss_ancestor_04_qijin_1797591026200_4",
+          "ancestorId": "v12_boss_ancestor_04_qijin",
+          "source": "online_combat",
+          "timestamp": 1797591026200,
+          "cycle": 1,
+          "revivalCycleConfirmed": false
+        },
+        "firstEntitlement": {
+          "sourceId": "c05_ledger_v12_boss_ancestor_04_qijin_first",
+          "amountUnits": 7000,
+          "eventId": "once:c05_ledger_v12_boss_ancestor_04_qijin_first"
+        },
+        "revivalReconcile": {
+          "observedIds": [
+            "v12_boss_ancestor_04_qijin"
+          ],
+          "state": "RECONSTITUTING",
+          "observed": 1
+        }
+      },
+      {
+        "ancestorId": "v12_boss_ancestor_05_huanyou",
+        "panelId": "E1",
+        "killed": true,
+        "ttkSec": 59.5,
+        "killTimeMs": 1797596490700,
+        "deadlineMs": 1797601890700,
+        "deadlineDeltaMs": 5400000,
+        "trackerAfterKill": {
+          "suppressedCount": 1,
+          "revivalObservedCount": 0,
+          "permanentlyTerminated": false,
+          "lifecycleVersion": 2,
+          "legacyRevivalObservedCount": 0,
+          "baselineSuppressedCount": 0,
+          "revivalObservedCycle": 0,
+          "lastSuppressionAt": 1797596490700
+        },
+        "victoryEvent": {
+          "eventId": "v12_kill_online_v12_boss_ancestor_05_huanyou_1797596490700_5",
+          "ancestorId": "v12_boss_ancestor_05_huanyou",
+          "source": "online_combat",
+          "timestamp": 1797596490700,
+          "cycle": 1,
+          "revivalCycleConfirmed": false
+        },
+        "firstEntitlement": {
+          "sourceId": "c05_ledger_v12_boss_ancestor_05_huanyou_first",
+          "amountUnits": 7000,
+          "eventId": "once:c05_ledger_v12_boss_ancestor_05_huanyou_first"
+        },
+        "revivalReconcile": {
+          "observedIds": [
+            "v12_boss_ancestor_05_huanyou"
+          ],
+          "state": "RECONSTITUTING",
+          "observed": 1
+        }
+      },
+      {
+        "ancestorId": "v12_boss_ancestor_06_loushang",
+        "panelId": "E1",
+        "killed": true,
+        "ttkSec": 61.3,
+        "killTimeMs": 1797601957000,
+        "deadlineMs": 1797607357000,
+        "deadlineDeltaMs": 5400000,
+        "trackerAfterKill": {
+          "suppressedCount": 1,
+          "revivalObservedCount": 0,
+          "permanentlyTerminated": false,
+          "lifecycleVersion": 2,
+          "legacyRevivalObservedCount": 0,
+          "baselineSuppressedCount": 0,
+          "revivalObservedCycle": 0,
+          "lastSuppressionAt": 1797601957000
+        },
+        "victoryEvent": {
+          "eventId": "v12_kill_online_v12_boss_ancestor_06_loushang_1797601957000_6",
+          "ancestorId": "v12_boss_ancestor_06_loushang",
+          "source": "online_combat",
+          "timestamp": 1797601957000,
+          "cycle": 1,
+          "revivalCycleConfirmed": false
+        },
+        "firstEntitlement": {
+          "sourceId": "c05_ledger_v12_boss_ancestor_06_loushang_first",
+          "amountUnits": 7000,
+          "eventId": "once:c05_ledger_v12_boss_ancestor_06_loushang_first"
+        },
+        "revivalReconcile": {
+          "observedIds": [
+            "v12_boss_ancestor_06_loushang"
+          ],
+          "state": "RECONSTITUTING",
+          "observed": 1
+        }
+      },
+      {
+        "ancestorId": "v12_boss_ancestor_07_mingyan",
+        "panelId": "E1",
+        "killed": true,
+        "ttkSec": 70.4,
+        "killTimeMs": 1797607432400,
+        "deadlineMs": 1797612832400,
+        "deadlineDeltaMs": 5400000,
+        "trackerAfterKill": {
+          "suppressedCount": 1,
+          "revivalObservedCount": 0,
+          "permanentlyTerminated": false,
+          "lifecycleVersion": 2,
+          "legacyRevivalObservedCount": 0,
+          "baselineSuppressedCount": 0,
+          "revivalObservedCycle": 0,
+          "lastSuppressionAt": 1797607432400
+        },
+        "victoryEvent": {
+          "eventId": "v12_kill_online_v12_boss_ancestor_07_mingyan_1797607432400_7",
+          "ancestorId": "v12_boss_ancestor_07_mingyan",
+          "source": "online_combat",
+          "timestamp": 1797607432400,
+          "cycle": 1,
+          "revivalCycleConfirmed": false
+        },
+        "firstEntitlement": {
+          "sourceId": "c05_ledger_v12_boss_ancestor_07_mingyan_first",
+          "amountUnits": 7000,
+          "eventId": "once:c05_ledger_v12_boss_ancestor_07_mingyan_first"
+        },
+        "revivalReconcile": {
+          "observedIds": [
+            "v12_boss_ancestor_07_mingyan"
+          ],
+          "state": "RECONSTITUTING",
+          "observed": 1
+        }
+      },
+      {
+        "ancestorId": "v12_boss_ancestor_08_xue",
+        "panelId": "E1",
+        "killed": true,
+        "ttkSec": 79.1,
+        "killTimeMs": 1797612916500,
+        "deadlineMs": 1797618316500,
+        "deadlineDeltaMs": 5400000,
+        "trackerAfterKill": {
+          "suppressedCount": 1,
+          "revivalObservedCount": 0,
+          "permanentlyTerminated": false,
+          "lifecycleVersion": 2,
+          "legacyRevivalObservedCount": 0,
+          "baselineSuppressedCount": 0,
+          "revivalObservedCycle": 0,
+          "lastSuppressionAt": 1797612916500
+        },
+        "victoryEvent": {
+          "eventId": "v12_kill_online_v12_boss_ancestor_08_xue_1797612916500_8",
+          "ancestorId": "v12_boss_ancestor_08_xue",
+          "source": "online_combat",
+          "timestamp": 1797612916500,
+          "cycle": 1,
+          "revivalCycleConfirmed": false
+        },
+        "firstEntitlement": {
+          "sourceId": "c05_ledger_v12_boss_ancestor_08_xue_first",
+          "amountUnits": 7000,
+          "eventId": "once:c05_ledger_v12_boss_ancestor_08_xue_first"
+        },
+        "revivalReconcile": {
+          "observedIds": [
+            "v12_boss_ancestor_08_xue"
+          ],
+          "state": "RECONSTITUTING",
+          "observed": 1
+        }
+      },
+      {
+        "ancestorId": "v12_boss_ancestor_09_chaoji",
+        "panelId": "E1",
+        "killed": true,
+        "ttkSec": 82.3,
+        "killTimeMs": 1797618403800,
+        "deadlineMs": 1797623803800,
+        "deadlineDeltaMs": 5400000,
+        "trackerAfterKill": {
+          "suppressedCount": 1,
+          "revivalObservedCount": 0,
+          "permanentlyTerminated": false,
+          "lifecycleVersion": 2,
+          "legacyRevivalObservedCount": 0,
+          "baselineSuppressedCount": 0,
+          "revivalObservedCycle": 0,
+          "lastSuppressionAt": 1797618403800
+        },
+        "victoryEvent": {
+          "eventId": "v12_kill_online_v12_boss_ancestor_09_chaoji_1797618403800_9",
+          "ancestorId": "v12_boss_ancestor_09_chaoji",
+          "source": "online_combat",
+          "timestamp": 1797618403800,
+          "cycle": 1,
+          "revivalCycleConfirmed": false
+        },
+        "firstEntitlement": {
+          "sourceId": "c05_ledger_v12_boss_ancestor_09_chaoji_first",
+          "amountUnits": 7000,
+          "eventId": "once:c05_ledger_v12_boss_ancestor_09_chaoji_first"
+        },
+        "revivalReconcile": {
+          "observedIds": [
+            "v12_boss_ancestor_09_chaoji"
+          ],
+          "state": "RECONSTITUTING",
+          "observed": 1
+        }
+      },
+      {
+        "ancestorId": "v12_boss_ancestor_10_kuihuang",
+        "panelId": "E1",
+        "killed": true,
+        "ttkSec": 71.8,
+        "killTimeMs": 1797623880600,
+        "deadlineMs": 1797629280600,
+        "deadlineDeltaMs": 5400000,
+        "trackerAfterKill": {
+          "suppressedCount": 1,
+          "revivalObservedCount": 0,
+          "permanentlyTerminated": false,
+          "lifecycleVersion": 2,
+          "legacyRevivalObservedCount": 0,
+          "baselineSuppressedCount": 0,
+          "revivalObservedCycle": 0,
+          "lastSuppressionAt": 1797623880600
+        },
+        "victoryEvent": {
+          "eventId": "v12_kill_online_v12_boss_ancestor_10_kuihuang_1797623880600_10",
+          "ancestorId": "v12_boss_ancestor_10_kuihuang",
+          "source": "online_combat",
+          "timestamp": 1797623880600,
+          "cycle": 1,
+          "revivalCycleConfirmed": false
+        },
+        "firstEntitlement": {
+          "sourceId": "c05_ledger_v12_boss_ancestor_10_kuihuang_first",
+          "amountUnits": 7000,
+          "eventId": "once:c05_ledger_v12_boss_ancestor_10_kuihuang_first"
+        },
+        "revivalReconcile": {
+          "observedIds": [
+            "v12_boss_ancestor_10_kuihuang"
+          ],
+          "state": "RECONSTITUTING",
+          "observed": 1
+        }
+      }
+    ],
+    "repeatRotation": [
+      {
+        "ancestorId": "v12_boss_ancestor_01_gaoyang",
+        "killed": true,
+        "ttkSec": 50.4,
+        "trackerAfterRepeat": {
+          "suppressedCount": 2,
+          "revivalObservedCount": 1,
+          "permanentlyTerminated": false,
+          "lifecycleVersion": 2,
+          "legacyRevivalObservedCount": 0,
+          "baselineSuppressedCount": 0,
+          "revivalObservedCycle": 1,
+          "lastSuppressionAt": 1797629336000,
+          "lastObservedRespawnKey": 1797580054600
+        },
+        "repeatEvent": {
+          "eventId": "v12_kill_online_v12_boss_ancestor_01_gaoyang_1797629336000_11",
+          "ancestorId": "v12_boss_ancestor_01_gaoyang",
+          "source": "online_combat",
+          "timestamp": 1797629336000,
+          "cycle": 2,
+          "revivalCycleConfirmed": true
+        },
+        "repeatEntitlement": {
+          "sourceId": "c05_ledger_v12_boss_ancestor_01_gaoyang_repeat",
+          "amountUnits": 280,
+          "eventId": "kill:v12_kill_online_v12_boss_ancestor_01_gaoyang_1797629336000_11"
+        },
+        "firstCount": 1
+      },
+      {
+        "ancestorId": "v12_boss_ancestor_02_cangyuan",
+        "killed": true,
+        "ttkSec": 48.3,
+        "trackerAfterRepeat": {
+          "suppressedCount": 2,
+          "revivalObservedCount": 1,
+          "permanentlyTerminated": false,
+          "lifecycleVersion": 2,
+          "legacyRevivalObservedCount": 0,
+          "baselineSuppressedCount": 0,
+          "revivalObservedCycle": 1,
+          "lastSuppressionAt": 1797629389300,
+          "lastObservedRespawnKey": 1797585507600
+        },
+        "repeatEvent": {
+          "eventId": "v12_kill_online_v12_boss_ancestor_02_cangyuan_1797629389300_12",
+          "ancestorId": "v12_boss_ancestor_02_cangyuan",
+          "source": "online_combat",
+          "timestamp": 1797629389300,
+          "cycle": 2,
+          "revivalCycleConfirmed": true
+        },
+        "repeatEntitlement": {
+          "sourceId": "c05_ledger_v12_boss_ancestor_02_cangyuan_repeat",
+          "amountUnits": 290,
+          "eventId": "kill:v12_kill_online_v12_boss_ancestor_02_cangyuan_1797629389300_12"
+        },
+        "firstCount": 1
+      },
+      {
+        "ancestorId": "v12_boss_ancestor_03_moshu",
+        "killed": true,
+        "ttkSec": 48.7,
+        "trackerAfterRepeat": {
+          "suppressedCount": 2,
+          "revivalObservedCount": 1,
+          "permanentlyTerminated": false,
+          "lifecycleVersion": 2,
+          "legacyRevivalObservedCount": 0,
+          "baselineSuppressedCount": 0,
+          "revivalObservedCycle": 1,
+          "lastSuppressionAt": 1797629443000,
+          "lastObservedRespawnKey": 1797590961300
+        },
+        "repeatEvent": {
+          "eventId": "v12_kill_online_v12_boss_ancestor_03_moshu_1797629443000_13",
+          "ancestorId": "v12_boss_ancestor_03_moshu",
+          "source": "online_combat",
+          "timestamp": 1797629443000,
+          "cycle": 2,
+          "revivalCycleConfirmed": true
+        },
+        "repeatEntitlement": {
+          "sourceId": "c05_ledger_v12_boss_ancestor_03_moshu_repeat",
+          "amountUnits": 300,
+          "eventId": "kill:v12_kill_online_v12_boss_ancestor_03_moshu_1797629443000_13"
+        },
+        "firstCount": 1
+      },
+      {
+        "ancestorId": "v12_boss_ancestor_04_qijin",
+        "killed": true,
+        "ttkSec": 55,
+        "trackerAfterRepeat": {
+          "suppressedCount": 2,
+          "revivalObservedCount": 1,
+          "permanentlyTerminated": false,
+          "lifecycleVersion": 2,
+          "legacyRevivalObservedCount": 0,
+          "baselineSuppressedCount": 0,
+          "revivalObservedCycle": 1,
+          "lastSuppressionAt": 1797629503000,
+          "lastObservedRespawnKey": 1797596426200
+        },
+        "repeatEvent": {
+          "eventId": "v12_kill_online_v12_boss_ancestor_04_qijin_1797629503000_14",
+          "ancestorId": "v12_boss_ancestor_04_qijin",
+          "source": "online_combat",
+          "timestamp": 1797629503000,
+          "cycle": 2,
+          "revivalCycleConfirmed": true
+        },
+        "repeatEntitlement": {
+          "sourceId": "c05_ledger_v12_boss_ancestor_04_qijin_repeat",
+          "amountUnits": 320,
+          "eventId": "kill:v12_kill_online_v12_boss_ancestor_04_qijin_1797629503000_14"
+        },
+        "firstCount": 1
+      },
+      {
+        "ancestorId": "v12_boss_ancestor_05_huanyou",
+        "killed": true,
+        "ttkSec": 58.5,
+        "trackerAfterRepeat": {
+          "suppressedCount": 2,
+          "revivalObservedCount": 1,
+          "permanentlyTerminated": false,
+          "lifecycleVersion": 2,
+          "legacyRevivalObservedCount": 0,
+          "baselineSuppressedCount": 0,
+          "revivalObservedCycle": 1,
+          "lastSuppressionAt": 1797629566500,
+          "lastObservedRespawnKey": 1797601890700
+        },
+        "repeatEvent": {
+          "eventId": "v12_kill_online_v12_boss_ancestor_05_huanyou_1797629566500_15",
+          "ancestorId": "v12_boss_ancestor_05_huanyou",
+          "source": "online_combat",
+          "timestamp": 1797629566500,
+          "cycle": 2,
+          "revivalCycleConfirmed": true
+        },
+        "repeatEntitlement": {
+          "sourceId": "c05_ledger_v12_boss_ancestor_05_huanyou_repeat",
+          "amountUnits": 330,
+          "eventId": "kill:v12_kill_online_v12_boss_ancestor_05_huanyou_1797629566500_15"
+        },
+        "firstCount": 1
+      },
+      {
+        "ancestorId": "v12_boss_ancestor_06_loushang",
+        "killed": true,
+        "ttkSec": 59.9,
+        "trackerAfterRepeat": {
+          "suppressedCount": 2,
+          "revivalObservedCount": 1,
+          "permanentlyTerminated": false,
+          "lifecycleVersion": 2,
+          "legacyRevivalObservedCount": 0,
+          "baselineSuppressedCount": 0,
+          "revivalObservedCycle": 1,
+          "lastSuppressionAt": 1797629631400,
+          "lastObservedRespawnKey": 1797607357000
+        },
+        "repeatEvent": {
+          "eventId": "v12_kill_online_v12_boss_ancestor_06_loushang_1797629631400_16",
+          "ancestorId": "v12_boss_ancestor_06_loushang",
+          "source": "online_combat",
+          "timestamp": 1797629631400,
+          "cycle": 2,
+          "revivalCycleConfirmed": true
+        },
+        "repeatEntitlement": {
+          "sourceId": "c05_ledger_v12_boss_ancestor_06_loushang_repeat",
+          "amountUnits": 340,
+          "eventId": "kill:v12_kill_online_v12_boss_ancestor_06_loushang_1797629631400_16"
+        },
+        "firstCount": 1
+      },
+      {
+        "ancestorId": "v12_boss_ancestor_07_mingyan",
+        "killed": true,
+        "ttkSec": 72.8,
+        "trackerAfterRepeat": {
+          "suppressedCount": 2,
+          "revivalObservedCount": 1,
+          "permanentlyTerminated": false,
+          "lifecycleVersion": 2,
+          "legacyRevivalObservedCount": 0,
+          "baselineSuppressedCount": 0,
+          "revivalObservedCycle": 1,
+          "lastSuppressionAt": 1797629709200,
+          "lastObservedRespawnKey": 1797612832400
+        },
+        "repeatEvent": {
+          "eventId": "v12_kill_online_v12_boss_ancestor_07_mingyan_1797629709200_17",
+          "ancestorId": "v12_boss_ancestor_07_mingyan",
+          "source": "online_combat",
+          "timestamp": 1797629709200,
+          "cycle": 2,
+          "revivalCycleConfirmed": true
+        },
+        "repeatEntitlement": {
+          "sourceId": "c05_ledger_v12_boss_ancestor_07_mingyan_repeat",
+          "amountUnits": 360,
+          "eventId": "kill:v12_kill_online_v12_boss_ancestor_07_mingyan_1797629709200_17"
+        },
+        "firstCount": 1
+      },
+      {
+        "ancestorId": "v12_boss_ancestor_08_xue",
+        "killed": true,
+        "ttkSec": 77,
+        "trackerAfterRepeat": {
+          "suppressedCount": 2,
+          "revivalObservedCount": 1,
+          "permanentlyTerminated": false,
+          "lifecycleVersion": 2,
+          "legacyRevivalObservedCount": 0,
+          "baselineSuppressedCount": 0,
+          "revivalObservedCycle": 1,
+          "lastSuppressionAt": 1797629791200,
+          "lastObservedRespawnKey": 1797618316500
+        },
+        "repeatEvent": {
+          "eventId": "v12_kill_online_v12_boss_ancestor_08_xue_1797629791200_18",
+          "ancestorId": "v12_boss_ancestor_08_xue",
+          "source": "online_combat",
+          "timestamp": 1797629791200,
+          "cycle": 2,
+          "revivalCycleConfirmed": true
+        },
+        "repeatEntitlement": {
+          "sourceId": "c05_ledger_v12_boss_ancestor_08_xue_repeat",
+          "amountUnits": 380,
+          "eventId": "kill:v12_kill_online_v12_boss_ancestor_08_xue_1797629791200_18"
+        },
+        "firstCount": 1
+      },
+      {
+        "ancestorId": "v12_boss_ancestor_09_chaoji",
+        "killed": true,
+        "ttkSec": 81.6,
+        "trackerAfterRepeat": {
+          "suppressedCount": 2,
+          "revivalObservedCount": 1,
+          "permanentlyTerminated": false,
+          "lifecycleVersion": 2,
+          "legacyRevivalObservedCount": 0,
+          "baselineSuppressedCount": 0,
+          "revivalObservedCycle": 1,
+          "lastSuppressionAt": 1797629877800,
+          "lastObservedRespawnKey": 1797623803800
+        },
+        "repeatEvent": {
+          "eventId": "v12_kill_online_v12_boss_ancestor_09_chaoji_1797629877800_19",
+          "ancestorId": "v12_boss_ancestor_09_chaoji",
+          "source": "online_combat",
+          "timestamp": 1797629877800,
+          "cycle": 2,
+          "revivalCycleConfirmed": true
+        },
+        "repeatEntitlement": {
+          "sourceId": "c05_ledger_v12_boss_ancestor_09_chaoji_repeat",
+          "amountUnits": 400,
+          "eventId": "kill:v12_kill_online_v12_boss_ancestor_09_chaoji_1797629877800_19"
+        },
+        "firstCount": 1
+      },
+      {
+        "ancestorId": "v12_boss_ancestor_10_kuihuang",
+        "killed": true,
+        "ttkSec": 73.2,
+        "trackerAfterRepeat": {
+          "suppressedCount": 2,
+          "revivalObservedCount": 1,
+          "permanentlyTerminated": false,
+          "lifecycleVersion": 2,
+          "legacyRevivalObservedCount": 0,
+          "baselineSuppressedCount": 0,
+          "revivalObservedCycle": 1,
+          "lastSuppressionAt": 1797629956000,
+          "lastObservedRespawnKey": 1797629280600
+        },
+        "repeatEvent": {
+          "eventId": "v12_kill_online_v12_boss_ancestor_10_kuihuang_1797629956000_20",
+          "ancestorId": "v12_boss_ancestor_10_kuihuang",
+          "source": "online_combat",
+          "timestamp": 1797629956000,
+          "cycle": 2,
+          "revivalCycleConfirmed": true
+        },
+        "repeatEntitlement": {
+          "sourceId": "c05_ledger_v12_boss_ancestor_10_kuihuang_repeat",
+          "amountUnits": 450,
+          "eventId": "kill:v12_kill_online_v12_boss_ancestor_10_kuihuang_1797629956000_20"
+        },
+        "firstCount": 1
+      }
+    ],
+    "totals": {
+      "firstUnits": 70000,
+      "repeatUnits": 3450,
+      "repeatPoints": 345,
+      "finalTotalUnits": 73450,
+      "entitlementCount": 20,
+      "firstEntitlementDuplicated": false,
+      "repeatEventIdUnique": true,
+      "expectedRepeatUnitsByOrder": [
+        280,
+        290,
+        300,
+        320,
+        330,
+        340,
+        360,
+        380,
+        400,
+        450
+      ],
+      "expectedRepeatPointsByOrder": [
+        28,
+        29,
+        30,
+        32,
+        33,
+        34,
+        36,
+        38,
+        40,
+        45
+      ]
+    },
+    "policyChecks": {
+      "firstNeverDuplicated": true,
+      "repeatLegalRevivalRequired": true,
+      "killDoesNotIncrementRevivalObserved": true,
+      "no13000Reward": true
+    }
+  }
+}

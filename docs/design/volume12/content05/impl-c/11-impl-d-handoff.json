@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "xii-content05-impl-c-impl-d-handoff-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-C",
+  "generatedAt": "2026-12-18T18:36:42.602Z",
+  "records": {
+    "implementedInImplC": [
+      "十祖六态生命周期（AVAILABLE/IN_COMBAT/SUPPRESSED/REVIVAL_COUNTDOWN/RECONSTITUTING/PERMANENTLY_TERMINATED），仅派生自权威字段",
+      "5400s 独立刷新复生与合法复生观察（reconcileV12AncestorRevival，幂等，单计时器 bossRespawns）",
+      "首次/重复压制与权益绑定：首杀不增加复生观察，重复需合法复生 + 事件 cycle/revivalCycleConfirmed",
+      "永久寂灭原子事务 applyV12AncestorPermanentTermination 绑定 shatter_origin C01–C11，失败回滚零部分寂灭",
+      "旧档迁移（legacyRevivalObservedCount、baselineSuppressedCount）与伪造字段/截止时间清洗",
+      "UI 十祖生灭录 v12-c05-ancestor-lifecycle-panel（SSR verified）",
+      "真实十祖首次/重复轮转与调度经济资产"
+    ],
+    "handedToImplD": [
+      "高原意识本体新机制/阶段与战斗接入（禁止提前实施）",
+      "四源祭柱 HP/破源窗口常量/祭坛节点新机制保持原样",
+      "永久寂灭 13,000 点、真结局 13,000 点、四柱 6,400 点、高原意识 6,500 点奖励的正式发放",
+      "高原意识首通与四柱首通权益类别（altar_node_first/boss_terminal_once/terminal_true_ending_tx）激活"
+    ],
+    "contract": {
+      "lifecycleModule": "src/game/systems/volume12AncestorLifecycleSystem.ts",
+      "immortalTermination": "applyV12AncestorPermanentTermination(state, now)，仅真结局 shatter_origin 合法路径可成功",
+      "revivalEvents": "volume12.v12AncestorRevivalEvents[]，每周期 1 条",
+      "respawnAuthority": "state.bossRespawns[id] = killTime + 5400*1000（唯一计时器，不新增第二套）",
+      "noBoundaryCrossing": [
+        "不新增 C12",
+        "不修改 C01–C11",
+        "不修改 SEAL_R1–R6",
+        "不修改四源祭柱与破源窗口常量",
+        "不提前实施高原意识本体新机制"
+      ]
+    },
+    "budgetAnchors": {
+      "oncePointsTotal": 34730,
+      "activeOncePoints": 8830,
+      "inactiveOncePoints": 25900,
+      "trueEndingPermanentTerminationNotReleased": 13000
+    }
+  }
+}

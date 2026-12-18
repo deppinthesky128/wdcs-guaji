@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "xii-content05-impl-c-timing-verification-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-C",
+  "generatedAt": "2026-12-18T18:36:42.602Z",
+  "verificationMethod": "RUNTIME_VERIFIED：真实 E1 面板在线 tickCombat 击杀 → bossRespawns 5400s → checkBossAvailability 冷却拒绝 → reconcile 到期观察 → 幂等/长离线/时钟回拨验证",
+  "records": {
+    "singleTimerRule": "仅沿用 bossRespawns[id] = killTime + 5400*1000；未新增第二套计时器；未重复乘算 1.5×（getEffectiveRespawnSec 仅一次）",
+    "timing": {
+      "bossId": "v12_boss_ancestor_01_gaoyang",
+      "panelId": "E1",
+      "killed": true,
+      "ttkSec": 54.6,
+      "elapsedMs": 54600,
+      "respawnDeadlineMs": 1797579055600,
+      "killedAtMs": 1797573655600,
+      "deadlineDeltaMs": 5400000,
+      "effectiveRespawnSec": 5400,
+      "getEffectiveRespawnSec": 5400,
+      "afterKill": {
+        "state": "REVIVAL_COUNTDOWN",
+        "suppressedCount": 1,
+        "revivalObservedCount": 0,
+        "remainingSec": 5400,
+        "eligible": false
+      },
+      "cooldownChallenge": {
+        "ok": false,
+        "reason": "该始祖正在复生冷却中，剩余 5200 秒。"
+      },
+      "beforeDeadline": {
+        "state": "REVIVAL_COUNTDOWN",
+        "remainingSec": 1
+      },
+      "atDeadlinePlus1s": {
+        "changed": true,
+        "observedIds": [
+          "v12_boss_ancestor_01_gaoyang"
+        ],
+        "newEvents": [
+          {
+            "eventId": "v12_revival_v12_boss_ancestor_01_gaoyang_cycle_1_1797579055600",
+            "ancestorId": "v12_boss_ancestor_01_gaoyang",
+            "cycle": 1,
+            "timestamp": 1797579056600,
+            "source": "runtime_reconcile"
+          }
+        ],
+        "state": "RECONSTITUTING",
+        "revivalObservedCount": 1,
+        "eligible": true
+      },
+      "idempotentSecondReconcile": {
+        "changed": false,
+        "observedIds": [],
+        "observed": 1,
+        "revivalEvents": 1
+      },
+      "longOfflineJump10d": {
+        "observed": 1,
+        "revivalEvents": 1
+      },
+      "clockRollback": {
+        "state": "REVIVAL_COUNTDOWN",
+        "remainingSec": 3600,
+        "observed": 1
+      }
+    },
+    "independentDeadline": {
+      "ancestors": [
+        {
+          "id": "v12_boss_ancestor_01_gaoyang",
+          "suppressed": 1,
+          "deadline": 1797579059600
+        },
+        {
+          "id": "v12_boss_ancestor_02_cangyuan",
+          "suppressed": 1,
+          "deadline": 1797579407600
+        }
+      ],
+      "independent": true,
+      "observedAtFirstDeadline": [
+        {
+          "id": "v12_boss_ancestor_01_gaoyang",
+          "state": "RECONSTITUTING",
+          "observed": 1,
+          "remaining": 0
+        },
+        {
+          "id": "v12_boss_ancestor_02_cangyuan",
+          "state": "REVIVAL_COUNTDOWN",
+          "observed": 0,
+          "remaining": 348
+        }
+      ]
+    },
+    "findings": [
+      "冷却挑战被拒绝并返回剩余秒",
+      "到期后且仅在到期后产生 1 次复生观察事件",
+      "同一 respawn 键重复协调/UI 刷新幂等",
+      "10 天离线跳跃不产生额外复生事件",
+      "时钟回拨不触发复生、剩余时间增大"
+    ]
+  }
+}

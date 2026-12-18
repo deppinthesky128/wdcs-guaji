@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "xii-content05-impl-c-legacy-migration-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-C",
+  "generatedAt": "2026-12-18T18:36:42.602Z",
+  "verificationMethod": "RUNTIME_VERIFIED：旧版 tracker（无 lifecycleVersion，旧 revivalObservedCount 实际代表击败次数）→ reconcile/sanitize 迁移；伪造输入清洗；JSON 往返",
+  "records": {
+    "legacyBefore": {
+      "tracker": {
+        "suppressedCount": 3,
+        "revivalObservedCount": 3,
+        "permanentlyTerminated": true
+      },
+      "entitlements": 0
+    },
+    "legacyAfter": {
+      "tracker": {
+        "suppressedCount": 3,
+        "revivalObservedCount": 0,
+        "permanentlyTerminated": false,
+        "lifecycleVersion": 2,
+        "legacyRevivalObservedCount": 3,
+        "baselineSuppressedCount": 3,
+        "revivalObservedCycle": 3
+      },
+      "entitlements": 0,
+      "victoryEvents": 3
+    },
+    "forgedRevivalCleanCount": 1,
+    "forgedVictoryCleanCount": 2,
+    "jsonRoundtrip": {
+      "ok": true,
+      "tracker": {
+        "suppressedCount": 3,
+        "revivalObservedCount": 0,
+        "permanentlyTerminated": false,
+        "lifecycleVersion": 2,
+        "legacyRevivalObservedCount": 3,
+        "baselineSuppressedCount": 3,
+        "revivalObservedCycle": 3
+      }
+    }
+  }
+}

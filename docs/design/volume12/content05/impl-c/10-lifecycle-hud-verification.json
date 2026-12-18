@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "xii-content05-impl-c-hud-verification-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-C",
+  "generatedAt": "2026-12-18T18:36:42.602Z",
+  "verificationMethod": "React renderToStaticMarkup SSR + 生产 getV12AncestorLifecycleOverview",
+  "records": {
+    "ssrVerified": true,
+    "browserVerified": false,
+    "checks": {
+      "panelPresent": true,
+      "titlePresent": true,
+      "rowPresent": true,
+      "countdownLabelRendered": true,
+      "challengeButtonDisabledInCooldown": true,
+      "summaryMatchesAuthority": true,
+      "endingBannerRendered": true,
+      "noFakeRepeatRewardAfterEnding": true,
+      "noIndependentUiTimer": true
+    },
+    "overviewSnapshot": {
+      "summary": {
+        "total": 10,
+        "suppressedHistory": 1,
+        "challengeEligible": 9,
+        "inCombat": 0,
+        "revivalCountdown": 1,
+        "permanentlyTerminated": 0,
+        "available": 9,
+        "reconstituting": 0,
+        "suppressedPending": 0
+      },
+      "cooldownEntry": {
+        "id": "v12_boss_ancestor_01_gaoyang",
+        "state": "REVIVAL_COUNTDOWN",
+        "label": "复生中",
+        "remainingSec": 5355,
+        "challengeEligible": false,
+        "reason": "该始祖正在复生冷却中，剩余 5355 秒。",
+        "firstSettled": true,
+        "repeatPoints": 28
+      }
+    },
+    "limitation": "真实浏览器目视/交互验证未执行；本阶段以 React SSR + 生产权威 overview 校验锚定。"
+  }
+}

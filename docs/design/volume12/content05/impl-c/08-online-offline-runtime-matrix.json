@@ -1,0 +1,294 @@
+{
+  "schemaVersion": "xii-content05-impl-c-runtime-matrix-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-C",
+  "generatedAt": "2026-12-18T18:36:42.602Z",
+  "verificationMethod": "RUNTIME_VERIFIED：真实在线 tickCombat、离线 calculateAndApplyOfflineProgress、真结局后守卫",
+  "records": {
+    "rows": [
+      {
+        "scenario": "online_first_kill",
+        "ancestorId": "v12_boss_ancestor_01_gaoyang",
+        "mode": "online",
+        "result": "WIN",
+        "ttkSec": 54.6,
+        "suppressedCount": 1,
+        "revivalObservedCount": 0,
+        "firstOrRepeat": "first",
+        "rewardSettled": 7000
+      },
+      {
+        "scenario": "online_first_kill",
+        "ancestorId": "v12_boss_ancestor_02_cangyuan",
+        "mode": "online",
+        "result": "WIN",
+        "ttkSec": 48,
+        "suppressedCount": 1,
+        "revivalObservedCount": 0,
+        "firstOrRepeat": "first",
+        "rewardSettled": 7000
+      },
+      {
+        "scenario": "online_first_kill",
+        "ancestorId": "v12_boss_ancestor_03_moshu",
+        "mode": "online",
+        "result": "WIN",
+        "ttkSec": 48.7,
+        "suppressedCount": 1,
+        "revivalObservedCount": 0,
+        "firstOrRepeat": "first",
+        "rewardSettled": 7000
+      },
+      {
+        "scenario": "online_first_kill",
+        "ancestorId": "v12_boss_ancestor_04_qijin",
+        "mode": "online",
+        "result": "WIN",
+        "ttkSec": 59.9,
+        "suppressedCount": 1,
+        "revivalObservedCount": 0,
+        "firstOrRepeat": "first",
+        "rewardSettled": 7000
+      },
+      {
+        "scenario": "online_first_kill",
+        "ancestorId": "v12_boss_ancestor_05_huanyou",
+        "mode": "online",
+        "result": "WIN",
+        "ttkSec": 59.5,
+        "suppressedCount": 1,
+        "revivalObservedCount": 0,
+        "firstOrRepeat": "first",
+        "rewardSettled": 7000
+      },
+      {
+        "scenario": "online_first_kill",
+        "ancestorId": "v12_boss_ancestor_06_loushang",
+        "mode": "online",
+        "result": "WIN",
+        "ttkSec": 61.3,
+        "suppressedCount": 1,
+        "revivalObservedCount": 0,
+        "firstOrRepeat": "first",
+        "rewardSettled": 7000
+      },
+      {
+        "scenario": "online_first_kill",
+        "ancestorId": "v12_boss_ancestor_07_mingyan",
+        "mode": "online",
+        "result": "WIN",
+        "ttkSec": 70.4,
+        "suppressedCount": 1,
+        "revivalObservedCount": 0,
+        "firstOrRepeat": "first",
+        "rewardSettled": 7000
+      },
+      {
+        "scenario": "online_first_kill",
+        "ancestorId": "v12_boss_ancestor_08_xue",
+        "mode": "online",
+        "result": "WIN",
+        "ttkSec": 79.1,
+        "suppressedCount": 1,
+        "revivalObservedCount": 0,
+        "firstOrRepeat": "first",
+        "rewardSettled": 7000
+      },
+      {
+        "scenario": "online_first_kill",
+        "ancestorId": "v12_boss_ancestor_09_chaoji",
+        "mode": "online",
+        "result": "WIN",
+        "ttkSec": 82.3,
+        "suppressedCount": 1,
+        "revivalObservedCount": 0,
+        "firstOrRepeat": "first",
+        "rewardSettled": 7000
+      },
+      {
+        "scenario": "online_first_kill",
+        "ancestorId": "v12_boss_ancestor_10_kuihuang",
+        "mode": "online",
+        "result": "WIN",
+        "ttkSec": 71.8,
+        "suppressedCount": 1,
+        "revivalObservedCount": 0,
+        "firstOrRepeat": "first",
+        "rewardSettled": 7000
+      },
+      {
+        "scenario": "online_repeat_after_real_revival",
+        "ancestorId": "v12_boss_ancestor_01_gaoyang",
+        "mode": "online",
+        "result": "WIN",
+        "ttkSec": 50.4,
+        "suppressedCount": 2,
+        "revivalObservedCount": 1,
+        "firstOrRepeat": "repeat",
+        "rewardSettled": 280
+      },
+      {
+        "scenario": "online_repeat_after_real_revival",
+        "ancestorId": "v12_boss_ancestor_02_cangyuan",
+        "mode": "online",
+        "result": "WIN",
+        "ttkSec": 48.3,
+        "suppressedCount": 2,
+        "revivalObservedCount": 1,
+        "firstOrRepeat": "repeat",
+        "rewardSettled": 290
+      },
+      {
+        "scenario": "online_repeat_after_real_revival",
+        "ancestorId": "v12_boss_ancestor_03_moshu",
+        "mode": "online",
+        "result": "WIN",
+        "ttkSec": 48.7,
+        "suppressedCount": 2,
+        "revivalObservedCount": 1,
+        "firstOrRepeat": "repeat",
+        "rewardSettled": 300
+      },
+      {
+        "scenario": "online_repeat_after_real_revival",
+        "ancestorId": "v12_boss_ancestor_04_qijin",
+        "mode": "online",
+        "result": "WIN",
+        "ttkSec": 55,
+        "suppressedCount": 2,
+        "revivalObservedCount": 1,
+        "firstOrRepeat": "repeat",
+        "rewardSettled": 320
+      },
+      {
+        "scenario": "online_repeat_after_real_revival",
+        "ancestorId": "v12_boss_ancestor_05_huanyou",
+        "mode": "online",
+        "result": "WIN",
+        "ttkSec": 58.5,
+        "suppressedCount": 2,
+        "revivalObservedCount": 1,
+        "firstOrRepeat": "repeat",
+        "rewardSettled": 330
+      },
+      {
+        "scenario": "online_repeat_after_real_revival",
+        "ancestorId": "v12_boss_ancestor_06_loushang",
+        "mode": "online",
+        "result": "WIN",
+        "ttkSec": 59.9,
+        "suppressedCount": 2,
+        "revivalObservedCount": 1,
+        "firstOrRepeat": "repeat",
+        "rewardSettled": 340
+      },
+      {
+        "scenario": "online_repeat_after_real_revival",
+        "ancestorId": "v12_boss_ancestor_07_mingyan",
+        "mode": "online",
+        "result": "WIN",
+        "ttkSec": 72.8,
+        "suppressedCount": 2,
+        "revivalObservedCount": 1,
+        "firstOrRepeat": "repeat",
+        "rewardSettled": 360
+      },
+      {
+        "scenario": "online_repeat_after_real_revival",
+        "ancestorId": "v12_boss_ancestor_08_xue",
+        "mode": "online",
+        "result": "WIN",
+        "ttkSec": 77,
+        "suppressedCount": 2,
+        "revivalObservedCount": 1,
+        "firstOrRepeat": "repeat",
+        "rewardSettled": 380
+      },
+      {
+        "scenario": "online_repeat_after_real_revival",
+        "ancestorId": "v12_boss_ancestor_09_chaoji",
+        "mode": "online",
+        "result": "WIN",
+        "ttkSec": 81.6,
+        "suppressedCount": 2,
+        "revivalObservedCount": 1,
+        "firstOrRepeat": "repeat",
+        "rewardSettled": 400
+      },
+      {
+        "scenario": "online_repeat_after_real_revival",
+        "ancestorId": "v12_boss_ancestor_10_kuihuang",
+        "mode": "online",
+        "result": "WIN",
+        "ttkSec": 73.2,
+        "suppressedCount": 2,
+        "revivalObservedCount": 1,
+        "firstOrRepeat": "repeat",
+        "rewardSettled": 450
+      },
+      {
+        "scenario": "offline_first_kill",
+        "ancestorId": "v12_boss_ancestor_03_moshu",
+        "mode": "offline",
+        "startOk": true,
+        "kills": 1,
+        "result": "WIN",
+        "suppressedCount": 1,
+        "revivalObservedCount": 0,
+        "firstOrRepeat": "first",
+        "rewardSettled": 7000
+      },
+      {
+        "scenario": "offline_repeat_after_revival",
+        "ancestorId": "v12_boss_ancestor_03_moshu",
+        "mode": "offline",
+        "revivedState": "RECONSTITUTING",
+        "observedBefore": 1,
+        "startOk": true,
+        "kills": 1,
+        "result": "WIN",
+        "suppressedCount": 2,
+        "revivalObservedCount": 1,
+        "firstOrRepeat": "repeat",
+        "rewardSettled": 300
+      },
+      {
+        "scenario": "post_true_ending_online_availability",
+        "ancestorId": "v12_boss_ancestor_01_gaoyang",
+        "available": false,
+        "reason": "该始祖已永久寂灭，无法再次挑战或复生。",
+        "startOk": false
+      },
+      {
+        "scenario": "post_true_ending_offline_settlement",
+        "ancestorId": "v12_boss_ancestor_01_gaoyang",
+        "kills": 0,
+        "eventsUnchanged": true,
+        "suppressedUnchanged": true
+      },
+      {
+        "scenario": "post_true_ending_record_victory_rejected",
+        "ancestorId": "v12_boss_ancestor_01_gaoyang",
+        "acceptedFakeEvent": false,
+        "suppressedAfter": 1
+      },
+      {
+        "scenario": "post_true_ending_import_restore",
+        "importOk": true,
+        "checkAvailable": false
+      }
+    ],
+    "timeConsistency": {
+      "explicitNowOnly": true,
+      "rollbackTested": {
+        "state": "REVIVAL_COUNTDOWN",
+        "remainingSec": 3600,
+        "observed": 1
+      },
+      "longOfflineJump10d": {
+        "observed": 1,
+        "revivalEvents": 1
+      },
+      "wallClockIsolation": "所有生命周期协调/测试均显式传 now 或 getDeterministicStateNow；未引入 Date.now 依赖"
+    }
+  }
+}

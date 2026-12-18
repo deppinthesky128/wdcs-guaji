@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "xii-content05-impl-c-lifecycle-runtime-config-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-C",
+  "generatedAt": "2026-12-18T18:36:07.506Z",
+  "verificationMethod": "CONFIG_FROZEN + RUNTIME_VERIFIED：模块 volume12AncestorLifecycleSystem.ts 实际导出与生产状态机驱动",
+  "records": {
+    "module": "src/game/systems/volume12AncestorLifecycleSystem.ts",
+    "exports": [
+      "getV12AncestorLifecycleState",
+      "getV12AncestorRevivalRemaining",
+      "getV12AncestorChallengeEligibility",
+      "reconcileV12AncestorRevival",
+      "getV12AncestorLifecycleOverview",
+      "applyV12AncestorPermanentTermination",
+      "V12_ANCESTOR_REVIVAL_INTERVAL_SEC",
+      "V12_ANCESTOR_LIFECYCLE_LABELS",
+      "V12_ANCESTOR_LIFECYCLE_VERSION"
+    ],
+    "states": {
+      "AVAILABLE": "存世：未压制 (suppressedCount===0)，非战斗、无冷却",
+      "IN_COMBAT": "战斗中：state.activity.type===\"combat\" 且活动/activeMonsterId 为该始祖且怪物未死亡",
+      "SUPPRESSED": "已压制（事务展示态）：当前周期已压制但无有效 bossRespawns 截止记录（挑战阻断，等待合法复生登记）",
+      "REVIVAL_COUNTDOWN": "复生中：bossRespawns[id] > now（独立 5400s 冷却权威）",
+      "RECONSTITUTING": "已重聚：历史压制仍保留且当前周期已合法复生观察（或旧档基线周期已结束），可再次合法挑战",
+      "PERMANENTLY_TERMINATED": "永久寂灭：仅真结局 shatter_origin 原子事务写入；不可逆、禁止挑战/复生/重复奖励"
+    },
+    "statePriority": [
+      "1 PERMANENTLY_TERMINATED (permanentlyTerminated===true)",
+      "2 IN_COMBAT (当前合法战斗中的该始祖)",
+      "3 REVIVAL_COUNTDOWN (bossRespawns 有效且 > now)",
+      "4 SUPPRESSED (suppressedCount > max(revivalObservedCount, baselineSuppressedCount) 且无有效刷新截止)",
+      "5 RECONSTITUTING (suppressedCount>0，当前周期无待观察压制)",
+      "6 AVAILABLE (suppressedCount===0)"
+    ],
+    "interval": {
+      "effectiveRespawnSec": 5400,
+      "derivation": "既有 monster.respawnSec(3600) 经 combatSystem.getEffectiveRespawnSec: boss base>600 → Math.round(base*1.5)=5400；reconcile/资产不再次乘算 1.5",
+      "singleTimerField": "state.bossRespawns[id] = killTimeMs + 5400*1000（由既有 handleMonsterDefeated/offlineSystem 写入；engine gameSpeed 加速扣减）",
+      "secondTimerIntroduced": false,
+      "newCurrencyIntroduced": false,
+      "forcedWaitForMainline": false
+    },
+    "recordSchema": {
+      "suppressedCount": "真实合法胜利事件计数（sanitize 上限由事件/codex/defeatedBosses 决定）",
+      "revivalObservedCount": "仅由 reconcileV12AncestorRevival 在合法复生到期后递增的真实复生观察计数（IMPL-C 新语义）",
+      "permanentlyTerminated": "仅合法 shatter_origin 原子事务置 true；sanitize 校验 shatter 旗标+全十祖胜利证据",
+      "lifecycleVersion": 2,
+      "legacyRevivalObservedCount": "旧档迁移统计（原字段值），不参与真实复生观察数",
+      "baselineSuppressedCount": "旧档迁移基线（旧压制周期整体记为 baseline，不补造新观察）",
+      "revivalObservedCycle": "已完成合法复生观察的最高压制周期序号",
+      "lastSuppressionAt": "最近一次真实击败时间戳（毫秒）",
+      "lastObservedRespawnKey": "已观察复生对应的 respawn 截止键（幂等键）",
+      "permanentlyTerminatedAt": "永久寂灭事务时间戳",
+      "revivalEventsField": "volume12.v12AncestorRevivalEvents[{eventId,ancestorId,cycle,timestamp,source:\"runtime_reconcile\"}]",
+      "victoryEventExtension": "v12AncestorVictoryEvents[].cycle / revivalCycleConfirmed（可选，向后兼容旧事件）"
+    },
+    "invariants": [
+      "revivalObservedCount 只能由 reconcileV12AncestorRevival 增加；recordV12CombatVictory 绝不增加",
+      "每次合法复生周期/repsawn 截止键最多 1 条复生事件；同一 respawn 键重复调用幂等",
+      "长离线跳跃不得按 5400s 除法派生多次复生观察",
+      "首次压制 (events=0, suppressed=0) 写入 cycle=1, suppressed=1, observed=0",
+      "重复压制需 priorObservedFloor (max(revivalObservedCount, baselineSuppressedCount)) >= prevSuppressed",
+      "permanentlyTerminated 的十祖不可挑战、不可再产生胜利事件、不可领取重复奖励、bossRespawns 被清除",
+      "旧档不能把旧 revivalObservedCount 视为真实复生观察次数，不自动补发历史属性奖励",
+      "无准备非硬门槛；无新增强制等待；未新增 C12 / 未改 C01–C11 / 未改 SEAL_R1–R6"
+    ],
+    "challengeEligibilityRules": [
+      "PERMANENTLY_TERMINATED → false（永久寂灭原因）",
+      "REVIVAL_COUNTDOWN → false（复生冷却中，附剩余秒）",
+      "SUPPRESSED → false（已压制等待合法复生登记）",
+      "IN_COMBAT（UI 状态）→ false（交战中）；checkBossAvailability 对离线/进行中结算不因 IN_COMBAT 阻断",
+      "AVAILABLE / RECONSTITUTING → 继续通过 checkV12OperationAuthority(boss_combat) 与既有权限/写闸门校验"
+    ],
+    "ui": {
+      "testId": "v12-c05-ancestor-lifecycle-panel",
+      "title": "十祖生灭录",
+      "sourceFunction": "getV12AncestorLifecycleOverview(state, deterministicNow)",
+      "independentUiTimer": false
+    }
+  }
+}

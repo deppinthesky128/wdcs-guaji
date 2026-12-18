@@ -1,0 +1,342 @@
+{
+  "schemaVersion": "xii-content05-impl-c-rotation-economy-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-C",
+  "generatedAt": "2026-12-18T18:36:42.602Z",
+  "verificationMethod": "RUNTIME_VERIFIED 实测 TTK + 离散调度模拟（逐 Boss 独立 5400s 刷新截止，非共享冷却）",
+  "records": {
+    "measuredTtkSec": {
+      "ancestor_01_gaoyang": 54.6,
+      "ancestor_02_cangyuan": 48,
+      "ancestor_03_moshu": 48.7,
+      "ancestor_04_qijin": 59.9,
+      "ancestor_05_huanyou": 59.5,
+      "ancestor_06_loushang": 61.3,
+      "ancestor_07_mingyan": 70.4,
+      "ancestor_08_xue": 79.1,
+      "ancestor_09_chaoji": 82.3,
+      "ancestor_10_kuihuang": 71.8
+    },
+    "rotationSumTtkSec": 635.6,
+    "rewards": {
+      "ancestorFirstEach": 700,
+      "ancestorRepeatByOrder": [
+        28,
+        29,
+        30,
+        32,
+        33,
+        34,
+        36,
+        38,
+        40,
+        45
+      ],
+      "fullRepeatRotationPoints": 345,
+      "protectorRepeatPoints": 18,
+      "zealotPointsPerKill": 0.6
+    },
+    "scenarios": {
+      "allAvailableAtStart": {
+        "kills": {
+          "v12_boss_ancestor_01_gaoyang": 111,
+          "v12_boss_ancestor_02_cangyuan": 112,
+          "v12_boss_ancestor_03_moshu": 111,
+          "v12_boss_ancestor_04_qijin": 111,
+          "v12_boss_ancestor_05_huanyou": 111,
+          "v12_boss_ancestor_06_loushang": 111,
+          "v12_boss_ancestor_07_mingyan": 111,
+          "v12_boss_ancestor_08_xue": 111,
+          "v12_boss_ancestor_09_chaoji": 111,
+          "v12_boss_ancestor_10_kuihuang": 111
+        },
+        "pointsAt": {
+          "1": {
+            "totalKills": 10,
+            "perAncestorKills": {
+              "v12_boss_ancestor_01_gaoyang": 1,
+              "v12_boss_ancestor_02_cangyuan": 1,
+              "v12_boss_ancestor_03_moshu": 1,
+              "v12_boss_ancestor_04_qijin": 1,
+              "v12_boss_ancestor_05_huanyou": 1,
+              "v12_boss_ancestor_06_loushang": 1,
+              "v12_boss_ancestor_07_mingyan": 1,
+              "v12_boss_ancestor_08_xue": 1,
+              "v12_boss_ancestor_09_chaoji": 1,
+              "v12_boss_ancestor_10_kuihuang": 1
+            },
+            "rotations": 1,
+            "points": 345
+          },
+          "8": {
+            "totalKills": 60,
+            "perAncestorKills": {
+              "v12_boss_ancestor_01_gaoyang": 6,
+              "v12_boss_ancestor_02_cangyuan": 6,
+              "v12_boss_ancestor_03_moshu": 6,
+              "v12_boss_ancestor_04_qijin": 6,
+              "v12_boss_ancestor_05_huanyou": 6,
+              "v12_boss_ancestor_06_loushang": 6,
+              "v12_boss_ancestor_07_mingyan": 6,
+              "v12_boss_ancestor_08_xue": 6,
+              "v12_boss_ancestor_09_chaoji": 6,
+              "v12_boss_ancestor_10_kuihuang": 6
+            },
+            "rotations": 6,
+            "points": 2070
+          },
+          "24": {
+            "totalKills": 160,
+            "perAncestorKills": {
+              "v12_boss_ancestor_01_gaoyang": 16,
+              "v12_boss_ancestor_02_cangyuan": 16,
+              "v12_boss_ancestor_03_moshu": 16,
+              "v12_boss_ancestor_04_qijin": 16,
+              "v12_boss_ancestor_05_huanyou": 16,
+              "v12_boss_ancestor_06_loushang": 16,
+              "v12_boss_ancestor_07_mingyan": 16,
+              "v12_boss_ancestor_08_xue": 16,
+              "v12_boss_ancestor_09_chaoji": 16,
+              "v12_boss_ancestor_10_kuihuang": 16
+            },
+            "rotations": 16,
+            "points": 5520
+          },
+          "168": {
+            "totalKills": 1111,
+            "perAncestorKills": {
+              "v12_boss_ancestor_01_gaoyang": 111,
+              "v12_boss_ancestor_02_cangyuan": 112,
+              "v12_boss_ancestor_03_moshu": 111,
+              "v12_boss_ancestor_04_qijin": 111,
+              "v12_boss_ancestor_05_huanyou": 111,
+              "v12_boss_ancestor_06_loushang": 111,
+              "v12_boss_ancestor_07_mingyan": 111,
+              "v12_boss_ancestor_08_xue": 111,
+              "v12_boss_ancestor_09_chaoji": 111,
+              "v12_boss_ancestor_10_kuihuang": 111
+            },
+            "rotations": 111,
+            "points": 38324
+          }
+        }
+      },
+      "allInCooldownAtStart": {
+        "kills": {
+          "v12_boss_ancestor_01_gaoyang": 110,
+          "v12_boss_ancestor_02_cangyuan": 111,
+          "v12_boss_ancestor_03_moshu": 110,
+          "v12_boss_ancestor_04_qijin": 110,
+          "v12_boss_ancestor_05_huanyou": 110,
+          "v12_boss_ancestor_06_loushang": 110,
+          "v12_boss_ancestor_07_mingyan": 110,
+          "v12_boss_ancestor_08_xue": 110,
+          "v12_boss_ancestor_09_chaoji": 110,
+          "v12_boss_ancestor_10_kuihuang": 110
+        },
+        "pointsAt": {
+          "1": {
+            "totalKills": 0,
+            "perAncestorKills": {
+              "v12_boss_ancestor_01_gaoyang": 0,
+              "v12_boss_ancestor_02_cangyuan": 0,
+              "v12_boss_ancestor_03_moshu": 0,
+              "v12_boss_ancestor_04_qijin": 0,
+              "v12_boss_ancestor_05_huanyou": 0,
+              "v12_boss_ancestor_06_loushang": 0,
+              "v12_boss_ancestor_07_mingyan": 0,
+              "v12_boss_ancestor_08_xue": 0,
+              "v12_boss_ancestor_09_chaoji": 0,
+              "v12_boss_ancestor_10_kuihuang": 0
+            },
+            "rotations": 0,
+            "points": 0
+          },
+          "8": {
+            "totalKills": 50,
+            "perAncestorKills": {
+              "v12_boss_ancestor_01_gaoyang": 5,
+              "v12_boss_ancestor_02_cangyuan": 5,
+              "v12_boss_ancestor_03_moshu": 5,
+              "v12_boss_ancestor_04_qijin": 5,
+              "v12_boss_ancestor_05_huanyou": 5,
+              "v12_boss_ancestor_06_loushang": 5,
+              "v12_boss_ancestor_07_mingyan": 5,
+              "v12_boss_ancestor_08_xue": 5,
+              "v12_boss_ancestor_09_chaoji": 5,
+              "v12_boss_ancestor_10_kuihuang": 5
+            },
+            "rotations": 5,
+            "points": 1725
+          },
+          "24": {
+            "totalKills": 150,
+            "perAncestorKills": {
+              "v12_boss_ancestor_01_gaoyang": 15,
+              "v12_boss_ancestor_02_cangyuan": 15,
+              "v12_boss_ancestor_03_moshu": 15,
+              "v12_boss_ancestor_04_qijin": 15,
+              "v12_boss_ancestor_05_huanyou": 15,
+              "v12_boss_ancestor_06_loushang": 15,
+              "v12_boss_ancestor_07_mingyan": 15,
+              "v12_boss_ancestor_08_xue": 15,
+              "v12_boss_ancestor_09_chaoji": 15,
+              "v12_boss_ancestor_10_kuihuang": 15
+            },
+            "rotations": 15,
+            "points": 5175
+          },
+          "168": {
+            "totalKills": 1101,
+            "perAncestorKills": {
+              "v12_boss_ancestor_01_gaoyang": 110,
+              "v12_boss_ancestor_02_cangyuan": 111,
+              "v12_boss_ancestor_03_moshu": 110,
+              "v12_boss_ancestor_04_qijin": 110,
+              "v12_boss_ancestor_05_huanyou": 110,
+              "v12_boss_ancestor_06_loushang": 110,
+              "v12_boss_ancestor_07_mingyan": 110,
+              "v12_boss_ancestor_08_xue": 110,
+              "v12_boss_ancestor_09_chaoji": 110,
+              "v12_boss_ancestor_10_kuihuang": 110
+            },
+            "rotations": 110,
+            "points": 37979
+          }
+        }
+      },
+      "staggeredRevive": {
+        "kills": {
+          "v12_boss_ancestor_01_gaoyang": 111,
+          "v12_boss_ancestor_02_cangyuan": 111,
+          "v12_boss_ancestor_03_moshu": 111,
+          "v12_boss_ancestor_04_qijin": 111,
+          "v12_boss_ancestor_05_huanyou": 111,
+          "v12_boss_ancestor_06_loushang": 111,
+          "v12_boss_ancestor_07_mingyan": 110,
+          "v12_boss_ancestor_08_xue": 110,
+          "v12_boss_ancestor_09_chaoji": 110,
+          "v12_boss_ancestor_10_kuihuang": 110
+        },
+        "pointsAt": {
+          "1": {
+            "totalKills": 7,
+            "perAncestorKills": {
+              "v12_boss_ancestor_01_gaoyang": 1,
+              "v12_boss_ancestor_02_cangyuan": 1,
+              "v12_boss_ancestor_03_moshu": 1,
+              "v12_boss_ancestor_04_qijin": 1,
+              "v12_boss_ancestor_05_huanyou": 1,
+              "v12_boss_ancestor_06_loushang": 1,
+              "v12_boss_ancestor_07_mingyan": 1,
+              "v12_boss_ancestor_08_xue": 0,
+              "v12_boss_ancestor_09_chaoji": 0,
+              "v12_boss_ancestor_10_kuihuang": 0
+            },
+            "rotations": 0,
+            "points": 222
+          },
+          "8": {
+            "totalKills": 53,
+            "perAncestorKills": {
+              "v12_boss_ancestor_01_gaoyang": 6,
+              "v12_boss_ancestor_02_cangyuan": 6,
+              "v12_boss_ancestor_03_moshu": 6,
+              "v12_boss_ancestor_04_qijin": 5,
+              "v12_boss_ancestor_05_huanyou": 5,
+              "v12_boss_ancestor_06_loushang": 5,
+              "v12_boss_ancestor_07_mingyan": 5,
+              "v12_boss_ancestor_08_xue": 5,
+              "v12_boss_ancestor_09_chaoji": 5,
+              "v12_boss_ancestor_10_kuihuang": 5
+            },
+            "rotations": 5,
+            "points": 1812
+          },
+          "24": {
+            "totalKills": 158,
+            "perAncestorKills": {
+              "v12_boss_ancestor_01_gaoyang": 16,
+              "v12_boss_ancestor_02_cangyuan": 16,
+              "v12_boss_ancestor_03_moshu": 16,
+              "v12_boss_ancestor_04_qijin": 16,
+              "v12_boss_ancestor_05_huanyou": 16,
+              "v12_boss_ancestor_06_loushang": 16,
+              "v12_boss_ancestor_07_mingyan": 16,
+              "v12_boss_ancestor_08_xue": 16,
+              "v12_boss_ancestor_09_chaoji": 15,
+              "v12_boss_ancestor_10_kuihuang": 15
+            },
+            "rotations": 15,
+            "points": 5435
+          },
+          "168": {
+            "totalKills": 1106,
+            "perAncestorKills": {
+              "v12_boss_ancestor_01_gaoyang": 111,
+              "v12_boss_ancestor_02_cangyuan": 111,
+              "v12_boss_ancestor_03_moshu": 111,
+              "v12_boss_ancestor_04_qijin": 111,
+              "v12_boss_ancestor_05_huanyou": 111,
+              "v12_boss_ancestor_06_loushang": 111,
+              "v12_boss_ancestor_07_mingyan": 110,
+              "v12_boss_ancestor_08_xue": 110,
+              "v12_boss_ancestor_09_chaoji": 110,
+              "v12_boss_ancestor_10_kuihuang": 110
+            },
+            "rotations": 110,
+            "points": 38136
+          }
+        }
+      },
+      "prototypeMixedProtectorAndAncestors": {
+        "description": "单玩家串行调度：十祖重复（独立 5400s 冷却，首次轮转后重复收益 345 点/10 杀）+ 护法重复（18 点/杀，3600s 冷却）",
+        "checkpoints": {
+          "1": {
+            "ancestorKills": 10,
+            "protectorKills": 1,
+            "ancestorPoints": 345,
+            "protectorPoints": 18,
+            "totalPoints": 363
+          },
+          "8": {
+            "ancestorKills": 60,
+            "protectorKills": 8,
+            "ancestorPoints": 2070,
+            "protectorPoints": 144,
+            "totalPoints": 2214
+          },
+          "24": {
+            "ancestorKills": 160,
+            "protectorKills": 24,
+            "ancestorPoints": 5520,
+            "protectorPoints": 432,
+            "totalPoints": 5952
+          },
+          "168": {
+            "ancestorKills": 1110,
+            "protectorKills": 167,
+            "ancestorPoints": 38295,
+            "protectorPoints": 3006,
+            "totalPoints": 41301
+          }
+        }
+      },
+      "competingActivities": {
+        "note": "互斥活动不得直接相加：若 24h 内将 50% 活跃时间分配给十祖轮转、50% 给护法重复，则近似 points = 12h*ancRate + 12h*protRate；单独上限速率仅作调度估算，不作为叠加收益",
+        "ancestorSteadyPointsPerHourUpperBound": 205.78,
+        "protectorSteadyPointsPerHourUpperBound": 17.88,
+        "mixed24hEstimate": 2683.9
+      }
+    },
+    "firstRewardsVsSteadyRepeat": {
+      "note": "首次压制每位 700 点（一次性 7000 点，仅首次轮转产生）；稳定重复收益 345 点/完整 10 杀轮转；调度估算为重复收益上限，不含首次奖励"
+    },
+    "budgetUnchanged": {
+      "oncePointsTotal": 34730,
+      "onceUnitsTotal": 347300,
+      "activeOncePoints": 8830,
+      "inactiveOncePoints": 25900
+    },
+    "conclusion": "未调整任何属性奖励金额或刷新间隔；逐 Boss 独立刷新下，全可用/全冷却/错峰场景的轮转收益按刷新约束自然受限；互斥活动不可直接相加；无经济失衡，无需 CONTENT-06 提前交接。"
+  }
+}

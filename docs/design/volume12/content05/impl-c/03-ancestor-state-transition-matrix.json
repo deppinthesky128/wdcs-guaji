@@ -1,0 +1,174 @@
+{
+  "schemaVersion": "xii-content05-impl-c-state-transition-matrix-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-C",
+  "generatedAt": "2026-12-18T18:36:07.506Z",
+  "verificationMethod": "SOURCE_VERIFIED + RUNTIME_VERIFIED（真实战斗/复生/真结局/旧档/伪造场景驱动）",
+  "records": {
+    "states": [
+      "AVAILABLE",
+      "IN_COMBAT",
+      "SUPPRESSED",
+      "REVIVAL_COUNTDOWN",
+      "RECONSTITUTING",
+      "PERMANENTLY_TERMINATED"
+    ],
+    "priority": "PERMANENTLY_TERMINATED > IN_COMBAT > REVIVAL_COUNTDOWN > SUPPRESSED > RECONSTITUTING > AVAILABLE",
+    "transitions": [
+      {
+        "from": "ANY",
+        "event": "reconcile/overview before death",
+        "to": "no change"
+      },
+      {
+        "from": "AVAILABLE",
+        "event": "startCombatActivity eligible ancestor",
+        "to": "IN_COMBAT",
+        "notes": "checkBossAvailability 通过；无压制写入",
+        "sideEffects": "checkBossAvailability 通过；无压制写入"
+      },
+      {
+        "from": "IN_COMBAT",
+        "event": "exit/safe retreat/fight fail (no legal kill)",
+        "to": "AVAILABLE|RECONSTITUTING",
+        "notes": "不产生胜利事件/压制/权益；战斗运行时清理",
+        "sideEffects": "不产生胜利事件/压制/权益；战斗运行时清理"
+      },
+      {
+        "from": "IN_COMBAT",
+        "event": "first legal kill (recordV12CombatVictory first)",
+        "to": "REVIVAL_COUNTDOWN",
+        "notes": "suppressed+1=1, observed=0, cycle=1, victoryEvent, bossRespawns=now+5400s, first 7000 units settled",
+        "sideEffects": "suppressed+1=1, observed=0, cycle=1, victoryEvent, bossRespawns=now+5400s, first 7000 units settled"
+      },
+      {
+        "from": "IN_COMBAT",
+        "event": "repeat legal kill before legend revival (no observed prior cycle)",
+        "to": "IN_COMBAT→ (after kill still no accept)",
+        "notes": "record ignores victory: no event/no suppressed increment/no reward; lifecycle stays",
+        "sideEffects": "record ignores victory: no event/no suppressed increment/no reward; lifecycle stays"
+      },
+      {
+        "from": "REVIVAL_COUNTDOWN",
+        "event": "startCombatActivity",
+        "to": "REVIVAL_COUNTDOWN",
+        "notes": "rejected with remaining seconds",
+        "sideEffects": "rejected with remaining seconds"
+      },
+      {
+        "from": "REVIVAL_COUNTDOWN",
+        "event": "now >= bossRespawns deadline + reconcileV12AncestorRevival",
+        "to": "RECONSTITUTING",
+        "notes": "observed+1, revivalObservedCycle+1, revival event appended once, lastObservedRespawnKey=deadline; idempotent",
+        "sideEffects": "observed+1, revivalObservedCycle+1, revival event appended once, lastObservedRespawnKey=deadline; idempotent"
+      },
+      {
+        "from": "REVIVAL_COUNTDOWN",
+        "event": "now >= deadline but revive already observed (same respawn key) / UI refresh",
+        "to": "RECONSTITUTING",
+        "notes": "no additional observation/event",
+        "sideEffects": "no additional observation/event"
+      },
+      {
+        "from": "REVIVAL_COUNTDOWN",
+        "event": "long offline jump (>= multiple 5400s)",
+        "to": "RECONSTITUTING",
+        "notes": "at most 1 observation per suppression cycle; no division-derived events",
+        "sideEffects": "at most 1 observation per suppression cycle; no division-derived events"
+      },
+      {
+        "from": "SUPPRESSED",
+        "event": "pending suppression without valid bossRespawns deadline",
+        "to": "SUPPRESSED",
+        "notes": "challenge blocked; no synthetic timer; authorization/sanitize repairs missing/dirty data",
+        "sideEffects": "challenge blocked; no synthetic timer; authorization/sanitize repairs missing/dirty data"
+      },
+      {
+        "from": "RECONSTITUTING",
+        "event": "legal repeat kill (prior observed >= prev suppressed)",
+        "to": "REVIVAL_COUNTDOWN",
+        "notes": "suppressed=prev+1, observed unchanged=prev, victoryEvent cycle=prev+1 revivalCycleConfirmed=true, repeat entitlement per order (28..45 pts / 280..450 units), first not duplicated",
+        "sideEffects": "suppressed=prev+1, observed unchanged=prev, victoryEvent cycle=prev+1 revivalCycleConfirmed=true, repeat entitlement per order (28..45 pts / 280..450 units), first not duplicated"
+      },
+      {
+        "from": "RECONSTITUTING",
+        "event": "startCombatActivity",
+        "to": "IN_COMBAT",
+        "notes": "checkBossAvailability passes",
+        "sideEffects": "checkBossAvailability passes"
+      },
+      {
+        "from": "ANY (non terminated)",
+        "event": "resolveVolume12Ending(shatter_origin) after C01–C11 ready + 10 real evidence",
+        "to": "PERMANENTLY_TERMINATED",
+        "notes": "atomic: all ten permanentlyTerminated=true, permanentlyTerminatedAt=now, bossRespawns removed, altarFinalBattle.ancestorsTerminated=true, ending flags/lock set; copper coffin prereq unlocked; no 13000 reward",
+        "sideEffects": "atomic: all ten permanentlyTerminated=true, permanentlyTerminatedAt=now, bossRespawns removed, altarFinalBattle.ancestorsTerminated=true, ending flags/lock set; copper coffin prereq unlocked; no 13000 reward"
+      },
+      {
+        "from": "ANY",
+        "event": "applyV12AncestorPermanentTermination without shatter ending/readiness",
+        "to": "no change",
+        "notes": "ok=false code NOT_SHATTER_ORIGIN_AUTHORIZED / SHATTER_NOT_READY; zero mutation",
+        "sideEffects": "ok=false code NOT_SHATTER_ORIGIN_AUTHORIZED / SHATTER_NOT_READY; zero mutation"
+      },
+      {
+        "from": "READY pre-ending",
+        "event": "shatter transaction fails (e.g., missing ancestor victory evidence)",
+        "to": "rollback to previous",
+        "notes": "endingReached/history/locked/flags/ancestorsTracker/bossRespawns restored; zero partially terminated",
+        "sideEffects": "endingReached/history/locked/flags/ancestorsTracker/bossRespawns restored; zero partially terminated"
+      },
+      {
+        "from": "ANY",
+        "event": "seal_darkness legal seal (executeV12C05WorldSeal)",
+        "to": "no permanent transition",
+        "notes": "permanentlyTerminated stays false; seal does not unlock permanent term or 13000 reward",
+        "sideEffects": "permanentlyTerminated stays false; seal does not unlock permanent term or 13000 reward"
+      },
+      {
+        "from": "PERMANENTLY_TERMINATED",
+        "event": "checkBossAvailability/startCombatActivity",
+        "to": "PERMANENTLY_TERMINATED",
+        "notes": "rejected: 永久寂灭",
+        "sideEffects": "rejected: 永久寂灭"
+      },
+      {
+        "from": "PERMANENTLY_TERMINATED",
+        "event": "offline calculateAndApplyOfflineProgress",
+        "to": "PERMANENTLY_TERMINATED",
+        "notes": "bossCheck unavailable → 0 kills, no victory events/rewards",
+        "sideEffects": "bossCheck unavailable → 0 kills, no victory events/rewards"
+      },
+      {
+        "from": "PERMANENTLY_TERMINATED",
+        "event": "recordV12CombatVictory/settle repeat reward",
+        "to": "PERMANENTLY_TERMINATED",
+        "notes": "no new event/no suppressed increment/no repeat entitlement",
+        "sideEffects": "no new event/no suppressed increment/no repeat entitlement"
+      },
+      {
+        "from": "PERMANENTLY_TERMINATED",
+        "event": "save export/import reconcile",
+        "to": "PERMANENTLY_TERMINATED",
+        "notes": "preserved only when shatter ending authority + all ten evidence valid",
+        "sideEffects": "preserved only when shatter ending authority + all ten evidence valid"
+      },
+      {
+        "from": "LEGACY (no lifecycleVersion)",
+        "event": "sanitize/reconcile",
+        "to": "AVAILABLE|REVIVAL_COUNTDOWN|RECONSTITUTING",
+        "notes": "old revivalObservedCount→legacyRevivalObservedCount; baseline=suppressed; real observed=0; history suppressed/events kept; no auto entitlement",
+        "sideEffects": "old revivalObservedCount→legacyRevivalObservedCount; baseline=suppressed; real observed=0; history suppressed/events kept; no auto entitlement"
+      }
+    ],
+    "forbiddenTransitions": [
+      "首次击败 → revivalObservedCount 增加（禁止）",
+      "无合法复生重复击败 → suppressedCount 增加或重复奖励（禁止）",
+      "战斗内回溯（冥衍）→ 世界复生/压制写入（禁止）",
+      "普通击败 → permanentlyTerminated（禁止）",
+      "seal_darkness → permanentlyTerminated（禁止）",
+      "非 shatter_origin 授权调用永久寂灭（禁止）",
+      "真结局后 → 复生/再次挑战/离线结算/重复奖励（禁止）",
+      "长离线时间除算 → 多次复生事件（禁止）"
+    ]
+  }
+}
