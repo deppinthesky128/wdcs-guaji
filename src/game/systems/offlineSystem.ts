@@ -20,6 +20,8 @@ import {
   getEffectiveRespawnSec,
   resolveCombatDefeatRetreatTarget,
 } from './combatSystem';
+import { clearV12C05CombatRuntime } from './volume12C05CombatMech';
+import { settleV12C05CombatVictoryRewards } from './volume12Content05System';
 import { getElementCombatMultiplier } from './elementSystem';
 import { computeDaoOfflineModifiers, hasDaoKeystone } from './daoTreeSystem';
 import { tickExplorationTimers } from './explorationSystem';
@@ -1488,7 +1490,8 @@ function calculateAndApplyOfflineProgressInternal(
           state.codex.monsters[monster.id] = (state.codex.monsters[monster.id] ?? 0) + kills;
         }
 
-        if (monster.tier === 'boss' && !state.defeatedBosses.includes(monster.id)) {
+        const wasFirstOfflineBossDefeat = monster.tier === 'boss' && !state.defeatedBosses.includes(monster.id);
+        if (wasFirstOfflineBossDefeat) {
           state.defeatedBosses.push(monster.id);
           appendLog(state, 'realm', `离线首胜首领【${monster.name}】！破境试炼记录已铭刻。`, 'gold');
         }
@@ -1618,10 +1621,18 @@ function calculateAndApplyOfflineProgressInternal(
         ) {
           const offTs = options.now;
           for (let k = 0; k < Math.min(kills, 10); k++) {
+            const offEvtId = `v12_kill_offline_${monster.id}_${offTs}_${state.statsTracker.totalKills}_${k}`;
             recordV12CombatVictory(state, monster.id, offTs, {
-              victoryEventId: `v12_kill_offline_${monster.id}_${offTs}_${state.statsTracker.totalKills}_${k}`,
+              victoryEventId: offEvtId,
               victorySource: 'offline_combat',
             });
+            const c05OffRewards = settleV12C05CombatVictoryRewards(state, monster, {
+              now: offTs,
+              wasFirstDefeat: wasFirstOfflineBossDefeat && k === 0,
+              eventId: offEvtId,
+              source: 'offline_combat',
+            });
+            for (const l of c05OffRewards.logs) appendLog(state, 'realm', l, 'gold');
           }
         }
         recordCharacterSideQuestKill(state, monster.id, monster.mapId, kills);
@@ -1638,6 +1649,7 @@ function calculateAndApplyOfflineProgressInternal(
         state.combat.activeMonsterId = null;
         state.combat.bossPhaseState = undefined;
         clearV12C04CombatRuntime(state);
+        clearV12C05CombatRuntime(state);
         if (!retreatedByV11Corruption) {
           const retreatTarget = resolveCombatDefeatRetreatTarget(state, combatActivity.mapId);
           if (retreatTarget.isV11SafeHub && !state.unlockedMaps.includes(retreatTarget.mapId)) {
@@ -1659,6 +1671,7 @@ function calculateAndApplyOfflineProgressInternal(
           state.combat.activeMonsterId = null;
           state.combat.bossPhaseState = undefined;
           clearV12C04CombatRuntime(state);
+        clearV12C05CombatRuntime(state);
         }
       }
     } else {
@@ -1669,6 +1682,7 @@ function calculateAndApplyOfflineProgressInternal(
       state.combat.respawnTimer = 0;
       state.combat.bossPhaseState = undefined;
       clearV12C04CombatRuntime(state);
+        clearV12C05CombatRuntime(state);
       state.combat.daoRuntime = undefined;
       activitySummary = isEndgameOnlineOnly && monster
         ? `目标【${monster.name}】属于【XII-24】在线终局战斗（处于锁定或冷却状态，离线不可代打），已自动转为静坐调息`

@@ -105,6 +105,17 @@ import {
   tickV12C04CombatMechanics,
 } from './volume12C04CombatMech';
 import {
+  applyV12C05BossDamage,
+  clearV12C05CombatRuntime,
+  consumeV12C05SpecialAttackOnSwing,
+  getV12C05BossRuntimeModifiers,
+  initV12C05MechState,
+  isV12C05CombatMechMonster,
+  recordV12C05EffectiveBossAttack,
+  tickV12C05CombatMechanics,
+} from './volume12C05CombatMech';
+import { settleV12C05CombatVictoryRewards } from './volume12Content05System';
+import {
   isV12C04StageActivatedInBuild,
   syncV12C04CollectionTitles,
   VOLUME12_C04_NEW_BOSS_ID_SET,
@@ -342,6 +353,7 @@ export function stopActivityIfLeavingCombatMap(state: GameState, nextMapId: stri
     state.combat.bossPhaseState = undefined;
     clearV12C03CombatRuntime(state);
     clearV12C04CombatRuntime(state);
+    clearV12C05CombatRuntime(state);
     state.combat.daoRuntime = undefined;
     return true;
   }
@@ -403,7 +415,7 @@ export function startCombatActivity(
         reason: '【高原意识】属于【XII-24 原初终极祭坛】终局决战目标，严禁在其他区域跨图锁定。',
       };
     }
-    if (isV12C04CombatMechMonster(monster.id) && monster.mapId && mapId !== monster.mapId) {
+    if ((isV12C04CombatMechMonster(monster.id) || isV12C05CombatMechMonster(monster.id)) && monster.mapId && mapId !== monster.mapId) {
       return {
         ok: false,
         reason: `【${monster.name}】归属于【${MAPS[monster.mapId]?.name ?? monster.mapId}】，禁止跨图挑战。`,
@@ -446,6 +458,7 @@ export function startCombatActivity(
   state.combat.c03Revival = initV12C03RevivalState(state, monster);
   state.combat.c03Mech = initV12C03MechState(state, monster);
   state.combat.c04Mech = initV12C04MechState(state, monster);
+  state.combat.c05Mech = initV12C05MechState(state, monster);
   state.combat.daoRuntime = undefined;
 
   // Auto-switch preset on boss if configured
@@ -490,7 +503,17 @@ export function applyCombatPlayerHpRecovery(
       : undefined;
   const c04Mods =
     activeMon && c04Mech ? getV12C04BossRuntimeModifiers(activeMon, c04Mech) : null;
-  const suppressRatio = c04Mods?.playerHealSuppressRatio ?? 0;
+  const c05Mech = state.combat.c05Mech;
+  const c05ActiveMon =
+    activeMonId && c05Mech && c05Mech.monsterId === activeMonId
+      ? getDisplayMonster(state, activeMonId) ?? MONSTERS[activeMonId]
+      : undefined;
+  const c05Mods =
+    c05ActiveMon && c05Mech ? getV12C05BossRuntimeModifiers(c05ActiveMon, c05Mech) : null;
+  const suppressRatio = Math.max(
+    c04Mods?.playerHealSuppressRatio ?? 0,
+    c05Mods?.playerHealSuppressRatio ?? 0
+  );
   const effectiveHeal =
     suppressRatio > 0
       ? Number.isInteger(rawHealAmount) && rawHealAmount >= 10
@@ -599,6 +622,30 @@ function applyNonPhasePlayerDamageWithC03(
   rawDmg: number,
   logFn: typeof appendLog
 ): { hpDamageDealt: number; shieldDamageDealt: number } {
+  if (state.combat.c05Mech && state.combat.c05Mech.monsterId === monster.id) {
+    const res = applyV12C05BossDamage(
+      monster,
+      state.combat.monsterHp,
+      rawDmg,
+      state.combat.c05Mech,
+      {
+        state,
+        now:
+          state.combat.lastPlayerHitAt ||
+          state.combat.lastMonsterHitAt ||
+          state.lastSavedAt ||
+          Date.now(),
+      }
+    );
+    state.combat.monsterHp = res.nextMonsterHp;
+    for (const l of res.logs) {
+      logFn(state, 'combat', l.message, l.highlight);
+    }
+    return {
+      hpDamageDealt: res.hpDamageDealt,
+      shieldDamageDealt: res.shieldDamageDealt,
+    };
+  }
   if (state.combat.c04Mech && state.combat.c04Mech.monsterId === monster.id) {
     const res = applyV12C04BossDamage(
       monster,
@@ -658,6 +705,7 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
       state.combat.bossPhaseState = undefined;
       clearV12C03CombatRuntime(state);
       clearV12C04CombatRuntime(state);
+    clearV12C05CombatRuntime(state);
       state.combat.daoRuntime = undefined;
     }
     return result;
@@ -670,6 +718,7 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
     state.combat.bossPhaseState = undefined;
     clearV12C03CombatRuntime(state);
     clearV12C04CombatRuntime(state);
+    clearV12C05CombatRuntime(state);
     state.combat.daoRuntime = undefined;
     return result;
   }
@@ -699,6 +748,7 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
       state.combat.bossPhaseState = undefined;
       clearV12C03CombatRuntime(state);
       clearV12C04CombatRuntime(state);
+    clearV12C05CombatRuntime(state);
       state.combat.daoRuntime = undefined;
       return result;
     }
@@ -771,6 +821,7 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
         state.combat.bossPhaseState = undefined;
         clearV12C03CombatRuntime(state);
         clearV12C04CombatRuntime(state);
+    clearV12C05CombatRuntime(state);
         state.combat.daoRuntime = undefined;
         appendLog(state, 'combat', '当前区域目标已进入重生冷却，已自动暂停挂机。', 'gold');
         return result;
@@ -789,6 +840,7 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
       state.combat.c03Revival = initV12C03RevivalState(state, nextMob);
       state.combat.c03Mech = initV12C03MechState(state, nextMob);
       state.combat.c04Mech = initV12C04MechState(state, nextMob);
+      state.combat.c05Mech = initV12C05MechState(state, nextMob);
       if (nextMob.tier === 'treasure') {
         appendLog(state, 'combat', `奇遇！遭遇珍宝怪物【${nextMob.name}】！`, 'rare');
       }
@@ -816,6 +868,7 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
     state.combat.bossPhaseState = undefined;
     clearV12C03CombatRuntime(state);
     clearV12C04CombatRuntime(state);
+    clearV12C05CombatRuntime(state);
     state.combat.daoRuntime = undefined;
     return result;
   }
@@ -845,6 +898,9 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
   }
   if (!state.combat.c04Mech || state.combat.c04Mech.monsterId !== monster.id) {
     state.combat.c04Mech = initV12C04MechState(state, monster);
+  }
+  if (!state.combat.c05Mech || state.combat.c05Mech.monsterId !== monster.id) {
+    state.combat.c05Mech = initV12C05MechState(state, monster);
   }
 
   // Finite revival recondense pause: both sides pause attacks while ambient corruption continues
@@ -887,8 +943,18 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
       state.combat.bossPhaseState = undefined;
       clearV12C03CombatRuntime(state);
       clearV12C04CombatRuntime(state);
+      clearV12C05CombatRuntime(state);
       state.combat.daoRuntime = undefined;
       return result;
+    }
+  }
+  if (state.combat.c05Mech) {
+    const c05Tick = tickV12C05CombatMechanics(state, monster, dt, {
+      now: resolvedNow,
+      isOffline: snapshot?.isOfflineCombat,
+    });
+    for (const l of c05Tick.logs) {
+      appendLog(state, 'combat', l.message, l.highlight);
     }
   }
 
@@ -977,6 +1043,7 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
         state.combat.bossPhaseState = undefined;
         clearV12C03CombatRuntime(state);
         clearV12C04CombatRuntime(state);
+    clearV12C05CombatRuntime(state);
         state.combat.daoRuntime = undefined;
         if (retreatTarget.isV11SafeHub && !state.unlockedMaps.includes(retreatTarget.mapId)) {
           state.unlockedMaps.push(retreatTarget.mapId);
@@ -1234,9 +1301,11 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
       if (isMultiPhase && state.combat.bossPhaseState) {
         const preNirvana = Boolean(state.combat.c03Mech?.phoenixNirvanaUsed);
         const compressed = applyV11PhaseDamageCompression(effectiveAttackDmg, monster);
+        const c05PlayerMods = getV12C05BossRuntimeModifiers(monster, state.combat.c05Mech);
+        const c05Adjusted = compressed * (1 - c05PlayerMods.playerOutputSuppressRatio) * c05PlayerMods.bossDmgTakenMult;
         const compressedDmg = Math.max(
           1,
-          Math.round(applyV11HardMaxHitCap(compressed, monster))
+          Math.round(applyV11HardMaxHitCap(c05Adjusted, monster))
         );
         const pRes = applyDamageWithPhaseLocks(
           monster,
@@ -1253,6 +1322,9 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
             `【不祥涅槃】${monster.name} 护盾耗尽瞬间触发涅槃恢复（单次恢复 ${nRatio} 最大HP）！`,
             'cinnabar'
           );
+        }
+        if (pRes.c05Logs && pRes.c05Logs.length > 0) {
+          for (const l of pRes.c05Logs) appendLog(state, 'combat', l.message, l.highlight);
         }
         state.combat.monsterHp = !plateauWindowOpen
           ? Math.max(1, pRes.nextMonsterHp)
@@ -1398,6 +1470,7 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
     state.combat.c03Mech
   );
   const c04Mods = getV12C04BossRuntimeModifiers(monster, state.combat.c04Mech);
+  const c05Mods = getV12C05BossRuntimeModifiers(monster, state.combat.c05Mech);
   state.combat.monsterAttackTimer += dt;
   const monsterInterval = Math.max(
     0.5,
@@ -1413,6 +1486,10 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
     }
     const c04SpecialSwing = consumeV12C04SpecialAttackOnSwing(monster, state.combat.c04Mech);
     for (const l of c04SpecialSwing.logs) {
+      appendLog(state, 'combat', l.message, l.highlight);
+    }
+    const c05SpecialSwing = consumeV12C05SpecialAttackOnSwing(monster, state.combat.c05Mech);
+    for (const l of c05SpecialSwing.logs) {
       appendLog(state, 'combat', l.message, l.highlight);
     }
 
@@ -1579,7 +1656,7 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
       );
       const effectiveMonsterAtk =
         postHitMods.xiandiAtkOverride ??
-        effBossStats.atk * postHitMods.atkMult * c04Mods.atkMult;
+        effBossStats.atk * postHitMods.atkMult * c04Mods.atkMult * c05Mods.atkMult;
       const defCoeff = monster.isV11WeirdEntity ? 0.72 : 0.65;
       const rawMonsterDmg = Math.max(1, effectiveMonsterAtk - effectivePlayerDef * defCoeff);
       const mitCap = hasDao && stats.dmgReduction > 0.55 ? Math.min(0.85, stats.dmgReduction + 0.23) : 0.78;
@@ -1631,6 +1708,21 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
           }
         );
         for (const l of c04AtkRes.logs) {
+          appendLog(state, 'combat', l.message, l.highlight);
+        }
+      }
+      if (actualHitPlayerDealt > 0 && state.combat.c05Mech) {
+        const c05AtkRes = recordV12C05EffectiveBossAttack(
+          state,
+          monster,
+          state.combat.monsterHp,
+          state.combat.c05Mech,
+          {
+            actualPlayerHpDamage: actualHitPlayerDealt,
+            wasSpecialAttack: c05SpecialSwing.wasSpecialAttack,
+          }
+        );
+        for (const l of c05AtkRes.logs) {
           appendLog(state, 'combat', l.message, l.highlight);
         }
       }
@@ -1773,6 +1865,7 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
         state.combat.bossPhaseState = undefined;
         clearV12C03CombatRuntime(state);
         clearV12C04CombatRuntime(state);
+    clearV12C05CombatRuntime(state);
         state.combat.daoRuntime = undefined;
         if (retreatTarget.isV11SafeHub && !state.unlockedMaps.includes(retreatTarget.mapId)) {
           state.unlockedMaps.push(retreatTarget.mapId);
@@ -1812,6 +1905,7 @@ export function simulatePeriodicEncounter(state: GameState, monster: MonsterDefi
       c03Revival: initV12C03RevivalState(s, monster),
       c03Mech: initV12C03MechState(s, monster),
       c04Mech: initV12C04MechState(s, monster),
+      c05Mech: initV12C05MechState(s, monster),
     });
   }
   const deferLoot = mode === 'offline';
@@ -1822,6 +1916,7 @@ export function simulatePeriodicEncounter(state: GameState, monster: MonsterDefi
   const c03MechRef = s.combat.c03Mech;
   const c03RevivalRef = s.combat.c03Revival;
   const c04MechRef = s.combat.c04Mech;
+  const c05MechRef = s.combat.c05Mech;
   const runtime = s.combat.bossPhaseState;
   const limit = Number.isFinite(seconds) ? Math.min(seconds, 1800) : 0;
   const batch = deferLoot ? 5 : 1;
@@ -1843,6 +1938,7 @@ export function simulatePeriodicEncounter(state: GameState, monster: MonsterDefi
   const mech = s.combat.c03Mech ?? c03MechRef;
   const finalRevival = s.combat.c03Revival ?? c03RevivalRef;
   const c04Mech = s.combat.c04Mech ?? c04MechRef;
+  const c05Mech = s.combat.c05Mech ?? c05MechRef;
   const finalRuntime = s.combat.bossPhaseState ?? runtime;
   const c03PhasesTriggered = mech
     ? mech.trueDragonBerserkTriggered
@@ -1865,6 +1961,7 @@ export function simulatePeriodicEncounter(state: GameState, monster: MonsterDefi
     c03Mech: mech,
     c03Revival: finalRevival,
     c04Mech,
+    c05Mech,
     v12CorruptionAfter: s.volume12?.v12Corruption,
     minHp, remaining: s.combat.monsterHp, killDelta: (s.codex.monsters[monster.id] ?? 0)
       - (state.codex.monsters[monster.id] ?? 0) };
@@ -1904,6 +2001,7 @@ function handleMonsterDefeated(
     state.combat.bossPhaseState = undefined;
     clearV12C03CombatRuntime(state);
     clearV12C04CombatRuntime(state);
+    clearV12C05CombatRuntime(state);
     state.combat.daoRuntime = undefined;
     return;
   }
@@ -1920,7 +2018,8 @@ function handleMonsterDefeated(
     state.codex.monsters[monster.id] = (state.codex.monsters[monster.id] ?? 0) + 1;
   }
 
-  if (monster.tier === 'boss' && !state.defeatedBosses.includes(monster.id)) {
+  const wasFirstBossDefeat = monster.tier === 'boss' && !state.defeatedBosses.includes(monster.id);
+  if (wasFirstBossDefeat) {
     state.defeatedBosses.push(monster.id);
     appendLog(state, 'realm', `首胜首领【${monster.name}】！破境试炼记录已铭刻。`, 'gold');
   }
@@ -2031,6 +2130,7 @@ function handleMonsterDefeated(
   state.combat.bossPhaseState = undefined;
   clearV12C03CombatRuntime(state);
   clearV12C04CombatRuntime(state);
+    clearV12C05CombatRuntime(state);
   if (monster.onDefeatPlotFlags && monster.onDefeatPlotFlags.length > 0) {
     for (const fl of monster.onDefeatPlotFlags) {
       grantPlotFlag(state, fl);
@@ -2041,10 +2141,20 @@ function handleMonsterDefeated(
   }
   if (monster.isV12PlateauEntity) {
     const defeatNow = resolvedNow;
+    const c05VictoryEventId = `v12_kill_online_${monster.id}_${defeatNow}_${state.statsTracker.totalKills}`;
     recordV12CombatVictory(state, monster.id, defeatNow, {
-      victoryEventId: `v12_kill_online_${monster.id}_${defeatNow}_${state.statsTracker.totalKills}`,
+      victoryEventId: c05VictoryEventId,
       victorySource: 'online_combat',
     });
+    if (isV12C05CombatMechMonster(monster.id) || monster.id === 'v12_mob_altar_zealot_emperor') {
+      const c05Rewards = settleV12C05CombatVictoryRewards(state, monster, {
+        now: defeatNow,
+        wasFirstDefeat: wasFirstBossDefeat,
+        eventId: c05VictoryEventId,
+        source: 'online_combat',
+      });
+      for (const l of c05Rewards.logs) appendLog(state, 'realm', l, 'gold');
+    }
     syncV12C04CollectionTitles(state, defeatNow);
   }
   notifyQuestEvent(state, { type: 'kill', monsterId: monster.id, mapId: monster.mapId });

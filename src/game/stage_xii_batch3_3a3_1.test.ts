@@ -683,9 +683,14 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
     const anc3 = VOLUME12_ANCESTOR_BOSS_IDS[3];
     state.volume12!.r29InternalTier = 9;
     state.volume12!.r29StageId = 'r29_half_jidao_9';
+    // CONTENT-05-IMPL-B: 在线 C05 战斗需处于目标地图（跨图守卫）；冻结三围下旧夹具无法承伤，
+    // 以 XII 探索永久属性奖励（v12ExploreStatBonuses，合法成长字段）补足面板并满血开战；放宽 tick 上限以完成真实击杀（断言不变）
+    state.volume12!.v12ExploreStatBonuses = { atk: 2e30, def: 2e29, maxHp: 2e31 };
+    state.currentHp = computeDerivedStats(state).maxHp;
+    state.currentMapId = 'xii_m23_ten_ancestor_oblivion_hall';
     assert.equal(startCombatActivity(state, 'xii_m23_ten_ancestor_oblivion_hall', anc3, false).ok, true);
     let killed = false;
-    for (let tick = 0; tick < 200; tick += 1) {
+    for (let tick = 0; tick < 20000; tick += 1) {
       const res = tickCombat(state, 0.5, () => 0.5);
       if (res.killed) {
         killed = true;

@@ -1,6 +1,7 @@
 import { simulatePeriodicEncounter } from './combatSystem';
 import { isV12C03CombatMechMonster } from './volume12C03CombatMech';
 import { isV12C04CombatMechMonster } from './volume12C04CombatMech';
+import { applyV12C05PostDamageHooks, isV12C05CombatMechMonster } from './volume12C05CombatMech';
 import { ITEMS } from '../data/items';
 import { isV12OnlineOnlyEndgameTarget } from '../data/volume12WorldData';
 import {
@@ -116,6 +117,7 @@ export interface PhaseDamageResult {
   enteredPhase?: BossPhaseDefinition;
   phaseNarrative?: string;
   phaseCorruptionBurst: number;
+  c05Logs?: Array<{ message: string; highlight?: 'gold' | 'jade' | 'cinnabar' | 'rare' }>;
 }
 
 /**
@@ -249,6 +251,12 @@ export function applyDamageWithPhaseLocks(
     }
   }
 
+  let c05Logs: PhaseDamageResult['c05Logs'];
+  if (options?.state?.combat.c05Mech && options.state.combat.c05Mech.monsterId === monster.id) {
+    const c05Hook = applyV12C05PostDamageHooks(options.state, monster, nextHp, options.state.combat.c05Mech);
+    if (c05Hook.hp !== nextHp) nextHp = c05Hook.hp;
+    if (c05Hook.logs.length > 0) c05Logs = c05Hook.logs;
+  }
   const hpDamageDealt = Math.max(0, currentHp - nextHp + revivalHeal);
   if (runtime.channelTotals) runtime.channelTotals.hpDamage += hpDamageDealt;
   return {
@@ -259,6 +267,7 @@ export function applyDamageWithPhaseLocks(
     enteredPhase,
     phaseNarrative: enteredPhase?.onEnterNarrative,
     phaseCorruptionBurst,
+    ...(c05Logs ? { c05Logs } : {}),
   };
 }
 
@@ -364,7 +373,8 @@ export function simulateOfflineMultiPhaseBossEncounter(
   if (
     monster.phases?.some(p => p.periodicHeal || p.playerOutputDebuff) ||
     isV12C03CombatMechMonster(monster.id) ||
-    isV12C04CombatMechMonster(monster.id)
+    isV12C04CombatMechMonster(monster.id) ||
+    isV12C05CombatMechMonster(monster.id)
   ) {
     if (!checkGlobalSaveWriteAccess(state, now, '周期首领离线结算').allowed) {
       return { won: false, retreatedByHp: false, retreatedByCorruption: false,

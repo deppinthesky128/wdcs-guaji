@@ -41,7 +41,19 @@ export const VOLUME12_C05_ACTIVE_LEDGER_CATEGORIES: ReadonlySet<string> = new Se
   'explore_repeat_cycle',
   'puzzle_stage',
   'side_quest',
+  // IMPL-B: legal combat victories (altar protector / ten ancestors / zealot mob repeat)
+  'mob_repeat',
+  'boss_first',
+  'boss_repeat',
+  'ancestor_first',
+  'ancestor_repeat',
 ]);
+
+export function getV12C05ActivationStageForCategory(category: string): 'IMPL-A' | 'IMPL-B' {
+  return ['mob_repeat', 'boss_first', 'boss_repeat', 'ancestor_first', 'ancestor_repeat'].includes(category)
+    ? 'IMPL-B'
+    : 'IMPL-A';
+}
 const MAX_CLOCK = 4_102_444_800_000; // same credible-clock ceiling as V12 window validation
 const CONFIG_VERSION = 'c05-frozen-v1' as const;
 
@@ -204,7 +216,7 @@ export function sanitizeV12C05State(raw: unknown): Volume12C05State {
         amountUnits: row.attrUnits,
         createdAt: at,
         configVersion: CONFIG_VERSION,
-        activationStage: 'IMPL-A',
+        activationStage: getV12C05ActivationStageForCategory(row.category),
         settlementStatus: 'pending_impl_e',
       };
       base.entitlements[entId] = rec;

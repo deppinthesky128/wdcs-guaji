@@ -197,6 +197,10 @@ export function auditCombatPowerCurve(state: GameState): PowerAuditEntry[] {
           : m.tier === 'boss'
             ? '第十一卷多阶段局部封印首领（独立锚定曲线）'
             : '第十一卷上苍独立锚定曲线（5T–280T）';
+      } else if (map.regionGroup === 'v12_dark_altar') {
+        // CONTENT-05-IMPL-B: 第十二卷终局祭坛（XII-22 护法安澜 / XII-23 十祖）接入冻结三围与专属机制，
+        // 属独立常量锚定曲线（按权威/战前准备/强化面板评测），不计入前卷普通怪基准跨度审计。
+        note = '第十二卷终局祭坛首领（冻结三围与专属机制锚定，按权威与战前准备评测）';
       } else if (m.tier === 'normal' && (ratio < 0.45 || ratio > 1.85)) {
         status = 'warning';
         note = '普通怪偏离同图基准区间';

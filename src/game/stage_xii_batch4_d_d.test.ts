@@ -749,7 +749,8 @@ describe('Stage XII-BATCH4-D-D｜探索加速、统一环境乘区、战斗机�
     const ctrP3 = applyDamageWithPhaseLocks(anc, ctrRt, ctrPhase2.nextMonsterHp, anc.hp * 0.5, {
       v12AncestorAttenuation: evaluateV12AncestorCounterAttenuation(counterState, anc),
     });
-    const p3Threshold = Math.max(1, Math.floor(anc.hp * 0.28));
+    // CONTENT-05-IMPL-B: 高阳相 3 冻结阈值同步为 0.36（原旧阶段配置 0.28）；onEnterHealRatio 0.06 不变
+    const p3Threshold = Math.max(1, Math.floor(anc.hp * 0.36));
     assert.equal(baseP3.nextMonsterHp, p3Threshold + Math.round(anc.hp * 0.06));
     assert.equal(ctrP3.nextMonsterHp, p3Threshold + Math.round(anc.hp * 0.06 * 0.85));
     assert.equal(ctrRt.shieldHp, Math.round(anc.hp * 0.16));
@@ -771,10 +772,14 @@ describe('Stage XII-BATCH4-D-D｜探索加速、统一环境乘区、战斗机�
     assert.equal(anc.v12BossCategory, 'v12_ancestor');
     assert.equal(anc.phases?.length, 3);
     const derived = computeDerivedStats(counterState);
+    // CONTENT-05-IMPL-B: C05 离线周期模拟需当前地图与目标地图一致（跨图守卫），且以满血（与传入 stats.maxHp 一致）开战
+    counterState.currentMapId = anc.mapId;
+    const simStats = { ...derived, atk: 1e30, maxHp: 1e31, def: 1e29 };
+    counterState.currentHp = simStats.maxHp;
     const simRes = simulateOfflineMultiPhaseBossEncounter(
       counterState,
       anc,
-      { ...derived, atk: 1e30, maxHp: 1e31, def: 1e29 },
+      simStats,
       120,
       TEST_NOW + 10_000
     );

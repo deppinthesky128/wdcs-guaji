@@ -1136,6 +1136,72 @@ export interface CombatC04MechState {
   lastEchoCycleIndex: number;
 }
 
+export interface CombatC05MechPrepSnapshot {
+  k02Cleared: boolean;
+  k04Cleared: boolean;
+  k05Cleared: boolean;
+  k06Cleared: boolean;
+  k07Cleared: boolean;
+  activePrepLabels: string[];
+}
+
+/** CONTENT-05 IMPL-B: dedicated runtime state for altar protector & ten ancestors (isolated from C03/C04). */
+export interface CombatC05MechState {
+  monsterId: string;
+  elapsedSec: number;
+  prepSnapshot: CombatC05MechPrepSnapshot;
+  effectiveAttackCount: number;
+  lastPhaseIndex: number;
+  // Altar protector (3-stage mechanic state)
+  protectorPhase: number;
+  intentStacks: number;
+  darkMarkRemainingSec: number;
+  darkMarkTimerSec: number;
+  darkMarkTriggers: number;
+  protectorFinalShieldUsed: boolean;
+  // Shared finite shield
+  shieldHp: number;
+  shieldMaxHp: number;
+  shieldTriggersUsed: number;
+  // Shared finite heal budget
+  totalHealAmount: number;
+  totalHealMaxHpRatio: number;
+  healTriggersUsed: number;
+  healPoints: number;
+  // Timed suppression windows
+  playerOutputSuppressRemainingSec: number;
+  playerOutputSuppressRatio: number;
+  playerHealSuppressRemainingSec: number;
+  playerHealSuppressRatio: number;
+  // Stacks / special attack
+  stacks: number;
+  decayRemainingSec: number;
+  specialPending: boolean;
+  specialAttackCount: number;
+  energySec: number;
+  periodicTimerSec: number;
+  periodicTriggers: number;
+  domainRemainingSec: number;
+  // Mingyan in-combat finite revival
+  reviveUsed1: boolean;
+  reviveUsed2: boolean;
+  revivesUsed: number;
+  // Xue unified corruption pulse
+  corruptionPulseTimerSec: number;
+  corruptionPulseCount: number;
+  totalRawErosion: number;
+  totalNetErosion: number;
+  // Chaoji void/solid
+  yinYangForm: 'void' | 'solid';
+  yinYangRemainingSec: number;
+  yinYangCycles: number;
+  // Kuihuang
+  kuihuangPhase: number;
+  kuihuangP1ShieldUsed: boolean;
+  kuihuangCounterTimerSec: number;
+  kuihuangCounterUsed: number;
+}
+
 export interface CombatRuntimeState {
   activeMonsterId: string | null;
   monsterHp: number;
@@ -1158,6 +1224,8 @@ export interface CombatRuntimeState {
   c03Mech?: CombatC03MechState;
   /** IMPL-B C04 Core Five Maps 13 Boss independent mechanics ephemeral runtime state */
   c04Mech?: CombatC04MechState;
+  /** IMPL-B CONTENT-05 altar protector & ten ancestors dedicated runtime state (isolated from C03/C04) */
+  c05Mech?: CombatC05MechState;
   /** 仙途道树 keystone runtime counters (ephemeral, optional for old saves) */
   daoRuntime?: DaoCombatRuntime;
 }

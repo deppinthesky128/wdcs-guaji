@@ -329,11 +329,16 @@ describe('Stage XII-BATCH3-3A2-R1: P0-P10 Authority Evidence Authenticity & Anti
     state.volume12!.r29StageId = 'r29_half_jidao_9';
     equipV12HighTierGear(state);
     state.unlockedMaps.push('xii_m23_ten_ancestor_oblivion_hall');
+    // CONTENT-05-IMPL-B: 离线 C05 结算需处于目标地图（跨图守卫）；冻结三围下旧夹具无法破防/承伤，
+    // 以 XII 探索永久属性奖励（v12ExploreStatBonuses，合法成长字段）补足面板并满血开战；延长离线时长使真实击杀发生（断言不变）
+    state.volume12!.v12ExploreStatBonuses = { atk: 3e29, def: 1e29, maxHp: 3e30 };
+    state.currentHp = computeDerivedStats(state).maxHp;
+    state.currentMapId = 'xii_m23_ten_ancestor_oblivion_hall';
     assert.equal(
       startCombatActivity(state, 'xii_m23_ten_ancestor_oblivion_hall', anc1, false).ok,
       true
     );
-    const offRes = calculateAndApplyOfflineProgress(state, 120, { now: Date.now(), rng: () => 0.5 });
+    const offRes = calculateAndApplyOfflineProgress(state, 3600, { now: Date.now(), rng: () => 0.5 });
     assert.equal(offRes?.kills, 1);
     assert.ok(state.defeatedBosses.includes(anc1));
     assert.equal(state.volume12?.ancestorsTracker[anc1]?.suppressedCount, 1);

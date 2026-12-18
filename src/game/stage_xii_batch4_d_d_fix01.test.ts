@@ -707,10 +707,14 @@ describe('Stage XII-BATCH4-D-D-FIX-01 Regression & Verification Suite', () => {
 
     // Offline multi-phase ancestor encounter still integrates cleanly
     const derived = computeDerivedStats(counterState);
+    // CONTENT-05-IMPL-B: C05 离线周期模拟需当前地图与目标地图一致（跨图守卫），且以满血（与传入 stats.maxHp 一致）开战
+    counterState.currentMapId = gaoyang.mapId;
+    const simStats = { ...derived, atk: 1e30, maxHp: 1e31, def: 1e29 };
+    counterState.currentHp = simStats.maxHp;
     const sim = simulateOfflineMultiPhaseBossEncounter(
       counterState,
       gaoyang,
-      { ...derived, atk: 1e30, maxHp: 1e31, def: 1e29 },
+      simStats,
       120,
       TEST_NOW + 10_000
     );

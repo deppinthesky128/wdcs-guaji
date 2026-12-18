@@ -17,6 +17,7 @@ import { grantPlotFlag } from './plotProgressSystem';
 import {
   VOLUME12_C05_ACTIVE_LEDGER_CATEGORIES,
   createDefaultV12C05State,
+  getV12C05ActivationStageForCategory,
 } from './volume12Content05State';
 import {
   VOLUME12_C05_ENDINGS,
@@ -74,6 +75,7 @@ export {
 /** IMPL-A activates exploration/quests/puzzles/relics/seal hook/pending entitlements only. */
 export const VOLUME12_C05_CURRENT_ACTIVE_STAGES: ReadonlySet<Volume12C05ActivationStage> = new Set([
   'IMPL-A',
+  'IMPL-B',
 ]);
 
 export const VOLUME12_C05_KNOWN_STAGES: readonly Volume12C05ActivationStage[] = [
@@ -200,7 +202,7 @@ export function settleV12C05SourceEntitlement(
       amountUnits: row.attrUnits,
       createdAt: ts,
       configVersion: 'c05-frozen-v1',
-      activationStage: 'IMPL-A',
+      activationStage: getV12C05ActivationStageForCategory(row.category),
       settlementStatus: 'pending_impl_e',
     };
     c05.entitlements[entId] = rec;
@@ -227,6 +229,87 @@ export function settleV12C05SourceEntitlement(
   };
   c05.entitlements[entId] = rec;
   return { ok: true, created: true, reason: 'CREATED', entitlement: rec };
+}
+
+export interface V12C05CombatRewardResult {
+  settled: Array<{ sourceId: string; created: boolean; amountUnits: number; reason: string }>;
+  logs: string[];
+}
+
+/**
+ * IMPL-B combat victory reward settlement (single authoritative path).
+ * Only called from real kill handlers after verified victory evidence (defeatedBosses/codex/ancestor event).
+ * Amounts always come from the frozen ledger; never accepts caller amounts.
+ */
+export function settleV12C05CombatVictoryRewards(
+  state: GameState,
+  monster: { id: string; name?: string },
+  options: { now: number; wasFirstDefeat: boolean; eventId: string; source?: 'online_combat' | 'offline_combat' }
+): V12C05CombatRewardResult {
+  const out: V12C05CombatRewardResult = { settled: [], logs: [] };
+  if (!monster || typeof monster.id !== 'string') return out;
+  if (!isModEnabled(state, 'perfect_zhetian') || !state.volume12?.enteredAt) return out;
+  const eventId = typeof options?.eventId === 'string' ? options.eventId.trim() : '';
+  if (!eventId) return out;
+  const codexKills = Math.max(0, Math.floor(Number(state.codex?.monsters?.[monster.id]) || 0));
+  const defeated = (state.defeatedBosses ?? []).includes(monster.id);
+  const settleOne = (sourceId: string, repeatEvent?: string) => {
+    const res = settleV12C05SourceEntitlement(state, sourceId, {
+      now: options.now,
+      ...(repeatEvent ? { eventId: repeatEvent } : {}),
+    });
+    const row = VOLUME12_C05_LEDGER_MAP[sourceId];
+    out.settled.push({ sourceId, created: res.created, amountUnits: row?.attrUnits ?? 0, reason: res.reason });
+    if (res.created && row) {
+      out.logs.push(
+        `【本源属性点·待领取权益】${monster.name ?? monster.id} 结算 ${row.sourceId}：+${row.attrPoints} 点（${row.attrUnits} 内部单位，IMPL-E 开放分配）。`
+      );
+    }
+  };
+
+  if (monster.id === 'v12_mob_altar_zealot_emperor') {
+    if (codexKills >= 1) settleOne('c05_ledger_zealot_emperor_repeat', `kill:${eventId}`);
+    return out;
+  }
+  if (monster.id === 'v12_boss_anlan_altar_protector') {
+    if (!defeated || codexKills < 1) return out;
+    if (options.wasFirstDefeat) {
+      if (codexKills < 1) return out;
+      settleOne('c05_ledger_altar_protector_first');
+    } else {
+      if (codexKills < 2) return out;
+      settleOne('c05_ledger_altar_protector_repeat', `kill:${eventId}`);
+    }
+    return out;
+  }
+  const ancestorRepeatMap: Record<string, string> = {
+    'v12_boss_ancestor_01_gaoyang': 'c05_ledger_v12_boss_ancestor_01_gaoyang_repeat',
+    'v12_boss_ancestor_02_cangyuan': 'c05_ledger_v12_boss_ancestor_02_cangyuan_repeat',
+    'v12_boss_ancestor_03_moshu': 'c05_ledger_v12_boss_ancestor_03_moshu_repeat',
+    'v12_boss_ancestor_04_qijin': 'c05_ledger_v12_boss_ancestor_04_qijin_repeat',
+    'v12_boss_ancestor_05_huanyou': 'c05_ledger_v12_boss_ancestor_05_huanyou_repeat',
+    'v12_boss_ancestor_06_loushang': 'c05_ledger_v12_boss_ancestor_06_loushang_repeat',
+    'v12_boss_ancestor_07_mingyan': 'c05_ledger_v12_boss_ancestor_07_mingyan_repeat',
+    'v12_boss_ancestor_08_xue': 'c05_ledger_v12_boss_ancestor_08_xue_repeat',
+    'v12_boss_ancestor_09_chaoji': 'c05_ledger_v12_boss_ancestor_09_chaoji_repeat',
+    'v12_boss_ancestor_10_kuihuang': 'c05_ledger_v12_boss_ancestor_10_kuihuang_repeat',
+  };
+  const repeatSource = ancestorRepeatMap[monster.id];
+  if (!repeatSource) return out;
+  const firstSource = `c05_ledger_${monster.id}_first`;
+  const tracker = state.volume12.ancestorsTracker?.[monster.id];
+  const eventRecorded = (state.v12AncestorVictoryEvents ?? []).some(
+    (e) => e.eventId === eventId && e.ancestorId === monster.id
+  );
+  if (!eventRecorded || !defeated || codexKills < 1) return out;
+  if (options.wasFirstDefeat) {
+    settleOne(firstSource);
+  } else {
+    if (tracker?.permanentlyTerminated) return out;
+    if (codexKills < 2) return out;
+    settleOne(repeatSource, `kill:${eventId}`);
+  }
+  return out;
 }
 
 export function getV12C05PendingEntitlementsOverview(state: GameState): {
