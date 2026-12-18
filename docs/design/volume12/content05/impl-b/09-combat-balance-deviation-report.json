@@ -1,0 +1,626 @@
+{
+  "schemaVersion": 1,
+  "stage": "Stage-XII-CONTENT-05-IMPL-B",
+  "productionCommit": "c8cfd19c10f6551d296831f636e7cc0baa3ee2f8",
+  "sources": [
+    "docs/design/volume12/content05/impl-b/04-combat-baseline-matrix.json",
+    "docs/design/volume12/content05/impl-b/05-combat-runtime-matrix.json",
+    "docs/design/volume12/content05/frozen/monster-config.json"
+  ],
+  "verificationMethod": "RUNTIME_VERIFIED（99 基础场景，种子 42）对照 WP-B12 目标区间；候选重校准见 boss-balance-recalibration-candidate.json（CANDIDATE_NOT_FROZEN）。",
+  "records": {
+    "targetRanges": {
+      "protector": {
+        "A": [
+          60,
+          100
+        ],
+        "B": [
+          30,
+          60
+        ],
+        "C": [
+          10,
+          25
+        ]
+      },
+      "early": {
+        "D": [
+          80,
+          140
+        ],
+        "E0": [
+          40,
+          80
+        ],
+        "F0": [
+          15,
+          35
+        ]
+      },
+      "mid": {
+        "D": [
+          100,
+          180
+        ],
+        "E0": [
+          60,
+          100
+        ],
+        "F0": [
+          20,
+          45
+        ]
+      },
+      "late": {
+        "D": [
+          120,
+          220
+        ],
+        "E0": [
+          80,
+          140
+        ],
+        "F0": [
+          30,
+          60
+        ]
+      }
+    },
+    "summary": {
+      "totalScenarios": 33,
+      "IN_RANGE": 1,
+      "TOO_FAST": 1,
+      "TOO_SLOW": 9,
+      "LOSS": 22,
+      "TIMEOUT": 0,
+      "zeroThreat": 2,
+      "nearDeath": 1
+    },
+    "deviations": [
+      {
+        "bossId": "v12_boss_anlan_altar_protector",
+        "panelId": "A",
+        "group": "protector",
+        "targetSec": [
+          60,
+          100
+        ],
+        "result": "WIN",
+        "elapsedSec": 110.3,
+        "minHpRatio": 0.0336,
+        "status": "TOO_SLOW",
+        "issues": [
+          "slower_than_100s",
+          "NEAR_DEATH"
+        ]
+      },
+      {
+        "bossId": "v12_boss_anlan_altar_protector",
+        "panelId": "B",
+        "group": "protector",
+        "targetSec": [
+          30,
+          60
+        ],
+        "result": "WIN",
+        "elapsedSec": 28.7,
+        "minHpRatio": 1,
+        "status": "TOO_FAST",
+        "issues": [
+          "faster_than_30s",
+          "ZERO_EFFECTIVE_THREAT"
+        ]
+      },
+      {
+        "bossId": "v12_boss_anlan_altar_protector",
+        "panelId": "C",
+        "group": "protector",
+        "targetSec": [
+          10,
+          25
+        ],
+        "result": "WIN",
+        "elapsedSec": 13.3,
+        "minHpRatio": 1,
+        "status": "IN_RANGE",
+        "issues": [
+          "ZERO_EFFECTIVE_THREAT"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_01_gaoyang",
+        "panelId": "D",
+        "group": "early",
+        "targetSec": [
+          80,
+          140
+        ],
+        "result": "WIN",
+        "elapsedSec": 161.4,
+        "minHpRatio": 0.4332,
+        "status": "TOO_SLOW",
+        "issues": [
+          "slower_than_140s"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_01_gaoyang",
+        "panelId": "E0",
+        "group": "early",
+        "targetSec": [
+          40,
+          80
+        ],
+        "result": "WIN",
+        "elapsedSec": 151.9,
+        "minHpRatio": 0.5527,
+        "status": "TOO_SLOW",
+        "issues": [
+          "slower_than_80s"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_01_gaoyang",
+        "panelId": "F0",
+        "group": "early",
+        "targetSec": [
+          15,
+          35
+        ],
+        "result": "WIN",
+        "elapsedSec": 141.4,
+        "minHpRatio": 0.651,
+        "status": "TOO_SLOW",
+        "issues": [
+          "slower_than_35s"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_02_cangyuan",
+        "panelId": "D",
+        "group": "early",
+        "targetSec": [
+          80,
+          140
+        ],
+        "result": "WIN",
+        "elapsedSec": 215.3,
+        "minHpRatio": 0.2635,
+        "status": "TOO_SLOW",
+        "issues": [
+          "slower_than_140s"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_02_cangyuan",
+        "panelId": "E0",
+        "group": "early",
+        "targetSec": [
+          40,
+          80
+        ],
+        "result": "WIN",
+        "elapsedSec": 188.3,
+        "minHpRatio": 0.532,
+        "status": "TOO_SLOW",
+        "issues": [
+          "slower_than_80s"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_02_cangyuan",
+        "panelId": "F0",
+        "group": "early",
+        "targetSec": [
+          15,
+          35
+        ],
+        "result": "WIN",
+        "elapsedSec": 172.9,
+        "minHpRatio": 0.6378,
+        "status": "TOO_SLOW",
+        "issues": [
+          "slower_than_35s"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_03_moshu",
+        "panelId": "D",
+        "group": "early",
+        "targetSec": [
+          80,
+          140
+        ],
+        "result": "LOSS",
+        "elapsedSec": 182.3,
+        "minHpRatio": 0,
+        "status": "LOSS",
+        "issues": [
+          "not_win:LOSS"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_03_moshu",
+        "panelId": "E0",
+        "group": "early",
+        "targetSec": [
+          40,
+          80
+        ],
+        "result": "WIN",
+        "elapsedSec": 186.9,
+        "minHpRatio": 0.1142,
+        "status": "TOO_SLOW",
+        "issues": [
+          "slower_than_80s"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_03_moshu",
+        "panelId": "F0",
+        "group": "early",
+        "targetSec": [
+          15,
+          35
+        ],
+        "result": "WIN",
+        "elapsedSec": 174.7,
+        "minHpRatio": 0.2642,
+        "status": "TOO_SLOW",
+        "issues": [
+          "slower_than_35s"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_04_qijin",
+        "panelId": "D",
+        "group": "mid",
+        "targetSec": [
+          100,
+          180
+        ],
+        "result": "LOSS",
+        "elapsedSec": 135.4,
+        "minHpRatio": 0,
+        "status": "LOSS",
+        "issues": [
+          "not_win:LOSS"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_04_qijin",
+        "panelId": "E0",
+        "group": "mid",
+        "targetSec": [
+          60,
+          100
+        ],
+        "result": "LOSS",
+        "elapsedSec": 140.3,
+        "minHpRatio": 0,
+        "status": "LOSS",
+        "issues": [
+          "not_win:LOSS"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_04_qijin",
+        "panelId": "F0",
+        "group": "mid",
+        "targetSec": [
+          20,
+          45
+        ],
+        "result": "LOSS",
+        "elapsedSec": 143.6,
+        "minHpRatio": 0,
+        "status": "LOSS",
+        "issues": [
+          "not_win:LOSS"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_05_huanyou",
+        "panelId": "D",
+        "group": "mid",
+        "targetSec": [
+          100,
+          180
+        ],
+        "result": "LOSS",
+        "elapsedSec": 190.2,
+        "minHpRatio": 0,
+        "status": "LOSS",
+        "issues": [
+          "not_win:LOSS"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_05_huanyou",
+        "panelId": "E0",
+        "group": "mid",
+        "targetSec": [
+          60,
+          100
+        ],
+        "result": "LOSS",
+        "elapsedSec": 201.4,
+        "minHpRatio": 0,
+        "status": "LOSS",
+        "issues": [
+          "not_win:LOSS"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_05_huanyou",
+        "panelId": "F0",
+        "group": "mid",
+        "targetSec": [
+          20,
+          45
+        ],
+        "result": "LOSS",
+        "elapsedSec": 207.8,
+        "minHpRatio": 0,
+        "status": "LOSS",
+        "issues": [
+          "not_win:LOSS"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_06_loushang",
+        "panelId": "D",
+        "group": "mid",
+        "targetSec": [
+          100,
+          180
+        ],
+        "result": "LOSS",
+        "elapsedSec": 115.8,
+        "minHpRatio": 0,
+        "status": "LOSS",
+        "issues": [
+          "not_win:LOSS"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_06_loushang",
+        "panelId": "E0",
+        "group": "mid",
+        "targetSec": [
+          60,
+          100
+        ],
+        "result": "LOSS",
+        "elapsedSec": 122.3,
+        "minHpRatio": 0,
+        "status": "LOSS",
+        "issues": [
+          "not_win:LOSS"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_06_loushang",
+        "panelId": "F0",
+        "group": "mid",
+        "targetSec": [
+          20,
+          45
+        ],
+        "result": "LOSS",
+        "elapsedSec": 130.7,
+        "minHpRatio": 0,
+        "status": "LOSS",
+        "issues": [
+          "not_win:LOSS"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_07_mingyan",
+        "panelId": "D",
+        "group": "mid",
+        "targetSec": [
+          100,
+          180
+        ],
+        "result": "LOSS",
+        "elapsedSec": 145.1,
+        "minHpRatio": 0,
+        "status": "LOSS",
+        "issues": [
+          "not_win:LOSS"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_07_mingyan",
+        "panelId": "E0",
+        "group": "mid",
+        "targetSec": [
+          60,
+          100
+        ],
+        "result": "LOSS",
+        "elapsedSec": 161.2,
+        "minHpRatio": 0,
+        "status": "LOSS",
+        "issues": [
+          "not_win:LOSS"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_07_mingyan",
+        "panelId": "F0",
+        "group": "mid",
+        "targetSec": [
+          20,
+          45
+        ],
+        "result": "LOSS",
+        "elapsedSec": 173.5,
+        "minHpRatio": 0,
+        "status": "LOSS",
+        "issues": [
+          "not_win:LOSS"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_08_xue",
+        "panelId": "D",
+        "group": "late",
+        "targetSec": [
+          120,
+          220
+        ],
+        "result": "LOSS",
+        "elapsedSec": 128.7,
+        "minHpRatio": 0,
+        "status": "LOSS",
+        "issues": [
+          "not_win:LOSS"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_08_xue",
+        "panelId": "E0",
+        "group": "late",
+        "targetSec": [
+          80,
+          140
+        ],
+        "result": "LOSS",
+        "elapsedSec": 133.6,
+        "minHpRatio": 0,
+        "status": "LOSS",
+        "issues": [
+          "not_win:LOSS"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_08_xue",
+        "panelId": "F0",
+        "group": "late",
+        "targetSec": [
+          30,
+          60
+        ],
+        "result": "LOSS",
+        "elapsedSec": 136.6,
+        "minHpRatio": 0,
+        "status": "LOSS",
+        "issues": [
+          "not_win:LOSS"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_09_chaoji",
+        "panelId": "D",
+        "group": "late",
+        "targetSec": [
+          120,
+          220
+        ],
+        "result": "LOSS",
+        "elapsedSec": 91.6,
+        "minHpRatio": 0,
+        "status": "LOSS",
+        "issues": [
+          "not_win:LOSS"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_09_chaoji",
+        "panelId": "E0",
+        "group": "late",
+        "targetSec": [
+          80,
+          140
+        ],
+        "result": "LOSS",
+        "elapsedSec": 105.5,
+        "minHpRatio": 0,
+        "status": "LOSS",
+        "issues": [
+          "not_win:LOSS"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_09_chaoji",
+        "panelId": "F0",
+        "group": "late",
+        "targetSec": [
+          30,
+          60
+        ],
+        "result": "LOSS",
+        "elapsedSec": 113.3,
+        "minHpRatio": 0,
+        "status": "LOSS",
+        "issues": [
+          "not_win:LOSS"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_10_kuihuang",
+        "panelId": "D",
+        "group": "late",
+        "targetSec": [
+          120,
+          220
+        ],
+        "result": "LOSS",
+        "elapsedSec": 87,
+        "minHpRatio": 0,
+        "status": "LOSS",
+        "issues": [
+          "not_win:LOSS"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_10_kuihuang",
+        "panelId": "E0",
+        "group": "late",
+        "targetSec": [
+          80,
+          140
+        ],
+        "result": "LOSS",
+        "elapsedSec": 98.3,
+        "minHpRatio": 0,
+        "status": "LOSS",
+        "issues": [
+          "not_win:LOSS"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_10_kuihuang",
+        "panelId": "F0",
+        "group": "late",
+        "targetSec": [
+          30,
+          60
+        ],
+        "result": "LOSS",
+        "elapsedSec": 106.6,
+        "minHpRatio": 0,
+        "status": "LOSS",
+        "issues": [
+          "not_win:LOSS"
+        ]
+      }
+    ],
+    "criticalFindings": [
+      "护法安澜：A 110.3s（目标 60~100，偏慢 10s）；B 28.7s、C 13.3s 均在目标区间下沿附近；但 B/C 面板下护法 ATK 3.2e27 低于玩家 DEF×0.65，普攻伤害跌至保底 1，出现「推荐/高配面板零承伤」偏差（minHpRatio=1.0）。",
+      "前三祖（高阳/沧渊/墨殊）：D/E0/F0 均可胜但 TTK 普遍超出目标上限（D 161~215s vs 80~140；E0 152~188s vs 40~80；F0 141~175s vs 15~35）；墨殊 D 面板失败（LOSS）。",
+      "中四祖（祁烬/桓幽/娄殇/冥衍）：无冠甲 D/E0/F0 全部 LOSS（4 位全灭）；其中 04~05 需 E/F 冠甲面板才可胜（169~238s，仍超目标上限），06 娄殇/07 冥衍即使 E/F 冠甲面板也 LOSS（剩余 HP 2.3e30~4.6e30 / 2.5e30~4.0e30）。",
+      "后三祖（胥厄/晁寂/夔荒）：无冠甲 D/E0/F0 全部 LOSS；即使 E/F 冠甲面板仍全部 LOSS（剩余 HP 7.0e30~1.3e31）；夔荒 4% 单击上限使高攻也无法缩短 TTK，且 8%→? 面板 ATK 3.04e28 对 DEF 7e28×0.65 有效伤害偏低。",
+      "结论：冻结三围下「推荐合法成长面板必须存在可复现胜利路径」不成立（10 位始祖中 8 位对 F0 无胜路；6 位对 F 冠甲面板亦无胜路）。属于关键平衡阻断，需 GPT 裁决是否采纳候选 HP 重校准（见 candidate）。本阶段未擅自修改冻结数值。"
+    ],
+    "candidateRef": "boss-balance-recalibration-candidate.json（CANDIDATE_NOT_FROZEN，未接入生产）",
+    "recommendation": "优先按候选文件对 10 位始祖下调 HP（保持 ATK/DEF 与机制/阶段阈值不变），并对护法 ATK 做小幅提升以恢复承伤压力；若 GPT 批准，需另开 FROZEN-CONFIG 修订并复跑 99 场景 + 多 seed + 恢复链路。"
+  },
+  "limitations": [
+    "目标区间为设计目标而非硬性限时；TTK 受固定种子与夹具词缀影响。",
+    "未计入 IMPL-E 本源属性点（待领取权益 1,680+7,150 点）带来的后续面板增长；IMPL-E 后高成长面板可能部分缓解 TTK 过长问题，但仍无法改变 06~10 无胜路的结构性阻断。"
+  ]
+}

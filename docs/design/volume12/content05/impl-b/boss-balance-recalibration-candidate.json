@@ -1,0 +1,489 @@
+{
+  "schemaVersion": 1,
+  "stage": "Stage-XII-CONTENT-05-IMPL-B",
+  "productionCommit": "c8cfd19c10f6551d296831f636e7cc0baa3ee2f8",
+  "status": "CANDIDATE_NOT_FROZEN",
+  "appliedToProduction": false,
+  "sources": [
+    "docs/design/volume12/content05/impl-b/04-combat-baseline-matrix.json",
+    "src/game/systems/combatSystem.ts"
+  ],
+  "verificationMethod": "RUNTIME_VERIFIED_CANDIDATE：通过生产 simulatePeriodicEncounter 以 statOverride 注入候选三围测试（未写入生产配置/未修改冻结资产）。",
+  "records": {
+    "warning": "CANDIDATE_NOT_FROZEN：仅供 GPT 裁决；不得视为正式生产数值，未接入 src/game/data/volume12WorldData.ts。",
+    "candidateRows": [
+      {
+        "bossId": "v12_boss_anlan_altar_protector",
+        "proposed": {
+          "hp": 3.6e+29,
+          "atk": 1.2e+28,
+          "def": 1.1e+28,
+          "note": "仅提升 ATK 至 1.2e28 以消除推荐/高配面板零承伤（B 29s/min0.48、C 13s/min0.93）；A 面板在无准备/无恢复下会失败（低配无准备失败可为合理设计结果，可经 K02/功法恢复改善）；HP/DEF 保持冻结值。"
+        },
+        "tests": {
+          "A": {
+            "result": "LOSS",
+            "elapsedSec": 25.9,
+            "minHpRatio": 0
+          },
+          "B": {
+            "result": "WIN",
+            "elapsedSec": 28.7,
+            "minHpRatio": 0.4843
+          },
+          "C": {
+            "result": "WIN",
+            "elapsedSec": 13.3,
+            "minHpRatio": 0.932
+          }
+        }
+      },
+      {
+        "bossId": "v12_boss_ancestor_01_gaoyang",
+        "proposed": {
+          "hp": 1.534653465346535e+30,
+          "atk": 1.55e+28,
+          "def": 3.1e+28,
+          "hpScaleVsFrozen": 0.2192,
+          "note": "按 F0 实测 DPS=6.139e+28 与目标区间 15~35s 反推候选 HP（仅 HP；ATK/DEF 保持冻结值）。"
+        },
+        "tests": {
+          "F0": {
+            "result": "WIN",
+            "elapsedSec": 37.5,
+            "minHpRatio": 0.9055,
+            "phasesTriggered": 3
+          },
+          "D": {
+            "result": "WIN",
+            "elapsedSec": 38.5,
+            "minHpRatio": 0.852,
+            "phasesTriggered": 3
+          },
+          "E0": {
+            "result": "WIN",
+            "elapsedSec": 35.7,
+            "minHpRatio": 0.891,
+            "phasesTriggered": 3
+          },
+          "E": {
+            "result": "WIN",
+            "elapsedSec": 26.3,
+            "minHpRatio": 0.9738,
+            "phasesTriggered": 3
+          },
+          "F": {
+            "result": "WIN",
+            "elapsedSec": 24.9,
+            "minHpRatio": 0.9856,
+            "phasesTriggered": 3
+          }
+        }
+      },
+      {
+        "bossId": "v12_boss_ancestor_02_cangyuan",
+        "proposed": {
+          "hp": 1.0989010989010988e+30,
+          "atk": 1.68e+28,
+          "def": 3.4e+28,
+          "hpScaleVsFrozen": 0.1446,
+          "note": "按 F0 实测 DPS=4.396e+28 与目标区间 15~35s 反推候选 HP（仅 HP；ATK/DEF 保持冻结值）。"
+        },
+        "tests": {
+          "F0": {
+            "result": "WIN",
+            "elapsedSec": 25.9,
+            "minHpRatio": 0.9425,
+            "phasesTriggered": 3
+          },
+          "D": {
+            "result": "WIN",
+            "elapsedSec": 34,
+            "minHpRatio": 0.8702,
+            "phasesTriggered": 3
+          },
+          "E0": {
+            "result": "WIN",
+            "elapsedSec": 28,
+            "minHpRatio": 0.9289,
+            "phasesTriggered": 3
+          },
+          "E": {
+            "result": "WIN",
+            "elapsedSec": 24.2,
+            "minHpRatio": 0.9802,
+            "phasesTriggered": 3
+          },
+          "F": {
+            "result": "WIN",
+            "elapsedSec": 22.4,
+            "minHpRatio": 0.9906,
+            "phasesTriggered": 3
+          }
+        }
+      },
+      {
+        "bossId": "v12_boss_ancestor_03_moshu",
+        "proposed": {
+          "hp": 1.1734401831711507e+30,
+          "atk": 1.82e+28,
+          "def": 3.7e+28,
+          "hpScaleVsFrozen": 0.1431,
+          "note": "按 F0 实测 DPS=4.694e+28 与目标区间 15~35s 反推候选 HP（仅 HP；ATK/DEF 保持冻结值）。"
+        },
+        "tests": {
+          "F0": {
+            "result": "WIN",
+            "elapsedSec": 25.9,
+            "minHpRatio": 0.8886,
+            "phasesTriggered": 3
+          },
+          "D": {
+            "result": "WIN",
+            "elapsedSec": 30.8,
+            "minHpRatio": 0.8269,
+            "phasesTriggered": 3
+          },
+          "E0": {
+            "result": "WIN",
+            "elapsedSec": 26.3,
+            "minHpRatio": 0.8751,
+            "phasesTriggered": 3
+          },
+          "E": {
+            "result": "WIN",
+            "elapsedSec": 22.1,
+            "minHpRatio": 0.9575,
+            "phasesTriggered": 3
+          },
+          "F": {
+            "result": "WIN",
+            "elapsedSec": 19.6,
+            "minHpRatio": 0.9759,
+            "phasesTriggered": 3
+          }
+        }
+      },
+      {
+        "bossId": "v12_boss_ancestor_04_qijin",
+        "proposed": {
+          "hp": 1.5724007807257035e+30,
+          "atk": 2.15e+28,
+          "def": 4.4e+28,
+          "hpScaleVsFrozen": 0.1604,
+          "note": "按 F0 实测 DPS=4.838e+28 与目标区间 20~45s 反推候选 HP（仅 HP；ATK/DEF 保持冻结值）。"
+        },
+        "tests": {
+          "F0": {
+            "result": "WIN",
+            "elapsedSec": 30.5,
+            "minHpRatio": 0.7446,
+            "phasesTriggered": 3
+          },
+          "D": {
+            "result": "WIN",
+            "elapsedSec": 38.9,
+            "minHpRatio": 0.5891,
+            "phasesTriggered": 3
+          },
+          "E0": {
+            "result": "WIN",
+            "elapsedSec": 31.9,
+            "minHpRatio": 0.7135,
+            "phasesTriggered": 3
+          },
+          "E": {
+            "result": "WIN",
+            "elapsedSec": 25.9,
+            "minHpRatio": 0.8904,
+            "phasesTriggered": 3
+          },
+          "F": {
+            "result": "WIN",
+            "elapsedSec": 27.7,
+            "minHpRatio": 0.889,
+            "phasesTriggered": 3
+          }
+        }
+      },
+      {
+        "bossId": "v12_boss_ancestor_05_huanyou",
+        "proposed": {
+          "hp": 1.2057433362275604e+30,
+          "atk": 1.95e+28,
+          "def": 4.7e+28,
+          "hpScaleVsFrozen": 0.1148,
+          "note": "按 F0 实测 DPS=3.710e+28 与目标区间 20~45s 反推候选 HP（仅 HP；ATK/DEF 保持冻结值）。"
+        },
+        "tests": {
+          "F0": {
+            "result": "WIN",
+            "elapsedSec": 30.5,
+            "minHpRatio": 0.8512,
+            "phasesTriggered": 3
+          },
+          "D": {
+            "result": "WIN",
+            "elapsedSec": 38.2,
+            "minHpRatio": 0.7243,
+            "phasesTriggered": 3
+          },
+          "E0": {
+            "result": "WIN",
+            "elapsedSec": 32.9,
+            "minHpRatio": 0.8143,
+            "phasesTriggered": 3
+          },
+          "E": {
+            "result": "WIN",
+            "elapsedSec": 27.3,
+            "minHpRatio": 0.941,
+            "phasesTriggered": 3
+          },
+          "F": {
+            "result": "WIN",
+            "elapsedSec": 25.2,
+            "minHpRatio": 0.9509,
+            "phasesTriggered": 3
+          }
+        }
+      },
+      {
+        "bossId": "v12_boss_ancestor_06_loushang",
+        "proposed": {
+          "hp": 1.6383316242211062e+30,
+          "atk": 2.45e+28,
+          "def": 5e+28,
+          "hpScaleVsFrozen": 0.1463,
+          "note": "按 F0 实测 DPS=5.041e+28 与目标区间 20~45s 反推候选 HP（仅 HP；ATK/DEF 保持冻结值）。"
+        },
+        "tests": {
+          "F0": {
+            "result": "WIN",
+            "elapsedSec": 34.7,
+            "minHpRatio": 0.5086,
+            "phasesTriggered": 3
+          },
+          "D": {
+            "result": "WIN",
+            "elapsedSec": 48.3,
+            "minHpRatio": 0.2324,
+            "phasesTriggered": 3
+          },
+          "E0": {
+            "result": "WIN",
+            "elapsedSec": 39.2,
+            "minHpRatio": 0.4448,
+            "phasesTriggered": 3
+          },
+          "E": {
+            "result": "WIN",
+            "elapsedSec": 29.8,
+            "minHpRatio": 0.7689,
+            "phasesTriggered": 3
+          },
+          "F": {
+            "result": "WIN",
+            "elapsedSec": 29.4,
+            "minHpRatio": 0.7937,
+            "phasesTriggered": 3
+          }
+        }
+      },
+      {
+        "bossId": "v12_boss_ancestor_07_mingyan",
+        "proposed": {
+          "hp": 8.946935495627382e+29,
+          "atk": 2.58e+28,
+          "def": 5.2e+28,
+          "hpScaleVsFrozen": 0.0813,
+          "note": "按 F0 实测 DPS=3.933e+28 与目标区间 20~45s 反推候选 HP（仅 HP；ATK/DEF 保持冻结值）。"
+        },
+        "tests": {
+          "F0": {
+            "result": "WIN",
+            "elapsedSec": 35.7,
+            "minHpRatio": 0.6784,
+            "phasesTriggered": 3
+          },
+          "D": {
+            "result": "WIN",
+            "elapsedSec": 51.1,
+            "minHpRatio": 0.426,
+            "phasesTriggered": 3
+          },
+          "E0": {
+            "result": "WIN",
+            "elapsedSec": 38.2,
+            "minHpRatio": 0.6456,
+            "phasesTriggered": 3
+          },
+          "E": {
+            "result": "WIN",
+            "elapsedSec": 30.8,
+            "minHpRatio": 0.83,
+            "phasesTriggered": 3
+          },
+          "F": {
+            "result": "WIN",
+            "elapsedSec": 27.7,
+            "minHpRatio": 0.8773,
+            "phasesTriggered": 3
+          }
+        }
+      },
+      {
+        "bossId": "v12_boss_ancestor_08_xue",
+        "proposed": {
+          "hp": 1.2254758418740842e+30,
+          "atk": 2.95e+28,
+          "def": 6e+28,
+          "hpScaleVsFrozen": 0.0791,
+          "note": "按 F0 实测 DPS=2.723e+28 与目标区间 30~60s 反推候选 HP（仅 HP；ATK/DEF 保持冻结值）。"
+        },
+        "tests": {
+          "F0": {
+            "result": "WIN",
+            "elapsedSec": 38.5,
+            "minHpRatio": 0.4742,
+            "phasesTriggered": 3
+          },
+          "D": {
+            "result": "WIN",
+            "elapsedSec": 53.6,
+            "minHpRatio": 0.1302,
+            "phasesTriggered": 3
+          },
+          "E0": {
+            "result": "WIN",
+            "elapsedSec": 46.2,
+            "minHpRatio": 0.3243,
+            "phasesTriggered": 3
+          },
+          "E": {
+            "result": "WIN",
+            "elapsedSec": 37.5,
+            "minHpRatio": 0.6669,
+            "phasesTriggered": 3
+          },
+          "F": {
+            "result": "WIN",
+            "elapsedSec": 31.9,
+            "minHpRatio": 0.7589,
+            "phasesTriggered": 3
+          }
+        }
+      },
+      {
+        "bossId": "v12_boss_ancestor_09_chaoji",
+        "proposed": {
+          "hp": 1.0148287201187581e+30,
+          "atk": 3.15e+28,
+          "def": 6.4e+28,
+          "hpScaleVsFrozen": 0.0604,
+          "note": "按 F0 实测 DPS=4.602e+28 与目标区间 30~60s 反推候选 HP（仅 HP；ATK/DEF 保持冻结值）。"
+        },
+        "tests": {
+          "F0": {
+            "result": "WIN",
+            "elapsedSec": 51.5,
+            "minHpRatio": 0.0497,
+            "phasesTriggered": 3
+          },
+          "D": {
+            "result": "LOSS",
+            "elapsedSec": 53.1,
+            "minHpRatio": 0,
+            "phasesTriggered": 3
+          },
+          "E0": {
+            "result": "LOSS",
+            "elapsedSec": 53.4,
+            "minHpRatio": 0,
+            "phasesTriggered": 3
+          },
+          "E": {
+            "result": "WIN",
+            "elapsedSec": 41.3,
+            "minHpRatio": 0.5579,
+            "phasesTriggered": 3
+          },
+          "F": {
+            "result": "WIN",
+            "elapsedSec": 39.2,
+            "minHpRatio": 0.6052,
+            "phasesTriggered": 3
+          }
+        }
+      },
+      {
+        "bossId": "v12_boss_ancestor_10_kuihuang",
+        "proposed": {
+          "hp": 6.3179956741240086e+29,
+          "atk": 3.45e+28,
+          "def": 7e+28,
+          "hpScaleVsFrozen": 0.0342,
+          "note": "按 F0 实测 DPS=4.093e+28 与目标区间 30~60s 反推候选 HP（仅 HP；ATK/DEF 保持冻结值）。"
+        },
+        "tests": {
+          "F0": {
+            "result": "WIN",
+            "elapsedSec": 35.4,
+            "minHpRatio": 0.0844,
+            "phasesTriggered": 3
+          },
+          "D": {
+            "result": "LOSS",
+            "elapsedSec": 35.2,
+            "minHpRatio": 0,
+            "phasesTriggered": 3
+          },
+          "E0": {
+            "result": "LOSS",
+            "elapsedSec": 40.8,
+            "minHpRatio": 0,
+            "phasesTriggered": 3
+          },
+          "E": {
+            "result": "WIN",
+            "elapsedSec": 30.5,
+            "minHpRatio": 0.4818,
+            "phasesTriggered": 3
+          },
+          "F": {
+            "result": "WIN",
+            "elapsedSec": 28,
+            "minHpRatio": 0.5746,
+            "phasesTriggered": 3
+          }
+        }
+      }
+    ],
+    "candidateResultSummary": {
+      "protector": {
+        "A": {
+          "result": "LOSS",
+          "elapsedSec": 25.9,
+          "minHpRatio": 0
+        },
+        "B": {
+          "result": "WIN",
+          "elapsedSec": 28.7,
+          "minHpRatio": 0.4843
+        },
+        "C": {
+          "result": "WIN",
+          "elapsedSec": 13.3,
+          "minHpRatio": 0.932
+        }
+      },
+      "ancestorF0Wins": 10,
+      "ancestorE0Wins": 8,
+      "ancestorDWins": 8
+    }
+  },
+  "limitations": [
+    "候选仅调整 HP（护法仅调整 ATK）并只验证代表性面板/单种子；未做多 seed、恢复链路与机制边界复测。",
+    "任何正式重校准须由 GPT 裁决并走独立 FROZEN 流程。"
+  ]
+}

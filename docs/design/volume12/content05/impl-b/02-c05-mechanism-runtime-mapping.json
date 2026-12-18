@@ -1,0 +1,457 @@
+{
+  "schemaVersion": 1,
+  "stage": "Stage-XII-CONTENT-05-IMPL-B",
+  "productionCommit": "c8cfd19c10f6551d296831f636e7cc0baa3ee2f8",
+  "sources": [
+    "docs/design/volume12/content05/frozen/altar-protector-mechanics-config.json",
+    "docs/design/volume12/content05/frozen/ancestor-mechanics-config.json",
+    "src/game/systems/volume12C05CombatMech.ts",
+    "src/game/systems/combatSystem.ts"
+  ],
+  "verificationMethod": "SOURCE_VERIFIED + RUNTIME_VERIFIED（生产战斗引擎实跑与专项测试）。",
+  "records": {
+    "mechanics": [
+      {
+        "bossId": "v12_boss_anlan_altar_protector",
+        "mechName": "三阶段护法：不朽战意 / 祭道黑暗印 / 万祖护法",
+        "frozenRef": "altar-protector-mechanics-config.json",
+        "runtimeModule": "src/game/systems/volume12C05CombatMech.ts",
+        "runtimeStatus": "RUNTIME_IMPLEMENTED",
+        "isolatedFromC03C04": true,
+        "phases": [
+          {
+            "phase": 1,
+            "name": "不朽战意",
+            "hpThreshold": "100%–70%",
+            "trigger": "每 2 次有效攻击叠 1 层战意",
+            "maxStacks": 12,
+            "effectPerStack": "+3% ATK（上限 +36%）",
+            "prepK02Effect": "上限降至 8 层（+24% ATK）"
+          },
+          {
+            "phase": 2,
+            "name": "祭道黑暗印",
+            "hpThreshold": "70%–35%",
+            "trigger": "进入阶段 + 每 14s 触发 1 次（至多 3 次）",
+            "effect": "14% MaxHP 护盾（持续 5s）+ 附加 6.0*(1-res) 侵蚀",
+            "prepK02Effect": "护盾降至 9% MaxHP，侵蚀降至 3.5*(1-res)"
+          },
+          {
+            "phase": 3,
+            "name": "万祖护法",
+            "hpThreshold": "35%–0%",
+            "trigger": "单次阈值进入",
+            "effect": "ATK +18%、获 12% MaxHP 终盾（仅 1 次）",
+            "prepK02Effect": "ATK +10%、终盾降至 7% MaxHP"
+          }
+        ],
+        "params": {
+          "phaseThresholds": [
+            0.7,
+            0.35
+          ],
+          "intentStacksPerTwoAttacks": 1,
+          "intentAtkPerStack": 0.03,
+          "maxIntentStacks": 12,
+          "maxIntentStacksK02": 8,
+          "darkMarkIntervalSec": 14,
+          "darkMarkMaxTriggers": 3,
+          "darkMarkShieldRatio": 0.14,
+          "darkMarkShieldRatioK02": 0.09,
+          "darkMarkDurationSec": 5,
+          "darkMarkErosion": 6,
+          "darkMarkErosionK02": 3.5,
+          "phase3AtkBonus": 0.18,
+          "phase3AtkBonusK02": 0.1,
+          "phase3ShieldRatio": 0.12,
+          "phase3ShieldRatioK02": 0.07,
+          "maxShieldTriggersTotal": 4
+        },
+        "eventOrder": "tick -> bossPhaseTimers/advanceBossMechanics -> c05 tick -> player attack -> phase locks/c05 damage -> monster attack -> effective attack record",
+        "hudFields": [
+          "intentStacks",
+          "darkMarkActive",
+          "shieldRemaining",
+          "phaseNumber",
+          "k02PrepActive"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_01_gaoyang",
+        "mechName": "血源重构",
+        "frozenRef": "ancestor-mechanics-config.json",
+        "runtimeModule": "src/game/systems/volume12C05CombatMech.ts",
+        "runtimeStatus": "RUNTIME_IMPLEMENTED",
+        "isolatedFromC03C04": true,
+        "frozenParams": {
+          "cycleSec": 14,
+          "durationSec": 0,
+          "maxStacks": 5,
+          "maxTriggers": 4,
+          "multiplier": "单次恢复 6% MaxHP，单场累计上限 24% MaxHP（不随切阶段重置）",
+          "clearCondition": "单场累计回血达 24% 后停止触发",
+          "prepEffect": "K04 准备：累计回血上限降至 14.4%",
+          "phaseScope": "P1-P3"
+        },
+        "hudFields": [
+          "mechName",
+          "stacksOrTimer",
+          "triggersUsed",
+          "maxTriggers",
+          "prepReductionActive"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_02_cangyuan",
+        "mechName": "沉渊压制",
+        "frozenRef": "ancestor-mechanics-config.json",
+        "runtimeModule": "src/game/systems/volume12C05CombatMech.ts",
+        "runtimeStatus": "RUNTIME_IMPLEMENTED",
+        "isolatedFromC03C04": true,
+        "frozenParams": {
+          "cycleSec": 15,
+          "durationSec": 5,
+          "maxStacks": 1,
+          "maxTriggers": 10,
+          "multiplier": "玩家输出 -22%，恢复效率 -25%（禁止永久压制）",
+          "clearCondition": "5s 领域结束自动解除",
+          "prepEffect": "K04 准备：输出压制 -13%，恢复压制 -15%",
+          "phaseScope": "P1-P3"
+        },
+        "hudFields": [
+          "mechName",
+          "stacksOrTimer",
+          "triggersUsed",
+          "maxTriggers",
+          "prepReductionActive"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_03_moshu",
+        "mechName": "道则侵染",
+        "frozenRef": "ancestor-mechanics-config.json",
+        "runtimeModule": "src/game/systems/volume12C05CombatMech.ts",
+        "runtimeStatus": "RUNTIME_IMPLEMENTED",
+        "isolatedFromC03C04": true,
+        "frozenParams": {
+          "cycleSec": 13,
+          "durationSec": 4,
+          "maxStacks": 5,
+          "maxTriggers": 12,
+          "multiplier": "触发期间玩家输出 -25%，且停止累积新层数",
+          "clearCondition": "4s 衰减结束清零层数",
+          "prepEffect": "K04 准备：满层阈值升至 7 层，衰减降至 -15%",
+          "phaseScope": "P1-P3"
+        },
+        "hudFields": [
+          "mechName",
+          "stacksOrTimer",
+          "triggersUsed",
+          "maxTriggers",
+          "prepReductionActive"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_04_qijin",
+        "mechName": "劫火余烬",
+        "frozenRef": "ancestor-mechanics-config.json",
+        "runtimeModule": "src/game/systems/volume12C05CombatMech.ts",
+        "runtimeStatus": "RUNTIME_IMPLEMENTED",
+        "isolatedFromC03C04": true,
+        "frozenParams": {
+          "cycleSec": 12,
+          "durationSec": 0,
+          "maxStacks": 1,
+          "maxTriggers": 15,
+          "multiplier": "替代普攻造成 1.65x / 1.85x / 2.10x（随阶段）强化伤害",
+          "clearCondition": "释放后能量清零重新蓄能",
+          "prepEffect": "K05 准备：三阶段倍率各降 25%",
+          "phaseScope": "P1-P3"
+        },
+        "hudFields": [
+          "mechName",
+          "stacksOrTimer",
+          "triggersUsed",
+          "maxTriggers",
+          "prepReductionActive"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_05_huanyou",
+        "mechName": "生机封禁",
+        "frozenRef": "ancestor-mechanics-config.json",
+        "runtimeModule": "src/game/systems/volume12C05CombatMech.ts",
+        "runtimeStatus": "RUNTIME_IMPLEMENTED",
+        "isolatedFromC03C04": true,
+        "frozenParams": {
+          "cycleSec": 15,
+          "durationSec": 5,
+          "maxStacks": 1,
+          "maxTriggers": 10,
+          "multiplier": "恢复效率 -55%（不封锁全部恢复）；P3 防御强化 +18% 减伤",
+          "clearCondition": "持续结束自动恢复",
+          "prepEffect": "K05 准备：恢复压制降至 -33%，减伤降至 +11%",
+          "phaseScope": "P1-P3"
+        },
+        "hudFields": [
+          "mechName",
+          "stacksOrTimer",
+          "triggersUsed",
+          "maxTriggers",
+          "prepReductionActive"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_06_loushang",
+        "mechName": "葬世蓄势",
+        "frozenRef": "ancestor-mechanics-config.json",
+        "runtimeModule": "src/game/systems/volume12C05CombatMech.ts",
+        "runtimeStatus": "RUNTIME_IMPLEMENTED",
+        "isolatedFromC03C04": true,
+        "frozenParams": {
+          "cycleSec": 14,
+          "durationSec": 0,
+          "maxStacks": 6,
+          "maxTriggers": 15,
+          "multiplier": "重击倍率 2.0x（P3 2.3x）；闪避/反伤/零伤不叠层",
+          "clearCondition": "重击释放后层数清零",
+          "prepEffect": "K05 准备：重击倍率降至 1.5x（P3 1.7x）",
+          "phaseScope": "P1-P3"
+        },
+        "hudFields": [
+          "mechName",
+          "stacksOrTimer",
+          "triggersUsed",
+          "maxTriggers",
+          "prepReductionActive"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_07_mingyan",
+        "mechName": "逆命回溯",
+        "frozenRef": "ancestor-mechanics-config.json",
+        "runtimeModule": "src/game/systems/volume12C05CombatMech.ts",
+        "runtimeStatus": "RUNTIME_IMPLEMENTED",
+        "isolatedFromC03C04": true,
+        "frozenParams": {
+          "cycleSec": 16,
+          "durationSec": 0,
+          "maxStacks": 1,
+          "maxTriggers": 2,
+          "multiplier": "单次回溯恢复 11% MaxHP（累计上限 22%）；不重置阶段/护盾/次数",
+          "clearCondition": "2 次用尽永不再触发（非世界复生）",
+          "prepEffect": "K06 准备：单次降至 6.6% MaxHP",
+          "phaseScope": "P2/P3"
+        },
+        "hudFields": [
+          "mechName",
+          "stacksOrTimer",
+          "triggersUsed",
+          "maxTriggers",
+          "prepReductionActive"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_08_xue",
+        "mechName": "不祥共振",
+        "frozenRef": "ancestor-mechanics-config.json",
+        "runtimeModule": "src/game/systems/volume12C05CombatMech.ts",
+        "runtimeStatus": "RUNTIME_IMPLEMENTED",
+        "isolatedFromC03C04": true,
+        "frozenParams": {
+          "cycleSec": 12,
+          "durationSec": 0,
+          "maxStacks": 1,
+          "maxTriggers": 18,
+          "multiplier": "基础侵蚀 8.0 * (1 - corruptionRes)，严守 0.85 抗蚀上限与在线100/离线60",
+          "clearCondition": "瞬时结算，不永久叠加",
+          "prepEffect": "K06 准备：基础侵蚀降至 4.8",
+          "phaseScope": "P1-P3"
+        },
+        "hudFields": [
+          "mechName",
+          "stacksOrTimer",
+          "triggersUsed",
+          "maxTriggers",
+          "prepReductionActive"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_09_chaoji",
+        "mechName": "虚实交替",
+        "frozenRef": "ancestor-mechanics-config.json",
+        "runtimeModule": "src/game/systems/volume12C05CombatMech.ts",
+        "runtimeStatus": "RUNTIME_IMPLEMENTED",
+        "isolatedFromC03C04": true,
+        "frozenParams": {
+          "cycleSec": 10,
+          "durationSec": 10,
+          "maxStacks": 1,
+          "maxTriggers": 20,
+          "multiplier": "虚无态 +30% 减伤；实体态 +20% ATK 且受击易伤 +20%",
+          "clearCondition": "自动循环，绝无无限无敌",
+          "prepEffect": "K07 准备：虚无减伤降至 +18%，实体易伤升至 +28%",
+          "phaseScope": "P1-P3"
+        },
+        "hudFields": [
+          "mechName",
+          "stacksOrTimer",
+          "triggersUsed",
+          "maxTriggers",
+          "prepReductionActive"
+        ]
+      },
+      {
+        "bossId": "v12_boss_ancestor_10_kuihuang",
+        "mechName": "万祖归源",
+        "frozenRef": "ancestor-mechanics-config.json",
+        "runtimeModule": "src/game/systems/volume12C05CombatMech.ts",
+        "runtimeStatus": "RUNTIME_IMPLEMENTED",
+        "isolatedFromC03C04": true,
+        "frozenParams": {
+          "cycleSec": 12,
+          "durationSec": 4,
+          "maxStacks": 3,
+          "maxTriggers": 6,
+          "multiplier": "保留 4% 单击上限；P1 护盾 16%、P2 输出 +16%、P3 每 12s 有限反震 4% 玩家 HP（上限 3 次）",
+          "clearCondition": "每阶段限次触发，严禁无限叠层",
+          "prepEffect": "K07 准备：护盾/增幅/反震均折减 40%",
+          "phaseScope": "P1/P2/P3"
+        },
+        "hudFields": [
+          "mechName",
+          "stacksOrTimer",
+          "triggersUsed",
+          "maxTriggers",
+          "prepReductionActive"
+        ]
+      }
+    ],
+    "count": 11,
+    "effectiveAttackDefinition": "Boss 主动攻击事件造成正数玩家生命伤害；多段攻击按一次主动事件；闪避/零伤害/反伤/环境伤害/玩家主动攻击不计入；特殊强化攻击替代普通攻击不额外生成攻击或叠层。",
+    "preparationMapping": [
+      {
+        "code": "K01",
+        "puzzleId": "puz_v12_c05_k01",
+        "appliesToBossIds": [
+          "v12_boss_anlan_altar_protector"
+        ],
+        "implementedInImplB": false,
+        "deferredToImplD": false,
+        "effect": "辅助破源窗口共鸣：完整解出后，使破源窗口开启时的初始余量提示更清晰；不替代六先贤印记、不增加窗口时长上限。"
+      },
+      {
+        "code": "K02",
+        "puzzleId": "puz_v12_c05_k02",
+        "appliesToBossIds": [
+          "v12_boss_anlan_altar_protector"
+        ],
+        "implementedInImplB": true,
+        "deferredToImplD": false,
+        "effect": "削弱护法安澜：不朽战意层数上限 12→8，祭道黑暗印护盾 14%→9% MaxHP、侵蚀 6.0→3.5*(1-res)，第三阶段 ATK +18%→+10%、终盾 12%→7%。"
+      },
+      {
+        "code": "K03",
+        "puzzleId": "puz_v12_c05_k03",
+        "appliesToBossIds": [],
+        "implementedInImplB": false,
+        "deferredToImplD": false,
+        "effect": "提升祭坛外围探索效率：完整解出后，XII-22 探索节点的读条耗时按正式配置 -10%（仅体验加速，不影响任何终局硬条件）。"
+      },
+      {
+        "code": "K04",
+        "puzzleId": "puz_v12_c05_k04",
+        "appliesToBossIds": [
+          "v12_boss_ancestor_01_gaoyang",
+          "v12_boss_ancestor_02_cangyuan",
+          "v12_boss_ancestor_03_moshu"
+        ],
+        "implementedInImplB": true,
+        "deferredToImplD": false,
+        "effect": "削弱前三祖（高阳/沧渊/墨殊）专属机制：血源重构累计回血上限 24%→14.4%；沉渊压制/道则侵染效果按正式折减表生效。"
+      },
+      {
+        "code": "K05",
+        "puzzleId": "puz_v12_c05_k05",
+        "appliesToBossIds": [
+          "v12_boss_ancestor_04_qijin",
+          "v12_boss_ancestor_05_huanyou",
+          "v12_boss_ancestor_06_loushang"
+        ],
+        "implementedInImplB": true,
+        "deferredToImplD": false,
+        "effect": "削弱中三祖（祁烬/桓幽/娄殇）专属机制：劫火余烬蓄能倍率/时长、生机封禁持续时间、葬世蓄势层数按正式折减表生效。"
+      },
+      {
+        "code": "K06",
+        "puzzleId": "puz_v12_c05_k06",
+        "appliesToBossIds": [
+          "v12_boss_ancestor_07_mingyan",
+          "v12_boss_ancestor_08_xue"
+        ],
+        "implementedInImplB": true,
+        "deferredToImplD": false,
+        "effect": "削弱冥衍/胥厄专属机制：逆命回溯回血比例与不祥共振侵蚀系数按正式折减表生效。"
+      },
+      {
+        "code": "K07",
+        "puzzleId": "puz_v12_c05_k07",
+        "appliesToBossIds": [
+          "v12_boss_ancestor_09_chaoji",
+          "v12_boss_ancestor_10_kuihuang"
+        ],
+        "implementedInImplB": true,
+        "deferredToImplD": false,
+        "effect": "削弱晁寂/夔荒专属机制：虚实交替减伤/易伤、万祖归源反击次数按正式折减表生效（夔荒 4% 单击上限永不被准备削弱）。"
+      },
+      {
+        "code": "K08",
+        "puzzleId": "puz_v12_c05_k08",
+        "appliesToBossIds": [
+          "v12_boss_plateau_consciousness"
+        ],
+        "implementedInImplB": false,
+        "deferredToImplD": true,
+        "effect": "削弱四源祭柱与高原意识：四柱外围防护与阶段护盾 -15%（对高原意识本体阶段护盾生效）。"
+      },
+      {
+        "code": "K09",
+        "puzzleId": "puz_v12_c05_k09",
+        "appliesToBossIds": [
+          "v12_boss_plateau_consciousness"
+        ],
+        "implementedInImplB": false,
+        "deferredToImplD": true,
+        "effect": "削弱高原意识阶段回血 25%（与 K08 的护盾削弱叠加，不影响 99.9% 本源防护与窗口常量）。"
+      },
+      {
+        "code": "K10",
+        "puzzleId": "puz_v12_c05_k10",
+        "appliesToBossIds": [
+          "v12_boss_plateau_consciousness"
+        ],
+        "implementedInImplB": false,
+        "deferredToImplD": true,
+        "effect": "削弱意识凝缩与共振侵蚀 30%（仅作用于高原意识第一/二阶段机制，不改窗口常量与 99.9% 防护）。"
+      }
+    ],
+    "runtimeIsolation": {
+      "stateContainer": "state.combat.c05Mech (CombatC05MechState)",
+      "notReusing": [
+        "state.combat.c03Mech",
+        "state.combat.c04Mech",
+        "state.combat.c03Revival"
+      ],
+      "globalFormulaChanges": "NONE（未修改全局伤害/减伤/攻击公式；未新增全局限伤；夔荒 4% 单击上限沿用生产 v11HardMaxHitPct=0.04）",
+      "specialAttackRule": "祁烬/娄殇强化攻击通过 consumeV12C05SpecialAttackOnSwing 替代本次普攻，不额外产生攻击事件。",
+      "eventOrderNote": "同一 tick：buff/skill CD -> C03/C04 tick -> C05 tick -> Boss 周期回血/阶段计时 -> 玩家攻击（阶段锁/伤害/护盾）-> 首领攻击（特殊替代/减伤/有效攻击记录）-> 玩家恢复与死亡判定。"
+    },
+    "deferred": [
+      "K08/K09/K10（高原意识/四柱）保留至 IMPL-D",
+      "十祖世界复生状态机与永久寂灭由 IMPL-C 实现（本阶段仅消费既有 recordV12CombatVictory 事件）"
+    ]
+  },
+  "limitations": [
+    "机制参数以冻结配置文字解析并固化为常量；常量一致性由 12-validation 报告与专项测试校验。"
+  ]
+}

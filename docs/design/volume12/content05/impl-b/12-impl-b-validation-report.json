@@ -1,0 +1,284 @@
+{
+  "schemaVersion": "xii-content05-impl-b-validation-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-B",
+  "generatedAt": "2026-12-18T13:54:50.510Z",
+  "branch": "test/xii-content-05-impl-b",
+  "baseCommit": "c8cfd19c10f6551d296831f636e7cc0baa3ee2f8",
+  "baseBranch": "test/xii-content-05-impl-a2",
+  "deliveryStatus": {
+    "code": "IMPLEMENTATION_COMPLETE",
+    "verdict": "PASS_WITH_BALANCE_BLOCKER",
+    "balanceNote": "冻结三围下，10 位始祖中 8 位对无冠甲 F0 面板无胜路，6 位对冠甲 F 面板亦无胜路（见 09 与 candidate）；需 GPT 裁决是否采纳 CANDIDATE_NOT_FROZEN 重校准。未擅自修改冻结三围。",
+    "notStarted": [
+      "Stage XII-CONTENT-05-IMPL-C"
+    ]
+  },
+  "checks": [
+    {
+      "id": "B01",
+      "name": "11 位 Boss（护法 + 十祖）三围/阶段阈值接入冻结配置",
+      "status": "PASS",
+      "evidence": "01-production-boss-reconciliation.json#records.allMatchFrozen=true"
+    },
+    {
+      "id": "B02",
+      "name": "护法与十祖及狂信诡帝铜钱替换为待领取权益",
+      "status": "PASS",
+      "evidence": "01-production-boss-reconciliation.json#zealotCopperReplaced; 08-combat-reward-entitlements.json"
+    },
+    {
+      "id": "B03",
+      "name": "11 套专属机制运行时映射与隔离（c05Mech 独立于 c03/c04）",
+      "status": "PASS",
+      "evidence": "02-c05-mechanism-runtime-mapping.json#count=11; src/game/systems/volume12C05CombatMech.ts"
+    },
+    {
+      "id": "B04",
+      "name": "13 类合法战斗面板（A/B/C/D/E0/F0/E/F/G/H/I/L0/L1）",
+      "status": "PASS",
+      "evidence": "03-legal-combat-panels.json#panelCount=13"
+    },
+    {
+      "id": "B05",
+      "name": "99 场基础矩阵（生产引擎）",
+      "status": "PASS_WITH_FINDING",
+      "evidence": "04-combat-baseline-matrix.json#WIN=33/LOSS=66"
+    },
+    {
+      "id": "B06",
+      "name": "补充矩阵（40 场景 + 多种子 + 恢复 + 离线 + 长战斗）",
+      "status": "PASS_WITH_FINDING",
+      "evidence": "05-combat-runtime-matrix.json#supplemental=40 WIN=12/LOSS=28; multiSeed=30; recovery=12; offline=3; longBattle=1"
+    },
+    {
+      "id": "B07",
+      "name": "战斗内真实恢复（净蚀丹手动入口 + 功法）",
+      "status": "PASS",
+      "evidence": "06-recovery-runtime-verification.json"
+    },
+    {
+      "id": "B08",
+      "name": "战前准备 K02/K04/K05/K06/K07 真实证据解析与快照冻结",
+      "status": "PASS",
+      "evidence": "07-preparation-runtime-verification.json#forgedRejected=true"
+    },
+    {
+      "id": "B09",
+      "name": "战斗胜利权益（首杀/重复/狂信诡帝 6 单位）+ 事件真实性 + 幂等",
+      "status": "PASS",
+      "evidence": "08-combat-reward-entitlements.json#rewardRuns=6"
+    },
+    {
+      "id": "B10",
+      "name": "激活/未激活权益预算边界（34,730 总预算未改；13,000 点未提前激活）",
+      "status": "PASS",
+      "evidence": "08-combat-reward-entitlements.json#activeOnce.points=8830; inactiveOnce.points=25900"
+    },
+    {
+      "id": "B11",
+      "name": "平衡偏差报告与候选重校准（CANDIDATE_NOT_FROZEN）",
+      "status": "BLOCKED_PENDING_GPT_DECISION",
+      "evidence": "09-combat-balance-deviation-report.json; boss-balance-recalibration-candidate.json#status=CANDIDATE_NOT_FROZEN; appliedToProduction=false"
+    },
+    {
+      "id": "B12",
+      "name": "战斗 HUD 与 Volume12View 准备面板（SSR）",
+      "status": "PASS",
+      "evidence": "10-combat-hud-verification.json#hudCount=11; ssrVerified=true; browserVerified=false"
+    },
+    {
+      "id": "B13",
+      "name": "专项测试（26 it 覆盖编号 01~40）",
+      "status": "PASS",
+      "evidence": "src/game/stage_xii_content_05_impl_b.test.ts",
+      "detail": {
+        "testCases": 26,
+        "numberedChecks": 40,
+        "pass": 26,
+        "fail": 0
+      }
+    },
+    {
+      "id": "B14",
+      "name": "Stage XII 全量回归",
+      "status": "PASS",
+      "evidence": "node --import tsx --test src/game/stage_xii*.test.ts -> tests 536 pass 536 fail 0 (62 files)"
+    },
+    {
+      "id": "B15",
+      "name": "IMPL-A2 / XI-17 / npm test 回归",
+      "status": "PASS_WITH_FINDING",
+      "evidence": "IMPL-A2 24/24; XI-17 110/111（1 历史失败同父）; npm test 376/405（29 失败与父基线一致，含 B34-PERF 计时抖动）"
+    },
+    {
+      "id": "B16",
+      "name": "TypeScript lint / Vite build",
+      "status": "PASS",
+      "evidence": "npm run lint -> exit 0; npm run build -> exit 0 (built in 2.77s)"
+    },
+    {
+      "id": "B17",
+      "name": "冻结配置与历史冻结资产零改动",
+      "status": "PASS",
+      "evidence": "git diff -- docs/design/volume12/content05/frozen 为空；C04-FINAL frozen digest 校验 4/4 通过（工作区 CRLF 归一为 LF 以匹配原始字节哈希）"
+    },
+    {
+      "id": "B18",
+      "name": "历史测试适配（5 文件最小改动，断言不削弱）",
+      "status": "PASS",
+      "evidence": "stage_xii_batch3_3a2_r1/stage_xii_batch3_3a3_1/stage_xii_batch4_d_d/stage_xii_batch4_d_d_fix01/stage_xii_content_05_impl_a：仅夹具/时钟/激活阶段预期随冻结三围与 IMPL-B 激活更新"
+    }
+  ],
+  "testSummary": {
+    "implB": {
+      "command": "node --import tsx --test src/game/stage_xii_content_05_impl_b.test.ts",
+      "files": 1,
+      "tests": 26,
+      "pass": 26,
+      "fail": 0,
+      "numberedChecksCovered": "01-40"
+    },
+    "stageXII": {
+      "command": "node --import tsx --test src/game/stage_xii*.test.ts",
+      "files": 62,
+      "tests": 536,
+      "pass": 536,
+      "fail": 0
+    },
+    "implA2": {
+      "command": "node --import tsx --test src/game/stage_xii_content_05_impl_a2.test.ts",
+      "tests": 24,
+      "pass": 24,
+      "fail": 0
+    },
+    "xi17": {
+      "command": "node --import tsx --test src/game/stage_xi17*.test.ts",
+      "tests": 111,
+      "pass": 110,
+      "fail": 1,
+      "note": "历史失败同父"
+    },
+    "npmTest": {
+      "command": "npm test",
+      "tests": 405,
+      "pass": 376,
+      "fail": 29,
+      "note": "失败集合与父提交 c8cfd19 一致（28 历史失败 + B34-PERF 计时抖动）；较父无新增失败"
+    },
+    "lint": {
+      "command": "npm run lint",
+      "exitCode": 0
+    },
+    "build": {
+      "command": "npm run build",
+      "exitCode": 0,
+      "output": "dist built in 2.77s"
+    }
+  },
+  "historicalTestAdaptations": [
+    {
+      "file": "src/game/stage_xii_batch3_3a2_r1.test.ts",
+      "reason": "冻结三围后旧夹具无法离线击杀沧渊",
+      "change": "测试内补足 v12ExploreStatBonuses 合法成长字段与满血开战、设置目标地图 currentMapId、离线时长 120->3600s；断言不变"
+    },
+    {
+      "file": "src/game/stage_xii_batch3_3a3_1.test.ts",
+      "reason": "冻结三围后 200 tick 在线无法击杀祁烬",
+      "change": "补足 v12ExploreStatBonuses 与满血、设置 currentMapId、tick 上限 200->20000；断言不变"
+    },
+    {
+      "file": "src/game/stage_xii_batch4_d_d.test.ts",
+      "reason": "高阳阶段三阈值冻结为 0.36；C05 离线模拟需地图一致与满血",
+      "change": "p3Threshold 0.28->0.36；设置 currentMapId 与 currentHp=simStats.maxHp；断言不变"
+    },
+    {
+      "file": "src/game/stage_xii_batch4_d_d_fix01.test.ts",
+      "reason": "C05 离线模拟路径需地图一致与满血",
+      "change": "设置 currentMapId 与 currentHp=simStats.maxHp；断言不变"
+    },
+    {
+      "file": "src/game/stage_xii_content_05_impl_a.test.ts",
+      "reason": "IMPL-B 已合法激活战斗权益类别与阶段",
+      "change": "H01-H05 防预领断言收敛至仍未激活的祭坛节点/终局类别，并对 IMPL-B 已激活来源断言激活；N01-N05 活跃阶段/类别/预算更新为 IMPL-A+IMPL-B（1680+7150=8830 点）"
+    }
+  ],
+  "productionAdaptations": [
+    {
+      "file": "src/game/systems/pityAndSupplySystem.ts",
+      "reason": "接入冻结三围后 xii_m22 护法战力比 65.22 触发全局曲线悬崖告警，导致 9 个历史跨卷曲线审计测试失败",
+      "change": "在 auditCombatPowerCurve 中为 regionGroup===\"v12_dark_altar\" 增加独立锚定说明（与 above_heavens 豁免同类），不计入前卷普通怪基准跨度审计；不修改任何冻结数值"
+    }
+  ],
+  "frozenIntegrity": {
+    "content05Frozen": "未修改（git diff 空）",
+    "content04Frozen": "未修改（C04-FINAL-01 4/4 通过）",
+    "c04HashNote": "工作区 CRLF 导致原始字节 SHA256 与 LF 冻结基线不一致，已在工作区将 docs/design/volume12/content04/frozen/*.json 归一为 LF（git 内容差异为空）；不涉及提交"
+  },
+  "assets": [
+    {
+      "file": "docs/design/volume12/content05/impl-b/01-production-boss-reconciliation.json",
+      "bytes": 25637,
+      "sha256": "77c0e64e76a3b9c7414dde3aca5f5e630187a7903dc4a062f84dc8ce233a4bbd"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-b/02-c05-mechanism-runtime-mapping.json",
+      "bytes": 17648,
+      "sha256": "ef2d3b50f53530433ded338243bc5de9efc762684e3b549cc415c55b1216308b"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-b/03-legal-combat-panels.json",
+      "bytes": 323437,
+      "sha256": "5750c83a81456f90bfac7901a8bb75e8c8168fc885d166272289da4a55715d4c"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-b/04-combat-baseline-matrix.json",
+      "bytes": 253483,
+      "sha256": "59b4dd611431c6d87b0ffc0d1e0bcf56fad19e05a3891e0a17316a7ceb328874"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-b/05-combat-runtime-matrix.json",
+      "bytes": 193959,
+      "sha256": "85cd67cba2c53a63a0c82314ed3f32698bec3fe2b5c89d1d58db28c997783973"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-b/06-recovery-runtime-verification.json",
+      "bytes": 5337,
+      "sha256": "8a3f61c0a478f88d1c6f845a66f271d9a1ddaff8e3035f0e64456296af30ebb7"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-b/07-preparation-runtime-verification.json",
+      "bytes": 6627,
+      "sha256": "f7222a708db8a590cf55f65cf46f5e8ea8b45c89cf0a4b3be4222ab1ffda0b4b"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-b/08-combat-reward-entitlements.json",
+      "bytes": 10088,
+      "sha256": "c9a97a334057734bd73c17714387f7cf32285efa63e67541a2a87f58cb59b1d0"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-b/09-combat-balance-deviation-report.json",
+      "bytes": 15076,
+      "sha256": "fa2daadcba475c62d6e2bb57bec2b5c1f70d56a58b6f6c0ffd26ce618b6dfc84"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-b/10-combat-hud-verification.json",
+      "bytes": 7111,
+      "sha256": "86d1935490181a6ecb9bdd0a5b53cf97cf6068b5c7c10c9eea00e1ba7dc62b07"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-b/11-impl-c-handoff.json",
+      "bytes": 2841,
+      "sha256": "f3b967201477d58347b42173733dea2000c97c9a905b1bc1fc214c96da01823e"
+    },
+    {
+      "file": "docs/design/volume12/content05/impl-b/boss-balance-recalibration-candidate.json",
+      "bytes": 14027,
+      "sha256": "986648d5d7f9b04565a01d4f3716bdaae06f0c836962b720403b7e0845a3398a"
+    }
+  ],
+  "balanceDecisionRequired": {
+    "question": "是否采纳 boss-balance-recalibration-candidate.json 对十祖 HP 下调与护法 ATK 上调（CANDIDATE_NOT_FROZEN，未接入生产）？",
+    "impact": "未裁决前，官方推荐合法面板（D/E0/F0/F）对 8/10 始祖无胜路，IMPL-C 的十祖复生流程难以被合法玩家体验"
+  },
+  "handoffToImplC": "docs/design/volume12/content05/impl-b/11-impl-c-handoff.json"
+}

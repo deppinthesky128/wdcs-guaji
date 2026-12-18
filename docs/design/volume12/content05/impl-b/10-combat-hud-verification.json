@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "stage": "Stage-XII-CONTENT-05-IMPL-B",
+  "productionCommit": "c8cfd19c10f6551d296831f636e7cc0baa3ee2f8",
+  "sources": [
+    "src/game/systems/volume12C05CombatMech.ts#getV12C05CombatHudSnapshot",
+    "src/components/CombatView.tsx#combat-v12-c05-hud",
+    "src/components/Volume12View.tsx#c05-combat-prep-panel"
+  ],
+  "verificationMethod": "RUNTIME_VERIFIED（HUD 快照逐 Boss）+ SSR_VERIFIED（测试中 renderToStaticMarkup 验证 combat-v12-c05-hud / c05-combat-prep-panel 输出）+ CALLBACK_VERIFIED（App/CombatView 接线）。",
+  "records": {
+    "hudRows": [
+      {
+        "bossId": "v12_boss_anlan_altar_protector",
+        "title": "祭坛护法安澜 · 三阶段护法",
+        "itemCount": 7,
+        "labels": [
+          "阶段",
+          "战意叠层",
+          "黑暗印护盾",
+          "黑暗印次数",
+          "护盾总次数",
+          "战前准备",
+          "有效攻击"
+        ],
+        "values": [
+          "1/3 · 不朽战意",
+          "0/12（ATK +0%）",
+          "无",
+          "0/3",
+          "0/4",
+          "未取得",
+          "0 次"
+        ],
+        "formalMechanismTag": "于黑暗祭坛外围再临围攻，须至终局破源方真正消逝"
+      },
+      {
+        "bossId": "v12_boss_ancestor_01_gaoyang",
+        "title": "诡异始祖·高阳 · 血源重构",
+        "itemCount": 4,
+        "labels": [
+          "血源点数",
+          "回血次数",
+          "回血预算",
+          "战前准备"
+        ],
+        "values": [
+          "0/5",
+          "0/4",
+          "0.0% / 24%",
+          "未取得"
+        ],
+        "formalMechanismTag": "灰阳焚道：未斩断祭坛复活锁链前击杀仍可依灰雾重聚"
+      },
+      {
+        "bossId": "v12_boss_ancestor_02_cangyuan",
+        "title": "诡异始祖·沧渊 · 沉渊压制",
+        "itemCount": 4,
+        "labels": [
+          "沉渊领域",
+          "触发次数",
+          "压制效果",
+          "战前准备"
+        ],
+        "values": [
+          "未展开（下次 15.0s）",
+          "0/10",
+          "输出 -22% · 恢复 -25%",
+          "未取得"
+        ],
+        "formalMechanismTag": "渊潮吞灵：周期吸收灵力转化为渊潮护盾"
+      },
+      {
+        "bossId": "v12_boss_ancestor_03_moshu",
+        "title": "诡异始祖·墨殊 · 道则侵染",
+        "itemCount": 4,
+        "labels": [
+          "侵染层数",
+          "道则衰减",
+          "衰减次数",
+          "战前准备"
+        ],
+        "values": [
+          "0/5",
+          "未触发",
+          "0/12",
+          "未取得"
+        ],
+        "formalMechanismTag": "墨域改则：短暂反转暴击与闪避效益"
+      },
+      {
+        "bossId": "v12_boss_ancestor_04_qijin",
+        "title": "诡异始祖·祁烬 · 劫火余烬",
+        "itemCount": 4,
+        "labels": [
+          "劫火蓄能",
+          "强化次数",
+          "当前阶段倍率",
+          "战前准备"
+        ],
+        "values": [
+          "0.0/12s",
+          "0/15",
+          "×1.65",
+          "未取得"
+        ],
+        "formalMechanismTag": "烬火叠爆：灰烬受骨灰本源牵引蓄势反扑"
+      },
+      {
+        "bossId": "v12_boss_ancestor_05_huanyou",
+        "title": "诡异始祖·桓幽 · 生机封禁",
+        "itemCount": 4,
+        "labels": [
+          "恢复压制",
+          "触发次数",
+          "P3 减伤",
+          "战前准备"
+        ],
+        "values": [
+          "未生效",
+          "0/10",
+          "未进入",
+          "未取得"
+        ],
+        "formalMechanismTag": "幽影分身：召唤幽影替命分摊伤害"
+      },
+      {
+        "bossId": "v12_boss_ancestor_06_loushang",
+        "title": "诡异始祖·娄殇 · 葬世蓄势",
+        "itemCount": 5,
+        "labels": [
+          "葬世印记",
+          "重击状态",
+          "重击倍率",
+          "重击次数",
+          "战前准备"
+        ],
+        "values": [
+          "0/6",
+          "未就绪",
+          "×2.0",
+          "0/15",
+          "未取得"
+        ],
+        "formalMechanismTag": "殇鸣削防：高频祭道音浪削弱护御与回复"
+      },
+      {
+        "bossId": "v12_boss_ancestor_07_mingyan",
+        "title": "诡异始祖·冥衍 · 逆命回溯",
+        "itemCount": 4,
+        "labels": [
+          "逆命回溯",
+          "单次回溯",
+          "阈值",
+          "战前准备"
+        ],
+        "values": [
+          "0/2 次已用",
+          "+11% 最大HP",
+          "28% / 14%",
+          "未取得"
+        ],
+        "formalMechanismTag": "冥衍推演：每 20s 适应高输出道法获得局部抗性"
+      },
+      {
+        "bossId": "v12_boss_ancestor_08_xue",
+        "title": "诡异始祖·胥厄 · 不祥共振",
+        "itemCount": 5,
+        "labels": [
+          "不祥共振",
+          "脉冲基础侵蚀",
+          "累计净侵蚀",
+          "当前侵蚀值",
+          "战前准备"
+        ],
+        "values": [
+          "0/18 次 · 下次 12.0s",
+          "8×(1-抗蚀)",
+          "+0.00",
+          "0.0 / 100",
+          "未取得"
+        ],
+        "formalMechanismTag": "厄运诅咒：周期施加减益，依托厄茧破茧重生"
+      },
+      {
+        "bossId": "v12_boss_ancestor_09_chaoji",
+        "title": "诡异始祖·晁寂 · 虚实交替",
+        "itemCount": 3,
+        "labels": [
+          "虚实状态",
+          "切换次数",
+          "战前准备"
+        ],
+        "values": [
+          "实体态 · 余 10.0s（ATK +20% / 易伤 +20%）",
+          "0/20",
+          "未取得"
+        ],
+        "formalMechanismTag": "万寂领域：周期展开寂灭域降速抑疗"
+      },
+      {
+        "bossId": "v12_boss_ancestor_10_kuihuang",
+        "title": "诡异始祖·夔荒 · 万祖归源",
+        "itemCount": 6,
+        "labels": [
+          "阶段",
+          "原初护体",
+          "万祖共鸣",
+          "归源反击",
+          "4% 单击上限",
+          "战前准备"
+        ],
+        "values": [
+          "1/3",
+          "2.96e+30",
+          "未激活",
+          "0/3",
+          "生效（仅夔荒，准备不削弱）",
+          "未取得"
+        ],
+        "formalMechanismTag": "荒古原初震荡（4% 单击上限）：须至 XII-24 击碎本源彻底终结"
+      }
+    ],
+    "hudCount": 11,
+    "allHaveItems": true,
+    "noEmptyFields": true,
+    "isolation": "C05 HUD 仅读取 state.combat.c05Mech（真实战斗运行时）；不维护独立计时器；C03/C04 HUD 区块未改动；战斗结束/退出/切图/失败由 clearV12C05CombatRuntime 清理。",
+    "prepPanel": "Volume12View 新增 c05-combat-prep-panel 展示 K02/K04/K05/K06/K07 就绪状态与证据来源；待领取本源属性显示为「待领取权益」，不显示为已到账永久属性。",
+    "ssrVerified": true,
+    "browserVerified": false
+  },
+  "limitations": [
+    "未执行真实浏览器端到端交互（仅 SSR + 回调 + 运行时快照）；BROWSER_VERIFIED 未取得。"
+  ]
+}

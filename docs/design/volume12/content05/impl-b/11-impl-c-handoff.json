@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "stage": "Stage-XII-CONTENT-05-IMPL-B",
+  "productionCommit": "c8cfd19c10f6551d296831f636e7cc0baa3ee2f8",
+  "sources": [
+    "src/game/systems/volume12C05CombatMech.ts",
+    "src/game/systems/volume12Content05System.ts",
+    "src/game/systems/volume12System.ts#recordV12CombatVictory"
+  ],
+  "verificationMethod": "SOURCE_VERIFIED + RUNTIME_VERIFIED（本阶段事件接口与既有 ancestorsTracker 行为核对）。",
+  "records": {
+    "implementedInImplB": [
+      "11 位 Boss 冻结三围/阶段阈值与 11 套专属机制（C05 独立运行时 state.combat.c05Mech）",
+      "战斗内有限机制（护盾/回血/回溯/反震/压制/侵蚀脉冲）与 4% 夔荒单击上限保持",
+      "战斗胜利权益接口：护法首杀/重复、十祖首杀/重复、狂信诡帝重复（c05_ledger_*）",
+      "K02/K04/K05/K06/K07 战前准备真实证据解析与战斗快照冻结",
+      "C05 HUD 与 Volume12View 准备面板"
+    ],
+    "handedToImplC": [
+      "十祖世界复生状态机（存世/已压制/复生中/已重聚/永久寂灭五态）与 5400s 有效刷新权威计时器（本阶段未新增第二套计时器；沿用 bossRespawns/respawnSec 与 recordV12CombatVictory）",
+      "永久寂灭状态机与 shatter_origin 原子绑定（本阶段仅以 ancestorsTracker.permanentlyTerminated 作为重复权益守卫）",
+      "离线/导入/退出重开不可恢复永久寂灭 Boss 的完整不变量",
+      "ancestorsTracker 世界复生与战斗内回溯（冥衍）的彻底隔离与迁移校验"
+    ],
+    "eventInterfaceContract": {
+      "ancestorVictoryEventId": "v12_kill_online_${bossId}_${now}_${totalKills} / v12_kill_offline_${bossId}_${now}_${totalKills}_${k}",
+      "ledgerSources": {
+        "protectorFirst": "c05_ledger_altar_protector_first",
+        "protectorRepeat": "c05_ledger_altar_protector_repeat",
+        "ancestorFirstPattern": "c05_ledger_${bossId}_first",
+        "ancestorRepeatPattern": "c05_ledger_${bossId}_repeat",
+        "zealotRepeat": "c05_ledger_zealot_emperor_repeat"
+      },
+      "repeatEventIdentityRule": "重复权益按 (sourceId, kill:<eventId>) 幂等；IMPL-C 若调整事件 id 生成规则必须保持与 v12AncestorVictoryEvents.eventId 一致。"
+    },
+    "notImplemented": [
+      "高原意识本体/四源祭柱/破源窗口（IMPL-D）",
+      "本源属性点正式分配账本（IMPL-E）",
+      "永久寂灭 13,000 点与真结局 13,000 点、四柱 6,400 点、高原意识 6,500 点奖励"
+    ],
+    "balanceBlockerNote": "当前冻结三围下 06~10 祖无合法胜路（见 09），IMPL-C 实现复生状态机前建议先由 GPT 裁决重校准，否则复生流程难以被合法玩家体验。"
+  },
+  "limitations": [
+    "本交接仅接口与事实清单，不替代 IMPL-C 设计任务书。"
+  ]
+}

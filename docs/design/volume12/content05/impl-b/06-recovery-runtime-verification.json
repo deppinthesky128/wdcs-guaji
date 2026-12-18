@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "stage": "Stage-XII-CONTENT-05-IMPL-B",
+  "productionCommit": "c8cfd19c10f6551d296831f636e7cc0baa3ee2f8",
+  "sources": [
+    "src/game/systems/combatSystem.ts#applyCombatPlayerHpRecovery",
+    "src/game/systems/combatSystem.ts#tryAutoHeal",
+    "src/game/systems/volume12System.ts#useV12PurificationPill",
+    "src/game/data/items.ts#pill_v12_pure_lotus_dew",
+    "src/game/data/techniques.ts#tech_six_reincarnation"
+  ],
+  "verificationMethod": "RUNTIME_VERIFIED：生产 useV12PurificationPill 手动服丹（真实库存扣除/真实 maxHp 结算/腰带 5% 加成）与生产战斗引擎功法恢复事件（A 面板 × 护法安澜，种子 7/42/99）。",
+  "records": {
+    "playerMaxHpPanelA": 8.41913473091787e+28,
+    "autoHealRuleFinding": "生产 tryAutoHeal 明确排除 V12 净蚀丹药（V12_PURIFICATION_PILL_IDS = pill_v12_clear_origin_elixir / pill_v12_pure_lotus_dew）；战斗中自动服药不会消耗净蚀丹药（二者通过 useV12PurificationPill 专用入口手动使用）。因此首次护法的战斗内恢复主要来自功法主动技能（如 tech_six_reincarnation 28% 最大HP/6.5s）与被动/道树回复，而非净蚀丹药。",
+    "manualPill": {
+      "itemId": "pill_v12_pure_lotus_dew",
+      "name": "净世莲心露",
+      "before": {
+        "hp": 8.419134730917872e+27,
+        "corr": 30,
+        "count": 1
+      },
+      "after": {
+        "hp": 1.2628952096376806e+28,
+        "corr": 0,
+        "count": 0
+      },
+      "result": {
+        "ok": true,
+        "message": "服食【净世莲心露】，驱散 65 点侵蚀（丹药基础回血 +2500.0垓，净世束心带额外稳固气血 +4209.6秭），当前侵蚀：0.0。",
+        "baseCorruptionDrop": 65,
+        "echoBonusDrop": 0,
+        "baseHealHp": 2.5e+23,
+        "beltBonusHealHp": 4.2095673654589347e+27,
+        "hpHealed": 4.2098173654589344e+27
+      },
+      "baseHealHp": 2.5e+23,
+      "beltBonusHealHp": 4.2095673654589347e+27,
+      "hpHealed": 4.2098173654589344e+27,
+      "corruptionDrop": 30,
+      "beltBonusRule": "装备 eq_v12_t2_samsara_purify_belt 时额外回复 5% 最大HP（生产 useV12PurificationPill 内计算）。",
+      "legalSource": "craft_v12_pure_lotus_dew（镇魂清心草×3 + L1 碎片×2，P2 权限；材料来自 XII-12/XII-01 合法地图，非未击败 Boss 掉落）。"
+    },
+    "technique": {
+      "techniqueId": "tech_six_reincarnation",
+      "name": "六道轮回天功·独断万古·他化自在",
+      "healRatio": 0.28,
+      "expectedHealPerCastPanelA": 2.357357724657004e+28,
+      "cooldownSec": 6.5,
+      "qiCost": 1800,
+      "legalSource": "既有生产功法（perfect_zhetian 扩展内容，经既有功法获取途径学习；非本阶段新增、非未击败 Boss 掉落）。"
+    },
+    "autoCombatTechniqueScenarios": [
+      {
+        "seed": 7,
+        "noTech": {
+          "result": "WIN",
+          "elapsedSec": 114.5,
+          "minHpRatio": 0.0282,
+          "endHpRatio": 1
+        },
+        "withTechnique": {
+          "result": "WIN",
+          "elapsedSec": 102.9,
+          "minHpRatio": 0.1264,
+          "endHpRatio": 1
+        }
+      },
+      {
+        "seed": 42,
+        "noTech": {
+          "result": "WIN",
+          "elapsedSec": 110.3,
+          "minHpRatio": 0.0336,
+          "endHpRatio": 1
+        },
+        "withTechnique": {
+          "result": "WIN",
+          "elapsedSec": 100.5,
+          "minHpRatio": 0.1222,
+          "endHpRatio": 1
+        }
+      },
+      {
+        "seed": 99,
+        "noTech": {
+          "result": "WIN",
+          "elapsedSec": 111,
+          "minHpRatio": 0.0943,
+          "endHpRatio": 1
+        },
+        "withTechnique": {
+          "result": "WIN",
+          "elapsedSec": 102.6,
+          "minHpRatio": 0.1743,
+          "endHpRatio": 1
+        }
+      }
+    ],
+    "conclusions": [
+      "真实手动净蚀丹药由生产 useV12PurificationPill 结算：真实库存扣除、真实有效回复（含腰带 5% 最大HP 加成）与 65 点净蚀，受 maxHp 上限约束，无无限恢复注入。",
+      "功法 tech_six_reincarnation 每次施放回复 2.357e+28（28% 最大HP），是 A 面板首次护法最有效的合法战斗内恢复来源：三种子实测 minHpRatio 均由 0.0282/0.0336/0.0943 提升至 0.1264/0.1222/0.1743。",
+      "A 面板无恢复亦可合法击败护法安澜（WIN），但最低生命降至 2.8%~9.4%，属于高风险胜利；加入合法功法恢复后显著改善。",
+      "未使用尚未击败 Boss 掉落的丹药/功法；未直接注入无限恢复或每 tick 满血。"
+    ],
+    "noteOnFrozenIssue": "FROZEN 阶段「首次护法累计承伤 200.11%、恢复需求 159.36%」为公式估算；生产引擎实测 A 面板无准备无恢复可胜（最低生命 2.8%~9.4%），且存在合法功法恢复（28% 最大HP/6.5s）与净蚀丹药手动恢复（基础 2.5e23 + 腰带 5% 最大HP）两条真实链路。"
+  },
+  "limitations": [
+    "生产引擎未提供累计有效恢复量计数器；本验证以最低生命比例、丹药实际 hpHealed 返回值、功法回复公式核对有效恢复。",
+    "净蚀丹药在自动战斗中被生产规则排除自动服用；如需战斗内服丹须由玩家手动使用或经 IMPL-D/后续评估是否调整自动服药规则。"
+  ]
+}

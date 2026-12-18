@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "stage": "Stage-XII-CONTENT-05-IMPL-B",
+  "productionCommit": "c8cfd19c10f6551d296831f636e7cc0baa3ee2f8",
+  "sources": [
+    "docs/design/volume12/content05/frozen/combat-preparation-config.json",
+    "src/game/systems/volume12C05CombatMech.ts#resolveVerifiedV12C05PrepSnapshot",
+    "src/game/systems/volume12Content05System.ts#submitV12C05PuzzleAttempt"
+  ],
+  "verificationMethod": "RUNTIME_VERIFIED：真实机关提交、权威 puzzleProgress 记录解析、伪造 flag 拒绝、战斗内快照冻结验证。",
+  "records": {
+    "implementedPrepCodes": [
+      "K02",
+      "K04",
+      "K05",
+      "K06",
+      "K07"
+    ],
+    "deferredPrepCodes": [
+      "K08",
+      "K09",
+      "K10"
+    ],
+    "entries": [
+      {
+        "code": "K01",
+        "puzzleId": "puz_v12_c05_k01",
+        "appliesToBossIds": [
+          "v12_boss_anlan_altar_protector"
+        ],
+        "implemented": false
+      },
+      {
+        "code": "K02",
+        "puzzleId": "puz_v12_c05_k02",
+        "appliesToBossIds": [
+          "v12_boss_anlan_altar_protector"
+        ],
+        "implemented": true
+      },
+      {
+        "code": "K03",
+        "puzzleId": "puz_v12_c05_k03",
+        "appliesToBossIds": [],
+        "implemented": false
+      },
+      {
+        "code": "K04",
+        "puzzleId": "puz_v12_c05_k04",
+        "appliesToBossIds": [
+          "v12_boss_ancestor_01_gaoyang",
+          "v12_boss_ancestor_02_cangyuan",
+          "v12_boss_ancestor_03_moshu"
+        ],
+        "implemented": true
+      },
+      {
+        "code": "K05",
+        "puzzleId": "puz_v12_c05_k05",
+        "appliesToBossIds": [
+          "v12_boss_ancestor_04_qijin",
+          "v12_boss_ancestor_05_huanyou",
+          "v12_boss_ancestor_06_loushang"
+        ],
+        "implemented": true
+      },
+      {
+        "code": "K06",
+        "puzzleId": "puz_v12_c05_k06",
+        "appliesToBossIds": [
+          "v12_boss_ancestor_07_mingyan",
+          "v12_boss_ancestor_08_xue"
+        ],
+        "implemented": true
+      },
+      {
+        "code": "K07",
+        "puzzleId": "puz_v12_c05_k07",
+        "appliesToBossIds": [
+          "v12_boss_ancestor_09_chaoji",
+          "v12_boss_ancestor_10_kuihuang"
+        ],
+        "implemented": true
+      },
+      {
+        "code": "K08",
+        "puzzleId": "puz_v12_c05_k08",
+        "appliesToBossIds": [
+          "v12_boss_plateau_consciousness"
+        ],
+        "implemented": false
+      },
+      {
+        "code": "K09",
+        "puzzleId": "puz_v12_c05_k09",
+        "appliesToBossIds": [
+          "v12_boss_plateau_consciousness"
+        ],
+        "implemented": false
+      },
+      {
+        "code": "K10",
+        "puzzleId": "puz_v12_c05_k10",
+        "appliesToBossIds": [
+          "v12_boss_plateau_consciousness"
+        ],
+        "implemented": false
+      }
+    ],
+    "snapshotVerification": {
+      "forgedFlagOnly": {
+        "k02Cleared": false,
+        "k04Cleared": false,
+        "k05Cleared": false,
+        "k06Cleared": false,
+        "k07Cleared": false,
+        "activePrepLabels": []
+      },
+      "forgedRejected": true,
+      "realPuzzleSubmit": {
+        "puzzleId": "puz_v12_c05_k02",
+        "stagesSolved": 4,
+        "totalStages": 4,
+        "cleared": true,
+        "snapshotAfter": {
+          "k02Cleared": true,
+          "k04Cleared": false,
+          "k05Cleared": false,
+          "k06Cleared": false,
+          "k07Cleared": false,
+          "activePrepLabels": [
+            "K02"
+          ]
+        }
+      },
+      "partialPrep": {
+        "k02Cleared": false,
+        "k04Cleared": false,
+        "k05Cleared": false,
+        "k06Cleared": false,
+        "k07Cleared": false,
+        "activePrepLabels": []
+      },
+      "fullPrep": {
+        "k02Cleared": true,
+        "k04Cleared": true,
+        "k05Cleared": true,
+        "k06Cleared": true,
+        "k07Cleared": true,
+        "activePrepLabels": [
+          "K02",
+          "K04",
+          "K05",
+          "K06",
+          "K07"
+        ]
+      }
+    },
+    "combatEffectEvidence": {
+      "protectorFullVsNone": {
+        "none": [
+          {
+            "result": "WIN",
+            "elapsedSec": 28.7,
+            "shieldTriggersUsed": 2,
+            "darkMarkTriggers": 1,
+            "prep": {
+              "k02Cleared": false,
+              "k04Cleared": false,
+              "k05Cleared": false,
+              "k06Cleared": false,
+              "k07Cleared": false,
+              "activePrepLabels": []
+            }
+          }
+        ],
+        "full": [
+          {
+            "result": "WIN",
+            "elapsedSec": 27.7,
+            "shieldTriggersUsed": 2,
+            "darkMarkTriggers": 1,
+            "prep": {
+              "k02Cleared": true,
+              "k04Cleared": true,
+              "k05Cleared": true,
+              "k06Cleared": true,
+              "k07Cleared": true,
+              "activePrepLabels": [
+                "K02",
+                "K04",
+                "K05",
+                "K06",
+                "K07"
+              ]
+            }
+          }
+        ]
+      },
+      "gaoyangFullVsNone": {
+        "none": [
+          {
+            "result": "WIN",
+            "elapsedSec": 161.4,
+            "totalHealMaxHpRatio": 0.169396,
+            "prep": {
+              "k02Cleared": false,
+              "k04Cleared": false,
+              "k05Cleared": false,
+              "k06Cleared": false,
+              "k07Cleared": false,
+              "activePrepLabels": []
+            }
+          }
+        ],
+        "full": [
+          {
+            "result": "WIN",
+            "elapsedSec": 158.6,
+            "totalHealMaxHpRatio": 0.144,
+            "prep": {
+              "k02Cleared": true,
+              "k04Cleared": true,
+              "k05Cleared": true,
+              "k06Cleared": true,
+              "k07Cleared": true,
+              "activePrepLabels": [
+                "K02",
+                "K04",
+                "K05",
+                "K06",
+                "K07"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "snapshotFreezeRule": "initV12C05MechState 在战斗开始时读取一次 prepSnapshot 并冻结于 state.combat.c05Mech.prepSnapshot；战斗中修改机关/切图/读档不改变当前战斗已冻结准备效果（新战斗重新解析）。",
+    "noHardGate": "准备仅削弱机制数值，不参与主线/权限/研究/封印/真结局任何硬条件；未准备仍可合法挑战（A/B/C/D 均可在 none 下进入战斗）。"
+  },
+  "limitations": [
+    "K08~K10 高原意识/四柱专属效果按任务书保留至 IMPL-D。"
+  ]
+}

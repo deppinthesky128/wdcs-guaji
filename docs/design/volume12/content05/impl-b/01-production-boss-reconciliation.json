@@ -1,0 +1,933 @@
+{
+  "schemaVersion": 1,
+  "stage": "Stage-XII-CONTENT-05-IMPL-B",
+  "productionCommit": "c8cfd19c10f6551d296831f636e7cc0baa3ee2f8",
+  "sources": [
+    "docs/design/volume12/content05/frozen/monster-config.json",
+    "src/game/data/volume12WorldData.ts"
+  ],
+  "verificationMethod": "SOURCE_VERIFIED：逐项读取冻结配置与生产怪物定义比对；生产已接入 11 位 Boss 冻结三围与阶段阈值。",
+  "records": {
+    "bosses": [
+      {
+        "productionId": "v12_boss_anlan_altar_protector",
+        "name": "祭道·安澜（祭坛护法）",
+        "mapId": "xii_m22_myriad_ancestor_altar_periphery",
+        "requiredAuthority": "P7",
+        "respawnSec": 2400,
+        "effectiveRespawnSec": 3600,
+        "oldStats": {
+          "hp": 2.1e+27,
+          "atk": 2.85e+25,
+          "def": 1.6e+25
+        },
+        "frozenStats": {
+          "hp": 3.6e+29,
+          "atk": 3.2e+27,
+          "def": 1.1e+28,
+          "attackSpeed": 1.55,
+          "hitRate": 0.99,
+          "dodgeRate": 0.36,
+          "critRate": 0.35,
+          "critDmg": 1.85,
+          "critDmgReduction": 0.65,
+          "ignoreDefRate": 0.64,
+          "ignoreDodgeRate": 0.64
+        },
+        "appliedStats": {
+          "hp": 3.6e+29,
+          "atk": 3.2e+27,
+          "def": 1.1e+28,
+          "attackSpeed": 1.55,
+          "hitRate": 0.99,
+          "dodgeRate": 0.36,
+          "critDmgReduction": 0.65,
+          "ignoreDefRate": 0.64,
+          "ignoreDodgeRate": 0.64
+        },
+        "statsMatchFrozen": true,
+        "copperReplacedByAttr": true,
+        "copperRewardAfter": [
+          0,
+          0
+        ],
+        "legacyCopperRange": [
+          180000000,
+          260000000
+        ],
+        "dropsKept": [
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "chance": 1,
+            "qty": "3-5"
+          }
+        ],
+        "prodDrops": [
+          {
+            "itemId": "mat_v12_primordial_l2_sample",
+            "chance": 1,
+            "minQty": 3,
+            "maxQty": 5
+          }
+        ],
+        "targetOrder": 8,
+        "mechanicsRef": "altar-protector-mechanics-config.json",
+        "phaseThresholdsFrozen": [
+          0.7,
+          0.35
+        ],
+        "prodPhases": [],
+        "firstAttrPoints": 150,
+        "repeatAttrPoints": 18,
+        "kuihuangHardMaxHitPct": null
+      },
+      {
+        "productionId": "v12_boss_ancestor_01_gaoyang",
+        "name": "诡异始祖·高阳",
+        "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+        "requiredAuthority": "P8",
+        "respawnSec": 3600,
+        "effectiveRespawnSec": 5400,
+        "oldStats": {
+          "hp": 5.5e+28,
+          "atk": 6.8e+26,
+          "def": 3.8e+26
+        },
+        "frozenStats": {
+          "hp": 7e+30,
+          "atk": 1.55e+28,
+          "def": 3.1e+28,
+          "attackSpeed": 1.56,
+          "hitRate": 0.99,
+          "dodgeRate": 0.38,
+          "critRate": 0.38,
+          "critDmg": 1.9,
+          "critDmgReduction": 0.66,
+          "ignoreDefRate": 0.66,
+          "ignoreDodgeRate": 0.66
+        },
+        "appliedStats": {
+          "hp": 7e+30,
+          "atk": 1.55e+28,
+          "def": 3.1e+28,
+          "attackSpeed": 1.56,
+          "hitRate": 0.99,
+          "dodgeRate": 0.38,
+          "critDmgReduction": 0.66,
+          "ignoreDefRate": 0.66,
+          "ignoreDodgeRate": 0.66
+        },
+        "statsMatchFrozen": true,
+        "copperReplacedByAttr": true,
+        "copperRewardAfter": [
+          0,
+          0
+        ],
+        "legacyCopperRange": [
+          500000000,
+          750000000
+        ],
+        "dropsKept": [],
+        "prodDrops": [],
+        "targetOrder": 10,
+        "mechanicsRef": "ancestor-mechanics-config.json",
+        "phaseThresholdsFrozen": [
+          0.72,
+          0.36
+        ],
+        "prodPhases": [
+          {
+            "phaseIndex": 1,
+            "name": "黑日悬天·灰阳初曜",
+            "hpThresholdPct": 1,
+            "atkMult": 1,
+            "shieldHpRatio": null
+          },
+          {
+            "phaseIndex": 2,
+            "name": "焚道烬域·烈焰压境",
+            "hpThresholdPct": 0.72,
+            "atkMult": 1.16,
+            "shieldHpRatio": 0.14
+          },
+          {
+            "phaseIndex": 3,
+            "name": "灰雾重聚·余烬反扑",
+            "hpThresholdPct": 0.36,
+            "atkMult": 1.32,
+            "shieldHpRatio": 0.16
+          }
+        ],
+        "firstAttrPoints": 700,
+        "repeatAttrPoints": 28,
+        "kuihuangHardMaxHitPct": null
+      },
+      {
+        "productionId": "v12_boss_ancestor_02_cangyuan",
+        "name": "诡异始祖·沧渊",
+        "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+        "requiredAuthority": "P8",
+        "respawnSec": 3600,
+        "effectiveRespawnSec": 5400,
+        "oldStats": {
+          "hp": 7.2e+28,
+          "atk": 8.4e+26,
+          "def": 4.7e+26
+        },
+        "frozenStats": {
+          "hp": 7.6e+30,
+          "atk": 1.68e+28,
+          "def": 3.4e+28,
+          "attackSpeed": 1.56,
+          "hitRate": 0.99,
+          "dodgeRate": 0.38,
+          "critRate": 0.38,
+          "critDmg": 1.9,
+          "critDmgReduction": 0.66,
+          "ignoreDefRate": 0.66,
+          "ignoreDodgeRate": 0.66
+        },
+        "appliedStats": {
+          "hp": 7.6e+30,
+          "atk": 1.68e+28,
+          "def": 3.4e+28,
+          "attackSpeed": 1.56,
+          "hitRate": 0.99,
+          "dodgeRate": 0.38,
+          "critDmgReduction": 0.66,
+          "ignoreDefRate": 0.66,
+          "ignoreDodgeRate": 0.66
+        },
+        "statsMatchFrozen": true,
+        "copperReplacedByAttr": true,
+        "copperRewardAfter": [
+          0,
+          0
+        ],
+        "legacyCopperRange": [
+          520000000,
+          780000000
+        ],
+        "dropsKept": [],
+        "prodDrops": [],
+        "targetOrder": 10,
+        "mechanicsRef": "ancestor-mechanics-config.json",
+        "phaseThresholdsFrozen": [
+          0.7,
+          0.35
+        ],
+        "prodPhases": [
+          {
+            "phaseIndex": 1,
+            "name": "黑暗渊潮·沉渊初涌",
+            "hpThresholdPct": 1,
+            "atkMult": 1,
+            "shieldHpRatio": null
+          },
+          {
+            "phaseIndex": 2,
+            "name": "吞灵海幕·潮汐壁垒",
+            "hpThresholdPct": 0.7,
+            "shieldHpRatio": 0.18
+          },
+          {
+            "phaseIndex": 3,
+            "name": "终末暗海·重潮再生",
+            "hpThresholdPct": 0.35,
+            "atkMult": 1.22,
+            "shieldHpRatio": 0.22
+          }
+        ],
+        "firstAttrPoints": 700,
+        "repeatAttrPoints": 29,
+        "kuihuangHardMaxHitPct": null
+      },
+      {
+        "productionId": "v12_boss_ancestor_03_moshu",
+        "name": "诡异始祖·墨殊",
+        "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+        "requiredAuthority": "P8",
+        "respawnSec": 3600,
+        "effectiveRespawnSec": 5400,
+        "oldStats": {
+          "hp": 9.2e+28,
+          "atk": 1.02e+27,
+          "def": 5.7e+26
+        },
+        "frozenStats": {
+          "hp": 8.2e+30,
+          "atk": 1.82e+28,
+          "def": 3.7e+28,
+          "attackSpeed": 1.58,
+          "hitRate": 0.99,
+          "dodgeRate": 0.39,
+          "critRate": 0.4,
+          "critDmg": 1.95,
+          "critDmgReduction": 0.67,
+          "ignoreDefRate": 0.67,
+          "ignoreDodgeRate": 0.67
+        },
+        "appliedStats": {
+          "hp": 8.2e+30,
+          "atk": 1.82e+28,
+          "def": 3.7e+28,
+          "attackSpeed": 1.58,
+          "hitRate": 0.99,
+          "dodgeRate": 0.39,
+          "critDmgReduction": 0.67,
+          "ignoreDefRate": 0.67,
+          "ignoreDodgeRate": 0.67
+        },
+        "statsMatchFrozen": true,
+        "copperReplacedByAttr": true,
+        "copperRewardAfter": [
+          0,
+          0
+        ],
+        "legacyCopperRange": [
+          550000000,
+          820000000
+        ],
+        "dropsKept": [],
+        "prodDrops": [],
+        "targetOrder": 10,
+        "mechanicsRef": "ancestor-mechanics-config.json",
+        "phaseThresholdsFrozen": [
+          0.7,
+          0.35
+        ],
+        "prodPhases": [
+          {
+            "phaseIndex": 1,
+            "name": "诡篆初落·墨域展开",
+            "hpThresholdPct": 1,
+            "atkMult": 1,
+            "shieldHpRatio": null
+          },
+          {
+            "phaseIndex": 2,
+            "name": "乾坤改则·道痕颠倒",
+            "hpThresholdPct": 0.7,
+            "atkMult": 1.15,
+            "shieldHpRatio": 0.14
+          },
+          {
+            "phaseIndex": 3,
+            "name": "墨渊禁书·终卷反噬",
+            "hpThresholdPct": 0.35,
+            "atkMult": 1.28,
+            "shieldHpRatio": 0.16
+          }
+        ],
+        "firstAttrPoints": 700,
+        "repeatAttrPoints": 30,
+        "kuihuangHardMaxHitPct": null
+      },
+      {
+        "productionId": "v12_boss_ancestor_04_qijin",
+        "name": "诡异始祖·祁烬",
+        "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+        "requiredAuthority": "P8",
+        "respawnSec": 3600,
+        "effectiveRespawnSec": 5400,
+        "oldStats": {
+          "hp": 1.15e+29,
+          "atk": 1.22e+27,
+          "def": 6.9e+26
+        },
+        "frozenStats": {
+          "hp": 9.8e+30,
+          "atk": 2.15e+28,
+          "def": 4.4e+28,
+          "attackSpeed": 1.6,
+          "hitRate": 0.99,
+          "dodgeRate": 0.39,
+          "critRate": 0.42,
+          "critDmg": 2.05,
+          "critDmgReduction": 0.67,
+          "ignoreDefRate": 0.67,
+          "ignoreDodgeRate": 0.67
+        },
+        "appliedStats": {
+          "hp": 9.8e+30,
+          "atk": 2.15e+28,
+          "def": 4.4e+28,
+          "attackSpeed": 1.6,
+          "hitRate": 0.99,
+          "dodgeRate": 0.39,
+          "critDmgReduction": 0.67,
+          "ignoreDefRate": 0.67,
+          "ignoreDodgeRate": 0.67
+        },
+        "statsMatchFrozen": true,
+        "copperReplacedByAttr": true,
+        "copperRewardAfter": [
+          0,
+          0
+        ],
+        "legacyCopperRange": [
+          580000000,
+          850000000
+        ],
+        "dropsKept": [],
+        "prodDrops": [],
+        "targetOrder": 10,
+        "mechanicsRef": "ancestor-mechanics-config.json",
+        "phaseThresholdsFrozen": [
+          0.7,
+          0.34
+        ],
+        "prodPhases": [
+          {
+            "phaseIndex": 1,
+            "name": "死烬沉眠·灰火潜行",
+            "hpThresholdPct": 1,
+            "atkMult": 1,
+            "shieldHpRatio": null
+          },
+          {
+            "phaseIndex": 2,
+            "name": "余烬复燃·攻速叠升",
+            "hpThresholdPct": 0.7,
+            "atkMult": 1.18,
+            "shieldHpRatio": 0.14
+          },
+          {
+            "phaseIndex": 3,
+            "name": "极燃烬域·焚世狂潮",
+            "hpThresholdPct": 0.34,
+            "atkMult": 1.34,
+            "shieldHpRatio": 0.16
+          }
+        ],
+        "firstAttrPoints": 700,
+        "repeatAttrPoints": 32,
+        "kuihuangHardMaxHitPct": null
+      },
+      {
+        "productionId": "v12_boss_ancestor_05_huanyou",
+        "name": "诡异始祖·桓幽",
+        "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+        "requiredAuthority": "P8",
+        "respawnSec": 3600,
+        "effectiveRespawnSec": 5400,
+        "oldStats": {
+          "hp": 1.4e+29,
+          "atk": 1.45e+27,
+          "def": 8.2e+26
+        },
+        "frozenStats": {
+          "hp": 1.05e+31,
+          "atk": 1.95e+28,
+          "def": 4.7e+28,
+          "attackSpeed": 1.6,
+          "hitRate": 0.99,
+          "dodgeRate": 0.4,
+          "critRate": 0.42,
+          "critDmg": 2.05,
+          "critDmgReduction": 0.67,
+          "ignoreDefRate": 0.68,
+          "ignoreDodgeRate": 0.67
+        },
+        "appliedStats": {
+          "hp": 1.05e+31,
+          "atk": 1.95e+28,
+          "def": 4.7e+28,
+          "attackSpeed": 1.6,
+          "hitRate": 0.99,
+          "dodgeRate": 0.4,
+          "critDmgReduction": 0.67,
+          "ignoreDefRate": 0.68,
+          "ignoreDodgeRate": 0.67
+        },
+        "statsMatchFrozen": true,
+        "copperReplacedByAttr": true,
+        "copperRewardAfter": [
+          0,
+          0
+        ],
+        "legacyCopperRange": [
+          600000000,
+          900000000
+        ],
+        "dropsKept": [],
+        "prodDrops": [],
+        "targetOrder": 10,
+        "mechanicsRef": "ancestor-mechanics-config.json",
+        "phaseThresholdsFrozen": [
+          0.68,
+          0.34
+        ],
+        "prodPhases": [
+          {
+            "phaseIndex": 1,
+            "name": "暗幕潜游·孤影现身",
+            "hpThresholdPct": 1,
+            "atkMult": 1,
+            "shieldHpRatio": null
+          },
+          {
+            "phaseIndex": 2,
+            "name": "千影分摊·虚实莫测",
+            "hpThresholdPct": 0.68,
+            "atkMult": 1.12,
+            "shieldHpRatio": 0.16
+          },
+          {
+            "phaseIndex": 3,
+            "name": "百幽合流·影茧复生",
+            "hpThresholdPct": 0.34,
+            "atkMult": 1.28,
+            "shieldHpRatio": 0.18
+          }
+        ],
+        "firstAttrPoints": 700,
+        "repeatAttrPoints": 33,
+        "kuihuangHardMaxHitPct": null
+      },
+      {
+        "productionId": "v12_boss_ancestor_06_loushang",
+        "name": "诡异始祖·娄殇",
+        "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+        "requiredAuthority": "P8",
+        "respawnSec": 3600,
+        "effectiveRespawnSec": 5400,
+        "oldStats": {
+          "hp": 1.7e+29,
+          "atk": 1.7e+27,
+          "def": 9.5e+26
+        },
+        "frozenStats": {
+          "hp": 1.12e+31,
+          "atk": 2.45e+28,
+          "def": 5e+28,
+          "attackSpeed": 1.62,
+          "hitRate": 0.99,
+          "dodgeRate": 0.4,
+          "critRate": 0.44,
+          "critDmg": 2.15,
+          "critDmgReduction": 0.68,
+          "ignoreDefRate": 0.68,
+          "ignoreDodgeRate": 0.68
+        },
+        "appliedStats": {
+          "hp": 1.12e+31,
+          "atk": 2.45e+28,
+          "def": 5e+28,
+          "attackSpeed": 1.62,
+          "hitRate": 0.99,
+          "dodgeRate": 0.4,
+          "critDmgReduction": 0.68,
+          "ignoreDefRate": 0.68,
+          "ignoreDodgeRate": 0.68
+        },
+        "statsMatchFrozen": true,
+        "copperReplacedByAttr": true,
+        "copperRewardAfter": [
+          0,
+          0
+        ],
+        "legacyCopperRange": [
+          640000000,
+          940000000
+        ],
+        "dropsKept": [],
+        "prodDrops": [],
+        "targetOrder": 10,
+        "mechanicsRef": "ancestor-mechanics-config.json",
+        "phaseThresholdsFrozen": [
+          0.68,
+          0.32
+        ],
+        "prodPhases": [
+          {
+            "phaseIndex": 1,
+            "name": "哀钟初叩·殇音起调",
+            "hpThresholdPct": 1,
+            "atkMult": 1,
+            "shieldHpRatio": null
+          },
+          {
+            "phaseIndex": 2,
+            "name": "高频殇鸣·破甲共振",
+            "hpThresholdPct": 0.68,
+            "atkMult": 1.16,
+            "shieldHpRatio": 0.14
+          },
+          {
+            "phaseIndex": 3,
+            "name": "葬界绝响·终音狂轰",
+            "hpThresholdPct": 0.32,
+            "atkMult": 1.32,
+            "shieldHpRatio": 0.16
+          }
+        ],
+        "firstAttrPoints": 700,
+        "repeatAttrPoints": 34,
+        "kuihuangHardMaxHitPct": null
+      },
+      {
+        "productionId": "v12_boss_ancestor_07_mingyan",
+        "name": "诡异始祖·冥衍",
+        "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+        "requiredAuthority": "P8",
+        "respawnSec": 3600,
+        "effectiveRespawnSec": 5400,
+        "oldStats": {
+          "hp": 2.05e+29,
+          "atk": 1.95e+27,
+          "def": 1.1e+27
+        },
+        "frozenStats": {
+          "hp": 1.1e+31,
+          "atk": 2.58e+28,
+          "def": 5.2e+28,
+          "attackSpeed": 1.62,
+          "hitRate": 0.99,
+          "dodgeRate": 0.41,
+          "critRate": 0.44,
+          "critDmg": 2.1,
+          "critDmgReduction": 0.68,
+          "ignoreDefRate": 0.69,
+          "ignoreDodgeRate": 0.68
+        },
+        "appliedStats": {
+          "hp": 1.1e+31,
+          "atk": 2.58e+28,
+          "def": 5.2e+28,
+          "attackSpeed": 1.62,
+          "hitRate": 0.99,
+          "dodgeRate": 0.41,
+          "critDmgReduction": 0.68,
+          "ignoreDefRate": 0.69,
+          "ignoreDodgeRate": 0.68
+        },
+        "statsMatchFrozen": true,
+        "copperReplacedByAttr": true,
+        "copperRewardAfter": [
+          0,
+          0
+        ],
+        "legacyCopperRange": [
+          680000000,
+          960000000
+        ],
+        "dropsKept": [],
+        "prodDrops": [],
+        "targetOrder": 10,
+        "mechanicsRef": "ancestor-mechanics-config.json",
+        "phaseThresholdsFrozen": [
+          0.66,
+          0.3
+        ],
+        "prodPhases": [
+          {
+            "phaseIndex": 1,
+            "name": "大道初演算·玄机微显",
+            "hpThresholdPct": 1,
+            "atkMult": 1,
+            "shieldHpRatio": null
+          },
+          {
+            "phaseIndex": 2,
+            "name": "冥衍解析·道法抗衡",
+            "hpThresholdPct": 0.66,
+            "shieldHpRatio": 0.15
+          },
+          {
+            "phaseIndex": 3,
+            "name": "全盘适配·死律金身",
+            "hpThresholdPct": 0.3,
+            "atkMult": 1.24,
+            "shieldHpRatio": 0.18
+          }
+        ],
+        "firstAttrPoints": 700,
+        "repeatAttrPoints": 36,
+        "kuihuangHardMaxHitPct": null
+      },
+      {
+        "productionId": "v12_boss_ancestor_08_xue",
+        "name": "诡异始祖·胥厄",
+        "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+        "requiredAuthority": "P8",
+        "respawnSec": 3600,
+        "effectiveRespawnSec": 5400,
+        "oldStats": {
+          "hp": 2.4e+29,
+          "atk": 2.22e+27,
+          "def": 1.25e+27
+        },
+        "frozenStats": {
+          "hp": 1.55e+31,
+          "atk": 2.95e+28,
+          "def": 6e+28,
+          "attackSpeed": 1.64,
+          "hitRate": 0.99,
+          "dodgeRate": 0.42,
+          "critRate": 0.45,
+          "critDmg": 2.15,
+          "critDmgReduction": 0.68,
+          "ignoreDefRate": 0.69,
+          "ignoreDodgeRate": 0.69
+        },
+        "appliedStats": {
+          "hp": 1.55e+31,
+          "atk": 2.95e+28,
+          "def": 6e+28,
+          "attackSpeed": 1.64,
+          "hitRate": 0.99,
+          "dodgeRate": 0.42,
+          "critDmgReduction": 0.68,
+          "ignoreDefRate": 0.69,
+          "ignoreDodgeRate": 0.69
+        },
+        "statsMatchFrozen": true,
+        "copperReplacedByAttr": true,
+        "copperRewardAfter": [
+          0,
+          0
+        ],
+        "legacyCopperRange": [
+          700000000,
+          980000000
+        ],
+        "dropsKept": [],
+        "prodDrops": [],
+        "targetOrder": 10,
+        "mechanicsRef": "ancestor-mechanics-config.json",
+        "phaseThresholdsFrozen": [
+          0.68,
+          0.33
+        ],
+        "prodPhases": [
+          {
+            "phaseIndex": 1,
+            "name": "大厄萦身·灰雾缠茧",
+            "hpThresholdPct": 1,
+            "atkMult": 1,
+            "shieldHpRatio": null
+          },
+          {
+            "phaseIndex": 2,
+            "name": "厄运丝茧·首次涅生",
+            "hpThresholdPct": 0.68,
+            "atkMult": 1.15,
+            "shieldHpRatio": 0.16
+          },
+          {
+            "phaseIndex": 3,
+            "name": "终极厄茧·绝厄降世",
+            "hpThresholdPct": 0.33,
+            "atkMult": 1.3,
+            "shieldHpRatio": 0.2
+          }
+        ],
+        "firstAttrPoints": 700,
+        "repeatAttrPoints": 38,
+        "kuihuangHardMaxHitPct": null
+      },
+      {
+        "productionId": "v12_boss_ancestor_09_chaoji",
+        "name": "诡异始祖·晁寂",
+        "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+        "requiredAuthority": "P8",
+        "respawnSec": 3600,
+        "effectiveRespawnSec": 5400,
+        "oldStats": {
+          "hp": 2.8e+29,
+          "atk": 2.5e+27,
+          "def": 1.4e+27
+        },
+        "frozenStats": {
+          "hp": 1.68e+31,
+          "atk": 3.15e+28,
+          "def": 6.4e+28,
+          "attackSpeed": 1.66,
+          "hitRate": 0.99,
+          "dodgeRate": 0.42,
+          "critRate": 0.46,
+          "critDmg": 2.2,
+          "critDmgReduction": 0.69,
+          "ignoreDefRate": 0.7,
+          "ignoreDodgeRate": 0.69
+        },
+        "appliedStats": {
+          "hp": 1.68e+31,
+          "atk": 3.15e+28,
+          "def": 6.4e+28,
+          "attackSpeed": 1.66,
+          "hitRate": 0.99,
+          "dodgeRate": 0.42,
+          "critDmgReduction": 0.69,
+          "ignoreDefRate": 0.7,
+          "ignoreDodgeRate": 0.69
+        },
+        "statsMatchFrozen": true,
+        "copperReplacedByAttr": true,
+        "copperRewardAfter": [
+          0,
+          0
+        ],
+        "legacyCopperRange": [
+          750000000,
+          990000000
+        ],
+        "dropsKept": [],
+        "prodDrops": [],
+        "targetOrder": 10,
+        "mechanicsRef": "ancestor-mechanics-config.json",
+        "phaseThresholdsFrozen": [
+          0.66,
+          0.32
+        ],
+        "prodPhases": [
+          {
+            "phaseIndex": 1,
+            "name": "寂尘初落·暗殿无声",
+            "hpThresholdPct": 1,
+            "atkMult": 1,
+            "shieldHpRatio": null
+          },
+          {
+            "phaseIndex": 2,
+            "name": "万寂展开·生机凝滞",
+            "hpThresholdPct": 0.66,
+            "atkMult": 1.18,
+            "shieldHpRatio": 0.18
+          },
+          {
+            "phaseIndex": 3,
+            "name": "原初寂尘·死灰再临",
+            "hpThresholdPct": 0.32,
+            "atkMult": 1.32,
+            "shieldHpRatio": 0.2
+          }
+        ],
+        "firstAttrPoints": 700,
+        "repeatAttrPoints": 40,
+        "kuihuangHardMaxHitPct": null
+      },
+      {
+        "productionId": "v12_boss_ancestor_10_kuihuang",
+        "name": "诡异始祖·夔荒",
+        "mapId": "xii_m23_ten_ancestor_oblivion_hall",
+        "requiredAuthority": "P8",
+        "respawnSec": 3600,
+        "effectiveRespawnSec": 5400,
+        "oldStats": {
+          "hp": 3.2e+29,
+          "atk": 2.8e+27,
+          "def": 1.55e+27
+        },
+        "frozenStats": {
+          "hp": 1.85e+31,
+          "atk": 3.45e+28,
+          "def": 7e+28,
+          "attackSpeed": 1.68,
+          "hitRate": 0.99,
+          "dodgeRate": 0.43,
+          "critRate": 0.48,
+          "critDmg": 2.25,
+          "critDmgReduction": 0.7,
+          "ignoreDefRate": 0.72,
+          "ignoreDodgeRate": 0.7,
+          "hardMaxHitPct": 0.04,
+          "hardMaxHitPctScope": "夔荒专属，禁止扩散"
+        },
+        "appliedStats": {
+          "hp": 1.85e+31,
+          "atk": 3.45e+28,
+          "def": 7e+28,
+          "attackSpeed": 1.68,
+          "hitRate": 0.99,
+          "dodgeRate": 0.43,
+          "critDmgReduction": 0.7,
+          "ignoreDefRate": 0.72,
+          "ignoreDodgeRate": 0.7
+        },
+        "statsMatchFrozen": true,
+        "copperReplacedByAttr": true,
+        "copperRewardAfter": [
+          0,
+          0
+        ],
+        "legacyCopperRange": [
+          800000000,
+          999000000
+        ],
+        "dropsKept": [
+          {
+            "itemId": "eq_v12_t3_ancestor_crown_armor",
+            "chance": 0.35,
+            "qty": "1"
+          }
+        ],
+        "prodDrops": [
+          {
+            "itemId": "eq_v12_t3_ancestor_crown_armor",
+            "chance": 0.35,
+            "minQty": 1,
+            "maxQty": 1
+          }
+        ],
+        "targetOrder": 10,
+        "mechanicsRef": "ancestor-mechanics-config.json",
+        "phaseThresholdsFrozen": [
+          0.68,
+          0.34
+        ],
+        "prodPhases": [
+          {
+            "phaseIndex": 1,
+            "name": "第十席压轴·荒古坐镇",
+            "hpThresholdPct": 1,
+            "atkMult": 1,
+            "shieldHpRatio": null
+          },
+          {
+            "phaseIndex": 2,
+            "name": "铜棺余韵·荒古震荡",
+            "hpThresholdPct": 0.68,
+            "atkMult": 1.2,
+            "shieldHpRatio": 0.18
+          },
+          {
+            "phaseIndex": 3,
+            "name": "原初锁链·十祖合祭",
+            "hpThresholdPct": 0.34,
+            "atkMult": 1.35,
+            "shieldHpRatio": 0.22
+          }
+        ],
+        "firstAttrPoints": 700,
+        "repeatAttrPoints": 45,
+        "kuihuangHardMaxHitPct": 0.04
+      }
+    ],
+    "count": 11,
+    "allMatchFrozen": true,
+    "zealotCopperReplaced": {
+      "productionId": "v12_mob_altar_zealot_emperor",
+      "copperRewardAfter": [
+        0,
+        0
+      ],
+      "ledgerSource": "c05_ledger_zealot_emperor_repeat",
+      "attrUnitsPerKill": 6
+    },
+    "untouched": [
+      "v12_boss_plateau_consciousness（高原意识本体不在本阶段修改）",
+      "四源祭柱/破源窗口常量",
+      "前十一卷及 C01~C04 铜钱与掉落",
+      "护法 L2 3~5 掉率与夔荒冠甲 35% 掉落"
+    ],
+    "maps": {
+      "protector": "P7",
+      "ancestors": "P8"
+    }
+  },
+  "limitations": [
+    "冻结三围直接接入；若生产战斗引擎实测存在平衡偏差，见 09-combat-balance-deviation-report.json 与候选重校准（不自动接入）。"
+  ]
+}

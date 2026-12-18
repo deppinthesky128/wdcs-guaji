@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "stage": "Stage-XII-CONTENT-05-IMPL-B",
+  "productionCommit": "c8cfd19c10f6551d296831f636e7cc0baa3ee2f8",
+  "sources": [
+    "docs/design/volume12/content05/frozen/attribute-reward-ledger.json",
+    "src/game/systems/volume12Content05System.ts#settleV12C05CombatVictoryRewards",
+    "src/game/systems/combatSystem.ts#handleMonsterDefeated",
+    "src/game/systems/offlineSystem.ts"
+  ],
+  "verificationMethod": "RUNTIME_VERIFIED：真实 startCombatActivity + tickCombat 在线击杀（真实 rng 种子），核对 defeatedBosses/codex/ancestor victory events 与待领取权益。",
+  "records": {
+    "ledgerTotals": {
+      "rows": 157,
+      "onceRows": 137,
+      "repeatRows": 20,
+      "oncePointsTotal": 34730,
+      "onceUnitsTotal": 347300
+    },
+    "activationAfterImplB": {
+      "activeCategories": [
+        "main_quest",
+        "explore_main",
+        "explore_side",
+        "explore_hidden",
+        "explore_repeat",
+        "explore_repeat_cycle",
+        "puzzle_stage",
+        "side_quest",
+        "mob_repeat",
+        "boss_first",
+        "boss_repeat",
+        "ancestor_first",
+        "ancestor_repeat"
+      ],
+      "activeOnce": {
+        "rows": 131,
+        "points": 8830,
+        "units": 88300
+      },
+      "inactiveOnce": {
+        "rows": 6,
+        "points": 25900,
+        "units": 259000,
+        "categories": [
+          "altar_node_first",
+          "boss_terminal_once",
+          "terminal_true_ending_tx"
+        ]
+      },
+      "activeRepeat": {
+        "rows": 20,
+        "categories": [
+          "explore_repeat_cycle",
+          "mob_repeat",
+          "boss_repeat",
+          "ancestor_repeat"
+        ],
+        "perKillUnits": [
+          {
+            "sourceId": "c05_ledger_node_node_v12_c05_m22_16_repeat",
+            "attrUnits": 80
+          },
+          {
+            "sourceId": "c05_ledger_node_node_v12_c05_m22_17_repeat",
+            "attrUnits": 80
+          },
+          {
+            "sourceId": "c05_ledger_node_node_v12_c05_m22_18_repeat",
+            "attrUnits": 80
+          },
+          {
+            "sourceId": "c05_ledger_node_node_v12_c05_m23_26_repeat",
+            "attrUnits": 100
+          },
+          {
+            "sourceId": "c05_ledger_node_node_v12_c05_m23_27_repeat",
+            "attrUnits": 100
+          },
+          {
+            "sourceId": "c05_ledger_node_node_v12_c05_m23_28_repeat",
+            "attrUnits": 100
+          },
+          {
+            "sourceId": "c05_ledger_node_node_v12_c05_m24_19_repeat",
+            "attrUnits": 120
+          },
+          {
+            "sourceId": "c05_ledger_node_node_v12_c05_m24_20_repeat",
+            "attrUnits": 120
+          },
+          {
+            "sourceId": "c05_ledger_zealot_emperor_repeat",
+            "attrUnits": 6
+          },
+          {
+            "sourceId": "c05_ledger_altar_protector_repeat",
+            "attrUnits": 180
+          },
+          {
+            "sourceId": "c05_ledger_v12_boss_ancestor_01_gaoyang_repeat",
+            "attrUnits": 280
+          },
+          {
+            "sourceId": "c05_ledger_v12_boss_ancestor_02_cangyuan_repeat",
+            "attrUnits": 290
+          },
+          {
+            "sourceId": "c05_ledger_v12_boss_ancestor_03_moshu_repeat",
+            "attrUnits": 300
+          },
+          {
+            "sourceId": "c05_ledger_v12_boss_ancestor_04_qijin_repeat",
+            "attrUnits": 320
+          },
+          {
+            "sourceId": "c05_ledger_v12_boss_ancestor_05_huanyou_repeat",
+            "attrUnits": 330
+          },
+          {
+            "sourceId": "c05_ledger_v12_boss_ancestor_06_loushang_repeat",
+            "attrUnits": 340
+          },
+          {
+            "sourceId": "c05_ledger_v12_boss_ancestor_07_mingyan_repeat",
+            "attrUnits": 360
+          },
+          {
+            "sourceId": "c05_ledger_v12_boss_ancestor_08_xue_repeat",
+            "attrUnits": 380
+          },
+          {
+            "sourceId": "c05_ledger_v12_boss_ancestor_09_chaoji_repeat",
+            "attrUnits": 400
+          },
+          {
+            "sourceId": "c05_ledger_v12_boss_ancestor_10_kuihuang_repeat",
+            "attrUnits": 450
+          }
+        ]
+      },
+      "inactiveRepeat": {
+        "rows": 0,
+        "categories": []
+      },
+      "implBNewOncePoints": 7150,
+      "implANewOncePoints": 1680,
+      "remainingUnactivatedPoints": 25900
+    },
+    "rewardRuns": [
+      {
+        "bossId": "v12_boss_anlan_altar_protector",
+        "panelId": "C",
+        "killOrdinal": "first",
+        "ok": true,
+        "killed": true,
+        "ticks": 156,
+        "elapsedSec": 15.6,
+        "newEntitlements": [
+          {
+            "entitlementId": "ent_c05_ledger_altar_protector_first",
+            "sourceId": "c05_ledger_altar_protector_first",
+            "amountUnits": 1500,
+            "eventId": "once:c05_ledger_altar_protector_first"
+          }
+        ],
+        "totalUnitsAfter": 1500,
+        "defeatedBosses": true,
+        "codexKills": 1
+      },
+      {
+        "bossId": "v12_boss_anlan_altar_protector",
+        "panelId": "C",
+        "killOrdinal": "repeat",
+        "ok": true,
+        "killed": true,
+        "ticks": 159,
+        "elapsedSec": 15.9,
+        "newEntitlements": [
+          {
+            "entitlementId": "ent_c05_ledger_altar_protector_repeat_kill:v12_kill_online_v12_boss_anlan_altar_protector_1797573715800_2",
+            "sourceId": "c05_ledger_altar_protector_repeat",
+            "amountUnits": 180,
+            "eventId": "kill:v12_kill_online_v12_boss_anlan_altar_protector_1797573715800_2"
+          }
+        ],
+        "totalUnitsAfter": 1680,
+        "codexKills": 2
+      },
+      {
+        "bossId": "v12_boss_ancestor_01_gaoyang",
+        "panelId": "D",
+        "killOrdinal": "first",
+        "ok": true,
+        "killed": true,
+        "ticks": 1733,
+        "elapsedSec": 173.3,
+        "newEntitlements": [
+          {
+            "entitlementId": "ent_c05_ledger_v12_boss_ancestor_01_gaoyang_first",
+            "sourceId": "c05_ledger_v12_boss_ancestor_01_gaoyang_first",
+            "amountUnits": 7000,
+            "eventId": "once:c05_ledger_v12_boss_ancestor_01_gaoyang_first"
+          }
+        ],
+        "totalUnitsAfter": 7000,
+        "defeatedBosses": true,
+        "codexKills": 1,
+        "suppressedCount": 1
+      },
+      {
+        "bossId": "v12_boss_ancestor_01_gaoyang",
+        "panelId": "D",
+        "killOrdinal": "repeat",
+        "ok": true,
+        "killed": true,
+        "ticks": 1729,
+        "elapsedSec": 172.9,
+        "newEntitlements": [
+          {
+            "entitlementId": "ent_c05_ledger_v12_boss_ancestor_01_gaoyang_repeat_kill:v12_kill_online_v12_boss_ancestor_01_gaoyang_1797575672800_2",
+            "sourceId": "c05_ledger_v12_boss_ancestor_01_gaoyang_repeat",
+            "amountUnits": 280,
+            "eventId": "kill:v12_kill_online_v12_boss_ancestor_01_gaoyang_1797575672800_2"
+          }
+        ],
+        "totalUnitsAfter": 7280,
+        "codexKills": 2,
+        "suppressedCount": 2
+      },
+      {
+        "bossId": "v12_mob_altar_zealot_emperor",
+        "panelId": "A",
+        "killOrdinal": "mob_1",
+        "ok": true,
+        "killed": true,
+        "ticks": 4,
+        "elapsedSec": 0.4,
+        "newEntitlements": [
+          {
+            "entitlementId": "ent_c05_ledger_zealot_emperor_repeat_kill:v12_kill_online_v12_mob_altar_zealot_emperor_1797570000300_1",
+            "sourceId": "c05_ledger_zealot_emperor_repeat",
+            "amountUnits": 6,
+            "eventId": "kill:v12_kill_online_v12_mob_altar_zealot_emperor_1797570000300_1"
+          }
+        ],
+        "totalUnitsAfter": 6,
+        "codexKills": 1
+      },
+      {
+        "bossId": "v12_mob_altar_zealot_emperor",
+        "panelId": "A",
+        "killOrdinal": "mob_2",
+        "ok": true,
+        "killed": true,
+        "ticks": 7,
+        "elapsedSec": 0.7,
+        "newEntitlements": [
+          {
+            "entitlementId": "ent_c05_ledger_zealot_emperor_repeat_kill:v12_kill_online_v12_mob_altar_zealot_emperor_1797570005600_2",
+            "sourceId": "c05_ledger_zealot_emperor_repeat",
+            "amountUnits": 6,
+            "eventId": "kill:v12_kill_online_v12_mob_altar_zealot_emperor_1797570005600_2"
+          }
+        ],
+        "totalUnitsAfter": 12,
+        "codexKills": 2
+      }
+    ],
+    "rewardPolicy": {
+      "oncePerSource": "boss_first / ancestor_first 按 sourceId 幂等（一次）；绝不重复发放。",
+      "repeatEventIdentity": "护法/十祖重复击杀以 recordV12CombatVictory 记录的 eventId（v12_kill_online_..._totalKills）作为稳定事件身份；同一事件仅结算一次。",
+      "zealotIntegerAccounting": "0.6 点 = 6 内部单位，每次真实击杀生成一条 6 单位权益；不取整为 1 点、不浮点累计。",
+      "ancestorRepeatGuard": "仅当 v12AncestorVictoryEvents 含该 eventId、codexKills>=2、ancestorsTracker.permanentlyTerminated !== true 时结算重复权益。",
+      "permanentTerminationAndTrueEnding": "永久寂灭（permanentlyTerminated）奖励 13,000 点、真结局 13,000 点、四柱 6,400 点、高原意识 6,500 点在本阶段均未激活（inactiveOnce 保留）。",
+      "copperReplacement": "护法/十祖/狂信诡帝 copperReward 已置 [0,0]；经验、修为、L2 掉落（护法 3~5）、冠甲 35% 掉落、首杀道痕（护法 6、十祖各 1）保持。",
+      "noDirectAttrInjection": "仅创建 pending_impl_e 待领取权益，不写 ATK/DEF/HP、不写 v12ExploreStatBonuses、不增加普通属性点。"
+    },
+    "forgedRejectionDesign": "settleV12C05CombatVictoryRewards 仅在 handleMonsterDefeated / 离线结算真实击杀路径调用；要求 defeatedBosses 包含、codexKills>=1、十祖需真实 victoryEventId 记录；伪造 defeatedBosses/codex 不会自动创建权益（专项测试覆盖）。"
+  },
+  "limitations": [
+    "离线重复权益以离线事件 id 结算，未做真实离线系统全流程计时回归（仅专项测试覆盖接口）。"
+  ]
+}
