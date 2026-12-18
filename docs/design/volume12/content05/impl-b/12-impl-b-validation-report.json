@@ -8,7 +8,7 @@
   "deliveryStatus": {
     "code": "IMPLEMENTATION_COMPLETE",
     "verdict": "PASS_WITH_BALANCE_BLOCKER",
-    "balanceNote": "冻结三围下，10 位始祖中 8 位对无冠甲 F0 面板无胜路，6 位对冠甲 F 面板亦无胜路（见 09 与 candidate）；需 GPT 裁决是否采纳 CANDIDATE_NOT_FROZEN 重校准。未擅自修改冻结三围。",
+    "balanceNote": "冻结三围下，10 位始祖中 7 位对无冠甲 F0 面板无胜路（祁烬/桓幽/娄殇/冥衍/胥厄/晁寂/夔荒），5 位对 E/F 冠甲面板亦无胜路（娄殇/冥衍/胥厄/晁寂/夔荒）；需 GPT 裁决是否采纳 CANDIDATE_NOT_FROZEN 重校准。未擅自修改冻结三围。",
     "notStarted": [
       "Stage XII-CONTENT-05-IMPL-C"
     ]
@@ -278,7 +278,7 @@
   ],
   "balanceDecisionRequired": {
     "question": "是否采纳 boss-balance-recalibration-candidate.json 对十祖 HP 下调与护法 ATK 上调（CANDIDATE_NOT_FROZEN，未接入生产）？",
-    "impact": "未裁决前，官方推荐合法面板（D/E0/F0/F）对 8/10 始祖无胜路，IMPL-C 的十祖复生流程难以被合法玩家体验"
+    "impact": "未裁决前，官方推荐无冠甲面板（D/E0/F0）对 7/10 始祖无胜路，冠甲 E/F 对 5/10 始祖仍无胜路，IMPL-C 的十祖复生流程难以被合法玩家体验"
   },
   "handoffToImplC": "docs/design/volume12/content05/impl-b/11-impl-c-handoff.json"
 }

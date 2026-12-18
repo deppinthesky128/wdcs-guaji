@@ -24,7 +24,7 @@
 8. **真实恢复验证**：净蚀丹仅通过生产 `useV12PurificationPill` 手动入口结算（真实扣库存、基础回血 + 腰带 5% MaxHP、净蚀 -65）；功法 `tech_six_reincarnation` 28% MaxHP/次（CD 6.5s）在真实引擎中把 A 面板护法最低生命比例从 0.0282~0.0943 提升到 0.1222~0.1743；生产 `tryAutoHeal` 排除 V12 净蚀丹药（自动战斗不消耗净蚀丹）。
 9. **专项测试**：`src/game/stage_xii_content_05_impl_b.test.ts` 26 个 `it` 用例覆盖任务书编号 01~40 全部 40 项检查；26/26 PASS。
 10. **回归**：Stage XII 全量 62 文件 **536/536 PASS**；IMPL-A2 24/24；XI-17 110/111（1 历史失败与父一致）；`npm test` 376/405（29 失败集合与父提交 `c8cfd19` 完全一致，无新增失败）；`npm run lint` 退出码 0；`npm run build` 成功（2.77s）。
-11. **平衡结论（关键阻断，需 GPT 裁决）**：在**不修改冻结三围**的前提下，「推荐合法成长面板必须存在可复现胜利路径」不成立：10 位始祖中 8 位对无冠甲 F0 面板无胜路，6 位（娄殇、冥衍、胥厄、晁寂、夔荒，以及部分面板下的其他组合）对冠甲 F 面板也无胜路；护法 B/C 面板出现零承伤。已生成 `boss-balance-recalibration-candidate.json`（`CANDIDATE_NOT_FROZEN`，未接入生产），等待 GPT 裁决。**本阶段未擅自修改冻结三围，未提前发放 13,000 点真结局/永久寂灭奖励，未启动 IMPL-C。**
+11. **平衡结论（关键阻断，需 GPT 裁决）**：在**不修改冻结三围**的前提下，「推荐合法成长面板必须存在可复现胜利路径」不成立：10 位始祖中 **7 位对无冠甲 F0 面板无胜路**（祁烬、桓幽、娄殇、冥衍、胥厄、晁寂、夔荒），**5 位（娄殇、冥衍、胥厄、晁寂、夔荒）对 E/F 冠甲面板亦无胜路**；护法 B/C 面板出现零承伤。已生成 `boss-balance-recalibration-candidate.json`（`CANDIDATE_NOT_FROZEN`，未接入生产），等待 GPT 裁决。**本阶段未擅自修改冻结三围，未提前发放 13,000 点真结局/永久寂灭奖励，未启动 IMPL-C。**
 
 ---
 
@@ -39,15 +39,16 @@
 | main 保护基线 | `c795116671eca35e4986c8c38813f89dac7d8079`（未改动，不合并、不 PR、不强推） |
 | 运行环境 | Node v22.23.4 / npm 10.9.9 / TypeScript 7.0.2 / Vite 8.4.3 / tsx |
 
-**提交顺序（5 次提交，最终核验以提交后输出为准）**：
+**提交顺序（5 次主提交 + 1 次交付文档数字勘误，共 6 次；最终核验以提交后输出为准）**：
 
 1. `feat(v12): integrate frozen boss stats and copper replacement for content05`
 2. `feat(v12): implement content05 boss combat mechanics runtime and victory entitlements`
 3. `feat(v12): render content05 combat hud and preparation readiness panel`
 4. `test(v12): cover content05 boss mechanics, preparation, rewards and combat matrix`
 5. `docs(v12): add content05 impl-b assets and delivery report`
+6. `docs(v12): correct balance blocker counts in impl-b delivery docs`（将 F0 无胜路 8→7 位、E/F 冠甲无胜路 6→5 位修正为与 04/05/09 明细一致；不改任何代码与数值）
 
-本报告随第 5 次提交写入，因此报告正文不自含第 5 次提交后的最终 HEAD/Tree；交付核验以 `git rev-parse` 实测输出为准（local/remote HEAD、Tree 一致，ahead/behind 0/0，main 未改）。
+本报告随第 5 次提交写入，第 6 次提交仅修正平衡阻断计数表述；交付核验以 `git rev-parse` 实测输出为准（local/remote HEAD、Tree 一致，ahead/behind 0/0，main 未改）。
 
 ---
 
@@ -296,7 +297,7 @@ A~I 与 IMPL-A2 的合法面板口径一致；新增 E0/F0/L0/L1。古地府归�
 
 目标区间（09 JSON）：护法 A 60~100s、B 30~60s、C 10~25s；前三祖 D 80~140 / E0 40~80 / F0 15~35s；中四祖 D 100~180 / E0 60~100 / F0 20~45s；后三祖 D 120~220 / E0 80~140 / F0 30~60s。
 
-评估 33 个 WIN 场景：`IN_RANGE 1`（护法 C 13.3s）、`TOO_FAST 1`（护法 B 28.7s）、`TOO_SLOW 9`（护法 A 110.3s 等）、`LOSS 22`（即 33 个本应可胜的推荐场景中 22 个失败）；`zeroThreat 2`（护法 B/C minHpRatio=1.0）、`nearDeath 1`（护法 A minHpRatio 0.0336）。
+09 对 33 个基础推荐场景（护法 A/B/C + 十祖 D/E0/F0，各 1 档）评估：`IN_RANGE 1`（护法 C 13.3s）、`TOO_FAST 1`（护法 B 28.7s）、`TOO_SLOW 9`、`LOSS 22`（墨殊 D + 7 位始祖 × D/E0/F0）；`zeroThreat 2`（护法 B/C minHpRatio=1.0）、`nearDeath 1`（护法 A minHpRatio 0.0336）。
 
 关键发现：
 
@@ -304,7 +305,7 @@ A~I 与 IMPL-A2 的合法面板口径一致；新增 E0/F0/L0/L1。古地府归�
 2. 前三祖（高阳/沧渊/墨殊）D/E0/F0 可胜但 TTK 普遍超上限（D 161~215s vs 80~140，E0 152~188s vs 40~80，F0 141~175s vs 15~35）；墨殊 D 面板失败。
 3. 中四祖（祁烬/桓幽/娄殇/冥衍）：无冠甲 D/E0/F0 全灭；祁烬/桓幽含冠甲 E/F 可胜但 158~238s（仍超上限）；娄殇/冥衍即使 E/F 冠甲亦全败。
 4. 后三祖（胥厄/晁寂/夔荒）：E/F 冠甲仍全败（剩余 HP 7.0e30~1.3e31）；夔荒 4% 单击上限使高攻也无法压缩 TTK。
-5. 结论：**冻结三围下「推荐合法成长面板必须存在可复现胜利路径」不成立**（10 位始祖中 8 位对 F0 无胜路，6 位对 F 冠甲面板亦无胜路）。属关键平衡阻断，建议 GPT 裁决。
+5. 结论：**冻结三围下「推荐合法成长面板必须存在可复现胜利路径」不成立**（10 位始祖中 7 位对无冠甲 F0 无胜路：祁烬/桓幽/娄殇/冥衍/胥厄/晁寂/夔荒；5 位对 E/F 冠甲面板亦无胜路：娄殇/冥衍/胥厄/晁寂/夔荒）。属关键平衡阻断，建议 GPT 裁决。
 
 ---
 
@@ -441,13 +442,15 @@ C03/C04 专项与 CONTENT-02 回归均包含在 Stage XII 全量 62 文件中并
 4. `test(v12): cover content05 boss mechanics, preparation, rewards and combat matrix` — 专项测试 + `tools/xii-content05-impl-b/`
 5. `docs(v12): add content05 impl-b assets and delivery report` — `docs/design/volume12/content05/impl-b/` + 本报告
 
-（若执行时因提交粒度微调，以 `git log --oneline c8cfd19..HEAD` 的 5 条记录为准；不 rebase、不 force push、不创建 PR、不动 main。）
+6. `docs(v12): correct balance blocker counts in impl-b delivery docs` — 仅修正交付文档中的平衡阻断计数表述（F0 7/10、E/F 冠甲 5/10）及 `09`/`12` 资产文字，不改生产代码、测试与数值
+
+（若执行时因提交粒度微调，以 `git log --oneline c8cfd19..HEAD` 的记录为准；不 rebase、不 force push、不创建 PR、不动 main。）
 
 ---
 
 ## 29. 风险、限制与 P0/P1/P2/P3
 
-- **P0（平衡阻断，需 GPT 裁决）**：冻结三围下推荐合法面板无法战胜 8/10 始祖（无冠甲 F0）与 6/10 始祖（冠甲 F），详见 §20/§21 与候选 JSON；未擅自改动冻结数值。
+- **P0（平衡阻断，需 GPT 裁决）**：冻结三围下推荐合法面板无法战胜 7/10 始祖（无冠甲 F0：祁烬/桓幽/娄殇/冥衍/胥厄/晁寂/夔荒）与 5/10 始祖（冠甲 E/F：娄殇/冥衍/胥厄/晁寂/夔荒），详见 §20/§21 与候选 JSON；未擅自改动冻结数值。
 - **P1（需关注，不阻断实现验收）**：
   1. 护法 B/C 面板零承伤（minHpRatio=1.0），推荐/高配面板缺少承伤压力；候选已给 ATK 1.2e28 方案。
   2. 护法 A 无恢复时 TTK 110.3s（目标上限 100s，偏慢 10s），且最低生命降至 2.8%~9.4%（高风险胜利）。
