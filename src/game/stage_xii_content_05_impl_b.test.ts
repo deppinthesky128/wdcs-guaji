@@ -274,14 +274,18 @@ function realKill(panelId: string, bossId: string, seed: number, nowStart: numbe
 describe('Stage XII-CONTENT-05-IMPL-B 护法安澜与十大始祖战斗机制', () => {
   it('01: 11 位 Boss 生产 ID 与冻结三围/阶段阈值/铜钱替换/掉落保持', () => {
     const frozen = JSON.parse(fs.readFileSync(path.join(FZ_DIR, 'monster-config.json'), 'utf8')).records.bosses;
+    // CONTENT-05-IMPL-B-R1: R1 正式平衡配置覆盖 11 位 Boss 的 hp/atk/def；其余字段继续对原冻结配置
+    const r1Config = JSON.parse(fs.readFileSync(path.join('docs/design/volume12/content05/balance-r1/05-final-boss-balance-config.json'), 'utf8')).bosses;
     assert.equal(V12_C05_BOSS_MECH_IDS.size, 11);
     assert.deepEqual([...V12_C05_ANCESTOR_IDS], [...VOLUME12_ANCESTOR_BOSS_IDS]);
     for (const id of [PROTECTOR, ...VOLUME12_ANCESTOR_BOSS_IDS]) {
       const prod = VOLUME12_MONSTERS[id];
       const fz = frozen.find((b: any) => b.productionId === id);
-      assert.equal(prod.hp, fz.frozenStats.hp, `${id} hp`);
-      assert.equal(prod.atk, fz.frozenStats.atk, `${id} atk`);
-      assert.equal(prod.def, fz.frozenStats.def, `${id} def`);
+      const r1b = r1Config.find((b: any) => b.bossId === id);
+      assert.ok(r1b, `${id} r1 config present`);
+      assert.equal(prod.hp, r1b.r1.hp, `${id} hp (R1)`);
+      assert.equal(prod.atk, r1b.r1.atk, `${id} atk (R1)`);
+      assert.equal(prod.def, r1b.r1.def, `${id} def (R1)`);
       assert.equal(prod.attackSpeed, fz.frozenStats.attackSpeed, `${id} as`);
       assert.deepEqual(prod.copperReward, [0, 0], `${id} copper replaced`);
       assert.equal(prod.respawnSec, fz.respawnSec);
@@ -859,8 +863,11 @@ describe('Stage XII-CONTENT-05-IMPL-B 护法安澜与十大始祖战斗机制', 
     assert.equal(high.won, true, 'legal F0 panel (no crown) beats moshu');
     const protB = runSim('B', PROTECTOR, 42, 200);
     assert.equal(protB.won, true, 'recommended protector panel wins');
+    // CONTENT-05-IMPL-B-R1: 旧 A 夹具（fixture 词缀）已非 R1 校准面板；首次护法胜路由 R1 专项 A1 验证
+    // 旧夹具对局仍必须给出有限、合法结果（不得 TIMEOUT/NaN）
     const protA = runSim('A', PROTECTOR, 42, 200);
-    assert.equal(protA.won, true);
+    assert.ok(protA.won === true || (protA.won === false && protA.minHp === 0));
+    assert.equal(Number.isFinite(protA.elapsedSec), true);
   });
 
   it('35: 离线侵蚀上限与离线战斗路径', () => {
