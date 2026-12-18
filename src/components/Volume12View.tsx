@@ -53,6 +53,7 @@ import {
   V12_ALTAR_SAGE_REOPEN_MAX_USES,
   V12_CORRUPTION_RESIST_CAP,
 } from '../game/systems/volume12System';
+import { getV12AncestorLifecycleOverview } from '../game/systems/volume12AncestorLifecycleSystem';
 import {
   VOLUME12_C03_CHAPTER_META,
   VOLUME12_C03_L2_CONTINUOUS_NODE_IDS,
@@ -105,6 +106,7 @@ interface Volume12ViewProps {
   onRetreatAltarBattle: () => void;
   onResolveEnding: (preferred: 'seal_darkness' | 'shatter_origin') => void;
   onExecuteWorldSeal?: () => void;
+  onChallengeAncestor?: (ancestorId: string) => void;
   onAcceptC05SideQuest?: (questId: string) => void;
   onClaimC05SideQuest?: (questId: string) => void;
   onAnswerC05Puzzle?: (puzzleId: string, optionKey: string) => void;
@@ -138,6 +140,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   onRetreatAltarBattle,
   onResolveEnding,
   onExecuteWorldSeal,
+  onChallengeAncestor,
   onAcceptC05SideQuest,
   onClaimC05SideQuest,
   onAnswerC05Puzzle,
@@ -180,6 +183,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   const c05Overview = getV12C05ProgressOverview(state);
   const strengthenOverview = getV12EquipmentStrengtheningOverview(state);
   const c05CombatPrep = resolveVerifiedV12C05PrepSnapshot(state);
+  const c05Lifecycle = getV12AncestorLifecycleOverview(state, deterministicNow);
   const c05Seal = c05Overview.seal;
   const c05Ent = c05Overview.entitlements;
   const shatterReadiness = endgameOverview.shatterReadiness;
@@ -2838,6 +2842,46 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
               <span className={c05CombatPrep.k07Cleared ? 'text-[#67B996]' : 'text-[#8E8677]'}>K07 始祖意识交叉验证（晁寂/夔荒）：{c05CombatPrep.k07Cleared ? '已就绪' : '未取得'}</span>
             </div>
             <div className="text-[10px] text-[#8E8677]">准备证据来自真实机关全阶段完成记录（XII-22 K02 / XII-23 K04~K07）；未完成准备仍可合法挑战。K08~K10 属高原意识/四柱机制，保留至 IMPL-D。</div>
+          </div>
+
+          <div className="px-2 py-1.5 rounded-xs border border-[#C9A96E]/25 bg-[#141822] text-[11px] space-y-1" data-testid="v12-c05-ancestor-lifecycle-panel">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[#C9A96E] font-semibold">十祖生灭录</span>
+              <span className="text-[10px] text-[#8E8677]">历史压制 {c05Lifecycle.summary.suppressedHistory}/10 · 当前可挑战 {c05Lifecycle.summary.challengeEligible}/10 · 正在复生 {c05Lifecycle.summary.revivalCountdown}/10 · 永久寂灭 {c05Lifecycle.summary.permanentlyTerminated}/10</span>
+            </div>
+            {c05Lifecycle.endingMode.banner && (
+              <div className="text-[11px] text-[#E8D2A4]" data-testid="v12-c05-lifecycle-ending-banner">{c05Lifecycle.endingMode.banner}</div>
+            )}
+            <div className="space-y-1">
+              {c05Lifecycle.ancestors.map((a) => {
+                const challengeDisabled = isTerminalReadOnly || !a.challengeEligible || a.inCombat;
+                return (
+                  <div key={a.id} data-testid={`v12-c05-lifecycle-row-${a.id}`} data-state={a.state} className="px-2 py-1 rounded-xs border border-[#E8E2D5]/10 bg-[#11141B] space-y-0.5">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
+                      <span className="text-[#E8E2D5]">{a.name} · <span className="text-[#C9A96E]">{a.stateLabel}</span></span>
+                      <button
+                        type="button"
+                        data-testid={`v12-c05-lifecycle-challenge-${a.id}`}
+                        disabled={challengeDisabled}
+                        title={a.challengeBlockReason ?? '可挑战'}
+                        onClick={() => {
+                          if (!challengeDisabled) onChallengeAncestor?.(a.id);
+                        }}
+                        className={`px-2 py-0.5 text-[10px] rounded-xs border ${challengeDisabled ? 'bg-[#171B22] text-[#6E685D] border-[#E8E2D5]/10 opacity-60 cursor-not-allowed' : 'bg-[#2A2418] text-[#E8D2A4] border-[#C9A96E]/45 cursor-pointer'}`}
+                      >
+                        {a.state === 'REVIVAL_COUNTDOWN' ? `复生中 ${a.revivalRemainingSec}s` : a.challengeEligible ? '可挑战' : a.stateLabel}
+                      </button>
+                    </div>
+                    <div className="text-[10px] text-[#8E8677]">
+                      历史压制 {a.suppressedCount} 次 · 复生观察 {a.revivalObservedCount} 次 · 首杀奖励 {a.firstEntitlementSettled ? '已结算' : '未结算'} · 重复奖励 +{a.repeatRewardPoints} 点（{a.permanentlyTerminated ? '永久寂灭·不可领取' : a.currentRepeatRewardAvailable ? '下次合法压制可结算' : '不可用'}）
+                      {a.state === 'REVIVAL_COUNTDOWN' ? ` · 复生剩余 ${a.revivalRemainingSec}s` : ''}
+                      {a.challengeBlockReason ? ` · ${a.challengeBlockReason}` : ''}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <div className="text-[10px] text-[#8E8677]">状态由生产权威字段实时派生（ancestorsTracker / bossRespawns 5400s / v12AncestorVictoryEvents / 真结局永久寂灭）；无独立 UI 倒计时；UI 仅展示，不直接修改始祖状态。</div>
           </div>
 
           <div className="px-2 py-1.5 rounded-xs border border-[#67B996]/30 bg-[#12261E] text-[11px] space-y-0.5" data-testid="c05-pending-entitlements">

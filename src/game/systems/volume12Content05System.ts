@@ -298,7 +298,7 @@ export function settleV12C05CombatVictoryRewards(
   if (!repeatSource) return out;
   const firstSource = `c05_ledger_${monster.id}_first`;
   const tracker = state.volume12.ancestorsTracker?.[monster.id];
-  const eventRecorded = (state.v12AncestorVictoryEvents ?? []).some(
+  const eventRecorded = (state.v12AncestorVictoryEvents ?? []).find(
     (e) => e.eventId === eventId && e.ancestorId === monster.id
   );
   if (!eventRecorded || !defeated || codexKills < 1) return out;
@@ -307,7 +307,18 @@ export function settleV12C05CombatVictoryRewards(
   } else {
     if (tracker?.permanentlyTerminated) return out;
     if (codexKills < 2) return out;
-    settleOne(repeatSource, `kill:${eventId}`);
+    // WP-C06: 重复压制奖励必须满足合法权限、合法复生状态与独立事件身份
+    const auth = checkV12OperationAuthority(state, 'boss_combat', monster.id, options.now);
+    if (!auth.ok) return out;
+    const priorObserved = Math.max(
+      Math.floor(Number(tracker?.revivalObservedCount) || 0),
+      Math.floor(Number(tracker?.baselineSuppressedCount) || 0)
+    );
+    const suppressed = Math.max(0, Math.floor(Number(tracker?.suppressedCount) || 0));
+    const legallyRevivedBeforeKill = suppressed >= 2 && priorObserved >= suppressed - 1;
+    if (!legallyRevivedBeforeKill) return out;
+    if (eventRecorded.cycle !== undefined && eventRecorded.revivalCycleConfirmed !== true) return out;
+    settleOne(repeatSource, 'kill:' + eventId);
   }
   return out;
 }
