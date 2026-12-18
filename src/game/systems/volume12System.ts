@@ -105,6 +105,10 @@ import {
   VOLUME12_C04_TEN_PALACE_MECH_MAP,
   VOLUME12_C04_VALID_PREP_FLAG_SET,
 } from '../data/volume12Content04Data';
+import {
+  applyV12AncestorPermanentTermination,
+  reconcileV12AncestorRevival,
+} from './volume12AncestorLifecycleSystem';
 import { ENDGAME_TIER_BOSS_IDS } from '../data/endgameBossData';
 import { XI_COORDINATE_RESULT_ID } from '../data/aboveHeavensSystemsData';
 import { EXTRA_RING_SLOTS, ITEMS, RARITY_META, SLOT_LABELS } from '../data/items';
@@ -130,6 +134,7 @@ import {
   Volume12AltarFinalBattleState,
   Volume12AncestorRecord,
   Volume12AncestorVictoryEvent,
+  Volume12AncestorRevivalEvent,
   Volume12AuthorityLevel,
   Volume12AuthorityOperationDomain,
   Volume12AuthorityTransitionRecord,
@@ -1127,6 +1132,54 @@ export function sanitizeV12AncestorVictoryEvents(
       ancestorId: ev.ancestorId,
       source: ev.source as Volume12AncestorVictoryEvent['source'],
       timestamp: ev.timestamp,
+      ...(typeof ev.cycle === 'number' && Number.isInteger(ev.cycle) && ev.cycle >= 1
+        ? { cycle: ev.cycle }
+        : {}),
+      ...(typeof ev.revivalCycleConfirmed === 'boolean'
+        ? { revivalCycleConfirmed: ev.revivalCycleConfirmed }
+        : {}),
+    });
+  }
+  return out;
+}
+
+/** IMPL-C: 合法复生重新出现事件清洗（每周期仅 1 次，cycle 为连续正整数）。 */
+export function sanitizeV12AncestorRevivalEvents(
+  raw: unknown
+): Volume12AncestorRevivalEvent[] {
+  if (!Array.isArray(raw)) return [];
+  const seenIds = new Set<string>();
+  const seenCycle = new Set<string>();
+  const out: Volume12AncestorRevivalEvent[] = [];
+  for (const entry of raw) {
+    if (!entry || typeof entry !== 'object') continue;
+    const ev = entry as Partial<Volume12AncestorRevivalEvent>;
+    if (
+      typeof ev.eventId !== 'string' ||
+      !ev.eventId.startsWith('v12_revival_') ||
+      typeof ev.ancestorId !== 'string' ||
+      !VOLUME12_ANCESTOR_BOSS_ID_SET.has(ev.ancestorId) ||
+      typeof ev.cycle !== 'number' ||
+      !Number.isInteger(ev.cycle) ||
+      ev.cycle < 1 ||
+      typeof ev.timestamp !== 'number' ||
+      !Number.isFinite(ev.timestamp) ||
+      ev.timestamp <= 0 ||
+      ev.source !== 'runtime_reconcile'
+    ) {
+      continue;
+    }
+    const cleanId = ev.eventId.slice(0, 160);
+    const cycKey = ev.ancestorId + '|cycle:' + ev.cycle;
+    if (seenIds.has(cleanId) || seenCycle.has(cycKey)) continue;
+    seenIds.add(cleanId);
+    seenCycle.add(cycKey);
+    out.push({
+      eventId: cleanId,
+      ancestorId: ev.ancestorId,
+      cycle: ev.cycle,
+      timestamp: Math.floor(ev.timestamp),
+      source: 'runtime_reconcile',
     });
   }
   return out;
@@ -2027,13 +2080,21 @@ function sanitizeV12AltarAndAncestors(
   rawTracker: Readonly<Record<string, Partial<Volume12AncestorRecord>>> | undefined,
   evidence?: Pick<
     Volume12AnlanEvidenceContext,
-    'now' | 'plotFlags' | 'defeatedBosses' | 'codexMonsterKills' | 'ancestorVictoryEvents' | 'hasExplicitAncestorVictoryEvents'
+    | 'now'
+    | 'plotFlags'
+    | 'defeatedBosses'
+    | 'codexMonsterKills'
+    | 'ancestorVictoryEvents'
+    | 'hasExplicitAncestorVictoryEvents'
+    | 'ancestorRevivalEvents'
+    | 'hasExplicitAncestorRevivalEvents'
   >
 ): {
   altarFinalBattle: Volume12State['altarFinalBattle'];
   ancestorsTracker: Record<string, Volume12AncestorRecord>;
   altarOriginShattered: boolean;
   verifiedAncestorVictoryEvents: Volume12AncestorVictoryEvent[];
+  verifiedAncestorRevivalEvents: Volume12AncestorRevivalEvent[];
 } {
   const nodesRemaining: [boolean, boolean, boolean, boolean] =
     Array.isArray(rawBattle?.nodesRemaining) && rawBattle.nodesRemaining.length === 4
@@ -2099,6 +2160,7 @@ function sanitizeV12AltarAndAncestors(
       altarOriginShattered: false,
       ancestorsTracker: {},
       verifiedAncestorVictoryEvents: [],
+      verifiedAncestorRevivalEvents: [],
       altarFinalBattle: {
         active: Boolean(rawBattle?.active),
         route: rawBattle?.route === 'force' || rawBattle?.route === 'sages' ? rawBattle.route : null,
@@ -2171,6 +2233,15 @@ function sanitizeV12AltarAndAncestors(
   const altarOriginShattered =
     evFlags.includes('flag_v12_altar_origin_shattered') && ancestorsTerminated && allNodesDestroyed;
 
+  const verifiedAncestorRevivalEvents: Volume12AncestorRevivalEvent[] = [];
+  const sanitizedRevivalEvents = sanitizeV12AncestorRevivalEvents(evidence?.ancestorRevivalEvents);
+  const hasShatterEndingFlag = evFlags.includes('flag_v12_ending_shatter_origin');
+  const allTenAncestorEvidencePresent = VOLUME12_ANCESTOR_BOSS_IDS.every(
+    (aid) => (eventCountByAncestor[aid] ?? 0) >= 1 || (!hasExplicitEvents && evBosses.includes(aid))
+  );
+  const trueTerminationAuthorized =
+    hasShatterEndingFlag && altarOriginShattered && allTenAncestorEvidencePresent;
+
   const ancestorsTracker: Record<string, Volume12AncestorRecord> = {};
   if (rawTracker && typeof rawTracker === 'object') {
     for (const [id, rec] of Object.entries(rawTracker)) {
@@ -2186,41 +2257,90 @@ function sanitizeV12AltarAndAncestors(
           revivalObservedCount: 0,
           permanentlyTerminated: false,
         };
-      } else {
-        const codexKills = hasCodexKills
-          ? Math.max(0, Math.floor(Number(evidence!.codexMonsterKills![id]) || 0))
-          : 0;
-        const verifiedEventsForId = eventCountByAncestor[id] ?? 0;
-        let maxCredible: number;
-        if (verifiedEventsForId > 0) {
-          maxCredible = verifiedEventsForId;
-        } else if (hasCodexKills && codexKills < 1) {
-          maxCredible = 0;
-        } else if (!hasExplicitEvents) {
-          // Legacy pre-3A3-2 save without v12AncestorVictoryEvents ledger
-          maxCredible = hasCodexKills ? Math.max(1, codexKills) : 1;
-        } else {
-          // Boolean first-kill proof from defeatedBosses ONLY -> strictly max 1 (never inflated codexKills!)
-          maxCredible = 1;
-        }
-        const suppressedCount = Math.min(rawSup, maxCredible);
-        const revivalObservedCount = Math.min(suppressedCount, rawRev);
-        if (!hasExplicitEvents && verifiedEventsForId === 0 && suppressedCount > 0) {
-          for (let k = 0; k < suppressedCount; k += 1) {
-            verifiedAncestorVictoryEvents.push({
-              eventId: `v12_legacy_${id}_${k + 1}`,
-              ancestorId: id,
-              source: 'legacy_migration',
-              timestamp: 1,
-            });
-          }
-        }
-        ancestorsTracker[id] = {
-          suppressedCount,
-          revivalObservedCount,
-          permanentlyTerminated: rawTerm && altarOriginShattered && suppressedCount >= 1,
-        };
+        continue;
       }
+      const codexKills = hasCodexKills
+        ? Math.max(0, Math.floor(Number(evidence!.codexMonsterKills![id]) || 0))
+        : 0;
+      const verifiedEventsForId = eventCountByAncestor[id] ?? 0;
+      let maxCredible: number;
+      if (verifiedEventsForId > 0) {
+        maxCredible = verifiedEventsForId;
+      } else if (hasCodexKills && codexKills < 1) {
+        maxCredible = 0;
+      } else if (!hasExplicitEvents) {
+        // Legacy pre-3A3-2 save without v12AncestorVictoryEvents ledger
+        maxCredible = hasCodexKills ? Math.max(1, codexKills) : 1;
+      } else {
+        // Boolean first-kill proof from defeatedBosses ONLY -> strictly max 1 (never inflated codexKills!)
+        maxCredible = 1;
+      }
+      const suppressedCount = Math.min(rawSup, maxCredible);
+      if (!hasExplicitEvents && verifiedEventsForId === 0 && suppressedCount > 0) {
+        for (let k = 0; k < suppressedCount; k += 1) {
+          verifiedAncestorVictoryEvents.push({
+            eventId: `v12_legacy_${id}_${k + 1}`,
+            ancestorId: id,
+            source: 'legacy_migration',
+            timestamp: 1,
+            cycle: k + 1,
+          });
+        }
+      }
+      if (suppressedCount <= 0) {
+        ancestorsTracker[id] = { suppressedCount: 0, revivalObservedCount: 0, permanentlyTerminated: false };
+        continue;
+      }
+      const isNewLifecycle = Number(rec.lifecycleVersion) >= 2;
+      const legacyObserved = isNewLifecycle
+        ? Math.min(suppressedCount, Math.max(0, Math.floor(Number(rec.legacyRevivalObservedCount) || 0)))
+        : Math.min(suppressedCount, rawRev);
+      // 旧档无 lifecycleVersion：旧 revivalObservedCount 仅迁移为 legacy 统计，不认定为真实复生观察；
+      // 旧压制周期整体记为 baseline，新观察必须来自 baseline 之后的真实复生事件。
+      const baseline = isNewLifecycle
+        ? Math.min(suppressedCount, Math.max(0, Math.floor(Number(rec.baselineSuppressedCount) || 0)))
+        : suppressedCount;
+      const candidateCycles = new Set(
+        sanitizedRevivalEvents
+          .filter((e) => e.ancestorId === id && e.cycle > baseline && e.cycle <= suppressedCount)
+          .map((e) => e.cycle)
+      );
+      let observedCycles = 0;
+      while (candidateCycles.has(baseline + observedCycles + 1)) observedCycles += 1;
+      for (const e of sanitizedRevivalEvents) {
+        if (e.ancestorId === id && e.cycle > baseline && e.cycle <= baseline + observedCycles) {
+          verifiedAncestorRevivalEvents.push(e);
+        }
+      }
+      const revivalObservedCount = Math.min(suppressedCount - baseline, observedCycles);
+      const revivalObservedCycle = baseline + observedCycles;
+      const lastSupp =
+        typeof rec.lastSuppressionAt === 'number' && Number.isFinite(rec.lastSuppressionAt) && rec.lastSuppressionAt > 0
+          ? Math.floor(rec.lastSuppressionAt)
+          : undefined;
+      const lastObsKey =
+        typeof rec.lastObservedRespawnKey === 'number' && Number.isFinite(rec.lastObservedRespawnKey)
+          ? Math.floor(rec.lastObservedRespawnKey)
+          : undefined;
+      const termAt =
+        typeof rec.permanentlyTerminatedAt === 'number' &&
+        Number.isFinite(rec.permanentlyTerminatedAt) &&
+        rec.permanentlyTerminatedAt > 0
+          ? Math.floor(rec.permanentlyTerminatedAt)
+          : undefined;
+      const termOk = rawTerm && trueTerminationAuthorized && suppressedCount >= 1;
+      ancestorsTracker[id] = {
+        suppressedCount,
+        revivalObservedCount,
+        permanentlyTerminated: termOk,
+        lifecycleVersion: 2,
+        legacyRevivalObservedCount: legacyObserved,
+        baselineSuppressedCount: baseline,
+        revivalObservedCycle,
+        ...(lastSupp !== undefined ? { lastSuppressionAt: lastSupp } : {}),
+        ...(lastObsKey !== undefined ? { lastObservedRespawnKey: lastObsKey } : {}),
+        ...(termOk && termAt !== undefined ? { permanentlyTerminatedAt: termAt } : {}),
+      };
     }
   }
 
@@ -2228,6 +2348,7 @@ function sanitizeV12AltarAndAncestors(
     altarOriginShattered,
     ancestorsTracker,
     verifiedAncestorVictoryEvents,
+    verifiedAncestorRevivalEvents,
     altarFinalBattle: {
       active: Boolean(rawBattle?.active),
       route: rawBattle?.route === 'force' || rawBattle?.route === 'sages' ? rawBattle.route : null,
@@ -3638,6 +3759,8 @@ export function ensureV12BadEndingAuthorityNormalized(
       codexMonsterKills: evInput.codexMonsterKills,
       ancestorVictoryEvents: evInput.ancestorVictoryEvents,
       hasExplicitAncestorVictoryEvents: evInput.hasExplicitAncestorVictoryEvents,
+      ancestorRevivalEvents: effectiveRawV12?.v12AncestorRevivalEvents,
+      hasExplicitAncestorRevivalEvents: Array.isArray(effectiveRawV12?.v12AncestorRevivalEvents),
     }
   );
   evInput.altarOriginShattered = sanitizedEndgame.altarOriginShattered;
@@ -4500,12 +4623,26 @@ export function cloneVolume12State(
   const evPuzzles = Array.isArray(evidence?.solvedPuzzleIds) ? evidence.solvedPuzzleIds : [];
   const evQuests = Array.isArray(evidence?.claimedQuestIds) ? evidence.claimedQuestIds : [];
 
+  const sanitizeRevivalEvidence = evidence
+    ? {
+        ...evidence,
+        ancestorRevivalEvents: (src as Partial<Volume12State>).v12AncestorRevivalEvents,
+        hasExplicitAncestorRevivalEvents: Array.isArray(
+          (src as Partial<Volume12State>).v12AncestorRevivalEvents
+        ),
+      }
+    : undefined;
   const {
     altarFinalBattle: sanitizedAltarBattle,
     ancestorsTracker,
     altarOriginShattered,
     verifiedAncestorVictoryEvents,
-  } = sanitizeV12AltarAndAncestors(src.altarFinalBattle, src.ancestorsTracker, evidence);
+    verifiedAncestorRevivalEvents,
+  } = sanitizeV12AltarAndAncestors(
+    src.altarFinalBattle,
+    src.ancestorsTracker,
+    sanitizeRevivalEvidence as any
+  );
 
   const primordialResearch: Volume12State['primordialResearch'] = {
     l1Fragments: Math.max(0, Math.floor(Number(src.primordialResearch?.l1Fragments) || 0)),
@@ -4754,6 +4891,7 @@ export function cloneVolume12State(
     anlanState: verifiedAnlan,
     tenFiendsDefeated,
     ancestorsTracker,
+    v12AncestorRevivalEvents: verifiedAncestorRevivalEvents,
     altarFinalBattle: sanitizedAltarBattle,
     endingReached: authoritativeEndingRes.authoritativeEnding,
     endingHistory: authoritativeEndingRes.endingHistory,
@@ -5443,9 +5581,19 @@ export function reconcileV12AuthorityProgress(
     codexMonsterKills: evInput.codexMonsterKills,
     ancestorVictoryEvents: evInput.ancestorVictoryEvents,
     hasExplicitAncestorVictoryEvents: evInput.hasExplicitAncestorVictoryEvents,
+    ancestorRevivalEvents: v12.v12AncestorRevivalEvents,
+    hasExplicitAncestorRevivalEvents: Array.isArray(v12.v12AncestorRevivalEvents),
   });
   v12.altarFinalBattle = sanitizedEndgame.altarFinalBattle;
   v12.ancestorsTracker = sanitizedEndgame.ancestorsTracker;
+  if (
+    Array.isArray(v12.v12AncestorRevivalEvents) ||
+    sanitizedEndgame.verifiedAncestorRevivalEvents.length > 0
+  ) {
+    v12.v12AncestorRevivalEvents = sanitizedEndgame.verifiedAncestorRevivalEvents;
+  } else {
+    v12.v12AncestorRevivalEvents = sanitizedEndgame.verifiedAncestorRevivalEvents;
+  }
   if (
     Array.isArray(state.v12AncestorVictoryEvents) ||
     sanitizedEndgame.verifiedAncestorVictoryEvents.length > 0
@@ -5528,6 +5676,13 @@ export function reconcileV12AuthorityProgress(
   v12.v12GatherOnlineLastTickAt = sanitizeV12GatherOnlineLastTickAt(
     v12.v12GatherOnlineLastTickAt
   );
+
+  // IMPL-C: 十祖复生命运协调（到期合法复生观察 + 刷新截止合法性；幂等/只读态拒绝）
+  try {
+    reconcileV12AncestorRevival(state, effectiveNow);
+  } catch {
+    // 生命周期协调失败不得破坏既有权威协调结果；具体事务在 applyV12AncestorPermanentTermination 中 Fail-Closed
+  }
 
   if (res.reconciled && res.reason) {
     if (!Array.isArray(v12.authorityHistory)) {
@@ -7378,11 +7533,6 @@ export function recordV12CombatVictory(
   }
 
   if ((VOLUME12_ANCESTOR_BOSS_IDS as readonly string[]).includes(monsterId)) {
-    const cur = v12.ancestorsTracker[monsterId] ?? {
-      suppressedCount: 0,
-      revivalObservedCount: 0,
-      permanentlyTerminated: false,
-    };
     const existingEvents = sanitizeV12AncestorVictoryEvents(state.v12AncestorVictoryEvents);
     const verifiedBefore = resolveVerifiedV12AncestorVictoryEvents(
       existingEvents,
@@ -7390,35 +7540,92 @@ export function recordV12CombatVictory(
       state.codex?.monsters
     );
     const eventsForAncestor = verifiedBefore.filter((e) => e.ancestorId === monsterId);
+    const prevRaw = v12.ancestorsTracker[monsterId];
+    const prevSuppressed = Math.max(0, Math.floor(Number(prevRaw?.suppressedCount) || 0));
+    const prevObserved = Math.max(0, Math.floor(Number(prevRaw?.revivalObservedCount) || 0));
+    const prevBaseline = Math.max(0, Math.floor(Number(prevRaw?.baselineSuppressedCount) || 0));
+    const prevCycle = Math.max(0, Math.floor(Number(prevRaw?.revivalObservedCycle) || 0));
+    const cur: Volume12AncestorRecord = {
+      suppressedCount: prevSuppressed,
+      revivalObservedCount: prevObserved,
+      permanentlyTerminated: Boolean(prevRaw?.permanentlyTerminated),
+      lifecycleVersion: 2,
+      legacyRevivalObservedCount: Math.max(
+        0,
+        Math.floor(Number(prevRaw?.legacyRevivalObservedCount) || 0)
+      ),
+      baselineSuppressedCount: prevBaseline,
+      revivalObservedCycle: prevCycle,
+      ...(typeof prevRaw?.lastSuppressionAt === 'number' && Number.isFinite(prevRaw.lastSuppressionAt)
+        ? { lastSuppressionAt: Math.floor(prevRaw.lastSuppressionAt) }
+        : {}),
+      ...(typeof prevRaw?.lastObservedRespawnKey === 'number' &&
+      Number.isFinite(prevRaw.lastObservedRespawnKey)
+        ? { lastObservedRespawnKey: Math.floor(prevRaw.lastObservedRespawnKey) }
+        : {}),
+      ...(typeof prevRaw?.permanentlyTerminatedAt === 'number' &&
+      Number.isFinite(prevRaw.permanentlyTerminatedAt)
+        ? { permanentlyTerminatedAt: Math.floor(prevRaw.permanentlyTerminatedAt) }
+        : {}),
+    };
 
-    const hasExplicitEventId =
-      typeof options?.victoryEventId === 'string' && options.victoryEventId.trim().length > 0;
-    const targetEventId = hasExplicitEventId
-      ? options!.victoryEventId!.trim()
-      : `v12_fallback_first_${monsterId}`;
+    if (!cur.permanentlyTerminated) {
+      const hasExplicitEventId =
+        typeof options?.victoryEventId === 'string' && options.victoryEventId.trim().length > 0;
+      const targetEventId = hasExplicitEventId
+        ? options!.victoryEventId!.trim()
+        : `v12_fallback_first_${monsterId}`;
 
-    const duplicateEvent = existingEvents.some((e) => e.eventId === targetEventId);
-    const fallbackBlocked =
-      !hasExplicitEventId && (eventsForAncestor.length >= 1 || cur.suppressedCount >= 1);
+      const duplicateEvent =
+        existingEvents.some((e) => e.eventId === targetEventId) ||
+        eventsForAncestor.some((e) => e.eventId === targetEventId);
+      const fallbackBlocked =
+        !hasExplicitEventId && (eventsForAncestor.length >= 1 || prevSuppressed >= 1);
 
-    if (!duplicateEvent && !fallbackBlocked && eventsForAncestor.length < codexKills) {
-      const safeNow = isValidNowTimestamp(effectiveNow) ? effectiveNow : getDeterministicStateNow(state);
-      const newEv: Volume12AncestorVictoryEvent = {
-        eventId: targetEventId,
-        ancestorId: monsterId,
-        source: options?.victorySource ?? 'online_combat',
-        timestamp: safeNow,
-      };
-      state.v12AncestorVictoryEvents = [...existingEvents, newEv];
-      cur.suppressedCount = Math.min(codexKills, Math.max(cur.suppressedCount + 1, eventsForAncestor.length + 1));
-      if (isV12TrueAncestorTerminationEvidenceValid(state)) {
-        cur.permanentlyTerminated = true;
-      } else {
-        cur.revivalObservedCount = Math.min(cur.suppressedCount, cur.revivalObservedCount + 1);
+      // IMPL-C: 首次压制与重复压制严格区分；重复击败必须发生在上一个压制周期合法复生观察之后
+      const priorSuppressionForLifecycle = Math.max(prevSuppressed, prevBaseline);
+      const isFirstVictory = eventsForAncestor.length === 0 && priorSuppressionForLifecycle === 0;
+      const priorObservedFloor = Math.max(prevObserved, prevBaseline);
+      const repeatLegallyRevived =
+        !isFirstVictory && prevSuppressed >= 1 && priorObservedFloor >= prevSuppressed;
+
+      const canRecord =
+        !duplicateEvent &&
+        !fallbackBlocked &&
+        eventsForAncestor.length < codexKills &&
+        (isFirstVictory || repeatLegallyRevived);
+
+      if (canRecord) {
+        const safeNow = isValidNowTimestamp(effectiveNow)
+          ? effectiveNow
+          : getDeterministicStateNow(state);
+        const cycle = isFirstVictory ? 1 : Math.max(1, prevSuppressed + 1);
+        const newEv: Volume12AncestorVictoryEvent = {
+          eventId: targetEventId,
+          ancestorId: monsterId,
+          source: options?.victorySource ?? 'online_combat',
+          timestamp: safeNow,
+          cycle,
+          revivalCycleConfirmed: !isFirstVictory,
+        };
+        state.v12AncestorVictoryEvents = [...existingEvents, newEv];
+        cur.suppressedCount = Math.min(
+          codexKills,
+          Math.max(prevSuppressed + 1, eventsForAncestor.length + 1)
+        );
+        cur.lifecycleVersion = 2;
+        cur.baselineSuppressedCount = prevBaseline;
+        cur.lastSuppressionAt = safeNow;
+        // WP-C04: 击败本身绝不增加 revivalObservedCount（仅合法复生到期协调增加）
+        if (isV12TrueAncestorTerminationEvidenceValid(state)) {
+          cur.permanentlyTerminated = true;
+          cur.permanentlyTerminatedAt = safeNow;
+        } else {
+          cur.permanentlyTerminated = false;
+        }
+      } else if (!isV12TrueAncestorTerminationEvidenceValid(state)) {
         cur.permanentlyTerminated = false;
       }
-    } else if (!isV12TrueAncestorTerminationEvidenceValid(state)) {
-      cur.permanentlyTerminated = false;
     }
     v12.ancestorsTracker[monsterId] = cur;
   }
@@ -8418,6 +8625,18 @@ export function resolveVolume12Ending(
       };
     }
 
+    const prevEndingReached = v12.endingReached;
+    const prevEndingHistory = Array.isArray(v12.endingHistory) ? [...v12.endingHistory] : v12.endingHistory;
+    const prevEndingLocked = v12.endingLocked;
+    const prevBadReason = v12.badEndingLockedReason;
+    const prevBattleActive = v12.altarFinalBattle.active;
+    const prevAncestorsTerminated = v12.altarFinalBattle.ancestorsTerminated;
+    const prevCopperPrereq = v12.copperCoffinLordPrereqUnlocked;
+    const prevTrackerRef = v12.ancestorsTracker;
+    const prevRespawnsRef = state.bossRespawns;
+    const hadEndingFlag = (state.lore?.plotFlags ?? []).includes('flag_v12_ending_shatter_origin');
+    const hadPrereqFlag = (state.lore?.plotFlags ?? []).includes('flag_v12_copper_coffin_lord_prereq');
+
     v12.endingReached = 'shatter_origin';
     const historySet = new Set(
       (v12.endingHistory ?? [])
@@ -8429,19 +8648,31 @@ export function resolveVolume12Ending(
     v12.endingLocked = true;
     v12.badEndingLockedReason = null;
     v12.altarFinalBattle.active = false;
-    v12.altarFinalBattle.ancestorsTerminated = true;
-    for (const aid of VOLUME12_ANCESTOR_BOSS_IDS) {
-      const rec = v12.ancestorsTracker[aid] ?? {
-        suppressedCount: 1,
-        revivalObservedCount: 0,
-        permanentlyTerminated: true,
-      };
-      rec.permanentlyTerminated = true;
-      v12.ancestorsTracker[aid] = rec;
-    }
     v12.copperCoffinLordPrereqUnlocked = true;
     grantPlotFlag(state, 'flag_v12_ending_shatter_origin');
     grantPlotFlag(state, 'flag_v12_copper_coffin_lord_prereq');
+
+    // WP-C07: 十祖永久寂灭原子事务（全部 C01–C11 + 十祖真实压制证据校验通过后才提交；失败回滚零部分寂灭）
+    const terminationTx = applyV12AncestorPermanentTermination(state, effectiveNow);
+    if (!terminationTx.ok) {
+      v12.endingReached = prevEndingReached;
+      v12.endingHistory = prevEndingHistory;
+      v12.endingLocked = prevEndingLocked;
+      v12.badEndingLockedReason = prevBadReason;
+      v12.altarFinalBattle.active = prevBattleActive;
+      v12.altarFinalBattle.ancestorsTerminated = prevAncestorsTerminated;
+      v12.copperCoffinLordPrereqUnlocked = prevCopperPrereq;
+      v12.ancestorsTracker = prevTrackerRef;
+      state.bossRespawns = prevRespawnsRef;
+      if (state.lore && Array.isArray(state.lore.plotFlags)) {
+        state.lore.plotFlags = state.lore.plotFlags.filter((fl) => {
+          if (!hadEndingFlag && fl === 'flag_v12_ending_shatter_origin') return false;
+          if (!hadPrereqFlag && fl === 'flag_v12_copper_coffin_lord_prereq') return false;
+          return true;
+        });
+      }
+      return { ok: false, ending: curEnding, message: terminationTx.message };
+    }
     syncVolume12Progress(state, effectiveNow);
     checkAndGrantAchievements(state);
     const msg =

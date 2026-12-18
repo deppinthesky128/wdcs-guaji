@@ -45,7 +45,12 @@ import { canChallengeXiNamelessProjection, recordV11CombatVictory } from './abov
 import {
   isV12OnlineOnlyEndgameTarget,
   VOLUME12_ALTAR_FINAL_MAP_ID,
+  VOLUME12_ANCESTOR_BOSS_ID_SET,
 } from '../data/volume12WorldData';
+import {
+  getV12AncestorChallengeEligibility,
+  reconcileV12AncestorRevival,
+} from './volume12AncestorLifecycleSystem';
 import {
   advanceAltarBreakWindow,
   checkGlobalSaveWriteAccess,
@@ -180,6 +185,24 @@ export function checkBossAvailability(
         available: false,
         reason: `【${monster.name}】战斗机制将在 ${monster.pendingMechanicStage} 阶段启用，当前版本暂未开放挑战。`,
       };
+    }
+  }
+  if (VOLUME12_ANCESTOR_BOSS_ID_SET.has(monster.id)) {
+    // IMPL-C: 十祖世界生命周期门槛（永久寂灭/5400s 复生冷却/待登记压制/战斗中）+ 到期复生协调（幂等）
+    reconcileV12AncestorRevival(state, resolvedNow);
+    const lifecycle = getV12AncestorChallengeEligibility(state, monster.id, resolvedNow);
+    if (lifecycle.state === 'PERMANENTLY_TERMINATED') {
+      return { available: false, reason: lifecycle.reason ?? '该始祖已永久寂灭，无法再次挑战。' };
+    }
+    if (lifecycle.state === 'REVIVAL_COUNTDOWN') {
+      return {
+        available: false,
+        respawnRemainingSec: lifecycle.remainingSec,
+        reason: lifecycle.reason ?? '该始祖正在复生冷却中。',
+      };
+    }
+    if (lifecycle.state === 'SUPPRESSED') {
+      return { available: false, reason: lifecycle.reason ?? '该始祖已被压制，等待合法复生登记。' };
     }
   }
   if (monster.id === XI_PROJECTION_BOSS_ID || monster.isProjectionOnly) {
@@ -711,6 +734,27 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
     return result;
   }
   if (state.activity.type !== 'combat') return result;
+  {
+    // IMPL-C: 永久寂灭始祖禁止任何继续战斗/刷新（含读档/导入恢复的异常活动）
+    const activeId = state.combat.activeMonsterId ?? state.activity.monsterId ?? null;
+    if (
+      activeId &&
+      VOLUME12_ANCESTOR_BOSS_ID_SET.has(activeId) &&
+      state.volume12?.ancestorsTracker?.[activeId]?.permanentlyTerminated
+    ) {
+      state.activity = { type: 'idle' };
+      state.combat.activeMonsterId = null;
+      state.combat.monsterHp = 0;
+      state.combat.monsterMaxHp = 0;
+      state.combat.respawnTimer = 0;
+      state.combat.bossPhaseState = undefined;
+      clearV12C03CombatRuntime(state);
+      clearV12C04CombatRuntime(state);
+      clearV12C05CombatRuntime(state);
+      state.combat.daoRuntime = undefined;
+      return result;
+    }
+  }
   const activeCombatMap = MAPS[state.activity.mapId];
   if (activeCombatMap?.restrictedReference || activeCombatMap?.zoneType === 'restricted_reference') {
     state.activity = { type: 'idle' };

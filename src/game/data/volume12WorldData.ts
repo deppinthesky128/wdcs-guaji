@@ -20,6 +20,7 @@ import {
   V12ResonanceSlotId,
   V12ResonanceSlotSpec,
   Volume12AuthorityLevel,
+  Volume12AncestorRevivalEvent,
   Volume12BossCategory,
   Volume12CoreLayerId,
   Volume12EndingType,
@@ -764,6 +765,8 @@ export interface Volume12AnlanEvidenceContext {
   hasExplicitResearchTransactions?: boolean;
   ancestorVictoryEvents?: readonly Volume12AncestorVictoryEvent[];
   hasExplicitAncestorVictoryEvents?: boolean;
+  ancestorRevivalEvents?: readonly Volume12AncestorRevivalEvent[];
+  hasExplicitAncestorRevivalEvents?: boolean;
   clearOriginElixirCraftedVerified?: boolean;
   modEnabled?: boolean;
   realmIndex?: number;

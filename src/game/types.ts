@@ -4140,8 +4140,26 @@ export interface Volume12AltarFinalBattleState {
 
 export interface Volume12AncestorRecord {
   suppressedCount: number;
+  /** IMPL-C: 真实合法复生观察次数（仅由复生周期到期协调增加；首杀/重复击败不增加） */
   revivalObservedCount: number;
   permanentlyTerminated: boolean;
+  /** IMPL-C: 2 = 新生命周期语义；缺失/1 = 旧档语义（旧 revivalObservedCount 迁移为 legacyRevivalObservedCount） */
+  lifecycleVersion?: number;
+  legacyRevivalObservedCount?: number;
+  /** IMPL-C: 旧档迁移基线（旧压制周期不产生新的观察事件） */
+  baselineSuppressedCount?: number;
+  revivalObservedCycle?: number;
+  lastSuppressionAt?: number;
+  lastObservedRespawnKey?: number;
+  permanentlyTerminatedAt?: number;
+}
+
+export interface Volume12AncestorRevivalEvent {
+  eventId: string;
+  ancestorId: string;
+  cycle: number;
+  timestamp: number;
+  source: 'runtime_reconcile';
 }
 
 export interface Volume12DaoTraceOverflowRecord {
@@ -4213,6 +4231,8 @@ export interface Volume12State {
   };
   tenFiendsDefeated: string[];
   ancestorsTracker: Record<string, Volume12AncestorRecord>;
+  /** IMPL-C: 合法复生重新出现事件（每压制周期最多一次；由 reconcileV12AncestorRevival 写入） */
+  v12AncestorRevivalEvents?: Volume12AncestorRevivalEvent[];
   altarFinalBattle: Volume12AltarFinalBattleState;
   endingReached: Volume12EndingType;
   /** Batch 1 groundwork: 结局演进历史与终局锁（seal_darkness -> shatter_origin 单向可升级，真/坏结局不可逆） */
@@ -4594,6 +4614,10 @@ export interface Volume12AncestorVictoryEvent {
   ancestorId: string;
   source: 'online_combat' | 'offline_combat' | 'legacy_migration';
   timestamp: number;
+  /** IMPL-C: 该次胜利对应的压制周期序号（首次=1，之后每次合法复生后+1） */
+  cycle?: number;
+  /** IMPL-C: 非首发重复击败时是否已确认上一周期合法复生 */
+  revivalCycleConfirmed?: boolean;
 }
 
 export interface ModPackSaveBucket {
