@@ -436,7 +436,9 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
     reconcileV12AuthorityProgress(state);
     // anc0 clamped strictly down to credible kill count (1), never 99, never terminated
     assert.equal(state.volume12!.ancestorsTracker[anc0]?.suppressedCount, 1);
-    assert.equal(state.volume12!.ancestorsTracker[anc0]?.revivalObservedCount, 1);
+    // IMPL-C: 伪造的旧版 revivalObservedCount 仅记入 legacy 统计，真实复生观察次数为 0
+    assert.equal(state.volume12!.ancestorsTracker[anc0]?.revivalObservedCount, 0);
+    assert.equal(state.volume12!.ancestorsTracker[anc0]?.legacyRevivalObservedCount, 1);
     assert.equal(state.volume12!.ancestorsTracker[anc0]?.permanentlyTerminated, false);
     // anc1 zeroed completely
     assert.equal(state.volume12!.ancestorsTracker[anc1]?.suppressedCount, 0);
@@ -563,7 +565,8 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
     assert.equal(state.defeatedBosses.includes(anc0), true);
     assert.equal(state.codex.monsters[anc0], 1);
     assert.equal(state.volume12?.ancestorsTracker[anc0]?.suppressedCount, 1);
-    assert.equal(state.volume12?.ancestorsTracker[anc0]?.revivalObservedCount, 1);
+    // IMPL-C: 首次真实击败只记录压制与胜利事件，不把首杀当作已观察复生
+    assert.equal(state.volume12?.ancestorsTracker[anc0]?.revivalObservedCount, 0);
     assert.equal(state.volume12?.ancestorsTracker[anc0]?.permanentlyTerminated, false);
 
     // Persists accurately through JSON + reconcile
@@ -571,7 +574,7 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
     assert.ok(reloaded);
     reconcileV12AuthorityProgress(reloaded);
     assert.equal(reloaded.volume12?.ancestorsTracker[anc0]?.suppressedCount, 1);
-    assert.equal(reloaded.volume12?.ancestorsTracker[anc0]?.revivalObservedCount, 1);
+    assert.equal(reloaded.volume12?.ancestorsTracker[anc0]?.revivalObservedCount, 0);
     assert.equal(reloaded.volume12?.ancestorsTracker[anc0]?.permanentlyTerminated, false);
   });
 
@@ -601,7 +604,9 @@ describe('Stage XII-BATCH3-3A3-1: Offline Endgame Fail-Closed & Ten Ancestors 3-
 
     assert.equal(state.codex.monsters[anc1], 3);
     assert.equal(state.volume12?.ancestorsTracker[anc1]?.suppressedCount, 3);
-    assert.equal(state.volume12?.ancestorsTracker[anc1]?.revivalObservedCount, 3);
+    // IMPL-C: 3 次合法击败 = 首次压制 + 2 个复生周期（第 1/2 次击杀后的合法复生已观察 2 次）
+    assert.equal(state.volume12?.ancestorsTracker[anc1]?.revivalObservedCount, 2);
+    assert.equal(state.volume12?.ancestorsTracker[anc1]?.revivalObservedCycle, 2);
     assert.equal(state.volume12?.ancestorsTracker[anc1]?.permanentlyTerminated, false);
 
     // Extra direct call to recordV12CombatVictory without another combat kill cannot inflate count beyond codexKills

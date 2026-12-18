@@ -318,13 +318,17 @@ describe('Stage XII-BATCH3-3A2-R1: P0-P10 Authority Evidence Authenticity & Anti
     };
     const sanitized = cloneVolume12State(state.volume12, evCtx);
     assert.equal(sanitized?.ancestorsTracker[anc0]?.suppressedCount, 1);
-    assert.equal(sanitized?.ancestorsTracker[anc0]?.revivalObservedCount, 1);
+    // IMPL-C: 旧版 revivalObservedCount 仅迁移为 legacy 统计，真实复生观察次数为 0
+    assert.equal(sanitized?.ancestorsTracker[anc0]?.revivalObservedCount, 0);
+    assert.equal(sanitized?.ancestorsTracker[anc0]?.legacyRevivalObservedCount, 1);
     assert.equal(sanitized?.ancestorsTracker[anc0]?.permanentlyTerminated, false);
     assert.equal(sanitized?.ancestorsTracker[anc1]?.suppressedCount, 0);
     assert.equal(sanitized?.ancestorsTracker[anc1]?.revivalObservedCount, 0);
     assert.equal(sanitized?.ancestorsTracker[anc1]?.permanentlyTerminated, false);
 
-    // Offline real kill on Ancestor 02 before altar origin shatter records suppression & revivalObserved, NEVER permanentlyTerminated
+    // IMPL-C: 清理测试内伪造的 tracker（生产由 reconcile 清洗）；否则 permanentlyTerminated 伪造记录会正确阻断真实挑战
+    state.volume12!.ancestorsTracker = {};
+    // Offline real kill on Ancestor 02 before altar origin shatter records suppression, NEVER permanentlyTerminated
     state.volume12!.r29InternalTier = 9;
     state.volume12!.r29StageId = 'r29_half_jidao_9';
     equipV12HighTierGear(state);
@@ -342,7 +346,8 @@ describe('Stage XII-BATCH3-3A2-R1: P0-P10 Authority Evidence Authenticity & Anti
     assert.equal(offRes?.kills, 1);
     assert.ok(state.defeatedBosses.includes(anc1));
     assert.equal(state.volume12?.ancestorsTracker[anc1]?.suppressedCount, 1);
-    assert.equal(state.volume12?.ancestorsTracker[anc1]?.revivalObservedCount, 1);
+    // IMPL-C: 首次压制不增加复生观察计数（仅合法复生到期协调后 +1）
+    assert.equal(state.volume12?.ancestorsTracker[anc1]?.revivalObservedCount, 0);
     assert.equal(state.volume12?.ancestorsTracker[anc1]?.permanentlyTerminated, false);
 
     // Only once altar origin shattered (flag + all 4 altar nodes broken & ancestorsTerminated) is permanentlyTerminated preserved
@@ -359,7 +364,8 @@ describe('Stage XII-BATCH3-3A2-R1: P0-P10 Authority Evidence Authenticity & Anti
       plotFlags: state.lore.plotFlags,
       defeatedBosses: state.defeatedBosses,
     });
-    assert.equal(postShatter?.ancestorsTracker[anc0]?.permanentlyTerminated, true);
+    // IMPL-C: 仅祭坛节点/旗标不足；永久寂灭必须绑定完整 shatter_origin 真结局权威与十祖真实压制证据
+    assert.equal(postShatter?.ancestorsTracker[anc0]?.permanentlyTerminated, false);
     assert.equal(postShatter?.ancestorsTracker[anc1]?.suppressedCount, 1);
   });
 
