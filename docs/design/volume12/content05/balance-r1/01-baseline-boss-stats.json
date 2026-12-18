@@ -1,0 +1,447 @@
+{
+  "schemaVersion": "xii-content05-impl-b-r1-baseline-boss-stats-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-B-R1",
+  "generatedAt": "2026-12-18T15:08:53.268Z",
+  "sources": [
+    "docs/design/volume12/content05/frozen/monster-config.json (via impl-b 01 frozenStats)",
+    "docs/design/volume12/content05/impl-b/boss-balance-recalibration-candidate.json",
+    "src/game/data/volume12WorldData.ts (R1 live read)"
+  ],
+  "records": {
+    "count": 11,
+    "bosses": [
+      {
+        "bossId": "v12_boss_anlan_altar_protector",
+        "frozen": {
+          "hp": 3.6e+29,
+          "atk": 3.2e+27,
+          "def": 1.1e+28,
+          "attackSpeed": 1.55,
+          "hitRate": 0.99,
+          "dodgeRate": 0.36,
+          "critRate": 0.35,
+          "critDmg": 1.85,
+          "critDmgReduction": 0.65,
+          "ignoreDefRate": 0.64,
+          "ignoreDodgeRate": 0.64
+        },
+        "implBLegacyOldStats": {
+          "hp": 2.1e+27,
+          "atk": 2.85e+25,
+          "def": 1.6e+25
+        },
+        "implBCandidate": {
+          "hp": 3.6e+29,
+          "atk": 1.2e+28,
+          "def": 1.1e+28,
+          "note": "仅提升 ATK 至 1.2e28 以消除推荐/高配面板零承伤（B 29s/min0.48、C 13s/min0.93）；A 面板在无准备/无恢复下会失败（低配无准备失败可为合理设计结果，可经 K02/功法恢复改善）；HP/DEF 保持冻结值。"
+        },
+        "r1Final": {
+          "hp": 3.6e+29,
+          "atk": 3.7e+27,
+          "def": 1.6e+28
+        },
+        "deltaR1VsFrozen": {
+          "hp": 1,
+          "atk": 1.1563,
+          "def": 1.4545
+        }
+      },
+      {
+        "bossId": "v12_boss_ancestor_01_gaoyang",
+        "frozen": {
+          "hp": 7e+30,
+          "atk": 1.55e+28,
+          "def": 3.1e+28,
+          "attackSpeed": 1.56,
+          "hitRate": 0.99,
+          "dodgeRate": 0.38,
+          "critRate": 0.38,
+          "critDmg": 1.9,
+          "critDmgReduction": 0.66,
+          "ignoreDefRate": 0.66,
+          "ignoreDodgeRate": 0.66
+        },
+        "implBLegacyOldStats": {
+          "hp": 5.5e+28,
+          "atk": 6.8e+26,
+          "def": 3.8e+26
+        },
+        "implBCandidate": {
+          "hp": 1.534653465346535e+30,
+          "atk": 1.55e+28,
+          "def": 3.1e+28,
+          "hpScaleVsFrozen": 0.2192,
+          "note": "按 F0 实测 DPS=6.139e+28 与目标区间 15~35s 反推候选 HP（仅 HP；ATK/DEF 保持冻结值）。"
+        },
+        "r1Final": {
+          "hp": 2.2099009900990102e+30,
+          "atk": 1.55e+28,
+          "def": 3.1e+28
+        },
+        "deltaR1VsFrozen": {
+          "hp": 0.3157,
+          "atk": 1,
+          "def": 1
+        }
+      },
+      {
+        "bossId": "v12_boss_ancestor_02_cangyuan",
+        "frozen": {
+          "hp": 7.6e+30,
+          "atk": 1.68e+28,
+          "def": 3.4e+28,
+          "attackSpeed": 1.56,
+          "hitRate": 0.99,
+          "dodgeRate": 0.38,
+          "critRate": 0.38,
+          "critDmg": 1.9,
+          "critDmgReduction": 0.66,
+          "ignoreDefRate": 0.66,
+          "ignoreDodgeRate": 0.66
+        },
+        "implBLegacyOldStats": {
+          "hp": 7.2e+28,
+          "atk": 8.4e+26,
+          "def": 4.7e+26
+        },
+        "implBCandidate": {
+          "hp": 1.0989010989010988e+30,
+          "atk": 1.68e+28,
+          "def": 3.4e+28,
+          "hpScaleVsFrozen": 0.1446,
+          "note": "按 F0 实测 DPS=4.396e+28 与目标区间 15~35s 反推候选 HP（仅 HP；ATK/DEF 保持冻结值）。"
+        },
+        "r1Final": {
+          "hp": 1.8838304552590264e+30,
+          "atk": 1.68e+28,
+          "def": 3.4e+28
+        },
+        "deltaR1VsFrozen": {
+          "hp": 0.2479,
+          "atk": 1,
+          "def": 1
+        }
+      },
+      {
+        "bossId": "v12_boss_ancestor_03_moshu",
+        "frozen": {
+          "hp": 8.2e+30,
+          "atk": 1.82e+28,
+          "def": 3.7e+28,
+          "attackSpeed": 1.58,
+          "hitRate": 0.99,
+          "dodgeRate": 0.39,
+          "critRate": 0.4,
+          "critDmg": 1.95,
+          "critDmgReduction": 0.67,
+          "ignoreDefRate": 0.67,
+          "ignoreDodgeRate": 0.67
+        },
+        "implBLegacyOldStats": {
+          "hp": 9.2e+28,
+          "atk": 1.02e+27,
+          "def": 5.7e+26
+        },
+        "implBCandidate": {
+          "hp": 1.1734401831711507e+30,
+          "atk": 1.82e+28,
+          "def": 3.7e+28,
+          "hpScaleVsFrozen": 0.1431,
+          "note": "按 F0 实测 DPS=4.694e+28 与目标区间 15~35s 反推候选 HP（仅 HP；ATK/DEF 保持冻结值）。"
+        },
+        "r1Final": {
+          "hp": 2.257565890862068e+30,
+          "atk": 1.82e+28,
+          "def": 3.7e+28
+        },
+        "deltaR1VsFrozen": {
+          "hp": 0.2753,
+          "atk": 1,
+          "def": 1
+        }
+      },
+      {
+        "bossId": "v12_boss_ancestor_04_qijin",
+        "frozen": {
+          "hp": 9.8e+30,
+          "atk": 2.15e+28,
+          "def": 4.4e+28,
+          "attackSpeed": 1.6,
+          "hitRate": 0.99,
+          "dodgeRate": 0.39,
+          "critRate": 0.42,
+          "critDmg": 2.05,
+          "critDmgReduction": 0.67,
+          "ignoreDefRate": 0.67,
+          "ignoreDodgeRate": 0.67
+        },
+        "implBLegacyOldStats": {
+          "hp": 1.15e+29,
+          "atk": 1.22e+27,
+          "def": 6.9e+26
+        },
+        "implBCandidate": {
+          "hp": 1.5724007807257035e+30,
+          "atk": 2.15e+28,
+          "def": 4.4e+28,
+          "hpScaleVsFrozen": 0.1604,
+          "note": "按 F0 实测 DPS=4.838e+28 与目标区间 20~45s 反推候选 HP（仅 HP；ATK/DEF 保持冻结值）。"
+        },
+        "r1Final": {
+          "hp": 3.1594285454581574e+30,
+          "atk": 2.15e+28,
+          "def": 4.4e+28
+        },
+        "deltaR1VsFrozen": {
+          "hp": 0.3224,
+          "atk": 1,
+          "def": 1
+        }
+      },
+      {
+        "bossId": "v12_boss_ancestor_05_huanyou",
+        "frozen": {
+          "hp": 1.05e+31,
+          "atk": 1.95e+28,
+          "def": 4.7e+28,
+          "attackSpeed": 1.6,
+          "hitRate": 0.99,
+          "dodgeRate": 0.4,
+          "critRate": 0.42,
+          "critDmg": 2.05,
+          "critDmgReduction": 0.67,
+          "ignoreDefRate": 0.68,
+          "ignoreDodgeRate": 0.67
+        },
+        "implBLegacyOldStats": {
+          "hp": 1.4e+29,
+          "atk": 1.45e+27,
+          "def": 8.2e+26
+        },
+        "implBCandidate": {
+          "hp": 1.2057433362275604e+30,
+          "atk": 1.95e+28,
+          "def": 4.7e+28,
+          "hpScaleVsFrozen": 0.1148,
+          "note": "按 F0 实测 DPS=3.710e+28 与目标区间 20~45s 反推候选 HP（仅 HP；ATK/DEF 保持冻结值）。"
+        },
+        "r1Final": {
+          "hp": 2.0775885178074884e+30,
+          "atk": 1.95e+28,
+          "def": 4.7e+28
+        },
+        "deltaR1VsFrozen": {
+          "hp": 0.1979,
+          "atk": 1,
+          "def": 1
+        }
+      },
+      {
+        "bossId": "v12_boss_ancestor_06_loushang",
+        "frozen": {
+          "hp": 1.12e+31,
+          "atk": 2.45e+28,
+          "def": 5e+28,
+          "attackSpeed": 1.62,
+          "hitRate": 0.99,
+          "dodgeRate": 0.4,
+          "critRate": 0.44,
+          "critDmg": 2.15,
+          "critDmgReduction": 0.68,
+          "ignoreDefRate": 0.68,
+          "ignoreDodgeRate": 0.68
+        },
+        "implBLegacyOldStats": {
+          "hp": 1.7e+29,
+          "atk": 1.7e+27,
+          "def": 9.5e+26
+        },
+        "implBCandidate": {
+          "hp": 1.6383316242211062e+30,
+          "atk": 2.45e+28,
+          "def": 5e+28,
+          "hpScaleVsFrozen": 0.1463,
+          "note": "按 F0 实测 DPS=5.041e+28 与目标区间 20~45s 反推候选 HP（仅 HP；ATK/DEF 保持冻结值）。"
+        },
+        "r1Final": {
+          "hp": 2.775526516327521e+30,
+          "atk": 2.156e+28,
+          "def": 5e+28
+        },
+        "deltaR1VsFrozen": {
+          "hp": 0.2478,
+          "atk": 0.88,
+          "def": 1
+        }
+      },
+      {
+        "bossId": "v12_boss_ancestor_07_mingyan",
+        "frozen": {
+          "hp": 1.1e+31,
+          "atk": 2.58e+28,
+          "def": 5.2e+28,
+          "attackSpeed": 1.62,
+          "hitRate": 0.99,
+          "dodgeRate": 0.41,
+          "critRate": 0.44,
+          "critDmg": 2.1,
+          "critDmgReduction": 0.68,
+          "ignoreDefRate": 0.69,
+          "ignoreDodgeRate": 0.68
+        },
+        "implBLegacyOldStats": {
+          "hp": 2.05e+29,
+          "atk": 1.95e+27,
+          "def": 1.1e+27
+        },
+        "implBCandidate": {
+          "hp": 8.946935495627382e+29,
+          "atk": 2.58e+28,
+          "def": 5.2e+28,
+          "hpScaleVsFrozen": 0.0813,
+          "note": "按 F0 实测 DPS=3.933e+28 与目标区间 20~45s 反推候选 HP（仅 HP；ATK/DEF 保持冻结值）。"
+        },
+        "r1Final": {
+          "hp": 1.7770464984418524e+30,
+          "atk": 2.2704e+28,
+          "def": 5.2e+28
+        },
+        "deltaR1VsFrozen": {
+          "hp": 0.1615,
+          "atk": 0.88,
+          "def": 1
+        }
+      },
+      {
+        "bossId": "v12_boss_ancestor_08_xue",
+        "frozen": {
+          "hp": 1.55e+31,
+          "atk": 2.95e+28,
+          "def": 6e+28,
+          "attackSpeed": 1.64,
+          "hitRate": 0.99,
+          "dodgeRate": 0.42,
+          "critRate": 0.45,
+          "critDmg": 2.15,
+          "critDmgReduction": 0.68,
+          "ignoreDefRate": 0.69,
+          "ignoreDodgeRate": 0.69
+        },
+        "implBLegacyOldStats": {
+          "hp": 2.4e+29,
+          "atk": 2.22e+27,
+          "def": 1.25e+27
+        },
+        "implBCandidate": {
+          "hp": 1.2254758418740842e+30,
+          "atk": 2.95e+28,
+          "def": 6e+28,
+          "hpScaleVsFrozen": 0.0791,
+          "note": "按 F0 实测 DPS=2.723e+28 与目标区间 30~60s 反推候选 HP（仅 HP；ATK/DEF 保持冻结值）。"
+        },
+        "r1Final": {
+          "hp": 2.220531735760837e+30,
+          "atk": 2.0103424e+28,
+          "def": 6e+28
+        },
+        "deltaR1VsFrozen": {
+          "hp": 0.1433,
+          "atk": 0.6815,
+          "def": 1
+        }
+      },
+      {
+        "bossId": "v12_boss_ancestor_09_chaoji",
+        "frozen": {
+          "hp": 1.68e+31,
+          "atk": 3.15e+28,
+          "def": 6.4e+28,
+          "attackSpeed": 1.66,
+          "hitRate": 0.99,
+          "dodgeRate": 0.42,
+          "critRate": 0.46,
+          "critDmg": 2.2,
+          "critDmgReduction": 0.69,
+          "ignoreDefRate": 0.7,
+          "ignoreDodgeRate": 0.69
+        },
+        "implBLegacyOldStats": {
+          "hp": 2.8e+29,
+          "atk": 2.5e+27,
+          "def": 1.4e+27
+        },
+        "implBCandidate": {
+          "hp": 1.0148287201187581e+30,
+          "atk": 3.15e+28,
+          "def": 6.4e+28,
+          "hpScaleVsFrozen": 0.0604,
+          "note": "按 F0 实测 DPS=4.602e+28 与目标区间 30~60s 反推候选 HP（仅 HP；ATK/DEF 保持冻结值）。"
+        },
+        "r1Final": {
+          "hp": 1.6471954420811402e+30,
+          "atk": 1.8890403840000002e+28,
+          "def": 6.4e+28
+        },
+        "deltaR1VsFrozen": {
+          "hp": 0.098,
+          "atk": 0.5997,
+          "def": 1
+        }
+      },
+      {
+        "bossId": "v12_boss_ancestor_10_kuihuang",
+        "frozen": {
+          "hp": 1.85e+31,
+          "atk": 3.45e+28,
+          "def": 7e+28,
+          "attackSpeed": 1.68,
+          "hitRate": 0.99,
+          "dodgeRate": 0.43,
+          "critRate": 0.48,
+          "critDmg": 2.25,
+          "critDmgReduction": 0.7,
+          "ignoreDefRate": 0.72,
+          "ignoreDodgeRate": 0.7,
+          "hardMaxHitPct": 0.04,
+          "hardMaxHitPctScope": "夔荒专属，禁止扩散"
+        },
+        "implBLegacyOldStats": {
+          "hp": 3.2e+29,
+          "atk": 2.8e+27,
+          "def": 1.55e+27
+        },
+        "implBCandidate": {
+          "hp": 6.3179956741240086e+29,
+          "atk": 3.45e+28,
+          "def": 7e+28,
+          "hpScaleVsFrozen": 0.0342,
+          "note": "按 F0 实测 DPS=4.093e+28 与目标区间 30~60s 反推候选 HP（仅 HP；ATK/DEF 保持冻结值）。"
+        },
+        "r1Final": {
+          "hp": 1.159643103733221e+30,
+          "atk": 1.6021940994047999e+28,
+          "def": 7e+28
+        },
+        "deltaR1VsFrozen": {
+          "hp": 0.0627,
+          "atk": 0.4644,
+          "def": 1
+        }
+      }
+    ],
+    "unchangedMonsterFields": [
+      "attackSpeed",
+      "hitRate",
+      "dodgeRate",
+      "critRate",
+      "critDmg",
+      "critDmgReduction",
+      "ignoreDefRate",
+      "ignoreDodgeRate",
+      "phases/thresholds",
+      "drops",
+      "copperReward[0,0]"
+    ]
+  }
+}
