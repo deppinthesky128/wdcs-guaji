@@ -41,6 +41,7 @@ import {
 } from '../game/systems/volume12System';
 import { getV12C03CombatHudSnapshot } from '../game/systems/volume12C03CombatMech';
 import { getV12C04CombatHudSnapshot } from '../game/systems/volume12C04CombatMech';
+import { getV12C05CombatHudSnapshot } from '../game/systems/volume12C05CombatMech';
 import { getDropPityKey, getDropPityThreshold } from '../game/systems/pityAndSupplySystem';
 import {
   AutoCombatStrategy,
@@ -425,6 +426,44 @@ export const CombatView: React.FC<CombatViewProps> = ({
                       </div>
                       <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px]">
                         {c04Hud.items.map((item) => (
+                          <span
+                            key={item.label}
+                            className={
+                              item.tone === 'cinnabar'
+                                ? 'text-[#E07A68] font-medium'
+                                : item.tone === 'jade'
+                                  ? 'text-[#6CC48F] font-medium'
+                                  : item.tone === 'blue'
+                                    ? 'text-[#9AC6E8] font-medium'
+                                    : 'text-[#E2C896]'
+                            }
+                          >
+                            {item.label}：{item.value}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })()}
+
+                {(() => {
+                  const c05Hud = getV12C05CombatHudSnapshot(state, activeMob);
+                  if (!c05Hud) return null;
+                  return (
+                    <div
+                      data-testid="combat-v12-c05-hud"
+                      className="p-2.5 bg-[#141822] border border-[#C9A96E]/30 rounded-xs space-y-1.5 text-xs"
+                    >
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <span className="font-semibold text-[#E2C896]">{c05Hud.title}</span>
+                        {c05Hud.formalMechanismTag && (
+                          <span className="text-[11px] text-[#A8A090]">
+                            {c05Hud.formalMechanismTag}
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px]">
+                        {c05Hud.items.map((item) => (
                           <span
                             key={item.label}
                             className={

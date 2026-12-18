@@ -77,6 +77,7 @@ import {
   isV12C04PuzzleSolved,
 } from '../game/systems/volume12Content04System';
 import { getV12C05ProgressOverview } from '../game/systems/volume12Content05System';
+import { resolveVerifiedV12C05PrepSnapshot } from '../game/systems/volume12C05CombatMech';
 import { getV12EquipmentStrengtheningOverview } from '../game/systems/volume12EquipmentStrengtheningSystem';
 import { isNodePrereqMet, resolveExplorationNode } from '../game/systems/explorationSystem';
 import {
@@ -178,6 +179,7 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   const endgameOverview = getV12EndgameOverview(state);
   const c05Overview = getV12C05ProgressOverview(state);
   const strengthenOverview = getV12EquipmentStrengtheningOverview(state);
+  const c05CombatPrep = resolveVerifiedV12C05PrepSnapshot(state);
   const c05Seal = c05Overview.seal;
   const c05Ent = c05Overview.entitlements;
   const shatterReadiness = endgameOverview.shatterReadiness;
@@ -2824,6 +2826,18 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
               <div className="text-[#C9A96E]">十件收藏遗物（零属性）</div>
               <div className="text-[10px] text-[#8E8677]">已入藏 {c05Overview.relics.collected} / {c05Overview.relics.total}：{c05Overview.relics.rows.filter((r: any) => r.collected).map((r: any) => r.name).join('、') || '尚无'}</div>
             </div>
+          </div>
+
+          <div className="px-2 py-1.5 rounded-xs border border-[#C9A96E]/25 bg-[#141822] text-[11px] space-y-1" data-testid="c05-combat-prep-panel">
+            <div className="text-[#C9A96E]">终局战前准备（IMPL-B · 仅削弱对应 Boss 机制，不阻塞主线与真结局）</div>
+            <div className="flex flex-wrap gap-x-3 gap-y-1 text-[10px]">
+              <span className={c05CombatPrep.k02Cleared ? 'text-[#67B996]' : 'text-[#8E8677]'}>K02 黑暗祭阵逆演（护法安澜）：{c05CombatPrep.k02Cleared ? '已就绪' : '未取得'}</span>
+              <span className={c05CombatPrep.k04Cleared ? 'text-[#67B996]' : 'text-[#8E8677]'}>K04 十祖道统辨识（高阳/沧渊/墨殊）：{c05CombatPrep.k04Cleared ? '已就绪' : '未取得'}</span>
+              <span className={c05CombatPrep.k05Cleared ? 'text-[#67B996]' : 'text-[#8E8677]'}>K05 黑暗法则解构（祁烬/桓幽/娄殇）：{c05CombatPrep.k05Cleared ? '已就绪' : '未取得'}</span>
+              <span className={c05CombatPrep.k06Cleared ? 'text-[#67B996]' : 'text-[#8E8677]'}>K06 高原复生逆演（冥衍/胥厄）：{c05CombatPrep.k06Cleared ? '已就绪' : '未取得'}</span>
+              <span className={c05CombatPrep.k07Cleared ? 'text-[#67B996]' : 'text-[#8E8677]'}>K07 始祖意识交叉验证（晁寂/夔荒）：{c05CombatPrep.k07Cleared ? '已就绪' : '未取得'}</span>
+            </div>
+            <div className="text-[10px] text-[#8E8677]">准备证据来自真实机关全阶段完成记录（XII-22 K02 / XII-23 K04~K07）；未完成准备仍可合法挑战。K08~K10 属高原意识/四柱机制，保留至 IMPL-D。</div>
           </div>
 
           <div className="px-2 py-1.5 rounded-xs border border-[#67B996]/30 bg-[#12261E] text-[11px] space-y-0.5" data-testid="c05-pending-entitlements">
