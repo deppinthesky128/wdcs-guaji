@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "xii-content05-impl-b-r1-economy-impact-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-B-R1",
+  "generatedAt": "2026-12-18T15:10:44.826Z",
+  "verificationMethod": "RUNTIME_VERIFIED：基于 06 矩阵 R1 实测 TTK 与冻结刷新间隔重算；不将互斥活动小时收益相加",
+  "records": {
+    "budgetsUnchanged": {
+      "oncePointsTotal": 34730,
+      "onceUnitsTotal": 347300,
+      "activeOncePointsAfterImplB": 8830,
+      "inactiveOncePoints": 25900,
+      "implBNewOncePoints": 7150
+    },
+    "rewardsUnchanged": {
+      "protectorFirst": 150,
+      "protectorRepeat": 18,
+      "ancestorsFirstEach": 700,
+      "ancestorsRepeatByOrder": [
+        28,
+        29,
+        30,
+        32,
+        33,
+        34,
+        36,
+        38,
+        40,
+        45
+      ],
+      "ancestorsFullRotationPoints": 345,
+      "zealotPerKillPoints": 0.6,
+      "zealotPerKillUnits": 6
+    },
+    "respawnUnchanged": {
+      "protectorRespawnSec": 3600,
+      "ancestorEffectiveRespawnSec": 5400,
+      "timerChanges": "无（沿用既有 bossRespawns/respawnSec，未新增计时器）"
+    },
+    "measuredInputs": {
+      "protectorB1FullAvgTtkSec": 25.04,
+      "ancestorE1FullAvgTtkByBoss": {
+        "ancestor_01_gaoyang": 56.12,
+        "ancestor_02_cangyuan": 55.74,
+        "ancestor_03_moshu": 56.1,
+        "ancestor_04_qijin": 72.88,
+        "ancestor_05_huanyou": 69.6,
+        "ancestor_06_loushang": 70.44,
+        "ancestor_07_mingyan": 74.24,
+        "ancestor_08_xue": 90.8,
+        "ancestor_09_chaoji": 91.32,
+        "ancestor_10_kuihuang": 88.5
+      },
+      "ancestorE1RotationSumTtkSec": 725.74,
+      "implBLegacyProtectorB1TtkSec": 28.7
+    },
+    "protectorRepeatSchedule": {
+      "rule": "每次重复击杀 18 点；刷新 3600s；周期=3600+TTK；以可用后立即开打的上限估算",
+      "r1": [
+        {
+          "hours": 1,
+          "kills": 1,
+          "points": 18
+        },
+        {
+          "hours": 8,
+          "kills": 8,
+          "points": 144
+        },
+        {
+          "hours": 24,
+          "kills": 24,
+          "points": 432
+        },
+        {
+          "hours": 168,
+          "kills": 167,
+          "points": 3006
+        }
+      ],
+      "legacyReference": [
+        {
+          "hours": 1,
+          "kills": 1,
+          "points": 18
+        },
+        {
+          "hours": 8,
+          "kills": 8,
+          "points": 144
+        },
+        {
+          "hours": 24,
+          "kills": 24,
+          "points": 432
+        },
+        {
+          "hours": 168,
+          "kills": 167,
+          "points": 3006
+        }
+      ],
+      "deltaNote": "TTK 由旧 28.7s→R1 约 25.0s，周期由 3628.7s→3625.0s，稳态速率变化 <0.1%，无经济失衡。"
+    },
+    "ancestorFullRotationSchedule": {
+      "rule": "十祖各 5400s 刷新；单轮 345 点；顺序击杀周期≈5400+ΣTTK(E1)；以全可用即开打上限估算",
+      "r1": [
+        {
+          "hours": 1,
+          "rotations": 1,
+          "points": 345
+        },
+        {
+          "hours": 8,
+          "rotations": 5,
+          "points": 1725
+        },
+        {
+          "hours": 24,
+          "rotations": 14,
+          "points": 4830
+        },
+        {
+          "hours": 168,
+          "rotations": 99,
+          "points": 34155
+        }
+      ],
+      "implBLegacyReachability": "IMPL-B 冻结三围下后 7 祖在无冠甲 E1/F1 面板无法 10/10 可胜，完整轮转不可达；R1 后 5 种子 10/10 可胜，轮转首次可达。",
+      "deltaNote": "R1 十祖完整轮转周期约 6126s（TTK 合计 726s，刷新 5400s 主导）。"
+    },
+    "competingActivities": {
+      "note": "护法重复、十祖轮转、狂信诡帝刷取与探索/主线互斥或共享时间，不得将理论小时收益相加；仅各自独立估算。",
+      "zealotPerKillPoints": 0.6,
+      "zealotRespawnRule": "沿用既有刷新，未调整"
+    },
+    "conclusion": "R1 未修改任何属性奖励金额或刷新间隔；十祖完整轮转由不可达转为可达属于正向解锁；护法重复/探索/狂信诡帝收益不构成明显失衡，无需 CONTENT-06 交接锚点，未开放正式属性分配。"
+  }
+}

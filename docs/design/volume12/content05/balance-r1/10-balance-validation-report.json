@@ -1,0 +1,410 @@
+{
+  "schemaVersion": "xii-content05-impl-b-r1-validation-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-B-R1",
+  "generatedAt": "2026-12-18T15:23:25.272Z",
+  "branch": "test/xii-content-05-impl-b-r1",
+  "baseCommit": "ac2c9936e3361b9fab8a59469d26fc91db47296e",
+  "verdict": "PASS WITH ANCHORS",
+  "configStatus": "FROZEN_RUNTIME_VERIFIED_R1",
+  "hardConditions": [
+    {
+      "id": "H1",
+      "name": "B1 完整准备存在稳定胜路（5 种子）",
+      "pass": true,
+      "evidence": "B1 full 5/5 WIN; TTK [23.5,27.7] minHp 0.9948",
+      "status": "PASS"
+    },
+    {
+      "id": "H2",
+      "name": "E1 完整准备十祖 10/10 可胜（5 种子）",
+      "pass": true,
+      "evidence": "recommendedNoCrown_5seed E1 50/50 WIN",
+      "status": "PASS"
+    },
+    {
+      "id": "H3",
+      "name": "F1 完整准备十祖 10/10 可胜（5 种子）",
+      "pass": true,
+      "evidence": "recommendedNoCrown_5seed F1 50/50 WIN",
+      "status": "PASS"
+    },
+    {
+      "id": "H4",
+      "name": "L2 无古地府完整准备十祖 10/10 可胜（5 种子）",
+      "pass": true,
+      "evidence": "recommendedNoCrown_5seed L2 50/50 WIN; usesNetherworldFlag=false, equipmentDependsOnNetherworldFlag=false",
+      "status": "PASS"
+    },
+    {
+      "id": "H5",
+      "name": "关键推荐面板至少 5 固定随机种子全部合法胜利",
+      "pass": true,
+      "evidence": "seeds [7,42,99,12345,777]; E1/F1/L2 each 50/50; B1 protector full 5/5; A1 no-prep 5/5; A1 full 5/5",
+      "status": "PASS"
+    },
+    {
+      "id": "H6",
+      "name": "D1 首次十祖允许部分失败，且不依赖击败对应 Boss 取得 E1 装备",
+      "pass": true,
+      "evidence": "D1 10/50 WIN (gaoyang/cangyuan 5+5); E1/F1 gear registry availability.beforeFirstAncestorP8=true; no crown armor; E1/F1/L2 50/50 WIN without crown",
+      "status": "PASS"
+    },
+    {
+      "id": "H7",
+      "name": "不依赖始祖冠甲建立首次压制闭环",
+      "pass": true,
+      "evidence": "E1/F1 useCrownArmor=false; crownGrowth panels E1C/F1C only after Kuihuang drop; 100/100 WIN",
+      "status": "PASS"
+    },
+    {
+      "id": "H8",
+      "name": "不依赖古地府建立主线必需成长闭环",
+      "pass": true,
+      "evidence": "L2 full no-nether 50/50 WIN; L2 flag stripped & no nether ring",
+      "status": "PASS"
+    },
+    {
+      "id": "H9",
+      "name": "不依赖 IMPL-E 未来属性建立当前胜利闭环",
+      "pass": true,
+      "evidence": "R1 panels pendingEntitlementsIncluded=false; no pending attr in stats (02 JSON)",
+      "status": "PASS"
+    },
+    {
+      "id": "H10",
+      "name": "真实击杀权益、铜钱替换、34,730 预算守恒",
+      "pass": true,
+      "evidence": "realKillRewardEvents 11/11 killed with first entitlements (1500/7000 units); ledger 34,730 unchanged; copper [0,0]",
+      "status": "PASS"
+    }
+  ],
+  "finalBossStats": [
+    {
+      "bossId": "v12_boss_anlan_altar_protector",
+      "hp": 3.6e+29,
+      "atk": 3.7e+27,
+      "def": 1.6e+28,
+      "deltaVsFrozen": {
+        "hp": 1,
+        "atk": 1.1563,
+        "def": 1.4545
+      }
+    },
+    {
+      "bossId": "v12_boss_ancestor_01_gaoyang",
+      "hp": 2.2099009900990102e+30,
+      "atk": 1.55e+28,
+      "def": 3.1e+28,
+      "deltaVsFrozen": {
+        "hp": 0.3157,
+        "atk": 1,
+        "def": 1
+      }
+    },
+    {
+      "bossId": "v12_boss_ancestor_02_cangyuan",
+      "hp": 1.8838304552590264e+30,
+      "atk": 1.68e+28,
+      "def": 3.4e+28,
+      "deltaVsFrozen": {
+        "hp": 0.2479,
+        "atk": 1,
+        "def": 1
+      }
+    },
+    {
+      "bossId": "v12_boss_ancestor_03_moshu",
+      "hp": 2.257565890862068e+30,
+      "atk": 1.82e+28,
+      "def": 3.7e+28,
+      "deltaVsFrozen": {
+        "hp": 0.2753,
+        "atk": 1,
+        "def": 1
+      }
+    },
+    {
+      "bossId": "v12_boss_ancestor_04_qijin",
+      "hp": 3.1594285454581574e+30,
+      "atk": 2.15e+28,
+      "def": 4.4e+28,
+      "deltaVsFrozen": {
+        "hp": 0.3224,
+        "atk": 1,
+        "def": 1
+      }
+    },
+    {
+      "bossId": "v12_boss_ancestor_05_huanyou",
+      "hp": 2.0775885178074884e+30,
+      "atk": 1.95e+28,
+      "def": 4.7e+28,
+      "deltaVsFrozen": {
+        "hp": 0.1979,
+        "atk": 1,
+        "def": 1
+      }
+    },
+    {
+      "bossId": "v12_boss_ancestor_06_loushang",
+      "hp": 2.775526516327521e+30,
+      "atk": 2.156e+28,
+      "def": 5e+28,
+      "deltaVsFrozen": {
+        "hp": 0.2478,
+        "atk": 0.88,
+        "def": 1
+      }
+    },
+    {
+      "bossId": "v12_boss_ancestor_07_mingyan",
+      "hp": 1.7770464984418524e+30,
+      "atk": 2.2704e+28,
+      "def": 5.2e+28,
+      "deltaVsFrozen": {
+        "hp": 0.1615,
+        "atk": 0.88,
+        "def": 1
+      }
+    },
+    {
+      "bossId": "v12_boss_ancestor_08_xue",
+      "hp": 2.220531735760837e+30,
+      "atk": 2.0103424e+28,
+      "def": 6e+28,
+      "deltaVsFrozen": {
+        "hp": 0.1433,
+        "atk": 0.6815,
+        "def": 1
+      }
+    },
+    {
+      "bossId": "v12_boss_ancestor_09_chaoji",
+      "hp": 1.6471954420811402e+30,
+      "atk": 1.8890403840000002e+28,
+      "def": 6.4e+28,
+      "deltaVsFrozen": {
+        "hp": 0.098,
+        "atk": 0.5997,
+        "def": 1
+      }
+    },
+    {
+      "bossId": "v12_boss_ancestor_10_kuihuang",
+      "hp": 1.159643103733221e+30,
+      "atk": 1.6021940994047999e+28,
+      "def": 7e+28,
+      "deltaVsFrozen": {
+        "hp": 0.0627,
+        "atk": 0.4644,
+        "def": 1
+      }
+    }
+  ],
+  "matrixSummary": {
+    "baseline99": {
+      "count": 99,
+      "results": {
+        "WIN": 75,
+        "LOSS": 24
+      }
+    },
+    "protectorFullPrep_5seed": {
+      "count": 15,
+      "results": {
+        "WIN": 15
+      }
+    },
+    "protectorNoPrep_5seed": {
+      "count": 15,
+      "results": {
+        "WIN": 15
+      }
+    },
+    "protectorPartialPrep": {
+      "count": 5,
+      "results": {
+        "WIN": 5
+      }
+    },
+    "protectorRecoveryTech": {
+      "count": 5,
+      "results": {
+        "WIN": 5
+      }
+    },
+    "recommendedNoCrown_5seed": {
+      "count": 150,
+      "results": {
+        "WIN": 150
+      }
+    },
+    "crownGrowth_5seed": {
+      "count": 100,
+      "results": {
+        "WIN": 100
+      }
+    },
+    "firstChallengeD1_5seed": {
+      "count": 50,
+      "results": {
+        "WIN": 10,
+        "LOSS": 40
+      }
+    },
+    "lowConfigL3_5seed": {
+      "count": 50,
+      "results": {
+        "WIN": 15,
+        "LOSS": 35
+      }
+    },
+    "ancestorNoPrep": {
+      "count": 30,
+      "results": {
+        "WIN": 30
+      }
+    },
+    "ancestorPartialPrep": {
+      "count": 10,
+      "results": {
+        "WIN": 10
+      }
+    },
+    "recoveryCompare": {
+      "count": 36,
+      "results": {
+        "WIN": 36
+      }
+    },
+    "offline": {
+      "count": 11,
+      "results": {
+        "WIN": 11
+      }
+    }
+  },
+  "softTargetDeviations": [
+    "护法 B1 TTK 23.5~27.7s，部分种子略低于推荐下限 25s（最低 23.5s，偏离 1.5s/6%）：面板 DPS 由生产词缀生成器决定，DEF 1.6e28/ATK 3.7e27 已使 B1 有非零承伤（minHp 0.99）；C1 为高配零承伤（WP-R1-07 明确高配低/零承伤可接受）。",
+    "护法 A1 满准备 81~87s 位于首次 60~110s；A1 无准备 85~91s 合法可胜但 minHp 仅 0.05~0.10（高风险），带功法/满准备提升至 minHp 0.24~0.33。",
+    "十祖 E1 推荐：前三 53~59s（目标 40~100）、中四 70~77s（60~120）、后三 85~96s（80~160）均在软目标内；F1 高配：前三 28~32s、中四 33~41s、后三 24~41s（后三低于 40s 下限，因高面板 DPS 与 HP 需兼顾 E1 区间）。",
+    "D1 首次：高阳/沧渊 74~84s 可胜（首次 80~150 边缘），03~10 祖 0/5 失败（D1 为 P8 初入 +8 无 P8 项链夹具，生存不足以支撑中后位；允许部分失败）。",
+    "L2 无古地府：41~61s（因生产词缀使 L2 实际 DPS 高于按 atk 比例的粗估），低于推荐软下限但 50/50 全胜且 minHp>=0.196。",
+    "L3 低配：15/50 胜（仅前三祖可胜），05~10 祖失败，作为低配失败锚点。"
+  ],
+  "p0p1p2p3": {
+    "P0": [],
+    "P1": [],
+    "P2": [
+      "NATURAL_PROGRESSION_REPLAY 未执行：面板为 SOURCE_ACCOUNTED_PANEL（装备/强化/词缀/权威证据链按生产 API 配置；等级/技能按 R29 规格），未做从零数小时实际回放；02 JSON 已明确声明 naturalProgressionReplay.executed=false。",
+      "HUD/准备面板真实浏览器验证未执行（沿用 IMPL-B 的 SSR 验证锚点）。",
+      "L2 推荐软目标 TTK 低于 80~160s（后三 37~61s）与 D1 中后位 0/5 为首轮冻结锚点，若 GPT 认为需要更宽面板梯度可在后续阶段扩展。",
+      "后三祖（尤其夔荒 ATK 3.45e28→1.60e28，-53.6%）ATK 大幅下调以保障 L2 无古地府 5 种子生存；后三祖压力由 HP、DEF、机制触发频率/类型与长 TTK 承伤体现（E1 minHp 0.23~0.35 vs 前三 0.74~0.85）。"
+    ],
+    "P3": [
+      "护法 C1 高配零承伤（minHp=1.0），B1 仅极低承伤（minHp~0.99）；推荐/高配面板的防御成长高于 Boss 破防阈值，属面板与三围结构性特征。",
+      "十祖 HP 非单调递增（按各 Boss 机制与面板实际 DPS 反推），但 E1 TTK 与承伤梯度严格递增（53~59 → 70~77 → 85~96s；minHp 0.74~0.85 → 0.35~0.59 → 0.23~0.35）。",
+      "Windows 工作区 CRLF 需 LF 才能过 C04 原始哈希校验（同 IMPL-B）。"
+    ]
+  },
+  "testSummary": {
+    "r1Special": {
+      "command": "node --import tsx --test src/game/stage_xii_content_05_impl_b_r1.test.ts",
+      "tests": 10,
+      "pass": 10,
+      "fail": 0
+    },
+    "stageXII": {
+      "command": "node --import tsx --test src/game/stage_xii*.test.ts",
+      "files": 63,
+      "tests": 546,
+      "pass": 546,
+      "fail": 0
+    },
+    "implB": {
+      "tests": 26,
+      "pass": 26,
+      "fail": 0,
+      "note": "随 Stage XII 全量运行；01/34 已按 R1 配置优先级最小适配"
+    },
+    "xi17": {
+      "tests": 111,
+      "pass": 110,
+      "fail": 1,
+      "note": "历史失败同父基线"
+    },
+    "npmTest": {
+      "tests": 405,
+      "pass": 376,
+      "fail": 29,
+      "note": "与父基线（test/xii-content-05-impl-b ac2c993，测试代码同 c8cfd19）29 项失败数量一致；失败集合仅 B34-PERF 与 Stage 18.3-A P1 Test 5 计时波动 flake 互换，无新增确定性失败"
+    },
+    "lint": {
+      "command": "npm run lint",
+      "exitCode": 0
+    },
+    "build": {
+      "command": "npm run build",
+      "exitCode": 0,
+      "output": "built in 1.58s"
+    }
+  },
+  "auditExemptionVerification": {
+    "scope": "仅 xii_m22_myriad_ancestor_altar_periphery / xii_m23_ten_ancestor_oblivion_hall（R1 11 位 Boss 所在地图）",
+    "changesFromImplB": "已从 regionGroup==v12_dark_altar（含 XII-24 高原意识）收窄为仅上述两张地图，避免屏蔽 XII-24 真实数值异常",
+    "affectsDropProbability": false,
+    "affectsPityCounters": false,
+    "affectsMaterialSupply": false,
+    "affectsOtherMaps": false,
+    "evidence": "R1 专项测试 08 校验：cliffs=0，带豁免说明条目仅位于 XII-22/XII-23，其他地图无豁免且审计条目 >100；未改动 pityAndSupplySystem 掉落/保底/供应函数"
+  },
+  "assets": [
+    {
+      "file": "docs/design/volume12/content05/balance-r1/01-baseline-boss-stats.json",
+      "bytes": 12659,
+      "sha256": "b1c673c3497b68624530c694a775709c5a47c42408927ac6b4c4d5971edbfa6f"
+    },
+    {
+      "file": "docs/design/volume12/content05/balance-r1/02-legal-panel-provenance.json",
+      "bytes": 356951,
+      "sha256": "5dac053eb24aa593242c6a651891e2eab5f056fc2acd98fc19993d5b4a2dcb4f"
+    },
+    {
+      "file": "docs/design/volume12/content05/balance-r1/03-boss-failure-analysis.json",
+      "bytes": 81068,
+      "sha256": "3ad8356ade00516641df96e5383676e3689eb5481fcf46e1f1c3e6249d299eff"
+    },
+    {
+      "file": "docs/design/volume12/content05/balance-r1/04-balance-iteration-history.json",
+      "bytes": 313891,
+      "sha256": "56d9adb8d30a7dcfb61abb6b5a96d1505e071e549e135ce857aa98f718c97cc2"
+    },
+    {
+      "file": "docs/design/volume12/content05/balance-r1/05-final-boss-balance-config.json",
+      "bytes": 9092,
+      "sha256": "cca555553b1dd0555215c40b5ce3bf9c0f57f864d960b580f238a2d7703a75ce"
+    },
+    {
+      "file": "docs/design/volume12/content05/balance-r1/06-final-combat-runtime-matrix.json",
+      "bytes": 1507584,
+      "sha256": "a2374ccdec130209e540c60d228379984a5d768ad2a53e21ac46076a5e9f0adf"
+    },
+    {
+      "file": "docs/design/volume12/content05/balance-r1/07-recovery-and-survivability.json",
+      "bytes": 33613,
+      "sha256": "affb95b5961a99b47581eb495e1274dd708bb54279b59576c642143479ff7a08"
+    },
+    {
+      "file": "docs/design/volume12/content05/balance-r1/08-balance-economy-impact.json",
+      "bytes": 4201,
+      "sha256": "cc37143a389809cc19fa8c00fbc39ac4050b5500c27571106c00891c19e757ea"
+    },
+    {
+      "file": "docs/design/volume12/content05/balance-r1/09-production-config-reconciliation.json",
+      "bytes": 4778,
+      "sha256": "fb0c809167040a656e4de2faf4ba954d116257ec59bff1b8a30b874ad95addf1"
+    }
+  ],
+  "legacyImplBUnchanged": true,
+  "handoffToImplC": "R1 不改变 11 套机制身份/触发逻辑；IMPL-C 可基于 R1 正式三围实现十祖复生与永久寂灭状态机，无需等待数值审批"
+}

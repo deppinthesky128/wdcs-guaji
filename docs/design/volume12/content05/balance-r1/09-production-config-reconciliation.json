@@ -1,0 +1,180 @@
+{
+  "schemaVersion": "xii-content05-impl-b-r1-production-reconciliation-v1",
+  "stage": "Stage XII-CONTENT-05-IMPL-B-R1",
+  "generatedAt": "2026-12-18T15:10:44.827Z",
+  "verificationMethod": "RUNTIME_VERIFIED：导入 src/game/data/volume12WorldData.ts 的 VOLUME12_MONSTERS 与 05-final-boss-balance-config.json 逐位逐字段比对",
+  "records": {
+    "allMatch": true,
+    "count": 11,
+    "rows": [
+      {
+        "bossId": "v12_boss_anlan_altar_protector",
+        "production": {
+          "hp": 3.6e+29,
+          "atk": 3.7e+27,
+          "def": 1.6e+28
+        },
+        "r1Config": {
+          "hp": 3.6e+29,
+          "atk": 3.7e+27,
+          "def": 1.6e+28
+        },
+        "match": true
+      },
+      {
+        "bossId": "v12_boss_ancestor_01_gaoyang",
+        "production": {
+          "hp": 2.2099009900990102e+30,
+          "atk": 1.55e+28,
+          "def": 3.1e+28
+        },
+        "r1Config": {
+          "hp": 2.2099009900990102e+30,
+          "atk": 1.55e+28,
+          "def": 3.1e+28
+        },
+        "match": true
+      },
+      {
+        "bossId": "v12_boss_ancestor_02_cangyuan",
+        "production": {
+          "hp": 1.8838304552590264e+30,
+          "atk": 1.68e+28,
+          "def": 3.4e+28
+        },
+        "r1Config": {
+          "hp": 1.8838304552590264e+30,
+          "atk": 1.68e+28,
+          "def": 3.4e+28
+        },
+        "match": true
+      },
+      {
+        "bossId": "v12_boss_ancestor_03_moshu",
+        "production": {
+          "hp": 2.257565890862068e+30,
+          "atk": 1.82e+28,
+          "def": 3.7e+28
+        },
+        "r1Config": {
+          "hp": 2.257565890862068e+30,
+          "atk": 1.82e+28,
+          "def": 3.7e+28
+        },
+        "match": true
+      },
+      {
+        "bossId": "v12_boss_ancestor_04_qijin",
+        "production": {
+          "hp": 3.1594285454581574e+30,
+          "atk": 2.15e+28,
+          "def": 4.4e+28
+        },
+        "r1Config": {
+          "hp": 3.1594285454581574e+30,
+          "atk": 2.15e+28,
+          "def": 4.4e+28
+        },
+        "match": true
+      },
+      {
+        "bossId": "v12_boss_ancestor_05_huanyou",
+        "production": {
+          "hp": 2.0775885178074884e+30,
+          "atk": 1.95e+28,
+          "def": 4.7e+28
+        },
+        "r1Config": {
+          "hp": 2.0775885178074884e+30,
+          "atk": 1.95e+28,
+          "def": 4.7e+28
+        },
+        "match": true
+      },
+      {
+        "bossId": "v12_boss_ancestor_06_loushang",
+        "production": {
+          "hp": 2.775526516327521e+30,
+          "atk": 2.156e+28,
+          "def": 5e+28
+        },
+        "r1Config": {
+          "hp": 2.775526516327521e+30,
+          "atk": 2.156e+28,
+          "def": 5e+28
+        },
+        "match": true
+      },
+      {
+        "bossId": "v12_boss_ancestor_07_mingyan",
+        "production": {
+          "hp": 1.7770464984418524e+30,
+          "atk": 2.2704e+28,
+          "def": 5.2e+28
+        },
+        "r1Config": {
+          "hp": 1.7770464984418524e+30,
+          "atk": 2.2704e+28,
+          "def": 5.2e+28
+        },
+        "match": true
+      },
+      {
+        "bossId": "v12_boss_ancestor_08_xue",
+        "production": {
+          "hp": 2.220531735760837e+30,
+          "atk": 2.0103424e+28,
+          "def": 6e+28
+        },
+        "r1Config": {
+          "hp": 2.220531735760837e+30,
+          "atk": 2.0103424e+28,
+          "def": 6e+28
+        },
+        "match": true
+      },
+      {
+        "bossId": "v12_boss_ancestor_09_chaoji",
+        "production": {
+          "hp": 1.6471954420811402e+30,
+          "atk": 1.8890403840000002e+28,
+          "def": 6.4e+28
+        },
+        "r1Config": {
+          "hp": 1.6471954420811402e+30,
+          "atk": 1.8890403840000002e+28,
+          "def": 6.4e+28
+        },
+        "match": true
+      },
+      {
+        "bossId": "v12_boss_ancestor_10_kuihuang",
+        "production": {
+          "hp": 1.159643103733221e+30,
+          "atk": 1.6021940994047999e+28,
+          "def": 7e+28
+        },
+        "r1Config": {
+          "hp": 1.159643103733221e+30,
+          "atk": 1.6021940994047999e+28,
+          "def": 7e+28
+        },
+        "match": true
+      }
+    ],
+    "precedenceRule": "R1 配置优先于原 monster-config 对应 11 位 Boss 的 hp/atk/def；其他字段与 Boss 不受影响",
+    "productionSourceFile": "src/game/data/volume12WorldData.ts",
+    "mechanismParamsFile": "src/game/systems/volume12C05CombatMech.ts（未修改）",
+    "untouched": {
+      "highlandConsciousness": {
+        "id": "v12_boss_plateau_consciousness",
+        "hp": 3.6e+29,
+        "atk": 2.2e+27,
+        "def": 1.8e+27
+      },
+      "originalCandidateAssetUntouched": true,
+      "content05Frozen29Untouched": true,
+      "otherBossesUntouched": true
+    }
+  }
+}
