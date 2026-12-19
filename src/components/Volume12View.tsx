@@ -152,6 +152,9 @@ interface Volume12ViewProps {
   onAcceptC06Quest?: (questId: string) => void;
   onCompleteC06Quest?: (questId: string) => void;
   onAnswerC06Puzzle?: (puzzleId: string, stageIndex: number, optionIndex: number) => void;
+  onStartC06PurificationIdle?: (zoneId: 'EX-01' | 'EX-02' | 'EX-03' | 'EX-04') => void;
+  onStopC06PurificationIdle?: () => void;
+  onStartC06Combat?: (mapId: string, monsterId: string) => void;
 }
 
 export const Volume12View: React.FC<Volume12ViewProps> = ({
@@ -192,6 +195,9 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
   onAcceptC06Quest,
   onCompleteC06Quest,
   onAnswerC06Puzzle,
+  onStartC06PurificationIdle,
+  onStopC06PurificationIdle,
+  onStartC06Combat,
 }) => {
   const entryGate = checkVolume12EntryEligibility(state);
   const deterministicNow = getDeterministicStateNow(state);
@@ -3660,6 +3666,9 @@ export const Volume12View: React.FC<Volume12ViewProps> = ({
         onAcceptC06Quest={onAcceptC06Quest}
         onCompleteC06Quest={onCompleteC06Quest}
         onAnswerC06Puzzle={onAnswerC06Puzzle}
+        onStartC06PurificationIdle={onStartC06PurificationIdle}
+        onStopC06PurificationIdle={onStopC06PurificationIdle}
+        onStartC06Combat={onStartC06Combat}
       />
 
       {pendingRingReplaceItem && onEquipItem && (

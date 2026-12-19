@@ -18,6 +18,8 @@ import type {
   Volume12C06PurificationIdleState,
   Volume12C06PurificationZoneId,
   Volume12C06PuzzleProgressEntry,
+  Volume12C06RegionBossId,
+  Volume12C06RegionBossVictoryRecord,
   Volume12C06State,
   Volume12C06ThreeEraProofs,
   Volume12C06ThreeEraStoryEvidence,
@@ -36,9 +38,11 @@ import {
   V12_C06_MAP_ID_SET,
   V12_C06_NODE_MAP,
   V12_C06_ONCE_REWARD_SOURCE_ID_SET,
+  V12_C06_PURIFICATION_IDLE_TIERS,
   V12_C06_PURIFICATION_ZONE_IDS,
   V12_C06_PURIFICATION_ZONE_SET,
   V12_C06_PUZZLE_MAP,
+  V12_C06_REGION_BOSS_IDS,
   V12_C06_SIDE_QUEST_MAP,
   getV12C06BeyondPillConfig,
 } from '../data/volume12Content06FrozenData';
@@ -59,9 +63,9 @@ const PILL_FLOAT_TOLERANCE = 1e-4;
 export const V12_C06_MODULE_WIRING: Readonly<Record<Volume12C06ModuleKey, boolean>> = Object.freeze({
   foundationAndSave: true,
   mapAndStory: true,
-  purificationIdle: false,
-  purificationBattle: false,
-  regionBoss: false,
+  purificationIdle: true,
+  purificationBattle: true,
+  regionBoss: true,
   materialExchange: false,
   threeEraInvestigation: false,
   copperCoffinChallenge: false,
@@ -72,8 +76,9 @@ export const V12_C06_MODULE_WIRING: Readonly<Record<Volume12C06ModuleKey, boolea
 });
 
 /**
- * WP-A01: Fine-grained IMPL-A sub-feature gates (prevents `mapAndStory: true`
- * from ever bypassing unwired IMPL-B/C/D/E combat, idle, exchange, or gear mechanics).
+ * WP-B01: Fine-grained C06 sub-feature gates.
+ * IMPL-B opens purification idle, purification mob combat, and 4 region bosses;
+ * all IMPL-C/D/E modules remain strictly fail-closed (`false`).
  */
 export const V12_C06_STORY_SUBFEATURES = Object.freeze({
   mapsRegistry: true,
@@ -85,10 +90,11 @@ export const V12_C06_STORY_SUBFEATURES = Object.freeze({
   unifiedRewardRegistry: true,
   threeEraStoryEvidence: true,
   minimalStoryUi: true,
-  // Explicitly unwired until IMPL-B/C/D/E:
-  purificationIdleYield: false,
-  purificationMobCombat: false,
-  purificationRegionBossCombat: false,
+  // Wired in IMPL-B:
+  purificationIdleYield: true,
+  purificationMobCombat: true,
+  purificationRegionBossCombat: true,
+  // Explicitly unwired until IMPL-C/D/E:
   originMaterialExchange: false,
   threeEraCombatPrepBonus: false,
   copperCoffinFourTierCombat: false,
@@ -574,48 +580,89 @@ export function sanitizeV12C06State(
   }
   const unlockedMapSet = new Set<string>(unlockedMaps);
 
-  // 2. zoneAuth: zoneAccess DERIVED from verified unlockedMaps; combat/idle/boss STRICTLY fail-closed
+  // 2. zoneAuth: ALL 4 separated authorities DERIVED STRICTLY from verified raw evidence
+  //    (NEVER trusts isolated imported booleans; NEVER depends on Copper Coffin clears!)
+  //    Closes C06-I0-A01 zoneAuth sub-item.
   const zoneAuth = createDefaultV12C06ZoneAuth();
   for (const zoneId of V12_C06_PURIFICATION_ZONE_IDS) {
+    const tierCfg = V12_C06_PURIFICATION_IDLE_TIERS[zoneId];
     const mapId = V12_C06_MAP_CODE_TO_ID[zoneId];
+    const prereqBossDefeated =
+      tierCfg.prereqBossId === null ? true : defeatedBossSet.has(tierCfg.prereqBossId);
+    const accessOk = hasTrueEnd && V12_C06_MODULE_WIRING.mapAndStory && unlockedMapSet.has(mapId);
+    const combatOk =
+      hasTrueEnd && V12_C06_MODULE_WIRING.purificationBattle && accessOk && prereqBossDefeated;
+    const idleCertOk =
+      hasTrueEnd && V12_C06_MODULE_WIRING.purificationIdle && accessOk && prereqBossDefeated;
+    const bossDefeatedOk =
+      hasTrueEnd && V12_C06_MODULE_WIRING.regionBoss && defeatedBossSet.has(tierCfg.bossId);
     zoneAuth[zoneId] = {
-      zoneAccess: hasTrueEnd && V12_C06_MODULE_WIRING.mapAndStory && unlockedMapSet.has(mapId),
-      zoneCombat: false,
-      purificationIdleCert: false,
-      bossDefeatedRecord: false,
+      zoneAccess: accessOk,
+      zoneCombat: combatOk,
+      purificationIdleCert: idleCertOk,
+      bossDefeatedRecord: bossDefeatedOk,
     };
   }
 
-  // 3. purificationIdle: sanitize numbers/watermarks; cannot start active idle while unwired
+  // 2b. regionBossVictories: strictly gated by verified defeatedBossSet
+  const regionBossVictories: Partial<
+    Record<Volume12C06RegionBossId, Volume12C06RegionBossVictoryRecord>
+  > = {};
+  const rawVictories = src && isRecord(src.regionBossVictories) ? src.regionBossVictories : null;
+  if (hasTrueEnd && V12_C06_MODULE_WIRING.regionBoss) {
+    for (const bossId of V12_C06_REGION_BOSS_IDS) {
+      if (!defeatedBossSet.has(bossId)) continue;
+      const rv = rawVictories && isRecord(rawVictories[bossId]) ? rawVictories[bossId] : null;
+      const fallbackTs = nowCeil ?? 0;
+      const firstDefeatedAt = (rv && safeTimestampMs(rv.firstDefeatedAt, nowCeil)) ?? fallbackTs;
+      const lastDefeatedAt = Math.max(
+        firstDefeatedAt,
+        (rv && safeTimestampMs(rv.lastDefeatedAt, nowCeil)) ?? firstDefeatedAt
+      );
+      const killCount = Math.max(1, rv ? safeNonNegInt(rv.killCount, 1) : 1);
+      regionBossVictories[bossId] = { firstDefeatedAt, lastDefeatedAt, killCount };
+    }
+  }
+
+  // 3. purificationIdle: sanitize numbers/watermarks; activeMapId requires verified purificationIdleCert
   const rawIdle = src && isRecord(src.purificationIdle) ? src.purificationIdle : null;
   let activeMapId: Volume12C06PurificationZoneId | null = null;
   if (
+    hasTrueEnd &&
     V12_C06_MODULE_WIRING.purificationIdle &&
     rawIdle &&
     typeof rawIdle.activeMapId === 'string' &&
-    V12_C06_PURIFICATION_ZONE_SET.has(rawIdle.activeMapId)
+    V12_C06_PURIFICATION_ZONE_SET.has(rawIdle.activeMapId) &&
+    zoneAuth[rawIdle.activeMapId as Volume12C06PurificationZoneId]?.purificationIdleCert
   ) {
     activeMapId = rawIdle.activeMapId as Volume12C06PurificationZoneId;
   }
 
   let startedAt = rawIdle ? safeTimestampMs(rawIdle.startedAt, nowCeil) : null;
   let lastWatermarkAt = rawIdle ? safeTimestampMs(rawIdle.lastWatermarkAt, nowCeil) : null;
-  if (!V12_C06_MODULE_WIRING.purificationIdle) {
+  if (!V12_C06_MODULE_WIRING.purificationIdle || !hasTrueEnd) {
     activeMapId = null;
     startedAt = null;
     lastWatermarkAt = null;
   } else {
-    if (startedAt !== null && lastWatermarkAt !== null && lastWatermarkAt < startedAt) {
-      lastWatermarkAt = startedAt;
-    }
-    if (activeMapId === null) {
+    if (activeMapId === null || startedAt === null) {
+      activeMapId = null;
       startedAt = null;
+    } else if (lastWatermarkAt === null || lastWatermarkAt < startedAt) {
+      lastWatermarkAt = startedAt;
     }
   }
 
   const rawRem = rawIdle ? safeNonNegInt(rawIdle.remainderNum, 0) : 0;
-  const remainderNum = V12_C06_MODULE_WIRING.purificationIdle && rawRem >= 0 && rawRem <= 59 ? rawRem : 0;
+  const remainderNum =
+    hasTrueEnd && V12_C06_MODULE_WIRING.purificationIdle && rawRem >= 0 && rawRem <= 59 ? rawRem : 0;
+  const rawMatRem = rawIdle ? safeNonNegInt(rawIdle.materialRemainderNum, 0) : 0;
+  const materialRemainderNum =
+    hasTrueEnd && V12_C06_MODULE_WIRING.purificationIdle && rawMatRem >= 0 && rawMatRem <= 59
+      ? rawMatRem
+      : 0;
   const lastSettlementBatchId =
+    hasTrueEnd &&
     V12_C06_MODULE_WIRING.purificationIdle &&
     rawIdle &&
     typeof rawIdle.lastSettlementBatchId === 'string' &&
@@ -624,14 +671,33 @@ export function sanitizeV12C06State(
       ? rawIdle.lastSettlementBatchId.trim()
       : null;
   const sessionVersion = rawIdle ? Math.max(1, safeNonNegInt(rawIdle.sessionVersion, 1)) : 1;
+  const settledCyclesTotal =
+    hasTrueEnd && rawIdle ? safeNonNegInt(rawIdle.settledCyclesTotal, 0) : 0;
+  const settledUnitsTotal =
+    hasTrueEnd && rawIdle ? safeNonNegInt(rawIdle.settledUnitsTotal, 0) : 0;
+  const settledBatchIds: string[] = [];
+  if (hasTrueEnd && rawIdle && Array.isArray(rawIdle.settledBatchIds)) {
+    const seenBatch = new Set<string>();
+    for (const bid of rawIdle.settledBatchIds) {
+      if (typeof bid === 'string' && bid.startsWith('c06_idle_') && bid.length <= 128 && !seenBatch.has(bid)) {
+        seenBatch.add(bid);
+        settledBatchIds.push(bid);
+        if (settledBatchIds.length >= 200) break;
+      }
+    }
+  }
 
   const purificationIdle: Volume12C06PurificationIdleState = {
     activeMapId,
     startedAt,
     lastWatermarkAt,
     remainderNum,
+    materialRemainderNum,
     lastSettlementBatchId,
     sessionVersion,
+    settledCyclesTotal,
+    settledUnitsTotal,
+    settledBatchIds,
   };
 
   // 4. threeEraProofs (combat prep): strictly fail-closed false while threeEraInvestigation is unwired
@@ -730,6 +796,7 @@ export function sanitizeV12C06State(
     completedQuests,
     puzzleProgress,
     activeExploreRun,
+    regionBossVictories,
   };
 }
 

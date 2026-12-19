@@ -162,7 +162,7 @@ export function checkV12C05PrimordialAttributeAccess(
   state: GameState,
   now?: number,
   operationLabel = '本源塑道操作',
-  options?: { requireNonCombat?: boolean }
+  options?: { requireNonCombat?: boolean; allowOfflinePurificationIdle?: boolean }
 ): V12C05PrimordialAccessCheck {
   if (!isModEnabled(state, 'perfect_zhetian')) {
     return {
@@ -178,7 +178,7 @@ export function checkV12C05PrimordialAttributeAccess(
       reason: '需合法进入第十二卷后方可开启【本源塑道】（前十一卷不开放）。',
     };
   }
-  if (isV12OfflineSettlementInProgress(state)) {
+  if (isV12OfflineSettlementInProgress(state) && !options?.allowOfflinePurificationIdle) {
     return {
       allowed: false,
       reasonCode: 'OFFLINE_FORBIDDEN',
@@ -1463,6 +1463,7 @@ export function creditV12C06UnifiedPrimordialRewardUnits(
     units: number;
     isOnce: boolean;
     now?: number;
+    allowOfflinePurificationIdle?: boolean;
   }
 ): V12C06UnifiedRewardCreditResult {
   const txKey = typeof params.txKey === 'string' ? params.txKey.trim() : '';
@@ -1488,7 +1489,11 @@ export function creditV12C06UnifiedPrimordialRewardUnits(
   }
 
   const ts = resolveNow(state, params.now);
-  const access = checkV12C05PrimordialAttributeAccess(state, ts, '结算 C06 本源属性奖励');
+  const access = checkV12C05PrimordialAttributeAccess(state, ts, '结算 C06 本源属性奖励', {
+    allowOfflinePurificationIdle: Boolean(
+      params.allowOfflinePurificationIdle && !params.isOnce && txKey.startsWith('c06_idle:')
+    ),
+  });
   if (!access.allowed) {
     return {
       ok: false,

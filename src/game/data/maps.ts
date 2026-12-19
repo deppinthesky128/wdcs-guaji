@@ -24,7 +24,7 @@ import {
   VOLUME12_MONSTERS,
   VOLUME12_NPCS,
 } from './volume12WorldData';
-import { VOLUME12_C06_MAPS } from './volume12Content06FrozenData';
+import { VOLUME12_C06_MAPS, VOLUME12_C06_MONSTERS } from './volume12Content06FrozenData';
 
 export const TITLE_BG_IMAGE = '/src/assets/images/title_bg_1795761139417.jpg';
 export const BAMBOO_BG_IMAGE = '/src/assets/images/map_bamboo_forest_1795761139688.jpg';
@@ -1851,6 +1851,7 @@ export const MONSTERS: Record<string, MonsterDefinition> = {
   ...VOLUME11_MONSTERS,
   ...XI_CH5_ENDGAME_BOSSES,
   ...VOLUME12_MONSTERS,
+  ...VOLUME12_C06_MONSTERS,
 };
 
 export function getMapMonsters(mapId: string): MonsterDefinition[] {

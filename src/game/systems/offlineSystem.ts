@@ -21,7 +21,10 @@ import {
   resolveCombatDefeatRetreatTarget,
 } from './combatSystem';
 import { clearV12C05CombatRuntime } from './volume12C05CombatMech';
+import { clearV12C06CombatRuntime } from './volume12C06CombatMech';
+import { isV12C06EntityId } from '../data/volume12Content06FrozenData';
 import { settleV12C05CombatVictoryRewards } from './volume12Content05System';
+import { settleV12C06PurificationIdleCycles } from './volume12Content06System';
 import {
   isLegacyCopperCoffinTarget,
   sanitizeLegacyCopperCoffinActivity,
@@ -907,6 +910,10 @@ function calculateAndApplyOfflineProgressInternal(
     const mapUnlocked = Boolean(mapDef && state.unlockedMaps.includes(combatActivity.mapId));
     const bossCheck = monster ? checkBossAvailability(state, monster, options.now) : { available: false };
 
+    const isC06OnlineOnlyCombat =
+      Boolean(monster && (monster.isV12C06Entity || isV12C06EntityId(monster.id))) ||
+      isV12C06EntityId(combatActivity.monsterId) ||
+      Boolean(state.combat?.activeMonsterId && isV12C06EntityId(state.combat.activeMonsterId));
     const isEndgameOnlineOnly =
       isV12OnlineOnlyEndgameTarget(
         combatActivity.mapId,
@@ -928,6 +935,7 @@ function calculateAndApplyOfflineProgressInternal(
       state.activity.type === 'combat' &&
       monster &&
       mapUnlocked &&
+      !isC06OnlineOnlyCombat &&
       !isEndgameOnlineOnly &&
       !activeAltarFinalLocked &&
       v12CombatAuth &&
@@ -1703,14 +1711,32 @@ function calculateAndApplyOfflineProgressInternal(
       state.combat.bossPhaseState = undefined;
       clearV12C04CombatRuntime(state);
         clearV12C05CombatRuntime(state);
+        clearV12C06CombatRuntime(state);
       state.combat.daoRuntime = undefined;
       activitySummary = stoppedLegacyCopperCoffin
         ? activitySummary
-        : isEndgameOnlineOnly && monster
-          ? `目标【${monster.name}】属于【XII-24】在线终局战斗（处于锁定或冷却状态，离线不可代打），已自动转为静坐调息`
-          : monster
-            ? `目标【${monster.name}】处于锁定或冷却状态，已自动转为静坐调息`
-            : '原战斗目标已失效，已自动转为静坐调息';
+        : isC06OnlineOnlyCombat && monster
+          ? `目标【${monster.name}】属于 C06 净世在线征战目标（离线不可代打，离线成长请使用净世挂机），已自动转为静坐调息`
+          : isEndgameOnlineOnly && monster
+            ? `目标【${monster.name}】属于【XII-24】在线终局战斗（处于锁定或冷却状态，离线不可代打），已自动转为静坐调息`
+            : monster
+              ? `目标【${monster.name}】处于锁定或冷却状态，已自动转为静坐调息`
+              : '原战斗目标已失效，已自动转为静坐调息';
+    }
+  } else if (state.activity.type === 'c06_purification_idle') {
+    const c06IdleRes = settleV12C06PurificationIdleCycles(state, {
+      now: settlementNow,
+      source: 'offline',
+      maxSeconds: MAX_OFFLINE_SECONDS,
+    });
+    if (c06IdleRes.settled) {
+      activitySummary = c06IdleRes.message;
+      if (c06IdleRes.materialsGranted > 0 && c06IdleRes.materialItemId) {
+        itemTotals[c06IdleRes.materialItemId] =
+          (itemTotals[c06IdleRes.materialItemId] ?? 0) + c06IdleRes.materialsGranted;
+      }
+    } else {
+      activitySummary = c06IdleRes.message || '净世挂机离线时长不足 60 秒，暂未结算新周期';
     }
   }
 

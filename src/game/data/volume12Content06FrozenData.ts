@@ -10,6 +10,12 @@ import frozen08SideQuests from '../../../docs/design/volume12/content06/frozen/0
 import frozen09Puzzles from '../../../docs/design/volume12/content06/frozen/09-puzzle-and-stage-config.json';
 import frozen10Dag from '../../../docs/design/volume12/content06/frozen/10-map-and-authority-dependency-graph.json';
 import frozen11Cert from '../../../docs/design/volume12/content06/frozen/11-purification-zone-certification-config.json';
+import frozen12Idle from '../../../docs/design/volume12/content06/frozen/12-purification-idle-config.json';
+import frozen13Settlement from '../../../docs/design/volume12/content06/frozen/13-purification-integer-settlement-config.json';
+import frozen14Battle from '../../../docs/design/volume12/content06/frozen/14-purification-battle-config.json';
+import frozen15Enemies from '../../../docs/design/volume12/content06/frozen/15-residual-enemy-registry.json';
+import frozen16BossStats from '../../../docs/design/volume12/content06/frozen/16-region-boss-stat-config.json';
+import frozen17BossMechs from '../../../docs/design/volume12/content06/frozen/17-region-boss-mechanism-config.json';
 import frozen18Rewards from '../../../docs/design/volume12/content06/frozen/18-unified-reward-source-registry.json';
 import frozen19Budget from '../../../docs/design/volume12/content06/frozen/19-once-and-repeat-reward-budget.json';
 import frozen20Materials from '../../../docs/design/volume12/content06/frozen/20-material-registry.json';
@@ -29,6 +35,7 @@ import type {
   ExplorationNodeDefinition,
   ItemDefinition,
   MapDefinition,
+  MonsterDefinition,
   PuzzleDefinition,
   Volume12C06BeyondPillId,
   Volume12C06ConfigVersion,
@@ -36,6 +43,7 @@ import type {
   Volume12C06MapCode,
   Volume12C06MapId,
   Volume12C06PurificationZoneId,
+  Volume12C06RegionBossId,
 } from '../types';
 
 export const V12_C06_FROZEN_CONFIG_VERSION: Volume12C06ConfigVersion = 'v12.c06.frozen.1.0.0';
@@ -681,3 +689,306 @@ export const VOLUME12_C06_RUNTIME_PUZZLES: readonly PuzzleDefinition[] = Object.
 
 export const VOLUME12_C06_RUNTIME_PUZZLE_MAP: Readonly<Record<string, PuzzleDefinition>> =
   Object.freeze(Object.fromEntries(VOLUME12_C06_RUNTIME_PUZZLES.map((p) => [p.id, p])));
+
+// ============================================================================
+// IMPL-B (WP-B03, B04, B05, B06, B09, B12, B13):
+// 16 Residual Enemies, 4 Region Bosses, Global Calibration Bypass ID Authority,
+// 4-Tier Purification Idle Integer Settlement & Material Supply
+// ============================================================================
+
+export const V12_C06_RESIDUAL_ENEMY_IDS: readonly string[] = Object.freeze(
+  frozen15Enemies.enemies.map((e) => e.monsterId)
+);
+export const V12_C06_RESIDUAL_ENEMY_ID_SET: ReadonlySet<string> = new Set(V12_C06_RESIDUAL_ENEMY_IDS);
+
+export const V12_C06_REGION_BOSS_IDS: readonly Volume12C06RegionBossId[] = Object.freeze(
+  frozen16BossStats.bosses.map((b) => b.bossId as Volume12C06RegionBossId)
+);
+export const V12_C06_REGION_BOSS_ID_SET: ReadonlySet<string> = new Set(V12_C06_REGION_BOSS_IDS);
+
+export const V12_C06_COMBAT_ENTITY_ID_SET: ReadonlySet<string> = new Set([
+  ...V12_C06_RESIDUAL_ENEMY_IDS,
+  ...V12_C06_REGION_BOSS_IDS,
+]);
+
+/**
+ * WP-B04 (ANC-01): Exact ID-set authority for C06 combat entities.
+ * NEVER uses fuzzy name matching.
+ */
+export function isV12C06EntityId(monsterId: string | undefined | null): boolean {
+  return typeof monsterId === 'string' && V12_C06_COMBAT_ENTITY_ID_SET.has(monsterId);
+}
+
+export function isV12C06ResidualEnemyId(monsterId: string | undefined | null): boolean {
+  return typeof monsterId === 'string' && V12_C06_RESIDUAL_ENEMY_ID_SET.has(monsterId);
+}
+
+export function isV12C06RegionBossId(monsterId: string | undefined | null): monsterId is Volume12C06RegionBossId {
+  return typeof monsterId === 'string' && V12_C06_REGION_BOSS_ID_SET.has(monsterId);
+}
+
+export interface V12C06PurificationIdleTierConfig {
+  tier: 1 | 2 | 3 | 4;
+  zoneId: Volume12C06PurificationZoneId;
+  mapId: Volume12C06MapId;
+  attrPointsPerHour: number;
+  unitsPerHour: number;
+  wholeUnitsPerCycle: number;
+  remainderNum: number;
+  denominator: 60;
+  cycleSec: 60;
+  materialId: string;
+  materialName: string;
+  idleMatPerHour: number;
+  battleMatPerHourTarget: number;
+  battleAttrPerHourTarget: number;
+  bossId: Volume12C06RegionBossId;
+  bossFirstKillMat: number;
+  bossFirstClearUnits: number;
+  bossFirstClearPoints: number;
+  idleRewardSourceId: string;
+  bossRewardSourceId: string;
+  prereqBossId: Volume12C06RegionBossId | null;
+}
+
+const ZONE_META_BY_CODE: Record<
+  Volume12C06PurificationZoneId,
+  {
+    materialId: string;
+    materialName: string;
+    idleMatPerHour: number;
+    battleMatPerHourTarget: number;
+    battleAttrPerHourTarget: number;
+    bossId: Volume12C06RegionBossId;
+    bossFirstKillMat: number;
+    bossFirstClearUnits: number;
+    bossFirstClearPoints: number;
+    idleRewardSourceId: string;
+    bossRewardSourceId: string;
+    prereqBossId: Volume12C06RegionBossId | null;
+  }
+> = {
+  'EX-01': {
+    materialId: 'mat_v12_c06_purification_essence',
+    materialName: '净世精华',
+    idleMatPerHour: 20,
+    battleMatPerHourTarget: 85,
+    battleAttrPerHourTarget: frozen14Battle.targetAttrPointsPerHour.EX01,
+    bossId: 'c06_boss_ember_aggregate',
+    bossFirstKillMat: 150,
+    bossFirstClearUnits: 10_000,
+    bossFirstClearPoints: 1_000,
+    idleRewardSourceId: 'c06_rew_purification_idle_t1',
+    bossRewardSourceId: 'c06_rew_boss_c06_boss_ember_aggregate',
+    prereqBossId: null,
+  },
+  'EX-02': {
+    materialId: 'mat_v12_c06_era_origin_shard',
+    materialName: '纪元本源碎片',
+    idleMatPerHour: 15,
+    battleMatPerHourTarget: 70,
+    battleAttrPerHourTarget: frozen14Battle.targetAttrPointsPerHour.EX02,
+    bossId: 'c06_boss_myriad_burial_spirit',
+    bossFirstKillMat: 150,
+    bossFirstClearUnits: 25_000,
+    bossFirstClearPoints: 2_500,
+    idleRewardSourceId: 'c06_rew_purification_idle_t2',
+    bossRewardSourceId: 'c06_rew_boss_c06_boss_myriad_burial_spirit',
+    prereqBossId: 'c06_boss_ember_aggregate',
+  },
+  'EX-03': {
+    materialId: 'mat_v12_c06_primordial_law_crystal',
+    materialName: '原初法则结晶',
+    idleMatPerHour: 12,
+    battleMatPerHourTarget: 60,
+    battleAttrPerHourTarget: frozen14Battle.targetAttrPointsPerHour.EX03,
+    bossId: 'c06_boss_primordial_guixu_beast',
+    bossFirstKillMat: 150,
+    bossFirstClearUnits: 45_000,
+    bossFirstClearPoints: 4_500,
+    idleRewardSourceId: 'c06_rew_purification_idle_t3',
+    bossRewardSourceId: 'c06_rew_boss_c06_boss_primordial_guixu_beast',
+    prereqBossId: 'c06_boss_myriad_burial_spirit',
+  },
+  'EX-04': {
+    materialId: 'mat_v12_c06_wan_dao_crystal',
+    materialName: '万道归源晶',
+    idleMatPerHour: 10,
+    battleMatPerHourTarget: 50,
+    battleAttrPerHourTarget: frozen14Battle.targetAttrPointsPerHour.EX04,
+    bossId: 'c06_boss_myriad_annihilation_avatar',
+    bossFirstKillMat: 150,
+    bossFirstClearUnits: 80_000,
+    bossFirstClearPoints: 8_000,
+    idleRewardSourceId: 'c06_rew_purification_idle_t4',
+    bossRewardSourceId: 'c06_rew_boss_c06_boss_myriad_annihilation_avatar',
+    prereqBossId: 'c06_boss_primordial_guixu_beast',
+  },
+};
+
+export const V12_C06_PURIFICATION_IDLE_TIERS: Readonly<
+  Record<Volume12C06PurificationZoneId, V12C06PurificationIdleTierConfig>
+> = Object.freeze(
+  Object.fromEntries(
+    frozen12Idle.tiers.map((t) => {
+      const zoneId = t.mapCode as Volume12C06PurificationZoneId;
+      const meta = ZONE_META_BY_CODE[zoneId];
+      const cfg: V12C06PurificationIdleTierConfig = Object.freeze({
+        tier: t.tier as 1 | 2 | 3 | 4,
+        zoneId,
+        mapId: V12_C06_MAP_CODE_TO_ID[zoneId],
+        attrPointsPerHour: t.attrPointsPerHour,
+        unitsPerHour: t.unitsPerHour,
+        wholeUnitsPerCycle: t.wholeUnitsPerCycle,
+        remainderNum: t.remainderNum,
+        denominator: 60,
+        cycleSec: 60,
+        ...meta,
+      });
+      return [zoneId, cfg];
+    })
+  ) as Record<Volume12C06PurificationZoneId, V12C06PurificationIdleTierConfig>
+);
+
+export const V12_C06_INTEGER_SETTLEMENT_AUTHORITY = Object.freeze({
+  cycleSec: frozen12Idle.cycleSec,
+  unitsPerPoint: frozen12Idle.unitsPerPoint,
+  denominator: frozen13Settlement.denominator,
+  singleOfflineMaxHours: frozen12Idle.singleOfflineMaxHours,
+  onlineEqualsOfflineRate: frozen12Idle.onlineEqualsOfflineRate,
+});
+
+export interface V12C06ResidualEnemyRewardConfig {
+  monsterId: string;
+  name: string;
+  zoneId: Volume12C06PurificationZoneId;
+  rewardSourceId: string;
+  unitsPerKill: number;
+  pointsPerKill: number;
+  primaryMaterialId: string;
+  materialDropExpectedPerKill: number;
+}
+
+const RESIDUAL_ENEMY_REWARD_LIST: readonly V12C06ResidualEnemyRewardConfig[] = Object.freeze([
+  { monsterId: 'c06_mob_ember_wisp', name: '余烬游魂', zoneId: 'EX-01', rewardSourceId: 'c06_rew_kill_c06_mob_ember_wisp', unitsPerKill: 18, pointsPerKill: 1.8, primaryMaterialId: 'mat_v12_c06_purification_essence', materialDropExpectedPerKill: 1 },
+  { monsterId: 'c06_mob_dark_remnant_spirit', name: '黑暗残灵', zoneId: 'EX-01', rewardSourceId: 'c06_rew_kill_c06_mob_dark_remnant_spirit', unitsPerKill: 28, pointsPerKill: 2.8, primaryMaterialId: 'mat_v12_c06_purification_essence', materialDropExpectedPerKill: 1.45 },
+  { monsterId: 'c06_mob_shattered_acolyte', name: '破碎祭徒', zoneId: 'EX-01', rewardSourceId: 'c06_rew_kill_c06_mob_shattered_acolyte', unitsPerKill: 54, pointsPerKill: 5.4, primaryMaterialId: 'mat_v12_c06_purification_essence', materialDropExpectedPerKill: 2.8 },
+  { monsterId: 'c06_elite_origin_devourer_shade', name: '噬源魔影', zoneId: 'EX-01', rewardSourceId: 'c06_rew_kill_c06_elite_origin_devourer_shade', unitsPerKill: 75, pointsPerKill: 7.5, primaryMaterialId: 'mat_v12_c06_purification_essence', materialDropExpectedPerKill: 4.5 },
+  { monsterId: 'c06_mob_era_wreckage', name: '纪元残骸', zoneId: 'EX-02', rewardSourceId: 'c06_rew_kill_c06_mob_era_wreckage', unitsPerKill: 25, pointsPerKill: 2.5, primaryMaterialId: 'mat_v12_c06_era_origin_shard', materialDropExpectedPerKill: 1 },
+  { monsterId: 'c06_mob_myriad_corroder', name: '万界蚀灵', zoneId: 'EX-02', rewardSourceId: 'c06_rew_kill_c06_mob_myriad_corroder', unitsPerKill: 36, pointsPerKill: 3.6, primaryMaterialId: 'mat_v12_c06_era_origin_shard', materialDropExpectedPerKill: 1.45 },
+  { monsterId: 'c06_mob_severed_realm_general', name: '断界魔将', zoneId: 'EX-02', rewardSourceId: 'c06_rew_kill_c06_mob_severed_realm_general', unitsPerKill: 73, pointsPerKill: 7.3, primaryMaterialId: 'mat_v12_c06_era_origin_shard', materialDropExpectedPerKill: 2.8 },
+  { monsterId: 'c06_elite_sunken_dao_shadow', name: '沉沦道影', zoneId: 'EX-02', rewardSourceId: 'c06_rew_kill_c06_elite_sunken_dao_shadow', unitsPerKill: 101, pointsPerKill: 10.1, primaryMaterialId: 'mat_v12_c06_era_origin_shard', materialDropExpectedPerKill: 4.5 },
+  { monsterId: 'c06_mob_primordial_remnant_mass', name: '原初残质', zoneId: 'EX-03', rewardSourceId: 'c06_rew_kill_c06_mob_primordial_remnant_mass', unitsPerKill: 34, pointsPerKill: 3.4, primaryMaterialId: 'mat_v12_c06_primordial_law_crystal', materialDropExpectedPerKill: 1 },
+  { monsterId: 'c06_mob_guixu_devourer', name: '归墟噬灵', zoneId: 'EX-03', rewardSourceId: 'c06_rew_kill_c06_mob_guixu_devourer', unitsPerKill: 53, pointsPerKill: 5.3, primaryMaterialId: 'mat_v12_c06_primordial_law_crystal', materialDropExpectedPerKill: 1.45 },
+  { monsterId: 'c06_mob_ownerless_law', name: '无主法则', zoneId: 'EX-03', rewardSourceId: 'c06_rew_kill_c06_mob_ownerless_law', unitsPerKill: 106, pointsPerKill: 10.6, primaryMaterialId: 'mat_v12_c06_primordial_law_crystal', materialDropExpectedPerKill: 2.8 },
+  { monsterId: 'c06_elite_chaos_dao_husk', name: '混沌道骸', zoneId: 'EX-03', rewardSourceId: 'c06_rew_kill_c06_elite_chaos_dao_husk', unitsPerKill: 148, pointsPerKill: 14.8, primaryMaterialId: 'mat_v12_c06_primordial_law_crystal', materialDropExpectedPerKill: 4.5 },
+  { monsterId: 'c06_mob_myriad_dao_echo', name: '万道残响', zoneId: 'EX-04', rewardSourceId: 'c06_rew_kill_c06_mob_myriad_dao_echo', unitsPerKill: 50, pointsPerKill: 5, primaryMaterialId: 'mat_v12_c06_wan_dao_crystal', materialDropExpectedPerKill: 1 },
+  { monsterId: 'c06_mob_annihilation_law_spirit', name: '寂灭法灵', zoneId: 'EX-04', rewardSourceId: 'c06_rew_kill_c06_mob_annihilation_law_spirit', unitsPerKill: 77, pointsPerKill: 7.7, primaryMaterialId: 'mat_v12_c06_wan_dao_crystal', materialDropExpectedPerKill: 1.45 },
+  { monsterId: 'c06_mob_disordered_origin', name: '无序本源', zoneId: 'EX-04', rewardSourceId: 'c06_rew_kill_c06_mob_disordered_origin', unitsPerKill: 154, pointsPerKill: 15.4, primaryMaterialId: 'mat_v12_c06_wan_dao_crystal', materialDropExpectedPerKill: 2.8 },
+  { monsterId: 'c06_elite_terminus_dao_shadow', name: '终焉道影', zoneId: 'EX-04', rewardSourceId: 'c06_rew_kill_c06_elite_terminus_dao_shadow', unitsPerKill: 215, pointsPerKill: 21.5, primaryMaterialId: 'mat_v12_c06_wan_dao_crystal', materialDropExpectedPerKill: 4.5 },
+]);
+
+export const V12_C06_RESIDUAL_REWARD_MAP: Readonly<Record<string, V12C06ResidualEnemyRewardConfig>> =
+  Object.freeze(Object.fromEntries(RESIDUAL_ENEMY_REWARD_LIST.map((r) => [r.monsterId, Object.freeze(r)])));
+
+export interface V12C06RegionBossMechanismConfig {
+  bossId: Volume12C06RegionBossId;
+  name: string;
+  zoneId: Volume12C06PurificationZoneId;
+  summary: string;
+  erosionAndBadEndingBoundary: string;
+  parameters: Readonly<Record<string, number | readonly number[]>>;
+}
+
+export const V12_C06_REGION_BOSS_MECH_MAP: Readonly<
+  Record<Volume12C06RegionBossId, V12C06RegionBossMechanismConfig>
+> = Object.freeze(
+  Object.fromEntries(
+    frozen17BossMechs.mechanisms.map((m) => [
+      m.bossId,
+      Object.freeze({
+        bossId: m.bossId as Volume12C06RegionBossId,
+        name: m.name,
+        zoneId: m.mapCode as Volume12C06PurificationZoneId,
+        summary: m.summary,
+        erosionAndBadEndingBoundary: m.erosionAndBadEndingBoundary,
+        parameters: Object.freeze({ ...m.parameters } as unknown as Record<string, number | readonly number[]>),
+      }),
+    ])
+  ) as Record<Volume12C06RegionBossId, V12C06RegionBossMechanismConfig>
+);
+
+export const V12_C06_REGION_BOSS_ZONE_MAP: Readonly<
+  Record<Volume12C06RegionBossId, Volume12C06PurificationZoneId>
+> = Object.freeze({
+  c06_boss_ember_aggregate: 'EX-01',
+  c06_boss_myriad_burial_spirit: 'EX-02',
+  c06_boss_primordial_guixu_beast: 'EX-03',
+  c06_boss_myriad_annihilation_avatar: 'EX-04',
+});
+
+/**
+ * WP-B03 & WP-B12: Formal production registration of 16 residual enemies + 4 region bosses
+ * directly from frozen configs `15-residual-enemy-registry.json` & `16-region-boss-stat-config.json`.
+ * All 20 entities carry `isV12C06Entity: true` to bypass legacy global monster calibration (ANC-01).
+ */
+export const VOLUME12_C06_MONSTERS: Readonly<Record<string, MonsterDefinition>> = Object.freeze(
+  Object.fromEntries([
+    ...frozen15Enemies.enemies.map((e) => {
+      const def: MonsterDefinition = {
+        id: e.monsterId,
+        name: e.name,
+        mapId: e.mapId,
+        tier: e.monsterCategory === 'elite' ? 'elite' : 'normal',
+        level: 300 + e.purificationTier * 5 + (e.monsterCategory === 'elite' ? 3 : 0),
+        hp: e.stats.hp,
+        atk: e.stats.atk,
+        def: e.stats.def,
+        attackSpeed: e.stats.attackSpeed,
+        hitRate: e.stats.hitRate,
+        dodgeRate: e.stats.dodgeRate,
+        ignoreDefRate: e.stats.ignoreDefRate,
+        critDmgReduction: e.stats.critDmgReduction,
+        respawnSec: e.stats.respawnSec,
+        xpReward: 0,
+        cultivationReward: 0,
+        copperReward: [0, 0],
+        drops: [],
+        description: `第十二卷【诸世净化·${e.mapCode}】黑暗本源残余（${e.monsterCategory === 'elite' ? '精英' : '常规'}）。${e.independentMechanism}`,
+        modId: 'perfect_zhetian',
+        isV12C06Entity: true,
+      };
+      return [e.monsterId, Object.freeze(def)] as const;
+    }),
+    ...frozen16BossStats.bosses.map((b) => {
+      const zoneId = b.mapCode as Volume12C06PurificationZoneId;
+      const mapId = V12_C06_MAP_CODE_TO_ID[zoneId];
+      const mech = V12_C06_REGION_BOSS_MECH_MAP[b.bossId as Volume12C06RegionBossId];
+      const def: MonsterDefinition = {
+        id: b.bossId,
+        name: b.name,
+        mapId,
+        tier: 'boss',
+        level: 310 + b.purificationTier * 10,
+        hp: b.frozenStats.hp,
+        atk: b.frozenStats.atk,
+        def: b.frozenStats.def,
+        attackSpeed: b.frozenStats.attackSpeed,
+        hitRate: b.frozenStats.hitRate,
+        dodgeRate: b.frozenStats.dodgeRate,
+        ignoreDefRate: b.frozenStats.ignoreDefRate,
+        critDmgReduction: b.frozenStats.critDmgReduction,
+        respawnSec: b.frozenStats.respawnSec,
+        xpReward: 0,
+        cultivationReward: 0,
+        copperReward: [0, 0],
+        drops: [],
+        description: `第十二卷【诸世净化·${zoneId}】区域首领。${mech.summary}`,
+        v12MechanismTag: mech.summary,
+        modId: 'perfect_zhetian',
+        isV12C06Entity: true,
+      };
+      return [b.bossId, Object.freeze(def)] as const;
+    }),
+  ])
+);

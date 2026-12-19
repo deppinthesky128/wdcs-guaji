@@ -382,9 +382,11 @@ export function sanitizeV12C05AttributeGrowthState(
     }
   }
 
-  // Also reconcile verified wired IMPL-A C06 unified reward txKeys (`c06_once:*` / `c06_repeat:*`)
-  // strictly using frozen C06 reward amounts (never trusting raw saved numbers or unwired future categories).
-  const C06_WIRED_IMPL_A_ONCE_CATS = new Set([
+  // Also reconcile verified wired IMPL-A + IMPL-B C06 unified reward txKeys
+  // (`c06_once:*`, `c06_repeat:*`, `c06_kill:*`, `c06_idle:*`) strictly using frozen
+  // C06 reward amounts and mathematical bounds (never trusting arbitrary saved numbers
+  // or unwired future IMPL-C/D/E categories such as copper coffin or achievement backfill).
+  const C06_WIRED_ONCE_CATS = new Set([
     'c06_explore_main',
     'c06_explore_side',
     'c06_explore_hidden',
@@ -392,7 +394,14 @@ export function sanitizeV12C05AttributeGrowthState(
     'c06_main_quest',
     'c06_side_quest',
     'c06_puzzle',
+    'c06_purification_boss',
   ]);
+  const C06_IDLE_UNITS_PER_HOUR: Record<string, number> = {
+    'EX-01': 3250,
+    'EX-02': 5000,
+    'EX-03': 8000,
+    'EX-04': 12000,
+  };
   if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
     const rawIds = (raw as Record<string, unknown>).claimedEntitlementIds;
     if (Array.isArray(rawIds)) {
@@ -402,7 +411,7 @@ export function sanitizeV12C05AttributeGrowthState(
         if (rawTx.startsWith('c06_once:')) {
           const sourceId = rawTx.slice('c06_once:'.length);
           const row = V12_C06_REWARD_ROW_MAP[sourceId];
-          if (!row || row.frequency !== 'once' || !C06_WIRED_IMPL_A_ONCE_CATS.has(row.category)) {
+          if (!row || row.frequency !== 'once' || !C06_WIRED_ONCE_CATS.has(row.category)) {
             continue;
           }
           const units = Math.round(row.oneTimePoints * 10);
@@ -413,15 +422,59 @@ export function sanitizeV12C05AttributeGrowthState(
           seen.add(rawTx);
         } else if (rawTx.startsWith('c06_repeat:')) {
           const rest = rawTx.slice('c06_repeat:'.length);
-          const sepIdx = rest.lastIndexOf(':');
-          if (sepIdx <= 0) continue;
-          const sourceId = rest.slice(0, sepIdx);
+          const parts = rest.split(':');
+          const sourceId = parts[0] ?? '';
           const row = V12_C06_REWARD_ROW_MAP[sourceId];
-          if (!row || row.frequency !== 'repeat' || row.category !== 'c06_explore_repeat') {
+          if (
+            !row ||
+            row.frequency !== 'repeat' ||
+            (row.category !== 'c06_explore_repeat' && row.category !== 'c06_battle_kill')
+          ) {
             continue;
           }
           const units = row.repeatUnitsPerCompletion;
-          if (!Number.isSafeInteger(units) || units < 0) continue;
+          if (!Number.isSafeInteger(units) || units <= 0) continue;
+          if (!Number.isSafeInteger(verifiedEarnedUnits + units)) break;
+          verifiedEarnedUnits += units;
+          claimedIds.push(rawTx);
+          seen.add(rawTx);
+        } else if (rawTx.startsWith('c06_kill:')) {
+          const parts = rawTx.slice('c06_kill:'.length).split(':');
+          const sourceId = parts[0] ?? '';
+          const row = V12_C06_REWARD_ROW_MAP[sourceId];
+          if (!row || row.frequency !== 'repeat' || row.category !== 'c06_battle_kill') {
+            continue;
+          }
+          const units = row.repeatUnitsPerCompletion;
+          if (!Number.isSafeInteger(units) || units <= 0) continue;
+          if (!Number.isSafeInteger(verifiedEarnedUnits + units)) break;
+          verifiedEarnedUnits += units;
+          claimedIds.push(rawTx);
+          seen.add(rawTx);
+        } else if (rawTx.startsWith('c06_idle:')) {
+          // Format: c06_idle:${mapCode}:${startMs}:${settledCycles}:${units}
+          const parts = rawTx.slice('c06_idle:'.length).split(':');
+          if (parts.length !== 4) continue;
+          const [mapCode, startStr, cyclesStr, unitsStr] = parts;
+          const unitsPerHour = C06_IDLE_UNITS_PER_HOUR[mapCode];
+          if (!unitsPerHour) continue;
+          const startMs = Number(startStr);
+          const settledCycles = Number(cyclesStr);
+          const units = Number(unitsStr);
+          if (
+            !Number.isSafeInteger(startMs) ||
+            startMs < 0 ||
+            startMs > MAX_CLOCK ||
+            !Number.isSafeInteger(settledCycles) ||
+            settledCycles <= 0 ||
+            !Number.isSafeInteger(units) ||
+            units <= 0
+          ) {
+            continue;
+          }
+          const minUnits = Math.floor((settledCycles * unitsPerHour) / 60);
+          const maxUnits = Math.ceil((settledCycles * unitsPerHour) / 60);
+          if (units < minUnits || units > maxUnits) continue;
           if (!Number.isSafeInteger(verifiedEarnedUnits + units)) break;
           verifiedEarnedUnits += units;
           claimedIds.push(rawTx);

@@ -127,6 +127,19 @@ import {
 } from './volume12C05CombatMech';
 import { settleV12C05CombatVictoryRewards } from './volume12Content05System';
 import {
+  applyV12C06BossDamage,
+  clearV12C06CombatRuntime,
+  getV12C06BossRuntimeModifiers,
+  initV12C06BossMechState,
+  tickV12C06BossMechanics,
+} from './volume12C06CombatMech';
+import { isV12C06EntityId } from '../data/volume12Content06FrozenData';
+import {
+  checkV12C06CombatAccess,
+  settleV12C06CombatVictory,
+  stopV12C06PurificationIdle,
+} from './volume12Content06System';
+import {
   V12_C05_PLATEAU_ID,
   V12_C05_PLATEAU_MECH,
   initV12C05TerminalMechState,
@@ -398,6 +411,7 @@ export function stopActivityIfLeavingCombatMap(state: GameState, nextMapId: stri
     clearV12C03CombatRuntime(state);
     clearV12C04CombatRuntime(state);
     clearV12C05CombatRuntime(state);
+    clearV12C06CombatRuntime(state);
     state.combat.daoRuntime = undefined;
     return true;
   }
@@ -480,12 +494,27 @@ export function startCombatActivity(
       return { ok: false, reason: bossAuth.reason ?? '高原权能不足，无法迎战该目标。' };
     }
   }
+  if (monster.isV12C06Entity || isV12C06EntityId(monster.id)) {
+    if (monster.mapId && mapId !== monster.mapId) {
+      return {
+        ok: false,
+        reason: `【${monster.name}】归属于【${MAPS[monster.mapId]?.name ?? monster.mapId}】，禁止跨图锁定。`,
+      };
+    }
+    const c06CombatAuth = checkV12C06CombatAccess(state, monster.id, resolvedNow);
+    if (!c06CombatAuth.allowed) {
+      return { ok: false, reason: c06CombatAuth.reason };
+    }
+  }
   const avail = checkBossAvailability(state, monster, resolvedNow);
   if (!avail.available) {
     return { ok: false, reason: avail.reason ?? '当前无法挑战该目标。' };
   }
 
   if (state.activity.type === 'exploration') delete state.exploration?.activeTimers?.[state.activity.nodeId];
+  if (state.activity.type === 'c06_purification_idle') {
+    stopV12C06PurificationIdle(state, resolvedNow);
+  }
   state.currentMapId = mapId;
   state.activity = {
     type: 'combat',
@@ -510,6 +539,7 @@ export function startCombatActivity(
   state.combat.c04Mech = initV12C04MechState(state, monster);
   state.combat.c05Mech = initV12C05MechState(state, monster);
   state.combat.c05TerminalMech = initV12C05TerminalMechState(state, monster);
+  state.combat.c06Mech = initV12C06BossMechState(state, monster);
   state.combat.daoRuntime = undefined;
 
   // Auto-switch preset on boss if configured
@@ -1057,6 +1087,39 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
       appendLog(state, 'combat', l.message, l.highlight);
     }
   }
+  if (state.combat.c06Mech) {
+    const c06Tick = tickV12C06BossMechanics(state, monster, dt, stats.maxHp);
+    for (const l of c06Tick.logs) {
+      appendLog(state, 'combat', l.message, l.highlight);
+    }
+    if (c06Tick.directPlayerDamage > 0 && state.currentHp > 0) {
+      const applied = Math.min(state.currentHp, c06Tick.directPlayerDamage);
+      state.currentHp = Math.max(0, state.currentHp - applied);
+      if (state.currentHp > 0) {
+        tryAutoHeal(state, stats.maxHp, stats.maxQi);
+      }
+      if (state.currentHp <= 0) {
+        const retreatTarget = resolveCombatDefeatRetreatTarget(state, state.activity.mapId);
+        state.currentHp = Math.max(1, Math.round(stats.maxHp * 0.35));
+        state.activity = { type: 'idle' };
+        state.combat.activeMonsterId = null;
+        state.combat.bossPhaseState = undefined;
+        clearV12C03CombatRuntime(state);
+        clearV12C04CombatRuntime(state);
+        clearV12C05CombatRuntime(state);
+        clearV12C06CombatRuntime(state);
+        state.combat.daoRuntime = undefined;
+        state.currentMapId = retreatTarget.mapId;
+        appendLog(
+          state,
+          'combat',
+          `你不敌 ${monster.name} 机制冲击重伤败退，已自动撤回【${retreatTarget.mapName}】休整！`,
+          'cinnabar'
+        );
+        return result;
+      }
+    }
+  }
   if (monster.id === V12_C05_PLATEAU_ID && state.combat.c05TerminalMech) {
     const tTick = tickV12C05TerminalMechanics(state, monster, dt);
     for (const l of tTick.logs) appendLog(state, 'combat', l.message, l.highlight);
@@ -1522,6 +1585,41 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
             }
           }
         }
+      } else if (state.combat.c06Mech) {
+        const c06Mods = getV12C06BossRuntimeModifiers(monster, state.combat.c06Mech);
+        const c06Adjusted = Math.max(
+          1,
+          Math.round(effectiveAttackDmg * (1 - c06Mods.playerOutputSuppressRatio))
+        );
+        const c06DmgRes = applyV12C06BossDamage(
+          monster,
+          state.combat.monsterHp,
+          c06Adjusted,
+          state.combat.c06Mech
+        );
+        state.combat.monsterHp = c06DmgRes.nextMonsterHp;
+        for (const l of c06DmgRes.logs) {
+          appendLog(state, 'combat', l.message, l.highlight);
+        }
+        const totalDealt = c06DmgRes.hpDamageDealt + c06DmgRes.shieldDamageDealt;
+        dealtForLeech = totalDealt > 0 ? totalDealt : c06Adjusted;
+        const shieldTag =
+          c06DmgRes.shieldDamageDealt > 0 ? `（破盾 ${formatCompactCn(c06DmgRes.shieldDamageDealt)}）` : '';
+        state.combat.lastDamageText =
+          tags.length > 0
+            ? `${tags.join('·')} -${formatCompactCn(dealtForLeech)}`
+            : `-${formatCompactCn(dealtForLeech)}`;
+        const elTag =
+          elCalc.relation === 'overcome' && attackElement
+            ? `（${ELEMENT_LABELS[attackElement].name}克制${resonanceTag}）`
+            : '';
+        const moveLabel = skillUsed ? `施展【${skillUsed.name}】` : '挥招攻击';
+        appendLog(
+          state,
+          'combat',
+          `你${moveLabel}命中 ${monster.name}${elTag}，造成 ${formatCompactCn(dealtForLeech)} 点${tags.length > 0 ? tags.join('/') : ''}伤害${shieldTag}。`,
+          isCrit || executeTriggered ? 'cinnabar' : comboTriggered ? 'gold' : undefined
+        );
       } else {
         const cappedFinalDmg = Math.max(
           1,
@@ -1755,6 +1853,20 @@ function combatFrame(state: GameState, dt: number, rng: () => number, now?: numb
             const burst = applyV11CorruptionBurst(state, cRes.phaseCorruptionBurst, `${monster.name}·换阶`);
             if (burst.triggeredCriticalRetreat) return result;
           }
+        } else if (state.combat.c06Mech) {
+          const c06Mods = getV12C06BossRuntimeModifiers(monster, state.combat.c06Mech);
+          const c06Counter = Math.max(
+            1,
+            Math.round(counterHit * (1 - c06Mods.playerOutputSuppressRatio))
+          );
+          const c06Res = applyV12C06BossDamage(
+            monster,
+            state.combat.monsterHp,
+            c06Counter,
+            state.combat.c06Mech
+          );
+          state.combat.monsterHp = c06Res.nextMonsterHp;
+          for (const l of c06Res.logs) appendLog(state, 'combat', l.message, l.highlight);
         } else {
           applyNonPhasePlayerDamageWithC03(state, monster, counterHit, appendLog);
         }
@@ -2276,6 +2388,22 @@ function handleMonsterDefeated(
   clearV12C03CombatRuntime(state);
   clearV12C04CombatRuntime(state);
     clearV12C05CombatRuntime(state);
+  clearV12C06CombatRuntime(state);
+  if (monster.isV12C06Entity || isV12C06EntityId(monster.id)) {
+    const c06Victory = settleV12C06CombatVictory(state, {
+      monsterId: monster.id,
+      now: resolvedNow,
+      rng,
+    });
+    if (c06Victory.message) {
+      appendLog(
+        state,
+        'realm',
+        c06Victory.message,
+        c06Victory.isFirstBossClear ? 'gold' : 'jade'
+      );
+    }
+  }
   if (monster.onDefeatPlotFlags && monster.onDefeatPlotFlags.length > 0) {
     for (const fl of monster.onDefeatPlotFlags) {
       grantPlotFlag(state, fl);

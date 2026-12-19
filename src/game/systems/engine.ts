@@ -10,6 +10,11 @@ import { isMultiPhaseMonster } from './bossPhaseEngine';
 import { tickCombat } from './combatSystem';
 import { clearV12C03CombatRuntime } from './volume12C03CombatMech';
 import { clearV12C04CombatRuntime } from './volume12C04CombatMech';
+import { clearV12C06CombatRuntime } from './volume12C06CombatMech';
+import {
+  settleV12C06PurificationIdleCycles,
+  stopV12C06PurificationIdle,
+} from './volume12Content06System';
 import { tickExplorationTimers } from './explorationSystem';
 import {
   addItemToInventory,
@@ -150,6 +155,9 @@ export function startGatheringActivity(
     state.combat.activeMonsterId = null;
   }
   if (state.activity.type === 'exploration') delete state.exploration?.activeTimers?.[state.activity.nodeId];
+  if (state.activity.type === 'c06_purification_idle') {
+    stopV12C06PurificationIdle(state, effectiveNow);
+  }
   state.activity = {
     type: 'gathering',
     actionId: action.id,
@@ -206,6 +214,9 @@ export function startCraftingActivity(
     state.combat.activeMonsterId = null;
   }
   if (state.activity.type === 'exploration') delete state.exploration?.activeTimers?.[state.activity.nodeId];
+  if (state.activity.type === 'c06_purification_idle') {
+    stopV12C06PurificationIdle(state, effectiveNow);
+  }
   state.activity = {
     type: 'crafting',
     recipeId: recipe.id,
@@ -226,6 +237,9 @@ export function startCultivatingActivity(state: GameState, now?: number): void {
     state.combat.activeMonsterId = null;
   }
   if (state.activity.type === 'exploration') delete state.exploration?.activeTimers?.[state.activity.nodeId];
+  if (state.activity.type === 'c06_purification_idle') {
+    stopV12C06PurificationIdle(state, effectiveNow);
+  }
   state.activity = {
     type: 'cultivating',
     mode: state.stage === 'immortal' ? 'spiritAbsorption' : 'mortalMeditation',
@@ -258,6 +272,9 @@ export function startImmortalBranchTraining(
     state.combat.activeMonsterId = null;
   }
   if (state.activity.type === 'exploration') delete state.exploration?.activeTimers?.[state.activity.nodeId];
+  if (state.activity.type === 'c06_purification_idle') {
+    stopV12C06PurificationIdle(state, effectiveNow);
+  }
   state.activity = { type: 'cultivating', mode };
   const label = mode === 'qiBreathingTrain' ? '灵气吐纳' : '五行修炼';
   appendLog(
@@ -275,6 +292,9 @@ export function stopActivity(state: GameState, now?: number): void {
     return;
   }
   if (state.activity.type === 'exploration') delete state.exploration?.activeTimers?.[state.activity.nodeId];
+  if (state.activity.type === 'c06_purification_idle') {
+    stopV12C06PurificationIdle(state, effectiveNow);
+  }
   const wasBossCombat = isActiveBossCombat(state);
   state.activity = { type: 'idle' };
   state.combat.activeMonsterId = null;
@@ -282,6 +302,7 @@ export function stopActivity(state: GameState, now?: number): void {
     state.combat.bossPhaseState = undefined;
     clearV12C03CombatRuntime(state);
     clearV12C04CombatRuntime(state);
+    clearV12C06CombatRuntime(state);
     state.combat.monsterHp = 0;
     state.combat.monsterMaxHp = 0;
     state.combat.respawnTimer = 0;
@@ -1224,6 +1245,17 @@ export function tickGame(
         state.activity = { type: 'idle' };
         appendLog(state, 'system', `材料已用尽，【${recipe.name}】制作队列完成。`);
       }
+    }
+    return events;
+  }
+
+  if (state.activity.type === 'c06_purification_idle') {
+    const idleRes = settleV12C06PurificationIdleCycles(state, {
+      now: options.now,
+      source: 'online',
+    });
+    if (idleRes.settled) {
+      appendLog(state, 'realm', idleRes.message, 'jade');
     }
     return events;
   }

@@ -1,12 +1,19 @@
 import React, { useState } from 'react';
-import { GameState } from '../game/types';
-import { VOLUME12_C06_MATERIALS } from '../game/data/volume12Content06FrozenData';
+import { GameState, Volume12C06PurificationZoneId } from '../game/types';
+import {
+  V12_C06_MAP_DESCRIPTOR_MAP,
+  VOLUME12_C06_MATERIALS,
+} from '../game/data/volume12Content06FrozenData';
 import { getItemCount } from '../game/systems/inventorySystem';
-import { getV12C06StoryOverview } from '../game/systems/volume12Content06System';
+import {
+  getV12C06PurificationOverview,
+  getV12C06StoryOverview,
+} from '../game/systems/volume12Content06System';
 
 export interface Volume12C06StoryPanelProps {
   state: GameState;
   isTerminalReadOnly: boolean;
+  initialSubTab?: 'maps' | 'purification' | 'quests' | 'puzzles' | 'materials';
   onTravelC06Map?: (mapId: string) => void;
   onDiscoverC06HiddenNode?: (nodeId: string) => void;
   onStartC06ExploreNode?: (nodeId: string) => void;
@@ -14,6 +21,9 @@ export interface Volume12C06StoryPanelProps {
   onAcceptC06Quest?: (questId: string) => void;
   onCompleteC06Quest?: (questId: string) => void;
   onAnswerC06Puzzle?: (puzzleId: string, stageIndex: number, optionIndex: number) => void;
+  onStartC06PurificationIdle?: (zoneId: Volume12C06PurificationZoneId) => void;
+  onStopC06PurificationIdle?: () => void;
+  onStartC06Combat?: (mapId: string, monsterId: string) => void;
 }
 
 const NODE_CATEGORY_LABELS: Record<string, string> = {
@@ -26,6 +36,7 @@ const NODE_CATEGORY_LABELS: Record<string, string> = {
 export const Volume12C06StoryPanel: React.FC<Volume12C06StoryPanelProps> = ({
   state,
   isTerminalReadOnly,
+  initialSubTab = 'maps',
   onTravelC06Map,
   onDiscoverC06HiddenNode,
   onStartC06ExploreNode,
@@ -33,12 +44,18 @@ export const Volume12C06StoryPanel: React.FC<Volume12C06StoryPanelProps> = ({
   onAcceptC06Quest,
   onCompleteC06Quest,
   onAnswerC06Puzzle,
+  onStartC06PurificationIdle,
+  onStopC06PurificationIdle,
+  onStartC06Combat,
 }) => {
   const overview = getV12C06StoryOverview(state);
+  const purification = getV12C06PurificationOverview(state);
   const [selectedMapId, setSelectedMapId] = useState<string>(
     overview.maps[0]?.mapId ?? 'map_v12_c06_ex01_ember_plains'
   );
-  const [activeSubTab, setActiveSubTab] = useState<'maps' | 'quests' | 'puzzles' | 'materials'>('maps');
+  const [activeSubTab, setActiveSubTab] = useState<
+    'maps' | 'purification' | 'quests' | 'puzzles' | 'materials'
+  >(initialSubTab);
 
   const selectedMap =
     overview.maps.find((m) => m.mapId === selectedMapId) ?? overview.maps[0];
@@ -63,10 +80,10 @@ export const Volume12C06StoryPanel: React.FC<Volume12C06StoryPanelProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 className="text-sm font-semibold text-[#E8C98A]">
-            第十二卷·终极篇【诸世长生】（CONTENT-06 IMPL-A · 地图 / 剧情 / 探索 / 机关 / 统一奖励）
+            第十二卷·终极篇【诸世长生】（CONTENT-06 IMPL-B · 地图剧情 / 净世挂机 / 净世征战 / 四大区域首领）
           </h3>
           <p className="text-[11px] text-[#9E9689]">
-            真结局【永久破源 (shatter_origin)】后长期成长篇入口 · 本阶段开放地图剧情与探索推演，净化战斗 / 兑换 / 铜棺四档战斗将于后续阶段开放。
+            真结局【永久破源 (shatter_origin)】后长期成长篇 · 已开放 9 图剧情探索、4 档净世挂机（60s 整数余数守恒）、16 种残余敌人与 4 尊区域首领；材料兑换 / 铜棺四档挑战将于后续阶段开放。
           </p>
         </div>
         <div
@@ -120,12 +137,9 @@ export const Volume12C06StoryPanel: React.FC<Volume12C06StoryPanelProps> = ({
         data-testid="v12-c06-pending-modules-notice"
         className="p-2 bg-[#171A24] border border-[#C9A96E]/20 rounded-xs text-[11px] text-[#B8B0A0] space-y-0.5"
       >
-        <div className="text-[#C9A96E] font-medium">后续阶段开放模块（当前均保持关闭与只读提示）：</div>
+        <div className="text-[#C9A96E] font-medium">后续阶段开放模块（当前仍保持关闭与只读提示）：</div>
         <div>
-          • 净化挂机产出 / 净化区小怪与区域 Boss 战斗：IMPL-B 开放（暂不结算 16,000 点区域 Boss 权益）
-        </div>
-        <div>
-          • 材料兑换 / 万道长生丹药 / 终极装备合成：IMPL-C 开放（当前仅展示基础材料库存）
+          • 材料兑换 / 万道长生丹药 / 终极装备合成：IMPL-C 开放（当前仅展示基础材料产出与库存）
         </div>
         <div>
           • 三世铜棺四档终极挑战战斗 / 三世战斗减压实证：IMPL-D 开放（暂不结算 24,000 点铜棺首通权益）
@@ -135,11 +149,50 @@ export const Volume12C06StoryPanel: React.FC<Volume12C06StoryPanelProps> = ({
         </div>
       </div>
 
+      {/* Live Purification Idle & Region Boss Mechanism HUD */}
+      {(state.activity.type === 'c06_purification_idle' || purification.activeBossMech) && (
+        <div
+          data-testid="v12-c06-live-hud"
+          className="p-2.5 bg-[#121D1A] border border-[#67B996]/35 rounded-xs text-[11px] space-y-1"
+        >
+          {state.activity.type === 'c06_purification_idle' && (
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[#67B996] font-medium">
+                净世挂机运行中：【{state.activity.zoneId}】· 已结算 {purification.idleState?.settledCyclesTotal ?? 0} 周期 · 余数 {purification.idleState?.remainderNum ?? 0}/60
+              </span>
+              <button
+                type="button"
+                disabled={isTerminalReadOnly || !onStopC06PurificationIdle}
+                onClick={() => onStopC06PurificationIdle?.()}
+                className="px-2 py-0.5 text-[10px] rounded-xs border bg-[#261818] text-[#E8A0A0] border-[#D58C8C]/40 cursor-pointer disabled:opacity-40"
+              >
+                停止净世挂机
+              </button>
+            </div>
+          )}
+          {purification.activeBossMech && (
+            <div className="text-[#F0D59B]">
+              区域首领激战中：【{purification.activeBossMech.monsterId}】· 阶段 {purification.activeBossMech.phase}
+              {purification.activeBossMech.shieldHp > 0
+                ? ` · 残余护盾 ${Math.round(purification.activeBossMech.shieldHp).toLocaleString()}`
+                : ''}
+              {purification.activeBossMech.bossDamageReductionRemainingSec > 0
+                ? ` · 减伤窗口 ${purification.activeBossMech.bossDamageReductionRemainingSec.toFixed(1)}s`
+                : ''}
+              {purification.activeBossMech.playerOutputSuppressRemainingSec > 0
+                ? ` · 出力压制 ${purification.activeBossMech.playerOutputSuppressRemainingSec.toFixed(1)}s`
+                : ''}
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Sub-navigation Tabs */}
       <div className="flex flex-wrap gap-1.5 text-xs">
         {(
           [
             { id: 'maps', label: '地图与探索 (9图/88点)' },
+            { id: 'purification', label: '净世挂机与征战 (4区/16怪/4首领)' },
             { id: 'quests', label: '主线与支线 (8主/12支)' },
             { id: 'puzzles', label: '机关推演 (8座/32阶)' },
             { id: 'materials', label: '材料与原初总账' },
@@ -290,7 +343,126 @@ export const Volume12C06StoryPanel: React.FC<Volume12C06StoryPanelProps> = ({
         </div>
       )}
 
-      {/* Tab 2: Main & Side Quests */}
+      {/* Tab 2: Purification Idle, 16 Residual Enemies & 4 Region Bosses */}
+      {activeSubTab === 'purification' && (
+        <div data-testid="v12-c06-purification-panel" className="space-y-3">
+          <div className="text-[11px] text-[#A8A090]">
+            净世挂机按 60 秒整数周期结算（余数按分母 60 精确守恒），在线与离线同率，单次离线封顶 24 小时；净世征战与四大区域首领仅支持在线战斗。
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            {purification.zones.map((z) => (
+              <div
+                key={z.zoneId}
+                data-testid={`v12-c06-zone-${z.zoneId}`}
+                className="p-2.5 bg-[#10141C] border border-[#E8E2D5]/12 rounded-xs text-[11px] space-y-2"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[#F5EFE3] font-semibold">
+                    [{z.zoneId}] {V12_C06_MAP_DESCRIPTOR_MAP[z.tier.mapId]?.name ?? z.zoneId}
+                  </span>
+                  <span className="text-[10px] text-[#67B996] font-num">
+                    挂机 {z.tier.attrPointsPerHour} 点/h · 材料 {z.tier.idleMatPerHour}/h
+                  </span>
+                </div>
+
+                {/* 4 Separated Authorities */}
+                <div className="flex flex-wrap gap-1 text-[10px]">
+                  <span className={`px-1.5 py-0.5 rounded-xs ${z.auth.zoneAccess ? 'bg-[#152822] text-[#67B996]' : 'bg-[#231A1A] text-[#A8A090]'}`}>
+                    准入:{z.auth.zoneAccess ? '已开' : '未开'}
+                  </span>
+                  <span className={`px-1.5 py-0.5 rounded-xs ${z.auth.zoneCombat ? 'bg-[#152822] text-[#67B996]' : 'bg-[#231A1A] text-[#A8A090]'}`}>
+                    征战:{z.auth.zoneCombat ? '已开' : '未开'}
+                  </span>
+                  <span className={`px-1.5 py-0.5 rounded-xs ${z.auth.purificationIdleCert ? 'bg-[#152822] text-[#67B996]' : 'bg-[#262015] text-[#D5A36A]'}`}>
+                    挂机认证:{z.auth.purificationIdleCert ? '已认证' : '待破首领'}
+                  </span>
+                  <span className={`px-1.5 py-0.5 rounded-xs ${z.auth.bossDefeatedRecord ? 'bg-[#152822] text-[#67B996]' : 'bg-[#231A1A] text-[#A8A090]'}`}>
+                    首领记录:{z.bossDefeated ? `已破(${z.bossKills})` : '未破'}
+                  </span>
+                </div>
+
+                {/* Idle Action */}
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {z.isCurrentIdleZone ? (
+                    <button
+                      type="button"
+                      disabled={isTerminalReadOnly || !onStopC06PurificationIdle}
+                      onClick={() => onStopC06PurificationIdle?.()}
+                      className="px-2 py-0.5 text-[10px] rounded-xs border bg-[#261818] text-[#E8A0A0] border-[#D58C8C]/40 cursor-pointer disabled:opacity-40"
+                    >
+                      停止净世挂机
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={isTerminalReadOnly || !z.auth.purificationIdleCert || !onStartC06PurificationIdle}
+                      onClick={() => onStartC06PurificationIdle?.(z.zoneId)}
+                      className="px-2 py-0.5 text-[10px] rounded-xs border bg-[#152822] text-[#67B996] border-[#67B996]/40 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                    >
+                      开启净世挂机
+                    </button>
+                  )}
+                </div>
+
+                {/* Region Boss */}
+                <div className="p-2 bg-[#161922] border border-[#C9A96E]/25 rounded-xs space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[#F0D59B] font-medium">
+                      区域首领：{z.boss.name}
+                    </span>
+                    <span className="text-[10px] text-[#E2C896] font-num">
+                      首通 +{z.bossFirstClearPoints} 点 · 150 材料 {z.bossFirstClearClaimed ? '(已领)' : '(未领)'}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10px] text-[#8E8677]">
+                      机制：{z.mech.summary}
+                    </span>
+                    <button
+                      type="button"
+                      disabled={isTerminalReadOnly || !z.auth.zoneCombat || !onStartC06Combat}
+                      onClick={() => onStartC06Combat?.(z.tier.mapId, z.boss.id)}
+                      className="shrink-0 px-2 py-0.5 text-[10px] rounded-xs border bg-[#2B1F16] text-[#F0C886] border-[#C9A96E]/45 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                    >
+                      挑战首领
+                    </button>
+                  </div>
+                </div>
+
+                {/* 4 Residual Enemies */}
+                <div className="space-y-1">
+                  <div className="text-[10px] text-[#8E8677]">本区黑暗残余敌人（4 种）：</div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
+                    {z.residuals.map((r) => (
+                      <div
+                        key={r.monster.id}
+                        className="flex items-center justify-between gap-1 px-1.5 py-1 bg-[#141821] border border-[#E8E2D5]/8 rounded-xs"
+                      >
+                        <div className="min-w-0">
+                          <div className="text-[10px] text-[#E8E2D5] truncate">{r.monster.name}</div>
+                          <div className="text-[9px] text-[#8E8677] font-num">
+                            +{r.reward.unitsPerKill / 10}点/杀 · 击杀 {r.kills}
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          disabled={isTerminalReadOnly || !z.auth.zoneCombat || !onStartC06Combat}
+                          onClick={() => onStartC06Combat?.(z.tier.mapId, r.monster.id)}
+                          className="shrink-0 px-1.5 py-0.5 text-[10px] rounded-xs border bg-[#1A2633] text-[#8AC4F2] border-[#8AC4F2]/40 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                        >
+                          征战
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Tab 3: Main & Side Quests */}
       {activeSubTab === 'quests' && (
         <div className="space-y-3">
           <div className="space-y-1.5">

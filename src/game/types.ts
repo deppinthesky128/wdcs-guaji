@@ -632,6 +632,8 @@ export interface MonsterDefinition {
   isV11WeirdEntity?: boolean;
   /** Marks Volume 12 plateau enemies/bosses preserving exact Gemini numerical specs without R00-R29 rescaling */
   isV12PlateauEntity?: boolean;
+  /** Marks Volume 12 CONTENT-06 endgame enemies/bosses bypassing legacy global monster calibration (ANC-01) */
+  isV12C06Entity?: boolean;
   /** Optional Volume 12 special boss mechanic summary label */
   v12MechanismTag?: string;
   /** Marks newly registered bosses whose runtime mechanics are deferred to a specific IMPL stage (blocked until cleared) */
@@ -1003,6 +1005,12 @@ export interface AchievementDefinition {
 
 export type ActiveActivity =
   | { type: 'exploration'; nodeId: string; mapId: string }
+  | {
+      type: 'c06_purification_idle';
+      zoneId: Volume12C06PurificationZoneId;
+      mapId: Volume12C06MapId;
+      startedAt: number;
+    }
   | { type: 'idle' }
   | {
       type: 'combat';
@@ -1273,8 +1281,42 @@ export interface CombatRuntimeState {
   c05Mech?: CombatC05MechState;
   /** IMPL-D: 高原意识终局战斗运行时状态（四阶段机制/准备快照） */
   c05TerminalMech?: CombatC05TerminalMechState;
+  /** IMPL-B: CONTENT-06 四尊净化区域首领独立运行时状态（完全隔离于 C03/C04/C05） */
+  c06Mech?: CombatC06BossMechState;
   /** 仙途道树 keystone runtime counters (ephemeral, optional for old saves) */
   daoRuntime?: DaoCombatRuntime;
+}
+
+export interface CombatC06BossMechState {
+  monsterId: Volume12C06RegionBossId;
+  /** 当前阶段（Boss 1/2/3 默认 1~2/3，Boss 4 明确 1/2/3） */
+  phase: 1 | 2 | 3;
+  phaseTriggers: number;
+  /** 有限护盾当前剩余值与触发计数（Boss 1: 60%血触发1次12%最大生命护盾） */
+  shieldHp: number;
+  shieldTriggers: number;
+  totalShieldGenerated: number;
+  /** 有限回血触发计数与累计回血（Boss 2: 50%触发1次8%；Boss 4: 40%触发1次12%） */
+  healTriggers: number;
+  totalHealAmount: number;
+  /** 周期性机制计时器（Boss 1 黑暗脉冲 15s / Boss 2 压制 18s / Boss 3 反击 20s） */
+  cycleTimerSec: number;
+  /** 玩家输出压制剩余秒数与比例（Boss 2: 15% 持续 5s） */
+  playerOutputSuppressRemainingSec: number;
+  playerOutputSuppressRatio: number;
+  totalPlayerSuppressSec: number;
+  /** 首领法则压制减伤剩余秒数与比例（Boss 3: 20% 8s / Boss 4: 18% 8s） */
+  bossDamageReductionRemainingSec: number;
+  bossDamageReductionRatio: number;
+  totalBossSuppressSec: number;
+  /** 已触发的血量阈值标记（如 ['70', '35']） */
+  triggeredThresholds: string[];
+  /** 有限反击次数（Boss 3 至多 3 次，绝不递归触发） */
+  counterTriggers: number;
+  /** Boss 1 黑暗脉冲触发次数 */
+  pulseTriggers: number;
+  /** 累计战斗运行秒数 */
+  elapsedCombatSec: number;
 }
 
 export interface DaoCombatRuntime {
@@ -4424,14 +4466,33 @@ export interface Volume12C06ZoneAuthEntry {
 
 export type Volume12C06ZoneAuthMap = Record<Volume12C06PurificationZoneId, Volume12C06ZoneAuthEntry>;
 
+export type Volume12C06RegionBossId =
+  | 'c06_boss_ember_aggregate'
+  | 'c06_boss_myriad_burial_spirit'
+  | 'c06_boss_primordial_guixu_beast'
+  | 'c06_boss_myriad_annihilation_avatar';
+
+export interface Volume12C06RegionBossVictoryRecord {
+  firstDefeatedAt: number;
+  lastDefeatedAt: number;
+  killCount: number;
+}
+
 export interface Volume12C06PurificationIdleState {
   activeMapId: Volume12C06PurificationZoneId | null;
   startedAt: number | null;
   lastWatermarkAt: number | null;
   /** 严格整数 0..59，60s 整数结算余数分子 */
   remainderNum: number;
+  /** 严格整数 0..59，60s 整数材料产出余数分子 */
+  materialRemainderNum?: number;
   lastSettlementBatchId: string | null;
   sessionVersion: number;
+  /** 累计合法结算周期数与单位数（观测/UI 用） */
+  settledCyclesTotal?: number;
+  settledUnitsTotal?: number;
+  /** 近期已结算批次 ID（幂等去重） */
+  settledBatchIds?: string[];
 }
 
 export interface Volume12C06ThreeEraProofs {
@@ -4509,6 +4570,8 @@ export interface Volume12C06State {
   completedQuests?: string[];
   puzzleProgress?: Record<string, Volume12C06PuzzleProgressEntry>;
   activeExploreRun?: Volume12C06ActiveExploreRun | null;
+  /** IMPL-B: 四尊净化区域首领真实胜利记录 */
+  regionBossVictories?: Partial<Record<Volume12C06RegionBossId, Volume12C06RegionBossVictoryRecord>>;
 }
 
 export interface Volume12C06PermissionResult {

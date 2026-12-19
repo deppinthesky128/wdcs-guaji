@@ -11,17 +11,27 @@ import type {
   Volume12C06MapCode,
   Volume12C06MapId,
   Volume12C06ModuleKey,
+  Volume12C06PurificationZoneId,
+  Volume12C06RegionBossId,
   Volume12C06State,
 } from '../types';
 import {
+  V12_C06_INTEGER_SETTLEMENT_AUTHORITY,
   V12_C06_MAIN_QUEST_MAP,
   V12_C06_MAP_CODE_TO_ID,
   V12_C06_MAP_DESCRIPTOR_MAP,
   V12_C06_MAP_IDS,
   V12_C06_NODE_MAP,
+  V12_C06_PURIFICATION_IDLE_TIERS,
   V12_C06_PUZZLE_MAP,
+  V12_C06_REGION_BOSS_IDS,
+  V12_C06_REGION_BOSS_MECH_MAP,
+  V12_C06_REGION_BOSS_ZONE_MAP,
+  V12_C06_RESIDUAL_ENEMY_IDS,
+  V12_C06_RESIDUAL_REWARD_MAP,
   V12_C06_REWARD_ROW_MAP,
   V12_C06_SIDE_QUEST_MAP,
+  VOLUME12_C06_MONSTERS,
   VOLUME12_C06_RUNTIME_NODE_MAP,
   VOLUME12_C06_RUNTIME_NODES,
   VOLUME12_C06_RUNTIME_PUZZLE_MAP,
@@ -31,6 +41,8 @@ import {
   getV12C06Puzzles,
   getV12C06SideQuests,
   getV12C06UnifiedRewardRegistry,
+  isV12C06RegionBossId,
+  isV12C06ResidualEnemyId,
   type V12C06FrozenRewardRow,
 } from '../data/volume12Content06FrozenData';
 import { ITEMS } from '../data/items';
@@ -161,6 +173,17 @@ export function isV12C06RewardNaturallyReachableInImplA(row: V12C06UnifiedReward
   return false;
 }
 
+export function isV12C06RewardNaturallyReachableInCurrentStage(row: V12C06UnifiedRewardEntry): boolean {
+  if (!row.wiredInBuild) return false;
+  if (V12_C06_MODULE_WIRING.regionBoss && V12_C06_MODULE_WIRING.purificationBattle) {
+    if (row.category === 'c06_main_quest' && row.refId === 'EX-Q08') {
+      return V12_C06_MODULE_WIRING.copperCoffinChallenge;
+    }
+    return true;
+  }
+  return isV12C06RewardNaturallyReachableInImplA(row);
+}
+
 export function getV12C06RewardBudgetPartition() {
   let wiredTotalRows = 0;
   let wiredOnceRows = 0;
@@ -183,7 +206,7 @@ export function getV12C06RewardBudgetPartition() {
       if (row.isOnce) {
         wiredOnceRows++;
         wiredOncePoints += row.oneTimePoints;
-        if (isV12C06RewardNaturallyReachableInImplA(row)) {
+        if (isV12C06RewardNaturallyReachableInCurrentStage(row)) {
           naturallyReachableOnceRows++;
           naturallyReachableOncePoints += row.oneTimePoints;
         } else {
@@ -289,6 +312,7 @@ export function settleV12C06UnifiedRewardSource(
     sourceId: string;
     txKey: string;
     proofVerified: boolean;
+    overrideUnits?: number;
     materialGrants?: readonly V12C06MaterialGrant[];
     inventorySlotCap?: number;
     now?: number;
@@ -335,7 +359,14 @@ export function settleV12C06UnifiedRewardSource(
     };
   }
 
-  const units = row.isOnce ? row.oneTimeUnits : row.repeatUnitsPerCompletion;
+  const units =
+    typeof params.overrideUnits === 'number' &&
+    Number.isSafeInteger(params.overrideUnits) &&
+    params.overrideUnits > 0
+      ? params.overrideUnits
+      : row.isOnce
+        ? row.oneTimeUnits
+        : row.repeatUnitsPerCompletion;
   const grants = params.materialGrants ?? [];
 
   // Pre-validate inventory BEFORE mutating unified ledger so combined tx is strictly atomic!
@@ -959,10 +990,12 @@ export function evaluateV12C06QuestStatus(
     if (t.startsWith('c06_mob_')) {
       const unwired = !V12_C06_MODULE_WIRING.purificationBattle;
       if (unwired) blockedByUnwiredModule = true;
+      const kills = state.codex?.monsters?.[t] ?? 0;
+      const required = Math.max(1, (o as { count?: number }).count ?? 1);
       return {
         targetId: t,
         description: o.description,
-        completed: false,
+        completed: !unwired && kills >= required,
         blockedByUnwiredModule: unwired,
       };
     }
@@ -1241,5 +1274,707 @@ export function getV12C06StoryOverview(state: GameState, now?: number) {
     threeEraCombatPrepWired: V12_C06_MODULE_WIRING.threeEraInvestigation,
     copperCoffinCombatWired: V12_C06_MODULE_WIRING.copperCoffinChallenge,
     purificationWired: V12_C06_MODULE_WIRING.purificationIdle || V12_C06_MODULE_WIRING.purificationBattle,
+    regionBossWired: V12_C06_MODULE_WIRING.regionBoss,
+  };
+}
+
+// ============================================================================
+// Stage XII-CONTENT-06-IMPL-B (WP-B04 ~ WP-B16):
+// Purification Zone Auth, 4-Tier Purification Idle (60s Integer Conservation),
+// 16 Residual Enemies & 4 Region Bosses Victory Settlement, Overview
+// ============================================================================
+
+const C06_PURIFICATION_ZONES: readonly Volume12C06PurificationZoneId[] = [
+  'EX-01',
+  'EX-02',
+  'EX-03',
+  'EX-04',
+];
+
+const C06_IDLE_BATCH_HISTORY_CAP = 200;
+
+export interface V12C06PurificationIdleSettlementResult {
+  ok: boolean;
+  settled: boolean;
+  zoneId: Volume12C06PurificationZoneId | null;
+  source: 'online' | 'offline';
+  batchId: string | null;
+  txKey: string | null;
+  settledCycles: number;
+  creditedUnits: number;
+  creditedPoints: number;
+  remainderNum: number;
+  materialItemId: string | null;
+  materialsGranted: number;
+  materialRemainderNum: number;
+  cappedBy24h: boolean;
+  reasonCode: string;
+  message: string;
+}
+
+export interface V12C06CombatVictorySettlementResult {
+  ok: boolean;
+  entityKind: 'residual_enemy' | 'region_boss' | 'none';
+  monsterId: string;
+  zoneId: Volume12C06PurificationZoneId | null;
+  isFirstBossClear: boolean;
+  creditedUnits: number;
+  creditedPoints: number;
+  materialsGranted: V12C06MaterialGrant[];
+  unlockedIdleCert: boolean;
+  reasonCode: string;
+  message: string;
+}
+
+/**
+ * Resolve which C06 purification zone (`EX-01`..`EX-04`) a combat target belongs to.
+ */
+export function resolveV12C06CombatEntityZone(
+  monsterId: string
+): Volume12C06PurificationZoneId | null {
+  if (isV12C06RegionBossId(monsterId)) {
+    return V12_C06_REGION_BOSS_ZONE_MAP[monsterId] ?? null;
+  }
+  const residual = V12_C06_RESIDUAL_REWARD_MAP[monsterId];
+  if (residual) {
+    return residual.zoneId;
+  }
+  return null;
+}
+
+/**
+ * Strict fail-closed check for whether the player may start C06 combat against a
+ * residual enemy or region boss (requires true-ending eligibility, module wiring,
+ * and derived `zoneAuth[zoneId].zoneCombat === true`).
+ */
+export function checkV12C06CombatAccess(
+  state: GameState,
+  monsterId: string,
+  now?: number
+): {
+  allowed: boolean;
+  zoneId: Volume12C06PurificationZoneId | null;
+  reasonCode: string;
+  reason: string;
+} {
+  const zoneId = resolveV12C06CombatEntityZone(monsterId);
+  if (!zoneId) {
+    return {
+      allowed: false,
+      zoneId: null,
+      reasonCode: 'UNKNOWN_C06_ENTITY',
+      reason: `未知 C06 战斗目标：${monsterId}`,
+    };
+  }
+  const isBoss = isV12C06RegionBossId(monsterId);
+  const modKey: Volume12C06ModuleKey = isBoss ? 'regionBoss' : 'purificationBattle';
+  const modPerm = resolveV12C06ModuleAccess(state, modKey);
+  if (!modPerm.operationAllowed) {
+    return {
+      allowed: false,
+      zoneId,
+      reasonCode: modPerm.denialCode,
+      reason: modPerm.reason,
+    };
+  }
+
+  const ts = now ?? getDeterministicStateNow(state);
+  reconcileV12C06SaveNormalization(state, ts);
+  const c06 = ensureV12C06State(state);
+  const auth = c06.zoneAuth[zoneId];
+  if (!auth?.zoneCombat) {
+    return {
+      allowed: false,
+      zoneId,
+      reasonCode: 'ZONE_COMBAT_NOT_AUTHORIZED',
+      reason: `尚未获得【${zoneId}】净世征战权限，请先完成前置区域首领认证并解锁该区域。`,
+    };
+  }
+  return {
+    allowed: true,
+    zoneId,
+    reasonCode: 'ALLOWED',
+    reason: `已通过【${zoneId}】净世战斗权限核验。`,
+  };
+}
+
+/**
+ * Start 4-tier Purification Idle (`EX-01`..`EX-04`).
+ * - Strictly requires `purificationIdle` module wiring, true-ending eligibility,
+ *   and verified `zoneAuth[zoneId].purificationIdleCert === true` (defeated that zone's region boss).
+ * - Strictly enforces global single-activity-slot mutual exclusion (rejects if occupied unless
+ *   `options.replaceExistingActivity === true` is explicitly passed by an orchestrator that settles first).
+ */
+export function startV12C06PurificationIdle(
+  state: GameState,
+  zoneId: Volume12C06PurificationZoneId,
+  now?: number,
+  options?: { replaceExistingActivity?: boolean }
+): { ok: boolean; reasonCode: string; reason: string } {
+  const ts = now ?? getDeterministicStateNow(state);
+  const writeGate = checkGlobalSaveWriteAccess(state, ts, '启动净世挂机');
+  if (!writeGate.allowed) {
+    return {
+      ok: false,
+      reasonCode: 'SAVE_READONLY',
+      reason: writeGate.reason ?? '当前存档处于只读保护状态，无法启动净世挂机。',
+    };
+  }
+
+  const modPerm = resolveV12C06ModuleAccess(state, 'purificationIdle');
+  if (!modPerm.operationAllowed) {
+    return { ok: false, reasonCode: modPerm.denialCode, reason: modPerm.reason };
+  }
+
+  const tier = V12_C06_PURIFICATION_IDLE_TIERS[zoneId];
+  if (!tier) {
+    return { ok: false, reasonCode: 'INVALID_ZONE', reason: `未知净化区域：${String(zoneId)}` };
+  }
+
+  reconcileV12C06SaveNormalization(state, ts);
+  const c06 = ensureV12C06State(state);
+  const auth = c06.zoneAuth[zoneId];
+  const zoneName = V12_C06_MAP_DESCRIPTOR_MAP[tier.mapId]?.name ?? zoneId;
+  if (!auth?.purificationIdleCert) {
+    return {
+      ok: false,
+      reasonCode: 'PURIFICATION_IDLE_CERT_REQUIRED',
+      reason: `尚未取得【${zoneId} ${zoneName}】净世挂机认证：请先在线击败该区域首领【${VOLUME12_C06_MONSTERS[tier.bossId]?.name ?? tier.bossId}】。`,
+    };
+  }
+
+  if (state.activity.type !== 'idle') {
+    if (!options?.replaceExistingActivity) {
+      return {
+        ok: false,
+        reasonCode: 'ACTIVITY_SLOT_OCCUPIED',
+        reason: `全局单活动槽正被【${state.activity.type}】占用，请先停止当前活动再开启净世挂机。`,
+      };
+    }
+    if (state.activity.type === 'c06_purification_idle') {
+      stopV12C06PurificationIdle(state, ts);
+    } else if (state.activity.type === 'exploration') {
+      cancelV12C06ExplorationActivity(state);
+    } else {
+      state.activity = { type: 'idle' };
+    }
+  }
+
+  const switchingZone = c06.purificationIdle.activeMapId !== zoneId;
+  c06.purificationIdle.activeMapId = zoneId;
+  c06.purificationIdle.startedAt = ts;
+  c06.purificationIdle.lastWatermarkAt = ts;
+  if (switchingZone) {
+    // Primordial unit remainder (denominator 60) is account-conserved across zones,
+    // while zone-specific material remainder resets when switching to a different material drop.
+    c06.purificationIdle.materialRemainderNum = 0;
+  }
+
+  state.activity = {
+    type: 'c06_purification_idle',
+    zoneId,
+    mapId: tier.mapId,
+    startedAt: ts,
+  };
+
+  return {
+    ok: true,
+    reasonCode: 'STARTED',
+    reason: `已开启【${zoneId} ${zoneName}】净世挂机（${tier.attrPointsPerHour} 点/小时，每 60 秒整数结算，余数精确守恒）。`,
+  };
+}
+
+/**
+ * Settle completed 60-second integer cycles for Purification Idle (online or offline).
+ * - Strictly integer arithmetic with denominator 60 (zero floating-point drift).
+ * - Online rate === Offline rate; single offline settlement capped at 24h (86400s / 1440 cycles).
+ * - Clock rollback safe, idempotent by batchId + unified ledger txKey, atomic with inventory pre-check.
+ */
+export function settleV12C06PurificationIdleCycles(
+  state: GameState,
+  params: {
+    now: number;
+    source: 'online' | 'offline';
+    maxSeconds?: number;
+    inventorySlotCap?: number;
+  }
+): V12C06PurificationIdleSettlementResult {
+  const noop = (
+    reasonCode: string,
+    message: string,
+    zoneId: Volume12C06PurificationZoneId | null = null
+  ): V12C06PurificationIdleSettlementResult => {
+    const idle = state.volume12?.c06?.purificationIdle;
+    return {
+      ok: reasonCode === 'NO_FULL_CYCLE' || reasonCode === 'NOT_ACTIVE',
+      settled: false,
+      zoneId,
+      source: params.source,
+      batchId: null,
+      txKey: null,
+      settledCycles: 0,
+      creditedUnits: 0,
+      creditedPoints: 0,
+      remainderNum: idle?.remainderNum ?? 0,
+      materialItemId: zoneId ? V12_C06_PURIFICATION_IDLE_TIERS[zoneId]?.materialId ?? null : null,
+      materialsGranted: 0,
+      materialRemainderNum: idle?.materialRemainderNum ?? 0,
+      cappedBy24h: false,
+      reasonCode,
+      message,
+    };
+  };
+
+  const ts = params.now;
+  if (typeof ts !== 'number' || !Number.isFinite(ts) || ts < 0) {
+    return noop('INVALID_CLOCK', '结算时间戳非法。');
+  }
+
+  const writeGate = checkGlobalSaveWriteAccess(state, ts, '结算净世挂机');
+  if (!writeGate.allowed) {
+    return noop('SAVE_READONLY', writeGate.reason ?? '存档只读保护中，禁止结算净世挂机。');
+  }
+
+  const modPerm = resolveV12C06ModuleAccess(state, 'purificationIdle');
+  if (!modPerm.operationAllowed || !modPerm.settlementAllowed) {
+    return noop(modPerm.denialCode, modPerm.reason);
+  }
+
+  if (state.activity.type !== 'c06_purification_idle') {
+    return noop('NOT_ACTIVE', '当前未处于净世挂机活动。');
+  }
+
+  const zoneId = state.activity.zoneId;
+  const tier = V12_C06_PURIFICATION_IDLE_TIERS[zoneId];
+  if (!tier) {
+    return noop('INVALID_ZONE', `未知净世挂机区域：${String(zoneId)}`);
+  }
+
+  reconcileV12C06SaveNormalization(state, ts);
+  const c06 = ensureV12C06State(state);
+  const idle = c06.purificationIdle;
+
+  // Fail-closed: if certification was forged/revoked, terminate immediately with zero yield
+  if (!c06.zoneAuth[zoneId]?.purificationIdleCert) {
+    idle.activeMapId = null;
+    state.activity = { type: 'idle' };
+    return noop(
+      'PURIFICATION_IDLE_CERT_MISSING',
+      `缺少【${zoneId}】真实净世挂机认证，已终止挂机且不发放收益。`,
+      zoneId
+    );
+  }
+
+  if (idle.activeMapId !== zoneId) {
+    return noop('NOT_ACTIVE', '净世挂机状态与当前活动槽不一致。', zoneId);
+  }
+
+  const anchorMs = Math.max(
+    idle.startedAt ?? 0,
+    idle.lastWatermarkAt ?? 0,
+    state.activity.startedAt ?? 0
+  );
+  // Clock rollback protection: never settle when ts <= anchorMs
+  if (ts <= anchorMs) {
+    return noop('NO_FULL_CYCLE', '时钟未向前推进，无需结算。', zoneId);
+  }
+
+  const rawElapsedSec = Math.floor((ts - anchorMs) / 1000);
+  const maxOfflineSec =
+    params.maxSeconds ?? V12_C06_INTEGER_SETTLEMENT_AUTHORITY.singleOfflineMaxHours * 3600;
+  const cappedBy24h = params.source === 'offline' && rawElapsedSec > maxOfflineSec;
+  const effectiveSec =
+    params.source === 'offline' ? Math.min(rawElapsedSec, maxOfflineSec) : rawElapsedSec;
+
+  const cycleSec = V12_C06_INTEGER_SETTLEMENT_AUTHORITY.cycleSec;
+  const denom = V12_C06_INTEGER_SETTLEMENT_AUTHORITY.denominator;
+  const settledCycles = Math.floor(effectiveSec / cycleSec);
+
+  if (settledCycles <= 0) {
+    return noop('NO_FULL_CYCLE', `累计时长不足 ${cycleSec} 秒，暂不结算。`, zoneId);
+  }
+
+  // Exact integer arithmetic with remainder conservation (denominator = 60)
+  const prevRem =
+    typeof idle.remainderNum === 'number' &&
+    Number.isSafeInteger(idle.remainderNum) &&
+    idle.remainderNum >= 0 &&
+    idle.remainderNum < denom
+      ? idle.remainderNum
+      : 0;
+  const totalRemNum = prevRem + settledCycles * tier.remainderNum;
+  const carryUnits = Math.floor(totalRemNum / denom);
+  const nextRem = totalRemNum % denom;
+  const totalUnits = settledCycles * tier.wholeUnitsPerCycle + carryUnits;
+
+  const prevMatRem =
+    typeof idle.materialRemainderNum === 'number' &&
+    Number.isSafeInteger(idle.materialRemainderNum) &&
+    idle.materialRemainderNum >= 0 &&
+    idle.materialRemainderNum < denom
+      ? idle.materialRemainderNum
+      : 0;
+  const totalMatNum = prevMatRem + settledCycles * tier.idleMatPerHour;
+  const matQty = Math.floor(totalMatNum / denom);
+  const nextMatRem = totalMatNum % denom;
+
+  if (!Number.isSafeInteger(totalUnits) || totalUnits <= 0) {
+    return noop('OVERFLOW_GUARD', '净世挂机结算单位超出安全整数范围。', zoneId);
+  }
+
+  const batchId = `c06_idle_${zoneId}_${anchorMs}_${settledCycles}`;
+  const txKey = `c06_idle:${zoneId}:${anchorMs}:${settledCycles}:${totalUnits}`;
+
+  idle.settledBatchIds = idle.settledBatchIds ?? [];
+  if (idle.settledBatchIds.includes(batchId)) {
+    return noop('ALREADY_SETTLED', `挂机批次 ${batchId} 已结算，禁止重复入账。`, zoneId);
+  }
+
+  // Atomic pre-validation of inventory BEFORE mutating unified ledger or watermarks
+  const matGrants: V12C06MaterialGrant[] =
+    matQty > 0 ? [{ itemId: tier.materialId, quantity: matQty }] : [];
+  const invCheck = canCommitMaterialBundle(
+    state,
+    matGrants,
+    params.inventorySlotCap ?? V12_C06_INVENTORY_SLOT_CAP
+  );
+  if (!invCheck.ok) {
+    return noop(
+      'INVENTORY_FULL_OR_INVALID',
+      invCheck.reason ?? '背包已满，已中止净世挂机结算以免丢失材料。',
+      zoneId
+    );
+  }
+
+  const creditRes = creditV12C06UnifiedPrimordialRewardUnits(state, {
+    txKey,
+    sourceId: tier.idleRewardSourceId,
+    units: totalUnits,
+    isOnce: false,
+    now: ts,
+    allowOfflinePurificationIdle: params.source === 'offline',
+  });
+  if (!creditRes.ok) {
+    return noop(creditRes.reasonCode, creditRes.message, zoneId);
+  }
+
+  if (matQty > 0) {
+    addItemToInventory(state, tier.materialId, matQty);
+  }
+
+  // Advance monotonic watermark & remainders atomically
+  const exactSettledWatermark = anchorMs + settledCycles * cycleSec * 1000;
+  idle.lastWatermarkAt =
+    params.source === 'offline' ? Math.max(exactSettledWatermark, ts) : exactSettledWatermark;
+  idle.remainderNum = nextRem;
+  idle.materialRemainderNum = nextMatRem;
+  idle.settledCyclesTotal = (idle.settledCyclesTotal ?? 0) + settledCycles;
+  idle.settledUnitsTotal = (idle.settledUnitsTotal ?? 0) + totalUnits;
+  idle.settledBatchIds.push(batchId);
+  if (idle.settledBatchIds.length > C06_IDLE_BATCH_HISTORY_CAP) {
+    idle.settledBatchIds = idle.settledBatchIds.slice(-C06_IDLE_BATCH_HISTORY_CAP);
+  }
+
+  return {
+    ok: true,
+    settled: true,
+    zoneId,
+    source: params.source,
+    batchId,
+    txKey,
+    settledCycles,
+    creditedUnits: totalUnits,
+    creditedPoints: totalUnits / V12_C06_INTEGER_SETTLEMENT_AUTHORITY.unitsPerPoint,
+    remainderNum: nextRem,
+    materialItemId: tier.materialId,
+    materialsGranted: matQty,
+    materialRemainderNum: nextMatRem,
+    cappedBy24h,
+    reasonCode: 'SETTLED',
+    message: `净世挂机【${zoneId}】已结算 ${settledCycles} 周期：本源属性 +${
+      totalUnits / V12_C06_INTEGER_SETTLEMENT_AUTHORITY.unitsPerPoint
+    } 点${matQty > 0 ? `，${ITEMS[tier.materialId]?.name ?? tier.materialId} x${matQty}` : ''}${
+      cappedBy24h ? '（单次离线已按 24 小时上限封顶）' : ''
+    }。`,
+  };
+}
+
+/**
+ * Stop Purification Idle cleanly, first settling any completed 60-second online cycles.
+ */
+export function stopV12C06PurificationIdle(
+  state: GameState,
+  now?: number
+): {
+  ok: boolean;
+  settlement?: V12C06PurificationIdleSettlementResult;
+  reason: string;
+} {
+  const ts = now ?? getDeterministicStateNow(state);
+  let settlement: V12C06PurificationIdleSettlementResult | undefined;
+  if (state.activity.type === 'c06_purification_idle') {
+    settlement = settleV12C06PurificationIdleCycles(state, { now: ts, source: 'online' });
+  }
+  const c06 = state.volume12?.c06;
+  if (c06) {
+    c06.purificationIdle.activeMapId = null;
+  }
+  if (state.activity.type === 'c06_purification_idle') {
+    state.activity = { type: 'idle' };
+  }
+  return {
+    ok: true,
+    settlement,
+    reason: settlement?.settled
+      ? `已停止净世挂机并完成尾段结算：${settlement.message}`
+      : '已停止净世挂机。',
+  };
+}
+
+/**
+ * Settle an online victory against a C06 residual enemy (16 types) or region boss (4 bosses).
+ * Must be called from production `handleMonsterDefeated` AFTER `codex.monsters` & `defeatedBosses`
+ * have been recorded for this kill.
+ */
+export function settleV12C06CombatVictory(
+  state: GameState,
+  params: {
+    monsterId: string;
+    now?: number;
+    rng?: () => number;
+    inventorySlotCap?: number;
+  }
+): V12C06CombatVictorySettlementResult {
+  const ts = params.now ?? getDeterministicStateNow(state);
+  const rng = params.rng ?? Math.random;
+
+  if (isV12C06ResidualEnemyId(params.monsterId)) {
+    const cfg = V12_C06_RESIDUAL_REWARD_MAP[params.monsterId];
+    const access = checkV12C06CombatAccess(state, params.monsterId, ts);
+    if (!access.allowed) {
+      return {
+        ok: false,
+        entityKind: 'residual_enemy',
+        monsterId: params.monsterId,
+        zoneId: cfg.zoneId,
+        isFirstBossClear: false,
+        creditedUnits: 0,
+        creditedPoints: 0,
+        materialsGranted: [],
+        unlockedIdleCert: false,
+        reasonCode: access.reasonCode,
+        message: access.reason,
+      };
+    }
+
+    const killSeq = Math.max(1, state.codex?.monsters?.[params.monsterId] ?? 1);
+    const txKey = `c06_kill:${cfg.rewardSourceId}:${ts}:${killSeq}`;
+    const baseQty = Math.floor(cfg.materialDropExpectedPerKill);
+    const frac = cfg.materialDropExpectedPerKill - baseQty;
+    const matQty = baseQty + (frac > 0 && rng() < frac ? 1 : 0);
+    const matGrants: V12C06MaterialGrant[] =
+      matQty > 0 ? [{ itemId: cfg.primaryMaterialId, quantity: matQty }] : [];
+
+    const res = settleV12C06UnifiedRewardSource(state, {
+      sourceId: cfg.rewardSourceId,
+      txKey,
+      proofVerified: true,
+      overrideUnits: cfg.unitsPerKill,
+      materialGrants: matGrants,
+      inventorySlotCap: params.inventorySlotCap,
+      now: ts,
+    });
+
+    return {
+      ok: res.ok,
+      entityKind: 'residual_enemy',
+      monsterId: params.monsterId,
+      zoneId: cfg.zoneId,
+      isFirstBossClear: false,
+      creditedUnits: res.creditedUnits,
+      creditedPoints: res.creditedPoints,
+      materialsGranted: res.materialsGranted,
+      unlockedIdleCert: false,
+      reasonCode: res.reasonCode,
+      message: res.message,
+    };
+  }
+
+  if (isV12C06RegionBossId(params.monsterId)) {
+    const bossId = params.monsterId as Volume12C06RegionBossId;
+    const zoneId = V12_C06_REGION_BOSS_ZONE_MAP[bossId];
+    const tier = V12_C06_PURIFICATION_IDLE_TIERS[zoneId];
+    const access = checkV12C06CombatAccess(state, bossId, ts);
+    if (!access.allowed) {
+      return {
+        ok: false,
+        entityKind: 'region_boss',
+        monsterId: bossId,
+        zoneId,
+        isFirstBossClear: false,
+        creditedUnits: 0,
+        creditedPoints: 0,
+        materialsGranted: [],
+        unlockedIdleCert: false,
+        reasonCode: access.reasonCode,
+        message: access.reason,
+      };
+    }
+
+    const c06 = ensureV12C06State(state);
+    const sourceId = tier.bossRewardSourceId;
+    const alreadyClaimed = c06.claimedC06OnceRewardIds.includes(sourceId);
+
+    c06.regionBossVictories = c06.regionBossVictories ?? {};
+    const prevRec = c06.regionBossVictories[bossId];
+
+    if (alreadyClaimed) {
+      c06.regionBossVictories[bossId] = {
+        firstDefeatedAt: prevRec?.firstDefeatedAt ?? ts,
+        lastDefeatedAt: ts,
+        killCount: (prevRec?.killCount ?? 1) + 1,
+      };
+      reconcileV12C06SaveNormalization(state, ts);
+      return {
+        ok: true,
+        entityKind: 'region_boss',
+        monsterId: bossId,
+        zoneId,
+        isFirstBossClear: false,
+        creditedUnits: 0,
+        creditedPoints: 0,
+        materialsGranted: [],
+        unlockedIdleCert: false,
+        reasonCode: 'REPEAT_CLEAR_NO_DUPLICATE_FIRST_REWARD',
+        message: `再次击败区域首领【${VOLUME12_C06_MONSTERS[bossId]?.name ?? bossId}】（首通奖励已领取，不重复发放）。`,
+      };
+    }
+
+    const res = settleV12C06UnifiedRewardSource(state, {
+      sourceId,
+      txKey: `c06_once:${sourceId}`,
+      proofVerified: true,
+      materialGrants: [{ itemId: tier.materialId, quantity: tier.bossFirstKillMat }],
+      inventorySlotCap: params.inventorySlotCap,
+      now: ts,
+    });
+
+    if (!res.ok) {
+      return {
+        ok: false,
+        entityKind: 'region_boss',
+        monsterId: bossId,
+        zoneId,
+        isFirstBossClear: true,
+        creditedUnits: 0,
+        creditedPoints: 0,
+        materialsGranted: [],
+        unlockedIdleCert: false,
+        reasonCode: res.reasonCode,
+        message: res.message,
+      };
+    }
+
+    c06.regionBossVictories[bossId] = {
+      firstDefeatedAt: ts,
+      lastDefeatedAt: ts,
+      killCount: (prevRec?.killCount ?? 0) + 1,
+    };
+
+    // Re-normalize so `zoneAuth[zoneId].purificationIdleCert`, `bossDefeatedRecord`,
+    // and next zone's `zoneAccess`/`zoneCombat` unlock immediately!
+    reconcileV12C06SaveNormalization(state, ts);
+
+    return {
+      ok: true,
+      entityKind: 'region_boss',
+      monsterId: bossId,
+      zoneId,
+      isFirstBossClear: true,
+      creditedUnits: res.creditedUnits,
+      creditedPoints: res.creditedPoints,
+      materialsGranted: res.materialsGranted,
+      unlockedIdleCert: Boolean(c06.zoneAuth[zoneId]?.purificationIdleCert),
+      reasonCode: 'BOSS_FIRST_CLEAR_SETTLED',
+      message: `首次击败【${zoneId}】区域首领【${
+        VOLUME12_C06_MONSTERS[bossId]?.name ?? bossId
+      }】：本源属性 +${res.creditedPoints} 点，获得 ${
+        ITEMS[tier.materialId]?.name ?? tier.materialId
+      } x${tier.bossFirstKillMat}，已解锁【${zoneId}】净世挂机认证！`,
+    };
+  }
+
+  return {
+    ok: false,
+    entityKind: 'none',
+    monsterId: params.monsterId,
+    zoneId: null,
+    isFirstBossClear: false,
+    creditedUnits: 0,
+    creditedPoints: 0,
+    materialsGranted: [],
+    unlockedIdleCert: false,
+    reasonCode: 'NOT_C06_ENTITY',
+    message: '非 C06 净化战斗实体。',
+  };
+}
+
+/**
+ * Structured overview for the minimal usable Purification Idle / Battle / Region Boss UI.
+ */
+export function getV12C06PurificationOverview(state: GameState, now?: number) {
+  const ts = now ?? getDeterministicStateNow(state);
+  const eligibility = hasVerifiedV12C06TrueEndingEligibility(state);
+  const c06 = state.volume12?.c06;
+  const defeatedSet = new Set(state.defeatedBosses ?? []);
+
+  const zones = C06_PURIFICATION_ZONES.map((zoneId) => {
+    const tier = V12_C06_PURIFICATION_IDLE_TIERS[zoneId];
+    const auth = c06?.zoneAuth?.[zoneId] ?? {
+      zoneAccess: false,
+      zoneCombat: false,
+      purificationIdleCert: false,
+      bossDefeatedRecord: false,
+    };
+    const boss = VOLUME12_C06_MONSTERS[tier.bossId];
+    const mech = V12_C06_REGION_BOSS_MECH_MAP[tier.bossId];
+    const residuals = V12_C06_RESIDUAL_ENEMY_IDS.filter(
+      (id) => V12_C06_RESIDUAL_REWARD_MAP[id]?.zoneId === zoneId
+    ).map((id) => ({
+      monster: VOLUME12_C06_MONSTERS[id],
+      reward: V12_C06_RESIDUAL_REWARD_MAP[id],
+      kills: state.codex?.monsters?.[id] ?? 0,
+    }));
+    const bossKills = state.codex?.monsters?.[tier.bossId] ?? 0;
+    const bossDefeated = defeatedSet.has(tier.bossId) && bossKills > 0;
+    const firstClearSourceId = tier.bossRewardSourceId;
+    const firstClearRow = V12_C06_REWARD_ROW_MAP[firstClearSourceId];
+
+    return {
+      zoneId,
+      tier,
+      auth,
+      boss,
+      mech,
+      bossKills,
+      bossDefeated,
+      bossFirstClearPoints: firstClearRow?.oneTimePoints ?? tier.bossFirstClearPoints,
+      bossFirstClearClaimed: Boolean(c06?.claimedC06OnceRewardIds?.includes(firstClearSourceId)),
+      residuals,
+      isCurrentIdleZone:
+        state.activity.type === 'c06_purification_idle' && state.activity.zoneId === zoneId,
+    };
+  });
+
+  return {
+    eligibility,
+    now: ts,
+    zones,
+    idleState: c06?.purificationIdle ?? null,
+    activeActivity: state.activity,
+    activeBossMech: state.combat?.c06Mech ?? null,
+    totalRegionBossIds: V12_C06_REGION_BOSS_IDS.length,
+    totalResidualEnemyIds: V12_C06_RESIDUAL_ENEMY_IDS.length,
+    moduleWiring: V12_C06_MODULE_WIRING,
   };
 }

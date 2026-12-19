@@ -43,6 +43,8 @@ import {
   completeV12C06Quest,
   discoverV12C06HiddenNode,
   startV12C06ExplorationNode,
+  startV12C06PurificationIdle,
+  stopV12C06PurificationIdle,
   submitV12C06PuzzleStageAnswer,
   travelToV12C06Map,
 } from './game/systems/volume12Content06System';
@@ -4776,6 +4778,36 @@ export default function App() {
                 const res = submitV12C06PuzzleStageAnswer(d, puzzleId, stageIndex, optionIndex, Date.now());
                 if (res.ok) persistIfFormal(d);
                 showToast(res.feedback);
+              });
+              soundEngine.playClick();
+            }}
+            onStartC06PurificationIdle={(zoneId) => {
+              mutateGame((d) => {
+                const res = startV12C06PurificationIdle(d, zoneId, Date.now(), {
+                  replaceExistingActivity: true,
+                });
+                if (res.ok) persistIfFormal(d);
+                showToast(res.reason);
+              });
+              soundEngine.playClick();
+            }}
+            onStopC06PurificationIdle={() => {
+              mutateGame((d) => {
+                const res = stopV12C06PurificationIdle(d, Date.now());
+                if (res.ok) persistIfFormal(d);
+                showToast(res.reason);
+              });
+              soundEngine.playClick();
+            }}
+            onStartC06Combat={(mapId, monsterId) => {
+              mutateGame((d) => {
+                const res = startCombatActivity(d, mapId, monsterId, true, Date.now());
+                if (res.ok) {
+                  persistIfFormal(d);
+                  showToast(`已迎战【${MONSTERS[monsterId]?.name ?? monsterId}】。`);
+                } else {
+                  showToast(res.reason ?? '无法发起净世战斗。');
+                }
               });
               soundEngine.playClick();
             }}
