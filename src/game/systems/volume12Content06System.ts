@@ -21,6 +21,7 @@ import {
   V12_C06_MAP_CODE_TO_ID,
   V12_C06_MAP_DESCRIPTOR_MAP,
   V12_C06_MAP_IDS,
+  V12_C06_MATERIAL_ECONOMY_R1_INTEGRITY,
   V12_C06_NODE_MAP,
   V12_C06_PURIFICATION_IDLE_TIERS,
   V12_C06_PUZZLE_MAP,
@@ -43,6 +44,7 @@ import {
   getV12C06UnifiedRewardRegistry,
   isV12C06RegionBossId,
   isV12C06ResidualEnemyId,
+  validateV12C06MaterialEconomyAmendmentR1,
   type V12C06FrozenRewardRow,
 } from '../data/volume12Content06FrozenData';
 import { ITEMS } from '../data/items';
@@ -1743,6 +1745,7 @@ export function settleV12C06CombatVictory(
     now?: number;
     rng?: () => number;
     inventorySlotCap?: number;
+    amendmentOverrideForIntegrityTest?: unknown;
   }
 ): V12C06CombatVictorySettlementResult {
   const ts = params.now ?? getDeterministicStateNow(state);
@@ -1750,6 +1753,32 @@ export function settleV12C06CombatVictory(
 
   if (isV12C06ResidualEnemyId(params.monsterId)) {
     const cfg = V12_C06_RESIDUAL_REWARD_MAP[params.monsterId];
+    const integrity =
+      params.amendmentOverrideForIntegrityTest !== undefined
+        ? validateV12C06MaterialEconomyAmendmentR1(params.amendmentOverrideForIntegrityTest)
+        : V12_C06_MATERIAL_ECONOMY_R1_INTEGRITY;
+    if (
+      !integrity.ok ||
+      !cfg ||
+      !Number.isFinite(cfg.materialDropExpectedPerKill) ||
+      cfg.materialDropExpectedPerKill <= 0 ||
+      cfg.materialDropExpectedPerKill >= 1
+    ) {
+      return {
+        ok: false,
+        entityKind: 'residual_enemy',
+        monsterId: params.monsterId,
+        zoneId: cfg?.zoneId ?? null,
+        isFirstBossClear: false,
+        creditedUnits: 0,
+        creditedPoints: 0,
+        materialsGranted: [],
+        unlockedIdleCert: false,
+        reasonCode: 'AMENDMENT_R1_INTEGRITY_FAILED',
+        message: 'C06 材料经济冻结勘误（R1）校验未通过，已阻断残余敌人材料结算（禁止回退旧高掉落）。',
+      };
+    }
+
     const access = checkV12C06CombatAccess(state, params.monsterId, ts);
     if (!access.allowed) {
       return {
@@ -1769,9 +1798,9 @@ export function settleV12C06CombatVictory(
 
     const killSeq = Math.max(1, state.codex?.monsters?.[params.monsterId] ?? 1);
     const txKey = `c06_kill:${cfg.rewardSourceId}:${ts}:${killSeq}`;
-    const baseQty = Math.floor(cfg.materialDropExpectedPerKill);
-    const frac = cfg.materialDropExpectedPerKill - baseQty;
-    const matQty = baseQty + (frac > 0 && rng() < frac ? 1 : 0);
+    // WP-R02 / WP-R04: Pure Bernoulli (0 or 1) settlement using R1 effective probability;
+    // NO minimum 1 floor, NO /100 scaling, NO dynamic decay/cap.
+    const matQty = rng() < cfg.materialDropExpectedPerKill ? 1 : 0;
     const matGrants: V12C06MaterialGrant[] =
       matQty > 0 ? [{ itemId: cfg.primaryMaterialId, quantity: matQty }] : [];
 

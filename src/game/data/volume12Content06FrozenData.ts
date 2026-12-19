@@ -30,6 +30,8 @@ import frozen33Achievements from '../../../docs/design/volume12/content06/frozen
 import frozen35SaveAuth from '../../../docs/design/volume12/content06/frozen/35-save-and-settlement-authority-config.json';
 import frozen37IdRecon from '../../../docs/design/volume12/content06/frozen/37-production-id-reconciliation.json';
 import frozen40Validation from '../../../docs/design/volume12/content06/frozen/40-frozen-config-validation-report.json';
+import amendment01Correction from '../../../docs/design/volume12/content06/amendments/01-material-economy-correction-r1.json';
+import amendment02DropAuthority from '../../../docs/design/volume12/content06/amendments/02-material-drop-authority-r1.json';
 
 import type {
   ExplorationNodeDefinition,
@@ -47,6 +49,8 @@ import type {
 } from '../types';
 
 export const V12_C06_FROZEN_CONFIG_VERSION: Volume12C06ConfigVersion = 'v12.c06.frozen.1.0.0';
+export const V12_C06_EFFECTIVE_CONFIG_VERSION = 'v12.c06.frozen.1.0.1' as const;
+export const V12_C06_MATERIAL_ECONOMY_AMENDMENT_ID = 'v12.c06.frozen.amendment.r1' as const;
 export const V12_C06_LEGACY_COPPER_COFFIN_BOSS_ID = 'special_boss_copper_coffin_lord' as const;
 export const V12_C06_LEGACY_COPPER_COFFIN_MAP_ID = 'endgame_beyond_jidao_domain' as const;
 
@@ -858,6 +862,29 @@ export const V12_C06_INTEGER_SETTLEMENT_AUTHORITY = Object.freeze({
   onlineEqualsOfflineRate: frozen12Idle.onlineEqualsOfflineRate,
 });
 
+export interface V12C06MaterialEconomyAmendmentEntry {
+  monsterId: string;
+  name: string;
+  zoneId: Volume12C06PurificationZoneId;
+  category: 'normal' | 'elite';
+  primaryMaterialId: string;
+  frozenTtkSec: number;
+  respawnSec: number;
+  originalMaterialDropExpectedPerKill: number;
+  amendedMaterialDropExpectedPerKill: number;
+}
+
+export interface V12C06MaterialEconomyR1IntegrityResult {
+  ok: boolean;
+  reasonCode: 'OK' | 'AMENDMENT_R1_INTEGRITY_FAILED';
+  baseFrozenConfigVersion: string;
+  effectiveConfigVersion: string;
+  amendmentId: string;
+  expectedBaseSourceSha256: string;
+  actualBaseSourceSha256: string | null;
+  errors: readonly string[];
+}
+
 export interface V12C06ResidualEnemyRewardConfig {
   monsterId: string;
   name: string;
@@ -866,27 +893,173 @@ export interface V12C06ResidualEnemyRewardConfig {
   unitsPerKill: number;
   pointsPerKill: number;
   primaryMaterialId: string;
+  originalMaterialDropExpectedPerKill: number;
+  amendedMaterialDropExpectedPerKill: number;
   materialDropExpectedPerKill: number;
+  effectiveConfigVersion: typeof V12_C06_EFFECTIVE_CONFIG_VERSION;
+  amendmentId: typeof V12_C06_MATERIAL_ECONOMY_AMENDMENT_ID;
+  dropModel: 'bernoulli_0_or_1';
 }
 
-const RESIDUAL_ENEMY_REWARD_LIST: readonly V12C06ResidualEnemyRewardConfig[] = Object.freeze([
-  { monsterId: 'c06_mob_ember_wisp', name: '余烬游魂', zoneId: 'EX-01', rewardSourceId: 'c06_rew_kill_c06_mob_ember_wisp', unitsPerKill: 18, pointsPerKill: 1.8, primaryMaterialId: 'mat_v12_c06_purification_essence', materialDropExpectedPerKill: 1 },
-  { monsterId: 'c06_mob_dark_remnant_spirit', name: '黑暗残灵', zoneId: 'EX-01', rewardSourceId: 'c06_rew_kill_c06_mob_dark_remnant_spirit', unitsPerKill: 28, pointsPerKill: 2.8, primaryMaterialId: 'mat_v12_c06_purification_essence', materialDropExpectedPerKill: 1.45 },
-  { monsterId: 'c06_mob_shattered_acolyte', name: '破碎祭徒', zoneId: 'EX-01', rewardSourceId: 'c06_rew_kill_c06_mob_shattered_acolyte', unitsPerKill: 54, pointsPerKill: 5.4, primaryMaterialId: 'mat_v12_c06_purification_essence', materialDropExpectedPerKill: 2.8 },
-  { monsterId: 'c06_elite_origin_devourer_shade', name: '噬源魔影', zoneId: 'EX-01', rewardSourceId: 'c06_rew_kill_c06_elite_origin_devourer_shade', unitsPerKill: 75, pointsPerKill: 7.5, primaryMaterialId: 'mat_v12_c06_purification_essence', materialDropExpectedPerKill: 4.5 },
-  { monsterId: 'c06_mob_era_wreckage', name: '纪元残骸', zoneId: 'EX-02', rewardSourceId: 'c06_rew_kill_c06_mob_era_wreckage', unitsPerKill: 25, pointsPerKill: 2.5, primaryMaterialId: 'mat_v12_c06_era_origin_shard', materialDropExpectedPerKill: 1 },
-  { monsterId: 'c06_mob_myriad_corroder', name: '万界蚀灵', zoneId: 'EX-02', rewardSourceId: 'c06_rew_kill_c06_mob_myriad_corroder', unitsPerKill: 36, pointsPerKill: 3.6, primaryMaterialId: 'mat_v12_c06_era_origin_shard', materialDropExpectedPerKill: 1.45 },
-  { monsterId: 'c06_mob_severed_realm_general', name: '断界魔将', zoneId: 'EX-02', rewardSourceId: 'c06_rew_kill_c06_mob_severed_realm_general', unitsPerKill: 73, pointsPerKill: 7.3, primaryMaterialId: 'mat_v12_c06_era_origin_shard', materialDropExpectedPerKill: 2.8 },
-  { monsterId: 'c06_elite_sunken_dao_shadow', name: '沉沦道影', zoneId: 'EX-02', rewardSourceId: 'c06_rew_kill_c06_elite_sunken_dao_shadow', unitsPerKill: 101, pointsPerKill: 10.1, primaryMaterialId: 'mat_v12_c06_era_origin_shard', materialDropExpectedPerKill: 4.5 },
-  { monsterId: 'c06_mob_primordial_remnant_mass', name: '原初残质', zoneId: 'EX-03', rewardSourceId: 'c06_rew_kill_c06_mob_primordial_remnant_mass', unitsPerKill: 34, pointsPerKill: 3.4, primaryMaterialId: 'mat_v12_c06_primordial_law_crystal', materialDropExpectedPerKill: 1 },
-  { monsterId: 'c06_mob_guixu_devourer', name: '归墟噬灵', zoneId: 'EX-03', rewardSourceId: 'c06_rew_kill_c06_mob_guixu_devourer', unitsPerKill: 53, pointsPerKill: 5.3, primaryMaterialId: 'mat_v12_c06_primordial_law_crystal', materialDropExpectedPerKill: 1.45 },
-  { monsterId: 'c06_mob_ownerless_law', name: '无主法则', zoneId: 'EX-03', rewardSourceId: 'c06_rew_kill_c06_mob_ownerless_law', unitsPerKill: 106, pointsPerKill: 10.6, primaryMaterialId: 'mat_v12_c06_primordial_law_crystal', materialDropExpectedPerKill: 2.8 },
-  { monsterId: 'c06_elite_chaos_dao_husk', name: '混沌道骸', zoneId: 'EX-03', rewardSourceId: 'c06_rew_kill_c06_elite_chaos_dao_husk', unitsPerKill: 148, pointsPerKill: 14.8, primaryMaterialId: 'mat_v12_c06_primordial_law_crystal', materialDropExpectedPerKill: 4.5 },
-  { monsterId: 'c06_mob_myriad_dao_echo', name: '万道残响', zoneId: 'EX-04', rewardSourceId: 'c06_rew_kill_c06_mob_myriad_dao_echo', unitsPerKill: 50, pointsPerKill: 5, primaryMaterialId: 'mat_v12_c06_wan_dao_crystal', materialDropExpectedPerKill: 1 },
-  { monsterId: 'c06_mob_annihilation_law_spirit', name: '寂灭法灵', zoneId: 'EX-04', rewardSourceId: 'c06_rew_kill_c06_mob_annihilation_law_spirit', unitsPerKill: 77, pointsPerKill: 7.7, primaryMaterialId: 'mat_v12_c06_wan_dao_crystal', materialDropExpectedPerKill: 1.45 },
-  { monsterId: 'c06_mob_disordered_origin', name: '无序本源', zoneId: 'EX-04', rewardSourceId: 'c06_rew_kill_c06_mob_disordered_origin', unitsPerKill: 154, pointsPerKill: 15.4, primaryMaterialId: 'mat_v12_c06_wan_dao_crystal', materialDropExpectedPerKill: 2.8 },
-  { monsterId: 'c06_elite_terminus_dao_shadow', name: '终焉道影', zoneId: 'EX-04', rewardSourceId: 'c06_rew_kill_c06_elite_terminus_dao_shadow', unitsPerKill: 215, pointsPerKill: 21.5, primaryMaterialId: 'mat_v12_c06_wan_dao_crystal', materialDropExpectedPerKill: 4.5 },
+const FROZEN_15_MANIFEST_ENTRY = frozen40Validation.sha256Manifest.find(
+  (entry) => entry.file === '15-residual-enemy-registry.json'
+);
+const EXPECTED_FROZEN_15_SHA256 = FROZEN_15_MANIFEST_ENTRY?.sha256 ?? '';
+
+/**
+ * WP-R04: Fail-closed integrity validator for incremental frozen amendment R1.
+ * If the amendment payload is missing, malformed, has a mismatched base SHA-256,
+ * or contains any drop probability outside (0, 1), callers MUST block residual
+ * material settlement rather than silently falling back to original high drops.
+ */
+export function validateV12C06MaterialEconomyAmendmentR1(
+  payload: unknown = amendment02DropAuthority
+): V12C06MaterialEconomyR1IntegrityResult {
+  const errors: string[] = [];
+  if (!payload || typeof payload !== 'object') {
+    return Object.freeze({
+      ok: false,
+      reasonCode: 'AMENDMENT_R1_INTEGRITY_FAILED',
+      baseFrozenConfigVersion: V12_C06_FROZEN_CONFIG_VERSION,
+      effectiveConfigVersion: V12_C06_EFFECTIVE_CONFIG_VERSION,
+      amendmentId: V12_C06_MATERIAL_ECONOMY_AMENDMENT_ID,
+      expectedBaseSourceSha256: EXPECTED_FROZEN_15_SHA256,
+      actualBaseSourceSha256: null,
+      errors: Object.freeze(['Amendment R1 payload is missing or non-object.']),
+    });
+  }
+  const obj = payload as Record<string, unknown>;
+  if (obj.amendmentId !== V12_C06_MATERIAL_ECONOMY_AMENDMENT_ID) {
+    errors.push(`Unexpected amendmentId: ${String(obj.amendmentId)}`);
+  }
+  if (obj.baseFrozenConfigVersion !== V12_C06_FROZEN_CONFIG_VERSION) {
+    errors.push(`Unexpected baseFrozenConfigVersion: ${String(obj.baseFrozenConfigVersion)}`);
+  }
+  if (obj.effectiveConfigVersion !== V12_C06_EFFECTIVE_CONFIG_VERSION) {
+    errors.push(`Unexpected effectiveConfigVersion: ${String(obj.effectiveConfigVersion)}`);
+  }
+  if (obj.dropRule !== 'bernoulli_0_or_1') {
+    errors.push(`Unexpected dropRule: ${String(obj.dropRule)}`);
+  }
+  const actualSha = typeof obj.baseFrozenSourceSha256 === 'string' ? obj.baseFrozenSourceSha256 : null;
+  if (!EXPECTED_FROZEN_15_SHA256 || actualSha !== EXPECTED_FROZEN_15_SHA256) {
+    errors.push(`Base frozen 15 SHA-256 mismatch: expected=${EXPECTED_FROZEN_15_SHA256}, actual=${String(actualSha)}`);
+  }
+  const entries = Array.isArray(obj.entries) ? (obj.entries as Record<string, unknown>[]) : null;
+  if (!entries || entries.length !== V12_C06_RESIDUAL_ENEMY_IDS.length) {
+    errors.push(`Expected ${V12_C06_RESIDUAL_ENEMY_IDS.length} entries, got ${entries ? entries.length : 0}`);
+  } else {
+    const seen = new Set<string>();
+    for (const raw of entries) {
+      const id = typeof raw?.monsterId === 'string' ? raw.monsterId : '';
+      if (!V12_C06_RESIDUAL_ENEMY_ID_SET.has(id)) {
+        errors.push(`Unknown residual monsterId in R1: ${id}`);
+        continue;
+      }
+      if (seen.has(id)) {
+        errors.push(`Duplicate monsterId in R1: ${id}`);
+        continue;
+      }
+      seen.add(id);
+      const p = raw.amendedMaterialDropExpectedPerKill;
+      if (typeof p !== 'number' || !Number.isFinite(p) || p <= 0 || p >= 1) {
+        errors.push(`Invalid amendedMaterialDropExpectedPerKill for ${id}: ${String(p)}`);
+      }
+    }
+    if (seen.size !== V12_C06_RESIDUAL_ENEMY_IDS.length) {
+      errors.push(`Incomplete residual enemy coverage: ${seen.size}/${V12_C06_RESIDUAL_ENEMY_IDS.length}`);
+    }
+  }
+  return Object.freeze({
+    ok: errors.length === 0,
+    reasonCode: errors.length === 0 ? 'OK' : 'AMENDMENT_R1_INTEGRITY_FAILED',
+    baseFrozenConfigVersion: V12_C06_FROZEN_CONFIG_VERSION,
+    effectiveConfigVersion: V12_C06_EFFECTIVE_CONFIG_VERSION,
+    amendmentId: V12_C06_MATERIAL_ECONOMY_AMENDMENT_ID,
+    expectedBaseSourceSha256: EXPECTED_FROZEN_15_SHA256,
+    actualBaseSourceSha256: actualSha,
+    errors: Object.freeze(errors),
+  });
+}
+
+export const V12_C06_MATERIAL_ECONOMY_R1_INTEGRITY: V12C06MaterialEconomyR1IntegrityResult =
+  validateV12C06MaterialEconomyAmendmentR1(amendment02DropAuthority);
+
+export function getV12C06MaterialEconomyAmendmentR1() {
+  return Object.freeze({
+    correction: amendment01Correction,
+    dropAuthority: amendment02DropAuthority,
+    integrity: V12_C06_MATERIAL_ECONOMY_R1_INTEGRITY,
+    baseFrozenConfigVersion: V12_C06_FROZEN_CONFIG_VERSION,
+    effectiveConfigVersion: V12_C06_EFFECTIVE_CONFIG_VERSION,
+    amendmentId: V12_C06_MATERIAL_ECONOMY_AMENDMENT_ID,
+  });
+}
+
+const AMENDMENT_R1_ENTRY_BY_ID: Readonly<Record<string, V12C06MaterialEconomyAmendmentEntry>> = Object.freeze(
+  Object.fromEntries(
+    amendment02DropAuthority.entries.map((e) => [
+      e.monsterId,
+      Object.freeze({
+        monsterId: e.monsterId,
+        name: e.name,
+        zoneId: e.zoneId as Volume12C06PurificationZoneId,
+        category: e.category as 'normal' | 'elite',
+        primaryMaterialId: e.primaryMaterialId,
+        frozenTtkSec: e.frozenTtkSec,
+        respawnSec: e.respawnSec,
+        originalMaterialDropExpectedPerKill: e.originalMaterialDropExpectedPerKill,
+        amendedMaterialDropExpectedPerKill: e.amendedMaterialDropExpectedPerKill,
+      }),
+    ])
+  )
+);
+
+const BASE_RESIDUAL_ENEMY_REWARD_BASE: readonly {
+  monsterId: string;
+  name: string;
+  zoneId: Volume12C06PurificationZoneId;
+  rewardSourceId: string;
+  unitsPerKill: number;
+  pointsPerKill: number;
+  primaryMaterialId: string;
+  originalMaterialDropExpectedPerKill: number;
+}[] = Object.freeze([
+  { monsterId: 'c06_mob_ember_wisp', name: '余烬游魂', zoneId: 'EX-01', rewardSourceId: 'c06_rew_kill_c06_mob_ember_wisp', unitsPerKill: 18, pointsPerKill: 1.8, primaryMaterialId: 'mat_v12_c06_purification_essence', originalMaterialDropExpectedPerKill: 1 },
+  { monsterId: 'c06_mob_dark_remnant_spirit', name: '黑暗残灵', zoneId: 'EX-01', rewardSourceId: 'c06_rew_kill_c06_mob_dark_remnant_spirit', unitsPerKill: 28, pointsPerKill: 2.8, primaryMaterialId: 'mat_v12_c06_purification_essence', originalMaterialDropExpectedPerKill: 1.45 },
+  { monsterId: 'c06_mob_shattered_acolyte', name: '破碎祭徒', zoneId: 'EX-01', rewardSourceId: 'c06_rew_kill_c06_mob_shattered_acolyte', unitsPerKill: 54, pointsPerKill: 5.4, primaryMaterialId: 'mat_v12_c06_purification_essence', originalMaterialDropExpectedPerKill: 2.8 },
+  { monsterId: 'c06_elite_origin_devourer_shade', name: '噬源魔影', zoneId: 'EX-01', rewardSourceId: 'c06_rew_kill_c06_elite_origin_devourer_shade', unitsPerKill: 75, pointsPerKill: 7.5, primaryMaterialId: 'mat_v12_c06_purification_essence', originalMaterialDropExpectedPerKill: 4.5 },
+  { monsterId: 'c06_mob_era_wreckage', name: '纪元残骸', zoneId: 'EX-02', rewardSourceId: 'c06_rew_kill_c06_mob_era_wreckage', unitsPerKill: 25, pointsPerKill: 2.5, primaryMaterialId: 'mat_v12_c06_era_origin_shard', originalMaterialDropExpectedPerKill: 1 },
+  { monsterId: 'c06_mob_myriad_corroder', name: '万界蚀灵', zoneId: 'EX-02', rewardSourceId: 'c06_rew_kill_c06_mob_myriad_corroder', unitsPerKill: 36, pointsPerKill: 3.6, primaryMaterialId: 'mat_v12_c06_era_origin_shard', originalMaterialDropExpectedPerKill: 1.45 },
+  { monsterId: 'c06_mob_severed_realm_general', name: '断界魔将', zoneId: 'EX-02', rewardSourceId: 'c06_rew_kill_c06_mob_severed_realm_general', unitsPerKill: 73, pointsPerKill: 7.3, primaryMaterialId: 'mat_v12_c06_era_origin_shard', originalMaterialDropExpectedPerKill: 2.8 },
+  { monsterId: 'c06_elite_sunken_dao_shadow', name: '沉沦道影', zoneId: 'EX-02', rewardSourceId: 'c06_rew_kill_c06_elite_sunken_dao_shadow', unitsPerKill: 101, pointsPerKill: 10.1, primaryMaterialId: 'mat_v12_c06_era_origin_shard', originalMaterialDropExpectedPerKill: 4.5 },
+  { monsterId: 'c06_mob_primordial_remnant_mass', name: '原初残质', zoneId: 'EX-03', rewardSourceId: 'c06_rew_kill_c06_mob_primordial_remnant_mass', unitsPerKill: 34, pointsPerKill: 3.4, primaryMaterialId: 'mat_v12_c06_primordial_law_crystal', originalMaterialDropExpectedPerKill: 1 },
+  { monsterId: 'c06_mob_guixu_devourer', name: '归墟噬灵', zoneId: 'EX-03', rewardSourceId: 'c06_rew_kill_c06_mob_guixu_devourer', unitsPerKill: 53, pointsPerKill: 5.3, primaryMaterialId: 'mat_v12_c06_primordial_law_crystal', originalMaterialDropExpectedPerKill: 1.45 },
+  { monsterId: 'c06_mob_ownerless_law', name: '无主法则', zoneId: 'EX-03', rewardSourceId: 'c06_rew_kill_c06_mob_ownerless_law', unitsPerKill: 106, pointsPerKill: 10.6, primaryMaterialId: 'mat_v12_c06_primordial_law_crystal', originalMaterialDropExpectedPerKill: 2.8 },
+  { monsterId: 'c06_elite_chaos_dao_husk', name: '混沌道骸', zoneId: 'EX-03', rewardSourceId: 'c06_rew_kill_c06_elite_chaos_dao_husk', unitsPerKill: 148, pointsPerKill: 14.8, primaryMaterialId: 'mat_v12_c06_primordial_law_crystal', originalMaterialDropExpectedPerKill: 4.5 },
+  { monsterId: 'c06_mob_myriad_dao_echo', name: '万道残响', zoneId: 'EX-04', rewardSourceId: 'c06_rew_kill_c06_mob_myriad_dao_echo', unitsPerKill: 50, pointsPerKill: 5, primaryMaterialId: 'mat_v12_c06_wan_dao_crystal', originalMaterialDropExpectedPerKill: 1 },
+  { monsterId: 'c06_mob_annihilation_law_spirit', name: '寂灭法灵', zoneId: 'EX-04', rewardSourceId: 'c06_rew_kill_c06_mob_annihilation_law_spirit', unitsPerKill: 77, pointsPerKill: 7.7, primaryMaterialId: 'mat_v12_c06_wan_dao_crystal', originalMaterialDropExpectedPerKill: 1.45 },
+  { monsterId: 'c06_mob_disordered_origin', name: '无序本源', zoneId: 'EX-04', rewardSourceId: 'c06_rew_kill_c06_mob_disordered_origin', unitsPerKill: 154, pointsPerKill: 15.4, primaryMaterialId: 'mat_v12_c06_wan_dao_crystal', originalMaterialDropExpectedPerKill: 2.8 },
+  { monsterId: 'c06_elite_terminus_dao_shadow', name: '终焉道影', zoneId: 'EX-04', rewardSourceId: 'c06_rew_kill_c06_elite_terminus_dao_shadow', unitsPerKill: 215, pointsPerKill: 21.5, primaryMaterialId: 'mat_v12_c06_wan_dao_crystal', originalMaterialDropExpectedPerKill: 4.5 },
 ]);
+
+const RESIDUAL_ENEMY_REWARD_LIST: readonly V12C06ResidualEnemyRewardConfig[] = Object.freeze(
+  BASE_RESIDUAL_ENEMY_REWARD_BASE.map((base) => {
+    const r1 = AMENDMENT_R1_ENTRY_BY_ID[base.monsterId];
+    const amended =
+      r1 && Number.isFinite(r1.amendedMaterialDropExpectedPerKill)
+        ? r1.amendedMaterialDropExpectedPerKill
+        : Number.NaN;
+    return Object.freeze({
+      ...base,
+      amendedMaterialDropExpectedPerKill: amended,
+      materialDropExpectedPerKill: amended,
+      effectiveConfigVersion: V12_C06_EFFECTIVE_CONFIG_VERSION,
+      amendmentId: V12_C06_MATERIAL_ECONOMY_AMENDMENT_ID,
+      dropModel: 'bernoulli_0_or_1' as const,
+    });
+  })
+);
 
 export const V12_C06_RESIDUAL_REWARD_MAP: Readonly<Record<string, V12C06ResidualEnemyRewardConfig>> =
   Object.freeze(Object.fromEntries(RESIDUAL_ENEMY_REWARD_LIST.map((r) => [r.monsterId, Object.freeze(r)])));

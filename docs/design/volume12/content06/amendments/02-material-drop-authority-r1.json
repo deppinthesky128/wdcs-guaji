@@ -1,0 +1,194 @@
+{
+  "schemaVersion": "1.0.0",
+  "amendmentId": "v12.c06.frozen.amendment.r1",
+  "baseFrozenConfigVersion": "v12.c06.frozen.1.0.0",
+  "effectiveConfigVersion": "v12.c06.frozen.1.0.1",
+  "baseFrozenSourceFile": "docs/design/volume12/content06/frozen/15-residual-enemy-registry.json",
+  "baseFrozenSourceSha256": "bcee7dbae4c6fecdd3f89d7e5ee01a1bec1e9ac62b14479953adfa14d436a0e4",
+  "dropRule": "bernoulli_0_or_1",
+  "totalEnemies": 16,
+  "zoneTargetsMatPerHour": {
+    "EX-01": 85,
+    "EX-02": 70,
+    "EX-03": 60,
+    "EX-04": 50
+  },
+  "entries": [
+    {
+      "monsterId": "c06_mob_ember_wisp",
+      "name": "余烬游魂",
+      "zoneId": "EX-01",
+      "category": "normal",
+      "primaryMaterialId": "mat_v12_c06_purification_essence",
+      "frozenTtkSec": 3.3,
+      "respawnSec": 1.5,
+      "originalMaterialDropExpectedPerKill": 1,
+      "amendedMaterialDropExpectedPerKill": 0.1133
+    },
+    {
+      "monsterId": "c06_mob_dark_remnant_spirit",
+      "name": "黑暗残灵",
+      "zoneId": "EX-01",
+      "category": "normal",
+      "primaryMaterialId": "mat_v12_c06_purification_essence",
+      "frozenTtkSec": 6.2,
+      "respawnSec": 1.5,
+      "originalMaterialDropExpectedPerKill": 1.45,
+      "amendedMaterialDropExpectedPerKill": 0.1818
+    },
+    {
+      "monsterId": "c06_mob_shattered_acolyte",
+      "name": "破碎祭徒",
+      "zoneId": "EX-01",
+      "category": "elite",
+      "primaryMaterialId": "mat_v12_c06_purification_essence",
+      "frozenTtkSec": 12.17,
+      "respawnSec": 3.0,
+      "originalMaterialDropExpectedPerKill": 2.8,
+      "amendedMaterialDropExpectedPerKill": 0.3582
+    },
+    {
+      "monsterId": "c06_elite_origin_devourer_shade",
+      "name": "噬源魔影",
+      "zoneId": "EX-01",
+      "category": "elite",
+      "primaryMaterialId": "mat_v12_c06_purification_essence",
+      "frozenTtkSec": 18.67,
+      "respawnSec": 3.0,
+      "originalMaterialDropExpectedPerKill": 4.5,
+      "amendedMaterialDropExpectedPerKill": 0.5117
+    },
+    {
+      "monsterId": "c06_mob_era_wreckage",
+      "name": "纪元残骸",
+      "zoneId": "EX-02",
+      "category": "normal",
+      "primaryMaterialId": "mat_v12_c06_era_origin_shard",
+      "frozenTtkSec": 3.3,
+      "respawnSec": 1.5,
+      "originalMaterialDropExpectedPerKill": 1,
+      "amendedMaterialDropExpectedPerKill": 0.0933
+    },
+    {
+      "monsterId": "c06_mob_myriad_corroder",
+      "name": "万界蚀灵",
+      "zoneId": "EX-02",
+      "category": "normal",
+      "primaryMaterialId": "mat_v12_c06_era_origin_shard",
+      "frozenTtkSec": 5.87,
+      "respawnSec": 1.5,
+      "originalMaterialDropExpectedPerKill": 1.45,
+      "amendedMaterialDropExpectedPerKill": 0.1433
+    },
+    {
+      "monsterId": "c06_mob_severed_realm_general",
+      "name": "断界魔将",
+      "zoneId": "EX-02",
+      "category": "elite",
+      "primaryMaterialId": "mat_v12_c06_era_origin_shard",
+      "frozenTtkSec": 11.8,
+      "respawnSec": 3.0,
+      "originalMaterialDropExpectedPerKill": 2.8,
+      "amendedMaterialDropExpectedPerKill": 0.2878
+    },
+    {
+      "monsterId": "c06_elite_sunken_dao_shadow",
+      "name": "沉沦道影",
+      "zoneId": "EX-02",
+      "category": "elite",
+      "primaryMaterialId": "mat_v12_c06_era_origin_shard",
+      "frozenTtkSec": 18.1,
+      "respawnSec": 3.0,
+      "originalMaterialDropExpectedPerKill": 4.5,
+      "amendedMaterialDropExpectedPerKill": 0.4103
+    },
+    {
+      "monsterId": "c06_mob_primordial_remnant_mass",
+      "name": "原初残质",
+      "zoneId": "EX-03",
+      "category": "normal",
+      "primaryMaterialId": "mat_v12_c06_primordial_law_crystal",
+      "frozenTtkSec": 3.07,
+      "respawnSec": 1.5,
+      "originalMaterialDropExpectedPerKill": 1,
+      "amendedMaterialDropExpectedPerKill": 0.0762
+    },
+    {
+      "monsterId": "c06_mob_guixu_devourer",
+      "name": "归墟噬灵",
+      "zoneId": "EX-03",
+      "category": "normal",
+      "primaryMaterialId": "mat_v12_c06_primordial_law_crystal",
+      "frozenTtkSec": 5.87,
+      "respawnSec": 1.5,
+      "originalMaterialDropExpectedPerKill": 1.45,
+      "amendedMaterialDropExpectedPerKill": 0.1228
+    },
+    {
+      "monsterId": "c06_mob_ownerless_law",
+      "name": "无主法则",
+      "zoneId": "EX-03",
+      "category": "elite",
+      "primaryMaterialId": "mat_v12_c06_primordial_law_crystal",
+      "frozenTtkSec": 11.93,
+      "respawnSec": 3.0,
+      "originalMaterialDropExpectedPerKill": 2.8,
+      "amendedMaterialDropExpectedPerKill": 0.2488
+    },
+    {
+      "monsterId": "c06_elite_chaos_dao_husk",
+      "name": "混沌道骸",
+      "zoneId": "EX-03",
+      "category": "elite",
+      "primaryMaterialId": "mat_v12_c06_primordial_law_crystal",
+      "frozenTtkSec": 18.33,
+      "respawnSec": 3.0,
+      "originalMaterialDropExpectedPerKill": 4.5,
+      "amendedMaterialDropExpectedPerKill": 0.3555
+    },
+    {
+      "monsterId": "c06_mob_myriad_dao_echo",
+      "name": "万道残响",
+      "zoneId": "EX-04",
+      "category": "normal",
+      "primaryMaterialId": "mat_v12_c06_wan_dao_crystal",
+      "frozenTtkSec": 3.07,
+      "respawnSec": 1.5,
+      "originalMaterialDropExpectedPerKill": 1,
+      "amendedMaterialDropExpectedPerKill": 0.0635
+    },
+    {
+      "monsterId": "c06_mob_annihilation_law_spirit",
+      "name": "寂灭法灵",
+      "zoneId": "EX-04",
+      "category": "normal",
+      "primaryMaterialId": "mat_v12_c06_wan_dao_crystal",
+      "frozenTtkSec": 5.87,
+      "respawnSec": 1.5,
+      "originalMaterialDropExpectedPerKill": 1.45,
+      "amendedMaterialDropExpectedPerKill": 0.1024
+    },
+    {
+      "monsterId": "c06_mob_disordered_origin",
+      "name": "无序本源",
+      "zoneId": "EX-04",
+      "category": "elite",
+      "primaryMaterialId": "mat_v12_c06_wan_dao_crystal",
+      "frozenTtkSec": 11.93,
+      "respawnSec": 3.0,
+      "originalMaterialDropExpectedPerKill": 2.8,
+      "amendedMaterialDropExpectedPerKill": 0.2074
+    },
+    {
+      "monsterId": "c06_elite_terminus_dao_shadow",
+      "name": "终焉道影",
+      "zoneId": "EX-04",
+      "category": "elite",
+      "primaryMaterialId": "mat_v12_c06_wan_dao_crystal",
+      "frozenTtkSec": 18.2,
+      "respawnSec": 3.0,
+      "originalMaterialDropExpectedPerKill": 4.5,
+      "amendedMaterialDropExpectedPerKill": 0.2944
+    }
+  ]
+}
